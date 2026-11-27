@@ -37,7 +37,7 @@ def _planes(points, faces):
     return normal, -(normal * a).sum(axis=1), area
 
 
-def reduce(vertices, faces, target, locked=None, lines=None):
+def reduce(vertices, faces, target, locked=None, lines=None, shift=SHIFT):
     """(kept, faces, which): `vertices` and `faces` with vertices taken out until `target` faces or fewer are
     left, or no step more may be taken. `kept` indexes the vertices given that are left, in order; `faces` are
     the faces left, numbered into `kept`; `which[i]` is the face given that face i is, one of its corners
@@ -148,7 +148,7 @@ def reduce(vertices, faces, target, locked=None, lines=None):
             was = np.cross(before[1] - before[0], before[2] - before[0])
             now = np.cross(after[1] - after[0], after[2] - after[0])
             size = np.linalg.norm(now)
-            if size / 2 < THIN or now @ was < FOLD * size * np.linalg.norm(was) or abs((points[source] - after[0]) @ now) > SHIFT * size:
+            if size / 2 < THIN or now @ was < FOLD * size * np.linalg.norm(was) or abs((points[source] - after[0]) @ now) > shift * size:
                 good = False
                 break
         if not good:

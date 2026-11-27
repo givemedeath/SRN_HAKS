@@ -198,6 +198,21 @@ def command_accessory(args):
         raise SystemExit(1)
 
 
+def command_robe(args):
+    from . import brief, robe
+    if args.step == 'build':
+        registry.require(all(given for given in (args.mesh, args.colours, args.raw, args.xatlas, args.number, args.body_pack)),
+                         'build takes --mesh, --colours, --raw, --xatlas, --number and --body-pack')
+        record = robe.run(brief.load(args.brief), args.mesh, args.colours, args.raw, layout_library(args.xatlas), args.output, args.body_pack,
+                          args.number, body=args.body, say=lambda *said: print(*said, flush=True))
+        print(json.dumps({key: record[key] for key in ('model', 'body', 'number', 'models', 'gates')}))
+        if not record['gates']['passed']:
+            raise SystemExit(1)
+        return
+    registry.require(args.body_pack, 'review takes --body-pack')
+    print(json.dumps(robe.review(args.output, args.body_pack, args.animations, body=args.body, sheet=args.sheet), indent=1))
+
+
 def command_brassard(args):
     from . import brassard
     record = brassard.run(args.output, args.body_pack, args.number, body=args.body, outfit=over_outfit(args.over), packs=args.pack, game=args.nwn_root, resources=args.resources)
@@ -405,6 +420,14 @@ def main(argv=None):
     p.add_argument('--turn', type=float, default=0.0, help="fit: degrees the piece is turned about the body's axis first")
     p.add_argument('--pack', action='append', default=[]); p.add_argument('--nwn-root'); p.add_argument('--resources', action='append', default=[])
     p.set_defaults(handler=command_accessory)
+
+    p = commands.add_parser('robe', help="build a generated jacket as a skinned robe on one body, then review it over the body's clips")
+    p.add_argument('step', choices=('build', 'review')); p.add_argument('brief'); p.add_argument('output')
+    p.add_argument('--mesh'); p.add_argument('--colours'); p.add_argument('--raw'); p.add_argument('--xatlas'); p.add_argument('--number', type=int)
+    p.add_argument('--body-pack'); p.add_argument('--body', default='pmh0')
+    p.add_argument('--animations', action='append', default=[], help="review: folders holding the stock animation models the body's chain inherits")
+    p.add_argument('--sheet', help='review: the sheet of posed views to draw')
+    p.set_defaults(handler=command_robe)
 
     p = commands.add_parser('brassard', help="build the brassard, a band on the upper arm with the logo badge, for one body's shoulder slot")
     p.add_argument('output'); p.add_argument('--number', type=int, required=True); p.add_argument('--body-pack', required=True)

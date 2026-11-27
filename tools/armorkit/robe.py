@@ -1,0 +1,703 @@
+"""A jacket on the robe slot: one skinned model with its sleeves (docs/armorkit/starter-outfits-plan.md, step J).
+
+The method is the robe trial's v10 (docs/robes/results.md), rebuilt here (user, 2026-11-27). The jacket ships in
+the A-pose it was generated in, on a skeleton of its own: the body's bind skeleton with each arm turned about its
+shoulder onto the jacket's sleeve (`rest`), so the elbow lies on the straight line from shoulder to wrist and
+every bone keeps the body's length. Weights are set in that pose. The client skins a robe against its own rest
+frames while the clips turn the bones, so nothing is converted to the arms-down bind pose, where the trial's
+earlier builds sank the chest and the armpits.
+
+`sleeves` reads each sleeve's line from horizontal sections; `rest` turns the body's arms onto them; `place`
+scales and moves the jacket so its sleeves run through the body's shoulders and its shoulders rest on the
+body's; `fitted` stretches each sleeve to the body's wrist and widens the jacket to clear the body; `weights`
+names each vertex's bones; `model_text` writes the skinned ASCII model (the command-line compiler refuses skin
+meshes, and the stock robes ship ASCII); `deform` skins it over the body's clips as the client does.
+
+A robe has no `neck_g`: a robe's neck bone stops the client drawing the neck part, so the collar follows the
+torso. Everything works in the bodies' axes: z up, the figure facing +y, its left at -x.
+"""
+import numpy as np
+import scipy.ndimage
+import scipy.sparse
+import scipy.sparse.csgraph
+
+from . import measure, repose, seams
+from .registry import require
+
+BUDGET = {'triangles': 20000, 'texture': 2048}  # the approved workwear trial's 20k (user, 2026-11-27); a jacket is chest and arms in one texture
+LEVELS = 160  # horizontal sections taken through the jacket to find its sleeves
+GIRTH = 0.45  # of the jacket's height: a section curve this long at least, wholly to one side of the middle, is a sleeve
+LEAST = 6  # sections a sleeve is found in at least
+STEP = 0.03  # of the jacket's height: a sleeve's next section has its middle this near the last one's
+SEEN_VIEWS = 64  # directions a piece is looked for from (`seen`)
+SEEN_CELL = 0.004  # metres across a cell of the depth grid
+SEEN_DEPTH = 0.001  # metres behind the nearest surface in its cell that a point still shows: deeper, it lies under a wall
+SEEN_DENSITY = 4  # points sampled per cell's area of surface
+LOOSE = 1e-4  # square metres: a piece of surface smaller than this, apart from the rest, is a crumb
+SHOULDER_GAP = 0.012  # metres: the jacket's shoulder top rests this far above the body's (a cloth's thickness)
+SHOULDER_IN, SHOULDER_OUT = 0.05, 0.08  # metres inside and outside the shoulder joint, across, where the shoulder tops are compared
+ARMPIT = 0.08  # metres below the shoulder joints the chest is compared from
+FORWARD = np.linspace(-0.06, 0.06, 25)  # metres the jacket is tried forward of its depth's middle on the chest's
+ENCLOSED = 0.9  # the share of the cells round the torso the jacket holds the body in, clear (`place`)
+SCALES = np.linspace(0.8, 1.6, 321)  # the jacket's scale to the body is looked for among these
+CUFF_PAST = 0.02  # metres: a cuff ends this far past the wrist joint, toward the hand
+CLEARANCE = 0.02  # metres: the jacket stands this far outside the body, over a shirt
+FOLLOWS = ('pelvis', 'torso', 'neck', 'thigh', 'upper', 'fore')  # the bones of `repose.BONES` a jacket's vertex may follow
+LAST_SHIFT = 0.006  # metres the surface may move in the last reductions (`reduce`'s `shift`, else 4 mm): the street jacket stopped at 21,538
+SHARP = 4.0  # how much narrower a blend is over the shoulder and round the outer elbow (`narrowed`)
+INFLUENCES = 4  # bones a vertex follows at most (the client's limit)
+DECIMALS = 4
+
+
+def bone_name(name):
+    """The body's bone for a bone of `repose.BONES`: the neck's is the torso's (a robe has no neck_g)."""
+    kind = repose.kind(name)
+    side = name[-1] if kind != name else ''
+    return side + {'pelvis': 'pelvis_g', 'torso': 'torso_g', 'neck': 'torso_g', 'thigh': 'thigh_g', 'shin': 'shin_g', 'foot': 'foot_g',
+                   'upper': 'bicep_g', 'fore': 'forearm_g', 'hand': 'hand_g'}[kind]
+
+
+def unpinched(vertices, faces):
+    """(vertices, faces, source): the generated surface's walls parted wherever more than two faces meet at an
+    edge, its repeated faces taken out. `source[i]` is the vertex given that vertex i is a copy of.
+
+    A jacket is exported as an open shell, its walls a cell apart; where two of them touch, the export joins
+    them at an edge four faces share. The street jacket had 8,929 such edges, the reduction keeps every vertex
+    on one, and it stopped at 115,561 of its 173,524 faces. Round such an edge the faces are taken in turn, and
+    each is joined to the next one that runs the edge the other way: each wall goes on past the edge whole, and
+    the two only lie together there. Left unjoined, every such edge was a rim, the shell fell into strips and
+    the reduction stopped at 27,826 faces. A face left over (an odd count) ends in a rim."""
+    vertices, faces = np.asarray(vertices, float), np.asarray(faces, int)
+    faces = faces[np.sort(np.unique(np.sort(faces, axis=1), axis=0, return_index=True)[1])]
+    count = len(faces)
+    ends = np.concatenate([faces[:, [0, 1]], faces[:, [1, 2]], faces[:, [2, 0]]])
+    slot = np.concatenate([np.stack([np.arange(count) * 3 + a, np.arange(count) * 3 + b], axis=1) for a, b in ((0, 1), (1, 2), (2, 0))])
+    third = np.concatenate([faces[:, 2], faces[:, 0], faces[:, 1]])
+    forward = ends[:, 0] < ends[:, 1]
+    slot[~forward] = slot[~forward][:, ::-1]  # the corner of each edge's lower vertex first
+    key = np.sort(ends, axis=1)
+    _, inverse, uses = np.unique(key, axis=0, return_inverse=True, return_counts=True)
+    order = np.argsort(inverse, kind='stable')
+    starts = np.concatenate([[0], np.cumsum(uses)])
+    pairs = [order[starts[k]:starts[k] + 2] for k in np.flatnonzero(uses == 2)]
+    for k in np.flatnonzero(uses > 2):
+        group = order[starts[k]:starts[k + 1]]
+        a, b = vertices[key[group[0], 0]], vertices[key[group[0], 1]]
+        axis = (b - a) / max(np.linalg.norm(b - a), 1e-12)
+        u = np.cross(axis, [1.0, 0.0, 0.0] if abs(axis[0]) < 0.9 else [0.0, 1.0, 0.0])
+        u /= np.linalg.norm(u)
+        w = np.cross(axis, u)
+        out = vertices[third[group]] - a
+        group = group[np.argsort(np.arctan2(out @ w, out @ u))]
+        best = []
+        for start in (0, 1):
+            ring = np.roll(group, -start)
+            found = [ring[i:i + 2] for i in range(0, len(ring) - 1, 2) if forward[ring[i]] != forward[ring[i + 1]]]
+            best = found if len(found) > len(best) else best
+        pairs += best
+    pairs = np.array(pairs, int).reshape(-1, 2)
+    links = np.concatenate([np.stack([slot[pairs[:, 0], 0], slot[pairs[:, 1], 0]], axis=1),
+                            np.stack([slot[pairs[:, 0], 1], slot[pairs[:, 1], 1]], axis=1)])
+    graph = scipy.sparse.coo_matrix((np.ones(len(links)), (links[:, 0], links[:, 1])), shape=(3 * count, 3 * count))
+    label = scipy.sparse.csgraph.connected_components(graph, directed=False)[1]
+    corner_vertex = faces.ravel()
+    new, first = np.unique(label, return_index=True)
+    return vertices[corner_vertex[first]], np.searchsorted(new, label).reshape(-1, 3), corner_vertex[first]
+
+
+def pieces(vertices, faces, least=LOOSE):
+    """The faces of the pieces of a surface whose area is `least` or more: crumbs a pinch parted off go."""
+    faces = np.asarray(faces, int)
+    links = np.concatenate([faces[:, [0, 1]], faces[:, [1, 2]]])
+    graph = scipy.sparse.coo_matrix((np.ones(len(links)), (links[:, 0], links[:, 1])), shape=(len(vertices), len(vertices)))
+    label = scipy.sparse.csgraph.connected_components(graph, directed=False)[1][faces[:, 0]]
+    corners = np.asarray(vertices, float)[faces]
+    area = np.linalg.norm(np.cross(corners[:, 1] - corners[:, 0], corners[:, 2] - corners[:, 0]), axis=1) / 2
+    kept = np.bincount(label, weights=area)[label] >= least
+    return faces[kept], int(len(np.unique(label[~kept])))
+
+
+def seen(vertices, faces, views=SEEN_VIEWS, cell=SEEN_CELL, depth_limit=SEEN_DEPTH, rng=None):
+    """Per face, whether it shows from any of `views` directions spread round the surface: its sampled points
+    lie no deeper than `depth_limit` behind the nearest surface in their cell of a depth grid `cell` across."""
+    vertices, faces = np.asarray(vertices, float), np.asarray(faces, int)
+    rng = np.random.default_rng(0) if rng is None else rng
+    corners = vertices[faces]
+    area = np.linalg.norm(np.cross(corners[:, 1] - corners[:, 0], corners[:, 2] - corners[:, 0]), axis=1) / 2
+    count = max(int(SEEN_DENSITY * area.sum() / cell ** 2), 1)
+    owner = np.concatenate([np.arange(len(faces)), rng.choice(len(faces), count, p=area / area.sum())])
+    s, t = rng.random(len(owner)), rng.random(len(owner))
+    s[:len(faces)], t[:len(faces)] = 1 / 3, 1 / 3  # every face's own middle, however small
+    over = s + t > 1
+    s[over], t[over] = 1 - s[over], 1 - t[over]
+    points = corners[owner, 0] + s[:, None] * (corners[owner, 1] - corners[owner, 0]) + t[:, None] * (corners[owner, 2] - corners[owner, 0])
+    golden = np.pi * (3 - np.sqrt(5))
+    shown = np.zeros(len(faces), bool)
+    for k in range(views):
+        z = 1 - 2 * (k + 0.5) / views
+        d = np.array([np.sqrt(1 - z * z) * np.cos(golden * k), np.sqrt(1 - z * z) * np.sin(golden * k), z])
+        u, w = seams.frame(d)
+        grid = np.floor(np.stack([points @ u, points @ w], axis=1) / cell).astype(np.int64)
+        grid -= grid.min(axis=0)
+        depth = points @ d
+        nearest = np.full(tuple(grid.max(axis=0) + 1), np.inf)
+        np.minimum.at(nearest, (grid[:, 0], grid[:, 1]), depth)
+        # the nearest over each cell and the eight round it: a cell no point of the near surface fell in
+        # (one in seven, sampled this densely) let what lies behind it show
+        nearest = scipy.ndimage.minimum_filter(nearest, size=3, mode='nearest')
+        shown[owner[depth <= nearest[grid[:, 0], grid[:, 1]] + depth_limit]] = True
+    return shown
+
+
+def trimmed(vertices, faces):
+    """(faces, record): the pieces of a surface apart from its largest that no view shows (`seen`) taken out.
+
+    The street jacket's export, reduced, held 481 such pieces, 6,101 of its faces, most of them between its
+    walls; what shows of them (a zip pull, a cuff's lining) stays."""
+    faces = np.asarray(faces, int)
+    links = np.concatenate([faces[:, [0, 1]], faces[:, [1, 2]]])
+    graph = scipy.sparse.coo_matrix((np.ones(len(links)), (links[:, 0], links[:, 1])), shape=(len(vertices), len(vertices)))
+    label = scipy.sparse.csgraph.connected_components(graph, directed=False)[1][faces[:, 0]]
+    main = np.argmax(np.bincount(label))
+    shows = np.zeros(label.max() + 1, bool)
+    shows[label[seen(vertices, faces)]] = True
+    kept = shows[label] | (label == main)
+    return faces[kept], {'piecesApart': int(len(np.unique(label)) - 1), 'hiddenPieces': int(len(np.unique(label[~kept]))),
+                         'hiddenFaces': int((~kept).sum())}
+
+
+def sleeves(vertices, faces):
+    """({side: {point, axis, cuff, armpit}}, middle): each sleeve's straight line through its sections' middles,
+    `axis` pointing down the arm, `cuff` where the sleeve ends on that line and `armpit` the height of its
+    highest section apart from the torso; `middle` lies across halfway between the cuffs.
+
+    A sleeve is followed up from its cuff, section to section, while the next section has a curve near the last
+    one's middle: a collar's or a shoulder's curve higher up, wholly to one side too, is no sleeve's (the street
+    jacket's collar put its first line's middle 30 cm up the shoulder)."""
+    vertices = np.asarray(vertices, float)
+    floor, top = float(vertices[:, 2].min()), float(vertices[:, 2].max())
+    height = top - floor
+    levels = np.linspace(floor + 0.002 * height, top - 0.002 * height, LEVELS)
+    rows = repose.slices(vertices, faces, levels)
+    middle = float(np.median(vertices[:, 0]))
+    found = {}
+    for sign, side in ((-1, 'l'), (1, 'r')):
+        points, last = [], None
+        for z, row in zip(levels, rows):
+            mine = [curve for curve in row if curve['perimeter'] > GIRTH * height
+                    and (curve['lo'][0] - middle) * sign > 0 and (curve['hi'][0] - middle) * sign > 0]
+            if last is not None:
+                mine = [curve for curve in mine if np.linalg.norm(curve['centre'] - last) < STEP * height]
+                if not mine:
+                    break
+            if mine:
+                pick = max(mine, key=lambda curve: abs(curve['centre'][0] - middle)) if last is None else \
+                    min(mine, key=lambda curve: np.linalg.norm(curve['centre'] - last))
+                last = pick['centre']
+                points.append([pick['centre'][0], pick['centre'][1], z])
+        points = np.array(points).reshape(-1, 3)
+        require(len(points) >= LEAST, f'No {"left" if sign < 0 else "right"} sleeve found apart from the torso')
+        point, axis = repose.through(points, points[np.argmin(points[:, 2])], height)
+        cuff = point + axis * float(((points - point) @ axis).max())
+        found[side] = {'point': point, 'axis': axis, 'cuff': cuff, 'armpit': float(points[:, 2].max()), 'sections': len(points)}
+    # the middle between the cuffs: the median of the vertices lay 3 cm aside on the street jacket, its detail uneven,
+    # and tilted one arm 6 degrees more than the other
+    return found, float((found['l']['cuff'][0] + found['r']['cuff'][0]) / 2)
+
+
+def descendants(nodes, root):
+    """The node `root` and every node under it."""
+    below, grown = {root}, True
+    while grown:
+        more = {name for name, node in nodes.items() if node['parent'] in below} - below
+        below |= more
+        grown = bool(more)
+    return below
+
+
+def rest(nodes, bind, axes):
+    """{node: 4x4}: the body's bind frames with each arm turned about its shoulder till the line from the
+    shoulder to the wrist runs along `axes[side]`. Bone lengths stay the body's, and a straight arm stays straight."""
+    frames = {name: np.asarray(matrix, float).copy() for name, matrix in bind.items()}
+    for side, axis in axes.items():
+        shoulder = frames[side + 'bicep_g'][:3, 3].copy()
+        turn = repose.turn(seams.unit(frames[side + 'hand_g'][:3, 3] - shoulder), seams.unit(np.asarray(axis, float)))
+        move = np.eye(4)
+        move[:3, :3], move[:3, 3] = turn, shoulder - turn @ shoulder
+        for name in descendants(nodes, side + 'bicep_g'):
+            frames[name] = move @ frames[name]
+    return frames
+
+
+def moved_parts(parts, before, after):
+    """The body's skin parts carried rigidly by their bones from frames `before` to `after`."""
+    out = {}
+    for name, (v, f) in parts.items():
+        bone = seams.BONES[name]
+        turn = np.asarray(after[bone], float) @ np.linalg.inv(np.asarray(before[bone], float))
+        out[name] = (np.asarray(v, float) @ turn[:3, :3].T + turn[:3, 3], f)
+    return out
+
+
+def _tops(points, centre, outward):
+    """Per 1 cm across from `SHOULDER_IN` inside the shoulder joint `centre` to `SHOULDER_OUT` outside it, the
+    highest point within 6 cm of it front to back; nan where there is none. `outward` is -1 left, +1 right."""
+    edges = np.arange(-SHOULDER_IN, SHOULDER_OUT + 1e-9, 0.01)
+    across = (points[:, 0] - centre[0]) * outward
+    near = np.abs(points[:, 1] - centre[1]) < 0.06
+    bins = np.digitize(across, edges) - 1
+    out = np.full(len(edges) - 1, -np.inf)
+    keep = near & (bins >= 0) & (bins < len(out))
+    np.maximum.at(out, bins[keep], points[keep, 2])
+    return np.where(np.isfinite(out), out, np.nan)
+
+
+def _sleeve_points(vertices, lines):
+    """Per vertex, whether it lies in a sleeve: within its widest reach of a sleeve's line, below its armpit."""
+    vertices = np.asarray(vertices, float)
+    found = np.zeros(len(vertices), bool)
+    for line in lines.values():
+        relative = vertices - line['point']
+        along = relative @ line['axis']
+        off = np.linalg.norm(relative - along[:, None] * line['axis'], axis=1)
+        reach = np.percentile(off[(vertices[:, 2] < line['armpit']) & (off < 0.15)], 95)
+        found |= (vertices[:, 2] < line['armpit']) & (off <= reach)
+    return found
+
+
+def place(vertices, lines, middle, frames, parts, clearance=CLEARANCE):
+    """(vertices, record): the jacket scaled about its middle so its torso holds the body's chest and pelvis
+    `clearance` clear in `ENCLOSED` of the directions and heights round them, centred on the chest across and
+    front to back, and set so its shoulder tops lie `SHOULDER_GAP` or more over the body's all along them.
+
+    The first fit put the sleeves' lines through the body's shoulders and the shoulder tops on them: the street
+    jacket came out at 0.98 of its generated size, the body's back and shoulders stood out through it, and the
+    fit had to widen the torso 1.65 times, which rumpled its back."""
+    vertices = np.asarray(vertices, float)
+    sleeve = _sleeve_points(vertices, lines)
+    torso_j = vertices[~sleeve] - [middle, 0.0, 0.0]
+    skin = np.concatenate([parts[name][0] for name in ('chest', 'bicepl', 'bicepr')])
+    shoulders = {side: frames[side + 'bicep_g'][:3, 3] for side in 'lr'}
+    body = np.concatenate([parts['chest'][0], parts['pelvis'][0]])
+    armpit = min(shoulders[side][2] for side in 'lr') - ARMPIT  # the chest below its armpits: above them the arms take the cloth
+    level = (body[:, 2] > np.percentile(body[:, 2], 2)) & (body[:, 2] < armpit)
+    middle_y = float((body[level, 1].min() + body[level, 1].max()) / 2)
+    angle = lambda points: np.floor((np.arctan2(points[:, 1] - middle_y, points[:, 0]) + np.pi) / (2 * np.pi) * 24).astype(int) % 24
+    radius = lambda points: np.hypot(points[:, 0], points[:, 1] - middle_y)
+    body_tops = np.mean([_tops(skin, shoulders[side], -1 if side == 'l' else 1) for side in 'lr'], axis=0)
+    def enclosed(placed):
+        low, high = placed[:, 2].min(), min(placed[:, 2].max(), armpit)
+        inside = body[(body[:, 2] > low) & (body[:, 2] < high)]
+        ring_b, ring_j = np.floor(inside[:, 2] / 0.02).astype(int), np.floor(placed[:, 2] / 0.02).astype(int)
+        base = min(ring_b.min(), ring_j.min())
+        cells = (max(ring_b.max(), ring_j.max()) - base + 1, 24)
+        need, total, count = np.zeros(cells), np.zeros(cells), np.zeros(cells)
+        np.maximum.at(need, (ring_b - base, angle(inside)), radius(inside))
+        np.add.at(total, (ring_j - base, angle(placed)), radius(placed))  # the walls' mean: a crease or a lining
+        np.add.at(count, (ring_j - base, angle(placed)), 1)                # nearer the middle is no wall of it
+        both = (need > 0) & (count > 0)
+        return float(np.percentile((need[both] + clearance) / (total[both] / count[both]), 100 * ENCLOSED)) if both.any() else np.inf
+
+    rows = []
+    for scale in SCALES:
+        whole = scale * (vertices - [middle, 0.0, 0.0])
+        best = None
+        for forward in FORWARD:  # front to back: the jacket's depth is no guide, its collar reaches back
+            shift = np.array([0.0, middle_y - float((scale * torso_j[:, 1].min() + scale * torso_j[:, 1].max()) / 2) + forward, 0.0])
+            gap = np.mean([_tops(whole + shift, shoulders[side], -1 if side == 'l' else 1) for side in 'lr'], axis=0) - body_tops
+            if not np.isfinite(gap).any():
+                continue
+            shift[2] = SHOULDER_GAP - float(np.nanmin(gap))
+            ratio = enclosed(scale * torso_j + shift)
+            if best is None or ratio < best[2]:
+                best = (scale, shift, ratio)
+        if best is not None:
+            rows.append(best)
+            if best[2] <= 1.0:
+                break
+    require(rows, 'The jacket has no shoulder over the body at any scale')
+    scale, shift, ratio = rows[-1]
+    require(ratio <= 1.0, f'The jacket holds the body {ratio:.2f} times too tightly even at {scale:.2f} of its size')
+    placed = scale * (vertices - [middle, 0.0, 0.0]) + shift
+    return placed, {'scale': round(float(scale), 4), 'shift': np.round(shift, 4).tolist(), 'enclosed': round(ratio, 3),
+                    'centreY': round(middle_y, 4)}
+
+
+def follow(vertices, faces, there, height):
+    """Per bone of `repose.BONES` and vertex, how much the vertex follows it (`repose.repose`'s weights, here
+    with the jacket already on the body), only the bones of `FOLLOWS`."""
+    free = np.array([[repose.kind(name) in FOLLOWS] * len(vertices) for name, _, _ in repose.BONES])
+    return repose.repose(vertices, faces, there, there, 1.0, height, free)[1]
+
+
+def fitted(vertices, faces, cuffs, frames, parts, clearance=CLEARANCE):
+    """(vertices, weight, there, record): the placed jacket with each sleeve stretched along its line to end
+    `CUFF_PAST` beyond the body's wrist (`cuffs[side]`, where it ends as placed), then widened to stand `clearance` outside the body (`repose.fit`)."""
+    vertices = np.asarray(vertices, float)
+    there = repose.body_joints(frames, parts)
+    height = float(max(np.asarray(v)[:, 2].max() for v, _ in parts.values()))
+    weight = follow(vertices, faces, there, height)
+    names = [name for name, _, _ in repose.BONES]
+    record, out = {}, vertices.copy()
+    for side in 'lr':
+        shoulder, wrist = there['shoulder' + side], there['wrist' + side]
+        axis = seams.unit(wrist - shoulder)
+        reach = float((np.asarray(cuffs[side], float) - shoulder) @ axis)
+        stretch = (float(np.linalg.norm(wrist - shoulder)) + CUFF_PAST) / reach
+        share = weight[names.index('upper' + side)] + weight[names.index('fore' + side)]
+        along = np.clip((vertices - shoulder) @ axis, 0.0, None)
+        out += (share * along * (stretch - 1.0))[:, None] * axis
+        record[side] = round(float(stretch), 4)
+    weight = follow(out, faces, there, height)
+    widened, grown = repose.fit(out, weight, there, parts, clearance)
+    return widened, follow(widened, faces, there, height), there, {'sleeveStretch': record, 'widened': {k: list(v) for k, v in grown.items()}}
+
+
+def narrowed(weight, vertices, there, sharp=SHARP):
+    """`weight` with the blends round each shoulder and elbow narrowed on their outer side, as v10 narrowed them:
+    full under the arm and inside the elbow, where the cloth folds, and `sharp` times narrower (a power) over the
+    top, front and back of the shoulder and round the outside of the elbow, where a broad blend left the
+    jacket's shoulder on the torso and the arm came out through it with the arms raised."""
+    names = [name for name, _, _ in repose.BONES]
+    weight = np.asarray(weight, float).copy()
+    vertices = np.asarray(vertices, float)
+    for side in 'lr':
+        torso = [names.index('torso'), names.index('neck')]
+        upper, fore = names.index('upper' + side), names.index('fore' + side)
+        for joint, here, inner_way in (('shoulder', torso + [upper], None), ('elbow', [upper, fore], np.array([0.0, 1.0, 0.0]))):
+            axis = seams.unit(there['wrist' + side] - there['shoulder' + side])
+            # under the arm for the shoulder; inside the elbow, toward the front it folds to, for the elbow
+            way = np.array([0.0, 0.0, -1.0]) if inner_way is None else inner_way
+            way = seams.unit(way - (way @ axis) * axis)
+            relative = vertices - there[joint + side]
+            across = relative - (relative @ axis)[:, None] * axis
+            inner = np.clip((across @ way) / np.maximum(np.linalg.norm(across, axis=1), 1e-9), 0.0, 1.0)
+            power = 1.0 + (sharp - 1.0) * (1.0 - inner)
+            mine = weight[here].sum(axis=0)
+            rows = weight[here] / np.maximum(mine, 1e-12)
+            top_two = np.sort(rows, axis=0)[-2]
+            pick = (mine > 0.5) & (top_two > 0)  # the vertices this joint's bones hold, where two of them blend
+            raised = rows[:, pick] ** power[pick]
+            weight[np.ix_(here, np.flatnonzero(pick))] = raised / raised.sum(axis=0) * mine[pick]
+    return weight
+
+
+def weights(weight):
+    """(bones, matrix): the body's bones a jacket's vertices follow and, per vertex, its share of each, at most
+    `INFLUENCES` bones a vertex, rounded to `DECIMALS` and summing to one."""
+    names = [bone_name(name) for name, _, _ in repose.BONES]
+    bones = sorted(set(names), key=names.index)
+    matrix = np.zeros((weight.shape[1], len(bones)))
+    for row, name in zip(weight, names):
+        matrix[:, bones.index(name)] += row
+    order = np.argsort(-matrix, axis=1, kind='stable')
+    matrix[np.arange(len(matrix))[:, None], order[:, INFLUENCES:]] = 0.0
+    matrix /= matrix.sum(axis=1, keepdims=True)
+    matrix = np.round(matrix, DECIMALS)
+    top = order[:, 0]
+    matrix[np.arange(len(matrix)), top] += 1.0 - matrix.sum(axis=1)
+    used = matrix.max(axis=0) > 0
+    return [bone for bone, kept in zip(bones, used) if kept], matrix[:, used]
+
+
+def axis_angle(rotation):
+    """The axis and angle (x y z angle) a model file gives a node's orientation in."""
+    angle = float(np.arccos(np.clip((np.trace(rotation) - 1) / 2, -1.0, 1.0)))
+    if angle < 1e-9:
+        return np.array([0.0, 0.0, 0.0, 0.0])
+    require(np.pi - angle > 1e-6, 'A half turn has no axis read this way')
+    axis = np.array([rotation[2, 1] - rotation[1, 2], rotation[0, 2] - rotation[2, 0], rotation[1, 0] - rotation[0, 1]])
+    return np.r_[axis / np.linalg.norm(axis), angle]
+
+
+def skeleton(nodes, bones, root):
+    """The nodes a skin on `bones` needs, in the body's order: those bones and every node above them up to `root`."""
+    keep = set()
+    for bone in bones:
+        while bone is not None and bone != root and bone not in keep:
+            keep.add(bone)
+            bone = nodes[bone]['parent']
+    return [name for name in nodes if name in keep]
+
+
+def _number(value):
+    text = f'{float(value):.6f}'.rstrip('0').rstrip('.')
+    return '0' if text in ('-0', '') else text
+
+
+def model_text(name, supermodel, nodes, root, frames, vertices, faces, uvs, bones, matrix):
+    """The skinned ASCII model of a robe: its root, its skeleton at the rest `frames` and one skin node.
+
+    `vertices` (welded) and `faces` are in body space, `uvs` one per face corner, `matrix` the weights per vertex
+    on `bones`. The skin's texture is the model's own name, as a robe's tint texture must be."""
+    vertices, faces, uvs = np.asarray(vertices, float), np.asarray(faces, int), np.asarray(uvs, float)
+    require(len(name) <= 16 and name == name.lower(), 'A model name is a lowercase resref: ' + name)
+    require(uvs.shape == (len(faces), 3, 2) and matrix.shape == (len(vertices), len(bones)), name + ': a uv per corner and a weight row per vertex')
+    require(len(vertices) < 65535, name + ': more vertices than a skin node holds')
+    keys, index = np.unique(np.round(uvs.reshape(-1, 2), 6), axis=0, return_inverse=True)
+    require(len(keys) < 65535, name + ': more texture points than a skin node holds')
+    index = index.reshape(-1, 3)
+    lines = ['#MAXMODEL ASCII', f'newmodel {name}', f'setsupermodel {name} {supermodel}', 'classification character',
+             'setanimationscale 1', f'beginmodelgeom {name}', f'node dummy {name}', '  parent NULL', 'endnode']
+    for bone in skeleton(nodes, bones, root):
+        parent = nodes[bone]['parent']
+        local = np.linalg.inv(frames[parent]) @ frames[bone]
+        lines += [f'node dummy {bone}', f'  parent {name if parent == root else parent}',
+                  '  position ' + ' '.join(_number(x) for x in local[:3, 3]),
+                  '  orientation ' + ' '.join(_number(x) for x in axis_angle(local[:3, :3])), 'endnode']
+    lines += [f'node skin {name}g', f'  parent {name}', '  ambient 1 1 1', '  diffuse 1 1 1', '  specular 0 0 0', '  shininess 1',
+              f'  bitmap {name}', '  render 1', '  shadow 1', '  beaming 0', '  rotatetexture 0', '  transparencyhint 0', '  tilefade 0',
+              f'  verts {len(vertices)}']
+    lines += [f'    {x:.6f} {y:.6f} {z:.6f}' for x, y, z in vertices.tolist()]
+    lines += [f'  tverts {len(keys)}'] + [f'    {u:.6f} {v:.6f} 0' for u, v in keys.tolist()]
+    lines += [f'  faces {len(faces)}'] + [f'    {a} {b} {c} 1 {d} {e} {g} 0' for (a, b, c), (d, e, g) in zip(faces.tolist(), index.tolist())]
+    lines += [f'  weights {len(vertices)}']
+    for row in matrix:
+        order = np.argsort(-row, kind='stable')
+        lines.append('    ' + '  '.join(f'{bones[k]} {row[k]:.{DECIMALS}f}' for k in order if row[k] > 0))
+    return '\n'.join(lines + ['endnode', f'endmodelgeom {name}', f'donemodel {name}']) + '\n'
+
+
+def gates(vertices, faces, bones, matrix, nodes, budget=BUDGET):
+    """The automatic gates of a robe before the client: failures as text. No unbound vertex, at most `INFLUENCES`
+    bones a vertex, weights summing to one, every bone in the body's skeleton, the triangle budget."""
+    failures = []
+    if len(faces) > budget['triangles']:
+        failures.append(f'{len(faces)} triangles, over the budget of {budget["triangles"]}')
+    counts = (matrix > 0).sum(axis=1)
+    if (counts == 0).any():
+        failures.append(f'{int((counts == 0).sum())} vertices follow no bone')
+    if (counts > INFLUENCES).any():
+        failures.append(f'{int((counts > INFLUENCES).sum())} vertices follow more than {INFLUENCES} bones')
+    off = np.abs(matrix.sum(axis=1) - 1.0)
+    if (off > 2e-3).any():
+        failures.append(f'{int((off > 2e-3).sum())} vertices\' weights do not sum to one')
+    failures += [f'{bone}: no bone of that name in the body' for bone in bones if bone not in nodes]
+    if 'neck_g' in bones:
+        failures.append('neck_g: a robe that moves the neck bone hides the neck part')
+    used = np.unique(np.asarray(faces, int))
+    if len(used) != len(vertices):
+        failures.append(f'{len(vertices) - len(used)} vertices in no face')
+    return failures
+
+
+def deform(vertices, bones, matrix, rest_frames, posed_frames):
+    """The skin's vertices with each bone moved from its rest frame to its posed one, blended by the weights."""
+    vertices = np.asarray(vertices, float)
+    out = np.zeros_like(vertices)
+    for column, bone in enumerate(bones):
+        move = np.asarray(posed_frames[bone], float) @ np.linalg.inv(np.asarray(rest_frames[bone], float))
+        out += matrix[:, column, None] * (vertices @ move[:3, :3].T + move[:3, 3])
+    return out
+
+
+def robe_nodes(nodes, frames, root):
+    """The body's nodes with each one's own transform set to its rest frame here: the robe's skeleton, as the
+    client holds it, keyed only where a clip keys it."""
+    out = {}
+    for name, node in nodes.items():
+        parent = node['parent']
+        local = np.linalg.inv(frames[parent]) @ frames[name] if parent is not None else np.asarray(frames[name], float)
+        w = np.sqrt(max(1.0 + np.trace(local[:3, :3]), 1e-12)) / 2
+        r = local[:3, :3]
+        quaternion = np.array([(r[2, 1] - r[1, 2]) / (4 * w), (r[0, 2] - r[2, 0]) / (4 * w), (r[1, 0] - r[0, 1]) / (4 * w), w])
+        constant = lambda value: {'times': np.array([0.0]), 'values': np.array([value], float)}
+        out[name] = {**node, 'controls': {8: constant(local[:3, 3]), 20: constant(quaternion)}}
+    return out
+
+
+def stretch(rest_vertices, posed_vertices, faces):
+    """Per edge, its length posed over its length at rest."""
+    faces = np.asarray(faces, int)
+    edges = np.unique(np.sort(np.concatenate([faces[:, [0, 1]], faces[:, [1, 2]], faces[:, [2, 0]]]), axis=1), axis=0)
+    before = np.linalg.norm(rest_vertices[edges[:, 0]] - rest_vertices[edges[:, 1]], axis=1)
+    after = np.linalg.norm(posed_vertices[edges[:, 0]] - posed_vertices[edges[:, 1]], axis=1)
+    return after / np.maximum(before, 1e-9)
+
+
+def inside(points, parts, names, chunk=measure.WINDING_CHUNK):
+    """Per point, whether it lies inside any of the closed body parts `names`."""
+    found = np.zeros(len(points), bool)
+    for name in names:
+        v, f = parts[name]
+        lo, hi = np.asarray(v).min(axis=0) - 1e-3, np.asarray(v).max(axis=0) + 1e-3
+        near = np.flatnonzero(((points >= lo) & (points <= hi)).all(axis=1) & ~found)
+        if len(near):
+            found[near] |= np.abs(measure.winding(points[near], np.asarray(v, float), np.asarray(f, int), chunk)) > 0.5
+    return found
+
+
+def _compact(vertices, faces):
+    used = np.unique(faces)
+    number = np.full(len(vertices), -1)
+    number[used] = np.arange(len(used))
+    return np.asarray(vertices, float)[used], number[faces]
+
+
+def _rims(faces, count):
+    """`reduce`'s `lines`: one bit on every vertex of an edge one face alone has."""
+    edges = np.sort(np.concatenate([faces[:, [0, 1]], faces[:, [1, 2]], faces[:, [2, 0]]]), axis=1)
+    unique, uses = np.unique(edges, axis=0, return_counts=True)
+    lines = np.zeros(count, np.int64)
+    lines[unique[uses == 1].ravel()] = 1
+    return lines
+
+
+def surface(path, budget=BUDGET['triangles'], say=lambda *_: None):
+    """(vertices, faces, record): a generated jacket as generated (the bodies' axes, its own size) brought to
+    `budget` triangles: crumbs off, its touching walls parted (`unpinched`), reduced along its rims, the
+    pieces no view shows taken out (`trimmed`) and reduced again, the surface let move up to `LAST_SHIFT`."""
+    from . import reduce
+    vertices, faces = repose.load(path)
+    record = {'generated': int(len(faces))}
+    faces, record['crumbs'] = pieces(vertices, faces)
+    vertices, faces = _compact(vertices, faces)
+    vertices, faces, _ = unpinched(vertices, faces)
+    kept, faces, _ = reduce.reduce(vertices, faces, budget, None, _rims(faces, len(vertices)))
+    vertices, faces = _compact(vertices[kept], faces)
+    record['reduced'] = int(len(faces))
+    say('reduced', record)
+    faces, record['trimmed'] = trimmed(vertices, faces)
+    vertices, faces = _compact(vertices, faces)
+    for _ in range(3):
+        if len(faces) <= budget:
+            break
+        kept, faces, _ = reduce.reduce(vertices, faces, budget, None, _rims(faces, len(vertices)), shift=LAST_SHIFT)
+        vertices, faces = _compact(vertices[kept], faces)
+    require(len(faces) <= budget, f'The jacket stops at {len(faces)} triangles, over its budget of {budget}')
+    record['triangles'] = int(len(faces))
+    return vertices, faces, record
+
+
+def body_rig(body_pack, body):
+    """(nodes, bind, parts): a body's nodes, their bind frames and its skin parts."""
+    from pathlib import Path
+    from tools.phenomorpher.phenomorpher.engine import anim_library, native_motion
+    nodes = anim_library.load_model(None, (Path(body_pack) / (body + '.mdl')).read_bytes())['nodes']
+    return nodes, native_motion.sample(nodes), measure.body(body_pack, body)[1]
+
+
+def rig(vertices, faces, body_pack, body='pmh0', say=lambda *_: None):
+    """(fitted, faces, frames, bones, matrix, record): the reduced jacket fitted on `body` in its A-pose, its rest
+    frames and its weights: `sleeves`, `rest`, `place`, the arms aimed at the cuffs, `fitted`, `narrowed`, `weights`."""
+    nodes, bind, parts = body_rig(body_pack, body)
+    lines, middle = sleeves(vertices, faces)
+    frames = rest(nodes, bind, {side: lines[side]['axis'] for side in 'lr'})
+    placed, record = place(vertices, lines, middle, frames, moved_parts(parts, bind, frames))
+    scale, shift = record['scale'], np.array(record['shift'])
+    cuffs = {side: scale * (lines[side]['cuff'] - [middle, 0.0, 0.0]) + shift for side in 'lr'}
+    # each arm runs from its shoulder joint to its cuff: the sleeve's own line, at the jacket's size, misses the shoulder
+    axes = {side: seams.unit(cuffs[side] - frames[side + 'bicep_g'][:3, 3]) for side in 'lr'}
+    record['armDegrees'] = {side: round(float(np.degrees(np.arccos(-axes[side][2]))), 1) for side in 'lr'}
+    frames = rest(nodes, bind, axes)
+    parts = moved_parts(parts, bind, frames)
+    fitted_vertices, weight, there, grown = fitted(placed, faces, cuffs, frames, parts)
+    record.update(grown)
+    bones, matrix = weights(narrowed(weight, fitted_vertices, there))
+    say('rigged', record)
+    return fitted_vertices, faces, frames, bones, matrix, {**record, 'bones': bones}
+
+
+def run(document, mesh, colours, raw, xatlas, output, body_pack, number, body='pmh0', say=lambda *_: None):
+    """Build a jacket on the robe slot for `body` as robe `number` into `output`: the record, also `robe.json`.
+
+    `<output>/ascii` gets the skinned model and its tint texture, `<output>/resources` the tint texture again, the
+    normal map and the material file; `robe.npz` keeps what `review` skins. The model stays ASCII: the
+    command-line compiler refuses skin meshes, and the client compiles them itself."""
+    import json
+    from pathlib import Path
+    from tools.headkit import gltf
+    from . import accessory, export, registry, texture
+    from . import bake as baking
+    require(document.get('accessory') == 'robe', 'A robe is built from a brief for the robe slot')
+    output = Path(output)
+    for made in (output / 'ascii', output / 'resources'):
+        made.mkdir(parents=True, exist_ok=True)
+    generated, faces, record = surface(mesh, say=say)
+    fitted_vertices, faces, frames, bones, matrix, fit_record = rig(generated, faces, body_pack, body, say)
+    field, levels = texture.open_field(colours)
+    raw_v, raw_f = gltf.positions(Path(raw))
+    fine, fine_levels = texture.normal_field(np.asarray(raw_v), np.asarray(raw_f))
+    del raw_v, raw_f
+    mapping, laid, uv, size = texture.laid_out(xatlas, fitted_vertices, faces, BUDGET['texture'])
+    src = baking.to_field(generated)[mapping]
+    rgb, covered, missed = texture.colour_map(uv, laid, src, lambda p: texture.read_field(field, levels, p), size)
+    relief, _, lost = texture.normal_map(uv, laid, src, export.vertex_normals(src, laid), fitted_vertices[mapping],
+                                         lambda p: texture.read_field(fine, fine_levels, p), size, added=np.zeros(len(laid), bool))
+    say(f'{size} px, covered {covered.mean():.0%}, no colour {missed}, no normal {lost}')
+    piece = {'v': fitted_vertices[mapping], 'f': laid, 'uv': uv, 'rgb': rgb, 'covered': covered, 'relief': relief, 'src': src}
+    tinted, colour_record = accessory.tints(piece, document)
+    name = registry.model_name(body, 'robe', number)
+    nodes = body_rig(body_pack, body)[0]
+    welded = mapping[laid]
+    text = model_text(name, body, nodes, body, frames, fitted_vertices, welded, uv[laid], bones, matrix)
+    (output / 'ascii' / (name + '.mdl')).write_text(text, encoding='cp1252', newline='\n')
+    for folder in ('ascii', 'resources'):
+        (output / folder / (name + '.plt')).write_bytes(export.tint(*tinted))
+    texture.write_relief(output / 'resources', name, relief)
+    np.savez_compressed(output / 'robe.npz', v=fitted_vertices, f=welded, matrix=matrix, bones=np.array(bones),
+                        **{'frame__' + key: np.asarray(value, float) for key, value in frames.items()})
+    failures = gates(fitted_vertices, welded, bones, matrix, nodes)
+    record = {'model': document['model'], 'body': body, 'number': number, 'models': {'robe': name}, 'surface': record, 'fit': fit_record,
+              'texels': int(size), **colour_record, 'gates': {'passed': not failures, 'failures': failures}}
+    (output / 'robe.json').write_text(json.dumps(record, indent=1) + '\n', encoding='utf-8', newline='\n')
+    return record
+
+
+REVIEW = (('pause1', 0.5), ('walk', 0.25), ('run', 0.25), ('conjure2', 0.5), ('conjure1', 0.5), ('1hslashl', 0.4),
+          ('sitchair', 0.5), ('kneelidle', 0.5))  # the clips a review draws, each at this share of its length
+SAMPLES = 12  # times each clip is sampled at in a review's stretch table
+
+
+def review(output, body_pack, folders, body='pmh0', sheet=None, worst=25):
+    """The jacket in `output` (`run`) skinned over every clip of `body`'s animation chain, as the client skins a
+    robe: {clip: (owner, the edges' 99.9th percentile stretch, the largest, at time)} for the `worst` clips, and
+    with `sheet`, a sheet of the `REVIEW` poses with the share of the jacket's vertices inside the body."""
+    from pathlib import Path
+    from tools.phenomorpher.phenomorpher.engine import anim_library, native_motion
+    from . import view
+    with np.load(Path(output) / 'robe.npz') as held:
+        vertices, faces, matrix, bones = held['v'], held['f'], held['matrix'], held['bones'].tolist()
+        frames = {key[len('frame__'):]: held[key] for key in held.files if key.startswith('frame__')}
+    blob = (Path(body_pack) / (body + '.mdl')).read_bytes()
+    models, _, chain = measure.animation_models(body, blob, [body_pack, *folders])
+    owners = anim_library.effective(chain, models)
+    nodes = models[body]['nodes']
+    bind = native_motion.sample(nodes)
+    skeleton_nodes = robe_nodes(nodes, frames, body)
+    parts = measure.body(body_pack, body)[1]
+
+    def keys(clip):
+        owner = owners[clip]['owner']
+        clip_data = models[owner]['clips'][clip]
+        return {(body if node == owner else node): row for node, row in clip_data['nodes'].items()}, clip_data
+
+    rows = {}
+    for clip, row in owners.items():
+        animated, data = keys(clip)
+        times = native_motion.sample_times(data)
+        found = (0.0, 0.0, 0.0)
+        for time in times[::max(1, len(times) // SAMPLES)]:
+            ratio = stretch(vertices, deform(vertices, bones, matrix, frames, native_motion.sample(skeleton_nodes, animated, time)), faces)
+            found = max(found, (float(np.percentile(ratio, 99.9)), float(ratio.max()), float(time)))
+        rows[clip] = (row['owner'], *(round(value, 3) for value in found))
+    table = dict(sorted(rows.items(), key=lambda item: -item[1][1])[:worst])
+    shares = {}
+    if sheet is not None:
+        images, labels = [], []
+        for clip, share in REVIEW:
+            if clip not in owners:
+                continue
+            animated, data = keys(clip)
+            time = share * float(data['length'])
+            posed = deform(vertices, bones, matrix, frames, native_motion.sample(skeleton_nodes, animated, time))
+            moved = native_motion.sample(nodes, animated, time)
+            body_parts = moved_parts(parts, bind, moved)
+            shares[clip] = round(float(inside(posed, body_parts, [name for name in body_parts if name[:4] not in ('hand', 'foot')]).mean()), 4)
+            drawn = {**{name: {'v': v, 'f': f} for name, (v, f) in body_parts.items()}, 'jacket': {'v': posed, 'f': faces}}
+            centre = np.asarray(moved['torso_g'], float)[:3, 3] + [0.0, 0.0, 0.1]
+            for direction in ('front', 'left'):
+                images.append(view.render(drawn, view.DIRECTIONS[direction], centre, 0.75, 400))
+                labels.append(f'{clip} {time:.2f} s {direction}: {shares[clip]:.1%} inside')
+        view.sheet(images, 4, sheet, labels, legend="the jacket grey, the body coloured; inside: the share of the jacket's vertices inside the body")
+    return {'stretch': table, 'inside': shares}

@@ -1,0 +1,179 @@
+import unittest
+
+import numpy as np
+
+from tools.armorkit import repose, robe
+
+
+def frame(position, rotation=None):
+    matrix = np.eye(4)
+    matrix[:3, 3] = position
+    if rotation is not None:
+        matrix[:3, :3] = rotation
+    return matrix
+
+
+def turned(axis, angle):
+    axis = np.asarray(axis, float) / np.linalg.norm(axis)
+    skew = np.array([[0.0, -axis[2], axis[1]], [axis[2], 0.0, -axis[0]], [-axis[1], axis[0], 0.0]])
+    return np.eye(3) + np.sin(angle) * skew + (1 - np.cos(angle)) * skew @ skew
+
+
+def arms():
+    """A body's skeleton cut down to its root, torso and two hanging arms."""
+    nodes = {'pmh0': {'parent': None}, 'rootdummy': {'parent': 'pmh0'}, 'torso_g': {'parent': 'rootdummy'}}
+    bind = {'pmh0': np.eye(4), 'rootdummy': frame([0.0, 0.0, 1.0]), 'torso_g': frame([0.0, 0.0, 1.2])}
+    for side, sign in (('l', -1), ('r', 1)):
+        for bone, parent, at in (('bicep_g', 'torso_g', [0.2 * sign, 0.0, 1.55]), ('forearm_g', 'bicep_g', [0.24 * sign, 0.0, 1.25]),
+                                 ('hand_g', 'forearm_g', [0.27 * sign, 0.0, 0.96])):
+            nodes[side + bone] = {'parent': parent if parent == 'torso_g' else side + parent}
+            bind[side + bone] = frame(at)
+    return nodes, bind
+
+
+class UnpinchedTest(unittest.TestCase):
+    def test_two_walls_joined_at_an_edge_are_parted_there_and_a_repeated_face_goes(self):
+        # two sheets crossing along the edge 0-1: four faces share it
+        vertices = np.array([[0.0, 0.0, 0.0], [1.0, 0.0, 0.0], [0.5, 1.0, 0.0], [0.5, -1.0, 0.0], [0.5, 0.0, 1.0], [0.5, 0.0, -1.0]])
+        faces = np.array([[0, 1, 2], [1, 0, 3], [0, 1, 4], [1, 0, 5], [0, 1, 2]])
+        out, parted, source = robe.unpinched(vertices, faces)
+        self.assertEqual(len(parted), 4)
+        edges = np.sort(np.concatenate([parted[:, [0, 1]], parted[:, [1, 2]], parted[:, [2, 0]]]), axis=1)
+        self.assertLessEqual(np.unique(edges, axis=0, return_counts=True)[1].max(), 2)
+        np.testing.assert_allclose(out, vertices[source])
+        self.assertEqual(len(out), 4 + 4)  # 2-5 are one each; 0 and 1 one per wall: each face is joined to the next round the edge
+
+    def test_a_crumb_apart_from_the_rest_goes(self):
+        vertices = np.array([[0.0, 0.0, 0.0], [1.0, 0.0, 0.0], [0.0, 1.0, 0.0], [5.0, 0.0, 0.0], [5.001, 0.0, 0.0], [5.0, 0.001, 0.0]])
+        kept, crumbs = robe.pieces(vertices, np.array([[0, 1, 2], [3, 4, 5]]))
+        np.testing.assert_array_equal(kept, [[0, 1, 2]])
+        self.assertEqual(crumbs, 1)
+
+
+class SeenTest(unittest.TestCase):
+    def test_a_piece_shut_inside_a_box_is_hidden_and_the_box_shows(self):
+        def box(size, at=0.0):
+            corners = np.array([[x, y, z] for x in (-size, size) for y in (-size, size) for z in (-size, size)]) + at
+            quads = [(0, 1, 3, 2), (4, 6, 7, 5), (0, 4, 5, 1), (2, 3, 7, 6), (0, 2, 6, 4), (1, 5, 7, 3)]
+            return corners, np.array([t for a, b, c, d in quads for t in ((a, b, c), (a, c, d))])
+        outer, outer_faces = box(0.2)
+        inner, inner_faces = box(0.02)
+        vertices = np.concatenate([outer, inner])
+        faces = np.concatenate([outer_faces, inner_faces + len(outer)])
+        shown = robe.seen(vertices, faces)
+        self.assertTrue(shown[:12].all())
+        self.assertFalse(shown[12:].any())
+        kept, record = robe.trimmed(vertices, faces)
+        self.assertEqual(len(kept), 12)
+        self.assertEqual(record['hiddenPieces'], 1)
+
+
+class NarrowedTest(unittest.TestCase):
+    def test_a_blend_over_the_shoulder_narrows_and_one_under_the_arm_stays(self):
+        there = {'shoulderl': np.array([-0.2, 0.0, 1.55]), 'elbowl': np.array([-0.3, 0.0, 1.27]), 'wristl': np.array([-0.4, 0.0, 1.0]),
+                 'shoulderr': np.array([0.2, 0.0, 1.55]), 'elbowr': np.array([0.3, 0.0, 1.27]), 'wristr': np.array([0.4, 0.0, 1.0])}
+        names = [name for name, _, _ in repose.BONES]
+        weight = np.zeros((len(names), 2))
+        weight[names.index('torso')] = 0.4
+        weight[names.index('upperl')] = 0.6
+        axis = repose.seams.unit(there['wristl'] - there['shoulderl'])
+        down = repose.seams.unit(np.array([0.0, 0.0, -1.0]) + axis[2] * axis)  # under the arm, square to it
+        over = there['shoulderl'] + 0.02 * axis - 0.06 * down  # the top of the shoulder
+        under = there['shoulderl'] + 0.02 * axis + 0.06 * down  # the armpit
+        out = robe.narrowed(weight, np.stack([over, under]), there)
+        self.assertGreater(out[names.index('upperl'), 0], 0.8)
+        self.assertAlmostEqual(out[names.index('upperl'), 1], 0.6, places=6)
+        np.testing.assert_allclose(out.sum(axis=0), 1.0)
+
+
+class RestTest(unittest.TestCase):
+    def test_each_arm_is_turned_about_its_shoulder_onto_the_sleeve_keeping_its_lengths(self):
+        nodes, bind = arms()
+        axes = {'l': repose.seams.unit(np.array([-0.5, 0.0, -1.0])), 'r': repose.seams.unit(np.array([0.5, 0.1, -1.0]))}
+        frames = robe.rest(nodes, bind, axes)
+        for side in 'lr':
+            shoulder = frames[side + 'bicep_g'][:3, 3]
+            np.testing.assert_allclose(shoulder, bind[side + 'bicep_g'][:3, 3])
+            np.testing.assert_allclose(repose.seams.unit(frames[side + 'hand_g'][:3, 3] - shoulder), axes[side], atol=1e-12)
+            for bone in ('forearm_g', 'hand_g'):
+                self.assertAlmostEqual(np.linalg.norm(frames[side + bone][:3, 3] - shoulder), np.linalg.norm(bind[side + bone][:3, 3] - shoulder))
+        np.testing.assert_allclose(frames['torso_g'], bind['torso_g'])
+
+
+class WeightsTest(unittest.TestCase):
+    def test_a_vertex_keeps_its_four_largest_bones_summing_to_one_and_the_neck_goes_to_the_torso(self):
+        names = [name for name, _, _ in repose.BONES]
+        weight = np.zeros((len(names), 2))
+        for name, share in (('torso', 0.3), ('neck', 0.25), ('upperl', 0.2), ('forel', 0.15), ('pelvis', 0.06), ('thighl', 0.04)):
+            weight[names.index(name), 0] = share
+        weight[names.index('pelvis'), 1] = 1.0
+        bones, matrix = robe.weights(weight)
+        self.assertNotIn('neck_g', bones)
+        row = dict(zip(bones, matrix[0]))
+        self.assertEqual(sum(value > 0 for value in row.values()), 4)
+        self.assertEqual(row.get('lthigh_g', 0.0), 0.0)
+        self.assertAlmostEqual(row['torso_g'], 0.55 / 0.96, places=3)
+        np.testing.assert_allclose(matrix.sum(axis=1), 1.0, atol=1e-9)
+
+
+class ModelTest(unittest.TestCase):
+    def test_the_skin_model_lists_the_skeleton_to_its_bones_and_a_weight_row_per_vertex(self):
+        nodes, bind = arms()
+        frames = robe.rest(nodes, bind, {'l': np.array([-0.4, 0.0, -0.9165]), 'r': np.array([0.4, 0.0, -0.9165])})
+        vertices = np.array([[0.0, 0.0, 1.3], [0.1, 0.0, 1.3], [0.0, 0.1, 1.3], [-0.25, 0.0, 1.4]])
+        faces = np.array([[0, 1, 2], [0, 2, 3]])
+        uvs = np.array([[[0.0, 0.0], [1.0, 0.0], [0.0, 1.0]], [[0.0, 0.0], [0.0, 1.0], [0.5, 0.5]]])
+        matrix = np.array([[1.0, 0.0], [1.0, 0.0], [1.0, 0.0], [0.4, 0.6]])
+        text = robe.model_text('pmh0_robe3010', 'pmh0', nodes, 'pmh0', frames, vertices, faces, uvs, ['torso_g', 'lbicep_g'], matrix)
+        self.assertIn('setsupermodel pmh0_robe3010 pmh0', text)
+        self.assertNotIn('rbicep_g', text)
+        self.assertNotIn('lforearm_g', text)
+        self.assertIn('node dummy rootdummy\n  parent pmh0_robe3010', text)
+        self.assertIn('  tverts 4', text)
+        self.assertIn('    lbicep_g 0.6000  torso_g 0.4000', text)
+        self.assertEqual(robe.gates(vertices, faces, ['torso_g', 'lbicep_g'], matrix, nodes), [])
+
+    def test_a_rest_frame_round_trips_through_its_axis_and_angle(self):
+        rotation = turned([0.3, -0.5, 0.8], 1.1)
+        axis = robe.axis_angle(rotation)
+        np.testing.assert_allclose(turned(axis[:3], axis[3]), rotation, atol=1e-12)
+        np.testing.assert_allclose(robe.axis_angle(np.eye(3)), 0.0)
+
+    def test_gates_name_a_neck_bone_too_many_bones_and_unbound_vertices(self):
+        nodes, _ = arms()
+        nodes['neck_g'] = {'parent': 'torso_g'}
+        matrix = np.array([[0.2, 0.2, 0.2, 0.2, 0.2], [0.0, 0.0, 0.0, 0.0, 0.0], [1.0, 0.0, 0.0, 0.0, 0.0]])
+        failures = robe.gates(np.zeros((3, 3)), np.array([[0, 1, 2]]), ['torso_g', 'neck_g', 'lbicep_g', 'rbicep_g', 'tail'], matrix, nodes)
+        self.assertTrue(any('more than 4' in text for text in failures))
+        self.assertTrue(any('follow no bone' in text for text in failures))
+        self.assertTrue(any(text.startswith('tail:') for text in failures))
+        self.assertTrue(any(text.startswith('neck_g: a robe') for text in failures))
+
+
+class DeformTest(unittest.TestCase):
+    def test_at_rest_the_skin_stays_and_a_turned_bone_carries_what_follows_it(self):
+        nodes, bind = arms()
+        frames = robe.rest(nodes, bind, {'l': np.array([-0.4, 0.0, -0.9165]), 'r': np.array([0.4, 0.0, -0.9165])})
+        vertices = np.array([[-0.3, 0.0, 1.3], [0.0, 0.0, 1.3]])
+        matrix = np.array([[1.0, 0.0], [0.0, 1.0]])
+        bones = ['lbicep_g', 'torso_g']
+        np.testing.assert_allclose(robe.deform(vertices, bones, matrix, frames, frames), vertices)
+        posed = dict(frames)
+        shoulder = frames['lbicep_g'][:3, 3]
+        lift = frame(shoulder, turned([0.0, 1.0, 0.0], 0.5)) @ frame(-shoulder)
+        posed['lbicep_g'] = lift @ frames['lbicep_g']
+        out = robe.deform(vertices, bones, matrix, frames, posed)
+        np.testing.assert_allclose(out[0], (lift @ np.r_[vertices[0], 1.0])[:3])
+        np.testing.assert_allclose(out[1], vertices[1])
+
+    def test_the_robe_nodes_rebuild_the_rest_frames_where_no_clip_keys_them(self):
+        from tools.phenomorpher.phenomorpher.engine import native_motion
+        nodes, bind = arms()
+        frames = robe.rest(nodes, bind, {'l': np.array([-0.4, 0.0, -0.9165]), 'r': np.array([0.4, 0.0, -0.9165])})
+        sampled = native_motion.sample(robe.robe_nodes(nodes, frames, 'pmh0'))
+        for name in nodes:
+            np.testing.assert_allclose(sampled[name], frames[name], atol=1e-9)
+
+
+if __name__ == '__main__':
+    unittest.main()
