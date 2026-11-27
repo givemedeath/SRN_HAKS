@@ -616,6 +616,16 @@ outfit has been seen on the Human male in the client:
 5. Then the female, the other 18 bodies (`cleanmodels variants` makes robe versions; unproven here), the
    `parts_robe` rows with their hide columns, publication with approval.
 
+2026-11-27, the user at step J2: the jacket is **rebuilt in Armorkit**, not run through `tools/robes`
+(offered: Armorkit prepares and tints it and the robe tools' v10 method rigs it). Its budget is **20,000
+triangles**, as the approved workwear pilot. What v10 taught is kept as the method: the A-pose mesh shipped as
+generated, on its own skeleton at the outfit's A-pose joints, weights set in that pose, elbows on the straight
+shoulder-wrist line, a skinned ASCII model (the CLI compiler refuses skin meshes; stock robes ship ASCII).
+
+J1 done: brief `street-casual-jacket`, reference v1 image-1 (v2's wider-arm wording moved the sleeves 5
+degrees and added grey cloth), geometry attempt 1 (Pixal3D, 243 s), export 1 at 173,524 faces as an open
+shell (no `--fill`: a solid would close the open front; solidity 0.011), appearance 1.
+
 The risk is stated plainly: the one robe built here, the trial's workwear, measured a worst stretch of 26.4
 times and 16.7 cm of penetration walking when its review was rerun on fixed code (docs/robes/results.md), and
 was approved in the client all the same. A jacket is shorter than that outfit and has no legs, which is the
