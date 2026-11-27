@@ -802,9 +802,10 @@ shirt or trim anywhere in this plan.
   the bare hands leave leather 1 free.
 * **Street Casual:** shirt cloth 1, trousers cloth 2, pocket flaps leather 1 (`"tint": "leather"`), boots
   leather 2. The belt's strap is leather 1 too, so the flaps take the belt's colour; its buckle stays metal 2.
-* **Open:** a jacket on the robe slot is coloured by the same six channels as the shirt under it, and both
-  were to differ (jacket cloth 1, shirt metal 1). With metal reserved, the jacket and the shirt share cloth 1
-  unless the jacket takes leather 1. To settle at step J.
+* **Settled 2026-11-27 (user):** a jacket's channels follow its own materials by the convention: its main
+  cloth on cloth 1, a second cloth on cloth 2, leather and metal as its materials are. That the shirt under it
+  is cloth 1 too does not matter, since each part is coloured on its own in the game ("please remember that
+  we have per part coloring capability"). Street Casual's jacket is the v2 design, numbered robe 3010.
 
 2026-11-25, the user: "we are going to need to increase our poly counts further as well. Double them please".
 `bake.BUDGET`: chest 16,000, other slots 5,800, a whole outfit 80,000 (plan.md, Budgets). The accessory's

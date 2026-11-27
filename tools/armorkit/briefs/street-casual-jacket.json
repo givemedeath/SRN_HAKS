@@ -1,0 +1,61 @@
+{
+ "schemaVersion": 1,
+ "kind": "srn-armorkit-brief",
+ "model": "street-casual-jacket",
+ "accessory": "robe",
+ "wear": 0.5,
+ "materials": [
+  {
+   "name": "jacket",
+   "kind": "cloth",
+   "channel": 1,
+   "colour": [
+    120,
+    170,
+    230
+   ],
+   "suggested": [
+    38,
+    38,
+    42
+   ],
+   "look": "BRIGHT LIGHT SKY BLUE cloth, a saturated baby blue (hex #78AAE6)",
+   "wears": "the jacket: a thick, oversized, hip-length street jacket worn open down the front, its two front edges hanging straight and a hand apart, with a broad turned-down collar, a large flap pocket low on each front, and two long, wide sleeves ending in close cuffs. Blue all over but for its yellow bands and its grey zip."
+  },
+  {
+   "name": "panels",
+   "kind": "cloth",
+   "channel": 2,
+   "colour": [
+    240,
+    210,
+    70
+   ],
+   "suggested": [
+    140,
+    36,
+    32
+   ],
+   "look": "BRIGHT LEMON YELLOW cloth (hex #F0D246)",
+   "wears": "the bold colour blocks: one broad band, a hand wide, right round the middle of each upper sleeve, and the flap of each of the two front pockets."
+  },
+  {
+   "name": "zip",
+   "kind": "metal",
+   "channel": 2,
+   "colour": [
+    95,
+    100,
+    108
+   ],
+   "suggested": [
+    120,
+    120,
+    124
+   ],
+   "look": "DARK STEEL GREY metal, plain dull gunmetal (hex #5F646C)",
+   "wears": "the metal fittings: the chunky open zip running down each front edge of the jacket, and one round snap on each pocket flap. All of them grey steel."
+  }
+ ],
+ "prompt": "Product image of one thick street jacket for a near-future city dweller, shown by itself in an A-pose: the jacket alone, floating in the air with nobody wearing it and nothing under it. The image holds the jacket alone on a plain white background.\n\nPose, the most important thing in this image: a strict A-pose, like a 3D character model sheet. The two long sleeves are straight tubes that stick far out sideways and downward, each one a full 45 degrees away from the body, halfway between hanging down and held level, each running the whole length of the arm to the wrist and ending in a plain close cuff, an empty opening. Each cuff is far out to the side, well outside the jacket's hem, as far from the jacket's side as the jacket is wide at the hem. Between each sleeve and the jacket's sides there is a wide empty wedge of white background that starts right at the armpit; the whole underside of each sleeve from armpit to cuff shows against white. The jacket hangs open down the front, its two fronts straight and a hand apart from the collar to the hem, and between them the jacket is empty: the inside of its back shows there, plain blue, with nothing else in it. The collar and the hem are empty openings.\n\n{materials}\nThe grey steel zip and snaps are clearly greyer and darker than the blue jacket. Every part of the jacket is one of these three colours: the pockets themselves are blue like the jacket, only their flaps yellow.\n\nThe look is heavy, practical streetwear, busy with detail: a thick, oversized, hard-wearing jacket with pockets, flaps, raised seams and stitched panels. Every detail is thick and chunky, sculpted in relief and big enough to see from across a street. Smooth clean surfaces like a painted sculpt: each part one flat colour, clean and new, cloth with large soft folds, clean edges between parts. The jacket is this and nothing else, with no lettering: no shirt, no trousers, no hood, no gloves.\n\nCamera: straight front view, camera level with the chest, long lens with almost no perspective. The jacket stands upright and symmetrical.\n\nSoft even studio lighting with gentle shading that shows the forms, the whole jacket in frame from collar to hem and from cuff to cuff with margin on all sides, plain white background."
+}
