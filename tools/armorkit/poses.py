@@ -75,7 +75,7 @@ def slot_of(token):
     return found[0]
 
 
-def entries(slots, number, tier):
+def entries(slots, number, tier, hide=()):
     """Registry entries for an outfit baked under `number` at `tier`, one per slot it fills, checked.
 
     A number in a family's thousand is that family's and names a set and a group (`registry.validate_part`):
@@ -89,8 +89,10 @@ def entries(slots, number, tier):
             'badge': None, 'bodies': list(registry.BODIES), 'mesh': 'rigid'}
     # a neck part is headgear here: the one kind of neck part the kit makes so far (`headgear.fit`), skinned to the head
     neck = {'neckCategory': 'headgear', 'coverage': {'skin': True, 'headgear': True}, 'mesh': 'skinned', 'channels': ['skin', *CHANNELS]}
+    # a robe is a jacket, one skinned model, and hides the body parts its sleeves cover (`robe.HIDE`)
+    robe = {'mesh': 'skinned', 'hide': list(hide)}
     parts = [{**base, 'slot': slot, 'number': number, 'genderedCut': slot == 'chest', 'tiers': {joint: seams.at(tier, joint) for joint in registry.SLOT_JOINTS[slot]},
-              **(neck if slot == 'neck' else {})} for slot in slots]
+              **(neck if slot == 'neck' else {}), **(robe if slot == 'robe' else {})} for slot in slots]
     return registry.validate({'schemaVersion': 1, 'kind': registry.KIND, 'parts': parts})
 
 
@@ -112,7 +114,8 @@ def spec(bake_output, output, stock, haks, tlk=None, preset='body', without=(), 
     bake_output, output = Path(bake_output), Path(output)
     record = json.loads((bake_output / 'bake.json').read_text(encoding='utf-8'))
     models = record['models']
-    require(record.get('compiled') == len(models),
+    # a skinned robe ships as ASCII, as the stock robes do: the command-line compiler refuses skin meshes
+    require(record.get('compiled', 0) + len(record.get('ascii', ())) == len(models),
             f'{bake_output} holds models that were not compiled: bake it with --nwn-root first')
     slots = sorted({slot_of(token) for token in models})
     for slot in slots:
@@ -122,7 +125,7 @@ def spec(bake_output, output, stock, haks, tlk=None, preset='body', without=(), 
     require(all(slot in slots for slot in without), f'An actor can go without only a slot the outfit fills: {", ".join(slots)}')
     require(not set(under) & set(slots), f'The bake fills {sorted(set(under) & set(slots))} itself: nothing else is worn there')
     require(not output.exists(), f'The client check is built into a fresh folder; this one exists: {output}')
-    checked = entries(slots, record['number'], record['tier'])  # everything is checked and read before the folder is made
+    checked = entries(slots, record['number'], record['tier'], record.get('hide', ()))  # everything is checked and read before the folder is made
     given = {table: (Path(stock) / (table + '.2da')).read_bytes().decode('cp1252') for table in registry.TABLES}
     live = {table: text for table, text in tables.generate_all(given, checked).items() if tables.check(table, text, checked, given[table])['live']}
     resources = output / 'resources'

@@ -43,6 +43,7 @@
    "name": "zip",
    "kind": "metal",
    "channel": 2,
+   "small": true,
    "colour": [
     95,
     100,

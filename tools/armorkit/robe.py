@@ -45,6 +45,8 @@ CLEARANCE = 0.02  # metres: the jacket stands this far outside the body, over a 
 FOLLOWS = ('pelvis', 'torso', 'neck', 'thigh', 'upper', 'fore')  # the bones of `repose.BONES` a jacket's vertex may follow
 LAST_SHIFT = 0.006  # metres the surface may move in the last reductions (`reduce`'s `shift`, else 4 mm): the street jacket stopped at 21,538
 SHARP = 4.0  # how much narrower a blend is over the shoulder and round the outer elbow (`narrowed`)
+HIDE = ('BICEPR', 'BICEPL', 'FORER', 'FOREL')  # the parts a jacket's sleeves cover; the chest stays, an open jacket shows the shirt
+TIER = 2  # the tier a robe's record names for the fixture's tables: it ends on no joint of the seam contract
 INFLUENCES = 4  # bones a vertex follows at most (the client's limit)
 DECIMALS = 4
 
@@ -641,7 +643,23 @@ def run(document, mesh, colours, raw, xatlas, output, body_pack, number, body='p
     record = {'model': document['model'], 'body': body, 'number': number, 'models': {'robe': name}, 'surface': record, 'fit': fit_record,
               'texels': int(size), **colour_record, 'gates': {'passed': not failures, 'failures': failures}}
     (output / 'robe.json').write_text(json.dumps(record, indent=1) + '\n', encoding='utf-8', newline='\n')
+    fixture_record(output, record)
     return record
+
+
+def fixture_record(output, record):
+    """Write `<output>/bake.json`, what `poses` builds a client check from, for a robe `run` built, and put its
+    ASCII model with its resources: the client compiles a skin mesh itself, and a robe hides the parts under
+    its sleeves (`HIDE`)."""
+    import json
+    import shutil
+    from pathlib import Path
+    output, name = Path(output), record['models']['robe']
+    shutil.copyfile(output / 'ascii' / (name + '.mdl'), output / 'resources' / (name + '.mdl'))
+    bake = {'model': record['model'], 'body': record['body'], 'number': record['number'], 'tier': TIER, 'models': record['models'],
+            'compiled': 0, 'ascii': ['robe'], 'hide': list(HIDE), 'gates': record['gates']}
+    (output / 'bake.json').write_text(json.dumps(bake, indent=1) + '\n', encoding='utf-8', newline='\n')
+    return bake
 
 
 REVIEW = (('pause1', 0.5), ('walk', 0.25), ('run', 0.25), ('conjure2', 0.5), ('conjure1', 0.5), ('1hslashl', 0.4),
