@@ -48,7 +48,7 @@ node trimesh Object292
   Specular 0.0 0.0 0.0 
   shininess 1
   center 0.0 200.0 0.0 
-  bitmap tsw01_wall09a
+  bitmap sxs01_wall09a
   verts 9
     1.45 2.5 0.0
     1.75 4.0 0.0
@@ -99,7 +99,7 @@ node trimesh Plane230
   Specular 0.0 0.0 0.0 
   shininess 1
   center 0.0 0.0 0.0 
-  bitmap tsw01_floor01
+  bitmap sxs01_floor01
   verts 20
     -5.0 5.0 0.0
     -5.0 2.5 0.0
@@ -221,7 +221,7 @@ node trimesh Line191
   Specular 0.0 0.0 0.0 
   shininess 1
   center 0.5 0.0 0.0 
-  bitmap tsw01_pipe03
+  bitmap sxs01_pipe03
   verts 6
     1.81 0.0 -0.05
     -1.8 0.0 -0.05
@@ -267,7 +267,7 @@ node trimesh Line221
   Specular 0.0 0.0 0.0 
   shininess 1
   center 0.0 0.0 0.0 
-  bitmap tsw01_pipe03
+  bitmap sxs01_pipe03
   verts 6
     0.5 1.95 -0.05
     -0.5 -1.95 -0.05
@@ -313,7 +313,7 @@ node trimesh Object1211
   Specular 0.0 0.0 0.0 
   shininess 1
   center -50.0 0.0 0.0 
-  bitmap tsw01_Npipe1
+  bitmap sxs01_npipe1
   verts 4
     -1.25 0.0 -1.0
     -1.25 0.0 1.0
@@ -349,7 +349,7 @@ node trimesh Line126
   Specular 0.0 0.0 0.0 
   shininess 1
   center 0.0 0.0 0.0 
-  bitmap tsw01_Mfen
+  bitmap sxs01_mfen
   verts 6
     2.45 1.95 -0.5
     -1.45 1.95 -0.5
@@ -397,7 +397,7 @@ node trimesh Cylinder519
   Specular 0.0 0.0 0.0 
   shininess 1
   center 0.0 -30.5 -29.5 
-  bitmap tsw01_Npipe1
+  bitmap sxs01_npipe1
   verts 24
     0.44 0.46 -1.44
     0.22 0.53 -0.3
@@ -511,7 +511,7 @@ node trimesh Cylinder08
   Specular 0.0 0.0 0.0 
   shininess 1
   center 0.0 0.0 0.0 
-  bitmap tsw01_Npipe1
+  bitmap sxs01_npipe1
   verts 12
     0.47 0.0 -1.35
     0.22 0.38 1.35
@@ -575,7 +575,7 @@ node trimesh Mesh1485
   Specular 0.0 0.0 0.0 
   shininess 1
   center 0.0 0.0 0.0 
-  bitmap tsw01_pillar1a
+  bitmap sxs01_pillar1a
   verts 24
     0.51 0.29 -0.15
     0.29 0.51 -0.15
@@ -682,7 +682,7 @@ node trimesh Line214
   Specular 0.0 0.0 0.0 
   shininess 1
   center -255.0 0.0 -90.0 
-  bitmap tsw01_wall09b
+  bitmap sxs01_wall09b
   verts 17
     -0.2 0.15 -0.15
     -5.2 0.15 -3.15
@@ -784,7 +784,7 @@ node trimesh Object1209
   Specular 0.0 0.0 0.0 
   shininess 1
   center 0.0 0.0 0.0 
-  bitmap tsw01_wall09b
+  bitmap sxs01_wall09b
   verts 12
     0.15 0.15 -0.35
     0.15 0.15 -0.75
@@ -866,7 +866,7 @@ node trimesh Mesh1488
   Specular 0.0 0.0 0.0 
   shininess 1
   center 0.0 0.0 0.0 
-  bitmap tsw01_pillar1a
+  bitmap sxs01_pillar1a
   verts 24
     0.86 0.5 -0.15
     0.5 0.86 -0.15
@@ -973,7 +973,7 @@ node trimesh Object1210
   Specular 0.0 0.0 0.0 
   shininess 1
   center -0.5 -170.0 0.0 
-  bitmap tsw01_Npipe1
+  bitmap sxs01_npipe1
   verts 18
     -1.28 -0.2 0.35
     -1.28 -0.2 -0.65
@@ -1091,7 +1091,7 @@ node trimesh Line217
   Specular 0.0 0.0 0.0 
   shininess 1
   center -350.0 0.0 0.0 
-  bitmap tsw01_pillar3
+  bitmap sxs01_pillar3
   verts 16
     -1.5 2.0 -1.5
     -1.5 2.0 1.5
@@ -1166,7 +1166,7 @@ node trimesh Object312
   Specular 0.0 0.0 0.0 
   shininess 1
   center -257.0 0.0 140.0 
-  bitmap tsw01_pillar1a
+  bitmap sxs01_pillar1a
   verts 42
     -5.07 1.15 0.2
     -5.07 1.15 -0.1
@@ -1354,7 +1354,7 @@ node trimesh Line199
   Specular 0.0 0.0 0.0 
   shininess 1
   center 0.0 0.0 0.0 
-  bitmap tsw01_wall03
+  bitmap sxs01_wall03
   verts 7
     1.5 -1.05 0.0
     -1.5 -3.25 0.0
@@ -1440,7 +1440,7 @@ node trimesh Object521
   Specular 0.0 0.0 0.0 
   shininess 1
   center -50.0 0.0 0.0 
-  bitmap tsw01_pillar3
+  bitmap sxs01_pillar3
   verts 8
     -1.25 0.15 -1.0
     -1.25 0.15 1.0
@@ -1488,7 +1488,7 @@ node trimesh Cylinder02
   Specular 0.0 0.0 0.0 
   shininess 1
   center 0.0 0.0 -600.0 
-  bitmap tsw01_Npipe1
+  bitmap sxs01_npipe1
   verts 12
     0.79 0.0 -7.1
     0.39 0.68 -4.9
@@ -1552,7 +1552,7 @@ node trimesh Object705
   Specular 0.0 0.0 0.0 
   shininess 1
   center 0.0 0.0 360.0 
-  bitmap tsw01_Npipe1
+  bitmap sxs01_npipe1
   verts 12
     0.39 0.68 12.1
     0.79 0.0 12.1
@@ -1680,7 +1680,7 @@ node trimesh Box130
   Specular 0.0 0.0 0.0 
   shininess 1
   center 0.0 3.0 32.5 
-  bitmap tsw01_wallm01
+  bitmap sxs01_wallm01
   verts 6
     0.0 -0.17 0.29
     0.23 0.23 0.66

@@ -586,7 +586,7 @@ beginmodelgeom sxc01_q04_01
         alphaStart 0
         alphaMid 0
         alphaEnd 1
-        colorStart 0.537255 0.337255 0.266667
+        colorStart 0.3 0.31 0.33
         colorMid 0 0 0
         colorEnd 0 0 0
         sizeStart 0.5

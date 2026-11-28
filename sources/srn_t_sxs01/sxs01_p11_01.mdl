@@ -48,7 +48,7 @@ node trimesh Mesh510
   Specular 0.0 0.0 0.0 
   shininess 1
   center 0.0 -0.5 0.0 
-  bitmap tsw01_wall08
+  bitmap sxs01_wall08
   verts 27
     0.6 -0.63 -2.0
     0.75 -0.63 -1.4
@@ -155,7 +155,7 @@ node trimesh Box08
   Specular 0.0 0.0 0.0 
   shininess 1
   center 0.0 0.0 0.0 
-  bitmap tsw01_wall08
+  bitmap sxs01_wall08
   verts 17
     4.0 0.0 -1.0
     2.5 0.0 -1.0
@@ -239,7 +239,7 @@ node trimesh Object131
   Specular 0.0 0.0 0.0 
   shininess 1
   center 0.0 0.0 0.0 
-  bitmap tsw01_wall09a
+  bitmap sxs01_wall09a
   verts 4
     -0.42 0.97 0.0
     -0.42 -0.97 0.0
@@ -275,7 +275,7 @@ node trimesh Object525
   Specular 0.0 0.0 0.0 
   shininess 1
   center 0.5 -1.0 0.5 
-  bitmap tsw01_wall08
+  bitmap sxs01_wall08
   verts 18
     -0.22 -0.04 1.38
     0.23 -0.04 1.38
@@ -374,7 +374,7 @@ node trimesh Object133
   Specular 0.0 0.0 0.0 
   shininess 1
   center 0.0 0.0 0.5 
-  bitmap tsw01_wall09a
+  bitmap sxs01_wall09a
   verts 18
     -0.3 1.16 1.72
     0.0 1.16 1.72
@@ -464,7 +464,7 @@ node trimesh Object132
   Specular 0.0 0.0 0.0 
   shininess 1
   center 0.0 0.0 44.0 
-  bitmap tsw01_metal04
+  bitmap sxs01_metal04
   verts 9
     0.0 1.97 1.32
     -0.3 1.26 1.81
@@ -519,7 +519,7 @@ node trimesh Mesh271
   Specular 0.0 0.0 0.0 
   shininess 1
   center 0.0 -33.0 29.0 
-  bitmap tsw01_pillar01
+  bitmap sxs01_pillar01
   verts 43
     -2.5 -2.23 -0.01
     0.0 -2.23 -0.01
@@ -783,7 +783,7 @@ node trimesh Mesh338
   Specular 0.0 0.0 0.0 
   shininess 1
   center 0.0 -0.5 -100.0 
-  bitmap tsw01_pillar01
+  bitmap sxs01_pillar01
   verts 16
     -0.5 -1.13 0.5
     0.5 -1.13 0.5
@@ -859,7 +859,7 @@ node trimesh Mesh496
   Specular 0.0 0.0 0.0 
   shininess 1
   center 0.0 0.0 0.0 
-  bitmap tsw01_wall09
+  bitmap sxs01_wall09
   verts 14
     0.6 -2.83 -0.75
     0.6 -2.83 0.25
@@ -926,7 +926,7 @@ node trimesh Object524
   Specular 0.0 0.0 0.0 
   shininess 1
   center 0.5 -1.0 0.0 
-  bitmap tsw01_wall09b
+  bitmap sxs01_wall09b
   verts 10
     -0.22 1.21 -0.45
     -0.22 -1.29 -0.45
@@ -982,7 +982,7 @@ node trimesh Mesh515
   Specular 0.0 0.0 0.0 
   shininess 1
   center 0.0 -0.5 0.0 
-  bitmap tsw01_wall08
+  bitmap sxs01_wall08
   verts 20
     0.58 -0.63 -2.0
     0.77 -0.63 -1.4
@@ -1068,7 +1068,7 @@ node trimesh Mesh275
   Specular 0.0 0.0 0.0 
   shininess 1
   center 0.0 0.0 0.5 
-  bitmap tsw01_wall09
+  bitmap sxs01_wall09
   verts 14
     -0.42 -0.97 -0.06
     -0.42 -0.97 -0.56
@@ -1140,7 +1140,7 @@ node trimesh Mesh570
   Specular 0.0 0.0 0.0 
   shininess 1
   center 1.0 0.0 43.0 
-  bitmap tsw01_metal04
+  bitmap sxs01_metal04
   verts 9
     -0.29 1.26 1.91
     0.01 1.26 1.44
@@ -1192,7 +1192,7 @@ node trimesh Mesh346
   Specular 0.0 0.0 0.0 
   shininess 1
   center 0.0 -0.5 -100.0 
-  bitmap tsw01_pillar01
+  bitmap sxs01_pillar01
   verts 15
     -0.5 1.12 0.5
     -0.5 -1.13 0.5
@@ -1317,7 +1317,7 @@ node trimesh Mesh265
   Specular 0.0 0.0 0.0 
   shininess 1
   center 0.0 0.0 0.0 
-  bitmap tsw01_floor01
+  bitmap sxs01_floor01
   verts 34
     -5.0 -1.25 0.0
     -5.0 -3.75 0.0
@@ -1446,7 +1446,7 @@ node trimesh Mesh273
   Specular 0.0 0.0 0.0 
   shininess 1
   center 33.5 -66.5 -99.0 
-  bitmap tsw01_wall09a
+  bitmap sxs01_wall09a
   verts 21
     1.01 -2.64 -2.95
     0.41 -2.64 -2.42
@@ -1549,7 +1549,7 @@ node trimesh Mesh276
   Specular 0.0 0.0 0.0 
   shininess 1
   center 0.5 -1.0 0.0 
-  bitmap tsw01_wall09b
+  bitmap sxs01_wall09b
   verts 10
     -0.22 -1.29 -0.45
     0.23 -1.29 -0.45
@@ -1605,7 +1605,7 @@ node trimesh Mesh402
   Specular 0.0 0.0 0.0 
   shininess 1
   center 0.0 62.5 20.0 
-  bitmap tsw01_wall09b
+  bitmap sxs01_wall09b
   verts 12
     2.5 1.25 0.2
     2.5 0.0 0.2
@@ -1664,7 +1664,7 @@ node trimesh Mesh274
   Specular 0.0 0.0 0.0 
   shininess 1
   center 0.5 -1.0 0.5 
-  bitmap tsw01_wall08
+  bitmap sxs01_wall08
   verts 18
     0.23 -0.04 1.38
     0.23 1.21 1.38
@@ -1759,7 +1759,7 @@ node trimesh Mesh279
   Specular 0.0 0.0 0.0 
   shininess 1
   center 0.0 0.0 0.5 
-  bitmap tsw01_wall09a
+  bitmap sxs01_wall09a
   verts 16
     0.0 1.16 1.72
     0.3 1.16 1.72
@@ -1840,7 +1840,7 @@ node trimesh Mesh403
   Specular 0.0 0.0 0.0 
   shininess 1
   center 0.0 0.0 -25.0 
-  bitmap tsw01_wall09a
+  bitmap sxs01_wall09a
   verts 7
     -0.3 0.71 0.0
     -0.6 0.71 0.0
@@ -1885,7 +1885,7 @@ node trimesh Mesh405
   Specular 0.0 0.0 0.0 
   shininess 1
   center -17.0 -56.5 -55.0 
-  bitmap tsw01_wall09a
+  bitmap sxs01_wall09a
   verts 21
     0.13 -2.54 -2.51
     0.13 -2.54 -1.51
@@ -2104,7 +2104,7 @@ node trimesh Object1089
   Specular 0.0 0.0 0.0 
   shininess 1
   center 0.0 0.0 0.0 
-  bitmap tsw01_wall09b
+  bitmap sxs01_wall09b
   verts 18
     2.5 -1.25 -0.2
     2.5 -1.25 0.2

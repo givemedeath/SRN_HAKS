@@ -41,7 +41,7 @@ beginmodelgeom sxc01_c04_01
         alphaStart 0
         alphaMid 0
         alphaEnd 1
-        colorStart 0.537255 0.337255 0.266667
+        colorStart 0.3 0.31 0.33
         colorMid 0 0 0
         colorEnd 0 0 0
         sizeStart 0.5
@@ -124,7 +124,7 @@ beginmodelgeom sxc01_c04_01
         alphaStart 0
         alphaMid 0
         alphaEnd 1
-        colorStart 0.537255 0.337255 0.266667
+        colorStart 0.3 0.31 0.33
         colorMid 0 0 0
         colorEnd 0 0 0
         sizeStart 0.5
@@ -185,13 +185,13 @@ beginmodelgeom sxc01_c04_01
         diffuse 1 1 1
         specular 0 0 0
         shininess 1
-        bitmap tib01_lava
+        bitmap sxc01_seep
         render 1
         shadow 0
         beaming 0
         transparencyhint 0
         alpha 1
-        selfillumcolor 0.607843 0.607843 0.607843
+        selfillumcolor 0.0 0.0 0.0
         tilefade 1
         rotatetexture 0
         verts 12
@@ -262,13 +262,13 @@ beginmodelgeom sxc01_c04_01
         diffuse 1 1 1
         specular 0 0 0
         shininess 1
-        bitmap tib01_lava
+        bitmap sxc01_seep
         render 1
         shadow 0
         beaming 0
         transparencyhint 0
         alpha 1
-        selfillumcolor 0.607843 0.607843 0.607843
+        selfillumcolor 0.0 0.0 0.0
         rotatetexture 0
         verts 9
             -0.1 -0.19 -0.78
@@ -327,13 +327,13 @@ beginmodelgeom sxc01_c04_01
         diffuse 1 1 1
         specular 0 0 0
         shininess 1
-        bitmap tib01_lava
+        bitmap sxc01_seep
         render 1
         shadow 0
         beaming 0
         transparencyhint 0
         alpha 1
-        selfillumcolor 0.607843 0.607843 0.607843
+        selfillumcolor 0.0 0.0 0.0
         rotatetexture 0
         verts 24
             0.21 0.04 0.45
@@ -467,13 +467,13 @@ beginmodelgeom sxc01_c04_01
         diffuse 1 1 1
         specular 0 0 0
         shininess 1
-        bitmap tib01_lava
+        bitmap sxc01_seep
         render 1
         shadow 0
         beaming 0
         transparencyhint 0
         alpha 1
-        selfillumcolor 0.607843 0.607843 0.607843
+        selfillumcolor 0.0 0.0 0.0
         rotatetexture 0
         verts 80
             1.64 1.42 0.46
@@ -875,7 +875,7 @@ beginmodelgeom sxc01_c04_01
         diffuse 1 1 1
         specular 0.05 0.05 0.05
         shininess 26
-        bitmap tib_ground
+        bitmap sxc01_ground
         render 1
         shadow 0
         beaming 0
@@ -1022,13 +1022,13 @@ beginmodelgeom sxc01_c04_01
         diffuse 1 1 1
         specular 0 0 0
         shininess 1
-        bitmap tib01_lava
+        bitmap sxc01_seep
         render 1
         shadow 0
         beaming 0
         transparencyhint 0
         alpha 1
-        selfillumcolor 0.607843 0.607843 0.607843
+        selfillumcolor 0.0 0.0 0.0
         rotatetexture 0
         verts 20
             -0.29 -1.73 -1.5
@@ -1134,13 +1134,13 @@ beginmodelgeom sxc01_c04_01
         diffuse 1 1 1
         specular 0 0 0
         shininess 1
-        bitmap tib01_lava
+        bitmap sxc01_seep
         render 1
         shadow 0
         beaming 0
         transparencyhint 0
         alpha 1
-        selfillumcolor 0.607843 0.607843 0.607843
+        selfillumcolor 0.0 0.0 0.0
         tilefade 1
         rotatetexture 0
         verts 4
@@ -1697,7 +1697,7 @@ beginmodelgeom sxc01_c04_01
         diffuse 1 1 1
         specular 0.05 0.05 0.05
         shininess 26
-        bitmap tib01_drips
+        bitmap sxc01_drips
         render 1
         shadow 1
         beaming 0
@@ -1913,7 +1913,7 @@ beginmodelgeom sxc01_c04_01
         diffuse 1 1 1
         specular 0.05 0.05 0.05
         shininess 26
-        bitmap tib01_wallbase
+        bitmap sxc01_wallbase
         render 1
         shadow 1
         beaming 0
@@ -1984,7 +1984,7 @@ beginmodelgeom sxc01_c04_01
         diffuse 1 1 1
         specular 0.05 0.05 0.05
         shininess 26
-        bitmap tib01_wallbase
+        bitmap sxc01_wallbase
         render 1
         shadow 1
         beaming 0
@@ -2177,7 +2177,7 @@ beginmodelgeom sxc01_c04_01
         diffuse 1 1 1
         specular 0.05 0.05 0.05
         shininess 26
-        bitmap tib01_wallbase
+        bitmap sxc01_wallbase
         render 1
         shadow 1
         beaming 0
@@ -2585,7 +2585,7 @@ beginmodelgeom sxc01_c04_01
         diffuse 1 1 1
         specular 0.05 0.05 0.05
         shininess 26
-        bitmap tib01_border
+        bitmap sxc01_border
         render 1
         shadow 0
         beaming 0
@@ -2914,7 +2914,7 @@ beginmodelgeom sxc01_c04_01
         diffuse 1 1 1
         specular 0.05 0.05 0.05
         shininess 26
-        bitmap tib01_border
+        bitmap sxc01_border
         render 1
         shadow 0
         beaming 0
@@ -3012,7 +3012,7 @@ beginmodelgeom sxc01_c04_01
         diffuse 1 1 1
         specular 0.05 0.05 0.05
         shininess 26
-        bitmap tib01_border
+        bitmap sxc01_border
         render 1
         shadow 0
         beaming 0

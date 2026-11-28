@@ -126,7 +126,7 @@ class Retexture(unittest.TestCase):
             self.assertEqual(retexture.write(repo, 't', lava, repo / 'lava', shared=['u']), {'t_a01': {'copies': {'sign': 'sxc_sign'}, 'dark': ['lamp']}})
 
     def test_the_caverns_and_sewers_draw_copies_their_material_spec_makes(self):  # srx02 release D: no base-game texture changed in place
-        materials = json.loads((REPO / 'docs' / 'tilesets' / 'srx02' / 'materials-d.json').read_text(encoding='utf-8'))['textures']
+        materials = {name: how for tileset in ('sxc01', 'sxs01') for name, how in json.loads((REPO / 'docs' / 'tilesets' / tileset / 'materials.json').read_text(encoding='utf-8'))['textures'].items()}
         made = {name: how['copy'] for name, how in materials.items()}
         listed = {}
         for tileset in ('sxc01', 'sxs01'):

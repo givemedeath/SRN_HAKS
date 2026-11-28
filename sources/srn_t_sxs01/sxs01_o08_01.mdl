@@ -48,7 +48,7 @@ node trimesh Mesh728
   Specular 0.0 0.0 0.0 
   shininess 1
   center 0.0 0.0 -1.0 
-  bitmap tsw01_grate01
+  bitmap sxs01_grate01
   verts 11
     -2.5 0.0 -0.01
     -2.5 -0.65 -0.01
@@ -105,7 +105,7 @@ node trimesh Object520
   Specular 0.0 0.0 0.0 
   shininess 1
   center 0.5 -0.5 0.0 
-  bitmap tsw01_Npipe3
+  bitmap sxs01_npipe3
   verts 12
     -0.39 0.0 0.0
     0.0 0.39 0.0
@@ -165,7 +165,7 @@ node trimesh Cylinder370
   Specular 0.0 0.0 0.0 
   shininess 1
   center 0.5 -0.5 0.5 
-  bitmap tsw01_Npipe1
+  bitmap sxs01_npipe1
   verts 24
     0.0 -0.51 -0.07
     0.2 -0.35 0.08
@@ -265,7 +265,7 @@ node trimesh Object519
   Specular 0.0 0.0 0.0 
   shininess 1
   center 0.5 -0.5 0.0 
-  bitmap tsw01_Npipe3
+  bitmap sxs01_npipe3
   verts 12
     0.4 0.0 0.0
     0.0 -0.4 0.0
@@ -325,7 +325,7 @@ node trimesh Cylinder371
   Specular 0.0 0.0 0.0 
   shininess 1
   center 0.5 -0.5 0.5 
-  bitmap tsw01_Npipe1
+  bitmap sxs01_npipe1
   verts 24
     0.0 0.5 -0.07
     -0.19 0.34 0.08
@@ -425,7 +425,7 @@ node trimesh Loft157
   Specular 0.0 0.0 0.0 
   shininess 1
   center 0.0 -86.0 -36.5 
-  bitmap tsw01_Npipe1
+  bitmap sxs01_npipe1
   verts 24
     0.0 0.54 -1.26
     -0.29 0.37 -1.26
@@ -654,7 +654,7 @@ node trimesh Plane25
   Specular 0.0 0.0 0.0 
   shininess 1
   center 272.0 -285.0 0.0 
-  bitmap tsw01_floor01
+  bitmap sxs01_floor01
   verts 42
     -2.28 -5.35 0.05
     -2.28 -7.85 0.05
@@ -861,7 +861,7 @@ node trimesh Mesh692
   Specular 0.0 0.0 0.0 
   shininess 1
   center 0.0 86.5 -38.5 
-  bitmap tsw01_Npipe1
+  bitmap sxs01_npipe1
   verts 24
     0.0 -0.54 -1.28
     0.29 -0.37 -1.28
@@ -997,7 +997,7 @@ node trimesh Loft158
   Specular 0.0 0.0 0.0 
   shininess 1
   center -0.500001 -1.0 291.0 
-  bitmap tsw01_Npipe1
+  bitmap sxs01_npipe1
   verts 12
     0.26 -0.01 11.41
     0.13 -0.24 11.41
@@ -1061,7 +1061,7 @@ node trimesh Mesh787
   Specular 0.0 0.0 0.0 
   shininess 1
   center -44.5 -1.0 29.5 
-  bitmap tsw01_Npipe1
+  bitmap sxs01_npipe1
   verts 24
     0.44 -0.01 0.07
     0.31 -0.24 0.13

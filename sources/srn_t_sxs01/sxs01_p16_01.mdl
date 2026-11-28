@@ -67,7 +67,7 @@ beginmodelgeom sxs01_p16_01
         diffuse 1 1 1
         specular 0 0 0
         shininess 1
-        bitmap tsw01_wall09
+        bitmap sxs01_wall09
         render 1
         shadow 1
         beaming 0
@@ -218,7 +218,7 @@ beginmodelgeom sxs01_p16_01
         diffuse 1 1 1
         specular 0 0 0
         shininess 1
-        bitmap tsw01_pillar01
+        bitmap sxs01_pillar01
         render 1
         shadow 1
         beaming 0
@@ -485,7 +485,7 @@ beginmodelgeom sxs01_p16_01
         diffuse 1 1 1
         specular 0 0 0
         shininess 1
-        bitmap tsw01_pillar3
+        bitmap sxs01_pillar3
         render 1
         shadow 1
         beaming 0
@@ -664,7 +664,7 @@ beginmodelgeom sxs01_p16_01
         diffuse 1 1 1
         specular 0 0 0
         shininess 1
-        bitmap tsw01_wallm01
+        bitmap sxs01_wallm01
         render 1
         shadow 1
         beaming 0
@@ -789,7 +789,7 @@ beginmodelgeom sxs01_p16_01
         diffuse 1 1 1
         specular 0 0 0
         shininess 1
-        bitmap tsw01_wall08
+        bitmap sxs01_wall08
         render 1
         shadow 1
         beaming 0
@@ -1120,7 +1120,7 @@ beginmodelgeom sxs01_p16_01
         diffuse 1 1 1
         specular 0 0 0
         shininess 1
-        bitmap tsw01_wall09b
+        bitmap sxs01_wall09b
         render 1
         shadow 1
         beaming 0
@@ -1427,7 +1427,7 @@ beginmodelgeom sxs01_p16_01
         diffuse 1 1 1
         specular 0 0 0
         shininess 1
-        bitmap tsw01_wall08
+        bitmap sxs01_wall08
         render 0
         shadow 1
         beaming 0
@@ -1608,7 +1608,7 @@ beginmodelgeom sxs01_p16_01
         diffuse 1 1 1
         specular 0 0 0
         shininess 1
-        bitmap tsw01_pillar1a
+        bitmap sxs01_pillar1a
         render 1
         shadow 1
         beaming 0
@@ -1784,7 +1784,7 @@ beginmodelgeom sxs01_p16_01
         diffuse 1 1 1
         specular 0 0 0
         shininess 1
-        bitmap tsw01_pillar3
+        bitmap sxs01_pillar3
         render 0
         shadow 1
         beaming 0
@@ -1843,7 +1843,7 @@ beginmodelgeom sxs01_p16_01
         diffuse 1 1 1
         specular 0 0 0
         shininess 1
-        bitmap tsw01_pillar1a
+        bitmap sxs01_pillar1a
         render 0
         shadow 1
         beaming 0
@@ -1954,7 +1954,7 @@ beginmodelgeom sxs01_p16_01
         diffuse 1 1 1
         specular 0 0 0
         shininess 1
-        bitmap tsw01_pillar3
+        bitmap sxs01_pillar3
         render 0
         shadow 1
         beaming 0
@@ -2005,7 +2005,7 @@ beginmodelgeom sxs01_p16_01
         diffuse 1 1 1
         specular 0 0 0
         shininess 1
-        bitmap tsw01_floor01
+        bitmap sxs01_floor01
         render 1
         shadow 1
         beaming 0
@@ -2484,7 +2484,7 @@ beginmodelgeom sxs01_p16_01
         diffuse 1 1 1
         specular 0 0 0
         shininess 1
-        bitmap tsw01_wall09
+        bitmap sxs01_wall09
         render 0
         shadow 1
         beaming 0
@@ -2573,7 +2573,7 @@ beginmodelgeom sxs01_p16_01
         diffuse 1 1 1
         specular 0 0 0
         shininess 1
-        bitmap tsw01_wall09b
+        bitmap sxs01_wall09b
         render 0
         shadow 1
         beaming 0
@@ -2726,7 +2726,7 @@ beginmodelgeom sxs01_p16_01
         diffuse 1 1 1
         specular 0 0 0
         shininess 1
-        bitmap tsw01_floor01
+        bitmap sxs01_floor01
         render 0
         shadow 1
         beaming 0
@@ -3069,7 +3069,7 @@ beginmodelgeom sxs01_p16_01
         diffuse 1 1 1
         specular 0 0 0
         shininess 1
-        bitmap tsw01_wallm01
+        bitmap sxs01_wallm01
         render 0
         shadow 1
         beaming 0
@@ -3251,7 +3251,7 @@ beginmodelgeom sxs01_p16_01
         diffuse 1 1 1
         specular 0 0 0
         shininess 1
-        bitmap tsw01_floor01
+        bitmap sxs01_floor01
         render 0
         shadow 1
         beaming 0
@@ -3418,7 +3418,7 @@ beginmodelgeom sxs01_p16_01
         diffuse 1 1 1
         specular 0 0 0
         shininess 1
-        bitmap tsw01_wall09b
+        bitmap sxs01_wall09b
         render 0
         shadow 1
         beaming 0
@@ -3621,7 +3621,7 @@ beginmodelgeom sxs01_p16_01
         diffuse 1 1 1
         specular 0 0 0
         shininess 1
-        bitmap tsw01_pillar3
+        bitmap sxs01_pillar3
         render 0
         shadow 1
         beaming 0
@@ -3666,7 +3666,7 @@ beginmodelgeom sxs01_p16_01
         diffuse 1 1 1
         specular 0 0 0
         shininess 1
-        bitmap tsw01_wall09b
+        bitmap sxs01_wall09b
         render 0
         shadow 1
         beaming 0
@@ -3703,7 +3703,7 @@ beginmodelgeom sxs01_p16_01
         diffuse 1 1 1
         specular 0 0 0
         shininess 1
-        bitmap tsw01_mfen
+        bitmap sxs01_mfen
         render 1
         shadow 1
         beaming 0
@@ -4079,7 +4079,7 @@ beginmodelgeom sxs01_p16_01
         diffuse 1 1 1
         specular 0 0 0
         shininess 1
-        bitmap tsw01_mfen
+        bitmap sxs01_mfen
         render 1
         shadow 0
         beaming 0
@@ -4244,7 +4244,7 @@ beginmodelgeom sxs01_p16_01
         diffuse 1 1 1
         specular 0 0 0
         shininess 1
-        bitmap tsw01_mfen
+        bitmap sxs01_mfen
         render 0
         shadow 0
         beaming 0

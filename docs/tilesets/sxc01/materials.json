@@ -1,0 +1,136 @@
+{
+ "tileset": "sxc01",
+ "status": "release D (2026-11-28, user: \"Yes\" to the pilot look): the caverns' textures and the sewers' 42; review overlay",
+ "before": "a289cf5ce",
+ "packs": [
+  "srn_t_sxc01",
+  "srn_t_common"
+ ],
+ "note": "Each texture is a copy under the copy set's own name (`copy`), started from the base game's picture (--stock); the copies' tiles are pointed at them by docs/tilesets/sxc01|sxs01/retexture.json. Beholder Caves' lava becomes dark seeping rock and its meshes glow no more (retexture `dark`). Left: the plain black and gradient pictures; Steamworks' procedural fog, water and molten metal and its cycling panel (`.txi` animations); its blast marks and sludge (cut-out decals) and the skull.",
+ "grades": {
+  "cavern": {
+   "saturation": 0.35,
+   "contrast": 1.1,
+   "gain": 0.9,
+   "tint": [
+    0.97,
+    0.99,
+    1.02
+   ]
+  },
+  "seep": {
+   "saturation": 0.12,
+   "contrast": 1.15,
+   "gain": 0.7,
+   "tint": [
+    0.95,
+    0.99,
+    1.03
+   ]
+  },
+  "drips": {
+   "saturation": 0.0,
+   "contrast": 1.1,
+   "gain": 0.85,
+   "tint": [
+    0.97,
+    0.99,
+    1.02
+   ]
+  }
+ },
+ "textures": {
+  "sxc01_wallbase": {
+   "route": "layout",
+   "master": "Rock035",
+   "repeat": 2,
+   "keep": 10,
+   "grade": "cavern",
+   "size": [
+    1024,
+    1024
+   ],
+   "grain": 1.6,
+   "fine": 6,
+   "copy": "tib01_wallbase"
+  },
+  "sxc01_border": {
+   "route": "layout",
+   "master": "Rock048",
+   "repeat": 1,
+   "keep": 8,
+   "grade": "cavern",
+   "size": [
+    512,
+    512
+   ],
+   "grain": 1.6,
+   "fine": 6,
+   "copy": "tib01_border"
+  },
+  "sxc01_drips": {
+   "route": "layout",
+   "master": "Rock037",
+   "repeat": 1,
+   "keep": 8,
+   "grade": "drips",
+   "size": [
+    512,
+    512
+   ],
+   "grain": 1.6,
+   "fine": 6,
+   "copy": "tib01_drips"
+  },
+  "sxc01_ground": {
+   "route": "master",
+   "master": "Rock020",
+   "repeat": 2,
+   "tone": 1.0,
+   "grade": "cavern",
+   "size": [
+    1024,
+    1024
+   ],
+   "copy": "tib_ground"
+  },
+  "sxc01_seep": {
+   "route": "master",
+   "master": "Rock037",
+   "repeat": 2,
+   "tone": 0.0,
+   "grade": "seep",
+   "size": [
+    1024,
+    1024
+   ],
+   "copy": "tib01_lava"
+  },
+  "sxc01_vein": {
+   "route": "master",
+   "master": "Rock037",
+   "repeat": 2,
+   "tone": 0.0,
+   "grade": "seep",
+   "size": [
+    512,
+    512
+   ],
+   "copy": "tib01_lavavein2"
+  },
+  "sxc01_wallflat": {
+   "route": "layout",
+   "master": "Rock035",
+   "repeat": 2,
+   "keep": 10,
+   "grade": "cavern",
+   "size": [
+    1024,
+    1024
+   ],
+   "grain": 1.6,
+   "fine": 6,
+   "copy": "tib01_wallbasic"
+  }
+ }
+}

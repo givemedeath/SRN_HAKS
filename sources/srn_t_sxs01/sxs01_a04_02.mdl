@@ -48,7 +48,7 @@ node trimesh Object612
   Specular 0.0 0.0 0.0 
   shininess 1
   center 0.499998 0.0 0.0 
-  bitmap tsw01_pillar01
+  bitmap sxs01_pillar01
   verts 8
     0.61 -0.25 -1.0
     0.61 0.75 -1.0
@@ -98,7 +98,7 @@ node trimesh Object762
   Specular 0.0 0.0 0.0 
   shininess 1
   center 0.5 0.0 -1.0 
-  bitmap tsw01_Npipe3
+  bitmap sxs01_npipe3
   verts 12
     0.28 0.28 -0.01
     0.28 -0.28 -0.01
@@ -158,7 +158,7 @@ node trimesh Object576
   Specular 0.0 0.0 0.0 
   shininess 1
   center 0.5 0.0 -1.0 
-  bitmap tsw01_Npipe3
+  bitmap sxs01_npipe3
   verts 12
     0.28 0.28 -0.01
     0.28 -0.28 -0.01
@@ -218,7 +218,7 @@ node trimesh Loft212
   Specular 0.0 0.0 0.0 
   shininess 1
   center -5.0 6.0 0.0 
-  bitmap tsw01_Npipe1
+  bitmap sxs01_npipe1
   verts 24
     0.69 -0.69 -0.88
     0.78 -0.36 -0.88
@@ -346,7 +346,7 @@ node trimesh tswmesh2037
   Specular 0.0 0.0 0.0 
   shininess 1
   center 0.0 -0.499998 0.0 
-  bitmap tsw01_pillar01
+  bitmap sxs01_pillar01
   verts 8
     0.25 -0.61 1.0
     -0.75 -0.61 1.0
@@ -396,7 +396,7 @@ node trimesh Cylinder440
   Specular 0.0 0.0 0.0 
   shininess 1
   center 0.5 0.0 -0.5 
-  bitmap tsw01_Npipe1
+  bitmap sxs01_npipe1
   verts 24
     0.36 -0.36 -0.08
     0.39 -0.1 0.07
@@ -496,7 +496,7 @@ node trimesh tswmesh2038
   Specular 0.0 0.0 0.0 
   shininess 1
   center 0.0 0.0 -0.5 
-  bitmap tsw01_pillar01
+  bitmap sxs01_pillar01
   verts 31
     -1.75 -1.25 -0.5
     -0.75 -1.25 -0.5
@@ -675,7 +675,7 @@ node trimesh tswmesh2040
   Specular 0.0 0.0 0.0 
   shininess 1
   center 19.0 -15.0 0.0 
-  bitmap tsw01_wall01
+  bitmap sxs01_wall01
   verts 5
     0.69 0.35 -1.0
     0.19 -0.16 0.99
@@ -714,7 +714,7 @@ node trimesh tswmesh2036
   Specular 0.0 0.0 0.0 
   shininess 1
   center 0.5 -1.0 -0.5 
-  bitmap tsw01_wall03
+  bitmap sxs01_wall03
   verts 16
     0.88 -0.16 0.65
     -0.14 0.87 0.65
@@ -810,7 +810,7 @@ node trimesh tswmesh2041
   Specular 0.0 0.0 0.0 
   shininess 1
   center 0.0 0.0 0.0 
-  bitmap tsw01_floor01
+  bitmap sxs01_floor01
   verts 32
     5.0 2.5 0.0
     2.5 2.5 0.0

@@ -616,7 +616,7 @@ beginmodelgeom sxc01_c06_03
         diffuse 1 1 1
         specular 0.05 0.05 0.05
         shininess 26
-        bitmap tib_ground
+        bitmap sxc01_ground
         render 1
         shadow 0
         beaming 0
@@ -940,7 +940,7 @@ beginmodelgeom sxc01_c06_03
         diffuse 1 1 1
         specular 0.05 0.05 0.05
         shininess 26
-        bitmap tib01_wallbasic
+        bitmap sxc01_wallflat
         render 1
         shadow 1
         beaming 0
@@ -3019,7 +3019,7 @@ beginmodelgeom sxc01_c06_03
         diffuse 1 1 1
         specular 0.05 0.05 0.05
         shininess 26
-        bitmap tib01_wallbasic
+        bitmap sxc01_wallflat
         render 1
         shadow 1
         beaming 0

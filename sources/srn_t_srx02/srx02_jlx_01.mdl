@@ -25,7 +25,7 @@ node trimesh srx02_jlx_01_n0
   Specular 0.0 0.0 0.0
   shininess 1
   center 0.0 -0.5 -19.5
-  bitmap tsw01_Npipe1
+  bitmap sxs01_npipe1
   verts 30
     -3.74000 3.18000 1.40000
     -3.74000 3.18000 1.64000
@@ -146,7 +146,7 @@ node trimesh srx02_jlx_01_n1
   Specular 0.0 0.0 0.0
   shininess 1
   center -0.5 0.0 0.0
-  bitmap tsw01_wallm01
+  bitmap sxs01_wallm01
   verts 4
     3.62000 2.50000 0.00000
     3.62000 2.50000 2.00000
@@ -179,7 +179,7 @@ node trimesh srx02_jlx_01_n2
   Specular 0.0 0.0 0.0
   shininess 1
   center 0.5 0.0 0.0
-  bitmap tsw01_wall03
+  bitmap sxs01_wall03
   verts 18
     3.12000 0.00000 2.00000
     3.12000 0.00000 2.50000
@@ -250,7 +250,7 @@ node trimesh srx02_jlx_01_n3
   Specular 0.0 0.0 0.0
   shininess 1
   center -0.5 0.0 0.0
-  bitmap tsw01_pillar01
+  bitmap sxs01_pillar01
   verts 56
     -3.75000 4.00000 2.00000
     -3.75000 4.00000 2.50000
@@ -480,7 +480,7 @@ node trimesh srx02_jlx_01_n5
   Specular 0.0 0.0 0.0
   shininess 1
   center 0.0 0.0 0.0
-  bitmap tsw01_wallm01
+  bitmap sxs01_wallm01
   verts 4
     -3.63000 0.00000 0.00000
     -3.63000 0.00000 2.00000
@@ -513,7 +513,7 @@ node trimesh srx02_jlx_01_n6
   Specular 0.0 0.0 0.0
   shininess 1
   center 0.5 0.0 0.0
-  bitmap tsw01_wall01
+  bitmap sxs01_wall01
   verts 4
     -3.63000 2.50000 0.00000
     -3.63000 2.50000 2.00000
@@ -546,7 +546,7 @@ node trimesh srx02_jlx_01_n7
   Specular 0.0 0.0 0.0
   shininess 1
   center 1.0 -0.5 0.5
-  bitmap tsw01_Npipe1
+  bitmap sxs01_npipe1
   verts 26
     -2.58000 3.39000 0.00000
     -2.58000 3.39000 0.00000
@@ -645,7 +645,7 @@ node trimesh srx02_jlx_01_n8
   Specular 0.0 0.0 0.0
   shininess 1
   center 0.0 0.0 0.0
-  bitmap tsw01_wall03
+  bitmap sxs01_wall03
   verts 18
     -3.75000 0.00000 2.00000
     -3.75000 0.00000 2.50000
@@ -716,7 +716,7 @@ node trimesh srx02_jlx_01_n9
   Specular 0.0 0.0 0.0
   shininess 1
   center -1.0 0.0 0.0
-  bitmap tsw01_wall01
+  bitmap sxs01_wall01
   verts 4
     3.62000 0.00000 0.00000
     3.62000 0.00000 2.00000
@@ -749,7 +749,7 @@ node trimesh srx02_jlx_01_n10
   Specular 0.0 0.0 0.0
   shininess 1
   center 0.999999 -0.999999 1.0
-  bitmap tsw01_Npipe3
+  bitmap sxs01_npipe3
   verts 12
     -2.51000 3.39000 0.11000
     -2.47000 3.25000 0.11000
@@ -806,7 +806,7 @@ node trimesh srx02_jlx_01_n11
   Specular 0.0 0.0 0.0
   shininess 1
   center 0.5 -0.5 0.5
-  bitmap tsw01_Npipe2
+  bitmap sxs01_npipe2
   verts 20
     -2.52000 0.00000 1.24000
     -2.52000 3.34000 1.24000
@@ -923,7 +923,7 @@ node trimesh srx02_jlx_01_n13
   Specular 0.0 0.0 0.0
   shininess 1
   center 0.0 0.0 397.5
-  bitmap tsw01_floor01
+  bitmap sxs01_floor01
   verts 23
     -3.63000 0.00000 0.00000
     -3.63000 2.50000 0.00000
@@ -1016,7 +1016,7 @@ node trimesh srx02_jlx_01_n14
   Specular 0.0 0.0 0.0
   shininess 1
   center 0.0 0.0 -151.0
-  bitmap tsw01_wall01a
+  bitmap sxs01_wall01a
   verts 12
     -0.70000 0.00000 -3.05000
     -0.70000 0.00000 -0.05000
@@ -1069,7 +1069,7 @@ node trimesh srx02_jlx_01_n15
   Specular 0.0 0.0 0.0
   shininess 1
   center 31.0 92.0 -1.0
-  bitmap tsw01_Npipe1
+  bitmap sxs01_npipe1
   verts 19
     -0.51000 0.00000 -0.94000
     -0.51000 2.48000 -0.94000
@@ -1178,7 +1178,7 @@ node trimesh srx02_jlx_01_n17
   Specular 0.0 0.0 0.0
   shininess 1
   center 0.0 0.0 0.0
-  bitmap tsw01_grate1a
+  bitmap sxs01_grate1a
   verts 4
     -0.70000 0.00000 -0.05000
     -0.70000 2.40000 -0.05000
@@ -1202,13 +1202,13 @@ node trimesh srx02_jlx_01_s18
   diffuse 1 1 1
   specular 0 0 0
   shininess 1
-  bitmap tib01_lava
+  bitmap sxc01_seep
   render 1
   shadow 0
   beaming 0
   transparencyhint 0
   alpha 1
-  selfillumcolor 0.607843 0.607843 0.607843
+  selfillumcolor 0.0 0.0 0.0
   rotatetexture 0
   verts 34
     -1.99000 -2.72000 0.67000
@@ -1331,13 +1331,13 @@ node trimesh srx02_jlx_01_s19
   diffuse 1 1 1
   specular 0 0 0
   shininess 1
-  bitmap tib01_lava
+  bitmap sxc01_seep
   render 1
   shadow 0
   beaming 0
   transparencyhint 0
   alpha 1
-  selfillumcolor 0.607843 0.607843 0.607843
+  selfillumcolor 0.0 0.0 0.0
   rotatetexture 0
   verts 25
     -3.42472 0.00000 1.60000
@@ -1504,7 +1504,7 @@ node trimesh srx02_jlx_01_s21
   diffuse 1 1 1
   specular 0.05 0.05 0.05
   shininess 26
-  bitmap tib01_wallbase
+  bitmap sxc01_wallbase
   render 1
   shadow 1
   beaming 0
@@ -1633,7 +1633,7 @@ node trimesh srx02_jlx_01_s22
   diffuse 1 1 1
   specular 0.05 0.05 0.05
   shininess 26
-  bitmap tib01_wallbase
+  bitmap sxc01_wallbase
   render 1
   shadow 1
   beaming 0
@@ -1743,7 +1743,7 @@ node trimesh srx02_jlx_01_s23
   diffuse 1 1 1
   specular 0.05 0.05 0.05
   shininess 26
-  bitmap tib01_drips
+  bitmap sxc01_drips
   render 1
   shadow 1
   beaming 0
@@ -1832,7 +1832,7 @@ node trimesh srx02_jlx_01_s24
   diffuse 1 1 1
   specular 0.05 0.05 0.05
   shininess 26
-  bitmap tib01_drips
+  bitmap sxc01_drips
   render 1
   shadow 1
   beaming 0
@@ -1935,7 +1935,7 @@ node trimesh srx02_jlx_01_s25
   diffuse 1 1 1
   specular 0.05 0.05 0.05
   shininess 26
-  bitmap tib01_border
+  bitmap sxc01_border
   render 1
   shadow 0
   beaming 0
@@ -2030,7 +2030,7 @@ node trimesh srx02_jlx_01_s26
   diffuse 1 1 1
   specular 0.05 0.05 0.05
   shininess 26
-  bitmap tib_ground
+  bitmap sxc01_ground
   render 1
   shadow 0
   beaming 0
@@ -2092,13 +2092,13 @@ node trimesh srx02_jlx_01_s27
   diffuse 1 1 1
   specular 0 0 0
   shininess 1
-  bitmap tib01_lava
+  bitmap sxc01_seep
   render 1
   shadow 0
   beaming 0
   transparencyhint 0
   alpha 1
-  selfillumcolor 0.607843 0.607843 0.607843
+  selfillumcolor 0.0 0.0 0.0
   tilefade 1
   rotatetexture 0
   verts 14
@@ -2251,7 +2251,7 @@ node trimesh srx02_jlx_01_s30
   diffuse 1 1 1
   specular 0.05 0.05 0.05
   shininess 26
-  bitmap tib01_wallbase
+  bitmap sxc01_wallbase
   render 1
   shadow 1
   beaming 0
@@ -2295,7 +2295,7 @@ node trimesh srx02_jlx_01_s31
   diffuse 1 1 1
   specular 0.05 0.05 0.05
   shininess 26
-  bitmap tib01_wallbase
+  bitmap sxc01_wallbase
   render 1
   shadow 1
   beaming 0
@@ -2336,7 +2336,7 @@ node trimesh srx02_jlx_01_b0
   diffuse 1 1 1
   specular 0.05 0.05 0.05
   shininess 26
-  bitmap tib01_wallbase
+  bitmap sxc01_wallbase
   render 1
   shadow 1
   beaming 0
@@ -2668,7 +2668,7 @@ node trimesh srx02_jlx_01_b1
   Specular 0.0 0.0 0.0
   shininess 1
   center -1.0 0.0 0.0
-  bitmap tsw01_wall01
+  bitmap sxs01_wall01
   verts 204
     -5.00000 -0.10000 4.00000
     -5.00000 0.10000 0.00000

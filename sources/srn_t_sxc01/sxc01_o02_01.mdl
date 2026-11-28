@@ -449,7 +449,7 @@ beginmodelgeom sxc01_o02_01
         diffuse 1 1 1
         specular 0.05 0.05 0.05
         shininess 26
-        bitmap tib_ground
+        bitmap sxc01_ground
         render 1
         shadow 0
         beaming 0
