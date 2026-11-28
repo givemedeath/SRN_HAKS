@@ -150,7 +150,7 @@ Doors=0
 Sounds=0
 PathNode=H
 Orientation=0
-ImageMap2D=MI_tsw01_a01_01
+ImageMap2D=mi_sxs01_a01_01
 
 [TILE1]
 Model=sxs01_a02_01
@@ -178,7 +178,7 @@ Doors=0
 Sounds=0
 PathNode=I
 Orientation=0
-ImageMap2D=MI_tsw01_a02_01
+ImageMap2D=mi_sxs01_a02_01
 
 [TILE2]
 Model=sxs01_a03_01
@@ -206,7 +206,7 @@ Doors=0
 Sounds=0
 PathNode=A
 Orientation=0
-ImageMap2D=MI_tsw01_a03_01
+ImageMap2D=mi_sxs01_a03_01
 
 [TILE3]
 Model=sxs01_a04_01
@@ -234,7 +234,7 @@ Doors=0
 Sounds=0
 PathNode=A
 Orientation=0
-ImageMap2D=MI_tsw01_a04_01
+ImageMap2D=mi_sxs01_a04_01
 
 [TILE4]
 Model=sxs01_a09_01
@@ -262,7 +262,7 @@ Doors=0
 Sounds=0
 PathNode=A
 Orientation=0
-ImageMap2D=MI_tsw01_a09_01
+ImageMap2D=mi_sxs01_a09_01
 
 [TILE5]
 Model=sxs01_a10_01
@@ -290,7 +290,7 @@ Doors=0
 Sounds=0
 PathNode=T
 Orientation=0
-ImageMap2D=MI_tsw01_a10_01
+ImageMap2D=mi_sxs01_a10_01
 
 [TILE6]
 Model=sxs01_a13_01
@@ -318,7 +318,7 @@ Doors=1
 Sounds=0
 PathNode=A
 Orientation=0
-ImageMap2D=MI_tsw01_a13_01
+ImageMap2D=mi_sxs01_a13_01
 
 [TILE6DOOR0]
 Type=0
@@ -353,7 +353,7 @@ Doors=2
 Sounds=0
 PathNode=A
 Orientation=0
-ImageMap2D=MI_tsw01_a14_01
+ImageMap2D=mi_sxs01_a14_01
 
 [TILE7DOOR0]
 Type=0
@@ -395,7 +395,7 @@ Doors=1
 Sounds=0
 PathNode=I
 Orientation=0
-ImageMap2D=MI_tsw01_a15_01
+ImageMap2D=mi_sxs01_a15_01
 
 [TILE8DOOR0]
 Type=0
@@ -430,7 +430,7 @@ Doors=1
 Sounds=0
 PathNode=I
 Orientation=0
-ImageMap2D=MI_tsw01_a16_01
+ImageMap2D=mi_sxs01_a16_01
 
 [TILE9DOOR0]
 Type=0
@@ -467,7 +467,7 @@ PathNode=T
 Orientation=0
 VisibilityNode=H
 VisibilityOrientation=0
-ImageMap2D=MI_tsw01_b01_01
+ImageMap2D=mi_sxs01_b01_01
 
 [TILE11]
 Model=sxs01_b02_01
@@ -497,7 +497,7 @@ PathNode=T
 Orientation=0
 VisibilityNode=I
 VisibilityOrientation=0
-ImageMap2D=MI_tsw01_b02_01
+ImageMap2D=mi_sxs01_b02_01
 
 [TILE12]
 Model=sxs01_b03_01
@@ -527,7 +527,7 @@ PathNode=T
 Orientation=0
 VisibilityNode=A
 VisibilityOrientation=0
-ImageMap2D=MI_tsw01_b03_01
+ImageMap2D=mi_sxs01_b03_01
 
 [TILE13]
 Model=sxs01_b04_01
@@ -557,7 +557,7 @@ PathNode=T
 Orientation=0
 VisibilityNode=A
 VisibilityOrientation=0
-ImageMap2D=MI_tsw01_b04_01
+ImageMap2D=mi_sxs01_b04_01
 
 [TILE14]
 Model=sxs01_b13_01
@@ -587,7 +587,7 @@ PathNode=N
 Orientation=270
 VisibilityNode=A
 VisibilityOrientation=270
-ImageMap2D=MI_tsw01_b13_01
+ImageMap2D=mi_sxs01_b13_01
 
 [TILE14DOOR0]
 Type=0
@@ -624,7 +624,7 @@ PathNode=L
 Orientation=90
 VisibilityNode=A
 VisibilityOrientation=90
-ImageMap2D=MI_tsw01_h11_01
+ImageMap2D=mi_sxs01_h11_01
 
 [TILE15DOOR0]
 Type=0
@@ -659,7 +659,7 @@ Doors=0
 Sounds=0
 PathNode=A
 Orientation=0
-ImageMap2D=MI_tsw01_c01_01
+ImageMap2D=mi_sxs01_c01_01
 
 [TILE17]
 Model=sxs01_c02_01
@@ -689,7 +689,7 @@ PathNode=I
 Orientation=180
 VisibilityNode=A
 VisibilityOrientation=180
-ImageMap2D=MI_tsw01_c02_01
+ImageMap2D=mi_sxs01_c02_01
 
 [TILE18]
 Model=sxs01_c03_01
@@ -719,7 +719,7 @@ PathNode=J
 Orientation=0
 VisibilityNode=A
 VisibilityOrientation=0
-ImageMap2D=MI_tsw01_c03_01
+ImageMap2D=mi_sxs01_c03_01
 
 [TILE19]
 Model=sxs01_c04_01
@@ -749,7 +749,7 @@ PathNode=H
 Orientation=270
 VisibilityNode=A
 VisibilityOrientation=270
-ImageMap2D=MI_tsw01_c04_01
+ImageMap2D=mi_sxs01_c04_01
 
 [TILE20]
 Model=sxs01_c13_01
@@ -777,7 +777,7 @@ Doors=0
 Sounds=0
 PathNode=A
 Orientation=0
-ImageMap2D=MI_tsw01_c13_01
+ImageMap2D=mi_sxs01_c13_01
 
 [TILE21]
 Model=sxs01_c14_01
@@ -805,7 +805,7 @@ Doors=0
 Sounds=0
 PathNode=A
 Orientation=0
-ImageMap2D=MI_tsw01_c14_01
+ImageMap2D=mi_sxs01_c14_01
 
 [TILE22]
 Model=sxs01_c15_01
@@ -833,7 +833,7 @@ Doors=0
 Sounds=0
 PathNode=I
 Orientation=0
-ImageMap2D=MI_tsw01_c15_01
+ImageMap2D=mi_sxs01_c15_01
 
 [TILE23]
 Model=sxs01_c16_01
@@ -861,7 +861,7 @@ Doors=0
 Sounds=0
 PathNode=I
 Orientation=0
-ImageMap2D=MI_tsw01_c16_01
+ImageMap2D=mi_sxs01_c16_01
 
 [TILE24]
 Model=sxs01_d01_01
@@ -891,7 +891,7 @@ PathNode=H
 Orientation=90
 VisibilityNode=A
 VisibilityOrientation=90
-ImageMap2D=MI_tsw01_d01_01
+ImageMap2D=mi_sxs01_d01_01
 
 [TILE25]
 Model=sxs01_d02_01
@@ -921,7 +921,7 @@ PathNode=H
 Orientation=180
 VisibilityNode=A
 VisibilityOrientation=180
-ImageMap2D=MI_tsw01_d02_01
+ImageMap2D=mi_sxs01_d02_01
 
 [TILE26]
 Model=sxs01_d03_01
@@ -951,7 +951,7 @@ PathNode=I
 Orientation=90
 VisibilityNode=A
 VisibilityOrientation=90
-ImageMap2D=MI_tsw01_d03_01
+ImageMap2D=mi_sxs01_d03_01
 
 [TILE27]
 Model=sxs01_d04_01
@@ -981,7 +981,7 @@ PathNode=I
 Orientation=270
 VisibilityNode=A
 VisibilityOrientation=270
-ImageMap2D=MI_tsw01_d04_01
+ImageMap2D=mi_sxs01_d04_01
 
 [TILE28]
 Model=sxs01_d05_01
@@ -1011,7 +1011,7 @@ PathNode=H
 Orientation=0
 VisibilityNode=I
 VisibilityOrientation=0
-ImageMap2D=MI_tsw01_d05_01
+ImageMap2D=mi_sxs01_d05_01
 
 [TILE29]
 Model=sxs01_d06_01
@@ -1041,7 +1041,7 @@ PathNode=H
 Orientation=270
 VisibilityNode=I
 VisibilityOrientation=270
-ImageMap2D=MI_tsw01_d06_01
+ImageMap2D=mi_sxs01_d06_01
 
 [TILE30]
 Model=sxs01_d07_01
@@ -1071,7 +1071,7 @@ PathNode=H
 Orientation=90
 VisibilityNode=A
 VisibilityOrientation=90
-ImageMap2D=MI_tsw01_d07_01
+ImageMap2D=mi_sxs01_d07_01
 
 [TILE31]
 Model=sxs01_d08_01
@@ -1099,7 +1099,7 @@ Doors=0
 Sounds=0
 PathNode=A
 Orientation=0
-ImageMap2D=MI_tsw01_d08_01
+ImageMap2D=mi_sxs01_d08_01
 
 [TILE32]
 Model=sxs01_d09_01
@@ -1129,7 +1129,7 @@ PathNode=H
 Orientation=270
 VisibilityNode=A
 VisibilityOrientation=270
-ImageMap2D=MI_tsw01_d09_01
+ImageMap2D=mi_sxs01_d09_01
 
 [TILE33]
 Model=sxs01_d10_01
@@ -1159,7 +1159,7 @@ PathNode=N
 Orientation=270
 VisibilityNode=A
 VisibilityOrientation=270
-ImageMap2D=MI_tsw01_d10_01
+ImageMap2D=mi_sxs01_d10_01
 
 [TILE34]
 Model=sxs01_d11_01
@@ -1189,7 +1189,7 @@ PathNode=V
 Orientation=270
 VisibilityNode=A
 VisibilityOrientation=90
-ImageMap2D=MI_tsw01_d11_01
+ImageMap2D=mi_sxs01_d11_01
 
 [TILE35]
 Model=sxs01_d12_01
@@ -1219,7 +1219,7 @@ PathNode=W
 Orientation=270
 VisibilityNode=A
 VisibilityOrientation=180
-ImageMap2D=MI_tsw01_d12_01
+ImageMap2D=mi_sxs01_d12_01
 
 [TILE36]
 Model=sxs01_d13_01
@@ -1249,7 +1249,7 @@ PathNode=N
 Orientation=0
 VisibilityNode=I
 VisibilityOrientation=0
-ImageMap2D=MI_tsw01_d13_01
+ImageMap2D=mi_sxs01_d13_01
 
 [TILE37]
 Model=sxs01_d14_01
@@ -1279,7 +1279,7 @@ PathNode=N
 Orientation=180
 VisibilityNode=I
 VisibilityOrientation=0
-ImageMap2D=MI_tsw01_d14_01
+ImageMap2D=mi_sxs01_d14_01
 
 [TILE38]
 Model=sxs01_d15_01
@@ -1309,7 +1309,7 @@ PathNode=X
 Orientation=180
 VisibilityNode=A
 VisibilityOrientation=90
-ImageMap2D=MI_tsw01_d15_01
+ImageMap2D=mi_sxs01_d15_01
 
 [TILE39]
 Model=sxs01_g01_01
@@ -1337,7 +1337,7 @@ Doors=0
 Sounds=0
 PathNode=H
 Orientation=0
-ImageMap2D=MI_tsw01_g01_01
+ImageMap2D=mi_sxs01_g01_01
 
 [TILE40]
 Model=sxs01_g02_01
@@ -1365,7 +1365,7 @@ Doors=0
 Sounds=0
 PathNode=L
 Orientation=0
-ImageMap2D=MI_tsw01_g02_01
+ImageMap2D=mi_sxs01_g02_01
 
 [TILE41]
 Model=sxs01_g03_01
@@ -1393,7 +1393,7 @@ Doors=0
 Sounds=0
 PathNode=I
 Orientation=0
-ImageMap2D=MI_tsw01_g03_01
+ImageMap2D=mi_sxs01_g03_01
 
 [TILE42]
 Model=sxs01_g04_01
@@ -1421,7 +1421,7 @@ Doors=0
 Sounds=0
 PathNode=A
 Orientation=0
-ImageMap2D=MI_tsw01_g04_01
+ImageMap2D=mi_sxs01_g04_01
 
 [TILE43]
 Model=sxs01_g05_01
@@ -1449,7 +1449,7 @@ Doors=0
 Sounds=0
 PathNode=N
 Orientation=0
-ImageMap2D=MI_tsw01_g05_01
+ImageMap2D=mi_sxs01_g05_01
 
 [TILE44]
 Model=sxs01_g13_01
@@ -1477,7 +1477,7 @@ Doors=2
 Sounds=0
 PathNode=A
 Orientation=0
-ImageMap2D=MI_tsw01_g13_01
+ImageMap2D=mi_sxs01_g13_01
 
 [TILE44DOOR0]
 Type=0
@@ -1519,7 +1519,7 @@ Doors=1
 Sounds=0
 PathNode=I
 Orientation=180
-ImageMap2D=MI_tsw01_g14_01
+ImageMap2D=mi_sxs01_g14_01
 
 [TILE45DOOR0]
 Type=0
@@ -1554,7 +1554,7 @@ Doors=3
 Sounds=0
 PathNode=A
 Orientation=0
-ImageMap2D=MI_tsw01_g15_01
+ImageMap2D=mi_sxs01_g15_01
 
 [TILE46DOOR0]
 Type=0
@@ -1603,7 +1603,7 @@ Doors=1
 Sounds=0
 PathNode=L
 Orientation=0
-ImageMap2D=MI_tsw01_g16_01
+ImageMap2D=mi_sxs01_g16_01
 
 [TILE47DOOR0]
 Type=0
@@ -1638,7 +1638,7 @@ Doors=4
 Sounds=0
 PathNode=A
 Orientation=0
-ImageMap2D=MI_tsw01_g17_01
+ImageMap2D=mi_sxs01_g17_01
 
 [TILE48DOOR0]
 Type=0
@@ -1696,7 +1696,7 @@ PathNode=H
 Orientation=0
 VisibilityNode=A
 VisibilityOrientation=0
-ImageMap2D=MI_tsw01_h01_01
+ImageMap2D=mi_sxs01_h01_01
 
 [TILE50]
 Model=sxs01_h02_01
@@ -1726,7 +1726,7 @@ PathNode=L
 Orientation=0
 VisibilityNode=A
 VisibilityOrientation=0
-ImageMap2D=MI_tsw01_h02_01
+ImageMap2D=mi_sxs01_h02_01
 
 [TILE51]
 Model=sxs01_h03_01
@@ -1756,7 +1756,7 @@ PathNode=I
 Orientation=0
 VisibilityNode=A
 VisibilityOrientation=0
-ImageMap2D=MI_tsw01_h03_01
+ImageMap2D=mi_sxs01_h03_01
 
 [TILE52]
 Model=sxs01_h04_01
@@ -1784,7 +1784,7 @@ Doors=0
 Sounds=0
 PathNode=A
 Orientation=0
-ImageMap2D=MI_tsw01_h04_01
+ImageMap2D=mi_sxs01_h04_01
 
 [TILE53]
 Model=sxs01_h05_01
@@ -1814,7 +1814,7 @@ PathNode=N
 Orientation=0
 VisibilityNode=A
 VisibilityOrientation=0
-ImageMap2D=MI_tsw01_h05_01
+ImageMap2D=mi_sxs01_h05_01
 
 [TILE54]
 Model=sxs01_h09_01
@@ -1842,7 +1842,7 @@ Doors=0
 Sounds=0
 PathNode=A
 Orientation=0
-ImageMap2D=MI_tsw01_h09_01
+ImageMap2D=mi_sxs01_h09_01
 
 [TILE55]
 Model=sxs01_i01_01
@@ -1872,7 +1872,7 @@ PathNode=B
 Orientation=0
 VisibilityNode=A
 VisibilityOrientation=0
-ImageMap2D=MI_tsw01_i01_01
+ImageMap2D=mi_sxs01_i01_01
 
 [TILE56]
 Model=sxs01_i02_01
@@ -1902,7 +1902,7 @@ PathNode=C
 Orientation=0
 VisibilityNode=A
 VisibilityOrientation=0
-ImageMap2D=MI_tsw01_i02_01
+ImageMap2D=mi_sxs01_i02_01
 
 [TILE57]
 Model=sxs01_i03_01
@@ -1932,7 +1932,7 @@ PathNode=E
 Orientation=0
 VisibilityNode=A
 VisibilityOrientation=0
-ImageMap2D=MI_tsw01_i03_01
+ImageMap2D=mi_sxs01_i03_01
 
 [TILE58]
 Model=sxs01_i04_01
@@ -1962,7 +1962,7 @@ PathNode=D
 Orientation=0
 VisibilityNode=A
 VisibilityOrientation=0
-ImageMap2D=MI_tsw01_i04_01
+ImageMap2D=mi_sxs01_i04_01
 
 [TILE59]
 Model=sxs01_i05_01
@@ -1992,7 +1992,7 @@ PathNode=G
 Orientation=0
 VisibilityNode=A
 VisibilityOrientation=0
-ImageMap2D=MI_tsw01_i05_01
+ImageMap2D=mi_sxs01_i05_01
 
 [TILE60]
 Model=sxs01_i07_01
@@ -2024,7 +2024,7 @@ VisibilityNode=A
 VisibilityOrientation=0
 DoorVisibilityNode=A
 DoorVisibilityOrientation=0
-ImageMap2D=MI_tsw01_i07_01
+ImageMap2D=mi_sxs01_i07_01
 
 [TILE60DOOR0]
 Type=209
@@ -2061,7 +2061,7 @@ PathNode=S
 Orientation=90
 VisibilityNode=I
 VisibilityOrientation=0
-ImageMap2D=MI_tsw01_i09_01
+ImageMap2D=mi_sxs01_i09_01
 
 [TILE62]
 Model=sxs01_o01_01
@@ -2089,7 +2089,7 @@ Doors=0
 Sounds=0
 PathNode=A
 Orientation=0
-ImageMap2D=MI_tsw01_o01_01
+ImageMap2D=mi_sxs01_o01_01
 
 [TILE63]
 Model=sxs01_o02_01
@@ -2117,7 +2117,7 @@ Doors=0
 Sounds=0
 PathNode=A
 Orientation=0
-ImageMap2D=MI_tsw01_o02_01
+ImageMap2D=mi_sxs01_o02_01
 
 [TILE64]
 Model=sxs01_o03_01
@@ -2145,7 +2145,7 @@ Doors=0
 Sounds=0
 PathNode=A
 Orientation=0
-ImageMap2D=MI_tsw01_o03_01
+ImageMap2D=mi_sxs01_o03_01
 
 [TILE65]
 Model=sxs01_o04_01
@@ -2173,7 +2173,7 @@ Doors=0
 Sounds=0
 PathNode=A
 Orientation=0
-ImageMap2D=MI_tsw01_o04_01
+ImageMap2D=mi_sxs01_o04_01
 
 [TILE66]
 Model=sxs01_o05_01
@@ -2201,7 +2201,7 @@ Doors=0
 Sounds=0
 PathNode=A
 Orientation=0
-ImageMap2D=MI_tsw01_o05_01
+ImageMap2D=mi_sxs01_o05_01
 
 [TILE67]
 Model=sxs01_o06_01
@@ -2229,7 +2229,7 @@ Doors=0
 Sounds=0
 PathNode=A
 Orientation=0
-ImageMap2D=MI_tsw01_o06_01
+ImageMap2D=mi_sxs01_o06_01
 
 [TILE68]
 Model=sxs01_g07_01
@@ -2259,7 +2259,7 @@ PathNode=L
 Orientation=0
 DoorVisibilityNode=Y
 DoorVisibilityOrientation=0
-ImageMap2D=MI_tsw01_g07_01
+ImageMap2D=mi_sxs01_g07_01
 
 [TILE68DOOR0]
 Type=211
@@ -2294,7 +2294,7 @@ Doors=1
 Sounds=0
 PathNode=I
 Orientation=90
-ImageMap2D=MI_tsw01_o11_01
+ImageMap2D=mi_sxs01_o11_01
 
 [TILE69DOOR0]
 Type=0
@@ -2331,7 +2331,7 @@ PathNode=I
 Orientation=90
 DoorVisibilityNode=I
 DoorVisibilityOrientation=90
-ImageMap2D=MI_tsw01_p11_01
+ImageMap2D=mi_sxs01_p11_01
 
 [TILE70DOOR0]
 Type=214
@@ -2366,7 +2366,7 @@ Doors=1
 Sounds=0
 PathNode=N
 Orientation=90
-ImageMap2D=MI_tsw01_o13_01
+ImageMap2D=mi_sxs01_o13_01
 
 [TILE71DOOR0]
 Type=0
@@ -2401,7 +2401,7 @@ Doors=1
 Sounds=0
 PathNode=N
 Orientation=180
-ImageMap2D=MI_tsw01_p13_01
+ImageMap2D=mi_sxs01_p13_01
 
 [TILE72DOOR0]
 Type=0
@@ -2438,7 +2438,7 @@ PathNode=L
 Orientation=90
 VisibilityNode=A
 VisibilityOrientation=90
-ImageMap2D=MI_tsw01_h12_01
+ImageMap2D=mi_sxs01_h12_01
 
 [TILE74]
 Model=sxs01_o15_01
@@ -2468,7 +2468,7 @@ PathNode=B
 Orientation=90
 VisibilityNode=A
 VisibilityOrientation=90
-ImageMap2D=MI_tsw01_o15_01
+ImageMap2D=mi_sxs01_o15_01
 
 [TILE75]
 Model=sxs01_p15_01
@@ -2498,7 +2498,7 @@ PathNode=B
 Orientation=0
 VisibilityNode=A
 VisibilityOrientation=0
-ImageMap2D=MI_tsw01_p15_01
+ImageMap2D=mi_sxs01_p15_01
 
 [TILE76]
 Model=sxs01_o16_01
@@ -2528,7 +2528,7 @@ PathNode=G
 Orientation=0
 VisibilityNode=A
 VisibilityOrientation=0
-ImageMap2D=MI_tsw01_o16_01
+ImageMap2D=mi_sxs01_o16_01
 
 [TILE77]
 Model=sxs01_p16_01
@@ -2560,7 +2560,7 @@ VisibilityNode=A
 VisibilityOrientation=90
 DoorVisibilityNode=A
 DoorVisibilityOrientation=90
-ImageMap2D=MI_tsw01_p16_01
+ImageMap2D=mi_sxs01_p16_01
 
 [TILE77DOOR0]
 Type=215
@@ -2597,7 +2597,7 @@ PathNode=G
 Orientation=270
 VisibilityNode=A
 VisibilityOrientation=90
-ImageMap2D=MI_tsw01_o18_01
+ImageMap2D=mi_sxs01_o18_01
 
 [TILE79]
 Model=sxs01_p18_01
@@ -2627,7 +2627,7 @@ PathNode=Z
 Orientation=0
 VisibilityNode=A
 VisibilityOrientation=0
-ImageMap2D=MI_tsw01_p18_01
+ImageMap2D=mi_sxs01_p18_01
 
 [TILE80]
 Model=sxs01_o19_01
@@ -2657,7 +2657,7 @@ PathNode=G
 Orientation=270
 VisibilityNode=A
 VisibilityOrientation=0
-ImageMap2D=MI_tsw01_o19_01
+ImageMap2D=mi_sxs01_o19_01
 
 [TILE81]
 Model=sxs01_p19_01
@@ -2689,7 +2689,7 @@ VisibilityNode=A
 VisibilityOrientation=0
 DoorVisibilityNode=A
 DoorVisibilityOrientation=180
-ImageMap2D=MI_tsw01_p19_01
+ImageMap2D=mi_sxs01_p19_01
 
 [TILE81DOOR0]
 Type=215
@@ -2726,7 +2726,7 @@ PathNode=G
 Orientation=180
 VisibilityNode=A
 VisibilityOrientation=90
-ImageMap2D=MI_tsw01_s01_01
+ImageMap2D=mi_sxs01_s01_01
 
 [TILE83]
 Model=sxs01_t01_01
@@ -2754,7 +2754,7 @@ Doors=0
 Sounds=0
 PathNode=G
 Orientation=180
-ImageMap2D=MI_tsw01_t01_01
+ImageMap2D=mi_sxs01_t01_01
 
 [TILE84]
 Model=sxs01_s02_01
@@ -2784,7 +2784,7 @@ PathNode=G
 Orientation=0
 VisibilityNode=A
 VisibilityOrientation=180
-ImageMap2D=MI_tsw01_s02_01
+ImageMap2D=mi_sxs01_s02_01
 
 [TILE85]
 Model=sxs01_t02_01
@@ -2812,7 +2812,7 @@ Doors=0
 Sounds=0
 PathNode=G
 Orientation=0
-ImageMap2D=MI_tsw01_t02_01
+ImageMap2D=mi_sxs01_t02_01
 
 [TILE86]
 Model=sxs01_s04_01
@@ -2840,7 +2840,7 @@ Doors=0
 Sounds=0
 PathNode=I
 Orientation=90
-ImageMap2D=MI_tsw01_s04_01
+ImageMap2D=mi_sxs01_s04_01
 
 [TILE87]
 Model=sxs01_t04_01
@@ -2868,7 +2868,7 @@ Doors=0
 Sounds=0
 PathNode=I
 Orientation=90
-ImageMap2D=MI_tsw01_t04_01
+ImageMap2D=mi_sxs01_t04_01
 
 [TILE88]
 Model=sxs01_s06_01
@@ -2896,7 +2896,7 @@ Doors=0
 Sounds=0
 PathNode=I
 Orientation=90
-ImageMap2D=MI_tsw01_s06_01
+ImageMap2D=mi_sxs01_s06_01
 
 [TILE89]
 Model=sxs01_t06_01
@@ -2924,7 +2924,7 @@ Doors=0
 Sounds=0
 PathNode=I
 Orientation=90
-ImageMap2D=MI_tsw01_t06_01
+ImageMap2D=mi_sxs01_t06_01
 
 [TILE90]
 Model=sxs01_s08_01
@@ -2954,7 +2954,7 @@ PathNode=c
 Orientation=270
 VisibilityNode=A
 VisibilityOrientation=0
-ImageMap2D=MI_tsw01_s08_01
+ImageMap2D=mi_sxs01_s08_01
 
 [TILE91]
 Model=sxs01_t08_01
@@ -2984,7 +2984,7 @@ PathNode=c
 Orientation=90
 VisibilityNode=A
 VisibilityOrientation=0
-ImageMap2D=MI_tsw01_t08_01
+ImageMap2D=mi_sxs01_t08_01
 
 [TILE92]
 Model=sxs01_s10_01
@@ -3014,7 +3014,7 @@ PathNode=B
 Orientation=90
 VisibilityNode=A
 VisibilityOrientation=90
-ImageMap2D=MI_tsw01_s10_01
+ImageMap2D=mi_sxs01_s10_01
 
 [TILE93]
 Model=sxs01_t10_01
@@ -3044,7 +3044,7 @@ PathNode=B
 Orientation=0
 VisibilityNode=A
 VisibilityOrientation=0
-ImageMap2D=MI_tsw01_t10_01
+ImageMap2D=mi_sxs01_t10_01
 
 [TILE94]
 Model=sxs01_s11_01
@@ -3074,7 +3074,7 @@ PathNode=G
 Orientation=0
 VisibilityNode=A
 VisibilityOrientation=0
-ImageMap2D=MI_tsw01_s11_01
+ImageMap2D=mi_sxs01_s11_01
 
 [TILE95]
 Model=sxs01_t11_01
@@ -3104,7 +3104,7 @@ PathNode=G
 Orientation=0
 VisibilityNode=A
 VisibilityOrientation=0
-ImageMap2D=MI_tsw01_t11_01
+ImageMap2D=mi_sxs01_t11_01
 
 [TILE96]
 Model=sxs01_s13_01
@@ -3132,7 +3132,7 @@ Doors=0
 Sounds=0
 PathNode=A
 Orientation=0
-ImageMap2D=MI_tsw01_s13_01
+ImageMap2D=mi_sxs01_s13_01
 
 [TILE97]
 Model=sxs01_t13_01
@@ -3160,7 +3160,7 @@ Doors=0
 Sounds=0
 PathNode=A
 Orientation=0
-ImageMap2D=MI_tsw01_t13_01
+ImageMap2D=mi_sxs01_t13_01
 
 [TILE98]
 Model=sxs01_s15_01
@@ -3190,7 +3190,7 @@ PathNode=c
 Orientation=270
 VisibilityNode=A
 VisibilityOrientation=0
-ImageMap2D=MI_tsw01_s15_01
+ImageMap2D=mi_sxs01_s15_01
 
 [TILE99]
 Model=sxs01_t15_01
@@ -3220,7 +3220,7 @@ PathNode=d
 Orientation=90
 VisibilityNode=A
 VisibilityOrientation=90
-ImageMap2D=MI_tsw01_t15_01
+ImageMap2D=mi_sxs01_t15_01
 
 [TILE100]
 Model=sxs01_s17_01
@@ -3250,7 +3250,7 @@ PathNode=e
 Orientation=90
 VisibilityNode=A
 VisibilityOrientation=90
-ImageMap2D=MI_tsw01_s17_01
+ImageMap2D=mi_sxs01_s17_01
 
 [TILE101]
 Model=sxs01_t17_01
@@ -3280,7 +3280,7 @@ PathNode=c
 Orientation=90
 VisibilityNode=A
 VisibilityOrientation=0
-ImageMap2D=MI_tsw01_t17_01
+ImageMap2D=mi_sxs01_t17_01
 
 [TILE102]
 Model=sxs01_s18_01
@@ -3310,7 +3310,7 @@ PathNode=c
 Orientation=0
 VisibilityNode=A
 VisibilityOrientation=0
-ImageMap2D=MI_tsw01_s18_01
+ImageMap2D=mi_sxs01_s18_01
 
 [TILE103]
 Model=sxs01_o07_01
@@ -3338,7 +3338,7 @@ Doors=0
 Sounds=0
 PathNode=A
 Orientation=0
-ImageMap2D=MI_tsw01_o07_01
+ImageMap2D=mi_sxs01_o07_01
 
 [TILE104]
 Model=sxs01_t20_01
@@ -3366,7 +3366,7 @@ Doors=0
 Sounds=0
 PathNode=A
 Orientation=0
-ImageMap2D=MI_tsw01_t20_01
+ImageMap2D=mi_sxs01_t20_01
 
 [TILE105]
 Model=sxs01_p01_01
@@ -3394,7 +3394,7 @@ Doors=0
 Sounds=0
 PathNode=A
 Orientation=0
-ImageMap2D=MI_tsw01_p01_01
+ImageMap2D=mi_sxs01_p01_01
 
 [TILE106]
 Model=sxs01_q01_01
@@ -3422,7 +3422,7 @@ Doors=0
 Sounds=0
 PathNode=A
 Orientation=0
-ImageMap2D=MI_tsw01_q01_01
+ImageMap2D=mi_sxs01_q01_01
 
 [TILE107]
 Model=sxs01_r01_01
@@ -3450,7 +3450,7 @@ Doors=0
 Sounds=0
 PathNode=A
 Orientation=0
-ImageMap2D=MI_tsw01_r01_01
+ImageMap2D=mi_sxs01_r01_01
 
 [TILE108]
 Model=sxs01_p02_01
@@ -3478,7 +3478,7 @@ Doors=0
 Sounds=0
 PathNode=A
 Orientation=0
-ImageMap2D=MI_tsw01_p02_01
+ImageMap2D=mi_sxs01_p02_01
 
 [TILE109]
 Model=sxs01_r02_01
@@ -3506,7 +3506,7 @@ Doors=0
 Sounds=0
 PathNode=A
 Orientation=0
-ImageMap2D=MI_tsw01_r02_01
+ImageMap2D=mi_sxs01_r02_01
 
 [TILE110]
 Model=sxs01_a08_01
@@ -3536,7 +3536,7 @@ PathNode=T
 Orientation=0
 VisibilityNode=A
 VisibilityOrientation=0
-ImageMap2D=MI_tsw01_a08_01
+ImageMap2D=mi_sxs01_a08_01
 
 [TILE111]
 Model=sxs01_h10_01
@@ -3566,7 +3566,7 @@ PathNode=N
 Orientation=90
 VisibilityNode=I
 VisibilityOrientation=90
-ImageMap2D=MI_tsw01_h10_01
+ImageMap2D=mi_sxs01_h10_01
 
 [TILE112]
 Model=sxs01_h07_01
@@ -3598,7 +3598,7 @@ VisibilityNode=A
 VisibilityOrientation=0
 DoorVisibilityNode=A
 DoorVisibilityOrientation=0
-ImageMap2D=MI_tsw01_h07_01
+ImageMap2D=mi_sxs01_h07_01
 
 [TILE112DOOR0]
 Type=213
@@ -3633,7 +3633,7 @@ Doors=0
 Sounds=0
 PathNode=H
 Orientation=0
-ImageMap2D=MI_tsw01_a01_02
+ImageMap2D=mi_sxs01_a01_02
 
 [TILE114]
 Model=sxs01_a01_03
@@ -3661,7 +3661,7 @@ Doors=0
 Sounds=0
 PathNode=H
 Orientation=0
-ImageMap2D=MI_tsw01_a01_03
+ImageMap2D=mi_sxs01_a01_03
 
 [TILE115]
 Model=sxs01_a01_04
@@ -3689,7 +3689,7 @@ Doors=0
 Sounds=0
 PathNode=H
 Orientation=0
-ImageMap2D=MI_tsw01_a01_04
+ImageMap2D=mi_sxs01_a01_04
 
 [TILE116]
 Model=sxs01_a02_02
@@ -3717,7 +3717,7 @@ Doors=0
 Sounds=0
 PathNode=I
 Orientation=0
-ImageMap2D=MI_tsw01_a02_02
+ImageMap2D=mi_sxs01_a02_02
 
 [TILE117]
 Model=sxs01_a02_03
@@ -3745,7 +3745,7 @@ Doors=0
 Sounds=0
 PathNode=I
 Orientation=0
-ImageMap2D=MI_tsw01_a02_03
+ImageMap2D=mi_sxs01_a02_03
 
 [TILE118]
 Model=sxs01_a02_04
@@ -3773,7 +3773,7 @@ Doors=0
 Sounds=0
 PathNode=I
 Orientation=0
-ImageMap2D=MI_tsw01_a02_04
+ImageMap2D=mi_sxs01_a02_04
 
 [TILE119]
 Model=sxs01_a04_02
@@ -3801,7 +3801,7 @@ Doors=0
 Sounds=0
 PathNode=A
 Orientation=0
-ImageMap2D=MI_tsw01_a04_02
+ImageMap2D=mi_sxs01_a04_02
 
 [TILE120]
 Model=sxs01_a15_02
@@ -3829,7 +3829,7 @@ Doors=1
 Sounds=0
 PathNode=I
 Orientation=0
-ImageMap2D=MI_tsw01_a15_02
+ImageMap2D=mi_sxs01_a15_02
 
 [TILE120DOOR0]
 Type=0
@@ -3864,7 +3864,7 @@ Doors=1
 Sounds=0
 PathNode=I
 Orientation=0
-ImageMap2D=MI_tsw01_a16_02
+ImageMap2D=mi_sxs01_a16_02
 
 [TILE121DOOR0]
 Type=0
@@ -3899,7 +3899,7 @@ Doors=0
 Sounds=0
 PathNode=A
 Orientation=0
-ImageMap2D=MI_tsw01_c01_02
+ImageMap2D=mi_sxs01_c01_02
 
 [TILE123]
 Model=sxs01_c02_02
@@ -3929,7 +3929,7 @@ PathNode=I
 Orientation=180
 VisibilityNode=A
 VisibilityOrientation=180
-ImageMap2D=MI_tsw01_c02_02
+ImageMap2D=mi_sxs01_c02_02
 
 [TILE124]
 Model=sxs01_c15_02
@@ -3957,7 +3957,7 @@ Doors=0
 Sounds=0
 PathNode=I
 Orientation=0
-ImageMap2D=MI_tsw01_c15_02
+ImageMap2D=mi_sxs01_c15_02
 
 [TILE125]
 Model=sxs01_c16_02
@@ -3985,7 +3985,7 @@ Doors=0
 Sounds=0
 PathNode=I
 Orientation=0
-ImageMap2D=MI_tsw01_c16_02
+ImageMap2D=mi_sxs01_c16_02
 
 [TILE126]
 Model=sxs01_g01_02
@@ -4013,7 +4013,7 @@ Doors=0
 Sounds=0
 PathNode=H
 Orientation=0
-ImageMap2D=MI_tsw01_g01_02
+ImageMap2D=mi_sxs01_g01_02
 
 [TILE127]
 Model=sxs01_g01_03
@@ -4041,7 +4041,7 @@ Doors=0
 Sounds=0
 PathNode=H
 Orientation=0
-ImageMap2D=MI_tsw01_g01_03
+ImageMap2D=mi_sxs01_g01_03
 
 [TILE128]
 Model=sxs01_g02_02
@@ -4069,7 +4069,7 @@ Doors=0
 Sounds=0
 PathNode=L
 Orientation=0
-ImageMap2D=MI_tsw01_g02_02
+ImageMap2D=mi_sxs01_g02_02
 
 [TILE129]
 Model=sxs01_g02_03
@@ -4097,7 +4097,7 @@ Doors=0
 Sounds=0
 PathNode=L
 Orientation=0
-ImageMap2D=MI_tsw01_g02_03
+ImageMap2D=mi_sxs01_g02_03
 
 [TILE130]
 Model=sxs01_g03_02
@@ -4125,7 +4125,7 @@ Doors=0
 Sounds=0
 PathNode=I
 Orientation=0
-ImageMap2D=MI_tsw01_g03_02
+ImageMap2D=mi_sxs01_g03_02
 
 [TILE131]
 Model=sxs01_g07_02
@@ -4155,7 +4155,7 @@ PathNode=L
 Orientation=0
 DoorVisibilityNode=Y
 DoorVisibilityOrientation=0
-ImageMap2D=MI_tsw01_g07_02
+ImageMap2D=mi_sxs01_g07_02
 
 [TILE131DOOR0]
 Type=212
@@ -4190,7 +4190,7 @@ Doors=4
 Sounds=0
 PathNode=A
 Orientation=0
-ImageMap2D=MI_tsw01_g17_02
+ImageMap2D=mi_sxs01_g17_02
 
 [TILE132DOOR0]
 Type=0
@@ -4248,7 +4248,7 @@ PathNode=H
 Orientation=0
 VisibilityNode=A
 VisibilityOrientation=0
-ImageMap2D=MI_tsw01_h01_02
+ImageMap2D=mi_sxs01_h01_02
 
 [TILE134]
 Model=sxs01_h01_03
@@ -4278,7 +4278,7 @@ PathNode=H
 Orientation=0
 VisibilityNode=A
 VisibilityOrientation=0
-ImageMap2D=MI_tsw01_h01_03
+ImageMap2D=mi_sxs01_h01_03
 
 [TILE135]
 Model=sxs01_h02_02
@@ -4308,7 +4308,7 @@ PathNode=L
 Orientation=0
 VisibilityNode=A
 VisibilityOrientation=0
-ImageMap2D=MI_tsw01_h02_02
+ImageMap2D=mi_sxs01_h02_02
 
 [TILE136]
 Model=sxs01_h02_03
@@ -4338,7 +4338,7 @@ PathNode=L
 Orientation=0
 VisibilityNode=A
 VisibilityOrientation=0
-ImageMap2D=MI_tsw01_h02_03
+ImageMap2D=mi_sxs01_h02_03
 
 [TILE137]
 Model=sxs01_h05_02
@@ -4368,7 +4368,7 @@ PathNode=N
 Orientation=0
 VisibilityNode=A
 VisibilityOrientation=0
-ImageMap2D=MI_tsw01_h05_02
+ImageMap2D=mi_sxs01_h05_02
 
 [TILE138]
 Model=sxs01_h05_03
@@ -4398,7 +4398,7 @@ PathNode=N
 Orientation=0
 VisibilityNode=A
 VisibilityOrientation=0
-ImageMap2D=MI_tsw01_h05_03
+ImageMap2D=mi_sxs01_h05_03
 
 [TILE139]
 Model=sxs01_r03_01
@@ -4426,7 +4426,7 @@ Doors=0
 Sounds=0
 PathNode=A
 Orientation=0
-ImageMap2D=MI_tsw01_r03_01
+ImageMap2D=mi_sxs01_r03_01
 
 [TILE140]
 Model=sxs01_i01_02
@@ -4456,7 +4456,7 @@ PathNode=B
 Orientation=0
 VisibilityNode=A
 VisibilityOrientation=0
-ImageMap2D=MI_tsw01_i01_02
+ImageMap2D=mi_sxs01_i01_02
 
 [TILE141]
 Model=sxs01_i01_03
@@ -4486,7 +4486,7 @@ PathNode=B
 Orientation=0
 VisibilityNode=A
 VisibilityOrientation=0
-ImageMap2D=MI_tsw01_i01_03
+ImageMap2D=mi_sxs01_i01_03
 
 [TILE142]
 Model=sxs01_i05_02
@@ -4516,7 +4516,7 @@ PathNode=G
 Orientation=0
 VisibilityNode=A
 VisibilityOrientation=0
-ImageMap2D=MI_tsw01_i05_02
+ImageMap2D=mi_sxs01_i05_02
 
 [TILE143]
 Model=sxs01_i07_02
@@ -4548,7 +4548,7 @@ VisibilityNode=A
 VisibilityOrientation=0
 DoorVisibilityNode=A
 DoorVisibilityOrientation=0
-ImageMap2D=MI_tsw01_i07_02
+ImageMap2D=mi_sxs01_i07_02
 
 [TILE143DOOR0]
 Type=210
@@ -4583,7 +4583,7 @@ Doors=0
 Sounds=0
 PathNode=N
 Orientation=0
-ImageMap2D=MI_tsw01_g05_02
+ImageMap2D=mi_sxs01_g05_02
 
 [TILE145]
 Model=sxs01_i02_02
@@ -4613,7 +4613,7 @@ PathNode=C
 Orientation=0
 VisibilityNode=A
 VisibilityOrientation=0
-ImageMap2D=MI_tsw01_i02_02
+ImageMap2D=mi_sxs01_i02_02
 
 [TILE146]
 Model=sxs01_i02_03
@@ -4643,7 +4643,7 @@ PathNode=C
 Orientation=0
 VisibilityNode=A
 VisibilityOrientation=0
-ImageMap2D=MI_tsw01_i02_03
+ImageMap2D=mi_sxs01_i02_03
 
 [TILE147]
 Model=sxs01_q02_01
@@ -4671,7 +4671,7 @@ Doors=0
 Sounds=0
 PathNode=A
 Orientation=0
-ImageMap2D=MI_tsw01_q02_01
+ImageMap2D=mi_sxs01_q02_01
 
 [TILE148]
 Model=sxs01_o08_01
@@ -4699,7 +4699,7 @@ Doors=0
 Sounds=0
 PathNode=A
 Orientation=0
-ImageMap2D=MI_tsw01_o08_01
+ImageMap2D=mi_sxs01_o08_01
 
 [TILE149]
 Model=sxs01_a02_05
@@ -4727,7 +4727,7 @@ Doors=0
 Sounds=0
 PathNode=I
 Orientation=0
-ImageMap2D=MI_tsw01_a02_05
+ImageMap2D=mi_sxs01_a02_05
 
 [TILE150]
 Model=sxs01_a02_06
@@ -4755,7 +4755,7 @@ Doors=0
 Sounds=0
 PathNode=I
 Orientation=0
-ImageMap2D=MI_tsw01_a02_06
+ImageMap2D=mi_sxs01_a02_06
 
 [TILE151]
 Model=sxs01_a02_07
@@ -4783,7 +4783,7 @@ Doors=0
 Sounds=0
 PathNode=I
 Orientation=0
-ImageMap2D=MI_tsw01_a02_07
+ImageMap2D=mi_sxs01_a02_07
 
 [TILE152]
 Model=sxs01_g02_04
@@ -4811,7 +4811,7 @@ Doors=0
 Sounds=0
 PathNode=L
 Orientation=0
-ImageMap2D=MI_tsw01_g02_04
+ImageMap2D=mi_sxs01_g02_04
 
 [TILE153]
 Model=sxs01_g02_06
@@ -4839,7 +4839,7 @@ Doors=0
 Sounds=0
 PathNode=L
 Orientation=0
-ImageMap2D=MI_tsw01_g02_06
+ImageMap2D=mi_sxs01_g02_06
 
 [TILE154]
 Model=sxs01_g02_07
@@ -4867,7 +4867,7 @@ Doors=0
 Sounds=0
 PathNode=L
 Orientation=0
-ImageMap2D=MI_tsw01_g02_07
+ImageMap2D=mi_sxs01_g02_07
 
 [TILE155]
 Model=sxs01_g02_08
@@ -4895,7 +4895,7 @@ Doors=0
 Sounds=0
 PathNode=L
 Orientation=0
-ImageMap2D=MI_tsw01_g02_08
+ImageMap2D=mi_sxs01_g02_08
 
 [TILE156]
 Model=sxs01_g02_05
@@ -4923,7 +4923,7 @@ Doors=0
 Sounds=0
 PathNode=L
 Orientation=0
-ImageMap2D=MI_tsw01_g02_05
+ImageMap2D=mi_sxs01_g02_05
 
 [TILE157]
 Model=sxs01_g09_01
@@ -4951,7 +4951,7 @@ Doors=1
 Sounds=0
 PathNode=N
 Orientation=0
-ImageMap2D=MI_tsw01_g09_01
+ImageMap2D=mi_sxs01_g09_01
 
 [TILE157DOOR0]
 Type=0
@@ -4986,7 +4986,7 @@ Doors=2
 Sounds=0
 PathNode=L
 Orientation=0
-ImageMap2D=MI_tsw01_f09_01
+ImageMap2D=mi_sxs01_f09_01
 
 [TILE158DOOR0]
 Type=0
@@ -5028,7 +5028,7 @@ Doors=1
 Sounds=0
 PathNode=H
 Orientation=90
-ImageMap2D=MI_tsw01_f10_01
+ImageMap2D=mi_sxs01_f10_01
 
 [TILE159DOOR0]
 Type=0
@@ -5063,7 +5063,7 @@ Doors=3
 Sounds=0
 PathNode=I
 Orientation=180
-ImageMap2D=MI_tsw01_f11_01
+ImageMap2D=mi_sxs01_f11_01
 
 [TILE160DOOR0]
 Type=0
@@ -5112,7 +5112,7 @@ Doors=2
 Sounds=0
 PathNode=I
 Orientation=180
-ImageMap2D=MI_tsw01_f12_01
+ImageMap2D=mi_sxs01_f12_01
 
 [TILE161DOOR0]
 Type=0
@@ -5154,7 +5154,7 @@ Doors=2
 Sounds=0
 PathNode=I
 Orientation=0
-ImageMap2D=MI_tsw01_f13_01
+ImageMap2D=mi_sxs01_f13_01
 
 [TILE162DOOR0]
 Type=0
@@ -5196,7 +5196,7 @@ Doors=2
 Sounds=0
 PathNode=A
 Orientation=0
-ImageMap2D=MI_tsw01_f15_01
+ImageMap2D=mi_sxs01_f15_01
 
 [TILE163DOOR0]
 Type=0
@@ -5238,7 +5238,7 @@ Doors=1
 Sounds=0
 PathNode=A
 Orientation=0
-ImageMap2D=MI_tsw01_f14_01
+ImageMap2D=mi_sxs01_f14_01
 
 [TILE164DOOR0]
 Type=0
@@ -5273,7 +5273,7 @@ Doors=1
 Sounds=0
 PathNode=I
 Orientation=180
-ImageMap2D=MI_tsw01_f16_01
+ImageMap2D=mi_sxs01_f16_01
 
 [TILE165DOOR0]
 Type=0
@@ -5308,7 +5308,7 @@ Doors=0
 Sounds=0
 PathNode=I
 Orientation=180
-ImageMap2D=MI_tsw01_f17_01
+ImageMap2D=mi_sxs01_f17_01
 
 [TILE167]
 Model=sxs01_f18_01
@@ -5336,7 +5336,7 @@ Doors=1
 Sounds=0
 PathNode=H
 Orientation=90
-ImageMap2D=MI_tsw01_f18_01
+ImageMap2D=mi_sxs01_f18_01
 
 [TILE167DOOR0]
 Type=0
@@ -5371,7 +5371,7 @@ Doors=1
 Sounds=0
 PathNode=H
 Orientation=180
-ImageMap2D=MI_tsw01_f19_01
+ImageMap2D=mi_sxs01_f19_01
 
 [TILE168DOOR0]
 Type=0
@@ -5406,7 +5406,7 @@ Doors=2
 Sounds=0
 PathNode=I
 Orientation=180
-ImageMap2D=MI_tsw01_f20_01
+ImageMap2D=mi_sxs01_f20_01
 
 [TILE169DOOR0]
 Type=0
@@ -5448,7 +5448,7 @@ Doors=0
 Sounds=0
 PathNode=I
 Orientation=90
-ImageMap2D=MI_tsw01_s05_01
+ImageMap2D=mi_sxs01_s05_01
 
 [TILE171]
 Model=sxs01_t05_01
@@ -5476,7 +5476,7 @@ Doors=0
 Sounds=0
 PathNode=I
 Orientation=90
-ImageMap2D=MI_tsw01_t05_01
+ImageMap2D=mi_sxs01_t05_01
 
 [TILE172]
 Model=tall_a01_01
@@ -5560,7 +5560,7 @@ Doors=1
 Sounds=0
 PathNode=N
 Orientation=90
-ImageMap2D=MI_tsw01_g20_01
+ImageMap2D=mi_sxs01_g20_01
 
 [TILE174DOOR0]
 Type=0
@@ -5597,7 +5597,7 @@ PathNode=S
 Orientation=270
 VisibilityNode=A
 VisibilityOrientation=270
-ImageMap2D=MI_tsw01_i11_01
+ImageMap2D=mi_sxs01_i11_01
 
 [TILE176]
 Model=sxs01_a09_02
@@ -5625,7 +5625,7 @@ Doors=0
 Sounds=0
 PathNode=A
 Orientation=0
-ImageMap2D=MI_tsw01_a09_02
+ImageMap2D=mi_sxs01_a09_02
 
 [TILE177]
 Model=sxs01_a09_03
@@ -5653,7 +5653,7 @@ Doors=0
 Sounds=0
 PathNode=A
 Orientation=0
-ImageMap2D=MI_tsw01_a09_03
+ImageMap2D=mi_sxs01_a09_03
 
 [TILE178]
 Model=sxs01_a09_04
@@ -5681,7 +5681,7 @@ Doors=0
 Sounds=0
 PathNode=A
 Orientation=0
-ImageMap2D=MI_tsw01_a09_04
+ImageMap2D=mi_sxs01_a09_04
 
 [GROUPS]
 Count=29

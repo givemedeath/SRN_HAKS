@@ -5805,6 +5805,27 @@
    "audit": "rig",
    "compiled": "2026-11-27"
   },
+  "srn_t_srx02/srx02_jjx_01.mdl": {
+   "source": "cae2b4e7fa8c07b2fc245fa194cebf7b8cc876abe9027b8e60ff816338490dc9",
+   "binary": "a5b3ef8898f3655f4159f1c3afd6d58e5e594f12669de260f1231f1719b8973f",
+   "bytes": 106136,
+   "audit": "rig",
+   "compiled": "2026-11-28"
+  },
+  "srn_t_srx02/srx02_jkx_01.mdl": {
+   "source": "3668b1981148d7d1fb115557ec930c560d3cb214848c0b643ebf4cce93d2a813",
+   "binary": "f590d9cb644a3b4dd7e94aacf5f4f07eb8d0ee224e7aff957492d64ea1ed0470",
+   "bytes": 115182,
+   "audit": "rig",
+   "compiled": "2026-11-28"
+  },
+  "srn_t_srx02/srx02_jlx_01.mdl": {
+   "source": "01aa168fbe38c3442545c856b48961072f38ce21c979f8005f3858820c919e04",
+   "binary": "2a090b83662022099cd6a18a2ce007489f91672ddd50edfdc5317f8ffd721cbc",
+   "bytes": 106064,
+   "audit": "rig",
+   "compiled": "2026-11-28"
+  },
   "srn_t_srx02/srx02_liv01f_01.mdl": {
    "source": "a9be210380d98ad3d65c8a013a17e3408f100360a6e2e5260fbf2569544accc1",
    "binary": "ec235686caa17b66a5fd8e15b5226b2c722b3a5b6117f25525eff0f64d43e4af",

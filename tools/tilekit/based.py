@@ -4,7 +4,7 @@ from Beholder Caves `tib01`, the sewers from Steamworks `tsw01`).
 A pack that shipped the base tiles under their own names would restyle the base set in every module that loads it, so
 every model the set and its edge table name (`tib01_a01_01`) is copied as the new set's (`sxc01_a01_01`): the model,
 its walkmesh, the set file, the palette and the edge table. Models other tilesets share (`tall_*`) keep their names
-and stay the game's, as do the textures and minimaps: a copy's textures get names of their own when they are restyled
+and stay the game's, as do the textures (the area-map pictures are copied under names of their own, `minimaps`): a copy's textures get names of their own when they are restyled
 (`retexture`), as base-game textures are never changed in place.
 
 The models come out of the game compiled (tib01) or as ASCII (tsw01, NWmax's); the compiled ones are decompiled by NeverBlender (`neverblender_mdl.decompile_files`)
@@ -98,6 +98,41 @@ def extract(game, names_wanted, folder, *, optional=()):
     return folder
 
 
+def minimap_names(set_text, old, new):
+    """{old area-map picture, lower case: the copy's own} of every ImageMap2D the set names: what follows the old set's
+    name in it, after `mi_<new>` (tib01's `miib01_a02` is `mi_sxc01_a02`, tsw01's `MI_tsw01_a01_01` is
+    `mi_sxs01_a01_01`). Pictures of shared tiles keep their names."""
+    found = {value.strip().lower() for name, keys in inventory.sections(set_text) for key, value in keys.items() if key.lower() == 'imagemap2d' and value.strip()}
+    mapped = {}
+    for picture in sorted(found):
+        at = picture.rfind(old.lower()[1:])
+        if at < 0:  # a shared tile's picture (`MI_tall_a01_01`) stays the game's, as the tile does
+            continue
+        mapped[picture] = f'mi_{new.lower()}{picture[at + len(old) - 1:]}'
+    long = [one for one in mapped.values() if len(one) > RESREF]
+    require(not long, 'Area-map pictures named past 16 characters: ' + ', '.join(long))
+    return mapped
+
+
+def minimaps(repo, game, old, new):
+    """Give the copy `new` area-map pictures of its own: each one its set names, out of the game under its new name into
+    the pack, and the set pointed at them. {picture: copy}."""
+    pack = Path(repo) / f'srn_t_{new}'; path = pack / f'{new}.set'; text = path.read_bytes().decode('cp1252')
+    mapped = minimap_names(text, old, new)
+    with tempfile.TemporaryDirectory() as work:
+        extract(game, [f'{name}.tga' for name in mapped], work)
+        for name, copy_name in mapped.items():
+            (pack / f'{copy_name}.tga').write_bytes((Path(work) / f'{name}.tga').read_bytes())
+    lines = []
+    for line in text.split('\r\n'):
+        key, equals, value = line.partition('=')
+        if equals and key.strip().lower() == 'imagemap2d':
+            line = f'{key}={mapped.get(value.strip().lower(), value.strip())}'
+        lines.append(line)
+    path.write_bytes('\r\n'.join(lines).encode('cp1252'))
+    return mapped
+
+
 def copy(repo, game, old, new, blender, addon):
     """Write the copy of base tileset `old` as `new`: `srn_t_<new>/` (ASCII models, walkmeshes, set, palette) and
     `srn_2da/<new>_edge.2da`. {models, set, edge, palette}."""
@@ -130,4 +165,5 @@ def copy(repo, game, old, new, blender, addon):
         document = json.loads(_run('nwn_gff', ['-i', work / f'{old}palstd.itp', '-k', 'json']))
         (work / 'palette.json').write_text(json.dumps(palette(document, mapped)), encoding='utf-8')
         _run('nwn_gff', ['-i', work / 'palette.json', '-o', pack / f'{new}palstd.itp'])
-    return {'models': len(mapped), 'set': f'{pack.name}/{new}.set', 'edge': f'srn_2da/{new}_edge.2da', 'palette': f'{pack.name}/{new}palstd.itp'}
+    pictures = minimaps(repo, game, old, new)
+    return {'models': len(mapped), 'minimaps': len(pictures), 'set': f'{pack.name}/{new}.set', 'edge': f'srn_2da/{new}_edge.2da', 'palette': f'{pack.name}/{new}palstd.itp'}

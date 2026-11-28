@@ -26,6 +26,12 @@ class Copy(unittest.TestCase):
         self.assertIn('Name=SXC01\r\n', made); self.assertIn('Name=Wall\r\n', made)
         self.assertNotIn('\n', made.replace('\r\n', ''))
 
+    def test_area_map_pictures_take_names_of_their_own(self):
+        tib = SET.replace('TopLeft=Wall\r\n\r\n[TILE1]', 'TopLeft=Wall\r\nImageMap2D=miib01_a02\r\n\r\n[TILE1]').replace('Model=tall_a01_01\r\n', 'Model=tall_a01_01\r\nImageMap2D=MI_tall_a01\r\n')
+        self.assertEqual(based.minimap_names(tib, 'tib01', 'sxc01'), {'miib01_a02': 'mi_sxc01_a02'})  # the shared tile's stays the game's
+        self.assertEqual(based.minimap_names(tib.replace('MI_tall_a01', 'miib01_a05'), 'tib01', 'sxc01'), {'miib01_a02': 'mi_sxc01_a02', 'miib01_a05': 'mi_sxc01_a05'})
+        self.assertEqual(based.minimap_names('[TILE0]\r\nImageMap2D=MI_tsw01_a01_01\r\n', 'tsw01', 'sxs01'), {'mi_tsw01_a01_01': 'mi_sxs01_a01_01'})
+
     def test_the_palette_names_the_copies(self):
         document = {'MAIN': {'value': [{'LIST': {'value': [{'RESREF': {'type': 'resref', 'value': 'TIB01_A01_01'}}, {'RESREF': {'type': 'resref', 'value': 'tall_a01_01'}}]}}]}}
         made = based.palette(document, {'tib01_a01_01': 'sxc01_a01_01'})

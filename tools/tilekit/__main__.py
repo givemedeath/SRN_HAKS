@@ -406,7 +406,8 @@ def main(arguments=None):
     based_ = commands.add_parser('base', help='copy a base-game tileset into a pack of its own under a new name: models, walkmeshes, set, palette and edge table (based.py; then: compile --adopt)')
     based_.add_argument('--set', required=True, help='the base tileset (tib01)'); based_.add_argument('--as', dest='new', required=True, help='the name of the copy (sxc01)')
     based_.add_argument('--game', required=True, type=Path, help='the game install folder'); based_.add_argument('--repo', type=Path, default=REPO)
-    based_.add_argument('--blender', required=True, type=Path, help='the Blender that runs NeverBlender'); based_.add_argument('--addon', required=True, type=Path, help='the NeverBlender add-on folder')
+    based_.add_argument('--blender', type=Path, help='the Blender that runs NeverBlender'); based_.add_argument('--addon', type=Path, help='the NeverBlender add-on folder')
+    based_.add_argument('--minimaps', action='store_true', help='instead: give a copy already made area-map pictures of its own')
     named = commands.add_parser('unique', help='give the nodes of an adopted tile pack\'s ASCII sources names of one word that no other node has, in place (then: compile)')
     named.add_argument('--pack', required=True); named.add_argument('--repo', type=Path, default=REPO)
     nine = commands.add_parser('apply', help='move a review overlay whose look the user passed into the packs: materials, maps and changed models')
@@ -493,6 +494,9 @@ def main(arguments=None):
             return retexture_command(chosen)
         if chosen.command == 'base':
             from . import based
+            if chosen.minimaps:
+                print(json.dumps(based.minimaps(chosen.repo, chosen.game, chosen.set, chosen.new), indent=1)); return 0
+            require(chosen.blender and chosen.addon, 'A copy needs --blender and --addon (NeverBlender decompiles the models)')
             print(json.dumps(based.copy(chosen.repo, chosen.game, chosen.set, chosen.new, chosen.blender, chosen.addon), indent=1)); return 0
         if chosen.command == 'ceilings':
             spec = json.loads(chosen.spec.read_text(encoding='utf-8'))
