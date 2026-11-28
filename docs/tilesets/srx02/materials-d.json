@@ -1,0 +1,437 @@
+{
+ "tileset": "srx02",
+ "status": "release D pilot (2026-11-28): the caverns' textures and the sewers' top 22; review overlay",
+ "before": "a289cf5ce",
+ "packs": [
+  "srn_t_sxc01",
+  "srn_t_sxs01",
+  "srn_t_common"
+ ],
+ "note": "Each texture is a copy under the copy set's own name (`copy`), started from the base game's picture (--stock); the copies' tiles are pointed at them by docs/tilesets/sxc01|sxs01/retexture.json. Beholder Caves' lava becomes dark seeping rock and its meshes glow no more (retexture `dark`). Left: the plain black and gradient pictures, Steamworks' procedural fog and water, and its cut-outs (blast marks, sludge).",
+ "grades": {
+  "cavern": {
+   "saturation": 0.35,
+   "contrast": 1.1,
+   "gain": 0.9,
+   "tint": [
+    0.97,
+    0.99,
+    1.02
+   ]
+  },
+  "seep": {
+   "saturation": 0.12,
+   "contrast": 1.15,
+   "gain": 0.7,
+   "tint": [
+    0.95,
+    0.99,
+    1.03
+   ]
+  },
+  "sewer": {
+   "saturation": 0.6,
+   "contrast": 1.08,
+   "gain": 0.95,
+   "tint": [
+    1.0,
+    0.99,
+    0.97
+   ]
+  }
+ },
+ "textures": {
+  "sxc01_wallbase": {
+   "route": "layout",
+   "master": "Rock035",
+   "repeat": 2,
+   "keep": 10,
+   "grade": "cavern",
+   "size": [
+    1024,
+    1024
+   ],
+   "grain": 1.6,
+   "fine": 6,
+   "copy": "tib01_wallbase"
+  },
+  "sxc01_border": {
+   "route": "layout",
+   "master": "Rock048",
+   "repeat": 1,
+   "keep": 8,
+   "grade": "cavern",
+   "size": [
+    512,
+    512
+   ],
+   "grain": 1.6,
+   "fine": 6,
+   "copy": "tib01_border"
+  },
+  "sxc01_drips": {
+   "route": "layout",
+   "master": "Rock037",
+   "repeat": 1,
+   "keep": 8,
+   "grade": "seep",
+   "size": [
+    512,
+    512
+   ],
+   "grain": 1.6,
+   "fine": 6,
+   "copy": "tib01_drips"
+  },
+  "sxc01_ground": {
+   "route": "master",
+   "master": "Rock020",
+   "repeat": 2,
+   "tone": 1.0,
+   "grade": "cavern",
+   "size": [
+    1024,
+    1024
+   ],
+   "copy": "tib_ground"
+  },
+  "sxc01_seep": {
+   "route": "master",
+   "master": "Rock037",
+   "repeat": 2,
+   "tone": 0.0,
+   "grade": "seep",
+   "size": [
+    1024,
+    1024
+   ],
+   "copy": "tib01_lava"
+  },
+  "sxc01_vein": {
+   "route": "master",
+   "master": "Rock037",
+   "repeat": 2,
+   "tone": 0.0,
+   "grade": "seep",
+   "size": [
+    512,
+    512
+   ],
+   "copy": "tib01_lavavein2"
+  },
+  "sxc01_wallflat": {
+   "route": "layout",
+   "master": "Rock035",
+   "repeat": 2,
+   "keep": 10,
+   "grade": "cavern",
+   "size": [
+    1024,
+    1024
+   ],
+   "grain": 1.6,
+   "fine": 6,
+   "copy": "tib01_wallbasic"
+  },
+  "sxs01_floor01": {
+   "route": "layout",
+   "master": "Concrete034",
+   "repeat": 1,
+   "keep": 0,
+   "grade": "sewer",
+   "size": [
+    1024,
+    1024
+   ],
+   "grain": 1.3,
+   "fine": 6,
+   "copy": "tsw01_floor01"
+  },
+  "sxs01_npipe1": {
+   "route": "layout",
+   "master": "Rust009",
+   "repeat": 1,
+   "keep": 0,
+   "grade": "sewer",
+   "size": [
+    1024,
+    1024
+   ],
+   "grain": 1.3,
+   "fine": 6,
+   "copy": "tsw01_npipe1"
+  },
+  "sxs01_pit01": {
+   "route": "layout",
+   "master": "Concrete034",
+   "repeat": 1,
+   "keep": 0,
+   "grade": "sewer",
+   "size": [
+    512,
+    512
+   ],
+   "grain": 1.3,
+   "fine": 6,
+   "copy": "tsw01_pit01"
+  },
+  "sxs01_wall08": {
+   "route": "layout",
+   "master": "Concrete034",
+   "repeat": 1,
+   "keep": 0,
+   "grade": "sewer",
+   "size": [
+    1024,
+    1024
+   ],
+   "grain": 1.3,
+   "fine": 6,
+   "copy": "tsw01_wall08"
+  },
+  "sxs01_wall09": {
+   "route": "layout",
+   "master": "Bricks032",
+   "repeat": 1,
+   "keep": 0,
+   "grade": "sewer",
+   "size": [
+    1024,
+    1024
+   ],
+   "grain": 1.3,
+   "fine": 6,
+   "copy": "tsw01_wall09"
+  },
+  "sxs01_npipe2": {
+   "route": "layout",
+   "master": "Rust009",
+   "repeat": 1,
+   "keep": 0,
+   "grade": "sewer",
+   "size": [
+    1024,
+    1024
+   ],
+   "grain": 1.3,
+   "fine": 6,
+   "copy": "tsw01_npipe2"
+  },
+  "sxs01_wallm01": {
+   "route": "layout",
+   "master": "Bricks032",
+   "repeat": 1,
+   "keep": 0,
+   "grade": "sewer",
+   "size": [
+    1024,
+    1024
+   ],
+   "grain": 1.3,
+   "fine": 6,
+   "copy": "tsw01_wallm01"
+  },
+  "sxs01_grate1a": {
+   "route": "layout",
+   "master": "MetalPlates013",
+   "repeat": 1,
+   "keep": 0,
+   "grade": "sewer",
+   "size": [
+    1024,
+    1024
+   ],
+   "grain": 1.3,
+   "fine": 6,
+   "copy": "tsw01_grate1a"
+  },
+  "sxs01_pillar3": {
+   "route": "layout",
+   "master": "Bricks032",
+   "repeat": 1,
+   "keep": 0,
+   "grade": "sewer",
+   "size": [
+    1024,
+    1024
+   ],
+   "grain": 1.3,
+   "fine": 6,
+   "copy": "tsw01_pillar3"
+  },
+  "sxs01_wall09b": {
+   "route": "layout",
+   "master": "Planks023A",
+   "repeat": 1,
+   "keep": 0,
+   "grade": "sewer",
+   "size": [
+    1024,
+    1024
+   ],
+   "grain": 1.3,
+   "fine": 6,
+   "copy": "tsw01_wall09b"
+  },
+  "sxs01_mfen": {
+   "route": "layout",
+   "master": "Rust009",
+   "repeat": 1,
+   "keep": 0,
+   "grade": "sewer",
+   "size": [
+    1024,
+    1024
+   ],
+   "grain": 1.3,
+   "fine": 6,
+   "copy": "tsw01_mfen"
+  },
+  "sxs01_wall01a": {
+   "route": "layout",
+   "master": "Bricks032",
+   "repeat": 1,
+   "keep": 0,
+   "grade": "sewer",
+   "size": [
+    1024,
+    1024
+   ],
+   "grain": 1.3,
+   "fine": 6,
+   "copy": "tsw01_wall01a"
+  },
+  "sxs01_wall01": {
+   "route": "layout",
+   "master": "Bricks032",
+   "repeat": 1,
+   "keep": 0,
+   "grade": "sewer",
+   "size": [
+    1024,
+    1024
+   ],
+   "grain": 1.3,
+   "fine": 6,
+   "copy": "tsw01_wall01"
+  },
+  "sxs01_wood1": {
+   "route": "layout",
+   "master": "Planks023A",
+   "repeat": 1,
+   "keep": 0,
+   "grade": "sewer",
+   "size": [
+    1024,
+    1024
+   ],
+   "grain": 1.3,
+   "fine": 6,
+   "copy": "tsw01_wood1"
+  },
+  "sxs01_pillar1a": {
+   "route": "layout",
+   "master": "Concrete034",
+   "repeat": 1,
+   "keep": 0,
+   "grade": "sewer",
+   "size": [
+    1024,
+    1024
+   ],
+   "grain": 1.3,
+   "fine": 6,
+   "copy": "tsw01_pillar1a"
+  },
+  "sxs01_metal01": {
+   "route": "layout",
+   "master": "MetalPlates013",
+   "repeat": 1,
+   "keep": 0,
+   "grade": "sewer",
+   "size": [
+    1024,
+    1024
+   ],
+   "grain": 1.3,
+   "fine": 6,
+   "copy": "tsw01_metal01"
+  },
+  "sxs01_npipe3": {
+   "route": "layout",
+   "master": "Rust009",
+   "repeat": 1,
+   "keep": 0,
+   "grade": "sewer",
+   "size": [
+    1024,
+    1024
+   ],
+   "grain": 1.3,
+   "fine": 6,
+   "copy": "tsw01_npipe3"
+  },
+  "sxs01_pipe03": {
+   "route": "layout",
+   "master": "Rust009",
+   "repeat": 1,
+   "keep": 0,
+   "grade": "sewer",
+   "size": [
+    1024,
+    1024
+   ],
+   "grain": 1.3,
+   "fine": 6,
+   "copy": "tsw01_pipe03"
+  },
+  "sxs01_pillar01": {
+   "route": "master",
+   "master": "Concrete047A",
+   "repeat": 2,
+   "tone": 1.0,
+   "grade": "sewer",
+   "size": [
+    1024,
+    1024
+   ],
+   "copy": "tsw01_pillar01"
+  },
+  "sxs01_metal04": {
+   "route": "master",
+   "master": "DiamondPlate008A",
+   "repeat": 2,
+   "tone": 1.0,
+   "grade": "sewer",
+   "size": [
+    1024,
+    1024
+   ],
+   "copy": "tsw01_metal04"
+  },
+  "sxs01_wall09a": {
+   "route": "master",
+   "master": "Concrete047A",
+   "repeat": 2,
+   "tone": 1.0,
+   "grade": "sewer",
+   "size": [
+    1024,
+    1024
+   ],
+   "copy": "tsw01_wall09a"
+  },
+  "sxs01_wall03": {
+   "route": "master",
+   "master": "Concrete047A",
+   "repeat": 2,
+   "tone": 1.0,
+   "grade": "sewer",
+   "size": [
+    1024,
+    1024
+   ],
+   "copy": "tsw01_wall03"
+  }
+ }
+}

@@ -1,0 +1,28 @@
+{
+ "tileset": "sxs01",
+ "note": "The copy's tiles drawn with textures of their own (srx02 release D): base-game textures are never changed in place.",
+ "copies": {
+  "tsw01_floor01": "sxs01_floor01",
+  "tsw01_npipe1": "sxs01_npipe1",
+  "tsw01_pit01": "sxs01_pit01",
+  "tsw01_wall08": "sxs01_wall08",
+  "tsw01_wall09": "sxs01_wall09",
+  "tsw01_npipe2": "sxs01_npipe2",
+  "tsw01_wallm01": "sxs01_wallm01",
+  "tsw01_grate1a": "sxs01_grate1a",
+  "tsw01_pillar3": "sxs01_pillar3",
+  "tsw01_wall09b": "sxs01_wall09b",
+  "tsw01_mfen": "sxs01_mfen",
+  "tsw01_wall01a": "sxs01_wall01a",
+  "tsw01_wall01": "sxs01_wall01",
+  "tsw01_wood1": "sxs01_wood1",
+  "tsw01_pillar1a": "sxs01_pillar1a",
+  "tsw01_metal01": "sxs01_metal01",
+  "tsw01_npipe3": "sxs01_npipe3",
+  "tsw01_pipe03": "sxs01_pipe03",
+  "tsw01_pillar01": "sxs01_pillar01",
+  "tsw01_metal04": "sxs01_metal04",
+  "tsw01_wall09a": "sxs01_wall09a",
+  "tsw01_wall03": "sxs01_wall03"
+ }
+}

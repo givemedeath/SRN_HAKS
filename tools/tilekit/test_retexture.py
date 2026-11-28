@@ -76,6 +76,16 @@ class Retexture(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'lamp'):  # a glow that is no colour is refused by its mesh's name
             retexture.whitened(MODEL.replace('selfillumcolor 1.0 0.0 0.0 \r', 'selfillumcolor 1.0 red 0.0 \r'), ['sign'])
 
+    def test_a_mesh_that_glowed_goes_dark_and_one_that_did_not_is_left(self):  # the caverns' lava drawn as rock
+        text, meshes = retexture.darkened(MODEL, ['SIGN'])
+        self.assertEqual(meshes, ['lamp'])
+        lamp = text[text.index('node trimesh lamp'):text.index('node trimesh post')]
+        self.assertEqual(re.findall(r'(?i)(?:ambient|diffuse|selfillumcolor) ([^\r]*)\r', lamp), ['1.0 0.02 0.02 ', '0.7 0.0 0.0', '0.0 0.0 0.0 '])
+        self.assertIn('    selfillumcolor 1.0 0.0 0.0\r', text)  # an animation is left as it is
+        self.assertEqual(retexture.darkened(text, ['sign']), (text, []))
+        with self.assertRaisesRegex(ValueError, 'white or dark'):
+            retexture.checked({'white': ['sign'], 'dark': ['Sign']})
+
     def test_a_list_names_textures_a_model_can_carry(self):
         with self.assertRaises(ValueError):
             retexture.checked({'copies': {'d_ground03': 'a_name_longer_than_a_resref'}})
@@ -101,10 +111,23 @@ class Retexture(unittest.TestCase):
                 retexture.write(repo, 't', {**spec, 'tileset': 'u'}, repo / 'other', shared=['u'])
             both = {'tileset': 'T', 'copies': {'sign': 'fcx_sign'}, 'white': ['sign']}  # copied and whitened: found under its copy's name
             self.assertEqual(retexture.write(repo, 't', both, repo / 'both', shared=['u']), {'t_a01': {'copies': {'sign': 'fcx_sign'}, 'white': ['lamp', 'post']}})
+            lava = {'copies': {'sign': 'sxc_sign'}, 'dark': ['sign']}  # darkened under its copy's name too
+            self.assertEqual(retexture.write(repo, 't', lava, repo / 'lava', shared=['u']), {'t_a01': {'copies': {'sign': 'sxc_sign'}, 'dark': ['lamp']}})
+
+    def test_the_caverns_and_sewers_draw_copies_their_material_spec_makes(self):  # srx02 release D: no base-game texture changed in place
+        materials = json.loads((REPO / 'docs' / 'tilesets' / 'srx02' / 'materials-d.json').read_text(encoding='utf-8'))['textures']
+        made = {name: how['copy'] for name, how in materials.items()}
+        listed = {}
+        for tileset in ('sxc01', 'sxs01'):
+            copies, white, dark = retexture.checked(json.loads((REPO / 'docs' / 'tilesets' / tileset / 'retexture.json').read_text(encoding='utf-8')))
+            self.assertTrue(all(new.startswith(tileset + '_') for new in copies.values()), tileset)
+            self.assertEqual(white, []); listed.update({new: old for old, new in copies.items()})
+            self.assertEqual(set(dark) - set(copies), set())
+        self.assertEqual(listed, made)
 
     def test_the_futuristic_city_s_list_fits_its_materials_and_tiles(self):
         spec = json.loads((REPO / 'docs' / 'tilesets' / 'fcx01' / 'retexture.json').read_text(encoding='utf-8'))
-        copies, white = retexture.checked(spec)
+        copies, white, _ = retexture.checked(spec)
         materials = json.loads((REPO / 'docs' / 'tilesets' / 'fcx01' / 'materials.json').read_text(encoding='utf-8'))['textures']
         for old, new in copies.items():  # a copy is made by the material spec, from the texture it stands in for
             self.assertEqual(materials.get(new, {}).get('copy'), old, new)

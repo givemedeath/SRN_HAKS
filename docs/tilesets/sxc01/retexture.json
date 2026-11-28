@@ -1,0 +1,17 @@
+{
+ "tileset": "sxc01",
+ "note": "The copy's tiles drawn with textures of their own (srx02 release D): base-game textures are never changed in place. The lava's meshes glow no more: it is drawn as dark rock.",
+ "copies": {
+  "tib01_wallbase": "sxc01_wallbase",
+  "tib01_border": "sxc01_border",
+  "tib01_drips": "sxc01_drips",
+  "tib_ground": "sxc01_ground",
+  "tib01_lava": "sxc01_seep",
+  "tib01_lavavein2": "sxc01_vein",
+  "tib01_wallbasic": "sxc01_wallflat"
+ },
+ "dark": [
+  "tib01_lava",
+  "tib01_lavavein2"
+ ]
+}
