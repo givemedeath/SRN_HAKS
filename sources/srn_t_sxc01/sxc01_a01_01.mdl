@@ -5262,6 +5262,29 @@ beginmodelgeom sxc01_a01_01
             -0.7661691 -0.42607996 -0.48108295
             -0.7661691 -0.42607996 -0.48108295
     endnode
+node trimesh sxc01_a01_01_ceil
+  parent sxc01_a01_01
+  position 0.0 0.0 0.0
+  orientation 0.0 0.0 0.0 0.0
+  ambient 0.588 0.588 0.588
+  diffuse 0.588 0.588 0.588
+  specular 0.0 0.0 0.0
+  shininess 10
+  bitmap sxc01_wallflat
+  verts 4
+    -5.00000 5.00000 4.00000
+    5.00000 5.00000 4.00000
+    5.00000 -5.00000 4.00000
+    -5.00000 -5.00000 4.00000
+  tverts 4
+    -1.25000 1.25000 0
+    1.25000 1.25000 0
+    1.25000 -1.25000 0
+    -1.25000 -1.25000 0
+  faces 2
+    0 1 2 1 0 1 2 0
+    0 2 3 1 0 2 3 0
+endnode
 endmodelgeom sxc01_a01_01
 
 #MAXANIM ASCII

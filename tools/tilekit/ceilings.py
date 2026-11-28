@@ -215,15 +215,23 @@ def _area(corners):
     return np.linalg.norm(np.cross(b - a, c - a))
 
 
-def capped(text, root, texture, repeat=2.0, storey=STOREY):
+def capped(text, root, texture, repeat=2.0, storey=STOREY, unwalked=False):
     """(the model with a ceiling over its cell, its height) or (None, why not). Seen from below only: a camera over the
     room looks through it. Every tile of a storey takes `storey` (a set's own: the caverns' rock walls top at 4 m), so that neighbours open to each other meet with no
     step between their ceilings (a tile ceiled at its tallest walls' top left sky between it and the next, 2026-11-27).
     Over a stair, the part of the floor walked higher than `CLEAR` under it rises into a closed well; a floor walked
-    higher all over (an upper storey) takes the lowest walls' top `CLEAR` above it, else a `STOREY` over it."""
+    higher all over (an upper storey) takes the lowest walls' top `CLEAR` above it, else a `STOREY` over it. A tile with
+    no floor walked (a pit, solid rock) is left open, unless `unwalked`: then it takes the storey's ceiling too, as the
+    caverns' pits do, or the sky shows through it from the floor beside it (2026-11-28)."""
     _, _, nodes = geometry.parse(text); walk = geometry.walkable(nodes, step=0.5)
-    if not walk:
+    if not walk and not unwalked:
         return None, 'no floor walked'
+    if not walk:
+        require(storey >= CLEAR, f'A storey is at least {CLEAR} m: a male troll walks under it')
+        require(not any(node.name.lower() == f'{root}_ceil'.lower() for node in nodes), f'{root} has a node {root}_ceil already')
+        from .rooms import _into
+        verts, uvs, faces = lid(storey, None, repeat)
+        return _into(text, geometry.mesh_text(f'{root}_ceil', root, tuple(line.format(texture) for line in PLAIN), verts, uvs, faces)), storey
     over = {}  # {cell: the highest bottom of what passes over it}
     for triangle in geometry.triangles(nodes):
         bottom = min(point[2] for point in triangle)
@@ -250,11 +258,12 @@ def capped(text, root, texture, repeat=2.0, storey=STOREY):
     return made, (high if well is None else [high, well[1]])
 
 
-def cap(repo, tileset, folder, looks, *, shared=(), skip=(), storey=STOREY, repeat=2.0):
+def cap(repo, tileset, folder, looks, *, shared=(), skip=(), storey=STOREY, repeat=2.0, unwalked=False):
     """Write the ceiled models of a tileset's open tiles into `folder` (a review's overlay; a copy already there is the one
     changed) and tell {model: height or why not}. looks: {'default': texture, terrain: texture} by the tile's corners
     that are not the hub (`Wall`); skip: models left open on purpose (a stairwell shaft, a black filler); storey: the
-    set's ceiling height (`capped`); repeat: metres one picture of the ceiling covers."""
+    set's ceiling height (`capped`); repeat: metres one picture of the ceiling covers; unwalked: the set's tiles with no
+    floor walked are ceiled too (an edge tile, laid outside the area, is not)."""
     from pathlib import Path
     from . import inventory
     from .apply import noted
@@ -268,7 +277,7 @@ def cap(repo, tileset, folder, looks, *, shared=(), skip=(), storey=STOREY, repe
             told[name] = 'shared with ' + ', '.join(others); continue
         terrains = sorted({corner for corner in corners.get(name, ()) if corner.lower() != 'wall'})
         texture = next((looks[terrain] for terrain in terrains if terrain in looks), looks['default'])
-        new, said = capped(text, name, texture, repeat, storey)
+        new, said = capped(text, name, texture, repeat, storey, unwalked and name in corners)
         if new is not None:
             require(inventory.walk_hash(new) == inventory.walk_hash(text), f'{name}: the walkmesh would change')
             noted(folder, file, source); (folder / file).write_bytes(new.encode('cp1252'))

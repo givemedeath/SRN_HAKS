@@ -29,6 +29,14 @@ class Capping(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'troll'):
             ceilings.capped(open_room(), 'tst', 'rock', storey=2.0)
 
+    def test_a_tile_with_no_floor_walked_is_ceiled_only_when_asked(self):  # the caverns' pits showed the sky
+        pit = open_room().replace('node aabb', 'node trimesh notwalk', 1) if 'node aabb' in open_room() else None
+        self.assertIsNotNone(pit)
+        self.assertEqual(ceilings.capped(pit, 'tst', 'rock', storey=4.0), (None, 'no floor walked'))
+        made, high = ceilings.capped(pit, 'tst', 'rock', storey=4.0, unwalked=True)
+        self.assertEqual(high, 4.0)
+        _, _, nodes = geometry.parse(made); self.assertEqual({round(point[2], 3) for node in nodes if node.name == 'tst_ceil' for point in node.verts}, {4.0})
+
     def test_a_room_with_its_lid_is_left_alone(self):
         self.assertEqual(ceilings.capped(room(), 'tst', 'plaster'), (None, 'ceiled already'))
 

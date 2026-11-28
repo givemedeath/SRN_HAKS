@@ -1497,5 +1497,28 @@ node aabb Line77
         2.0 3.75 1.06 5.0 5.0 1.06 16
         2.0 3.75 1.06 5.0 5.0 1.06 18
 endnode
+node trimesh sxs01_g05_01_ceil
+  parent sxs01_g05_01
+  position 0.0 0.0 0.0
+  orientation 0.0 0.0 0.0 0.0
+  ambient 0.588 0.588 0.588
+  diffuse 0.588 0.588 0.588
+  specular 0.0 0.0 0.0
+  shininess 10
+  bitmap sxs01_wall09a
+  verts 4
+    -5.00000 5.00000 3.50000
+    5.00000 5.00000 3.50000
+    5.00000 -5.00000 3.50000
+    -5.00000 -5.00000 3.50000
+  tverts 4
+    -1.66667 1.66667 0
+    1.66667 1.66667 0
+    1.66667 -1.66667 0
+    -1.66667 -1.66667 0
+  faces 2
+    0 1 2 1 0 1 2 0
+    0 2 3 1 0 2 3 0
+endnode
 endmodelgeom sxs01_g05_01
 donemodel sxs01_g05_01

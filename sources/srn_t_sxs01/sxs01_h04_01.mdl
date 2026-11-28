@@ -2605,6 +2605,29 @@ node trimesh fogtest10
     30.0 -2.00001 0
     30.0 -4.00001 0
 endnode
+node trimesh sxs01_h04_01_ceil
+  parent sxs01_h04_01
+  position 0.0 0.0 0.0
+  orientation 0.0 0.0 0.0 0.0
+  ambient 0.588 0.588 0.588
+  diffuse 0.588 0.588 0.588
+  specular 0.0 0.0 0.0
+  shininess 10
+  bitmap sxs01_wall09a
+  verts 4
+    -5.00000 5.00000 3.50000
+    5.00000 5.00000 3.50000
+    5.00000 -5.00000 3.50000
+    -5.00000 -5.00000 3.50000
+  tverts 4
+    -1.66667 1.66667 0
+    1.66667 1.66667 0
+    1.66667 -1.66667 0
+    -1.66667 -1.66667 0
+  faces 2
+    0 1 2 1 0 1 2 0
+    0 2 3 1 0 2 3 0
+endnode
 endmodelgeom sxs01_h04_01
 
 #NWmax ANIM ASCII

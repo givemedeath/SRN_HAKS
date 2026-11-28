@@ -2384,6 +2384,32 @@ node trimesh srx02_jjx_01_s36
     6 3 0 1 6 3 0 0
     0 4 6 1 0 4 6 0
 endnode
+node trimesh srx02_jjx_01_s37
+  parent srx02_jjx_01
+  position 0.0 0.0 0.0
+  orientation 0.0 0.0 0.0 0.0
+  ambient 0.588 0.588 0.588
+  diffuse 0.588 0.588 0.588
+  specular 0.0 0.0 0.0
+  shininess 10
+  bitmap sxc01_wallflat
+  verts 5
+    -5.00000 -5.00000 4.00000
+    -5.00000 0.00000 4.00000
+    0.00000 0.00000 4.00000
+    5.00000 -5.00000 4.00000
+    5.00000 0.00000 4.00000
+  tverts 5
+    -1.25000 -1.25000 0
+    -1.25000 0.00000 0
+    0.00000 0.00000 0
+    1.25000 -1.25000 0
+    1.25000 0.00000 0
+  faces 3
+    4 3 2 1 4 3 2 0
+    2 3 0 1 2 3 0 0
+    2 0 1 1 2 0 1 0
+endnode
 node trimesh srx02_jjx_01_b0
   parent srx02_jjx_01
   position 0.0 0.0 0.0
