@@ -18,11 +18,14 @@ Floor=Wall
 Grass=0
 
 [TERRAIN TYPES]
-Count=1
+Count=2
 
 [TERRAIN0]
 Name=Wall
 StrRef=63301
+
+[TERRAIN1]
+Name=Room
 
 [CROSSER TYPES]
 Count=2

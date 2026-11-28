@@ -769,6 +769,15 @@ caverns with no need to create a lot of ceilings", the SWLOR haks included.
   engine finds by the model's name. Shared `tall_*` tiles, textures and minimaps stay the game's until the restyle.
   Inventories and walkmesh baselines are in `docs/tilesets/sxc01/` and `docs/tilesets/sxs01/`.
 
+- **Names and merge (2026-11-28, user: "Yes" to the names from the group pictures).** The categories are Caverns and
+  Sewers. Both copies' walls fold into Wall. Caverns: `Cavern` (tib01's undeclared `Room` corner, now declared in the
+  copy), and the crossers `Cave_Tunnel` and `Cave_Door`. Sewers: the grounds `Sewer` and `Sewer_Pit`, and the crossers
+  `Sewer_Tunnel`, `Sewer_Doorway`, `Sewer_Bridge` and `Sewer_Fence`. The sewers' floor and pit meet inside the family.
+  The 30 named groups are in `names.json`. The sewers' Portal and Chessboard begin with tfb01's shared `tall_*` tiles,
+  so the merge leaves them out, as it does any second group with the same first model. The merged set has 1,061
+  tiles: caverns 813–881, sewers 882–1060, and no earlier tile moved. The hooks' door types (106 of TIB01, 209–215 of
+  TSW01) are copied to `doortypes.2da` rows 274–281, keyed to SRX02.
+
 ## Work order
 
 Each stage is one pull request into a `restyle/srx02` branch; `main` gets one merge per release. The running record

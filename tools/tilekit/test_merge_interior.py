@@ -8,7 +8,7 @@ from pathlib import Path
 from tools.tilekit import inventory, merge
 
 REPO = Path(__file__).resolve().parents[2]
-PACKS = ('srn_t_srx02', 'srn_t_udp2', 'srn_t_tfb01', 'srn_t_tbx78', 'srn_t_nac01', 'srn_t_common', 'srn_2da')  # what this reads: named so the test selector runs it when one changes
+PACKS = ('srn_t_srx02', 'srn_t_udp2', 'srn_t_tfb01', 'srn_t_tbx78', 'srn_t_nac01', 'srn_t_sxc01', 'srn_t_sxs01', 'srn_t_common', 'srn_2da')  # what this reads: named so the test selector runs it when one changes
 SPEC_PATH = REPO / 'docs' / 'tilesets' / 'srx02' / 'merge.json'
 SPEC = json.loads(SPEC_PATH.read_text(encoding='utf-8'))
 NAMES = json.loads((REPO / SPEC['names']).read_text(encoding='utf-8'))
@@ -70,8 +70,9 @@ class Merged(unittest.TestCase):
         self.assertEqual(self.laid['terrains'], [entry['key'] for entry in NAMES['terrains']]); self.assertEqual(self.laid['crossers'], [entry['key'] for entry in NAMES['crossers']])
         self.assertEqual({corner for tile in self.laid['tiles'] for corner in tile['corners']} - set(self.laid['terrains']), set())
         self.assertEqual({crosser for tile in self.laid['tiles'] for crosser in tile['crossers'] if crosser} - set(self.laid['crossers']), set())
-        for tile in self.laid['tiles']:  # every floor meets only the wall: two families join through it with no tile of their own
-            self.assertLessEqual(len(set(tile['corners']) - {'Wall'}), 1, tile['model'])
+        family = {entry['key']: entry['set'] for entry in NAMES['terrains']}
+        for tile in self.laid['tiles']:  # two families' floors meet only through the wall, with no tile of their own (the sewers' floor and pit meet within the family)
+            self.assertLessEqual(len({family[corner] for corner in tile['corners'] if corner != 'Wall'}), 1, tile['model'])
 
     def test_two_families_floors_have_a_rule_that_leads_through_the_wall(self):
         family = {entry['key']: entry['set'] for entry in NAMES['terrains']}
@@ -98,7 +99,9 @@ class Merged(unittest.TestCase):
         self.assertEqual(int(self.merged['GROUPS']['Count']), len(models))
         listed = [entry['NAME']['value'] for node in self.made['palette']['MAIN']['value'][:2] for entry in node['LIST']['value']]
         hidden = sorted(entry['display'] for entry in NAMES['groups'] if not entry.get('palette', True))
-        self.assertEqual(len(hidden), 9); self.assertEqual(set(listed) & set(hidden), set())
+        self.assertEqual(len(hidden), 11); self.assertEqual(set(listed) & set(hidden), set())  # nine of tfb01, the sewers' portal and chessboard
+        hidden = [group['display'] for group in self.made['groups'] if not group['palette']]  # the sewers' two begin with tfb01's tall_ tiles: left out
+        self.assertEqual(len(hidden), 9)
         self.assertEqual(len(listed), len(models) - len(hidden))
         self.assertEqual([name for name in ('Facility: Room 2x1 A', 'Facility: Room 1x2 B', 'Facility: Room 1x2 C') if name not in listed], [])
 

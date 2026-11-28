@@ -2731,3 +2731,6 @@ sources plain material lines inside animations, which the compiler leaves out, w
 - Their textures and minimaps are not copied: the models still draw the game's own pictures until they are restyled
   under names of their own. Models other tilesets share (`tall_*`) keep their names and stay the game's. A licensed
   NWN:EE installation is required.
+- `srn_2da/doortypes.2da` rows 274-281 are copies of the base game's rows 106 (TIB01) and 209-215 (TSW01), keyed to
+  `SRX02` for the caverns' and sewers' door hooks. The caverns' set declares the `Room` terrain that tib01's tiles
+  use and its set never names.
