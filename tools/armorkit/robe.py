@@ -51,7 +51,9 @@ CUT = 0.01  # metres below the lower armpit the sleeves are parted from the body
 SEAM = 0.2  # metres over the surface past its own part that a bone of another part fades out over (`allowed`): at 0.06 the underarm stretched 12 times with the arms up, at 0.2 10
 MAJORITY = 4 # passes in which a vertex below the armpits takes the part most of its neighbours are on (`regions`)
 HEM_PELVIS = 0.3  # the share of the hem that follows the pelvis, from none at the waist (`follow`): whirlwind 8.3 stretch, was 9.2 blended by nearness
-PELVIS_FRONT = 1.0  # the share of the front panels the pelvis takes at the hip joints, from none at the waist (`follow`)
+ARM_IN, ARM_FADE = 0.0, 0.08  # metres inboard of a shoulder joint an arm stops moving the body, and over which it fades in (`follow`)
+ARM_UNDER = 0.1  # metres below the shoulder joint an arm moves the body wholly again: the underarm
+PELVIS_FRONT = 1.0 # the share of the front panels the pelvis takes at the hip joints, from none at the waist (`follow`)
 THIGH_HEM = 1.0  # the share of the front hem that follows its side's thigh (`follow`): followed by the torso alone it
 # went through the thighs sitting and crouching (user, 2026-11-28: "fix the hem on the legs")
 THIGH_TOP = 0.12  # metres over the hip joints a front panel starts to follow the thigh: a raised thigh's top reaches there
@@ -426,8 +428,18 @@ def follow(vertices, faces, there, height, region):
     allowance = allowed(vertices, faces, region)
     trunk = np.isin(kinds, ('torso', 'neck'))
     weight[trunk] *= allowance['trunk']
+    x_all = np.asarray(vertices, float)[:, 0]
+    region = np.asarray(region)
     for side in 'lr':
-        weight[np.isin(kinds, ('upper', 'fore')) & (sides == side)] *= allowance[side]
+        # off its sleeve, an arm moves the body only outboard of its shoulder joint (`ARM_IN`, fading over `ARM_FADE`):
+        # the shoulder tops and the back, half on the upper arm, dipped into the shirt with the arms raised
+        sign = -1.0 if side == 'l' else 1.0
+        outboard = np.clip((sign * (x_all - there['shoulder' + side][0]) + ARM_IN) / ARM_FADE, 0.0, 1.0)
+        # under the arm it moves the body all the same, `ARM_UNDER` below the joint wholly: held there, the underarm tore
+        under = np.clip((there['shoulder' + side][2] - np.asarray(vertices, float)[:, 2]) / ARM_UNDER, 0.0, 1.0)
+        outboard = outboard + (1.0 - outboard) * under
+        outboard = np.where(region == SLEEVE[side], 1.0, outboard)
+        weight[np.isin(kinds, ('upper', 'fore')) & (sides == side)] *= allowance[side] * outboard
     total = weight.sum(axis=0)
     lost = total < 1e-9
     # a vertex left following nothing (an arm's weight only, on the body far from its sleeve) follows the torso

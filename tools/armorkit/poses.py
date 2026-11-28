@@ -28,7 +28,10 @@ CAST = (('standing', 0), ('arms up', 19), ('arms forward', 18), ('sitting', 6), 
 PRESETS = {
     'body': {'views': ((62.0, 3.2, 'front', 0.95), (242.0, 3.2, 'rear', 0.95), (62.0, 1.2, 'elbows and waist', 1.15),
                        (152.0, 1.1, 'side, arm', 1.0), (62.0, 1.1, 'knees', 0.5), (242.0, 1.1, 'knees rear', 0.5),
-                       (152.0, 0.9, 'ankle side', 0.2), (62.0, 0.9, 'ankles front', 0.2))},
+                       (152.0, 0.9, 'ankle side', 0.2), (62.0, 0.9, 'ankles front', 0.2)),
+             # its views above the knees come down by this much for a low pose: crouching, the elbows-and-waist and
+             # side views looked over the figure's back at the sky (robe client checks, 2026-11-28)
+             'drops': {'sitting': 0.3, 'crouching': 0.5}},
     'shoulders': {'views': ((62.0, 1.3, 'shoulders front', None), (242.0, 1.3, 'shoulders rear', None),
                             (152.0, 1.0, 'shoulder side', None), (332.0, 1.0, 'other shoulder side', None)),
                   'heights': {'standing': 1.45, 'arms up': 1.4, 'arms forward': 1.4, 'sitting': 1.0, 'crouching': 0.85, 'talking': 1.45}},
@@ -45,6 +48,15 @@ PRESETS = {
              'heights': {'standing': 1.7, 'arms up': 1.7, 'arms forward': 1.7, 'sitting': 1.25, 'crouching': 1.1, 'talking': 1.7}},
 }
 PITCH = 84.0
+LOW = 0.6  # metres: a preset's fixed view above this is of the upper body, and comes down for a low pose (`drops`)
+
+
+def shot_height(camera, pose, height):
+    """A shot's camera height before the body's stature: the pose's own for a preset of `heights`, else the view's,
+    the upper body's brought down by the preset's `drops` for a low pose."""
+    if height is None:
+        return camera['heights'][pose]
+    return height - camera.get('drops', {}).get(pose, 0.0) if height > LOW else height
 HEAD = 86
 # What an outfit is coloured in for a look in the client: six colours of the game's palettes that are not mistaken for
 # one another, one per channel (blue and red cloth, yellow and purple leather, green and orange metal), so that a part
@@ -151,7 +163,7 @@ def spec(bake_output, output, stock, haks, tlk=None, preset='body', without=(), 
                            'colours': worn_colours(colours), **({'partColours': {'robe': ROBE_COLOURS}} if 'robe' in parts else {}), 'script': 'ak_pose', 'vars': {'ANIM': animation, **({'CELL': int(cells[index % len(cells)])} if cells else {})}})
             for facing, distance, view, height in camera['views']:
                 shots.append({'actor': index, 'facing': facing, 'distance': round(distance * max(1.0, stature), 3), 'pitch': PITCH,
-                              'height': round((camera['heights'][pose] if height is None else height) * stature, 3)})
+                              'height': round(shot_height(camera, pose, height) * stature, 3)})
                 labels.append(f'{pose}{suffix}, {view}')
     document = {'name': NAME, 'resources': str(resources), 'haks': [str(hak) for hak in haks], 'actors': actors, 'shots': shots,
                 'scripts': {'ak_pose': POSE_SCRIPT}}

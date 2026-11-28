@@ -37,6 +37,13 @@ class PosesTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             poses.slot_of('wing')
 
+    def test_a_low_pose_brings_the_body_presets_upper_views_down_and_leaves_the_feet(self):
+        body = poses.PRESETS['body']
+        self.assertAlmostEqual(poses.shot_height(body, 'crouching', 1.15), 0.65)
+        self.assertEqual(poses.shot_height(body, 'crouching', 0.2), 0.2)
+        self.assertEqual(poses.shot_height(body, 'standing', 1.15), 1.15)
+        self.assertEqual(poses.shot_height(poses.PRESETS['waist'], 'crouching', None), 0.55)
+
     def test_the_spec_wears_the_outfit_in_every_pose_with_the_camera_round_each(self):
         with tempfile.TemporaryDirectory() as folder:
             root = Path(folder)
