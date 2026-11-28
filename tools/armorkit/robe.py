@@ -35,14 +35,15 @@ SEEN_DEPTH = 0.001  # metres behind the nearest surface in its cell that a point
 SEEN_DENSITY = 4  # points sampled per cell's area of surface
 LOOSE = 1e-4  # square metres: a piece of surface smaller than this, apart from the rest, is a crumb
 SHOULDER_GAP = 0.012  # metres: the jacket's shoulder top rests this far above the body's (a cloth's thickness)
-SHOULDER_IN, SHOULDER_OUT = 0.05, 0.08  # metres inside and outside the shoulder joint, across, where the shoulder tops are compared
+SHOULDER_IN, SHOULDER_OUT = 0.05, 0.02  # metres inside and outside the shoulder joint, across, where the shoulder tops are compared
 ARMPIT = 0.08  # metres below the shoulder joints the chest is compared from
 FORWARD = np.linspace(-0.06, 0.06, 25)  # metres the jacket is tried forward of its depth's middle on the chest's
 ENCLOSED = 0.9  # the share of the cells round the torso the jacket holds the body in, clear (`place`)
 SCALES = np.linspace(0.8, 1.6, 321)  # the jacket's scale to the body is looked for among these
 CUFF_PAST = 0.02  # metres: a cuff ends this far past the wrist joint, toward the hand
 CLEARANCE = 0.02  # metres: the jacket stands this far outside the body, over a shirt
-FOLLOWS = ('pelvis', 'torso', 'neck', 'thigh', 'upper', 'fore')  # the bones of `repose.BONES` a jacket's vertex may follow
+FOLLOWS = ('pelvis', 'torso', 'neck', 'upper', 'fore')  # the bones of `repose.BONES` a jacket's vertex may follow: its hem
+# follows the hips, not the thighs, which ballooned it sitting and crouching (user, 2026-11-27: "keep the hem off the thighs")
 LAST_SHIFT = 0.006  # metres the surface may move in the last reductions (`reduce`'s `shift`, else 4 mm): the street jacket stopped at 21,538
 SHARP = 4.0  # how much narrower a blend is over the shoulder and round the outer elbow (`narrowed`)
 HIDE = ('BICEPR', 'BICEPL', 'FORER', 'FOREL')  # the parts a jacket's sleeves cover; the chest stays, an open jacket shows the shirt
@@ -309,7 +310,10 @@ def place(vertices, lines, middle, frames, parts, clearance=CLEARANCE):
             gap = np.mean([_tops(whole + shift, shoulders[side], -1 if side == 'l' else 1) for side in 'lr'], axis=0) - body_tops
             if not np.isfinite(gap).any():
                 continue
-            shift[2] = SHOULDER_GAP - float(np.nanmin(gap))
+            # the middle of the gap from the neck's side to the joint: the shoulder the jacket hangs from. Every point
+            # as far as 8 cm out held clear let the sleeve's slope over the arm set the height, and the jacket rode
+            # 9 cm high at the joint and its collar 5 cm over the neck (user, 2026-11-27: "riding way too high")
+            shift[2] = SHOULDER_GAP - float(np.nanmedian(gap))
             ratio = enclosed(scale * torso_j + shift)
             if best is None or ratio < best[2]:
                 best = (scale, shift, ratio)

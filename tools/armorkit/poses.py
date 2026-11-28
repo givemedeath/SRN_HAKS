@@ -52,6 +52,11 @@ HEAD = 86
 # check (user decision 2026-11-15); until then a kind's two channels wore one colour and could not be told apart.
 COLOURS = {'cloth1': 27, 'cloth2': 37, 'leather1': 33, 'leather2': 41, 'metal1': 40, 'metal2': 16}
 CHANNELS = ('cloth1', 'cloth2', 'leather1', 'leather2', 'metal1', 'metal2')
+# What a robe is coloured in over the outfit it is worn on, in the outfit's colours whatever they are: the game's palette
+# colours farthest from both `COLOURS` and the realistic set (white, pink, aqua, pale yellow, tan and light grey). A jacket
+# in the outfit's own colours could not be told from the shirt under it (user, 2026-11-27: robe reviews contrast with the
+# outfit under them).
+ROBE_COLOURS = {'cloth1': 62, 'cloth2': 144, 'leather1': 150, 'leather2': 92, 'metal1': 116, 'metal2': 0}
 POSE_SCRIPT = ('void main() { ClearAllActions(); int a=GetLocalInt(OBJECT_SELF,"ANIM"); int c=GetLocalInt(OBJECT_SELF,"CELL"); '
                'if(c>0) SetMaterialShaderUniformVec4(OBJECT_SELF,"srn_logo","LogoCell",IntToFloat(c)); '
                'if(a>0) ActionPlayAnimation(a,1.0,3600.0); }\n')
@@ -143,7 +148,7 @@ def spec(bake_output, output, stock, haks, tlk=None, preset='body', without=(), 
         for suffix, parts in wardrobes:
             index = len(actors)
             actors.append({'label': pose + suffix, 'body': record['body'], 'head': bodies.HEADS.get(record['body'][:3], HEAD), 'position': (20.0 + 4.0 * index, 42.0), 'parts': {**under, **parts},
-                           'colours': worn_colours(colours), 'script': 'ak_pose', 'vars': {'ANIM': animation, **({'CELL': int(cells[index % len(cells)])} if cells else {})}})
+                           'colours': worn_colours(colours), **({'partColours': {'robe': ROBE_COLOURS}} if 'robe' in parts else {}), 'script': 'ak_pose', 'vars': {'ANIM': animation, **({'CELL': int(cells[index % len(cells)])} if cells else {})}})
             for facing, distance, view, height in camera['views']:
                 shots.append({'actor': index, 'facing': facing, 'distance': round(distance * max(1.0, stature), 3), 'pitch': PITCH,
                               'height': round((camera['heights'][pose] if height is None else height) * stature, 3)})
