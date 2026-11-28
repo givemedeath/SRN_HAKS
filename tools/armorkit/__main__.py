@@ -210,7 +210,7 @@ def command_robe(args):
             raise SystemExit(1)
         return
     registry.require(args.body_pack, 'review takes --body-pack')
-    print(json.dumps(robe.review(args.output, args.body_pack, args.animations, body=args.body, sheet=args.sheet), indent=1))
+    print(json.dumps(robe.review(args.output, args.body_pack, args.animations, body=args.body, sheet=args.sheet, outfit=over_outfit(args.over)), indent=1))
 
 
 def command_brassard(args):
@@ -427,7 +427,7 @@ def main(argv=None):
     p.add_argument('--body-pack'); p.add_argument('--body', default='pmh0')
     p.add_argument('--animations', action='append', default=[], help="review: folders holding the stock animation models the body's chain inherits")
     p.add_argument('--sheet', help='review: the sheet of posed views to draw')
-    p.add_argument('--over', help='build: PACK=NUMBER, the outfit the jacket is fitted over, as compiled models in a pack folder')
+    p.add_argument('--over', help='PACK=NUMBER, the outfit the jacket is fitted over (build) and counted against (review), as compiled models in a pack folder')
     p.set_defaults(handler=command_robe)
 
     p = commands.add_parser('brassard', help="build the brassard, a band on the upper arm with the logo badge, for one body's shoulder slot")

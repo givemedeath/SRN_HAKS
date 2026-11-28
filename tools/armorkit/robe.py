@@ -20,6 +20,7 @@ import numpy as np
 import scipy.ndimage
 import scipy.sparse
 import scipy.sparse.csgraph
+import scipy.spatial
 
 from . import measure, repose, seams
 from .registry import require
@@ -44,6 +45,11 @@ CUFF_PAST = 0.02  # metres: a cuff ends this far past the wrist joint, toward th
 CLEARANCE = 0.02  # metres: the jacket stands this far outside the body, over a shirt
 FOLLOWS = ('pelvis', 'torso', 'neck', 'upper', 'fore')  # the bones of `repose.BONES` a jacket's vertex may follow: its hem
 # follows the hips, not the thighs, which ballooned it sitting and crouching (user, 2026-11-27: "keep the hem off the thighs")
+SLEEVE, LOW, HIGH = {'l': 0, 'r': 1}, 2, 3  # the parts of a jacket `regions` tells apart
+CUT = 0.01  # metres below the lower armpit the sleeves are parted from the body (`regions`)
+SEAM = 0.2  # metres over the surface past its own part that a bone of another part fades out over (`allowed`): at 0.06 the underarm stretched 12 times with the arms up, at 0.2 10
+MAJORITY = 4 # passes in which a vertex below the armpits takes the part most of its neighbours are on (`regions`)
+HEM_PELVIS = 0.3  # the share of the hem that follows the pelvis, from none at the waist (`follow`): whirlwind 8.3 stretch, was 9.2 blended by nearness
 LAST_SHIFT = 0.006  # metres the surface may move in the last reductions (`reduce`'s `shift`, else 4 mm): the street jacket stopped at 21,538
 SHARP = 4.0  # how much narrower a blend is over the shoulder and round the outer elbow (`narrowed`)
 UNDER = ('chest', 'pelvis', 'neck')  # an outfit's parts a jacket is fitted over: the shirt showed through by the hand at 2 cm off the skin
@@ -186,7 +192,7 @@ def sleeves(vertices, faces):
     middle = float(np.median(vertices[:, 0]))
     found = {}
     for sign, side in ((-1, 'l'), (1, 'r')):
-        points, last = [], None
+        points, boxes, last = [], [], None
         for z, row in zip(levels, rows):
             mine = [curve for curve in row if curve['perimeter'] > GIRTH * height
                     and (curve['lo'][0] - middle) * sign > 0 and (curve['hi'][0] - middle) * sign > 0]
@@ -199,11 +205,16 @@ def sleeves(vertices, faces):
                     min(mine, key=lambda curve: np.linalg.norm(curve['centre'] - last))
                 last = pick['centre']
                 points.append([pick['centre'][0], pick['centre'][1], z])
+                # the body's curves run across the middle; a sleeve's lining or a band round it lies in its box
+                across = [curve['points'] for curve in row if curve['lo'][0] < middle < curve['hi'][0]]
+                held = [curve['points'] for curve in row if ((curve['centre'] >= pick['lo']) & (curve['centre'] <= pick['hi'])).all()]
+                boxes.append((z, np.concatenate(held), np.concatenate(across) if across else np.zeros((0, 2)), float(pick['centre'][0])))
         points = np.array(points).reshape(-1, 3)
         require(len(points) >= LEAST, f'No {"left" if sign < 0 else "right"} sleeve found apart from the torso')
         point, axis = repose.through(points, points[np.argmin(points[:, 2])], height)
         cuff = point + axis * float(((points - point) @ axis).max())
-        found[side] = {'point': point, 'axis': axis, 'cuff': cuff, 'armpit': float(points[:, 2].max()), 'sections': len(points)}
+        found[side] = {'point': point, 'axis': axis, 'cuff': cuff, 'armpit': float(points[:, 2].max()), 'sections': len(points),
+                       'rings': boxes}
     # the middle between the cuffs: the median of the vertices lay 3 cm aside on the street jacket, its detail uneven,
     # and tilted one arm 6 degrees more than the other
     return found, float((found['l']['cuff'][0] + found['r']['cuff'][0]) / 2)
@@ -330,11 +341,95 @@ def place(vertices, lines, middle, frames, parts, clearance=CLEARANCE):
                     'centreY': round(middle_y, 4)}
 
 
-def follow(vertices, faces, there, height):
+def regions(vertices, faces):
+    """Per vertex, which part of the jacket it is on: `SLEEVE['l']`, `SLEEVE['r']`, `LOW` (the body below the
+    armpits) or `HIGH` (above them, where the shoulders blend). Below `CUT` under the lower armpit each sleeve is a
+    tube apart from the body (`sleeves` finds it so): a vertex there is the sleeve's when, in the section nearest its
+    height that `sleeves` found the sleeve in, it lies nearer the sleeve's curve than any other curve. Told by
+    nearness to the bones, the pockets and the hem followed the forearms the hands hang beside: the shirt showed
+    through them with the arms up and sitting. Nor does the surface's own connection tell them: on the street
+    jacket both sleeves joined the body below the armpits, and a sleeve's box took in the body's side beside it."""
+    vertices, faces = np.asarray(vertices, float), np.asarray(faces, int)
+    lines, _ = sleeves(vertices, faces)
+    low = vertices[:, 2] < min(lines[side]['armpit'] for side in 'lr') - CUT
+    out = np.where(low, LOW, HIGH)
+    for side in 'lr':
+        rings = lines[side]['rings']
+        heights = np.array([ring[0] for ring in rings])
+        nearest = np.argmin(np.abs(vertices[:, 2, None] - heights[None]), axis=1)
+        sign = -1.0 if side == 'l' else 1.0
+        for index, (_, sleeve, others, centre) in enumerate(rings):
+            mine = np.flatnonzero(low & (nearest == index))
+            if not len(mine):
+                continue
+            xy = vertices[mine, :2]
+            to_sleeve = scipy.spatial.cKDTree(sleeve).query(xy)[0]
+            to_others = scipy.spatial.cKDTree(others).query(xy)[0] if len(others) else np.full(len(mine), np.inf)
+            # the sleeve's outer half is the sleeve's whatever lies near it: a body curve ran on through its lining
+            out[mine[(to_sleeve < to_others) | ((xy[:, 0] - centre) * sign > 0)]] = SLEEVE[side]
+    # a vertex below the armpits takes the part most of its neighbours there are on: a section's curve met a sleeve's
+    # pocket or seam apart from the rest of its ring, and a sleeve vertex pinned to the torso tears it
+    links = np.concatenate([faces[:, [0, 1]], faces[:, [1, 2]], faces[:, [2, 0]]])
+    links = np.concatenate([links, links[:, ::-1]])
+    links = links[low[links].all(axis=1)]
+    for _ in range(MAJORITY):
+        votes = np.zeros((len(vertices), 3))
+        np.add.at(votes, (links[:, 0], out[links[:, 1]]), 1.0)
+        votes[np.arange(len(vertices)), np.minimum(out, 2)] += 0.5
+        out = np.where(low, votes.argmax(axis=1), out)
+    require(len(np.unique(out)) == 4, 'The sleeves are not apart from the body below the armpits')
+    return out
+
+
+def allowed(vertices, faces, region):
+    """({'l', 'r', 'trunk'}: per vertex, how far it may follow that arm's bones or the torso's): wholly on its own
+    part (an arm on its sleeve and above the armpits, the torso on the body), fading to nothing `SEAM` over the
+    surface past it. Parted at once, the street jacket's underarm, where a sleeve's surface runs on into the
+    body's below the armpit, stretched 37 times with the arms raised."""
+    vertices, faces = np.asarray(vertices, float), np.asarray(faces, int)
+    edges = np.unique(np.sort(np.concatenate([faces[:, [0, 1]], faces[:, [1, 2]], faces[:, [2, 0]]]), axis=1), axis=0)
+    length = np.linalg.norm(vertices[edges[:, 0]] - vertices[edges[:, 1]], axis=1)
+    graph = scipy.sparse.coo_matrix((length, (edges[:, 0], edges[:, 1])), shape=(len(vertices), len(vertices))).tocsr()
+
+    def fading(own):
+        out = own.astype(float)
+        if own.any() and not own.all():
+            near = scipy.sparse.csgraph.dijkstra(graph, directed=False, indices=np.flatnonzero(own), limit=SEAM, min_only=True)
+            out = np.where(own, 1.0, np.clip(1.0 - near / SEAM, 0.0, 1.0))
+        return out
+    region = np.asarray(region)
+    return {'l': fading((region == SLEEVE['l']) | (region == HIGH)), 'r': fading((region == SLEEVE['r']) | (region == HIGH)),
+            'trunk': fading((region == LOW) | (region == HIGH))}
+
+
+def follow(vertices, faces, there, height, region):
     """Per bone of `repose.BONES` and vertex, how much the vertex follows it (`repose.repose`'s weights, here
-    with the jacket already on the body), only the bones of `FOLLOWS`."""
-    free = np.array([[repose.kind(name) in FOLLOWS] * len(vertices) for name, _, _ in repose.BONES])
-    return repose.repose(vertices, faces, there, there, 1.0, height, free)[1]
+    with the jacket already on the body), only the bones of `FOLLOWS`: a sleeve below the armpit its own arm's,
+    the body below the armpits the torso's, above them the torso's and the arms' (`allowed`). The pelvis takes a
+    share of the body below the waist growing to `HEM_PELVIS` at the hem: blended up to the chest by nearness, the
+    jacket pinched in where a clip turns the torso against the hips (whirlwind turns it 119 degrees)."""
+    names = [name for name, _, _ in repose.BONES]
+    kinds = np.array([repose.kind(name) for name in names])
+    sides = np.array([name[-1] if repose.kind(name) != name else '' for name in names])
+    free = np.array([[kind in FOLLOWS and kind != 'pelvis'] * len(vertices) for kind in kinds])
+    weight = repose.repose(vertices, faces, there, there, 1.0, height, free)[1]
+    allowance = allowed(vertices, faces, region)
+    trunk = np.isin(kinds, ('torso', 'neck'))
+    weight[trunk] *= allowance['trunk']
+    for side in 'lr':
+        weight[np.isin(kinds, ('upper', 'fore')) & (sides == side)] *= allowance[side]
+    total = weight.sum(axis=0)
+    lost = total < 1e-9
+    # a vertex left following nothing (an arm's weight only, on the body far from its sleeve) follows the torso
+    weight[names.index('torso'), lost] = 1.0
+    weight /= np.maximum(weight.sum(axis=0), 1e-12)
+    z = np.asarray(vertices, float)[:, 2]
+    waist = float(there['waist'][2])
+    hem = float(z[allowance['trunk'] > 0].min())
+    share = HEM_PELVIS * np.clip((waist - z) / max(waist - hem, 1e-6), 0.0, 1.0) * allowance['trunk']
+    weight *= 1.0 - share
+    weight[names.index('pelvis')] += share
+    return weight
 
 
 def fitted(vertices, faces, cuffs, frames, parts, clearance=CLEARANCE):
@@ -343,7 +438,9 @@ def fitted(vertices, faces, cuffs, frames, parts, clearance=CLEARANCE):
     vertices = np.asarray(vertices, float)
     there = repose.body_joints(frames, parts)
     height = float(max(np.asarray(v)[:, 2].max() for v, _ in parts.values()))
-    weight = follow(vertices, faces, there, height)
+    region = regions(vertices, faces)
+    follow_ = lambda points: follow(points, faces, there, height, region)
+    weight = follow_(vertices)
     names = [name for name, _, _ in repose.BONES]
     record, out = {}, vertices.copy()
     for side in 'lr':
@@ -355,9 +452,11 @@ def fitted(vertices, faces, cuffs, frames, parts, clearance=CLEARANCE):
         along = np.clip((vertices - shoulder) @ axis, 0.0, None)
         out += (share * along * (stretch - 1.0))[:, None] * axis
         record[side] = round(float(stretch), 4)
-    weight = follow(out, faces, there, height)
+    weight = follow_(out)
     widened, grown = repose.fit(out, weight, there, parts, clearance)
-    return widened, follow(widened, faces, there, height), there, {'sleeveStretch': record, 'widened': {k: list(v) for k, v in grown.items()}}
+    return widened, follow_(widened), there, {'sleeveStretch': record, 'widened': {k: list(v) for k, v in grown.items()},
+                                             'regions': {name: int((region == value).sum()) for name, value in
+                                                         (('sleeveL', SLEEVE['l']), ('sleeveR', SLEEVE['r']), ('low', LOW), ('high', HIGH))}}
 
 
 def narrowed(weight, vertices, there, sharp=SHARP):
@@ -688,14 +787,16 @@ def fixture_record(output, record):
 
 
 REVIEW = (('pause1', 0.5), ('walk', 0.25), ('run', 0.25), ('conjure2', 0.5), ('conjure1', 0.5), ('1hslashl', 0.4),
-          ('sitchair', 0.5), ('kneelidle', 0.5))  # the clips a review draws, each at this share of its length
+          ('sit', 0.5), ('getlow', 0.5), ('whirlwind', 0.6))  # the clips a review draws, each at this share of its length:
+# `sit` and `getlow` are what the client check's sitting and crouching play
 SAMPLES = 12  # times each clip is sampled at in a review's stretch table
 
 
-def review(output, body_pack, folders, body='pmh0', sheet=None, worst=25):
+def review(output, body_pack, folders, body='pmh0', sheet=None, worst=25, outfit=None):
     """The jacket in `output` (`run`) skinned over every clip of `body`'s animation chain, as the client skins a
     robe: {clip: (owner, the edges' 99.9th percentile stretch, the largest, at time)} for the `worst` clips, and
-    with `sheet`, a sheet of the `REVIEW` poses with the share of the jacket's vertices inside the body."""
+    with `sheet`, a sheet of the `REVIEW` poses with the share of the jacket's vertices inside the body, or with
+    `outfit` = (pack folder, number) inside that outfit's parts of `UNDER` worn on it (`worn_under`)."""
     from pathlib import Path
     from tools.phenomorpher.phenomorpher.engine import anim_library, native_motion
     from . import view
@@ -708,7 +809,7 @@ def review(output, body_pack, folders, body='pmh0', sheet=None, worst=25):
     nodes = models[body]['nodes']
     bind = native_motion.sample(nodes)
     skeleton_nodes = robe_nodes(nodes, frames, body)
-    parts = measure.body(body_pack, body)[1]
+    parts = worn_under(body, bind, measure.body(body_pack, body)[1], outfit)
 
     def keys(clip):
         owner = owners[clip]['owner']

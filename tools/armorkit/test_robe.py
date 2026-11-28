@@ -86,6 +86,33 @@ class NarrowedTest(unittest.TestCase):
         np.testing.assert_allclose(out.sum(axis=0), 1.0)
 
 
+class FollowTest(unittest.TestCase):
+    def test_a_sleeve_follows_its_arm_alone_the_body_beside_the_hand_no_arm_and_the_hem_the_pelvis_by_its_share(self):
+        there = {'waist': np.array([0.0, 0.0, 1.1]), 'hips': np.array([0.0, 0.0, 0.95]), 'neck': np.array([0.0, 0.0, 1.6]),
+                 'top': np.array([0.0, 0.0, 1.66])}
+        for side, sign in (('l', -1), ('r', 1)):
+            there.update({'hip' + side: np.array([0.1 * sign, 0.0, 0.95]), 'knee' + side: np.array([0.1 * sign, 0.0, 0.5]),
+                          'ankle' + side: np.array([0.1 * sign, 0.0, 0.08]), 'toe' + side: np.array([0.1 * sign, 0.15, 0.0]),
+                          'shoulder' + side: np.array([0.2 * sign, 0.0, 1.5]), 'elbow' + side: np.array([0.3 * sign, 0.0, 1.25]),
+                          'wrist' + side: np.array([0.38 * sign, 0.0, 1.0]), 'tip' + side: np.array([0.42 * sign, 0.0, 0.85])})
+        # the left forearm's sleeve, the body's side beside the left hand, the hem, the chest and the left shoulder
+        vertices = np.array([[-0.34, 0.0, 1.12], [-0.33, 0.04, 1.06], [-0.2, 0.0, 0.95], [-0.15, 0.1, 0.9], [-0.15, 0.1, 1.4],
+                             [-0.2, 0.0, 1.55]])
+        faces = np.array([[0, 1, 5], [2, 3, 4], [3, 4, 5]])
+        region = np.array([robe.SLEEVE['l'], robe.SLEEVE['l'], robe.LOW, robe.LOW, robe.HIGH, robe.HIGH])
+        weight = robe.follow(vertices, faces, there, 1.7, region)
+        names = [name for name, _, _ in repose.BONES]
+        arm_l = [names.index('upperl'), names.index('forel')]
+        arms = arm_l + [names.index('upperr'), names.index('forer')]
+        pelvis = names.index('pelvis')
+        np.testing.assert_allclose(weight.sum(axis=0), 1.0)
+        np.testing.assert_allclose(weight[arm_l, :2].sum(axis=0), 1.0)
+        self.assertEqual(weight[arms][:, 2:4].sum(), 0.0)
+        self.assertAlmostEqual(weight[pelvis, 3], robe.HEM_PELVIS)  # the hem
+        self.assertEqual(weight[pelvis, 4:].sum(), 0.0)  # above the waist
+        self.assertGreater(weight[arm_l, 5].sum(), 0.0)  # the shoulder blends
+
+
 class RestTest(unittest.TestCase):
     def test_each_arm_is_turned_about_its_shoulder_onto_the_sleeve_keeping_its_lengths(self):
         nodes, bind = arms()
