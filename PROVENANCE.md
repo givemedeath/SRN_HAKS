@@ -2737,8 +2737,8 @@ sources plain material lines inside animations, which the compiler leaves out, w
   `docs/tilesets/sxc01/materials.json` and `docs/tilesets/sxs01/materials.json`. Textures the copies leave as they
   are (plain black and gradient pictures, Steamworks' procedural fog, water, molten metal and panel, its decals and
   skull) and models other tilesets share (`tall_*`) stay the game's. A licensed NWN:EE installation is required.
-- The ceilings over both copies are made in code (`tilekit ceilings`) and draw the copies' own rock and stone
-  textures.
+- The ceilings over both copies are made in code (`tilekit ceilings`: irregular rock over the caverns, brick cross
+  vaults over the sewers) and draw the copies' own rock and brick textures.
 - `srn_2da/doortypes.2da` rows 274-281 are copies of the base game's rows 106 (TIB01) and 209-215 (TSW01), keyed to
   `SRX02` for the caverns' and sewers' door hooks. The caverns' set declares the `Room` terrain that tib01's tiles
   use and its set never names.

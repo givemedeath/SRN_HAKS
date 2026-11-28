@@ -795,7 +795,15 @@ caverns with no need to create a lot of ceilings", the SWLOR haks included.
   (`sxc01_wallflat`, their walls' common top), the sewers at 3.5 m in stone (`sxs01_wall09a`), closed wells over
   stairs and platforms. `unwalked` lids a pit or solid fill too, else the sky showed through it from the floor beside;
   edge tiles stay open. 68 cavern and 154 sewer tiles. The groups with holes (Pit and Pillar Room) take cavern tiles
-  in the holes when painted.
+  in the holes when painted (the Toolset fills the Pit Chamber's with `sxc01_c04_*`, roofed).
+- **Realistic roofs (user, 2026-11-28: "make sure the roofs look realistic").** A flat slab read as a lid. `ceilings`
+  now has `shape`: the caverns' roof (`rock`) hangs irregularly lower inside each tile, up to 1.4 m, seeded by the
+  tile, in the walls' solid rock at full colour (`shade` 1.0: the plaster ceilings' 0.588 made it darker than the
+  walls; the sculpted wall picture's see-through spots showed the sky, so it is not used); the sewers' (`vault`) is a
+  brick cross vault rising 0.6 m to each tile's middle. Every edge has the same profile either way along it, so tiles
+  meet whichever way they are turned, and no point is lower than 2.6 m over a floor walked within a metre.
+- **Walk (2026-11-28).** `tilekit walk`, Human and Troll, the three joins, a cave and a sewer tunnel, the sewers'
+  2x2 stairs and pipe platform: 300 crossings, none short, missing or unmade (11 bent, at most 16% longer).
 - **Checks (2026-11-28).** Walkmeshes as their baselines (72, 187); merge, joins and compile checks clean. Toolset
   (`toolset_paint`, isolated folder): Caverns: Pit Chamber, Sewers: Brick Gate A, Pipe Platform 2x2 and Transition
   Door laid whole, saved and read back. Frame rate (`output/_perfd.py`, cap 200, a block of the heaviest cavern and
