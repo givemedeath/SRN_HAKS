@@ -1,6 +1,8 @@
 """A tile open to the sky over its floor is given a ceiling at its walls' top, high enough over any floor walked."""
 import unittest
 
+import numpy as np
+
 from tools.tilekit import ceilings, geometry, inventory
 from tools.tilekit.test_strip import box, room
 
@@ -36,6 +38,28 @@ class Capping(unittest.TestCase):
         made, high = ceilings.capped(pit, 'tst', 'rock', storey=4.0, unwalked=True)
         self.assertEqual(high, 4.0)
         _, _, nodes = geometry.parse(made); self.assertEqual({round(point[2], 3) for node in nodes if node.name == 'tst_ceil' for point in node.verts}, {4.0})
+
+    def test_a_shaped_ceiling_meets_its_neighbours_and_keeps_a_troll_s_headroom(self):  # user: "make sure the roofs look realistic"
+        half = geometry.HALF
+        for shape, seed in (('rock', 'a'), ('rock', 'b'), ('vault', 'a')):
+            verts, uvs, faces = ceilings.shaped(4.0, shape, 1.0, seed)
+            edge = {round(z, 4) for x, y, z in verts if abs(abs(x) - half) < 1e-9 or abs(abs(y) - half) < 1e-9}
+            along = {(round(x, 3), round(y, 3)): z for x, y, z in verts}
+            for t in [step * ceilings.GRID - half for step in range(int(2 * half / ceilings.GRID) + 1)]:  # every edge alike, either way along it
+                self.assertAlmostEqual(along[(round(-half, 3), round(t, 3))], along[(round(t, 3), round(half, 3))], 6)
+                self.assertAlmostEqual(along[(round(half, 3), round(t, 3))], along[(round(half, 3), round(-t, 3))], 6)
+            for a, b, c, *_ in faces:  # facing down
+                pa, pb, pc = (np.asarray(verts[k]) for k in (a, b, c)); self.assertLess(np.cross(pb - pa, pc - pa)[2], 0)
+        rock = [z for _, _, z in ceilings.shaped(4.0, 'rock', 1.0, 'a')[0]]; self.assertLessEqual(max(rock), 4.0); self.assertLess(min(rock), 3.6)
+        self.assertNotEqual(rock, [z for _, _, z in ceilings.shaped(4.0, 'rock', 1.0, 'b')[0]])
+        vault = [z for _, _, z in ceilings.shaped(3.5, 'vault', 0.6, 'a')[0]]; self.assertAlmostEqual(max(vault), 4.1); self.assertGreaterEqual(min(vault), 3.5)
+        low = [z for _, _, z in ceilings.shaped(4.0, 'rock', 3.0, 'a', lambda x, y: 3.2)[0]]; self.assertGreaterEqual(min(low), 3.2)
+        made, high = ceilings.capped(open_room(), 'tst', 'rock', storey=4.0, shape='rock', amount=3.0)
+        _, _, nodes = geometry.parse(made); points = [point for node in nodes if node.name == 'tst_ceil' for point in node.verts]
+        self.assertGreaterEqual(min(z for _, _, z in points), ceilings.CLEAR - 1e-6)  # the floor is walked at 0 m
+        self.assertEqual(inventory.walk_hash(made), inventory.walk_hash(open_room()))
+        bright, _ = ceilings.capped(open_room(), 'tst', 'rock', storey=4.0, shape='rock', amount=1.0, shade=1.0)  # the caverns' walls draw at full colour
+        _, _, nodes = geometry.parse(bright); self.assertIn('diffuse 1.0 1.0 1.0', [node for node in nodes if node.name == 'tst_ceil'][0].look)
 
     def test_a_room_with_its_lid_is_left_alone(self):
         self.assertEqual(ceilings.capped(room(), 'tst', 'plaster'), (None, 'ceiled already'))

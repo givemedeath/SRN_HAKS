@@ -20,6 +20,12 @@ ROUND_ = {'dome': 16, 'spot': 10}
 HOUSING, DIFFUSER = 'srx02_lamphous', 'srx02_lampdif'
 LIT = ('ambient 1.0 1.0 1.0', 'diffuse 1.0 1.0 1.0', 'specular 0.0 0.0 0.0', 'shininess 1.0', 'selfillumcolor 1.0 1.0 1.0', 'bitmap {}')
 PLAIN = ('ambient 0.588 0.588 0.588', 'diffuse 0.588 0.588 0.588', 'specular 0.0 0.0 0.0', 'shininess 10', 'bitmap {}')
+SHADE = 0.588  # a ceiling's surface colour: tfb01's plaster; a set whose walls draw at full colour asks for 1.0 (the caverns)
+
+
+def _look(texture, shade):
+    require(0 < shade <= 1, 'The shade of a ceiling is above 0 and at most 1')
+    return tuple(line.format(texture) for line in PLAIN) if shade == SHADE else (f'ambient {shade} {shade} {shade}', f'diffuse {shade} {shade} {shade}', *PLAIN[2:4], f'bitmap {texture}')
 
 
 def _hung(outline, bottom, top, repeat, fit=False):
@@ -210,19 +216,64 @@ def lid(high, well=None, repeat=2.0):
     return _faced([quad for quad in quads if _area(quad[0]) > 1e-6], repeat)
 
 
+SHAPES = ('flat', 'rock', 'vault')
+GRID = 0.5  # metres between the points of a shaped ceiling
+
+
+def _edge(t):
+    """A rock ceiling's height along a tile's edge: the same on every edge and either way along it, so a tile meets its
+    neighbour whichever way either is turned; nothing at the corners."""
+    return math.sin(math.pi * t / (2 * geometry.HALF)) ** 2
+
+
+def shaped(high, shape, amount, seed, lowest=None, repeat=2.0):
+    """(verts, tverts, faces) of a ceiling over a whole cell, facing down, at `high` along the cell's edges.
+    rock: hangs irregularly lower inside, up to `amount` metres, a cave's (seeded by the tile, so neighbours differ);
+    vault: a cross vault rising `amount` metres to the cell's middle, a brick sewer's. lowest(x, y): the least height a
+    point may have (a troll's headroom over the floor walked under it)."""
+    import random
+    require(shape in SHAPES, 'A ceiling is one of ' + ', '.join(SHAPES))
+    require(amount >= 0, 'A ceiling shape is a height in metres')
+    half = geometry.HALF; steps = int(round(2 * half / GRID)); chance = random.Random(seed)
+    bumps = [(chance.uniform(-half * 0.7, half * 0.7), chance.uniform(-half * 0.7, half * 0.7), chance.uniform(1.0, 2.6), chance.uniform(0.35, 1.0)) for _ in range(6)]
+
+    def height(x, y):
+        if shape == 'vault':
+            return high + amount * min(math.cos(math.pi * x / (2 * half)), math.cos(math.pi * y / (2 * half)))
+        if shape == 'rock':
+            inside = math.sin(math.pi * (x + half) / (2 * half)) * math.sin(math.pi * (y + half) / (2 * half))  # nothing at the edges
+            hang = sum(depth * math.exp(-((x - bx) ** 2 + (y - by) ** 2) / (2 * radius ** 2)) for bx, by, radius, depth in bumps)
+            z = high - amount * (0.3 * (_edge(x) + _edge(y)) / 2 + 0.7 * min(1.0, hang) * inside)
+        else:
+            z = high
+        return max(z, lowest(x, y)) if lowest else z
+    points = [[(-half + i * GRID, -half + j * GRID) for j in range(steps + 1)] for i in range(steps + 1)]
+    verts = [(x, y, height(x, y)) for row in points for x, y in row]
+    uvs = [(x / repeat, y / repeat) for x, y, _ in verts]
+    faces = []
+    for i in range(steps):
+        for j in range(steps):
+            a, b, c, d = i * (steps + 1) + j, (i + 1) * (steps + 1) + j, (i + 1) * (steps + 1) + j + 1, i * (steps + 1) + j + 1
+            for one in ((a, c, b), (a, d, c)):  # clockwise from above: facing down
+                faces.append((*one, 1, *one, 0))
+    return verts, uvs, faces
+
+
 def _area(corners):
     a, b, c, _ = (np.asarray(corner, float) for corner in corners)
     return np.linalg.norm(np.cross(b - a, c - a))
 
 
-def capped(text, root, texture, repeat=2.0, storey=STOREY, unwalked=False):
+def capped(text, root, texture, repeat=2.0, storey=STOREY, unwalked=False, shape='flat', amount=0.0, shade=SHADE):
     """(the model with a ceiling over its cell, its height) or (None, why not). Seen from below only: a camera over the
     room looks through it. Every tile of a storey takes `storey` (a set's own: the caverns' rock walls top at 4 m), so that neighbours open to each other meet with no
     step between their ceilings (a tile ceiled at its tallest walls' top left sky between it and the next, 2026-11-27).
     Over a stair, the part of the floor walked higher than `CLEAR` under it rises into a closed well; a floor walked
     higher all over (an upper storey) takes the lowest walls' top `CLEAR` above it, else a `STOREY` over it. A tile with
     no floor walked (a pit, solid rock) is left open, unless `unwalked`: then it takes the storey's ceiling too, as the
-    caverns' pits do, or the sky shows through it from the floor beside it (2026-11-28)."""
+    caverns' pits do, or the sky shows through it from the floor beside it (2026-11-28). shape, amount: a ceiling with
+    no well is `shaped` (user, 2026-11-28: "make sure the roofs look realistic"), never lower than `CLEAR` over a floor
+    walked within a metre."""
     _, _, nodes = geometry.parse(text); walk = geometry.walkable(nodes, step=0.5)
     if not walk and not unwalked:
         return None, 'no floor walked'
@@ -230,8 +281,8 @@ def capped(text, root, texture, repeat=2.0, storey=STOREY, unwalked=False):
         require(storey >= CLEAR, f'A storey is at least {CLEAR} m: a male troll walks under it')
         require(not any(node.name.lower() == f'{root}_ceil'.lower() for node in nodes), f'{root} has a node {root}_ceil already')
         from .rooms import _into
-        verts, uvs, faces = lid(storey, None, repeat)
-        return _into(text, geometry.mesh_text(f'{root}_ceil', root, tuple(line.format(texture) for line in PLAIN), verts, uvs, faces)), storey
+        verts, uvs, faces = shaped(storey, shape, amount, root.lower(), None, repeat) if shape != 'flat' else lid(storey, None, repeat)
+        return _into(text, geometry.mesh_text(f'{root}_ceil', root, _look(texture, shade), verts, uvs, faces)), storey
     over = {}  # {cell: the highest bottom of what passes over it}
     for triangle in geometry.triangles(nodes):
         bottom = min(point[2] for point in triangle)
@@ -253,12 +304,20 @@ def capped(text, root, texture, repeat=2.0, storey=STOREY, unwalked=False):
         well = (rect, max(top, high + 0.5))
     require(not any(node.name.lower() == f'{root}_ceil'.lower() for node in nodes), f'{root} has a node {root}_ceil already')
     from .rooms import _into
-    verts, uvs, faces = lid(high, well, repeat)
-    made = _into(text, geometry.mesh_text(f'{root}_ceil', root, tuple(line.format(texture) for line in PLAIN), verts, uvs, faces))
+    if shape != 'flat' and well is None:
+        floors = {spot: max(heights) for spot, heights in walk.items()}
+
+        def lowest(x, y):
+            near = [height for (i, j), height in floors.items() if abs((i + 0.5) * 0.5 - x) <= 1.0 and abs((j + 0.5) * 0.5 - y) <= 1.0]
+            return max(near) + CLEAR if near else -1e9
+        verts, uvs, faces = shaped(high, shape, amount, root.lower(), lowest, repeat)
+    else:
+        verts, uvs, faces = lid(high, well, repeat)
+    made = _into(text, geometry.mesh_text(f'{root}_ceil', root, _look(texture, shade), verts, uvs, faces))
     return made, (high if well is None else [high, well[1]])
 
 
-def cap(repo, tileset, folder, looks, *, shared=(), skip=(), storey=STOREY, repeat=2.0, unwalked=False):
+def cap(repo, tileset, folder, looks, *, shared=(), skip=(), storey=STOREY, repeat=2.0, unwalked=False, shape='flat', amount=0.0, shade=SHADE):
     """Write the ceiled models of a tileset's open tiles into `folder` (a review's overlay; a copy already there is the one
     changed) and tell {model: height or why not}. looks: {'default': texture, terrain: texture} by the tile's corners
     that are not the hub (`Wall`); skip: models left open on purpose (a stairwell shaft, a black filler); storey: the
@@ -277,7 +336,7 @@ def cap(repo, tileset, folder, looks, *, shared=(), skip=(), storey=STOREY, repe
             told[name] = 'shared with ' + ', '.join(others); continue
         terrains = sorted({corner for corner in corners.get(name, ()) if corner.lower() != 'wall'})
         texture = next((looks[terrain] for terrain in terrains if terrain in looks), looks['default'])
-        new, said = capped(text, name, texture, repeat, storey, unwalked and name in corners)
+        new, said = capped(text, name, texture, repeat, storey, unwalked and name in corners, shape, amount, shade)
         if new is not None:
             require(inventory.walk_hash(new) == inventory.walk_hash(text), f'{name}: the walkmesh would change')
             noted(folder, file, source); (folder / file).write_bytes(new.encode('cp1252'))

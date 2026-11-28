@@ -1,10 +1,12 @@
 {
- "note": "Steamworks was drawn open to the sky. Every sewer tile gets a stone vault ceiling at its walls' top, 3.5 m (srx02 release D, 2026-11-28). Tall pipes and chimneys run on through it. Tiles with no floor walked (pits, solid fill) are lidded too, or the sky shows through them; edge tiles are not.",
+ "note": "Steamworks was drawn open to the sky. Every sewer tile gets a stone vault ceiling at its walls' top, 3.5 m (srx02 release D, 2026-11-28). Tall pipes and chimneys run on through it. Tiles with no floor walked (pits, solid fill) are lidded too, or the sky shows through them; edge tiles are not. The roof is a brick cross vault rising 0.6 m to each tile's middle, an old masonry sewer's (user, 2026-11-28: make sure the roofs look realistic).",
  "looks": {
-  "default": "sxs01_wall09a"
+  "default": "sxs01_wallm01"
  },
  "storey": 3.5,
- "repeat": 3.0,
+ "repeat": 2.0,
  "skip": [],
- "unwalked": true
+ "unwalked": true,
+ "shape": "vault",
+ "amount": 0.6
 }
