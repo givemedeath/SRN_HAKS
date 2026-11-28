@@ -86,6 +86,17 @@ class Retexture(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'white or dark'):
             retexture.checked({'white': ['sign'], 'dark': ['Sign']})
 
+    def test_an_emitter_of_a_texture_starts_in_its_new_colour(self):  # the caverns' smoke rose lava-orange
+        smoke = MODEL.replace('endmodelgeom', 'node emitter puff\r\n  parent t_a01\r\n  colorStart 0.53 0.33 0.26\r\n  colorEnd 0 0 0\r\n  texture FXPA_Smoke01\r\nendnode\r\nnode emitter spark\r\n  parent t_a01\r\n  colorStart 1 1 0\r\n  texture fxpa_spark\r\nendnode\r\nendmodelgeom', 1)
+        colours = retexture.emitter_colours({'emitters': {'fxpa_smoke01': '0.3 0.31 0.33'}})
+        text, emitters = retexture.smoked(smoke, colours)
+        self.assertEqual(emitters, ['puff'])
+        self.assertIn('  colorStart 0.3 0.31 0.33\r\n  colorEnd 0 0 0\r\n', text); self.assertIn('  colorStart 1 1 0\r\n', text)
+        self.assertEqual(retexture.smoked(text, colours), (text, []))  # the same colour again changes nothing
+        self.assertEqual(text.replace('0.3 0.31 0.33', '0.53 0.33 0.26'), smoke)
+        with self.assertRaisesRegex(ValueError, 'three numbers'):
+            retexture.emitter_colours({'emitters': {'fxpa_smoke01': 'grey'}})
+
     def test_a_list_names_textures_a_model_can_carry(self):
         with self.assertRaises(ValueError):
             retexture.checked({'copies': {'d_ground03': 'a_name_longer_than_a_resref'}})

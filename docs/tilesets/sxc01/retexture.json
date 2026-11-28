@@ -1,6 +1,6 @@
 {
  "tileset": "sxc01",
- "note": "The copy's tiles drawn with textures of their own (srx02 release D): base-game textures are never changed in place. The lava's meshes glow no more: it is drawn as dark rock.",
+ "note": "The copy's tiles drawn with textures of their own (srx02 release D): base-game textures are never changed in place. The lava's meshes glow no more: it is drawn as dark rock. The smoke the lava raised starts grey, a cave's dust and damp (user, 2026-11-28: fix the warm spot on the rock walls).",
  "copies": {
   "tib01_wallbase": "sxc01_wallbase",
   "tib01_border": "sxc01_border",
@@ -13,5 +13,8 @@
  "dark": [
   "tib01_lava",
   "tib01_lavavein2"
- ]
+ ],
+ "emitters": {
+  "fxpa_smoke01": "0.3 0.31 0.33"
+ }
 }

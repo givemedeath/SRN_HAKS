@@ -14,7 +14,9 @@ meshes' colours, and the caverns' copy draws dark rock in its place (srx02 relea
 such a mesh's glow away.
 
 The list (`docs/tilesets/<set>/retexture.json`): {"tileset", "copies": {shared texture: the set's own copy},
-"white": [textures whose meshes take white colours], "dark": [textures whose meshes glow no more]}. `write` puts the changed models in a review's overlay."""
+"white": [textures whose meshes take white colours], "dark": [textures whose meshes glow no more],
+"emitters": {an emitter's texture: the colour its particles start in}}. Beholder Caves' smoke rose lava-orange off
+the tunnel floors; the caverns' copy starts it grey (user, 2026-11-28: "fix the warm spot on the rock walls"). `write` puts the changed models in a review's overlay."""
 import re
 from pathlib import Path
 
@@ -85,10 +87,43 @@ def darkened(text, textures):
     return MESH.sub(one, geometry) + rest, meshes
 
 
+EMITTER = re.compile(r'(?ims)^[ \t]*node[ \t]+emitter[ \t]+(\S+).*?^[ \t]*endnode')
+EMITTER_TEXTURE = re.compile(r'(?im)^[ \t]*texture[ \t]+(\S+)')
+START = re.compile(r'(?im)^([ \t]*colorStart[ \t]+)([^\r\n]*?)([ \t]*)(?=\r?$)')
+NUMBER = r'[-+]?(?:\d+\.?\d*|\.\d+)'
+
+
+def emitter_colours(spec):
+    """A retexture list's {emitter texture, lower case: start colour}, each colour three numbers 0-1."""
+    found = spec.get('emitters', {}); require(isinstance(found, dict), '`emitters` maps an emitter\'s texture to a colour')
+    for name, colour in found.items():
+        parts = str(colour).split()
+        require(len(parts) == 3 and all(re.fullmatch(NUMBER, one) and 0 <= float(one) <= 1 for one in parts), f'{name}: a colour is three numbers 0-1, not {colour!r}')
+    return {name.lower(): ' '.join(str(colour).split()) for name, colour in found.items()}
+
+
+def smoked(text, colours):
+    """(the model's text with each emitter drawing a texture of `colours` starting in its colour, their names).
+    Animations are left."""
+    meshes = []
+    geometry, rest = _geometry(text)
+
+    def one(found):
+        block = found.group(0); texture = EMITTER_TEXTURE.search(block)
+        colour = colours.get(texture.group(1).lower()) if texture else None
+        if colour is None:
+            return block
+        new = START.sub(lambda line: line.group(1) + colour + line.group(3), block)
+        if new != block:
+            meshes.append(found.group(1))
+        return new
+    return EMITTER.sub(one, geometry) + rest, meshes
+
+
 def checked(spec):
     """A retexture list's ({texture: copy}, [white textures], [dark textures]), each name one a model can carry."""
     copies, white, dark = spec.get('copies', {}), spec.get('white', []), spec.get('dark', [])
-    require(isinstance(copies, dict) and isinstance(white, list) and isinstance(dark, list) and (copies or white or dark), 'A retexture list has `copies`, `white` or `dark`')
+    require(isinstance(copies, dict) and isinstance(white, list) and isinstance(dark, list) and (copies or white or dark or spec.get('emitters')), 'A retexture list has `copies`, `white`, `dark` or `emitters`')
     require(not {one.lower() for one in white} & {one.lower() for one in dark}, 'A texture is white or dark, not both')
     for name in list(copies) + list(copies.values()) + list(white) + list(dark):
         require(isinstance(name, str) and re.fullmatch(r'[A-Za-z0-9_\-]{1,%d}' % RESREF, name), f'{name}: a texture\'s name is at most {RESREF} letters, digits, _ or -')
@@ -99,22 +134,23 @@ def checked(spec):
 
 def write(repo, tileset, spec, folder, *, shared=()):
     """Write the changed models of a tileset into `folder` (a review's overlay; a model already there is changed in
-    place) and tell {model: {'copies': {texture: copy}, 'white': [meshes], 'dark': [meshes]} or 'shared with ...'}. A model another
+    place) and tell {model: {'copies': {texture: copy}, 'white': [meshes], 'dark': [meshes], 'emitters': [emitters]} or 'shared
+    with ...'}. A model another
     tileset draws too is left, unless that tileset is in `shared` (the merged set, which takes the change with the
     tile). A model whose walkmesh would differ afterwards is a refusal: nothing here touches one."""
     from .apply import noted
-    copies, white, dark = checked(spec); folder = Path(folder); folder.mkdir(parents=True, exist_ok=True); told = {}
+    copies, white, dark = checked(spec); colours = emitter_colours(spec); folder = Path(folder); folder.mkdir(parents=True, exist_ok=True); told = {}
     require(str(spec.get('tileset', tileset)).lower() == tileset.lower(), f'The list is {spec.get("tileset")}\'s, not {tileset}\'s: its copies are that set\'s own')
     low = {old.lower(): new for old, new in copies.items()}
     white = list(white) + [low[one.lower()] for one in white if one.lower() in low]  # a copied texture is drawn under its copy's name by then
     dark = list(dark) + [low[one.lower()] for one in dark if one.lower() in low]
     for name, file, text, others, source in inventory.drawn_copies(repo, tileset.lower(), folder, PACKS):
-        new, used = renamed(text, copies); new, meshes = whitened(new, white); new, unlit = darkened(new, dark)
+        new, used = renamed(text, copies); new, meshes = whitened(new, white); new, unlit = darkened(new, dark); new, smoke = smoked(new, colours)
         if new == text:
             continue
         if set(others) - {one.lower() for one in shared}:
             told[name] = 'shared with ' + ', '.join(others); continue
         require(inventory.walk_hash(new) == inventory.walk_hash(text), f'{name}: the walkmesh would change')
         noted(folder, file, source); (folder / file).write_bytes(new.encode('cp1252'))
-        told[name] = {**({'copies': used} if used else {}), **({'white': meshes} if meshes else {}), **({'dark': unlit} if unlit else {})}
+        told[name] = {**({'copies': used} if used else {}), **({'white': meshes} if meshes else {}), **({'dark': unlit} if unlit else {}), **({'emitters': smoke} if smoke else {})}
     return told

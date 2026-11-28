@@ -38,6 +38,16 @@
     0.99,
     0.97
    ]
+  },
+  "drips": {
+   "saturation": 0.0,
+   "contrast": 1.1,
+   "gain": 0.85,
+   "tint": [
+    0.97,
+    0.99,
+    1.02
+   ]
   }
  },
  "textures": {
@@ -74,7 +84,7 @@
    "master": "Rock037",
    "repeat": 1,
    "keep": 8,
-   "grade": "seep",
+   "grade": "drips",
    "size": [
     512,
     512
@@ -386,51 +396,59 @@
    "copy": "tsw01_pipe03"
   },
   "sxs01_pillar01": {
-   "route": "master",
+   "route": "layout",
    "master": "Concrete047A",
    "repeat": 2,
-   "tone": 1.0,
+   "keep": 8,
    "grade": "sewer",
    "size": [
     1024,
     1024
    ],
+   "grain": 2.4,
+   "fine": 8,
    "copy": "tsw01_pillar01"
   },
   "sxs01_metal04": {
-   "route": "master",
+   "route": "layout",
    "master": "DiamondPlate008A",
    "repeat": 2,
-   "tone": 1.0,
+   "keep": 8,
    "grade": "sewer",
    "size": [
     1024,
     1024
    ],
+   "grain": 2.4,
+   "fine": 8,
    "copy": "tsw01_metal04"
   },
   "sxs01_wall09a": {
-   "route": "master",
+   "route": "layout",
    "master": "Concrete047A",
    "repeat": 2,
-   "tone": 1.0,
+   "keep": 8,
    "grade": "sewer",
    "size": [
     1024,
     1024
    ],
+   "grain": 2.4,
+   "fine": 8,
    "copy": "tsw01_wall09a"
   },
   "sxs01_wall03": {
-   "route": "master",
+   "route": "layout",
    "master": "Concrete047A",
    "repeat": 2,
-   "tone": 1.0,
+   "keep": 8,
    "grade": "sewer",
    "size": [
     1024,
     1024
    ],
+   "grain": 2.4,
+   "fine": 8,
    "copy": "tsw01_wall03"
   }
  }
