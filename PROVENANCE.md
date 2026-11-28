@@ -2728,9 +2728,17 @@ sources plain material lines inside animations, which the compiler leaves out, w
   (`tib01_a01_01` to `sxc01_a01_01`), so the stock tilesets are not changed in any module that loads these packs.
   tib01's compiled models were decompiled by NeverBlender. tsw01's models ship in the game as NWmax ASCII and are
   copied as they are. Both packs ship compiled by NeverBlender, with their ASCII in `sources/<pack>/`.
-- Their textures and minimaps are not copied: the models still draw the game's own pictures until they are restyled
-  under names of their own. Models other tilesets share (`tall_*`) keep their names and stay the game's. A licensed
-  NWN:EE installation is required.
+- Their area-map pictures are copies of the game's under the copies' names (`mi_sxc01_*`, `mi_sxs01_*`). Their
+  textures are restyled copies under names of their own (`sxc01_*`, 7; `sxs01_*`, 42), each with a material and its
+  maps: the game's pictures (derivatives of NWN:EE stock content, read from the install) with grain, relief and
+  roughness from CC0 scans from [ambientCG](https://ambientcg.com/) (1K JPG): Rock020, Rock035, Rock037 and Rock048
+  (fetched 2026-11-28 for release D) and Bricks032, Concrete034, Concrete047A, CorrugatedSteel009, DiamondPlate008A,
+  Fabric026, MetalPlates013, Planks023A and Rust009 (listed above). The specs are
+  `docs/tilesets/sxc01/materials.json` and `docs/tilesets/sxs01/materials.json`. Textures the copies leave as they
+  are (plain black and gradient pictures, Steamworks' procedural fog, water, molten metal and panel, its decals and
+  skull) and models other tilesets share (`tall_*`) stay the game's. A licensed NWN:EE installation is required.
+- The ceilings over both copies are made in code (`tilekit ceilings`) and draw the copies' own rock and stone
+  textures.
 - `srn_2da/doortypes.2da` rows 274-281 are copies of the base game's rows 106 (TIB01) and 209-215 (TSW01), keyed to
   `SRX02` for the caverns' and sewers' door hooks. The caverns' set declares the `Room` terrain that tib01's tiles
   use and its set never names.

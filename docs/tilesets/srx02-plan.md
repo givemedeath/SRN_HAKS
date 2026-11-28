@@ -778,6 +778,29 @@ caverns with no need to create a lot of ceilings", the SWLOR haks included.
   tiles: caverns 813–881, sewers 882–1060, and no earlier tile moved. The hooks' door types (106 of TIB01, 209–215 of
   TSW01) are copied to `doortypes.2da` rows 274–281, keyed to SRX02.
 
+- **Joins and minimaps (2026-11-28).** The copies' area-map pictures are copied under their own names (`tilekit base
+  --minimaps`; shared `tall_*` tiles keep the game's). Passages j (facility to caverns), k (facility to sewers) and l
+  (sewers to caverns) are tiles 1061-1063.
+- **Look (2026-11-28, user: "Yes" to the pilot, after "More grain on the flat sewer surfaces and fix the warm spot
+  on the rock walls").** Four CC0 rock scans fetched (Rock020, Rock035, Rock037, Rock048; user: "Download"). Caverns:
+  7 textures, walls and drips in the `layout` route over rock (the sculpted shading kept), the floor a wet rock scan,
+  Beholder Caves' lava dark seeping rock. Sewers: 42 of Steamworks' textures, patterned ones (brick, rivet bands,
+  floor grid, gratings, planks) in `layout`, plain stone and plate with strong grain. All are copies of their own,
+  specs per copy set (`docs/tilesets/sxc01|sxs01/materials.json`, `retexture.json`). The warm spots were three
+  things: the lava's meshes glowed (retexture `dark`), 56 smoke emitters started lava-orange (retexture `emitters`,
+  now grey) and every cavern tile had main light 7, yellow (now 1, dim white, as the other families); the drips
+  picture's red strip is grey. Left as they were: plain black and gradient pictures, Steamworks' procedural fog,
+  water, molten metal and panel, its decals and skull.
+- **Lids (2026-11-28).** `tilekit ceilings` takes a set's own `storey` and `repeat`: the caverns at 4.0 m in rock
+  (`sxc01_wallflat`, their walls' common top), the sewers at 3.5 m in stone (`sxs01_wall09a`), closed wells over
+  stairs and platforms. `unwalked` lids a pit or solid fill too, else the sky showed through it from the floor beside;
+  edge tiles stay open. 68 cavern and 154 sewer tiles. The groups with holes (Pit and Pillar Room) take cavern tiles
+  in the holes when painted.
+- **Checks (2026-11-28).** Walkmeshes as their baselines (72, 187); merge, joins and compile checks clean. Toolset
+  (`toolset_paint`, isolated folder): Caverns: Pit Chamber, Sewers: Brick Gate A, Pipe Platform 2x2 and Transition
+  Door laid whole, saved and read back. Frame rate (`output/_perfd.py`, cap 200, a block of the heaviest cavern and
+  sewer groups with lids): 178-179 fps over 12 s, 125-149 over 48 s (release C 176-178 and 114-163).
+
 ## Work order
 
 Each stage is one pull request into a `restyle/srx02` branch; `main` gets one merge per release. The running record
