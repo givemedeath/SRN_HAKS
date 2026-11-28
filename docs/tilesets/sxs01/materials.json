@@ -1,12 +1,12 @@
 {
  "tileset": "sxs01",
  "status": "release D (2026-11-28, user: \"Yes\" to the pilot look): the caverns' textures and the sewers' 42; review overlay",
- "before": "a289cf5ce",
+ "before": "c05b0e120f49215cd51273ecdd397492c0538c49",
  "packs": [
   "srn_t_sxs01",
   "srn_t_common"
  ],
- "note": "Each texture is a copy under the copy set's own name (`copy`), started from the base game's picture (--stock); the copies' tiles are pointed at them by docs/tilesets/sxc01|sxs01/retexture.json. Beholder Caves' lava becomes dark seeping rock and its meshes glow no more (retexture `dark`). Left: the plain black and gradient pictures; Steamworks' procedural fog, water and molten metal and its cycling panel (`.txi` animations); its blast marks and sludge (cut-out decals) and the skull.",
+ "note": "Each texture is a copy under the copy set's own name (`copy`), started from the base game's picture (--stock); the copies' tiles are pointed at them by docs/tilesets/sxc01|sxs01/retexture.json. Beholder Caves' lava becomes dark seeping rock and its meshes glow no more (retexture `dark`). Left: the plain black and gradient pictures; Steamworks' procedural fog, water and molten metal and its cycling panel (`.txi` animations); its blast marks and sludge (cut-out decals) and the skull. Seven brick textures start from local Qwen redraws, damaged and worn with missing bricks (docs/tilesets/sxs01/redraw.json; user, 2026-11-28).",
  "grades": {
   "sewer": {
    "saturation": 0.6,
@@ -77,17 +77,15 @@
    "copy": "tsw01_wall08"
   },
   "sxs01_wall09": {
-   "route": "layout",
-   "master": "Bricks032",
-   "repeat": 1,
-   "keep": 0,
+   "route": "upscale",
+   "redrawn": true,
+   "relief": 2.5,
+   "roughness": 0.85,
    "grade": "sewer",
    "size": [
     1024,
     1024
    ],
-   "grain": 1.3,
-   "fine": 6,
    "copy": "tsw01_wall09"
   },
   "sxs01_npipe2": {
@@ -105,17 +103,15 @@
    "copy": "tsw01_npipe2"
   },
   "sxs01_wallm01": {
-   "route": "layout",
-   "master": "Bricks032",
-   "repeat": 1,
-   "keep": 0,
+   "route": "upscale",
+   "redrawn": true,
+   "relief": 2.5,
+   "roughness": 0.85,
    "grade": "sewer",
    "size": [
     1024,
     1024
    ],
-   "grain": 1.3,
-   "fine": 6,
    "copy": "tsw01_wallm01"
   },
   "sxs01_grate1a": {
@@ -133,17 +129,15 @@
    "copy": "tsw01_grate1a"
   },
   "sxs01_pillar3": {
-   "route": "layout",
-   "master": "Bricks032",
-   "repeat": 1,
-   "keep": 0,
+   "route": "upscale",
+   "redrawn": true,
+   "relief": 2.5,
+   "roughness": 0.85,
    "grade": "sewer",
    "size": [
     1024,
     1024
    ],
-   "grain": 1.3,
-   "fine": 6,
    "copy": "tsw01_pillar3"
   },
   "sxs01_wall09b": {
@@ -175,31 +169,27 @@
    "copy": "tsw01_mfen"
   },
   "sxs01_wall01a": {
-   "route": "layout",
-   "master": "Bricks032",
-   "repeat": 1,
-   "keep": 0,
+   "route": "upscale",
+   "redrawn": true,
+   "relief": 2.5,
+   "roughness": 0.85,
    "grade": "sewer",
    "size": [
     1024,
     1024
    ],
-   "grain": 1.3,
-   "fine": 6,
    "copy": "tsw01_wall01a"
   },
   "sxs01_wall01": {
-   "route": "layout",
-   "master": "Bricks032",
-   "repeat": 1,
-   "keep": 0,
+   "route": "upscale",
+   "redrawn": true,
+   "relief": 2.5,
+   "roughness": 0.85,
    "grade": "sewer",
    "size": [
     1024,
     1024
    ],
-   "grain": 1.3,
-   "fine": 6,
    "copy": "tsw01_wall01"
   },
   "sxs01_wood1": {
@@ -441,31 +431,27 @@
    "copy": "tsw01_crtes01"
   },
   "sxs01_wall02a": {
-   "route": "layout",
-   "master": "Bricks032",
-   "repeat": 1,
-   "keep": 0,
+   "route": "upscale",
+   "redrawn": true,
+   "relief": 2.5,
+   "roughness": 0.85,
    "grade": "sewer",
    "size": [
     1024,
     1024
    ],
-   "grain": 1.3,
-   "fine": 6,
    "copy": "tsw01_wall02a"
   },
   "sxs01_wall02": {
-   "route": "layout",
-   "master": "Bricks032",
-   "repeat": 1,
-   "keep": 0,
+   "route": "upscale",
+   "redrawn": true,
+   "relief": 2.5,
+   "roughness": 0.85,
    "grade": "sewer",
    "size": [
     1024,
     1024
    ],
-   "grain": 1.3,
-   "fine": 6,
    "copy": "tsw01_wall02"
   },
   "sxs01_grate02": {

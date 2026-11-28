@@ -808,6 +808,12 @@ caverns with no need to create a lot of ceilings", the SWLOR haks included.
   arch over the tunnels. A rock skirt hangs 0.6 m at each tile's edges (both ways), so where neighbours' walls differ
   at the seam the step shows rock, not sky. Walk again over the cavern joins and Pit Chamber tiles: 256 crossings,
   none bent, short or missing. The sewers keep their brick cross vaults.
+- **Damaged sewer brick (user, 2026-11-28: "Get new picture with damaged and missing bricks").** The brick read as
+  new. No CC0 scan has missing bricks (ambientCG Bricks014, 047 and 097 looked at), so seven brick textures were
+  drawn again with local Qwen (`docs/tilesets/sxs01/redraw.json`, from the game's pictures): missing bricks leaving
+  dark holes, chipped and spalled bricks, crumbling mortar, water stains, efflorescence, a little slime; bands, pipes,
+  outfalls and the plank strip kept. They go through the `upscale` route (relief guessed from the picture). One
+  seed drew the same damage on all seven, which a wall shows only when two of them stand side by side.
 - **Walk (2026-11-28).** `tilekit walk`, Human and Troll, the three joins, a cave and a sewer tunnel, the sewers'
   2x2 stairs and pipe platform: 300 crossings, none short, missing or unmade (11 bent, at most 16% longer).
 - **Checks (2026-11-28).** Walkmeshes as their baselines (72, 187); merge, joins and compile checks clean. Toolset

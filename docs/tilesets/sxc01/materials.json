@@ -1,7 +1,7 @@
 {
  "tileset": "sxc01",
  "status": "release D (2026-11-28, user: \"Yes\" to the pilot look): the caverns' textures and the sewers' 42; review overlay",
- "before": "a289cf5ce",
+ "before": "c05b0e120f49215cd51273ecdd397492c0538c49",
  "packs": [
   "srn_t_sxc01",
   "srn_t_common"
