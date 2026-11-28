@@ -96,7 +96,7 @@ class FollowTest(unittest.TestCase):
                           'shoulder' + side: np.array([0.2 * sign, 0.0, 1.5]), 'elbow' + side: np.array([0.3 * sign, 0.0, 1.25]),
                           'wrist' + side: np.array([0.38 * sign, 0.0, 1.0]), 'tip' + side: np.array([0.42 * sign, 0.0, 0.85])})
         # the left forearm's sleeve, the body's side beside the left hand, the hem, the chest and the left shoulder
-        vertices = np.array([[-0.34, 0.0, 1.12], [-0.33, 0.04, 1.06], [-0.2, 0.0, 0.95], [-0.15, 0.1, 0.9], [-0.15, 0.1, 1.4],
+        vertices = np.array([[-0.34, 0.0, 1.12], [-0.33, 0.04, 1.06], [-0.2, -0.2, 0.95], [-0.15, 0.1, 0.9], [-0.15, 0.1, 1.4],
                              [-0.2, 0.0, 1.55]])
         faces = np.array([[0, 1, 5], [2, 3, 4], [3, 4, 5]])
         region = np.array([robe.SLEEVE['l'], robe.SLEEVE['l'], robe.LOW, robe.LOW, robe.HIGH, robe.HIGH])
@@ -108,7 +108,11 @@ class FollowTest(unittest.TestCase):
         np.testing.assert_allclose(weight.sum(axis=0), 1.0)
         np.testing.assert_allclose(weight[arm_l, :2].sum(axis=0), 1.0)
         self.assertEqual(weight[arms][:, 2:4].sum(), 0.0)
-        self.assertAlmostEqual(weight[pelvis, 3], robe.HEM_PELVIS)  # the hem
+        # the front of the hem: its thigh's share, the pelvis's of the rest; the back of the hem no thigh, the pelvis's share
+        self.assertAlmostEqual(weight[names.index('thighl'), 3], robe.THIGH_HEM)
+        self.assertAlmostEqual(weight[pelvis, 3], max(robe.HEM_PELVIS, robe.PELVIS_FRONT) * (1 - robe.THIGH_HEM))
+        self.assertEqual(weight[names.index('thighl'), 2], 0.0)
+        self.assertGreater(weight[pelvis, 2], 0.0)
         self.assertEqual(weight[pelvis, 4:].sum(), 0.0)  # above the waist
         self.assertGreater(weight[arm_l, 5].sum(), 0.0)  # the shoulder blends
 

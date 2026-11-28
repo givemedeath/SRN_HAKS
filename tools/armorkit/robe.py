@@ -43,13 +43,23 @@ ENCLOSED = 0.9  # the share of the cells round the torso the jacket holds the bo
 SCALES = np.linspace(0.8, 1.6, 321)  # the jacket's scale to the body is looked for among these
 CUFF_PAST = 0.02  # metres: a cuff ends this far past the wrist joint, toward the hand
 CLEARANCE = 0.02  # metres: the jacket stands this far outside the body, over a shirt
-FOLLOWS = ('pelvis', 'torso', 'neck', 'upper', 'fore')  # the bones of `repose.BONES` a jacket's vertex may follow: its hem
-# follows the hips, not the thighs, which ballooned it sitting and crouching (user, 2026-11-27: "keep the hem off the thighs")
+FOLLOWS = ('pelvis', 'torso', 'neck', 'upper', 'fore')  # the bones of `repose.BONES` a jacket's vertex follows by nearness:
+# the whole hem on the thighs ballooned it sitting and crouching (user, 2026-11-27: "keep the hem off the thighs"); only the
+# front panels take a share of them (`THIGH_HEM`)
 SLEEVE, LOW, HIGH = {'l': 0, 'r': 1}, 2, 3  # the parts of a jacket `regions` tells apart
 CUT = 0.01  # metres below the lower armpit the sleeves are parted from the body (`regions`)
 SEAM = 0.2  # metres over the surface past its own part that a bone of another part fades out over (`allowed`): at 0.06 the underarm stretched 12 times with the arms up, at 0.2 10
 MAJORITY = 4 # passes in which a vertex below the armpits takes the part most of its neighbours are on (`regions`)
 HEM_PELVIS = 0.3  # the share of the hem that follows the pelvis, from none at the waist (`follow`): whirlwind 8.3 stretch, was 9.2 blended by nearness
+PELVIS_FRONT = 1.0  # the share of the front panels the pelvis takes at the hip joints, from none at the waist (`follow`)
+THIGH_HEM = 1.0  # the share of the front hem that follows its side's thigh (`follow`): followed by the torso alone it
+# went through the thighs sitting and crouching (user, 2026-11-28: "fix the hem on the legs")
+THIGH_TOP = 0.12  # metres over the hip joints a front panel starts to follow the thigh: a raised thigh's top reaches there
+THIGH_FRONT = 0.2  # metres over which a panel comes to follow the thigh wholly, from `THIGH_BACK` behind the hip joints
+THIGH_BACK = 0.14  # the side panels too: a seated thigh came out through them
+THIGH_INNER, THIGH_ACROSS = 0.02, 0.08  # metres from the middle the thigh's share starts and is whole: the opening's edges,
+# wholly on the thighs, rose into the trousers' belly crouching
+THIGH_POWER = 0.5  # the share grows fast below `THIGH_TOP`: at 0.3 by the hip joints a seated thigh still went through the panel
 LAST_SHIFT = 0.006  # metres the surface may move in the last reductions (`reduce`'s `shift`, else 4 mm): the street jacket stopped at 21,538
 SHARP = 4.0  # how much narrower a blend is over the shoulder and round the outer elbow (`narrowed`)
 UNDER = ('chest', 'pelvis', 'neck')  # an outfit's parts a jacket is fitted over: the shirt showed through by the hand at 2 cm off the skin
@@ -426,9 +436,23 @@ def follow(vertices, faces, there, height, region):
     z = np.asarray(vertices, float)[:, 2]
     waist = float(there['waist'][2])
     hem = float(z[allowance['trunk'] > 0].min())
-    share = HEM_PELVIS * np.clip((waist - z) / max(waist - hem, 1e-6), 0.0, 1.0) * allowance['trunk']
+    y, x = np.asarray(vertices, float)[:, 1], np.asarray(vertices, float)[:, 0]
+    front = np.clip((y - float(there['hips'][1]) + THIGH_BACK) / THIGH_FRONT, 0.0, 1.0)
+    share = HEM_PELVIS * np.clip((waist - z) / max(waist - hem, 1e-6), 0.0, 1.0)
+    # in front the pelvis takes the panels wholly by the hip joints (`PELVIS_FRONT`): there the torso's lean and the
+    # thighs' lift crouching, blended, drew the panels in through the trousers
+    hips = float(there['hips'][2])
+    share = np.maximum(share, PELVIS_FRONT * front * np.clip((waist - z) / max(waist - hips, 1e-6), 0.0, 1.0)) * allowance['trunk']
     weight *= 1.0 - share
     weight[names.index('pelvis')] += share
+    # the front panels below `THIGH_TOP` over the hips take a share of their side's thigh, growing to `THIGH_HEM` at
+    # the hem, so they lift onto the lap sitting and crouching; the back stays off the thighs, which ballooned it
+    top = hips + THIGH_TOP
+    beside = np.clip((np.abs(x - float(there['hips'][0])) - THIGH_INNER) / THIGH_ACROSS, 0.0, 1.0)  # the opening's edges less
+    share = THIGH_HEM * np.clip((top - z) / max(top - hem, 1e-6), 0.0, 1.0) ** THIGH_POWER * front * beside * allowance['trunk']
+    weight *= 1.0 - share
+    for side, mine in (('l', x < 0), ('r', x >= 0)):
+        weight[names.index('thigh' + side)] += np.where(mine, share, 0.0)
     return weight
 
 
