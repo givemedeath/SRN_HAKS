@@ -1,0 +1,133 @@
+"""A base-game tileset copied into a pack of its own under a new name (srx02 release D, user 2026-11-27: the caverns
+from Beholder Caves `tib01`, the sewers from Steamworks `tsw01`).
+
+A pack that shipped the base tiles under their own names would restyle the base set in every module that loads it, so
+every model the set and its edge table name (`tib01_a01_01`) is copied as the new set's (`sxc01_a01_01`): the model,
+its walkmesh, the set file, the palette and the edge table. Models other tilesets share (`tall_*`) keep their names
+and stay the game's, as do the textures and minimaps: a copy's textures get names of their own when they are restyled
+(`retexture`), as base-game textures are never changed in place.
+
+The models come out of the game compiled (tib01) or as ASCII (tsw01, NWmax's); the compiled ones are decompiled by NeverBlender (`neverblender_mdl.decompile_files`)
+and written as ASCII into the pack, for `compile --adopt` to keep as sources and compile."""
+import re
+import subprocess
+import tempfile
+from pathlib import Path
+
+from . import inventory, require
+
+RESREF = 16
+TOKEN = re.compile(r'[A-Za-z0-9_]+')
+
+
+def names(set_text, edge_text, old, new):
+    """{old model, lower case: its copy's name} of every model the set and its edge table name that is the set's own
+    (begins with `old_`). The copy's name is `new` in place of `old`."""
+    found = {tile['model'].lower() for tile in inventory.read_set(set_text)['tiles']}
+    rows = [line.split() for line in edge_text.replace('\r', '').split('\n')[3:] if line.strip()]
+    found |= {row[-1].lower() for row in rows if len(row) > 1}
+    prefix = old.lower() + '_'
+    mapped = {name: new.lower() + name[len(old):] for name in sorted(found) if name.startswith(prefix)}
+    long = [one for one in mapped.values() if len(one) > RESREF]
+    require(not long, 'Copies named past 16 characters: ' + ', '.join(long))
+    return mapped
+
+
+def renamed(text, mapped):
+    """The text with every word that is, or begins with, a model of `mapped` (any case) named for its copy: the model
+    and its nodes, among them the main and source lights the engine finds by the model's name (`<model>ml1`).
+    Textures are other words and are left."""
+    keys = sorted(mapped, key=len, reverse=True)
+
+    def one(word):
+        low = word.group(0).lower()
+        for key in keys:
+            if low.startswith(key):
+                return mapped[key] + word.group(0)[len(key):]
+        return word.group(0)
+    return TOKEN.sub(one, text)
+
+
+def set_file(text, mapped, old, new):
+    """The set file of the copy: its models renamed, its Name the new one, every line ending CRLF (the client falls
+    over on bare LF, 2026-11-27)."""
+    lines = []
+    for line in text.replace('\r\n', '\n').split('\n'):
+        key, equals, value = line.partition('=')
+        if equals and key.strip().lower() == 'model':
+            line = f'{key}={mapped.get(value.strip().lower(), value.strip())}'
+        elif equals and key.strip().lower() == 'name' and value.strip().lower() == old.lower():
+            line = f'{key}={new.upper()}'
+        lines.append(line)
+    return '\r\n'.join(lines)
+
+
+def palette(document, mapped):
+    """The palette (nwn_gff JSON) with each RESREF that names a copied model renamed."""
+    def walk(value):
+        if isinstance(value, dict):
+            for key, inner in value.items():
+                if key == 'RESREF' and isinstance(inner, dict) and isinstance(inner.get('value'), str):
+                    inner['value'] = mapped.get(inner['value'].lower(), inner['value'])
+                else:
+                    walk(inner)
+        elif isinstance(value, list):
+            for inner in value:
+                walk(inner)
+    walk(document)
+    return document
+
+
+def _run(tool, arguments, **more):
+    from tools.phenotypes import tool_runtime
+    result = subprocess.run([str(tool_runtime.tool(tool)), *map(str, arguments)], capture_output=True, **more)
+    require(result.returncode == 0, f'{tool} failed: ' + result.stderr.decode(errors='replace')[-600:])
+    return result.stdout
+
+
+def extract(game, names_wanted, folder, *, optional=()):
+    """Write each resource `names_wanted` (file names) out of the game install into `folder`; one of `optional` the
+    game lacks (an edge model's walkmesh) is left out."""
+    folder = Path(folder); folder.mkdir(parents=True, exist_ok=True)
+    for name in names_wanted:
+        try:
+            (folder / name).write_bytes(_run('nwn_resman_cat', ['--root', game, '--no-ovr', name]))
+        except ValueError:
+            if name not in optional:
+                raise
+    return folder
+
+
+def copy(repo, game, old, new, blender, addon):
+    """Write the copy of base tileset `old` as `new`: `srn_t_<new>/` (ASCII models, walkmeshes, set, palette) and
+    `srn_2da/<new>_edge.2da`. {models, set, edge, palette}."""
+    import json
+    from tools.phenomorpher.phenomorpher.engine import neverblender_mdl
+    repo = Path(repo); pack = repo / f'srn_t_{new}'
+    require(not pack.exists(), f'{pack.name} is there already: a copy is made once, then changed in its pack')
+    with tempfile.TemporaryDirectory() as work:
+        work = Path(work)
+        extract(game, [f'{old}.set', f'{old}_edge.2da', f'{old}palstd.itp'], work)
+        set_text = (work / f'{old}.set').read_bytes().decode('cp1252'); edge_text = (work / f'{old}_edge.2da').read_bytes().decode('cp1252')
+        mapped = names(set_text, edge_text, old, new)
+        extract(game, [f'{name}.{kind}' for name in mapped for kind in ('mdl', 'wok')], work / 'base', optional={f'{name}.wok' for name in mapped})
+        out = work / 'ascii'; out.mkdir()
+        binary = [name for name in mapped if inventory.compiled((work / 'base' / f'{name}.mdl').read_bytes())]
+        for name in set(mapped) - set(binary):  # a base set may ship ASCII (Steamworks' are NWmax's)
+            (out / f'{name}.mdl').write_bytes((work / 'base' / f'{name}.mdl').read_bytes())
+        if binary:
+            neverblender_mdl.decompile_files(blender, addon, [(work / 'base' / f'{name}.mdl', out / f'{name}.mdl') for name in binary])
+        pack.mkdir(parents=True)
+        for name, copy_name in mapped.items():
+            model = out / f'{name}.mdl'
+            require(model.is_file(), f'{name}.mdl did not decompile')
+            (pack / f'{copy_name}.mdl').write_bytes(renamed(model.read_bytes().decode('cp1252'), mapped).encode('cp1252'))
+            walk = work / 'base' / f'{name}.wok'
+            if walk.is_file() and walk.stat().st_size:
+                (pack / f'{copy_name}.wok').write_bytes(renamed(walk.read_bytes().decode('cp1252'), mapped).encode('cp1252'))
+        (pack / f'{new}.set').write_bytes(set_file(set_text, mapped, old, new).encode('cp1252'))
+        (repo / 'srn_2da' / f'{new}_edge.2da').write_bytes(renamed(edge_text, mapped).encode('cp1252'))
+        document = json.loads(_run('nwn_gff', ['-i', work / f'{old}palstd.itp', '-k', 'json']))
+        (work / 'palette.json').write_text(json.dumps(palette(document, mapped)), encoding='utf-8')
+        _run('nwn_gff', ['-i', work / 'palette.json', '-o', pack / f'{new}palstd.itp'])
+    return {'models': len(mapped), 'set': f'{pack.name}/{new}.set', 'edge': f'srn_2da/{new}_edge.2da', 'palette': f'{pack.name}/{new}palstd.itp'}

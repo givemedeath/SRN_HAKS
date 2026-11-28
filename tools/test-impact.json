@@ -5765,6 +5765,7 @@
       "tools/headkit/comfy.py",
       "tools/shared_tools.py",
       "tools/tilekit/apply.py",
+      "tools/tilekit/based.py",
       "tools/tilekit/blink.py",
       "tools/tilekit/ceilings.py",
       "tools/tilekit/client_settings.py",
@@ -5811,6 +5812,12 @@
       "tools/tilekit/geometry.py",
       "tools/tilekit/inventory.py",
       "tools/tilekit/merged.py"
+    ],
+    "tools/tilekit/based.py": [
+      "tools/phenomorpher/phenomorpher/engine/__init__.py",
+      "tools/phenomorpher/phenomorpher/engine/neverblender_mdl.py",
+      "tools/phenotypes/tool_runtime.py",
+      "tools/tilekit/inventory.py"
     ],
     "tools/tilekit/blink.py": [
       "tools/tilekit/apply.py",
@@ -6100,6 +6107,10 @@
       "tools/tilekit/test_detail.py",
       "tools/tilekit/test_family_review.py",
       "tools/tilekit/test_openings.py"
+    ],
+    "tools/tilekit/test_based.py": [
+      "tools/tilekit/__init__.py",
+      "tools/tilekit/based.py"
     ],
     "tools/tilekit/test_baselines.py": [
       "tools/tilekit/__init__.py",
@@ -6650,6 +6661,9 @@
       "srn_2da",
       "srn_door"
     ],
+    "tools/tilekit/based.py": [
+      "srn_2da"
+    ],
     "tools/tilekit/compiled.py": [
       "srn_door",
       "srn_envprop",
@@ -6728,6 +6742,8 @@
       "srn_t_dgt04",
       "srn_t_fcx01",
       "srn_t_nac01",
+      "srn_t_sxc01",
+      "srn_t_sxs01",
       "srn_t_tbx78",
       "srn_t_tfb01",
       "srn_t_udp1",
@@ -6750,6 +6766,8 @@
       "srn_t_nac01",
       "srn_t_srx01",
       "srn_t_srx02",
+      "srn_t_sxc01",
+      "srn_t_sxs01",
       "srn_t_tbx78",
       "srn_t_tfb01",
       "srn_t_udp1",
@@ -7233,6 +7251,7 @@
     "tools/test_test_impact.py",
     "tools/tilekit/test_apply.py",
     "tools/tilekit/test_audit.py",
+    "tools/tilekit/test_based.py",
     "tools/tilekit/test_baselines.py",
     "tools/tilekit/test_blink.py",
     "tools/tilekit/test_ceilings.py",

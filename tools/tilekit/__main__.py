@@ -403,6 +403,10 @@ def main(arguments=None):
     switching.add_argument('--shared', action='append', default=[], help='a tileset that draws these tiles too and takes the change with them (the merged set)')
     switching.add_argument('--materials', action='store_true', help='instead: write the unlit materials (`offMaterials`) beside the lit ones in the packs')
     switching.add_argument('--loops-on', type=Path, metavar='SET', help='instead: turn AnimLoop3 on in this set file for every tile whose model (read from --out, then the packs) is switched')
+    based_ = commands.add_parser('base', help='copy a base-game tileset into a pack of its own under a new name: models, walkmeshes, set, palette and edge table (based.py; then: compile --adopt)')
+    based_.add_argument('--set', required=True, help='the base tileset (tib01)'); based_.add_argument('--as', dest='new', required=True, help='the name of the copy (sxc01)')
+    based_.add_argument('--game', required=True, type=Path, help='the game install folder'); based_.add_argument('--repo', type=Path, default=REPO)
+    based_.add_argument('--blender', required=True, type=Path, help='the Blender that runs NeverBlender'); based_.add_argument('--addon', required=True, type=Path, help='the NeverBlender add-on folder')
     named = commands.add_parser('unique', help='give the nodes of an adopted tile pack\'s ASCII sources names of one word that no other node has, in place (then: compile)')
     named.add_argument('--pack', required=True); named.add_argument('--repo', type=Path, default=REPO)
     nine = commands.add_parser('apply', help='move a review overlay whose look the user passed into the packs: materials, maps and changed models')
@@ -487,6 +491,9 @@ def main(arguments=None):
             return shadows_command(chosen)
         if chosen.command == 'retexture':
             return retexture_command(chosen)
+        if chosen.command == 'base':
+            from . import based
+            print(json.dumps(based.copy(chosen.repo, chosen.game, chosen.set, chosen.new, chosen.blender, chosen.addon), indent=1)); return 0
         if chosen.command == 'ceilings':
             spec = json.loads(chosen.spec.read_text(encoding='utf-8'))
             from . import ceilings

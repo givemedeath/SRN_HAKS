@@ -2718,3 +2718,16 @@ switched by the third tile loop (`tilekit roomlights`, `docs/tilesets/srx02/ligh
 geometry and gains an unlit copy. The four family packs now ship compiled by NeverBlender, their ASCII models kept in
 `sources/<pack>/` (`compile --adopt`); in `udp2` node names were made unique (`tilekit unique`) and in 21 `tfb01`
 sources plain material lines inside animations, which the compiler leaves out, were removed. No walkmesh changed.
+
+## Interior caverns and sewers, release D (`srn_t_sxc01`, `srn_t_sxs01`, `srn_2da`; 2026-11-28)
+
+- `srn_t_sxc01` (72 models) is a copy of Neverwinter Nights: Enhanced Edition's base tileset Beholder Caves `tib01`,
+  and `srn_t_sxs01` (187 models) of its Steamworks `tsw01`: tile models, walkmeshes, set file and palette, with
+  `srn_2da/sxc01_edge.2da` and `srn_2da/sxs01_edge.2da` from their edge tables. They are derivatives of NWN:EE stock
+  content, made by `tilekit base` (`tools/tilekit/based.py`). Every model and node named for a tile is renamed
+  (`tib01_a01_01` to `sxc01_a01_01`), so the stock tilesets are not changed in any module that loads these packs.
+  tib01's compiled models were decompiled by NeverBlender. tsw01's models ship in the game as NWmax ASCII and are
+  copied as they are. Both packs ship compiled by NeverBlender, with their ASCII in `sources/<pack>/`.
+- Their textures and minimaps are not copied: the models still draw the game's own pictures until they are restyled
+  under names of their own. Models other tilesets share (`tall_*`) keep their names and stay the game's. A licensed
+  NWN:EE installation is required.

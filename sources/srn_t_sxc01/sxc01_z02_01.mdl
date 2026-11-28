@@ -1,0 +1,52 @@
+# Rewritten by cleanmodels
+#MAXMODEL ASCII
+newmodel sxc01_z02_01
+        classification TILE
+        setsupermodel sxc01_z02_01 null
+        setanimationscale 1
+#MAXGEOM ASCII
+beginmodelgeom sxc01_z02_01
+    node dummy sxc01_z02_01
+        parent NULL
+    endnode
+    node trimesh box05
+        parent sxc01_z02_01
+        #part-number 1
+        position 0 0 3
+        orientation 0 0 1 0
+        ambient 1 1 1
+        diffuse 1 1 1
+        specular 0.05 0.05 0.05
+        shininess 26
+        bitmap ttu01_black
+        render 1
+        shadow 1
+        beaming 0
+        transparencyhint 0
+        rotatetexture 0
+        verts 4
+            -5 -5 0
+            5 -5 0
+            5 5 0
+            -5 5 0
+        faces 2
+            0 1 2 0 0 1 2 1
+            2 3 0 0 2 3 0 1
+        tverts 4
+            93 40.5 0
+            98 40.5 0
+            98 45.5 0
+            93 45.5 0
+        colors 4
+            1 1 1
+            1 1 1
+            1 1 1
+            1 1 1
+        normals 4
+            0 0 1
+            0 0 1
+            0 0 1
+            0 0 1
+    endnode
+endmodelgeom sxc01_z02_01
+donemodel sxc01_z02_01

@@ -761,6 +761,14 @@ caverns with no need to create a lot of ceilings", the SWLOR haks included.
 - **Decision (user, 2026-11-27: "No, caves + sewers"):** release D is `tib01` caverns and `tsw01` sewers only; the
   D20 Bunker `fifi` tunnels are not taken.
 
+- **Copies (2026-11-28, user: "Start D").** A pack that shipped the base tiles under their own names would restyle
+  Beholder Caves and Steamworks in every module that loads it. So both sets are copied under names of their own by
+  `tilekit base` (`based.py`): caverns `sxc01` (from `tib01`, 69 tiles, 72 models with the edge tiles) and sewers
+  `sxs01` (from `tsw01`, 179 tiles, 187 models). Each has its own pack (`srn_t_sxc01`, `srn_t_sxs01`), adopted as
+  compiled. Every model and node named for a tile takes the new name; this includes the main lights, which the
+  engine finds by the model's name. Shared `tall_*` tiles, textures and minimaps stay the game's until the restyle.
+  Inventories and walkmesh baselines are in `docs/tilesets/sxc01/` and `docs/tilesets/sxs01/`.
+
 ## Work order
 
 Each stage is one pull request into a `restyle/srx02` branch; `main` gets one merge per release. The running record
