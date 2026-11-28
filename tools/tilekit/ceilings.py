@@ -216,7 +216,9 @@ def lid(high, well=None, repeat=2.0):
     return _faced([quad for quad in quads if _area(quad[0]) > 1e-6], repeat)
 
 
-SHAPES = ('flat', 'rock', 'vault')
+SHAPES = ('flat', 'rock', 'vault', 'dome')
+SHOULDER = 3.0  # metres a dome takes to rise from a wall's top to its crown
+SKIRT = 0.6  # metres a dome's edge hangs down, so neighbours whose walls differ at the seam show rock, not sky
 GRID = 0.5  # metres between the points of a shaped ceiling
 
 
@@ -226,18 +228,45 @@ def _edge(t):
     return math.sin(math.pi * t / (2 * geometry.HALF)) ** 2
 
 
-def shaped(high, shape, amount, seed, lowest=None, repeat=2.0):
+def wall_tops(nodes):
+    """[(x, y, z)]: the top corners of the near-upright faces higher than two and a half metres, a tile's walls' tops."""
+    found = set()
+    for a, b, c in geometry.triangles(nodes):
+        across = np.cross(np.subtract(b, a), np.subtract(c, a)); length = np.linalg.norm(across)
+        if length > 1e-9 and abs(across[2]) / length < 0.35:
+            top = max((a, b, c), key=lambda point: point[2])
+            if top[2] > 2.5:
+                found.add((round(top[0], 2), round(top[1], 2), round(top[2], 2)))
+    return sorted(found)
+
+
+def shaped(high, shape, amount, seed, lowest=None, repeat=2.0, walls=()):
     """(verts, tverts, faces) of a ceiling over a whole cell, facing down, at `high` along the cell's edges.
     rock: hangs irregularly lower inside, up to `amount` metres, a cave's (seeded by the tile, so neighbours differ);
-    vault: a cross vault rising `amount` metres to the cell's middle, a brick sewer's. lowest(x, y): the least height a
-    point may have (a troll's headroom over the floor walked under it)."""
+    vault: a cross vault rising `amount` metres to the cell's middle, a brick sewer's; dome: a cave's rounded roof
+    (user, 2026-11-28: "Caverns should have higher rounded roofs"), from each wall's own top (`walls`, `wall_tops`)
+    curving up `amount` metres over `SHOULDER`, `high` + `amount` away from the walls, a little uneven, with a rock
+    skirt hung at the cell's edges. lowest(x, y): the least height a point may have (a troll's headroom over the floor
+    walked under it)."""
     import random
     require(shape in SHAPES, 'A ceiling is one of ' + ', '.join(SHAPES))
     require(amount >= 0, 'A ceiling shape is a height in metres')
     half = geometry.HALF; steps = int(round(2 * half / GRID)); chance = random.Random(seed)
     bumps = [(chance.uniform(-half * 0.7, half * 0.7), chance.uniform(-half * 0.7, half * 0.7), chance.uniform(1.0, 2.6), chance.uniform(0.35, 1.0)) for _ in range(6)]
 
+    tops = np.asarray(walls, float).reshape(-1, 3)
+
     def height(x, y):
+        if shape == 'dome':
+            if len(tops):
+                gaps = np.hypot(tops[:, 0] - x, tops[:, 1] - y); near = int(np.argmin(gaps)); rise = math.sin(math.pi / 2 * min(gaps[near] / SHOULDER, 1.0))
+                base = tops[near, 2]
+            else:
+                rise, base = 1.0, high
+            inside = math.sin(math.pi * (x + half) / (2 * half)) * math.sin(math.pi * (y + half) / (2 * half))
+            hang = sum(depth * math.exp(-((x - bx) ** 2 + (y - by) ** 2) / (2 * radius ** 2)) for bx, by, radius, depth in bumps)
+            z = base + (high + amount - base) * rise - 0.3 * min(1.0, hang) * inside * rise
+            return max(z, lowest(x, y)) if lowest else z
         if shape == 'vault':
             return high + amount * min(math.cos(math.pi * x / (2 * half)), math.cos(math.pi * y / (2 * half)))
         if shape == 'rock':
@@ -256,6 +285,17 @@ def shaped(high, shape, amount, seed, lowest=None, repeat=2.0):
             a, b, c, d = i * (steps + 1) + j, (i + 1) * (steps + 1) + j, (i + 1) * (steps + 1) + j + 1, i * (steps + 1) + j + 1
             for one in ((a, c, b), (a, d, c)):  # clockwise from above: facing down
                 faces.append((*one, 1, *one, 0))
+    if shape == 'dome':  # the skirt: both ways, so it is rock seen from either neighbour
+        edges = [[points[0][j] for j in range(steps + 1)], [points[steps][j] for j in range(steps + 1)], [points[i][0] for i in range(steps + 1)], [points[i][steps] for i in range(steps + 1)]]
+        for edge in edges:
+            for (x0, y0), (x1, y1) in zip(edge, edge[1:]):
+                z0, z1 = height(x0, y0), height(x1, y1)
+                drop = [min(SKIRT, z - (lowest(x, y) if lowest else -1e9)) for (x, y), z in (((x0, y0), z0), ((x1, y1), z1))]
+                at = len(verts)
+                verts += [(x0, y0, z0), (x1, y1, z1), (x1, y1, z1 - max(0.0, drop[1])), (x0, y0, z0 - max(0.0, drop[0]))]
+                uvs += [((x0 + y0) / repeat, z0 / repeat), ((x1 + y1) / repeat, z1 / repeat), ((x1 + y1) / repeat, (z1 - drop[1]) / repeat), ((x0 + y0) / repeat, (z0 - drop[0]) / repeat)]
+                for one in ((at, at + 1, at + 2), (at, at + 2, at + 3), (at, at + 2, at + 1), (at, at + 3, at + 2)):
+                    faces.append((*one, 2, *one, 0))
     return verts, uvs, faces
 
 
@@ -281,7 +321,7 @@ def capped(text, root, texture, repeat=2.0, storey=STOREY, unwalked=False, shape
         require(storey >= CLEAR, f'A storey is at least {CLEAR} m: a male troll walks under it')
         require(not any(node.name.lower() == f'{root}_ceil'.lower() for node in nodes), f'{root} has a node {root}_ceil already')
         from .rooms import _into
-        verts, uvs, faces = shaped(storey, shape, amount, root.lower(), None, repeat) if shape != 'flat' else lid(storey, None, repeat)
+        verts, uvs, faces = shaped(storey, shape, amount, root.lower(), None, repeat, wall_tops(nodes)) if shape != 'flat' else lid(storey, None, repeat)
         return _into(text, geometry.mesh_text(f'{root}_ceil', root, _look(texture, shade), verts, uvs, faces)), storey
     over = {}  # {cell: the highest bottom of what passes over it}
     for triangle in geometry.triangles(nodes):
@@ -310,7 +350,7 @@ def capped(text, root, texture, repeat=2.0, storey=STOREY, unwalked=False, shape
         def lowest(x, y):
             near = [height for (i, j), height in floors.items() if abs((i + 0.5) * 0.5 - x) <= 1.0 and abs((j + 0.5) * 0.5 - y) <= 1.0]
             return max(near) + CLEAR if near else -1e9
-        verts, uvs, faces = shaped(high, shape, amount, root.lower(), lowest, repeat)
+        verts, uvs, faces = shaped(high, shape, amount, root.lower(), lowest, repeat, wall_tops(nodes))
     else:
         verts, uvs, faces = lid(high, well, repeat)
     made = _into(text, geometry.mesh_text(f'{root}_ceil', root, _look(texture, shade), verts, uvs, faces))

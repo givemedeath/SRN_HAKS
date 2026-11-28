@@ -802,6 +802,12 @@ caverns with no need to create a lot of ceilings", the SWLOR haks included.
   walls; the sculpted wall picture's see-through spots showed the sky, so it is not used); the sewers' (`vault`) is a
   brick cross vault rising 0.6 m to each tile's middle. Every edge has the same profile either way along it, so tiles
   meet whichever way they are turned, and no point is lower than 2.6 m over a floor walked within a metre.
+- **Higher rounded cavern roofs (user, 2026-11-28: "Caverns should have higher rounded roofs").** `ceilings` shape
+  `dome`: from each wall's own top (`wall_tops`: the top corners of the near-upright faces over 2.5 m) the roof curves
+  up 1.8 m over 3 m to a crown 5.8 m high, a little uneven, so it meets the walls with no slit and reads as a rock
+  arch over the tunnels. A rock skirt hangs 0.6 m at each tile's edges (both ways), so where neighbours' walls differ
+  at the seam the step shows rock, not sky. Walk again over the cavern joins and Pit Chamber tiles: 256 crossings,
+  none bent, short or missing. The sewers keep their brick cross vaults.
 - **Walk (2026-11-28).** `tilekit walk`, Human and Troll, the three joins, a cave and a sewer tunnel, the sewers'
   2x2 stairs and pipe platform: 300 crossings, none short, missing or unmade (11 bent, at most 16% longer).
 - **Checks (2026-11-28).** Walkmeshes as their baselines (72, 187); merge, joins and compile checks clean. Toolset

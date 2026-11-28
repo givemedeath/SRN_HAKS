@@ -1,5 +1,5 @@
 {
- "note": "Beholder Caves was drawn open to the sky. Every cavern tile gets a rock ceiling at its walls' top, 4 m (srx02 release D, 2026-11-28). Tiles with no floor walked (pits, solid fill) are lidded too, or the sky shows through them; edge tiles are not. The roof hangs irregularly lower inside each tile, up to 1.4 m, in the walls' solid rock (the sculpted wall picture has see-through spots that showed the sky), a cave's (user, 2026-11-28: make sure the roofs look realistic); never under a troll's headroom. Drawn at full colour, as the cavern walls are.",
+ "note": "Beholder Caves was drawn open to the sky. Every cavern tile gets a rounded rock roof (user, 2026-11-28: \"Caverns should have higher rounded roofs\"): from each wall's own top it curves up 1.8 m over 3 m to a crown 5.8 m high (storey 4 m, the walls' common top), a little uneven, never under a troll's headroom, in the walls' solid rock at full colour (the sculpted wall picture has see-through spots that showed the sky). A rock skirt hangs at each tile's edges. Tiles with no floor walked (pits, solid fill) are roofed too; edge tiles are not.",
  "looks": {
   "default": "sxc01_wallflat"
  },
@@ -7,7 +7,7 @@
  "repeat": 2.5,
  "skip": [],
  "unwalked": true,
- "shape": "rock",
- "amount": 1.4,
+ "shape": "dome",
+ "amount": 1.8,
  "shade": 1.0
 }

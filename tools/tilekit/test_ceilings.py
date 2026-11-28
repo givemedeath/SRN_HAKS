@@ -61,6 +61,24 @@ class Capping(unittest.TestCase):
         bright, _ = ceilings.capped(open_room(), 'tst', 'rock', storey=4.0, shape='rock', amount=1.0, shade=1.0)  # the caverns' walls draw at full colour
         _, _, nodes = geometry.parse(bright); self.assertIn('diffuse 1.0 1.0 1.0', [node for node in nodes if node.name == 'tst_ceil'][0].look)
 
+    def test_a_dome_rises_round_from_its_walls_tops_and_hangs_a_skirt(self):  # user: "Caverns should have higher rounded roofs"
+        half = geometry.HALF
+        walls = [(x, -half + 1.0, 3.8) for x in np.arange(-half, half + 0.01, 0.5)]  # a wall along one side, its top at 3.8 m
+        verts, uvs, faces = ceilings.shaped(4.0, 'dome', 1.8, 'a', walls=walls)
+        at = {(round(x, 2), round(y, 2)): z for x, y, z in verts[:(int(2 * half / ceilings.GRID) + 1) ** 2]}
+        self.assertAlmostEqual(at[(0.0, round(-half + 1.0, 2))], 3.8, 6)  # meets the wall's top
+        self.assertGreater(at[(0.0, 0.0)], 5.0); self.assertLessEqual(max(at.values()), 5.8 + 1e-6)  # the crown, away from it
+        rising = [at[(0.0, round(-half + 1.0 + step * 0.5, 2))] for step in range(7)]
+        self.assertEqual(rising, sorted(rising))  # rounding up from the wall
+        self.assertGreater(len(faces), (int(2 * half / ceilings.GRID)) ** 2 * 2)  # the skirt's faces too
+        alone = ceilings.shaped(4.0, 'dome', 1.8, 'a')[0]; self.assertAlmostEqual(alone[0][2], 5.8, 6)  # no walls: the crown's height at the edges, as a neighbour open to it has
+        made, _ = ceilings.capped(open_room(), 'tst', 'rock', storey=4.0, shape='dome', amount=1.8)
+        _, _, nodes = geometry.parse(made); points = [point for node in nodes if node.name == 'tst_ceil' for point in node.verts]
+        walked = geometry.walkable(nodes, step=0.5)  # over a floor walked, a troll's headroom; a skirt may hang lower only where no one walks
+        over = [z for x, y, z in points if any(abs((i + 0.5) * 0.5 - x) <= 0.5 and abs((j + 0.5) * 0.5 - y) <= 0.5 for i, j in walked)]
+        self.assertTrue(over); self.assertGreaterEqual(min(over), ceilings.CLEAR - 1e-6)
+        self.assertEqual(inventory.walk_hash(made), inventory.walk_hash(open_room()))
+
     def test_a_room_with_its_lid_is_left_alone(self):
         self.assertEqual(ceilings.capped(room(), 'tst', 'plaster'), (None, 'ceiled already'))
 
