@@ -1,6 +1,6 @@
 {
  "tileset": "srx02",
- "note": "release D pilot (2026-11-28): the caverns and sewers in their scans, eye level and tilted up (lids come after the look gate)",
+ "note": "release D: the caverns and sewers in their scans with their lids, eye level and tilted up",
  "haks": [
   "srn_t_srx02",
   "srn_t_sxc01",
@@ -117,7 +117,7 @@
      ],
      "pitches": [
       95,
-      110
+      125
      ]
     },
     {
@@ -132,7 +132,7 @@
      ],
      "pitches": [
       95,
-      110
+      125
      ]
     },
     {
@@ -147,7 +147,7 @@
      ],
      "pitches": [
       95,
-      110
+      125
      ]
     },
     {
@@ -162,7 +162,7 @@
      ],
      "pitches": [
       95,
-      110
+      125
      ]
     },
     {
@@ -177,7 +177,7 @@
      ],
      "pitches": [
       95,
-      110
+      125
      ]
     },
     {
@@ -192,7 +192,7 @@
      ],
      "pitches": [
       95,
-      110
+      125
      ]
     },
     {

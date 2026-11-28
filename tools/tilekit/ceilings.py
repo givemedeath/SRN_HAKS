@@ -215,9 +215,9 @@ def _area(corners):
     return np.linalg.norm(np.cross(b - a, c - a))
 
 
-def capped(text, root, texture, repeat=2.0):
+def capped(text, root, texture, repeat=2.0, storey=STOREY):
     """(the model with a ceiling over its cell, its height) or (None, why not). Seen from below only: a camera over the
-    room looks through it. Every tile of a storey takes `STOREY`, so that neighbours open to each other meet with no
+    room looks through it. Every tile of a storey takes `storey` (a set's own: the caverns' rock walls top at 4 m), so that neighbours open to each other meet with no
     step between their ceilings (a tile ceiled at its tallest walls' top left sky between it and the next, 2026-11-27).
     Over a stair, the part of the floor walked higher than `CLEAR` under it rises into a closed well; a floor walked
     higher all over (an upper storey) takes the lowest walls' top `CLEAR` above it, else a `STOREY` over it."""
@@ -231,12 +231,13 @@ def capped(text, root, texture, repeat=2.0):
             spot = geometry.cell(point, 0.5); over[spot] = max(over.get(spot, bottom), bottom)
     if sum(over.get(spot, -1e9) >= min(heights) + HEADROOM for spot, heights in walk.items()) >= COVERED * len(walk):
         return None, 'ceiled already'
-    tops = _tops(nodes); high = STOREY  # one height for a storey: a tile's tall parts (a chimney, columns, an arch) run on above it
+    require(storey >= CLEAR, f'A storey is at least {CLEAR} m: a male troll walks under it')
+    tops = _tops(nodes); high = storey  # one height for a storey: a tile's tall parts (a chimney, columns, an arch) run on above it
     up = [spot for spot, heights in walk.items() if max(heights) + CLEAR > high + 0.01]
     well = None
     if len(up) >= UPPER * len(walk):  # an upper storey: the lowest walls' top clear of its floor, else a storey over it
         walked = max(max(heights) for heights in walk.values())
-        high = min((top for top, count in tops.items() if count >= 4 and top >= walked + CLEAR - 0.01), default=round(walked + STOREY, 1))
+        high = min((top for top, count in tops.items() if count >= 4 and top >= walked + CLEAR - 0.01), default=round(walked + storey, 1))
     elif up:  # a stair: a well over the part walked high, as high as its highest step needs
         step = 0.5; xs = [spot[0] * step for spot in up]; ys = [spot[1] * step for spot in up]; half = geometry.HALF
         rect = [max(-half, min(xs) - 0.25), max(-half, min(ys) - 0.25), min(half, max(xs) + step + 0.25), min(half, max(ys) + step + 0.25)]
@@ -249,10 +250,11 @@ def capped(text, root, texture, repeat=2.0):
     return made, (high if well is None else [high, well[1]])
 
 
-def cap(repo, tileset, folder, looks, *, shared=(), skip=()):
+def cap(repo, tileset, folder, looks, *, shared=(), skip=(), storey=STOREY, repeat=2.0):
     """Write the ceiled models of a tileset's open tiles into `folder` (a review's overlay; a copy already there is the one
     changed) and tell {model: height or why not}. looks: {'default': texture, terrain: texture} by the tile's corners
-    that are not the hub (`Wall`); skip: models left open on purpose (a stairwell shaft, a black filler)."""
+    that are not the hub (`Wall`); skip: models left open on purpose (a stairwell shaft, a black filler); storey: the
+    set's ceiling height (`capped`); repeat: metres one picture of the ceiling covers."""
     from pathlib import Path
     from . import inventory
     from .apply import noted
@@ -266,7 +268,7 @@ def cap(repo, tileset, folder, looks, *, shared=(), skip=()):
             told[name] = 'shared with ' + ', '.join(others); continue
         terrains = sorted({corner for corner in corners.get(name, ()) if corner.lower() != 'wall'})
         texture = next((looks[terrain] for terrain in terrains if terrain in looks), looks['default'])
-        new, said = capped(text, name, texture)
+        new, said = capped(text, name, texture, repeat, storey)
         if new is not None:
             require(inventory.walk_hash(new) == inventory.walk_hash(text), f'{name}: the walkmesh would change')
             noted(folder, file, source); (folder / file).write_bytes(new.encode('cp1252'))

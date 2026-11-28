@@ -1,0 +1,7 @@
+{
+ "note": "Beholder Caves was drawn open to the sky. Every cavern tile gets a rock ceiling at its walls' top, 4 m (srx02 release D, 2026-11-28).",
+ "looks": {"default": "sxc01_wallflat"},
+ "storey": 4.0,
+ "repeat": 4.0,
+ "skip": []
+}

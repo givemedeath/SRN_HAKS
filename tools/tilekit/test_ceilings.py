@@ -22,6 +22,13 @@ class Capping(unittest.TestCase):
         self.assertIn('bitmap plaster', ceiling[0].look)
         self.assertEqual(inventory.walk_hash(made), inventory.walk_hash(text))
 
+    def test_a_set_with_taller_walls_takes_its_ceiling_at_its_own_storey(self):  # the caverns' rock walls top at 4 m
+        made, high = ceilings.capped(open_room(), 'tst', 'rock', storey=4.0)
+        self.assertEqual(high, 4.0)
+        _, _, nodes = geometry.parse(made); self.assertEqual({round(point[2], 3) for node in nodes if node.name == 'tst_ceil' for point in node.verts}, {4.0})
+        with self.assertRaisesRegex(ValueError, 'troll'):
+            ceilings.capped(open_room(), 'tst', 'rock', storey=2.0)
+
     def test_a_room_with_its_lid_is_left_alone(self):
         self.assertEqual(ceilings.capped(room(), 'tst', 'plaster'), (None, 'ceiled already'))
 

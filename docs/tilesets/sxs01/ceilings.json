@@ -1,0 +1,7 @@
+{
+ "note": "Steamworks was drawn open to the sky. Every sewer tile gets a stone vault ceiling at its walls' top, 3.5 m (srx02 release D, 2026-11-28). Tall pipes and chimneys run on through it.",
+ "looks": {"default": "sxs01_wall09a"},
+ "storey": 3.5,
+ "repeat": 3.0,
+ "skip": []
+}
