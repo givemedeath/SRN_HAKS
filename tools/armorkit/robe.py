@@ -46,6 +46,7 @@ FOLLOWS = ('pelvis', 'torso', 'neck', 'upper', 'fore')  # the bones of `repose.B
 # follows the hips, not the thighs, which ballooned it sitting and crouching (user, 2026-11-27: "keep the hem off the thighs")
 LAST_SHIFT = 0.006  # metres the surface may move in the last reductions (`reduce`'s `shift`, else 4 mm): the street jacket stopped at 21,538
 SHARP = 4.0  # how much narrower a blend is over the shoulder and round the outer elbow (`narrowed`)
+UNDER = ('chest', 'pelvis', 'neck')  # an outfit's parts a jacket is fitted over: the shirt showed through by the hand at 2 cm off the skin
 HIDE = ('BICEPR', 'BICEPL', 'FORER', 'FOREL')  # the parts a jacket's sleeves cover; the chest stays, an open jacket shows the shirt
 TIER = 2  # the tier a robe's record names for the fixture's tables: it ends on no joint of the seam contract
 INFLUENCES = 4  # bones a vertex follows at most (the client's limit)
@@ -583,10 +584,30 @@ def body_rig(body_pack, body):
     return nodes, native_motion.sample(nodes), measure.body(body_pack, body)[1]
 
 
-def rig(vertices, faces, body_pack, body='pmh0', say=lambda *_: None):
+def worn_under(body, bind, parts, outfit):
+    """The body's skin parts with those of `UNDER` the outfit `outfit` = (pack folder, number) has in their place,
+    read as compiled models: what a jacket stands clear of. Its sleeves cover parts a robe hides (`HIDE`)."""
+    from pathlib import Path
+    from . import registry
+    if outfit is None:
+        return parts
+    require(Path(outfit[0]).is_dir(), f'{outfit[0]} is no pack folder to fit over')
+    out = dict(parts)
+    for token in UNDER:
+        path = Path(outfit[0]) / (registry.model_name(body, token, outfit[1]) + '.mdl')
+        if path.is_file():
+            out[token] = measure.mesh(path.read_bytes(), path.stem, np.asarray(bind[seams.BONES[token]], float))
+    return out
+
+
+def rig(vertices, faces, body_pack, body='pmh0', outfit=None, say=lambda *_: None):
     """(fitted, faces, frames, bones, matrix, record): the reduced jacket fitted on `body` in its A-pose, its rest
-    frames and its weights: `sleeves`, `rest`, `place`, the arms aimed at the cuffs, `fitted`, `narrowed`, `weights`."""
+    frames and its weights: `sleeves`, `rest`, `place`, the arms aimed at the cuffs, `fitted`, `narrowed`, `weights`.
+    With `outfit` = (pack folder, number) it is widened to stand clear of that outfit's chest and pelvis, not the bare
+    body; it is sized and seated on the body all the same. Sized on Street Casual's boxy shirt it came out at 1.36 of
+    its generated size, its sleeves 15% too long."""
     nodes, bind, parts = body_rig(body_pack, body)
+    under = worn_under(body, bind, parts, outfit)
     lines, middle = sleeves(vertices, faces)
     frames = rest(nodes, bind, {side: lines[side]['axis'] for side in 'lr'})
     placed, record = place(vertices, lines, middle, frames, moved_parts(parts, bind, frames))
@@ -596,15 +617,14 @@ def rig(vertices, faces, body_pack, body='pmh0', say=lambda *_: None):
     axes = {side: seams.unit(cuffs[side] - frames[side + 'bicep_g'][:3, 3]) for side in 'lr'}
     record['armDegrees'] = {side: round(float(np.degrees(np.arccos(-axes[side][2]))), 1) for side in 'lr'}
     frames = rest(nodes, bind, axes)
-    parts = moved_parts(parts, bind, frames)
-    fitted_vertices, weight, there, grown = fitted(placed, faces, cuffs, frames, parts)
+    fitted_vertices, weight, there, grown = fitted(placed, faces, cuffs, frames, moved_parts(under, bind, frames))
     record.update(grown)
     bones, matrix = weights(narrowed(weight, fitted_vertices, there))
     say('rigged', record)
     return fitted_vertices, faces, frames, bones, matrix, {**record, 'bones': bones}
 
 
-def run(document, mesh, colours, raw, xatlas, output, body_pack, number, body='pmh0', say=lambda *_: None):
+def run(document, mesh, colours, raw, xatlas, output, body_pack, number, body='pmh0', outfit=None, say=lambda *_: None):
     """Build a jacket on the robe slot for `body` as robe `number` into `output`: the record, also `robe.json`.
 
     `<output>/ascii` gets the skinned model and its tint texture, `<output>/resources` the tint texture again, the
@@ -620,7 +640,7 @@ def run(document, mesh, colours, raw, xatlas, output, body_pack, number, body='p
     for made in (output / 'ascii', output / 'resources'):
         made.mkdir(parents=True, exist_ok=True)
     generated, faces, record = surface(mesh, say=say)
-    fitted_vertices, faces, frames, bones, matrix, fit_record = rig(generated, faces, body_pack, body, say)
+    fitted_vertices, faces, frames, bones, matrix, fit_record = rig(generated, faces, body_pack, body, outfit, say)
     field, levels = texture.open_field(colours)
     raw_v, raw_f = gltf.positions(Path(raw))
     fine, fine_levels = texture.normal_field(np.asarray(raw_v), np.asarray(raw_f))
@@ -644,7 +664,8 @@ def run(document, mesh, colours, raw, xatlas, output, body_pack, number, body='p
     np.savez_compressed(output / 'robe.npz', v=fitted_vertices, f=welded, matrix=matrix, bones=np.array(bones),
                         **{'frame__' + key: np.asarray(value, float) for key, value in frames.items()})
     failures = gates(fitted_vertices, welded, bones, matrix, nodes)
-    record = {'model': document['model'], 'body': body, 'number': number, 'models': {'robe': name}, 'surface': record, 'fit': fit_record,
+    record = {'model': document['model'], 'body': body, 'number': number, 'models': {'robe': name}, 'surface': record,
+              'over': None if outfit is None else {'pack': Path(outfit[0]).name, 'number': outfit[1]}, 'fit': fit_record,
               'texels': int(size), **colour_record, 'gates': {'passed': not failures, 'failures': failures}}
     (output / 'robe.json').write_text(json.dumps(record, indent=1) + '\n', encoding='utf-8', newline='\n')
     fixture_record(output, record)

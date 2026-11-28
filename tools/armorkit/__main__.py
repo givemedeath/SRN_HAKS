@@ -204,7 +204,7 @@ def command_robe(args):
         registry.require(all(given for given in (args.mesh, args.colours, args.raw, args.xatlas, args.number, args.body_pack)),
                          'build takes --mesh, --colours, --raw, --xatlas, --number and --body-pack')
         record = robe.run(brief.load(args.brief), args.mesh, args.colours, args.raw, layout_library(args.xatlas), args.output, args.body_pack,
-                          args.number, body=args.body, say=lambda *said: print(*said, flush=True))
+                          args.number, body=args.body, outfit=over_outfit(args.over), say=lambda *said: print(*said, flush=True))
         print(json.dumps({key: record[key] for key in ('model', 'body', 'number', 'models', 'gates')}))
         if not record['gates']['passed']:
             raise SystemExit(1)
@@ -427,6 +427,7 @@ def main(argv=None):
     p.add_argument('--body-pack'); p.add_argument('--body', default='pmh0')
     p.add_argument('--animations', action='append', default=[], help="review: folders holding the stock animation models the body's chain inherits")
     p.add_argument('--sheet', help='review: the sheet of posed views to draw')
+    p.add_argument('--over', help='build: PACK=NUMBER, the outfit the jacket is fitted over, as compiled models in a pack folder')
     p.set_defaults(handler=command_robe)
 
     p = commands.add_parser('brassard', help="build the brassard, a band on the upper arm with the logo badge, for one body's shoulder slot")
