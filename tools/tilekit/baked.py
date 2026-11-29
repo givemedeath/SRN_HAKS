@@ -50,6 +50,14 @@ def flattened(normal, broad=None):
     return np.uint8(np.clip(vector * 0.5 + 0.5, 0, 1) * 255 + 0.5)
 
 
+def supported(name, how):
+    """Refuse a baked texture whose colour map is not made from the picture the bake reads: a `redrawn` or `doubled`
+    texture's colour comes from another picture, and a `wrap: rows` facade's from one whose top and bottom were joined,
+    so their relief would not line up with what is drawn over it (review of PR 211). Bake those when that is needed."""
+    require(not (how.get('redrawn') or how.get('doubled') or how.get('wrap') == 'rows'),
+            f'{name}: a baked texture cannot also be redrawn, doubled or wrap rows yet: its relief would come from another picture than its colour')
+
+
 def _source(old, how):
     """The picture sent to the model and its fingerprint: the old picture, de-lit as the spec says."""
     picture = np.ascontiguousarray(np.asarray(old)[..., :3])
@@ -71,13 +79,15 @@ def bake(client, local, bindings_path, repo, spec, folder, *, only=None, deadlin
         how = textures[name]
         if not how.get('baked'):
             continue
-        old = np.asarray(material.current(repo, how.get('copy', name), stock=stock, **material.of_spec(spec)))
+        supported(name, how)
+        # The same picture `material.build` starts from, `over` included, or `normal_of` refuses what is baked here.
+        old = np.asarray(material.current(repo, how.get('copy', name), stock=stock, over=bool(how.get('over')), **material.of_spec(spec)))
         picture, source = _source(old, how)
         target, record = folder / f'{name}.png', folder / f'{name}.json'
         if target.exists() or record.exists():
             was = json.loads(record.read_text(encoding='utf-8')) if record.is_file() else {}
-            require(target.is_file() and was.get('source') == source and was.get('model') == MODEL,
-                    f'{target} was not baked from the {name} the game draws now by {MODEL}: take it and its record away and bake again')
+            require(target.is_file() and was.get('source') == source and was.get('model') == MODEL and was.get('bakedBroad') == how.get('bakedBroad'),
+                    f'{target} was not baked from the {name} the game draws now by {MODEL} with its spec\'s bakedBroad: take it and its record away and bake again')
             told[name] = 'kept'; continue
         height, width = picture.shape[:2]
         sent = np.pad(picture, ((MARGIN, MARGIN), (MARGIN, MARGIN), (0, 0)), mode='wrap')
@@ -93,7 +103,7 @@ def bake(client, local, bindings_path, repo, spec, folder, *, only=None, deadlin
         normal = flattened(normal[MARGIN:MARGIN + height, MARGIN:MARGIN + width], how.get('bakedBroad'))
         Image.fromarray(normal).save(target)
         record.write_text(json.dumps({'kind': 'tilekit-baked', 'texture': name, 'source': source, 'model': MODEL,
-                                      'delight': how.get('delight')}, indent=1) + '\n', encoding='utf-8')
+                                      'delight': how.get('delight'), 'bakedBroad': how.get('bakedBroad')}, indent=1) + '\n', encoding='utf-8')
         told[name] = 'baked'
         if say: say(json.dumps({'texture': name, 'state': 'baked', 'size': [width, height]}), flush=True)
     return told
@@ -103,9 +113,13 @@ def normal_of(folder, name, old, how):
     """The baked normal map of a texture (uint8 RGB array) that `bake` left in `folder`, refused when it was baked from
     another picture than the one the game draws now."""
     from PIL import Image
+    supported(name, how)
     path = Path(folder) / f'{name}.png' if folder is not None else None
     require(path is not None and path.is_file(), f'{name} is to be baked and has no baked normal map: run `tilekit bake` and give its folder as --baked')
-    was = json.loads((Path(folder) / f'{name}.json').read_text(encoding='utf-8'))
-    require(was.get('source') == _source(old, how)[1] and was.get('model') == MODEL, f'{name}: its baked normal map was made from another picture; bake it again')
+    kept = Path(folder) / f'{name}.json'
+    require(kept.is_file(), f'{name}: its baked normal map has no record beside it; bake it again')
+    was = json.loads(kept.read_text(encoding='utf-8'))
+    require(was.get('source') == _source(old, how)[1] and was.get('model') == MODEL and was.get('bakedBroad') == how.get('bakedBroad'),
+            f'{name}: its baked normal map was made from another picture or bakedBroad; bake it again')
     with Image.open(path) as picture:
         return np.asarray(picture.convert('RGB'))

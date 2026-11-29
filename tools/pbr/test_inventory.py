@@ -21,6 +21,13 @@ class InventoryTests(unittest.TestCase):
             path.write_bytes(b'PLT V1  ' + b'\0' * 8 + struct.pack('<II', 128, 256) + b'\0' * 10)
             self.assertEqual(inventory.picture_size(path), (128, 256))
 
+    def test_alpha_from_the_header(self):
+        with tempfile.TemporaryDirectory() as folder:
+            for depth in (24, 32):
+                head = bytearray(18); head[2] = 2; struct.pack_into('<HH', head, 12, 4, 4); head[16] = depth
+                (Path(folder) / f'x{depth}.tga').write_bytes(bytes(head) + b'\0' * (16 * depth // 8))
+            self.assertEqual([inventory.picture_alpha(Path(folder) / f'x{depth}.tga') for depth in (24, 32)], [False, True])
+
     def test_listed_placeables_reads_quoted_labels(self):
         with tempfile.TemporaryDirectory() as folder:
             (Path(folder) / 'srn_2da').mkdir()

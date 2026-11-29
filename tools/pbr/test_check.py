@@ -78,6 +78,23 @@ class CheckTests(unittest.TestCase):
                                            'node trimesh side\n  bitmap crate\n' + face + '  tverts 1\n    0 0 0\nendnode\ndonemodel box\n', encoding='ascii')
         self.assertEqual(self.problems(), ['srn_placeable/box.mdl: lid draws crate with no texture coordinates'])
 
+    def test_a_mesh_naming_its_material_by_texture0_is_checked_too(self):
+        tga(self.pack / 'crate.tga', 128, 128); material(self.pack, 'crate'); maps(self.pack, 'crate', 64)
+        (self.pack / 'box.mdl').write_text('newmodel box\nnode trimesh lid\n  bitmap NULL\n  texture0 crate\n  verts 3\n    0 0 0\n    1 0 0\n    0 1 0\n'
+                                           '  faces 1\n    0 1 2 1 0 0 0 0\nendnode\ndonemodel box\n', encoding='ascii')
+        self.assertEqual(self.problems(), ['srn_placeable/box.mdl: lid draws crate with no texture coordinates'])
+
+    def test_the_dds_copy_is_the_one_measured(self):
+        other = self.repo / 'srn_door'; other.mkdir()
+        tga(self.pack / 'crate.tga', 128, 128); material(self.pack, 'crate'); maps(self.pack, 'crate', 64)
+        (self.pack / 'crate_n.dds').rename(other / 'crate_n.dds'); tga(self.pack / 'crate_n.tga', 64, 64)
+        self.assertEqual(self.problems(), [])                         # the game draws srn_door's DDS, not this pack's TGA
+
+    def test_a_malformed_overlay_is_refused(self):
+        (self.repo / 'hakbuilder.json').write_text(json.dumps({'Overlays': [{'Pack': 'srn_placeable_pbr'}]}), encoding='utf-8')
+        with self.assertRaisesRegex(ValueError, 'names its Pack and Over'):
+            check.overlays(self.repo)
+
     def test_a_companion_picture_must_be_made_from_the_base_as_it_is(self):
         top = self.repo / 'srn_placeable_pbr'; top.mkdir()
         (self.repo / 'hakbuilder.json').write_text(json.dumps({'HakList': [], 'Overlays': [{'Pack': 'srn_placeable_pbr', 'Over': 'srn_placeable'}]}), encoding='utf-8')

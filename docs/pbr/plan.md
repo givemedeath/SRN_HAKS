@@ -125,6 +125,8 @@ weapon jobs run. Older weapons are done in Phase 5.
 - De-lighting cannot tell baked shading from dark paint; strength 0.6 was tried on a few textures only. Set it per
   family in the pilot.
 - The 35% blend of guessed detail into baked normals is untuned. Compare blends in the pilot's client views.
+- A `baked` texture cannot yet also be `redrawn`, `doubled` or `wrap: rows`: the bake reads the old picture, so its
+  relief would not line up with the colour drawn over it. `tilekit` refuses the pair until a family needs it.
 - Baking runs one ComfyUI job at a time on the shared GPU. Keep the baked tier to surfaces players stand next to.
 - Under grazing night light, baked relief still raises some painted edges (the parachute's camouflage). Check the
   de-light strength and baked-detail blend against night views in the pilot.

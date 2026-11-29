@@ -51,6 +51,22 @@ def picture_size(path):
     return tile_size(path)
 
 
+def picture_alpha(path):
+    """Whether a picture's header says it holds alpha (a 32-bit TGA, a DXT3/DXT5 DDS, a 4-byte BioWare DDS), so its
+    de-lit colour map is DXT5. A header can claim alpha it never uses: the budget errs high, not low."""
+    path = Path(path)
+    with path.open('rb') as file:
+        head = file.read(88)
+    kind = path.suffix.lower()
+    if kind == '.tga' and len(head) >= 18:
+        return head[16] == 32
+    if kind == '.dds' and head[:4] == b'DDS ' and len(head) >= 88:
+        return head[84:88] in (b'DXT3', b'DXT5')
+    if kind == '.dds' and len(head) >= 12:
+        return struct.unpack_from('<I', head, 8)[0] == 4
+    return False
+
+
 def listed_placeables(repo):
     """Lower-case model names srn_2da/placeables.2da lists."""
     lines = (Path(repo) / 'srn_2da' / 'placeables.2da').read_text(encoding='latin-1').splitlines()
@@ -77,7 +93,7 @@ def pictures(repo):
             name = path.stem.lower()
             if kind in PICTURES:
                 size = picture_size(path)
-                copies.setdefault(name, []).append({'pack': pack.name, 'type': kind, 'bytes': path.stat().st_size,
+                copies.setdefault(name, []).append({'pack': pack.name, 'type': kind, 'bytes': path.stat().st_size, 'alpha': picture_alpha(path),
                                                     **({'width': int(size[0]), 'height': int(size[1])} if size else {})})
             elif kind == 'mtr':
                 materials.setdefault(name, []).append(pack.name)
@@ -155,7 +171,7 @@ def build(repo):
             destination = (largest['pack'] if largest['pack'] != 'srn_placeable' else 'srn_placeable_pbr') if largest else None
         else:
             destination = DESTINATION.get(sorted(entry['scopes'] - {'tiles'})[0]) if entry['scopes'] - {'tiles'} else None
-        added = map_bytes(width, height) if status == 'todo' and width and height else 0
+        added = map_bytes(width, height, alpha=bool(largest.get('alpha'))) if status == 'todo' and width and height else 0
         rows.append({'name': name, 'status': status, 'scope': scope, 'scopes': sorted(entry['scopes']), 'models': len(entry['models']),
                      'surface': round(entry['surface'], 2), 'width': width, 'height': height,
                      'plt': any(one['type'] == 'plt' for one in held), 'copies': sorted({one['pack'] for one in held}),

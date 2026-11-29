@@ -117,9 +117,10 @@ def picture_index(repo, stock=None):
 
 
 def _size(paths, pack):
-    """(width, height) of the copy the game draws for a material of `pack`: its own pack's first, a DDS before a TGA."""
+    """(width, height) of the copy the game draws for a material of `pack`: a DDS before a TGA whatever pack holds it
+    (plan, Packs), its own pack's first among them."""
     from tools.pbr.inventory import picture_size
-    for path in sorted(paths, key=lambda one: (one.parent.name != pack, one.suffix.lower() != '.dds')):
+    for path in sorted(paths, key=lambda one: (one.suffix.lower() != '.dds', one.parent.name != pack)):
         size = picture_size(path)
         if size:
             return tuple(int(side) for side in size)
@@ -141,7 +142,7 @@ def material_problems(path, index, full=()):
         suffix = next((one for one in MAPS if texture.endswith(one)), None)
         if slot == 0 or suffix is None:
             continue
-        mapped = next((copy for copy in copies if copy.suffix.lower() == '.dds' and copy.parent == path.parent), copies[0])
+        mapped = sorted(copies, key=lambda copy: (copy.suffix.lower() != '.dds', copy.parent != path.parent))[0]  # the copy the game draws
         header = dds_header(mapped) if mapped.suffix.lower() == '.dds' else None
         if header is None:
             told.append(f'{mapped.parent.name}/{mapped.name}: not a standard DDS (a map needs one, with its mip chain)'); continue
@@ -174,17 +175,21 @@ def model_problems(repo, packs, drawn):
                 if kind not in inventory.MESHES:
                     continue
                 words = {line[0].lower(): line[1:] for line in lines if line}
-                texture = (words.get('bitmap') or words.get('texture0') or [''])[0].lower()
+                # A mesh's material is looked up by any of these (compiled.NAMED); `bitmap null` beside a texture0 still draws it.
+                named = {words[key][0].lower() for key in ('bitmap', 'texture0', 'materialname') if words.get(key)} & drawn
                 drawn_faces = words.get('faces') and int(words['faces'][0]) > 0 and (words.get('render') or ['1'])[0] != '0'
-                if texture in drawn and drawn_faces and not (words.get('tverts') and int(words['tverts'][0]) > 0):
-                    told.setdefault(f'{pack}/{path.name}', []).append(f'{node} draws {texture} with no texture coordinates')
+                if named and drawn_faces and not (words.get('tverts') and int(words['tverts'][0]) > 0):
+                    told.setdefault(f'{pack}/{path.name}', []).append(f'{node} draws {sorted(named)[0]} with no texture coordinates')
     return told, left
 
 
 def overlays(repo):
     """[(companion, base)] that hakbuilder.json declares."""
     configuration = json.loads((Path(repo) / 'hakbuilder.json').read_text(encoding='utf-8-sig'))
-    return [(one['Pack'], one['Over']) for one in configuration.get('Overlays', []) or []]
+    found = [one for one in configuration.get('Overlays', []) or [] if one is not None]
+    require(all(isinstance(one, dict) and isinstance(one.get('Pack'), str) and isinstance(one.get('Over'), str) for one in found),
+            'hakbuilder.json: every Overlays entry names its Pack and Over')
+    return [(one['Pack'], one['Over']) for one in found]
 
 
 def record_bases(repo, companion, base, names):

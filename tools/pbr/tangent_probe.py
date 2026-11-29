@@ -66,7 +66,7 @@ def model_files(pack, model):
     require(found is not None, f'{PACK} has no {model}.mdl')
     data = found.read_bytes()
     wanted = {model + '.mdl': found}
-    for name in names_in(data) - {'null', model}:
+    for name in names_in(data) - {'null'}:  # the model's own name stays: many props draw a texture named like the model
         for kind in ('tga', 'dds', 'txi', 'plt', 'mdl', 'mtr'):
             if name + '.' + kind in files:
                 wanted[name + '.' + kind] = files[name + '.' + kind]

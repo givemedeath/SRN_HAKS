@@ -43,6 +43,21 @@ class BakedTests(unittest.TestCase):
             with self.assertRaises(ValueError):                     # de-lit differently is another picture
                 baked.normal_of(folder, 'x', np.dstack([np.tile(np.arange(64, dtype=np.uint8)[None, :], (64, 1))] * 3), {'delight': 1.0})
 
+    def test_normal_of_needs_its_record_and_the_same_broad_blur(self):
+        old = np.full((64, 64, 3), 100, np.uint8)
+        with tempfile.TemporaryDirectory() as folder:
+            Image.fromarray(leaning(64, 64)).save(Path(folder) / 'x.png')
+            with self.assertRaisesRegex(ValueError, 'no record'):
+                baked.normal_of(folder, 'x', old, {})
+            (Path(folder) / 'x.json').write_text(json.dumps({'source': baked._source(old, {})[1], 'model': baked.MODEL}))
+            with self.assertRaises(ValueError):                     # flattened with another blur than the spec asks
+                baked.normal_of(folder, 'x', old, {'bakedBroad': 64})
+
+    def test_a_picture_made_elsewhere_is_not_baked(self):
+        for how in ({'redrawn': True}, {'doubled': 2}, {'wrap': 'rows'}):
+            with self.assertRaisesRegex(ValueError, 'another picture than its colour'):
+                baked.supported('x', {'baked': True, **how})
+
     def test_make_takes_the_baked_relief(self):
         old = np.full((64, 64, 3), 120, np.uint8)
         made = material.make(old, {'route': 'upscale', 'size': [64, 64]}, baked=leaning(64, 64))

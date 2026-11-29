@@ -174,7 +174,9 @@ $overlayBase = @{}
 $overlays = if ($configuration.PSObject.Properties.Name -contains 'Overlays') { @($configuration.Overlays) } else { @() }
 foreach ($overlay in $overlays) {
     if ($null -eq $overlay) { continue }
-    $top = [string]$overlay.Pack; $under = [string]$overlay.Over
+    # Each field is looked for before it is read: strict mode stops the whole check on a missing one.
+    $top = if ($overlay -is [pscustomobject] -and $overlay.PSObject.Properties['Pack']) { [string]$overlay.Pack } else { '' }
+    $under = if ($overlay -is [pscustomobject] -and $overlay.PSObject.Properties['Over']) { [string]$overlay.Over } else { '' }
     if (-not $packByName.ContainsKey($top) -or -not $packByName.ContainsKey($under) -or $top -eq $under) {
         Add-ValidationError "Overlay '$top' over '$under' must name two different registered packs."
     }
