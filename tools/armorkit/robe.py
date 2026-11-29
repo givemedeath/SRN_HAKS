@@ -51,12 +51,15 @@ CUT = 0.01  # metres below the lower armpit the sleeves are parted from the body
 SEAM = 0.2  # metres over the surface past its own part that a bone of another part fades out over (`allowed`): at 0.06 the underarm stretched 12 times with the arms up, at 0.2 10
 MAJORITY = 4 # passes in which a vertex below the armpits takes the part most of its neighbours are on (`regions`)
 HEM_PELVIS = 0.3  # the share of the hem that follows the pelvis, from none at the waist (`follow`): whirlwind 8.3 stretch, was 9.2 blended by nearness
-ARM_IN, ARM_FADE = 0.0, 0.08  # metres inboard of a shoulder joint an arm stops moving the body, and over which it fades in (`follow`)
-ARM_UNDER = 0.1  # metres below the shoulder joint an arm moves the body wholly again: the underarm
+ARM_IN, ARM_FADE = -0.03, 0.08  # metres inboard of a shoulder joint an arm stops moving the body (negative: outboard), and over
+# which it fades in (`follow`): from the joint itself the back of the shoulder cap still dipped into the shirt with the arms up
+PUSH_SPREAD = 4  # rings of neighbours a vertex pushed out carries with it, fading (`pushed_out`)
+PUSH_SAMPLES = 200000  # points spread over an outfit part a vertex inside it is set outside past the nearest of (`pushed_out`)
+ARM_UNDER = 0.1 # metres below the shoulder joint an arm moves the body wholly again: the underarm
 PELVIS_FRONT = 1.0 # the share of the front panels the pelvis takes at the hip joints, from none at the waist (`follow`)
 THIGH_HEM = 1.0  # the share of the front hem that follows its side's thigh (`follow`): followed by the torso alone it
 # went through the thighs sitting and crouching (user, 2026-11-28: "fix the hem on the legs")
-THIGH_TOP = 0.12  # metres over the hip joints a front panel starts to follow the thigh: a raised thigh's top reaches there
+THIGH_TOP = 0.06  # metres over the hip joints a front panel starts to follow the thigh: from 0.12 the panels between waist and hips folded into the trousers crouching
 THIGH_FRONT = 0.2  # metres over which a panel comes to follow the thigh wholly, from `THIGH_BACK` behind the hip joints
 THIGH_BACK = 0.14  # the side panels too: a seated thigh came out through them
 THIGH_INNER, THIGH_ACROSS = 0.02, 0.08  # metres from the middle the thigh's share starts and is whole: the opening's edges,
@@ -468,6 +471,39 @@ def follow(vertices, faces, there, height, region):
     return weight
 
 
+def pushed_out(vertices, parts, names, gap, faces=None, samples=PUSH_SAMPLES, rng=None):
+    """(vertices, count): each vertex inside one of the closed parts `names` set `gap` outside it, past the nearest
+    point of its surface: `repose.fit` widens round each bone by rings, and under the arms, between the torso's
+    rings and the arm's, 197 vertices of the street jacket were still inside the shirt at rest."""
+    vertices = np.asarray(vertices, float).copy()
+    rng = np.random.default_rng(0) if rng is None else rng
+    count = 0
+    for name in names:
+        part_v, part_f = (np.asarray(item) for item in parts[name])
+        held = np.flatnonzero(inside(vertices, parts, [name]))
+        if not len(held):
+            continue
+        surface_points = repose.surface(part_v.astype(float), part_f.astype(int), samples, rng)
+        _, nearest = scipy.spatial.cKDTree(surface_points).query(vertices[held])
+        way = surface_points[nearest] - vertices[held]
+        move = np.zeros_like(vertices)
+        move[held] = way + way / np.maximum(np.linalg.norm(way, axis=1, keepdims=True), 1e-9) * gap
+        if faces is not None:
+            # spread over the vertices round them, fading, each keeping the larger move: one vertex pushed alone
+            # left a spike the clips stretched 91 times
+            edges = np.concatenate([faces[:, [0, 1]], faces[:, [1, 2]], faces[:, [2, 0]]])
+            edges = np.concatenate([edges, edges[:, ::-1]])
+            degree = np.maximum(np.bincount(edges[:, 0], minlength=len(vertices)), 1)[:, None]
+            own = move.copy()
+            for _ in range(PUSH_SPREAD):
+                around = np.stack([np.bincount(edges[:, 0], weights=move[edges[:, 1], axis], minlength=len(vertices))
+                                   for axis in range(3)], axis=1) / degree
+                move = np.where((np.linalg.norm(around, axis=1) > np.linalg.norm(own, axis=1))[:, None], around, own)
+        vertices += move
+        count += len(held)
+    return vertices, count
+
+
 def fitted(vertices, faces, cuffs, frames, parts, clearance=CLEARANCE):
     """(vertices, weight, there, record): the placed jacket with each sleeve stretched along its line to end
     `CUFF_PAST` beyond the body's wrist (`cuffs[side]`, where it ends as placed), then widened to stand `clearance` outside the body (`repose.fit`)."""
@@ -490,7 +526,8 @@ def fitted(vertices, faces, cuffs, frames, parts, clearance=CLEARANCE):
         record[side] = round(float(stretch), 4)
     weight = follow_(out)
     widened, grown = repose.fit(out, weight, there, parts, clearance)
-    return widened, follow_(widened), there, {'sleeveStretch': record, 'widened': {k: list(v) for k, v in grown.items()},
+    widened, pushed = pushed_out(widened, parts, [name for name in UNDER if name in parts], clearance / 2, faces)
+    return widened, follow_(widened), there, {'sleeveStretch': record, 'widened': {k: list(v) for k, v in grown.items()}, 'pushedOut': pushed,
                                              'regions': {name: int((region == value).sum()) for name, value in
                                                          (('sleeveL', SLEEVE['l']), ('sleeveR', SLEEVE['r']), ('low', LOW), ('high', HIGH))}}
 

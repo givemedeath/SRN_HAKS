@@ -86,6 +86,18 @@ class NarrowedTest(unittest.TestCase):
         np.testing.assert_allclose(out.sum(axis=0), 1.0)
 
 
+class PushedOutTest(unittest.TestCase):
+    def test_a_vertex_inside_a_part_is_set_outside_past_its_nearest_side_and_one_outside_stays(self):
+        corners = np.array([[x, y, z] for x in (-0.1, 0.1) for y in (-0.1, 0.1) for z in (-0.1, 0.1)])
+        quads = [(0, 1, 3, 2), (4, 6, 7, 5), (0, 4, 5, 1), (2, 3, 7, 6), (0, 2, 6, 4), (1, 5, 7, 3)]
+        faces = np.array([t for a, b, c, d in quads for t in ((a, b, c), (a, c, d))])
+        vertices = np.array([[0.09, 0.0, 0.0], [0.3, 0.0, 0.0]])
+        out, count = robe.pushed_out(vertices, {'chest': (corners, faces)}, ['chest'], 0.01, samples=20000)
+        self.assertEqual(count, 1)
+        self.assertAlmostEqual(out[0, 0], 0.11, delta=0.004)
+        np.testing.assert_allclose(out[1], vertices[1])
+
+
 class FollowTest(unittest.TestCase):
     def test_a_sleeve_follows_its_arm_alone_the_body_beside_the_hand_no_arm_and_the_hem_the_pelvis_by_its_share(self):
         there = {'waist': np.array([0.0, 0.0, 1.1]), 'hips': np.array([0.0, 0.0, 0.95]), 'neck': np.array([0.0, 0.0, 1.6]),
