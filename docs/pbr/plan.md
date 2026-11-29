@@ -38,9 +38,13 @@ bodies, heads, and stock content.
 
 ## Packs
 
-The pinned builder (`nwn_erf`, neverwinter.nim 2.1.2) refuses an ERF past 2 GiB. Phase 0 tests whether the
-client reads past it (`tools/pbr/pack_limit_probe.py`). If it does and the builder change lands as its own PR
-with that evidence, packs may grow to about 3.8 GiB. Otherwise packs split; splits are acceptable.
+Packs stay under 2 GiB; splits are acceptable. The pinned builder (`nwn_erf`, neverwinter.nim 2.1.2) refuses an
+ERF past 2 GiB, and the client cannot read past it either.
+
+Phase 0 probe, 2026-11-28 (`tools/pbr/pack_limit_probe.py`, NWN:EE 8193.37): a 3.84 GiB test hak loaded
+without an error, and the 2DA marker at 2.3 KB read back. The markers at 2.03 GiB and 3.84 GiB came back empty,
+and the client log said nothing. A pack past 2 GiB therefore loses every resource stored beyond 2 GiB, silently.
+The builder stays as it is, and the 4 GiB packs the user asked for are not possible.
 
 ## Phases
 
