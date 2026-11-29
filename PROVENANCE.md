@@ -2740,7 +2740,7 @@ sources plain material lines inside animations, which the compiler leaves out, w
 - Seven of the sewers' brick textures (`sxs01_wallm01`, `sxs01_wall01`, `sxs01_wall01a`, `sxs01_wall02`, `sxs01_wall02a`,
   `sxs01_wall09`, `sxs01_pillar3`) were drawn again, damaged and worn with missing bricks, by the local Qwen image edit model
   (`qwen_image_2.1_int8_convrot`, on the shared ComfyUI) from the game's own pictures, as the srx02 home textures were
-  (list: `docs/tilesets/sxs01/redraw.json`; user, 2026-11-28).
+  (list and each picture's seed: `docs/tilesets/sxs01/redraw.json`; user, 2026-11-28).
 - The ceilings over both copies are made in code (`tilekit ceilings`: rounded rock over the caverns, brick cross
   vaults over the sewers) and draw the copies' own rock and brick textures.
 - `srn_2da/doortypes.2da` rows 274-281 are copies of the base game's rows 106 (TIB01) and 209-215 (TSW01), keyed to

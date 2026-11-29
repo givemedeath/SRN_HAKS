@@ -813,7 +813,8 @@ caverns with no need to create a lot of ceilings", the SWLOR haks included.
   drawn again with local Qwen (`docs/tilesets/sxs01/redraw.json`, from the game's pictures): missing bricks leaving
   dark holes, chipped and spalled bricks, crumbling mortar, water stains, efflorescence, a little slime; bands, pipes,
   outfalls and the plank strip kept. They go through the `upscale` route (relief guessed from the picture). One
-  seed drew the same damage on all seven, which a wall shows only when two of them stand side by side.
+  seed first drew the same damage on all seven; each now has its own seed (`seed` in the list, `redraw.seeds`; user,
+  2026-11-28: "Redraw with varied damage patterns"). `pillar3` took seed 7: seed 113 shrank its plank strip.
 - **Walk (2026-11-28).** `tilekit walk`, Human and Troll, the three joins, a cave and a sewer tunnel, the sewers'
   2x2 stairs and pipe platform: 300 crossings, none short, missing or unmade (11 bent, at most 16% longer).
 - **Checks (2026-11-28).** Walkmeshes as their baselines (72, 187); merge, joins and compile checks clean. Toolset
