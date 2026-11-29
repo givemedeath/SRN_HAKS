@@ -115,6 +115,14 @@ class CheckTests(unittest.TestCase):
         self.assertEqual(check.envkit_limit('_n', (4096, 4096)), (4096, 4096))
         self.assertEqual(check.envkit_limit('_s', (4096, 4096)), (2048, 2048))
 
+    def test_a_maps_kind_comes_from_its_slot(self):
+        tga(self.pack / 'lamp.tga', 128, 128); maps(self.pack, 'lamp', 64)
+        dds(self.pack / 'lampglow.dds', 128, 128, 'DXT1', b'\0' * 8)                    # a glow with no `_i` in its name
+        Path(self.pack, 'lamp.mtr').write_text('texture0 lamp\ntexture1 lamp_n\ntexture2 lamp_s\ntexture3 lamp_r\ntexture5 lampglow\n', encoding='ascii')
+        self.assertTrue(any('lampglow.dds: 128x128, above its 64x64' in one for one in self.problems()))
+        Path(self.pack, 'lamp_h.mtr').write_text('texture0 lampglow\ntexture5 lampglow\n', encoding='ascii')  # a halo: its glow is its own picture
+        self.assertFalse(any('lamp_h' in one for one in self.problems()))
+
     def test_the_exception_list_excuses_sizes_and_must_stay_current(self):
         tga(self.pack / 'crate.tga', 128, 128); material(self.pack, 'crate'); maps(self.pack, 'crate', 128)
         listed = self.repo / 'docs' / 'pbr'; listed.mkdir(parents=True)

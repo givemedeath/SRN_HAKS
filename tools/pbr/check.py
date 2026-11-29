@@ -32,6 +32,9 @@ from pathlib import Path
 import numpy as np
 
 MAPS = ('_n', '_s', '_r', '_i')
+# What a material's slots hold (docs/pbr/plan.md, Map standard): a map's kind comes from its slot, not its name, so a
+# halo's glow named `_h` or a height map is held to the rules too (user, 2026-11-29).
+SLOTS = {1: '_n', 2: '_s', 3: '_r', 4: '_h', 5: '_i'}
 MAP_SIDE = 1024
 OUT_OF_SCOPE = ('srn_body_tex', 'srn_parts', 'srn_skybox')  # bodies, outfits and skies keep their own materials (plan, Scope)
 PICTURES = ('.dds', '.tga', '.plt')
@@ -186,8 +189,8 @@ def material_problems(path, index, full=(), envkit=False, sized=None):
         if not copies:
             told.append(f'{path.parent.name}/{path.name}: texture{slot} {texture} is a picture no pack holds')
             continue
-        suffix = next((one for one in MAPS if texture.endswith(one)), None)
-        if slot == 0 or suffix is None:
+        suffix = SLOTS.get(slot)
+        if suffix is None:
             continue
         mapped = sorted(copies, key=lambda copy: (copy.suffix.lower() != '.dds', copy.parent != path.parent))[0]  # the copy the game draws
         header = dds_header(mapped) if mapped.suffix.lower() == '.dds' else None
@@ -197,7 +200,8 @@ def material_problems(path, index, full=(), envkit=False, sized=None):
         from tools.tilekit import pictures
         if levels < pictures.whole_chain(width, height) - 2:
             told.append(f'{mapped.parent.name}/{mapped.name}: {levels} mip levels of {pictures.whole_chain(width, height)}; a map without its chain draws black')
-        if name not in full and texture[:-2] not in full:
+        # A halo's glow is its own colour picture (envkit, docs/envkit/lights.md): the same picture, so no size of its own.
+        if name not in full and texture not in full and texture[:-2] not in full and texture != named[0]:
             if sized is not None:
                 sized.add(name)
             if envkit:

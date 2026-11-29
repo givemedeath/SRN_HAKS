@@ -55,8 +55,9 @@ companion keeps the 1,900 MiB build margin envkit uses.
 How a companion is set up (first used in the pilot):
 
 - Register it in `hakbuilder.json` `HakList`, and declare it in `Overlays` as `{"Pack": "srn_placeable_pbr", "Over":
-  "srn_placeable"}`. A resource the two share is then an expected override without an `ExpectedOverrides` entry each
-  (`tools/Test-Repository.ps1`).
+  "srn_placeable"}`. A picture or material the two share (`.dds`, `.tga`, `.plt`, `.mtr`, `.txi`) is then an expected
+  override without an `ExpectedOverrides` entry each (`tools/Test-Repository.ps1`). Any other shared file, such as a
+  stray model or blueprint, still needs its own entry (user, 2026-11-29).
 - Colour maps in the companion are DDS. With a TGA and a DDS of the same name, the client draws the DDS (client
   check, 2026-11-28), so a de-lit DDS replaces the base pack's TGA as well as its DDS.
 - Every module lists the companion above its base pack.
@@ -169,6 +170,10 @@ roughness map that is mostly a mirror is only noted (glass, chrome and polished 
 review gave full-resolution maps is named with `--full`. A companion's build calls `check.record_bases` for every
 picture it writes over its base's, so a base picture changed later is caught. Compiled tiles stay pinned to the
 materials they were compiled with by `tilekit.compiled.check`, which now reads the companion's materials too.
+
+A map's kind comes from its slot: texture1 relief, texture2 shine, texture3 roughness, texture4 height, texture5 glow
+(user, 2026-11-29). Height and glow maps keep the shine map's size rule; a halo's glow that is its own colour picture
+has no size of its own.
 
 Map sizes follow the rule of the tool that made them (user, 2026-11-29): the plan's (half the colour picture, 64 at
 least, 1K at most) for PBR work; envkit's approved one (half, 256 at least, a 4096 building's relief whole) for a

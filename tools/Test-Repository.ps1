@@ -183,7 +183,11 @@ foreach ($overlay in $overlays) {
     elseif ($overlayBase.ContainsKey($top)) { Add-ValidationError "Overlay '$top' is declared twice." }
     else { $overlayBase[$top] = $under }
 }
+# An overlay covers pictures and materials only (user, 2026-11-29): any other file a companion shares with its base (a
+# stray model or blueprint) would replace the original silently, so it still needs its ExpectedOverrides entry.
+$overlayKinds = @('.dds', '.tga', '.plt', '.mtr', '.txi')
 foreach ($resource in @($resourceProviders.Keys)) {
+    if ($overlayKinds -notcontains [System.IO.Path]::GetExtension([string]$resource).ToLowerInvariant()) { continue }
     $providers = @($resourceProviders[$resource] | Sort-Object -Unique)
     $kept = @($providers | Where-Object { -not ($overlayBase.ContainsKey($_) -and $providers -contains $overlayBase[$_]) })
     if ($kept.Count -ne $providers.Count) {
