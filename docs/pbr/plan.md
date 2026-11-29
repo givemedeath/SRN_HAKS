@@ -104,7 +104,7 @@ materials without being compiled again. One sun angle was checked; the pilot's n
 Each gate is the user's approval.
 
 0. **Pack test and tooling**, alongside current work: the client probe (done: 2 GiB holds), the split plan (done: companion packs), a map generator,
-   an `.mtr` writer, and UV, tangent and budget checks. Gate: the tooling
+   an `.mtr` writer, and UV, tangent and budget checks (done: inventory, de-lighting, baked route, pack size and overlay checks). Gate: the tooling
    approved. After the tooling lands, new envkit, tilekit and itemkit output ships with materials.
 1. **Pilot**: one srx01 outdoor street family and 10 `srn_placeable` props across metal, glass, plastic and lit,
    both tiers; record a baseline in a busy srx01 area. Gate: day and night look approved; frame time within 10%
