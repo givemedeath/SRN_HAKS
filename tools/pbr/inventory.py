@@ -16,7 +16,6 @@ import csv
 import io
 import json
 import re
-import shlex
 import struct
 import sys
 from pathlib import Path
@@ -67,16 +66,21 @@ def picture_alpha(path):
     return False
 
 
+CELL = re.compile(r'"[^"]*"|\S+')  # a 2DA cell: double quotes only; an apostrophe or backslash in a label is text
+
+
+def cells_of(line):
+    """The cells of a 2DA row, its double-quoted ones unquoted."""
+    return [cell[1:-1] if cell.startswith('"') and cell.endswith('"') and len(cell) > 1 else cell for cell in CELL.findall(line)]
+
+
 def listed_placeables(repo):
     """Lower-case model names srn_2da/placeables.2da lists."""
     lines = (Path(repo) / 'srn_2da' / 'placeables.2da').read_text(encoding='latin-1').splitlines()
     column = lines[2].split().index('ModelName') + 1
     found = set()
     for line in lines[3:]:
-        try:
-            cells = shlex.split(line)
-        except ValueError:
-            continue
+        cells = cells_of(line)
         if len(cells) > column and cells[column] != '****':
             found.add(cells[column].lower())
     return found

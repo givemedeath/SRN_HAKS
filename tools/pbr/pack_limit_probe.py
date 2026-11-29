@@ -157,7 +157,8 @@ def main(argv=None):
     output = Path(args.output).resolve()
     require(not output.exists(), f'OUTPUT must be a new folder: {output}')
     size = int(args.size_gib * GIB)
-    require(size > 2 * GIB + (64 << 20), 'The probe is about packs past 2 GiB')
+    # The high marker (64 MiB under the end) must land past the middle one (32 MiB past 2 GiB), or `hi` reads nothing new.
+    require(size > 2 * GIB + (128 << 20), 'The probe is about packs past 2 GiB: give at least 2.13 GiB')
     stamp = hashlib.sha256(str(time.time()).encode()).hexdigest()[:8]
     marks = {'pbrp_lo': (0, f'lo_{stamp}'),
              'pbrp_mid': (2 * GIB + (32 << 20), f'mid_{stamp}'),

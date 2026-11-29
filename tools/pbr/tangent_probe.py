@@ -17,7 +17,6 @@ Each model is read from srn_placeable with every pack file its name list mention
 import argparse
 import json
 import re
-import shlex
 import shutil
 import sys
 from pathlib import Path
@@ -40,13 +39,11 @@ def table_rows(repo):
     """{model: row number} of srn_2da/placeables.2da, first row per model."""
     lines = (Path(repo) / 'srn_2da' / 'placeables.2da').read_text(encoding='latin-1').splitlines()
     column = lines[2].split().index('ModelName') + 1
+    from tools.pbr.inventory import cells_of
     rows = {}
     for line in lines[3:]:
-        try:
-            fields = shlex.split(line)
-        except ValueError:
-            continue
-        if len(fields) > column and fields[column] != '****':
+        fields = cells_of(line)
+        if len(fields) > column and fields[column] != '****' and fields[0].isdigit():
             rows.setdefault(fields[column].lower(), int(fields[0]))
     return rows
 

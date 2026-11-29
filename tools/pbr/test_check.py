@@ -141,6 +141,17 @@ class CheckTests(unittest.TestCase):
                                        '  faces 1\n    0 1 2 1 0 0 0 0\nendnode\ndonemodel box\n', encoding='ascii')
         self.assertEqual(self.problems(), ['srn_t_srx01/box.mdl: lid draws crate with no texture coordinates'])
 
+    def test_a_companion_material_and_maps_are_the_ones_checked(self):
+        top = self.repo / 'srn_placeable_pbr'; top.mkdir()
+        (self.repo / 'hakbuilder.json').write_text(json.dumps({'HakList': [], 'Overlays': [{'Pack': 'srn_placeable_pbr', 'Over': 'srn_placeable'}]}), encoding='utf-8')
+        tga(self.pack / 'crate.tga', 128, 128); material(self.pack, 'crate'); maps(self.pack, 'crate', 128)   # the old maps, oversized
+        material(top, 'crate'); maps(top, 'crate', 64)                                                       # the companion's, drawn over them
+        for name in ('crate_n', 'crate_s', 'crate_r'):
+            check.record_bases(self.repo, 'srn_placeable_pbr', 'srn_placeable', [name])
+        self.assertEqual(check.run(self.repo, ['srn_placeable', 'srn_placeable_pbr'], models=False)['problems'], [])
+        (top / 'crate.mtr').unlink()                                                                         # the base material is drawn again,
+        self.assertEqual(check.run(self.repo, ['srn_placeable', 'srn_placeable_pbr'], models=False)['problems'], [])  # with the companion's maps
+
     def test_a_companion_picture_must_be_made_from_the_base_as_it_is(self):
         top = self.repo / 'srn_placeable_pbr'; top.mkdir()
         (self.repo / 'hakbuilder.json').write_text(json.dumps({'HakList': [], 'Overlays': [{'Pack': 'srn_placeable_pbr', 'Over': 'srn_placeable'}]}), encoding='utf-8')

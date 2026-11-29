@@ -45,6 +45,7 @@ MIRROR = 0.05          # roughness below which a surface is a mirror
 MIRROR_SHARE = 0.5     # share of a roughness map allowed below MIRROR (glass and chrome are given --full or reviewed)
 SIZE = 'size: '        # marks a size problem inside `material_problems`, which the exception list can excuse
 NOTE = 'note: '        # a finding a reviewer looks at, which does not fail the check
+CATALOG = 'docs/additions/catalog.json'  # which models envkit made (`envkit_materials`); one literal, so the test selector sees it
 EXCEPTIONS = 'docs/pbr/check-exceptions.json'  # materials whose map sizes are known to break their rule, each with why and when it is fixed
 EXCEPTIONS_KIND = 'pbr-check-exceptions'
 BASES = 'bases.json'
@@ -124,11 +125,18 @@ def picture_index(repo, stock=None):
     return told
 
 
-def _size(paths, pack):
-    """(width, height) of the copy the game draws for a material of `pack`: a DDS before a TGA whatever pack holds it
-    (plan, Packs), its own pack's first among them."""
+def _drawn_first(pack, above=None):
+    """Sort key of a texture's copies, the one the game draws for a material of `pack` first: a DDS before a TGA
+    whatever pack holds it (plan, Packs); among them the companion listed over `pack` (`above`: {base: companion}),
+    then `pack` itself, then any other."""
+    companion = (above or {}).get(pack)
+    return lambda one: (one.suffix.lower() != '.dds', 0 if companion and one.parent.name == companion else 1 if one.parent.name == pack else 2)
+
+
+def _size(paths, pack, above=None):
+    """(width, height) of the copy the game draws for a material of `pack` (`_drawn_first`)."""
     from tools.pbr.inventory import picture_size
-    for path in sorted(paths, key=lambda one: (one.suffix.lower() != '.dds', one.parent.name != pack)):
+    for path in sorted(paths, key=_drawn_first(pack, above)):
         size = picture_size(path)
         if size:
             return tuple(int(side) for side in size)
@@ -151,7 +159,7 @@ def envkit_materials(repo, names):
     (docs/additions/catalog.json) says envkit made, placeables and tile groups, read for the names it draws. A name
     prefix alone is not trusted (user, 2026-11-29)."""
     from tools.pbr.inventory import model_textures
-    repo = Path(repo); names = set(names); found = set(); listed = repo / 'docs' / 'additions' / 'catalog.json'
+    repo = Path(repo); names = set(names); found = set(); listed = repo / CATALOG
     if not listed.is_file():
         return found
     catalog = json.loads(listed.read_text(encoding='utf-8-sig'))
@@ -175,15 +183,16 @@ def exceptions(repo):
     return {name.lower(): why for name, why in told['sizes'].items()}
 
 
-def material_problems(path, index, full=(), envkit=False, sized=None):
+def material_problems(path, index, full=(), envkit=False, sized=None, above=None):
     """What is wrong with one material file and the maps it names. envkit: the material is envkit's, whose maps are
     judged by envkit's own approved sizes (`envkit_limit`) instead of the plan's (`plan_limit`). sized: a set the
-    material's name is added to when one of its maps was held to a size rule (the exception list's staleness needs it)."""
+    material's name is added to when one of its maps was held to a size rule (the exception list's staleness needs it).
+    above: {base: companion} of the overlays, whose copies the game draws over their base's (`_drawn_first`)."""
     path = Path(path); name = path.stem.lower(); told = []
     named = material_textures(path.read_text(encoding='latin-1'))
     if 0 not in named:
         return [f'{path.parent.name}/{path.name}: names no colour picture (texture0)']
-    colour = _size(index.get(named[0], []), path.parent.name)
+    colour = _size(index.get(named[0], []), path.parent.name, above)
     for slot, texture in sorted(named.items()):
         copies = index.get(texture)
         if not copies:
@@ -192,7 +201,7 @@ def material_problems(path, index, full=(), envkit=False, sized=None):
         suffix = SLOTS.get(slot)
         if suffix is None:
             continue
-        mapped = sorted(copies, key=lambda copy: (copy.suffix.lower() != '.dds', copy.parent != path.parent))[0]  # the copy the game draws
+        mapped = sorted(copies, key=_drawn_first(path.parent.name, above))[0]  # the copy the game draws
         header = dds_header(mapped) if mapped.suffix.lower() == '.dds' else None
         if header is None:
             told.append(f'{mapped.parent.name}/{mapped.name}: not a standard DDS (a map needs one, with its mip chain)'); continue
@@ -308,7 +317,11 @@ def run(repo, packs=None, only=None, full=(), stock=None, models=True):
     missing = [pack for pack in packs if not (repo / pack).is_dir()]
     require(not missing, 'No such pack: ' + ', '.join(missing))  # a misspelt --pack would check nothing and pass
     full = {name.lower() for name in full}; index = picture_index(repo, stock); problems = []; materials = 0; drawn = set()
-    chosen = [path for pack in packs for path in sorted((repo / pack).glob('*.mtr')) if only is None or path.stem.lower() in only]
+    pairs = overlays(repo); above = {under: top for top, under in pairs}
+    # A base material its companion holds a material of the same name over is never drawn: the companion's is checked.
+    hidden = {(under, path.stem.lower()) for top, under in pairs if (repo / top).is_dir() for path in (repo / top).glob('*.mtr')}
+    chosen = [path for pack in packs for path in sorted((repo / pack).glob('*.mtr'))
+              if (only is None or path.stem.lower() in only) and (pack, path.stem.lower()) not in hidden]
     # Every pack's materials, not only those chosen: a lights-out or halo variant checked alone (`--only`) is still
     # envkit's when the material whose maps it names is.
     every = {path.stem.lower() for pack in in_scope(repo) for path in (repo / pack).glob('*.mtr')} | {path.stem.lower() for path in chosen}
@@ -319,7 +332,7 @@ def run(repo, packs=None, only=None, full=(), stock=None, models=True):
         # envkit's when the maps it names are those of a material envkit's models draw.
         stems = {path.stem.lower()} | {next((texture[:-2] for one in MAPS if texture.endswith(one)), texture)
                                        for texture in material_textures(path.read_text(encoding='latin-1')).values()}
-        for one in material_problems(path, index, full, envkit=bool(stems & theirs), sized=sized):
+        for one in material_problems(path, index, full, envkit=bool(stems & theirs), sized=sized, above=above):
             if one.startswith(SIZE) and path.stem.lower() in excused:
                 used.add(path.stem.lower())
             elif one.startswith(NOTE):
@@ -331,7 +344,6 @@ def run(repo, packs=None, only=None, full=(), stock=None, models=True):
     problems += [f'{EXCEPTIONS}: {name} keeps its maps within their rule now; take it off the list' for name in sorted((set(excused) & checked & sized) - used)]
     if used:
         notes.append(f'{len(used)} materials keep oversized maps on the exception list ({EXCEPTIONS})')
-    pairs = overlays(repo)
     left = 0
     if models:
         found, left = model_problems(repo, in_scope(repo), drawn)

@@ -2724,6 +2724,7 @@
     "tools/itemkit/workspace.py": [],
     "tools/pbr/__init__.py": [],
     "tools/pbr/check.py": [
+      "docs/additions/catalog.json",
       "docs/pbr/check-exceptions.json",
       "hakbuilder.json",
       "tools/pbr/inventory.py",
@@ -2747,6 +2748,7 @@
       "tools/armorkit/client.py",
       "tools/envkit/__init__.py",
       "tools/envkit/prop_fixture.py",
+      "tools/pbr/inventory.py",
       "tools/shared_tools.py",
       "tools/tilekit/__init__.py",
       "tools/tilekit/material.py"
