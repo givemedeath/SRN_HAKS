@@ -52,6 +52,14 @@ maps, its `.mtr` files and its de-lit colour textures, listed above the original
 colour textures stay where they are, and dropping the companion from a pack list turns the upfit off. Each
 companion keeps the 1,900 MiB build margin envkit uses.
 
+## Compiled placeables
+
+Phase 0 probe, 2026-11-28 (`tools/pbr/tangent_probe.py`): two of `srn_placeable`'s compiled-only models
+(`p_x2x2cart`, `p_x1tewithpchute`) and an ASCII control (`shp_crate1_l`) were given tilekit `upscale` materials with
+strong relief, and photographed in the client with and without them, in daylight. Both binaries draw the relief and
+sheen with no black faces, seams or light from the wrong side, as the ASCII control does. Compiled placeables can take
+materials without being compiled again. One sun angle was checked; the pilot's night views check moving lights.
+
 ## Phases
 
 Each gate is the user's approval.
