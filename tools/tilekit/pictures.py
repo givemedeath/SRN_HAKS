@@ -120,6 +120,29 @@ def height_of(colour, *, detail=2, broad=24):
     return np.clip(fine / spread * 0.5 + 0.5, 0, 1)
 
 
+def delit(colour, strength=0.6, *, broad=None, alpha=None):
+    """`colour` (uint8 RGB array) with the light and shade painted into it taken out, `strength` 0-1 of the way: each
+    pixel is brightened or darkened by how far the picture's broad brightness round it (a blur `broad` pixels wide,
+    an eighth of its shorter side by default) stands from the mean. Fine detail (grain, joints, rivets) and the mean
+    colour stay; a gradient, a painted shadow or a hot spot flattens, so the game's lights do the shading (PBR plan,
+    de-lighting). The change per pixel is held between half and twice, so a dark panel the painter meant stays dark."""
+    require(0.0 <= float(strength) <= 1.0, 'De-lighting strength is 0-1')
+    colour = np.asarray(colour, np.float64)[..., :3]
+    grey = colour @ np.array([0.2126, 0.7152, 0.0722])
+    radius = int(broad) if broad else max(4, min(grey.shape) // 8)
+    # An atlas lays its parts on black: empty pixels count for nothing in the broad brightness and are left as they are,
+    # or a part beside them is taken for shadowed and brightened (fence sheet, 2026-11-28).
+    used = (grey > 6).astype(np.float64)
+    if alpha is not None:
+        used *= np.asarray(alpha, np.float64) >= 128
+    blur = lambda values: _wrapped_blur(_wrapped_blur(values, radius), radius)  # two box passes, close to a Gaussian
+    shade = blur(grey * used) / np.maximum(blur(used), 1e-3)
+    mean = float((grey * used).sum() / max(used.sum(), 1.0))
+    factor = np.clip((max(mean, 1.0) / np.maximum(shade, 1.0)) ** float(strength), 0.5, 2.0)
+    factor = np.where(used > 0, factor, 1.0)
+    return np.uint8(np.clip(colour * factor[..., None], 0, 255) + 0.5)
+
+
 def toned(colour, like, amount=1.0):
     """`colour` (uint8 RGB array) with its mean colour moved `amount` of the way to that of the picture `like`, its
     light and dark kept: how a master takes the place of a texture without the district changing colour."""

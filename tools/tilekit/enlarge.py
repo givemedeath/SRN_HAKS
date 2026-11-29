@@ -42,9 +42,11 @@ def enlarge(client, local, bindings_path, repo, spec, folder, *, only=None, dead
         old = np.ascontiguousarray(np.asarray(material.current(repo, textures[name].get('copy', name), stock=stock, **material.of_spec(spec)))[..., :3])  # a copy starts from its source
         source = hashlib.sha256(repr(old.shape).encode() + old.tobytes()).hexdigest()
         target, record = folder / f'{name}.png', folder / f'{name}.json'
-        if target.exists() or record.exists():
+        # The record is written before the picture, and the picture last by a rename: a picture is only ever there whole
+        # and with its record, and a record alone is a run stopped between the two, made again (review of PR 211).
+        if target.exists():
             was = json.loads(record.read_text(encoding='utf-8')) if record.is_file() else {}
-            require(target.is_file() and was.get('source') == source and was.get('doubled') == times and was.get('upscaler') == reference.UPSCALER,
+            require(record.is_file() and was.get('source') == source and was.get('doubled') == times and was.get('upscaler') == reference.UPSCALER,
                     f'{target} was not made from the {name} the game draws now, doubled {times} times by {reference.UPSCALER}: take it and its record away and enlarge again')
             told[name] = 'kept'; continue
         picture = wrapped(old)
@@ -60,8 +62,8 @@ def enlarge(client, local, bindings_path, repo, spec, folder, *, only=None, dead
             require(doubled.shape[:2] == (picture.shape[0] * 2, picture.shape[1] * 2), f'{name}: the model gave {doubled.shape[1]}x{doubled.shape[0]}, not the picture doubled')
             picture = doubled
         cut = MARGIN * 2 ** times
-        Image.fromarray(picture[cut:-cut, cut:-cut]).save(target)
         record.write_text(json.dumps({'kind': 'tilekit-enlarged', 'texture': name, 'source': source, 'doubled': times, 'upscaler': reference.UPSCALER}, indent=1) + '\n', encoding='utf-8')
+        material.kept_last(Image.fromarray(picture[cut:-cut, cut:-cut]), target)
         told[name] = 'enlarged'
         if say: say(json.dumps({'texture': name, 'state': 'enlarged', 'size': [picture.shape[1] - 2 * cut, picture.shape[0] - 2 * cut]}), flush=True)
     return told

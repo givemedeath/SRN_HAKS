@@ -27,7 +27,10 @@ from . import PARTS, require
 from .client_settings import settings
 
 TILE = 10.0
-HAKS = ('srn_t_dgt04', 'srn_t_udp1', 'srn_t_common', 'srn_door', 'srn_placeable', 'srn_envprop', 'srn_2da')  # as a module lists them, first wins
+HAKS = ('srn_t_dgt04', 'srn_t_udp1', 'srn_t_common', 'srn_door', 'srn_placeable_pbr', 'srn_placeable', 'srn_envprop', 'srn_2da')  # as a module lists them, first wins
+# Packs a review loads once hakbuilder.json registers them: the PBR companion (docs/pbr/plan.md), whose materials the
+# compiled tiles are pinned to (`compiled.BORROW`) from the day it ships.
+UNTIL_REGISTERED = ('srn_placeable_pbr',)
 TLK = 'srn'
 START, HOLD = 8.0, 6.0  # seconds before the first view, and each view is held
 ARRIVE = 8.0  # seconds given to a view in another area than the last, for the area to load
@@ -357,12 +360,21 @@ def read_area(path, run=None):
     return are['Width']['value'], are['Height']['value'], [(one['Tile_ID']['value'], one['Tile_Orientation']['value']) for one in are['Tile_List']['value']]
 
 
+def registered(haks, repo=None):
+    """`haks` without those of `UNTIL_REGISTERED` that hakbuilder.json does not register yet."""
+    import json
+    repo = Path(repo) if repo else Path(__file__).resolve().parents[2]
+    known = {one['Name'] for one in json.loads((repo / 'hakbuilder.json').read_text(encoding='utf-8-sig'))['HakList']}
+    return tuple(pack for pack in haks if pack not in UNTIL_REGISTERED or pack in known)
+
+
 def build(name, areas, shots, output, game, built, *, overlay=None, haks=HAKS, tlk=TLK, start=START, hold=HOLD, arrive=ARRIVE, more=None):
     """Build the review module into the fresh folder `output`: a user folder of its own holding the module, the talk
     table and the built packs (as hard links to those in `built`, copies where the file system has none), with a pack
     of the module's own first in its list holding the files of `overlay`. areas: [{tag, title, tileset, width, height,
     laid, light}]; more: script of the caller's own (`enter_script`). Returns the record envkit's client run takes."""
     require(NAME.fullmatch(name), 'A review\'s name is a lowercase resref of at most 11 characters')
+    haks = registered(haks)
     require(name not in {pack.lower() for pack in haks}, f'A review is not named like a pack it loads ({name}): its own pack would be written over that one')
     root, output, built = Path(game), Path(output).resolve(), Path(built).resolve()
     require((root / 'data').is_dir(), 'The game install folder is required (the one holding data/)')

@@ -65,7 +65,7 @@ def _enlarged(old, size):
     return np.asarray(picture.filter(ImageFilter.UnsharpMask(radius=1.5, percent=60, threshold=2)) if size[0] > np.asarray(old).shape[1] else picture)
 
 
-def make(old, how, scan=None, *, enlarged=None):
+def make(old, how, scan=None, *, enlarged=None, baked=None):
     """The pictures of a restyled texture: {colour, normal: uint8 RGB arrays, roughness, metal: 0-1 arrays}, at
     how['size'] ([width, height]). old: the texture as the game draws it now (uint8 array). how: {route, size, and by
     route: repeat (times the scan tiles across the texture, default 1), tone (0-1 of the way the scan's mean colour moves
@@ -73,9 +73,11 @@ def make(old, how, scan=None, *, enlarged=None):
     (pixels of the old picture, as enlarged, below which its detail is given up to the scan's, default 12), relief
     (pixels of rise guessed relief stands, default 2), roughness (0-1, an upscale's, default 0.8), glow (`glow`),
     turn (the scan a quarter turn anticlockwise, `turned`), wrap ('rows': `pictures.wrapped_rows`), crisp (how many times
-    steeper a cut-out's edge is made), plain (`write`), recolour (`build`: a redrawn picture takes the old one's broad colours), join (`build`: it is made to tile, `pictures.joined`)}. An
+    steeper a cut-out's edge is made), bakedDetail (0-1 of the route's fine relief laid over a baked one), delight (0-1: painted light and shade taken out first, `pictures.delit`; delightBroad
+    its blur width in pixels), plain (`write`), recolour (`build`: a redrawn picture takes the old one's broad colours), join (`build`: it is made to tile, `pictures.joined`)}. An
     old picture with holes in it (an alpha channel in use) gives `alpha` too, and a glow asked for gives `glow`.
-    enlarged: the old picture as an upscaling model enlarged it (`enlarge`), which an upscale then starts from."""
+    enlarged: the old picture as an upscaling model enlarged it (`enlarge`), which an upscale then starts from. baked: the
+    normal map an image model estimated for it (`baked.bake`), which then stands in for the relief the route made."""
     route = how.get('route'); require(route in ROUTES, 'A texture\'s route is one of ' + ', '.join(ROUTES))
     size = tuple(how.get('size', ())); require(len(size) == 2 and all(side in SIZES for side in size), f'A texture\'s size is two of {SIZES}')
     require(route == 'upscale' or scan is not None, f'The {route} route needs a scan')
@@ -83,7 +85,18 @@ def make(old, how, scan=None, *, enlarged=None):
     old = np.asarray(old); source = old[..., :3] if enlarged is None else np.asarray(enlarged)[..., :3]
     if how.get('wrap') == 'rows':  # a facade whose top does not run on into its bottom: see pictures.wrapped_rows
         source = pictures.wrapped_rows(source)
+    if how.get('delight'):  # painted light and shade taken out first, so the relief guessed from it does not follow them
+        source = pictures.delit(source, float(how['delight']), broad=how.get('delightBroad'),
+                                alpha=old[..., 3] if old.shape[2] == 4 and enlarged is None else None)
     made = _routed(source, how, route, size, scan)
+    if baked is not None:  # the model's relief, with `bakedDetail` (default 0.35) of the route's own fine relief over it: the
+        # model finds panels and frames and leaves painted patterns flat, but misses rivets and grain (bake-1, 2026-11-28)
+        from PIL import Image
+        model = np.asarray(Image.fromarray(np.asarray(baked, np.uint8)[..., :3]).resize(size, Image.LANCZOS), np.float64) / 127.5 - 1
+        guessed = made['normal'].astype(np.float64) / 127.5 - 1; detail = float(how.get('bakedDetail', 0.35))
+        require(0.0 <= detail <= 1.0, 'bakedDetail is 0-1')
+        model[..., :2] += detail * guessed[..., :2]
+        made['normal'] = _renormal(np.clip(model * 0.5 + 0.5, 0, 1) * 255)
     if old.shape[2] == 4 and int(old[..., 3].min()) < 250:  # a picture with holes in it keeps them, where it had them
         from PIL import Image
         made['alpha'] = np.asarray(Image.fromarray(old[..., 3]).resize(size, Image.LANCZOS))
@@ -212,6 +225,16 @@ def _tree(repo, before, pack):
     return {name.lower(): name for name in (line.rsplit('/', 1)[-1] for line in listed.stdout.splitlines())}
 
 
+def kept_last(image, target):
+    """Save a PIL image as `target` whole or not at all: written beside it under another name, then renamed over it.
+    `enlarge` and `bake` write their record first and their picture last with this, so a stopped run leaves a record
+    alone, which the next run makes again, and never a picture without its record."""
+    import os
+    target = Path(target); staged = target.with_name(target.stem + '.partial' + target.suffix)
+    image.save(staged); os.replace(staged, target)
+    return target
+
+
 def _upright(picture, data):
     """A pack's picture as the game shows it: the game takes a standard DDS's first row for the bottom (see `write`),
     so one read top row first is turned over. A redraw restyled over came out upside down without this (shop wall,
@@ -279,13 +302,14 @@ def _derived(folder, name, old, *, doubled=None):
         require(was.get('doubled') in (None, doubled) and was.get('upscaler') in (None, reference.UPSCALER), f'{again} another enlargement than {doubled} times by {reference.UPSCALER}: enlarge it again')
 
 
-def build(spec, repo, masters, folder, crunch, *, only=None, compress=None, enlarged=None, redrawn=None, stock=None):
+def build(spec, repo, masters, folder, crunch, *, only=None, compress=None, enlarged=None, redrawn=None, baked=None, stock=None):
     """Make and write every texture of a material spec ({before (the commit whose packs hold the original pictures,
     `current`), grades: {name: grade}, textures: {name: how}}; how['copy'] names the texture a new one (a copied
     terrain's) starts from; how['master']
     names a scan's folder in `masters`, how['grade'] one of the spec's grades, `pictures.graded`) into `folder`. A
     texture that is `doubled` starts from its picture in `enlarged`, the folder `enlarge.enlarge` filled, and one that
-    is `redrawn` from its picture in `redrawn`, the folder `redraw.redraw` filled.
+    is `redrawn` from its picture in `redrawn`, the folder `redraw.redraw` filled; one that is `baked` takes its relief from
+    the normal map in `baked`, the folder `baked.bake` filled.
     Returns {name: {route, size, grade, files}}."""
     from . import enlarge
     textures = spec.get('textures'); require(isinstance(textures, dict) and textures, 'A material spec lists its textures')
@@ -306,7 +330,11 @@ def build(spec, repo, masters, folder, crunch, *, only=None, compress=None, enla
             picture = pictures.recoloured(picture, old)
         if picture is not None and how.get('join'):
             picture = pictures.joined(picture)
-        made = make(old, how, scan, enlarged=picture)
+        relief = None
+        if how.get('baked'):
+            from . import baked as baking
+            relief = baking.normal_of(baked, name, old, how)
+        made = make(old, how, scan, enlarged=picture, baked=relief)
         if how.get('stain'):  # grime over the whole texture, before the district's grade; see pictures.stained
             require(0 < float(how['stain']) <= 1, f'{name}: a stain is between 0 and 1')
             made = pictures.stained(made, name, float(how['stain']))

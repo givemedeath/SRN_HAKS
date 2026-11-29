@@ -10,7 +10,7 @@ from tools.tilekit import compiled, inventory
 
 REPO = Path(__file__).resolve().parents[2]
 PACKS = ('srn_t_common', 'srn_t_dgt04', 'srn_t_fcx01', 'srn_t_nac01', 'srn_t_srx01', 'srn_t_srx02', 'srn_t_sxc01', 'srn_t_sxs01', 'srn_t_tbx78', 'srn_t_tfb01', 'srn_t_udp1', 'srn_t_udp2')  # the packs with sources: named so the test selector checks them out and runs this when one changes
-BORROWED = ('srn_door', 'srn_placeable', 'srn_envprop')  # the packs whose materials the sources may borrow (compiled.BORROW), named for the same reason
+BORROWED = ('srn_door', 'srn_placeable_pbr', 'srn_placeable', 'srn_envprop')  # the packs whose materials the sources may borrow (compiled.BORROW), named for the same reason
 
 MODEL = '''newmodel t_a01
 beginmodelgeom t_a01
@@ -178,6 +178,8 @@ class RepositoryTests(unittest.TestCase):
     def test_every_kept_source_has_the_binary_the_manifest_pins(self):
         self.assertEqual(sorted({key.split('/')[0] for key in compiled.sources(REPO)}), sorted(PACKS))  # a new pack with sources is named above
         self.assertEqual(compiled.BORROW, BORROWED)
+        from tools.tilekit import review  # a pack whose materials compiled tiles take is one their reviews load (PR 211 guard)
+        self.assertEqual([pack for pack in compiled.BORROW if pack not in review.HAKS], [])
         self.assertEqual(test_impact.SOURCES, compiled.SOURCES)  # CI checks out and guards the same folder
         self.assertEqual(compiled.check(REPO), [])
 

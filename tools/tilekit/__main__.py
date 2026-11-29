@@ -108,7 +108,7 @@ def material_command(chosen):
     masters = chosen.masters or shared_tools.tools_root(chosen.repo)[0] / 'tilekit' / 'masters'
     crunch = shared_tools.resolve_tool('crunch', chosen.repo)['path']
     told = material.build(spec, chosen.repo, masters, chosen.out, crunch, only=chosen.only.split(',') if chosen.only else None, enlarged=chosen.enlarged,
-                          redrawn=chosen.redrawn, stock=chosen.stock)
+                          redrawn=chosen.redrawn, baked=chosen.baked, stock=chosen.stock)
     print(json.dumps(told, indent=2))
     return 0
 
@@ -267,6 +267,15 @@ def screens_command(chosen):
     return 0
 
 
+def bake_command(chosen):
+    from tools.headkit.comfy import Client
+    from . import baked
+    told = baked.bake(Client(chosen.url), _json(chosen.bindings), chosen.bindings, chosen.repo, _json(chosen.spec), chosen.out,
+                      only=chosen.only.split(',') if chosen.only else None, stock=chosen.stock)
+    print(json.dumps({state: sum(one == state for one in told.values()) for state in ('baked', 'kept')}))
+    return 0
+
+
 def enlarge_command(chosen):
     from tools.headkit.comfy import Client
     from . import enlarge
@@ -343,6 +352,7 @@ def main(arguments=None):
     four.add_argument('--only', help='only these textures, comma separated'); four.add_argument('--repo', type=Path, default=REPO)
     four.add_argument('--enlarged', type=Path, help='the folder `enlarge` filled, for the textures the spec has `doubled`')
     four.add_argument('--redrawn', type=Path, help='the folder `redraw` filled, for the textures the spec has `redrawn`')
+    four.add_argument('--baked', type=Path, help='the folder `bake` filled, for the textures the spec has `baked`')
     four.add_argument('--stock', type=Path, help='a folder of base-game pictures read out of the install, for base-game textures')
     five = commands.add_parser('enlarge', help='enlarge the textures a material spec has `doubled` with the upscaling model of the shared ComfyUI')
     five.add_argument('--sheets', action='store_true', help='many small pictures a job, laid on sheets, instead of one')
@@ -350,6 +360,11 @@ def main(arguments=None):
     five.add_argument('--bindings', required=True, type=Path, help='local JSON with absolute comfyInput and comfyOutput')
     five.add_argument('--url', default='http://127.0.0.1:8188'); five.add_argument('--only', help='only these textures, comma separated'); five.add_argument('--repo', type=Path, default=REPO)
     five.add_argument('--stock', type=Path, help='a folder of base-game pictures read out of the install, for base-game textures')
+    baking = commands.add_parser('bake', help='estimate the relief of the textures a material spec has `baked` with the geometry model of the shared ComfyUI')
+    baking.add_argument('--spec', required=True, type=Path); baking.add_argument('--out', required=True, type=Path, help='the folder the baked normal maps are kept in')
+    baking.add_argument('--bindings', required=True, type=Path, help='local JSON with absolute comfyInput and comfyOutput')
+    baking.add_argument('--url', default='http://127.0.0.1:8188'); baking.add_argument('--only', help='only these textures, comma separated'); baking.add_argument('--repo', type=Path, default=REPO)
+    baking.add_argument('--stock', type=Path, help='a folder of base-game pictures read out of the install, for base-game textures')
     drawn = commands.add_parser('screens', help='lay the computer screens of a screen list (2070s) into the pictures of their devices; with --draw, draw what they show')
     drawn.add_argument('--draw', action='store_true', help='draw the contents into --pictures with the Qwen model instead'); drawn.add_argument('--contents', required=True, type=Path, help='the content list (docs/placeables/screen-pictures.json)')
     drawn.add_argument('--pictures', required=True, type=Path, help='the folder the contents are kept in'); drawn.add_argument('--bindings', type=Path, help='with --draw: local JSON with absolute comfyInput and comfyOutput'); drawn.add_argument('--url', default='http://127.0.0.1:8188')
@@ -528,6 +543,8 @@ def main(arguments=None):
             print(json.dumps({'materials': motion.build(chosen.repo)})); return 0
         if chosen.command == 'enlarge':
             return enlarge_command(chosen)
+        if chosen.command == 'bake':
+            return bake_command(chosen)
         if chosen.command == 'redraw':
             return redraw_command(chosen)
         if chosen.command == 'review':
