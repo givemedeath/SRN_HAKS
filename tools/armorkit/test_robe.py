@@ -226,5 +226,69 @@ class DeformTest(unittest.TestCase):
             np.testing.assert_allclose(sampled[name], frames[name], atol=1e-9)
 
 
+class CoatTest(unittest.TestCase):
+    def body(self):
+        return {'rootdummy': frame([0.0, 0.02, 1.2072]), 'lthigh_g': frame([-0.1, 0.0, 1.02]), 'rthigh_g': frame([0.1, 0.0, 1.02])}
+
+    def test_rest_frames_hang_the_flaps_from_the_waist_unturned_without_idle_keys(self):
+        frames = robe.coat_rest(self.body(), {})
+        self.assertTrue(np.allclose(frames['coat_root'], self.body()['rootdummy']))
+        self.assertTrue(np.allclose(frames['coat_fl1'][:3, 3], [-0.15, 0.02 + 0.043, 1.2072]))
+        self.assertTrue(np.allclose(frames['coat_br1'][:3, 3], [0.12, 0.02 - 0.104, 1.2072]))
+        self.assertAlmostEqual(frames['coat_fl1a'][2, 3], 1.2072 - 0.2056)
+        self.assertAlmostEqual(frames['coat_fl2'][2, 3], 1.2072 - 0.2056 - 0.39)
+        self.assertEqual(set(robe.coat_nodes()), set(frames))
+
+    def test_rest_frames_are_bound_as_the_idle_keys_turn_them(self):
+        quarter = [0.0, 0.0, np.sin(np.pi / 8), np.cos(np.pi / 8)]  # a quarter turn about z
+        frames = robe.coat_rest(self.body(), {'coat_root': quarter})
+        self.assertTrue(np.allclose(frames['coat_root'][:3, :3], turned([0, 0, 1], np.pi / 4)))
+
+    def test_below_the_waist_the_jacket_goes_to_its_corner_flap_and_sleeves_keep_their_arm(self):
+        frames = {**self.body(), **robe.coat_rest(self.body(), {})}
+        points = np.array([[-0.15, 0.1, 1.0], [0.15, -0.1, 0.9], [0.0, 0.0, 1.5], [-0.3, 0.0, 0.95]])
+        bones = ['torso_g', 'pelvis_g', 'lforearm_g']
+        matrix = np.array([[0.4, 0.6, 0.0], [0.5, 0.5, 0.0], [1.0, 0.0, 0.0], [0.0, 0.0, 1.0]])
+        names, out = robe.coat_weights(points, bones, matrix, frames)
+        row = lambda i: {bone: w for bone, w in zip(names, out[i]) if w > 0}
+        self.assertEqual(set(row(0)), {'coat_fl1', 'coat_fl1a'})  # front left, at its first knee
+        self.assertEqual(set(row(1)), {'coat_br1a'})  # back right, below the first knee
+        self.assertEqual(row(2), {'torso_g': 1.0})  # above the waist
+        self.assertEqual(row(3), {'lforearm_g': 1.0})  # a cuff hanging by the hip
+        self.assertNotIn('pelvis_g', names)
+        self.assertTrue(np.allclose(out.sum(axis=1), 1.0))
+
+    def test_the_coat_animations_are_the_first_chain_model_with_a_coat_model(self):
+        import tempfile
+        from pathlib import Path
+        with tempfile.TemporaryDirectory() as folder:
+            (Path(folder) / 'a_ba_coat.mdl').write_bytes(b'')
+            self.assertEqual(robe.coat_model(['pfh0', 'srn_fa_h0', 'a_fa', 'a_ba'], [folder]), 'a_ba_coat')
+            (Path(folder) / 'a_fa_coat.mdl').write_bytes(b'')
+            self.assertEqual(robe.coat_model(['pfh0', 'srn_fa_h0', 'a_fa', 'a_ba'], [folder]), 'a_fa_coat')
+            with self.assertRaises(ValueError):
+                robe.coat_model(['pmd0', 'a_da'], [folder])
+
+    def test_an_own_clip_is_keyed_on_the_robe_skeleton_only_in_axis_angle(self):
+        from tools.phenomorpher.phenomorpher.engine import anim_library
+        quarter = [0.0, 0.0, np.sin(np.pi / 8), np.cos(np.pi / 8)]
+        clip = {'length': 2.0, 'transition': 1.0, 'animroot': 'rootdummy', 'nodes': {
+            'rootdummy': {'controls': {8: {'times': np.array([0.0]), 'values': np.array([[0.0, 0.1, 1.2]])}}},
+            'torso_g': {'controls': {20: {'times': np.array([0.0, 2.0]), 'values': np.array([quarter, [0.0, 0.0, 0.0, 1.0]])}}},
+            'head_g': {'controls': {20: {'times': np.array([0.0]), 'values': np.array([quarter])}}}}}
+        nodes = {'rootdummy': {'parent': 'pfh0'}, 'torso_g': {'parent': 'rootdummy'}}
+        text = robe.clip_text('pause1', clip, nodes, 'pfh0_robe3010')
+        self.assertNotIn('head_g', text)
+        self.assertIn('    parent pfh0_robe3010', text)
+        self.assertIn('0 0 0 1 0.785398', text)
+        model = robe.model_text('pfh0_robe3010', 'a_fa_coat', {'pfh0': {'parent': None}, **nodes}, 'pfh0',
+                                {'pfh0': np.eye(4), 'rootdummy': frame([0, 0, 1.2]), 'torso_g': frame([0, 0, 1.2])},
+                                np.array([[0, 0, 1.0], [1, 0, 1.0], [0, 1, 1.0]]), np.array([[0, 1, 2]]), np.zeros((1, 3, 2)),
+                                ['torso_g'], np.ones((3, 1)), [text])
+        read = anim_library.load_model(None, model.encode('cp1252'))
+        self.assertEqual(read['parent'], 'a_fa_coat')
+        self.assertIn('pause1', read['clips'])
+
+
 if __name__ == '__main__':
     unittest.main()

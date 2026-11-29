@@ -425,7 +425,7 @@ def main(argv=None):
     p.add_argument('step', choices=('build', 'review')); p.add_argument('brief'); p.add_argument('output')
     p.add_argument('--mesh'); p.add_argument('--colours'); p.add_argument('--raw'); p.add_argument('--xatlas'); p.add_argument('--number', type=int)
     p.add_argument('--body-pack'); p.add_argument('--body', default='pmh0')
-    p.add_argument('--animations', action='append', default=[], help="folders holding the stock animation models the body's chain inherits: review skins over them, build fits in the idle")
+    p.add_argument('--animations', action='append', default=[], help="folders holding the stock animation models the body's chain inherits and the base game's coat animations (*_coat.mdl): build rides the jacket below the waist on the coat bones and fits it in the idle, review skins over them")
     p.add_argument('--sheet', help='review: the sheet of posed views to draw')
     p.add_argument('--over', help='PACK=NUMBER, the outfit the jacket is fitted over (build) and counted against (review), as compiled models in a pack folder')
     p.set_defaults(handler=command_robe)

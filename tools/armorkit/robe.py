@@ -622,8 +622,9 @@ def _number(value):
     return '0' if text in ('-0', '') else text
 
 
-def model_text(name, supermodel, nodes, root, frames, vertices, faces, uvs, bones, matrix):
-    """The skinned ASCII model of a robe: its root, its skeleton at the rest `frames` and one skin node.
+def model_text(name, supermodel, nodes, root, frames, vertices, faces, uvs, bones, matrix, clips=()):
+    """The skinned ASCII model of a robe: its root, its skeleton at the rest `frames`, one skin node and the
+    animation blocks `clips` it carries itself (`clip_text`).
 
     `vertices` (welded) and `faces` are in body space, `uvs` one per face corner, `matrix` the weights per vertex
     on `bones`. The skin's texture is the model's own name, as a robe's tint texture must be."""
@@ -652,7 +653,7 @@ def model_text(name, supermodel, nodes, root, frames, vertices, faces, uvs, bone
     for row in matrix:
         order = np.argsort(-row, kind='stable')
         lines.append('    ' + '  '.join(f'{bones[k]} {row[k]:.{DECIMALS}f}' for k in order if row[k] > 0))
-    return '\n'.join(lines + ['endnode', f'endmodelgeom {name}', f'donemodel {name}']) + '\n'
+    return '\n'.join(lines + ['endnode', f'endmodelgeom {name}', *clips, f'donemodel {name}']) + '\n'
 
 
 def gates(vertices, faces, bones, matrix, nodes, budget=BUDGET):
@@ -790,31 +791,204 @@ def worn_under(body, bind, parts, outfit, tokens=UNDER):
     return out
 
 
+COAT_FLAPS = (('fl', -1.0, 'front'), ('fr', 1.0, 'front'), ('bl', -1.0, 'back'), ('br', 1.0, 'back'))  # the base game's
+# coat helper bones under rootdummy (user, 2026-11-29: "special robe bones"; SWLOR's open coats ride them): each corner
+# of the coat a chain of three joints from the waist down, played by the robe's own `<animations>_coat` supermodel
+COAT_JOINTS = ('1', '1a', '2')
+COAT_SPANS = (0.2056, 0.39)  # metres from the waist pivot to a flap's first knee and on to its second, SWLOR's coats on
+# the Human (pmh0_robe009, pfh0_robe236), in proportion to the body's waist height
+COAT_ACROSS = {'front': 1.5, 'back': 1.2}  # a flap's hinge out from the middle, times the hip joint's
+COAT_DEPTH = {'front': 0.043, 'back': -0.104}  # metres in front of the waist pivot a flap hangs from
+COAT_TOP, COAT_BAND = 0.05, 0.10  # metres over the waist pivot the flaps start to take the jacket, and over which wholly:
+# the torso alone hung the panels into the thighs crouching, the pelvis and thighs folded them into the trousers
+COAT_SEAM = 0.04  # metres over which neighbouring flaps share a vertex, at the middle of the back and at the sides
+COAT_KNEE = 0.08  # and a flap's joints theirs
+COAT_IDLE = 'pause1'  # the clip whose first key the flaps are bound in: the coat clips angle them out even standing,
+# for long coats, and bound straight a short jacket stood out round the hips like a skirt
+WAIST_HEIGHT = 1.2072  # the Human's waist pivot the spans were measured on
+
+
+def coat_name(bone):
+    return bone.startswith('coat_')
+
+
+def coat_model(chain, folders):
+    """The base game's coat animations for the body with the animation `chain`: `<model>_coat` of the first model
+    in it that has one (a_ba_coat, a_fa_coat, a_ba2_coat, a_da_coat, ...), read from `folders`."""
+    from pathlib import Path
+    for model in chain[1:]:
+        if any((Path(folder) / (model + '_coat.mdl')).is_file() for folder in folders):
+            return model + '_coat'
+    raise ValueError(f'No coat animations for the chain {chain} in {list(map(str, folders))}: '
+                     'extract the base game\'s *_coat models into an animation folder')
+
+
+def coat_rest(frames, idle):
+    """{coat bone: 4x4}: the coat skeleton's rest frames on a body's rest `frames`, each joint turned as `idle`
+    = {bone: xyzw quaternion} keys it, so that standing the flaps keep the jacket's shape."""
+    from scipy.spatial.transform import Rotation
+    root = np.asarray(frames['rootdummy'], float)
+    scale = root[2, 3] / WAIST_HEIGHT
+    hip = abs(float(np.asarray(frames['lthigh_g'])[0, 3] - root[0, 3]))
+
+    def local(bone, offset):
+        out = np.eye(4)
+        out[:3, 3] = offset
+        if bone in idle:
+            out[:3, :3] = Rotation.from_quat(np.asarray(idle[bone], float)).as_matrix()
+        return out
+    out = {'coat_root': root @ local('coat_root', (0.0, 0.0, 0.0))}
+    for flap, side, face in COAT_FLAPS:
+        parent = 'coat_root'
+        for joint, offset in zip(COAT_JOINTS, ((side * hip * COAT_ACROSS[face], COAT_DEPTH[face] * scale, 0.0),
+                                               (0.0, 0.0, -COAT_SPANS[0] * scale), (0.0, 0.0, -COAT_SPANS[1] * scale))):
+            bone = f'coat_{flap}{joint}'
+            out[bone] = out[parent] @ local(bone, offset)
+            parent = bone
+    return out
+
+
+def coat_nodes():
+    """{coat bone: node}: the coat skeleton's parents, as `robe_nodes` and `model_text` read a skeleton."""
+    out = {'coat_root': {'parent': 'rootdummy', 'controls': {}}}
+    for flap, _, _ in COAT_FLAPS:
+        parent = 'coat_root'
+        for joint in COAT_JOINTS:
+            out[f'coat_{flap}{joint}'] = {'parent': parent, 'controls': {}}
+            parent = f'coat_{flap}{joint}'
+    return out
+
+
+def coat_weights(vertices, bones, matrix, frames):
+    """(bones, matrix): the jacket below the waist taken from the torso, pelvis and legs onto the coat flaps, from
+    `COAT_TOP` over the waist pivot, wholly `COAT_BAND` lower; each vertex to its corner's flap (left or right of
+    the middle, in front or behind the waist pivot, sharing over `COAT_SEAM`) and along it to the joint above it
+    (sharing over `COAT_KNEE`). Sleeves keep their arms."""
+    vertices, matrix = np.asarray(vertices, float), np.asarray(matrix, float)
+    lower = [i for i, bone in enumerate(bones) if bone in ('pelvis_g', 'lthigh_g', 'rthigh_g', 'lshin_g', 'rshin_g')]
+    arm = matrix[:, [i for i, bone in enumerate(bones) if 'bicep' in bone or 'forearm' in bone]].sum(axis=1)
+    names = list(bones) + [bone for bone in frames if coat_name(bone) and bone != 'coat_root' and bone not in bones]
+    out = np.zeros((len(vertices), len(names)))
+    out[:, :len(bones)] = matrix
+    torso = names.index('torso_g') if 'torso_g' in names else None
+    if lower:
+        if torso is None:
+            names.append('torso_g'); out = np.hstack([out, np.zeros((len(out), 1))]); torso = len(names) - 1
+        out[:, torso] += out[:, lower].sum(axis=1)
+        out[:, lower] = 0.0
+    root = np.asarray(frames['rootdummy'], float)[:3, 3]
+    x, y, z = vertices[:, 0] - root[0], vertices[:, 1] - root[1], vertices[:, 2]
+    share = np.clip((root[2] + COAT_TOP - z) / COAT_BAND, 0.0, 1.0) * (1.0 - arm)
+    left = np.clip(0.5 - x / COAT_SEAM, 0.0, 1.0)
+    front = np.clip(0.5 + y / (2 * COAT_SEAM), 0.0, 1.0)
+    coat = np.zeros_like(out)
+    for flap, side, face in COAT_FLAPS:
+        corner = (left if side < 0 else 1.0 - left) * (front if face == 'front' else 1.0 - front)
+        knees = [float(np.asarray(frames[f'coat_{flap}{joint}'])[2, 3]) for joint in COAT_JOINTS[1:]]
+        first = np.clip((z - knees[0]) / COAT_KNEE + 0.5, 0.0, 1.0)
+        second = np.clip((z - knees[1]) / COAT_KNEE + 0.5, 0.0, 1.0)
+        for joint, part in zip(COAT_JOINTS, (first, (1.0 - first) * second, (1.0 - first) * (1.0 - second))):
+            coat[:, names.index(f'coat_{flap}{joint}')] += corner * part
+    out = out * (1.0 - share)[:, None] + coat * share[:, None]
+    order = np.argsort(-out, axis=1, kind='stable')
+    out[np.arange(len(out))[:, None], order[:, INFLUENCES:]] = 0.0
+    out /= out.sum(axis=1, keepdims=True)
+    out = np.round(out, DECIMALS)
+    out[np.arange(len(out)), order[:, 0]] += 1.0 - out.sum(axis=1)
+    used = out.max(axis=0) > 0
+    return [bone for bone, kept in zip(names, used) if kept], out[:, used]
+
+
+def animated(body, body_pack, folders):
+    """What a robe on `body` plays: {'body': (models, owners), 'coat': its supermodel, 'idle': the coat joints'
+    `COAT_IDLE` keys, 'clips': {clip: (owner, data)} the robe plays, 'own': the clips it carries itself}. A robe is
+    animated by its own supermodel chain; the clips the body takes from a model that chain does not reach (the Human
+    female's own idles, `srn_fa_h0`, ahead of the a_fa the coat clips copy) the robe carries itself, keyed on its body
+    bones only, its flaps at rest."""
+    from pathlib import Path
+    from tools.phenomorpher.phenomorpher.engine import anim_library
+    folders = [body_pack, *folders]
+    models, _, chain = measure.animation_models(body, (Path(body_pack) / (body + '.mdl')).read_bytes(), folders)
+    owners = anim_library.effective(chain, models)
+    coat = coat_model(chain, folders)
+    path = next(Path(folder) / (coat + '.mdl') for folder in folders if (Path(folder) / (coat + '.mdl')).is_file())
+    coat_models, _, coat_chain = measure.animation_models(coat, path.read_bytes(), folders)
+    coat_owners = anim_library.effective(coat_chain, coat_models)
+    idle_clip = coat_models[coat_owners[COAT_IDLE]['owner']]['clips'][COAT_IDLE]
+    idle = {bone: np.asarray(row['controls'][20]['values'], float)[0] for bone, row in idle_clip['nodes'].items()
+            if coat_name(bone) and 20 in row.get('controls', {})}
+    # the models ahead of the one the coat clips copy (a_fa for a_fa_coat) are the body's own: their clips the coat
+    # chain has only as the stock plays them
+    base = coat[:-len('_coat')]
+    custom = set(chain[1:chain.index(base)]) if base in chain else set()
+    clips, own = {}, {}
+    for clip, row in owners.items():
+        if row['owner'] in custom:
+            own[clip] = models[row['owner']]['clips'][clip]
+            clips[clip] = (row['owner'], own[clip])
+        elif clip in coat_owners:
+            owner = coat_owners[clip]['owner']
+            clips[clip] = (owner, coat_models[owner]['clips'][clip])
+    return {'body': (models, owners), 'coat': coat, 'idle': idle, 'clips': clips, 'own': own}
+
+
+def robe_keys(clip, owner, data, root):
+    """A clip's keys as `native_motion.sample` reads them, its root renamed `root`."""
+    return {(root if node == owner else node): row for node, row in data['nodes'].items()}
+
+
+def clip_text(name, clip, nodes, root):
+    """An ASCII animation block of `clip` (as `anim_library` reads one) on the robe `root`, keyed on its skeleton
+    `nodes` only: the robe's own copy of a clip its supermodel chain does not hold."""
+    from scipy.spatial.transform import Rotation
+    lines = [f'newanim {name} {root}', f'  length {_number(clip["length"])}', f'  transtime {_number(clip.get("transition", 0.25))}',
+             f'  animroot {clip.get("animroot") or "rootdummy"}', f'  node dummy {root}', '    parent NULL', '  endnode']
+    for bone in nodes:
+        row = clip['nodes'].get(bone)
+        if row is None:
+            continue
+        parent = nodes[bone]['parent']
+        lines += [f'  node dummy {bone}', f'    parent {parent if parent in nodes else root}']
+        controls = row.get('controls', {})
+        if 8 in controls:
+            lines.append('    positionkey')
+            lines += ['      ' + ' '.join(_number(v) for v in (t, *p)) for t, p in zip(controls[8]['times'], controls[8]['values'])]
+            lines.append('    endlist')
+        if 20 in controls:
+            lines.append('    orientationkey')
+            for t, q in zip(controls[20]['times'], controls[20]['values']):
+                vector = Rotation.from_quat(np.asarray(q, float)).as_rotvec()
+                angle = float(np.linalg.norm(vector))
+                axis = vector / angle if angle > 1e-9 else np.array([0.0, 0.0, 0.0])
+                lines.append('      ' + ' '.join(_number(v) for v in (t, *axis, angle)))
+            lines.append('    endlist')
+        lines.append('  endnode')
+    return '\n'.join(lines + [f'doneanim {name} {root}'])
+
+
 def posed_fit(vertices, faces, bones, matrix, frames, body, body_pack, folders, outfit, gap=CLEARANCE / 2):
     """(vertices, record): the rigged jacket set clear of the outfit in the poses of `POSED_FIT` too: skinned there,
     each vertex inside the outfit's parts (`UNDER` and `POSED_UNDER`) is pushed out as at rest (`pushed_out`) and the
     move carried back to the rest shape through its blended bones. The Human female's idle lays her forearms against
     her hips, wider than the male's, and the sleeves went into the trousers; at rest they were clear."""
-    from pathlib import Path
-    from tools.phenomorpher.phenomorpher.engine import anim_library, native_motion
+    from tools.phenomorpher.phenomorpher.engine import native_motion
     vertices = np.asarray(vertices, float).copy()
     nodes, bind, parts = body_rig(body_pack, body)
     under = worn_under(body, bind, parts, outfit, UNDER + POSED_UNDER)
     names = [name for name in UNDER + POSED_UNDER if name in under]
-    models, _, chain = measure.animation_models(body, (Path(body_pack) / (body + '.mdl')).read_bytes(), [body_pack, *folders])
-    owners = anim_library.effective(chain, models)
-    skeleton = robe_nodes(nodes, frames, body)
+    plays = animated(body, body_pack, folders)
+    models, owners = plays['body']
+    skeleton = robe_nodes({**nodes, **coat_nodes()}, frames, body)
     record = {}
     for clip, share in POSED_FIT:
-        if clip not in owners:
+        if clip not in owners or clip not in plays['clips']:
             continue
         owner = owners[clip]['owner']
         data = models[owner]['clips'][clip]
-        animated = {(body if node == owner else node): row for node, row in data['nodes'].items()}
         time = share * float(data['length'])
-        posed_frames = native_motion.sample(skeleton, animated, time)
+        posed_frames = native_motion.sample(skeleton, robe_keys(clip, *plays['clips'][clip], body), time)
         posed = deform(vertices, bones, matrix, frames, posed_frames)
-        moved = moved_parts(under, bind, native_motion.sample(nodes, animated, time))
+        moved = moved_parts(under, bind, native_motion.sample(nodes, robe_keys(clip, owner, data, body), time))
         cleared, count = pushed_out(posed, moved, names, gap, faces)
         # each vertex's blended turn, undone: the move in the pose becomes a move at rest
         turn = np.zeros((len(vertices), 3, 3))
@@ -846,6 +1020,13 @@ def rig(vertices, faces, body_pack, body='pmh0', outfit=None, animations=(), say
     fitted_vertices, weight, there, grown = fitted(placed, faces, cuffs, frames, moved_parts(under, bind, frames))
     record.update(grown)
     bones, matrix = weights(narrowed(weight, fitted_vertices, there))
+    if animations:
+        # below the waist the jacket rides the base game's coat bones, bound as the coat clips stand
+        plays = animated(body, body_pack, animations)
+        frames = {**frames, **coat_rest(frames, plays['idle'])}
+        bones, matrix = coat_weights(fitted_vertices, bones, matrix, frames)
+        record['coat'] = {'supermodel': plays['coat'], 'own': sorted(plays['own']),
+                          'vertices': int((matrix[:, [i for i, bone in enumerate(bones) if coat_name(bone)]].sum(axis=1) > 0).sum())}
     if animations and outfit is not None:
         fitted_vertices, record['posedFit'] = posed_fit(fitted_vertices, faces, bones, matrix, frames, body, body_pack, animations, outfit)
     say('rigged', record)
@@ -884,7 +1065,15 @@ def run(document, mesh, colours, raw, xatlas, output, body_pack, number, body='p
     name = registry.model_name(body, 'robe', number)
     nodes = body_rig(body_pack, body)[0]
     welded = mapping[laid]
-    text = model_text(name, body, nodes, body, frames, fitted_vertices, welded, uv[laid], bones, matrix)
+    supermodel, clips = body, ()
+    if 'coat' in fit_record:
+        # a coat plays its supermodel's clips; those the body takes elsewhere it carries itself, on its own skeleton
+        nodes = {**nodes, **coat_nodes()}
+        plays = animated(body, body_pack, animations)
+        held = {bone: nodes[bone] for bone in skeleton(nodes, bones, body)}
+        supermodel = plays['coat']
+        clips = [clip_text(clip, data, held, name) for clip, data in sorted(plays['own'].items())]
+    text = model_text(name, supermodel, nodes, body, frames, fitted_vertices, welded, uv[laid], bones, matrix, clips)
     (output / 'ascii' / (name + '.mdl')).write_text(text, encoding='cp1252', newline='\n')
     for folder in ('ascii', 'resources'):
         (output / folder / (name + '.plt')).write_bytes(export.tint(*tinted))
@@ -932,26 +1121,36 @@ def review(output, body_pack, folders, body='pmh0', sheet=None, worst=25, outfit
     with np.load(Path(output) / 'robe.npz') as held:
         vertices, faces, matrix, bones = held['v'], held['f'], held['matrix'], held['bones'].tolist()
         frames = {key[len('frame__'):]: held[key] for key in held.files if key.startswith('frame__')}
-    blob = (Path(body_pack) / (body + '.mdl')).read_bytes()
-    models, _, chain = measure.animation_models(body, blob, [body_pack, *folders])
-    owners = anim_library.effective(chain, models)
+    coat = any(coat_name(bone) for bone in bones)
+    if coat:
+        # a coat is played by its own supermodel chain, the body by the body's (`animated`)
+        plays = animated(body, body_pack, folders)
+        models, owners = plays['body']
+    else:
+        blob = (Path(body_pack) / (body + '.mdl')).read_bytes()
+        models, _, chain = measure.animation_models(body, blob, [body_pack, *folders])
+        owners = anim_library.effective(chain, models)
     nodes = models[body]['nodes']
     bind = native_motion.sample(nodes)
-    skeleton_nodes = robe_nodes(nodes, frames, body)
+    skeleton_nodes = robe_nodes({**nodes, **(coat_nodes() if coat else {})}, frames, body)
     parts = worn_under(body, bind, measure.body(body_pack, body)[1], outfit)
 
     def keys(clip):
         owner = owners[clip]['owner']
         clip_data = models[owner]['clips'][clip]
-        return {(body if node == owner else node): row for node, row in clip_data['nodes'].items()}, clip_data
+        worn = robe_keys(clip, *plays['clips'][clip], body) if coat else None
+        return robe_keys(clip, owner, clip_data, body), clip_data, worn
 
     rows = {}
     for clip, row in owners.items():
-        animated, data = keys(clip)
+        if coat and clip not in plays['clips']:
+            continue
+        animated_keys, data, worn = keys(clip)
+        worn = worn or animated_keys
         times = native_motion.sample_times(data)
         found = (0.0, 0.0, 0.0)
         for time in times[::max(1, len(times) // SAMPLES)]:
-            ratio = stretch(vertices, deform(vertices, bones, matrix, frames, native_motion.sample(skeleton_nodes, animated, time)), faces)
+            ratio = stretch(vertices, deform(vertices, bones, matrix, frames, native_motion.sample(skeleton_nodes, worn, time)), faces)
             found = max(found, (float(np.percentile(ratio, 99.9)), float(ratio.max()), float(time)))
         rows[clip] = (row['owner'], *(round(value, 3) for value in found))
     table = dict(sorted(rows.items(), key=lambda item: -item[1][1])[:worst])
@@ -961,10 +1160,12 @@ def review(output, body_pack, folders, body='pmh0', sheet=None, worst=25, outfit
         for clip, share in REVIEW:
             if clip not in owners:
                 continue
-            animated, data = keys(clip)
+            if coat and clip not in plays['clips']:
+                continue
+            animated_keys, data, worn = keys(clip)
             time = share * float(data['length'])
-            posed = deform(vertices, bones, matrix, frames, native_motion.sample(skeleton_nodes, animated, time))
-            moved = native_motion.sample(nodes, animated, time)
+            posed = deform(vertices, bones, matrix, frames, native_motion.sample(skeleton_nodes, worn or animated_keys, time))
+            moved = native_motion.sample(nodes, animated_keys, time)
             body_parts = moved_parts(parts, bind, moved)
             shares[clip] = round(float(inside(posed, body_parts, [name for name in body_parts if name[:4] not in ('hand', 'foot')]).mean()), 4)
             drawn = {**{name: {'v': v, 'f': f} for name, (v, f) in body_parts.items()}, 'jacket': {'v': posed, 'f': faces}}

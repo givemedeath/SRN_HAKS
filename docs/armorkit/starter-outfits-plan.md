@@ -635,6 +635,21 @@ the arm; below the waist the front and side panels go to the pelvis and toward t
 inside the outfit at rest are pushed out. Offline over 3010: 2.3% of the jacket inside the outfit standing, 7.0% arms
 up, 4.1% crouching; worst stretch 30 times on short underarm edges, 99.9th percentile 10.9. Next: step J5.
 
+2026-11-29, coat bones (user: "Arent there special robe bones that can be used for this?"). However weighted to the
+torso, pelvis and thighs, the jacket's lower panels went into the Human female's thighs in the game's crouch loop
+(`getlowlp`), where her thighs reach into the outfit's own shirt. SWLOR's open coats (`sw_pt_robe`, robes 009 to 012
+and 236) ride the base game's coat helper bones instead: `coat_root` under rootdummy and a chain of three joints at
+each corner (`coat_fl1`, `coat_fl1a`, `coat_fl2`, likewise fr, bl, br), played by the robe's own supermodel, the base
+game's `a_ba_coat`, `a_fa_coat`, `a_ba2_coat`, `a_da_coat` and the rest (`nwn_base.key`), which hang the flaps with
+gravity crouching and lay them on the lap sitting. A test on robe-f4 and robe-8 in the client draped the hem over the
+thighs crouching. `robe.py` now builds every jacket so: below the waist its weights go to the corner flaps
+(`coat_weights`), the flaps are bound as the coat clips stand (`COAT_IDLE`: bound straight, the long-coat flare of
+the idle stood a short jacket out round the hips), the supermodel is the body's coat model (`coat_model`), and the
+clips the body takes from its own models ahead of the stock one (the Human female's `srn_fa_h0` idles) the robe
+carries itself (`clip_text`). Reviews and the posed fit pose the robe through its own chain (`animated`). The
+animation folder must hold the base game's `*_coat.mdl`, extracted with
+`nwn_resman_extract --root <game> --no-ovr -p _coat -d .tmp/armorkit-phase0/stock`. Nothing of SWLOR's ships.
+
 The risk is stated plainly: the one robe built here, the trial's workwear, measured a worst stretch of 26.4
 times and 16.7 cm of penetration walking when its review was rerun on fixed code (docs/robes/results.md), and
 was approved in the client all the same. A jacket is shorter than that outfit and has no legs, which is the
