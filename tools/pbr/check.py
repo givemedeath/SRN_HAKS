@@ -77,6 +77,20 @@ def dds_header(path):
     return width, height, max(struct.unpack_from('<I', head, 28)[0], 1), head[84:88].decode('latin-1')
 
 
+BLOCK_BYTES = {'DXT1': 8, 'ATI1': 8, 'BC4U': 8, 'DXT3': 16, 'DXT5': 16, 'ATI2': 16, 'BC5U': 16}
+
+
+def payload_shortfall(path, width, height, levels, code):
+    """How many bytes a block-compressed DDS lacks for the levels its header declares (0 when whole, and for a format
+    this check does not size): a header whose mip count is right says nothing of the levels being there (review of
+    PR 211)."""
+    size = BLOCK_BYTES.get(code)
+    if size is None:
+        return 0
+    needed = sum(max(1, -(-max(width >> level, 1) // 4)) * max(1, -(-max(height >> level, 1) // 4)) * size for level in range(levels))
+    return max(0, needed - (Path(path).stat().st_size - 128))
+
+
 def _bc4(blocks):
     from tools.tilekit import pictures
     return pictures._alphas(blocks)
@@ -210,6 +224,10 @@ def material_problems(path, index, full=(), envkit=False, sized=None, above=None
         from tools.tilekit import pictures
         if levels < pictures.whole_chain(width, height) - 2:
             told.append(f'{mapped.parent.name}/{mapped.name}: {levels} mip levels of {pictures.whole_chain(width, height)}; a map without its chain draws black')
+        short = payload_shortfall(mapped, width, height, levels, code)
+        if short:
+            told.append(f'{mapped.parent.name}/{mapped.name}: {short} bytes shorter than its {levels} levels of {code} need; a map cut short draws black')
+            continue
         # A halo's glow is its own colour picture (envkit, docs/envkit/lights.md): the same picture, so no size of its own.
         if name not in full and texture not in full and texture[:-2] not in full and texture != named[0]:
             if sized is not None:
@@ -323,6 +341,10 @@ def run(repo, packs=None, only=None, full=(), stock=None, models=True):
     hidden = {(under, path.stem.lower()) for top, under in pairs if (repo / top).is_dir() for path in (repo / top).glob('*.mtr')}
     chosen = [path for pack in packs for path in sorted((repo / pack).glob('*.mtr'))
               if (only is None or path.stem.lower() in only) and (pack, path.stem.lower()) not in hidden]
+    # A base checked alone is checked as the game draws it: the companion's material in place of each it hides
+    # (review of PR 211), so `--pack srn_placeable` does not pass on materials that are never drawn.
+    chosen += [repo / top / f'{name}.mtr' for top, under in pairs if under in packs and top not in packs
+               for pack, name in sorted(hidden) if pack == under and (only is None or name in only)]
     # Every pack's materials, not only those chosen: a lights-out or halo variant checked alone (`--only`) is still
     # envkit's when the material whose maps it names is.
     every = {path.stem.lower() for pack in in_scope(repo) for path in (repo / pack).glob('*.mtr')} | {path.stem.lower() for path in chosen}

@@ -13,12 +13,13 @@ def bc4_block(value):
 
 
 def dds(path, width, height, code, blocks, levels=None):
-    """A standard DDS with a header and its largest level from `blocks` (bytes of one block, repeated)."""
+    """A standard DDS with a header and every level it declares from `blocks` (bytes of one block, repeated)."""
     from tools.tilekit import pictures
     levels = pictures.whole_chain(width, height) if levels is None else levels
     head = bytearray(128); head[:4] = b'DDS '; struct.pack_into('<IIIII', head, 4, 124, 0x1007, height, width, 0)
     struct.pack_into('<I', head, 28, levels); head[84:88] = code.encode('latin-1')
-    Path(path).write_bytes(bytes(head) + blocks * ((width // 4) * (height // 4)) + b'\0' * 64)
+    chain = sum(max(1, -(-max(width >> level, 1) // 4)) * max(1, -(-max(height >> level, 1) // 4)) for level in range(levels))
+    Path(path).write_bytes(bytes(head) + blocks * chain)
 
 
 def tga(path, width, height, value=100):
@@ -97,7 +98,7 @@ class CheckTests(unittest.TestCase):
     def test_a_map_cut_short_is_a_problem_not_a_crash(self):
         tga(self.pack / 'crate.tga', 128, 128); material(self.pack, 'crate'); maps(self.pack, 'crate', 64)
         path = self.pack / 'crate_n.dds'; path.write_bytes(path.read_bytes()[:200])
-        self.assertTrue(any('shorter than its size says' in one for one in self.problems()))
+        self.assertTrue(any('bytes shorter' in one for one in self.problems()))
 
     def test_a_malformed_overlay_is_refused(self):
         (self.repo / 'hakbuilder.json').write_text(json.dumps({'Overlays': [{'Pack': 'srn_placeable_pbr'}]}), encoding='utf-8')
@@ -164,6 +165,20 @@ class CheckTests(unittest.TestCase):
         self.assertEqual(run(), [])
         tga(self.pack / 'crate.tga', 64, 64, value=101)  # the base picture is repaired after the companion was built
         self.assertIn('rebuild it', run()[0])
+
+    def test_a_map_shorter_than_its_levels_is_found(self):
+        tga(self.pack / 'crate.tga', 128, 128); material(self.pack, 'crate'); maps(self.pack, 'crate', 64)
+        path = self.pack / 'crate_s.dds'; path.write_bytes(path.read_bytes()[:128])          # its header alone, mip count intact
+        self.assertTrue(any('crate_s.dds' in one and 'bytes shorter' in one for one in self.problems()))
+
+    def test_a_base_checked_alone_is_checked_with_its_companions_materials(self):
+        top = self.repo / 'srn_placeable_pbr'; top.mkdir()
+        (self.repo / 'hakbuilder.json').write_text(json.dumps({'HakList': [], 'Overlays': [{'Pack': 'srn_placeable_pbr', 'Over': 'srn_placeable'}]}), encoding='utf-8')
+        tga(self.pack / 'crate.tga', 128, 128); material(self.pack, 'crate'); maps(self.pack, 'crate', 64)
+        material(top, 'crate', glow=True)                                                   # the drawn material names a glow no pack holds
+        told = check.run(self.repo, ['srn_placeable'], models=False)
+        self.assertEqual(told['materials'], 1)
+        self.assertTrue(any('srn_placeable_pbr/crate.mtr' in one and 'crate_i' in one for one in told['problems']))
 
     def test_a_companion_txi_is_held_to_its_base_too(self):
         top = self.repo / 'srn_placeable_pbr'; top.mkdir()
