@@ -92,6 +92,22 @@ class Retexture(unittest.TestCase):
         self.assertEqual(meshes, ['lamp'])
         self.assertIn('    selfillumcolorkey 2\r\n      0.0 0.0 0.0 0.0\r\n      1.5 0.0 0.0 0.0\r\n', text)
 
+    def test_a_dark_mesh_glowing_only_by_its_animation_goes_dark(self):  # review: pulsing lava with no glow set
+        unlit = MODEL.replace('  selfillumcolor 1.0 0.0 0.0 \r', '  selfillumcolor 0.0 0.0 0.0 \r', 1)
+        self.assertNotEqual(unlit, MODEL)
+        keyed = unlit.replace('    selfillumcolor 1.0 0.0 0.0\r\n', '    selfillumcolorbezierkey 1\r\n      0.0 1.0 0.5 0.0 0.2 0.1 0.0 0.2 0.1 0.0\r\n', 1)
+        text, meshes = retexture.darkened(keyed, ['SIGN'])
+        self.assertEqual(meshes, ['lamp'])
+        self.assertIn('      0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0\r\n', text)  # the tangents too
+        self.assertEqual(retexture.darkened(text, ['SIGN']), (text, []))
+
+    def test_an_emitter_colour_of_too_few_numbers_and_a_bad_name_are_refused(self):  # review
+        smoke = MODEL.replace('endmodelgeom', 'node emitter puff\r\n  parent t_a01\r\n  colorStart 0.53 0.33 0.26\r\n  colorEnd\r\n  texture fxpa_smoke01\r\nendnode\r\nendmodelgeom', 1)
+        with self.assertRaisesRegex(ValueError, 'puff: its colorEnd is not three numbers'):
+            retexture.smoked(smoke, {'fxpa_smoke01': '0.3 0.31 0.33'})
+        with self.assertRaisesRegex(ValueError, 'at most 16'):
+            retexture.emitter_colours({'emitters': {'fxpa smoke01': '0.3 0.3 0.3'}})
+
     def test_an_emitter_turning_warm_as_it_rises_is_refused(self):  # review: only its start colour is set
         smoke = MODEL.replace('endmodelgeom', 'node emitter puff\r\n  parent t_a01\r\n  colorStart 0.53 0.33 0.26\r\n  colorMid 0.5 0.3 0.2\r\n  texture fxpa_smoke01\r\nendnode\r\nendmodelgeom', 1)
         with self.assertRaisesRegex(ValueError, 'colorMid 0.5 0.3 0.2 is not grey'):

@@ -71,35 +71,38 @@ def whitened(text, textures):
 
 
 def darkened(text, textures):
-    """(the model's text with the meshes drawing one of `textures` glowing no more, their names). Only a mesh that
-    glowed is changed; animations are left."""
-    wanted = {one.lower() for one in textures}; meshes = []
+    """(the model's text with the meshes drawing one of `textures` glowing no more, their names). A mesh's glow is
+    taken away where it is set and where its animations raise it (glow keys, bezier tangents too); a mesh that glowed
+    nowhere is left."""
+    wanted = {one.lower() for one in textures}; meshes = []; drawing = set()
     geometry, rest = _geometry(text)
 
     def one(found):
         block = found.group(0); bitmap = BITMAP.search(block)
         if not bitmap or bitmap.group(2).lower() not in wanted:
             return block
+        drawing.add(found.group(1).lower())
         new = COLOUR.sub(lambda line: line.group(1) + ('0.0 0.0 0.0' if line.group(2).lower() == 'selfillumcolor' else line.group(3)) + line.group(4), block)
         if new != block and any(float(value) > 0 for line in COLOUR.finditer(block) if line.group(2).lower() == 'selfillumcolor' for value in line.group(3).split()):
             meshes.append(found.group(1)); return new
         return block
     geometry = MESH.sub(one, geometry)
-    if meshes and rest:  # a glow the animations raise again: its keys go dark too
-        names = {mesh.lower() for mesh in meshes}
-
+    if drawing and rest:  # a glow the animations raise, with or without one set: its keys go dark too
         def animated(found):
-            if found.group(1).lower() not in names:
+            if found.group(1).lower() not in drawing:
                 return found.group(0)
-            out, keys = [], False
+            out, keys, lit = [], False, False
             for line in found.group(0).splitlines(keepends=True):
                 words = line.split()
                 if words and keys and re.fullmatch(NUMBER, words[0]) and len(words) >= 4:
+                    lit = lit or any(float(value) != 0 for value in words[1:] if re.fullmatch(NUMBER, value))
                     body = line.rstrip('\r\n'); end = line[len(body):]; lead = body[:len(body) - len(body.lstrip())]
-                    line = lead + ' '.join([words[0], '0.0', '0.0', '0.0', *words[4:]]) + end
+                    line = lead + ' '.join([words[0], *('0.0' for _ in words[1:])]) + end  # a bezier key's tangents too
                 elif words:
                     keys = words[0].lower() in ('selfillumcolorkey', 'selfillumcolorbezierkey')
                 out.append(line)
+            if lit and found.group(1) not in meshes:
+                meshes.append(found.group(1))
             return ''.join(out)
         rest = ANIMATED.sub(animated, rest)
     return geometry + rest, meshes
@@ -109,7 +112,7 @@ ANIMATED = re.compile(r'(?ims)^[ \t]*node[ \t]+\S+[ \t]+(\S+).*?^[ \t]*endnode')
 EMITTER = re.compile(r'(?ims)^[ \t]*node[ \t]+emitter[ \t]+(\S+).*?^[ \t]*endnode')
 EMITTER_TEXTURE = re.compile(r'(?im)^[ \t]*texture[ \t]+(\S+)')
 START = re.compile(r'(?im)^([ \t]*colorStart[ \t]+)([^\r\n]*?)([ \t]*)(?=\r?$)')
-LATER = re.compile(r'(?im)^[ \t]*(colorMid|colorEnd)[ \t]+([^\r\n]*)')
+LATER = re.compile(r'(?im)^[ \t]*(colorMid|colorEnd)\b[ \t]*([^\r\n]*)')
 NUMBER = r'[-+]?(?:\d+\.?\d*|\.\d+)'
 
 
@@ -117,6 +120,7 @@ def emitter_colours(spec):
     """A retexture list's {emitter texture, lower case: start colour}, each colour three numbers 0-1."""
     found = spec.get('emitters', {}); require(isinstance(found, dict), '`emitters` maps an emitter\'s texture to a colour')
     for name, colour in found.items():
+        require(isinstance(name, str) and re.fullmatch(r'[A-Za-z0-9_\-]{1,%d}' % RESREF, name), f'{name}: a texture\'s name is at most {RESREF} letters, digits, _ or -')
         parts = str(colour).split()
         require(len(parts) == 3 and all(re.fullmatch(NUMBER, one) and 0 <= float(one) <= 1 for one in parts), f'{name}: a colour is three numbers 0-1, not {colour!r}')
     return {name.lower(): ' '.join(str(colour).split()) for name, colour in found.items()}
@@ -134,7 +138,8 @@ def smoked(text, colours):
         if colour is None:
             return block
         for later in LATER.finditer(block):  # the particles turn to these as they rise: a warm one undoes the start's
-            values = [float(value) for value in later.group(2).split()[:3]]
+            values = [float(value) for value in later.group(2).split()[:3] if re.fullmatch(NUMBER, value)]
+            require(len(values) == 3, f'{found.group(1)}: its {later.group(1)} is not three numbers: {later.group(2).strip()!r}')
             require(max(values) - min(values) < 1e-6, f'{found.group(1)}: its {later.group(1)} {later.group(2).strip()} is not grey: only the start colour is set')
         new = START.sub(lambda line: line.group(1) + colour + line.group(3), block)
         if new != block:
