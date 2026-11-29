@@ -1,0 +1,10 @@
+texture,surface_m2,share_pct,cumulative_pct,models,largest_px,copies,other_sets,other_packs,terrains
+ttu01_black,7181.47,33.818,33.818,62,,,sjm01 zsf01,,Room Wall
+tib01_lava,5125.14,24.135,57.953,64,,,,,Room Wall
+tib01_wallbase,4112.13,19.364,77.318,64,,,,,Room Wall
+tib_ground,2559.35,12.052,89.37,62,,,,,Room Wall
+tib01_border,957.32,4.508,93.878,58,,,,,Room Wall
+tib01_wallbasic,521.85,2.457,96.335,3,,,,,Room Wall
+tib01_drips,350.76,1.652,97.987,51,,,,,Room Wall
+ttu01_grad,259.56,1.222,99.209,13,,,,,Room Wall
+tib01_lavavein2,167.87,0.791,100.0,1,,,,,Wall

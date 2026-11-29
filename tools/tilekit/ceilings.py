@@ -20,6 +20,12 @@ ROUND_ = {'dome': 16, 'spot': 10}
 HOUSING, DIFFUSER = 'srx02_lamphous', 'srx02_lampdif'
 LIT = ('ambient 1.0 1.0 1.0', 'diffuse 1.0 1.0 1.0', 'specular 0.0 0.0 0.0', 'shininess 1.0', 'selfillumcolor 1.0 1.0 1.0', 'bitmap {}')
 PLAIN = ('ambient 0.588 0.588 0.588', 'diffuse 0.588 0.588 0.588', 'specular 0.0 0.0 0.0', 'shininess 10', 'bitmap {}')
+SHADE = 0.588  # a ceiling's surface colour: tfb01's plaster; a set whose walls draw at full colour asks for 1.0 (the caverns)
+
+
+def _look(texture, shade):
+    require(0 < shade <= 1, 'The shade of a ceiling is above 0 and at most 1')
+    return tuple(line.format(texture) for line in PLAIN) if shade == SHADE else (f'ambient {shade} {shade} {shade}', f'diffuse {shade} {shade} {shade}', *PLAIN[2:4], f'bitmap {texture}')
 
 
 def _hung(outline, bottom, top, repeat, fit=False):
@@ -154,3 +160,229 @@ def write(folder, crunch):
     """Write the pictures into a pack's folder as plain DDS. [file names]."""
     from . import material
     return [file for name, picture in pictures().items() for file in material.write(name, {'colour': picture, 'normal': picture, **dict.fromkeys(('metal', 'roughness'), np.zeros(picture.shape[:2]))}, folder, crunch, plain=True)]
+
+
+# A tile open to the sky over its floor gets a ceiling at its walls' top (user, 2026-11-26: "appropriate ceilings on the
+# rooms that are missing them"). Modern Interior (tfb01) was drawn without any.
+COVERED = 0.95  # a tile whose walked floor is this much under something above `HEADROOM` has its ceiling already
+HEADROOM = 2.4  # metres: what is higher over the floor than this is overhead
+STOREY = 3.0  # metres: the walls' top of most of tfb01's rooms
+CLEAR = 2.6  # metres a ceiling stays above any floor walked under it: a male troll is 2.5 m (contract 1.3.0)
+UPPER = 0.8  # share of a tile's floor walked high that makes it an upper storey, not a stair
+
+
+def _tops(nodes):
+    """{height of a wall's top, to 0.1 m: faces}: the near-upright faces higher than two metres, by their top."""
+    import collections
+    told = collections.Counter()
+    for a, b, c in geometry.triangles(nodes):
+        across = np.cross(np.subtract(b, a), np.subtract(c, a)); length = np.linalg.norm(across)
+        if length > 1e-9 and abs(across[2]) / length < 0.2 and max(a[2], b[2], c[2]) > 2:
+            told[round(max(a[2], b[2], c[2]), 1)] += 1
+    return told
+
+
+def _faced(quads, repeat):
+    """(verts, tverts, faces) of quads [(four corners, the way they face)], each turned to face that way, the picture
+    laid flat on level ones and along the wall on upright ones, one picture to `repeat` metres."""
+    verts, uvs, faces = [], [], []
+    for corners, toward in quads:
+        corners = [tuple(map(float, corner)) for corner in corners]
+        if np.dot(np.cross(np.subtract(corners[1], corners[0]), np.subtract(corners[2], corners[0])), toward) < 0:
+            corners = corners[::-1]
+        at = len(verts); verts += corners
+        level = abs(toward[2]) > 0.5
+        uvs += [((x / repeat, y / repeat) if level else ((x + y) / repeat, z / repeat)) for x, y, z in corners]
+        faces += [(at, at + 1, at + 2, 1, at, at + 1, at + 2, 0), (at, at + 2, at + 3, 1, at, at + 2, at + 3, 0)]
+    return verts, uvs, faces
+
+
+def _rect(x0, y0, x1, y1, z):
+    return [(x0, y0, z), (x1, y0, z), (x1, y1, z), (x0, y1, z)]
+
+
+def lid(high, well=None, repeat=2.0):
+    """(verts, tverts, faces) of a ceiling over a whole cell at `high`, facing down; with a `well` ([x0, y0, x1, y1],
+    top) it is open over that rectangle, and a shaft with four sides and its own lid at `top` closes it (a stair rises
+    into it)."""
+    half = geometry.HALF; down = (0, 0, -1)
+    if well is None:
+        return _faced([(_rect(-half, -half, half, half, high), down)], repeat)
+    (x0, y0, x1, y1), top = well
+    quads = [(_rect(-half, -half, half, y0, high), down), (_rect(-half, y1, half, half, high), down),
+             (_rect(-half, y0, x0, y1, high), down), (_rect(x1, y0, half, y1, high), down), (_rect(x0, y0, x1, y1, top), down)]
+    for (ax, ay), (bx, by), inward in (((x0, y0), (x1, y0), (0, 1, 0)), ((x1, y0), (x1, y1), (-1, 0, 0)), ((x1, y1), (x0, y1), (0, -1, 0)), ((x0, y1), (x0, y0), (1, 0, 0))):
+        quads.append(([(ax, ay, high), (bx, by, high), (bx, by, top), (ax, ay, top)], inward))
+    return _faced([quad for quad in quads if _area(quad[0]) > 1e-6], repeat)
+
+
+SHAPES = ('flat', 'rock', 'vault', 'dome')
+SHOULDER = 3.0  # metres a dome takes to rise from a wall's top to its crown
+SKIRT = 0.6  # metres a dome's edge hangs down, so neighbours whose walls differ at the seam show rock, not sky
+INSET = 0.01  # metres a skirt stands inside its cell, so two neighbours' skirts are not one plane (they would flicker)
+GRID = 0.5  # metres between the points of a shaped ceiling
+
+
+def _edge(t):
+    """A rock ceiling's height along a tile's edge: the same on every edge and either way along it, so a tile meets its
+    neighbour whichever way either is turned; nothing at the corners."""
+    return math.sin(math.pi * t / (2 * geometry.HALF)) ** 2
+
+
+def wall_tops(nodes):
+    """[(x, y, z)]: the top corners of the near-upright faces higher than two and a half metres, a tile's walls' tops."""
+    found = set()
+    for a, b, c in geometry.triangles(nodes):
+        across = np.cross(np.subtract(b, a), np.subtract(c, a)); length = np.linalg.norm(across)
+        if length > 1e-9 and abs(across[2]) / length < 0.35:
+            top = max((a, b, c), key=lambda point: point[2])
+            if top[2] > 2.5:
+                found.add((round(top[0], 2), round(top[1], 2), round(top[2], 2)))
+    return sorted(found)
+
+
+def shaped(high, shape, amount, seed, lowest=None, repeat=2.0, walls=()):
+    """(verts, tverts, faces) of a ceiling over a whole cell, facing down, at `high` along the cell's edges.
+    rock: hangs irregularly lower inside, up to `amount` metres, a cave's (seeded by the tile, so neighbours differ);
+    vault: a cross vault rising `amount` metres to the cell's middle, a brick sewer's; dome: a cave's rounded roof
+    (user, 2026-11-28: "Caverns should have higher rounded roofs"), from each wall's own top (`walls`, `wall_tops`)
+    curving up `amount` metres over `SHOULDER`, `high` + `amount` away from the walls, a little uneven, with a rock
+    skirt hung at the cell's edges. lowest(x, y): the least height a point may have (a troll's headroom over the floor
+    walked under it)."""
+    import random
+    require(shape in SHAPES, 'A ceiling is one of ' + ', '.join(SHAPES))
+    require(amount >= 0, 'A ceiling shape is a height in metres')
+    half = geometry.HALF; steps = int(round(2 * half / GRID)); chance = random.Random(seed)
+    bumps = [(chance.uniform(-half * 0.7, half * 0.7), chance.uniform(-half * 0.7, half * 0.7), chance.uniform(1.0, 2.6), chance.uniform(0.35, 1.0)) for _ in range(6)]
+
+    tops = np.asarray(walls, float).reshape(-1, 3)
+
+    def height(x, y):
+        if shape == 'dome':
+            if len(tops):
+                gaps = np.hypot(tops[:, 0] - x, tops[:, 1] - y); near = int(np.argmin(gaps)); rise = math.sin(math.pi / 2 * min(gaps[near] / SHOULDER, 1.0))
+                base = tops[near, 2]
+            else:
+                rise, base = 1.0, high
+            inside = math.sin(math.pi * (x + half) / (2 * half)) * math.sin(math.pi * (y + half) / (2 * half))
+            hang = sum(depth * math.exp(-((x - bx) ** 2 + (y - by) ** 2) / (2 * radius ** 2)) for bx, by, radius, depth in bumps)
+            z = base + (high + amount - base) * rise - 0.3 * min(1.0, hang) * inside * rise
+            return max(z, lowest(x, y)) if lowest else z
+        if shape == 'vault':
+            return high + amount * min(math.cos(math.pi * x / (2 * half)), math.cos(math.pi * y / (2 * half)))
+        if shape == 'rock':
+            inside = math.sin(math.pi * (x + half) / (2 * half)) * math.sin(math.pi * (y + half) / (2 * half))  # nothing at the edges
+            hang = sum(depth * math.exp(-((x - bx) ** 2 + (y - by) ** 2) / (2 * radius ** 2)) for bx, by, radius, depth in bumps)
+            z = high - amount * (0.3 * (_edge(x) + _edge(y)) / 2 + 0.7 * min(1.0, hang) * inside)
+        else:
+            z = high
+        return max(z, lowest(x, y)) if lowest else z
+    points = [[(-half + i * GRID, -half + j * GRID) for j in range(steps + 1)] for i in range(steps + 1)]
+    verts = [(x, y, height(x, y)) for row in points for x, y in row]
+    uvs = [(x / repeat, y / repeat) for x, y, _ in verts]
+    faces = []
+    for i in range(steps):
+        for j in range(steps):
+            a, b, c, d = i * (steps + 1) + j, (i + 1) * (steps + 1) + j, (i + 1) * (steps + 1) + j + 1, i * (steps + 1) + j + 1
+            for one in ((a, c, b), (a, d, c)):  # clockwise from above: facing down
+                faces.append((*one, 1, *one, 0))
+    if shape == 'dome':  # the skirt: both ways, so it is rock seen from either neighbour
+        edges = [[points[0][j] for j in range(steps + 1)], [points[steps][j] for j in range(steps + 1)], [points[i][0] for i in range(steps + 1)], [points[i][steps] for i in range(steps + 1)]]
+        inward = lambda value: value - math.copysign(INSET, value) if abs(value) >= half - 1e-9 else value
+        for edge in edges:
+            for (x0, y0), (x1, y1) in zip(edge, edge[1:]):
+                z0, z1 = height(x0, y0), height(x1, y1)
+                drop = [max(0.0, min(SKIRT, z - (lowest(x, y) if lowest else -1e9))) for (x, y), z in (((x0, y0), z0), ((x1, y1), z1))]
+                if max(drop) < 1e-6:  # nothing hangs here: no face of no area
+                    continue
+                (a0, b0), (a1, b1) = (inward(x0), inward(y0)), (inward(x1), inward(y1)); at = len(verts)
+                verts += [(a0, b0, z0), (a1, b1, z1), (a1, b1, z1 - drop[1]), (a0, b0, z0 - drop[0])]
+                uvs += [((x0 + y0) / repeat, z0 / repeat), ((x1 + y1) / repeat, z1 / repeat), ((x1 + y1) / repeat, (z1 - drop[1]) / repeat), ((x0 + y0) / repeat, (z0 - drop[0]) / repeat)]
+                for one in ((at, at + 1, at + 2), (at, at + 2, at + 3), (at, at + 2, at + 1), (at, at + 3, at + 2)):
+                    faces.append((*one, 2, *one, 0))
+    return verts, uvs, faces
+
+
+def _area(corners):
+    a, b, c, _ = (np.asarray(corner, float) for corner in corners)
+    return np.linalg.norm(np.cross(b - a, c - a))
+
+
+def capped(text, root, texture, repeat=2.0, storey=STOREY, unwalked=False, shape='flat', amount=0.0, shade=SHADE):
+    """(the model with a ceiling over its cell, its height) or (None, why not). Seen from below only: a camera over the
+    room looks through it. Every tile of a storey takes `storey` (a set's own: the caverns' rock walls top at 4 m), so that neighbours open to each other meet with no
+    step between their ceilings (a tile ceiled at its tallest walls' top left sky between it and the next, 2026-11-27).
+    Over a stair, the part of the floor walked higher than `CLEAR` under it rises into a closed well; a floor walked
+    higher all over (an upper storey) takes the lowest walls' top `CLEAR` above it, else a `STOREY` over it. A tile with
+    no floor walked (a pit, solid rock) is left open, unless `unwalked`: then it takes the storey's ceiling too, as the
+    caverns' pits do, or the sky shows through it from the floor beside it (2026-11-28). shape, amount: a ceiling with
+    no well is `shaped` (user, 2026-11-28: "make sure the roofs look realistic"), never lower than `CLEAR` over a floor
+    walked within a metre."""
+    _, _, nodes = geometry.parse(text); walk = geometry.walkable(nodes, step=0.5)
+    if not walk and not unwalked:
+        return None, 'no floor walked'
+    if not walk:
+        require(storey >= CLEAR, f'A storey is at least {CLEAR} m: a male troll walks under it')
+        require(not any(node.name.lower() == f'{root}_ceil'.lower() for node in nodes), f'{root} has a node {root}_ceil already')
+        from .rooms import _into
+        verts, uvs, faces = shaped(storey, shape, amount, root.lower(), None, repeat, wall_tops(nodes)) if shape != 'flat' else lid(storey, None, repeat)
+        return _into(text, geometry.mesh_text(f'{root}_ceil', root, _look(texture, shade), verts, uvs, faces)), storey
+    over = {}  # {cell: the highest bottom of what passes over it}
+    for triangle in geometry.triangles(nodes):
+        bottom = min(point[2] for point in triangle)
+        for point in geometry.samples(triangle, 0.25):
+            spot = geometry.cell(point, 0.5); over[spot] = max(over.get(spot, bottom), bottom)
+    if sum(over.get(spot, -1e9) >= min(heights) + HEADROOM for spot, heights in walk.items()) >= COVERED * len(walk):
+        return None, 'ceiled already'
+    require(storey >= CLEAR, f'A storey is at least {CLEAR} m: a male troll walks under it')
+    tops = _tops(nodes); high = storey  # one height for a storey: a tile's tall parts (a chimney, columns, an arch) run on above it
+    up = [spot for spot, heights in walk.items() if max(heights) + CLEAR > high + 0.01]
+    well = None
+    if len(up) >= UPPER * len(walk):  # an upper storey: the lowest walls' top clear of its floor, else a storey over it
+        walked = max(max(heights) for heights in walk.values())
+        high = min((top for top, count in tops.items() if count >= 4 and top >= walked + CLEAR - 0.01), default=round(walked + storey, 1))
+    elif up:  # a stair: a well over the part walked high, as high as its highest step needs
+        step = 0.5; xs = [spot[0] * step for spot in up]; ys = [spot[1] * step for spot in up]; half = geometry.HALF
+        rect = [max(-half, min(xs) - 0.25), max(-half, min(ys) - 0.25), min(half, max(xs) + step + 0.25), min(half, max(ys) + step + 0.25)]
+        top = math.ceil((max(max(walk[spot]) for spot in up) + CLEAR) * 10) / 10
+        well = (rect, max(top, high + 0.5))
+    require(not any(node.name.lower() == f'{root}_ceil'.lower() for node in nodes), f'{root} has a node {root}_ceil already')
+    from .rooms import _into
+    if shape != 'flat' and well is None:
+        floors = {spot: max(heights) for spot, heights in walk.items()}
+
+        def lowest(x, y):
+            near = [height for (i, j), height in floors.items() if abs((i + 0.5) * 0.5 - x) <= 1.0 and abs((j + 0.5) * 0.5 - y) <= 1.0]
+            return max(near) + CLEAR if near else -1e9
+        verts, uvs, faces = shaped(high, shape, amount, root.lower(), lowest, repeat, wall_tops(nodes))
+    else:
+        verts, uvs, faces = lid(high, well, repeat)
+    made = _into(text, geometry.mesh_text(f'{root}_ceil', root, _look(texture, shade), verts, uvs, faces))
+    return made, (high if well is None else [high, well[1]])
+
+
+def cap(repo, tileset, folder, looks, *, shared=(), skip=(), storey=STOREY, repeat=2.0, unwalked=False, shape='flat', amount=0.0, shade=SHADE):
+    """Write the ceiled models of a tileset's open tiles into `folder` (a review's overlay; a copy already there is the one
+    changed) and tell {model: height or why not}. looks: {'default': texture, terrain: texture} by the tile's corners
+    that are not the hub (`Wall`); skip: models left open on purpose (a stairwell shaft, a black filler); storey: the
+    set's ceiling height (`capped`); repeat: metres one picture of the ceiling covers; unwalked: the set's tiles with no
+    floor walked are ceiled too (an edge tile, laid outside the area, is not)."""
+    from pathlib import Path
+    from . import inventory
+    from .apply import noted
+    from .lamps import PACKS
+    folder = Path(folder); folder.mkdir(parents=True, exist_ok=True); told = {}
+    corners = {tile['model'].lower(): tile['corners'] for tile in inventory.read_set((Path(repo) / f'srn_t_{tileset}' / f'{tileset}.set').read_text(encoding='cp1252'))['tiles']}
+    for name, file, text, others, source in inventory.drawn_copies(repo, tileset.lower(), folder, PACKS):
+        if name in skip:
+            told[name] = 'left open'; continue
+        if set(others) - {one.lower() for one in shared}:
+            told[name] = 'shared with ' + ', '.join(others); continue
+        terrains = sorted({corner for corner in corners.get(name, ()) if corner.lower() != 'wall'})
+        texture = next((looks[terrain] for terrain in terrains if terrain in looks), looks['default'])
+        new, said = capped(text, name, texture, repeat, storey, unwalked and name in corners, shape, amount, shade)
+        if new is not None:
+            require(inventory.walk_hash(new) == inventory.walk_hash(text), f'{name}: the walkmesh would change')
+            noted(folder, file, source); (folder / file).write_bytes(new.encode('cp1252'))
+        told[name] = said
+    return told

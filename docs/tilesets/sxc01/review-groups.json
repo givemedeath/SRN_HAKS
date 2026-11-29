@@ -1,0 +1,100 @@
+{
+ "tileset": "sxc01",
+ "note": "release D names review: every cavern group (copy of tib01, base textures)",
+ "haks": [
+  "srn_t_sxc01",
+  "srn_2da"
+ ],
+ "block": {
+  "width": 30,
+  "height": 7,
+  "lights": [
+   "day"
+  ],
+  "patches": [],
+  "groups": [
+   {
+    "name": "Big Burtha",
+    "at": [
+     1,
+     1
+    ],
+    "loose": true
+   },
+   {
+    "name": "Pit Room",
+    "at": [
+     7,
+     1
+    ],
+    "loose": true
+   },
+   {
+    "name": "Pillar Room",
+    "at": [
+     11,
+     1
+    ],
+    "loose": true
+   }
+  ],
+  "crossings": [],
+  "views": [
+   "none"
+  ],
+  "eye": {
+   "crossings": [],
+   "places": [
+    {
+     "name": "g-bigburtha",
+     "at": [
+      3.5,
+      3.5
+     ],
+     "turns": [
+      90
+     ],
+     "distance": 40,
+     "height": 1.0,
+     "pitches": [
+      40
+     ]
+    },
+    {
+     "name": "g-pitroom",
+     "at": [
+      8.5,
+      2.5
+     ],
+     "turns": [
+      90
+     ],
+     "distance": 28,
+     "height": 1.0,
+     "pitches": [
+      40
+     ]
+    },
+    {
+     "name": "g-pillarroom",
+     "at": [
+      12.5,
+      2.5
+     ],
+     "turns": [
+      90
+     ],
+     "distance": 28,
+     "height": 1.0,
+     "pitches": [
+      40
+     ]
+    }
+   ],
+   "pitches": [
+    95
+   ]
+  },
+  "lamps": []
+ }
+}

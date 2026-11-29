@@ -6,7 +6,8 @@
   "A source name is kept as the key unless it clashes (Wall, Service, Corridor) or differs only by case; the display says what the pictures show.",
   "tfb01 (Modern Interior) has no ceilings, low walls and a medieval look, with furniture built into its floor tiles. Its names are proposed as they would read after a restyle; until then Home and Retail promise more than the tiles show.",
   "Categories with no entry yet (Industrial, Medical, Magical, Joins) are for the furnished rooms and the crosser joins.",
-  "palette: false on a group and the three tbx78 groups named room2x1 need merge code at stage 2: the merge leaves no group off the palette today and refuses a third group of one name."
+  "palette: false on a group and the three tbx78 groups named room2x1 need merge code at stage 2: the merge leaves no group off the palette today and refuses a third group of one name.",
+  "Release D (caverns sxc01, sewers sxs01): user, 2026-11-28: release D names approved from client pictures."
  ],
  "categories": [
   "Construction",
@@ -20,6 +21,8 @@
   "Industrial",
   "Medical",
   "Magical",
+  "Caverns",
+  "Sewers",
   "Joins",
   "Legacy"
  ],
@@ -139,6 +142,30 @@
    "category": "Ducts",
    "display": "Ducts: Junction Room",
    "reason": "clashes with the office Service terrain; this one is the white machine room the ducts meet in"
+  },
+  {
+   "set": "sxc01",
+   "name": "Room",
+   "key": "Cavern",
+   "category": "Caverns",
+   "display": "Caverns: Cavern Floor",
+   "reason": "tib01 paints its chambers with a Room corner it never declares; the copy declares it"
+  },
+  {
+   "set": "sxs01",
+   "name": "floor",
+   "key": "Sewer",
+   "category": "Sewers",
+   "display": "Sewers: Floor",
+   "reason": "family prefix: floor is no name of its own"
+  },
+  {
+   "set": "sxs01",
+   "name": "pit",
+   "key": "Sewer_Pit",
+   "category": "Sewers",
+   "display": "Sewers: Pit",
+   "reason": "family prefix"
   }
  ],
  "folds": [
@@ -157,6 +184,18 @@
   {
    "set": "nac01",
    "name": "Wall",
+   "into": "Wall",
+   "reason": "the same hub terrain; one Wall lets every family meet with no join tile"
+  },
+  {
+   "set": "sxc01",
+   "name": "Wall",
+   "into": "Wall",
+   "reason": "the same hub terrain; one Wall lets every family meet with no join tile"
+  },
+  {
+   "set": "sxs01",
+   "name": "wall",
    "into": "Wall",
    "reason": "the same hub terrain; one Wall lets every family meet with no join tile"
   }
@@ -288,6 +327,54 @@
    "category": "Ducts",
    "display": "Ducts: Duct",
    "reason": "kept: a narrow round pipe 1.5 to 3.0 m; two tiles spell it duct, which the merge reads as the same name"
+  },
+  {
+   "set": "sxc01",
+   "name": "Corridor",
+   "key": "Cave_Tunnel",
+   "category": "Caverns",
+   "display": "Caverns: Tunnel",
+   "reason": "clashes with the home Corridor"
+  },
+  {
+   "set": "sxc01",
+   "name": "Door",
+   "key": "Cave_Door",
+   "category": "Caverns",
+   "display": "Caverns: Doorway",
+   "reason": "clashes with the office Door"
+  },
+  {
+   "set": "sxs01",
+   "name": "corridor",
+   "key": "Sewer_Tunnel",
+   "category": "Sewers",
+   "display": "Sewers: Tunnel",
+   "reason": "clashes with the home Corridor"
+  },
+  {
+   "set": "sxs01",
+   "name": "doorway",
+   "key": "Sewer_Doorway",
+   "category": "Sewers",
+   "display": "Sewers: Doorway",
+   "reason": "family prefix"
+  },
+  {
+   "set": "sxs01",
+   "name": "bridge",
+   "key": "Sewer_Bridge",
+   "category": "Sewers",
+   "display": "Sewers: Bridge",
+   "reason": "family prefix"
+  },
+  {
+   "set": "sxs01",
+   "name": "fence",
+   "key": "Sewer_Fence",
+   "category": "Sewers",
+   "display": "Sewers: Fence",
+   "reason": "family prefix"
   }
  ],
  "groups": [
@@ -1476,6 +1563,234 @@
    "was": "door_transition",
    "category": "Facility",
    "display": "Facility: Transition Door"
+  },
+  {
+   "set": "sxc01",
+   "name": "Big Burtha",
+   "was": "Big Burtha",
+   "category": "Caverns",
+   "display": "Caverns: Great Pit Cavern"
+  },
+  {
+   "set": "sxc01",
+   "name": "Pit Room",
+   "was": "Pit Room",
+   "category": "Caverns",
+   "display": "Caverns: Pit Chamber"
+  },
+  {
+   "set": "sxc01",
+   "name": "Pillar Room",
+   "was": "Pillar Room",
+   "category": "Caverns",
+   "display": "Caverns: Pillar Chamber"
+  },
+  {
+   "set": "sxs01",
+   "name": "Treasure01",
+   "was": "Treasure01",
+   "category": "Sewers",
+   "display": "Sewers: Drain Shaft"
+  },
+  {
+   "set": "sxs01",
+   "name": "Treasure02",
+   "was": "Treasure02",
+   "category": "Sewers",
+   "display": "Sewers: Boarded Floor"
+  },
+  {
+   "set": "sxs01",
+   "name": "BigDoor01",
+   "was": "BigDoor01",
+   "category": "Sewers",
+   "display": "Sewers: Brick Gate A"
+  },
+  {
+   "set": "sxs01",
+   "name": "Exit01",
+   "was": "Exit01",
+   "category": "Sewers",
+   "display": "Sewers: Barred Outfall"
+  },
+  {
+   "set": "sxs01",
+   "name": "Exit02",
+   "was": "Exit02",
+   "category": "Sewers",
+   "display": "Sewers: Exit Arch"
+  },
+  {
+   "set": "sxs01",
+   "name": "StairsDown",
+   "was": "StairsDown",
+   "category": "Sewers",
+   "display": "Sewers: Stairs Down"
+  },
+  {
+   "set": "sxs01",
+   "name": "StairsUp",
+   "was": "StairsUp",
+   "category": "Sewers",
+   "display": "Sewers: Stairs Up"
+  },
+  {
+   "set": "sxs01",
+   "name": "StairsDown_2x2",
+   "was": "StairsDown_2x2",
+   "category": "Sewers",
+   "display": "Sewers: Stairs Down, 2x2"
+  },
+  {
+   "set": "sxs01",
+   "name": "StairsUp_2x2",
+   "was": "StairsUp_2x2",
+   "category": "Sewers",
+   "display": "Sewers: Stairs Up, 2x2"
+  },
+  {
+   "set": "sxs01",
+   "name": "Platform01_2x2",
+   "was": "Platform01_2x2",
+   "category": "Sewers",
+   "display": "Sewers: Pipe Platform, 2x2"
+  },
+  {
+   "set": "sxs01",
+   "name": "Platform02_2x2",
+   "was": "Platform02_2x2",
+   "category": "Sewers",
+   "display": "Sewers: Valve Platform, 2x2"
+  },
+  {
+   "set": "sxs01",
+   "name": "Platform03_2x2",
+   "was": "Platform03_2x2",
+   "category": "Sewers",
+   "display": "Sewers: Grate Platform, 2x2"
+  },
+  {
+   "set": "sxs01",
+   "name": "Platform04_1x2",
+   "was": "Platform04_1x2",
+   "category": "Sewers",
+   "display": "Sewers: Pipe Platform, 1x2"
+  },
+  {
+   "set": "sxs01",
+   "name": "Platform05_1x2",
+   "was": "Platform05_1x2",
+   "category": "Sewers",
+   "display": "Sewers: Hoist Platform, 1x2"
+  },
+  {
+   "set": "sxs01",
+   "name": "Pillar_1x2",
+   "was": "Pillar_1x2",
+   "category": "Sewers",
+   "display": "Sewers: Pipe Run, 1x2"
+  },
+  {
+   "set": "sxs01",
+   "name": "Pillar01",
+   "was": "Pillar01",
+   "category": "Sewers",
+   "display": "Sewers: Pipe Column"
+  },
+  {
+   "set": "sxs01",
+   "name": "Pillar02",
+   "was": "Pillar02",
+   "category": "Sewers",
+   "display": "Sewers: Twin Tanks"
+  },
+  {
+   "set": "sxs01",
+   "name": "Pillar03",
+   "was": "Pillar03",
+   "category": "Sewers",
+   "display": "Sewers: Steam Pipe"
+  },
+  {
+   "set": "sxs01",
+   "name": "WallSection01_2x1",
+   "was": "WallSection01_2x1",
+   "category": "Sewers",
+   "display": "Sewers: Brick Wall, 2x1"
+  },
+  {
+   "set": "sxs01",
+   "name": "WallSection02_2x1",
+   "was": "WallSection02_2x1",
+   "category": "Sewers",
+   "display": "Sewers: Outfall Wall, 2x1"
+  },
+  {
+   "set": "sxs01",
+   "name": "BigDoor02",
+   "was": "BigDoor02",
+   "category": "Sewers",
+   "display": "Sewers: Brick Gate B"
+  },
+  {
+   "set": "sxs01",
+   "name": "BridgeDoor01",
+   "was": "BridgeDoor01",
+   "category": "Sewers",
+   "display": "Sewers: Bridge Gate"
+  },
+  {
+   "set": "sxs01",
+   "name": "FenceDoor02",
+   "was": "FenceDoor02",
+   "category": "Sewers",
+   "display": "Sewers: Fence Gate B"
+  },
+  {
+   "set": "sxs01",
+   "name": "Camp",
+   "was": "Camp",
+   "category": "Sewers",
+   "display": "Sewers: Squatter Camp"
+  },
+  {
+   "set": "sxs01",
+   "name": "CampWall",
+   "was": "CampWall",
+   "category": "Sewers",
+   "display": "Sewers: Squatter Wall Camp"
+  },
+  {
+   "set": "sxs01",
+   "name": "FenceDoor01",
+   "was": "FenceDoor01",
+   "category": "Sewers",
+   "display": "Sewers: Fence Gate A"
+  },
+  {
+   "set": "sxs01",
+   "name": "Door_Trans",
+   "was": "Door_Trans",
+   "category": "Sewers",
+   "display": "Sewers: Transition Door"
+  },
+  {
+   "set": "sxs01",
+   "name": "Portal",
+   "was": "Portal",
+   "category": "Legacy",
+   "display": "Legacy: Portal, Sewers",
+   "palette": false,
+   "reason": "fantasy; its tiles stay in the set, the group is left off the palette"
+  },
+  {
+   "set": "sxs01",
+   "name": "Chessboard",
+   "was": "Chessboard",
+   "category": "Legacy",
+   "display": "Legacy: Chessboard, Sewers",
+   "palette": false,
+   "reason": "fantasy; its tiles stay in the set, the group is left off the palette"
   }
  ],
  "edgeNames": [
