@@ -99,6 +99,16 @@ strong relief, and photographed in the client with and without them, in daylight
 sheen with no black faces, seams or light from the wrong side, as the ASCII control does. Compiled placeables can take
 materials without being compiled again. One sun angle was checked; the pilot's night views check moving lights.
 
+## New weapons
+
+Itemkit writes no materials today: it only keeps a new item's `.mtr` and `.dds` names free (`contracts.py`,
+`firearms.py`, `shield_native.py`). `srn_weapon`'s 48 colour textures are plain TGA, no PLT, so they take the same
+tilekit material as any other texture. Until itemkit gains its own step, a weapon published after the tooling lands
+gets a tilekit material spec beside its publication: one entry per texture, `upscale` route, `baked` with `delight`,
+built into `srn_weapon` itself (the pack has room). The spec is part of that weapon's publication evidence and its
+client review. Folding this into `itemkit publish` waits for Phase 5, so no pinned itemkit code changes while
+weapon jobs run. Older weapons are done in Phase 5.
+
 ## Phases
 
 Each gate is the user's approval.
