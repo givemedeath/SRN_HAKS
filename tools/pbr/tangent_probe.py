@@ -122,6 +122,21 @@ def compare(output, labels, keep=0.5):
     return made
 
 
+def material_files(folder, texture):
+    """The file names in `folder` of a built material for `texture`: its `.mtr` and every picture it names, read from
+    the material itself, so a material whose maps carry another `stem` (a name too long for its map suffixes) brings
+    them along (review of PR 211). A name the material gives that the folder lacks is refused."""
+    from tools.pbr.check import material_textures
+    folder = Path(folder); held = {path.name.lower(): path.name for path in folder.iterdir()}
+    named = material_textures((folder / f'{texture}.mtr').read_text(encoding='latin-1'))
+    files = [held[f'{texture}.mtr']]
+    for name in sorted(set(named.values())):
+        found = [held[name + kind] for kind in ('.dds', '.tga', '.txi') if name + kind in held]
+        require(found or name == texture, f'{folder / (texture + ".mtr")} names {name}, which {folder} does not hold')
+        files += found
+    return files
+
+
 def fitted(side):
     return max([size for size in SIZES if size <= max(side, 64)] or [64])
 
@@ -161,8 +176,7 @@ def main(argv=None):
         for texture in textures:
             import numpy as np
             if args.materials and (args.materials / f'{texture}.mtr').is_file():
-                written = [path.name for path in sorted(args.materials.iterdir()) if path.name.lower() == f'{texture}.mtr'
-                           or re.fullmatch(re.escape(texture) + r'(_[nsri])?\.dds', path.name.lower())]
+                written = material_files(args.materials, texture)
                 for name in written:
                     shutil.copyfile(args.materials / name, maps / name)
                 if (maps / f'{texture}.tga').exists() and (maps / f'{texture}.dds').exists():

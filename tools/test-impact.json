@@ -2748,6 +2748,7 @@
       "tools/armorkit/client.py",
       "tools/envkit/__init__.py",
       "tools/envkit/prop_fixture.py",
+      "tools/pbr/check.py",
       "tools/pbr/inventory.py",
       "tools/shared_tools.py",
       "tools/tilekit/__init__.py",
@@ -2763,6 +2764,10 @@
     "tools/pbr/test_inventory.py": [
       "tools/pbr/__init__.py",
       "tools/pbr/inventory.py"
+    ],
+    "tools/pbr/test_tangent_probe.py": [
+      "tools/pbr/__init__.py",
+      "tools/pbr/tangent_probe.py"
     ],
     "tools/phenomorpher/finalize_runtime.py": [
       "tools/phenotypes/finalize_shared_tool_migration.py",
@@ -7178,6 +7183,7 @@
     "tools/itemkit/test_workflow.py",
     "tools/pbr/test_check.py",
     "tools/pbr/test_inventory.py",
+    "tools/pbr/test_tangent_probe.py",
     "tools/phenomorpher/phenomorpher/engine/test_anim_library.py",
     "tools/phenomorpher/phenomorpher/engine/test_body_sweep.py",
     "tools/phenomorpher/phenomorpher/engine/test_check_connector_surfaces_v15.py",
