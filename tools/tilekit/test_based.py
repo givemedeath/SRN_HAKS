@@ -32,6 +32,25 @@ class Copy(unittest.TestCase):
         self.assertEqual(based.minimap_names(tib.replace('MI_tall_a01', 'miib01_a05'), 'tib01', 'sxc01'), {'miib01_a02': 'mi_sxc01_a02', 'miib01_a05': 'mi_sxc01_a05'})
         self.assertEqual(based.minimap_names('[TILE0]\r\nImageMap2D=MI_tsw01_a01_01\r\n', 'tsw01', 'sxs01'), {'mi_tsw01_a01_01': 'mi_sxs01_a01_01'})
 
+    def test_two_pictures_never_share_a_copy_s_name(self):  # review: one would overwrite the other
+        with self.assertRaisesRegex(ValueError, 'share'):
+            based.minimap_names('[TILE0]\r\nImageMap2D=miib01_a02\r\n[TILE1]\r\nImageMap2D=mi_tib01_a02\r\n', 'tib01', 'sxc01')
+
+    def test_a_set_read_with_bare_line_ends_is_pointed_at_its_pictures_and_written_crlf(self):  # review: it was left as it was
+        import tempfile
+        from pathlib import Path
+        from unittest import mock
+        with tempfile.TemporaryDirectory() as folder:
+            pack = Path(folder) / 'srn_t_sxc01'; pack.mkdir(); (pack / 'sxc01.set').write_bytes(b'[TILE0]\nImageMap2D=miib01_a02\n')
+
+            def extract(game, wanted, work, **more):
+                for name in wanted:
+                    (Path(work) / name).write_bytes(b'tga')
+            with mock.patch.object(based, 'extract', extract):
+                self.assertEqual(based.minimaps(folder, 'game', 'tib01', 'sxc01'), {'miib01_a02': 'mi_sxc01_a02'})
+            self.assertEqual((pack / 'sxc01.set').read_bytes(), b'[TILE0]\r\nImageMap2D=mi_sxc01_a02\r\n')
+            self.assertTrue((pack / 'mi_sxc01_a02.tga').is_file())
+
     def test_the_palette_names_the_copies(self):
         document = {'MAIN': {'value': [{'LIST': {'value': [{'RESREF': {'type': 'resref', 'value': 'TIB01_A01_01'}}, {'RESREF': {'type': 'resref', 'value': 'tall_a01_01'}}]}}]}}
         made = based.palette(document, {'tib01_a01_01': 'sxc01_a01_01'})

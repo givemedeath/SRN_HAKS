@@ -339,6 +339,8 @@ def redraw(spec, repo, folder, run, *, only=None, enlarged=None, workers=3, say=
                     f'{target} was made from another {how.get("of")} day picture: take it and its record away and draw it again')
             require(not how.get('compose') or 'source' not in was or (was.get('keep') or None) == (how.get('keep') or None),
                     f'{target} was composed with other lights kept: take it and its record away and compose it again')
+            require('seed' not in how or 'source' not in was or was.get('seed') == how['seed'],
+                    f'{target} was drawn from seed {was.get("seed")}, the list says {how.get("seed")}: take it and its record away and draw it again')
             return 'kept'
         whole = original(); old = whole[..., :3]; height, width = old.shape[:2]
         size = (SIDE, max(64, round(SIDE * height / width / 64) * 64)) if width >= height else (max(64, round(SIDE * width / height / 64) * 64), SIDE)
@@ -382,7 +384,7 @@ def redraw(spec, repo, folder, run, *, only=None, enlarged=None, workers=3, say=
         picture.save(target)
         record.write_text(json.dumps({'kind': 'tilekit-redrawn', 'texture': name, 'source': _sha(old), 'prompt': text, 'size': list(size),
                                       **({'of': how['of'], 'day': _file_sha(day)} if day is not None else {}),
-                                      **({'glazed': True} if how.get('glazed') else {}), 'alike': round(alike(old, picture), 2)}, indent=1) + '\n', encoding='utf-8')
+                                      **({'glazed': True} if how.get('glazed') else {}), **({'seed': how['seed']} if 'seed' in how else {}), 'alike': round(alike(old, picture), 2)}, indent=1) + '\n', encoding='utf-8')
         return 'redrawn'
 
     def safe(name):

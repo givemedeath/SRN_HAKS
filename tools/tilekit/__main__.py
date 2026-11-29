@@ -121,6 +121,7 @@ def redraw_command(chosen):
         from tools.headkit.comfy import Client
         run = redraw.qwen(Client(chosen.url), _json(chosen.bindings), chosen.bindings, seed=chosen.seed, seeds=redraw.seeds(spec))
     else:
+        require(not redraw.seeds(spec), "A texture's seed is the local Qwen model's (--bindings): the Codex CLI takes none")
         run = redraw.codex(chosen.codex)
     told = redraw.redraw(spec, chosen.repo, chosen.out, run, only=chosen.only.split(',') if chosen.only else None,
                          enlarged=chosen.enlarged, workers=1 if chosen.bindings else chosen.workers, stock=chosen.stock)

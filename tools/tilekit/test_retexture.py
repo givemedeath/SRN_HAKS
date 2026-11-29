@@ -86,6 +86,17 @@ class Retexture(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'white or dark'):
             retexture.checked({'white': ['sign'], 'dark': ['Sign']})
 
+    def test_a_dark_mesh_s_animated_glow_goes_dark_too(self):  # review: a glow key would light it again
+        keyed = MODEL.replace('    selfillumcolor 1.0 0.0 0.0\r\n', '    selfillumcolorkey 2\r\n      0.0 1.0 0.5 0.0\r\n      1.5 0.9 0.4 0.0\r\n', 1)
+        text, meshes = retexture.darkened(keyed, ['SIGN'])
+        self.assertEqual(meshes, ['lamp'])
+        self.assertIn('    selfillumcolorkey 2\r\n      0.0 0.0 0.0 0.0\r\n      1.5 0.0 0.0 0.0\r\n', text)
+
+    def test_an_emitter_turning_warm_as_it_rises_is_refused(self):  # review: only its start colour is set
+        smoke = MODEL.replace('endmodelgeom', 'node emitter puff\r\n  parent t_a01\r\n  colorStart 0.53 0.33 0.26\r\n  colorMid 0.5 0.3 0.2\r\n  texture fxpa_smoke01\r\nendnode\r\nendmodelgeom', 1)
+        with self.assertRaisesRegex(ValueError, 'colorMid 0.5 0.3 0.2 is not grey'):
+            retexture.smoked(smoke, {'fxpa_smoke01': '0.3 0.31 0.33'})
+
     def test_an_emitter_of_a_texture_starts_in_its_new_colour(self):  # the caverns' smoke rose lava-orange
         smoke = MODEL.replace('endmodelgeom', 'node emitter puff\r\n  parent t_a01\r\n  colorStart 0.53 0.33 0.26\r\n  colorEnd 0 0 0\r\n  texture FXPA_Smoke01\r\nendnode\r\nnode emitter spark\r\n  parent t_a01\r\n  colorStart 1 1 0\r\n  texture fxpa_spark\r\nendnode\r\nendmodelgeom', 1)
         colours = retexture.emitter_colours({'emitters': {'fxpa_smoke01': '0.3 0.31 0.33'}})

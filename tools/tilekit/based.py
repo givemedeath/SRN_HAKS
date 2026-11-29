@@ -111,6 +111,8 @@ def minimap_names(set_text, old, new):
         mapped[picture] = f'mi_{new.lower()}{picture[at + len(old) - 1:]}'
     long = [one for one in mapped.values() if len(one) > RESREF]
     require(not long, 'Area-map pictures named past 16 characters: ' + ', '.join(long))
+    twice = sorted({one for one in mapped.values() if list(mapped.values()).count(one) > 1})
+    require(not twice, "Area-map pictures that would share a copy's name: " + ', '.join(twice))
     return mapped
 
 
@@ -123,12 +125,13 @@ def minimaps(repo, game, old, new):
         extract(game, [f'{name}.tga' for name in mapped], work)
         for name, copy_name in mapped.items():
             (pack / f'{copy_name}.tga').write_bytes((Path(work) / f'{name}.tga').read_bytes())
-    lines = []
-    for line in text.split('\r\n'):
+    lines, pointed = [], set()
+    for line in text.replace('\r\n', '\n').split('\n'):  # written CRLF whatever it was read with: the client falls over on bare LF
         key, equals, value = line.partition('=')
-        if equals and key.strip().lower() == 'imagemap2d':
-            line = f'{key}={mapped.get(value.strip().lower(), value.strip())}'
+        if equals and key.strip().lower() == 'imagemap2d' and value.strip().lower() in mapped:
+            pointed.add(value.strip().lower()); line = f'{key}={mapped[value.strip().lower()]}'
         lines.append(line)
+    require(pointed == set(mapped), 'Pictures the set was not pointed at: ' + ', '.join(sorted(set(mapped) - pointed)))
     path.write_bytes('\r\n'.join(lines).encode('cp1252'))
     return mapped
 

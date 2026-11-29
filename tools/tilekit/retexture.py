@@ -84,12 +84,32 @@ def darkened(text, textures):
         if new != block and any(float(value) > 0 for line in COLOUR.finditer(block) if line.group(2).lower() == 'selfillumcolor' for value in line.group(3).split()):
             meshes.append(found.group(1)); return new
         return block
-    return MESH.sub(one, geometry) + rest, meshes
+    geometry = MESH.sub(one, geometry)
+    if meshes and rest:  # a glow the animations raise again: its keys go dark too
+        names = {mesh.lower() for mesh in meshes}
+
+        def animated(found):
+            if found.group(1).lower() not in names:
+                return found.group(0)
+            out, keys = [], False
+            for line in found.group(0).splitlines(keepends=True):
+                words = line.split()
+                if words and keys and re.fullmatch(NUMBER, words[0]) and len(words) >= 4:
+                    body = line.rstrip('\r\n'); end = line[len(body):]; lead = body[:len(body) - len(body.lstrip())]
+                    line = lead + ' '.join([words[0], '0.0', '0.0', '0.0', *words[4:]]) + end
+                elif words:
+                    keys = words[0].lower() in ('selfillumcolorkey', 'selfillumcolorbezierkey')
+                out.append(line)
+            return ''.join(out)
+        rest = ANIMATED.sub(animated, rest)
+    return geometry + rest, meshes
 
 
+ANIMATED = re.compile(r'(?ims)^[ \t]*node[ \t]+\S+[ \t]+(\S+).*?^[ \t]*endnode')
 EMITTER = re.compile(r'(?ims)^[ \t]*node[ \t]+emitter[ \t]+(\S+).*?^[ \t]*endnode')
 EMITTER_TEXTURE = re.compile(r'(?im)^[ \t]*texture[ \t]+(\S+)')
 START = re.compile(r'(?im)^([ \t]*colorStart[ \t]+)([^\r\n]*?)([ \t]*)(?=\r?$)')
+LATER = re.compile(r'(?im)^[ \t]*(colorMid|colorEnd)[ \t]+([^\r\n]*)')
 NUMBER = r'[-+]?(?:\d+\.?\d*|\.\d+)'
 
 
@@ -113,6 +133,9 @@ def smoked(text, colours):
         colour = colours.get(texture.group(1).lower()) if texture else None
         if colour is None:
             return block
+        for later in LATER.finditer(block):  # the particles turn to these as they rise: a warm one undoes the start's
+            values = [float(value) for value in later.group(2).split()[:3]]
+            require(max(values) - min(values) < 1e-6, f'{found.group(1)}: its {later.group(1)} {later.group(2).strip()} is not grey: only the start colour is set')
         new = START.sub(lambda line: line.group(1) + colour + line.group(3), block)
         if new != block:
             meshes.append(found.group(1))

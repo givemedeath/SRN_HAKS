@@ -110,6 +110,14 @@ class RedrawTests(RedrawFixture):
         Image.new('RGB', (8, 16), (9, 9, 9)).save(self.root / 'srn_t_common' / 'pane.tga')  # the original changed
         self.assertIn('not made from the pane the game draws now', redraw.redraw(self.spec, self.root, self.root / 'new', self.draw, only=['pane'], say=None)['pane'])
 
+    def test_a_kept_picture_must_be_of_the_seed_the_list_names(self):  # review: a new seed kept the old picture
+        spec = {'textures': {'pane': {**self.spec['textures']['pane'], 'seed': 5}}}
+        self.assertEqual(redraw.redraw(spec, self.root, self.root / 'new', self.draw, only=['pane'], workers=1, say=None), {'pane': 'redrawn'})
+        self.assertEqual(json.loads((self.root / 'new' / 'pane.json').read_text())['seed'], 5)
+        self.assertEqual(redraw.redraw(spec, self.root, self.root / 'new', self.draw, only=['pane'], say=None), {'pane': 'kept'})
+        spec['textures']['pane']['seed'] = 7
+        self.assertIn('drawn from seed 5, the list says 7', redraw.redraw(spec, self.root, self.root / 'new', self.draw, only=['pane'], say=None)['pane'])
+
     def test_a_composed_lit_variant_lights_what_the_old_night_texture_lit_and_no_generator_is_asked(self):
         day = np.full((16, 8, 3), 40, np.uint8); day[:, 3:5] = 90; night = day.copy(); night[:, :3] = (250, 220, 120)  # the left pane lit warm at night
         Image.fromarray(day).save(self.root / 'srn_t_common' / 'pane.tga'); Image.fromarray(night).save(self.root / 'srn_t_common' / 'pane_g.tga')

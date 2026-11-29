@@ -79,6 +79,16 @@ class Capping(unittest.TestCase):
         self.assertTrue(over); self.assertGreaterEqual(min(over), ceilings.CLEAR - 1e-6)
         self.assertEqual(inventory.walk_hash(made), inventory.walk_hash(open_room()))
 
+    def test_a_dome_s_skirt_stands_inside_its_cell_and_none_hangs_where_it_cannot(self):  # review: neighbours' skirts flickered in one plane
+        half = geometry.HALF; grid = (int(2 * half / ceilings.GRID) + 1) ** 2
+        verts, uvs, faces = ceilings.shaped(4.0, 'dome', 1.8, 'a')
+        skirt = verts[grid:]
+        self.assertTrue(skirt); self.assertLessEqual(max(max(abs(x), abs(y)) for x, y, _ in skirt), half - ceilings.INSET + 1e-9)
+        for a, b, c, *_ in faces:
+            pa, pb, pc = (np.asarray(verts[k]) for k in (a, b, c)); self.assertGreater(np.linalg.norm(np.cross(pb - pa, pc - pa)), 1e-9)
+        flat = ceilings.shaped(4.0, 'dome', 1.8, 'a', lambda x, y: 9.0)  # held at its headroom everywhere: nothing can hang
+        self.assertEqual(len(flat[0]), grid)
+
     def test_a_room_with_its_lid_is_left_alone(self):
         self.assertEqual(ceilings.capped(room(), 'tst', 'plaster'), (None, 'ceiled already'))
 

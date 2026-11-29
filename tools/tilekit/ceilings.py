@@ -219,6 +219,7 @@ def lid(high, well=None, repeat=2.0):
 SHAPES = ('flat', 'rock', 'vault', 'dome')
 SHOULDER = 3.0  # metres a dome takes to rise from a wall's top to its crown
 SKIRT = 0.6  # metres a dome's edge hangs down, so neighbours whose walls differ at the seam show rock, not sky
+INSET = 0.01  # metres a skirt stands inside its cell, so two neighbours' skirts are not one plane (they would flicker)
 GRID = 0.5  # metres between the points of a shaped ceiling
 
 
@@ -287,12 +288,15 @@ def shaped(high, shape, amount, seed, lowest=None, repeat=2.0, walls=()):
                 faces.append((*one, 1, *one, 0))
     if shape == 'dome':  # the skirt: both ways, so it is rock seen from either neighbour
         edges = [[points[0][j] for j in range(steps + 1)], [points[steps][j] for j in range(steps + 1)], [points[i][0] for i in range(steps + 1)], [points[i][steps] for i in range(steps + 1)]]
+        inward = lambda value: value - math.copysign(INSET, value) if abs(value) >= half - 1e-9 else value
         for edge in edges:
             for (x0, y0), (x1, y1) in zip(edge, edge[1:]):
                 z0, z1 = height(x0, y0), height(x1, y1)
-                drop = [min(SKIRT, z - (lowest(x, y) if lowest else -1e9)) for (x, y), z in (((x0, y0), z0), ((x1, y1), z1))]
-                at = len(verts)
-                verts += [(x0, y0, z0), (x1, y1, z1), (x1, y1, z1 - max(0.0, drop[1])), (x0, y0, z0 - max(0.0, drop[0]))]
+                drop = [max(0.0, min(SKIRT, z - (lowest(x, y) if lowest else -1e9))) for (x, y), z in (((x0, y0), z0), ((x1, y1), z1))]
+                if max(drop) < 1e-6:  # nothing hangs here: no face of no area
+                    continue
+                (a0, b0), (a1, b1) = (inward(x0), inward(y0)), (inward(x1), inward(y1)); at = len(verts)
+                verts += [(a0, b0, z0), (a1, b1, z1), (a1, b1, z1 - drop[1]), (a0, b0, z0 - drop[0])]
                 uvs += [((x0 + y0) / repeat, z0 / repeat), ((x1 + y1) / repeat, z1 / repeat), ((x1 + y1) / repeat, (z1 - drop[1]) / repeat), ((x0 + y0) / repeat, (z0 - drop[0]) / repeat)]
                 for one in ((at, at + 1, at + 2), (at, at + 2, at + 3), (at, at + 2, at + 1), (at, at + 3, at + 2)):
                     faces.append((*one, 2, *one, 0))
