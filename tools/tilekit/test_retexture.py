@@ -108,6 +108,10 @@ class Retexture(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'at most 16'):
             retexture.emitter_colours({'emitters': {'fxpa smoke01': '0.3 0.3 0.3'}})
 
+    def test_a_mesh_named_in_other_case_by_its_animation_is_listed_once(self):  # review
+        keyed = MODEL.replace('  node trimesh lamp\r\n', '  node trimesh LAMP\r\n', 1).replace('    selfillumcolor 1.0 0.0 0.0\r\n', '    selfillumcolorkey 1\r\n      0.0 1.0 0.5 0.0\r\n', 1)
+        self.assertEqual(retexture.darkened(keyed, ['sign'])[1], ['lamp'])
+
     def test_an_emitter_turning_warm_as_it_rises_is_refused(self):  # review: only its start colour is set
         smoke = MODEL.replace('endmodelgeom', 'node emitter puff\r\n  parent t_a01\r\n  colorStart 0.53 0.33 0.26\r\n  colorMid 0.5 0.3 0.2\r\n  texture fxpa_smoke01\r\nendnode\r\nendmodelgeom', 1)
         with self.assertRaisesRegex(ValueError, 'colorMid 0.5 0.3 0.2 is not grey'):

@@ -101,7 +101,7 @@ def darkened(text, textures):
                 elif words:
                     keys = words[0].lower() in ('selfillumcolorkey', 'selfillumcolorbezierkey')
                 out.append(line)
-            if lit and found.group(1) not in meshes:
+            if lit and found.group(1).lower() not in {mesh.lower() for mesh in meshes}:
                 meshes.append(found.group(1))
             return ''.join(out)
         rest = ANIMATED.sub(animated, rest)

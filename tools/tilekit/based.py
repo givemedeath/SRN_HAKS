@@ -116,10 +116,10 @@ def minimap_names(set_text, old, new):
     return mapped
 
 
-def minimaps(repo, game, old, new):
+def minimaps(repo, game, old, new, pack=None):
     """Give the copy `new` area-map pictures of its own: each one its set names, out of the game under its new name into
-    the pack, and the set pointed at them. {picture: copy}."""
-    pack = Path(repo) / f'srn_t_{new}'; path = pack / f'{new}.set'; text = path.read_bytes().decode('cp1252')
+    the pack (`srn_t_<new>/`, or `pack`), and the set pointed at them. {picture: copy}."""
+    pack = Path(pack) if pack else Path(repo) / f'srn_t_{new}'; path = pack / f'{new}.set'; text = path.read_bytes().decode('cp1252')
     mapped = minimap_names(text, old, new)
     with tempfile.TemporaryDirectory() as work:
         extract(game, [f'{name}.tga' for name in mapped], work)
@@ -138,15 +138,18 @@ def minimaps(repo, game, old, new):
 
 def copy(repo, game, old, new, blender, addon):
     """Write the copy of base tileset `old` as `new`: `srn_t_<new>/` (ASCII models, walkmeshes, set, palette) and
-    `srn_2da/<new>_edge.2da`. {models, set, edge, palette}."""
+    `srn_2da/<new>_edge.2da` (where the base set has an edge table). Everything is made in a work folder first and moved
+    in only when all of it is made, so a copy that fails leaves nothing behind. {models, set, edge, palette}."""
     import json
+    import shutil
     from tools.phenomorpher.phenomorpher.engine import neverblender_mdl
     repo = Path(repo); pack = repo / f'srn_t_{new}'
     require(not pack.exists(), f'{pack.name} is there already: a copy is made once, then changed in its pack')
     with tempfile.TemporaryDirectory() as work:
         work = Path(work)
-        extract(game, [f'{old}.set', f'{old}_edge.2da', f'{old}palstd.itp'], work)
-        set_text = (work / f'{old}.set').read_bytes().decode('cp1252'); edge_text = (work / f'{old}_edge.2da').read_bytes().decode('cp1252')
+        extract(game, [f'{old}.set', f'{old}_edge.2da', f'{old}palstd.itp'], work, optional={f'{old}_edge.2da'})
+        edge = work / f'{old}_edge.2da'
+        set_text = (work / f'{old}.set').read_bytes().decode('cp1252'); edge_text = edge.read_bytes().decode('cp1252') if edge.is_file() else ''
         mapped = names(set_text, edge_text, old, new)
         extract(game, [f'{name}.{kind}' for name in mapped for kind in ('mdl', 'wok')], work / 'base', optional={f'{name}.wok' for name in mapped})
         out = work / 'ascii'; out.mkdir()
@@ -155,18 +158,23 @@ def copy(repo, game, old, new, blender, addon):
             (out / f'{name}.mdl').write_bytes((work / 'base' / f'{name}.mdl').read_bytes())
         if binary:
             neverblender_mdl.decompile_files(blender, addon, [(work / 'base' / f'{name}.mdl', out / f'{name}.mdl') for name in binary])
-        pack.mkdir(parents=True)
+        made = work / 'pack'; made.mkdir()
         for name, copy_name in mapped.items():
             model = out / f'{name}.mdl'
             require(model.is_file(), f'{name}.mdl did not decompile')
-            (pack / f'{copy_name}.mdl').write_bytes(renamed(model.read_bytes().decode('cp1252'), mapped).encode('cp1252'))
+            (made / f'{copy_name}.mdl').write_bytes(renamed(model.read_bytes().decode('cp1252'), mapped).encode('cp1252'))
             walk = work / 'base' / f'{name}.wok'
             if walk.is_file() and walk.stat().st_size:
-                (pack / f'{copy_name}.wok').write_bytes(renamed(walk.read_bytes().decode('cp1252'), mapped).encode('cp1252'))
-        (pack / f'{new}.set').write_bytes(set_file(set_text, mapped, old, new).encode('cp1252'))
-        (repo / 'srn_2da' / f'{new}_edge.2da').write_bytes(renamed(edge_text, mapped).encode('cp1252'))
+                (made / f'{copy_name}.wok').write_bytes(renamed(walk.read_bytes().decode('cp1252'), mapped).encode('cp1252'))
+        (made / f'{new}.set').write_bytes(set_file(set_text, mapped, old, new).encode('cp1252'))
         document = json.loads(_run('nwn_gff', ['-i', work / f'{old}palstd.itp', '-k', 'json']))
         (work / 'palette.json').write_text(json.dumps(palette(document, mapped)), encoding='utf-8')
-        _run('nwn_gff', ['-i', work / 'palette.json', '-o', pack / f'{new}palstd.itp'])
-    pictures = minimaps(repo, game, old, new)
-    return {'models': len(mapped), 'minimaps': len(pictures), 'set': f'{pack.name}/{new}.set', 'edge': f'srn_2da/{new}_edge.2da', 'palette': f'{pack.name}/{new}palstd.itp'}
+        _run('nwn_gff', ['-i', work / 'palette.json', '-o', made / f'{new}palstd.itp'])
+        pictures = minimaps(repo, game, old, new, pack=made)
+        table = repo / 'srn_2da' / f'{new}_edge.2da'
+        require(not edge_text or not table.exists(), f'{table.name} is there already')
+        shutil.copytree(made, pack)
+        if edge_text:
+            table.write_bytes(renamed(edge_text, mapped).encode('cp1252'))
+    return {'models': len(mapped), 'minimaps': len(pictures), 'set': f'{pack.name}/{new}.set', 'edge': f'srn_2da/{new}_edge.2da' if edge_text else None,
+            'palette': f'{pack.name}/{new}palstd.itp'}

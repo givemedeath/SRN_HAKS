@@ -51,6 +51,39 @@ class Copy(unittest.TestCase):
             self.assertEqual((pack / 'sxc01.set').read_bytes(), b'[TILE0]\r\nImageMap2D=mi_sxc01_a02\r\n')
             self.assertTrue((pack / 'mi_sxc01_a02.tga').is_file())
 
+    def test_a_copy_without_an_edge_table_is_made_and_one_that_fails_leaves_nothing(self):  # review
+        import tempfile
+        from pathlib import Path
+        from unittest import mock
+        game = {'tst01.set': b'[GENERAL]\r\nName=TST01\r\n[TILES]\r\nCount=1\r\n[TILE0]\r\nModel=tst01_a01_01\r\nImageMap2D=mi_tst01_a01_01\r\n',
+                'tst01palstd.itp': b'itp', 'tst01_a01_01.mdl': b'newmodel tst01_a01_01\r\nbeginmodelgeom tst01_a01_01\r\nendmodelgeom tst01_a01_01\r\ndonemodel tst01_a01_01\r\n',
+                'tst01_a01_01.wok': b'node aabb tst01_a01_01\r\nendnode\r\n', 'mi_tst01_a01_01.tga': b'tga'}
+
+        def extract(_, wanted, work, *, optional=()):
+            Path(work).mkdir(parents=True, exist_ok=True)
+            for name in wanted:
+                if name in game:
+                    (Path(work) / name).write_bytes(game[name])
+                elif name not in optional:
+                    raise ValueError(f'{name} is not in the game')
+
+        def run(tool, arguments, **more):
+            arguments = [str(one) for one in arguments]
+            if '-k' in arguments:
+                return b'{}'
+            Path(arguments[arguments.index('-o') + 1]).write_bytes(b'itp')
+        with tempfile.TemporaryDirectory() as folder, mock.patch.object(based, 'extract', extract), mock.patch.object(based, '_run', run):
+            (Path(folder) / 'srn_2da').mkdir()
+            told = based.copy(folder, 'game', 'tst01', 'xyz01', 'blender', 'addon')
+            self.assertEqual((told['models'], told['minimaps'], told['edge']), (1, 1, None))
+            pack = Path(folder) / 'srn_t_xyz01'
+            self.assertEqual(sorted(path.name for path in pack.iterdir()), ['mi_xyz01_a01_01.tga', 'xyz01.set', 'xyz01_a01_01.mdl', 'xyz01_a01_01.wok', 'xyz01palstd.itp'])
+            self.assertFalse((Path(folder) / 'srn_2da' / 'xyz01_edge.2da').exists())
+            del game['mi_tst01_a01_01.tga']  # a picture the game lacks: the copy fails, and leaves no pack to block a retry
+            with self.assertRaisesRegex(ValueError, 'not in the game'):
+                based.copy(folder, 'game', 'tst01', 'abc01', 'blender', 'addon')
+            self.assertFalse((Path(folder) / 'srn_t_abc01').exists())
+
     def test_the_palette_names_the_copies(self):
         document = {'MAIN': {'value': [{'LIST': {'value': [{'RESREF': {'type': 'resref', 'value': 'TIB01_A01_01'}}, {'RESREF': {'type': 'resref', 'value': 'tall_a01_01'}}]}}]}}
         made = based.palette(document, {'tib01_a01_01': 'sxc01_a01_01'})
