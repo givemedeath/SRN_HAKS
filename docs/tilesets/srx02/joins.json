@@ -134,6 +134,48 @@
     "model": "nac01_d01_02",
     "minimap": "mi_nac01_d02"
    }
+  },
+  {
+   "letter": "j",
+   "wall": "Wall",
+   "north": {
+    "crosser": "Fac_Corridor",
+    "model": "tbx78_a01_01",
+    "minimap": "mi_tbx78_a01_01"
+   },
+   "south": {
+    "crosser": "Cave_Tunnel",
+    "model": "sxc01_a02_01",
+    "minimap": "mi_sxc01_a02"
+   }
+  },
+  {
+   "letter": "k",
+   "wall": "Wall",
+   "north": {
+    "crosser": "Fac_Corridor",
+    "model": "tbx78_a01_01",
+    "minimap": "mi_tbx78_a01_01"
+   },
+   "south": {
+    "crosser": "Sewer_Tunnel",
+    "model": "sxs01_g02_01",
+    "minimap": "mi_sxs01_g02_01"
+   }
+  },
+  {
+   "letter": "l",
+   "wall": "Wall",
+   "north": {
+    "crosser": "Sewer_Tunnel",
+    "model": "sxs01_g02_01",
+    "minimap": "mi_sxs01_g02_01"
+   },
+   "south": {
+    "crosser": "Cave_Tunnel",
+    "model": "sxc01_a02_01",
+    "minimap": "mi_sxc01_a02"
+   }
   }
  ]
 }

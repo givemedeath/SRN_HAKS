@@ -20,6 +20,14 @@
    "set": "nac01",
    "label": "Ducts",
    "edge": false
+  },
+  {
+   "set": "sxc01",
+   "label": "Caverns"
+  },
+  {
+   "set": "sxs01",
+   "label": "Sewers"
   }
  ],
  "general": "udp2",
@@ -35,9 +43,17 @@
   "42": 270,
   "43": 271,
   "54": 272,
-  "146": 273
+  "146": 273,
+  "106": 274,
+  "209": 275,
+  "210": 276,
+  "211": 277,
+  "212": 278,
+  "213": 279,
+  "214": 280,
+  "215": 281
  },
- "doorsNote": "doortypes.2da rows keyed to the base game sets TIN01 and TTF01, which tfb01 and tbx78 hooks name, copied to rows 269-273 keyed SRX02: the Toolset lists a door's types by its area's tileset.",
+ "doorsNote": "doortypes.2da rows keyed to the base game sets TIN01 and TTF01, which tfb01 and tbx78 hooks name, copied to rows 269-273 keyed SRX02: the Toolset lists a door's types by its area's tileset. Release D: rows 106 (TIB01) and 209-215 (TSW01), which the caverns and sewers hooks name, copied to rows 274-281.",
  "absent": [
   "gi_z01_01",
   "gi_z01_02",

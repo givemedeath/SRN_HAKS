@@ -761,6 +761,67 @@ caverns with no need to create a lot of ceilings", the SWLOR haks included.
 - **Decision (user, 2026-11-27: "No, caves + sewers"):** release D is `tib01` caverns and `tsw01` sewers only; the
   D20 Bunker `fifi` tunnels are not taken.
 
+- **Copies (2026-11-28, user: "Start D").** A pack that shipped the base tiles under their own names would restyle
+  Beholder Caves and Steamworks in every module that loads it. So both sets are copied under names of their own by
+  `tilekit base` (`based.py`): caverns `sxc01` (from `tib01`, 69 tiles, 72 models with the edge tiles) and sewers
+  `sxs01` (from `tsw01`, 179 tiles, 187 models). Each has its own pack (`srn_t_sxc01`, `srn_t_sxs01`), adopted as
+  compiled. Every model and node named for a tile takes the new name; this includes the main lights, which the
+  engine finds by the model's name. Shared `tall_*` tiles, textures and minimaps stay the game's until the restyle.
+  Inventories and walkmesh baselines are in `docs/tilesets/sxc01/` and `docs/tilesets/sxs01/`.
+
+- **Names and merge (2026-11-28, user: "Yes" to the names from the group pictures).** The categories are Caverns and
+  Sewers. Both copies' walls fold into Wall. Caverns: `Cavern` (tib01's undeclared `Room` corner, now declared in the
+  copy), and the crossers `Cave_Tunnel` and `Cave_Door`. Sewers: the grounds `Sewer` and `Sewer_Pit`, and the crossers
+  `Sewer_Tunnel`, `Sewer_Doorway`, `Sewer_Bridge` and `Sewer_Fence`. The sewers' floor and pit meet inside the family.
+  The 30 named groups are in `names.json`. The sewers' Portal and Chessboard begin with tfb01's shared `tall_*` tiles,
+  so the merge leaves them out, as it does any second group with the same first model. The merged set has 1,061
+  tiles: caverns 813–881, sewers 882–1060, and no earlier tile moved. The hooks' door types (106 of TIB01, 209–215 of
+  TSW01) are copied to `doortypes.2da` rows 274–281, keyed to SRX02.
+
+- **Joins and minimaps (2026-11-28).** The copies' area-map pictures are copied under their own names (`tilekit base
+  --minimaps`; shared `tall_*` tiles keep the game's). Passages j (facility to caverns), k (facility to sewers) and l
+  (sewers to caverns) are tiles 1061-1063.
+- **Look (2026-11-28, user: "Yes" to the pilot, after "More grain on the flat sewer surfaces and fix the warm spot
+  on the rock walls").** Four CC0 rock scans fetched (Rock020, Rock035, Rock037, Rock048; user: "Download"). Caverns:
+  7 textures, walls and drips in the `layout` route over rock (the sculpted shading kept), the floor a wet rock scan,
+  Beholder Caves' lava dark seeping rock. Sewers: 42 of Steamworks' textures, patterned ones (brick, rivet bands,
+  floor grid, gratings, planks) in `layout`, plain stone and plate with strong grain. All are copies of their own,
+  specs per copy set (`docs/tilesets/sxc01|sxs01/materials.json`, `retexture.json`). The warm spots were three
+  things: the lava's meshes glowed (retexture `dark`), 56 smoke emitters started lava-orange (retexture `emitters`,
+  now grey) and every cavern tile had main light 7, yellow (now 1, dim white, as the other families); the drips
+  picture's red strip is grey. Left as they were: plain black and gradient pictures, Steamworks' procedural fog,
+  water, molten metal and panel, its decals and skull.
+- **Lids (2026-11-28).** `tilekit ceilings` takes a set's own `storey` and `repeat`: the caverns at 4.0 m in rock
+  (`sxc01_wallflat`, their walls' common top), the sewers at 3.5 m in stone (`sxs01_wall09a`), closed wells over
+  stairs and platforms. `unwalked` lids a pit or solid fill too, else the sky showed through it from the floor beside;
+  edge tiles stay open. 68 cavern and 154 sewer tiles. The groups with holes (Pit and Pillar Room) take cavern tiles
+  in the holes when painted (the Toolset fills the Pit Chamber's with `sxc01_c04_*`, roofed).
+- **Realistic roofs (user, 2026-11-28: "make sure the roofs look realistic").** A flat slab read as a lid. `ceilings`
+  now has `shape`: the caverns' roof (`rock`) hangs irregularly lower inside each tile, up to 1.4 m, seeded by the
+  tile, in the walls' solid rock at full colour (`shade` 1.0: the plaster ceilings' 0.588 made it darker than the
+  walls; the sculpted wall picture's see-through spots showed the sky, so it is not used); the sewers' (`vault`) is a
+  brick cross vault rising 0.6 m to each tile's middle. Every edge has the same profile either way along it, so tiles
+  meet whichever way they are turned, and no point is lower than 2.6 m over a floor walked within a metre.
+- **Higher rounded cavern roofs (user, 2026-11-28: "Caverns should have higher rounded roofs").** `ceilings` shape
+  `dome`: from each wall's own top (`wall_tops`: the top corners of the near-upright faces over 2.5 m) the roof curves
+  up 1.8 m over 3 m to a crown 5.8 m high, a little uneven, so it meets the walls with no slit and reads as a rock
+  arch over the tunnels. A rock skirt hangs 0.6 m at each tile's edges (both ways), so where neighbours' walls differ
+  at the seam the step shows rock, not sky. Walk again over the cavern joins and Pit Chamber tiles: 256 crossings,
+  none bent, short or missing. The sewers keep their brick cross vaults.
+- **Damaged sewer brick (user, 2026-11-28: "Get new picture with damaged and missing bricks").** The brick read as
+  new. No CC0 scan has missing bricks (ambientCG Bricks014, 047 and 097 looked at), so seven brick textures were
+  drawn again with local Qwen (`docs/tilesets/sxs01/redraw.json`, from the game's pictures): missing bricks leaving
+  dark holes, chipped and spalled bricks, crumbling mortar, water stains, efflorescence, a little slime; bands, pipes,
+  outfalls and the plank strip kept. They go through the `upscale` route (relief guessed from the picture). One
+  seed first drew the same damage on all seven; each now has its own seed (`seed` in the list, `redraw.seeds`; user,
+  2026-11-28: "Redraw with varied damage patterns"). `pillar3` took seed 7: seed 113 shrank its plank strip.
+- **Walk (2026-11-28).** `tilekit walk`, Human and Troll, the three joins, a cave and a sewer tunnel, the sewers'
+  2x2 stairs and pipe platform: 300 crossings, none short, missing or unmade (11 bent, at most 16% longer).
+- **Checks (2026-11-28).** Walkmeshes as their baselines (72, 187); merge, joins and compile checks clean. Toolset
+  (`toolset_paint`, isolated folder): Caverns: Pit Chamber, Sewers: Brick Gate A, Pipe Platform 2x2 and Transition
+  Door laid whole, saved and read back. Frame rate (`output/_perfd.py`, cap 200, a block of the heaviest cavern and
+  sewer groups with lids): 178-179 fps over 12 s, 125-149 over 48 s (release C 176-178 and 114-163).
+
 ## Work order
 
 Each stage is one pull request into a `restyle/srx02` branch; `main` gets one merge per release. The running record
