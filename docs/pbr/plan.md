@@ -111,8 +111,8 @@ weapon jobs run. Older weapons are done in Phase 5.
 
 ## Known issues after Phase 0
 
-- A companion DDS hides later edits to its base TGA until it is rebuilt. The pilot adds a check that each
-  companion DDS was made from its base's current hash.
+- A companion DDS hides later edits to its base TGA until it is rebuilt. `tools.pbr.check` catches it once the
+  companion's build records its bases (`record_bases`).
 - De-lighting cannot tell baked shading from dark paint; strength 0.6 was tried on a few textures only. Set it per
   family in the pilot.
 - The 35% blend of guessed detail into baked normals is untuned. Compare blends in the pilot's client views.
@@ -143,8 +143,19 @@ Each gate is the user's approval.
 
 ## Checks per family
 
-- Every `.mtr` resolves its textures; normal lengths and roughness ranges within the parts pipeline's limits;
-  UVs and tangents present; no map above its resolution budget. A model that fails stays on its colour map.
+`python -m tools.pbr.check --pack P [--only NAME ...]` runs the material checks below and exits 1 on a problem; a
+roughness map that is mostly a mirror is only noted (glass, chrome and polished floors are meant to be). A texture a
+review gave full-resolution maps is named with `--full`. A companion's build calls `check.record_bases` for every
+picture it writes over its base's, so a base picture changed later is caught. Compiled tiles stay pinned to the
+materials they were compiled with by `tilekit.compiled.check`, which now reads the companion's materials too.
+
+First run over every in-scope pack with materials (2026-11-28, 1,304 materials, 80 s): 597 problems, all in work
+already shipped. 478 maps are above half their colour picture's size (110 at 2048); 100 meshes in 12 srx tile models
+(`srn_t_fcx01`) draw `gris3` with no texture coordinates; `srn_placeable` has 8 maps that are not standard DDS, 11
+texture names no pack holds and 2 materials with no colour picture. They are fixed when their family comes up, not
+before.
+
+- `tools.pbr.check` passes for the family's materials. A model that fails stays on its colour map.
 - The built pack is under its limit, measured after the build.
 - Static before and after renders at the four-thread preview setting.
 - A short client run at day and night, at eye level and the normal camera: keyholing off, frame limiter on,

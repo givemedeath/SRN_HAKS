@@ -2706,6 +2706,14 @@
     ],
     "tools/itemkit/workspace.py": [],
     "tools/pbr/__init__.py": [],
+    "tools/pbr/check.py": [
+      "hakbuilder.json",
+      "tools/pbr/inventory.py",
+      "tools/tilekit/__init__.py",
+      "tools/tilekit/compiled.py",
+      "tools/tilekit/inventory.py",
+      "tools/tilekit/pictures.py"
+    ],
     "tools/pbr/inventory.py": [
       "tools/tilekit/__init__.py",
       "tools/tilekit/compiled.py",
@@ -2724,6 +2732,13 @@
       "tools/shared_tools.py",
       "tools/tilekit/__init__.py",
       "tools/tilekit/material.py"
+    ],
+    "tools/pbr/test_check.py": [
+      "hakbuilder.json",
+      "tools/pbr/__init__.py",
+      "tools/pbr/check.py",
+      "tools/tilekit/__init__.py",
+      "tools/tilekit/pictures.py"
     ],
     "tools/pbr/test_inventory.py": [
       "tools/pbr/__init__.py",
@@ -6603,6 +6618,11 @@
     "tools/itemkit/test_stock_slots.py": [
       "srn_weapon"
     ],
+    "tools/pbr/check.py": [
+      "srn_body_tex",
+      "srn_parts",
+      "srn_skybox"
+    ],
     "tools/pbr/inventory.py": [
       "srn_2da",
       "srn_door",
@@ -6612,6 +6632,9 @@
     ],
     "tools/pbr/tangent_probe.py": [
       "srn_2da",
+      "srn_placeable"
+    ],
+    "tools/pbr/test_check.py": [
       "srn_placeable"
     ],
     "tools/pbr/test_inventory.py": [
@@ -7099,6 +7122,7 @@
     "tools/itemkit/test_trial_policy.py",
     "tools/itemkit/test_visible_only_probe.py",
     "tools/itemkit/test_workflow.py",
+    "tools/pbr/test_check.py",
     "tools/pbr/test_inventory.py",
     "tools/phenomorpher/phenomorpher/engine/test_anim_library.py",
     "tools/phenomorpher/phenomorpher/engine/test_body_sweep.py",

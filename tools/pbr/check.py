@@ -1,0 +1,280 @@
+"""The checks a family's materials pass before they ship (docs/pbr/plan.md, Checks per family).
+
+For every material file (`.mtr`) of the packs checked:
+- each texture it names is a picture some pack holds (or the base game, given `--stock`);
+- its maps (`_n` relief, `_s` shine, `_r` roughness, `_i` glow) are standard DDS with their whole mip chain, at most
+  half their colour picture's size (64 at least) and 1K a side, unless the texture is named `--full` (a review asked
+  for full resolution);
+- its relief map holds unit vectors that lean nowhere as a whole; a roughness map that is mostly a mirror is noted for
+  review (glass, chrome and polished floors are meant to be);
+- every uncompiled model (or tile source) whose rendered mesh with faces draws it has texture coordinates on that mesh. A compiled model
+  with no source is counted and left: compiled placeables take materials as they are (plan, Compiled placeables), and
+  compiled tiles are pinned to the materials they were compiled with by `tilekit.compiled.check`.
+
+And for every companion pack (`hakbuilder.json` `Overlays`, plan section Packs): each picture it holds under a name its
+base pack also holds was made from the base's picture as it is now. The game draws the companion's DDS over the base's
+TGA (plan, Packs), so a base picture edited after its companion was built would be hidden. `record_bases` writes what
+each companion picture was made from into `sources/<companion>/bases.json` when the companion is built.
+
+    python -m tools.pbr.check [--repo .] [--pack P ...] [--only NAME ...] [--full NAME ...] [--stock DIR] [--json OUT]
+
+prints each problem and exits 1 when there is one."""
+import argparse
+import hashlib
+import json
+import re
+import struct
+import sys
+from pathlib import Path
+
+import numpy as np
+
+MAPS = ('_n', '_s', '_r', '_i')
+MAP_SIDE = 1024
+OUT_OF_SCOPE = ('srn_body_tex', 'srn_parts', 'srn_skybox')  # bodies, outfits and skies keep their own materials (plan, Scope)
+PICTURES = ('.dds', '.tga', '.plt')
+TEXTURE = re.compile(r'(?im)^[ \t]*texture([0-9])[ \t]+(\S+)')
+NORMAL_SPILL = 0.01    # share of relief texels allowed to be longer than unit (1.05) after compression
+NORMAL_LEAN = 0.15     # mean x or y a relief map may lean as a whole
+MIRROR = 0.05          # roughness below which a surface is a mirror
+MIRROR_SHARE = 0.5     # share of a roughness map allowed below MIRROR (glass and chrome are given --full or reviewed)
+NOTE = 'note: '        # a finding a reviewer looks at, which does not fail the check
+BASES = 'bases.json'
+BASES_KIND = 'pbr-companion-bases'
+
+
+def require(condition, message):
+    if not condition:
+        raise ValueError(message)
+
+
+def _sha(path):
+    return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+
+
+def material_textures(text):
+    """{slot: texture name} of a material file, lower case, `null` left out."""
+    return {int(slot): name.lower() for slot, name in TEXTURE.findall(text) if name.lower() != 'null'}
+
+
+def dds_header(path):
+    """(width, height, levels, four-character code) of a standard DDS; None for anything else (a BioWare DDS)."""
+    with Path(path).open('rb') as file:
+        head = file.read(128)
+    if len(head) < 128 or head[:4] != b'DDS ':
+        return None
+    height, width = struct.unpack_from('<II', head, 12)
+    return width, height, max(struct.unpack_from('<I', head, 28)[0], 1), head[84:88].decode('latin-1')
+
+
+def _bc4(blocks):
+    from tools.tilekit import pictures
+    return pictures._alphas(blocks)
+
+
+def decode_level(path):
+    """The largest level of an ATI1 (BC4) or ATI2 (BC5) DDS as float channels 0-1: (height, width, channels)."""
+    width, height, _, code = dds_header(path)
+    require(code in ('ATI1', 'ATI2'), f'{Path(path).name}: not an ATI1 or ATI2 map ({code})')
+    channels = 2 if code == 'ATI2' else 1; across, down = -(-width // 4), -(-height // 4)
+    data = Path(path).read_bytes()[128:]
+    require(len(data) >= across * down * 8 * channels, f'{Path(path).name} is shorter than its size says')
+    blocks = np.frombuffer(data, np.uint8, across * down * 8 * channels).reshape(across * down, channels, 8)
+    planes = [_bc4(blocks[:, one]).reshape(down, across, 4, 4).transpose(0, 2, 1, 3).reshape(down * 4, across * 4)[:height, :width] for one in range(channels)]
+    return np.dstack(planes).astype(np.float64) / 255.0
+
+
+def normal_problems(path):
+    """What is wrong with a relief map: vectors longer than unit, or the whole map leaning one way."""
+    values = decode_level(path) * 2 - 1
+    if values.shape[2] < 2:
+        return [f'{Path(path).name}: a relief map holds x and y (ATI2), not one channel']
+    x, y = values[..., 0], values[..., 1]; told = []
+    spill = float(np.mean(x * x + y * y > 1.05 ** 2))
+    if spill > NORMAL_SPILL:
+        told.append(f'{Path(path).name}: {spill:.0%} of its relief vectors are longer than unit')
+    lean = max(abs(float(x.mean())), abs(float(y.mean())))
+    if lean > NORMAL_LEAN:
+        told.append(f'{Path(path).name}: its relief leans as a whole ({lean:.2f}); the surface would look tilted')
+    return told
+
+
+def roughness_problems(path):
+    values = decode_level(path)[..., 0]
+    share = float(np.mean(values < MIRROR))
+    return [f'{NOTE}{Path(path).name}: {share:.0%} of it is a mirror (roughness under {MIRROR}); right for glass, chrome or polished floors only'] if share > MIRROR_SHARE else []
+
+
+def picture_index(repo, stock=None):
+    """{texture name: [picture paths]} of every pack's pictures, and of `stock` (a folder of the base game's)."""
+    told = {}
+    folders = [path for path in sorted(Path(repo).glob('srn_*')) if path.is_dir()] + ([Path(stock)] if stock else [])
+    for folder in folders:
+        for path in folder.iterdir():
+            if path.suffix.lower() in PICTURES:
+                told.setdefault(path.stem.lower(), []).append(path)
+    return told
+
+
+def _size(paths, pack):
+    """(width, height) of the copy the game draws for a material of `pack`: its own pack's first, a DDS before a TGA."""
+    from tools.pbr.inventory import picture_size
+    for path in sorted(paths, key=lambda one: (one.parent.name != pack, one.suffix.lower() != '.dds')):
+        size = picture_size(path)
+        if size:
+            return tuple(int(side) for side in size)
+    return None
+
+
+def material_problems(path, index, full=()):
+    """What is wrong with one material file and the maps it names."""
+    path = Path(path); name = path.stem.lower(); told = []
+    named = material_textures(path.read_text(encoding='latin-1'))
+    if 0 not in named:
+        return [f'{path.parent.name}/{path.name}: names no colour picture (texture0)']
+    colour = _size(index.get(named[0], []), path.parent.name)
+    for slot, texture in sorted(named.items()):
+        copies = index.get(texture)
+        if not copies:
+            told.append(f'{path.parent.name}/{path.name}: texture{slot} {texture} is a picture no pack holds')
+            continue
+        suffix = next((one for one in MAPS if texture.endswith(one)), None)
+        if slot == 0 or suffix is None:
+            continue
+        mapped = next((copy for copy in copies if copy.suffix.lower() == '.dds' and copy.parent == path.parent), copies[0])
+        header = dds_header(mapped) if mapped.suffix.lower() == '.dds' else None
+        if header is None:
+            told.append(f'{mapped.parent.name}/{mapped.name}: not a standard DDS (a map needs one, with its mip chain)'); continue
+        width, height, levels, code = header
+        from tools.tilekit import pictures
+        if levels < pictures.whole_chain(width, height) - 2:
+            told.append(f'{mapped.parent.name}/{mapped.name}: {levels} mip levels of {pictures.whole_chain(width, height)}; a map without its chain draws black')
+        if name not in full and texture[:-2] not in full:
+            limit = (min(max(colour[0] // 2, 64), MAP_SIDE), min(max(colour[1] // 2, 64), MAP_SIDE)) if colour else (MAP_SIDE, MAP_SIDE)
+            if width > limit[0] or height > limit[1]:
+                told.append(f'{mapped.parent.name}/{mapped.name}: {width}x{height}, above its {limit[0]}x{limit[1]} (half its colour, 1K at most)')
+        if suffix == '_n':
+            told += [f'{mapped.parent.name}/{one}' for one in normal_problems(mapped)] if code == 'ATI2' else [f'{mapped.parent.name}/{mapped.name}: a relief map is ATI2 ({code})']
+        elif suffix == '_r' and code == 'ATI1':
+            told += [one.replace(NOTE, f'{NOTE}{mapped.parent.name}/', 1) for one in roughness_problems(mapped)]
+    return told
+
+
+def model_problems(repo, packs, drawn):
+    """({model: [problems]}, compiled count): meshes of the packs' uncompiled models (tile sources for compiled tiles)
+    that draw a texture of `drawn` with no texture coordinates."""
+    from tools.tilekit import compiled, inventory
+    told, left = {}, 0
+    for pack in packs:
+        for path in sorted((Path(repo) / pack).glob('*.mdl')):
+            data = compiled.source(repo, path).read_bytes()
+            if inventory.compiled(data):
+                left += 1; continue
+            for kind, node, lines in inventory._nodes(data.decode('cp1252')):
+                if kind not in inventory.MESHES:
+                    continue
+                words = {line[0].lower(): line[1:] for line in lines if line}
+                texture = (words.get('bitmap') or words.get('texture0') or [''])[0].lower()
+                drawn_faces = words.get('faces') and int(words['faces'][0]) > 0 and (words.get('render') or ['1'])[0] != '0'
+                if texture in drawn and drawn_faces and not (words.get('tverts') and int(words['tverts'][0]) > 0):
+                    told.setdefault(f'{pack}/{path.name}', []).append(f'{node} draws {texture} with no texture coordinates')
+    return told, left
+
+
+def overlays(repo):
+    """[(companion, base)] that hakbuilder.json declares."""
+    configuration = json.loads((Path(repo) / 'hakbuilder.json').read_text(encoding='utf-8-sig'))
+    return [(one['Pack'], one['Over']) for one in configuration.get('Overlays', []) or []]
+
+
+def record_bases(repo, companion, base, names):
+    """Note in sources/<companion>/bases.json the base picture each named companion picture was made from, by hash.
+    Called by the companion's build for every picture it writes over one of the base's."""
+    repo = Path(repo); folder = repo / 'sources' / companion; folder.mkdir(parents=True, exist_ok=True); record = folder / BASES
+    told = json.loads(record.read_text(encoding='utf-8')) if record.is_file() else {'schemaVersion': 1, 'kind': BASES_KIND, 'base': base, 'pictures': {}}
+    require(told.get('kind') == BASES_KIND and told.get('base') == base, f'{record} is not the bases record of {companion} over {base}')
+    for name in names:
+        made = [path for path in (repo / companion).iterdir() if path.stem.lower() == name.lower() and path.suffix.lower() in PICTURES]
+        under = [path for path in (repo / base).iterdir() if path.stem.lower() == name.lower() and path.suffix.lower() in PICTURES]
+        require(made and under, f'{name}: {companion} and {base} each hold a picture of that name before it is recorded')
+        told['pictures'][name.lower()] = {'base': sorted(f'{base}/{path.name}' for path in under), 'sha256': {path.name: _sha(path) for path in sorted(under)},
+                                          'made': {path.name: _sha(path) for path in sorted(made)}}
+    record.write_text(json.dumps(told, indent=1, sort_keys=True) + '\n', encoding='utf-8', newline='\n')
+    return record
+
+
+def companion_problems(repo, companion, base):
+    """Pictures of a companion pack that shadow a base picture they were not made from, as it is now."""
+    repo = Path(repo); record = repo / 'sources' / companion / BASES; told = []
+    held = {}
+    for pack in (companion, base):
+        for path in (repo / pack).iterdir() if (repo / pack).is_dir() else ():
+            if path.suffix.lower() in PICTURES:
+                held.setdefault(pack, {}).setdefault(path.stem.lower(), []).append(path)
+    shared = sorted(set(held.get(companion, {})) & set(held.get(base, {})))
+    pictures = json.loads(record.read_text(encoding='utf-8'))['pictures'] if record.is_file() else {}
+    for name in shared:
+        row = pictures.get(name)
+        now = {path.name: _sha(path) for path in held[base][name]}
+        made = {path.name: _sha(path) for path in held[companion][name]}
+        if row is None:
+            told.append(f'{companion}: {name} shadows {base}\'s picture and {companion}/{BASES} does not say what it was made from')
+        elif row['sha256'] != now:
+            told.append(f'{companion}: {name} was made from {base}\'s picture as it was; that picture changed since, so rebuild it')
+        elif row['made'] != made:
+            told.append(f'{companion}: {name} changed since its build recorded it')
+    told += [f'{companion}/{BASES}: {name} has a row and no picture shadows a base one' for name in sorted(set(pictures) - set(shared))]
+    return told
+
+
+def default_packs(repo):
+    return [path.name for path in sorted(Path(repo).glob('srn_*')) if path.is_dir() and path.name not in OUT_OF_SCOPE and any(path.glob('*.mtr'))]
+
+
+def run(repo, packs=None, only=None, full=(), stock=None, models=True):
+    repo = Path(repo); packs = list(packs or default_packs(repo)); only = {name.lower() for name in only} if only else None
+    full = {name.lower() for name in full}; index = picture_index(repo, stock); problems = []; materials = 0; drawn = set()
+    for pack in packs:
+        for path in sorted((repo / pack).glob('*.mtr')):
+            if only is not None and path.stem.lower() not in only:
+                continue
+            materials += 1; drawn.add(path.stem.lower())
+            problems += material_problems(path, index, full)
+    notes = [one[len(NOTE):] for one in problems if one.startswith(NOTE)]; problems = [one for one in problems if not one.startswith(NOTE)]
+    pairs = overlays(repo)
+    left = 0
+    if models:
+        companions = {top: under for top, under in pairs}
+        searched = sorted(set(packs) | {companions[pack] for pack in packs if pack in companions})
+        found, left = model_problems(repo, searched, drawn)
+        problems += [f'{model}: {one}' for model, lines in sorted(found.items()) for one in lines]
+    for top, under in pairs:
+        if top in packs:
+            problems += companion_problems(repo, top, under)
+    return {'packs': packs, 'materials': materials, 'compiledModelsLeft': left, 'problems': problems, 'notes': notes}
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(prog='python -m tools.pbr.check', description=__doc__.split('\n\n')[0])
+    parser.add_argument('--repo', default='.')
+    parser.add_argument('--pack', action='append', help='a pack to check (repeat); every in-scope pack with materials by default')
+    parser.add_argument('--only', action='append', help='a material to check (repeat), by its name')
+    parser.add_argument('--full', action='append', default=[], help='a texture a review gave full-resolution maps (repeat)')
+    parser.add_argument('--stock', help='a folder of the base game\'s pictures, for materials that name one')
+    parser.add_argument('--no-models', action='store_true', help='leave the models\' texture coordinates unchecked')
+    parser.add_argument('--json', help='write the result here as well')
+    args = parser.parse_args(argv)
+    told = run(args.repo, args.pack, args.only, args.full, args.stock, not args.no_models)
+    for one in told['problems']:
+        print(one)
+    for one in told['notes']:
+        print(NOTE + one)
+    print(f"{told['materials']} materials in {len(told['packs'])} packs, {len(told['problems'])} problems, {len(told['notes'])} notes; "
+          f"{told['compiledModelsLeft']} compiled models without a source not read")
+    if args.json:
+        Path(args.json).write_text(json.dumps(told, indent=1) + '\n', encoding='utf-8', newline='\n')
+    return 1 if told['problems'] else 0
+
+
+if __name__ == '__main__':
+    sys.exit(main())

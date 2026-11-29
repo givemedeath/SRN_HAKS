@@ -1,0 +1,94 @@
+import json
+import struct
+import tempfile
+import unittest
+from pathlib import Path
+
+from tools.pbr import check
+
+
+def bc4_block(value):
+    """One BC4 block holding `value` (0-255) in all sixteen texels: both ends the value, every index 0."""
+    return bytes([value, value]) + b'\0' * 6
+
+
+def dds(path, width, height, code, blocks, levels=None):
+    """A standard DDS with a header and its largest level from `blocks` (bytes of one block, repeated)."""
+    from tools.tilekit import pictures
+    levels = pictures.whole_chain(width, height) if levels is None else levels
+    head = bytearray(128); head[:4] = b'DDS '; struct.pack_into('<IIIII', head, 4, 124, 0x1007, height, width, 0)
+    struct.pack_into('<I', head, 28, levels); head[84:88] = code.encode('latin-1')
+    Path(path).write_bytes(bytes(head) + blocks * ((width // 4) * (height // 4)) + b'\0' * 64)
+
+
+def tga(path, width, height, value=100):
+    head = bytearray(18); head[2] = 2; struct.pack_into('<HH', head, 12, width, height); head[16] = 24
+    Path(path).write_bytes(bytes(head) + bytes([value]) * (width * height * 3))
+
+
+def material(folder, name, glow=False):
+    Path(folder, f'{name}.mtr').write_text('renderhint NormalAndSpecMapped\n\n' + '\n'.join(
+        [f'texture0 {name}', f'texture1 {name}_n', f'texture2 {name}_s', f'texture3 {name}_r', 'texture4 null',
+         f'texture5 {name}_i' if glow else 'texture5 null']) + '\n', encoding='ascii')
+
+
+def maps(folder, name, side, normal=(128, 128), rough=180, levels=None):
+    dds(Path(folder, f'{name}_n.dds'), side, side, 'ATI2', bc4_block(normal[0]) + bc4_block(normal[1]), levels)
+    dds(Path(folder, f'{name}_s.dds'), side, side, 'ATI1', bc4_block(10), levels)
+    dds(Path(folder, f'{name}_r.dds'), side, side, 'ATI1', bc4_block(rough), levels)
+
+
+class CheckTests(unittest.TestCase):
+    def setUp(self):
+        self.repo = Path(tempfile.mkdtemp()); self.pack = self.repo / 'srn_placeable'; self.pack.mkdir()
+        (self.repo / 'hakbuilder.json').write_text(json.dumps({'HakList': []}), encoding='utf-8')
+
+    def problems(self, **options):
+        return check.run(self.repo, ['srn_placeable'], **options)['problems']
+
+    def test_a_good_material_passes(self):
+        tga(self.pack / 'crate.tga', 128, 128); material(self.pack, 'crate'); maps(self.pack, 'crate', 64)
+        self.assertEqual(self.problems(), [])
+
+    def test_a_missing_map_and_a_short_mip_chain_are_found(self):
+        tga(self.pack / 'crate.tga', 128, 128); material(self.pack, 'crate', glow=True); maps(self.pack, 'crate', 64, levels=1)
+        found = '\n'.join(self.problems())
+        self.assertIn('crate_i is a picture no pack holds', found)
+        self.assertIn('mip levels', found)
+
+    def test_maps_above_half_size_need_a_review(self):
+        tga(self.pack / 'crate.tga', 128, 128); material(self.pack, 'crate'); maps(self.pack, 'crate', 128)
+        self.assertTrue(any('above its 64x64' in one for one in self.problems()))
+        self.assertEqual(self.problems(full=['crate']), [])
+
+    def test_bad_relief_and_mirrors_are_found(self):
+        tga(self.pack / 'crate.tga', 128, 128); material(self.pack, 'crate'); maps(self.pack, 'crate', 64, normal=(255, 255), rough=0)
+        told = check.run(self.repo, ['srn_placeable'])
+        found = '\n'.join(told['problems'])
+        self.assertIn('longer than unit', found)
+        self.assertIn('leans as a whole', found)
+        self.assertTrue(any('is a mirror' in one for one in told['notes']))   # glass is meant to be: noted, not failed
+
+    def test_a_mesh_drawing_a_material_needs_texture_coordinates(self):
+        tga(self.pack / 'crate.tga', 128, 128); material(self.pack, 'crate'); maps(self.pack, 'crate', 64)
+        face = '  verts 3\n    0 0 0\n    1 0 0\n    0 1 0\n  faces 1\n    0 1 2 1 0 0 0 0\n'
+        (self.pack / 'box.mdl').write_text('newmodel box\nnode trimesh lid\n  bitmap crate\n' + face + 'endnode\n'
+                                           'node trimesh empty\n  bitmap crate\n  verts 0\n  faces 0\nendnode\n'
+                                           'node trimesh hidden\n  render 0\n  bitmap crate\n' + face + 'endnode\n'
+                                           'node trimesh side\n  bitmap crate\n' + face + '  tverts 1\n    0 0 0\nendnode\ndonemodel box\n', encoding='ascii')
+        self.assertEqual(self.problems(), ['srn_placeable/box.mdl: lid draws crate with no texture coordinates'])
+
+    def test_a_companion_picture_must_be_made_from_the_base_as_it_is(self):
+        top = self.repo / 'srn_placeable_pbr'; top.mkdir()
+        (self.repo / 'hakbuilder.json').write_text(json.dumps({'HakList': [], 'Overlays': [{'Pack': 'srn_placeable_pbr', 'Over': 'srn_placeable'}]}), encoding='utf-8')
+        tga(self.pack / 'crate.tga', 64, 64); dds(top / 'crate.dds', 64, 64, 'DXT1', b'\0' * 8)
+        run = lambda: check.run(self.repo, ['srn_placeable_pbr'], models=False)['problems']
+        self.assertIn('does not say what it was made from', run()[0])
+        check.record_bases(self.repo, 'srn_placeable_pbr', 'srn_placeable', ['crate'])
+        self.assertEqual(run(), [])
+        tga(self.pack / 'crate.tga', 64, 64, value=101)  # the base picture is repaired after the companion was built
+        self.assertIn('rebuild it', run()[0])
+
+
+if __name__ == '__main__':
+    unittest.main()
