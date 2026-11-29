@@ -6975,9 +6975,9 @@
    "compiled": "2026-11-28"
   },
   "srn_t_sxs01/sxs01_a01_01.mdl": {
-   "source": "2408b13e5f28cb126ed03f9a4397eed95df689f18853a1fc740e1345d23ea28b",
-   "binary": "184ec4fa3e4b31ac3cb389c84a4f3ec2a64e4833dab3dd7a26f61e0cd1ecb394",
-   "bytes": 165278,
+   "source": "477b1022688ffac1e6ff975b264188bc393e5af4ff017b7aba3b7bd756f76f9a",
+   "binary": "26f0efa2554f240b3d342672a6e138e4d995663b6f2171c8f3ca39fbdc518a38",
+   "bytes": 165420,
    "audit": "round trip",
    "compiled": "2026-11-28"
   },

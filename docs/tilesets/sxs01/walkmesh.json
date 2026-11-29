@@ -3,8 +3,8 @@
   "tileset": "sxs01",
   "models": {
     "sxs01_a01_01": {
-      "wok": "ac705303128d7e65d34bb8fb0a290ca65c2f73fd652051f1b24dfe362e7d0ec5",
-      "aabb": "b762ff0eae977839c033a7f049264785d3673579f505697086961ccd1bec4c08"
+      "wok": "b5bf3411e9a02fad7bf100456e8af343fb0214d8fdb966f27f8c33867e7345f8",
+      "aabb": "7bfddc50d04767797f54323a5450d38daa339ef239921c5de8e3cedc5684163f"
     },
     "sxs01_a01_02": {
       "wok": "59740f18b535c427ccd3daaadb18dd4bdbdfd601f35f4c1276986027ce489067",
