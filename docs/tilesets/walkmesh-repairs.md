@@ -37,6 +37,9 @@ Floors one above the other look like a crack when compared in x and y only; comp
 - tfb01: `n01_09` (its doorway stopped 8 of 16 crossings), `r03_02`, `u17_01`, `v17_01` (`.wok` only, welded 0.01 mm
   though walked straight).
 - udp2: `a04_06`, `a04_07`, `a05_06`, `a05_07`: the floor at z 0 triangulated again inside its own outline.
+- sxs01 (2026-11-28): `a01_01`, Steamworks' `tsw01_a01_01` as copied: one floor edge met by a shorter one (a
+  T-junction) inside the tile; the longer side's face is split at the other's corner, in the model and the `.wok`.
+  Not walked: no corner moved.
 - New `.wok`, written from the model: tfb01 `d01_09`, `d01_10`, `d02_10`, `f01_09`, `f01_10`, `f02_09`, `f02_10`,
   `h01_08` to `10`, `h02_08` to `10`, `l01_08` to `10`, `l02_08` to `10`; `nac01_x01_01`.
 

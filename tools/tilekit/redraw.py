@@ -171,24 +171,33 @@ def codex(executable):
     return run
 
 
-def qwen(client, local, bindings, *, seed=1, deadline=2400):
+def seeds(spec):
+    """{texture: seed} for the spec's textures that name their own seed, so pictures drawn from one prompt differ
+    (user, 2026-11-28: the sewers' seven bricks all had the same damage)."""
+    found = {name: entry['seed'] for name, entry in spec['textures'].items() if 'seed' in entry}
+    require(all(isinstance(value, int) and not isinstance(value, bool) for value in found.values()), "A texture's seed is a whole number")
+    return found
+
+
+def qwen(client, local, bindings, *, seed=1, deadline=2400, seeds=None):
     """A `run` that asks the local Qwen edit model on the shared ComfyUI (envkit's reference profile), one job at a
     time through headkit.shared_comfy.slot: run(folder, text, images) leaves out.png in `folder`. The model draws a
-    square, so the pictures go in squared and what comes back is brought to the texture's shape by `redraw`."""
+    square, so the pictures go in squared and what comes back is brought to the texture's shape by `redraw`.
+    seeds: {texture: seed} in place of `seed` for those textures (`seeds`)."""
     import uuid
     from PIL import Image
     from tools.envkit import reference
     from tools.headkit import design
 
     def run(folder, text, images):
-        folder = Path(folder); token = uuid.uuid4().hex; base = f'{folder.name}-s{seed}'; sources = {}
+        folder = Path(folder); token = uuid.uuid4().hex; chosen = (seeds or {}).get(folder.name, seed); base = f'{folder.name}-s{chosen}'; sources = {}
         for index, image in enumerate(images):
             squared = folder / f'squared-{index}.png'
             with Image.open(image) as picture:
                 picture.convert('RGB').resize((SIDE, SIDE), Image.LANCZOS).save(squared)
             sources[f'reference-{index}.png'] = squared
-        graph = design.compile_design(text, [f'{design.SUBFOLDER}/{token}/{name}' for name in sources], seed, 1, f'{design.SUBFOLDER}/{token}/{base}', profile=reference.PROFILE)
-        receipt = {'schemaVersion': 1, 'kind': 'tilekit-redrawn', 'texture': folder.name, 'prompt': text, 'seed': seed, 'profile': reference.PROFILE, 'token': token,
+        graph = design.compile_design(text, [f'{design.SUBFOLDER}/{token}/{name}' for name in sources], chosen, 1, f'{design.SUBFOLDER}/{token}/{base}', profile=reference.PROFILE)
+        receipt = {'schemaVersion': 1, 'kind': 'tilekit-redrawn', 'texture': folder.name, 'prompt': text, 'seed': chosen, 'profile': reference.PROFILE, 'token': token,
                    'outputPrefix': graph['9']['inputs']['filename_prefix'], 'outputs': []}
         design._execute(client, local, bindings, graph, receipt, sources, folder, base, 1, None, queue={'deadline': deadline})
         shutil.copyfile(folder / f'{base}-b0.png', folder / 'out.png')
@@ -330,6 +339,8 @@ def redraw(spec, repo, folder, run, *, only=None, enlarged=None, workers=3, say=
                     f'{target} was made from another {how.get("of")} day picture: take it and its record away and draw it again')
             require(not how.get('compose') or 'source' not in was or (was.get('keep') or None) == (how.get('keep') or None),
                     f'{target} was composed with other lights kept: take it and its record away and compose it again')
+            require('seed' not in how or 'source' not in was or was.get('seed') == how['seed'],
+                    f'{target} was drawn from seed {was.get("seed")}, the list says {how.get("seed")}: take it and its record away and draw it again')
             return 'kept'
         whole = original(); old = whole[..., :3]; height, width = old.shape[:2]
         size = (SIDE, max(64, round(SIDE * height / width / 64) * 64)) if width >= height else (max(64, round(SIDE * width / height / 64) * 64), SIDE)
@@ -373,7 +384,7 @@ def redraw(spec, repo, folder, run, *, only=None, enlarged=None, workers=3, say=
         picture.save(target)
         record.write_text(json.dumps({'kind': 'tilekit-redrawn', 'texture': name, 'source': _sha(old), 'prompt': text, 'size': list(size),
                                       **({'of': how['of'], 'day': _file_sha(day)} if day is not None else {}),
-                                      **({'glazed': True} if how.get('glazed') else {}), 'alike': round(alike(old, picture), 2)}, indent=1) + '\n', encoding='utf-8')
+                                      **({'glazed': True} if how.get('glazed') else {}), **({'seed': how['seed']} if 'seed' in how else {}), 'alike': round(alike(old, picture), 2)}, indent=1) + '\n', encoding='utf-8')
         return 'redrawn'
 
     def safe(name):

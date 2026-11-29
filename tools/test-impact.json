@@ -5805,6 +5805,7 @@
       "tools/shared_tools.py",
       "tools/tilekit/apply.py",
       "tools/tilekit/baked.py",
+      "tools/tilekit/based.py",
       "tools/tilekit/blink.py",
       "tools/tilekit/ceilings.py",
       "tools/tilekit/client_settings.py",
@@ -5857,6 +5858,12 @@
       "tools/headkit/design.py",
       "tools/tilekit/material.py",
       "tools/tilekit/pictures.py"
+    ],
+    "tools/tilekit/based.py": [
+      "tools/phenomorpher/phenomorpher/engine/__init__.py",
+      "tools/phenomorpher/phenomorpher/engine/neverblender_mdl.py",
+      "tools/phenotypes/tool_runtime.py",
+      "tools/tilekit/inventory.py"
     ],
     "tools/tilekit/blink.py": [
       "tools/tilekit/apply.py",
@@ -6151,6 +6158,10 @@
     "tools/tilekit/test_baked.py": [
       "tools/tilekit/baked.py",
       "tools/tilekit/material.py"
+    ],
+    "tools/tilekit/test_based.py": [
+      "tools/tilekit/__init__.py",
+      "tools/tilekit/based.py"
     ],
     "tools/tilekit/test_baselines.py": [
       "tools/tilekit/__init__.py",
@@ -6723,6 +6734,9 @@
       "srn_2da",
       "srn_door"
     ],
+    "tools/tilekit/based.py": [
+      "srn_2da"
+    ],
     "tools/tilekit/compiled.py": [
       "srn_door",
       "srn_envprop",
@@ -6795,12 +6809,18 @@
     "tools/tilekit/test_audit.py": [
       "srn_2da"
     ],
+    "tools/tilekit/test_based.py": [
+      "srn_2da",
+      "srn_t_sxc01"
+    ],
     "tools/tilekit/test_baselines.py": [
       "srn_2da",
       "srn_t_common",
       "srn_t_dgt04",
       "srn_t_fcx01",
       "srn_t_nac01",
+      "srn_t_sxc01",
+      "srn_t_sxs01",
       "srn_t_tbx78",
       "srn_t_tfb01",
       "srn_t_udp1",
@@ -6823,6 +6843,8 @@
       "srn_t_nac01",
       "srn_t_srx01",
       "srn_t_srx02",
+      "srn_t_sxc01",
+      "srn_t_sxs01",
       "srn_t_tbx78",
       "srn_t_tfb01",
       "srn_t_udp1",
@@ -6871,6 +6893,8 @@
       "srn_t_nac01",
       "srn_t_srx01",
       "srn_t_srx02",
+      "srn_t_sxc01",
+      "srn_t_sxs01",
       "srn_t_tbx78",
       "srn_t_tfb01",
       "srn_t_udp1",
@@ -6916,6 +6940,8 @@
       "srn_t_common",
       "srn_t_nac01",
       "srn_t_srx02",
+      "srn_t_sxc01",
+      "srn_t_sxs01",
       "srn_t_tbx78",
       "srn_t_tfb01",
       "srn_t_udp2"
@@ -7309,6 +7335,7 @@
     "tools/tilekit/test_apply.py",
     "tools/tilekit/test_audit.py",
     "tools/tilekit/test_baked.py",
+    "tools/tilekit/test_based.py",
     "tools/tilekit/test_baselines.py",
     "tools/tilekit/test_blink.py",
     "tools/tilekit/test_ceilings.py",
