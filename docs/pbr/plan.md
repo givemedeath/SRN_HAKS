@@ -65,6 +65,13 @@ what their maps add to each pack. First run, 2026-11-28, on `bfdc8937`:
   resolution). `srn_placeable` stays unchanged.
 - Every pack stays under its 1,900 MiB margin.
 
+## De-lighting
+
+A material spec's `delight` (0-1) takes the painted light and shade out of a texture before its maps are made
+(`tools/tilekit/pictures.delit`). Each pixel moves by how far the broad brightness round it stands from the
+texture's mean, held between half and twice. Fine detail and the mean colour stay, and empty (black or transparent)
+atlas space is ignored. The pilot settles the default strength per family; 0.6 is the starting value.
+
 ## Compiled placeables
 
 Phase 0 probe, 2026-11-28 (`tools/pbr/tangent_probe.py`): two of `srn_placeable`'s compiled-only models

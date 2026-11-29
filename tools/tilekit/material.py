@@ -73,7 +73,8 @@ def make(old, how, scan=None, *, enlarged=None):
     (pixels of the old picture, as enlarged, below which its detail is given up to the scan's, default 12), relief
     (pixels of rise guessed relief stands, default 2), roughness (0-1, an upscale's, default 0.8), glow (`glow`),
     turn (the scan a quarter turn anticlockwise, `turned`), wrap ('rows': `pictures.wrapped_rows`), crisp (how many times
-    steeper a cut-out's edge is made), plain (`write`), recolour (`build`: a redrawn picture takes the old one's broad colours), join (`build`: it is made to tile, `pictures.joined`)}. An
+    steeper a cut-out's edge is made), delight (0-1: painted light and shade taken out first, `pictures.delit`; delightBroad
+    its blur width in pixels), plain (`write`), recolour (`build`: a redrawn picture takes the old one's broad colours), join (`build`: it is made to tile, `pictures.joined`)}. An
     old picture with holes in it (an alpha channel in use) gives `alpha` too, and a glow asked for gives `glow`.
     enlarged: the old picture as an upscaling model enlarged it (`enlarge`), which an upscale then starts from."""
     route = how.get('route'); require(route in ROUTES, 'A texture\'s route is one of ' + ', '.join(ROUTES))
@@ -83,6 +84,9 @@ def make(old, how, scan=None, *, enlarged=None):
     old = np.asarray(old); source = old[..., :3] if enlarged is None else np.asarray(enlarged)[..., :3]
     if how.get('wrap') == 'rows':  # a facade whose top does not run on into its bottom: see pictures.wrapped_rows
         source = pictures.wrapped_rows(source)
+    if how.get('delight'):  # painted light and shade taken out first, so the relief guessed from it does not follow them
+        source = pictures.delit(source, float(how['delight']), broad=how.get('delightBroad'),
+                                alpha=old[..., 3] if old.shape[2] == 4 and enlarged is None else None)
     made = _routed(source, how, route, size, scan)
     if old.shape[2] == 4 and int(old[..., 3].min()) < 250:  # a picture with holes in it keeps them, where it had them
         from PIL import Image

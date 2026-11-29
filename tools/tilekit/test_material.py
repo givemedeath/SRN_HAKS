@@ -270,5 +270,41 @@ class MaterialTests(unittest.TestCase):
         self.assertAlmostEqual(float(material.shine(np.full((1, 1, 3), 255, np.uint8), np.array([[0.0]]))[0, 0]), 0.04)
 
 
+class DelightTests(unittest.TestCase):
+    def picture(self):
+        """A flat grey surface with fine stripes, painted darker towards its left edge."""
+        x = np.arange(128)
+        shade = 0.55 + 0.45 * x / 127                                  # the painted light, broad
+        stripes = np.where((x // 2) % 2 == 0, 1.08, 0.92)              # fine detail
+        grey = 150 * shade * stripes
+        return np.uint8(np.clip(np.repeat(np.repeat(grey[None, :, None], 128, axis=0), 3, axis=2), 0, 255))
+
+    def test_broad_shade_flattens_and_fine_detail_stays(self):
+        old = self.picture().astype(np.float64)
+        new = pictures.delit(old.astype(np.uint8), 1.0).astype(np.float64)
+        left, right = new[:, 8:24].mean(), new[:, 104:120].mean()
+        was = old[:, 8:24].mean() / old[:, 104:120].mean()
+        self.assertGreater(left / right, was + 0.2)                     # the left-to-right falloff is much less
+        self.assertGreater(np.abs(np.diff(new[0, 40:60, 0])).mean(), 0.7 * np.abs(np.diff(old[0, 40:60, 0])).mean())  # stripes still there
+        self.assertAlmostEqual(new.mean(), old.mean(), delta=12)
+
+    def test_strength_zero_changes_nothing(self):
+        old = self.picture()
+        self.assertTrue(np.array_equal(pictures.delit(old, 0.0), old))
+
+    def test_empty_atlas_space_is_ignored(self):
+        part = np.full((64, 64, 3), 120, np.uint8)
+        atlas = np.zeros((64, 128, 3), np.uint8); atlas[:, :64] = part    # a flat part beside black space
+        new = pictures.delit(atlas, 1.0)
+        self.assertLess(abs(float(new[:, 40:64].mean()) - 120), 3)       # the flat part next to black stays as it was
+        self.assertEqual(int(new[:, 64:].max()), 0)                      # black stays black
+
+    def test_make_takes_delight(self):
+        old = self.picture()
+        plain = material.make(old, {'route': 'upscale', 'size': [128, 128]})
+        delit = material.make(old, {'route': 'upscale', 'size': [128, 128], 'delight': 0.8})
+        self.assertGreater(delit['colour'][:, :16].mean(), plain['colour'][:, :16].mean() + 5)
+
+
 if __name__ == '__main__':
     unittest.main()
