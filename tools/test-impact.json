@@ -2705,6 +2705,30 @@
       "tools/headkit/common.py"
     ],
     "tools/itemkit/workspace.py": [],
+    "tools/pbr/__init__.py": [],
+    "tools/pbr/inventory.py": [
+      "tools/tilekit/__init__.py",
+      "tools/tilekit/compiled.py",
+      "tools/tilekit/inventory.py"
+    ],
+    "tools/pbr/pack_limit_probe.py": [
+      "tools/armorkit/__init__.py",
+      "tools/armorkit/client.py",
+      "tools/armorkit/client_fixture.py"
+    ],
+    "tools/pbr/tangent_probe.py": [
+      "tools/armorkit/__init__.py",
+      "tools/armorkit/client.py",
+      "tools/envkit/__init__.py",
+      "tools/envkit/prop_fixture.py",
+      "tools/shared_tools.py",
+      "tools/tilekit/__init__.py",
+      "tools/tilekit/material.py"
+    ],
+    "tools/pbr/test_inventory.py": [
+      "tools/pbr/__init__.py",
+      "tools/pbr/inventory.py"
+    ],
     "tools/phenomorpher/finalize_runtime.py": [
       "tools/phenotypes/finalize_shared_tool_migration.py",
       "tools/phenotypes/launch_hash_cache.py",
@@ -5765,6 +5789,7 @@
       "tools/headkit/comfy.py",
       "tools/shared_tools.py",
       "tools/tilekit/apply.py",
+      "tools/tilekit/baked.py",
       "tools/tilekit/blink.py",
       "tools/tilekit/ceilings.py",
       "tools/tilekit/client_settings.py",
@@ -5811,6 +5836,12 @@
       "tools/tilekit/geometry.py",
       "tools/tilekit/inventory.py",
       "tools/tilekit/merged.py"
+    ],
+    "tools/tilekit/baked.py": [
+      "tools/headkit/__init__.py",
+      "tools/headkit/design.py",
+      "tools/tilekit/material.py",
+      "tools/tilekit/pictures.py"
     ],
     "tools/tilekit/blink.py": [
       "tools/tilekit/apply.py",
@@ -5952,6 +5983,7 @@
       "tools/envkit/__init__.py",
       "tools/envkit/convert.py",
       "tools/envkit/reference.py",
+      "tools/tilekit/baked.py",
       "tools/tilekit/enlarge.py",
       "tools/tilekit/pictures.py"
     ],
@@ -6100,6 +6132,10 @@
       "tools/tilekit/test_detail.py",
       "tools/tilekit/test_family_review.py",
       "tools/tilekit/test_openings.py"
+    ],
+    "tools/tilekit/test_baked.py": [
+      "tools/tilekit/baked.py",
+      "tools/tilekit/material.py"
     ],
     "tools/tilekit/test_baselines.py": [
       "tools/tilekit/__init__.py",
@@ -6566,6 +6602,20 @@
     ],
     "tools/itemkit/test_stock_slots.py": [
       "srn_weapon"
+    ],
+    "tools/pbr/inventory.py": [
+      "srn_2da",
+      "srn_door",
+      "srn_envprop",
+      "srn_placeable",
+      "srn_weapon"
+    ],
+    "tools/pbr/tangent_probe.py": [
+      "srn_2da",
+      "srn_placeable"
+    ],
+    "tools/pbr/test_inventory.py": [
+      "srn_2da"
     ],
     "tools/phenomorpher/phenomorpher/engine/body_sweep.py": [
       "srn_body"
@@ -7049,6 +7099,7 @@
     "tools/itemkit/test_trial_policy.py",
     "tools/itemkit/test_visible_only_probe.py",
     "tools/itemkit/test_workflow.py",
+    "tools/pbr/test_inventory.py",
     "tools/phenomorpher/phenomorpher/engine/test_anim_library.py",
     "tools/phenomorpher/phenomorpher/engine/test_body_sweep.py",
     "tools/phenomorpher/phenomorpher/engine/test_check_connector_surfaces_v15.py",
@@ -7233,6 +7284,7 @@
     "tools/test_test_impact.py",
     "tools/tilekit/test_apply.py",
     "tools/tilekit/test_audit.py",
+    "tools/tilekit/test_baked.py",
     "tools/tilekit/test_baselines.py",
     "tools/tilekit/test_blink.py",
     "tools/tilekit/test_ceilings.py",
