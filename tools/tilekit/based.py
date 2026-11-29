@@ -121,10 +121,6 @@ def minimaps(repo, game, old, new, pack=None):
     the pack (`srn_t_<new>/`, or `pack`), and the set pointed at them. {picture: copy}."""
     pack = Path(pack) if pack else Path(repo) / f'srn_t_{new}'; path = pack / f'{new}.set'; text = path.read_bytes().decode('cp1252')
     mapped = minimap_names(text, old, new)
-    with tempfile.TemporaryDirectory() as work:
-        extract(game, [f'{name}.tga' for name in mapped], work)
-        for name, copy_name in mapped.items():
-            (pack / f'{copy_name}.tga').write_bytes((Path(work) / f'{name}.tga').read_bytes())
     lines, pointed = [], set()
     for line in text.replace('\r\n', '\n').split('\n'):  # written CRLF whatever it was read with: the client falls over on bare LF
         key, equals, value = line.partition('=')
@@ -132,6 +128,10 @@ def minimaps(repo, game, old, new, pack=None):
             pointed.add(value.strip().lower()); line = f'{key}={mapped[value.strip().lower()]}'
         lines.append(line)
     require(pointed == set(mapped), 'Pictures the set was not pointed at: ' + ', '.join(sorted(set(mapped) - pointed)))
+    with tempfile.TemporaryDirectory() as work:  # every picture out of the game before any goes into the pack
+        extract(game, [f'{name}.tga' for name in mapped], work)
+        for name, copy_name in mapped.items():
+            (pack / f'{copy_name}.tga').write_bytes((Path(work) / f'{name}.tga').read_bytes())
     path.write_bytes('\r\n'.join(lines).encode('cp1252'))
     return mapped
 
@@ -157,6 +157,7 @@ def copy(repo, game, old, new, blender, addon):
         for name in set(mapped) - set(binary):  # a base set may ship ASCII (Steamworks' are NWmax's)
             (out / f'{name}.mdl').write_bytes((work / 'base' / f'{name}.mdl').read_bytes())
         if binary:
+            require(blender and addon, f'{len(binary)} of the models are compiled: a copy needs --blender and --addon (NeverBlender decompiles them)')
             neverblender_mdl.decompile_files(blender, addon, [(work / 'base' / f'{name}.mdl', out / f'{name}.mdl') for name in binary])
         made = work / 'pack'; made.mkdir()
         for name, copy_name in mapped.items():

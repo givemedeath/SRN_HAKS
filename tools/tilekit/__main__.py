@@ -497,7 +497,6 @@ def main(arguments=None):
             from . import based
             if chosen.minimaps:
                 print(json.dumps(based.minimaps(chosen.repo, chosen.game, chosen.set, chosen.new), indent=1)); return 0
-            require(chosen.blender and chosen.addon, 'A copy needs --blender and --addon (NeverBlender decompiles the models)')
             print(json.dumps(based.copy(chosen.repo, chosen.game, chosen.set, chosen.new, chosen.blender, chosen.addon), indent=1)); return 0
         if chosen.command == 'ceilings':
             spec = json.loads(chosen.spec.read_text(encoding='utf-8'))

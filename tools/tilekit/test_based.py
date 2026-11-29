@@ -74,7 +74,7 @@ class Copy(unittest.TestCase):
             Path(arguments[arguments.index('-o') + 1]).write_bytes(b'itp')
         with tempfile.TemporaryDirectory() as folder, mock.patch.object(based, 'extract', extract), mock.patch.object(based, '_run', run):
             (Path(folder) / 'srn_2da').mkdir()
-            told = based.copy(folder, 'game', 'tst01', 'xyz01', 'blender', 'addon')
+            told = based.copy(folder, 'game', 'tst01', 'xyz01', None, None)  # all ASCII: no Blender asked for
             self.assertEqual((told['models'], told['minimaps'], told['edge']), (1, 1, None))
             pack = Path(folder) / 'srn_t_xyz01'
             self.assertEqual(sorted(path.name for path in pack.iterdir()), ['mi_xyz01_a01_01.tga', 'xyz01.set', 'xyz01_a01_01.mdl', 'xyz01_a01_01.wok', 'xyz01palstd.itp'])
