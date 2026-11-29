@@ -109,6 +109,23 @@ built into `srn_weapon` itself (the pack has room). The spec is part of that wea
 client review. Folding this into `itemkit publish` waits for Phase 5, so no pinned itemkit code changes while
 weapon jobs run. Older weapons are done in Phase 5.
 
+## Known issues after Phase 0
+
+- A companion DDS hides later edits to its base TGA until it is rebuilt. The pilot adds a check that each
+  companion DDS was made from its base's current hash.
+- De-lighting cannot tell baked shading from dark paint; strength 0.6 was tried on a few textures only. Set it per
+  family in the pilot.
+- The 35% blend of guessed detail into baked normals is untuned. Compare blends in the pilot's client views.
+- Baking runs one ComfyUI job at a time on the shared GPU. Keep the baked tier to surfaces players stand next to.
+- Compiled placeables were checked in daylight at one sun angle; night views with moving lights come in the pilot.
+- The inventory finds a compiled model's textures by scanning for known names, so a texture reached through a
+  supermodel or `.txi` can be missed. Sizes are estimates; each family's build check measures the real pack.
+- 131 textures used by project models are stock names and stay flat (24 on doors).
+- `srn_placeable_pbr` and its `Overlays` entry are not registered yet; the overlay check has only run with none
+  declared.
+- No frame-time or texture-memory numbers yet: the pilot records the baseline.
+- Itemkit writes no materials (see New weapons).
+
 ## Phases
 
 Each gate is the user's approval.
