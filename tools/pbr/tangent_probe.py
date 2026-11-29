@@ -6,7 +6,11 @@ few of them, and an ASCII model as a control, a material with deliberately stron
 and photographs each prop in the client twice: once without the material files and once with them. The captures are
 the evidence; they are judged by eye.
 
-    python -m tools.pbr.tangent_probe OUTPUT --nwn-root GAME --model NAME [--model NAME ...] [--relief 6] [--run]
+    python -m tools.pbr.tangent_probe OUTPUT --nwn-root GAME --model NAME [--model NAME ...] [--relief 6] [--night] [--run]
+
+Bad tangents show when a light moves round a surface: the relief lights from the wrong side, or flips as the light
+crosses. One sun cannot show that. `--night` photographs each prop at night by four lamps round it (front-left, front-right,
+west and east), one lit at a time, so every prop is seen lit from four sides with and without its material.
 
 Each model is read from srn_placeable with every pack file its name list mentions. OUTPUT must not exist.
 """
@@ -21,6 +25,10 @@ from pathlib import Path
 PACK = 'srn_placeable'
 NAME = re.compile(rb'([A-Za-z0-9_\-]{3,16})\x00')
 SIZES = (64, 128, 256, 512, 1024)
+LAMP_MODEL = 'plc_inv'                 # the stock invisible object, given a light of its own row
+LAMP = {'colour': 6, 'at': [0.0, 0.0, 1.2]}  # the stock lamp post's light colour, at waist height
+LAMPS = (('front-left', -1.5, -1.2), ('front-right', 1.5, -1.2), ('west', -1.8, 0.0), ('east', 1.8, 0.0))  # the front pair graze the faces the camera sees from opposite sides
+SPACING = 14.0                         # metres between props at night, so one lamp lights one prop
 
 
 def require(condition, message):
@@ -66,6 +74,50 @@ def model_files(pack, model):
     return wanted, textures, data[:4] == b'\0\0\0\0'
 
 
+def lamp_switch(tags, lit):
+    """One line of script: every lamp of `tags` out, then `lit` on, and the area's lighting worked out again."""
+    out = ''.join(f'SetPlaceableIllumination(GetObjectByTag("{tag}"),FALSE);' for tag in tags if tag != lit)
+    return out + f'SetPlaceableIllumination(GetObjectByTag("{lit}"),TRUE);RecomputeStaticLighting(GetArea(pc));'
+
+
+def night_scene(name, models):
+    """(props, shots) of a night fixture: each model with four lamps round it, and a shot per lamp from the front."""
+    props, tags = [], []
+    for index, one in enumerate(models):
+        props.append({'model': one['model'], 'appearance': one['row'], 'position': [30.0 + index * SPACING, 42.0], 'bearing': 3.1416})
+    for index, one in enumerate(models):
+        x = 30.0 + index * SPACING
+        for side, dx, dy in LAMPS:
+            tags.append(f'{name}_p{len(props)}')
+            props.append({'model': LAMP_MODEL, 'light': LAMP, 'position': [x + dx, 42.0 + dy], 'bearing': 0.0, 'static': False})
+    shots = []
+    for index, one in enumerate(models):
+        x = 30.0 + index * SPACING
+        for number, (side, _, _) in enumerate(LAMPS):
+            shots.append({'label': f'{one["model"]}-{side}', 'stand': [x, 42.0], 'facing': 90, 'distance': 5.0, 'pitch': 70, 'height': 1.0,
+                          'run': lamp_switch(tags, tags[index * len(LAMPS) + number])})
+    return props, shots
+
+
+def compare(output, labels, keep=0.5):
+    """Side-by-side crops of each shot, without the material on the left and with it on the right, the middle
+    `keep` of each capture, as OUTPUT/cmp-<shot>.jpg."""
+    from PIL import Image
+    made = []
+    for index, label in enumerate(labels):
+        name = f'shot-{index:02d}-{label}.png'; halves = []; late = False
+        for key in ('off', 'on'):
+            path = output / key / 'captures' / name
+            if not path.is_file():  # prop_fixture keeps a shot taken after its hold as <shot>-late.png
+                path = path.with_name(f'shot-{index:02d}-{label}-late.png'); late = True
+            with Image.open(path) as picture:
+                width, height = picture.size; w, h = int(width * keep), int(height * keep)
+                halves.append(picture.convert('RGB').crop(((width - w) // 2, (height - h) // 2, (width + w) // 2, (height + h) // 2)))
+        joined = Image.new('RGB', (halves[0].width * 2 + 8, halves[0].height)); joined.paste(halves[0], (0, 0)); joined.paste(halves[1], (halves[0].width + 8, 0))
+        target = output / f'cmp-shot-{index:02d}-{label}{"-late" if late else ""}.jpg'; joined.save(target, quality=90); made.append(target.name)
+    return made
+
+
 def fitted(side):
     return max([size for size in SIZES if size <= max(side, 64)] or [64])
 
@@ -77,6 +129,7 @@ def main(argv=None):
     parser.add_argument('--model', action='append', required=True)
     parser.add_argument('--relief', type=float, default=6.0)
     parser.add_argument('--materials', type=Path, help='materials built already (`tilekit material`): used for the textures they cover instead of a test material')
+    parser.add_argument('--night', action='store_true', help='at night, each prop lit by four lamps in turn')
     parser.add_argument('--run', action='store_true')
     parser.add_argument('--wait', type=float, default=1800.0, help='seconds to wait for another client to close')
     args = parser.parse_args(argv)
@@ -123,15 +176,17 @@ def main(argv=None):
             made_for.append({'texture': texture, 'size': [width, height], 'written': written})
         record['models'].append({'model': model, 'row': rows[model], 'binary': binary, 'textures': made_for})
     props, shots = [], []
-    for index, one in enumerate(record['models']):
+    for index, one in enumerate(record['models'] if not args.night else ()):
         x = 34.0 + index * 6.0
         props.append({'model': one['model'], 'appearance': one['row'], 'position': [x, 42.0], 'bearing': 3.1416})
         for facing, label in ((90, 'front'), (35, 'side')):
             shots.append({'label': f'{one["model"]}-{label}', 'stand': [x, 42.0], 'facing': facing, 'distance': 6.0, 'pitch': 68, 'height': 1.0})
     table = repo / 'srn_2da' / 'placeables.2da'
-    record['fixtures'] = {}
+    record['fixtures'] = {}; record['night'] = args.night
     for key, resources in (('off', plain), ('on', maps)):
-        fixture = prop_fixture.build('pbrtan' + key, resources, props, shots, output / key, args.nwn_root, table)
+        if args.night:
+            props, shots = night_scene('pbrtan' + key, record['models'])
+        fixture = prop_fixture.build('pbrtan' + key, resources, props, shots, output / key, args.nwn_root, table, night=args.night)
         record['fixtures'][key] = fixture
         if args.run:
             from tools.armorkit import client
@@ -140,6 +195,8 @@ def main(argv=None):
                 '[graphics.framelimiter]\nenabled = true\n[graphics.framelimiter.foreground]\ntarget-fps = 30\n'
                 '[graphics.framelimiter.background]\ntarget-fps = 30\n[graphics.framelimiter.non-interactive]\ntarget-fps = 30\n'))
             record['fixtures'][key]['evidence'] = evidence
+    if args.run:
+        record['compared'] = compare(output, [shot['label'] for shot in shots])
     (output / 'probe.json').write_text(json.dumps(record, indent=2) + '\n', encoding='utf-8')
     print(json.dumps(record['models'], indent=2))
     return 0

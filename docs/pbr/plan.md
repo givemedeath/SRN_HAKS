@@ -97,7 +97,16 @@ Phase 0 probe, 2026-11-28 (`tools/pbr/tangent_probe.py`): two of `srn_placeable`
 (`p_x2x2cart`, `p_x1tewithpchute`) and an ASCII control (`shp_crate1_l`) were given tilekit `upscale` materials with
 strong relief, and photographed in the client with and without them, in daylight. Both binaries draw the relief and
 sheen with no black faces, seams or light from the wrong side, as the ASCII control does. Compiled placeables can take
-materials without being compiled again. One sun angle was checked; the pilot's night views check moving lights.
+materials without being compiled again.
+
+Night run, 2026-11-29 (`tangent_probe --night`, `output/pbr/night-2`): the same three props at night, each lit in turn
+by lamps front-left, front-right, west and east, with the baked materials of `bake-1` on the binaries. On both binaries
+the relief and sheen move with the lamp as on the ASCII control: no black faces, no seams, no shading stuck in place
+when the light changes side. One capture (parachute, east lamp) came late and showed the wrong prop; it is left out.
+Under grazing light the parachute's painted camouflage edges read as raised ridges: the baked relief still embosses
+some painted pattern (see Known issues). The run checks that tangents follow the light, not the sign of every bump;
+a material with a known bump shape would settle that, and is not needed unless the pilot shows relief lit from the
+wrong side.
 
 ## New weapons
 
@@ -117,7 +126,8 @@ weapon jobs run. Older weapons are done in Phase 5.
   family in the pilot.
 - The 35% blend of guessed detail into baked normals is untuned. Compare blends in the pilot's client views.
 - Baking runs one ComfyUI job at a time on the shared GPU. Keep the baked tier to surfaces players stand next to.
-- Compiled placeables were checked in daylight at one sun angle; night views with moving lights come in the pilot.
+- Under grazing night light, baked relief still raises some painted edges (the parachute's camouflage). Check the
+  de-light strength and baked-detail blend against night views in the pilot.
 - The inventory finds a compiled model's textures by scanning for known names, so a texture reached through a
   supermodel or `.txi` can be missed. Sizes are estimates; each family's build check measures the real pack.
 - 131 textures used by project models are stock names and stay flat (24 on doors).
