@@ -52,6 +52,16 @@ maps, its `.mtr` files and its de-lit colour textures, listed above the original
 colour textures stay where they are, and dropping the companion from a pack list turns the upfit off. Each
 companion keeps the 1,900 MiB build margin envkit uses.
 
+How a companion is set up (first used in the pilot):
+
+- Register it in `hakbuilder.json` `HakList`, and declare it in `Overlays` as `{"Pack": "srn_placeable_pbr", "Over":
+  "srn_placeable"}`. A resource the two share is then an expected override without an `ExpectedOverrides` entry each
+  (`tools/Test-Repository.ps1`).
+- Colour maps in the companion are DDS. With a TGA and a DDS of the same name, the client draws the DDS (client
+  check, 2026-11-28), so a de-lit DDS replaces the base pack's TGA as well as its DDS.
+- Every module lists the companion above its base pack.
+- `tools/Test-Repository.ps1` refuses any pack over 1,900 MiB (files plus copies).
+
 ## Inventory
 
 `python -m tools.pbr.inventory OUTPUT` lists the textures the in-scope models draw, which already have a material, and

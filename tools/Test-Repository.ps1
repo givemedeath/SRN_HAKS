@@ -88,6 +88,7 @@ $resourceProviders = @{}
 $provenanceText = Get-Content -LiteralPath (Join-Path $repoRoot 'PROVENANCE.md') -Raw
 $softLimit = 15MB
 $hardLimit = 100MB
+$packLimit = 1900MB
 
 foreach ($name in $registeredNames) {
     $pack = $packByName[$name]
@@ -100,6 +101,18 @@ foreach ($name in $registeredNames) {
         Add-ValidationError "HAK '$name' contains subdirectories; packable directories must be flat."
     }
     $files = @(Get-ChildItem -LiteralPath $packPath -File -Force)
+    # A built hak past 2 GiB loads without an error and silently loses every resource stored past 2 GiB (client probe,
+    # docs/pbr/plan.md, 2026-11-28); nwn_erf refuses one anyway. Packs are kept under the 1,900 MiB envkit fills to.
+    $packBytes = [int64](($files | Measure-Object -Property Length -Sum).Sum)
+    if ($copiesByPack.ContainsKey($name)) {
+        foreach ($held in $copiesByPack[$name].Values) {
+            $heldPath = Join-Path $packPath $held
+            if (Test-Path -LiteralPath $heldPath -PathType Leaf) { $packBytes += (Get-Item -LiteralPath $heldPath).Length }
+        }
+    }
+    if ($packBytes -gt $packLimit) {
+        Add-ValidationError ("HAK '$name' holds {0:N0} MiB; a pack is kept under {1:N0} MiB (a built hak past 2 GiB loses resources silently)." -f ($packBytes / 1MB), ($packLimit / 1MB))
+    }
     if ($files.Count -gt 0 -and $provenanceText -cnotmatch [regex]::Escape($name)) {
         Add-ValidationError "PROVENANCE.md has no content-batch entry mentioning '$name'."
     }
@@ -152,6 +165,28 @@ foreach ($exceptionPath in $sizeExceptions.Keys) {
     $absoluteExceptionPath = Join-Path $repoRoot $exceptionPath.Replace('/', [IO.Path]::DirectorySeparatorChar)
     if (-not (Test-Path -LiteralPath $absoluteExceptionPath -PathType Leaf)) {
         Add-ValidationError "Stale size exception references missing file '$exceptionPath'."
+    }
+}
+
+# An overlay pack (a PBR companion, docs/pbr/plan.md) is listed above its base in every module and holds new versions of
+# the base's resources: a name the two share is an expected override without an entry of its own.
+$overlayBase = @{}
+$overlays = if ($configuration.PSObject.Properties.Name -contains 'Overlays') { @($configuration.Overlays) } else { @() }
+foreach ($overlay in $overlays) {
+    if ($null -eq $overlay) { continue }
+    $top = [string]$overlay.Pack; $under = [string]$overlay.Over
+    if (-not $packByName.ContainsKey($top) -or -not $packByName.ContainsKey($under) -or $top -eq $under) {
+        Add-ValidationError "Overlay '$top' over '$under' must name two different registered packs."
+    }
+    elseif ($overlayBase.ContainsKey($top)) { Add-ValidationError "Overlay '$top' is declared twice." }
+    else { $overlayBase[$top] = $under }
+}
+foreach ($resource in @($resourceProviders.Keys)) {
+    $providers = @($resourceProviders[$resource] | Sort-Object -Unique)
+    $kept = @($providers | Where-Object { -not ($overlayBase.ContainsKey($_) -and $providers -contains $overlayBase[$_]) })
+    if ($kept.Count -ne $providers.Count) {
+        $resourceProviders[$resource] = [System.Collections.Generic.List[string]]::new()
+        foreach ($provider in $kept) { $resourceProviders[$resource].Add($provider) }
     }
 }
 
