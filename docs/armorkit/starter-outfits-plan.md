@@ -650,6 +650,18 @@ carries itself (`clip_text`). Reviews and the posed fit pose the robe through it
 animation folder must hold the base game's `*_coat.mdl`, extracted with
 `nwn_resman_extract --root <game> --no-ovr -p _coat -d .tmp/armorkit-phase0/stock`. Nothing of SWLOR's ships.
 
+2026-11-29, coat overlays (user: "We shouldn't be baking animations into the robe parts themselves unless absolutely
+necessary"). Eighteen of the twenty bodies take most of their clips from our own animation models ahead of the stock
+one (`srn_an_dm` 169 of 407, the other races 147, `srn_fa_h0` 2), which a robe's coat chain does not reach: carried in
+each robe, they would be copied into every jacket on every body. Each such model now gets one shared coat overlay
+instead, `<model>_coat` (`srn_fa_h0_coat`, `srn_an_dm_coat`, ... nine in all), parented on the base game's coat model
+the chain ends on: its clips are the model's own body keys and events with the flap keys of the stock coat clip of the
+same name (every custom clip has one, of the same length). A robe names the overlay as its supermodel and carries no
+animations (`coat_supermodels`, `overlay_clip`, `overlay_text`). `python -m tools.armorkit coat-overlays <folder>
+--body-pack srn_body --animations .tmp/armorkit-phase0/stock` writes them all; a robe build also puts its body's
+overlay beside it for the client check. A pack ships each overlay once; they follow the body animations and are
+rewritten whenever those change.
+
 The risk is stated plainly: the one robe built here, the trial's workwear, measured a worst stretch of 26.4
 times and 16.7 cm of penetration walking when its review was rerun on fixed code (docs/robes/results.md), and
 was approved in the client all the same. A jacket is shorter than that outfit and has no legs, which is the

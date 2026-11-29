@@ -269,25 +269,39 @@ class CoatTest(unittest.TestCase):
             with self.assertRaises(ValueError):
                 robe.coat_model(['pmd0', 'a_da'], [folder])
 
-    def test_an_own_clip_is_keyed_on_the_robe_skeleton_only_in_axis_angle(self):
+    def test_our_own_animation_models_each_get_a_coat_overlay_chained_onto_the_stock_coat(self):
+        self.assertEqual(robe.coat_supermodels(['pmh0', 'a_ba', 'a_ba_casts'], 'a_ba_coat'), ('a_ba_coat', {}))
+        self.assertEqual(robe.coat_supermodels(['pfh0', 'srn_fa_h0', 'a_fa', 'a_ba'], 'a_fa_coat'),
+                         ('srn_fa_h0_coat', {'srn_fa_h0_coat': ('srn_fa_h0', 'a_fa_coat')}))
+        self.assertEqual(robe.coat_supermodels(['pmd0', 'srn_x', 'srn_an_dm', 'a_ba'], 'a_ba_coat'),
+                         ('srn_x_coat', {'srn_x_coat': ('srn_x', 'srn_an_dm_coat'), 'srn_an_dm_coat': ('srn_an_dm', 'a_ba_coat')}))
+        with self.assertRaises(ValueError):
+            robe.overlay_name('srn_a_long_model')
+
+    def test_an_overlay_plays_its_model_s_clip_with_the_stock_coat_flaps_and_reads_back(self):
         from tools.phenomorpher.phenomorpher.engine import anim_library
         quarter = [0.0, 0.0, np.sin(np.pi / 8), np.cos(np.pi / 8)]
-        clip = {'length': 2.0, 'transition': 1.0, 'animroot': 'rootdummy', 'nodes': {
-            'rootdummy': {'controls': {8: {'times': np.array([0.0]), 'values': np.array([[0.0, 0.1, 1.2]])}}},
-            'torso_g': {'controls': {20: {'times': np.array([0.0, 2.0]), 'values': np.array([quarter, [0.0, 0.0, 0.0, 1.0]])}}},
-            'head_g': {'controls': {20: {'times': np.array([0.0]), 'values': np.array([quarter])}}}}}
-        nodes = {'rootdummy': {'parent': 'pfh0'}, 'torso_g': {'parent': 'rootdummy'}}
-        text = robe.clip_text('pause1', clip, nodes, 'pfh0_robe3010')
-        self.assertNotIn('head_g', text)
-        self.assertIn('    parent pfh0_robe3010', text)
+        key = lambda *values: {'times': np.arange(len(values), dtype=float), 'values': np.array(values, float)}
+        clip = {'length': 2.0, 'transition': 0.5, 'animroot': 'rootdummy', 'events': [[0.3, 'snd_footstep']], 'nodes': {
+            'srn_an_dm': {'controls': {}}, 'rootdummy': {'controls': {8: key([0.0, 0.1, 0.8])}},
+            'torso_g': {'controls': {20: key(quarter, [0.0, 0.0, 0.0, 1.0])}}}}
+        coat = {'length': 2.0, 'nodes': {'a_ba_coat': {'controls': {}}, 'torso_g': {'controls': {20: key([0.0, 0.0, 0.0, 1.0])}},
+                                         'coat_fl1': {'controls': {20: key(quarter)}}}}
+        played = robe.overlay_clip('srn_an_dm', clip, coat)
+        self.assertEqual(set(played['nodes']), {'srn_an_dm_coat', 'rootdummy', 'torso_g', 'coat_fl1'})
+        self.assertIs(played['nodes']['torso_g'], clip['nodes']['torso_g'])  # the body's own keys, not the stock coat's
+        rest = {'srn_an_dm': {'parent': None, 'controls': {}}, 'rootdummy': {'parent': 'srn_an_dm', 'controls': {8: key([0.0, 0.0, 0.8])}},
+                'torso_g': {'parent': 'rootdummy', 'controls': {}}}
+        text = robe.overlay_text('srn_an_dm_coat', {'parent': 'a_ba_coat', 'model': 'srn_an_dm', 'nodes': rest, 'clips': {'walk': played}})
         self.assertIn('0 0 0 1 0.785398', text)
-        model = robe.model_text('pfh0_robe3010', 'a_fa_coat', {'pfh0': {'parent': None}, **nodes}, 'pfh0',
-                                {'pfh0': np.eye(4), 'rootdummy': frame([0, 0, 1.2]), 'torso_g': frame([0, 0, 1.2])},
-                                np.array([[0, 0, 1.0], [1, 0, 1.0], [0, 1, 1.0]]), np.array([[0, 1, 2]]), np.zeros((1, 3, 2)),
-                                ['torso_g'], np.ones((3, 1)), [text])
-        read = anim_library.load_model(None, model.encode('cp1252'))
-        self.assertEqual(read['parent'], 'a_fa_coat')
-        self.assertIn('pause1', read['clips'])
+        self.assertIn('  event 0.3 snd_footstep', text)
+        read = anim_library.load_model(None, text.encode('cp1252'))
+        self.assertEqual(read['parent'], 'a_ba_coat')
+        walk = read['clips']['walk']
+        self.assertEqual(walk['events'], [[0.3, 'snd_footstep']])
+        self.assertTrue({'rootdummy', 'torso_g', 'coat_fl1'} <= set(walk['nodes']))
+        self.assertEqual(read['nodes']['coat_fl1']['parent'], 'coat_root')
+        self.assertEqual(read['nodes']['rootdummy']['parent'], 'srn_an_dm_coat')
 
 
 if __name__ == '__main__':

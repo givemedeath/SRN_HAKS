@@ -213,6 +213,17 @@ def command_robe(args):
     print(json.dumps(robe.review(args.output, args.body_pack, args.animations, body=args.body, sheet=args.sheet, outfit=over_outfit(args.over)), indent=1))
 
 
+def command_coat_overlays(args):
+    from pathlib import Path
+    from . import robe
+    output = Path(args.output)
+    output.mkdir(parents=True, exist_ok=True)
+    written = robe.overlays(args.body_pack, args.animations, args.body or registry.BODIES)
+    for name, text in written.items():
+        (output / (name + '.mdl')).write_text(text, encoding='cp1252', newline='\n')
+    print(json.dumps(sorted(written)))
+
+
 def command_brassard(args):
     from . import brassard
     record = brassard.run(args.output, args.body_pack, args.number, body=args.body, outfit=over_outfit(args.over), packs=args.pack, game=args.nwn_root, resources=args.resources)
@@ -425,10 +436,16 @@ def main(argv=None):
     p.add_argument('step', choices=('build', 'review')); p.add_argument('brief'); p.add_argument('output')
     p.add_argument('--mesh'); p.add_argument('--colours'); p.add_argument('--raw'); p.add_argument('--xatlas'); p.add_argument('--number', type=int)
     p.add_argument('--body-pack'); p.add_argument('--body', default='pmh0')
-    p.add_argument('--animations', action='append', default=[], help="folders holding the stock animation models the body's chain inherits and the base game's coat animations (*_coat.mdl): build rides the jacket below the waist on the coat bones and fits it in the idle, review skins over them")
+    p.add_argument('--animations', action='append', default=[], help="folders holding the stock animation models the body's chain inherits and the base game's coat animations (*_coat.mdl): build rides the jacket below the waist on the coat bones, its supermodel the coat overlay of the body's own animations (coat-overlays), and fits it in the idle; review skins over them")
     p.add_argument('--sheet', help='review: the sheet of posed views to draw')
     p.add_argument('--over', help='PACK=NUMBER, the outfit the jacket is fitted over (build) and counted against (review), as compiled models in a pack folder')
     p.set_defaults(handler=command_robe)
+
+    p = commands.add_parser('coat-overlays', help="write the coat overlays robes play our own animation models' clips from (<model>_coat.mdl, one each, shared by every robe)")
+    p.add_argument('output'); p.add_argument('--body-pack', required=True)
+    p.add_argument('--body', action='append', help='the bodies whose overlays to write (all bodies when left out)')
+    p.add_argument('--animations', action='append', default=[], help="folders holding the stock animation models and the base game's coat animations (*_coat.mdl)")
+    p.set_defaults(handler=command_coat_overlays)
 
     p = commands.add_parser('brassard', help="build the brassard, a band on the upper arm with the logo badge, for one body's shoulder slot")
     p.add_argument('output'); p.add_argument('--number', type=int, required=True); p.add_argument('--body-pack', required=True)

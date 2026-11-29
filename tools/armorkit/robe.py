@@ -622,9 +622,9 @@ def _number(value):
     return '0' if text in ('-0', '') else text
 
 
-def model_text(name, supermodel, nodes, root, frames, vertices, faces, uvs, bones, matrix, clips=()):
-    """The skinned ASCII model of a robe: its root, its skeleton at the rest `frames`, one skin node and the
-    animation blocks `clips` it carries itself (`clip_text`).
+def model_text(name, supermodel, nodes, root, frames, vertices, faces, uvs, bones, matrix):
+    """The skinned ASCII model of a robe: its root, its skeleton at the rest `frames` and one skin node; it is
+    animated by its `supermodel` chain alone.
 
     `vertices` (welded) and `faces` are in body space, `uvs` one per face corner, `matrix` the weights per vertex
     on `bones`. The skin's texture is the model's own name, as a robe's tint texture must be."""
@@ -653,7 +653,7 @@ def model_text(name, supermodel, nodes, root, frames, vertices, faces, uvs, bone
     for row in matrix:
         order = np.argsort(-row, kind='stable')
         lines.append('    ' + '  '.join(f'{bones[k]} {row[k]:.{DECIMALS}f}' for k in order if row[k] > 0))
-    return '\n'.join(lines + ['endnode', f'endmodelgeom {name}', *clips, f'donemodel {name}']) + '\n'
+    return '\n'.join(lines + ['endnode', f'endmodelgeom {name}', f'donemodel {name}']) + '\n'
 
 
 def gates(vertices, faces, bones, matrix, nodes, budget=BUDGET):
@@ -899,12 +899,42 @@ def coat_weights(vertices, bones, matrix, frames):
     return [bone for bone, kept in zip(names, used) if kept], out[:, used]
 
 
+def overlay_name(model):
+    """The coat overlay of the body animation model `model`: `<model>_coat`, as the base game names its own."""
+    name = model + '_coat'
+    require(len(name) <= 16 and name == name.lower(), 'A coat overlay name is a lowercase resref: ' + name)
+    return name
+
+
+def coat_supermodels(chain, coat):
+    """(supermodel, {overlay: (model, parent)}): what a robe on a body with the animation `chain` names as its
+    supermodel, and the coat overlays that takes. The models of the chain ahead of the one the base game's `coat`
+    copies (a_fa for a_fa_coat) are our own (`srn_fa_h0`, `srn_an_dm`, ...): each gets one overlay, shared by every
+    robe on every body that plays it, holding its clips with the coat's flap keys, parented in the chain's order
+    and last on `coat` (user 2026-11-29: no animations baked into the robes themselves)."""
+    base = coat[:-len('_coat')]
+    custom = chain[1:chain.index(base)] if base in chain else []
+    names = [overlay_name(model) for model in custom]
+    overlays = {name: (model, parent) for name, model, parent in zip(names, custom, names[1:] + [coat])}
+    return (names[0] if names else coat), overlays
+
+
+def overlay_clip(model, clip, coat_clip=None):
+    """`clip` of the body animation model `model` as its coat overlay plays it: the body's keys, its root renamed
+    to the overlay's, and the flap keys of the base game's coat clip of the same name (`coat_clip`; without one
+    the flaps hold their rest)."""
+    name = overlay_name(model)
+    nodes = {(name if node == model else node): row for node, row in clip['nodes'].items() if not coat_name(node)}
+    if coat_clip is not None:
+        nodes.update({node: row for node, row in coat_clip['nodes'].items() if coat_name(node)})
+    return {**{key: clip[key] for key in ('length', 'transition', 'animroot', 'events') if key in clip}, 'nodes': nodes}
+
+
 def animated(body, body_pack, folders):
-    """What a robe on `body` plays: {'body': (models, owners), 'coat': its supermodel, 'idle': the coat joints'
-    `COAT_IDLE` keys, 'clips': {clip: (owner, data)} the robe plays, 'own': the clips it carries itself}. A robe is
-    animated by its own supermodel chain; the clips the body takes from a model that chain does not reach (the Human
-    female's own idles, `srn_fa_h0`, ahead of the a_fa the coat clips copy) the robe carries itself, keyed on its body
-    bones only, its flaps at rest."""
+    """What a robe on `body` plays: {'body': (models, owners), 'coat': the base game's coat model, 'supermodel': the
+    robe's, 'overlays': {overlay: {'parent', 'model', 'nodes', 'clips'}} (`coat_supermodels`), 'idle': the coat
+    joints' `COAT_IDLE` keys, 'clips': {clip: (owner, data)} the robe plays}. A robe is animated by its own
+    supermodel chain; the clips the body takes from our own animation models it plays from their coat overlays."""
     from pathlib import Path
     from tools.phenomorpher.phenomorpher.engine import anim_library
     folders = [body_pack, *folders]
@@ -917,19 +947,60 @@ def animated(body, body_pack, folders):
     idle_clip = coat_models[coat_owners[COAT_IDLE]['owner']]['clips'][COAT_IDLE]
     idle = {bone: np.asarray(row['controls'][20]['values'], float)[0] for bone, row in idle_clip['nodes'].items()
             if coat_name(bone) and 20 in row.get('controls', {})}
-    # the models ahead of the one the coat clips copy (a_fa for a_fa_coat) are the body's own: their clips the coat
-    # chain has only as the stock plays them
-    base = coat[:-len('_coat')]
-    custom = set(chain[1:chain.index(base)]) if base in chain else set()
-    clips, own = {}, {}
+    supermodel, chained = coat_supermodels(chain, coat)
+    overlays = {name: {'parent': parent, 'model': model, 'nodes': models[model]['nodes'], 'clips': {}}
+                for name, (model, parent) in chained.items()}
+    by_model = {row['model']: name for name, row in overlays.items()}
+
+    def stock(clip):
+        return coat_models[coat_owners[clip]['owner']]['clips'][clip] if clip in coat_owners else None
+    clips = {}
     for clip, row in owners.items():
-        if row['owner'] in custom:
-            own[clip] = models[row['owner']]['clips'][clip]
-            clips[clip] = (row['owner'], own[clip])
+        owner = row['owner']
+        if owner in by_model:
+            data = overlay_clip(owner, models[owner]['clips'][clip], stock(clip))
+            overlays[by_model[owner]]['clips'][clip] = data
+            clips[clip] = (by_model[owner], data)
         elif clip in coat_owners:
-            owner = coat_owners[clip]['owner']
-            clips[clip] = (owner, coat_models[owner]['clips'][clip])
-    return {'body': (models, owners), 'coat': coat, 'idle': idle, 'clips': clips, 'own': own}
+            clips[clip] = (coat_owners[clip]['owner'], stock(clip))
+    # a clip an overlay holds that the body takes from a model ahead of it still belongs in it: the overlay is the
+    # model's, whatever body plays it
+    for name, row in overlays.items():
+        for clip, data in models[row['model']]['clips'].items():
+            row['clips'].setdefault(clip, overlay_clip(row['model'], data, stock(clip)))
+    return {'body': (models, owners), 'coat': coat, 'supermodel': supermodel, 'overlays': overlays, 'idle': idle, 'clips': clips}
+
+
+def overlay_text(name, overlay):
+    """The ASCII animation model of the coat overlay `name` (`animated`'s 'overlays'): its model's skeleton and the
+    coat bones, at the model's own rest keys, and its clips (`clip_text`)."""
+    from scipy.spatial.transform import Rotation
+    model = overlay['model']
+    nodes = {bone: {'parent': row['parent']} for bone, row in overlay['nodes'].items() if bone != model and not coat_name(bone)}
+    nodes.update(coat_nodes())
+    lines = ['#MAXMODEL ASCII', f'newmodel {name}', f'setsupermodel {name} {overlay["parent"]}', 'classification character',
+             'setanimationscale 1', f'beginmodelgeom {name}', f'node dummy {name}', '  parent NULL', 'endnode']
+    for bone, row in nodes.items():
+        controls = overlay['nodes'].get(bone, {}).get('controls', {})
+        lines += [f'node dummy {bone}', f'  parent {row["parent"] if row["parent"] in nodes else name}']
+        if 8 in controls:
+            lines.append('  position ' + ' '.join(_number(x) for x in np.asarray(controls[8]['values'], float)[0]))
+        if 20 in controls:
+            turn = Rotation.from_quat(np.asarray(controls[20]['values'], float)[0]).as_matrix()
+            lines.append('  orientation ' + ' '.join(_number(x) for x in axis_angle(turn)))
+        lines.append('endnode')
+    lines.append(f'endmodelgeom {name}')
+    lines += [clip_text(clip, data, nodes, name) for clip, data in sorted(overlay['clips'].items())]
+    return '\n'.join(lines + [f'donemodel {name}']) + '\n'
+
+
+def overlays(body_pack, folders, bodies):
+    """{overlay: ASCII model}: every coat overlay robes on `bodies` take (`animated`), each written once."""
+    out = {}
+    for body in bodies:
+        for name, overlay in animated(body, body_pack, folders)['overlays'].items():
+            out.setdefault(name, overlay_text(name, overlay))
+    return out
 
 
 def robe_keys(clip, owner, data, root):
@@ -938,11 +1009,13 @@ def robe_keys(clip, owner, data, root):
 
 
 def clip_text(name, clip, nodes, root):
-    """An ASCII animation block of `clip` (as `anim_library` reads one) on the robe `root`, keyed on its skeleton
-    `nodes` only: the robe's own copy of a clip its supermodel chain does not hold."""
+    """An ASCII animation block of `clip` (as `anim_library` reads one) on the model `root`, keyed on its skeleton
+    `nodes` only, with the clip's events: a coat overlay's clip (`overlay_text`)."""
     from scipy.spatial.transform import Rotation
     lines = [f'newanim {name} {root}', f'  length {_number(clip["length"])}', f'  transtime {_number(clip.get("transition", 0.25))}',
-             f'  animroot {clip.get("animroot") or "rootdummy"}', f'  node dummy {root}', '    parent NULL', '  endnode']
+             f'  animroot {clip.get("animroot") or "rootdummy"}']
+    lines += [f'  event {_number(time)} {event}' for time, event in clip.get('events', ())]
+    lines += [f'  node dummy {root}', '    parent NULL', '  endnode']
     for bone in nodes:
         row = clip['nodes'].get(bone)
         if row is None:
@@ -1025,7 +1098,7 @@ def rig(vertices, faces, body_pack, body='pmh0', outfit=None, animations=(), say
         plays = animated(body, body_pack, animations)
         frames = {**frames, **coat_rest(frames, plays['idle'])}
         bones, matrix = coat_weights(fitted_vertices, bones, matrix, frames)
-        record['coat'] = {'supermodel': plays['coat'], 'own': sorted(plays['own']),
+        record['coat'] = {'supermodel': plays['supermodel'], 'overlays': sorted(plays['overlays']),
                           'vertices': int((matrix[:, [i for i, bone in enumerate(bones) if coat_name(bone)]].sum(axis=1) > 0).sum())}
     if animations and outfit is not None:
         fitted_vertices, record['posedFit'] = posed_fit(fitted_vertices, faces, bones, matrix, frames, body, body_pack, animations, outfit)
@@ -1065,15 +1138,18 @@ def run(document, mesh, colours, raw, xatlas, output, body_pack, number, body='p
     name = registry.model_name(body, 'robe', number)
     nodes = body_rig(body_pack, body)[0]
     welded = mapping[laid]
-    supermodel, clips = body, ()
+    supermodel = body
     if 'coat' in fit_record:
-        # a coat plays its supermodel's clips; those the body takes elsewhere it carries itself, on its own skeleton
+        # a coat plays its supermodel chain's clips, our own animation models' from their shared coat overlays: the
+        # robe carries none; its folders get the overlays too, for the client check (a pack ships each once)
         nodes = {**nodes, **coat_nodes()}
         plays = animated(body, body_pack, animations)
-        held = {bone: nodes[bone] for bone in skeleton(nodes, bones, body)}
-        supermodel = plays['coat']
-        clips = [clip_text(clip, data, held, name) for clip, data in sorted(plays['own'].items())]
-    text = model_text(name, supermodel, nodes, body, frames, fitted_vertices, welded, uv[laid], bones, matrix, clips)
+        supermodel = plays['supermodel']
+        for overlay, row in plays['overlays'].items():
+            text = overlay_text(overlay, row)
+            for folder in ('ascii', 'resources'):
+                (output / folder / (overlay + '.mdl')).write_text(text, encoding='cp1252', newline='\n')
+    text = model_text(name, supermodel, nodes, body, frames, fitted_vertices, welded, uv[laid], bones, matrix)
     (output / 'ascii' / (name + '.mdl')).write_text(text, encoding='cp1252', newline='\n')
     for folder in ('ascii', 'resources'):
         (output / folder / (name + '.plt')).write_bytes(export.tint(*tinted))
