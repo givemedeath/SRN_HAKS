@@ -1,0 +1,2396 @@
+{
+  "schemaVersion": 1,
+  "tileset": "sxs01",
+  "set": {
+    "terrains": 3,
+    "crossers": 4,
+    "tiles": 179,
+    "models": 179,
+    "groups": 29
+  },
+  "edge": {
+    "rows": 13,
+    "models": 10,
+    "notInSet": 10
+  },
+  "forms": {
+    "uncompiled": 187,
+    "compiled": 0,
+    "absent": 2
+  },
+  "surface": 57061.05,
+  "coverage": {
+    "50": 5,
+    "80": 12,
+    "90": 18,
+    "95": 24,
+    "99": 35
+  },
+  "textures": [
+    {
+      "name": "tsw01_floor01",
+      "surface": 11772.26,
+      "share": 20.631,
+      "cumulative": 20.631,
+      "models": 167,
+      "terrains": [
+        "floor",
+        "pit",
+        "wall"
+      ],
+      "largest": null,
+      "copies": [],
+      "otherSets": [],
+      "otherPacks": {
+        "srn_placeable": 3
+      }
+    },
+    {
+      "name": "tsw01_npipe1",
+      "surface": 5218.87,
+      "share": 9.146,
+      "cumulative": 29.777,
+      "models": 114,
+      "terrains": [
+        "floor",
+        "pit",
+        "wall"
+      ],
+      "largest": null,
+      "copies": [],
+      "otherSets": [],
+      "otherPacks": {
+        "srn_placeable": 13
+      }
+    },
+    {
+      "name": "tsw01_pillar01",
+      "surface": 5155.41,
+      "share": 9.035,
+      "cumulative": 38.812,
+      "models": 129,
+      "terrains": [
+        "floor",
+        "pit",
+        "wall"
+      ],
+      "largest": null,
+      "copies": [],
+      "otherSets": [],
+      "otherPacks": {
+        "srn_placeable": 27
+      }
+    },
+    {
+      "name": "tsw01_fog01",
+      "surface": 4853.5,
+      "share": 8.506,
+      "cumulative": 47.318,
+      "models": 49,
+      "terrains": [
+        "floor",
+        "pit",
+        "wall"
+      ],
+      "largest": null,
+      "copies": [],
+      "otherSets": [],
+      "otherPacks": {}
+    },
+    {
+      "name": "tsw01_pit01",
+      "surface": 3808.75,
+      "share": 6.675,
+      "cumulative": 53.993,
+      "models": 48,
+      "terrains": [
+        "floor",
+        "pit",
+        "wall"
+      ],
+      "largest": null,
+      "copies": [],
+      "otherSets": [],
+      "otherPacks": {}
+    },
+    {
+      "name": "tsw01_black",
+      "surface": 2945.01,
+      "share": 5.161,
+      "cumulative": 59.154,
+      "models": 161,
+      "terrains": [
+        "floor",
+        "pit",
+        "wall"
+      ],
+      "largest": null,
+      "copies": [],
+      "otherSets": [],
+      "otherPacks": {}
+    },
+    {
+      "name": "tsw01_wall08",
+      "surface": 2844.54,
+      "share": 4.985,
+      "cumulative": 64.139,
+      "models": 94,
+      "terrains": [
+        "floor",
+        "pit",
+        "wall"
+      ],
+      "largest": null,
+      "copies": [],
+      "otherSets": [],
+      "otherPacks": {}
+    },
+    {
+      "name": "tsw01_wall09",
+      "surface": 2584.27,
+      "share": 4.529,
+      "cumulative": 68.668,
+      "models": 118,
+      "terrains": [
+        "floor",
+        "pit",
+        "wall"
+      ],
+      "largest": null,
+      "copies": [],
+      "otherSets": [],
+      "otherPacks": {}
+    },
+    {
+      "name": "tsw01_npipe2",
+      "surface": 2296.45,
+      "share": 4.025,
+      "cumulative": 72.692,
+      "models": 97,
+      "terrains": [
+        "floor",
+        "pit",
+        "wall"
+      ],
+      "largest": null,
+      "copies": [],
+      "otherSets": [],
+      "otherPacks": {}
+    },
+    {
+      "name": "tsw01_metal04",
+      "surface": 2045.92,
+      "share": 3.585,
+      "cumulative": 76.278,
+      "models": 63,
+      "terrains": [
+        "floor",
+        "pit",
+        "wall"
+      ],
+      "largest": null,
+      "copies": [],
+      "otherSets": [],
+      "otherPacks": {
+        "srn_placeable": 4
+      }
+    },
+    {
+      "name": "tsw01_wall09a",
+      "surface": 1766.45,
+      "share": 3.096,
+      "cumulative": 79.374,
+      "models": 121,
+      "terrains": [
+        "floor",
+        "pit",
+        "wall"
+      ],
+      "largest": null,
+      "copies": [],
+      "otherSets": [],
+      "otherPacks": {}
+    },
+    {
+      "name": "tsw01_wallm01",
+      "surface": 1252.32,
+      "share": 2.195,
+      "cumulative": 81.568,
+      "models": 42,
+      "terrains": [
+        "floor",
+        "pit",
+        "wall"
+      ],
+      "largest": null,
+      "copies": [],
+      "otherSets": [],
+      "otherPacks": {}
+    },
+    {
+      "name": "tsw01_grate1a",
+      "surface": 989.57,
+      "share": 1.734,
+      "cumulative": 83.303,
+      "models": 44,
+      "terrains": [
+        "floor",
+        "pit",
+        "wall"
+      ],
+      "largest": null,
+      "copies": [],
+      "otherSets": [],
+      "otherPacks": {}
+    },
+    {
+      "name": "tsw01_pillar3",
+      "surface": 930.68,
+      "share": 1.631,
+      "cumulative": 84.934,
+      "models": 64,
+      "terrains": [
+        "floor",
+        "pit",
+        "wall"
+      ],
+      "largest": null,
+      "copies": [],
+      "otherSets": [],
+      "otherPacks": {}
+    },
+    {
+      "name": "tsw01_wall03",
+      "surface": 906.28,
+      "share": 1.588,
+      "cumulative": 86.522,
+      "models": 74,
+      "terrains": [
+        "floor",
+        "pit",
+        "wall"
+      ],
+      "largest": null,
+      "copies": [],
+      "otherSets": [],
+      "otherPacks": {}
+    },
+    {
+      "name": "tsw01_wall09b",
+      "surface": 747.94,
+      "share": 1.311,
+      "cumulative": 87.833,
+      "models": 56,
+      "terrains": [
+        "floor",
+        "pit",
+        "wall"
+      ],
+      "largest": null,
+      "copies": [],
+      "otherSets": [],
+      "otherPacks": {}
+    },
+    {
+      "name": "tsw01_mfen",
+      "surface": 709.57,
+      "share": 1.244,
+      "cumulative": 89.076,
+      "models": 26,
+      "terrains": [
+        "floor",
+        "pit",
+        "wall"
+      ],
+      "largest": null,
+      "copies": [],
+      "otherSets": [],
+      "otherPacks": {}
+    },
+    {
+      "name": "tsw01_wall01a",
+      "surface": 662.47,
+      "share": 1.161,
+      "cumulative": 90.237,
+      "models": 13,
+      "terrains": [
+        "floor",
+        "pit",
+        "wall"
+      ],
+      "largest": null,
+      "copies": [],
+      "otherSets": [],
+      "otherPacks": {}
+    },
+    {
+      "name": "tsw01_blast2",
+      "surface": 588.04,
+      "share": 1.031,
+      "cumulative": 91.268,
+      "models": 48,
+      "terrains": [
+        "floor",
+        "wall"
+      ],
+      "largest": null,
+      "copies": [],
+      "otherSets": [],
+      "otherPacks": {}
+    },
+    {
+      "name": "tsw01_wall01",
+      "surface": 527.13,
+      "share": 0.924,
+      "cumulative": 92.191,
+      "models": 36,
+      "terrains": [
+        "floor",
+        "pit",
+        "wall"
+      ],
+      "largest": null,
+      "copies": [],
+      "otherSets": [],
+      "otherPacks": {}
+    },
+    {
+      "name": "tsw01_wood1",
+      "surface": 459.69,
+      "share": 0.806,
+      "cumulative": 92.997,
+      "models": 22,
+      "terrains": [
+        "floor",
+        "pit",
+        "wall"
+      ],
+      "largest": null,
+      "copies": [],
+      "otherSets": [],
+      "otherPacks": {}
+    },
+    {
+      "name": "tsw01_pillar1a",
+      "surface": 448.59,
+      "share": 0.786,
+      "cumulative": 93.783,
+      "models": 50,
+      "terrains": [
+        "floor",
+        "pit",
+        "wall"
+      ],
+      "largest": null,
+      "copies": [],
+      "otherSets": [],
+      "otherPacks": {
+        "srn_placeable": 1
+      }
+    },
+    {
+      "name": "tsw01_metal01",
+      "surface": 424.6,
+      "share": 0.744,
+      "cumulative": 94.527,
+      "models": 13,
+      "terrains": [
+        "floor",
+        "pit",
+        "wall"
+      ],
+      "largest": null,
+      "copies": [],
+      "otherSets": [],
+      "otherPacks": {}
+    },
+    {
+      "name": "tsw01_npipe3",
+      "surface": 397.16,
+      "share": 0.696,
+      "cumulative": 95.223,
+      "models": 94,
+      "terrains": [
+        "floor",
+        "pit",
+        "wall"
+      ],
+      "largest": null,
+      "copies": [],
+      "otherSets": [],
+      "otherPacks": {}
+    },
+    {
+      "name": "tsw01_water01",
+      "surface": 360.29,
+      "share": 0.631,
+      "cumulative": 95.855,
+      "models": 14,
+      "terrains": [
+        "floor",
+        "wall"
+      ],
+      "largest": null,
+      "copies": [],
+      "otherSets": [],
+      "otherPacks": {}
+    },
+    {
+      "name": "tsw01_pipe03",
+      "surface": 347.03,
+      "share": 0.608,
+      "cumulative": 96.463,
+      "models": 12,
+      "terrains": [
+        "floor",
+        "wall"
+      ],
+      "largest": null,
+      "copies": [],
+      "otherSets": [],
+      "otherPacks": {
+        "srn_placeable": 4
+      }
+    },
+    {
+      "name": "tsw01_grate01",
+      "surface": 304.07,
+      "share": 0.533,
+      "cumulative": 96.996,
+      "models": 50,
+      "terrains": [
+        "floor",
+        "pit",
+        "wall"
+      ],
+      "largest": null,
+      "copies": [],
+      "otherSets": [],
+      "otherPacks": {
+        "srn_placeable": 7
+      }
+    },
+    {
+      "name": "tsw01_blast7",
+      "surface": 234.68,
+      "share": 0.411,
+      "cumulative": 97.407,
+      "models": 24,
+      "terrains": [
+        "floor",
+        "wall"
+      ],
+      "largest": null,
+      "copies": [],
+      "otherSets": [],
+      "otherPacks": {}
+    },
+    {
+      "name": "tsw01_pipe6",
+      "surface": 206.0,
+      "share": 0.361,
+      "cumulative": 97.768,
+      "models": 4,
+      "terrains": [
+        "floor"
+      ],
+      "largest": null,
+      "copies": [],
+      "otherSets": [],
+      "otherPacks": {}
+    },
+    {
+      "name": "tsw01_slundge2",
+      "surface": 180.77,
+      "share": 0.317,
+      "cumulative": 98.085,
+      "models": 23,
+      "terrains": [
+        "floor",
+        "wall"
+      ],
+      "largest": null,
+      "copies": [],
+      "otherSets": [],
+      "otherPacks": {}
+    },
+    {
+      "name": "tsw01_pipe04",
+      "surface": 128.36,
+      "share": 0.225,
+      "cumulative": 98.31,
+      "models": 9,
+      "terrains": [
+        "floor",
+        "wall"
+      ],
+      "largest": null,
+      "copies": [],
+      "otherSets": [],
+      "otherPacks": {}
+    },
+    {
+      "name": "tsw01_metal03",
+      "surface": 107.84,
+      "share": 0.189,
+      "cumulative": 98.499,
+      "models": 16,
+      "terrains": [
+        "floor",
+        "pit",
+        "wall"
+      ],
+      "largest": null,
+      "copies": [],
+      "otherSets": [],
+      "otherPacks": {}
+    },
+    {
+      "name": "tsw01_metalgear2",
+      "surface": 106.17,
+      "share": 0.186,
+      "cumulative": 98.685,
+      "models": 22,
+      "terrains": [
+        "floor",
+        "pit",
+        "wall"
+      ],
+      "largest": null,
+      "copies": [],
+      "otherSets": [],
+      "otherPacks": {}
+    },
+    {
+      "name": "tsw01_metalgear",
+      "surface": 95.15,
+      "share": 0.167,
+      "cumulative": 98.852,
+      "models": 7,
+      "terrains": [
+        "floor",
+        "wall"
+      ],
+      "largest": null,
+      "copies": [],
+      "otherSets": [],
+      "otherPacks": {}
+    },
+    {
+      "name": "tsw01_patches",
+      "surface": 94.01,
+      "share": 0.165,
+      "cumulative": 99.016,
+      "models": 3,
+      "terrains": [
+        "floor",
+        "wall"
+      ],
+      "largest": null,
+      "copies": [],
+      "otherSets": [],
+      "otherPacks": {}
+    },
+    {
+      "name": "tsw01_wall02",
+      "surface": 75.71,
+      "share": 0.133,
+      "cumulative": 99.149,
+      "models": 6,
+      "terrains": [
+        "floor",
+        "wall"
+      ],
+      "largest": null,
+      "copies": [],
+      "otherSets": [],
+      "otherPacks": {}
+    },
+    {
+      "name": "tsw01_grad",
+      "surface": 71.28,
+      "share": 0.125,
+      "cumulative": 99.274,
+      "models": 5,
+      "terrains": [
+        "floor",
+        "wall"
+      ],
+      "largest": null,
+      "copies": [],
+      "otherSets": [],
+      "otherPacks": {}
+    },
+    {
+      "name": "tsw01_crtes01",
+      "surface": 68.01,
+      "share": 0.119,
+      "cumulative": 99.393,
+      "models": 15,
+      "terrains": [
+        "floor",
+        "wall"
+      ],
+      "largest": null,
+      "copies": [],
+      "otherSets": [],
+      "otherPacks": {}
+    },
+    {
+      "name": "tsw01_blast1",
+      "surface": 65.57,
+      "share": 0.115,
+      "cumulative": 99.508,
+      "models": 10,
+      "terrains": [
+        "floor",
+        "wall"
+      ],
+      "largest": null,
+      "copies": [],
+      "otherSets": [],
+      "otherPacks": {}
+    },
+    {
+      "name": "tsw01_wall02a",
+      "surface": 53.18,
+      "share": 0.093,
+      "cumulative": 99.601,
+      "models": 5,
+      "terrains": [
+        "floor",
+        "wall"
+      ],
+      "largest": null,
+      "copies": [],
+      "otherSets": [],
+      "otherPacks": {}
+    },
+    {
+      "name": "tsw01_grate02",
+      "surface": 48.47,
+      "share": 0.085,
+      "cumulative": 99.686,
+      "models": 13,
+      "terrains": [
+        "floor",
+        "pit",
+        "wall"
+      ],
+      "largest": null,
+      "copies": [],
+      "otherSets": [],
+      "otherPacks": {
+        "srn_placeable": 4
+      }
+    },
+    {
+      "name": "tsw01_metal02",
+      "surface": 39.74,
+      "share": 0.07,
+      "cumulative": 99.756,
+      "models": 4,
+      "terrains": [
+        "floor",
+        "pit",
+        "wall"
+      ],
+      "largest": null,
+      "copies": [],
+      "otherSets": [],
+      "otherPacks": {
+        "srn_placeable": 27
+      }
+    },
+    {
+      "name": "tsw01_molten01",
+      "surface": 23.4,
+      "share": 0.041,
+      "cumulative": 99.797,
+      "models": 2,
+      "terrains": [
+        "floor",
+        "wall"
+      ],
+      "largest": null,
+      "copies": [],
+      "otherSets": [],
+      "otherPacks": {}
+    },
+    {
+      "name": "tsw01_patchesint",
+      "surface": 17.97,
+      "share": 0.031,
+      "cumulative": 99.828,
+      "models": 1,
+      "terrains": [
+        "floor"
+      ],
+      "largest": null,
+      "copies": [],
+      "otherSets": [],
+      "otherPacks": {}
+    },
+    {
+      "name": "tsw01_barl01",
+      "surface": 16.25,
+      "share": 0.028,
+      "cumulative": 99.857,
+      "models": 4,
+      "terrains": [
+        "floor",
+        "wall"
+      ],
+      "largest": null,
+      "copies": [],
+      "otherSets": [],
+      "otherPacks": {}
+    },
+    {
+      "name": "tsw01_statue1",
+      "surface": 16.0,
+      "share": 0.028,
+      "cumulative": 99.885,
+      "models": 1,
+      "terrains": [
+        "floor"
+      ],
+      "largest": null,
+      "copies": [],
+      "otherSets": [],
+      "otherPacks": {}
+    },
+    {
+      "name": "tsw01_sheet",
+      "surface": 15.9,
+      "share": 0.028,
+      "cumulative": 99.913,
+      "models": 3,
+      "terrains": [
+        "floor",
+        "wall"
+      ],
+      "largest": null,
+      "copies": [],
+      "otherSets": [],
+      "otherPacks": {
+        "srn_placeable": 1
+      }
+    },
+    {
+      "name": "tsw01_wood2",
+      "surface": 13.19,
+      "share": 0.023,
+      "cumulative": 99.936,
+      "models": 3,
+      "terrains": [
+        "floor"
+      ],
+      "largest": null,
+      "copies": [],
+      "otherSets": [],
+      "otherPacks": {}
+    },
+    {
+      "name": "tsw01_wallgr",
+      "surface": 10.5,
+      "share": 0.018,
+      "cumulative": 99.954,
+      "models": 1,
+      "terrains": [
+        "floor",
+        "pit",
+        "wall"
+      ],
+      "largest": null,
+      "copies": [],
+      "otherSets": [],
+      "otherPacks": {}
+    },
+    {
+      "name": "tsw01_wall05",
+      "surface": 8.16,
+      "share": 0.014,
+      "cumulative": 99.969,
+      "models": 3,
+      "terrains": [
+        "floor",
+        "pit",
+        "wall"
+      ],
+      "largest": null,
+      "copies": [],
+      "otherSets": [],
+      "otherPacks": {}
+    },
+    {
+      "name": "tsw01_grate03",
+      "surface": 7.06,
+      "share": 0.012,
+      "cumulative": 99.981,
+      "models": 2,
+      "terrains": [
+        "floor",
+        "wall"
+      ],
+      "largest": null,
+      "copies": [],
+      "otherSets": [],
+      "otherPacks": {}
+    },
+    {
+      "name": "tsw01_slundge1",
+      "surface": 6.85,
+      "share": 0.012,
+      "cumulative": 99.993,
+      "models": 4,
+      "terrains": [
+        "floor",
+        "wall"
+      ],
+      "largest": null,
+      "copies": [],
+      "otherSets": [],
+      "otherPacks": {}
+    },
+    {
+      "name": "tsw01_panel01",
+      "surface": 1.64,
+      "share": 0.003,
+      "cumulative": 99.996,
+      "models": 4,
+      "terrains": [
+        "floor",
+        "wall"
+      ],
+      "largest": null,
+      "copies": [],
+      "otherSets": [],
+      "otherPacks": {}
+    },
+    {
+      "name": "tsw01_scull",
+      "surface": 1.52,
+      "share": 0.003,
+      "cumulative": 99.999,
+      "models": 3,
+      "terrains": [
+        "floor",
+        "wall"
+      ],
+      "largest": null,
+      "copies": [],
+      "otherSets": [],
+      "otherPacks": {}
+    },
+    {
+      "name": "tsw01_wheel02",
+      "surface": 0.81,
+      "share": 0.001,
+      "cumulative": 100.0,
+      "models": 2,
+      "terrains": [
+        "floor"
+      ],
+      "largest": null,
+      "copies": [],
+      "otherSets": [],
+      "otherPacks": {}
+    }
+  ],
+  "models": {
+    "sxs01_a01_01": {
+      "pack": "srn_t_sxs01",
+      "form": "uncompiled",
+      "tiles": [
+        0
+      ],
+      "edge": false
+    },
+    "sxs01_a01_02": {
+      "pack": "srn_t_sxs01",
+      "form": "uncompiled",
+      "tiles": [
+        113
+      ],
+      "edge": false
+    },
+    "sxs01_a01_03": {
+      "pack": "srn_t_sxs01",
+      "form": "uncompiled",
+      "tiles": [
+        114
+      ],
+      "edge": false
+    },
+    "sxs01_a01_04": {
+      "pack": "srn_t_sxs01",
+      "form": "uncompiled",
+      "tiles": [
+        115
+      ],
+      "edge": false
+    },
+    "sxs01_a02_01": {
+      "pack": "srn_t_sxs01",
+      "form": "uncompiled",
+      "tiles": [
+        1
+      ],
+      "edge": false
+    },
+    "sxs01_a02_02": {
+      "pack": "srn_t_sxs01",
+      "form": "uncompiled",
+      "tiles": [
+        116
+      ],
+      "edge": false
+    },
+    "sxs01_a02_03": {
+      "pack": "srn_t_sxs01",
+      "form": "uncompiled",
+      "tiles": [
+        117
+      ],
+      "edge": false
+    },
+    "sxs01_a02_04": {
+      "pack": "srn_t_sxs01",
+      "form": "uncompiled",
+      "tiles": [
+        118
+      ],
+      "edge": false
+    },
+    "sxs01_a02_05": {
+      "pack": "srn_t_sxs01",
+      "form": "uncompiled",
+      "tiles": [
+        149
+      ],
+      "edge": false
+    },
+    "sxs01_a02_06": {
+      "pack": "srn_t_sxs01",
+      "form": "uncompiled",
+      "tiles": [
+        150
+      ],
+      "edge": false
+    },
+    "sxs01_a02_07": {
+      "pack": "srn_t_sxs01",
+      "form": "uncompiled",
+      "tiles": [
+        151
+      ],
+      "edge": false
+    },
+    "sxs01_a03_01": {
+      "pack": "srn_t_sxs01",
+      "form": "uncompiled",
+      "tiles": [
+        2
+      ],
+      "edge": false
+    },
+    "sxs01_a04_01": {
+      "pack": "srn_t_sxs01",
+      "form": "uncompiled",
+      "tiles": [
+        3
+      ],
+      "edge": false
+    },
+    "sxs01_a04_02": {
+      "pack": "srn_t_sxs01",
+      "form": "uncompiled",
+      "tiles": [
+        119
+      ],
+      "edge": false
+    },
+    "sxs01_a08_01": {
+      "pack": "srn_t_sxs01",
+      "form": "uncompiled",
+      "tiles": [
+        110
+      ],
+      "edge": false
+    },
+    "sxs01_a09_01": {
+      "pack": "srn_t_sxs01",
+      "form": "uncompiled",
+      "tiles": [
+        4
+      ],
+      "edge": false
+    },
+    "sxs01_a09_02": {
+      "pack": "srn_t_sxs01",
+      "form": "uncompiled",
+      "tiles": [
+        176
+      ],
+      "edge": false
+    },
+    "sxs01_a09_03": {
+      "pack": "srn_t_sxs01",
+      "form": "uncompiled",
+      "tiles": [
+        177
+      ],
+      "edge": false
+    },
+    "sxs01_a09_04": {
+      "pack": "srn_t_sxs01",
+      "form": "uncompiled",
+      "tiles": [
+        178
+      ],
+      "edge": false
+    },
+    "sxs01_a10_01": {
+      "pack": "srn_t_sxs01",
+      "form": "uncompiled",
+      "tiles": [
+        5
+      ],
+      "edge": false
+    },
+    "sxs01_a13_01": {
+      "pack": "srn_t_sxs01",
+      "form": "uncompiled",
+      "tiles": [
+        6
+      ],
+      "edge": false
+    },
+    "sxs01_a14_01": {
+      "pack": "srn_t_sxs01",
+      "form": "uncompiled",
+      "tiles": [
+        7
+      ],
+      "edge": false
+    },
+    "sxs01_a15_01": {
+      "pack": "srn_t_sxs01",
+      "form": "uncompiled",
+      "tiles": [
+        8
+      ],
+      "edge": false
+    },
+    "sxs01_a15_02": {
+      "pack": "srn_t_sxs01",
+      "form": "uncompiled",
+      "tiles": [
+        120
+      ],
+      "edge": false
+    },
+    "sxs01_a16_01": {
+      "pack": "srn_t_sxs01",
+      "form": "uncompiled",
+      "tiles": [
+        9
+      ],
+      "edge": false
+    },
+    "sxs01_a16_02": {
+      "pack": "srn_t_sxs01",
+      "form": "uncompiled",
+      "tiles": [
+        121
+      ],
+      "edge": false
+    },
+    "sxs01_b01_01": {
+      "pack": "srn_t_sxs01",
+      "form": "uncompiled",
+      "tiles": [
+        10
+      ],
+      "edge": false
+    },
+    "sxs01_b02_01": {
+      "pack": "srn_t_sxs01",
+      "form": "uncompiled",
+      "tiles": [
+        11
+      ],
+      "edge": false
+    },
+    "sxs01_b03_01": {
+      "pack": "srn_t_sxs01",
+      "form": "uncompiled",
+      "tiles": [
+        12
+      ],
+      "edge": false
+    },
+    "sxs01_b04_01": {
+      "pack": "srn_t_sxs01",
+      "form": "uncompiled",
+      "tiles": [
+        13
+      ],
+      "edge": false
+    },
+    "sxs01_b13_01": {
+      "pack": "srn_t_sxs01",
+      "form": "uncompiled",
+      "tiles": [
+        14
+      ],
+      "edge": false
+    },
+    "sxs01_c01_01": {
+      "pack": "srn_t_sxs01",
+      "form": "uncompiled",
+      "tiles": [
+        16
+      ],
+      "edge": false
+    },
+    "sxs01_c01_02": {
+      "pack": "srn_t_sxs01",
+      "form": "uncompiled",
+      "tiles": [
+        122
+      ],
+      "edge": false
+    },
+    "sxs01_c02_01": {
+      "pack": "srn_t_sxs01",
+      "form": "uncompiled",
+      "tiles": [
+        17
+      ],
+      "edge": false
+    },
+    "sxs01_c02_02": {
+      "pack": "srn_t_sxs01",
+      "form": "uncompiled",
+      "tiles": [
+        123
+      ],
+      "edge": false
+    },
+    "sxs01_c03_01": {
+      "pack": "srn_t_sxs01",
+      "form": "uncompiled",
+      "tiles": [
+        18
+      ],
+      "edge": false
+    },
+    "sxs01_c04_01": {
+      "pack": "srn_t_sxs01",
+      "form": "uncompiled",
+      "tiles": [
+        19
+      ],
+      "edge": false
+    },
+    "sxs01_c13_01": {
+      "pack": "srn_t_sxs01",
+      "form": "uncompiled",
+      "tiles": [
+        20
+      ],
+      "edge": false
+    },
+    "sxs01_c14_01": {
+      "pack": "srn_t_sxs01",
+      "form": "uncompiled",
+      "tiles": [
+        21
+      ],
+      "edge": false
+    },
+    "sxs01_c15_01": {
+      "pack": "srn_t_sxs01",
+      "form": "uncompiled",
+      "tiles": [
+        22
+      ],
+      "edge": false
+    },
+    "sxs01_c15_02": {
+      "pack": "srn_t_sxs01",
+      "form": "uncompiled",
+      "tiles": [
+        124
+      ],
+      "edge": false
+    },
+    "sxs01_c16_01": {
+      "pack": "srn_t_sxs01",
+      "form": "uncompiled",
+      "tiles": [
+        23
+      ],
+      "edge": false
+    },
+    "sxs01_c16_02": {
+      "pack": "srn_t_sxs01",
+      "form": "uncompiled",
+      "tiles": [
+        125
+      ],
+      "edge": false
+    },
+    "sxs01_d01_01": {
+      "pack": "srn_t_sxs01",
+      "form": "uncompiled",
+      "tiles": [
+        24
+      ],
+      "edge": false
+    },
+    "sxs01_d02_01": {
+      "pack": "srn_t_sxs01",
+      "form": "uncompiled",
+      "tiles": [
+        25
+      ],
+      "edge": false
+    },
+    "sxs01_d03_01": {
+      "pack": "srn_t_sxs01",
+      "form": "uncompiled",
+      "tiles": [
+        26
+      ],
+      "edge": false
+    },
+    "sxs01_d04_01": {
+      "pack": "srn_t_sxs01",
+      "form": "uncompiled",
+      "tiles": [
+        27
+      ],
+      "edge": false
+    },
+    "sxs01_d05_01": {
+      "pack": "srn_t_sxs01",
+      "form": "uncompiled",
+      "tiles": [
+        28
+      ],
+      "edge": false
+    },
+    "sxs01_d06_01": {
+      "pack": "srn_t_sxs01",
+      "form": "uncompiled",
+      "tiles": [
+        29
+      ],
+      "edge": false
+    },
+    "sxs01_d07_01": {
+      "pack": "srn_t_sxs01",
+      "form": "uncompiled",
+      "tiles": [
+        30
+      ],
+      "edge": false
+    },
+    "sxs01_d08_01": {
+      "pack": "srn_t_sxs01",
+      "form": "uncompiled",
+      "tiles": [
+        31
+      ],
+      "edge": false
+    },
+    "sxs01_d09_01": {
+      "pack": "srn_t_sxs01",
+      "form": "uncompiled",
+      "tiles": [
+        32
+      ],
+      "edge": false
+    },
+    "sxs01_d10_01": {
+      "pack": "srn_t_sxs01",
+      "form": "uncompiled",
+      "tiles": [
+        33
+      ],
+      "edge": false
+    },
+    "sxs01_d11_01": {
+      "pack": "srn_t_sxs01",
+      "form": "uncompiled",
+      "tiles": [
+        34
+      ],
+      "edge": false
+    },
+    "sxs01_d12_01": {
+      "pack": "srn_t_sxs01",
+      "form": "uncompiled",
+      "tiles": [
+        35
+      ],
+      "edge": false
+    },
+    "sxs01_d13_01": {
+      "pack": "srn_t_sxs01",
+      "form": "uncompiled",
+      "tiles": [
+        36
+      ],
+      "edge": false
+    },
+    "sxs01_d14_01": {
+      "pack": "srn_t_sxs01",
+      "form": "uncompiled",
+      "tiles": [
+        37
+      ],
+      "edge": false
+    },
+    "sxs01_d15_01": {
+      "pack": "srn_t_sxs01",
+      "form": "uncompiled",
+      "tiles": [
+        38
+      ],
+      "edge": false
+    },
+    "sxs01_f09_01": {
+      "pack": "srn_t_sxs01",
+      "form": "uncompiled",
+      "tiles": [
+        158
+      ],
+      "edge": false
+    },
+    "sxs01_f10_01": {
+      "pack": "srn_t_sxs01",
+      "form": "uncompiled",
+      "tiles": [
+        159
+      ],
+      "edge": false
+    },
+    "sxs01_f11_01": {
+      "pack": "srn_t_sxs01",
+      "form": "uncompiled",
+      "tiles": [
+        160
+      ],
+      "edge": false
+    },
+    "sxs01_f12_01": {
+      "pack": "srn_t_sxs01",
+      "form": "uncompiled",
+      "tiles": [
+        161
+      ],
+      "edge": false
+    },
+    "sxs01_f13_01": {
+      "pack": "srn_t_sxs01",
+      "form": "uncompiled",
+      "tiles": [
+        162
+      ],
+      "edge": false
+    },
+    "sxs01_f14_01": {
+      "pack": "srn_t_sxs01",
+      "form": "uncompiled",
+      "tiles": [
+        164
+      ],
+      "edge": false
+    },
+    "sxs01_f15_01": {
+      "pack": "srn_t_sxs01",
+      "form": "uncompiled",
+      "tiles": [
+        163
+      ],
+      "edge": false
+    },
+    "sxs01_f16_01": {
+      "pack": "srn_t_sxs01",
+      "form": "uncompiled",
+      "tiles": [
+        165
+      ],
+      "edge": false
+    },
+    "sxs01_f17_01": {
+      "pack": "srn_t_sxs01",
+      "form": "uncompiled",
+      "tiles": [
+        166
+      ],
+      "edge": false
+    },
+    "sxs01_f18_01": {
+      "pack": "srn_t_sxs01",
+      "form": "uncompiled",
+      "tiles": [
+        167
+      ],
+      "edge": false
+    },
+    "sxs01_f19_01": {
+      "pack": "srn_t_sxs01",
+      "form": "uncompiled",
+      "tiles": [
+        168
+      ],
+      "edge": false
+    },
+    "sxs01_f20_01": {
+      "pack": "srn_t_sxs01",
+      "form": "uncompiled",
+      "tiles": [
+        169
+      ],
+      "edge": false
+    },
+    "sxs01_g01_01": {
+      "pack": "srn_t_sxs01",
+      "form": "uncompiled",
+      "tiles": [
+        39
+      ],
+      "edge": false
+    },
+    "sxs01_g01_02": {
+      "pack": "srn_t_sxs01",
+      "form": "uncompiled",
+      "tiles": [
+        126
+      ],
+      "edge": false
+    },
+    "sxs01_g01_03": {
+      "pack": "srn_t_sxs01",
+      "form": "uncompiled",
+      "tiles": [
+        127
+      ],
+      "edge": false
+    },
+    "sxs01_g02_01": {
+      "pack": "srn_t_sxs01",
+      "form": "uncompiled",
+      "tiles": [
+        40
+      ],
+      "edge": false
+    },
+    "sxs01_g02_02": {
+      "pack": "srn_t_sxs01",
+      "form": "uncompiled",
+      "tiles": [
+        128
+      ],
+      "edge": false
+    },
+    "sxs01_g02_03": {
+      "pack": "srn_t_sxs01",
+      "form": "uncompiled",
+      "tiles": [
+        129
+      ],
+      "edge": false
+    },
+    "sxs01_g02_04": {
+      "pack": "srn_t_sxs01",
+      "form": "uncompiled",
+      "tiles": [
+        152
+      ],
+      "edge": false
+    },
+    "sxs01_g02_05": {
+      "pack": "srn_t_sxs01",
+      "form": "uncompiled",
+      "tiles": [
+        156
+      ],
+      "edge": false
+    },
+    "sxs01_g02_06": {
+      "pack": "srn_t_sxs01",
+      "form": "uncompiled",
+      "tiles": [
+        153
+      ],
+      "edge": false
+    },
+    "sxs01_g02_07": {
+      "pack": "srn_t_sxs01",
+      "form": "uncompiled",
+      "tiles": [
+        154
+      ],
+      "edge": false
+    },
+    "sxs01_g02_08": {
+      "pack": "srn_t_sxs01",
+      "form": "uncompiled",
+      "tiles": [
+        155
+      ],
+      "edge": false
+    },
+    "sxs01_g03_01": {
+      "pack": "srn_t_sxs01",
+      "form": "uncompiled",
+      "tiles": [
+        41
+      ],
+      "edge": false
+    },
+    "sxs01_g03_02": {
+      "pack": "srn_t_sxs01",
+      "form": "uncompiled",
+      "tiles": [
+        130
+      ],
+      "edge": false
+    },
+    "sxs01_g04_01": {
+      "pack": "srn_t_sxs01",
+      "form": "uncompiled",
+      "tiles": [
+        42
+      ],
+      "edge": false
+    },
+    "sxs01_g05_01": {
+      "pack": "srn_t_sxs01",
+      "form": "uncompiled",
+      "tiles": [
+        43
+      ],
+      "edge": false
+    },
+    "sxs01_g05_02": {
+      "pack": "srn_t_sxs01",
+      "form": "uncompiled",
+      "tiles": [
+        144
+      ],
+      "edge": false
+    },
+    "sxs01_g07_01": {
+      "pack": "srn_t_sxs01",
+      "form": "uncompiled",
+      "tiles": [
+        68
+      ],
+      "edge": false
+    },
+    "sxs01_g07_02": {
+      "pack": "srn_t_sxs01",
+      "form": "uncompiled",
+      "tiles": [
+        131
+      ],
+      "edge": false
+    },
+    "sxs01_g09_01": {
+      "pack": "srn_t_sxs01",
+      "form": "uncompiled",
+      "tiles": [
+        157
+      ],
+      "edge": false
+    },
+    "sxs01_g13_01": {
+      "pack": "srn_t_sxs01",
+      "form": "uncompiled",
+      "tiles": [
+        44
+      ],
+      "edge": false
+    },
+    "sxs01_g14_01": {
+      "pack": "srn_t_sxs01",
+      "form": "uncompiled",
+      "tiles": [
+        45
+      ],
+      "edge": false
+    },
+    "sxs01_g15_01": {
+      "pack": "srn_t_sxs01",
+      "form": "uncompiled",
+      "tiles": [
+        46
+      ],
+      "edge": false
+    },
+    "sxs01_g16_01": {
+      "pack": "srn_t_sxs01",
+      "form": "uncompiled",
+      "tiles": [
+        47
+      ],
+      "edge": false
+    },
+    "sxs01_g17_01": {
+      "pack": "srn_t_sxs01",
+      "form": "uncompiled",
+      "tiles": [
+        48
+      ],
+      "edge": false
+    },
+    "sxs01_g17_02": {
+      "pack": "srn_t_sxs01",
+      "form": "uncompiled",
+      "tiles": [
+        132
+      ],
+      "edge": false
+    },
+    "sxs01_g20_01": {
+      "pack": "srn_t_sxs01",
+      "form": "uncompiled",
+      "tiles": [
+        174
+      ],
+      "edge": false
+    },
+    "sxs01_h01_01": {
+      "pack": "srn_t_sxs01",
+      "form": "uncompiled",
+      "tiles": [
+        49
+      ],
+      "edge": false
+    },
+    "sxs01_h01_02": {
+      "pack": "srn_t_sxs01",
+      "form": "uncompiled",
+      "tiles": [
+        133
+      ],
+      "edge": false
+    },
+    "sxs01_h01_03": {
+      "pack": "srn_t_sxs01",
+      "form": "uncompiled",
+      "tiles": [
+        134
+      ],
+      "edge": false
+    },
+    "sxs01_h02_01": {
+      "pack": "srn_t_sxs01",
+      "form": "uncompiled",
+      "tiles": [
+        50
+      ],
+      "edge": false
+    },
+    "sxs01_h02_02": {
+      "pack": "srn_t_sxs01",
+      "form": "uncompiled",
+      "tiles": [
+        135
+      ],
+      "edge": false
+    },
+    "sxs01_h02_03": {
+      "pack": "srn_t_sxs01",
+      "form": "uncompiled",
+      "tiles": [
+        136
+      ],
+      "edge": false
+    },
+    "sxs01_h03_01": {
+      "pack": "srn_t_sxs01",
+      "form": "uncompiled",
+      "tiles": [
+        51
+      ],
+      "edge": false
+    },
+    "sxs01_h04_01": {
+      "pack": "srn_t_sxs01",
+      "form": "uncompiled",
+      "tiles": [
+        52
+      ],
+      "edge": false
+    },
+    "sxs01_h05_01": {
+      "pack": "srn_t_sxs01",
+      "form": "uncompiled",
+      "tiles": [
+        53
+      ],
+      "edge": false
+    },
+    "sxs01_h05_02": {
+      "pack": "srn_t_sxs01",
+      "form": "uncompiled",
+      "tiles": [
+        137
+      ],
+      "edge": false
+    },
+    "sxs01_h05_03": {
+      "pack": "srn_t_sxs01",
+      "form": "uncompiled",
+      "tiles": [
+        138
+      ],
+      "edge": false
+    },
+    "sxs01_h07_01": {
+      "pack": "srn_t_sxs01",
+      "form": "uncompiled",
+      "tiles": [
+        112
+      ],
+      "edge": false
+    },
+    "sxs01_h09_01": {
+      "pack": "srn_t_sxs01",
+      "form": "uncompiled",
+      "tiles": [
+        54
+      ],
+      "edge": false
+    },
+    "sxs01_h10_01": {
+      "pack": "srn_t_sxs01",
+      "form": "uncompiled",
+      "tiles": [
+        111
+      ],
+      "edge": false
+    },
+    "sxs01_h11_01": {
+      "pack": "srn_t_sxs01",
+      "form": "uncompiled",
+      "tiles": [
+        15
+      ],
+      "edge": false
+    },
+    "sxs01_h12_01": {
+      "pack": "srn_t_sxs01",
+      "form": "uncompiled",
+      "tiles": [
+        73
+      ],
+      "edge": false
+    },
+    "sxs01_i01_01": {
+      "pack": "srn_t_sxs01",
+      "form": "uncompiled",
+      "tiles": [
+        55
+      ],
+      "edge": false
+    },
+    "sxs01_i01_02": {
+      "pack": "srn_t_sxs01",
+      "form": "uncompiled",
+      "tiles": [
+        140
+      ],
+      "edge": false
+    },
+    "sxs01_i01_03": {
+      "pack": "srn_t_sxs01",
+      "form": "uncompiled",
+      "tiles": [
+        141
+      ],
+      "edge": false
+    },
+    "sxs01_i02_01": {
+      "pack": "srn_t_sxs01",
+      "form": "uncompiled",
+      "tiles": [
+        56
+      ],
+      "edge": false
+    },
+    "sxs01_i02_02": {
+      "pack": "srn_t_sxs01",
+      "form": "uncompiled",
+      "tiles": [
+        145
+      ],
+      "edge": false
+    },
+    "sxs01_i02_03": {
+      "pack": "srn_t_sxs01",
+      "form": "uncompiled",
+      "tiles": [
+        146
+      ],
+      "edge": false
+    },
+    "sxs01_i03_01": {
+      "pack": "srn_t_sxs01",
+      "form": "uncompiled",
+      "tiles": [
+        57
+      ],
+      "edge": false
+    },
+    "sxs01_i04_01": {
+      "pack": "srn_t_sxs01",
+      "form": "uncompiled",
+      "tiles": [
+        58
+      ],
+      "edge": false
+    },
+    "sxs01_i05_01": {
+      "pack": "srn_t_sxs01",
+      "form": "uncompiled",
+      "tiles": [
+        59
+      ],
+      "edge": false
+    },
+    "sxs01_i05_02": {
+      "pack": "srn_t_sxs01",
+      "form": "uncompiled",
+      "tiles": [
+        142
+      ],
+      "edge": false
+    },
+    "sxs01_i07_01": {
+      "pack": "srn_t_sxs01",
+      "form": "uncompiled",
+      "tiles": [
+        60
+      ],
+      "edge": false
+    },
+    "sxs01_i07_02": {
+      "pack": "srn_t_sxs01",
+      "form": "uncompiled",
+      "tiles": [
+        143
+      ],
+      "edge": false
+    },
+    "sxs01_i09_01": {
+      "pack": "srn_t_sxs01",
+      "form": "uncompiled",
+      "tiles": [
+        61
+      ],
+      "edge": false
+    },
+    "sxs01_i11_01": {
+      "pack": "srn_t_sxs01",
+      "form": "uncompiled",
+      "tiles": [
+        175
+      ],
+      "edge": false
+    },
+    "sxs01_o01_01": {
+      "pack": "srn_t_sxs01",
+      "form": "uncompiled",
+      "tiles": [
+        62
+      ],
+      "edge": false
+    },
+    "sxs01_o02_01": {
+      "pack": "srn_t_sxs01",
+      "form": "uncompiled",
+      "tiles": [
+        63
+      ],
+      "edge": false
+    },
+    "sxs01_o03_01": {
+      "pack": "srn_t_sxs01",
+      "form": "uncompiled",
+      "tiles": [
+        64
+      ],
+      "edge": false
+    },
+    "sxs01_o04_01": {
+      "pack": "srn_t_sxs01",
+      "form": "uncompiled",
+      "tiles": [
+        65
+      ],
+      "edge": false
+    },
+    "sxs01_o05_01": {
+      "pack": "srn_t_sxs01",
+      "form": "uncompiled",
+      "tiles": [
+        66
+      ],
+      "edge": false
+    },
+    "sxs01_o06_01": {
+      "pack": "srn_t_sxs01",
+      "form": "uncompiled",
+      "tiles": [
+        67
+      ],
+      "edge": false
+    },
+    "sxs01_o07_01": {
+      "pack": "srn_t_sxs01",
+      "form": "uncompiled",
+      "tiles": [
+        103
+      ],
+      "edge": false
+    },
+    "sxs01_o08_01": {
+      "pack": "srn_t_sxs01",
+      "form": "uncompiled",
+      "tiles": [
+        148
+      ],
+      "edge": false
+    },
+    "sxs01_o11_01": {
+      "pack": "srn_t_sxs01",
+      "form": "uncompiled",
+      "tiles": [
+        69
+      ],
+      "edge": false
+    },
+    "sxs01_o13_01": {
+      "pack": "srn_t_sxs01",
+      "form": "uncompiled",
+      "tiles": [
+        71
+      ],
+      "edge": false
+    },
+    "sxs01_o15_01": {
+      "pack": "srn_t_sxs01",
+      "form": "uncompiled",
+      "tiles": [
+        74
+      ],
+      "edge": false
+    },
+    "sxs01_o16_01": {
+      "pack": "srn_t_sxs01",
+      "form": "uncompiled",
+      "tiles": [
+        76
+      ],
+      "edge": false
+    },
+    "sxs01_o18_01": {
+      "pack": "srn_t_sxs01",
+      "form": "uncompiled",
+      "tiles": [
+        78
+      ],
+      "edge": false
+    },
+    "sxs01_o19_01": {
+      "pack": "srn_t_sxs01",
+      "form": "uncompiled",
+      "tiles": [
+        80
+      ],
+      "edge": false
+    },
+    "sxs01_p01_01": {
+      "pack": "srn_t_sxs01",
+      "form": "uncompiled",
+      "tiles": [
+        105
+      ],
+      "edge": false
+    },
+    "sxs01_p02_01": {
+      "pack": "srn_t_sxs01",
+      "form": "uncompiled",
+      "tiles": [
+        108
+      ],
+      "edge": false
+    },
+    "sxs01_p11_01": {
+      "pack": "srn_t_sxs01",
+      "form": "uncompiled",
+      "tiles": [
+        70
+      ],
+      "edge": false
+    },
+    "sxs01_p13_01": {
+      "pack": "srn_t_sxs01",
+      "form": "uncompiled",
+      "tiles": [
+        72
+      ],
+      "edge": false
+    },
+    "sxs01_p15_01": {
+      "pack": "srn_t_sxs01",
+      "form": "uncompiled",
+      "tiles": [
+        75
+      ],
+      "edge": false
+    },
+    "sxs01_p16_01": {
+      "pack": "srn_t_sxs01",
+      "form": "uncompiled",
+      "tiles": [
+        77
+      ],
+      "edge": false
+    },
+    "sxs01_p18_01": {
+      "pack": "srn_t_sxs01",
+      "form": "uncompiled",
+      "tiles": [
+        79
+      ],
+      "edge": false
+    },
+    "sxs01_p19_01": {
+      "pack": "srn_t_sxs01",
+      "form": "uncompiled",
+      "tiles": [
+        81
+      ],
+      "edge": false
+    },
+    "sxs01_q01_01": {
+      "pack": "srn_t_sxs01",
+      "form": "uncompiled",
+      "tiles": [
+        106
+      ],
+      "edge": false
+    },
+    "sxs01_q02_01": {
+      "pack": "srn_t_sxs01",
+      "form": "uncompiled",
+      "tiles": [
+        147
+      ],
+      "edge": false
+    },
+    "sxs01_r01_01": {
+      "pack": "srn_t_sxs01",
+      "form": "uncompiled",
+      "tiles": [
+        107
+      ],
+      "edge": false
+    },
+    "sxs01_r02_01": {
+      "pack": "srn_t_sxs01",
+      "form": "uncompiled",
+      "tiles": [
+        109
+      ],
+      "edge": false
+    },
+    "sxs01_r03_01": {
+      "pack": "srn_t_sxs01",
+      "form": "uncompiled",
+      "tiles": [
+        139
+      ],
+      "edge": false
+    },
+    "sxs01_s01_01": {
+      "pack": "srn_t_sxs01",
+      "form": "uncompiled",
+      "tiles": [
+        82
+      ],
+      "edge": false
+    },
+    "sxs01_s02_01": {
+      "pack": "srn_t_sxs01",
+      "form": "uncompiled",
+      "tiles": [
+        84
+      ],
+      "edge": false
+    },
+    "sxs01_s04_01": {
+      "pack": "srn_t_sxs01",
+      "form": "uncompiled",
+      "tiles": [
+        86
+      ],
+      "edge": false
+    },
+    "sxs01_s05_01": {
+      "pack": "srn_t_sxs01",
+      "form": "uncompiled",
+      "tiles": [
+        170
+      ],
+      "edge": false
+    },
+    "sxs01_s06_01": {
+      "pack": "srn_t_sxs01",
+      "form": "uncompiled",
+      "tiles": [
+        88
+      ],
+      "edge": false
+    },
+    "sxs01_s08_01": {
+      "pack": "srn_t_sxs01",
+      "form": "uncompiled",
+      "tiles": [
+        90
+      ],
+      "edge": false
+    },
+    "sxs01_s10_01": {
+      "pack": "srn_t_sxs01",
+      "form": "uncompiled",
+      "tiles": [
+        92
+      ],
+      "edge": false
+    },
+    "sxs01_s11_01": {
+      "pack": "srn_t_sxs01",
+      "form": "uncompiled",
+      "tiles": [
+        94
+      ],
+      "edge": false
+    },
+    "sxs01_s13_01": {
+      "pack": "srn_t_sxs01",
+      "form": "uncompiled",
+      "tiles": [
+        96
+      ],
+      "edge": false
+    },
+    "sxs01_s15_01": {
+      "pack": "srn_t_sxs01",
+      "form": "uncompiled",
+      "tiles": [
+        98
+      ],
+      "edge": false
+    },
+    "sxs01_s17_01": {
+      "pack": "srn_t_sxs01",
+      "form": "uncompiled",
+      "tiles": [
+        100
+      ],
+      "edge": false
+    },
+    "sxs01_s18_01": {
+      "pack": "srn_t_sxs01",
+      "form": "uncompiled",
+      "tiles": [
+        102
+      ],
+      "edge": false
+    },
+    "sxs01_t01_01": {
+      "pack": "srn_t_sxs01",
+      "form": "uncompiled",
+      "tiles": [
+        83
+      ],
+      "edge": false
+    },
+    "sxs01_t02_01": {
+      "pack": "srn_t_sxs01",
+      "form": "uncompiled",
+      "tiles": [
+        85
+      ],
+      "edge": false
+    },
+    "sxs01_t04_01": {
+      "pack": "srn_t_sxs01",
+      "form": "uncompiled",
+      "tiles": [
+        87
+      ],
+      "edge": false
+    },
+    "sxs01_t05_01": {
+      "pack": "srn_t_sxs01",
+      "form": "uncompiled",
+      "tiles": [
+        171
+      ],
+      "edge": false
+    },
+    "sxs01_t06_01": {
+      "pack": "srn_t_sxs01",
+      "form": "uncompiled",
+      "tiles": [
+        89
+      ],
+      "edge": false
+    },
+    "sxs01_t08_01": {
+      "pack": "srn_t_sxs01",
+      "form": "uncompiled",
+      "tiles": [
+        91
+      ],
+      "edge": false
+    },
+    "sxs01_t10_01": {
+      "pack": "srn_t_sxs01",
+      "form": "uncompiled",
+      "tiles": [
+        93
+      ],
+      "edge": false
+    },
+    "sxs01_t11_01": {
+      "pack": "srn_t_sxs01",
+      "form": "uncompiled",
+      "tiles": [
+        95
+      ],
+      "edge": false
+    },
+    "sxs01_t13_01": {
+      "pack": "srn_t_sxs01",
+      "form": "uncompiled",
+      "tiles": [
+        97
+      ],
+      "edge": false
+    },
+    "sxs01_t15_01": {
+      "pack": "srn_t_sxs01",
+      "form": "uncompiled",
+      "tiles": [
+        99
+      ],
+      "edge": false
+    },
+    "sxs01_t17_01": {
+      "pack": "srn_t_sxs01",
+      "form": "uncompiled",
+      "tiles": [
+        101
+      ],
+      "edge": false
+    },
+    "sxs01_t20_01": {
+      "pack": "srn_t_sxs01",
+      "form": "uncompiled",
+      "tiles": [
+        104
+      ],
+      "edge": false
+    },
+    "sxs01_z01_01": {
+      "pack": "srn_t_sxs01",
+      "form": "uncompiled",
+      "tiles": [],
+      "edge": true
+    },
+    "sxs01_z02_01": {
+      "pack": "srn_t_sxs01",
+      "form": "uncompiled",
+      "tiles": [],
+      "edge": true
+    },
+    "sxs01_z03_01": {
+      "pack": "srn_t_sxs01",
+      "form": "uncompiled",
+      "tiles": [],
+      "edge": true
+    },
+    "sxs01_z04_01": {
+      "pack": "srn_t_sxs01",
+      "form": "uncompiled",
+      "tiles": [],
+      "edge": true
+    },
+    "sxs01_z05_01": {
+      "pack": "srn_t_sxs01",
+      "form": "uncompiled",
+      "tiles": [],
+      "edge": true
+    },
+    "sxs01_z06_01": {
+      "pack": "srn_t_sxs01",
+      "form": "uncompiled",
+      "tiles": [],
+      "edge": true
+    },
+    "sxs01_z07_01": {
+      "pack": "srn_t_sxs01",
+      "form": "uncompiled",
+      "tiles": [],
+      "edge": true
+    },
+    "sxs01_z08_01": {
+      "pack": "srn_t_sxs01",
+      "form": "uncompiled",
+      "tiles": [],
+      "edge": true
+    },
+    "sxs01_z09_01": {
+      "pack": "srn_t_sxs01",
+      "form": "uncompiled",
+      "tiles": [],
+      "edge": true
+    },
+    "sxs01_z10_01": {
+      "pack": "srn_t_sxs01",
+      "form": "uncompiled",
+      "tiles": [],
+      "edge": true
+    },
+    "tall_a01_01": {
+      "pack": null,
+      "form": "absent",
+      "tiles": [
+        172
+      ],
+      "edge": false
+    },
+    "tall_b01_01": {
+      "pack": null,
+      "form": "absent",
+      "tiles": [
+        173
+      ],
+      "edge": false
+    }
+  },
+  "unnamedModels": []
+}

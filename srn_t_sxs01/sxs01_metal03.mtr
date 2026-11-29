@@ -1,0 +1,8 @@
+renderhint NormalAndSpecMapped
+
+texture0 sxs01_metal03
+texture1 sxs01_metal03_n
+texture2 sxs01_metal03_s
+texture3 sxs01_metal03_r
+texture4 null
+texture5 null

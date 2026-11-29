@@ -64,6 +64,16 @@
       "CompileModels": false
     },
     {
+      "Name": "srn_t_sxc01",
+      "Path": "./srn_t_sxc01/",
+      "CompileModels": false
+    },
+    {
+      "Name": "srn_t_sxs01",
+      "Path": "./srn_t_sxs01/",
+      "CompileModels": false
+    },
+    {
       "Name": "srn_t_shp02",
       "Path": "./srn_t_shp02/",
       "CompileModels": false
