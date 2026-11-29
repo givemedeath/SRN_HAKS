@@ -88,9 +88,11 @@ def bake(client, local, bindings_path, repo, spec, folder, *, only=None, deadlin
         old = np.asarray(material.current(repo, how.get('copy', name), stock=stock, over=bool(how.get('over')), **material.of_spec(spec)))
         picture, source = _source(old, how)
         target, record = folder / f'{name}.png', folder / f'{name}.json'
-        if target.exists() or record.exists():
+        # Written record first, picture last by a rename (`material.kept_last`): a record alone is a bake stopped
+        # between the two, made again; a picture is only there whole and with its record.
+        if target.exists():
             was = json.loads(record.read_text(encoding='utf-8')) if record.is_file() else {}
-            require(target.is_file() and was.get('source') == source and was.get('model') == MODEL and was.get('bakedBroad') == how.get('bakedBroad'),
+            require(record.is_file() and was.get('source') == source and was.get('model') == MODEL and was.get('bakedBroad') == how.get('bakedBroad'),
                     f'{target} was not baked from the {name} the game draws now by {MODEL} with its spec\'s bakedBroad: take it and its record away and bake again')
             told[name] = 'kept'; continue
         height, width = picture.shape[:2]
@@ -105,9 +107,9 @@ def bake(client, local, bindings_path, repo, spec, folder, *, only=None, deadlin
         with Image.open(work / f'{base}-b0.png') as made:
             normal = np.asarray(made.convert('RGB').resize(sent.shape[1::-1], Image.LANCZOS))
         normal = flattened(normal[MARGIN:MARGIN + height, MARGIN:MARGIN + width], how.get('bakedBroad'))
-        Image.fromarray(normal).save(target)
         record.write_text(json.dumps({'kind': 'tilekit-baked', 'texture': name, 'source': source, 'model': MODEL,
                                       'delight': how.get('delight'), 'bakedBroad': how.get('bakedBroad')}, indent=1) + '\n', encoding='utf-8')
+        material.kept_last(Image.fromarray(normal), target)
         told[name] = 'baked'
         if say: say(json.dumps({'texture': name, 'state': 'baked', 'size': [width, height]}), flush=True)
     return told

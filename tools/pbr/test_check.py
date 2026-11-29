@@ -146,11 +146,13 @@ class CheckTests(unittest.TestCase):
         (self.repo / 'hakbuilder.json').write_text(json.dumps({'HakList': [], 'Overlays': [{'Pack': 'srn_placeable_pbr', 'Over': 'srn_placeable'}]}), encoding='utf-8')
         tga(self.pack / 'crate.tga', 128, 128); material(self.pack, 'crate'); maps(self.pack, 'crate', 128)   # the old maps, oversized
         material(top, 'crate'); maps(top, 'crate', 64)                                                       # the companion's, drawn over them
-        for name in ('crate_n', 'crate_s', 'crate_r'):
+        for name in ('crate', 'crate_n', 'crate_s', 'crate_r'):
             check.record_bases(self.repo, 'srn_placeable_pbr', 'srn_placeable', [name])
         self.assertEqual(check.run(self.repo, ['srn_placeable', 'srn_placeable_pbr'], models=False)['problems'], [])
         (top / 'crate.mtr').unlink()                                                                         # the base material is drawn again,
-        self.assertEqual(check.run(self.repo, ['srn_placeable', 'srn_placeable_pbr'], models=False)['problems'], [])  # with the companion's maps
+        told = check.run(self.repo, ['srn_placeable', 'srn_placeable_pbr'], models=False)['problems']        # with the companion's maps:
+        self.assertEqual([one for one in told if 'take the row away' not in one], [])                        # no size problem, and
+        self.assertEqual(len(told), 1)                                                                       # the material's row is stale
 
     def test_a_companion_picture_must_be_made_from_the_base_as_it_is(self):
         top = self.repo / 'srn_placeable_pbr'; top.mkdir()
@@ -161,6 +163,17 @@ class CheckTests(unittest.TestCase):
         check.record_bases(self.repo, 'srn_placeable_pbr', 'srn_placeable', ['crate'])
         self.assertEqual(run(), [])
         tga(self.pack / 'crate.tga', 64, 64, value=101)  # the base picture is repaired after the companion was built
+        self.assertIn('rebuild it', run()[0])
+
+    def test_a_companion_txi_is_held_to_its_base_too(self):
+        top = self.repo / 'srn_placeable_pbr'; top.mkdir()
+        (self.repo / 'hakbuilder.json').write_text(json.dumps({'HakList': [], 'Overlays': [{'Pack': 'srn_placeable_pbr', 'Over': 'srn_placeable'}]}), encoding='utf-8')
+        (self.pack / 'glass.txi').write_text('envmaptexture a\n', encoding='ascii'); (top / 'glass.txi').write_text('envmaptexture a\n', encoding='ascii')
+        run = lambda: check.run(self.repo, ['srn_placeable_pbr'], models=False)['problems']
+        self.assertIn('does not say what it was made from', run()[0])
+        check.record_bases(self.repo, 'srn_placeable_pbr', 'srn_placeable', ['glass'])
+        self.assertEqual(run(), [])
+        (self.pack / 'glass.txi').write_text('envmaptexture b\n', encoding='ascii')
         self.assertIn('rebuild it', run()[0])
 
 

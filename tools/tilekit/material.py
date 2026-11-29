@@ -225,6 +225,16 @@ def _tree(repo, before, pack):
     return {name.lower(): name for name in (line.rsplit('/', 1)[-1] for line in listed.stdout.splitlines())}
 
 
+def kept_last(image, target):
+    """Save a PIL image as `target` whole or not at all: written beside it under another name, then renamed over it.
+    `enlarge` and `bake` write their record first and their picture last with this, so a stopped run leaves a record
+    alone, which the next run makes again, and never a picture without its record."""
+    import os
+    target = Path(target); staged = target.with_name(target.stem + '.partial' + target.suffix)
+    image.save(staged); os.replace(staged, target)
+    return target
+
+
 def _upright(picture, data):
     """A pack's picture as the game shows it: the game takes a standard DDS's first row for the bottom (see `write`),
     so one read top row first is turned over. A redraw restyled over came out upside down without this (shop wall,

@@ -58,6 +58,12 @@ class BakedTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, 'another picture than its colour'):
                 baked.supported('x', {'baked': True, **how})
 
+    def test_a_picture_is_kept_whole_or_not_at_all(self):
+        with tempfile.TemporaryDirectory() as folder:
+            target = material.kept_last(Image.fromarray(leaning(8, 8)), Path(folder) / 'x.png')
+            self.assertEqual(sorted(path.name for path in Path(folder).iterdir()), ['x.png'])   # no partial file left
+            self.assertEqual(np.asarray(Image.open(target)).shape, (8, 8, 3))
+
     def test_make_takes_the_baked_relief(self):
         old = np.full((64, 64, 3), 120, np.uint8)
         made = material.make(old, {'route': 'upscale', 'size': [64, 64]}, baked=leaning(64, 64))

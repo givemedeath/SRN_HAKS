@@ -6091,6 +6091,7 @@
       "tools/tilekit/lamps.py"
     ],
     "tools/tilekit/review.py": [
+      "hakbuilder.json",
       "tools/armorkit/__init__.py",
       "tools/armorkit/client.py",
       "tools/armorkit/client_fixture.py",
@@ -6205,7 +6206,8 @@
       "tools/test_impact.py",
       "tools/tilekit/__init__.py",
       "tools/tilekit/compiled.py",
-      "tools/tilekit/inventory.py"
+      "tools/tilekit/inventory.py",
+      "tools/tilekit/review.py"
     ],
     "tools/tilekit/test_crown.py": [
       "tools/tilekit/__init__.py",
@@ -6373,6 +6375,7 @@
       "tools/tilekit/retexture.py"
     ],
     "tools/tilekit/test_review.py": [
+      "hakbuilder.json",
       "tools/tilekit/__main__.py",
       "tools/tilekit/review.py"
     ],
@@ -6993,7 +6996,8 @@
       "srn_t_fcx01"
     ],
     "tools/tilekit/test_review.py": [
-      "srn_2da"
+      "srn_2da",
+      "srn_placeable"
     ],
     "tools/tilekit/test_rooms.py": [
       "srn_2da",

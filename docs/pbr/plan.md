@@ -146,7 +146,8 @@ A confirmed mistake gets an automatic guard (user rule), recorded here.
 | Mistake | Guard |
 | --- | --- |
 | A merge was committed and pushed with conflict markers in `tools/ci-test-durations.json` when the script resolving them failed (PR #211, 2026-11-29) | `Test-Repository.ps1` fails on a conflict marker in any tracked text file; a commit never follows a step whose result was not checked |
-| The compiled-tile digest reads the companion's materials, but the tile reviews do not load the companion | When the pilot registers `srn_placeable_pbr`, it joins `tilekit.review.HAKS` in the same change, with a test that every registered pack in `compiled.BORROW` is one the reviews load |
+| The compiled-tile digest reads the companion's materials, but the tile reviews did not load the companion | `tilekit.review.HAKS` lists `srn_placeable_pbr` above `srn_placeable`, loaded once `hakbuilder.json` registers it; a test fails when a pack of `compiled.BORROW` is missing from the reviews |
+| An interrupted bake or enlargement left a picture without its record, which the next run refused | Both write the record first and the picture last by a rename (`material.kept_last`); a record alone is made again |
 
 ## Phases
 
@@ -168,7 +169,7 @@ Each gate is the user's approval.
 `python -m tools.pbr.check --pack P [--only NAME ...]` runs the material checks below and exits 1 on a problem; a
 roughness map that is mostly a mirror is only noted (glass, chrome and polished floors are meant to be). A texture a
 review gave full-resolution maps is named with `--full`. A companion's build calls `check.record_bases` for every
-picture it writes over its base's, so a base picture changed later is caught. Compiled tiles stay pinned to the
+picture, material or TXI it writes over its base's, so a base file changed later is caught. Compiled tiles stay pinned to the
 materials they were compiled with by `tilekit.compiled.check`, which now reads the companion's materials too.
 
 A map's kind comes from its slot: texture1 relief, texture2 shine, texture3 roughness, texture4 height, texture5 glow

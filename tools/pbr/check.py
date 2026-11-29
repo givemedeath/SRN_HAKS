@@ -13,9 +13,9 @@ For every material file (`.mtr`) of the packs checked:
   with no source is counted and left: compiled placeables take materials as they are (plan, Compiled placeables), and
   compiled tiles are pinned to the materials they were compiled with by `tilekit.compiled.check`.
 
-And for every companion pack (`hakbuilder.json` `Overlays`, plan section Packs): each picture it holds under a name its
-base pack also holds was made from the base's picture as it is now. The game draws the companion's DDS over the base's
-TGA (plan, Packs), so a base picture edited after its companion was built would be hidden. `record_bases` writes what
+And for every companion pack (`hakbuilder.json` `Overlays`, plan section Packs): each picture, material or TXI it holds under
+a name its base pack also holds was made from the base's file as it is now. The game draws the companion's DDS over the
+base's TGA (plan, Packs), so a base picture edited after its companion was built would be hidden. `record_bases` writes what
 each companion picture was made from into `sources/<companion>/bases.json` when the companion is built.
 
     python -m tools.pbr.check [--repo .] [--pack P ...] [--only NAME ...] [--full NAME ...] [--stock DIR] [--json OUT]
@@ -38,6 +38,7 @@ SLOTS = {1: '_n', 2: '_s', 3: '_r', 4: '_h', 5: '_i'}
 MAP_SIDE = 1024
 OUT_OF_SCOPE = ('srn_body_tex', 'srn_parts', 'srn_skybox')  # bodies, outfits and skies keep their own materials (plan, Scope)
 PICTURES = ('.dds', '.tga', '.plt')
+OVERLAID = PICTURES + ('.mtr', '.txi')  # what a companion may hold over its base (Test-Repository's overlay kinds)
 TEXTURE = re.compile(r'(?im)^[ \t]*texture([0-9])[ \t]+(\S+)')
 NORMAL_SPILL = 0.01    # share of relief texels allowed to be longer than unit (1.05) after compression
 NORMAL_LEAN = 0.15     # mean x or y a relief map may lean as a whole
@@ -270,8 +271,8 @@ def record_bases(repo, companion, base, names):
     told = json.loads(record.read_text(encoding='utf-8-sig')) if record.is_file() else {'schemaVersion': 1, 'kind': BASES_KIND, 'base': base, 'pictures': {}}
     require(told.get('kind') == BASES_KIND and told.get('base') == base, f'{record} is not the bases record of {companion} over {base}')
     for name in names:
-        made = [path for path in (repo / companion).iterdir() if path.stem.lower() == name.lower() and path.suffix.lower() in PICTURES]
-        under = [path for path in (repo / base).iterdir() if path.stem.lower() == name.lower() and path.suffix.lower() in PICTURES]
+        made = [path for path in (repo / companion).iterdir() if path.stem.lower() == name.lower() and path.suffix.lower() in OVERLAID]
+        under = [path for path in (repo / base).iterdir() if path.stem.lower() == name.lower() and path.suffix.lower() in OVERLAID]
         require(made and under, f'{name}: {companion} and {base} each hold a picture of that name before it is recorded')
         told['pictures'][name.lower()] = {'base': sorted(f'{base}/{path.name}' for path in under), 'sha256': {path.name: _sha(path) for path in sorted(under)},
                                           'made': {path.name: _sha(path) for path in sorted(made)}}
@@ -280,12 +281,12 @@ def record_bases(repo, companion, base, names):
 
 
 def companion_problems(repo, companion, base):
-    """Pictures of a companion pack that shadow a base picture they were not made from, as it is now."""
+    """Files of a companion pack (pictures, materials, TXI) that shadow a base file they were not made from, as it is now."""
     repo = Path(repo); record = repo / 'sources' / companion / BASES; told = []
     held = {}
     for pack in (companion, base):
         for path in (repo / pack).iterdir() if (repo / pack).is_dir() else ():
-            if path.suffix.lower() in PICTURES:
+            if path.suffix.lower() in OVERLAID:
                 held.setdefault(pack, {}).setdefault(path.stem.lower(), []).append(path)
     shared = sorted(set(held.get(companion, {})) & set(held.get(base, {})))
     pictures = json.loads(record.read_text(encoding='utf-8-sig'))['pictures'] if record.is_file() else {}
@@ -294,12 +295,12 @@ def companion_problems(repo, companion, base):
         now = {path.name: _sha(path) for path in held[base][name]}
         made = {path.name: _sha(path) for path in held[companion][name]}
         if row is None:
-            told.append(f'{companion}: {name} shadows {base}\'s picture and {companion}/{BASES} does not say what it was made from')
+            told.append(f'{companion}: {name} shadows {base}\'s file of that name and {companion}/{BASES} does not say what it was made from')
         elif row['sha256'] != now:
-            told.append(f'{companion}: {name} was made from {base}\'s picture as it was; that picture changed since, so rebuild it')
+            told.append(f'{companion}: {name} was made from {base}\'s file as it was; that file changed since, so rebuild it')
         elif row['made'] != made:
             told.append(f'{companion}: {name} changed since its build recorded it')
-    told += [f'{companion}/{BASES}: {name} has a row and no picture shadows a base one' for name in sorted(set(pictures) - set(shared))]
+    told += [f'{companion}/{BASES}: {name} has a row and no file of the companion shadows a base one now: take the row away' for name in sorted(set(pictures) - set(shared))]
     return told
 
 

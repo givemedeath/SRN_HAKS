@@ -178,6 +178,8 @@ class RepositoryTests(unittest.TestCase):
     def test_every_kept_source_has_the_binary_the_manifest_pins(self):
         self.assertEqual(sorted({key.split('/')[0] for key in compiled.sources(REPO)}), sorted(PACKS))  # a new pack with sources is named above
         self.assertEqual(compiled.BORROW, BORROWED)
+        from tools.tilekit import review  # a pack whose materials compiled tiles take is one their reviews load (PR 211 guard)
+        self.assertEqual([pack for pack in compiled.BORROW if pack not in review.HAKS], [])
         self.assertEqual(test_impact.SOURCES, compiled.SOURCES)  # CI checks out and guards the same folder
         self.assertEqual(compiled.check(REPO), [])
 
