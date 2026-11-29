@@ -6737,6 +6737,7 @@
       "srn_2da"
     ],
     "tools/tilekit/test_based.py": [
+      "srn_2da",
       "srn_t_sxc01"
     ],
     "tools/tilekit/test_baselines.py": [
