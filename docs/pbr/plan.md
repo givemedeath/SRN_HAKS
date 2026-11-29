@@ -46,12 +46,18 @@ without an error, and the 2DA marker at 2.3 KB read back. The markers at 2.03 Gi
 and the client log said nothing. A pack past 2 GiB therefore loses every resource stored beyond 2 GiB, silently.
 The builder stays as it is, and the 4 GiB packs the user asked for are not possible.
 
+Split plan (user-approved 2026-11-28): a pack that would pass its limit gets a companion pack holding only its new
+maps, its `.mtr` files and its de-lit colour textures, listed above the original in every module's pack list
+(`srn_placeable_pbr` above `srn_placeable`). The original pack does not change: its models, palette and original
+colour textures stay where they are, and dropping the companion from a pack list turns the upfit off. Each
+companion keeps the 1,900 MiB build margin envkit uses.
+
 ## Phases
 
 Each gate is the user's approval.
 
-0. **Pack test and tooling**, alongside current work: the client probe (done: 2 GiB holds), a split plan, a map generator,
-   an `.mtr` writer, and UV, tangent and budget checks. Gate: a split plan
+0. **Pack test and tooling**, alongside current work: the client probe (done: 2 GiB holds), the split plan (done: companion packs), a map generator,
+   an `.mtr` writer, and UV, tangent and budget checks. Gate: the tooling
    approved. After the tooling lands, new envkit, tilekit and itemkit output ships with materials.
 1. **Pilot**: one srx01 outdoor street family and 10 `srn_placeable` props across metal, glass, plastic and lit,
    both tiers; record a baseline in a busy srx01 area. Gate: day and night look approved; frame time within 10%
