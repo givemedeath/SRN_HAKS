@@ -58,12 +58,16 @@ PUSH_SAMPLES = 200000  # points spread over an outfit part a vertex inside it is
 ARM_UNDER = 0.1 # metres below the shoulder joint an arm moves the body wholly again: the underarm
 PELVIS_FRONT = 1.0 # the share of the front panels the pelvis takes at the hip joints, from none at the waist (`follow`)
 PELVIS_BACK = 1.0  # and of the back panels: on the torso, the Human female's seat showed through them standing
+POSED_FIT = (('pause1', 0.5),)  # the poses a jacket is also set clear of the outfit in (`posed_fit`): the standing idle
+POSED_UNDER = ('legl', 'legr')  # and the outfit's parts besides `UNDER` it stands clear of there
 STANDOFF = {'pelvis': 0.035}  # metres a jacket stands at least off an outfit's part at rest (`pushed_out`): the female idle sways the hips
 THIGH_HEM = 1.0  # the share of the front hem that follows its side's thigh (`follow`): followed by the torso alone it
 # went through the thighs sitting and crouching (user, 2026-11-28: "fix the hem on the legs")
 THIGH_TOP = 0.06  # metres over the hip joints a front panel starts to follow the thigh: from 0.12 the panels between waist and hips folded into the trousers crouching
 THIGH_FRONT = 0.2  # metres over which a panel comes to follow the thigh wholly, from `THIGH_BACK` behind the hip joints
 THIGH_BACK = 0.14  # the side panels too: a seated thigh came out through them
+THIGH_SPAN = 0.12  # metres below `THIGH_TOP` by which a panel follows its thigh wholly, at most: else by the hem; growing
+# to the hem, the Human female's short span from hips to hem left her panels in her thighs sitting and crouching
 THIGH_INNER, THIGH_ACROSS = 0.02, 0.08  # metres from the middle the thigh's share starts and is whole: the opening's edges,
 # wholly on the thighs, rose into the trousers' belly crouching
 THIGH_POWER = 0.5  # the share grows fast below `THIGH_TOP`: at 0.3 by the hip joints a seated thigh still went through the panel
@@ -467,7 +471,7 @@ def follow(vertices, faces, there, height, region):
     # the hem, so they lift onto the lap sitting and crouching; the back stays off the thighs, which ballooned it
     top = hips + THIGH_TOP
     beside = np.clip((np.abs(x - float(there['hips'][0])) - THIGH_INNER) / THIGH_ACROSS, 0.0, 1.0)  # the opening's edges less
-    share = THIGH_HEM * np.clip((top - z) / max(top - hem, 1e-6), 0.0, 1.0) ** THIGH_POWER * front * beside * allowance['trunk']
+    share = THIGH_HEM * np.clip((top - z) / max(min(top - hem, THIGH_SPAN), 1e-6), 0.0, 1.0) ** THIGH_POWER * front * beside * allowance['trunk']
     weight *= 1.0 - share
     for side, mine in (('l', x < 0), ('r', x >= 0)):
         weight[names.index('thigh' + side)] += np.where(mine, share, 0.0)
@@ -769,7 +773,7 @@ def body_rig(body_pack, body):
     return nodes, native_motion.sample(nodes), measure.body(body_pack, body)[1]
 
 
-def worn_under(body, bind, parts, outfit):
+def worn_under(body, bind, parts, outfit, tokens=UNDER):
     """The body's skin parts with those of `UNDER` the outfit `outfit` = (pack folder, number) has in their place,
     read as compiled models: what a jacket stands clear of. Its sleeves cover parts a robe hides (`HIDE`)."""
     from pathlib import Path
@@ -778,14 +782,50 @@ def worn_under(body, bind, parts, outfit):
         return parts
     require(Path(outfit[0]).is_dir(), f'{outfit[0]} is no pack folder to fit over')
     out = dict(parts)
-    for token in UNDER:
+    for token in tokens:
         path = Path(outfit[0]) / (registry.model_name(body, token, outfit[1]) + '.mdl')
         if path.is_file():
             out[token] = measure.mesh(path.read_bytes(), path.stem, np.asarray(bind[seams.BONES[token]], float))
     return out
 
 
-def rig(vertices, faces, body_pack, body='pmh0', outfit=None, say=lambda *_: None):
+def posed_fit(vertices, faces, bones, matrix, frames, body, body_pack, folders, outfit, gap=CLEARANCE / 2):
+    """(vertices, record): the rigged jacket set clear of the outfit in the poses of `POSED_FIT` too: skinned there,
+    each vertex inside the outfit's parts (`UNDER` and `POSED_UNDER`) is pushed out as at rest (`pushed_out`) and the
+    move carried back to the rest shape through its blended bones. The Human female's idle lays her forearms against
+    her hips, wider than the male's, and the sleeves went into the trousers; at rest they were clear."""
+    from pathlib import Path
+    from tools.phenomorpher.phenomorpher.engine import anim_library, native_motion
+    vertices = np.asarray(vertices, float).copy()
+    nodes, bind, parts = body_rig(body_pack, body)
+    under = worn_under(body, bind, parts, outfit, UNDER + POSED_UNDER)
+    names = [name for name in UNDER + POSED_UNDER if name in under]
+    models, _, chain = measure.animation_models(body, (Path(body_pack) / (body + '.mdl')).read_bytes(), [body_pack, *folders])
+    owners = anim_library.effective(chain, models)
+    skeleton = robe_nodes(nodes, frames, body)
+    record = {}
+    for clip, share in POSED_FIT:
+        if clip not in owners:
+            continue
+        owner = owners[clip]['owner']
+        data = models[owner]['clips'][clip]
+        animated = {(body if node == owner else node): row for node, row in data['nodes'].items()}
+        time = share * float(data['length'])
+        posed_frames = native_motion.sample(skeleton, animated, time)
+        posed = deform(vertices, bones, matrix, frames, posed_frames)
+        moved = moved_parts(under, bind, native_motion.sample(nodes, animated, time))
+        cleared, count = pushed_out(posed, moved, names, gap, faces)
+        # each vertex's blended turn, undone: the move in the pose becomes a move at rest
+        turn = np.zeros((len(vertices), 3, 3))
+        for column, bone in enumerate(bones):
+            move = np.asarray(posed_frames[bone], float) @ np.linalg.inv(np.asarray(frames[bone], float))
+            turn += matrix[:, column, None, None] * move[:3, :3]
+        vertices += np.einsum('nij,nj->ni', np.linalg.inv(turn), cleared - posed)
+        record[clip] = count
+    return vertices, record
+
+
+def rig(vertices, faces, body_pack, body='pmh0', outfit=None, animations=(), say=lambda *_: None):
     """(fitted, faces, frames, bones, matrix, record): the reduced jacket fitted on `body` in its A-pose, its rest
     frames and its weights: `sleeves`, `rest`, `place`, the arms aimed at the cuffs, `fitted`, `narrowed`, `weights`.
     With `outfit` = (pack folder, number) it is widened to stand clear of that outfit's chest and pelvis, not the bare
@@ -805,11 +845,13 @@ def rig(vertices, faces, body_pack, body='pmh0', outfit=None, say=lambda *_: Non
     fitted_vertices, weight, there, grown = fitted(placed, faces, cuffs, frames, moved_parts(under, bind, frames))
     record.update(grown)
     bones, matrix = weights(narrowed(weight, fitted_vertices, there))
+    if animations and outfit is not None:
+        fitted_vertices, record['posedFit'] = posed_fit(fitted_vertices, faces, bones, matrix, frames, body, body_pack, animations, outfit)
     say('rigged', record)
     return fitted_vertices, faces, frames, bones, matrix, {**record, 'bones': bones}
 
 
-def run(document, mesh, colours, raw, xatlas, output, body_pack, number, body='pmh0', outfit=None, say=lambda *_: None):
+def run(document, mesh, colours, raw, xatlas, output, body_pack, number, body='pmh0', outfit=None, animations=(), say=lambda *_: None):
     """Build a jacket on the robe slot for `body` as robe `number` into `output`: the record, also `robe.json`.
 
     `<output>/ascii` gets the skinned model and its tint texture, `<output>/resources` the tint texture again, the
@@ -825,7 +867,7 @@ def run(document, mesh, colours, raw, xatlas, output, body_pack, number, body='p
     for made in (output / 'ascii', output / 'resources'):
         made.mkdir(parents=True, exist_ok=True)
     generated, faces, record = surface(mesh, say=say)
-    fitted_vertices, faces, frames, bones, matrix, fit_record = rig(generated, faces, body_pack, body, outfit, say)
+    fitted_vertices, faces, frames, bones, matrix, fit_record = rig(generated, faces, body_pack, body, outfit, animations, say)
     field, levels = texture.open_field(colours)
     raw_v, raw_f = gltf.positions(Path(raw))
     fine, fine_levels = texture.normal_field(np.asarray(raw_v), np.asarray(raw_f))

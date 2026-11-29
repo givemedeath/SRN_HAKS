@@ -204,7 +204,7 @@ def command_robe(args):
         registry.require(all(given for given in (args.mesh, args.colours, args.raw, args.xatlas, args.number, args.body_pack)),
                          'build takes --mesh, --colours, --raw, --xatlas, --number and --body-pack')
         record = robe.run(brief.load(args.brief), args.mesh, args.colours, args.raw, layout_library(args.xatlas), args.output, args.body_pack,
-                          args.number, body=args.body, outfit=over_outfit(args.over), say=lambda *said: print(*said, flush=True))
+                          args.number, body=args.body, outfit=over_outfit(args.over), animations=args.animations, say=lambda *said: print(*said, flush=True))
         print(json.dumps({key: record[key] for key in ('model', 'body', 'number', 'models', 'gates')}))
         if not record['gates']['passed']:
             raise SystemExit(1)
@@ -425,7 +425,7 @@ def main(argv=None):
     p.add_argument('step', choices=('build', 'review')); p.add_argument('brief'); p.add_argument('output')
     p.add_argument('--mesh'); p.add_argument('--colours'); p.add_argument('--raw'); p.add_argument('--xatlas'); p.add_argument('--number', type=int)
     p.add_argument('--body-pack'); p.add_argument('--body', default='pmh0')
-    p.add_argument('--animations', action='append', default=[], help="review: folders holding the stock animation models the body's chain inherits")
+    p.add_argument('--animations', action='append', default=[], help="folders holding the stock animation models the body's chain inherits: review skins over them, build fits in the idle")
     p.add_argument('--sheet', help='review: the sheet of posed views to draw')
     p.add_argument('--over', help='PACK=NUMBER, the outfit the jacket is fitted over (build) and counted against (review), as compiled models in a pack folder')
     p.set_defaults(handler=command_robe)
