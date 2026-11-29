@@ -90,6 +90,15 @@ class CheckTests(unittest.TestCase):
         (self.pack / 'crate_n.dds').rename(other / 'crate_n.dds'); tga(self.pack / 'crate_n.tga', 64, 64)
         self.assertEqual(self.problems(), [])                         # the game draws srn_door's DDS, not this pack's TGA
 
+    def test_a_misspelt_pack_is_refused(self):
+        with self.assertRaisesRegex(ValueError, 'No such pack: srn_placable'):
+            check.run(self.repo, ['srn_placable'])
+
+    def test_a_map_cut_short_is_a_problem_not_a_crash(self):
+        tga(self.pack / 'crate.tga', 128, 128); material(self.pack, 'crate'); maps(self.pack, 'crate', 64)
+        path = self.pack / 'crate_n.dds'; path.write_bytes(path.read_bytes()[:200])
+        self.assertTrue(any('shorter than its size says' in one for one in self.problems()))
+
     def test_a_malformed_overlay_is_refused(self):
         (self.repo / 'hakbuilder.json').write_text(json.dumps({'Overlays': [{'Pack': 'srn_placeable_pbr'}]}), encoding='utf-8')
         with self.assertRaisesRegex(ValueError, 'names its Pack and Over'):

@@ -106,16 +106,17 @@ def model_textures(repo, path, known):
     from tools.tilekit import compiled, inventory
     data = compiled.source(repo, path).read_bytes()
     if not inventory.compiled(data):
-        return inventory.surfaces(data.decode('cp1252')), 'uncompiled'
+        return inventory.surfaces(data.decode('cp1252', errors='replace')), 'uncompiled'
     names = {word.decode('ascii').lower() for word in WORD.findall(data)} & known
     return {name: None for name in names}, 'compiled'
 
 
-def map_bytes(width, height, alpha=False):
+def map_bytes(width, height, alpha=False, colour=True):
     """Bytes the new files of one texture add: normal (DXN, 1 B/px), shine and roughness (DXT5A, 0.5 B/px each) at half
     size capped at 1K, and a de-lit colour map (DXT1 0.5 B/px, DXT5 1 B/px with alpha) at full size; mips included."""
     half_w, half_h = min(max(width // 2, 64), MAP_SIDE), min(max(height // 2, 64), MAP_SIDE)
-    return int((half_w * half_h * 2.0 + width * height * (1.0 if alpha else 0.5)) * MIPS)
+    # A PLT keeps its channels and gets no de-lit colour map (plan, Map standard): only its maps are added.
+    return int((half_w * half_h * 2.0 + (width * height * (1.0 if alpha else 0.5) if colour else 0.0)) * MIPS)
 
 
 def scope_models(repo):
@@ -171,7 +172,7 @@ def build(repo):
             destination = (largest['pack'] if largest['pack'] != 'srn_placeable' else 'srn_placeable_pbr') if largest else None
         else:
             destination = DESTINATION.get(sorted(entry['scopes'] - {'tiles'})[0]) if entry['scopes'] - {'tiles'} else None
-        added = map_bytes(width, height, alpha=bool(largest.get('alpha'))) if status == 'todo' and width and height else 0
+        added = map_bytes(width, height, alpha=bool(largest.get('alpha')), colour=largest['type'] != 'plt') if status == 'todo' and width and height else 0
         rows.append({'name': name, 'status': status, 'scope': scope, 'scopes': sorted(entry['scopes']), 'models': len(entry['models']),
                      'surface': round(entry['surface'], 2), 'width': width, 'height': height,
                      'plt': any(one['type'] == 'plt' for one in held), 'copies': sorted({one['pack'] for one in held}),

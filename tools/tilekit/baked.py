@@ -62,7 +62,10 @@ def _source(old, how):
     """The picture sent to the model and its fingerprint: the old picture, de-lit as the spec says."""
     picture = np.ascontiguousarray(np.asarray(old)[..., :3])
     if how.get('delight'):
-        picture = pictures.delit(picture, float(how['delight']), broad=how.get('delightBroad'))
+        # De-lit as `material.make` de-lights the colour drawn over it: a picture with holes leaves them out of its shade.
+        held = np.asarray(old)
+        picture = pictures.delit(picture, float(how['delight']), broad=how.get('delightBroad'),
+                                 alpha=held[..., 3] if held.ndim == 3 and held.shape[2] == 4 else None)
     return picture, hashlib.sha256(repr(picture.shape).encode() + picture.tobytes()).hexdigest()
 
 

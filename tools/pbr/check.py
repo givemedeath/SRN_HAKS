@@ -2,7 +2,7 @@
 
 For every material file (`.mtr`) of the packs checked:
 - each texture it names is a picture some pack holds (or the base game, given `--stock`);
-- its maps (`_n` relief, `_s` shine, `_r` roughness, `_i` glow) are standard DDS with their whole mip chain, at most
+- its maps (`_n` relief, `_s` shine, `_r` roughness, `_i` glow) are standard DDS with their mip chain (at most two levels short of one pixel), at most
   half their colour picture's size (64 at least) and 1K a side, unless the texture is named `--full` (a review asked
   for full resolution);
 - its relief map holds unit vectors that lean nowhere as a whole; a roughness map that is mostly a mirror is noted for
@@ -154,10 +154,13 @@ def material_problems(path, index, full=()):
             limit = (min(max(colour[0] // 2, 64), MAP_SIDE), min(max(colour[1] // 2, 64), MAP_SIDE)) if colour else (MAP_SIDE, MAP_SIDE)
             if width > limit[0] or height > limit[1]:
                 told.append(f'{mapped.parent.name}/{mapped.name}: {width}x{height}, above its {limit[0]}x{limit[1]} (half its colour, 1K at most)')
-        if suffix == '_n':
-            told += [f'{mapped.parent.name}/{one}' for one in normal_problems(mapped)] if code == 'ATI2' else [f'{mapped.parent.name}/{mapped.name}: a relief map is ATI2 ({code})']
-        elif suffix == '_r' and code == 'ATI1':
-            told += [one.replace(NOTE, f'{NOTE}{mapped.parent.name}/', 1) for one in roughness_problems(mapped)]
+        try:  # a map cut short is one problem of this material, not the end of the whole check
+            if suffix == '_n':
+                told += [f'{mapped.parent.name}/{one}' for one in normal_problems(mapped)] if code == 'ATI2' else [f'{mapped.parent.name}/{mapped.name}: a relief map is ATI2 ({code})']
+            elif suffix == '_r' and code == 'ATI1':
+                told += [one.replace(NOTE, f'{NOTE}{mapped.parent.name}/', 1) for one in roughness_problems(mapped)]
+        except ValueError as error:
+            told.append(f'{mapped.parent.name}/{error}')
     return told
 
 
@@ -171,7 +174,7 @@ def model_problems(repo, packs, drawn):
             data = compiled.source(repo, path).read_bytes()
             if inventory.compiled(data):
                 left += 1; continue
-            for kind, node, lines in inventory._nodes(data.decode('cp1252')):
+            for kind, node, lines in inventory._nodes(data.decode('cp1252', errors='replace')):  # a byte cp1252 lacks (in a comment) stops no check
                 if kind not in inventory.MESHES:
                     continue
                 words = {line[0].lower(): line[1:] for line in lines if line}
@@ -238,6 +241,8 @@ def default_packs(repo):
 
 def run(repo, packs=None, only=None, full=(), stock=None, models=True):
     repo = Path(repo); packs = list(packs or default_packs(repo)); only = {name.lower() for name in only} if only else None
+    missing = [pack for pack in packs if not (repo / pack).is_dir()]
+    require(not missing, 'No such pack: ' + ', '.join(missing))  # a misspelt --pack would check nothing and pass
     full = {name.lower() for name in full}; index = picture_index(repo, stock); problems = []; materials = 0; drawn = set()
     for pack in packs:
         for path in sorted((repo / pack).glob('*.mtr')):

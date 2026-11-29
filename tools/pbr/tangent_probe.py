@@ -67,7 +67,7 @@ def model_files(pack, model):
     data = found.read_bytes()
     wanted = {model + '.mdl': found}
     for name in names_in(data) - {'null'}:  # the model's own name stays: many props draw a texture named like the model
-        for kind in ('tga', 'dds', 'txi', 'plt', 'mdl', 'mtr'):
+        for kind in ('tga', 'dds', 'txi', 'plt', 'mdl'):  # no .mtr: the run without materials must have none
             if name + '.' + kind in files:
                 wanted[name + '.' + kind] = files[name + '.' + kind]
     textures = sorted({file.rsplit('.', 1)[0] for file in wanted if file.endswith(('.tga', '.dds'))})
