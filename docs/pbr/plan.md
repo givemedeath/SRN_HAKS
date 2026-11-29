@@ -52,6 +52,19 @@ maps, its `.mtr` files and its de-lit colour textures, listed above the original
 colour textures stay where they are, and dropping the companion from a pack list turns the upfit off. Each
 companion keeps the 1,900 MiB build margin envkit uses.
 
+## Inventory
+
+`python -m tools.pbr.inventory OUTPUT` lists the textures the in-scope models draw, which already have a material, and
+what their maps add to each pack. First run, 2026-11-28, on `bfdc8937`:
+
+- 4,771 textures: 3,731 to do, 909 with a material already, 131 only in the base game (their names would override
+  stock content everywhere; decided per texture).
+- The srx sets are mostly done: 896,000 of 1,008,000 m2 of their rendered tile surface already has a material from the
+  srx01 and dgt04 work. 457 tile textures remain, many of them special (sky, water, glass, black fill).
+- Placeables are the bulk: about 3,570 textures, all routed to `srn_placeable_pbr` (about 1,400 MiB at the plan's
+  resolution). `srn_placeable` stays unchanged.
+- Every pack stays under its 1,900 MiB margin.
+
 ## Compiled placeables
 
 Phase 0 probe, 2026-11-28 (`tools/pbr/tangent_probe.py`): two of `srn_placeable`'s compiled-only models
