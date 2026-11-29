@@ -172,7 +172,7 @@ def build(repo):
             destination = (largest['pack'] if largest['pack'] != 'srn_placeable' else 'srn_placeable_pbr') if largest else None
         else:
             destination = DESTINATION.get(sorted(entry['scopes'] - {'tiles'})[0]) if entry['scopes'] - {'tiles'} else None
-        added = map_bytes(width, height, alpha=bool(largest.get('alpha')), colour=largest['type'] != 'plt') if status == 'todo' and width and height else 0
+        added = map_bytes(width, height, alpha=bool(largest.get('alpha')), colour=not any(one['type'] == 'plt' for one in held)) if status == 'todo' and width and height else 0
         rows.append({'name': name, 'status': status, 'scope': scope, 'scopes': sorted(entry['scopes']), 'models': len(entry['models']),
                      'surface': round(entry['surface'], 2), 'width': width, 'height': height,
                      'plt': any(one['type'] == 'plt' for one in held), 'copies': sorted({one['pack'] for one in held}),

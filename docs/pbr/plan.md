@@ -181,9 +181,10 @@ is fixed. The check notes them instead of failing, and fails an entry once its m
 MDRNEE materials (PR #32, `m3_`) whose maps are at full colour size, 178 MiB: they are shrunk to the plan's rule in
 the placeables phase, family by family with a before-and-after look, saving about 130 MiB in `srn_placeable`.
 
-Run over every in-scope pack (2026-11-29, 1,353 materials): 19 problems left, all in work already shipped and each
-fixed when its phase reaches it (user, 2026-11-29). In the placeables phase: `srn_placeable`'s 8 maps in BioWare's own
-DDS format, 11 texture names no pack holds and 2 materials with no colour picture. In the srx01 tile phase (or the
+Run over every in-scope pack (2026-11-29, 1,353 materials, models of every in-scope pack read): 117 problems left,
+all in work already shipped and each fixed when its phase reaches it (user, 2026-11-29). In the placeables phase:
+`srn_placeable`'s 17, that is 6 maps in BioWare's own DDS format, 9 texture names no pack holds, and 2 materials
+with no colour picture (a map several materials name is told once). In the srx01 tile phase (or the
 pilot, if its family uses them): 100 meshes in 12 tile models (`srn_t_fcx01`) that draw `gris3` with no texture
 coordinates.
 

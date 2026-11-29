@@ -517,8 +517,11 @@ if ((Test-Path -LiteralPath $partsRegistryPath -PathType Leaf) -or (Test-Path -L
 }
 
 # Merge conflict markers in a tracked text file: a merge committed with its conflict left in (PR 211, 2026-11-29: CI
-# durations pushed with markers when the script resolving them failed). git grep reads the index's text files only.
+# durations pushed with markers when the script resolving them failed). git grep reads the tracked text files of the
+# working tree. It exits 1 when nothing matches; anything above that is a failed search, which must not read as clean.
 $conflicted = @(& git -C $repoRoot grep -I -n -E '^(<<<<<<<|>>>>>>>)( |$)' 2>$null)
+if ($LASTEXITCODE -gt 1) { Add-ValidationError "The merge conflict marker search failed (git grep exit $LASTEXITCODE)." }
+$global:LASTEXITCODE = 0  # git grep's 1 for no match is not this script's result
 foreach ($line in $conflicted) { Add-ValidationError "Merge conflict marker left in $line" }
 
 if ($errors.Count -gt 0) {

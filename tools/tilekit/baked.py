@@ -53,9 +53,10 @@ def flattened(normal, broad=None):
 def supported(name, how):
     """Refuse a baked texture whose colour map is not made from the picture the bake reads: a `redrawn` or `doubled`
     texture's colour comes from another picture, and a `wrap: rows` facade's from one whose top and bottom were joined,
-    so their relief would not line up with what is drawn over it (review of PR 211). Bake those when that is needed."""
-    require(not (how.get('redrawn') or how.get('doubled') or how.get('wrap') == 'rows'),
-            f'{name}: a baked texture cannot also be redrawn, doubled or wrap rows yet: its relief would come from another picture than its colour')
+    so their relief would not line up with what is drawn over it (review of PR 211). A `master` route's colour is the scan's,
+    toned to the old picture, so it is refused too. Bake those when that is needed."""
+    require(not (how.get('redrawn') or how.get('doubled') or how.get('wrap') == 'rows' or how.get('route') == 'master'),
+            f'{name}: a baked texture cannot also be redrawn, doubled, wrap rows or take a master scan yet: its relief would come from another picture than its colour')
 
 
 def _source(old, how):

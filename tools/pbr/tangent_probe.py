@@ -52,11 +52,13 @@ def table_rows(repo):
 
 
 def names_in(model_bytes):
-    """Every resref-like name a model mentions: ASCII `bitmap`/`texture` lines, or a binary's null-ended strings."""
+    """Every resref-like name a model mentions: ASCII `bitmap`/`texture` lines and its supermodel, or a binary's
+    null-ended strings."""
     if model_bytes[:4] == b'\0\0\0\0':
         return {raw.decode('ascii').lower() for raw in NAME.findall(model_bytes)}
     text = model_bytes.decode('latin-1')
-    return {name.lower() for name in re.findall(r'(?im)^\s*(?:bitmap|texture\d?|renderhint)\s+(\S+)', text)}
+    return ({name.lower() for name in re.findall(r'(?im)^\s*(?:bitmap|texture\d?|renderhint)\s+(\S+)', text)}
+            | {name.lower() for name in re.findall(r'(?im)^\s*setsupermodel\s+\S+\s+(\S+)', text)})
 
 
 def model_files(pack, model):
@@ -101,15 +103,20 @@ def night_scene(name, models):
 
 def compare(output, labels, keep=0.5):
     """Side-by-side crops of each shot, without the material on the left and with it on the right, the middle
-    `keep` of each capture, as OUTPUT/cmp-<shot>.jpg."""
+    `keep` of each capture, as OUTPUT/cmp-<shot>.jpg. A shot missing on either side is listed as missing rather than
+    ending the comparison."""
     from PIL import Image
     made = []
     for index, label in enumerate(labels):
-        name = f'shot-{index:02d}-{label}.png'; halves = []; late = False
+        name = f'shot-{index:02d}-{label}.png'; halves = []; late = False; paths = []
         for key in ('off', 'on'):
             path = output / key / 'captures' / name
             if not path.is_file():  # prop_fixture keeps a shot taken after its hold as <shot>-late.png
                 path = path.with_name(f'shot-{index:02d}-{label}-late.png'); late = True
+            paths.append(path)
+        if not all(path.is_file() for path in paths):
+            made.append({'missing': label}); continue
+        for path in paths:
             with Image.open(path) as picture:
                 width, height = picture.size; w, h = int(width * keep), int(height * keep)
                 halves.append(picture.convert('RGB').crop(((width - w) // 2, (height - h) // 2, (width + w) // 2, (height + h) // 2)))
@@ -195,9 +202,10 @@ def main(argv=None):
                 '[graphics.framelimiter]\nenabled = true\n[graphics.framelimiter.foreground]\ntarget-fps = 30\n'
                 '[graphics.framelimiter.background]\ntarget-fps = 30\n[graphics.framelimiter.non-interactive]\ntarget-fps = 30\n'))
             record['fixtures'][key]['evidence'] = evidence
+    (output / 'probe.json').write_text(json.dumps(record, indent=2) + '\n', encoding='utf-8')  # before comparing: the runs' records survive it
     if args.run:
         record['compared'] = compare(output, [shot['label'] for shot in shots])
-    (output / 'probe.json').write_text(json.dumps(record, indent=2) + '\n', encoding='utf-8')
+        (output / 'probe.json').write_text(json.dumps(record, indent=2) + '\n', encoding='utf-8')
     print(json.dumps(record['models'], indent=2))
     return 0
 

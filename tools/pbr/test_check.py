@@ -124,6 +124,14 @@ class CheckTests(unittest.TestCase):
         self.assertTrue(any('exception list' in one for one in told['notes']))
         maps(self.pack, 'crate', 64)                                                       # shrunk: the entry has to go
         self.assertIn('take it off the list', self.problems()[0])
+        self.assertEqual(self.problems(full=['crate']), [])                                # not sized under --full: not stale
+
+    def test_a_model_in_a_pack_without_materials_is_checked(self):
+        tga(self.pack / 'crate.tga', 128, 128); material(self.pack, 'crate'); maps(self.pack, 'crate', 64)
+        tiles = self.repo / 'srn_t_srx01'; tiles.mkdir()
+        (tiles / 'box.mdl').write_text('newmodel box\nnode trimesh lid\n  bitmap crate\n  verts 3\n    0 0 0\n    1 0 0\n    0 1 0\n'
+                                       '  faces 1\n    0 1 2 1 0 0 0 0\nendnode\ndonemodel box\n', encoding='ascii')
+        self.assertEqual(self.problems(), ['srn_t_srx01/box.mdl: lid draws crate with no texture coordinates'])
 
     def test_a_companion_picture_must_be_made_from_the_base_as_it_is(self):
         top = self.repo / 'srn_placeable_pbr'; top.mkdir()

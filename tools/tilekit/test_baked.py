@@ -54,7 +54,7 @@ class BakedTests(unittest.TestCase):
                 baked.normal_of(folder, 'x', old, {'bakedBroad': 64})
 
     def test_a_picture_made_elsewhere_is_not_baked(self):
-        for how in ({'redrawn': True}, {'doubled': 2}, {'wrap': 'rows'}):
+        for how in ({'redrawn': True}, {'doubled': 2}, {'wrap': 'rows'}, {'route': 'master'}):
             with self.assertRaisesRegex(ValueError, 'another picture than its colour'):
                 baked.supported('x', {'baked': True, **how})
 

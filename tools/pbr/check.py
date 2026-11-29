@@ -167,14 +167,15 @@ def exceptions(repo):
     path = Path(repo) / EXCEPTIONS
     if not path.is_file():
         return {}
-    told = json.loads(path.read_text(encoding='utf-8'))
+    told = json.loads(path.read_text(encoding='utf-8-sig'))
     require(told.get('kind') == EXCEPTIONS_KIND and isinstance(told.get('sizes'), dict), f'{EXCEPTIONS} is not a {EXCEPTIONS_KIND} record')
     return {name.lower(): why for name, why in told['sizes'].items()}
 
 
-def material_problems(path, index, full=(), envkit=False):
+def material_problems(path, index, full=(), envkit=False, sized=None):
     """What is wrong with one material file and the maps it names. envkit: the material is envkit's, whose maps are
-    judged by envkit's own approved sizes (`envkit_limit`) instead of the plan's (`plan_limit`)."""
+    judged by envkit's own approved sizes (`envkit_limit`) instead of the plan's (`plan_limit`). sized: a set the
+    material's name is added to when one of its maps was held to a size rule (the exception list's staleness needs it)."""
     path = Path(path); name = path.stem.lower(); told = []
     named = material_textures(path.read_text(encoding='latin-1'))
     if 0 not in named:
@@ -197,6 +198,8 @@ def material_problems(path, index, full=(), envkit=False):
         if levels < pictures.whole_chain(width, height) - 2:
             told.append(f'{mapped.parent.name}/{mapped.name}: {levels} mip levels of {pictures.whole_chain(width, height)}; a map without its chain draws black')
         if name not in full and texture[:-2] not in full:
+            if sized is not None:
+                sized.add(name)
             if envkit:
                 limit, rule = (envkit_limit(suffix, colour) if colour else (4096, 4096)), "envkit's: half its colour, 256 at least, a 4096 relief whole"
             else:
@@ -215,7 +218,8 @@ def material_problems(path, index, full=(), envkit=False):
 
 def model_problems(repo, packs, drawn):
     """({model: [problems]}, compiled count): meshes of the packs' uncompiled models (tile sources for compiled tiles)
-    that draw a texture of `drawn` with no texture coordinates."""
+    that draw a texture of `drawn` with no texture coordinates. `run` gives every in-scope pack: a model draws a material
+    whichever pack holds it (a srx01 tile draws srn_t_common's), so a pack with no material of its own is read too."""
     from tools.tilekit import compiled, inventory
     told, left = {}, 0
     for pack in packs:
@@ -247,8 +251,10 @@ def overlays(repo):
 def record_bases(repo, companion, base, names):
     """Note in sources/<companion>/bases.json the base picture each named companion picture was made from, by hash.
     Called by the companion's build for every picture it writes over one of the base's."""
-    repo = Path(repo); folder = repo / 'sources' / companion; folder.mkdir(parents=True, exist_ok=True); record = folder / BASES
-    told = json.loads(record.read_text(encoding='utf-8')) if record.is_file() else {'schemaVersion': 1, 'kind': BASES_KIND, 'base': base, 'pictures': {}}
+    repo = Path(repo)
+    require((repo / companion).is_dir() and (repo / base).is_dir(), f'{companion} and {base} are both packs of {repo}')
+    folder = repo / 'sources' / companion; folder.mkdir(parents=True, exist_ok=True); record = folder / BASES
+    told = json.loads(record.read_text(encoding='utf-8-sig')) if record.is_file() else {'schemaVersion': 1, 'kind': BASES_KIND, 'base': base, 'pictures': {}}
     require(told.get('kind') == BASES_KIND and told.get('base') == base, f'{record} is not the bases record of {companion} over {base}')
     for name in names:
         made = [path for path in (repo / companion).iterdir() if path.stem.lower() == name.lower() and path.suffix.lower() in PICTURES]
@@ -269,7 +275,7 @@ def companion_problems(repo, companion, base):
             if path.suffix.lower() in PICTURES:
                 held.setdefault(pack, {}).setdefault(path.stem.lower(), []).append(path)
     shared = sorted(set(held.get(companion, {})) & set(held.get(base, {})))
-    pictures = json.loads(record.read_text(encoding='utf-8'))['pictures'] if record.is_file() else {}
+    pictures = json.loads(record.read_text(encoding='utf-8-sig'))['pictures'] if record.is_file() else {}
     for name in shared:
         row = pictures.get(name)
         now = {path.name: _sha(path) for path in held[base][name]}
@@ -284,8 +290,13 @@ def companion_problems(repo, companion, base):
     return told
 
 
+def in_scope(repo):
+    """Every pack folder of `repo` outside the plan's scope exclusions."""
+    return [path.name for path in sorted(Path(repo).glob('srn_*')) if path.is_dir() and path.name not in OUT_OF_SCOPE]
+
+
 def default_packs(repo):
-    return [path.name for path in sorted(Path(repo).glob('srn_*')) if path.is_dir() and path.name not in OUT_OF_SCOPE and any(path.glob('*.mtr'))]
+    return [name for name in in_scope(repo) if any((Path(repo) / name).glob('*.mtr'))]
 
 
 def run(repo, packs=None, only=None, full=(), stock=None, models=True):
@@ -294,14 +305,17 @@ def run(repo, packs=None, only=None, full=(), stock=None, models=True):
     require(not missing, 'No such pack: ' + ', '.join(missing))  # a misspelt --pack would check nothing and pass
     full = {name.lower() for name in full}; index = picture_index(repo, stock); problems = []; materials = 0; drawn = set()
     chosen = [path for pack in packs for path in sorted((repo / pack).glob('*.mtr')) if only is None or path.stem.lower() in only]
-    theirs = envkit_materials(repo, {path.stem.lower() for path in chosen}); excused = exceptions(repo); used = set(); notes = []
+    # Every pack's materials, not only those chosen: a lights-out or halo variant checked alone (`--only`) is still
+    # envkit's when the material whose maps it names is.
+    every = {path.stem.lower() for pack in in_scope(repo) for path in (repo / pack).glob('*.mtr')} | {path.stem.lower() for path in chosen}
+    theirs = envkit_materials(repo, every); excused = exceptions(repo); used = set(); notes = []; sized = set()
     for path in chosen:
         materials += 1; drawn.add(path.stem.lower())
         # A lights-out or halo material (`<name>_o`, `<name>_h`) is swapped in by script and drawn by no model: it is
         # envkit's when the maps it names are those of a material envkit's models draw.
         stems = {path.stem.lower()} | {next((texture[:-2] for one in MAPS if texture.endswith(one)), texture)
                                        for texture in material_textures(path.read_text(encoding='latin-1')).values()}
-        for one in material_problems(path, index, full, envkit=bool(stems & theirs)):
+        for one in material_problems(path, index, full, envkit=bool(stems & theirs), sized=sized):
             if one.startswith(SIZE) and path.stem.lower() in excused:
                 used.add(path.stem.lower())
             elif one.startswith(NOTE):
@@ -309,20 +323,20 @@ def run(repo, packs=None, only=None, full=(), stock=None, models=True):
             else:
                 problems.append(one[len(SIZE):] if one.startswith(SIZE) else one)
     checked = {path.stem.lower() for path in chosen}
-    problems += [f'{EXCEPTIONS}: {name} keeps its maps within their rule now; take it off the list' for name in sorted((set(excused) & checked) - used)]
+    # Stale only where a size rule was applied and passed: a map given --full, or one that is no standard DDS, was not sized.
+    problems += [f'{EXCEPTIONS}: {name} keeps its maps within their rule now; take it off the list' for name in sorted((set(excused) & checked & sized) - used)]
     if used:
         notes.append(f'{len(used)} materials keep oversized maps on the exception list ({EXCEPTIONS})')
     pairs = overlays(repo)
     left = 0
     if models:
-        companions = {top: under for top, under in pairs}
-        searched = sorted(set(packs) | {companions[pack] for pack in packs if pack in companions})
-        found, left = model_problems(repo, searched, drawn)
+        found, left = model_problems(repo, in_scope(repo), drawn)
         problems += [f'{model}: {one}' for model, lines in sorted(found.items()) for one in lines]
     for top, under in pairs:
-        if top in packs:
+        if top in packs or under in packs:  # a base picture edited after its companion was built is the base's change
             problems += companion_problems(repo, top, under)
-    return {'packs': packs, 'materials': materials, 'envkitMaterials': len(theirs), 'compiledModelsLeft': left, 'problems': problems, 'notes': notes}
+    problems = list(dict.fromkeys(problems)); notes = list(dict.fromkeys(notes))  # a map several materials name is told once
+    return {'packs': packs, 'materials': materials, 'envkitMaterials': len(theirs & checked), 'compiledModelsLeft': left, 'problems': problems, 'notes': notes}
 
 
 def main(argv=None):

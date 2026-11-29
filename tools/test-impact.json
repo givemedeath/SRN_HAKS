@@ -6650,7 +6650,8 @@
     "tools/pbr/check.py": [
       "srn_body_tex",
       "srn_parts",
-      "srn_skybox"
+      "srn_skybox",
+      "srn_t_common"
     ],
     "tools/pbr/inventory.py": [
       "srn_2da",
@@ -6665,7 +6666,8 @@
     ],
     "tools/pbr/test_check.py": [
       "srn_door",
-      "srn_placeable"
+      "srn_placeable",
+      "srn_t_srx01"
     ],
     "tools/pbr/test_inventory.py": [
       "srn_2da"
