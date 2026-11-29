@@ -1,0 +1,68 @@
+# PBR upfit plan
+
+User-approved 2026-11-28. This is the copy agents follow; the reader's copy is the plan doc linked from the PR.
+Later user directions supersede this file; record them here when they land.
+
+## Goal
+
+Give what players see a NWN:EE material (`.mtr`) with normal and roughness maps, for three goals the user named
+together: one consistent look across old and new content, surfaces that respond to night lighting, and one
+material standard every kit emits.
+
+## Scope
+
+| In scope | Models |
+| --- | --- |
+| Tile models used by `srx01.set` and `srx02.set`, in whatever pack they live | 2,286 |
+| Placeables listed in `srn_2da/placeables.2da` (`srn_placeable`), plus unlisted models a listed one depends on | 4,721 |
+| `srn_envprop` props without a material | 178 total, most done |
+| Doors (`srn_door`) and weapons (`srn_weapon`) | 273 |
+
+Out of scope: tile packs the srx sets do not use (srx01 and srx02 replace every other tileset), unlisted
+placeables nothing depends on, armorkit outfits and accessories (armorkit owns their bakes), the locked c8
+bodies, heads, and stock content.
+
+## Map standard
+
+- One `.mtr` per texture, named like it. `renderhint NormalAndSpecMapped`; `Metallicness` set per material kind.
+- `texture0` the colour map, de-lit: painted shadows and highlights removed. A de-lit texture is a new version;
+  the original stays unchanged.
+- `texture1` normal map and `texture3` greyscale roughness at half the colour resolution, capped at 1K. Full
+  resolution only where a review asks for it. Height (`texture4`) only for relief visible at walking distance;
+  glow (`texture5`) by the existing envkit rules.
+- PLT textures keep their channels; the material carries only the extra maps.
+- Two tiers. Generated: maps derived from the de-lit colour map by script, for background props and tile
+  filler; one family-level review, no per-item look. Baked: a local image-to-normal model on the shared ComfyUI,
+  reviewed per family, with Codex redraws only where it fails; for street floors and walls at eye level, doors,
+  weapons and props players stand next to.
+
+## Packs
+
+The pinned builder (`nwn_erf`, neverwinter.nim 2.1.2) refuses an ERF past 2 GiB. Phase 0 tests whether the
+client reads past it (`tools/pbr/pack_limit_probe.py`). If it does and the builder change lands as its own PR
+with that evidence, packs may grow to about 3.8 GiB. Otherwise packs split; splits are acceptable.
+
+## Phases
+
+Each gate is the user's approval.
+
+0. **Pack test and tooling**, alongside current work: the client probe (done: 2 GiB holds), a split plan, a map generator,
+   an `.mtr` writer, and UV, tangent and budget checks. Gate: a split plan
+   approved. After the tooling lands, new envkit, tilekit and itemkit output ships with materials.
+1. **Pilot**: one srx01 outdoor street family and 10 `srn_placeable` props across metal, glass, plastic and lit,
+   both tiers; record a baseline in a busy srx01 area. Gate: day and night look approved; frame time within 10%
+   of baseline on the user's PC; under 3 GB of textures in that area.
+2. **srx01 tiles**, outdoor families first. Gate: each family approved in the client.
+3. **srx02 tiles** after srx02 release D merges (both edit the same textures), then the caves. Gate: each family.
+4. **Placeables**, metal, glass, wet and lit props first. Gate: each family.
+5. **Doors and weapons**, baked tier.
+
+## Checks per family
+
+- Every `.mtr` resolves its textures; normal lengths and roughness ranges within the parts pipeline's limits;
+  UVs and tangents present; no map above its resolution budget. A model that fails stays on its colour map.
+- The built pack is under its limit, measured after the build.
+- Static before and after renders at the four-thread preview setting.
+- A short client run at day and night, at eye level and the normal camera: keyholing off, frame limiter on,
+  fog clip 9999.
+- Frame time within 10% and textures under 3 GB in the busiest test area.
