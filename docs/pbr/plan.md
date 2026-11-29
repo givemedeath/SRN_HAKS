@@ -72,6 +72,15 @@ A material spec's `delight` (0-1) takes the painted light and shade out of a tex
 texture's mean, held between half and twice. Fine detail and the mean colour stay, and empty (black or transparent)
 atlas space is ignored. The pilot settles the default strength per family; 0.6 is the starting value.
 
+## Baked relief
+
+`tilekit bake` estimates a texture's normal map with MoGe-2 (`moge_2_vitl_normal_fp16`, already installed with
+ComfyUI's own geometry nodes) on the shared ComfyUI. A spec texture with `baked: true` then takes that relief, with
+`bakedDetail` (default 0.35) of the brightness-guessed fine relief laid over it (`tilekit material --baked FOLDER`).
+First run, 2026-11-28, on three placeable textures: the model finds panels, frames and slats and leaves painted
+patterns (camouflage, stains) flat, where the guess embosses them. It misses rivets and grain, which the detail share
+restores. The bake took under a minute for all three.
+
 ## Compiled placeables
 
 Phase 0 probe, 2026-11-28 (`tools/pbr/tangent_probe.py`): two of `srn_placeable`'s compiled-only models

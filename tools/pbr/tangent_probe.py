@@ -76,6 +76,7 @@ def main(argv=None):
     parser.add_argument('--nwn-root', required=True)
     parser.add_argument('--model', action='append', required=True)
     parser.add_argument('--relief', type=float, default=6.0)
+    parser.add_argument('--materials', type=Path, help='materials built already (`tilekit material`): used for the textures they cover instead of a test material')
     parser.add_argument('--run', action='store_true')
     parser.add_argument('--wait', type=float, default=1800.0, help='seconds to wait for another client to close')
     args = parser.parse_args(argv)
@@ -102,6 +103,15 @@ def main(argv=None):
         made_for = []
         for texture in textures:
             import numpy as np
+            if args.materials and (args.materials / f'{texture}.mtr').is_file():
+                written = [path.name for path in sorted(args.materials.iterdir()) if path.name.lower() == f'{texture}.mtr'
+                           or re.fullmatch(re.escape(texture) + r'(_[nsri])?\.dds', path.name.lower())]
+                for name in written:
+                    shutil.copyfile(args.materials / name, maps / name)
+                if (maps / f'{texture}.tga').exists() and (maps / f'{texture}.dds').exists():
+                    (maps / f'{texture}.tga').unlink()
+                made_for.append({'texture': texture, 'built': str(args.materials), 'written': written})
+                continue
             old = np.asarray(material.current(repo, texture, packs=(PACK,)).convert('RGBA'))
             height, width = old.shape[:2]
             made = material.make(old, {'route': 'upscale', 'size': [fitted(width), fitted(height)], 'relief': args.relief, 'roughness': 0.45})
