@@ -57,6 +57,8 @@ PUSH_SPREAD = 4  # rings of neighbours a vertex pushed out carries with it, fadi
 PUSH_SAMPLES = 200000  # points spread over an outfit part a vertex inside it is set outside past the nearest of (`pushed_out`)
 ARM_UNDER = 0.1 # metres below the shoulder joint an arm moves the body wholly again: the underarm
 PELVIS_FRONT = 1.0 # the share of the front panels the pelvis takes at the hip joints, from none at the waist (`follow`)
+PELVIS_BACK = 1.0  # and of the back panels: on the torso, the Human female's seat showed through them standing
+STANDOFF = {'pelvis': 0.035}  # metres a jacket stands at least off an outfit's part at rest (`pushed_out`): the female idle sways the hips
 THIGH_HEM = 1.0  # the share of the front hem that follows its side's thigh (`follow`): followed by the torso alone it
 # went through the thighs sitting and crouching (user, 2026-11-28: "fix the hem on the legs")
 THIGH_TOP = 0.06  # metres over the hip joints a front panel starts to follow the thigh: from 0.12 the panels between waist and hips folded into the trousers crouching
@@ -457,7 +459,8 @@ def follow(vertices, faces, there, height, region):
     # in front the pelvis takes the panels wholly by the hip joints (`PELVIS_FRONT`): there the torso's lean and the
     # thighs' lift crouching, blended, drew the panels in through the trousers
     hips = float(there['hips'][2])
-    share = np.maximum(share, PELVIS_FRONT * front * np.clip((waist - z) / max(waist - hips, 1e-6), 0.0, 1.0)) * allowance['trunk']
+    around = PELVIS_FRONT * front + PELVIS_BACK * (1.0 - front)
+    share = np.maximum(share, around * np.clip((waist - z) / max(waist - hips, 1e-6), 0.0, 1.0)) * allowance['trunk']
     weight *= 1.0 - share
     weight[names.index('pelvis')] += share
     # the front panels below `THIGH_TOP` over the hips take a share of their side's thigh, growing to `THIGH_HEM` at
@@ -471,23 +474,33 @@ def follow(vertices, faces, there, height, region):
     return weight
 
 
-def pushed_out(vertices, parts, names, gap, faces=None, samples=PUSH_SAMPLES, rng=None):
+def pushed_out(vertices, parts, names, gap, faces=None, standoff=None, samples=PUSH_SAMPLES, rng=None):
     """(vertices, count): each vertex inside one of the closed parts `names` set `gap` outside it, past the nearest
     point of its surface: `repose.fit` widens round each bone by rings, and under the arms, between the torso's
-    rings and the arm's, 197 vertices of the street jacket were still inside the shirt at rest."""
+    rings and the arm's, 197 vertices of the street jacket were still inside the shirt at rest. With `standoff` =
+    {name: metres}, a vertex outside that part but nearer than that is set out to it too."""
     vertices = np.asarray(vertices, float).copy()
     rng = np.random.default_rng(0) if rng is None else rng
     count = 0
     for name in names:
         part_v, part_f = (np.asarray(item) for item in parts[name])
-        held = np.flatnonzero(inside(vertices, parts, [name]))
+        within = inside(vertices, parts, [name])
+        held = np.flatnonzero(within)
+        keep = (standoff or {}).get(name, 0.0)
+        surface_points = repose.surface(part_v.astype(float), part_f.astype(int), samples, rng)
+        move = np.zeros_like(vertices)
+        if len(held):
+            _, nearest = scipy.spatial.cKDTree(surface_points).query(vertices[held])
+            way = surface_points[nearest] - vertices[held]
+            move[held] = way + way / np.maximum(np.linalg.norm(way, axis=1, keepdims=True), 1e-9) * max(gap, keep)
+        if keep > 0:
+            distance, nearest = scipy.spatial.cKDTree(surface_points).query(vertices, distance_upper_bound=keep)
+            close = np.flatnonzero(np.isfinite(distance) & ~within)
+            way = vertices[close] - surface_points[nearest[close]]
+            move[close] = way / np.maximum(np.linalg.norm(way, axis=1, keepdims=True), 1e-9) * (keep - distance[close])[:, None]
+            held = np.union1d(held, close)
         if not len(held):
             continue
-        surface_points = repose.surface(part_v.astype(float), part_f.astype(int), samples, rng)
-        _, nearest = scipy.spatial.cKDTree(surface_points).query(vertices[held])
-        way = surface_points[nearest] - vertices[held]
-        move = np.zeros_like(vertices)
-        move[held] = way + way / np.maximum(np.linalg.norm(way, axis=1, keepdims=True), 1e-9) * gap
         if faces is not None:
             # spread over the vertices round them, fading, each keeping the larger move: one vertex pushed alone
             # left a spike the clips stretched 91 times
@@ -526,7 +539,7 @@ def fitted(vertices, faces, cuffs, frames, parts, clearance=CLEARANCE):
         record[side] = round(float(stretch), 4)
     weight = follow_(out)
     widened, grown = repose.fit(out, weight, there, parts, clearance)
-    widened, pushed = pushed_out(widened, parts, [name for name in UNDER if name in parts], clearance / 2, faces)
+    widened, pushed = pushed_out(widened, parts, [name for name in UNDER if name in parts], clearance / 2, faces, STANDOFF)
     return widened, follow_(widened), there, {'sleeveStretch': record, 'widened': {k: list(v) for k, v in grown.items()}, 'pushedOut': pushed,
                                              'regions': {name: int((region == value).sum()) for name, value in
                                                          (('sleeveL', SLEEVE['l']), ('sleeveR', SLEEVE['r']), ('low', LOW), ('high', HIGH))}}

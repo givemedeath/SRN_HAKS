@@ -96,6 +96,13 @@ class PushedOutTest(unittest.TestCase):
         self.assertEqual(count, 1)
         self.assertAlmostEqual(out[0, 0], 0.11, delta=0.004)
         np.testing.assert_allclose(out[1], vertices[1])
+        # with a stand-off, one outside but nearer than it is set out to it, and one inside goes out to it too
+        near = np.array([[0.11, 0.0, 0.0], [0.09, 0.0, 0.0], [0.3, 0.0, 0.0]])
+        out, count = robe.pushed_out(near, {'pelvis': (corners, faces)}, ['pelvis'], 0.01, standoff={'pelvis': 0.03}, samples=20000)
+        self.assertEqual(count, 2)
+        self.assertAlmostEqual(out[0, 0], 0.13, delta=0.004)
+        self.assertAlmostEqual(out[1, 0], 0.13, delta=0.004)
+        np.testing.assert_allclose(out[2], near[2])
 
 
 class FollowTest(unittest.TestCase):
