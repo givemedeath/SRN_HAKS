@@ -516,6 +516,11 @@ if ((Test-Path -LiteralPath $partsRegistryPath -PathType Leaf) -or (Test-Path -L
     catch { Add-ValidationError "Armor parts validation failed: $($_.Exception.Message)" }
 }
 
+# Merge conflict markers in a tracked text file: a merge committed with its conflict left in (PR 211, 2026-11-29: CI
+# durations pushed with markers when the script resolving them failed). git grep reads the index's text files only.
+$conflicted = @(& git -C $repoRoot grep -I -n -E '^(<<<<<<<|>>>>>>>)( |$)' 2>$null)
+foreach ($line in $conflicted) { Add-ValidationError "Merge conflict marker left in $line" }
+
 if ($errors.Count -gt 0) {
     foreach ($validationError in $errors) { Write-Error $validationError -ErrorAction Continue }
     throw "Repository validation failed with $($errors.Count) error(s)."

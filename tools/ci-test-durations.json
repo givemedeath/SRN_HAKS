@@ -375,6 +375,6 @@
   "tools/tilekit/test_walk.py": 0.5,
   "tools/pbr/test_inventory.py": 0.05,
   "tools/tilekit/test_baked.py": 0.3,
-  "tools/pbr/test_check.py": 0.15
+  "tools/pbr/test_check.py": 0.3
  }
 }

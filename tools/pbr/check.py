@@ -2,9 +2,11 @@
 
 For every material file (`.mtr`) of the packs checked:
 - each texture it names is a picture some pack holds (or the base game, given `--stock`);
-- its maps (`_n` relief, `_s` shine, `_r` roughness, `_i` glow) are standard DDS with their mip chain (at most two levels short of one pixel), at most
-  half their colour picture's size (64 at least) and 1K a side, unless the texture is named `--full` (a review asked
-  for full resolution);
+- its maps (`_n` relief, `_s` shine, `_r` roughness, `_i` glow) are standard DDS with their mip chain (at most two levels short of one pixel), within the
+  size rule of the tool that made them: the plan's (half their colour picture's size, 64 at least, 1K a side) for PBR
+  work, envkit's own approved one (half, 256 at least, a 4096 relief whole) for a material a model envkit made draws (the
+  additions catalog says which). A texture named `--full` (a review asked for full resolution) is not held to it, and a
+  material on the exception list (docs/pbr/check-exceptions.json, each with why and when it is fixed) is noted instead;
 - its relief map holds unit vectors that lean nowhere as a whole; a roughness map that is mostly a mirror is noted for
   review (glass, chrome and polished floors are meant to be);
 - every uncompiled model (or tile source) whose rendered mesh with faces draws it has texture coordinates on that mesh. A compiled model
@@ -38,7 +40,10 @@ NORMAL_SPILL = 0.01    # share of relief texels allowed to be longer than unit (
 NORMAL_LEAN = 0.15     # mean x or y a relief map may lean as a whole
 MIRROR = 0.05          # roughness below which a surface is a mirror
 MIRROR_SHARE = 0.5     # share of a roughness map allowed below MIRROR (glass and chrome are given --full or reviewed)
+SIZE = 'size: '        # marks a size problem inside `material_problems`, which the exception list can excuse
 NOTE = 'note: '        # a finding a reviewer looks at, which does not fail the check
+EXCEPTIONS = 'docs/pbr/check-exceptions.json'  # materials whose map sizes are known to break their rule, each with why and when it is fixed
+EXCEPTIONS_KIND = 'pbr-check-exceptions'
 BASES = 'bases.json'
 BASES_KIND = 'pbr-companion-bases'
 
@@ -127,8 +132,49 @@ def _size(paths, pack):
     return None
 
 
-def material_problems(path, index, full=()):
-    """What is wrong with one material file and the maps it names."""
+def envkit_limit(suffix, colour):
+    """(width, height) envkit makes a map at (`envkit.convert.relief_size`, user-approved): half its colour picture, 256 at
+    least, and a 4096 picture's relief at 4096 ("full 4K normals", 2026-11-17)."""
+    return tuple(side if suffix == '_n' and side >= 4096 else max(side // 2, 256) for side in colour)
+
+
+def plan_limit(colour):
+    """(width, height) the PBR plan makes a map at: half its colour picture, 64 at least, 1K at most."""
+    return tuple(min(max(side // 2, 64), MAP_SIDE) for side in colour)
+
+
+def envkit_materials(repo, names):
+    """The materials of `names` that a model envkit made draws: every model the additions catalog
+    (docs/additions/catalog.json) says envkit made, placeables and tile groups, read for the names it draws. A name
+    prefix alone is not trusted (user, 2026-11-29)."""
+    from tools.pbr.inventory import model_textures
+    repo = Path(repo); names = set(names); found = set(); listed = repo / 'docs' / 'additions' / 'catalog.json'
+    if not listed.is_file():
+        return found
+    catalog = json.loads(listed.read_text(encoding='utf-8-sig'))
+    entries = [(one['pack'], [one['model']]) for one in catalog.get('placeables', []) if one.get('madeBy') == 'envkit']
+    entries += [(one['pack'], one['models']) for one in catalog.get('tileGroups', []) if one.get('madeBy') == 'envkit']
+    for pack, models in entries:
+        for model in models:
+            path = repo / pack / f'{model.lower()}.mdl'
+            if path.is_file():
+                found |= set(model_textures(repo, path, names)[0]) & names
+    return found
+
+
+def exceptions(repo):
+    """{material: why} of the size exception list (docs/pbr/check-exceptions.json); {} without one."""
+    path = Path(repo) / EXCEPTIONS
+    if not path.is_file():
+        return {}
+    told = json.loads(path.read_text(encoding='utf-8'))
+    require(told.get('kind') == EXCEPTIONS_KIND and isinstance(told.get('sizes'), dict), f'{EXCEPTIONS} is not a {EXCEPTIONS_KIND} record')
+    return {name.lower(): why for name, why in told['sizes'].items()}
+
+
+def material_problems(path, index, full=(), envkit=False):
+    """What is wrong with one material file and the maps it names. envkit: the material is envkit's, whose maps are
+    judged by envkit's own approved sizes (`envkit_limit`) instead of the plan's (`plan_limit`)."""
     path = Path(path); name = path.stem.lower(); told = []
     named = material_textures(path.read_text(encoding='latin-1'))
     if 0 not in named:
@@ -151,9 +197,12 @@ def material_problems(path, index, full=()):
         if levels < pictures.whole_chain(width, height) - 2:
             told.append(f'{mapped.parent.name}/{mapped.name}: {levels} mip levels of {pictures.whole_chain(width, height)}; a map without its chain draws black')
         if name not in full and texture[:-2] not in full:
-            limit = (min(max(colour[0] // 2, 64), MAP_SIDE), min(max(colour[1] // 2, 64), MAP_SIDE)) if colour else (MAP_SIDE, MAP_SIDE)
+            if envkit:
+                limit, rule = (envkit_limit(suffix, colour) if colour else (4096, 4096)), "envkit's: half its colour, 256 at least, a 4096 relief whole"
+            else:
+                limit, rule = (plan_limit(colour) if colour else (MAP_SIDE, MAP_SIDE)), 'half its colour, 64 at least, 1K at most'
             if width > limit[0] or height > limit[1]:
-                told.append(f'{mapped.parent.name}/{mapped.name}: {width}x{height}, above its {limit[0]}x{limit[1]} (half its colour, 1K at most)')
+                told.append(f'{SIZE}{mapped.parent.name}/{mapped.name}: {width}x{height}, above its {limit[0]}x{limit[1]} ({rule})')
         try:  # a map cut short is one problem of this material, not the end of the whole check
             if suffix == '_n':
                 told += [f'{mapped.parent.name}/{one}' for one in normal_problems(mapped)] if code == 'ATI2' else [f'{mapped.parent.name}/{mapped.name}: a relief map is ATI2 ({code})']
@@ -244,13 +293,25 @@ def run(repo, packs=None, only=None, full=(), stock=None, models=True):
     missing = [pack for pack in packs if not (repo / pack).is_dir()]
     require(not missing, 'No such pack: ' + ', '.join(missing))  # a misspelt --pack would check nothing and pass
     full = {name.lower() for name in full}; index = picture_index(repo, stock); problems = []; materials = 0; drawn = set()
-    for pack in packs:
-        for path in sorted((repo / pack).glob('*.mtr')):
-            if only is not None and path.stem.lower() not in only:
-                continue
-            materials += 1; drawn.add(path.stem.lower())
-            problems += material_problems(path, index, full)
-    notes = [one[len(NOTE):] for one in problems if one.startswith(NOTE)]; problems = [one for one in problems if not one.startswith(NOTE)]
+    chosen = [path for pack in packs for path in sorted((repo / pack).glob('*.mtr')) if only is None or path.stem.lower() in only]
+    theirs = envkit_materials(repo, {path.stem.lower() for path in chosen}); excused = exceptions(repo); used = set(); notes = []
+    for path in chosen:
+        materials += 1; drawn.add(path.stem.lower())
+        # A lights-out or halo material (`<name>_o`, `<name>_h`) is swapped in by script and drawn by no model: it is
+        # envkit's when the maps it names are those of a material envkit's models draw.
+        stems = {path.stem.lower()} | {next((texture[:-2] for one in MAPS if texture.endswith(one)), texture)
+                                       for texture in material_textures(path.read_text(encoding='latin-1')).values()}
+        for one in material_problems(path, index, full, envkit=bool(stems & theirs)):
+            if one.startswith(SIZE) and path.stem.lower() in excused:
+                used.add(path.stem.lower())
+            elif one.startswith(NOTE):
+                notes.append(one[len(NOTE):])
+            else:
+                problems.append(one[len(SIZE):] if one.startswith(SIZE) else one)
+    checked = {path.stem.lower() for path in chosen}
+    problems += [f'{EXCEPTIONS}: {name} keeps its maps within their rule now; take it off the list' for name in sorted((set(excused) & checked) - used)]
+    if used:
+        notes.append(f'{len(used)} materials keep oversized maps on the exception list ({EXCEPTIONS})')
     pairs = overlays(repo)
     left = 0
     if models:
@@ -261,7 +322,7 @@ def run(repo, packs=None, only=None, full=(), stock=None, models=True):
     for top, under in pairs:
         if top in packs:
             problems += companion_problems(repo, top, under)
-    return {'packs': packs, 'materials': materials, 'compiledModelsLeft': left, 'problems': problems, 'notes': notes}
+    return {'packs': packs, 'materials': materials, 'envkitMaterials': len(theirs), 'compiledModelsLeft': left, 'problems': problems, 'notes': notes}
 
 
 def main(argv=None):

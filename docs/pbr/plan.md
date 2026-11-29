@@ -138,6 +138,15 @@ weapon jobs run. Older weapons are done in Phase 5.
 - No frame-time or texture-memory numbers yet: the pilot records the baseline.
 - Itemkit writes no materials (see New weapons).
 
+## Guards
+
+A confirmed mistake gets an automatic guard (user rule), recorded here.
+
+| Mistake | Guard |
+| --- | --- |
+| A merge was committed and pushed with conflict markers in `tools/ci-test-durations.json` when the script resolving them failed (PR #211, 2026-11-29) | `Test-Repository.ps1` fails on a conflict marker in any tracked text file; a commit never follows a step whose result was not checked |
+| The compiled-tile digest reads the companion's materials, but the tile reviews do not load the companion | When the pilot registers `srn_placeable_pbr`, it joins `tilekit.review.HAKS` in the same change, with a test that every registered pack in `compiled.BORROW` is one the reviews load |
+
 ## Phases
 
 Each gate is the user's approval.
@@ -161,11 +170,22 @@ review gave full-resolution maps is named with `--full`. A companion's build cal
 picture it writes over its base's, so a base picture changed later is caught. Compiled tiles stay pinned to the
 materials they were compiled with by `tilekit.compiled.check`, which now reads the companion's materials too.
 
-First run over every in-scope pack with materials (2026-11-28, 1,304 materials, 80 s): 597 problems, all in work
-already shipped. 478 maps are above half their colour picture's size (110 at 2048); 100 meshes in 12 srx tile models
-(`srn_t_fcx01`) draw `gris3` with no texture coordinates; `srn_placeable` has 8 maps that are not standard DDS, 11
-texture names no pack holds and 2 materials with no colour picture. They are fixed when their family comes up, not
-before.
+Map sizes follow the rule of the tool that made them (user, 2026-11-29): the plan's (half the colour picture, 64 at
+least, 1K at most) for PBR work; envkit's approved one (half, 256 at least, a 4096 building's relief whole) for a
+material a model envkit made draws. The additions catalog (`docs/additions/catalog.json`, `madeBy: envkit`) says
+which; an `ek_` name alone does not. Envkit's lights-out and halo materials count with the material whose maps they
+name.
+
+`docs/pbr/check-exceptions.json` lists materials whose maps are known to break their rule, each with why and when it
+is fixed. The check notes them instead of failing, and fails an entry once its maps keep the rule. It holds the 183
+MDRNEE materials (PR #32, `m3_`) whose maps are at full colour size, 178 MiB: they are shrunk to the plan's rule in
+the placeables phase, family by family with a before-and-after look, saving about 130 MiB in `srn_placeable`.
+
+Run over every in-scope pack (2026-11-29, 1,353 materials): 19 problems left, all in work already shipped and each
+fixed when its phase reaches it (user, 2026-11-29). In the placeables phase: `srn_placeable`'s 8 maps in BioWare's own
+DDS format, 11 texture names no pack holds and 2 materials with no colour picture. In the srx01 tile phase (or the
+pilot, if its family uses them): 100 meshes in 12 tile models (`srn_t_fcx01`) that draw `gris3` with no texture
+coordinates.
 
 - `tools.pbr.check` passes for the family's materials. A model that fails stays on its colour map.
 - The built pack is under its limit, measured after the build.

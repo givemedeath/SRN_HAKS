@@ -104,6 +104,27 @@ class CheckTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'names its Pack and Over'):
             check.overlays(self.repo)
 
+    def test_envkit_materials_keep_envkits_sizes(self):
+        tga(self.pack / 'ek_box.tga', 256, 256); material(self.pack, 'ek_box'); maps(self.pack, 'ek_box', 256)
+        (self.pack / 'ek_box.mdl').write_text('newmodel ek_box\nnode trimesh lid\n  bitmap ek_box\n  verts 3\n    0 0 0\n    1 0 0\n    0 1 0\n'
+                                                '  faces 1\n    0 1 2 1 0 0 0 0\n  tverts 1\n    0 0 0\nendnode\ndonemodel ek_box\n', encoding='ascii')
+        self.assertTrue(any('above its 128x128' in one for one in self.problems()))      # the plan's rule: half, so 128
+        catalog = self.repo / 'docs' / 'additions'; catalog.mkdir(parents=True)
+        (catalog / 'catalog.json').write_text(json.dumps({'placeables': [{'model': 'ek_box', 'pack': 'srn_placeable', 'madeBy': 'envkit'}], 'tileGroups': []}), encoding='utf-8')
+        self.assertEqual(self.problems(), [])                                              # envkit's: 256 at least
+        self.assertEqual(check.envkit_limit('_n', (4096, 4096)), (4096, 4096))
+        self.assertEqual(check.envkit_limit('_s', (4096, 4096)), (2048, 2048))
+
+    def test_the_exception_list_excuses_sizes_and_must_stay_current(self):
+        tga(self.pack / 'crate.tga', 128, 128); material(self.pack, 'crate'); maps(self.pack, 'crate', 128)
+        listed = self.repo / 'docs' / 'pbr'; listed.mkdir(parents=True)
+        (listed / 'check-exceptions.json').write_text(json.dumps({'kind': check.EXCEPTIONS_KIND, 'sizes': {'crate': 'test'}}), encoding='utf-8')
+        told = check.run(self.repo, ['srn_placeable'])
+        self.assertEqual(told['problems'], [])
+        self.assertTrue(any('exception list' in one for one in told['notes']))
+        maps(self.pack, 'crate', 64)                                                       # shrunk: the entry has to go
+        self.assertIn('take it off the list', self.problems()[0])
+
     def test_a_companion_picture_must_be_made_from_the_base_as_it_is(self):
         top = self.repo / 'srn_placeable_pbr'; top.mkdir()
         (self.repo / 'hakbuilder.json').write_text(json.dumps({'HakList': [], 'Overlays': [{'Pack': 'srn_placeable_pbr', 'Over': 'srn_placeable'}]}), encoding='utf-8')
