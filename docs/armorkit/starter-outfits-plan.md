@@ -626,6 +626,15 @@ J1 done: brief `street-casual-jacket`, reference v1 image-1 (v2's wider-arm word
 degrees and added grey cloth), geometry attempt 1 (Pixal3D, 243 s), export 1 at 173,524 faces as an open
 shell (no `--fill`: a solid would close the open front; solidity 0.011), appearance 1.
 
+J2 to J4 done on the Human male, 2026-11-28: robe-8 (`robe.py`, built `--over srn_parts=3010`) approved by the user in
+the client as "good enough", after rounds on the user's notes: riding high at the neck and shoulders (seated from
+the median shoulder gap), the robe coloured apart from the outfit in reviews, the hem off the thighs, then the hem
+on the legs sitting and crouching. Its weights: sleeves follow the arms and the body the torso (`regions`, `allowed`,
+each bone fading 20 cm past its part); an arm moves the body only from 3 cm outboard of its shoulder joint and under
+the arm; below the waist the front and side panels go to the pelvis and toward the hem to their thigh; vertices still
+inside the outfit at rest are pushed out. Offline over 3010: 2.3% of the jacket inside the outfit standing, 7.0% arms
+up, 4.1% crouching; worst stretch 30 times on short underarm edges, 99.9th percentile 10.9. Next: step J5.
+
 The risk is stated plainly: the one robe built here, the trial's workwear, measured a worst stretch of 26.4
 times and 16.7 cm of penetration walking when its review was rerun on fixed code (docs/robes/results.md), and
 was approved in the client all the same. A jacket is shorter than that outfit and has no legs, which is the
