@@ -31,6 +31,11 @@ class RedrawFixture(unittest.TestCase):
 
 
 class RedrawTests(RedrawFixture):
+    def test_textures_may_name_their_own_seed(self):  # the sewers' seven bricks all had the same damage
+        self.assertEqual(redraw.seeds({'textures': {'a': {'seed': 5}, 'b': {}}}), {'a': 5})
+        with self.assertRaises(ValueError):
+            redraw.seeds({'textures': {'a': {'seed': '5'}}})
+
     def test_a_banded_reference_keeps_the_bands_and_loses_the_pattern(self):
         old = np.zeros((8, 8, 3), np.uint8); old[:4, ::2] = 200; old[4:] = 60
         made = redraw.banded(old)

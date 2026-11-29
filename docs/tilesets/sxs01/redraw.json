@@ -5,7 +5,7 @@
   "srn_t_sxs01",
   "srn_t_common"
  ],
- "note": "Steamworks' brick drawn again damaged and worn for the sewers (user, 2026-11-28: \"Get new picture with damaged and missing bricks\"): the scans have no missing bricks. Local Qwen on the shared ComfyUI, from the game's own picture (--stock).",
+ "note": "Steamworks' brick drawn again damaged and worn for the sewers (user, 2026-11-28: \"Get new picture with damaged and missing bricks\"): the scans have no missing bricks. Local Qwen on the shared ComfyUI, from the game's own picture (--stock). Each brick has its own seed, so their damage differs (user, 2026-11-28: \"Redraw with varied damage patterns\").",
  "textures": {
   "sxs01_wallm01": {
    "copy": "tsw01_wallm01",
@@ -14,7 +14,8 @@
    "light": "dim and cold",
    "note": "It is a plain brick wall. Old Victorian-era sewer brickwork, long neglected and badly damaged: several bricks are missing altogether, leaving dark recessed holes with broken edges; many bricks are chipped, cracked or spalled; mortar crumbles out of the joints; dark water stains and damp patches run down from the top; pale white efflorescence and a little green-black slime near the bottom. Dull, wet-looking, dim.",
    "opening": "none",
-   "tiles": true
+   "tiles": true,
+   "seed": 11
   },
   "sxs01_wall02": {
    "copy": "tsw01_wall02",
@@ -23,7 +24,8 @@
    "light": "dim and cold",
    "note": "It is a plain brick wall. Old Victorian-era sewer brickwork, long neglected and badly damaged: several bricks are missing altogether, leaving dark recessed holes with broken edges; many bricks are chipped, cracked or spalled; mortar crumbles out of the joints; dark water stains and damp patches run down from the top; pale white efflorescence and a little green-black slime near the bottom. Dull, wet-looking, dim.",
    "opening": "none",
-   "tiles": true
+   "tiles": true,
+   "seed": 28
   },
   "sxs01_wall09": {
    "copy": "tsw01_wall09",
@@ -33,7 +35,8 @@
    "note": "It is a brick wall with a band of grey cut stone blocks across the top, which stays where it is (the stone worn and stained, not broken). Old Victorian-era sewer brickwork, long neglected and badly damaged: several bricks are missing altogether, leaving dark recessed holes with broken edges; many bricks are chipped, cracked or spalled; mortar crumbles out of the joints; dark water stains and damp patches run down from the top; pale white efflorescence and a little green-black slime near the bottom. Dull, wet-looking, dim.",
    "opening": "none",
    "bands": true,
-   "tiles": true
+   "tiles": true,
+   "seed": 45
   },
   "sxs01_wall01": {
    "copy": "tsw01_wall01",
@@ -42,7 +45,8 @@
    "light": "dim and cold",
    "note": "It is a brick wall with two round metal outfall pipe openings, which stay where they are and as dark as they are. Old Victorian-era sewer brickwork, long neglected and badly damaged: several bricks are missing altogether, leaving dark recessed holes with broken edges; many bricks are chipped, cracked or spalled; mortar crumbles out of the joints; dark water stains and damp patches run down from the top; pale white efflorescence and a little green-black slime near the bottom. Dull, wet-looking, dim.",
    "opening": "none",
-   "tiles": true
+   "tiles": true,
+   "seed": 62
   },
   "sxs01_wall01a": {
    "copy": "tsw01_wall01a",
@@ -52,7 +56,8 @@
    "note": "It is a brick wall fading to near-black towards the bottom edge, which stays as dark as it is. Old Victorian-era sewer brickwork, long neglected and badly damaged: several bricks are missing altogether, leaving dark recessed holes with broken edges; many bricks are chipped, cracked or spalled; mortar crumbles out of the joints; dark water stains and damp patches run down from the top; pale white efflorescence and a little green-black slime near the bottom. Dull, wet-looking, dim.",
    "opening": "none",
    "bands": true,
-   "tiles": true
+   "tiles": true,
+   "seed": 79
   },
   "sxs01_wall02a": {
    "copy": "tsw01_wall02a",
@@ -62,7 +67,8 @@
    "note": "It is a brick wall with a band of horizontal metal pipes along the bottom, which stays where it is (the pipes rusty). Old Victorian-era sewer brickwork, long neglected and badly damaged: several bricks are missing altogether, leaving dark recessed holes with broken edges; many bricks are chipped, cracked or spalled; mortar crumbles out of the joints; dark water stains and damp patches run down from the top; pale white efflorescence and a little green-black slime near the bottom. Dull, wet-looking, dim.",
    "opening": "none",
    "bands": true,
-   "tiles": true
+   "tiles": true,
+   "seed": 96
   },
   "sxs01_pillar3": {
    "copy": "tsw01_pillar3",
@@ -72,7 +78,8 @@
    "note": "It is a brick wall with a narrow strip of dark wooden planks along the bottom, which stays where it is (the wood rotting). Old Victorian-era sewer brickwork, long neglected and badly damaged: several bricks are missing altogether, leaving dark recessed holes with broken edges; many bricks are chipped, cracked or spalled; mortar crumbles out of the joints; dark water stains and damp patches run down from the top; pale white efflorescence and a little green-black slime near the bottom. Dull, wet-looking, dim.",
    "opening": "none",
    "bands": true,
-   "tiles": true
+   "tiles": true,
+   "seed": 113
   }
  }
 }

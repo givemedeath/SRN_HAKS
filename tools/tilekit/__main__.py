@@ -119,7 +119,7 @@ def redraw_command(chosen):
     require(bool(chosen.codex) != bool(chosen.bindings), 'A redraw is drawn by --codex (the Codex CLI) or by --bindings (the local Qwen model on the shared ComfyUI)')
     if chosen.bindings:
         from tools.headkit.comfy import Client
-        run = redraw.qwen(Client(chosen.url), _json(chosen.bindings), chosen.bindings, seed=chosen.seed)
+        run = redraw.qwen(Client(chosen.url), _json(chosen.bindings), chosen.bindings, seed=chosen.seed, seeds=redraw.seeds(spec))
     else:
         run = redraw.codex(chosen.codex)
     told = redraw.redraw(spec, chosen.repo, chosen.out, run, only=chosen.only.split(',') if chosen.only else None,

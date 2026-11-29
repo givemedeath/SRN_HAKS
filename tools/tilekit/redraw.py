@@ -171,24 +171,33 @@ def codex(executable):
     return run
 
 
-def qwen(client, local, bindings, *, seed=1, deadline=2400):
+def seeds(spec):
+    """{texture: seed} for the spec's textures that name their own seed, so pictures drawn from one prompt differ
+    (user, 2026-11-28: the sewers' seven bricks all had the same damage)."""
+    found = {name: entry['seed'] for name, entry in spec['textures'].items() if 'seed' in entry}
+    require(all(isinstance(value, int) and not isinstance(value, bool) for value in found.values()), "A texture's seed is a whole number")
+    return found
+
+
+def qwen(client, local, bindings, *, seed=1, deadline=2400, seeds=None):
     """A `run` that asks the local Qwen edit model on the shared ComfyUI (envkit's reference profile), one job at a
     time through headkit.shared_comfy.slot: run(folder, text, images) leaves out.png in `folder`. The model draws a
-    square, so the pictures go in squared and what comes back is brought to the texture's shape by `redraw`."""
+    square, so the pictures go in squared and what comes back is brought to the texture's shape by `redraw`.
+    seeds: {texture: seed} in place of `seed` for those textures (`seeds`)."""
     import uuid
     from PIL import Image
     from tools.envkit import reference
     from tools.headkit import design
 
     def run(folder, text, images):
-        folder = Path(folder); token = uuid.uuid4().hex; base = f'{folder.name}-s{seed}'; sources = {}
+        folder = Path(folder); token = uuid.uuid4().hex; chosen = (seeds or {}).get(folder.name, seed); base = f'{folder.name}-s{chosen}'; sources = {}
         for index, image in enumerate(images):
             squared = folder / f'squared-{index}.png'
             with Image.open(image) as picture:
                 picture.convert('RGB').resize((SIDE, SIDE), Image.LANCZOS).save(squared)
             sources[f'reference-{index}.png'] = squared
-        graph = design.compile_design(text, [f'{design.SUBFOLDER}/{token}/{name}' for name in sources], seed, 1, f'{design.SUBFOLDER}/{token}/{base}', profile=reference.PROFILE)
-        receipt = {'schemaVersion': 1, 'kind': 'tilekit-redrawn', 'texture': folder.name, 'prompt': text, 'seed': seed, 'profile': reference.PROFILE, 'token': token,
+        graph = design.compile_design(text, [f'{design.SUBFOLDER}/{token}/{name}' for name in sources], chosen, 1, f'{design.SUBFOLDER}/{token}/{base}', profile=reference.PROFILE)
+        receipt = {'schemaVersion': 1, 'kind': 'tilekit-redrawn', 'texture': folder.name, 'prompt': text, 'seed': chosen, 'profile': reference.PROFILE, 'token': token,
                    'outputPrefix': graph['9']['inputs']['filename_prefix'], 'outputs': []}
         design._execute(client, local, bindings, graph, receipt, sources, folder, base, 1, None, queue={'deadline': deadline})
         shutil.copyfile(folder / f'{base}-b0.png', folder / 'out.png')
