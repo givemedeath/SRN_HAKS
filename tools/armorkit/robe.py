@@ -58,7 +58,8 @@ PUSH_SAMPLES = 200000  # points spread over an outfit part a vertex inside it is
 ARM_UNDER = 0.1 # metres below the shoulder joint an arm moves the body wholly again: the underarm
 PELVIS_FRONT = 1.0 # the share of the front panels the pelvis takes at the hip joints, from none at the waist (`follow`)
 PELVIS_BACK = 1.0  # and of the back panels: on the torso, the Human female's seat showed through them standing
-POSED_FIT = (('pause1', 0.5),)  # the poses a jacket is also set clear of the outfit in (`posed_fit`): the standing idle
+POSED_FIT = (('pause1', 0.5), ('getlow', 0.5), ('sit', 0.5))  # the poses a jacket is also set clear of the outfit in
+# (`posed_fit`): the standing idle, and getting low and sitting, where the Human female's thighs came through the panels
 POSED_UNDER = ('legl', 'legr')  # and the outfit's parts besides `UNDER` it stands clear of there
 STANDOFF = {'pelvis': 0.035}  # metres a jacket stands at least off an outfit's part at rest (`pushed_out`): the female idle sways the hips
 THIGH_HEM = 1.0  # the share of the front hem that follows its side's thigh (`follow`): followed by the torso alone it
