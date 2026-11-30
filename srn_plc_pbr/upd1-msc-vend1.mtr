@@ -1,0 +1,8 @@
+renderhint NormalAndSpecMapped
+
+texture0 upd1_msc_ven_4
+texture1 upd1_msc_ven_4_n
+texture2 upd1_msc_ven_4_s
+texture3 upd1_msc_ven_4_r
+texture4 null
+texture5 null
