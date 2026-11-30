@@ -6668,6 +6668,7 @@
       "srn_door",
       "srn_envprop",
       "srn_placeable",
+      "srn_plc_pbr",
       "srn_weapon"
     ],
     "tools/pbr/tangent_probe.py": [
@@ -6677,6 +6678,7 @@
     "tools/pbr/test_check.py": [
       "srn_door",
       "srn_placeable",
+      "srn_plc_pbr",
       "srn_t_srx01"
     ],
     "tools/pbr/test_inventory.py": [
@@ -6771,7 +6773,8 @@
     "tools/tilekit/compiled.py": [
       "srn_door",
       "srn_envprop",
-      "srn_placeable"
+      "srn_placeable",
+      "srn_plc_pbr"
     ],
     "tools/tilekit/crown.py": [
       "srn_t_common"
@@ -6818,6 +6821,7 @@
       "srn_door",
       "srn_envprop",
       "srn_placeable",
+      "srn_plc_pbr",
       "srn_t_common",
       "srn_t_dgt04",
       "srn_t_udp1"
@@ -6868,6 +6872,7 @@
       "srn_door",
       "srn_envprop",
       "srn_placeable",
+      "srn_plc_pbr",
       "srn_t_common",
       "srn_t_dgt04",
       "srn_t_fcx01",
@@ -7002,7 +7007,8 @@
     ],
     "tools/tilekit/test_review.py": [
       "srn_2da",
-      "srn_placeable"
+      "srn_placeable",
+      "srn_plc_pbr"
     ],
     "tools/tilekit/test_rooms.py": [
       "srn_2da",
