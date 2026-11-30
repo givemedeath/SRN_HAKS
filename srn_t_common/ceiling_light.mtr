@@ -1,0 +1,8 @@
+renderhint NormalAndSpecMapped
+
+texture0 ceiling_light
+texture1 ceiling_light_n
+texture2 ceiling_light_s
+texture3 ceiling_light_r
+texture4 null
+texture5 ceiling_light_i

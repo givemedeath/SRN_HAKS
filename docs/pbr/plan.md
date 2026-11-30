@@ -170,6 +170,15 @@ A confirmed mistake gets an automatic guard (user rule), recorded here.
   - **Vending machine glow fix (`aa15a5b`)**: `t_vendingmach` (`p_vendingmach`) initially used threshold-only `glow: {"above": 170}`, which caused light-painted spots on the antique housing to glow at night. Fixed by restricting glow to `glow.boxes` (`[0.02, 0.24, 0.30, 0.38]`, `gain: 1.35`, `above: 30`) on the marquee panel only; re-verified clean day and night in `output/pbr/phase1/crops/closeup-shot-04-day-vending-term.jpg` and `closeup-shot-11-night-vending-term.jpg`.
   - **Tooling note**: `tools/pbr/tangent_probe.py` passes no custom `stem` to `material.write`, so >14-char textures (`t_splaycaseglass`) fail unless shortened or swapped.
 
+## Phase 2 results — srx01 tiles (user-approved 2026-11-30)
+
+- **Scope audit (`srx01.set`)**: 408 tile textures total — 385 already had full PBR `.mtr` materials, 16 were intentionally skipped (7 stock-only textures, 3 solid black fills `dgt04_black` / `noir` / `gg_black`, 2 `arturo` water textures `tcn01_water01` / `tze01_water01`, 1 `cycle` walk sign `walk`, `impmodulesid5` console blink lamp texture per `docs/tilesets/fcx01/blink.json`, and 2 alpha grime/AO decals `az-msc-drtdr` / `dirtmap_003`), and the remaining 7 surfaces were built in `docs/pbr/phase2-srx01-materials.json` (`before: bb94f6758`).
+- **7 materials built**:
+  - `srn_t_common`: `ceiling_light` and `wall_lamp` (both `upscale` with `glow` masked to the white panel).
+  - `srn_t_udp1`: `udp1-net-chr` (`over: true`, alpha), `udp1-net-wh` (`over: true`, alpha), `udp1-clr-rd`, `udp1-lght-pln`, and `udp1-msc-red`.
+- **UV fixes & recompilation**: Added box-projected `tverts` + `tface` UVs to 92 missing-UV `udp1-lght-pln` meshes (84 across 25 `sources/srn_t_udp1/*.mdl` files + 8 in `srn_placeable/udp-p-33.mdl`), recompiled all affected tiles (`tilekit compile --check`: 0 problems), and updated `sources/compiled.json`.
+- **Verification**: `tools.pbr.check` across all 5 `srx01` tile packs (`438 materials, 0 problems, 1 pre-existing note`), `Test-Repository.ps1 -SkipBuild` passed (36 packs), unit tests (`test_compiled`, `test_blink`, `test_check`) 38/38 passed, built HAKs well under 1,900 MiB (`srn_t_common.hak`: `844.25 MiB`, `srn_t_dgt04.hak`: `79.62 MiB`, `srn_t_udp1.hak`: `118.91 MiB`), and multi-angle day/night client review (`output/pbr/phase2/review-v2`) approved by user on 2026-11-30.
+
 ## Phases
 
 Each gate is the user's approval.
