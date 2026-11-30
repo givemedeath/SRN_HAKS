@@ -167,7 +167,7 @@ A confirmed mistake gets an automatic guard (user rule), recorded here.
 - **Client visual findings to review at gate**:
   - Compiled-only placeable tangents (`output/pbr/phase1/night-lamps/cmp-*.jpg` on `p_cratelrg01`, `jz_alientube01`, `jz_font_01`, `p_vendingmach`) respond cleanly to moving night lamps with no black faces or flipped normals.
   - `shp_light01` fluorescent bar (`shp_yellow`) glows cleanly at night; `p_displaycase`, `jz_mpalet_02`, `udp-p-150`, and `p_x1x1briefcase` read cleanly day and night.
-  - **Known pilot issue for tuning**: `t_vendingmach` (`p_vendingmach`) used threshold-only `glow: {"above": 170}` without `boxes`, which caused light-painted/scratched areas on the antique housing to glow in the dark (`output/pbr/phase1/crops/cmp-night-props-row2.jpg`). Recommend switching `t_vendingmach` to boxed glow (or removing glow from the unlit antique housing) before acceptance.
+  - **Vending machine glow fix (`aa15a5b`)**: `t_vendingmach` (`p_vendingmach`) initially used threshold-only `glow: {"above": 170}`, which caused light-painted spots on the antique housing to glow at night. Fixed by restricting glow to `glow.boxes` (`[0.02, 0.24, 0.30, 0.38]`, `gain: 1.35`, `above: 30`) on the marquee panel only; re-verified clean day and night in `output/pbr/phase1/crops/closeup-shot-04-day-vending-term.jpg` and `closeup-shot-11-night-vending-term.jpg`.
   - **Tooling note**: `tools/pbr/tangent_probe.py` passes no custom `stem` to `material.write`, so >14-char textures (`t_splaycaseglass`) fail unless shortened or swapped.
 
 ## Phases
