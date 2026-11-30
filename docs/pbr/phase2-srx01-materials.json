@@ -1,0 +1,68 @@
+{
+  "tileset": "srx01",
+  "before": "bb94f6758",
+  "packs": [
+    "srn_t_common",
+    "srn_t_udp1"
+  ],
+  "textures": {
+    "ceiling_light": {
+      "route": "upscale",
+      "size": [128, 128],
+      "delight": 0.6,
+      "roughness": 0.25,
+      "metal": 0.3,
+      "glow": {"above": 210, "gain": 1.2}
+    },
+    "wall_lamp": {
+      "route": "upscale",
+      "size": [128, 128],
+      "delight": 0.6,
+      "roughness": 0.25,
+      "metal": 0.3,
+      "glow": {"above": 210, "gain": 1.2}
+    },
+    "udp1-net-chr": {
+      "route": "upscale",
+      "size": [128, 128],
+      "stem": "udp1_net_chr",
+      "over": true,
+      "delight": 0.6,
+      "roughness": 0.2,
+      "metal": 0.9
+    },
+    "udp1-net-wh": {
+      "route": "upscale",
+      "size": [128, 128],
+      "stem": "udp1_net_wh",
+      "over": true,
+      "delight": 0.6,
+      "roughness": 0.65,
+      "metal": 0.0
+    },
+    "udp1-clr-rd": {
+      "route": "upscale",
+      "size": [128, 128],
+      "stem": "udp1_clr_rd",
+      "delight": 0.6,
+      "roughness": 0.55,
+      "metal": 0.0
+    },
+    "udp1-lght-pln": {
+      "route": "upscale",
+      "size": [64, 64],
+      "stem": "udp1_lght_pln",
+      "delight": 0.6,
+      "roughness": 0.15,
+      "metal": 0.0
+    },
+    "udp1-msc-red": {
+      "route": "upscale",
+      "size": [64, 64],
+      "stem": "udp1_msc_red",
+      "delight": 0.6,
+      "roughness": 0.25,
+      "metal": 0.0
+    }
+  }
+}
