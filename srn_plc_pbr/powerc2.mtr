@@ -1,0 +1,8 @@
+renderhint NormalAndSpecMapped
+
+texture0 powerc2
+texture1 powerc2_n
+texture2 powerc2_s
+texture3 powerc2_r
+texture4 null
+texture5 null

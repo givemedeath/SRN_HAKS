@@ -1,0 +1,8 @@
+renderhint NormalAndSpecMapped
+
+texture0 sgp_commerce
+texture1 sgp_commerce_n
+texture2 sgp_commerce_s
+texture3 sgp_commerce_r
+texture4 null
+texture5 null

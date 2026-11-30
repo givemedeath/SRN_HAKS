@@ -1,0 +1,8 @@
+renderhint NormalAndSpecMapped
+
+texture0 sfg_launcherp
+texture1 sfg_launcherp_n
+texture2 sfg_launcherp_s
+texture3 sfg_launcherp_r
+texture4 null
+texture5 null

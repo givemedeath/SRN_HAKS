@@ -1,0 +1,8 @@
+renderhint NormalAndSpecMapped
+
+texture0 sgp_hospital
+texture1 sgp_hospital_n
+texture2 sgp_hospital_s
+texture3 sgp_hospital_r
+texture4 null
+texture5 null

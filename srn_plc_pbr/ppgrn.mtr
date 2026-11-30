@@ -1,0 +1,8 @@
+renderhint NormalAndSpecMapped
+
+texture0 ppgrn
+texture1 ppgrn_n
+texture2 ppgrn_s
+texture3 ppgrn_r
+texture4 null
+texture5 null

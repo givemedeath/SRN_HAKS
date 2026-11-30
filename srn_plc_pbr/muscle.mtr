@@ -1,0 +1,8 @@
+renderhint NormalAndSpecMapped
+
+texture0 muscle
+texture1 muscle_n
+texture2 muscle_s
+texture3 muscle_r
+texture4 null
+texture5 null

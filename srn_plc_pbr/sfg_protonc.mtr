@@ -1,0 +1,8 @@
+renderhint NormalAndSpecMapped
+
+texture0 sfg_protonc
+texture1 sfg_protonc_n
+texture2 sfg_protonc_s
+texture3 sfg_protonc_r
+texture4 null
+texture5 null

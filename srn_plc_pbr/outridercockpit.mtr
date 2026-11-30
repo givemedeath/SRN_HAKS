@@ -1,0 +1,8 @@
+renderhint NormalAndSpecMapped
+
+texture0 outridercockpi
+texture1 outridercockpi_n
+texture2 outridercockpi_s
+texture3 outridercockpi_r
+texture4 null
+texture5 null

@@ -1,0 +1,8 @@
+renderhint NormalAndSpecMapped
+
+texture0 pkt_mdetect
+texture1 pkt_mdetect_n
+texture2 pkt_mdetect_s
+texture3 pkt_mdetect_r
+texture4 null
+texture5 null

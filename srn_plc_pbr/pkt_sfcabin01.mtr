@@ -1,0 +1,8 @@
+renderhint NormalAndSpecMapped
+
+texture0 pkt_sfcabin01
+texture1 pkt_sfcabin01_n
+texture2 pkt_sfcabin01_s
+texture3 pkt_sfcabin01_r
+texture4 null
+texture5 null
