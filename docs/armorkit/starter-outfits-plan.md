@@ -683,6 +683,14 @@ not show in the client; the stock overlays stay until a client check says otherw
 The faces that stay off the flaps hang from the pelvis, not the thighs: in `pause2` her left side, part on the thigh
 stepping out, tore from the front panel on its flap (robe-f15).
 
+The client also builds a robe's bind with its coat bones unturned, whatever orientation they are written with: bound
+at the stock idle's flare (pause1, the front flaps turned 22° out), her left panel stood up to the belt in `pause2`
+(robe-f14 to f16), where the flap's key and its bind differ most; posed offline with the coat bones' rest unturned,
+the jacket did the same. SWLOR's coat bones rest unturned (`orientation 1 0 0 0`). Coat bones are now bound unturned
+and the overlays key the flaps from the idle (`idle_relative`: A·K·B⁻¹·A⁻¹ per joint, the chain's turn exact, a
+child joint's pivot not), so standing they hold still. Since the stock coat models' own keys are not relative, the
+stock overlays now hold every clip the coat model plays, not only those whose body keys differ (`same_motion`, gone).
+
 The risk is stated plainly: the one robe built here, the trial's workwear, measured a worst stretch of 26.4
 times and 16.7 cm of penetration walking when its review was rerun on fixed code (docs/robes/results.md), and
 was approved in the client all the same. A jacket is shorter than that outfit and has no legs, which is the

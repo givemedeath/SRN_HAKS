@@ -301,16 +301,23 @@ class CoatTest(unittest.TestCase):
         self.assertIn('  render 0', text)
         self.assertIn('coat_fl1a', anim_library.load_model(None, text.encode('cp1252'))['nodes'])
 
-    def test_a_coat_clip_moving_the_body_otherwise_than_the_body_s_own_is_told_apart(self):
-        quarter = [0.0, 0.0, np.sin(np.pi / 8), np.cos(np.pi / 8)]
-        key = lambda *values: {'times': np.arange(len(values), dtype=float), 'values': np.array(values, float)}
-        body = {'length': 1.0, 'nodes': {'a_ba': {}, 'torso_g': {'controls': {20: key(quarter)}}}}
-        coat = {'length': 1.0, 'nodes': {'a_ba_coat': {}, 'torso_g': {'controls': {20: key([-v for v in quarter])}},
-                                         'coat_fl1': {'controls': {20: key(quarter)}}}}
-        self.assertTrue(robe.same_motion(body, coat, ('a_ba', 'a_ba_coat')))  # the same turn, and the flaps aside
-        coat['nodes']['torso_g']['controls'][20] = key([0.0, 0.0, 0.0, 1.0])
-        self.assertFalse(robe.same_motion(body, coat, ('a_ba', 'a_ba_coat')))
+    def test_flap_keys_are_turned_relative_to_the_idle_so_the_chain_moves_as_the_coat_clip_moves_from_it(self):
+        from scipy.spatial.transform import Rotation
         self.assertEqual(robe.stock_overlay_name('a_fa_coat'), 'srn_fa_coat')
+        idle = {'coat_fl1': Rotation.from_euler('xyz', [5, 12, 22], degrees=True).as_quat(),
+                'coat_fl1a': Rotation.from_euler('xyz', [1, 5, -1], degrees=True).as_quat()}
+        clip = {'coat_fl1': Rotation.from_euler('xyz', [[5, 12, 22], [30, 25, 18]], degrees=True).as_quat(),
+                'coat_fl1a': Rotation.from_euler('xyz', [[1, 5, -1], [-10, -14, 12]], degrees=True).as_quat()}
+        rows = {bone: {'controls': {20: {'times': np.array([0.0, 1.0]), 'values': q}}} for bone, q in clip.items()}
+        out = robe.idle_relative(rows, idle)
+        turned = {bone: Rotation.from_quat(row['controls'][20]['values']) for bone, row in out.items()}
+        self.assertLess(turned['coat_fl1'][0].magnitude(), 1e-9)  # at the idle the flaps hold still
+        self.assertLess(turned['coat_fl1a'][0].magnitude(), 1e-9)
+        for bone, chain in (('coat_fl1', ['coat_fl1']), ('coat_fl1a', ['coat_fl1', 'coat_fl1a'])):
+            world = lambda pick: [Rotation.from_quat(np.asarray(pick(b), float)) for b in chain]
+            stock = np.prod(world(lambda b: clip[b][1])) * np.prod(world(lambda b: idle[b])).inv()
+            ours = np.prod([turned[b][1] for b in chain])
+            self.assertLess((stock.inv() * ours).magnitude(), 1e-9)  # the clip's turn away from the idle, whole
 
     def test_an_overlay_plays_its_model_s_clip_with_the_stock_coat_flaps_and_reads_back(self):
         from tools.phenomorpher.phenomorpher.engine import anim_library
