@@ -1,0 +1,8 @@
+renderhint NormalAndSpecMapped
+
+texture0 gg_conc3
+texture1 gg_conc3_n
+texture2 gg_conc3_s
+texture3 gg_conc3_r
+texture4 null
+texture5 null

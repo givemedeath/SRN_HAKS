@@ -1,0 +1,8 @@
+renderhint NormalAndSpecMapped
+
+texture0 jvb_pitfalltop
+texture1 jvb_pitfalltop_n
+texture2 jvb_pitfalltop_s
+texture3 jvb_pitfalltop_r
+texture4 null
+texture5 null
