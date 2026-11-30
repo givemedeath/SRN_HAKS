@@ -151,7 +151,7 @@ A confirmed mistake gets an automatic guard (user rule), recorded here.
 | The companion pack was initially named `srn_placeable_pbr` (17 chars), exceeding NWN's 16-char HAK resref limit (Phase 1, 2026-11-29) | Renamed to `srn_plc_pbr` (11 chars) across `hakbuilder.json`, `tools/`, and all module pack lists; `Test-Repository.ps1` enforces `srn_*` ≤ 16 chars |
 | `Test-Repository.ps1` threw a PowerShell strict-mode `.Sum` error on an empty newly registered pack folder (Phase 1, 2026-11-29) | Guarded `$packBytes` with `$files.Count -gt 0` check before calling `Measure-Object -Property Length -Sum` |
 
-## Phase 1 pilot results (awaiting user gate decision, 2026-11-29)
+## Phase 1 pilot results (user-approved 2026-11-29)
 
 - **Companion pack**: `srn_plc_pbr` registered in `hakbuilder.json` (`HakList` + `Overlays` over `srn_placeable`), added above `srn_placeable` in all 9 module pack lists, and recorded in `PROVENANCE.md` and `sources/srn_plc_pbr/bases.json`. Built size: `6.44 MiB` (`srn_placeable.hak`: `1,709.47 MiB`; all packs well under 1,900 MiB).
 - **`srx01` pilot family** (`docs/pbr/phase1-srx01-materials.json`): Arcology Plaza & Void Bridge — 7 textures (`floor01` [baked], `glass` [baked], `dgt04_chrome` [generated], `lab_win1` [generated], `arcology_win02` [generated], `mc_ring` [generated], `impmodulesid5` [generated]). Fixed missing UVs (`tverts` + `tface`) on 100 `gris3` meshes across 12 `srn_t_fcx01` `Void_Bridge` models and 34 `glass`/`dgt04_chrome` meshes across `srn_t_common`, `srn_t_dgt04`, `srn_door`, and 4 `srn_placeable` ASCII models; recompiled affected tiles (`tilekit compile --check`: 0 problems).
