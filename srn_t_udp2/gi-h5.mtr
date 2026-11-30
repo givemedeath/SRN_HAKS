@@ -1,0 +1,8 @@
+renderhint NormalAndSpecMapped
+
+texture0 gi_h5
+texture1 gi_h5_n
+texture2 gi_h5_s
+texture3 gi_h5_r
+texture4 null
+texture5 null
