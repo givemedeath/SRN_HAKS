@@ -662,6 +662,27 @@ animations (`coat_supermodels`, `overlay_clip`, `overlay_text`). `python -m tool
 overlay beside it for the client check. A pack ships each overlay once; they follow the body animations and are
 rewritten whenever those change.
 
+The base game's coat models also carry older copies of many stock body clips: in 59 of the Human female's clips and
+51 of the male's a hand stands 3 to 36 cm from where the body's own clip puts it (talking, drinking, saluting,
+running with a weapon), and a robe played from them leaves the arms. Each coat model therefore gets a stock overlay
+as well, `srn_ba_coat` on `a_ba_coat` and `srn_fa_coat` on `a_fa_coat`, holding every stock clip whose body keys
+differ from the body's (`same_motion`) with the body's keys and the coat clip's flaps; our models' overlays parent
+on it, and a Human male robe names it as its supermodel. Only the front of a jacket rides the flaps (`COAT_FACES`):
+crouching, the stock clips swing the back flaps up and out for a long coat's tails and stood a short jacket's back
+out like a tent. The posed fit also clears the outfit in the female's second idle (`pause2`, her left thigh steps
+forward through the front panel) and in the crouch the client holds (`getlowlp`, the back only).
+
+2026-11-30, the client plays a robe's coat bones only when they are mesh nodes. Written as dummies (robe-f7 to f13)
+the flaps never moved in the client: the front panels stood where the bind put them and the thighs came through
+them crouching, sitting and in the female's `pause2`. Neither the stock spelling (`coat_FL1a`), a body chain through
+`a_fa_coat` nor rest transforms on the overlays changed that; SWLOR's coat robe 236, whose coat bones are hidden
+meshes, did move. `model_text` now writes each coat bone as a hidden one-triangle mesh (`HIDDEN_MESH`, `render 0`)
+spelled as the base game spells it (`nwn_name`), and robe-f14 laid its front panels over the thighs crouching. The
+robe's body bones follow the creature whatever its chain plays, so the arm offsets of the stock coat clips above may
+not show in the client; the stock overlays stay until a client check says otherwise. No body model needs coat keys.
+The faces that stay off the flaps hang from the pelvis, not the thighs: in `pause2` her left side, part on the thigh
+stepping out, tore from the front panel on its flap (robe-f15).
+
 The risk is stated plainly: the one robe built here, the trial's workwear, measured a worst stretch of 26.4
 times and 16.7 cm of penetration walking when its review was rerun on fixed code (docs/robes/results.md), and
 was approved in the client all the same. A jacket is shorter than that outfit and has no legs, which is the

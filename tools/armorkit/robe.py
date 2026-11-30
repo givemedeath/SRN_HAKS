@@ -58,8 +58,9 @@ PUSH_SAMPLES = 200000  # points spread over an outfit part a vertex inside it is
 ARM_UNDER = 0.1 # metres below the shoulder joint an arm moves the body wholly again: the underarm
 PELVIS_FRONT = 1.0 # the share of the front panels the pelvis takes at the hip joints, from none at the waist (`follow`)
 PELVIS_BACK = 1.0  # and of the back panels: on the torso, the Human female's seat showed through them standing
-POSED_FIT = (('pause1', 0.5, None), ('getlow', 0.5, None), ('getlowlp', 0.5, 'back'), ('sit', 0.5, None))  # the poses a
-# jacket is also set clear of the outfit in (`posed_fit`), and the face only that moves for it: the standing idle,
+POSED_FIT = (('pause1', 0.5, None), ('pause2', 0.5, None), ('getlow', 0.5, None), ('getlowlp', 0.5, 'back'), ('sit', 0.5, None))  # the poses a
+# jacket is also set clear of the outfit in (`posed_fit`), and the face only that moves for it: the standing idles (the
+# Human female's second steps her left thigh forward through the front panel),
 # getting low, the crouch the client holds (getlowlp: the shirt and trousers came through the back; carried to the front
 # too it crumpled the chest standing) and sitting, where the Human female's thighs came through the panels
 POSED_UNDER = ('legl', 'legr')  # and the outfit's parts besides `UNDER` it stands clear of there
@@ -642,9 +643,11 @@ def model_text(name, supermodel, nodes, root, frames, vertices, faces, uvs, bone
     for bone in skeleton(nodes, bones, root):
         parent = nodes[bone]['parent']
         local = np.linalg.inv(frames[parent]) @ frames[bone]
-        lines += [f'node dummy {bone}', f'  parent {name if parent == root else parent}',
+        lines += [f'node {"trimesh" if coat_name(bone) else "dummy"} {nwn_name(bone)}',
+                  f'  parent {name if parent == root else nwn_name(parent)}',
                   '  position ' + ' '.join(_number(x) for x in local[:3, 3]),
-                  '  orientation ' + ' '.join(_number(x) for x in axis_angle(local[:3, :3])), 'endnode']
+                  '  orientation ' + ' '.join(_number(x) for x in axis_angle(local[:3, :3]))]
+        lines += (HIDDEN_MESH if coat_name(bone) else []) + ['endnode']
     lines += [f'node skin {name}g', f'  parent {name}', '  ambient 1 1 1', '  diffuse 1 1 1', '  specular 0 0 0', '  shininess 1',
               f'  bitmap {name}', '  render 1', '  shadow 1', '  beaming 0', '  rotatetexture 0', '  transparencyhint 0', '  tilefade 0',
               f'  verts {len(vertices)}']
@@ -654,7 +657,7 @@ def model_text(name, supermodel, nodes, root, frames, vertices, faces, uvs, bone
     lines += [f'  weights {len(vertices)}']
     for row in matrix:
         order = np.argsort(-row, kind='stable')
-        lines.append('    ' + '  '.join(f'{bones[k]} {row[k]:.{DECIMALS}f}' for k in order if row[k] > 0))
+        lines.append('    ' + '  '.join(f'{nwn_name(bones[k])} {row[k]:.{DECIMALS}f}' for k in order if row[k] > 0))
     return '\n'.join(lines + ['endnode', f'endmodelgeom {name}', f'donemodel {name}']) + '\n'
 
 
@@ -813,7 +816,21 @@ WAIST_HEIGHT = 1.2072  # the Human's waist pivot the spans were measured on
 
 
 def coat_name(bone):
-    return bone.startswith('coat_')
+    return bone.lower().startswith('coat_')
+
+
+def nwn_name(bone):
+    """A bone's name as the base game spells it in its coat models (coat_FL1a); others as they are."""
+    if not coat_name(bone) or bone.lower() == 'coat_root':
+        return bone
+    rest = bone[len('coat_'):]
+    return 'coat_' + rest[:2].upper() + rest[2:]
+
+
+HIDDEN_MESH = ['  render 0', '  shadow 0', '  bitmap NULL', '  verts 3', '    0 0 0', '    0.001 0 0', '    0 0.001 0',
+               '  tverts 1', '    0 0 0', '  faces 1', '    0 1 2 1 0 0 0 0']  # a coat bone is a hidden triangle: the
+# client plays a robe's own supermodel keys on its mesh nodes only; as dummies the flaps never moved (2026-11-30, client
+# checks of robe-f13 against SWLOR's coat robe236, whose bones are such meshes)
 
 
 def coat_model(chain, folders):
@@ -869,7 +886,14 @@ def coat_weights(vertices, bones, matrix, frames):
     the middle, in front or behind the waist pivot, sharing over `COAT_SEAM`) and along it to the joint above it
     (sharing over `COAT_KNEE`). Sleeves keep their arms."""
     vertices, matrix = np.asarray(vertices, float), np.asarray(matrix, float)
+    legs = [i for i, bone in enumerate(bones) if bone in ('lthigh_g', 'rthigh_g', 'lshin_g', 'rshin_g')]
+    if legs and 'pelvis_g' not in bones:
+        bones, matrix = list(bones) + ['pelvis_g'], np.hstack([matrix, np.zeros((len(matrix), 1))])
     kept = matrix.copy()
+    if legs:  # the faces not on the flaps hang from the pelvis: a leg stepping out (the female's pause2) tore the
+        # sides, half on the thigh, from the front panels on their flap (2026-11-30)
+        kept[:, list(bones).index('pelvis_g')] += kept[:, legs].sum(axis=1)
+        kept[:, legs] = 0.0
     lower = [i for i, bone in enumerate(bones) if bone in ('pelvis_g', 'lthigh_g', 'rthigh_g', 'lshin_g', 'rshin_g')]
     arm = matrix[:, [i for i, bone in enumerate(bones) if 'bicep' in bone or 'forearm' in bone]].sum(axis=1)
     names = list(bones) + [bone for bone in frames if coat_name(bone) and bone != 'coat_root' and bone not in bones]
@@ -918,28 +942,69 @@ def overlay_name(model):
     return name
 
 
+def stock_overlay_name(coat):
+    """The overlay that corrects the base game's `coat` model (a_ba_coat: `srn_ba_coat`)."""
+    base = coat[:-len('_coat')]
+    name = 'srn_' + (base[2:] if base.startswith('a_') else base) + '_coat'
+    require(len(name) <= 16 and name == name.lower(), 'A coat overlay name is a lowercase resref: ' + name)
+    return name
+
+
 def coat_supermodels(chain, coat):
     """(supermodel, {overlay: (model, parent)}): what a robe on a body with the animation `chain` names as its
-    supermodel, and the coat overlays that takes. The models of the chain ahead of the one the base game's `coat`
-    copies (a_fa for a_fa_coat) are our own (`srn_fa_h0`, `srn_an_dm`, ...): each gets one overlay, shared by every
-    robe on every body that plays it, holding its clips with the coat's flap keys, parented in the chain's order
-    and last on `coat` (user 2026-11-29: no animations baked into the robes themselves)."""
+    supermodel, and the coat overlays that takes (user 2026-11-29: no animations baked into the robes themselves).
+    The models of the chain ahead of the one the base game's `coat` copies (a_fa for a_fa_coat) are our own
+    (`srn_fa_h0`, `srn_an_dm`, ...): each gets one overlay, shared by every robe on every body that plays it,
+    holding its clips with the coat's flap keys, parented in the chain's order. The last parents on the stock
+    overlay of `coat` (`stock_overlay_name`), its model the one `coat` copies, which parents on `coat`: it holds
+    the stock clips the coat model plays otherwise than the body does (`same_motion`)."""
     base = coat[:-len('_coat')]
     custom = chain[1:chain.index(base)] if base in chain else []
+    stock = stock_overlay_name(coat)
     names = [overlay_name(model) for model in custom]
-    overlays = {name: (model, parent) for name, model, parent in zip(names, custom, names[1:] + [coat])}
-    return (names[0] if names else coat), overlays
+    overlays = {name: (model, parent) for name, model, parent in zip(names, custom, names[1:] + [stock])}
+    overlays[stock] = (base, coat)
+    return (names[0] if names else stock), overlays
 
 
-def overlay_clip(model, clip, coat_clip=None):
-    """`clip` of the body animation model `model` as its coat overlay plays it: the body's keys, its root renamed
-    to the overlay's, and the flap keys of the base game's coat clip of the same name (`coat_clip`; without one
-    the flaps hold their rest)."""
-    name = overlay_name(model)
+def same_motion(clip, other, roots=(), tolerance=1e-3):
+    """Whether two clips of the same name key the body's bones alike: the base game's coat models carry older
+    copies of some of its body clips (talking, drinking, running with a weapon: up to 36 cm apart at the hands),
+    and a robe played from them leaves the arms. Their model roots (`roots`) and the coat bones are not compared."""
+    def rows(data):
+        return {node: row.get('controls', {}) for node, row in data['nodes'].items() if node not in roots and not coat_name(node)}
+    mine, theirs = rows(clip), rows(other)
+    if abs(float(clip['length']) - float(other['length'])) > tolerance:
+        return False
+    for node in set(mine) | set(theirs):
+        a, b = mine.get(node, {}), theirs.get(node, {})
+        for kind in (8, 20):
+            if (kind in a) != (kind in b):
+                return False
+            if kind in a:
+                ta, tb = np.asarray(a[kind]['times'], float), np.asarray(b[kind]['times'], float)
+                va, vb = np.asarray(a[kind]['values'], float), np.asarray(b[kind]['values'], float)
+                if ta.shape != tb.shape or va.shape != vb.shape or not np.allclose(ta, tb, atol=tolerance):
+                    return False
+                if kind == 20:  # a quaternion and its negative turn alike
+                    va, vb = va * np.sign((va * vb).sum(axis=1, keepdims=True) + 1e-12), vb
+                if not np.allclose(va, vb, atol=tolerance):
+                    return False
+    return True
+
+
+def overlay_clip(model, clip, coat_clip=None, name=None):
+    """`clip` of the body animation model `model` as a coat overlay plays it: the body's keys, its root renamed
+    to the overlay's (`name`, else `model`'s own overlay), and the flap keys of the base game's coat clip of the
+    same name (`coat_clip`; without one the flaps hold their rest)."""
+    name = name or overlay_name(model)
     nodes = {(name if node == model else node): row for node, row in clip['nodes'].items() if not coat_name(node)}
     if coat_clip is not None:
         nodes.update({node: row for node, row in coat_clip['nodes'].items() if coat_name(node)})
-    return {**{key: clip[key] for key in ('length', 'transition', 'animroot', 'events') if key in clip}, 'nodes': nodes}
+    out = {**{key: clip[key] for key in ('length', 'transition', 'animroot', 'events') if key in clip}, 'nodes': nodes}
+    if out.get('animroot') == model:  # a_fa's clips are rooted on the model: the client refuses a root it lacks
+        out['animroot'] = name
+    return out
 
 
 def animated(body, body_pack, folders):
@@ -962,7 +1027,8 @@ def animated(body, body_pack, folders):
     supermodel, chained = coat_supermodels(chain, coat)
     overlays = {name: {'parent': parent, 'model': model, 'nodes': models[model]['nodes'], 'clips': {}}
                 for name, (model, parent) in chained.items()}
-    by_model = {row['model']: name for name, row in overlays.items()}
+    fix = stock_overlay_name(coat)
+    by_model = {row['model']: name for name, row in overlays.items() if name != fix}
 
     def stock(clip):
         return coat_models[coat_owners[clip]['owner']]['clips'][clip] if clip in coat_owners else None
@@ -974,10 +1040,18 @@ def animated(body, body_pack, folders):
             overlays[by_model[owner]]['clips'][clip] = data
             clips[clip] = (by_model[owner], data)
         elif clip in coat_owners:
-            clips[clip] = (coat_owners[clip]['owner'], stock(clip))
-    # a clip an overlay holds that the body takes from a model ahead of it still belongs in it: the overlay is the
-    # model's, whatever body plays it
+            played = models[owner]['clips'][clip]
+            if same_motion(played, stock(clip), (owner, coat_owners[clip]['owner'])):
+                clips[clip] = (coat_owners[clip]['owner'], stock(clip))
+            else:
+                data = overlay_clip(owner, played, stock(clip), fix)
+                overlays[fix]['clips'][clip] = data
+                clips[clip] = (fix, data)
+    # a clip an overlay of our own models holds that the body takes from a model ahead of it still belongs in it:
+    # the overlay is the model's, whatever body plays it
     for name, row in overlays.items():
+        if name == fix:
+            continue
         for clip, data in models[row['model']]['clips'].items():
             row['clips'].setdefault(clip, overlay_clip(row['model'], data, stock(clip)))
     return {'body': (models, owners), 'coat': coat, 'supermodel': supermodel, 'overlays': overlays, 'idle': idle, 'clips': clips}
@@ -994,9 +1068,9 @@ def overlay_text(name, overlay):
              'setanimationscale 1', f'beginmodelgeom {name}', f'node dummy {name}', '  parent NULL', 'endnode']
     for bone, row in nodes.items():
         controls = overlay['nodes'].get(bone, {}).get('controls', {})
-        lines += [f'node dummy {bone}', f'  parent {row["parent"] if row["parent"] in nodes else name}']
+        lines += [f'node dummy {nwn_name(bone)}', f'  parent {nwn_name(row["parent"]) if row["parent"] in nodes else name}']
         if 8 in controls:
-            lines.append('  position ' + ' '.join(_number(x) for x in np.asarray(controls[8]['values'], float)[0]))
+            lines.append('  position '+ ' '.join(_number(x) for x in np.asarray(controls[8]['values'], float)[0]))
         if 20 in controls:
             turn = Rotation.from_quat(np.asarray(controls[20]['values'], float)[0]).as_matrix()
             lines.append('  orientation ' + ' '.join(_number(x) for x in axis_angle(turn)))
@@ -1033,7 +1107,7 @@ def clip_text(name, clip, nodes, root):
         if row is None:
             continue
         parent = nodes[bone]['parent']
-        lines += [f'  node dummy {bone}', f'    parent {parent if parent in nodes else root}']
+        lines += [f'  node dummy {nwn_name(bone)}', f'    parent {nwn_name(parent) if parent in nodes else root}']
         controls = row.get('controls', {})
         if 8 in controls:
             lines.append('    positionkey')
@@ -1065,8 +1139,13 @@ def posed_fit(vertices, faces, bones, matrix, frames, body, body_pack, folders, 
     models, owners = plays['body']
     skeleton = robe_nodes({**nodes, **coat_nodes()}, frames, body)
     record = {}
-    pivot = np.asarray(frames['rootdummy'], float)[1, 3]
-    behind = np.clip(0.5 - (vertices[:, 1] - pivot) / (2 * COAT_SEAM), 0.0, 1.0)
+    # 'back': the back, and below the waist what does not ride the flaps (crouching, the trousers' hips came out
+    # through the sides); not the chest's front
+    pivot = np.asarray(frames['rootdummy'], float)[:3, 3]
+    behind = np.clip(0.5 - (vertices[:, 1] - pivot[1]) / (2 * COAT_SEAM), 0.0, 1.0)
+    on_flaps = matrix[:, [i for i, bone in enumerate(bones) if coat_name(bone)]].sum(axis=1)
+    low = np.clip((pivot[2] + COAT_TOP - vertices[:, 2]) / COAT_BAND, 0.0, 1.0)
+    behind = np.maximum(behind, low * (1.0 - on_flaps))
     for clip, share, face in POSED_FIT:
         if clip not in owners or clip not in plays['clips']:
             continue

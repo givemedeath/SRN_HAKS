@@ -259,6 +259,11 @@ class CoatTest(unittest.TestCase):
         self.assertEqual(row(0).get('pelvis_g', 0.0), 0.0)  # the front's pelvis share went to the torso
         self.assertTrue(np.allclose(out.sum(axis=1), 1.0))
 
+    def test_the_back_hangs_from_the_pelvis_not_the_thighs(self):
+        frames = {**self.body(), **robe.coat_rest(self.body(), {})}
+        names, out = robe.coat_weights(np.array([[0.15, -0.1, 0.9]]), ['torso_g', 'lthigh_g'], np.array([[0.6, 0.4]]), frames)
+        self.assertEqual({bone: w for bone, w in zip(names, out[0]) if w > 0}, {'torso_g': 0.6, 'pelvis_g': 0.4})
+
     def test_the_coat_animations_are_the_first_chain_model_with_a_coat_model(self):
         import tempfile
         from pathlib import Path
@@ -271,13 +276,41 @@ class CoatTest(unittest.TestCase):
                 robe.coat_model(['pmd0', 'a_da'], [folder])
 
     def test_our_own_animation_models_each_get_a_coat_overlay_chained_onto_the_stock_coat(self):
-        self.assertEqual(robe.coat_supermodels(['pmh0', 'a_ba', 'a_ba_casts'], 'a_ba_coat'), ('a_ba_coat', {}))
+        self.assertEqual(robe.coat_supermodels(['pmh0', 'a_ba', 'a_ba_casts'], 'a_ba_coat'),
+                         ('srn_ba_coat', {'srn_ba_coat': ('a_ba', 'a_ba_coat')}))
         self.assertEqual(robe.coat_supermodels(['pfh0', 'srn_fa_h0', 'a_fa', 'a_ba'], 'a_fa_coat'),
-                         ('srn_fa_h0_coat', {'srn_fa_h0_coat': ('srn_fa_h0', 'a_fa_coat')}))
+                         ('srn_fa_h0_coat', {'srn_fa_h0_coat': ('srn_fa_h0', 'srn_fa_coat'), 'srn_fa_coat': ('a_fa', 'a_fa_coat')}))
         self.assertEqual(robe.coat_supermodels(['pmd0', 'srn_x', 'srn_an_dm', 'a_ba'], 'a_ba_coat'),
-                         ('srn_x_coat', {'srn_x_coat': ('srn_x', 'srn_an_dm_coat'), 'srn_an_dm_coat': ('srn_an_dm', 'a_ba_coat')}))
+                         ('srn_x_coat', {'srn_x_coat': ('srn_x', 'srn_an_dm_coat'), 'srn_an_dm_coat': ('srn_an_dm', 'srn_ba_coat'),
+                                         'srn_ba_coat': ('a_ba', 'a_ba_coat')}))
         with self.assertRaises(ValueError):
             robe.overlay_name('srn_a_long_model')
+
+    def test_coat_bones_are_written_as_hidden_meshes_spelled_as_the_base_game_does(self):
+        from tools.phenomorpher.phenomorpher.engine import anim_library
+        self.assertEqual([robe.nwn_name(b) for b in ('coat_fl1a', 'coat_br2', 'coat_root', 'torso_g')],
+                         ['coat_FL1a', 'coat_BR2', 'coat_root', 'torso_g'])
+        nodes = {'pfh0': {'parent': None}, 'rootdummy': {'parent': 'pfh0'}, **robe.coat_nodes()}
+        frames = {'pfh0': np.eye(4), 'rootdummy': frame([0, 0, 1.2]), **robe.coat_rest({'rootdummy': frame([0, 0, 1.2]),
+                                                                                     'lthigh_g': frame([-0.1, 0, 1.0])}, {})}
+        text = robe.model_text('pfh0_robe3010', 'srn_fa_h0_coat', nodes, 'pfh0', frames, np.array([[0, 0, 1.0], [1, 0, 1.0], [0, 1, 1.0]]),
+                               np.array([[0, 1, 2]]), np.zeros((1, 3, 2)), ['coat_fl1a'], np.ones((3, 1)))
+        self.assertIn('node trimesh coat_FL1a', text)
+        self.assertIn('node trimesh coat_FL1\n  parent coat_root', text)
+        self.assertIn('    coat_FL1a 1.0000', text)
+        self.assertIn('  render 0', text)
+        self.assertIn('coat_fl1a', anim_library.load_model(None, text.encode('cp1252'))['nodes'])
+
+    def test_a_coat_clip_moving_the_body_otherwise_than_the_body_s_own_is_told_apart(self):
+        quarter = [0.0, 0.0, np.sin(np.pi / 8), np.cos(np.pi / 8)]
+        key = lambda *values: {'times': np.arange(len(values), dtype=float), 'values': np.array(values, float)}
+        body = {'length': 1.0, 'nodes': {'a_ba': {}, 'torso_g': {'controls': {20: key(quarter)}}}}
+        coat = {'length': 1.0, 'nodes': {'a_ba_coat': {}, 'torso_g': {'controls': {20: key([-v for v in quarter])}},
+                                         'coat_fl1': {'controls': {20: key(quarter)}}}}
+        self.assertTrue(robe.same_motion(body, coat, ('a_ba', 'a_ba_coat')))  # the same turn, and the flaps aside
+        coat['nodes']['torso_g']['controls'][20] = key([0.0, 0.0, 0.0, 1.0])
+        self.assertFalse(robe.same_motion(body, coat, ('a_ba', 'a_ba_coat')))
+        self.assertEqual(robe.stock_overlay_name('a_fa_coat'), 'srn_fa_coat')
 
     def test_an_overlay_plays_its_model_s_clip_with_the_stock_coat_flaps_and_reads_back(self):
         from tools.phenomorpher.phenomorpher.engine import anim_library
