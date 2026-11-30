@@ -58,8 +58,10 @@ PUSH_SAMPLES = 200000  # points spread over an outfit part a vertex inside it is
 ARM_UNDER = 0.1 # metres below the shoulder joint an arm moves the body wholly again: the underarm
 PELVIS_FRONT = 1.0 # the share of the front panels the pelvis takes at the hip joints, from none at the waist (`follow`)
 PELVIS_BACK = 1.0  # and of the back panels: on the torso, the Human female's seat showed through them standing
-POSED_FIT = (('pause1', 0.5), ('getlow', 0.5), ('sit', 0.5))  # the poses a jacket is also set clear of the outfit in
-# (`posed_fit`): the standing idle, and getting low and sitting, where the Human female's thighs came through the panels
+POSED_FIT = (('pause1', 0.5, None), ('getlow', 0.5, None), ('getlowlp', 0.5, 'back'), ('sit', 0.5, None))  # the poses a
+# jacket is also set clear of the outfit in (`posed_fit`), and the face only that moves for it: the standing idle,
+# getting low, the crouch the client holds (getlowlp: the shirt and trousers came through the back; carried to the front
+# too it crumpled the chest standing) and sitting, where the Human female's thighs came through the panels
 POSED_UNDER = ('legl', 'legr')  # and the outfit's parts besides `UNDER` it stands clear of there
 STANDOFF = {'pelvis': 0.035}  # metres a jacket stands at least off an outfit's part at rest (`pushed_out`): the female idle sways the hips
 THIGH_HEM = 1.0  # the share of the front hem that follows its side's thigh (`follow`): followed by the torso alone it
@@ -795,6 +797,8 @@ COAT_FLAPS = (('fl', -1.0, 'front'), ('fr', 1.0, 'front'), ('bl', -1.0, 'back'),
 # coat helper bones under rootdummy (user, 2026-11-29: "special robe bones"; SWLOR's open coats ride them): each corner
 # of the coat a chain of three joints from the waist down, played by the robe's own `<animations>_coat` supermodel
 COAT_JOINTS = ('1', '1a', '2')
+COAT_FACES = ('front',)  # the faces of a jacket that ride the flaps: crouching (getlowlp) the stock coat clips swing the
+# back flaps up and out, for a long coat's tails, and stood a short jacket's back out like a tent; on the pelvis it sits
 COAT_SPANS = (0.2056, 0.39)  # metres from the waist pivot to a flap's first knee and on to its second, SWLOR's coats on
 # the Human (pmh0_robe009, pfh0_robe236), in proportion to the body's waist height
 COAT_ACROSS = {'front': 1.5, 'back': 1.2}  # a flap's hinge out from the middle, times the hip joint's
@@ -865,6 +869,7 @@ def coat_weights(vertices, bones, matrix, frames):
     the middle, in front or behind the waist pivot, sharing over `COAT_SEAM`) and along it to the joint above it
     (sharing over `COAT_KNEE`). Sleeves keep their arms."""
     vertices, matrix = np.asarray(vertices, float), np.asarray(matrix, float)
+    kept = matrix.copy()
     lower = [i for i, bone in enumerate(bones) if bone in ('pelvis_g', 'lthigh_g', 'rthigh_g', 'lshin_g', 'rshin_g')]
     arm = matrix[:, [i for i, bone in enumerate(bones) if 'bicep' in bone or 'forearm' in bone]].sum(axis=1)
     names = list(bones) + [bone for bone in frames if coat_name(bone) and bone != 'coat_root' and bone not in bones]
@@ -883,13 +888,20 @@ def coat_weights(vertices, bones, matrix, frames):
     front = np.clip(0.5 + y / (2 * COAT_SEAM), 0.0, 1.0)
     coat = np.zeros_like(out)
     for flap, side, face in COAT_FLAPS:
+        if face not in COAT_FACES:
+            continue
         corner = (left if side < 0 else 1.0 - left) * (front if face == 'front' else 1.0 - front)
         knees = [float(np.asarray(frames[f'coat_{flap}{joint}'])[2, 3]) for joint in COAT_JOINTS[1:]]
         first = np.clip((z - knees[0]) / COAT_KNEE + 0.5, 0.0, 1.0)
         second = np.clip((z - knees[1]) / COAT_KNEE + 0.5, 0.0, 1.0)
         for joint, part in zip(COAT_JOINTS, (first, (1.0 - first) * second, (1.0 - first) * (1.0 - second))):
             coat[:, names.index(f'coat_{flap}{joint}')] += corner * part
-    out = out * (1.0 - share)[:, None] + coat * share[:, None]
+    # the faces not on the flaps keep their own weights, the pelvis and thighs with them
+    riding = np.zeros(len(vertices))
+    for face in COAT_FACES:
+        riding += front if face == 'front' else 1.0 - front
+    out = out * riding[:, None] + np.hstack([kept, np.zeros((len(kept), len(names) - len(bones)))]) * (1.0 - riding)[:, None]
+    out = out * (1.0 - share * riding)[:, None] + coat * share[:, None]  # the flaps' weights sum to `riding`
     order = np.argsort(-out, axis=1, kind='stable')
     out[np.arange(len(out))[:, None], order[:, INFLUENCES:]] = 0.0
     out /= out.sum(axis=1, keepdims=True)
@@ -1053,7 +1065,9 @@ def posed_fit(vertices, faces, bones, matrix, frames, body, body_pack, folders, 
     models, owners = plays['body']
     skeleton = robe_nodes({**nodes, **coat_nodes()}, frames, body)
     record = {}
-    for clip, share in POSED_FIT:
+    pivot = np.asarray(frames['rootdummy'], float)[1, 3]
+    behind = np.clip(0.5 - (vertices[:, 1] - pivot) / (2 * COAT_SEAM), 0.0, 1.0)
+    for clip, share, face in POSED_FIT:
         if clip not in owners or clip not in plays['clips']:
             continue
         owner = owners[clip]['owner']
@@ -1068,7 +1082,8 @@ def posed_fit(vertices, faces, bones, matrix, frames, body, body_pack, folders, 
         for column, bone in enumerate(bones):
             move = np.asarray(posed_frames[bone], float) @ np.linalg.inv(np.asarray(frames[bone], float))
             turn += matrix[:, column, None, None] * move[:3, :3]
-        vertices += np.einsum('nij,nj->ni', np.linalg.inv(turn), cleared - posed)
+        moves = np.einsum('nij,nj->ni', np.linalg.inv(turn), cleared - posed)
+        vertices += moves * (behind[:, None] if face == 'back' else 1.0)
         record[clip] = count
     return vertices, record
 

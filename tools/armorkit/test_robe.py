@@ -252,10 +252,11 @@ class CoatTest(unittest.TestCase):
         names, out = robe.coat_weights(points, bones, matrix, frames)
         row = lambda i: {bone: w for bone, w in zip(names, out[i]) if w > 0}
         self.assertEqual(set(row(0)), {'coat_fl1', 'coat_fl1a'})  # front left, at its first knee
-        self.assertEqual(set(row(1)), {'coat_br1a'})  # back right, below the first knee
+        self.assertEqual(row(1), {'torso_g': 0.5, 'pelvis_g': 0.5})  # back right: the back keeps its own weights
         self.assertEqual(row(2), {'torso_g': 1.0})  # above the waist
         self.assertEqual(row(3), {'lforearm_g': 1.0})  # a cuff hanging by the hip
-        self.assertNotIn('pelvis_g', names)
+        self.assertNotIn('coat_br1a', names)
+        self.assertEqual(row(0).get('pelvis_g', 0.0), 0.0)  # the front's pelvis share went to the torso
         self.assertTrue(np.allclose(out.sum(axis=1), 1.0))
 
     def test_the_coat_animations_are_the_first_chain_model_with_a_coat_model(self):
