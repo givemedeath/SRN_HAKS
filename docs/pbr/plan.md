@@ -148,6 +148,27 @@ A confirmed mistake gets an automatic guard (user rule), recorded here.
 | A merge was committed and pushed with conflict markers in `tools/ci-test-durations.json` when the script resolving them failed (PR #211, 2026-11-29) | `Test-Repository.ps1` fails on a conflict marker in any tracked text file; a commit never follows a step whose result was not checked |
 | The compiled-tile digest reads the companion's materials, but the tile reviews did not load the companion | `tilekit.review.HAKS` lists `srn_plc_pbr` above `srn_placeable`, loaded once `hakbuilder.json` registers it; a test fails when a pack of `compiled.BORROW` is missing from the reviews |
 | An interrupted bake or enlargement left a picture without its record, which the next run refused | Both write the record first and the picture last by a rename (`material.kept_last`); a record alone is made again |
+| The companion pack was initially named `srn_placeable_pbr` (17 chars), exceeding NWN's 16-char HAK resref limit (Phase 1, 2026-11-29) | Renamed to `srn_plc_pbr` (11 chars) across `hakbuilder.json`, `tools/`, and all module pack lists; `Test-Repository.ps1` enforces `srn_*` ≤ 16 chars |
+| `Test-Repository.ps1` threw a PowerShell strict-mode `.Sum` error on an empty newly registered pack folder (Phase 1, 2026-11-29) | Guarded `$packBytes` with `$files.Count -gt 0` check before calling `Measure-Object -Property Length -Sum` |
+
+## Phase 1 pilot results (awaiting user gate decision, 2026-11-29)
+
+- **Companion pack**: `srn_plc_pbr` registered in `hakbuilder.json` (`HakList` + `Overlays` over `srn_placeable`), added above `srn_placeable` in all 9 module pack lists, and recorded in `PROVENANCE.md` and `sources/srn_plc_pbr/bases.json`. Built size: `6.44 MiB` (`srn_placeable.hak`: `1,709.47 MiB`; all packs well under 1,900 MiB).
+- **`srx01` pilot family** (`docs/pbr/phase1-srx01-materials.json`): Arcology Plaza & Void Bridge — 7 textures (`floor01` [baked], `glass` [baked], `dgt04_chrome` [generated], `lab_win1` [generated], `arcology_win02` [generated], `mc_ring` [generated], `impmodulesid5` [generated]). Fixed missing UVs (`tverts` + `tface`) on 100 `gris3` meshes across 12 `srn_t_fcx01` `Void_Bridge` models and 34 `glass`/`dgt04_chrome` meshes across `srn_t_common`, `srn_t_dgt04`, `srn_door`, and 4 `srn_placeable` ASCII models; recompiled affected tiles (`tilekit compile --check`: 0 problems).
+- **10 `srn_placeable` pilot props** (`docs/pbr/phase1-placeables-materials.json`, routed to `srn_plc_pbr`, `placeables.2da` unchanged):
+  - Metal: `p_cratelrg01` (`t_cratelrg01`, baked), `p_x1x1briefcase` (`t_x1x1briefcase` / stem `t_x1briefcase`, baked), `jz_mpalet_02` (`jz_mpalet01`, generated).
+  - Glass: `p_displaycase` (`t_displaycase` baked, `t_splaycaseglass` / stem `t_splaycglass` generated), `jz_alientube01` (`jz_xanal02a` baked, `jz_verre01` generated).
+  - Plastic: `jz_font_01` (`jz_fontaine1`, baked), `udp-p-150` (`udp1-h5-sdg` / stem `udp1_h5_sdg`, generated).
+  - Lit: `shp_light01` (`shp_metal01` baked, `shp_yellow` generated + glow), `p_vendingmach` (`t_vendingmach`, baked + glow + `_o`), `jz_sfp057` (`jz_sfp057` generated, `jz_sfp057s` generated + glow + `_o`).
+- **Tuning**: Built `delight` 0.4 / 0.6 / 0.8 and `bakedDetail` 0.2 / 0.35 / 0.5 variants (`output/pbr/phase1/variants/`); working selection uses `delight: 0.6`, `bakedDetail: 0.35` with optional `metal` on `tilekit` `upscale`.
+- **Client baseline vs. after** (`docs/tilesets/srx01/districts.json` 24×14 multi-district block + 10 pilot props, cap 200, VSync off, keyholing off, `FogClipDist 9999`; `output/pbr/phase1/baseline.json` and `after.json`):
+  - Mean 6s FPS: **178.5 FPS** (`5.60 ms`) baseline → **180.0 FPS** (`5.56 ms`) after (**−0.8% frame time**, within the ≤ 10% gate; min 6s FPS 177 → 178).
+  - Total loaded HAK footprint (all 9 packs): `2,844.57 MiB` (< 3 GB); `srn_plc_pbr.hak` adds `6.44 MiB`.
+- **Client visual findings to review at gate**:
+  - Compiled-only placeable tangents (`output/pbr/phase1/night-lamps/cmp-*.jpg` on `p_cratelrg01`, `jz_alientube01`, `jz_font_01`, `p_vendingmach`) respond cleanly to moving night lamps with no black faces or flipped normals.
+  - `shp_light01` fluorescent bar (`shp_yellow`) glows cleanly at night; `p_displaycase`, `jz_mpalet_02`, `udp-p-150`, and `p_x1x1briefcase` read cleanly day and night.
+  - **Known pilot issue for tuning**: `t_vendingmach` (`p_vendingmach`) used threshold-only `glow: {"above": 170}` without `boxes`, which caused light-painted/scratched areas on the antique housing to glow in the dark (`output/pbr/phase1/crops/cmp-night-props-row2.jpg`). Recommend switching `t_vendingmach` to boxed glow (or removing glow from the unlit antique housing) before acceptance.
+  - **Tooling note**: `tools/pbr/tangent_probe.py` passes no custom `stem` to `material.write`, so >14-char textures (`t_splaycaseglass`) fail unless shortened or swapped.
 
 ## Phases
 
