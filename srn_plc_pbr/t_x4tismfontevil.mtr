@@ -1,0 +1,8 @@
+renderhint NormalAndSpecMapped
+
+texture0 t_x4tismfontev
+texture1 t_x4tismfontev_n
+texture2 t_x4tismfontev_s
+texture3 t_x4tismfontev_r
+texture4 null
+texture5 null

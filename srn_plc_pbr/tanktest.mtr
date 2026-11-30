@@ -1,0 +1,8 @@
+renderhint NormalAndSpecMapped
+
+texture0 tanktest
+texture1 tanktest_n
+texture2 tanktest_s
+texture3 tanktest_r
+texture4 null
+texture5 null

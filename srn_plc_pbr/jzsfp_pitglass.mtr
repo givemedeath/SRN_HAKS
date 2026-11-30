@@ -1,0 +1,8 @@
+renderhint NormalAndSpecMapped
+
+texture0 jzsfp_pitglass
+texture1 jzsfp_pitglass_n
+texture2 jzsfp_pitglass_s
+texture3 jzsfp_pitglass_r
+texture4 null
+texture5 null
