@@ -1,0 +1,8 @@
+renderhint NormalAndSpecMapped
+
+texture0 ddgmetal
+texture1 ddgmetal_n
+texture2 ddgmetal_s
+texture3 ddgmetal_r
+texture4 null
+texture5 null

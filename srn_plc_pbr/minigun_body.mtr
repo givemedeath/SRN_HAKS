@@ -1,0 +1,8 @@
+renderhint NormalAndSpecMapped
+
+texture0 minigun_body
+texture1 minigun_body_n
+texture2 minigun_body_s
+texture3 minigun_body_r
+texture4 null
+texture5 null

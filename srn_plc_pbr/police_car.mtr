@@ -1,0 +1,8 @@
+renderhint NormalAndSpecMapped
+
+texture0 police_car
+texture1 police_car_n
+texture2 police_car_s
+texture3 police_car_r
+texture4 null
+texture5 null

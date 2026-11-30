@@ -1,0 +1,8 @@
+renderhint NormalAndSpecMapped
+
+texture0 pkt_locker
+texture1 pkt_locker_n
+texture2 pkt_locker_s
+texture3 pkt_locker_r
+texture4 null
+texture5 null

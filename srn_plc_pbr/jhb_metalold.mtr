@@ -1,0 +1,8 @@
+renderhint NormalAndSpecMapped
+
+texture0 jhb_metalold
+texture1 jhb_metalold_n
+texture2 jhb_metalold_s
+texture3 jhb_metalold_r
+texture4 null
+texture5 null

@@ -1,0 +1,8 @@
+renderhint NormalAndSpecMapped
+
+texture0 shuttlemech1
+texture1 shuttlemech1_n
+texture2 shuttlemech1_s
+texture3 shuttlemech1_r
+texture4 null
+texture5 null

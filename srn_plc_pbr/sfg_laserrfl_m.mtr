@@ -1,0 +1,8 @@
+renderhint NormalAndSpecMapped
+
+texture0 sfg_laserrfl_m
+texture1 sfg_laserrfl_m_n
+texture2 sfg_laserrfl_m_s
+texture3 sfg_laserrfl_m_r
+texture4 null
+texture5 null
