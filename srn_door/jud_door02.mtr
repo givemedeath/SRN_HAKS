@@ -1,0 +1,8 @@
+renderhint NormalAndSpecMapped
+
+texture0 jud_door02
+texture1 jud_door02_n
+texture2 jud_door02_s
+texture3 jud_door02_r
+texture4 null
+texture5 jud_door02_i

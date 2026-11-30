@@ -1,0 +1,8 @@
+renderhint NormalAndSpecMapped
+
+texture0 vmp_door01
+texture1 vmp_door01_n
+texture2 vmp_door01_s
+texture3 vmp_door01_r
+texture4 null
+texture5 vmp_door01_i

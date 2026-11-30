@@ -1,0 +1,8 @@
+renderhint NormalAndSpecMapped
+
+texture0 udp2_p_blue
+texture1 udp2_p_blue_n
+texture2 udp2_p_blue_s
+texture3 udp2_p_blue_r
+texture4 null
+texture5 null
