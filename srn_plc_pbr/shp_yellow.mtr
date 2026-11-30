@@ -1,0 +1,8 @@
+renderhint NormalAndSpecMapped
+
+texture0 shp_yellow
+texture1 shp_yellow_n
+texture2 shp_yellow_s
+texture3 shp_yellow_r
+texture4 null
+texture5 shp_yellow_i
