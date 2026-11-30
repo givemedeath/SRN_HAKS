@@ -1,0 +1,8 @@
+renderhint NormalAndSpecMapped
+
+texture0 jzg_sg552
+texture1 jzg_sg552_n
+texture2 jzg_sg552_s
+texture3 jzg_sg552_r
+texture4 null
+texture5 null

@@ -1,0 +1,8 @@
+renderhint NormalAndSpecMapped
+
+texture0 jz_sfp111
+texture1 jz_sfp111_n
+texture2 jz_sfp111_s
+texture3 jz_sfp111_r
+texture4 null
+texture5 null

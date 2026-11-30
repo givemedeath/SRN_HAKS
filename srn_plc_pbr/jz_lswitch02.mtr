@@ -1,0 +1,8 @@
+renderhint NormalAndSpecMapped
+
+texture0 jz_lswitch02
+texture1 jz_lswitch02_n
+texture2 jz_lswitch02_s
+texture3 jz_lswitch02_r
+texture4 null
+texture5 null

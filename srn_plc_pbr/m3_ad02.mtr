@@ -1,0 +1,8 @@
+renderhint NormalAndSpecMapped
+
+texture0 m3_ad02
+texture1 m3_ad02_n
+texture2 m3_ad02_s
+texture3 m3_ad02_r
+texture4 null
+texture5 null

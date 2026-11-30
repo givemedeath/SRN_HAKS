@@ -1,0 +1,8 @@
+renderhint NormalAndSpecMapped
+
+texture0 kcraft25
+texture1 kcraft25_n
+texture2 kcraft25_s
+texture3 kcraft25_r
+texture4 null
+texture5 null

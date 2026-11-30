@@ -1,0 +1,8 @@
+renderhint NormalAndSpecMapped
+
+texture0 kettle
+texture1 kettle_n
+texture2 kettle_s
+texture3 kettle_r
+texture4 null
+texture5 null

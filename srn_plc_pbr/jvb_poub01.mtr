@@ -1,0 +1,8 @@
+renderhint NormalAndSpecMapped
+
+texture0 jvb_poub01
+texture1 jvb_poub01_n
+texture2 jvb_poub01_s
+texture3 jvb_poub01_r
+texture4 null
+texture5 null

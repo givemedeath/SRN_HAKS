@@ -1,0 +1,6813 @@
+{
+  "tileset": "srn_placeable",
+  "before": "053673287",
+  "packs": [
+    "srn_placeable"
+  ],
+  "textures": {
+    "jvb_matress": {
+      "route": "upscale",
+      "size": [
+        512,
+        512
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jvb_morphineb": {
+      "route": "upscale",
+      "size": [
+        128,
+        128
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jvb_newspaper2": {
+      "route": "upscale",
+      "size": [
+        256,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.86,
+      "metal": 0.0
+    },
+    "jvb_oldltr01": {
+      "route": "upscale",
+      "size": [
+        256,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jvb_orangeoff": {
+      "route": "upscale",
+      "size": [
+        64,
+        64
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jvb_paint01": {
+      "route": "upscale",
+      "size": [
+        256,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.45,
+      "metal": 0.05
+    },
+    "jvb_paint02": {
+      "route": "upscale",
+      "size": [
+        256,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.45,
+      "metal": 0.05
+    },
+    "jvb_palc01": {
+      "route": "upscale",
+      "size": [
+        1024,
+        512
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jvb_paper": {
+      "route": "upscale",
+      "size": [
+        256,
+        128
+      ],
+      "delight": 0.6,
+      "roughness": 0.86,
+      "metal": 0.0
+    },
+    "jvb_papers": {
+      "route": "upscale",
+      "size": [
+        256,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.86,
+      "metal": 0.0
+    },
+    "jvb_pc01": {
+      "route": "upscale",
+      "size": [
+        512,
+        512
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jvb_phoneb01": {
+      "route": "upscale",
+      "size": [
+        512,
+        512
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jvb_platf01": {
+      "route": "upscale",
+      "size": [
+        256,
+        512
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jvb_postr": {
+      "route": "upscale",
+      "size": [
+        256,
+        512
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jvb_potf01p": {
+      "route": "upscale",
+      "size": [
+        256,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.25,
+      "metal": 0.0
+    },
+    "jvb_potf02": {
+      "route": "upscale",
+      "size": [
+        256,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.25,
+      "metal": 0.0
+    },
+    "jvb_poub01": {
+      "route": "upscale",
+      "size": [
+        512,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jvb_printer": {
+      "route": "upscale",
+      "size": [
+        256,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jvb_rampage": {
+      "route": "upscale",
+      "size": [
+        256,
+        512
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jvb_rampagefrnt": {
+      "route": "upscale",
+      "size": [
+        256,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05,
+      "stem": "jvb_rampagefrn"
+    },
+    "jvb_rampagelower": {
+      "route": "upscale",
+      "size": [
+        256,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05,
+      "stem": "jvb_rampagelow"
+    },
+    "jvb_rampagetop": {
+      "route": "upscale",
+      "size": [
+        256,
+        128
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jvb_redmdrncouch": {
+      "route": "upscale",
+      "size": [
+        512,
+        512
+      ],
+      "delight": 0.6,
+      "roughness": 0.85,
+      "metal": 0.0,
+      "stem": "jvb_redmdrncou",
+      "over": true
+    },
+    "jvb_redoff": {
+      "route": "upscale",
+      "size": [
+        64,
+        64
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jvb_riverraid": {
+      "route": "upscale",
+      "size": [
+        256,
+        512
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jvb_riverraidfro": {
+      "route": "upscale",
+      "size": [
+        256,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05,
+      "stem": "jvb_riverraidf"
+    },
+    "jvb_riverraidlow": {
+      "route": "upscale",
+      "size": [
+        256,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05,
+      "stem": "jvb_riverraidl"
+    },
+    "jvb_riverraidtop": {
+      "route": "upscale",
+      "size": [
+        256,
+        128
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05,
+      "stem": "jvb_riverraidt"
+    },
+    "jvb_rleather": {
+      "route": "upscale",
+      "size": [
+        256,
+        128
+      ],
+      "delight": 0.6,
+      "roughness": 0.85,
+      "metal": 0.0
+    },
+    "jvb_rleather2": {
+      "route": "upscale",
+      "size": [
+        256,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.85,
+      "metal": 0.0
+    },
+    "jvb_skinbooktext": {
+      "route": "upscale",
+      "size": [
+        512,
+        512
+      ],
+      "delight": 0.6,
+      "roughness": 0.65,
+      "metal": 0.0,
+      "stem": "jvb_skinbookte"
+    },
+    "jvb_stake": {
+      "route": "upscale",
+      "size": [
+        128,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jvb_steeth": {
+      "route": "upscale",
+      "size": [
+        512,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jvb_tab03": {
+      "route": "upscale",
+      "size": [
+        512,
+        512
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jvb_tab04": {
+      "route": "upscale",
+      "size": [
+        512,
+        512
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05,
+      "over": true
+    },
+    "jvb_talkie": {
+      "route": "upscale",
+      "size": [
+        256,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jvb_tape1": {
+      "route": "upscale",
+      "size": [
+        256,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jvb_tape2": {
+      "route": "upscale",
+      "size": [
+        256,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jvb_tape3": {
+      "route": "upscale",
+      "size": [
+        256,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jvb_torso1g": {
+      "route": "upscale",
+      "size": [
+        512,
+        512
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jvb_torso1s": {
+      "route": "upscale",
+      "size": [
+        256,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jvb_torso2g": {
+      "route": "upscale",
+      "size": [
+        512,
+        512
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jvb_torso2s": {
+      "route": "upscale",
+      "size": [
+        256,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jvb_wallet": {
+      "route": "upscale",
+      "size": [
+        256,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.78,
+      "metal": 0.0
+    },
+    "jvb_wcar01": {
+      "route": "upscale",
+      "size": [
+        512,
+        512
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jvb_webcam": {
+      "route": "upscale",
+      "size": [
+        256,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jvb_wheelchair2": {
+      "route": "upscale",
+      "size": [
+        256,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.65,
+      "metal": 0.0,
+      "stem": "jvb_wheelcha_1"
+    },
+    "jvb_wood01": {
+      "route": "upscale",
+      "size": [
+        512,
+        512
+      ],
+      "delight": 0.6,
+      "roughness": 0.65,
+      "metal": 0.0
+    },
+    "jvb_wood02": {
+      "route": "upscale",
+      "size": [
+        512,
+        512
+      ],
+      "delight": 0.6,
+      "roughness": 0.65,
+      "metal": 0.0
+    },
+    "jvb_wood4": {
+      "route": "upscale",
+      "size": [
+        256,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.65,
+      "metal": 0.0
+    },
+    "jvb_wood5": {
+      "route": "upscale",
+      "size": [
+        128,
+        128
+      ],
+      "delight": 0.6,
+      "roughness": 0.65,
+      "metal": 0.0
+    },
+    "jvb_zodiac": {
+      "route": "upscale",
+      "size": [
+        512,
+        1024
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jz_app01": {
+      "route": "upscale",
+      "size": [
+        512,
+        512
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jz_app02": {
+      "route": "upscale",
+      "size": [
+        512,
+        512
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jz_autopsy1": {
+      "route": "upscale",
+      "size": [
+        512,
+        512
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jz_billets": {
+      "route": "upscale",
+      "size": [
+        512,
+        512
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jz_black01": {
+      "route": "upscale",
+      "size": [
+        256,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jz_boite01": {
+      "route": "upscale",
+      "size": [
+        128,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jz_boite02": {
+      "route": "upscale",
+      "size": [
+        128,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jz_boite03": {
+      "route": "upscale",
+      "size": [
+        128,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jz_boite04": {
+      "route": "upscale",
+      "size": [
+        128,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jz_boite05": {
+      "route": "upscale",
+      "size": [
+        128,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jz_boite06": {
+      "route": "upscale",
+      "size": [
+        128,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jz_boite07": {
+      "route": "upscale",
+      "size": [
+        128,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jz_boite08": {
+      "route": "upscale",
+      "size": [
+        128,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jz_boite10": {
+      "route": "upscale",
+      "size": [
+        128,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jz_boite11": {
+      "route": "upscale",
+      "size": [
+        128,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jz_boite12": {
+      "route": "upscale",
+      "size": [
+        128,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jz_cam01": {
+      "route": "upscale",
+      "size": [
+        512,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jz_carton01": {
+      "route": "upscale",
+      "size": [
+        256,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jz_carton03": {
+      "route": "upscale",
+      "size": [
+        256,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jz_carton04": {
+      "route": "upscale",
+      "size": [
+        256,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jz_carton05": {
+      "route": "upscale",
+      "size": [
+        256,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jz_carton06": {
+      "route": "upscale",
+      "size": [
+        256,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jz_carton08": {
+      "route": "upscale",
+      "size": [
+        256,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jz_carton09": {
+      "route": "upscale",
+      "size": [
+        256,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jz_carton10": {
+      "route": "upscale",
+      "size": [
+        256,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jz_carton11": {
+      "route": "upscale",
+      "size": [
+        256,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jz_carton12": {
+      "route": "upscale",
+      "size": [
+        256,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jz_carton13": {
+      "route": "upscale",
+      "size": [
+        256,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jz_carton14": {
+      "route": "upscale",
+      "size": [
+        256,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jz_carton15": {
+      "route": "upscale",
+      "size": [
+        256,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jz_cashmere01": {
+      "route": "upscale",
+      "size": [
+        256,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jz_cjeans01": {
+      "route": "upscale",
+      "size": [
+        256,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jz_clop02": {
+      "route": "upscale",
+      "size": [
+        128,
+        128
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jz_clop03": {
+      "route": "upscale",
+      "size": [
+        128,
+        128
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jz_cookie": {
+      "route": "upscale",
+      "size": [
+        256,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jz_cuirmarro01": {
+      "route": "upscale",
+      "size": [
+        256,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jz_cuirouge01": {
+      "route": "upscale",
+      "size": [
+        256,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jz_cuirvert01": {
+      "route": "upscale",
+      "size": [
+        256,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jz_detpak01": {
+      "route": "upscale",
+      "size": [
+        512,
+        512
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jz_detpaklgt": {
+      "route": "upscale",
+      "size": [
+        256,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jz_dirtygrd_02": {
+      "route": "upscale",
+      "size": [
+        1024,
+        1024
+      ],
+      "delight": 0.6,
+      "roughness": 0.78,
+      "metal": 0.0,
+      "over": true
+    },
+    "jz_dirtygrd_03": {
+      "route": "upscale",
+      "size": [
+        1024,
+        1024
+      ],
+      "delight": 0.6,
+      "roughness": 0.78,
+      "metal": 0.0,
+      "over": true
+    },
+    "jz_dirtygrd_04": {
+      "route": "upscale",
+      "size": [
+        1024,
+        1024
+      ],
+      "delight": 0.6,
+      "roughness": 0.78,
+      "metal": 0.0,
+      "over": true
+    },
+    "jz_dirtygrd_05": {
+      "route": "upscale",
+      "size": [
+        1024,
+        1024
+      ],
+      "delight": 0.6,
+      "roughness": 0.78,
+      "metal": 0.0,
+      "over": true
+    },
+    "jz_dirtygrd_06": {
+      "route": "upscale",
+      "size": [
+        1024,
+        1024
+      ],
+      "delight": 0.6,
+      "roughness": 0.78,
+      "metal": 0.0,
+      "over": true
+    },
+    "jz_dirtygrd_07": {
+      "route": "upscale",
+      "size": [
+        1024,
+        1024
+      ],
+      "delight": 0.6,
+      "roughness": 0.78,
+      "metal": 0.0,
+      "over": true
+    },
+    "jz_dirtygrdc_02": {
+      "route": "upscale",
+      "size": [
+        1024,
+        1024
+      ],
+      "delight": 0.6,
+      "roughness": 0.78,
+      "metal": 0.0,
+      "stem": "jz_dirtygrdc_1",
+      "over": true
+    },
+    "jz_dirtygrdc_03": {
+      "route": "upscale",
+      "size": [
+        1024,
+        1024
+      ],
+      "delight": 0.6,
+      "roughness": 0.78,
+      "metal": 0.0,
+      "stem": "jz_dirtygrdc_2",
+      "over": true
+    },
+    "jz_dirtygrdc_04": {
+      "route": "upscale",
+      "size": [
+        1024,
+        1024
+      ],
+      "delight": 0.6,
+      "roughness": 0.78,
+      "metal": 0.0,
+      "stem": "jz_dirtygrdc_3",
+      "over": true
+    },
+    "jz_dirtygrdc_05": {
+      "route": "upscale",
+      "size": [
+        1024,
+        1024
+      ],
+      "delight": 0.6,
+      "roughness": 0.78,
+      "metal": 0.0,
+      "stem": "jz_dirtygrdc_4",
+      "over": true
+    },
+    "jz_dirtygrdc_07": {
+      "route": "upscale",
+      "size": [
+        1024,
+        1024
+      ],
+      "delight": 0.6,
+      "roughness": 0.78,
+      "metal": 0.0,
+      "stem": "jz_dirtygrdc_5",
+      "over": true
+    },
+    "jz_discoball": {
+      "route": "upscale",
+      "size": [
+        128,
+        128
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jz_ds9_main": {
+      "route": "upscale",
+      "size": [
+        1024,
+        1024
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05,
+      "over": true
+    },
+    "jz_ds9_sec": {
+      "route": "upscale",
+      "size": [
+        1024,
+        1024
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05,
+      "over": true
+    },
+    "jz_esccoli_01": {
+      "route": "upscale",
+      "size": [
+        512,
+        512
+      ],
+      "delight": 0.6,
+      "roughness": 0.78,
+      "metal": 0.0
+    },
+    "jz_esccoli_02": {
+      "route": "upscale",
+      "size": [
+        512,
+        512
+      ],
+      "delight": 0.6,
+      "roughness": 0.78,
+      "metal": 0.0
+    },
+    "jz_esccoli_03": {
+      "route": "upscale",
+      "size": [
+        512,
+        512
+      ],
+      "delight": 0.6,
+      "roughness": 0.78,
+      "metal": 0.0
+    },
+    "jz_esccoli_04": {
+      "route": "upscale",
+      "size": [
+        512,
+        512
+      ],
+      "delight": 0.6,
+      "roughness": 0.78,
+      "metal": 0.0
+    },
+    "jz_etag01": {
+      "route": "upscale",
+      "size": [
+        256,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jz_food01": {
+      "route": "upscale",
+      "size": [
+        512,
+        512
+      ],
+      "delight": 0.6,
+      "roughness": 0.86,
+      "metal": 0.0
+    },
+    "jz_food02": {
+      "route": "upscale",
+      "size": [
+        512,
+        512
+      ],
+      "delight": 0.6,
+      "roughness": 0.86,
+      "metal": 0.0
+    },
+    "jz_fruits01": {
+      "route": "upscale",
+      "size": [
+        512,
+        512
+      ],
+      "delight": 0.6,
+      "roughness": 0.86,
+      "metal": 0.0
+    },
+    "jz_fruits02": {
+      "route": "upscale",
+      "size": [
+        512,
+        512
+      ],
+      "delight": 0.6,
+      "roughness": 0.86,
+      "metal": 0.0
+    },
+    "jz_grdpapers02": {
+      "route": "upscale",
+      "size": [
+        256,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.86,
+      "metal": 0.0
+    },
+    "jz_grdpapers03": {
+      "route": "upscale",
+      "size": [
+        256,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.86,
+      "metal": 0.0
+    },
+    "jz_grdpapers04": {
+      "route": "upscale",
+      "size": [
+        256,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.86,
+      "metal": 0.0
+    },
+    "jz_grdpapers06": {
+      "route": "upscale",
+      "size": [
+        256,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.86,
+      "metal": 0.0
+    },
+    "jz_grdpapers07": {
+      "route": "upscale",
+      "size": [
+        256,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.86,
+      "metal": 0.0
+    },
+    "jz_grdpapers08": {
+      "route": "upscale",
+      "size": [
+        256,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.86,
+      "metal": 0.0
+    },
+    "jz_grdpapers09": {
+      "route": "upscale",
+      "size": [
+        256,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.86,
+      "metal": 0.0
+    },
+    "jz_grdpapers10": {
+      "route": "upscale",
+      "size": [
+        256,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.86,
+      "metal": 0.0
+    },
+    "jz_grdpapers11": {
+      "route": "upscale",
+      "size": [
+        256,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.86,
+      "metal": 0.0
+    },
+    "jz_grdpapers12": {
+      "route": "upscale",
+      "size": [
+        256,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.86,
+      "metal": 0.0
+    },
+    "jz_grdpapers13": {
+      "route": "upscale",
+      "size": [
+        256,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.86,
+      "metal": 0.0
+    },
+    "jz_grdpapers14": {
+      "route": "upscale",
+      "size": [
+        256,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.86,
+      "metal": 0.0
+    },
+    "jz_grdpapers15": {
+      "route": "upscale",
+      "size": [
+        256,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.86,
+      "metal": 0.0
+    },
+    "jz_grdpapers16": {
+      "route": "upscale",
+      "size": [
+        256,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.86,
+      "metal": 0.0
+    },
+    "jz_grdpapers17": {
+      "route": "upscale",
+      "size": [
+        256,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.86,
+      "metal": 0.0
+    },
+    "jz_grenade01": {
+      "route": "upscale",
+      "size": [
+        128,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jz_hambrg01": {
+      "route": "upscale",
+      "size": [
+        256,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jz_hambrg02": {
+      "route": "upscale",
+      "size": [
+        256,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jz_hvrsld01": {
+      "route": "upscale",
+      "size": [
+        512,
+        512
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jz_hvrsld02": {
+      "route": "upscale",
+      "size": [
+        512,
+        512
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jz_jerrycan01": {
+      "route": "upscale",
+      "size": [
+        256,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jz_jerrycan02": {
+      "route": "upscale",
+      "size": [
+        256,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jz_jerrycan03": {
+      "route": "upscale",
+      "size": [
+        256,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jz_lave01": {
+      "route": "upscale",
+      "size": [
+        512,
+        512
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05,
+      "over": true
+    },
+    "jz_leatherseat": {
+      "route": "upscale",
+      "size": [
+        256,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.85,
+      "metal": 0.0
+    },
+    "jz_lswitch01": {
+      "route": "upscale",
+      "size": [
+        64,
+        64
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jz_lswitch02": {
+      "route": "upscale",
+      "size": [
+        64,
+        64
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jz_lswitch03": {
+      "route": "upscale",
+      "size": [
+        64,
+        64
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jz_marg01": {
+      "route": "upscale",
+      "size": [
+        512,
+        512
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05,
+      "over": true
+    },
+    "jz_marg02": {
+      "route": "upscale",
+      "size": [
+        512,
+        512
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05,
+      "over": true
+    },
+    "jz_marg03": {
+      "route": "upscale",
+      "size": [
+        512,
+        512
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05,
+      "over": true
+    },
+    "jz_marg04": {
+      "route": "upscale",
+      "size": [
+        512,
+        512
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05,
+      "over": true
+    },
+    "jz_marg05": {
+      "route": "upscale",
+      "size": [
+        512,
+        512
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05,
+      "over": true
+    },
+    "jz_marg06": {
+      "route": "upscale",
+      "size": [
+        512,
+        512
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05,
+      "over": true
+    },
+    "jz_meublecoin01": {
+      "route": "upscale",
+      "size": [
+        256,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05,
+      "stem": "jz_meublecoin0"
+    },
+    "jz_meublecoin02": {
+      "route": "upscale",
+      "size": [
+        256,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05,
+      "stem": "jz_meublecoi_1"
+    },
+    "jz_missile02": {
+      "route": "upscale",
+      "size": [
+        512,
+        512
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05,
+      "over": true
+    },
+    "jz_missile03": {
+      "route": "upscale",
+      "size": [
+        512,
+        512
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05,
+      "over": true
+    },
+    "jz_missile04": {
+      "route": "upscale",
+      "size": [
+        128,
+        512
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jz_mpalet02": {
+      "route": "upscale",
+      "size": [
+        512,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jz_notice01": {
+      "route": "upscale",
+      "size": [
+        512,
+        512
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jz_notice02": {
+      "route": "upscale",
+      "size": [
+        512,
+        512
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jz_notice03": {
+      "route": "upscale",
+      "size": [
+        512,
+        512
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jz_notice04": {
+      "route": "upscale",
+      "size": [
+        256,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jz_palet01": {
+      "route": "upscale",
+      "size": [
+        512,
+        512
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jz_palet03": {
+      "route": "upscale",
+      "size": [
+        512,
+        512
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jz_palet04": {
+      "route": "upscale",
+      "size": [
+        512,
+        512
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jz_palet05": {
+      "route": "upscale",
+      "size": [
+        512,
+        512
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jz_palet06": {
+      "route": "upscale",
+      "size": [
+        512,
+        512
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jz_palet07": {
+      "route": "upscale",
+      "size": [
+        512,
+        512
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jz_palet08": {
+      "route": "upscale",
+      "size": [
+        512,
+        512
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jz_plates01": {
+      "route": "upscale",
+      "size": [
+        512,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.25,
+      "metal": 0.0
+    },
+    "jz_redf01": {
+      "route": "upscale",
+      "size": [
+        256,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05,
+      "over": true
+    },
+    "jz_redf02": {
+      "route": "upscale",
+      "size": [
+        256,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05,
+      "over": true
+    },
+    "jz_redf03": {
+      "route": "upscale",
+      "size": [
+        256,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05,
+      "over": true
+    },
+    "jz_redf04": {
+      "route": "upscale",
+      "size": [
+        256,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05,
+      "over": true
+    },
+    "jz_redf05": {
+      "route": "upscale",
+      "size": [
+        256,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05,
+      "over": true
+    },
+    "jz_saltar": {
+      "route": "upscale",
+      "size": [
+        256,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jz_satin01": {
+      "route": "upscale",
+      "size": [
+        512,
+        512
+      ],
+      "delight": 0.6,
+      "roughness": 0.38,
+      "metal": 0.75
+    },
+    "jz_sconce01": {
+      "route": "upscale",
+      "size": [
+        1024,
+        512
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jz_sconce01b": {
+      "route": "upscale",
+      "size": [
+        256,
+        128
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jz_sfchair01": {
+      "route": "upscale",
+      "size": [
+        256,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.65,
+      "metal": 0.0
+    },
+    "jz_sfp01": {
+      "route": "upscale",
+      "size": [
+        256,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jz_sfp010": {
+      "route": "upscale",
+      "size": [
+        256,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jz_sfp011": {
+      "route": "upscale",
+      "size": [
+        512,
+        512
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05,
+      "over": true
+    },
+    "jz_sfp012": {
+      "route": "upscale",
+      "size": [
+        1024,
+        1024
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05,
+      "over": true
+    },
+    "jz_sfp013": {
+      "route": "upscale",
+      "size": [
+        256,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jz_sfp014": {
+      "route": "upscale",
+      "size": [
+        256,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jz_sfp015": {
+      "route": "upscale",
+      "size": [
+        256,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jz_sfp016": {
+      "route": "upscale",
+      "size": [
+        512,
+        512
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05,
+      "over": true
+    },
+    "jz_sfp017": {
+      "route": "upscale",
+      "size": [
+        512,
+        512
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05,
+      "over": true
+    },
+    "jz_sfp02": {
+      "route": "upscale",
+      "size": [
+        256,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jz_sfp022": {
+      "route": "upscale",
+      "size": [
+        512,
+        512
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05,
+      "over": true
+    },
+    "jz_sfp023": {
+      "route": "upscale",
+      "size": [
+        512,
+        512
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05,
+      "over": true
+    },
+    "jz_sfp024": {
+      "route": "upscale",
+      "size": [
+        512,
+        512
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05,
+      "over": true
+    },
+    "jz_sfp025": {
+      "route": "upscale",
+      "size": [
+        512,
+        512
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05,
+      "over": true
+    },
+    "jz_sfp025b": {
+      "route": "upscale",
+      "size": [
+        512,
+        512
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05,
+      "over": true
+    },
+    "jz_sfp027": {
+      "route": "upscale",
+      "size": [
+        512,
+        512
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05,
+      "over": true
+    },
+    "jz_sfp028": {
+      "route": "upscale",
+      "size": [
+        512,
+        512
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05,
+      "over": true
+    },
+    "jz_sfp03": {
+      "route": "upscale",
+      "size": [
+        256,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jz_sfp030": {
+      "route": "upscale",
+      "size": [
+        256,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jz_sfp031": {
+      "route": "upscale",
+      "size": [
+        256,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jz_sfp034": {
+      "route": "upscale",
+      "size": [
+        512,
+        512
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05,
+      "over": true
+    },
+    "jz_sfp035": {
+      "route": "upscale",
+      "size": [
+        512,
+        512
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05,
+      "over": true
+    },
+    "jz_sfp036": {
+      "route": "upscale",
+      "size": [
+        512,
+        512
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05,
+      "over": true
+    },
+    "jz_sfp037": {
+      "route": "upscale",
+      "size": [
+        512,
+        512
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05,
+      "over": true
+    },
+    "jz_sfp038": {
+      "route": "upscale",
+      "size": [
+        512,
+        512
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05,
+      "over": true
+    },
+    "jz_sfp04": {
+      "route": "upscale",
+      "size": [
+        256,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jz_sfp041": {
+      "route": "upscale",
+      "size": [
+        256,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jz_sfp043": {
+      "route": "upscale",
+      "size": [
+        512,
+        512
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jz_sfp044": {
+      "route": "upscale",
+      "size": [
+        512,
+        512
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jz_sfp045": {
+      "route": "upscale",
+      "size": [
+        512,
+        512
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jz_sfp047": {
+      "route": "upscale",
+      "size": [
+        512,
+        512
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jz_sfp049": {
+      "route": "upscale",
+      "size": [
+        256,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jz_sfp05": {
+      "route": "upscale",
+      "size": [
+        512,
+        512
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05,
+      "over": true
+    },
+    "jz_sfp051": {
+      "route": "upscale",
+      "size": [
+        512,
+        512
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05,
+      "over": true
+    },
+    "jz_sfp052": {
+      "route": "upscale",
+      "size": [
+        512,
+        512
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05,
+      "over": true
+    },
+    "jz_sfp052s": {
+      "route": "upscale",
+      "size": [
+        128,
+        128
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jz_sfp053": {
+      "route": "upscale",
+      "size": [
+        512,
+        512
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05,
+      "over": true
+    },
+    "jz_sfp053s": {
+      "route": "upscale",
+      "size": [
+        128,
+        128
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jz_sfp054": {
+      "route": "upscale",
+      "size": [
+        256,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05,
+      "over": true
+    },
+    "jz_sfp054s": {
+      "route": "upscale",
+      "size": [
+        128,
+        64
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jz_sfp059": {
+      "route": "upscale",
+      "size": [
+        512,
+        512
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05,
+      "over": true
+    },
+    "jz_sfp059s": {
+      "route": "upscale",
+      "size": [
+        128,
+        128
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jz_sfp06": {
+      "route": "upscale",
+      "size": [
+        256,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jz_sfp061": {
+      "route": "upscale",
+      "size": [
+        1024,
+        1024
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05,
+      "over": true
+    },
+    "jz_sfp062": {
+      "route": "upscale",
+      "size": [
+        256,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05,
+      "over": true
+    },
+    "jz_sfp068": {
+      "route": "upscale",
+      "size": [
+        512,
+        512
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05,
+      "over": true
+    },
+    "jz_sfp069": {
+      "route": "upscale",
+      "size": [
+        512,
+        512
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05,
+      "over": true
+    },
+    "jz_sfp07": {
+      "route": "upscale",
+      "size": [
+        512,
+        512
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05,
+      "over": true
+    },
+    "jz_sfp070": {
+      "route": "upscale",
+      "size": [
+        256,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jz_sfp073": {
+      "route": "upscale",
+      "size": [
+        512,
+        512
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05,
+      "over": true
+    },
+    "jz_sfp075": {
+      "route": "upscale",
+      "size": [
+        128,
+        128
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jz_sfp076": {
+      "route": "upscale",
+      "size": [
+        128,
+        128
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jz_sfp077": {
+      "route": "upscale",
+      "size": [
+        256,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jz_sfp08": {
+      "route": "upscale",
+      "size": [
+        512,
+        512
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05,
+      "over": true
+    },
+    "jz_sfp080": {
+      "route": "upscale",
+      "size": [
+        256,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jz_sfp081": {
+      "route": "upscale",
+      "size": [
+        256,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jz_sfp082": {
+      "route": "upscale",
+      "size": [
+        128,
+        128
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jz_sfp083": {
+      "route": "upscale",
+      "size": [
+        128,
+        128
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jz_sfp084": {
+      "route": "upscale",
+      "size": [
+        512,
+        512
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05,
+      "over": true
+    },
+    "jz_sfp086": {
+      "route": "upscale",
+      "size": [
+        512,
+        512
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05,
+      "over": true
+    },
+    "jz_sfp088": {
+      "route": "upscale",
+      "size": [
+        1024,
+        1024
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05,
+      "over": true
+    },
+    "jz_sfp09": {
+      "route": "upscale",
+      "size": [
+        512,
+        512
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05,
+      "over": true
+    },
+    "jz_sfp090": {
+      "route": "upscale",
+      "size": [
+        512,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05,
+      "over": true
+    },
+    "jz_sfp091": {
+      "route": "upscale",
+      "size": [
+        512,
+        512
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05,
+      "over": true
+    },
+    "jz_sfp092": {
+      "route": "upscale",
+      "size": [
+        512,
+        512
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05,
+      "over": true
+    },
+    "jz_sfp093": {
+      "route": "upscale",
+      "size": [
+        512,
+        512
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05,
+      "over": true
+    },
+    "jz_sfp094": {
+      "route": "upscale",
+      "size": [
+        512,
+        512
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05,
+      "over": true
+    },
+    "jz_sfp095": {
+      "route": "upscale",
+      "size": [
+        512,
+        512
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05,
+      "over": true
+    },
+    "jz_sfp096": {
+      "route": "upscale",
+      "size": [
+        512,
+        512
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05,
+      "over": true
+    },
+    "jz_sfp097": {
+      "route": "upscale",
+      "size": [
+        1024,
+        1024
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05,
+      "over": true
+    },
+    "jz_sfp098": {
+      "route": "upscale",
+      "size": [
+        512,
+        512
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05,
+      "over": true
+    },
+    "jz_sfp099": {
+      "route": "upscale",
+      "size": [
+        512,
+        512
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05,
+      "over": true
+    },
+    "jz_sfp100": {
+      "route": "upscale",
+      "size": [
+        512,
+        512
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05,
+      "over": true
+    },
+    "jz_sfp101": {
+      "route": "upscale",
+      "size": [
+        256,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05,
+      "over": true
+    },
+    "jz_sfp102a": {
+      "route": "upscale",
+      "size": [
+        256,
+        128
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jz_sfp102b": {
+      "route": "upscale",
+      "size": [
+        256,
+        128
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jz_sfp103a": {
+      "route": "upscale",
+      "size": [
+        512,
+        512
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05,
+      "over": true
+    },
+    "jz_sfp103b": {
+      "route": "upscale",
+      "size": [
+        256,
+        128
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jz_sfp104": {
+      "route": "upscale",
+      "size": [
+        256,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jz_sfp105": {
+      "route": "upscale",
+      "size": [
+        512,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05,
+      "over": true
+    },
+    "jz_sfp108": {
+      "route": "upscale",
+      "size": [
+        256,
+        128
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jz_sfp109": {
+      "route": "upscale",
+      "size": [
+        512,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05,
+      "over": true
+    },
+    "jz_sfp109b": {
+      "route": "upscale",
+      "size": [
+        64,
+        64
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jz_sfp110": {
+      "route": "upscale",
+      "size": [
+        256,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jz_sfp110b": {
+      "route": "upscale",
+      "size": [
+        128,
+        128
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05,
+      "over": true
+    },
+    "jz_sfp111": {
+      "route": "upscale",
+      "size": [
+        512,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05,
+      "over": true
+    },
+    "jz_sfp111b": {
+      "route": "upscale",
+      "size": [
+        64,
+        128
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jz_sfp112": {
+      "route": "upscale",
+      "size": [
+        128,
+        128
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jz_sfp112b": {
+      "route": "upscale",
+      "size": [
+        64,
+        64
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jz_sfp113": {
+      "route": "upscale",
+      "size": [
+        64,
+        64
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jz_sfp113b": {
+      "route": "upscale",
+      "size": [
+        64,
+        64
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jz_sfp114b": {
+      "route": "upscale",
+      "size": [
+        64,
+        64
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jz_sfp116": {
+      "route": "upscale",
+      "size": [
+        512,
+        512
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05,
+      "over": true
+    },
+    "jz_sfp117b": {
+      "route": "upscale",
+      "size": [
+        256,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05,
+      "over": true
+    },
+    "jz_sfp119": {
+      "route": "upscale",
+      "size": [
+        256,
+        512
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05,
+      "over": true
+    },
+    "jz_sfp120": {
+      "route": "upscale",
+      "size": [
+        512,
+        512
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05,
+      "over": true
+    },
+    "jz_sfp122": {
+      "route": "upscale",
+      "size": [
+        256,
+        512
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05,
+      "over": true
+    },
+    "jz_sfp123": {
+      "route": "upscale",
+      "size": [
+        256,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05,
+      "over": true
+    },
+    "jz_sfp124": {
+      "route": "upscale",
+      "size": [
+        512,
+        512
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05,
+      "over": true
+    },
+    "jz_sfp125": {
+      "route": "upscale",
+      "size": [
+        1024,
+        1024
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05,
+      "over": true
+    },
+    "jz_sfp_frameg": {
+      "route": "upscale",
+      "size": [
+        256,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jz_sfpillar01": {
+      "route": "upscale",
+      "size": [
+        1024,
+        1024
+      ],
+      "delight": 0.6,
+      "roughness": 0.78,
+      "metal": 0.0
+    },
+    "jz_texture39": {
+      "route": "upscale",
+      "size": [
+        512,
+        512
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05,
+      "over": true
+    },
+    "jz_texture41a": {
+      "route": "upscale",
+      "size": [
+        256,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jz_texture42": {
+      "route": "upscale",
+      "size": [
+        512,
+        512
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jz_texture44": {
+      "route": "upscale",
+      "size": [
+        256,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jz_thermos01": {
+      "route": "upscale",
+      "size": [
+        64,
+        64
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jz_tractorb01": {
+      "route": "upscale",
+      "size": [
+        1024,
+        1024
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jz_tractorp01": {
+      "route": "upscale",
+      "size": [
+        256,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jz_tractort01": {
+      "route": "upscale",
+      "size": [
+        1024,
+        1024
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jz_treflee01": {
+      "route": "upscale",
+      "size": [
+        256,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05,
+      "over": true
+    },
+    "jz_treflee02": {
+      "route": "upscale",
+      "size": [
+        256,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05,
+      "over": true
+    },
+    "jz_treflee03": {
+      "route": "upscale",
+      "size": [
+        256,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05,
+      "over": true
+    },
+    "jz_treflee04": {
+      "route": "upscale",
+      "size": [
+        256,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05,
+      "over": true
+    },
+    "jz_treflee05": {
+      "route": "upscale",
+      "size": [
+        256,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05,
+      "over": true
+    },
+    "jz_treflee06": {
+      "route": "upscale",
+      "size": [
+        256,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05,
+      "over": true
+    },
+    "jz_treflee07": {
+      "route": "upscale",
+      "size": [
+        256,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05,
+      "over": true
+    },
+    "jz_trefles00": {
+      "route": "upscale",
+      "size": [
+        512,
+        512
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05,
+      "over": true
+    },
+    "jz_trefles01": {
+      "route": "upscale",
+      "size": [
+        512,
+        512
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05,
+      "over": true
+    },
+    "jz_trefles02": {
+      "route": "upscale",
+      "size": [
+        512,
+        512
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05,
+      "over": true
+    },
+    "jz_trefles03": {
+      "route": "upscale",
+      "size": [
+        512,
+        512
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05,
+      "over": true
+    },
+    "jz_trefles04": {
+      "route": "upscale",
+      "size": [
+        512,
+        512
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05,
+      "over": true
+    },
+    "jz_trefles05": {
+      "route": "upscale",
+      "size": [
+        512,
+        512
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05,
+      "over": true
+    },
+    "jz_twinpod01": {
+      "route": "upscale",
+      "size": [
+        1024,
+        1024
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jz_tx_tool": {
+      "route": "upscale",
+      "size": [
+        128,
+        128
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jz_txt_osier01": {
+      "route": "upscale",
+      "size": [
+        256,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jz_txt_osier02": {
+      "route": "upscale",
+      "size": [
+        512,
+        512
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05,
+      "over": true
+    },
+    "jz_txts2_004": {
+      "route": "upscale",
+      "size": [
+        128,
+        128
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jz_txts2_011": {
+      "route": "upscale",
+      "size": [
+        128,
+        128
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jz_wllpapers02": {
+      "route": "upscale",
+      "size": [
+        256,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.86,
+      "metal": 0.0
+    },
+    "jz_wllpapers03": {
+      "route": "upscale",
+      "size": [
+        256,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.86,
+      "metal": 0.0
+    },
+    "jz_wllpapers04": {
+      "route": "upscale",
+      "size": [
+        256,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.86,
+      "metal": 0.0
+    },
+    "jz_wllpapers05": {
+      "route": "upscale",
+      "size": [
+        256,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.86,
+      "metal": 0.0
+    },
+    "jz_wllpapers06": {
+      "route": "upscale",
+      "size": [
+        256,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.86,
+      "metal": 0.0
+    },
+    "jz_wllpapers07": {
+      "route": "upscale",
+      "size": [
+        256,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.86,
+      "metal": 0.0
+    },
+    "jz_wshelves02": {
+      "route": "upscale",
+      "size": [
+        512,
+        512
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jz_yelv01": {
+      "route": "upscale",
+      "size": [
+        256,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05,
+      "over": true
+    },
+    "jz_yelv02": {
+      "route": "upscale",
+      "size": [
+        256,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05,
+      "over": true
+    },
+    "jz_yelv03": {
+      "route": "upscale",
+      "size": [
+        256,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05,
+      "over": true
+    },
+    "jz_yelv04": {
+      "route": "upscale",
+      "size": [
+        256,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05,
+      "over": true
+    },
+    "jz_yelv05": {
+      "route": "upscale",
+      "size": [
+        256,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05,
+      "over": true
+    },
+    "jz_yelv06": {
+      "route": "upscale",
+      "size": [
+        256,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05,
+      "over": true
+    },
+    "jzg_10mm": {
+      "route": "upscale",
+      "size": [
+        256,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jzg_38special": {
+      "route": "upscale",
+      "size": [
+        256,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jzg_57body": {
+      "route": "upscale",
+      "size": [
+        256,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jzg_57m": {
+      "route": "upscale",
+      "size": [
+        256,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jzg_57s": {
+      "route": "upscale",
+      "size": [
+        256,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jzg_anacond2": {
+      "route": "upscale",
+      "size": [
+        256,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jzg_anaconda": {
+      "route": "upscale",
+      "size": [
+        256,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jzg_autoflecht": {
+      "route": "upscale",
+      "size": [
+        256,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jzg_autoslug": {
+      "route": "upscale",
+      "size": [
+        256,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jzg_avspdr01": {
+      "route": "upscale",
+      "size": [
+        1024,
+        1024
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05,
+      "over": true
+    },
+    "jzg_avspdr01b": {
+      "route": "upscale",
+      "size": [
+        1024,
+        512
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05,
+      "over": true
+    },
+    "jzg_avspdr01i": {
+      "route": "upscale",
+      "size": [
+        1024,
+        512
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05,
+      "over": true
+    },
+    "jzg_avspdr01w": {
+      "route": "upscale",
+      "size": [
+        512,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jzg_blaster": {
+      "route": "upscale",
+      "size": [
+        256,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jzg_blaster2": {
+      "route": "upscale",
+      "size": [
+        256,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jzg_bsunf01a": {
+      "route": "upscale",
+      "size": [
+        1024,
+        1024
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05,
+      "over": true
+    },
+    "jzg_bsunf01w": {
+      "route": "upscale",
+      "size": [
+        256,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05,
+      "over": true
+    },
+    "jzg_famas": {
+      "route": "upscale",
+      "size": [
+        256,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jzg_flamer": {
+      "route": "upscale",
+      "size": [
+        256,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jzg_fnp90": {
+      "route": "upscale",
+      "size": [
+        256,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jzg_fspdr01": {
+      "route": "upscale",
+      "size": [
+        1024,
+        1024
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05,
+      "over": true
+    },
+    "jzg_fspdr01w": {
+      "route": "upscale",
+      "size": [
+        512,
+        512
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05,
+      "over": true
+    },
+    "jzg_ingram": {
+      "route": "upscale",
+      "size": [
+        256,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jzg_k98sni": {
+      "route": "upscale",
+      "size": [
+        256,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jzg_luspdr01": {
+      "route": "upscale",
+      "size": [
+        1024,
+        1024
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05,
+      "over": true
+    },
+    "jzg_luspdr01e": {
+      "route": "upscale",
+      "size": [
+        256,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jzg_m3super1": {
+      "route": "upscale",
+      "size": [
+        256,
+        128
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jzg_m3super2": {
+      "route": "upscale",
+      "size": [
+        256,
+        128
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jzg_m4a1": {
+      "route": "upscale",
+      "size": [
+        256,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jzg_mossberg": {
+      "route": "upscale",
+      "size": [
+        256,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.86,
+      "metal": 0.0
+    },
+    "jzg_mp40": {
+      "route": "upscale",
+      "size": [
+        256,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jzg_mp5": {
+      "route": "upscale",
+      "size": [
+        256,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jzg_p_grease": {
+      "route": "upscale",
+      "size": [
+        256,
+        128
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jzg_p_mp40": {
+      "route": "upscale",
+      "size": [
+        256,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jzg_pistolet01": {
+      "route": "upscale",
+      "size": [
+        256,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jzg_pulserifle": {
+      "route": "upscale",
+      "size": [
+        256,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jzg_python": {
+      "route": "upscale",
+      "size": [
+        256,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jzg_remngtn": {
+      "route": "upscale",
+      "size": [
+        256,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jzg_sg552": {
+      "route": "upscale",
+      "size": [
+        256,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jzg_snip02": {
+      "route": "upscale",
+      "size": [
+        256,
+        128
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jzg_spas12": {
+      "route": "upscale",
+      "size": [
+        512,
+        128
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jzg_spbk01": {
+      "route": "upscale",
+      "size": [
+        512,
+        512
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jzg_spring": {
+      "route": "upscale",
+      "size": [
+        128,
+        128
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jzg_steyrssg": {
+      "route": "upscale",
+      "size": [
+        256,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jzg_stg44": {
+      "route": "upscale",
+      "size": [
+        256,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jzg_tavor": {
+      "route": "upscale",
+      "size": [
+        256,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jzg_tommy": {
+      "route": "upscale",
+      "size": [
+        256,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jzg_xm1014": {
+      "route": "upscale",
+      "size": [
+        256,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jzposter001": {
+      "route": "upscale",
+      "size": [
+        128,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jzposter002": {
+      "route": "upscale",
+      "size": [
+        128,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jzposter003": {
+      "route": "upscale",
+      "size": [
+        128,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jzposter004": {
+      "route": "upscale",
+      "size": [
+        128,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jzposter005": {
+      "route": "upscale",
+      "size": [
+        128,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jzposter006": {
+      "route": "upscale",
+      "size": [
+        128,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jzposter007": {
+      "route": "upscale",
+      "size": [
+        128,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jzposter008": {
+      "route": "upscale",
+      "size": [
+        128,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jzposter009": {
+      "route": "upscale",
+      "size": [
+        128,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jzposter010": {
+      "route": "upscale",
+      "size": [
+        128,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jzposter011": {
+      "route": "upscale",
+      "size": [
+        128,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jzposter012": {
+      "route": "upscale",
+      "size": [
+        128,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jzposter013": {
+      "route": "upscale",
+      "size": [
+        128,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jzposter014": {
+      "route": "upscale",
+      "size": [
+        128,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jzposter015": {
+      "route": "upscale",
+      "size": [
+        128,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jzposter016": {
+      "route": "upscale",
+      "size": [
+        128,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jzposter017": {
+      "route": "upscale",
+      "size": [
+        128,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jzposter018": {
+      "route": "upscale",
+      "size": [
+        128,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jzposter019": {
+      "route": "upscale",
+      "size": [
+        128,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jzposter020": {
+      "route": "upscale",
+      "size": [
+        128,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jzposter021": {
+      "route": "upscale",
+      "size": [
+        128,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jzposter022": {
+      "route": "upscale",
+      "size": [
+        128,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jzposter023": {
+      "route": "upscale",
+      "size": [
+        128,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jzposter024": {
+      "route": "upscale",
+      "size": [
+        128,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jzposter025": {
+      "route": "upscale",
+      "size": [
+        128,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jzposter026": {
+      "route": "upscale",
+      "size": [
+        128,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jzposter027": {
+      "route": "upscale",
+      "size": [
+        128,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jzposter028": {
+      "route": "upscale",
+      "size": [
+        128,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jzposter029": {
+      "route": "upscale",
+      "size": [
+        128,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jzposter030": {
+      "route": "upscale",
+      "size": [
+        128,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jzposter031": {
+      "route": "upscale",
+      "size": [
+        128,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jzposter032": {
+      "route": "upscale",
+      "size": [
+        128,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jzposter033": {
+      "route": "upscale",
+      "size": [
+        128,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jzposter034": {
+      "route": "upscale",
+      "size": [
+        128,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jzposter035": {
+      "route": "upscale",
+      "size": [
+        128,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jzposter036": {
+      "route": "upscale",
+      "size": [
+        128,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jzposter037": {
+      "route": "upscale",
+      "size": [
+        128,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jzposter038": {
+      "route": "upscale",
+      "size": [
+        128,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jzposter039": {
+      "route": "upscale",
+      "size": [
+        128,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jzposter040": {
+      "route": "upscale",
+      "size": [
+        128,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jzposter041": {
+      "route": "upscale",
+      "size": [
+        128,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jzposter042": {
+      "route": "upscale",
+      "size": [
+        128,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jzposter043": {
+      "route": "upscale",
+      "size": [
+        128,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jzposter044": {
+      "route": "upscale",
+      "size": [
+        128,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jzposter045": {
+      "route": "upscale",
+      "size": [
+        128,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jzposter046": {
+      "route": "upscale",
+      "size": [
+        128,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jzposter047": {
+      "route": "upscale",
+      "size": [
+        256,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jzposter048": {
+      "route": "upscale",
+      "size": [
+        256,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jzposter049": {
+      "route": "upscale",
+      "size": [
+        256,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jzposter050": {
+      "route": "upscale",
+      "size": [
+        256,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jzposter051": {
+      "route": "upscale",
+      "size": [
+        256,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jzposter052": {
+      "route": "upscale",
+      "size": [
+        128,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jzposter053": {
+      "route": "upscale",
+      "size": [
+        128,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jzposter054": {
+      "route": "upscale",
+      "size": [
+        128,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jzposter055": {
+      "route": "upscale",
+      "size": [
+        128,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jzposter056": {
+      "route": "upscale",
+      "size": [
+        128,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jzposter057": {
+      "route": "upscale",
+      "size": [
+        128,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jzposter058": {
+      "route": "upscale",
+      "size": [
+        128,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jzposter059": {
+      "route": "upscale",
+      "size": [
+        128,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jzposter060": {
+      "route": "upscale",
+      "size": [
+        128,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jzposter061": {
+      "route": "upscale",
+      "size": [
+        128,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jzposter062": {
+      "route": "upscale",
+      "size": [
+        128,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jzposter063": {
+      "route": "upscale",
+      "size": [
+        128,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jzposter064": {
+      "route": "upscale",
+      "size": [
+        128,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jzposter065": {
+      "route": "upscale",
+      "size": [
+        128,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jzposter066": {
+      "route": "upscale",
+      "size": [
+        128,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jzposter067": {
+      "route": "upscale",
+      "size": [
+        128,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jzposter068": {
+      "route": "upscale",
+      "size": [
+        128,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jzposter069": {
+      "route": "upscale",
+      "size": [
+        128,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jzposter070": {
+      "route": "upscale",
+      "size": [
+        128,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jzposter071": {
+      "route": "upscale",
+      "size": [
+        128,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jzposter072": {
+      "route": "upscale",
+      "size": [
+        128,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jzposter073": {
+      "route": "upscale",
+      "size": [
+        128,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jzposter074": {
+      "route": "upscale",
+      "size": [
+        128,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jzposter075": {
+      "route": "upscale",
+      "size": [
+        128,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jzposter076": {
+      "route": "upscale",
+      "size": [
+        128,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jzposter077": {
+      "route": "upscale",
+      "size": [
+        128,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jzposter078": {
+      "route": "upscale",
+      "size": [
+        128,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jzposter079": {
+      "route": "upscale",
+      "size": [
+        128,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jzposter080": {
+      "route": "upscale",
+      "size": [
+        128,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jzposter081": {
+      "route": "upscale",
+      "size": [
+        128,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jzposter082": {
+      "route": "upscale",
+      "size": [
+        128,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jzposter083": {
+      "route": "upscale",
+      "size": [
+        128,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jzposter084": {
+      "route": "upscale",
+      "size": [
+        128,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jzposter085": {
+      "route": "upscale",
+      "size": [
+        128,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jzposter086": {
+      "route": "upscale",
+      "size": [
+        128,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jzposter087": {
+      "route": "upscale",
+      "size": [
+        128,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jzposter088": {
+      "route": "upscale",
+      "size": [
+        128,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jzposter089": {
+      "route": "upscale",
+      "size": [
+        128,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jzposter090": {
+      "route": "upscale",
+      "size": [
+        128,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jzposter091": {
+      "route": "upscale",
+      "size": [
+        128,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jzposter092": {
+      "route": "upscale",
+      "size": [
+        128,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jzposter093": {
+      "route": "upscale",
+      "size": [
+        128,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jzposter094": {
+      "route": "upscale",
+      "size": [
+        128,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jzposter095": {
+      "route": "upscale",
+      "size": [
+        128,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jzposter096": {
+      "route": "upscale",
+      "size": [
+        128,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jzposter097": {
+      "route": "upscale",
+      "size": [
+        128,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jzposter098": {
+      "route": "upscale",
+      "size": [
+        128,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jzposter099": {
+      "route": "upscale",
+      "size": [
+        128,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jzposter100": {
+      "route": "upscale",
+      "size": [
+        128,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jzposter101": {
+      "route": "upscale",
+      "size": [
+        128,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jzposter102": {
+      "route": "upscale",
+      "size": [
+        128,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jzposter103": {
+      "route": "upscale",
+      "size": [
+        128,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jzposter104": {
+      "route": "upscale",
+      "size": [
+        128,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jzposter105": {
+      "route": "upscale",
+      "size": [
+        128,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jzposter106": {
+      "route": "upscale",
+      "size": [
+        128,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jzposter107": {
+      "route": "upscale",
+      "size": [
+        128,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jzposter108": {
+      "route": "upscale",
+      "size": [
+        128,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jzposter109": {
+      "route": "upscale",
+      "size": [
+        128,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jzposter110": {
+      "route": "upscale",
+      "size": [
+        128,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jzposter111": {
+      "route": "upscale",
+      "size": [
+        128,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jzposter112": {
+      "route": "upscale",
+      "size": [
+        128,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jzposter113": {
+      "route": "upscale",
+      "size": [
+        128,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jzposter114": {
+      "route": "upscale",
+      "size": [
+        128,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jzposter115": {
+      "route": "upscale",
+      "size": [
+        128,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jzposter116": {
+      "route": "upscale",
+      "size": [
+        128,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jzposter117": {
+      "route": "upscale",
+      "size": [
+        128,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jzposter118": {
+      "route": "upscale",
+      "size": [
+        128,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jzposter119": {
+      "route": "upscale",
+      "size": [
+        128,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jzposter120": {
+      "route": "upscale",
+      "size": [
+        128,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jzposter121": {
+      "route": "upscale",
+      "size": [
+        128,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jzposter122": {
+      "route": "upscale",
+      "size": [
+        128,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jzposter123": {
+      "route": "upscale",
+      "size": [
+        128,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jzposter124": {
+      "route": "upscale",
+      "size": [
+        128,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jzposter125": {
+      "route": "upscale",
+      "size": [
+        128,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jzposter126": {
+      "route": "upscale",
+      "size": [
+        128,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jzposter127": {
+      "route": "upscale",
+      "size": [
+        128,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jzposter128": {
+      "route": "upscale",
+      "size": [
+        128,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jzposter129": {
+      "route": "upscale",
+      "size": [
+        128,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jzposter130": {
+      "route": "upscale",
+      "size": [
+        128,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jzposter131": {
+      "route": "upscale",
+      "size": [
+        128,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jzposter132": {
+      "route": "upscale",
+      "size": [
+        128,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jzposter133": {
+      "route": "upscale",
+      "size": [
+        128,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jzposter134": {
+      "route": "upscale",
+      "size": [
+        128,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jzposter135": {
+      "route": "upscale",
+      "size": [
+        128,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jzposter136": {
+      "route": "upscale",
+      "size": [
+        128,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jzposter137": {
+      "route": "upscale",
+      "size": [
+        128,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jzposter138": {
+      "route": "upscale",
+      "size": [
+        128,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jzposter139": {
+      "route": "upscale",
+      "size": [
+        128,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jzposter140": {
+      "route": "upscale",
+      "size": [
+        128,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jzposter142": {
+      "route": "upscale",
+      "size": [
+        128,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jzposter143": {
+      "route": "upscale",
+      "size": [
+        128,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jzposter144": {
+      "route": "upscale",
+      "size": [
+        128,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jzposter145": {
+      "route": "upscale",
+      "size": [
+        128,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jzposter146": {
+      "route": "upscale",
+      "size": [
+        128,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jzposter147": {
+      "route": "upscale",
+      "size": [
+        128,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jzsfp_bask01": {
+      "route": "upscale",
+      "size": [
+        256,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05,
+      "over": true
+    },
+    "jzsfp_basket": {
+      "route": "upscale",
+      "size": [
+        128,
+        128
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jzsfp_bowlf": {
+      "route": "upscale",
+      "size": [
+        128,
+        128
+      ],
+      "delight": 0.6,
+      "roughness": 0.25,
+      "metal": 0.0
+    },
+    "jzsfp_bowls": {
+      "route": "upscale",
+      "size": [
+        128,
+        128
+      ],
+      "delight": 0.6,
+      "roughness": 0.25,
+      "metal": 0.0
+    },
+    "jzsfp_continl": {
+      "route": "upscale",
+      "size": [
+        256,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.38,
+      "metal": 0.75
+    },
+    "jzsfp_dish": {
+      "route": "upscale",
+      "size": [
+        128,
+        128
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jzsfp_dish02": {
+      "route": "upscale",
+      "size": [
+        128,
+        128
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jzsfp_rationl": {
+      "route": "upscale",
+      "size": [
+        128,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jzsfp_rationm": {
+      "route": "upscale",
+      "size": [
+        128,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jzsfp_spcase": {
+      "route": "upscale",
+      "size": [
+        128,
+        128
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "jzv_humvee": {
+      "route": "upscale",
+      "size": [
+        1024,
+        1024
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05,
+      "over": true
+    },
+    "k98_scoped": {
+      "route": "upscale",
+      "size": [
+        128,
+        64
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "kcraft21": {
+      "route": "upscale",
+      "size": [
+        1024,
+        1024
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05,
+      "over": true
+    },
+    "kcraft22": {
+      "route": "upscale",
+      "size": [
+        512,
+        512
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05,
+      "over": true
+    },
+    "kcraft23": {
+      "route": "upscale",
+      "size": [
+        512,
+        512
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05,
+      "over": true
+    },
+    "kcraft24": {
+      "route": "upscale",
+      "size": [
+        1024,
+        1024
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05,
+      "over": true
+    },
+    "kcraft25": {
+      "route": "upscale",
+      "size": [
+        1024,
+        1024
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05,
+      "over": true
+    },
+    "kcraft26": {
+      "route": "upscale",
+      "size": [
+        512,
+        512
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05,
+      "over": true
+    },
+    "kettle": {
+      "route": "upscale",
+      "size": [
+        512,
+        512
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05,
+      "over": true
+    },
+    "keyboard": {
+      "route": "upscale",
+      "size": [
+        256,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "keyboard_01": {
+      "route": "upscale",
+      "size": [
+        256,
+        128
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "keypad": {
+      "route": "upscale",
+      "size": [
+        128,
+        128
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "kor_cliff01": {
+      "route": "upscale",
+      "size": [
+        512,
+        512
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "krn01_ankh_gold": {
+      "route": "upscale",
+      "size": [
+        512,
+        512
+      ],
+      "delight": 0.6,
+      "roughness": 0.38,
+      "metal": 0.75,
+      "stem": "krn01_ankh_gol"
+    },
+    "krn01_wall_02": {
+      "route": "upscale",
+      "size": [
+        512,
+        512
+      ],
+      "delight": 0.6,
+      "roughness": 0.78,
+      "metal": 0.0
+    },
+    "krn01_wood01": {
+      "route": "upscale",
+      "size": [
+        512,
+        512
+      ],
+      "delight": 0.6,
+      "roughness": 0.65,
+      "metal": 0.0
+    },
+    "kule": {
+      "route": "upscale",
+      "size": [
+        512,
+        512
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "laptex3": {
+      "route": "upscale",
+      "size": [
+        1024,
+        1024
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05,
+      "over": true
+    },
+    "lbed_cloth": {
+      "route": "upscale",
+      "size": [
+        1024,
+        1024
+      ],
+      "delight": 0.6,
+      "roughness": 0.65,
+      "metal": 0.0,
+      "over": true
+    },
+    "lbed_wood": {
+      "route": "upscale",
+      "size": [
+        128,
+        128
+      ],
+      "delight": 0.6,
+      "roughness": 0.65,
+      "metal": 0.0
+    },
+    "lda_trim01": {
+      "route": "upscale",
+      "size": [
+        512,
+        512
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "lda_trim03": {
+      "route": "upscale",
+      "size": [
+        128,
+        128
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "lda_wall04": {
+      "route": "upscale",
+      "size": [
+        128,
+        128
+      ],
+      "delight": 0.6,
+      "roughness": 0.78,
+      "metal": 0.0
+    },
+    "lda_window01": {
+      "route": "upscale",
+      "size": [
+        256,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "leadplat": {
+      "route": "upscale",
+      "size": [
+        512,
+        512
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "legion_diary": {
+      "route": "upscale",
+      "size": [
+        256,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "leh_blwall05": {
+      "route": "upscale",
+      "size": [
+        256,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.78,
+      "metal": 0.0
+    },
+    "lhr_panl02": {
+      "route": "upscale",
+      "size": [
+        256,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "lhr_red01": {
+      "route": "upscale",
+      "size": [
+        256,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "lhr_red02": {
+      "route": "upscale",
+      "size": [
+        256,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "lhr_trim01": {
+      "route": "upscale",
+      "size": [
+        512,
+        512
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05,
+      "over": true
+    },
+    "lhr_trim02": {
+      "route": "upscale",
+      "size": [
+        256,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "lhr_wall01": {
+      "route": "upscale",
+      "size": [
+        256,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.78,
+      "metal": 0.0
+    },
+    "lhr_wall04": {
+      "route": "upscale",
+      "size": [
+        256,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.78,
+      "metal": 0.0
+    },
+    "lhr_wall05": {
+      "route": "upscale",
+      "size": [
+        256,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.78,
+      "metal": 0.0
+    },
+    "lhr_wall06": {
+      "route": "upscale",
+      "size": [
+        256,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.78,
+      "metal": 0.0
+    },
+    "lhr_wall08": {
+      "route": "upscale",
+      "size": [
+        512,
+        512
+      ],
+      "delight": 0.6,
+      "roughness": 0.78,
+      "metal": 0.0,
+      "over": true
+    },
+    "lhr_wall09": {
+      "route": "upscale",
+      "size": [
+        256,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.78,
+      "metal": 0.0
+    },
+    "lkofx_clouds": {
+      "route": "upscale",
+      "size": [
+        1024,
+        1024
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05,
+      "over": true
+    },
+    "lma_lite01": {
+      "route": "upscale",
+      "size": [
+        64,
+        64
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "lmi_bed01": {
+      "route": "upscale",
+      "size": [
+        512,
+        512
+      ],
+      "delight": 0.6,
+      "roughness": 0.65,
+      "metal": 0.0
+    },
+    "lok_bookdmg": {
+      "route": "upscale",
+      "size": [
+        128,
+        128
+      ],
+      "delight": 0.6,
+      "roughness": 0.65,
+      "metal": 0.0
+    },
+    "lok_bookdms1": {
+      "route": "upscale",
+      "size": [
+        128,
+        128
+      ],
+      "delight": 0.6,
+      "roughness": 0.65,
+      "metal": 0.0
+    },
+    "lok_bookdms2": {
+      "route": "upscale",
+      "size": [
+        128,
+        128
+      ],
+      "delight": 0.6,
+      "roughness": 0.65,
+      "metal": 0.0
+    },
+    "lok_bookedge": {
+      "route": "upscale",
+      "size": [
+        64,
+        64
+      ],
+      "delight": 0.6,
+      "roughness": 0.65,
+      "metal": 0.0
+    },
+    "lok_bookmisc1": {
+      "route": "upscale",
+      "size": [
+        128,
+        128
+      ],
+      "delight": 0.6,
+      "roughness": 0.65,
+      "metal": 0.0
+    },
+    "lok_bookmisc2": {
+      "route": "upscale",
+      "size": [
+        128,
+        128
+      ],
+      "delight": 0.6,
+      "roughness": 0.65,
+      "metal": 0.0
+    },
+    "lok_bookmisc3": {
+      "route": "upscale",
+      "size": [
+        128,
+        128
+      ],
+      "delight": 0.6,
+      "roughness": 0.65,
+      "metal": 0.0
+    },
+    "lok_bookmm1": {
+      "route": "upscale",
+      "size": [
+        128,
+        128
+      ],
+      "delight": 0.6,
+      "roughness": 0.65,
+      "metal": 0.0
+    },
+    "lok_bookmm2": {
+      "route": "upscale",
+      "size": [
+        128,
+        128
+      ],
+      "delight": 0.6,
+      "roughness": 0.65,
+      "metal": 0.0
+    },
+    "lok_calendar": {
+      "route": "upscale",
+      "size": [
+        128,
+        128
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "lok_darkwood": {
+      "route": "upscale",
+      "size": [
+        256,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.65,
+      "metal": 0.0
+    },
+    "lok_girlposter1": {
+      "route": "upscale",
+      "size": [
+        256,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05,
+      "stem": "lok_girlposter"
+    },
+    "lok_girlposter2": {
+      "route": "upscale",
+      "size": [
+        256,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05,
+      "stem": "lok_girlpost_1"
+    },
+    "lok_girlposter3": {
+      "route": "upscale",
+      "size": [
+        128,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05,
+      "stem": "lok_girlpost_2"
+    },
+    "lok_lightwood": {
+      "route": "upscale",
+      "size": [
+        256,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.65,
+      "metal": 0.0
+    },
+    "lok_parchment": {
+      "route": "upscale",
+      "size": [
+        256,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "lok_tabletop": {
+      "route": "upscale",
+      "size": [
+        512,
+        512
+      ],
+      "delight": 0.6,
+      "roughness": 0.65,
+      "metal": 0.0,
+      "over": true
+    },
+    "lpat_alc_pages": {
+      "route": "upscale",
+      "size": [
+        256,
+        512
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "lpx_plcbookcover": {
+      "route": "upscale",
+      "size": [
+        256,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.65,
+      "metal": 0.0,
+      "stem": "lpx_plcbookcov"
+    },
+    "lpx_tcn01stone18": {
+      "route": "upscale",
+      "size": [
+        512,
+        512
+      ],
+      "delight": 0.6,
+      "roughness": 0.78,
+      "metal": 0.0,
+      "stem": "lpx_tcn01stone"
+    },
+    "lpx_tic01furnat0": {
+      "route": "upscale",
+      "size": [
+        512,
+        512
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05,
+      "stem": "lpx_tic01furna"
+    },
+    "lpx_tin01cloack": {
+      "route": "upscale",
+      "size": [
+        512,
+        512
+      ],
+      "delight": 0.6,
+      "roughness": 0.38,
+      "metal": 0.75,
+      "stem": "lpx_tin01cloac"
+    },
+    "lpx_tin01deco": {
+      "route": "upscale",
+      "size": [
+        512,
+        512
+      ],
+      "delight": 0.6,
+      "roughness": 0.38,
+      "metal": 0.75
+    },
+    "lpx_tin01sac": {
+      "route": "upscale",
+      "size": [
+        512,
+        512
+      ],
+      "delight": 0.6,
+      "roughness": 0.38,
+      "metal": 0.75
+    },
+    "lpx_ttf01plants": {
+      "route": "upscale",
+      "size": [
+        256,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.86,
+      "metal": 0.0,
+      "stem": "lpx_ttf01plant"
+    },
+    "lpx_tti01metl03": {
+      "route": "upscale",
+      "size": [
+        256,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05,
+      "stem": "lpx_tti01metl0"
+    },
+    "lsi_flr02": {
+      "route": "upscale",
+      "size": [
+        256,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "lsi_lite01": {
+      "route": "upscale",
+      "size": [
+        256,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05,
+      "over": true
+    },
+    "lsi_lite06": {
+      "route": "upscale",
+      "size": [
+        128,
+        128
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "lsi_lite07": {
+      "route": "upscale",
+      "size": [
+        128,
+        128
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "lsi_trim01": {
+      "route": "upscale",
+      "size": [
+        256,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "lsi_trim02": {
+      "route": "upscale",
+      "size": [
+        256,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "lsi_wall06": {
+      "route": "upscale",
+      "size": [
+        256,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.78,
+      "metal": 0.0,
+      "over": true
+    },
+    "lsi_wall07": {
+      "route": "upscale",
+      "size": [
+        256,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.78,
+      "metal": 0.0
+    },
+    "lsi_wall08": {
+      "route": "upscale",
+      "size": [
+        256,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.78,
+      "metal": 0.0
+    },
+    "lsi_wall09": {
+      "route": "upscale",
+      "size": [
+        128,
+        128
+      ],
+      "delight": 0.6,
+      "roughness": 0.78,
+      "metal": 0.0
+    },
+    "lsi_wall11": {
+      "route": "upscale",
+      "size": [
+        256,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.78,
+      "metal": 0.0
+    },
+    "lsi_wall13": {
+      "route": "upscale",
+      "size": [
+        256,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.78,
+      "metal": 0.0
+    },
+    "lta_dor01": {
+      "route": "upscale",
+      "size": [
+        512,
+        512
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05,
+      "over": true
+    },
+    "lta_dor02": {
+      "route": "upscale",
+      "size": [
+        1024,
+        1024
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05,
+      "over": true
+    },
+    "lta_ehawk01a": {
+      "route": "upscale",
+      "size": [
+        64,
+        64
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "lta_ehawk02_00a": {
+      "route": "upscale",
+      "size": [
+        1024,
+        1024
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05,
+      "stem": "lta_ehawk02_00"
+    },
+    "lta_lite01": {
+      "route": "upscale",
+      "size": [
+        256,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05,
+      "over": true
+    },
+    "lta_lite02": {
+      "route": "upscale",
+      "size": [
+        256,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05,
+      "over": true
+    },
+    "lta_rock01": {
+      "route": "upscale",
+      "size": [
+        1024,
+        1024
+      ],
+      "delight": 0.6,
+      "roughness": 0.78,
+      "metal": 0.0,
+      "over": true
+    },
+    "lta_sail02": {
+      "route": "upscale",
+      "size": [
+        1024,
+        1024
+      ],
+      "delight": 0.6,
+      "roughness": 0.85,
+      "metal": 0.0,
+      "over": true
+    },
+    "lta_tent02": {
+      "route": "upscale",
+      "size": [
+        256,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.85,
+      "metal": 0.0
+    },
+    "lta_trim02_01a": {
+      "route": "upscale",
+      "size": [
+        512,
+        512
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "lta_trm01": {
+      "route": "upscale",
+      "size": [
+        512,
+        512
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "lta_trm02": {
+      "route": "upscale",
+      "size": [
+        1024,
+        1024
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05,
+      "over": true
+    },
+    "lta_trm02_01a": {
+      "route": "upscale",
+      "size": [
+        512,
+        512
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "lta_trm03": {
+      "route": "upscale",
+      "size": [
+        128,
+        128
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "lta_wall02": {
+      "route": "upscale",
+      "size": [
+        1024,
+        1024
+      ],
+      "delight": 0.6,
+      "roughness": 0.78,
+      "metal": 0.0,
+      "over": true
+    },
+    "lta_wall07": {
+      "route": "upscale",
+      "size": [
+        512,
+        512
+      ],
+      "delight": 0.6,
+      "roughness": 0.78,
+      "metal": 0.0,
+      "over": true
+    },
+    "lta_wall15": {
+      "route": "upscale",
+      "size": [
+        1024,
+        1024
+      ],
+      "delight": 0.6,
+      "roughness": 0.78,
+      "metal": 0.0,
+      "over": true
+    },
+    "lta_wll01": {
+      "route": "upscale",
+      "size": [
+        512,
+        512
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "lts_bwall04": {
+      "route": "upscale",
+      "size": [
+        256,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.78,
+      "metal": 0.0
+    },
+    "lts_bwall04i": {
+      "route": "upscale",
+      "size": [
+        256,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.78,
+      "metal": 0.0
+    },
+    "lts_bwall06": {
+      "route": "upscale",
+      "size": [
+        512,
+        512
+      ],
+      "delight": 0.6,
+      "roughness": 0.78,
+      "metal": 0.0,
+      "over": true
+    },
+    "lts_escapepod": {
+      "route": "upscale",
+      "size": [
+        1024,
+        1024
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05,
+      "over": true
+    },
+    "lts_gwall01": {
+      "route": "upscale",
+      "size": [
+        512,
+        512
+      ],
+      "delight": 0.6,
+      "roughness": 0.78,
+      "metal": 0.0,
+      "over": true
+    },
+    "lts_heater": {
+      "route": "upscale",
+      "size": [
+        128,
+        128
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "lts_lite02": {
+      "route": "upscale",
+      "size": [
+        512,
+        512
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05,
+      "over": true
+    },
+    "lts_lite08": {
+      "route": "upscale",
+      "size": [
+        256,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05,
+      "over": true
+    },
+    "lts_nums": {
+      "route": "upscale",
+      "size": [
+        256,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "lts_numsb": {
+      "route": "upscale",
+      "size": [
+        512,
+        512
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05,
+      "over": true
+    },
+    "lts_nwall04": {
+      "route": "upscale",
+      "size": [
+        512,
+        512
+      ],
+      "delight": 0.6,
+      "roughness": 0.78,
+      "metal": 0.0,
+      "over": true
+    },
+    "lts_pwall01i": {
+      "route": "upscale",
+      "size": [
+        256,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.78,
+      "metal": 0.0
+    },
+    "lts_pwall03": {
+      "route": "upscale",
+      "size": [
+        256,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.78,
+      "metal": 0.0
+    },
+    "lts_pwall04": {
+      "route": "upscale",
+      "size": [
+        512,
+        512
+      ],
+      "delight": 0.6,
+      "roughness": 0.78,
+      "metal": 0.0,
+      "over": true
+    },
+    "lts_rope01": {
+      "route": "upscale",
+      "size": [
+        64,
+        64
+      ],
+      "delight": 0.6,
+      "roughness": 0.85,
+      "metal": 0.0
+    },
+    "lts_rwall01": {
+      "route": "upscale",
+      "size": [
+        1024,
+        1024
+      ],
+      "delight": 0.6,
+      "roughness": 0.78,
+      "metal": 0.0,
+      "over": true
+    },
+    "lts_sfightr": {
+      "route": "upscale",
+      "size": [
+        1024,
+        1024
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05,
+      "over": true
+    },
+    "lts_trimn01": {
+      "route": "upscale",
+      "size": [
+        512,
+        512
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "lts_unflr06": {
+      "route": "upscale",
+      "size": [
+        1024,
+        1024
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05,
+      "over": true
+    },
+    "lts_untarp01": {
+      "route": "upscale",
+      "size": [
+        1024,
+        1024
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05,
+      "over": true
+    },
+    "lts_unwal01": {
+      "route": "upscale",
+      "size": [
+        1024,
+        1024
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05,
+      "over": true
+    },
+    "lts_unwal02": {
+      "route": "upscale",
+      "size": [
+        512,
+        512
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "lts_unwal03": {
+      "route": "upscale",
+      "size": [
+        1024,
+        1024
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05,
+      "over": true
+    },
+    "lts_unwal05": {
+      "route": "upscale",
+      "size": [
+        1024,
+        1024
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05,
+      "over": true
+    },
+    "lts_unwal06": {
+      "route": "upscale",
+      "size": [
+        512,
+        512
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "luv2": {
+      "route": "upscale",
+      "size": [
+        1024,
+        1024
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05,
+      "over": true
+    },
+    "lza_flr01": {
+      "route": "upscale",
+      "size": [
+        512,
+        512
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "lza_trim01": {
+      "route": "upscale",
+      "size": [
+        256,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "lza_wall02": {
+      "route": "upscale",
+      "size": [
+        256,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.78,
+      "metal": 0.0
+    },
+    "lza_wall04": {
+      "route": "upscale",
+      "size": [
+        512,
+        512
+      ],
+      "delight": 0.6,
+      "roughness": 0.78,
+      "metal": 0.0,
+      "over": true
+    },
+    "lzz_lite03": {
+      "route": "upscale",
+      "size": [
+        128,
+        128
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "lzz_trim02": {
+      "route": "upscale",
+      "size": [
+        512,
+        512
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05
+    },
+    "lzz_wall06": {
+      "route": "upscale",
+      "size": [
+        256,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.78,
+      "metal": 0.0,
+      "over": true
+    },
+    "lzz_wall07": {
+      "route": "upscale",
+      "size": [
+        512,
+        512
+      ],
+      "delight": 0.6,
+      "roughness": 0.78,
+      "metal": 0.0
+    },
+    "m3_ad02": {
+      "route": "upscale",
+      "size": [
+        2048,
+        2048
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05,
+      "over": true
+    },
+    "m3_hds1b_n": {
+      "route": "upscale",
+      "size": [
+        1024,
+        1024
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05,
+      "over": true
+    },
+    "m3_l_strt1a_d": {
+      "route": "upscale",
+      "size": [
+        1024,
+        1024
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05,
+      "over": true
+    },
+    "m3_medplast1_d": {
+      "route": "upscale",
+      "size": [
+        256,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05,
+      "over": true
+    },
+    "m3_swin_3m_01": {
+      "route": "upscale",
+      "size": [
+        1024,
+        512
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05,
+      "over": true
+    },
+    "m3_swin_3m_02": {
+      "route": "upscale",
+      "size": [
+        1024,
+        512
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05,
+      "over": true
+    },
+    "m3_swin_3m_03": {
+      "route": "upscale",
+      "size": [
+        2048,
+        512
+      ],
+      "delight": 0.6,
+      "roughness": 0.62,
+      "metal": 0.05,
+      "over": true
+    }
+  }
+}

@@ -1,0 +1,8 @@
+renderhint NormalAndSpecMapped
+
+texture0 jzposter020
+texture1 jzposter020_n
+texture2 jzposter020_s
+texture3 jzposter020_r
+texture4 null
+texture5 null

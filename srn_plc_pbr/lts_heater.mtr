@@ -1,0 +1,8 @@
+renderhint NormalAndSpecMapped
+
+texture0 lts_heater
+texture1 lts_heater_n
+texture2 lts_heater_s
+texture3 lts_heater_r
+texture4 null
+texture5 null

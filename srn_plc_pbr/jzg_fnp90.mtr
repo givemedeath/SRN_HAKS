@@ -1,0 +1,8 @@
+renderhint NormalAndSpecMapped
+
+texture0 jzg_fnp90
+texture1 jzg_fnp90_n
+texture2 jzg_fnp90_s
+texture3 jzg_fnp90_r
+texture4 null
+texture5 null
