@@ -186,7 +186,7 @@ def main(argv=None):
             old = np.asarray(material.current(repo, texture, packs=(PACK,)).convert('RGBA'))
             height, width = old.shape[:2]
             made = material.make(old, {'route': 'upscale', 'size': [fitted(width), fitted(height)], 'relief': args.relief, 'roughness': 0.45})
-            written = material.write(texture, made, maps, crunch)
+            written = material.write(texture, made, maps, crunch, stem=texture.replace('-', '_')[:material.STEM])
             for kind in ('tga', 'dds'):
                 stale = maps / f'{texture}.{kind}'
                 if kind == 'tga' and stale.exists() and (maps / f'{texture}.dds').exists():

@@ -307,10 +307,12 @@ class DelightTests(unittest.TestCase):
 
     def test_upscale_takes_metal_for_shine(self):
         old = np.full((32, 32, 3), 200, np.uint8)
-        dielectric = material.make(old, {'route': 'upscale', 'size': [64, 64]})
+        dielectric = material.make(old, {'route': 'upscale', 'size': [64, 64], 'metal': None})
         metallic = material.make(old, {'route': 'upscale', 'size': [64, 64], 'metal': 0.9})
         self.assertGreater(material.shine(metallic['colour'], metallic['metal']).mean(),
                            material.shine(dielectric['colour'], dielectric['metal']).mean() + 0.5)
+        with self.assertRaises(ValueError):
+            material.make(old, {'route': 'upscale', 'size': [64, 64], 'metal': 1.5})
 
 
 if __name__ == '__main__':

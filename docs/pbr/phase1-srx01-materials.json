@@ -1,5 +1,6 @@
 {
   "tileset": "srx01",
+  "before": "1bb5e1384",
   "packs": [
     "srn_t_fcx01",
     "srn_t_common",
@@ -19,6 +20,7 @@
     "glass": {
       "route": "upscale",
       "size": [1024, 1024],
+      "over": true,
       "delight": 0.6,
       "baked": true,
       "bakedDetail": 0.35,
