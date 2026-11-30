@@ -179,6 +179,19 @@ A confirmed mistake gets an automatic guard (user rule), recorded here.
 - **UV fixes & recompilation**: Added box-projected `tverts` + `tface` UVs to 92 missing-UV `udp1-lght-pln` meshes (84 across 25 `sources/srn_t_udp1/*.mdl` files + 8 in `srn_placeable/udp-p-33.mdl`), recompiled all affected tiles (`tilekit compile --check`: 0 problems), and updated `sources/compiled.json`.
 - **Verification**: `tools.pbr.check` across all 5 `srx01` tile packs (`438 materials, 0 problems, 1 pre-existing note`), `Test-Repository.ps1 -SkipBuild` passed (36 packs), unit tests (`test_compiled`, `test_blink`, `test_check`) 38/38 passed, built HAKs well under 1,900 MiB (`srn_t_common.hak`: `844.25 MiB`, `srn_t_dgt04.hak`: `79.62 MiB`, `srn_t_udp1.hak`: `118.91 MiB`), and multi-angle day/night client review (`output/pbr/phase2/review-v2`) approved by user on 2026-11-30.
 
+## Phase 3 results — srx02 tiles, caves and sewers (user-approved 2026-11-30)
+
+- **Scope audit (`srx02.set`, `sxc01.set`, `sxs01.set`)**:
+  - Caves (`sxc01.set`: 9 textures) and sewers (`sxs01.set`: 55 textures) already had **0** remaining in-pack non-PBR textures from `srx02` release D (PR #210).
+  - `srx02.set` (689 textures total): 267 already had full PBR `.mtr` materials, 19 are stock-only, 371 live in `srn_placeable` (prefab room furniture/props → Phase 4 / `srn_plc_pbr`), 6 in `srn_door` (→ Phase 5), 1 in `srn_envprop`, 1 in `srn_t_common` (`az-msc-drtdr`, AO decal skip), and 24 in `srx02` tile packs (`srn_t_srx02`, `srn_t_udp2`, `srn_t_tfb01`, `srn_t_tbx78`, `srn_t_zsf01`): 8 intentional skips (`tfb01_black`, `tfb_black`, `tfb01_grad_l`, `tfb01_grad_r`, `tbx78_grad`, `gg2-gradient`, `tfb01_water02`, `srx02_scrnews`) and 16 remaining surfaces built in `docs/pbr/phase3-srx02-materials.json` (`before: 9171df690`).
+- **16 materials built** (3 baked hero textures via MoGe-2 `tilekit bake`, `delight: 0.6`, `bakedDetail: 0.35`, + 13 `upscale`):
+  - `srn_t_srx02`: `srx02_bookscr` [baked], `srx02_lampdif`, `srx02_lamphous`.
+  - `srn_t_udp2`: `gg-brk-reg2` [baked], `gi-h5` [baked], `udp2_fp` (alpha), `gg2-spikes` (alpha).
+  - `srn_t_tfb01`: `tfb01_barel`, `tfb01_heyalpha`, `tfb01_net`, `tfb01_wizgroove`, `tfb01_tent`, `tfb01_tree`, `tfb01_great`.
+  - `srn_t_tbx78`: `tbx78_chain` (alpha).
+  - `srn_t_zsf01`: `zsf01_bridge` (alpha).
+- **Recompilation & verification**: All affected tiles recompiled (`tilekit compile --check`: 0 problems; `sources/compiled.json` updated), `tools.pbr.check` across all 7 `srx02`/cave/sewer packs (`162 materials, 0 problems, 2 pre-existing mirror notes`), `Test-Repository.ps1 -SkipBuild` passed (36 packs), unit tests (`test_compiled`, `test_walls`, `test_roomlights`, `test_check`) 54/54 passed, built HAKs well under 1,900 MiB (`srn_t_srx02.hak`: `139.52 MiB`, `srn_t_udp2.hak`: `45.32 MiB`, `srn_t_tfb01.hak`: `87.21 MiB`, `srn_t_tbx78.hak`: `21.96 MiB`, `srn_t_zsf01.hak`: `24.98 MiB`), and eye-level lit/night interior client review (`output/pbr/phase3/review-after`, 24 shots) approved by user on 2026-11-30.
+
 ## Phases
 
 Each gate is the user's approval.

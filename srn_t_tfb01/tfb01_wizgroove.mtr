@@ -1,0 +1,8 @@
+renderhint NormalAndSpecMapped
+
+texture0 tfb01_wizgrv
+texture1 tfb01_wizgrv_n
+texture2 tfb01_wizgrv_s
+texture3 tfb01_wizgrv_r
+texture4 null
+texture5 null

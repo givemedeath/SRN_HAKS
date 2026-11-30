@@ -1,0 +1,138 @@
+{
+  "tileset": "srx02",
+  "before": "9171df690",
+  "packs": [
+    "srn_t_srx02",
+    "srn_t_udp2",
+    "srn_t_tfb01",
+    "srn_t_tbx78",
+    "srn_t_zsf01"
+  ],
+  "textures": {
+    "srx02_bookscr": {
+      "route": "upscale",
+      "size": [1024, 1024],
+      "over": true,
+      "delight": 0.6,
+      "baked": true,
+      "bakedDetail": 0.35,
+      "roughness": 0.55,
+      "metal": 0.05
+    },
+    "srx02_lampdif": {
+      "route": "upscale",
+      "size": [256, 256],
+      "over": true,
+      "delight": 0.6,
+      "roughness": 0.25,
+      "metal": 0.0
+    },
+    "srx02_lamphous": {
+      "route": "upscale",
+      "size": [256, 256],
+      "over": true,
+      "delight": 0.6,
+      "roughness": 0.45,
+      "metal": 0.5
+    },
+    "gg-brk-reg2": {
+      "route": "upscale",
+      "size": [512, 512],
+      "stem": "gg_brk_reg2",
+      "delight": 0.6,
+      "baked": true,
+      "bakedDetail": 0.35,
+      "roughness": 0.85,
+      "metal": 0.0
+    },
+    "gi-h5": {
+      "route": "upscale",
+      "size": [512, 512],
+      "stem": "gi_h5",
+      "delight": 0.6,
+      "baked": true,
+      "bakedDetail": 0.35,
+      "roughness": 0.78,
+      "metal": 0.0
+    },
+    "udp2_fp": {
+      "route": "upscale",
+      "size": [256, 256],
+      "delight": 0.6,
+      "roughness": 0.35,
+      "metal": 0.7
+    },
+    "gg2-spikes": {
+      "route": "upscale",
+      "size": [256, 256],
+      "stem": "gg2_spikes",
+      "delight": 0.6,
+      "roughness": 0.35,
+      "metal": 0.85
+    },
+    "tfb01_barel": {
+      "route": "upscale",
+      "size": [64, 64],
+      "delight": 0.6,
+      "roughness": 0.45,
+      "metal": 0.75
+    },
+    "tfb01_heyalpha": {
+      "route": "upscale",
+      "size": [64, 64],
+      "delight": 0.6,
+      "roughness": 0.9,
+      "metal": 0.0
+    },
+    "tfb01_net": {
+      "route": "upscale",
+      "size": [64, 64],
+      "delight": 0.6,
+      "roughness": 0.8,
+      "metal": 0.0
+    },
+    "tfb01_wizgroove": {
+      "route": "upscale",
+      "size": [64, 64],
+      "stem": "tfb01_wizgrv",
+      "delight": 0.6,
+      "roughness": 0.5,
+      "metal": 0.4
+    },
+    "tfb01_tent": {
+      "route": "upscale",
+      "size": [64, 64],
+      "delight": 0.6,
+      "roughness": 0.8,
+      "metal": 0.0
+    },
+    "tfb01_tree": {
+      "route": "upscale",
+      "size": [64, 64],
+      "delight": 0.6,
+      "roughness": 0.85,
+      "metal": 0.0
+    },
+    "tfb01_great": {
+      "route": "upscale",
+      "size": [64, 64],
+      "delight": 0.6,
+      "roughness": 0.4,
+      "metal": 0.75
+    },
+    "tbx78_chain": {
+      "route": "upscale",
+      "size": [256, 128],
+      "delight": 0.6,
+      "roughness": 0.45,
+      "metal": 0.85
+    },
+    "zsf01_bridge": {
+      "route": "upscale",
+      "size": [512, 512],
+      "delight": 0.6,
+      "roughness": 0.35,
+      "metal": 0.85
+    }
+  }
+}
