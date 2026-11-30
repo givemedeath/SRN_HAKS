@@ -4379,10 +4379,10 @@
   },
   "srn_t_fcx01/fcx01_m01_02.mdl": {
    "source": "d833fa32654eedb4cae4968cb8c8fff4cb74b47644976ba007a579d3a51b5d66",
-   "binary": "7d6ae8b0b01eea06a8bc2871ab32027d538d046316582c24d4df4254d49f52b5",
-   "bytes": 91028,
+   "binary": "b606a7b87a0ea28356977aef5f988fa29e87a0ae1032b7c77a6c5b54ecac5e92",
+   "bytes": 89620,
    "audit": "round trip",
-   "compiled": "2026-11-29"
+   "compiled": "2026-11-30"
   },
   "srn_t_fcx01/fcx01_m01_03.mdl": {
    "source": "755923362fee0c533e4a74d91b75f11ba3428ad10687818285ff80e23172c71f",
@@ -4442,10 +4442,10 @@
   },
   "srn_t_fcx01/fcx01_m01_11.mdl": {
    "source": "4bc8dfdeeeb3057de4a63487f713ffb9d9f304e2bcccf8f4cb1ad8b1d792cd6f",
-   "binary": "5e16c89c1d8b9ee250449e4f62e98a39b12b3b39a1cb57bab4a2fb63431d6d0c",
-   "bytes": 91072,
+   "binary": "2a48b45ba42db1f136975834fea49351b1f128b80c32107ce3aea084b71ca0f3",
+   "bytes": 89664,
    "audit": "round trip",
-   "compiled": "2026-11-29"
+   "compiled": "2026-11-30"
   },
   "srn_t_fcx01/fcx01_m01_12.mdl": {
    "source": "6ea71b03396e89563881a4c8bb88fb04f16e60153d326cc11e2500ec9a61a959",
@@ -18167,5 +18167,5 @@
   "blender": "5.2.1 LTS",
   "compilerSha256": "d2c6aaf4620db0415417ee88fb251e18b0b4204b06190a228267e9e115665214"
  },
- "materials": "f651137e99b8c71deb35f016e21c8bf38675fcd35f7739efc73d6e17042b2227"
+ "materials": "10c010df6c5fedf8b263ee52301ba505ec0b8f62940141a050aa0b87be749d89"
 }
