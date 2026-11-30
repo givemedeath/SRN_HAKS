@@ -101,7 +101,7 @@ class CheckTests(unittest.TestCase):
         self.assertTrue(any('bytes shorter' in one for one in self.problems()))
 
     def test_a_malformed_overlay_is_refused(self):
-        (self.repo / 'hakbuilder.json').write_text(json.dumps({'Overlays': [{'Pack': 'srn_placeable_pbr'}]}), encoding='utf-8')
+        (self.repo / 'hakbuilder.json').write_text(json.dumps({'Overlays': [{'Pack': 'srn_plc_pbr'}]}), encoding='utf-8')
         with self.assertRaisesRegex(ValueError, 'names its Pack and Over'):
             check.overlays(self.repo)
 
@@ -143,25 +143,25 @@ class CheckTests(unittest.TestCase):
         self.assertEqual(self.problems(), ['srn_t_srx01/box.mdl: lid draws crate with no texture coordinates'])
 
     def test_a_companion_material_and_maps_are_the_ones_checked(self):
-        top = self.repo / 'srn_placeable_pbr'; top.mkdir()
-        (self.repo / 'hakbuilder.json').write_text(json.dumps({'HakList': [], 'Overlays': [{'Pack': 'srn_placeable_pbr', 'Over': 'srn_placeable'}]}), encoding='utf-8')
+        top = self.repo / 'srn_plc_pbr'; top.mkdir()
+        (self.repo / 'hakbuilder.json').write_text(json.dumps({'HakList': [], 'Overlays': [{'Pack': 'srn_plc_pbr', 'Over': 'srn_placeable'}]}), encoding='utf-8')
         tga(self.pack / 'crate.tga', 128, 128); material(self.pack, 'crate'); maps(self.pack, 'crate', 128)   # the old maps, oversized
         material(top, 'crate'); maps(top, 'crate', 64)                                                       # the companion's, drawn over them
         for name in ('crate', 'crate_n', 'crate_s', 'crate_r'):
-            check.record_bases(self.repo, 'srn_placeable_pbr', 'srn_placeable', [name])
-        self.assertEqual(check.run(self.repo, ['srn_placeable', 'srn_placeable_pbr'], models=False)['problems'], [])
+            check.record_bases(self.repo, 'srn_plc_pbr', 'srn_placeable', [name])
+        self.assertEqual(check.run(self.repo, ['srn_placeable', 'srn_plc_pbr'], models=False)['problems'], [])
         (top / 'crate.mtr').unlink()                                                                         # the base material is drawn again,
-        told = check.run(self.repo, ['srn_placeable', 'srn_placeable_pbr'], models=False)['problems']        # with the companion's maps:
+        told = check.run(self.repo, ['srn_placeable', 'srn_plc_pbr'], models=False)['problems']        # with the companion's maps:
         self.assertEqual([one for one in told if 'take the row away' not in one], [])                        # no size problem, and
         self.assertEqual(len(told), 1)                                                                       # the material's row is stale
 
     def test_a_companion_picture_must_be_made_from_the_base_as_it_is(self):
-        top = self.repo / 'srn_placeable_pbr'; top.mkdir()
-        (self.repo / 'hakbuilder.json').write_text(json.dumps({'HakList': [], 'Overlays': [{'Pack': 'srn_placeable_pbr', 'Over': 'srn_placeable'}]}), encoding='utf-8')
+        top = self.repo / 'srn_plc_pbr'; top.mkdir()
+        (self.repo / 'hakbuilder.json').write_text(json.dumps({'HakList': [], 'Overlays': [{'Pack': 'srn_plc_pbr', 'Over': 'srn_placeable'}]}), encoding='utf-8')
         tga(self.pack / 'crate.tga', 64, 64); dds(top / 'crate.dds', 64, 64, 'DXT1', b'\0' * 8)
-        run = lambda: check.run(self.repo, ['srn_placeable_pbr'], models=False)['problems']
+        run = lambda: check.run(self.repo, ['srn_plc_pbr'], models=False)['problems']
         self.assertIn('does not say what it was made from', run()[0])
-        check.record_bases(self.repo, 'srn_placeable_pbr', 'srn_placeable', ['crate'])
+        check.record_bases(self.repo, 'srn_plc_pbr', 'srn_placeable', ['crate'])
         self.assertEqual(run(), [])
         tga(self.pack / 'crate.tga', 64, 64, value=101)  # the base picture is repaired after the companion was built
         self.assertIn('rebuild it', run()[0])
@@ -172,21 +172,21 @@ class CheckTests(unittest.TestCase):
         self.assertTrue(any('crate_s.dds' in one and 'bytes shorter' in one for one in self.problems()))
 
     def test_a_base_checked_alone_is_checked_with_its_companions_materials(self):
-        top = self.repo / 'srn_placeable_pbr'; top.mkdir()
-        (self.repo / 'hakbuilder.json').write_text(json.dumps({'HakList': [], 'Overlays': [{'Pack': 'srn_placeable_pbr', 'Over': 'srn_placeable'}]}), encoding='utf-8')
+        top = self.repo / 'srn_plc_pbr'; top.mkdir()
+        (self.repo / 'hakbuilder.json').write_text(json.dumps({'HakList': [], 'Overlays': [{'Pack': 'srn_plc_pbr', 'Over': 'srn_placeable'}]}), encoding='utf-8')
         tga(self.pack / 'crate.tga', 128, 128); material(self.pack, 'crate'); maps(self.pack, 'crate', 64)
         material(top, 'crate', glow=True)                                                   # the drawn material names a glow no pack holds
         told = check.run(self.repo, ['srn_placeable'], models=False)
         self.assertEqual(told['materials'], 1)
-        self.assertTrue(any('srn_placeable_pbr/crate.mtr' in one and 'crate_i' in one for one in told['problems']))
+        self.assertTrue(any('srn_plc_pbr/crate.mtr' in one and 'crate_i' in one for one in told['problems']))
 
     def test_a_companion_txi_is_held_to_its_base_too(self):
-        top = self.repo / 'srn_placeable_pbr'; top.mkdir()
-        (self.repo / 'hakbuilder.json').write_text(json.dumps({'HakList': [], 'Overlays': [{'Pack': 'srn_placeable_pbr', 'Over': 'srn_placeable'}]}), encoding='utf-8')
+        top = self.repo / 'srn_plc_pbr'; top.mkdir()
+        (self.repo / 'hakbuilder.json').write_text(json.dumps({'HakList': [], 'Overlays': [{'Pack': 'srn_plc_pbr', 'Over': 'srn_placeable'}]}), encoding='utf-8')
         (self.pack / 'glass.txi').write_text('envmaptexture a\n', encoding='ascii'); (top / 'glass.txi').write_text('envmaptexture a\n', encoding='ascii')
-        run = lambda: check.run(self.repo, ['srn_placeable_pbr'], models=False)['problems']
+        run = lambda: check.run(self.repo, ['srn_plc_pbr'], models=False)['problems']
         self.assertIn('does not say what it was made from', run()[0])
-        check.record_bases(self.repo, 'srn_placeable_pbr', 'srn_placeable', ['glass'])
+        check.record_bases(self.repo, 'srn_plc_pbr', 'srn_placeable', ['glass'])
         self.assertEqual(run(), [])
         (self.pack / 'glass.txi').write_text('envmaptexture b\n', encoding='ascii')
         self.assertIn('rebuild it', run()[0])

@@ -2780,3 +2780,8 @@ sources plain material lines inside animations, which the compiler leaves out, w
 - `srn_2da/doortypes.2da` rows 274-281 are copies of the base game's rows 106 (TIB01) and 209-215 (TSW01), keyed to
   `SRX02` for the caverns' and sewers' door hooks. The caverns' set declares the `Room` terrain that tib01's tiles
   use and its set never names.
+
+## PBR Phase 1 pilot companion pack (`srn_plc_pbr`, 2026-11-29)
+
+Contributor: SRN project operator with Antigravity (`tools/tilekit` + local MoGe-2 normal bakes on the shared ComfyUI).
+`srn_plc_pbr` holds the Phase 1 pilot PBR materials (`.mtr`), de-lit colour maps (`.dds`), and normal/shine/roughness/glow maps for 10 `srn_placeable` props (`docs/pbr/phase1-placeables-materials.json`), derived from the existing `srn_placeable` textures whose provenance is recorded above and tracked by hash in `sources/srn_plc_pbr/bases.json`.

@@ -48,13 +48,13 @@ The builder stays as it is, and the 4 GiB packs the user asked for are not possi
 
 Split plan (user-approved 2026-11-28): a pack that would pass its limit gets a companion pack holding only its new
 maps, its `.mtr` files and its de-lit colour textures, listed above the original in every module's pack list
-(`srn_placeable_pbr` above `srn_placeable`). The original pack does not change: its models, palette and original
+(`srn_plc_pbr` above `srn_placeable`). The original pack does not change: its models, palette and original
 colour textures stay where they are, and dropping the companion from a pack list turns the upfit off. Each
 companion keeps the 1,900 MiB build margin envkit uses.
 
 How a companion is set up (first used in the pilot):
 
-- Register it in `hakbuilder.json` `HakList`, and declare it in `Overlays` as `{"Pack": "srn_placeable_pbr", "Over":
+- Register it in `hakbuilder.json` `HakList`, and declare it in `Overlays` as `{"Pack": "srn_plc_pbr", "Over":
   "srn_placeable"}`. A picture or material the two share (`.dds`, `.tga`, `.plt`, `.mtr`, `.txi`) is then an expected
   override without an `ExpectedOverrides` entry each (`tools/Test-Repository.ps1`). Any other shared file, such as a
   stray model or blueprint, still needs its own entry (user, 2026-11-29).
@@ -72,7 +72,7 @@ what their maps add to each pack. First run, 2026-11-28, on `bfdc8937`:
   stock content everywhere; decided per texture).
 - The srx sets are mostly done: 896,000 of 1,008,000 m2 of their rendered tile surface already has a material from the
   srx01 and dgt04 work. 457 tile textures remain, many of them special (sky, water, glass, black fill).
-- Placeables are the bulk: about 3,570 textures, all routed to `srn_placeable_pbr` (about 1,400 MiB at the plan's
+- Placeables are the bulk: about 3,570 textures, all routed to `srn_plc_pbr` (about 1,400 MiB at the plan's
   resolution). `srn_placeable` stays unchanged.
 - Every pack stays under its 1,900 MiB margin.
 
@@ -134,7 +134,7 @@ weapon jobs run. Older weapons are done in Phase 5.
 - The inventory finds a compiled model's textures by scanning for known names, so a texture reached through a
   supermodel or `.txi` can be missed. Sizes are estimates; each family's build check measures the real pack.
 - 131 textures used by project models are stock names and stay flat (24 on doors).
-- `srn_placeable_pbr` and its `Overlays` entry are not registered yet; the overlay check has only run with none
+- `srn_plc_pbr` and its `Overlays` entry are not registered yet; the overlay check has only run with none
   declared.
 - No frame-time or texture-memory numbers yet: the pilot records the baseline.
 - Itemkit writes no materials (see New weapons).
@@ -146,8 +146,29 @@ A confirmed mistake gets an automatic guard (user rule), recorded here.
 | Mistake | Guard |
 | --- | --- |
 | A merge was committed and pushed with conflict markers in `tools/ci-test-durations.json` when the script resolving them failed (PR #211, 2026-11-29) | `Test-Repository.ps1` fails on a conflict marker in any tracked text file; a commit never follows a step whose result was not checked |
-| The compiled-tile digest reads the companion's materials, but the tile reviews did not load the companion | `tilekit.review.HAKS` lists `srn_placeable_pbr` above `srn_placeable`, loaded once `hakbuilder.json` registers it; a test fails when a pack of `compiled.BORROW` is missing from the reviews |
+| The compiled-tile digest reads the companion's materials, but the tile reviews did not load the companion | `tilekit.review.HAKS` lists `srn_plc_pbr` above `srn_placeable`, loaded once `hakbuilder.json` registers it; a test fails when a pack of `compiled.BORROW` is missing from the reviews |
 | An interrupted bake or enlargement left a picture without its record, which the next run refused | Both write the record first and the picture last by a rename (`material.kept_last`); a record alone is made again |
+| The companion pack was initially named `srn_placeable_pbr` (17 chars), exceeding NWN's 16-char HAK resref limit (Phase 1, 2026-11-29) | Renamed to `srn_plc_pbr` (11 chars) across `hakbuilder.json`, `tools/`, and all module pack lists; `Test-Repository.ps1` enforces `srn_*` ≤ 16 chars |
+| `Test-Repository.ps1` threw a PowerShell strict-mode `.Sum` error on an empty newly registered pack folder (Phase 1, 2026-11-29) | Guarded `$packBytes` with `$files.Count -gt 0` check before calling `Measure-Object -Property Length -Sum` |
+
+## Phase 1 pilot results (user-approved 2026-11-29)
+
+- **Companion pack**: `srn_plc_pbr` registered in `hakbuilder.json` (`HakList` + `Overlays` over `srn_placeable`), added above `srn_placeable` in all 9 module pack lists, and recorded in `PROVENANCE.md` and `sources/srn_plc_pbr/bases.json`. Built size: `6.44 MiB` (`srn_placeable.hak`: `1,709.47 MiB`; all packs well under 1,900 MiB).
+- **`srx01` pilot family** (`docs/pbr/phase1-srx01-materials.json`): Arcology Plaza & Void Bridge — 6 textures (`floor01` [baked], `glass` [baked], `dgt04_chrome` [generated], `lab_win1` [generated], `arcology_win02` [generated], `mc_ring` [generated]; `impmodulesid5` is already the plain albedo/lamp texture for `imp_modules_id5.mtr` per `docs/tilesets/fcx01/blink.json`). Fixed missing UVs (`tverts` + `tface`) on 100 `gris3` meshes across 12 `srn_t_fcx01` `Void_Bridge` models and 34 `glass`/`dgt04_chrome` meshes across `srn_t_common`, `srn_t_dgt04`, `srn_door`, and 4 `srn_placeable` ASCII models; recompiled affected tiles (`tilekit compile --check`: 0 problems).
+- **10 `srn_placeable` pilot props** (`docs/pbr/phase1-placeables-materials.json`, routed to `srn_plc_pbr`, `placeables.2da` unchanged):
+  - Metal: `p_cratelrg01` (`t_cratelrg01`, baked), `p_x1x1briefcase` (`t_x1x1briefcase` / stem `t_x1briefcase`, baked), `jz_mpalet_02` (`jz_mpalet01`, generated).
+  - Glass: `p_displaycase` (`t_displaycase` baked, `t_splaycaseglass` / stem `t_splaycglass` generated), `jz_alientube01` (`jz_xanal02a` baked, `jz_verre01` generated).
+  - Plastic: `jz_font_01` (`jz_fontaine1`, baked), `udp-p-150` (`udp1-h5-sdg` / stem `udp1_h5_sdg`, generated).
+  - Lit: `shp_light01` (`shp_metal01` baked, `shp_yellow` generated + glow), `p_vendingmach` (`t_vendingmach`, baked + glow + `_o`), `jz_sfp057` (`jz_sfp057` generated, `jz_sfp057s` generated + glow + `_o`).
+- **Tuning**: Built `delight` 0.4 / 0.6 / 0.8 and `bakedDetail` 0.2 / 0.35 / 0.5 variants (`output/pbr/phase1/variants/`); working selection uses `delight: 0.6`, `bakedDetail: 0.35` with optional `metal` on `tilekit` `upscale`.
+- **Client baseline vs. after** (`docs/tilesets/srx01/districts.json` 24×14 multi-district block + 10 pilot props, cap 200, VSync off, keyholing off, `FogClipDist 9999`; `output/pbr/phase1/baseline.json` and `after.json`):
+  - Mean 6s FPS: **178.5 FPS** (`5.60 ms`) baseline → **180.0 FPS** (`5.56 ms`) after (**−0.8% frame time**, within the ≤ 10% gate; min 6s FPS 177 → 178).
+  - Total loaded HAK footprint (all 9 packs): `2,844.57 MiB` (< 3 GB); `srn_plc_pbr.hak` adds `6.44 MiB`.
+- **Client visual findings to review at gate**:
+  - Compiled-only placeable tangents (`output/pbr/phase1/night-lamps/cmp-*.jpg` on `p_cratelrg01`, `jz_alientube01`, `jz_font_01`, `p_vendingmach`) respond cleanly to moving night lamps with no black faces or flipped normals.
+  - `shp_light01` fluorescent bar (`shp_yellow`) glows cleanly at night; `p_displaycase`, `jz_mpalet_02`, `udp-p-150`, and `p_x1x1briefcase` read cleanly day and night.
+  - **Vending machine glow fix (`aa15a5b`)**: `t_vendingmach` (`p_vendingmach`) initially used threshold-only `glow: {"above": 170}`, which caused light-painted spots on the antique housing to glow at night. Fixed by restricting glow to `glow.boxes` (`[0.02, 0.24, 0.30, 0.38]`, `gain: 1.35`, `above: 30`) on the marquee panel only; re-verified clean day and night in `output/pbr/phase1/crops/closeup-shot-04-day-vending-term.jpg` and `closeup-shot-11-night-vending-term.jpg`.
+  - **Tooling note**: `tools/pbr/tangent_probe.py` passes no custom `stem` to `material.write`, so >14-char textures (`t_splaycaseglass`) fail unless shortened or swapped.
 
 ## Phases
 

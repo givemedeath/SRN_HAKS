@@ -30,7 +30,7 @@ MIPS = 4 / 3
 WORD = re.compile(rb'[A-Za-z0-9_\-]{3,16}')
 # Where each scope's new maps go: tiles stay in their own packs (their models are compiled again with tangents),
 # placeables go to the companion pack, doors and weapons to their own.
-DESTINATION = {'placeables': 'srn_placeable_pbr', 'envprops': 'srn_envprop', 'doors': 'srn_door', 'weapons': 'srn_weapon'}
+DESTINATION = {'placeables': 'srn_plc_pbr', 'envprops': 'srn_envprop', 'doors': 'srn_door', 'weapons': 'srn_weapon'}
 
 
 def require(condition, message):
@@ -173,7 +173,7 @@ def build(repo):
         width, height = (largest.get('width'), largest.get('height')) if largest else (None, None)
         scope = sorted(entry['scopes'])[0] if len(entry['scopes']) == 1 else 'shared'
         if 'tiles' in entry['scopes']:
-            destination = (largest['pack'] if largest['pack'] != 'srn_placeable' else 'srn_placeable_pbr') if largest else None
+            destination = (largest['pack'] if largest['pack'] != 'srn_placeable' else 'srn_plc_pbr') if largest else None
         else:
             destination = DESTINATION.get(sorted(entry['scopes'] - {'tiles'})[0]) if entry['scopes'] - {'tiles'} else None
         added = map_bytes(width, height, alpha=bool(largest.get('alpha')), colour=not any(one['type'] == 'plt' for one in held)) if status == 'todo' and width and height else 0

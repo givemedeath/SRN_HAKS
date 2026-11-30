@@ -1,0 +1,172 @@
+{
+ "base": "srn_placeable",
+ "kind": "pbr-companion-bases",
+ "pictures": {
+  "jz_fontaine1": {
+   "base": [
+    "srn_placeable/jz_fontaine1.dds"
+   ],
+   "made": {
+    "jz_fontaine1.dds": "55e937573a79f86f54f089002f9b3b3fa0c104171f05f18d341945d2f258fd10",
+    "jz_fontaine1.mtr": "9b17e7964751fcce48861eb7de7fef8ff3c2a0d5894d6c56f0ac3a4fdbd02b3f"
+   },
+   "sha256": {
+    "jz_fontaine1.dds": "a87d02c73bcad53b5be01e44352db102b773cef1d12e776aba643aa0b5c7e154"
+   }
+  },
+  "jz_mpalet01": {
+   "base": [
+    "srn_placeable/jz_mpalet01.dds"
+   ],
+   "made": {
+    "jz_mpalet01.dds": "650549eb142e2d9bc7ee3c2ff64ed0cbdb04f20e7514e1f0f98aad010c9d375c",
+    "jz_mpalet01.mtr": "a0b96dc19ef5c09adac99078654ef6d133197e197194fb53597ccc53c75b53ad"
+   },
+   "sha256": {
+    "jz_mpalet01.dds": "3a3039263f542749fb3c33f121f3ab13a9db3bda7309c80e7e1db941ec292d6e"
+   }
+  },
+  "jz_sfp057": {
+   "base": [
+    "srn_placeable/jz_sfp057.dds"
+   ],
+   "made": {
+    "jz_sfp057.dds": "70df1b540cf8b7877edc7c0dd5d51740443dbbc69a09a65764a04c0a89afdf43",
+    "jz_sfp057.mtr": "9a55f3b3e21c7f276d42feb12bdae91f3dba0241c45f4bc4b0b7f8ce1eea8ee1"
+   },
+   "sha256": {
+    "jz_sfp057.dds": "a05a32be58dc7acf6c4f578d0f20c477ea79895a61438ba8b04f67c8915f8d93"
+   }
+  },
+  "jz_sfp057s": {
+   "base": [
+    "srn_placeable/jz_sfp057s.dds"
+   ],
+   "made": {
+    "jz_sfp057s.dds": "6daa3b0bdf371dffce7eb10047a0e564ceb2cdf13aa98a64422c33fd0b57313f",
+    "jz_sfp057s.mtr": "fcd9c5aee851e5c6525380517ef5b2d6d587cbac447d5e46ceff3767440627ec"
+   },
+   "sha256": {
+    "jz_sfp057s.dds": "5d0b38b67920316aa034781750e5e79c2ed276a3348f23bafdc59ae466d3d2f8"
+   }
+  },
+  "jz_verre01": {
+   "base": [
+    "srn_placeable/jz_verre01.dds"
+   ],
+   "made": {
+    "jz_verre01.dds": "865ade7177162a102e022fbb546775b9c4e330b8b6dc277ddf4c53287484d352",
+    "jz_verre01.mtr": "c37b9305287a0b7ab3355e5c3e30c649d9cc702db0d2d916dd6dd825e1eb5672"
+   },
+   "sha256": {
+    "jz_verre01.dds": "21645576fe180d0a4ee662ba1abc50e89b7b0875b653569c3fcbd5c1b00bde98"
+   }
+  },
+  "jz_xanal02a": {
+   "base": [
+    "srn_placeable/jz_xanal02a.dds"
+   ],
+   "made": {
+    "jz_xanal02a.dds": "d5168ecec96966f33424f500bed7eefa962ee87cd1ab2d7e0f068d7487ffd095",
+    "jz_xanal02a.mtr": "071800ba30922d8db2ae33e3e941d15fec28985075a2385475ad4d6fa616c08f"
+   },
+   "sha256": {
+    "jz_xanal02a.dds": "db20cc688d3dd31e1cd585b8b04190946047ae7ca6ba9d19048e16388e10b729"
+   }
+  },
+  "shp_metal01": {
+   "base": [
+    "srn_placeable/shp_metal01.dds"
+   ],
+   "made": {
+    "shp_metal01.dds": "36de3073402d2316ba130bddf390ad8c48728772054515797a1623fc61185270",
+    "shp_metal01.mtr": "c491ad1d1938eaf9e3f47c211e7c120f9827dcefb31b6c8141197564203acbe0"
+   },
+   "sha256": {
+    "shp_metal01.dds": "0d78bc1836f0afd305774a3f66a9d52c278ecccca1cfb77e1a8b1eb9aacebf16"
+   }
+  },
+  "shp_yellow": {
+   "base": [
+    "srn_placeable/shp_yellow.dds"
+   ],
+   "made": {
+    "shp_yellow.dds": "917a5258d363fbeb1873d7745cbd228703b44fe0b2bef3f9a777d9552b27bbac",
+    "shp_yellow.mtr": "4cf3db2999f1087ce141d2047dddb6b56c43f29859283bc58ed60d5ae8c5bcff"
+   },
+   "sha256": {
+    "shp_yellow.dds": "3e47357db84ba53976c6dfb04d77268701437f70fd44583d246ae3dfa7401267"
+   }
+  },
+  "t_cratelrg01": {
+   "base": [
+    "srn_placeable/t_cratelrg01.dds"
+   ],
+   "made": {
+    "t_cratelrg01.dds": "94b83ee757d1f4501b9f93d046cb291062453b2a064c339b8432d61f6abc08a0",
+    "t_cratelrg01.mtr": "e915c84d1e7057f9bac21ae7a76367d3101340ff6a29cc480e67467145723762"
+   },
+   "sha256": {
+    "t_cratelrg01.dds": "7036eea9d9dca52cdef57d0d1f0996e323307a210e2bdc4e0d6344183919b696"
+   }
+  },
+  "t_displaycase": {
+   "base": [
+    "srn_placeable/t_displaycase.dds"
+   ],
+   "made": {
+    "t_displaycase.dds": "f11d36ba1e99097ed018c4b1d46cc6ad23c1578243b52032811fa2f0d7b2f909",
+    "t_displaycase.mtr": "774fea58e667f2f5184762f583df1780a2701ee2a793fdee60c5017279755d8a"
+   },
+   "sha256": {
+    "t_displaycase.dds": "02f7af394ea3a6f07b5399ab735f528e82106903d453ae5610df0f7c60995dba"
+   }
+  },
+  "t_splaycaseglass": {
+   "base": [
+    "srn_placeable/t_splaycaseglass.dds"
+   ],
+   "made": {
+    "t_splaycaseglass.mtr": "aefb458d39edec9032f52e2bf9e99ca05e43561fe4d09875cc2114034f3e9b69"
+   },
+   "sha256": {
+    "t_splaycaseglass.dds": "9689f656be34c874aecde9994521d4abf6a06d90b820af4ab70efb985638ac95"
+   }
+  },
+  "t_vendingmach": {
+   "base": [
+    "srn_placeable/t_vendingmach.dds"
+   ],
+   "made": {
+    "t_vendingmach.dds": "aad72a4f3d09d13becad78b0f5e992781acba8da7d97afd40cfbd6de783718ef",
+    "t_vendingmach.mtr": "cd394de9c933acbfb468a79ea45ece567b76068151b60d3caae5bc1bdb3167fe"
+   },
+   "sha256": {
+    "t_vendingmach.dds": "05b1ee22665b79fb46c9af4ca22e7d79bb40e5f50ea16100f5221e67a942aee0"
+   }
+  },
+  "t_x1x1briefcase": {
+   "base": [
+    "srn_placeable/t_x1x1briefcase.dds"
+   ],
+   "made": {
+    "t_x1x1briefcase.mtr": "7e70e2fe3bda6fd7aceb6f573339bf9f253e46028e2070355f745076394d5ee2"
+   },
+   "sha256": {
+    "t_x1x1briefcase.dds": "de129253a0a77dc82fe542e5662b538fb787941ba6028a0d5248ac63aacd778e"
+   }
+  },
+  "udp1-h5-sdg": {
+   "base": [
+    "srn_placeable/udp1-h5-sdg.dds"
+   ],
+   "made": {
+    "udp1-h5-sdg.mtr": "c4af8f74cde9f04691fca3d9fea90e5c59e5fcb35d884a07919bf9d384a8c41d"
+   },
+   "sha256": {
+    "udp1-h5-sdg.dds": "4458bdf7507ada3a204f2496b4910d961903f8102a453df02484c00ad00fd7a0"
+   }
+  }
+ },
+ "schemaVersion": 1
+}

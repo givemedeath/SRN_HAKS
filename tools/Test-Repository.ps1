@@ -103,7 +103,7 @@ foreach ($name in $registeredNames) {
     $files = @(Get-ChildItem -LiteralPath $packPath -File -Force)
     # A built hak past 2 GiB loads without an error and silently loses every resource stored past 2 GiB (client probe,
     # docs/pbr/plan.md, 2026-11-28); nwn_erf refuses one anyway. Packs are kept under the 1,900 MiB envkit fills to.
-    $packBytes = [int64](($files | Measure-Object -Property Length -Sum).Sum)
+    $packBytes = if ($files.Count -gt 0) { [int64](($files | Measure-Object -Property Length -Sum).Sum) } else { [int64]0 }
     if ($copiesByPack.ContainsKey($name)) {
         foreach ($held in $copiesByPack[$name].Values) {
             $heldPath = Join-Path $packPath $held

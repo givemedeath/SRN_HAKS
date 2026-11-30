@@ -147,7 +147,9 @@ def _routed(old, how, route, size, scan):
     large = _enlarged(old, size)
     if route == 'upscale':
         flat = np.full(size[::-1], float(how.get('roughness', 0.8)))
-        return {'colour': large, 'normal': pictures.relief(pictures.height_of(large), float(how.get('relief', 2.0))), 'roughness': flat, 'metal': np.zeros(size[::-1])}
+        metal = 0.0 if how.get('metal') is None else float(how['metal'])
+        require(0.0 <= metal <= 1.0, 'metal is 0-1')
+        return {'colour': large, 'normal': pictures.relief(pictures.height_of(large), float(how.get('relief', 2.0))), 'roughness': flat, 'metal': np.full(size[::-1], metal)}
     repeat = int(how.get('repeat', 1)); keep = int(how.get('keep', 12)); grain = float(how.get('grain', 1.0))
     require(keep >= 0, 'A layout keeps the old picture broader than `keep` pixels, or all of it at 0')
     # keep 0: the old picture whole, its grid and bands exactly where they were, with the scan's grain over it. A wider

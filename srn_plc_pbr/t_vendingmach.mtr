@@ -1,0 +1,8 @@
+renderhint NormalAndSpecMapped
+
+texture0 t_vendingmach
+texture1 t_vendingmach_n
+texture2 t_vendingmach_s
+texture3 t_vendingmach_r
+texture4 null
+texture5 t_vendingmach_i

@@ -1,0 +1,59 @@
+{
+  "tileset": "srx01",
+  "before": "1bb5e1384",
+  "packs": [
+    "srn_t_fcx01",
+    "srn_t_common",
+    "srn_door",
+    "srn_placeable"
+  ],
+  "textures": {
+    "floor01": {
+      "route": "upscale",
+      "size": [256, 256],
+      "delight": 0.6,
+      "baked": true,
+      "bakedDetail": 0.35,
+      "roughness": 0.65,
+      "metal": 0.0
+    },
+    "glass": {
+      "route": "upscale",
+      "size": [1024, 1024],
+      "over": true,
+      "delight": 0.6,
+      "baked": true,
+      "bakedDetail": 0.35,
+      "roughness": 0.12,
+      "metal": 0.0
+    },
+    "dgt04_chrome": {
+      "route": "upscale",
+      "size": [128, 128],
+      "delight": 0.6,
+      "roughness": 0.2,
+      "metal": 0.9
+    },
+    "lab_win1": {
+      "route": "upscale",
+      "size": [64, 64],
+      "delight": 0.6,
+      "roughness": 0.15,
+      "metal": 0.0
+    },
+    "arcology_win02": {
+      "route": "upscale",
+      "size": [64, 64],
+      "delight": 0.6,
+      "roughness": 0.15,
+      "metal": 0.0
+    },
+    "mc_ring": {
+      "route": "upscale",
+      "size": [64, 64],
+      "delight": 0.6,
+      "roughness": 0.35,
+      "metal": 0.7
+    }
+  }
+}
