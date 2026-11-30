@@ -54,14 +54,6 @@
       "delight": 0.6,
       "roughness": 0.35,
       "metal": 0.7
-    },
-    "impmodulesid5": {
-      "route": "upscale",
-      "size": [1024, 1024],
-      "over": true,
-      "delight": 0.6,
-      "roughness": 0.4,
-      "metal": 0.6
     }
   }
 }
