@@ -1,0 +1,8 @@
+renderhint NormalAndSpecMapped
+
+texture0 jsa_rock
+texture1 jsa_rock_n
+texture2 jsa_rock_s
+texture3 jsa_rock_r
+texture4 null
+texture5 null

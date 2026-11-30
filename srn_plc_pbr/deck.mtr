@@ -1,0 +1,8 @@
+renderhint NormalAndSpecMapped
+
+texture0 deck
+texture1 deck_n
+texture2 deck_s
+texture3 deck_r
+texture4 null
+texture5 null

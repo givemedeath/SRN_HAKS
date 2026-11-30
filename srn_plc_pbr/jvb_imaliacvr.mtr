@@ -1,0 +1,8 @@
+renderhint NormalAndSpecMapped
+
+texture0 jvb_imaliacvr
+texture1 jvb_imaliacvr_n
+texture2 jvb_imaliacvr_s
+texture3 jvb_imaliacvr_r
+texture4 null
+texture5 null

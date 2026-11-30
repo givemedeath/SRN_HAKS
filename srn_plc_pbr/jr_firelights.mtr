@@ -1,0 +1,8 @@
+renderhint NormalAndSpecMapped
+
+texture0 jr_firelights
+texture1 jr_firelights_n
+texture2 jr_firelights_s
+texture3 jr_firelights_r
+texture4 null
+texture5 null

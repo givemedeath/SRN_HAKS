@@ -1,0 +1,8 @@
+renderhint NormalAndSpecMapped
+
+texture0 airbus1
+texture1 airbus1_n
+texture2 airbus1_s
+texture3 airbus1_r
+texture4 null
+texture5 null

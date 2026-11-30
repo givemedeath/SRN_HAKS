@@ -1,0 +1,8 @@
+renderhint NormalAndSpecMapped
+
+texture0 assaulttex1
+texture1 assaulttex1_n
+texture2 assaulttex1_s
+texture3 assaulttex1_r
+texture4 null
+texture5 null

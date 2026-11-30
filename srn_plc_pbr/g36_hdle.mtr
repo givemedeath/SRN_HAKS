@@ -1,0 +1,8 @@
+renderhint NormalAndSpecMapped
+
+texture0 g36_hdle
+texture1 g36_hdle_n
+texture2 g36_hdle_s
+texture3 g36_hdle_r
+texture4 null
+texture5 null

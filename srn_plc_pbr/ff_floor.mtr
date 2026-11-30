@@ -1,0 +1,8 @@
+renderhint NormalAndSpecMapped
+
+texture0 ff_floor
+texture1 ff_floor_n
+texture2 ff_floor_s
+texture3 ff_floor_r
+texture4 null
+texture5 null

@@ -1,0 +1,8 @@
+renderhint NormalAndSpecMapped
+
+texture0 gothstatue1
+texture1 gothstatue1_n
+texture2 gothstatue1_s
+texture3 gothstatue1_r
+texture4 null
+texture5 null

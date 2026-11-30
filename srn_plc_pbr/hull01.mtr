@@ -1,0 +1,8 @@
+renderhint NormalAndSpecMapped
+
+texture0 hull01
+texture1 hull01_n
+texture2 hull01_s
+texture3 hull01_r
+texture4 null
+texture5 null

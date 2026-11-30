@@ -1,0 +1,8 @@
+renderhint NormalAndSpecMapped
+
+texture0 cfcolumn1
+texture1 cfcolumn1_n
+texture2 cfcolumn1_s
+texture3 cfcolumn1_r
+texture4 null
+texture5 null

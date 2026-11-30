@@ -1,0 +1,8 @@
+renderhint NormalAndSpecMapped
+
+texture0 carg_box
+texture1 carg_box_n
+texture2 carg_box_s
+texture3 carg_box_r
+texture4 null
+texture5 null

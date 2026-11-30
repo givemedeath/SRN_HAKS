@@ -1,0 +1,8 @@
+renderhint NormalAndSpecMapped
+
+texture0 de_slide
+texture1 de_slide_n
+texture2 de_slide_s
+texture3 de_slide_r
+texture4 null
+texture5 null

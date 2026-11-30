@@ -1,0 +1,8 @@
+renderhint NormalAndSpecMapped
+
+texture0 gg2_bur_pl
+texture1 gg2_bur_pl_n
+texture2 gg2_bur_pl_s
+texture3 gg2_bur_pl_r
+texture4 null
+texture5 null

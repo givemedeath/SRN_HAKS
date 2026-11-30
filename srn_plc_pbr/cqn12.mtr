@@ -1,0 +1,8 @@
+renderhint NormalAndSpecMapped
+
+texture0 cqn12
+texture1 cqn12_n
+texture2 cqn12_s
+texture3 cqn12_r
+texture4 null
+texture5 null

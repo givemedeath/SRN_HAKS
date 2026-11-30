@@ -1,0 +1,8 @@
+renderhint NormalAndSpecMapped
+
+texture0 firedoor
+texture1 firedoor_n
+texture2 firedoor_s
+texture3 firedoor_r
+texture4 null
+texture5 null

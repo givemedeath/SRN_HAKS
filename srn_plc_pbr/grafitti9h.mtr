@@ -1,0 +1,8 @@
+renderhint NormalAndSpecMapped
+
+texture0 grafitti9h
+texture1 grafitti9h_n
+texture2 grafitti9h_s
+texture3 grafitti9h_r
+texture4 null
+texture5 null

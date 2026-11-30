@@ -1,0 +1,8 @@
+renderhint NormalAndSpecMapped
+
+texture0 jvb_chair02
+texture1 jvb_chair02_n
+texture2 jvb_chair02_s
+texture3 jvb_chair02_r
+texture4 null
+texture5 null

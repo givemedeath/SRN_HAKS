@@ -1,0 +1,8 @@
+renderhint NormalAndSpecMapped
+
+texture0 jhb_wood3
+texture1 jhb_wood3_n
+texture2 jhb_wood3_s
+texture3 jhb_wood3_r
+texture4 null
+texture5 null
