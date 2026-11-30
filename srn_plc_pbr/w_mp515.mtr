@@ -1,0 +1,8 @@
+renderhint NormalAndSpecMapped
+
+texture0 w_mp515
+texture1 w_mp515_n
+texture2 w_mp515_s
+texture3 w_mp515_r
+texture4 null
+texture5 null

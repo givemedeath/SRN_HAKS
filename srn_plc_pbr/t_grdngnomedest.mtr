@@ -1,0 +1,8 @@
+renderhint NormalAndSpecMapped
+
+texture0 t_grdngnomedes
+texture1 t_grdngnomedes_n
+texture2 t_grdngnomedes_s
+texture3 t_grdngnomedes_r
+texture4 null
+texture5 null

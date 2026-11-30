@@ -1,0 +1,8 @@
+renderhint NormalAndSpecMapped
+
+texture0 sja_coffee01
+texture1 sja_coffee01_n
+texture2 sja_coffee01_s
+texture3 sja_coffee01_r
+texture4 null
+texture5 null

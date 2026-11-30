@@ -1,0 +1,8 @@
+renderhint NormalAndSpecMapped
+
+texture0 t_minignbackpk
+texture1 t_minignbackpk_n
+texture2 t_minignbackpk_s
+texture3 t_minignbackpk_r
+texture4 null
+texture5 null

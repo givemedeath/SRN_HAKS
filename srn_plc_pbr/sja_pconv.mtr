@@ -1,0 +1,8 @@
+renderhint NormalAndSpecMapped
+
+texture0 sja_pconv
+texture1 sja_pconv_n
+texture2 sja_pconv_s
+texture3 sja_pconv_r
+texture4 null
+texture5 null

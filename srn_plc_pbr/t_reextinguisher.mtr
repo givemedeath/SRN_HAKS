@@ -1,0 +1,8 @@
+renderhint NormalAndSpecMapped
+
+texture0 t_reextinguish
+texture1 t_reextinguish_n
+texture2 t_reextinguish_s
+texture3 t_reextinguish_r
+texture4 null
+texture5 null

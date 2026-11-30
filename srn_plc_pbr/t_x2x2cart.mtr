@@ -1,0 +1,8 @@
+renderhint NormalAndSpecMapped
+
+texture0 t_x2x2cart
+texture1 t_x2x2cart_n
+texture2 t_x2x2cart_s
+texture3 t_x2x2cart_r
+texture4 null
+texture5 null

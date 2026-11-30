@@ -1,0 +1,8 @@
+renderhint NormalAndSpecMapped
+
+texture0 topbot
+texture1 topbot_n
+texture2 topbot_s
+texture3 topbot_r
+texture4 null
+texture5 null

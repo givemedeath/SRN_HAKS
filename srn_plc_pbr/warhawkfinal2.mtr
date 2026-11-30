@@ -1,0 +1,8 @@
+renderhint NormalAndSpecMapped
+
+texture0 warhawkfinal2
+texture1 warhawkfinal2_n
+texture2 warhawkfinal2_s
+texture3 warhawkfinal2_r
+texture4 null
+texture5 null

@@ -1,0 +1,8 @@
+renderhint NormalAndSpecMapped
+
+texture0 spinetop
+texture1 spinetop_n
+texture2 spinetop_s
+texture3 spinetop_r
+texture4 null
+texture5 null

@@ -1,0 +1,8 @@
+renderhint NormalAndSpecMapped
+
+texture0 stn_botl
+texture1 stn_botl_n
+texture2 stn_botl_s
+texture3 stn_botl_r
+texture4 null
+texture5 null

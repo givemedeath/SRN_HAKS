@@ -1,0 +1,8 @@
+renderhint NormalAndSpecMapped
+
+texture0 t_plate02
+texture1 t_plate02_n
+texture2 t_plate02_s
+texture3 t_plate02_r
+texture4 null
+texture5 null

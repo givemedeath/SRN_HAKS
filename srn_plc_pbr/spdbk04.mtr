@@ -1,0 +1,8 @@
+renderhint NormalAndSpecMapped
+
+texture0 spdbk04
+texture1 spdbk04_n
+texture2 spdbk04_s
+texture3 spdbk04_r
+texture4 null
+texture5 null

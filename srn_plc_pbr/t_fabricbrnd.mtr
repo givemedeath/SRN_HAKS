@@ -1,0 +1,8 @@
+renderhint NormalAndSpecMapped
+
+texture0 t_fabricbrnd
+texture1 t_fabricbrnd_n
+texture2 t_fabricbrnd_s
+texture3 t_fabricbrnd_r
+texture4 null
+texture5 null
