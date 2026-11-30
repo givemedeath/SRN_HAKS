@@ -29,10 +29,10 @@ class ReviewTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as folder:
             config = Path(folder) / 'hakbuilder.json'
             config.write_text(json.dumps({'HakList': [{'Name': 'srn_placeable'}]}), encoding='utf-8')
-            self.assertNotIn('srn_placeable_pbr', review.registered(review.HAKS, folder))
-            config.write_text(json.dumps({'HakList': [{'Name': 'srn_placeable'}, {'Name': 'srn_placeable_pbr'}]}), encoding='utf-8')
+            self.assertNotIn('srn_plc_pbr', review.registered(review.HAKS, folder))
+            config.write_text(json.dumps({'HakList': [{'Name': 'srn_placeable'}, {'Name': 'srn_plc_pbr'}]}), encoding='utf-8')
             loaded = review.registered(review.HAKS, folder)
-            self.assertLess(loaded.index('srn_placeable_pbr'), loaded.index('srn_placeable'))   # above its base: first wins
+            self.assertLess(loaded.index('srn_plc_pbr'), loaded.index('srn_placeable'))   # above its base: first wins
 
     def test_a_tile_turns_counter_clockwise_as_an_areas_orientation_turns_it(self):
         one = tile(1, ('a', 'b', 'c', 'd'), ('top', 'right', 'bottom', 'left'))

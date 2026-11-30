@@ -48,13 +48,13 @@ The builder stays as it is, and the 4 GiB packs the user asked for are not possi
 
 Split plan (user-approved 2026-11-28): a pack that would pass its limit gets a companion pack holding only its new
 maps, its `.mtr` files and its de-lit colour textures, listed above the original in every module's pack list
-(`srn_placeable_pbr` above `srn_placeable`). The original pack does not change: its models, palette and original
+(`srn_plc_pbr` above `srn_placeable`). The original pack does not change: its models, palette and original
 colour textures stay where they are, and dropping the companion from a pack list turns the upfit off. Each
 companion keeps the 1,900 MiB build margin envkit uses.
 
 How a companion is set up (first used in the pilot):
 
-- Register it in `hakbuilder.json` `HakList`, and declare it in `Overlays` as `{"Pack": "srn_placeable_pbr", "Over":
+- Register it in `hakbuilder.json` `HakList`, and declare it in `Overlays` as `{"Pack": "srn_plc_pbr", "Over":
   "srn_placeable"}`. A picture or material the two share (`.dds`, `.tga`, `.plt`, `.mtr`, `.txi`) is then an expected
   override without an `ExpectedOverrides` entry each (`tools/Test-Repository.ps1`). Any other shared file, such as a
   stray model or blueprint, still needs its own entry (user, 2026-11-29).
@@ -72,7 +72,7 @@ what their maps add to each pack. First run, 2026-11-28, on `bfdc8937`:
   stock content everywhere; decided per texture).
 - The srx sets are mostly done: 896,000 of 1,008,000 m2 of their rendered tile surface already has a material from the
   srx01 and dgt04 work. 457 tile textures remain, many of them special (sky, water, glass, black fill).
-- Placeables are the bulk: about 3,570 textures, all routed to `srn_placeable_pbr` (about 1,400 MiB at the plan's
+- Placeables are the bulk: about 3,570 textures, all routed to `srn_plc_pbr` (about 1,400 MiB at the plan's
   resolution). `srn_placeable` stays unchanged.
 - Every pack stays under its 1,900 MiB margin.
 
@@ -134,7 +134,7 @@ weapon jobs run. Older weapons are done in Phase 5.
 - The inventory finds a compiled model's textures by scanning for known names, so a texture reached through a
   supermodel or `.txi` can be missed. Sizes are estimates; each family's build check measures the real pack.
 - 131 textures used by project models are stock names and stay flat (24 on doors).
-- `srn_placeable_pbr` and its `Overlays` entry are not registered yet; the overlay check has only run with none
+- `srn_plc_pbr` and its `Overlays` entry are not registered yet; the overlay check has only run with none
   declared.
 - No frame-time or texture-memory numbers yet: the pilot records the baseline.
 - Itemkit writes no materials (see New weapons).
@@ -146,7 +146,7 @@ A confirmed mistake gets an automatic guard (user rule), recorded here.
 | Mistake | Guard |
 | --- | --- |
 | A merge was committed and pushed with conflict markers in `tools/ci-test-durations.json` when the script resolving them failed (PR #211, 2026-11-29) | `Test-Repository.ps1` fails on a conflict marker in any tracked text file; a commit never follows a step whose result was not checked |
-| The compiled-tile digest reads the companion's materials, but the tile reviews did not load the companion | `tilekit.review.HAKS` lists `srn_placeable_pbr` above `srn_placeable`, loaded once `hakbuilder.json` registers it; a test fails when a pack of `compiled.BORROW` is missing from the reviews |
+| The compiled-tile digest reads the companion's materials, but the tile reviews did not load the companion | `tilekit.review.HAKS` lists `srn_plc_pbr` above `srn_placeable`, loaded once `hakbuilder.json` registers it; a test fails when a pack of `compiled.BORROW` is missing from the reviews |
 | An interrupted bake or enlargement left a picture without its record, which the next run refused | Both write the record first and the picture last by a rename (`material.kept_last`); a record alone is made again |
 
 ## Phases
