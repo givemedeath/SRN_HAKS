@@ -1,0 +1,8 @@
+renderhint NormalAndSpecMapped
+
+texture0 jeep_misc_01
+texture1 jeep_misc_01_n
+texture2 jeep_misc_01_s
+texture3 jeep_misc_01_r
+texture4 null
+texture5 null

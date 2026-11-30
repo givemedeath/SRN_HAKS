@@ -1,0 +1,8 @@
+renderhint NormalAndSpecMapped
+
+texture0 pkt_oil
+texture1 pkt_oil_n
+texture2 pkt_oil_s
+texture3 pkt_oil_r
+texture4 null
+texture5 null

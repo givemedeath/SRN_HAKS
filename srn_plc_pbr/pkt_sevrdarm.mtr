@@ -1,0 +1,8 @@
+renderhint NormalAndSpecMapped
+
+texture0 pkt_sevrdarm
+texture1 pkt_sevrdarm_n
+texture2 pkt_sevrdarm_s
+texture3 pkt_sevrdarm_r
+texture4 null
+texture5 null

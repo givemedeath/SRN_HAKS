@@ -1,0 +1,8 @@
+renderhint NormalAndSpecMapped
+
+texture0 sign_bed
+texture1 sign_bed_n
+texture2 sign_bed_s
+texture3 sign_bed_r
+texture4 null
+texture5 sign_bed_i

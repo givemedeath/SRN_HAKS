@@ -1,0 +1,8 @@
+renderhint NormalAndSpecMapped
+
+texture0 plc_swarmoire
+texture1 plc_swarmoire_n
+texture2 plc_swarmoire_s
+texture3 plc_swarmoire_r
+texture4 null
+texture5 null

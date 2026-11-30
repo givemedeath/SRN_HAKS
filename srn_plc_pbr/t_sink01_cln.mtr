@@ -1,0 +1,8 @@
+renderhint NormalAndSpecMapped
+
+texture0 t_sink01_cln
+texture1 t_sink01_cln_n
+texture2 t_sink01_cln_s
+texture3 t_sink01_cln_r
+texture4 null
+texture5 null

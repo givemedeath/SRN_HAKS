@@ -1,0 +1,8 @@
+renderhint NormalAndSpecMapped
+
+texture0 qp_awning02
+texture1 qp_awning02_n
+texture2 qp_awning02_s
+texture3 qp_awning02_r
+texture4 null
+texture5 null

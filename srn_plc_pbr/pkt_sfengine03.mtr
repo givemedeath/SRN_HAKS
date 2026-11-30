@@ -1,0 +1,8 @@
+renderhint NormalAndSpecMapped
+
+texture0 pkt_sfengine03
+texture1 pkt_sfengine03_n
+texture2 pkt_sfengine03_s
+texture3 pkt_sfengine03_r
+texture4 null
+texture5 null

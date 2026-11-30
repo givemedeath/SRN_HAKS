@@ -1,0 +1,8 @@
+renderhint NormalAndSpecMapped
+
+texture0 steam_t_wood1
+texture1 steam_t_wood1_n
+texture2 steam_t_wood1_s
+texture3 steam_t_wood1_r
+texture4 null
+texture5 null

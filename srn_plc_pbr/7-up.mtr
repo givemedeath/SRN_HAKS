@@ -1,0 +1,8 @@
+renderhint NormalAndSpecMapped
+
+texture0 7_up
+texture1 7_up_n
+texture2 7_up_s
+texture3 7_up_r
+texture4 null
+texture5 null

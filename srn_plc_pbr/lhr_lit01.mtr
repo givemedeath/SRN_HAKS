@@ -1,0 +1,8 @@
+renderhint NormalAndSpecMapped
+
+texture0 lhr_lit01
+texture1 lhr_lit01_n
+texture2 lhr_lit01_s
+texture3 lhr_lit01_r
+texture4 null
+texture5 lhr_lit01_i

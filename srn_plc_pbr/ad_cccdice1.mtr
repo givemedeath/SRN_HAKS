@@ -1,0 +1,8 @@
+renderhint NormalAndSpecMapped
+
+texture0 ad_cccdice1
+texture1 ad_cccdice1_n
+texture2 ad_cccdice1_s
+texture3 ad_cccdice1_r
+texture4 null
+texture5 null

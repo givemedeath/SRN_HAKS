@@ -1,0 +1,8 @@
+renderhint NormalAndSpecMapped
+
+texture0 jsf_bldgtx06
+texture1 jsf_bldgtx06_n
+texture2 jsf_bldgtx06_s
+texture3 jsf_bldgtx06_r
+texture4 null
+texture5 null

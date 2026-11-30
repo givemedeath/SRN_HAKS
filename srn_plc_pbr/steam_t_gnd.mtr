@@ -1,0 +1,8 @@
+renderhint NormalAndSpecMapped
+
+texture0 steam_t_gnd
+texture1 steam_t_gnd_n
+texture2 steam_t_gnd_s
+texture3 steam_t_gnd_r
+texture4 null
+texture5 null

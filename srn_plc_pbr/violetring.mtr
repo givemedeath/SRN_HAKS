@@ -1,0 +1,8 @@
+renderhint NormalAndSpecMapped
+
+texture0 violetring
+texture1 violetring_n
+texture2 violetring_s
+texture3 violetring_r
+texture4 null
+texture5 null

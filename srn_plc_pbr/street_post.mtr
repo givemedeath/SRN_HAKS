@@ -1,0 +1,8 @@
+renderhint NormalAndSpecMapped
+
+texture0 street_post
+texture1 street_post_n
+texture2 street_post_s
+texture3 street_post_r
+texture4 null
+texture5 null

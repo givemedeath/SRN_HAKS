@@ -1,0 +1,8 @@
+renderhint NormalAndSpecMapped
+
+texture0 lts_unflr06
+texture1 lts_unflr06_n
+texture2 lts_unflr06_s
+texture3 lts_unflr06_r
+texture4 null
+texture5 null

@@ -1,0 +1,8 @@
+renderhint NormalAndSpecMapped
+
+texture0 pkt_rub2
+texture1 pkt_rub2_n
+texture2 pkt_rub2_s
+texture3 pkt_rub2_r
+texture4 null
+texture5 null

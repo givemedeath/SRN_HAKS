@@ -1,0 +1,8 @@
+renderhint NormalAndSpecMapped
+
+texture0 t_watrtwr01
+texture1 t_watrtwr01_n
+texture2 t_watrtwr01_s
+texture3 t_watrtwr01_r
+texture4 null
+texture5 null

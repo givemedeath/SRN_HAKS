@@ -1,0 +1,8 @@
+renderhint NormalAndSpecMapped
+
+texture0 phod_twinpropy
+texture1 phod_twinpropy_n
+texture2 phod_twinpropy_s
+texture3 phod_twinpropy_r
+texture4 null
+texture5 null

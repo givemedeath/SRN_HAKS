@@ -1,0 +1,8 @@
+renderhint NormalAndSpecMapped
+
+texture0 neg_mag
+texture1 neg_mag_n
+texture2 neg_mag_s
+texture3 neg_mag_r
+texture4 null
+texture5 null

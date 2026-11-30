@@ -1,0 +1,8 @@
+renderhint NormalAndSpecMapped
+
+texture0 pkt_pulchain
+texture1 pkt_pulchain_n
+texture2 pkt_pulchain_s
+texture3 pkt_pulchain_r
+texture4 null
+texture5 null

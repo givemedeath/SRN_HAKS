@@ -1,0 +1,8 @@
+renderhint NormalAndSpecMapped
+
+texture0 outridertop2
+texture1 outridertop2_n
+texture2 outridertop2_s
+texture3 outridertop2_r
+texture4 null
+texture5 null

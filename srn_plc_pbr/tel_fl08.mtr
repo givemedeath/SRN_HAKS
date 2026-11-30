@@ -1,0 +1,8 @@
+renderhint NormalAndSpecMapped
+
+texture0 tel_fl08
+texture1 tel_fl08_n
+texture2 tel_fl08_s
+texture3 tel_fl08_r
+texture4 null
+texture5 null

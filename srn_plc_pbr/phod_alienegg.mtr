@@ -1,0 +1,8 @@
+renderhint NormalAndSpecMapped
+
+texture0 phod_alienegg
+texture1 phod_alienegg_n
+texture2 phod_alienegg_s
+texture3 phod_alienegg_r
+texture4 null
+texture5 null

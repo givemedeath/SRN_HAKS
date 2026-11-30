@@ -1,0 +1,8 @@
+renderhint NormalAndSpecMapped
+
+texture0 nyccabtire
+texture1 nyccabtire_n
+texture2 nyccabtire_s
+texture3 nyccabtire_r
+texture4 null
+texture5 null

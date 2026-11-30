@@ -1,0 +1,8 @@
+renderhint NormalAndSpecMapped
+
+texture0 t_echanistgear
+texture1 t_echanistgear_n
+texture2 t_echanistgear_s
+texture3 t_echanistgear_r
+texture4 null
+texture5 null

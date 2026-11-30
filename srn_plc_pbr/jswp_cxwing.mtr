@@ -1,0 +1,8 @@
+renderhint NormalAndSpecMapped
+
+texture0 jswp_cxwing
+texture1 jswp_cxwing_n
+texture2 jswp_cxwing_s
+texture3 jswp_cxwing_r
+texture4 null
+texture5 null

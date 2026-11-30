@@ -1,0 +1,8 @@
+renderhint NormalAndSpecMapped
+
+texture0 jzg_autoflecht
+texture1 jzg_autoflecht_n
+texture2 jzg_autoflecht_s
+texture3 jzg_autoflecht_r
+texture4 null
+texture5 null

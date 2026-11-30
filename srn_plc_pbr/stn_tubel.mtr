@@ -1,0 +1,8 @@
+renderhint NormalAndSpecMapped
+
+texture0 stn_tubel
+texture1 stn_tubel_n
+texture2 stn_tubel_s
+texture3 stn_tubel_r
+texture4 null
+texture5 null

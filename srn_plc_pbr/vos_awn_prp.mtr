@@ -1,0 +1,8 @@
+renderhint NormalAndSpecMapped
+
+texture0 vos_awn_prp
+texture1 vos_awn_prp_n
+texture2 vos_awn_prp_s
+texture3 vos_awn_prp_r
+texture4 null
+texture5 null

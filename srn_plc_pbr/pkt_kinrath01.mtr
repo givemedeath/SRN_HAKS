@@ -1,0 +1,8 @@
+renderhint NormalAndSpecMapped
+
+texture0 pkt_kinrath01
+texture1 pkt_kinrath01_n
+texture2 pkt_kinrath01_s
+texture3 pkt_kinrath01_r
+texture4 null
+texture5 null

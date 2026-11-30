@@ -1,0 +1,8 @@
+renderhint NormalAndSpecMapped
+
+texture0 jsa_wlight01f
+texture1 jsa_wlight01f_n
+texture2 jsa_wlight01f_s
+texture3 jsa_wlight01f_r
+texture4 null
+texture5 jsa_wlight01f_i

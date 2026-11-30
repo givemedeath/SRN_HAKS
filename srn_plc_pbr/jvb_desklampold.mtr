@@ -1,0 +1,8 @@
+renderhint NormalAndSpecMapped
+
+texture0 jvb_desklampol
+texture1 jvb_desklampol_n
+texture2 jvb_desklampol_s
+texture3 jvb_desklampol_r
+texture4 null
+texture5 null

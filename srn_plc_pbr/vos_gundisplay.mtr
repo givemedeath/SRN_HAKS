@@ -1,0 +1,8 @@
+renderhint NormalAndSpecMapped
+
+texture0 vos_gundisplay
+texture1 vos_gundisplay_n
+texture2 vos_gundisplay_s
+texture3 vos_gundisplay_r
+texture4 null
+texture5 vos_gundisplay_i

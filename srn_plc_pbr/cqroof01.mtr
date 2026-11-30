@@ -1,0 +1,8 @@
+renderhint NormalAndSpecMapped
+
+texture0 cqroof01
+texture1 cqroof01_n
+texture2 cqroof01_s
+texture3 cqroof01_r
+texture4 null
+texture5 null

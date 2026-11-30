@@ -1,0 +1,8 @@
+renderhint NormalAndSpecMapped
+
+texture0 floorlights
+texture1 floorlights_n
+texture2 floorlights_s
+texture3 floorlights_r
+texture4 null
+texture5 floorlights_i

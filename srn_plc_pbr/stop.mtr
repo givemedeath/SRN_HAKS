@@ -1,0 +1,8 @@
+renderhint NormalAndSpecMapped
+
+texture0 stop
+texture1 stop_n
+texture2 stop_s
+texture3 stop_r
+texture4 null
+texture5 null

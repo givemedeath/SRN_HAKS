@@ -1,0 +1,8 @@
+renderhint NormalAndSpecMapped
+
+texture0 jz_cjeans01
+texture1 jz_cjeans01_n
+texture2 jz_cjeans01_s
+texture3 jz_cjeans01_r
+texture4 null
+texture5 null

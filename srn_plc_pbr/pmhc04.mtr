@@ -1,0 +1,8 @@
+renderhint NormalAndSpecMapped
+
+texture0 pmhc04
+texture1 pmhc04_n
+texture2 pmhc04_s
+texture3 pmhc04_r
+texture4 null
+texture5 null

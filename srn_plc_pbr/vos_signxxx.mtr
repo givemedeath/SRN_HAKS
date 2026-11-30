@@ -1,0 +1,8 @@
+renderhint NormalAndSpecMapped
+
+texture0 vos_signxxx
+texture1 vos_signxxx_n
+texture2 vos_signxxx_s
+texture3 vos_signxxx_r
+texture4 null
+texture5 vos_signxxx_i

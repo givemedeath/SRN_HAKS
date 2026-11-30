@@ -192,6 +192,17 @@ A confirmed mistake gets an automatic guard (user rule), recorded here.
   - `srn_t_zsf01`: `zsf01_bridge` (alpha).
 - **Recompilation & verification**: All affected tiles recompiled (`tilekit compile --check`: 0 problems; `sources/compiled.json` updated), `tools.pbr.check` across all 7 `srx02`/cave/sewer packs (`162 materials, 0 problems, 2 pre-existing mirror notes`), `Test-Repository.ps1 -SkipBuild` passed (36 packs), unit tests (`test_compiled`, `test_walls`, `test_roomlights`, `test_check`) 54/54 passed, built HAKs well under 1,900 MiB (`srn_t_srx02.hak`: `139.52 MiB`, `srn_t_udp2.hak`: `45.32 MiB`, `srn_t_tfb01.hak`: `87.21 MiB`, `srn_t_tbx78.hak`: `21.96 MiB`, `srn_t_zsf01.hak`: `24.98 MiB`), and eye-level lit/night interior client review (`output/pbr/phase3/review-after`, 24 shots) approved by user on 2026-11-30.
 
+## Phase 4 results — placeables (user-approved 2026-11-30)
+
+- **Scope (`srn_plc_pbr` companion pack + `srn_placeable` cleanup)**: Generated PBR materials (`upscale`) in `srn_plc_pbr/` for **3,475** placeable textures (bringing `srn_plc_pbr/` to **3,492** total materials including Phase 1's pilot props), tracked with `sources/srn_plc_pbr/bases.json`:
+  - **4A — Lit, Screens & Consoles** (`docs/pbr/phase4a-lit-materials.json`): 102 textures (41 with tuned glow masks); day/night client review (`output/pbr/phase4/review-4a`, 10 shots) approved by user.
+  - **4B+4C — Glass, Tubes, Windows, Wet & Plumbing** (`docs/pbr/phase4bc-glass-wet-materials.json`): 146 textures (2 missing-UV skips).
+  - **4D — Metal, Machines & Vehicles** (`docs/pbr/phase4d-metal-materials.json`): 283 textures (5 missing-UV skips).
+  - **4E — `srx02` Prefab Room Props** (`docs/pbr/phase4e-srx02-props-materials.json`): 302 textures (3 missing-UV skips); combined 4B–4E day/night client review (`output/pbr/phase4/review-4be`, 10 shots) approved by user.
+  - **4F — General Placeables** (`docs/pbr/phase4f1-materials.json` .. `phase4f4-materials.json`): 2,642 textures across 4 batches (29 missing-UV skips; dropped `m3_hds1b_n` normal-map shadow).
+  - **4G — `m3_*` MDRNEE Map Shrink**: Shrunk 327 oversized full-res maps across 183 `m3_*` materials in `srn_placeable/` to `plan_limit(colour_size)` (`167.2 MiB → 41.8 MiB`, saving **125.4 MiB**) and cleared all 183 entries from `docs/pbr/check-exceptions.json` (`0` remaining). Combined 4F+4G day/night client review (`output/pbr/phase4/review-4fg`, 10 shots) approved by user on 2026-11-30.
+- **Recompilation & verification**: Ran `tilekit compile` once for all of Phase 4 (`85` borrowed tiles + `sources/compiled.json` refreshed; `tilekit compile --check`: 0 problems), `tools.pbr.check --pack srn_plc_pbr` (`3,492 materials, 0 problems, 0 notes`), `tools.pbr.check --pack srn_placeable` on all shrunk `m3_*` materials (`0 problems`, 2 expected glass/mirror roughness notes), `Test-Repository.ps1 -SkipBuild` passed (36 packs), unit tests (`test_compiled`, `test_check`, `test_floor_edges`) 45/45 passed, `tools/ci_scope.py --check-catalog` passed, and built HAKs well under the 1,900 MiB ceiling (`srn_plc_pbr.hak`: `1,457.24 MiB`, `srn_placeable.hak`: `1,584.04 MiB`).
+
 ## Phases
 
 Each gate is the user's approval.

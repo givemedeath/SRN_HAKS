@@ -1,0 +1,8 @@
+renderhint NormalAndSpecMapped
+
+texture0 clipsteel
+texture1 clipsteel_n
+texture2 clipsteel_s
+texture3 clipsteel_r
+texture4 null
+texture5 null

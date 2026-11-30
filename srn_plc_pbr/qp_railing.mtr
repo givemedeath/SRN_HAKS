@@ -1,0 +1,8 @@
+renderhint NormalAndSpecMapped
+
+texture0 qp_railing
+texture1 qp_railing_n
+texture2 qp_railing_s
+texture3 qp_railing_r
+texture4 null
+texture5 null

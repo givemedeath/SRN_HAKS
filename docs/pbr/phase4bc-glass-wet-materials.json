@@ -1,0 +1,1570 @@
+{
+  "tileset": "srn_placeable",
+  "before": "053673287",
+  "packs": [
+    "srn_placeable"
+  ],
+  "textures": {
+    "bodytube": {
+      "route": "upscale",
+      "size": [
+        1024,
+        1024
+      ],
+      "delight": 0.6,
+      "over": true,
+      "roughness": 0.14,
+      "metal": 0.0
+    },
+    "cappipe": {
+      "route": "upscale",
+      "size": [
+        256,
+        256
+      ],
+      "delight": 0.6,
+      "over": true,
+      "roughness": 0.3,
+      "metal": 0.8
+    },
+    "cbglass": {
+      "route": "upscale",
+      "size": [
+        128,
+        128
+      ],
+      "delight": 0.6,
+      "over": true,
+      "roughness": 0.14,
+      "metal": 0.0
+    },
+    "cntpipe": {
+      "route": "upscale",
+      "size": [
+        128,
+        128
+      ],
+      "delight": 0.6,
+      "roughness": 0.3,
+      "metal": 0.8
+    },
+    "cq_mirror": {
+      "route": "upscale",
+      "size": [
+        256,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.08,
+      "metal": 0.9
+    },
+    "d20_bottle01": {
+      "route": "upscale",
+      "size": [
+        64,
+        64
+      ],
+      "delight": 0.6,
+      "roughness": 0.14,
+      "metal": 0.0
+    },
+    "d20_bottle02": {
+      "route": "upscale",
+      "size": [
+        64,
+        64
+      ],
+      "delight": 0.6,
+      "roughness": 0.14,
+      "metal": 0.0
+    },
+    "d20_bottle03": {
+      "route": "upscale",
+      "size": [
+        64,
+        64
+      ],
+      "delight": 0.6,
+      "roughness": 0.14,
+      "metal": 0.0
+    },
+    "d20_bottle04": {
+      "route": "upscale",
+      "size": [
+        64,
+        64
+      ],
+      "delight": 0.6,
+      "roughness": 0.14,
+      "metal": 0.0
+    },
+    "d20_dglass01": {
+      "route": "upscale",
+      "size": [
+        256,
+        128
+      ],
+      "delight": 0.6,
+      "over": true,
+      "roughness": 0.14,
+      "metal": 0.0
+    },
+    "d20glass1": {
+      "route": "upscale",
+      "size": [
+        64,
+        64
+      ],
+      "delight": 0.6,
+      "roughness": 0.14,
+      "metal": 0.0
+    },
+    "d20glass3": {
+      "route": "upscale",
+      "size": [
+        128,
+        128
+      ],
+      "delight": 0.6,
+      "roughness": 0.14,
+      "metal": 0.0
+    },
+    "d20glass4": {
+      "route": "upscale",
+      "size": [
+        128,
+        128
+      ],
+      "delight": 0.6,
+      "roughness": 0.14,
+      "metal": 0.0
+    },
+    "ff_pipes": {
+      "route": "upscale",
+      "size": [
+        1024,
+        1024
+      ],
+      "delight": 0.6,
+      "over": true,
+      "roughness": 0.3,
+      "metal": 0.8
+    },
+    "glass2": {
+      "route": "upscale",
+      "size": [
+        128,
+        128
+      ],
+      "delight": 0.6,
+      "roughness": 0.14,
+      "metal": 0.0
+    },
+    "hbottle": {
+      "route": "upscale",
+      "size": [
+        1024,
+        1024
+      ],
+      "delight": 0.6,
+      "roughness": 0.14,
+      "metal": 0.0
+    },
+    "jhb_bottle01": {
+      "route": "upscale",
+      "size": [
+        256,
+        128
+      ],
+      "delight": 0.6,
+      "roughness": 0.14,
+      "metal": 0.0
+    },
+    "jhb_bottle02": {
+      "route": "upscale",
+      "size": [
+        256,
+        128
+      ],
+      "delight": 0.6,
+      "roughness": 0.14,
+      "metal": 0.0
+    },
+    "jhb_chemic01": {
+      "route": "upscale",
+      "size": [
+        256,
+        128
+      ],
+      "delight": 0.6,
+      "roughness": 0.2,
+      "metal": 0.1
+    },
+    "jr_cbglass": {
+      "route": "upscale",
+      "size": [
+        512,
+        512
+      ],
+      "delight": 0.6,
+      "over": true,
+      "roughness": 0.14,
+      "metal": 0.0
+    },
+    "jr_swglass": {
+      "route": "upscale",
+      "size": [
+        512,
+        512
+      ],
+      "delight": 0.6,
+      "over": true,
+      "roughness": 0.14,
+      "metal": 0.0
+    },
+    "jr_tank_t": {
+      "route": "upscale",
+      "size": [
+        512,
+        512
+      ],
+      "delight": 0.6,
+      "over": true,
+      "roughness": 0.3,
+      "metal": 0.8
+    },
+    "jr_tank_tt": {
+      "route": "upscale",
+      "size": [
+        512,
+        512
+      ],
+      "delight": 0.6,
+      "over": true,
+      "roughness": 0.3,
+      "metal": 0.8
+    },
+    "jr_tank_ttt": {
+      "route": "upscale",
+      "size": [
+        256,
+        256
+      ],
+      "delight": 0.6,
+      "over": true,
+      "roughness": 0.3,
+      "metal": 0.8
+    },
+    "jr_truck_glass": {
+      "route": "upscale",
+      "size": [
+        512,
+        512
+      ],
+      "delight": 0.6,
+      "over": true,
+      "roughness": 0.14,
+      "metal": 0.0
+    },
+    "jsa_wlpipe01": {
+      "route": "upscale",
+      "size": [
+        1024,
+        1024
+      ],
+      "delight": 0.6,
+      "roughness": 0.3,
+      "metal": 0.8
+    },
+    "jvb_bottle03": {
+      "route": "upscale",
+      "size": [
+        128,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.14,
+      "metal": 0.0
+    },
+    "jvb_bottle04": {
+      "route": "upscale",
+      "size": [
+        128,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.14,
+      "metal": 0.0
+    },
+    "jvb_mglass": {
+      "route": "upscale",
+      "size": [
+        512,
+        512
+      ],
+      "delight": 0.6,
+      "over": true,
+      "roughness": 0.14,
+      "metal": 0.0
+    },
+    "jvb_pillbottle": {
+      "route": "upscale",
+      "size": [
+        128,
+        128
+      ],
+      "delight": 0.6,
+      "roughness": 0.14,
+      "metal": 0.0
+    },
+    "jvb_sewerbook": {
+      "route": "upscale",
+      "size": [
+        512,
+        512
+      ],
+      "delight": 0.6,
+      "roughness": 0.3,
+      "metal": 0.8
+    },
+    "jz_fontaine2": {
+      "route": "upscale",
+      "size": [
+        512,
+        512
+      ],
+      "delight": 0.6,
+      "roughness": 0.22,
+      "metal": 0.0
+    },
+    "jz_fontaine3": {
+      "route": "upscale",
+      "size": [
+        512,
+        512
+      ],
+      "delight": 0.6,
+      "roughness": 0.22,
+      "metal": 0.0
+    },
+    "jz_fontaine4": {
+      "route": "upscale",
+      "size": [
+        512,
+        512
+      ],
+      "delight": 0.6,
+      "roughness": 0.22,
+      "metal": 0.0
+    },
+    "jz_jard01": {
+      "route": "upscale",
+      "size": [
+        512,
+        512
+      ],
+      "delight": 0.6,
+      "roughness": 0.14,
+      "metal": 0.0
+    },
+    "jz_jard02": {
+      "route": "upscale",
+      "size": [
+        512,
+        512
+      ],
+      "delight": 0.6,
+      "roughness": 0.14,
+      "metal": 0.0
+    },
+    "jz_wllpipe01": {
+      "route": "upscale",
+      "size": [
+        1024,
+        1024
+      ],
+      "delight": 0.6,
+      "roughness": 0.3,
+      "metal": 0.8
+    },
+    "jzsfp_dglass02": {
+      "route": "upscale",
+      "size": [
+        64,
+        64
+      ],
+      "delight": 0.6,
+      "roughness": 0.14,
+      "metal": 0.0
+    },
+    "jzsfp_dglass03": {
+      "route": "upscale",
+      "size": [
+        64,
+        64
+      ],
+      "delight": 0.6,
+      "roughness": 0.14,
+      "metal": 0.0
+    },
+    "jzsfp_dglass1": {
+      "route": "upscale",
+      "size": [
+        128,
+        128
+      ],
+      "delight": 0.6,
+      "roughness": 0.14,
+      "metal": 0.0
+    },
+    "jzsfp_pitglass": {
+      "route": "upscale",
+      "size": [
+        64,
+        64
+      ],
+      "delight": 0.6,
+      "roughness": 0.14,
+      "metal": 0.0
+    },
+    "jzsfp_tankb": {
+      "route": "upscale",
+      "size": [
+        64,
+        64
+      ],
+      "delight": 0.6,
+      "roughness": 0.3,
+      "metal": 0.8
+    },
+    "jzsfp_tankg": {
+      "route": "upscale",
+      "size": [
+        64,
+        64
+      ],
+      "delight": 0.6,
+      "roughness": 0.3,
+      "metal": 0.8
+    },
+    "lpat_alchemy1": {
+      "route": "upscale",
+      "size": [
+        256,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.2,
+      "metal": 0.1
+    },
+    "lpat_wic_jars": {
+      "route": "upscale",
+      "size": [
+        512,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.14,
+      "metal": 0.0
+    },
+    "lpat_wic_jars2": {
+      "route": "upscale",
+      "size": [
+        512,
+        512
+      ],
+      "delight": 0.6,
+      "roughness": 0.14,
+      "metal": 0.0
+    },
+    "lpx_alchemy": {
+      "route": "upscale",
+      "size": [
+        256,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.2,
+      "metal": 0.1
+    },
+    "lpx_tdm01crystal": {
+      "route": "upscale",
+      "size": [
+        512,
+        512
+      ],
+      "delight": 0.6,
+      "stem": "lpx_tdm01cryst",
+      "roughness": 0.14,
+      "metal": 0.0
+    },
+    "lpx_tds01npipe2": {
+      "route": "upscale",
+      "size": [
+        512,
+        512
+      ],
+      "delight": 0.6,
+      "stem": "lpx_tds01npipe",
+      "roughness": 0.3,
+      "metal": 0.8
+    },
+    "lpx_tds01pipe6": {
+      "route": "upscale",
+      "size": [
+        512,
+        512
+      ],
+      "delight": 0.6,
+      "roughness": 0.3,
+      "metal": 0.8
+    },
+    "mainpipe2": {
+      "route": "upscale",
+      "size": [
+        1024,
+        512
+      ],
+      "delight": 0.6,
+      "over": true,
+      "roughness": 0.3,
+      "metal": 0.8
+    },
+    "mdrnfpipe_01": {
+      "route": "upscale",
+      "size": [
+        64,
+        256
+      ],
+      "delight": 0.6,
+      "over": true,
+      "roughness": 0.3,
+      "metal": 0.8
+    },
+    "mirror1": {
+      "route": "upscale",
+      "size": [
+        2048,
+        2048
+      ],
+      "delight": 0.6,
+      "roughness": 0.08,
+      "metal": 0.9
+    },
+    "mirror2": {
+      "route": "upscale",
+      "size": [
+        2048,
+        2048
+      ],
+      "delight": 0.6,
+      "roughness": 0.08,
+      "metal": 0.9
+    },
+    "per_pipe": {
+      "route": "upscale",
+      "size": [
+        256,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.3,
+      "metal": 0.8
+    },
+    "phod_bathysphere": {
+      "route": "upscale",
+      "size": [
+        512,
+        512
+      ],
+      "delight": 0.6,
+      "stem": "phod_bathysphe",
+      "roughness": 0.22,
+      "metal": 0.0
+    },
+    "phod_swhglass": {
+      "route": "upscale",
+      "size": [
+        512,
+        512
+      ],
+      "delight": 0.6,
+      "over": true,
+      "roughness": 0.14,
+      "metal": 0.0
+    },
+    "phod_tubeything": {
+      "route": "upscale",
+      "size": [
+        1024,
+        1024
+      ],
+      "delight": 0.6,
+      "stem": "phod_tubeythin",
+      "over": true,
+      "roughness": 0.14,
+      "metal": 0.0
+    },
+    "pipetest": {
+      "route": "upscale",
+      "size": [
+        1024,
+        1024
+      ],
+      "delight": 0.6,
+      "over": true,
+      "roughness": 0.3,
+      "metal": 0.8
+    },
+    "pkt_jar": {
+      "route": "upscale",
+      "size": [
+        256,
+        256
+      ],
+      "delight": 0.6,
+      "over": true,
+      "roughness": 0.14,
+      "metal": 0.0
+    },
+    "pkt_jar2": {
+      "route": "upscale",
+      "size": [
+        256,
+        256
+      ],
+      "delight": 0.6,
+      "over": true,
+      "roughness": 0.14,
+      "metal": 0.0
+    },
+    "pkt_koltank": {
+      "route": "upscale",
+      "size": [
+        512,
+        512
+      ],
+      "delight": 0.6,
+      "over": true,
+      "roughness": 0.3,
+      "metal": 0.8
+    },
+    "pkt_koltoglass": {
+      "route": "upscale",
+      "size": [
+        256,
+        256
+      ],
+      "delight": 0.6,
+      "over": true,
+      "roughness": 0.14,
+      "metal": 0.0
+    },
+    "pkt_oil": {
+      "route": "upscale",
+      "size": [
+        64,
+        64
+      ],
+      "delight": 0.6,
+      "roughness": 0.2,
+      "metal": 0.1
+    },
+    "pkt_oilbath": {
+      "route": "upscale",
+      "size": [
+        1024,
+        1024
+      ],
+      "delight": 0.6,
+      "over": true,
+      "roughness": 0.22,
+      "metal": 0.0
+    },
+    "pkt_sffount02": {
+      "route": "upscale",
+      "size": [
+        256,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.22,
+      "metal": 0.0
+    },
+    "pkt_spdrwin01": {
+      "route": "upscale",
+      "size": [
+        256,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.14,
+      "metal": 0.0
+    },
+    "pooltable": {
+      "route": "upscale",
+      "size": [
+        512,
+        512
+      ],
+      "delight": 0.6,
+      "over": true,
+      "roughness": 0.2,
+      "metal": 0.1
+    },
+    "psg1_lens": {
+      "route": "upscale",
+      "size": [
+        128,
+        128
+      ],
+      "delight": 0.6,
+      "roughness": 0.14,
+      "metal": 0.0
+    },
+    "rusted_tank_tex": {
+      "route": "upscale",
+      "size": [
+        512,
+        512
+      ],
+      "delight": 0.6,
+      "stem": "rusted_tank_te",
+      "over": true,
+      "roughness": 0.3,
+      "metal": 0.8
+    },
+    "scopelense": {
+      "route": "upscale",
+      "size": [
+        128,
+        128
+      ],
+      "delight": 0.6,
+      "roughness": 0.14,
+      "metal": 0.0
+    },
+    "sgp_glassa": {
+      "route": "upscale",
+      "size": [
+        256,
+        128
+      ],
+      "delight": 0.6,
+      "roughness": 0.14,
+      "metal": 0.0
+    },
+    "showerbutton": {
+      "route": "upscale",
+      "size": [
+        256,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.3,
+      "metal": 0.8
+    },
+    "showerpipe": {
+      "route": "upscale",
+      "size": [
+        256,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.3,
+      "metal": 0.8
+    },
+    "shp_pipe01": {
+      "route": "upscale",
+      "size": [
+        512,
+        512
+      ],
+      "delight": 0.6,
+      "over": true,
+      "roughness": 0.3,
+      "metal": 0.8
+    },
+    "shp_pipe03": {
+      "route": "upscale",
+      "size": [
+        512,
+        512
+      ],
+      "delight": 0.6,
+      "over": true,
+      "roughness": 0.3,
+      "metal": 0.8
+    },
+    "sja_glass01": {
+      "route": "upscale",
+      "size": [
+        64,
+        64
+      ],
+      "delight": 0.6,
+      "roughness": 0.14,
+      "metal": 0.0
+    },
+    "steampipe1": {
+      "route": "upscale",
+      "size": [
+        128,
+        128
+      ],
+      "delight": 0.6,
+      "over": true,
+      "roughness": 0.3,
+      "metal": 0.8
+    },
+    "stn_tubel": {
+      "route": "upscale",
+      "size": [
+        256,
+        512
+      ],
+      "delight": 0.6,
+      "roughness": 0.14,
+      "metal": 0.0
+    },
+    "swglass": {
+      "route": "upscale",
+      "size": [
+        512,
+        512
+      ],
+      "delight": 0.6,
+      "over": true,
+      "roughness": 0.14,
+      "metal": 0.0
+    },
+    "t_asssheettube01": {
+      "route": "upscale",
+      "size": [
+        512,
+        512
+      ],
+      "delight": 0.6,
+      "stem": "t_asssheettube",
+      "roughness": 0.14,
+      "metal": 0.0
+    },
+    "t_bathtub01": {
+      "route": "upscale",
+      "size": [
+        512,
+        512
+      ],
+      "delight": 0.6,
+      "roughness": 0.22,
+      "metal": 0.0
+    },
+    "t_bathtub01_cln": {
+      "route": "upscale",
+      "size": [
+        512,
+        512
+      ],
+      "delight": 0.6,
+      "stem": "t_bathtub01_cl",
+      "roughness": 0.22,
+      "metal": 0.0
+    },
+    "t_bathtubcln01": {
+      "route": "upscale",
+      "size": [
+        512,
+        512
+      ],
+      "delight": 0.6,
+      "roughness": 0.22,
+      "metal": 0.0
+    },
+    "t_glasspitcher01": {
+      "route": "upscale",
+      "size": [
+        128,
+        128
+      ],
+      "delight": 0.6,
+      "stem": "t_glasspitcher",
+      "roughness": 0.14,
+      "metal": 0.0
+    },
+    "t_glasstile01": {
+      "route": "upscale",
+      "size": [
+        1024,
+        1024
+      ],
+      "delight": 0.6,
+      "over": true,
+      "roughness": 0.14,
+      "metal": 0.0
+    },
+    "t_jblittubescln": {
+      "route": "upscale",
+      "size": [
+        256,
+        256
+      ],
+      "delight": 0.6,
+      "stem": "t_jblittubescl",
+      "roughness": 0.14,
+      "metal": 0.0
+    },
+    "t_jblittubesdrty": {
+      "route": "upscale",
+      "size": [
+        256,
+        256
+      ],
+      "delight": 0.6,
+      "stem": "t_jblittubesdr",
+      "roughness": 0.14,
+      "metal": 0.0
+    },
+    "t_mzglass01": {
+      "route": "upscale",
+      "size": [
+        64,
+        64
+      ],
+      "delight": 0.6,
+      "roughness": 0.14,
+      "metal": 0.0
+    },
+    "t_pooltbl": {
+      "route": "upscale",
+      "size": [
+        512,
+        512
+      ],
+      "delight": 0.6,
+      "roughness": 0.2,
+      "metal": 0.1
+    },
+    "t_pooltblruin": {
+      "route": "upscale",
+      "size": [
+        512,
+        512
+      ],
+      "delight": 0.6,
+      "roughness": 0.2,
+      "metal": 0.1
+    },
+    "t_rinkingglass01": {
+      "route": "upscale",
+      "size": [
+        128,
+        128
+      ],
+      "delight": 0.6,
+      "stem": "t_rinkingglass",
+      "roughness": 0.14,
+      "metal": 0.0
+    },
+    "t_sink01": {
+      "route": "upscale",
+      "size": [
+        512,
+        512
+      ],
+      "delight": 0.6,
+      "roughness": 0.22,
+      "metal": 0.0
+    },
+    "t_sink01_cln": {
+      "route": "upscale",
+      "size": [
+        512,
+        512
+      ],
+      "delight": 0.6,
+      "roughness": 0.22,
+      "metal": 0.0
+    },
+    "t_sinkcln01": {
+      "route": "upscale",
+      "size": [
+        512,
+        512
+      ],
+      "delight": 0.6,
+      "roughness": 0.22,
+      "metal": 0.0
+    },
+    "t_x1gastank01new": {
+      "route": "upscale",
+      "size": [
+        1024,
+        1024
+      ],
+      "delight": 0.6,
+      "stem": "t_x1gastank01n",
+      "roughness": 0.3,
+      "metal": 0.8
+    },
+    "t_x1gastank02new": {
+      "route": "upscale",
+      "size": [
+        1024,
+        1024
+      ],
+      "delight": 0.6,
+      "stem": "t_x1gastank02n",
+      "roughness": 0.3,
+      "metal": 0.8
+    },
+    "t_x1gastank03new": {
+      "route": "upscale",
+      "size": [
+        1024,
+        1024
+      ],
+      "delight": 0.6,
+      "stem": "t_x1gastank03n",
+      "over": true,
+      "roughness": 0.3,
+      "metal": 0.8
+    },
+    "t_x1tank01newhlk": {
+      "route": "upscale",
+      "size": [
+        1024,
+        1024
+      ],
+      "delight": 0.6,
+      "stem": "t_x1tank01newh",
+      "roughness": 0.3,
+      "metal": 0.8
+    },
+    "t_x1tank02newhlk": {
+      "route": "upscale",
+      "size": [
+        1024,
+        1024
+      ],
+      "delight": 0.6,
+      "stem": "t_x1tank02newh",
+      "roughness": 0.3,
+      "metal": 0.8
+    },
+    "t_x1tank03newhlk": {
+      "route": "upscale",
+      "size": [
+        1024,
+        1024
+      ],
+      "delight": 0.6,
+      "stem": "t_x1tank03newh",
+      "over": true,
+      "roughness": 0.3,
+      "metal": 0.8
+    },
+    "t_x1x1gastank01": {
+      "route": "upscale",
+      "size": [
+        1024,
+        1024
+      ],
+      "delight": 0.6,
+      "stem": "t_x1x1gastank0",
+      "roughness": 0.3,
+      "metal": 0.8
+    },
+    "t_x1x1gastank02": {
+      "route": "upscale",
+      "size": [
+        1024,
+        1024
+      ],
+      "delight": 0.6,
+      "stem": "t_x1x1gastan_1",
+      "roughness": 0.3,
+      "metal": 0.8
+    },
+    "t_x44baptismfont": {
+      "route": "upscale",
+      "size": [
+        256,
+        256
+      ],
+      "delight": 0.6,
+      "stem": "t_x44baptismfo",
+      "over": true,
+      "roughness": 0.22,
+      "metal": 0.0
+    },
+    "t_x4tismfontevil": {
+      "route": "upscale",
+      "size": [
+        1024,
+        1024
+      ],
+      "delight": 0.6,
+      "stem": "t_x4tismfontev",
+      "roughness": 0.22,
+      "metal": 0.0
+    },
+    "tank_esteiras": {
+      "route": "upscale",
+      "size": [
+        256,
+        512
+      ],
+      "delight": 0.6,
+      "over": true,
+      "roughness": 0.3,
+      "metal": 0.8
+    },
+    "tank_head_01": {
+      "route": "upscale",
+      "size": [
+        1024,
+        1024
+      ],
+      "delight": 0.6,
+      "over": true,
+      "roughness": 0.3,
+      "metal": 0.8
+    },
+    "tank_head_02": {
+      "route": "upscale",
+      "size": [
+        1024,
+        1024
+      ],
+      "delight": 0.6,
+      "over": true,
+      "roughness": 0.3,
+      "metal": 0.8
+    },
+    "tank_head_03": {
+      "route": "upscale",
+      "size": [
+        1024,
+        1024
+      ],
+      "delight": 0.6,
+      "over": true,
+      "roughness": 0.3,
+      "metal": 0.8
+    },
+    "tank_head_04": {
+      "route": "upscale",
+      "size": [
+        1024,
+        1024
+      ],
+      "delight": 0.6,
+      "over": true,
+      "roughness": 0.3,
+      "metal": 0.8
+    },
+    "tank_lanterns": {
+      "route": "upscale",
+      "size": [
+        128,
+        128
+      ],
+      "delight": 0.6,
+      "roughness": 0.3,
+      "metal": 0.8
+    },
+    "tank_main_01": {
+      "route": "upscale",
+      "size": [
+        1024,
+        1024
+      ],
+      "delight": 0.6,
+      "over": true,
+      "roughness": 0.3,
+      "metal": 0.8
+    },
+    "tank_main_02": {
+      "route": "upscale",
+      "size": [
+        1024,
+        1024
+      ],
+      "delight": 0.6,
+      "over": true,
+      "roughness": 0.3,
+      "metal": 0.8
+    },
+    "tank_main_03": {
+      "route": "upscale",
+      "size": [
+        1024,
+        1024
+      ],
+      "delight": 0.6,
+      "over": true,
+      "roughness": 0.3,
+      "metal": 0.8
+    },
+    "tank_main_04": {
+      "route": "upscale",
+      "size": [
+        1024,
+        1024
+      ],
+      "delight": 0.6,
+      "over": true,
+      "roughness": 0.3,
+      "metal": 0.8
+    },
+    "tank_t": {
+      "route": "upscale",
+      "size": [
+        512,
+        512
+      ],
+      "delight": 0.6,
+      "over": true,
+      "roughness": 0.3,
+      "metal": 0.8
+    },
+    "tank_tt": {
+      "route": "upscale",
+      "size": [
+        512,
+        512
+      ],
+      "delight": 0.6,
+      "over": true,
+      "roughness": 0.3,
+      "metal": 0.8
+    },
+    "tank_ttt": {
+      "route": "upscale",
+      "size": [
+        256,
+        256
+      ],
+      "delight": 0.6,
+      "over": true,
+      "roughness": 0.3,
+      "metal": 0.8
+    },
+    "tanktest": {
+      "route": "upscale",
+      "size": [
+        256,
+        512
+      ],
+      "delight": 0.6,
+      "roughness": 0.3,
+      "metal": 0.8
+    },
+    "tme01_win11": {
+      "route": "upscale",
+      "size": [
+        256,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.14,
+      "metal": 0.0
+    },
+    "truck_glass": {
+      "route": "upscale",
+      "size": [
+        512,
+        512
+      ],
+      "delight": 0.6,
+      "over": true,
+      "roughness": 0.14,
+      "metal": 0.0
+    },
+    "udp1-win-bus": {
+      "route": "upscale",
+      "size": [
+        512,
+        512
+      ],
+      "delight": 0.6,
+      "stem": "udp1_win_bus",
+      "over": true,
+      "roughness": 0.14,
+      "metal": 0.0
+    },
+    "vos_storewin_t": {
+      "route": "upscale",
+      "size": [
+        512,
+        512
+      ],
+      "delight": 0.6,
+      "roughness": 0.14,
+      "metal": 0.0
+    },
+    "window": {
+      "route": "upscale",
+      "size": [
+        1024,
+        1024
+      ],
+      "delight": 0.6,
+      "roughness": 0.14,
+      "metal": 0.0
+    },
+    "window3": {
+      "route": "upscale",
+      "size": [
+        128,
+        128
+      ],
+      "delight": 0.6,
+      "roughness": 0.14,
+      "metal": 0.0
+    },
+    "window4": {
+      "route": "upscale",
+      "size": [
+        128,
+        128
+      ],
+      "delight": 0.6,
+      "roughness": 0.14,
+      "metal": 0.0
+    },
+    "window6": {
+      "route": "upscale",
+      "size": [
+        128,
+        128
+      ],
+      "delight": 0.6,
+      "roughness": 0.14,
+      "metal": 0.0
+    },
+    "window_tall_bars": {
+      "route": "upscale",
+      "size": [
+        256,
+        512
+      ],
+      "delight": 0.6,
+      "stem": "window_tall_ba",
+      "over": true,
+      "roughness": 0.14,
+      "metal": 0.0
+    },
+    "wos_storewin_1l": {
+      "route": "upscale",
+      "size": [
+        1024,
+        256
+      ],
+      "delight": 0.6,
+      "stem": "wos_storewin_1",
+      "over": true,
+      "roughness": 0.14,
+      "metal": 0.0
+    },
+    "wos_storewin_1m": {
+      "route": "upscale",
+      "size": [
+        1024,
+        512
+      ],
+      "delight": 0.6,
+      "stem": "wos_storewin_2",
+      "over": true,
+      "roughness": 0.14,
+      "metal": 0.0
+    },
+    "wos_storewin_2l": {
+      "route": "upscale",
+      "size": [
+        1024,
+        256
+      ],
+      "delight": 0.6,
+      "stem": "wos_storewin_3",
+      "over": true,
+      "roughness": 0.14,
+      "metal": 0.0
+    },
+    "wos_storewin_2m": {
+      "route": "upscale",
+      "size": [
+        1024,
+        512
+      ],
+      "delight": 0.6,
+      "stem": "wos_storewin_4",
+      "over": true,
+      "roughness": 0.14,
+      "metal": 0.0
+    },
+    "wos_storewin_3l": {
+      "route": "upscale",
+      "size": [
+        1024,
+        256
+      ],
+      "delight": 0.6,
+      "stem": "wos_storewin_5",
+      "over": true,
+      "roughness": 0.14,
+      "metal": 0.0
+    },
+    "wos_storewin_3m": {
+      "route": "upscale",
+      "size": [
+        1024,
+        512
+      ],
+      "delight": 0.6,
+      "stem": "wos_storewin_6",
+      "over": true,
+      "roughness": 0.14,
+      "metal": 0.0
+    },
+    "wos_storewin_4l": {
+      "route": "upscale",
+      "size": [
+        1024,
+        256
+      ],
+      "delight": 0.6,
+      "stem": "wos_storewin_7",
+      "over": true,
+      "roughness": 0.14,
+      "metal": 0.0
+    },
+    "wos_storewin_4m": {
+      "route": "upscale",
+      "size": [
+        1024,
+        512
+      ],
+      "delight": 0.6,
+      "stem": "wos_storewin_8",
+      "over": true,
+      "roughness": 0.14,
+      "metal": 0.0
+    },
+    "wos_storewin_5l": {
+      "route": "upscale",
+      "size": [
+        1024,
+        256
+      ],
+      "delight": 0.6,
+      "stem": "wos_storewin_9",
+      "over": true,
+      "roughness": 0.14,
+      "metal": 0.0
+    },
+    "wos_storewin_5m": {
+      "route": "upscale",
+      "size": [
+        1024,
+        512
+      ],
+      "delight": 0.6,
+      "stem": "wos_storewi_10",
+      "over": true,
+      "roughness": 0.14,
+      "metal": 0.0
+    },
+    "wos_storewin_6l": {
+      "route": "upscale",
+      "size": [
+        1024,
+        256
+      ],
+      "delight": 0.6,
+      "stem": "wos_storewi_11",
+      "over": true,
+      "roughness": 0.14,
+      "metal": 0.0
+    },
+    "wos_storewin_6m": {
+      "route": "upscale",
+      "size": [
+        1024,
+        512
+      ],
+      "delight": 0.6,
+      "stem": "wos_storewi_12",
+      "over": true,
+      "roughness": 0.14,
+      "metal": 0.0
+    },
+    "wos_storewin_7l": {
+      "route": "upscale",
+      "size": [
+        1024,
+        256
+      ],
+      "delight": 0.6,
+      "stem": "wos_storewi_13",
+      "over": true,
+      "roughness": 0.14,
+      "metal": 0.0
+    },
+    "wos_storewin_7m": {
+      "route": "upscale",
+      "size": [
+        1024,
+        512
+      ],
+      "delight": 0.6,
+      "stem": "wos_storewi_14",
+      "over": true,
+      "roughness": 0.14,
+      "metal": 0.0
+    },
+    "wos_storewin_8l": {
+      "route": "upscale",
+      "size": [
+        1024,
+        256
+      ],
+      "delight": 0.6,
+      "stem": "wos_storewi_15",
+      "over": true,
+      "roughness": 0.14,
+      "metal": 0.0
+    },
+    "wtd_tank01": {
+      "route": "upscale",
+      "size": [
+        1024,
+        1024
+      ],
+      "delight": 0.6,
+      "over": true,
+      "roughness": 0.3,
+      "metal": 0.8
+    },
+    "xiashowerdrain": {
+      "route": "upscale",
+      "size": [
+        64,
+        64
+      ],
+      "delight": 0.6,
+      "roughness": 0.3,
+      "metal": 0.8
+    },
+    "xiashowerfloor": {
+      "route": "upscale",
+      "size": [
+        256,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.3,
+      "metal": 0.8
+    }
+  }
+}

@@ -1,0 +1,8 @@
+renderhint NormalAndSpecMapped
+
+texture0 laptex3
+texture1 laptex3_n
+texture2 laptex3_s
+texture3 laptex3_r
+texture4 null
+texture5 null

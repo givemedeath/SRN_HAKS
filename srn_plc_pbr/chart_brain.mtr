@@ -1,0 +1,8 @@
+renderhint NormalAndSpecMapped
+
+texture0 chart_brain
+texture1 chart_brain_n
+texture2 chart_brain_s
+texture3 chart_brain_r
+texture4 null
+texture5 null

@@ -1,0 +1,8 @@
+renderhint NormalAndSpecMapped
+
+texture0 door_chrry
+texture1 door_chrry_n
+texture2 door_chrry_s
+texture3 door_chrry_r
+texture4 null
+texture5 null

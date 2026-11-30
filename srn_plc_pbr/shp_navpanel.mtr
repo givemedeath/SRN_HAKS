@@ -1,0 +1,8 @@
+renderhint NormalAndSpecMapped
+
+texture0 shp_navpanel
+texture1 shp_navpanel_n
+texture2 shp_navpanel_s
+texture3 shp_navpanel_r
+texture4 null
+texture5 shp_navpanel_i

@@ -1,0 +1,8 @@
+renderhint NormalAndSpecMapped
+
+texture0 inner_en
+texture1 inner_en_n
+texture2 inner_en_s
+texture3 inner_en_r
+texture4 null
+texture5 null

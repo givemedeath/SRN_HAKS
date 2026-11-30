@@ -1,0 +1,8 @@
+renderhint NormalAndSpecMapped
+
+texture0 juketop
+texture1 juketop_n
+texture2 juketop_s
+texture3 juketop_r
+texture4 null
+texture5 null

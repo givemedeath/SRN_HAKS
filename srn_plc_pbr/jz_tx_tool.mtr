@@ -1,0 +1,8 @@
+renderhint NormalAndSpecMapped
+
+texture0 jz_tx_tool
+texture1 jz_tx_tool_n
+texture2 jz_tx_tool_s
+texture3 jz_tx_tool_r
+texture4 null
+texture5 null

@@ -1,0 +1,8 @@
+renderhint NormalAndSpecMapped
+
+texture0 shp_lckr
+texture1 shp_lckr_n
+texture2 shp_lckr_s
+texture3 shp_lckr_r
+texture4 null
+texture5 null

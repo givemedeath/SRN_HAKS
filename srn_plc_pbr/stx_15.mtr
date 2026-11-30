@@ -1,0 +1,8 @@
+renderhint NormalAndSpecMapped
+
+texture0 stx_15
+texture1 stx_15_n
+texture2 stx_15_s
+texture3 stx_15_r
+texture4 null
+texture5 null

@@ -1,0 +1,8 @@
+renderhint NormalAndSpecMapped
+
+texture0 captest
+texture1 captest_n
+texture2 captest_s
+texture3 captest_r
+texture4 null
+texture5 null

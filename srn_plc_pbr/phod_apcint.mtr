@@ -1,0 +1,8 @@
+renderhint NormalAndSpecMapped
+
+texture0 phod_apcint
+texture1 phod_apcint_n
+texture2 phod_apcint_s
+texture3 phod_apcint_r
+texture4 null
+texture5 null

@@ -1,0 +1,8 @@
+renderhint NormalAndSpecMapped
+
+texture0 sja_acash01g
+texture1 sja_acash01g_n
+texture2 sja_acash01g_s
+texture3 sja_acash01g_r
+texture4 null
+texture5 null

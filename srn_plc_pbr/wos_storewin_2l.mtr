@@ -1,0 +1,8 @@
+renderhint NormalAndSpecMapped
+
+texture0 wos_storewin_3
+texture1 wos_storewin_3_n
+texture2 wos_storewin_3_s
+texture3 wos_storewin_3_r
+texture4 null
+texture5 null

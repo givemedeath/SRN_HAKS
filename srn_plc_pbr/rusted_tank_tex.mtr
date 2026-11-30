@@ -1,0 +1,8 @@
+renderhint NormalAndSpecMapped
+
+texture0 rusted_tank_te
+texture1 rusted_tank_te_n
+texture2 rusted_tank_te_s
+texture3 rusted_tank_te_r
+texture4 null
+texture5 null

@@ -1,0 +1,8 @@
+renderhint NormalAndSpecMapped
+
+texture0 jvb_greenoff
+texture1 jvb_greenoff_n
+texture2 jvb_greenoff_s
+texture3 jvb_greenoff_r
+texture4 null
+texture5 null

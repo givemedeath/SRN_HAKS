@@ -1,0 +1,8 @@
+renderhint NormalAndSpecMapped
+
+texture0 lok_girlpost_2
+texture1 lok_girlpost_2_n
+texture2 lok_girlpost_2_s
+texture3 lok_girlpost_2_r
+texture4 null
+texture5 null

@@ -1,0 +1,8 @@
+renderhint NormalAndSpecMapped
+
+texture0 jzg_snip02
+texture1 jzg_snip02_n
+texture2 jzg_snip02_s
+texture3 jzg_snip02_r
+texture4 null
+texture5 null

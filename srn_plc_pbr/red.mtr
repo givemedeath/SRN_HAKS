@@ -1,0 +1,8 @@
+renderhint NormalAndSpecMapped
+
+texture0 red
+texture1 red_n
+texture2 red_s
+texture3 red_r
+texture4 null
+texture5 null

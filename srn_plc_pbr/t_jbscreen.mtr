@@ -1,0 +1,8 @@
+renderhint NormalAndSpecMapped
+
+texture0 t_jbscreen
+texture1 t_jbscreen_n
+texture2 t_jbscreen_s
+texture3 t_jbscreen_r
+texture4 null
+texture5 t_jbscreen_i

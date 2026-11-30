@@ -1,0 +1,8 @@
+renderhint NormalAndSpecMapped
+
+texture0 pkt_pazaak
+texture1 pkt_pazaak_n
+texture2 pkt_pazaak_s
+texture3 pkt_pazaak_r
+texture4 null
+texture5 null

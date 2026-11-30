@@ -1,0 +1,8 @@
+renderhint NormalAndSpecMapped
+
+texture0 t_bathtub01_cl
+texture1 t_bathtub01_cl_n
+texture2 t_bathtub01_cl_s
+texture3 t_bathtub01_cl_r
+texture4 null
+texture5 null

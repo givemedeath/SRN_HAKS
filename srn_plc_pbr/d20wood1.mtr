@@ -1,0 +1,8 @@
+renderhint NormalAndSpecMapped
+
+texture0 d20wood1
+texture1 d20wood1_n
+texture2 d20wood1_s
+texture3 d20wood1_r
+texture4 null
+texture5 null

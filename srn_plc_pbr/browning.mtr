@@ -1,0 +1,8 @@
+renderhint NormalAndSpecMapped
+
+texture0 browning
+texture1 browning_n
+texture2 browning_s
+texture3 browning_r
+texture4 null
+texture5 null

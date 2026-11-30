@@ -1,0 +1,8 @@
+renderhint NormalAndSpecMapped
+
+texture0 t_vintageradio
+texture1 t_vintageradio_n
+texture2 t_vintageradio_s
+texture3 t_vintageradio_r
+texture4 null
+texture5 null

@@ -1,0 +1,8 @@
+renderhint NormalAndSpecMapped
+
+texture0 sfp_eqpss01
+texture1 sfp_eqpss01_n
+texture2 sfp_eqpss01_s
+texture3 sfp_eqpss01_r
+texture4 null
+texture5 null

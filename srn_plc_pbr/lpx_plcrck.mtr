@@ -1,0 +1,8 @@
+renderhint NormalAndSpecMapped
+
+texture0 lpx_plcrck
+texture1 lpx_plcrck_n
+texture2 lpx_plcrck_s
+texture3 lpx_plcrck_r
+texture4 null
+texture5 null

@@ -1,0 +1,8 @@
+renderhint NormalAndSpecMapped
+
+texture0 pkt_ithplant
+texture1 pkt_ithplant_n
+texture2 pkt_ithplant_s
+texture3 pkt_ithplant_r
+texture4 null
+texture5 null

@@ -1,0 +1,8 @@
+renderhint NormalAndSpecMapped
+
+texture0 window_tall_ba
+texture1 window_tall_ba_n
+texture2 window_tall_ba_s
+texture3 window_tall_ba_r
+texture4 null
+texture5 null

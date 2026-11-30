@@ -1,0 +1,8 @@
+renderhint NormalAndSpecMapped
+
+texture0 firefly_popcan
+texture1 firefly_popcan_n
+texture2 firefly_popcan_s
+texture3 firefly_popcan_r
+texture4 null
+texture5 null

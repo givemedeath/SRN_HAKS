@@ -1,0 +1,8 @@
+renderhint NormalAndSpecMapped
+
+texture0 uzi3
+texture1 uzi3_n
+texture2 uzi3_s
+texture3 uzi3_r
+texture4 null
+texture5 null

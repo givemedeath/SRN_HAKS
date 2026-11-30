@@ -1,0 +1,8 @@
+renderhint NormalAndSpecMapped
+
+texture0 xside
+texture1 xside_n
+texture2 xside_s
+texture3 xside_r
+texture4 null
+texture5 null

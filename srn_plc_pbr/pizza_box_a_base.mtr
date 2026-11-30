@@ -1,0 +1,8 @@
+renderhint NormalAndSpecMapped
+
+texture0 pizza_box_a_ba
+texture1 pizza_box_a_ba_n
+texture2 pizza_box_a_ba_s
+texture3 pizza_box_a_ba_r
+texture4 null
+texture5 null

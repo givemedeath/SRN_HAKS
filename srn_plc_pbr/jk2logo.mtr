@@ -1,0 +1,8 @@
+renderhint NormalAndSpecMapped
+
+texture0 jk2logo
+texture1 jk2logo_n
+texture2 jk2logo_s
+texture3 jk2logo_r
+texture4 null
+texture5 null
