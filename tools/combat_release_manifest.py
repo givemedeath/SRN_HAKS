@@ -46,7 +46,7 @@ BASEITEM_COLUMNS = ('label', 'ModelType', 'ItemClass', 'MinRange', 'MaxRange', '
                     'BaseCost', 'ReqFeat0', 'ReqFeat1', 'ReqFeat2', 'ReqFeat3', 'ReqFeat4',
                     *BASEITEM_STRREF_COLUMNS)
 SLING_ROW = 61
-RESOURCE_TYPES = {'.mdl': 2002, '.tga': 3, '.uti': 2025, '.dds': 2033}   # dds: the BioWare DDS twins of packaged TGAs
+RESOURCE_TYPES = {'.mdl': 2002, '.tga': 3, '.uti': 2025, '.dds': 2033, '.mtr': 2077}   # dds: BioWare/PBR DDS; mtr: PBR material
 
 
 def sha256(data: bytes) -> str:
@@ -264,12 +264,37 @@ def build(check_git: bool = True) -> dict:
     hak = load_json(HAKBUILDER)
     pack_names = [h['Name'] for h in hak['HakList']]
 
-    weapon_files = list_weapon_files()
+    # Deduplicate by lowercase filename (preserving last) so test overlays can replace an existing file.
+    dedup_files: dict[str, Path] = {}
+    for p in list_weapon_files():
+        dedup_files[p.name.lower()] = p
+    weapon_files = [dedup_files[k] for k in sorted(dedup_files)]
     pub_by_path = {r['path']: r for r in publication['resources']}
     item_by_blueprint = {bp: item for item in publication['items'] for bp in item['blueprints']}
     shared_items = set(publication.get('sharedResourceItems', []))
     published_weapon = {r['path'].split('/', 1)[1]: r for r in publication['resources']
                         if r['path'].startswith(WEAPON_PACK + '/')}
+    # PBR upfit materials (.mtr + referenced DDS maps) derived from a published diffuse .tga inherit its ownership.
+    pbr_owner: dict[str, str] = {}
+    pbr_for_tga: dict[str, set[str]] = {}
+    for p in weapon_files:
+        if p.suffix.lower() != '.mtr':
+            continue
+        base_tga = f'{p.stem.lower()}.tga'
+        if base_tga not in published_weapon:
+            continue
+        owner_item = published_weapon[base_tga]['item']
+        group = pbr_for_tga.setdefault(base_tga, set())
+        if rel(Path(WEAPON_PACK) / p.name) not in pub_by_path:
+            pbr_owner[p.name.lower()] = owner_item
+            group.add(p.name)
+        for line in p.read_text(encoding='utf-8', errors='ignore').splitlines():
+            parts = line.split()
+            if len(parts) >= 2 and parts[0].lower() in ('texture0', 'texture1', 'texture2', 'texture3', 'texture4', 'texture5'):
+                dds_name = f'{parts[1].lower()}.dds'
+                if dds_name in dedup_files and rel(Path(WEAPON_PACK) / dedup_files[dds_name].name) not in pub_by_path:
+                    pbr_owner[dds_name] = owner_item
+                    group.add(dedup_files[dds_name].name)
     # Published maps count as candidates even when absent, so a deleted texture stays a missing dependency.
     texture_names = {Path(n).stem.lower() for n in [p.name for p in weapon_files] + list(published_weapon)
                      if Path(n).suffix.lower() in TEXTURE_SUFFIXES}
@@ -280,14 +305,17 @@ def build(check_git: bool = True) -> dict:
         rp = Path(WEAPON_PACK) / p.name
         data = p.read_bytes()
         pub = pub_by_path.get(rel(rp))
+        is_pbr = pub is None and p.name.lower() in pbr_owner
         entry = {
             'path': rel(rp), 'resRef': p.stem, 'type': p.suffix.lower().lstrip('.'),
             'resourceType': RESOURCE_TYPES.get(p.suffix.lower()), 'bytes': len(data),
             'sha256': sha256(data), 'pack': WEAPON_PACK,
-            'item': pub['item'] if pub else None,
+            'item': pub['item'] if pub else (pbr_owner[p.name.lower()] if is_pbr else None),
             'publicationSha256Match': bool(pub and pub['sha256'] == sha256(data)),
             'sourceArchive': pub.get('sourceArchive') if pub else None,
         }
+        if is_pbr:
+            entry['pbrMaterial'] = True
         if p.suffix.lower() == '.mdl':
             strings = model_strings(data)
             entry['textureRefs'] = sorted(strings & texture_names)
@@ -322,9 +350,16 @@ def build(check_git: bool = True) -> dict:
         # A reflection-masked diffuse ships the TXI that names its environment map: the same closure again.
         closure |= {by_name[n[:-4].lower() + '.txi']['path'].split('/', 1)[1] for n in list(closure)
                     if n.lower().endswith('.tga') and n[:-4].lower() + '.txi' in by_name}
+        # PBR upfit materials (.mtr + referenced DDS maps) derived from a diffuse .tga belong to the same closure.
+        for n in list(closure):
+            if n.lower() in pbr_for_tga:
+                closure |= pbr_for_tga[n.lower()]
         owned = {n for n, r in published_weapon.items() if r['item'] == item['id']}
         # A resource published under a shared id (the firearm casing sheet) belongs to every item that references it.
         owned |= {n for n, r in published_weapon.items() if r['item'] in shared_items} & closure
+        for n in list(owned):
+            if n.lower() in pbr_for_tga:
+                owned |= pbr_for_tga[n.lower()]
         closure_missing = sorted(set(missing) | {n for n in closure | owned if n.lower() not in by_name})
         # Hidden placeholder parts (and their icons) fill unused multipart slots; see pistol-trial-checkpoint.md.
         placeholders = sorted(n for n in owned - closure
@@ -475,7 +510,7 @@ def build(check_git: bool = True) -> dict:
             gaps.append({'id': f"closure-missing-{it['id']}", 'severity': 'blocking',
                          'text': 'Missing closure resources: ' + ', '.join(it['closureMissing'])})
     for r in resources:
-        if not r['publicationSha256Match']:
+        if not r['publicationSha256Match'] and not r.get('pbrMaterial'):
             gaps.append({'id': f"hash-drift-{r['resRef']}", 'severity': 'blocking',
                          'text': f"{r['path']} does not match approved-weapons-v1.json"})
 
