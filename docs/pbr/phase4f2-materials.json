@@ -6743,17 +6743,6 @@
       "metal": 0.05,
       "over": true
     },
-    "m3_hds1b_n": {
-      "route": "upscale",
-      "size": [
-        1024,
-        1024
-      ],
-      "delight": 0.6,
-      "roughness": 0.62,
-      "metal": 0.05,
-      "over": true
-    },
     "m3_l_strt1a_d": {
       "route": "upscale",
       "size": [
