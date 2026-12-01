@@ -127,6 +127,11 @@ endnode
         text, changed = uv_fill.fill(flat, 'wood', 'box')
         self.assertEqual(changed, ['dot']); self.assertEqual(tvert_rows(text, 1), [(0, 0)])
 
+    def test_an_animmesh_without_coordinates_is_refused(self):
+        anim = MODEL.replace('node trimesh plain', 'node animmesh plain').split('node trimesh mapped')[0]
+        with self.assertRaisesRegex(ValueError, 'Animmesh plain draws jr_tube'):
+            uv_fill.fill(anim, 'jr_tube', 'box')
+
     def test_a_walkmesh_is_left_alone(self):
         walk = MODEL.replace('node trimesh plain', 'node aabb plain').split('node trimesh mapped')[0]
         text, changed = uv_fill.fill(walk, 'jr_tube', 'box')
@@ -150,6 +155,22 @@ endnode
         for got, want in zip(tvert_rows(text, 6), expected):
             self.assertAlmostEqual(got[0], want[0]); self.assertAlmostEqual(got[1], want[1])
         self.assertEqual(uv_fill.fill(text, 'jr_tube', 'box'), (text, []))
+
+    def test_nudged_faces_wind_positively_whichever_corner_moves(self):
+        def winding(corners):
+            (a, b, c) = (np.array(one) for one in corners)
+            return float((b - a)[0] * (c - a)[1] - (b - a)[1] * (c - a)[0])
+        for corners in ([(0.1, 0.5), (0.9, 0.5), (0.9, 0.5)], [(0.1, 0.5), (0.1, 0.5), (0.9, 0.5)], [(0.3, 0.3)] * 3):
+            self.assertGreater(winding(uv_fill._nudged(corners)), 0, corners)
+
+    def test_a_nudge_survives_on_large_coordinates(self):
+        one = MODEL.split('node trimesh mapped')[0].replace('    2 3 0  4  0 0 0  0\n', '    2 3 0  4  0 0 0  0\n  tverts 1\n    150.25 0.5 0\n')
+        text, _ = uv_fill.fill(one, 'jr_tube', 'box')
+        self.assertEqual(tvert_rows(text, 6)[1], (150.2501, 0.5))
+
+    def test_a_mesh_the_client_does_not_render_is_left_alone(self):
+        hidden = MODEL.split('node trimesh mapped')[0].replace('  bitmap jr_tube\n', '  bitmap jr_tube\n  render 0\n')
+        self.assertEqual(uv_fill.fill(hidden, 'jr_tube', 'box'), (hidden, []))
 
     def test_a_mesh_without_faces_keeps_a_tverts_line(self):
         empty = 'node trimesh e\n  bitmap wood\n  verts 1\n    0 0 0\n  faces 0\n  tverts 0\nendnode\n'

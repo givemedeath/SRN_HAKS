@@ -124,18 +124,24 @@ def _parse(body, keys):
             [[float(x) for x in row[:2]] for row in tverts])
 
 
-def _nodes(lines):
-    """(start, end, keys, name) of every mesh node."""
+def _nodes(lines, kinds=MESHES):
+    """(start, end, keys, name) of every node of `kinds` (mesh nodes by default)."""
     i = 0
     while i < len(lines):
         words = lines[i].split()
-        if len(words) >= 3 and words[0].lower() == 'node' and words[1].lower() in MESHES:
+        if len(words) >= 3 and words[0].lower() == 'node' and words[1].lower() in kinds:
             end = next((j for j in range(i + 1, len(lines)) if lines[j].split()[:1] and lines[j].split()[0].lower() == 'endnode'), None)
             require(end is not None, f'Mesh node {words[2]} has no endnode')
             body = lines[i:end + 1]
             yield i, end, {b.split()[0].lower(): k for k, b in enumerate(body) if b.split()}, words[2]
             i = end + 1; continue
         i += 1
+
+
+def _drawn(body, keys):
+    """Whether the client draws the mesh: not `render 0`, which tools.pbr.check leaves unchecked too."""
+    words = body[keys['render']].split() if 'render' in keys else []
+    return not (len(words) > 1 and words[1] == '0')
 
 
 def _named(body, keys):
@@ -163,6 +169,10 @@ def fill(text, texture, way, point=None):
     """The model text with its meshes that draw `texture` (bitmap, texture0 or materialname) and have no texture
     coordinates given them by `way` ('box', or 'pin' at `point`: (u, v, du, dv)), and the names of the meshes changed."""
     lines = text.split('\n'); nodes = list(_nodes(lines))
+    for start, end, keys, name in _nodes(lines, ('animmesh',)):
+        body = lines[start:end + 1]  # its animations keep their own copies of the coordinates: changing them is not ours
+        require(not (texture in _named(body, keys) and 'faces' in keys and 'verts' in keys and _drawn(body, keys) and not _mapped(body, keys)),
+                f'Animmesh {name} draws {texture} without texture coordinates: fill it by hand, its animations hold their own')
     siblings = []
     for start, end, keys, _ in nodes:
         body = lines[start:end + 1]
@@ -172,7 +182,7 @@ def fill(text, texture, way, point=None):
     out, changed, done = [], [], 0
     for start, end, keys, name in nodes:
         out.extend(lines[done:start]); body = lines[start:end + 1]; done = end + 1
-        if texture in _named(body, keys) and 'faces' in keys and 'verts' in keys and not _mapped(body, keys):
+        if texture in _named(body, keys) and 'faces' in keys and 'verts' in keys and _drawn(body, keys) and not _mapped(body, keys):
             body = _rewrite(body, keys, way, point, scale); changed.append(name)
         out.extend(body)
     out.extend(lines[done:])
@@ -195,10 +205,11 @@ def _nudged(corners):
     if np.linalg.norm(along) <= 1e-12:
         return [(float(a[0]), float(a[1])), (float(a[0]) + ONE_POINT_SPAN, float(a[1])), (float(a[0]), float(a[1]) + ONE_POINT_SPAN)]
     normal = np.array([-along[1], along[0]]) / np.linalg.norm(along) * ONE_POINT_SPAN
+    # either way the face winds positively in the picture, as box and pin faces do: one tangent handedness throughout
     if np.linalg.norm(b - a) >= np.linalg.norm(c - a):
         c = c + normal
     else:
-        b = b + normal
+        b = b - normal
     return [tuple(map(float, corner)) for corner in (a, b, c)]
 
 
@@ -223,7 +234,8 @@ def _rewrite(body, keys, way, point, scale):
         tverts = [(u, v), (u + du, v), (u, v + dv)] * len(faces)
         faces = [face[:4] + [3 * k, 3 * k + 1, 3 * k + 2] + face[7:] for k, face in enumerate(faces)]
     face_lines = [f'{deeper}{f[0]} {f[1]} {f[2]}  {f[3]}  {f[4]} {f[5]} {f[6]}  {f[7]}' for f in faces]
-    tvert_lines = [f'{indent}tverts {len(tverts)}'] + [f'{deeper}{u:.6g} {v:.6g} 0' for u, v in tverts]
+    # nine digits: six would round a ONE_POINT_SPAN nudge away on coordinates of 100 or more (tiled pictures)
+    tvert_lines = [f'{indent}tverts {len(tverts)}'] + [f'{deeper}{u:.9g} {v:.9g} 0' for u, v in tverts]
     drop = set()  # the old `tverts N` block: none, or every row on one point
     if 'tverts' in keys:
         start, count, _ = _block(body, keys, 'tverts'); drop = set(range(start, start + count + 1))

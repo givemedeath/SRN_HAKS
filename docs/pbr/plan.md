@@ -237,7 +237,10 @@ This follow-up builds the real surfaces among them and records the rest.
   point (`tverts 1`, or every corner at one texel) counts as having none: each corner keeps its own coordinate, and on
   each face one moves 1e-4 off the point or line they lie on, so the colours they sample stay and its faces have an area for tangents. 42 such meshes in 23
   `srn_placeable` models were repaired this way (`jr_mod_suv`/`mod_suv` roofs, `vos_gundisplay*` glass, car, train,
-  ship and ammo-box parts; review of PR 220). Meshes are found by
+  ship and ammo-box parts; review of PR 220). The moved corner always leaves the face winding positively in the
+  picture, as box and pin faces do, and coordinates are written to nine digits so the nudge survives on tiled
+  coordinates of 100 or more. `render 0` meshes are left alone, and an `animmesh` that draws the texture without
+  coordinates stops the tool: its animations hold their own copies of them. Meshes are found by
   `bitmap`, `texture0` or `materialname`, as `tools.pbr.check` finds them (review of PR 220).
   - box: `cqd01_wall` (`cqhouse01`-`04`), `jr_chrome` (`jr_foodcart`), `jr_rmetal`, `jr_steel` (`jr_payphone`),
     `jr_tube` (`jr_sodafount`), `metaldark` (`payphone`), `ppred` (`pingpong`), `shp_dark` (`jukebox`), `wood2`
