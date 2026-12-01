@@ -50,6 +50,7 @@ Human females, 2 cm on the Elf females and 3.3 cm on the Orc females (`headDropM
 adds its own offset for that. The front of the neck shows about 0.87% of stature between chin and chest; that is a body
 rule (the rig drop), not a head setting.
 
-Neck cuts (`mesh.neck.cut`) draw the stub onto the body's neck part. Make the workspace `bodyNecks` references from the
-1.7.0 `srn_body` rigs and necks (`python -m headkit.body_neck`). References from older bodies have the old diamond neck
+Neck cuts (`mesh.neck.cut`) draw the stub onto the body's neck part. Headbatch `setup` makes the `bodyNecks` references
+from the repository's `srn_body` and rebuilds them when a body changes ([head-batch-orchestration](head-batch-orchestration.md)).
+References made by hand from older bodies have the old diamond neck
 and, for Elf and Orc females, the old `head_g`.
