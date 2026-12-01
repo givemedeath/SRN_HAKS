@@ -212,5 +212,5 @@
   {"piece": "safe1", "at": [9.21, 9.3, 0.0], "faces": "w"},
   {"piece": "p_amobx01", "at": [7.7, 7.79, 0.0], "turn": 30}
  ],
- "placeLater": [{"what": "a secure door in the second wall and a hidden one to the store"}, {"what": "safe, gun cabinet, lockers and crate as locked containers"}, {"what": "a camera over the way in; the communications desk as a terminal"}]
+ "placeLater": [{"what": "a secure door in the second wall; the store's doorway is open (2.2 m, too narrow a wall for a door to swing clear of the sink and the store shelf)"}, {"what": "safe, gun cabinet, lockers and crate as locked containers"}, {"what": "a camera over the way in; the communications desk as a terminal"}]
 }

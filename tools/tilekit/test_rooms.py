@@ -57,7 +57,7 @@ class Made(unittest.TestCase):
         self.assertEqual(len(through), 1); self.assertRegex(through[0], 'hinged at its right, opened to its front, runs 100% through it')
         self.assertRegex(rooms.swung([{'piece': 'chair', 'at': [1.0, -1.0, 0.0], 'turn': 0}], PIECES, door)[0], 'opened to its back, runs 100% through it')  # the other way too
         self.assertEqual(rooms.swung([{'piece': 'chair', 'at': [1.0, 2.2, 0.0], 'turn': 0}], PIECES, door), [])  # its tip 0.2 m into the chair's 0.8
-        self.assertRegex(rooms.swung([{'piece': 'chair', 'at': [-1.0, 1.9, 0.0], 'turn': 0}], PIECES, door)[0], 'left.*63%')  # 0.5 of 0.8
+        self.assertRegex(rooms.swung([{'piece': 'chair', 'at': [-1.0, 1.8, 0.0], 'turn': 0}], PIECES, door)[0], 'left.*75%')  # 0.6 of 0.8
         self.assertEqual(rooms.swung([{'piece': 'rug', 'at': [1.0, 1.0, 0.0], 'turn': 0}], PIECES, door), [])  # the door passes over a rug
         self.assertEqual(rooms.doors_of('[TILE3DOOR0]\r\nX=-2.1\r\nY=0.6\r\nOrientation=180\r\n[TILE30DOOR0]\r\nX=1\r\n', 3), [(-2.1, 0.6, 180.0)])
 
