@@ -20,7 +20,7 @@ class Library(unittest.TestCase):
     def test_a_row_of_another_import_keeps_its_own_prefix(self):
         made = library.relabelled(TABLE, [{**CHAIR, 'prefix': '[lpat]'}]).split('\r\n')
         self.assertEqual(placeables.TOKEN.findall(made[3])[1], '"[lpat]Chair, Desk (Grey)"')
-        for prefix in ('lpat', '[LPAT]', '[a b]'):
+        for prefix in ('lpat', '[LPAT]', '[a b]', None, 7):
             with self.assertRaisesRegex(ValueError, 'label prefix'):
                 library.checked([{**CHAIR, 'prefix': prefix}])
 

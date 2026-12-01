@@ -34,7 +34,7 @@ def checked(entries):
     seen = {'row': set(), 'name': set(), 'blueprint': set()}
     for entry in entries:
         require(isinstance(entry, dict) and set(entry) - {'prefix'} == KEYS and type(entry['row']) is int and type(entry['category']) is int, 'A library entry is incomplete: ' + str(entry.get('model')))
-        require(LEAD.fullmatch(entry.get('prefix', PREFIX)), f'Row {entry["row"]} has no plain label prefix: {entry.get("prefix")!r}')
+        require(isinstance(entry.get('prefix', PREFIX), str) and LEAD.fullmatch(entry.get('prefix', PREFIX)), f'Row {entry["row"]} has no plain label prefix: {entry.get("prefix")!r}')
         require(NAME.fullmatch(entry['name']) and entry['name'] == ' '.join(entry['name'].split()), f'Row {entry["row"]} has no plain name: {entry["name"]!r}')
         require(placeables.RESREF.fullmatch(entry['blueprint']), f'Row {entry["row"]}: a blueprint is named by a lowercase resref: {entry["blueprint"]}')
         for key, taken in seen.items():
@@ -77,8 +77,10 @@ def categories(repo):
 
 
 def wrong(repo, entries):
-    """[what is not as the library says] in the table, the category tree and the placeable pack."""
+    """[what is not as the library says] in the table, the additions catalog, the category tree and the placeable pack."""
+    from . import catalog
     repo = Path(repo); table = {}; known = categories(repo)
+    recorded = {one['row']: one['label'] for one in catalog.load(repo / catalog.PATH)['placeables']} if (repo / catalog.PATH).is_file() else {}
     for line in (repo / 'srn_2da' / 'placeables.2da').read_text(encoding='cp1252').splitlines()[3:]:
         tokens = placeables.TOKEN.findall(line)
         if len(tokens) > 3 and tokens[0].isdigit():
@@ -87,6 +89,8 @@ def wrong(repo, entries):
     for entry in entries:
         if table.get(entry['row']) != (label(entry), entry['model']):
             out.append(f'row {entry["row"]} of the placeables table is {table.get(entry["row"])}, not {label(entry)}, {entry["model"]}')
+        if recorded.get(entry['row'], label(entry)) != label(entry):
+            out.append(f'row {entry["row"]} is {recorded[entry["row"]]} in the additions catalog, not {label(entry)}')
         if entry['category'] not in known:
             out.append(f'{entry["name"]} stands in category {entry["category"]}, which the tree lacks')
         if f'{entry["blueprint"]}.utp' not in packs[0] or f'{entry["blueprint"]}.utp' in packs[1]:
