@@ -509,20 +509,81 @@ def pushed_out(vertices, parts, names, gap, faces=None, standoff=None, samples=P
             held = np.union1d(held, close)
         if not len(held):
             continue
-        if faces is not None:
-            # spread over the vertices round them, fading, each keeping the larger move: one vertex pushed alone
-            # left a spike the clips stretched 91 times
-            edges = np.concatenate([faces[:, [0, 1]], faces[:, [1, 2]], faces[:, [2, 0]]])
-            edges = np.concatenate([edges, edges[:, ::-1]])
-            degree = np.maximum(np.bincount(edges[:, 0], minlength=len(vertices)), 1)[:, None]
-            own = move.copy()
-            for _ in range(PUSH_SPREAD):
-                around = np.stack([np.bincount(edges[:, 0], weights=move[edges[:, 1], axis], minlength=len(vertices))
-                                   for axis in range(3)], axis=1) / degree
-                move = np.where((np.linalg.norm(around, axis=1) > np.linalg.norm(own, axis=1))[:, None], around, own)
-        vertices += move
+        vertices += spread(move, faces)
         count += len(held)
     return vertices, count
+
+
+def spread(move, faces):
+    """`move` spread over the vertices round each moved one, fading, each keeping the larger move: one vertex pushed
+    alone left a spike the clips stretched 91 times. Unspread without `faces`."""
+    if faces is None:
+        return move
+    faces = np.asarray(faces, int)
+    edges = np.concatenate([faces[:, [0, 1]], faces[:, [1, 2]], faces[:, [2, 0]]])
+    edges = np.concatenate([edges, edges[:, ::-1]])
+    degree = np.maximum(np.bincount(edges[:, 0], minlength=len(move)), 1)[:, None]
+    own = move.copy()
+    for _ in range(PUSH_SPREAD):
+        around = np.stack([np.bincount(edges[:, 0], weights=move[edges[:, 1], axis], minlength=len(move))
+                           for axis in range(3)], axis=1) / degree
+        move = np.where((np.linalg.norm(around, axis=1) > np.linalg.norm(own, axis=1))[:, None], around, own)
+    return move
+
+
+ROUND_UNDER = ('pelvis', 'legl', 'legr')  # the outfit's parts a hem is set outside all round (`pushed_round`)
+ROUND_ABOVE = 0.05  # metres above the hips' joint a jacket's vertices are set outside them from, posed
+ROUND_CLIPS = ('pause1', 'pause2')  # standing only: sitting and crouching the thighs reach forward at the hem's
+# height, and set out past them the front came back to rest pushed out and broke up the chest (robe-f27)
+ROUND_STEP = (np.radians(1.0), 0.005)  # the outfit's outside is mapped round the hips per degree and per 5 mm of height
+ROUND_SAMPLES = 6  # points along each edge of a face the map is drawn from (`round_outside`)
+
+
+def round_outside(parts, names, centre):
+    """(map, bottom): how far out from the upright line through `centre` the parts `names` reach, the largest
+    radius per `ROUND_STEP` of angle round it and of height, from `bottom` up; 0 where they do not reach. The
+    trousers' meshes are open, so `inside` cannot tell a jacket's hem in their cargo pockets; their reach round
+    the hips can."""
+    steps = np.arange(ROUND_SAMPLES + 1) / ROUND_SAMPLES
+    a, b = np.meshgrid(steps, steps, indexing='ij')
+    keep = a + b <= 1.0 + 1e-9
+    weights = np.stack([a[keep], b[keep], 1.0 - a[keep] - b[keep]], axis=1)
+    points = []
+    for name in names:
+        if name not in parts:
+            continue
+        part_v, part_f = (np.asarray(item) for item in parts[name])
+        corners = np.asarray(part_v, float)[np.asarray(part_f, int)] - [centre[0], centre[1], 0.0]
+        turn = np.arctan2(corners[..., 1], corners[..., 0])
+        whole = np.ptp(turn, axis=1) < np.pi  # a face across the back's seam of angles is left out
+        points.append(np.einsum('kc,fcd->fkd', weights, corners[whole]).reshape(-1, 3))
+    if not points:
+        return np.zeros((int(2 * np.pi / ROUND_STEP[0]) + 1, 1)), 0.0
+    points = np.concatenate(points)
+    bottom = float(points[:, 2].min())
+    span = np.arctan2(points[:, 1], points[:, 0]) + np.pi
+    out = np.zeros((int(2 * np.pi / ROUND_STEP[0]) + 1, int((points[:, 2].max() - bottom) / ROUND_STEP[1]) + 1))
+    np.maximum.at(out, ((span / ROUND_STEP[0]).astype(int), ((points[:, 2] - bottom) / ROUND_STEP[1]).astype(int)),
+                  np.hypot(points[:, 0], points[:, 1]))
+    return out, bottom
+
+
+def pushed_round(vertices, parts, names, gap, centre, chosen, faces=None):
+    """(vertices, count): each `chosen` vertex nearer the upright line through `centre` than the parts `names`
+    reach round it there (`round_outside`) set out from that line to `gap` past them."""
+    vertices = np.asarray(vertices, float).copy()
+    reach, bottom = round_outside(parts, names, centre)
+    away = vertices[:, :2] - np.asarray(centre, float)[:2]
+    radius = np.linalg.norm(away, axis=1)
+    turn = ((np.arctan2(away[:, 1], away[:, 0]) + np.pi) / ROUND_STEP[0]).astype(int).clip(0, reach.shape[0] - 1)
+    level = ((vertices[:, 2] - bottom) / ROUND_STEP[1]).astype(int)
+    there = np.zeros(len(vertices))
+    within = (level >= 0) & (level < reach.shape[1])
+    there[within] = reach[turn[within], level[within]]
+    short = np.asarray(chosen, bool) & (there > 0) & (radius < there + gap)
+    move = np.zeros_like(vertices)
+    move[short, :2] = away[short] / np.maximum(radius[short], 1e-9)[:, None] * (there[short] + gap - radius[short])[:, None]
+    return vertices + spread(move, faces), int(short.sum())
 
 
 def fitted(vertices, faces, cuffs, frames, parts, clearance=CLEARANCE):
@@ -887,6 +948,43 @@ def shoulder_weights(bones, matrix):
     return [bone for bone, kept in zip(bones, used) if kept], matrix[:, used]
 
 
+SMOOTH_REACH = 0.30  # metres about each shoulder joint whose weights `smooth_shoulders` evens over the surface
+SMOOTH_STEPS = 40  # and how many times, each half toward the neighbours' mean: the street jacket's upper sleeve went
+# from all torso to all arm between neighbours and broke into shards as the arm moved; smoothed, the stretched
+# faces halved or better reaching forward, talking and slashing, with no change standing (robe-f25, 2026-12-01)
+SMOOTH_BONES = ('torso_g', 'neck_g', 'lbicep_g', 'rbicep_g', 'lforearm_g', 'rforearm_g', *HELPERS)
+
+
+def smooth_shoulders(vertices, faces, bones, matrix, frames):
+    """`matrix` with the weights of `SMOOTH_BONES` evened over the surface near each shoulder (`SMOOTH_REACH`,
+    `SMOOTH_STEPS`), each vertex keeping its share of those bones; the rest stay as they are."""
+    from scipy import sparse
+    vertices, faces, matrix = np.asarray(vertices, float), np.asarray(faces, int), np.asarray(matrix, float).copy()
+    columns = [i for i, bone in enumerate(bones) if bone in SMOOTH_BONES]
+    near = np.zeros(len(vertices), bool)
+    for side in 'lr':
+        if side + 'bicep_g' in frames:
+            near |= np.linalg.norm(vertices - np.asarray(frames[side + 'bicep_g'], float)[:3, 3], axis=1) < SMOOTH_REACH
+    if not columns or not near.any():
+        return matrix
+    rows = np.concatenate([faces[:, 0], faces[:, 1], faces[:, 2], faces[:, 1], faces[:, 2], faces[:, 0]])
+    cols = np.concatenate([faces[:, 1], faces[:, 2], faces[:, 0], faces[:, 0], faces[:, 1], faces[:, 2]])
+    linked = sparse.coo_matrix((np.ones(len(rows)), (rows, cols)), shape=(len(vertices),) * 2).tocsr()
+    linked.data[:] = 1.0
+    mean = sparse.diags(1.0 / np.maximum(np.asarray(linked.sum(axis=1)).ravel(), 1.0)) @ linked
+    held = matrix[:, columns].sum(axis=1)
+    part = matrix[:, columns]
+    for _ in range(SMOOTH_STEPS):
+        part[near] = 0.5 * part[near] + 0.5 * (mean @ part)[near]
+    matrix[:, columns] = part * (held / np.maximum(part.sum(axis=1), 1e-12))[:, None]
+    # spread, a vertex may follow more bones than the client takes: its strongest `INFLUENCES`, rounded as `weights`
+    order = np.argsort(-matrix, axis=1, kind='stable')
+    matrix[np.arange(len(matrix))[:, None], order[:, INFLUENCES:]] = 0.0
+    matrix = np.round(matrix / matrix.sum(axis=1, keepdims=True), DECIMALS)
+    matrix[np.arange(len(matrix)), order[:, 0]] += 1.0 - matrix.sum(axis=1)
+    return matrix
+
+
 ARM_REST = 19.0  # degrees every jacket's upper arms rest turned out from the body's, about the body's forward axis
 # (`arm_rest`): the street jacket's sleeves hung 24 to 25 degrees from upright, the body's arms 5 or 6. One rest for
 # all lets the overlays key the shoulder helpers alike for every jacket (`helper_rows`); a jacket is set into it by
@@ -1221,6 +1319,13 @@ def _animated(body, body_pack, folders):
     return {'body': (models, owners), 'coat': coat, 'supermodel': supermodel, 'overlays': overlays, 'clips': clips}
 
 
+OVERLAY_ROWS = ('rootdummy', 'torso_g', 'lbicep_g', 'lforearm_g', 'lhand_g', 'rbicep_g', 'rforearm_g', 'rhand_g',
+                'pelvis_g', 'lthigh_g', 'lshin_g', 'lfoot_g', 'rthigh_g', 'rshin_g', 'rfoot_g')  # the body rows a coat
+# overlay's clips key, with the coat bones and shoulder helpers: the base game's coat clips' own. With every row of
+# the animation model (tail, cloak, belt, head and the rest, 69 in all) the client played none of a clip on the robe and
+# every flap and helper stayed at rest; with only the coat rows it crashed loading (client bisect b1 to b5, 2026-12-01)
+
+
 def overlay_text(name, overlay):
     """The ASCII animation model of the coat overlay `name` (`animated`'s 'overlays'): its model's skeleton and the
     coat bones, at the model's own rest keys, and its clips (`clip_text`)."""
@@ -1241,7 +1346,8 @@ def overlay_text(name, overlay):
             lines.append('  orientation ' + ' '.join(_number(x) for x in axis_angle(turn)))
         lines.append('endnode')
     lines.append(f'endmodelgeom {name}')
-    lines += [clip_text(clip, data, nodes, name) for clip, data in sorted(overlay['clips'].items())]
+    keyed = {bone: row for bone, row in nodes.items() if bone in OVERLAY_ROWS or coat_name(bone) or helper_name(bone)}
+    lines += [clip_text(clip, data, keyed, name) for clip, data in sorted(overlay['clips'].items())]
     return '\n'.join(lines + [f'donemodel {name}']) + '\n'
 
 
@@ -1309,6 +1415,7 @@ def posed_fit(vertices, faces, bones, matrix, frames, body, body_pack, folders, 
     pivot = np.asarray(frames['rootdummy'], float)[:3, 3]
     behind = np.clip(0.5 - (vertices[:, 1] - pivot[1]) / (2 * COAT_SEAM), 0.0, 1.0)
     on_flaps = matrix[:, [i for i, bone in enumerate(bones) if coat_name(bone)]].sum(axis=1)
+    arm_share = matrix[:, [i for i, bone in enumerate(bones) if any(key in bone for key in ('bicep', 'forearm', 'hand'))]].sum(axis=1)
     low = np.clip((pivot[2] + COAT_TOP - vertices[:, 2]) / COAT_BAND, 0.0, 1.0)
     behind = np.maximum(behind, low * (1.0 - on_flaps))
     for clip, share, face in POSED_FIT:
@@ -1319,8 +1426,15 @@ def posed_fit(vertices, faces, bones, matrix, frames, body, body_pack, folders, 
         time = share * float(data['length'])
         posed_frames = native_motion.sample(skeleton, robe_keys(clip, *plays['clips'][clip], body), time)
         posed = deform(vertices, bones, matrix, frames, posed_frames)
-        moved = moved_parts(under, bind, native_motion.sample(nodes, robe_keys(clip, owner, data, body), time))
+        body_frames = native_motion.sample(nodes, robe_keys(clip, owner, data, body), time)
+        moved = moved_parts(under, bind, body_frames)
         cleared, count = pushed_out(posed, moved, names, gap, faces)
+        # and below the waist past the trousers all round: their meshes are open, and standing the female's left
+        # thigh's cargo pocket came through the side of the hem in the client (robe-f26, 2026-12-01)
+        hips = np.asarray(body_frames['pelvis_g'], float)[:3, 3]
+        chosen = (cleared[:, 2] < hips[2] + ROUND_ABOVE) & (arm_share < 0.5) & (clip in ROUND_CLIPS)
+        cleared, round_count = pushed_round(cleared, moved, ROUND_UNDER, gap, hips, chosen, faces)
+        count += round_count
         # each vertex's blended turn, undone: the move in the pose becomes a move at rest
         turn = np.zeros((len(vertices), 3, 3))
         for column, bone in enumerate(bones):
@@ -1359,6 +1473,7 @@ def rig(vertices, faces, body_pack, body='pmh0', outfit=None, animations=(), say
         frames = {**frames, **coat_rest(frames, {}), **helper_rest(frames)}
         bones, matrix = coat_weights(fitted_vertices, bones, matrix, frames)
         bones, matrix = shoulder_weights(bones, matrix)
+        matrix = smooth_shoulders(fitted_vertices, faces, bones, matrix, frames)
         fitted_vertices, frames = to_arm_rest(fitted_vertices, bones, matrix, frames, arm_rest(nodes, bind))
         record['armRest'] = ARM_REST
         record['coat'] = {'supermodel': plays['supermodel'], 'overlays': sorted(plays['overlays']),

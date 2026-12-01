@@ -325,6 +325,41 @@ class CoatTest(unittest.TestCase):
         np.testing.assert_allclose(frames['srn_lshoulder'][:3, 3], [-0.15, 0, 1.5])
         np.testing.assert_allclose(frames['srn_lshoulder'][:3, :3], np.eye(3))
 
+    def test_a_hem_is_set_outside_open_trousers_all_round(self):
+        # an open tube, radius 0.1 about x = 0.3, from z 0.5 to 0.9: a cargo leg with no ends
+        turn = np.linspace(0, 2 * np.pi, 33)[:-1]
+        ring = lambda z: np.stack([0.3 + 0.1 * np.cos(turn), 0.1 * np.sin(turn), np.full(32, z)], axis=1)
+        tube = np.concatenate([ring(0.5), ring(0.9)])
+        faces = np.array([f for i in range(32) for f in ([i, (i + 1) % 32, 32 + i], [(i + 1) % 32, 32 + (i + 1) % 32, 32 + i])])
+        parts = {'legl': (tube, faces)}
+        hem = np.array([[0.35, 0.0, 0.7], [0.45, 0.0, 0.7], [0.35, 0.0, 1.2], [-0.2, 0.0, 0.7], [0.39, 0.0, 0.7]])
+        out, count = robe.pushed_round(hem, parts, ['legl'], 0.01, [0.0, 0.0, 1.0], [True, True, True, True, False])
+        self.assertEqual(count, 1)
+        self.assertAlmostEqual(out[0, 0], 0.41, delta=0.002)  # in the leg's reach: set out past it
+        np.testing.assert_allclose(out[0, 1:], hem[0, 1:])  # outward only, at its height
+        np.testing.assert_allclose(out[1:], hem[1:])  # outside, above it, round where it does not reach, or not chosen
+
+    def test_shoulder_weights_even_out_over_the_surface_near_the_joint_only(self):
+        # a strip of vertices along x: torso, arm, torso, arm... near the left shoulder, then far away
+        vertices = np.array([[-0.2 + 0.02 * i, 0.0, 1.4] for i in range(10)] + [[0.0, 0.0, 0.5], [0.02, 0.0, 0.5], [0.04, 0.0, 0.5]])
+        faces = np.array([[i, i + 1, i + 1] for i in range(9)] + [[10, 11, 12]])
+        bones = ['torso_g', 'lbicep_g', 'coat_fl1', 'pelvis_g', 'lthigh_g', 'rthigh_g']
+        matrix = np.zeros((13, 6))
+        matrix[:10:2, 0] = 1.0
+        matrix[1:10:2, 1] = 1.0
+        matrix[9, :2], matrix[9, 2] = 0.5, 0.0  # one vertex shares torso and arm half and half
+        matrix[3] = [0.3, 0.3, 0.4, 0.0, 0.0, 0.0]  # and one rides a coat flap too
+        matrix[10:, 3] = [1.0, 0.5, 0.25]
+        matrix[11:, 4:] = [[0.25, 0.25], [0.25, 0.5]]
+        frames = {'lbicep_g': np.eye(4), 'rbicep_g': np.eye(4)}
+        frames['lbicep_g'][:3, 3], frames['rbicep_g'][:3, 3] = [-0.1, 0.0, 1.4], [5.0, 0.0, 1.4]
+        out = robe.smooth_shoulders(vertices, faces, bones, matrix, frames)
+        self.assertLess(np.ptp(out[2:8, 1]), np.ptp(matrix[2:8, 1]) / 4)  # evened along the strip
+        self.assertAlmostEqual(out[3, 2], 0.4)  # the flap's share stays
+        np.testing.assert_allclose(out[10:], matrix[10:])  # far from the shoulders, as it was
+        np.testing.assert_allclose(out.sum(axis=1), 1.0)
+        self.assertTrue(((out > 0).sum(axis=1) <= robe.INFLUENCES).all())
+
     def test_front_flaps_swing_with_their_thighs_and_back_flaps_only_spread(self):
         from scipy.spatial.transform import Rotation
         self.assertEqual(robe.stock_overlay_name('a_fa_coat'), 'srn_fa_coat')
@@ -360,7 +395,8 @@ class CoatTest(unittest.TestCase):
         self.assertEqual(set(played['nodes']), {'srn_an_dm_coat', 'rootdummy', 'torso_g', 'srn_lshoulder', 'srn_rshoulder', *robe.coat_nodes()})
         self.assertIs(played['nodes']['torso_g'], clip['nodes']['torso_g'])  # the body's own keys
         rest = {'srn_an_dm': {'parent': None, 'controls': {}}, 'rootdummy': {'parent': 'srn_an_dm', 'controls': {8: key([0.0, 0.0, 0.8])}},
-                'torso_g': {'parent': 'rootdummy', 'controls': {}}}
+                'torso_g': {'parent': 'rootdummy', 'controls': {}}, 'cloak_g': {'parent': 'torso_g', 'controls': {}}}
+        played['nodes']['cloak_g'] = {'controls': {20: key(quarter)}}  # a row the client must not be given
         text = robe.overlay_text('srn_an_dm_coat', {'parent': 'a_ba_coat', 'model': 'srn_an_dm', 'nodes': rest, 'clips': {'walk': played}})
         self.assertIn('0 0 0 1 0.785398', text)
         self.assertIn('  event 0.3 snd_footstep', text)
@@ -368,7 +404,9 @@ class CoatTest(unittest.TestCase):
         self.assertEqual(read['parent'], 'a_ba_coat')
         walk = read['clips']['walk']
         self.assertEqual(walk['events'], [[0.3, 'snd_footstep']])
-        self.assertTrue({'rootdummy', 'torso_g', 'coat_fl1'} <= set(walk['nodes']))
+        self.assertTrue({'rootdummy', 'torso_g', 'coat_fl1', 'srn_lshoulder'} <= set(walk['nodes']))
+        self.assertNotIn('cloak_g', walk['nodes'])  # with every row of the model the client played none of the clip
+        self.assertIn('cloak_g', read['nodes'])  # though the model keeps its skeleton
         self.assertEqual(read['nodes']['coat_fl1']['parent'], 'coat_root')
         self.assertEqual(read['nodes']['rootdummy']['parent'], 'srn_an_dm_coat')
 
