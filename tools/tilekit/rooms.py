@@ -34,7 +34,7 @@ recorded, or a seat or a cabinet recorded back to front (`leaning`, `bare`); a s
 a piece that hangs over the edge of what it stands on, or hangs in the air short of the ceiling or off its wall (`unrested`) or off its wall (`unhung`); a walkmesh with cracks; a tile whose own floor is in parts, or that is
 open to the room's next tile in two places; a piece that `faces` a wall (two were put in backwards,
 2026-11-24); furniture that cuts the room in two or stands in its doorway (`_lanes`); furniture an opened door would run more than
-halfway through (`swung`: the game's doors open both ways, user 2026-11-30); a furnished room whose
+halfway through, grazes aside (`swung`: the game's doors open both ways, user 2026-11-30, 2026-12-01); a furnished room whose
 walkmesh differs from the unfurnished one anywhere but under its furniture, or at its sides (`_rim`)."""
 import hashlib
 import json
@@ -73,6 +73,7 @@ RESTED = 0.75  # the share of a foot that is on what it stands on: a crate on a 
 HANGS = 0.5  # metres: what is placed at the floor and begins no lower hangs on a wall
 HUNG = 0.03  # metres: how far its back may be off it
 SWUNG = 0.5  # the share of a piece an opened door may run through: a door opens either way, hinged at either side (user, 2026-11-30)
+GRAZE = 0.1  # metres: a leaf no deeper than this inside a piece's side only grazes it, and passes (user, 2026-12-01)
 
 
 def read(path):
@@ -293,10 +294,11 @@ def doors_of(set_text, member):
             if re.fullmatch(rf'TILE{member}DOOR\d+', name)]
 
 
-def swung(props, pieces, doors, leaf=walls.DOOR['width'], high=walls.DOOR['high'], most=SWUNG):
+def swung(props, pieces, doors, leaf=walls.DOOR['width'], high=walls.DOOR['high'], most=SWUNG, graze=GRAZE):
     """What each door of `doors` [(x, y, orientation)] would run through, opened square to its wall either way and hinged
     at either side, as [said]: a piece the opened leaf (`leaf` long from its hinge) crosses for more than `most` of the
-    piece's depth along it. props and doors are in one frame; a rug and what hangs over the door are left out."""
+    piece's depth along it, and lies more than `graze` inside it on both sides of its line (a leaf that only clips a
+    corner or an edge passes). props and doors are in one frame; a rug and what hangs over the door are left out."""
     laid = []
     for prop in props:
         mesh = _laid(prop, pieces)
@@ -313,6 +315,8 @@ def swung(props, pieces, doors, leaf=walls.DOOR['width'], high=walls.DOOR['high'
                 for prop, flat in laid:
                     side = (flat - start) @ np.array((-ahead[1], ahead[0]))  # each corner's distance off the leaf's line
                     reach = (flat - start) @ ahead  # and along it
+                    if min(side.max(), -side.min()) <= graze:  # the line only grazes the piece's corner or edge
+                        continue
                     near_side = np.abs(side) <= 1e-9
                     crossed = ~((side.min(axis=1) > 1e-9) | (side.max(axis=1) < -1e-9))
                     if not crossed.any() or reach[crossed].max() <= 1e-6:
