@@ -1530,6 +1530,33 @@ def posed_fit(vertices, faces, bones, matrix, frames, body, body_pack, folders, 
     return vertices, record
 
 
+def outward(vertices, faces, bones, matrix, frames):
+    """Per face, the way out from the body at its middle: from the nearest point of its arm's bones (upper arm to
+    hand) for a face mostly on them, else level from the torso's upright line through rootdummy. What a face's
+    normal turned against is its lining (`accessory.body_side`)."""
+    v, f = np.asarray(vertices, float), np.asarray(faces, int)
+    middle = v[f].mean(axis=1)
+    weights = np.asarray(matrix, float)[f].mean(axis=1)
+    root = np.asarray(frames['rootdummy'], float)[:3, 3]
+    out = (middle - root) * [1.0, 1.0, 0.0]
+    for side in 'lr':
+        chain = [name for name in (side + 'bicep_g', side + 'forearm_g', side + 'hand_g') if name in frames]
+        columns = [i for i, bone in enumerate(bones) if bone in chain]
+        if len(chain) < 2 or not columns:
+            continue
+        on = weights[:, columns].sum(axis=1) > 0.5
+        joints = np.array([np.asarray(frames[name], float)[:3, 3] for name in chain])
+        best, near = np.full(on.sum(), np.inf), np.zeros((on.sum(), 3))
+        for a, b in zip(joints[:-1], joints[1:]):
+            share = np.clip((middle[on] - a) @ (b - a) / max(float((b - a) @ (b - a)), 1e-12), 0.0, 1.0)
+            point = a + share[:, None] * (b - a)
+            apart = np.linalg.norm(middle[on] - point, axis=1)
+            closer = apart < best
+            best[closer], near[closer] = apart[closer], point[closer]
+        out[on] = middle[on] - near
+    return out
+
+
 def rig(vertices, faces, body_pack, body='pmh0', outfit=None, animations=(), say=lambda *_: None):
     """(fitted, faces, frames, bones, matrix, record): the reduced jacket fitted on `body` in its A-pose, its rest
     frames and its weights: `sleeves`, `rest`, `place`, the arms aimed at the cuffs, `fitted`, `narrowed`, `weights`.
@@ -1703,7 +1730,8 @@ def run(document, mesh, colours, raw, xatlas, output, body_pack, number, body='p
                                          held.reader('relief'), size, added=np.zeros(len(laid), bool))
     held.save()
     say(f'{size} px, covered {covered.mean():.0%}, no colour {missed}, no normal {lost}')
-    piece = {'v': fitted_vertices[mapping], 'f': laid, 'uv': uv, 'rgb': rgb, 'covered': covered, 'relief': relief, 'src': src}
+    piece = {'v': fitted_vertices[mapping], 'f': laid, 'uv': uv, 'rgb': rgb, 'covered': covered, 'relief': relief, 'src': src,
+             'out': outward(fitted_vertices[mapping], laid, bones, matrix[mapping], frames)}
     tinted, colour_record = accessory.tints(piece, document)
     name = registry.model_name(body, 'robe', number)
     nodes = body_rig(body_pack, body)[0]

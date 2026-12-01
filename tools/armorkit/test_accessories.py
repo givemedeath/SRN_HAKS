@@ -190,6 +190,17 @@ class BeltTests(unittest.TestCase):
         self.assertGreater(float(shades[4:28, 36:60].mean()), float(shades[4:28, 20:28].mean()) - 40)  # at a shade of its own, not black
         self.assertIsNone(accessory.body_side(piece, {**given, 'accessory': 'head'}, ['leather', 'metal'], size))  # a belt's rule
         self.assertIsNone(accessory.body_side(piece, given, ['leather', 'leather'], size))  # no metal, nothing to move
+        # a jacket gives its own way out per face: its lining, turned against it, is no metal's, nor is what is read
+        # darker than any steel; the outer face keeps the metal read there at a steel's shade
+        robe = {**given, 'accessory': 'robe'}
+        self.assertIsNone(accessory.body_side(piece, robe, ['leather', 'metal'], size))  # without its way out, nothing
+        out = np.repeat([[1.0, 0.0, 0.0], [1.0, 0.0, 0.0], [-1.0, 0.0, 0.0], [-1.0, 0.0, 0.0]], 2, axis=0)
+        steel = rgb.copy()
+        steel[:32, 16:24] = 0.5  # a steel zip on the outside
+        moved = accessory.body_side({**piece, 'rgb': steel, 'out': out}, robe, ['leather', 'metal'], size)
+        self.assertTrue((moved[4:28, 36:60] == 0).all())  # the lining
+        self.assertTrue((moved[4:28, 24:30] == 0).all())  # the dark read beside the zip on the outside
+        self.assertTrue((moved[4:28, 17:23] == -1).all())  # the zip itself, left to its colours
 
     def test_slight_relief_is_laid_flat_and_a_rim_kept(self):
         tilt = lambda degrees: [(np.sin(np.radians(degrees)) + 1) / 2, 0.5, (np.cos(np.radians(degrees)) + 1) / 2]
