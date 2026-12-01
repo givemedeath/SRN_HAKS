@@ -1422,11 +1422,12 @@
       "sourceArchive": "srn_cl36_test.hak",
       "sourceResource": "wbwsl_b_051.mdl",
       "path": "srn_weapon/wbwsl_b_051.mdl",
-      "sha256": "4cfe1dff9d508703a9bd0532561beaf16dbc191989726d2479520f0db66229d5",
-      "bytes": 1154648,
+      "sha256": "37d12eb949776688071f633790c15b96dc04ba3bbf7cf44f38096837bbeffabc",
+      "bytes": 1248148,
       "resourceType": 2002,
       "preEffectsSha256": "8d4b57302a6494375b170cda0914f9a4485648d77cbd0c9ccea3362dc8e2622e",
       "firearmEffects": "docs/items/firearm-fx-pilot.md (muzzle flash and casing emitters with their detonate clips, user request 2026-11-07)",
+      "firearmBursts": "docs/items/firearm-fx-pilot.md (detonate clips for the burst and single-shot clips, contract 1.9.0, user request 2026-12-01)",
       "sidewaysLeanStraightened": "docs/items/early-checks-and-recovery.md (rigid turn about the grip point, 2.55 to 0.00 degrees, same size and texture mapping; user 2026-11-17: \"Refit published\", \"accepted, finish everything up\")"
     },
     {
@@ -1434,11 +1435,12 @@
       "sourceArchive": "srn_cl36_test.hak",
       "sourceResource": "wbwsl_b_052.mdl",
       "path": "srn_weapon/wbwsl_b_052.mdl",
-      "sha256": "5e67a5eb3c0ad2d42b3a96fdaea875a027946eaf5ffa6d730c8dbdff8ea462cc",
-      "bytes": 1154648,
+      "sha256": "90b4d957a6b42d914fcc18f2f58530c2f8b284a86d8d3aafca913a7d0d6f1dd3",
+      "bytes": 1248148,
       "resourceType": 2002,
       "preEffectsSha256": "f290809216aa379e361e97024ed91f1ed22c06f5922a57fef0d9ece754c63df4",
       "firearmEffects": "docs/items/firearm-fx-pilot.md (muzzle flash and casing emitters with their detonate clips, user request 2026-11-07)",
+      "firearmBursts": "docs/items/firearm-fx-pilot.md (detonate clips for the burst and single-shot clips, contract 1.9.0, user request 2026-12-01)",
       "sidewaysLeanStraightened": "docs/items/early-checks-and-recovery.md (rigid turn about the grip point, 2.55 to 0.00 degrees, same size and texture mapping; user 2026-11-17: \"Refit published\", \"accepted, finish everything up\")"
     },
     {
@@ -1475,11 +1477,12 @@
       "sourceResource": "wbwsl_m_023.mdl",
       "approvedSourceSha256": "0fc8a6e1ba8a03d329907c9ad25904419c4df54a9a560ddd310552f91926d251",
       "path": "srn_weapon/wbwsl_m_023.mdl",
-      "sha256": "670903ce8ce14ea7c771ee938fab6b5b13416c3ee99b83642656d30d8995ccd4",
-      "bytes": 1182532,
+      "sha256": "b513f91e66871f6418a3d763f67e5040e488faf1e8eca9c9d0dfda42d9949526",
+      "bytes": 1353532,
       "resourceType": 2002,
       "preEffectsSha256": "0fc8a6e1ba8a03d329907c9ad25904419c4df54a9a560ddd310552f91926d251",
       "firearmEffects": "docs/items/firearm-fx-pilot.md (muzzle flash and casing emitters with their detonate clips, user request 2026-11-07)",
+      "firearmBursts": "docs/items/firearm-fx-pilot.md (detonate clips for the burst and single-shot clips, contract 1.9.0, user request 2026-12-01)",
       "sidewaysLeanStraightened": "docs/items/early-checks-and-recovery.md (rigid turn about the grip point, 2.06 to 0.00 degrees, same size and texture mapping; user 2026-11-17: \"Refit published\", \"accepted, finish everything up\")"
     },
     {
@@ -1556,11 +1559,12 @@
       "sourceResource": "wbwxh_t_015.mdl",
       "approvedSourceSha256": "e063d37959ee12d7a6ec20314f4c8f28a079835b0e8a3e12ea0eddd6bfa2bbdb",
       "path": "srn_weapon/wbwxh_t_015.mdl",
-      "sha256": "621ca4693f9e0ab888be31c7e11e06ca09792f4e1f44ddf8accc724984513e50",
-      "bytes": 1134412,
+      "sha256": "475542d7f170f637baa9da034715352b88526dc2f9d6256bc63cd46b1b0abad0",
+      "bytes": 1194292,
       "resourceType": 2002,
       "preEffectsSha256": "e063d37959ee12d7a6ec20314f4c8f28a079835b0e8a3e12ea0eddd6bfa2bbdb",
-      "firearmEffects": "docs/items/firearm-fx-pilot.md (muzzle flash and casing emitters with their detonate clips, user request 2026-11-07)"
+      "firearmEffects": "docs/items/firearm-fx-pilot.md (muzzle flash and casing emitters with their detonate clips, user request 2026-11-07)",
+      "firearmBursts": "docs/items/firearm-fx-pilot.md (detonate clips for the burst and single-shot clips, contract 1.9.0, user request 2026-12-01)"
     },
     {
       "item": "sr4-crossbows-heavy-6abe18c0e6",
@@ -1995,11 +1999,12 @@
       "sourceResource": "wbwsl_b_065.mdl",
       "approvedSourceSha256": "fea06c97444e5bdcef0542eb335a5b7939c4ea36eca19e3ff2848d5cc2d1ad40",
       "path": "srn_weapon/wbwsl_b_065.mdl",
-      "sha256": "3f1260506e2629e56a8b2dbb10ad550dc07cf680aaf13420335318e7329858bf",
-      "bytes": 1030360,
+      "sha256": "6d0123b6062ff947b33ff522d9e4a59993dcb056cd5cb23331e436dc1c9f4699",
+      "bytes": 1123860,
       "resourceType": 2002,
       "preEffectsSha256": "fea06c97444e5bdcef0542eb335a5b7939c4ea36eca19e3ff2848d5cc2d1ad40",
       "firearmEffects": "docs/items/firearm-fx-pilot.md (muzzle flash and casing emitters with their detonate clips, user request 2026-11-07)",
+      "firearmBursts": "docs/items/firearm-fx-pilot.md (detonate clips for the burst and single-shot clips, contract 1.9.0, user request 2026-12-01)",
       "sidewaysLeanStraightened": "docs/items/early-checks-and-recovery.md (rigid turn about the grip point, 3.75 to 0.00 degrees, same size and texture mapping; user 2026-11-17: \"Refit published\", \"accepted, finish everything up\")"
     },
     {
@@ -4108,11 +4113,12 @@
       "sourceResource": "wbwsl_b_076.mdl",
       "approvedSourceSha256": "d435b5ae2cb6692dfe47a62781c0ad7036b84de6afdb892ea03c5be80ef71b8e",
       "path": "srn_weapon/wbwsl_b_076.mdl",
-      "sha256": "0e6bfc8d8f68f82e7cad9f881de8dcaf7f676374014d8898ec4a13a3f824dc6c",
-      "bytes": 1188252,
+      "sha256": "c1a5e579950cdf6a5fffeeb7e04cc91a9bfcbf8a7526840d61965794a8f31574",
+      "bytes": 1281752,
       "resourceType": 2002,
       "preEffectsSha256": "d435b5ae2cb6692dfe47a62781c0ad7036b84de6afdb892ea03c5be80ef71b8e",
-      "firearmEffects": "docs/items/firearm-fx-pilot.md (muzzle flash and casing emitters with their detonate clips)"
+      "firearmEffects": "docs/items/firearm-fx-pilot.md (muzzle flash and casing emitters with their detonate clips)",
+      "firearmBursts": "docs/items/firearm-fx-pilot.md (detonate clips for the burst and single-shot clips, contract 1.9.0, user request 2026-12-01)"
     },
     {
       "item": "sr4-fichetti-security-600-186f9abc33",
@@ -4210,11 +4216,12 @@
       "sourceResource": "wbwsl_b_077.mdl",
       "approvedSourceSha256": "9877574087cc46f35c6a4271faeffdb6670fbc4a4c92d850d9323c463becd07f",
       "path": "srn_weapon/wbwsl_b_077.mdl",
-      "sha256": "ad89d1bec86e9b552f29d701923fa8b5c576a0ed9e581d8c967124b38c78ecf1",
-      "bytes": 1079404,
+      "sha256": "45c8a4840b9d1dcf407e69c5c24e6b4ca9f29fb18c36a0566bee30c2c16070e9",
+      "bytes": 1164604,
       "resourceType": 2002,
       "preEffectsSha256": "9877574087cc46f35c6a4271faeffdb6670fbc4a4c92d850d9323c463becd07f",
-      "firearmEffects": "docs/items/firearm-fx-pilot.md (muzzle flash and casing emitters with their detonate clips)"
+      "firearmEffects": "docs/items/firearm-fx-pilot.md (muzzle flash and casing emitters with their detonate clips)",
+      "firearmBursts": "docs/items/firearm-fx-pilot.md (detonate clips for the burst and single-shot clips, contract 1.9.0, user request 2026-12-01)"
     },
     {
       "item": "sr4-yamaha-pulsar-4ec98e3ab9",
@@ -4322,11 +4329,12 @@
       "sourceResource": "wbwsl_m_038.mdl",
       "approvedSourceSha256": "1f3d8e44f8cc45589f4ad412ca8fb7069d2cecd58ac1f9c7e3ff20052ece83f6",
       "path": "srn_weapon/wbwsl_m_038.mdl",
-      "sha256": "62e3249cef0401c4ec52144afe04e3577e83b8cd9bc4c8b7ded5f99d117bf246",
-      "bytes": 1983540,
+      "sha256": "298ec204b9858e555df1fa3d4242d4aed0b6227e2b4e42ab85cd483b9da29654",
+      "bytes": 2154540,
       "resourceType": 2002,
       "preEffectsSha256": "1f3d8e44f8cc45589f4ad412ca8fb7069d2cecd58ac1f9c7e3ff20052ece83f6",
-      "firearmEffects": "docs/items/firearm-fx-pilot.md (muzzle flash and casing emitters with their detonate clips)"
+      "firearmEffects": "docs/items/firearm-fx-pilot.md (muzzle flash and casing emitters with their detonate clips)",
+      "firearmBursts": "docs/items/firearm-fx-pilot.md (detonate clips for the burst and single-shot clips, contract 1.9.0, user request 2026-12-01)"
     },
     {
       "item": "sr4-hk-mp-5-tx-ade01f2396",
@@ -4414,11 +4422,12 @@
       "sourceResource": "wbwxh_t_017.mdl",
       "approvedSourceSha256": "dec61970654b5911be4bdfeb82bb0f4e982149b8b9e7b9f7e9c4e5f00c547430",
       "path": "srn_weapon/wbwxh_t_017.mdl",
-      "sha256": "705e4a8fad57a894f73ed2707d742103a4539c721bda7ba5c57c1983f423a718",
-      "bytes": 2605764,
+      "sha256": "de0dc722a7907ded9072eb4c796dd8a4d70e9ef6566cf5fef16a9b6f4ce74569",
+      "bytes": 2665644,
       "resourceType": 2002,
       "preEffectsSha256": "dec61970654b5911be4bdfeb82bb0f4e982149b8b9e7b9f7e9c4e5f00c547430",
-      "firearmEffects": "docs/items/firearm-fx-pilot.md (muzzle flash and casing emitters with their detonate clips)"
+      "firearmEffects": "docs/items/firearm-fx-pilot.md (muzzle flash and casing emitters with their detonate clips)",
+      "firearmBursts": "docs/items/firearm-fx-pilot.md (detonate clips for the burst and single-shot clips, contract 1.9.0, user request 2026-12-01)"
     },
     {
       "item": "sr4-ak-97-32dc7d7ec4",

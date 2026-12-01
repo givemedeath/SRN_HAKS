@@ -121,7 +121,47 @@ class Retarget(unittest.TestCase):
         wanted = {f'{code}_{slot}' for code in codes for slot in pilot.SLOTS}
         wanted |= {f'{code}_{slot}l' for code in codes - shared for slot in pilot.SLOTS if slot.endswith('f')}
         self.assertEqual(wanted - clips, set())
-        self.assertEqual(len(wanted), 175)
+        self.assertEqual(len(wanted), 205)  # the 15 automatic rifle clips (AUTO) and the bursts are not counted here
+        bursts = {f'{code}_{slot}' for code in pilot.BURSTS for slot in pilot.SLOTS}
+        bursts |= {f'{code}_{slot}l' for code, spec in pilot.BURSTS.items() if spec['source'] not in pilot.DUAL
+                   for slot in pilot.SLOTS if slot.endswith('f')}
+        self.assertEqual(bursts - clips, set())
+        self.assertEqual(len(bursts), 100)
+
+    def test_shipped_bursts_start_and_end_at_rest_with_feet_still(self):
+        # 1.9.0: every burst starts and ends on the fire clip's first pose, with no events and the hips and legs held.
+        text = (pilot.REPO / 'srn_body' / 'a_ba_custom.mdl').read_text(encoding='cp1252')
+        for code, spec in pilot.BURSTS.items():
+            large = [] if spec['source'] in pilot.DUAL else [s + 'l' for s in pilot.SLOTS if s.endswith('f')]
+            for slot in (*pilot.SLOTS, *large):
+                clip = pilot.read_clip(text, f'{code}_{slot}')
+                self.assertEqual((clip['events'], clip['length']), ([], 1.), code)
+                for node, keys in clip['nodes'].items():
+                    for kind, rows in keys.items():
+                        self.assertTrue(np.allclose(rows[0, 1:], rows[-1, 1:], atol=1e-5), f'{code}_{slot} {node}')
+                        if node in pilot.HELD:
+                            self.assertEqual(len(rows), 2, f'{code}_{slot} {node}')
+
+    def test_burst_weight_rounds_climb_and_settle(self):
+        times, weight = pilot.burst_weight((.4, .5, .6), .5, .2, rise=.02, recover=.05, settle=.2, cap=.3)
+        at = lambda t: weight[int(round(t * 1000))]
+        self.assertEqual((at(0.), at(.4), at(1.)), (0., 0., 0.))
+        self.assertAlmostEqual(at(.42), .5 + .2)
+        self.assertAlmostEqual(at(.62), .5 + .3)  # the climb stops at `cap`
+        self.assertAlmostEqual(at(.69), .3 * (1 - .07 / .2))
+        self.assertLess(len(pilot.key_times(times, weight)), 40)
+
+    def test_shipped_stances_hold_still_without_events(self):
+        # 1.8.0: ready_pst and ready_smg were copies of their fire clips, so the stance kicked every second.
+        text = (pilot.REPO / 'srn_body' / 'a_ba_custom.mdl').read_text(encoding='cp1252')
+        held = (*pilot.CHAIN[2:], 'rhand', 'lhand')
+        for stem in pilot.READY.values():
+            for slot in (*pilot.SLOTS, *(s + 'l' for s in pilot.SLOTS if s.endswith('f'))):
+                clip = pilot.read_clip(text, f'{stem}_{slot}')
+                self.assertEqual(clip['events'], [], f'{stem}_{slot}')
+                for node in held:
+                    for rows in clip['nodes'].get(node, {}).values():
+                        self.assertTrue(np.allclose(rows[:, 1:], rows[0, 1:], atol=1e-6), f'{stem}_{slot} {node}')
 
     def test_delayed_turns_a_loop_later(self):
         clip = {'length': 1., 'events': [('0.0', 'hit')], 'nodes': {

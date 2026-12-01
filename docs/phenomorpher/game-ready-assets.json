@@ -1,8 +1,8 @@
 {
  "schemaVersion": 1,
  "kind": "PhenoMorpher-game-ready-bodies",
- "version": "1.7.0",
- "accepted": "2026-11-27",
+ "version": "1.9.0",
+ "accepted": "2026-12-01",
  "packs": [
   "srn_body",
   "srn_body_tex",
@@ -630,8 +630,8 @@
  "resources": [
   {
    "path": "srn_body/a_ba_custom.mdl",
-   "sha256": "71e091a80df1469d4d3a5f4771b4d4f62c01e39396b1fb4580cc33bb7de0a4bb",
-   "bytes": 4541847,
+   "sha256": "a0083e21c326f4407ff48af9de0cc30bd64b4709a9ac1957532421663971c506",
+   "bytes": 5071558,
    "role": "combat-animation",
    "sourceResource": "a_ba_custom.mdl",
    "sourceArchive": null,
@@ -20323,7 +20323,9 @@
   "1.4.0 (user request 2026-11-07, docs/phenomorpher/animation-chain-probe.md): srn_body/a_ba_custom.mdl overrides the installed ASCII a_ba_custom with its stock clips unchanged and 175 added firearm clips named <action>_<weapon>_<slot>. installedAnimationChain still records the stock file the override is built from. Bodies, rigs and the 2DA tables are unchanged.",
   "1.5.0 (user request 2026-11-07, docs/items/firearm-fx-pilot.md): srn_body/a_ba_custom.mdl adds 30 automatic rifle clips (fire_rfla, fire_rflb), shifts the rifle and shotgun fire clips' recoil 0.37 s later to the engine's 0.5 s shot, fixes the pistol support elbow, and adds ready_pst and ready_smg stance copies of the pistol and SMG fire clips so stances never fire gun effects. srn_body/a_ba_non_combat.mdl overrides the installed binary with a decompiled ASCII copy whose xbowr carry overlay keeps its nodes but has no keys, so crossbow-class firearms stay aimed outside combat; every other clip is unchanged. installedAnimationChain still records the stock files these are built from.",
   "1.6.0 (user-approved 2026-11-26; docs/phenomorpher/human-bodies-lock-c8.md): the c8 Human lock. New anatomical neck001 for pfh0, pfh2, pmh0 and pmh2 (24-sided, sternocleidomastoid ridges, throat hollow, nape groove; male Adam's apple). Female rigs lower head_g 3.5 cm (neck 11.1 -> 7.6 cm joint to joint; rest stature -0.035 m) and the female chests rise into a trapezius slope at the collar. neck_g, every other part, the male rigs and chests are unchanged. The published Human male library heads (srn_head pmh0_head086-092) are scaled x1.06 about head_g; they are not in this contract.",
-  "1.7.0 (user-approved 2026-11-27, \"Approve, elf drop 2 cm\"; docs/phenomorpher/race-necks-c8.md): the c8 neck on every other race. New anatomical neck001 for the Dwarf, Elf, Orc and Troll bodies (both sexes, Fit and Large), built by the Human c8 builders in a frame normalised to each body's old neck; female chests rise into the same trapezius slope. Elf female rigs lower head_g 2 cm and Orc female rigs 3.3 cm (rest stature lower by the same); Dwarf and Troll females and all males keep their head height. neck_g and every other part are unchanged. 56 published race library heads in srn_head are rescaled (receipt lists each); they are not in this contract."
+  "1.7.0 (user-approved 2026-11-27, \"Approve, elf drop 2 cm\"; docs/phenomorpher/race-necks-c8.md): the c8 neck on every other race. New anatomical neck001 for the Dwarf, Elf, Orc and Troll bodies (both sexes, Fit and Large), built by the Human c8 builders in a frame normalised to each body's old neck; female chests rise into the same trapezius slope. Elf female rigs lower head_g 2 cm and Orc female rigs 3.3 cm (rest stature lower by the same); Dwarf and Troll females and all males keep their head height. neck_g and every other part are unchanged. 56 published race library heads in srn_head are rescaled (receipt lists each); they are not in this contract.",
+  "1.8.0 (user request 2026-11-30, docs/items/firearm-fx-pilot.md): srn_body/a_ba_custom.mdl rebuilds the 30 pistol and SMG stance clips (ready_pst, ready_smg) from their fire clip's rest pose with the stock xbowrdy sway, as ready_rfl and ready_sg are built, so the stance no longer repeats the recoil kick every second. Names, slots, length and event-free headers are unchanged; every other clip and resource is byte-identical to 1.7.0.",
+  "1.9.0 (user request 2026-12-01, docs/items/firearm-fx-pilot.md): srn_body/a_ba_custom.mdl adds 85 burst and single-shot clips (fire_rflt, fire_pstb, fire_smgs, fire_smgb, fire_smgt for every slot and Female Large, fire_dpstb for the ten shared slots) and rebuilds the 15 fire_rflb clips the same way: the fire clip's first pose pushed toward its recoil peak once per round, with muzzle climb, settling home before the loop ends, hips and legs held, no events. Every other clip is byte-identical to 1.8.0. The effect guns in srn_weapon get matching detonate clips (docs/items/approved-weapons-v1.json)."
  ],
  "raceSelection": {
   "rows": {
