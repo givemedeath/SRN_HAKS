@@ -63,6 +63,9 @@ room's first and last column and row.
 
 - That `SetTileJson` with only `animloop3` changed shows the switch to players already in the area, without a
   re-enter or a visible rebuild of the tile.
+- That `GetTileID`, `GetTileOrientation` and `GetTileHeight` take the tile's centre in metres, as written above
+  (`nwscript.nss` says only "the tile at location locTile"); if they take the grid coordinate, as the light calls do,
+  use that.
 - That `SetTileJson` keeps the tiles' light colours. If it puts back the set file's, set the lights after it instead
   and call `RecomputeStaticLighting(area)` once.
 - That the lighting recompute after the switch is quick enough for a light switch, in a room and in a large area.

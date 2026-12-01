@@ -64,7 +64,7 @@ class Pack(unittest.TestCase):
                 (repo / pack).mkdir(); [(repo / pack / name).write_bytes(b'') for name in names]
             (repo / library.WRITTEN).write_text(library.record([CHAIR]), encoding='utf-8'); self.assertEqual(library.wrong(repo, [CHAIR]), [])
             (repo / 'srn_placeable' / 'desk.utp').write_bytes(b''); (repo / library.WRITTEN).write_text(library.record([CHAIR, {**CHAIR, 'blueprint': 'desk'}]), encoding='utf-8')
-            self.assertEqual(library.wrong(repo, [CHAIR]), [f'{library.WRITTEN} does not list the blueprints of the library: run envkit library', 'desk.utp is in the placeable pack, though no entry names it'])
+            self.assertEqual(library.wrong(repo, [CHAIR]), [f'{library.WRITTEN} does not list the blueprints of the library: run envkit library', 'desk.utp is in the placeable pack, though no entry names it: add an entry for it or delete it'])
 
     def test_the_table_and_the_pack_are_as_the_library_says(self):
         self.assertEqual(library.wrong(REPO, library.load(REPO / library.PATH))[:5], [])

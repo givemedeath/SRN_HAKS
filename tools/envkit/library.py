@@ -121,5 +121,5 @@ def wrong(repo, entries):
     if sorted(written(repo)) != sorted(entry['blueprint'] for entry in entries):
         out.append(f'{WRITTEN} does not list the blueprints of the library: run envkit library')
     named = {f'{entry["blueprint"]}.utp' for entry in entries}
-    out += [f'{one} is in the placeable pack, though no entry names it' for one in sorted(name for name in packs[0] if name.endswith('.utp') and name not in named)]
+    out += [f'{one} is in the placeable pack, though no entry names it: add an entry for it or delete it' for one in sorted(name for name in packs[0] if name.endswith('.utp') and name not in named)]
     return out
