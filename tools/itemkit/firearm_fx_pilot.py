@@ -56,12 +56,18 @@ CASING_SIZE = .085
 SHOT_TIME = .5
 # The SMG clip kicks six times. Each kick gets a flash and a casing, so the native shot lands on the third.
 # Times are where the hand moves back fastest, the same on every slot.
-KICK_TIMES = {'fire_smg': (.1, .3, .47, .63, .8, .93), **{code: spec['kicks'] for code, spec in pilot.AUTO.items()}}
-# The automatic rifle clips play on the same gun as `fire_rfl`.
-AUTO_STEMS = {'fire_rfl': tuple(pilot.AUTO)}
-# Dual fire: (clip stem, right-hand kicks, left-hand kicks). Each gun is its own model, so each fires on its own hand's
-# kicks. Dual clips are shared by Fit and Large, so they have no `l` slots.
-DUAL = {'fire_pst': ('fire_dpst', (.5,), (.73,)), 'fire_smg': ('fire_dsmg', (.14, .34, .5, .68, .85), (.14, .34, .5, .68, .85))}
+# Bursts and single shots (`pilot.BURSTS`) get one detonate per round.
+SINGLE_BURSTS = {code: spec for code, spec in pilot.BURSTS.items() if spec['source'] not in pilot.DUAL}
+KICK_TIMES = {'fire_smg': (.1, .3, .47, .63, .8, .93), **{code: spec['kicks'] for code, spec in pilot.AUTO.items()},
+              **{code: spec['kicks'] for code, spec in SINGLE_BURSTS.items()}}
+# The automatic, burst and single-shot clips play on the same gun as the fire clip they are built from.
+AUTO_STEMS = {stem: tuple([*(pilot.AUTO if stem == 'fire_rfl' else ()),
+                           *(code for code, spec in SINGLE_BURSTS.items() if pilot.CLIPS[spec['source']] == stem)])
+              for stem in ('fire_rfl', 'fire_pst', 'fire_smg')}
+# Dual fire: (clip stem, right-hand kicks, left-hand kicks) per dual clip. Each gun is its own model, so each fires on
+# its own hand's kicks. Dual clips are shared by Fit and Large, so they have no `l` slots.
+DUAL = {'fire_pst': (('fire_dpst', (.5,), (.73,)), ('fire_dpstb', *pilot.BURSTS['fire_dpstb']['kicks'])),
+        'fire_smg': (('fire_dsmg', (.14, .34, .5, .68, .85), (.14, .34, .5, .68, .85)),)}
 # The stand-in parts that carry each gun's mesh (`pilot.STANDINS`), by hand. Dual fire shows only on stand-ins: the
 # engine refuses a left-hand item beside a ranged weapon.
 STANDIN_PARTS = {'colt': {'left': 'wswss_b_201', 'right': 'wswss_b_204'},
@@ -213,6 +219,17 @@ CHAT = '''if(text=="fstock")StockAttack();
  else if(text=="lburst")Clips("custom11lp","fire_rflb",ANIMATION_LOOPING_CUSTOM11,"rifle burst loop");
  else if(text=="fauto")Attack("xbowshot","fire_rfla","attack xbowshot rifle auto");
  else if(text=="fburst")Attack("xbowshot","fire_rflb","attack xbowshot rifle burst");
+ else if(text=="lrflt")Clips("custom11lp","fire_rflt",ANIMATION_LOOPING_CUSTOM11,"rifle 10-round loop");
+ else if(text=="frflt")Attack("xbowshot","fire_rflt","attack xbowshot rifle 10-round");
+ else if(text=="lpstb")Clips("custom12lp","fire_pstb",ANIMATION_LOOPING_CUSTOM12,"pistol burst loop");
+ else if(text=="fpstb")Attack("throwr","fire_pstb","attack throwr pistol burst");
+ else if(text=="lsmgs")Clips("custom14lp","fire_smgs",ANIMATION_LOOPING_CUSTOM14,"smg single loop");
+ else if(text=="fsmgs")Attack("throwr","fire_smgs","attack throwr smg single");
+ else if(text=="lsmgb")Clips("custom14lp","fire_smgb",ANIMATION_LOOPING_CUSTOM14,"smg burst loop");
+ else if(text=="fsmgb")Attack("throwr","fire_smgb","attack throwr smg burst");
+ else if(text=="lsmgt")Clips("custom14lp","fire_smgt",ANIMATION_LOOPING_CUSTOM14,"smg 10-round loop");
+ else if(text=="fsmgt")Attack("throwr","fire_smgt","attack throwr smg 10-round");
+ else if(text=="ldpstb")Clips("custom13lp","fire_dpstb",ANIMATION_LOOPING_CUSTOM13,"dual pistol burst loop");
  else '''
 
 
@@ -307,12 +324,9 @@ def effect_clips(stem, left=False):
 
     `left` is 'left' or 'right' for a dual stand-in, which plays only the dual clip on that hand's kicks."""
     if left:
-        code, right, kicks = DUAL[stem]
-        return [(code, kicks if left == 'left' else right, list(pilot.SLOTS))]
+        return [(code, kicks if left == 'left' else right, list(pilot.SLOTS)) for code, right, kicks in DUAL[stem]]
     clips = [(each, KICK_TIMES.get(each, (SHOT_TIME,)), slots()) for each in (stem, *AUTO_STEMS.get(stem, ()))]
-    if stem in DUAL:
-        code, kicks, _ = DUAL[stem]
-        clips.append((code, kicks, list(pilot.SLOTS)))
+    clips += [(code, kicks, list(pilot.SLOTS)) for code, kicks, _ in DUAL.get(stem, ())]
     return clips
 
 
@@ -352,6 +366,36 @@ def tagged_gun(text, stem, names, quiet=False, burst_time=BURST_TIME, effects=No
         raise ValueError('Unexpected gun header: ' + root)
     text = text.replace(head, head + 'classification Character\n') if 'classification' not in text else text
     return text.replace(close, nodes + close + '\n\n' + clips.rstrip('\n'))
+
+
+def refreshed_gun(text, stem):
+    """An effect gun already built with `tagged_gun` (or a copy of its clips), brought up to `effect_clips(stem)`.
+
+    Existing clips get the plan's detonate times; missing ones are copied from the gun's own `<stem>_hm` clip, with its
+    emitter list. Guns built outside this pilot (firearm wave 1) take new burst clips this way without a rebuild."""
+    root = re.search(r'(?m)^newmodel (\S+)', text)[1]
+    template = re.search(r'(?ms)^newanim ' + re.escape(stem) + r'_hm ' + re.escape(root) + r'\n.*?^doneanim .*?\n', text)
+    if template is None:
+        raise ValueError(f'{root} has no {stem}_hm clip to copy')
+    template = re.sub(r'(?m)^  event \S+ detonate\n', '', template[0])
+    added = []
+    for code, times, where in effect_clips(stem):
+        for slot in where:
+            name = f'{code}_{slot}'
+            events = ''.join(f'  event {t} detonate\n' for t in times)
+            clip = re.compile(r'(?m)^(newanim ' + re.escape(name) + ' ' + re.escape(root) + r'\n(?:  (?!node )\S.*\n)*?)'
+                              r'((?:  event \S+ detonate\n)*)(  node )')
+            found = clip.search(text)
+            if found:
+                text = text[:found.start(2)] + events + text[found.end(2):]
+                continue
+            block = template.replace(f'{stem}_hm {root}', f'{name} {root}').replace('  node ', events + '  node ', 1)
+            close = 'donemodel ' + root
+            if text.count(close) != 1:
+                raise ValueError('Unexpected gun shape: ' + root)
+            text = text.replace(close, block + close)
+            added.append(name)
+    return text, added
 
 
 def straightened(text, port):

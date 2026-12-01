@@ -241,7 +241,7 @@ Build `output/firearm-fx-pilot-v12-auto`, 2026-11-07. Two new body clips for eve
 | Clip | Rounds | Kicks at | Kick strength |
 |---|---|---|---|
 | `fire_rfla` | Full auto, 10 a second | 0.0 to 0.9 s, every 0.1 s | 35% |
-| `fire_rflb` | Three-round burst, then a pause | 0.4, 0.5, 0.6 s | 50% |
+| `fire_rflb` | Three-round burst, then a pause | 0.4, 0.5, 0.6 s | 50% (rebuilt in 1.9.0, below) |
 
 - **How they're built:** the rifle's single kick goes back from 0.125 s and recovers by 0.5 s (`RIFLE_KICK`). It's
   squeezed into 0.1 s and replayed at each kick time, weakened toward the rest pose. Between kicks the clip holds the
@@ -265,6 +265,34 @@ One Human Female Large actor in robe 020 with the AK-98, recorded from behind at
   look. Damage is still one native shot per attack. Other bodies weren't checked.
 
 Evidence is in `output/firearm-fx-pilot-v12-evidence/` (ignored).
+
+## Bursts and single shots (contract 1.9.0)
+
+User request 2026-12-01: better or new clips for SMG single shot, SMG 3- and 10-round bursts, rifle 3- and 10-round
+bursts, pistol 3-round burst and dual pistol 3-round burst. Their choices: 10-round clips are a fast burst then a
+pause, separate from the looping `fire_rfla`; dual pistols fire the right gun's burst, then the left's; `fire_rflb` is
+rebuilt the same way. Build `output/firearm-burst-v1` (ignored); the clips and timings are in
+[Release 1.9.0](../phenomorpher/README.md#release-190-burst-and-single-shot-fire).
+
+- **Why not `kicked`:** replaying the whole squeezed kick returns the gun fully to rest between rounds, so a fast burst
+  read as separate shots, and the pistol kick (a small bump, then the big one) doesn't squeeze well. `burst_clip`
+  instead moves the upper body toward the fire clip's recoil peak and back once per round, and adds muzzle climb that
+  builds over the burst and settles after it. The SMG's own kick is small (about 4 cm), so its bursts may climb past it
+  (`top` 1.6). The hips and legs hold, so nothing slides.
+- **Keys:** the weight curve is sampled every millisecond and reduced to the fewest keys within 0.004 of it, so a
+  3-round clip has about 15 keys a node and a 10-round clip about 40.
+- **Effect guns:** `effect_clips` now plans the burst clips on every effect gun that can play them, and
+  `refreshed_gun` adds them to a gun built elsewhere. The pilot guns were rebuilt and compiled with `nwnmdlcomp`, as in
+  1.5.0. The wave-1 guns were rebuilt from their compile inputs in the archived item worktree
+  (`itemkit-code-review-worktree-ignored-2026-11-18-v1`, `firearm-wave1-fx/compiled-5/converted`, hashes checked against
+  its `native-compile.json`) and compiled with the client's `compilemodel` (`tools/phenotypes/native_compile.py`).
+  Their binaries hold the new clip names and exactly one `detonate` per planned round.
+- **Reproducibility:** a pilot build of 1.8.0 reproduced the shipped `a_ba_custom` to within 1e-5 on every key (the
+  ready stances of non-Human bodies differ in the last digit), and its guns decompile to the shipped text. 1.9.0 ships
+  the build's new clips spliced into the 1.8.0 file, so every other clip keeps its bytes.
+- **New chat commands** in the pilot module: `lrflt`/`frflt`, `lpstb`/`fpstb`, `lsmgs`/`fsmgs`, `lsmgb`/`fsmgb`,
+  `lsmgt`/`fsmgt` (loop / native attack) and `ldpstb` (dual loop, with `spistol`).
+- **Not seen in the client yet.** The desk check (README) covers poses, rest, feet and events only.
 
 ## Gate 6: coverage and cost
 

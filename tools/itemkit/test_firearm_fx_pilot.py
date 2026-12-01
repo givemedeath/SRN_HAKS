@@ -104,16 +104,31 @@ class TaggedGun(unittest.TestCase):
         self.assertNotIn('fire_dpst_hfl', pistol)
         left = dict(re.findall(r'(?ms)^newanim (\S+) wbwsl_b_051\n(.*?)^doneanim',
                                fx.tagged_gun(GUN, 'fire_pst', 'replaced', effects=nodes, left='left')))
-        self.assertEqual(sorted(left), sorted(f'fire_dpst_{slot}' for slot in fx.pilot.SLOTS))
+        self.assertEqual(sorted(left), sorted(f'{code}_{slot}' for code in ('fire_dpst', 'fire_dpstb') for slot in fx.pilot.SLOTS))
         self.assertEqual(re.findall(r'event (\S+) detonate', left['fire_dpst_tf']), ['0.73'])
         right = fx.tagged_gun(GUN, 'fire_pst', 'replaced', effects=nodes, left='right')
         self.assertIn('event 0.5 detonate', right)
         self.assertNotIn('newanim fire_pst_', right)
         rifle = dict(re.findall(r'(?ms)^newanim (\S+) wbwsl_b_051\n(.*?)^doneanim', fx.tagged_gun(GUN, 'fire_rfl', 'replaced', effects=nodes)))
-        self.assertEqual(len(rifle), 15 * 3)
+        self.assertEqual(len(rifle), 15 * 4)
         self.assertEqual(re.findall(r'event (\S+) detonate', rifle['fire_rfl_hm']), [str(fx.SHOT_TIME)])
         self.assertEqual(len(re.findall('detonate', rifle['fire_rfla_tfl'])), 10)
-        self.assertEqual(re.findall(r'event (\S+) detonate', rifle['fire_rflb_hm']), ['0.4', '0.5', '0.6'])
+        self.assertEqual(re.findall(r'event (\S+) detonate', rifle['fire_rflb_hm']), ['0.42', '0.5', '0.58'])
+        self.assertEqual(len(re.findall('detonate', rifle['fire_rflt_hfl'])), 10)
+        # 1.9.0: pistol and SMG bursts and the SMG single shot fire once per round, each with a round on the shot.
+        guns = {stem: dict(re.findall(r'(?ms)^newanim (\S+) wbwsl_b_051\n(.*?)^doneanim',
+                                      fx.tagged_gun(GUN, stem, 'replaced', effects=nodes))) for stem in ('fire_pst', 'fire_smg')}
+        for stem, code, count in (('fire_pst', 'fire_pstb', 3), ('fire_smg', 'fire_smgs', 1), ('fire_smg', 'fire_smgb', 3),
+                                  ('fire_smg', 'fire_smgt', 10)):
+            for slot in fx.slots():
+                times = [float(t) for t in re.findall(r'event (\S+) detonate', guns[stem][f'{code}_{slot}'])]
+                self.assertEqual(len(times), count, code)
+                self.assertIn(fx.SHOT_TIME, times, code)
+        self.assertEqual(re.findall(r'event (\S+) detonate', guns['fire_pst']['fire_dpstb_hm']), ['0.44', '0.5', '0.56'])
+        self.assertNotIn('fire_dpstb_hfl', guns['fire_pst'])
+        left = dict(re.findall(r'(?ms)^newanim (\S+) wbwsl_b_051\n(.*?)^doneanim',
+                               fx.tagged_gun(GUN, 'fire_pst', 'replaced', effects=nodes, left='left')))
+        self.assertEqual(re.findall(r'event (\S+) detonate', left['fire_dpstb_of']), ['0.67', '0.73', '0.79'])
 
     def test_tumbling_sheet_has_sixteen_turning_frames(self):
         import tempfile

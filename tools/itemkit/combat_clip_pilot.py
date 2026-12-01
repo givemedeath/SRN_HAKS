@@ -54,8 +54,29 @@ RECOIL_DELAY = {'custom11lp': .37, 'custom19lp': .37}
 # is squeezed into `span` and played at `scale`, and one kick sits at 0.5 s for the engine's shot. `fire_rfla` is full
 # auto at 10 rounds a second and `fire_rflb` a three-round burst. Both loop.
 RIFLE_KICK = (.125, .5)
-AUTO = {'fire_rfla': {'kicks': tuple(round(.1 * i, 2) for i in range(10)), 'span': .1, 'scale': .35},
-        'fire_rflb': {'kicks': (.4, .5, .6), 'span': .1, 'scale': .5}}
+AUTO = {'fire_rfla': {'kicks': tuple(round(.1 * i, 2) for i in range(10)), 'span': .1, 'scale': .35}}
+# Bursts and single shots (contract 1.9.0). Each is the fire clip's first pose, pushed toward its recoil peak once per
+# round: back over `rise` seconds, home over `recover`, at `scale` of the peak. Each round also leaves `climb` of the
+# peak behind (muzzle climb, at most `cap`), which settles home over `settle` after the last round. The pose goes at
+# most `top` of the way to the peak; the SMG's own kick is small, so its bursts climb past it. The hips and legs
+# hold the first pose, so the feet stay put. Every burst has a round at 0.5 s for the engine's shot and ends at rest.
+# `peak` is the time of the hand's largest recoil in the solved, unshifted clip, the same on every slot (measured on
+# Human, Dwarf, Orc and Troll). Dual clips have a peak per hand, and the body follows whichever hand is firing.
+# 10-round bursts fire at the gun's cyclic rate (rifle 12.5, SMG 16 rounds a second), then hold until the next attack.
+# Dual pistols fire the right gun's burst, then the left's 0.23 s later, as `fire_dpst` does with one round.
+BURST_FALL = {'rise': .025, 'recover': .12, 'settle': .3, 'cap': .6, 'top': 1.}
+BURSTS = {'fire_rflb': {'source': 'custom11lp', 'peak': .2, 'kicks': (.42, .5, .58), 'scale': .6, 'climb': .15},
+          'fire_rflt': {'source': 'custom11lp', 'peak': .2, 'kicks': tuple(round(.02 + .08 * i, 3) for i in range(10)),
+                        'scale': .5, 'climb': .06, 'settle': .2, 'cap': .35},
+          'fire_pstb': {'source': 'custom12lp', 'peak': .635, 'kicks': (.44, .5, .56), 'scale': .45, 'climb': .1},
+          'fire_smgs': {'source': 'custom14lp', 'peak': .17, 'kicks': (.5,), 'scale': 1., 'climb': 0., 'rise': .07,
+                        'recover': .13},
+          'fire_smgb': {'source': 'custom14lp', 'peak': .17, 'kicks': (.4375, .5, .5625), 'scale': 1., 'climb': .25,
+                        'top': 1.6},
+          'fire_smgt': {'source': 'custom14lp', 'peak': .17, 'kicks': tuple(.0625 * i for i in range(1, 11)),
+                        'scale': .9, 'climb': .12, 'top': 1.6},
+          'fire_dpstb': {'source': 'custom13lp', 'peak': (.6, .8), 'kicks': ((.44, .5, .56), (.67, .73, .79)),
+                         'scale': .45, 'climb': .1, 'settle': .17}}
 # Stock `xbowrdy` breathing and weight shift is laid over the hold on these nodes. The arms ride on the torso.
 SWAY = ('pelvis_g', 'torso_g', 'neck_g', 'head_g')
 LEGS = (('lthigh_g', 'lshin_g', 'lfoot_g'), ('rthigh_g', 'rshin_g', 'rfoot_g'))
@@ -398,6 +419,84 @@ def kicked(clip, window, kicks, span, scale):
     return {**clip, 'nodes': nodes}
 
 
+HELD = ('rootdummy', 'pelvis_g', *(node for leg in LEGS for node in leg))
+RIGHT_SIDE = ('rshould_g', *RIGHT_ARM, 'rforearm', 'rhand')
+LEFT_SIDE = ('lshould_g', *ARM, 'lforearm', 'lhand')
+
+
+def burst_weight(kicks, scale, climb, rise=BURST_FALL['rise'], recover=BURST_FALL['recover'], settle=BURST_FALL['settle'],
+                 cap=BURST_FALL['cap'], top=BURST_FALL['top'], step=.001):
+    """Sample times and how far toward the recoil peak the pose sits at each, for one gun's rounds."""
+    times = np.round(np.arange(0., 1. + step / 2, step), 6)
+    kicks = np.array(kicks, float)[:, None]
+    up = np.clip((times - kicks) / rise, 0., 1.)
+    down = np.clip(1. - (times - kicks - rise) / recover, 0., 1.)
+    round_ = np.where(times < kicks + rise, up, down).max(axis=0) * (times >= kicks.min())
+    carry = np.minimum(climb * up.sum(axis=0), cap)
+    carry *= np.clip(1. - (times - kicks.max() - rise) / settle, 0., 1.)
+    return times, np.minimum(top, scale * round_ + carry)
+
+
+def key_times(times, weights, tolerance=.004):
+    """The fewest sample times whose straight segments stay within `tolerance` of the weight curve (Douglas-Peucker)."""
+    keep, stack = {0, len(times) - 1}, [(0, len(times) - 1)]
+    while stack:
+        a, b = stack.pop()
+        if b - a < 2:
+            continue
+        line = weights[a] + (weights[b] - weights[a]) * (times[a + 1:b] - times[a]) / (times[b] - times[a])
+        worst = int(np.argmax(np.abs(weights[a + 1:b] - line)))
+        if abs(weights[a + 1 + worst] - line[worst]) > tolerance:
+            keep.add(a + 1 + worst)
+            stack += [(a, a + 1 + worst), (a + 1 + worst, b)]
+    return sorted(keep)
+
+
+def burst_clip(clip, peak, kicks, scale, climb, **fall):
+    """A one-second burst from a solved clip: its first pose pushed toward the pose at `peak` once per round.
+
+    A dual clip gives `peak` and `kicks` per hand (right, left). Each arm follows its own hand's rounds, the rest of the
+    upper body whichever hand fires, and the hips and legs hold the first pose. No events."""
+    dual = isinstance(peak, tuple)
+    peaks, rounds = (peak, kicks) if dual else ((peak,), (kicks,))
+    curves = [burst_weight(k, scale, climb, **fall) for k in rounds]
+    times = curves[0][0]
+    weights = [w for _, w in curves]
+    body = np.max(weights, axis=0)
+    chosen = sorted(set().union(*(key_times(times, w) for w in (*weights, body))))
+    def follows(node):
+        if dual and node in RIGHT_SIDE:
+            return peaks[0], weights[0]
+        if dual and node in LEFT_SIDE:
+            return peaks[1], weights[1]
+        return peaks[0], body
+    nodes = {}
+    for node, keys in clip['nodes'].items():
+        moved = {}
+        for kind, rows in keys.items():
+            rotation = kind == 'orientation'
+            source = {'times': rows[:, 0], 'values': quaternions(rows) if rotation else rows[:, 1:4]}
+            rest = np.asarray(value(source, 0., rotation), float)
+            at, weight = follows(node)
+            top = np.asarray(value(source, at, rotation), float)
+            if rotation and top @ rest < 0:
+                top = -top
+            if node in HELD or np.allclose(top, rest, atol=1e-6):
+                rows_out = [[0., *rest], [1., *rest]]
+            else:
+                rows_out = [[times[i], *(rest + weight[i] * (top - rest))] for i in chosen]
+            out = []
+            for row in rows_out:
+                pose = np.array(row[1:])
+                if rotation:
+                    out.append(axis_row(float(row[0]), quaternion_matrix(pose / np.linalg.norm(pose))))
+                else:
+                    out.append([float(row[0]), *pose])
+            moved[kind] = np.array(out)
+        nodes[node] = moved
+    return {**clip, 'length': 1., 'events': [], 'nodes': nodes}
+
+
 def rest_clip(clip):
     """One-second hold of a clip's first pose, with no events."""
     held = {node: {kind: np.array([[0., *rows[0, 1:]], [1., *rows[0, 1:]]]) for kind, rows in keys.items()}
@@ -502,6 +601,13 @@ def ready_blocks(name, slot, suffix, solved, tree, stock, scale, drifts, root):
     return [clip_text(f'{code}_{slot}{suffix}', 'a_ba_custom', stance, tree)]
 
 
+def burst_blocks(name, slot, suffix, clip, tree):
+    """The burst clips built from one solved fire clip (BURSTS), for one slot."""
+    return [clip_text(f'{code}_{slot}{suffix}', 'a_ba_custom',
+                      burst_clip(clip, **{k: v for k, v in spec.items() if k != 'source'}), tree)
+            for code, spec in BURSTS.items() if spec['source'] == name]
+
+
 def stage_animation(hak, stock_dir, source_dir, body, weapons, stance):
     custom = (stock_dir / 'a_ba_custom.mdl').read_text(encoding='cp1252')
     tree = probe.stock_clip_tree(custom, 'a_ba_custom')
@@ -536,6 +642,7 @@ def stage_animation(hak, stock_dir, source_dir, body, weapons, stance):
                 raw = level_rifle(level_rifle(raw, correction), correction, 'lhand_g')
             if name not in TWO_HANDED:
                 blocks.append(clip_text(label, 'a_ba_custom', raw, tree))
+                blocks += burst_blocks(name, slot, '', raw, tree)
                 row['handGapMetres'] = {'fit': hand_gap(roots[0], raw), 'large': hand_gap(roots[1], raw)}
                 records.append(row)
                 continue
@@ -546,6 +653,7 @@ def stage_animation(hak, stock_dir, source_dir, body, weapons, stance):
             if code == 'fire_rfl':
                 blocks += [clip_text(f'{auto}_{slot}', 'a_ba_custom', kicked(solved, RIFLE_KICK, **spec), tree)
                            for auto, spec in AUTO.items()]
+            blocks += burst_blocks(name, slot, '', solved, tree)
             blocks += ready_blocks(name, slot, '', solved, tree, stance, binds[0][2] / stock_bind[2], drifts, roots[0])
             row['fit'] = fit_errors(solved, raw, roots[0], marks)
             if sex == 'f':
@@ -555,6 +663,7 @@ def stage_animation(hak, stock_dir, source_dir, body, weapons, stance):
                 if code == 'fire_rfl':
                     blocks += [clip_text(f'{auto}_{slot}l', 'a_ba_custom', kicked(large, RIFLE_KICK, **spec), tree)
                                for auto, spec in AUTO.items()]
+                blocks += burst_blocks(name, slot, 'l', large, tree)
                 blocks += ready_blocks(name, slot, 'l', large, tree, stance, binds[1][2] / stock_bind[2], drifts, roots[1])
                 row['large'] = fit_errors(large, wide, roots[1], marks)
             else:
@@ -572,7 +681,7 @@ string SlotOf(object a){
  int t=GetAppearanceType(a);string race="h";if(t==15101)race="d";if(t==15102)race="e";if(t==15103)race="o";if(t==15104)race="t";
  return race+(GetGender(a)==GENDER_FEMALE?"f":"m");}
 string ClipSlot(object a,string code){
- int shared=code=="fire_dpst"||code=="fire_dsmg"||code=="reload_dual"||code=="throw_gren";
+ int shared=code=="fire_dpst"||code=="fire_dpstb"||code=="fire_dsmg"||code=="reload_dual"||code=="throw_gren";
  string large=!shared&&GetGender(a)==GENDER_FEMALE&&GetPhenoType(a)==2?"l":"";
  return SlotOf(a)+large;}
 void Map(object a,string stock,string code){

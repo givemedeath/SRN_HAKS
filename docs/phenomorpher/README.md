@@ -9,6 +9,7 @@ Version 1.5.0 adds firearm effects and fixes the crossbow carry (see [Release 1.
 Version 1.6.0 publishes the c8 Human lock: new necks and a shorter female neck (see [Release 1.6.0](#release-160-the-c8-human-necks)).
 Version 1.7.0 puts the c8 neck on the other races and resizes 56 race library heads (see [Release 1.7.0](#release-170-the-c8-neck-on-every-race)).
 Version 1.8.0 rebuilds the pistol and SMG stance clips so they hold the aim instead of firing (see [Release 1.8.0](#release-180-pistol-and-smg-stances-hold-the-aim)).
+Version 1.9.0 adds burst and single-shot fire clips for the rifle, pistol, SMG and dual pistols (see [Release 1.9.0](#release-190-burst-and-single-shot-fire)).
 Use [game-ready-assets.json](game-ready-assets.json) as the current resource and
 target contract. Previous Human delivery manifests remain historical records.
 
@@ -16,6 +17,57 @@ The user approved these shapes and requested publication on 2026-10-13 after
 the final client and clothing checks. That release changed resource routing and
 skin/material defaults; it did not reshape any approved body or change its rig.
 The selected female posture is **hips level + original upper lean/breathing**.
+
+## Release 1.9.0: burst and single-shot fire
+
+The user asked for better or new clips for SMG single shot, SMG 3- and 10-round bursts, rifle 3- and 10-round bursts,
+pistol 3-round burst and dual pistol 3-round burst (2026-12-01). They chose a fast burst followed by a pause for the
+10-round clips (not the looping `fire_rfla`), the right gun's burst then the left's for dual pistols, and a rebuild of
+the existing rifle 3-round `fire_rflb`.
+
+* **`srn_body/a_ba_custom.mdl`** adds 85 clips and rebuilds the 15 `fire_rflb` clips (`combat_clip_pilot.BURSTS`):
+
+  | Clip | Rounds | Rounds at (s) | Slots |
+  |---|---|---|---|
+  | `fire_rflb` | Rifle 3-round burst (rebuilt) | 0.42, 0.5, 0.58 | 15 |
+  | `fire_rflt` | Rifle 10-round burst, 12.5 a second | 0.02 to 0.74, every 0.08 | 15 |
+  | `fire_pstb` | Pistol 3-round burst | 0.44, 0.5, 0.56 | 15 |
+  | `fire_smgs` | SMG single shot | 0.5 | 15 |
+  | `fire_smgb` | SMG 3-round burst | 0.4375, 0.5, 0.5625 | 15 |
+  | `fire_smgt` | SMG 10-round burst, 16 a second | 0.0625 to 0.625, every 0.0625 | 15 |
+  | `fire_dpstb` | Dual pistol 3-round bursts: right gun, then left | Right 0.44, 0.5, 0.56; left 0.67, 0.73, 0.79 | 10 (shared) |
+
+* **How they're built:** each clip holds the fire clip's first pose (the stance pose) and pushes the upper body toward
+  that clip's own recoil peak once per round: back in 0.025 s, home over 0.12 s. Each round also leaves part of the
+  kick behind (muzzle climb), which settles home over the last 0.17 to 0.3 s. The hips and legs hold the first pose, so
+  the feet never move. No events; every clip is 1 s long and starts and ends on the stance pose. Each has a round at
+  0.5 s, where the engine fires the native shot. In the dual clip each arm follows its own gun's rounds.
+* **Desk check** (Human male, Human female Fit and Large, Dwarf male, Troll male): every clip returns to the first pose
+  (0.00 cm in the torso frame) with no foot travel and no events. Right-hand recoil per round, Human male: rifle 3-round
+  5.6, 6.7, 7.5 cm (the single `fire_rfl` kick is 7.5); rifle 10-round climbs from 4.1 to 6.3; pistol 3-round 8.6,
+  10.2, 11.9 (the single kick is 16); SMG single shot 3.9 (as one `fire_smg` kick); SMG 3-round up to 6.1; SMG 10-round
+  up to 5.8; dual pistols 8.1 to 11.3 right and 7.9 to 10.8 left. How they read in the client is a person's call.
+* Every other clip, including `fire_rfla`, `fire_smg` and the stances, is byte-identical to 1.8.0. Sizes: 4,240,516 ->
+  5,071,558 bytes, 238 -> 323 clips.
+* **Effect guns (`srn_weapon`):** the nine effect guns get one `detonate` per round on each new clip they can play
+  (`firearm_fx_pilot.effect_clips`, `refreshed_gun`): Colt L36 (both colours), Predator, Fichetti and Pulsar take
+  `fire_pstb` and `fire_dpstb`; Ingram and MP-5 TX take `fire_smgs`, `fire_smgb` and `fire_smgt`; AK-98 and AK-97
+  take `fire_rflt` and the new `fire_rflb` times. The Defiance (shotgun) is unchanged. The wave-1 guns were rebuilt
+  from their archived compile inputs and compiled with the client's `compilemodel`, as they were published.
+  Hashes are in `docs/items/approved-weapons-v1.json` and the combat release manifest.
+* **SR_NWN:** map the new names like the clips they come from (`xbowshot` for rifle clips, `throwr` for pistol and
+  SMG clips). `fire_dpstb` is shared by Fit and Large, so `ClipSlot` must treat it like `fire_dpst`
+  ([handoff](firearm-clips-handoff.md)).
+* `tools/armorkit/seam-contract.json` (version 7) is not re-measured here and still names the 1.8.0 `a_ba_custom`.
+  A re-measure on 1.9.0 (2026-12-01) adds no larger bend, but the new clips spend most of their frames near the
+  stance pose, so they pull the percentiles down: knee p95 -4.0 to -6.1 degrees, waist p95 -2.0 to -2.5, other p95
+  and p99 within -3.4 and +2.8, and the waist minimum overlap falls by 5.7 to 21.5 mm (neck 1.2 to 3.3 mm). Adopting
+  it would loosen seams armorkit relies on; whether to adopt it, or to sample only clips with new motion, is
+  armorkit's call.
+
+Rollback is contract 1.8.0: restore `srn_body/a_ba_custom.mdl` (`df485cc8…`, 4,240,516 bytes), this contract, the pin
+in `runtime_rules.py`, the nine effect guns and their rows in `docs/items/approved-weapons-v1.json` and the release
+manifest.
 
 ## Release 1.8.0: pistol and SMG stances hold the aim
 
