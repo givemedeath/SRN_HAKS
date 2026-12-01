@@ -33,13 +33,14 @@ kick every second. The user asked for stances that read as a held aim.
   clip's rest pose in the torso frame (0.0 cm, 0.0 degrees), where `fire_pst` moves it 13 to 21 cm and `fire_smg` 4 to
   6.5 cm. The breathing moves the hand 6.3 cm (pistol, Human) and 3.1 cm (SMG) in the world, against 4.5 cm for the
   rifle stance. Foot drift is 0. How the stance reads in the client is still a person's call.
-* `tools/armorkit/seam-contract.json` (version 6) is not re-measured here and still names the 1.7.0 `a_ba_custom`.
-  A re-measure on 1.8.0 (2026-11-30) moves bend statistics because the stances now hold the aim: knee p95 up to
-  +1.7 degrees, waist p95 +0.2 to +0.4, other p95 and p99 under 1 degree, shoulder median about -3; the waist minimum
-  overlap rises up to 4 mm and the neck's under 1 mm. Whether to adopt it as version 7 is armorkit's call.
+* `tools/armorkit/seam-contract.json` is re-measured on 1.8.0 as version 7 (user approval 2026-12-01). No body
+  model changes; the bend statistics move because the stances now hold the aim: knee p95 up to +1.7 degrees, waist
+  p95 +0.1 to +0.4, other p95 and p99 under 1 degree, shoulder median about -3; the waist minimum overlap rises up to
+  4 mm and the neck's under 1 mm. See [seam-contract version 7](../armorkit/seam-contract.md).
 
-Rollback is contract 1.7.0: restore `srn_body/a_ba_custom.mdl` (`71e091a8…`, 4,541,847 bytes), this contract and the
-pin in `runtime_rules.py`.
+Rollback is contract 1.7.0: restore `srn_body/a_ba_custom.mdl` (`71e091a8…`, 4,541,847 bytes), this contract, the
+pin in `runtime_rules.py`, `tools/armorkit/seam-contract.json` and the seam contract version (6) in
+`tools/armorkit/measure.py` and `test_seams.py`.
 
 ## Release 1.7.0: the c8 neck on every race
 

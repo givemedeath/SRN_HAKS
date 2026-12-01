@@ -256,6 +256,27 @@ every body's planes and rings to the models in `srn_body`, and its animation mod
 sampled from, as they did for the Human pair: a changed body model of any of the 20 now asks for a new
 measurement.
 
+## Version 7 (2026-12-01)
+
+Re-measured on contract 1.8.0 ([release notes](../phenomorpher/README.md)), where `ready_pst` and `ready_smg` hold the
+aim instead of replaying the fire clip's kick. No body model changes: only the `a_ba_custom` source hash and the bend
+statistics sampled from the clips move, with the minimum overlaps that follow from them. Every plane, ring, end and
+rule is the version 6 number. Ranges over the 20 bodies (degrees; overlap in mm):
+
+| Joint | Median | p95 | p99 | Minimum overlap |
+|---|---|---|---|---|
+| neck | -0.3 | +0.1 to +0.3 | +0.1 to +0.4 | +0.1 to +0.7 |
+| shoulder | -3.1 to -1.7 | +0.1 to +0.2 | +0.2 to +0.6 | |
+| elbow | +0.6 to +1.0 | -0.4 to -0.1 | +0.1 to +0.6 | |
+| wrist | +0.1 | +0.1 to +0.5 | +0.1 to +0.5 | |
+| waist | +0.1 | +0.1 to +0.4 | +0.2 to +0.6 | +0.3 to +4.0 |
+| hip | | +0.4 to +0.7 | +0.2 to +0.7 | |
+| knee | -0.4 to -0.3 | +0.4 to +1.7 | +0.1 to +0.9 | |
+| ankle | | | +0.1 to +0.6 | |
+
+Blank cells did not change. Outfits baked on version 6 are not refitted here; whether any needs a rebake is
+armorkit's call.
+
 ## Version 6 (2026-11-27)
 
 Re-measured on the c8 race necks (contract 1.7.0, [race-necks-c8](../phenomorpher/race-necks-c8.md)). Only the neck
