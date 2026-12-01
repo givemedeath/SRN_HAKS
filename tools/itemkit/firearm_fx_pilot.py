@@ -63,7 +63,7 @@ KICK_TIMES = {'fire_smg': (.1, .3, .47, .63, .8, .93), **{code: spec['kicks'] fo
 # The automatic, burst and single-shot clips play on the same gun as the fire clip they are built from.
 AUTO_STEMS = {stem: tuple([*(pilot.AUTO if stem == 'fire_rfl' else ()),
                            *(code for code, spec in SINGLE_BURSTS.items() if pilot.CLIPS[spec['source']] == stem)])
-              for stem in ('fire_rfl', 'fire_pst', 'fire_smg')}
+              for stem in {'fire_rfl', *(pilot.CLIPS[spec['source']] for spec in SINGLE_BURSTS.values())}}
 # Dual fire: (clip stem, right-hand kicks, left-hand kicks) per dual clip. Each gun is its own model, so each fires on
 # its own hand's kicks. Dual clips are shared by Fit and Large, so they have no `l` slots.
 DUAL = {'fire_pst': (('fire_dpst', (.5,), (.73,)), ('fire_dpstb', *pilot.BURSTS['fire_dpstb']['kicks'])),
@@ -322,7 +322,8 @@ def tumbling_sheet(source, target):
 def effect_clips(stem, left=False):
     """(clip stem, detonate times, slots) for each clip a gun with effects plays.
 
-    `left` is 'left' or 'right' for a dual stand-in, which plays only the dual clip on that hand's kicks."""
+    `left` is 'left' or 'right' for a dual stand-in, which plays only its stem's dual clips (`DUAL`), on that hand's
+    kicks."""
     if left:
         return [(code, kicks if left == 'left' else right, list(pilot.SLOTS)) for code, right, kicks in DUAL[stem]]
     clips = [(each, KICK_TIMES.get(each, (SHOT_TIME,)), slots()) for each in (stem, *AUTO_STEMS.get(stem, ()))]

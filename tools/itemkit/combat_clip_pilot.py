@@ -4,8 +4,11 @@ Takes rifle, reload, grenade and shotgun clips from the old male and female ASCI
 models, keeps their rotations, rescales the root and drops everything else. Two-handed
 clips then level the rifle and solve the left arm onto its fore-end per body. Every slot
 gets `<action>_<weapon>_<slot>` names, and scripts map them with `ReplaceObjectAnimation`.
-Output goes to ignored `output/`. Its `a_ba_custom.mdl` is what `srn_body` ships, so a change to a clip means copying the new build there
-and updating the contract and the hash pin in `runtime_rules.py`. The test module, chat commands and stand-ins stay private to this pilot.
+Output goes to ignored `output/`. Its `a_ba_custom.mdl` is the source of what `srn_body` ships, so a change to a clip
+means shipping it there and updating the contract and the hash pin in `runtime_rules.py`. A rebuild matches the shipped
+file only to about 1e-5 (non-Human stances differ in the last digit), so copying a whole build (`firearm_fx_pilot
+--ship`) touches every clip: since 1.9.0 the changed clips are spliced into the shipped file instead, leaving the rest
+byte-identical. The test module, chat commands and stand-ins stay private to this pilot.
 """
 import argparse
 import hashlib

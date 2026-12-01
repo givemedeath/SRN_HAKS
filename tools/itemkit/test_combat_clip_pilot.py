@@ -132,7 +132,8 @@ class Retarget(unittest.TestCase):
         # 1.9.0: every burst starts and ends on the fire clip's first pose, with no events and the hips and legs held.
         text = (pilot.REPO / 'srn_body' / 'a_ba_custom.mdl').read_text(encoding='cp1252')
         for code, spec in pilot.BURSTS.items():
-            for slot in pilot.SLOTS:
+            large = [] if spec['source'] in pilot.DUAL else [s + 'l' for s in pilot.SLOTS if s.endswith('f')]
+            for slot in (*pilot.SLOTS, *large):
                 clip = pilot.read_clip(text, f'{code}_{slot}')
                 self.assertEqual((clip['events'], clip['length']), ([], 1.), code)
                 for node, keys in clip['nodes'].items():

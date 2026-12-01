@@ -129,6 +129,19 @@ class TaggedGun(unittest.TestCase):
         left = dict(re.findall(r'(?ms)^newanim (\S+) wbwsl_b_051\n(.*?)^doneanim',
                                fx.tagged_gun(GUN, 'fire_pst', 'replaced', effects=nodes, left='left')))
         self.assertEqual(re.findall(r'event (\S+) detonate', left['fire_dpstb_of']), ['0.67', '0.73', '0.79'])
+        # A gun built before the bursts (as firearm wave 1 was) comes up to the current plan: new clips copied from its
+        # own template, old ones retimed, every other clip untouched.
+        for stem in ('fire_rfl', 'fire_smg', 'fire_pst'):
+            built = fx.tagged_gun(GUN, stem, 'replaced', True, fx.BURST_TIME, nodes)
+            older = re.sub(r'(?ms)^newanim fire_(?:rflt|pstb|smgs|smgb|smgt|dpstb)_\S+ wbwsl_b_051\n.*?^doneanim \S+ wbwsl_b_051\n\n?',
+                           '', built)
+            older = re.sub(r'(?m)^(newanim fire_rflb_\S+ wbwsl_b_051\n(?:  (?!event).*\n)*)((?:  event \S+ detonate\n)+)',
+                           lambda m: m[1] + '  event 0.4 detonate\n', older)
+            refreshed, added = fx.refreshed_gun(older, stem)
+            clips = lambda t: dict(re.findall(r'(?ms)^newanim (\S+) wbwsl_b_051\n(.*?)^doneanim', t))
+            self.assertEqual(clips(refreshed), clips(built), stem)
+            self.assertEqual(len(added), {'fire_rfl': 15, 'fire_smg': 45, 'fire_pst': 25}[stem])
+            self.assertEqual(fx.refreshed_gun(refreshed, stem), (refreshed, []))
 
     def test_tumbling_sheet_has_sixteen_turning_frames(self):
         import tempfile
