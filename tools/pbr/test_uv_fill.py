@@ -127,6 +127,11 @@ endnode
         text, changed = uv_fill.fill(flat, 'wood', 'box')
         self.assertEqual(changed, ['dot']); self.assertEqual(tvert_rows(text, 1), [(0, 0)])
 
+    def test_a_walkmesh_is_left_alone(self):
+        walk = MODEL.replace('node trimesh plain', 'node aabb plain').split('node trimesh mapped')[0]
+        text, changed = uv_fill.fill(walk, 'jr_tube', 'box')
+        self.assertEqual((text, changed), (walk, []))
+
     def test_pin_point_is_a_quiet_texel_of_the_median_colour(self):
         picture = Image.new('RGB', (8, 8), (200, 10, 10))
         for x in range(4, 8):

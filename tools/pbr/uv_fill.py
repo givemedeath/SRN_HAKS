@@ -25,7 +25,7 @@ from pathlib import Path
 
 import numpy as np
 
-MESHES = ('trimesh', 'skin', 'danglymesh', 'aabb')
+MESHES = ('trimesh', 'skin', 'danglymesh')  # not aabb: a walkmesh is never drawn (review of PR 220)
 NAMED = ('bitmap', 'texture0', 'materialname')  # as tools.pbr.check (and the client) look a mesh's texture up
 PIN_SPAN = 0.25  # texels across the triangle a pinned face takes
 

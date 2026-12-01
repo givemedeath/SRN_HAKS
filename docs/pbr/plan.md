@@ -241,7 +241,7 @@ This follow-up builds the real surfaces among them and records the rest.
   - pin: `cqblack01` (`cqbship01`, `cqbship02`, `cqtruck02`, `cqtruck04`), `lndspdr01`-`05` (`jzc_lndspd01`-`05`),
     `outriderhull` (`plc_freighter`), `pkt_beer` (`pkt_chope02`).
 - **Materials**, generated tier (`upscale`, de-light 0.6, `before: 6a3e82ec5`):
-  - `docs/pbr/followup-placeables-materials.json`: 19 textures into `srn_plc_pbr`, recorded in its bases.
+  - `docs/pbr/followup-placeables-materials.json`: 18 textures into `srn_plc_pbr`, recorded in its bases.
   - `docs/pbr/followup-zsf01-materials.json`: 10 `zsf01_*` textures into `srn_t_zsf01` (`tilekit apply`).
   - `docs/pbr/followup-shp02-materials.json`: `01clgt1a`, `01wblk3c`, `cor_engine`, `viande` into `srn_t_shp02`.
 - **Left flat, with the reason**:
@@ -279,6 +279,9 @@ This follow-up builds the real surfaces among them and records the rest.
   coordinates) and drew plain white (user, 2026-12-01). They now draw `glass`, the amber glass the freighter's canopy
   uses, at mesh alpha 0.5, box-projected by `uv_fill` and tiled four times smaller so its ripples read as glass
   (`output/pbr/followup/review-speeders2`, `review-speeders3`).
+- A review of PR 220 counted 60 `zsf01_rock3` meshes and one `wood` mesh in the zsf01 tiles without coordinates.
+  The 60 (`frame_toparch_*`) are empty, with no vertices or faces, and the `wood` one is `zsf01_f05_01`'s walkmesh
+  (`node aabb`): the client draws none of them, so none needs coordinates. `uv_fill` now leaves walkmeshes alone.
 
 ## Phases
 
