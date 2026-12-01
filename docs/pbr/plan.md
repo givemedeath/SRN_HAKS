@@ -271,6 +271,10 @@ This follow-up builds the real surfaces among them and records the rest.
   tangent probe (`tools.pbr.tangent_probe --night`, `output/pbr/followup/night-probe`) of `jzc_lndspd01` and
   `pkt_chope02` (pinned) and `jr_payphone` (boxed), without and with the maps, four sides each: no black, speckled or
   flipped faces.
+- After each pinned face got its own coordinates: a client review of the 11 pinned models (the four `cq` ships and
+  trucks, `jzc_lndspd01`-`05`, `plc_freighter`, `pkt_chope02`; groups of the follow-up review spec, day and night,
+  `output/pbr/followup/review-pinned`): plain atlas colours, no black, speckled or flipped faces. The freighter's dark
+  top panel is in its picture and showed the same before.
 
 ## Phases
 
