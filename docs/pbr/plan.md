@@ -231,7 +231,8 @@ This follow-up builds the real surfaces among them and records the rest.
   otherwise show it mirrored (the -x, +y and -z sides), so no side is mirrored and tangents keep one handedness. An
   atlas gets, on every face, a triangle a quarter texel across at one opaque, quiet texel of its median colour, 8
   texels from the edges (an eighth of the side on a picture under 64 texels):
-  the mesh keeps a plain colour of the atlas, and its faces keep an area in the picture for their tangents. A mesh
+  the mesh keeps a plain colour of the atlas, and its faces keep an area in the picture for their tangents. Each face takes its own three coordinates, so
+  faces sharing a corner do not share a render vertex and average tangents that point opposite ways (review of PR 220). A mesh
   with no area (every corner at one point, as some `cqhouse` spheres) gets one coordinate. Meshes are found by
   `bitmap`, `texture0` or `materialname`, as `tools.pbr.check` finds them (review of PR 220).
   - box: `cqd01_wall` (`cqhouse01`-`04`), `jr_chrome` (`jr_foodcart`), `jr_rmetal`, `jr_steel` (`jr_payphone`),
@@ -267,8 +268,8 @@ This follow-up builds the real surfaces among them and records the rest.
   176.4 fps, all views 177.7 and 176.2 fps. Frame time +0.9% overall and +3.3% on the prop views, within the 10% gate.
   The rates sit below the cap, so they measure the client rather than the limiter.
 - After the review of PR 220 changed the coordinates (one scale, no mirrored sides, pinned triangles), a night
-  tangent probe (`tools.pbr.tangent_probe --night`, `output/pbr/followup/night-probe`) of `jzc_lndspd01` (pinned),
-  `jr_payphone` and `pkt_chope02` (boxed), without and with the maps, four sides each: no black, speckled or
+  tangent probe (`tools.pbr.tangent_probe --night`, `output/pbr/followup/night-probe`) of `jzc_lndspd01` and
+  `pkt_chope02` (pinned) and `jr_payphone` (boxed), without and with the maps, four sides each: no black, speckled or
   flipped faces.
 
 ## Phases

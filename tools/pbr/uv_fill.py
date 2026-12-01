@@ -8,8 +8,9 @@ Two ways, chosen per texture by the caller:
   coordinates (their median), else the whole picture across the mesh's longest side. A face whose (u, v) axes, seen
   from outside, would show the picture mirrored has its u turned (the -x, +y and -z sides), so no side is mirrored and
   every face's tangents keep one handedness (review of PR 220).
-- `pin`: an atlas (a hull or a label laid out for other meshes). Every face takes one small triangle a quarter texel
-  across at one point of the picture, the opaque texel nearest its median colour in a quiet, wholly opaque
+- `pin`: an atlas (a hull or a label laid out for other meshes). Every face takes its own small triangle a quarter
+  texel across at one point of the picture (its own three coordinates, so no two faces share a render vertex and
+  average their tangents), the opaque texel nearest its median colour in a quiet, wholly opaque
   neighbourhood: the mesh keeps one plain colour of the atlas, and its faces keep an area in the picture, which the
   client's tangents need (a triangle of three equal coordinates has none).
 
@@ -174,7 +175,10 @@ def _rewrite(body, keys, way, point, scale):
     else:
         require(point is not None and len(point) == 4, 'Pinning needs the point of the picture and its texel size')
         u, v, du, dv = point
-        tverts, faces = [(u, v), (u + du, v), (u, v + dv)], [face[:4] + [0, 1, 2] + face[7:] for face in faces]
+        # each face its own three coordinates, as box does: faces sharing a corner in the same slot would otherwise
+        # share one render vertex, and the client would average their tangents, which can point opposite ways
+        tverts = [(u, v), (u + du, v), (u, v + dv)] * len(faces)
+        faces = [face[:4] + [3 * k, 3 * k + 1, 3 * k + 2] + face[7:] for k, face in enumerate(faces)]
     face_lines = [f'{deeper}{f[0]} {f[1]} {f[2]}  {f[3]}  {f[4]} {f[5]} {f[6]}  {f[7]}' for f in faces]
     tvert_lines = [f'{indent}tverts {len(tverts)}'] + [f'{deeper}{u:.6g} {v:.6g} 0' for u, v in tverts]
     drop = {keys['tverts']} if 'tverts' in keys else set()  # a `tverts 0` line

@@ -99,12 +99,18 @@ class Fill(unittest.TestCase):
             # seen from outside, the picture winds as the corners do (positive area): not mirrored
             self.assertGreater(float((tb - ta)[0] * (tc - ta)[1] - (tb - ta)[1] * (tc - ta)[0]), 0, line)
 
-    def test_pin_gives_every_face_one_small_triangle_and_replaces_tverts_zero(self):
+    def test_pin_gives_every_face_its_own_small_triangle_and_replaces_tverts_zero(self):
         text, changed = uv_fill.fill(MODEL, 'wood', 'pin', (0.25, 0.75, 0.01, 0.02))
         self.assertEqual(changed, ['other'])
         other = text.split('node trimesh other')[1]
         self.assertEqual(tvert_rows(other, 3), [(0.25, 0.75), (0.26, 0.75), (0.25, 0.77)]); self.assertNotIn('tverts 0', other)
         self.assertIn('0 1 2  1  0 1 2  0', other)  # an area in the picture: the client's tangents need one
+
+    def test_pinned_faces_share_no_texture_coordinates(self):
+        text, _ = uv_fill.fill(MODEL, 'jr_tube', 'pin', (0.25, 0.75, 0.01, 0.02))
+        plain = text.split('node trimesh plain')[1].split('endnode')[0]
+        self.assertIn('0 1 2  4  0 1 2  0', plain); self.assertIn('2 3 0  4  3 4 5  0', plain)
+        self.assertEqual(tvert_rows(plain, 6)[3:], [(0.25, 0.75), (0.26, 0.75), (0.25, 0.77)])
 
     def test_a_mesh_without_area_takes_one_coordinate_and_materialname_counts(self):
         flat = """node trimesh dot
