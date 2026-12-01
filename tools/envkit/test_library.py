@@ -55,6 +55,17 @@ class Library(unittest.TestCase):
 
 
 class Pack(unittest.TestCase):
+    def test_a_stale_record_and_a_blueprint_no_entry_names_are_told(self):
+        with tempfile.TemporaryDirectory() as folder:
+            repo = Path(folder); (repo / 'docs/placeables').mkdir(parents=True); (repo / 'srn_2da').mkdir()
+            (repo / library.TREE).write_text(json.dumps({'branches': [{'branch': 'Room', 'categories': [{'id': 174, 'name': 'Seats'}]}]}), encoding='utf-8')
+            (repo / 'srn_2da' / 'placeables.2da').write_bytes(library.relabelled(TABLE, [CHAIR]).encode('cp1252'))
+            for pack, names in (('srn_placeable', ('chair.utp', 'placeablepalstd.itp')), ('srn_envprop', ())):
+                (repo / pack).mkdir(); [(repo / pack / name).write_bytes(b'') for name in names]
+            (repo / library.WRITTEN).write_text(library.record([CHAIR]), encoding='utf-8'); self.assertEqual(library.wrong(repo, [CHAIR]), [])
+            (repo / 'srn_placeable' / 'desk.utp').write_bytes(b''); (repo / library.WRITTEN).write_text(library.record([CHAIR, {**CHAIR, 'blueprint': 'desk'}]), encoding='utf-8')
+            self.assertEqual(library.wrong(repo, [CHAIR]), [f'{library.WRITTEN} does not list the blueprints of the library: run envkit library', 'desk.utp is in the placeable pack, though no entry names it'])
+
     def test_the_table_and_the_pack_are_as_the_library_says(self):
         self.assertEqual(library.wrong(REPO, library.load(REPO / library.PATH))[:5], [])
 

@@ -43,7 +43,9 @@ The switch, in order:
 1. **Remember the lights.** Before the first switch-off, remember each tile's main and source light colours, in
    locals on the switch or the area:
    - `GetTileMainLight1Color`, `GetTileMainLight2Color`, `GetTileSourceLight1Color`, `GetTileSourceLight2Color`;
-   - each takes the location at the tile's centre: x = 10·column + 5, y = 10·row + 5.
+   - these, and `SetTileMainLightColor` and `SetTileSourceLightColor`, take the tile's grid coordinate as the
+     location's vector: x = column, y = row (`nwscript.nss`); `GetTileID`, `GetTileOrientation` and `GetTileHeight`
+     take a world position, the tile's centre: x = 10·column + 5, y = 10·row + 5.
 2. **Set the lights.**
    - Off: `SetTileMainLightColor(tile, TILE_MAIN_LIGHT_COLOR_BLACK, TILE_MAIN_LIGHT_COLOR_BLACK)`, and the same for
      source lights.
@@ -61,5 +63,7 @@ room's first and last column and row.
 
 - That `SetTileJson` with only `animloop3` changed shows the switch to players already in the area, without a
   re-enter or a visible rebuild of the tile.
+- That `SetTileJson` keeps the tiles' light colours. If it puts back the set file's, set the lights after it instead
+  and call `RecomputeStaticLighting(area)` once.
 - That the lighting recompute after the switch is quick enough for a light switch, in a room and in a large area.
 - If either fails, the switch sets the lights only, and the fittings keep the look they were painted with.

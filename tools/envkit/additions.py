@@ -250,7 +250,7 @@ def command_library(args):
     text = library.relabelled(table.read_bytes().decode('cp1252'), entries).encode('cp1252'); names = {entry['blueprint'] for entry in entries}
     taken = names & {path.stem.lower() for folder in repo.glob('srn_*') if folder != shelf for path in folder.glob('*.utp')}
     require(not taken, 'Other packs hold blueprints of these names: ' + ', '.join(sorted(taken)[:5]))
-    require(shelf == repo / 'srn_placeable', 'The record of written blueprints (' + library.WRITTEN + ') is of srn_placeable alone')
+    require(shelf.resolve() == (repo / 'srn_placeable').resolve(), 'The record of written blueprints (' + library.WRITTEN + ') is of srn_placeable alone')
     gone = library.stale(repo, entries)
     with tempfile.TemporaryDirectory() as scratch:
         read, write = _gff(scratch); palette = _palette(args.game, shelf, data, entries, scratch, read)
