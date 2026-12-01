@@ -74,8 +74,8 @@
      ],
      "doors": [
       {
-       "at": 1.5,
-       "width": 2.0
+       "at": 1.55,
+       "width": 2.2
       }
      ]
     }
@@ -190,7 +190,7 @@
  ],
  "props": [
   {"piece": "vos_grpboxes1", "at": [1.2, 1.2, 0.0], "turn": 0, "scale": 0.9},
-  {"piece": "ek_ad_crate", "at": [9.14, 0.75, 0.0], "faces": "n"},
+  {"piece": "ek_ad_crate", "at": [8.59, 0.75, 0.0], "faces": "n"},
   {"piece": "cqbed02", "at": [0.85, 8.4, 0.0], "faces": "s"},
   {"piece": "cqbed01", "at": [0.85, 5.2, 0.0], "faces": "s"},
   {"piece": "shpv5_lkr", "at": [2.2, 9.28, 0.0], "faces": "s"},
@@ -199,18 +199,18 @@
   {"piece": "jr_mc_sink", "at": [5.25, 9.27, 0.0], "faces": "s"},
   {"piece": "computer_station", "at": [9.4, 4.7, 0.0], "faces": "w"},
   {"piece": "udp2-p-06", "at": [8.4, 4.7, 0.0], "faces": "e"},
-  {"piece": "p_hamradio", "at": [9.14, 0.75, 0.6], "faces": "n"},
+  {"piece": "p_hamradio", "at": [8.59, 0.75, 0.6], "faces": "n"},
   {"piece": "serverrack", "at": [9.31, 6.4, -0.08], "faces": "w"},
   {"piece": "jz_sfp042", "at": [3.1, 3.34, 0.0], "faces": "n"},
   {"piece": "jz_sfp039", "at": [3.1, 4.7, 0.0], "turn": 0},
-  {"piece": "udp2-p-71", "at": [5.4, 6.0, 0.0], "turn": 0},
-  {"piece": "udp2-p-03", "at": [5.4, 4.75, 0.0], "faces": "n"},
-  {"piece": "udp2-p-03", "at": [5.4, 7.25, 0.0], "faces": "s"},
-  {"piece": "udp2-p-36", "at": [5.1, 5.8, 0.85], "turn": 20},
+  {"piece": "udp2-p-71", "at": [5.4, 5.75, 0.0], "turn": 0},
+  {"piece": "udp2-p-03", "at": [5.4, 4.5, 0.0], "faces": "n"},
+  {"piece": "udp2-p-03", "at": [5.4, 7, 0.0], "faces": "s"},
+  {"piece": "udp2-p-36", "at": [5.1, 5.55, 0.85], "turn": 20},
   {"piece": "ek_isa_cabinet", "at": [9.25, 8.0, 0.0], "faces": "w"},
   {"piece": "ek_isa_shelf", "at": [7.74, 9.37, 0.0], "faces": "s"},
   {"piece": "safe1", "at": [9.21, 9.3, 0.0], "faces": "w"},
-  {"piece": "p_amobx01", "at": [7.15, 7.54, 0.0], "turn": 30}
+  {"piece": "p_amobx01", "at": [7.7, 7.79, 0.0], "turn": 30}
  ],
  "placeLater": [{"what": "a secure door in the second wall and a hidden one to the store"}, {"what": "safe, gun cabinet, lockers and crate as locked containers"}, {"what": "a camera over the way in; the communications desk as a terminal"}]
 }
