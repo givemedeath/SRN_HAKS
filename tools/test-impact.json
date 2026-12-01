@@ -692,6 +692,7 @@
       "tools/headbatch/workspace.py",
       "tools/headkit/__init__.py",
       "tools/headkit/body_neck.py",
+      "tools/headkit/common.py",
       "tools/headkit/native.py"
     ],
     "tools/headbatch/client_capture.py": [
@@ -1074,6 +1075,7 @@
       "tools/headbatch/trial_sizing.py",
       "tools/headbatch/trials.py",
       "tools/headbatch/workspace.py",
+      "tools/headkit/body_neck.py",
       "tools/headkit/brow_edges.py",
       "tools/headkit/cameras.py",
       "tools/headkit/comfy.py",

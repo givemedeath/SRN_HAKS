@@ -1139,7 +1139,8 @@ class Setup(Base):
             write(self.root/'palettes'/file, file)
         write(self.root/'compiler.json', {})
         # current for the repository's srn_body, so setup reuses it instead of decompiling
-        write(self.root/'necks/pme0-neck001-ref.json', {'packSources': body_necks.pack_sources('pme0', body_necks.REPO/'srn_body')})
+        write(self.root/'necks/pme0-neck001-ref.json', {'packSources': body_necks.pack_sources('pme0', body_necks.REPO/'srn_body'),
+                                                       'builder': body_necks.builder()})
         write(self.root/'fit/pme0_head001.mdl', 'model')
         write(self.root/'design/designs-elf.json', {'designs': {'elf-male-a': 'Hair: long\nEars: pointed\nOther: ignored'}})
         image = write(self.root/'design/raw/elf-male-a-s1-b0.png', 'image')
@@ -1855,9 +1856,32 @@ class SpoolTests(Base):
         self.assertEqual(len(calls), 2)
         self.assertEqual(guards.read(path.with_name(path.name+'.previous'))['packSources'], document['packSources'])
         self.assertEqual(guards.read(path)['packSources']['neck']['sha256'], head_setup.sha(pack/'pfe0_neck001.mdl'))
+        good = path.read_bytes()
+        write(pack/'pfe0_neck001.mdl', 'neck-3')  # a failed rebuild keeps the current reference in place
+        with self.assertRaisesRegex(guards.Refused, 'wrote no ASCII'):
+            body_necks.ensure(workspace, 'elf', 'female', pack=pack, decompiler=lambda ws, pairs, folder: {})
+        self.assertEqual(path.read_bytes(), good)
+        with unittest.mock.patch.object(body_necks, 'builder', return_value={'tools/headkit/body_neck.py': 'changed'}):  # a builder change stales it too
+            body_necks.ensure(workspace, 'elf', 'female', pack=pack, decompiler=decompiler)
+            self.assertEqual(guards.read(path)['builder'], {'tools/headkit/body_neck.py': 'changed'})
+        self.assertEqual(len(calls), 3)
         (pack/'pfe0.mdl').unlink()
         with self.assertRaisesRegex(guards.Refused, 'missing'):
             body_necks.ensure(workspace, 'elf', 'female', pack=pack, decompiler=decompiler)
+
+    def test_body_neck_rebuild_waits_for_a_parallel_setup_and_reuses_its_reference(self):
+        target = self.root/'necks'/'pfe0-neck001-ref.json'; pack = self.root/'pack'
+        write(pack/'pfe0.mdl', 'rig'); write(pack/'pfe0_neck001.mdl', 'neck')
+        workspace = types.SimpleNamespace(body_neck=lambda race, sex: target)
+        sources = body_necks.pack_sources('pfe0', pack)
+        def other_setup_finishes(seconds):  # the other setup wrote a current reference while this one waited
+            write(target, {'packSources': sources, 'builder': body_necks.builder()}); held.__exit__(None, None, None)
+        held = guards.locked(target); held.__enter__()
+        with unittest.mock.patch.object(body_necks.time, 'sleep', other_setup_finishes):
+            path = body_necks.ensure(workspace, 'elf', 'female', pack=pack, decompiler=lambda *a: self.fail('decompiled twice'))
+        self.assertEqual(path, target)
+        self.assertEqual(body_necks.builder(), {'tools/headkit/body_neck.py': head_setup.sha(body_necks.TOOLS/'headkit/body_neck.py'),
+                                                'tools/headkit/common.py': head_setup.sha(body_necks.TOOLS/'headkit/common.py')})
 
     def test_trial_sizing_arguments_take_the_race_standard_and_frozen_inputs(self):
         sys.path.insert(0, str(HERE.parent))
