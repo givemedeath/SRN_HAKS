@@ -577,7 +577,9 @@ and R09 home (1x2, with a tiny kitchen). 12 tiles numbered after the Medical bat
   successfully") and read back (shack, shop, lodge, lab one tile each, the Barrens home on two, all turned 1; no doors,
   as the hooks are type 0), then the module was closed, reopened and the area showed them all. The save was first
   refused because the module's start stood on a wall tile; it was moved into the shack.
-- **Not done:** palette blueprints for the `[lpat]` rows (there is no Magic category yet).
+- **Palette blueprints for the `[lpat]` rows:** done 2026-12-01 (there was no Magic category before): a
+  category Shadowrun Interior > Magic and Occult (palette id 234, TLK 369) holds all 60 as `library.json` entries
+  with `prefix: [lpat]`, so their labels keep their lead; blueprints `srn_placeable/lpat_*.utp`.
 
 ## Doors (2026-11-26)
 
@@ -618,7 +620,7 @@ Release A was never cut on its own; release B carries it: the merged set with th
   tile source was recompiled for the merged materials and gave the same binaries; the srx01 merge was run again for
   the door names both sides changed. Two pictures the realism pass brought in were under the texel bar and are
   doubled to 512 (`pkt_walhang2a`, the lodge banner; `grafitti1h`, the shack's tag).
-- **Not done:** palette blueprints for the `[lpat]` rows; the restyle (release C).
+- **Not done:** palette blueprints for the `[lpat]` rows (done 2026-12-01, see stage 8); the restyle (release C).
 
 ## Release C plan (2026-11-26, user: "Start release C")
 

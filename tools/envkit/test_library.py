@@ -17,6 +17,13 @@ class Library(unittest.TestCase):
         before, after = (placeables.TOKEN.findall(line) for line in (TABLE.split('\r\n')[3], made[3]))
         self.assertEqual(after, [before[0], '"[mdrn]Chair, Desk (Grey)"', *before[2:]]); self.assertEqual(library.relabelled('\r\n'.join(made), [CHAIR]), '\r\n'.join(made))
 
+    def test_a_row_of_another_import_keeps_its_own_prefix(self):
+        made = library.relabelled(TABLE, [{**CHAIR, 'prefix': '[lpat]'}]).split('\r\n')
+        self.assertEqual(placeables.TOKEN.findall(made[3])[1], '"[lpat]Chair, Desk (Grey)"')
+        for prefix in ('lpat', '[LPAT]', '[a b]', None, 7):
+            with self.assertRaisesRegex(ValueError, 'label prefix'):
+                library.checked([{**CHAIR, 'prefix': prefix}])
+
     def test_a_row_of_another_model_or_none(self):
         for entry, wanted in (({**CHAIR, 'model': 'desk'}, 'is chair, not desk'), ({**CHAIR, 'row': 9}, 'lacks rows 9')):
             with self.assertRaisesRegex(ValueError, wanted):
