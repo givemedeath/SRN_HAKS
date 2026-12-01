@@ -5,9 +5,9 @@ Two ways, chosen per texture by the caller:
 
 - `box`: a tiling picture (metal, wood, stone). Each face is projected along the axis its normal is nearest, at one
   scale on both axes: the texel density of the sibling meshes in the model that draw the same picture with their own
-  coordinates (their median), else the whole picture across the mesh's longest side. A face looking down an axis's
-  negative side has its u turned, so no side shows the picture mirrored and every face's tangents keep one handedness
-  (review of PR 220).
+  coordinates (their median), else the whole picture across the mesh's longest side. A face whose (u, v) axes, seen
+  from outside, would show the picture mirrored has its u turned (the -x, +y and -z sides), so no side is mirrored and
+  every face's tangents keep one handedness (review of PR 220).
 - `pin`: an atlas (a hull or a label laid out for other meshes). Every face takes one small triangle a quarter texel
   across at one point of the picture, the opaque texel nearest its median colour in a quiet, wholly opaque
   neighbourhood: the mesh keeps one plain colour of the atlas, and its faces keep an area in the picture, which the
@@ -93,7 +93,7 @@ def density(meshes):
 
 def _box(verts, faces, scale):
     """(tverts, faces with their corner tverts) projecting each face along the axis its normal is nearest, `scale`
-    texture units a metre on both axes, u turned where the face looks down the axis's negative side."""
+    texture units a metre on both axes, u turned where (u, v) seen from outside would be mirrored (-x, +y, -z)."""
     low = verts.min(axis=0)
     tverts, out = [], []
     for face in faces:
@@ -204,10 +204,10 @@ def main(argv=None):
         point = pin_point(pictures.read(args.picture))
     for model in args.models:
         raw = model.read_bytes(); newline = '\r\n' if b'\r\n' in raw else '\n'
-        text = raw.decode('cp1252').replace('\r\n', '\n')
+        text = raw.decode('latin-1').replace('\r\n', '\n')  # every byte round-trips: cp1252 leaves five undefined
         result, changed = fill(text, args.texture.lower(), args.way, point)
         if changed:
-            model.write_bytes(result.replace('\n', newline).encode('cp1252'))
+            model.write_bytes(result.replace('\n', newline).encode('latin-1'))
         print(f'{model}: {len(changed)} mesh(es) {args.way}', ', '.join(changed))
 
 

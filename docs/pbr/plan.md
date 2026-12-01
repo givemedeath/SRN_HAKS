@@ -131,7 +131,8 @@ Updated 2026-12-01, after Phase 5 and the follow-up below. The Phase 0 list it r
 - A `baked` texture cannot also be `redrawn`, `doubled` or `wrap: rows` (`tilekit` refuses the pair).
 - Baking runs one ComfyUI job at a time on the shared GPU.
 - The inventory finds a compiled model's textures by scanning for known names. A name that is also a map stem
-  (`1_n`, `1_r`, `1_s`) or a common word (`default`) shows up as a texture to do; those are not textures.
+  (`1_n`, `1_r`, `1_s`) or a common word (`default`) shows up as a texture to do; those are not textures. A texture
+  reached only through a supermodel or a `.txi` can be missed.
 - Stock texture names used by project models stay flat (decided per texture).
 - The texture-memory gate was measured in Phase 1 as the size of the loaded HAK files. Re-measured after the
   follow-up (2026-12-01): every texture the srx01 set can draw, with its maps, is about 0.83 GiB on the GPU (418 MiB
@@ -226,9 +227,10 @@ This follow-up builds the real surfaces among them and records the rest.
 - **Texture coordinates** (`tools/pbr/uv_fill.py`): 59 meshes in 22 `srn_placeable` ASCII models drew a texture with
   none, which is why Phase 4 skipped their textures. A tiling picture gets a box projection: each face along its
   nearest axis, at one scale on both axes (the texel density of the sibling meshes that draw the picture with their
-  own coordinates, else the picture once across the mesh's longest side), with u turned on faces looking down an
-  axis's negative side, so no side is mirrored and tangents keep one handedness. An atlas gets, on every face, a
-  triangle a quarter texel across at one opaque, quiet texel of its median colour, at least 8 texels from the edges:
+  own coordinates, else the picture once across the mesh's longest side), with u turned on the faces that would
+  otherwise show it mirrored (the -x, +y and -z sides), so no side is mirrored and tangents keep one handedness. An
+  atlas gets, on every face, a triangle a quarter texel across at one opaque, quiet texel of its median colour, 8
+  texels from the edges (an eighth of the side on a picture under 64 texels):
   the mesh keeps a plain colour of the atlas, and its faces keep an area in the picture for their tangents. A mesh
   with no area (every corner at one point, as some `cqhouse` spheres) gets one coordinate. Meshes are found by
   `bitmap`, `texture0` or `materialname`, as `tools.pbr.check` finds them (review of PR 220).

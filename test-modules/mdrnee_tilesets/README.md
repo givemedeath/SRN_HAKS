@@ -2,7 +2,7 @@
 
 This fixture creates `output/srn_mdrnee_test.mod`, a portable NWN:EE module that declares all 24
 curated HAKs produced from `mdrnee_tile.hak`, `mdrnee_audio.hak`, and
-`mdrnee_placeable.hak`. It contains one 16 x 16 area for each of the 17 tilesets.
+`mdrnee_placeable.hak`, plus `srn_plc_pbr`, the PBR companion of `srn_placeable` listed right above it. It contains one 16 x 16 area for each of the 17 tilesets.
 Area names include the friendly tileset name and resref.
 
 Build everything with:
@@ -15,7 +15,7 @@ The builder verifies that all declared HAKs exist, converts generated GFF JSON w
 `nwn_gff`, packs with the pinned `nwn_erf`, normalizes the archive date, reopens the module, and
 writes `output/srn_mdrnee_test.receipt.json` with module and HAK hashes.
 
-For a Toolset test, copy the MOD to the NWN user `modules` directory, the 24 declared HAKs to the
+For a Toolset test, copy the MOD to the NWN user `modules` directory, the 25 declared HAKs to the
 user `hak` directory, and `output/srn.tlk` to the user `tlk` directory. The generated module
 declares `srn` as its custom TLK. Open the module and inspect each named area. For an in-game test,
 start as a DM and use the area chooser; the entry area is **D20 Modern Exterior (`mt_dgt04`)**.
