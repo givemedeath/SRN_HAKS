@@ -241,7 +241,8 @@ def command_blueprints(args):
 
 def command_library(args):
     """Write what the placeable library says: the labels of the placeables table, a blueprint for each entry and the
-    standard palette (`library`). Everything is worked out before the first file is written."""
+    standard palette (`library`), and take back the blueprints it wrote for entries since removed (`library.WRITTEN`).
+    Everything is worked out before the first file is written."""
     import tempfile
     from concurrent.futures import ThreadPoolExecutor
     from . import blueprints, catalog, library
@@ -249,6 +250,8 @@ def command_library(args):
     text = library.relabelled(table.read_bytes().decode('cp1252'), entries).encode('cp1252'); names = {entry['blueprint'] for entry in entries}
     taken = names & {path.stem.lower() for folder in repo.glob('srn_*') if folder != shelf for path in folder.glob('*.utp')}
     require(not taken, 'Other packs hold blueprints of these names: ' + ', '.join(sorted(taken)[:5]))
+    require(shelf.resolve() == (repo / 'srn_placeable').resolve(), 'The record of written blueprints (' + library.WRITTEN + ') is of srn_placeable alone')
+    gone = library.stale(repo, entries)
     with tempfile.TemporaryDirectory() as scratch:
         read, write = _gff(scratch); palette = _palette(args.game, shelf, data, entries, scratch, read)
         found = _run([_tool('nwn_resman_grep'), '--root', args.game, '--no-ovr', '-p', '.utp']).stdout.decode(errors='replace').split()
@@ -264,5 +267,7 @@ def command_library(args):
             if not (shelf / name).is_file() or (shelf / name).read_bytes() != content:
                 (shelf / name).write_bytes(content)
         write(palette, shelf / blueprints.PALETTE)
-    table.write_bytes(text)
-    print(json.dumps({'named': len(entries), 'palette': len(blueprints.listing(palette))}), flush=True)
+    for name in gone:
+        (shelf / f'{name}.utp').unlink(missing_ok=True)
+    table.write_bytes(text); (repo / library.WRITTEN).write_text(library.record(entries), encoding='utf-8', newline='\n')
+    print(json.dumps({'named': len(entries), 'palette': len(blueprints.listing(palette)), 'removed': gone}), flush=True)

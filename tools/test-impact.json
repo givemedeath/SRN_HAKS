@@ -505,6 +505,7 @@
     ],
     "tools/envkit/library.py": [
       "docs/placeables/categories.json",
+      "docs/placeables/library-written.json",
       "docs/placeables/library.json",
       "tools/envkit/catalog.py",
       "tools/envkit/placeables.py"
@@ -6547,6 +6548,9 @@
       "srn_placeable",
       "srn_t_common"
     ],
+    "tools/envkit/additions.py": [
+      "srn_placeable"
+    ],
     "tools/envkit/checks.py": [
       "srn_2da",
       "srn_envprop",
@@ -6564,6 +6568,11 @@
       "srn_envprop",
       "srn_t_common",
       "srn_t_dgt04"
+    ],
+    "tools/envkit/test_library.py": [
+      "srn_2da",
+      "srn_envprop",
+      "srn_placeable"
     ],
     "tools/envkit/test_study.py": [
       "srn_t_common"
