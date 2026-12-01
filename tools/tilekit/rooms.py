@@ -74,6 +74,7 @@ HANGS = 0.5  # metres: what is placed at the floor and begins no lower hangs on 
 HUNG = 0.03  # metres: how far its back may be off it
 SWUNG = 0.5  # the share of a piece an opened door may run through: a door opens either way, hinged at either side (user, 2026-11-30)
 GRAZE = 0.1  # metres: a leaf no deeper than this inside a piece's side only grazes it, and passes (user, 2026-12-01)
+GRAZED = 0.25  # and no deeper than this share of the piece's width across it: a thin piece is not grazed down its middle
 
 
 def read(path):
@@ -294,11 +295,11 @@ def doors_of(set_text, member):
             if re.fullmatch(rf'TILE{member}DOOR\d+', name)]
 
 
-def swung(props, pieces, doors, leaf=walls.DOOR['width'], high=walls.DOOR['high'], most=SWUNG, graze=GRAZE):
+def swung(props, pieces, doors, leaf=walls.DOOR['width'], high=walls.DOOR['high'], most=SWUNG, graze=GRAZE, grazed=GRAZED):
     """What each door of `doors` [(x, y, orientation)] would run through, opened square to its wall either way and hinged
     at either side, as [said]: a piece the opened leaf (`leaf` long from its hinge) crosses for more than `most` of the
-    piece's depth along it, and lies more than `graze` inside it on both sides of its line (a leaf that only clips a
-    corner or an edge passes). props and doors are in one frame; a rug and what hangs over the door are left out."""
+    piece's depth along it, where it reaches, unless it lies no more than `graze` and `grazed` of the piece's width
+    inside its edge there (a leaf that only clips a corner or an edge passes). props and doors are in one frame; a rug and what hangs over the door are left out."""
     laid = []
     for prop in props:
         mesh = _laid(prop, pieces)
@@ -315,8 +316,6 @@ def swung(props, pieces, doors, leaf=walls.DOOR['width'], high=walls.DOOR['high'
                 for prop, flat in laid:
                     side = (flat - start) @ np.array((-ahead[1], ahead[0]))  # each corner's distance off the leaf's line
                     reach = (flat - start) @ ahead  # and along it
-                    if min(side.max(), -side.min()) <= graze:  # the line only grazes the piece's corner or edge
-                        continue
                     near_side = np.abs(side) <= 1e-9
                     crossed = ~((side.min(axis=1) > 1e-9) | (side.max(axis=1) < -1e-9))
                     if not crossed.any() or reach[crossed].max() <= 1e-6:
@@ -331,6 +330,9 @@ def swung(props, pieces, doors, leaf=walls.DOOR['width'], high=walls.DOOR['high'
                     if not keep.any():
                         continue
                     near, far = max(low[keep].min(), 0.0), top[keep].max()
+                    there = side[keep & (low < leaf)]  # what the leaf crosses within its reach: how deep inside it the leaf lies
+                    if len(there) and min(there.max(), -there.min()) <= min(graze, grazed * (there.max() - there.min())):
+                        continue  # it only grazes a corner or an edge
                     through = (min(far, leaf) - near) / (far - near) if far - near > 1e-6 and near < leaf else 0.0
                     if through > most + 1e-9:
                         wrong.append(f'{prop["piece"]} at {[round(value, 3) for value in prop["at"][:2]]}: the door at ({x:g}, {y:g}) hinged at its {"left" if hinge < 0 else "right"}, '

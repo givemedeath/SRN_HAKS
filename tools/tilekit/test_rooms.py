@@ -61,6 +61,8 @@ class Made(unittest.TestCase):
         self.assertEqual(rooms.swung([{'piece': 'rug', 'at': [1.0, 1.0, 0.0], 'turn': 0}], PIECES, door), [])  # the door passes over a rug
         self.assertEqual(rooms.swung([{'piece': 'chair', 'at': [1.35, 1.0, 0.0], 'turn': 0}], PIECES, door), [])  # 5 cm into its side: a graze (user, 2026-12-01)
         self.assertRegex(rooms.swung([{'piece': 'chair', 'at': [1.25, 1.0, 0.0], 'turn': 0}], PIECES, door)[0], 'right.*100%')  # 15 cm in
+        self.assertRegex(rooms.swung([{'piece': 'vase', 'at': [1.0, 1.0, 0.0], 'turn': 0}], PIECES, door)[0], 'right.*100%')  # a thin piece down its middle
+        self.assertEqual(rooms.swung([{'piece': 'vase', 'at': [1.07, 1.0, 0.0], 'turn': 0}], PIECES, door), [])  # and by its edge
         self.assertEqual(rooms.doors_of('[TILE3DOOR0]\r\nX=-2.1\r\nY=0.6\r\nOrientation=180\r\n[TILE30DOOR0]\r\nX=1\r\n', 3), [(-2.1, 0.6, 180.0)])
 
     def test_a_room_with_a_piece_in_a_door_s_swing_is_refused(self):  # the set's door hook at the tile's middle, read in the room's frame
