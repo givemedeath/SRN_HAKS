@@ -13164,9 +13164,9 @@
   ],
   "tlk": {
     "resource": "srn_tlk/srn.tlk.json",
-    "sha256": "1166c9a2d80499fcb97fa211920fe375cde33eaa93ca02808de0c74fb0449a5b",
-    "allocationsSha256": "6a3ac91d9163c8416e9eb676dbee06c0ebf3c13bcc553caa5856f4e40b579ef7",
-    "nextId": 369,
+    "sha256": "03cbc5e3ade6f9e11eadf948be9f052cdced229e2f929e6fe263ef758cadd281",
+    "allocationsSha256": "51e1ef3bf3b5d89d62e4764729bc1dc9482c69a905b78cf5e63e603d0308e610",
+    "nextId": 370,
     "weaponEntries": [],
     "combatKeys": [],
     "srNwnOwnedKeys": [
