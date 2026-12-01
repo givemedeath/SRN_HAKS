@@ -726,7 +726,7 @@ Each item closure (blueprint, part models, icons, diffuse maps) matches the publ
 
 ## TLK
 
-`srn_tlk/srn.tlk.json` SHA-256 `1166c9a2d80499fcb97fa211920fe375cde33eaa93ca02808de0c74fb0449a5b`, nextId 369. Weapon entries: none. `combat.*` keys: 0. All base-row StrRefs resolve to the base-game dialog.tlk.
+`srn_tlk/srn.tlk.json` SHA-256 `03cbc5e3ade6f9e11eadf948be9f052cdced229e2f929e6fe263ef758cadd281`, nextId 370. Weapon entries: none. `combat.*` keys: 0. All base-row StrRefs resolve to the base-game dialog.tlk.
 
 ## Pinned commit vs HEAD
 

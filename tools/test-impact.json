@@ -506,6 +506,7 @@
     "tools/envkit/library.py": [
       "docs/placeables/categories.json",
       "docs/placeables/library.json",
+      "tools/envkit/catalog.py",
       "tools/envkit/placeables.py"
     ],
     "tools/envkit/local.py": [

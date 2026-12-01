@@ -6,7 +6,8 @@ the blueprint a builder paints it with and the palette category it stands in. `e
 that say so: the table's label column, a `.utp` in the placeable pack, and the standard palette (with the envkit props'
 own, `blueprints`). A row's number and model never change: placed objects name the row.
 
-{schemaVersion, kind, placeables: [{row, model, name, category, blueprint}]}, in the order of the rows."""
+{schemaVersion, kind, placeables: [{row, model, name, category, blueprint, prefix?}]}, in the order of the rows. `prefix` is
+the label's lead where an import is not the Modern Mod's (`[lpat]`: Lady Patricia's alchemy and occult props)."""
 import json
 import re
 from pathlib import Path
@@ -18,6 +19,7 @@ PATH = 'docs/placeables/library.json'
 TREE = 'docs/placeables/categories.json'  # the branches of the palette the project made, {branch, categories: [{id, name}]}
 KEYS = {'row', 'model', 'name', 'category', 'blueprint'}
 PREFIX = '[mdrn]'  # what the imports' labels start with, as envkit's do with theirs
+LEAD = re.compile(r'\[[a-z0-9]{2,8}\]')  # another import's lead, as an entry's `prefix` gives it
 NAME = re.compile(r'[ -!#-~]{1,60}')  # printable, and no quotation mark: a label is quoted in the table
 
 
@@ -31,7 +33,8 @@ def load(path):
 def checked(entries):
     seen = {'row': set(), 'name': set(), 'blueprint': set()}
     for entry in entries:
-        require(isinstance(entry, dict) and set(entry) == KEYS and type(entry['row']) is int and type(entry['category']) is int, 'A library entry is incomplete: ' + str(entry.get('model')))
+        require(isinstance(entry, dict) and set(entry) - {'prefix'} == KEYS and type(entry['row']) is int and type(entry['category']) is int, 'A library entry is incomplete: ' + str(entry.get('model')))
+        require(isinstance(entry.get('prefix', PREFIX), str) and LEAD.fullmatch(entry.get('prefix', PREFIX)), f'Row {entry["row"]} has no plain label prefix: {entry.get("prefix")!r}')
         require(NAME.fullmatch(entry['name']) and entry['name'] == ' '.join(entry['name'].split()), f'Row {entry["row"]} has no plain name: {entry["name"]!r}')
         require(placeables.RESREF.fullmatch(entry['blueprint']), f'Row {entry["row"]}: a blueprint is named by a lowercase resref: {entry["blueprint"]}')
         for key, taken in seen.items():
@@ -42,7 +45,7 @@ def checked(entries):
 
 
 def label(entry):
-    return PREFIX + entry['name']
+    return entry.get('prefix', PREFIX) + entry['name']
 
 
 def relabelled(text, entries):
@@ -74,8 +77,10 @@ def categories(repo):
 
 
 def wrong(repo, entries):
-    """[what is not as the library says] in the table, the category tree and the placeable pack."""
+    """[what is not as the library says] in the table, the additions catalog, the category tree and the placeable pack."""
+    from . import catalog
     repo = Path(repo); table = {}; known = categories(repo)
+    recorded = {one['row']: one['label'] for one in catalog.load(repo / catalog.PATH)['placeables']} if (repo / catalog.PATH).is_file() else {}
     for line in (repo / 'srn_2da' / 'placeables.2da').read_text(encoding='cp1252').splitlines()[3:]:
         tokens = placeables.TOKEN.findall(line)
         if len(tokens) > 3 and tokens[0].isdigit():
@@ -84,6 +89,8 @@ def wrong(repo, entries):
     for entry in entries:
         if table.get(entry['row']) != (label(entry), entry['model']):
             out.append(f'row {entry["row"]} of the placeables table is {table.get(entry["row"])}, not {label(entry)}, {entry["model"]}')
+        if recorded.get(entry['row'], label(entry)) != label(entry):
+            out.append(f'row {entry["row"]} is {recorded[entry["row"]]} in the additions catalog, not {label(entry)}')
         if entry['category'] not in known:
             out.append(f'{entry["name"]} stands in category {entry["category"]}, which the tree lacks')
         if f'{entry["blueprint"]}.utp' not in packs[0] or f'{entry["blueprint"]}.utp' in packs[1]:
