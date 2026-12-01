@@ -69,6 +69,7 @@ class RepositoryManifestTests(unittest.TestCase):
     def test_every_weapon_resource_matches_publication(self):
         self.assertTrue(all(r['publicationSha256Match'] for r in self.manifest['resources'] if not r.get('pbrMaterial')))
         self.assertTrue(all(r['item'] for r in self.manifest['resources'] if r.get('pbrMaterial')))
+        self.assertEqual({r['resourceType'] for r in self.manifest['resources'] if r['path'].endswith('.mtr')}, {2072})
         self.assertEqual(self.manifest['tables'][0]['matchesPublicationOverride'], True)
 
     def test_table_resource_pin_matches_override_and_file(self):

@@ -46,7 +46,7 @@ BASEITEM_COLUMNS = ('label', 'ModelType', 'ItemClass', 'MinRange', 'MaxRange', '
                     'BaseCost', 'ReqFeat0', 'ReqFeat1', 'ReqFeat2', 'ReqFeat3', 'ReqFeat4',
                     *BASEITEM_STRREF_COLUMNS)
 SLING_ROW = 61
-RESOURCE_TYPES = {'.mdl': 2002, '.tga': 3, '.uti': 2025, '.dds': 2033, '.mtr': 2077}   # dds: BioWare/PBR DDS; mtr: PBR material
+RESOURCE_TYPES = {'.mdl': 2002, '.tga': 3, '.uti': 2025, '.dds': 2033, '.mtr': 2072}   # dds: BioWare/PBR DDS; mtr: PBR material
 
 
 def sha256(data: bytes) -> str:
@@ -290,7 +290,7 @@ def build(check_git: bool = True) -> dict:
             group.add(p.name)
         for line in p.read_text(encoding='utf-8', errors='ignore').splitlines():
             parts = line.split()
-            if len(parts) >= 2 and parts[0].lower() in ('texture0', 'texture1', 'texture2', 'texture3', 'texture4', 'texture5'):
+            if len(parts) >= 2 and parts[0].lower() in ('texture0', 'texture1', 'texture2', 'texture3', 'texture4', 'texture5') and parts[1].lower() != 'null':
                 dds_name = f'{parts[1].lower()}.dds'
                 if dds_name in dedup_files and rel(Path(WEAPON_PACK) / dedup_files[dds_name].name) not in pub_by_path:
                     pbr_owner[dds_name] = owner_item
