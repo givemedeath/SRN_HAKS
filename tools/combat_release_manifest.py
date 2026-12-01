@@ -292,9 +292,10 @@ def build(check_git: bool = True) -> dict:
             parts = line.split()
             if len(parts) >= 2 and parts[0].lower() in ('texture0', 'texture1', 'texture2', 'texture3', 'texture4', 'texture5') and parts[1].lower() != 'null':
                 dds_name = f'{parts[1].lower()}.dds'
-                if dds_name in dedup_files and rel(Path(WEAPON_PACK) / dedup_files[dds_name].name) not in pub_by_path:
+                actual = dedup_files[dds_name].name if dds_name in dedup_files else dds_name
+                if rel(Path(WEAPON_PACK) / actual) not in pub_by_path:
                     pbr_owner[dds_name] = owner_item
-                    group.add(dedup_files[dds_name].name)
+                    group.add(actual)
     # Published maps count as candidates even when absent, so a deleted texture stays a missing dependency.
     texture_names = {Path(n).stem.lower() for n in [p.name for p in weapon_files] + list(published_weapon)
                      if Path(n).suffix.lower() in TEXTURE_SUFFIXES}
