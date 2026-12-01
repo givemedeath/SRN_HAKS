@@ -339,6 +339,45 @@ class CoatTest(unittest.TestCase):
         np.testing.assert_allclose(out[0, 1:], hem[0, 1:])  # outward only, at its height
         np.testing.assert_allclose(out[1:], hem[1:])  # outside, above it, round where it does not reach, or not chosen
 
+    def test_a_texture_bake_s_reads_are_kept_for_the_next_build_of_the_same_sources(self):
+        import tempfile
+        from pathlib import Path
+        with tempfile.TemporaryDirectory() as folder:
+            folder = Path(folder)
+            colours, raw = folder / 'colours.npz', folder / 'raw.glb'
+            colours.write_bytes(b'colours'), raw.write_bytes(b'raw')
+            vertices, faces = np.eye(3), np.array([[0, 1, 2]])
+            calls = []
+
+            def made(cache):
+                baked = robe.Baked(cache, vertices, faces, colours, raw, 'xatlas', 2048)
+                baked._source = lambda name: (lambda points: calls.append(name) or (np.full((len(points), 3), 0.5), np.zeros(len(points), bool)))
+                baked.held.setdefault('mapping', np.arange(3))  # a layout, as `texture.laid_out` gives one
+                return baked
+
+            first = made(folder / 'cache')
+            values, _ = first.reader('colour')(np.zeros((4, 3)))
+            first.save()
+            again = made(folder / 'cache')
+            kept, missed = again.reader('colour')(np.zeros((4, 3)))
+            self.assertEqual(calls, ['colour'])  # read once, kept for the second build
+            np.testing.assert_allclose(kept, values)
+            self.assertFalse(missed.any())
+            with self.assertRaises(ValueError):
+                again.reader('colour')(np.zeros((5, 3)))  # another layout's texels: not this bake's reads
+            raw.write_bytes(b'raw changed')
+            self.assertNotEqual(made(folder / 'cache').path, again.path)  # a source changed: another entry
+
+    def test_a_back_is_set_past_an_open_seat_seen_from_behind(self):
+        # an open plate 20 cm behind the hips: the trousers' seat, crouching
+        plate = np.array([[-0.1, -0.2, 0.9], [0.1, -0.2, 0.9], [0.1, -0.2, 1.1], [-0.1, -0.2, 1.1]])
+        parts = {'pelvis': (plate, np.array([[0, 1, 2], [0, 2, 3]]))}
+        back = np.array([[0.0, -0.15, 1.0], [0.0, -0.3, 1.0], [0.5, -0.15, 1.0], [0.05, -0.15, 0.95]])
+        out, count = robe.pushed_along(back, parts, ['pelvis'], 0.01, [0.0, -1.0, 0.0], [True, True, True, False])
+        self.assertEqual(count, 1)
+        np.testing.assert_allclose(out[0], [0.0, -0.21, 1.0], atol=1e-9)  # set out behind it, straight back
+        np.testing.assert_allclose(out[1:], back[1:])  # already behind it, beside it, or not chosen
+
     def test_shoulder_weights_even_out_over_the_surface_near_the_joint_only(self):
         # a strip of vertices along x: torso, arm, torso, arm... near the left shoulder, then far away
         vertices = np.array([[-0.2 + 0.02 * i, 0.0, 1.4] for i in range(10)] + [[0.0, 0.0, 0.5], [0.02, 0.0, 0.5], [0.04, 0.0, 0.5]])

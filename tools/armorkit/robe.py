@@ -539,27 +539,71 @@ ROUND_STEP = (np.radians(1.0), 0.005)  # the outfit's outside is mapped round th
 ROUND_SAMPLES = 6  # points along each edge of a face the map is drawn from (`round_outside`)
 
 
-def round_outside(parts, names, centre):
-    """(map, bottom): how far out from the upright line through `centre` the parts `names` reach, the largest
-    radius per `ROUND_STEP` of angle round it and of height, from `bottom` up; 0 where they do not reach. The
-    trousers' meshes are open, so `inside` cannot tell a jacket's hem in their cargo pockets; their reach round
-    the hips can."""
+def surface_samples(parts, names, keep=None):
+    """Points over the faces of the parts `names`, `ROUND_SAMPLES` along each edge; `keep(corners)` chooses faces."""
     steps = np.arange(ROUND_SAMPLES + 1) / ROUND_SAMPLES
     a, b = np.meshgrid(steps, steps, indexing='ij')
-    keep = a + b <= 1.0 + 1e-9
-    weights = np.stack([a[keep], b[keep], 1.0 - a[keep] - b[keep]], axis=1)
+    inner = a + b <= 1.0 + 1e-9
+    weights = np.stack([a[inner], b[inner], 1.0 - a[inner] - b[inner]], axis=1)
     points = []
     for name in names:
         if name not in parts:
             continue
         part_v, part_f = (np.asarray(item) for item in parts[name])
-        corners = np.asarray(part_v, float)[np.asarray(part_f, int)] - [centre[0], centre[1], 0.0]
-        turn = np.arctan2(corners[..., 1], corners[..., 0])
-        whole = np.ptp(turn, axis=1) < np.pi  # a face across the back's seam of angles is left out
-        points.append(np.einsum('kc,fcd->fkd', weights, corners[whole]).reshape(-1, 3))
-    if not points:
+        corners = np.asarray(part_v, float)[np.asarray(part_f, int)]
+        if keep is not None:
+            corners = corners[keep(corners)]
+        points.append(np.einsum('kc,fcd->fkd', weights, corners).reshape(-1, 3))
+    return np.concatenate(points) if points else np.zeros((0, 3))
+
+
+ALONG_STEP = 0.01  # metres a side of the cells a part's depth is mapped in (`pushed_along`)
+
+
+def pushed_along(vertices, parts, names, gap, direction, chosen, faces=None):
+    """(vertices, count): each `chosen` vertex not `gap` farther along `direction` than the parts `names` reach
+    there, seen along it, set out along it to that. Crouching, the trousers' seat and the backs of the thighs came
+    through the back of the jacket in the client (robe-f28, 2026-12-01): their meshes are open, so `inside` cannot
+    tell; how far back they reach can."""
+    vertices = np.asarray(vertices, float).copy()
+    way = np.asarray(direction, float) / np.linalg.norm(direction)
+    across = np.cross(way, [0.0, 0.0, 1.0] if abs(way[2]) < 0.9 else [1.0, 0.0, 0.0])
+    across /= np.linalg.norm(across)
+    up = np.cross(across, way)
+    points = surface_samples(parts, names)
+    chosen = np.asarray(chosen, bool)
+    if not len(points) or not chosen.any():
+        return vertices, 0
+    plane = np.stack([points @ across, points @ up], axis=1)
+    low = plane.min(axis=0) - ALONG_STEP
+    cells = ((plane - low) / ALONG_STEP).astype(int) + 1
+    reach = np.full(tuple(cells.max(axis=0) + 2), -np.inf)
+    np.maximum.at(reach, (cells[:, 0], cells[:, 1]), points @ way)
+    # a cell borrows its neighbours' reach: the sampled faces leave gaps
+    padded = np.pad(reach, 1, constant_values=-np.inf)
+    reach = np.max([padded[1 + i:padded.shape[0] - 1 + i, 1 + j:padded.shape[1] - 1 + j]
+                    for i in (-1, 0, 1) for j in (-1, 0, 1)], axis=0)
+    at = ((np.stack([vertices @ across, vertices @ up], axis=1) - low) / ALONG_STEP).astype(int) + 1
+    inside_map = (at >= 0).all(axis=1) & (at[:, 0] < reach.shape[0]) & (at[:, 1] < reach.shape[1])
+    there = np.full(len(vertices), -np.inf)
+    there[inside_map] = reach[at[inside_map, 0], at[inside_map, 1]]
+    short = chosen & np.isfinite(there) & (vertices @ way < there + gap)
+    move = np.zeros_like(vertices)
+    move[short] = np.outer(there[short] + gap - vertices[short] @ way, way)
+    return vertices + spread(move, faces), int(short.sum())
+
+
+def round_outside(parts, names, centre):
+    """(map, bottom): how far out from the upright line through `centre` the parts `names` reach, the largest
+    radius per `ROUND_STEP` of angle round it and of height, from `bottom` up; 0 where they do not reach. The
+    trousers' meshes are open, so `inside` cannot tell a jacket's hem in their cargo pockets; their reach round
+    the hips can."""
+    shift = np.array([centre[0], centre[1], 0.0])
+    # a face across the back's seam of angles is left out
+    whole = lambda corners: np.ptp(np.arctan2(corners[..., 1] - shift[1], corners[..., 0] - shift[0]), axis=1) < np.pi
+    points = surface_samples(parts, names, whole) - shift
+    if not len(points):
         return np.zeros((int(2 * np.pi / ROUND_STEP[0]) + 1, 1)), 0.0
-    points = np.concatenate(points)
     bottom = float(points[:, 2].min())
     span = np.arctan2(points[:, 1], points[:, 0]) + np.pi
     out = np.zeros((int(2 * np.pi / ROUND_STEP[0]) + 1, int((points[:, 2].max() - bottom) / ROUND_STEP[1]) + 1))
@@ -1435,6 +1479,11 @@ def posed_fit(vertices, faces, bones, matrix, frames, body, body_pack, folders, 
         chosen = (cleared[:, 2] < hips[2] + ROUND_ABOVE) & (arm_share < 0.5) & (clip in ROUND_CLIPS)
         cleared, round_count = pushed_round(cleared, moved, ROUND_UNDER, gap, hips, chosen, faces)
         count += round_count
+        if face == 'back':
+            # and the back past the seat and the thighs, seen from behind the hips
+            backward = -np.asarray(body_frames['pelvis_g'], float)[:3, 1]
+            cleared, along_count = pushed_along(cleared, moved, ROUND_UNDER, gap, backward, (behind > 0.5) & (arm_share < 0.5), faces)
+            count += along_count
         # each vertex's blended turn, undone: the move in the pose becomes a move at rest
         turn = np.zeros((len(vertices), 3, 3))
         for column, bone in enumerate(bones):
@@ -1484,6 +1533,116 @@ def rig(vertices, faces, body_pack, body='pmh0', outfit=None, animations=(), say
     return fitted_vertices, faces, frames, bones, matrix, {**record, 'bones': bones}
 
 
+CACHE_FOLDER = 'robe-cache'  # beside a build's folder: the reduced surface and the texture bake, kept between builds
+CACHE_VERSION = 1  # raised whenever this file's code changes what a kept surface, layout or read would hold; the
+# keys also hold the source of the modules that make them (reduce, repose, texture, gltf)
+# A build took 32 minutes, 28 of them reading the generated colours and the fine surface for the texture and 4
+# reducing the surface, though neither depends on the fit being worked on (profile of robe-f25, 2026-12-01).
+
+
+def digest(*parts):
+    """A short hash of `parts`: files by their bytes, arrays by their bytes and shape, anything else by its repr."""
+    import hashlib
+    from pathlib import Path
+    out = hashlib.sha256(repr(CACHE_VERSION).encode())
+    for part in parts:
+        if isinstance(part, Path):
+            with open(part, 'rb') as handle:
+                for chunk in iter(lambda: handle.read(1 << 24), b''):
+                    out.update(chunk)
+        elif isinstance(part, np.ndarray):
+            out.update(repr((part.shape, part.dtype.str)).encode())
+            out.update(np.ascontiguousarray(part).tobytes())
+        else:
+            out.update(repr(part).encode())
+        out.update(b'|')
+    return out.hexdigest()[:24]
+
+
+def cached_surface(cache, mesh, say=lambda *_: None):
+    """`surface(mesh)`, kept in `cache` by the mesh file's bytes and the triangle budget."""
+    import json
+    from pathlib import Path
+    from . import reduce
+    path = cache / f'surface-{digest(mesh, BUDGET["triangles"], Path(reduce.__file__), Path(repose.__file__))}.npz'
+    if path.is_file():
+        with np.load(path) as held:
+            say('surface from the cache', path.name)
+            return held['v'], held['f'], json.loads(str(held['record']))
+    vertices, faces, record = surface(mesh, say=say)
+    cache.mkdir(parents=True, exist_ok=True)
+    plain = json.dumps(record, default=lambda value: value.tolist() if hasattr(value, 'tolist') else str(value))
+    _save(path, v=np.asarray(vertices), f=np.asarray(faces), record=np.array(plain))
+    return vertices, faces, record
+
+
+def _save(path, **arrays):
+    """`np.savez` to a temporary name first: a build stopped halfway leaves no broken entry behind."""
+    partial = path.with_name(path.stem + '.partial.npz')
+    np.savez(partial, **arrays)
+    partial.replace(path)
+
+
+class Baked:
+    """A jacket's texture bake kept in `cache` by what it is made from: the reduced surface, the generated colours,
+    the fine surface, the layout tool and the size limit, never the fit. Its layout is laid on the reduced surface
+    (`layout`); what the bake reads off the colours and the fine surface at its texels is kept per `reader`. A
+    fit changes what the normal map's flat faces are and where the texture is worn, so those are made each build."""
+
+    def __init__(self, cache, vertices, faces, colours, raw, xatlas, limit, say=lambda *_: None):
+        from pathlib import Path
+        from tools.headkit import gltf
+        from . import texture
+        self.vertices, self.faces, self.colours, self.raw = np.asarray(vertices, float), np.asarray(faces, int), colours, raw
+        self.xatlas, self.limit, self.say = xatlas, limit, say
+        built = getattr(xatlas, '__file__', None)  # the loaded xatlas module: its binary, else a test's name
+        key = digest(self.vertices, self.faces, colours, raw, Path(built) if built else str(xatlas), limit, Path(texture.__file__), Path(gltf.__file__))
+        self.path = cache / f'texture-{key}.npz'
+        self.held, self.changed = {}, False
+        if self.path.is_file():
+            with np.load(self.path) as held:
+                self.held = {key: held[key] for key in held.files}
+            say('texture bake from the cache', self.path.name)
+
+    def layout(self):
+        """(mapping, faces, uvs, size): `texture.laid_out` on the reduced surface."""
+        from . import texture
+        if 'mapping' not in self.held:
+            mapping, laid, uv, size = texture.laid_out(self.xatlas, self.vertices, self.faces, self.limit)
+            self.held.update(mapping=np.asarray(mapping), laid=np.asarray(laid), uv=np.asarray(uv), size=np.array(size))
+            self.changed = True
+        return self.held['mapping'], self.held['laid'], self.held['uv'], int(self.held['size'])
+
+    def reader(self, name):
+        """A `read(points)` for `texture.colour_map` ('colour') or `texture.normal_map` ('relief'), each called once
+        per bake at the layout's texels: what it read is kept and given back to the next build."""
+        def read(points):
+            if name + '_values' not in self.held:
+                values, missed = self._source(name)(points)
+                self.held[name + '_values'], self.held[name + '_missed'] = np.asarray(values), np.asarray(missed)
+                self.changed = True
+            require(len(self.held[name + '_values']) == len(points), f'The kept {name} read does not fit this layout')
+            return self.held[name + '_values'], self.held[name + '_missed']
+        return read
+
+    def _source(self, name):
+        from tools.headkit import gltf
+        from . import texture
+        if name == 'colour':
+            field, levels = texture.open_field(self.colours)
+        else:
+            raw_v, raw_f = gltf.positions(self.raw)
+            field, levels = texture.normal_field(np.asarray(raw_v), np.asarray(raw_f))
+            del raw_v, raw_f
+        return lambda points: texture.read_field(field, levels, points)
+
+    def save(self):
+        """Keep what this build made that the cache lacked."""
+        if self.changed:
+            self.path.parent.mkdir(parents=True, exist_ok=True)
+            _save(self.path, **self.held)
+
+
 def run(document, mesh, colours, raw, xatlas, output, body_pack, number, body='pmh0', outfit=None, animations=(), say=lambda *_: None):
     """Build a jacket on the robe slot for `body` as robe `number` into `output`: the record, also `robe.json`.
 
@@ -1492,24 +1651,22 @@ def run(document, mesh, colours, raw, xatlas, output, body_pack, number, body='p
     command-line compiler refuses skin meshes, and the client compiles them itself."""
     import json
     from pathlib import Path
-    from tools.headkit import gltf
     from . import accessory, export, registry, texture
     from . import bake as baking
     require(document.get('accessory') == 'robe', 'A robe is built from a brief for the robe slot')
     output = Path(output)
     for made in (output / 'ascii', output / 'resources'):
         made.mkdir(parents=True, exist_ok=True)
-    generated, faces, record = surface(mesh, say=say)
+    cache = output.parent / CACHE_FOLDER
+    generated, faces, record = cached_surface(cache, Path(mesh), say)
     fitted_vertices, faces, frames, bones, matrix, fit_record = rig(generated, faces, body_pack, body, outfit, animations, say)
-    field, levels = texture.open_field(colours)
-    raw_v, raw_f = gltf.positions(Path(raw))
-    fine, fine_levels = texture.normal_field(np.asarray(raw_v), np.asarray(raw_f))
-    del raw_v, raw_f
-    mapping, laid, uv, size = texture.laid_out(xatlas, fitted_vertices, faces, BUDGET['texture'])
+    held = Baked(cache, generated, faces, Path(colours), Path(raw), xatlas, BUDGET['texture'], say)
+    mapping, laid, uv, size = held.layout()
     src = baking.to_field(generated)[mapping]
-    rgb, covered, missed = texture.colour_map(uv, laid, src, lambda p: texture.read_field(field, levels, p), size)
+    rgb, covered, missed = texture.colour_map(uv, laid, src, held.reader('colour'), size)
     relief, _, lost = texture.normal_map(uv, laid, src, export.vertex_normals(src, laid), fitted_vertices[mapping],
-                                         lambda p: texture.read_field(fine, fine_levels, p), size, added=np.zeros(len(laid), bool))
+                                         held.reader('relief'), size, added=np.zeros(len(laid), bool))
+    held.save()
     say(f'{size} px, covered {covered.mean():.0%}, no colour {missed}, no normal {lost}')
     piece = {'v': fitted_vertices[mapping], 'f': laid, 'uv': uv, 'rgb': rgb, 'covered': covered, 'relief': relief, 'src': src}
     tinted, colour_record = accessory.tints(piece, document)
