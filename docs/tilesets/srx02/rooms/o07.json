@@ -223,7 +223,7 @@
   {"piece": "udp2-p-05", "at": [4.1, 5.7, 0.0], "faces": "n"},
   {"piece": "purp_bookcase1", "at": [1.5, 9.46, 0.0], "faces": "s"},
   {"piece": "udp2-p-22", "at": [5.0, 9.746, 0.0], "faces": "s"},
-  {"piece": "jvb_astat01", "at": [6.4, 7.3, 0.0], "turn": 0},
+  {"piece": "jvb_astat01", "at": [6.4, 7.15, 0.0], "turn": 0},
   {"piece": "jz_sfp079", "at": [0.731, 7.6, 0.0], "turn": 0},
   {"piece": "jvb_couch03", "at": [9.2, 3.0, 0.0], "faces": "w"},
   {"piece": "jvb_tab05", "at": [7.8, 3.0, 0.0], "turn": 0},
@@ -235,10 +235,10 @@
   {"piece": "pkt_pplant01", "at": [0.8, 0.8, 0.0], "turn": 0, "scale": 0.6},
   {"piece": "pkt_pplant01", "at": [9.2, 0.8, 0.0], "turn": 0, "scale": 0.6},
   {"piece": "safe1", "at": [9.199, 9.2, 0.0], "faces": "w"},
-  {"piece": "jvb_fcab02", "at": [7.5, 7.418, 0.0], "faces": "n"},
-  {"piece": "jvb_fcab02", "at": [8.0, 7.418, 0.0], "faces": "n"},
-  {"piece": "udp2-p-57", "at": [9.56, 7.7, 0.0], "faces": "w"},
-  {"piece": "ek_ad_crate", "at": [7.8, 9.35, 0.0], "faces": "s"}
+  {"piece": "jvb_fcab02", "at": [9.0, 7.418, 0.0], "faces": "n"},
+  {"piece": "jvb_fcab02", "at": [9.5, 7.418, 0.0], "faces": "n"},
+  {"piece": "udp2-p-57", "at": [9.56, 8.3, 0.0], "faces": "w"},
+  {"piece": "ek_ad_crate", "at": [9.35, 5.6, 0.0], "faces": "w"}
  ],
  "placeLater": [{"what": "a hidden or secure door to the store: the doorway is open"}, {"what": "safe, crate and filing cabinets as locked containers"}, {"what": "the desk computer as a terminal"}]
 }
