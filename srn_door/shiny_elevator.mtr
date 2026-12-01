@@ -1,0 +1,8 @@
+renderhint NormalAndSpecMapped
+
+texture0 shiny_elevator
+texture1 shiny_elevator_n
+texture2 shiny_elevator_s
+texture3 shiny_elevator_r
+texture4 null
+texture5 null

@@ -1,0 +1,8 @@
+renderhint NormalAndSpecMapped
+
+texture0 vmr01_thron2
+texture1 vmr01_thron2_n
+texture2 vmr01_thron2_s
+texture3 vmr01_thron2_r
+texture4 null
+texture5 null
