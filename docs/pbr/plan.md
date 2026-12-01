@@ -133,8 +133,9 @@ Updated 2026-12-01, after Phase 5 and the follow-up below. The Phase 0 list it r
 - The inventory finds a compiled model's textures by scanning for known names. A name that is also a map stem
   (`1_n`, `1_r`, `1_s`) or a common word (`default`) shows up as a texture to do; those are not textures.
 - Stock texture names used by project models stay flat (decided per texture).
-- The texture-memory gate was measured as the size of the loaded HAK files, before `srn_plc_pbr` grew to about
-  1.46 GiB in Phase 4. Frame time and texture memory have not been measured since Phase 1.
+- The texture-memory gate was measured in Phase 1 as the size of the loaded HAK files. Re-measured after the
+  follow-up (2026-12-01): every texture the srx01 set can draw, with its maps, is about 0.83 GiB on the GPU (418 MiB
+  colour, 434 MiB maps, compressed sizes as stored), well under 3 GB.
 - Phase 1 replaced the shared `glass` picture (`srn_door/glass.dds`, drawn by about 189 models: doors, tiles and
   placeables) with plain white at 64% opacity. The user chose the amber textured glass back (2026-12-01): the picture
   is restored from `1bb5e1384`; its material, TXI and maps stay.
@@ -245,6 +246,16 @@ This follow-up builds the real surfaces among them and records the rest.
   - Decals: `az-msc-drtdr`, `dirtmap_003`.
   - Envkit's own pictures, under envkit's rules: `ek_sb_power_w`, `pc2`.
   - Not textures (inventory name scan): `1_n`, `1_r`, `1_s`, `m3_hds1b_n` (a normal map a model names as its colour).
+
+### Follow-up client run (2026-12-01)
+
+- Look (`docs/pbr/followup-review.json`, `output/pbr/followup/review-after` and `review-glass`): the 22 UV-fixed
+  models, the newly built props and the glass users, by day and night. No black faces, stretched or broken
+  textures; the restored amber glass draws translucent with its ripples (helicopter rotors and canopy).
+- Frame rates on the srx01 district block (`districts.json`, its buildings and two placeable groups, 19 views, cap
+  200, vsync off), without and with `srn_plc_pbr`, 12-second counter: block 175.1 and 176.1 fps, props 182.3 and
+  176.4 fps, all views 177.7 and 176.2 fps. Frame time +0.9% overall and +3.3% on the prop views, within the 10% gate.
+  The rates sit below the cap, so they measure the client rather than the limiter.
 
 ## Phases
 
