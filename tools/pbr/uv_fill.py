@@ -29,14 +29,21 @@ def require(condition, message):
 
 def pin_point(picture):
     """(u, v) of the texel nearest the picture's median colour where its 5x5 neighbourhood is quietest; v counts up
-    from the bottom row, as NWN's texture coordinates do."""
-    rgb = np.asarray(picture.convert('RGB'), dtype=np.float32)
+    from the bottom row, as NWN's texture coordinates do. Only a texel whose whole neighbourhood is opaque is chosen,
+    and the median is of the opaque texels: an atlas's see-through parts would draw the mesh see-through."""
+    rgba = np.asarray(picture.convert('RGBA'), dtype=np.float32)
+    rgb, alpha = rgba[..., :3], rgba[..., 3]
     height, width = rgb.shape[:2]
-    median = np.median(rgb.reshape(-1, 3), axis=0)
+    opaque = alpha >= 255
+    require(opaque.any(), 'The picture has no opaque texel to pin to')
+    median = np.median(rgb[opaque], axis=0)
     pad = np.pad(rgb, ((2, 2), (2, 2), (0, 0)), mode='edge')
     windows = np.lib.stride_tricks.sliding_window_view(pad, (5, 5), axis=(0, 1))
     quiet = windows.std(axis=(-2, -1)).mean(axis=-1)
     score = np.abs(rgb - median).sum(axis=-1) + 2 * quiet
+    solid = np.lib.stride_tricks.sliding_window_view(np.pad(opaque, 2, mode='edge'), (5, 5)).all(axis=(-2, -1))
+    score[~solid] = np.inf
+    require(np.isfinite(score).any(), 'The picture has no opaque 5x5 neighbourhood to pin to')
     row, column = np.unravel_index(int(np.argmin(score)), score.shape)
     return (column + 0.5) / width, 1 - (row + 0.5) / height
 

@@ -76,6 +76,14 @@ class Fill(unittest.TestCase):
         u, v = uv_fill.pin_point(picture)
         self.assertGreaterEqual(u, 0.5)
 
+    def test_pin_point_keeps_off_see_through_texels(self):
+        picture = Image.new('RGBA', (16, 16), (0, 0, 0, 0))  # mostly see-through: its median colour is there
+        for x in range(10, 16):
+            for y in range(16):
+                picture.putpixel((x, y), (200, 10, 10, 255))
+        u, v = uv_fill.pin_point(picture)
+        self.assertGreaterEqual(u, 12 / 16)  # an opaque texel with an opaque 5x5 neighbourhood
+
 
 if __name__ == '__main__':
     unittest.main()
