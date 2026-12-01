@@ -8,6 +8,7 @@ import re
 import shutil
 import subprocess
 
+import body_necks
 from gpu_job import FIELD_NODE, GEOMETRY_NODE, file_from, link_or_copy
 import guards
 from head_files import sha, write_json
@@ -438,7 +439,8 @@ def set_up(workspace, name, design, reach=.04, slope=-.2, deviations=(), approva
         shutil.copy2(workspace.require('palettes')/file, head/'inputs'/file)
     shutil.copy2(workspace.path(workspace.data['headBindings']), head/'bindings.json')
     shutil.copy2(workspace.require('mdlCompiler'), head/'mdl-compiler.json')
-    shutil.copy2(workspace.body_neck(race, sex), head/'inputs'/'body-neck.json')
+    # Made from the repository's srn_body, and rebuilt when the body's rig or neck changes (runbook 503).
+    shutil.copy2(body_necks.ensure(workspace, race, sex), head/'inputs'/'body-neck.json')
     species = workspace.design_reference(race, sex)
     receipt = {'headId': name, 'race': race, 'sex': sex, 'slot': slot,
                'route': 'bootstrap: one front design -> headkit matte -> Pixal single-view geometry + appearance -> headkit CPU chain with neck cut -> native (Blender + NeverBlender)',

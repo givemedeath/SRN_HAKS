@@ -1,8 +1,6 @@
- 
 renderhint NormalAndSpecMapped
- 
-// Textures 
-texture0 null
+
+texture0 m3_medmet3a_d
 texture1 m3_medmet3_n
 texture2 null
 texture3 null

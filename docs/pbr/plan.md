@@ -248,11 +248,11 @@ MDRNEE materials (PR #32, `m3_`) whose maps are at full colour size, 178 MiB: th
 the placeables phase, family by family with a before-and-after look, saving about 130 MiB in `srn_placeable`.
 
 Run over every in-scope pack (2026-11-29, 1,353 materials, models of every in-scope pack read): 117 problems left,
-all in work already shipped and each fixed when its phase reaches it (user, 2026-11-29). In the placeables phase:
-`srn_placeable`'s 17, that is 6 maps in BioWare's own DDS format, 9 texture names no pack holds, and 2 materials
-with no colour picture (a map several materials name is told once). In the srx01 tile phase (or the
-pilot, if its family uses them): 100 meshes in 12 tile models (`srn_t_fcx01`) that draw `gris3` with no texture
-coordinates.
+all in work already shipped and each fixed when its phase reaches it (user, 2026-11-29). All 117 problems are now
+resolved (2026-11-30): `srn_t_fcx01`'s `gris3` UVs were fixed earlier, and `srn_placeable`'s 17 legacy errors (6
+BioWare DDS `bg3_006*` maps + swapped `bg3_006_3.mtr` slots, `m3_bmt_v13.mtr`, `m3_medmet3.mtr`, `m3_ba_lyic.mtr`,
+`m3_windows2.mtr`, and 0-byte `m3_shadow.mtr`) were fixed in the legacy cleanup pass (`tools.pbr.check`: **4,989
+materials in 17 packs, 0 problems**).
 
 - `tools.pbr.check` passes for the family's materials. A model that fails stays on its colour map.
 - The built pack is under its limit, measured after the build.

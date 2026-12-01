@@ -25226,7 +25226,7 @@ Orientation=180
 
 [TILE699DOOR1]
 Type=0
-X=-3.25
+X=-3
 Y=2
 Z=0
 Orientation=180
@@ -25270,7 +25270,7 @@ Orientation=180
 
 [TILE700DOOR1]
 Type=0
-X=-3.25
+X=-3
 Y=2
 Z=0
 Orientation=180
@@ -25487,7 +25487,7 @@ SourceLight2=0
 AnimLoop1=0
 AnimLoop2=0
 AnimLoop3=1
-Doors=3
+Doors=2
 Sounds=0
 PathNode=N
 Orientation=180
@@ -25508,13 +25508,6 @@ X=3.2
 Y=-2.4
 Z=0
 Orientation=180
-
-[TILE705DOOR2]
-Type=0
-X=1.6
-Y=3.4
-Z=0
-Orientation=270
 
 [TILE706]
 Model=srx02_r05f_01
@@ -25538,7 +25531,7 @@ SourceLight2=0
 AnimLoop1=0
 AnimLoop2=0
 AnimLoop3=1
-Doors=3
+Doors=2
 Sounds=0
 PathNode=N
 Orientation=180
@@ -25559,13 +25552,6 @@ X=3.2
 Y=-2.4
 Z=0
 Orientation=180
-
-[TILE706DOOR2]
-Type=0
-X=1.6
-Y=3.4
-Z=0
-Orientation=270
 
 [TILE707]
 Model=srx02_r06u_01
@@ -27376,7 +27362,7 @@ ImageMap2D=udp2_a24_03
 [TILE748DOOR0]
 Type=0
 X=-5
-Y=2.4
+Y=2.3
 Z=0
 Orientation=270
 
@@ -27471,7 +27457,7 @@ ImageMap2D=udp2_a24_03
 [TILE750DOOR0]
 Type=0
 X=-5
-Y=2.4
+Y=2.3
 Z=0
 Orientation=270
 
@@ -27704,14 +27690,14 @@ Orientation=180
 
 [TILE755DOOR1]
 Type=0
-X=-3.5
+X=-2.85
 Y=0.2
 Z=0
 Orientation=180
 
 [TILE755DOOR2]
 Type=0
-X=3.4
+X=2.85
 Y=0.2
 Z=0
 Orientation=180
@@ -27755,14 +27741,14 @@ Orientation=180
 
 [TILE756DOOR1]
 Type=0
-X=-3.5
+X=-2.85
 Y=0.2
 Z=0
 Orientation=180
 
 [TILE756DOOR2]
 Type=0
-X=3.4
+X=2.85
 Y=0.2
 Z=0
 Orientation=180
@@ -28186,7 +28172,7 @@ Orientation=180
 
 [TILE765DOOR1]
 Type=0
-X=3.2
+X=2.75
 Y=1.4
 Z=0
 Orientation=180
@@ -28230,7 +28216,7 @@ Orientation=180
 
 [TILE766DOOR1]
 Type=0
-X=3.2
+X=2.75
 Y=1.4
 Z=0
 Orientation=180
