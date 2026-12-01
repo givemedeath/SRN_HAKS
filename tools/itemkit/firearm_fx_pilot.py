@@ -38,7 +38,7 @@ FIRE_CLIP = re.compile(r'(?ms)^(newanim (fire_(?:pst|rfl|sg|smg))_\S+ a_ba_custo
 QUIET_CLIPS = ('pause1', 'pause2', 'walk', 'run', 'xbowrdy', 'bowrdy', 'bow', '1hreadyr', '1hreadyl', 'nwreadyr', 'nwreadyl')
 # The replacement names a body plays between shots (stances, reloads, the grenade), for every slot. Each gets an empty
 # clip too, or the gun keeps looping its fire clip through them.
-QUIET_STEMS = ('ready_rfl', 'ready_sg', *pilot.STANCE_COPIES.values(), *pilot.RELOAD_VARIANTS, 'reload_dual', 'throw_gren')
+QUIET_STEMS = (*pilot.READY.values(), *pilot.RELOAD_VARIANTS, 'reload_dual', 'throw_gren')
 BURST_LIFE = 1.5
 BURST_SIZE = .5
 # Old mod effects (`--old-fx`), relative to the `!Combat Override System` folder. The flash is 9 sprites on stock

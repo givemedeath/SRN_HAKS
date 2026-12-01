@@ -42,12 +42,11 @@ WEAPONS = {'rifle': {'parts': ('wbwxh_t_015.mdl',), 'barrel': (-.33, -.03), 'fro
 TWO_HANDED = {'custom11lp': 'rifle', 'custom12lp': 'pistol', 'custom14lp': 'smg', 'custom19lp': 'shotgun'}
 DUAL = {'custom13lp': 'pistol', 'custom15lp': 'smg'}
 RELOADS = ('custom17start',)
-# Crossbow-class weapons get their own ready stance, built from the shot clip's rest pose. Leave `xbowr` alone: mapping
-# it folds the right forearm back over the shoulder for as long as the weapon is in combat.
-READY = {'custom11lp': 'ready_rfl', 'custom19lp': 'ready_sg'}
-# Pistol and SMG stances play their fire clip's motion under a name of their own, because effect guns fire on the
-# fire names. Mapping the fire clip onto the ready names would flash and eject casings while standing.
-STANCE_COPIES = {'fire_pst': 'ready_pst', 'fire_smg': 'ready_smg'}
+# Every gun gets its own ready stance: the shot clip's rest pose held still, with the stock `xbowrdy` sway and no kick
+# or events. Leave `xbowr` alone: mapping it folds the right forearm back over the shoulder for as long as the weapon is
+# in combat. Pistol and SMG stances have names of their own because effect guns fire on the fire names. Until 1.8.0
+# they were copies of the fire clips, so the stance kicked every second.
+READY = {'custom11lp': 'ready_rfl', 'custom19lp': 'ready_sg', 'custom12lp': 'ready_pst', 'custom14lp': 'ready_smg'}
 # The engine fires on the stock clip's `hit` (0.5 s in `throwr` and `xbowshot`), not on ours. These clips kick at
 # 0.13 s, so their loop is turned later to kick at 0.5 s. Ready stances still come from the unshifted first pose.
 RECOIL_DELAY = {'custom11lp': .37, 'custom19lp': .37}
@@ -494,7 +493,7 @@ def hand_gap(root, clip):
 
 
 def ready_blocks(name, slot, suffix, solved, tree, stock, scale, drifts, root):
-    """The `xbowrdy` stance clip for one solved crossbow-class clip, or none for other weapons."""
+    """The stance clip for one solved fire clip, or none for clips without a stance."""
     if name not in READY:
         return []
     code = READY[name]
@@ -544,8 +543,6 @@ def stage_animation(hak, stock_dir, source_dir, body, weapons, stance):
             solved = solve_support(raw, roots[0], marks)
             delay = RECOIL_DELAY.get(name)
             blocks.append(clip_text(label, 'a_ba_custom', delayed(solved, delay) if delay else solved, tree))
-            if code in STANCE_COPIES:
-                blocks.append(clip_text(f'{STANCE_COPIES[code]}_{slot}', 'a_ba_custom', solved, tree))
             if code == 'fire_rfl':
                 blocks += [clip_text(f'{auto}_{slot}', 'a_ba_custom', kicked(solved, RIFLE_KICK, **spec), tree)
                            for auto, spec in AUTO.items()]
@@ -555,8 +552,6 @@ def stage_animation(hak, stock_dir, source_dir, body, weapons, stance):
                 wide, _ = retarget(read_clip(sources[sex], name), names, stock_bind, binds[1])
                 large = solve_support(wide, roots[1], marks)
                 blocks.append(clip_text(label + 'l', 'a_ba_custom', delayed(large, delay) if delay else large, tree))
-                if code in STANCE_COPIES:
-                    blocks.append(clip_text(f'{STANCE_COPIES[code]}_{slot}l', 'a_ba_custom', large, tree))
                 if code == 'fire_rfl':
                     blocks += [clip_text(f'{auto}_{slot}l', 'a_ba_custom', kicked(large, RIFLE_KICK, **spec), tree)
                                for auto, spec in AUTO.items()]

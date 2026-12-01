@@ -121,7 +121,19 @@ class Retarget(unittest.TestCase):
         wanted = {f'{code}_{slot}' for code in codes for slot in pilot.SLOTS}
         wanted |= {f'{code}_{slot}l' for code in codes - shared for slot in pilot.SLOTS if slot.endswith('f')}
         self.assertEqual(wanted - clips, set())
-        self.assertEqual(len(wanted), 175)
+        self.assertEqual(len(wanted), 205)  # the 30 automatic rifle clips (AUTO) are not counted here
+
+    def test_shipped_stances_hold_still_without_events(self):
+        # 1.8.0: ready_pst and ready_smg were copies of their fire clips, so the stance kicked every second.
+        text = (pilot.REPO / 'srn_body' / 'a_ba_custom.mdl').read_text(encoding='cp1252')
+        held = (*pilot.CHAIN[2:], 'rhand', 'lhand')
+        for stem in pilot.READY.values():
+            for slot in (*pilot.SLOTS, *(s + 'l' for s in pilot.SLOTS if s.endswith('f'))):
+                clip = pilot.read_clip(text, f'{stem}_{slot}')
+                self.assertEqual(clip['events'], [], f'{stem}_{slot}')
+                for node in held:
+                    for rows in clip['nodes'].get(node, {}).values():
+                        self.assertTrue(np.allclose(rows[:, 1:], rows[0, 1:], atol=1e-6), f'{stem}_{slot} {node}')
 
     def test_delayed_turns_a_loop_later(self):
         clip = {'length': 1., 'events': [('0.0', 'hit')], 'nodes': {

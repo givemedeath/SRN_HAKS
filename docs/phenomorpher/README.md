@@ -8,6 +8,7 @@ Version 1.3.0 reshapes the race bodies to canon lore and publishes the c7 Human 
 Version 1.5.0 adds firearm effects and fixes the crossbow carry (see [Release 1.5.0](#release-150-firearm-effects-and-crossbow-carry)).
 Version 1.6.0 publishes the c8 Human lock: new necks and a shorter female neck (see [Release 1.6.0](#release-160-the-c8-human-necks)).
 Version 1.7.0 puts the c8 neck on the other races and resizes 56 race library heads (see [Release 1.7.0](#release-170-the-c8-neck-on-every-race)).
+Version 1.8.0 rebuilds the pistol and SMG stance clips so they hold the aim instead of firing (see [Release 1.8.0](#release-180-pistol-and-smg-stances-hold-the-aim)).
 Use [game-ready-assets.json](game-ready-assets.json) as the current resource and
 target contract. Previous Human delivery manifests remain historical records.
 
@@ -15,6 +16,30 @@ The user approved these shapes and requested publication on 2026-10-13 after
 the final client and clothing checks. That release changed resource routing and
 skin/material defaults; it did not reshape any approved body or change its rig.
 The selected female posture is **hips level + original upper lean/breathing**.
+
+## Release 1.8.0: pistol and SMG stances hold the aim
+
+A live SR_NWN session (2026-11-30) showed a pistol idle that read as the pistol firing. Since 1.5.0, `ready_pst` and
+`ready_smg` were copies of `fire_pst` and `fire_smg` under their own names, so the looping stance replayed the recoil
+kick every second. The user asked for stances that read as a held aim.
+
+* **`srn_body/a_ba_custom.mdl`** rebuilds the 30 `ready_pst` and `ready_smg` clips the way `ready_rfl` and `ready_sg`
+  are built (`combat_clip_pilot.READY`): the fire clip's first, pre-kick pose held for the 1 s loop, the stock
+  `xbowrdy` breathing laid over the pelvis, torso, neck and head, and the feet pinned. No `hit` or other event.
+  The arms ride the torso, so the gun stays forward where the fire clip aims it.
+* Clip names, the 15 slots per stem, lengths and the mapping SR_NWN uses are unchanged. Every other clip in the file
+  is byte-identical to 1.7.0, and so is every other resource. The gun parts' empty stance clips are untouched.
+* Desk check (Human male, Human female Fit and Large, Troll male): across the loop the right hand stays at the fire
+  clip's rest pose in the torso frame (0.0 cm, 0.0 degrees), where `fire_pst` moves it 13 to 21 cm and `fire_smg` 4 to
+  6.5 cm. The breathing moves the hand 6.3 cm (pistol, Human) and 3.1 cm (SMG) in the world, against 4.5 cm for the
+  rifle stance. Foot drift is 0. How the stance reads in the client is still a person's call.
+* `tools/armorkit/seam-contract.json` (version 6) is not re-measured here and still names the 1.7.0 `a_ba_custom`.
+  A re-measure on 1.8.0 (2026-11-30) moves bend statistics because the stances now hold the aim: knee p95 up to
+  +1.7 degrees, waist p95 +0.2 to +0.4, other p95 and p99 under 1 degree, shoulder median about -3; the waist minimum
+  overlap rises up to 4 mm and the neck's under 1 mm. Whether to adopt it as version 7 is armorkit's call.
+
+Rollback is contract 1.7.0: restore `srn_body/a_ba_custom.mdl` (`71e091a8…`, 4,541,847 bytes), this contract and the
+pin in `runtime_rules.py`.
 
 ## Release 1.7.0: the c8 neck on every race
 

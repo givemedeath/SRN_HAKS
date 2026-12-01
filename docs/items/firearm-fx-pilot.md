@@ -403,9 +403,12 @@ Contract 1.5.0, 2026-11-07, at the user's request ("let's ship it", with the cro
 - **Predator:** new to this build. Its port sits on its right face just below the slide where the grip starts,
   measured from its cross-sections like the others.
 - **Between shots (review fix):** each gun has empty clips for every slot's stance, reload and grenade name
-  (`quiet_names`), and the pistol and SMG stances play `ready_pst`/`ready_smg`, copies of their fire clips under
-  their own names (`STANCE_COPIES`). Before this, a stance mapped to a fire clip fired the effects, and a gun with no
-  clip for a stance or reload kept looping its fire clip.
+  (`quiet_names`), and the pistol and SMG stances play `ready_pst`/`ready_smg`, clips of their own names. Before
+  this, a stance mapped to a fire clip fired the effects, and a gun with no clip for a stance or reload kept looping
+  its fire clip. Until contract 1.8.0 those stance clips were copies of the fire clips, so the stance kicked every
+  second (seen in a live SR_NWN session, 2026-11-30). Since 1.8.0 they are built like `ready_rfl`: the fire clip's
+  pre-kick pose held still with the stock `xbowrdy` breathing, feet pinned, no events
+  ([Release 1.8.0](../phenomorpher/README.md#release-180-pistol-and-smg-stances-hold-the-aim)).
 - **Sideways lean (2026-11-17, user: "Refit published"):** the build stands the Colt, Ingram and Predator upright by a
   rigid turn about the grip point (`STRAIGHTEN`; see `early-checks-and-recovery.md`, "Guns published before the
   check"). Fired in game on the Human male from the ASCII build; not shipped into the packs until approved.

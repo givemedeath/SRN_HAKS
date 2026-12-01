@@ -3,7 +3,9 @@
 Everything SR_NWN needs to use the firearm animations, gun effects and sounds shipped from SRN_HAKS. The sources are
 [givemedeath/SRN_HAKS#95](https://github.com/givemedeath/SRN_HAKS/pull/95) (contract 1.4.0: clips and sounds) and
 [givemedeath/SRN_HAKS#98](https://github.com/givemedeath/SRN_HAKS/pull/98) (contract 1.5.0: gun effects, automatic rifle
-clips, recoil and elbow fixes, crossbow carry fix). Check that both have merged before relying on these packs.
+clips, recoil and elbow fixes, crossbow carry fix). Contract 1.8.0 rebuilds the pistol and SMG stance clips so they
+hold the aim instead of replaying the fire kick ([Release 1.8.0](README.md#release-180-pistol-and-smg-stances-hold-the-aim)).
+Check that these have merged before relying on the packs.
 
 Nothing plays these resources yet. SRN_HAKS supplies them, and SR_NWN owns the firing framework and the sound wiring.
 
@@ -29,10 +31,11 @@ Nothing plays these resources yet. SRN_HAKS supplies them, and SR_NWN owns the f
 | `srn_weapon` | `srnfx_casing.tga` | New in 1.5.0: tumbling casing sheet |
 | `srn_sound` | 17 WAVs, listed under Sounds | New in 1.4.0. No 2DA row references them |
 
-- SHA-256: `a_ba_custom.mdl` `71e091a80df1469d4d3a5f4771b4d4f62c01e39396b1fb4580cc33bb7de0a4bb` (4,541,847 bytes ASCII),
+- SHA-256: `a_ba_custom.mdl` `df485cc898e55538ccde281372fb028c99feb9b25a39939c03b062c1f19441de` (4,240,516 bytes ASCII,
+  1.8.0; 1.5.0 to 1.7.0 shipped `71e091a8…`, 4,541,847 bytes),
   `a_ba_non_combat.mdl` `708fd5b94f431e32e4991f960ddcfe16ea2bee9be07c1100f8f876be0cd9e632` (712,917 bytes ASCII). The gun
   parts' hashes are in `docs/items/approved-weapons-v1.json`, which keeps each part's pre-effects hash too.
-- Body contract is 1.5.0, in `docs/phenomorpher/game-ready-assets.json`. No 2DA changed, so `ammunitiontypes.2da`,
+- Body contract is 1.8.0, in `docs/phenomorpher/game-ready-assets.json`. No 2DA changed, so `ammunitiontypes.2da`,
   `weaponsounds.2da` and `visualeffects.2da` are SR_NWN's to supply.
 - A game patch to `a_ba_custom` or `a_ba_non_combat` would be shadowed by these files.
 - `srn_body` now changes every crossbow holder, stock crossbows included: no shoulder carry out of combat.
@@ -51,8 +54,8 @@ Names are `<action>_<weapon>_<slot>`. All 235 are in `a_ba_custom`, which every 
 | `ready_sg` | Shotgun stance | 15 | 1 s | None | `xbowrdy` |
 | `fire_pst` | Pistol fire | 15 | 1 s | 0 s | `throwr` |
 | `fire_smg` | SMG fire | 15 | 1 s | None | `throwr` |
-| `ready_pst` | Pistol stance: `fire_pst`'s motion under its own name | 15 | 1 s | None | Ready names, below |
-| `ready_smg` | SMG stance: `fire_smg`'s motion under its own name | 15 | 1 s | None | Ready names, below |
+| `ready_pst` | Pistol stance: `fire_pst`'s aim held still, with breathing | 15 | 1 s | None | Ready names, below |
+| `ready_smg` | SMG stance: `fire_smg`'s aim held still, with breathing | 15 | 1 s | None | Ready names, below |
 | `fire_dpst` | Dual pistol fire | 10 | 1 s | None | `throwr` |
 | `fire_dsmg` | Dual SMG fire | 10 | 1 s | None | `throwr` |
 | `reload_rfl` | Rifle reload, and shotgun until it has its own | 15 | 2 s | None | `custom16lp` |
@@ -64,6 +67,9 @@ Names are `<action>_<weapon>_<slot>`. All 235 are in `a_ba_custom`, which every 
 - The engine launches the shot on the stock clip's own `hit` (0.5 s in `xbowshot` and `throwr`), not on ours. In 1.5.0
   the rifle and shotgun kicks moved 0.37 s later so they land at 0.5 s; the pistol already did.
 - 1.5.0 also bends the pistol support elbow down and out instead of into the chest.
+- Since 1.8.0 every stance (`ready_rfl`, `ready_sg`, `ready_pst`, `ready_smg`) is its fire clip's pre-kick pose held for
+  the loop, with the stock `xbowrdy` breathing on the hips, torso, neck and head and the feet pinned. No stance kicks.
+  Before 1.8.0 `ready_pst` and `ready_smg` were copies of the fire clips, so a pistol or SMG stance read as firing.
 
 ### Slot
 
@@ -114,7 +120,8 @@ void MapClip(object oActor, string sStock, string sStem)
   doesn't reach that overlay anyway.
 - **Pistol and SMG stance:** map `ready_pst` or `ready_smg` onto `bowrdy`, `bow`, `1hreadyr`, `1hreadyl`, `nwreadyr` and `nwreadyl`.
   Never map the `fire_*` names onto stances: the effect guns fire on those names, so the stance would flash and eject
-  casings (1.5.0 changed this from 1.4.0's advice).
+  casings (1.5.0 changed this from 1.4.0's advice). The names and this mapping are unchanged in 1.8.0; only the clips'
+  motion changed, so `FirearmClipTable` needs no edit, only the new `srn_body` pack.
   Without it, the stock ready stance hides the pistol behind the body between shots.
 - **Grenade:** map `custom18lp` to `throw_gren` and play `ANIMATION_LOOPING_CUSTOM18`.
 
