@@ -250,6 +250,8 @@ def command_library(args):
     text = library.relabelled(table.read_bytes().decode('cp1252'), entries).encode('cp1252'); names = {entry['blueprint'] for entry in entries}
     taken = names & {path.stem.lower() for folder in repo.glob('srn_*') if folder != shelf for path in folder.glob('*.utp')}
     require(not taken, 'Other packs hold blueprints of these names: ' + ', '.join(sorted(taken)[:5]))
+    require(shelf == repo / 'srn_placeable', 'The record of written blueprints (' + library.WRITTEN + ') is of srn_placeable alone')
+    gone = library.stale(repo, entries)
     with tempfile.TemporaryDirectory() as scratch:
         read, write = _gff(scratch); palette = _palette(args.game, shelf, data, entries, scratch, read)
         found = _run([_tool('nwn_resman_grep'), '--root', args.game, '--no-ovr', '-p', '.utp']).stdout.decode(errors='replace').split()
@@ -265,7 +267,6 @@ def command_library(args):
             if not (shelf / name).is_file() or (shelf / name).read_bytes() != content:
                 (shelf / name).write_bytes(content)
         write(palette, shelf / blueprints.PALETTE)
-    gone = library.stale(repo, entries)
     for name in gone:
         (shelf / f'{name}.utp').unlink(missing_ok=True)
     table.write_bytes(text); (repo / library.WRITTEN).write_text(library.record(entries), encoding='utf-8', newline='\n')

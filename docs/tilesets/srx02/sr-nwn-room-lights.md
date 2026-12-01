@@ -25,13 +25,20 @@ client.
 
 ## Switching a room live
 
-Plain NWScript cannot change a tile's animation loops: `nwscript.nss` has `SetTileMainLightColor`,
-`SetTileSourceLightColor` and `RecomputeStaticLighting`, but no tile loop call. SR_NWN does not use Anvil (its
-`NwArea.SetTiles` was the first idea here, written 2026-11-27); a live loop switch needs SR_NWN's own host to set the
-tile's third loop in the server's area and send it to the clients in the area. Until that is proven, rooms switch by
-their lights alone (below).
+SR_NWN does not use Anvil; it uses NWNX directly (user, 2026-12-01). Anvil's `NwArea.SetTiles`, the first idea here,
+has a counterpart in plain NWScript, the game's own `SetTileJson` (`nwscript.nss` of the installed game, read
+2026-12-01; the 2026-11-27 finding that NWScript had no tile loop call was wrong). Use it:
 
-**What works in NWScript today, the light switch:**
+- `SetTileJson(oArea, jTiles, SETTILE_FLAG_RECOMPUTE_LIGHTING)` changes several tiles at once and "will also update the
+  tiles for all players in the area". Each object of `jTiles` takes `index` (row · width + column), `tileid`,
+  `orientation`, `height` and `animloop3` (1 on, 0 off). `animloop1` and `animloop2` left out keep their current
+  value; `tileid`, `orientation` and `height` left out become 0, so give each its own from `GetTileID`,
+  `GetTileOrientation` and `GetTileHeight` at the tile's centre.
+- `SetTileAnimationLoops(locTile, b1, b2, b3)` sets one tile's three loops, but the game has no call to read a loop, so
+  the other two would need NWNX's `NWNX_Area_GetTileAnimationLoop`.
+- Not `NWNX_Area_SetTileAnimationLoop`: its own note says clients must re-enter the area to see it.
+
+The switch, in order:
 
 1. **Remember the lights.** Before the first switch-off, remember each tile's main and source light colours, in
    locals on the switch or the area:
@@ -41,13 +48,10 @@ their lights alone (below).
    - Off: `SetTileMainLightColor(tile, TILE_MAIN_LIGHT_COLOR_BLACK, TILE_MAIN_LIGHT_COLOR_BLACK)`, and the same for
      source lights.
    - On: the remembered colours.
-3. **Recompute once.** Call `RecomputeStaticLighting(area)` once after all of the room's tiles.
+3. **Set the loop and recompute.** One `SetTileJson` over the room's tiles with `animloop3` 0 or 1 and
+   `SETTILE_FLAG_RECOMPUTE_LIGHTING`, after the lights, so the one recompute takes both.
 
-The fittings then keep the look they were painted with: a room painted lit shows lit lamps in the dark. A room meant
-to start dark is set in the Toolset (third loop off, black main lights).
-
-**With a host that can set the loop,** the same switch also sets each tile's AnimationLoop3 (0 off, 1 on), keeping its
-tile id, orientation, height and other two loops, before the one recompute.
+A room meant to start dark is set in the Toolset (third loop off, black main lights).
 
 **A room's tiles.** These are the tiles inside its walls: a prefab room is one palette group, and its tiles are the
 group's rows × columns from where it was painted. The simplest record is a light switch placeable with locals for the
@@ -55,7 +59,7 @@ room's first and last column and row.
 
 ## To prove before relying on it
 
-- That the host's loop change shows the switch to players already in the area, without a re-enter or a visible
-  rebuild of the tile.
+- That `SetTileJson` with only `animloop3` changed shows the switch to players already in the area, without a
+  re-enter or a visible rebuild of the tile.
 - That the lighting recompute after the switch is quick enough for a light switch, in a room and in a large area.
-- Until both hold, the switch is the lights-only one above.
+- If either fails, the switch sets the lights only, and the fittings keep the look they were painted with.
