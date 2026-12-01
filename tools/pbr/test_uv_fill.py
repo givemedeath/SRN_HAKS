@@ -140,6 +140,17 @@ endnode
         self.assertEqual(tvert_rows(text, 6)[3:], [(0.5, 0.5), (0.5001, 0.5), (0.5, 0.5001)])
         self.assertEqual(uv_fill.fill(text, 'jr_tube', 'box'), (text, []))
 
+    def test_coordinates_on_a_line_keep_their_colours(self):
+        line = MODEL.split('node trimesh mapped')[0].replace('    0 1 2  4  0 0 0  0\n    2 3 0  4  0 0 0  0\n',
+            '    0 1 2  4  0 1 1  0\n    2 3 0  4  1 0 0  0\n  tverts 2\n    0.1 0.5 0\n    0.9 0.5 0\n')
+        text, changed = uv_fill.fill(line, 'jr_tube', 'box')
+        self.assertEqual(changed, ['plain'])
+        # every corner keeps its own coordinate along the line; one per face moves a hair off it for an area
+        expected = [(0.1, 0.5), (0.9, 0.5), (0.9, 0.5001), (0.9, 0.5), (0.1, 0.5), (0.1, 0.4999)]
+        for got, want in zip(tvert_rows(text, 6), expected):
+            self.assertAlmostEqual(got[0], want[0]); self.assertAlmostEqual(got[1], want[1])
+        self.assertEqual(uv_fill.fill(text, 'jr_tube', 'box'), (text, []))
+
     def test_a_mesh_without_faces_keeps_a_tverts_line(self):
         empty = 'node trimesh e\n  bitmap wood\n  verts 1\n    0 0 0\n  faces 0\n  tverts 0\nendnode\n'
         text, changed = uv_fill.fill(empty, 'wood', 'box')

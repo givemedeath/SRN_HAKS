@@ -16,8 +16,9 @@ Two ways, chosen per texture by the caller:
 
 A mesh with no area (every corner at one point) is given one coordinate: there is nothing to see on it. A mesh whose
 coordinates give no face an area in the picture (every corner at one texel, as `tverts 1`) counts as having none: its
-maps have no direction to be read along (review of PR 220). Such a mesh keeps the point its author chose (often one
-colour of an atlas): each face takes a triangle `ONE_POINT_SPAN` across at it, whatever the way.
+maps have no direction to be read along (review of PR 220). Such a mesh keeps every corner's own coordinate (often one
+colour of an atlas, sometimes a line across it): each face takes its own three, one moved `ONE_POINT_SPAN` off the
+point or line they lie on, whatever the way.
 
 `python -m tools.pbr.uv_fill --texture NAME --way box|pin MODEL...` rewrites the models in place and prints what changed.
 """
@@ -183,6 +184,24 @@ def _block(body, keys, key):
     return start, count, [body[start + 1 + k].split() for k in range(count)]
 
 
+def _nudged(corners):
+    """A face's three (u, v) corners with an area in the picture: as they are when they have one, else the third moved
+    ONE_POINT_SPAN off the line the corners lie on (or the second and third off their shared point), so the colours
+    the corners sample stay (review of PR 220: a line of coordinates can sample several colours)."""
+    a, b, c = (np.array(corner, dtype=np.float64) for corner in corners)
+    if abs(float((b - a)[0] * (c - a)[1] - (b - a)[1] * (c - a)[0])) > 1e-12:
+        return [tuple(map(float, corner)) for corner in (a, b, c)]
+    along = b - a if np.linalg.norm(b - a) >= np.linalg.norm(c - a) else c - a
+    if np.linalg.norm(along) <= 1e-12:
+        return [(float(a[0]), float(a[1])), (float(a[0]) + ONE_POINT_SPAN, float(a[1])), (float(a[0]), float(a[1]) + ONE_POINT_SPAN)]
+    normal = np.array([-along[1], along[0]]) / np.linalg.norm(along) * ONE_POINT_SPAN
+    if np.linalg.norm(b - a) >= np.linalg.norm(c - a):
+        c = c + normal
+    else:
+        b = b + normal
+    return [tuple(map(float, corner)) for corner in (a, b, c)]
+
+
 def _rewrite(body, keys, way, point, scale):
     indent = re.match(r'\s*', body[keys['verts']]).group(0); deeper = indent + '  '
     face_start, face_count, _ = _block(body, keys, 'faces')
@@ -190,10 +209,8 @@ def _rewrite(body, keys, way, point, scale):
     require(all(len(face) == 8 for face in faces), 'A face line holds three corners, a smoothing group, three texture corners and a material')
     if not faces or sum(_area(verts, face) for face in faces) <= 1e-12:
         tverts, faces = [(0.0, 0.0)], [face[:4] + [0, 0, 0] + face[7:] for face in faces]
-    elif old:  # coordinates on one point (or a line): keep the first face's point, give every face an area there
-        first = faces[0][4]
-        u, v = old[first][:2] if first < len(old) else old[0][:2]
-        tverts = [(u, v), (u + ONE_POINT_SPAN, v), (u, v + ONE_POINT_SPAN)] * len(faces)
+    elif old:  # coordinates on one point or a line: keep every corner's own, nudged to give each face an area
+        tverts = [corner for face in faces for corner in _nudged([old[min(i, len(old) - 1)][:2] for i in face[4:7]])]
         faces = [face[:4] + [3 * k, 3 * k + 1, 3 * k + 2] + face[7:] for k, face in enumerate(faces)]
     elif way == 'box':
         longest = float((verts.max(axis=0) - verts.min(axis=0)).max())
