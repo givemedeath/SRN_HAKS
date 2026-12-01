@@ -1,0 +1,118 @@
+"""Body-neck references for mesh.neck.cut, made from the repository's own srn_body (user 2026-11-30).
+
+A head's neck cut draws its stub onto the body's neck part in the head frame (headkit.body_neck). Hand-made references
+went stale when the bodies changed (contract 1.7.0: new necks on every race, Elf and Orc female head_g lower), and nothing
+could tell an old one from a current one. Here each reference is decompiled from the compiled rig and neck001 of the
+current srn_body with the workspace's Blender + Neverblender binding, and records those two files' hashes as
+packSources and the builder's hash as builder. A reference whose packSources or builder differ is rebuilt; the previous
+one is kept beside it."""
+from contextlib import contextmanager
+import json
+from pathlib import Path
+import shutil
+import sys
+import time
+
+import guards
+from head_files import sha
+from workspace import prefix
+
+REPO = Path(__file__).resolve().parents[2]
+TOOLS = REPO/'tools'
+BUILDER = ('headkit/body_neck.py', 'headkit/common.py')  # build() writes through common's pin and write
+LOCK_POLL_SECONDS = 2
+
+
+def headkit():
+    if str(TOOLS) not in sys.path:
+        sys.path.insert(0, str(TOOLS))
+    from headkit import body_neck, native
+    return body_neck, native
+
+
+def pack_sources(name, pack):
+    """{role: {path, sha256}} of the compiled rig and neck part a reference is made from."""
+    rows = {}
+    for role, file in (('skeleton', f'{name}.mdl'), ('neck', f'{name}_neck001.mdl')):
+        path = Path(pack)/file
+        if not path.is_file():
+            raise guards.Refused(f'{path} is missing: the body neck reference needs the body rig and its neck001')
+        rows[role] = {'path': f'{Path(pack).name}/{file}', 'sha256': sha(path)}
+    return rows
+
+
+def builder():
+    """The reference builder's identity: a change to headkit.body_neck or the helpers it writes through stales references
+    as a body change does."""
+    return {f'tools/{file}': sha(TOOLS/file) for file in BUILDER}
+
+
+def current(path, sources):
+    """True when the reference exists and was made from exactly these pack files by the current builder."""
+    try:
+        document = json.loads(Path(path).read_text(encoding='utf-8'))
+    except (OSError, ValueError):
+        return False
+    return document.get('packSources') == sources and document.get('builder') == builder()
+
+
+@contextmanager
+def held(path):
+    """One rebuild of a reference at a time: parallel setups of one race and sex share its ASCII folder and files.
+    The system frees the lock if the process dies (RUNBOOK 190)."""
+    said = False
+    while True:
+        lock = guards.locked(path)
+        try:
+            lock.__enter__()
+        except FileExistsError:
+            if not said:
+                print(f'waiting for another setup to finish rebuilding {Path(path).name}', flush=True); said = True
+            time.sleep(LOCK_POLL_SECONDS)
+            continue
+        try:
+            yield
+        finally:
+            lock.__exit__(None, None, None)
+        return
+
+
+def decompile(workspace, pairs, pack):
+    """Decompile (binary, ascii) pairs in one Blender run with the workspace's compiler binding; the pack is the
+    supermodel lookup folder. Returns the decompiler identity."""
+    _, native = headkit()
+    config = native.mdl_compiler(workspace.require('mdlCompiler'))
+    tools, _ = native.neverblender().decompile_files(config['blender']['path'], config['neverblender'], pairs, lookup_dirs=[pack])
+    return {'blenderSha256': tools['blender']['sha256'], 'neverblender': tools['neverblender']['version'], 'cleanmodels': tools['cleanmodels']}
+
+
+def ensure(workspace, race, sex, *, pack=None, decompiler=decompile):
+    """Path of the current body-neck reference for this race and sex, built from the pack when missing or stale."""
+    pack = Path(pack or REPO/'srn_body'); name = prefix(race, sex)
+    target = workspace.body_neck(race, sex); sources = pack_sources(name, pack)
+    if current(target, sources):
+        return target
+    with held(target):
+        if not current(target, sources):  # another setup may have rebuilt it while this one waited
+            build(workspace, target, name, sources, pack, decompiler)
+    return target
+
+
+def build(workspace, target, name, sources, pack, decompiler):
+    body_neck, _ = headkit()
+    ascii_dir = target.parent/'ascii'/name
+    if ascii_dir.exists():
+        shutil.rmtree(ascii_dir)
+    ascii_dir.mkdir(parents=True)
+    skeleton, neck = ascii_dir/f'{name}.mdl', ascii_dir/f'{name}_neck001.mdl'
+    identity = decompiler(workspace, [(pack/f'{name}.mdl', skeleton), (pack/f'{name}_neck001.mdl', neck)], pack)
+    if not (skeleton.is_file() and neck.is_file()):
+        raise guards.Refused(f'Decompiling {name} for its body neck reference wrote no ASCII')
+    building = target.with_name(target.name+'.building')
+    building.unlink(missing_ok=True)
+    document = body_neck.build(skeleton, neck, building, body=f'{name} from {pack.name} (generated by headbatch)')
+    document.update(packSources=sources, decompiler=identity, builder=builder())
+    building.write_bytes((json.dumps(document, indent=2, sort_keys=True)+'\n').encode('utf-8'))
+    if target.exists():  # only once the new one is built: keep the stale one; heads set up earlier keep their own copy
+        target.replace(target.with_name(target.name+'.previous'))
+    building.replace(target)
