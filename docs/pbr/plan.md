@@ -275,6 +275,10 @@ This follow-up builds the real surfaces among them and records the rest.
   trucks, `jzc_lndspd01`-`05`, `plc_freighter`, `pkt_chope02`; groups of the follow-up review spec, day and night,
   `output/pbr/followup/review-pinned`): plain atlas colours, no black, speckled or flipped faces. The freighter's dark
   top panel is in its picture and showed the same before.
+- The landspeeder canopies (`Vitre` in `jzc_lndspd01`-`05`) had no texture since their import (`bitmap NULL`, no
+  coordinates) and drew plain white (user, 2026-12-01). They now draw `glass`, the amber glass the freighter's canopy
+  uses, at mesh alpha 0.5, box-projected by `uv_fill` and tiled four times smaller so its ripples read as glass
+  (`output/pbr/followup/review-speeders2`, `review-speeders3`).
 
 ## Phases
 
