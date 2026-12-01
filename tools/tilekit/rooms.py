@@ -316,6 +316,7 @@ def swung(props, pieces, doors, leaf=walls.DOOR['width'], high=walls.DOOR['high'
                 for prop, flat in laid:
                     side = (flat - start) @ np.array((-ahead[1], ahead[0]))  # each corner's distance off the leaf's line
                     reach = (flat - start) @ ahead  # and along it
+                    every, along_it = side, reach
                     near_side = np.abs(side) <= 1e-9
                     crossed = ~((side.min(axis=1) > 1e-9) | (side.max(axis=1) < -1e-9))
                     if not crossed.any() or reach[crossed].max() <= 1e-6:
@@ -330,7 +331,8 @@ def swung(props, pieces, doors, leaf=walls.DOOR['width'], high=walls.DOOR['high'
                     if not keep.any():
                         continue
                     near, far = max(low[keep].min(), 0.0), top[keep].max()
-                    there = side[keep & (low < leaf)]  # what the leaf crosses within its reach: how deep inside it the leaf lies
+                    band = (along_it >= near - 1e-9) & (along_it <= min(far, leaf) + 1e-9)  # the piece where the leaf reaches into it
+                    there = np.concatenate((every[band], side[keep & (low < leaf)].ravel()))  # and what it crosses: how deep it lies
                     if len(there) and min(there.max(), -there.min()) <= min(graze, grazed * (there.max() - there.min())):
                         continue  # it only grazes a corner or an edge
                     through = (min(far, leaf) - near) / (far - near) if far - near > 1e-6 and near < leaf else 0.0
