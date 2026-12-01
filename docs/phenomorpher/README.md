@@ -58,16 +58,16 @@ the existing rifle 3-round `fire_rflb`.
 * **SR_NWN:** map the new names like the clips they come from (`xbowshot` for rifle clips, `throwr` for pistol and
   SMG clips). `fire_dpstb` is shared by Fit and Large, so `ClipSlot` must treat it like `fire_dpst`
   ([handoff](firearm-clips-handoff.md)).
-* `tools/armorkit/seam-contract.json` (version 7) is not re-measured here and still names the 1.8.0 `a_ba_custom`.
-  A re-measure on 1.9.0 (2026-12-01) adds no larger bend, but the new clips spend most of their frames near the
-  stance pose, so they pull the percentiles down: knee p95 -4.0 to -6.1 degrees, waist p95 -2.0 to -2.5, other p95
-  and p99 within -3.4 and +2.8, and the waist minimum overlap falls by 5.7 to 21.5 mm (neck 1.2 to 3.3 mm). Adopting
-  it would loosen seams armorkit relies on; whether to adopt it, or to sample only clips with new motion, is
-  armorkit's call.
+* `tools/armorkit/seam-contract.json` is re-measured on 1.9.0 as version 8, adopted as measured (user 2026-12-01).
+  The new clips add no larger bend, but they spend most of their frames near the stance pose, so the percentiles fall:
+  knee p95 -4.0 to -6.1 degrees, waist p95 -2.0 to -2.5, other p95 and p99 within -3.4 and +2.8; the waist minimum
+  overlap falls by 5.7 to 21.5 mm and the neck's by 1.2 to 3.3 mm (smallest overlap 18.3 mm). See
+  [seam-contract version 8](../armorkit/seam-contract.md).
 
 Rollback is contract 1.8.0: restore `srn_body/a_ba_custom.mdl` (`df485cc8…`, 4,240,516 bytes), this contract, the pin
 in `runtime_rules.py`, the nine effect guns and their rows in `docs/items/approved-weapons-v1.json` and the release
-manifest.
+manifest, `tools/armorkit/seam-contract.json` and the seam contract version (7) in `tools/armorkit/measure.py` and
+`test_seams.py`.
 
 ## Release 1.8.0: pistol and SMG stances hold the aim
 
