@@ -135,10 +135,11 @@ Updated 2026-12-01, after Phase 5 and the follow-up below. The Phase 0 list it r
 - Stock texture names used by project models stay flat (decided per texture).
 - The texture-memory gate was measured as the size of the loaded HAK files, before `srn_plc_pbr` grew to about
   1.46 GiB in Phase 4. Frame time and texture memory have not been measured since Phase 1.
-- Phase 1 replaced the shared `glass` picture (`srn_door/glass.dds`, drawn by doors, tiles and placeables) with plain
-  white at 64% opacity; it was amber textured glass. Awaiting the user's decision.
-- Weapons: each published TGA in `srn_weapon` now has a de-lit DDS of the same name, which the game draws instead
-  (a mean change of 2-5 of 255 levels). The TGAs and their hashes are unchanged. Awaiting the user's decision.
+- Phase 1 replaced the shared `glass` picture (`srn_door/glass.dds`, drawn by about 189 models: doors, tiles and
+  placeables) with plain white at 64% opacity. The user chose the amber textured glass back (2026-12-01): the picture
+  is restored from `1bb5e1384`; its material, TXI and maps stay.
+- Weapons: each published TGA in `srn_weapon` has a de-lit DDS of the same name, which the game draws instead (a
+  mean change of 2-5 of 255 levels). The TGAs and their hashes are unchanged. The user kept the DDS (2026-12-01).
 - Reviews in Phase 4 were per batch (10 shots for each of 4A, 4B-4E and 4F-4G), not per family as the Phases list asks.
 - Itemkit writes no materials (see New weapons).
 
