@@ -340,6 +340,14 @@ class CoatTest(unittest.TestCase):
         self.assertAlmostEqual(np.degrees(turn('coat_br1').magnitude()), 30 * robe.FLAP_BACK)  # but spreads
         self.assertAlmostEqual(np.degrees(turn('coat_fr1').magnitude()), 30 * robe.FLAP_FRONT)
         self.assertLess(turn('coat_fl1a').magnitude() + turn('coat_root').magnitude(), 1e-9)
+        crouch = Rotation.from_euler('y', [0, 10], degrees=True) * Rotation.from_euler('x', [0, 88], degrees=True)
+        clip['nodes']['rthigh_g']['controls'][20]['values'] = crouch.as_quat()  # thigh level, spread a little
+        rows = robe.thigh_rows(clip)
+        self.assertLess(np.degrees(turn('coat_br1').magnitude()), 10 * robe.FLAP_BACK + 1e-6)  # not toward 90
+        trailing = Rotation.from_euler('x', [0, -40], degrees=True)  # the thigh swung back, running
+        clip['nodes']['rthigh_g']['controls'][20]['values'] = trailing.as_quat()
+        rows = robe.thigh_rows(clip)
+        np.testing.assert_allclose(turn('coat_br1').as_rotvec(), [np.radians(-40 * robe.FLAP_BACK), 0, 0], atol=1e-9)
 
     def test_an_overlay_plays_its_model_s_clip_with_the_flaps_and_helpers_and_reads_back(self):
         from tools.phenomorpher.phenomorpher.engine import anim_library

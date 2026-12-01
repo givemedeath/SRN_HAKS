@@ -1136,11 +1136,20 @@ def thigh_rows(clip):
         turns = _turns_at(rows[0], times) * _turns_at(rows[1], times)
         line = np.atleast_2d(turns.apply(THIGH_DOWN))
         if face == 'back':
-            line[:, 1] = 0.0  # its spread out to the side only, in the body's own plane
-            line /= np.maximum(np.linalg.norm(line, axis=1, keepdims=True), 1e-9)
-            share = FLAP_BACK
-        else:
-            share = FLAP_FRONT
+            # its spread only: the thigh's angle out of the body's front-to-back plane, about the forward axis. Its
+            # line laid into the side plane and made whole again grew a crouch's few degrees of spread toward 90 as
+            # the thighs came level, and the back stood out like a tent (robe-f23, 2026-11-30)
+            # and its swing back behind the body, never its lift forward: running, the trailing thigh came
+            # through a back that only spread (robe-f24)
+            spread = np.arcsin(np.clip(line[:, 0], -1.0, 1.0))
+            back = np.arcsin(np.clip(-line[:, 1], 0.0, 1.0))
+            moved = (Rotation.from_rotvec(np.outer(-back * FLAP_BACK, [1.0, 0.0, 0.0]))
+                     * Rotation.from_rotvec(np.outer(-spread * FLAP_BACK, [0.0, 1.0, 0.0])))
+            out[f'coat_{flap}1'] = {'controls': {20: {'times': times, 'values': moved.as_quat()}}}
+            for joint in COAT_JOINTS[1:]:
+                out[f'coat_{flap}{joint}'] = {'controls': {20: still}}
+            continue
+        share = FLAP_FRONT
         cross = np.cross(np.broadcast_to(THIGH_DOWN, line.shape), line)
         sine = np.linalg.norm(cross, axis=1, keepdims=True)
         angle = np.arctan2(sine[:, 0], line @ THIGH_DOWN)
