@@ -15,7 +15,7 @@ Pass `--workspace DIR` or set `SRN_HEAD_WORKSPACE`.
 | `toolchain`, `migrationReceipt` | Fresh local runtime binding and migration, from `docs/shared-tooling-and-workflow.md` |
 | `headBindings` | Headkit bindings copied into each head |
 | `designBindings`, `comfy` | Design and GPU work: bindings, ComfyUI `url` and `root` |
-| `mdlCompiler`, `palettes`, `bodyNecks` | Per-head inputs for `setup` |
+| `mdlCompiler`, `palettes`, `bodyNecks` | Per-head inputs for `setup`. `bodyNecks` is the folder where `setup` writes each body's neck reference, made from the repository's `srn_body` and rebuilt when the body changes |
 | `fitReferences`, `fitReferenceOverrides` | Decompiled stock heads, plus explicit models for prefixes with none (Trolls) |
 | `landmarks` | Optional coarse face marks for the jaw guard; until the file exists the jaw needs a visual review |
 | `designReferences` | Optional species reference by race and sex |
@@ -429,7 +429,9 @@ Setup selects face-v1 for a new Troll. Supply the paired reference, body skin an
 
 Profile and nose fits bind the published r3 Troll build allowance at manifest generation. Export records the reference hash, factor and pivot. The compact references use the sex-specific allowance, while a recognized already enlarged donor uses 1.0. A custom reference requires verification of its scale frame. Landmark-calibrated routes retain their reviewed scale.
 
-Every new manifest also binds the race head standard (`raceSizing: race-head-standard-v1`, input `raceHeadStandard`; [race-head-standard-v1.md](race-head-standard-v1.md)). Export scales by the race factor after the Troll allowance and checks the face size against the published library. `review exportfit` verifies both factors and pivots. A head flagged "review" is compared side by side with its race's library before its export is approved; a refused one needs `raceSizing.factor` or `raceSizing.outsideBand` in `overrides.json` with the reviewed reason. Make `bodyNecks` references from the contract 1.7.0 bodies.
+Every new manifest also binds the race head standard (`raceSizing: race-head-standard-v1`, input `raceHeadStandard`; [race-head-standard-v1.md](race-head-standard-v1.md)). Export scales by the race factor after the Troll allowance and checks the face size against the published library. `review exportfit` verifies both factors and pivots. A head flagged "review" is compared side by side with its race's library before its export is approved; a refused one needs `raceSizing.factor` or `raceSizing.outsideBand` in `overrides.json` with the reviewed reason.
+
+**Body neck references** (`tools/headbatch/body_necks.py`). `setup` makes each body's neck reference itself. It decompiles the body's rig and `neck001` from the repository's `srn_body` with the workspace's `mdlCompiler` binding, in one Blender run of a few seconds, and writes `bodyNecks/<prefix>-neck001-ref.json`. The reference records the hashes of those two compiled files (`packSources`), the hashes of the builder (`headkit/body_neck.py` and `headkit/common.py`) and the decompiler. When either pack file or the builder changes, the next `setup` rebuilds the reference and keeps the old one beside it as `.previous`; a Blender or Neverblender update alone does not rebuild it. Parallel setups of one body wait for a single rebuild. Heads already set up keep the copy in their `inputs/body-neck.json`. The decompiled ASCII stays in `bodyNecks/ascii/<prefix>/`.
 
 The workspace can set `comfy.multiviewGeometryStartRAMGiB` to reserve more host RAM specifically for four-view geometry. The normal admission and live limits still apply. The example reserves 22 GiB after a 17.49 GiB start failed during model loading. It is a measured lower-bound estimate, so the live guard remains necessary.
 
