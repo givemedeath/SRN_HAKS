@@ -590,6 +590,10 @@ opens into is at least 2.2 m (R03, R07, O08's passage). `walls.Plan` now refuses
 another wall; a doorway a millimetre short of a wall's end had hung `joins.conformed` splitting two faces back and
 forth for ever, which it now refuses to do.
 
+Door clearance (PR 219, 2026-12-01): `rooms.swung` opens each door both ways and refuses a furnishing the leaf crosses
+by more than half; 19 rooms were laid out again. R04 and R06, the last two changed, were seen in the client after
+merge (2026-12-01, `output/review-r04r06.json`, from above and at eye level): every doorway clear.
+
 "Classify and rename all the doors in the 2da palette" (user): `docs/tilesets/doors/names.json` names each of the 133
 doors of `genericdoors.2da` "<category>: <door>" (Home, Office, Shop, Garage, Industrial, Security, Gate, Curtain,
 Utility, Sci-Fi, Fantasy) from a picture of each model; `python -B -m tools.tilekit.door_names` writes the TLK strings
