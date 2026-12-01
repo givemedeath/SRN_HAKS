@@ -577,7 +577,9 @@ and R09 home (1x2, with a tiny kitchen). 12 tiles numbered after the Medical bat
   successfully") and read back (shack, shop, lodge, lab one tile each, the Barrens home on two, all turned 1; no doors,
   as the hooks are type 0), then the module was closed, reopened and the area showed them all. The save was first
   refused because the module's start stood on a wall tile; it was moved into the shack.
-- **Not done:** palette blueprints for the `[lpat]` rows (there is no Magic category yet).
+- **Not done:** palette blueprints for the `[lpat]` rows (there is no Magic category yet). Done 2026-12-01: a
+  category Shadowrun Interior > Magic and Occult (palette id 234, TLK 369) holds all 60 as `library.json` entries
+  with `prefix: [lpat]`, so their labels keep their lead; blueprints `srn_placeable/lpat_*.utp`.
 
 ## Doors (2026-11-26)
 
