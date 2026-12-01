@@ -372,11 +372,14 @@ class CoatTest(unittest.TestCase):
         # an open plate 20 cm behind the hips: the trousers' seat, crouching
         plate = np.array([[-0.1, -0.2, 0.9], [0.1, -0.2, 0.9], [0.1, -0.2, 1.1], [-0.1, -0.2, 1.1]])
         parts = {'pelvis': (plate, np.array([[0, 1, 2], [0, 2, 3]]))}
-        back = np.array([[0.0, -0.15, 1.0], [0.0, -0.3, 1.0], [0.5, -0.15, 1.0], [0.05, -0.15, 0.95]])
-        out, count = robe.pushed_along(back, parts, ['pelvis'], 0.01, [0.0, -1.0, 0.0], [True, True, True, False])
+        back = np.array([[0.0, -0.15, 1.0], [-0.05, -0.3, 1.0], [0.5, -0.15, 1.0], [0.05, -0.15, 0.95], [0.0, 0.2, 1.0],
+                         [-0.05, -0.1, 1.0]])
+        out, count = robe.pushed_along(back, parts, ['pelvis'], 0.01, [0.0, -1.0, 0.0], [True, True, True, False, True, True])
         self.assertEqual(count, 1)
         np.testing.assert_allclose(out[0], [0.0, -0.21, 1.0], atol=1e-9)  # set out behind it, straight back
-        np.testing.assert_allclose(out[1:], back[1:])  # already behind it, beside it, or not chosen
+        # already behind it, beside it, not chosen, or hidden behind the jacket's own cover there: leaning forward
+        # crouching, the upper back lies ahead of the seat behind the lower back, not covering it
+        np.testing.assert_allclose(out[1:], back[1:])
 
     def test_shoulder_weights_even_out_over_the_surface_near_the_joint_only(self):
         # a strip of vertices along x: torso, arm, torso, arm... near the left shoulder, then far away

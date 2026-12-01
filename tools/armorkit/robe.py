@@ -558,13 +558,27 @@ def surface_samples(parts, names, keep=None):
 
 
 ALONG_STEP = 0.01  # metres a side of the cells a part's depth is mapped in (`pushed_along`)
+ALONG_COVER = 0.04  # metres short of the jacket's own farthest reach a vertex is still its cover, seen along the
+# push (`pushed_along`): farther, another layer of it lies over it. Leaning forward crouching, the upper back lies ahead
+# of the seat, hidden by the lower back; pushed past the seat too, it was thrown up to half a metre (robe-f30, 2026-12-01)
+
+
+def _reach_map(points, way, across, up, low, shape):
+    """The farthest `points` reach along `way` in each `ALONG_STEP` cell seen along it, each cell borrowing its
+    neighbours' (sampled faces leave gaps); -inf where none."""
+    cells = ((np.stack([points @ across, points @ up], axis=1) - low) / ALONG_STEP).astype(int) + 1
+    reach = np.full(shape, -np.inf)
+    np.maximum.at(reach, (cells[:, 0], cells[:, 1]), points @ way)
+    padded = np.pad(reach, 1, constant_values=-np.inf)
+    return np.max([padded[1 + i:padded.shape[0] - 1 + i, 1 + j:padded.shape[1] - 1 + j]
+                   for i in (-1, 0, 1) for j in (-1, 0, 1)], axis=0)
 
 
 def pushed_along(vertices, parts, names, gap, direction, chosen, faces=None):
-    """(vertices, count): each `chosen` vertex not `gap` farther along `direction` than the parts `names` reach
-    there, seen along it, set out along it to that. Crouching, the trousers' seat and the backs of the thighs came
-    through the back of the jacket in the client (robe-f28, 2026-12-01): their meshes are open, so `inside` cannot
-    tell; how far back they reach can."""
+    """(vertices, count): each `chosen` vertex of the jacket's cover seen along `direction` (`ALONG_COVER`) not `gap`
+    farther along it than the parts `names` reach there, set out along it to that. Crouching, the trousers' seat and
+    the backs of the thighs came through the back of the jacket in the client (robe-f28, 2026-12-01): their meshes
+    are open, so `inside` cannot tell; how far back they reach can."""
     vertices = np.asarray(vertices, float).copy()
     way = np.asarray(direction, float) / np.linalg.norm(direction)
     across = np.cross(way, [0.0, 0.0, 1.0] if abs(way[2]) < 0.9 else [1.0, 0.0, 0.0])
@@ -574,20 +588,20 @@ def pushed_along(vertices, parts, names, gap, direction, chosen, faces=None):
     chosen = np.asarray(chosen, bool)
     if not len(points) or not chosen.any():
         return vertices, 0
-    plane = np.stack([points @ across, points @ up], axis=1)
-    low = plane.min(axis=0) - ALONG_STEP
-    cells = ((plane - low) / ALONG_STEP).astype(int) + 1
-    reach = np.full(tuple(cells.max(axis=0) + 2), -np.inf)
-    np.maximum.at(reach, (cells[:, 0], cells[:, 1]), points @ way)
-    # a cell borrows its neighbours' reach: the sampled faces leave gaps
-    padded = np.pad(reach, 1, constant_values=-np.inf)
-    reach = np.max([padded[1 + i:padded.shape[0] - 1 + i, 1 + j:padded.shape[1] - 1 + j]
-                    for i in (-1, 0, 1) for j in (-1, 0, 1)], axis=0)
-    at = ((np.stack([vertices @ across, vertices @ up], axis=1) - low) / ALONG_STEP).astype(int) + 1
-    inside_map = (at >= 0).all(axis=1) & (at[:, 0] < reach.shape[0]) & (at[:, 1] < reach.shape[1])
-    there = np.full(len(vertices), -np.inf)
-    there[inside_map] = reach[at[inside_map, 0], at[inside_map, 1]]
-    short = chosen & np.isfinite(there) & (vertices @ way < there + gap)
+    if faces is not None and len(faces):
+        whole = chosen[np.asarray(faces, int)].all(axis=1)
+        own = np.concatenate([surface_samples({'jacket': (vertices, np.asarray(faces, int)[whole])}, ['jacket']), vertices[chosen]])
+    else:
+        own = vertices[chosen]
+    seen = lambda p: np.stack([p @ across, p @ up], axis=1)
+    every = np.concatenate([seen(points), seen(vertices)])
+    low = every.min(axis=0) - ALONG_STEP
+    shape = tuple(((every - low) / ALONG_STEP).astype(int).max(axis=0) + 3)
+    reach, cover = (_reach_map(p, way, across, up, low, shape) for p in (points, own))
+    at = ((seen(vertices) - low) / ALONG_STEP).astype(int) + 1
+    there, outer = reach[at[:, 0], at[:, 1]], cover[at[:, 0], at[:, 1]]
+    along = vertices @ way
+    short = chosen & np.isfinite(there) & (along < there + gap) & (along > outer - ALONG_COVER)
     move = np.zeros_like(vertices)
     move[short] = np.outer(there[short] + gap - vertices[short] @ way, way)
     return vertices + spread(move, faces), int(short.sum())
@@ -1480,10 +1494,11 @@ def posed_fit(vertices, faces, bones, matrix, frames, body, body_pack, folders, 
         cleared, round_count = pushed_round(cleared, moved, ROUND_UNDER, gap, hips, chosen, faces)
         count += round_count
         if face == 'back':
-            # and the back past the seat and the thighs, seen from behind the hips
-            backward = -np.asarray(body_frames['pelvis_g'], float)[:3, 1]
-            cleared, along_count = pushed_along(cleared, moved, ROUND_UNDER, gap, backward, (behind > 0.5) & (arm_share < 0.5), faces)
-            count += along_count
+            # and the back past the seat and the thighs, seen from behind the pelvis (crouching, up and back, where
+            # the back faces) and level from behind (robe-f32, 2026-12-01)
+            for backward in (-np.asarray(body_frames['pelvis_g'], float)[:3, 1], -np.asarray(body_frames['rootdummy'], float)[:3, 1] * [1.0, 1.0, 0.0]):
+                cleared, along_count = pushed_along(cleared, moved, ROUND_UNDER, gap, backward, (behind > 0.5) & (arm_share < 0.5), faces)
+                count += along_count
         # each vertex's blended turn, undone: the move in the pose becomes a move at rest
         turn = np.zeros((len(vertices), 3, 3))
         for column, bone in enumerate(bones):
