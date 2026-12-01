@@ -372,20 +372,21 @@ class CoatTest(unittest.TestCase):
         # an open plate 20 cm behind the hips: the trousers' seat, crouching
         plate = np.array([[-0.1, -0.2, 0.9], [0.1, -0.2, 0.9], [0.1, -0.2, 1.1], [-0.1, -0.2, 1.1]])
         parts = {'pelvis': (plate, np.array([[0, 1, 2], [0, 2, 3]]))}
-        back = np.array([[0.0, -0.15, 1.0], [-0.05, -0.3, 1.0], [0.5, -0.15, 1.0], [0.05, -0.15, 0.95], [0.0, 0.2, 1.0],
-                         [-0.05, -0.1, 1.0]])
-        out, count = robe.pushed_along(back, parts, ['pelvis'], 0.01, [0.0, -1.0, 0.0], [True, True, True, False, True, True])
-        self.assertEqual(count, 1)
+        back = np.array([[0.0, -0.18, 1.0], [-0.05, -0.3, 1.0], [0.5, -0.15, 1.0], [0.05, -0.15, 0.95], [0.0, 0.2, 1.0],
+                         [-0.05, -0.1, 1.0], [0.08, -0.05, 1.0]])
+        out, count = robe.pushed_along(back, parts, ['pelvis'], 0.01, [0.0, -1.0, 0.0], [True, True, True, False, True, True, True])
+        self.assertEqual(count, 2)
         np.testing.assert_allclose(out[0], [0.0, -0.21, 1.0], atol=1e-9)  # set out behind it, straight back
+        np.testing.assert_allclose(out[6], [0.08, -0.05 - robe.ALONG_MOST, 1.0], atol=1e-9)  # by `ALONG_MOST` at most
         # already behind it, beside it, not chosen, or hidden behind the jacket's own cover there: leaning forward
         # crouching, the upper back lies ahead of the seat behind the lower back, not covering it
-        np.testing.assert_allclose(out[1:], back[1:])
+        np.testing.assert_allclose(out[1:6], back[1:6])
 
     def test_a_lining_behind_the_shell_does_not_hide_the_shell_in_the_seat(self):
         plate = np.array([[-0.1, -0.2, 0.9], [0.1, -0.2, 0.9], [0.1, -0.2, 1.1], [-0.1, -0.2, 1.1]])
         parts = {'pelvis': (plate, np.array([[0, 1, 2], [0, 2, 3]]))}
         corners = np.array([[-0.01, 0.0, 0.99], [0.01, 0.0, 0.99], [0.0, 0.0, 1.01]])
-        shell, lining = corners + [0.0, -0.15, 0.0], corners + [0.0, -0.25, 0.0]
+        shell, lining = corners + [0.0, -0.18, 0.0], corners + [0.0, -0.25, 0.0]
         vertices = np.concatenate([shell, lining])
         faces = np.array([[0, 1, 2], [3, 5, 4]])  # the shell looks out behind, the lining, past the seat, looks in
         out, count = robe.pushed_along(vertices, parts, ['pelvis'], 0.01, [0.0, -1.0, 0.0], np.ones(6, bool), faces)

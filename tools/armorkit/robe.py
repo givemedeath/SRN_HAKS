@@ -563,9 +563,13 @@ ALONG_COVER = 0.04  # metres short of the jacket's own farthest reach a vertex i
 # of the seat, hidden by the lower back; pushed past the seat too, it was thrown up to half a metre (robe-f30, 2026-12-01)
 
 
-ALONG_SPAN = 0.03  # metres round a vertex the parts' reach is taken over (`pushed_along`): about a jacket face's
+ALONG_SPAN = 0.05  # metres round a vertex the parts' reach is taken over (`pushed_along`): about a jacket face's
 # side. Each vertex cleared the seat where it stood, and the seat bulged up to 7 mm through the faces between them,
 # which the client showed crouching (robe-f34, 2026-12-01)
+
+
+ALONG_MOST = 0.04  # metres at most a vertex is set out along a push (`pushed_along`): seen from behind either side,
+# the hem by the crouch's trailing leg was thrown out to it in spikes (robe-f38, 2026-12-01)
 
 
 def _reach_map(points, way, across, up, low, shape, borrow=1):
@@ -616,7 +620,7 @@ def pushed_along(vertices, parts, names, gap, direction, chosen, faces=None):
     along = vertices @ way
     short = chosen & np.isfinite(there) & (along < there + gap) & (along > outer - ALONG_COVER)
     move = np.zeros_like(vertices)
-    move[short] = np.outer(there[short] + gap - vertices[short] @ way, way)
+    move[short] = np.outer(np.minimum(there[short] + gap - vertices[short] @ way, ALONG_MOST), way)
     return vertices + spread(move, faces), int(short.sum())
 
 
@@ -1508,8 +1512,11 @@ def posed_fit(vertices, faces, bones, matrix, frames, body, body_pack, folders, 
         count += round_count
         if face == 'back':
             # and the back past the seat and the thighs, seen from behind the pelvis (crouching, up and back, where
-            # the back faces) and level from behind (robe-f32, 2026-12-01)
-            for backward in (-np.asarray(body_frames['pelvis_g'], float)[:3, 1], -np.asarray(body_frames['rootdummy'], float)[:3, 1] * [1.0, 1.0, 0.0]):
+            # the back faces), level from behind (robe-f32, 2026-12-01) and level from behind either side, where the
+            # back meets the sides over the thighs (robe-f37); from the sides square on, it threw the hem out in
+            # spikes (robe-f36)
+            root = np.asarray(body_frames['rootdummy'], float)[:3, :3] * [[1.0], [1.0], [0.0]]
+            for backward in (-np.asarray(body_frames['pelvis_g'], float)[:3, 1], -root[:, 1], -root[:, 1] + root[:, 0], -root[:, 1] - root[:, 0]):
                 cleared, along_count = pushed_along(cleared, moved, ROUND_UNDER, gap, backward, (behind > 0.5) & (arm_share < 0.5), faces)
                 count += along_count
         # each vertex's blended turn, undone: the move in the pose becomes a move at rest
