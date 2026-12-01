@@ -3,7 +3,11 @@
 Everything SR_NWN needs to use the firearm animations, gun effects and sounds shipped from SRN_HAKS. The sources are
 [givemedeath/SRN_HAKS#95](https://github.com/givemedeath/SRN_HAKS/pull/95) (contract 1.4.0: clips and sounds) and
 [givemedeath/SRN_HAKS#98](https://github.com/givemedeath/SRN_HAKS/pull/98) (contract 1.5.0: gun effects, automatic rifle
-clips, recoil and elbow fixes, crossbow carry fix). Check that both have merged before relying on these packs.
+clips, recoil and elbow fixes, crossbow carry fix). Contract 1.8.0 rebuilds the pistol and SMG stance clips so they
+hold the aim instead of replaying the fire kick ([Release 1.8.0](README.md#release-180-pistol-and-smg-stances-hold-the-aim)).
+Contract 1.9.0 adds burst and single-shot clips and rebuilds `fire_rflb`
+([Release 1.9.0](README.md#release-190-burst-and-single-shot-fire)).
+Check that these have merged before relying on the packs.
 
 Nothing plays these resources yet. SRN_HAKS supplies them, and SR_NWN owns the firing framework and the sound wiring.
 
@@ -13,8 +17,9 @@ Nothing plays these resources yet. SRN_HAKS supplies them, and SR_NWN owns the f
    Rifles and shotguns are crossbow-class, so the crossbow miss sound plays on every shot until this lands.
 2. **Map the clips on equip** with `ReplaceObjectAnimation` (see [Playing them](#playing-them)). The gun effects fire
    only when the body plays the replaced names.
-3. **Decide burst and full-auto mapping** for `fire_rfla`, `fire_rflb` and `fire_smg` (see
-   [Automatic fire](#automatic-fire)). Tell SRN_HAKS if a clip needs a different kick count or timing.
+3. **Decide burst and full-auto mapping** for `fire_rfla`, `fire_rflb`, `fire_rflt`, `fire_pstb`, `fire_smgs`,
+   `fire_smgb`, `fire_smgt`, `fire_dpstb` and `fire_smg` (see [Automatic fire](#automatic-fire)), and add
+   `fire_dpstb` to the shared names in `ClipSlot`. Tell SRN_HAKS if a clip needs a different round count or timing.
 4. **Wire shot sounds** per weapon through `ShotSound` (see [Sounds](#sounds)).
 5. **Record the new `srn_body` override** in `sr_firearm_ovr`'s rollback notes: removing `srn_body` also removes
    `a_ba_non_combat.mdl`, which brings back the stock crossbow carry and the rifle through the head out of combat.
@@ -23,37 +28,45 @@ Nothing plays these resources yet. SRN_HAKS supplies them, and SR_NWN owns the f
 
 | Pack | Resource | Change |
 |---|---|---|
-| `srn_body` | `a_ba_custom.mdl` | Overrides the installed model: stock clips unchanged, 235 clips added, parent still `a_ba_casts` |
+| `srn_body` | `a_ba_custom.mdl` | Overrides the installed model: stock clips unchanged, 320 clips added, parent still `a_ba_casts` |
 | `srn_body` | `a_ba_non_combat.mdl` | New in 1.5.0. Overrides the installed model: `xbowr` keeps its nodes but has no keys; every other clip is stock |
-| `srn_weapon` | `wbwsl_b_051`, `wbwsl_b_052`, `wbwsl_b_065`, `wbwsl_m_023`, `wbwxh_t_015` | New in 1.5.0: muzzle flash and casing emitters with their clips (Colt L36 both colours, Ares Predator IV, Ingram, AK-98) |
+| `srn_weapon` | `wbwsl_b_051`, `wbwsl_b_052`, `wbwsl_b_065`, `wbwsl_m_023`, `wbwxh_t_015` | New in 1.5.0: muzzle flash and casing emitters with their clips (Colt L36 both colours, Ares Predator IV, Ingram, AK-98). 1.9.0 adds the burst clips |
+| `srn_weapon` | `wbwsl_b_076`, `wbwsl_b_077`, `wbwsl_m_038`, `wbwxh_t_017`, `wbwxh_t_018` | Firearm wave 1 (Fichetti, Pulsar, MP-5 TX, AK-97, Defiance), published with effects. 1.9.0 adds the burst clips to all but the Defiance |
 | `srn_weapon` | `srnfx_casing.tga` | New in 1.5.0: tumbling casing sheet |
 | `srn_sound` | 17 WAVs, listed under Sounds | New in 1.4.0. No 2DA row references them |
 
-- SHA-256: `a_ba_custom.mdl` `71e091a80df1469d4d3a5f4771b4d4f62c01e39396b1fb4580cc33bb7de0a4bb` (4,541,847 bytes ASCII),
+- SHA-256: `a_ba_custom.mdl` `a0083e21c326f4407ff48af9de0cc30bd64b4709a9ac1957532421663971c506` (5,071,558 bytes ASCII,
+  1.9.0; 1.8.0 shipped `df485cc8…`, 4,240,516 bytes; 1.5.0 to 1.7.0 `71e091a8…`, 4,541,847 bytes),
   `a_ba_non_combat.mdl` `708fd5b94f431e32e4991f960ddcfe16ea2bee9be07c1100f8f876be0cd9e632` (712,917 bytes ASCII). The gun
   parts' hashes are in `docs/items/approved-weapons-v1.json`, which keeps each part's pre-effects hash too.
-- Body contract is 1.5.0, in `docs/phenomorpher/game-ready-assets.json`. No 2DA changed, so `ammunitiontypes.2da`,
+- Body contract is 1.9.0, in `docs/phenomorpher/game-ready-assets.json`. No 2DA changed, so `ammunitiontypes.2da`,
   `weaponsounds.2da` and `visualeffects.2da` are SR_NWN's to supply.
 - A game patch to `a_ba_custom` or `a_ba_non_combat` would be shadowed by these files.
 - `srn_body` now changes every crossbow holder, stock crossbows included: no shoulder carry out of combat.
 
 ## Clips
 
-Names are `<action>_<weapon>_<slot>`. All 235 are in `a_ba_custom`, which every playable body reaches.
+Names are `<action>_<weapon>_<slot>`. All 320 are in `a_ba_custom`, which every playable body reaches.
 
 | Clip stem | Use | Clips | Length | `hit` event | Stock name to replace |
 |---|---|---:|---:|---|---|
 | `fire_rfl` | Rifle fire, one shot | 15 | 1 s | 0 s | `xbowshot` |
 | `fire_rfla` | Rifle full auto, 10 rounds a second | 15 | 1 s | None | `xbowshot` |
-| `fire_rflb` | Rifle three-round burst | 15 | 1 s | None | `xbowshot` |
+| `fire_rflb` | Rifle three-round burst (rebuilt in 1.9.0) | 15 | 1 s | None | `xbowshot` |
+| `fire_rflt` | Rifle ten-round burst, then a pause | 15 | 1 s | None | `xbowshot` |
 | `ready_rfl` | Rifle stance | 15 | 1 s | None | `xbowrdy` |
 | `fire_sg` | Shotgun fire | 15 | 1 s | 0 s | `xbowshot` |
 | `ready_sg` | Shotgun stance | 15 | 1 s | None | `xbowrdy` |
 | `fire_pst` | Pistol fire | 15 | 1 s | 0 s | `throwr` |
+| `fire_pstb` | Pistol three-round burst | 15 | 1 s | None | `throwr` |
 | `fire_smg` | SMG fire | 15 | 1 s | None | `throwr` |
-| `ready_pst` | Pistol stance: `fire_pst`'s motion under its own name | 15 | 1 s | None | Ready names, below |
-| `ready_smg` | SMG stance: `fire_smg`'s motion under its own name | 15 | 1 s | None | Ready names, below |
+| `fire_smgs` | SMG single shot | 15 | 1 s | None | `throwr` |
+| `fire_smgb` | SMG three-round burst | 15 | 1 s | None | `throwr` |
+| `fire_smgt` | SMG ten-round burst, then a pause | 15 | 1 s | None | `throwr` |
+| `ready_pst` | Pistol stance: `fire_pst`'s aim held still, with breathing | 15 | 1 s | None | Ready names, below |
+| `ready_smg` | SMG stance: `fire_smg`'s aim held still, with breathing | 15 | 1 s | None | Ready names, below |
 | `fire_dpst` | Dual pistol fire | 10 | 1 s | None | `throwr` |
+| `fire_dpstb` | Dual pistol three-round bursts, right gun then left | 10 | 1 s | None | `throwr` |
 | `fire_dsmg` | Dual SMG fire | 10 | 1 s | None | `throwr` |
 | `reload_rfl` | Rifle reload, and shotgun until it has its own | 15 | 2 s | None | `custom16lp` |
 | `reload_smg` | SMG reload | 15 | 2 s | None | `custom16lp` |
@@ -64,6 +77,12 @@ Names are `<action>_<weapon>_<slot>`. All 235 are in `a_ba_custom`, which every 
 - The engine launches the shot on the stock clip's own `hit` (0.5 s in `xbowshot` and `throwr`), not on ours. In 1.5.0
   the rifle and shotgun kicks moved 0.37 s later so they land at 0.5 s; the pistol already did.
 - 1.5.0 also bends the pistol support elbow down and out instead of into the chest.
+- Since 1.8.0 every stance (`ready_rfl`, `ready_sg`, `ready_pst`, `ready_smg`) is its fire clip's pre-kick pose held for
+  the loop, with the stock `xbowrdy` breathing on the hips, torso, neck and head and the feet pinned. No stance kicks.
+  Before 1.8.0 `ready_pst` and `ready_smg` were copies of the fire clips, so a pistol or SMG stance read as firing.
+- Since 1.9.0 the burst and single-shot clips (`fire_rflb`, `fire_rflt`, `fire_pstb`, `fire_smgs`, `fire_smgb`,
+  `fire_smgt`, `fire_dpstb`) start and end on the stance pose, push the upper body toward the fire clip's recoil peak
+  once per round with some muzzle climb, and keep the hips and feet still. Each has a round at 0.5 s for the engine's shot.
 
 ### Slot
 
@@ -76,8 +95,8 @@ Names are `<action>_<weapon>_<slot>`. All 235 are in `a_ba_custom`, which every 
 | Troll | 15104 | `tm` | `tf` | `tfl` |
 
 - Male Large uses the male clip.
-- Female Large is phenotype 2. Its `l` slot exists only for the 15-clip stems. `fire_dpst`, `fire_dsmg`, `reload_dual` and
-  `throw_gren` use the plain female slot.
+- Female Large is phenotype 2. Its `l` slot exists only for the 15-clip stems. `fire_dpst`, `fire_dpstb`, `fire_dsmg`,
+  `reload_dual` and `throw_gren` use the plain female slot.
 - Troll bodies use Gnome part prefixes (`pmg`, `pfg`), but the slot is `t`.
 - A wrong name fails silently to the stock animation, so build names in one place.
 
@@ -92,7 +111,8 @@ string ClipSlot(object oActor, string sStem)
     if (nType == 15104) sRace = "t";
     int bFemale = GetGender(oActor) == GENDER_FEMALE;
     string sSlot = sRace + (bFemale ? "f" : "m");
-    int bShared = sStem == "fire_dpst" || sStem == "fire_dsmg" || sStem == "reload_dual" || sStem == "throw_gren";
+    int bShared = sStem == "fire_dpst" || sStem == "fire_dpstb" || sStem == "fire_dsmg" || sStem == "reload_dual"
+               || sStem == "throw_gren";
     if (!bShared && bFemale && GetPhenoType(oActor) == 2) sSlot += "l";
     return sSlot;
 }
@@ -114,7 +134,8 @@ void MapClip(object oActor, string sStock, string sStem)
   doesn't reach that overlay anyway.
 - **Pistol and SMG stance:** map `ready_pst` or `ready_smg` onto `bowrdy`, `bow`, `1hreadyr`, `1hreadyl`, `nwreadyr` and `nwreadyl`.
   Never map the `fire_*` names onto stances: the effect guns fire on those names, so the stance would flash and eject
-  casings (1.5.0 changed this from 1.4.0's advice).
+  casings (1.5.0 changed this from 1.4.0's advice). The names and this mapping are unchanged in 1.8.0; only the clips'
+  motion changed, so `FirearmClipTable` needs no edit, only the new `srn_body` pack.
   Without it, the stock ready stance hides the pistol behind the body between shots.
 - **Grenade:** map `custom18lp` to `throw_gren` and play `ANIMATION_LOOPING_CUSTOM18`.
 
@@ -130,12 +151,19 @@ with no clip for the name the body plays keeps looping its last clip, effects an
 | `fire_pst`, `fire_rfl` | 0.5 s, on the engine's shot |
 | `fire_smg` | 0.1, 0.3, 0.47, 0.63, 0.8 and 0.93 s, one per kick |
 | `fire_rfla` | Every 0.1 s, 10 per clip |
-| `fire_rflb` | 0.4, 0.5 and 0.6 s |
+| `fire_rflb` | 0.42, 0.5 and 0.58 s (0.4, 0.5 and 0.6 before 1.9.0) |
+| `fire_rflt` | 0.02 to 0.74 s, every 0.08 s, 10 per clip |
+| `fire_pstb` | 0.44, 0.5 and 0.56 s |
+| `fire_smgs` | 0.5 s |
+| `fire_smgb` | 0.4375, 0.5 and 0.5625 s |
+| `fire_smgt` | 0.0625 to 0.625 s, every 0.0625 s, 10 per clip |
+| `fire_dpstb` | Right gun 0.44, 0.5 and 0.56 s; left gun 0.67, 0.73 and 0.79 s |
 | `fire_dpst` | Right gun 0.5 s, left gun 0.73 s |
 | `fire_dsmg` | 0.14, 0.34, 0.5, 0.68 and 0.85 s |
 
-- Only the five parts above have effects. A new firearm needs them added with `tools/itemkit/firearm_fx_pilot.py`
-  (its `GUNS` and `PORTS`), then `--ship`.
+- Only the ten effect guns in the Packs table have effects. A new firearm needs them added with
+  `tools/itemkit/firearm_fx_pilot.py` (its `GUNS` and `PORTS`), then `--ship`; `refreshed_gun` brings a gun built
+  elsewhere up to the current clip plan.
 - The gun plays its copy only when the body plays exactly that name, so the effects stay off under stock clip names.
 - The flash and casing emitters are credited to hairybrain (`PROVENANCE.md`).
 - Seen in the client on Trolls only, from the shipped packs: casings eject from the AK and the Predator in and out of
@@ -143,8 +171,9 @@ with no clip for the name the body plays keeps looping its last clip, effects an
 
 ### Automatic fire
 
-One native attack is one engine shot at 0.5 s. `fire_rfla` and `fire_smg` show several kicks around it, and
-`fire_rflb` shows three. How many rounds an attack spends, how damage maps to them and whether the attack rate changes
+One native attack is one engine shot at 0.5 s. `fire_rfla` and `fire_smg` show several kicks around it,
+`fire_rflb`, `fire_pstb`, `fire_smgb` and `fire_dpstb` (per gun) three, `fire_rflt` and `fire_smgt` ten, then a pause,
+and `fire_smgs` one. How many rounds an attack spends, how damage maps to them and whether the attack rate changes
 are SR_NWN's call (user, 2026-11-07). If that changes kick counts or timing, SRN_HAKS rebuilds the clips and the gun
 copies together.
 

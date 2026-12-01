@@ -241,7 +241,7 @@ Build `output/firearm-fx-pilot-v12-auto`, 2026-11-07. Two new body clips for eve
 | Clip | Rounds | Kicks at | Kick strength |
 |---|---|---|---|
 | `fire_rfla` | Full auto, 10 a second | 0.0 to 0.9 s, every 0.1 s | 35% |
-| `fire_rflb` | Three-round burst, then a pause | 0.4, 0.5, 0.6 s | 50% |
+| `fire_rflb` | Three-round burst, then a pause | 0.4, 0.5, 0.6 s | 50% (rebuilt in 1.9.0, below) |
 
 - **How they're built:** the rifle's single kick goes back from 0.125 s and recovers by 0.5 s (`RIFLE_KICK`). It's
   squeezed into 0.1 s and replayed at each kick time, weakened toward the rest pose. Between kicks the clip holds the
@@ -265,6 +265,55 @@ One Human Female Large actor in robe 020 with the AK-98, recorded from behind at
   look. Damage is still one native shot per attack. Other bodies weren't checked.
 
 Evidence is in `output/firearm-fx-pilot-v12-evidence/` (ignored).
+
+## Bursts and single shots (contract 1.9.0)
+
+User request 2026-12-01: better or new clips for SMG single shot, SMG 3- and 10-round bursts, rifle 3- and 10-round
+bursts, pistol 3-round burst and dual pistol 3-round burst. Their choices: 10-round clips are a fast burst then a
+pause, separate from the looping `fire_rfla`; dual pistols fire the right gun's burst, then the left's; `fire_rflb` is
+rebuilt the same way. Build `output/firearm-burst-v1` (ignored); the clips and timings are in
+[Release 1.9.0](../phenomorpher/README.md#release-190-burst-and-single-shot-fire).
+
+- **Why not `kicked`:** replaying the whole squeezed kick returns the gun fully to rest between rounds, so a fast burst
+  read as separate shots, and the pistol kick (a small bump, then the big one) doesn't squeeze well. `burst_clip`
+  instead moves the upper body toward the fire clip's recoil peak and back once per round, and adds muzzle climb that
+  builds over the burst and settles after it. The SMG's own kick is small (about 4 cm), so its bursts may climb past it
+  (`top` 1.6). The hips and legs hold, so nothing slides.
+- **Keys:** the weight curve is sampled every millisecond and reduced to the fewest keys within 0.004 of it, so a
+  3-round clip has about 15 keys a node and a 10-round clip about 40.
+- **Effect guns:** `effect_clips` now plans the burst clips on every effect gun that can play them, and
+  `refreshed_gun` adds them to a gun built elsewhere. The pilot guns were rebuilt and compiled with `nwnmdlcomp`, as in
+  1.5.0. The wave-1 guns were rebuilt from their compile inputs in the archived item worktree
+  (`itemkit-code-review-worktree-ignored-2026-11-18-v1`, `firearm-wave1-fx/compiled-5/converted`, hashes checked against
+  its `native-compile.json`) and compiled with the client's `compilemodel` (`tools/phenotypes/native_compile.py`).
+  Their binaries hold the new clip names and exactly one `detonate` per planned round.
+- **Reproducibility:** a pilot build of 1.8.0 reproduced the shipped `a_ba_custom` to within 1e-5 on every key (the
+  ready stances of non-Human bodies differ in the last digit), and its guns decompile to the shipped text. 1.9.0 ships
+  the build's new clips spliced into the 1.8.0 file, so every other clip keeps its bytes.
+- **New chat commands** in the pilot module: `lrflt`/`frflt`, `lpstb`/`fpstb`, `lsmgs`/`fsmgs`, `lsmgb`/`fsmgb`,
+  `lsmgt`/`fsmgt` (loop / native attack) and `ldpstb`/`fdpstb` (dual, after `spistol`).
+- **Client check (build `output/firearm-burst-v1`, 2026-12-01):** one Human female Large actor looped every clip and
+  fired the SMG 10-round burst as a native attack. Every clip flashed and ejected a casing per round, the aim held
+  between bursts and the feet stayed planted. The dual pistols' right-then-left order couldn't be told apart at the
+  capture rate. Look approval is the user's.
+
+### Refreshing the wave-1 guns
+
+The wave-1 effect guns (`wbwsl_b_076`, `wbwsl_b_077`, `wbwsl_m_038`, `wbwxh_t_017`, `wbwxh_t_018`) are not built by this
+pilot. When the clip plan (`BURSTS`, `KICK_TIMES`, `DUAL`) changes:
+
+1. Restore `output/itemkit/firearm-wave1-fx/compiled-5` from the archive `itemkit-code-review-worktree-ignored-2026-11-18-v1`
+   (`restore.py <new folder> output/itemkit/firearm-wave1-fx/compiled-5`) into a new folder.
+2. Check each `converted/ascii/*.mdl` and texture against the `frozenInputs` hashes in its `native-compile.json`.
+3. Copy the textures into a fresh `<out>/converted/resources`, and for each gun write
+   `refreshed_gun(text, stem)[0]` to `<out>/converted/ascii` (stems: Fichetti and Pulsar `fire_pst`, MP-5 TX
+   `fire_smg`, AK-97 `fire_rfl`; leave out the Defiance, `fire_sg`, unless its clips change).
+4. Compile with the client, with no other `nwmain` running: `tools/phenotypes/native_compile.py --client <nwmain.exe>
+   --user-directory <out>/compiler-userdir --converted <out>/converted --timeout 180` (with `tools/phenotypes` on
+   `PYTHONPATH`). The legacy `nwnmdlcomp` crashes on the long guns.
+5. Check each binary holds the new clip names and one `detonate` per planned round, copy it to `srn_weapon`, and
+   update its row in `docs/items/approved-weapons-v1.json` and the combat release manifest
+   (`tools/combat_release_manifest.py`).
 
 ## Gate 6: coverage and cost
 
@@ -403,9 +452,12 @@ Contract 1.5.0, 2026-11-07, at the user's request ("let's ship it", with the cro
 - **Predator:** new to this build. Its port sits on its right face just below the slide where the grip starts,
   measured from its cross-sections like the others.
 - **Between shots (review fix):** each gun has empty clips for every slot's stance, reload and grenade name
-  (`quiet_names`), and the pistol and SMG stances play `ready_pst`/`ready_smg`, copies of their fire clips under
-  their own names (`STANCE_COPIES`). Before this, a stance mapped to a fire clip fired the effects, and a gun with no
-  clip for a stance or reload kept looping its fire clip.
+  (`quiet_names`), and the pistol and SMG stances play `ready_pst`/`ready_smg`, clips of their own names. Before
+  this, a stance mapped to a fire clip fired the effects, and a gun with no clip for a stance or reload kept looping
+  its fire clip. Until contract 1.8.0 those stance clips were copies of the fire clips, so the stance kicked every
+  second (seen in a live SR_NWN session, 2026-11-30). Since 1.8.0 they are built like `ready_rfl`: the fire clip's
+  pre-kick pose held still with the stock `xbowrdy` breathing, feet pinned, no events
+  ([Release 1.8.0](../phenomorpher/README.md#release-180-pistol-and-smg-stances-hold-the-aim)).
 - **Sideways lean (2026-11-17, user: "Refit published"):** the build stands the Colt, Ingram and Predator upright by a
   rigid turn about the grip point (`STRAIGHTEN`; see `early-checks-and-recovery.md`, "Guns published before the
   check"). Fired in game on the Human male from the ASCII build; not shipped into the packs until approved.

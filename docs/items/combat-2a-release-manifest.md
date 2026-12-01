@@ -566,11 +566,11 @@ Each item closure (blueprint, part models, icons, diffuse maps) matches the publ
 | `srn_weapon/wbwsl_b_016.mdl` | sr4-fichetti-security-600-186f9abc33 | 1588 | `6a4b4bcefd74b42bf182da13b4289cdde34df19513334165b13d0bef135ee560` | (invisible part) | yes |
 | `srn_weapon/wbwsl_b_017.mdl` | sr4-yamaha-pulsar-4ec98e3ab9 | 1588 | `914223d859d7b19f8c778561a568c9bcf80f6b247d05889691be373bf9f55711` | (invisible part) | yes |
 | `srn_weapon/wbwsl_b_018.mdl` | sr4-hk-mp-5-tx-ade01f2396 | 1588 | `901504476e72ee3fb5a19077007cff6519166a76f042eb2e68f45eb32d0d8a80` | (invisible part) | yes |
-| `srn_weapon/wbwsl_b_051.mdl` | colt-l36-pistol | 1154648 | `4cfe1dff9d508703a9bd0532561beaf16dbc191989726d2479520f0db66229d5` | sr_cl36_051, srnfx_casing | yes |
-| `srn_weapon/wbwsl_b_052.mdl` | colt-l36-pistol | 1154648 | `5e67a5eb3c0ad2d42b3a96fdaea875a027946eaf5ffa6d730c8dbdff8ea462cc` | sr_cl36_052, srnfx_casing | yes |
-| `srn_weapon/wbwsl_b_065.mdl` | sr4-ares-predator-iv-3ab64906ed | 1030360 | `3f1260506e2629e56a8b2dbb10ad550dc07cf680aaf13420335318e7329858bf` | sr3ab64906_065, srnfx_casing | yes |
-| `srn_weapon/wbwsl_b_076.mdl` | sr4-fichetti-security-600-186f9abc33 | 1188252 | `0e6bfc8d8f68f82e7cad9f881de8dcaf7f676374014d8898ec4a13a3f824dc6c` | sr186f9abc_076, srnfx_casing | yes |
-| `srn_weapon/wbwsl_b_077.mdl` | sr4-yamaha-pulsar-4ec98e3ab9 | 1079404 | `ad89d1bec86e9b552f29d701923fa8b5c576a0ed9e581d8c967124b38c78ecf1` | sr4ec98e3a_077 | yes |
+| `srn_weapon/wbwsl_b_051.mdl` | colt-l36-pistol | 1248148 | `37d12eb949776688071f633790c15b96dc04ba3bbf7cf44f38096837bbeffabc` | sr_cl36_051, srnfx_casing | yes |
+| `srn_weapon/wbwsl_b_052.mdl` | colt-l36-pistol | 1248148 | `90b4d957a6b42d914fcc18f2f58530c2f8b284a86d8d3aafca913a7d0d6f1dd3` | sr_cl36_052, srnfx_casing | yes |
+| `srn_weapon/wbwsl_b_065.mdl` | sr4-ares-predator-iv-3ab64906ed | 1123860 | `6d0123b6062ff947b33ff522d9e4a59993dcb056cd5cb23331e436dc1c9f4699` | sr3ab64906_065, srnfx_casing | yes |
+| `srn_weapon/wbwsl_b_076.mdl` | sr4-fichetti-security-600-186f9abc33 | 1281752 | `c1a5e579950cdf6a5fffeeb7e04cc91a9bfcbf8a7526840d61965794a8f31574` | sr186f9abc_076, srnfx_casing | yes |
+| `srn_weapon/wbwsl_b_077.mdl` | sr4-yamaha-pulsar-4ec98e3ab9 | 1164604 | `45c8a4840b9d1dcf407e69c5c24e6b4ca9f29fb18c36a0566bee30c2c16070e9` | sr4ec98e3a_077 | yes |
 | `srn_weapon/wbwsl_m_011.mdl` | colt-l36-pistol | 1588 | `06d11150f4674c6ddfa315b1bd5ab42a15a797ae8c0406a4cb422e80ac621dad` | (invisible part) | yes |
 | `srn_weapon/wbwsl_m_012.mdl` | colt-l36-pistol | 1588 | `b53ef2ae16bdb84bd38318ea67a333ffdf7efa60ae000310b9322e957a1cbe56` | (invisible part) | yes |
 | `srn_weapon/wbwsl_m_013.mdl` | ingram-smartgun-x | 1588 | `2dd90ec38e56ff8815c3acc7c122ccd700492e623d433d80d78b1157c6b39b2c` | (invisible part) | yes |
@@ -578,8 +578,8 @@ Each item closure (blueprint, part models, icons, diffuse maps) matches the publ
 | `srn_weapon/wbwsl_m_016.mdl` | sr4-fichetti-security-600-186f9abc33 | 1588 | `4cb0580546ba473dff033a4f3e3cda2c11caeb0735d9997782be12538dc084ea` | (invisible part) | yes |
 | `srn_weapon/wbwsl_m_017.mdl` | sr4-yamaha-pulsar-4ec98e3ab9 | 1588 | `8e1f3f809f91741af40045d499adf5804bfa13ad078b7fc05f1d04bb9226e28a` | (invisible part) | yes |
 | `srn_weapon/wbwsl_m_018.mdl` | sr4-hk-mp-5-tx-ade01f2396 | 1588 | `7eaf5b2581c8a8517c298bca181e848f2e7025245091f264769fb9d1d64ec2b2` | (invisible part) | yes |
-| `srn_weapon/wbwsl_m_023.mdl` | ingram-smartgun-x | 1182532 | `670903ce8ce14ea7c771ee938fab6b5b13416c3ee99b83642656d30d8995ccd4` | sre9a211be_023, srnfx_casing | yes |
-| `srn_weapon/wbwsl_m_038.mdl` | sr4-hk-mp-5-tx-ade01f2396 | 1983540 | `62e3249cef0401c4ec52144afe04e3577e83b8cd9bc4c8b7ded5f99d117bf246` | srade01f23_038, srnfx_casing | yes |
+| `srn_weapon/wbwsl_m_023.mdl` | ingram-smartgun-x | 1353532 | `b513f91e66871f6418a3d763f67e5040e488faf1e8eca9c9d0dfda42d9949526` | sre9a211be_023, srnfx_casing | yes |
+| `srn_weapon/wbwsl_m_038.mdl` | sr4-hk-mp-5-tx-ade01f2396 | 2154540 | `298ec204b9858e555df1fa3d4242d4aed0b6227e2b4e42ab85cd483b9da29654` | srade01f23_038, srnfx_casing | yes |
 | `srn_weapon/wbwsl_t_011.mdl` | colt-l36-pistol | 1588 | `54a71086b1bb6bc873ccb3430f053b7dfe6816e31b2906adc3585cc1a0e31a03` | (invisible part) | yes |
 | `srn_weapon/wbwsl_t_012.mdl` | colt-l36-pistol | 1588 | `a571dcaf41d7e501268e75938956ee1c52d6a23e26019938589a2cf8d0bcda07` | (invisible part) | yes |
 | `srn_weapon/wbwsl_t_013.mdl` | ingram-smartgun-x | 1588 | `a866f7c3e293be58d4d1449fd5d8c9969dbc7193cad2bbf9c3b81cdaf932d832` | (invisible part) | yes |
@@ -595,9 +595,9 @@ Each item closure (blueprint, part models, icons, diffuse maps) matches the publ
 | `srn_weapon/wbwxh_m_016.mdl` | sr4-crossbows-heavy-6abe18c0e6 | 1588 | `e1d14dcd8ede842f7e3c7491042c37f63a593fc0f191bb5523d06c2f794235e1` | (invisible part) | yes |
 | `srn_weapon/wbwxh_m_017.mdl` | sr4-ak-97-32dc7d7ec4 | 1588 | `15613bb80de6ef42adefcfed3589f39e0f9d8778872dfe2efcc6c4df992acc5b` | (invisible part) | yes |
 | `srn_weapon/wbwxh_m_018.mdl` | sr4-defiance-t-250-65882fcd83 | 1588 | `16647a95a2febf4805f583b37d2d1f682ce649b85ffc7e3b0dedd085bd39325b` | (invisible part) | yes |
-| `srn_weapon/wbwxh_t_015.mdl` | sr4-ak-98-84e46602ea | 1134412 | `621ca4693f9e0ab888be31c7e11e06ca09792f4e1f44ddf8accc724984513e50` | sra84e4660_015, srnfx_casing | yes |
+| `srn_weapon/wbwxh_t_015.mdl` | sr4-ak-98-84e46602ea | 1194292 | `475542d7f170f637baa9da034715352b88526dc2f9d6256bc63cd46b1b0abad0` | sra84e4660_015, srnfx_casing | yes |
 | `srn_weapon/wbwxh_t_016.mdl` | sr4-crossbows-heavy-6abe18c0e6 | 939076 | `d9022597fb7bf7ff23c55acf2f6edf17b375e46e1b94c6505592a88589e3b639` | sr6abe18c_06 | yes |
-| `srn_weapon/wbwxh_t_017.mdl` | sr4-ak-97-32dc7d7ec4 | 2605764 | `705e4a8fad57a894f73ed2707d742103a4539c721bda7ba5c57c1983f423a718` | sr32dc7d7e_017, srnfx_casing | yes |
+| `srn_weapon/wbwxh_t_017.mdl` | sr4-ak-97-32dc7d7ec4 | 2665644 | `de0dc722a7907ded9072eb4c796dd8a4d70e9ef6566cf5fef16a9b6f4ce74569` | sr32dc7d7e_017, srnfx_casing | yes |
 | `srn_weapon/wbwxh_t_018.mdl` | sr4-defiance-t-250-65882fcd83 | 1954480 | `e9b908a098eb643529799525b1ccece9c324087d79c5a3428fbac4f489a487ac` | sr65882fcd_018, srnfx_casing | yes |
 | `srn_weapon/wdbqs_b_061.mdl` | sr4-staff-dc4c1668ea | 191108 | `a20fe05a26dc5d318bd6833e371b4ecfa83a726ffbc4786be1ebe1c76b3a3acd` | srdc4c1668_06 | yes |
 | `srn_weapon/wdbqs_b_071.mdl` | sr4-spear-2febc2a88a | 147736 | `2a5d3746c02346940e2323d8c5b0220e22327806225cc88aa5f2e85f370b418f` | sr2febc2a8_07 | yes |
