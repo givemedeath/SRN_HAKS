@@ -28163,20 +28163,6 @@
     "powerc2.dds": "e2fcc6d5d30d143b4a11d2b2dcda948dfa1fed2c04716d66f151ecec5dee98ba"
    }
   },
-  "powerc3": {
-   "base": [
-    "srn_placeable/powerc3.dds",
-    "srn_placeable/powerc3.txi"
-   ],
-   "made": {
-    "powerc3.dds": "9bcadb26609a46e94be147ab97c8c16b5128da0b12955bc7f1358c95a8fce849",
-    "powerc3.mtr": "9f28093da57eb22d6e9522d41cc349895cd435cf1a728570c4da72c3ee235b3f"
-   },
-   "sha256": {
-    "powerc3.dds": "7b89affab75b2cdc1b6503114720103cb814210517b6167ac8f6275ac6f892c2",
-    "powerc3.txi": "50086ed8a88a379ea382fb13e1a54cd5a5cda85f9079ac1553c9c93e26f7a551"
-   }
-  },
   "ppgrn": {
    "base": [
     "srn_placeable/ppgrn.dds"
