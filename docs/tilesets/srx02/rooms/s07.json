@@ -48,11 +48,11 @@
      ],
      "doors": [
       {
-       "at": 1.5,
+       "at": 2.15,
        "width": 2.0
       },
       {
-       "at": 8.4,
+       "at": 7.85,
        "width": 2.0
       }
      ]
@@ -186,12 +186,11 @@
   {"piece": "shpv1_lkr", "at": [9.265, 1.0, 0.0], "faces": "w"},
   {"piece": "shpv1_lkr", "at": [9.265, 2.32, 0.0], "faces": "w"},
   {"piece": "shpv1_lkr", "at": [9.265, 3.64, 0.0], "faces": "w"},
-  {"piece": "shpv1_lkr", "at": [3.4, 4.565, 0.0], "faces": "s"},
-  {"piece": "shpv1_lkr", "at": [4.72, 4.565, 0.0], "faces": "s"},
-  {"piece": "shpv1_lkr", "at": [6.04, 4.565, 0.0], "faces": "s"},
+  {"piece": "shpv1_lkr", "at": [3.85, 4.565, 0.0], "faces": "s"},
+  {"piece": "shpv1_lkr", "at": [5.2, 4.565, 0.0], "faces": "s"},
   {"piece": "pkt_lbench", "at": [3.3, 2.752, 0.0], "turn": 0},
   {"piece": "pkt_lbench", "at": [6.7, 2.752, 0.0], "turn": 0},
-  {"piece": "udp2-p-98", "at": [7.1, 4.8, 0.0], "turn": 0},
+  {"piece": "udp2-p-98", "at": [6.4, 4.8, 0.0], "turn": 0},
   {"piece": "udp2-p-45", "at": [0.415, 6.4, 0.0], "faces": "e"},
   {"piece": "udp2-p-45", "at": [0.415, 7.3, 0.0], "faces": "e"},
   {"piece": "udp2-p-45", "at": [0.415, 8.2, 0.0], "faces": "e"},
@@ -211,7 +210,7 @@
   {"piece": "xiashowerd_01", "at": [8.951, 9.197, 0.01], "turn": 0, "obstacle": false},
   {"piece": "p_stalldivider01", "at": [6.63, 8.633, 0.0], "turn": 0},
   {"piece": "p_stalldivider01", "at": [8.18, 8.633, 0.0], "turn": 0},
-  {"piece": "purp_bench", "at": [6.3, 5.715, 0.0], "faces": "n"}
+  {"piece": "purp_bench", "at": [5.6, 6.4, 0.0], "faces": "e"}
  ],
  "placeLater": [{"what": "inner doors: the doorways are open"}, {"what": "lockers as containers"}]
 }

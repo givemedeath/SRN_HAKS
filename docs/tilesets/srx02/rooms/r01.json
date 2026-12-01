@@ -49,7 +49,7 @@
      ],
      "doors": [
       {
-       "at": 1.75,
+       "at": 2.0,
        "width": 2.0
       }
      ]
@@ -184,7 +184,7 @@
   {"piece": "jvb_tab07", "at": [9.385, 3.6, 0.0], "turn": 0},
   {"piece": "jz_lamp01", "at": [9.385, 3.6, 0.43], "turn": 0},
   {"piece": "jhb_armoir01", "at": [9.28, 8.0, 0.0], "faces": "w"},
-  {"piece": "jz_sfp048", "at": [2.0, 4.9, 0.0], "faces": "s"},
+  {"piece": "jz_sfp048", "at": [2, 4.85, 0.0], "faces": "s"},
   {"piece": "jvb_tab05", "at": [2.0, 3.2, 0.0], "turn": 90},
   {"piece": "jz_sfp074", "at": [2.0, 0.735, 0.0], "turn": 0},
   {"piece": "udp2-p-42", "at": [2.0, 0.675, 0.46], "faces": "n"},
