@@ -43,6 +43,17 @@ class Library(unittest.TestCase):
                 library.load(path)
 
 
+    def test_a_blueprint_written_for_an_entry_since_removed_is_stale(self):
+        other = {'row': 8, 'model': 'desk', 'name': 'Desk', 'category': 174, 'blueprint': 'desk'}
+        with tempfile.TemporaryDirectory() as folder:
+            self.assertEqual((library.written(folder), library.stale(folder, [CHAIR])), ([], []))
+            path = Path(folder) / library.WRITTEN; path.parent.mkdir(parents=True); path.write_text(library.record([CHAIR, other]), encoding='utf-8')
+            self.assertEqual((library.written(folder), library.stale(folder, [CHAIR]), library.stale(folder, [CHAIR, other])), (['chair', 'desk'], ['desk'], []))
+            path.write_text('{"kind": "other"}', encoding='utf-8')
+            with self.assertRaisesRegex(ValueError, 'written blueprints required'):
+                library.written(folder)
+
+
 class Pack(unittest.TestCase):
     def test_the_table_and_the_pack_are_as_the_library_says(self):
         self.assertEqual(library.wrong(REPO, library.load(REPO / library.PATH))[:5], [])

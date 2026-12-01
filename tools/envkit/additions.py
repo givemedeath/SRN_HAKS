@@ -241,7 +241,8 @@ def command_blueprints(args):
 
 def command_library(args):
     """Write what the placeable library says: the labels of the placeables table, a blueprint for each entry and the
-    standard palette (`library`). Everything is worked out before the first file is written."""
+    standard palette (`library`), and take back the blueprints it wrote for entries since removed (`library.WRITTEN`).
+    Everything is worked out before the first file is written."""
     import tempfile
     from concurrent.futures import ThreadPoolExecutor
     from . import blueprints, catalog, library
@@ -264,5 +265,8 @@ def command_library(args):
             if not (shelf / name).is_file() or (shelf / name).read_bytes() != content:
                 (shelf / name).write_bytes(content)
         write(palette, shelf / blueprints.PALETTE)
-    table.write_bytes(text)
-    print(json.dumps({'named': len(entries), 'palette': len(blueprints.listing(palette))}), flush=True)
+    gone = library.stale(repo, entries)
+    for name in gone:
+        (shelf / f'{name}.utp').unlink(missing_ok=True)
+    table.write_bytes(text); (repo / library.WRITTEN).write_text(library.record(entries), encoding='utf-8', newline='\n')
+    print(json.dumps({'named': len(entries), 'palette': len(blueprints.listing(palette)), 'removed': gone}), flush=True)
