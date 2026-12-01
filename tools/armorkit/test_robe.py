@@ -252,16 +252,15 @@ class CoatTest(unittest.TestCase):
         names, out = robe.coat_weights(points, bones, matrix, frames)
         row = lambda i: {bone: w for bone, w in zip(names, out[i]) if w > 0}
         self.assertEqual(set(row(0)), {'coat_fl1', 'coat_fl1a'})  # front left, at its first knee
-        self.assertEqual(row(1), {'torso_g': 0.5, 'pelvis_g': 0.5})  # back right: the back keeps its own weights
+        self.assertEqual(row(1), {'coat_br1a': 1.0})  # back right, below its first knee: the back rides its flap too
         self.assertEqual(row(2), {'torso_g': 1.0})  # above the waist
         self.assertEqual(row(3), {'lforearm_g': 1.0})  # a cuff hanging by the hip
-        self.assertNotIn('coat_br1a', names)
         self.assertEqual(row(0).get('pelvis_g', 0.0), 0.0)  # the front's pelvis share went to the torso
         self.assertTrue(np.allclose(out.sum(axis=1), 1.0))
 
-    def test_the_back_hangs_from_the_pelvis_not_the_thighs(self):
+    def test_above_its_flaps_the_back_hangs_from_the_pelvis_not_the_thighs(self):
         frames = {**self.body(), **robe.coat_rest(self.body(), {})}
-        names, out = robe.coat_weights(np.array([[0.15, -0.1, 0.9]]), ['torso_g', 'lthigh_g'], np.array([[0.6, 0.4]]), frames)
+        names, out = robe.coat_weights(np.array([[0.15, -0.1, 1.27]]), ['torso_g', 'lthigh_g'], np.array([[0.6, 0.4]]), frames)
         self.assertEqual({bone: w for bone, w in zip(names, out[0]) if w > 0}, {'torso_g': 0.6, 'pelvis_g': 0.4})
 
     def test_the_coat_animations_are_the_first_chain_model_with_a_coat_model(self):
@@ -301,36 +300,57 @@ class CoatTest(unittest.TestCase):
         self.assertIn('  render 0', text)
         self.assertIn('coat_fl1a', anim_library.load_model(None, text.encode('cp1252'))['nodes'])
 
-    def test_flap_keys_are_turned_relative_to_the_idle_so_the_chain_moves_as_the_coat_clip_moves_from_it(self):
+    def test_a_shoulder_blend_rides_the_helper_that_turns_half_the_arm(self):
+        from scipy.spatial.transform import Rotation
+        bones, matrix = robe.shoulder_weights(['torso_g', 'lbicep_g', 'lforearm_g'],
+                                              np.array([[0.5, 0.5, 0.0], [0.75, 0.25, 0.0], [0.0, 0.6, 0.4], [1.0, 0.0, 0.0]]))
+        row = lambda i: {bone: round(w, 6) for bone, w in zip(bones, matrix[i]) if w > 0}
+        self.assertEqual(row(0), {'srn_lshoulder': 1.0})
+        self.assertEqual(row(1), {'torso_g': 0.5, 'srn_lshoulder': 0.5})
+        self.assertEqual(row(2), {'lbicep_g': 0.6, 'lforearm_g': 0.4})  # no torso: left alone
+        self.assertEqual(row(3), {'torso_g': 1.0})
+        self.assertNotIn('srn_rshoulder', bones)
+        raised = Rotation.from_euler('y', 120 + robe.ARM_REST, degrees=True).as_quat()
+        clip = {'nodes': {'lbicep_g': {'controls': {20: {'times': np.array([0.0]), 'values': np.array([raised])}}}}}
+        rows = robe.helper_rows(clip)
+        half = Rotation.from_quat(rows['srn_lshoulder']['controls'][20]['values'][0])
+        self.assertAlmostEqual(np.degrees(half.magnitude()), 60.0)  # half the turn away from the jackets' arm rest
+        held = Rotation.from_quat(rows['srn_rshoulder']['controls'][20]['values'][0])  # the right arm not keyed: at the body's rest
+        self.assertAlmostEqual(held.as_euler('xyz', degrees=True)[1], robe.ARM_REST / 2)
+        twisted = Rotation.from_rotvec(robe.arm_turn('l').apply([0.0, 0.0, -1.0]) * np.radians(80)) * robe.arm_turn('l')
+        clip = {'nodes': {'lbicep_g': {'controls': {20: {'times': np.array([0.0]), 'values': np.array([twisted.as_quat()])}}}}}
+        quiet = Rotation.from_quat(robe.helper_rows(clip)['srn_lshoulder']['controls'][20]['values'][0])
+        self.assertLess(np.degrees(quiet.magnitude()), 1e-6)  # a twist along the arm leaves the shoulder be
+        frames = robe.helper_rest({'torso_g': frame([0, 0, 1.2]), 'lbicep_g': frame([-0.15, 0, 1.5]), 'rbicep_g': frame([0.15, 0, 1.5])})
+        np.testing.assert_allclose(frames['srn_lshoulder'][:3, 3], [-0.15, 0, 1.5])
+        np.testing.assert_allclose(frames['srn_lshoulder'][:3, :3], np.eye(3))
+
+    def test_front_flaps_swing_with_their_thighs_and_back_flaps_only_spread(self):
         from scipy.spatial.transform import Rotation
         self.assertEqual(robe.stock_overlay_name('a_fa_coat'), 'srn_fa_coat')
-        idle = {'coat_fl1': Rotation.from_euler('xyz', [5, 12, 22], degrees=True).as_quat(),
-                'coat_fl1a': Rotation.from_euler('xyz', [1, 5, -1], degrees=True).as_quat()}
-        clip = {'coat_fl1': Rotation.from_euler('xyz', [[5, 12, 22], [30, 25, 18]], degrees=True).as_quat(),
-                'coat_fl1a': Rotation.from_euler('xyz', [[1, 5, -1], [-10, -14, 12]], degrees=True).as_quat()}
-        rows = {bone: {'controls': {20: {'times': np.array([0.0, 1.0]), 'values': q}}} for bone, q in clip.items()}
-        out = robe.idle_relative(rows, idle)
-        turned = {bone: Rotation.from_quat(row['controls'][20]['values']) for bone, row in out.items()}
-        self.assertLess(turned['coat_fl1'][0].magnitude(), 1e-9)  # at the idle the flaps hold still
-        self.assertLess(turned['coat_fl1a'][0].magnitude(), 1e-9)
-        for bone, chain in (('coat_fl1', ['coat_fl1']), ('coat_fl1a', ['coat_fl1', 'coat_fl1a'])):
-            world = lambda pick: [Rotation.from_quat(np.asarray(pick(b), float)) for b in chain]
-            stock = np.prod(world(lambda b: clip[b][1])) * np.prod(world(lambda b: idle[b])).inv()
-            ours = np.prod([turned[b][1] for b in chain])
-            self.assertLess((stock.inv() * ours).magnitude(), 1e-9)  # the clip's turn away from the idle, whole
+        lift = Rotation.from_euler('x', [0, 60], degrees=True)  # the left thigh lifted forward
+        spread = Rotation.from_euler('y', [0, 30], degrees=True)  # the right thigh out to its side
+        twist = Rotation.from_rotvec([[0, 0, 0], [0, 0, np.radians(70)]])  # with a twist along the left one
+        clip = {'nodes': {'lthigh_g': {'controls': {20: {'times': np.array([0.0, 1.0]), 'values': (lift * twist).as_quat()}}},
+                          'rthigh_g': {'controls': {20: {'times': np.array([0.0, 1.0]), 'values': spread.as_quat()}}}}}
+        rows = robe.thigh_rows(clip)
+        turn = lambda bone: Rotation.from_quat(rows[bone]['controls'][20]['values'][-1])
+        self.assertAlmostEqual(np.degrees(turn('coat_fl1').magnitude()), 60 * robe.FLAP_FRONT)  # its lift, not its twist
+        self.assertLess(np.degrees(turn('coat_bl1').magnitude()), 1e-6)  # the back does not lift with it
+        self.assertAlmostEqual(np.degrees(turn('coat_br1').magnitude()), 30 * robe.FLAP_BACK)  # but spreads
+        self.assertAlmostEqual(np.degrees(turn('coat_fr1').magnitude()), 30 * robe.FLAP_FRONT)
+        self.assertLess(turn('coat_fl1a').magnitude() + turn('coat_root').magnitude(), 1e-9)
 
-    def test_an_overlay_plays_its_model_s_clip_with_the_stock_coat_flaps_and_reads_back(self):
+    def test_an_overlay_plays_its_model_s_clip_with_the_flaps_and_helpers_and_reads_back(self):
         from tools.phenomorpher.phenomorpher.engine import anim_library
         quarter = [0.0, 0.0, np.sin(np.pi / 8), np.cos(np.pi / 8)]
         key = lambda *values: {'times': np.arange(len(values), dtype=float), 'values': np.array(values, float)}
         clip = {'length': 2.0, 'transition': 0.5, 'animroot': 'rootdummy', 'events': [[0.3, 'snd_footstep']], 'nodes': {
             'srn_an_dm': {'controls': {}}, 'rootdummy': {'controls': {8: key([0.0, 0.1, 0.8])}},
             'torso_g': {'controls': {20: key(quarter, [0.0, 0.0, 0.0, 1.0])}}}}
-        coat = {'length': 2.0, 'nodes': {'a_ba_coat': {'controls': {}}, 'torso_g': {'controls': {20: key([0.0, 0.0, 0.0, 1.0])}},
-                                         'coat_fl1': {'controls': {20: key(quarter)}}}}
-        played = robe.overlay_clip('srn_an_dm', clip, coat)
-        self.assertEqual(set(played['nodes']), {'srn_an_dm_coat', 'rootdummy', 'torso_g', 'coat_fl1'})
-        self.assertIs(played['nodes']['torso_g'], clip['nodes']['torso_g'])  # the body's own keys, not the stock coat's
+        played = robe.overlay_clip('srn_an_dm', clip)
+        self.assertEqual(set(played['nodes']), {'srn_an_dm_coat', 'rootdummy', 'torso_g', 'srn_lshoulder', 'srn_rshoulder', *robe.coat_nodes()})
+        self.assertIs(played['nodes']['torso_g'], clip['nodes']['torso_g'])  # the body's own keys
         rest = {'srn_an_dm': {'parent': None, 'controls': {}}, 'rootdummy': {'parent': 'srn_an_dm', 'controls': {8: key([0.0, 0.0, 0.8])}},
                 'torso_g': {'parent': 'rootdummy', 'controls': {}}}
         text = robe.overlay_text('srn_an_dm_coat', {'parent': 'a_ba_coat', 'model': 'srn_an_dm', 'nodes': rest, 'clips': {'walk': played}})
