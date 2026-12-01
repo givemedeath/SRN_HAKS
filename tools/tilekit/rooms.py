@@ -313,23 +313,23 @@ def swung(props, pieces, doors, leaf=walls.DOOR['width'], high=walls.DOOR['high'
                 for prop, flat in laid:
                     side = (flat - start) @ np.array((-ahead[1], ahead[0]))  # each corner's distance off the leaf's line
                     reach = (flat - start) @ ahead  # and along it
-                    spans = []
-                    for corners, apart in zip(side, reach):
-                        if corners.min() > 1e-9 or corners.max() < -1e-9:
-                            continue
-                        hits = [apart[i] for i in range(3) if abs(corners[i]) <= 1e-9]
-                        for i, j in ((0, 1), (1, 2), (2, 0)):
-                            if corners[i] * corners[j] < 0:
-                                hits.append(apart[i] + (apart[j] - apart[i]) * corners[i] / (corners[i] - corners[j]))
-                        if hits:
-                            spans.append((min(hits), max(hits)))
-                    spans = [(max(low, 0.0), top) for low, top in spans if top > 1e-6]
-                    if not spans:
+                    near_side = np.abs(side) <= 1e-9
+                    crossed = ~((side.min(axis=1) > 1e-9) | (side.max(axis=1) < -1e-9))
+                    if not crossed.any() or reach[crossed].max() <= 1e-6:
                         continue
-                    near, far = min(low for low, _ in spans), max(top for _, top in spans)
+                    side, reach, near_side = side[crossed], reach[crossed], near_side[crossed]
+                    low = np.where(near_side, reach, np.inf).min(axis=1); top = np.where(near_side, reach, -np.inf).max(axis=1)
+                    for i, j in ((0, 1), (1, 2), (2, 0)):  # where each edge crosses the line
+                        a, b = side[:, i], side[:, j]; cut = a * b < 0
+                        at = np.where(cut, reach[:, i] + (reach[:, j] - reach[:, i]) * a / np.where(cut, a - b, 1.0), np.nan)
+                        low = np.where(cut, np.minimum(low, at), low); top = np.where(cut, np.maximum(top, at), top)
+                    keep = np.isfinite(low) & (top > 1e-6)
+                    if not keep.any():
+                        continue
+                    near, far = max(low[keep].min(), 0.0), top[keep].max()
                     through = (min(far, leaf) - near) / (far - near) if far - near > 1e-6 and near < leaf else 0.0
                     if through > most + 1e-9:
-                        wrong.append(f'{prop["piece"]} at {prop["at"][:2]}: the door at ({x:g}, {y:g}) hinged at its {"left" if hinge < 0 else "right"}, '
+                        wrong.append(f'{prop["piece"]} at {[round(value, 3) for value in prop["at"][:2]]}: the door at ({x:g}, {y:g}) hinged at its {"left" if hinge < 0 else "right"}, '
                                      f'opened to its {"front" if way > 0 else "back"}, runs {through:.0%} through it')
     return sorted(set(wrong))
 

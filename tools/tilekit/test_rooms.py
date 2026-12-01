@@ -61,6 +61,10 @@ class Made(unittest.TestCase):
         self.assertEqual(rooms.swung([{'piece': 'rug', 'at': [1.0, 1.0, 0.0], 'turn': 0}], PIECES, door), [])  # the door passes over a rug
         self.assertEqual(rooms.doors_of('[TILE3DOOR0]\r\nX=-2.1\r\nY=0.6\r\nOrientation=180\r\n[TILE30DOOR0]\r\nX=1\r\n', 3), [(-2.1, 0.6, 180.0)])
 
+    def test_a_room_with_a_piece_in_a_door_s_swing_is_refused(self):  # the set's door hook at the tile's middle, read in the room's frame
+        with self.assertRaisesRegex(ValueError, 'denf: chair at .*runs 100% through it'):
+            made({'piece': 'chair', 'at': [1.0, 1.2, 0.0], 'turn': 0})
+
     def test_what_is_baked_or_built_in_casts_no_shadow_and_the_room_does(self):
         tiles, _ = made(CHAIR); _, root, nodes = geometry.parse(tiles['tst_denf_01'][0])
         quiet = {node.name for node in nodes if ['shadow', '0'] in node.properties}
