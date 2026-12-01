@@ -291,8 +291,29 @@ rebuilt the same way. Build `output/firearm-burst-v1` (ignored); the clips and t
   ready stances of non-Human bodies differ in the last digit), and its guns decompile to the shipped text. 1.9.0 ships
   the build's new clips spliced into the 1.8.0 file, so every other clip keeps its bytes.
 - **New chat commands** in the pilot module: `lrflt`/`frflt`, `lpstb`/`fpstb`, `lsmgs`/`fsmgs`, `lsmgb`/`fsmgb`,
-  `lsmgt`/`fsmgt` (loop / native attack) and `ldpstb` (dual loop, with `spistol`).
-- **Not seen in the client yet.** The desk check (README) covers poses, rest, feet and events only.
+  `lsmgt`/`fsmgt` (loop / native attack) and `ldpstb`/`fdpstb` (dual, after `spistol`).
+- **Client check (build `output/firearm-burst-v1`, 2026-12-01):** one Human female Large actor looped every clip and
+  fired the SMG 10-round burst as a native attack. Every clip flashed and ejected a casing per round, the aim held
+  between bursts and the feet stayed planted. The dual pistols' right-then-left order couldn't be told apart at the
+  capture rate. Look approval is the user's.
+
+### Refreshing the wave-1 guns
+
+The wave-1 effect guns (`wbwsl_b_076`, `wbwsl_b_077`, `wbwsl_m_038`, `wbwxh_t_017`, `wbwxh_t_018`) are not built by this
+pilot. When the clip plan (`BURSTS`, `KICK_TIMES`, `DUAL`) changes:
+
+1. Restore `output/itemkit/firearm-wave1-fx/compiled-5` from the archive `itemkit-code-review-worktree-ignored-2026-11-18-v1`
+   (`restore.py <new folder> output/itemkit/firearm-wave1-fx/compiled-5`) into a new folder.
+2. Check each `converted/ascii/*.mdl` and texture against the `frozenInputs` hashes in its `native-compile.json`.
+3. Copy the textures into a fresh `<out>/converted/resources`, and for each gun write
+   `refreshed_gun(text, stem)[0]` to `<out>/converted/ascii` (stems: Fichetti and Pulsar `fire_pst`, MP-5 TX
+   `fire_smg`, AK-97 `fire_rfl`; leave out the Defiance, `fire_sg`, unless its clips change).
+4. Compile with the client, with no other `nwmain` running: `tools/phenotypes/native_compile.py --client <nwmain.exe>
+   --user-directory <out>/compiler-userdir --converted <out>/converted --timeout 180` (with `tools/phenotypes` on
+   `PYTHONPATH`). The legacy `nwnmdlcomp` crashes on the long guns.
+5. Check each binary holds the new clip names and one `detonate` per planned round, copy it to `srn_weapon`, and
+   update its row in `docs/items/approved-weapons-v1.json` and the combat release manifest
+   (`tools/combat_release_manifest.py`).
 
 ## Gate 6: coverage and cost
 

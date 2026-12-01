@@ -230,6 +230,7 @@ CHAT = '''if(text=="fstock")StockAttack();
  else if(text=="lsmgt")Clips("custom14lp","fire_smgt",ANIMATION_LOOPING_CUSTOM14,"smg 10-round loop");
  else if(text=="fsmgt")Attack("throwr","fire_smgt","attack throwr smg 10-round");
  else if(text=="ldpstb")Clips("custom13lp","fire_dpstb",ANIMATION_LOOPING_CUSTOM13,"dual pistol burst loop");
+ else if(text=="fdpstb")Attack("throwr","fire_dpstb","attack throwr dual pistol burst");
  else '''
 
 
