@@ -563,15 +563,19 @@ ALONG_COVER = 0.04  # metres short of the jacket's own farthest reach a vertex i
 # of the seat, hidden by the lower back; pushed past the seat too, it was thrown up to half a metre (robe-f30, 2026-12-01)
 
 
-def _reach_map(points, way, across, up, low, shape):
+ALONG_SPAN = 0.03  # metres round a vertex the parts' reach is taken over (`pushed_along`): about a jacket face's
+# side. Each vertex cleared the seat where it stood, and the seat bulged up to 7 mm through the faces between them,
+# which the client showed crouching (robe-f34, 2026-12-01)
+
+
+def _reach_map(points, way, across, up, low, shape, borrow=1):
     """The farthest `points` reach along `way` in each `ALONG_STEP` cell seen along it, each cell borrowing its
-    neighbours' (sampled faces leave gaps); -inf where none."""
+    neighbours' within `borrow` cells (sampled faces leave gaps); -inf where none."""
+    from scipy.ndimage import maximum_filter
     cells = ((np.stack([points @ across, points @ up], axis=1) - low) / ALONG_STEP).astype(int) + 1
     reach = np.full(shape, -np.inf)
     np.maximum.at(reach, (cells[:, 0], cells[:, 1]), points @ way)
-    padded = np.pad(reach, 1, constant_values=-np.inf)
-    return np.max([padded[1 + i:padded.shape[0] - 1 + i, 1 + j:padded.shape[1] - 1 + j]
-                   for i in (-1, 0, 1) for j in (-1, 0, 1)], axis=0)
+    return maximum_filter(reach, size=2 * borrow + 1, mode='constant', cval=-np.inf)
 
 
 def pushed_along(vertices, parts, names, gap, direction, chosen, faces=None):
@@ -589,15 +593,24 @@ def pushed_along(vertices, parts, names, gap, direction, chosen, faces=None):
     if not len(points) or not chosen.any():
         return vertices, 0
     if faces is not None and len(faces):
-        whole = chosen[np.asarray(faces, int)].all(axis=1)
-        own = np.concatenate([surface_samples({'jacket': (vertices, np.asarray(faces, int)[whole])}, ['jacket']), vertices[chosen]])
+        # only faces that look out along it: the client draws a face from its front alone, and where the lining lay
+        # behind the shell, the shell, taken for hidden, stayed in the seat and showed it (robe-f33, 2026-12-01)
+        faces = np.asarray(faces, int)
+        corners = vertices[faces]
+        facing = np.cross(corners[:, 1] - corners[:, 0], corners[:, 2] - corners[:, 0]) @ way > 0.0
+        shown = np.zeros(len(vertices), bool)
+        shown[faces[facing].ravel()] = True
+        chosen = chosen & shown
+        whole = facing & chosen[faces].all(axis=1)
+        own = np.concatenate([surface_samples({'jacket': (vertices, faces[whole])}, ['jacket']), vertices[chosen]])
     else:
         own = vertices[chosen]
     seen = lambda p: np.stack([p @ across, p @ up], axis=1)
     every = np.concatenate([seen(points), seen(vertices)])
     low = every.min(axis=0) - ALONG_STEP
     shape = tuple(((every - low) / ALONG_STEP).astype(int).max(axis=0) + 3)
-    reach, cover = (_reach_map(p, way, across, up, low, shape) for p in (points, own))
+    reach = _reach_map(points, way, across, up, low, shape, max(1, round(ALONG_SPAN / ALONG_STEP)))
+    cover = _reach_map(own, way, across, up, low, shape)
     at = ((seen(vertices) - low) / ALONG_STEP).astype(int) + 1
     there, outer = reach[at[:, 0], at[:, 1]], cover[at[:, 0], at[:, 1]]
     along = vertices @ way

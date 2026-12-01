@@ -381,6 +381,18 @@ class CoatTest(unittest.TestCase):
         # crouching, the upper back lies ahead of the seat behind the lower back, not covering it
         np.testing.assert_allclose(out[1:], back[1:])
 
+    def test_a_lining_behind_the_shell_does_not_hide_the_shell_in_the_seat(self):
+        plate = np.array([[-0.1, -0.2, 0.9], [0.1, -0.2, 0.9], [0.1, -0.2, 1.1], [-0.1, -0.2, 1.1]])
+        parts = {'pelvis': (plate, np.array([[0, 1, 2], [0, 2, 3]]))}
+        corners = np.array([[-0.01, 0.0, 0.99], [0.01, 0.0, 0.99], [0.0, 0.0, 1.01]])
+        shell, lining = corners + [0.0, -0.15, 0.0], corners + [0.0, -0.25, 0.0]
+        vertices = np.concatenate([shell, lining])
+        faces = np.array([[0, 1, 2], [3, 5, 4]])  # the shell looks out behind, the lining, past the seat, looks in
+        out, count = robe.pushed_along(vertices, parts, ['pelvis'], 0.01, [0.0, -1.0, 0.0], np.ones(6, bool), faces)
+        self.assertGreater(count, 0)
+        np.testing.assert_allclose(out[:3, 1], -0.21, atol=1e-9)  # the shell, seen from behind, set past the seat
+        np.testing.assert_allclose(out[3:], lining)  # the lining, never seen from behind, left
+
     def test_shoulder_weights_even_out_over_the_surface_near_the_joint_only(self):
         # a strip of vertices along x: torso, arm, torso, arm... near the left shoulder, then far away
         vertices = np.array([[-0.2 + 0.02 * i, 0.0, 1.4] for i in range(10)] + [[0.0, 0.0, 0.5], [0.02, 0.0, 0.5], [0.04, 0.0, 0.5]])
