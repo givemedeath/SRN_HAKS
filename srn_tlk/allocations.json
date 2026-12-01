@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "nextId": 369,
+  "nextId": 370,
   "allocations": [
     {
       "id": 0,
@@ -2243,6 +2243,12 @@
     {
       "id": 368,
       "key": "door.generic.3051",
+      "owner": "shared",
+      "status": "active"
+    },
+    {
+      "id": 369,
+      "key": "placeable.category.magic-and-occult",
       "owner": "shared",
       "status": "active"
     }
