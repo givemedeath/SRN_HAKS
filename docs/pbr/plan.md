@@ -263,6 +263,10 @@ This follow-up builds the real surfaces among them and records the rest.
   200, vsync off), without and with `srn_plc_pbr`, 12-second counter: block 175.1 and 176.1 fps, props 182.3 and
   176.4 fps, all views 177.7 and 176.2 fps. Frame time +0.9% overall and +3.3% on the prop views, within the 10% gate.
   The rates sit below the cap, so they measure the client rather than the limiter.
+- After the review of PR 220 changed the coordinates (one scale, no mirrored sides, pinned triangles), a night
+  tangent probe (`tools.pbr.tangent_probe --night`, `output/pbr/followup/night-probe`) of `jzc_lndspd01` (pinned),
+  `jr_payphone` and `pkt_chope02` (boxed), without and with the maps, four sides each: no black, speckled or
+  flipped faces.
 
 ## Phases
 
