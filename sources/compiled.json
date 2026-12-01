@@ -5519,8 +5519,8 @@
    "compiled": "2026-11-30"
   },
   "srn_t_srx02/srx02_c03f_01.mdl": {
-   "source": "2033955f3817f3a86730fee7c8fc8ed5d4dc9a067c0c3ffb30a8c71bcae620a1",
-   "binary": "a348f3712d964d5385d54fc9dba78c81a740f2dd27caef459627a009516d8b8d",
+   "source": "c4025a42e07f356d4e9bf87e384ecc83454cd711c0fce2009def72c7f6826329",
+   "binary": "58dd626886c4d9ccba92e0f31659b8f23b1ed892dbc769e85fc411e6ec3687d8",
    "bytes": 2307004,
    "audit": "rig",
    "compiled": "2026-12-01"

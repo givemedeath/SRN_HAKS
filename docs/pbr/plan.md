@@ -138,7 +138,8 @@ Updated 2026-12-01, after Phase 5 and the follow-up below. The Phase 0 list it r
   colour, 434 MiB maps, compressed sizes as stored), well under 3 GB.
 - Phase 1 replaced the shared `glass` picture (`srn_door/glass.dds`, drawn by about 189 models: doors, tiles and
   placeables) with plain white at 64% opacity. The user chose the amber textured glass back (2026-12-01): the picture
-  is restored from `1bb5e1384`; its material, TXI and maps stay.
+  is restored from `1bb5e1384`; its material, TXI and maps stay. `docs/pbr/kept-pictures.json` holds its hash, and
+  a test fails if a spec run puts another picture in its place.
 - Weapons: each published TGA in `srn_weapon` has a de-lit DDS of the same name, which the game draws instead (a
   mean change of 2-5 of 255 levels). The TGAs and their hashes are unchanged. The user kept the DDS (2026-12-01).
 - Reviews in Phase 4 were per batch (10 shots for each of 4A, 4B-4E and 4F-4G), not per family as the Phases list asks.
@@ -156,6 +157,7 @@ A confirmed mistake gets an automatic guard (user rule), recorded here.
 | The companion pack was initially named `srn_placeable_pbr` (17 chars), exceeding NWN's 16-char HAK resref limit (Phase 1, 2026-11-29) | Renamed to `srn_plc_pbr` (11 chars) across `hakbuilder.json`, `tools/`, and all module pack lists; `Test-Repository.ps1` enforces `srn_*` ≤ 16 chars |
 | Review specs and module pack lists kept loading `srn_placeable` without `srn_plc_pbr` (24 lists, found 2026-12-01), so those reviews showed placeables without their materials | `tools/pbr/test_check.py` `PackLists` fails when any `haks` list under `docs/`, a test-module fixture, `tilekit.review.HAKS` or `envkit.toolset.HAKS` loads `srn_placeable` without the companion right above it |
 | Textures were left without a material and not recorded as skipped: 17 for meshes without texture coordinates (Phase 4 counted 39 skips), the rest unexplained (found 2026-12-01) | `tools/pbr/uv_fill.py` gives such meshes coordinates; a texture left out of a phase is listed with its reason under the phase's results |
+| A picture the user chose to keep (the amber glass) could be replaced by running its phase's spec again (review of PR 220) | `docs/pbr/kept-pictures.json` records it by hash; `tools/pbr/test_check.py` `KeptPictures` fails when it changes |
 | `Test-Repository.ps1` threw a PowerShell strict-mode `.Sum` error on an empty newly registered pack folder (Phase 1, 2026-11-29) | Guarded `$packBytes` with `$files.Count -gt 0` check before calling `Measure-Object -Property Length -Sum` |
 
 ## Phase 1 pilot results (user-approved 2026-11-29)
@@ -223,8 +225,13 @@ This follow-up builds the real surfaces among them and records the rest.
 
 - **Texture coordinates** (`tools/pbr/uv_fill.py`): 59 meshes in 22 `srn_placeable` ASCII models drew a texture with
   none, which is why Phase 4 skipped their textures. A tiling picture gets a box projection: each face along its
-  nearest axis, the picture spanning the mesh. An atlas gets one point of the picture for every corner, a quiet texel
-  of its median colour, so the mesh keeps a plain colour instead of showing parts of the layout.
+  nearest axis, at one scale on both axes (the texel density of the sibling meshes that draw the picture with their
+  own coordinates, else the picture once across the mesh's longest side), with u turned on faces looking down an
+  axis's negative side, so no side is mirrored and tangents keep one handedness. An atlas gets, on every face, a
+  triangle a quarter texel across at one opaque, quiet texel of its median colour, at least 8 texels from the edges:
+  the mesh keeps a plain colour of the atlas, and its faces keep an area in the picture for their tangents. A mesh
+  with no area (every corner at one point, as some `cqhouse` spheres) gets one coordinate. Meshes are found by
+  `bitmap`, `texture0` or `materialname`, as `tools.pbr.check` finds them (review of PR 220).
   - box: `cqd01_wall` (`cqhouse01`-`04`), `jr_chrome` (`jr_foodcart`), `jr_rmetal`, `jr_steel` (`jr_payphone`),
     `jr_tube` (`jr_sodafount`), `metaldark` (`payphone`), `ppred` (`pingpong`), `shp_dark` (`jukebox`), `wood2`
     (`d20_kniferack01`).

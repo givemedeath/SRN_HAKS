@@ -2756,7 +2756,6 @@
     ],
     "tools/pbr/test_check.py": [
       "hakbuilder.json",
-      "tools/envkit/__init__.py",
       "tools/envkit/toolset.py",
       "tools/pbr/__init__.py",
       "tools/pbr/check.py",

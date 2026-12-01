@@ -400,12 +400,12 @@ node trimesh Object20
     0 1 2  4  0 1 2  0
     2 3 0  4  3 4 5  0
   tverts 6
-    1 1 0
-    0 1 0
-    0 5.45095e-07 0
-    0 5.45095e-07 0
-    0.999999 0 0
-    1 1 0
+    4.39889 4.39891 0
+    0 4.39891 0
+    0 2.39782e-06 0
+    0 2.39782e-06 0
+    4.39889 0 0
+    4.39889 4.39891 0
 endnode
 node trimesh Object23
   parent NWNModel01
@@ -445,12 +445,12 @@ node trimesh Object26
     0 1 2  4  0 1 2  0
     2 3 0  4  3 4 5  0
   tverts 6
-    1 1 0
-    0 1 0
+    4.3989 4.39891 0
+    0 4.39891 0
     0 0 0
     0 0 0
-    1 0 0
-    1 1 0
+    4.3989 0 0
+    4.3989 4.39891 0
 endnode
 node trimesh Object28
   parent NWNModel01
@@ -3182,12 +3182,12 @@ node trimesh Object07
     0 1 2  2  0 1 2  1
     2 3 0  2  3 4 5  1
   tverts 6
-    1 1 0
-    1 0 0
-    0 0 0
-    0 0 0
-    0 1 0
-    1 1 0
+    -3.29336 4.02497 0
+    -3.29336 0 0
+    -0 0 0
+    -0 0 0
+    -0 4.02497 0
+    -3.29336 4.02497 0
 endnode
 node trimesh Object08
   parent NWNModel01
@@ -3259,12 +3259,12 @@ node trimesh Object10
     0 1 2  16  0 1 2  3
     2 3 0  16  3 4 5  3
   tverts 6
-    1 0 0
-    0 0 0
-    0 1 0
-    0 1 0
-    1 1 0
-    1 0 0
+    -4.02497 0 0
+    -0 0 0
+    -0 3.01689 0
+    -0 3.01689 0
+    -4.02497 3.01689 0
+    -4.02497 0 0
 endnode
 node trimesh Object12
   parent NWNModel01
@@ -3305,10 +3305,10 @@ node trimesh Object13
     2 3 0  64  3 4 5  2
   tverts 6
     0 0 0
-    1 0 0
-    1 1 0
-    1 1 0
-    0 1 0
+    4.02497 0 0
+    4.02497 3.01689 0
+    4.02497 3.01689 0
+    0 3.01689 0
     0 0 0
 endnode
 node trimesh Object14
@@ -3330,12 +3330,12 @@ node trimesh Object14
     0 1 2  2  0 1 2  1
     2 3 0  2  3 4 5  1
   tverts 6
-    1 1 0
-    1 0 0
-    0 0 0
-    0 0 0
-    0 1 0
-    1 1 0
+    -3.29335 4.02497 0
+    -3.29335 0 0
+    -0 0 0
+    -0 0 0
+    -0 4.02497 0
+    -3.29335 4.02497 0
 endnode
 node trimesh Object15
   parent NWNModel01
@@ -3407,12 +3407,12 @@ node trimesh Object18
     0 1 2  16  0 1 2  3
     2 3 0  16  3 4 5  3
   tverts 6
-    1 0 0
-    0 0 0
-    0 1 0
-    0 1 0
-    1 1 0
-    1 0 0
+    -4.02497 0 0
+    -0 0 0
+    -0 3.01689 0
+    -0 3.01689 0
+    -4.02497 3.01689 0
+    -4.02497 0 0
 endnode
 node trimesh Object19
   parent NWNModel01
@@ -3453,10 +3453,10 @@ node trimesh Object21
     2 3 0  64  3 4 5  2
   tverts 6
     0 0 0
-    1 0 0
-    1 1 0
-    1 1 0
-    0 1 0
+    4.02497 0 0
+    4.02497 3.01689 0
+    4.02497 3.01689 0
+    0 3.01689 0
     0 0 0
 endnode
 node trimesh Object22
@@ -3478,12 +3478,12 @@ node trimesh Object22
     0 1 2  2  0 1 2  1
     2 3 0  2  3 4 5  1
   tverts 6
-    1 1 0
-    1 0 0
-    0 5.95737e-07 0
-    0 5.95737e-07 0
-    0 1 0
-    1 1 0
+    -3.29336 4.02497 0
+    -3.29336 0 0
+    -0 2.39782e-06 0
+    -0 2.39782e-06 0
+    -0 4.02497 0
+    -3.29336 4.02497 0
 endnode
 node trimesh Object24
   parent NWNModel01
@@ -3555,12 +3555,12 @@ node trimesh Object27
     0 1 2  16  0 1 2  3
     2 3 0  16  3 4 5  3
   tverts 6
-    1 0 0
-    0 0 0
-    0 1 0
-    0 1 0
-    1 1 0
-    1 0 0
+    -4.02497 0 0
+    -0 0 0
+    -0 3.01689 0
+    -0 3.01689 0
+    -4.02497 3.01689 0
+    -4.02497 0 0
 endnode
 node trimesh Object30
   parent NWNModel01
@@ -3601,10 +3601,10 @@ node trimesh Object31
     2 3 0  64  3 4 5  2
   tverts 6
     0 0 0
-    1 0 0
-    1 1 0
-    1 1 0
-    0 1 0
+    4.02497 0 0
+    4.02497 3.01689 0
+    4.02497 3.01689 0
+    0 3.01689 0
     0 0 0
 endnode
 node trimesh Object32
@@ -3626,12 +3626,12 @@ node trimesh Object32
     0 1 2  2  0 1 2  1
     2 3 0  2  3 4 5  1
   tverts 6
-    1 1 0
-    1 0 0
-    0 0 0
-    0 0 0
-    0 1 0
-    1 1 0
+    -3.29336 4.02497 0
+    -3.29336 0 0
+    -0 0 0
+    -0 0 0
+    -0 4.02497 0
+    -3.29336 4.02497 0
 endnode
 node trimesh Object33
   parent NWNModel01
@@ -3703,12 +3703,12 @@ node trimesh Object35
     0 1 2  16  0 1 2  3
     2 3 0  16  3 4 5  3
   tverts 6
-    1 0 0
-    0 0 0
-    0 1 0
-    0 1 0
-    1 1 0
-    1 0 0
+    -4.02497 0 0
+    -0 0 0
+    -0 3.01689 0
+    -0 3.01689 0
+    -4.02497 3.01689 0
+    -4.02497 0 0
 endnode
 node trimesh Object36
   parent NWNModel01
@@ -3749,10 +3749,10 @@ node trimesh Object37
     2 3 0  64  3 4 5  2
   tverts 6
     0 0 0
-    1 0 0
-    1 1 0
-    1 1 0
-    0 1 0
+    4.02497 0 0
+    4.02497 3.01689 0
+    4.02497 3.01689 0
+    0 3.01689 0
     0 0 0
 endnode
 node trimesh Object38
@@ -3774,12 +3774,12 @@ node trimesh Object38
     0 1 2  2  0 1 2  1
     2 3 0  2  3 4 5  1
   tverts 6
-    1 1 0
-    1 0 0
-    0 0 0
-    0 0 0
-    0 1 0
-    1 1 0
+    -3.29336 4.02497 0
+    -3.29336 0 0
+    -0 0 0
+    -0 0 0
+    -0 4.02497 0
+    -3.29336 4.02497 0
 endnode
 node trimesh Object39
   parent NWNModel01
@@ -3851,12 +3851,12 @@ node trimesh Object41
     0 1 2  16  0 1 2  3
     2 3 0  16  3 4 5  3
   tverts 6
-    1 0 0
-    0 0 0
-    0 1 0
-    0 1 0
-    1 1 0
-    1 0 0
+    -4.02497 0 0
+    -0 0 0
+    -0 3.01689 0
+    -0 3.01689 0
+    -4.02497 3.01689 0
+    -4.02497 0 0
 endnode
 node trimesh Object42
   parent NWNModel01
@@ -3897,10 +3897,10 @@ node trimesh Object43
     2 3 0  64  3 4 5  2
   tverts 6
     0 0 0
-    1 0 0
-    1 1 0
-    1 1 0
-    0 1 0
+    4.02497 0 0
+    4.02497 3.01689 0
+    4.02497 3.01689 0
+    0 3.01689 0
     0 0 0
 endnode
 endmodelgeom NWNModel01

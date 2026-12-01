@@ -1,6 +1,7 @@
 """Tests of the texture coordinates given to meshes that have none (tools/pbr/uv_fill.py)."""
 import unittest
 
+import numpy as np
 from PIL import Image
 
 from tools.pbr import uv_fill
@@ -46,25 +47,79 @@ node trimesh other
 endnode
 """
 
+CUBE = """node trimesh cube
+  bitmap jr_steel
+  verts 8
+    0 0 0
+    1 0 0
+    1 1 0
+    0 1 0
+    0 0 1
+    1 0 1
+    1 1 1
+    0 1 1
+  faces 6
+    1 2 6  1  0 0 0  0
+    0 7 3  1  0 0 0  0
+    3 7 6  1  0 0 0  0
+    0 1 5  1  0 0 0  0
+    4 5 6  1  0 0 0  0
+    0 2 1  1  0 0 0  0
+endnode
+"""
+
+
+def tvert_rows(text, count):
+    return [tuple(map(float, line.split()[:2])) for line in text.split(f'tverts {count}')[1].strip().split('\n')[:count]]
+
 
 class Fill(unittest.TestCase):
     def test_box_maps_only_the_texture_s_meshes_without_coordinates(self):
         text, changed = uv_fill.fill(MODEL, 'jr_tube', 'box')
         self.assertEqual(changed, ['plain'])
         plain = text.split('node trimesh plain')[1].split('endnode')[0]
-        self.assertIn('tverts 6', plain)
         self.assertIn('0 1 2  4  0 1 2  0', plain); self.assertIn('2 3 0  4  3 4 5  0', plain)
-        # the face lies in the x-z plane: u runs along x over the mesh's 2 m, v along z
-        rows = [line.split() for line in plain.split('tverts 6')[1].strip().split('\n')]
-        self.assertEqual([tuple(map(float, row[:2])) for row in rows[:3]], [(0, 0), (1, 0), (1, 1)])
+        # the face lies in the x-z plane: u along x, v along z, at the sibling's one texture unit a metre on both
+        self.assertEqual(tvert_rows(plain, 6)[:3], [(0, 0), (2, 0), (2, 1)])
         self.assertEqual(text.split('node trimesh mapped')[1], MODEL.split('node trimesh mapped')[1])
 
-    def test_pin_gives_every_corner_one_point_and_replaces_tverts_zero(self):
-        text, changed = uv_fill.fill(MODEL, 'wood', 'pin', (0.25, 0.75))
+    def test_without_siblings_the_picture_spans_the_longest_side_once_at_one_scale(self):
+        alone = MODEL.split('node trimesh mapped')[0]
+        text, _ = uv_fill.fill(alone, 'jr_tube', 'box')
+        self.assertEqual(tvert_rows(text, 6)[:3], [(0, 0), (1, 0), (1, 0.5)])
+
+    def test_no_side_of_a_box_is_mirrored(self):
+        text, _ = uv_fill.fill(CUBE, 'jr_steel', 'box')
+        verts = np.array([[0, 0, 0], [1, 0, 0], [1, 1, 0], [0, 1, 0], [0, 0, 1], [1, 0, 1], [1, 1, 1], [0, 1, 1]], float)
+        lines = text.split('faces 6')[1].strip().split('\n')[:6]
+        tverts = np.array(tvert_rows(text, 18))
+        for line in lines:
+            words = list(map(int, line.split()[:7]))
+            ta, tb, tc = tverts[words[4]], tverts[words[5]], tverts[words[6]]
+            # seen from outside, the picture winds as the corners do (positive area): not mirrored
+            self.assertGreater(float((tb - ta)[0] * (tc - ta)[1] - (tb - ta)[1] * (tc - ta)[0]), 0, line)
+
+    def test_pin_gives_every_face_one_small_triangle_and_replaces_tverts_zero(self):
+        text, changed = uv_fill.fill(MODEL, 'wood', 'pin', (0.25, 0.75, 0.01, 0.02))
         self.assertEqual(changed, ['other'])
         other = text.split('node trimesh other')[1]
-        self.assertIn('tverts 1\n    0.25 0.75 0', other); self.assertNotIn('tverts 0', other)
-        self.assertIn('0 1 2  1  0 0 0  0', other)
+        self.assertEqual(tvert_rows(other, 3), [(0.25, 0.75), (0.26, 0.75), (0.25, 0.77)]); self.assertNotIn('tverts 0', other)
+        self.assertIn('0 1 2  1  0 1 2  0', other)  # an area in the picture: the client's tangents need one
+
+    def test_a_mesh_without_area_takes_one_coordinate_and_materialname_counts(self):
+        flat = """node trimesh dot
+  bitmap null
+  materialname wood
+  verts 3
+    0 0 3
+    0 0 3
+    0 0 3
+  faces 1
+    0 1 2  1  0 0 0  0
+endnode
+"""
+        text, changed = uv_fill.fill(flat, 'wood', 'box')
+        self.assertEqual(changed, ['dot']); self.assertEqual(tvert_rows(text, 1), [(0, 0)])
 
     def test_pin_point_is_a_quiet_texel_of_the_median_colour(self):
         picture = Image.new('RGB', (8, 8), (200, 10, 10))
@@ -73,15 +128,15 @@ class Fill(unittest.TestCase):
                 picture.putpixel((x, y), (20, 20, 200))
         for y in range(8):
             picture.putpixel((0, y), (20, 20, 200))  # median is blue: more than half the texels
-        u, v = uv_fill.pin_point(picture)
-        self.assertGreaterEqual(u, 0.5)
+        u, v, du, dv = uv_fill.pin_point(picture)
+        self.assertGreaterEqual(u, 0.5); self.assertEqual((du, dv), (0.25 / 8, 0.25 / 8))
 
     def test_pin_point_keeps_off_see_through_texels(self):
         picture = Image.new('RGBA', (16, 16), (0, 0, 0, 0))  # mostly see-through: its median colour is there
         for x in range(10, 16):
             for y in range(16):
                 picture.putpixel((x, y), (200, 10, 10, 255))
-        u, v = uv_fill.pin_point(picture)
+        u, v, _, _ = uv_fill.pin_point(picture)
         self.assertGreaterEqual(u, 12 / 16)  # an opaque texel with an opaque 5x5 neighbourhood
 
 

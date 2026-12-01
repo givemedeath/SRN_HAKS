@@ -192,15 +192,29 @@ class CheckTests(unittest.TestCase):
         self.assertIn('rebuild it', run()[0])
 
 
+class KeptPictures(unittest.TestCase):
+    def test_pictures_the_user_kept_are_unchanged(self):
+        import hashlib
+        repo = Path(__file__).resolve().parents[2]
+        kept = json.loads((repo / 'docs' / 'pbr' / 'kept-pictures.json').read_text(encoding='utf-8'))['pictures']
+        changed = [path for path, one in kept.items() if hashlib.sha256((repo / path).read_bytes()).hexdigest() != one['sha256']]
+        self.assertEqual(changed, [], 'a kept picture was replaced: see docs/pbr/kept-pictures.json')
+
+
 class PackLists(unittest.TestCase):
     """Every module pack list that loads srn_placeable loads its companion right above it (plan, Packs): reviews built
     without it showed placeables without their materials (follow-up to PRs 212-217)."""
 
     def test_the_companion_sits_above_srn_placeable_wherever_it_is_listed(self):
-        from tools.envkit import toolset
-        from tools.tilekit import review
+        import ast
         repo = Path(__file__).resolve().parents[2]
-        lists = {'tools/envkit/toolset.py HAKS': list(toolset.HAKS), 'tools/tilekit/review.py HAKS': list(review.HAKS)}
+
+        def haks_of(path):  # read from the source, not imported: the pbr suite stays clear of the client modules
+            for node in ast.walk(ast.parse((repo / path).read_text(encoding='utf-8'))):
+                if isinstance(node, ast.Assign) and any(isinstance(target, ast.Name) and target.id == 'HAKS' for target in node.targets):
+                    return list(ast.literal_eval(node.value))
+            raise AssertionError(f'{path} has no HAKS')
+        lists = {f'{path} HAKS': haks_of(path) for path in ('tools/envkit/toolset.py', 'tools/tilekit/review.py')}
         for path in sorted(list((repo / 'docs').rglob('*.json')) + list((repo / 'test-modules').rglob('fixture.json'))):
             try:
                 data = json.loads(path.read_text(encoding='utf-8-sig'))

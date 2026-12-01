@@ -3,12 +3,17 @@ family): a material's maps are read through the coordinates a mesh has, so a mes
 
 Two ways, chosen per texture by the caller:
 
-- `box`: a tiling picture (metal, wood, stone). Each face is projected along the axis its normal is nearest, and the
-  picture spans the mesh's extent on the other two axes, as the sibling meshes of these models map theirs (one picture
-  across the piece).
-- `pin`: an atlas (a hull or a label laid out for other meshes). Every corner takes one point of the picture, the
-  texel nearest its median colour in a quiet neighbourhood, so the mesh keeps one plain colour of the atlas and its
-  maps' one texel, instead of showing parts of the layout.
+- `box`: a tiling picture (metal, wood, stone). Each face is projected along the axis its normal is nearest, at one
+  scale on both axes: the texel density of the sibling meshes in the model that draw the same picture with their own
+  coordinates (their median), else the whole picture across the mesh's longest side. A face looking down an axis's
+  negative side has its u turned, so no side shows the picture mirrored and every face's tangents keep one handedness
+  (review of PR 220).
+- `pin`: an atlas (a hull or a label laid out for other meshes). Every face takes one small triangle a quarter texel
+  across at one point of the picture, the opaque texel nearest its median colour in a quiet, wholly opaque
+  neighbourhood: the mesh keeps one plain colour of the atlas, and its faces keep an area in the picture, which the
+  client's tangents need (a triangle of three equal coordinates has none).
+
+A mesh with no area (every corner at one point) is given one coordinate: there is nothing to see on it.
 
 `python -m tools.pbr.uv_fill --texture NAME --way box|pin MODEL...` rewrites the models in place and prints what changed.
 """
@@ -20,6 +25,8 @@ from pathlib import Path
 import numpy as np
 
 MESHES = ('trimesh', 'skin', 'danglymesh', 'aabb')
+NAMED = ('bitmap', 'texture0', 'materialname')  # as tools.pbr.check (and the client) look a mesh's texture up
+PIN_SPAN = 0.25  # texels across the triangle a pinned face takes
 
 
 def require(condition, message):
@@ -27,60 +34,125 @@ def require(condition, message):
         raise ValueError(message)
 
 
+def _box_mean(values, size=5):
+    """The mean of every size x size neighbourhood (edges padded by repeating them), from a summed-area table: no
+    window copies, so a 2048 px atlas needs a few full-size arrays, not one per window cell (review of PR 220)."""
+    pad = size // 2
+    padded = np.pad(values, ((pad, pad), (pad, pad)) + ((0, 0),) * (values.ndim - 2), mode='edge').astype(np.float64)
+    table = np.zeros((padded.shape[0] + 1, padded.shape[1] + 1) + padded.shape[2:]); table[1:, 1:] = padded.cumsum(0).cumsum(1)
+    height, width = values.shape[:2]
+    total = table[size:size + height, size:size + width] - table[:height, size:size + width] - table[size:size + height, :width] + table[:height, :width]
+    return total / (size * size)
+
+
 def pin_point(picture):
     """(u, v) of the texel nearest the picture's median colour where its 5x5 neighbourhood is quietest; v counts up
     from the bottom row, as NWN's texture coordinates do. Only a texel whose whole neighbourhood is opaque is chosen,
     and the median is of the opaque texels: an atlas's see-through parts would draw the mesh see-through."""
-    rgba = np.asarray(picture.convert('RGBA'), dtype=np.float32)
+    rgba = np.asarray(picture.convert('RGBA'), dtype=np.float64)
     rgb, alpha = rgba[..., :3], rgba[..., 3]
     height, width = rgb.shape[:2]
     opaque = alpha >= 255
     require(opaque.any(), 'The picture has no opaque texel to pin to')
     median = np.median(rgb[opaque], axis=0)
-    pad = np.pad(rgb, ((2, 2), (2, 2), (0, 0)), mode='edge')
-    windows = np.lib.stride_tricks.sliding_window_view(pad, (5, 5), axis=(0, 1))
-    quiet = windows.std(axis=(-2, -1)).mean(axis=-1)
+    variance = np.maximum(_box_mean(rgb * rgb) - _box_mean(rgb) ** 2, 0)
+    quiet = np.sqrt(variance).mean(axis=-1)
     score = np.abs(rgb - median).sum(axis=-1) + 2 * quiet
-    solid = np.lib.stride_tricks.sliding_window_view(np.pad(opaque, 2, mode='edge'), (5, 5)).all(axis=(-2, -1))
+    solid = _box_mean(opaque.astype(np.float64)) >= 1 - 1e-9
     score[~solid] = np.inf
+    margin = min(8, height // 8), min(8, width // 8)  # off the edges, where a smaller mip level blends across the wrap
+    if margin[0]:
+        score[:margin[0]] = score[-margin[0]:] = np.inf
+    if margin[1]:
+        score[:, :margin[1]] = score[:, -margin[1]:] = np.inf
     require(np.isfinite(score).any(), 'The picture has no opaque 5x5 neighbourhood to pin to')
     row, column = np.unravel_index(int(np.argmin(score)), score.shape)
-    return (column + 0.5) / width, 1 - (row + 0.5) / height
+    return (column + 0.5) / width, 1 - (row + 0.5) / height, PIN_SPAN / width, PIN_SPAN / height
 
 
-def _box(verts, faces):
-    """(tverts, faces with their corner tverts) projecting each face along the axis its normal is nearest."""
-    low, extent = verts.min(axis=0), np.maximum(verts.max(axis=0) - verts.min(axis=0), 1e-6)
+def _area(verts, face):
+    a, b, c = (verts[index] for index in face[:3])
+    return float(np.linalg.norm(np.cross(b - a, c - a))) / 2
+
+
+def density(meshes):
+    """Texture units a metre: the median over the faces of meshes [(verts, faces, tverts)] that have coordinates, of
+    the square root of each face's area in the picture over its area in the model; None when none has any."""
+    found = []
+    for verts, faces, tverts in meshes:
+        for face in faces:
+            world = _area(verts, face)
+            if world <= 1e-12 or max(face[4:7]) >= len(tverts):
+                continue
+            a, b, c = (np.array(tverts[index][:2]) for index in face[4:7])
+            picture = abs(float((b - a)[0] * (c - a)[1] - (b - a)[1] * (c - a)[0])) / 2
+            if picture > 0:
+                found.append(np.sqrt(picture / world))
+    return float(np.median(found)) if found else None
+
+
+def _box(verts, faces, scale):
+    """(tverts, faces with their corner tverts) projecting each face along the axis its normal is nearest, `scale`
+    texture units a metre on both axes, u turned where the face looks down the axis's negative side."""
+    low = verts.min(axis=0)
     tverts, out = [], []
     for face in faces:
         a, b, c = (verts[index] for index in face[:3])
         normal = np.cross(b - a, c - a)
         axis = int(np.argmax(np.abs(normal)))
         u_axis, v_axis = [(1, 2), (0, 2), (0, 1)][axis]
+        facing = np.cross(np.eye(3)[u_axis], np.eye(3)[v_axis])[axis] * np.sign(normal[axis])  # +1: (u, v) as seen from outside
         corners = []
         for index in face[:3]:
-            point = (verts[index] - low) / extent
-            corners.append(len(tverts)); tverts.append((float(point[u_axis]), float(point[v_axis])))
+            point = (verts[index] - low) * scale
+            corners.append(len(tverts)); tverts.append((float(point[u_axis] * (1 if facing >= 0 else -1)), float(point[v_axis])))
         out.append(face[:4] + corners + face[7:])
     return tverts, out
 
 
-def fill(text, texture, way, point=None):
-    """The model text with its meshes that draw `texture` (bitmap or texture0) and have no texture coordinates given
-    them by `way` ('box' or 'pin' at `point`), and the names of the meshes changed."""
-    lines = text.split('\n'); out, changed, i = [], [], 0
+def _parse(body, keys):
+    _, _, verts = _block(body, keys, 'verts')
+    _, _, faces = _block(body, keys, 'faces')
+    tverts = _block(body, keys, 'tverts')[2] if 'tverts' in keys else []
+    return (np.array([[float(x) for x in row[:3]] for row in verts]), [[int(x) for x in row[:8]] for row in faces],
+            [[float(x) for x in row[:2]] for row in tverts])
+
+
+def _nodes(lines):
+    """(start, end, keys, name, kind) of every mesh node."""
+    i = 0
     while i < len(lines):
-        line = lines[i]; words = line.split()
+        words = lines[i].split()
         if len(words) >= 3 and words[0].lower() == 'node' and words[1].lower() in MESHES:
             end = next(j for j in range(i + 1, len(lines)) if lines[j].split()[:1] and lines[j].split()[0].lower() == 'endnode')
             body = lines[i:end + 1]
-            keys = {b.split()[0].lower(): k for k, b in enumerate(body) if b.split()}
-            named = {body[keys[key]].split()[1].lower() for key in ('bitmap', 'texture0') if key in keys and len(body[keys[key]].split()) > 1}
-            has_uv = 'tverts' in keys and int(body[keys['tverts']].split()[1]) > 0
-            if texture in named and 'faces' in keys and 'verts' in keys and not has_uv:
-                body = _rewrite(body, keys, way, point); changed.append(words[2])
-            out.extend(body); i = end + 1; continue
-        out.append(line); i += 1
+            yield i, end, {b.split()[0].lower(): k for k, b in enumerate(body) if b.split()}, words[2]
+            i = end + 1; continue
+        i += 1
+
+
+def _named(body, keys):
+    return {body[keys[key]].split()[1].lower() for key in NAMED if key in keys and len(body[keys[key]].split()) > 1}
+
+
+def fill(text, texture, way, point=None):
+    """The model text with its meshes that draw `texture` (bitmap, texture0 or materialname) and have no texture
+    coordinates given them by `way` ('box', or 'pin' at `point`: (u, v, du, dv)), and the names of the meshes changed."""
+    lines = text.split('\n'); nodes = list(_nodes(lines))
+    siblings = []
+    for start, end, keys, _ in nodes:
+        body = lines[start:end + 1]
+        if texture in _named(body, keys) and 'tverts' in keys and int(body[keys['tverts']].split()[1]) > 0 and 'faces' in keys:
+            siblings.append(_parse(body, keys))
+    scale = density(siblings)
+    out, changed, done = [], [], 0
+    for start, end, keys, name in nodes:
+        out.extend(lines[done:start]); body = lines[start:end + 1]; done = end + 1
+        has_uv = 'tverts' in keys and int(body[keys['tverts']].split()[1]) > 0
+        if texture in _named(body, keys) and 'faces' in keys and 'verts' in keys and not has_uv:
+            body = _rewrite(body, keys, way, point, scale); changed.append(name)
+        out.extend(body)
+    out.extend(lines[done:])
     return '\n'.join(out), changed
 
 
@@ -89,22 +161,23 @@ def _block(body, keys, key):
     return start, count, [body[start + 1 + k].split() for k in range(count)]
 
 
-def _rewrite(body, keys, way, point):
+def _rewrite(body, keys, way, point, scale):
     indent = re.match(r'\s*', body[keys['verts']]).group(0); deeper = indent + '  '
-    _, _, verts = _block(body, keys, 'verts')
-    face_start, face_count, faces = _block(body, keys, 'faces')
-    verts = np.array([[float(x) for x in row[:3]] for row in verts]); faces = [[int(x) for x in row[:8]] for row in faces]
+    face_start, face_count, _ = _block(body, keys, 'faces')
+    verts, faces, _ = _parse(body, keys)
     require(all(len(face) == 8 for face in faces), 'A face line holds three corners, a smoothing group, three texture corners and a material')
-    if way == 'box':
-        tverts, faces = _box(verts, faces)
+    if not faces or sum(_area(verts, face) for face in faces) <= 1e-12:
+        tverts, faces = [(0.0, 0.0)], [face[:4] + [0, 0, 0] + face[7:] for face in faces]
+    elif way == 'box':
+        longest = float((verts.max(axis=0) - verts.min(axis=0)).max())
+        tverts, faces = _box(verts, faces, scale if scale else 1 / max(longest, 1e-6))
     else:
-        require(point is not None, 'Pinning needs the point of the picture')
-        tverts, faces = [point], [face[:4] + [0, 0, 0] + face[7:] for face in faces]
+        require(point is not None and len(point) == 4, 'Pinning needs the point of the picture and its texel size')
+        u, v, du, dv = point
+        tverts, faces = [(u, v), (u + du, v), (u, v + dv)], [face[:4] + [0, 1, 2] + face[7:] for face in faces]
     face_lines = [f'{deeper}{f[0]} {f[1]} {f[2]}  {f[3]}  {f[4]} {f[5]} {f[6]}  {f[7]}' for f in faces]
     tvert_lines = [f'{indent}tverts {len(tverts)}'] + [f'{deeper}{u:.6g} {v:.6g} 0' for u, v in tverts]
-    drop = set()
-    if 'tverts' in keys:  # a `tverts 0` line
-        drop.add(keys['tverts'])
+    drop = {keys['tverts']} if 'tverts' in keys else set()  # a `tverts 0` line
     new = []
     for k, line in enumerate(body):
         if k in drop:
