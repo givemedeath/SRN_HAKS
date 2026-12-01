@@ -693,7 +693,8 @@ new look too.
     and one 03), as `daylight` does with lit windows; the set file has `AnimLoop3=1` so a painted room is lit;
   - SR_NWN switches a room's AnimationLoop3 over the room's tiles with the game's own `SetTileJson` (SR_NWN uses
     NWNX directly, not Anvil; corrected 2026-12-01), together with
-    `SetTileMainLightColor` (off: black) and one `RecomputeStaticLighting(area)` after; instructions for SR_NWN in
+    `SetTileMainLightColor` (off: black) and one lighting recompute, by `SetTileJson`'s
+    `SETTILE_FLAG_RECOMPUTE_LIGHTING`; instructions for SR_NWN in
     a doc beside the tileset's, as armorkit's `sr-nwn-instructions.md`.
 - **Lights stage (2026-11-27, user: "Yes, start lights").** `tilekit roomlights` (list `srx02/lights.json`): 310
   family tiles (udp2 210, tfb01 14, tbx78 86; nac01 has none) and the 136 prefab-room tiles that have lamps (rooms
