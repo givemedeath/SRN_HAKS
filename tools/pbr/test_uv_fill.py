@@ -132,6 +132,23 @@ endnode
         text, changed = uv_fill.fill(walk, 'jr_tube', 'box')
         self.assertEqual((text, changed), (walk, []))
 
+    def test_coordinates_all_on_one_point_count_as_none(self):
+        one = MODEL.split('node trimesh mapped')[0].replace('    2 3 0  4  0 0 0  0\n', '    2 3 0  4  0 0 0  0\n  tverts 1\n    0.5 0.5 0\n')
+        text, changed = uv_fill.fill(one, 'jr_tube', 'box')
+        self.assertEqual(changed, ['plain']); self.assertNotIn('tverts 1', text)
+        # the author's point stays, each face a tiny triangle there: same colour, an area for tangents
+        self.assertEqual(tvert_rows(text, 6)[3:], [(0.5, 0.5), (0.5001, 0.5), (0.5, 0.5001)])
+        self.assertEqual(uv_fill.fill(text, 'jr_tube', 'box'), (text, []))
+
+    def test_a_mesh_without_faces_keeps_a_tverts_line(self):
+        empty = 'node trimesh e\n  bitmap wood\n  verts 1\n    0 0 0\n  faces 0\n  tverts 0\nendnode\n'
+        text, changed = uv_fill.fill(empty, 'wood', 'box')
+        self.assertEqual(changed, ['e']); self.assertIn('tverts 1', text)
+
+    def test_a_mesh_without_endnode_is_named(self):
+        with self.assertRaisesRegex(ValueError, 'x has no endnode'):
+            uv_fill.fill('node trimesh x\n  bitmap wood\n  verts 0\n', 'wood', 'box')
+
     def test_pin_point_is_a_quiet_texel_of_the_median_colour(self):
         picture = Image.new('RGB', (8, 8), (200, 10, 10))
         for x in range(4, 8):

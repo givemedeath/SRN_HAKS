@@ -233,7 +233,11 @@ This follow-up builds the real surfaces among them and records the rest.
   texels from the edges (an eighth of the side on a picture under 64 texels):
   the mesh keeps a plain colour of the atlas, and its faces keep an area in the picture for their tangents. Each face takes its own three coordinates, so
   faces sharing a corner do not share a render vertex and average tangents that point opposite ways (review of PR 220). A mesh
-  with no area (every corner at one point, as some `cqhouse` spheres) gets one coordinate. Meshes are found by
+  with no area (every corner at one point, as some `cqhouse` spheres) gets one coordinate. A mesh whose coordinates all sit on one
+  point (`tverts 1`, or every corner at one texel) counts as having none: it keeps its author's point, and each face
+  takes a triangle 1e-4 across there, so its colour stays and its faces have an area for tangents. 42 such meshes in 23
+  `srn_placeable` models were repaired this way (`jr_mod_suv`/`mod_suv` roofs, `vos_gundisplay*` glass, car, train,
+  ship and ammo-box parts; review of PR 220). Meshes are found by
   `bitmap`, `texture0` or `materialname`, as `tools.pbr.check` finds them (review of PR 220).
   - box: `cqd01_wall` (`cqhouse01`-`04`), `jr_chrome` (`jr_foodcart`), `jr_rmetal`, `jr_steel` (`jr_payphone`),
     `jr_tube` (`jr_sodafount`), `metaldark` (`payphone`), `ppred` (`pingpong`), `shp_dark` (`jukebox`), `wood2`

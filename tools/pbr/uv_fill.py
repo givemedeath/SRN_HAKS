@@ -14,7 +14,10 @@ Two ways, chosen per texture by the caller:
   neighbourhood: the mesh keeps one plain colour of the atlas, and its faces keep an area in the picture, which the
   client's tangents need (a triangle of three equal coordinates has none).
 
-A mesh with no area (every corner at one point) is given one coordinate: there is nothing to see on it.
+A mesh with no area (every corner at one point) is given one coordinate: there is nothing to see on it. A mesh whose
+coordinates give no face an area in the picture (every corner at one texel, as `tverts 1`) counts as having none: its
+maps have no direction to be read along (review of PR 220). Such a mesh keeps the point its author chose (often one
+colour of an atlas): each face takes a triangle `ONE_POINT_SPAN` across at it, whatever the way.
 
 `python -m tools.pbr.uv_fill --texture NAME --way box|pin MODEL...` rewrites the models in place and prints what changed.
 """
@@ -28,6 +31,7 @@ import numpy as np
 MESHES = ('trimesh', 'skin', 'danglymesh')  # not aabb: a walkmesh is never drawn (review of PR 220)
 NAMED = ('bitmap', 'texture0', 'materialname')  # as tools.pbr.check (and the client) look a mesh's texture up
 PIN_SPAN = 0.25  # texels across the triangle a pinned face takes
+ONE_POINT_SPAN = 1e-4  # texture units across the triangle a face of a one-point mesh takes: under a texel up to 4096 px
 
 
 def require(condition, message):
@@ -120,12 +124,13 @@ def _parse(body, keys):
 
 
 def _nodes(lines):
-    """(start, end, keys, name, kind) of every mesh node."""
+    """(start, end, keys, name) of every mesh node."""
     i = 0
     while i < len(lines):
         words = lines[i].split()
         if len(words) >= 3 and words[0].lower() == 'node' and words[1].lower() in MESHES:
-            end = next(j for j in range(i + 1, len(lines)) if lines[j].split()[:1] and lines[j].split()[0].lower() == 'endnode')
+            end = next((j for j in range(i + 1, len(lines)) if lines[j].split()[:1] and lines[j].split()[0].lower() == 'endnode'), None)
+            require(end is not None, f'Mesh node {words[2]} has no endnode')
             body = lines[i:end + 1]
             yield i, end, {b.split()[0].lower(): k for k, b in enumerate(body) if b.split()}, words[2]
             i = end + 1; continue
@@ -136,6 +141,23 @@ def _named(body, keys):
     return {body[keys[key]].split()[1].lower() for key in NAMED if key in keys and len(body[keys[key]].split()) > 1}
 
 
+def _mapped(body, keys):
+    """Whether some face of the mesh has an area in the picture: coordinates that all sit on one point (or a line)
+    give the client no tangents, as none do. A mesh with no area itself counts as mapped once it has a coordinate."""
+    if 'tverts' not in keys or int(body[keys['tverts']].split()[1]) == 0 or 'faces' not in keys or 'verts' not in keys:
+        return False
+    verts, faces, tverts = _parse(body, keys)
+    if sum(_area(verts, face) for face in faces) <= 1e-12:
+        return True
+    for face in faces:
+        if max(face[4:7]) >= len(tverts):
+            continue
+        a, b, c = (np.array(tverts[index][:2]) for index in face[4:7])
+        if abs(float((b - a)[0] * (c - a)[1] - (b - a)[1] * (c - a)[0])) > 1e-12:
+            return True
+    return False
+
+
 def fill(text, texture, way, point=None):
     """The model text with its meshes that draw `texture` (bitmap, texture0 or materialname) and have no texture
     coordinates given them by `way` ('box', or 'pin' at `point`: (u, v, du, dv)), and the names of the meshes changed."""
@@ -143,14 +165,13 @@ def fill(text, texture, way, point=None):
     siblings = []
     for start, end, keys, _ in nodes:
         body = lines[start:end + 1]
-        if texture in _named(body, keys) and 'tverts' in keys and int(body[keys['tverts']].split()[1]) > 0 and 'faces' in keys:
+        if texture in _named(body, keys) and _mapped(body, keys):
             siblings.append(_parse(body, keys))
     scale = density(siblings)
     out, changed, done = [], [], 0
     for start, end, keys, name in nodes:
         out.extend(lines[done:start]); body = lines[start:end + 1]; done = end + 1
-        has_uv = 'tverts' in keys and int(body[keys['tverts']].split()[1]) > 0
-        if texture in _named(body, keys) and 'faces' in keys and 'verts' in keys and not has_uv:
+        if texture in _named(body, keys) and 'faces' in keys and 'verts' in keys and not _mapped(body, keys):
             body = _rewrite(body, keys, way, point, scale); changed.append(name)
         out.extend(body)
     out.extend(lines[done:])
@@ -165,10 +186,15 @@ def _block(body, keys, key):
 def _rewrite(body, keys, way, point, scale):
     indent = re.match(r'\s*', body[keys['verts']]).group(0); deeper = indent + '  '
     face_start, face_count, _ = _block(body, keys, 'faces')
-    verts, faces, _ = _parse(body, keys)
+    verts, faces, old = _parse(body, keys)
     require(all(len(face) == 8 for face in faces), 'A face line holds three corners, a smoothing group, three texture corners and a material')
     if not faces or sum(_area(verts, face) for face in faces) <= 1e-12:
         tverts, faces = [(0.0, 0.0)], [face[:4] + [0, 0, 0] + face[7:] for face in faces]
+    elif old:  # coordinates on one point (or a line): keep the first face's point, give every face an area there
+        first = faces[0][4]
+        u, v = old[first][:2] if first < len(old) else old[0][:2]
+        tverts = [(u, v), (u + ONE_POINT_SPAN, v), (u, v + ONE_POINT_SPAN)] * len(faces)
+        faces = [face[:4] + [3 * k, 3 * k + 1, 3 * k + 2] + face[7:] for k, face in enumerate(faces)]
     elif way == 'box':
         longest = float((verts.max(axis=0) - verts.min(axis=0)).max())
         tverts, faces = _box(verts, faces, scale if scale else 1 / max(longest, 1e-6))
@@ -181,11 +207,15 @@ def _rewrite(body, keys, way, point, scale):
         faces = [face[:4] + [3 * k, 3 * k + 1, 3 * k + 2] + face[7:] for k, face in enumerate(faces)]
     face_lines = [f'{deeper}{f[0]} {f[1]} {f[2]}  {f[3]}  {f[4]} {f[5]} {f[6]}  {f[7]}' for f in faces]
     tvert_lines = [f'{indent}tverts {len(tverts)}'] + [f'{deeper}{u:.6g} {v:.6g} 0' for u, v in tverts]
-    drop = {keys['tverts']} if 'tverts' in keys else set()  # a `tverts 0` line
+    drop = set()  # the old `tverts N` block: none, or every row on one point
+    if 'tverts' in keys:
+        start, count, _ = _block(body, keys, 'tverts'); drop = set(range(start, start + count + 1))
     new = []
     for k, line in enumerate(body):
         if k in drop:
             continue
+        if k == face_start and not face_count:  # `faces 0`: the coordinates still follow the faces
+            new.append(line); new.extend(tvert_lines); continue
         if face_start < k <= face_start + face_count:
             if k == face_start + face_count:
                 new.extend(face_lines); new.extend(tvert_lines)
