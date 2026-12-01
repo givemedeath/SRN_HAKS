@@ -89,6 +89,8 @@ node trimesh Box01
     6 7 3  32  0 0 0  6
     2 0 4  64  0 0 0  3
     4 6 2  64  0 0 0  3
+  tverts 1
+    0.23291 0.192871 0
 endnode
 node trimesh Cylinder01
   parent jzc_lndspd01

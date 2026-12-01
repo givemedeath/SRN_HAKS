@@ -214,6 +214,8 @@ node trimesh chope
     3 11 5  2  0 0 0  1
     5 11 7  2  0 0 0  1
     7 11 9  2  0 0 0  1
+  tverts 1
+    0.789062 0.460938 0
 endnode
 endmodelgeom PKT_chope02
 donemodel PKT_chope02

@@ -2470,6 +2470,8 @@ node trimesh box120
     47 44 43  64  0 0 0  1
     44 47 4  64  0 0 0  1
     6 4 47  64  0 0 0  1
+  tverts 1
+    0.799316 0.784668 0
 endnode
 node trimesh wb_cockpit
   parent cqbship01

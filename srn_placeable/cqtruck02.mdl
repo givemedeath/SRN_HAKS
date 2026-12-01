@@ -869,6 +869,8 @@ node trimesh box09
     6 7 3  32  0 0 0  6
     2 0 4  64  0 0 0  3
     4 6 2  64  0 0 0  3
+  tverts 1
+    0.799316 0.784668 0
 endnode
 node trimesh box10
   parent group01

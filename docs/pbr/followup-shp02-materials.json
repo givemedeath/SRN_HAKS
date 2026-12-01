@@ -1,0 +1,49 @@
+{
+  "tileset": "shp02",
+  "before": "6a3e82ec5",
+  "packs": [
+    "srn_t_shp02"
+  ],
+  "textures": {
+    "01clgt1a": {
+      "route": "upscale",
+      "size": [
+        512,
+        512
+      ],
+      "delight": 0.6,
+      "roughness": 0.45,
+      "metal": 0.6
+    },
+    "01wblk3c": {
+      "route": "upscale",
+      "size": [
+        512,
+        512
+      ],
+      "delight": 0.6,
+      "roughness": 0.45,
+      "metal": 0.6
+    },
+    "cor_engine": {
+      "route": "upscale",
+      "size": [
+        512,
+        512
+      ],
+      "delight": 0.6,
+      "roughness": 0.4,
+      "metal": 0.7
+    },
+    "viande": {
+      "route": "upscale",
+      "size": [
+        256,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.5,
+      "metal": 0
+    }
+  }
+}

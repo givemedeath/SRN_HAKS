@@ -1217,6 +1217,8 @@ node trimesh Box120
     47 44 43  64  0 0 0  1
     44 47 4  64  0 0 0  1
     6 4 47  64  0 0 0  1
+  tverts 1
+    0.0844727 0.993652 0
 endnode
 node trimesh Box121
   parent torso_g
@@ -1262,6 +1264,8 @@ node trimesh Box121
     7 6 3  32  0 0 0  1
     0 2 4  64  0 0 0  1
     6 4 2  64  0 0 0  1
+  tverts 1
+    0.0844727 0.993652 0
 endnode
 node trimesh Box123
   parent torso_g
@@ -1307,6 +1311,8 @@ node trimesh Box123
     7 6 3  32  0 0 0  1
     0 2 4  64  0 0 0  1
     6 4 2  64  0 0 0  1
+  tverts 1
+    0.0844727 0.993652 0
 endnode
 node trimesh Box130
   parent torso_g
@@ -1352,6 +1358,8 @@ node trimesh Box130
     7 6 3  32  0 0 0  1
     0 2 4  64  0 0 0  1
     6 4 2  64  0 0 0  1
+  tverts 1
+    0.0844727 0.993652 0
 endnode
 node trimesh Box153
   parent torso_g
@@ -1397,6 +1405,8 @@ node trimesh Box153
     7 6 3  32  0 0 0  1
     0 2 4  64  0 0 0  1
     6 4 2  64  0 0 0  1
+  tverts 1
+    0.0844727 0.993652 0
 endnode
 node trimesh Box267
   parent torso_g

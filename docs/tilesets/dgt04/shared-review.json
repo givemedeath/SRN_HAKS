@@ -8,6 +8,7 @@
   "srn_t_udp1",
   "srn_t_common",
   "srn_door",
+  "srn_plc_pbr",
   "srn_placeable",
   "srn_2da"
  ],

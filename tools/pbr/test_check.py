@@ -192,5 +192,26 @@ class CheckTests(unittest.TestCase):
         self.assertIn('rebuild it', run()[0])
 
 
+class PackLists(unittest.TestCase):
+    """Every module pack list that loads srn_placeable loads its companion right above it (plan, Packs): reviews built
+    without it showed placeables without their materials (follow-up to PRs 212-217)."""
+
+    def test_the_companion_sits_above_srn_placeable_wherever_it_is_listed(self):
+        from tools.envkit import toolset
+        from tools.tilekit import review
+        repo = Path(__file__).resolve().parents[2]
+        lists = {'tools/envkit/toolset.py HAKS': list(toolset.HAKS), 'tools/tilekit/review.py HAKS': list(review.HAKS)}
+        for path in sorted(list((repo / 'docs').rglob('*.json')) + list((repo / 'test-modules').rglob('fixture.json'))):
+            try:
+                data = json.loads(path.read_text(encoding='utf-8-sig'))
+            except (ValueError, UnicodeDecodeError):
+                continue
+            if isinstance(data, dict) and isinstance(data.get('haks'), list) and all(isinstance(one, str) for one in data['haks']):
+                lists[path.relative_to(repo).as_posix()] = data['haks']
+        wrong = [name for name, haks in lists.items() if 'srn_placeable' in haks
+                 and haks.index('srn_placeable') - 1 != (haks.index('srn_plc_pbr') if 'srn_plc_pbr' in haks else -2)]
+        self.assertEqual(wrong, [])
+
+
 if __name__ == '__main__':
     unittest.main()
