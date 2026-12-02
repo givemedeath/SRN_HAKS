@@ -48,7 +48,9 @@ FOLLOWS = ('pelvis', 'torso', 'neck', 'upper', 'fore')  # the bones of `repose.B
 # front panels take a share of them (`THIGH_HEM`)
 SLEEVE, LOW, HIGH = {'l': 0, 'r': 1}, 2, 3  # the parts of a jacket `regions` tells apart
 CUT = 0.01  # metres below the lower armpit the sleeves are parted from the body (`regions`)
-SEAM = 0.2  # metres over the surface past its own part that a bone of another part fades out over (`allowed`): at 0.06 the underarm stretched 12 times with the arms up, at 0.2 10
+SEAM = 0.06  # metres over the surface past its own part that a bone of another part fades out over (`allowed`): at 0.06 the
+# underarm stretched 12 times with the arms up, at 0.2 10, while the sleeves were joined to the body; parted from it
+# (`parted_sleeves`), at 0.2 the body's sides under the arms rose with them in shreds (robe-f44), at 0.06 they stay (robe-f51)
 MAJORITY = 4 # passes in which a vertex below the armpits takes the part most of its neighbours are on (`regions`)
 HEM_PELVIS = 0.3  # the share of the hem that follows the pelvis, from none at the waist (`follow`): whirlwind 8.3 stretch, was 9.2 blended by nearness
 ARM_IN, ARM_FADE = -0.03, 0.08  # metres inboard of a shoulder joint an arm stops moving the body (negative: outboard), and over
