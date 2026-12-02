@@ -1,3 +1,4 @@
+from pathlib import Path
 import re
 import unittest
 
@@ -187,6 +188,13 @@ class TaggedGun(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'Unexpected gun shape'):
             fx.tagged_gun(GUN.replace('donemodel', 'newanim old wbwsl_b_051\ndoneanim old wbwsl_b_051\ndonemodel'), 'fire_pst', 'stock')
 
+
+class NoProjectile(unittest.TestCase):
+    def test_srn_noprj_draws_nothing(self):
+        """ammunitiontypes.2da firearm rows point Model here so no bullet or bolt flies (handoff, 2026-12-01)."""
+        text = (Path(__file__).resolve().parents[2] / 'srn_weapon' / 'srn_noprj.mdl').read_text(encoding='ascii')
+        self.assertRegex(text, r'(?m)^newmodel srn_noprj\s*$')
+        self.assertEqual(re.findall(r'(?m)^\s*node (\w+)', text), ['dummy'])
 
 if __name__ == '__main__':
     unittest.main()
