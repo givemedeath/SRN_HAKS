@@ -141,6 +141,12 @@ foreach ($name in $registeredNames) {
                 if ($setLine -match '^(Interior|HasHeightTransition|Grass|MainLight1|MainLight2|SourceLight1|SourceLight2|AnimLoop1|AnimLoop2|AnimLoop3)=(-?\d+)$' -and $Matches[2] -notin @('0', '1')) {
                     Add-ValidationError "SET boolean field '$($Matches[1])' must be 0 or 1 at '$relativeFile`:$setLineNumber'; found '$($Matches[2])'."
                 }
+                # A tile model (and its walkmesh, which has its name) is named in 15 characters at most (tilekit.TILE_MODEL): the Toolset
+                # (v89.8193.37), saving an edited area, turned every tile whose model's name was a full 16 characters into another tile
+                # (the Motorpool Garage's ek_gr_garage_t00 and on, each saved as tile 512; SRN_SPRAWLER, 2026-12-02).
+                if ($setLine -match '^Model=(\S{16,})\s*$') {
+                    Add-ValidationError "SET tile model '$($Matches[1])' at '$relativeFile`:$setLineNumber' is named in $($Matches[1].Length) characters; the Toolset loses a tile whose model's name is longer than 15."
+                }
             }
             $setText = [System.Text.Encoding]::GetEncoding(28591).GetString([System.IO.File]::ReadAllBytes($file.FullName))
             $loneLineFeed = [regex]::Match($setText, '(?<!\r)\n')

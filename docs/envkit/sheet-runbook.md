@@ -707,6 +707,11 @@ spacing alone: `envkit onboard layout --set <set file>` writes it again as the k
   placeables` refuses a pack it would fill past 1,900 MiB (`additions.PACK_ROOM`) before it copies anything: when it
   does, the next sheets need another pack (`--pack`, registered in `hakbuilder.json`, with `ek_off` and the palette
   left where they are), which is the operator's decision.
+- **Saving an area in the Toolset turns a group's tiles into another tile** (the Motorpool Garage, each tile saved as
+  tile 512; SRN_SPRAWLER, 2026-12-02). The Toolset (v89.8193.37) mishandles a tile model whose name is a full 16
+  characters. A tile model is named in 15 at most (`tilekit.TILE_MODEL`), so a tile group in 11
+  (`convert.TILE_NAME_LENGTH`): `envkit tiles` and tilekit's tile writers refuse a longer name, and repository
+  verification fails on a set file's `Model=` of 16 characters. The garage's group was renamed `ek_gr_garag`.
 - **A lamp glows but lights nothing round it** (a light tower, a street lamp). A glow map lights only the model's
   own faces. Give its `placeable` a `light` (`{"colour": <lightcolor.2da row>, "at": [x, y, z]}`, at the lamp) so
   its row casts light as the stock lamp post's does (user, of the rail yard's light tower: "Yes, try it",

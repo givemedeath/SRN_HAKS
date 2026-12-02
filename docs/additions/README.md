@@ -46,8 +46,8 @@ Rules the commands follow, and that a row added by hand must follow too:
 
 - rows are appended; no row is renumbered, reused or left empty
 - the label starts with `[envkit]`, as imported rows start with their own tag (`[mdrn]`)
-- the model is named `ek_<set>_<thing>` in lowercase, at most 14 characters (12 for a tile group, whose tiles add
-  `_t` and two digits); `ek_ss_` is the Stuffer Shack set
+- the model is named `ek_<set>_<thing>` in lowercase, at most 14 characters (11 for a tile group, whose tiles add
+  `_t` and two digits and are named in 15 at most: the Toolset loses a tile whose model's name is a full 16); `ek_ss_` is the Stuffer Shack set
 
 ## Blueprints and the palette
 

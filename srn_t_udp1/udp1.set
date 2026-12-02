@@ -24692,7 +24692,7 @@ VisibilityOrientation=0
 ImageMap2D=ek_pt_shop_m11
 
 [TILE776]
-Model=ek_gr_garage_t00
+Model=ek_gr_garag_t00
 WalkMesh=msb01
 TopLeft=Asphalt
 TopLeftHeight=0
@@ -24719,10 +24719,10 @@ PathNode=U
 Orientation=180
 VisibilityNode=U
 VisibilityOrientation=180
-ImageMap2D=ek_gr_garage_m00
+ImageMap2D=ek_gr_garag_m00
 
 [TILE777]
-Model=ek_gr_garage_t01
+Model=ek_gr_garag_t01
 WalkMesh=msb01
 TopLeft=Asphalt
 TopLeftHeight=0
@@ -24749,10 +24749,10 @@ PathNode=U
 Orientation=270
 VisibilityNode=U
 VisibilityOrientation=270
-ImageMap2D=ek_gr_garage_m01
+ImageMap2D=ek_gr_garag_m01
 
 [TILE778]
-Model=ek_gr_garage_t02
+Model=ek_gr_garag_t02
 WalkMesh=msb01
 TopLeft=Asphalt
 TopLeftHeight=0
@@ -24779,10 +24779,10 @@ PathNode=U
 Orientation=0
 VisibilityNode=U
 VisibilityOrientation=0
-ImageMap2D=ek_gr_garage_m02
+ImageMap2D=ek_gr_garag_m02
 
 [TILE779]
-Model=ek_gr_garage_t10
+Model=ek_gr_garag_t10
 WalkMesh=msb01
 TopLeft=Asphalt
 TopLeftHeight=0
@@ -24809,7 +24809,7 @@ PathNode=U
 Orientation=90
 VisibilityNode=U
 VisibilityOrientation=90
-ImageMap2D=ek_gr_garage_m10
+ImageMap2D=ek_gr_garag_m10
 
 [TILE779DOOR0]
 Type=58
@@ -24819,7 +24819,7 @@ Z=0.42
 Orientation=180.0
 
 [TILE780]
-Model=ek_gr_garage_t11
+Model=ek_gr_garag_t11
 WalkMesh=msb01
 TopLeft=Asphalt
 TopLeftHeight=0
@@ -24846,10 +24846,10 @@ PathNode=L
 Orientation=0
 VisibilityNode=L
 VisibilityOrientation=0
-ImageMap2D=ek_gr_garage_m11
+ImageMap2D=ek_gr_garag_m11
 
 [TILE781]
-Model=ek_gr_garage_t12
+Model=ek_gr_garag_t12
 WalkMesh=msb01
 TopLeft=Asphalt
 TopLeftHeight=0
@@ -24876,7 +24876,7 @@ PathNode=U
 Orientation=90
 VisibilityNode=U
 VisibilityOrientation=90
-ImageMap2D=ek_gr_garage_m12
+ImageMap2D=ek_gr_garag_m12
 
 [TILE782]
 Model=ek_aw_block_t00
