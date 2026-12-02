@@ -121,6 +121,8 @@ class ReviewTests(unittest.TestCase):
         self.assertEqual(review.pieces([1, 2, 3, 4, 5], [], 0, across=2)[0][:3], review.grid([1, 2, 3, 4, 5], 0, across=2)[:3])  # no group: as a grid
         many = review.pieces(range(40), [], 0, across=1)  # 40 rows of one tile: 15 to an area of 31 rows, then on in another
         self.assertEqual([(area[1], len(area[3])) for area in many], [(31, 15), (31, 15), (21, 10)])
+        twins = review.group_shapes(SET + '[GROUP1]\nName=Room\nRows=1\nColumns=1\nTile0=12\n[GROUP2]\nName=Room\nRows=1\nColumns=1\nTile0=13\n')
+        self.assertEqual(review.pieces([12, 13], twins, 0, across=4)[0][2][(1, 1)], (13, 0))  # two groups of one name are two groups
         with self.assertRaisesRegex(ValueError, 'The group Keep is 2 tiles wide, wider than a row of 1'):
             review.pieces([14], shapes, 0, across=1)
 

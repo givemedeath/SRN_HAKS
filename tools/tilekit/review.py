@@ -205,8 +205,8 @@ def pieces(numbers, shapes, fill, across=32):
         shape = owner.get(number)
         if shape is None:
             blocks.append((1, 1, [number]))
-        elif shape[0] not in seen:
-            seen.add(shape[0]); require(shape[2] <= across and shape[1] <= 30, f'The group {shape[0]} is {shape[2]} tiles wide, wider than a row of {across}')
+        elif id(shape) not in seen:  # by the group itself: a set may give two groups one name (tbx78's three room2x1)
+            seen.add(id(shape)); require(shape[2] <= across and shape[1] <= 30, f'The group {shape[0]} is {shape[2]} tiles wide, wider than a row of {across}')
             blocks.append((shape[1], shape[2], shape[3]))
     bands, column = [], across  # [rows, used, [(column, rows, columns, tiles)]]
     for rows, columns, tiles in blocks:
