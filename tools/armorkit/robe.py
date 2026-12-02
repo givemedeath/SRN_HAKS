@@ -808,19 +808,29 @@ def _number(value):
     return '0' if text in ('-0', '') else text
 
 
+SKIN_FACES = 21845  # faces a skin node holds at most: the game draws a mesh's faces by 16-bit indices, three a face
+# (cleanmodels' triangle_limit); the 30,000-face jackets robe-f73 to f77 were one node over it
+
+
+def skin_pieces(count, most=None):
+    """[(start, end)]: `count` faces in order cut into the fewest runs of at most `most` faces, as even as can be:
+    a shell and its lining (`shell.lined`), 15,000 faces each, one run apiece."""
+    most = SKIN_FACES if most is None else most
+    pieces = max(1, -(-count // most))
+    edges = np.linspace(0, count, pieces + 1).round().astype(int)
+    return list(zip(edges[:-1].tolist(), edges[1:].tolist()))
+
+
 def model_text(name, supermodel, nodes, root, frames, vertices, faces, uvs, bones, matrix):
-    """The skinned ASCII model of a robe: its root, its skeleton at the rest `frames` and one skin node; it is
-    animated by its `supermodel` chain alone.
+    """The skinned ASCII model of a robe: its root, its skeleton at the rest `frames` and its skin nodes, as many
+    as `SKIN_FACES` asks (`skin_pieces`), each with the vertices its faces use; it is animated by its
+    `supermodel` chain alone.
 
     `vertices` (welded) and `faces` are in body space, `uvs` one per face corner, `matrix` the weights per vertex
     on `bones`. The skin's texture is the model's own name, as a robe's tint texture must be."""
     vertices, faces, uvs = np.asarray(vertices, float), np.asarray(faces, int), np.asarray(uvs, float)
     require(len(name) <= 16 and name == name.lower(), 'A model name is a lowercase resref: ' + name)
     require(uvs.shape == (len(faces), 3, 2) and matrix.shape == (len(vertices), len(bones)), name + ': a uv per corner and a weight row per vertex')
-    require(len(vertices) < 65535, name + ': more vertices than a skin node holds')
-    keys, index = np.unique(np.round(uvs.reshape(-1, 2), 6), axis=0, return_inverse=True)
-    require(len(keys) < 65535, name + ': more texture points than a skin node holds')
-    index = index.reshape(-1, 3)
     lines = ['#MAXMODEL ASCII', f'newmodel {name}', f'setsupermodel {name} {supermodel}', 'classification character',
              'setanimationscale 1', f'beginmodelgeom {name}', f'node dummy {name}', '  parent NULL', 'endnode']
     for bone in skeleton(nodes, bones, root):
@@ -832,17 +842,26 @@ def model_text(name, supermodel, nodes, root, frames, vertices, faces, uvs, bone
                   '  position ' + ' '.join(_number(x) for x in local[:3, 3]),
                   '  orientation ' + ' '.join(_number(x) for x in axis_angle(local[:3, :3]))]
         lines += (HIDDEN_MESH if hidden else []) + ['endnode']
-    lines += [f'node skin {name}g', f'  parent {name}', '  ambient 1 1 1', '  diffuse 1 1 1', '  specular 0 0 0', '  shininess 1',
-              f'  bitmap {name}', '  render 1', '  shadow 1', '  beaming 0', '  rotatetexture 0', '  transparencyhint 0', '  tilefade 0',
-              f'  verts {len(vertices)}']
-    lines += [f'    {x:.6f} {y:.6f} {z:.6f}' for x, y, z in vertices.tolist()]
-    lines += [f'  tverts {len(keys)}'] + [f'    {u:.6f} {v:.6f} 0' for u, v in keys.tolist()]
-    lines += [f'  faces {len(faces)}'] + [f'    {a} {b} {c} 1 {d} {e} {g} 0' for (a, b, c), (d, e, g) in zip(faces.tolist(), index.tolist())]
-    lines += [f'  weights {len(vertices)}']
-    for row in matrix:
-        order = np.argsort(-row, kind='stable')
-        lines.append('    ' + '  '.join(f'{nwn_name(bones[k])} {row[k]:.{DECIMALS}f}' for k in order if row[k] > 0))
-    return '\n'.join(lines + ['endnode', f'endmodelgeom {name}', f'donemodel {name}']) + '\n'
+    for number, (start, end) in enumerate(skin_pieces(len(faces))):
+        used, local = np.unique(faces[start:end], return_inverse=True)
+        mine, rows = local.reshape(-1, 3), matrix[used]
+        require(len(used) < 65535, name + ': more vertices than a skin node holds')
+        keys, index = np.unique(np.round(uvs[start:end].reshape(-1, 2), 6), axis=0, return_inverse=True)
+        require(len(keys) < 65535, name + ': more texture points than a skin node holds')
+        index = index.reshape(-1, 3)
+        node = f'{name}g' if number == 0 else f'{name}g{number + 1}'
+        lines += [f'node skin {node}', f'  parent {name}', '  ambient 1 1 1', '  diffuse 1 1 1', '  specular 0 0 0', '  shininess 1',
+                  f'  bitmap {name}', '  render 1', '  shadow 1', '  beaming 0', '  rotatetexture 0', '  transparencyhint 0', '  tilefade 0',
+                  f'  verts {len(used)}']
+        lines += [f'    {x:.6f} {y:.6f} {z:.6f}' for x, y, z in vertices[used].tolist()]
+        lines += [f'  tverts {len(keys)}'] + [f'    {u:.6f} {v:.6f} 0' for u, v in keys.tolist()]
+        lines += [f'  faces {len(mine)}'] + [f'    {a} {b} {c} 1 {d} {e} {g} 0' for (a, b, c), (d, e, g) in zip(mine.tolist(), index.tolist())]
+        lines += [f'  weights {len(used)}']
+        for row in rows:
+            order = np.argsort(-row, kind='stable')
+            lines.append('    ' + '  '.join(f'{nwn_name(bones[k])} {row[k]:.{DECIMALS}f}' for k in order if row[k] > 0))
+        lines.append('endnode')
+    return '\n'.join(lines + [f'endmodelgeom {name}', f'donemodel {name}']) + '\n'
 
 
 def gates(vertices, faces, bones, matrix, nodes, budget=BUDGET):
@@ -866,6 +885,28 @@ def gates(vertices, faces, bones, matrix, nodes, budget=BUDGET):
     if len(used) != len(vertices):
         failures.append(f'{len(vertices) - len(used)} vertices in no face')
     return failures
+
+
+def model_failures(path, tool=None, run=None):
+    """The warnings and errors the pinned model tool's `check` gives the written ASCII model at `path`, its
+    supermodels read from its own folder: a mesh over the game's limits (30,000 faces in one skin node, robe-f73 to
+    f77, which no gate of ours caught), edges three faces share, a skin's bones or weights the game cannot bind."""
+    import json
+    import subprocess
+    from pathlib import Path
+    from . import toolchain
+    path = Path(path)
+    tool = tool or toolchain.cleanmodels()
+    run = run or (lambda command: subprocess.run(command, capture_output=True, text=True, timeout=600,
+                                                 creationflags=getattr(subprocess, 'CREATE_NO_WINDOW', 0)))
+    done = run([tool['path'], 'check', '--json', '--supermodel-dir', str(path.parent), str(path)])
+    text = done.stdout
+    try:
+        found = json.JSONDecoder().raw_decode(text[text.index('{'):])[0]
+    except ValueError:
+        return [f'{path.name}: the model tool\'s check gave no report: {(done.stdout + done.stderr)[-300:]}']
+    return [f'{entry["check"]} ({entry.get("node", "")}): {entry["message"].replace(path.as_posix(), path.name).replace(str(path), path.name)}'
+            for entry in found.get('checks', []) if entry.get('severity') in ('warning', 'error')]
 
 
 def deform(vertices, bones, matrix, rest_frames, posed_frames):
@@ -1972,7 +2013,7 @@ def run(document, mesh, colours, raw, xatlas, output, body_pack, number, body='p
     texture.write_relief(output / 'resources', name, relief)
     np.savez_compressed(output / 'robe.npz', v=fitted_vertices, f=welded, matrix=matrix, bones=np.array(bones),
                         **{'frame__' + key: np.asarray(value, float) for key, value in frames.items()})
-    failures = gates(fitted_vertices, welded, bones, matrix, nodes)
+    failures = gates(fitted_vertices, welded, bones, matrix, nodes) + model_failures(output / 'ascii' / (name + '.mdl'))
     record = {'model': document['model'], 'body': body, 'number': number, 'models': {'robe': name}, 'surface': record,
               'over': None if outfit is None else {'pack': Path(outfit[0]).name, 'number': outfit[1]}, 'fit': fit_record,
               'texels': int(size), **colour_record, 'gates': {'passed': not failures, 'failures': failures}}

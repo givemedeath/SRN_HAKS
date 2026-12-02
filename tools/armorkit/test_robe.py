@@ -257,6 +257,39 @@ class ModelTest(unittest.TestCase):
         self.assertIn('    lbicep_g 0.6000  torso_g 0.4000', text)
         self.assertEqual(robe.gates(vertices, faces, ['torso_g', 'lbicep_g'], matrix, nodes), [])
 
+    def test_faces_over_a_skin_nodes_limit_go_to_more_nodes_each_with_its_own_vertices_and_weights(self):
+        nodes, bind = arms()
+        frames = robe.rest(nodes, bind, {'l': np.array([-0.4, 0.0, -0.9165]), 'r': np.array([0.4, 0.0, -0.9165])})
+        vertices = np.array([[0.0, 0.0, 1.3], [0.1, 0.0, 1.3], [0.0, 0.1, 1.3], [0.5, 0.0, 1.0], [0.6, 0.0, 1.0], [0.5, 0.1, 1.0]])
+        faces = np.array([[0, 1, 2], [3, 4, 5]])
+        uvs = np.array([[[0.0, 0.0], [1.0, 0.0], [0.0, 1.0]], [[0.5, 0.5], [0.6, 0.5], [0.5, 0.6]]])
+        matrix = np.array([[1.0, 0.0]] * 3 + [[0.0, 1.0]] * 3)
+        most, robe.SKIN_FACES = robe.SKIN_FACES, 1
+        try:
+            self.assertEqual(robe.skin_pieces(2), [(0, 1), (1, 2)])
+            text = robe.model_text('pmh0_robe3010', 'pmh0', nodes, 'pmh0', frames, vertices, faces, uvs, ['torso_g', 'lbicep_g'], matrix)
+        finally:
+            robe.SKIN_FACES = most
+        self.assertEqual(robe.skin_pieces(30000), [(0, 15000), (15000, 30000)])
+        self.assertIn('node skin pmh0_robe3010g\n', text)
+        second = text[text.index('node skin pmh0_robe3010g2\n'):]
+        self.assertIn('  verts 3\n    0.500000 0.000000 1.000000', second)
+        self.assertIn('  faces 1\n    0 1 2 1 0 2 1 0', second)
+        self.assertIn('  weights 3\n    lbicep_g 1.0000', second)
+        self.assertEqual(text.count('endnode'), text.count('\nnode '))
+
+    def test_the_model_tools_warnings_and_errors_fail_the_build_and_its_notes_do_not(self):
+        report = {'checks': [{'check': 'triangle_limit', 'node': 'a_g', 'severity': 'warning', 'message': 'C:/x/a.mdl: node has 30000 faces'},
+                             {'check': 'skin_summary', 'node': 'a_g', 'severity': 'info', 'message': 'skin'}]}
+        calls = []
+
+        def run(command):
+            calls.append(command)
+            return type('Done', (), {'stdout': 'C:/x/a.mdl\n' + __import__('json').dumps(report), 'stderr': ''})()
+        failures = robe.model_failures(__import__('pathlib').PurePosixPath('C:/x/a.mdl'), tool={'path': 'cleanmodels'}, run=run)
+        self.assertEqual(failures, ['triangle_limit (a_g): a.mdl: node has 30000 faces'])
+        self.assertEqual(calls[0][:4], ['cleanmodels', 'check', '--json', '--supermodel-dir'])
+
     def test_a_rest_frame_round_trips_through_its_axis_and_angle(self):
         rotation = turned([0.3, -0.5, 0.8], 1.1)
         axis = robe.axis_angle(rotation)
