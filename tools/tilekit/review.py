@@ -255,7 +255,8 @@ def pieces(numbers, shapes, fill, across=32, *, every=False):
 def piece_shots(area, prefix, bands, *, after=0, reach=REACH, distance=55.0, pitch=52.0):
     """Views of `pieces`: each band from the south and from the north, about `reach` cells to a view, the camera standing
     on the plain row beside it. A view holds whole tiles and groups: it ends where one would cross its edge, and a group
-    wider than `reach` has a view of its own from farther back, so no group is seen only in halves. Named as `grid_shots` names a row's
+    wider than `reach` has a view of its own from farther back (no farther than the camera may stand, `DISTANCE_LIMIT`:
+    a group wider than about 21 cells is cut at its sides even so). Named as `grid_shots` names a row's
     (c: a view's first column), the bands numbered on from `after` (the bands of the areas before this one), so one
     prefix names every view of a grid that goes on in another area."""
     shots = []
