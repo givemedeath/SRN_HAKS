@@ -104,6 +104,26 @@ class ReviewTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'do not fit one area'):
             review.grid(range(600), 0)
 
+    def test_a_tile_of_a_group_is_laid_with_its_whole_group_not_on_plain_ground(self):
+        # the udp1 hospital's model spans its group's twelve cells: laid alone on the plain tile, that tile's grass drew
+        # through its lot (review of PR 225)
+        text = SET + '[GROUP1]\nName=Keep\nRows=2\nColumns=2\nTile0=12\nTile1=13\nTile2=-1\nTile3=14\n'
+        shapes = review.group_shapes(text)
+        self.assertEqual(shapes, [('Keep', 2, 2, [12, 13, -1, 14])])  # a group without a shape (Spare) is no building
+        [(width, height, laid, bands)] = review.pieces([1, 14, 2, 13], shapes, 0, across=4)
+        self.assertEqual((width, height, bands), (4, 4, [(1, 2, 4)]))
+        self.assertEqual([laid[(0, 1)], laid[(1, 1)], laid[(2, 1)], laid[(3, 1)]], [(1, 0), (12, 0), (13, 0), (2, 0)])  # the group once, where its first tile is named
+        self.assertEqual([laid[(1, 2)], laid[(2, 2)], laid[(0, 2)]], [(0, 0), (14, 0), (0, 0)])  # a hole in the group keeps the plain tile
+        self.assertEqual({laid[(column, row)] for column in range(4) for row in (0, 3)}, {(0, 0)})
+        shots = review.piece_shots('tkgd', 'grid-day', bands, reach=6)
+        self.assertEqual([(shot['label'], shot['stand'], shot['facing']) for shot in shots],
+                         [('grid-day-r00-c00-s', [20.0, 5.0], 90), ('grid-day-r00-c00-n', [20.0, 35.0], 270)])  # south of the band, north of its two rows
+        self.assertEqual(review.pieces([1, 2, 3, 4, 5], [], 0, across=2)[0][:3], review.grid([1, 2, 3, 4, 5], 0, across=2)[:3])  # no group: as a grid
+        many = review.pieces(range(40), [], 0, across=1)  # 40 rows of one tile: 15 to an area of 31 rows, then on in another
+        self.assertEqual([(area[1], len(area[3])) for area in many], [(31, 15), (31, 15), (21, 10)])
+        with self.assertRaisesRegex(ValueError, 'The group Keep is 2 tiles wide, wider than a row of 1'):
+            review.pieces([14], shapes, 0, across=1)
+
     def test_views_of_a_block_and_of_a_built_area_stand_in_the_middle_of_cells(self):
         shots = review.corner_shots('tkbd', 'block-day', [(3, 3)])
         self.assertEqual([(shot['label'], shot['stand'], shot['facing']) for shot in shots],
