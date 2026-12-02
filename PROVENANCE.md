@@ -1212,7 +1212,9 @@ full 16 characters. The Toolset (v89.8193.37), saving an edited area, turned eve
 tile (found in a SRN_SPRAWLER export, and not seen with the same models under 15-character names). The group, its
 models, walkmeshes, area-map pictures, materials and maps are now named `ek_gr_garag`; the names inside the compiled
 models, walkmeshes and materials, the set files and the palettes were rewritten to match, and nothing else of them
-changed. No tile or group number changed.
+changed. No tile or group number changed. Checked in the Toolset the same day from the rebuilt packs, in the city set
+(`srx01`): the group was painted from the palette and saved whole with its door; the saved module was opened again,
+a placeable was added to the area and it was saved again, and its six tiles were still 534 to 539.
 
 Origin: the concept sheet `44_ghost_riders_motorpool.png` was supplied by the SRN project operator, who had the
 building made without the gang's name, murals and logos (2026-11-15); the neon motorcycle stays. The building is one
