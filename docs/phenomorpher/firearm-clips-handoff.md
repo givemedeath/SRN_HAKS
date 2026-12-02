@@ -33,7 +33,7 @@ Nothing plays these resources yet. SRN_HAKS supplies them, and SR_NWN owns the f
 | `srn_weapon` | `wbwsl_b_051`, `wbwsl_b_052`, `wbwsl_b_065`, `wbwsl_m_023`, `wbwxh_t_015` | New in 1.5.0: muzzle flash and casing emitters with their clips (Colt L36 both colours, Ares Predator IV, Ingram, AK-98). 1.9.0 adds the burst clips |
 | `srn_weapon` | `wbwsl_b_076`, `wbwsl_b_077`, `wbwsl_m_038`, `wbwxh_t_017`, `wbwxh_t_018` | Firearm wave 1 (Fichetti, Pulsar, MP-5 TX, AK-97, Defiance), published with effects. 1.9.0 adds the burst clips to all but the Defiance |
 | `srn_weapon` | `srnfx_casing.tga` | New in 1.5.0: tumbling casing sheet |
-| `srn_sound` | 17 WAVs, listed under Sounds | New in 1.4.0. No 2DA row references them |
+| `srn_sound` | 17 WAVs, plus 14 burst WAVs, listed under Sounds | WAVs new in 1.4.0, burst WAVs added 2026-12-01. No 2DA row references them |
 
 - SHA-256: `a_ba_custom.mdl` `a0083e21c326f4407ff48af9de0cc30bd64b4709a9ac1957532421663971c506` (5,071,558 bytes ASCII,
   1.9.0; 1.8.0 shipped `df485cc8…`, 4,240,516 bytes; 1.5.0 to 1.7.0 `71e091a8…`, 4,541,847 bytes),
@@ -221,6 +221,39 @@ Firearm reloads are silent by user decision on 2026-11-07, so don't add a reload
   `r_ammo_empty`, `rocket_launcher`, `missile_launcher`). They can also be `ImpactSound` or `ShotSound`.
 - The intended uses come from file names and those old rows. The weapon-to-sound mapping is yours.
 - `fire_sup_pst_smg` is `fire_sup_pistol_smg.wav` in `SRN_CC` staging, shortened to fit the 16-character resref limit.
+- None of these has been heard in the client.
+
+### Burst sounds
+
+Added 2026-12-01 by `tools/itemkit/burst_sounds.py`, which builds them from the single shots above. Each is the
+single shot repeated at the round times of its burst clip, so rounds line up with the clip's kicks and muzzle flashes
+when the sound starts with the first round. Each round after the first gets a small pitch and level change, every
+round but the last fades in 8 ms as the next one fires, and only the last keeps the full echo. Same format as the
+singles: 22,050 Hz, 8-bit, mono. `python tools/itemkit/burst_sounds.py --check` confirms the shipped files match a
+rebuild.
+
+| Resref | Single shot | Clip | Rounds | Length |
+|---|---|---|---|---:|
+| `fire_ar_b3` | `fire_aslt_rifle` | `fire_rflb` | 3, 80 ms apart | 1.03 s |
+| `fire_ar_b10` | `fire_aslt_rifle` | `fire_rflt` | 10, 80 ms apart | 1.54 s |
+| `fire_supr_b3` | `fire_sup_rifle` | `fire_rflb` | 3, 80 ms apart | 1.00 s |
+| `fire_supr_b10` | `fire_sup_rifle` | `fire_rflt` | 10, 80 ms apart | 1.58 s |
+| `fire_ltp_b3` | `fire_lt_pistol` | `fire_pstb` | 3, 60 ms apart | 0.68 s |
+| `fire_hvp_b3` | `fire_hvy_pistol` | `fire_pstb` | 3, 60 ms apart | 1.26 s |
+| `fire_supp_b3` | `fire_sup_pst_smg` | `fire_pstb` | 3, 60 ms apart | 0.38 s |
+| `fire_ltp_d3` | `fire_lt_pistol` | `fire_dpstb` | 3 right, then 3 left 230 ms after the first | 0.93 s |
+| `fire_hvp_d3` | `fire_hvy_pistol` | `fire_dpstb` | 3 right, then 3 left | 1.51 s |
+| `fire_supp_d3` | `fire_sup_pst_smg` | `fire_dpstb` | 3 right, then 3 left | 0.61 s |
+| `fire_smg_b3` | `fire_smg` | `fire_smgb` | 3, 62.5 ms apart | 0.51 s |
+| `fire_smg_b10` | `fire_smg` | `fire_smgt` | 10, 62.5 ms apart | 0.96 s |
+| `fire_sups_b3` | `fire_sup_pst_smg` | `fire_smgb` | 3, 62.5 ms apart | 0.39 s |
+| `fire_sups_b10` | `fire_sup_pst_smg` | `fire_smgt` | 10, 62.5 ms apart | 0.82 s |
+
+- The SMG single shot (`fire_smgs`) uses the existing `fire_smg` sound.
+- The first round starts the file. In the clips it fires before the native shot at 0.5 s: at 0.42 s (`fire_rflb`),
+  0.02 s (`fire_rflt`), 0.44 s (`fire_pstb`, `fire_dpstb`), 0.4375 s (`fire_smgb`) and 0.0625 s (`fire_smgt`). A
+  sound started at the native shot, as `ShotSound` is, lags the flashes by that difference; for the 10-round bursts
+  that is about half a second. How to start the sound in time is SR_NWN's call.
 - None of these has been heard in the client.
 
 ### Crossbow sound mute
