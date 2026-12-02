@@ -1199,13 +1199,49 @@ def smooth_shoulders(vertices, faces, bones, matrix, frames):
     for _ in range(SMOOTH_STEPS):
         part[near] = 0.5 * part[near] + 0.5 * (mean @ part)[near]
     matrix[:, columns] = part * (held / np.maximum(part.sum(axis=1), 1e-12))[:, None]
-    # spread, a vertex may follow more bones than the client takes: its strongest `INFLUENCES`, rounded as `weights`
+    # spread, a vertex may follow more bones than the client takes
+    return limited(matrix)
+
+
+def limited(matrix):
+    """`matrix` with each vertex following its strongest `INFLUENCES` bones only, rounded as `weights` rounds."""
+    matrix = np.asarray(matrix, float).copy()
     order = np.argsort(-matrix, axis=1, kind='stable')
     matrix[np.arange(len(matrix))[:, None], order[:, INFLUENCES:]] = 0.0
     matrix = np.round(matrix / matrix.sum(axis=1, keepdims=True), DECIMALS)
     matrix[np.arange(len(matrix)), order[:, 0]] += 1.0 - matrix.sum(axis=1)
     return matrix
 
+
+SLEEVE_FROM, SLEEVE_FADE = 0.02, 0.06  # metres along the arm past the shoulder joint where a sleeve starts following
+# the upper arm alone, and over how far it comes to (`sleeve_follows`)
+SLEEVE_RADIUS, SLEEVE_EDGE = 0.12, 0.03  # metres from the arm's line within which it does, fading out over the edge
+TRUNK_BONES = ('torso_g', 'neck_g', *HELPERS)
+
+
+def sleeve_follows(vertices, bones, matrix, frames):
+    """`matrix` with each sleeve, past its shoulder seam, following its upper arm alone: the torso's, neck's and
+    shoulder helper's weights of a vertex `SLEEVE_FROM` along the arm past its joint and within `SLEEVE_RADIUS` of its
+    line moved onto the upper arm, fading in over `SLEEVE_FADE` along and `SLEEVE_EDGE` across, and nothing moved
+    inboard of the joint. Smoothed over the shoulders (`smooth_shoulders`), the torso held half the 45-degree street
+    jacket's upper sleeve: raised, the sleeve stayed down and the shirt's arm came out through its top (robe-f74)."""
+    vertices, matrix = np.asarray(vertices, float), np.asarray(matrix, float).copy()
+    trunk = [i for i, bone in enumerate(bones) if bone in TRUNK_BONES]
+    for side, sign in (('l', -1.0), ('r', 1.0)):
+        if side + 'bicep_g' not in bones or side + 'forearm_g' not in frames:
+            continue
+        joint = np.asarray(frames[side + 'bicep_g'], float)[:3, 3]
+        axis = seams.unit(np.asarray(frames[side + 'forearm_g'], float)[:3, 3] - joint)
+        relative = vertices - joint
+        along = relative @ axis
+        radial = np.linalg.norm(relative - along[:, None] * axis, axis=1)
+        share = (np.clip((along - SLEEVE_FROM) / SLEEVE_FADE, 0.0, 1.0)
+                 * np.clip((SLEEVE_RADIUS + SLEEVE_EDGE - radial) / SLEEVE_EDGE, 0.0, 1.0)
+                 * (sign * relative[:, 0] > 0))
+        moved = matrix[:, trunk] * share[:, None]
+        matrix[:, trunk] -= moved
+        matrix[:, bones.index(side + 'bicep_g')] += moved.sum(axis=1)
+    return limited(matrix)
 
 ARM_REST = 19.0  # degrees every jacket's upper arms rest turned out from the body's, about the body's forward axis
 # (`arm_rest`): the street jacket's sleeves hung 24 to 25 degrees from upright, the body's arms 5 or 6. One rest for
@@ -1739,6 +1775,7 @@ def rig(vertices, faces, body_pack, body='pmh0', outfit=None, animations=(), say
         bones, matrix = coat_weights(fitted_vertices, bones, matrix, frames)
         bones, matrix = shoulder_weights(bones, matrix)
         matrix = smooth_shoulders(fitted_vertices, faces, bones, matrix, frames)
+        matrix = sleeve_follows(fitted_vertices, bones, matrix, frames)
         fitted_vertices, frames = to_arm_rest(fitted_vertices, bones, matrix, frames, arm_rest(nodes, bind))
         record['armRest'] = ARM_REST
         record['coat'] = {'supermodel': plays['supermodel'], 'overlays': sorted(plays['overlays']),
