@@ -97,6 +97,32 @@ class PartedSleevesTest(unittest.TestCase):
         np.testing.assert_array_equal(parted[[0, 1, 4, 5]], faces[[0, 1, 4, 5]])
 
 
+class SleevesTest(unittest.TestCase):
+    def test_a_short_run_beside_the_body_below_the_sleeve_is_passed_over(self):
+        # sections of 1 m: a torso curve across the middle at every level; on the left a pocket at levels 1-2,
+        # then a sleeve from level 5 to 14; the right sleeve over the same levels
+        def curve(x, perimeter, half=0.05):
+            return {'centre': np.array([x, 0.0]), 'perimeter': perimeter, 'lo': np.array([x - half, -half]),
+                    'hi': np.array([x + half, half]), 'points': np.array([[x - half, 0.0], [x + half, 0.0]])}
+        rows = []
+        for level in range(robe.LEVELS):
+            row = [curve(0.0, 2.0, 0.2)]
+            if level in (1, 2):
+                row.append(curve(-0.12 - 0.001 * level, 0.5, 0.04))
+            if 5 <= level < 15:
+                row += [curve(-0.5 + 0.004 * level, 0.5), curve(0.5 - 0.004 * level, 0.5)]
+            rows.append(row)
+        vertices = np.array([[-0.6, 0.0, 0.0], [0.6, 0.0, 0.0], [0.0, 0.0, 1.0]])
+        slices, repose.slices = repose.slices, lambda vertices, faces, levels: rows
+        try:
+            found, middle = robe.sleeves(vertices, np.array([[0, 1, 2]]))
+        finally:
+            repose.slices = slices
+        self.assertEqual(found['l']['sections'], 10)
+        self.assertLess(found['l']['cuff'][0], -0.4)
+        self.assertAlmostEqual(middle, 0.0, places=6)
+
+
 class SeenTest(unittest.TestCase):
     def test_a_piece_shut_inside_a_box_is_hidden_and_the_box_shows(self):
         def box(size, at=0.0):

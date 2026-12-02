@@ -218,7 +218,8 @@ def sleeves(vertices, faces):
 
     A sleeve is followed up from its cuff, section to section, while the next section has a curve near the last
     one's middle: a collar's or a shoulder's curve higher up, wholly to one side too, is no sleeve's (the street
-    jacket's collar put its first line's middle 30 cm up the shoulder)."""
+    jacket's collar put its first line's middle 30 cm up the shoulder). A run of fewer than `LEAST` sections,
+    a pocket's or a flap's below the cuff, is dropped and the search goes on above it."""
     vertices = np.asarray(vertices, float)
     floor, top = float(vertices[:, 2].min()), float(vertices[:, 2].max())
     height = top - floor
@@ -229,12 +230,17 @@ def sleeves(vertices, faces):
     for sign, side in ((-1, 'l'), (1, 'r')):
         points, boxes, last = [], [], None
         for z, row in zip(levels, rows):
-            mine = [curve for curve in row if curve['perimeter'] > GIRTH * height
-                    and (curve['lo'][0] - middle) * sign > 0 and (curve['hi'][0] - middle) * sign > 0]
+            beside = [curve for curve in row if curve['perimeter'] > GIRTH * height
+                      and (curve['lo'][0] - middle) * sign > 0 and (curve['hi'][0] - middle) * sign > 0]
+            mine = beside
             if last is not None:
-                mine = [curve for curve in mine if np.linalg.norm(curve['centre'] - last) < STEP * height]
-                if not mine:
+                mine = [curve for curve in beside if np.linalg.norm(curve['centre'] - last) < STEP * height]
+                if not mine and len(points) >= LEAST:
                     break
+                if not mine:
+                    # too short a run for a sleeve: the 45-degree street jacket's front pocket, low on one side,
+                    # ran two sections and ended the search before the sleeve above it began
+                    points, boxes, last, mine = [], [], None, beside
             if mine:
                 pick = max(mine, key=lambda curve: abs(curve['centre'][0] - middle)) if last is None else \
                     min(mine, key=lambda curve: np.linalg.norm(curve['centre'] - last))
