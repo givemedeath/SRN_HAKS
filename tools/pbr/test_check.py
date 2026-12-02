@@ -76,8 +76,12 @@ class CheckTests(unittest.TestCase):
         (self.pack / 'box.mdl').write_text('newmodel box\nnode trimesh lid\n  bitmap crate\n' + face + 'endnode\n'
                                            'node trimesh empty\n  bitmap crate\n  verts 0\n  faces 0\nendnode\n'
                                            'node trimesh hidden\n  render 0\n  bitmap crate\n' + face + 'endnode\n'
-                                           'node trimesh side\n  bitmap crate\n' + face + '  tverts 1\n    0 0 0\nendnode\ndonemodel box\n', encoding='ascii')
-        self.assertEqual(self.problems(), ['srn_placeable/box.mdl: lid draws crate with no texture coordinates'])
+                                           'node trimesh side\n  bitmap crate\n' + face + '  tverts 1\n    0 0 0\nendnode\n'
+                                           'node trimesh top\n  bitmap crate\n' + face.replace('0 0 0 0\n', '0 1 2 0\n')
+                                           + '  tverts 3\n    0 0 0\n    1 0 0\n    0 1 0\nendnode\ndonemodel box\n', encoding='ascii')
+        # coordinates all on one point (side) give no tangents, as none (lid) do: uv_fill's rule
+        self.assertEqual(self.problems(), ['srn_placeable/box.mdl: lid draws crate with no texture coordinates',
+                                           'srn_placeable/box.mdl: side draws crate with its texture coordinates all on one point or line'])
 
     def test_a_mesh_naming_its_material_by_texture0_is_checked_too(self):
         tga(self.pack / 'crate.tga', 128, 128); material(self.pack, 'crate'); maps(self.pack, 'crate', 64)
@@ -108,7 +112,7 @@ class CheckTests(unittest.TestCase):
     def test_envkit_materials_keep_envkits_sizes(self):
         tga(self.pack / 'ek_box.tga', 256, 256); material(self.pack, 'ek_box'); maps(self.pack, 'ek_box', 256)
         (self.pack / 'ek_box.mdl').write_text('newmodel ek_box\nnode trimesh lid\n  bitmap ek_box\n  verts 3\n    0 0 0\n    1 0 0\n    0 1 0\n'
-                                                '  faces 1\n    0 1 2 1 0 0 0 0\n  tverts 1\n    0 0 0\nendnode\ndonemodel ek_box\n', encoding='ascii')
+                                                '  faces 1\n    0 1 2 1 0 1 2 0\n  tverts 3\n    0 0 0\n    1 0 0\n    0 1 0\nendnode\ndonemodel ek_box\n', encoding='ascii')
         self.assertTrue(any('above its 128x128' in one for one in self.problems()))      # the plan's rule: half, so 128
         catalog = self.repo / 'docs' / 'additions'; catalog.mkdir(parents=True)
         (catalog / 'catalog.json').write_text(json.dumps({'placeables': [{'model': 'ek_box', 'pack': 'srn_placeable', 'madeBy': 'envkit'}], 'tileGroups': []}), encoding='utf-8')
