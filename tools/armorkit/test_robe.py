@@ -50,6 +50,26 @@ class UnpinchedTest(unittest.TestCase):
         self.assertEqual(crumbs, 1)
 
 
+class PartedSleevesTest(unittest.TestCase):
+    def test_a_sleeve_joined_to_the_body_below_the_armpit_is_cut_from_it_there_and_not_above(self):
+        # a strip of four squares: body (x 0-1), sleeve (x 1-2) below the armpit (z 0-1); above it (z 1-2) all one
+        grid = [[x, 0.0, z] for z in (0.0, 1.0, 2.0) for x in (0.0, 1.0, 2.0)]
+        faces = np.array([[0, 1, 4], [0, 4, 3], [1, 2, 5], [1, 5, 4], [3, 4, 7], [3, 7, 6], [4, 5, 8], [4, 8, 7]])
+        sleeve, low, high = robe.SLEEVE['l'], robe.LOW, robe.HIGH
+        region = np.array([low, low, sleeve, low, sleeve, sleeve, high, high, high])
+        regions, robe.regions = robe.regions, lambda vertices, faces: region
+        try:
+            vertices, parted = robe.parted_sleeves(np.array(grid), faces)
+        finally:
+            robe.regions = regions
+        np.testing.assert_allclose(vertices[:9], grid)
+        # vertices 1 and 4, on both the body's and the sleeve's faces below the armpit; the cut ends at 7, above it
+        self.assertEqual(len(vertices), 11)
+        np.testing.assert_allclose(vertices[9:], [grid[1], grid[4]])
+        np.testing.assert_array_equal(parted[[2, 3, 6, 7]], [[9, 2, 5], [9, 5, 10], [10, 5, 8], [10, 8, 7]])  # the sleeve's
+        np.testing.assert_array_equal(parted[[0, 1, 4, 5]], faces[[0, 1, 4, 5]])
+
+
 class SeenTest(unittest.TestCase):
     def test_a_piece_shut_inside_a_box_is_hidden_and_the_box_shows(self):
         def box(size, at=0.0):

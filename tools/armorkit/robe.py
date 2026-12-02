@@ -75,6 +75,8 @@ THIGH_SPAN = 0.12  # metres below `THIGH_TOP` by which a panel follows its thigh
 THIGH_INNER, THIGH_ACROSS = 0.02, 0.08  # metres from the middle the thigh's share starts and is whole: the opening's edges,
 # wholly on the thighs, rose into the trousers' belly crouching
 THIGH_POWER = 0.5  # the share grows fast below `THIGH_TOP`: at 0.3 by the hip joints a seated thigh still went through the panel
+LONGEST = 0.06  # metres an edge of the reduced surface is at most (`reduce`'s `longest`): the sleeves were left as slivers
+# up to 25 cm long, from the cuff to the armpit, that cut across the arm bent or raised (robe-f41, 2026-12-01); at 5 cm it stopped at 20,048
 LAST_SHIFT = 0.006  # metres the surface may move in the last reductions (`reduce`'s `shift`, else 4 mm): the street jacket stopped at 21,538
 SHARP = 4.0  # how much narrower a blend is over the shoulder and round the outer elbow (`narrowed`)
 UNDER = ('chest', 'pelvis', 'neck')  # an outfit's parts a jacket is fitted over: the shirt showed through by the hand at 2 cm off the skin
@@ -404,6 +406,37 @@ def regions(vertices, faces):
         out = np.where(low, votes.argmax(axis=1), out)
     require(len(np.unique(out)) == 4, 'The sleeves are not apart from the body below the armpits')
     return out
+
+
+def parted_sleeves(vertices, faces):
+    """(vertices, faces): the sleeves cut from the body below the armpits (`regions`): a vertex there that faces of
+    a sleeve and of the body share is doubled, the sleeve's faces taking the copy. A face is the part most of its
+    corners are on, the body on a tie. The street jacket's sleeves were joined to its sides for 18 cm below the
+    armpits: the body's weights faded through the join to the cuffs, and raised arms drew a sheet of jacket from
+    the wrists to the waist (robe-f43, 2026-12-01)."""
+    vertices, faces = np.asarray(vertices, float), np.asarray(faces, int).copy()
+    region = regions(vertices, faces)
+    corners = region[faces]
+    on_body = (corners == LOW).sum(axis=1)
+    part = np.full(len(faces), HIGH)  # a face above the armpits joins both and keeps its vertices
+    part[on_body > 0] = LOW
+    for side in 'lr':
+        on_sleeve = (corners == SLEEVE[side]).sum(axis=1)
+        part[(on_sleeve > on_body) & (on_sleeve > 0)] = SLEEVE[side]
+    body = np.zeros(len(vertices), bool)
+    body[faces[part == LOW].ravel()] = True
+    for side in 'lr':
+        mine = part == SLEEVE[side]
+        shared = np.unique(faces[mine].ravel())
+        shared = shared[body[shared] & (region[shared] != HIGH)]
+        copy = np.full(len(vertices), -1)
+        copy[shared] = len(vertices) + np.arange(len(shared))
+        vertices = np.concatenate([vertices, vertices[shared]])
+        body = np.concatenate([body, np.zeros(len(shared), bool)])
+        region = np.concatenate([region, region[shared]])
+        rows = faces[mine]
+        faces[mine] = np.where(copy[rows] >= 0, copy[rows], rows)
+    return vertices, faces
 
 
 def allowed(vertices, faces, region):
@@ -886,14 +919,14 @@ def _rims(faces, count):
 def surface(path, budget=BUDGET['triangles'], say=lambda *_: None):
     """(vertices, faces, record): a generated jacket as generated (the bodies' axes, its own size) brought to
     `budget` triangles: crumbs off, its touching walls parted (`unpinched`), reduced along its rims, the
-    pieces no view shows taken out (`trimmed`) and reduced again, the surface let move up to `LAST_SHIFT`."""
+    pieces no view shows taken out (`trimmed`) and reduced again, the surface let move up to `LAST_SHIFT`; no edge left over `LONGEST`."""
     from . import reduce
     vertices, faces = repose.load(path)
     record = {'generated': int(len(faces))}
     faces, record['crumbs'] = pieces(vertices, faces)
     vertices, faces = _compact(vertices, faces)
     vertices, faces, _ = unpinched(vertices, faces)
-    kept, faces, _ = reduce.reduce(vertices, faces, budget, None, _rims(faces, len(vertices)))
+    kept, faces, _ = reduce.reduce(vertices, faces, budget, None, _rims(faces, len(vertices)), longest=LONGEST)
     vertices, faces = _compact(vertices[kept], faces)
     record['reduced'] = int(len(faces))
     say('reduced', record)
@@ -902,7 +935,7 @@ def surface(path, budget=BUDGET['triangles'], say=lambda *_: None):
     for _ in range(3):
         if len(faces) <= budget:
             break
-        kept, faces, _ = reduce.reduce(vertices, faces, budget, None, _rims(faces, len(vertices)), shift=LAST_SHIFT)
+        kept, faces, _ = reduce.reduce(vertices, faces, budget, None, _rims(faces, len(vertices)), shift=LAST_SHIFT, longest=LONGEST)
         vertices, faces = _compact(vertices[kept], faces)
     require(len(faces) <= budget, f'The jacket stops at {len(faces)} triangles, over its budget of {budget}')
     record['triangles'] = int(len(faces))
@@ -1490,7 +1523,8 @@ def posed_fit(vertices, faces, bones, matrix, frames, body, body_pack, folders, 
     pivot = np.asarray(frames['rootdummy'], float)[:3, 3]
     behind = np.clip(0.5 - (vertices[:, 1] - pivot[1]) / (2 * COAT_SEAM), 0.0, 1.0)
     on_flaps = matrix[:, [i for i, bone in enumerate(bones) if coat_name(bone)]].sum(axis=1)
-    arm_share = matrix[:, [i for i, bone in enumerate(bones) if any(key in bone for key in ('bicep', 'forearm', 'hand'))]].sum(axis=1)
+    # the shoulder helpers are the arm's too: pushed back crouching, the shoulders' faces stretched to 24 cm at rest
+    arm_share = matrix[:, [i for i, bone in enumerate(bones) if any(key in bone for key in ('bicep', 'forearm', 'hand', 'shoulder'))]].sum(axis=1)
     low = np.clip((pivot[2] + COAT_TOP - vertices[:, 2]) / COAT_BAND, 0.0, 1.0)
     behind = np.maximum(behind, low * (1.0 - on_flaps))
     for clip, share, face in POSED_FIT:
@@ -1626,7 +1660,7 @@ def cached_surface(cache, mesh, say=lambda *_: None):
     import json
     from pathlib import Path
     from . import reduce
-    path = cache / f'surface-{digest(mesh, BUDGET["triangles"], Path(reduce.__file__), Path(repose.__file__))}.npz'
+    path = cache / f'surface-{digest(mesh, BUDGET["triangles"], LONGEST, Path(reduce.__file__), Path(repose.__file__))}.npz'
     if path.is_file():
         with np.load(path) as held:
             say('surface from the cache', path.name)
@@ -1721,6 +1755,8 @@ def run(document, mesh, colours, raw, xatlas, output, body_pack, number, body='p
         made.mkdir(parents=True, exist_ok=True)
     cache = output.parent / CACHE_FOLDER
     generated, faces, record = cached_surface(cache, Path(mesh), say)
+    generated, faces = parted_sleeves(generated, faces)
+    record['partedSleeves'] = int(len(generated) - len(np.unique(faces)))  # 0: every vertex is used
     fitted_vertices, faces, frames, bones, matrix, fit_record = rig(generated, faces, body_pack, body, outfit, animations, say)
     held = Baked(cache, generated, faces, Path(colours), Path(raw), xatlas, BUDGET['texture'], say)
     mapping, laid, uv, size = held.layout()
