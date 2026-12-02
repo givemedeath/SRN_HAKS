@@ -50,6 +50,33 @@ class UnpinchedTest(unittest.TestCase):
         self.assertEqual(crumbs, 1)
 
 
+class ShellSeamsTest(unittest.TestCase):
+    def test_a_seam_cut_by_the_walls_split_is_joined_again(self):
+        # two squares side by side, their middle edge's vertices copies (4, 5 of 1, 3): open down the middle
+        faces = np.array([[0, 1, 3], [0, 3, 2], [4, 6, 7], [4, 7, 5]])
+        source = np.array([0, 1, 2, 3, 1, 3, 6, 7])
+        joined = robe._zipped(faces, source)
+        edges = np.sort(np.concatenate([joined[:, [0, 1]], joined[:, [1, 2]], joined[:, [2, 0]]]), axis=1)
+        unique, uses = np.unique(edges, axis=0, return_counts=True)
+        self.assertEqual(int((uses == 2).sum()), 3)  # each square's diagonal and the seam
+        self.assertEqual(set(np.unique(joined).tolist()), {0, 1, 2, 3, 6, 7})
+
+    def test_a_join_that_leaves_an_edge_three_faces_have_is_not_made(self):
+        # a fin: a third face on the seam's copies, which joined would put three faces on one edge
+        faces = np.array([[0, 1, 3], [0, 3, 2], [4, 6, 7], [4, 7, 5], [5, 4, 8]])
+        source = np.array([0, 1, 2, 3, 1, 3, 6, 7, 8])
+        joined = robe._zipped(faces, source)
+        edges = np.sort(np.concatenate([joined[:, [0, 1]], joined[:, [1, 2]], joined[:, [2, 0]]]), axis=1)
+        self.assertLessEqual(int(np.unique(edges, axis=0, return_counts=True)[1].max()), 2)
+
+    def test_a_vertex_two_fans_meet_at_is_parted(self):
+        vertices = np.array([[0, 0, 0], [1, 0, 0], [0, 1, 0], [-1, 0, 0], [0, -1, 0.0]])
+        out_v, out_f = robe._parted_forks(vertices, np.array([[0, 1, 2], [0, 3, 4]]))
+        self.assertEqual(len(out_v), 6)
+        self.assertFalse(set(out_f[0].tolist()) & set(out_f[1].tolist()))
+        np.testing.assert_allclose(out_v[out_f], vertices[np.array([[0, 1, 2], [0, 3, 4]])])
+
+
 class PartedSleevesTest(unittest.TestCase):
     def test_a_sleeve_joined_to_the_body_below_the_armpit_is_cut_from_it_there_and_not_above(self):
         # a strip of four squares: body (x 0-1), sleeve (x 1-2) below the armpit (z 0-1); above it (z 1-2) all one
