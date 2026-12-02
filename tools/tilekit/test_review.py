@@ -96,6 +96,9 @@ class ReviewTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, r'The set has 2 groups named keep: name one by its section \(GROUP1, GROUP2\)'):
             review.stamped(cells, tiles, twice, [{'name': 'keep', 'at': [1, 1]}], 5, 5)
         self.assertEqual(review.stamped(cells, tiles, twice, [{'section': 'GROUP2', 'at': [2, 2], 'loose': True}], 5, 5)[(2, 2)], (13, 0))
+        with self.assertRaisesRegex(ValueError, r"The set's GROUP2 is no group Spare"):  # a section and a name that disagree
+            review.stamped(cells, tiles, twice, [{'name': 'Spare', 'section': 'GROUP2', 'at': [2, 2], 'loose': True}], 5, 5)
+        self.assertEqual(review.stamped(cells, tiles, twice + '[GROUP3]\nRows=x\n', [{'section': 'GROUP2', 'at': [2, 2], 'loose': True}], 5, 5)[(2, 2)], (13, 0))  # a group without a name or shape is none
         self.assertEqual(review.stamped(cells, tiles, text.replace('Tile1=13', 'Tile1=--5'), [{'name': 'Keep', 'at': [1, 1], 'loose': True}], 5, 5)[(2, 1)], cells[(2, 1)])  # an odd tile is none
 
     def test_a_grid_keeps_plain_ground_on_both_sides_of_every_row(self):
@@ -129,7 +132,8 @@ class ReviewTests(unittest.TestCase):
         # a view ends where a group would cross its edge: two groups of four are two views, not one of six and a part
         split = review.piece_shots('tkgd', 'grid-day', [(1, 2, 8, [(0, 4), (4, 4)])], reach=6)
         self.assertEqual([(shot['label'], shot['stand'][0]) for shot in split][::2], [('grid-day-r00-c00-s', 20.0), ('grid-day-r00-c04-s', 60.0)])
-        self.assertEqual([shot['label'] for shot in review.piece_shots('t', 'g', [(1, 1, 9, [(0, 9)])], reach=6)], ['g-r00-c00-s', 'g-r00-c00-n'])  # wider than a view: its own
+        wider = review.piece_shots('t', 'g', [(1, 1, 9, [(0, 9)])], reach=6)
+        self.assertEqual([(shot['label'], shot['distance']) for shot in wider], [('g-r00-c00-s', 82.5), ('g-r00-c00-n', 82.5)])  # wider than a view: its own, from farther back
         # a group whose tiles all belong to an earlier one (tfb01's HomeLower03_2x2) is laid too when every group is asked for
         pair = review.group_shapes(SET + '[GROUP1]\nName=A\nRows=1\nColumns=2\nTile0=12\nTile1=13\n[GROUP2]\nName=B\nRows=1\nColumns=2\nTile0=13\nTile1=12\n')
         self.assertEqual(len(review.pieces([12, 13], pair, 0, across=4)[0][3][0][3]), 1)
@@ -219,6 +223,10 @@ class ReviewTests(unittest.TestCase):
         self.assertEqual(review.prop_rows(['plc_bin'] * 6, {'plc_bin': 0}, across=6, spacing=6.75)[:2], (7, 4))  # a 40.5 m row takes five tiles, a tile of ground round them
         with self.assertRaisesRegex(ValueError, 'No tile of oth01 is t_77'):
             review.plan(SET, {**spec, 'shared': {**spec['shared'], 'tilesets': {'oth01': {'models': ['t_77']}}}}, sets={'oth01': SET}, table=table)
+        with mock.patch.object(review, 'pieces', return_value=review.pieces(range(40), [], 0, across=1)):  # bands too many for one area go on in another
+            more, more_shots = review.plan(SET, {**spec, 'shared': {'lights': ['day'], 'tilesets': {'oth01': {'models': ['t_02']}}}}, sets={'oth01': SET}, table=table)
+        self.assertEqual([area['tag'] for area in more], ['tkoth01d', 'tkoth012d', 'tkoth013d'])
+        self.assertEqual([shot['label'] for shot in more_shots if shot['area'] == 'tkoth012d'][0], 'oth01-day-r15-c00-s')
         with self.assertRaisesRegex(ValueError, 'no row of placeables.2da: plc_lamp'):
             review.plan(SET, {**spec, 'shared': {**spec['shared'], 'placeables': {'groups': [{'name': 'small', 'models': ['plc_lamp']}]}}}, sets={'oth01': SET}, table=table)
 

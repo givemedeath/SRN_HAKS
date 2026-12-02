@@ -39,7 +39,7 @@ lists its arguments. They read a tile's ASCII source where the pack ships a comp
 - A `review` grid or shared tileset lays a tile of a group with its whole group, as the Toolset does: a group's model
   can reach over its other tiles' cells (the udp1 hospital's lot spans twelve), and a plain tile laid there instead
   draws its ground through it, which looks like flicker. A row widens to its widest group. A grid too large for one area
-  goes on in `tkg2…`. Each band holds tiles or groups of one height, so each has plain ground on both sides, and a view
+  goes on in `tkg2…`, a shared tileset's in `tk<set>2…`. Each band holds tiles or groups of one height, so each has plain ground on both sides, and a view
   ends where a group would cross its edge. A grid lays every group, also one whose tiles all belong to others.
 - A block's `groups` names a group by `name`; where the set gives several groups one name (tbx78's three `room2x1`),
   the review refuses the name and the spec gives `section` (`GROUP11`) instead.
