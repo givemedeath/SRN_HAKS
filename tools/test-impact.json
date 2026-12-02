@@ -2079,6 +2079,10 @@
       "tools/itemkit/routes.py",
       "tools/itemkit/transfer.py"
     ],
+    "tools/itemkit/burst_sounds.py": [
+      "tools/itemkit/__init__.py",
+      "tools/itemkit/combat_clip_pilot.py"
+    ],
     "tools/itemkit/carrier.py": [
       "tools/headkit/common.py",
       "tools/headkit/native_reader.py"
@@ -2436,6 +2440,11 @@
       "tools/itemkit/autofit.py",
       "tools/itemkit/straightness.py",
       "tools/itemkit/test_straightness.py"
+    ],
+    "tools/itemkit/test_burst_sounds.py": [
+      "tools/itemkit/__init__.py",
+      "tools/itemkit/burst_sounds.py",
+      "tools/itemkit/combat_clip_pilot.py"
     ],
     "tools/itemkit/test_catalog_object.py": [
       "tools/headkit/common.py",
@@ -6652,6 +6661,9 @@
       "srn_body",
       "srn_body_tex"
     ],
+    "tools/itemkit/burst_sounds.py": [
+      "srn_sound"
+    ],
     "tools/itemkit/combat_clip_pilot.py": [
       "srn_2da",
       "srn_armor",
@@ -7182,6 +7194,7 @@
     "tools/itemkit/test_anim_chain_probe.py",
     "tools/itemkit/test_atlas.py",
     "tools/itemkit/test_autofit.py",
+    "tools/itemkit/test_burst_sounds.py",
     "tools/itemkit/test_catalog_object.py",
     "tools/itemkit/test_combat_clip_pilot.py",
     "tools/itemkit/test_conditioning.py",
