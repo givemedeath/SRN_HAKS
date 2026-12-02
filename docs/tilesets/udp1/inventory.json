@@ -2811,7 +2811,7 @@
       ],
       "edge": false
     },
-    "ek_gr_garage_t00": {
+    "ek_gr_garag_t00": {
       "pack": "srn_t_common",
       "form": "compiled",
       "tiles": [
@@ -2819,7 +2819,7 @@
       ],
       "edge": false
     },
-    "ek_gr_garage_t01": {
+    "ek_gr_garag_t01": {
       "pack": "srn_t_common",
       "form": "compiled",
       "tiles": [
@@ -2827,7 +2827,7 @@
       ],
       "edge": false
     },
-    "ek_gr_garage_t02": {
+    "ek_gr_garag_t02": {
       "pack": "srn_t_common",
       "form": "compiled",
       "tiles": [
@@ -2835,7 +2835,7 @@
       ],
       "edge": false
     },
-    "ek_gr_garage_t10": {
+    "ek_gr_garag_t10": {
       "pack": "srn_t_common",
       "form": "compiled",
       "tiles": [
@@ -2843,7 +2843,7 @@
       ],
       "edge": false
     },
-    "ek_gr_garage_t11": {
+    "ek_gr_garag_t11": {
       "pack": "srn_t_common",
       "form": "compiled",
       "tiles": [
@@ -2851,7 +2851,7 @@
       ],
       "edge": false
     },
-    "ek_gr_garage_t12": {
+    "ek_gr_garag_t12": {
       "pack": "srn_t_common",
       "form": "compiled",
       "tiles": [

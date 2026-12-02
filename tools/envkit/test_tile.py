@@ -143,8 +143,8 @@ class TileTests(unittest.TestCase):
             self.assertIn(line, text)
         alone = tile.walk_text('ek_test_t00', walk)
         self.assertTrue(alone.startswith('beginwalkmeshgeom ek_test_t00\nnode aabb ek_test_t00_wm')); self.assertTrue(alone.endswith('endwalkmeshgeom ek_test_t00\n'))
-        with self.assertRaisesRegex(ValueError, 'resref'):
-            tile.model_text('ek_a_name_too_long', [], 'ek_test', 'pavement', [], walk)
+        with self.assertRaisesRegex(ValueError, 'at most 15 characters'):  # a full 16 is a resref, and a tile the Toolset loses
+            tile.model_text('ek_gr_garage_t00', [], 'ek_test', 'pavement', [], walk)
 
     def test_a_halo_card_is_cut_where_it_crosses_into_the_next_tile(self):
         card = [((4.0, 3.0, 1.0), (0.0, 0.5)), ((-2.0, 3.0, 1.0), (0.6, 0.5)), ((-2.0, 3.0, 2.0), (0.6, 0.0)), ((4.0, 3.0, 2.0), (0.0, 0.0))]

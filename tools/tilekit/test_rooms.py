@@ -39,6 +39,12 @@ def made(*props, **more):
 
 
 class Made(unittest.TestCase):
+    def test_a_room_s_tile_model_is_not_named_in_a_full_sixteen_characters(self):
+        # the Toolset, saving an edited area, loses a tile whose model's name is 16 characters long (the Motorpool Garage, 2026-12-02)
+        self.assertEqual(rooms.model_name('srx02', 'liv01', 'u', 0), 'srx02_liv01u_01')
+        with self.assertRaisesRegex(ValueError, 'srx02_livng1u_01: a tile model is named in at most 15'):
+            rooms.model_name('srx02', 'livng1', 'u', 0)
+
     def test_a_room_is_its_shell_stripped_ceiled_and_given_its_pictures(self):
         tiles, told = made(CHAIR); text, wok = tiles['tst_denu_01']; _, root, nodes = geometry.parse(text); named = {node.name: node for node in nodes}
         self.assertEqual(root, 'tst_denu_01'); self.assertEqual(told['left']['tst_denu_01'], ['rug', 'table'])

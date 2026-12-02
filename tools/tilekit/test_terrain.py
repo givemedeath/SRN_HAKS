@@ -132,6 +132,8 @@ class TerrainTests(unittest.TestCase):
                                     ({**COPY, 'models': {'t_t01': 'n_t01', 't_t02': 'ground_x'}}, 'A pack holds ground_x already'),
                                     ({**COPY, 'models': {'t_t01': 'n_t01', 't_t02': 'n_t01'}}, 'more than one model the name n_t01'),
                                     ({**COPY, 'models': {'t_t01': 'n_t01', 't_t02': 'n t02'}}, 'n t02: a model is named by a resref'),
+                                    # a full 16: a tile the Toolset loses on saving its area (the Motorpool Garage, 2026-12-02)
+                                    ({**COPY, 'models': {'t_t01': 'n_t01', 't_t02': 'n_sixteen_lng_02'}}, 'n_sixteen_lng_02: a tile model is named in at most 15'),
                                     ({**COPY, 'textures': {**COPY['textures'], 'Tower_Wal': 'flat_wal'}}, 'renames textures none of its models draws: tower_wal'),
                                     ({key: value for key, value in COPY.items() if key != 'display'}, 'a copy has a `display` name')):
                 with self.assertRaisesRegex(ValueError, message):

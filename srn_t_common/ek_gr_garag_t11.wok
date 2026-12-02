@@ -1,6 +1,6 @@
-beginwalkmeshgeom ek_gr_garage_t11
-node aabb ek_gr_garage_t11_wm
-  parent ek_gr_garage_t11
+beginwalkmeshgeom ek_gr_garag_t11
+node aabb ek_gr_garag_t11_wm
+  parent ek_gr_garag_t11
   position 0.0 0.0 0.0
   orientation 1.0 0.0 0.0 0.0
   wirecolor 0.03 0.03 0.53
@@ -3701,4 +3701,4 @@ node aabb ek_gr_garage_t11_wm
     5.00000 -0.25000 0.37291 5.00000 0.00000 11.50000 753
     4.75000 0.00000 0.37291 5.00000 0.00000 11.50000 755
 endnode
-endwalkmeshgeom ek_gr_garage_t11
+endwalkmeshgeom ek_gr_garag_t11

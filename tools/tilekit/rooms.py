@@ -46,7 +46,7 @@ from pathlib import Path
 
 import numpy as np
 
-from . import ceilings, cuts, detail, effects, geometry, inventory, require, strip, terrain, walls, roomlights
+from . import TILE_MODEL, ceilings, cuts, detail, effects, geometry, inventory, require, strip, terrain, walls, roomlights
 from .unique import unique
 
 VARIANTS = (('u', ''), ('f', ', furnished'))
@@ -132,7 +132,7 @@ def shell_of(spec, set_text):
 
 
 def model_name(prefix, room, variant, index):
-    name = f'{prefix}_{room}{variant}_{index + 1:02d}'; require(len(name) <= 16, f'{name} is no resref'); return name
+    name = f'{prefix}_{room}{variant}_{index + 1:02d}'; require(len(name) <= TILE_MODEL, f'{name}: a tile model is named in at most {TILE_MODEL} characters (tilekit.TILE_MODEL)'); return name
 
 
 def records(rooms, sets, prefix):

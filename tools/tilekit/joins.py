@@ -27,7 +27,7 @@ from pathlib import Path
 
 import numpy as np
 
-from . import geometry, kit, require, roomlights
+from . import TILE_MODEL, geometry, kit, require, roomlights
 
 HALF = 5.0
 ARC = 8  # segments of a corner's quarter circle
@@ -307,7 +307,7 @@ def passage_model(name, north, south):
     """(a passage join's uncompiled model, its walkmesh file) from the two families' baked passage tiles (`bake`), each
     running north to south."""
     from tools.envkit import tile
-    require(len(name) <= 16 and name == name.lower(), 'A tile model name is a lowercase resref: ' + name)
+    require(len(name) <= TILE_MODEL and name == name.lower(), f'A tile model name is a lowercase name of at most {TILE_MODEL} characters: ' + name)
     lines = ['#MAXMODEL ASCII', f'newmodel {name}', f'setsupermodel {name} null', 'classification TILE', 'setanimationscale 1.0',
              f'beginmodelgeom {name}', f'node dummy {name}', '  parent null', 'endnode']
     walk, count = [], 0
@@ -409,7 +409,7 @@ def model(name, shape, city, other):
     """(the join's uncompiled model, its walkmesh file) from the two families' baked tiles (`bake`). The other family's
     side of a road join is ramped (`ramp`)."""
     from tools.envkit import tile
-    require(len(name) <= 16 and name == name.lower(), 'A tile model name is a lowercase resref: ' + name)
+    require(len(name) <= TILE_MODEL and name == name.lower(), f'A tile model name is a lowercase name of at most {TILE_MODEL} characters: ' + name)
     lines = ['#MAXMODEL ASCII', f'newmodel {name}', f'setsupermodel {name} null', 'classification TILE', 'setanimationscale 1.0',
              f'beginmodelgeom {name}', f'node dummy {name}', '  parent null', 'endnode']
     walk, count = [], 0

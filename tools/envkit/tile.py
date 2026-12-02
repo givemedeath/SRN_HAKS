@@ -53,6 +53,8 @@ from pathlib import Path
 
 import numpy as np
 
+from tools.tilekit import TILE_MODEL
+
 from . import convert, game_bytes, require
 
 SIZE = 10.0
@@ -689,7 +691,7 @@ def model_text(name, parts, material, ground, cards, walk, *, lights=(), lamps=(
     it is cut there (`_level_cut`). card_light: each card's light, as `glow.halo` gives it; without it no card is cut. cap: the
     lid drawn at that height only while they are hidden ([(x0, y0, x1, y1)]), so the building is not seen hollow.
     card_bitmaps: the halo picture each card shows, where a group's models each have their own (`material`_h else)."""
-    require(len(name) <= 16 and name == name.lower() and name.replace('_', '').isalnum(), 'A tile model name is a lowercase resref: ' + name)
+    require(len(name) <= TILE_MODEL and name == name.lower() and name.replace('_', '').isalnum(), f'A tile model name is a lowercase name of at most {TILE_MODEL} characters (tilekit.TILE_MODEL): ' + name)
     lines = ['#MAXMODEL ASCII', f'newmodel {name}', f'setsupermodel {name} null', 'classification TILE', 'setanimationscale 1.0',
              f'beginmodelgeom {name}', f'node dummy {name}', '  parent null', 'endnode']
     common = ['  ambient 1 1 1', '  diffuse 1 1 1', '  specular 0 0 0', '  shininess 1', '  render 1', '  shadow 0', '  rotatetexture 0', '  tilefade 0']

@@ -498,7 +498,8 @@
       "tools/armorkit/toolchain.py",
       "tools/envkit/cache.py",
       "tools/envkit/glow.py",
-      "tools/envkit/placeables.py"
+      "tools/envkit/placeables.py",
+      "tools/tilekit/__init__.py"
     ],
     "tools/envkit/glow.py": [
       "tools/envkit/cache.py"
@@ -666,7 +667,8 @@
       "tools/armorkit/__init__.py",
       "tools/armorkit/toolchain.py",
       "tools/envkit/convert.py",
-      "tools/phenotypes/tool_runtime.py"
+      "tools/phenotypes/tool_runtime.py",
+      "tools/tilekit/__init__.py"
     ],
     "tools/envkit/toolset.py": [
       "tools/armorkit/__init__.py",

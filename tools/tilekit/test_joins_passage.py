@@ -96,6 +96,12 @@ class Cutting(unittest.TestCase):
         level = [0.0, float(np.pi)]; met = lambda drawn: [round(hit[0], 6) for hit in joins.rays(joins.section(drawn), (0.0, 1.0), level)]
         self.assertEqual(met(split), [4.5, 4.5]); self.assertEqual(met({WALL: hall[0][WALL]}), [4.5, 4.5])
 
+    def test_a_join_is_not_named_in_a_full_sixteen_characters(self):
+        # the Toolset, saving an edited area, loses a tile whose model's name is 16 characters long (the Motorpool Garage, 2026-12-02)
+        for write in (joins.passage_model, joins.model):
+            with self.assertRaisesRegex(ValueError, 'at most 15 characters: tst_passage_j_01'):
+                write('tst_passage_j_01', None, None, *([None] if write is joins.model else []))
+
     def test_a_join_has_a_main_light_over_each_half(self):
         text, _ = joins.passage_model('tst_jax_01', passage(4.5, 4.0), passage(2.25))
         lines = text.split('\n')
