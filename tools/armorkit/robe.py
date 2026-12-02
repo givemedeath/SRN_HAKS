@@ -25,7 +25,8 @@ import scipy.spatial
 from . import measure, repose, seams
 from .registry import require
 
-BUDGET = {'triangles': 20000, 'texture': 2048}  # the approved workwear trial's 20k (user, 2026-11-27); a jacket is chest and arms in one texture
+BUDGET = {'triangles': 30000, 'texture': 2048}  # jackets, coats and robes (user, 2026-12-02; 20k before, the workwear trial's,
+# 2026-11-27); a jacket is chest and arms in one texture
 LEVELS = 160  # horizontal sections taken through the jacket to find its sleeves
 GIRTH = 0.45  # of the jacket's height: a section curve this long at least, wholly to one side of the middle, is a sleeve
 LEAST = 6  # sections a sleeve is found in at least

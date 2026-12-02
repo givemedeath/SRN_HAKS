@@ -617,8 +617,8 @@ outfit has been seen on the Human male in the client:
    `parts_robe` rows with their hide columns, publication with approval.
 
 2026-11-27, the user at step J2: the jacket is **rebuilt in Armorkit**, not run through `tools/robes`
-(offered: Armorkit prepares and tints it and the robe tools' v10 method rigs it). Its budget is **20,000
-triangles**, as the approved workwear pilot. What v10 taught is kept as the method: the A-pose mesh shipped as
+(offered: Armorkit prepares and tints it and the robe tools' v10 method rigs it). Its budget is **30,000
+triangles** for jackets, coats and robes (user, 2026-12-02; 20,000 before, as the approved workwear pilot). What v10 taught is kept as the method: the A-pose mesh shipped as
 generated, on its own skeleton at the outfit's A-pose joints, weights set in that pose, elbows on the straight
 shoulder-wrist line, a skinned ASCII model (the CLI compiler refuses skin meshes; stock robes ship ASCII).
 
