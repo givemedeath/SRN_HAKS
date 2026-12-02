@@ -16,6 +16,8 @@ from . import placeables, require
 
 KIND = 'srn-placeable-library'
 PATH = 'docs/placeables/library.json'
+WRITTEN = 'docs/placeables/library-written.json'  # the blueprints `envkit library` last wrote, so it can take back one an entry no longer names
+WRITTEN_KIND = 'srn-placeable-library-written'
 TREE = 'docs/placeables/categories.json'  # the branches of the palette the project made, {branch, categories: [{id, name}]}
 KEYS = {'row', 'model', 'name', 'category', 'blueprint'}
 PREFIX = '[mdrn]'  # what the imports' labels start with, as envkit's do with theirs
@@ -42,6 +44,27 @@ def checked(entries):
             require(value not in taken, f'Two entries of the library have the {key} {entry[key]}'); taken.add(value)
     require([entry['row'] for entry in entries] == sorted(entry['row'] for entry in entries), 'The library is in the order of the rows')
     return entries
+
+
+def written(repo):
+    """The blueprints the command last wrote; none before its first run."""
+    path = Path(repo) / WRITTEN
+    if not path.is_file():
+        return []
+    data = json.loads(path.read_text(encoding='utf-8'))
+    require(isinstance(data, dict) and data.get('kind') == WRITTEN_KIND and data.get('schemaVersion') == 1 and isinstance(data.get('blueprints'), list)
+            and all(isinstance(one, str) and placeables.RESREF.fullmatch(one) for one in data['blueprints']), 'Record of written blueprints required: ' + str(path))
+    return data['blueprints']
+
+
+def record(entries):
+    """The record of written blueprints for these entries, as its file holds it."""
+    return json.dumps({'schemaVersion': 1, 'kind': WRITTEN_KIND, 'blueprints': sorted(entry['blueprint'] for entry in entries)}, indent=1) + '\n'
+
+
+def stale(repo, entries):
+    """Blueprints the command wrote that no entry names any more."""
+    return sorted(set(written(repo)) - {entry['blueprint'] for entry in entries})
 
 
 def label(entry):
@@ -95,4 +118,8 @@ def wrong(repo, entries):
             out.append(f'{entry["name"]} stands in category {entry["category"]}, which the tree lacks')
         if f'{entry["blueprint"]}.utp' not in packs[0] or f'{entry["blueprint"]}.utp' in packs[1]:
             out.append(f'{entry["blueprint"]}.utp is not in the placeable pack alone')
+    if sorted(written(repo)) != sorted(entry['blueprint'] for entry in entries):
+        out.append(f'{WRITTEN} does not list the blueprints of the library: run envkit library')
+    named = {f'{entry["blueprint"]}.utp' for entry in entries}
+    out += [f'{one} is in the placeable pack, though no entry names it: add an entry for it or delete it' for one in sorted(name for name in packs[0] if name.endswith('.utp') and name not in named)]
     return out

@@ -10,7 +10,10 @@ Modern Mod's). `python -B -m tools.envkit library --game <game folder>` writes
 - `srn_placeable/placeablepalstd.itp`: the game's own palette, envkit's blueprints and these
 
 A row's number and model never change. Change a name or a category in `library.json` and run the command again. A row
-imported later is named by adding an entry.
+imported later is named by adding an entry. `library-written.json` lists the blueprints the command last wrote: remove
+an entry and the next run deletes its `.utp` from `srn_placeable` (the row and its label stay, as placed objects name
+the row). `srn_placeable` holds the library's blueprints only: the pack test fails while the list and the library
+disagree, and on any `.utp` there that no entry names.
 
 ## Where the names come from
 
