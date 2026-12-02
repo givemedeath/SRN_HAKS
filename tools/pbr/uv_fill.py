@@ -88,7 +88,7 @@ def density(meshes):
     for verts, faces, tverts in meshes:
         for face in faces:
             world = _area(verts, face)
-            if world <= 1e-12 or max(face[4:7]) >= len(tverts):
+            if world <= 1e-12 or len(face) < 7 or max(face[4:7]) >= len(tverts):
                 continue
             a, b, c = (np.array(tverts[index][:2]) for index in face[4:7])
             picture = abs(float((b - a)[0] * (c - a)[1] - (b - a)[1] * (c - a)[0])) / 2
@@ -157,7 +157,7 @@ def _mapped(body, keys):
     if sum(_area(verts, face) for face in faces) <= 1e-12:
         return True
     for face in faces:
-        if max(face[4:7]) >= len(tverts):
+        if len(face) < 7 or max(face[4:7]) >= len(tverts):  # a short line has no texture corners
             continue
         a, b, c = (np.array(tverts[index][:2]) for index in face[4:7])
         if abs(float((b - a)[0] * (c - a)[1] - (b - a)[1] * (c - a)[0])) > 1e-12:
@@ -201,10 +201,13 @@ def _nudged(corners):
     a, b, c = (np.array(corner, dtype=np.float64) for corner in corners)
     if abs(float((b - a)[0] * (c - a)[1] - (b - a)[1] * (c - a)[0])) > 1e-12:
         return [tuple(map(float, corner)) for corner in (a, b, c)]
+    # the client holds coordinates as 32-bit floats: past about 512 a step of ONE_POINT_SPAN is under four float steps
+    # (past 2048, none at all), so the nudge grows to four of them there (unchanged below)
+    span = max(ONE_POINT_SPAN, 4 * float(np.spacing(np.float32(max(abs(float(x)) for x in (*a, *b, *c))))))
     along = b - a if np.linalg.norm(b - a) >= np.linalg.norm(c - a) else c - a
     if np.linalg.norm(along) <= 1e-12:
-        return [(float(a[0]), float(a[1])), (float(a[0]) + ONE_POINT_SPAN, float(a[1])), (float(a[0]), float(a[1]) + ONE_POINT_SPAN)]
-    normal = np.array([-along[1], along[0]]) / np.linalg.norm(along) * ONE_POINT_SPAN
+        return [(float(a[0]), float(a[1])), (float(a[0]) + span, float(a[1])), (float(a[0]), float(a[1]) + span)]
+    normal = np.array([-along[1], along[0]]) / np.linalg.norm(along) * span
     # either way the face winds positively in the picture, as box and pin faces do: one tangent handedness throughout
     if np.linalg.norm(b - a) >= np.linalg.norm(c - a):
         c = c + normal
@@ -215,9 +218,10 @@ def _nudged(corners):
 
 def _rewrite(body, keys, way, point, scale):
     indent = re.match(r'\s*', body[keys['verts']]).group(0); deeper = indent + '  '
-    face_start, face_count, _ = _block(body, keys, 'faces')
+    face_start, face_count, rows = _block(body, keys, 'faces')
+    # checked on the lines as written: _parse keeps eight words, so a longer line would lose its extra ones unseen
+    require(all(len(row) == 8 for row in rows), 'A face line holds three corners, a smoothing group, three texture corners and a material')
     verts, faces, old = _parse(body, keys)
-    require(all(len(face) == 8 for face in faces), 'A face line holds three corners, a smoothing group, three texture corners and a material')
     if not faces or sum(_area(verts, face) for face in faces) <= 1e-12:
         tverts, faces = [(0.0, 0.0)], [face[:4] + [0, 0, 0] + face[7:] for face in faces]
     elif old:  # coordinates on one point or a line: keep every corner's own, nudged to give each face an area
@@ -265,12 +269,15 @@ def main(argv=None):
         sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
         from tools.tilekit import pictures
         point = pin_point(pictures.read(args.picture))
+    done = []  # every model is filled before any is written: a refused one leaves the whole batch as it was
     for model in args.models:
         raw = model.read_bytes(); newline = '\r\n' if b'\r\n' in raw else '\n'
         text = raw.decode('latin-1').replace('\r\n', '\n')  # every byte round-trips: cp1252 leaves five undefined
         result, changed = fill(text, args.texture.lower(), args.way, point)
+        done.append((model, result.replace('\n', newline).encode('latin-1'), changed))
+    for model, data, changed in done:
         if changed:
-            model.write_bytes(result.replace('\n', newline).encode('latin-1'))
+            model.write_bytes(data)
         print(f'{model}: {len(changed)} mesh(es) {args.way}', ', '.join(changed))
 
 

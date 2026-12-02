@@ -168,6 +168,16 @@ endnode
         text, _ = uv_fill.fill(one, 'jr_tube', 'box')
         self.assertEqual(tvert_rows(text, 6)[1], (150.2501, 0.5))
 
+    def test_a_nudge_survives_as_a_32_bit_float(self):
+        for point in [(3000.5, 0.5)] * 3, [(700.25, 0.5), (900.25, 0.5), (900.25, 0.5)]:
+            a, b, c = (np.array(corner, dtype=np.float32) for corner in uv_fill._nudged(point))
+            self.assertGreater(float((b - a)[0] * (c - a)[1] - (b - a)[1] * (c - a)[0]), 0, point)
+
+    def test_a_face_line_with_extra_words_is_refused(self):
+        extra = MODEL.split('node trimesh mapped')[0].replace('    0 1 2  4  0 0 0  0\n', '    0 1 2  4  0 0 0  0  9\n')
+        with self.assertRaisesRegex(ValueError, 'A face line holds'):
+            uv_fill.fill(extra, 'jr_tube', 'box')
+
     def test_a_mesh_the_client_does_not_render_is_left_alone(self):
         hidden = MODEL.split('node trimesh mapped')[0].replace('  bitmap jr_tube\n', '  bitmap jr_tube\n  render 0\n')
         self.assertEqual(uv_fill.fill(hidden, 'jr_tube', 'box'), (hidden, []))
