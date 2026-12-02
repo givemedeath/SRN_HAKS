@@ -248,6 +248,19 @@ def material_problems(path, index, full=(), envkit=False, sized=None, above=None
     return told
 
 
+def _mapped(lines):
+    """Whether some face of a mesh (inventory's word lists) has an area in the picture, by uv_fill's rule: coordinates
+    all on one point or one line give the client no tangents, as none do (review of PR 220). A line that cannot be
+    read counts as unmapped, so the mesh is named rather than the check stopping."""
+    from tools.pbr import uv_fill
+    body = [' '.join(words) for words in lines]
+    keys = {words[0].lower(): k for k, words in enumerate(lines)}
+    try:
+        return uv_fill._mapped(body, keys)
+    except (ValueError, IndexError):
+        return False
+
+
 def model_problems(repo, packs, drawn):
     """({model: [problems]}, compiled count): meshes of the packs' uncompiled models (tile sources for compiled tiles)
     that draw a texture of `drawn` with no texture coordinates. `run` gives every in-scope pack: a model draws a material
@@ -266,8 +279,13 @@ def model_problems(repo, packs, drawn):
                 # A mesh's material is looked up by any of these (compiled.NAMED); `bitmap null` beside a texture0 still draws it.
                 named = {words[key][0].lower() for key in ('bitmap', 'texture0', 'materialname') if words.get(key)} & drawn
                 drawn_faces = words.get('faces') and int(words['faces'][0]) > 0 and (words.get('render') or ['1'])[0] != '0'
-                if named and drawn_faces and not (words.get('tverts') and int(words['tverts'][0]) > 0):
+                if not (named and drawn_faces):
+                    continue
+                if not (words.get('tverts') and int(words['tverts'][0]) > 0):
                     told.setdefault(f'{pack}/{path.name}', []).append(f'{node} draws {sorted(named)[0]} with no texture coordinates')
+                elif not _mapped(lines):
+                    told.setdefault(f'{pack}/{path.name}', []).append(
+                        f'{node} draws {sorted(named)[0]} with its texture coordinates all on one point or line')
     return told, left
 
 

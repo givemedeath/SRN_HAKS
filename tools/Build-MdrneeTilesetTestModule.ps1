@@ -396,5 +396,5 @@ $receiptPath = Join-Path $resolvedOutput 'srn_mdrnee_test.receipt.json'
 $receipt | ConvertTo-Json -Depth 12 | Set-Content -LiteralPath $receiptPath -Encoding utf8NoBOM
 
 Write-Host "Built $modulePath"
-Write-Host "Verified 17 areas, $expectedHakCount HAK declarations, and $($inventory.Count) packed resources."
+Write-Host "Verified $(@($fixture.areas).Count) areas,$expectedHakCount HAK declarations, and $($inventory.Count) packed resources."
 Write-Host "Receipt: $receiptPath"
