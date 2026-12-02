@@ -268,9 +268,9 @@ node and nothing drawn, so the engine has a valid model to load, which a blank `
 
 Client check (2026-12-01, firearm pilot module, `output/firearm-noprj-check`): with a test override setting rows 1
 and 2 to `srn_noprj`, a Troll female Large actor fired the AK-98 at the target repeatedly, with the shots landing (two
-bolts spent and damage logged), and no projectile showed. The user watched it live. **Still open:** row 2 (`bullet`)
-was set the same way but no pistol or SMG was fired on camera, so SR_NWN's client test must show a pistol and an SMG
-shot with no projectile before row 2 counts as checked.
+bolts spent and damage logged), and no projectile showed. The user watched it live. The same actor then fired the Colt
+L36 (row 2, `bullet`) with the camera behind her, the shots landing and damage logged, and the user again saw no
+projectile. The SMGs fire the same bullet row; no SMG was fired on camera.
 
 ### Crossbow sound mute
 
