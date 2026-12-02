@@ -1054,7 +1054,6 @@ def shoulder_weights(bones, matrix):
         matrix[both, t] = whole * np.clip(1.0 - 2.0 * share, 0.0, 1.0)
         matrix[both, b] = whole * np.clip(2.0 * share - 1.0, 0.0, 1.0)
         matrix[both, -1] = whole * (1.0 - np.abs(2.0 * share - 1.0))
-    matrix = limited(matrix)
     used = matrix.max(axis=0) > 0
     return [bone for bone, kept in zip(bones, used) if kept], matrix[:, used]
 
@@ -1089,13 +1088,7 @@ def smooth_shoulders(vertices, faces, bones, matrix, frames):
     for _ in range(SMOOTH_STEPS):
         part[near] = 0.5 * part[near] + 0.5 * (mean @ part)[near]
     matrix[:, columns] = part * (held / np.maximum(part.sum(axis=1), 1e-12))[:, None]
-    return limited(matrix)
-
-
-def limited(matrix):
-    """`matrix` with each vertex's strongest `INFLUENCES` bones kept, rounded as `weights` rounds them: spread over
-    the surface or onto a helper, a vertex may follow more bones than the client takes."""
-    matrix = np.asarray(matrix, float).copy()
+    # spread, a vertex may follow more bones than the client takes: its strongest `INFLUENCES`, rounded as `weights`
     order = np.argsort(-matrix, axis=1, kind='stable')
     matrix[np.arange(len(matrix))[:, None], order[:, INFLUENCES:]] = 0.0
     matrix = np.round(matrix / matrix.sum(axis=1, keepdims=True), DECIMALS)
@@ -1627,11 +1620,8 @@ def rig(vertices, faces, body_pack, body='pmh0', outfit=None, animations=(), say
         plays = animated(body, body_pack, animations)
         frames = {**frames, **coat_rest(frames, {}), **helper_rest(frames)}
         bones, matrix = coat_weights(fitted_vertices, bones, matrix, frames)
-        # smoothed first: smoothed after, the helpers' share was evened back into straight torso-arm blends (6% of
-        # the underarm's weight left on them); after, raising the arms the shirt showed through the front at a
-        # third as many pixels and stretched faces fell a fifth (robe-f61, 2026-12-02)
-        matrix = smooth_shoulders(fitted_vertices, faces, bones, matrix, frames)
         bones, matrix = shoulder_weights(bones, matrix)
+        matrix = smooth_shoulders(fitted_vertices, faces, bones, matrix, frames)
         fitted_vertices, frames = to_arm_rest(fitted_vertices, bones, matrix, frames, arm_rest(nodes, bind))
         record['armRest'] = ARM_REST
         record['coat'] = {'supermodel': plays['supermodel'], 'overlays': sorted(plays['overlays']),
