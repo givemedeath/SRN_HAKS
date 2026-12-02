@@ -168,6 +168,7 @@ def _mapped(body, keys):
 def fill(text, texture, way, point=None):
     """The model text with its meshes that draw `texture` (bitmap, texture0 or materialname) and have no texture
     coordinates given them by `way` ('box', or 'pin' at `point`: (u, v, du, dv)), and the names of the meshes changed."""
+    texture = texture.lower()  # _named lowers what the model says: a caller's `Crate` would match no mesh
     lines = text.split('\n'); nodes = list(_nodes(lines))
     for start, end, keys, name in _nodes(lines, ('animmesh',)):
         body = lines[start:end + 1]  # its animations keep their own copies of the coordinates: changing them is not ours
@@ -183,6 +184,10 @@ def fill(text, texture, way, point=None):
     for start, end, keys, name in nodes:
         out.extend(lines[done:start]); body = lines[start:end + 1]; done = end + 1
         if texture in _named(body, keys) and 'faces' in keys and 'verts' in keys and _drawn(body, keys) and not _mapped(body, keys):
+            # a further channel (a lightmap's tverts1) is read through the faces' own corners unless it has its own
+            # texindices: renumbering the faces would point it past its rows
+            shared = [key for key in ('tverts1', 'tverts2', 'tverts3') if key in keys and 'texindices' + key[-1] not in keys]
+            require(not shared, f'Mesh {name} has {", ".join(shared)} read through its faces\' corners: fill it by hand')
             body = _rewrite(body, keys, way, point, scale); changed.append(name)
         out.extend(body)
     out.extend(lines[done:])
@@ -265,7 +270,8 @@ def main(argv=None):
     args = parser.parse_args(argv)
     point = None
     if args.way == 'pin':
-        require(args.picture is not None, '--way pin needs --picture')
+        if args.picture is None:
+            parser.error('--way pin needs --picture')
         sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
         from tools.tilekit import pictures
         point = pin_point(pictures.read(args.picture))

@@ -158,6 +158,7 @@ A confirmed mistake gets an automatic guard (user rule), recorded here.
 | The companion pack was initially named `srn_placeable_pbr` (17 chars), exceeding NWN's 16-char HAK resref limit (Phase 1, 2026-11-29) | Renamed to `srn_plc_pbr` (11 chars) across `hakbuilder.json`, `tools/`, and all module pack lists; `Test-Repository.ps1` enforces `srn_*` ≤ 16 chars |
 | Review specs and module pack lists kept loading `srn_placeable` without `srn_plc_pbr` (24 lists, found 2026-12-01), so those reviews showed placeables without their materials | `tools/pbr/test_check.py` `PackLists` fails when any `haks` list under `docs/`, a test-module fixture, `tilekit.review.HAKS` or `envkit.toolset.HAKS` loads `srn_placeable` without the companion right above it |
 | Textures were left without a material and not recorded as skipped: 17 for meshes without texture coordinates (Phase 4 counted 39 skips), the rest unexplained (found 2026-12-01) | `tools/pbr/uv_fill.py` gives such meshes coordinates; a texture left out of a phase is listed with its reason under the phase's results |
+| `tools.pbr.check` passed meshes whose coordinates all sat on one point or one line, which give no tangents as none do (992 tile meshes, found by the review of PR 220) | `check.model_problems` uses `uv_fill`'s rule (`_mapped`); `tools/pbr/test_check.py` fails when a mesh with `tverts 1` passes |
 | A picture the user chose to keep (the amber glass) could be replaced by running its phase's spec again (review of PR 220) | `docs/pbr/kept-pictures.json` records it by hash; `tools/pbr/test_check.py` `KeptPictures` fails when it changes |
 | `Test-Repository.ps1` threw a PowerShell strict-mode `.Sum` error on an empty newly registered pack folder (Phase 1, 2026-11-29) | Guarded `$packBytes` with `$files.Count -gt 0` check before calling `Measure-Object -Property Length -Sum` |
 
@@ -237,7 +238,9 @@ This follow-up builds the real surfaces among them and records the rest.
   point (`tverts 1`, or every corner at one texel) counts as having none: each corner keeps its own coordinate, and on
   each face one moves 1e-4 off the point or line they lie on, so the colours they sample stay and its faces have an area for tangents. 42 such meshes in 23
   `srn_placeable` models were repaired this way (`jr_mod_suv`/`mod_suv` roofs, `vos_gundisplay*` glass, car, train,
-  ship and ammo-box parts; review of PR 220). The moved corner always leaves the face winding positively in the
+  ship and ammo-box parts; review of PR 220), and 992 more in 107 tile models once `tools.pbr.check` took the same
+  rule (844 `udp2_w_sid2` posts in `srn_t_udp2`, `dgt04_guard_rail` and `dgt04_chrome`, and parts in `srn_t_common`,
+  `srn_t_udp1`, `srn_t_fcx01`, `srn_t_tfb01`, `srn_t_shp02` and `srn_t_sxs01`; sources recompiled). The moved corner always leaves the face winding positively in the
   picture, as box and pin faces do, and coordinates are written to nine digits so the nudge survives on tiled
   coordinates of 100 or more. `render 0` meshes are left alone, and an `animmesh` that draws the texture without
   coordinates stops the tool: its animations hold their own copies of them. Meshes are found by

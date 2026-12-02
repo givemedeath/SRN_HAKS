@@ -178,6 +178,16 @@ endnode
         with self.assertRaisesRegex(ValueError, 'A face line holds'):
             uv_fill.fill(extra, 'jr_tube', 'box')
 
+    def test_a_second_channel_read_through_the_faces_is_refused(self):
+        lit = MODEL.split('node trimesh mapped')[0].replace('    2 3 0  4  0 0 0  0\n', '    2 3 0  4  0 0 0  0\n  tverts1 1\n    0.2 0.2 0\n')
+        with self.assertRaisesRegex(ValueError, 'Mesh plain has tverts1'):
+            uv_fill.fill(lit, 'jr_tube', 'box')
+        own = lit.replace('  tverts1 1\n', '  texindices1 2\n    0 0 0\n    0 0 0\n  tverts1 1\n')
+        self.assertEqual(uv_fill.fill(own, 'jr_tube', 'box')[1], ['plain'])
+
+    def test_the_texture_is_matched_whatever_its_case(self):
+        self.assertEqual(uv_fill.fill(MODEL, 'JR_Tube', 'box')[1], uv_fill.fill(MODEL, 'jr_tube', 'box')[1])
+
     def test_a_mesh_the_client_does_not_render_is_left_alone(self):
         hidden = MODEL.split('node trimesh mapped')[0].replace('  bitmap jr_tube\n', '  bitmap jr_tube\n  render 0\n')
         self.assertEqual(uv_fill.fill(hidden, 'jr_tube', 'box'), (hidden, []))
