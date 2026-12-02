@@ -55,7 +55,7 @@ def read_set(text):
                                   'doors': int(keys.get('Doors', '0') or 0)})
         elif re.fullmatch(r'GROUP\d+', name):
             told['groups'].append({'name': keys.get('Name', ''),
-                                   'tiles': [int(value) for key, value in keys.items() if re.fullmatch(r'Tile\d+', key) and value.lstrip('-').isdigit()]})
+                                   'tiles': [int(value) for key, value in keys.items() if re.fullmatch(r'Tile\d+', key) and re.fullmatch(r'-?\d+', value.strip())]})  # '--5' or '²' is no tile
     require(told['tiles'], 'The set file names no tile')
     return told
 
