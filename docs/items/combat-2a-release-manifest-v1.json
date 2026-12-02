@@ -10,7 +10,7 @@
     "projectileTarget": "sling (SR_NWN decisions D376-D378)"
   },
   "authorities": {
-    "docs/items/approved-weapons-v1.json": "9fb58f1ee6ec78e8181378e5ebb04d66c74aa8fc61c934a7370b6ce65d9d2044",
+    "docs/items/approved-weapons-v1.json": "d758ce2a71b698fcf8486d1c9606c81c438960668c9b29959800beaa97626b64",
     "docs/items/approved-weapon-waves-release-validation.json": "59a0f96a99adb64098542f35d195d59157d3bec8eebc3d9f04bdfbea6663e761",
     "docs/items/firearm-grip-standard-v1.json": "e9fb2841225d3903fa01d4017875d2ddc87bac100a56be67ca54ced37ef79cd2",
     "docs/items/weapon-grip-standard-v1.json": "8d30d19ec7beb24ffc91946f1462148bce729becb391703815dcdc4b6a52f988",
@@ -10196,6 +10196,20 @@
       "pbrMaterial": true
     },
     {
+      "path": "srn_weapon/srn_noprj.mdl",
+      "resRef": "srn_noprj",
+      "type": "mdl",
+      "resourceType": 2002,
+      "bytes": 401,
+      "sha256": "f6458783d9908c9a0b558f8f9bc4486dbd063e865a37724e251b756651cb57ac",
+      "pack": "srn_weapon",
+      "item": "firearm-effects",
+      "publicationSha256Match": true,
+      "sourceArchive": null,
+      "textureRefs": [],
+      "invisiblePart": true
+    },
+    {
       "path": "srn_weapon/srnfx_casing.dds",
       "resRef": "srnfx_casing",
       "type": "dds",
@@ -13952,6 +13966,7 @@
       "srn_weapon/srf91fc563_08_n.dds",
       "srn_weapon/srf91fc563_08_r.dds",
       "srn_weapon/srf91fc563_08_s.dds",
+      "srn_weapon/srn_noprj.mdl",
       "srn_weapon/srnfx_casing.dds",
       "srn_weapon/srnfx_casing.mtr",
       "srn_weapon/srnfx_casing.tga",
