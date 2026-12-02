@@ -1059,7 +1059,8 @@ def shoulder_weights(bones, matrix):
 
 
 SMOOTH_REACH = 0.30  # metres about each shoulder joint whose weights `smooth_shoulders` evens over the surface
-SMOOTH_STEPS = 40  # and how many times, each half toward the neighbours' mean: the street jacket's upper sleeve went
+SMOOTH_STEPS = 200  # (40 before the sleeves were parted: at 200 the faces turned over raising the arms fell a fifth, robe-f60)
+# and how many times, each half toward the neighbours' mean: the street jacket's upper sleeve went
 # from all torso to all arm between neighbours and broke into shards as the arm moved; smoothed, the stretched
 # faces halved or better reaching forward, talking and slashing, with no change standing (robe-f25, 2026-12-01)
 SMOOTH_BONES = ('torso_g', 'neck_g', 'lbicep_g', 'rbicep_g', 'lforearm_g', 'rforearm_g', *HELPERS)
