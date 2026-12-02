@@ -33,6 +33,7 @@ Nothing plays these resources yet. SRN_HAKS supplies them, and SR_NWN owns the f
 | `srn_weapon` | `wbwsl_b_051`, `wbwsl_b_052`, `wbwsl_b_065`, `wbwsl_m_023`, `wbwxh_t_015` | New in 1.5.0: muzzle flash and casing emitters with their clips (Colt L36 both colours, Ares Predator IV, Ingram, AK-98). 1.9.0 adds the burst clips |
 | `srn_weapon` | `wbwsl_b_076`, `wbwsl_b_077`, `wbwsl_m_038`, `wbwxh_t_017`, `wbwxh_t_018` | Firearm wave 1 (Fichetti, Pulsar, MP-5 TX, AK-97, Defiance), published with effects. 1.9.0 adds the burst clips to all but the Defiance |
 | `srn_weapon` | `srnfx_casing.tga` | New in 1.5.0: tumbling casing sheet |
+| `srn_weapon` | `srn_noprj.mdl`, an invisible projectile model (one dummy node) | Added 2026-12-01 for `ammunitiontypes.2da` firearm rows, see [No projectile models](#no-projectile-models) |
 | `srn_sound` | 17 WAVs, plus 14 burst WAVs, listed under Sounds | WAVs new in 1.4.0, burst WAVs added 2026-12-01. No 2DA row references them |
 
 - SHA-256: `a_ba_custom.mdl` `a0083e21c326f4407ff48af9de0cc30bd64b4709a9ac1957532421663971c506` (5,071,558 bytes ASCII,
@@ -255,6 +256,21 @@ rebuild.
   sound started at the native shot, as `ShotSound` is, lags the flashes by that difference; for the 10-round bursts
   that is about half a second. How to start the sound in time is SR_NWN's call.
 - None of these has been heard in the client.
+
+### No projectile models
+
+Guns show their own muzzle flash, casing and sound, so no bullet or bolt model should fly from them. Point `Model`
+at `srn_noprj` on every `ammunitiontypes.2da` row a firearm can fire. Today that is row 1 (`bolt`) and row 2
+(`bullet`), any burst-sound rows you add, and the elemental bolt and bullet rows (7, 8, 13, 14, 19, 20, 25, 26, 31,
+32) if a gun's ammunition can carry elemental damage. Those rows have glowing models of their own (`WAmBo_fx*`,
+`WAmBu_fx*`). Leave the arrow, dart, shuriken and throwing-axe rows alone. `srn_noprj` is a model with a single dummy
+node and nothing drawn, so the engine has a valid model to load, which a blank `****` might not give it.
+
+Client check (2026-12-01, firearm pilot module, `output/firearm-noprj-check`): with a test override setting rows 1
+and 2 to `srn_noprj`, a Troll female Large actor fired the AK-98 at the target repeatedly, with the shots landing (two
+bolts spent and damage logged), and no projectile showed. The user watched it live. **Still open:** row 2 (`bullet`)
+was set the same way but no pistol or SMG was fired on camera, so SR_NWN's client test must show a pistol and an SMG
+shot with no projectile before row 2 counts as checked.
 
 ### Crossbow sound mute
 
