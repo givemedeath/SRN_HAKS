@@ -75,7 +75,8 @@ def burst(shot, rate, times, seed):
     """The shot laid at each round time; the first round's onset stays where it is in the single shot."""
     rng = np.random.default_rng(seed)
     start = onset(shot)
-    length = start + int(round(times[-1] * rate)) + int(len(shot) * (1 + PITCH)) + 1
+    # Room for the longest voice: a round pitched down by PITCH lasts len / (1 - PITCH) samples.
+    length = start + int(round(times[-1] * rate)) + int(len(shot) / (1 - PITCH)) + 2
     mix = np.zeros(length)
     for index, time in enumerate(times):
         ratio = 1. if index == 0 else 1. + rng.uniform(-PITCH, PITCH)
@@ -94,6 +95,8 @@ def burst(shot, rate, times, seed):
         offset = voice_start + int(round(time * rate))
         mix[offset:offset + len(voice)] += voice
     last = np.flatnonzero(np.abs(mix) >= 1. / 256.)
+    if not len(last):
+        raise ValueError('the single shot is silent')
     peak = np.abs(shot).max()
     return np.clip(mix[:last[-1] + 1], -peak, peak)
 
@@ -103,7 +106,10 @@ def build():
     for name, (base, stem) in SOUNDS.items():
         shot, rate = read(PACK / f'{base}.wav')
         seed = int.from_bytes(hashlib.sha256(name.encode()).digest()[:4], 'little')
-        built[name] = encode(burst(shot, rate, rounds(stem), seed), rate)
+        try:
+            built[name] = encode(burst(shot, rate, rounds(stem), seed), rate)
+        except ValueError as error:
+            raise ValueError(f'{name} from {base}.wav: {error}') from None
     return built
 
 
@@ -111,18 +117,25 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument('--check', action='store_true', help='compare with the shipped WAVs instead of writing')
     args = parser.parse_args(argv)
-    stale = []
-    for name, data in build().items():
+    built = build()
+    # Burst WAVs in the pack that SOUNDS no longer names would still ship.
+    stale = sorted(path.stem for pattern in ('fire_*_b3.wav', 'fire_*_b10.wav', 'fire_*_d3.wav')
+                   for path in PACK.glob(pattern) if path.stem not in built)
+    if stale and not args.check:
+        print('not built by this script, remove from srn_sound: ' + ', '.join(stale))
+        return 1
+    for name, data in built.items():
         path = PACK / f'{name}.wav'
         if args.check:
             if not path.exists() or path.read_bytes() != data:
                 stale.append(name)
             continue
         path.write_bytes(data)
-        frames = (len(data) - 44)
-        print(f'{name}.wav  {frames / 22050:.2f} s  {hashlib.sha256(data).hexdigest()}')
+        with wave.open(io.BytesIO(data)) as written:
+            seconds = written.getnframes() / written.getframerate()
+        print(f'{name}.wav  {seconds:.2f} s  {hashlib.sha256(data).hexdigest()}')
     if stale:
-        print('stale or missing: ' + ', '.join(stale))
+        print('stale, missing or unlisted: ' + ', '.join(stale))
         return 1
     return 0
 

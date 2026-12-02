@@ -1,4 +1,5 @@
 import unittest
+import unittest.mock
 import wave
 
 import numpy as np
@@ -35,6 +36,22 @@ class BurstSounds(unittest.TestCase):
                 window = burst[start + int(time * rate):start + int(end * rate)]
                 self.assertGreater(np.abs(window).max(), .85 * np.abs(shot).max(), (name, time))
 
+
+    def test_rounds_pitched_all_the_way_down_still_fit(self):
+        class Lowest:
+            def __init__(self, seed):
+                pass
+
+            def uniform(self, low, high):
+                return low
+
+        shot, rate = sounds.read(sounds.PACK / 'fire_hvy_pistol.wav')
+        with unittest.mock.patch.object(sounds.np.random, 'default_rng', Lowest):
+            self.assertGreater(len(sounds.burst(shot, rate, sounds.rounds('fire_rflt'), 0)), len(shot))
+
+    def test_a_silent_shot_is_named_not_an_index_error(self):
+        with self.assertRaisesRegex(ValueError, 'silent'):
+            sounds.burst(np.zeros(100), 22050, [0., .06], 0)
 
 if __name__ == '__main__':
     unittest.main()
