@@ -58,6 +58,7 @@
    },
    {
     "name": "room2x1",
+    "section": "GROUP11",
     "at": [
      11,
      1

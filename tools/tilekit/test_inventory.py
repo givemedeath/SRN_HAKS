@@ -140,6 +140,7 @@ class InventoryTests(unittest.TestCase):
         self.assertEqual([(tile['number'], tile['model'], tile['doors']) for tile in laid['tiles']], [(0, 'tst01_a01_01', 0), (1, 'tst01_b01_01', 1), (2, 'ek_new', 0)])
         self.assertEqual((laid['tiles'][1]['corners'], laid['tiles'][0]['crossers']), (['Tower', 'Ground', 'Ground', 'Ground'], ['', 'Fence', '', '']))
         self.assertEqual(laid['groups'], [{'name': 'Yard', 'tiles': [0, 1]}])  # a door's section is no tile, Rows and Columns are no tile numbers
+        self.assertEqual(inventory.read_set(SET + '[GROUP9]\nName=Odd\nTile0=--5\nTile1=²\nTile2= 1\n')['groups'][-1], {'name': 'Odd', 'tiles': [1]})  # no crash on '--5'
         self.assertEqual(inventory.edge_models(EDGE), (['stock_z02_01', 'tst01_a01_01', 'tst01_z01_01'], 3))
         self.assertEqual(inventory.edge_models(EDGE.replace('\n', '\nDEFAULT: ****\n', 1)), inventory.edge_models(EDGE))  # a table that states its default
         with self.assertRaisesRegex(ValueError, 'names no tile'):
