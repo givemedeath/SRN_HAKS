@@ -2048,6 +2048,16 @@
       "note": "Shared casing sprite sheet for the firearm effect emitters; redrawn from the old SR mod Combat Override System sheet."
     },
     {
+      "item": "firearm-effects",
+      "sourceArchive": null,
+      "sourceResource": null,
+      "path": "srn_weapon/srn_noprj.mdl",
+      "sha256": "f6458783d9908c9a0b558f8f9bc4486dbd063e865a37724e251b756651cb57ac",
+      "bytes": 401,
+      "resourceType": 2002,
+      "note": "Invisible projectile model (one dummy node) for the firearm rows of ammunitiontypes.2da, so no bullet or bolt flies from a gun (user request 2026-12-01)."
+    },
+    {
       "item": "sr4-ceramic-knife-7f77d5dd6c",
       "sourceArchive": "srd6342080h.hak",
       "sourceResource": "iwswdg_b_111.tga",

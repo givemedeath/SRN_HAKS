@@ -1,0 +1,12 @@
+# Invisible projectile for firearms: a single dummy, nothing drawn.
+# Firearm rows of ammunitiontypes.2da point Model here so no bullet or bolt flies; the gun's own flash and casing remain.
+newmodel srn_noprj
+setsupermodel srn_noprj NULL
+classification ITEM
+setanimationscale 1
+beginmodelgeom srn_noprj
+node dummy srn_noprj
+  parent NULL
+endnode
+endmodelgeom srn_noprj
+donemodel srn_noprj

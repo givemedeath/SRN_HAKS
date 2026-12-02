@@ -97,6 +97,7 @@
   "tools/itemkit/test_anim_chain_probe.py": 0.1,
   "tools/itemkit/test_atlas.py": 2.0,
   "tools/itemkit/test_autofit.py": 3.1,
+  "tools/itemkit/test_burst_sounds.py": 0.133,
   "tools/itemkit/test_catalog_object.py": 0.427,
   "tools/itemkit/test_combat_clip_pilot.py": 0.2,
   "tools/itemkit/test_conditioning.py": 0.13,
