@@ -17,7 +17,7 @@ import tempfile
 from collections import Counter
 from pathlib import Path
 
-from . import inventory, require
+from . import TILE_MODEL, inventory, require
 from .apply import MADE_FROM, MODELS, TABLES
 from .compiled import source as source_of
 
@@ -232,6 +232,7 @@ def copy(repo, spec, folder, *, gff=None, source='tilekit terrain'):
         require(set(edges) <= ours, f'{one["terrain"]}: no edge row of {one["from"]} lays ' + ', '.join(sorted(set(edges) - ours)))
         for old, new, walked in [(old, new, True) for old, new in one['models'].items()] + [(old, new, False) for old, new in edges.items()]:
             require(re.fullmatch(r'[a-z0-9_]{1,16}', new), f'{new}: a model is named by a resref of at most 16 lowercase letters, digits and underscores')
+            require(not walked or len(new) <= TILE_MODEL, f'{new}: a tile model is named in at most {TILE_MODEL} characters (tilekit.TILE_MODEL)')
             home = next((pack for pack in homes if (pack, f'{old.lower()}.mdl') in held), None); require(home, f'No pack holds {old}.mdl')
             require(f'{new}.mdl' not in taken and f'{new}.wok' not in taken, f'A pack holds {new} already')
             data = source_of(repo, held[(home, f'{old.lower()}.mdl')]).read_bytes(); require(not inventory.compiled(data), f'{old} is compiled: its names cannot be changed here')

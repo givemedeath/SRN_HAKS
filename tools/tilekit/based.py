@@ -14,7 +14,7 @@ import subprocess
 import tempfile
 from pathlib import Path
 
-from . import inventory, require
+from . import TILE_MODEL, inventory, require
 
 RESREF = 16
 TOKEN = re.compile(r'[A-Za-z0-9_]+')
@@ -23,13 +23,13 @@ TOKEN = re.compile(r'[A-Za-z0-9_]+')
 def names(set_text, edge_text, old, new):
     """{old model, lower case: its copy's name} of every model the set and its edge table name that is the set's own
     (begins with `old_`). The copy's name is `new` in place of `old`."""
-    found = {tile['model'].lower() for tile in inventory.read_set(set_text)['tiles']}
+    tiles = {tile['model'].lower() for tile in inventory.read_set(set_text)['tiles']}; found = set(tiles)
     rows = [line.split() for line in edge_text.replace('\r', '').split('\n')[3:] if line.strip()]
     found |= {row[-1].lower() for row in rows if len(row) > 1}
     prefix = old.lower() + '_'
     mapped = {name: new.lower() + name[len(old):] for name in sorted(found) if name.startswith(prefix)}
-    long = [one for one in mapped.values() if len(one) > RESREF]
-    require(not long, 'Copies named past 16 characters: ' + ', '.join(long))
+    long = [new for name, new in mapped.items() if len(new) > (TILE_MODEL if name in tiles else RESREF)]  # an edge model is no tile of an area
+    require(not long, f'Copies named past 16 characters, or tile models past {TILE_MODEL} (tilekit.TILE_MODEL): ' + ', '.join(long))
     return mapped
 
 

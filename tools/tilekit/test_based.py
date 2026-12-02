@@ -14,6 +14,9 @@ class Copy(unittest.TestCase):
         self.assertEqual(mapped, {'tib01_a01_01': 'sxc01_a01_01', 'tib01_z02_01': 'sxc01_z02_01'})
         with self.assertRaisesRegex(ValueError, '16 characters'):
             based.names(SET, EDGE, 'tib01', 'a_long_new_name')
+        # a tile model of a full 16 is lost by the Toolset on saving its area (the Motorpool Garage, 2026-12-02); an edge model may be 16
+        with self.assertRaisesRegex(ValueError, 'tile models past 15.*: sxcrypt01_a01_01$'):
+            based.names(SET, EDGE, 'tib01', 'sxcrypt01')
 
     def test_a_model_and_its_nodes_are_named_anew_and_textures_left(self):  # the main lights are found by the model's name
         mapped = {'tib01_a01_01': 'sxc01_a01_01'}

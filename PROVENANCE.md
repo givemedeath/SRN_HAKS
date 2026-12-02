@@ -1212,7 +1212,9 @@ full 16 characters. The Toolset (v89.8193.37), saving an edited area, turned eve
 tile (found in a SRN_SPRAWLER export, and not seen with the same models under 15-character names). The group, its
 models, walkmeshes, area-map pictures, materials and maps are now named `ek_gr_garag`; the names inside the compiled
 models, walkmeshes and materials, the set files and the palettes were rewritten to match, and nothing else of them
-changed. No tile or group number changed. Checked in the Toolset the same day from the rebuilt packs, in the city set
+changed. No tile or group number changed. A project that scripts the garage's lights takes its material names from
+the catalog's `lights` again: `ek_gr_garag`, `ek_gr_garag_o`, `ek_gr_garag_i` and `ek_gr_garag_h`, where they were
+`ek_gr_garage` and on (`docs/envkit/lights.md`). Checked in the Toolset the same day from the rebuilt packs, in the city set
 (`srx01`): the group was painted from the palette and saved whole with its door; the saved module was opened again,
 a placeable was added to the area and it was saved again, and its six tiles were still 534 to 539.
 
