@@ -43,13 +43,15 @@ if ($duplicates.Count -gt 0) { throw "Duplicate area resrefs: $($duplicates.Name
 $registered = Get-Content -LiteralPath (Join-Path $repositoryRoot 'hakbuilder.json') -Raw | ConvertFrom-Json -Depth 32
 $registeredNames = @($registered.HakList.Name)
 $fixtureHakNames = @($fixture.haks)
-# The fixture is MDRNEE-only: its HAKs lead the registry, and packs registered after them stay out of the module.
-$sameHakOrder = $fixtureHakNames.Count -le $registeredNames.Count
-for ($i = 0; $sameHakOrder -and $i -lt $fixtureHakNames.Count; $i++) {
-    $sameHakOrder = $registeredNames[$i] -ceq $fixtureHakNames[$i]
-}
-if (-not $sameHakOrder) {
-    throw 'Fixture HAK declarations must be the leading entries of hakbuilder.json, in order.'
+# The fixture's HAKs are registered packs in the registry's order. It may leave packs out: the registry has gained
+# packs between them (srn_t_sxc01, srn_t_srx01, ...) that this MDRNEE module does not load (review of PR 220).
+$position = 0
+foreach ($name in $fixtureHakNames) {
+    while ($position -lt $registeredNames.Count -and $registeredNames[$position] -cne $name) { $position++ }
+    if ($position -ge $registeredNames.Count) {
+        throw "Fixture HAK '$name' is not registered in hakbuilder.json, or is listed out of the registry's order."
+    }
+    $position++
 }
 if ([IO.Path]::GetFileNameWithoutExtension([string]$fixture.outputFile) -cne [string]$fixture.moduleResRef) {
     throw 'Fixture outputFile must use moduleResRef as its filename.'
@@ -381,7 +383,7 @@ $receipt = [ordered]@{
         size = $moduleFile.Length
         sha256 = (Get-FileHash -LiteralPath $modulePath -Algorithm SHA256).Hash.ToLowerInvariant()
         resourceCount = $inventory.Count
-        areaCount = 18
+        areaCount = @($fixture.areas).Count
         hakCount = $expectedHakCount
         customTlk = [string]$fixture.customTlk
         entryArea = $entryArea

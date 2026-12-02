@@ -2770,10 +2770,12 @@
     ],
     "tools/pbr/test_check.py": [
       "hakbuilder.json",
+      "tools/envkit/toolset.py",
       "tools/pbr/__init__.py",
       "tools/pbr/check.py",
       "tools/tilekit/__init__.py",
-      "tools/tilekit/pictures.py"
+      "tools/tilekit/pictures.py",
+      "tools/tilekit/review.py"
     ],
     "tools/pbr/test_inventory.py": [
       "tools/pbr/__init__.py",
@@ -2782,6 +2784,14 @@
     "tools/pbr/test_tangent_probe.py": [
       "tools/pbr/__init__.py",
       "tools/pbr/tangent_probe.py"
+    ],
+    "tools/pbr/test_uv_fill.py": [
+      "tools/pbr/__init__.py",
+      "tools/pbr/uv_fill.py"
+    ],
+    "tools/pbr/uv_fill.py": [
+      "tools/tilekit/__init__.py",
+      "tools/tilekit/pictures.py"
     ],
     "tools/phenomorpher/finalize_runtime.py": [
       "tools/phenotypes/finalize_shared_tool_migration.py",
@@ -6589,6 +6599,7 @@
       "srn_door",
       "srn_envprop",
       "srn_placeable",
+      "srn_plc_pbr",
       "srn_t_common",
       "srn_t_dgt04",
       "srn_t_fcx01",
@@ -7218,6 +7229,7 @@
     "tools/pbr/test_check.py",
     "tools/pbr/test_inventory.py",
     "tools/pbr/test_tangent_probe.py",
+    "tools/pbr/test_uv_fill.py",
     "tools/phenomorpher/phenomorpher/engine/test_anim_library.py",
     "tools/phenomorpher/phenomorpher/engine/test_body_sweep.py",
     "tools/phenomorpher/phenomorpher/engine/test_check_connector_surfaces_v15.py",

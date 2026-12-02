@@ -119,24 +119,31 @@ built into `srn_weapon` itself (the pack has room). The spec is part of that wea
 client review. Folding this into `itemkit publish` waits for Phase 5, so no pinned itemkit code changes while
 weapon jobs run. Older weapons are done in Phase 5.
 
-## Known issues after Phase 0
+## Known issues
 
-- A companion DDS hides later edits to its base TGA until it is rebuilt. `tools.pbr.check` catches it once the
-  companion's build records its bases (`record_bases`).
-- De-lighting cannot tell baked shading from dark paint; strength 0.6 was tried on a few textures only. Set it per
-  family in the pilot.
-- The 35% blend of guessed detail into baked normals is untuned. Compare blends in the pilot's client views.
-- A `baked` texture cannot yet also be `redrawn`, `doubled` or `wrap: rows`: the bake reads the old picture, so its
-  relief would not line up with the colour drawn over it. `tilekit` refuses the pair until a family needs it.
-- Baking runs one ComfyUI job at a time on the shared GPU. Keep the baked tier to surfaces players stand next to.
-- Under grazing night light, baked relief still raises some painted edges (the parachute's camouflage). Check the
-  de-light strength and baked-detail blend against night views in the pilot.
-- The inventory finds a compiled model's textures by scanning for known names, so a texture reached through a
-  supermodel or `.txi` can be missed. Sizes are estimates; each family's build check measures the real pack.
-- 131 textures used by project models are stock names and stay flat (24 on doors).
-- `srn_plc_pbr` and its `Overlays` entry are not registered yet; the overlay check has only run with none
-  declared.
-- No frame-time or texture-memory numbers yet: the pilot records the baseline.
+Updated 2026-12-01, after Phase 5 and the follow-up below. The Phase 0 list it replaces is in git history.
+
+- A companion DDS hides later edits to its base picture until it is rebuilt. `tools.pbr.check` catches it from
+  `sources/srn_plc_pbr/bases.json`, which every companion build records (`check.record_bases`).
+- De-lighting cannot tell baked shading from dark paint. Phase 1 built de-light 0.4/0.6/0.8 and baked-detail
+  0.2/0.35/0.5 variants and kept 0.6 and 0.35; every later family used those, except doors (detail 0.25-0.35) and
+  weapons (de-light 0.4). No family has its own setting.
+- A `baked` texture cannot also be `redrawn`, `doubled` or `wrap: rows` (`tilekit` refuses the pair).
+- Baking runs one ComfyUI job at a time on the shared GPU.
+- The inventory finds a compiled model's textures by scanning for known names. A name that is also a map stem
+  (`1_n`, `1_r`, `1_s`) or a common word (`default`) shows up as a texture to do; those are not textures. A texture
+  reached only through a supermodel or a `.txi` can be missed.
+- Stock texture names used by project models stay flat (decided per texture).
+- The texture-memory gate was measured in Phase 1 as the size of the loaded HAK files. Re-measured after the
+  follow-up (2026-12-01): every texture the srx01 set can draw, with its maps, is about 0.83 GiB on the GPU (418 MiB
+  colour, 434 MiB maps, compressed sizes as stored), well under 3 GB.
+- Phase 1 replaced the shared `glass` picture (`srn_door/glass.dds`, drawn by about 189 models: doors, tiles and
+  placeables) with plain white at 64% opacity. The user chose the amber textured glass back (2026-12-01): the picture
+  is restored from `1bb5e1384`; its material, TXI and maps stay. `docs/pbr/kept-pictures.json` holds its hash, and
+  a test fails if a spec run puts another picture in its place.
+- Weapons: each published TGA in `srn_weapon` has a de-lit DDS of the same name, which the game draws instead (a
+  mean change of 2-5 of 255 levels). The TGAs and their hashes are unchanged. The user kept the DDS (2026-12-01).
+- Reviews in Phase 4 were per batch (10 shots for each of 4A, 4B-4E and 4F-4G), not per family as the Phases list asks.
 - Itemkit writes no materials (see New weapons).
 
 ## Guards
@@ -149,6 +156,9 @@ A confirmed mistake gets an automatic guard (user rule), recorded here.
 | The compiled-tile digest reads the companion's materials, but the tile reviews did not load the companion | `tilekit.review.HAKS` lists `srn_plc_pbr` above `srn_placeable`, loaded once `hakbuilder.json` registers it; a test fails when a pack of `compiled.BORROW` is missing from the reviews |
 | An interrupted bake or enlargement left a picture without its record, which the next run refused | Both write the record first and the picture last by a rename (`material.kept_last`); a record alone is made again |
 | The companion pack was initially named `srn_placeable_pbr` (17 chars), exceeding NWN's 16-char HAK resref limit (Phase 1, 2026-11-29) | Renamed to `srn_plc_pbr` (11 chars) across `hakbuilder.json`, `tools/`, and all module pack lists; `Test-Repository.ps1` enforces `srn_*` ≤ 16 chars |
+| Review specs and module pack lists kept loading `srn_placeable` without `srn_plc_pbr` (24 lists, found 2026-12-01), so those reviews showed placeables without their materials | `tools/pbr/test_check.py` `PackLists` fails when any `haks` list under `docs/`, a test-module fixture, `tilekit.review.HAKS` or `envkit.toolset.HAKS` loads `srn_placeable` without the companion right above it |
+| Textures were left without a material and not recorded as skipped: 17 for meshes without texture coordinates (Phase 4 counted 39 skips), the rest unexplained (found 2026-12-01) | `tools/pbr/uv_fill.py` gives such meshes coordinates; a texture left out of a phase is listed with its reason under the phase's results |
+| A picture the user chose to keep (the amber glass) could be replaced by running its phase's spec again (review of PR 220) | `docs/pbr/kept-pictures.json` records it by hash; `tools/pbr/test_check.py` `KeptPictures` fails when it changes |
 | `Test-Repository.ps1` threw a PowerShell strict-mode `.Sum` error on an empty newly registered pack folder (Phase 1, 2026-11-29) | Guarded `$packBytes` with `$files.Count -gt 0` check before calling `Measure-Object -Property Length -Sum` |
 
 ## Phase 1 pilot results (user-approved 2026-11-29)
@@ -208,6 +218,77 @@ A confirmed mistake gets an automatic guard (user rule), recorded here.
 - **Doors (`srn_door`, `docs/pbr/phase5-doors-materials.json`, `before: 65297e6fc`)**: Built **68** new PBR materials (**64** MoGe-2 baked via `tilekit bake` with `delight: 0.6` and `bakedDetail: 0.25–0.35`, plus **4** upscale for `chrome` and 3 alpha grates `gg-msc-fence`, `sjm02_grate`, `vmr01_i_fen01`; 2 solid-black skips `gg_black`, `tin01_black`; 3 glowing sci-fi doors `00cract1`, `jud_door02`, `vmp_door01`), bringing `srn_door/` to **90** total materials. Day/night client review of 8 hero doors (`output/pbr/phase5/review-doors`, 8 shots) approved by user.
 - **Weapons (`srn_weapon`, `docs/pbr/phase5-weapons-materials.json`, `before: 65297e6fc`)**: Built **48** new PBR materials (**47** MoGe-2 baked with `delight: 0.4` and `bakedDetail: 0.35`, plus **1** upscale for `srnfx_casing`; 149 `i*` 2D inventory icons excluded). Original hash-pinned published `.tga` files remain untouched in `srn_weapon/` for `docs/items/approved-weapons-v1.json`, and `tools/combat_release_manifest.py` + `docs/items/combat-2a-release-manifest-v1.{json,md}` were updated to track derived weapon PBR materials alongside published textures. Interactive showroom review (`test-modules/weapon-waves` / `sw_weapon_w2`) approved by user on 2026-11-30.
 - **Recompilation & verification**: Ran `tilekit compile` (`51` borrowed tiles + `sources/compiled.json` refreshed; `tilekit compile --check`: 0 problems), `tools.pbr.check --pack srn_door --pack srn_weapon` (`138 materials in 2 packs, 0 problems, 0 notes`), `Test-Repository.ps1 -SkipBuild` passed (36 packs), unit tests (`test_compiled`, `test_check`: 33/33; `test_combat_release_manifest`: 18/18), `tools/ci_scope.py --check-catalog` passed, and built HAKs well under the 1,900 MiB ceiling (`srn_door.hak`: `50.51 MiB`, `srn_weapon.hak`: `337.90 MiB`).
+
+## Follow-up after Phase 5 (2026-12-01)
+
+An audit of PRs 212-217 found the inventory still listing 100 textures to do (`python -m tools.pbr.inventory`).
+This follow-up builds the real surfaces among them and records the rest.
+
+- **Texture coordinates** (`tools/pbr/uv_fill.py`): 59 meshes in 22 `srn_placeable` ASCII models drew a texture with
+  none, which is why Phase 4 skipped their textures. A tiling picture gets a box projection: each face along its
+  nearest axis, at one scale on both axes (the texel density of the sibling meshes that draw the picture with their
+  own coordinates, else the picture once across the mesh's longest side), with u turned on the faces that would
+  otherwise show it mirrored (the -x, +y and -z sides), so no side is mirrored and tangents keep one handedness. An
+  atlas gets, on every face, a triangle a quarter texel across at one opaque, quiet texel of its median colour, 8
+  texels from the edges (an eighth of the side on a picture under 64 texels):
+  the mesh keeps a plain colour of the atlas, and its faces keep an area in the picture for their tangents. Each face takes its own three coordinates, so
+  faces sharing a corner do not share a render vertex and average tangents that point opposite ways (review of PR 220). A mesh
+  with no area (every corner at one point, as some `cqhouse` spheres) gets one coordinate. A mesh whose coordinates all sit on one
+  point (`tverts 1`, or every corner at one texel) counts as having none: each corner keeps its own coordinate, and on
+  each face one moves 1e-4 off the point or line they lie on, so the colours they sample stay and its faces have an area for tangents. 42 such meshes in 23
+  `srn_placeable` models were repaired this way (`jr_mod_suv`/`mod_suv` roofs, `vos_gundisplay*` glass, car, train,
+  ship and ammo-box parts; review of PR 220). The moved corner always leaves the face winding positively in the
+  picture, as box and pin faces do, and coordinates are written to nine digits so the nudge survives on tiled
+  coordinates of 100 or more. `render 0` meshes are left alone, and an `animmesh` that draws the texture without
+  coordinates stops the tool: its animations hold their own copies of them. Meshes are found by
+  `bitmap`, `texture0` or `materialname`, as `tools.pbr.check` finds them (review of PR 220).
+  - box: `cqd01_wall` (`cqhouse01`-`04`), `jr_chrome` (`jr_foodcart`), `jr_rmetal`, `jr_steel` (`jr_payphone`),
+    `jr_tube` (`jr_sodafount`), `metaldark` (`payphone`), `ppred` (`pingpong`), `shp_dark` (`jukebox`), `wood2`
+    (`d20_kniferack01`).
+  - pin: `cqblack01` (`cqbship01`, `cqbship02`, `cqtruck02`, `cqtruck04`), `lndspdr01`-`05` (`jzc_lndspd01`-`05`),
+    `outriderhull` (`plc_freighter`), `pkt_beer` (`pkt_chope02`).
+- **Materials**, generated tier (`upscale`, de-light 0.6, `before: 6a3e82ec5`):
+  - `docs/pbr/followup-placeables-materials.json`: 18 textures into `srn_plc_pbr`, recorded in its bases.
+  - `docs/pbr/followup-zsf01-materials.json`: 10 `zsf01_*` textures into `srn_t_zsf01` (`tilekit apply`).
+  - `docs/pbr/followup-shp02-materials.json`: `01clgt1a`, `01wblk3c`, `cor_engine`, `viande` into `srn_t_shp02`.
+- **Left flat, with the reason**:
+  - Solid fills and gradients: `black`, `blackred`, `bs_brwn`, `default`, `dgt02_black`, `dgt02_white`, `dgt04_black`,
+    `ek_black`, `ek_ad_depot_w`, `ek_csc_case_g`, `gg_black`, `gg2-gradient`, `hullblue`, `is-blue`, `is-default`,
+    `is-metal`, `jhb_screen`, `jr_bs_brwn`, `mdrngrate_blk`, `mid_gray`, `noir`, `panl_blk`, `shp_blk`,
+    `steam_t_black`, `tbx78_grad`, `tfb01_black`, `tfb01_grad_l`, `tfb01_grad_r`, `tfb_black`, `tin01_black`, `tube`.
+  - Water: `lpx_tds01water01`, `pkt_sfwater`, `tcn01_water01`, `tfb01_water02`, `tze01_water01`.
+  - Screens, signs and lights, which glow or move by their own rules: `display`, `fxpa_screen`, `jz_lighti01`,
+    `jz_lighti02`, `jz_txtscreen01`, `movies`, `neon`, `pkt_swscrn01`-`03`, `serverlight`, `cclight`,
+    `sgp_an*01` (seven animated sprite sheets), `srx02_scrnews`, `walk`, `impmodulesid5`, `pub` (a lit poster), `powerc3` (an additive 2x2 cycling sheet; its follow-up material was
+    removed in the review of PR 220).
+  - Decals: `az-msc-drtdr`, `dirtmap_003`.
+  - Envkit's own pictures, under envkit's rules: `ek_sb_power_w`, `pc2`.
+  - Not textures (inventory name scan): `1_n`, `1_r`, `1_s`, `m3_hds1b_n` (a normal map a model names as its colour).
+
+### Follow-up client run (2026-12-01)
+
+- Look (`docs/pbr/followup-review.json`, `output/pbr/followup/review-after` and `review-glass`): the 22 UV-fixed
+  models, the newly built props and the glass users, by day and night. No black faces, stretched or broken
+  textures; the restored amber glass draws translucent with its ripples (helicopter rotors and canopy).
+- Frame rates on the srx01 district block (`districts.json`, its buildings and two placeable groups, 19 views, cap
+  200, vsync off), without and with `srn_plc_pbr`, 12-second counter: block 175.1 and 176.1 fps, props 182.3 and
+  176.4 fps, all views 177.7 and 176.2 fps. Frame time +0.9% overall and +3.3% on the prop views, within the 10% gate.
+  The rates sit below the cap, so they measure the client rather than the limiter.
+- After the review of PR 220 changed the coordinates (one scale, no mirrored sides, pinned triangles), a night
+  tangent probe (`tools.pbr.tangent_probe --night`, `output/pbr/followup/night-probe`) of `jzc_lndspd01` and
+  `pkt_chope02` (pinned) and `jr_payphone` (boxed), without and with the maps, four sides each: no black, speckled or
+  flipped faces.
+- After each pinned face got its own coordinates: a client review of the 11 pinned models (the four `cq` ships and
+  trucks, `jzc_lndspd01`-`05`, `plc_freighter`, `pkt_chope02`; groups of the follow-up review spec, day and night,
+  `output/pbr/followup/review-pinned`): plain atlas colours, no black, speckled or flipped faces. The freighter's dark
+  top panel is in its picture and showed the same before.
+- The landspeeder canopies (`Vitre` in `jzc_lndspd01`-`05`) had no texture since their import (`bitmap NULL`, no
+  coordinates) and drew plain white (user, 2026-12-01). They now draw `glass`, the amber glass the freighter's canopy
+  uses, at mesh alpha 0.5, box-projected by `uv_fill` and tiled four times smaller so its ripples read as glass
+  (`output/pbr/followup/review-speeders2`, `review-speeders3`).
+- A review of PR 220 counted 60 `zsf01_rock3` meshes and one `wood` mesh in the zsf01 tiles without coordinates.
+  The 60 (`frame_toparch_*`) are empty, with no vertices or faces, and the `wood` one is `zsf01_f05_01`'s walkmesh
+  (`node aabb`): the client draws none of them, so none needs coordinates. `uv_fill` now leaves walkmeshes alone.
 
 ## Phases
 

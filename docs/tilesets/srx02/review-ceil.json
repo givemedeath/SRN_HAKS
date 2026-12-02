@@ -9,6 +9,7 @@
   "srn_t_nac01",
   "srn_t_common",
   "srn_door",
+  "srn_plc_pbr",
   "srn_placeable",
   "srn_envprop",
   "srn_2da"

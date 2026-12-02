@@ -1,0 +1,114 @@
+{
+  "tileset": "zsf01",
+  "before": "6a3e82ec5",
+  "packs": [
+    "srn_t_zsf01"
+  ],
+  "textures": {
+    "zsf01_mural": {
+      "route": "upscale",
+      "size": [
+        512,
+        512
+      ],
+      "delight": 0.6,
+      "roughness": 0.45,
+      "metal": 0.6,
+      "over": true
+    },
+    "zsf01_trim": {
+      "route": "upscale",
+      "size": [
+        256,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.5,
+      "metal": 0.5
+    },
+    "zsf01_trim2": {
+      "route": "upscale",
+      "size": [
+        512,
+        512
+      ],
+      "delight": 0.6,
+      "roughness": 0.5,
+      "metal": 0.5,
+      "over": true
+    },
+    "zsf01_trim3": {
+      "route": "upscale",
+      "size": [
+        512,
+        512
+      ],
+      "delight": 0.6,
+      "roughness": 0.5,
+      "metal": 0.5,
+      "over": true
+    },
+    "zsf01_pipe": {
+      "route": "upscale",
+      "size": [
+        512,
+        512
+      ],
+      "delight": 0.6,
+      "roughness": 0.45,
+      "metal": 0.7
+    },
+    "zsf01_rock3": {
+      "route": "upscale",
+      "size": [
+        512,
+        512
+      ],
+      "delight": 0.6,
+      "roughness": 0.5,
+      "metal": 0.6
+    },
+    "zsf01_stonegld": {
+      "route": "upscale",
+      "size": [
+        512,
+        512
+      ],
+      "delight": 0.6,
+      "roughness": 0.8,
+      "metal": 0
+    },
+    "zsf01_florrck": {
+      "route": "upscale",
+      "size": [
+        512,
+        512
+      ],
+      "delight": 0.6,
+      "roughness": 0.8,
+      "metal": 0
+    },
+    "zsf01_stonfloor2": {
+      "route": "upscale",
+      "size": [
+        512,
+        512
+      ],
+      "delight": 0.6,
+      "roughness": 0.8,
+      "metal": 0,
+      "stem": "zsf01_stnflr2"
+    },
+    "zsf01_floor2trim": {
+      "route": "upscale",
+      "size": [
+        512,
+        512
+      ],
+      "delight": 0.6,
+      "roughness": 0.5,
+      "metal": 0.5,
+      "stem": "zsf01_flr2trim"
+    }
+  }
+}

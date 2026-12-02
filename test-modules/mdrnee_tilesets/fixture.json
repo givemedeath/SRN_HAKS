@@ -13,7 +13,7 @@
     "srn_door", "srn_2da", "srn_t_dgt04", "srn_t_fcx01", "srn_t_fifi",
     "srn_t_flow_pa", "srn_t_nac01", "srn_t_shp02", "srn_t_sjm01", "srn_t_tfb01",
     "srn_t_udp1", "srn_t_udp2", "srn_t_vmp01", "srn_t_vmr01", "srn_t_zsf01",
-    "srn_skybox", "srn_music", "srn_sound", "srn_placeable"
+    "srn_skybox", "srn_music", "srn_sound", "srn_plc_pbr", "srn_placeable"
   ],
   "areas": [
     { "resref": "mt_dgt04", "tileset": "dgt04", "friendlyName": "D20 Modern Exterior", "pack": "srn_t_dgt04", "tileId": 0 },

@@ -99,6 +99,8 @@ node trimesh sphere01
     21 19 18  0  0 0 0  1
     21 20 19  0  0 0 0  1
     21 1 20  0  0 0 0  1
+  tverts 1
+    0 0 0
 endnode
 node trimesh sphere01
   parent cqhouse04
@@ -185,6 +187,8 @@ node trimesh sphere01
     21 19 18  0  0 0 0  1
     21 20 19  0  0 0 0  1
     21 1 20  0  0 0 0  1
+  tverts 1
+    0 0 0
 endnode
 node dummy group09
   parent cqhouse04
@@ -277,6 +281,8 @@ node trimesh sphere01
     21 19 18  0  0 0 0  1
     21 20 19  0  0 0 0  1
     21 1 20  0  0 0 0  1
+  tverts 1
+    0 0 0
 endnode
 node trimesh sphere01
   parent cqhouse04
@@ -363,6 +369,8 @@ node trimesh sphere01
     21 19 18  0  0 0 0  1
     21 20 19  0  0 0 0  1
     21 1 20  0  0 0 0  1
+  tverts 1
+    0 0 0
 endnode
 node trimesh line240
   parent cqhouse04
