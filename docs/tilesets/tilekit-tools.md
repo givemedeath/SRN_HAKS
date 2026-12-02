@@ -38,7 +38,8 @@ lists its arguments. They read a tile's ASCII source where the pack ships a comp
   labels left out are told.
 - A `review` grid or shared tileset lays a tile of a group with its whole group, as the Toolset does: a group's model
   can reach over its other tiles' cells (the udp1 hospital's lot spans twelve), and a plain tile laid there instead
-  draws its ground through it, which looks like flicker. A grid too large for one area goes on in `tkg2…`.
+  draws its ground through it, which looks like flicker. A row widens to its widest group. A grid too large for one area
+  goes on in `tkg2…`.
 - Interiors: a `review` block's `eye` takes views from inside a room at eye level (1.7 m, level or tilted up), so
   ceilings are seen. A view from above shows the top of a ceiling.
 - `perf` sets every limiter to one cap (200 at most) with vsync off, and refuses to start while a client is running.

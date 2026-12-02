@@ -180,12 +180,15 @@ def grid(numbers, fill, across=32):
     return across, height, laid, rows
 
 
-def group_shapes(set_text):
+def group_shapes(set_text, tiles=None):
     """[(name, rows, columns, [tile number or -1, row by row from the south-west])] of a set's groups that give their
-    shape, as `stamped` lays them."""
+    shape, as `stamped` lays them. A tile that is not a number is no tile (-1), as `inventory.read_set` reads one; nor
+    is one outside `tiles` (the numbers that may be laid: the set's, an envkit building's left out) where it is given."""
     from . import inventory
-    return [(keys['Name'], int(keys['Rows']), int(keys['Columns']), [int(keys.get(f'Tile{index}', -1)) for index in range(int(keys['Rows']) * int(keys['Columns']))])
-            for name, keys in inventory.sections(set_text) if name.startswith('GROUP') and 'Rows' in keys and 'Columns' in keys]
+    number = lambda value: int(value) if re.fullmatch(r'-?\d+', value.strip()) and (tiles is None or int(value) in tiles) else -1
+    size = lambda value: bool(re.fullmatch(r'\d+', value.strip()))
+    return [(keys.get('Name', ''), int(keys['Rows']), int(keys['Columns']), [number(keys.get(f'Tile{index}', '-1')) for index in range(int(keys['Rows']) * int(keys['Columns']))])
+            for name, keys in inventory.sections(set_text) if name.startswith('GROUP') and size(keys.get('Rows', '')) and size(keys.get('Columns', ''))]
 
 
 def pieces(numbers, shapes, fill, across=32):
@@ -206,7 +209,8 @@ def pieces(numbers, shapes, fill, across=32):
         if shape is None:
             blocks.append((1, 1, [number]))
         elif id(shape) not in seen:  # by the group itself: a set may give two groups one name (tbx78's three room2x1)
-            seen.add(id(shape)); require(shape[2] <= across and shape[1] <= 30, f'The group {shape[0]} is {shape[2]} tiles wide, wider than a row of {across}')
+            seen.add(id(shape)); require(shape[2] <= across, f'The group {shape[0]} is {shape[2]} tiles wide, wider than a row of {across}')
+            require(shape[1] <= 30, f'The group {shape[0]} is {shape[1]} tiles tall, taller than an area holds with a plain row either side (30)')
             blocks.append((shape[1], shape[2], shape[3]))
     bands, column = [], across  # [rows, used, [(column, rows, columns, tiles)]]
     for rows, columns, tiles in blocks:
@@ -230,11 +234,12 @@ def pieces(numbers, shapes, fill, across=32):
     return out
 
 
-def piece_shots(area, prefix, bands, *, reach=REACH, distance=55.0, pitch=52.0):
+def piece_shots(area, prefix, bands, *, after=0, reach=REACH, distance=55.0, pitch=52.0):
     """Views of `pieces`: each band from the south and from the north, `reach` cells to a view, the camera standing on
-    the plain row beside it; named as `grid_shots` names a row's."""
+    the plain row beside it; named as `grid_shots` names a row's, the bands numbered on from `after` (the bands of the
+    areas before this one), so one prefix names every view of a grid that goes on in another area."""
     shots = []
-    for number, (first, rows, used) in enumerate(bands):
+    for number, (first, rows, used) in enumerate(bands, after):
         for start in range(0, used, reach):
             x = (start + min(start + reach, used)) / 2 * TILE
             shots.append(_shot(area, f'{prefix}-r{number:02d}-c{start:02d}-s', x, (first - 0.5) * TILE, 90, distance, pitch))
@@ -551,10 +556,14 @@ def plan(set_text, spec, *, parts=PARTS, built_area=None, sets=None, table=None)
                     shots += chosen(corner_shots(tag, f'lampnear-{lamps["name"]}-{light}', [tuple(cell) for cell in block['crossings']], distance=block['near']['distance'], pitch=block['near']['pitch']), block['near'].get('views'))
                 shots += eyes(tag, f'lampeye-{lamps["name"]}-{light}')
     if 'grid' in parts and 'grid' in spec:
-        for part, (width, height, cells, bands) in enumerate(pieces([number for number in sorted(tiles) if number not in envkit], group_shapes(set_text), fill, spec['grid'].get('across', 32))):
+        after = 0  # the views of every part are grid-<light>-r..: `--views grid-day` and the grid-day sheet hold them all
+        numbers = [number for number in sorted(tiles) if number not in envkit]; shapes = group_shapes(set_text, set(numbers))
+        across = max([spec['grid'].get('across', 32)] + [shape[2] for shape in shapes if set(shape[3]) & set(numbers)])  # a row as wide as its widest group
+        for part, (width, height, cells, bands) in enumerate(pieces(numbers, shapes, fill, min(across, 32))):
             more = str(part + 1) if part else ''  # a grid too large for one area goes on in tkg2d, tkg3d...
             for light in spec['grid']['lights']:
-                tag = f'tkg{more}{light[0]}'; add(tag, f'Every tile{f", part {part + 1}" if part else ""}, {light}', width, height, cells, light); shots += piece_shots(tag, f'grid{more}-{light}', bands)
+                tag = f'tkg{more}{light[0]}'; add(tag, f'Every tile{f", part {part + 1}" if part else ""}, {light}', width, height, cells, light); shots += piece_shots(tag, f'grid-{light}', bands, after=after)
+            after += len(bands)
     if 'area' in parts and 'area' in spec and built_area is not None:
         width, height, cells = built_area
         unknown = sorted({number for number, _ in cells} - set(tiles))
@@ -573,7 +582,7 @@ def plan(set_text, spec, *, parts=PARTS, built_area=None, sets=None, table=None)
             missing = sorted(wanted - {tile['model'] for tile in theirs['tiles']}); require(not missing, f'No tile of {other} is ' + ', '.join(missing))
             filler = how['fill'] if 'fill' in how else plain(theirs)
             require(filler in {tile['number'] for tile in theirs['tiles']}, f'The fill tile {filler} is no tile of {other}')
-            shapes = group_shapes(sets[other])  # a tile of a group is laid with its group, which may be wider than the tiles named
+            shapes = group_shapes(sets[other], {tile['number'] for tile in theirs['tiles']})  # a tile of a group is laid with its group, which may be wider than the tiles named
             wide = max([4, min(len(numbers), 32)] + [shape[2] for shape in shapes if set(shape[3]) & set(numbers)])
             laid_areas = pieces(numbers, shapes, filler, min(wide, 32))  # an area four tiles wide at least
             require(len(laid_areas) == 1, f'The tiles of {other} do not fit one area: give fewer')

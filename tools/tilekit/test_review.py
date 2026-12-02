@@ -2,6 +2,7 @@
 import math
 import tempfile
 import unittest
+from unittest import mock
 from pathlib import Path
 
 from . import review
@@ -125,6 +126,22 @@ class ReviewTests(unittest.TestCase):
         self.assertEqual(review.pieces([12, 13], twins, 0, across=4)[0][2][(1, 1)], (13, 0))  # two groups of one name are two groups
         with self.assertRaisesRegex(ValueError, 'The group Keep is 2 tiles wide, wider than a row of 1'):
             review.pieces([14], shapes, 0, across=1)
+        with self.assertRaisesRegex(ValueError, 'The group Tower is 31 tiles tall'):
+            review.pieces([12], [('Tower', 31, 1, [12] + [-1] * 30)], 0)
+        self.assertEqual(review.group_shapes(SET + '[GROUP1]\nName=Odd\nRows=1\nColumns=2\nTile0=12\nTile1=\n')[0][3], [12, -1])  # a blank tile is no tile
+        later = review.piece_shots('tkg2d', 'grid-day', bands, after=15, reach=6)
+        self.assertEqual([shot['label'] for shot in later], ['grid-day-r15-c00-s', 'grid-day-r15-c00-n'])  # a grid's next area numbers its bands on
+        grid_spec = {'tileset': 'tst01', 'fill': 0, 'grid': {'across': 1, 'lights': ['day']}}
+        with mock.patch.object(review, 'pieces', return_value=many):
+            areas, shots = review.plan(SET, grid_spec, parts=('grid',))
+        self.assertEqual([area['tag'] for area in areas], ['tkgd', 'tkg2d', 'tkg3d'])
+        self.assertEqual(len({shot['label'] for shot in shots}), len(shots)); self.assertTrue(all(shot['label'].startswith('grid-day-r') for shot in shots))
+        wide = SET + '[GROUP1]\nName=Wide\nRows=1\nColumns=3\nTile0=8\nTile1=10\nTile2=99\n'
+        self.assertEqual(review.group_shapes(wide + '[GROUP2]\nName=Bad\nRows=1\nColumns=1\nTile0=--5\n', set(range(10))),
+                         [('Wide', 1, 3, [8, -1, -1]), ('Bad', 1, 1, [-1])])  # no envkit, unknown or unreadable tile is laid with a group
+        areas, _ = review.plan(wide, grid_spec, parts=('grid',))
+        self.assertEqual((areas[0]['width'], areas[0]['laid'][(0, 1)], areas[0]['laid'][(1, 1)]), (3, (0, 0), (1, 0)))  # the row widened to the group
+        self.assertNotIn(10, {number for area in areas for number, _ in area['laid'].values()})
 
     def test_views_of_a_block_and_of_a_built_area_stand_in_the_middle_of_cells(self):
         shots = review.corner_shots('tkbd', 'block-day', [(3, 3)])
