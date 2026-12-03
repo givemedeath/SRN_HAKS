@@ -1,6 +1,8 @@
 import unittest
 
 import numpy as np
+import scipy.sparse
+import scipy.sparse.csgraph
 
 from tools.armorkit import repose, robe
 
@@ -125,33 +127,53 @@ class SleevesTest(unittest.TestCase):
 
 class CappedSleevesTest(unittest.TestCase):
     def setUp(self):
-        # a strip of four squares in x 0-2, z 0-2: the column x = 2 the left sleeve, the rest above the armpits
+        # a strip of four squares in x 0-2, z 0-2: the column x = 2 the right sleeve, the rest above the armpits, the
+        # torso's side at the armpit x = 0.49, so the seam stands at x = 0.5
         self.grid = np.array([[x, 0.0, z] for z in (0.0, 1.0, 2.0) for x in (0.0, 1.0, 2.0)])
         self.faces = np.array([[0, 1, 4], [0, 4, 3], [1, 2, 5], [1, 5, 4], [3, 4, 7], [3, 7, 6], [4, 5, 8], [4, 8, 7]])
-        region = np.full(9, robe.HIGH)
-        region[[2, 5, 8]] = robe.SLEEVE['l']
-        self.lines = {'l': {'point': np.array([2.0, 0.0, 1.0]), 'axis': np.array([1.0, 0.0, -1e-3]), 'armpit': 1.0},
-                      'r': {'point': np.array([-2.0, 0.0, 1.0]), 'axis': np.array([-1.0, 0.0, -1e-3]), 'armpit': 1.0}}
-        self.saved = robe.regions, robe.CAP_SHIFT, robe.CAP_RADIUS
-        robe.regions = lambda vertices, faces, lines: region.copy()
-        robe.CAP_SHIFT, robe.CAP_RADIUS = 1.5, 10.0  # the seam between the columns x = 0 and x = 1
+        body = np.array([[-0.49, 0.0], [0.49, 0.0]])
+        # the highest section's body curve runs on round the sleeve: the median of the sections is the torso's side
+        round_it = np.array([[-2.0, 0.0], [2.0, 0.0]])
+        self.lines = {side: {'rings': [(0.0, np.zeros((1, 2)), body, 0.0), (0.5, np.zeros((1, 2)), body, 0.0),
+                                       (1.0, np.zeros((1, 2)), round_it, 0.0)]} for side in 'lr'}
+        self.saved = robe.regions, robe.CAP_SIDE
+        robe.regions = lambda vertices, faces, lines: np.where(np.asarray(vertices)[:, 0] > 1.5, robe.SLEEVE['r'], robe.HIGH)
+        robe.CAP_SIDE = 0.01
 
     def tearDown(self):
-        robe.regions, robe.CAP_SHIFT, robe.CAP_RADIUS = self.saved
+        robe.regions, robe.CAP_SIDE = self.saved
 
-    def test_the_sleeve_is_cut_from_the_body_all_round_and_capped_back_under_it(self):
+    def test_the_sleeve_is_cut_from_the_body_along_the_seams_plane_and_both_armholes_capped(self):
         vertices, faces = robe.capped_sleeves(self.grid, self.faces, self.lines)
-        np.testing.assert_allclose(vertices[:9], self.grid)
-        body = faces[(faces < 9).all(axis=1) & (vertices[faces][:, :, 0] < 0.5).any(axis=1)]
-        sleeve = faces[~np.isin(np.arange(len(faces)), [np.flatnonzero((faces == row).all(axis=1))[0] for row in body])]
-        self.assertFalse(set(body.ravel().tolist()) & set(sleeve.ravel().tolist()))
-        # the cut zigzags 0-4, 4-3, 3-7 between the faces the sleeve's two corners claim: two cap faces an edge, the
-        # strip's border not capped, the cap's far edge set back along the line
-        self.assertEqual(len(faces), 8 + 6)
-        cap = vertices[len(vertices) - 4:]
-        np.testing.assert_allclose(np.sort(cap[:, 0]), np.array([0.0, 0.0, 1.0, 1.0]) - robe.CAP_TUCK, atol=1e-3)
+        links = np.concatenate([faces[:, [0, 1]], faces[:, [1, 2]]])
+        label = scipy.sparse.csgraph.connected_components(scipy.sparse.coo_matrix(
+            (np.ones(len(links)), (links[:, 0], links[:, 1])), shape=(len(vertices),) * 2), directed=False)[1]
+        body = label == label[0]
+        self.assertEqual(len(np.unique(label)), 2)  # the body and the sleeve, sharing no vertex
+        # the cut runs straight down x = 0.5 through five points; from its four edges each piece has two cap faces,
+        # the sleeve's set in toward the body, the body's out under the sleeve, both drawn in toward the middle, and
+        # a face from each edge of the cap's far side to its middle, closing it
+        self.assertEqual(len(faces), 4 + 12 + 12 + 12)
+        n = len(vertices)
+        sleeve_cap, body_cap = vertices[n - 12:n - 7], vertices[n - 6:n - 1]
+        np.testing.assert_allclose(vertices[n - 1], body_cap.mean(axis=0))
+        np.testing.assert_allclose(sleeve_cap[:, 0], 0.5 - robe.CAP_TUCK, atol=1e-9)
+        np.testing.assert_allclose(body_cap[:, 0], 0.5 + robe.CAP_TUCK, atol=1e-9)
+        self.assertTrue(body[n - 6:].all() and not body[n - 12:n - 6].any())
+        self.assertTrue((vertices[body & (np.arange(n) < n - 6)][:, 0] <= 0.5 + 1e-9).all())
+        np.testing.assert_allclose(np.sort(body_cap[:, 2]), [robe.CAP_BODY_IN, 0.5 + robe.CAP_BODY_IN, 1.0, 1.5 - robe.CAP_BODY_IN, 2.0 - robe.CAP_BODY_IN], atol=1e-9)
         edges = np.sort(np.concatenate([faces[:, [0, 1]], faces[:, [1, 2]], faces[:, [2, 0]]]), axis=1)
         self.assertLessEqual(int(np.unique(edges, axis=0, return_counts=True)[1].max()), 2)
+
+    def test_a_face_across_a_plane_is_cut_along_it_and_one_on_it_at_a_corner_once(self):
+        vertices = np.array([[-1.0, 0, 0], [1.0, 0, 0], [0.0, 1, 0], [0.0, -1, 0]])
+        faces = np.array([[0, 1, 2], [0, 3, 1]])
+        out_v, out_f = robe.sliced(vertices, faces, vertices[:, 0], np.ones(4, bool), np.array([1.0, 0, 0]))
+        self.assertEqual(len(out_v), 5)  # the edge 0-1 cut once, at its middle, for both faces
+        np.testing.assert_allclose(out_v[4], [0.0, 0.0, 0.0])
+        self.assertEqual(len(out_f), 4)  # each face had a corner on the plane: two pieces each
+        normal = lambda f: np.cross(out_v[f[:, 1]] - out_v[f[:, 0]], out_v[f[:, 2]] - out_v[f[:, 0]])[:, 2]
+        self.assertTrue((np.sign(normal(out_f)) == np.sign(normal(faces[[0, 0, 1, 1]]))).all())
 
     def test_a_piece_on_an_arm_follows_it_alone_and_the_body_gives_its_arm_share_to_the_helper(self):
         vertices = np.array([[0, 0, 0], [1, 0, 0], [0, 1, 0], [5, 0, 0], [6, 0, 0], [5, 1, 0.0]])

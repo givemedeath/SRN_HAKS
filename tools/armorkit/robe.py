@@ -456,32 +456,121 @@ def parted_sleeves(vertices, faces, lines=None):
 CAPPED = True  # sleeves cut from the body all round the armhole, with a cap tucked under it (`capped_sleeves`), as the
 # base game's coats make them: joined at the shoulder, the street jacket's shoulders stretched into shards with the arms
 # raised whatever their blend (robe-f60 to f79); else parted below the armpits only (`parted_sleeves`)
-CAP_SHIFT = 0.07  # metres toward the shoulder from the armpit's plane, square to the sleeve's line, that the armhole seam lies
-CAP_RADIUS = 0.14  # metres from the sleeve's line within which the seam cuts (above the armpits; `regions` parts it below)
-CAP_TUCK, CAP_IN = 0.04, 0.01  # metres the cap runs on past the seam, back along the sleeve's line, and is drawn in toward it
-CAP_FACES = 500  # faces of each wall's budget kept for the caps: the street jacket's took 321
+CAP_SIDE = 0.01  # metres outboard of the torso's side at the armpit that the armhole seam stands, upright, from the shoulder
+# down to the armpit (user, 2026-12-02: cut down the side of the body, not square to the sleeve, which left the shoulder's
+# cap on the body; robe-f80)
+CAP_TUCK, CAP_IN = 0.04, 0.01  # metres the cap runs on past the seam, in toward the body, and is drawn in toward the armhole's middle
+CAP_BODY_IN = 0.05  # and the body's cap, run out under the sleeve, drawn in this far: level, it stood out over the
+# sleeve's shoulder, which falls away from the seam
+CAP_FACES = 1200  # faces of each wall's budget kept for the caps and the faces cut along the seams
+
+
+SLICE_SNAP = 0.004  # metres from a cut's plane within which a vertex is set onto it rather than a face cut beside it (`sliced`)
+
+
+def sliced(vertices, faces, depth, zone, axis, snap=None):
+    """(vertices, faces): the faces whose corners are all in `zone` (per vertex) and lie on both sides of the plane
+    `depth` == 0 (per vertex, along the unit `axis`) cut along it, each into two or three, wound as they were; a
+    vertex in `zone` within `snap` of the plane is first set onto it along `axis`, so no sliver is left beside it.
+    A point made on an edge is made once for both its faces."""
+    snap = SLICE_SNAP if snap is None else snap
+    vertices, faces, depth = np.asarray(vertices, float).copy(), np.asarray(faces, int), np.asarray(depth, float).copy()
+    zone = np.asarray(zone, bool)
+    near = zone & (np.abs(depth) < snap)
+    vertices[near] -= depth[near, None] * np.asarray(axis, float)
+    depth[near] = 0.0
+    sign = np.sign(depth).astype(int)
+    crossing = zone[faces].all(axis=1) & (sign[faces].max(axis=1) > 0) & (sign[faces].min(axis=1) < 0)
+    made, added = {}, []
+
+    def on_edge(a, b):
+        key = (min(a, b), max(a, b))
+        if key not in made:
+            share = depth[a] / (depth[a] - depth[b])
+            made[key] = len(vertices) + len(added)
+            added.append(vertices[a] + share * (vertices[b] - vertices[a]))
+        return made[key]
+    out = [faces[~crossing]]
+    pieces = []
+    for face in faces[crossing].tolist():
+        signs = [sign[k] for k in face]
+        if 0 in signs:
+            # a corner on the plane, the other two either side: one cut, from it to the opposite edge
+            turn = signs.index(0)
+            z, a, b = face[turn:] + face[:turn]
+            p = on_edge(a, b)
+            pieces += [[z, a, p], [z, p, b]]
+        else:
+            # one corner alone on its side: cut across the two edges from it
+            turn = next(k for k in range(3) if signs[k] != signs[(k + 1) % 3] and signs[k] != signs[(k + 2) % 3])
+            lone, a, b = face[turn:] + face[:turn]
+            p, q = on_edge(lone, a), on_edge(lone, b)
+            pieces += [[lone, p, q], [p, a, b], [p, b, q]]
+    if added:
+        vertices = np.concatenate([vertices, np.array(added)])
+    return vertices, np.concatenate(out + [np.array(pieces, int).reshape(-1, 3)])
+
+
+def _capped(vertices, rim, way, inward=None):
+    """(vertices, faces): a cap closing the opening `rim` (each edge a→b as its own face holds it): from each edge
+    two faces b a a' and b a' b', their far edge `CAP_TUCK` along the unit `way` and `inward` (`CAP_IN`) in toward the
+    rim's middle, and from that far edge a face b' a' c to the middle c of it, so no hole is left (user, 2026-12-02:
+    the caps whole, not bands)."""
+    inward = CAP_IN if inward is None else inward
+    rim = np.asarray(rim, int).reshape(-1, 2)
+    ring = np.unique(rim.ravel())
+    if not len(ring):
+        return vertices, np.zeros((0, 3), int)
+    relative = vertices[ring] - vertices[ring].mean(axis=0)
+    out = relative - (relative @ way)[:, None] * way
+    out /= np.maximum(np.linalg.norm(out, axis=1, keepdims=True), 1e-9)
+    tucked = np.full(len(vertices), -1)
+    tucked[ring] = len(vertices) + np.arange(len(ring))
+    far = vertices[ring] + way * CAP_TUCK - out * inward
+    middle = len(vertices) + len(ring)
+    vertices = np.concatenate([vertices, far, far.mean(axis=0)[None]])
+    a, b = rim[:, 0], rim[:, 1]
+    return vertices, np.concatenate([np.stack([b, a, tucked[a]], axis=1), np.stack([b, tucked[a], tucked[b]], axis=1),
+                                     np.stack([tucked[b], tucked[a], np.full(len(rim), middle)], axis=1)])
 
 
 def capped_sleeves(vertices, faces, lines):
     """(vertices, faces): the sleeves cut from the body all round their armholes, each with a cap tucked under the
-    body's edge. Below the armpits a sleeve is what `regions` parts; above them, what lies past the plane square to
-    the sleeve's line `CAP_SHIFT` toward the shoulder from the armpit and within `CAP_RADIUS` of the line, joined to
-    the sleeve. A face is the sleeve's when two of its corners are; a vertex sleeve and body faces share is doubled,
-    the sleeve's faces taking the copy, and from each edge of the cut the sleeve runs on `CAP_TUCK` back along its line,
-    `CAP_IN` in toward it: raised, the arm takes the sleeve and its cap from under the body's edge, no face stretched
+    body's edge. Below the armpits a sleeve is what `regions` parts; above them, what lies outboard of the upright
+    plane `CAP_SIDE` outside the torso's side at the armpit (its section there, `sleeves`'s rings), joined to the
+    sleeve; the faces across the plane are cut along it (`sliced`). A face is the sleeve's when two of its corners
+    are; a vertex sleeve and body faces share is doubled, the sleeve's faces taking the copy, and from each edge of
+    the cut the sleeve runs on `CAP_TUCK` in toward the body, `CAP_IN` in toward the armhole's middle, and the body
+    `CAP_TUCK` out under the sleeve, `CAP_BODY_IN` in (`_capped`; user, 2026-12-02: the torso's armholes capped too, or they
+    show the shirt): raised, the arm takes the sleeve and its cap from under the body's edge, no face stretched
     across the seam. The base game's coats (pfh0_robe020) are made so: each sleeve a skin of its own on the arm."""
     vertices, faces = np.asarray(vertices, float), np.asarray(faces, int).copy()
     region = regions(vertices, faces, lines)
-    links = np.concatenate([faces[:, [0, 1]], faces[:, [1, 2]], faces[:, [2, 0]]])
+    planes = {}
+    for side, sign in (('l', -1.0), ('r', 1.0)):
+        # the torso's side: how far the body's curves across the middle reach out, the median over the sections the
+        # sleeve was apart in (in the highest, at the armpit, the body's curve ran on round the sleeve)
+        reach = [float((sign * np.asarray(ring[2])[:, 0]).max()) for ring in lines[side]['rings'] if len(ring[2])]
+        require(reach, f'No section of the body beside the {side} sleeve')
+        normal = np.array([sign, 0.0, 0.0])
+        planes[side] = (normal * (float(np.median(reach)) + CAP_SIDE), normal)
+    measured = lambda side: (vertices - planes[side][0]) @ planes[side][1]
+    # the faces across the seam's plane cut along it, so the armhole runs straight, not round the faces
     for side in 'lr':
-        point, axis = np.asarray(lines[side]['point'], float), seams.unit(np.asarray(lines[side]['axis'], float))
-        armpit = point + axis * (lines[side]['armpit'] - point[2]) / axis[2]
-        relative = vertices - armpit
-        along = relative @ axis
-        radial = np.linalg.norm(relative - along[:, None] * axis, axis=1)
-        cap = (region == HIGH) & (along + CAP_SHIFT > 0) & (radial < CAP_RADIUS)
+        depth = measured(side)
+        zone = region != LOW
+        before = len(vertices)
+        vertices, faces = sliced(vertices, faces, depth, zone, planes[side][1])
+        region = np.concatenate([region, np.full(len(vertices) - before, HIGH)])
+    region = regions(vertices, faces, lines)
+    links = np.concatenate([faces[:, [0, 1]], faces[:, [1, 2]], faces[:, [2, 0]]])
+    behind = {}
+    for side in 'lr':
+        depth = measured(side)
+        cap = (region == HIGH) & (depth > -SLICE_SNAP / 10)
+        behind[side] = (region == HIGH) & (depth < -SLICE_SNAP / 10)
         mine = cap | (region == SLEEVE[side])
-        # only the cap joined to its sleeve: the seam's plane also passed through the jacket's front opening
+        # only the cap joined to its sleeve
         kept = links[mine[links].all(axis=1)]
         graph = scipy.sparse.coo_matrix((np.ones(len(kept)), (kept[:, 0], kept[:, 1])), shape=(len(vertices),) * 2)
         label = scipy.sparse.csgraph.connected_components(graph, directed=False)[1]
@@ -490,7 +579,8 @@ def capped_sleeves(vertices, faces, lines):
     corners = region[faces]
     part, capping = np.full(len(faces), -1), np.zeros(len(faces), bool)
     for side in 'lr':
-        part[(corners == SLEEVE[side]).sum(axis=1) >= 2] = SLEEVE[side]
+        # a face with a corner behind the seam's plane is the body's: its other two lie on the plane
+        part[((corners == SLEEVE[side]).sum(axis=1) >= 2) & ~behind[side][faces].any(axis=1)] = SLEEVE[side]
     for side in 'lr':
         mine = part == SLEEVE[side]
         body = np.zeros(len(vertices), bool)
@@ -501,26 +591,20 @@ def capped_sleeves(vertices, faces, lines):
         copy[shared] = len(vertices) + np.arange(len(shared))
         vertices = np.concatenate([vertices, vertices[shared]])
         rows = faces[mine]
-        # the cut: the edges a sleeve face and a body face held both, a→b as the sleeve's face holds it
+        # the cut: the edges a sleeve face and a body face held both, a→b as each side's face holds it
         sides = lambda held: np.concatenate([held[:, [0, 1]], held[:, [1, 2]], held[:, [2, 0]]])
-        body_edges = {tuple(edge) for edge in np.sort(sides(faces[~mine]), axis=1).tolist()}
-        edges = sides(rows)
-        rim = edges[np.array([tuple(edge) in body_edges for edge in np.sort(edges, axis=1).tolist()], bool).reshape(-1)]
-        rim = copy[rim]
+        held_by = lambda edges, other: edges[np.array([tuple(edge) in other for edge in np.sort(edges, axis=1).tolist()], bool).reshape(-1)]
+        sleeve_rim = copy[held_by(sides(rows), {tuple(edge) for edge in np.sort(sides(faces[~mine]), axis=1).tolist()})]
+        body_rim = held_by(sides(faces[~mine]), {tuple(edge) for edge in np.sort(sides(rows), axis=1).tolist()})
         faces[mine] = np.where(copy[rows] >= 0, copy[rows], rows)
-        # the cap: from each edge of the cut, two faces b a a' and b a' b'
-        point, axis = np.asarray(lines[side]['point'], float), seams.unit(np.asarray(lines[side]['axis'], float))
-        ring = np.unique(rim.ravel())
-        relative = vertices[ring] - point
-        out = relative - (relative @ axis)[:, None] * axis
-        out /= np.maximum(np.linalg.norm(out, axis=1, keepdims=True), 1e-9)
-        tucked = np.full(len(vertices), -1)
-        tucked[ring] = len(vertices) + np.arange(len(ring))
-        vertices = np.concatenate([vertices, vertices[ring] - axis * CAP_TUCK - out * CAP_IN])
-        a, b = rim[:, 0], rim[:, 1]
-        faces = np.concatenate([faces, np.stack([b, a, tucked[a]], axis=1), np.stack([b, tucked[a], tucked[b]], axis=1)])
-        part = np.concatenate([part, np.full(2 * len(rim), SLEEVE[side])])  # the next side's faces still line up
-        capping = np.concatenate([capping, np.ones(2 * len(rim), bool)])
+        # the caps: the sleeve's runs in under the body's edge, the body's out under the sleeve's, so neither armhole
+        # opens onto the shirt when the arm moves
+        normal = planes[side][1]
+        for rim, way, inward, owner in ((sleeve_rim, -1.0, CAP_IN, SLEEVE[side]), (body_rim, 1.0, CAP_BODY_IN, -1)):
+            vertices, more = _capped(vertices, rim, way * normal, inward)
+            faces = np.concatenate([faces, more])
+            part = np.concatenate([part, np.full(len(more), owner)])  # the next side's faces still line up
+            capping = np.concatenate([capping, np.ones(len(more), bool)])
     # where the cut passed a vertex twice, its cap faces put a third face on an edge: they are left out
     while True:
         key = np.sort(np.concatenate([faces[:, [0, 1]], faces[:, [1, 2]], faces[:, [2, 0]]]), axis=1)
