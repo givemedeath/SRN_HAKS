@@ -662,6 +662,53 @@ class CoatTest(unittest.TestCase):
         self.assertEqual(read['nodes']['rootdummy']['parent'], 'srn_an_dm_coat')
 
 
+class CuffsAndSleevesTest(unittest.TestCase):
+    def test_a_cuff_off_the_arm_is_set_on_its_line_past_the_wrist(self):
+        from tools.armorkit.test_split import tube
+        # the left sleeve a tube along x from the shoulder joint, its cuff 10 cm off the arm's line and 10 cm past the wrist
+        v, f, _ = tube((0.0, 0.1, 0.0), (1.1, 0.1, 0.0), 0.05)
+        region = np.full(len(v), robe.SLEEVE['l'])
+        there = {'shoulderl': np.zeros(3), 'wristl': np.array([1.0, 0, 0]), 'shoulderr': np.zeros(3), 'wristr': np.array([-1.0, 0, 0])}
+        out, moved = robe.centred_cuffs(v, f, region, there, np.stack([np.ones(len(v)), np.zeros(len(v))]))
+        self.assertEqual(set(moved), {'l'})
+        cuff = robe.cuff_rim(out, f, region == robe.SLEEVE['l'], there['wristl'])
+        np.testing.assert_allclose(out[cuff].mean(axis=0), [1.0 + robe.CUFF_PAST, 0, 0], atol=1e-9)
+        top = np.abs(v[:, 0]) < 1e-9
+        np.testing.assert_allclose(out[top], v[top])  # nothing moves at the shoulder
+
+    def test_the_sleeves_take_their_commonest_cloth_and_the_body_keeps_its_own(self):
+        from tools.armorkit import export, texture
+        uv = np.array([[0.0, 0.0], [1.0, 0.0], [1.0, 1.0], [0.0, 1.0]])
+        faces = np.array([[0, 1, 2], [0, 2, 3]])  # a sleeve's face and the body's
+        owner, _ = texture.raster(uv, faces, 16)
+        cloth1, cloth2, metal = export.LAYERS['cloth1'], export.LAYERS['cloth2'], export.LAYERS['metal2']
+        layers = np.where(owner == 0, cloth1, cloth2)
+        band = (owner == 0) & (np.arange(16)[:, None] % 4 == 0)  # a band of the sleeve in the second cloth
+        layers[band] = cloth2
+        layers[(owner == 0) & (np.arange(16)[None, :] == 15)] = metal  # and a snap of metal, left alone
+        shades = np.where(band, 60, 120)
+        (out_shades, out_layers), count = robe.plain_sleeves((shades, layers), uv, faces, [True, False], 16)
+        self.assertEqual(count, int((band & (layers == cloth2)).sum()))
+        self.assertTrue((out_layers[owner == 0][layers[owner == 0] != metal] == cloth1).all())
+        self.assertTrue((out_layers[owner == 1] == cloth2).all())
+        self.assertTrue((out_layers[layers == metal] == metal).all())
+        self.assertTrue((out_shades[band & (layers == cloth2)] == 120).all())  # moved to the sleeve's shade
+
+    def test_a_band_running_on_from_a_sleeve_goes_with_it_and_a_patch_apart_stays(self):
+        from tools.armorkit import export, texture
+        # four faces, each in its own corner of the layout: a sleeve's, the band run on past it, the body's cloth, a flap
+        corners = [(0.0, 0.0), (0.5, 0.0), (0.0, 0.5), (0.5, 0.5)]
+        uv = np.array([(x + dx, y + dy) for x, y in corners for dx, dy in ((0.02, 0.02), (0.48, 0.02), (0.02, 0.48))])
+        faces = np.arange(12).reshape(4, 3)
+        welded = np.array([[0, 1, 2], [2, 1, 3], [2, 3, 4], [4, 3, 5]])  # in a row, each meeting the next
+        owner, _ = texture.raster(uv, faces, 32)
+        cloth1, cloth2 = export.LAYERS['cloth1'], export.LAYERS['cloth2']
+        layers = np.where(np.isin(owner, [0, 2]), cloth1, cloth2)
+        (_, out), _ = robe.plain_sleeves((np.full(owner.shape, 100), layers), uv, faces, [True, False, False, False], 32, welded)
+        self.assertTrue((out[owner == 1] == cloth1).all())
+        self.assertTrue((out[owner == 3] == cloth2).all())
+
+
 class BridgedSleevesTest(unittest.TestCase):
     def setUp(self):
         # a tube along x from -2 to 2: beyond 1.5 either way a sleeve, the rest above the armpits; the torso's sides at

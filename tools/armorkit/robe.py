@@ -43,6 +43,8 @@ FORWARD = np.linspace(-0.06, 0.06, 25)  # metres the jacket is tried forward of 
 ENCLOSED = 0.9  # the share of the cells round the torso the jacket holds the body in, clear (`place`)
 SCALES = np.linspace(0.8, 1.6, 321)  # the jacket's scale to the body is looked for among these
 CUFF_PAST = 0.02  # metres: a cuff ends this far past the wrist joint, toward the hand
+BAND_SHARE = 0.2  # the share of a face's texels on another channel than the sleeves' for it to carry a band on from them (`plain_sleeves`)
+CUFF_NEAR = 0.15  # metres from the wrist a sleeve's open rim may lie and be its cuff (`centred_cuffs`)
 CLEARANCE = 0.02  # metres: the jacket stands this far outside the body, over a shirt
 FOLLOWS = ('pelvis', 'torso', 'neck', 'upper', 'fore')  # the bones of `repose.BONES` a jacket's vertex follows by nearness:
 # the whole hem on the thighs ballooned it sitting and crouching (user, 2026-11-27: "keep the hem off the thighs"); only the
@@ -66,6 +68,9 @@ POSED_FIT = (('pause1', 0.5, None), ('pause2', 0.5, None), ('getlow', 0.5, None)
 # Human female's second steps her left thigh forward through the front panel),
 # getting low, the crouch the client holds (getlowlp: the shirt and trousers came through the back; carried to the front
 # too it crumpled the chest standing) and sitting, where the Human female's thighs came through the panels
+BACK_MOST = 0.025  # metres the crouch's push past the seat (`POSED_FIT`'s 'back') may move a vertex at rest: carried
+# back whole, it stood the street jacket's back 10-13 cm off the seat standing (user, 2026-12-03: "the butt is pushed
+# out too much"); without it, 4-6 cm, but the seat came through the back crouching
 POSED_UNDER = ('legl', 'legr')  # and the outfit's parts besides `UNDER` it stands clear of there
 POSED_TOP, POSED_FADE = 0.0, 0.05  # metres above the waist pivot the posed pushes reach, fading out over (`posed_fit`)
 ARM_FREE = 0.02  # an arm's share of a vertex below which the posed pushes may move it
@@ -1064,12 +1069,102 @@ def fitted(vertices, faces, cuffs, frames, parts, clearance=CLEARANCE, lines=Non
         along = np.clip((vertices - shoulder) @ axis, 0.0, None)
         out += (share * along * (stretch - 1.0))[:, None] * axis
         record[side] = round(float(stretch), 4)
+    out, moved = centred_cuffs(out, faces, region, there, weight[[names.index('upper' + side) for side in 'lr']]
+                               + weight[[names.index('fore' + side) for side in 'lr']])
     weight = follow_(out)
     widened, grown = repose.fit(out, weight, there, parts, clearance)
     widened, pushed = pushed_out(widened, parts, [name for name in UNDER if name in parts], clearance / 2, faces, STANDOFF)
-    return widened, follow_(widened), there, {'sleeveStretch': record, 'widened': {k: list(v) for k, v in grown.items()}, 'pushedOut': pushed,
+    return widened, follow_(widened), there, {'sleeveStretch': record, 'cuffMoved': moved, 'widened': {k: list(v) for k, v in grown.items()}, 'pushedOut': pushed,
                                              'regions': {name: int((region == value).sum()) for name, value in
                                                          (('sleeveL', SLEEVE['l']), ('sleeveR', SLEEVE['r']), ('low', LOW), ('high', HIGH))}}
+
+
+def cuff_rim(vertices, faces, mine, wrist, near=CUFF_NEAR):
+    """The vertices of the open rim of the faces wholly on `mine` (per vertex) that comes nearest `wrist`, within
+    `near` of it; None if there is none."""
+    faces = np.asarray(faces, int)
+    held = faces[np.asarray(mine, bool)[faces].all(axis=1)]
+    if not len(held):
+        return None
+    ends = np.sort(np.concatenate([held[:, [0, 1]], held[:, [1, 2]], held[:, [2, 0]]]), axis=1)
+    edges, uses = np.unique(ends, axis=0, return_counts=True)
+    edges = edges[uses == 1]
+    if not len(edges):
+        return None
+    graph = scipy.sparse.coo_matrix((np.ones(len(edges)), (edges[:, 0], edges[:, 1])), shape=(len(vertices),) * 2)
+    label = scipy.sparse.csgraph.connected_components(graph, directed=False)[1]
+    rim = np.unique(edges.ravel())
+    apart = np.linalg.norm(np.asarray(vertices, float)[rim] - wrist, axis=1)
+    if apart.min() > near:
+        return None
+    return rim[label[rim] == label[rim[apart.argmin()]]]
+
+
+def centred_cuffs(vertices, faces, region, there, shares):
+    """(vertices, {side: metres moved}): each sleeve moved so its cuff's middle (`cuff_rim`) lies on the body's arm
+    line `CUFF_PAST` past the wrist, the move growing from none at the shoulder joint to whole at the cuff, by
+    the vertex's share of the arm (`shares[k]` for side 'lr'[k]). Placed with the jacket and stretched along the
+    arm, the street jacket's cuffs stood 3-4 cm outboard of the forearm and 5-7 cm past the wrist, and the hand
+    came out of their inner edge (robe-f87; user, 2026-12-03: "The hands don't line up properly with the cuffs")."""
+    vertices = np.asarray(vertices, float)
+    out, moved = vertices.copy(), {}
+    for k, side in enumerate('lr'):
+        shoulder, wrist = np.asarray(there['shoulder' + side], float), np.asarray(there['wrist' + side], float)
+        rim = cuff_rim(vertices, faces, np.asarray(region) == SLEEVE[side], wrist)
+        if rim is None:
+            continue
+        axis = seams.unit(wrist - shoulder)
+        span = float(np.linalg.norm(wrist - shoulder)) + CUFF_PAST
+        move = wrist + CUFF_PAST * axis - vertices[rim].mean(axis=0)
+        grows = np.clip((vertices - shoulder) @ axis / span, 0.0, 1.0)
+        out += (np.asarray(shares[k], float) * grows)[:, None] * move
+        moved[side] = round(float(np.linalg.norm(move)), 4)
+    return out, moved
+
+
+def plain_sleeves(tinted, uv, faces, sleeve, size, welded=None):
+    """((shades, layers), texels moved): the tint texture with every texel of the sleeves (`sleeve`, per face; the
+    pad round a chart goes with the face nearest it) on a channel of cloth or leather other than the sleeves'
+    commonest moved onto that one, its shades moved by the difference of the two's medians there. The street
+    jacket's bands round its upper sleeves stretched with the arm (user, 2026-12-03: "drop the colored armbands
+    due to stretching and just have them be the same color as the sleeves"); the pocket flaps keep theirs.
+
+    With `welded` (the faces on vertices shared across the layout's seams), so too each patch of faces `BAND_SHARE`
+    or more on such a channel that meets the sleeves: the bands ran on past the armhole's seam onto the body's side, where
+    the torso and the shoulders carry them (robe-f88)."""
+    from . import export, texture
+    shades, layers = (np.array(a) for a in tinted)
+    owner, _ = texture.raster(uv, faces, size)
+    require(owner.shape == layers.shape, 'The tint texture and the layout are one size')
+    sleeve = np.asarray(sleeve, bool).copy()
+    plain = [export.LAYERS[name] for name in export.LAYERS if name[:-1] in ('cloth', 'leather')]
+    seen = (owner >= 0) & np.isin(layers, plain)
+    found = np.bincount(layers[seen & sleeve[np.maximum(owner, 0)]].astype(int), minlength=max(plain) + 1)
+    if not found.any():
+        return (shades, layers), 0
+    keep, count = int(found.argmax()), 0
+    if welded is not None:
+        tally = np.zeros((len(sleeve), max(plain) + 1), int)
+        np.add.at(tally, (owner[seen], layers[seen].astype(int)), 1)
+        other = (tally.sum(axis=1) - tally[:, keep]) >= BAND_SHARE * np.maximum(tally.sum(axis=1), 1)
+        pick = sleeve | other
+        a, b = shell._face_pairs(np.asarray(welded, int))
+        both = pick[a] & pick[b]
+        graph = scipy.sparse.coo_matrix((np.ones(both.sum()), (a[both], b[both])), shape=(len(sleeve),) * 2)
+        label = scipy.sparse.csgraph.connected_components(graph, directed=False)[1]
+        sleeve |= pick & np.isin(label, label[sleeve])
+    _, (rows, cols) = scipy.ndimage.distance_transform_edt(owner < 0, return_indices=True)
+    nearest = owner[rows, cols]
+    mine = (nearest >= 0) & sleeve[np.maximum(nearest, 0)]
+    for layer in plain:
+        other = mine & (layers == layer)
+        if layer == keep or not other.any():
+            continue
+        shift = float(np.median(shades[mine & (layers == keep)])) - float(np.median(shades[other]))
+        shades[other] = np.clip(np.round(shades[other] + shift), 0, 255)
+        layers[other] = keep
+        count += int(other.sum())
+    return (shades, layers), count
 
 
 def narrowed(weight, vertices, there, sharp=SHARP):
@@ -2103,6 +2198,8 @@ def posed_fit(vertices, faces, bones, matrix, frames, body, body_pack, folders, 
             turn += matrix[:, column, None, None] * move[:3, :3]
         moves = np.einsum('nij,nj->ni', np.linalg.inv(turn), cleared - posed)
         mine = np.maximum(free, arm_share >= 0.5) if clip in SLEEVE_CLIPS else free
+        if face == 'back':
+            moves *= np.minimum(1.0, BACK_MOST / np.maximum(np.linalg.norm(moves, axis=1), 1e-12))[:, None]
         vertices += moves * (behind[:, None] if face == 'back' else 1.0) * mine[:, None]
         record[clip] = count
     return vertices, record
@@ -2354,6 +2451,8 @@ def run(document, mesh, colours, raw, xatlas, output, body_pack, number, body='p
     piece = {'v': fitted_vertices[mapping], 'f': laid, 'uv': uv, 'rgb': rgb, 'covered': covered, 'relief': relief, 'src': src,
              'out': outward(fitted_vertices[mapping], laid, bones, matrix[mapping], frames)}
     tinted, colour_record = accessory.tints(piece, document)
+    arm = matrix[:, [i for i, bone in enumerate(bones) if any(key in bone for key in ('bicep', 'forearm', 'hand'))]].sum(axis=1)
+    tinted, colour_record['plainSleeves'] = plain_sleeves(tinted, uv, laid, (arm[mapping][laid] > 0.5).any(axis=1), size, mapping[laid])
     name = registry.model_name(body, 'robe', number)
     nodes = body_rig(body_pack, body)[0]
     welded = mapping[laid]
