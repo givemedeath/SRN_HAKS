@@ -460,8 +460,11 @@ CAP_SIDE = 0.01  # metres outboard of the torso's side at the armpit that the ar
 # down to the armpit (user, 2026-12-02: cut down the side of the body, not square to the sleeve, which left the shoulder's
 # cap on the body; robe-f80)
 CAP_TUCK, CAP_IN = 0.04, 0.01  # metres the cap runs on past the seam, in toward the body, and is drawn in toward the armhole's middle
-CAP_BODY_IN = 0.05  # and the body's cap, run out under the sleeve, drawn in this far: level, it stood out over the
-# sleeve's shoulder, which falls away from the seam
+CAP_BODY_IN = 0.05  # and the body's cap drawn in this far toward the armhole's middle
+CAP_BODY_TUCK = 0.0  # metres the body's cap runs out past the seam: run out `CAP_TUCK` under the sleeve, it stood out
+# from the torso's side as a disc with the arms raised (robe-f84); level with the seam, it is the torso's side
+CAP_COLOUR_DROP = 0.03  # metres below the armhole's lowest point (along the sleeve for a sleeve's cap) that a cap's
+# colour is read: from the generated jacket nearest its own place, the body's cap took the shoulder's accent panel (robe-f84)
 CAP_FACES = 1200  # faces of each wall's budget kept for the caps and the faces cut along the seams
 
 
@@ -511,12 +514,13 @@ def sliced(vertices, faces, depth, zone, axis, snap=None):
     return vertices, np.concatenate(out + [np.array(pieces, int).reshape(-1, 3)])
 
 
-def _capped(vertices, rim, way, inward=None):
+def _capped(vertices, rim, way, inward=None, tuck=None):
     """(vertices, faces): a cap closing the opening `rim` (each edge a→b as its own face holds it): from each edge
-    two faces b a a' and b a' b', their far edge `CAP_TUCK` along the unit `way` and `inward` (`CAP_IN`) in toward the
+    two faces b a a' and b a' b', their far edge `tuck` (`CAP_TUCK`) along the unit `way` and `inward` (`CAP_IN`) in toward the
     rim's middle, and from that far edge a face b' a' c to the middle c of it, so no hole is left (user, 2026-12-02:
     the caps whole, not bands)."""
     inward = CAP_IN if inward is None else inward
+    tuck = CAP_TUCK if tuck is None else tuck
     rim = np.asarray(rim, int).reshape(-1, 2)
     ring = np.unique(rim.ravel())
     if not len(ring):
@@ -526,7 +530,7 @@ def _capped(vertices, rim, way, inward=None):
     out /= np.maximum(np.linalg.norm(out, axis=1, keepdims=True), 1e-9)
     tucked = np.full(len(vertices), -1)
     tucked[ring] = len(vertices) + np.arange(len(ring))
-    far = vertices[ring] + way * CAP_TUCK - out * inward
+    far = vertices[ring] + way * tuck - out * inward
     middle = len(vertices) + len(ring)
     vertices = np.concatenate([vertices, far, far.mean(axis=0)[None]])
     a, b = rim[:, 0], rim[:, 1]
@@ -535,14 +539,15 @@ def _capped(vertices, rim, way, inward=None):
 
 
 def capped_sleeves(vertices, faces, lines):
-    """(vertices, faces): the sleeves cut from the body all round their armholes, each with a cap tucked under the
+    """(vertices, faces, colour_from): the sleeves cut from the body all round their armholes, each with a cap tucked under the
     body's edge. Below the armpits a sleeve is what `regions` parts; above them, what lies outboard of the upright
     plane `CAP_SIDE` outside the torso's side at the armpit (its section there, `sleeves`'s rings), joined to the
     sleeve; the faces across the plane are cut along it (`sliced`). A face is the sleeve's when two of its corners
     are; a vertex sleeve and body faces share is doubled, the sleeve's faces taking the copy, and from each edge of
     the cut the sleeve runs on `CAP_TUCK` in toward the body, `CAP_IN` in toward the armhole's middle, and the body
-    `CAP_TUCK` out under the sleeve, `CAP_BODY_IN` in (`_capped`; user, 2026-12-02: the torso's armholes capped too, or they
-    show the shirt): raised, the arm takes the sleeve and its cap from under the body's edge, no face stretched
+    `CAP_BODY_TUCK` out, `CAP_BODY_IN` in (`_capped`; user, 2026-12-02: the torso's armholes capped too, or they
+    show the shirt). `colour_from` is per vertex the point its colour is read from: its own, but a cap's
+    `CAP_COLOUR_DROP` below its armhole's lowest point, the fabric under the arm. Raised, the arm takes the sleeve and its cap from under the body's edge, no face stretched
     across the seam. The base game's coats (pfh0_robe020) are made so: each sleeve a skin of its own on the arm."""
     vertices, faces = np.asarray(vertices, float), np.asarray(faces, int).copy()
     region = regions(vertices, faces, lines)
@@ -581,6 +586,7 @@ def capped_sleeves(vertices, faces, lines):
     for side in 'lr':
         # a face with a corner behind the seam's plane is the body's: its other two lie on the plane
         part[((corners == SLEEVE[side]).sum(axis=1) >= 2) & ~behind[side][faces].any(axis=1)] = SLEEVE[side]
+    lids = []
     for side in 'lr':
         mine = part == SLEEVE[side]
         body = np.zeros(len(vertices), bool)
@@ -600,8 +606,15 @@ def capped_sleeves(vertices, faces, lines):
         # the caps: the sleeve's runs in under the body's edge, the body's out under the sleeve's, so neither armhole
         # opens onto the shirt when the arm moves
         normal = planes[side][1]
-        for rim, way, inward, owner in ((sleeve_rim, -1.0, CAP_IN, SLEEVE[side]), (body_rim, 1.0, CAP_BODY_IN, -1)):
-            vertices, more = _capped(vertices, rim, way * normal, inward)
+        for rim, way, inward, tuck, owner in ((sleeve_rim, -1.0, CAP_IN, CAP_TUCK, SLEEVE[side]),
+                                              (body_rim, 1.0, CAP_BODY_IN, CAP_BODY_TUCK, -1)):
+            start = len(vertices)
+            if len(rim):
+                low = vertices[rim.ravel()[np.argmin(vertices[rim.ravel(), 2])]]
+                lids.append((start, low + (np.array([0.0, 0.0, -CAP_COLOUR_DROP]) if owner == -1 else -way * CAP_COLOUR_DROP * normal)))
+            vertices, more = _capped(vertices, rim, way * normal, inward, tuck)
+            if len(rim):
+                lids[-1] = (start, len(vertices), lids[-1][1])
             faces = np.concatenate([faces, more])
             part = np.concatenate([part, np.full(len(more), owner)])  # the next side's faces still line up
             capping = np.concatenate([capping, np.ones(len(more), bool)])
@@ -616,7 +629,10 @@ def capped_sleeves(vertices, faces, lines):
     used = np.zeros(len(vertices), bool)
     used[faces.ravel()] = True
     renumber = np.cumsum(used) - 1
-    return vertices[used], renumber[faces]
+    colour_from = vertices.copy()
+    for start, end, point in lids:
+        colour_from[start:end] = point
+    return vertices[used], renumber[faces], colour_from[used]
 
 
 def parted_weights(vertices, faces, bones, matrix):
@@ -2167,7 +2183,11 @@ def run(document, mesh, colours, raw, xatlas, output, body_pack, number, body='p
     walls = cached_surface(cache, Path(mesh), say)
     lines = sleeves(walls[0], walls[1])
     generated, faces, record = cached_shell(cache, Path(mesh), walls[:2], say)
-    generated, faces = (capped_sleeves if CAPPED else parted_sleeves)(generated, faces, lines[0])
+    if CAPPED:
+        generated, faces, colour_from = capped_sleeves(generated, faces, lines[0])
+    else:
+        generated, faces = parted_sleeves(generated, faces, lines[0])
+        colour_from = generated
     record['partedSleeves'] = int(len(generated) - len(np.unique(faces)))  # 0: every vertex is used
     fitted_vertices, faces, frames, bones, matrix, fit_record = rig(generated, faces, body_pack, body, outfit, animations, say, lines)
     # the lining: the shell again, wound inward `shell.GAP` inside it, on the very same weights (`shell`)
@@ -2179,7 +2199,9 @@ def run(document, mesh, colours, raw, xatlas, output, body_pack, number, body='p
     held = Baked(cache, generated, faces, Path(colours), Path(raw), xatlas, BUDGET['texture'], say)
     mapping, laid, uv, size = held.layout()
     src = baking.to_field(generated)[mapping]
-    rgb, covered, missed = texture.colour_map(uv, laid, src, held.reader('colour'), size)
+    # each lining vertex reads where its shell vertex does, moved with it
+    read_at = baking.to_field(np.concatenate([colour_from, generated[count:] + colour_from - generated[:count]]))[mapping]
+    rgb, covered, missed = texture.colour_map(uv, laid, read_at, held.reader('colour'), size)
     relief, _, lost = texture.normal_map(uv, laid, src, export.vertex_normals(src, laid), fitted_vertices[mapping],
                                          held.reader('relief'), size, added=np.zeros(len(laid), bool))
     held.save()

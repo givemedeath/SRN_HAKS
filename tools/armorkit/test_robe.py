@@ -144,26 +144,31 @@ class CappedSleevesTest(unittest.TestCase):
         robe.regions, robe.CAP_SIDE = self.saved
 
     def test_the_sleeve_is_cut_from_the_body_along_the_seams_plane_and_both_armholes_capped(self):
-        vertices, faces = robe.capped_sleeves(self.grid, self.faces, self.lines)
+        vertices, faces, colour_from = robe.capped_sleeves(self.grid, self.faces, self.lines)
         links = np.concatenate([faces[:, [0, 1]], faces[:, [1, 2]]])
         label = scipy.sparse.csgraph.connected_components(scipy.sparse.coo_matrix(
             (np.ones(len(links)), (links[:, 0], links[:, 1])), shape=(len(vertices),) * 2), directed=False)[1]
         body = label == label[0]
         self.assertEqual(len(np.unique(label)), 2)  # the body and the sleeve, sharing no vertex
         # the cut runs straight down x = 0.5 through five points; from its four edges each piece has two cap faces,
-        # the sleeve's set in toward the body, the body's out under the sleeve, both drawn in toward the middle, and
+        # the sleeve's set in toward the body, the body's level with the cut, both drawn in toward the middle, and
         # a face from each edge of the cap's far side to its middle, closing it
         self.assertEqual(len(faces), 4 + 12 + 12 + 12)
         n = len(vertices)
         sleeve_cap, body_cap = vertices[n - 12:n - 7], vertices[n - 6:n - 1]
         np.testing.assert_allclose(vertices[n - 1], body_cap.mean(axis=0))
         np.testing.assert_allclose(sleeve_cap[:, 0], 0.5 - robe.CAP_TUCK, atol=1e-9)
-        np.testing.assert_allclose(body_cap[:, 0], 0.5 + robe.CAP_TUCK, atol=1e-9)
+        np.testing.assert_allclose(body_cap[:, 0], 0.5 + robe.CAP_BODY_TUCK, atol=1e-9)
         self.assertTrue(body[n - 6:].all() and not body[n - 12:n - 6].any())
         self.assertTrue((vertices[body & (np.arange(n) < n - 6)][:, 0] <= 0.5 + 1e-9).all())
         np.testing.assert_allclose(np.sort(body_cap[:, 2]), [robe.CAP_BODY_IN, 0.5 + robe.CAP_BODY_IN, 1.0, 1.5 - robe.CAP_BODY_IN, 2.0 - robe.CAP_BODY_IN], atol=1e-9)
         edges = np.sort(np.concatenate([faces[:, [0, 1]], faces[:, [1, 2]], faces[:, [2, 0]]]), axis=1)
         self.assertLessEqual(int(np.unique(edges, axis=0, return_counts=True)[1].max()), 2)
+        # the caps read their colour below the armhole's lowest point (0.5, 0, 0): the body's straight down, the
+        # sleeve's out along it; the rest where it is
+        np.testing.assert_allclose(colour_from[n - 6:], [[0.5, 0.0, -robe.CAP_COLOUR_DROP]] * 6, atol=1e-9)
+        np.testing.assert_allclose(colour_from[n - 12:n - 6], [[0.5 + robe.CAP_COLOUR_DROP, 0.0, 0.0]] * 6, atol=1e-9)
+        np.testing.assert_allclose(colour_from[:n - 12], vertices[:n - 12])
 
     def test_a_face_across_a_plane_is_cut_along_it_and_one_on_it_at_a_corner_once(self):
         vertices = np.array([[-1.0, 0, 0], [1.0, 0, 0], [0.0, 1, 0], [0.0, -1, 0]])
