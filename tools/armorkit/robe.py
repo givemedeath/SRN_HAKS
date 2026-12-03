@@ -43,6 +43,8 @@ FORWARD = np.linspace(-0.06, 0.06, 25)  # metres the jacket is tried forward of 
 ENCLOSED = 0.9  # the share of the cells round the torso the jacket holds the body in, clear (`place`)
 SCALES = np.linspace(0.8, 1.6, 321)  # the jacket's scale to the body is looked for among these
 CUFF_PAST = 0.02  # metres: a cuff ends this far past the wrist joint, toward the hand
+ARMHOLE_NEAR = 0.06  # metres from the torso's armhole edge within which a face is tinted as the sleeves (`run`, `plain_sleeves`): the
+# bands ran on round the armhole caps, within 3 cm of it; the pocket flaps lie 10 cm and more away (robe-f90, user 2026-12-03)
 BAND_SHARE = 0.2  # the share of a face's texels on another channel than the sleeves' for it to carry a band on from them (`plain_sleeves`)
 CUFF_NEAR = 0.15  # metres from the wrist a sleeve's open rim may lie and be its cuff (`centred_cuffs`)
 CLEARANCE = 0.02  # metres: the jacket stands this far outside the body, over a shirt
@@ -2452,7 +2454,12 @@ def run(document, mesh, colours, raw, xatlas, output, body_pack, number, body='p
              'out': outward(fitted_vertices[mapping], laid, bones, matrix[mapping], frames)}
     tinted, colour_record = accessory.tints(piece, document)
     arm = matrix[:, [i for i, bone in enumerate(bones) if any(key in bone for key in ('bicep', 'forearm', 'hand'))]].sum(axis=1)
-    tinted, colour_record['plainSleeves'] = plain_sleeves(tinted, uv, laid, (arm[mapping][laid] > 0.5).any(axis=1), size, mapping[laid])
+    on_arm = arm[mapping][laid] > 0.5
+    # and round the torso's armhole: the corners off the arm of the faces that join the two
+    edge = np.unique(laid[on_arm.any(axis=1) & ~on_arm.all(axis=1)][~on_arm[on_arm.any(axis=1) & ~on_arm.all(axis=1)]])
+    near = (scipy.spatial.cKDTree(fitted_vertices[mapping][edge]).query(fitted_vertices[mapping][laid].mean(axis=1))[0] < ARMHOLE_NEAR
+            if len(edge) else np.zeros(len(laid), bool))
+    tinted, colour_record['plainSleeves'] = plain_sleeves(tinted, uv, laid, on_arm.any(axis=1) | near, size, mapping[laid])
     name = registry.model_name(body, 'robe', number)
     nodes = body_rig(body_pack, body)[0]
     welded = mapping[laid]
