@@ -170,6 +170,29 @@ class CappedSleevesTest(unittest.TestCase):
         np.testing.assert_allclose(colour_from[n - 12:n - 6], [[0.5 + robe.CAP_COLOUR_DROP, 0.0, 0.0]] * 6, atol=1e-9)
         np.testing.assert_allclose(colour_from[:n - 12], vertices[:n - 12])
 
+    def test_cut_before_the_reduction_the_seam_stays_a_straight_line_and_each_face_on_its_piece(self):
+        from . import reduce
+        n = 31
+        grid = np.array([[x, 0.0, z] for z in np.linspace(0, 2, n) for x in np.linspace(0, 2, n)])
+        at = lambda i, j: j * n + i
+        faces = np.array([face for j in range(n - 1) for i in range(n - 1)
+                          for face in ((at(i, j), at(i + 1, j), at(i + 1, j + 1)), (at(i, j), at(i + 1, j + 1), at(i, j + 1)))])
+        vertices, faces, part = robe.sleeve_parts(grid, faces, self.lines)
+        seam = robe.seam_bits(faces, part, len(vertices))
+        self.assertTrue(np.allclose(vertices[seam > 0][:, 0], 0.5))
+        kept, out, which = reduce.reduce(vertices, faces, 200, None, robe._rims(faces, len(vertices)) | seam)
+        vertices, part, seam = vertices[kept], part[which], seam[kept]
+        self.assertLess(len(out), 400)
+        self.assertGreaterEqual(int((seam > 0).sum()), 2)
+        np.testing.assert_allclose(vertices[seam > 0][:, 0], 0.5, atol=1e-6)  # the seam kept, on its plane
+        middle = vertices[out].mean(axis=1)[:, 0]
+        self.assertTrue((middle[part == -1] < 0.5).all() and (middle[part == robe.SLEEVE['r']] > 0.5).all())
+        capped_v, capped_f, _ = robe.capped_parts(vertices, out, part)
+        links = np.concatenate([capped_f[:, [0, 1]], capped_f[:, [1, 2]]])
+        label = scipy.sparse.csgraph.connected_components(scipy.sparse.coo_matrix(
+            (np.ones(len(links)), (links[:, 0], links[:, 1])), shape=(len(capped_v),) * 2), directed=False)[1]
+        self.assertEqual(len(np.unique(label)), 2)  # the body and the sleeve, apart
+
     def test_a_face_across_a_plane_is_cut_along_it_and_one_on_it_at_a_corner_once(self):
         vertices = np.array([[-1.0, 0, 0], [1.0, 0, 0], [0.0, 1, 0], [0.0, -1, 0]])
         faces = np.array([[0, 1, 2], [0, 3, 1]])

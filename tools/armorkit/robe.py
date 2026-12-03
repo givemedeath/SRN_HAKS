@@ -538,21 +538,42 @@ def _capped(vertices, rim, way, inward=None, tuck=None):
                                      np.stack([tucked[b], tucked[a], np.full(len(rim), middle)], axis=1)])
 
 
+SIDE_SIGN = {'l': -1.0, 'r': 1.0}  # the way out across a side's armhole seam, along x
+SEAM_BITS = {'l': 2, 'r': 4}  # `reduce`'s cut bits for each armhole seam (a rim's own is 1, `_rims`)
+
+
 def capped_sleeves(vertices, faces, lines):
-    """(vertices, faces, colour_from): the sleeves cut from the body all round their armholes, each with a cap tucked under the
-    body's edge. Below the armpits a sleeve is what `regions` parts; above them, what lies outboard of the upright
-    plane `CAP_SIDE` outside the torso's side at the armpit (its section there, `sleeves`'s rings), joined to the
-    sleeve; the faces across the plane are cut along it (`sliced`). A face is the sleeve's when two of its corners
-    are; a vertex sleeve and body faces share is doubled, the sleeve's faces taking the copy, and from each edge of
-    the cut the sleeve runs on `CAP_TUCK` in toward the body, `CAP_IN` in toward the armhole's middle, and the body
-    `CAP_BODY_TUCK` out, `CAP_BODY_IN` in (`_capped`; user, 2026-12-02: the torso's armholes capped too, or they
-    show the shirt). `colour_from` is per vertex the point its colour is read from: its own, but a cap's
-    `CAP_COLOUR_DROP` below its armhole's lowest point, the fabric under the arm. Raised, the arm takes the sleeve and its cap from under the body's edge, no face stretched
-    across the seam. The base game's coats (pfh0_robe020) are made so: each sleeve a skin of its own on the arm."""
+    """(vertices, faces, colour_from): the sleeves cut from the body all round their armholes (`sleeve_parts`), each
+    piece with its armhole capped (`capped_parts`)."""
+    vertices, faces, part = sleeve_parts(vertices, faces, lines)
+    return capped_parts(vertices, faces, part)
+
+
+def seam_bits(faces, part, count):
+    """Per vertex, `SEAM_BITS` of each side whose armhole seam it lies on: on a face of that side's sleeve and on
+    one of the body's (`reduce`'s `lines`, so the seam stays a line)."""
+    faces, part = np.asarray(faces, int), np.asarray(part)
+    bits = np.zeros(count, np.int64)
+    body = np.zeros(count, bool)
+    body[faces[part == -1].ravel()] = True
+    for side in 'lr':
+        sleeve = np.zeros(count, bool)
+        sleeve[faces[part == SLEEVE[side]].ravel()] = True
+        bits[sleeve & body] |= SEAM_BITS[side]
+    return bits
+
+
+def sleeve_parts(vertices, faces, lines):
+    """(vertices, faces, part): the faces across each armhole's seam cut along it, and per face the piece it is on,
+    `SLEEVE[side]` or -1 for the body. Below the armpits a sleeve is what `regions` parts; above them, what lies
+    outboard of the upright plane `CAP_SIDE` outside the torso's side at the armpit (its section there, `sleeves`'s
+    rings), joined to the sleeve; the faces across the plane are cut along it (`sliced`). A face is the sleeve's when
+    two of its corners are. Cut on the shell before it is reduced, the seam is a line the reduction keeps (user,
+    2026-12-02: cut before the reduction, not across the reduced shell's large faces)."""
     vertices, faces = np.asarray(vertices, float), np.asarray(faces, int).copy()
     region = regions(vertices, faces, lines)
     planes = {}
-    for side, sign in (('l', -1.0), ('r', 1.0)):
+    for side, sign in SIDE_SIGN.items():
         # the torso's side: how far the body's curves across the middle reach out, the median over the sections the
         # sleeve was apart in (in the highest, at the armpit, the body's curve ran on round the sleeve)
         reach = [float((sign * np.asarray(ring[2])[:, 0]).max()) for ring in lines[side]['rings'] if len(ring[2])]
@@ -586,6 +607,20 @@ def capped_sleeves(vertices, faces, lines):
     for side in 'lr':
         # a face with a corner behind the seam's plane is the body's: its other two lie on the plane
         part[((corners == SLEEVE[side]).sum(axis=1) >= 2) & ~behind[side][faces].any(axis=1)] = SLEEVE[side]
+    return vertices, faces, part
+
+
+def capped_parts(vertices, faces, part):
+    """(vertices, faces, colour_from): each sleeve parted from the body along its seam (`part` per face, as
+    `sleeve_parts` gives it), and both armholes capped. A vertex sleeve and body faces share is doubled, the sleeve's
+    faces taking the copy, and from each edge of the cut the sleeve runs on `CAP_TUCK` in toward the body, `CAP_IN`
+    in toward the armhole's middle, and the body `CAP_BODY_TUCK` out, `CAP_BODY_IN` in (`_capped`; user, 2026-12-02:
+    the torso's armholes capped too, or they show the shirt). `colour_from` is per vertex the point its colour is
+    read from: its own, but a cap's `CAP_COLOUR_DROP` below its armhole's lowest point, the fabric under the arm.
+    Raised, the arm takes the sleeve and its cap from under the body's edge, no face stretched across the seam. The
+    base game's coats (pfh0_robe020) are made so: each sleeve a skin of its own on the arm."""
+    vertices, faces, part = np.asarray(vertices, float), np.asarray(faces, int).copy(), np.asarray(part).copy()
+    capping = np.zeros(len(faces), bool)
     lids = []
     for side in 'lr':
         mine = part == SLEEVE[side]
@@ -605,7 +640,7 @@ def capped_sleeves(vertices, faces, lines):
         faces[mine] = np.where(copy[rows] >= 0, copy[rows], rows)
         # the caps: the sleeve's runs in under the body's edge, the body's out under the sleeve's, so neither armhole
         # opens onto the shirt when the arm moves
-        normal = planes[side][1]
+        normal = np.array([SIDE_SIGN[side], 0.0, 0.0])
         for rim, way, inward, tuck, owner in ((sleeve_rim, -1.0, CAP_IN, CAP_TUCK, SLEEVE[side]),
                                               (body_rim, 1.0, CAP_BODY_IN, CAP_BODY_TUCK, -1)):
             start = len(vertices)
@@ -1213,7 +1248,8 @@ WALLS_BUDGET = 20000  # triangles the jacket's two walls are reduced to for find
 
 
 def shell_surface(path, walls, budget=BUDGET['triangles'] // 2, say=lambda *_: None):
-    """(vertices, faces, record): the generated jacket's shell alone (`shell`), `budget` triangles at most, its lining
+    """(vertices, faces, part, record): the generated jacket's shell alone (`shell`), `budget` triangles at most, per
+    face the piece it is on (`sleeve_parts`, cut before the reduction; all -1 unless `CAPPED`), its lining
     to be made from it (`shell.lined`). `walls` (vertices, faces) is the jacket's two walls reduced (`surface`), as
     generated: its sleeves and parts tell each face of the generated surface the way out from the body. Where the
     walls were pinched together at a seam (`unpinched`) the shell's two sides are joined again, unless that leaves
@@ -1237,17 +1273,26 @@ def shell_surface(path, walls, budget=BUDGET['triangles'] // 2, say=lambda *_: N
     faces = _zipped(faces, source)
     vertices, faces = _parted_forks(vertices, faces)
     vertices, faces, record['holesClosed'] = shell.filled(vertices, faces, spanned=shell.spanning(walls_v, walls_f))
-    kept, faces, _ = reduce.reduce(vertices, faces, budget, None, _rims(faces, len(vertices)), longest=LONGEST)
-    vertices, faces = _compact(vertices[kept], faces)
+    if CAPPED:
+        vertices, faces, part = sleeve_parts(vertices, faces, lines)
+    else:
+        part = np.full(len(faces), -1)
+    seam = seam_bits(faces, part, len(vertices))
+
+    def reduced(vertices, faces, part, seam, **given):
+        kept, faces, which = reduce.reduce(vertices, faces, budget, None, _rims(faces, len(vertices)) | seam, longest=LONGEST, **given)
+        used = np.unique(faces)
+        vertices, faces = _compact(vertices[kept], faces)
+        return vertices, faces, part[which], seam[kept][used]
+    vertices, faces, part, seam = reduced(vertices, faces, part, seam)
     for _ in range(3):
         if len(faces) <= budget:
             break
-        kept, faces, _ = reduce.reduce(vertices, faces, budget, None, _rims(faces, len(vertices)), shift=LAST_SHIFT, longest=LONGEST)
-        vertices, faces = _compact(vertices[kept], faces)
+        vertices, faces, part, seam = reduced(vertices, faces, part, seam, shift=LAST_SHIFT)
     require(len(faces) <= budget, f"The jacket's shell stops at {len(faces)} triangles, over its budget of {budget}")
     record['triangles'] = int(len(faces))
     say('shell', record)
-    return vertices, faces, record
+    return vertices, faces, part, record
 
 
 def _edge_uses(faces):
@@ -2082,20 +2127,21 @@ def cached_surface(cache, mesh, say=lambda *_: None, budget=WALLS_BUDGET):
 
 
 def cached_shell(cache, mesh, walls, say=lambda *_: None):
-    """`shell_surface(mesh, walls)`, kept in `cache` by the mesh file's bytes, the walls and what makes the shell."""
+    """`shell_surface(mesh, walls)`, kept in `cache` by the mesh file's bytes, the walls and what makes the shell
+    (`sleeve_parts`'s rules are this file's: its constants that change them are in the key, not the whole file)."""
     import json
     from pathlib import Path
     from . import reduce
     budget = BUDGET['triangles'] // 2 - (CAP_FACES if CAPPED else 0)
-    path = cache / (f'shell-{digest(mesh, np.asarray(walls[0]), np.asarray(walls[1]), budget, LONGEST, LAST_SHIFT, Path(reduce.__file__), Path(shell.__file__))}.npz')
+    path = cache / (f'shell-{digest(mesh, np.asarray(walls[0]), np.asarray(walls[1]), budget, LONGEST, LAST_SHIFT, CAPPED, CAP_SIDE, SLICE_SNAP, Path(reduce.__file__), Path(shell.__file__))}.npz')
     if path.is_file():
         with np.load(path) as held:
             say('shell from the cache', path.name)
-            return held['v'], held['f'], json.loads(str(held['record']))
-    vertices, faces, record = shell_surface(mesh, walls, budget, say=say)
+            return held['v'], held['f'], held['part'], json.loads(str(held['record']))
+    vertices, faces, part, record = shell_surface(mesh, walls, budget, say=say)
     cache.mkdir(parents=True, exist_ok=True)
-    _save(path, v=np.asarray(vertices), f=np.asarray(faces), record=np.array(json.dumps(record)))
-    return vertices, faces, record
+    _save(path, v=np.asarray(vertices), f=np.asarray(faces), part=np.asarray(part), record=np.array(json.dumps(record)))
+    return vertices, faces, part, record
 
 
 def _save(path, **arrays):
@@ -2182,9 +2228,9 @@ def run(document, mesh, colours, raw, xatlas, output, body_pack, number, body='p
     cache = output.parent / CACHE_FOLDER
     walls = cached_surface(cache, Path(mesh), say)
     lines = sleeves(walls[0], walls[1])
-    generated, faces, record = cached_shell(cache, Path(mesh), walls[:2], say)
+    generated, faces, part, record = cached_shell(cache, Path(mesh), walls[:2], say)
     if CAPPED:
-        generated, faces, colour_from = capped_sleeves(generated, faces, lines[0])
+        generated, faces, colour_from = capped_parts(generated, faces, part)
     else:
         generated, faces = parted_sleeves(generated, faces, lines[0])
         colour_from = generated
