@@ -466,6 +466,13 @@ CAP_BODY_TUCK = 0.0  # metres the body's cap runs out past the seam: run out `CA
 CAP_COLOUR_DROP = 0.03  # metres below the armhole's lowest point (along the sleeve for a sleeve's cap) that a cap's
 # colour is read: from the generated jacket nearest its own place, the body's cap took the shoulder's accent panel (robe-f84)
 CAP_FACES = 1200  # faces of each wall's budget kept for the caps and the faces cut along the seams
+BRIDGED = True  # each sleeve joined to the body by a band of plain faces that stretches (`bridge`), not capped: rigid
+# on the upper arm, a capped sleeve's armhole came 18 to 37 cm off the body's with the arms raised, talking or
+# crouching, and its cap showed through as shards (robe-f86). The base game's coat sleeves stretch so: the top ring of
+# pfh0_robe020's Arm_L carries torso weight
+BRIDGE_WIDTH = 0.04  # metres outboard of the armhole seam that the sleeve starts; the generated surface between is
+# left out and the band stands in its place
+BRIDGE_PART = -2  # `sleeve_parts`'s part for a face between the seam and the sleeve's start
 
 
 SLICE_SNAP = 0.004  # metres from a cut's plane within which a vertex is set onto it rather than a face cut beside it (`sliced`)
@@ -563,31 +570,38 @@ def seam_bits(faces, part, count):
     return bits
 
 
-def sleeve_parts(vertices, faces, lines):
+def seam_planes(lines):
+    """{side: (point, normal)}: each armhole seam's upright plane, `CAP_SIDE` outboard of the torso's side (how far
+    the body's curves across the middle reach out, the median over the sections the sleeve was apart in: in the
+    highest, at the armpit, the body's curve ran on round the sleeve), its normal out along x."""
+    planes = {}
+    for side, sign in SIDE_SIGN.items():
+        reach = [float((sign * np.asarray(ring[2])[:, 0]).max()) for ring in lines[side]['rings'] if len(ring[2])]
+        require(reach, f'No section of the body beside the {side} sleeve')
+        normal = np.array([sign, 0.0, 0.0])
+        planes[side] = (normal * (float(np.median(reach)) + CAP_SIDE), normal)
+    return planes
+
+
+def sleeve_parts(vertices, faces, lines, width=0.0):
     """(vertices, faces, part): the faces across each armhole's seam cut along it, and per face the piece it is on,
-    `SLEEVE[side]` or -1 for the body. Below the armpits a sleeve is what `regions` parts; above them, what lies
+    `SLEEVE[side]` or -1 for the body; with a `width`, the sleeve starts that far outboard of the seam, cut along
+    that plane too, and the faces between are `BRIDGE_PART` (`bridge` stands in for them). Below the armpits a sleeve is what `regions` parts; above them, what lies
     outboard of the upright plane `CAP_SIDE` outside the torso's side at the armpit (its section there, `sleeves`'s
     rings), joined to the sleeve; the faces across the plane are cut along it (`sliced`). A face is the sleeve's when
     two of its corners are. Cut on the shell before it is reduced, the seam is a line the reduction keeps (user,
     2026-12-02: cut before the reduction, not across the reduced shell's large faces)."""
     vertices, faces = np.asarray(vertices, float), np.asarray(faces, int).copy()
     region = regions(vertices, faces, lines)
-    planes = {}
-    for side, sign in SIDE_SIGN.items():
-        # the torso's side: how far the body's curves across the middle reach out, the median over the sections the
-        # sleeve was apart in (in the highest, at the armpit, the body's curve ran on round the sleeve)
-        reach = [float((sign * np.asarray(ring[2])[:, 0]).max()) for ring in lines[side]['rings'] if len(ring[2])]
-        require(reach, f'No section of the body beside the {side} sleeve')
-        normal = np.array([sign, 0.0, 0.0])
-        planes[side] = (normal * (float(np.median(reach)) + CAP_SIDE), normal)
+    planes = seam_planes(lines)
     measured = lambda side: (vertices - planes[side][0]) @ planes[side][1]
-    # the faces across the seam's plane cut along it, so the armhole runs straight, not round the faces
+    # the faces across the seam's plane cut along it, so the armhole runs straight, not round the faces; with a
+    # `width`, across the plane where the sleeve starts too
     for side in 'lr':
-        depth = measured(side)
-        zone = region != LOW
-        before = len(vertices)
-        vertices, faces = sliced(vertices, faces, depth, zone, planes[side][1])
-        region = np.concatenate([region, np.full(len(vertices) - before, HIGH)])
+        for offset in ((0.0, width) if width else (0.0,)):
+            before = len(vertices)
+            vertices, faces = sliced(vertices, faces, measured(side) - offset, region != LOW, planes[side][1])
+            region = np.concatenate([region, np.full(len(vertices) - before, HIGH)])
     region = regions(vertices, faces, lines)
     links = np.concatenate([faces[:, [0, 1]], faces[:, [1, 2]], faces[:, [2, 0]]])
     behind = {}
@@ -603,11 +617,87 @@ def sleeve_parts(vertices, faces, lines):
         joined = np.isin(label, np.unique(label[region == SLEEVE[side]]))
         region[cap & joined] = SLEEVE[side]
     corners = region[faces]
-    part, capping = np.full(len(faces), -1), np.zeros(len(faces), bool)
+    part = np.full(len(faces), -1)
     for side in 'lr':
         # a face with a corner behind the seam's plane is the body's: its other two lie on the plane
-        part[((corners == SLEEVE[side]).sum(axis=1) >= 2) & ~behind[side][faces].any(axis=1)] = SLEEVE[side]
+        sleeve = ((corners == SLEEVE[side]).sum(axis=1) >= 2) & ~behind[side][faces].any(axis=1)
+        part[sleeve] = SLEEVE[side]
+        if width:
+            part[sleeve & (measured(side) < width - SLICE_SNAP / 10)[faces].any(axis=1)] = BRIDGE_PART
     return vertices, faces, part
+
+
+def _rim_loop(vertices, held, point, normal):
+    """Of the closed runs of the edges one face of `held` alone has, as those faces hold them, the one with the most
+    vertices on the plane through `point` square to `normal` (within `SLICE_SNAP`): a vertex list. An armhole runs
+    along its seam's plane above the armpit and leaves it below, where `regions` parts the sleeve."""
+    held = np.asarray(held, int)
+    ends = np.concatenate([held[:, [0, 1]], held[:, [1, 2]], held[:, [2, 0]]])
+    _, inverse, uses = np.unique(np.sort(ends, axis=1), axis=0, return_inverse=True, return_counts=True)
+    after, forked = {}, set()
+    for start, end in ends[uses[inverse.ravel()] == 1].tolist():
+        if start in after:
+            forked.add(start)
+        after[start] = end
+    on = np.abs((np.asarray(vertices, float) - point) @ normal) < SLICE_SNAP
+    best, seen = [], set()
+    for start in after:
+        if start in seen or start in forked:
+            continue
+        loop, at = [], start
+        while at in after and at not in seen and at not in forked:
+            seen.add(at)
+            loop.append(at)
+            at = after[at]
+        if at == start and on[loop].sum() > on[best].sum():
+            best = loop
+    require(on[best].sum() >= 3, 'No closed armhole rim along the seam plane')
+    return np.array(best)
+
+
+def lofted(vertices, inner, outer, axis):
+    """Faces joining two closed loops round `axis`: `inner` as the faces beside it hold it, `outer` the other way
+    round (as a band between them holds it), stepped round by their angles about `axis`, each face wound as the
+    faces beside it are."""
+    axis = seams.unit(np.asarray(axis, float))
+    across = seams.unit(np.cross(axis, [0.0, 0.0, 1.0]) if abs(axis[2]) < 0.9 else np.cross(axis, [1.0, 0.0, 0.0]))
+    upward = np.cross(axis, across)
+    centre = vertices[inner].mean(axis=0)
+    turn = lambda loop: np.arctan2((vertices[loop] - centre) @ upward, (vertices[loop] - centre) @ across)
+    inner, outer = np.asarray(inner, int), np.asarray(outer, int)
+    a = np.unwrap(turn(np.r_[inner, inner[:1]]))
+    sign = 1.0 if a[-1] > a[0] else -1.0
+    a = sign * a
+    start = int(np.argmin(np.abs(np.angle(np.exp(1j * (sign * turn(outer) - a[0]))))))
+    outer = np.roll(outer, -start)
+    b = sign * np.unwrap(turn(np.r_[outer, outer[:1]]))
+    require(b[-1] > b[0], 'The armhole rims run round opposite ways')
+    b += a[0] - b[0] + np.angle(np.exp(1j * (b[0] - a[0])))
+    n, m = len(inner), len(outer)
+    out, i, j = [], 0, 0
+    while i < n or j < m:
+        if j == m or (i < n and a[i + 1] <= b[j + 1]):
+            out.append((inner[(i + 1) % n], inner[i % n], outer[j % m]))
+            i += 1
+        else:
+            out.append((outer[j % m], outer[(j + 1) % m], inner[i % n]))
+            j += 1
+    return np.array(out, int)
+
+
+def bridge(vertices, faces, part, lines, width=None):
+    """Faces joining each sleeve to the body: from the body's armhole rim on the seam's plane (`seam_planes`) to the
+    sleeve's `width` (`BRIDGE_WIDTH`) outboard of it, as `sleeve_parts` left them with the faces between taken out.
+    Each end keeps its own weights, so the band stretches as the arm moves, its faces plain where the generated
+    surface's creases stretched into shards (robe-f60 to f79)."""
+    width = BRIDGE_WIDTH if width is None else width
+    vertices, faces, part = np.asarray(vertices, float), np.asarray(faces, int), np.asarray(part)
+    out = []
+    for side, (point, normal) in seam_planes(lines).items():
+        inner = _rim_loop(vertices, faces[part == -1], point, normal)
+        outer = _rim_loop(vertices, faces[part == SLEEVE[side]], point + width * normal, normal)
+        out.append(lofted(vertices, inner, outer[::-1], normal))
+    return np.concatenate(out)
 
 
 def capped_parts(vertices, faces, part):
@@ -1274,7 +1364,10 @@ def shell_surface(path, walls, budget=BUDGET['triangles'] // 2, say=lambda *_: N
     vertices, faces = _parted_forks(vertices, faces)
     vertices, faces, record['holesClosed'] = shell.filled(vertices, faces, spanned=shell.spanning(walls_v, walls_f))
     if CAPPED:
-        vertices, faces, part = sleeve_parts(vertices, faces, lines)
+        vertices, faces, part = sleeve_parts(vertices, faces, lines, BRIDGE_WIDTH if BRIDGED else 0.0)
+        if BRIDGED:
+            vertices, faces = _compact(vertices, faces[part != BRIDGE_PART])
+            part = part[part != BRIDGE_PART]
     else:
         part = np.full(len(faces), -1)
     seam = seam_bits(faces, part, len(vertices))
@@ -2133,7 +2226,7 @@ def cached_shell(cache, mesh, walls, say=lambda *_: None):
     from pathlib import Path
     from . import reduce
     budget = BUDGET['triangles'] // 2 - (CAP_FACES if CAPPED else 0)
-    path = cache / (f'shell-{digest(mesh, np.asarray(walls[0]), np.asarray(walls[1]), budget, LONGEST, LAST_SHIFT, CAPPED, CAP_SIDE, SLICE_SNAP, Path(reduce.__file__), Path(shell.__file__))}.npz')
+    path = cache / (f'shell-{digest(mesh, np.asarray(walls[0]), np.asarray(walls[1]), budget, LONGEST, LAST_SHIFT, CAPPED, CAP_SIDE, SLICE_SNAP, BRIDGED, BRIDGE_WIDTH, Path(reduce.__file__), Path(shell.__file__))}.npz')
     if path.is_file():
         with np.load(path) as held:
             say('shell from the cache', path.name)
@@ -2229,13 +2322,19 @@ def run(document, mesh, colours, raw, xatlas, output, body_pack, number, body='p
     walls = cached_surface(cache, Path(mesh), say)
     lines = sleeves(walls[0], walls[1])
     generated, faces, part, record = cached_shell(cache, Path(mesh), walls[:2], say)
-    if CAPPED:
+    band = np.zeros((0, 3), int)
+    if CAPPED and BRIDGED:
+        band, colour_from = bridge(generated, faces, part, lines[0]), generated
+        record['band'] = int(len(band))
+    elif CAPPED:
         generated, faces, colour_from = capped_parts(generated, faces, part)
     else:
         generated, faces = parted_sleeves(generated, faces, lines[0])
         colour_from = generated
     record['partedSleeves'] = int(len(generated) - len(np.unique(faces)))  # 0: every vertex is used
     fitted_vertices, faces, frames, bones, matrix, fit_record = rig(generated, faces, body_pack, body, outfit, animations, say, lines)
+    # rigged apart, each sleeve on its arm and the body on the torso; the bands join them, each end on its own weights
+    faces = np.concatenate([faces, band])
     # the lining: the shell again, wound inward `shell.GAP` inside it, on the very same weights (`shell`)
     shell_faces, count = faces, len(generated)
     generated, faces = shell.lined(generated, shell_faces, shell.GAP / fit_record['scale'])

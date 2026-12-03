@@ -662,5 +662,43 @@ class CoatTest(unittest.TestCase):
         self.assertEqual(read['nodes']['rootdummy']['parent'], 'srn_an_dm_coat')
 
 
+class BridgedSleevesTest(unittest.TestCase):
+    def setUp(self):
+        # a tube along x from -2 to 2: beyond 1.5 either way a sleeve, the rest above the armpits; the torso's sides at
+        # x = -0.49 and 0.49, so the seams stand at -0.5 and 0.5
+        body = np.array([[-0.49, 0.0], [0.49, 0.0]])
+        self.lines = {side: {'rings': [(0.0, np.zeros((1, 2)), body, 0.0)]} for side in 'lr'}
+        self.saved = robe.regions, robe.CAP_SIDE
+        robe.regions = lambda vertices, faces, lines: np.select(
+            [np.asarray(vertices)[:, 0] > 1.5, np.asarray(vertices)[:, 0] < -1.5], [robe.SLEEVE['r'], robe.SLEEVE['l']], robe.HIGH)
+        robe.CAP_SIDE = 0.01
+
+    def tearDown(self):
+        robe.regions, robe.CAP_SIDE = self.saved
+
+    def test_a_band_of_plain_faces_joins_each_sleeve_to_the_body_where_the_surface_between_was_left_out(self):
+        from .test_split import open_edges, tube
+        v, f, _ = tube((-2, 0, 0), (2, 0, 0), 0.3, around=24, along=40)
+        ends = len(open_edges(f))
+        v, f, part = robe.sleeve_parts(v, f, self.lines, 0.25)
+        kept = part != robe.BRIDGE_PART
+        v, f = robe._compact(v, f[kept])
+        part = part[kept]
+        middle = v[f].mean(axis=1)[:, 0]
+        self.assertTrue((np.abs(middle[part == -1]) < 0.5).all())
+        self.assertTrue((middle[part == robe.SLEEVE['r']] > 0.75).all() and (middle[part == robe.SLEEVE['l']] < -0.75).all())
+        band = robe.bridge(v, f, part, self.lines, 0.25)
+        whole = np.concatenate([f, band])
+        # closed again but at the tube's ends, each edge run once each way: wound as the tube
+        self.assertEqual(len(open_edges(whole)), ends)
+        directed = np.concatenate([whole[:, [0, 1]], whole[:, [1, 2]], whole[:, [2, 0]]])
+        self.assertEqual(len(np.unique(directed, axis=0)), len(directed))
+        corners = v[band]
+        normal = np.cross(corners[:, 1] - corners[:, 0], corners[:, 2] - corners[:, 0])
+        out = corners.mean(axis=1) * [0.0, 1.0, 1.0]
+        self.assertTrue(((normal * out).sum(axis=1) > 0).all())  # out from the tube's line
+        np.testing.assert_allclose(np.sort(np.unique(np.round(np.abs(corners[:, :, 0]), 6))), [0.5, 0.75])
+
+
 if __name__ == '__main__':
     unittest.main()
