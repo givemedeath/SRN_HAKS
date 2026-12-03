@@ -453,6 +453,117 @@ def parted_sleeves(vertices, faces, lines=None):
     return vertices, faces
 
 
+CAPPED = True  # sleeves cut from the body all round the armhole, with a cap tucked under it (`capped_sleeves`), as the
+# base game's coats make them: joined at the shoulder, the street jacket's shoulders stretched into shards with the arms
+# raised whatever their blend (robe-f60 to f79); else parted below the armpits only (`parted_sleeves`)
+CAP_SHIFT = 0.07  # metres toward the shoulder from the armpit's plane, square to the sleeve's line, that the armhole seam lies
+CAP_RADIUS = 0.14  # metres from the sleeve's line within which the seam cuts (above the armpits; `regions` parts it below)
+CAP_TUCK, CAP_IN = 0.04, 0.01  # metres the cap runs on past the seam, back along the sleeve's line, and is drawn in toward it
+CAP_FACES = 500  # faces of each wall's budget kept for the caps: the street jacket's took 321
+
+
+def capped_sleeves(vertices, faces, lines):
+    """(vertices, faces): the sleeves cut from the body all round their armholes, each with a cap tucked under the
+    body's edge. Below the armpits a sleeve is what `regions` parts; above them, what lies past the plane square to
+    the sleeve's line `CAP_SHIFT` toward the shoulder from the armpit and within `CAP_RADIUS` of the line, joined to
+    the sleeve. A face is the sleeve's when two of its corners are; a vertex sleeve and body faces share is doubled,
+    the sleeve's faces taking the copy, and from each edge of the cut the sleeve runs on `CAP_TUCK` back along its line,
+    `CAP_IN` in toward it: raised, the arm takes the sleeve and its cap from under the body's edge, no face stretched
+    across the seam. The base game's coats (pfh0_robe020) are made so: each sleeve a skin of its own on the arm."""
+    vertices, faces = np.asarray(vertices, float), np.asarray(faces, int).copy()
+    region = regions(vertices, faces, lines)
+    links = np.concatenate([faces[:, [0, 1]], faces[:, [1, 2]], faces[:, [2, 0]]])
+    for side in 'lr':
+        point, axis = np.asarray(lines[side]['point'], float), seams.unit(np.asarray(lines[side]['axis'], float))
+        armpit = point + axis * (lines[side]['armpit'] - point[2]) / axis[2]
+        relative = vertices - armpit
+        along = relative @ axis
+        radial = np.linalg.norm(relative - along[:, None] * axis, axis=1)
+        cap = (region == HIGH) & (along + CAP_SHIFT > 0) & (radial < CAP_RADIUS)
+        mine = cap | (region == SLEEVE[side])
+        # only the cap joined to its sleeve: the seam's plane also passed through the jacket's front opening
+        kept = links[mine[links].all(axis=1)]
+        graph = scipy.sparse.coo_matrix((np.ones(len(kept)), (kept[:, 0], kept[:, 1])), shape=(len(vertices),) * 2)
+        label = scipy.sparse.csgraph.connected_components(graph, directed=False)[1]
+        joined = np.isin(label, np.unique(label[region == SLEEVE[side]]))
+        region[cap & joined] = SLEEVE[side]
+    corners = region[faces]
+    part, capping = np.full(len(faces), -1), np.zeros(len(faces), bool)
+    for side in 'lr':
+        part[(corners == SLEEVE[side]).sum(axis=1) >= 2] = SLEEVE[side]
+    for side in 'lr':
+        mine = part == SLEEVE[side]
+        body = np.zeros(len(vertices), bool)
+        body[faces[~mine].ravel()] = True
+        shared = np.unique(faces[mine].ravel())
+        shared = shared[body[shared]]
+        copy = np.full(len(vertices), -1)
+        copy[shared] = len(vertices) + np.arange(len(shared))
+        vertices = np.concatenate([vertices, vertices[shared]])
+        rows = faces[mine]
+        # the cut: the edges a sleeve face and a body face held both, a→b as the sleeve's face holds it
+        sides = lambda held: np.concatenate([held[:, [0, 1]], held[:, [1, 2]], held[:, [2, 0]]])
+        body_edges = {tuple(edge) for edge in np.sort(sides(faces[~mine]), axis=1).tolist()}
+        edges = sides(rows)
+        rim = edges[np.array([tuple(edge) in body_edges for edge in np.sort(edges, axis=1).tolist()], bool).reshape(-1)]
+        rim = copy[rim]
+        faces[mine] = np.where(copy[rows] >= 0, copy[rows], rows)
+        # the cap: from each edge of the cut, two faces b a a' and b a' b'
+        point, axis = np.asarray(lines[side]['point'], float), seams.unit(np.asarray(lines[side]['axis'], float))
+        ring = np.unique(rim.ravel())
+        relative = vertices[ring] - point
+        out = relative - (relative @ axis)[:, None] * axis
+        out /= np.maximum(np.linalg.norm(out, axis=1, keepdims=True), 1e-9)
+        tucked = np.full(len(vertices), -1)
+        tucked[ring] = len(vertices) + np.arange(len(ring))
+        vertices = np.concatenate([vertices, vertices[ring] - axis * CAP_TUCK - out * CAP_IN])
+        a, b = rim[:, 0], rim[:, 1]
+        faces = np.concatenate([faces, np.stack([b, a, tucked[a]], axis=1), np.stack([b, tucked[a], tucked[b]], axis=1)])
+        part = np.concatenate([part, np.full(2 * len(rim), SLEEVE[side])])  # the next side's faces still line up
+        capping = np.concatenate([capping, np.ones(2 * len(rim), bool)])
+    # where the cut passed a vertex twice, its cap faces put a third face on an edge: they are left out
+    while True:
+        key = np.sort(np.concatenate([faces[:, [0, 1]], faces[:, [1, 2]], faces[:, [2, 0]]]), axis=1)
+        unique, back, uses = np.unique(key, axis=0, return_inverse=True, return_counts=True)
+        crowded = (uses[back.ravel()] > 2).reshape(3, -1).any(axis=0) & capping
+        if not crowded.any():
+            break
+        faces, capping = faces[~crowded], capping[~crowded]
+    used = np.zeros(len(vertices), bool)
+    used[faces.ravel()] = True
+    renumber = np.cumsum(used) - 1
+    return vertices[used], renumber[faces]
+
+
+def parted_weights(vertices, faces, bones, matrix):
+    """`matrix` with each piece of the jacket on its own bones: a piece apart from the body that follows an arm more
+    than anything else (a sleeve `capped_sleeves` cut off) wholly on that arm, all it followed besides that arm's upper
+    arm and forearm moved onto the upper arm; on the rest, an arm's share moved onto that shoulder's helper, which turns
+    half as far (`HELPERS`), or onto the torso without one, so the body's armhole edge rises half with the arm."""
+    vertices, faces, matrix = np.asarray(vertices, float), np.asarray(faces, int), np.asarray(matrix, float).copy()
+    links = np.concatenate([faces[:, [0, 1]], faces[:, [1, 2]]])
+    graph = scipy.sparse.coo_matrix((np.ones(len(links)), (links[:, 0], links[:, 1])), shape=(len(vertices),) * 2)
+    label = scipy.sparse.csgraph.connected_components(graph, directed=False)[1]
+    for side in 'lr':
+        arm = [bones.index(bone) for bone in (side + 'bicep_g', side + 'forearm_g') if bone in bones]
+        if not arm:
+            continue
+        share = matrix[:, arm].sum(axis=1)
+        means = np.bincount(label, share) / np.maximum(np.bincount(label), 1)
+        sleeve = means[label] > 0.5
+        others = np.ones(len(bones), bool)
+        others[arm] = False
+        moved = matrix[np.ix_(sleeve, others)].sum(axis=1)
+        matrix[np.ix_(sleeve, np.flatnonzero(others))] = 0.0
+        matrix[sleeve, arm[0]] += moved
+        helper = 'srn_' + side + 'shoulder'
+        to = bones.index(helper) if helper in bones else bones.index('torso_g')
+        held = matrix[np.ix_(~sleeve, arm)].sum(axis=1)
+        matrix[np.ix_(~sleeve, arm)] = 0.0
+        matrix[~sleeve, to] += held
+    return limited(matrix)
+
+
 def allowed(vertices, faces, region):
     """({'l', 'r', 'trunk'}: per vertex, how far it may follow that arm's bones or the torso's): wholly on its own
     part (an arm on its sleeve and above the armpits, the torso on the body), fading to nothing `SEAM` over the
@@ -1816,7 +1927,7 @@ def rig(vertices, faces, body_pack, body='pmh0', outfit=None, animations=(), say
         bones, matrix = coat_weights(fitted_vertices, bones, matrix, frames)
         bones, matrix = shoulder_weights(bones, matrix)
         matrix = smooth_shoulders(fitted_vertices, faces, bones, matrix, frames)
-        matrix = sleeve_follows(fitted_vertices, bones, matrix, frames)
+        matrix = parted_weights(fitted_vertices, faces, bones, matrix) if CAPPED else sleeve_follows(fitted_vertices, bones, matrix, frames)
         fitted_vertices, frames = to_arm_rest(fitted_vertices, bones, matrix, frames, arm_rest(nodes, bind))
         record['armRest'] = ARM_REST
         record['coat'] = {'supermodel': plays['supermodel'], 'overlays': sorted(plays['overlays']),
@@ -1875,7 +1986,7 @@ def cached_shell(cache, mesh, walls, say=lambda *_: None):
     import json
     from pathlib import Path
     from . import reduce
-    budget = BUDGET['triangles'] // 2
+    budget = BUDGET['triangles'] // 2 - (CAP_FACES if CAPPED else 0)
     path = cache / (f'shell-{digest(mesh, np.asarray(walls[0]), np.asarray(walls[1]), budget, LONGEST, LAST_SHIFT, Path(reduce.__file__), Path(shell.__file__))}.npz')
     if path.is_file():
         with np.load(path) as held:
@@ -1972,7 +2083,7 @@ def run(document, mesh, colours, raw, xatlas, output, body_pack, number, body='p
     walls = cached_surface(cache, Path(mesh), say)
     lines = sleeves(walls[0], walls[1])
     generated, faces, record = cached_shell(cache, Path(mesh), walls[:2], say)
-    generated, faces = parted_sleeves(generated, faces, lines[0])
+    generated, faces = (capped_sleeves if CAPPED else parted_sleeves)(generated, faces, lines[0])
     record['partedSleeves'] = int(len(generated) - len(np.unique(faces)))  # 0: every vertex is used
     fitted_vertices, faces, frames, bones, matrix, fit_record = rig(generated, faces, body_pack, body, outfit, animations, say, lines)
     # the lining: the shell again, wound inward `shell.GAP` inside it, on the very same weights (`shell`)

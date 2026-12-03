@@ -123,6 +123,46 @@ class SleevesTest(unittest.TestCase):
         self.assertAlmostEqual(middle, 0.0, places=6)
 
 
+class CappedSleevesTest(unittest.TestCase):
+    def setUp(self):
+        # a strip of four squares in x 0-2, z 0-2: the column x = 2 the left sleeve, the rest above the armpits
+        self.grid = np.array([[x, 0.0, z] for z in (0.0, 1.0, 2.0) for x in (0.0, 1.0, 2.0)])
+        self.faces = np.array([[0, 1, 4], [0, 4, 3], [1, 2, 5], [1, 5, 4], [3, 4, 7], [3, 7, 6], [4, 5, 8], [4, 8, 7]])
+        region = np.full(9, robe.HIGH)
+        region[[2, 5, 8]] = robe.SLEEVE['l']
+        self.lines = {'l': {'point': np.array([2.0, 0.0, 1.0]), 'axis': np.array([1.0, 0.0, -1e-3]), 'armpit': 1.0},
+                      'r': {'point': np.array([-2.0, 0.0, 1.0]), 'axis': np.array([-1.0, 0.0, -1e-3]), 'armpit': 1.0}}
+        self.saved = robe.regions, robe.CAP_SHIFT, robe.CAP_RADIUS
+        robe.regions = lambda vertices, faces, lines: region.copy()
+        robe.CAP_SHIFT, robe.CAP_RADIUS = 1.5, 10.0  # the seam between the columns x = 0 and x = 1
+
+    def tearDown(self):
+        robe.regions, robe.CAP_SHIFT, robe.CAP_RADIUS = self.saved
+
+    def test_the_sleeve_is_cut_from_the_body_all_round_and_capped_back_under_it(self):
+        vertices, faces = robe.capped_sleeves(self.grid, self.faces, self.lines)
+        np.testing.assert_allclose(vertices[:9], self.grid)
+        body = faces[(faces < 9).all(axis=1) & (vertices[faces][:, :, 0] < 0.5).any(axis=1)]
+        sleeve = faces[~np.isin(np.arange(len(faces)), [np.flatnonzero((faces == row).all(axis=1))[0] for row in body])]
+        self.assertFalse(set(body.ravel().tolist()) & set(sleeve.ravel().tolist()))
+        # the cut zigzags 0-4, 4-3, 3-7 between the faces the sleeve's two corners claim: two cap faces an edge, the
+        # strip's border not capped, the cap's far edge set back along the line
+        self.assertEqual(len(faces), 8 + 6)
+        cap = vertices[len(vertices) - 4:]
+        np.testing.assert_allclose(np.sort(cap[:, 0]), np.array([0.0, 0.0, 1.0, 1.0]) - robe.CAP_TUCK, atol=1e-3)
+        edges = np.sort(np.concatenate([faces[:, [0, 1]], faces[:, [1, 2]], faces[:, [2, 0]]]), axis=1)
+        self.assertLessEqual(int(np.unique(edges, axis=0, return_counts=True)[1].max()), 2)
+
+    def test_a_piece_on_an_arm_follows_it_alone_and_the_body_gives_its_arm_share_to_the_helper(self):
+        vertices = np.array([[0, 0, 0], [1, 0, 0], [0, 1, 0], [5, 0, 0], [6, 0, 0], [5, 1, 0.0]])
+        faces = np.array([[0, 1, 2], [3, 4, 5]])
+        bones = ['torso_g', 'lbicep_g', 'lforearm_g', 'srn_lshoulder']
+        matrix = np.array([[1.0, 0, 0, 0], [0.7, 0.3, 0, 0], [1.0, 0, 0, 0], [0.2, 0.8, 0, 0], [0, 0.5, 0.5, 0], [0, 0.6, 0, 0.4]])
+        out = robe.parted_weights(vertices, faces, bones, matrix)
+        np.testing.assert_allclose(out[1], [0.7, 0.0, 0.0, 0.3])  # the body's armhole edge on the helper
+        np.testing.assert_allclose(out[3:], [[0, 1.0, 0, 0], [0, 0.5, 0.5, 0], [0, 1.0, 0, 0]])  # the sleeve on the arm
+
+
 class SeenTest(unittest.TestCase):
     def test_a_piece_shut_inside_a_box_is_hidden_and_the_box_shows(self):
         def box(size, at=0.0):
