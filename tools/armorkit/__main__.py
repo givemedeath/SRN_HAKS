@@ -289,7 +289,8 @@ def command_poses(args):
         under = {slot: int(number) for slot in filled if slot not in mine}
     spec, labels = poses.spec(args.bake, args.output, args.stock, args.hak, tlk=args.tlk, preset=args.preset, without=args.without,
                               colours=json.loads(args.colours) if args.colours else None, under=under,
-                              cells=[int(cell) for cell in listed(args.cells)] if args.cells else (), body_pack=args.body_pack)
+                              cells=[int(cell) for cell in listed(args.cells)] if args.cells else (), body_pack=args.body_pack,
+                              robe_colours=json.loads(args.robe_colours) if args.robe_colours else None)
     if args.hold:
         spec['hold'] = args.hold  # seconds the game stays on each shot: longer where the machine is busy and the capture falls behind
     record = poses.build(spec, labels, args.output, args.nwn_root)
@@ -507,6 +508,7 @@ def main(argv=None):
     p.add_argument('--cells', help='comma-separated logo cells the actors are set to in turn, for a part with a badge')
     p.add_argument('--under', help='REGISTRY=NUMBER: every actor also wears that published outfit, from the packs in --hak (an accessory is looked at on it)')
     p.add_argument('--colours', help='JSON of colour channels to wear in another colour than the six contrasting ones, e.g. {"cloth1": 22}; no two channels the same')
+    p.add_argument('--robe-colours', help='JSON of colour channels a worn robe wears in place of its contrasting ones (a realistic run), e.g. {"cloth1": 45}')
     p.add_argument('--run', action='store_true', help='start the game client on the fixture and capture its shots')
     p.add_argument('--wait', type=float, help='seconds to wait for another session\'s client to close first')
     p.add_argument('--settle', type=float, default=1.2, help='seconds between a shot line and its capture')
