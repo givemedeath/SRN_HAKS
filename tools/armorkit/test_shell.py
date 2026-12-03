@@ -52,6 +52,21 @@ class ShellTest(unittest.TestCase):
         normal = np.cross(out_v[out_f[:, 1]] - out_v[out_f[:, 0]], out_v[out_f[:, 2]] - out_v[out_f[:, 0]])
         self.assertTrue((normal[len(f):, 2] > 0).all())  # wound as the sheet
 
+    def test_a_large_hole_the_surface_runs_across_is_closed_and_one_it_does_not_left(self):
+        xs = np.linspace(0, 0.5, 26)
+        v = np.array([(x, y, 0.0) for y in xs for x in xs])
+        index = lambda i, j: j * len(xs) + i
+        cells = [(i, j) for j in range(len(xs) - 1) for i in range(len(xs) - 1)
+                 if not (3 <= i < 9 and 3 <= j < 9) and not (14 <= i < 20 and 14 <= j < 20)]  # two holes 12 cm square
+        f = np.array([face for i, j in cells for face in ((index(i, j), index(i + 1, j), index(i + 1, j + 1)),
+                                                           (index(i, j), index(i + 1, j + 1), index(i, j + 1)))])
+        # the generated surface runs across the first hole only, 5 mm under the sheet
+        spanned = lambda points: (np.asarray(points)[:, 0] < 0.25, np.asarray(points) - [0.0, 0.0, 0.005])
+        out_v, out_f, count = shell.filled(v, f, most=0.1, spanned=spanned)
+        self.assertEqual(count, 1)
+        np.testing.assert_allclose(out_v[-1], [0.12, 0.12, -0.005])  # its middle set on the surface
+        self.assertEqual(len(shell.filled(v, f, most=0.1)[1]), len(f))  # without the surface, neither is closed
+
     def test_the_lining_lies_inside_and_turns_in(self):
         v, f, _ = tube((0, 0, 0), (0, 0, 0.4), 0.1, around=32, along=20)
         both_v, both_f = shell.lined(v, f, gap=0.004)

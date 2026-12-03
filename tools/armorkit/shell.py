@@ -22,6 +22,30 @@ ISLAND = 0.012  # square metres: a piece of shell or lining smaller than this go
 # armpits' creases left pieces of shell turned toward the sleeves on the lining's side (2026-12-02)
 HOLE = 0.12  # metres round: a hole in the shell up to this is closed, a fan from its middle
 GAP = 0.004  # metres the lining lies inside the shell
+SPANNED = 0.8  # metres round: a hole up to this that the generated surface runs across is closed too (`filled`)
+SPAN = 0.015  # metres from the generated surface a point of a hole's fan may lie and be on it
+SPAN_SHARE = 0.9  # the share of the fan's points on the surface for the surface to run across the hole
+
+
+def spanning(vertices, faces, samples=200000, rng=None):
+    """points -> (on, nearest): whether each point lies within `SPAN` of the surface (`vertices`, `faces`), sampled
+    at `samples` points, and the nearest of those."""
+    import scipy.spatial
+    vertices, faces = np.asarray(vertices, float), np.asarray(faces, int)
+    rng = np.random.default_rng(0) if rng is None else rng
+    _, area = _normals(vertices, faces)
+    pick = rng.choice(len(faces), samples, p=area / area.sum())
+    u, v = rng.random((2, samples))
+    flip = u + v > 1
+    u[flip], v[flip] = 1 - u[flip], 1 - v[flip]
+    corners = vertices[faces[pick]]
+    points = corners[:, 0] + u[:, None] * (corners[:, 1] - corners[:, 0]) + v[:, None] * (corners[:, 2] - corners[:, 0])
+    tree = scipy.spatial.cKDTree(points)
+
+    def spanned(query):
+        distance, nearest = tree.query(np.asarray(query, float))
+        return distance < SPAN, points[nearest]
+    return spanned
 
 
 def _normals(vertices, faces):
@@ -97,9 +121,13 @@ def outer_wall(vertices, faces, ways):
     return keep
 
 
-def filled(vertices, faces, most=HOLE):
+def filled(vertices, faces, most=HOLE, spanned=None, widest=SPANNED):
     """(vertices, faces, count): each hole whose rim runs once round, `most` long at most, closed by a fan of faces
-    from a new vertex at its middle, wound as the faces round it."""
+    from a new vertex at its middle, wound as the faces round it. With `spanned` (points -> (on, nearest): whether
+    each point lies on the generated surface, and the nearest point of it), so too a hole up to `widest` round that
+    the surface runs across (`SPAN_SHARE` of the fan's points on it), its middle set on the surface: the shell
+    missed the street jacket's back either side of the spine, two holes 35 cm round that showed the shirt, wider
+    than its cuffs (robe-f83). A cuff, the neck or a hem has no surface across it."""
     vertices, faces = np.asarray(vertices, float), np.asarray(faces, int)
     ends = np.concatenate([faces[:, [0, 1]], faces[:, [1, 2]], faces[:, [2, 0]]])
     _, inverse, uses = np.unique(np.sort(ends, axis=1), axis=0, return_inverse=True, return_counts=True)
@@ -120,10 +148,18 @@ def filled(vertices, faces, most=HOLE):
         if at != start or len(loop) < 3:
             continue
         ring = vertices[loop]
-        if np.linalg.norm(ring - np.roll(ring, -1, axis=0), axis=1).sum() > most:
-            continue
+        round_ = np.linalg.norm(ring - np.roll(ring, -1, axis=0), axis=1).sum()
+        middle = ring.mean(axis=0)
+        if round_ > most:
+            if spanned is None or round_ > widest:
+                continue
+            fan = np.concatenate([middle[None], middle + (ring - middle) * 0.5, (ring + np.roll(ring, -1, axis=0)) / 2 * 0.25 + middle * 0.75])
+            on, _ = spanned(fan)
+            if np.mean(on) < SPAN_SHARE:
+                continue
+            middle = spanned(middle[None])[1][0]
         centre = len(vertices) + len(added)
-        added.append(ring.mean(axis=0))
+        added.append(middle)
         fans += [[loop[(k + 1) % len(loop)], loop[k], centre] for k in range(len(loop))]
         count += 1
     return (np.concatenate([vertices, np.array(added).reshape(-1, 3)]),

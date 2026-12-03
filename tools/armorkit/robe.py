@@ -1220,7 +1220,7 @@ def shell_surface(path, walls, budget=BUDGET['triangles'] // 2, say=lambda *_: N
     record['shellFaces'] = int(keep.sum())
     faces = _zipped(faces, source)
     vertices, faces = _parted_forks(vertices, faces)
-    vertices, faces, record['holesClosed'] = shell.filled(vertices, faces)
+    vertices, faces, record['holesClosed'] = shell.filled(vertices, faces, spanned=shell.spanning(walls_v, walls_f))
     kept, faces, _ = reduce.reduce(vertices, faces, budget, None, _rims(faces, len(vertices)), longest=LONGEST)
     vertices, faces = _compact(vertices[kept], faces)
     for _ in range(3):
