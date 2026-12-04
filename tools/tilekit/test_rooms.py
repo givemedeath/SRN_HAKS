@@ -122,6 +122,21 @@ class Made(unittest.TestCase):
         nodes = piece('lamp', box('lamp', 0, 1, 0, 1, 0, 1, ('bitmap ek_ad_lamp',)), box('halo', 0, 1, 0, 1, 1, 2, ('bitmap ek_ad_lamp_h',)))
         self.assertEqual([node.name for node in rooms.without_halos(nodes) if node.rendered], ['lamp'])
 
+    def test_a_piece_is_baked_lighter_by_its_budget_alone(self):  # bar stools at a sofa's triangles took the bar to 75k (2026-12-04)
+        pieces = {'stool': piece('stool', box('stool', 0, 1, 0, 1, 0, 1))}
+        self.assertIs(rooms.lighter(pieces, None), pieces); self.assertIs(rooms.lighter(pieces, None, {'other': 100}), pieces)
+        with self.assertRaisesRegex(ValueError, 'fewer triangles.*: stool'):
+            rooms.lighter(pieces, None, {'stool': 10})
+        with tempfile.TemporaryDirectory() as folder:
+            rooms_ = Path(folder) / 'rooms'; self.assertEqual(rooms.budgets(rooms_), {})
+            for most, wanted in ((600, None), (99, '100 to'), (rooms.MOST + 1, '100 to'), (600.0, '100 to')):
+                rooms.budgets_path(rooms_).write_text(json.dumps({'stool': most}), encoding='utf-8')
+                if wanted:
+                    with self.assertRaisesRegex(ValueError, wanted):
+                        rooms.budgets(rooms_)
+                else:
+                    self.assertEqual(rooms.budgets(rooms_), {'stool': 600})
+
     def test_a_room_with_no_props_is_the_same_twice(self):
         tiles, _ = made(); self.assertEqual(tiles['tst_denu_01'][0].replace('denu', 'denf'), tiles['tst_denf_01'][0])
 

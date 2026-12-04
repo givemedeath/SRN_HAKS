@@ -97,24 +97,24 @@
   {
    "kind": "dome",
    "at": [
-    2.25,
-    1.8
+    1.49,
+    1.6
    ],
    "under": 4.0
   },
   {
    "kind": "dome",
    "at": [
-    2.25,
-    4.4
+    1.49,
+    4.23
    ],
    "under": 4.0
   },
   {
    "kind": "dome",
    "at": [
-    6.8,
-    2.6
+    7.6,
+    2.0
    ],
    "under": 4.0
   },
@@ -146,30 +146,38 @@
  "props": [
   {"piece": "bar_clutter", "at": [4.58, 5.959, 0.0], "faces": "s"},
   {"piece": "bar_clutter", "at": [4.58, 7.799, 0.0], "faces": "s"},
-  {"piece": "jvb_sit01", "at": [3.4, 5.25, 0.0], "turn": 0, "scale": 1.45},
-  {"piece": "jvb_sit01", "at": [4.2, 5.25, 0.0], "turn": 0, "scale": 1.45},
-  {"piece": "jvb_sit01", "at": [5.0, 5.25, 0.0], "turn": 0, "scale": 1.45},
-  {"piece": "jvb_sit01", "at": [5.8, 5.25, 0.0], "turn": 0, "scale": 1.45},
-  {"piece": "jvb_sit01", "at": [6.5, 5.25, 0.0], "turn": 0, "scale": 1.45},
-  {"piece": "jvb_couch04", "at": [0.888, 1.8, 0.0], "faces": "e"},
-  {"piece": "jz_sfp121", "at": [2.25, 1.8, 0.0], "turn": 0},
-  {"piece": "jvb_chair08", "at": [3.351, 1.8, 0.0], "faces": "w"},
-  {"piece": "jvb_couch04", "at": [0.888, 4.4, 0.0], "faces": "e"},
-  {"piece": "jz_sfp121", "at": [2.25, 4.4, 0.0], "turn": 0},
-  {"piece": "jvb_chair08", "at": [3.351, 4.4, 0.0], "faces": "w"},
-  {"piece": "jhb_rtable01", "at": [6.798, 2.601, 0.0], "turn": 0},
-  {"piece": "jvb_chair08", "at": [6.8, 1.45, 0.0], "faces": "n"},
-  {"piece": "jvb_chair08", "at": [6.8, 3.751, 0.0], "faces": "s"},
-  {"piece": "jvb_chair08", "at": [5.65, 2.6, 0.0], "faces": "e"},
+  {"piece": "ek_hs_stool", "at": [3.4, 5.25, 0.0], "turn": 0},
+  {"piece": "ek_hs_stool", "at": [4.2, 5.25, 0.0], "turn": 0},
+  {"piece": "ek_hs_stool", "at": [5.0, 5.25, 0.0], "turn": 0},
+  {"piece": "ek_hs_stool", "at": [5.8, 5.25, 0.0], "turn": 0},
+  {"piece": "ek_hs_stool", "at": [6.6, 5.25, 0.0], "turn": 0},
+  {"piece": "ek_hs_booth", "at": [1.49, 0.73, 0.0], "faces": "n"},
+  {"piece": "ek_hs_cafesq", "at": [1.49, 1.6, 0.0], "turn": 0},
+  {"piece": "ek_hs_booth", "at": [1.49, 2.47, 0.0], "faces": "s"},
+  {"piece": "ek_hs_booth", "at": [1.49, 3.36, 0.0], "faces": "n"},
+  {"piece": "ek_hs_cafesq", "at": [1.49, 4.23, 0.0], "turn": 0},
+  {"piece": "ek_hs_booth", "at": [1.49, 5.1, 0.0], "faces": "s"},
+  {"piece": "ek_hs_sconce", "at": [0.3, 1.6, 0.0], "faces": "e"},
+  {"piece": "ek_hs_sconce", "at": [0.3, 4.23, 0.0], "faces": "e"},
+  {"piece": "ek_hs_cocktail", "at": [7.6, 2.0, 0.0], "turn": 0},
+  {"piece": "ek_hs_stool", "at": [7.6, 1.05, 0.0], "turn": 0},
+  {"piece": "ek_hs_stool", "at": [7.6, 2.95, 0.0], "turn": 0},
+  {"piece": "ek_hs_arterm", "at": [9.15, 1.0, 0.0], "faces": "w"},
+  {"piece": "jvb_arcad03", "at": [9.211, 2.25, 0.0], "faces": "w"},
+  {"piece": "ek_hs_darts", "at": [9.622, 3.6, 0.0], "faces": "w"},
   {"piece": "jukebox", "at": [9.385, 4.992, 0.0], "faces": "w"},
-  {"piece": "jvb_arcad01", "at": [9.189, 1.201, 0.0], "faces": "w"},
-  {"piece": "jvb_arcad03", "at": [9.211, 2.1, 0.0], "faces": "w"},
+  {"piece": "ek_hs_speaker", "at": [2.4, 0.44, 0.0], "faces": "n"},
+  {"piece": "ek_hs_speaker", "at": [7.6, 0.44, 0.0], "faces": "n"},
+  {"piece": "ek_hs_trideo", "at": [4.6, 8.186, 0.0], "faces": "s"},
   {"piece": "ek_hs_martini", "at": [0.263, 6.9, -0.5], "faces": "e", "obstacle": false},
-  {"piece": "ek_ad_crate", "at": [1.0, 9.34, 0.0], "faces": "s"},
-  {"piece": "ek_ad_crate", "at": [2.3, 9.34, 0.0], "faces": "s"},
+  {"piece": "ek_hs_keg", "at": [0.6, 9.45, 0.0], "turn": 0},
+  {"piece": "ek_hs_keg", "at": [1.15, 9.45, 0.0], "turn": 0},
+  {"piece": "ek_hs_keg", "at": [1.7, 9.45, 0.0], "turn": 0},
+  {"piece": "ek_hs_crate", "at": [2.3, 9.54, 0.0], "faces": "s"},
+  {"piece": "ek_hs_crate", "at": [2.3, 9.1, 0.0], "faces": "s"},
   {"piece": "jz_shelves01", "at": [3.599, 9.516, 0.0], "faces": "s"},
   {"piece": "jz_shelvesl01", "at": [5.599, 9.516, 0.0], "faces": "s"},
   {"piece": "udp2-p-98", "at": [8.1, 7.9, 0.0], "turn": 0}
  ],
- "placeLater": [{"what": "a door in the opening and one to the storage"}, {"what": "the bar as the barkeeper's store"}, {"what": "the jukebox and the arcade games as things to use"}]
+ "placeLater": [{"what": "a door in the opening and one to the storage"}, {"what": "the bar as the barkeeper's store"}, {"what": "the jukebox, the arcade games and the dartboard as things to use"}]
 }
