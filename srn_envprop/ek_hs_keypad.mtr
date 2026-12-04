@@ -1,0 +1,8 @@
+renderhint NormalAndSpecMapped
+
+texture0 ek_hs_keypad
+texture1 ek_hs_keypad_n
+texture2 ek_hs_keypad_s
+texture3 ek_hs_keypad_r
+texture4 null
+texture5 ek_hs_keypad_i

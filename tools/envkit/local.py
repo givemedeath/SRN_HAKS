@@ -18,29 +18,97 @@ SHAPE_VAE, TEXTURE_VAE = 'trellis_2_shape_vae_bf16.safetensors', 'trellis_2_text
 MOGE = 'moge_2_vitl_normal_fp16.safetensors'
 MAPS = ('base_color', 'metallic', 'roughness', 'normal')
 MASTER_TRIANGLES = 200000
+REMESH, REMESH_BAND = 192, 2.0  # the remesh grid and its closing radius in cells (see compile_local)
+REMESH_FINE, FINE_TRIANGLES = 384, 12000  # a finer grid for props whose small parts matter, and the fewest triangles it is cut to (see compile_local)
 
 
-def matte(source, target, tolerance=18):
-    """Write `source` with its plain background made transparent: everything reachable from the image border through
-    pixels within `tolerance` of the corner colour. White inside the object (a label, a recycling mark) is kept."""
+def subject(image, tolerance=18):
+    """Where `image` is its subject and not its plain background (a boolean array): everything not reachable from the
+    image border through pixels within `tolerance` of the corner colour. White inside the object (a label, a recycling
+    mark) is kept."""
     import numpy as np
-    from PIL import Image, ImageDraw
-    image = Image.open(source).convert('RGB'); width, height = image.size
+    from PIL import ImageDraw
+    image = image.convert('RGB'); width, height = image.size
     key = (255, 0, 255) if image.getpixel((0, 0)) != (255, 0, 255) else (0, 255, 0)
     filled = image.copy()
     for x, y in [(0, 0), (width - 1, 0), (0, height - 1), (width - 1, height - 1), (width // 2, 0), (width // 2, height - 1),
                  (0, height // 2), (width - 1, height // 2)]:
         if filled.getpixel((x, y)) != key:
             ImageDraw.floodfill(filled, (x, y), key, thresh=tolerance)
-    kept = (np.asarray(filled) != np.array(key, np.uint8)).any(axis=2)
+    return (np.asarray(filled) != np.array(key, np.uint8)).any(axis=2)
+
+
+SPECK = 0.01  # a kept island under this share of the largest is background the fill did not reach, not the prop
+
+
+def islands(kept, share=SPECK):
+    """`kept` without its specks: the islands (joined by sides or corners) under `share` of the largest are dropped. A
+    drawn background is not quite plain at the picture's border and in the prop's shadow, and the fill leaves specks
+    there; the generator makes each into a sheet standing beside the prop and paints the prop white behind it
+    (Happenstance's two round tables, 2026-12-04)."""
+    import numpy as np
+    from scipy import ndimage
+    labels, count = ndimage.label(kept, structure=np.ones((3, 3), int))
+    if count < 2:
+        return kept
+    sizes = np.bincount(labels.ravel()); sizes[0] = 0
+    return (sizes >= share * sizes.max())[labels] & kept
+
+
+OPENING, FLAT, CLOSE = 400, 2.5, 8  # an opening: this many pixels or more, this even, and this close to the background colour
+
+
+def openings(image, kept, tolerance=18):
+    """Where `kept` is really the background seen through the prop (between a stool's legs, through a chair's back): a
+    boolean array. The fill from the border cannot reach those, and the generator bakes them onto the prop as white
+    streaks along its legs (Happenstance's stools, chairs and coffee table, 2026-12-04). An opening is told from white
+    on the prop itself by being flat: on sixteen references the openings varied by under 2.0 a channel and stood within
+    6 of the corner colour, while highlights on metal and pale paint varied by 2.7 and more."""
+    import numpy as np
+    from scipy import ndimage
+    pixels = np.asarray(image.convert('RGB')).astype(int); corner = pixels[0, 0]
+    labels, count = ndimage.label((np.abs(pixels - corner).max(axis=2) <= tolerance) & kept)
+    found = np.zeros(kept.shape, bool)
+    for index, area in enumerate(ndimage.find_objects(labels), 1):
+        region = labels[area] == index
+        if region.sum() < OPENING:
+            continue
+        inside = pixels[area][region]
+        if inside.std(axis=0).mean() <= FLAT and np.abs(inside - corner).max(axis=1).mean() <= CLOSE:
+            found[area] |= region
+    return found
+
+
+OPENED = 0.15  # openings past this share of the subject are warned of: a flat pale part of the prop may be among them
+
+
+def matte(source, target, tolerance=18, report=None):
+    """Write `source` with its plain background made transparent: `subject`, less the background seen through it
+    (`openings`), less its specks (`islands`), less the one pixel of its edge, which is half background on every drawn
+    reference and is baked on as a pale line. `report`, a dict, is given what was cut: `openings` and `specks` as
+    shares of the subject, and a warning where the openings are past OPENED (a flat pale panel of the prop itself, a
+    blank screen or a white door, is cut out as one and comes back a hole)."""
+    import numpy as np
+    from PIL import Image
+    from scipy import ndimage
+    image = Image.open(source).convert('RGB'); whole = subject(image, tolerance)
+    opened = openings(image, whole, tolerance); joined = islands(whole & ~opened)
+    kept = ndimage.binary_erosion(joined, structure=np.ones((3, 3), bool))
+    if report is not None:
+        area = max(int(whole.sum()), 1); share = round(float(opened.sum()) / area, 4)
+        report.update(openings=share, specks=round(float((whole & ~opened & ~joined).sum()) / area, 4), warnings=[
+            f'{share:.0%} of the subject was cut out as background seen through it (over {OPENED:.0%}): look at the cut-out for a pale part of the prop'] if share > OPENED else [])
     covered = float(kept.mean())
     require(0.03 < covered < 0.97, f'The matte kept {covered:.0%} of the image; the background is not plain or the subject fills the frame')
     image.putalpha(Image.fromarray(kept.astype(np.uint8) * 255, 'L')); target = Path(target); target.parent.mkdir(parents=True, exist_ok=True); image.save(target)
     return target
 
 
-def compile_local(image, seed, triangles, prefix, *, texture=2048, shape_resolution=1024):
-    """The whole job as an API graph. `image` is a staged RGBA reference; outputs go under `prefix`."""
+def compile_local(image, seed, triangles, prefix, *, texture=2048, shape_resolution=1024, remesh=REMESH):
+    """The whole job as an API graph. `image` is a staged RGBA reference; outputs go under `prefix`. `remesh` is the
+    remesh grid: REMESH, or REMESH_FINE for a prop of small parts cut to FINE_TRIANGLES or more."""
+    require(remesh == REMESH or (remesh == REMESH_FINE and type(triangles) is int and triangles >= FINE_TRIANGLES),
+            f'The remesh grid is {REMESH}, or {REMESH_FINE} for a model of {FINE_TRIANGLES} triangles or more: on the fine grid a lower count tears thin walls')
     require(type(seed) is int and 0 <= seed < 2 ** 63 and type(triangles) is int and 200 <= triangles <= 100000, 'A seed and a triangle target (200-100000) are required')
     link = lambda node, slot=0: [node, slot]
     sampler = lambda model, cond, latent, steps, cfg, scheduler, offset: {'class_type': 'KSampler', 'inputs': {
@@ -78,7 +146,17 @@ def compile_local(image, seed, triangles, prefix, *, texture=2048, shape_resolut
         # Game mesh: a clean surface, cut to the triangle target, unwrapped, with the maps baked from the dense result.
         # `solid` gives one watertight skin with sharp edges kept. The first trash can used `udf`, which leaves an inner
         # shell behind the outer one; cutting that pair to 3,000 triangles tore it into shards.
-        '50': node('RemeshMesh', mesh=link('33'), resolution=512, sign_mode='solid', band=1, project_back=0, fix_poles=False, smooth_iters=0,
+        # The grid is coarse on purpose. The generator's mesh is a broken shell thinner than a cell of any grid (the
+        # Happenstance dish: 11.6 million faces in 11,933 pieces, half a million open edges), and the remeshed surface
+        # sits half a cell out from it. At 512 the walls came out about 3 of those cells thick, a third of an edge of
+        # the 15,000-triangle model, and the cut crossed the two skins: 574 edges shared by three faces or more, a
+        # fifth of the normals against their faces, the rim and struts in tatters. At REMESH with a closing radius of
+        # REMESH_BAND cells the walls are thicker than the edges are long, and the same cut left 4 such edges.
+        # The coarse grid also rounds small parts off: Happenstance's back bar kept blobs for bottles at 6,000,
+        # 12,000 and 40,000 triangles on it, and got bottles at 40,000 on REMESH_FINE with no wall warning (user,
+        # 2026-12-04: "some of them may need higher poly remesh"). Thin foliage and chair legs were still warned of
+        # there, so the fine grid is asked for by prop, with FINE_TRIANGLES or more, and its `walls` are read.
+        '50': node('RemeshMesh', mesh=link('33'), resolution=remesh, sign_mode='solid', band=REMESH_BAND, project_back=0, fix_poles=False, smooth_iters=0,
                    drop_small_components=0.01, precluster_max_verts=20000000, **{'sign_mode.fill': 20.0, 'sign_mode.qef': True}),
         '51': node('DecimateMesh', mesh=link('50'), target_face_count=triangles, placement_mode='qem',
                    **{'placement_mode.line_quadric_weight': 1.0, 'placement_mode.feature_edge_quadric_weight': 5.0,
@@ -97,12 +175,26 @@ def compile_local(image, seed, triangles, prefix, *, texture=2048, shape_resolut
     return graph
 
 
-def make(client, local, name, reference, seed, triangles, output, *, texture=2048, deadline=3600):
+def walls(model):
+    """The shared thin-wall check's measures of a made model (`tools/thin_walls.py`), with its warnings and one of this
+    kit's own: the remesh makes one solid, so a second piece is a scrap the generator left beside the prop."""
+    import importlib.util
+    spec = importlib.util.spec_from_file_location('thin_walls', Path(__file__).resolve().parents[1] / 'thin_walls.py')
+    thin_walls = importlib.util.module_from_spec(spec); spec.loader.exec_module(thin_walls)
+    found = thin_walls.check(model)
+    if found['pieces'] > 1:
+        found['warnings'].append(f"{found['pieces']} separate pieces, {found['looseFaces']} faces outside the largest: scraps beside the prop")
+    return found
+
+
+def make(client, local, name, reference, seed, triangles, output, *, texture=2048, deadline=3600, remesh=REMESH):
     """Run one prop on the bound ComfyUI and copy its model and maps into a fresh `output` folder, named as a Meshy
     download is (`model.glb`, `texture_0_<map>.png`). A busy server is left alone.
 
     Every attempt leaves its own record beside the output and none is written over: `<output>.json` for the one that
-    made the model, `<output>.failed-<token>.json` for one that did not. A job that timed out may still be running on
+    made the model, `<output>.failed-<token>.json` for one that did not. The first carries `walls`: what the cut did to
+    the model's thin walls, with warnings to read before the prop is taken (they never fail the job), and `cutOut`: what
+    the cut-out took from the reference (`matte`). A job that timed out may still be running on
     the server, and its record is what names it."""
     import json
     import shutil
@@ -113,9 +205,9 @@ def make(client, local, name, reference, seed, triangles, output, *, texture=204
     require(not queue.get('queue_running') and not queue.get('queue_pending'), 'ComfyUI is busy; nothing submitted')
     token = uuid.uuid4().hex; prefix = f'{SUBFOLDER}/{token}'
     staged = Path(local['comfyInput']) / SUBFOLDER / token / 'reference.png'
-    matte(reference, staged)
-    graph = compile_local(f'{SUBFOLDER}/{token}/reference.png', seed, triangles, prefix, texture=texture)
-    record = {'asset': name, 'seed': seed, 'triangles': triangles, 'token': token, 'graph': graph}
+    cut = {}; matte(reference, staged, report=cut)
+    graph = compile_local(f'{SUBFOLDER}/{token}/reference.png', seed, triangles, prefix, texture=texture, remesh=remesh)
+    record = {'asset': name, 'seed': seed, 'triangles': triangles, 'remesh': remesh, 'token': token, 'cutOut': cut, 'graph': graph}
     try:
         try:
             design.dispatch(client, graph, token, record, deadline=deadline, local=local)
@@ -132,6 +224,10 @@ def make(client, local, name, reference, seed, triangles, output, *, texture=204
                 images = sorted(made.glob(kind + '*.png'))
                 require(len(images) == 1, f'Expected one {kind} map, found {len(images)}')
                 shutil.copyfile(images[0], staging / f'texture_0_{kind}.png')
+        try:  # the model is made and in its folder: a check that cannot read it is recorded, and does not unmake the job
+            record['walls'] = walls(output / 'model.glb')
+        except Exception as error:
+            record['walls'] = {'error': str(error), 'warnings': ['The thin-wall check could not measure the model: ' + str(error)]}
         record['state'] = 'complete'
     except Exception as error:
         record.update(state='failed', error=str(error)); raise

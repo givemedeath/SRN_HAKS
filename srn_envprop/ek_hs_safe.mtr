@@ -1,0 +1,8 @@
+renderhint NormalAndSpecMapped
+
+texture0 ek_hs_safe
+texture1 ek_hs_safe_n
+texture2 ek_hs_safe_s
+texture3 ek_hs_safe_r
+texture4 null
+texture5 null

@@ -66,9 +66,7 @@ def command_props(args):
 def command_reference(args):
     from tools.headkit.comfy import Client
     data = reference.load_set(args.set); sheet = reference.resolve_sheet(args.sheets, data['sheet'])
-    unknown = [name for name in args.asset if name not in data['assets']]
-    require(not unknown, 'Unknown assets: ' + ', '.join(unknown))
-    names = args.asset or [name for name, asset in data['assets'].items() if 'same' not in asset]  # a same is not made
+    names = reference.named(data, args.asset, getattr(args, 'same', False))  # a same is not made, unless it is asked for by --same
     for name in names:
         asset = data['assets'][name]
         taken = asset.get('cut') or asset.get('turn')  # a view drawn from another's chosen reference
@@ -212,6 +210,16 @@ def command_tiles(args):
 def command_track(args):
     from . import track
     print(json.dumps(track.build(Path(args.output), args.seed, args.piece)))
+
+
+def command_built(args):
+    from . import built
+    props = json.loads(Path(args.set).read_text(encoding='utf-8'))['props']
+    unknown = sorted(set(args.prop) - set(props))
+    require(not unknown, 'Not in the set: ' + ', '.join(unknown))
+    for name in args.prop or props:
+        record = built.build(name, props[name], args.references, Path(args.output) / name)
+        print(json.dumps({'prop': name, 'shape': record['shape'], 'size': record['size'], 'folder': str(Path(args.output) / name)}), flush=True)
 
 
 def ledger_path(args):
@@ -496,6 +504,11 @@ def main(argv=None):
     sub.add_argument('--piece', choices=['straight', 'merge', 'crane'], default='straight',
                      help="a straight 10 m piece, a 30 m merge of the next row's track into this one, or 10 m of a gantry crane's runway rail")
     sub.set_defaults(run=command_track)
+    sub = commands.add_parser('built', help='flat props built as boxes and painted with their reference pictures, as model folders a game set reads')
+    sub.add_argument('--set', required=True, help="built set file: each prop's shape, size, reference and the corners of the faces its picture shows")
+    sub.add_argument('--references', required=True, help='folder holding the reference pictures'); sub.add_argument('--output', required=True, help='folder that takes one fresh folder per prop')
+    sub.add_argument('--prop', action='append', default=[], help='limit to these props (repeatable)')
+    sub.set_defaults(run=command_built)
     sets = str(Path(__file__).with_name('sets'))
     sub = commands.add_parser('onboard', help='bring a concept sheet into the kit and review the sets against each other')
     sub.add_argument('action', choices=['boxes', 'sets', 'crops', 'overlay', 'audit', 'types', 'same', 'revise', 'layout'])
@@ -544,6 +557,7 @@ def main(argv=None):
         sub.set_defaults(run=run)
     sub = parsers['reference']
     sub.add_argument('--bindings', help='local JSON with absolute comfyInput and comfyOutput; not needed when every asset is drawn')
+    sub.add_argument('--same', action='store_true', help="draw an --asset the set states the same as another sheet's prop: a duplicate made on purpose")
     sub.add_argument('--url', default='http://127.0.0.1:8188')
     sub.add_argument('--seed', type=int, default=101)
     sub.add_argument('--deadline', type=int, default=2400)
