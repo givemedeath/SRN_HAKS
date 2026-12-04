@@ -644,6 +644,11 @@ class PublishTests(Workspace):
             (self.repo / publish.COPIES).write_text(json.dumps({'schemaVersion': 1, 'kind': 'srn-hak-copies', 'pack': 'srn_parts', 'copies': wrong}), encoding='utf-8')
             with self.assertRaisesRegex(ValueError, 'both are resource file names of one type'):
                 publish.copies(self.repo)
+        # a robe file is packed in srn_robe, which has no copies list: neither name nor kept file may be one
+        for wrong in ({'pmd0_robe3010.plt': kept.name}, {'pmd0_a.plt': 'pmh0_robe3010.plt'}):
+            (self.repo / publish.COPIES).write_text(json.dumps({'schemaVersion': 1, 'kind': 'srn-hak-copies', 'pack': 'srn_parts', 'copies': wrong}), encoding='utf-8')
+            with self.assertRaisesRegex(ValueError, 'which has no copies list'):
+                publish.copies(self.repo)
         # icons are kept under their own names, and a pack without copies has no list
         self.assertEqual(publish.tint_copies({'pfh0_a1.plt': 'x', 'pfd0_a1.plt': 'x', 'pfd2_a1.plt': 'x', 'pfd0_b1.plt': 'y', 'pfd0_a1n.tga': 'x'}),
                          {'pfd0_a1.plt': 'pfh0_a1.plt', 'pfd2_a1.plt': 'pfh0_a1.plt'})

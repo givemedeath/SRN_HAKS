@@ -283,6 +283,7 @@ def copies(root):
     for name, kept in held['copies'].items():
         require(COPY_NAME.fullmatch(name) and COPY_NAME.fullmatch(kept) and name.rpartition('.')[2] == kept.rpartition('.')[2] and kept not in held['copies'],
                 f'{path} lists {name} as a copy of {kept}: both are resource file names of one type, and the file kept is no copy itself')
+        require(pack_of(name) == PACK and pack_of(kept) == PACK, f'{path} lists {name} as a copy of {kept}: a robe file is packed in {ROBE_PACK}, which has no copies list')
     return dict(held['copies'])
 
 
@@ -858,10 +859,9 @@ def published(root):
     held = json.loads(handoff.read_text(encoding='utf-8'))
     files = [resource for outfit in held.get('outfits', []) if isinstance(outfit, dict) for resource in outfit.get('resources', [])] if isinstance(held, dict) else []
     require(isinstance(held, dict) and held.get('kind') == HANDOFF_KIND and isinstance(held.get('outfits'), list) and isinstance(held.get('iconFiles', []), list)
-            and isinstance(held.get('overlayFiles', []), list)
             and all(isinstance(outfit, dict) for outfit in held['outfits'])
             and all(isinstance(one, dict) and isinstance(one.get('name'), str) and isinstance(one.get('sha256'), str)
-                    for one in files + held.get('iconFiles', []) + held.get('overlayFiles', [])),
+                    for one in files + held.get('iconFiles', [])),
             f'{handoff} is no parts handoff: it names the files published and their hashes')
     return parts, held
 
@@ -1145,7 +1145,8 @@ def publish(registry_path, bakes, stock, *, records=(), briefs=(), root=None, tr
         # copy is read back against its own.
         hashes = {name: sha(path) for name, path in incoming.items()}
         # A tint texture that is one image under several names is written once; the copies list names the others.
-        doubled = tint_copies({name: digest for name, digest in hashes.items() if name not in drawn and pack_of(name) == PACK})  # the copies list is the parts pack's  # an icon is 16 KB: kept under its own name
+        # The copies list is the parts pack's: srn_robe has none.
+        doubled = tint_copies({name: digest for name, digest in hashes.items() if name not in drawn and pack_of(name) == PACK})  # an icon is 16 KB: kept under its own name
         report['copies'] = sorted(doubled)
         # A record is named with the folder it lies in: the stages of a generation each keep a file of one name.
         pinned = lambda path: {'name': '/'.join(path.resolve().parts[-2:]), 'sha256': once(path), 'bytes': path.stat().st_size}

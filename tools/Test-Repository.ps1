@@ -433,9 +433,9 @@ $partsPackPath = Join-Path $repoRoot 'srn_parts'
 $robePackPath = Join-Path $repoRoot 'srn_robe'
 function Get-ArmorPackPath([string]$Name) { if ($Name -cmatch '(^|_)robe\d') { $robePackPath } else { $partsPackPath } }
 function Get-ArmorPackName([string]$Name) { Split-Path -Leaf (Get-ArmorPackPath $Name) }
-if ((Test-Path -LiteralPath $partsRegistryPath -PathType Leaf) -or (Test-Path -LiteralPath $partsPackPath -PathType Container)) {
+if ((Test-Path -LiteralPath $partsRegistryPath -PathType Leaf) -or (Test-Path -LiteralPath $partsPackPath -PathType Container) -or (Test-Path -LiteralPath $robePackPath -PathType Container)) {
     try {
-        if (-not (Test-Path -LiteralPath $partsRegistryPath -PathType Leaf)) { throw 'srn_parts exists without docs/armorkit/parts-registry.json' }
+        if (-not (Test-Path -LiteralPath $partsRegistryPath -PathType Leaf)) { throw 'srn_parts or srn_robe exists without docs/armorkit/parts-registry.json' }
         $partsRegistry = Get-Content -LiteralPath $partsRegistryPath -Raw | ConvertFrom-Json
         if ($partsRegistry.kind -cne 'srn-armorkit-registry' -or $partsRegistry.schemaVersion -ne 1) { throw 'not a part registry (schema 1)' }
         $partsHandoffPath = Join-Path $repoRoot 'docs/armorkit/parts-handoff.json'
@@ -480,7 +480,7 @@ if ((Test-Path -LiteralPath $partsRegistryPath -PathType Leaf) -or (Test-Path -L
                     elseif ((Get-ArmorPackName $file.Name) -cne $packName) { Add-ValidationError "$packName/$($file.Name) belongs in $(Get-ArmorPackName $file.Name)." }
                 }
             }
-            if ($partsCopies.Keys | Where-Object { (Get-ArmorPackName $_) -cne 'srn_parts' }) { Add-ValidationError 'The copies list of srn_parts names a robe file: robes are packed in srn_robe, which has no copies list.' }
+            if (@($partsCopies.Keys) + @($partsCopies.Values) | Where-Object { (Get-ArmorPackName ([string]$_)) -cne 'srn_parts' }) { Add-ValidationError 'The copies list of srn_parts names a robe file: robes are packed in srn_robe, which has no copies list.' }
         }
         if (-not $packByName.ContainsKey('srn_parts')) { Add-ValidationError 'The part registry is published and hakbuilder.json does not register srn_parts.' }
         if (@($partsRegistry.parts | Where-Object { $_.slot -ceq 'robe' }).Count -and -not $packByName.ContainsKey('srn_robe')) { Add-ValidationError 'The part registry publishes a robe and hakbuilder.json does not register srn_robe.' }
