@@ -2372,7 +2372,7 @@ and badge geometry, the badge as a transparent node, so the band shows round the
 (user decision; `docs/armorkit/spikes.md`, section 23). The handoff keeps the hashes they
 replaced under `rebuilt`.
 
-## T-shirt print pictures (`tools/armorkit/prints/`; 2026-12-04, not yet in a pack)
+## T-shirt print on every chest part (`srn_parts`; 2026-12-04)
 
 Three street graphics for the T-shirt print strip `srn_prints` (`tools/armorkit/prints.py`):
 `troll-pride.png`, `barrens.png` and `jack-in.png`, each 256 texels square and cut out with
@@ -2382,6 +2382,14 @@ a T-shirt in the project operator's concept sheets: "Troll Pride" from Urban Cas
 and Street Casual on `10_outfits_streetwear_01`. Each was drawn on a flat green ground, then keyed
 out and scaled down locally. The project operator chose them and approved them as drawn. The
 prompts, crops and full-size drawings stay in ignored `output/armorkit/prints-draft/`.
+
+`srn_parts` gains the print's three files, `srn_print.mtr`, `srn_vsprint.shd` (the logo's vertex
+shader reading `PrintCell`) and `srn_prints.tga`, and its 40 published chest models (Street Casual
+3010 and Facility Security 6020 on all 20 bodies) were compiled again with a print badge as their
+last node. Nothing was generated for the badges: `prints.py` read each published chest back,
+laid a square on its front and compiled it again; every triangle of the chest is the published
+one. The handoff keeps the replaced hashes under `rebuilt` and records `prints.py` as the history
+record (user decision: every print usable on every chest part).
 
 ## Street Casual outfit and belt (`srn_parts`, `srn_2da`; 2026-11-26)
 

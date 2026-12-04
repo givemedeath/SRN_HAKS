@@ -7,7 +7,7 @@ from pathlib import Path
 
 import numpy as np
 
-from . import export, logo, publish, registry, tables
+from . import export, logo, prints, publish, registry, tables
 from .test_registry import document, part
 from .test_tables import stock
 
@@ -1039,6 +1039,83 @@ class RobeTests(Workspace):
         np.testing.assert_allclose(meshes[0]['position'], [[0, 0, 1], [1, 0, 1], [0, 0, 2]])
         np.testing.assert_allclose(meshes[0]['uv'], [[0, 0], [1, 1], [1, 1]])
         self.assertEqual((meshes[0]['faces'].tolist(), meshes[0]['textures']), ([[0, 1, 2]], ['pmh0_robe1']))
+
+
+def printed(folder, body, over, number=NUMBER, passed=True):
+    """A chest given the print as `prints.run` leaves it, over the published model of hash `over`."""
+    folder = Path(folder)
+    (folder / 'resources').mkdir(parents=True)
+    name = registry.model_name(body, 'chest', number)
+    (folder / 'resources' / (name + '.mdl')).write_bytes(bytes(4) + b'printed ' + name.encode())
+    record = {'model': 'facility-test', 'body': body, 'number': number, 'tier': 2, 'models': {'chest': name}, 'print': prints.record(), 'compiled': 1,
+              'over': {'pack': 'srn_parts', 'sha256': over}, 'gates': {'passed': passed, 'failures': [] if passed else ['the print runs off'], 'triangles': 512, 'fit': {}}}
+    (folder / 'bake.json').write_text(json.dumps(record), encoding='utf-8')
+    return folder
+
+
+class PrintTests(Workspace):
+    """Published chests given the T-shirt print: their models replaced, the print's files added once, the registry marked."""
+
+    def test_chests_given_the_print_replace_their_models_and_bring_its_files(self):
+        self.assertEqual(self.publish(shared())['failures'], [])
+        pack, handoff_file, registry_file = self.repo / 'srn_parts', self.repo / publish.HANDOFF, self.repo / publish.REGISTRY
+        held = handoff_file.read_bytes()
+        chests = [printed(self.root / 'printed' / body, body, publish.sha(pack / (registry.model_name(body, 'chest', NUMBER) + '.mdl')))
+                  for body in registry.BODIES]
+
+        def write(folder):
+            for name in prints.FILES:
+                (Path(folder) / name).write_bytes(b'print strip' if name.endswith('.tga') else b'text\n')
+        options = {'repo': self.repo, 'write': write, 'records': [('prints', self.ledger)], 'today': '2026-12-04'}
+        with self.assertRaisesRegex(ValueError, 'the reason'):
+            publish.reprint(chests, **options)
+        with self.assertRaisesRegex(ValueError, 'prints=FILE'):
+            publish.reprint(chests, reason='x', **{**options, 'records': [('brassard', self.ledger)]})
+        # a chest missing on a body, one twice, one over another model and one that failed its gates
+        moved = printed(self.root / 'moved' / 'pfh0', 'pfh0', 'another model')
+        failed = printed(self.root / 'failed' / 'pmd0', 'pmd0', publish.sha(pack / 'pmd0_chest6020.mdl'), passed=False)
+        others = [chest for chest in chests[1:] if chest.name not in ('pfh0', 'pmd0')]
+        report = publish.reprint(others + [chests[1], moved, failed], reason='prints', dry_run=True, **options)
+        self.assertEqual(sorted((one['gate'], one['model']) for one in report['failures']),
+                         sorted([('chests', 'pmh2 chest 6020'), ('chests', 'chest 6020'), ('published', 'pfh0_chest6020.mdl'), ('chests', 'pmd0 chest 6020')]))
+        self.assertEqual(handoff_file.read_bytes(), held)
+        report = publish.reprint(chests, reason='a T-shirt print on every chest', **options)
+        self.assertTrue(report['written'], report['failures'])
+        self.assertEqual((report['files'], len(report['models'])), (sorted(prints.FILES), 20))
+        self.assertEqual(((pack / 'pmh0_chest6020.mdl').read_bytes(), (pack / prints.STRIP).with_suffix('.tga').read_bytes()),
+                         (bytes(4) + b'printed pmh0_chest6020', b'print strip'))
+        handoff = json.loads(handoff_file.read_text(encoding='utf-8'))
+        self.assertEqual(handoff['print'], prints.record())
+        self.assertEqual([one.get('print') for one in handoff['parts'] if one['slot'] == 'chest'], [True])
+        self.assertTrue(next(one for one in json.loads(registry_file.read_text(encoding='utf-8'))['parts'] if one['slot'] == 'chest')['print'])
+        outfit = handoff['outfits'][0]
+        names = {one['name']: one['sha256'] for one in outfit['resources']}
+        self.assertTrue(set(prints.FILES) <= set(names))
+        self.assertEqual(names[f'{outfit["body"]}_chest6020.mdl'], publish.sha(pack / f'{outfit["body"]}_chest6020.mdl'))
+        self.assertEqual([(one['date'], one['reason'], [row['name'] for row in one['files']]) for one in outfit['rebuilt']],
+                         [('2026-12-04', 'a T-shirt print on every chest', [f'{outfit["body"]}_chest6020.mdl'])])
+        # the same again has nothing to publish; the next publication stands on it
+        with self.assertRaisesRegex(ValueError, 'nothing to publish'):
+            publish.reprint([], **{**options, 'records': []})
+        more = self.root / 'more.json'
+        hands = part(slot='hand', number=6030, set='siteguard', group='corpsec', genderedCut=False, tiers={'wrist': 2})
+        more.write_text(json.dumps(document({**CHEST, 'print': True}, PELVIS, SHIN, hands)), encoding='utf-8')
+        report = self.publish(shared(outfit='hands'), registry=more, dry_run=True)
+        self.assertEqual(report['failures'], [])
+
+    def test_a_chest_with_a_print_names_the_print_strip_and_the_pack_holds_its_files(self):
+        parts = [{**CHEST, 'print': True, 'bodies': ['pmh0']}]
+        pack = {}
+        with tempfile.TemporaryDirectory() as folder:
+            for name in ('pmh0_chest6020.mdl', 'pmh0_chest6020.plt'):
+                (Path(folder) / name).write_bytes(b'x')
+                pack[name] = Path(folder) / name
+            failures = publish.gates(parts, pack, {}, None, textures=named, measure_neck=sound)
+            self.assertIn(('closure', 'pmh0_chest6020'), [(one['gate'], one['model']) for one in failures])
+            failures = publish.gates(parts, pack, {}, None, textures=lambda path: [Path(path).stem, prints.STRIP], measure_neck=sound)
+            self.assertEqual(sorted(one['reason'].rpartition(' ')[2] for one in failures if 'its print is on the print strip' in one['reason']), sorted(prints.FILES))
+        with self.assertRaisesRegex(ValueError, 'print is true, and only on a chest part'):
+            registry.validate(document({**PELVIS, 'print': True}))
 
 
 if __name__ == '__main__':

@@ -316,6 +316,57 @@ class PrintTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, 'cut out with alpha'):
                 prints.strip(folder)
 
+    @staticmethod
+    def chest(bump=0.0):
+        """A rounded chest from the waist (z 1.1) to the neck (z 1.6), 40 cm across and 24 cm deep, facing +y; with
+        `bump`, a ridge that far forward across its upper front, as a strap or a pouch stands."""
+        turns, rows = 48, 21
+        angle = np.linspace(0.0, 2 * np.pi, turns, endpoint=False)
+        z = np.linspace(1.1, 1.6, rows)
+        x = 0.2 * np.cos(angle)[None].repeat(rows, 0)
+        y = 0.12 * np.sin(angle)[None].repeat(rows, 0) + bump * (np.abs(z - 1.45) < 0.03)[:, None] * (np.sin(angle) > 0.5)[None]
+        vertices = np.stack([x, y, z[:, None].repeat(turns, 1)], -1).reshape(-1, 3)
+        faces = []
+        for row in range(rows - 1):
+            for k in range(turns):
+                a, b, c, d = row * turns + k, row * turns + (k + 1) % turns, (row + 1) * turns + (k + 1) % turns, (row + 1) * turns + k
+                faces += [(a, c, b), (a, d, c)]
+        bones = {bone: np.eye(4) for bone in ('torso_g', 'neck_g')}
+        bones['torso_g'][2, 3], bones['neck_g'][2, 3] = 1.1, 1.6
+        return vertices, np.array(faces), bones
+
+    def test_a_print_lies_on_the_chest_front_reading_right_and_never_behind_it(self):
+        from . import prints
+        for bump in (0.0, 0.03):
+            vertices, faces, bones = self.chest(bump)
+            (points, badge, uvs), report = prints.place(vertices, faces, bones)
+            self.assertEqual(logo.reads_right(points, badge, uvs, prints.OUTWARD, prints.UP), [])
+            self.assertEqual(report['missed'], 0)
+            # half the width at 62% of the way from the waist to the neck, no taller than half that way
+            self.assertAlmostEqual(report['side'], min(0.5 * 0.4, 0.5 * 0.5), delta=0.01)
+            self.assertAlmostEqual(report['centre'][1], 1.1 + 0.62 * 0.5, places=6)
+            # every surface sample under the print is behind the badge as the badge is drawn between its corners
+            side, (middle, centre) = report['side'], report['centre']
+            fine = np.linspace(-side / 2, side / 2, prints.GRID * prints.FINE + 1)
+            surface = prints.front(vertices, faces, middle - fine, centre + fine)
+            drawn = prints.front(points, badge, middle - fine, centre + fine)
+            self.assertGreaterEqual(float((drawn - surface).min()), prints.LIFT / 2 - 1e-9, bump)
+            self.assertLess(report['off'], 0.01 if not bump else 0.05)
+
+    def test_the_badge_node_is_added_once_as_the_last_node_and_alone_transparent(self):
+        from . import prints
+        text = ('newmodel pmh0_chest3010\nbeginmodelgeom pmh0_chest3010\nnode dummy pmh0_chest3010\n  parent NULL\nendnode\n'
+                'node trimesh pmh0_chest3010g\n  parent pmh0_chest3010\n  bitmap pmh0_chest3010\n  transparencyhint 0\nendnode\n'
+                'endmodelgeom pmh0_chest3010\ndonemodel pmh0_chest3010\n')
+        quad = (np.zeros((3, 3)), np.array([[0, 1, 2]]), np.zeros((3, 2)), np.tile([0.0, 1.0, 0.0], (3, 1)))
+        done = prints.with_badge(text, 'pmh0_chest3010', prints.node_text('pmh0_chest3010', *quad))
+        self.assertLess(done.index('node trimesh pmh0_chest3010p'), done.index('endmodelgeom'))
+        self.assertGreater(done.index('node trimesh pmh0_chest3010p'), done.index('node trimesh pmh0_chest3010g'))
+        self.assertEqual(logo.node_failures(done, 'pmh0_chest3010p', prints.MATERIAL, prints.STRIP), [])
+        self.assertIn('does not name', logo.node_failures(done, 'pmh0_chest3010p')[0])  # the logo's material is not the print's
+        with self.assertRaisesRegex(ValueError, 'already carries a print'):
+            prints.with_badge(done, 'pmh0_chest3010', prints.node_text('pmh0_chest3010', *quad))
+
 
 class BrassardTests(unittest.TestCase):
     def test_the_band_is_accent_cloth_hemmed_in_leather(self):
@@ -360,7 +411,7 @@ class BrassardTests(unittest.TestCase):
         band = opaque.replace('  bitmap pmh0_shol1000\n', '  bitmap pmh0_shol1000\n  transparencyhint 1\n  alpha 0.99\n')
         self.assertIn('not a transparent node', brassard.badge_failures('pmh0_shol1000', band)[0])
         moved = band.replace('  materialname srn_logo\n', '  materialname srn_logo\n  transparencyhint 1\n  alpha 0.99\n')
-        self.assertIn('the band is a transparent node', brassard.badge_failures('pmh0_shol1000', moved)[0])
+        self.assertIn('another node is a transparent node', brassard.badge_failures('pmh0_shol1000', moved)[0])
         self.assertIn('no badge node', brassard.badge_failures('pmh0_shol1000', text.replace('pmh0_shol1000b', 'pmh0_shol1000x'))[0])
         with self.assertRaises(ValueError):
             brassard.model_text('pmh0_shoulderl01000', mesh, mesh)

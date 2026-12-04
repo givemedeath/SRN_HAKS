@@ -63,7 +63,7 @@ from pathlib import Path
 
 import numpy as np
 
-from . import logo, registry, seams, tables
+from . import logo, prints, registry, seams, tables
 from .registry import require
 
 REPO = Path(__file__).resolve().parents[2]
@@ -742,7 +742,7 @@ def icons(parts, pack, body_pack):
                 meshes = (ascii_meshes(blob.decode('cp1252')) if is_ascii_model(blob)  # a robe's ASCII skin, in body space
                           else native_reader.decode(blob, model, require_tangents=False, apply_rigid_transforms=True, allow_constant_alpha=True))
                 drawn = [(mesh['position'] @ bone[:3, :3].T + bone[:3, 3], mesh['faces'].astype(int), mesh['uv'], shades, layers) for mesh in meshes
-                         if ((mesh.get('textures') or [''])[0] or '').lower() != logo.STRIP]  # a badge is on the logo strip, not on the tint texture
+                         if ((mesh.get('textures') or [''])[0] or '').lower() not in (logo.STRIP, prints.STRIP)]  # a badge is on a strip, not on the tint texture
                 waist = rigs[body][seams.JOINTS['waist']['centre']][2, 3]
                 made[icon_name(gender, token, part['number']) + '.plt'] = export.tint(*icon(drawn, waist, ICON_CLIP.get(part['slot'], (None, None))))
     return made
@@ -763,8 +763,9 @@ def gates(parts, pack, table_texts, body_pack, clash=(), textures=model_textures
       each map that file names. A model names the tint texture of its own name and no other: the game colours
       an armor part's texture only under the model's name (user, 2026-11-14), so every body carries its own.
       A part with a badge names the logo strip as well, on its badge, and then the pack holds the logo's files
-      (`logo.FILES`); it must name it, and no other part may. A model in `plain`, a drawn piece's, has a tint
-      texture without a material file.
+      (`logo.FILES`); it must name it, and no other part may. A chest part with a print (`print`) names the print
+      strip so, and the pack then holds the print's files (`prints.FILES`). A model in `plain`, a drawn piece's,
+      has a tint texture without a material file.
     * `clash`: no file of the pack is one a pack in `clash` holds.
     * `neck`: each chest closes round its body's neck (`neck`); `necks`, a dictionary, is given each chest's measure.
       With `fresh`, the file names that are new, only the chests among them are measured and only the models
@@ -797,9 +798,14 @@ def gates(parts, pack, table_texts, body_pack, clash=(), textures=model_textures
                 read = fresh is None or model + '.mdl' in fresh
                 if part['badge'] and read and logo.STRIP not in named:
                     failures.append(failure('closure', model, f'{label} has a badge and the model has no mesh on the logo strip {logo.STRIP}'))
+                if part.get('print') and read and prints.STRIP not in named:
+                    failures.append(failure('closure', model, f'{label} shows a print and the model has no mesh on the print strip {prints.STRIP}'))
                 for texture in named:
                     if texture == logo.STRIP and part['badge']:
                         failures += [failure('closure', model, f'its badge is on the logo strip, and the pack holds no {name}') for name in logo.FILES if name not in pack]
+                        continue
+                    if texture == prints.STRIP and part.get('print'):
+                        failures += [failure('closure', model, f'its print is on the print strip, and the pack holds no {name}') for name in prints.FILES if name not in pack]
                         continue
                     if texture != model:
                         failures.append(failure('closure', model, f'it names the texture {texture}, not its own: the game colours a part\'s tint texture only under the model\'s name'))
@@ -834,6 +840,8 @@ def gates(parts, pack, table_texts, body_pack, clash=(), textures=model_textures
                 failures.append(failure('icons', name, f'{label} has no inventory icon {name}.plt'))
     if any(part['badge'] for part in parts):
         listed.update(logo.FILES)
+    if any(part.get('print') for part in parts):
+        listed.update(prints.FILES)
     for name in sorted(pack):
         stem, _, suffix = name.rpartition('.')
         if name != name.lower() or not stem or len(stem) > 16 or not all(letter.isalnum() or letter == '_' for letter in stem):
@@ -1177,7 +1185,9 @@ def publish(registry_path, bakes, stock, *, records=(), briefs=(), root=None, tr
         document = {'schemaVersion': 1, 'kind': registry.KIND, 'parts': parts}
         shown = next((bake['record']['logo'] for bake in surveyed if 'logo' in bake['record']), handoff_before.get('logo'))
         robes = any(pack_of(name) == ROBE_PACK for name in pack)
-        handoff = {**registry.handoff(parts), **({'logo': shown} if shown else {}), 'pack': PACK, **({'robePack': ROBE_PACK} if robes else {}),
+        handoff = {**registry.handoff(parts), **({'logo': shown} if shown else {}),
+                   **({'print': handoff_before['print']} if 'print' in handoff_before else {}),  # the print is published by `reprint` alone
+                   'pack': PACK, **({'robePack': ROBE_PACK} if robes else {}),
                    'tablePack': TABLE_PACK, 'tables': sorted(table_texts),
                    'icons': sorted(name for part in parts for name in icon_names(part)),
                    'iconFiles': handoff_before.get('iconFiles', []) + [{'name': name, 'sha256': hashes[name], 'bytes': incoming[name].stat().st_size}
@@ -1357,6 +1367,144 @@ def relogo(*, root=None, trial=False, dry_run=False, repo=REPO, write=logo.write
         shutil.rmtree(work, ignore_errors=True)
 
 
+def reprint(chests, *, root=None, trial=False, dry_run=False, repo=REPO, write=prints.write, records=(), reason=None, today=None):
+    """Give published chest parts the T-shirt print, or put the kit's print strip in place of the published one: the report.
+
+    `chests` are folders `prints.run` wrote: a published chest model compiled again with the print's badge. Each
+    takes the place of its published model; its outfit's handoff entry keeps what it replaced under `rebuilt`, with
+    `reason` and the history `records` ((model, file) pairs, under the model `prints`), and lists the print's
+    files (`prints.FILES`) with its resources, as a part with a badge lists the logo's. A chest number is given
+    whole, on every body its part has, and its registry part is marked `print`. The pack takes the kit's print
+    files (`write`), and the handoff `print`: the material, parameter, strip and cells. With no chests, a new
+    print in a blank cell is published so, as `relogo` publishes a new logo.
+
+    It fails, and writes nothing into the repository, unless each chest is a passing `prints.run` of the
+    published model (`published`: the model it was made over, by hash, is still the one the handoff records and
+    the pack holds), given once, of a chest part on every one of its bodies (`chests`), and with its records; and
+    unless a published print keeps its material, parameter and strip names and every cell its name and number
+    (`cells`), its files still the ones recorded (`published`). `root`, `trial` and `dry_run` are `publish`'s."""
+    repo = Path(repo).resolve()
+    require(not (trial and dry_run), 'A trial writes its scratch root; a dry run writes nothing: ask for one of them')
+    require(trial or root is None, 'A root is a trial\'s scratch folder: pass trial=True with it, or no root to publish into the repository')
+    require(not chests or reason, 'A chest given the print is published with the reason it was: give one')
+    require(chests or not (records or reason), 'History records and a reason go with chests given the print: give them (--chest DIR)')
+    history = [Path(path) for model, path in records if model == 'prints']
+    require(len(history) == len(records), '--record of a chest given the print is prints=FILE')
+    require(not chests or history, 'A chest given the print is published with what gave it: pin it (--record prints=tools/armorkit/prints.py)')
+    found = []
+    for folder in chests:  # before a trial root is seeded: a refusal leaves nothing behind
+        path = Path(folder) / 'bake.json'
+        require(path.is_file(), f'{folder} holds no chest given the print: it has no bake.json')
+        record = json.loads(path.read_text(encoding='utf-8'))
+        require(isinstance(record, dict) and set(record.get('models', {})) == {'chest'} and 'print' in record and isinstance(record.get('over'), dict),
+                f'{path} is no chest given the print (`prints.run`)')
+        found.append((Path(folder), record))
+    root = seed(root, repo) if trial else repo
+    parts, handoff = published(root)
+    failures, now, before = [], prints.record(), handoff.get('print')
+    if before:
+        failures += [failure('cells', key, f'the published print names its {key} {before[key]}, which every chest and SR_NWN use, and the kit {now[key]}')
+                     for key in ('material', 'parameter', 'strip') if before[key] != now[key]]
+        for name, cell in sorted(before['cells'].items(), key=lambda item: item[1]):
+            if now['cells'].get(name) != cell:
+                failures.append(failure('cells', name, f'published as cell {cell} and now ' + (f'cell {now["cells"][name]}' if name in now['cells'] else 'gone')
+                                        + ': a cell once given keeps its name and number, which SR_NWN stores'))
+    entries = {}
+    for outfit in handoff['outfits']:
+        for resource in outfit.get('resources', []):
+            if resource['name'] in prints.FILES:
+                entries.setdefault(resource['name'], []).append(resource)
+    require(bool(before) == bool(entries), f'{HANDOFF.name} records the print and not its files, or its files and not the print')
+    for name, held in sorted(entries.items()):
+        on_disk = root / PACK / name
+        if not on_disk.is_file() or any(sha(on_disk) != one['sha256'] for one in held):
+            failures.append(failure('published', name, f'{PACK} holds another file than the one published, or none: its hash is not the one the handoff records'))
+    chest_parts = {part['number']: part for part in parts if part['slot'] == 'chest'}
+    redrawn, rebuilt, given = {}, [], {}
+    for folder, record in found:
+        name = record['models']['chest']
+        label = f'{record["body"]} chest {record["number"]}'
+        part = chest_parts.get(record['number'])
+        outfit = next((one for one in handoff['outfits'] if any(resource['name'] == name + '.mdl' for resource in one.get('resources', []))), None)
+        if part is None or outfit is None:
+            failures.append(failure('chests', label, 'no published chest part is this one: publish it first'))
+            continue
+        if (record['number'], record['body']) in given:
+            failures.append(failure('chests', label, 'two of this chest are given: give one'))
+            continue
+        given[(record['number'], record['body'])] = name
+        if not record['gates'].get('passed'):
+            failures.append(failure('chests', label, 'it did not pass its own gates: ' + '; '.join(record['gates'].get('failures', []))[:400]))
+        if record['print'] != now:
+            failures.append(failure('chests', label, 'it was given another print strip than the kit\'s: give it again'))
+        model = folder / 'resources' / (name + '.mdl')
+        if not record.get('compiled') or not model.is_file():
+            failures.append(failure('chests', label, f'it holds no compiled {name}.mdl'))
+            continue
+        entry = next(resource for resource in outfit['resources'] if resource['name'] == name + '.mdl')
+        on_disk = root / PACK / (name + '.mdl')
+        if record['over'].get('sha256') != entry['sha256'] or not on_disk.is_file() or sha(on_disk) != entry['sha256']:
+            failures.append(failure('published', name + '.mdl', 'it was not given the print over the chest published, or the pack holds another one: give it again'))
+        redrawn[name + '.mdl'] = (model, entry, sha(model))
+        rebuilt.append((outfit, record, entry))
+    for number in sorted({number for number, _ in given}):
+        missing = sorted(set(chest_parts[number]['bodies']) - {body for n, body in given if n == number})
+        if missing:
+            failures.append(failure('chests', f'chest {number}', 'a print is given on every body of a part, and these have none: ' + ', '.join(missing)))
+    work = Path(tempfile.mkdtemp(prefix='armorkit-print-'))
+    try:
+        write(work)
+        hashes = {name: sha(work / name) for name in prints.FILES}
+        changed = sorted(name for name in prints.FILES if name not in entries or any(hashes[name] != one['sha256'] for one in entries[name]))
+        require(changed or before != now or redrawn, f'The kit\'s print strip is the one {PACK} holds, and no chest is given: there is nothing to publish')
+        report = {'root': str(root), 'trial': bool(trial), 'passed': not failures, 'failures': failures, 'failuresByGate': counted(failures), 'files': changed,
+                  'cells': {'added': sorted(set(now['cells']) - set((before or {'cells': {}})['cells']), key=now['cells'].get)},
+                  'models': sorted(redrawn), 'written': False}
+        if dry_run or (failures and not trial):
+            return report
+        files = {name: {'sha256': hashes[name], 'bytes': (work / name).stat().st_size} for name in prints.FILES}
+        for held in entries.values():
+            for one in held:
+                one.update(files[one['name']])
+        pinned = lambda path: {'name': '/'.join(path.resolve().parts[-2:]), 'sha256': sha(path), 'bytes': path.stat().st_size}
+        for outfit, record, entry in rebuilt:
+            outfit.setdefault('rebuilt', []).append({'date': today or datetime.date.today().isoformat(), 'reason': reason, 'bake': outfit['bake'],
+                                                     'records': outfit['records'], 'files': [{'name': entry['name'], 'sha256': entry['sha256'], 'bytes': entry['bytes']}]})
+            outfit['records'] = outfit['records'] + [pinned(path) for path in history]
+            held = {resource['name'] for resource in outfit['resources']}
+            outfit['resources'] = sorted(outfit['resources'] + [{'name': name, **files[name]} for name in prints.FILES if name not in held], key=lambda one: one['name'])
+        for name, (path, entry, digest) in redrawn.items():
+            entry.update(sha256=digest, bytes=path.stat().st_size)
+        marked = sorted({number for number, _ in given})
+        parts = [{**part, 'print': True} if part['slot'] == 'chest' and part['number'] in marked else part for part in parts]
+        document = {'schemaVersion': 1, 'kind': registry.KIND, 'parts': parts}
+        handoff.update({**registry.handoff(parts), 'kind': handoff['kind']})
+        handoff['print'] = now
+        targets = {root / PACK / name: (work / name).read_bytes() for name in changed}
+        targets.update({root / PACK / name: path.read_bytes() for name, (path, _, _) in redrawn.items()})
+        targets[root / REGISTRY] = (json.dumps(document, indent=1) + '\n').encode('utf-8')
+        targets[root / HANDOFF] = (json.dumps(handoff, indent=1) + '\n').encode('utf-8')
+        saved = {path: path.read_bytes() if path.is_file() else None for path in targets}
+        try:
+            if trial:
+                (root / TRIAL).write_text(json.dumps({**TRIAL_MARK, 'written': True}) + '\n', encoding='utf-8')
+            for path, blob in targets.items():
+                path.write_bytes(blob)
+        except BaseException:  # put back as it was: a model without its handoff would fail every later check
+            for path, blob in saved.items():
+                if blob is None:
+                    path.unlink(missing_ok=True)
+                else:
+                    path.write_bytes(blob)
+            raise
+        report['written'] = True
+        if trial:
+            (root / 'publish-report.json').write_text(json.dumps(report, indent=1) + '\n', encoding='utf-8', newline='\n')
+        return report
+    finally:
+        shutil.rmtree(work, ignore_errors=True)
+
+
 def triangles(record):
     """The triangles a bake's record counts: an outfit's whole count, an accessory's own, a paired piece's by side."""
     counted = record['gates'].get('triangles')
@@ -1383,6 +1531,12 @@ def command_logos(args):
     """The `logos` command: the strip, with the parts drawn again for it (`relogo`). Prints the report and returns its exit code."""
     return finish(relogo(root=args.trial, trial=bool(args.trial), dry_run=args.dry_run, badges=getattr(args, 'badge', ()),
                          records=pairs(getattr(args, 'record', ()), '--record'), reason=getattr(args, 'reason', None)), args)
+
+
+def command_prints(args):
+    """The `prints` command: chests given the print, and the print strip (`reprint`). Prints the report and returns its exit code."""
+    return finish(reprint(getattr(args, 'chest', ()), root=args.trial, trial=bool(args.trial), dry_run=args.dry_run,
+                          records=pairs(getattr(args, 'record', ()), '--record'), reason=getattr(args, 'reason', None)), args)
 
 
 def finish(report, args):
