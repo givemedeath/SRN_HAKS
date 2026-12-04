@@ -99,7 +99,7 @@ value on the **wearing creature**, not on the item. The handoff's `logo` gives e
 ```
 
 ```nwscript
-// nCell: a value of logo.cells; 0 is the blank badge, which is what a creature shows until this is called.
+// nCell: a value of logo.cells; 0 is clear (no logo shows on the band), which is what a creature shows until this is called.
 void SetLogo(object oCreature, int nCell)
 {
     SetMaterialShaderUniformVec4(oCreature, "srn_logo", "LogoCell", IntToFloat(nCell));

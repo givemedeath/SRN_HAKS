@@ -245,7 +245,7 @@ class CommandLineTests(unittest.TestCase):
                          {'body': 'pfd0', 'outfit': ('srn_parts', 6020), 'drop': accessory.DROP, 'turn': 0.0, 'tier': 1, 'packs': ['srn_body'], 'game': 'game'})
         self.assertEqual({key: calls[1][2][key] for key in ('body', 'outfit', 'drop', 'tier')}, {'body': 'pmh0', 'outfit': None, 'drop': 0.05, 'tier': 2})
         self.assertEqual((calls[2][1], calls[2][2]['outfit']), (('out', 'bodies', 1000), ('srn_parts', 6020)))
-        self.assertEqual(calls[3], ('logos', {'root': None, 'trial': False, 'dry_run': True}))
+        self.assertEqual(calls[3], ('logos', {'root': None, 'trial': False, 'dry_run': True, 'badges': [], 'records': [], 'reason': None}))
 
     def test_measuring_seams_needs_the_animation_models(self):
         for flags in ((), ('--only', 'seams')):

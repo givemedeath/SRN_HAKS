@@ -205,8 +205,25 @@ def model_text(name, band, badge):
     require(len(name) <= 16 and name == name.lower(), 'A model name is a lowercase resref: ' + name)
     lines = ['#MAXMODEL ASCII', f'newmodel {name}', 'classification CHARACTER', f'setsupermodel {name} NULL', 'setanimationscale 1',
              f'beginmodelgeom {name}', f'node dummy {name}', '  parent NULL', 'endnode']
-    lines += node(name + 'g', name, band) + node(name + 'b', logo.STRIP, badge, (f'  materialname {logo.MATERIAL}',))
+    lines += node(name + 'g', name, band) + node(name + 'b', logo.STRIP, badge, (f'  materialname {logo.MATERIAL}', *logo.BADGE_LINES))
     return '\n'.join(lines + [f'endmodelgeom {name}', f'donemodel {name}']) + '\n'
+
+
+def badge_failures(name, text):
+    """Why the ASCII model `text` of brassard `name` does not carry its badge as it must, as a list: the badge's own
+    node names the logo material and strip and is the one transparent node (`logo.BADGE_LINES`); the band stays opaque."""
+    band_text, found, badge_text = text.partition(f'node trimesh {name}b\n')
+    if not found:
+        return [f'{name}: the model has no badge node {name}b']
+    badge_lines = {line.strip() for line in badge_text.partition('endnode')[0].splitlines()}
+    transparent = {line.strip() for line in logo.BADGE_LINES}
+    if f'materialname {logo.MATERIAL}' not in badge_lines or f'bitmap {logo.STRIP}' not in badge_lines:
+        return [f'{name}: the badge does not name the logo material and strip']
+    if not transparent <= badge_lines:
+        return [f'{name}: the badge is not a transparent node: its clear texels would draw black']
+    if transparent & {line.strip() for line in band_text.splitlines()}:
+        return [f'{name}: the band is a transparent node: only the badge may be']
+    return []
 
 
 def run(output, body_pack, number, *, body='pmh0', outfit=None, packs=(), game=None, resources=()):
@@ -243,8 +260,7 @@ def run(output, body_pack, number, *, body='pmh0', outfit=None, packs=(), game=N
             failures.append(f'{name}: what is worn comes {inside * 100:.1f} cm through the band')
         # gates: the badge names the material and reads the right way round; budget; no name a pack holds
         failures += [f'{name}: the badge: {reason}' for reason in logo.reads_right(*made['badge'], out, up)]
-        if f'materialname {logo.MATERIAL}' not in text or f'bitmap {logo.STRIP}' not in text:
-            failures.append(f'{name}: the badge does not name the logo material and strip')
+        failures += badge_failures(name, text)
         if triangles[token] > BUDGET:
             failures.append(f'{name}: {triangles[token]} triangles, over the budget of {BUDGET}')
         failures += [f'{name}: {pack} holds a model of that name' for pack in packs if (Path(pack) / (name + '.mdl')).exists()]
