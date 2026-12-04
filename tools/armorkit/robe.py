@@ -2089,7 +2089,11 @@ def posed_fit(vertices, faces, bones, matrix, frames, body, body_pack, folders, 
         if face == 'back':
             moves *= np.minimum(1.0, BACK_MOST / np.maximum(np.linalg.norm(moves, axis=1), 1e-12))[:, None]
         vertices += moves * (behind[:, None] if face == 'back' else 1.0) * mine[:, None]
-        record[clip] = count
+        # a clip passed twice (pause2, again after sitting) keeps each pass's count (review of PR 230, 2026-12-04)
+        label, again = clip, 2
+        while label in record:
+            label, again = f'{clip} ({again})', again + 1
+        record[label] = count
     return vertices, record
 
 
