@@ -696,6 +696,18 @@ times and 16.7 cm of penetration walking when its review was rerun on fixed code
 was approved in the client all the same. A jacket is shorter than that outfit and has no legs, which is the
 easier case, but nothing about it is proven until step J4.
 
+2026-12-03, step J5 done: the jacket is published as robe 3010 on all 20 bodies (user: "Publish and commit").
+On the user's notes it was rebuilt from geometry submission 2 with the seat's push kept to 2.5 cm, each cuff on
+the arm 2 cm past the wrist, the upper-sleeve bands and the armhole caps tinted as the sleeves (the reach growing
+with jackets past 1.3 times their size), and its girth and length scaled apart so the hem lies at the crotch on
+the Dwarves, the large Orc female and the Trolls (girths to 2.24). The user approved the Human female (robe-f90,
+"Seat looks right"), the Human male (robe-m1, "Male looks right") and the shortened large Human female
+("Looks right"); the other races were checked offline only (gates, hem, seat, cuffs, armhole colour). `publish`
+now ships a robe's ASCII model and the coat overlays once (`--overlays`, written by `coat-overlays` with every
+body's clips), and `wear` colours a robe apart; the published pack was checked in the client on the four Human
+bodies (`wear-robe-1-contrast`, `-realistic`). New robe briefs keep the upper arms and shoulders one channel
+(`brief.plain_arms`, user 2026-12-03).
+
 State: brief rewritten without the jacket and sealed as `street-casual-male/reference-v3`; one Qwen image,
 `run-1/image-0.png`, seed 20261126. `reference-v2` keeps the image with the jacket, `reference-v1` the first
 design. Next: the user's review of the `reference-v3` image.
