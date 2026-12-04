@@ -72,6 +72,9 @@ BURSTS = {'fire_rflb': {'source': 'custom11lp', 'peak': .2, 'kicks': (.42, .5, .
           'fire_rflt': {'source': 'custom11lp', 'peak': .2, 'kicks': tuple(round(.02 + .08 * i, 3) for i in range(10)),
                         'scale': .5, 'climb': .06, 'settle': .2, 'cap': .35},
           'fire_pstb': {'source': 'custom12lp', 'peak': .635, 'kicks': (.44, .5, .56), 'scale': .45, 'climb': .1},
+          # Pistol full auto (EA23 sitting r2, 2026-12-04): ten rounds at the SMG's 16 a second, then a hold.
+          'fire_pstt': {'source': 'custom12lp', 'peak': .635, 'kicks': tuple(.0625 * i for i in range(1, 11)),
+                        'scale': .4, 'climb': .06, 'settle': .2, 'cap': .35},
           'fire_smgs': {'source': 'custom14lp', 'peak': .17, 'kicks': (.5,), 'scale': 1., 'climb': 0., 'rise': .07,
                         'recover': .13},
           'fire_smgb': {'source': 'custom14lp', 'peak': .17, 'kicks': (.4375, .5, .5625), 'scale': 1., 'climb': .25,
@@ -602,6 +605,39 @@ def ready_blocks(name, slot, suffix, solved, tree, stock, scale, drifts, root):
     stance = pin_feet(ready_clip(solved, stock, scale), rest_clip(solved), root)
     drifts[f'{code}_{slot}{suffix}'] = foot_drift(stance, root)
     return [clip_text(f'{code}_{slot}{suffix}', 'a_ba_custom', stance, tree)]
+
+
+def clip_tree(block):
+    """(kind, node, parent) for each node of a clip written by `clip_text`."""
+    return re.findall(r'(?m)^    node (\S+) (\S+)\n        parent (\S+)', block)
+
+
+def spliced_burst(text, code, after):
+    """A shipped `a_ba_custom` with burst `code` added for every slot that has its fire clip, built from the shipped
+    fire clip and placed right after that slot's `after` clip. Returns (text, added clip names).
+
+    The source must ship unshifted (no RECOIL_DELAY): a burst is built from the solved clip, and the shipped clip is that
+    clip as `clip_text` wrote it. Rebuilding `fire_pstb` this way from the shipped `fire_pst` gives the shipped clips to
+    within 1e-5 on every key (2026-12-04)."""
+    spec = BURSTS[code]
+    if spec['source'] in RECOIL_DELAY or spec['source'] in DUAL:
+        raise ValueError(f'{code}: its source does not ship unshifted')
+    stem, added = CLIPS[spec['source']], []
+    for slot in [*SLOTS, *(slot + 'l' for slot in SLOTS if slot.endswith('f'))]:
+        if not re.search(rf'(?m)^newanim {stem}_{slot} a_ba_custom$', text):
+            continue
+        name = f'{code}_{slot}'
+        if re.search(rf'(?m)^newanim {name} ', text):
+            raise ValueError(f'{name} already exists')
+        anchor = re.search(rf'(?ms)^newanim {after}_{slot} a_ba_custom\n.*?^doneanim {after}_{slot} a_ba_custom\n', text)
+        if anchor is None:
+            raise ValueError(f'No {after}_{slot} to place {name} after')
+        clip = burst_clip(read_clip(text, f'{stem}_{slot}'), **{k: v for k, v in spec.items() if k != 'source'})
+        text = text[:anchor.end()] + clip_text(name, 'a_ba_custom', clip, clip_tree(anchor[0])) + text[anchor.end():]
+        added.append(name)
+    if not added:
+        raise ValueError(f'No {stem}_<slot> clip found to build {code} from (CRLF text, or the wrong model?)')
+    return text, added
 
 
 def burst_blocks(name, slot, suffix, clip, tree):
