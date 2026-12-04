@@ -90,6 +90,18 @@ class ShellTest(unittest.TestCase):
         np.testing.assert_allclose(sleeve, [[1.2, 2.0]])
         self.assertAlmostEqual(centre, 1.2)
         self.assertAlmostEqual(middle, 1.0)
+        # girth and length scaled apart (`robe.place`): across by 2, up by 1; the axis turned with them, still a unit
+        lines['l']['axis'] = np.array([0.6, 0.0, -0.8])
+        moved, middle = shell.moved_lines(lines, 0.0, [2.0, 2.0, 1.0], [1.0, 2.0, 3.0])
+        np.testing.assert_allclose(moved['l']['point'], [1.2, 2, 3])
+        np.testing.assert_allclose(moved['l']['cuff'], [1.2, 2, 2.5])
+        np.testing.assert_allclose(moved['l']['axis'], np.array([1.2, 0.0, -0.8]) / np.hypot(1.2, 0.8))
+        self.assertAlmostEqual(moved['l']['armpit'], 3.2)
+        z, sleeve, others, centre = moved['l']['rings'][0]
+        self.assertAlmostEqual(z, 3.1)
+        np.testing.assert_allclose(sleeve, [[1.2, 2.0]])
+        self.assertAlmostEqual(centre, 1.2)
+        self.assertAlmostEqual(middle, 1.0)
 
 
 if __name__ == '__main__':

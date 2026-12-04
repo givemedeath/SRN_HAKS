@@ -175,13 +175,15 @@ def lined(vertices, faces, gap=GAP):
 
 
 def moved_lines(lines, middle, scale, shift):
-    """`sleeves`'s answer for a surface `scale`d and `shift`ed whole (as `place` sets a jacket on a body)."""
-    shift = np.asarray(shift, float)
+    """`sleeves`'s answer for a surface `scale`d and `shift`ed whole (as `place` sets a jacket on a body); `scale`
+    is one number or one per axis (x, y, z), as `place` scales girth and length apart. A line's axis stays a unit."""
+    shift, scale = np.asarray(shift, float), np.broadcast_to(np.asarray(scale, float), (3,))
     out = {}
     for side, line in lines.items():
-        rings = [(scale * z + shift[2], scale * np.asarray(sleeve) + shift[:2],
-                  scale * np.asarray(others) + shift[:2] if len(others) else np.asarray(others), scale * centre + shift[0])
+        rings = [(scale[2] * z + shift[2], scale[:2] * np.asarray(sleeve) + shift[:2],
+                  scale[:2] * np.asarray(others) + shift[:2] if len(others) else np.asarray(others), scale[0] * centre + shift[0])
                  for z, sleeve, others, centre in line['rings']]
+        axis = scale * np.asarray(line['axis'], float)
         out[side] = {**line, 'point': scale * np.asarray(line['point'], float) + shift, 'cuff': scale * np.asarray(line['cuff'], float) + shift,
-                     'armpit': scale * line['armpit'] + shift[2], 'rings': rings}
-    return out, scale * middle + shift[0]
+                     'axis': axis / np.linalg.norm(axis), 'armpit': scale[2] * line['armpit'] + shift[2], 'rings': rings}
+    return out, scale[0] * middle + shift[0]

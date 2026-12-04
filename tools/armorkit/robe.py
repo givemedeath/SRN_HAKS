@@ -41,7 +41,9 @@ SHOULDER_IN, SHOULDER_OUT = 0.05, 0.02  # metres inside and outside the shoulder
 ARMPIT = 0.08  # metres below the shoulder joints the chest is compared from
 FORWARD = np.linspace(-0.06, 0.06, 25)  # metres the jacket is tried forward of its depth's middle on the chest's
 ENCLOSED = 0.9  # the share of the cells round the torso the jacket holds the body in, clear (`place`)
-SCALES = np.linspace(0.8, 1.6, 321)  # the jacket's scale to the body is looked for among these
+SCALES = np.linspace(0.8, 2.8, 801)  # the jacket's girth to the body is looked for among these: the Trolls need 2.1 and more
+HEM_BELOW = 0.0  # metres: the hem lies this far below the crotch at most as placed; a jacket that would hang lower is made shorter
+# (`place`). The fit lowers it 1-3 cm more: the approved Humans hang 1.5-6.6 cm above it, and are not shortened
 CUFF_PAST = 0.02  # metres: a cuff ends this far past the wrist joint, toward the hand
 ARMHOLE_NEAR = 0.06  # metres from the torso's armhole edge within which a face is tinted as the sleeves (`run`, `plain_sleeves`): the
 # bands ran on round the armhole caps, within 3 cm of it; the pocket flaps lie 10 cm and more away (robe-f90, user 2026-12-03)
@@ -335,7 +337,12 @@ def place(vertices, lines, middle, frames, parts, clearance=CLEARANCE):
 
     The first fit put the sleeves' lines through the body's shoulders and the shoulder tops on them: the street
     jacket came out at 0.98 of its generated size, the body's back and shoulders stood out through it, and the
-    fit had to widen the torso 1.65 times, which rumpled its back."""
+    fit had to widen the torso 1.65 times, which rumpled its back.
+
+    Its girth (`SCALES`, across and front to back) and its length are scaled apart: at each girth the jacket is as
+    long as that scale makes it, or shorter, so its hem lies no more than `HEM_BELOW` below the crotch. Scaled
+    evenly, the street jacket hung to the knees on the Dwarves and halfway down the thigh on the large Orc female,
+    and no scale up to 1.6 held the Trolls (user, 2026-12-03: fit girth and length separately)."""
     vertices = np.asarray(vertices, float)
     sleeve = _sleeve_points(vertices, lines)
     torso_j = vertices[~sleeve] - [middle, 0.0, 0.0]
@@ -361,32 +368,60 @@ def place(vertices, lines, middle, frames, parts, clearance=CLEARANCE):
         both = (need > 0) & (count > 0)
         return float(np.percentile((need[both] + clearance) / (total[both] / count[both]), 100 * ENCLOSED)) if both.any() else np.inf
 
+    hem_j, lowest = float(torso_j[:, 2].min()), float(np.asarray(parts['pelvis'][0])[:, 2].min()) - HEM_BELOW
+
+    def seated(scale, length, forward):
+        """The shift that sets the jacket, `scale` across and `length` up, `forward` of the chest's middle, on the
+        shoulders; None if it has no shoulder over them."""
+        sizes = np.array([scale, scale, length])
+        whole = sizes * (vertices - [middle, 0.0, 0.0])
+        shift = np.array([0.0, middle_y - float((scale * torso_j[:, 1].min() + scale * torso_j[:, 1].max()) / 2) + forward, 0.0])
+        gap = np.mean([_tops(whole + shift, shoulders[side], -1 if side == 'l' else 1) for side in 'lr'], axis=0) - body_tops
+        if not np.isfinite(gap).any():
+            return None
+        # the middle of the gap from the neck's side to the joint: the shoulder the jacket hangs from. Every point
+        # as far as 8 cm out held clear let the sleeve's slope over the arm set the height, and the jacket rode
+        # 9 cm high at the joint and its collar 5 cm over the neck (user, 2026-11-27: "riding way too high")
+        shift[2] = SHOULDER_GAP - float(np.nanmedian(gap))
+        return shift
+
+    def hung(scale, forward):
+        """(length, shift): the jacket at girth `scale` as long as that, or shortened till its hem is at `lowest`."""
+        shift = seated(scale, scale, forward)
+        if shift is None or scale * hem_j + shift[2] >= lowest:
+            return scale, shift
+        # the hem's height is near linear in the length, the shoulders held: a few secant steps find it
+        was, low_was, length = scale, scale * hem_j + shift[2] - lowest, 0.9 * scale
+        for _ in range(6):
+            moved = seated(scale, length, forward)
+            if moved is None:
+                return scale, seated(scale, scale, forward)
+            low = length * hem_j + moved[2] - lowest
+            if abs(low) < 0.002 or low == low_was:
+                break
+            was, low_was, length = length, low, min(scale, length - low * (length - was) / (low - low_was))
+        return length, seated(scale, length, forward)
+
     rows = []
     for scale in SCALES:
-        whole = scale * (vertices - [middle, 0.0, 0.0])
         best = None
         for forward in FORWARD:  # front to back: the jacket's depth is no guide, its collar reaches back
-            shift = np.array([0.0, middle_y - float((scale * torso_j[:, 1].min() + scale * torso_j[:, 1].max()) / 2) + forward, 0.0])
-            gap = np.mean([_tops(whole + shift, shoulders[side], -1 if side == 'l' else 1) for side in 'lr'], axis=0) - body_tops
-            if not np.isfinite(gap).any():
+            length, shift = hung(scale, forward)
+            if shift is None:
                 continue
-            # the middle of the gap from the neck's side to the joint: the shoulder the jacket hangs from. Every point
-            # as far as 8 cm out held clear let the sleeve's slope over the arm set the height, and the jacket rode
-            # 9 cm high at the joint and its collar 5 cm over the neck (user, 2026-11-27: "riding way too high")
-            shift[2] = SHOULDER_GAP - float(np.nanmedian(gap))
-            ratio = enclosed(scale * torso_j + shift)
-            if best is None or ratio < best[2]:
-                best = (scale, shift, ratio)
+            ratio = enclosed(np.array([scale, scale, length]) * torso_j + shift)
+            if best is None or ratio < best[3]:
+                best = (scale, length, shift, ratio)
         if best is not None:
             rows.append(best)
-            if best[2] <= 1.0:
+            if best[3] <= 1.0:
                 break
     require(rows, 'The jacket has no shoulder over the body at any scale')
-    scale, shift, ratio = rows[-1]
+    scale, length, shift, ratio = rows[-1]
     require(ratio <= 1.0, f'The jacket holds the body {ratio:.2f} times too tightly even at {scale:.2f} of its size')
-    placed = scale * (vertices - [middle, 0.0, 0.0]) + shift
-    return placed, {'scale': round(float(scale), 4), 'shift': np.round(shift, 4).tolist(), 'enclosed': round(ratio, 3),
-                    'centreY': round(middle_y, 4)}
+    placed = np.array([scale, scale, length]) * (vertices - [middle, 0.0, 0.0]) + shift
+    return placed, {'scale': round(float(scale), 4), 'length': round(float(length), 4), 'shift': np.round(shift, 4).tolist(),
+                    'enclosed': round(ratio, 3), 'centreY': round(middle_y, 4)}
 
 
 def regions(vertices, faces, lines=None):
@@ -2079,7 +2114,7 @@ def rig(vertices, faces, body_pack, body='pmh0', outfit=None, animations=(), say
     lines, middle = sleeves(vertices, faces) if lines is None else lines
     frames = rest(nodes, bind, {side: lines[side]['axis'] for side in 'lr'})
     placed, record = place(vertices, lines, middle, frames, moved_parts(parts, bind, frames))
-    scale, shift = record['scale'], np.array(record['shift'])
+    scale, shift = np.array([record['scale'], record['scale'], record['length']]), np.array(record['shift'])
     cuffs = {side: scale * (lines[side]['cuff'] - [middle, 0.0, 0.0]) + shift for side in 'lr'}
     # each arm runs from its shoulder joint to its cuff: the sleeve's own line, at the jacket's size, misses the shoulder
     axes = {side: seams.unit(cuffs[side] - frames[side + 'bicep_g'][:3, 3]) for side in 'lr'}
