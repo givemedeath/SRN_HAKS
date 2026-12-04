@@ -66,9 +66,7 @@ def command_props(args):
 def command_reference(args):
     from tools.headkit.comfy import Client
     data = reference.load_set(args.set); sheet = reference.resolve_sheet(args.sheets, data['sheet'])
-    unknown = [name for name in args.asset if name not in data['assets']]
-    require(not unknown, 'Unknown assets: ' + ', '.join(unknown))
-    names = args.asset or [name for name, asset in data['assets'].items() if 'same' not in asset]  # a same is not made
+    names = reference.named(data, args.asset, getattr(args, 'same', False))  # a same is not made, unless it is asked for by --same
     for name in names:
         asset = data['assets'][name]
         taken = asset.get('cut') or asset.get('turn')  # a view drawn from another's chosen reference
@@ -559,6 +557,7 @@ def main(argv=None):
         sub.set_defaults(run=run)
     sub = parsers['reference']
     sub.add_argument('--bindings', help='local JSON with absolute comfyInput and comfyOutput; not needed when every asset is drawn')
+    sub.add_argument('--same', action='store_true', help="draw an --asset the set states the same as another sheet's prop: a duplicate made on purpose")
     sub.add_argument('--url', default='http://127.0.0.1:8188')
     sub.add_argument('--seed', type=int, default=101)
     sub.add_argument('--deadline', type=int, default=2400)

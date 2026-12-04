@@ -169,11 +169,11 @@ def grab(pid, path):
         ctypes.WinDLL('user32').ShowWindow(ctypes.c_void_p(client.window(pid)), 4)  # SW_SHOWNOACTIVATE
         time.sleep(0.7)
         uncover(pid); began = clock(); saved = client.capture(pid, path)
-    hidden = covered(pid)
-    if hidden or blank(saved):
+    hidden = covered(pid); flat = blank(saved)  # judged once: it reads the whole picture
+    if hidden or flat:
         saved = refused(saved)  # not left under its shot's name, to be read later as the prop's view
     require(not hidden, f'Another window covers the client ({hidden}): the capture shows that window, not the game ({saved}). Move it off the client and run the check again')
-    require(not blank(saved), f'The capture is one flat colour: the client is drawing nothing ({saved}). It was seen with someone working in another program, the client never in front. Run the check again when the client can take the screen')
+    require(not flat, f'The capture is one flat colour: the client is drawing nothing ({saved}). It was seen with someone working in another program, the client never in front. Run the check again when the client can take the screen')
     return saved, began
 
 
@@ -201,7 +201,7 @@ def blank(path):
     from PIL import Image
     try:
         with Image.open(path) as picture:
-            pixels = np.asarray(picture.convert('RGB')).reshape(-1, 3).astype(int)
+            pixels = np.asarray(picture.convert('RGB'))[::4, ::4].reshape(-1, 3).astype(np.int16)  # every fourth pixel each way: a share is what is asked
     except OSError:  # not a picture (a test's stand-in): not judged
         return False
     return float((np.abs(pixels - np.median(pixels, axis=0)).max(axis=1) <= 6).mean()) >= FLAT

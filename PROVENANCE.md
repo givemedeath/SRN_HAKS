@@ -1664,16 +1664,19 @@ attempt set askew. The ceiling vent is hung as a wall grille, with the depth the
 away, as is a scrap behind the trideo screen, a cylinder behind the DJ booth and a strip behind the sconce. Six
 glow at night (keypad, trideo screen, register, AR cabinet, DJ booth and sconce) and the sconce casts a light.
 
-Sixteen of the sheet's props are not made. Eight wait for Meshy, the local generator's shapes or painting falling
+Sixteen of the sheet's props are not made. Seven wait for Meshy, the local generator's shapes or painting falling
 short (operator, 2026-12-04: "Wait for Meshy"; "the curved bar needs procedural or wait on meshy. Many of the others
-still have quality issues, especially bottles and screens"; "Only the worst four"): the straight bar, bar corner
-and bar end, the pendant light, the back bar, the bottle display, the news kiosk and the slot machine. Eight are
+still have quality issues, especially bottles and screens"; "Only the worst four"): the straight bar, the bar
+corner, the pendant light, the back bar, the bottle display, the news kiosk and the slot machine. The bar end stands
+as the bar corner, as the sheet set states. Eight are
 dropped as kinds the packs already hold enough of (operator, 2026-12-04: "don't we have enough security cameras
 already?"; "check for other unnecessary duplication while still retaining a bit of variety"): the bollard, the
 security camera (the sheet's stands as the Stuffer Shack one; its trash can as Pulse Tech's), the concrete barrier, the wooden crate, the fern
 planter, the pool table, the rope barrier and the trash can ("Drop trash can"; Stuffer Shack and Pulse Tech have one
 each). Each of the eight was generated and reviewed before it was dropped,
-except the bollard, which never came out whole.
+except the bollard, which never came out whole. The sheet set had stated five of them, and the bar end, the `same` as
+another sheet's prop from the start; they were drawn by name all the same, which `envkit reference` now refuses
+without `--same`.
 
 Origin: no paid service and no third-party mesh or texture was used. Each prop was cropped from the operator's
 concept sheet and redrawn locally with Qwen-Image as a plain reference, as the earlier Happenstance props were. The

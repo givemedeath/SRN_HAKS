@@ -145,6 +145,15 @@ class SetTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, 'unbranded is for a prop that is made'):
                 reference.load_set(self.write(data))
 
+    def test_a_prop_stated_the_same_as_another_is_not_drawn_by_naming_it(self):
+        data = {'assets': {'bin': {'kind': 'prop', 'type': 'trash-can'}, 'camera': {'kind': 'prop', 'type': 'camera', 'same': 'shop/camera'}}}
+        self.assertEqual(reference.named(data, []), ['bin']); self.assertEqual(reference.named(data, ['bin']), ['bin'])
+        with self.assertRaisesRegex(ValueError, r'camera \(same as shop/camera\).*--same'):  # Happenstance's camera and five more, 2026-12-04
+            reference.named(data, ['bin', 'camera'])
+        self.assertEqual(reference.named(data, ['bin', 'camera'], same=True), ['bin', 'camera'])
+        with self.assertRaisesRegex(ValueError, 'Unknown assets: lamp'):
+            reference.named(data, ['lamp'])
+
     def test_a_type_drawn_on_two_sheets_must_say_same_or_variant(self):
         self.sheet('shop', bin={'type': 'trash-can'}, camera={'type': 'security-camera'})
         self.sheet('depot', bin={'type': 'trash-can'})

@@ -20,7 +20,7 @@ the game install folder (the one holding `data/`). Everything under `output/` is
 
 ```
 envkit crops     --set tools/envkit/sets/<sheet>.json --sheets <sheets> --output <root>/references/<run>
-envkit reference --set ... --sheets <sheets> --output <root>/references/<run> --bindings <root>/references/bindings.json [--asset <a>] [--seed <n>] [--keep-going]
+envkit reference --set ... --sheets <sheets> --output <root>/references/<run> --bindings <root>/references/bindings.json [--asset <a>] [--same] [--seed <n>] [--keep-going]
 envkit contact   --references <root>/references/<run> --output <root>/references/<run>-contact.png
 ```
 
@@ -480,6 +480,13 @@ spacing alone: `envkit onboard layout --set <set file>` writes it again as the k
 
 ## When something looks wrong
 
+- **A prop the set states the `same` as another sheet's was drawn, generated and packed anyway** (Happenstance,
+  2026-12-04: the security camera, storage crate, rope barrier, concrete barrier, concrete planter and bar end, named
+  one by one with `--asset`; user: "don't we have enough security cameras already?"). `envkit reference` left a
+  `same` out only when no asset was named. It now refuses a named `same` and says which prop serves; `--same` makes
+  the duplicate on purpose. Before a sheet's props are made, also look in `srn_2da/placeables.2da` for each kind the
+  set makes new: a kind the packs hold several of (cameras, crates, barriers, trash cans, bollards, dumpsters) is
+  stated `same` or left out, keeping the ones that are particular to the place.
 - **A flat prop has a skirt of ground along the side its picture does not show** (the Happenstance curb made
   locally, 2026-12-03: two seeds, the same skirt along the hidden long side). The generator invents what one picture
   hides. A box is built, not generated: see "Flat props, built". For a prop whose back or mount matters, draw the
