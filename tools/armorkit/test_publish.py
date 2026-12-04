@@ -1041,12 +1041,13 @@ class RobeTests(Workspace):
         self.assertEqual((meshes[0]['faces'].tolist(), meshes[0]['textures']), ([[0, 1, 2]], ['pmh0_robe1']))
 
 
-def printed(folder, body, over, number=NUMBER, passed=True):
-    """A chest given the print as `prints.run` leaves it, over the published model of hash `over`."""
+def printed(folder, body, over, number=NUMBER, passed=True, strip=b'print strip'):
+    """A chest given the print as `prints.run` leaves it, over the published model of hash `over`, fitted to the strip `strip`."""
     folder = Path(folder)
     (folder / 'resources').mkdir(parents=True)
     name = registry.model_name(body, 'chest', number)
     (folder / 'resources' / (name + '.mdl')).write_bytes(bytes(4) + b'printed ' + name.encode())
+    (folder / 'resources' / (prints.STRIP + '.tga')).write_bytes(strip)
     record = {'model': 'facility-test', 'body': body, 'number': number, 'tier': 2, 'models': {'chest': name}, 'print': prints.record(), 'compiled': 1,
               'over': {'pack': 'srn_parts', 'sha256': over}, 'gates': {'passed': passed, 'failures': [] if passed else ['the print runs off'], 'triangles': 512, 'fit': {}}}
     (folder / 'bake.json').write_text(json.dumps(record), encoding='utf-8')
@@ -1074,10 +1075,13 @@ class PrintTests(Workspace):
         # a chest missing on a body, one twice, one over another model and one that failed its gates
         moved = printed(self.root / 'moved' / 'pfh0', 'pfh0', 'another model')
         failed = printed(self.root / 'failed' / 'pmd0', 'pmd0', publish.sha(pack / 'pmd0_chest6020.mdl'), passed=False)
-        others = [chest for chest in chests[1:] if chest.name not in ('pfh0', 'pmd0')]
-        report = publish.reprint(others + [chests[1], moved, failed], reason='prints', dry_run=True, **options)
+        # and one fitted to a strip since redrawn
+        stale = printed(self.root / 'stale' / 'pfd0', 'pfd0', publish.sha(pack / 'pfd0_chest6020.mdl'), strip=b'an older strip')
+        others = [chest for chest in chests[1:] if chest.name not in ('pfh0', 'pmd0', 'pfd0')]
+        report = publish.reprint(others + [chests[1], moved, failed, stale], reason='prints', dry_run=True, **options)
         self.assertEqual(sorted((one['gate'], one['model']) for one in report['failures']),
-                         sorted([('chests', 'pmh2 chest 6020'), ('chests', 'chest 6020'), ('published', 'pfh0_chest6020.mdl'), ('chests', 'pmd0 chest 6020')]))
+                         sorted([('chests', 'pmh2 chest 6020'), ('chests', 'chest 6020'), ('published', 'pfh0_chest6020.mdl'), ('chests', 'pmd0 chest 6020'),
+                                 ('chests', 'pfd0 chest 6020')]))
         self.assertEqual(handoff_file.read_bytes(), held)
         report = publish.reprint(chests, reason='a T-shirt print on every chest', **options)
         self.assertTrue(report['written'], report['failures'])
@@ -1127,8 +1131,11 @@ class PrintTests(Workspace):
             broken.mkdir()
             (broken / 'bake.json').write_text(json.dumps({'models': {'chest': 'x'}, 'print': {}, 'over': {}}), encoding='utf-8')
             publish.reprint([broken], reason='x', dry_run=True, **options)
-        chests = [printed(self.root / 'printed' / body, body, publish.sha(pack / (registry.model_name(body, 'chest', NUMBER) + '.mdl')))
-                  for body in registry.BODIES]
+        made = self.root / 'strip'
+        made.mkdir()
+        writer((8, 8))(made)
+        chests = [printed(self.root / 'printed' / body, body, publish.sha(pack / (registry.model_name(body, 'chest', NUMBER) + '.mdl')),
+                          strip=(made / (prints.STRIP + '.tga')).read_bytes()) for body in registry.BODIES]
         self.assertTrue(publish.reprint(chests, reason='prints', write=writer((8, 8)), **options)['written'])
         # the same art in other colours stands where the badges were fitted; art at a corner does not
         self.assertEqual(publish.reprint([], dry_run=True, write=writer((8, 8), colour=0.2), repo=self.repo)['failures'], [])

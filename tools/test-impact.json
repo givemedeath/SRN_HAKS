@@ -255,6 +255,7 @@
       "tools/armorkit/export.py",
       "tools/armorkit/headgear.py",
       "tools/armorkit/logo.py",
+      "tools/armorkit/measure.py",
       "tools/armorkit/poses.py",
       "tools/armorkit/prints.py",
       "tools/armorkit/registry.py",

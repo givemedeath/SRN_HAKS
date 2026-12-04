@@ -320,10 +320,13 @@ def command_wear(args):
         kind, named, number = given.partition('=')
         registry.require(named and number.isdigit() and kind in bodies.HEADS, f'--head takes KIND=NUMBER, as pmh=86, for a kind of {", ".join(bodies.HEADS)}: {given}')
         heads[kind] = int(number)
-    slots, worn_on = bodies.published(registry.load(args.registry), args.number, listed(args.bodies) if args.bodies else None)
+    parts = registry.load(args.registry)
     without = getattr(args, 'without', None) or []
-    registry.require(set(without) <= set(slots), f'--without names a slot the outfit fills: {", ".join(slots)}')
-    slots = [slot for slot in slots if slot not in without]
+    filled = [part['slot'] for part in parts if part['number'] == args.number]
+    registry.require(set(without) <= set(filled), f'--without names a slot the outfit fills: {", ".join(filled)}')
+    # the bodies are those the parts worn are made for: a slot left off does not narrow them
+    worn = [part for part in parts if not (part['number'] == args.number and part['slot'] in without)]
+    slots, worn_on = bodies.published(worn, args.number, listed(args.bodies) if args.bodies else None)
     spec, layout = bodies.check_spec(worn_on, slots, args.number, args.hak, args.body_pack, tlk=args.tlk, heads=heads,
                                      colours=json.loads(args.colours) if args.colours else None, hold=args.hold, icons=not args.no_icons,
                                      robe_colours=json.loads(args.robe_colours) if args.robe_colours else None,

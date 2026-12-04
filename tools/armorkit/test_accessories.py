@@ -353,6 +353,9 @@ class PrintTests(unittest.TestCase):
             self.assertGreaterEqual(float((drawn - surface).min()), prints.LIFT / 2 - 1e-9, bump)
             self.assertLess(report['off'], 0.01 if not bump else 0.05)
             self.assertEqual(report['through'], 0.0)
+        # a badge on either strip is left out of a part's surface: `measure` names the strips the two modules draw from
+        from . import measure
+        self.assertEqual(set(measure.BADGES), {logo.STRIP, prints.STRIP})
         # lifts that run out before the bulge is under the badge leave the chest coming through it, and say so
         vertices, faces, bones = self.chest(0.03)
         with unittest.mock.patch.object(prints, 'ROUNDS', 0), unittest.mock.patch.object(prints, 'LIFT', 0.0):  # corners on a rounded chest

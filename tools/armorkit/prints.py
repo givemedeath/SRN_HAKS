@@ -50,7 +50,7 @@ def strip(pictures=PICTURES):
             require(path.is_file(), f'{name}: the strip names this print and {Path(pictures).name}/{name}.png is not there')
             with Image.open(path) as picture:
                 require(picture.size == (CELL, CELL), f'{name}: a print is {CELL} texels square')
-                require('A' in picture.getbands() and np.asarray(picture.convert('RGBA'))[..., 3].min() < 255,
+                require(('A' in picture.getbands() or 'transparency' in picture.info) and np.asarray(picture.convert('RGBA'))[..., 3].min() < 255,
                         f'{name}: a print is cut out with alpha of its own')
                 row[:, index * CELL:(index + 1) * CELL] = logo.clear(picture) / 255
     return row
@@ -252,6 +252,9 @@ def run(output, body_pack, number, *, body='pmh0', pack='srn_parts', game=None, 
     failures += [f'{name}: {reason}' for reason in logo.node_failures(text, name + 'p', MATERIAL, STRIP)]
     if report['missed']:
         failures.append(f'{name}: {report["missed"]} of the print\'s samples find no chest in front of them: it runs off the chest')
+    if report['off'] > OFF:
+        failures.append(f'{name}: the print stands {report["off"] * 100:.1f} cm off the chest where a print shows at every size tried, '
+                        f'more than {OFF * 100:.0f} cm: it hangs in front of what is under it')
     if report['through']:
         failures.append(f'{name}: the chest still comes {report["through"] * 1000:.1f} mm through the print after {ROUNDS} lifts')
     blob = Path(compiled[0]).read_bytes()

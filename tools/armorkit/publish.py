@@ -1399,7 +1399,7 @@ def reprint(chests, *, root=None, trial=False, dry_run=False, repo=REPO, write=p
 
     It fails, and writes nothing into the repository, unless each chest is a passing `prints.run` of the
     published model (`published`: the model it was made over, by hash, is still the one the handoff records and
-    the pack holds), given once, of a chest part on every one of its bodies (`chests`), and with its records; and
+    the pack holds), fitted to the strip the kit writes (the one `prints.run` left in its resources), given once, of a chest part on every one of its bodies (`chests`), and with its records; and
     unless a published print keeps its material, parameter and strip names and every cell its name and number
     (`cells`), its files still the ones recorded (`published`), and a new strip shows a print only where the
     published one did, or every chest with a print is given again (`grown`). `root`, `trial` and `dry_run` are `publish`'s."""
@@ -1443,7 +1443,7 @@ def reprint(chests, *, root=None, trial=False, dry_run=False, repo=REPO, write=p
         if not on_disk.is_file() or any(sha(on_disk) != one['sha256'] for one in held):
             failures.append(failure('published', name, f'{PACK} holds another file than the one published, or none: its hash is not the one the handoff records'))
     chest_parts = {part['number']: part for part in parts if part['slot'] == 'chest'}
-    redrawn, rebuilt, given = {}, [], {}
+    redrawn, rebuilt, given, fitted = {}, [], {}, []
     for folder, record in found:
         name = record['models']['chest']
         label = f'{record["body"]} chest {record["number"]}'
@@ -1459,7 +1459,8 @@ def reprint(chests, *, root=None, trial=False, dry_run=False, repo=REPO, write=p
         if not record['gates'].get('passed'):
             failures.append(failure('chests', label, 'it did not pass its own gates: ' + '; '.join(record['gates'].get('failures', []))[:400]))
         if record['print'] != now:
-            failures.append(failure('chests', label, 'it was given another print strip than the kit\'s: give it again'))
+            failures.append(failure('chests', label, 'it was given another print than the kit\'s: give it again'))
+        fitted.append((label, folder / 'resources' / (prints.STRIP + '.tga')))  # its badge was fitted to this strip's prints (`prints.run`)
         model = folder / 'resources' / (name + '.mdl')
         if not record.get('compiled') or not model.is_file():
             failures.append(failure('chests', label, f'it holds no compiled {name}.mdl'))
@@ -1478,6 +1479,8 @@ def reprint(chests, *, root=None, trial=False, dry_run=False, repo=REPO, write=p
     try:
         write(work)
         hashes = {name: sha(work / name) for name in prints.FILES}
+        failures += [failure('chests', label, 'it was fitted to another print strip than the kit\'s (a picture redrawn since?): give it again')
+                     for label, strip in fitted if not strip.is_file() or sha(strip) != hashes[prints.STRIP + '.tga']]
         changed = sorted(name for name in prints.FILES if name not in entries or any(hashes[name] != one['sha256'] for one in entries[name]))
         require(changed or before != now or redrawn, f'The kit\'s print strip is the one {PACK} holds, and no chest is given: there is nothing to publish')
         failures += grown(root / PACK / (prints.STRIP + '.tga'), work / (prints.STRIP + '.tga'), chest_parts, {number for number, _ in given}) \
