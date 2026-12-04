@@ -140,5 +140,96 @@ class CommandTests(unittest.TestCase):
             self.assertIn(b'0.5000', (repo / 'tables' / 'placeables.2da').read_bytes())
 
 
+class WithdrawTests(unittest.TestCase):
+    """A prop that was never published leaves the table, the catalog and the pack, and the rows after it move down."""
+    def setUp(self):
+        self.text, _ = placeables.register(TABLE, [{'model': f'ek_{letter}', 'label': f'Shop, {letter.upper()}', 'sound': 28, **({'light': {'colour': 3, 'at': [0, 0, 1]}} if letter == 'c' else {})}
+                                                    for letter in 'abc'])  # rows 8, 9, 10; TABLE is what others have
+
+    def test_a_row_goes_and_the_rows_after_it_move_down_in_their_columns(self):
+        text, row, moved = placeables.withdraw(self.text, 'ek_b', TABLE)
+        self.assertEqual((row, moved, placeables.listed(text)['ek_c'], 'ek_b' in placeables.rows(text)), (9, {'ek_c': 9}, (9, '[envkit]Shop, C'), False))
+        before, after = self.text.rstrip('\n').split('\n'), text.rstrip('\n').split('\n')
+        self.assertEqual(after[:-1], before[:-2])  # every row before it as it was
+        self.assertEqual(placeables.TOKEN.findall(after[-1])[1:], placeables.TOKEN.findall(before[-1])[1:])  # nothing of the moved row changes but its number
+        self.assertEqual(after[-1].index('ek_c'), before[-1].index('ek_c')); self.assertEqual(len(after[-1]), len(before[-1]))
+        self.assertEqual(placeables.withdraw(self.text, 'ek_c', TABLE)[1:], (10, {}))  # the last row: nothing moves
+        self.assertTrue(placeables.withdraw(self.text.replace('\n', '\r\n'), 'ek_b', TABLE)[0].endswith('\r\n'))
+
+    def test_a_published_row_is_never_taken_out_or_moved(self):
+        with self.assertRaisesRegex(ValueError, 'old_thing has row 7 and the published table runs to 7'):
+            placeables.withdraw(self.text, 'old_thing', TABLE)
+        published, _ = placeables.register(TABLE, [{'model': 'ek_a', 'label': 'Shop, A', 'sound': 28}, {'model': 'ek_b', 'label': 'Shop, B', 'sound': 28}])
+        with self.assertRaisesRegex(ValueError, 'ek_a has row 8 and the published table runs to 9'):  # others have ek_b at 9: it cannot move
+            placeables.withdraw(self.text, 'ek_a', published)
+        self.assertEqual(placeables.withdraw(self.text, 'ek_c', published)[1], 10)
+        with self.assertRaisesRegex(ValueError, 'names no ek_z'):
+            placeables.withdraw(self.text, 'ek_z', TABLE)
+
+    def scratch(self, folder):
+        repo = Path(folder); pack = repo / 'props'
+        for one in (pack, repo / 'sets', repo / 'tables', repo / 'docs'):
+            one.mkdir(parents=True)
+        (repo / 'tables' / 'placeables.2da').write_bytes(self.text.encode('cp1252'))
+        entry = lambda letter, row: {'row': row, 'model': f'ek_{letter}', 'label': f'[envkit]Shop, {letter.upper()}', 'pack': 'props', 'madeBy': 'envkit', 'source': 'sets/shop.json',
+                                     'provenance': 'Shop props', 'added': '2026-12-04', 'blueprint': f'ek_{letter}', 'category': 215}
+        catalog.save(repo / 'docs' / 'catalog.json', {'schemaVersion': 1, 'kind': catalog.KIND, 'placeables': [entry('a', 8), entry('b', 9), entry('c', 10)], 'tileGroups': [],
+                                                      'baseline': {'placeables': {'table': 'tables/placeables.2da', 'lastImportedRow': 7}, 'tilesets': {}}})
+        for name in ('ek_a.mdl', 'ek_a.utp', 'ek_b.mdl', 'ek_b.utp', 'ek_b.pwk', 'ek_b_n.dds', 'ek_b_o.mtr', 'ek_b_x.mdl', 'ek_b_x_n.dds', 'ek_bb.mdl', 'ek_c.mdl', 'ek_c.utp'):
+            (pack / name).write_bytes(name.encode())
+        self.given = lambda *letters: (repo / 'sets' / 'shop.json').write_text(json.dumps({'models': {
+            f'ek_{letter}': {'source': f'models/{letter}', 'height': 1.0, 'placeable': {'label': f'Shop, {letter.upper()}', 'sound': 28, 'category': 215}} for letter in letters}}), encoding='utf-8')
+        return repo, pack
+
+    def test_the_command_takes_the_prop_out_of_table_catalog_and_pack_and_has_the_blueprints_written_again(self):
+        with tempfile.TemporaryDirectory() as folder:
+            repo, pack = self.scratch(folder)
+            args = argparse.Namespace(models=str(repo / 'sets' / 'shop.json'), repo=str(repo), pack='props', table='tables/placeables.2da', catalog='docs/catalog.json',
+                                      palette_pack='shelf', game='game', base='origin/main', model=['ek_b'])
+            shown = mock.Mock(returncode=0, stdout=TABLE.encode('cp1252'), stderr=b'')
+            self.given('a', 'b', 'c', 'b_x')
+            with mock.patch.object(additions, '_run', return_value=shown), mock.patch.object(additions, 'command_blueprints') as again, contextlib.redirect_stdout(io.StringIO()) as said:
+                with self.assertRaisesRegex(ValueError, 'Take these out of the game set first.*ek_b'):
+                    additions.command_withdraw(args)
+                self.given('a', 'c', 'b_x'); additions.command_withdraw(args)
+            again.assert_called_once_with(args)  # a moved row's blueprint names its row
+            told = json.loads(said.getvalue())
+            self.assertEqual(told, {'withdrawn': {'ek_b': 9}, 'removed': ['ek_b.mdl', 'ek_b.pwk', 'ek_b.utp', 'ek_b_n.dds', 'ek_b_o.mtr']})
+            # ek_b_x is a model of the set in its own right and ek_bb another name: neither is ek_b's.
+            self.assertEqual(sorted(path.name for path in pack.iterdir()), ['ek_a.mdl', 'ek_a.utp', 'ek_b_x.mdl', 'ek_b_x_n.dds', 'ek_bb.mdl', 'ek_c.mdl', 'ek_c.utp'])
+            self.assertEqual([(entry['model'], entry['row']) for entry in catalog.load(repo / 'docs' / 'catalog.json')['placeables']], [('ek_a', 8), ('ek_c', 9)])
+            self.assertEqual(placeables.rows((repo / 'tables' / 'placeables.2da').read_bytes().decode('cp1252')), {'plc_a01': 0, 'old_thing': 7, 'ek_a': 8, 'ek_c': 9})
+            gone = mock.Mock(returncode=128, stdout=b'', stderr=b'fatal: invalid object name')
+            with mock.patch.object(additions, '_run', return_value=gone), self.assertRaisesRegex(ValueError, 'published table could not be read at origin/main'):
+                self.given('a', 'b_x'); additions.command_withdraw(argparse.Namespace(**{**vars(args), 'model': ['ek_c']}))
+
+    def test_what_the_repository_holds_of_a_set_is_checked_against_itself(self):
+        with tempfile.TemporaryDirectory() as folder:
+            repo, pack = self.scratch(folder); self.given('a', 'b', 'c')
+            models = convert.load_models(repo / 'sets' / 'shop.json'); data = catalog.load(repo / 'docs' / 'catalog.json')
+            sheets = {f'ek_{letter}.utp': {'Appearance': {'value': row}, 'TemplateResRef': {'value': f'ek_{letter}'}, 'PaletteID': {'value': 215}} for letter, row in (('a', 8), ('b', 9), ('c', 10))}
+            read = lambda path: sheets[Path(path).name]; listing = {'ek_a': 215, 'ek_b': 215, 'ek_c': 215}
+            for stray in ('ek_b_x.mdl', 'ek_b_x_n.dds', 'ek_bb.mdl'):
+                (pack / stray).unlink()
+            check = lambda **said: additions.packed(models, 'sets/shop.json', self.text, data, pack, read=read, palette=listing, own='ek_', **said)
+            self.assertEqual(check(), [])
+            built = repo / 'built'
+            for name in ('ek_a', 'ek_b', 'ek_c'):
+                (built / name / 'compiled').mkdir(parents=True); (built / name / 'source').mkdir(); (built / name / 'compiled' / f'{name}.mdl').write_bytes(f'{name}.mdl'.encode())
+            (built / 'ek_b' / 'source' / 'ek_b_n.dds').write_bytes(b'ek_b_n.dds'); self.assertEqual(check(built=[built]), [])
+            later = repo / 'later' / 'ek_b'; (later / 'compiled').mkdir(parents=True); (later / 'source').mkdir(); (later / 'compiled' / 'ek_b.mdl').write_bytes(b'converted again')
+            self.assertEqual(check(built=[built, repo / 'later']), ['ek_b: the pack does not hold these as ' + str(repo / 'later') + ' converted them: ek_b.mdl'])
+            self.assertEqual(check(built=[repo / 'nowhere'])[0], 'ek_a: converted in none of the folders given')
+            # Each thing that went wrong by hand on Happenstance, 2026-12-04: a blueprint left at its old row, a prop out of the palette, a stray file, a prop out of the set.
+            sheets['ek_c.utp']['Appearance']['value'] = 11; del listing['ek_a']; listing['ek_z'] = 215; (pack / 'ek_gone_n.dds').write_bytes(b'')
+            (pack / 'ek_c.mdl').unlink(); data['placeables'][1]['label'] = '[envkit]Shop, Other'
+            self.given('a', 'b', 'c'); wrong = check()
+            self.assertEqual(wrong, ["ek_a: the palette lists it under None, not 215", "ek_b: the catalog says label [envkit]Shop, Other, not [envkit]Shop, B", 'ek_c: no model in props',
+                                     "ek_c: its blueprint states row, name and category (11, 'ek_c', 215), not (10, 'ek_c', 215)", 'ek_z: listed in the palette and not catalogued',
+                                     "ek_gone_n.dds: a file in props that is no known model's"])
+            self.given('a', 'c'); models = convert.load_models(repo / 'sets' / 'shop.json')
+            self.assertIn('ek_b: catalogued from this set (row 9) and not in it', check())
+
+
 if __name__ == '__main__':
     unittest.main()

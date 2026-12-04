@@ -3,6 +3,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
+import numpy as np
 from PIL import Image
 
 from . import view
@@ -147,6 +148,14 @@ class ViewTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'more than nothing apart'):
             view.perspective(self.models, self.root, 'ek_wall', self.root / 'grid', [view.eye('front=0,4,1,0,0,1')], size=(160, 100), grid=0.0)
 
+    def test_a_model_is_drawn_from_eyes_set_by_its_own_size(self):
+        told = view.perspective(self.models, self.root, 'ek_wall', self.root / 'close', view.around, size=(160, 100))
+        self.assertEqual(told['size'], [1.0, 0.0, 2.0])  # the wall as it stands, told for the sheet's label
+        # The wall is one face seen from the front: the eye behind it sees nothing of it, as in the game.
+        self.assertEqual([Path(path).name for path in told['pictures']], ['ek_wall-eye-front-left.png', 'ek_wall-eye-front-right.png', 'ek_wall-eye-above.png', 'ek_wall-eye-below.png'])
+        with self.assertRaisesRegex(ValueError, 'no measuring grid'):
+            view.perspective(self.models, self.root, 'ek_wall', self.root / 'close', view.around, grid=0.5)
+
     def test_many_models_are_put_on_one_page(self):
         for name, size in (('wide', (100, 50)), ('square', (50, 50)), ('tall', (100, 100))):
             Image.new('RGB', size, (0, 0, 200)).save(self.root / f'{name}.png')
@@ -186,6 +195,18 @@ class ViewTests(unittest.TestCase):
         self.assertEqual(sorted(path.name for path in (self.root / 'raw2').iterdir()), ['all.png', 'blue-side0.png', 'wall-side0.png'])
         with self.assertRaisesRegex(ValueError, '--grid is for --eye views'):
             command.command_view(Namespace(**{**asked, 'models': 'set.json', 'source': [], 'height': [], 'root': 'root', 'model': ['ek_wall'], 'lit': False, 'grid': 0.5}))
+
+
+class CloseUpTests(unittest.TestCase):
+    def test_five_eyes_stand_about_a_model_by_its_own_size(self):
+        eyes = view.around([-1.0, -0.5, 0.0], [1.0, 0.5, 1.0])
+        self.assertEqual([label for label, *_ in eyes], ['front-left', 'front-right', 'back', 'above', 'below'])
+        for label, at, target, fov, reach in eyes:
+            self.assertEqual(target.tolist(), [0.0, 0.0, 0.5]); self.assertGreaterEqual(at[2], 0.15)  # each looks at its middle, none from under the ground
+            self.assertGreater(np.linalg.norm(at - target), 2.0)  # its longest side away at least
+        self.assertGreater(eyes[0][1][1], 0); self.assertLess(eyes[2][1][1], 0)  # the kit's front is +y: the first from in front, the third from behind
+        small = view.around([0.0, 0.0, 2.0], [0.2, 0.1, 2.3])  # a wall lamp at its height: the eyes come in with it
+        self.assertLess(np.linalg.norm(small[0][1] - small[0][2]), 0.7)
 
 
 if __name__ == '__main__':

@@ -187,6 +187,53 @@ def walls(model):
     return found
 
 
+def chosen(references, name):
+    """The one reference picture of `name` in a folder: `<name>.png`, or `<name>-s<seed>-b0.png` as `envkit reference`
+    leaves it. Two of them (two seeds) are refused: which one is meant is said by a folder that holds one."""
+    import re
+    found = sorted(path for path in Path(references).glob(name + '*.png') if re.fullmatch(re.escape(name) + r'(-s\d+-b0)?\.png', path.name))
+    require(len(found) == 1, f'One reference of {name} is wanted in {references}, found {len(found)}: ' + ', '.join(path.name for path in found))
+    return found[0]
+
+
+def wanted(text, triangles):
+    """name[:triangles] as (name, triangles): a prop and the count it is cut to, `triangles` where none is given."""
+    name, _, count = text.partition(':')
+    require(name and (not count or count.isdigit()), 'A prop to make is name[:triangles]: ' + text)
+    return name, int(count) if count else triangles
+
+
+def run(client, local, jobs, references, output, run, *, seed=101, prefix='', fine=False, deadline=3600, keep_going=False, say=print):
+    """Make several props one after another on the bound ComfyUI: jobs [(name, triangles)], each from its one reference
+    in `references` (`chosen`) into `<output>/<prefix><name>-<run>`. A prop whose folder is there is kept and not made
+    again, so a run that stopped is taken up by the same command. Each prop's line is said as it ends: its state, its
+    folder and what its record warns of (`walls`, `cutOut`). A prop that fails stops the run unless `keep_going`;
+    a busy server always does, since nothing after it would be submitted either. Returns the names not made."""
+    import json
+    require(re_label(run) and (not prefix or re_label(prefix.rstrip('-'))), 'A run and a prefix are lowercase letters, digits and hyphens: ' + f'{prefix!r} {run!r}')
+    remesh = REMESH_FINE if fine else REMESH; missed = []
+    pictures = {name: chosen(references, name) for name, _ in jobs}  # every reference found before the first job is sent
+    for name, triangles in jobs:
+        folder = Path(output) / f'{prefix}{name}-{run}'
+        if folder.exists():
+            say(json.dumps({'asset': name, 'state': 'kept', 'folder': str(folder)})); continue
+        try:
+            record = make(client, local, name, pictures[name], seed, triangles, folder, deadline=deadline, remesh=remesh)
+        except Exception as failure:
+            if not keep_going or 'ComfyUI is busy' in str(failure):
+                raise
+            missed.append(name); say(json.dumps({'asset': name, 'state': 'failed', 'error': str(failure)})); continue
+        walls = record['walls']
+        say(json.dumps({'asset': name, 'state': record['state'], 'folder': str(folder), 'triangles': triangles, 'remesh': remesh, 'faces': walls.get('faces'),
+                        'pieces': walls.get('pieces'), 'warnings': walls.get('warnings', []) + record['cutOut'].get('warnings', [])}))
+    return missed
+
+
+def re_label(text):
+    import re
+    return bool(re.fullmatch('[a-z0-9][a-z0-9-]{0,31}', text))
+
+
 def make(client, local, name, reference, seed, triangles, output, *, texture=2048, deadline=3600, remesh=REMESH):
     """Run one prop on the bound ComfyUI and copy its model and maps into a fresh `output` folder, named as a Meshy
     download is (`model.glb`, `texture_0_<map>.png`). A busy server is left alone.

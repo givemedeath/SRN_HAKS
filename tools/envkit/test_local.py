@@ -1,7 +1,9 @@
 """The local job is one connected graph from a cut-out reference to a textured model at its triangle target."""
 import importlib.util
+import json
 import tempfile
 import unittest
+from unittest import mock
 from pathlib import Path
 
 from . import fresh, local
@@ -173,6 +175,69 @@ class MatteTests(unittest.TestCase):
         source = self.root / 'full.png'; Image.new('RGB', (32, 32), (10, 10, 10)).save(source)
         with self.assertRaisesRegex(ValueError, 'matte kept'):
             local.matte(source, self.root / 'full-out.png')
+
+
+class RunTests(unittest.TestCase):
+    """Several props made one after another by the command (`envkit local`)."""
+    def setUp(self):
+        self.folder = tempfile.TemporaryDirectory(); self.addCleanup(self.folder.cleanup); self.root = Path(self.folder.name)
+        self.references = self.root / 'references'; self.references.mkdir()
+        for name in ('keg-s101-b0.png', 'stool.png', 'stool-high-s101-b0.png', 'sofa-s101-b0.png', 'sofa-s202-b0.png'):
+            (self.references / name).write_bytes(b'png')
+
+    def test_a_prop_has_one_reference_and_a_count(self):
+        self.assertEqual(local.chosen(self.references, 'keg').name, 'keg-s101-b0.png')
+        self.assertEqual(local.chosen(self.references, 'stool').name, 'stool.png')  # not stool-high's, whose name begins the same
+        for name, said in (('sofa', 'found 2: sofa-s101-b0.png, sofa-s202-b0.png'), ('lamp', 'found 0')):
+            with self.assertRaisesRegex(ValueError, f'One reference of {name} is wanted.*{said}'):
+                local.chosen(self.references, name)
+        self.assertEqual((local.wanted('keg', 3000), local.wanted('booth:12000', 3000)), (('keg', 3000), ('booth', 12000)))
+        for text in ('', ':3000', 'keg:many'):
+            with self.assertRaisesRegex(ValueError, 'name\\[:triangles\\]'):
+                local.wanted(text, 3000)
+
+    def test_props_are_made_in_turn_a_made_one_is_kept_and_a_failure_stops_or_is_passed_over(self):
+        calls, lines = [], []
+
+        def make(client, bound, name, reference, seed, triangles, output, *, deadline, remesh):
+            calls.append((name, reference.name, seed, triangles, output.name, remesh))
+            if name == 'stool':
+                raise ValueError('ComfyUI refused the job' if not self.busy else 'ComfyUI is busy; nothing submitted')
+            output.mkdir(parents=True)
+            return {'state': 'complete', 'walls': {'faces': 2990, 'pieces': 2, 'warnings': ['2 separate pieces']}, 'cutOut': {'warnings': ['a pale part']}}
+        jobs = [('keg', 3000), ('stool', 3000), ('stool-high', 12000)]; self.busy = False
+        run = lambda **said: local.run('client', {}, jobs, self.references, self.root / 'local', 'l1', prefix='hs-', say=lines.append, **said)
+        with mock.patch.object(local, 'make', make):
+            with self.assertRaisesRegex(ValueError, 'ComfyUI refused the job'):  # the first failure stops the run
+                run()
+            self.assertEqual([call[0] for call in calls], ['keg', 'stool']); calls.clear(); lines.clear()
+            self.assertEqual(run(keep_going=True, fine=True, seed=7), ['stool'])
+            self.assertEqual(calls, [('stool', 'stool.png', 7, 3000, 'hs-stool-l1', local.REMESH_FINE), ('stool-high', 'stool-high-s101-b0.png', 7, 12000, 'hs-stool-high-l1', local.REMESH_FINE)])
+            told = [json.loads(line) for line in lines]
+            self.assertEqual([(one['asset'], one['state']) for one in told], [('keg', 'kept'), ('stool', 'failed'), ('stool-high', 'complete')])  # the keg was made by the run before
+            self.assertEqual((told[2]['faces'], told[2]['warnings']), (2990, ['2 separate pieces', 'a pale part']))
+            self.busy = True; (self.root / 'local' / 'hs-stool-high-l1').rmdir(); calls.clear()
+            with self.assertRaisesRegex(ValueError, 'ComfyUI is busy'):  # a busy server stops the run whatever is asked: nothing after it would be sent
+                run(keep_going=True)
+            self.assertEqual([call[0] for call in calls], ['stool'])
+            with self.assertRaisesRegex(ValueError, 'One reference of lamp'):  # every reference is found before the first job is sent
+                local.run('client', {}, [('keg', 3000), ('lamp', 3000)], self.references, self.root / 'other', 'l1', say=lines.append)
+            self.assertFalse((self.root / 'other').exists())
+            with self.assertRaisesRegex(ValueError, 'A run and a prefix'):
+                local.run('client', {}, jobs, self.references, self.root / 'local', 'L 1', say=lines.append)
+
+    def test_the_command_reaches_its_run_and_refuses_a_prop_the_set_states_the_same(self):
+        # Asked for through the command line itself: its first option for the attempt's label was named --run, which
+        # is where every command keeps its own function, and the command could not be called at all (2026-12-04).
+        from . import __main__ as command
+        sheet = str(Path(__file__).with_name('sets') / 'happenstance.json')
+        asked = ['local', '--set', sheet, '--references', str(self.references), '--bindings', str(self.root / 'none.json'), '--output', str(self.root / 'local'), '--attempt', 'l1']
+        with self.assertRaisesRegex(ValueError, r'security-camera \(same as stuffer-shack/security-camera\)'):
+            command.main([*asked, '--asset', 'security-camera'])
+        (self.root / 'none.json').write_text('{}', encoding='utf-8'); (self.references / 'dartboard-s101-b0.png').write_bytes(b'png')
+        with mock.patch.object(local, 'run', return_value=['dartboard']) as ran, mock.patch('tools.headkit.comfy.Client'), self.assertRaisesRegex(ValueError, '1 of 1 props were not made: dartboard'):
+            command.main([*asked, '--asset', 'dartboard:6000', '--fine', '--prefix', 'hs-'])
+        self.assertEqual((ran.call_args.args[2:6], ran.call_args.kwargs['fine'], ran.call_args.kwargs['prefix']), (([('dartboard', 6000)], str(self.references), str(self.root / 'local'), 'l1'), True, 'hs-'))
 
 
 if __name__ == '__main__':
