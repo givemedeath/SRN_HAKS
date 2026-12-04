@@ -47,6 +47,8 @@ HEM_BELOW = 0.0  # metres: the hem lies this far below the crotch at most as pla
 CUFF_PAST = 0.02  # metres: a cuff ends this far past the wrist joint, toward the hand
 ARMHOLE_NEAR = 0.06  # metres from the torso's armhole edge within which a face is tinted as the sleeves (`run`, `plain_sleeves`): the
 # bands ran on round the armhole caps, within 3 cm of it; the pocket flaps lie 10 cm and more away (robe-f90, user 2026-12-03)
+ARMHOLE_GROWN = 1.3  # past this girth (`place`) `ARMHOLE_NEAR` grows with the jacket: a patch of the band on the upper back by the
+# right armhole was left 6.1 cm from it on the large Orc female (1.53 times its size) and 7.5 cm on the Troll female (1.69)
 BAND_SHARE = 0.2  # the share of a face's texels on another channel than the sleeves' for it to carry a band on from them (`plain_sleeves`)
 CUFF_NEAR = 0.15  # metres from the wrist a sleeve's open rim may lie and be its cuff (`centred_cuffs`)
 CLEARANCE = 0.02  # metres: the jacket stands this far outside the body, over a shirt
@@ -2318,7 +2320,8 @@ def run(document, mesh, colours, raw, xatlas, output, body_pack, number, body='p
     on_arm = arm[mapping][laid] > 0.5
     # and round the torso's armhole: the corners off the arm of the faces that join the two
     edge = np.unique(laid[on_arm.any(axis=1) & ~on_arm.all(axis=1)][~on_arm[on_arm.any(axis=1) & ~on_arm.all(axis=1)]])
-    near = (scipy.spatial.cKDTree(fitted_vertices[mapping][edge]).query(fitted_vertices[mapping][laid].mean(axis=1))[0] < ARMHOLE_NEAR
+    near = (scipy.spatial.cKDTree(fitted_vertices[mapping][edge]).query(fitted_vertices[mapping][laid].mean(axis=1))[0]
+            < ARMHOLE_NEAR * max(1.0, fit_record['scale'] / ARMHOLE_GROWN)
             if len(edge) else np.zeros(len(laid), bool))
     tinted, colour_record['plainSleeves'] = plain_sleeves(tinted, uv, laid, on_arm.any(axis=1) | near, size, mapping[laid])
     name = registry.model_name(body, 'robe', number)
