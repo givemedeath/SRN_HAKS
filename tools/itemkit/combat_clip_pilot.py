@@ -635,6 +635,8 @@ def spliced_burst(text, code, after):
         clip = burst_clip(read_clip(text, f'{stem}_{slot}'), **{k: v for k, v in spec.items() if k != 'source'})
         text = text[:anchor.end()] + clip_text(name, 'a_ba_custom', clip, clip_tree(anchor[0])) + text[anchor.end():]
         added.append(name)
+    if not added:
+        raise ValueError(f'No {stem}_<slot> clip found to build {code} from (CRLF text, or the wrong model?)')
     return text, added
 
 

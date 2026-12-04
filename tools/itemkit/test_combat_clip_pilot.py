@@ -157,6 +157,8 @@ class Retarget(unittest.TestCase):
             pilot.spliced_burst(text, 'fire_pstt', 'fire_pstb')
         with self.assertRaisesRegex(ValueError, 'unshifted'):
             pilot.spliced_burst(text, 'fire_rflt', 'fire_rflb')
+        with self.assertRaisesRegex(ValueError, 'No fire_pst_<slot>'):
+            pilot.spliced_burst(stripped.replace('\n', '\r\n'), 'fire_pstb', 'fire_pst')
 
     def test_burst_weight_rounds_climb_and_settle(self):
         times, weight = pilot.burst_weight((.4, .5, .6), .5, .2, rise=.02, recover=.05, settle=.2, cap=.3)

@@ -18,8 +18,8 @@ Nothing plays these resources yet. SRN_HAKS supplies them, and SR_NWN owns the f
    Rifles and shotguns are crossbow-class, so the crossbow miss sound plays on every shot until this lands.
 2. **Map the clips on equip** with `ReplaceObjectAnimation` (see [Playing them](#playing-them)). The gun effects fire
    only when the body plays the replaced names.
-3. **Decide burst and full-auto mapping** for `fire_rfla`, `fire_rflb`, `fire_rflt`, `fire_pstb`, `fire_smgs`,
-   `fire_smgb`, `fire_smgt`, `fire_dpstb` and `fire_smg` (see [Automatic fire](#automatic-fire)), and add
+3. **Decide burst and full-auto mapping** for `fire_rfla`, `fire_rflb`, `fire_rflt`, `fire_pstb`, `fire_pstt` (pistol full
+   auto, with the `fire_hvp_b10` sound, new in 1.10.0), `fire_smgs`, `fire_smgb`, `fire_smgt`, `fire_dpstb` and `fire_smg` (see [Automatic fire](#automatic-fire)), and add
    `fire_dpstb` to the shared names in `ClipSlot`. Tell SRN_HAKS if a clip needs a different round count or timing.
 4. **Wire shot sounds** per weapon through `ShotSound` (see [Sounds](#sounds)).
 5. **Record the new `srn_body` override** in `sr_firearm_ovr`'s rollback notes: removing `srn_body` also removes
@@ -31,7 +31,7 @@ Nothing plays these resources yet. SRN_HAKS supplies them, and SR_NWN owns the f
 |---|---|---|
 | `srn_body` | `a_ba_custom.mdl` | Overrides the installed model: stock clips unchanged, 335 clips added, parent still `a_ba_casts` |
 | `srn_body` | `a_ba_non_combat.mdl` | New in 1.5.0. Overrides the installed model: `xbowr` keeps its nodes but has no keys; every other clip is stock |
-| `srn_weapon` | `wbwsl_b_051`, `wbwsl_b_052`, `wbwsl_b_065`, `wbwsl_m_023`, `wbwxh_t_015` | New in 1.5.0: muzzle flash and casing emitters with their clips (Colt L36 both colours, Ares Predator IV, Ingram, AK-98). 1.9.0 adds the burst clips. Since 2026-12-03 `wbwxh_t_015` also carries `fire_smgs`, `fire_smgb` and `fire_smgt`, for SR's SMGs on base 6 |
+| `srn_weapon` | `wbwsl_b_051`, `wbwsl_b_052`, `wbwsl_b_065`, `wbwsl_m_023`, `wbwxh_t_015` | New in 1.5.0: muzzle flash and casing emitters with their clips (Colt L36 both colours, Ares Predator IV, Ingram, AK-98). 1.9.0 adds the burst clips. Since 2026-12-03 `wbwxh_t_015` also carries `fire_smgs`, `fire_smgb` and `fire_smgt`, for SR's SMGs on base 6. 1.10.0 adds `fire_pstt` to `wbwsl_b_051` only |
 | `srn_weapon` | `wbwsl_b_076`, `wbwsl_b_077`, `wbwsl_m_038`, `wbwxh_t_017`, `wbwxh_t_018` | Firearm wave 1 (Fichetti, Pulsar, MP-5 TX, AK-97, Defiance), published with effects. 1.9.0 adds the burst clips to all but the Defiance |
 | `srn_weapon` | `srnfx_casing.tga` | New in 1.5.0: tumbling casing sheet |
 | `srn_weapon` | `srn_noprj.mdl`, an invisible projectile model (one dummy node) | Added 2026-12-01 for `ammunitiontypes.2da` firearm rows, see [No projectile models](#no-projectile-models) |
