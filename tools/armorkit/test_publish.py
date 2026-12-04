@@ -875,6 +875,10 @@ class DrawnPieceTests(Workspace):
         options = {'repo': self.repo, 'write': write, 'records': [('brassard-test', self.ledger)], 'today': '2026-12-04'}
         with self.assertRaisesRegex(ValueError, 'the reason'):
             publish.relogo(badges=again, **options)
+        with self.assertRaisesRegex(ValueError, 'go with parts drawn again'):
+            publish.relogo(reason='no parts', **options)
+        with self.assertRaisesRegex(ValueError, 'names a model no --badge bake is of: brasard'):
+            publish.relogo(badges=again, reason='typo', **{**options, 'records': [('brasard', self.ledger)]})
         report = publish.relogo(badges=again, reason='the strip has alpha', dry_run=True, **options)
         self.assertEqual((report['passed'], report['files'], len(report['models']), report['written']), (True, [logo.FILES[2]], 40, False))
         # a band changed with it, an unpublished part and a missing record fail, and write nothing

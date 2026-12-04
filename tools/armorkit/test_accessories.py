@@ -312,6 +312,14 @@ class BrassardTests(unittest.TestCase):
         badge = text[text.index('node trimesh pmh0_shol1000b'):]
         self.assertIn('  transparencyhint 1\n  alpha 0.99\n', badge)
         self.assertNotIn('alpha 0.99', text[:text.index('node trimesh pmh0_shol1000b')])
+        self.assertEqual(brassard.badge_failures('pmh0_shol1000', text), [])
+        opaque = text.replace('  transparencyhint 1\n  alpha 0.99\n', '')
+        self.assertIn('not a transparent node', brassard.badge_failures('pmh0_shol1000', opaque)[0])
+        band = opaque.replace('  bitmap pmh0_shol1000\n', '  bitmap pmh0_shol1000\n  transparencyhint 1\n  alpha 0.99\n')
+        self.assertIn('not a transparent node', brassard.badge_failures('pmh0_shol1000', band)[0])
+        moved = band.replace('  materialname srn_logo\n', '  materialname srn_logo\n  transparencyhint 1\n  alpha 0.99\n')
+        self.assertIn('the band is a transparent node', brassard.badge_failures('pmh0_shol1000', moved)[0])
+        self.assertIn('no badge node', brassard.badge_failures('pmh0_shol1000', text.replace('pmh0_shol1000b', 'pmh0_shol1000x'))[0])
         with self.assertRaises(ValueError):
             brassard.model_text('pmh0_shoulderl01000', mesh, mesh)
 

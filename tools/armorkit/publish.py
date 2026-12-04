@@ -1244,12 +1244,15 @@ def relogo(*, root=None, trial=False, dry_run=False, repo=REPO, write=logo.write
 
     It fails, and writes nothing into the repository, unless the pack has a published logo, its three files
     are still the ones recorded (`published`), the material, parameter and strip keep their names, and every
-    published cell keeps its name and number (`cells`): SR_NWN stores a cell's number. `root`, `trial` and
-    `dry_run` are `publish`'s; a trial root is written whatever the gates say."""
+    published cell keeps its name and number (`cells`): SR_NWN stores a cell's number. With `badges` it also fails
+    unless each is a bake of a published part with a badge, given once, with its history records, every file but
+    its models the one published (`badges`), and every model it replaces still the published file (`published`).
+    `root`, `trial` and `dry_run` are `publish`'s; a trial root is written whatever the gates say."""
     repo = Path(repo).resolve()
     require(not (trial and dry_run), 'A trial writes its scratch root; a dry run writes nothing: ask for one of them')
     require(trial or root is None, 'A root is a trial\'s scratch folder: pass trial=True with it, or no root to publish into the repository')
     require(not badges or reason, 'A part drawn again is published with the reason it was: give one')
+    require(badges or not (records or reason), 'History records and a reason go with parts drawn again: give their bakes (--badge DIR)')
     root = seed(root, repo) if trial else repo
     parts, handoff = published(root)
     before, now = handoff.get('logo'), logo.record()
@@ -1269,11 +1272,12 @@ def relogo(*, root=None, trial=False, dry_run=False, repo=REPO, write=logo.write
     given = {}
     for model, path in records:
         given.setdefault(model, []).append(Path(path))
-    redrawn, rebuilt, seen = {}, [], set()
+    redrawn, rebuilt, seen, drawn_models = {}, [], set(), set()
     for folder in badges:
         found = survey(folder)
         record = found['record']
         label = f'{record["body"]} {record["model"]}'
+        drawn_models.add(record['model'])
         failures += [failure('badges', model, why) for model, why in found['wrong']]
         key = (record['model'], record['body'], record['number'])
         outfit = next((one for one in handoff['outfits'] if (one['model'], one['body'], one['number']) == key), None)
@@ -1306,6 +1310,8 @@ def relogo(*, root=None, trial=False, dry_run=False, repo=REPO, write=logo.write
                 failures.append(failure('badges', name, 'only the models of a part drawn again are replaced: this file is not the one published'))
         if before_files:  # a bake that replaces nothing leaves its part's record as it was
             rebuilt.append((outfit, found, before_files, given.get(record['model'], [])))
+    unknown = sorted(set(given) - drawn_models)
+    require(not unknown, f'--record names a model no --badge bake is of: {", ".join(unknown)}')
     work = Path(tempfile.mkdtemp(prefix='armorkit-logo-'))
     try:
         write(work)
