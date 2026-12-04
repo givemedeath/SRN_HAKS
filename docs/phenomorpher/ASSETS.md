@@ -1,6 +1,6 @@
 # PhenoMorpher runtime file inventory
 
-This index lists all 937 selected runtime resources. The [full hash manifest](game-ready-assets.json) and [appearance table](../../srn_2da/appearance.2da) remain available as files; their large generated line diffs are suppressed so GitHub can display this PR. Contract 1.3.0 publishes the race bodies sized to canon lore and the c7 Human lock; the [release receipt](race-sizing/release-1.3.0.json) lists every changed resource with its 1.2.0 hash. Contract 1.6.0 publishes the c8 Human necks; its [release receipt](neck-c8/release-1.6.0.json) lists every changed resource with its 1.5.0 hash. Contract 1.7.0 puts the c8 neck on the other races; its [release receipt](race-necks/release-1.7.0.json) lists every changed resource with its 1.6.0 hash.
+This index lists all 948 selected runtime resources. The [full hash manifest](game-ready-assets.json) and [appearance table](../../srn_2da/appearance.2da) remain available as files; their large generated line diffs are suppressed so GitHub can display this PR. Contract 1.3.0 publishes the race bodies sized to canon lore and the c7 Human lock; the [release receipt](race-sizing/release-1.3.0.json) lists every changed resource with its 1.2.0 hash. Contract 1.6.0 publishes the c8 Human necks; its [release receipt](neck-c8/release-1.6.0.json) lists every changed resource with its 1.5.0 hash. Contract 1.7.0 puts the c8 neck on the other races; its [release receipt](race-necks/release-1.7.0.json) lists every changed resource with its 1.6.0 hash. Contract 1.10.0 moves the 11 robe coat overlays into srn_body.
 
 Review the [race routing](../../srn_2da/racialtypes.2da), [phenotype routing](../../srn_2da/phenotype.2da), [table validation](table-validation.json) and [publication validation](publication-validation.json) separately.
 
@@ -12,7 +12,7 @@ Review the [race routing](../../srn_2da/racialtypes.2da), [phenotype routing](..
 | [phenotype.2da](../../srn_2da/phenotype.2da) |
 | [racialtypes.2da](../../srn_2da/racialtypes.2da) |
 
-## srn_body (667 files)
+## srn_body (678 files)
 
 | Resource |
 |---|
@@ -675,14 +675,25 @@ Review the [race routing](../../srn_2da/racialtypes.2da), [phenotype routing](..
 | [pmo2_shinr001.mdl](../../srn_body/pmo2_shinr001.mdl) |
 | [pmo2_shinr001.plt](../../srn_body/pmo2_shinr001.plt) |
 | [srn_an_df.mdl](../../srn_body/srn_an_df.mdl) |
+| [srn_an_df_coat.mdl](../../srn_body/srn_an_df_coat.mdl) |
 | [srn_an_dm.mdl](../../srn_body/srn_an_dm.mdl) |
+| [srn_an_dm_coat.mdl](../../srn_body/srn_an_dm_coat.mdl) |
 | [srn_an_ef.mdl](../../srn_body/srn_an_ef.mdl) |
+| [srn_an_ef_coat.mdl](../../srn_body/srn_an_ef_coat.mdl) |
 | [srn_an_em.mdl](../../srn_body/srn_an_em.mdl) |
+| [srn_an_em_coat.mdl](../../srn_body/srn_an_em_coat.mdl) |
 | [srn_an_gf.mdl](../../srn_body/srn_an_gf.mdl) |
+| [srn_an_gf_coat.mdl](../../srn_body/srn_an_gf_coat.mdl) |
 | [srn_an_gm.mdl](../../srn_body/srn_an_gm.mdl) |
+| [srn_an_gm_coat.mdl](../../srn_body/srn_an_gm_coat.mdl) |
 | [srn_an_of.mdl](../../srn_body/srn_an_of.mdl) |
+| [srn_an_of_coat.mdl](../../srn_body/srn_an_of_coat.mdl) |
 | [srn_an_om.mdl](../../srn_body/srn_an_om.mdl) |
+| [srn_an_om_coat.mdl](../../srn_body/srn_an_om_coat.mdl) |
+| [srn_ba_coat.mdl](../../srn_body/srn_ba_coat.mdl) |
+| [srn_fa_coat.mdl](../../srn_body/srn_fa_coat.mdl) |
 | [srn_fa_h0.mdl](../../srn_body/srn_fa_h0.mdl) |
+| [srn_fa_h0_coat.mdl](../../srn_body/srn_fa_h0_coat.mdl) |
 
 ## srn_body_tex (267 files)
 

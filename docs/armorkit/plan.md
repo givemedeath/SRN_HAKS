@@ -855,7 +855,8 @@ the hak did not. The user chose plain git, no LFS, and to make those copies at b
   --build`); packing `srn_parts/` directly leaves the copies out.
 * **Unchanged.** The handoff records every name and hash, and `publish` and `tools/Test-Repository.ps1` hold a
   copy to it through the file kept. Maps were shared by name already (`shared_maps`). The hak is not smaller:
-  an outfit is still about 423 MB there, so `srn_parts` is split into several haks before about ten outfits.
+  an outfit is still about 423 MB there, so `srn_parts` is split into several haks before about ten outfits. The
+  first split came on 2026-12-04, at 1.47 GB: robes moved to `srn_robe` (`publish.pack_of`).
 
 ## Revision 2026-11-17: the first three accessories (belt, shoulder brassard, respirator)
 

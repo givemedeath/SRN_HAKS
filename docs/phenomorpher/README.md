@@ -10,6 +10,7 @@ Version 1.6.0 publishes the c8 Human lock: new necks and a shorter female neck (
 Version 1.7.0 puts the c8 neck on the other races and resizes 56 race library heads (see [Release 1.7.0](#release-170-the-c8-neck-on-every-race)).
 Version 1.8.0 rebuilds the pistol and SMG stance clips so they hold the aim instead of firing (see [Release 1.8.0](#release-180-pistol-and-smg-stances-hold-the-aim)).
 Version 1.9.0 adds burst and single-shot fire clips for the rifle, pistol, SMG and dual pistols (see [Release 1.9.0](#release-190-burst-and-single-shot-fire)).
+Version 1.10.0 takes in the coat overlays robes play their clips from (see [Release 1.10.0](#release-1100-the-robe-coat-overlays)).
 Use [game-ready-assets.json](game-ready-assets.json) as the current resource and
 target contract. Previous Human delivery manifests remain historical records.
 
@@ -17,6 +18,29 @@ The user approved these shapes and requested publication on 2026-10-13 after
 the final client and clothing checks. That release changed resource routing and
 skin/material defaults; it did not reshape any approved body or change its rig.
 The selected female posture is **hips level + original upper lean/breathing**.
+
+## Release 1.10.0: the robe coat overlays
+
+The built `srn_parts.hak` reached 1.47 GB with the Street Casual jacket (robe 3010). The user split robes into a pack of
+their own, `srn_robe`, and asked that the coat overlays go into `srn_body` (2026-12-04): they are copies of the body
+animation models in this pack with the base game's coat flaps keyed, and go stale whenever those animations change.
+
+* **11 resources added, byte for byte from `srn_parts`** (PR 230), role `coat-overlay`: `srn_an_df_coat` to
+  `srn_an_om_coat` (one per race animation library, parented on `srn_fa_coat` or `srn_ba_coat`), `srn_fa_h0_coat`
+  (the Human female posture layer), and `srn_ba_coat` and `srn_fa_coat` (every stock clip the base game's `a_ba_coat`
+  and `a_fa_coat` play, with the body's keys, parented on those). A robe names its body's overlay as its supermodel and
+  carries no clips. 31 MB in all.
+* **When the body animations change** (a new clip in `srn_an_*`, `srn_fa_h0` or the stock chain's overrides), rewrite
+  the overlays in the same release: `python -m tools.armorkit coat-overlays <folder> --body-pack srn_body --animations
+  <stock folder with the base game's *_coat.mdl>`, and record their new hashes here. `a_ba_custom` is not in a robe's
+  chain: its clips play on a robe without flap keys, the flaps at rest.
+* No body, rig, head, texture or clip changes. The runtime rules pass (structural): the overlays are no rig role and
+  shadow no stock model. `tools/armorkit/publish.py` now finds a robe's overlays in `srn_body` (gate `overlays`) and
+  publishes none.
+
+Rollback is contract 1.9.0: revert PR 231 as a whole, which puts the 11 overlays back in `srn_parts` together with the
+parts handoff's `overlayFiles`, `srn_robe`'s files and the `--overlays` option of `publish`; moving the overlays alone
+fails `tools/Test-Repository.ps1`.
 
 ## Release 1.9.0: burst and single-shot fire
 

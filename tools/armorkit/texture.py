@@ -993,6 +993,34 @@ def tga(image):
     return bytes([0, 0, 2]) + bytes(9) + width.to_bytes(2, 'little') + height.to_bytes(2, 'little') + bytes([24, 0]) + pixels[:, :, ::-1].tobytes()
 
 
+def read_tga(blob):
+    """0-1 RGB rows from v = 0 of an uncompressed 24-bit TGA as `tga` writes it."""
+    blob = bytes(blob)
+    require(len(blob) >= 18 and blob[2] == 2 and blob[16] == 24 and not blob[0] and not blob[17] & 0x20,
+            'Not an uncompressed 24-bit TGA stored from its bottom row')
+    width, height = int.from_bytes(blob[12:14], 'little'), int.from_bytes(blob[14:16], 'little')
+    pixels = np.frombuffer(blob, np.uint8, width * height * 3, 18).reshape(height, width, 3)[:, :, ::-1]
+    return pixels.astype(float) / 255
+
+
+def relief_at(image, side):
+    """A normal map (0-1 RGB rows, as `tga` takes it) brought down to `side` texels a side: each block of texels
+    one, its directions averaged and made whole again, so a crease keeps its slope; directions that cancel out
+    come down flat. A map no larger is kept.
+    A robe's normal map is 1024 texels a side and its tint texture 2048 (user, 2026-12-04: the 2048 map was half
+    of a jacket's 25 MB a body)."""
+    image = np.asarray(image, float)
+    height, width = image.shape[:2]
+    if max(height, width) <= side:
+        return image
+    step = max(height, width) // side
+    require(max(height, width) % side == 0 and height % step == 0 and width % step == 0, f'A {width}x{height} map does not come down evenly to {side}')
+    vectors = (image * 2.0 - 1.0).reshape(height // step, step, width // step, step, 3).mean(axis=(1, 3))
+    length = np.linalg.norm(vectors, axis=-1, keepdims=True)
+    vectors = np.where(length > 1e-6, vectors / np.maximum(length, 1e-9), [0.0, 0.0, 1.0])  # directions that cancel out: flat
+    return (vectors + 1.0) / 2.0
+
+
 def write_relief(folder, model, image, roughness=ROUGHNESS, rough=None):
     """Write a part's normal map as `<model>n.tga` and the material file `<model>.mtr` that binds it; returns the map's name.
 

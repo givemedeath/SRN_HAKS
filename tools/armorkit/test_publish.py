@@ -1,5 +1,6 @@
 """A publication copies bakes into the pack, merges the tables without a gap or a changed row, and fails by gate."""
 import json
+import struct
 import tempfile
 import unittest
 from pathlib import Path
@@ -644,6 +645,11 @@ class PublishTests(Workspace):
             (self.repo / publish.COPIES).write_text(json.dumps({'schemaVersion': 1, 'kind': 'srn-hak-copies', 'pack': 'srn_parts', 'copies': wrong}), encoding='utf-8')
             with self.assertRaisesRegex(ValueError, 'both are resource file names of one type'):
                 publish.copies(self.repo)
+        # a robe file is packed in srn_robe, which has no copies list: neither name nor kept file may be one
+        for wrong in ({'pmd0_robe3010.plt': kept.name}, {'pmd0_a.plt': 'pmh0_robe3010.plt'}):
+            (self.repo / publish.COPIES).write_text(json.dumps({'schemaVersion': 1, 'kind': 'srn-hak-copies', 'pack': 'srn_parts', 'copies': wrong}), encoding='utf-8')
+            with self.assertRaisesRegex(ValueError, 'which has no copies list'):
+                publish.copies(self.repo)
         # icons are kept under their own names, and a pack without copies has no list
         self.assertEqual(publish.tint_copies({'pfh0_a1.plt': 'x', 'pfd0_a1.plt': 'x', 'pfd2_a1.plt': 'x', 'pfd0_b1.plt': 'y', 'pfd0_a1n.tga': 'x'}),
                          {'pfd0_a1.plt': 'pfh0_a1.plt', 'pfd2_a1.plt': 'pfh0_a1.plt'})
@@ -657,6 +663,10 @@ class PublishTests(Workspace):
         copied = publish.registered(once, True)  # the entry names the copies list once the pack has one, and keeps it
         self.assertIn({'Name': 'srn_parts', 'Path': './srn_parts/', 'CompileModels': False, 'Copies': './docs/armorkit/parts-copies.json'}, json.loads(copied)['HakList'])
         self.assertEqual((publish.registered(copied), publish.registered(copied, True)), (copied, copied))
+        robed = publish.registered(copied, True, True)  # the robe pack goes in after the parts pack, once
+        names = [pack['Name'] for pack in json.loads(robed)['HakList']]
+        self.assertEqual(names[names.index('srn_parts') + 1:names.index('srn_parts') + 2], ['srn_robe'])
+        self.assertEqual(publish.registered(robed, True, True), robed)
         with self.assertRaisesRegex(ValueError, 'indent-2 form'):
             publish.registered(json.dumps(json.loads(text)))
 
@@ -892,45 +902,75 @@ class RobeTests(Workspace):
         super().setUp()
         self.registry.write_text(json.dumps(document(ROBE)), encoding='utf-8')
         self.bakes = [robe_bake(self.root / 'bakes' / body, body, 'srn_an_dm_coat' if body == 'pmd0' else 'srn_ba_coat') for body in registry.BODIES]
-        self.overlays = [overlay(self.root / 'overlays', 'srn_ba_coat', 'a_ba_coat'), overlay(self.root / 'overlays', 'srn_an_dm_coat', 'srn_ba_coat')]
+        # the coat overlays are the bodies' pack's, published with the body contract (1.10.0, user 2026-12-04)
+        self.overlays = [overlay(self.repo / 'srn_body', 'srn_ba_coat', 'a_ba_coat'), overlay(self.repo / 'srn_body', 'srn_an_dm_coat', 'srn_ba_coat')]
+        with (self.repo / 'PROVENANCE.md').open('a', encoding='utf-8') as stream:
+            stream.write('\nRobes are packed in `srn_robe`.\n')
 
-    def test_a_robe_is_published_as_its_ascii_model_with_its_coat_overlays_once(self):
+    def test_a_robe_is_published_into_the_robe_pack_as_its_ascii_model(self):
         found = publish.survey(self.bakes[0])
         self.assertEqual((found['wrong'], found['supermodels']), ([], {f'pmh0_robe{NUMBER}': 'srn_ba_coat'}))
         self.assertEqual(sorted(found['files']), sorted(f'pmh0_robe{NUMBER}{end}' for end in ('.mdl', '.plt', '.mtr', 'n.tga')))  # not the check's overlay copy
         self.assertEqual(publish.model_textures(self.bakes[0] / 'resources' / f'pmh0_robe{NUMBER}.mdl'), [f'pmh0_robe{NUMBER}'])
         trial = self.root / 'trial'
-        report = self.publish(self.bakes, root=trial, trial=True, overlays=self.overlays)
+        report = self.publish(self.bakes, root=trial, trial=True)
         self.assertTrue(report['passed'], report['failures'])
-        self.assertTrue((trial / 'srn_parts' / 'srn_an_dm_coat.mdl').is_file() and (trial / 'srn_parts' / f'pmd0_robe{NUMBER}.mdl').is_file())
+        robes = sorted(path.name for path in (trial / 'srn_robe').iterdir())
+        self.assertIn(f'pmd0_robe{NUMBER}.mdl', robes)
+        self.assertIn(f'ipm_robe{NUMBER}.plt', robes)  # its icons too
+        self.assertFalse((trial / 'srn_parts').is_dir() and any((trial / 'srn_parts').iterdir()))  # nothing of a robe in the parts pack
+        self.assertFalse(any('coat' in name for name in robes))  # no overlay is published from here
         handoff = json.loads((trial / publish.HANDOFF).read_text(encoding='utf-8'))
-        self.assertEqual([row['name'] for row in handoff['overlayFiles']], ['srn_an_dm_coat.mdl', 'srn_ba_coat.mdl'])
+        self.assertEqual((handoff['robePack'], 'overlayFiles' in handoff), ('srn_robe', False))
         self.assertIn('BICEPL', (trial / 'srn_2da' / 'parts_robe.2da').read_text(encoding='cp1252'))
 
-    def test_a_robe_whose_overlay_is_missing_or_compiled_fails_and_a_published_overlay_does_not_change(self):
-        missing = self.publish(self.bakes, dry_run=True, overlays=self.overlays[:1])
+    def test_a_publication_registers_the_robe_pack_and_names_it_in_provenance(self):
+        provenance = (self.repo / 'PROVENANCE.md').read_text(encoding='utf-8')
+        (self.repo / 'PROVENANCE.md').write_text(provenance.replace('`srn_robe`', 'their own pack'), encoding='utf-8')
+        unnamed = self.publish(self.bakes, dry_run=True)
+        self.assertIn('srn_robe', [found['model'] for found in unnamed['failures'] if found['gate'] == 'provenance'])
+        (self.repo / 'PROVENANCE.md').write_text(provenance, encoding='utf-8')
+        report = self.publish(self.bakes)
+        self.assertTrue(report['passed'], report['failures'])
+        names = [pack['Name'] for pack in json.loads((self.repo / 'hakbuilder.json').read_text(encoding='utf-8'))['HakList']]
+        self.assertEqual(names[names.index('srn_parts') + 1], 'srn_robe')
+        self.assertEqual(sorted(path.name for path in (self.repo / 'srn_body').iterdir()), ['srn_an_dm_coat.mdl', 'srn_ba_coat.mdl'])  # untouched
+
+    def test_a_robe_whose_overlay_is_missing_or_compiled_fails(self):
+        (self.repo / 'srn_body' / 'srn_an_dm_coat.mdl').unlink()
+        missing = self.publish(self.bakes, dry_run=True)
         self.assertEqual(missing['failuresByGate'].get('overlays'), 1)  # the dwarf's chain stops at its own overlay
-        self.assertIn('srn_an_dm_coat', [found['reason'] for found in missing['failures'] if found['gate'] == 'overlays'][0])
+        self.assertIn('srn_body holds no srn_an_dm_coat.mdl', [found['reason'] for found in missing['failures'] if found['gate'] == 'overlays'][0])
         compiled = self.bakes[0] / 'resources' / f'pmh0_robe{NUMBER}.mdl'
         compiled.write_bytes(bytes(4) + b'binary')
         self.assertIn((f'pmh0_robe{NUMBER}', 'the model is not an ASCII model of its name with a supermodel'), publish.survey(self.bakes[0])['wrong'])
         with self.assertRaisesRegex(ValueError, 'only a robe'):  # an outfit's part is compiled
             publish.survey(self._ascii_chest())
 
+    def test_a_robe_baked_with_a_larger_normal_map_fails(self):
+        relief = self.bakes[0] / 'resources' / f'pmh0_robe{NUMBER}n.tga'
+        relief.write_bytes(bytes(2) + bytes([2]) + bytes(9) + struct.pack('<HH', 2048, 2048) + bytes([24, 0]))  # a 2048-texel TGA's header
+        report = self.publish(self.bakes, dry_run=True)
+        self.assertEqual([(found['gate'], found['model']) for found in report['failures']], [('relief', relief.name)])
+        relief.write_bytes(bytes(2) + bytes([2]) + bytes(9) + struct.pack('<HH', 1024, 1024) + bytes([24, 0]))
+        self.assertTrue(self.publish(self.bakes, dry_run=True)['passed'])
+        relief.write_bytes(bytes(2) + bytes([3]) + bytes(9) + struct.pack('<HH', 2048, 2048) + bytes([8, 0]))  # grey counts too
+        self.assertEqual(self.publish(self.bakes, dry_run=True)['failuresByGate'].get('relief'), 1)
+
+    def test_a_robe_file_in_the_parts_pack_is_refused(self):
+        self.assertEqual((publish.pack_of(f'pmh0_robe{NUMBER}.mdl'), publish.pack_of('robe3010r_7bb8.tga'), publish.pack_of('ipf_robe3010.plt')),
+                         ('srn_robe',) * 3)
+        self.assertEqual((publish.pack_of(f'pmh0_chest{NUMBER}.mdl'), publish.pack_of('srn_logo.tga')), ('srn_parts',) * 2)
+        (self.repo / 'srn_parts').mkdir()
+        (self.repo / 'srn_parts' / f'pmh0_robe{NUMBER}.mdl').write_text('misplaced', encoding='ascii')
+        with self.assertRaisesRegex(ValueError, 'belongs in srn_robe'):
+            publish.held_files(self.repo)
+
     def _ascii_chest(self):
         folder = bake(self.root / 'chest', 'pmh0', tokens=('chest',))
         record = json.loads((folder / 'bake.json').read_text(encoding='utf-8'))
         (folder / 'bake.json').write_text(json.dumps({**record, 'ascii': ['chest']}), encoding='utf-8')
         return folder
-
-    def test_a_second_publication_may_not_change_a_published_overlay(self):
-        self.publish(self.bakes, overlays=self.overlays)
-        later = part(slot='robe', number=NUMBER + 1, set='facility', group='corpsec', genderedCut=False, tiers={}, mesh='skinned', hide=['BICEPR'])
-        registry_path = self.root / 'later.json'
-        registry_path.write_text(json.dumps(document(ROBE, later)), encoding='utf-8')
-        changed = [overlay(self.root / 'changed', 'srn_ba_coat', 'a_ba_coat', 'run')]
-        report = self.publish([self.bakes[0]], registry=registry_path, dry_run=True, overlays=changed)
-        self.assertIn('a published overlay does not change', ' '.join(found['reason'] for found in report['failures'] if found['gate'] == 'overlays'))
 
     def test_an_ascii_skin_is_read_for_its_icon_in_the_models_space(self):
         meshes = publish.ascii_meshes(SKIN.format('pmh0_robe1'))

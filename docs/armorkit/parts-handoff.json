@@ -2512,6 +2512,7 @@
   }
  },
  "pack": "srn_parts",
+ "robePack": "srn_robe",
  "tablePack": "srn_2da",
  "tables": [
   "parts_belt",
@@ -2635,63 +2636,6 @@
    "name": "ipm_robe3010.plt",
    "sha256": "c7c5e948b40071881689cea3a181ffc0d22919c50fd9f0c6270ef2df42dc98d5",
    "bytes": 16408
-  }
- ],
- "overlayFiles": [
-  {
-   "name": "srn_an_df_coat.mdl",
-   "sha256": "ae74f300a967b5bb772e4bf0b6c5316271f5488151a4d4bcb736e653350b44ae",
-   "bytes": 2336670
-  },
-  {
-   "name": "srn_an_dm_coat.mdl",
-   "sha256": "8c773e6b0961df55341006c35a02fb2c226f82b764e67d2be4fcc6838d1f89d3",
-   "bytes": 2222694
-  },
-  {
-   "name": "srn_an_ef_coat.mdl",
-   "sha256": "c5553b6c236884d52b8cac600f72b1fdeb2a8b7c2709f8626effb6b574da8213",
-   "bytes": 2180966
-  },
-  {
-   "name": "srn_an_em_coat.mdl",
-   "sha256": "5fb2c2e96cd46eff42a32d94a61aebb69c6e1f514f51dd876bf9ecd1ff708531",
-   "bytes": 2090918
-  },
-  {
-   "name": "srn_an_gf_coat.mdl",
-   "sha256": "734decb1dbe320cf929768ae33c484abce549e23ec2e693ad5ba25a5122bbb38",
-   "bytes": 2212901
-  },
-  {
-   "name": "srn_an_gm_coat.mdl",
-   "sha256": "a43a9ae6de11ba7a2820bd08f7d66e42c5e3ba173bcd545fee364eb7775ecd44",
-   "bytes": 2101609
-  },
-  {
-   "name": "srn_an_of_coat.mdl",
-   "sha256": "eac4ea938fbb46c3b2819193e4e5efb6a033b8c6a3120a3822494447af580bb4",
-   "bytes": 2211771
-  },
-  {
-   "name": "srn_an_om_coat.mdl",
-   "sha256": "c538e8487691e889cf91f3f22ddd6ac4f7fbecacdcf8ca445df6cd13d1703416",
-   "bytes": 2098827
-  },
-  {
-   "name": "srn_ba_coat.mdl",
-   "sha256": "20cb9e52f83090eb3d403b4def738dab73972a5f641b31f1161570635ef4108c",
-   "bytes": 6765904
-  },
-  {
-   "name": "srn_fa_coat.mdl",
-   "sha256": "e5a5080556f4d4b7553675cc89d5ba6898fd52381748f28054b0265313ac23ef",
-   "bytes": 6761765
-  },
-  {
-   "name": "srn_fa_h0_coat.mdl",
-   "sha256": "c9951d3315ad040e12541624a96e1c72968ac190b11b92383dc37a3f14431749",
-   "bytes": 130820
   }
  ],
  "outfits": [
@@ -22339,8 +22283,8 @@
     },
     {
      "name": "pfh0_robe3010n.tga",
-     "sha256": "c74a84e7d48e6defdd018ecf0a4d63be5ca3df1c639b94aba284d4185b692bff",
-     "bytes": 12582930
+     "sha256": "30cb8a15d7c4f7975e1aa4caf21f8246f7138f77c27d3cafc146cc1cef34d7b2",
+     "bytes": 3145746
     },
     {
      "name": "robe3010r_7bb8.tga",
@@ -22468,8 +22412,8 @@
     },
     {
      "name": "pmh0_robe3010n.tga",
-     "sha256": "b7117b03b288f01aa0606b8d24e4b80adeadf0f0ef46b451c49552ab56a5e4e8",
-     "bytes": 12582930
+     "sha256": "d1c32a7df1422ef69263c84e63c17fbddbcd40698fd40645194720d32764bc94",
+     "bytes": 3145746
     }
    ]
   },
@@ -22592,8 +22536,8 @@
     },
     {
      "name": "pmh2_robe3010n.tga",
-     "sha256": "b585a435e70f01736e6aff95d393162debfd0941ebfad5a55fb52c38c67ef72b",
-     "bytes": 12582930
+     "sha256": "63cbd02456ee486e02c85bb51c9ced2922ccc88c2c872b992641f73f7a388ce5",
+     "bytes": 3145746
     }
    ]
   },
@@ -22716,8 +22660,8 @@
     },
     {
      "name": "pfe0_robe3010n.tga",
-     "sha256": "69f38bd6362bfd1b4c4581a129f0e5d7d4f685aab3936d6125b3f30ff6fbbaed",
-     "bytes": 12582930
+     "sha256": "f234ed709c84fd81986f698022c0ab5ac4ff552802a1bc625dc39cfdede787f5",
+     "bytes": 3145746
     }
    ]
   },
@@ -22840,8 +22784,8 @@
     },
     {
      "name": "pme0_robe3010n.tga",
-     "sha256": "6748c3b7d215268afb5e6d85e39128e264eb888be62d63cca38e5ab66b12dcaf",
-     "bytes": 12582930
+     "sha256": "8805f2a4885980a4a5e60b43a5ae69cfe78658a333021234f9f1810862fff64b",
+     "bytes": 3145746
     }
    ]
   },
@@ -22964,8 +22908,8 @@
     },
     {
      "name": "pme2_robe3010n.tga",
-     "sha256": "ea2962a6deb55f33f700f213309ecc9aaa0dd4eb747de22d708fd943ec587f00",
-     "bytes": 12582930
+     "sha256": "2e26c52ed56f221c3320c38c7d6b8d52bed333edcf80e8f41c4451ff24ac78a4",
+     "bytes": 3145746
     }
    ]
   },
@@ -23088,8 +23032,8 @@
     },
     {
      "name": "pfh2_robe3010n.tga",
-     "sha256": "c43453f5a2d5ee4c06b012c15a0e30049a766eefb1ba2081b6591a69627800f7",
-     "bytes": 12582930
+     "sha256": "0a2de7e844f3c8b3634d273daf41f8742c42325d025a02f6b7809618ebbd789c",
+     "bytes": 3145746
     }
    ]
   },
@@ -23212,8 +23156,8 @@
     },
     {
      "name": "pfd0_robe3010n.tga",
-     "sha256": "e994b7f84ea143d64a5bbf629606926c5fb824f5f8396402d7dc992440ce19cb",
-     "bytes": 12582930
+     "sha256": "68a2071aee46435ed8ba9885f49886c3e3a380696f71e327f2a34cabae0bee44",
+     "bytes": 3145746
     }
    ]
   },
@@ -23336,8 +23280,8 @@
     },
     {
      "name": "pfd2_robe3010n.tga",
-     "sha256": "3f6555b3b1bafd9be17974176ec5add99bd6cd01eb953f4be513ed24e6f83797",
-     "bytes": 12582930
+     "sha256": "7823d460c3d94a5f1edafb7ced5f5ba2d4a4639cd1e7e5ac474cad596a138a06",
+     "bytes": 3145746
     }
    ]
   },
@@ -23460,8 +23404,8 @@
     },
     {
      "name": "pfe2_robe3010n.tga",
-     "sha256": "8f503fce7e54b85388906c3d149b5a48822f930784d3faff19a65b1720ff4247",
-     "bytes": 12582930
+     "sha256": "2493e2519df124e93fca39990c7ea3ebaaa3885c06b3898db2d955133eaafeda",
+     "bytes": 3145746
     }
    ]
   },
@@ -23584,8 +23528,8 @@
     },
     {
      "name": "pfo0_robe3010n.tga",
-     "sha256": "090c09d3544a2619182f63c50bb5518a2c7d603f4b2b7a3513130eecfc7453c4",
-     "bytes": 12582930
+     "sha256": "18f97208ec1dae102cca38345afae4a4cbccbaf05c6166da10b180817d712493",
+     "bytes": 3145746
     }
    ]
   },
@@ -23708,8 +23652,8 @@
     },
     {
      "name": "pmd0_robe3010n.tga",
-     "sha256": "8c233b130484af2e9f1489d1363a1a640cbad8d657dd9b0b5d04a3245a677de2",
-     "bytes": 12582930
+     "sha256": "2143d3b0b0c7aa8a821e33adb2a7b9dd518c42bb7f8cc43d613dee6665715778",
+     "bytes": 3145746
     }
    ]
   },
@@ -23832,8 +23776,8 @@
     },
     {
      "name": "pfg0_robe3010n.tga",
-     "sha256": "d5261aa0a497482e8777a28e02c37bcea32c1e69265868ba78ddcfe0707e6f12",
-     "bytes": 12582930
+     "sha256": "189c4c412fba9e9fb5d259e7ed9355adb20ce2b80d6af897b70fc91a31fd920f",
+     "bytes": 3145746
     }
    ]
   },
@@ -23956,8 +23900,8 @@
     },
     {
      "name": "pfo2_robe3010n.tga",
-     "sha256": "4956c108ca39573d61e46cf651cb9e574b9d52bdb93d5744c272fbe16f192746",
-     "bytes": 12582930
+     "sha256": "79a9728d456d91ccae9dfe2e6f55f842b88bfba1e15903fd39e9c57c1e5df482",
+     "bytes": 3145746
     }
    ]
   },
@@ -24080,8 +24024,8 @@
     },
     {
      "name": "pmg2_robe3010n.tga",
-     "sha256": "a0b620601c76a00df61af34b84a3b357349a4ea75b5bd402c9c08de836d24a3c",
-     "bytes": 12582930
+     "sha256": "bbe7bbd78e10c49a1602096b54faf0e0d9efb779836cdd2324840c11405ab84d",
+     "bytes": 3145746
     }
    ]
   },
@@ -24204,8 +24148,8 @@
     },
     {
      "name": "pmo0_robe3010n.tga",
-     "sha256": "feb30f8f6d1e0fbbfebf327ab27b223228b3645c8dcc0cc96e64448b6e16a546",
-     "bytes": 12582930
+     "sha256": "f5b25eef54b6d840a6eefc6c31e4e43b8265e0584d7d4cda0519b27aceb188e5",
+     "bytes": 3145746
     }
    ]
   },
@@ -24328,8 +24272,8 @@
     },
     {
      "name": "pmd2_robe3010n.tga",
-     "sha256": "bd9dab186b18f28885fc81995fb200f231810dde5d6eff404fea5d797a8a9103",
-     "bytes": 12582930
+     "sha256": "7cc0651f8c05332eacd0664e1bc4aea44b8101bb5564f95e9721bee6d7f398b4",
+     "bytes": 3145746
     }
    ]
   },
@@ -24452,8 +24396,8 @@
     },
     {
      "name": "pmg0_robe3010n.tga",
-     "sha256": "3fdf9c316ace10ff9af1803df7abd78dc406fc361715e0a94c1588e457a88658",
-     "bytes": 12582930
+     "sha256": "83e3a4905b96fa506b27575ee32ed5ea9eb663a0a65c3203193d9a2880d86fb9",
+     "bytes": 3145746
     }
    ]
   },
@@ -24576,8 +24520,8 @@
     },
     {
      "name": "pfg2_robe3010n.tga",
-     "sha256": "885e92706d991e01d603d03f439358f59553c068b2605e02b243f3cfc17694b9",
-     "bytes": 12582930
+     "sha256": "cb3935f2a3566d07f8a66352cf9a67955925da1ac701dfa65d3d298577e05889",
+     "bytes": 3145746
     }
    ]
   },
@@ -24700,8 +24644,8 @@
     },
     {
      "name": "pmo2_robe3010n.tga",
-     "sha256": "b16261002786128b16407848642323ce8daddc19c7cc2e9ae3ccbc74bcd3df32",
-     "bytes": 12582930
+     "sha256": "50853b0f8ddc2ebfbf3afbef25f7d1c690542fd5a31e4892f34bbed3f1b227fe",
+     "bytes": 3145746
     }
    ]
   }

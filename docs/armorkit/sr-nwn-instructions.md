@@ -10,18 +10,22 @@ engine behaviour is in [the spike record](spikes.md), and what was not checked i
 | Pack | Holds |
 |---|---|
 | `srn_parts.hak` | Part models, tint textures, material files, maps, inventory icons, and the logo's three files |
+| `srn_robe.hak` | Robes (jackets and coats on the robe slot): their skinned models, textures, maps and icons (the handoff's `robePack`) |
 | `srn_2da.hak` | `parts_*.2da` with the game's rows unchanged and a live row per published part |
 
-Both are in `hakbuilder.json`; the module lists them as it lists the other SRN packs. The new rows carry no
+All three are in `hakbuilder.json`; the module lists them as it lists the other SRN packs. **`srn_robe` is new
+(2026-12-04): add it to the module's hak list beside `srn_parts`.** A robe plays its clips from coat overlays in
+`srn_body.hak` (body contract 1.10.0), which the module already lists. The new rows carry no
 armor value (`ACBONUS 0.00`): mechanics are SR_NWN's.
 
-Published parts as of 2026-11-17, each on all 20 SRN bodies:
+Published parts as of 2026-12-04, each on all 20 SRN bodies:
 
 | Piece | Slot | Number | Item fields | Colour channels |
 |---|---|---|---|---|
 | Facility Security outfit | chest, pelvis, bicep, hand, thigh, shin, foot | 6020 | see handoff | see handoff |
 | Duty belt (Facility Security set) | belt | 6020 | `xArmorPart_Belt` | leather1, metal2 |
 | Logo brassard (standalone) | shoulder, left and right | 1000 | `xArmorPart_LShou`, `xArmorPart_RShou` | cloth2, leather1 |
+| Street Casual jacket (`srn_robe`) | robe | 3010 | `xArmorPart_Robe` | cloth1, cloth2, metal2 |
 
 The upper-arm part of 6020 shows the body's skin (its `coverage.skin` is true), so the bicep slot is taken.
 The shoulder slot is free on 6020, which is why the brassard goes there.
@@ -42,7 +46,7 @@ The shoulder slot is free on 6020, which is why the brassard goes there.
 | `coverage` | `skin`: the part shows the body's skin; `headgear`: it covers the head |
 | `genderedCut`, `tiers`, `bodies`, `models`, `tintTextures` | What the kit made; not needed to wear a part |
 
-At the top level: `pack`, `tablePack`, `tables`, `icons`, and `logo` (below). `outfits` and `iconFiles` are the
+At the top level: `pack`, `robePack` (once a robe is published), `tablePack`, `tables`, `icons`, and `logo` (below). `outfits` and `iconFiles` are the
 kit's own record of files and hashes; SR_NWN does not need them.
 
 ## Wearing a part

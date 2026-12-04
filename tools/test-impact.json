@@ -161,6 +161,7 @@
       "tools/armorkit/logo.py",
       "tools/armorkit/measure.py",
       "tools/armorkit/registry.py",
+      "tools/armorkit/robe.py",
       "tools/armorkit/seams.py",
       "tools/armorkit/tables.py",
       "tools/armorkit/toolchain.py",
@@ -6579,13 +6580,15 @@
     "tools/armorkit/__main__.py": [
       "srn_2da",
       "srn_body",
-      "srn_parts"
+      "srn_parts",
+      "srn_robe"
     ],
     "tools/armorkit/publish.py": [
       "srn_2da",
       "srn_armor",
       "srn_body",
-      "srn_parts"
+      "srn_parts",
+      "srn_robe"
     ],
     "tools/armorkit/test_bake.py": [
       "srn_body"
@@ -6607,7 +6610,8 @@
       "srn_armor",
       "srn_body",
       "srn_head",
-      "srn_parts"
+      "srn_parts",
+      "srn_robe"
     ],
     "tools/combat_release_manifest.py": [
       "srn_2da",
@@ -6768,6 +6772,7 @@
     "tools/pbr/check.py": [
       "srn_body_tex",
       "srn_parts",
+      "srn_robe",
       "srn_skybox",
       "srn_t_common"
     ],
