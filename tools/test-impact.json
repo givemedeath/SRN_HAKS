@@ -656,7 +656,9 @@
       "tools/envkit/placeables.py"
     ],
     "tools/envkit/test_local.py": [
+      "tools/envkit/__main__.py",
       "tools/envkit/local.py",
+      "tools/envkit/sets/happenstance.json",
       "tools/test_thin_walls.py"
     ],
     "tools/envkit/test_measure.py": [

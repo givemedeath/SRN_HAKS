@@ -187,6 +187,70 @@ def walls(model):
     return found
 
 
+def chosen(references, name):
+    """The one reference picture of `name` in a folder: `<name>.png`, or `<name>-s<seed>-b0.png` as `envkit reference`
+    leaves it. Two of them (two seeds) are refused: which one is meant is said by a folder that holds one."""
+    import re
+    found = sorted(path for path in Path(references).glob(name + '*.png') if re.fullmatch(re.escape(name) + r'(-s\d+-b0)?\.png', path.name))
+    require(len(found) == 1, f'One reference of {name} is wanted in {references}, found {len(found)}: ' + ', '.join(path.name for path in found))
+    return found[0]
+
+
+def wanted(text, triangles):
+    """name[:triangles] as (name, triangles): a prop and the count it is cut to, `triangles` where none is given."""
+    name, _, count = text.partition(':')
+    require(name and (not count or count.isdigit()), 'A prop to make is name[:triangles]: ' + text)
+    return name, int(count) if count else triangles
+
+
+def run(client, local, jobs, references, output, run, *, seed=101, prefix='', fine=False, deadline=3600, keep_going=False, say=print):
+    """Make several props one after another on the bound ComfyUI: jobs [(name, triangles)], each from its one reference
+    in `references` (`chosen`) into `<output>/<prefix><name>-<run>`. A prop whose folder is there is kept and not made
+    again, so a run that stopped is taken up by the same command; its line says where its record differs from what
+    is asked now (`differs`: count, grid or seed), and its reference is not looked for. Each prop's line is said as it ends: its state, its
+    folder and what its record warns of (`walls`, `cutOut`). A prop that fails stops the run unless `keep_going`;
+    a busy server always does, since nothing after it would be submitted either. Returns the names not made."""
+    import json
+    require(re_label(run) and (not prefix or re_label(prefix.rstrip('-'))), 'A run and a prefix are lowercase letters, digits and hyphens: ' + f'{prefix!r} {run!r}')
+    remesh = REMESH_FINE if fine else REMESH; missed = []
+    # Everything a job would be refused for is asked before the first is sent: five minutes each is too long to find out in turn.
+    twice = sorted({name for name, _ in jobs if [one for one, _ in jobs].count(name) > 1})
+    require(jobs and not twice, 'Each prop is named once in a run: ' + ', '.join(twice))
+    few = [f'{name}:{triangles}' for name, triangles in jobs if not 200 <= triangles <= 100000 or (fine and triangles < FINE_TRIANGLES)]
+    require(not few, f'A prop is cut to 200-100000 triangles, and to {FINE_TRIANGLES} or more on the fine grid: ' + ', '.join(few))
+    absent = [key for key in ('comfyInput', 'comfyOutput') if not local.get(key) or not Path(local[key]).is_dir()]
+    require(not absent, 'The bindings name the ComfyUI input and output folders as they are on this machine; missing or no folder: ' + ', '.join(absent))
+    folders = {name: Path(output) / f'{prefix}{name}-{run}' for name, _ in jobs}
+    pictures = {name: chosen(references, name) for name, _ in jobs if not folders[name].exists()}  # every reference still needed, found before the first job is sent
+    for name, triangles in jobs:
+        folder = folders[name]
+        if folder.exists():
+            asked = {'triangles': triangles, 'remesh': remesh, 'seed': seed}; receipt = folder.parent / (folder.name + '.json')
+            try:  # a record that cannot be read is said and the prop kept: it is the folder that says the prop is made
+                made = json.loads(receipt.read_text(encoding='utf-8')) if receipt.is_file() else {}; unread = not isinstance(made, dict)
+            except (OSError, ValueError):
+                unread = True
+            made = {} if unread else made
+            differs = {key: [made[key], value] for key, value in asked.items() if key in made and made[key] != value}  # [as made, as asked]: kept all the same, and said
+            say(json.dumps({'asset': name, 'state': 'kept', 'folder': str(folder), **({'differs': differs} if differs else {}),
+                            **({'warnings': [f'{receipt.name} could not be read, so what the prop was made with is not known']} if unread else {})})); continue
+        try:
+            record = make(client, local, name, pictures[name], seed, triangles, folder, deadline=deadline, remesh=remesh)
+        except Exception as failure:
+            if not keep_going or 'ComfyUI is busy' in str(failure):
+                raise
+            missed.append(name); say(json.dumps({'asset': name, 'state': 'failed', 'error': str(failure)})); continue
+        walls = record['walls']
+        say(json.dumps({'asset': name, 'state': record['state'], 'folder': str(folder), 'triangles': triangles, 'remesh': remesh, 'faces': walls.get('faces'),
+                        'pieces': walls.get('pieces'), 'warnings': walls.get('warnings', []) + record['cutOut'].get('warnings', [])}))
+    return missed
+
+
+def re_label(text):
+    import re
+    return bool(re.fullmatch('[a-z0-9][a-z0-9-]{0,31}', text))
+
+
 def make(client, local, name, reference, seed, triangles, output, *, texture=2048, deadline=3600, remesh=REMESH):
     """Run one prop on the bound ComfyUI and copy its model and maps into a fresh `output` folder, named as a Meshy
     download is (`model.glb`, `texture_0_<map>.png`). A busy server is left alone.

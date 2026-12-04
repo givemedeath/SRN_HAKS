@@ -179,6 +179,36 @@ giving the props their entries in the game set.
 A top drawn from a low camera is a thin strip of the picture, so it is soft from front to back once pulled square.
 That reads as worn concrete on the ground; a face that must be crisp wants a reference drawn square on to it.
 
+### Props made locally
+
+A simple prop can be made on the shared ComfyUI instead of through Meshy: no credits, about five minutes each, and
+coarser painting (labels, bottles and screens come out better from Meshy).
+
+```
+envkit local --set tools/envkit/sets/<sheet>.json --references <root>/references/<run> --bindings <root>/references/bindings.json
+             --output <root>/local --prefix <sheet's two letters>- --attempt l1 --asset <name>[:triangles] [--asset ...] [--fine] [--keep-going]
+```
+
+Each prop becomes `<root>/local/<prefix><name>-<attempt>` (`model.glb`, its maps and a record beside it), a folder a game
+set reads by `"source": "local/<prefix><name>-<attempt>"`. The references folder holds one picture of each prop
+(`<name>-s<seed>-b0.png` as `envkit reference` leaves it); two seeds of one prop there are refused. A prop whose
+folder is there is kept, so a run that stopped is taken up by the same command, and a new attempt takes a new
+`--attempt`: a kept prop's line says where it was made otherwise than is asked now (`differs`: count, grid or seed). A prop is cut to 3,000 triangles unless it names its own count; `--fine` remeshes on the fine grid for
+props whose small parts matter and wants 12,000 or more. A prop the set states the `same` as another's is refused
+without `--same`. The shared ComfyUI is used as it stands: a busy server stops the run, and nothing here starts
+or restarts it.
+
+Each prop's line gives its warnings: thin walls the cut crossed, scraps beside the prop, and a cut-out that may
+have taken a pale part of the prop. Read them, then look at the props:
+
+```
+envkit view --models <scratch game set> --root <root> --model <name> [--model ...] --closeup --output <scratch> --page <scratch>/sheet.png
+```
+
+`--closeup` draws each model from five eyes set by its own size (front left, front right, back, from above, from
+below) and `--page` lays them out a model to a row under its name and size. This is the sheet a batch of props is
+reviewed from.
+
 ## 3. The game set
 
 ```
@@ -312,6 +342,44 @@ envkit install    --models ... --built <root>/tiles<n> --model <building> --prov
 envkit placeables --models ... --built <root>/game<n> --provenance "<section>"
 envkit blueprints --models ... --game <game>
 ```
+
+Each new blueprint is then listed under its category in `docs/tilesets/srx01/names.json` (`placeables`, with the
+category's count), and the srx01 set merged again, which records the names file:
+
+```
+tilekit merge --spec docs/tilesets/srx01/merge.json
+```
+
+Afterwards, and before a pull request:
+
+```
+envkit packed --models ... [--built <root>/game<n> ...]
+python tools/test_impact.py --changed <each changed file> ... --run
+```
+
+The second runs the helper tests the continuous integration will select for the change. `tools/Test-Repository.ps1`
+builds and verifies the packs and runs none of them.
+
+`packed` checks what the repository holds of the set against itself: each prop's row and label, its catalog entry,
+its model and blueprint, the row, name and category the blueprint states, its place in the palette, catalog entries
+and pack files left over from a prop no longer in the set, and with `--built` every shipped file against its latest
+conversion. It writes nothing and fails where anything is wrong, and also where the standard palette is not in
+`--palette-pack`, since no place in it could be checked.
+
+A prop that has not been published can be taken back:
+
+```
+envkit withdraw --models ... --model <name> --game <game> [--base origin/main]
+```
+
+Fetch the base branch and take the prop out of the game set first. Its row leaves the table and the rows after it move down, its catalog
+entry and its files go, and the blueprints and the palette are written again. A row the base branch's table holds
+is refused, and so is one before it: a placed object names its row by number, so a published row never moves. The
+result names the base commit the published table was read from, and any tileset names file that still lists the
+blueprint (`stillListedIn`): take it out of that list by hand and run `tilekit merge` again. If the blueprints
+cannot be written at the end, the command says so; `envkit blueprints` finishes it. A moved row that belongs to
+another game set has its blueprint's row rewritten in place (`rowsRewritten`); a missing blueprint there refuses the
+withdrawal before anything is written.
 
 `placeables` writes a prop's light into its row only as `envkit game` measured it from the model (the report's
 `lightAt`): a light moved in the game set since, or given to a prop converted before it had one, is refused until
@@ -480,6 +548,11 @@ spacing alone: `envkit onboard layout --set <set file>` writes it again as the k
 
 ## When something looks wrong
 
+- **The pull request's `packs` tests fail though the repository check passed** (Happenstance, 2026-12-04: 33 new
+  blueprints not listed in `docs/tilesets/srx01/names.json`, and then the srx01 merge record stale once they were;
+  both failed only in continuous integration). `tools/Test-Repository.ps1` runs no helper tests. List new
+  blueprints in the names file, run `tilekit merge` again, and run `tools/test_impact.py --changed ... --run`
+  before pushing: see "Into the packs".
 - **A prop the set states the `same` as another sheet's was drawn, generated and packed anyway** (Happenstance,
   2026-12-04: the security camera, storage crate, rope barrier, concrete barrier, concrete planter and bar end, named
   one by one with `--asset`; user: "don't we have enough security cameras already?"). `envkit reference` left a
@@ -501,7 +574,7 @@ spacing alone: `envkit onboard layout --set <set file>` writes it again as the k
   (walls 0.39 of an edge); such a prop wants more triangles or Meshy.
 - **A locally generated prop's small parts are rounded into blobs** (Happenstance's back bar, 2026-12-04: bottles
   as lumps at 6,000, 12,000 and 40,000 triangles; user: "some of them may need higher poly remesh"). The coarse grid
-  does it, not the count. Make it again with `local.make(..., remesh=local.REMESH_FINE)` (384) and
+  does it, not the count. Make it again with `envkit local --fine` (`local.REMESH_FINE`, 384) and
   `local.FINE_TRIANGLES` (12,000) or more, which the job refuses below. Read `walls` afterwards: foliage, a bottle
   stand and a table with chairs were still warned of on the fine grid; look at those in the client before taking them.
 - **A locally generated prop is a deep slab, or has a cabinet behind it** (Happenstance's straight bar, bollard and
@@ -513,8 +586,8 @@ spacing alone: `envkit onboard layout --set <set file>` writes it again as the k
   leave it for Meshy.
 - **A locally generated prop looks torn or see-through in `envkit view`'s square-on pictures** (the same sheet's
   barrier, bar corner and meeting table, remade for nothing). At 300-500 pixels a metre the picture's texels beat
-  against the screen and draw a mesh over the model. Judge a model from `--eye` views, and use the square-on ones
-  with a grid only to measure.
+  against the screen and draw a mesh over the model. Judge a model from `--closeup` or `--eye` views, and use the
+  square-on ones with a grid only to measure.
 - **A client check's captures show another program, not the game** (Happenstance, 2026-12-04: seven checks, 79
   pictures of the desktop app, which had been left in front of the client). The grab reads the screen where the
   client's window is. `prop_fixture.grab` now puts the client above the other windows before each grab, without
