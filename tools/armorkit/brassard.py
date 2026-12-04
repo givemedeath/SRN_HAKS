@@ -243,8 +243,12 @@ def run(output, body_pack, number, *, body='pmh0', outfit=None, packs=(), game=N
             failures.append(f'{name}: what is worn comes {inside * 100:.1f} cm through the band')
         # gates: the badge names the material and reads the right way round; budget; no name a pack holds
         failures += [f'{name}: the badge: {reason}' for reason in logo.reads_right(*made['badge'], out, up)]
-        badge_lines = {line.strip() for line in text.splitlines()}
-        if f'materialname {logo.MATERIAL}' not in badge_lines or f'bitmap {logo.STRIP}' not in badge_lines or not {line.strip() for line in logo.BADGE_LINES} <= badge_lines:
+        # the badge's own node names the logo and is the one transparent node; the band stays opaque
+        band_text, _, badge_text = text.partition(f'node trimesh {name}b\n')
+        badge_lines = {line.strip() for line in badge_text.partition('endnode')[0].splitlines()}
+        transparent = {line.strip() for line in logo.BADGE_LINES}
+        if (f'materialname {logo.MATERIAL}' not in badge_lines or f'bitmap {logo.STRIP}' not in badge_lines or not transparent <= badge_lines
+                or transparent & {line.strip() for line in band_text.splitlines()}):
             failures.append(f'{name}: the badge does not name the logo material and strip as a transparent node')
         if triangles[token] > BUDGET:
             failures.append(f'{name}: {triangles[token]} triangles, over the budget of {BUDGET}')

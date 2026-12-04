@@ -249,6 +249,12 @@ class LogoTests(unittest.TestCase):
         np.testing.assert_allclose(cut[3, 3, :3], (200, 30, 30))
         given = np.dstack([rgb, np.full((8, 8), 128, np.uint8)])
         np.testing.assert_allclose(logo.clear(Image.fromarray(given, 'RGBA')), given)
+        # a palette picture with a clear entry keeps its own alpha, and is not keyed from its edge
+        palette = Image.fromarray(rgb).convert('P', palette=Image.Palette.ADAPTIVE, colors=4)
+        palette.info['transparency'] = palette.getpixel((0, 0))
+        self.assertEqual((logo.clear(palette)[0, 0, 3], logo.clear(palette)[2, 2, 3]), (0.0, 255.0))
+        grey = Image.fromarray(np.dstack([rgb[..., 0], np.full((8, 8), 200, np.uint8)]), 'LA')
+        self.assertEqual(logo.clear(grey)[0, 0, 3], 200.0)
 
     def test_the_strip_is_written_with_its_alpha(self):
         with tempfile.TemporaryDirectory() as folder:

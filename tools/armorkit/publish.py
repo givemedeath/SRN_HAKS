@@ -1269,16 +1269,21 @@ def relogo(*, root=None, trial=False, dry_run=False, repo=REPO, write=logo.write
     given = {}
     for model, path in records:
         given.setdefault(model, []).append(Path(path))
-    redrawn, rebuilt = {}, []
+    redrawn, rebuilt, seen = {}, [], set()
     for folder in badges:
         found = survey(folder)
         record = found['record']
         label = f'{record["body"]} {record["model"]}'
         failures += [failure('badges', model, why) for model, why in found['wrong']]
-        outfit = next((one for one in handoff['outfits'] if (one['model'], one['body'], one['number']) == (record['model'], record['body'], record['number'])), None)
+        key = (record['model'], record['body'], record['number'])
+        outfit = next((one for one in handoff['outfits'] if (one['model'], one['body'], one['number']) == key), None)
         if outfit is None or 'logo' not in record:
             failures.append(failure('badges', label, f'no published part of {record["number"]} with a badge is this bake\'s: publish it first'))
             continue
+        if key in seen:
+            failures.append(failure('badges', label, 'two bakes of this part are given: give one'))
+            continue
+        seen.add(key)
         if not given.get(record['model']):
             failures.append(failure('badges', label, f'no record of how {record["model"]} was drawn again: pin it (--record {record["model"]}=FILE)'))
         held = {resource['name']: resource for resource in outfit['resources'] if resource['name'] not in logo.FILES}
@@ -1291,11 +1296,16 @@ def relogo(*, root=None, trial=False, dry_run=False, repo=REPO, write=logo.write
             digest = sha(path)
             if name.endswith('.mdl'):
                 if digest != held[name]['sha256']:
+                    # the file replaced is the one published: a model changed since would be lost without a trace
+                    published_file = root / pack_of(name) / name
+                    if not published_file.is_file() or sha(published_file) != held[name]['sha256']:
+                        failures.append(failure('published', name, f'{pack_of(name)} holds another file than the one published, or none: its hash is not the one the handoff records'))
                     redrawn[name] = (path, held[name], digest)
                     before_files.append({'name': name, 'sha256': held[name]['sha256'], 'bytes': held[name]['bytes']})
             elif digest != held[name]['sha256']:
                 failures.append(failure('badges', name, 'only the models of a part drawn again are replaced: this file is not the one published'))
-        rebuilt.append((outfit, found, before_files, given.get(record['model'], [])))
+        if before_files:  # a bake that replaces nothing leaves its part's record as it was
+            rebuilt.append((outfit, found, before_files, given.get(record['model'], [])))
     work = Path(tempfile.mkdtemp(prefix='armorkit-logo-'))
     try:
         write(work)

@@ -887,6 +887,15 @@ class DrawnPieceTests(Workspace):
         self.assertIn('only the models of a part drawn again are replaced', ' '.join(one['reason'] for one in report['failures']))
         self.assertEqual(handoff.read_bytes(), held)
         (again[0] / 'resources' / 'pmh0_shol1000.plt').write_bytes(b'band')
+        # a part given twice, and a published model changed by hand since, fail too
+        report = publish.relogo(badges=again + again[:1], reason='the strip has alpha', dry_run=True, **options)
+        self.assertEqual(report['failuresByGate'], {'badges': 1})
+        self.assertIn('two bakes of this part', report['failures'][0]['reason'])
+        published_model = (pack / 'pfg2_shor1000.mdl').read_bytes()
+        (pack / 'pfg2_shor1000.mdl').write_bytes(b'by hand')
+        report = publish.relogo(badges=again, reason='the strip has alpha', dry_run=True, **options)
+        self.assertEqual([(one['gate'], one['model']) for one in report['failures']], [('published', 'pfg2_shor1000.mdl')])
+        (pack / 'pfg2_shor1000.mdl').write_bytes(published_model)
         report = publish.relogo(badges=again, reason='the strip has alpha', **options)
         self.assertTrue(report['written'], report['failures'])
         self.assertEqual(((pack / 'pmh0_shol1000.mdl').read_bytes(), (pack / logo.FILES[2]).read_bytes()), (bytes(4) + b'transparent badge', b'clear strip'))
@@ -895,6 +904,9 @@ class DrawnPieceTests(Workspace):
         self.assertEqual(recorded['pmh0_shol1000.mdl'], publish.sha(pack / 'pmh0_shol1000.mdl'))
         self.assertEqual([(one['date'], one['reason'], [row['name'] for row in one['files']]) for one in outfit['rebuilt']],
                          [('2026-12-04', 'the strip has alpha', ['pmh0_shol1000.mdl', 'pmh0_shor1000.mdl'])])
+        # the same bakes again replace nothing and leave every record as it was
+        with self.assertRaisesRegex(ValueError, 'there is nothing to replace'):
+            publish.relogo(badges=again, reason='again', **options)
         # what is published is again what its handoff records: the next publication passes
         self.registry.write_text(json.dumps(document(BRASSARD, *PARTS)), encoding='utf-8')
         self.assertEqual(self.publish(shared(), textures=named)['failures'], [])

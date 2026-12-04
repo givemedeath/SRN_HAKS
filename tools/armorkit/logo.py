@@ -57,8 +57,8 @@ def clear(picture):
     clear as far as it stands no further than `GROUND` from it, in light or in colour. A half-clear edge has the
     ground taken back out of its colour, so it leaves no dark fringe on a light band. A picture with alpha of its
     own is kept as it is."""
-    if picture.mode == 'RGBA':
-        return np.asarray(picture, float)
+    if 'A' in picture.getbands() or 'transparency' in picture.info:  # RGBA, LA, or a palette with a clear entry
+        return np.asarray(picture.convert('RGBA'), float)
     rgb = np.asarray(picture.convert('RGB'), float)
     ground = np.median(np.concatenate([rgb[0], rgb[-1], rgb[:, 0], rgb[:, -1]]), axis=0)
     stand = np.maximum(rgb.mean(axis=2) - ground.mean(), 1.5 * (np.ptp(rgb, axis=2) - np.ptp(ground)))
