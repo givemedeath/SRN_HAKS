@@ -1,7 +1,7 @@
-"""Publish baked outfits into the `srn_parts` pack: models and maps, parts tables, registry, handoff and gates.
+"""Publish baked outfits into the `srn_parts` and `srn_robe` packs: models and maps, parts tables, registry, handoff and gates.
 
     python -m tools.armorkit publish REGISTRY --bake DIR [--bake DIR ...] --stock FOLDER --record MODEL=FILE [...]
-                                     [--brief MODEL=FILE] [--body-pack DIR] [--overlays DIR] [--trial ROOT | --dry-run]
+                                     [--brief MODEL=FILE] [--body-pack DIR] [--trial ROOT | --dry-run]
                                      [--build] [--report FILE]
     python -m tools.armorkit logos [--trial ROOT | --dry-run] [--build] [--report FILE]
 
@@ -20,9 +20,11 @@ What a publication writes, under the repository or under `--trial ROOT`:
 
 * `srn_parts/`: each model with its tint texture, material file and the maps that file names, and an inventory
   icon per gender for each chest, pelvis, belt, shoulder and robe part (`icon`); with the first part that shows a
-  logo, the logo's material, shader and strip (`logo.FILES`), once for every such part; a robe's model is the
-  ASCII model it was built as (the client compiles skin meshes), and the coat overlays robes play their clips from
-  (`--overlays`, written by `coat-overlays`) are published once for all of them;
+  logo, the logo's material, shader and strip (`logo.FILES`), once for every such part;
+* `srn_robe/`: a robe's files, its icons too (`pack_of`): its model is the ASCII model it was built as (the client
+  compiles skin meshes). A robe plays its clips from the coat overlays in `srn_body` (`coat-overlays`), which belong
+  to the body contract and are not published here: gate `overlays` finds every one its supermodel chain names.
+  Robes have a pack of their own since the parts pack reached 1.47 GB built (user, 2026-12-04);
 * `srn_2da/parts_<slot>.2da`: the stock rows, padding and the registry's live rows, for every table with a live
   row (`merged`): no gap, no existing row changed;
 * `docs/armorkit/parts-registry.json`, the registry, and `docs/armorkit/parts-handoff.json`, the file SR_NWN
@@ -30,15 +32,17 @@ What a publication writes, under the repository or under `--trial ROOT`:
   history records and resources;
 * `docs/armorkit/parts-copies.json`, the pack's copies list: a tint texture that is one image under several
   names is written once and its other names listed (`copies`, `tint_copies`);
-* the `srn_parts` entry of `hakbuilder.json`, once, naming the copies list when there is one.
+* the `srn_parts` entry of `hakbuilder.json`, once, naming the copies list when there is one, and `srn_robe`'s
+  with the first robe.
 
 The gates (`gates`) each fail the command with the model and the reason: every body a part lists has its model
 and every part its table row, every texture a model names is in the pack, no name is one `srn_body` or
 `srn_armor` holds, each chest closes round the body's neck (`neck`), every icon slot has its icons, every bake
-passed its own gates, every outfit has its brief and a history record, and every file published earlier, icons
-included, is still the one its handoff records. Nothing is written into the
+passed its own gates, every outfit has its brief and a history record, every file published earlier, icons
+included, is still the one its handoff records, every coat overlay a robe's supermodel chain names is in `srn_body`
+(`overlays`), and a robe's maps are at most 1024 texels a side (`relief`). Nothing is written into the
 repository unless all of them pass. `--trial ROOT` writes the same tree into a new scratch folder whatever the gates
-say, seeded from the repository's own `srn_2da` and `srn_parts`, and `--build` packs it there for a client check
+say, seeded from the repository's own `srn_2da`, `srn_parts` and `srn_robe`, and `--build` packs it there for a client check
 (`build`); `--dry-run` writes nothing. The command exits 1 when a gate fails. It prints the report with the
 first 40 failures; `--report FILE` writes all of it.
 
@@ -63,6 +67,8 @@ from .registry import require
 
 REPO = Path(__file__).resolve().parents[2]
 PACK = 'srn_parts'
+ROBE_PACK = 'srn_robe'  # a robe's files: its model, tint texture, maps and icons (`pack_of`)
+ROBE_FILE = re.compile(r'(?:^|_)robe\d')  # pmh0_robe3010.mdl, robe3010r_7bb8.tga, ipm_robe3010.plt
 TABLE_PACK = 'srn_2da'
 REGISTRY = Path('docs/armorkit/parts-registry.json')
 HANDOFF = Path('docs/armorkit/parts-handoff.json')
@@ -242,6 +248,23 @@ def shared_name(names, digest):
     return f'{part}_{digest[:room]}'
 
 
+def pack_of(name):
+    """The pack a published file lies in: a robe's files (`ROBE_FILE`) in `ROBE_PACK`, the rest in `PACK`."""
+    return ROBE_PACK if ROBE_FILE.search(name) else PACK
+
+
+def held_files(root):
+    """{file name: path} of the files the parts and robe packs under `root` hold, the copies list's not yet read."""
+    out = {}
+    for pack in (PACK, ROBE_PACK):
+        folder = Path(root) / pack
+        for path in (folder.iterdir() if folder.is_dir() else ()):
+            if path.is_file():
+                require(pack_of(path.name) == pack, f'{pack} holds {path.name}, which belongs in {pack_of(path.name)}')
+                out[path.name] = path
+    return out
+
+
 def copies(root):
     """{file name: the file of the pack it is a copy of} of the copies list under `root`; none without one.
 
@@ -261,6 +284,7 @@ def copies(root):
     for name, kept in held['copies'].items():
         require(COPY_NAME.fullmatch(name) and COPY_NAME.fullmatch(kept) and name.rpartition('.')[2] == kept.rpartition('.')[2] and kept not in held['copies'],
                 f'{path} lists {name} as a copy of {kept}: both are resource file names of one type, and the file kept is no copy itself')
+        require(pack_of(name) == PACK and pack_of(kept) == PACK, f'{path} lists {name} as a copy of {kept}: a robe file is packed in {ROBE_PACK}, which has no copies list')
     return dict(held['copies'])
 
 
@@ -725,8 +749,7 @@ def icons(parts, pack, body_pack):
 
 # --- the gates ----------------------------------------------------------------------------------------------------
 
-def gates(parts, pack, table_texts, body_pack, clash=(), textures=model_textures, measure_neck=chest_neck, necks=None, fresh=None, plain=(),
-          shared=()):
+def gates(parts, pack, table_texts, body_pack, clash=(), textures=model_textures, measure_neck=chest_neck, necks=None, fresh=None, plain=()):
     """The publication gates on a pack as it would stand: a list of failures, each with its gate, the model and
     the reason (docs/armorkit/plan.md, Gates).
 
@@ -747,8 +770,7 @@ def gates(parts, pack, table_texts, body_pack, clash=(), textures=model_textures
       among them read for the textures they name: a published model passed when it was published, names its
       own texture, and is held to the hash recorded then (`publish`).
     * `icons`: each part in an icon slot has its icons (`icon_names`).
-    * `unlisted`: every file of the pack belongs to a part of the registry, or is one of the coat overlays in
-      `shared` every robe plays its clips from.
+    * `unlisted`: every file of the pack belongs to a part of the registry.
     * `format`: a name of the pack is a lowercase resource name of at most 16 characters, and a text file holds
       no carriage return, which the repository would take out."""
     failures, listed, parsed = [], set(), {}
@@ -811,7 +833,6 @@ def gates(parts, pack, table_texts, body_pack, clash=(), textures=model_textures
                 failures.append(failure('icons', name, f'{label} has no inventory icon {name}.plt'))
     if any(part['badge'] for part in parts):
         listed.update(logo.FILES)
-    listed.update(shared)
     for name in sorted(pack):
         stem, _, suffix = name.rpartition('.')
         if name != name.lower() or not stem or len(stem) > 16 or not all(letter.isalnum() or letter == '_' for letter in stem):
@@ -839,16 +860,15 @@ def published(root):
     held = json.loads(handoff.read_text(encoding='utf-8'))
     files = [resource for outfit in held.get('outfits', []) if isinstance(outfit, dict) for resource in outfit.get('resources', [])] if isinstance(held, dict) else []
     require(isinstance(held, dict) and held.get('kind') == HANDOFF_KIND and isinstance(held.get('outfits'), list) and isinstance(held.get('iconFiles', []), list)
-            and isinstance(held.get('overlayFiles', []), list)
             and all(isinstance(outfit, dict) for outfit in held['outfits'])
             and all(isinstance(one, dict) and isinstance(one.get('name'), str) and isinstance(one.get('sha256'), str)
-                    for one in files + held.get('iconFiles', []) + held.get('overlayFiles', [])),
+                    for one in files + held.get('iconFiles', [])),
             f'{handoff} is no parts handoff: it names the files published and their hashes')
     return parts, held
 
 
 def seed(root, repo=REPO):
-    """Make `root` a trial root: marked as one, with the repository's own tables, parts pack and records copied
+    """Make `root` a trial root: marked as one, with the repository's own tables, parts and robe packs and records copied
     in where it has none, so that a trial stands on what is published. The repository is never a trial root."""
     root, repo = Path(root).resolve(), Path(repo).resolve()
     require((root != repo and repo not in root.parents) or (repo / 'output') in root.parents or (repo / '.tmp') in root.parents,
@@ -859,7 +879,7 @@ def seed(root, repo=REPO):
             f'{root} holds a trial publication already, and a second would read its parts as published: write the trial to a new folder')
     root.mkdir(parents=True, exist_ok=True)
     (root / TRIAL).write_text(json.dumps(TRIAL_MARK) + '\n', encoding='utf-8')
-    for pack in (TABLE_PACK, PACK):
+    for pack in (TABLE_PACK, PACK, ROBE_PACK):
         if not (root / pack).is_dir() and (repo / pack).is_dir():
             shutil.copytree(repo / pack, root / pack)
     for record in (REGISTRY, HANDOFF, COPIES):
@@ -869,9 +889,9 @@ def seed(root, repo=REPO):
     return root
 
 
-def registered(text, copied=False):
-    """`hakbuilder.json`'s text with the `srn_parts` pack in its list, after `srn_armor`, and with `copied` its
-    entry naming the copies list; unchanged if it is all there."""
+def registered(text, copied=False, robes=False):
+    """`hakbuilder.json`'s text with the `srn_parts` pack in its list, after `srn_armor`, with `copied` its
+    entry naming the copies list, and with `robes` the `srn_robe` pack after it; unchanged if it is all there."""
     document = json.loads(text)
     require(json.dumps(document, indent=2) + '\n' == text, 'hakbuilder.json is not in the indent-2 form this command rewrites')
     names = [pack['Name'] for pack in document['HakList']]
@@ -881,15 +901,21 @@ def registered(text, copied=False):
     entry = next(pack for pack in document['HakList'] if pack['Name'] == PACK)
     if copied:
         entry.setdefault('Copies', './' + COPIES.as_posix())
+    names = [pack['Name'] for pack in document['HakList']]
+    if robes and ROBE_PACK not in names:
+        document['HakList'].insert(names.index(PACK) + 1, {'Name': ROBE_PACK, 'Path': f'./{ROBE_PACK}/', 'CompileModels': False})
     return json.dumps(document, indent=2) + '\n'
 
 
-def build(root, packs=(PACK, TABLE_PACK), repo=REPO):
+def build(root, packs=None, repo=REPO):
     """Pack a trial root's folders into `<root>/output/<pack>.hak` with the pinned archive tool, as
-    `tools/Build-Haks.ps1` packs the repository's, and read each back: {pack: {resources, sha256, path}}."""
+    `tools/Build-Haks.ps1` packs the repository's, and read each back: {pack: {resources, sha256, path}}. The
+    packs are `srn_parts`, `srn_robe` where the root has it, and `srn_2da` unless `packs` names others."""
     from tools import shared_tools
     tool = shared_tools.resolve_tool('erf', repo)['path']
     root, built = Path(root), {}
+    if packs is None:
+        packs = (PACK,) + ((ROBE_PACK,) if (root / ROBE_PACK).is_dir() else ()) + (TABLE_PACK,)
     (root / 'output').mkdir(exist_ok=True)
     for pack in packs:
         source, target = root / pack, root / 'output' / (pack + '.hak')
@@ -921,14 +947,14 @@ def build(root, packs=(PACK, TABLE_PACK), repo=REPO):
 
 
 def publish(registry_path, bakes, stock, *, records=(), briefs=(), root=None, trial=False, dry_run=False, body_pack=None,
-            repo=REPO, textures=model_textures, measure_neck=chest_neck, draw_icons=icons, channels=tint_channels, overlays=()):
+            repo=REPO, textures=model_textures, measure_neck=chest_neck, draw_icons=icons, channels=tint_channels):
     """Publish the bakes in `bakes` under the registry at `registry_path`: the report.
 
     `root` is the tree written to, the repository unless `trial` names a scratch root (`seed`). `records` are
     (model, file) pairs of history to pin and `briefs` (model, file) pairs naming a brief where the briefs
-    folder does not tell. `overlays` are the coat overlay files robes play their clips from (`robe.overlays`,
-    `coat-overlays`): each is published once for every robe, and every robe's supermodel chain must end in the
-    pack (gate `overlays`). Everything is read and every gate run before the first write; the repository is
+    folder does not tell. A robe's files go to `srn_robe`, the rest to `srn_parts` (`pack_of`); every coat overlay a
+    robe's supermodel chain names must be in `body_pack` (gate `overlays`), and a robe's maps are at most
+    `robe.RELIEF_SIDE` texels a side (gate `relief`). Everything is read and every gate run before the first write; the repository is
     written only when all pass, a trial root whatever they say, and nothing with `dry_run`. The report holds
     the failures, a count of them by gate, the neck measures and, once written, the files."""
     repo = Path(repo).resolve()
@@ -947,8 +973,7 @@ def publish(registry_path, bakes, stock, *, records=(), briefs=(), root=None, tr
     new = [part for key, part in now.items() if key not in known]
     require(new, 'The registry holds no part that is not published already')
 
-    pack_folder = root / PACK
-    pack = {path.name: path for path in pack_folder.iterdir() if path.is_file()} if pack_folder.is_dir() else {}
+    pack = held_files(root)  # the parts and robe packs' files, read as one: a name is published once, in its own pack
     failures, incoming, outfits = [], {}, []
     # A copy the pack leaves out is read from the file it is a copy of (`copies`), and held to its own recorded hash.
     listed = copies(root)
@@ -960,7 +985,6 @@ def publish(registry_path, bakes, stock, *, records=(), briefs=(), root=None, tr
     pack.update({name: pack[held] for name, held in listed.items() if name not in pack and held in pack})
     # What is published is what its handoff recorded: a file changed or gone since fails by name.
     recorded = [resource for outfit in handoff_before.get('outfits', []) for resource in outfit.get('resources', [])]
-    recorded += handoff_before.get('overlayFiles', [])
     hashed = {}
 
     def once(path):  # a file's hash, taken once however many names or bodies share the file
@@ -1040,32 +1064,32 @@ def publish(registry_path, bakes, stock, *, records=(), briefs=(), root=None, tr
     for flag, given in (('--record', given_records), ('--brief', given_briefs)):
         unknown = sorted(set(given) - {bake['record']['model'] for bake in surveyed if flag == '--record' or not bake['drawn']})
         require(not unknown, f'{flag} names a model no bake is of: {", ".join(unknown)}')
-    # The coat overlays: published once, for every robe; one published already is held to its recorded file.
-    shipped = {resource['name'] for resource in handoff_before.get('overlayFiles', [])}
-    for path in map(Path, overlays):
-        name = path.name.lower()
-        require(path.is_file() and name.endswith('.mdl') and ascii_supermodel(path.read_bytes(), name[:-4]) is not None,
-                f'{path} is no coat overlay: an ASCII model of its name with a supermodel')
-        if name in pack:
-            if once(pack[name]) != once(path):
-                failures.append(failure('overlays', name, f'{PACK} holds another {name} than the one given: a published overlay does not change'))
-        elif name in incoming:
-            failures.append(failure('overlays', name, 'two files of that name are given'))
-        else:
-            incoming[name] = path
-            shipped.add(name)
-    # A robe plays its clips from its supermodel chain: every overlay of it, down to the base game's coat model.
+    # A robe plays its clips from its supermodel chain: every coat overlay of it, down to the base game's coat model,
+    # in the bodies' pack, where the body contract publishes them (user, 2026-12-04)
     for bake in surveyed:
         for model, chained in sorted(bake['supermodels'].items()):
             seen = set()
             while chained.startswith('srn_') and chained not in seen:
                 seen.add(chained)
-                held = pack.get(chained + '.mdl') or incoming.get(chained + '.mdl')
-                if held is None:
-                    failures.append(failure('overlays', model, f'it plays its clips from {chained}, and the pack holds no {chained}.mdl: '
-                                                               'give the coat overlays (--overlays DIR)'))
+                held = body_pack / (chained + '.mdl')
+                if not held.is_file():
+                    failures.append(failure('overlays', model, f'it plays its clips from {chained}, and {body_pack.name} holds no {chained}.mdl: '
+                                                               'publish the coat overlays (coat-overlays) with the body contract'))
                     break
-                chained = ascii_supermodel(Path(held).read_bytes(), chained) or ''
+                chained = ascii_supermodel(held.read_bytes(), chained) or ''
+    # A robe's maps are at most `robe.RELIEF_SIDE` texels a side (user, 2026-12-04): a robe baked before that rule
+    # would bring its 2048-texel normal maps into srn_robe.
+    if any(pack_of(name) == ROBE_PACK for name in incoming):
+        from .robe import RELIEF_SIDE
+        for name, path in sorted(incoming.items()):
+            if pack_of(name) != ROBE_PACK or not name.endswith('.tga'):
+                continue
+            with open(path, 'rb') as stream:
+                head = stream.read(18)
+            if len(head) == 18 and head[2] in (2, 3, 10, 11):  # a TGA, colour or grey, raw or RLE: its size is in its header
+                side = max(struct.unpack_from('<HH', head, 12))
+                if side > RELIEF_SIDE:
+                    failures.append(failure('relief', name, f'a robe map is {side} texels a side, more than {RELIEF_SIDE}: bake the robe again'))
 
     # One image under several names is published once: the other bodies' material files name the one kept.
     stands, renamed, kept = shared_maps(surveyed, incoming, once)
@@ -1116,10 +1140,11 @@ def publish(registry_path, bakes, stock, *, records=(), briefs=(), root=None, tr
         table_texts = merged(parts, stock, root / TABLE_PACK)
         measured = {}
         failures += gates(parts, pack, table_texts, body_pack, [repo / name for name in CLASH], textures, measure_neck, measured, set(incoming),
-                          {model for bake in surveyed if bake['drawn'] for model in bake['record']['models'].values()}, shipped)
+                          {model for bake in surveyed if bake['drawn'] for model in bake['record']['models'].values()})
         skipped = []
         provenance = (repo / PROVENANCE).read_text(encoding='utf-8') if (repo / PROVENANCE).is_file() else ''
-        unnamed = [name for name in [PACK] + sorted({bake['record']['model'] for bake in surveyed}) if name not in provenance]
+        packs = sorted({PACK} | {pack_of(name) for name in incoming})
+        unnamed = [name for name in packs + sorted({bake['record']['model'] for bake in surveyed}) if name not in provenance]
         if unnamed and trial:
             skipped.append(f'provenance: PROVENANCE.md names no {", ".join(unnamed)}; a trial does not need the entry, a publication does')
         elif unnamed:
@@ -1135,7 +1160,8 @@ def publish(registry_path, bakes, stock, *, records=(), briefs=(), root=None, tr
         # copy is read back against its own.
         hashes = {name: sha(path) for name, path in incoming.items()}
         # A tint texture that is one image under several names is written once; the copies list names the others.
-        doubled = tint_copies({name: digest for name, digest in hashes.items() if name not in drawn})  # an icon is 16 KB: kept under its own name
+        # The copies list is the parts pack's: srn_robe has none.
+        doubled = tint_copies({name: digest for name, digest in hashes.items() if name not in drawn and pack_of(name) == PACK})  # an icon is 16 KB: kept under its own name
         report['copies'] = sorted(doubled)
         # A record is named with the folder it lies in: the stages of a generation each keep a file of one name.
         pinned = lambda path: {'name': '/'.join(path.resolve().parts[-2:]), 'sha256': once(path), 'bytes': path.stat().st_size}
@@ -1149,38 +1175,40 @@ def publish(registry_path, bakes, stock, *, records=(), briefs=(), root=None, tr
                    for bake, brief, history in outfits]
         document = {'schemaVersion': 1, 'kind': registry.KIND, 'parts': parts}
         shown = next((bake['record']['logo'] for bake in surveyed if 'logo' in bake['record']), handoff_before.get('logo'))
-        handoff = {**registry.handoff(parts), **({'logo': shown} if shown else {}), 'pack': PACK, 'tablePack': TABLE_PACK, 'tables': sorted(table_texts),
+        robes = any(pack_of(name) == ROBE_PACK for name in pack)
+        handoff = {**registry.handoff(parts), **({'logo': shown} if shown else {}), 'pack': PACK, **({'robePack': ROBE_PACK} if robes else {}),
+                   'tablePack': TABLE_PACK, 'tables': sorted(table_texts),
                    'icons': sorted(name for part in parts for name in icon_names(part)),
                    'iconFiles': handoff_before.get('iconFiles', []) + [{'name': name, 'sha256': hashes[name], 'bytes': incoming[name].stat().st_size}
                                                                        for name in sorted(drawn) if name in incoming],
-                   **({'overlayFiles': handoff_before.get('overlayFiles', []) + [{'name': name, 'sha256': hashes[name], 'bytes': incoming[name].stat().st_size}
-                                                                                for name in sorted(shipped) if name in incoming]} if shipped else {}),
                    'outfits': handoff_before.get('outfits', []) + outfits}
         texts = {root / TABLE_PACK / (table + '.2da'): text.encode('cp1252') for table, text in table_texts.items()}
         texts.update({root / path: (json.dumps(value, indent=1) + '\n').encode('utf-8') for path, value in ((REGISTRY, document), (HANDOFF, handoff))})
         if listed or doubled:
             texts[root / COPIES] = (json.dumps({'schemaVersion': 1, 'kind': COPIES_KIND, 'pack': PACK, 'copies': dict(sorted({**listed, **doubled}.items()))}, indent=1) + '\n').encode('utf-8')
         if not trial:
-            texts[root / HAKBUILDER] = registered((root / HAKBUILDER).read_text(encoding='utf-8'), bool(listed or doubled)).encode('utf-8')
+            texts[root / HAKBUILDER] = registered((root / HAKBUILDER).read_text(encoding='utf-8'), bool(listed or doubled), robes).encode('utf-8')
         saved = {path: path.read_bytes() if path.is_file() else None for path in texts}
-        made_pack = not pack_folder.is_dir()
+        folders = {name: root / pack_of(name) for name in incoming}
+        made = {folder for folder in set(folders.values()) if not folder.is_dir()}
         try:
             if trial:
                 (root / TRIAL).write_text(json.dumps({**TRIAL_MARK, 'written': True}) + '\n', encoding='utf-8')
-            pack_folder.mkdir(parents=True, exist_ok=True)
             for name, path in sorted(incoming.items()):
                 if name in doubled:
                     continue
-                shutil.copyfile(path, pack_folder / name)
-                require(sha(pack_folder / name) == hashes[name], f'{name} was not copied whole')
+                folders[name].mkdir(parents=True, exist_ok=True)
+                shutil.copyfile(path, folders[name] / name)
+                require(sha(folders[name] / name) == hashes[name], f'{name} was not copied whole')
             for path, blob in texts.items():
                 path.parent.mkdir(parents=True, exist_ok=True)
                 path.write_bytes(blob)
         except BaseException:  # the tree is put back as it was: a half-written pack would pass for a published one
             for name in incoming:
-                (pack_folder / name).unlink(missing_ok=True)
-            if made_pack and pack_folder.is_dir() and not any(pack_folder.iterdir()):
-                pack_folder.rmdir()
+                (folders[name] / name).unlink(missing_ok=True)
+            for folder in made:
+                if folder.is_dir() and not any(folder.iterdir()):
+                    folder.rmdir()
             for path, blob in saved.items():
                 if blob is None:
                     path.unlink(missing_ok=True)
@@ -1285,8 +1313,7 @@ def pairs(values, what):
 def command(args):
     """The `publish` command of `python -m tools.armorkit`: prints the report and returns its exit code."""
     return finish(publish(args.registry, args.bake, args.stock, records=pairs(args.record, '--record'), briefs=pairs(args.brief, '--brief'),
-                          root=args.trial, trial=bool(args.trial), dry_run=args.dry_run, body_pack=args.body_pack,
-                          overlays=sorted(Path(args.overlays).glob('*.mdl')) if getattr(args, 'overlays', None) else ()), args)
+                          root=args.trial, trial=bool(args.trial), dry_run=args.dry_run, body_pack=args.body_pack), args)
 
 
 def command_logos(args):
@@ -1304,10 +1331,12 @@ def finish(report, args):
             else:
                 shell = shutil.which('pwsh') or shutil.which('powershell')
                 require(shell, 'PowerShell is needed to run tools/Build-Haks.ps1')
-                done = subprocess.run([shell, '-NoProfile', '-Command', f"& ./tools/Build-Haks.ps1 -Pack @('{PACK}','{TABLE_PACK}') -SkipTlk"],
+                packs = [PACK] + ([ROBE_PACK] if (REPO / ROBE_PACK).is_dir() else []) + [TABLE_PACK]
+                listed = ','.join(f"'{pack}'" for pack in packs)
+                done = subprocess.run([shell, '-NoProfile', '-Command', f"& ./tools/Build-Haks.ps1 -Pack @({listed}) -SkipTlk"],
                                       cwd=REPO, capture_output=True, text=True)
                 require(done.returncode == 0, 'Build-Haks failed: ' + done.stdout[-2000:] + done.stderr[-2000:])
-                report['built'] = [PACK, TABLE_PACK]
+                report['built'] = packs
         except (ValueError, OSError) as error:
             failed, report['buildError'] = True, str(error)
     if getattr(args, 'report', None):

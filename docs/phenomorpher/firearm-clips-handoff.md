@@ -6,8 +6,8 @@ Everything SR_NWN needs to use the firearm animations, gun effects and sounds sh
 clips, recoil and elbow fixes, crossbow carry fix). Contract 1.8.0 rebuilds the pistol and SMG stance clips so they
 hold the aim instead of replaying the fire kick ([Release 1.8.0](README.md#release-180-pistol-and-smg-stances-hold-the-aim)).
 Contract 1.9.0 adds burst and single-shot clips and rebuilds `fire_rflb`
-([Release 1.9.0](README.md#release-190-burst-and-single-shot-fire)). Contract 1.10.0 adds pistol full auto, `fire_pstt`
-([Release 1.10.0](README.md#release-1100-pistol-full-auto)).
+([Release 1.9.0](README.md#release-190-burst-and-single-shot-fire)). Contract 1.11.0 adds pistol full auto, `fire_pstt`
+([Release 1.11.0](README.md#release-1110-pistol-full-auto)).
 Check that these have merged before relying on the packs.
 
 Nothing plays these resources yet. SRN_HAKS supplies them, and SR_NWN owns the firing framework and the sound wiring.
@@ -19,7 +19,7 @@ Nothing plays these resources yet. SRN_HAKS supplies them, and SR_NWN owns the f
 2. **Map the clips on equip** with `ReplaceObjectAnimation` (see [Playing them](#playing-them)). The gun effects fire
    only when the body plays the replaced names.
 3. **Decide burst and full-auto mapping** for `fire_rfla`, `fire_rflb`, `fire_rflt`, `fire_pstb`, `fire_pstt` (pistol full
-   auto, with the `fire_hvp_b10` sound, new in 1.10.0), `fire_smgs`, `fire_smgb`, `fire_smgt`, `fire_dpstb` and `fire_smg` (see [Automatic fire](#automatic-fire)), and add
+   auto, with the `fire_hvp_b10` sound, new in 1.11.0), `fire_smgs`, `fire_smgb`, `fire_smgt`, `fire_dpstb` and `fire_smg` (see [Automatic fire](#automatic-fire)), and add
    `fire_dpstb` to the shared names in `ClipSlot`. Tell SRN_HAKS if a clip needs a different round count or timing.
 4. **Wire shot sounds** per weapon through `ShotSound` (see [Sounds](#sounds)).
 5. **Record the new `srn_body` override** in `sr_firearm_ovr`'s rollback notes: removing `srn_body` also removes
@@ -31,18 +31,18 @@ Nothing plays these resources yet. SRN_HAKS supplies them, and SR_NWN owns the f
 |---|---|---|
 | `srn_body` | `a_ba_custom.mdl` | Overrides the installed model: stock clips unchanged, 335 clips added, parent still `a_ba_casts` |
 | `srn_body` | `a_ba_non_combat.mdl` | New in 1.5.0. Overrides the installed model: `xbowr` keeps its nodes but has no keys; every other clip is stock |
-| `srn_weapon` | `wbwsl_b_051`, `wbwsl_b_052`, `wbwsl_b_065`, `wbwsl_m_023`, `wbwxh_t_015` | New in 1.5.0: muzzle flash and casing emitters with their clips (Colt L36 both colours, Ares Predator IV, Ingram, AK-98). 1.9.0 adds the burst clips. Since 2026-12-03 `wbwxh_t_015` also carries `fire_smgs`, `fire_smgb` and `fire_smgt`, for SR's SMGs on base 6. 1.10.0 adds `fire_pstt` to `wbwsl_b_051` only |
+| `srn_weapon` | `wbwsl_b_051`, `wbwsl_b_052`, `wbwsl_b_065`, `wbwsl_m_023`, `wbwxh_t_015` | New in 1.5.0: muzzle flash and casing emitters with their clips (Colt L36 both colours, Ares Predator IV, Ingram, AK-98). 1.9.0 adds the burst clips. Since 2026-12-03 `wbwxh_t_015` also carries `fire_smgs`, `fire_smgb` and `fire_smgt`, for SR's SMGs on base 6. 1.11.0 adds `fire_pstt` to `wbwsl_b_051` only |
 | `srn_weapon` | `wbwsl_b_076`, `wbwsl_b_077`, `wbwsl_m_038`, `wbwxh_t_017`, `wbwxh_t_018` | Firearm wave 1 (Fichetti, Pulsar, MP-5 TX, AK-97, Defiance), published with effects. 1.9.0 adds the burst clips to all but the Defiance |
 | `srn_weapon` | `srnfx_casing.tga` | New in 1.5.0: tumbling casing sheet |
 | `srn_weapon` | `srn_noprj.mdl`, an invisible projectile model (one dummy node) | Added 2026-12-01 for `ammunitiontypes.2da` firearm rows, see [No projectile models](#no-projectile-models) |
 | `srn_sound` | 17 WAVs, plus 15 burst WAVs, listed under Sounds | WAVs new in 1.4.0, burst WAVs added 2026-12-01, `fire_hvp_b10` 2026-12-04. No 2DA row references them |
 
 - SHA-256: `a_ba_custom.mdl` `8ef4f8c20cf2ea710d539bd8de9a0969aa9770b9aad391f614e42692befee767` (5,392,155 bytes ASCII,
-  1.10.0; 1.9.0 shipped `a0083e21…`, 5,071,558 bytes; 1.8.0 shipped `df485cc8…`, 4,240,516 bytes; 1.5.0 to 1.7.0
+  1.11.0; 1.9.0 and 1.10.0 shipped `a0083e21…`, 5,071,558 bytes; 1.8.0 shipped `df485cc8…`, 4,240,516 bytes; 1.5.0 to 1.7.0
   `71e091a8…`, 4,541,847 bytes),
   `a_ba_non_combat.mdl` `708fd5b94f431e32e4991f960ddcfe16ea2bee9be07c1100f8f876be0cd9e632` (712,917 bytes ASCII). The gun
   parts' hashes are in `docs/items/approved-weapons-v1.json`, which keeps each part's pre-effects hash too.
-- Body contract is 1.10.0, in `docs/phenomorpher/game-ready-assets.json`. No 2DA changed, so `ammunitiontypes.2da`,
+- Body contract is 1.11.0, in `docs/phenomorpher/game-ready-assets.json`. No 2DA changed, so `ammunitiontypes.2da`,
   `weaponsounds.2da` and `visualeffects.2da` are SR_NWN's to supply.
 - A game patch to `a_ba_custom` or `a_ba_non_combat` would be shadowed by these files.
 - `srn_body` now changes every crossbow holder, stock crossbows included: no shoulder carry out of combat.
@@ -62,7 +62,7 @@ Names are `<action>_<weapon>_<slot>`. All 320 are in `a_ba_custom`, which every 
 | `ready_sg` | Shotgun stance | 15 | 1 s | None | `xbowrdy` |
 | `fire_pst` | Pistol fire | 15 | 1 s | 0 s | `throwr` |
 | `fire_pstb` | Pistol three-round burst | 15 | 1 s | None | `throwr` |
-| `fire_pstt` | Pistol full auto: ten rounds, 16 a second, then a pause (new in 1.10.0) | 15 | 1 s | None | `throwr` |
+| `fire_pstt` | Pistol full auto: ten rounds, 16 a second, then a pause (new in 1.11.0) | 15 | 1 s | None | `throwr` |
 | `fire_smg` | SMG fire | 15 | 1 s | None | `throwr` |
 | `fire_smgs` | SMG single shot | 15 | 1 s | None | `throwr` |
 | `fire_smgb` | SMG three-round burst | 15 | 1 s | None | `throwr` |

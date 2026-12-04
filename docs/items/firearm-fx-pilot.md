@@ -297,7 +297,7 @@ rebuilt the same way. Build `output/firearm-burst-v1` (ignored); the clips and t
   between bursts and the feet stayed planted. The dual pistols' right-then-left order couldn't be told apart at the
   capture rate. Look approval is the user's.
 
-### Pistol full auto (contract 1.10.0, 2026-12-04)
+### Pistol full auto (contract 1.11.0, 2026-12-04)
 
 `fire_pstt` (`combat_clip_pilot.BURSTS`) is ten pistol rounds at the SMG's 16 a second. The body clips were spliced into
 the shipped `a_ba_custom` with `spliced_burst(text, 'fire_pstt', 'fire_pstb')`, built from each slot's shipped
@@ -305,7 +305,7 @@ the shipped `a_ba_custom` with `spliced_burst(text, 'fire_pstt', 'fire_pstb')`, 
 to within 1e-5. `effect_clips('fire_pst')` now plans `fire_pstt` on every pistol effect gun. Only `wbwsl_b_051` (SR's
 pistols) was refreshed and recompiled, with the same decompile, `refreshed_gun` and `nwnmdlcomp` steps as the AK-98
 below. The other pistol guns get it when they are next refreshed.
-[Release 1.10.0](../phenomorpher/README.md#release-1100-pistol-full-auto) has the desk check.
+[Release 1.11.0](../phenomorpher/README.md#release-1110-pistol-full-auto) has the desk check.
 
 ### SMG clips on the AK-98 part (2026-12-03)
 

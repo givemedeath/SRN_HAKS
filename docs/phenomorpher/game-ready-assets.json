@@ -1,7 +1,7 @@
 {
  "schemaVersion": 1,
  "kind": "PhenoMorpher-game-ready-bodies",
- "version": "1.10.0",
+ "version": "1.11.0",
  "accepted": "2026-12-04",
  "packs": [
   "srn_body",
@@ -15641,6 +15641,138 @@
     "fromSHA256": null,
     "change": "c6-human-lock"
    }
+  },
+  {
+   "path": "srn_body/srn_an_df_coat.mdl",
+   "sha256": "ae74f300a967b5bb772e4bf0b6c5316271f5488151a4d4bcb736e653350b44ae",
+   "bytes": 2336670,
+   "role": "coat-overlay",
+   "sourceResource": "srn_an_df_coat.mdl",
+   "sourceArchive": null,
+   "sourceSHA256": "ae74f300a967b5bb772e4bf0b6c5316271f5488151a4d4bcb736e653350b44ae",
+   "nameOnlyChanges": [],
+   "supermodel": "srn_fa_coat",
+   "builder": "tools/armorkit/robe.py (python -m tools.armorkit coat-overlays)"
+  },
+  {
+   "path": "srn_body/srn_an_dm_coat.mdl",
+   "sha256": "8c773e6b0961df55341006c35a02fb2c226f82b764e67d2be4fcc6838d1f89d3",
+   "bytes": 2222694,
+   "role": "coat-overlay",
+   "sourceResource": "srn_an_dm_coat.mdl",
+   "sourceArchive": null,
+   "sourceSHA256": "8c773e6b0961df55341006c35a02fb2c226f82b764e67d2be4fcc6838d1f89d3",
+   "nameOnlyChanges": [],
+   "supermodel": "srn_ba_coat",
+   "builder": "tools/armorkit/robe.py (python -m tools.armorkit coat-overlays)"
+  },
+  {
+   "path": "srn_body/srn_an_ef_coat.mdl",
+   "sha256": "c5553b6c236884d52b8cac600f72b1fdeb2a8b7c2709f8626effb6b574da8213",
+   "bytes": 2180966,
+   "role": "coat-overlay",
+   "sourceResource": "srn_an_ef_coat.mdl",
+   "sourceArchive": null,
+   "sourceSHA256": "c5553b6c236884d52b8cac600f72b1fdeb2a8b7c2709f8626effb6b574da8213",
+   "nameOnlyChanges": [],
+   "supermodel": "srn_fa_coat",
+   "builder": "tools/armorkit/robe.py (python -m tools.armorkit coat-overlays)"
+  },
+  {
+   "path": "srn_body/srn_an_em_coat.mdl",
+   "sha256": "5fb2c2e96cd46eff42a32d94a61aebb69c6e1f514f51dd876bf9ecd1ff708531",
+   "bytes": 2090918,
+   "role": "coat-overlay",
+   "sourceResource": "srn_an_em_coat.mdl",
+   "sourceArchive": null,
+   "sourceSHA256": "5fb2c2e96cd46eff42a32d94a61aebb69c6e1f514f51dd876bf9ecd1ff708531",
+   "nameOnlyChanges": [],
+   "supermodel": "srn_ba_coat",
+   "builder": "tools/armorkit/robe.py (python -m tools.armorkit coat-overlays)"
+  },
+  {
+   "path": "srn_body/srn_an_gf_coat.mdl",
+   "sha256": "734decb1dbe320cf929768ae33c484abce549e23ec2e693ad5ba25a5122bbb38",
+   "bytes": 2212901,
+   "role": "coat-overlay",
+   "sourceResource": "srn_an_gf_coat.mdl",
+   "sourceArchive": null,
+   "sourceSHA256": "734decb1dbe320cf929768ae33c484abce549e23ec2e693ad5ba25a5122bbb38",
+   "nameOnlyChanges": [],
+   "supermodel": "srn_fa_coat",
+   "builder": "tools/armorkit/robe.py (python -m tools.armorkit coat-overlays)"
+  },
+  {
+   "path": "srn_body/srn_an_gm_coat.mdl",
+   "sha256": "a43a9ae6de11ba7a2820bd08f7d66e42c5e3ba173bcd545fee364eb7775ecd44",
+   "bytes": 2101609,
+   "role": "coat-overlay",
+   "sourceResource": "srn_an_gm_coat.mdl",
+   "sourceArchive": null,
+   "sourceSHA256": "a43a9ae6de11ba7a2820bd08f7d66e42c5e3ba173bcd545fee364eb7775ecd44",
+   "nameOnlyChanges": [],
+   "supermodel": "srn_ba_coat",
+   "builder": "tools/armorkit/robe.py (python -m tools.armorkit coat-overlays)"
+  },
+  {
+   "path": "srn_body/srn_an_of_coat.mdl",
+   "sha256": "eac4ea938fbb46c3b2819193e4e5efb6a033b8c6a3120a3822494447af580bb4",
+   "bytes": 2211771,
+   "role": "coat-overlay",
+   "sourceResource": "srn_an_of_coat.mdl",
+   "sourceArchive": null,
+   "sourceSHA256": "eac4ea938fbb46c3b2819193e4e5efb6a033b8c6a3120a3822494447af580bb4",
+   "nameOnlyChanges": [],
+   "supermodel": "srn_fa_coat",
+   "builder": "tools/armorkit/robe.py (python -m tools.armorkit coat-overlays)"
+  },
+  {
+   "path": "srn_body/srn_an_om_coat.mdl",
+   "sha256": "c538e8487691e889cf91f3f22ddd6ac4f7fbecacdcf8ca445df6cd13d1703416",
+   "bytes": 2098827,
+   "role": "coat-overlay",
+   "sourceResource": "srn_an_om_coat.mdl",
+   "sourceArchive": null,
+   "sourceSHA256": "c538e8487691e889cf91f3f22ddd6ac4f7fbecacdcf8ca445df6cd13d1703416",
+   "nameOnlyChanges": [],
+   "supermodel": "srn_ba_coat",
+   "builder": "tools/armorkit/robe.py (python -m tools.armorkit coat-overlays)"
+  },
+  {
+   "path": "srn_body/srn_ba_coat.mdl",
+   "sha256": "20cb9e52f83090eb3d403b4def738dab73972a5f641b31f1161570635ef4108c",
+   "bytes": 6765904,
+   "role": "coat-overlay",
+   "sourceResource": "srn_ba_coat.mdl",
+   "sourceArchive": null,
+   "sourceSHA256": "20cb9e52f83090eb3d403b4def738dab73972a5f641b31f1161570635ef4108c",
+   "nameOnlyChanges": [],
+   "supermodel": "a_ba_coat",
+   "builder": "tools/armorkit/robe.py (python -m tools.armorkit coat-overlays)"
+  },
+  {
+   "path": "srn_body/srn_fa_coat.mdl",
+   "sha256": "e5a5080556f4d4b7553675cc89d5ba6898fd52381748f28054b0265313ac23ef",
+   "bytes": 6761765,
+   "role": "coat-overlay",
+   "sourceResource": "srn_fa_coat.mdl",
+   "sourceArchive": null,
+   "sourceSHA256": "e5a5080556f4d4b7553675cc89d5ba6898fd52381748f28054b0265313ac23ef",
+   "nameOnlyChanges": [],
+   "supermodel": "a_fa_coat",
+   "builder": "tools/armorkit/robe.py (python -m tools.armorkit coat-overlays)"
+  },
+  {
+   "path": "srn_body/srn_fa_h0_coat.mdl",
+   "sha256": "c9951d3315ad040e12541624a96e1c72968ac190b11b92383dc37a3f14431749",
+   "bytes": 130820,
+   "role": "coat-overlay",
+   "sourceResource": "srn_fa_h0_coat.mdl",
+   "sourceArchive": null,
+   "sourceSHA256": "c9951d3315ad040e12541624a96e1c72968ac190b11b92383dc37a3f14431749",
+   "nameOnlyChanges": [],
+   "supermodel": "srn_fa_coat",
+   "builder": "tools/armorkit/robe.py (python -m tools.armorkit coat-overlays)"
   }
  ],
  "modelDependencies": [
@@ -20326,7 +20458,8 @@
   "1.7.0 (user-approved 2026-11-27, \"Approve, elf drop 2 cm\"; docs/phenomorpher/race-necks-c8.md): the c8 neck on every other race. New anatomical neck001 for the Dwarf, Elf, Orc and Troll bodies (both sexes, Fit and Large), built by the Human c8 builders in a frame normalised to each body's old neck; female chests rise into the same trapezius slope. Elf female rigs lower head_g 2 cm and Orc female rigs 3.3 cm (rest stature lower by the same); Dwarf and Troll females and all males keep their head height. neck_g and every other part are unchanged. 56 published race library heads in srn_head are rescaled (receipt lists each); they are not in this contract.",
   "1.8.0 (user request 2026-11-30, docs/items/firearm-fx-pilot.md): srn_body/a_ba_custom.mdl rebuilds the 30 pistol and SMG stance clips (ready_pst, ready_smg) from their fire clip's rest pose with the stock xbowrdy sway, as ready_rfl and ready_sg are built, so the stance no longer repeats the recoil kick every second. Names, slots, length and event-free headers are unchanged; every other clip and resource is byte-identical to 1.7.0.",
   "1.9.0 (user request 2026-12-01, docs/items/firearm-fx-pilot.md): srn_body/a_ba_custom.mdl adds 85 burst and single-shot clips (fire_rflt, fire_pstb, fire_smgs, fire_smgb, fire_smgt for every slot and Female Large, fire_dpstb for the ten shared slots) and rebuilds the 15 fire_rflb clips the same way: the fire clip's first pose pushed toward its recoil peak once per round, with muzzle climb, settling home before the loop ends, hips and legs held, no events. Every other clip is byte-identical to 1.8.0. The effect guns in srn_weapon get matching detonate clips (docs/items/approved-weapons-v1.json).",
-  "1.10.0 (SR_NWN EA23 sitting r2 request 2026-12-04, docs/phenomorpher/README.md): srn_body/a_ba_custom.mdl adds 15 fire_pstt clips (pistol ten-round full auto, 16 rounds a second, then a hold) for every slot and Female Large, built like fire_pstb from the shipped fire_pst and placed after each slot's fire_pstb; no events. Every other clip is byte-identical to 1.9.0. The Colt L36 part srn_weapon/wbwsl_b_051.mdl gets the matching detonate clips (docs/items/approved-weapons-v1.json)."
+  "1.10.0 (user decision 2026-12-04, docs/phenomorpher/README.md): the 11 coat overlays robes play their clips from (srn_*_coat.mdl, written by `python -m tools.armorkit coat-overlays`) move byte for byte from srn_parts into srn_body: they are the body animation models' clips with the base game coat flaps keyed, and are rewritten whenever those animations change. No other resource changes.",
+  "1.11.0 (SR_NWN EA23 sitting r2 request 2026-12-04, docs/phenomorpher/README.md): srn_body/a_ba_custom.mdl adds 15 fire_pstt clips (pistol ten-round full auto, 16 rounds a second, then a hold) for every slot and Female Large, built like fire_pstb from the shipped fire_pst and placed after each slot's fire_pstb; no events. Every other clip is byte-identical to 1.10.0. The Colt L36 part srn_weapon/wbwsl_b_051.mdl gets the matching detonate clips (docs/items/approved-weapons-v1.json)."
  ],
  "raceSelection": {
   "rows": {

@@ -258,7 +258,7 @@ measurement.
 
 ## Version 9 (2026-12-04)
 
-Re-measured on contract 1.10.0 ([release notes](../phenomorpher/README.md#release-1100-pistol-full-auto)), which adds
+Re-measured on contract 1.11.0 ([release notes](../phenomorpher/README.md#release-1110-pistol-full-auto)), which adds
 15 pistol full-auto clips, `fire_pstt` (492 -> 507 sampled clips a body). Adopted as measured at the user's request.
 No body model changes: only the `a_ba_custom` source hash, the bend statistics and the overlaps that follow from them
 move. Every maximum bend and its clip, and every plane, ring and end, is the version 8 number. The stock models it

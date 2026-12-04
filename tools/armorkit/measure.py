@@ -434,7 +434,7 @@ def seam_contract(body_folder, supermodel_folders, bodies=registry.BODIES, desig
     one of the 20 bodies, each on its own models and the clips it plays (version 4; the two Human Fit bodies
     alone through version 3; version 5 re-measures the c8 Human necks, version 6 the c8 necks of the other races,
     version 7 the bends of the 1.8.0 pistol and SMG stances, version 8 those of the 1.9.0 burst clips, version 9
-    those of the 1.10.0 pistol full-auto clip)."""
+    those of the 1.11.0 pistol full-auto clip)."""
     body_folder = Path(body_folder)
     document = {'schemaVersion': 1, 'kind': seams.KIND, 'version': 9, 'units': 'metres', 'directions': seams.DIRECTIONS,
                 'tierOffsets': {str(tier): offset for tier, offset in seams.TIER_OFFSETS.items()},

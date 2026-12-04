@@ -1428,7 +1428,7 @@
       "preEffectsSha256": "8d4b57302a6494375b170cda0914f9a4485648d77cbd0c9ccea3362dc8e2622e",
       "firearmEffects": "docs/items/firearm-fx-pilot.md (muzzle flash and casing emitters with their detonate clips, user request 2026-11-07)",
       "firearmBursts": "docs/items/firearm-fx-pilot.md (detonate clips for the burst and single-shot clips, contract 1.9.0, user request 2026-12-01)",
-      "firearmFullAuto": "docs/items/firearm-fx-pilot.md (fire_pstt detonate clips, ten rounds, contract 1.10.0, SR_NWN EA23 request 2026-12-04)",
+      "firearmFullAuto": "docs/items/firearm-fx-pilot.md (fire_pstt detonate clips, ten rounds, contract 1.11.0, SR_NWN EA23 request 2026-12-04)",
       "sidewaysLeanStraightened": "docs/items/early-checks-and-recovery.md (rigid turn about the grip point, 2.55 to 0.00 degrees, same size and texture mapping; user 2026-11-17: \"Refit published\", \"accepted, finish everything up\")"
     },
     {

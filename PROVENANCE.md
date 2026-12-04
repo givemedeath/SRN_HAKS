@@ -2430,7 +2430,23 @@ installed-game derivatives like the parts tables.
 `srn_2da` gains live row 3010 in `parts_robe.2da`. Per-file hashes, the pinned generation
 records and the overlays' hashes are in `docs/armorkit/parts-handoff.json`; the registry
 is `docs/armorkit/parts-registry.json`. Raw references, generation outputs and builds stay
-in ignored folders and are not redistributed.
+in ignored folders and are not redistributed. Since 2026-12-04 the jacket is packed in
+`srn_robe` and the overlays in `srn_body` (next entry).
+
+## Robe pack and coat overlays (`srn_robe`, `srn_body`; 2026-12-04)
+
+The built `srn_parts.hak` reached 1.47 GB with the Street Casual jacket, so robes moved
+to a pack of their own, `srn_robe` (user decision 2026-12-04): robe 3010's 20 models, tint
+textures, material files, normal maps, its shared roughness map and its two inventory
+icons, unchanged in origin. Its normal maps were brought down from 2048 to 1024 texels a
+side by averaging their directions (`texture.relief_at`); every other file moved byte for
+byte. Future robes are published into `srn_robe` with 1024-texel normal maps.
+
+The 11 coat overlays described above moved byte for byte into `srn_body` as part of body
+contract 1.10.0 (`docs/phenomorpher/README.md`), since they derive from the body
+animations held there. Their origin is unchanged: installed-game derivatives like the
+parts tables. Hashes: `docs/armorkit/parts-handoff.json` for the robe files,
+`docs/phenomorpher/game-ready-assets.json` for the overlays.
 
 ## Firearm wave 1: Fichetti Security 600, Yamaha Pulsar, HK MP-5 TX, AK-97, Defiance T-250 (srn_weapon, srn_2da; 2026-11-17)
 

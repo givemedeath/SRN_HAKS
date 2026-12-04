@@ -708,6 +708,11 @@ body's clips), and `wear` colours a robe apart; the published pack was checked i
 bodies (`wear-robe-1-contrast`, `-realistic`). New robe briefs keep the upper arms and shoulders one channel
 (`brief.plain_arms`, user 2026-12-03).
 
+2026-12-04, step F1 (user interview after PR 230: the built `srn_parts.hak` stood at 1.47 GB): robes have their own
+pack, `srn_robe` (`publish.pack_of`); the coat overlays moved into `srn_body` as body contract 1.10.0; a robe's normal
+map is 1024 texels a side (`robe.RELIEF_SIDE`), robe 3010's included; `brief.plain_arms` stays robes only. Next: step
+D1, the chest print proof on the Street Casual T-shirt.
+
 State: brief rewritten without the jacket and sealed as `street-casual-male/reference-v3`; one Qwen image,
 `run-1/image-0.png`, seed 20261126. `reference-v2` keeps the image with the jacket, `reference-v1` the first
 design. Next: the user's review of the `reference-v3` image.
