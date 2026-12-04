@@ -2449,7 +2449,10 @@ shader reading `PrintCell`) and `srn_prints.tga`, and its 40 published chest mod
 last node. Nothing was generated for the badges: `prints.py` read each published chest back,
 laid a square on its front and compiled it again; every triangle of the chest is the published
 one. The handoff keeps the replaced hashes under `rebuilt` and records `prints.py` as the history
-record (user decision: every print usable on every chest part).
+record (user decision: every print usable on every chest part). The same day the 40 badges were
+laid again the same way, checked against the triangles they are drawn as and against the chest's
+own folds (up to 3.5 mm of chest had come through the first ones); the handoff keeps the first
+badges' hashes under `rebuilt` too.
 
 ## Street Casual outfit and belt (`srn_parts`, `srn_2da`; 2026-11-26)
 

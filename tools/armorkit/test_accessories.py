@@ -335,6 +335,25 @@ class PrintTests(unittest.TestCase):
         bones['torso_g'][2, 3], bones['neck_g'][2, 3] = 1.1, 1.6
         return vertices, np.array(faces), bones
 
+    def test_a_fold_between_the_samples_stays_behind_the_badge_as_it_is_drawn(self):
+        from . import prints
+        # a flat front with one sharp peak 4 mm forward, narrower than the grid's samples and off them
+        across = np.linspace(-0.15, 0.15, 82)
+        x, z = np.meshgrid(across, across + 0.3)
+        y = np.zeros_like(x)
+        peak = np.unravel_index(np.argmin(np.hypot(x - 0.011, z - 0.311)), x.shape)
+        y[peak] = 0.004
+        vertices = np.stack([x, y, z], -1).reshape(-1, 3)
+        index = np.arange(x.size).reshape(x.shape)
+        a, b, c, d = index[:-1, :-1].ravel(), index[:-1, 1:].ravel(), index[1:, 1:].ravel(), index[1:, :-1].ravel()
+        faces = np.concatenate([np.stack([a, b, c], 1), np.stack([a, c, d], 1)])
+        (points, badge, _), standing, missed, through = prints.lay(vertices, faces, 0.0, 0.3, 0.2)
+        fine = np.linspace(-0.0999, 0.0999, 157)  # off the grid's samples
+        surface = prints.front(vertices, faces, -fine, 0.3 + fine)
+        drawn = prints.front(points, badge, -fine, 0.3 + fine)
+        self.assertEqual((missed, through), (0, 0.0))
+        self.assertGreaterEqual(float((drawn - surface).min()), prints.LIFT / 2 - 1e-6)
+
     def test_a_print_lies_on_the_chest_front_reading_right_and_never_behind_it(self):
         from . import prints
         for bump in (0.0, 0.03):

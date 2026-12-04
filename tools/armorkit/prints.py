@@ -72,11 +72,17 @@ OUTWARD, UP = np.array([0.0, 1.0, 0.0]), np.array([0.0, 0.0, 1.0])  # body space
 def front(vertices, faces, xs, zs):
     """The y of the chest's most forward surface straight in front of each point (x, z), as rows of `zs` by
     columns of `xs`; NaN where nothing is."""
-    vertices, faces = np.asarray(vertices, float), np.asarray(faces, int)
-    corners = vertices[faces]  # (T, 3, 3)
     x, z = np.meshgrid(np.asarray(xs, float), np.asarray(zs, float))
-    points = np.stack([x.ravel(), z.ravel()], axis=1)
-    near = ((corners[:, :, 0].max(1) >= points[:, 0].min()) & (corners[:, :, 0].min(1) <= points[:, 0].max())
+    return front_at(vertices, faces, np.stack([x.ravel(), z.ravel()], axis=1)).reshape(x.shape)
+
+
+def front_at(vertices, faces, points):
+    """The y of the chest's most forward surface straight in front of each of `points`, rows of (x, z); NaN where nothing is."""
+    vertices, faces, points = np.asarray(vertices, float), np.asarray(faces, int), np.asarray(points, float).reshape(-1, 2)
+    corners = vertices[faces]  # (T, 3, 3)
+    if not len(points):
+        return np.zeros(0)
+    near =((corners[:, :, 0].max(1) >= points[:, 0].min()) & (corners[:, :, 0].min(1) <= points[:, 0].max())
             & (corners[:, :, 2].max(1) >= points[:, 1].min()) & (corners[:, :, 2].min(1) <= points[:, 1].max()))
     corners = corners[near]
     a, b, c = (corners[:, k][:, [0, 2]] for k in range(3))
@@ -91,8 +97,8 @@ def front(vertices, faces, xs, zs):
         t = (e1[:, 0] * p[..., 1] - p[..., 0] * e1[:, 1]) / den
         inside = (s >= -1e-9) & (t >= -1e-9) & (s + t <= 1 + 1e-9)
         y = corners[:, 0, 1] + s * (corners[:, 1, 1] - corners[:, 0, 1]) + t * (corners[:, 2, 1] - corners[:, 0, 1])
-        best[start:start + 256] = np.where(inside, y, -np.inf).max(axis=1)
-    return np.where(np.isfinite(best), best, np.nan).reshape(x.shape)
+        best[start:start + 256] = np.where(inside, y, -np.inf).max(axis=1, initial=-np.inf)
+    return np.where(np.isfinite(best), best, np.nan)
 
 
 def cover(pictures=PICTURES, alpha=None):
@@ -114,12 +120,44 @@ def cover(pictures=PICTURES, alpha=None):
     return out
 
 
+def peaks(vertices, faces, middle, centre, side):
+    """(rows, columns, y) of the points of the chest's most forward surface where it may come furthest through a
+    badge of side `side` centred at (`middle`, `centre`), in the badge's grid units (rows up, columns to the
+    viewer's right): its vertices inside the square, and where its edges cross the lines the badge's triangles
+    meet along (each row and column of the grid, and each cell's diagonal). Between those the chest and the badge
+    are both flat, so neither comes further through the other than at one of them."""
+    vertices, faces = np.asarray(vertices, float), np.asarray(faces, int)
+    grid = lambda points: ((points[:, 2] - centre) / side * GRID + GRID / 2, (middle - points[:, 0]) / side * GRID + GRID / 2)
+    corners = vertices[faces]
+    near = ((corners[:, :, 0].max(1) >= middle - side / 2) & (corners[:, :, 0].min(1) <= middle + side / 2)
+            & (corners[:, :, 2].max(1) >= centre - side / 2) & (corners[:, :, 2].min(1) <= centre + side / 2))
+    found = [vertices[np.unique(faces[near])]]
+    edges = np.unique(np.sort(np.concatenate([faces[near][:, [0, 1]], faces[near][:, [1, 2]], faces[near][:, [2, 0]]]), axis=1), axis=0)
+    start, end = vertices[edges[:, 0]], vertices[edges[:, 1]]
+    (r0, c0), (r1, c1) = grid(start), grid(end)
+    for v0, v1 in ((r0, r1), (c0, c1), (r0 - c0, r1 - c1)):  # rows, columns, diagonals
+        span = np.abs(v1 - v0) > 1e-12
+        low, high = np.ceil(np.minimum(v0, v1)), np.floor(np.maximum(v0, v1))
+        count = np.where(span, np.maximum(high - low + 1, 0), 0).astype(int)
+        edge = np.repeat(np.arange(len(edges)), count)
+        k = low[edge] + np.arange(count.sum()) - np.repeat(np.cumsum(count) - count, count)
+        t = ((k - v0[edge]) / (v1[edge] - v0[edge]))[:, None]
+        found.append(start[edge] + t * (end[edge] - start[edge]))
+    points = np.concatenate(found)
+    r, c = grid(points)
+    keep = (r >= -1e-9) & (r <= GRID + 1e-9) & (c >= -1e-9) & (c <= GRID + 1e-9)
+    points, r, c = points[keep], r[keep], c[keep]
+    surface = front_at(vertices, faces, points[:, [0, 2]])
+    ahead = np.isfinite(surface) & (points[:, 1] >= surface - 1e-6)  # on the most forward surface, not behind it
+    return np.clip(r[ahead], 0, GRID), np.clip(c[ahead], 0, GRID), points[ahead, 1]
+
+
 def lay(vertices, faces, middle, centre, side):
     """The badge of side `side` centred at (`middle`, `centre`) on the chest's front: (points, faces, uvs), how
     far each corner of its grid stands in front of the surface straight under it, how many samples found no
     chest, and how far the surface still comes through it (`through`). Each corner stands `LIFT` in front of the
-    surface under it; a cell the surface still bulges through, read between its corners, lifts its corners by as
-    much, until none does or `ROUNDS` have run."""
+    surface under it; a cell the surface still bulges through, read on the two triangles the cell is drawn as,
+    lifts its corners by as much, until none does or `ROUNDS` have run."""
     steps = GRID * FINE + 1
     across = np.linspace(-side / 2, side / 2, steps)
     surface = front(vertices, faces, middle - across, centre + across)  # columns run to the viewer's right (-x), rows up
@@ -127,15 +165,24 @@ def lay(vertices, faces, middle, centre, side):
     filled = np.where(np.isnan(surface), np.nanmax(surface) if missed < surface.size else 0.0, surface)
     under = filled[::FINE, ::FINE]
     corners = under + LIFT
-    w = np.linspace(0.0, 1.0, FINE + 1)
+    # The samples of the surface the badge must stand in front of, in grid units (rows up, columns to the viewer's
+    # right): the fine grid, and the points where the chest may come furthest through it (`peaks`): a fold
+    # narrower than the grid's spacing came 2.1 to 3.5 mm through the badges of three 6020 chests (2026-12-04).
+    grid = np.arange(steps) / FINE
+    rows, columns = np.meshgrid(grid, grid, indexing='ij')
+    more = peaks(vertices, faces, middle, centre, side)
+    r, c, y = (np.concatenate([one.ravel(), extra]) for one, extra in zip((rows, columns, filled), more))
+    r0 =np.clip(np.floor(r).astype(int), 0, GRID - 1)
+    c0 = np.clip(np.floor(c).astype(int), 0, GRID - 1)
+    t, s = r - r0, c - c0
+    # each cell is drawn as two triangles split from its corner (row, column) to (row + 1, column + 1) (`faces_out`
+    # below), and the badge is read on them: a cell's four corners need not lie in one plane (review of PR 235)
+    upper = t <= s
     for rounds in range(ROUNDS + 1):
-        bulge = np.zeros((GRID, GRID))
-        for row in range(GRID):
-            for column in range(GRID):
-                c = corners[row:row + 2, column:column + 2]
-                read = ((1 - w)[:, None] * ((1 - w)[None] * c[0, 0] + w[None] * c[0, 1])
-                        + w[:, None] * ((1 - w)[None] * c[1, 0] + w[None] * c[1, 1]))
-                bulge[row, column] = (filled[row * FINE:(row + 1) * FINE + 1, column * FINE:(column + 1) * FINE + 1] + LIFT / 2 - read).max()
+        a, b, cc, d = corners[r0, c0], corners[r0, c0 + 1], corners[r0 + 1, c0 + 1], corners[r0 + 1, c0]
+        read = np.where(upper, a + s * (b - a) + t * (cc - b), a + t * (d - a) + s * (cc - d))
+        bulge = np.full((GRID, GRID), -np.inf)
+        np.maximum.at(bulge, (r0, c0), y + LIFT / 2 - read)
         if bulge.max() <= 1e-5 or rounds == ROUNDS:
             break
         lift = np.zeros_like(corners)
