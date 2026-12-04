@@ -117,6 +117,12 @@ class MatteTests(unittest.TestCase):
         self.assertEqual(first[0].read_bytes(), kept)  # the timed-out job can still be traced by its own record
         kept_record = json.loads((output.parent / 'bin.json').read_text(encoding='utf-8'))
         self.assertEqual((kept_record['state'], kept_record['walls']), ('complete', measured))
+        self.assertEqual((kept_record['cutOut']['openings'], kept_record['cutOut']['warnings']), (0.0, []))
+        # A model the thin-wall check cannot read is still a made model: the check's error is recorded, not the job failed.
+        other = output.parent / 'bin2'
+        with mock.patch('tools.headkit.design.dispatch', finished), mock.patch.object(local, 'walls', side_effect=ValueError('no whole faces')):
+            made = local.make(Idle(), bound, 'bin', source, 7, 3000, other)
+        self.assertEqual((made['state'], made['walls']['error'], other.is_dir(), (output.parent / 'bin2.json').is_file()), ('complete', 'no whole faces', True, True))
         self.assertEqual(sorted(path.name for path in output.iterdir()), ['model.glb', *sorted(f'texture_0_{kind}.png' for kind in local.MAPS)])
         with mock.patch('tools.headkit.design.dispatch', finished), self.assertRaisesRegex(ValueError, 'Fresh output folder'):
             local.make(Idle(), bound, 'bin', source, 7, 3000, output)
@@ -154,6 +160,12 @@ class MatteTests(unittest.TestCase):
         with Image.open(local.matte(source, self.root / 'holes-out.png')) as cut:
             alpha = np.asarray(cut.getchannel('A')) > 0
         self.assertFalse(alpha[85:135, 85:135].any()); self.assertTrue(alpha[160:220, 160:220].all())
+        # What was cut is reported, and a cut that may have taken a pale part of the prop is warned of.
+        cut = {}; local.matte(source, self.root / 'holes-out2.png', report=cut)
+        self.assertEqual((cut['openings'], cut['specks'], cut['warnings']), (0.09, 0.0, []))
+        picture[60:240, 60:150] = 250; Image.fromarray(picture).save(source)  # a blank white door, flat as the background
+        cut = {}; local.matte(source, self.root / 'holes-out3.png', report=cut)
+        self.assertGreater(cut['openings'], local.OPENED); self.assertIn('pale part of the prop', cut['warnings'][0])
         self.assertTrue(local.subject(Image.fromarray(picture))[100, 100])
 
     def test_an_image_with_no_plain_background_is_refused(self):

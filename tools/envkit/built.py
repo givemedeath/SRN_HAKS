@@ -160,7 +160,8 @@ def check(name, spec):
     require(all(name_ in spec for name_ in faces), f'{name}: a {spec["shape"]} states the corners of {faces}')
     rounded = spec.get('round', 0.0)
     require(type(rounded) in (int, float) and 0 <= rounded <= min(size[1], size[2]) / 2, f'{name}: the rounded edge is at most half the depth and half the height')
-    require(0 <= spec.get('roughness', 0.9) <= 1 and 0 <= spec.get('relief', 2.0) <= 20, f'{name}: roughness is 0-1 and relief 0-20')
+    roughness, relief = spec.get('roughness', 0.9), spec.get('relief', 2.0)
+    require(type(roughness) in (int, float) and type(relief) in (int, float) and 0 <= roughness <= 1 and 0 <= relief <= 20, f'{name}: roughness is 0-1 and relief 0-20')
 
 
 def build(name, spec, references, output):

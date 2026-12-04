@@ -170,21 +170,33 @@ def grab(pid, path):
         time.sleep(0.7)
         uncover(pid); began = clock(); saved = client.capture(pid, path)
     hidden = covered(pid)
-    require(not hidden, f'Another window covers the client ({hidden}): the capture shows that window, not the game. Move it off the client and run the check again')
+    if hidden or blank(saved):
+        saved = refused(saved)  # not left under its shot's name, to be read later as the prop's view
+    require(not hidden, f'Another window covers the client ({hidden}): the capture shows that window, not the game ({saved}). Move it off the client and run the check again')
     require(not blank(saved), f'The capture is one flat colour: the client is drawing nothing ({saved}). It was seen with someone working in another program, the client never in front. Run the check again when the client can take the screen')
     return saved, began
 
 
+def refused(path):
+    """A capture that is not the game's, moved aside as `<name>-refused<suffix>`; a path that is no file is left."""
+    path = Path(str(path))
+    if not path.is_file():
+        return path
+    aside = path.with_name(path.stem + '-refused' + path.suffix); path.replace(aside)
+    return aside
+
+
 def blank(path):
     """Whether the picture at `path` is one flat colour: a client that opened behind the program in use drew nothing,
-    and a second run of the Happenstance checks filed plain white windows (2026-12-04). A path that is no picture (a
-    test's stand-in) is not judged."""
+    and a second run of the Happenstance checks filed plain white windows (2026-12-04). It is judged at its full size:
+    a dark room or a night view is a real frame, and one lit pixel or edge in it is enough (shrunk, such a frame
+    averages flat). A path that is no picture (a test's stand-in) is not judged."""
     if not Path(str(path)).is_file():
         return False
     from PIL import Image
     try:
         with Image.open(path) as picture:
-            return all(high - low <= 6 for low, high in picture.convert('RGB').resize((64, 36)).getextrema())
+            return all(high - low <= 6 for low, high in picture.convert('RGB').getextrema())
     except OSError:  # not a picture (a test's stand-in): not judged
         return False
 

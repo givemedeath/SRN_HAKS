@@ -79,15 +79,25 @@ def openings(image, kept, tolerance=18):
     return found
 
 
-def matte(source, target, tolerance=18):
+OPENED = 0.15  # openings past this share of the subject are warned of: a flat pale part of the prop may be among them
+
+
+def matte(source, target, tolerance=18, report=None):
     """Write `source` with its plain background made transparent: `subject`, less the background seen through it
     (`openings`), less its specks (`islands`), less the one pixel of its edge, which is half background on every drawn
-    reference and is baked on as a pale line."""
+    reference and is baked on as a pale line. `report`, a dict, is given what was cut: `openings` and `specks` as
+    shares of the subject, and a warning where the openings are past OPENED (a flat pale panel of the prop itself, a
+    blank screen or a white door, is cut out as one and comes back a hole)."""
     import numpy as np
     from PIL import Image
     from scipy import ndimage
-    image = Image.open(source).convert('RGB'); kept = subject(image, tolerance)
-    kept = ndimage.binary_erosion(islands(kept & ~openings(image, kept, tolerance)), structure=np.ones((3, 3), bool))
+    image = Image.open(source).convert('RGB'); whole = subject(image, tolerance)
+    opened = openings(image, whole, tolerance); joined = islands(whole & ~opened)
+    kept = ndimage.binary_erosion(joined, structure=np.ones((3, 3), bool))
+    if report is not None:
+        area = max(int(whole.sum()), 1); share = round(float(opened.sum()) / area, 4)
+        report.update(openings=share, specks=round(float((whole & ~opened & ~joined).sum()) / area, 4), warnings=[
+            f'{share:.0%} of the subject was cut out as background seen through it (over {OPENED:.0%}): look at the cut-out for a pale part of the prop'] if share > OPENED else [])
     covered = float(kept.mean())
     require(0.03 < covered < 0.97, f'The matte kept {covered:.0%} of the image; the background is not plain or the subject fills the frame')
     image.putalpha(Image.fromarray(kept.astype(np.uint8) * 255, 'L')); target = Path(target); target.parent.mkdir(parents=True, exist_ok=True); image.save(target)
@@ -183,7 +193,8 @@ def make(client, local, name, reference, seed, triangles, output, *, texture=204
 
     Every attempt leaves its own record beside the output and none is written over: `<output>.json` for the one that
     made the model, `<output>.failed-<token>.json` for one that did not. The first carries `walls`: what the cut did to
-    the model's thin walls, with warnings to read before the prop is taken (they never fail the job). A job that timed out may still be running on
+    the model's thin walls, with warnings to read before the prop is taken (they never fail the job), and `cutOut`: what
+    the cut-out took from the reference (`matte`). A job that timed out may still be running on
     the server, and its record is what names it."""
     import json
     import shutil
@@ -194,9 +205,9 @@ def make(client, local, name, reference, seed, triangles, output, *, texture=204
     require(not queue.get('queue_running') and not queue.get('queue_pending'), 'ComfyUI is busy; nothing submitted')
     token = uuid.uuid4().hex; prefix = f'{SUBFOLDER}/{token}'
     staged = Path(local['comfyInput']) / SUBFOLDER / token / 'reference.png'
-    matte(reference, staged)
+    cut = {}; matte(reference, staged, report=cut)
     graph = compile_local(f'{SUBFOLDER}/{token}/reference.png', seed, triangles, prefix, texture=texture, remesh=remesh)
-    record = {'asset': name, 'seed': seed, 'triangles': triangles, 'remesh': remesh, 'token': token, 'graph': graph}
+    record = {'asset': name, 'seed': seed, 'triangles': triangles, 'remesh': remesh, 'token': token, 'cutOut': cut, 'graph': graph}
     try:
         try:
             design.dispatch(client, graph, token, record, deadline=deadline, local=local)
@@ -213,7 +224,10 @@ def make(client, local, name, reference, seed, triangles, output, *, texture=204
                 images = sorted(made.glob(kind + '*.png'))
                 require(len(images) == 1, f'Expected one {kind} map, found {len(images)}')
                 shutil.copyfile(images[0], staging / f'texture_0_{kind}.png')
-        record['walls'] = walls(output / 'model.glb')
+        try:  # the model is made and in its folder: a check that cannot read it is recorded, and does not unmake the job
+            record['walls'] = walls(output / 'model.glb')
+        except Exception as error:
+            record['walls'] = {'error': str(error), 'warnings': ['The thin-wall check could not measure the model: ' + str(error)]}
         record['state'] = 'complete'
     except Exception as error:
         record.update(state='failed', error=str(error)); raise

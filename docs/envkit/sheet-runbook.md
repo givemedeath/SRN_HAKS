@@ -513,7 +513,8 @@ spacing alone: `envkit onboard layout --set <set file>` writes it again as the k
   client's window is. `prop_fixture.grab` now puts the client above the other windows before each grab, without
   taking the focus (`uncover`), and refuses a capture while another window lies over it (`covered`). The run after
   that filed plain white windows: the client had opened behind the program in use and drew nothing, though its log
-  counted the shots. A capture of one flat colour is refused too (`blank`). Open the first capture of every check
+  counted the shots. A capture of one flat colour is refused too (`blank`, judged at full size so that a dark room
+  with one lit edge still passes), and a refused capture is moved aside as `<shot>-refused.png`. Open the first capture of every check
   before reading its report, and run client checks when nobody is working at the machine.
 - **A cut meant for a stray part takes a piece of the prop** (the same sheet's slot machine and sconce: three tries
   each by eye). Measure the stray part first, square-on from two sides at 700 pixels a metre with `:0.1` grid, on a
@@ -527,7 +528,9 @@ spacing alone: `envkit onboard layout --set <set file>` writes it again as the k
 - **A locally generated prop has white streaks along its legs, rungs or edges** (Happenstance's stools, upholstered
   chair and coffee table, 2026-12-04). The cut-out kept the background seen through the prop, which the fill from the
   border cannot reach, and the one pale pixel of its edge; both were baked on. `local.matte` now cuts out flat,
-  background-coloured openings (`local.openings`) and the edge pixel. Look at the cut-out (`local.matte`) on a colour
+  background-coloured openings (`local.openings`) and the edge pixel. A flat pale part of the prop itself (a blank
+  screen, a white door) is cut the same way and comes back a hole: the job's record states what was cut (`cutOut`:
+  `openings` and `specks` as shares of the subject) and warns past 15%. Look at the cut-out (`local.matte`) on a colour
   before a job when a prop has openings; made again, not repaired.
 - **Part of the picture is smudged, or has a mesh printed on it, while the rest is crisp** (the power station: a
   warning sign crisp below the height of the fence's razor wire and smudged above it; user, 2026-11-17: "most of the

@@ -6,15 +6,16 @@ rim and the thin members come out in tatters, and the shading is patchy because 
 their faces. The Happenstance satellite dish (envkit, 2026-12-03) measured, before and after its remesh grid was made
 coarser so that the walls came out thicker:
 
-    walls a third of an edge long, 574 edges shared by three faces or more in 17,092, 21% of normals against their faces
-    walls as thick as an edge,       2 such edges in 4,996,                             0.9%
+    17,092 faces: walls a third of an edge long, 574 of 25,058 edges shared by three faces or more, 21% of normals against their faces
+     4,996 faces: walls as thick as an edge,       2 of  7,492,                                        0.9%
 
 `measure` gives those numbers for any triangle mesh and `warnings` says which of them are past LIMITS. The remedy is the
 toolkit's own: a coarser remesh grid, a higher triangle count, or a thicker source. Nothing here changes a model.
 
     python tools/thin_walls.py model.glb [more.glb ...] [--strict]
 
-prints one line of JSON for each file; with --strict the exit code is 1 when any has a warning."""
+prints one line of JSON for each file; with --strict the exit code is 1 when any has a warning. A file that cannot be
+read has its error as its line, and the exit code is then 2."""
 import json
 import struct
 import sys
@@ -22,7 +23,7 @@ from pathlib import Path
 
 import numpy as np
 
-# Past these a model is warned about. The dish in tatters stood at 0.32, 3.4% and 21%; the same dish whole at 3,000
+# Past these a model is warned about. The dish in tatters stood at 0.32, 2.3% and 21%; the same dish whole at 3,000
 # triangles and more at 0.87 and over, 0.1% and under, and 1.7% and under. Six compact props (a keg, a safe, a stool)
 # all stood well inside.
 LIMITS = {'wallOverEdge': 0.5, 'sharedEdges': 0.01, 'normalsAgainstFaces': 0.05}
@@ -122,6 +123,9 @@ def measure(vertices, faces, normals=None, *, samples=SAMPLES, seed=0):
 
 def warnings(measured, limits=None):
     """What is past the limits, each as a sentence that says what it means; nothing where the model is sound."""
+    unknown = sorted(set(limits or {}) - set(LIMITS))
+    if unknown:  # the share's limit is `sharedEdges`, not the measure's own name: a misnamed limit would leave the default in force
+        raise ValueError(f'Unknown limits {unknown}: the limits are {sorted(LIMITS)}')
     limits = {**LIMITS, **(limits or {})}; found = []
     ratio = measured['wallOverEdge']
     if ratio is not None and ratio < limits['wallOverEdge']:
@@ -146,11 +150,15 @@ def main(argv=None):
     paths = [one for one in arguments if one != '--strict']
     if not paths:
         print(__doc__); return 2
-    warned = False
+    warned = failed = False
     for path in paths:
-        found = check(path); warned = warned or bool(found['warnings'])
+        try:
+            found = check(path)
+        except (OSError, ValueError, KeyError, IndexError, struct.error) as error:  # one unreadable file does not stop the rest
+            print(json.dumps({'model': str(path), 'error': f'{type(error).__name__}: {error}'}), flush=True); failed = True; continue
+        warned = warned or bool(found['warnings'])
         print(json.dumps({'model': str(path), **found}), flush=True)
-    return 1 if strict and warned else 0
+    return 2 if failed else 1 if strict and warned else 0
 
 
 if __name__ == '__main__':

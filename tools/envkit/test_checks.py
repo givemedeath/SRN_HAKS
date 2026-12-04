@@ -190,8 +190,16 @@ class CheckTests(unittest.TestCase):
             white = Path(scratch) / 'white.png'; Image.new('RGB', (160, 90), (255, 255, 255)).save(white)
             drawn = Path(scratch) / 'drawn.png'; picture = Image.new('RGB', (160, 90), (20, 30, 40)); picture.paste((200, 180, 90), (40, 20, 120, 70)); picture.save(drawn)
             self.assertTrue(prop_fixture.blank(white)); self.assertFalse(prop_fixture.blank(drawn)); self.assertFalse(prop_fixture.blank('shot.png'))
+            # A dark room is a real frame: one lit edge in it is enough, though shrunk it averages flat.
+            dark = Path(scratch) / 'dark.png'; picture = Image.new('RGB', (1600, 900), (4, 4, 5)); picture.paste((60, 50, 30), (800, 450, 802, 451)); picture.save(dark)
+            self.assertFalse(prop_fixture.blank(dark))
             with mock.patch.object(prop_fixture.client, 'capture', return_value=white), mock.patch.object(prop_fixture, 'uncover'),                     mock.patch.object(prop_fixture, 'covered', return_value=None), self.assertRaisesRegex(ValueError, 'one flat colour'):
                 prop_fixture.grab(1, white)
+            # A refused capture is moved aside, not left under its shot's name.
+            self.assertEqual((white.exists(), (Path(scratch) / 'white-refused.png').exists()), (False, True))
+            with mock.patch.object(prop_fixture.client, 'capture', return_value=drawn), mock.patch.object(prop_fixture, 'uncover'),                     mock.patch.object(prop_fixture, 'covered', return_value='Claude'), self.assertRaisesRegex(ValueError, 'covers the client'):
+                prop_fixture.grab(1, drawn)
+            self.assertEqual((drawn.exists(), (Path(scratch) / 'drawn-refused.png').exists()), (False, True))
         self.assertIsNone(prop_fixture.late(86399, 3.0, 6.0)); self.assertIsNone(prop_fixture.late(None, 500.0, 6.0))  # past midnight; no stamp
         with tempfile.TemporaryDirectory() as scratch:
             user = Path(scratch) / 'user'; (user / 'logs').mkdir(parents=True); captures = Path(scratch) / 'captures'; captures.mkdir()

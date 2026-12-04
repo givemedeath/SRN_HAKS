@@ -79,7 +79,7 @@ class BuiltTest(unittest.TestCase):
 
     def test_check_refuses_what_it_cannot_build(self):
         built.check('ok', SLAB); built.check('ok', PANEL)
-        for change in ({'shape': 'ball'}, {'size': [2.0, 1.0]}, {'size': [2.0, 1.0, 0.0]}, {'round': 0.2}, {'reference': 'a/b.png'}, {'roughness': 2}, {'extra': 1}):
+        for change in ({'shape': 'ball'}, {'size': [2.0, 1.0]}, {'size': [2.0, 1.0, 0.0]}, {'round': 0.2}, {'reference': 'a/b.png'}, {'roughness': 2}, {'roughness': '0.9'}, {'relief': None}, {'extra': 1}):
             with self.assertRaises(ValueError, msg=str(change)):
                 built.check('bad', dict(SLAB, **change))
         with self.assertRaises(ValueError):

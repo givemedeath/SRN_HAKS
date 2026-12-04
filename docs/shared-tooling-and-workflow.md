@@ -97,7 +97,9 @@ The figures are the Happenstance satellite dish's (envkit, 2026-12-03). A warnin
 remedy is the toolkit's own, and differs by what it makes. Envkit made its remesh grid coarser (`local.REMESH`), which
 thickens every wall by half a cell and suits a prop. That same change would add millimetres to a weapon's grip and
 round off a head's features, so no toolkit takes another's grid: each tunes its own where the check warns. The limits
-are `thin_walls.LIMITS`, and `warnings(measured, limits)` takes a toolkit's own.
+are `thin_walls.LIMITS`, and `warnings(measured, limits)` takes a toolkit's own under the same three keys
+(`wallOverEdge`, `sharedEdges` for the share, `normalsAgainstFaces`); any other key is refused. On the command line a
+file that cannot be read has its error as its line, the rest are still measured, and the exit code is 2.
 
 ## Adopting the infrastructure
 

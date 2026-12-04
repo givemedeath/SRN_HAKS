@@ -120,6 +120,18 @@ class ThinWallsTest(unittest.TestCase):
             (Path(temp) / 'not.glb').write_bytes(b'nope')
             with self.assertRaises(ValueError):
                 thin_walls.check(Path(temp) / 'not.glb')
+            # One file that cannot be read has its error as its line, and the files after it are still measured.
+            printed = io.StringIO()
+            with contextlib.redirect_stdout(printed):
+                self.assertEqual(thin_walls.main([str(Path(temp) / 'not.glb'), str(Path(temp) / 'gone.glb'), str(sound)]), 2)
+            rows = [json.loads(line) for line in printed.getvalue().splitlines()]
+            self.assertEqual(['error' in row for row in rows], [True, True, False]); self.assertEqual(rows[2]['warnings'], [])
+
+    def test_a_limit_that_is_not_one_is_refused(self):
+        measured = thin_walls.measure(*plate(20, 0.1))
+        self.assertEqual(thin_walls.warnings(measured, {'sharedEdges': 0.5}), [])
+        with self.assertRaisesRegex(ValueError, 'sharedEdgeShare'):  # the measure's name, not its limit's
+            thin_walls.warnings(measured, {'sharedEdgeShare': 0.5})
 
 
 if __name__ == '__main__':
