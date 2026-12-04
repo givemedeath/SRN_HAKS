@@ -6579,7 +6579,8 @@
     "tools/armorkit/__main__.py": [
       "srn_2da",
       "srn_body",
-      "srn_parts"
+      "srn_parts",
+      "srn_robe"
     ],
     "tools/armorkit/publish.py": [
       "srn_2da",
