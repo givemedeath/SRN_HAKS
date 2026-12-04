@@ -174,8 +174,24 @@ class CheckTests(unittest.TestCase):
         self.assertIsNone(prop_fixture.late(100, 100 + 1.5 + prop_fixture.client.POLL + 1.0, prop_fixture.HOLD))
         # A grab retried after showing a minimised window is timed when the retry starts (review, 2026-11-14).
         with mock.patch.object(prop_fixture.client, 'capture', side_effect=[OSError, 'shot.png']), mock.patch.object(prop_fixture.client, 'window', return_value=1), \
-                mock.patch('ctypes.WinDLL', create=True), mock.patch.object(prop_fixture.time, 'sleep'), mock.patch.object(prop_fixture, 'clock', side_effect=[104.4, 105.1]):
+                mock.patch('ctypes.WinDLL', create=True), mock.patch.object(prop_fixture.time, 'sleep'), mock.patch.object(prop_fixture, 'clock', side_effect=[104.4, 105.1]),                 mock.patch.object(prop_fixture, 'covered', return_value=None):
             self.assertEqual(prop_fixture.grab(1, 'shot.png'), ('shot.png', 105.1))
+        # A window left over the client's is what the grab reads: Happenstance's checks filed 79 pictures of the desktop
+        # app as their props (2026-12-04). The client is put on top before each grab, and a covered one is refused.
+        own = (7, (100, 100, 1700, 1000))
+        self.assertIsNone(prop_fixture.covered(1, probe=lambda x, y: 7, own=own))
+        self.assertEqual(prop_fixture.covered(1, probe=lambda x, y: 9 if x > 900 else 7, own=own), '9')
+        with mock.patch.object(prop_fixture.client, 'capture', return_value='shot.png'), mock.patch.object(prop_fixture, 'uncover') as raised,                 mock.patch.object(prop_fixture, 'covered', return_value='Claude'), self.assertRaisesRegex(ValueError, 'covers the client'):
+            prop_fixture.grab(1, 'shot.png')
+        raised.assert_called_once_with(1)
+        # A client that opened behind the program in use drew nothing: a second run filed plain white windows.
+        from PIL import Image
+        with tempfile.TemporaryDirectory() as scratch:
+            white = Path(scratch) / 'white.png'; Image.new('RGB', (160, 90), (255, 255, 255)).save(white)
+            drawn = Path(scratch) / 'drawn.png'; picture = Image.new('RGB', (160, 90), (20, 30, 40)); picture.paste((200, 180, 90), (40, 20, 120, 70)); picture.save(drawn)
+            self.assertTrue(prop_fixture.blank(white)); self.assertFalse(prop_fixture.blank(drawn)); self.assertFalse(prop_fixture.blank('shot.png'))
+            with mock.patch.object(prop_fixture.client, 'capture', return_value=white), mock.patch.object(prop_fixture, 'uncover'),                     mock.patch.object(prop_fixture, 'covered', return_value=None), self.assertRaisesRegex(ValueError, 'one flat colour'):
+                prop_fixture.grab(1, white)
         self.assertIsNone(prop_fixture.late(86399, 3.0, 6.0)); self.assertIsNone(prop_fixture.late(None, 500.0, 6.0))  # past midnight; no stamp
         with tempfile.TemporaryDirectory() as scratch:
             user = Path(scratch) / 'user'; (user / 'logs').mkdir(parents=True); captures = Path(scratch) / 'captures'; captures.mkdir()

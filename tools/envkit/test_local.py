@@ -64,6 +64,15 @@ class GraphTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'triangle target'):
             local.compile_local('envkit-local/t/reference.png', 7, 250000, 'envkit-local/t')
 
+    def test_the_fine_remesh_grid_is_taken_only_with_enough_triangles(self):
+        fine = local.compile_local('envkit-local/t/reference.png', 7, local.FINE_TRIANGLES, 'envkit-local/t', remesh=local.REMESH_FINE)
+        self.assertEqual([node['inputs']['resolution'] for node in fine.values() if node['class_type'] == 'RemeshMesh'], [local.REMESH_FINE])
+        self.assertEqual([node['inputs']['resolution'] for node in self.graph.values() if node['class_type'] == 'RemeshMesh'], [local.REMESH])
+        with self.assertRaisesRegex(ValueError, 'remesh grid'):
+            local.compile_local('envkit-local/t/reference.png', 7, local.FINE_TRIANGLES - 1, 'envkit-local/t', remesh=local.REMESH_FINE)
+        with self.assertRaisesRegex(ValueError, 'remesh grid'):
+            local.compile_local('envkit-local/t/reference.png', 7, 40000, 'envkit-local/t', remesh=512)
+
 
 @unittest.skipUnless(IMAGING, 'needs Pillow and numpy')
 class MatteTests(unittest.TestCase):

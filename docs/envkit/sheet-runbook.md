@@ -492,6 +492,33 @@ spacing alone: `envkit onboard layout --set <set file>` writes it again as the k
   Each local job now records the shared thin-wall check in its record (`walls`, from `tools/thin_walls.py`): read
   its `warnings` before taking the prop. A wire-framed chair at 3,000 triangles was warned of on all three measures
   (walls 0.39 of an edge); such a prop wants more triangles or Meshy.
+- **A locally generated prop's small parts are rounded into blobs** (Happenstance's back bar, 2026-12-04: bottles
+  as lumps at 6,000, 12,000 and 40,000 triangles; user: "some of them may need higher poly remesh"). The coarse grid
+  does it, not the count. Make it again with `local.make(..., remesh=local.REMESH_FINE)` (384) and
+  `local.FINE_TRIANGLES` (12,000) or more, which the job refuses below. Read `walls` afterwards: foliage, a bottle
+  stand and a table with chairs were still warned of on the fine grid; look at those in the client before taking them.
+- **A locally generated prop is a deep slab, or has a cabinet behind it** (Happenstance's straight bar, bollard and
+  ceiling vent, 2026-12-04: four attempts each, every seed the same). Its reference was drawn face-on, and the
+  generator invents the depth one flat face does not show. Before generating, look at every reference for a second
+  face (a top, an end): where there is none, add a view to the asset's `notes` ("from a little above", "three-quarter
+  from the front") and draw it again. A new seed does not help. A prop drawn from below (a pendant lamp, a ceiling
+  vent) comes back tilted or standing on edge and the converter cannot lay it flat: draw it level from the side, or
+  leave it for Meshy.
+- **A locally generated prop looks torn or see-through in `envkit view`'s square-on pictures** (the same sheet's
+  barrier, bar corner and meeting table, remade for nothing). At 300-500 pixels a metre the picture's texels beat
+  against the screen and draw a mesh over the model. Judge a model from `--eye` views, and use the square-on ones
+  with a grid only to measure.
+- **A client check's captures show another program, not the game** (Happenstance, 2026-12-04: seven checks, 79
+  pictures of the desktop app, which had been left in front of the client). The grab reads the screen where the
+  client's window is. `prop_fixture.grab` now puts the client above the other windows before each grab, without
+  taking the focus (`uncover`), and refuses a capture while another window lies over it (`covered`). The run after
+  that filed plain white windows: the client had opened behind the program in use and drew nothing, though its log
+  counted the shots. A capture of one flat colour is refused too (`blank`). Open the first capture of every check
+  before reading its report, and run client checks when nobody is working at the machine.
+- **A cut meant for a stray part takes a piece of the prop** (the same sheet's slot machine and sconce: three tries
+  each by eye). Measure the stray part first, square-on from two sides at 700 pixels a metre with `:0.1` grid, on a
+  scratch set without the cut, then state the `clear` box. A part fused to the prop (a booth's table on its seat) has
+  no skin under it and leaves a hole: draw the reference again without it.
 - **A locally generated prop has scraps floating beside it, or white unpainted patches** (Happenstance's round café
   table and cocktail table, 2026-12-04: 4 and 2 pieces, white streaks on the pedestal). The job's `walls` record
   counts `pieces` and warns of more than one. The cause was the cut-out: specks of background left at the picture's

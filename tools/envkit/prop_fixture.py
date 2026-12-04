@@ -163,12 +163,69 @@ def grab(pid, path):
     is using the machine) cannot be grabbed, so it is shown, without taking the focus, and grabbed again: the time is
     the second grab's, since the wait before it can carry the grab past its shot (review, 2026-11-14)."""
     try:
-        began = clock(); return client.capture(pid, path), began
+        uncover(pid); began = clock(); saved = client.capture(pid, path)
     except OSError:
         import ctypes
         ctypes.WinDLL('user32').ShowWindow(ctypes.c_void_p(client.window(pid)), 4)  # SW_SHOWNOACTIVATE
         time.sleep(0.7)
-        began = clock(); return client.capture(pid, path), began
+        uncover(pid); began = clock(); saved = client.capture(pid, path)
+    hidden = covered(pid)
+    require(not hidden, f'Another window covers the client ({hidden}): the capture shows that window, not the game. Move it off the client and run the check again')
+    require(not blank(saved), f'The capture is one flat colour: the client is drawing nothing ({saved}). It was seen with someone working in another program, the client never in front. Run the check again when the client can take the screen')
+    return saved, began
+
+
+def blank(path):
+    """Whether the picture at `path` is one flat colour: a client that opened behind the program in use drew nothing,
+    and a second run of the Happenstance checks filed plain white windows (2026-12-04). A path that is no picture (a
+    test's stand-in) is not judged."""
+    if not Path(str(path)).is_file():
+        return False
+    from PIL import Image
+    try:
+        with Image.open(path) as picture:
+            return all(high - low <= 6 for low, high in picture.convert('RGB').resize((64, 36)).getextrema())
+    except OSError:  # not a picture (a test's stand-in): not judged
+        return False
+
+
+def uncover(pid):
+    """Put the client window above the others without giving it the focus. The grab reads the screen where the window
+    is: with the desktop app left in front of it, seven Happenstance checks filed 79 pictures of that app as their
+    props (2026-12-04)."""
+    import ctypes
+    handle = client.window(pid)
+    if handle is not None:
+        user32 = ctypes.WinDLL('user32'); user32.SetWindowPos.argtypes = (ctypes.c_void_p, ctypes.c_void_p, ctypes.c_int, ctypes.c_int, ctypes.c_int, ctypes.c_int, ctypes.c_uint)
+        user32.SetWindowPos(handle, ctypes.c_void_p(-1), 0, 0, 0, 0, 0x0001 | 0x0002 | 0x0010)  # HWND_TOPMOST; SWP_NOSIZE | SWP_NOMOVE | SWP_NOACTIVATE
+
+
+def covered(pid, probe=None, own=None):
+    """The title of a window that lies over the client's, found at five points of it, or None. `probe` (x, y -> a
+    top-level handle) and `own` ((handle, (left, top, right, bottom))) stand in for the system in tests."""
+    import ctypes
+    from ctypes import wintypes
+    user32 = ctypes.WinDLL('user32') if probe is None or own is None else None
+    if own is None:
+        handle = client.window(pid)
+        if handle is None:
+            return None
+        rect = wintypes.RECT(); user32.GetWindowRect.argtypes = (wintypes.HWND, ctypes.POINTER(wintypes.RECT)); user32.GetWindowRect(handle, ctypes.byref(rect))
+        own = (handle, (rect.left, rect.top, rect.right, rect.bottom))
+    handle, (left, top, right, bottom) = own
+    if probe is None:
+        user32.WindowFromPoint.argtypes = (wintypes.POINT,); user32.WindowFromPoint.restype = wintypes.HWND
+        user32.GetAncestor.argtypes = (wintypes.HWND, ctypes.c_uint); user32.GetAncestor.restype = wintypes.HWND
+        probe = lambda x, y: user32.GetAncestor(user32.WindowFromPoint(wintypes.POINT(x, y)), 2)  # GA_ROOT
+    for u, v in ((0.5, 0.5), (0.25, 0.3), (0.75, 0.3), (0.25, 0.75), (0.75, 0.75)):
+        over = probe(int(left + (right - left) * u), int(top + (bottom - top) * v))
+        if over and over != handle:
+            if user32 is None:
+                return str(over)
+            user32.GetWindowTextW.argtypes = (wintypes.HWND, wintypes.LPWSTR, ctypes.c_int)
+            title = ctypes.create_unicode_buffer(200); user32.GetWindowTextW(over, title, 200)
+            return title.value or 'an untitled window'
+    return None
 
 
 def capture(pid, path):

@@ -19,6 +19,7 @@ MOGE = 'moge_2_vitl_normal_fp16.safetensors'
 MAPS = ('base_color', 'metallic', 'roughness', 'normal')
 MASTER_TRIANGLES = 200000
 REMESH, REMESH_BAND = 192, 2.0  # the remesh grid and its closing radius in cells (see compile_local)
+REMESH_FINE, FINE_TRIANGLES = 384, 12000  # a finer grid for props whose small parts matter, and the fewest triangles it is cut to (see compile_local)
 
 
 def subject(image, tolerance=18):
@@ -93,8 +94,11 @@ def matte(source, target, tolerance=18):
     return target
 
 
-def compile_local(image, seed, triangles, prefix, *, texture=2048, shape_resolution=1024):
-    """The whole job as an API graph. `image` is a staged RGBA reference; outputs go under `prefix`."""
+def compile_local(image, seed, triangles, prefix, *, texture=2048, shape_resolution=1024, remesh=REMESH):
+    """The whole job as an API graph. `image` is a staged RGBA reference; outputs go under `prefix`. `remesh` is the
+    remesh grid: REMESH, or REMESH_FINE for a prop of small parts cut to FINE_TRIANGLES or more."""
+    require(remesh == REMESH or (remesh == REMESH_FINE and type(triangles) is int and triangles >= FINE_TRIANGLES),
+            f'The remesh grid is {REMESH}, or {REMESH_FINE} for a model of {FINE_TRIANGLES} triangles or more: on the fine grid a lower count tears thin walls')
     require(type(seed) is int and 0 <= seed < 2 ** 63 and type(triangles) is int and 200 <= triangles <= 100000, 'A seed and a triangle target (200-100000) are required')
     link = lambda node, slot=0: [node, slot]
     sampler = lambda model, cond, latent, steps, cfg, scheduler, offset: {'class_type': 'KSampler', 'inputs': {
@@ -138,7 +142,11 @@ def compile_local(image, seed, triangles, prefix, *, texture=2048, shape_resolut
         # the 15,000-triangle model, and the cut crossed the two skins: 574 edges shared by three faces or more, a
         # fifth of the normals against their faces, the rim and struts in tatters. At REMESH with a closing radius of
         # REMESH_BAND cells the walls are thicker than the edges are long, and the same cut left 4 such edges.
-        '50': node('RemeshMesh', mesh=link('33'), resolution=REMESH, sign_mode='solid', band=REMESH_BAND, project_back=0, fix_poles=False, smooth_iters=0,
+        # The coarse grid also rounds small parts off: Happenstance's back bar kept blobs for bottles at 6,000,
+        # 12,000 and 40,000 triangles on it, and got bottles at 40,000 on REMESH_FINE with no wall warning (user,
+        # 2026-12-04: "some of them may need higher poly remesh"). Thin foliage and chair legs were still warned of
+        # there, so the fine grid is asked for by prop, with FINE_TRIANGLES or more, and its `walls` are read.
+        '50': node('RemeshMesh', mesh=link('33'), resolution=remesh, sign_mode='solid', band=REMESH_BAND, project_back=0, fix_poles=False, smooth_iters=0,
                    drop_small_components=0.01, precluster_max_verts=20000000, **{'sign_mode.fill': 20.0, 'sign_mode.qef': True}),
         '51': node('DecimateMesh', mesh=link('50'), target_face_count=triangles, placement_mode='qem',
                    **{'placement_mode.line_quadric_weight': 1.0, 'placement_mode.feature_edge_quadric_weight': 5.0,
@@ -169,7 +177,7 @@ def walls(model):
     return found
 
 
-def make(client, local, name, reference, seed, triangles, output, *, texture=2048, deadline=3600):
+def make(client, local, name, reference, seed, triangles, output, *, texture=2048, deadline=3600, remesh=REMESH):
     """Run one prop on the bound ComfyUI and copy its model and maps into a fresh `output` folder, named as a Meshy
     download is (`model.glb`, `texture_0_<map>.png`). A busy server is left alone.
 
@@ -187,8 +195,8 @@ def make(client, local, name, reference, seed, triangles, output, *, texture=204
     token = uuid.uuid4().hex; prefix = f'{SUBFOLDER}/{token}'
     staged = Path(local['comfyInput']) / SUBFOLDER / token / 'reference.png'
     matte(reference, staged)
-    graph = compile_local(f'{SUBFOLDER}/{token}/reference.png', seed, triangles, prefix, texture=texture)
-    record = {'asset': name, 'seed': seed, 'triangles': triangles, 'token': token, 'graph': graph}
+    graph = compile_local(f'{SUBFOLDER}/{token}/reference.png', seed, triangles, prefix, texture=texture, remesh=remesh)
+    record = {'asset': name, 'seed': seed, 'triangles': triangles, 'remesh': remesh, 'token': token, 'graph': graph}
     try:
         try:
             design.dispatch(client, graph, token, record, deadline=deadline, local=local)
