@@ -719,6 +719,10 @@ D1, the chest print proof on the Street Casual T-shirt.
 the mechanism and the first prints' art; the shoulder logo takes the same cut-out (user, "fix the logo").
 The stock `fslit` is enough (run 8). The logo strip is now cut out of its pictures' dark ground and brassard 1000 was
 drawn again on all 20 bodies with a transparent badge, published with the strip by `logos --badge`.
+2026-12-04, stop 4: the user approved the mechanism. A print is a transparent badge on its own material,
+`srn_print`, with a 32-bit strip `srn_prints` and the value `PrintCell`. SR_NWN sets that value per wearer beside
+the shoulder logo, and the stock `fslit` draws it. The art for the first prints is still to be chosen. Next: that
+choice, then D3, `street-tee-male` and `-female`.
 
 State: brief rewritten without the jacket and sealed as `street-casual-male/reference-v3`; one Qwen image,
 `run-1/image-0.png`, seed 20261126. `reference-v2` keeps the image with the jacket, `reference-v1` the first
