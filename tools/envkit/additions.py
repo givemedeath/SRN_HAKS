@@ -275,7 +275,7 @@ def command_withdraw(args):
         require(len(entries) == 1 and entries[0]['row'] == row, f'{name} is not in the catalog at row {row}: the table and the catalog disagree (envkit packed)')
         require(entries[0].get('pack', args.pack) == args.pack, f'{name} is in {entries[0].get("pack")} in the catalog, not {args.pack}: name its pack with --pack')
         data['placeables'] = [{**entry, 'row': moved.get(entry['model'], entry['row'])} for entry in data['placeables'] if entry['model'] != name]
-    written = game_bytes(text, table.name)
+    written = game_bytes(text, table.name); data = catalog.checked(data)  # before the first write: a catalog refused after the table was written would leave the two apart
     others = set(models) | {entry['model'] for entry in data['placeables']} | {model.lower() for group in data['tileGroups'] for model in group.get('models', [])}
     gone = sorted(path for path in pack.iterdir() if path.is_file() and any(_owned(path.stem.lower(), name, others) for name in args.model))
     # A names file that still lists a withdrawn blueprint fails its kit's tests (tilekit.test_names): said here, changed by hand.
@@ -288,7 +288,7 @@ def command_withdraw(args):
     require(not lost, 'The blueprints of these moved rows are missing, so they could not be given their new rows: ' + ', '.join(lost))
     with tempfile.TemporaryDirectory() as scratch:
         read, write = _gff(scratch) if foreign else (None, None); again = {path: read(path) for path in foreign}  # all read before the first write
-        table.write_bytes(written); catalog.save(record, catalog.checked(data))
+        table.write_bytes(written); catalog.save(record, data)
         for path in gone:
             path.unlink()
         for path, document in again.items():
@@ -331,8 +331,11 @@ def packed(models, source, text, data, pack, *, read=None, palette=None, built=N
             if not sheet.is_file():
                 wrong.append(f'{name}: no blueprint in {pack.name}')
             elif read is not None:
-                document = read(sheet); stated = (document['Appearance']['value'], document['TemplateResRef']['value'], document['PaletteID']['value'])
-                if stated != (row[0], name, said['category']):
+                try:  # a blueprint that cannot be read is one thing wrong, and the rest are still checked
+                    document = read(sheet); stated = (document['Appearance']['value'], document['TemplateResRef']['value'], document['PaletteID']['value'])
+                except (ValueError, KeyError, TypeError) as failure:
+                    wrong.append(f'{name}: its blueprint could not be read ({failure})'); stated = None
+                if stated is not None and stated != (row[0], name, said['category']):
                     wrong.append(f'{name}: its blueprint states row, name and category {stated}, not {(row[0], name, said["category"])}')
             if palette is not None and palette.get(name) != said['category']:
                 wrong.append(f'{name}: the palette lists it under {palette.get(name)}, not {said["category"]}')
@@ -370,7 +373,7 @@ def command_packed(args):
         wrong = packed(models, origin['source'], table.read_bytes().decode('cp1252'), data, pack, read=read,
                        palette=blueprints.listing(read(shelf)) if listed else None, built=args.built, home=lambda path: _home(args, path))
     if not listed:  # no palette read is no palette checked: never a pass
-        wrong.append(f'the standard palette is not at {shelf.relative_to(repo).as_posix()}, so no place in it was checked (--palette-pack)')
+        wrong.append(f'the standard palette is not at {Path(args.palette_pack, blueprints.PALETTE).as_posix()}, so no place in it was checked (--palette-pack)')
     placed = sum(1 for model in models.values() if model.get('placeable'))
     print(json.dumps({'models': placed, 'problems': wrong}, indent=1), flush=True)
     require(not wrong, f'{len(wrong)} things are wrong with the packed props of {Path(args.models).name}')

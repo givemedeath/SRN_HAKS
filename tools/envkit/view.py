@@ -194,9 +194,13 @@ NEAR = 0.05  # metres in front of the eye at which a face is cut
 def around(low, high):
     """Five eyes about a model that fills the box `low` to `high` (metres, as it will stand): from the front left and
     right, from behind, from above and from below, each looking at its middle from a distance set by its longest
-    side. What a locally generated prop is judged from: square on, its picture's texels beat against the screen and
-    draw a mesh over it (Happenstance, 2026-12-04)."""
-    low, high = np.asarray(low, float), np.asarray(high, float); reach = float((high - low).max()); middle = (low + high) / 2
+    side, and never nearer than holds the whole box in the picture (a crate's corner to corner is 1.7 of its side). What
+    a locally generated prop is judged from: square on, its picture's texels beat against the screen and draw a mesh
+    over it (Happenstance, 2026-12-04)."""
+    low, high = np.asarray(low, float), np.asarray(high, float); middle = (low + high) / 2
+    # The nearest eye stands 1.65 reaches off once it is held above the ground; the ball about the box fills the upright
+    # field (38 degrees) from 3.07 of its radius, and a tenth is left as a margin.
+    reach = max(float((high - low).max()), float(np.linalg.norm(high - low)) / 2 * 3.4 / 1.65)
     places = (('front-left', (1.0, 1.5, 0.7)), ('front-right', (-1.0, 1.5, 0.7)), ('back', (1.0, -1.5, 0.7)), ('above', (0.3, 0.6, 1.8)), ('below', (-0.4, 1.6, -0.5)))
     return [(label, np.array([middle[0] + x * reach, middle[1] + y * reach, max(middle[2] + z * reach, 0.15)]), middle.copy(), 38.0, 14.0 + reach) for label, (x, y, z) in places]
 

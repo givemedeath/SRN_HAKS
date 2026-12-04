@@ -273,6 +273,11 @@ class WithdrawTests(unittest.TestCase):
             self.assertEqual(wrong, ["ek_a: the palette lists it under None, not 215", "ek_b: the catalog says label [envkit]Shop, Other, not [envkit]Shop, B", 'ek_c: no model in props',
                                      "ek_c: its blueprint states row, name and category (11, 'ek_c', 215), not (10, 'ek_c', 215)", 'ek_z: listed in the palette and not catalogued',
                                      "ek_gone_n.dds: a file in props that is no known model's"])
+            def torn(path):  # a blueprint that cannot be read is one thing wrong, and the rest are still checked
+                if Path(path).name == 'ek_a.utp':
+                    raise ValueError('ek_a.utp could not be read')
+                return sheets[Path(path).name]
+            read = torn; self.assertIn('ek_a: its blueprint could not be read (ek_a.utp could not be read)', check()); self.assertEqual(len(check()), len(wrong) + 1)
             self.given('a', 'c'); models = convert.load_models(repo / 'sets' / 'shop.json')
             self.assertIn('ek_b: catalogued from this set (row 9) and not in it', check())
 

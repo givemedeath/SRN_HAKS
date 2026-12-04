@@ -193,6 +193,8 @@ class ViewTests(unittest.TestCase):
         told = [json.loads(call.args[0]) for call in said.call_args_list]
         self.assertEqual([(Path(one['source']).name, one['bounds'][1][2]) for one in told[:2]], [('wall', 3.0), ('blue', 1.5)]); self.assertEqual(told[2]['models'], 2)
         self.assertEqual(sorted(path.name for path in (self.root / 'raw2').iterdir()), ['all.png', 'blue-side0.png', 'wall-side0.png'])
+        with self.assertRaisesRegex(ValueError, '--closeup draws a model of a game set'):  # never passed over: the page would hold square-on views a model to a row
+            command.command_view(Namespace(**{**asked, 'model': ['0'], 'lit': False, 'closeup': True}))
         with self.assertRaisesRegex(ValueError, '--grid is for --eye views'):
             command.command_view(Namespace(**{**asked, 'models': 'set.json', 'source': [], 'height': [], 'root': 'root', 'model': ['ek_wall'], 'lit': False, 'grid': 0.5}))
 
@@ -206,7 +208,14 @@ class CloseUpTests(unittest.TestCase):
             self.assertGreater(np.linalg.norm(at - target), 2.0)  # its longest side away at least
         self.assertGreater(eyes[0][1][1], 0); self.assertLess(eyes[2][1][1], 0)  # the kit's front is +y: the first from in front, the third from behind
         small = view.around([0.0, 0.0, 2.0], [0.2, 0.1, 2.3])  # a wall lamp at its height: the eyes come in with it
-        self.assertLess(np.linalg.norm(small[0][1] - small[0][2]), 0.7)
+        self.assertLess(np.linalg.norm(small[0][1] - small[0][2]), 0.8)
+        # A crate, as deep and tall as it is wide, and a long bar: every corner is inside each eye's upright field.
+        for low, high in (([0.0, 0.0, 0.0], [1.0, 1.0, 1.0]), ([-2.0, -0.3, 0.0], [2.0, 0.3, 1.1]), ([0.0, 0.0, 0.0], [0.4, 0.4, 2.4])):
+            corners = np.array([[x, y, z] for x in (low[0], high[0]) for y in (low[1], high[1]) for z in (low[2], high[2])])
+            for label, at, target, fov, reach in view.around(low, high):
+                ahead = (target - at) / np.linalg.norm(target - at); rel = corners - at
+                angles = np.degrees(np.arccos((rel @ ahead) / np.linalg.norm(rel, axis=1)))
+                self.assertLess(angles.max(), fov / 2, (label, low, high)); self.assertGreater(reach, np.linalg.norm(rel, axis=1).max())
 
 
 if __name__ == '__main__':

@@ -206,7 +206,8 @@ class RunTests(unittest.TestCase):
             output.mkdir(parents=True)
             return {'state': 'complete', 'walls': {'faces': 2990, 'pieces': 2, 'warnings': ['2 separate pieces']}, 'cutOut': {'warnings': ['a pale part']}}
         jobs = [('keg', 12000), ('stool', 12000), ('stool-high', 15000)]; self.busy = False
-        run = lambda **said: local.run('client', {}, jobs, self.references, self.root / 'local', 'l1', prefix='hs-', say=lines.append, **said)
+        bound = {'comfyInput': 'in', 'comfyOutput': 'out'}
+        run = lambda **said: local.run('client', bound, jobs, self.references, self.root / 'local', 'l1', prefix='hs-', say=lines.append, **said)
         with mock.patch.object(local, 'make', make):
             with self.assertRaisesRegex(ValueError, 'ComfyUI refused the job'):  # the first failure stops the run
                 run()
@@ -216,21 +217,29 @@ class RunTests(unittest.TestCase):
             told = [json.loads(line) for line in lines]
             self.assertEqual([(one['asset'], one['state']) for one in told], [('keg', 'kept'), ('stool', 'failed'), ('stool-high', 'complete')])  # the keg was made by the run before
             self.assertEqual((told[2]['faces'], told[2]['warnings']), (2990, ['2 separate pieces', 'a pale part']))
+            # A kept prop is not made again whatever is asked now: its line says where its record differs, and its reference is not looked for.
+            self.assertNotIn('differs', told[0]); (self.references / 'keg-s202-b0.png').write_bytes(b'png'); lines.clear(); calls.clear()
+            (self.root / 'local' / 'hs-keg-l1.json').write_text(json.dumps({'triangles': 3000, 'remesh': local.REMESH, 'seed': 7}), encoding='utf-8')
+            self.assertEqual(run(keep_going=True, fine=True, seed=7), ['stool'])
+            self.assertEqual(json.loads(lines[0])['differs'], {'triangles': [3000, 12000], 'remesh': [local.REMESH, local.REMESH_FINE]})
+            (self.references / 'keg-s202-b0.png').unlink()
+            with self.assertRaisesRegex(ValueError, 'bindings name the ComfyUI folders: comfyOutput missing'):  # before the first job, not after it
+                local.run('client', {'comfyInput': 'in'}, jobs, self.references, self.root / 'local', 'l1', prefix='hs-', say=lines.append)
             self.busy = True; (self.root / 'local' / 'hs-stool-high-l1').rmdir(); calls.clear()
             with self.assertRaisesRegex(ValueError, 'ComfyUI is busy'):  # a busy server stops the run whatever is asked: nothing after it would be sent
                 run(keep_going=True)
             self.assertEqual([call[0] for call in calls], ['stool'])
             with self.assertRaisesRegex(ValueError, 'One reference of lamp'):  # every reference is found before the first job is sent
-                local.run('client', {}, [('keg', 3000), ('lamp', 3000)], self.references, self.root / 'other', 'l1', say=lines.append)
+                local.run('client', bound, [('keg', 3000), ('lamp', 3000)], self.references, self.root / 'other', 'l1', say=lines.append)
             self.assertFalse((self.root / 'other').exists())
             # A count the job would refuse, and a prop named twice, are found before the first job and not five minutes in.
             calls.clear()
             for asked, fine, said in (([('keg', 12000), ('sofa', 6000)], True, 'sofa:6000'), ([('keg', 100)], False, 'keg:100'), ([('keg', 3000), ('keg', 6000)], False, 'named once in a run: keg')):
                 with self.assertRaisesRegex(ValueError, said):
-                    local.run('client', {}, asked, self.references, self.root / 'counts', 'l1', fine=fine, say=lines.append)
+                    local.run('client', bound, asked, self.references, self.root / 'counts', 'l1', fine=fine, say=lines.append)
             self.assertEqual(calls, [])
             with self.assertRaisesRegex(ValueError, 'A run and a prefix'):
-                local.run('client', {}, jobs, self.references, self.root / 'local', 'L 1', say=lines.append)
+                local.run('client', bound, jobs, self.references, self.root / 'local', 'L 1', say=lines.append)
 
     def test_the_command_reaches_its_run_and_refuses_a_prop_the_set_states_the_same(self):
         # Asked for through the command line itself: its first option for the attempt's label was named --run, which

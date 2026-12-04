@@ -302,6 +302,7 @@ def command_view(args):
     drawn = []  # (name, pictures) of each model, for the page
     if args.source:
         require(len(args.height) == len(args.source), 'Each generated model is stood at a height: give a --height in metres for each --source')
+        require(not getattr(args, 'closeup', False), '--closeup draws a model of a game set (--models, --root, --model): a generated model is drawn square on')
         require(not args.lit and not args.root and not args.eye and args.grid is None and len(args.model) <= 1,
                 'A generated model has no set to give it lit boxes: it is drawn from --source, --height and one --model of its sides (0123)')
         _, sides, scale, grid = _views('raw:' + (args.model[0] if args.model else '0'))

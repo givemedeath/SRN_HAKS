@@ -193,7 +193,7 @@ Each prop becomes `<root>/local/<prefix><name>-<attempt>` (`model.glb`, its maps
 set reads by `"source": "local/<prefix><name>-<attempt>"`. The references folder holds one picture of each prop
 (`<name>-s<seed>-b0.png` as `envkit reference` leaves it); two seeds of one prop there are refused. A prop whose
 folder is there is kept, so a run that stopped is taken up by the same command, and a new attempt takes a new
-`--attempt`. A prop is cut to 3,000 triangles unless it names its own count; `--fine` remeshes on the fine grid for
+`--attempt`: a kept prop's line says where it was made otherwise than is asked now (`differs`: count, grid or seed). A prop is cut to 3,000 triangles unless it names its own count; `--fine` remeshes on the fine grid for
 props whose small parts matter and wants 12,000 or more. A prop the set states the `same` as another's is refused
 without `--same`. The shared ComfyUI is used as it stands: a busy server stops the run, and nothing here starts
 or restarts it.

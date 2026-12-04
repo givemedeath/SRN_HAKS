@@ -206,7 +206,8 @@ def wanted(text, triangles):
 def run(client, local, jobs, references, output, run, *, seed=101, prefix='', fine=False, deadline=3600, keep_going=False, say=print):
     """Make several props one after another on the bound ComfyUI: jobs [(name, triangles)], each from its one reference
     in `references` (`chosen`) into `<output>/<prefix><name>-<run>`. A prop whose folder is there is kept and not made
-    again, so a run that stopped is taken up by the same command. Each prop's line is said as it ends: its state, its
+    again, so a run that stopped is taken up by the same command; its line says where its record differs from what
+    is asked now (`differs`: count, grid or seed), and its reference is not looked for. Each prop's line is said as it ends: its state, its
     folder and what its record warns of (`walls`, `cutOut`). A prop that fails stops the run unless `keep_going`;
     a busy server always does, since nothing after it would be submitted either. Returns the names not made."""
     import json
@@ -217,11 +218,17 @@ def run(client, local, jobs, references, output, run, *, seed=101, prefix='', fi
     require(jobs and not twice, 'Each prop is named once in a run: ' + ', '.join(twice))
     few = [f'{name}:{triangles}' for name, triangles in jobs if not 200 <= triangles <= 100000 or (fine and triangles < FINE_TRIANGLES)]
     require(not few, f'A prop is cut to 200-100000 triangles, and to {FINE_TRIANGLES} or more on the fine grid: ' + ', '.join(few))
-    pictures = {name: chosen(references, name) for name, _ in jobs}  # every reference found before the first job is sent
+    absent = [key for key in ('comfyInput', 'comfyOutput') if not local.get(key)]
+    require(not absent, 'The bindings name the ComfyUI folders: ' + ', '.join(absent) + ' missing')
+    folders = {name: Path(output) / f'{prefix}{name}-{run}' for name, _ in jobs}
+    pictures = {name: chosen(references, name) for name, _ in jobs if not folders[name].exists()}  # every reference still needed, found before the first job is sent
     for name, triangles in jobs:
-        folder = Path(output) / f'{prefix}{name}-{run}'
+        folder = folders[name]
         if folder.exists():
-            say(json.dumps({'asset': name, 'state': 'kept', 'folder': str(folder)})); continue
+            asked = {'triangles': triangles, 'remesh': remesh, 'seed': seed}; receipt = folder.parent / (folder.name + '.json')
+            made = json.loads(receipt.read_text(encoding='utf-8')) if receipt.is_file() else {}
+            differs = {key: [made[key], value] for key, value in asked.items() if key in made and made[key] != value}  # [as made, as asked]: kept all the same, and said
+            say(json.dumps({'asset': name, 'state': 'kept', 'folder': str(folder), **({'differs': differs} if differs else {})})); continue
         try:
             record = make(client, local, name, pictures[name], seed, triangles, folder, deadline=deadline, remesh=remesh)
         except Exception as failure:
