@@ -1559,12 +1559,13 @@
       "sourceResource": "wbwxh_t_015.mdl",
       "approvedSourceSha256": "e063d37959ee12d7a6ec20314f4c8f28a079835b0e8a3e12ea0eddd6bfa2bbdb",
       "path": "srn_weapon/wbwxh_t_015.mdl",
-      "sha256": "475542d7f170f637baa9da034715352b88526dc2f9d6256bc63cd46b1b0abad0",
-      "bytes": 1194292,
+      "sha256": "b410b2f39452d5458b32701f7f941d9ed402f6304d6e77d015048ff4495248e1",
+      "bytes": 1365292,
       "resourceType": 2002,
       "preEffectsSha256": "e063d37959ee12d7a6ec20314f4c8f28a079835b0e8a3e12ea0eddd6bfa2bbdb",
       "firearmEffects": "docs/items/firearm-fx-pilot.md (muzzle flash and casing emitters with their detonate clips, user request 2026-11-07)",
-      "firearmBursts": "docs/items/firearm-fx-pilot.md (detonate clips for the burst and single-shot clips, contract 1.9.0, user request 2026-12-01)"
+      "firearmBursts": "docs/items/firearm-fx-pilot.md (detonate clips for the burst and single-shot clips, contract 1.9.0, user request 2026-12-01)",
+      "firearmSmgClips": "docs/items/firearm-fx-pilot.md (fire_smgs, fire_smgb and fire_smgt detonate clips for SR_NWN's base-6 SMGs on parts 15/15/15, EA23 sitting r1, 2026-12-03)"
     },
     {
       "item": "sr4-crossbows-heavy-6abe18c0e6",

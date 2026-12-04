@@ -30,7 +30,7 @@ Nothing plays these resources yet. SRN_HAKS supplies them, and SR_NWN owns the f
 |---|---|---|
 | `srn_body` | `a_ba_custom.mdl` | Overrides the installed model: stock clips unchanged, 320 clips added, parent still `a_ba_casts` |
 | `srn_body` | `a_ba_non_combat.mdl` | New in 1.5.0. Overrides the installed model: `xbowr` keeps its nodes but has no keys; every other clip is stock |
-| `srn_weapon` | `wbwsl_b_051`, `wbwsl_b_052`, `wbwsl_b_065`, `wbwsl_m_023`, `wbwxh_t_015` | New in 1.5.0: muzzle flash and casing emitters with their clips (Colt L36 both colours, Ares Predator IV, Ingram, AK-98). 1.9.0 adds the burst clips |
+| `srn_weapon` | `wbwsl_b_051`, `wbwsl_b_052`, `wbwsl_b_065`, `wbwsl_m_023`, `wbwxh_t_015` | New in 1.5.0: muzzle flash and casing emitters with their clips (Colt L36 both colours, Ares Predator IV, Ingram, AK-98). 1.9.0 adds the burst clips. Since 2026-12-03 `wbwxh_t_015` also carries `fire_smgs`, `fire_smgb` and `fire_smgt`, for SR's SMGs on base 6 |
 | `srn_weapon` | `wbwsl_b_076`, `wbwsl_b_077`, `wbwsl_m_038`, `wbwxh_t_017`, `wbwxh_t_018` | Firearm wave 1 (Fichetti, Pulsar, MP-5 TX, AK-97, Defiance), published with effects. 1.9.0 adds the burst clips to all but the Defiance |
 | `srn_weapon` | `srnfx_casing.tga` | New in 1.5.0: tumbling casing sheet |
 | `srn_weapon` | `srn_noprj.mdl`, an invisible projectile model (one dummy node) | Added 2026-12-01 for `ammunitiontypes.2da` firearm rows, see [No projectile models](#no-projectile-models) |
@@ -162,6 +162,11 @@ with no clip for the name the body plays keeps looping its last clip, effects an
 | `fire_dpst` | Right gun 0.5 s, left gun 0.73 s |
 | `fire_dsmg` | 0.14, 0.34, 0.5, 0.68 and 0.85 s |
 
+- **SR's SMGs on base 6** (Uzi IV, HK-227X, parts 15/15/15) play the AK-98 top part `wbwxh_t_015`, which since
+  2026-12-03 carries `fire_smgs`, `fire_smgb` and `fire_smgt` with the times above (1, 3 and 10 detonates), beside its
+  rifle clips (`firearm_fx_pilot.EXTRA_CLIPS`). Before that it had only the rifle clips, so SMG shots fired no flash
+  or casing (EA23 sitting r1). The `b` and `m` 015 parts have no emitters and no clips. No name changed.
+  `python tools/itemkit/firearm_clip_coverage.py` checks every SR firearm's mapped fire names against its parts.
 - Only the ten effect guns in the Packs table have effects. A new firearm needs them added with
   `tools/itemkit/firearm_fx_pilot.py` (its `GUNS` and `PORTS`), then `--ship`; `refreshed_gun` brings a gun built
   elsewhere up to the current clip plan.
@@ -228,10 +233,19 @@ Firearm reloads are silent by user decision on 2026-11-07, so don't add a reload
 
 Added 2026-12-01 by `tools/itemkit/burst_sounds.py`, which builds them from the single shots above. Each is the
 single shot repeated at the round times of its burst clip, so rounds line up with the clip's kicks and muzzle flashes
-when the sound starts with the first round. Each round after the first gets a small pitch and level change, every
-round but the last fades in 8 ms as the next one fires, and only the last keeps the full echo. Same format as the
-singles: 22,050 Hz, 8-bit, mono. `python tools/itemkit/burst_sounds.py --check` confirms the shipped files match a
-rebuild.
+when the sound starts with the first round. Each round after the first gets a small pitch and level change. Same
+format as the singles: 22,050 Hz, 8-bit, mono. `python tools/itemkit/burst_sounds.py --check` confirms the shipped
+files match a rebuild.
+
+Rebuilt 2026-12-03 (EA23 sitting r1: rounds ran together and a burst sounded like one long shot). The single shots
+stay near full scale for about 200 ms, so cutting each round only as the next fired left no dip. Now every round but
+the last keeps 12 ms at full level (through the shot's own peak for the suppressed shots, about 27 ms), fades over
+the next part of its slot and is silent for the last 35% of the burst's closest spacing (60 ms apart: 12 ms held,
+27 ms fade, 21 ms silent). The last round keeps its full echo. Names, round
+times, lengths and format are unchanged. `python tools/itemkit/burst_sounds.py --envelope` checks that each file has
+one onset per round (4 ms RMS, onsets at half the peak, at least 30 ms apart, up to 30 ms or the round's hold after the last round) with a
+dip of at least 40% below the neighbouring rounds' peaks; every file dips to silence. How they sound in the client is
+still a person's call.
 
 | Resref | Single shot | Clip | Rounds | Length |
 |---|---|---|---|---:|

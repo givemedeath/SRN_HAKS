@@ -2,6 +2,7 @@ from pathlib import Path
 import re
 import unittest
 
+from tools.itemkit import combat_clip_pilot as pilot
 from tools.itemkit import firearm_fx_pilot as fx
 
 GUN = '''newmodel wbwsl_b_051
@@ -183,6 +184,13 @@ class TaggedGun(unittest.TestCase):
         text = 'x\n' + clip.format('fire_rfl_hm') + clip.format('srp_xbowr_still') + clip.format('fire_rfla_hm') + 'donemodel a_ba_custom\n'
         kept = fx.TEST_CLIP.sub('', text)
         self.assertEqual(re.findall(r'(?m)^newanim (\S+)', kept), ['fire_rfl_hm', 'fire_rfla_hm'])
+
+    def test_the_ak_part_also_plays_the_smg_clips_sr_maps_for_base_6(self):
+        plain = {code for code, _, _ in fx.effect_clips('fire_rfl')}
+        ak = {code: times for code, times, _ in fx.effect_clips('fire_rfl', root='wbwxh_t_015')}
+        self.assertEqual(set(ak) - plain, {'fire_smgs', 'fire_smgb', 'fire_smgt'})
+        self.assertEqual([len(ak[c]) for c in ('fire_smgs', 'fire_smgb', 'fire_smgt')], [1, 3, 10])
+        self.assertEqual(tuple(ak['fire_smgb']), pilot.BURSTS['fire_smgb']['kicks'])
 
     def test_a_gun_with_clips_is_refused(self):
         with self.assertRaisesRegex(ValueError, 'Unexpected gun shape'):

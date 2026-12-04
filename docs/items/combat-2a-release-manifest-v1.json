@@ -10,7 +10,7 @@
     "projectileTarget": "sling (SR_NWN decisions D376-D378)"
   },
   "authorities": {
-    "docs/items/approved-weapons-v1.json": "d758ce2a71b698fcf8486d1c9606c81c438960668c9b29959800beaa97626b64",
+    "docs/items/approved-weapons-v1.json": "318da1cfad3af04e7eeaaa326175f7b32d3e530dc7e29fb8504deda170cf2f9c",
     "docs/items/approved-weapon-waves-release-validation.json": "59a0f96a99adb64098542f35d195d59157d3bec8eebc3d9f04bdfbea6663e761",
     "docs/items/firearm-grip-standard-v1.json": "e9fb2841225d3903fa01d4017875d2ddc87bac100a56be67ca54ced37ef79cd2",
     "docs/items/weapon-grip-standard-v1.json": "8d30d19ec7beb24ffc91946f1462148bce729becb391703815dcdc4b6a52f988",
@@ -10859,8 +10859,8 @@
       "resRef": "wbwxh_t_015",
       "type": "mdl",
       "resourceType": 2002,
-      "bytes": 1194292,
-      "sha256": "475542d7f170f637baa9da034715352b88526dc2f9d6256bc63cd46b1b0abad0",
+      "bytes": 1365292,
+      "sha256": "b410b2f39452d5458b32701f7f941d9ed402f6304d6e77d015048ff4495248e1",
       "pack": "srn_weapon",
       "item": "sr4-ak-98-84e46602ea",
       "publicationSha256Match": true,

@@ -2197,6 +2197,11 @@
       "tools/itemkit/routes.py",
       "tools/phenotypes/tool_runtime.py"
     ],
+    "tools/itemkit/firearm_clip_coverage.py": [
+      "tools/Invoke-NwnMdlComp.ps1",
+      "tools/itemkit/__init__.py",
+      "tools/itemkit/firearm_fx_pilot.py"
+    ],
     "tools/itemkit/firearm_fx_pilot.py": [
       "docs/items/firearm-grip-standard-v1.json",
       "tools/Invoke-NwnMdlComp.ps1",
@@ -2521,8 +2526,14 @@
       "tools/itemkit/donor.py",
       "tools/itemkit/preflight.py"
     ],
+    "tools/itemkit/test_firearm_clip_coverage.py": [
+      "tools/itemkit/__init__.py",
+      "tools/itemkit/firearm_clip_coverage.py",
+      "tools/itemkit/firearm_fx_pilot.py"
+    ],
     "tools/itemkit/test_firearm_fx_pilot.py": [
       "tools/itemkit/__init__.py",
+      "tools/itemkit/combat_clip_pilot.py",
       "tools/itemkit/firearm_fx_pilot.py",
       "tools/itemkit/test_firearm_lean.py"
     ],
@@ -6722,6 +6733,10 @@
     "tools/itemkit/family_contract.py": [
       "srn_weapon"
     ],
+    "tools/itemkit/firearm_clip_coverage.py": [
+      "srn_body",
+      "srn_weapon"
+    ],
     "tools/itemkit/firearm_fx_pilot.py": [
       "srn_body",
       "srn_weapon"
@@ -7245,6 +7260,7 @@
     "tools/itemkit/test_curved_caps.py",
     "tools/itemkit/test_donor.py",
     "tools/itemkit/test_donor_caps.py",
+    "tools/itemkit/test_firearm_clip_coverage.py",
     "tools/itemkit/test_firearm_fx_pilot.py",
     "tools/itemkit/test_firearm_lean.py",
     "tools/itemkit/test_firearm_package.py",
