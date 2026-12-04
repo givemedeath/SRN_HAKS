@@ -321,7 +321,8 @@ def command_wear(args):
         heads[kind] = int(number)
     slots, worn_on = bodies.published(registry.load(args.registry), args.number, listed(args.bodies) if args.bodies else None)
     spec, layout = bodies.check_spec(worn_on, slots, args.number, args.hak, args.body_pack, tlk=args.tlk, heads=heads,
-                                     colours=json.loads(args.colours) if args.colours else None, hold=args.hold, icons=not args.no_icons)
+                                     colours=json.loads(args.colours) if args.colours else None, hold=args.hold, icons=not args.no_icons,
+                                     robe_colours=json.loads(args.robe_colours) if args.robe_colours else None)
     record = bodies.check(spec, layout, args.output, args.nwn_root, run=args.run, wait=args.wait, settle=args.settle, retries=args.retries)
     print(json.dumps({key: record[key] for key in ('module', 'shots', 'evidence') if key in record}))
 
@@ -540,6 +541,7 @@ def main(argv=None):
     p.add_argument('--bodies', help='comma-separated bodies to look at (default every body the outfit is made for)')
     p.add_argument('--head', action='append', default=[], help='KIND=NUMBER: the head a kind of body wears, as pmh=86')
     p.add_argument('--colours', help='JSON of colour channels to wear in another colour than the six contrasting ones')
+    p.add_argument('--robe-colours', help="JSON of colour channels a robe worn over the outfit wears in place of its own contrasting ones (poses.ROBE_COLOURS)")
     p.add_argument('--no-icons', action='store_true', help='leave out the shot of the outfit as an item')
     p.add_argument('--run', action='store_true', help='start the game client on the fixture and capture its shots')
     p.add_argument('--wait', type=float, help="seconds to wait for another session's client to close first")
