@@ -79,6 +79,15 @@ class BurstSounds(unittest.TestCase):
             silent = mix[start + int((time - .8 * sounds.GAP * .08) * rate):start + int(time * rate) - 2]
             self.assertLess(np.abs(silent).max(), 1. / 128., time)
 
+    def test_a_burst_shorter_than_the_window_has_no_onsets(self):
+        self.assertEqual(sounds.separation(np.zeros(50), 22050)['onsets'], [])
+
+    def test_envelope_and_check_together_run_both(self):
+        self.assertEqual(sounds.main(['--check', '--envelope']), 0)
+        with unittest.mock.patch.object(sounds, 'envelope_report', lambda folder: {'x': {
+                'ok': False, 'onsets': [0.], 'rounds': 3, 'depths': []}}):
+            self.assertEqual(sounds.main(['--check', '--envelope']), 1)
+
     def test_a_silent_shot_is_named_not_an_index_error(self):
         with self.assertRaisesRegex(ValueError, 'silent'):
             sounds.burst(np.zeros(100), 22050, [0., .06], 0)

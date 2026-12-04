@@ -60,6 +60,16 @@ class Coverage(unittest.TestCase):
         self.guns['wbwxh_t_015.mdl'] = refreshed
         self.assertTrue(coverage.check(self.guns, self.body)['ok'])
 
+    def test_an_ascii_part_with_windows_line_ends_is_read(self):
+        import tempfile
+        from pathlib import Path
+        codes = [*coverage.SR_CLASS_CLIPS['rifle'], *coverage.SR_CLASS_CLIPS['stockedSmg']]
+        with tempfile.TemporaryDirectory() as work:
+            part = Path(work) / 'wbwxh_t_015.mdl'
+            part.write_bytes(gun('wbwxh_t_015', full(codes)).replace(coverage.LF, coverage.CRLF).encode('cp1252'))
+            self.guns['wbwxh_t_015.mdl'] = coverage.decompiled(part, Path(work))
+        self.assertTrue(coverage.check(self.guns, self.body)['ok'])
+
     def test_parts_follow_the_base_item(self):
         self.assertEqual(coverage.part_names(6, (15, 15, 15)), ['wbwxh_b_015.mdl', 'wbwxh_m_015.mdl', 'wbwxh_t_015.mdl'])
         self.assertEqual(coverage.part_names(61, (51, 11, 11)), ['wbwsl_b_051.mdl', 'wbwsl_m_011.mdl', 'wbwsl_t_011.mdl'])

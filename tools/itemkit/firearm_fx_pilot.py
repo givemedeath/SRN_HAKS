@@ -376,7 +376,8 @@ def tagged_gun(text, stem, names, quiet=False, burst_time=BURST_TIME, effects=No
 
 
 def refreshed_gun(text, stem):
-    """An effect gun already built with `tagged_gun` (or a copy of its clips), brought up to `effect_clips(stem)`.
+    """An effect gun already built with `tagged_gun` (or a copy of its clips), brought up to `effect_clips(stem)` plus
+    its model's `EXTRA_CLIPS` (the AK-98 top part also gets the SMG clips).
 
     Existing clips get the plan's detonate times; missing ones are copied from the gun's own `<stem>_hm` clip, with its
     emitter list. Guns built outside this pilot (firearm wave 1) take new burst clips this way without a rebuild."""

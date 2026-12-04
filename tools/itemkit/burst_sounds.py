@@ -49,6 +49,7 @@ ONSET = .25  # a shot starts at its first sample this far up to its peak
 # the closest rounds are 60 ms apart.
 REFRACTORY = .03
 WINDOW, HIGH, DIP = .004, .5, .4
+HOP = .001  # envelope step, seconds
 
 
 def read(path):
@@ -81,6 +82,12 @@ def onset(shot):
     return int(np.argmax(np.abs(shot) >= ONSET * np.abs(shot).max()))
 
 
+def held(shot, rate):
+    """Seconds a cut round keeps full level after its onset: HOLD, or through the shot's own peak if that is later
+    (the suppressed shots peak about 27 ms after their onset)."""
+    return max(HOLD, (int(np.argmax(np.abs(shot))) - onset(shot)) / rate + .002)
+
+
 def burst(shot, rate, times, seed):
     """The shot laid at each round time; the first round's onset stays where it is in the single shot."""
     rng = np.random.default_rng(seed)
@@ -91,8 +98,7 @@ def burst(shot, rate, times, seed):
     # Every cut round lasts as long as in the burst's closest pair, so a longer gap (between the dual guns) doesn't let
     # a round's own body swell up again before it fades.
     shortest = min((b - a for a, b in zip(times, times[1:])), default=0.)
-    # Hold at least through the shot's own peak: the suppressed shots peak about 27 ms after their onset.
-    hold = max(HOLD, (int(np.argmax(np.abs(shot))) - start) / rate + .002)
+    hold = held(shot, rate)
     for index, time in enumerate(times):
         ratio = 1. if index == 0 else 1. + rng.uniform(-PITCH, PITCH)
         gain = 1. if index == 0 else 1. - rng.uniform(0., LEVEL)
@@ -105,7 +111,8 @@ def burst(shot, rate, times, seed):
             cut = int(round(start / ratio + hold / ratio * rate))
             fade = int(round((spacing * (1. - GAP) - hold / ratio) * rate))
             if fade < 1:
-                raise ValueError(f'rounds {spacing * 1000:.0f} ms apart leave no room to fade')
+                raise ValueError(f'rounds {spacing * 1000:.0f} ms apart leave no room to fade after a '
+                                 f'{hold * 1000:.0f} ms hold')
             gain_curve = np.ones(len(voice))
             gain_curve[cut:cut + fade] = .5 + .5 * np.cos(np.linspace(0., np.pi, len(gain_curve[cut:cut + fade])))
             gain_curve[cut + fade:] = 0.
@@ -119,26 +126,27 @@ def burst(shot, rate, times, seed):
     return np.clip(mix[:last[-1] + 1], -peak, peak)
 
 
-def envelope(samples, rate, window=WINDOW, hop=.001):
+def envelope(samples, rate, window=WINDOW, hop=HOP):
     """RMS level over `window` seconds every `hop` seconds, scaled to its own peak."""
     size, step = max(1, int(round(window * rate))), max(1, int(round(hop * rate)))
+    samples = np.pad(samples, (0, max(0, size - len(samples))))
     power = np.concatenate([[0.], np.cumsum(samples ** 2)])
     starts = np.arange(0, max(1, len(samples) - size + 1), step)
     level = np.sqrt((power[starts + size] - power[starts]) / size)
     return level / level.max() if level.max() else level
 
 
-def separation(samples, rate, until=None, dip=DIP, high=HIGH, refractory=REFRACTORY):
+def separation(samples, rate, until=None, dip=DIP, high=HIGH, refractory=REFRACTORY, hop=HOP):
     """Rounds heard in a burst: an onset is the level reaching `high` of the burst's peak, and the next onset counts
     only after the level has fallen `dip` below that round's peak. Only onsets before `until` seconds count. Returns the onsets (s), each
     round's peak and the depth of each dip between consecutive rounds, as a fraction below the lower of their peaks."""
-    level = envelope(samples, rate)
-    level = level[:int(until * 1000)] if until is not None else level
+    level = envelope(samples, rate, hop=hop)
+    level = level[:int(until / hop)] if until is not None else level
     onsets, peaks, armed = [], [], True
     for index, value in enumerate(level):
         if armed and value >= high:
             armed = False
-            if not onsets or index - onsets[-1] >= refractory * 1000:
+            if not onsets or (index - onsets[-1]) * hop >= refractory:
                 onsets.append(index)
                 peaks.append(value)
                 continue
@@ -148,22 +156,23 @@ def separation(samples, rate, until=None, dip=DIP, high=HIGH, refractory=REFRACT
             armed = value <= (1. - dip) * peaks[-1]
     depths = [1. - level[a:b].min() / min(peaks[k], peaks[k + 1])
               for k, (a, b) in enumerate(zip(onsets, onsets[1:]))]
-    return {'onsets': [round(i * .001, 3) for i in onsets], 'peaks': [round(float(v), 3) for v in peaks],
+    return {'onsets': [round(i * hop, 3) for i in onsets], 'peaks': [round(float(v), 3) for v in peaks],
             'depths': [round(float(v), 3) for v in depths]}
 
 
 def envelope_report(names=None, folder=PACK):
     """{resref: separation plus 'rounds' expected and 'ok'} for each shipped burst WAV.
 
-    Onsets are counted up to REFRACTORY after the last round's onset in the clip. What follows is the last round's
-    body and echo, the single shot unchanged, which swells and fades on its own."""
+    Onsets are counted up to REFRACTORY after the last round's onset in the clip, or up to its hold if that is longer
+    (a slow-rising shot). What follows is the last round's body and echo, the single shot unchanged, which swells and
+    fades on its own."""
     report = {}
     for name in names or SOUNDS:
         base, stem = SOUNDS[name]
         samples, rate = read(Path(folder) / f'{name}.wav')
         shot, _ = read(PACK / f'{base}.wav')
         times = rounds(stem)
-        until = onset(shot) / rate + times[-1] + REFRACTORY
+        until = onset(shot) / rate + times[-1] + max(REFRACTORY, held(shot, rate))
         found = separation(samples, rate, until)
         expected = len(times)
         found['rounds'] = expected
@@ -191,13 +200,16 @@ def main(argv=None):
                         help='check that each shipped burst WAV has one distinct onset per round, with dips between')
     parser.add_argument('--sounds', default=str(PACK), help='folder of burst WAVs for --envelope (default srn_sound)')
     args = parser.parse_args(argv)
+    separated = True
     if args.envelope:
         report = envelope_report(folder=args.sounds)
         for name, found in report.items():
             print(f"{'OK ' if found['ok'] else 'RED'} {name:14} {len(found['onsets']):2} of {found['rounds']:2} onsets"
                   f"  shallowest dip {min(found['depths'], default=1.):.0%}  at {found['onsets']}")
-        print('GREEN' if all(f['ok'] for f in report.values()) else 'RED')
-        return 0 if all(f['ok'] for f in report.values()) else 1
+        separated = all(f['ok'] for f in report.values())
+        print('GREEN' if separated else 'RED')
+        if not args.check:
+            return 0 if separated else 1
     built = build()
     # Burst WAVs in the pack that SOUNDS no longer names would still ship.
     stale = sorted(path.stem for pattern in ('fire_*_b3.wav', 'fire_*_b10.wav', 'fire_*_d3.wav')
@@ -218,7 +230,7 @@ def main(argv=None):
     if stale:
         print('stale, missing or unlisted: ' + ', '.join(stale))
         return 1
-    return 0
+    return 0 if separated else 1
 
 
 if __name__ == '__main__':

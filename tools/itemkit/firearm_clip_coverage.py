@@ -40,6 +40,7 @@ SR_CLASS_CLIPS = {'rifle': ('fire_rfl', 'fire_rflb', 'fire_rflt'),
                   'stockedSmg': ('fire_smgs', 'fire_smgb', 'fire_smgt'),
                   'pistol': ('fire_pst', 'fire_pstb')}
 BASE_PREFIX = {6: 'wbwxh', 61: 'wbwsl'}
+CRLF, LF = chr(13) + chr(10), chr(10)
 CLIP = re.compile(r'(?ms)^newanim (\S+) \S+\n(.*?)^doneanim ')
 
 
@@ -101,7 +102,7 @@ def check(guns, body):
 def decompiled(path, work):
     data = path.read_bytes()
     if not data.startswith(b'\0\0\0\0'):
-        return data.decode('cp1252')
+        return data.decode('cp1252').replace(CRLF, LF)
     out = work / path.name
     subprocess.run(['pwsh', '-NoProfile', '-File', str(REPO / 'tools/Invoke-NwnMdlComp.ps1'), '-Mode', 'Decompile',
                     '-InputModel', str(path), '-OutputModel', str(out)], check=True, capture_output=True, timeout=300)

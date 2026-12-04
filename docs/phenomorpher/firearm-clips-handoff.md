@@ -243,7 +243,7 @@ the last keeps 12 ms at full level (through the shot's own peak for the suppress
 the next part of its slot and is silent for the last 35% of the burst's closest spacing (60 ms apart: 12 ms held,
 27 ms fade, 21 ms silent). The last round keeps its full echo. Names, round
 times, lengths and format are unchanged. `python tools/itemkit/burst_sounds.py --envelope` checks that each file has
-one onset per round (4 ms RMS, onsets at half the peak, at least 30 ms apart, up to 30 ms after the last round) with a
+one onset per round (4 ms RMS, onsets at half the peak, at least 30 ms apart, up to 30 ms or the round's hold after the last round) with a
 dip of at least 40% below the neighbouring rounds' peaks; every file dips to silence. How they sound in the client is
 still a person's call.
 
