@@ -1141,6 +1141,14 @@ class PrintTests(Workspace):
         self.assertEqual(publish.reprint([], dry_run=True, write=writer((8, 8), colour=0.2), repo=self.repo)['failures'], [])
         report = publish.reprint([], dry_run=True, write=writer((8, 8), (0, 0)), repo=self.repo)
         self.assertEqual([(one['gate'], one['model']) for one in report['failures']], [('cells', f'chest {NUMBER}')])
+        # given the print again, each outfit keeps one record of what gave it, the earlier one under `rebuilt`
+        again = [printed(self.root / 'again' / body, body, publish.sha(pack / (registry.model_name(body, 'chest', NUMBER) + '.mdl')),
+                         strip=(made / (prints.STRIP + '.tga')).read_bytes()) for body in registry.BODIES]
+        self.assertTrue(publish.reprint(again, reason='again', write=writer((8, 8)), **options)['written'])
+        outfit = json.loads((self.repo / publish.HANDOFF).read_text(encoding='utf-8'))['outfits'][0]
+        ledger = '/'.join(self.ledger.resolve().parts[-2:])
+        self.assertEqual(([one['name'] for one in outfit['records']].count(ledger), len(outfit['rebuilt'])), (1, 2))
+        self.assertEqual([one['name'] for one in outfit['rebuilt'][-1]['records']].count(ledger), 1)
 
     def test_a_chest_with_a_print_names_the_print_strip_and_the_pack_holds_its_files(self):
         parts = [{**CHEST, 'print': True, 'bodies': ['pmh0']}]

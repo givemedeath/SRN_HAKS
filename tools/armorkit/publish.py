@@ -1498,7 +1498,9 @@ def reprint(chests, *, root=None, trial=False, dry_run=False, repo=REPO, write=p
         for outfit, record, entry in rebuilt:
             outfit.setdefault('rebuilt', []).append({'date': today or datetime.date.today().isoformat(), 'reason': reason, 'bake': outfit['bake'],
                                                      'records': outfit['records'], 'files': [{'name': entry['name'], 'sha256': entry['sha256'], 'bytes': entry['bytes']}]})
-            outfit['records'] = outfit['records'] + [pinned(path) for path in history]
+            # a chest given the print again keeps one record of what gave it: the earlier one is in the `rebuilt` entry
+            fresh = [pinned(path) for path in history]
+            outfit['records'] = [one for one in outfit['records'] if one['name'] not in {new['name'] for new in fresh}] + fresh
             held = {resource['name'] for resource in outfit['resources']}
             outfit['resources'] = sorted(outfit['resources'] + [{'name': name, **files[name]} for name in prints.FILES if name not in held], key=lambda one: one['name'])
         for name, (path, entry, digest) in redrawn.items():

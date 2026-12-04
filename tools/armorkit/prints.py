@@ -62,6 +62,7 @@ LIFT = 0.002  # metres the badge stands in front of the most forward surface und
 WIDTH = 0.5  # the print's side, as a share of the chest's width at its centre
 HEIGHT = 0.62  # the print's centre, from the waist (0) to the base of the neck (1)
 TALL = 0.5  # the print's side at most, as a share of the height from the waist to the base of the neck
+THROUGH = 0.0001  # metres the compiled chest may stand in front of its badge (`standoff`): the compiler's rounding, no more
 ROUNDS = 32  # times `lay` lifts the cells the surface bulges through before it gives up
 OFF = 0.01  # metres a badge may stand off the chest where a print shows: more, and it hangs in front of what is under it
 # (share of the side, drop of the centre as a share of the waist to the neck) in the order `place` tries them: lower first, then smaller
@@ -152,6 +153,33 @@ def peaks(vertices, faces, middle, centre, side):
     return np.clip(r[ahead], 0, GRID), np.clip(c[ahead], 0, GRID), points[ahead, 1]
 
 
+def standoff(chest, badge):
+    """How far the chest comes through the badge, both (vertices, faces) in body space (a compiled model's, as
+    `measure.mesh` and `badge_mesh` read them): the most the chest stands in front of the badge at the chest's
+    `peaks` and at the badge's own vertices, where alone the two flat-faced surfaces can cross. Above 0 it comes
+    through; a badge laid by `lay` stands `LIFT` / 2 clear, so about -0.001."""
+    (chest_v, chest_f), (badge_v, badge_f) = ((np.asarray(v, float), np.asarray(f, int)) for v, f in (chest, badge))
+    low, high = badge_v.min(0), badge_v.max(0)
+    middle, centre, side = (low[0] + high[0]) / 2, (low[2] + high[2]) / 2, high[0] - low[0]
+    r, c, y = peaks(chest_v, chest_f, middle, centre, side)
+    at = np.stack([middle - (c - GRID / 2) * side / GRID, centre + (r - GRID / 2) * side / GRID], axis=1)
+    over = np.concatenate([y - front_at(badge_v, badge_f, at), front_at(chest_v, chest_f, badge_v[:, [0, 2]]) - badge_v[:, 1]])
+    over = over[np.isfinite(over)]
+    return float(over.max()) if len(over) else float('-inf')
+
+
+def badge_mesh(blob, name, world):
+    """(vertices, faces) of a compiled chest's print badge, moved into body space by its bone's bind matrix `world`."""
+    from tools.headkit import native_reader
+    world = np.asarray(world, float)
+    meshes = [mesh for mesh in native_reader.decode(blob, name, require_tangents=False, apply_rigid_transforms=True, allow_constant_alpha=True)
+              if ((mesh.get('textures') or [''])[0] or '').lower() == STRIP]
+    require(meshes, f'{name}: the model has no mesh on the print strip')
+    offsets = np.cumsum([0] + [len(mesh['position']) for mesh in meshes])
+    vertices = np.concatenate([mesh['position'] for mesh in meshes]) @ world[:3, :3].T + world[:3, 3]
+    return vertices, np.concatenate([np.asarray(mesh['faces'], int) + offset for mesh, offset in zip(meshes, offsets)])
+
+
 def lay(vertices, faces, middle, centre, side):
     """The badge of side `side` centred at (`middle`, `centre`) on the chest's front: (points, faces, uvs), how
     far each corner of its grid stands in front of the surface straight under it, how many samples found no
@@ -172,7 +200,7 @@ def lay(vertices, faces, middle, centre, side):
     rows, columns = np.meshgrid(grid, grid, indexing='ij')
     more = peaks(vertices, faces, middle, centre, side)
     r, c, y = (np.concatenate([one.ravel(), extra]) for one, extra in zip((rows, columns, filled), more))
-    r0 =np.clip(np.floor(r).astype(int), 0, GRID - 1)
+    r0 = np.clip(np.floor(r).astype(int), 0, GRID - 1)
     c0 = np.clip(np.floor(c).astype(int), 0, GRID - 1)
     t, s = r - r0, c - c0
     # each cell is drawn as two triangles split from its corner (row, column) to (row + 1, column + 1) (`faces_out`
@@ -326,6 +354,10 @@ def run(output, body_pack, number, *, body='pmh0', pack='srn_parts', game=None, 
         failures.append(f'{name}: compiled again, the chest is not the published one: a corner moved by up to {float(np.abs(kept - again).max()):.6f}')
     if len(soup(blob, name)) - len(again) != len(badge_faces):
         failures.append(f'{name}: the compiled model does not hold the print\'s {len(badge_faces)} triangles')
+    else:  # the compiled model itself, not `lay`'s own samples: a sampling slip in `lay` once passed its own gate
+        report['compiled'] = round(standoff(measure.mesh(blob, name, bone), badge_mesh(blob, name, bone)), 5)
+        if report['compiled'] > THROUGH:
+            failures.append(f'{name}: as compiled, the chest comes {report["compiled"] * 1000:.2f} mm through the print')
     handoff = json.loads((Path(__file__).resolve().parents[2] / 'docs' / 'armorkit' / 'parts-handoff.json').read_text(encoding='utf-8'))
     outfit = next((one for one in handoff['outfits'] if any(resource['name'] == name + '.mdl' for resource in one['resources'])), None)
     require(outfit is not None, f'{name}: the handoff records no outfit with this chest')

@@ -353,6 +353,23 @@ class PrintTests(unittest.TestCase):
         drawn = prints.front(points, badge, -fine, 0.3 + fine)
         self.assertEqual((missed, through), (0, 0.0))
         self.assertGreaterEqual(float((drawn - surface).min()), prints.LIFT / 2 - 1e-6)
+        self.assertLessEqual(prints.standoff((vertices, faces), (points, badge)), -prints.LIFT / 2 + 1e-6)
+
+    def test_a_ridge_whose_ends_lie_beyond_the_badge_stays_behind_it(self):
+        from . import prints
+        # a 4 mm ridge 2 mm wide running up the whole front, its vertices far above and below the badge and its
+        # crest between two columns of the grid's samples: only where its edges cross the badge's lines find it
+        crest = (8 - 6.875) * 0.2 / prints.GRID  # x of column 6.875 of a 0.2 m badge centred on x 0
+        section = [(-0.5, 0.0), (crest - 0.001, 0.0), (crest, 0.004), (crest + 0.001, 0.0), (0.5, 0.0)]
+        vertices = np.array([(x, y, z) for z in (-1.0, 1.0) for x, y in section])
+        faces = np.array([face for k in range(4) for face in ((k, k + 1, k + 6), (k, k + 6, k + 5))])
+        (points, badge, _), _, missed, through = prints.lay(vertices, faces, 0.0, 0.0, 0.2)
+        self.assertEqual((missed, through), (0, 0.0))
+        self.assertLessEqual(prints.standoff((vertices, faces), (points, badge)), -prints.LIFT / 2 + 1e-6)
+        # without the crossings, the grid's samples alone leave the crest through the badge
+        with unittest.mock.patch.object(prints, 'peaks', lambda *given: (np.zeros(0), np.zeros(0), np.zeros(0))):
+            (points, badge, _), _, _, _ = prints.lay(vertices, faces, 0.0, 0.0, 0.2)
+        self.assertGreater(prints.standoff((vertices, faces), (points, badge)), 0.0)
 
     def test_a_print_lies_on_the_chest_front_reading_right_and_never_behind_it(self):
         from . import prints
