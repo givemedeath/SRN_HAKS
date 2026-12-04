@@ -1638,6 +1638,39 @@ the converted files (the four props hung at 3 metres and more were judged from c
 by night from the pack's files, where the lights of the ten lit props were put out by script and brought back, the
 ground lit by the canopy and the two lamps. Placed in the Toolset the same day from the Standard palette (Shadowrun City): the neon sign, the entrance doors, the large storefront window, the alley lamp, the tagged dumpster and the antenna mast, saved with their rows, the four lit ones not static.
 
+## Happenstance props made locally (`srn_envprop`, `srn_2da`; 2026-12-04)
+
+Twenty more envkit props from the Happenstance nightclub concept sheet join `srn_envprop`, each with a row appended
+to `srn_2da/placeables.2da` (22978-22997, labelled `[envkit]Happenstance, ...`). Four finish the sheet's exterior:
+curb section `ek_hs_curb`, sidewalk section `ek_hs_sidewalk`, graffiti panel `ek_hs_graffiti` and satellite dish
+`ek_hs_dish`. Sixteen begin its interior: beer keg `ek_hs_keg`, floor safe `ek_hs_safe`, gear case `ek_hs_gearcase`,
+trash can `ek_hs_trashcan`, club chair `ek_hs_clubchr`, chesterfield sofa `ek_hs_sofa`, round, square and high-backed
+bar stools `ek_hs_stool`, `ek_hs_stoolsq` and `ek_hs_stoolhi`, square and round cafe tables `ek_hs_cafesq` and
+`ek_hs_caferd`, steel cafe chair `ek_hs_chairmt`, leather dining chair `ek_hs_chairup`, liquor crate `ek_hs_crate`,
+coffee table `ek_hs_coffee` and cocktail table `ek_hs_cocktail`. No existing row changes. Each prop is a compiled
+model, a collision file, a material file and its maps (colour 1024; the dish 2048), and a blueprint named as its
+model, offered through `srn_placeable`'s `placeablepalstd.itp`. Twenty-nine of the sheet's interior and street props
+are not made, nor is its building.
+
+Origin: no paid service and no third-party mesh or texture was used. Each prop was cropped from the operator's
+concept sheet and redrawn locally with Qwen-Image as a plain reference, as the earlier Happenstance props were. The
+curb, the sidewalk and the graffiti panel are boxes built in code (`envkit built`, `tools/envkit/built.py`) and
+painted with the faces of their references. The other seventeen were generated locally with Pixal3D on Trellis 2 in
+the shared ComfyUI (`tools/envkit/local.py`), remeshed as one solid on a coarse grid and reduced to 3,000 triangles
+(the steel cafe chair to 6,000, where 3,000 crossed the skins of its thin frame).
+
+Modifications, all by `tools/envkit` (SRN project operator with Claude): each model was turned to the game's axes,
+stood upright and scaled to a stated height, and its textures were recompressed. The seats are about a fifth larger
+than life, so that a Human of the game sits on them (operator, 2026-12-04). The gear case's amber indicator and the
+cocktail table's purple strip have a glow map and a lights-out material (`<name>_o`); neither lights what stands
+round it. Left as generated, and accepted by the operator on 2026-12-04: the steel of the round cafe table and the
+cocktail table is blotched with rust and pink, the leather dining chair has small white dots on its rear legs, and
+the coffee table a small pale label on its apron.
+
+Checked in the game client from the converted files, with a figure for scale: the dish and the three built props on
+2026-12-03, the sixteen interior props by day on 2026-12-04, and the gear case and cocktail table by night that day.
+Not checked from the pack's files, and the two glows were not put out by script.
+
 ## Envkit props moved to their own pack (`srn_envprop`, `srn_placeable`; 2026-11-24)
 
 With the Happenstance props `srn_placeable` came to 2,103 MB, and a hak is not built past 2 GiB: the packer
