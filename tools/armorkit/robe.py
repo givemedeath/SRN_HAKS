@@ -27,6 +27,7 @@ from .registry import require
 
 BUDGET = {'triangles': 30000, 'texture': 2048}  # jackets, coats and robes (user, 2026-12-02; 20k before, the workwear trial's,
 # 2026-11-27); a jacket is chest and arms in one texture
+RELIEF_SIDE = 1024  # texels a side of a robe's normal map, half its tint texture's (user, 2026-12-04: `texture.relief_at`)
 LEVELS = 160  # horizontal sections taken through the jacket to find its sleeves
 GIRTH = 0.45  # of the jacket's height: a section curve this long at least, wholly to one side of the middle, is a sleeve
 LEAST = 6  # sections a sleeve is found in at least
@@ -2372,7 +2373,7 @@ def run(document, mesh, colours, raw, xatlas, output, body_pack, number, body='p
     (output / 'ascii' / (name + '.mdl')).write_text(text, encoding='cp1252', newline='\n')
     for folder in ('ascii', 'resources'):
         (output / folder / (name + '.plt')).write_bytes(export.tint(*tinted))
-    texture.write_relief(output / 'resources', name, relief)
+    texture.write_relief(output / 'resources', name, texture.relief_at(relief, RELIEF_SIDE))
     np.savez_compressed(output / 'robe.npz', v=fitted_vertices, f=welded, matrix=matrix, bones=np.array(bones),
                         **{'frame__' + key: np.asarray(value, float) for key, value in frames.items()})
     failures = gates(fitted_vertices, welded, bones, matrix, nodes) + model_failures(output / 'ascii' / (name + '.mdl'))

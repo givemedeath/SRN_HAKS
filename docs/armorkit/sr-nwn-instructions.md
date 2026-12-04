@@ -10,9 +10,12 @@ engine behaviour is in [the spike record](spikes.md), and what was not checked i
 | Pack | Holds |
 |---|---|
 | `srn_parts.hak` | Part models, tint textures, material files, maps, inventory icons, and the logo's three files |
+| `srn_robe.hak` | Robes (jackets and coats on the robe slot): their skinned models, textures, maps and icons (the handoff's `robePack`) |
 | `srn_2da.hak` | `parts_*.2da` with the game's rows unchanged and a live row per published part |
 
-Both are in `hakbuilder.json`; the module lists them as it lists the other SRN packs. The new rows carry no
+All three are in `hakbuilder.json`; the module lists them as it lists the other SRN packs. **`srn_robe` is new
+(2026-12-04): add it to the module's hak list beside `srn_parts`.** A robe plays its clips from coat overlays in
+`srn_body.hak` (body contract 1.10.0), which the module already lists. The new rows carry no
 armor value (`ACBONUS 0.00`): mechanics are SR_NWN's.
 
 Published parts as of 2026-11-17, each on all 20 SRN bodies:

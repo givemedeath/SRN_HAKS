@@ -766,6 +766,23 @@ class ReliefTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 texture.write_relief(folder, 'pmh0_bicepl60300', image)  # 17 characters with the n
 
+    def test_a_normal_map_reads_back_and_comes_down_to_a_side_with_its_directions_whole(self):
+        image = np.full((4, 4, 3), 0.5); image[..., 2] = 1.0  # flat: straight out
+        image[:2, :2] = (np.array([0.6, 0.0, 0.8]) + 1.0) / 2.0  # one block leaning along u
+        blob = texture.tga(image)
+        np.testing.assert_allclose(texture.read_tga(blob), (np.round(image * 255) / 255), atol=1e-9)
+        small = texture.relief_at(texture.read_tga(blob), 2)
+        self.assertEqual(small.shape, (2, 2, 3))
+        vectors = small * 2.0 - 1.0
+        np.testing.assert_allclose(np.linalg.norm(vectors, axis=-1), 1.0, atol=1e-9)
+        np.testing.assert_allclose(vectors[0, 0], [0.6, 0.0, 0.8], atol=0.01)
+        np.testing.assert_allclose(vectors[1, 1], [0.0, 0.0, 1.0], atol=0.01)
+        self.assertIs(texture.relief_at(image, 4), image)  # no larger than asked: kept
+        with self.assertRaises(ValueError):
+            texture.relief_at(np.zeros((6, 6, 3)), 4)  # does not come down evenly
+        with self.assertRaises(ValueError):
+            texture.read_tga(b'\x00' * 18)
+
 
 class ReliefShadeTests(unittest.TestCase):
     """A normal map of 32 texels a side with one fold running down it: the fine surface leans along u on either side."""
