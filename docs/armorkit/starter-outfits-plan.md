@@ -723,6 +723,11 @@ drawn again on all 20 bodies with a transparent badge, published with the strip 
 `srn_print`, with a 32-bit strip `srn_prints` and the value `PrintCell`. SR_NWN sets that value per wearer beside
 the shoulder logo, and the stock `fslit` draws it. The art for the first prints is still to be chosen. Next: that
 choice, then D3, `street-tee-male` and `-female`.
+2026-12-04, the first prints' art: street graphics (user). Troll Pride comes first (user), then Born in the Barrens
+and Jack In / Burn Out (user). Each was redrawn with Codex from its concept-sheet shirt, cut out at 256 texels and
+approved as drawn (user). They are in `tools/armorkit/prints/`, and `prints.py` writes the strip `srn_prints` with
+eight cells: 0 clear, 1 troll-pride, 2 barrens, 3 jack-in, 4-7 clear. Dark prints vanish on dark shirts, and Jack
+In fades on light ones. Next: D3, the `street-tee-male` and `-female` briefs.
 
 State: brief rewritten without the jacket and sealed as `street-casual-male/reference-v3`; one Qwen image,
 `run-1/image-0.png`, seed 20261126. `reference-v2` keeps the image with the jacket, `reference-v1` the first

@@ -2372,6 +2372,17 @@ and badge geometry, the badge as a transparent node, so the band shows round the
 (user decision; `docs/armorkit/spikes.md`, section 23). The handoff keeps the hashes they
 replaced under `rebuilt`.
 
+## T-shirt print pictures (`tools/armorkit/prints/`; 2026-12-04, not yet in a pack)
+
+Three street graphics for the T-shirt print strip `srn_prints` (`tools/armorkit/prints.py`):
+`troll-pride.png`, `barrens.png` and `jack-in.png`, each 256 texels square and cut out with
+alpha. Each was redrawn with the Codex app's image tool (OpenAI image generation) from a crop of
+a T-shirt in the project operator's concept sheets: "Troll Pride" from Urban Casual on
+`10_outfits_workwear_01`, and "Born in the Barrens" and "Jack In / Burn Out" from Barrens Fashion
+and Street Casual on `10_outfits_streetwear_01`. Each was drawn on a flat green ground, then keyed
+out and scaled down locally. The project operator chose them and approved them as drawn. The
+prompts, crops and full-size drawings stay in ignored `output/armorkit/prints-draft/`.
+
 ## Street Casual outfit and belt (`srn_parts`, `srn_2da`; 2026-11-26)
 
 Street Casual joins `srn_parts` at part number 3010 (set `street-casual`, group

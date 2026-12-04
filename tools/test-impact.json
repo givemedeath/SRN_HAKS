@@ -151,6 +151,11 @@
       "tools/armorkit/seams.py",
       "tools/armorkit/tables.py"
     ],
+    "tools/armorkit/prints.py": [
+      "tools/armorkit/logo.py",
+      "tools/armorkit/registry.py",
+      "tools/armorkit/texture.py"
+    ],
     "tools/armorkit/publish.py": [
       "PROVENANCE.md",
       "docs/armorkit/parts-copies.json",
@@ -242,6 +247,7 @@
       "tools/armorkit/headgear.py",
       "tools/armorkit/logo.py",
       "tools/armorkit/poses.py",
+      "tools/armorkit/prints.py",
       "tools/armorkit/registry.py",
       "tools/armorkit/test_brief.py",
       "tools/armorkit/test_poses.py"

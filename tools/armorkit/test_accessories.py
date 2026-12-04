@@ -280,6 +280,43 @@ class LogoTests(unittest.TestCase):
             self.assertIn(f'(vVertexTexCoords.x + LogoCell) / {len(logo.CELLS)}.0', (Path(folder) / 'srn_vslogo.shd').read_text(encoding='ascii'))
 
 
+class PrintTests(unittest.TestCase):
+    def test_the_print_strip_holds_each_print_cut_out_in_its_cell(self):
+        from . import prints
+        self.assertEqual(prints.cells(), {'troll-pride': 1, 'barrens': 2, 'jack-in': 3})  # a cell keeps its number: SR_NWN stores it
+        strip = prints.strip()
+        self.assertEqual(strip.shape, (prints.CELL, prints.CELL * len(prints.CELLS), 4))
+        self.assertEqual(float(strip[:, :prints.CELL, 3].max()), 0.0)  # cell 0 is clear: an unset wearer shows no print
+        self.assertEqual(float(strip[:, 4 * prints.CELL:, 3].max()), 0.0)
+        for name, cell in prints.cells().items():
+            picture = strip[:, cell * prints.CELL:(cell + 1) * prints.CELL]
+            alpha = picture[..., 3]
+            self.assertTrue(alpha[0].max() < 0.05 and alpha[-1].max() < 0.05 and 0.15 < alpha.mean() < 0.6 and alpha.max() == 1.0, name)
+            self.assertGreater(float(np.abs(picture - picture[:, ::-1]).mean()), 0.01, name)  # lettering: a mirrored badge would show
+
+    def test_the_print_material_is_the_logos_on_its_own_strip_and_value(self):
+        from . import prints
+        with tempfile.TemporaryDirectory() as folder:
+            self.assertEqual(prints.write(folder), ['srn_print.mtr', 'srn_vsprint.shd', 'srn_prints.tga'])
+            material = (Path(folder) / 'srn_print.mtr').read_text(encoding='ascii')
+            self.assertEqual(material, 'customshaderVS srn_vsprint\ncustomshaderFS fslit\ntexture0 srn_prints\nparameter float PrintCell 0.0\n')
+            shader = (Path(folder) / 'srn_vsprint.shd').read_text(encoding='ascii')
+            self.assertIn('uniform float PrintCell;', shader)
+            self.assertIn(f'(vVertexTexCoords.x + PrintCell) / {len(prints.CELLS)}.0;', shader)
+            self.assertNotIn('LogoCell', shader)
+            blob = (Path(folder) / 'srn_prints.tga').read_bytes()
+            self.assertEqual((blob[16], blob[17], int.from_bytes(blob[12:14], 'little')), (32, 8, prints.CELL * len(prints.CELLS)))
+
+    def test_a_print_must_be_cut_out(self):
+        from PIL import Image
+        from . import prints
+        with tempfile.TemporaryDirectory() as folder:
+            for name in prints.cells():
+                Image.new('RGB', (prints.CELL, prints.CELL), (200, 30, 30)).save(Path(folder) / (name + '.png'))
+            with self.assertRaisesRegex(ValueError, 'cut out with alpha'):
+                prints.strip(folder)
+
+
 class BrassardTests(unittest.TestCase):
     def test_the_band_is_accent_cloth_hemmed_in_leather(self):
         from . import export
