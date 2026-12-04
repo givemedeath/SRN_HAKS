@@ -40,7 +40,7 @@ def outward(vertices, faces):
     return corners.reshape(-1, 3), np.arange(len(faces) * 3).reshape(-1, 3), np.repeat(facing, 3, axis=0)
 
 
-def write_glb(path, vertices, faces, normals=None):
+def write_glb(path, vertices, faces, normals=None, nodes=None):
     blobs = [np.asarray(vertices, '<f4').tobytes(), np.asarray(faces, '<u4').tobytes()] + ([np.asarray(normals, '<f4').tobytes()] if normals is not None else [])
     views, offset = [], 0
     for blob in blobs:
@@ -52,6 +52,8 @@ def write_glb(path, vertices, faces, normals=None):
         accessors.append({'bufferView': 2, 'componentType': 5126, 'count': len(normals), 'type': 'VEC3'}); attributes['NORMAL'] = 2
     document = {'asset': {'version': '2.0'}, 'meshes': [{'primitives': [{'attributes': attributes, 'indices': 1}]}],
                 'buffers': [{'byteLength': offset}], 'bufferViews': views, 'accessors': accessors}
+    if nodes is not None:
+        document.update(nodes=nodes, scenes=[{'nodes': [0]}], scene=0)
     text = json.dumps(document).encode(); text += b' ' * (-len(text) % 4); binary = b''.join(blobs)
     Path(path).write_bytes(b'glTF' + struct.pack('<II', 2, 28 + len(text) + len(binary)) + struct.pack('<II', len(text), 0x4E4F534A) + text
                            + struct.pack('<II', len(binary), 0x004E4942) + binary)
@@ -126,6 +128,22 @@ class ThinWallsTest(unittest.TestCase):
                 self.assertEqual(thin_walls.main([str(Path(temp) / 'not.glb'), str(Path(temp) / 'gone.glb'), str(sound)]), 2)
             rows = [json.loads(line) for line in printed.getvalue().splitlines()]
             self.assertEqual(['error' in row for row in rows], [True, True, False]); self.assertEqual(rows[2]['warnings'], [])
+
+    def test_meshes_are_measured_where_the_scene_puts_them(self):
+        # One mesh shown twice, 3 m apart: two sound pieces. Read in the mesh's own space they would lie on each other,
+        # every edge shared by four faces (review, 2026-12-04).
+        with tempfile.TemporaryDirectory() as temp:
+            path = Path(temp) / 'two.glb'
+            write_glb(path, *outward(*plate(20, 0.1)), nodes=[
+                {'children': [1, 2], 'scale': [2.0, 2.0, 2.0]}, {'mesh': 0}, {'mesh': 0, 'translation': [1.5, 0.0, 0.0], 'rotation': [0.0, 0.0, 0.7071068, 0.7071068]}])
+            vertices, faces, normals = thin_walls.read_glb(path)
+            self.assertEqual((len(faces), round(float(np.ptp(vertices[:, 0])), 3)), (2 * 1760, 5.0))  # 2 m plates, the second 3 m along
+            found = thin_walls.check(path)
+            self.assertEqual((found['pieces'], found['sharedEdges'], found['normalsAgainstFaces'], found['warnings']), (2, 0, 0.0, []))
+            # A mirroring node turns its faces round, so its normals still agree with them.
+            write_glb(path, *outward(*plate(20, 0.1)), nodes=[{'mesh': 0, 'scale': [-1.0, 1.0, 3.0]}])
+            found = thin_walls.check(path)
+            self.assertEqual((found['pieces'], found['normalsAgainstFaces'], found['warnings']), (1, 0.0, []))
 
     def test_a_limit_that_is_not_one_is_refused(self):
         measured = thin_walls.measure(*plate(20, 0.1))

@@ -74,7 +74,7 @@ All sessions and the user share one ComfyUI on one GPU. Every toolkit submits th
 ## Thin walls after a cut
 
 `tools/thin_walls.py` says whether a reduced model's thin walls survived its cut. Any toolkit may run it on a model it
-has made; it reads a binary glTF and changes nothing.
+has made; it reads a binary glTF and changes nothing, measuring each mesh where the scene's nodes put it.
 
 ```
 python tools/thin_walls.py <model.glb> [more.glb ...] [--strict]

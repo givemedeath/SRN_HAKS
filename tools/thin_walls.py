@@ -43,25 +43,59 @@ def _accessor(document, binary, index):
     return np.ascontiguousarray(picked).view(kind).reshape(-1, width)
 
 
+def _matrix(node):
+    """A node's own 4x4 transform, from its `matrix` (column-major) or its translation, rotation and scale."""
+    if 'matrix' in node:
+        return np.array(node['matrix'], float).reshape(4, 4).T
+    x, y, z, w = node.get('rotation', (0.0, 0.0, 0.0, 1.0)); found = np.eye(4)
+    found[:3, :3] = np.array([[1 - 2 * (y * y + z * z), 2 * (x * y - z * w), 2 * (x * z + y * w)],
+                              [2 * (x * y + z * w), 1 - 2 * (x * x + z * z), 2 * (y * z - x * w)],
+                              [2 * (x * z - y * w), 2 * (y * z + x * w), 1 - 2 * (x * x + y * y)]]) * np.array(node.get('scale', (1.0, 1.0, 1.0)), float)
+    found[:3, 3] = node.get('translation', (0.0, 0.0, 0.0))
+    return found
+
+
+def _placed(document):
+    """[(mesh index, 4x4 transform)]: each mesh where each node of the scene puts it, once for every node that shows
+    it. A file without nodes, or whose nodes show no mesh, has each mesh once as it is."""
+    nodes = document.get('nodes', []); found = []
+    scenes = document.get('scenes', [])
+    roots = scenes[document.get('scene', 0)].get('nodes', []) if scenes else sorted(set(range(len(nodes))) - {child for node in nodes for child in node.get('children', [])})
+    pending = [(index, np.eye(4)) for index in roots]; seen = 0
+    while pending:
+        index, above = pending.pop(); node = nodes[index]; here = above @ _matrix(node); seen += 1
+        if seen > 100000:
+            raise ValueError('The nodes of the model go round in a ring')
+        if 'mesh' in node:
+            found.append((node['mesh'], here))
+        pending += [(child, here) for child in node.get('children', [])]
+    return found or [(index, np.eye(4)) for index in range(len(document.get('meshes', [])))]
+
+
 def read_glb(path):
-    """(vertices, faces, normals or None) of every triangle primitive in a binary glTF, each in its mesh's own space:
-    the measures are ratios and counts, which no placing of the parts changes."""
+    """(vertices, faces, normals or None) of every triangle primitive in a binary glTF, each where the scene's nodes put
+    it: two meshes that stand apart in the scene are measured apart, not welded where their own spaces happen to meet
+    (review, 2026-12-04)."""
     data = Path(path).read_bytes()
     if data[:4] != b'glTF':
         raise ValueError('Binary glTF required: ' + str(path))
     length, _ = struct.unpack_from('<II', data, 12); document = json.loads(data[20:20 + length]); offset = 20 + length
     size, _ = struct.unpack_from('<II', data, offset); binary = data[offset + 8:offset + 8 + size]
     vertices, faces, normals, total = [], [], [], 0
-    for mesh in document.get('meshes', []):
-        for primitive in mesh['primitives']:
+    for index, placing in _placed(document):
+        turn = placing[:3, :3]; mirrored = np.linalg.det(turn) < 0
+        for primitive in document['meshes'][index]['primitives']:
             if primitive.get('mode', 4) != 4:
                 continue
             points = _accessor(document, binary, primitive['attributes']['POSITION']).astype(float)
             rows = (_accessor(document, binary, primitive['indices']).astype(int).reshape(-1, 3) if 'indices' in primitive
                     else np.arange(len(points)).reshape(-1, 3))
             normal = primitive['attributes'].get('NORMAL')
-            vertices.append(points); faces.append(rows + total); total += len(points)
-            normals.append(None if normal is None else _accessor(document, binary, normal).astype(float))
+            if mirrored:  # a mirroring node turns its faces round, as the format has it
+                rows = rows[:, ::-1]
+            vertices.append(points @ turn.T + placing[:3, 3]); faces.append(rows + total); total += len(points)
+            # A normal is carried by the inverse transpose, so it stays square to its face under an uneven scale.
+            normals.append(None if normal is None else _accessor(document, binary, normal).astype(float) @ np.linalg.inv(turn))
     if not faces:
         raise ValueError('The model holds no triangles: ' + str(path))
     return np.concatenate(vertices), np.concatenate(faces), (None if any(one is None for one in normals) else np.concatenate(normals))
