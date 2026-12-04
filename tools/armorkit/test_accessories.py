@@ -227,14 +227,37 @@ class LogoTests(unittest.TestCase):
 
     def test_the_strip_holds_every_logo_in_its_cell_and_none_reads_the_same_mirrored(self):
         strip = logo.strip()
-        self.assertEqual(strip.shape, (logo.CELL, logo.CELL * len(logo.CELLS), 3))
+        self.assertEqual(strip.shape, (logo.CELL, logo.CELL * len(logo.CELLS), 4))
         self.assertEqual(logo.cells(), {'ares': 1, 'renraku': 2, 'saeder-krupp': 3, 'wuxing': 4, 'mitsuhama': 5, 'aztechnology': 6, 'evo': 7,
                                         'horizon': 8, 'neonet': 9, 'shiawase': 10, 'lone-star': 11})  # a cell keeps its number: SR_NWN stores it
-        np.testing.assert_allclose(strip[:, :logo.CELL], np.broadcast_to(logo.BLANK, (logo.CELL, logo.CELL, 3)))
+        self.assertEqual(float(strip[:, :logo.CELL, 3].max()), 0.0)  # a blank cell is clear: an unset wearer's badge shows nothing
         for name, cell in logo.cells().items():
             picture = strip[:, cell * logo.CELL:(cell + 1) * logo.CELL]
             # a mirrored badge shows only on a logo that is not its own mirror image
             self.assertGreater(float(np.abs(picture - picture[:, ::-1]).mean()), 0.01, name)
+            # the ground the picture was cut with is clear, the logo whole: a band shows round it (user, 2026-12-04)
+            alpha = picture[..., 3]
+            self.assertTrue(alpha[0].max() < 0.05 and alpha[-1].max() < 0.05 and 0.05 < alpha.mean() < 0.5 and alpha.max() == 1.0, name)
+
+    def test_a_picture_is_cut_out_of_its_ground_and_one_with_alpha_kept(self):
+        from PIL import Image
+        rgb = np.full((8, 8, 3), 40, np.uint8)
+        rgb[2:6, 2:6] = (230, 230, 230)  # light
+        rgb[3, 3] = (200, 30, 30)  # colour
+        cut = logo.clear(Image.fromarray(rgb))
+        self.assertEqual((cut[0, 0, 3], cut[2, 2, 3], cut[3, 3, 3]), (0.0, 255.0, 255.0))
+        np.testing.assert_allclose(cut[3, 3, :3], (200, 30, 30))
+        given = np.dstack([rgb, np.full((8, 8), 128, np.uint8)])
+        np.testing.assert_allclose(logo.clear(Image.fromarray(given, 'RGBA')), given)
+
+    def test_the_strip_is_written_with_its_alpha(self):
+        with tempfile.TemporaryDirectory() as folder:
+            logo.write(folder)
+            blob = (Path(folder) / logo.FILES[2]).read_bytes()
+            self.assertEqual((blob[2], blob[16], blob[17]), (2, 32, 8))  # 32 bits, 8 of them alpha, stored from the bottom row
+            width = int.from_bytes(blob[12:14], 'little')
+            self.assertEqual(width, logo.CELL * len(logo.CELLS))
+            self.assertEqual(blob[18 + 3], 0)  # the bottom row's first texel, in the blank cell: clear
 
     def test_the_material_reads_the_strip_through_the_cell_parameter(self):
         with tempfile.TemporaryDirectory() as folder:
@@ -279,6 +302,10 @@ class BrassardTests(unittest.TestCase):
         self.assertIn('materialname srn_logo', text)
         self.assertIn('bitmap srn_logos', text)
         self.assertIn('bitmap pmh0_shol1000', text)
+        # the badge alone is a transparent node: its clear texels show the band, not the background (spikes, section 23)
+        badge = text[text.index('node trimesh pmh0_shol1000b'):]
+        self.assertIn('  transparencyhint 1\n  alpha 0.99\n', badge)
+        self.assertNotIn('alpha 0.99', text[:text.index('node trimesh pmh0_shol1000b')])
         with self.assertRaises(ValueError):
             brassard.model_text('pmh0_shoulderl01000', mesh, mesh)
 

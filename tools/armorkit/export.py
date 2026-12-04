@@ -230,7 +230,7 @@ def compile_models(sources, output, *, tool=None, game=None, resources=()):
             got = sum(int(count) for count in re.findall(r'^\s*faces (\d+)', decompiled(target, tool=tool, game=game), re.M))
         else:
             try:
-                got = sum(len(mesh['faces']) for mesh in native_reader.decode(target.read_bytes(), source.stem, require_tangents=False, apply_rigid_transforms=True))
+                got = sum(len(mesh['faces']) for mesh in native_reader.decode(target.read_bytes(), source.stem, require_tangents=False, apply_rigid_transforms=True, allow_constant_alpha=True))
             except ValueError as error:
                 raise ValueError(f'{source.name} compiled to a model that cannot be read back: {error}') from error
         require(got == wanted, f'{source.name} compiled to {got} faces, not the {wanted} of its source')

@@ -48,6 +48,7 @@ first 40 failures; `--report FILE` writes all of it.
 
 Publishing grants no approval: the client is the evidence, and the user's review comes before the commit.
 """
+import datetime
 import functools
 import hashlib
 import json
@@ -650,7 +651,7 @@ def model_textures(path, read_back=None):
         names = re.findall(r'^\s*bitmap\s+(\S+)', blob.decode('cp1252', errors='replace'), re.M)
         return sorted({name.lower() for name in names if name.lower() != 'null'})
     try:
-        meshes = native_reader.decode(blob, path.stem, require_tangents=False)
+        meshes = native_reader.decode(blob, path.stem, require_tangents=False, allow_constant_alpha=True)
         first = [(mesh.get('textures') or [''])[0] or '' for mesh in meshes]
     except ValueError as refused:
         if read_back is None:
@@ -739,7 +740,7 @@ def icons(parts, pack, body_pack):
                 shades, layers = export.read_tint(Path(pack[model + '.plt']).read_bytes())
                 blob = Path(pack[model + '.mdl']).read_bytes()
                 meshes = (ascii_meshes(blob.decode('cp1252')) if is_ascii_model(blob)  # a robe's ASCII skin, in body space
-                          else native_reader.decode(blob, model, require_tangents=False, apply_rigid_transforms=True))
+                          else native_reader.decode(blob, model, require_tangents=False, apply_rigid_transforms=True, allow_constant_alpha=True))
                 drawn = [(mesh['position'] @ bone[:3, :3].T + bone[:3, 3], mesh['faces'].astype(int), mesh['uv'], shades, layers) for mesh in meshes
                          if ((mesh.get('textures') or [''])[0] or '').lower() != logo.STRIP]  # a badge is on the logo strip, not on the tint texture
                 waist = rigs[body][seams.JOINTS['waist']['centre']][2, 3]
@@ -1226,14 +1227,20 @@ def publish(registry_path, bakes, stock, *, records=(), briefs=(), root=None, tr
             shutil.rmtree(work, ignore_errors=True)
 
 
-def relogo(*, root=None, trial=False, dry_run=False, repo=REPO, write=logo.write):
+def relogo(*, root=None, trial=False, dry_run=False, repo=REPO, write=logo.write, badges=(), records=(), reason=None, today=None):
     """Put the kit's logo strip in place of the published one: the report.
 
     A new logo is a new picture in `logos/` and its name in `logo.CELLS`; the strip, and with another count of
     cells the shader, are then other files than the ones published, which nothing else may change. This writes
     the kit's three files (`logo.FILES`, made by `write`) over the pack's and records their hashes and the
-    cells in the handoff, where the first part with a badge recorded them. No part is touched: a badge reads
-    whatever strip the pack holds.
+    cells in the handoff, where the first part with a badge recorded them. A badge reads whatever strip the
+    pack holds, so no part need be touched.
+
+    `badges` are bakes of published parts with a badge, drawn again with the kit's badge (the strip's alpha shows
+    only on a transparent node, `logo.BADGE_LINES`: user, 2026-12-04). Each takes the place of the published
+    bake of its model, body and number: its models are written over the published ones, every other file of it
+    must be the one published (gate `badges`), and the outfit's handoff entry keeps what it replaced under
+    `rebuilt`, with `reason` and the history `records` ((model, file) pairs) of the new bake.
 
     It fails, and writes nothing into the repository, unless the pack has a published logo, its three files
     are still the ones recorded (`published`), the material, parameter and strip keep their names, and every
@@ -1242,6 +1249,7 @@ def relogo(*, root=None, trial=False, dry_run=False, repo=REPO, write=logo.write
     repo = Path(repo).resolve()
     require(not (trial and dry_run), 'A trial writes its scratch root; a dry run writes nothing: ask for one of them')
     require(trial or root is None, 'A root is a trial\'s scratch folder: pass trial=True with it, or no root to publish into the repository')
+    require(not badges or reason, 'A part drawn again is published with the reason it was: give one')
     root = seed(root, repo) if trial else repo
     parts, handoff = published(root)
     before, now = handoff.get('logo'), logo.record()
@@ -1257,21 +1265,61 @@ def relogo(*, root=None, trial=False, dry_run=False, repo=REPO, write=logo.write
         if now['cells'].get(name) != cell:
             failures.append(failure('cells', name, f'published as cell {cell} and now ' + (f'cell {now["cells"][name]}' if name in now['cells'] else 'gone')
                                     + ': a cell once given keeps its name and number, which SR_NWN stores'))
+    # parts drawn again with the kit's badge: their models replace the published ones, and nothing else of them changes
+    given = {}
+    for model, path in records:
+        given.setdefault(model, []).append(Path(path))
+    redrawn, rebuilt = {}, []
+    for folder in badges:
+        found = survey(folder)
+        record = found['record']
+        label = f'{record["body"]} {record["model"]}'
+        failures += [failure('badges', model, why) for model, why in found['wrong']]
+        outfit = next((one for one in handoff['outfits'] if (one['model'], one['body'], one['number']) == (record['model'], record['body'], record['number'])), None)
+        if outfit is None or 'logo' not in record:
+            failures.append(failure('badges', label, f'no published part of {record["number"]} with a badge is this bake\'s: publish it first'))
+            continue
+        if not given.get(record['model']):
+            failures.append(failure('badges', label, f'no record of how {record["model"]} was drawn again: pin it (--record {record["model"]}=FILE)'))
+        held = {resource['name']: resource for resource in outfit['resources'] if resource['name'] not in logo.FILES}
+        files = {name: path for name, path in found['files'].items() if name not in logo.FILES}
+        if set(files) != set(held):
+            failures.append(failure('badges', label, 'its files are not the ones published: ' + ', '.join(sorted(set(files) ^ set(held)))))
+            continue
+        before_files = []
+        for name, path in sorted(files.items()):
+            digest = sha(path)
+            if name.endswith('.mdl'):
+                if digest != held[name]['sha256']:
+                    redrawn[name] = (path, held[name], digest)
+                    before_files.append({'name': name, 'sha256': held[name]['sha256'], 'bytes': held[name]['bytes']})
+            elif digest != held[name]['sha256']:
+                failures.append(failure('badges', name, 'only the models of a part drawn again are replaced: this file is not the one published'))
+        rebuilt.append((outfit, found, before_files, given.get(record['model'], [])))
     work = Path(tempfile.mkdtemp(prefix='armorkit-logo-'))
     try:
         write(work)
         hashes = {name: sha(work / name) for name in logo.FILES}
         changed = sorted(name for name in logo.FILES if hashes[name] != entries[name]['sha256'])
-        require(changed or before != now, f'The kit\'s logo strip is the one {PACK} holds: there is nothing to replace')
+        require(changed or before != now or redrawn, f'The kit\'s logo strip is the one {PACK} holds: there is nothing to replace')
         report = {'root': str(root), 'trial': bool(trial), 'passed': not failures, 'failures': failures, 'failuresByGate': counted(failures), 'files': changed,
                   'cells': {'added': sorted(set(now['cells']) - set(before['cells']), key=now['cells'].get), 'kept': len(set(now['cells']) & set(before['cells']))},
-                  'written': False}
+                  'models': sorted(redrawn), 'written': False}
         if dry_run or (failures and not trial):
             return report
         for name in logo.FILES:
             entries[name].update(sha256=hashes[name], bytes=(work / name).stat().st_size)
         handoff['logo'] = now
+        pinned = lambda path: {'name': '/'.join(path.resolve().parts[-2:]), 'sha256': sha(path), 'bytes': path.stat().st_size}
+        for outfit, found, before_files, history in rebuilt:
+            outfit.setdefault('rebuilt', []).append({'date': today or datetime.date.today().isoformat(), 'reason': reason, 'bake': outfit['bake'],
+                                                     'records': outfit['records'], 'files': before_files})
+            outfit['bake'] = {**outfit['bake'], 'sha256': found['sha256'], 'triangles': triangles(found['record'])}
+            outfit['records'] = [pinned(path) for path in history]
+        for name, (path, entry, digest) in redrawn.items():
+            entry.update(sha256=digest, bytes=path.stat().st_size)
         targets = {root / PACK / name: (work / name).read_bytes() for name in changed}
+        targets.update({root / pack_of(name) / name: path.read_bytes() for name, (path, _, _) in redrawn.items()})
         targets[root / HANDOFF] = (json.dumps(handoff, indent=1) + '\n').encode('utf-8')
         saved = {path: path.read_bytes() if path.is_file() else None for path in targets}
         try:
@@ -1317,8 +1365,9 @@ def command(args):
 
 
 def command_logos(args):
-    """The `logos` command: the strip alone (`relogo`). Prints the report and returns its exit code."""
-    return finish(relogo(root=args.trial, trial=bool(args.trial), dry_run=args.dry_run), args)
+    """The `logos` command: the strip, with the parts drawn again for it (`relogo`). Prints the report and returns its exit code."""
+    return finish(relogo(root=args.trial, trial=bool(args.trial), dry_run=args.dry_run, badges=getattr(args, 'badge', ()),
+                         records=pairs(getattr(args, 'record', ()), '--record'), reason=getattr(args, 'reason', None)), args)
 
 
 def finish(report, args):

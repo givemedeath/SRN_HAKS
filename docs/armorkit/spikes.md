@@ -644,6 +644,7 @@ script `.tmp/print-proof/proof.py`; sheets in `output/armorkit/street-casual/pri
 | 5 | run 4's shader, dropping texels | Still black where dropped: the badge's depth is written before the colour pass, so the shirt behind it is not drawn |
 | 6 | run 5 and the node's `alpha 0.99` | Clear texels show the shirt: cut-outs read cleanly; no call shows nothing at all |
 | 7 | run 6, dropping only texels under 0.02 and blending by alpha | Soft edges and the half-clear shadow blend into the shirt (*print-proof-7-contrast*, *-realistic*) |
+| 8 | the stock `fslit` again, with the node's `alpha 0.99` | As run 6: clear texels show the shirt. The custom fragment shader is not needed (*print-proof-8-contrast*) |
 
 * A creature carries two material values at once: every actor showed its own print and its own shoulder logo
   (cells 1 and 3, 2 and 1, 3 and 11, 2 and 5), standing and talking.
@@ -652,13 +653,20 @@ script `.tmp/print-proof/proof.py`; sheets in `output/armorkit/street-casual/pri
 * The client logs record no shader error in any run.
 
 **Verdict.** A print is a badge on its own material, `srn_print`, with its own strip and value, set per wearer as
-the logo is: no tie to the shoulder or lanyard logo. A print with clear parts needs three things together: a
-32-bit strip with alpha, a fragment shader that reads the alpha after `SetupStandardShaderInputs` and drops or
-blends by it, and `alpha 0.99` on the badge's node, which keeps its depth out of the pass before the colour.
-Without the last, a dropped texel shows the background, not the shirt.
+the logo is: no tie to the shoulder or lanyard logo. A print with clear parts needs two things together: a
+32-bit strip with alpha, and `alpha 0.99` (with `transparencyhint 1`) on the badge's node, which draws it after
+the opaque meshes and keeps its depth out of the pass before the colour. The stock `fslit` then blends by the
+strip's alpha (run 8). Without the node's alpha a clear texel shows the background, not the shirt, whatever
+the fragment shader does (runs 1 to 5). A custom fragment shader that reads the texture must do so after
+`SetupStandardShaderInputs`, which sets `vTexCoords` (runs 2 to 4).
 
 Not checked: the female chest and other bodies; a print over a fold the badge does not follow (the badge
 stands at most 2.1 cm deep across its width on this shirt); other players, saves, area changes and other
 cards and builds, as section 18; the order of two transparent meshes over one another; a print on the back.
-The shoulder logo has the same dark square: its pictures are RGB with a dark background, so a cut-out logo
-needs pictures with alpha, this shader and `alpha 0.99` on the brassard's badge, then a new brassard 1000.
+
+**Follow-up, the shoulder logo (user, 2026-12-04: "fix the logo").** The shoulder logo showed the same dark
+square: its pictures keep the dark ground they were cut from. `logo.strip` now takes that ground out
+(`logo.clear`) and writes a 32-bit strip, cell 0 clear, and the brassard's badge is a transparent node
+(`logo.BADGE_LINES`). Brassard 1000 was drawn again on all 20 bodies and published with the strip by
+`logos --badge` (the handoff keeps what it replaced under `rebuilt`). A logo's legibility now depends on the band's
+colour: a white logo fades on a light band, a red one on a red band.

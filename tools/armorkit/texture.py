@@ -985,12 +985,14 @@ def normal_map(uvs, faces, positions, normals, posed, read, size, pad=PAD + 2, a
 
 
 def tga(image):
-    """The bytes of an uncompressed 24-bit TGA from 0-1 RGB rows that run from v = 0: its first stored row is
-    the picture's bottom row, which is where the game puts v = 0."""
+    """The bytes of an uncompressed TGA from 0-1 RGB rows, or RGBA rows for 32 bits with alpha, that run from
+    v = 0: its first stored row is the picture's bottom row, which is where the game puts v = 0."""
     pixels = (np.clip(np.asarray(image, float), 0.0, 1.0) * 255 + 0.5).astype(np.uint8)
-    require(pixels.ndim == 3 and pixels.shape[2] == 3 and pixels.size, 'An image is rows of RGB pixels')
-    height, width = pixels.shape[:2]
-    return bytes([0, 0, 2]) + bytes(9) + width.to_bytes(2, 'little') + height.to_bytes(2, 'little') + bytes([24, 0]) + pixels[:, :, ::-1].tobytes()
+    require(pixels.ndim == 3 and pixels.shape[2] in (3, 4) and pixels.size, 'An image is rows of RGB or RGBA pixels')
+    height, width, depth = pixels.shape
+    order = [2, 1, 0] + ([3] if depth == 4 else [])  # stored BGR(A)
+    return (bytes([0, 0, 2]) + bytes(9) + width.to_bytes(2, 'little') + height.to_bytes(2, 'little') + bytes([8 * depth, 8 if depth == 4 else 0])
+            + pixels[:, :, order].tobytes())
 
 
 def read_tga(blob):

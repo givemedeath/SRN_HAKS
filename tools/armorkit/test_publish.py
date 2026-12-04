@@ -858,6 +858,47 @@ class DrawnPieceTests(Workspace):
         self.assertEqual((report['failuresByGate'], report['written']), ({'published': 1}, False))
         self.assertEqual((handoff.read_bytes(), (pack / logo.FILES[2]).read_bytes()), (held, b'a longer strip'))
 
+    def test_parts_drawn_again_for_a_clear_strip_replace_their_models_with_it(self):
+        self.assertEqual(self.publish(self.bakes, **self.options)['failures'], [])
+        pack, handoff = self.repo / 'srn_parts', self.repo / publish.HANDOFF
+        held = handoff.read_bytes()
+        again = []
+        for body in registry.BODIES:  # drawn again: new models, the band and the logo's files as published
+            folder = brassard(self.root / 'again' / body, body)
+            for token in ('shol', 'shor'):
+                (folder / 'resources' / f'{registry.model_name(body, token, 1000)}.mdl').write_bytes(bytes(4) + b'transparent badge')
+            again.append(folder)
+
+        def write(folder):
+            for name in logo.FILES:
+                (Path(folder) / name).write_bytes(b'clear strip' if name.endswith('.tga') else b'text\n')
+        options = {'repo': self.repo, 'write': write, 'records': [('brassard-test', self.ledger)], 'today': '2026-12-04'}
+        with self.assertRaisesRegex(ValueError, 'the reason'):
+            publish.relogo(badges=again, **options)
+        report = publish.relogo(badges=again, reason='the strip has alpha', dry_run=True, **options)
+        self.assertEqual((report['passed'], report['files'], len(report['models']), report['written']), (True, [logo.FILES[2]], 40, False))
+        # a band changed with it, an unpublished part and a missing record fail, and write nothing
+        (again[0] / 'resources' / 'pmh0_shol1000.plt').write_bytes(b'another band')
+        stray = brassard(self.root / 'stray' / 'pmh0', 'pmh0')
+        record = json.loads((stray / 'bake.json').read_text(encoding='utf-8'))
+        (stray / 'bake.json').write_text(json.dumps({**record, 'model': 'another-band'}), encoding='utf-8')
+        report = publish.relogo(badges=again + [stray], reason='the strip has alpha', **{**options, 'records': []})
+        self.assertEqual(report['failuresByGate'], {'badges': 2 + 20})
+        self.assertIn('only the models of a part drawn again are replaced', ' '.join(one['reason'] for one in report['failures']))
+        self.assertEqual(handoff.read_bytes(), held)
+        (again[0] / 'resources' / 'pmh0_shol1000.plt').write_bytes(b'band')
+        report = publish.relogo(badges=again, reason='the strip has alpha', **options)
+        self.assertTrue(report['written'], report['failures'])
+        self.assertEqual(((pack / 'pmh0_shol1000.mdl').read_bytes(), (pack / logo.FILES[2]).read_bytes()), (bytes(4) + b'transparent badge', b'clear strip'))
+        outfit = json.loads(handoff.read_text(encoding='utf-8'))['outfits'][0]
+        recorded = {one['name']: one['sha256'] for one in outfit['resources']}
+        self.assertEqual(recorded['pmh0_shol1000.mdl'], publish.sha(pack / 'pmh0_shol1000.mdl'))
+        self.assertEqual([(one['date'], one['reason'], [row['name'] for row in one['files']]) for one in outfit['rebuilt']],
+                         [('2026-12-04', 'the strip has alpha', ['pmh0_shol1000.mdl', 'pmh0_shor1000.mdl'])])
+        # what is published is again what its handoff records: the next publication passes
+        self.registry.write_text(json.dumps(document(BRASSARD, *PARTS)), encoding='utf-8')
+        self.assertEqual(self.publish(shared(), textures=named)['failures'], [])
+
     def plain(self):
         path = self.root / 'plain.json'
         path.write_text(json.dumps(document(*PARTS)), encoding='utf-8')
