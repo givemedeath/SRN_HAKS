@@ -868,7 +868,7 @@ def published(root):
 
 
 def seed(root, repo=REPO):
-    """Make `root` a trial root: marked as one, with the repository's own tables, parts pack and records copied
+    """Make `root` a trial root: marked as one, with the repository's own tables, parts and robe packs and records copied
     in where it has none, so that a trial stands on what is published. The repository is never a trial root."""
     root, repo = Path(root).resolve(), Path(repo).resolve()
     require((root != repo and repo not in root.parents) or (repo / 'output') in root.parents or (repo / '.tmp') in root.parents,
