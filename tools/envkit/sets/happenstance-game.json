@@ -36,7 +36,6 @@
     "ek_hs_keg": {"source": "local/hs-keg-l1", "height": 0.6, "colour": 1024, "placeable": {"label": "Happenstance, Beer Keg", "sound": 28, "category": 216}},
     "ek_hs_safe": {"source": "local/hs-safe-l1", "height": 0.6, "colour": 1024, "placeable": {"label": "Happenstance, Floor Safe", "sound": 28, "category": 216}},
     "ek_hs_gearcase": {"source": "local/hs-gear-case-l1", "height": 0.4, "colour": 1024, "lit": [{"part": "amber indicator", "box": [[-0.045, 0.2, 0.165], [0.045, 0.34, 0.225]], "saturation": 0.4, "value": 0.35}], "measuredAt": {"height": 0.4}, "placeable": {"label": "Happenstance, Gear Case", "sound": 28, "category": 216, "light": null}},
-    "ek_hs_trashcan": {"source": "local/hs-trash-can-l1", "height": 0.7, "colour": 1024, "placeable": {"label": "Happenstance, Trash Can", "sound": 28, "category": 213}},
     "ek_hs_clubchr": {"source": "local/hs-lounge-chair-l1", "height": 1.1, "colour": 1024, "placeable": {"label": "Happenstance, Club Chair", "sound": 27, "category": 218}},
     "ek_hs_sofa": {"source": "local/hs-lounge-sofa-l1", "height": 1.0, "colour": 1024, "placeable": {"label": "Happenstance, Chesterfield Sofa", "sound": 27, "category": 218}},
     "ek_hs_stool": {"source": "local/hs-bar-stool-round-l2", "height": 0.9, "colour": 1024, "placeable": {"label": "Happenstance, Bar Stool, Round", "sound": 27, "category": 218}},

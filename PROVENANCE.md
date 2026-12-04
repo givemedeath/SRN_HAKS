@@ -1640,18 +1640,18 @@ ground lit by the canopy and the two lamps. Placed in the Toolset the same day f
 
 ## Happenstance props made locally (`srn_envprop`, `srn_2da`; 2026-12-04)
 
-Twenty more envkit props from the Happenstance nightclub concept sheet join `srn_envprop`, each with a row appended
-to `srn_2da/placeables.2da` (22978-22997, labelled `[envkit]Happenstance, ...`). Four finish the sheet's exterior:
+Nineteen more envkit props from the Happenstance nightclub concept sheet join `srn_envprop`, each with a row appended
+to `srn_2da/placeables.2da` (22978-22996, labelled `[envkit]Happenstance, ...`). Four finish the sheet's exterior:
 curb section `ek_hs_curb`, sidewalk section `ek_hs_sidewalk`, graffiti panel `ek_hs_graffiti` and satellite dish
-`ek_hs_dish`. Sixteen begin its interior: beer keg `ek_hs_keg`, floor safe `ek_hs_safe`, gear case `ek_hs_gearcase`,
-trash can `ek_hs_trashcan`, club chair `ek_hs_clubchr`, chesterfield sofa `ek_hs_sofa`, round, square and high-backed
+`ek_hs_dish`. Fifteen begin its interior: beer keg `ek_hs_keg`, floor safe `ek_hs_safe`, gear case `ek_hs_gearcase`,
+club chair `ek_hs_clubchr`, chesterfield sofa `ek_hs_sofa`, round, square and high-backed
 bar stools `ek_hs_stool`, `ek_hs_stoolsq` and `ek_hs_stoolhi`, square and round cafe tables `ek_hs_cafesq` and
 `ek_hs_caferd`, steel cafe chair `ek_hs_chairmt`, leather dining chair `ek_hs_chairup`, liquor crate `ek_hs_crate`,
 coffee table `ek_hs_coffee` and cocktail table `ek_hs_cocktail`. No existing row changes. Each prop is a compiled
 model, a collision file, a material file and its maps (colour 1024; the dish 2048), and a blueprint named as its
 model, offered through `srn_placeable`'s `placeablepalstd.itp`. The building will not be made (operator, 2026-12-04: "cancel the building").
 
-Fourteen more follow the same day (rows 22998-23011): wall speaker `ek_hs_speaker`, keypad access panel
+Fourteen more follow the same day (rows 22997-23010): wall speaker `ek_hs_speaker`, keypad access panel
 `ek_hs_keypad`, vent grille `ek_hs_vent`, trideo screen `ek_hs_trideo`, dartboard `ek_hs_darts`, wall sconce
 `ek_hs_sconce`, cash register `ek_hs_register`, AR gaming cabinet `ek_hs_arterm`, booth bench and corner booth
 `ek_hs_booth` and `ek_hs_boothcnr`, DJ booth `ek_hs_djbooth`, meeting table `ek_hs_meeting`, ceiling fan
@@ -1663,20 +1663,21 @@ attempt set askew. The ceiling vent is hung as a wall grille, with the depth the
 away, as is a scrap behind the trideo screen, a cylinder behind the DJ booth and a strip behind the sconce. Six
 glow at night (keypad, trideo screen, register, AR cabinet, DJ booth and sconce) and the sconce casts a light.
 
-Fifteen of the sheet's props are not made. Eight wait for Meshy, the local generator's shapes or painting falling
+Sixteen of the sheet's props are not made. Eight wait for Meshy, the local generator's shapes or painting falling
 short (operator, 2026-12-04: "Wait for Meshy"; "the curved bar needs procedural or wait on meshy. Many of the others
 still have quality issues, especially bottles and screens"; "Only the worst four"): the straight bar, bar corner
-and bar end, the pendant light, the back bar, the bottle display, the news kiosk and the slot machine. Seven are
+and bar end, the pendant light, the back bar, the bottle display, the news kiosk and the slot machine. Eight are
 dropped as kinds the packs already hold enough of (operator, 2026-12-04: "don't we have enough security cameras
 already?"; "check for other unnecessary duplication while still retaining a bit of variety"): the bollard, the
 security camera (the sheet's stands as the Stuffer Shack one), the concrete barrier, the wooden crate, the fern
-planter, the pool table and the rope barrier. Each of the seven was generated and reviewed before it was dropped,
+planter, the pool table, the rope barrier and the trash can ("Drop trash can"; Stuffer Shack and Pulse Tech have one
+each). Each of the eight was generated and reviewed before it was dropped,
 except the bollard, which never came out whole.
 
 Origin: no paid service and no third-party mesh or texture was used. Each prop was cropped from the operator's
 concept sheet and redrawn locally with Qwen-Image as a plain reference, as the earlier Happenstance props were. The
 curb, the sidewalk and the graffiti panel are boxes built in code (`envkit built`, `tools/envkit/built.py`) and
-painted with the faces of their references. The other seventeen were generated locally with Pixal3D on Trellis 2 in
+painted with the faces of their references. The other sixteen were generated locally with Pixal3D on Trellis 2 in
 the shared ComfyUI (`tools/envkit/local.py`), remeshed as one solid on a coarse grid and reduced to 3,000 triangles
 (the steel cafe chair to 6,000, where 3,000 crossed the skins of its thin frame).
 
@@ -1689,7 +1690,7 @@ cocktail table is blotched with rust and pink, the leather dining chair has smal
 the coffee table a small pale label on its apron.
 
 Checked in the game client from the converted files, with a figure for scale: the dish and the three built props on
-2026-12-03, the sixteen interior props by day on 2026-12-04, and the gear case and cocktail table by night that day; the twenty
+2026-12-03, the interior props by day on 2026-12-04, and the gear case and cocktail table by night that day; the
 later props by day and their lit ones by night, also on 2026-12-04. Not checked from the pack's files, and the glows
 were not put out by script.
 
