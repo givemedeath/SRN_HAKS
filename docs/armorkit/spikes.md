@@ -670,3 +670,9 @@ square: its pictures keep the dark ground they were cut from. `logo.strip` now t
 (`logo.BADGE_LINES`). Brassard 1000 was drawn again on all 20 bodies and published with the strip by
 `logos --badge` (the handoff keeps what it replaced under `rebuilt`). A logo's legibility now depends on the band's
 colour: a white logo fades on a light band, a red one on a red band.
+
+The cut-out first left each clear texel the dark ground's colour, which the game's filtering and mipmaps carry to
+a logo's edge. A clear texel now takes the colour of the nearest whole one (`logo.filled`), and the strip was
+written again by `logos`. Seen in the client the same day: over 6020 on `pmh0` in the contrast colours (cells 0, 1,
+3, 5, 10, 11), and over 3010 on `pfh0` in realistic colours (cells 2, 4, 6, 7, 8, 9). There is no dark ring, and
+cell 0 shows nothing.
