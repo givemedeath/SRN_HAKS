@@ -1,0 +1,8 @@
+renderhint NormalAndSpecMapped
+
+texture0 servertb
+texture1 servertb_n
+texture2 servertb_s
+texture3 servertb_r
+texture4 null
+texture5 null

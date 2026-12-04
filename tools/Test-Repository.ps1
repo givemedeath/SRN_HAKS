@@ -88,6 +88,7 @@ $resourceProviders = @{}
 $provenanceText = Get-Content -LiteralPath (Join-Path $repoRoot 'PROVENANCE.md') -Raw
 $softLimit = 15MB
 $hardLimit = 100MB
+$packLimit = 1900MB
 
 foreach ($name in $registeredNames) {
     $pack = $packByName[$name]
@@ -100,6 +101,18 @@ foreach ($name in $registeredNames) {
         Add-ValidationError "HAK '$name' contains subdirectories; packable directories must be flat."
     }
     $files = @(Get-ChildItem -LiteralPath $packPath -File -Force)
+    # A built hak past 2 GiB loads without an error and silently loses every resource stored past 2 GiB (client probe,
+    # docs/pbr/plan.md, 2026-11-28); nwn_erf refuses one anyway. Packs are kept under the 1,900 MiB envkit fills to.
+    $packBytes = if ($files.Count -gt 0) { [int64](($files | Measure-Object -Property Length -Sum).Sum) } else { [int64]0 }
+    if ($copiesByPack.ContainsKey($name)) {
+        foreach ($held in $copiesByPack[$name].Values) {
+            $heldPath = Join-Path $packPath $held
+            if (Test-Path -LiteralPath $heldPath -PathType Leaf) { $packBytes += (Get-Item -LiteralPath $heldPath).Length }
+        }
+    }
+    if ($packBytes -gt $packLimit) {
+        Add-ValidationError ("HAK '$name' holds {0:N0} MiB; a pack is kept under {1:N0} MiB (a built hak past 2 GiB loses resources silently)." -f ($packBytes / 1MB), ($packLimit / 1MB))
+    }
     if ($files.Count -gt 0 -and $provenanceText -cnotmatch [regex]::Escape($name)) {
         Add-ValidationError "PROVENANCE.md has no content-batch entry mentioning '$name'."
     }
@@ -128,6 +141,12 @@ foreach ($name in $registeredNames) {
                 if ($setLine -match '^(Interior|HasHeightTransition|Grass|MainLight1|MainLight2|SourceLight1|SourceLight2|AnimLoop1|AnimLoop2|AnimLoop3)=(-?\d+)$' -and $Matches[2] -notin @('0', '1')) {
                     Add-ValidationError "SET boolean field '$($Matches[1])' must be 0 or 1 at '$relativeFile`:$setLineNumber'; found '$($Matches[2])'."
                 }
+                # A tile model (and its walkmesh, which has its name) is named in 15 characters at most (tilekit.TILE_MODEL): the Toolset
+                # (v89.8193.37), saving an edited area, turned every tile whose model's name was a full 16 characters into another tile
+                # (the Motorpool Garage's ek_gr_garage_t00 and on, each saved as tile 512; SRN_SPRAWLER, 2026-12-02).
+                if ($setLine -match '^Model=(\S{16,})\s*$') {
+                    Add-ValidationError "SET tile model '$($Matches[1])' at '$relativeFile`:$setLineNumber' is named in $($Matches[1].Length) characters; the Toolset loses a tile whose model's name is longer than 15."
+                }
             }
             $setText = [System.Text.Encoding]::GetEncoding(28591).GetString([System.IO.File]::ReadAllBytes($file.FullName))
             $loneLineFeed = [regex]::Match($setText, '(?<!\r)\n')
@@ -152,6 +171,34 @@ foreach ($exceptionPath in $sizeExceptions.Keys) {
     $absoluteExceptionPath = Join-Path $repoRoot $exceptionPath.Replace('/', [IO.Path]::DirectorySeparatorChar)
     if (-not (Test-Path -LiteralPath $absoluteExceptionPath -PathType Leaf)) {
         Add-ValidationError "Stale size exception references missing file '$exceptionPath'."
+    }
+}
+
+# An overlay pack (a PBR companion, docs/pbr/plan.md) is listed above its base in every module and holds new versions of
+# the base's resources: a name the two share is an expected override without an entry of its own.
+$overlayBase = @{}
+$overlays = if ($configuration.PSObject.Properties.Name -contains 'Overlays') { @($configuration.Overlays) } else { @() }
+foreach ($overlay in $overlays) {
+    if ($null -eq $overlay) { continue }
+    # Each field is looked for before it is read: strict mode stops the whole check on a missing one.
+    $top = if ($overlay -is [pscustomobject] -and $overlay.PSObject.Properties['Pack']) { [string]$overlay.Pack } else { '' }
+    $under = if ($overlay -is [pscustomobject] -and $overlay.PSObject.Properties['Over']) { [string]$overlay.Over } else { '' }
+    if (-not $packByName.ContainsKey($top) -or -not $packByName.ContainsKey($under) -or $top -eq $under) {
+        Add-ValidationError "Overlay '$top' over '$under' must name two different registered packs."
+    }
+    elseif ($overlayBase.ContainsKey($top)) { Add-ValidationError "Overlay '$top' is declared twice." }
+    else { $overlayBase[$top] = $under }
+}
+# An overlay covers pictures and materials only (user, 2026-11-29): any other file a companion shares with its base (a
+# stray model or blueprint) would replace the original silently, so it still needs its ExpectedOverrides entry.
+$overlayKinds = @('.dds', '.tga', '.plt', '.mtr', '.txi')
+foreach ($resource in @($resourceProviders.Keys)) {
+    if ($overlayKinds -notcontains [System.IO.Path]::GetExtension([string]$resource).ToLowerInvariant()) { continue }
+    $providers = @($resourceProviders[$resource] | Sort-Object -Unique)
+    $kept = @($providers | Where-Object { -not ($overlayBase.ContainsKey($_) -and $providers -contains $overlayBase[$_]) })
+    if ($kept.Count -ne $providers.Count) {
+        $resourceProviders[$resource] = [System.Collections.Generic.List[string]]::new()
+        foreach ($provider in $kept) { $resourceProviders[$resource].Add($provider) }
     }
 }
 
@@ -478,6 +525,14 @@ if ((Test-Path -LiteralPath $partsRegistryPath -PathType Leaf) -or (Test-Path -L
     }
     catch { Add-ValidationError "Armor parts validation failed: $($_.Exception.Message)" }
 }
+
+# Merge conflict markers in a tracked text file: a merge committed with its conflict left in (PR 211, 2026-11-29: CI
+# durations pushed with markers when the script resolving them failed). git grep reads the tracked text files of the
+# working tree. It exits 1 when nothing matches; anything above that is a failed search, which must not read as clean.
+$conflicted = @(& git -C $repoRoot grep -I -n -E '^(<<<<<<<|>>>>>>>)( |$)' 2>$null)
+if ($LASTEXITCODE -gt 1) { Add-ValidationError "The merge conflict marker search failed (git grep exit $LASTEXITCODE)." }
+$global:LASTEXITCODE = 0  # git grep's 1 for no match is not this script's result
+foreach ($line in $conflicted) { Add-ValidationError "Merge conflict marker left in $line" }
 
 if ($errors.Count -gt 0) {
     foreach ($validationError in $errors) { Write-Error $validationError -ErrorAction Continue }

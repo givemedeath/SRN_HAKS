@@ -1,0 +1,8 @@
+renderhint NormalAndSpecMapped
+
+texture0 pkt_medbench
+texture1 pkt_medbench_n
+texture2 pkt_medbench_s
+texture3 pkt_medbench_r
+texture4 null
+texture5 null

@@ -1,0 +1,8 @@
+renderhint NormalAndSpecMapped
+
+texture0 bh_plc_alch_r
+texture1 bh_plc_alch_r_n
+texture2 bh_plc_alch_r_s
+texture3 bh_plc_alch_r_r
+texture4 null
+texture5 null

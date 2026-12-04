@@ -1,0 +1,8 @@
+renderhint NormalAndSpecMapped
+
+texture0 pumpkinplant
+texture1 pumpkinplant_n
+texture2 pumpkinplant_s
+texture3 pumpkinplant_r
+texture4 null
+texture5 null

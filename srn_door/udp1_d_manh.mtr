@@ -1,0 +1,8 @@
+renderhint NormalAndSpecMapped
+
+texture0 udp1_d_manh
+texture1 udp1_d_manh_n
+texture2 udp1_d_manh_s
+texture3 udp1_d_manh_r
+texture4 null
+texture5 null

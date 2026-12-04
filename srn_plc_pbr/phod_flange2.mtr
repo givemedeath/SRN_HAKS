@@ -1,0 +1,8 @@
+renderhint NormalAndSpecMapped
+
+texture0 phod_flange2
+texture1 phod_flange2_n
+texture2 phod_flange2_s
+texture3 phod_flange2_r
+texture4 null
+texture5 null

@@ -1203,9 +1203,20 @@ steel door on its front, a blank sign board under a red neon motorcycle, and pip
 roof, as one 3 by 2 tile group, `Motorpool`, offered in D20 Modern Exterior (`dgt04`, on Concrete) and D20 Suburbs
 (`udp1`, on Asphalt). Its six tile records are appended to each set file (`dgt04` tiles 534-539, group 64; `udp1`
 tiles 776-781, group 113) and the group is listed under Groups in each palette as `Motorpool Garage 3x2`. No existing
-tile or group number changes. The six tile models (`ek_gr_garage_t00` to `_t12`, compiled), their walkmeshes, area-map
-pictures (`ek_gr_garage_m00` to `_m12`) and the building's material and maps live in `srn_t_common`: its colour,
+tile or group number changes. The six tile models (`ek_gr_garag_t00` to `_t12`, compiled), their walkmeshes, area-map
+pictures (`ek_gr_garag_m00` to `_m12`) and the building's material and maps live in `srn_t_common`: its colour,
 `_n`, `_s` and `_r` maps, a glow map `_i`, a halo `_h` and a lights-out material `_o`.
+
+Renamed on 2026-12-02: the group was `ek_gr_garage`, and its tile models' names (`ek_gr_garage_t00` and on) were a
+full 16 characters. The Toolset (v89.8193.37), saving an edited area, turned every tile of such a model into another
+tile (found in a SRN_SPRAWLER export, and not seen with the same models under 15-character names). The group, its
+models, walkmeshes, area-map pictures, materials and maps are now named `ek_gr_garag`; the names inside the compiled
+models, walkmeshes and materials, the set files and the palettes were rewritten to match, and nothing else of them
+changed. No tile or group number changed. A project that scripts the garage's lights takes its material names from
+the catalog's `lights` again: `ek_gr_garag`, `ek_gr_garag_o`, `ek_gr_garag_i` and `ek_gr_garag_h`, where they were
+`ek_gr_garage` and on (`docs/envkit/lights.md`). Checked in the Toolset the same day from the rebuilt packs, in the city set
+(`srx01`): the group was painted from the palette and saved whole with its door; the saved module was opened again,
+a placeable was added to the area and it was saved again, and its six tiles were still 534 to 539.
 
 Origin: the concept sheet `44_ghost_riders_motorpool.png` was supplied by the SRN project operator, who had the
 building made without the gang's name, murals and logos (2026-11-15); the neon motorcycle stays. The building is one
@@ -2813,3 +2824,8 @@ sources plain material lines inside animations, which the compiler leaves out, w
 - `srn_2da/doortypes.2da` rows 274-281 are copies of the base game's rows 106 (TIB01) and 209-215 (TSW01), keyed to
   `SRX02` for the caverns' and sewers' door hooks. The caverns' set declares the `Room` terrain that tib01's tiles
   use and its set never names.
+
+## PBR Phase 1 pilot companion pack (`srn_plc_pbr`, 2026-11-29)
+
+Contributor: SRN project operator with Antigravity (`tools/tilekit` + local MoGe-2 normal bakes on the shared ComfyUI).
+`srn_plc_pbr` holds the Phase 1 pilot PBR materials (`.mtr`), de-lit colour maps (`.dds`), and normal/shine/roughness/glow maps for 10 `srn_placeable` props (`docs/pbr/phase1-placeables-materials.json`), derived from the existing `srn_placeable` textures whose provenance is recorded above and tracked by hash in `sources/srn_plc_pbr/bases.json`.

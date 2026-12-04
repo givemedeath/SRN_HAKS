@@ -1,0 +1,8 @@
+renderhint NormalAndSpecMapped
+
+texture0 t_toasteraged
+texture1 t_toasteraged_n
+texture2 t_toasteraged_s
+texture3 t_toasteraged_r
+texture4 null
+texture5 null

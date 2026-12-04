@@ -1,0 +1,6 @@
+{
+ "schemaVersion": 1,
+ "kind": "pbr-check-exceptions",
+ "note": "Materials whose maps break their size rule, each with why and when it is fixed. tools/pbr/check.py notes them instead of failing, and fails an entry that no longer needs to be here.",
+ "sizes": {}
+}

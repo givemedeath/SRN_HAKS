@@ -1,0 +1,8 @@
+renderhint NormalAndSpecMapped
+
+texture0 per_tr02
+texture1 per_tr02_n
+texture2 per_tr02_s
+texture3 per_tr02_r
+texture4 null
+texture5 null

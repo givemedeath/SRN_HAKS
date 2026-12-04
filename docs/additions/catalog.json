@@ -3671,19 +3671,19 @@
     539
    ],
    "models": [
-    "ek_gr_garage_t00",
-    "ek_gr_garage_t01",
-    "ek_gr_garage_t02",
-    "ek_gr_garage_t10",
-    "ek_gr_garage_t11",
-    "ek_gr_garage_t12"
+    "ek_gr_garag_t00",
+    "ek_gr_garag_t01",
+    "ek_gr_garag_t02",
+    "ek_gr_garag_t10",
+    "ek_gr_garag_t11",
+    "ek_gr_garag_t12"
    ],
    "pack": "srn_t_common",
    "lights": {
-    "lit": "ek_gr_garage",
-    "out": "ek_gr_garage_o",
-    "glow": "ek_gr_garage_i",
-    "halo": "ek_gr_garage_h",
+    "lit": "ek_gr_garag",
+    "out": "ek_gr_garag_o",
+    "glow": "ek_gr_garag_i",
+    "halo": "ek_gr_garag_h",
     "dark": "ek_off"
    },
    "madeBy": "envkit",
@@ -4220,19 +4220,19 @@
     781
    ],
    "models": [
-    "ek_gr_garage_t00",
-    "ek_gr_garage_t01",
-    "ek_gr_garage_t02",
-    "ek_gr_garage_t10",
-    "ek_gr_garage_t11",
-    "ek_gr_garage_t12"
+    "ek_gr_garag_t00",
+    "ek_gr_garag_t01",
+    "ek_gr_garag_t02",
+    "ek_gr_garag_t10",
+    "ek_gr_garag_t11",
+    "ek_gr_garag_t12"
    ],
    "pack": "srn_t_common",
    "lights": {
-    "lit": "ek_gr_garage",
-    "out": "ek_gr_garage_o",
-    "glow": "ek_gr_garage_i",
-    "halo": "ek_gr_garage_h",
+    "lit": "ek_gr_garag",
+    "out": "ek_gr_garag_o",
+    "glow": "ek_gr_garag_i",
+    "halo": "ek_gr_garag_h",
     "dark": "ek_off"
    },
    "madeBy": "envkit",

@@ -1,0 +1,8 @@
+renderhint NormalAndSpecMapped
+
+texture0 wingtop
+texture1 wingtop_n
+texture2 wingtop_s
+texture3 wingtop_r
+texture4 null
+texture5 null

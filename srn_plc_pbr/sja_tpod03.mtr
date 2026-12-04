@@ -1,0 +1,8 @@
+renderhint NormalAndSpecMapped
+
+texture0 sja_tpod03
+texture1 sja_tpod03_n
+texture2 sja_tpod03_s
+texture3 sja_tpod03_r
+texture4 null
+texture5 null

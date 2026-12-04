@@ -1,0 +1,8 @@
+renderhint NormalAndSpecMapped
+
+texture0 plc_subdroid
+texture1 plc_subdroid_n
+texture2 plc_subdroid_s
+texture3 plc_subdroid_r
+texture4 null
+texture5 null

@@ -1,0 +1,8 @@
+renderhint NormalAndSpecMapped
+
+texture0 scales5
+texture1 scales5_n
+texture2 scales5_s
+texture3 scales5_r
+texture4 null
+texture5 null

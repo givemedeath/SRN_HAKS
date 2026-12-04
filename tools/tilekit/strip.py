@@ -20,7 +20,7 @@ furniture becomes the room's own walked surface, on the ground; one no furniture
 wall). `shell` writes the stripped tile whole: its model with the new walkmesh in it, and its walkmesh file."""
 import numpy as np
 
-from . import geometry, require
+from . import TILE_MODEL, geometry, require
 
 LOW = 0.12  # metres: what lies no higher is on the ground
 LIFT = 0.004  # metres: a flat part this far above another lies on it
@@ -219,6 +219,6 @@ def shell(text, name=None, gone=('furniture', 'rug')):
     end = next(index for index, line in enumerate(body) if line.strip().lower().startswith('endmodelgeom'))
     body[end:end] = tile._walk_node(root, root, *walk); made = chr(10).join(body)
     if name:
-        require(len(name) <= 16 and name == name.lower(), 'A tile model name is a lowercase resref: ' + name)
+        require(len(name) <= TILE_MODEL and name == name.lower(), f'A tile model name is a lowercase name of at most {TILE_MODEL} characters: ' + name)
         made = terrain.renamed(made, {root: name}); root = name
     return made, tile.walk_text(root, walk), out

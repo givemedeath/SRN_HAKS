@@ -273,8 +273,9 @@ class GlowTests(unittest.TestCase):
             pieces = {'ek_x': {'tiles': {'parts': [{'model': 'ek_wing'}, {'model': 'ek_wing'}, {'model': 'ek_crate'}]}}, 'ek_wing': {}, 'ek_crate': {'placeable': {'label': 'Crate', 'sound': 1}}}
             self.assertEqual(convert.building_triangles(pieces, 'ek_x', {'ek_x': 1000, 'ek_wing': 300, 'ek_crate': 50}), 1600)
             long_name = Path(scratch) / 'long.json'  # said when the set is read, not after the model has been shaped
-            long_name.write_text(json.dumps({'models': {'ek_thirteen_c': {'source': 'meshy/x', 'height': 1.0, 'tiles': tiles}}}), encoding='utf-8')
-            with self.assertRaisesRegex(ValueError, 'at most 12'):
+            # twelve characters, whose tiles would be named in a full 16: the Toolset loses such a tile on saving its area (the Motorpool Garage, 2026-12-02)
+            long_name.write_text(json.dumps({'models': {'ek_gr_garage': {'source': 'meshy/x', 'height': 1.0, 'tiles': tiles}}}), encoding='utf-8')
+            with self.assertRaisesRegex(ValueError, 'at most 11 characters: ek_gr_garage'):
                 convert.load_models(long_name)
         ares = convert.load_models(folder / 'ares-depot-game.json')
         self.assertEqual(ares['ek_ad_turret']['turn'], 90); self.assertEqual(len(ares['ek_ad_fence']['mesh']), 2); self.assertIn('paint', ares['ek_ad_depot'])

@@ -1,0 +1,8 @@
+renderhint NormalAndSpecMapped
+
+texture0 angel
+texture1 angel_n
+texture2 angel_s
+texture3 angel_r
+texture4 null
+texture5 null

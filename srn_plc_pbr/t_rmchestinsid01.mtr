@@ -1,0 +1,8 @@
+renderhint NormalAndSpecMapped
+
+texture0 t_rmchestinsid
+texture1 t_rmchestinsid_n
+texture2 t_rmchestinsid_s
+texture3 t_rmchestinsid_r
+texture4 null
+texture5 null

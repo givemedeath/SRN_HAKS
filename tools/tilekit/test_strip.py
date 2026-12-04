@@ -65,6 +65,8 @@ class Sorting(unittest.TestCase):
 
 class Stripping(unittest.TestCase):
     def test_a_stripped_tile_keeps_its_room_and_walks_where_the_furniture_stood(self):
+        with self.assertRaisesRegex(ValueError, 'at most 15 characters'):  # a full 16: a tile the Toolset loses on saving its area
+            strip.shell(room(), 'tst_upstairs_u01')
         made, wok, out = strip.shell(room(), 'tst_u_01')
         self.assertEqual(sorted(out), ['rug', 'table'])
         _, root, nodes = geometry.parse(made); self.assertEqual(root, 'tst_u_01')

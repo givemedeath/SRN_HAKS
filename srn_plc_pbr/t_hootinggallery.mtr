@@ -1,0 +1,8 @@
+renderhint NormalAndSpecMapped
+
+texture0 t_hootinggalle
+texture1 t_hootinggalle_n
+texture2 t_hootinggalle_s
+texture3 t_hootinggalle_r
+texture4 null
+texture5 null

@@ -1,0 +1,8 @@
+renderhint NormalAndSpecMapped
+
+texture0 upd1_msc_usps4
+texture1 upd1_msc_usps4_n
+texture2 upd1_msc_usps4_s
+texture3 upd1_msc_usps4_r
+texture4 null
+texture5 null

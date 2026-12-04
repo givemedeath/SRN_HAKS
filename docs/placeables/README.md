@@ -5,12 +5,15 @@ each row that has been named, what it is called, the palette category it stands 
 it with. `categories.json` is the category tree (user, 2026-11-25: names, blueprints and a better arrangement than the
 Modern Mod's). `python -B -m tools.envkit library --game <game folder>` writes
 
-- the label of the row, `[mdrn]` and the name
+- the label of the row, `[mdrn]` (or the entry's `prefix`) and the name
 - `srn_placeable/<blueprint>.utp`: scenery, static, not usable, as an envkit blueprint is
 - `srn_placeable/placeablepalstd.itp`: the game's own palette, envkit's blueprints and these
 
 A row's number and model never change. Change a name or a category in `library.json` and run the command again. A row
-imported later is named by adding an entry.
+imported later is named by adding an entry. `library-written.json` lists the blueprints the command last wrote: remove
+an entry and the next run deletes its `.utp` from `srn_placeable` (the row and its label stay, as placed objects name
+the row). `srn_placeable` holds the library's blueprints only: the pack test fails while the list and the library
+disagree, and on any `.utp` there that no entry names.
 
 ## Where the names come from
 
@@ -30,6 +33,9 @@ Nine branches, Shadowrun City (envkit's, with city pieces added), Furniture, Int
 Structure, Vehicles, Weapons and Bodies, Nature. They took the place of Modern Exterior, Interior and Space and
 Futuristic Interior and Exterior, whose category numbers (155 to 207) most of them reuse: a module's own blueprint that
 named one of those now shows under the new category of that number.
+
+Lady Patricia's 60 alchemy and occult props (rows 22918–22977) are entries too, under Shadowrun Interior > Magic and
+Occult (id 234, added 2026-12-01). An entry's `prefix` keeps their `[lpat]` label lead in place of `[mdrn]`.
 
 ## Pictures made anew
 

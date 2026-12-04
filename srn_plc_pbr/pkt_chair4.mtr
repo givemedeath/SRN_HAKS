@@ -1,0 +1,8 @@
+renderhint NormalAndSpecMapped
+
+texture0 pkt_chair4
+texture1 pkt_chair4_n
+texture2 pkt_chair4_s
+texture3 pkt_chair4_r
+texture4 null
+texture5 null

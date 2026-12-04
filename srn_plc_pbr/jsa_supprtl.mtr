@@ -1,0 +1,8 @@
+renderhint NormalAndSpecMapped
+
+texture0 jsa_supprtl
+texture1 jsa_supprtl_n
+texture2 jsa_supprtl_s
+texture3 jsa_supprtl_r
+texture4 null
+texture5 null

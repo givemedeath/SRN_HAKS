@@ -1,0 +1,8 @@
+renderhint NormalAndSpecMapped
+
+texture0 t_itepicketfnc
+texture1 t_itepicketfnc_n
+texture2 t_itepicketfnc_s
+texture3 t_itepicketfnc_r
+texture4 null
+texture5 null

@@ -27,7 +27,10 @@ from . import PARTS, require
 from .client_settings import settings
 
 TILE = 10.0
-HAKS = ('srn_t_dgt04', 'srn_t_udp1', 'srn_t_common', 'srn_door', 'srn_placeable', 'srn_envprop', 'srn_2da')  # as a module lists them, first wins
+HAKS = ('srn_t_dgt04', 'srn_t_udp1', 'srn_t_common', 'srn_door', 'srn_plc_pbr', 'srn_placeable', 'srn_envprop', 'srn_2da')  # as a module lists them, first wins
+# Packs a review loads once hakbuilder.json registers them: the PBR companion (docs/pbr/plan.md), whose materials the
+# compiled tiles are pinned to (`compiled.BORROW`) from the day it ships.
+UNTIL_REGISTERED = ('srn_plc_pbr',)
 TLK = 'srn'
 START, HOLD = 8.0, 6.0  # seconds before the first view, and each view is held
 ARRIVE = 8.0  # seconds given to a view in another area than the last, for the area to load
@@ -144,17 +147,30 @@ def stamped(cells, tiles, set_text, groups, width, height):
     tile at `at`, unturned, as the Toolset lays one. The ground under a group is the spec's to give (a patch of the
     group's terrain): a group whose tiles disagree with a neighbour is refused, where the Toolset would repaint round it.
     A group that says `loose` is laid to be looked at only: its walks and drives may end at its edge (a mall front or a
-    school wants walks and driveways laid to fit, which no patch gives)."""
+    school wants walks and driveways laid to fit, which no patch gives). A name more than one group of the set has
+    (tbx78's three room2x1) is refused: such a group is named by its section instead, `section: GROUP5`."""
     from . import inventory
-    shapes = {keys['Name'].lower(): (int(keys['Rows']), int(keys['Columns']), keys) for name, keys in inventory.sections(set_text) if name.startswith('GROUP') and 'Rows' in keys}
+    size = lambda value: bool(re.fullmatch(r'\d+', value.strip()))  # as group_shapes: a group without a shape is none
+    found = [(name.upper(), keys.get('Name', '').lower(), (int(keys['Rows']), int(keys['Columns']), keys)) for name, keys in inventory.sections(set_text)
+             if name.startswith('GROUP') and size(keys.get('Rows', '')) and size(keys.get('Columns', ''))]
     cells = dict(cells); loose = set()
     for group in groups:
-        require(group['name'].lower() in shapes, f'The set has no group {group["name"]}')
-        rows, columns, keys = shapes[group['name'].lower()]; column0, row0 = group['at']
+        if group.get('section'):
+            matches = [(name, shape) for section, name, shape in found if section == str(group['section']).upper()]
+            require(matches, f'The set has no group section {group["section"]}')
+            require(not group.get('name') or matches[0][0] == group['name'].lower(), f'The set\'s {group["section"]} is no group {group.get("name")}')
+            matches = [shape for _, shape in matches]
+        else:
+            matches = [shape for _, name, shape in found if name == group['name'].lower()]
+            require(matches, f'The set has no group {group["name"]}')
+            require(len(matches) == 1, f'The set has {len(matches)} groups named {group["name"]}: name one by its section (' + ', '.join(section for section, name, _ in found if name == group['name'].lower()) + ')')
+        group = {**group, 'name': group.get('name') or str(group['section'])}
+        rows, columns, keys = matches[0]; column0, row0 = group['at']
         require(0 <= column0 and column0 + columns <= width and 0 <= row0 and row0 + rows <= height, f'{group["name"]} at {column0},{row0} leaves the area')
         for row in range(rows):
             for column in range(columns):
-                number = int(keys[f'Tile{row * columns + column}'])
+                value = keys.get(f'Tile{row * columns + column}', '').strip()
+                number = int(value) if re.fullmatch(r'-?\d+', value) else -1  # a blank or odd tile is none, as group_shapes reads it
                 if number >= 0:
                     cells[(column0 + column, row0 + row)] = (number, 0)
                     if group.get('loose'):
@@ -175,6 +191,88 @@ def grid(numbers, fill, across=32):
     for index, number in enumerate(numbers):
         laid[(index % across, index // across * 2 + 1)] = (number, 0)
     return across, height, laid, rows
+
+
+def group_shapes(set_text, tiles=None):
+    """[(name, rows, columns, [tile number or -1, row by row from the south-west])] of a set's groups that give their
+    shape, as `stamped` lays them. A tile that is not a number is no tile (-1), as `inventory.read_set` reads one; nor
+    is one outside `tiles` (the numbers that may be laid: the set's, an envkit building's left out) where it is given."""
+    from . import inventory
+    number = lambda value: int(value) if re.fullmatch(r'-?\d+', value.strip()) and (tiles is None or int(value) in tiles) else -1
+    size = lambda value: bool(re.fullmatch(r'\d+', value.strip()))
+    return [(keys.get('Name', ''), int(keys['Rows']), int(keys['Columns']), [number(keys.get(f'Tile{index}', '-1')) for index in range(int(keys['Rows']) * int(keys['Columns']))])
+            for name, keys in inventory.sections(set_text) if name.startswith('GROUP') and size(keys.get('Rows', '')) and size(keys.get('Columns', ''))]
+
+
+def pieces(numbers, shapes, fill, across=32, *, every=False):
+    """[(width, height, laid, bands)]: the areas holding tiles `numbers` laid as `grid` lays them, except that a tile of a
+    group (`shapes`, `group_shapes`) is laid with its whole group, once, as the Toolset lays one: a group's model may
+    reach over the cells of its other tiles (the udp1 hospital's lot spans its twelve), and the plain tile laid there
+    instead draws its ground through it (review of PR 225). A tile goes with the first group holding it; `every` lays
+    every group holding a tile of `numbers` too, so a layout whose tiles all belong to earlier groups (tfb01's
+    HomeLower03_2x2) is seen as well. Tiles and groups stand side by side in bands of one height each, `across` cells
+    wide, a row of `fill` south of each band and one north of the last, so each tile and group has plain ground on both
+    sides however tall its neighbours are; bands that do not fit one area's 32 rows go on in another. bands: [(first
+    row, rows, cells used, [(first column, columns) of each tile or group])] for `piece_shots`."""
+    numbers = list(numbers); require(numbers and 1 <= across <= 32, 'A grid has tiles, 32 to a row at most')
+    owner = {}
+    for shape in shapes:
+        for number in shape[3]:
+            owner.setdefault(number, []).append(shape)
+    blocks, seen = [], set()
+    for number in numbers:
+        held = owner.get(number, [])
+        if not held:
+            blocks.append((1, 1, [number]))
+        for shape in held if every else held[:1]:
+            if id(shape) in seen:  # by the group itself: a set may give two groups one name (tbx78's three room2x1)
+                continue
+            seen.add(id(shape)); require(shape[2] <= across, f'The group {shape[0]} is {shape[2]} tiles wide, wider than a row of {across}')
+            require(shape[1] <= 30, f'The group {shape[0]} is {shape[1]} tiles tall, taller than an area holds with a plain row either side (30)')
+            blocks.append((shape[1], shape[2], shape[3]))
+    bands = []  # [rows, used, [(column, rows, columns, tiles)]]: each height's blocks in the order they come
+    for rows, columns, tiles in sorted(blocks, key=lambda block: block[0]):
+        if not bands or bands[-1][0] != rows or bands[-1][1] + columns > across:
+            bands.append([rows, 0, []])
+        band = bands[-1]; band[2].append((band[1], rows, columns, tiles)); band[1] += columns
+    areas, height = [], 32
+    for rows, used, placed in bands:
+        if height + rows + 1 > 32:
+            areas.append({(x, y): (fill, 0) for x in range(across) for y in range(32)}); areas[-1] = [areas[-1], []]; height = 1
+        laid, kept = areas[-1]
+        for column0, _, columns, tiles in placed:
+            for index, number in enumerate(tiles):
+                if number >= 0:
+                    laid[(column0 + index % columns, height + index // columns)] = (number, 0)
+        kept.append((height, rows, used, [(column0, columns) for column0, _, columns, _ in placed])); height += rows + 1
+    out = []
+    for laid, kept in areas:
+        tall = kept[-1][0] + kept[-1][1] + 1
+        out.append((across, tall, {cell: one for cell, one in laid.items() if cell[1] < tall}, kept))
+    return out
+
+
+def piece_shots(area, prefix, bands, *, after=0, reach=REACH, distance=55.0, pitch=52.0):
+    """Views of `pieces`: each band from the south and from the north, about `reach` cells to a view, the camera standing
+    on the plain row beside it. A view holds whole tiles and groups: it ends where one would cross its edge, and a group
+    wider than `reach` has a view of its own from farther back (no farther than the camera may stand, `DISTANCE_LIMIT`:
+    a group wider than about 21 cells is cut at its sides even so). Named as `grid_shots` names a row's
+    (c: a view's first column), the bands numbered on from `after` (the bands of the areas before this one), so one
+    prefix names every view of a grid that goes on in another area."""
+    shots = []
+    for number, (first, rows, used, spans) in enumerate(bands, after):
+        windows = []
+        for start, columns in spans:
+            if windows and start + columns - windows[-1][0] <= reach:
+                windows[-1][1] = start + columns
+            else:
+                windows.append([start, start + columns])
+        for start, end in windows:
+            x = (start + end) / 2 * TILE
+            far = min(DISTANCE_LIMIT, distance * max(1.0, (end - start) / reach))  # a group wider than a view: stand back to see it whole
+            shots.append(_shot(area, f'{prefix}-r{number:02d}-c{start:02d}-s', x, (first - 0.5) * TILE, 90, far, pitch))
+            shots.append(_shot(area, f'{prefix}-r{number:02d}-c{start:02d}-n', x, (first + rows + 0.5) * TILE, 270, far, pitch))
+    return shots
 
 
 PITCH_LIMIT, DISTANCE_LIMIT = 150.0, 200.0  # a view's camera may look up from the street (pitch over 90) at a tower's top, and stand far off
@@ -357,12 +455,21 @@ def read_area(path, run=None):
     return are['Width']['value'], are['Height']['value'], [(one['Tile_ID']['value'], one['Tile_Orientation']['value']) for one in are['Tile_List']['value']]
 
 
+def registered(haks, repo=None):
+    """`haks` without those of `UNTIL_REGISTERED` that hakbuilder.json does not register yet."""
+    import json
+    repo = Path(repo) if repo else Path(__file__).resolve().parents[2]
+    known = {one['Name'] for one in json.loads((repo / 'hakbuilder.json').read_text(encoding='utf-8-sig'))['HakList']}
+    return tuple(pack for pack in haks if pack not in UNTIL_REGISTERED or pack in known)
+
+
 def build(name, areas, shots, output, game, built, *, overlay=None, haks=HAKS, tlk=TLK, start=START, hold=HOLD, arrive=ARRIVE, more=None):
     """Build the review module into the fresh folder `output`: a user folder of its own holding the module, the talk
     table and the built packs (as hard links to those in `built`, copies where the file system has none), with a pack
     of the module's own first in its list holding the files of `overlay`. areas: [{tag, title, tileset, width, height,
     laid, light}]; more: script of the caller's own (`enter_script`). Returns the record envkit's client run takes."""
     require(NAME.fullmatch(name), 'A review\'s name is a lowercase resref of at most 11 characters')
+    haks = registered(haks)
     require(name not in {pack.lower() for pack in haks}, f'A review is not named like a pack it loads ({name}): its own pack would be written over that one')
     root, output, built = Path(game), Path(output).resolve(), Path(built).resolve()
     require((root / 'data').is_dir(), 'The game install folder is required (the one holding data/)')
@@ -434,7 +541,8 @@ def plan(set_text, spec, *, parts=PARTS, built_area=None, sets=None, table=None)
     shared: {lights, tilesets: {tileset: {models, fill, lights}}, placeables: {lights, groups: [{name, models, lights, and
     the `PROP_GROUP` keys}]}}}. built_area: (width, height, laid)
     of an area someone built (`read_area`), without which the `area` part is left out, as is a part the spec lacks.
-    The grid holds every tile that is not an envkit building's; the block is laid only with tiles outside groups.
+    The grid holds every tile that is not an envkit building's, a tile of a group laid with its whole group (`pieces`),
+    as the shared tilesets' tiles are; the block is laid only with tiles outside groups.
     `shared` lays what else draws the restyled textures: each other tileset's tiles of `models` in a row on its plain
     tile (sets: {tileset: its set file's text}), and the placeables of each group stood in rows on this tileset's fill,
     a group of about one size to an area (table: the text of placeables.2da, whose rows place them)."""
@@ -476,9 +584,14 @@ def plan(set_text, spec, *, parts=PARTS, built_area=None, sets=None, table=None)
                     shots += chosen(corner_shots(tag, f'lampnear-{lamps["name"]}-{light}', [tuple(cell) for cell in block['crossings']], distance=block['near']['distance'], pitch=block['near']['pitch']), block['near'].get('views'))
                 shots += eyes(tag, f'lampeye-{lamps["name"]}-{light}')
     if 'grid' in parts and 'grid' in spec:
-        width, height, cells, rows = grid([number for number in sorted(tiles) if number not in envkit], fill, spec['grid'].get('across', 32))
-        for light in spec['grid']['lights']:
-            tag = 'tkg' + light[0]; add(tag, f'Every tile, {light}', width, height, cells, light); shots += grid_shots(tag, f'grid-{light}', width, rows)
+        after = 0  # the views of every part are grid-<light>-r..: `--views grid-day` and the grid-day sheet hold them all
+        numbers = [number for number in sorted(tiles) if number not in envkit]; shapes = group_shapes(set_text, set(numbers))
+        across = max([spec['grid'].get('across', 32)] + [shape[2] for shape in shapes if set(shape[3]) & set(numbers)])  # a row as wide as its widest group
+        for part, (width, height, cells, bands) in enumerate(pieces(numbers, shapes, fill, min(across, 32), every=True)):
+            more = str(part + 1) if part else ''  # a grid too large for one area goes on in tkg2d, tkg3d...
+            for light in spec['grid']['lights']:
+                tag = f'tkg{more}{light[0]}'; add(tag, f'Every tile{f", part {part + 1}" if part else ""}, {light}', width, height, cells, light); shots += piece_shots(tag, f'grid-{light}', bands, after=after)
+            after += len(bands)
     if 'area' in parts and 'area' in spec and built_area is not None:
         width, height, cells = built_area
         unknown = sorted({number for number, _ in cells} - set(tiles))
@@ -497,10 +610,15 @@ def plan(set_text, spec, *, parts=PARTS, built_area=None, sets=None, table=None)
             missing = sorted(wanted - {tile['model'] for tile in theirs['tiles']}); require(not missing, f'No tile of {other} is ' + ', '.join(missing))
             filler = how['fill'] if 'fill' in how else plain(theirs)
             require(filler in {tile['number'] for tile in theirs['tiles']}, f'The fill tile {filler} is no tile of {other}')
-            width, height, cells, rows = grid(numbers, filler, max(4, min(len(numbers), 32)))  # an area four tiles wide at least
-            for light in how.get('lights', shared['lights']):
-                tag = f'tk{other}{light[0]}'; add(tag, f'{other} tiles, {light}', width, height, cells, light, of=other)
-                shots += grid_shots(tag, f'{other}-{light}', min(width, len(numbers)), rows)
+            shapes = group_shapes(sets[other], {tile['number'] for tile in theirs['tiles']})  # a tile of a group is laid with its group, which may be wider than the tiles named
+            wide = max([4, min(len(numbers), 32)] + [shape[2] for shape in shapes if set(shape[3]) & set(numbers)])
+            after = 0  # bands of one height each may need more than one area: tk<other>2d... go on, numbered as the grid's are
+            for part, (width, height, cells, bands) in enumerate(pieces(numbers, shapes, filler, min(wide, 32))):  # an area four tiles wide at least
+                more = str(part + 1) if part else ''
+                for light in how.get('lights', shared['lights']):
+                    tag = f'tk{other}{more}{light[0]}'; add(tag, f'{other} tiles{f", part {part + 1}" if part else ""}, {light}', width, height, cells, light, of=other)
+                    shots += piece_shots(tag, f'{other}-{light}', bands, after=after)
+                after += len(bands)
         if shared.get('placeables'):
             from tools.envkit import placeables
             require(table, 'The review needs placeables.2da to stand the placeables'); appearance = placeables.rows(table)

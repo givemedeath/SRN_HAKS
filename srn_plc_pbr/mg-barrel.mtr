@@ -1,0 +1,8 @@
+renderhint NormalAndSpecMapped
+
+texture0 mg_barrel
+texture1 mg_barrel_n
+texture2 mg_barrel_s
+texture3 mg_barrel_r
+texture4 null
+texture5 null

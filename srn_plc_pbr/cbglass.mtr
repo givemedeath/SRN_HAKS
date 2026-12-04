@@ -1,0 +1,8 @@
+renderhint NormalAndSpecMapped
+
+texture0 cbglass
+texture1 cbglass_n
+texture2 cbglass_s
+texture3 cbglass_r
+texture4 null
+texture5 null

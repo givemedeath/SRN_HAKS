@@ -17,6 +17,13 @@ class Library(unittest.TestCase):
         before, after = (placeables.TOKEN.findall(line) for line in (TABLE.split('\r\n')[3], made[3]))
         self.assertEqual(after, [before[0], '"[mdrn]Chair, Desk (Grey)"', *before[2:]]); self.assertEqual(library.relabelled('\r\n'.join(made), [CHAIR]), '\r\n'.join(made))
 
+    def test_a_row_of_another_import_keeps_its_own_prefix(self):
+        made = library.relabelled(TABLE, [{**CHAIR, 'prefix': '[lpat]'}]).split('\r\n')
+        self.assertEqual(placeables.TOKEN.findall(made[3])[1], '"[lpat]Chair, Desk (Grey)"')
+        for prefix in ('lpat', '[LPAT]', '[a b]', None, 7):
+            with self.assertRaisesRegex(ValueError, 'label prefix'):
+                library.checked([{**CHAIR, 'prefix': prefix}])
+
     def test_a_row_of_another_model_or_none(self):
         for entry, wanted in (({**CHAIR, 'model': 'desk'}, 'is chair, not desk'), ({**CHAIR, 'row': 9}, 'lacks rows 9')):
             with self.assertRaisesRegex(ValueError, wanted):
@@ -36,7 +43,29 @@ class Library(unittest.TestCase):
                 library.load(path)
 
 
+    def test_a_blueprint_written_for_an_entry_since_removed_is_stale(self):
+        other = {'row': 8, 'model': 'desk', 'name': 'Desk', 'category': 174, 'blueprint': 'desk'}
+        with tempfile.TemporaryDirectory() as folder:
+            self.assertEqual((library.written(folder), library.stale(folder, [CHAIR])), ([], []))
+            path = Path(folder) / library.WRITTEN; path.parent.mkdir(parents=True); path.write_text(library.record([CHAIR, other]), encoding='utf-8')
+            self.assertEqual((library.written(folder), library.stale(folder, [CHAIR]), library.stale(folder, [CHAIR, other])), (['chair', 'desk'], ['desk'], []))
+            path.write_text('{"kind": "other"}', encoding='utf-8')
+            with self.assertRaisesRegex(ValueError, 'written blueprints required'):
+                library.written(folder)
+
+
 class Pack(unittest.TestCase):
+    def test_a_stale_record_and_a_blueprint_no_entry_names_are_told(self):
+        with tempfile.TemporaryDirectory() as folder:
+            repo = Path(folder); (repo / 'docs/placeables').mkdir(parents=True); (repo / 'srn_2da').mkdir()
+            (repo / library.TREE).write_text(json.dumps({'branches': [{'branch': 'Room', 'categories': [{'id': 174, 'name': 'Seats'}]}]}), encoding='utf-8')
+            (repo / 'srn_2da' / 'placeables.2da').write_bytes(library.relabelled(TABLE, [CHAIR]).encode('cp1252'))
+            for pack, names in (('srn_placeable', ('chair.utp', 'placeablepalstd.itp')), ('srn_envprop', ())):
+                (repo / pack).mkdir(); [(repo / pack / name).write_bytes(b'') for name in names]
+            (repo / library.WRITTEN).write_text(library.record([CHAIR]), encoding='utf-8'); self.assertEqual(library.wrong(repo, [CHAIR]), [])
+            (repo / 'srn_placeable' / 'desk.utp').write_bytes(b''); (repo / library.WRITTEN).write_text(library.record([CHAIR, {**CHAIR, 'blueprint': 'desk'}]), encoding='utf-8')
+            self.assertEqual(library.wrong(repo, [CHAIR]), [f'{library.WRITTEN} does not list the blueprints of the library: run envkit library', 'desk.utp is in the placeable pack, though no entry names it: add an entry for it or delete it'])
+
     def test_the_table_and_the_pack_are_as_the_library_says(self):
         self.assertEqual(library.wrong(REPO, library.load(REPO / library.PATH))[:5], [])
 

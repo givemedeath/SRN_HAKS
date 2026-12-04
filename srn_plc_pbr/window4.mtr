@@ -1,0 +1,8 @@
+renderhint NormalAndSpecMapped
+
+texture0 window4
+texture1 window4_n
+texture2 window4_s
+texture3 window4_r
+texture4 null
+texture5 null

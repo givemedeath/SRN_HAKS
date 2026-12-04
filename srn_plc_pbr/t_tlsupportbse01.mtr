@@ -1,0 +1,8 @@
+renderhint NormalAndSpecMapped
+
+texture0 t_tlsupportbse
+texture1 t_tlsupportbse_n
+texture2 t_tlsupportbse_s
+texture3 t_tlsupportbse_r
+texture4 null
+texture5 null

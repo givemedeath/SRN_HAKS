@@ -1,0 +1,8 @@
+renderhint NormalAndSpecMapped
+
+texture0 wall_lamp
+texture1 wall_lamp_n
+texture2 wall_lamp_s
+texture3 wall_lamp_r
+texture4 null
+texture5 wall_lamp_i

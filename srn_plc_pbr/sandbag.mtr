@@ -1,0 +1,8 @@
+renderhint NormalAndSpecMapped
+
+texture0 sandbag
+texture1 sandbag_n
+texture2 sandbag_s
+texture3 sandbag_r
+texture4 null
+texture5 null

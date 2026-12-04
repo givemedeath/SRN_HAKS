@@ -1,0 +1,8 @@
+renderhint NormalAndSpecMapped
+
+texture0 lpx_tcn01bark0
+texture1 lpx_tcn01bark0_n
+texture2 lpx_tcn01bark0_s
+texture3 lpx_tcn01bark0_r
+texture4 null
+texture5 null

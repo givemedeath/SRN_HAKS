@@ -78,7 +78,7 @@ SR_NWN and SRN_NWN consume this repository as a pinned Git submodule. Each consu
 
 Repository verification proves resource naming, size policy, configuration consistency, TLK allocation, HAK construction, and archive inventory. Rendering, model behavior, texture appearance, walkmeshes, module loading, and live client/server behavior must be proven by the consuming project.
 
-The portable MDRNEE smoke fixture is an aid for that consumer validation. Build its 18-area module and the 25 declared HAKs with:
+The portable MDRNEE smoke fixture is an aid for that consumer validation. Build its 17-area module and the 25 declared HAKs with:
 
 ```powershell
 pwsh ./tools/Build-MdrneeTilesetTestModule.ps1

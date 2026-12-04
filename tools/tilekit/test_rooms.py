@@ -39,6 +39,12 @@ def made(*props, **more):
 
 
 class Made(unittest.TestCase):
+    def test_a_room_s_tile_model_is_not_named_in_a_full_sixteen_characters(self):
+        # the Toolset, saving an edited area, loses a tile whose model's name is 16 characters long (the Motorpool Garage, 2026-12-02)
+        self.assertEqual(rooms.model_name('srx02', 'liv01', 'u', 0), 'srx02_liv01u_01')
+        with self.assertRaisesRegex(ValueError, 'srx02_livng1u_01: a tile model is named in at most 15'):
+            rooms.model_name('srx02', 'livng1', 'u', 0)
+
     def test_a_room_is_its_shell_stripped_ceiled_and_given_its_pictures(self):
         tiles, told = made(CHAIR); text, wok = tiles['tst_denu_01']; _, root, nodes = geometry.parse(text); named = {node.name: node for node in nodes}
         self.assertEqual(root, 'tst_denu_01'); self.assertEqual(told['left']['tst_denu_01'], ['rug', 'table'])
@@ -49,6 +55,27 @@ class Made(unittest.TestCase):
         a, b, c = (named[f'{root}_ceil'].verts[corner] for corner in named[f'{root}_ceil'].faces[0][:3])
         self.assertLess((b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0]), 0)  # seen from below only
         self.assertTrue(wok.startswith('beginwalkmeshgeom tst_denu_01'))
+
+    def test_an_opened_door_runs_at_most_halfway_through_a_piece_either_way_from_either_hinge(self):  # user, 2026-11-30: a couch and a table in doorways
+        door = [(0.0, 0.0, 0.0)]  # a wall along x, its doorway from -1 to 1: opened, the leaf runs 2 m square to the wall from x = -1 or 1
+        self.assertEqual(rooms.swung([{'piece': 'chair', 'at': [3.0, 1.0, 0.0], 'turn': 0}], PIECES, door), [])  # beside the leaf's reach
+        through = rooms.swung([{'piece': 'chair', 'at': [1.0, 1.0, 0.0], 'turn': 0}], PIECES, door)
+        self.assertEqual(len(through), 1); self.assertRegex(through[0], 'hinged at its right, opened to its front, runs 100% through it')
+        self.assertRegex(rooms.swung([{'piece': 'chair', 'at': [1.0, -1.0, 0.0], 'turn': 0}], PIECES, door)[0], 'opened to its back, runs 100% through it')  # the other way too
+        self.assertEqual(rooms.swung([{'piece': 'chair', 'at': [1.0, 2.2, 0.0], 'turn': 0}], PIECES, door), [])  # its tip 0.2 m into the chair's 0.8
+        self.assertRegex(rooms.swung([{'piece': 'chair', 'at': [-1.0, 1.8, 0.0], 'turn': 0}], PIECES, door)[0], 'left.*75%')  # 0.6 of 0.8
+        self.assertEqual(rooms.swung([{'piece': 'rug', 'at': [1.0, 1.0, 0.0], 'turn': 0}], PIECES, door), [])  # the door passes over a rug
+        self.assertEqual(rooms.swung([{'piece': 'chair', 'at': [1.35, 1.0, 0.0], 'turn': 0}], PIECES, door), [])  # 5 cm into its side: a graze (user, 2026-12-01)
+        self.assertRegex(rooms.swung([{'piece': 'chair', 'at': [1.25, 1.0, 0.0], 'turn': 0}], PIECES, door)[0], 'right.*100%')  # 15 cm in
+        self.assertRegex(rooms.swung([{'piece': 'vase', 'at': [1.0, 1.0, 0.0], 'turn': 0}], PIECES, door)[0], 'right.*100%')  # a thin piece down its middle
+        self.assertEqual(rooms.swung([{'piece': 'vase', 'at': [1.07, 1.0, 0.0], 'turn': 0}], PIECES, door), [])  # and by its edge
+        slats = {'slats': piece('slats', *(box(f's{k}', -0.4 + 0.1 * k, -0.3 + 0.1 * k, -0.4, 0.4, 0, 0.9) for k in range(8)))}  # small faces
+        self.assertRegex(rooms.swung([{'piece': 'slats', 'at': [1.02, 1.0, 0.0], 'turn': 0}], slats, door)[0], 'right.*100%')  # 2 cm off a seam, 38 cm in
+        self.assertEqual(rooms.doors_of('[TILE3DOOR0]\r\nX=-2.1\r\nY=0.6\r\nOrientation=180\r\n[TILE30DOOR0]\r\nX=1\r\n', 3), [(-2.1, 0.6, 180.0)])
+
+    def test_a_room_with_a_piece_in_a_door_s_swing_is_refused(self):  # the set's door hook at the tile's middle, read in the room's frame
+        with self.assertRaisesRegex(ValueError, 'denf: chair at .*runs 100% through it'):
+            made({'piece': 'chair', 'at': [1.0, 1.2, 0.0], 'turn': 0})
 
     def test_what_is_baked_or_built_in_casts_no_shadow_and_the_room_does(self):
         tiles, _ = made(CHAIR); _, root, nodes = geometry.parse(tiles['tst_denf_01'][0])

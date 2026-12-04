@@ -1,0 +1,199 @@
+{
+  "tileset": "placeables",
+  "before": "6a3e82ec5",
+  "packs": [
+    "srn_placeable"
+  ],
+  "textures": {
+    "wood": {
+      "route": "upscale",
+      "size": [
+        1024,
+        1024
+      ],
+      "delight": 0.6,
+      "roughness": 0.7,
+      "metal": 0,
+      "over": true
+    },
+    "wood2": {
+      "route": "upscale",
+      "size": [
+        256,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.7,
+      "metal": 0
+    },
+    "cqd01_wall": {
+      "route": "upscale",
+      "size": [
+        1024,
+        1024
+      ],
+      "delight": 0.6,
+      "roughness": 0.8,
+      "metal": 0,
+      "over": true
+    },
+    "cqblack01": {
+      "route": "upscale",
+      "size": [
+        1024,
+        1024
+      ],
+      "delight": 0.6,
+      "roughness": 0.5,
+      "metal": 0.3,
+      "over": true
+    },
+    "shp_dark": {
+      "route": "upscale",
+      "size": [
+        256,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.45,
+      "metal": 0.7
+    },
+    "metaldark": {
+      "route": "upscale",
+      "size": [
+        256,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.45,
+      "metal": 0.7
+    },
+    "outriderhull": {
+      "route": "upscale",
+      "size": [
+        1024,
+        1024
+      ],
+      "delight": 0.6,
+      "roughness": 0.4,
+      "metal": 0.6,
+      "over": true
+    },
+    "jr_chrome": {
+      "route": "upscale",
+      "size": [
+        256,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.2,
+      "metal": 0.9,
+      "over": true
+    },
+    "jr_steel": {
+      "route": "upscale",
+      "size": [
+        256,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.45,
+      "metal": 0.7
+    },
+    "jr_tube": {
+      "route": "upscale",
+      "size": [
+        128,
+        128
+      ],
+      "delight": 0.6,
+      "roughness": 0.45,
+      "metal": 0.7
+    },
+    "jr_rmetal": {
+      "route": "upscale",
+      "size": [
+        256,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.5,
+      "metal": 0.4
+    },
+    "ppred": {
+      "route": "upscale",
+      "size": [
+        256,
+        256
+      ],
+      "delight": 0.6,
+      "roughness": 0.6,
+      "metal": 0
+    },
+    "pkt_beer": {
+      "route": "upscale",
+      "size": [
+        64,
+        64
+      ],
+      "delight": 0.6,
+      "roughness": 0.4,
+      "metal": 0
+    },
+    "lndspdr01": {
+      "route": "upscale",
+      "size": [
+        1024,
+        1024
+      ],
+      "delight": 0.6,
+      "roughness": 0.4,
+      "metal": 0.6,
+      "over": true
+    },
+    "lndspdr02": {
+      "route": "upscale",
+      "size": [
+        1024,
+        1024
+      ],
+      "delight": 0.6,
+      "roughness": 0.4,
+      "metal": 0.6,
+      "over": true
+    },
+    "lndspdr03": {
+      "route": "upscale",
+      "size": [
+        1024,
+        1024
+      ],
+      "delight": 0.6,
+      "roughness": 0.4,
+      "metal": 0.6,
+      "over": true
+    },
+    "lndspdr04": {
+      "route": "upscale",
+      "size": [
+        1024,
+        1024
+      ],
+      "delight": 0.6,
+      "roughness": 0.4,
+      "metal": 0.6,
+      "over": true
+    },
+    "lndspdr05": {
+      "route": "upscale",
+      "size": [
+        1024,
+        1024
+      ],
+      "delight": 0.6,
+      "roughness": 0.4,
+      "metal": 0.6,
+      "over": true
+    }
+  }
+}

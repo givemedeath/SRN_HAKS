@@ -1,0 +1,8 @@
+renderhint NormalAndSpecMapped
+
+texture0 stn_portdoor
+texture1 stn_portdoor_n
+texture2 stn_portdoor_s
+texture3 stn_portdoor_r
+texture4 null
+texture5 null

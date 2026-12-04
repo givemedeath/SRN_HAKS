@@ -1,0 +1,8 @@
+renderhint NormalAndSpecMapped
+
+texture0 t_pooltblruin
+texture1 t_pooltblruin_n
+texture2 t_pooltblruin_s
+texture3 t_pooltblruin_r
+texture4 null
+texture5 null

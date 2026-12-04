@@ -1,0 +1,11 @@
+{
+ "schemaVersion": 1,
+ "note": "Pictures the user chose to keep as they are: a material spec run again must not replace them. tools/pbr/test_check.py (KeptPictures) fails when one changes.",
+ "pictures": {
+  "srn_door/glass.dds": {
+   "sha256": "a451dc413a60f1e6053aa2cd77a0c4c4c89e1a3bf1bbe4745c637158938ee1cc",
+   "why": "The amber textured glass, restored on the user's decision of 2026-12-01 after Phase 1 had made it plain white at 64% opacity. docs/pbr/phase1-srx01-materials.json still lists glass (over, baked): build its maps with --only for other textures, or keep this picture.",
+   "since": "2026-12-01"
+  }
+ }
+}

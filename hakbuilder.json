@@ -139,6 +139,11 @@
       "CompileModels": false
     },
     {
+      "Name": "srn_plc_pbr",
+      "Path": "./srn_plc_pbr/",
+      "CompileModels": false
+    },
+    {
       "Name": "srn_placeable",
       "Path": "./srn_placeable/",
       "CompileModels": false
@@ -178,6 +183,12 @@
       "Name": "srn_weapon",
       "Path": "./srn_weapon/",
       "CompileModels": false
+    }
+  ],
+  "Overlays": [
+    {
+      "Pack": "srn_plc_pbr",
+      "Over": "srn_placeable"
     }
   ],
   "ExpectedOverrides": [

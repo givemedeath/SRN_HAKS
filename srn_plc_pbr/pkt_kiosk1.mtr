@@ -1,0 +1,8 @@
+renderhint NormalAndSpecMapped
+
+texture0 pkt_kiosk1
+texture1 pkt_kiosk1_n
+texture2 pkt_kiosk1_s
+texture3 pkt_kiosk1_r
+texture4 null
+texture5 null

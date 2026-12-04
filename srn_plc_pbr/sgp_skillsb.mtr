@@ -1,0 +1,8 @@
+renderhint NormalAndSpecMapped
+
+texture0 sgp_skillsb
+texture1 sgp_skillsb_n
+texture2 sgp_skillsb_s
+texture3 sgp_skillsb_r
+texture4 null
+texture5 null

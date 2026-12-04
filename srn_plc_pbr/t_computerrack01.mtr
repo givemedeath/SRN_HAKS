@@ -1,0 +1,8 @@
+renderhint NormalAndSpecMapped
+
+texture0 t_computerrack
+texture1 t_computerrack_n
+texture2 t_computerrack_s
+texture3 t_computerrack_r
+texture4 null
+texture5 null

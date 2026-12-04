@@ -1,0 +1,8 @@
+renderhint NormalAndSpecMapped
+
+texture0 sgp_tex068
+texture1 sgp_tex068_n
+texture2 sgp_tex068_s
+texture3 sgp_tex068_r
+texture4 null
+texture5 null

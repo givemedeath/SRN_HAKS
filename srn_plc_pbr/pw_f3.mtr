@@ -1,0 +1,8 @@
+renderhint NormalAndSpecMapped
+
+texture0 pw_f3
+texture1 pw_f3_n
+texture2 pw_f3_s
+texture3 pw_f3_r
+texture4 null
+texture5 null

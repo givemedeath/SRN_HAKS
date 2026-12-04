@@ -14,6 +14,8 @@ from pathlib import Path
 
 import numpy as np
 
+from tools.tilekit import TILE_MODEL
+
 from . import placeables, require
 
 COMPONENT = {5120: 'i1', 5121: 'u1', 5122: '<i2', 5123: '<u2', 5125: '<u4', 5126: '<f4'}
@@ -21,7 +23,7 @@ WIDTH = {'SCALAR': 1, 'VEC2': 2, 'VEC3': 3, 'VEC4': 4, 'MAT4': 16}
 TO_GAME = np.array([[-1.0, 0, 0], [0, 0, 1.0], [0, 1.0, 0]])  # a rotation: glTF up (Y) to Z, glTF front (+Z) to +Y
 NODE_VERTICES = 60000  # a compiled mesh node indexes its vertices with 16 bits
 NAME_LENGTH = 14  # a resref is 16 characters and the maps add a two-character suffix
-TILE_NAME_LENGTH = 12  # a tile group's models add four: _t and the tile's row and column
+TILE_NAME_LENGTH = TILE_MODEL - 4  # a tile group's models add four, _t and the tile's row and column, and are named in 15 at most (tilekit.TILE_MODEL)
 MAP_SUFFIXES = ('_n', '_s', '_r', '_i', '_o', '_h', '_g', '_e')  # a model's other pictures: relief, shine, roughness, glow, lights out, halo, glass, embers
 NON_WALK = 7
 RETOUCH = 2048  # pixels: the finest map of places a colour picture is retouched by

@@ -1,0 +1,8 @@
+renderhint NormalAndSpecMapped
+
+texture0 plc_hypersc02
+texture1 plc_hypersc02_n
+texture2 plc_hypersc02_s
+texture3 plc_hypersc02_r
+texture4 null
+texture5 null

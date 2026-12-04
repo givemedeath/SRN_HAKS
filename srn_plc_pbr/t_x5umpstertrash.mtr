@@ -1,0 +1,8 @@
+renderhint NormalAndSpecMapped
+
+texture0 t_x5umpstertra
+texture1 t_x5umpstertra_n
+texture2 t_x5umpstertra_s
+texture3 t_x5umpstertra_r
+texture4 null
+texture5 null

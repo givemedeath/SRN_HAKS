@@ -1,0 +1,8 @@
+renderhint NormalAndSpecMapped
+
+texture0 sgp_libraryb
+texture1 sgp_libraryb_n
+texture2 sgp_libraryb_s
+texture3 sgp_libraryb_r
+texture4 null
+texture5 null

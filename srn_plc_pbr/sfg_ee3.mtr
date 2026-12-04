@@ -1,0 +1,8 @@
+renderhint NormalAndSpecMapped
+
+texture0 sfg_ee3
+texture1 sfg_ee3_n
+texture2 sfg_ee3_s
+texture3 sfg_ee3_r
+texture4 null
+texture5 null

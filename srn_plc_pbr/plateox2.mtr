@@ -1,0 +1,8 @@
+renderhint NormalAndSpecMapped
+
+texture0 plateox2
+texture1 plateox2_n
+texture2 plateox2_s
+texture3 plateox2_r
+texture4 null
+texture5 null

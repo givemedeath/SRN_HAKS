@@ -1,0 +1,99 @@
+{
+ "tileset": "dgt04",
+ "haks": [
+  "srn_t_dgt04",
+  "srn_t_common",
+  "srn_t_zsf01",
+  "srn_t_shp02",
+  "srn_door",
+  "srn_plc_pbr",
+  "srn_placeable",
+  "srn_envprop",
+  "srn_2da"
+ ],
+ "shared": {
+  "lights": [
+   "day",
+   "night"
+  ],
+  "placeables": {
+   "lights": [
+    "day",
+    "night"
+   ],
+   "groups": [
+    {
+     "name": "uvsmall",
+     "models": [
+      "d20_kniferack01",
+      "jr_foodcart",
+      "jr_payphone",
+      "jr_sodafount",
+      "jukebox",
+      "payphone",
+      "pingpong",
+      "pkt_chope02"
+     ],
+     "across": 6,
+     "spacing": 3.0,
+     "apart": 6.0,
+     "distance": 9.0,
+     "pitch": 60.0
+    },
+    {
+     "name": "uvbig",
+     "models": [
+      "cqbship01",
+      "cqtruck02",
+      "cqhouse01",
+      "cqhouse02",
+      "jzc_lndspd01",
+      "jzc_lndspd03",
+      "plc_freighter"
+     ],
+     "across": 3,
+     "spacing": 22.0,
+     "apart": 26.0,
+     "distance": 38.0,
+     "pitch": 55.0
+    },
+    {
+     "name": "newsmall",
+     "models": [
+      "cqcompt02",
+      "cqcomput01",
+      "cqcrate01",
+      "cqsb01",
+      "powerc",
+      "jz_hambrgr03",
+      "phod_screen01",
+      "vos_gundisplay5",
+      "m3_market_c",
+      "d20_reskin_table",
+      "vos_mg_gun2",
+      "cqpipe01"
+     ],
+     "across": 6,
+     "spacing": 3.0,
+     "apart": 6.0,
+     "distance": 9.0,
+     "pitch": 60.0
+    },
+    {
+     "name": "glass",
+     "models": [
+      "plc_helicopter",
+      "ffscout",
+      "plc_awing",
+      "vos_street_lamp"
+     ],
+     "across": 2,
+     "spacing": 10.0,
+     "apart": 10.0,
+     "distance": 12.0,
+     "pitch": 35.0
+    }
+   ]
+  }
+ }
+}

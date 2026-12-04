@@ -67,7 +67,9 @@ class RepositoryManifestTests(unittest.TestCase):
         cls.manifest = crm.build(check_git=False)
 
     def test_every_weapon_resource_matches_publication(self):
-        self.assertTrue(all(r['publicationSha256Match'] for r in self.manifest['resources']))
+        self.assertTrue(all(r['publicationSha256Match'] for r in self.manifest['resources'] if not r.get('pbrMaterial')))
+        self.assertTrue(all(r['item'] for r in self.manifest['resources'] if r.get('pbrMaterial')))
+        self.assertEqual({r['resourceType'] for r in self.manifest['resources'] if r['path'].endswith('.mtr')}, {2072})
         self.assertEqual(self.manifest['tables'][0]['matchesPublicationOverride'], True)
 
     def test_table_resource_pin_matches_override_and_file(self):
@@ -162,6 +164,17 @@ class RepositoryManifestTests(unittest.TestCase):
             crm.list_weapon_files = original
         knife = next(i for i in manifest['items'] if i['id'] == 'cougar-fineblade-knife')
         self.assertIn('sr_cfk_07.tga', knife['closureMissing'])
+        self.assertIn('closure-missing-cougar-fineblade-knife', [g['id'] for g in manifest['gaps']])
+
+    def test_missing_material_map_fails_closure(self):
+        original = crm.list_weapon_files
+        crm.list_weapon_files = lambda: [p for p in original() if p.name.lower() != 'sr_cfk_07_n.dds']
+        try:
+            manifest = crm.build(check_git=False)
+        finally:
+            crm.list_weapon_files = original
+        knife = next(i for i in manifest['items'] if i['id'] == 'cougar-fineblade-knife')
+        self.assertIn('sr_cfk_07_n.dds', knife['closureMissing'])
         self.assertIn('closure-missing-cougar-fineblade-knife', [g['id'] for g in manifest['gaps']])
 
     def test_dds_twins_join_their_tga_in_the_item_closure(self):

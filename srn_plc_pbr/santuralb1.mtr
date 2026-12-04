@@ -1,0 +1,8 @@
+renderhint NormalAndSpecMapped
+
+texture0 santuralb1
+texture1 santuralb1_n
+texture2 santuralb1_s
+texture3 santuralb1_r
+texture4 null
+texture5 null

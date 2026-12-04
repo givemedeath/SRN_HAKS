@@ -1,0 +1,8 @@
+renderhint NormalAndSpecMapped
+
+texture0 vos_pstrs_trn
+texture1 vos_pstrs_trn_n
+texture2 vos_pstrs_trn_s
+texture3 vos_pstrs_trn_r
+texture4 null
+texture5 null

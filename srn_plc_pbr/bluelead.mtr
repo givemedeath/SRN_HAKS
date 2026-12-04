@@ -1,0 +1,8 @@
+renderhint NormalAndSpecMapped
+
+texture0 bluelead
+texture1 bluelead_n
+texture2 bluelead_s
+texture3 bluelead_r
+texture4 null
+texture5 null

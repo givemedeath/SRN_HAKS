@@ -1,0 +1,8 @@
+renderhint NormalAndSpecMapped
+
+texture0 jsa_tbbase01b
+texture1 jsa_tbbase01b_n
+texture2 jsa_tbbase01b_s
+texture3 jsa_tbbase01b_r
+texture4 null
+texture5 null

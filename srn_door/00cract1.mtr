@@ -1,0 +1,8 @@
+renderhint NormalAndSpecMapped
+
+texture0 00cract1
+texture1 00cract1_n
+texture2 00cract1_s
+texture3 00cract1_r
+texture4 null
+texture5 00cract1_i

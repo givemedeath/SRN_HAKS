@@ -1,0 +1,8 @@
+renderhint NormalAndSpecMapped
+
+texture0 mp5kskin
+texture1 mp5kskin_n
+texture2 mp5kskin_s
+texture3 mp5kskin_r
+texture4 null
+texture5 null

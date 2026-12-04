@@ -1,0 +1,8 @@
+renderhint NormalAndSpecMapped
+
+texture0 ffbluesun
+texture1 ffbluesun_n
+texture2 ffbluesun_s
+texture3 ffbluesun_r
+texture4 null
+texture5 null

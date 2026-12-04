@@ -1,0 +1,8 @@
+renderhint NormalAndSpecMapped
+
+texture0 push1box
+texture1 push1box_n
+texture2 push1box_s
+texture3 push1box_r
+texture4 null
+texture5 null

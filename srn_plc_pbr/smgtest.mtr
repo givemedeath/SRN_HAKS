@@ -1,0 +1,8 @@
+renderhint NormalAndSpecMapped
+
+texture0 smgtest
+texture1 smgtest_n
+texture2 smgtest_s
+texture3 smgtest_r
+texture4 null
+texture5 null

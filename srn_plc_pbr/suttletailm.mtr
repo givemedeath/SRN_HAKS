@@ -1,0 +1,8 @@
+renderhint NormalAndSpecMapped
+
+texture0 suttletailm
+texture1 suttletailm_n
+texture2 suttletailm_s
+texture3 suttletailm_r
+texture4 null
+texture5 null

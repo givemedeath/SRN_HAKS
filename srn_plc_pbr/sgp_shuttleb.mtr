@@ -1,0 +1,8 @@
+renderhint NormalAndSpecMapped
+
+texture0 sgp_shuttleb
+texture1 sgp_shuttleb_n
+texture2 sgp_shuttleb_s
+texture3 sgp_shuttleb_r
+texture4 null
+texture5 null

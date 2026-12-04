@@ -1,0 +1,8 @@
+renderhint NormalAndSpecMapped
+
+texture0 meat_a
+texture1 meat_a_n
+texture2 meat_a_s
+texture3 meat_a_r
+texture4 null
+texture5 null

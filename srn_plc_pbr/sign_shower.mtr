@@ -1,0 +1,8 @@
+renderhint NormalAndSpecMapped
+
+texture0 sign_shower
+texture1 sign_shower_n
+texture2 sign_shower_s
+texture3 sign_shower_r
+texture4 null
+texture5 sign_shower_i

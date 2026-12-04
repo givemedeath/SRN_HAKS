@@ -1,0 +1,8 @@
+renderhint NormalAndSpecMapped
+
+texture0 skeelogo
+texture1 skeelogo_n
+texture2 skeelogo_s
+texture3 skeelogo_r
+texture4 null
+texture5 null

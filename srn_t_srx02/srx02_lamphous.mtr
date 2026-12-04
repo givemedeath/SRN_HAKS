@@ -1,0 +1,8 @@
+renderhint NormalAndSpecMapped
+
+texture0 srx02_lamphous
+texture1 srx02_lamphous_n
+texture2 srx02_lamphous_s
+texture3 srx02_lamphous_r
+texture4 null
+texture5 null

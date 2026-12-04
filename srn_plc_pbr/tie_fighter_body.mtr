@@ -1,0 +1,8 @@
+renderhint NormalAndSpecMapped
+
+texture0 tie_fighter_bo
+texture1 tie_fighter_bo_n
+texture2 tie_fighter_bo_s
+texture3 tie_fighter_bo_r
+texture4 null
+texture5 null

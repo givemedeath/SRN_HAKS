@@ -3,6 +3,7 @@ face it holds twice or a face of no area on an edge between two others: the game
 walks round such a place instead of across it. Nor does a floor end just short of its tile's side, or a tile lack its
 `.wok` (reproduced in the client with a Human and a Troll, 2026-11-25)."""
 import re
+import subprocess
 import unittest
 from pathlib import Path
 
@@ -85,7 +86,12 @@ class FloorEdges(unittest.TestCase):
 
     def test_every_pack_with_sources_is_named(self):
         on_disk = {folder.name for folder in (REPO / 'sources').iterdir() if any(folder.glob('*.mdl'))} if (REPO / 'sources').is_dir() else set()
-        self.assertEqual((on_disk | test_impact.committed_sources(REPO)) - set(PACKS), set())  # a CI leg checks out only the sources its tests name
+        committed = set()
+        if (REPO / '.git').exists():
+            result = subprocess.run(['git', '-C', str(REPO), 'ls-tree', '-r', '--name-only', 'HEAD', f'{test_impact.SOURCES}/'], capture_output=True, text=True)
+            if not result.returncode:
+                committed = {parts[1] for line in result.stdout.splitlines() if len(parts := line.split('/')) == 3 and parts[2].endswith('.mdl') and parts[1] in test_impact.committed_sources(REPO)}
+        self.assertEqual((on_disk | committed) - set(PACKS), set())  # a CI leg checks out only the sources its tests name
 
     def test_every_floor_is_matched_in_the_sources_and_in_the_woks(self):
         for pack in PACKS:

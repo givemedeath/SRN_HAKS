@@ -1,0 +1,8 @@
+renderhint NormalAndSpecMapped
+
+texture0 phod_antarct_6
+texture1 phod_antarct_6_n
+texture2 phod_antarct_6_s
+texture3 phod_antarct_6_r
+texture4 null
+texture5 null

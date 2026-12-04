@@ -577,7 +577,9 @@ and R09 home (1x2, with a tiny kitchen). 12 tiles numbered after the Medical bat
   successfully") and read back (shack, shop, lodge, lab one tile each, the Barrens home on two, all turned 1; no doors,
   as the hooks are type 0), then the module was closed, reopened and the area showed them all. The save was first
   refused because the module's start stood on a wall tile; it was moved into the shack.
-- **Not done:** palette blueprints for the `[lpat]` rows (there is no Magic category yet).
+- **Palette blueprints for the `[lpat]` rows:** done 2026-12-01 (there was no Magic category before): a
+  category Shadowrun Interior > Magic and Occult (palette id 234, TLK 369) holds all 60 as `library.json` entries
+  with `prefix: [lpat]`, so their labels keep their lead; blueprints `srn_placeable/lpat_*.utp`.
 
 ## Doors (2026-11-26)
 
@@ -587,6 +589,11 @@ doorways were widened in every room, and those that then ran into a crossing wal
 opens into is at least 2.2 m (R03, R07, O08's passage). `walls.Plan` now refuses a doorway whose casing runs into
 another wall; a doorway a millimetre short of a wall's end had hung `joins.conformed` splitting two faces back and
 forth for ever, which it now refuses to do.
+
+Door clearance (PR 219, 2026-12-01): `rooms.swung` opens each door both ways and refuses a furnishing the leaf crosses
+by more than half; 19 rooms were laid out again. R04 and R06, the last two changed, were seen in the client after
+merge (2026-12-01, a local review of both furnished rooms, one view from above and three at eye level each,
+level and tilted up; captures not kept in the repository): every doorway clear.
 
 "Classify and rename all the doors in the 2da palette" (user): `docs/tilesets/doors/names.json` names each of the 133
 doors of `genericdoors.2da` "<category>: <door>" (Home, Office, Shop, Garage, Industrial, Security, Gate, Curtain,
@@ -618,7 +625,7 @@ Release A was never cut on its own; release B carries it: the merged set with th
   tile source was recompiled for the merged materials and gave the same binaries; the srx01 merge was run again for
   the door names both sides changed. Two pictures the realism pass brought in were under the texel bar and are
   doubled to 512 (`pkt_walhang2a`, the lodge banner; `grafitti1h`, the shack's tag).
-- **Not done:** palette blueprints for the `[lpat]` rows; the restyle (release C).
+- **Not done:** palette blueprints for the `[lpat]` rows (done 2026-12-01, see stage 8); the restyle (release C).
 
 ## Release C plan (2026-11-26, user: "Start release C")
 
@@ -684,17 +691,20 @@ new look too.
   - each lit fitting gets an unlit look in place and its lit faces in a copy that a free loop raises into place
     (`animloop03`: tbx78 and nac01 use no loop, udp2's `animloop01` is an empty stub on 172 models, tfb01 uses 01-02
     and one 03), as `daylight` does with lit windows; the set file has `AnimLoop3=1` so a painted room is lit;
-  - SR_NWN switches a room with Anvil's `NwArea.SetTiles` (AnimationLoop3; NWScript has no tile loop call, found
-    2026-11-27) over the room's tiles, together with
-    `SetTileMainLightColor` (off: black) and one `RecomputeStaticLighting(area)` after; instructions for SR_NWN in
+  - SR_NWN switches a room's AnimationLoop3 over the room's tiles with the game's own `SetTileJson` (SR_NWN uses
+    NWNX directly, not Anvil; corrected 2026-12-01), together with
+    `SetTileMainLightColor` (off: black) and one lighting recompute, by `SetTileJson`'s
+    `SETTILE_FLAG_RECOMPUTE_LIGHTING`; instructions for SR_NWN in
     a doc beside the tileset's, as armorkit's `sr-nwn-instructions.md`.
 - **Lights stage (2026-11-27, user: "Yes, start lights").** `tilekit roomlights` (list `srx02/lights.json`): 310
   family tiles (udp2 210, tfb01 14, tbx78 86; nac01 has none) and the 136 prefab-room tiles that have lamps (rooms
   switch what they build; passage joins read their tiles unswitched and stay lit; the merge turns AnimLoop3 on for
   switched room tiles). Office ceilings switch to `udp2_msc_clgo`, their material without the glow map. Client:
   `review-lights.json` captures the rooms lit and switched off (a review lamp set may now give the area's tile
-  loops, `loops`); the fittings swap as meant. **Found:** NWScript has no tile loop call; SR_NWN needs Anvil's
-  `NwArea.SetTiles` for a live switch, not yet tried live (`srx02/sr-nwn-room-lights.md`). An area's tiles keep
+  loops, `loops`); the fittings swap as meant. **Found:** a live loop switch is the game's own `SetTileJson`
+  (`animloop3`), which updates the players in the area (2026-12-01; the 2026-11-27 reading that NWScript had no tile
+  loop call was wrong); SR_NWN uses NWNX directly, not Anvil. Not yet tried live
+  (`srx02/sr-nwn-room-lights.md`). An area's tiles keep
   their own loop flags (`Tile_AnimLoopN`), copied from the set file when painted. **Mistake, guarded:** a `sed` copy
   of srx02.set lost its CRLF line ends and the client fell over loading the area, which looked like a loop crash;
   `review` now refuses an overlay set file with bare LF lines.

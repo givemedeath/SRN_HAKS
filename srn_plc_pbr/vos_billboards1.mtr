@@ -1,0 +1,8 @@
+renderhint NormalAndSpecMapped
+
+texture0 vos_billboards
+texture1 vos_billboards_n
+texture2 vos_billboards_s
+texture3 vos_billboards_r
+texture4 null
+texture5 null

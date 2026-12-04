@@ -1,0 +1,8 @@
+renderhint NormalAndSpecMapped
+
+texture0 t_rolupgates
+texture1 t_rolupgates_n
+texture2 t_rolupgates_s
+texture3 t_rolupgates_r
+texture4 null
+texture5 null

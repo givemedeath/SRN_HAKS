@@ -1,0 +1,8 @@
+renderhint NormalAndSpecMapped
+
+texture0 computer01
+texture1 computer01_n
+texture2 computer01_s
+texture3 computer01_r
+texture4 null
+texture5 null
