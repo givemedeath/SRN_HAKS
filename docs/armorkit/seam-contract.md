@@ -256,6 +256,32 @@ every body's planes and rings to the models in `srn_body`, and its animation mod
 sampled from, as they did for the Human pair: a changed body model of any of the 20 now asks for a new
 measurement.
 
+## Version 9 (2026-12-04)
+
+Re-measured on contract 1.10.0 ([release notes](../phenomorpher/README.md#release-1100-pistol-full-auto)), which adds
+15 pistol full-auto clips, `fire_pstt` (492 -> 507 sampled clips a body). Adopted as measured at the user's request.
+No body model changes: only the `a_ba_custom` source hash, the bend statistics and the overlaps that follow from them
+move. Every maximum bend and its clip, and every plane, ring and end, is the version 8 number. The stock models it
+was measured with (`a_ba`, `a_ba_med_weap`, `a_ba_casts`, `a_fa`, from `nwn_base.key`) match version 8's hashes.
+
+Changes against version 8, as ranges over the 20 bodies (degrees; overlap in mm):
+
+| Joint | Median | p95 | p99 | Minimum overlap |
+|---|---|---|---|---|
+| neck | 0.0 to +0.1 | -0.5 to 0.0 | -0.8 to -0.2 | -1.1 to -0.1 |
+| shoulder | +6.1 to +12.1 | -0.3 to -0.1 | -1.1 to -0.5 | |
+| elbow | -3.1 to -2.7 | -0.4 to 0.0 | -0.6 to -0.2 | |
+| wrist | +0.4 to +0.6 | -0.2 to 0.0 | -0.8 to -0.3 | |
+| waist | -0.3 to -0.1 | -0.9 to -0.4 | -0.7 to 0.0 | -5.7 to -1.3 |
+| hip | | -0.9 to -0.5 | -1.2 to 0.0 | |
+| knee | | -1.7 to -0.9 | -2.0 to -0.6 | |
+| ankle | | -0.1 to 0.0 | -0.7 to 0.0 | |
+
+Blank cells did not change. The new clips hold the pistol stance for most of their frames, so the shoulder and elbow
+medians move toward that pose while the percentiles fall a little. The smallest minimum overlap in the contract goes
+from 18.3 to 17.9 mm (Dwarf female Large neck). Outfits baked on version 8 are not refitted here; whether any needs a
+rebake is armorkit's call.
+
 ## Version 8 (2026-12-01)
 
 Re-measured on contract 1.9.0 ([release notes](../phenomorpher/README.md#release-190-burst-and-single-shot-fire)),

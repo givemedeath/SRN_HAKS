@@ -18,6 +18,33 @@ the final client and clothing checks. That release changed resource routing and
 skin/material defaults; it did not reshape any approved body or change its rig.
 The selected female posture is **hips level + original upper lean/breathing**.
 
+## Release 1.10.0: pistol full auto
+
+SR_NWN's EA23 sitting r2 (2026-12-04) found the Steyr TMP (pistol class, base 61, part `wbwsl_b_051`) playing the
+single-shot clip and the 3-round sound on full auto, because no pistol full-auto assets existed. SR_NWN asked for them.
+
+* **`srn_body/a_ba_custom.mdl`** adds 15 `fire_pstt` clips, one per slot and Female Large, each placed right after
+  that slot's `fire_pstb`. Ten rounds at 0.0625 to 0.625 s (16 a second, as `fire_smgt`), then a hold until the next
+  attack; one round is at 0.5 s for the engine's shot. Built like `fire_pstb` (`combat_clip_pilot.BURSTS`, scale 0.4,
+  climb 0.06, cap 0.35, settle 0.2), but spliced into the shipped file from each slot's shipped `fire_pst`
+  (`spliced_burst`) instead of a full pilot build. The same splice rebuilds the shipped `fire_pstb` to within 1e-5 on
+  every key. Every other clip is byte-identical to 1.9.0: 323 -> 338 clips, 5,071,558 -> 5,392,155 bytes. No events,
+  as for every body burst clip; the gun copy carries the `detonate`s.
+* **Desk check** (Human male, Human female Fit and Large, Dwarf male, Troll male): every clip ends on its first pose
+  (0.00 cm in the torso frame) with no foot travel and no events. Right-hand recoil per round climbs to the
+  `fire_pstb` peak and holds there: Human male 4.7 to 8.3 cm (`fire_pstb` 5.8, 7.0, 8.3), Human female 4.0 to 7.2,
+  Dwarf male 2.4 to 4.4, Troll male 6.2 to 11.2. How it reads in the client is a person's call.
+* **Effect gun (`srn_weapon`):** only the Colt L36 part `wbwsl_b_051`, which SR's pistols use, gets the 15 matching
+  `fire_pstt` clips with 10 `detonate`s each (`refreshed_gun`, compiled with `nwnmdlcomp`; the old binary round-trips
+  to identical text). The other pistol effect guns (`wbwsl_b_052`, `b_065`, `b_076`, `b_077`) are unchanged and have
+  no `fire_pstt` yet: run `refreshed_gun(text, 'fire_pst')` on each when one is needed.
+* **Sound (`srn_sound`):** `fire_hvp_b10`, the heavy-pistol shot at `fire_pstt`'s ten round times, built by
+  `burst_sounds.py` like the other bursts (1.74 s, 22,050 Hz, 8-bit, mono). Every other WAV is unchanged.
+* **Armorkit seam contract** re-measured on 1.10.0 (version 9), at the user's request
+  ([seam contract](../armorkit/seam-contract.md)).
+* **SR_NWN:** map pistol full auto `throwr` to `fire_pstt` (in place of `fire_pst`), and its shot sound to
+  `fire_hvp_b10` ([handoff](firearm-clips-handoff.md)).
+
 ## Release 1.9.0: burst and single-shot fire
 
 The user asked for better or new clips for SMG single shot, SMG 3- and 10-round bursts, rifle 3- and 10-round bursts,

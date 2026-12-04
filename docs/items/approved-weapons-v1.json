@@ -1422,12 +1422,13 @@
       "sourceArchive": "srn_cl36_test.hak",
       "sourceResource": "wbwsl_b_051.mdl",
       "path": "srn_weapon/wbwsl_b_051.mdl",
-      "sha256": "37d12eb949776688071f633790c15b96dc04ba3bbf7cf44f38096837bbeffabc",
-      "bytes": 1248148,
+      "sha256": "359152ff28dbd122ee54a8519d6d9b933249c9695726be36c5cb6980234be49f",
+      "bytes": 1308028,
       "resourceType": 2002,
       "preEffectsSha256": "8d4b57302a6494375b170cda0914f9a4485648d77cbd0c9ccea3362dc8e2622e",
       "firearmEffects": "docs/items/firearm-fx-pilot.md (muzzle flash and casing emitters with their detonate clips, user request 2026-11-07)",
       "firearmBursts": "docs/items/firearm-fx-pilot.md (detonate clips for the burst and single-shot clips, contract 1.9.0, user request 2026-12-01)",
+      "firearmFullAuto": "docs/items/firearm-fx-pilot.md (fire_pstt detonate clips, ten rounds, contract 1.10.0, SR_NWN EA23 request 2026-12-04)",
       "sidewaysLeanStraightened": "docs/items/early-checks-and-recovery.md (rigid turn about the grip point, 2.55 to 0.00 degrees, same size and texture mapping; user 2026-11-17: \"Refit published\", \"accepted, finish everything up\")"
     },
     {

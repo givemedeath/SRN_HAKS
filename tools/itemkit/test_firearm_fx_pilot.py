@@ -120,8 +120,8 @@ class TaggedGun(unittest.TestCase):
         # 1.9.0: pistol and SMG bursts and the SMG single shot fire once per round, each with a round on the shot.
         guns = {stem: dict(re.findall(r'(?ms)^newanim (\S+) wbwsl_b_051\n(.*?)^doneanim',
                                       fx.tagged_gun(GUN, stem, 'replaced', effects=nodes))) for stem in ('fire_pst', 'fire_smg')}
-        for stem, code, count in (('fire_pst', 'fire_pstb', 3), ('fire_smg', 'fire_smgs', 1), ('fire_smg', 'fire_smgb', 3),
-                                  ('fire_smg', 'fire_smgt', 10)):
+        for stem, code, count in (('fire_pst', 'fire_pstb', 3), ('fire_pst', 'fire_pstt', 10), ('fire_smg', 'fire_smgs', 1),
+                                  ('fire_smg', 'fire_smgb', 3), ('fire_smg', 'fire_smgt', 10)):
             for slot in fx.slots():
                 times = [float(t) for t in re.findall(r'event (\S+) detonate', guns[stem][f'{code}_{slot}'])]
                 self.assertEqual(len(times), count, code)
