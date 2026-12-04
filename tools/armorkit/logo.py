@@ -56,16 +56,34 @@ def clear(picture):
     """A picture's 0-255 RGBA rows with its ground taken out: the median of its edge is the ground, and a texel is
     clear as far as it stands no further than `GROUND` from it, in light or in colour. A half-clear edge has the
     ground taken back out of its colour, so it leaves no dark fringe on a light band. A picture with alpha of its
-    own is kept as it is."""
+    own that clears something is kept as it is; one whose alpha is whole everywhere is cut out as an RGB one is.
+    Either way a clear texel takes the colour of the nearest whole one (`filled`)."""
     if 'A' in picture.getbands() or 'transparency' in picture.info:  # RGBA, LA, or a palette with a clear entry
-        return np.asarray(picture.convert('RGBA'), float)
+        own = np.asarray(picture.convert('RGBA'), float)
+        if own[..., 3].min() < 255:
+            return filled(own)
     rgb = np.asarray(picture.convert('RGB'), float)
     ground = np.median(np.concatenate([rgb[0], rgb[-1], rgb[:, 0], rgb[:, -1]]), axis=0)
     stand = np.maximum(rgb.mean(axis=2) - ground.mean(), 1.5 * (np.ptp(rgb, axis=2) - np.ptp(ground)))
     alpha = np.clip((stand - GROUND[0]) / (GROUND[1] - GROUND[0]), 0.0, 1.0)
     alpha = (alpha * alpha * (3 - 2 * alpha))[..., None]
     colour = np.where(alpha > 0.02, (rgb - (1 - alpha) * ground) / np.maximum(alpha, 0.02), rgb)
-    return np.concatenate([np.clip(colour, 0, 255), alpha * 255], axis=2)
+    return filled(np.concatenate([np.clip(colour, 0, 255), alpha * 255], axis=2))
+
+
+def filled(rgba):
+    """0-255 RGBA rows with every clear texel (alpha under 2% of whole) given the colour of the nearest texel at least
+    half whole, its alpha kept. The game filters and shrinks the strip by colour and alpha apart, so a clear texel's
+    colour still reaches the logo's edge, and the dark ground drew a dark ring round it and dimmed it from afar."""
+    from scipy import ndimage
+
+    rgba = np.array(rgba, float)
+    whole = rgba[..., 3] >= 127.5
+    if whole.any() and not whole.all():
+        _, (rows, columns) = ndimage.distance_transform_edt(~whole, return_indices=True)
+        clear = rgba[..., 3] < 0.02 * 255
+        rgba[clear, :3] = rgba[rows[clear], columns[clear], :3]
+    return rgba
 
 
 def strip(pictures=PICTURES):

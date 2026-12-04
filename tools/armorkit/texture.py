@@ -996,13 +996,13 @@ def tga(image):
 
 
 def read_tga(blob):
-    """0-1 RGB rows from v = 0 of an uncompressed 24-bit TGA as `tga` writes it."""
+    """0-1 rows from v = 0 of an uncompressed TGA as `tga` writes it: RGB from 24 bits, RGBA from 32."""
     blob = bytes(blob)
-    require(len(blob) >= 18 and blob[2] == 2 and blob[16] == 24 and not blob[0] and not blob[17] & 0x20,
-            'Not an uncompressed 24-bit TGA stored from its bottom row')
-    width, height = int.from_bytes(blob[12:14], 'little'), int.from_bytes(blob[14:16], 'little')
-    pixels = np.frombuffer(blob, np.uint8, width * height * 3, 18).reshape(height, width, 3)[:, :, ::-1]
-    return pixels.astype(float) / 255
+    require(len(blob) >= 18 and blob[2] == 2 and blob[16] in (24, 32) and not blob[0] and not blob[17] & 0x20,
+            'Not an uncompressed 24- or 32-bit TGA stored from its bottom row')
+    width, height, depth = int.from_bytes(blob[12:14], 'little'), int.from_bytes(blob[14:16], 'little'), blob[16] // 8
+    pixels = np.frombuffer(blob, np.uint8, width * height * depth, 18).reshape(height, width, depth)
+    return pixels[:, :, [2, 1, 0] + ([3] if depth == 4 else [])].astype(float) / 255
 
 
 def relief_at(image, side):

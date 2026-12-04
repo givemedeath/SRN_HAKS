@@ -879,6 +879,10 @@ class DrawnPieceTests(Workspace):
             publish.relogo(reason='no parts', **options)
         with self.assertRaisesRegex(ValueError, 'names a model no --badge bake is of: brasard'):
             publish.relogo(badges=again, reason='typo', **{**options, 'records': [('brasard', self.ledger)]})
+        trial = self.root / 'typo-trial'
+        with self.assertRaisesRegex(ValueError, 'names a model no --badge bake is of'):  # refused before the trial root is made
+            publish.relogo(badges=again, reason='typo', root=trial, trial=True, **{**options, 'records': [('brasard', self.ledger)]})
+        self.assertFalse(trial.exists())
         report = publish.relogo(badges=again, reason='the strip has alpha', dry_run=True, **options)
         self.assertEqual((report['passed'], report['files'], len(report['models']), report['written']), (True, [logo.FILES[2]], 40, False))
         # a band changed with it, an unpublished part and a missing record fail, and write nothing

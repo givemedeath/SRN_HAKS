@@ -247,8 +247,13 @@ class LogoTests(unittest.TestCase):
         cut = logo.clear(Image.fromarray(rgb))
         self.assertEqual((cut[0, 0, 3], cut[2, 2, 3], cut[3, 3, 3]), (0.0, 255.0, 255.0))
         np.testing.assert_allclose(cut[3, 3, :3], (200, 30, 30))
+        # a clear texel takes the colour of the nearest whole one, not the dark ground: filtering brings it to the edge
+        np.testing.assert_allclose((cut[0, 0, :3], cut[7, 7, :3]), ((230, 230, 230), (230, 230, 230)))
         given = np.dstack([rgb, np.full((8, 8), 128, np.uint8)])
         np.testing.assert_allclose(logo.clear(Image.fromarray(given, 'RGBA')), given)
+        # an alpha that clears nothing is no cut-out: the ground is taken out as an RGB picture's is
+        opaque = logo.clear(Image.fromarray(np.dstack([rgb, np.full((8, 8), 255, np.uint8)]), 'RGBA'))
+        np.testing.assert_allclose(opaque, cut)
         # a palette picture with a clear entry keeps its own alpha, and is not keyed from its edge
         palette = Image.fromarray(rgb).convert('P', palette=Image.Palette.ADAPTIVE, colors=4)
         palette.info['transparency'] = palette.getpixel((0, 0))
