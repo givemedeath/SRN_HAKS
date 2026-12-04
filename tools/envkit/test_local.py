@@ -123,6 +123,18 @@ class MatteTests(unittest.TestCase):
         said = local.walls(self.root / 'two.glb')['warnings']
         self.assertEqual(len(said), 1); self.assertIn('2 separate pieces', said[0])
 
+    def test_specks_the_fill_left_are_not_part_of_the_subject(self):
+        import numpy as np
+        from PIL import Image
+        picture = np.full((200, 200, 3), 255, np.uint8); picture[60:140, 60:140] = (90, 60, 40)
+        picture[0:2, 30:34] = (200, 200, 200); picture[150:153, 30:33] = (215, 215, 215)  # a border fringe and a shadow fleck
+        picture[20:50, 150:180] = (40, 60, 90)  # a second part of the prop, drawn apart: kept
+        source = self.root / 'specks.png'; Image.fromarray(picture).save(source)
+        with Image.open(local.matte(source, self.root / 'specks-out.png')) as cut:
+            alpha = np.asarray(cut.getchannel('A')) > 0
+        self.assertEqual(int(alpha.sum()), 80 * 80 + 30 * 30)
+        self.assertTrue(local.subject(Image.fromarray(picture))[0, 31])  # the plain subject still has them, as the built props' guard needs
+
     def test_an_image_with_no_plain_background_is_refused(self):
         from PIL import Image
         source = self.root / 'full.png'; Image.new('RGB', (32, 32), (10, 10, 10)).save(source)

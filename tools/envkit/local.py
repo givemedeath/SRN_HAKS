@@ -37,11 +37,28 @@ def subject(image, tolerance=18):
     return (np.asarray(filled) != np.array(key, np.uint8)).any(axis=2)
 
 
+SPECK = 0.01  # a kept island under this share of the largest is background the fill did not reach, not the prop
+
+
+def islands(kept, share=SPECK):
+    """`kept` without its specks: the islands (joined by sides or corners) under `share` of the largest are dropped. A
+    drawn background is not quite plain at the picture's border and in the prop's shadow, and the fill leaves specks
+    there; the generator makes each into a sheet standing beside the prop and paints the prop white behind it
+    (Happenstance's two round tables, 2026-12-04)."""
+    import numpy as np
+    from scipy import ndimage
+    labels, count = ndimage.label(kept, structure=np.ones((3, 3), int))
+    if count < 2:
+        return kept
+    sizes = np.bincount(labels.ravel()); sizes[0] = 0
+    return (sizes >= share * sizes.max())[labels] & kept
+
+
 def matte(source, target, tolerance=18):
-    """Write `source` with its plain background made transparent (`subject`)."""
+    """Write `source` with its plain background made transparent (`subject`, less its specks: `islands`)."""
     import numpy as np
     from PIL import Image
-    image = Image.open(source).convert('RGB'); kept = subject(image, tolerance)
+    image = Image.open(source).convert('RGB'); kept = islands(subject(image, tolerance))
     covered = float(kept.mean())
     require(0.03 < covered < 0.97, f'The matte kept {covered:.0%} of the image; the background is not plain or the subject fills the frame')
     image.putalpha(Image.fromarray(kept.astype(np.uint8) * 255, 'L')); target = Path(target); target.parent.mkdir(parents=True, exist_ok=True); image.save(target)

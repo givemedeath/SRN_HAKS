@@ -494,7 +494,9 @@ spacing alone: `envkit onboard layout --set <set file>` writes it again as the k
   (walls 0.39 of an edge); such a prop wants more triangles or Meshy.
 - **A locally generated prop has scraps floating beside it, or white unpainted patches** (Happenstance's round café
   table and cocktail table, 2026-12-04: 4 and 2 pieces, white streaks on the pedestal). The job's `walls` record
-  counts `pieces` and warns of more than one. Another seed or a redrawn reference, not a repair.
+  counts `pieces` and warns of more than one. The cause was the cut-out: specks of background left at the picture's
+  border and in the prop's shadow, each made into a sheet beside the prop. `local.matte` now drops islands under 1% of
+  the largest (`local.SPECK`). A model with scraps is made again from the same reference, not repaired.
 - **Part of the picture is smudged, or has a mesh printed on it, while the rest is crisp** (the power station: a
   warning sign crisp below the height of the fence's razor wire and smudged above it; user, 2026-11-17: "most of the
   texture is crisp and only some parts look smeared. Are those detectable and repairable in a systematic way?"). The
