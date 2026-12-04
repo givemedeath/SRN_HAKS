@@ -92,6 +92,7 @@ told apart by where they are worn, and a piece worn in one place cannot be.
 """
 import hashlib
 import json
+import re
 from itertools import permutations
 from pathlib import Path
 
@@ -102,6 +103,8 @@ from .registry import require
 
 KIND = 'srn-armorkit-brief'
 MARK = '{materials}'
+# what puts a material on the upper arms or shoulders (`plain_arms`)
+ARMS = re.compile(r'\b(shoulders?|biceps?|upper[- ]arms?|upper[- ]sleeves?|arm[- ]?bands?|sleeve[- ]bands?)\b', re.IGNORECASE)
 BUILT = '{construction}'
 # The paragraph of an image prompt that says how an outfit is built, by version. A sealed folder's prompt is
 # written from the version its brief names, so a paragraph is never edited: a change is a new version.
@@ -300,6 +303,20 @@ def _seal(folder, brief, adopted):
     (folder / SEAL).write_text(json.dumps(record, indent=1, ensure_ascii=False) + '\n', encoding='utf-8', newline='\n')
 
 
+def plain_arms(brief):
+    """A robe's brief, refused if a worn material other than its first, the garment's own, is put on the upper arms or
+    shoulders (`ARMS`): those stay one channel. An outfit's are not held to it: its parts are rigid on their bones
+    and nothing on them stretches, and its vests have shoulder straps. The street jacket's yellow bands round its upper sleeves stretched
+    with the arm and had to be tinted out over the sleeves and the armhole caps after (user, 2026-12-03: "in the
+    future, avoid non uniform color channels in the bicep/shoulder area so we don't have to clean up those
+    strips"). Shoulder pads and logo badges are pieces of their own and no channel of the garment."""
+    for material in [material for material in brief['materials'] if not material.get('unworn')][1:] if brief.get('accessory') == 'robe' else []:
+        found = ARMS.search(material['wears'])
+        require(found is None, f'{material["name"]}: the upper arms and shoulders are one channel, that of the garment; '
+                f'a material of another is not put on them ("{found.group(0) if found else ""}")')
+    return brief
+
+
 def seal(brief, folder):
     """Seal a reference folder with its brief and return the image prompt, which is written there as PROMPT.txt.
 
@@ -307,7 +324,7 @@ def seal(brief, folder):
     seals nothing. Neither does an outfit's without the current construction paragraph: a new image is drawn to
     the rules the outfits before it taught (an accessory is not cut, and has none). Images made from the prompt are registered in the folder
     (`register`); only those are taken further (`admit`)."""
-    text = prompt(brief)
+    text = prompt(plain_arms(validate(brief)))
     require('accessory' in brief or brief.get('construction') == max(CONSTRUCTIONS),
             f'A new reference image is drawn to the construction rules: give the brief "construction": {max(CONSTRUCTIONS)} and {BUILT} in its prompt')
     folder = Path(folder)
