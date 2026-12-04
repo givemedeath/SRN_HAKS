@@ -212,6 +212,20 @@ def command_track(args):
     print(json.dumps(track.build(Path(args.output), args.seed, args.piece)))
 
 
+def command_local(args):
+    """Props of a sheet made on the shared ComfyUI instead of through Meshy (`local.run`)."""
+    from tools.headkit.comfy import Client
+    from . import local
+    data = reference.load_set(args.set); jobs = [local.wanted(text, args.triangles) for text in args.asset]
+    names = reference.named(data, [name for name, _ in jobs], args.same)  # a same is not made, unless it is asked for by --same
+    other = [name for name in names if data['assets'][name]['kind'] != 'prop']
+    require(not other, 'Only props are made locally: ' + ', '.join(other))
+    bound = json.loads(Path(args.bindings).read_text(encoding='utf-8'))
+    missed = local.run(Client(args.url), bound, jobs, args.references, args.output, args.attempt, seed=args.seed, prefix=args.prefix, fine=args.fine,
+                       deadline=args.deadline, keep_going=args.keep_going, say=lambda line: print(line, flush=True))
+    require(not missed, f'{len(missed)} of {len(jobs)} props were not made: ' + ', '.join(missed))
+
+
 def command_built(args):
     from . import built
     props = json.loads(Path(args.set).read_text(encoding='utf-8'))['props']
@@ -288,6 +302,7 @@ def command_view(args):
     drawn = []  # (name, pictures) of each model, for the page
     if args.source:
         require(len(args.height) == len(args.source), 'Each generated model is stood at a height: give a --height in metres for each --source')
+        require(not getattr(args, 'closeup', False), '--closeup draws a model of a game set (--models, --root, --model): a generated model is drawn square on')
         require(not args.lit and not args.root and not args.eye and args.grid is None and len(args.model) <= 1,
                 'A generated model has no set to give it lit boxes: it is drawn from --source, --height and one --model of its sides (0123)')
         _, sides, scale, grid = _views('raw:' + (args.model[0] if args.model else '0'))
@@ -296,9 +311,16 @@ def command_view(args):
             print(json.dumps({'source': source, **told}), flush=True)
     else:
         require(args.root and args.model, 'A game set is drawn with --root and --model')
-        require(args.grid is None or args.eye, 'A square-on view takes its grid in --model name:sides:scale:grid; --grid is for --eye views')
+        require(args.grid is None or args.eye or getattr(args, 'closeup', False), 'A square-on view takes its grid in --model name:sides:scale:grid; --grid is for --eye views')
         models = convert.load_models(args.models)
-        if args.eye:  # from stated eyes, in place of the square-on views
+        closeup = getattr(args, 'closeup', False); require(not (args.eye and closeup), 'Give --eye or --closeup, not both')
+        if closeup:  # five eyes set about each model by its own size: what a prop is judged from
+            require(not args.lit and args.grid is None and all(':' not in name for name in args.model), 'With --closeup a model is named alone, without grid or lit parts')
+            for name in args.model:
+                told = view.perspective(models, args.root, name, args.output, view.around)
+                drawn.append((f"{name}  {' x '.join(format(value, '.2f') for value in told['size'])} m", told['pictures']))
+                print(json.dumps({'model': name, **told}), flush=True)
+        elif args.eye:  # from stated eyes, in place of the square-on views
             require(not args.lit and all(':' not in name for name in args.model), 'With --eye a model is named alone, and its lit parts are not shown')
             eyes = [view.eye(text) for text in args.eye]; require(len({label for label, *_ in eyes}) == len(eyes), 'Each eye has a label of its own')
             for name in args.model:
@@ -309,7 +331,7 @@ def command_view(args):
                 told = view.elevations(models, args.root, name, args.output, sides=sides, scale=scale, grid=grid, lit=args.lit); drawn.append((name, told['pictures']))
                 print(json.dumps({'model': name, **told}), flush=True)
     if args.page:
-        print(json.dumps({'page': args.page, 'models': view.page(drawn, args.page)}), flush=True)
+        print(json.dumps({'page': args.page, 'models': view.page(drawn, args.page, **({'columns': 1} if getattr(args, 'closeup', False) else {}))}), flush=True)
 
 
 def command_restore(args):
@@ -462,6 +484,18 @@ def main(argv=None):
     sub.add_argument('--repo', default='.'); sub.add_argument('--pack', default='srn_envprop'); sub.add_argument('--catalog', default=CATALOG)
     sub.add_argument('--palette-pack', default='srn_placeable', help='the one pack holding the standard placeable palette')
     sub.set_defaults(run=additions.command_blueprints)
+    sub = commands.add_parser('withdraw', help='take props that were never published out of the pack, the table and the catalog; the rows after them move down')
+    sub.add_argument('--models', required=True, help='the game set, with the props already taken out of it'); sub.add_argument('--model', action='append', default=[], help='a prop to withdraw (repeatable)')
+    sub.add_argument('--base', default='origin/main', help='the git revision whose table is what others have: its rows never move')
+    sub.add_argument('--game', required=True, help='the game install folder: the blueprints and the palette are written again')
+    sub.add_argument('--repo', default='.'); sub.add_argument('--pack', default='srn_envprop'); sub.add_argument('--table', default='srn_2da/placeables.2da')
+    sub.add_argument('--catalog', default=CATALOG); sub.add_argument('--palette-pack', default='srn_placeable')
+    sub.set_defaults(run=additions.command_withdraw)
+    sub = commands.add_parser('packed', help="check a game set's props as the repository holds them: table, catalog, files, blueprints and palette")
+    sub.add_argument('--models', required=True); sub.add_argument('--built', action='append', default=[], help='also compare every shipped file with the folder `game` converted it into (repeatable: the last that holds a model is its latest)')
+    sub.add_argument('--repo', default='.'); sub.add_argument('--pack', default='srn_envprop'); sub.add_argument('--table', default='srn_2da/placeables.2da')
+    sub.add_argument('--catalog', default=CATALOG); sub.add_argument('--palette-pack', default='srn_placeable'); sub.add_argument('--dark-pack', default='srn_envprop')
+    sub.set_defaults(run=additions.command_packed, provenance=None)
     sub = commands.add_parser('library', help='write the names and blueprints of the imported placeables (docs/placeables/library.json)')
     sub.add_argument('--game', required=True, help='the game install folder (the one holding data/)'); sub.add_argument('--repo', default='.')
     sub.add_argument('--table', default='srn_2da/placeables.2da'); sub.add_argument('--catalog', default=CATALOG)
@@ -487,6 +521,7 @@ def main(argv=None):
     sub.add_argument('--model', action='append', default=[], help='name[:sides[:scale[:grid]]], sides as digits (0 front, 1, 2 back, 3); with --source, the sides alone')
     sub.add_argument('--lit', action='store_true', help='show what the lit boxes light, and count what each holds and lights'); sub.add_argument('--output', required=True)
     sub.add_argument('--eye', action='append', default=[], help='instead of square on: label=ex,ey,ez,tx,ty,tz[,fov[,reach]], the eye and what it looks at in metres on the model (repeatable)')
+    sub.add_argument('--closeup', action='store_true', help="instead of square on: five views about each model, set by its own size (front left, front right, back, from above, from below); with --page, a review sheet with a row for each model")
     sub.add_argument('--grid', type=float, help='with --eye: a measuring grid this many metres apart on the upright plane through each target; the eyes level with their targets')
     sub.add_argument('--page', help='also one picture of every model drawn, side by side under their names')
     sub.set_defaults(run=command_view)
@@ -504,6 +539,16 @@ def main(argv=None):
     sub.add_argument('--piece', choices=['straight', 'merge', 'crane'], default='straight',
                      help="a straight 10 m piece, a 30 m merge of the next row's track into this one, or 10 m of a gantry crane's runway rail")
     sub.set_defaults(run=command_track)
+    sub = commands.add_parser('local', help="a sheet's props made on the shared ComfyUI instead of through Meshy, one after another")
+    sub.add_argument('--set', required=True, help='the sheet set: a prop it states the same as another is refused'); sub.add_argument('--references', required=True, help='folder holding one reference picture of each prop')
+    sub.add_argument('--bindings', required=True, help='local JSON with absolute comfyInput and comfyOutput'); sub.add_argument('--output', required=True, help='folder that takes one fresh folder per prop, <prefix><name>-<attempt>')
+    sub.add_argument('--asset', action='append', default=[], required=True, help='name[:triangles] (repeatable)'); sub.add_argument('--attempt', required=True, help='a label for this attempt (l1, h2): a prop whose folder is there is kept')  # not --run: that is the command's own function here
+    sub.add_argument('--prefix', default='', help="put before each folder's name (hs-)"); sub.add_argument('--triangles', type=int, default=3000, help='the count a prop is cut to where it names none')
+    sub.add_argument('--fine', action='store_true', help='the fine remesh grid, for props whose small parts matter; 12000 triangles or more')
+    sub.add_argument('--same', action='store_true', help="make a prop the set states the same as another sheet's: a duplicate made on purpose")
+    sub.add_argument('--seed', type=int, default=101); sub.add_argument('--url', default='http://127.0.0.1:8188'); sub.add_argument('--deadline', type=int, default=3600)
+    sub.add_argument('--keep-going', action='store_true', help='pass over a prop that fails and make the rest; the run fails at the end')
+    sub.set_defaults(run=command_local)
     sub = commands.add_parser('built', help='flat props built as boxes and painted with their reference pictures, as model folders a game set reads')
     sub.add_argument('--set', required=True, help="built set file: each prop's shape, size, reference and the corners of the faces its picture shows")
     sub.add_argument('--references', required=True, help='folder holding the reference pictures'); sub.add_argument('--output', required=True, help='folder that takes one fresh folder per prop')

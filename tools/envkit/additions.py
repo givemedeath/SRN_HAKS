@@ -239,6 +239,156 @@ def command_blueprints(args):
     print(json.dumps({'blueprints': list(made), 'palette': len(blueprints.listing(palette))}), flush=True)
 
 
+def _owned(stem, model, others):
+    """Whether a pack file of this stem is `model`'s: named as it, or as it with a suffix (`_n`, `_o`, `_t00`), and
+    not as another known model whose own name begins the same way (`ek_bar` beside `ek_bar_end`)."""
+    if stem != model and not stem.startswith(model + '_'):
+        return False
+    return not any(len(other) > len(model) and (stem == other or stem.startswith(other + '_')) for other in others)
+
+
+def command_withdraw(args):
+    """Take models that were never published out of the pack: their rows leave the placeables table and the rows
+    after them move down, their catalog entries and files go, and the blueprints and the palette are written again
+    (`command_blueprints`), since a moved row's blueprint names its row; a moved row of another game set has its
+    blueprint's row rewritten in place. A model is first taken out of its game set
+    by hand, which is the decision; a published row is refused (`placeables.withdraw`). `--base` names what is
+    published: the table at that git revision as this checkout has it, so the base is fetched first. Its commit and
+    date are told with the result, and so is any tileset names file that still lists a withdrawn blueprint."""
+    import tempfile
+    from . import catalog, convert, placeables
+    models = convert.load_models(args.models); repo = Path(args.repo); pack, table, record = repo / args.pack, repo / args.table, repo / args.catalog
+    require(args.model, 'Name the models to withdraw (--model)')
+    still = [name for name in args.model if name in models]
+    require(not still, 'Take these out of the game set first, or the next `placeables` gives them rows again: ' + ', '.join(still))
+    require(pack.is_dir() and table.is_file() and record.is_file(), 'The pack, the table or the additions catalog is missing')
+    # Asked before anything is written: the blueprints are written again at the end, and a run that stopped there
+    # could not be taken up by this command, the model being gone from the table by then.
+    require(Path(args.game).is_dir() and (repo / args.palette_pack).is_dir(), f'The game folder ({args.game}) or the palette\'s pack ({args.palette_pack}) is missing')
+    shown = _run(['git', '-C', repo, 'show', f'{args.base}:{Path(args.table).as_posix()}'])
+    require(shown.returncode == 0, f'The published table could not be read at {args.base}: ' + shown.stderr.decode(errors='replace')[-300:])
+    dated = _run(['git', '-C', repo, 'log', '-1', '--format=%h %cs', args.base])  # which table "published" was read from: a base not fetched lately is an old one
+    published = shown.stdout.decode('cp1252'); text = table.read_bytes().decode('cp1252'); data = catalog.load(record); taken = {}; shifted = set()
+    first = placeables.rows(text)  # told as the table had them: a second model's row has moved by the time it is taken out
+    for name in args.model:
+        text, row, moved = placeables.withdraw(text, name, published); taken[name] = first[name]; shifted |= set(moved)
+        entries = [entry for entry in data['placeables'] if entry['model'] == name]
+        require(len(entries) == 1 and entries[0]['row'] == row, f'{name} is not in the catalog at row {row}: the table and the catalog disagree (envkit packed)')
+        require(entries[0].get('pack', args.pack) == args.pack, f'{name} is in {entries[0].get("pack")} in the catalog, not {args.pack}: name its pack with --pack')
+        data['placeables'] = [{**entry, 'row': moved.get(entry['model'], entry['row'])} for entry in data['placeables'] if entry['model'] != name]
+    written = game_bytes(text, table.name); data = catalog.checked(data)  # before the first write: a catalog refused after the table was written would leave the two apart
+    others = set(models) | {entry['model'] for entry in data['placeables']} | {model.lower() for group in data['tileGroups'] for model in group.get('models', [])}
+    gone = sorted(path for path in pack.iterdir() if path.is_file() and any(_owned(path.stem.lower(), name, others) for name in args.model))
+    # A names file that still lists a withdrawn blueprint fails its kit's tests (tilekit.test_names): said here, changed by hand.
+    listed = sorted({path.relative_to(repo).as_posix() for path in repo.glob('docs/tilesets/*/names.json') for name in args.model
+                     if f'"resref": "{name}"' in path.read_text(encoding='utf-8-sig')})
+    # A moved row of another game set: `command_blueprints` writes this set's blueprints only, so its blueprint is given its new row here.
+    foreign = {repo / entry.get('pack', args.pack) / f'{entry["blueprint"]}.utp': entry['row'] for entry in data['placeables']
+               if entry['model'] in shifted and entry['model'] not in models and entry.get('blueprint')}
+    lost = sorted(path.relative_to(repo).as_posix() for path in foreign if not path.is_file())
+    require(not lost, 'The blueprints of these moved rows are missing, so they could not be given their new rows: ' + ', '.join(lost))
+    with tempfile.TemporaryDirectory() as scratch:
+        read, write = _gff(scratch) if foreign else (None, None); again = {}
+        for path, row in foreign.items():  # all read and given their rows before the first write
+            document = read(path); require(isinstance(document.get('Appearance'), dict), f'{path.name} states no row (Appearance), so it could not be given its new one')
+            document['Appearance']['value'] = row; again[path] = document
+        table.write_bytes(written); catalog.save(record, data)
+        for path in gone:
+            path.unlink()
+        done = []
+        try:
+            for path, document in again.items():
+                write(document, path); done.append(path)
+        except Exception as failure:  # said with what finishes the job, as for this set's blueprints below
+            left = ', '.join(sorted(path.relative_to(repo).as_posix() for path in again if path not in done))
+            raise ValueError(f'The props are withdrawn, but these blueprints of other game sets still state their old rows ({failure}): {left}. '
+                             'Run `envkit blueprints` with the game set of each, and with this one') from failure
+    print(json.dumps({'withdrawn': taken, 'removed': [path.name for path in gone], 'rowsRewritten': sorted(path.name for path in foreign), 'publishedAt': f'{args.base} ' + dated.stdout.decode(errors='replace').strip(),
+                      'stillListedIn': listed}), flush=True)
+    try:
+        command_blueprints(args)  # the moved rows' blueprints name their old rows until this has run
+    except Exception as failure:
+        raise ValueError(f'The props are withdrawn, but the blueprints were not written again ({failure}): run `envkit blueprints` with the same --models and --game, '
+                         'or the moved rows\' blueprints name their old rows') from failure
+
+
+def packed(models, source, text, data, pack, *, read=None, palette=None, built=None, home=None, own=None):
+    """[what is wrong] with a game set's placeables as the repository holds them: each model's row and label in the
+    table (`text`), its catalog entry (`data`), its model and blueprint in `pack`, and with `read` (a GFF reader) the
+    row and name its blueprint states, with `palette` ({resref: category}) its place there, and with `built`
+    (folders `game` converted into, the last that holds a model being its latest; `home` says where a built file
+    ships) the bytes of every file against that conversion. Also a catalog entry of this set with no model in it, and a file in the pack under the set's common
+    prefix (`own`, or what its models' names all begin with) that is no known model's. Written from the checks made by hand on Happenstance's 33 props (2026-12-04)."""
+    import os
+    from . import convert, placeables
+    pack = Path(pack); wrong = []; rows = placeables.listed(text); entries = {entry['model']: entry for entry in data['placeables']}
+    placed = {name: model['placeable'] for name, model in models.items() if model.get('placeable')}
+    for name, said in placed.items():
+        label = placeables.PREFIX + said['label']; row = rows.get(name); entry = entries.get(name)
+        if row is None:
+            wrong.append(f'{name}: no row in the table'); continue
+        if row[1] != label:
+            wrong.append(f'{name}: row {row[0]} is labelled {row[1]}, the game set says {label}')
+        if entry is None:
+            wrong.append(f'{name}: not in the catalog'); continue
+        for key, value in (('row', row[0]), ('label', label), ('pack', pack.name)) + ((('category', said['category']),) if 'category' in said else ()):
+            if entry.get(key, pack.name if key == 'pack' else None) != value:
+                wrong.append(f'{name}: the catalog says {key} {entry.get(key)}, not {value}')
+        if not (pack / f'{name}.mdl').is_file():
+            wrong.append(f'{name}: no model in {pack.name}')
+        if 'category' in said:
+            sheet = pack / f'{name}.utp'
+            if not sheet.is_file():
+                wrong.append(f'{name}: no blueprint in {pack.name}')
+            elif read is not None:
+                try:  # a blueprint that cannot be read is one thing wrong, and the rest are still checked
+                    document = read(sheet); stated = (document['Appearance']['value'], document['TemplateResRef']['value'], document['PaletteID']['value'])
+                except (ValueError, KeyError, TypeError) as failure:
+                    wrong.append(f'{name}: its blueprint could not be read ({failure})'); stated = None
+                if stated is not None and stated != (row[0], name, said['category']):
+                    wrong.append(f'{name}: its blueprint states row, name and category {stated}, not {(row[0], name, said["category"])}')
+            if palette is not None and palette.get(name) != said['category']:
+                wrong.append(f'{name}: the palette lists it under {palette.get(name)}, not {said["category"]}')
+        if built:
+            holds = [Path(folder) / name for folder in built if (Path(folder) / name / 'compiled' / f'{name}.mdl').is_file()]
+            if not holds:
+                wrong.append(f'{name}: converted in none of the folders given')
+            else:  # the last folder named that holds it: the latest conversion
+                folder = holds[-1]; made = [folder / 'compiled' / f'{name}.mdl', *(path for path in sorted((folder / 'source').glob('*')) if path.suffix in ('.pwk', '.mtr', '.dds', '.txi'))]
+                differ = [path.name for path in made if not (shipped := (home(path) if home else pack / path.name)).is_file() or shipped.read_bytes() != path.read_bytes()]
+                if differ:
+                    wrong.append(f'{name}: the pack does not hold these as {folder.parent} converted them: ' + ', '.join(differ))
+    wrong += [f'{entry["model"]}: catalogued from this set (row {entry["row"]}) and not in it' for entry in data['placeables'] if entry.get('source') == source and entry['model'] not in placed]
+    prefix = own or (os.path.commonprefix(list(placed)) if len(placed) > 1 else '')  # what the set's names begin with: `ek_hs_`
+    if own or len(prefix) >= 4:  # found from the names, it must be long enough to be the set's own and not the kit's (`ek_`)
+        wrong += [f'{resref}: listed in the palette and not catalogued' for resref in sorted(palette or {}) if resref.startswith(prefix) and resref not in entries]
+        known = set(models) | set(entries) | {convert.HALO_OUT}
+        parts = {f'{name}p{index}' for name in models for index in range(1, convert.MAX_PARTS + 1)}
+        stray = sorted({path.name for path in pack.iterdir() if path.is_file() and path.stem.lower().startswith(prefix)
+                        and not any(_owned(path.stem.lower(), name, ()) for name in known | parts)})
+        wrong += [f'{name}: a file in {pack.name} that is no known model\'s' for name in stray]
+    return wrong
+
+
+def command_packed(args):
+    """Check a game set's placeables as the repository holds them (`packed`) and fail where anything is wrong. The
+    blueprints and the palette are read with nwn_gff; `--built` also compares every shipped file with a conversion."""
+    import tempfile
+    from . import blueprints, catalog, convert, placeables
+    models = convert.load_models(args.models); repo = Path(args.repo); pack, table, record = repo / args.pack, repo / args.table, repo / args.catalog
+    require(pack.is_dir() and table.is_file() and record.is_file(), 'The pack, the table or the additions catalog is missing')
+    data, _, origin = _catalogued(args)
+    with tempfile.TemporaryDirectory() as scratch:
+        read, _ = _gff(scratch); shelf = repo / args.palette_pack / blueprints.PALETTE; listed = shelf.is_file()
+        wrong = packed(models, origin['source'], table.read_bytes().decode('cp1252'), data, pack, read=read,
+                       palette=blueprints.listing(read(shelf)) if listed else None, built=args.built, home=lambda path: _home(args, path))
+    if not listed:  # no palette read is no palette checked: never a pass
+        wrong.append(f'the standard palette is not at {Path(args.palette_pack, blueprints.PALETTE).as_posix()}, so no place in it was checked (--palette-pack)')
+    placed = sum(1 for model in models.values() if model.get('placeable'))
+    print(json.dumps({'models': placed, 'problems': wrong}, indent=1), flush=True)
+    require(not wrong, f'{len(wrong)} things are wrong with the packed props of {Path(args.models).name}')
+
+
 def command_library(args):
     """Write what the placeable library says: the labels of the placeables table, a blueprint for each entry and the
     standard palette (`library`), and take back the blueprints it wrote for entries since removed (`library.WRITTEN`).
