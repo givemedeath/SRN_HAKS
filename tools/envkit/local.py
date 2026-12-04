@@ -112,12 +112,25 @@ def compile_local(image, seed, triangles, prefix, *, texture=2048, shape_resolut
     return graph
 
 
+def walls(model):
+    """The shared thin-wall check's measures of a made model (`tools/thin_walls.py`), with its warnings and one of this
+    kit's own: the remesh makes one solid, so a second piece is a scrap the generator left beside the prop."""
+    import importlib.util
+    spec = importlib.util.spec_from_file_location('thin_walls', Path(__file__).resolve().parents[1] / 'thin_walls.py')
+    thin_walls = importlib.util.module_from_spec(spec); spec.loader.exec_module(thin_walls)
+    found = thin_walls.check(model)
+    if found['pieces'] > 1:
+        found['warnings'].append(f"{found['pieces']} separate pieces, {found['looseFaces']} faces outside the largest: scraps beside the prop")
+    return found
+
+
 def make(client, local, name, reference, seed, triangles, output, *, texture=2048, deadline=3600):
     """Run one prop on the bound ComfyUI and copy its model and maps into a fresh `output` folder, named as a Meshy
     download is (`model.glb`, `texture_0_<map>.png`). A busy server is left alone.
 
     Every attempt leaves its own record beside the output and none is written over: `<output>.json` for the one that
-    made the model, `<output>.failed-<token>.json` for one that did not. A job that timed out may still be running on
+    made the model, `<output>.failed-<token>.json` for one that did not. The first carries `walls`: what the cut did to
+    the model's thin walls, with warnings to read before the prop is taken (they never fail the job). A job that timed out may still be running on
     the server, and its record is what names it."""
     import json
     import shutil
@@ -147,6 +160,7 @@ def make(client, local, name, reference, seed, triangles, output, *, texture=204
                 images = sorted(made.glob(kind + '*.png'))
                 require(len(images) == 1, f'Expected one {kind} map, found {len(images)}')
                 shutil.copyfile(images[0], staging / f'texture_0_{kind}.png')
+        record['walls'] = walls(output / 'model.glb')
         record['state'] = 'complete'
     except Exception as error:
         record.update(state='failed', error=str(error)); raise

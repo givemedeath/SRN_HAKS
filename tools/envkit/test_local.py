@@ -102,13 +102,26 @@ class MatteTests(unittest.TestCase):
             local.make(Idle(), bound, 'bin', source, 7, 3000, output)
         first = list(output.parent.glob('bin.failed-*.json')); self.assertEqual(len(first), 1); kept = first[0].read_bytes()
         self.assertEqual((json.loads(kept)['state'], json.loads(kept)['promptId'], output.exists()), ('failed', 'p-1', False))
-        with mock.patch('tools.headkit.design.dispatch', finished):  # the retry is not blocked, and names itself apart
+        measured = {'pieces': 1, 'warnings': []}
+        with mock.patch('tools.headkit.design.dispatch', finished), mock.patch.object(local, 'walls', return_value=measured):  # the retry is not blocked, and names itself apart
             self.assertEqual(local.make(Idle(), bound, 'bin', source, 7, 3000, output)['state'], 'complete')
         self.assertEqual(first[0].read_bytes(), kept)  # the timed-out job can still be traced by its own record
-        self.assertEqual(json.loads((output.parent / 'bin.json').read_text(encoding='utf-8'))['state'], 'complete')
+        kept_record = json.loads((output.parent / 'bin.json').read_text(encoding='utf-8'))
+        self.assertEqual((kept_record['state'], kept_record['walls']), ('complete', measured))
         self.assertEqual(sorted(path.name for path in output.iterdir()), ['model.glb', *sorted(f'texture_0_{kind}.png' for kind in local.MAPS)])
         with mock.patch('tools.headkit.design.dispatch', finished), self.assertRaisesRegex(ValueError, 'Fresh output folder'):
             local.make(Idle(), bound, 'bin', source, 7, 3000, output)
+
+    def test_walls_are_measured_and_a_scrap_beside_the_prop_is_warned_of(self):
+        import numpy as np
+        from tools.test_thin_walls import outward, plate, write_glb
+        vertices, faces = plate(20, 0.1); scrap, few = plate(2, 0.1)
+        write_glb(self.root / 'one.glb', *outward(vertices, faces))
+        write_glb(self.root / 'two.glb', *outward(np.concatenate([vertices, scrap + [3.0, 0, 0]]), np.concatenate([faces, few + len(vertices)])))
+        found = local.walls(self.root / 'one.glb')
+        self.assertEqual((found['pieces'], found['warnings']), (1, [])); self.assertGreater(found['wallOverEdge'], 1.5)
+        said = local.walls(self.root / 'two.glb')['warnings']
+        self.assertEqual(len(said), 1); self.assertIn('2 separate pieces', said[0])
 
     def test_an_image_with_no_plain_background_is_refused(self):
         from PIL import Image

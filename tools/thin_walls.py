@@ -72,11 +72,16 @@ def measure(vertices, faces, normals=None, *, samples=SAMPLES, seed=0):
 
     faces, edges: how many, once faces with two corners at one place are dropped.
     openEdges: edges with one face (a hole or a border).
+    pieces: how many separate pieces the faces make, and `looseFaces`, the faces outside the largest. A model made as
+        one solid has one piece; more are scraps the generator left beside it. No limit is set on these here, since a
+        model may be several parts by design.
     sharedEdges: edges with three faces or more (two skins touching), and `sharedEdgeShare`, their share of the edges.
     wallOverEdge: the median wall thickness over the median edge length, or None where no wall is found (a solid with
         nothing thin). Under 1 the triangles are longer than the walls are thick. A wall is measured from a face to
         the nearest face behind it that looks the other way, over `samples` faces.
     normalsAgainstFaces: the share of faces whose own corner normals point against them, or None without normals."""
+    from scipy.sparse import coo_matrix
+    from scipy.sparse.csgraph import connected_components
     from scipy.spatial import cKDTree
     vertices = np.asarray(vertices, float); faces = np.asarray(faces, int)
     span = float(np.linalg.norm(vertices.max(0) - vertices.min(0)))
@@ -105,8 +110,11 @@ def measure(vertices, faces, normals=None, *, samples=SAMPLES, seed=0):
     if normals is not None:
         own = np.asarray(normals, float)[faces[whole]].mean(1)
         against = round(float(((own * facing).sum(1) < 0).mean()), 4)
-    shared = int((counts > 2).sum())
+    shared = int((counts > 2).sum()); places = int(welded.max()) + 1
+    _, piece = connected_components(coo_matrix((np.ones(len(unique)), (unique[:, 0], unique[:, 1])), shape=(places, places)), directed=False)
+    sizes = np.bincount(piece[corners[:, 0]])
     return {'faces': int(len(corners)), 'edges': int(len(unique)), 'openEdges': int((counts == 1).sum()), 'sharedEdges': shared,
+            'pieces': int((sizes > 0).sum()), 'looseFaces': int(sizes.sum() - sizes.max()),
             'sharedEdgeShare': round(shared / len(unique), 4),
             'wallOverEdge': round(float(np.median(walls)) / edge, 3) if len(walls) >= max(10, 0.02 * len(chosen)) else None,
             'normalsAgainstFaces': against}

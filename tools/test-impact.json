@@ -518,7 +518,8 @@
     ],
     "tools/envkit/local.py": [
       "tools/headkit/__init__.py",
-      "tools/headkit/design.py"
+      "tools/headkit/design.py",
+      "tools/thin_walls.py"
     ],
     "tools/envkit/measure.py": [
       "tools/envkit/convert.py"
@@ -597,7 +598,8 @@
       "tools/envkit/placeables.py"
     ],
     "tools/envkit/test_local.py": [
-      "tools/envkit/local.py"
+      "tools/envkit/local.py",
+      "tools/test_thin_walls.py"
     ],
     "tools/envkit/test_measure.py": [
       "tools/envkit/__init__.py",

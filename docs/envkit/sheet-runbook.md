@@ -489,6 +489,12 @@ spacing alone: `envkit onboard layout --set <set file>` writes it again as the k
   and a fine grid leaves walls thinner than the model's triangles are long, so the cut crosses the two skins. The
   local job now remeshes on a coarse grid (`local.REMESH`, 192, closing radius 2): walls thicker than the edges, and
   the dish whole at 15,000 and at 5,000. A model made before 2026-12-03 on the 512 grid is made again, not repaired.
+  Each local job now records the shared thin-wall check in its record (`walls`, from `tools/thin_walls.py`): read
+  its `warnings` before taking the prop. A wire-framed chair at 3,000 triangles was warned of on all three measures
+  (walls 0.39 of an edge); such a prop wants more triangles or Meshy.
+- **A locally generated prop has scraps floating beside it, or white unpainted patches** (Happenstance's round café
+  table and cocktail table, 2026-12-04: 4 and 2 pieces, white streaks on the pedestal). The job's `walls` record
+  counts `pieces` and warns of more than one. Another seed or a redrawn reference, not a repair.
 - **Part of the picture is smudged, or has a mesh printed on it, while the rest is crisp** (the power station: a
   warning sign crisp below the height of the fence's razor wire and smudged above it; user, 2026-11-17: "most of the
   texture is crisp and only some parts look smeared. Are those detectable and repairable in a systematic way?"). The

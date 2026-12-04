@@ -90,6 +90,9 @@ tatters and the shading is patchy. The check prints three measures and warns whe
 | `sharedEdgeShare`: edges shared by three faces or more | over 1% | 2.3% | 0.1% and under |
 | `normalsAgainstFaces`: faces whose corner normals point against them | over 5% | 21% | 1.7% and under |
 
+It also counts `pieces` and `looseFaces` (faces outside the largest piece) without a limit, since a model may be
+several parts by design; envkit, whose remesh makes one solid, warns of a second piece in its own job record.
+
 The figures are the Happenstance satellite dish's (envkit, 2026-12-03). A warning names a symptom, not a fix: the
 remedy is the toolkit's own, and differs by what it makes. Envkit made its remesh grid coarser (`local.REMESH`), which
 thickens every wall by half a cell and suits a prop. That same change would add millimetres to a weapon's grip and

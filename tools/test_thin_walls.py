@@ -62,7 +62,12 @@ class ThinWallsTest(unittest.TestCase):
         found = thin_walls.measure(*outward(*plate(20, 0.1)))
         self.assertEqual((found['faces'], found['openEdges'], found['sharedEdges']), (2 * 20 * 20 * 2 + 2 * 80, 0, 0))
         self.assertGreater(found['wallOverEdge'], 1.5); self.assertEqual(found['normalsAgainstFaces'], 0.0)
-        self.assertEqual(thin_walls.warnings(found), [])
+        self.assertEqual(thin_walls.warnings(found), []); self.assertEqual((found['pieces'], found['looseFaces']), (1, 0))
+
+    def test_a_scrap_beside_the_model_is_a_second_piece(self):
+        vertices, faces = plate(20, 0.1); scrap, few = plate(2, 0.1)
+        found = thin_walls.measure(*outward(np.concatenate([vertices, scrap + [3.0, 0, 0]]), np.concatenate([faces, few + len(vertices)])))
+        self.assertEqual((found['pieces'], found['looseFaces']), (2, len(few)))
 
     def test_a_plate_thinner_than_its_edges_is_warned_of(self):
         found = thin_walls.measure(*outward(*plate(4, 0.02)))
