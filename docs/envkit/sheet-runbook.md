@@ -371,11 +371,12 @@ A prop that has not been published can be taken back:
 envkit withdraw --models ... --model <name> --game <game> [--base origin/main]
 ```
 
-Take the prop out of the game set first. Its row leaves the table and the rows after it move down, its catalog
+Fetch the base branch and take the prop out of the game set first. Its row leaves the table and the rows after it move down, its catalog
 entry and its files go, and the blueprints and the palette are written again. A row the base branch's table holds
-is refused, and so is one before it: a placed object names its row by number, so a published row never moves. A
-blueprint listed in `docs/tilesets/srx01/names.json` is taken out of that list by hand, and `tilekit merge` run
-again.
+is refused, and so is one before it: a placed object names its row by number, so a published row never moves. The
+result names the base commit the published table was read from, and any tileset names file that still lists the
+blueprint (`stillListedIn`): take it out of that list by hand and run `tilekit merge` again. If the blueprints
+cannot be written at the end, the command says so; `envkit blueprints` finishes it.
 
 `placeables` writes a prop's light into its row only as `envkit game` measured it from the model (the report's
 `lightAt`): a light moved in the game set since, or given to a prop converted before it had one, is refused until

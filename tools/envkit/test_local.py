@@ -205,14 +205,14 @@ class RunTests(unittest.TestCase):
                 raise ValueError('ComfyUI refused the job' if not self.busy else 'ComfyUI is busy; nothing submitted')
             output.mkdir(parents=True)
             return {'state': 'complete', 'walls': {'faces': 2990, 'pieces': 2, 'warnings': ['2 separate pieces']}, 'cutOut': {'warnings': ['a pale part']}}
-        jobs = [('keg', 3000), ('stool', 3000), ('stool-high', 12000)]; self.busy = False
+        jobs = [('keg', 12000), ('stool', 12000), ('stool-high', 15000)]; self.busy = False
         run = lambda **said: local.run('client', {}, jobs, self.references, self.root / 'local', 'l1', prefix='hs-', say=lines.append, **said)
         with mock.patch.object(local, 'make', make):
             with self.assertRaisesRegex(ValueError, 'ComfyUI refused the job'):  # the first failure stops the run
                 run()
             self.assertEqual([call[0] for call in calls], ['keg', 'stool']); calls.clear(); lines.clear()
             self.assertEqual(run(keep_going=True, fine=True, seed=7), ['stool'])
-            self.assertEqual(calls, [('stool', 'stool.png', 7, 3000, 'hs-stool-l1', local.REMESH_FINE), ('stool-high', 'stool-high-s101-b0.png', 7, 12000, 'hs-stool-high-l1', local.REMESH_FINE)])
+            self.assertEqual(calls, [('stool', 'stool.png', 7, 12000, 'hs-stool-l1', local.REMESH_FINE), ('stool-high', 'stool-high-s101-b0.png', 7, 15000, 'hs-stool-high-l1', local.REMESH_FINE)])
             told = [json.loads(line) for line in lines]
             self.assertEqual([(one['asset'], one['state']) for one in told], [('keg', 'kept'), ('stool', 'failed'), ('stool-high', 'complete')])  # the keg was made by the run before
             self.assertEqual((told[2]['faces'], told[2]['warnings']), (2990, ['2 separate pieces', 'a pale part']))
@@ -223,6 +223,12 @@ class RunTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, 'One reference of lamp'):  # every reference is found before the first job is sent
                 local.run('client', {}, [('keg', 3000), ('lamp', 3000)], self.references, self.root / 'other', 'l1', say=lines.append)
             self.assertFalse((self.root / 'other').exists())
+            # A count the job would refuse, and a prop named twice, are found before the first job and not five minutes in.
+            calls.clear()
+            for asked, fine, said in (([('keg', 12000), ('sofa', 6000)], True, 'sofa:6000'), ([('keg', 100)], False, 'keg:100'), ([('keg', 3000), ('keg', 6000)], False, 'named once in a run: keg')):
+                with self.assertRaisesRegex(ValueError, said):
+                    local.run('client', {}, asked, self.references, self.root / 'counts', 'l1', fine=fine, say=lines.append)
+            self.assertEqual(calls, [])
             with self.assertRaisesRegex(ValueError, 'A run and a prefix'):
                 local.run('client', {}, jobs, self.references, self.root / 'local', 'L 1', say=lines.append)
 

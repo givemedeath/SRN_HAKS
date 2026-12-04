@@ -165,6 +165,10 @@ class WithdrawTests(unittest.TestCase):
         self.assertEqual(placeables.withdraw(self.text, 'ek_c', published)[1], 10)
         with self.assertRaisesRegex(ValueError, 'names no ek_z'):
             placeables.withdraw(self.text, 'ek_z', TABLE)
+        # The stock table names some models in several rows: a published row that reuses an earlier model still counts.
+        reused = TABLE + TABLE.rstrip('\n').split('\n')[-1].replace('7 ', '9 ', 1) + '\n'  # others have a row 9 naming old_thing again
+        with self.assertRaisesRegex(ValueError, 'ek_a has row 8 and the published table runs to 9'):
+            placeables.withdraw(self.text, 'ek_a', reused)
 
     def scratch(self, folder):
         repo = Path(folder); pack = repo / 'props'
@@ -185,8 +189,13 @@ class WithdrawTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as folder:
             repo, pack = self.scratch(folder)
             args = argparse.Namespace(models=str(repo / 'sets' / 'shop.json'), repo=str(repo), pack='props', table='tables/placeables.2da', catalog='docs/catalog.json',
-                                      palette_pack='shelf', game='game', base='origin/main', model=['ek_b'])
+                                      palette_pack='shelf', game=str(repo / 'game'), base='origin/main', model=['ek_b'])
             shown = mock.Mock(returncode=0, stdout=TABLE.encode('cp1252'), stderr=b'')
+            self.given('a', 'c', 'b_x')
+            with mock.patch.object(additions, '_run', return_value=shown), self.assertRaisesRegex(ValueError, 'game folder .* or the palette\'s pack \\(shelf\\) is missing'):
+                additions.command_withdraw(args)  # asked before anything is written
+            self.assertTrue((pack / 'ek_b.mdl').is_file()); (repo / 'game').mkdir(); (repo / 'shelf').mkdir()
+            names = repo / 'docs' / 'tilesets' / 'city'; names.mkdir(parents=True); (names / 'names.json').write_text('{"placeables": {"blueprints": [{"resref": "ek_b"}]}}', encoding='utf-8')
             self.given('a', 'b', 'c', 'b_x')
             with mock.patch.object(additions, '_run', return_value=shown), mock.patch.object(additions, 'command_blueprints') as again, contextlib.redirect_stdout(io.StringIO()) as said:
                 with self.assertRaisesRegex(ValueError, 'Take these out of the game set first.*ek_b'):
@@ -194,11 +203,19 @@ class WithdrawTests(unittest.TestCase):
                 self.given('a', 'c', 'b_x'); additions.command_withdraw(args)
             again.assert_called_once_with(args)  # a moved row's blueprint names its row
             told = json.loads(said.getvalue())
-            self.assertEqual(told, {'withdrawn': {'ek_b': 9}, 'removed': ['ek_b.mdl', 'ek_b.pwk', 'ek_b.utp', 'ek_b_n.dds', 'ek_b_o.mtr']})
+            self.assertEqual((told['withdrawn'], told['removed']), ({'ek_b': 9}, ['ek_b.mdl', 'ek_b.pwk', 'ek_b.utp', 'ek_b_n.dds', 'ek_b_o.mtr']))
+            self.assertEqual((told['stillListedIn'], told['publishedAt'].split()[0]), (['docs/tilesets/city/names.json'], 'origin/main'))  # for the reader to act on
             # ek_b_x is a model of the set in its own right and ek_bb another name: neither is ek_b's.
             self.assertEqual(sorted(path.name for path in pack.iterdir()), ['ek_a.mdl', 'ek_a.utp', 'ek_b_x.mdl', 'ek_b_x_n.dds', 'ek_bb.mdl', 'ek_c.mdl', 'ek_c.utp'])
             self.assertEqual([(entry['model'], entry['row']) for entry in catalog.load(repo / 'docs' / 'catalog.json')['placeables']], [('ek_a', 8), ('ek_c', 9)])
             self.assertEqual(placeables.rows((repo / 'tables' / 'placeables.2da').read_bytes().decode('cp1252')), {'plc_a01': 0, 'old_thing': 7, 'ek_a': 8, 'ek_c': 9})
+            # The blueprints not written again: said with what finishes the job, since this command cannot be run again.
+            self.given('a')
+            with mock.patch.object(additions, '_run', return_value=shown), mock.patch.object(additions, 'command_blueprints', side_effect=ValueError('no palette')), \
+                    contextlib.redirect_stdout(io.StringIO()), self.assertRaisesRegex(ValueError, 'withdrawn, but the blueprints were not written again \\(no palette\\): run `envkit blueprints`'):
+                additions.command_withdraw(argparse.Namespace(**{**vars(args), 'model': ['ek_c']}))
+            self.assertEqual(placeables.rows((repo / 'tables' / 'placeables.2da').read_bytes().decode('cp1252')), {'plc_a01': 0, 'old_thing': 7, 'ek_a': 8})
+            (repo / 'tables' / 'placeables.2da').write_bytes(self.text.encode('cp1252'))  # as it was, for the refusal below
             gone = mock.Mock(returncode=128, stdout=b'', stderr=b'fatal: invalid object name')
             with mock.patch.object(additions, '_run', return_value=gone), self.assertRaisesRegex(ValueError, 'published table could not be read at origin/main'):
                 self.given('a', 'b_x'); additions.command_withdraw(argparse.Namespace(**{**vars(args), 'model': ['ek_c']}))

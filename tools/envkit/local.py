@@ -212,6 +212,11 @@ def run(client, local, jobs, references, output, run, *, seed=101, prefix='', fi
     import json
     require(re_label(run) and (not prefix or re_label(prefix.rstrip('-'))), 'A run and a prefix are lowercase letters, digits and hyphens: ' + f'{prefix!r} {run!r}')
     remesh = REMESH_FINE if fine else REMESH; missed = []
+    # Everything a job would be refused for is asked before the first is sent: five minutes each is too long to find out in turn.
+    twice = sorted({name for name, _ in jobs if [one for one, _ in jobs].count(name) > 1})
+    require(jobs and not twice, 'Each prop is named once in a run: ' + ', '.join(twice))
+    few = [f'{name}:{triangles}' for name, triangles in jobs if not 200 <= triangles <= 100000 or (fine and triangles < FINE_TRIANGLES)]
+    require(not few, f'A prop is cut to 200-100000 triangles, and to {FINE_TRIANGLES} or more on the fine grid: ' + ', '.join(few))
     pictures = {name: chosen(references, name) for name, _ in jobs}  # every reference found before the first job is sent
     for name, triangles in jobs:
         folder = Path(output) / f'{prefix}{name}-{run}'

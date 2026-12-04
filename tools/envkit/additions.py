@@ -252,15 +252,20 @@ def command_withdraw(args):
     after them move down, their catalog entries and files go, and the blueprints and the palette are written again
     (`command_blueprints`), since a moved row's blueprint names its row. A model is first taken out of its game set
     by hand, which is the decision; a published row is refused (`placeables.withdraw`). `--base` names what is
-    published: the table at that git revision."""
+    published: the table at that git revision as this checkout has it, so the base is fetched first. Its commit and
+    date are told with the result, and so is any tileset names file that still lists a withdrawn blueprint."""
     from . import catalog, convert, placeables
     models = convert.load_models(args.models); repo = Path(args.repo); pack, table, record = repo / args.pack, repo / args.table, repo / args.catalog
     require(args.model, 'Name the models to withdraw (--model)')
     still = [name for name in args.model if name in models]
     require(not still, 'Take these out of the game set first, or the next `placeables` gives them rows again: ' + ', '.join(still))
     require(pack.is_dir() and table.is_file() and record.is_file(), 'The pack, the table or the additions catalog is missing')
+    # Asked before anything is written: the blueprints are written again at the end, and a run that stopped there
+    # could not be taken up by this command, the model being gone from the table by then.
+    require(Path(args.game).is_dir() and (repo / args.palette_pack).is_dir(), f'The game folder ({args.game}) or the palette\'s pack ({args.palette_pack}) is missing')
     shown = _run(['git', '-C', repo, 'show', f'{args.base}:{Path(args.table).as_posix()}'])
     require(shown.returncode == 0, f'The published table could not be read at {args.base}: ' + shown.stderr.decode(errors='replace')[-300:])
+    dated = _run(['git', '-C', repo, 'log', '-1', '--format=%h %cs', args.base])  # which table "published" was read from: a base not fetched lately is an old one
     published = shown.stdout.decode('cp1252'); text = table.read_bytes().decode('cp1252'); data = catalog.load(record); taken = {}
     for name in args.model:
         text, row, moved = placeables.withdraw(text, name, published); taken[name] = row
@@ -268,13 +273,22 @@ def command_withdraw(args):
         require(len(entries) == 1 and entries[0]['row'] == row, f'{name} is not in the catalog at row {row}: the table and the catalog disagree (envkit packed)')
         require(entries[0].get('pack', args.pack) == args.pack, f'{name} is in {entries[0].get("pack")} in the catalog, not {args.pack}: name its pack with --pack')
         data['placeables'] = [{**entry, 'row': moved.get(entry['model'], entry['row'])} for entry in data['placeables'] if entry['model'] != name]
-    written = game_bytes(text, table.name); others = set(models) | {entry['model'] for entry in data['placeables']}
+    written = game_bytes(text, table.name)
+    others = set(models) | {entry['model'] for entry in data['placeables']} | {model.lower() for group in data['tileGroups'] for model in group.get('models', [])}
     gone = sorted(path for path in pack.iterdir() if path.is_file() and any(_owned(path.stem.lower(), name, others) for name in args.model))
+    # A names file that still lists a withdrawn blueprint fails its kit's tests (tilekit.test_names): said here, changed by hand.
+    listed = sorted({path.relative_to(repo).as_posix() for path in repo.glob('docs/tilesets/*/names.json') for name in args.model
+                     if f'"resref": "{name}"' in path.read_text(encoding='utf-8-sig')})
     table.write_bytes(written); catalog.save(record, catalog.checked(data))
     for path in gone:
         path.unlink()
-    print(json.dumps({'withdrawn': taken, 'removed': [path.name for path in gone]}), flush=True)
-    command_blueprints(args)  # the moved rows' blueprints name their old rows until this has run
+    print(json.dumps({'withdrawn': taken, 'removed': [path.name for path in gone], 'publishedAt': f'{args.base} ' + dated.stdout.decode(errors='replace').strip(),
+                      'stillListedIn': listed}), flush=True)
+    try:
+        command_blueprints(args)  # the moved rows' blueprints name their old rows until this has run
+    except Exception as failure:
+        raise ValueError(f'The props are withdrawn, but the blueprints were not written again ({failure}): run `envkit blueprints` with the same --models and --game, '
+                         'or the moved rows\' blueprints name their old rows') from failure
 
 
 def packed(models, source, text, data, pack, *, read=None, palette=None, built=None, home=None, own=None):

@@ -101,7 +101,9 @@ def withdraw(text, model, published):
     trash can was taken out of an unpublished batch by hand, its 26 later rows moved one by one (2026-12-04)."""
     end = '\r\n' if '\r\n' in text else '\n'; lines = text.rstrip('\r\n').split(end); found = rows(text)
     require(model in found, 'The placeables table names no ' + model)
-    row = found[model]; last = max((number for number, _ in listed(published).values()), default=-1)
+    # Every numbered line counts: the stock table names some models in several rows, and `listed` keeps one of each.
+    numbered = (TOKEN.findall(line) for line in published.rstrip('\r\n').replace('\r\n', '\n').split('\n')[3:])
+    row = found[model]; last = max((int(tokens[0]) for tokens in numbered if tokens and tokens[0].isdigit()), default=-1)
     require(row > last, f'{model} has row {row} and the published table runs to {last}: a placed object names its row by number, so a published row is '
             'never taken out or moved. Leave the row and stop offering the prop (take its blueprint out of the palette)')
     kept, moved = lines[:3], {}
