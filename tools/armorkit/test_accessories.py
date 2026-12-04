@@ -352,6 +352,12 @@ class PrintTests(unittest.TestCase):
             drawn = prints.front(points, badge, middle - fine, centre + fine)
             self.assertGreaterEqual(float((drawn - surface).min()), prints.LIFT / 2 - 1e-9, bump)
             self.assertLess(report['off'], 0.01 if not bump else 0.05)
+            self.assertEqual(report['through'], 0.0)
+        # lifts that run out before the bulge is under the badge leave the chest coming through it, and say so
+        vertices, faces, bones = self.chest(0.03)
+        with unittest.mock.patch.object(prints, 'ROUNDS', 0), unittest.mock.patch.object(prints, 'LIFT', 0.0):  # corners on a rounded chest
+            _, report = prints.place(vertices, faces, bones)
+        self.assertGreater(report['through'], 0.0)
 
     def test_the_badge_node_is_added_once_as_the_last_node_and_alone_transparent(self):
         from . import prints

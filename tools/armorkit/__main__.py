@@ -365,8 +365,13 @@ def command_prints(args):
 
 
 def command_chest_print(args):
-    from . import prints
-    bodies = listed(args.bodies) if args.bodies else list(registry.BODIES)
+    from . import prints, publish
+    if args.bodies:
+        bodies = listed(args.bodies)
+    else:  # the bodies the published chest is made for: a body without it has nothing to give the print
+        chest = [part for part in registry.load(publish.REPO / publish.REGISTRY) if part['slot'] == 'chest' and part['number'] == args.number]
+        registry.require(chest, f'The registry holds no chest numbered {args.number}')
+        bodies = [body for body in registry.BODIES if body in chest[0]['bodies']]
     failed = []
     for body in bodies:
         record = prints.run(Path(args.output) / body, args.body_pack, args.number, body=body, pack=args.pack, game=args.nwn_root)
@@ -612,7 +617,7 @@ def main(argv=None):
     p.add_argument('--number', type=int, required=True, help='the published chest number')
     p.add_argument('--body-pack', required=True, help="folder of the bodies' models (srn_body)")
     p.add_argument('--pack', default='srn_parts', help='the pack folder the chest is published in')
-    p.add_argument('--bodies', help='comma-separated bodies (default: all 20)')
+    p.add_argument('--bodies', help="comma-separated bodies (default: every body the registry's chest is made for)")
     p.add_argument('--nwn-root', required=True, help='the game folder: the chest is read back and compiled again')
     p.set_defaults(handler=command_chest_print)
     p = commands.add_parser('prints', help="publish chests given the print (chest-print), and the kit's print strip")

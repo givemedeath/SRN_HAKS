@@ -7,7 +7,7 @@ from pathlib import Path
 
 import numpy as np
 
-from . import export, logo, prints, publish, registry, tables
+from . import export, logo, prints, publish, registry, tables, texture
 from .test_registry import document, part
 from .test_tables import stock
 
@@ -1102,6 +1102,38 @@ class PrintTests(Workspace):
         more.write_text(json.dumps(document({**CHEST, 'print': True}, PELVIS, SHIN, hands)), encoding='utf-8')
         report = self.publish(shared(outfit='hands'), registry=more, dry_run=True)
         self.assertEqual(report['failures'], [])
+
+    def test_a_strip_that_shows_a_print_where_none_was_fitted_gives_every_chest_again(self):
+        self.assertEqual(self.publish(shared())['failures'], [])
+        pack = self.repo / 'srn_parts'
+        options = {'repo': self.repo, 'records': [('prints', self.ledger)], 'today': '2026-12-04'}
+
+        def writer(*shown, colour=0.5):
+            """A print writer whose strip shows art in the (row, column) cells `shown` of cell 1, as rows from v = 0."""
+            def write(folder):
+                image = np.zeros((prints.CELL, prints.CELL * len(prints.CELLS), 4))
+                image[..., :3] = colour
+                step = prints.CELL // prints.GRID
+                for row, column in shown:
+                    image[row * step:(row + 1) * step, prints.CELL + column * step:prints.CELL + (column + 1) * step, 3] = 1.0
+                for name in prints.FILES:
+                    (Path(folder) / name).write_bytes(texture.tga(image) if name.endswith('.tga') else b'text\n')
+            return write
+        # no print is published yet: one published without chests would be listed by no part
+        report = publish.reprint([], dry_run=True, write=writer((8, 8)), repo=self.repo)
+        self.assertEqual([(one['gate'], one['model']) for one in report['failures']], [('chests', 'print')])
+        with self.assertRaisesRegex(ValueError, 'no chest given the print'):
+            broken = self.root / 'broken'
+            broken.mkdir()
+            (broken / 'bake.json').write_text(json.dumps({'models': {'chest': 'x'}, 'print': {}, 'over': {}}), encoding='utf-8')
+            publish.reprint([broken], reason='x', dry_run=True, **options)
+        chests = [printed(self.root / 'printed' / body, body, publish.sha(pack / (registry.model_name(body, 'chest', NUMBER) + '.mdl')))
+                  for body in registry.BODIES]
+        self.assertTrue(publish.reprint(chests, reason='prints', write=writer((8, 8)), **options)['written'])
+        # the same art in other colours stands where the badges were fitted; art at a corner does not
+        self.assertEqual(publish.reprint([], dry_run=True, write=writer((8, 8), colour=0.2), repo=self.repo)['failures'], [])
+        report = publish.reprint([], dry_run=True, write=writer((8, 8), (0, 0)), repo=self.repo)
+        self.assertEqual([(one['gate'], one['model']) for one in report['failures']], [('cells', f'chest {NUMBER}')])
 
     def test_a_chest_with_a_print_names_the_print_strip_and_the_pack_holds_its_files(self):
         parts = [{**CHEST, 'print': True, 'bodies': ['pmh0']}]

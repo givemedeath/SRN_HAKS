@@ -1367,6 +1367,25 @@ def relogo(*, root=None, trial=False, dry_run=False, repo=REPO, write=logo.write
         shutil.rmtree(work, ignore_errors=True)
 
 
+def grown(held, made, chest_parts, given):
+    """Failures of a print strip `made` in place of the published `held` (both `prints.STRIP` files): a badge was
+    fitted to stand on the chest where some print shows (`prints.cover`), so where the new strip shows a print
+    the published one did not, every chest with a print not given again (`given`, chest numbers) may hang off it."""
+    from . import texture
+    try:
+        covers = []
+        for path in (held, made):
+            image = texture.read_tga(Path(path).read_bytes())
+            require(image.shape[2] == 4, f'{Path(path).name} has no alpha')
+            covers.append(prints.cover(alpha=image[..., 3]))
+    except (OSError, ValueError) as error:
+        return [failure('cells', prints.STRIP + '.tga', f'the published strip and the new one could not be read to compare where prints show: {error}')]
+    if not ((covers[0] <= 0.1) & (covers[1] > 0.1)).any():
+        return []
+    return [failure('cells', f'chest {number}', 'the new strip shows a print where its badge was fitted to show none: give it the print again (chest-print)')
+            for number, part in sorted(chest_parts.items()) if part.get('print') and number not in given]
+
+
 def reprint(chests, *, root=None, trial=False, dry_run=False, repo=REPO, write=prints.write, records=(), reason=None, today=None):
     """Give published chest parts the T-shirt print, or put the kit's print strip in place of the published one: the report.
 
@@ -1376,13 +1395,14 @@ def reprint(chests, *, root=None, trial=False, dry_run=False, repo=REPO, write=p
     files (`prints.FILES`) with its resources, as a part with a badge lists the logo's. A chest number is given
     whole, on every body its part has, and its registry part is marked `print`. The pack takes the kit's print
     files (`write`), and the handoff `print`: the material, parameter, strip and cells. With no chests, a new
-    print in a blank cell is published so, as `relogo` publishes a new logo.
+    print in a blank cell is published so, as `relogo` publishes a new logo, once the print is published with chests.
 
     It fails, and writes nothing into the repository, unless each chest is a passing `prints.run` of the
     published model (`published`: the model it was made over, by hash, is still the one the handoff records and
     the pack holds), given once, of a chest part on every one of its bodies (`chests`), and with its records; and
     unless a published print keeps its material, parameter and strip names and every cell its name and number
-    (`cells`), its files still the ones recorded (`published`). `root`, `trial` and `dry_run` are `publish`'s."""
+    (`cells`), its files still the ones recorded (`published`), and a new strip shows a print only where the
+    published one did, or every chest with a print is given again (`grown`). `root`, `trial` and `dry_run` are `publish`'s."""
     repo = Path(repo).resolve()
     require(not (trial and dry_run), 'A trial writes its scratch root; a dry run writes nothing: ask for one of them')
     require(trial or root is None, 'A root is a trial\'s scratch folder: pass trial=True with it, or no root to publish into the repository')
@@ -1396,12 +1416,15 @@ def reprint(chests, *, root=None, trial=False, dry_run=False, repo=REPO, write=p
         path = Path(folder) / 'bake.json'
         require(path.is_file(), f'{folder} holds no chest given the print: it has no bake.json')
         record = json.loads(path.read_text(encoding='utf-8'))
-        require(isinstance(record, dict) and set(record.get('models', {})) == {'chest'} and 'print' in record and isinstance(record.get('over'), dict),
-                f'{path} is no chest given the print (`prints.run`)')
+        require(isinstance(record, dict) and isinstance(record.get('models'), dict) and set(record['models']) == {'chest'} and 'print' in record
+                and isinstance(record.get('over'), dict) and isinstance(record.get('body'), str) and type(record.get('number')) is int
+                and isinstance(record.get('gates'), dict), f'{path} is no chest given the print (`prints.run`)')
         found.append((Path(folder), record))
     root = seed(root, repo) if trial else repo
     parts, handoff = published(root)
     failures, now, before = [], prints.record(), handoff.get('print')
+    if not before and not found:  # the print's files are listed by the outfits of the chests that show it: with none, by no part
+        failures.append(failure('chests', 'print', 'no print is published yet: publish it with the chests that show it (--chest DIR)'))
     if before:
         failures += [failure('cells', key, f'the published print names its {key} {before[key]}, which every chest and SR_NWN use, and the kit {now[key]}')
                      for key in ('material', 'parameter', 'strip') if before[key] != now[key]]
@@ -1457,6 +1480,8 @@ def reprint(chests, *, root=None, trial=False, dry_run=False, repo=REPO, write=p
         hashes = {name: sha(work / name) for name in prints.FILES}
         changed = sorted(name for name in prints.FILES if name not in entries or any(hashes[name] != one['sha256'] for one in entries[name]))
         require(changed or before != now or redrawn, f'The kit\'s print strip is the one {PACK} holds, and no chest is given: there is nothing to publish')
+        failures += grown(root / PACK / (prints.STRIP + '.tga'), work / (prints.STRIP + '.tga'), chest_parts, {number for number, _ in given}) \
+            if before and prints.STRIP + '.tga' in changed else []
         report = {'root': str(root), 'trial': bool(trial), 'passed': not failures, 'failures': failures, 'failuresByGate': counted(failures), 'files': changed,
                   'cells': {'added': sorted(set(now['cells']) - set((before or {'cells': {}})['cells']), key=now['cells'].get)},
                   'models': sorted(redrawn), 'written': False}

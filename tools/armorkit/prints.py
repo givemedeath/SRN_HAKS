@@ -62,6 +62,7 @@ LIFT = 0.002  # metres the badge stands in front of the most forward surface und
 WIDTH = 0.5  # the print's side, as a share of the chest's width at its centre
 HEIGHT = 0.62  # the print's centre, from the waist (0) to the base of the neck (1)
 TALL = 0.5  # the print's side at most, as a share of the height from the waist to the base of the neck
+ROUNDS = 32  # times `lay` lifts the cells the surface bulges through before it gives up
 OFF = 0.01  # metres a badge may stand off the chest where a print shows: more, and it hangs in front of what is under it
 # (share of the side, drop of the centre as a share of the waist to the neck) in the order `place` tries them: lower first, then smaller
 TRIES = tuple((share, drop) for share in (1.0, 0.9, 0.8, 0.7) for drop in (0.0, 0.03, 0.06, 0.09, 0.12))
@@ -94,12 +95,14 @@ def front(vertices, faces, xs, zs):
     return np.where(np.isfinite(best), best, np.nan).reshape(x.shape)
 
 
-def cover(pictures=PICTURES):
+def cover(pictures=PICTURES, alpha=None):
     """How much of each corner's cells some print shows, 0-1, as `GRID` + 1 rows running up by columns to the
     viewer's right: the most opaque texel of every print round each corner of the badge's grid. Where none shows,
-    the badge may stand off the chest unseen."""
-    alpha = strip(pictures)[..., 3]
-    seen = np.max([alpha[:, cell * CELL:(cell + 1) * CELL] for cell in cells().values()], axis=0)[::-1]  # rows up
+    the badge may stand off the chest unseen. `alpha`, a strip's alpha as rows running up (a written strip as
+    `texture.read_tga` reads it), is read in place of the pictures'."""
+    alpha = strip(pictures)[::-1, :, 3] if alpha is None else np.asarray(alpha, float)
+    require(alpha.shape == (CELL, CELL * len(CELLS)), f'A print strip is {len(CELLS)} cells of {CELL} texels side by side')
+    seen = np.max([alpha[:, cell * CELL:(cell + 1) * CELL] for cell in range(len(CELLS))], axis=0)  # rows up
     step = CELL / GRID
     out = np.zeros((GRID + 1, GRID + 1))
     for row in range(GRID + 1):
@@ -112,9 +115,10 @@ def cover(pictures=PICTURES):
 
 def lay(vertices, faces, middle, centre, side):
     """The badge of side `side` centred at (`middle`, `centre`) on the chest's front: (points, faces, uvs), how
-    far each corner of its grid stands in front of the surface straight under it, and how many samples found no
-    chest. Each corner stands `LIFT` in front of the surface under it; a cell the surface still bulges through,
-    read between its corners, lifts its corners by as much, until none does."""
+    far each corner of its grid stands in front of the surface straight under it, how many samples found no
+    chest, and how far the surface still comes through it (`through`). Each corner stands `LIFT` in front of the
+    surface under it; a cell the surface still bulges through, read between its corners, lifts its corners by as
+    much, until none does or `ROUNDS` have run."""
     steps = GRID * FINE + 1
     across = np.linspace(-side / 2, side / 2, steps)
     surface = front(vertices, faces, middle - across, centre + across)  # columns run to the viewer's right (-x), rows up
@@ -123,7 +127,7 @@ def lay(vertices, faces, middle, centre, side):
     under = filled[::FINE, ::FINE]
     corners = under + LIFT
     w = np.linspace(0.0, 1.0, FINE + 1)
-    for _ in range(32):
+    for rounds in range(ROUNDS + 1):
         bulge = np.zeros((GRID, GRID))
         for row in range(GRID):
             for column in range(GRID):
@@ -131,7 +135,7 @@ def lay(vertices, faces, middle, centre, side):
                 read = ((1 - w)[:, None] * ((1 - w)[None] * c[0, 0] + w[None] * c[0, 1])
                         + w[:, None] * ((1 - w)[None] * c[1, 0] + w[None] * c[1, 1]))
                 bulge[row, column] = (filled[row * FINE:(row + 1) * FINE + 1, column * FINE:(column + 1) * FINE + 1] + LIFT / 2 - read).max()
-        if bulge.max() <= 1e-5:
+        if bulge.max() <= 1e-5 or rounds == ROUNDS:
             break
         lift = np.zeros_like(corners)
         for dr in (0, 1):
@@ -147,7 +151,8 @@ def lay(vertices, faces, middle, centre, side):
     normal = np.cross(points[faces_out[:, 1]] - points[faces_out[:, 0]], points[faces_out[:, 2]] - points[faces_out[:, 0]])
     if (normal @ OUTWARD).sum() < 0:
         faces_out = faces_out[:, [0, 2, 1]]
-    return (points, faces_out, np.stack([u.ravel(), v.ravel()], axis=1)), corners - under, missed
+    through = max(float(bulge.max()) - LIFT / 2, 0.0)  # how far the surface still comes through the badge when the rounds ran out
+    return (points, faces_out, np.stack([u.ravel(), v.ravel()], axis=1)), corners - under, missed, through
 
 
 def place(vertices, faces, bones, shown=None):
@@ -156,11 +161,11 @@ def place(vertices, faces, bones, shown=None):
     A square on the body's midline, seen straight from the front (`OUTWARD`): its picture is laid on it as it is
     seen from there, so a rounded chest or bust does not bend it (`lay`). It is tried at `WIDTH` of the chest's
     width (no taller than `TALL` of the height from the waist to the base of the neck) centred `HEIGHT` of that
-    way up, then lower and smaller (`TRIES`), and the first that stands no more than `OFF` off the chest where a
+    way up, then lower and smaller (`TRIES`), and the first the chest does not come through that stands no more than `OFF` off the chest where a
     print shows (`shown`, `cover`) is taken: over a vest whose top lies low on a bust, the print at the first try
     hung in front of the shirt above it (2026-12-04). With none, the one that stands off least. The report holds
-    the centre, the side, the share and drop it was taken at, how far it stands off where a print shows (`off`)
-    and how many samples found no chest (`missed`)."""
+    the centre, the side, the share and drop it was taken at, how far it stands off where a print shows (`off`),
+    how many samples found no chest (`missed`) and how far the chest still comes through it (`through`)."""
     vertices = np.asarray(vertices, float)
     shown = cover() if shown is None else shown
     waist, neck = (np.asarray(bones[bone], float)[2, 3] for bone in ('torso_g', 'neck_g'))
@@ -172,15 +177,15 @@ def place(vertices, faces, bones, shown=None):
         require(len(band), 'The chest has no surface at the height of the print')
         # a share of the chest's width, and no taller than the chest is long below the neck: a stocky chest is wide and short
         side = share * min(WIDTH * float(band[:, 0].max() - band[:, 0].min()), TALL * (neck - waist))
-        made, standing, missed = lay(vertices, faces, middle, centre, side)
+        made, standing, missed, through = lay(vertices, faces, middle, centre, side)
         off = float((standing * (shown > 0.1)).max())
-        tried = (missed, off, made, {'centre': [round(middle, 4), round(float(centre), 4)], 'side': round(float(side), 4), 'share': share,
-                                     'drop': drop, 'off': round(off, 4), 'missed': missed})
-        if best is None or (tried[0], tried[1]) < (best[0], best[1]):
+        tried = ((missed, through, off), made, {'centre': [round(middle, 4), round(float(centre), 4)], 'side': round(float(side), 4), 'share': share,
+                                                'drop': drop, 'off': round(off, 4), 'missed': missed, 'through': round(through, 5)})
+        if best is None or tried[0] < best[0]:
             best = tried
-        if not missed and off <= OFF:
-            return made, tried[3]
-    return best[2], best[3]
+        if not missed and not through and off <= OFF:
+            return made, tried[2]
+    return best[1], best[2]
 
 
 def node_text(name, vertices, faces, uvs, normals):
@@ -247,6 +252,8 @@ def run(output, body_pack, number, *, body='pmh0', pack='srn_parts', game=None, 
     failures += [f'{name}: {reason}' for reason in logo.node_failures(text, name + 'p', MATERIAL, STRIP)]
     if report['missed']:
         failures.append(f'{name}: {report["missed"]} of the print\'s samples find no chest in front of them: it runs off the chest')
+    if report['through']:
+        failures.append(f'{name}: the chest still comes {report["through"] * 1000:.1f} mm through the print after {ROUNDS} lifts')
     blob = Path(compiled[0]).read_bytes()
     kept = soup(published.read_bytes(), name)
     again = soup(blob, name, skip=(name + 'p',))

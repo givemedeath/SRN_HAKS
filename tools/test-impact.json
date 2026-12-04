@@ -62,6 +62,7 @@
       "tools/armorkit/client_fixture.py",
       "tools/armorkit/measure.py",
       "tools/armorkit/poses.py",
+      "tools/armorkit/prints.py",
       "tools/armorkit/registry.py"
     ],
     "tools/armorkit/bodyskin.py": [
@@ -176,6 +177,7 @@
       "tools/armorkit/robe.py",
       "tools/armorkit/seams.py",
       "tools/armorkit/tables.py",
+      "tools/armorkit/texture.py",
       "tools/armorkit/toolchain.py",
       "tools/headkit/__init__.py",
       "tools/headkit/native_reader.py",
@@ -373,7 +375,8 @@
       "tools/armorkit/registry.py",
       "tools/armorkit/tables.py",
       "tools/armorkit/test_registry.py",
-      "tools/armorkit/test_tables.py"
+      "tools/armorkit/test_tables.py",
+      "tools/armorkit/texture.py"
     ],
     "tools/armorkit/test_reduce.py": [
       "tools/armorkit/reduce.py",

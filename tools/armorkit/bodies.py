@@ -263,6 +263,9 @@ def check_spec(bodies, slots, number, haks, body_pack, *, tlk=None, colours=None
     one more shot (the inventory icon is not in it). Nothing of a bake is read: the fixture shows what the packs hold."""
     require(bodies and len(set(bodies)) == len(bodies), 'The client check takes bodies, each once')
     require(slots and all(slot in registry.SLOTS for slot in slots), f'An outfit is worn on slots of {sorted(registry.SLOTS)}')
+    if prints:
+        from . import prints as strip
+        require(all(type(cell) is int and 0 <= cell < len(strip.CELLS) for cell in prints), f'A print cell is one of 0 to {len(strip.CELLS) - 1}: the strip has no other')
     actors, shots, labels = cast(bodies, {slot: number for slot in slots}, statures(bodies, body_pack), colours, heads, robe_colours=robe_colours, prints=prints)
     scripts = {'ak_pose': poses.POSE_SCRIPT}
     if icons:
