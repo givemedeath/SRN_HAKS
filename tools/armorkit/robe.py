@@ -2090,7 +2090,8 @@ def posed_fit(vertices, faces, bones, matrix, frames, body, body_pack, folders, 
         for column, bone in enumerate(bones):
             move = np.asarray(posed_frames[bone], float) @ np.linalg.inv(np.asarray(frames[bone], float))
             turn += matrix[:, column, None, None] * move[:3, :3]
-        moves = np.einsum('nij,nj->ni', np.linalg.inv(turn), cleared - posed)
+        # the pseudo-inverse: a blend of turns far apart is singular, where inv raised (review of PR 230)
+        moves = np.einsum('nij,nj->ni', np.linalg.pinv(turn), cleared - posed)
         mine = np.maximum(free, arm_share >= 0.5) if clip in SLEEVE_CLIPS else free
         if face == 'back':
             moves *= np.minimum(1.0, BACK_MOST / np.maximum(np.linalg.norm(moves, axis=1), 1e-12))[:, None]
@@ -2217,7 +2218,9 @@ def cached_shell(cache, mesh, walls, say=lambda *_: None):
     from pathlib import Path
     from . import reduce
     budget = BUDGET['triangles'] // 2 - BAND_FACES
-    path = cache / (f'shell-{digest(mesh, np.asarray(walls[0]), np.asarray(walls[1]), budget, LONGEST, LAST_SHIFT, CAP_SIDE, SLICE_SNAP, BRIDGE_WIDTH, Path(reduce.__file__), Path(shell.__file__))}.npz')
+    # and what parts the sleeves from the body: `sleeves` (on repose's sections) and `regions` (review of PR 230)
+    parting = (LEVELS, GIRTH, LEAST, STEP, CUT, MAJORITY, Path(repose.__file__))
+    path = cache / (f'shell-{digest(mesh, np.asarray(walls[0]), np.asarray(walls[1]), budget, LONGEST, LAST_SHIFT, CAP_SIDE, SLICE_SNAP, BRIDGE_WIDTH, Path(reduce.__file__), Path(shell.__file__), *parting)}.npz')
     if path.is_file():
         with np.load(path) as held:
             say('shell from the cache', path.name)
@@ -2229,10 +2232,18 @@ def cached_shell(cache, mesh, walls, say=lambda *_: None):
 
 
 def _save(path, **arrays):
-    """`np.savez` to a temporary name first: a build stopped halfway leaves no broken entry behind."""
-    partial = path.with_name(path.stem + '.partial.npz')
+    """`np.savez` to a temporary name first: a build stopped halfway leaves no broken entry behind. The name is the
+    process's own: builds of one jacket on several bodies at once share the cache and save the same entries
+    (review of PR 230, 2026-12-04); where another has put its copy in place and holds it open, this one is dropped."""
+    import os
+    partial = path.with_name(f'{path.stem}.{os.getpid()}.partial.npz')
     np.savez(partial, **arrays)
-    partial.replace(path)
+    try:
+        partial.replace(path)
+    except PermissionError:
+        if not path.is_file():
+            raise
+        partial.unlink(missing_ok=True)
 
 
 class Baked:
