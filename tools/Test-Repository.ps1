@@ -539,11 +539,15 @@ if ((Test-Path -LiteralPath $partsRegistryPath -PathType Leaf) -or (Test-Path -L
         $bodyPackPath = Join-Path $repoRoot 'srn_body'
         $overlaySupers = @{}
         function Get-AsciiSupermodel([string]$Path) {
-            foreach ($line in [System.IO.File]::ReadLines($Path)) {
-                if ($line -match '^\s*setsupermodel\s+\S+\s+(\S+)') { return $Matches[1].ToLowerInvariant() }
-                if ($line -match '^\s*beginmodelgeom\b') { break }
+            $reader = [System.IO.StreamReader]::new($Path)
+            try {
+                while ($null -ne ($line = $reader.ReadLine())) {
+                    if ($line -match '^\s*setsupermodel\s+\S+\s+(\S+)') { return $Matches[1].ToLowerInvariant() }
+                    if ($line -match '^\s*beginmodelgeom\b') { break }
+                }
+                ''
             }
-            ''
+            finally { $reader.Dispose() }
         }
         if (Test-Path -LiteralPath $robePackPath -PathType Container) {
             foreach ($file in @(Get-ChildItem -LiteralPath $robePackPath -File -Filter '*.mdl')) {

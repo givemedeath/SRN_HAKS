@@ -161,6 +161,7 @@
       "tools/armorkit/logo.py",
       "tools/armorkit/measure.py",
       "tools/armorkit/registry.py",
+      "tools/armorkit/robe.py",
       "tools/armorkit/seams.py",
       "tools/armorkit/tables.py",
       "tools/armorkit/toolchain.py",

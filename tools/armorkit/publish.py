@@ -952,7 +952,8 @@ def publish(registry_path, bakes, stock, *, records=(), briefs=(), root=None, tr
     `root` is the tree written to, the repository unless `trial` names a scratch root (`seed`). `records` are
     (model, file) pairs of history to pin and `briefs` (model, file) pairs naming a brief where the briefs
     folder does not tell. A robe's files go to `srn_robe`, the rest to `srn_parts` (`pack_of`); every coat overlay a
-    robe's supermodel chain names must be in `body_pack` (gate `overlays`). Everything is read and every gate run before the first write; the repository is
+    robe's supermodel chain names must be in `body_pack` (gate `overlays`), and a robe's maps are at most
+    `robe.RELIEF_SIDE` texels a side (gate `relief`). Everything is read and every gate run before the first write; the repository is
     written only when all pass, a trial root whatever they say, and nothing with `dry_run`. The report holds
     the failures, a count of them by gate, the neck measures and, once written, the files."""
     repo = Path(repo).resolve()
@@ -1075,6 +1076,19 @@ def publish(registry_path, bakes, stock, *, records=(), briefs=(), root=None, tr
                                                                'publish the coat overlays (coat-overlays) with the body contract'))
                     break
                 chained = ascii_supermodel(held.read_bytes(), chained) or ''
+    # A robe's maps are at most `robe.RELIEF_SIDE` texels a side (user, 2026-12-04): a robe baked before that rule
+    # would bring its 2048-texel normal maps into srn_robe.
+    if any(pack_of(name) == ROBE_PACK for name in incoming):
+        from .robe import RELIEF_SIDE
+        for name, path in sorted(incoming.items()):
+            if pack_of(name) != ROBE_PACK or not name.endswith('.tga'):
+                continue
+            with open(path, 'rb') as stream:
+                head = stream.read(18)
+            if len(head) == 18 and head[2] in (2, 10):  # a TGA, RGB or RLE: its size is in its header
+                side = max(struct.unpack_from('<HH', head, 12))
+                if side > RELIEF_SIDE:
+                    failures.append(failure('relief', name, f'a robe map is {side} texels a side, more than {RELIEF_SIDE}: bake the robe again'))
 
     # One image under several names is published once: the other bodies' material files name the one kept.
     stands, renamed, kept = shared_maps(surveyed, incoming, once)

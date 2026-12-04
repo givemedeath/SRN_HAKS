@@ -1,5 +1,6 @@
 """A publication copies bakes into the pack, merges the tables without a gap or a changed row, and fails by gate."""
 import json
+import struct
 import tempfile
 import unittest
 from pathlib import Path
@@ -945,6 +946,14 @@ class RobeTests(Workspace):
         self.assertIn((f'pmh0_robe{NUMBER}', 'the model is not an ASCII model of its name with a supermodel'), publish.survey(self.bakes[0])['wrong'])
         with self.assertRaisesRegex(ValueError, 'only a robe'):  # an outfit's part is compiled
             publish.survey(self._ascii_chest())
+
+    def test_a_robe_baked_with_a_larger_normal_map_fails(self):
+        relief = self.bakes[0] / 'resources' / f'pmh0_robe{NUMBER}n.tga'
+        relief.write_bytes(bytes(2) + bytes([2]) + bytes(9) + struct.pack('<HH', 2048, 2048) + bytes([24, 0]))  # a 2048-texel TGA's header
+        report = self.publish(self.bakes, dry_run=True)
+        self.assertEqual([(found['gate'], found['model']) for found in report['failures']], [('relief', relief.name)])
+        relief.write_bytes(bytes(2) + bytes([2]) + bytes(9) + struct.pack('<HH', 1024, 1024) + bytes([24, 0]))
+        self.assertTrue(self.publish(self.bakes, dry_run=True)['passed'])
 
     def test_a_robe_file_in_the_parts_pack_is_refused(self):
         self.assertEqual((publish.pack_of(f'pmh0_robe{NUMBER}.mdl'), publish.pack_of('robe3010r_7bb8.tga'), publish.pack_of('ipf_robe3010.plt')),
