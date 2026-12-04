@@ -46,6 +46,15 @@ class ReduceTests(unittest.TestCase):
         out[np.abs(out[:, 2]) < 0.18, 2] = 0.0
         self.assertGreater(float((np.einsum('ij,ij->i', normal, out) > 0).mean()), 0.99)
 
+    def test_longest_keeps_a_straight_tube_from_long_slivers(self):
+        v, f = sealed()
+        length = lambda kept, faces: float(np.linalg.norm(v[kept][faces[:, [1, 2, 0]]] - v[kept][faces], axis=2).max())
+        kept, faces, _ = reduce.reduce(v, f, 600, None)
+        self.assertGreater(length(kept, faces), 0.1)  # the straight side reduced to slivers along it
+        kept, faces, _ = reduce.reduce(v, f, 600, None, longest=0.07)  # the end fans start at 6.3 cm
+        self.assertLessEqual(length(kept, faces), 0.07)
+        self.assertTrue(edges_twice(faces))
+
     def test_locked_vertices_and_an_open_rim_stay(self):
         v, f, _ = tube((0, 0, 0), (0, 0, 0.4), 0.06, around=24, along=40)  # open at both ends
         locked = np.zeros(len(v), bool)

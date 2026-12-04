@@ -19,6 +19,7 @@
       "tools/armorkit/reference.py",
       "tools/armorkit/refit.py",
       "tools/armorkit/registry.py",
+      "tools/armorkit/robe.py",
       "tools/armorkit/seam-contract.json",
       "tools/armorkit/seams.py",
       "tools/armorkit/tables.py",
@@ -199,10 +200,30 @@
       "tools/headkit/gltf.py",
       "tools/robes/mesh_ops.py"
     ],
+    "tools/armorkit/robe.py": [
+      "tools/armorkit/accessory.py",
+      "tools/armorkit/bake.py",
+      "tools/armorkit/export.py",
+      "tools/armorkit/measure.py",
+      "tools/armorkit/reduce.py",
+      "tools/armorkit/registry.py",
+      "tools/armorkit/repose.py",
+      "tools/armorkit/seams.py",
+      "tools/armorkit/shell.py",
+      "tools/armorkit/texture.py",
+      "tools/armorkit/toolchain.py",
+      "tools/armorkit/view.py",
+      "tools/headkit/__init__.py",
+      "tools/headkit/gltf.py",
+      "tools/phenomorpher/phenomorpher/engine/__init__.py",
+      "tools/phenomorpher/phenomorpher/engine/anim_library.py",
+      "tools/phenomorpher/phenomorpher/engine/native_motion.py"
+    ],
     "tools/armorkit/seams.py": [
       "tools/armorkit/registry.py",
       "tools/armorkit/seam-contract.json"
     ],
+    "tools/armorkit/shell.py": [],
     "tools/armorkit/split.py": [
       "tools/armorkit/registry.py",
       "tools/armorkit/seams.py",
@@ -260,6 +281,7 @@
       "tools/armorkit/briefs/corpsec-facility-male.json",
       "tools/armorkit/briefs/corpsec-siteguard-male-2.json",
       "tools/armorkit/briefs/corpsec-siteguard-male.json",
+      "tools/armorkit/briefs/street-casual-jacket.json",
       "tools/armorkit/texture.py"
     ],
     "tools/armorkit/test_cli.py": [
@@ -372,10 +394,26 @@
       "tools/headkit/__init__.py",
       "tools/headkit/gltf.py"
     ],
+    "tools/armorkit/test_robe.py": [
+      "tools/armorkit/__init__.py",
+      "tools/armorkit/export.py",
+      "tools/armorkit/reduce.py",
+      "tools/armorkit/repose.py",
+      "tools/armorkit/robe.py",
+      "tools/armorkit/test_split.py",
+      "tools/armorkit/texture.py",
+      "tools/phenomorpher/phenomorpher/engine/__init__.py",
+      "tools/phenomorpher/phenomorpher/engine/anim_library.py",
+      "tools/phenomorpher/phenomorpher/engine/native_motion.py"
+    ],
     "tools/armorkit/test_seams.py": [
       "tools/armorkit/registry.py",
       "tools/armorkit/seams.py",
       "tools/armorkit/test_registry.py"
+    ],
+    "tools/armorkit/test_shell.py": [
+      "tools/armorkit/shell.py",
+      "tools/armorkit/test_split.py"
     ],
     "tools/armorkit/test_split.py": [
       "tools/armorkit/seams.py",
@@ -7137,7 +7175,9 @@
     "tools/armorkit/test_refit.py",
     "tools/armorkit/test_registry.py",
     "tools/armorkit/test_repose.py",
+    "tools/armorkit/test_robe.py",
     "tools/armorkit/test_seams.py",
+    "tools/armorkit/test_shell.py",
     "tools/armorkit/test_split.py",
     "tools/armorkit/test_tables.py",
     "tools/armorkit/test_texture.py",

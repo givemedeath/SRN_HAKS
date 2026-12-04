@@ -163,6 +163,31 @@ class BriefTests(unittest.TestCase):
             with tempfile.TemporaryDirectory() as folder:
                 brief.seal(earlier, Path(folder) / 'new')
 
+    def test_no_material_but_the_garments_own_is_put_on_a_robes_upper_arms_or_shoulders(self):
+        robe = lambda: {**{key: value for key, value in document().items() if key not in ('pads', 'construction')}, 'accessory': 'robe',
+                        'prompt': 'A jacket.\n\n' + brief.MARK + '\n\nPlain white background.'}
+        with tempfile.TemporaryDirectory() as folder:
+            outfit = document()
+            outfit['materials'][1]['wears'] = 'the vest with its shoulder straps.'  # an outfit's parts are rigid: not held to it
+            self.assertTrue(brief.seal(outfit, Path(folder) / 'outfit'))
+            self.assertTrue(brief.seal(robe(), Path(folder) / 'plain'))
+            garment = robe()
+            garment['materials'][0]['wears'] = 'the jacket, its shoulders and long sleeves.'  # the garment's own channel may
+            self.assertTrue(brief.seal(garment, Path(folder) / 'own'))
+            for said in ('a broad band round each upper sleeve.', 'stripes over the Shoulders.', 'an armband.', 'patches on the biceps.'):
+                banded = robe()
+                banded['materials'][1]['wears'] = said
+                with self.assertRaisesRegex(ValueError, 'one channel'):
+                    brief.seal(banded, Path(folder) / 'banded')
+                self.assertFalse((Path(folder) / 'banded').exists())
+            unworn = robe()
+            unworn['materials'][1].update(unworn=True, wears='a band round each upper sleeve, drawn and cut off.')
+            unworn['materials'][1].pop('channel', None)
+            self.assertTrue(brief.seal(unworn, Path(folder) / 'unworn'))
+            street = brief.load(Path(brief.__file__).with_name('briefs') / 'street-casual-jacket.json')  # the jacket that taught it
+            with self.assertRaisesRegex(ValueError, 'panels: the upper arms'):
+                brief.seal(street, Path(folder) / 'street')
+
     def test_the_third_construction_names_no_piece_or_place_to_forbid_it(self):
         # two images drawn to version 2 put guards on the forearms and straps round the thighs: what it named
         text = brief.CONSTRUCTIONS[3]

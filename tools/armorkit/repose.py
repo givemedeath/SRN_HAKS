@@ -109,7 +109,7 @@ def slices(vertices, faces, levels):
                 length = np.linalg.norm(mine[:, 1] - mine[:, 0], axis=1)
                 points = mine.reshape(-1, 2)
                 found.append({'centre': ((mine[:, 0] + mine[:, 1]) / 2 * length[:, None]).sum(axis=0) / max(length.sum(), 1e-12),
-                              'perimeter': float(length.sum()), 'lo': points.min(axis=0), 'hi': points.max(axis=0)})
+                              'perimeter': float(length.sum()), 'lo': points.min(axis=0), 'hi': points.max(axis=0), 'points': points})
         rows.append(sorted(found, key=lambda row: row['centre'][0]))
     return rows
 

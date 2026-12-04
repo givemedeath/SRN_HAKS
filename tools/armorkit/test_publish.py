@@ -854,5 +854,91 @@ class DrawnPieceTests(Workspace):
         return path
 
 
+ROBE = part(slot='robe', number=NUMBER, set='facility', group='corpsec', genderedCut=False, tiers={}, mesh='skinned',
+            hide=['BICEPR', 'BICEPL', 'FORER', 'FOREL'])
+SKIN = ('node skin {0}g\n  parent {0}\n  bitmap {0}\n  render 1\n  position 0 0 1\n  verts 3\n    0 0 0\n    1 0 0\n    0 0 1\n'
+        '  tverts 2\n    0 0 0\n    1 1 0\n  faces 1\n    0 1 2 1 0 1 1 0\nendnode\n'
+        'node trimesh coat_root\n  parent {0}\n  render 0\n  bitmap NULL\n  verts 3\n    0 0 0\n    1 0 0\n    0 1 0\n'
+        '  tverts 1\n    0 0 0\n  faces 1\n    0 1 2 1 0 0 0 0\nendnode\n')
+
+
+def robe_bake(folder, body, supermodel='srn_ba_coat'):
+    """A robe's build folder as `robe.run` leaves it: its ASCII model naming its coat overlay as supermodel."""
+    folder = Path(folder)
+    resources = folder / 'resources'
+    resources.mkdir(parents=True)
+    name = registry.model_name(body, 'robe', NUMBER)
+    text = f'#MAXMODEL ASCII\nnewmodel {name}\nsetsupermodel {name} {supermodel}\nbeginmodelgeom {name}\n' + SKIN.format(name) + f'endmodelgeom {name}\ndonemodel {name}\n'
+    (resources / (name + '.mdl')).write_text(text, encoding='ascii', newline='\n')
+    (resources / (name + '.plt')).write_bytes(b'tint ' + name.encode())
+    (resources / (name + '.mtr')).write_bytes(MATERIAL.format(name).encode('ascii'))
+    (resources / (name + 'n.tga')).write_bytes(b'relief ' + name.encode())
+    (resources / 'srn_ba_coat.mdl').write_text('a copy for the client check, not published from here', encoding='ascii')
+    record = {'model': 'facility-test', 'body': body, 'tier': 2, 'number': NUMBER, 'models': {'robe': name}, 'compiled': 0, 'ascii': ['robe'],
+              'hide': ROBE['hide'], 'materials': [{'name': 'fabric', 'kind': 'cloth'}, {'name': 'plates', 'kind': 'metal'}], 'gates': {'passed': True, 'failures': []}}
+    (folder / 'bake.json').write_text(json.dumps(record), encoding='utf-8')
+    return folder
+
+
+def overlay(folder, name, parent, clips='walk'):
+    path = Path(folder) / (name + '.mdl')
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(f'#MAXMODEL ASCII\nnewmodel {name}\nsetsupermodel {name} {parent}\nnewanim {clips} {name}\ndonemodel {name}\n', encoding='ascii', newline='\n')
+    return path
+
+
+class RobeTests(Workspace):
+    def setUp(self):
+        super().setUp()
+        self.registry.write_text(json.dumps(document(ROBE)), encoding='utf-8')
+        self.bakes = [robe_bake(self.root / 'bakes' / body, body, 'srn_an_dm_coat' if body == 'pmd0' else 'srn_ba_coat') for body in registry.BODIES]
+        self.overlays = [overlay(self.root / 'overlays', 'srn_ba_coat', 'a_ba_coat'), overlay(self.root / 'overlays', 'srn_an_dm_coat', 'srn_ba_coat')]
+
+    def test_a_robe_is_published_as_its_ascii_model_with_its_coat_overlays_once(self):
+        found = publish.survey(self.bakes[0])
+        self.assertEqual((found['wrong'], found['supermodels']), ([], {f'pmh0_robe{NUMBER}': 'srn_ba_coat'}))
+        self.assertEqual(sorted(found['files']), sorted(f'pmh0_robe{NUMBER}{end}' for end in ('.mdl', '.plt', '.mtr', 'n.tga')))  # not the check's overlay copy
+        self.assertEqual(publish.model_textures(self.bakes[0] / 'resources' / f'pmh0_robe{NUMBER}.mdl'), [f'pmh0_robe{NUMBER}'])
+        trial = self.root / 'trial'
+        report = self.publish(self.bakes, root=trial, trial=True, overlays=self.overlays)
+        self.assertTrue(report['passed'], report['failures'])
+        self.assertTrue((trial / 'srn_parts' / 'srn_an_dm_coat.mdl').is_file() and (trial / 'srn_parts' / f'pmd0_robe{NUMBER}.mdl').is_file())
+        handoff = json.loads((trial / publish.HANDOFF).read_text(encoding='utf-8'))
+        self.assertEqual([row['name'] for row in handoff['overlayFiles']], ['srn_an_dm_coat.mdl', 'srn_ba_coat.mdl'])
+        self.assertIn('BICEPL', (trial / 'srn_2da' / 'parts_robe.2da').read_text(encoding='cp1252'))
+
+    def test_a_robe_whose_overlay_is_missing_or_compiled_fails_and_a_published_overlay_does_not_change(self):
+        missing = self.publish(self.bakes, dry_run=True, overlays=self.overlays[:1])
+        self.assertEqual(missing['failuresByGate'].get('overlays'), 1)  # the dwarf's chain stops at its own overlay
+        self.assertIn('srn_an_dm_coat', [found['reason'] for found in missing['failures'] if found['gate'] == 'overlays'][0])
+        compiled = self.bakes[0] / 'resources' / f'pmh0_robe{NUMBER}.mdl'
+        compiled.write_bytes(bytes(4) + b'binary')
+        self.assertIn((f'pmh0_robe{NUMBER}', 'the model is not an ASCII model of its name with a supermodel'), publish.survey(self.bakes[0])['wrong'])
+        with self.assertRaisesRegex(ValueError, 'only a robe'):  # an outfit's part is compiled
+            publish.survey(self._ascii_chest())
+
+    def _ascii_chest(self):
+        folder = bake(self.root / 'chest', 'pmh0', tokens=('chest',))
+        record = json.loads((folder / 'bake.json').read_text(encoding='utf-8'))
+        (folder / 'bake.json').write_text(json.dumps({**record, 'ascii': ['chest']}), encoding='utf-8')
+        return folder
+
+    def test_a_second_publication_may_not_change_a_published_overlay(self):
+        self.publish(self.bakes, overlays=self.overlays)
+        later = part(slot='robe', number=NUMBER + 1, set='facility', group='corpsec', genderedCut=False, tiers={}, mesh='skinned', hide=['BICEPR'])
+        registry_path = self.root / 'later.json'
+        registry_path.write_text(json.dumps(document(ROBE, later)), encoding='utf-8')
+        changed = [overlay(self.root / 'changed', 'srn_ba_coat', 'a_ba_coat', 'run')]
+        report = self.publish([self.bakes[0]], registry=registry_path, dry_run=True, overlays=changed)
+        self.assertIn('a published overlay does not change', ' '.join(found['reason'] for found in report['failures'] if found['gate'] == 'overlays'))
+
+    def test_an_ascii_skin_is_read_for_its_icon_in_the_models_space(self):
+        meshes = publish.ascii_meshes(SKIN.format('pmh0_robe1'))
+        self.assertEqual(len(meshes), 1)  # the coat bone's hidden mesh is not drawn
+        np.testing.assert_allclose(meshes[0]['position'], [[0, 0, 1], [1, 0, 1], [0, 0, 2]])
+        np.testing.assert_allclose(meshes[0]['uv'], [[0, 0], [1, 1], [1, 1]])
+        self.assertEqual((meshes[0]['faces'].tolist(), meshes[0]['textures']), ([[0, 1, 2]], ['pmh0_robe1']))
+
+
 if __name__ == '__main__':
     unittest.main()

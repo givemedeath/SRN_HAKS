@@ -1,8 +1,8 @@
 """Publish baked outfits into the `srn_parts` pack: models and maps, parts tables, registry, handoff and gates.
 
     python -m tools.armorkit publish REGISTRY --bake DIR [--bake DIR ...] --stock FOLDER --record MODEL=FILE [...]
-                                     [--brief MODEL=FILE] [--body-pack DIR] [--trial ROOT | --dry-run] [--build]
-                                     [--report FILE]
+                                     [--brief MODEL=FILE] [--body-pack DIR] [--overlays DIR] [--trial ROOT | --dry-run]
+                                     [--build] [--report FILE]
     python -m tools.armorkit logos [--trial ROOT | --dry-run] [--build] [--report FILE]
 
 `logos` is the one way a published file changes: it puts the kit's logo strip in place of the published one, for a
@@ -20,7 +20,9 @@ What a publication writes, under the repository or under `--trial ROOT`:
 
 * `srn_parts/`: each model with its tint texture, material file and the maps that file names, and an inventory
   icon per gender for each chest, pelvis, belt, shoulder and robe part (`icon`); with the first part that shows a
-  logo, the logo's material, shader and strip (`logo.FILES`), once for every such part;
+  logo, the logo's material, shader and strip (`logo.FILES`), once for every such part; a robe's model is the
+  ASCII model it was built as (the client compiles skin meshes), and the coat overlays robes play their clips from
+  (`--overlays`, written by `coat-overlays`) are published once for all of them;
 * `srn_2da/parts_<slot>.2da`: the stock rows, padding and the registry's live rows, for every table with a live
   row (`merged`): no gap, no existing row changed;
 * `docs/armorkit/parts-registry.json`, the registry, and `docs/armorkit/parts-handoff.json`, the file SR_NWN
@@ -314,8 +316,14 @@ def survey(folder):
                 files[name] = resources / name
     if not record['gates'].get('passed'):
         wrong.append((f'{body} {record["model"]}', 'its bake did not pass its own gates: ' + '; '.join(record['gates'].get('failures', []))[:400]))
-    if record.get('compiled') != len(record['models']):
+    # a robe ships as the ASCII model it was built as: the command-line compiler refuses skin meshes, and the client
+    # compiles them itself, as it does the stock robes (`robe.fixture_record`)
+    ascii = set(record.get('ascii', ()))
+    require(ascii <= set(record['models']) and all(TOKEN_SLOT.get(token) == 'robe' for token in ascii),
+            f'{path}: only a robe is published as an ASCII model')
+    if record.get('compiled') != len(record['models']) - len(ascii):
         wrong.append((f'{body} {record["model"]}', 'its models were not compiled: bake it with --nwn-root'))
+    supermodels = {}
     for token, model in record['models'].items():
         require(token in TOKEN_SLOT and model == registry.model_name(body, token, number), f'{path}: {model} is not the model of {token} {number} on {body}')
         names = [model + '.mdl', model + '.plt'] + ([] if drawn else [model + '.mtr'])
@@ -331,11 +339,72 @@ def survey(folder):
             else:
                 files[name] = resources / name
         compiled = resources / (model + '.mdl')
-        if compiled.is_file():
+        if compiled.is_file() and token in ascii:
+            found = ascii_supermodel(compiled.read_bytes(), model)
+            if found is None:
+                wrong.append((model, 'the model is not an ASCII model of its name with a supermodel'))
+            else:
+                supermodels[model] = found
+        elif compiled.is_file():
             with compiled.open('rb') as stream:
                 if stream.read(4) != bytes(4):
                     wrong.append((model, 'the model is not compiled'))
-    return {'folder': folder, 'record': record, 'sha256': sha(path), 'files': files, 'wrong': wrong, 'drawn': drawn}
+    return {'folder': folder, 'record': record, 'sha256': sha(path), 'files': files, 'wrong': wrong, 'drawn': drawn,
+            'supermodels': supermodels}
+
+
+def is_ascii_model(blob):
+    """Whether `blob` is an ASCII model: not compiled (a compiled one starts with four zero bytes) and opening with
+    the `#MAXMODEL ASCII` header or a `newmodel` line."""
+    return blob[:4] != bytes(4) and re.match(rb'\s*(#MAXMODEL|newmodel )', blob[:4096]) is not None
+
+
+def ascii_supermodel(blob, name):
+    """The supermodel an ASCII model `name` names (`setsupermodel name SUPER`), or None if `blob` is no ASCII model
+    of that name naming one."""
+    if not is_ascii_model(blob):
+        return None
+    text = blob.decode('cp1252', errors='replace')
+    if not re.search(rf'^newmodel {re.escape(name)}\s*$', text, re.M):
+        return None
+    found = re.search(rf'^setsupermodel {re.escape(name)} (\S+)\s*$', text, re.M)
+    return found.group(1).lower() if found and found.group(1).lower() != 'null' else None
+
+
+def ascii_meshes(text):
+    """The meshes an ASCII model draws (`node trimesh` or `node skin` with render on), each as `native_reader.decode`
+    gives a mesh: 'position' (the node's own offset added; a skin's vertices are in the model's space, and a turned
+    node is refused), 'faces', 'uv' per vertex of each face's corner and 'textures'. Read for a robe's icon."""
+    meshes = []
+    for block in re.split(r'^node ', text, flags=re.M)[1:]:
+        lines = block.splitlines()
+        if lines[0].split()[0] not in ('trimesh', 'skin'):
+            continue
+        rows, values = {}, {}
+        k = 1
+        while k < len(lines):
+            words = lines[k].split()
+            if words and words[0] in ('verts', 'tverts', 'faces') and len(words) == 2:
+                count = int(words[1])
+                rows[words[0]] = [line.split() for line in lines[k + 1:k + 1 + count]]
+                k += 1 + count
+                continue
+            if words and words[0] in ('render', 'bitmap', 'position', 'orientation'):
+                values[words[0]] = words[1:]
+            k += 1
+        if values.get('render', ['1'])[0] == '0' or not rows.get('faces'):
+            continue
+        turn = [float(x) for x in values.get('orientation', ['0', '0', '0', '0'])]
+        require(abs(turn[3]) < 1e-9, f'{lines[0]}: a turned mesh node is not read')
+        offset = np.array([float(x) for x in values.get('position', ['0', '0', '0'])])
+        position = np.array([[float(x) for x in row[:3]] for row in rows['verts']]) + offset
+        tverts = np.array([[float(x) for x in row[:2]] for row in rows['tverts']])
+        faces = np.array([[int(x) for x in row[:3]] for row in rows['faces']])
+        corners = np.array([[int(x) for x in row[4:7]] for row in rows['faces']])
+        # one vertex per face corner, so each corner keeps its own texture coordinate
+        meshes.append({'position': position[faces].reshape(-1, 3), 'faces': np.arange(3 * len(faces)).reshape(-1, 3),
+                       'uv': tverts[corners].reshape(-1, 2), 'textures': [values.get('bitmap', ['NULL'])[0]]})
+    return meshes
 
 
 def brief_of(model, given, folder=BRIEFS):
@@ -552,8 +621,12 @@ def model_textures(path, read_back=None):
     the tool cannot read either is refused, with what each of the two said."""
     from tools.headkit import native_reader
     path = Path(path)
+    blob = path.read_bytes()
+    if is_ascii_model(blob):  # an ASCII model, a robe's (`survey`): its mesh nodes' bitmap lines
+        names = re.findall(r'^\s*bitmap\s+(\S+)', blob.decode('cp1252', errors='replace'), re.M)
+        return sorted({name.lower() for name in names if name.lower() != 'null'})
     try:
-        meshes = native_reader.decode(path.read_bytes(), path.stem, require_tangents=False)
+        meshes = native_reader.decode(blob, path.stem, require_tangents=False)
         first = [(mesh.get('textures') or [''])[0] or '' for mesh in meshes]
     except ValueError as refused:
         if read_back is None:
@@ -640,7 +713,9 @@ def icons(parts, pack, body_pack):
                     rigs[body] = measure.rig((Path(body_pack) / (body + '.mdl')).read_bytes())
                 bone = rigs[body][seams.BONES[token]] if token in seams.BONES else np.eye(4)  # a robe has no bone of its own: it is in body space
                 shades, layers = export.read_tint(Path(pack[model + '.plt']).read_bytes())
-                meshes = native_reader.decode(Path(pack[model + '.mdl']).read_bytes(), model, require_tangents=False, apply_rigid_transforms=True)
+                blob = Path(pack[model + '.mdl']).read_bytes()
+                meshes = (ascii_meshes(blob.decode('cp1252')) if is_ascii_model(blob)  # a robe's ASCII skin, in body space
+                          else native_reader.decode(blob, model, require_tangents=False, apply_rigid_transforms=True))
                 drawn = [(mesh['position'] @ bone[:3, :3].T + bone[:3, 3], mesh['faces'].astype(int), mesh['uv'], shades, layers) for mesh in meshes
                          if ((mesh.get('textures') or [''])[0] or '').lower() != logo.STRIP]  # a badge is on the logo strip, not on the tint texture
                 waist = rigs[body][seams.JOINTS['waist']['centre']][2, 3]
@@ -650,7 +725,8 @@ def icons(parts, pack, body_pack):
 
 # --- the gates ----------------------------------------------------------------------------------------------------
 
-def gates(parts, pack, table_texts, body_pack, clash=(), textures=model_textures, measure_neck=chest_neck, necks=None, fresh=None, plain=()):
+def gates(parts, pack, table_texts, body_pack, clash=(), textures=model_textures, measure_neck=chest_neck, necks=None, fresh=None, plain=(),
+          shared=()):
     """The publication gates on a pack as it would stand: a list of failures, each with its gate, the model and
     the reason (docs/armorkit/plan.md, Gates).
 
@@ -671,7 +747,8 @@ def gates(parts, pack, table_texts, body_pack, clash=(), textures=model_textures
       among them read for the textures they name: a published model passed when it was published, names its
       own texture, and is held to the hash recorded then (`publish`).
     * `icons`: each part in an icon slot has its icons (`icon_names`).
-    * `unlisted`: every file of the pack belongs to a part of the registry.
+    * `unlisted`: every file of the pack belongs to a part of the registry, or is one of the coat overlays in
+      `shared` every robe plays its clips from.
     * `format`: a name of the pack is a lowercase resource name of at most 16 characters, and a text file holds
       no carriage return, which the repository would take out."""
     failures, listed, parsed = [], set(), {}
@@ -734,6 +811,7 @@ def gates(parts, pack, table_texts, body_pack, clash=(), textures=model_textures
                 failures.append(failure('icons', name, f'{label} has no inventory icon {name}.plt'))
     if any(part['badge'] for part in parts):
         listed.update(logo.FILES)
+    listed.update(shared)
     for name in sorted(pack):
         stem, _, suffix = name.rpartition('.')
         if name != name.lower() or not stem or len(stem) > 16 or not all(letter.isalnum() or letter == '_' for letter in stem):
@@ -761,8 +839,10 @@ def published(root):
     held = json.loads(handoff.read_text(encoding='utf-8'))
     files = [resource for outfit in held.get('outfits', []) if isinstance(outfit, dict) for resource in outfit.get('resources', [])] if isinstance(held, dict) else []
     require(isinstance(held, dict) and held.get('kind') == HANDOFF_KIND and isinstance(held.get('outfits'), list) and isinstance(held.get('iconFiles', []), list)
+            and isinstance(held.get('overlayFiles', []), list)
             and all(isinstance(outfit, dict) for outfit in held['outfits'])
-            and all(isinstance(one, dict) and isinstance(one.get('name'), str) and isinstance(one.get('sha256'), str) for one in files + held.get('iconFiles', [])),
+            and all(isinstance(one, dict) and isinstance(one.get('name'), str) and isinstance(one.get('sha256'), str)
+                    for one in files + held.get('iconFiles', []) + held.get('overlayFiles', [])),
             f'{handoff} is no parts handoff: it names the files published and their hashes')
     return parts, held
 
@@ -841,12 +921,14 @@ def build(root, packs=(PACK, TABLE_PACK), repo=REPO):
 
 
 def publish(registry_path, bakes, stock, *, records=(), briefs=(), root=None, trial=False, dry_run=False, body_pack=None,
-            repo=REPO, textures=model_textures, measure_neck=chest_neck, draw_icons=icons, channels=tint_channels):
+            repo=REPO, textures=model_textures, measure_neck=chest_neck, draw_icons=icons, channels=tint_channels, overlays=()):
     """Publish the bakes in `bakes` under the registry at `registry_path`: the report.
 
     `root` is the tree written to, the repository unless `trial` names a scratch root (`seed`). `records` are
     (model, file) pairs of history to pin and `briefs` (model, file) pairs naming a brief where the briefs
-    folder does not tell. Everything is read and every gate run before the first write; the repository is
+    folder does not tell. `overlays` are the coat overlay files robes play their clips from (`robe.overlays`,
+    `coat-overlays`): each is published once for every robe, and every robe's supermodel chain must end in the
+    pack (gate `overlays`). Everything is read and every gate run before the first write; the repository is
     written only when all pass, a trial root whatever they say, and nothing with `dry_run`. The report holds
     the failures, a count of them by gate, the neck measures and, once written, the files."""
     repo = Path(repo).resolve()
@@ -878,6 +960,7 @@ def publish(registry_path, bakes, stock, *, records=(), briefs=(), root=None, tr
     pack.update({name: pack[held] for name, held in listed.items() if name not in pack and held in pack})
     # What is published is what its handoff recorded: a file changed or gone since fails by name.
     recorded = [resource for outfit in handoff_before.get('outfits', []) for resource in outfit.get('resources', [])]
+    recorded += handoff_before.get('overlayFiles', [])
     hashed = {}
 
     def once(path):  # a file's hash, taken once however many names or bodies share the file
@@ -957,6 +1040,32 @@ def publish(registry_path, bakes, stock, *, records=(), briefs=(), root=None, tr
     for flag, given in (('--record', given_records), ('--brief', given_briefs)):
         unknown = sorted(set(given) - {bake['record']['model'] for bake in surveyed if flag == '--record' or not bake['drawn']})
         require(not unknown, f'{flag} names a model no bake is of: {", ".join(unknown)}')
+    # The coat overlays: published once, for every robe; one published already is held to its recorded file.
+    shipped = {resource['name'] for resource in handoff_before.get('overlayFiles', [])}
+    for path in map(Path, overlays):
+        name = path.name.lower()
+        require(path.is_file() and name.endswith('.mdl') and ascii_supermodel(path.read_bytes(), name[:-4]) is not None,
+                f'{path} is no coat overlay: an ASCII model of its name with a supermodel')
+        if name in pack:
+            if once(pack[name]) != once(path):
+                failures.append(failure('overlays', name, f'{PACK} holds another {name} than the one given: a published overlay does not change'))
+        elif name in incoming:
+            failures.append(failure('overlays', name, 'two files of that name are given'))
+        else:
+            incoming[name] = path
+            shipped.add(name)
+    # A robe plays its clips from its supermodel chain: every overlay of it, down to the base game's coat model.
+    for bake in surveyed:
+        for model, chained in sorted(bake['supermodels'].items()):
+            seen = set()
+            while chained.startswith('srn_') and chained not in seen:
+                seen.add(chained)
+                held = pack.get(chained + '.mdl') or incoming.get(chained + '.mdl')
+                if held is None:
+                    failures.append(failure('overlays', model, f'it plays its clips from {chained}, and the pack holds no {chained}.mdl: '
+                                                               'give the coat overlays (--overlays DIR)'))
+                    break
+                chained = ascii_supermodel(Path(held).read_bytes(), chained) or ''
 
     # One image under several names is published once: the other bodies' material files name the one kept.
     stands, renamed, kept = shared_maps(surveyed, incoming, once)
@@ -1007,7 +1116,7 @@ def publish(registry_path, bakes, stock, *, records=(), briefs=(), root=None, tr
         table_texts = merged(parts, stock, root / TABLE_PACK)
         measured = {}
         failures += gates(parts, pack, table_texts, body_pack, [repo / name for name in CLASH], textures, measure_neck, measured, set(incoming),
-                          {model for bake in surveyed if bake['drawn'] for model in bake['record']['models'].values()})
+                          {model for bake in surveyed if bake['drawn'] for model in bake['record']['models'].values()}, shipped)
         skipped = []
         provenance = (repo / PROVENANCE).read_text(encoding='utf-8') if (repo / PROVENANCE).is_file() else ''
         unnamed = [name for name in [PACK] + sorted({bake['record']['model'] for bake in surveyed}) if name not in provenance]
@@ -1044,6 +1153,8 @@ def publish(registry_path, bakes, stock, *, records=(), briefs=(), root=None, tr
                    'icons': sorted(name for part in parts for name in icon_names(part)),
                    'iconFiles': handoff_before.get('iconFiles', []) + [{'name': name, 'sha256': hashes[name], 'bytes': incoming[name].stat().st_size}
                                                                        for name in sorted(drawn) if name in incoming],
+                   **({'overlayFiles': handoff_before.get('overlayFiles', []) + [{'name': name, 'sha256': hashes[name], 'bytes': incoming[name].stat().st_size}
+                                                                                for name in sorted(shipped) if name in incoming]} if shipped else {}),
                    'outfits': handoff_before.get('outfits', []) + outfits}
         texts = {root / TABLE_PACK / (table + '.2da'): text.encode('cp1252') for table, text in table_texts.items()}
         texts.update({root / path: (json.dumps(value, indent=1) + '\n').encode('utf-8') for path, value in ((REGISTRY, document), (HANDOFF, handoff))})
@@ -1174,7 +1285,8 @@ def pairs(values, what):
 def command(args):
     """The `publish` command of `python -m tools.armorkit`: prints the report and returns its exit code."""
     return finish(publish(args.registry, args.bake, args.stock, records=pairs(args.record, '--record'), briefs=pairs(args.brief, '--brief'),
-                          root=args.trial, trial=bool(args.trial), dry_run=args.dry_run, body_pack=args.body_pack), args)
+                          root=args.trial, trial=bool(args.trial), dry_run=args.dry_run, body_pack=args.body_pack,
+                          overlays=sorted(Path(args.overlays).glob('*.mdl')) if getattr(args, 'overlays', None) else ()), args)
 
 
 def command_logos(args):

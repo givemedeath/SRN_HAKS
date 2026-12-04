@@ -151,7 +151,12 @@ class CheckTests(unittest.TestCase):
         self.assertEqual([actor['label'] for actor in actors], ['pmh0, standing', 'pfd2, standing', 'pmg0, standing', 'pmh0, arms up', 'pfd2, arms up', 'pmg0, arms up'])
         self.assertEqual((len(shots), labels[4]), (6 * len(bodies.VIEWS), 'pfd2, standing, front'))
         self.assertEqual([actor['head'] for actor in actors[:3]], [bodies.HEADS['pmh'], bodies.HEADS['pfd'], bodies.HEADS['pmg']])
-        self.assertTrue(all(actor['colours'] == poses.COLOURS and actor['parts'] == {'chest': 6020} for actor in actors))
+        self.assertTrue(all(actor['colours'] == poses.COLOURS and actor['parts'] == {'chest': 6020} and 'partColours' not in actor for actor in actors))
+        # a robe worn is coloured apart from the outfit under it, in its own contrasting colours or the ones given
+        robed = bodies.cast(['pmh0'], {'chest': 3010, 'robe': 3010}, {'pmh0': 1.0})[0]
+        self.assertTrue(all(actor['partColours'] == {'robe': poses.ROBE_COLOURS} for actor in robed))
+        given = bodies.cast(['pmh0'], {'robe': 3010}, {'pmh0': 1.0}, robe_colours={'cloth1': 45})[0][0]['partColours']['robe']
+        self.assertEqual(given, {**poses.ROBE_COLOURS, 'cloth1': 45})
         self.assertEqual(len({actor['position'] for actor in actors}), 6)
         # all 20 bodies stand inside the fixture's area, 160 m a side, in rows; more than it holds are refused
         everyone = bodies.cast(list(registry.BODIES), {}, {body: 1.0 for body in registry.BODIES})[0]

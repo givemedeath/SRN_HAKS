@@ -32,6 +32,7 @@ INWARD = 0.7  # a face looks at the hoop's axis when its normal lies this much a
 AXIS_DEPTH = 1.15  # and is the strap's when it lies within this many times the least radius of such faces in its direction
 STRAP_DEPTH = 1.08  # the strap: what lies within this many times the hoop's least radius in its direction
 BODY_SIDE = 0.2  # of a belt's face normal toward the hoop's axis: past this the face lies against the body and is no metal's
+METAL_SHADOW = 0.25  # of white: a jacket's texel read darker than this is the shadow of its opening, no metal's (`body_side`)
 BUDGET = {'triangles': 8000, 'texture': 1024}  # docs/armorkit/plan.md, Budgets: an accessory (user decision 2026-11-25, from 4,000)
 STRAP_MARGIN = 0.1  # of the strap's height: how far below it, down from the hoop's top, a piece hangs (`hanging`)
 HANGING_LEAST = 50  # vertices: a smaller piece below the strap is a crease of it, and goes with it
@@ -404,16 +405,26 @@ def body_side(piece, document, tinted_on, size):
     and the studs: Street Casual's belt showed two materials, and a fifth of it, leather lying against the
     body, was tinted on the buckle's metal channel (2026-11-25; the metal channels are for metal, and draw
     shiny). No metal lies between a belt and its wearer: a face whose normal points more than `BODY_SIDE`
-    toward the hoop's axis takes the commonest material tinted on no metal."""
+    toward the hoop's axis takes the commonest material tinted on no metal.
+
+    A jacket (`robe.run`) gives its own way out from the body per face, `piece['out']`: from the torso's upright
+    line, and from the arm's bones for the sleeves. Its lining, shades of grey where the generator drew the inside,
+    was tinted on the zip's metal channel, and showed dark down the open front (Street Casual's jacket, 2026-12-01)."""
     plain = [k for k, kind in enumerate(tinted_on) if kind != 'metal']
-    if document.get('accessory') != 'belt' or not plain or len(plain) == len(tinted_on):
+    if (document.get('accessory') != 'belt' and 'out' not in piece) or not plain or len(plain) == len(tinted_on):
         return None
     v, f = np.asarray(piece['v'], float), np.asarray(piece['f'], int)
     corners = v[f]
     normal = np.cross(corners[:, 1] - corners[:, 0], corners[:, 2] - corners[:, 0])
-    out = (corners.mean(axis=1) - (v.min(axis=0) + v.max(axis=0)) / 2) * [1.0, 1.0, 0.0]
+    shadow = False
+    if 'out' in piece:
+        out = np.asarray(piece['out'], float)
+        # and the shadows drawn in the opening beside the zip, as dark as no steel the brief names
+        shadow = np.asarray(piece['rgb'], float)[..., :3].mean(axis=-1) < METAL_SHADOW
+    else:
+        out = (corners.mean(axis=1) - (v.min(axis=0) + v.max(axis=0)) / 2) * [1.0, 1.0, 0.0]
     toward = -(normal * out).sum(axis=1) / np.maximum(np.linalg.norm(normal, axis=1) * np.linalg.norm(out, axis=1), 1e-12)
-    return np.where(texture.face_texels(piece['uv'], f, toward > BODY_SIDE, size), plain[0], -1)
+    return np.where(texture.face_texels(piece['uv'], f, toward > BODY_SIDE, size) | shadow, plain[0], -1)
 
 
 def tints(piece, document):

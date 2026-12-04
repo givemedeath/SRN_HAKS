@@ -37,13 +37,15 @@ def _planes(points, faces):
     return normal, -(normal * a).sum(axis=1), area
 
 
-def reduce(vertices, faces, target, locked=None, lines=None):
+def reduce(vertices, faces, target, locked=None, lines=None, shift=SHIFT, longest=None):
     """(kept, faces, which): `vertices` and `faces` with vertices taken out until `target` faces or fewer are
     left, or no step more may be taken. `kept` indexes the vertices given that are left, in order; `faces` are
     the faces left, numbered into `kept`; `which[i]` is the face given that face i is, one of its corners
     perhaps moved. A vertex `locked` flags stays, and so does every vertex on an edge more than two faces have.
     So does every vertex on an edge only one face has (an end, a hole), unless `lines` gives, per vertex, a bit
-    for each cut it lies on (0 for none): a rim's points may then be taken out along the rim (above)."""
+    for each cut it lies on (0 for none): a rim's points may then be taken out along the rim (above). With
+    `longest` (metres), no step leaves an edge longer than that: a flat run is otherwise kept as long slivers,
+    which a skinned part bent along them cannot follow."""
     points, faces = np.asarray(vertices, float), np.asarray(faces, int)
     require(points.ndim == 2 and points.shape[1] == 3 and faces.ndim == 2 and faces.shape[1] == 3, 'Vertices are points and faces triangles')
     require(target >= 0, 'A face budget is zero or more')
@@ -124,6 +126,13 @@ def reduce(vertices, faces, target, locked=None, lines=None):
         at = np.append(points[sink], 1.0)
         heapq.heappush(heap, (float(at @ (quadric[source] + quadric[sink]) @ at), stamp[source], stamp[sink], source, sink))
 
+    def too_long(source, sink):
+        """A step leaves an edge from `sink` longer than `longest`."""
+        if longest is None:
+            return False
+        others = list(neighbours(source) - {sink})
+        return bool(others) and float(np.linalg.norm(points[others] - points[sink], axis=1).max()) > longest
+
     for a, b in unique[count <= 2].tolist():  # a rim's edges too: its points stay but where `lines` lets them go
         offer(a, b)
         offer(b, a)
@@ -140,6 +149,8 @@ def reduce(vertices, faces, target, locked=None, lines=None):
         opposite = {vertex for index in shared for vertex in corners[index]} - {source, sink}
         if neighbours(source) & neighbours(sink) != opposite:
             continue  # folding them would join two faces that only touch at a vertex there
+        if too_long(source, sink):
+            continue
         moved = [index for index in around[source] if index not in shared]
         good = True
         for index in moved:
@@ -148,7 +159,7 @@ def reduce(vertices, faces, target, locked=None, lines=None):
             was = np.cross(before[1] - before[0], before[2] - before[0])
             now = np.cross(after[1] - after[0], after[2] - after[0])
             size = np.linalg.norm(now)
-            if size / 2 < THIN or now @ was < FOLD * size * np.linalg.norm(was) or abs((points[source] - after[0]) @ now) > SHIFT * size:
+            if size / 2 < THIN or now @ was < FOLD * size * np.linalg.norm(was) or abs((points[source] - after[0]) @ now) > shift * size:
                 good = False
                 break
         if not good:
