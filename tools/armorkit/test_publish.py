@@ -954,6 +954,8 @@ class RobeTests(Workspace):
         self.assertEqual([(found['gate'], found['model']) for found in report['failures']], [('relief', relief.name)])
         relief.write_bytes(bytes(2) + bytes([2]) + bytes(9) + struct.pack('<HH', 1024, 1024) + bytes([24, 0]))
         self.assertTrue(self.publish(self.bakes, dry_run=True)['passed'])
+        relief.write_bytes(bytes(2) + bytes([3]) + bytes(9) + struct.pack('<HH', 2048, 2048) + bytes([8, 0]))  # grey counts too
+        self.assertEqual(self.publish(self.bakes, dry_run=True)['failuresByGate'].get('relief'), 1)
 
     def test_a_robe_file_in_the_parts_pack_is_refused(self):
         self.assertEqual((publish.pack_of(f'pmh0_robe{NUMBER}.mdl'), publish.pack_of('robe3010r_7bb8.tga'), publish.pack_of('ipf_robe3010.plt')),

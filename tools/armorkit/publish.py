@@ -38,8 +38,9 @@ What a publication writes, under the repository or under `--trial ROOT`:
 The gates (`gates`) each fail the command with the model and the reason: every body a part lists has its model
 and every part its table row, every texture a model names is in the pack, no name is one `srn_body` or
 `srn_armor` holds, each chest closes round the body's neck (`neck`), every icon slot has its icons, every bake
-passed its own gates, every outfit has its brief and a history record, and every file published earlier, icons
-included, is still the one its handoff records. Nothing is written into the
+passed its own gates, every outfit has its brief and a history record, every file published earlier, icons
+included, is still the one its handoff records, every coat overlay a robe's supermodel chain names is in `srn_body`
+(`overlays`), and a robe's maps are at most 1024 texels a side (`relief`). Nothing is written into the
 repository unless all of them pass. `--trial ROOT` writes the same tree into a new scratch folder whatever the gates
 say, seeded from the repository's own `srn_2da`, `srn_parts` and `srn_robe`, and `--build` packs it there for a client check
 (`build`); `--dry-run` writes nothing. The command exits 1 when a gate fails. It prints the report with the
@@ -1085,7 +1086,7 @@ def publish(registry_path, bakes, stock, *, records=(), briefs=(), root=None, tr
                 continue
             with open(path, 'rb') as stream:
                 head = stream.read(18)
-            if len(head) == 18 and head[2] in (2, 10):  # a TGA, RGB or RLE: its size is in its header
+            if len(head) == 18 and head[2] in (2, 3, 10, 11):  # a TGA, colour or grey, raw or RLE: its size is in its header
                 side = max(struct.unpack_from('<HH', head, 12))
                 if side > RELIEF_SIDE:
                     failures.append(failure('relief', name, f'a robe map is {side} texels a side, more than {RELIEF_SIDE}: bake the robe again'))
