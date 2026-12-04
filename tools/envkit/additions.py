@@ -250,10 +250,12 @@ def _owned(stem, model, others):
 def command_withdraw(args):
     """Take models that were never published out of the pack: their rows leave the placeables table and the rows
     after them move down, their catalog entries and files go, and the blueprints and the palette are written again
-    (`command_blueprints`), since a moved row's blueprint names its row. A model is first taken out of its game set
+    (`command_blueprints`), since a moved row's blueprint names its row; a moved row of another game set has its
+    blueprint's row rewritten in place. A model is first taken out of its game set
     by hand, which is the decision; a published row is refused (`placeables.withdraw`). `--base` names what is
     published: the table at that git revision as this checkout has it, so the base is fetched first. Its commit and
     date are told with the result, and so is any tileset names file that still lists a withdrawn blueprint."""
+    import tempfile
     from . import catalog, convert, placeables
     models = convert.load_models(args.models); repo = Path(args.repo); pack, table, record = repo / args.pack, repo / args.table, repo / args.catalog
     require(args.model, 'Name the models to withdraw (--model)')
@@ -266,9 +268,9 @@ def command_withdraw(args):
     shown = _run(['git', '-C', repo, 'show', f'{args.base}:{Path(args.table).as_posix()}'])
     require(shown.returncode == 0, f'The published table could not be read at {args.base}: ' + shown.stderr.decode(errors='replace')[-300:])
     dated = _run(['git', '-C', repo, 'log', '-1', '--format=%h %cs', args.base])  # which table "published" was read from: a base not fetched lately is an old one
-    published = shown.stdout.decode('cp1252'); text = table.read_bytes().decode('cp1252'); data = catalog.load(record); taken = {}
+    published = shown.stdout.decode('cp1252'); text = table.read_bytes().decode('cp1252'); data = catalog.load(record); taken = {}; shifted = set()
     for name in args.model:
-        text, row, moved = placeables.withdraw(text, name, published); taken[name] = row
+        text, row, moved = placeables.withdraw(text, name, published); taken[name] = row; shifted |= set(moved)
         entries = [entry for entry in data['placeables'] if entry['model'] == name]
         require(len(entries) == 1 and entries[0]['row'] == row, f'{name} is not in the catalog at row {row}: the table and the catalog disagree (envkit packed)')
         require(entries[0].get('pack', args.pack) == args.pack, f'{name} is in {entries[0].get("pack")} in the catalog, not {args.pack}: name its pack with --pack')
@@ -279,10 +281,19 @@ def command_withdraw(args):
     # A names file that still lists a withdrawn blueprint fails its kit's tests (tilekit.test_names): said here, changed by hand.
     listed = sorted({path.relative_to(repo).as_posix() for path in repo.glob('docs/tilesets/*/names.json') for name in args.model
                      if f'"resref": "{name}"' in path.read_text(encoding='utf-8-sig')})
-    table.write_bytes(written); catalog.save(record, catalog.checked(data))
-    for path in gone:
-        path.unlink()
-    print(json.dumps({'withdrawn': taken, 'removed': [path.name for path in gone], 'publishedAt': f'{args.base} ' + dated.stdout.decode(errors='replace').strip(),
+    # A moved row of another game set: `command_blueprints` writes this set's blueprints only, so its blueprint is given its new row here.
+    foreign = {repo / entry.get('pack', args.pack) / f'{entry["blueprint"]}.utp': entry['row'] for entry in data['placeables']
+               if entry['model'] in shifted and entry['model'] not in models and entry.get('blueprint')}
+    lost = sorted(path.relative_to(repo).as_posix() for path in foreign if not path.is_file())
+    require(not lost, 'The blueprints of these moved rows are missing, so they could not be given their new rows: ' + ', '.join(lost))
+    with tempfile.TemporaryDirectory() as scratch:
+        read, write = _gff(scratch) if foreign else (None, None); again = {path: read(path) for path in foreign}  # all read before the first write
+        table.write_bytes(written); catalog.save(record, catalog.checked(data))
+        for path in gone:
+            path.unlink()
+        for path, document in again.items():
+            document['Appearance']['value'] = foreign[path]; write(document, path)
+    print(json.dumps({'withdrawn': taken, 'removed': [path.name for path in gone], 'rowsRewritten': sorted(path.name for path in foreign), 'publishedAt': f'{args.base} ' + dated.stdout.decode(errors='replace').strip(),
                       'stillListedIn': listed}), flush=True)
     try:
         command_blueprints(args)  # the moved rows' blueprints name their old rows until this has run
@@ -355,9 +366,11 @@ def command_packed(args):
     require(pack.is_dir() and table.is_file() and record.is_file(), 'The pack, the table or the additions catalog is missing')
     data, _, origin = _catalogued(args)
     with tempfile.TemporaryDirectory() as scratch:
-        read, _ = _gff(scratch); shelf = repo / args.palette_pack / blueprints.PALETTE
+        read, _ = _gff(scratch); shelf = repo / args.palette_pack / blueprints.PALETTE; listed = shelf.is_file()
         wrong = packed(models, origin['source'], table.read_bytes().decode('cp1252'), data, pack, read=read,
-                       palette=blueprints.listing(read(shelf)) if shelf.is_file() else None, built=args.built, home=lambda path: _home(args, path))
+                       palette=blueprints.listing(read(shelf)) if listed else None, built=args.built, home=lambda path: _home(args, path))
+    if not listed:  # no palette read is no palette checked: never a pass
+        wrong.append(f'the standard palette is not at {shelf.relative_to(repo).as_posix()}, so no place in it was checked (--palette-pack)')
     placed = sum(1 for model in models.values() if model.get('placeable'))
     print(json.dumps({'models': placed, 'problems': wrong}, indent=1), flush=True)
     require(not wrong, f'{len(wrong)} things are wrong with the packed props of {Path(args.models).name}')

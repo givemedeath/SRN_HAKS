@@ -363,7 +363,8 @@ builds and verifies the packs and runs none of them.
 `packed` checks what the repository holds of the set against itself: each prop's row and label, its catalog entry,
 its model and blueprint, the row, name and category the blueprint states, its place in the palette, catalog entries
 and pack files left over from a prop no longer in the set, and with `--built` every shipped file against its latest
-conversion. It writes nothing and fails where anything is wrong.
+conversion. It writes nothing and fails where anything is wrong, and also where the standard palette is not in
+`--palette-pack`, since no place in it could be checked.
 
 A prop that has not been published can be taken back:
 
@@ -376,7 +377,9 @@ entry and its files go, and the blueprints and the palette are written again. A 
 is refused, and so is one before it: a placed object names its row by number, so a published row never moves. The
 result names the base commit the published table was read from, and any tileset names file that still lists the
 blueprint (`stillListedIn`): take it out of that list by hand and run `tilekit merge` again. If the blueprints
-cannot be written at the end, the command says so; `envkit blueprints` finishes it.
+cannot be written at the end, the command says so; `envkit blueprints` finishes it. A moved row that belongs to
+another game set has its blueprint's row rewritten in place (`rowsRewritten`); a missing blueprint there refuses the
+withdrawal before anything is written.
 
 `placeables` writes a prop's light into its row only as `envkit game` measured it from the model (the report's
 `lightAt`): a light moved in the game set since, or given to a prop converted before it had one, is refused until

@@ -220,6 +220,35 @@ class WithdrawTests(unittest.TestCase):
             with mock.patch.object(additions, '_run', return_value=gone), self.assertRaisesRegex(ValueError, 'published table could not be read at origin/main'):
                 self.given('a', 'b_x'); additions.command_withdraw(argparse.Namespace(**{**vars(args), 'model': ['ek_c']}))
 
+    def test_a_moved_row_of_another_set_has_its_blueprint_given_the_new_row(self):
+        with tempfile.TemporaryDirectory() as folder:
+            repo, pack = self.scratch(folder); (repo / 'game').mkdir(); (repo / 'shelf').mkdir(); self.given('a')  # ek_c is another set's, and not yet published
+            args = argparse.Namespace(models=str(repo / 'sets' / 'shop.json'), repo=str(repo), pack='props', table='tables/placeables.2da', catalog='docs/catalog.json',
+                                      palette_pack='shelf', game=str(repo / 'game'), base='origin/main', model=['ek_b'])
+            shown = mock.Mock(returncode=0, stdout=TABLE.encode('cp1252'), stderr=b''); wrote = []
+            gff = (lambda path: {'Appearance': {'value': 10}, 'Tag': {'value': Path(path).stem}}, lambda document, path: wrote.append((Path(path).name, document)))
+            patched = lambda: (mock.patch.object(additions, '_run', return_value=shown), mock.patch.object(additions, '_gff', return_value=gff), mock.patch.object(additions, 'command_blueprints'))
+            (pack / 'ek_c.utp').rename(pack / 'kept.utp'); one, two, three = patched()
+            with one, two, three, self.assertRaisesRegex(ValueError, "blueprints of these moved rows are missing.*props/ek_c.utp"):
+                additions.command_withdraw(args)
+            self.assertTrue((pack / 'ek_b.mdl').is_file()); (pack / 'kept.utp').rename(pack / 'ek_c.utp'); one, two, three = patched()  # refused before anything was written
+            with one, two, three, contextlib.redirect_stdout(io.StringIO()) as said:
+                additions.command_withdraw(args)
+            self.assertEqual(wrote, [('ek_c.utp', {'Appearance': {'value': 9}, 'Tag': {'value': 'ek_c'}})])
+            self.assertEqual(json.loads(said.getvalue())['rowsRewritten'], ['ek_c.utp'])
+
+    def test_a_palette_that_is_not_there_is_a_problem_and_never_a_pass(self):
+        with tempfile.TemporaryDirectory() as folder:
+            repo, pack = self.scratch(folder); self.given('a', 'b', 'c'); data = catalog.load(repo / 'docs' / 'catalog.json')
+            for stray in ('ek_b_x.mdl', 'ek_b_x_n.dds', 'ek_bb.mdl'):
+                (pack / stray).unlink()
+            rows = {'ek_a': 8, 'ek_b': 9, 'ek_c': 10}
+            read = lambda path: {'Appearance': {'value': rows[Path(path).stem]}, 'TemplateResRef': {'value': Path(path).stem}, 'PaletteID': {'value': 215}}
+            args = argparse.Namespace(models=str(repo / 'sets' / 'shop.json'), repo=str(repo), pack='props', table='tables/placeables.2da', catalog='docs/catalog.json', palette_pack='shelf', built=None)
+            with mock.patch.object(additions, '_gff', return_value=(read, None)), mock.patch.object(additions, '_catalogued', return_value=(data, None, {'source': 'sets/shop.json'})),                     contextlib.redirect_stdout(io.StringIO()) as said, self.assertRaisesRegex(ValueError, '1 things are wrong'):
+                additions.command_packed(args)
+            self.assertEqual(json.loads(said.getvalue())['problems'], ["the standard palette is not at shelf/placeablepalstd.itp, so no place in it was checked (--palette-pack)"])
+
     def test_what_the_repository_holds_of_a_set_is_checked_against_itself(self):
         with tempfile.TemporaryDirectory() as folder:
             repo, pack = self.scratch(folder); self.given('a', 'b', 'c')
