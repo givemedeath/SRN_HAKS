@@ -64,6 +64,10 @@ KICK_TIMES = {'fire_smg': (.1, .3, .47, .63, .8, .93), **{code: spec['kicks'] fo
 AUTO_STEMS = {stem: tuple([*(pilot.AUTO if stem == 'fire_rfl' else ()),
                            *(code for code, spec in SINGLE_BURSTS.items() if pilot.CLIPS[spec['source']] == stem)])
               for stem in {'fire_rfl', *(pilot.CLIPS[spec['source']] for spec in SINGLE_BURSTS.values())}}
+# Clips a gun part plays beyond its own stem's, by model name. SR_NWN's stocked SMGs (Uzi IV, HK-227X) are base 6 on
+# the AK-98's parts 15/15/15, so the AK top part also carries the SMG single, burst and ten-round clips SR maps for
+# them (EA23 sitting r1, 2026-12-03). Checked by `firearm_clip_coverage.py`.
+EXTRA_CLIPS = {'wbwxh_t_015': ('fire_smgs', 'fire_smgb', 'fire_smgt')}
 # Dual fire: (clip stem, right-hand kicks, left-hand kicks) per dual clip. Each gun is its own model, so each fires on
 # its own hand's kicks. Dual clips are shared by Fit and Large, so they have no `l` slots.
 DUAL = {'fire_pst': (('fire_dpst', (.5,), (.73,)), ('fire_dpstb', *pilot.BURSTS['fire_dpstb']['kicks'])),
@@ -320,14 +324,15 @@ def tumbling_sheet(source, target):
     out.save(target)
 
 
-def effect_clips(stem, left=False):
+def effect_clips(stem, left=False, root=None):
     """(clip stem, detonate times, slots) for each clip a gun with effects plays.
 
     `left` is 'left' or 'right' for a dual stand-in, which plays only its stem's dual clips (`DUAL`), on that hand's
-    kicks."""
+    kicks. `root`, the gun's model name, adds its `EXTRA_CLIPS`."""
     if left:
         return [(code, kicks if left == 'left' else right, list(pilot.SLOTS)) for code, right, kicks in DUAL[stem]]
-    clips = [(each, KICK_TIMES.get(each, (SHOT_TIME,)), slots()) for each in (stem, *AUTO_STEMS.get(stem, ()))]
+    codes = (stem, *AUTO_STEMS.get(stem, ()), *EXTRA_CLIPS.get(root, ()))
+    clips = [(each, KICK_TIMES.get(each, (SHOT_TIME,)), slots()) for each in codes]
     clips += [(code, kicks, list(pilot.SLOTS)) for code, kicks, _ in DUAL.get(stem, ())]
     return clips
 
@@ -356,7 +361,7 @@ def tagged_gun(text, stem, names, quiet=False, burst_time=BURST_TIME, effects=No
     if names == 'stock':
         timed = [(name, times) for name in STOCK_CLIPS]
     else:
-        plan = effect_clips(stem, left) if effects else [(stem, times, slots())]
+        plan = effect_clips(stem, left, root) if effects else [(stem, times, slots())]
         timed = [(f'{each}_{slot}', at) for each, at, where in plan for slot in where]
     listing = ''.join(EMITTER_CLIP_NODE.format(name=name, root=root) for name in listed)
     clips = ''.join(CLIP.format(clip=name, root=root, event=''.join(f'  event {t} detonate\n' for t in at), nodes=listing)
@@ -381,7 +386,7 @@ def refreshed_gun(text, stem):
         raise ValueError(f'{root} has no {stem}_hm clip to copy')
     template = re.sub(r'(?m)^  event \S+ detonate\n', '', template[0])
     added = []
-    for code, times, where in effect_clips(stem):
+    for code, times, where in effect_clips(stem, root=root):
         for slot in where:
             name = f'{code}_{slot}'
             events = ''.join(f'  event {t} detonate\n' for t in times)

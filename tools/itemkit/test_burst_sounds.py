@@ -49,6 +49,36 @@ class BurstSounds(unittest.TestCase):
         with unittest.mock.patch.object(sounds.np.random, 'default_rng', Lowest):
             self.assertGreater(len(sounds.burst(shot, rate, sounds.rounds('fire_rflt'), 0)), len(shot))
 
+    def test_every_shipped_burst_has_one_onset_per_round_with_deep_dips(self):
+        report = sounds.envelope_report()
+        for name, found in report.items():
+            self.assertTrue(found['ok'], (name, found))
+        self.assertEqual(sounds.main(['--envelope']), 0)
+
+    def test_rounds_that_run_together_fail_the_envelope_check(self):
+        rate = 22050
+        rng = np.random.default_rng(0)
+        times = sounds.rounds('fire_smgb')
+        # Three loud noise bursts that overlap with no gap: one long shot.
+        run = rng.uniform(-.9, .9, int((times[-1] + .2) * rate))
+        found = sounds.separation(run, rate, until=times[-1] + sounds.REFRACTORY)
+        self.assertNotEqual(len(found['onsets']), len(times))
+        gated = run.copy()
+        for time in times:
+            gated[int((time + .035) * rate):int((time + .0625) * rate)] = 0.
+        found = sounds.separation(gated, rate, until=times[-1] + sounds.REFRACTORY)
+        self.assertEqual(len(found['onsets']), 3)
+        self.assertTrue(all(depth >= sounds.DIP for depth in found['depths']))
+
+    def test_a_round_fades_to_silence_before_the_next(self):
+        shot, rate = sounds.read(sounds.PACK / 'fire_aslt_rifle.wav')
+        times = sounds.rounds('fire_rflb')
+        mix = sounds.burst(shot, rate, times, 0)
+        start = sounds.onset(shot)
+        for time in times[1:]:
+            silent = mix[start + int((time - .8 * sounds.GAP * .08) * rate):start + int(time * rate) - 2]
+            self.assertLess(np.abs(silent).max(), 1. / 128., time)
+
     def test_a_silent_shot_is_named_not_an_index_error(self):
         with self.assertRaisesRegex(ValueError, 'silent'):
             sounds.burst(np.zeros(100), 22050, [0., .06], 0)

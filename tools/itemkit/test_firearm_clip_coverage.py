@@ -1,0 +1,69 @@
+import unittest
+
+from tools.itemkit import firearm_clip_coverage as coverage
+from tools.itemkit import firearm_fx_pilot as fx
+
+
+def gun(root, clips, emitters=True):
+    """A decompiled gun: an emitter node (unless not `emitters`) and {clip name: detonate times}."""
+    text = f'newmodel {root}\nbeginmodelgeom {root}\nnode dummy {root}\n  parent NULL\nendnode\n'
+    if emitters:
+        text += f'node emitter srn_flash01\n  parent {root}\nendnode\n'
+    text += f'endmodelgeom {root}\n'
+    for name, times in clips.items():
+        events = ''.join(f'  event {t} detonate\n' for t in times)
+        text += f'newanim {name} {root}\n  length 1\n{events}  node dummy {root}\n  endnode\ndoneanim {name} {root}\n'
+    return text + f'donemodel {root}\n'
+
+
+def full(codes):
+    return {f'{code}_{slot}': coverage.expected_times(code) for code in codes for slot in fx.slots()}
+
+
+class Coverage(unittest.TestCase):
+    def setUp(self):
+        codes = [code for codes in coverage.SR_CLASS_CLIPS.values() for code in codes]
+        self.body = {f'{code}_{slot}' for code in codes for slot in fx.slots()}
+        self.guns = {name: gun(name[:-4], {}, emitters=False)
+                     for name in ('wbwxh_b_015.mdl', 'wbwxh_m_015.mdl', 'wbwsl_m_011.mdl', 'wbwsl_t_011.mdl')}
+        self.guns['wbwsl_b_051.mdl'] = gun('wbwsl_b_051', full(coverage.SR_CLASS_CLIPS['pistol']))
+
+    def rows(self, report, item):
+        return {row['clip']: row for row in report['rows'] if row['item'] == item and row['status'] != 'no emitters'}
+
+    def test_rifle_clips_alone_leave_the_base_6_smgs_red(self):
+        self.guns['wbwxh_t_015.mdl'] = gun('wbwxh_t_015', full(coverage.SR_CLASS_CLIPS['rifle']))
+        report = coverage.check(self.guns, self.body)
+        self.assertFalse(report['ok'])
+        self.assertTrue(all(row['ok'] for row in self.rows(report, 'AK-97').values()))
+        uzi = self.rows(report, 'Uzi IV')
+        self.assertEqual(set(uzi), {'fire_smgs', 'fire_smgb', 'fire_smgt'})
+        self.assertTrue(all(not row['ok'] and row['status'].startswith('missing') for row in uzi.values()))
+
+    def test_the_smg_clips_make_it_green(self):
+        codes = [*coverage.SR_CLASS_CLIPS['rifle'], *coverage.SR_CLASS_CLIPS['stockedSmg']]
+        self.guns['wbwxh_t_015.mdl'] = gun('wbwxh_t_015', full(codes))
+        self.assertTrue(coverage.check(self.guns, self.body)['ok'])
+
+    def test_wrong_detonate_count_is_red(self):
+        clips = full([*coverage.SR_CLASS_CLIPS['rifle'], *coverage.SR_CLASS_CLIPS['stockedSmg']])
+        clips['fire_smgt_hm'] = (.5,)
+        self.guns['wbwxh_t_015.mdl'] = gun('wbwxh_t_015', clips)
+        report = coverage.check(self.guns, self.body)
+        self.assertFalse(report['ok'])
+        self.assertIn('wrong detonate times', self.rows(report, 'HK-227X')['fire_smgt']['status'])
+
+    def test_refreshed_gun_supplies_what_the_check_wants(self):
+        text = gun('wbwxh_t_015', full(coverage.SR_CLASS_CLIPS['rifle']))
+        refreshed, added = fx.refreshed_gun(text, 'fire_rfl')
+        self.assertEqual(len([name for name in added if name.startswith('fire_smg')]), 45)
+        self.guns['wbwxh_t_015.mdl'] = refreshed
+        self.assertTrue(coverage.check(self.guns, self.body)['ok'])
+
+    def test_parts_follow_the_base_item(self):
+        self.assertEqual(coverage.part_names(6, (15, 15, 15)), ['wbwxh_b_015.mdl', 'wbwxh_m_015.mdl', 'wbwxh_t_015.mdl'])
+        self.assertEqual(coverage.part_names(61, (51, 11, 11)), ['wbwsl_b_051.mdl', 'wbwsl_m_011.mdl', 'wbwsl_t_011.mdl'])
+
+
+if __name__ == '__main__':
+    unittest.main()
