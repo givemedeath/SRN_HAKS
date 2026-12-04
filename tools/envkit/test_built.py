@@ -39,10 +39,12 @@ class BuiltTest(unittest.TestCase):
     def test_panel_stands_upright_with_its_picture_on_its_front(self):
         vertices, normals, uvs, faces = built.mesh(PANEL)
         self.assertTrue(np.allclose(vertices.min(0), [-2.0, -0.05, 0.0]) and np.allclose(vertices.max(0), [2.0, 0.05, 1.0]))
-        rows = built.bands(PANEL); front = normals[:, 1] < -0.5
+        rows = built.bands(PANEL); front = normals[:, 1] > 0.5  # the kit's front is +y
         self.assertTrue((uvs[front, 1] * built.SIZE >= rows['front'][0]).all() and (uvs[front, 1] * built.SIZE <= rows['front'][1]).all())
         self.assertTrue((uvs[~front, 1] * built.SIZE >= rows['plain'][0]).all())
         self.assertEqual(len(faces), 10)
+        left = vertices[front][np.argmin(uvs[front, 0])]
+        self.assertGreater(left[0], 0)  # the picture's left is on the left of someone facing the front, who looks towards -y
 
     def test_bands_share_the_maps_by_width(self):
         rows = built.bands(SLAB)

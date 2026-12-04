@@ -8,7 +8,8 @@ So the box is built exact, and its reference picture is its paint: each face the
 it (`rectify`) from the four corners a set file states, and the faces it hides take a plain, blurred version of the
 front.
 
-Measures are in metres in the game's frame: x along the prop, y from its front (-) to its back (+), z up. Corners are
+Measures are in metres in the game's frame: x along the prop, y from its back (-) to its front (+), z up. The kit's
+front is +y (`convert.TO_GAME`): the first panel was built facing -y, and the client's front view showed its blank back. Corners are
 fractions of the picture, (0, 0) its top left, so they hold for a reference at any size."""
 import hashlib
 import json
@@ -110,7 +111,8 @@ def mesh(spec):
     span = min(depth / length, 1.0)  # an end takes as much of the plain band as it is deep
     for x, side in ((x0, -1), (x1, 1)):
         made.fan([(x, y, z) for y, z in outline], [((y + depth / 2) / depth * span, v('plain', 1 - z / height)) for y, z in outline], (side, 0, 0))
-    return made.arrays()
+    vertices, normals, uvs, faces = made.arrays()  # laid out above with the front at -y; turned half round to the kit's front
+    return vertices * [-1.0, -1.0, 1.0], normals * [-1.0, -1.0, 1.0], uvs, faces
 
 
 def _blurred(picture, radius):
