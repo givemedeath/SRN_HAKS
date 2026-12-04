@@ -218,8 +218,8 @@ def run(client, local, jobs, references, output, run, *, seed=101, prefix='', fi
     require(jobs and not twice, 'Each prop is named once in a run: ' + ', '.join(twice))
     few = [f'{name}:{triangles}' for name, triangles in jobs if not 200 <= triangles <= 100000 or (fine and triangles < FINE_TRIANGLES)]
     require(not few, f'A prop is cut to 200-100000 triangles, and to {FINE_TRIANGLES} or more on the fine grid: ' + ', '.join(few))
-    absent = [key for key in ('comfyInput', 'comfyOutput') if not local.get(key)]
-    require(not absent, 'The bindings name the ComfyUI folders: ' + ', '.join(absent) + ' missing')
+    absent = [key for key in ('comfyInput', 'comfyOutput') if not local.get(key) or not Path(local[key]).is_dir()]
+    require(not absent, 'The bindings name the ComfyUI input and output folders as they are on this machine; missing or no folder: ' + ', '.join(absent))
     folders = {name: Path(output) / f'{prefix}{name}-{run}' for name, _ in jobs}
     pictures = {name: chosen(references, name) for name, _ in jobs if not folders[name].exists()}  # every reference still needed, found before the first job is sent
     for name, triangles in jobs:

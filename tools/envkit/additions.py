@@ -269,8 +269,9 @@ def command_withdraw(args):
     require(shown.returncode == 0, f'The published table could not be read at {args.base}: ' + shown.stderr.decode(errors='replace')[-300:])
     dated = _run(['git', '-C', repo, 'log', '-1', '--format=%h %cs', args.base])  # which table "published" was read from: a base not fetched lately is an old one
     published = shown.stdout.decode('cp1252'); text = table.read_bytes().decode('cp1252'); data = catalog.load(record); taken = {}; shifted = set()
+    first = placeables.rows(text)  # told as the table had them: a second model's row has moved by the time it is taken out
     for name in args.model:
-        text, row, moved = placeables.withdraw(text, name, published); taken[name] = row; shifted |= set(moved)
+        text, row, moved = placeables.withdraw(text, name, published); taken[name] = first[name]; shifted |= set(moved)
         entries = [entry for entry in data['placeables'] if entry['model'] == name]
         require(len(entries) == 1 and entries[0]['row'] == row, f'{name} is not in the catalog at row {row}: the table and the catalog disagree (envkit packed)')
         require(entries[0].get('pack', args.pack) == args.pack, f'{name} is in {entries[0].get("pack")} in the catalog, not {args.pack}: name its pack with --pack')
@@ -287,12 +288,21 @@ def command_withdraw(args):
     lost = sorted(path.relative_to(repo).as_posix() for path in foreign if not path.is_file())
     require(not lost, 'The blueprints of these moved rows are missing, so they could not be given their new rows: ' + ', '.join(lost))
     with tempfile.TemporaryDirectory() as scratch:
-        read, write = _gff(scratch) if foreign else (None, None); again = {path: read(path) for path in foreign}  # all read before the first write
+        read, write = _gff(scratch) if foreign else (None, None); again = {}
+        for path, row in foreign.items():  # all read and given their rows before the first write
+            document = read(path); require(isinstance(document.get('Appearance'), dict), f'{path.name} states no row (Appearance), so it could not be given its new one')
+            document['Appearance']['value'] = row; again[path] = document
         table.write_bytes(written); catalog.save(record, data)
         for path in gone:
             path.unlink()
-        for path, document in again.items():
-            document['Appearance']['value'] = foreign[path]; write(document, path)
+        done = []
+        try:
+            for path, document in again.items():
+                write(document, path); done.append(path)
+        except Exception as failure:  # said with what finishes the job, as for this set's blueprints below
+            left = ', '.join(sorted(path.relative_to(repo).as_posix() for path in again if path not in done))
+            raise ValueError(f'The props are withdrawn, but these blueprints of other game sets still state their old rows ({failure}): {left}. '
+                             'Run `envkit blueprints` with the game set of each, and with this one') from failure
     print(json.dumps({'withdrawn': taken, 'removed': [path.name for path in gone], 'rowsRewritten': sorted(path.name for path in foreign), 'publishedAt': f'{args.base} ' + dated.stdout.decode(errors='replace').strip(),
                       'stillListedIn': listed}), flush=True)
     try:

@@ -237,6 +237,35 @@ class WithdrawTests(unittest.TestCase):
             self.assertEqual(wrote, [('ek_c.utp', {'Appearance': {'value': 9}, 'Tag': {'value': 'ek_c'}})])
             self.assertEqual(json.loads(said.getvalue())['rowsRewritten'], ['ek_c.utp'])
 
+    def test_several_are_told_by_the_rows_they_had_and_a_blueprint_not_rewritten_is_said(self):
+        with tempfile.TemporaryDirectory() as folder:
+            repo, pack = self.scratch(folder); (repo / 'game').mkdir(); (repo / 'shelf').mkdir(); self.given('b_x')  # none of the three is this set's any more
+            args = argparse.Namespace(models=str(repo / 'sets' / 'shop.json'), repo=str(repo), pack='props', table='tables/placeables.2da', catalog='docs/catalog.json',
+                                      palette_pack='shelf', game=str(repo / 'game'), base='origin/main', model=['ek_a'])
+            shown = mock.Mock(returncode=0, stdout=TABLE.encode('cp1252'), stderr=b'')
+
+            def write(document, path):
+                if Path(path).name == 'ek_c.utp':
+                    raise ValueError('ek_c.utp could not be written')
+            gff = (lambda path: {'Appearance': {'value': 0}}, write); bare = (lambda path: {'Tag': {'value': 'x'}}, write)
+            with mock.patch.object(additions, '_run', return_value=shown), mock.patch.object(additions, '_gff', return_value=bare), mock.patch.object(additions, 'command_blueprints'), \
+                    self.assertRaisesRegex(ValueError, 'ek_b.utp states no row'):
+                additions.command_withdraw(args)
+            self.assertTrue((pack / 'ek_a.mdl').is_file())  # found before anything was written
+            with mock.patch.object(additions, '_run', return_value=shown), mock.patch.object(additions, '_gff', return_value=gff), mock.patch.object(additions, 'command_blueprints') as again, \
+                    self.assertRaisesRegex(ValueError, 'withdrawn, but these blueprints of other game sets still state their old rows \\(ek_c.utp could not be written\\): props/ek_c.utp\\. Run `envkit blueprints`'):
+                additions.command_withdraw(args)
+            again.assert_not_called(); self.assertFalse((pack / 'ek_a.mdl').exists())
+            (repo / 'tables' / 'placeables.2da').write_bytes(self.text.encode('cp1252'))
+            catalog.save(repo / 'docs' / 'catalog.json', {**catalog.load(repo / 'docs' / 'catalog.json'), 'placeables': [
+                {**entry, 'model': f'ek_{letter}', 'row': row, 'blueprint': f'ek_{letter}', 'label': f'[envkit]Shop, {letter.upper()}'}
+                for entry in catalog.load(repo / 'docs' / 'catalog.json')['placeables'][:1] for letter, row in (('a', 8), ('b', 9), ('c', 10))]})
+            (pack / 'ek_a.mdl').write_bytes(b''); both = argparse.Namespace(**{**vars(args), 'model': ['ek_a', 'ek_b']})
+            with mock.patch.object(additions, '_run', return_value=shown), mock.patch.object(additions, '_gff', return_value=(gff[0], lambda document, path: None)), \
+                    mock.patch.object(additions, 'command_blueprints'), contextlib.redirect_stdout(io.StringIO()) as said:
+                additions.command_withdraw(both)
+            self.assertEqual(json.loads(said.getvalue())['withdrawn'], {'ek_a': 8, 'ek_b': 9})  # not 8 and 8
+
     def test_a_palette_that_is_not_there_is_a_problem_and_never_a_pass(self):
         with tempfile.TemporaryDirectory() as folder:
             repo, pack = self.scratch(folder); self.given('a', 'b', 'c'); data = catalog.load(repo / 'docs' / 'catalog.json')

@@ -206,7 +206,7 @@ class RunTests(unittest.TestCase):
             output.mkdir(parents=True)
             return {'state': 'complete', 'walls': {'faces': 2990, 'pieces': 2, 'warnings': ['2 separate pieces']}, 'cutOut': {'warnings': ['a pale part']}}
         jobs = [('keg', 12000), ('stool', 12000), ('stool-high', 15000)]; self.busy = False
-        bound = {'comfyInput': 'in', 'comfyOutput': 'out'}
+        bound = {'comfyInput': str(self.root), 'comfyOutput': str(self.references)}
         run = lambda **said: local.run('client', bound, jobs, self.references, self.root / 'local', 'l1', prefix='hs-', say=lines.append, **said)
         with mock.patch.object(local, 'make', make):
             with self.assertRaisesRegex(ValueError, 'ComfyUI refused the job'):  # the first failure stops the run
@@ -223,8 +223,9 @@ class RunTests(unittest.TestCase):
             self.assertEqual(run(keep_going=True, fine=True, seed=7), ['stool'])
             self.assertEqual(json.loads(lines[0])['differs'], {'triangles': [3000, 12000], 'remesh': [local.REMESH, local.REMESH_FINE]})
             (self.references / 'keg-s202-b0.png').unlink()
-            with self.assertRaisesRegex(ValueError, 'bindings name the ComfyUI folders: comfyOutput missing'):  # before the first job, not after it
-                local.run('client', {'comfyInput': 'in'}, jobs, self.references, self.root / 'local', 'l1', prefix='hs-', say=lines.append)
+            for wrong, said in (({'comfyInput': str(self.root)}, 'comfyOutput'), ({**bound, 'comfyInput': str(self.root / 'moved')}, 'comfyInput')):
+                with self.assertRaisesRegex(ValueError, f'missing or no folder: {said}$'):  # before the first job, not after it
+                    local.run('client', wrong, jobs, self.references, self.root / 'local', 'l1', prefix='hs-', say=lines.append)
             self.busy = True; (self.root / 'local' / 'hs-stool-high-l1').rmdir(); calls.clear()
             with self.assertRaisesRegex(ValueError, 'ComfyUI is busy'):  # a busy server stops the run whatever is asked: nothing after it would be sent
                 run(keep_going=True)
