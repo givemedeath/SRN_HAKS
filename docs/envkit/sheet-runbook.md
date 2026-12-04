@@ -497,6 +497,11 @@ spacing alone: `envkit onboard layout --set <set file>` writes it again as the k
   counts `pieces` and warns of more than one. The cause was the cut-out: specks of background left at the picture's
   border and in the prop's shadow, each made into a sheet beside the prop. `local.matte` now drops islands under 1% of
   the largest (`local.SPECK`). A model with scraps is made again from the same reference, not repaired.
+- **A locally generated prop has white streaks along its legs, rungs or edges** (Happenstance's stools, upholstered
+  chair and coffee table, 2026-12-04). The cut-out kept the background seen through the prop, which the fill from the
+  border cannot reach, and the one pale pixel of its edge; both were baked on. `local.matte` now cuts out flat,
+  background-coloured openings (`local.openings`) and the edge pixel. Look at the cut-out (`local.matte`) on a colour
+  before a job when a prop has openings; made again, not repaired.
 - **Part of the picture is smudged, or has a mesh printed on it, while the rest is crisp** (the power station: a
   warning sign crisp below the height of the fence's razor wire and smudged above it; user, 2026-11-17: "most of the
   texture is crisp and only some parts look smeared. Are those detectable and repairable in a systematic way?"). The

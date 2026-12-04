@@ -132,8 +132,20 @@ class MatteTests(unittest.TestCase):
         source = self.root / 'specks.png'; Image.fromarray(picture).save(source)
         with Image.open(local.matte(source, self.root / 'specks-out.png')) as cut:
             alpha = np.asarray(cut.getchannel('A')) > 0
-        self.assertEqual(int(alpha.sum()), 80 * 80 + 30 * 30)
+        self.assertEqual(int(alpha.sum()), 78 * 78 + 28 * 28)  # each part less the one pixel of its edge
         self.assertTrue(local.subject(Image.fromarray(picture))[0, 31])  # the plain subject still has them, as the built props' guard needs
+
+    def test_background_seen_through_the_prop_is_cut_out_and_white_on_the_prop_is_kept(self):
+        import numpy as np
+        from PIL import Image
+        picture = np.full((300, 300, 3), 250, np.uint8); picture[50:250, 50:250] = (90, 60, 40)
+        picture[80:140, 80:140] = 250  # an opening: the background, flat
+        noise = np.random.default_rng(1).integers(-12, 6, (60, 60, 1)); picture[160:220, 160:220] = np.clip(246 + noise, 0, 255)  # a pale label, uneven
+        source = self.root / 'holes.png'; Image.fromarray(picture).save(source)
+        with Image.open(local.matte(source, self.root / 'holes-out.png')) as cut:
+            alpha = np.asarray(cut.getchannel('A')) > 0
+        self.assertFalse(alpha[85:135, 85:135].any()); self.assertTrue(alpha[160:220, 160:220].all())
+        self.assertTrue(local.subject(Image.fromarray(picture))[100, 100])
 
     def test_an_image_with_no_plain_background_is_refused(self):
         from PIL import Image

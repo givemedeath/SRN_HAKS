@@ -54,11 +54,39 @@ def islands(kept, share=SPECK):
     return (sizes >= share * sizes.max())[labels] & kept
 
 
+OPENING, FLAT, CLOSE = 400, 2.5, 8  # an opening: this many pixels or more, this even, and this close to the background colour
+
+
+def openings(image, kept, tolerance=18):
+    """Where `kept` is really the background seen through the prop (between a stool's legs, through a chair's back): a
+    boolean array. The fill from the border cannot reach those, and the generator bakes them onto the prop as white
+    streaks along its legs (Happenstance's stools, chairs and coffee table, 2026-12-04). An opening is told from white
+    on the prop itself by being flat: on sixteen references the openings varied by under 2.0 a channel and stood within
+    6 of the corner colour, while highlights on metal and pale paint varied by 2.7 and more."""
+    import numpy as np
+    from scipy import ndimage
+    pixels = np.asarray(image.convert('RGB')).astype(int); corner = pixels[0, 0]
+    labels, count = ndimage.label((np.abs(pixels - corner).max(axis=2) <= tolerance) & kept)
+    found = np.zeros(kept.shape, bool)
+    for index, area in enumerate(ndimage.find_objects(labels), 1):
+        region = labels[area] == index
+        if region.sum() < OPENING:
+            continue
+        inside = pixels[area][region]
+        if inside.std(axis=0).mean() <= FLAT and np.abs(inside - corner).max(axis=1).mean() <= CLOSE:
+            found[area] |= region
+    return found
+
+
 def matte(source, target, tolerance=18):
-    """Write `source` with its plain background made transparent (`subject`, less its specks: `islands`)."""
+    """Write `source` with its plain background made transparent: `subject`, less the background seen through it
+    (`openings`), less its specks (`islands`), less the one pixel of its edge, which is half background on every drawn
+    reference and is baked on as a pale line."""
     import numpy as np
     from PIL import Image
-    image = Image.open(source).convert('RGB'); kept = islands(subject(image, tolerance))
+    from scipy import ndimage
+    image = Image.open(source).convert('RGB'); kept = subject(image, tolerance)
+    kept = ndimage.binary_erosion(islands(kept & ~openings(image, kept, tolerance)), structure=np.ones((3, 3), bool))
     covered = float(kept.mean())
     require(0.03 < covered < 0.97, f'The matte kept {covered:.0%} of the image; the background is not plain or the subject fills the frame')
     image.putalpha(Image.fromarray(kept.astype(np.uint8) * 255, 'L')); target = Path(target); target.parent.mkdir(parents=True, exist_ok=True); image.save(target)
