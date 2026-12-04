@@ -327,7 +327,10 @@ def _sleeve_points(vertices, lines):
         relative = vertices - line['point']
         along = relative @ line['axis']
         off = np.linalg.norm(relative - along[:, None] * line['axis'], axis=1)
-        reach = np.percentile(off[(vertices[:, 2] < line['armpit']) & (off < 0.15)], 95)
+        held = (vertices[:, 2] < line['armpit']) & (off < 0.15)
+        if not held.any():  # no surface near the line: no sleeve to hold apart (review of PR 230, 2026-12-04)
+            continue
+        reach = np.percentile(off[held], 95)
         found |= (vertices[:, 2] < line['armpit']) & (off <= reach)
     return found
 
@@ -1112,16 +1115,7 @@ def weights(weight):
     matrix = np.zeros((weight.shape[1], len(bones)))
     for row, name in zip(weight, names):
         matrix[:, bones.index(name)] += row
-    order = np.argsort(-matrix, axis=1, kind='stable')
-    matrix[np.arange(len(matrix))[:, None], order[:, INFLUENCES:]] = 0.0
-    # a vertex that follows no bone keeps no weight, for the gates to name it: divided, its NaN row took every
-    # bone's column with it (review of PR 230, 2026-12-04)
-    total = matrix.sum(axis=1, keepdims=True)
-    bound = total[:, 0] > 0
-    matrix = np.divide(matrix, total, out=np.zeros_like(matrix), where=total > 0)
-    matrix = np.round(matrix, DECIMALS)
-    top = order[:, 0]
-    matrix[np.flatnonzero(bound), top[bound]] += 1.0 - matrix[bound].sum(axis=1)
+    matrix = limited(matrix)
     used = matrix.max(axis=0) > 0
     return [bone for bone, kept in zip(bones, used) if kept], matrix[:, used]
 
@@ -1602,8 +1596,12 @@ def limited(matrix):
     matrix = np.asarray(matrix, float).copy()
     order = np.argsort(-matrix, axis=1, kind='stable')
     matrix[np.arange(len(matrix))[:, None], order[:, INFLUENCES:]] = 0.0
-    matrix = np.round(matrix / matrix.sum(axis=1, keepdims=True), DECIMALS)
-    matrix[np.arange(len(matrix)), order[:, 0]] += 1.0 - matrix.sum(axis=1)
+    # a vertex that follows no bone keeps no weight, for the gates to name it: divided, its NaN row took every
+    # bone's column with it (review of PR 230, 2026-12-04)
+    total = matrix.sum(axis=1, keepdims=True)
+    bound = total[:, 0] > 0
+    matrix = np.round(np.divide(matrix, total, out=np.zeros_like(matrix), where=total > 0), DECIMALS)
+    matrix[np.flatnonzero(bound), order[bound, 0]] += 1.0 - matrix[bound].sum(axis=1)
     return matrix
 
 
@@ -1781,12 +1779,7 @@ def coat_weights(vertices, bones, matrix, frames):
         riding += front if face == 'front' else 1.0 - front
     kept = np.hstack([kept, np.zeros((len(kept), len(names) - len(bones)))])
     out = out * front[:, None] + kept * (1.0 - front)[:, None]
-    out = out * (1.0 - share * riding)[:, None] + coat * share[:, None]  # the flaps' weights sum to `riding`
-    order = np.argsort(-out, axis=1, kind='stable')
-    out[np.arange(len(out))[:, None], order[:, INFLUENCES:]] = 0.0
-    out /= out.sum(axis=1, keepdims=True)
-    out = np.round(out, DECIMALS)
-    out[np.arange(len(out)), order[:, 0]] += 1.0 - out.sum(axis=1)
+    out = limited(out * (1.0 - share * riding)[:, None] + coat * share[:, None])  # the flaps' weights sum to `riding`
     used = out.max(axis=0) > 0
     return [bone for bone, kept in zip(names, used) if kept], out[:, used]
 
