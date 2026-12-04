@@ -616,10 +616,102 @@ outfit has been seen on the Human male in the client:
 5. Then the female, the other 18 bodies (`cleanmodels variants` makes robe versions; unproven here), the
    `parts_robe` rows with their hide columns, publication with approval.
 
+2026-11-27, the user at step J2: the jacket is **rebuilt in Armorkit**, not run through `tools/robes`
+(offered: Armorkit prepares and tints it and the robe tools' v10 method rigs it). Its budget is **30,000
+triangles** for jackets, coats and robes (user, 2026-12-02; 20,000 before, as the approved workwear pilot). What v10 taught is kept as the method: the A-pose mesh shipped as
+generated, on its own skeleton at the outfit's A-pose joints, weights set in that pose, elbows on the straight
+shoulder-wrist line, a skinned ASCII model (the CLI compiler refuses skin meshes; stock robes ship ASCII).
+
+J1 done: brief `street-casual-jacket`, reference v1 image-1 (v2's wider-arm wording moved the sleeves 5
+degrees and added grey cloth), geometry attempt 1 (Pixal3D, 243 s), export 1 at 173,524 faces as an open
+shell (no `--fill`: a solid would close the open front; solidity 0.011), appearance 1.
+
+J2 to J4 done on the Human male, 2026-11-28: robe-8 (`robe.py`, built `--over srn_parts=3010`) approved by the user in
+the client as "good enough", after rounds on the user's notes: riding high at the neck and shoulders (seated from
+the median shoulder gap), the robe coloured apart from the outfit in reviews, the hem off the thighs, then the hem
+on the legs sitting and crouching. Its weights: sleeves follow the arms and the body the torso (`regions`, `allowed`,
+each bone fading 20 cm past its part); an arm moves the body only from 3 cm outboard of its shoulder joint and under
+the arm; below the waist the front and side panels go to the pelvis and toward the hem to their thigh; vertices still
+inside the outfit at rest are pushed out. Offline over 3010: 2.3% of the jacket inside the outfit standing, 7.0% arms
+up, 4.1% crouching; worst stretch 30 times on short underarm edges, 99.9th percentile 10.9. Next: step J5.
+
+2026-11-29, coat bones (user: "Arent there special robe bones that can be used for this?"). However weighted to the
+torso, pelvis and thighs, the jacket's lower panels went into the Human female's thighs in the game's crouch loop
+(`getlowlp`), where her thighs reach into the outfit's own shirt. SWLOR's open coats (`sw_pt_robe`, robes 009 to 012
+and 236) ride the base game's coat helper bones instead: `coat_root` under rootdummy and a chain of three joints at
+each corner (`coat_fl1`, `coat_fl1a`, `coat_fl2`, likewise fr, bl, br), played by the robe's own supermodel, the base
+game's `a_ba_coat`, `a_fa_coat`, `a_ba2_coat`, `a_da_coat` and the rest (`nwn_base.key`), which hang the flaps with
+gravity crouching and lay them on the lap sitting. A test on robe-f4 and robe-8 in the client draped the hem over the
+thighs crouching. `robe.py` now builds every jacket so: below the waist its weights go to the corner flaps
+(`coat_weights`), the flaps are bound as the coat clips stand (`COAT_IDLE`: bound straight, the long-coat flare of
+the idle stood a short jacket out round the hips), the supermodel is the body's coat model (`coat_model`), and the
+clips the body takes from its own models ahead of the stock one (the Human female's `srn_fa_h0` idles) the robe
+carries itself (`clip_text`). Reviews and the posed fit pose the robe through its own chain (`animated`). The
+animation folder must hold the base game's `*_coat.mdl`, extracted with
+`nwn_resman_extract --root <game> --no-ovr -p _coat -d .tmp/armorkit-phase0/stock`. Nothing of SWLOR's ships.
+
+2026-11-29, coat overlays (user: "We shouldn't be baking animations into the robe parts themselves unless absolutely
+necessary"). Eighteen of the twenty bodies take most of their clips from our own animation models ahead of the stock
+one (`srn_an_dm` 169 of 407, the other races 147, `srn_fa_h0` 2), which a robe's coat chain does not reach: carried in
+each robe, they would be copied into every jacket on every body. Each such model now gets one shared coat overlay
+instead, `<model>_coat` (`srn_fa_h0_coat`, `srn_an_dm_coat`, ... nine in all), parented on the base game's coat model
+the chain ends on: its clips are the model's own body keys and events with the flap keys of the stock coat clip of the
+same name (every custom clip has one, of the same length). A robe names the overlay as its supermodel and carries no
+animations (`coat_supermodels`, `overlay_clip`, `overlay_text`). `python -m tools.armorkit coat-overlays <folder>
+--body-pack srn_body --animations .tmp/armorkit-phase0/stock` writes them all; a robe build also puts its body's
+overlay beside it for the client check. A pack ships each overlay once; they follow the body animations and are
+rewritten whenever those change.
+
+The base game's coat models also carry older copies of many stock body clips: in 59 of the Human female's clips and
+51 of the male's a hand stands 3 to 36 cm from where the body's own clip puts it (talking, drinking, saluting,
+running with a weapon), and a robe played from them leaves the arms. Each coat model therefore gets a stock overlay
+as well, `srn_ba_coat` on `a_ba_coat` and `srn_fa_coat` on `a_fa_coat`, holding every stock clip whose body keys
+differ from the body's (`same_motion`) with the body's keys and the coat clip's flaps; our models' overlays parent
+on it, and a Human male robe names it as its supermodel. Only the front of a jacket rides the flaps (`COAT_FACES`):
+crouching, the stock clips swing the back flaps up and out for a long coat's tails and stood a short jacket's back
+out like a tent. The posed fit also clears the outfit in the female's second idle (`pause2`, her left thigh steps
+forward through the front panel) and in the crouch the client holds (`getlowlp`, the back only).
+
+2026-11-30, the client plays a robe's coat bones only when they are mesh nodes. Written as dummies (robe-f7 to f13)
+the flaps never moved in the client: the front panels stood where the bind put them and the thighs came through
+them crouching, sitting and in the female's `pause2`. Neither the stock spelling (`coat_FL1a`), a body chain through
+`a_fa_coat` nor rest transforms on the overlays changed that; SWLOR's coat robe 236, whose coat bones are hidden
+meshes, did move. `model_text` now writes each coat bone as a hidden one-triangle mesh (`HIDDEN_MESH`, `render 0`)
+spelled as the base game spells it (`nwn_name`), and robe-f14 laid its front panels over the thighs crouching. The
+robe's body bones follow the creature whatever its chain plays, so the arm offsets of the stock coat clips above may
+not show in the client; the stock overlays stay until a client check says otherwise. No body model needs coat keys.
+The faces that stay off the flaps hang from the pelvis, not the thighs: in `pause2` her left side, part on the thigh
+stepping out, tore from the front panel on its flap (robe-f15).
+
+The client also builds a robe's bind with its coat bones unturned, whatever orientation they are written with: bound
+at the stock idle's flare (pause1, the front flaps turned 22° out), her left panel stood up to the belt in `pause2`
+(robe-f14 to f16), where the flap's key and its bind differ most; posed offline with the coat bones' rest unturned,
+the jacket did the same. SWLOR's coat bones rest unturned (`orientation 1 0 0 0`). Coat bones are now bound unturned
+and the overlays key the flaps from the idle (`idle_relative`: A·K·B⁻¹·A⁻¹ per joint, the chain's turn exact, a
+child joint's pivot not), so standing they hold still. Since the stock coat models' own keys are not relative, the
+stock overlays now hold every clip the coat model plays, not only those whose body keys differ (`same_motion`, gone).
+
 The risk is stated plainly: the one robe built here, the trial's workwear, measured a worst stretch of 26.4
 times and 16.7 cm of penetration walking when its review was rerun on fixed code (docs/robes/results.md), and
 was approved in the client all the same. A jacket is shorter than that outfit and has no legs, which is the
 easier case, but nothing about it is proven until step J4.
+
+2026-12-03, step J5 done: the jacket is published as robe 3010 on all 20 bodies (user: "Publish and commit").
+On the user's notes it was rebuilt from geometry submission 2 with the seat's push kept to 2.5 cm, each cuff on
+the arm 2 cm past the wrist, the upper-sleeve bands and the armhole caps tinted as the sleeves (the reach growing
+with jackets past 1.3 times their size), and its girth and length scaled apart so the hem lies at the crotch on
+the Dwarves, the large Orc female and the Trolls (girths to 2.24). The user approved the Human female (robe-f90,
+"Seat looks right"), the Human male (robe-m1, "Male looks right") and the shortened large Human female
+("Looks right"); the other races were checked offline only (gates, hem, seat, cuffs, armhole colour). `publish`
+now ships a robe's ASCII model and the coat overlays once (`--overlays`, written by `coat-overlays` with every
+body's clips), and `wear` colours a robe apart; the published pack was checked in the client on the four Human
+bodies (`wear-robe-1-contrast`, `-realistic`). New robe briefs keep the upper arms and shoulders one channel
+(`brief.plain_arms`, user 2026-12-03).
+
+2026-12-04, step F1 (user interview after PR 230: the built `srn_parts.hak` stood at 1.47 GB): robes have their own
+pack, `srn_robe` (`publish.pack_of`); the coat overlays moved into `srn_body` as body contract 1.10.0; a robe's normal
+map is 1024 texels a side (`robe.RELIEF_SIDE`), robe 3010's included; `brief.plain_arms` stays robes only. Next: step
+D1, the chest print proof on the Street Casual T-shirt.
 
 State: brief rewritten without the jacket and sealed as `street-casual-male/reference-v3`; one Qwen image,
 `run-1/image-0.png`, seed 20261126. `reference-v2` keeps the image with the jacket, `reference-v1` the first
@@ -802,9 +894,10 @@ shirt or trim anywhere in this plan.
   the bare hands leave leather 1 free.
 * **Street Casual:** shirt cloth 1, trousers cloth 2, pocket flaps leather 1 (`"tint": "leather"`), boots
   leather 2. The belt's strap is leather 1 too, so the flaps take the belt's colour; its buckle stays metal 2.
-* **Open:** a jacket on the robe slot is coloured by the same six channels as the shirt under it, and both
-  were to differ (jacket cloth 1, shirt metal 1). With metal reserved, the jacket and the shirt share cloth 1
-  unless the jacket takes leather 1. To settle at step J.
+* **Settled 2026-11-27 (user):** a jacket's channels follow its own materials by the convention: its main
+  cloth on cloth 1, a second cloth on cloth 2, leather and metal as its materials are. That the shirt under it
+  is cloth 1 too does not matter, since each part is coloured on its own in the game ("please remember that
+  we have per part coloring capability"). Street Casual's jacket is the v2 design, numbered robe 3010.
 
 2026-11-25, the user: "we are going to need to increase our poly counts further as well. Double them please".
 `bake.BUDGET`: chest 16,000, other slots 5,800, a whole outfit 80,000 (plan.md, Budgets). The accessory's

@@ -28,7 +28,10 @@ CAST = (('standing', 0), ('arms up', 19), ('arms forward', 18), ('sitting', 6), 
 PRESETS = {
     'body': {'views': ((62.0, 3.2, 'front', 0.95), (242.0, 3.2, 'rear', 0.95), (62.0, 1.2, 'elbows and waist', 1.15),
                        (152.0, 1.1, 'side, arm', 1.0), (62.0, 1.1, 'knees', 0.5), (242.0, 1.1, 'knees rear', 0.5),
-                       (152.0, 0.9, 'ankle side', 0.2), (62.0, 0.9, 'ankles front', 0.2))},
+                       (152.0, 0.9, 'ankle side', 0.2), (62.0, 0.9, 'ankles front', 0.2)),
+             # its views above the knees come down by this much for a low pose: crouching, the elbows-and-waist and
+             # side views looked over the figure's back at the sky (robe client checks, 2026-11-28)
+             'drops': {'sitting': 0.3, 'crouching': 0.5}},
     'shoulders': {'views': ((62.0, 1.3, 'shoulders front', None), (242.0, 1.3, 'shoulders rear', None),
                             (152.0, 1.0, 'shoulder side', None), (332.0, 1.0, 'other shoulder side', None)),
                   'heights': {'standing': 1.45, 'arms up': 1.4, 'arms forward': 1.4, 'sitting': 1.0, 'crouching': 0.85, 'talking': 1.45}},
@@ -45,6 +48,15 @@ PRESETS = {
              'heights': {'standing': 1.7, 'arms up': 1.7, 'arms forward': 1.7, 'sitting': 1.25, 'crouching': 1.1, 'talking': 1.7}},
 }
 PITCH = 84.0
+LOW = 0.6  # metres: a preset's fixed view above this is of the upper body, and comes down for a low pose (`drops`)
+
+
+def shot_height(camera, pose, height):
+    """A shot's camera height before the body's stature: the pose's own for a preset of `heights`, else the view's,
+    the upper body's brought down by the preset's `drops` for a low pose."""
+    if height is None:
+        return camera['heights'][pose]
+    return height - camera.get('drops', {}).get(pose, 0.0) if height > LOW else height
 HEAD = 86
 # What an outfit is coloured in for a look in the client: six colours of the game's palettes that are not mistaken for
 # one another, one per channel (blue and red cloth, yellow and purple leather, green and orange metal), so that a part
@@ -52,16 +64,23 @@ HEAD = 86
 # check (user decision 2026-11-15); until then a kind's two channels wore one colour and could not be told apart.
 COLOURS = {'cloth1': 27, 'cloth2': 37, 'leather1': 33, 'leather2': 41, 'metal1': 40, 'metal2': 16}
 CHANNELS = ('cloth1', 'cloth2', 'leather1', 'leather2', 'metal1', 'metal2')
+# What a robe is coloured in over the outfit it is worn on, in the outfit's colours whatever they are: the game's palette
+# colours farthest from both `COLOURS` and the realistic set (white, pink, aqua, pale yellow, tan and light grey). A jacket
+# in the outfit's own colours could not be told from the shirt under it (user, 2026-11-27: robe reviews contrast with the
+# outfit under them).
+# A realistic run gives the robe realistic colours in their place (`spec`'s `robe_colours`): without them the
+# realistic check of the jacket showed it white and pink (user, 2026-12-03).
+ROBE_COLOURS = {'cloth1': 62, 'cloth2': 144, 'leather1': 150, 'leather2': 92, 'metal1': 116, 'metal2': 0}
 POSE_SCRIPT = ('void main() { ClearAllActions(); int a=GetLocalInt(OBJECT_SELF,"ANIM"); int c=GetLocalInt(OBJECT_SELF,"CELL"); '
                'if(c>0) SetMaterialShaderUniformVec4(OBJECT_SELF,"srn_logo","LogoCell",IntToFloat(c)); '
                'if(a>0) ActionPlayAnimation(a,1.0,3600.0); }\n')
 TILE = 480  # pixels a side of each capture in the sheet
 
 
-def worn_colours(colours=None):
-    """The six channels' colours an outfit is looked at in: `COLOURS`, with those `colours` gives in their place.
-    No two channels may wear one colour: two garments on two channels would look like one."""
-    worn = {**COLOURS, **(colours or {})}
+def worn_colours(colours=None, base=COLOURS):
+    """The six channels' colours an outfit is looked at in: `base` (`COLOURS`), with those `colours` gives in their
+    place. No two channels may wear one colour: two garments on two channels would look like one."""
+    worn = {**base, **(colours or {})}
     require(set(worn) == set(CHANNELS), 'A colour is given for a channel of ' + ', '.join(CHANNELS) + ': not ' + ', '.join(sorted(set(worn) - set(CHANNELS))))
     require(len(set(worn.values())) == len(CHANNELS),
             'An outfit is looked at with its six colour channels in six different colours: ' + json.dumps(worn, sort_keys=True))
@@ -75,7 +94,7 @@ def slot_of(token):
     return found[0]
 
 
-def entries(slots, number, tier):
+def entries(slots, number, tier, hide=()):
     """Registry entries for an outfit baked under `number` at `tier`, one per slot it fills, checked.
 
     A number in a family's thousand is that family's and names a set and a group (`registry.validate_part`):
@@ -89,12 +108,15 @@ def entries(slots, number, tier):
             'badge': None, 'bodies': list(registry.BODIES), 'mesh': 'rigid'}
     # a neck part is headgear here: the one kind of neck part the kit makes so far (`headgear.fit`), skinned to the head
     neck = {'neckCategory': 'headgear', 'coverage': {'skin': True, 'headgear': True}, 'mesh': 'skinned', 'channels': ['skin', *CHANNELS]}
+    # a robe is a jacket, one skinned model, and hides the body parts its sleeves cover (`robe.HIDE`)
+    robe = {'mesh': 'skinned', 'hide': list(hide)}
     parts = [{**base, 'slot': slot, 'number': number, 'genderedCut': slot == 'chest', 'tiers': {joint: seams.at(tier, joint) for joint in registry.SLOT_JOINTS[slot]},
-              **(neck if slot == 'neck' else {})} for slot in slots]
+              **(neck if slot == 'neck' else {}), **(robe if slot == 'robe' else {})} for slot in slots]
     return registry.validate({'schemaVersion': 1, 'kind': registry.KIND, 'parts': parts})
 
 
-def spec(bake_output, output, stock, haks, tlk=None, preset='body', without=(), colours=None, under=None, cells=(), body_pack=None):
+def spec(bake_output, output, stock, haks, tlk=None, preset='body', without=(), colours=None, under=None, cells=(), body_pack=None,
+         robe_colours=None):
     """(fixture spec, layout) for the outfit a bake wrote to `bake_output`, its resources gathered in
     `<output>/resources`, a fresh folder. `stock` is the folder of the stock parts tables, `haks` the built packs the
     fixture loads (highest priority first) and `tlk` its talk table. `layout` holds a label per shot and the
@@ -102,7 +124,8 @@ def spec(bake_output, output, stock, haks, tlk=None, preset='body', without=(), 
     `haks` with their table rows: the published outfit an accessory is looked at on. `cells` are logo cells
     (`logo.CELLS`) the actors are set to in turn, for a part with a badge; without them every badge is blank. Every actor wears a published head of its own
     kind of body (`bodies.HEADS`); with `body_pack`, the folder of the bodies' models, the camera stands further
-    off and higher by the body's height against the Human's of its gender, as `wear` does it."""
+    off and higher by the body's height against the Human's of its gender, as `wear` does it. A robe worn wears
+    `ROBE_COLOURS`, with those `robe_colours` gives in their place."""
     from . import bodies
     under = dict(under or {})
     if cells:
@@ -112,7 +135,8 @@ def spec(bake_output, output, stock, haks, tlk=None, preset='body', without=(), 
     bake_output, output = Path(bake_output), Path(output)
     record = json.loads((bake_output / 'bake.json').read_text(encoding='utf-8'))
     models = record['models']
-    require(record.get('compiled') == len(models),
+    # a skinned robe ships as ASCII, as the stock robes do: the command-line compiler refuses skin meshes
+    require(record.get('compiled', 0) + len(record.get('ascii', ())) == len(models),
             f'{bake_output} holds models that were not compiled: bake it with --nwn-root first')
     slots = sorted({slot_of(token) for token in models})
     for slot in slots:
@@ -122,7 +146,7 @@ def spec(bake_output, output, stock, haks, tlk=None, preset='body', without=(), 
     require(all(slot in slots for slot in without), f'An actor can go without only a slot the outfit fills: {", ".join(slots)}')
     require(not set(under) & set(slots), f'The bake fills {sorted(set(under) & set(slots))} itself: nothing else is worn there')
     require(not output.exists(), f'The client check is built into a fresh folder; this one exists: {output}')
-    checked = entries(slots, record['number'], record['tier'])  # everything is checked and read before the folder is made
+    checked = entries(slots, record['number'], record['tier'], record.get('hide', ()))  # everything is checked and read before the folder is made
     given = {table: (Path(stock) / (table + '.2da')).read_bytes().decode('cp1252') for table in registry.TABLES}
     live = {table: text for table, text in tables.generate_all(given, checked).items() if tables.check(table, text, checked, given[table])['live']}
     resources = output / 'resources'
@@ -134,16 +158,17 @@ def spec(bake_output, output, stock, haks, tlk=None, preset='body', without=(), 
     worn = {slot: record['number'] for slot in slots}
     wardrobes = [('', worn)] + ([(', without ' + ' and '.join(without), {slot: n for slot, n in worn.items() if slot not in without})] if without else [])
     camera = PRESETS[preset]
+    robe_worn = worn_colours(robe_colours, ROBE_COLOURS)
     stature = 1.0 if body_pack is None else bodies.statures([record['body']], body_pack)[record['body']]
     actors, shots, labels = [], [], []
     for pose, animation in CAST:
         for suffix, parts in wardrobes:
             index = len(actors)
             actors.append({'label': pose + suffix, 'body': record['body'], 'head': bodies.HEADS.get(record['body'][:3], HEAD), 'position': (20.0 + 4.0 * index, 42.0), 'parts': {**under, **parts},
-                           'colours': worn_colours(colours), 'script': 'ak_pose', 'vars': {'ANIM': animation, **({'CELL': int(cells[index % len(cells)])} if cells else {})}})
+                           'colours': worn_colours(colours), **({'partColours': {'robe': robe_worn}} if 'robe' in parts else {}), 'script': 'ak_pose', 'vars': {'ANIM': animation, **({'CELL': int(cells[index % len(cells)])} if cells else {})}})
             for facing, distance, view, height in camera['views']:
                 shots.append({'actor': index, 'facing': facing, 'distance': round(distance * max(1.0, stature), 3), 'pitch': PITCH,
-                              'height': round((camera['heights'][pose] if height is None else height) * stature, 3)})
+                              'height': round(shot_height(camera, pose, height) * stature, 3)})
                 labels.append(f'{pose}{suffix}, {view}')
     document = {'name': NAME, 'resources': str(resources), 'haks': [str(hak) for hak in haks], 'actors': actors, 'shots': shots,
                 'scripts': {'ak_pose': POSE_SCRIPT}}

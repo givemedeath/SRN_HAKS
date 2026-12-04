@@ -175,6 +175,11 @@
       "Copies": "./docs/armorkit/parts-copies.json"
     },
     {
+      "Name": "srn_robe",
+      "Path": "./srn_robe/",
+      "CompileModels": false
+    },
+    {
       "Name": "srn_head",
       "Path": "./srn_head/",
       "CompileModels": false

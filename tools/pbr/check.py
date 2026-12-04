@@ -36,7 +36,7 @@ MAPS = ('_n', '_s', '_r', '_i')
 # halo's glow named `_h` or a height map is held to the rules too (user, 2026-11-29).
 SLOTS = {1: '_n', 2: '_s', 3: '_r', 4: '_h', 5: '_i'}
 MAP_SIDE = 1024
-OUT_OF_SCOPE = ('srn_body_tex', 'srn_parts', 'srn_skybox')  # bodies, outfits and skies keep their own materials (plan, Scope)
+OUT_OF_SCOPE = ('srn_body_tex', 'srn_parts', 'srn_robe', 'srn_skybox')  # bodies, outfits and skies keep their own materials (plan, Scope)
 PICTURES = ('.dds', '.tga', '.plt')
 OVERLAID = PICTURES + ('.mtr', '.txi')  # what a companion may hold over its base (Test-Repository's overlay kinds)
 TEXTURE = re.compile(r'(?im)^[ \t]*texture([0-9])[ \t]+(\S+)')

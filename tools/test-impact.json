@@ -19,6 +19,7 @@
       "tools/armorkit/reference.py",
       "tools/armorkit/refit.py",
       "tools/armorkit/registry.py",
+      "tools/armorkit/robe.py",
       "tools/armorkit/seam-contract.json",
       "tools/armorkit/seams.py",
       "tools/armorkit/tables.py",
@@ -160,6 +161,7 @@
       "tools/armorkit/logo.py",
       "tools/armorkit/measure.py",
       "tools/armorkit/registry.py",
+      "tools/armorkit/robe.py",
       "tools/armorkit/seams.py",
       "tools/armorkit/tables.py",
       "tools/armorkit/toolchain.py",
@@ -199,10 +201,30 @@
       "tools/headkit/gltf.py",
       "tools/robes/mesh_ops.py"
     ],
+    "tools/armorkit/robe.py": [
+      "tools/armorkit/accessory.py",
+      "tools/armorkit/bake.py",
+      "tools/armorkit/export.py",
+      "tools/armorkit/measure.py",
+      "tools/armorkit/reduce.py",
+      "tools/armorkit/registry.py",
+      "tools/armorkit/repose.py",
+      "tools/armorkit/seams.py",
+      "tools/armorkit/shell.py",
+      "tools/armorkit/texture.py",
+      "tools/armorkit/toolchain.py",
+      "tools/armorkit/view.py",
+      "tools/headkit/__init__.py",
+      "tools/headkit/gltf.py",
+      "tools/phenomorpher/phenomorpher/engine/__init__.py",
+      "tools/phenomorpher/phenomorpher/engine/anim_library.py",
+      "tools/phenomorpher/phenomorpher/engine/native_motion.py"
+    ],
     "tools/armorkit/seams.py": [
       "tools/armorkit/registry.py",
       "tools/armorkit/seam-contract.json"
     ],
+    "tools/armorkit/shell.py": [],
     "tools/armorkit/split.py": [
       "tools/armorkit/registry.py",
       "tools/armorkit/seams.py",
@@ -260,6 +282,7 @@
       "tools/armorkit/briefs/corpsec-facility-male.json",
       "tools/armorkit/briefs/corpsec-siteguard-male-2.json",
       "tools/armorkit/briefs/corpsec-siteguard-male.json",
+      "tools/armorkit/briefs/street-casual-jacket.json",
       "tools/armorkit/texture.py"
     ],
     "tools/armorkit/test_cli.py": [
@@ -372,10 +395,26 @@
       "tools/headkit/__init__.py",
       "tools/headkit/gltf.py"
     ],
+    "tools/armorkit/test_robe.py": [
+      "tools/armorkit/__init__.py",
+      "tools/armorkit/export.py",
+      "tools/armorkit/reduce.py",
+      "tools/armorkit/repose.py",
+      "tools/armorkit/robe.py",
+      "tools/armorkit/test_split.py",
+      "tools/armorkit/texture.py",
+      "tools/phenomorpher/phenomorpher/engine/__init__.py",
+      "tools/phenomorpher/phenomorpher/engine/anim_library.py",
+      "tools/phenomorpher/phenomorpher/engine/native_motion.py"
+    ],
     "tools/armorkit/test_seams.py": [
       "tools/armorkit/registry.py",
       "tools/armorkit/seams.py",
       "tools/armorkit/test_registry.py"
+    ],
+    "tools/armorkit/test_shell.py": [
+      "tools/armorkit/shell.py",
+      "tools/armorkit/test_split.py"
     ],
     "tools/armorkit/test_split.py": [
       "tools/armorkit/seams.py",
@@ -2172,6 +2211,11 @@
       "tools/itemkit/routes.py",
       "tools/phenotypes/tool_runtime.py"
     ],
+    "tools/itemkit/firearm_clip_coverage.py": [
+      "tools/Invoke-NwnMdlComp.ps1",
+      "tools/itemkit/__init__.py",
+      "tools/itemkit/firearm_fx_pilot.py"
+    ],
     "tools/itemkit/firearm_fx_pilot.py": [
       "docs/items/firearm-grip-standard-v1.json",
       "tools/Invoke-NwnMdlComp.ps1",
@@ -2496,8 +2540,14 @@
       "tools/itemkit/donor.py",
       "tools/itemkit/preflight.py"
     ],
+    "tools/itemkit/test_firearm_clip_coverage.py": [
+      "tools/itemkit/__init__.py",
+      "tools/itemkit/firearm_clip_coverage.py",
+      "tools/itemkit/firearm_fx_pilot.py"
+    ],
     "tools/itemkit/test_firearm_fx_pilot.py": [
       "tools/itemkit/__init__.py",
+      "tools/itemkit/combat_clip_pilot.py",
       "tools/itemkit/firearm_fx_pilot.py",
       "tools/itemkit/test_firearm_lean.py"
     ],
@@ -6547,13 +6597,15 @@
     "tools/armorkit/__main__.py": [
       "srn_2da",
       "srn_body",
-      "srn_parts"
+      "srn_parts",
+      "srn_robe"
     ],
     "tools/armorkit/publish.py": [
       "srn_2da",
       "srn_armor",
       "srn_body",
-      "srn_parts"
+      "srn_parts",
+      "srn_robe"
     ],
     "tools/armorkit/test_bake.py": [
       "srn_body"
@@ -6575,7 +6627,8 @@
       "srn_armor",
       "srn_body",
       "srn_head",
-      "srn_parts"
+      "srn_parts",
+      "srn_robe"
     ],
     "tools/combat_release_manifest.py": [
       "srn_2da",
@@ -6701,6 +6754,10 @@
     "tools/itemkit/family_contract.py": [
       "srn_weapon"
     ],
+    "tools/itemkit/firearm_clip_coverage.py": [
+      "srn_body",
+      "srn_weapon"
+    ],
     "tools/itemkit/firearm_fx_pilot.py": [
       "srn_body",
       "srn_weapon"
@@ -6732,6 +6789,7 @@
     "tools/pbr/check.py": [
       "srn_body_tex",
       "srn_parts",
+      "srn_robe",
       "srn_skybox",
       "srn_t_common"
     ],
@@ -7139,7 +7197,9 @@
     "tools/armorkit/test_refit.py",
     "tools/armorkit/test_registry.py",
     "tools/armorkit/test_repose.py",
+    "tools/armorkit/test_robe.py",
     "tools/armorkit/test_seams.py",
+    "tools/armorkit/test_shell.py",
     "tools/armorkit/test_split.py",
     "tools/armorkit/test_tables.py",
     "tools/armorkit/test_texture.py",
@@ -7223,6 +7283,7 @@
     "tools/itemkit/test_curved_caps.py",
     "tools/itemkit/test_donor.py",
     "tools/itemkit/test_donor_caps.py",
+    "tools/itemkit/test_firearm_clip_coverage.py",
     "tools/itemkit/test_firearm_fx_pilot.py",
     "tools/itemkit/test_firearm_lean.py",
     "tools/itemkit/test_firearm_package.py",

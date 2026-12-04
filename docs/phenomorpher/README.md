@@ -10,6 +10,7 @@ Version 1.6.0 publishes the c8 Human lock: new necks and a shorter female neck (
 Version 1.7.0 puts the c8 neck on the other races and resizes 56 race library heads (see [Release 1.7.0](#release-170-the-c8-neck-on-every-race)).
 Version 1.8.0 rebuilds the pistol and SMG stance clips so they hold the aim instead of firing (see [Release 1.8.0](#release-180-pistol-and-smg-stances-hold-the-aim)).
 Version 1.9.0 adds burst and single-shot fire clips for the rifle, pistol, SMG and dual pistols (see [Release 1.9.0](#release-190-burst-and-single-shot-fire)).
+Version 1.10.0 takes in the coat overlays robes play their clips from (see [Release 1.10.0](#release-1100-the-robe-coat-overlays)).
 Use [game-ready-assets.json](game-ready-assets.json) as the current resource and
 target contract. Previous Human delivery manifests remain historical records.
 
@@ -17,6 +18,56 @@ The user approved these shapes and requested publication on 2026-10-13 after
 the final client and clothing checks. That release changed resource routing and
 skin/material defaults; it did not reshape any approved body or change its rig.
 The selected female posture is **hips level + original upper lean/breathing**.
+
+## Release 1.11.0: pistol full auto
+
+SR_NWN's EA23 sitting r2 (2026-12-04) found the Steyr TMP (pistol class, base 61, part `wbwsl_b_051`) playing the
+single-shot clip and the 3-round sound on full auto, because no pistol full-auto assets existed. SR_NWN asked for them.
+
+* **`srn_body/a_ba_custom.mdl`** adds 15 `fire_pstt` clips, one per slot and Female Large, each placed right after
+  that slot's `fire_pstb`. Ten rounds at 0.0625 to 0.625 s (16 a second, as `fire_smgt`), then a hold until the next
+  attack; one round is at 0.5 s for the engine's shot. Built like `fire_pstb` (`combat_clip_pilot.BURSTS`, scale 0.4,
+  climb 0.06, cap 0.35, settle 0.2), but spliced into the shipped file from each slot's shipped `fire_pst`
+  (`spliced_burst`) instead of a full pilot build. The same splice rebuilds the shipped `fire_pstb` to within 1e-5 on
+  every key. Every other clip is byte-identical to 1.10.0 (and 1.9.0): 323 -> 338 clips, 5,071,558 -> 5,392,155 bytes. No events,
+  as for every body burst clip; the gun copy carries the `detonate`s.
+* **Desk check** (Human male, Human female Fit and Large, Dwarf male, Troll male): every clip ends on its first pose
+  (0.00 cm in the torso frame) with no foot travel and no events. Right-hand recoil per round climbs to the
+  `fire_pstb` peak and holds there: Human male 4.7 to 8.3 cm (`fire_pstb` 5.8, 7.0, 8.3), Human female 4.0 to 7.2,
+  Dwarf male 2.4 to 4.4, Troll male 6.2 to 11.2. How it reads in the client is a person's call.
+* **Effect gun (`srn_weapon`):** only the Colt L36 part `wbwsl_b_051`, which SR's pistols use, gets the 15 matching
+  `fire_pstt` clips with 10 `detonate`s each (`refreshed_gun`, compiled with `nwnmdlcomp`; the old binary round-trips
+  to identical text). The other pistol effect guns (`wbwsl_b_052`, `b_065`, `b_076`, `b_077`) are unchanged and have
+  no `fire_pstt` yet: run `refreshed_gun(text, 'fire_pst')` on each when one is needed.
+* **Sound (`srn_sound`):** `fire_hvp_b10`, the heavy-pistol shot at `fire_pstt`'s ten round times, built by
+  `burst_sounds.py` like the other bursts (1.74 s, 22,050 Hz, 8-bit, mono). Every other WAV is unchanged.
+* **Armorkit seam contract** re-measured on 1.11.0 (version 9), at the user's request
+  ([seam contract](../armorkit/seam-contract.md)).
+* **SR_NWN:** map pistol full auto `throwr` to `fire_pstt` (in place of `fire_pst`), and its shot sound to
+  `fire_hvp_b10` ([handoff](firearm-clips-handoff.md)).
+
+## Release 1.10.0: the robe coat overlays
+
+The built `srn_parts.hak` reached 1.47 GB with the Street Casual jacket (robe 3010). The user split robes into a pack of
+their own, `srn_robe`, and asked that the coat overlays go into `srn_body` (2026-12-04): they are copies of the body
+animation models in this pack with the base game's coat flaps keyed, and go stale whenever those animations change.
+
+* **11 resources added, byte for byte from `srn_parts`** (PR 230), role `coat-overlay`: `srn_an_df_coat` to
+  `srn_an_om_coat` (one per race animation library, parented on `srn_fa_coat` or `srn_ba_coat`), `srn_fa_h0_coat`
+  (the Human female posture layer), and `srn_ba_coat` and `srn_fa_coat` (every stock clip the base game's `a_ba_coat`
+  and `a_fa_coat` play, with the body's keys, parented on those). A robe names its body's overlay as its supermodel and
+  carries no clips. 31 MB in all.
+* **When the body animations change** (a new clip in `srn_an_*`, `srn_fa_h0` or the stock chain's overrides), rewrite
+  the overlays in the same release: `python -m tools.armorkit coat-overlays <folder> --body-pack srn_body --animations
+  <stock folder with the base game's *_coat.mdl>`, and record their new hashes here. `a_ba_custom` is not in a robe's
+  chain: its clips play on a robe without flap keys, the flaps at rest.
+* No body, rig, head, texture or clip changes. The runtime rules pass (structural): the overlays are no rig role and
+  shadow no stock model. `tools/armorkit/publish.py` now finds a robe's overlays in `srn_body` (gate `overlays`) and
+  publishes none.
+
+Rollback is contract 1.9.0: revert PR 231 as a whole, which puts the 11 overlays back in `srn_parts` together with the
+parts handoff's `overlayFiles`, `srn_robe`'s files and the `--overlays` option of `publish`; moving the overlays alone
+fails `tools/Test-Repository.ps1`.
 
 ## Release 1.9.0: burst and single-shot fire
 

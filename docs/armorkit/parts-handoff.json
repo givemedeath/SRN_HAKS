@@ -1565,6 +1565,149 @@
    ]
   },
   {
+   "slot": "robe",
+   "number": 3010,
+   "set": "street-casual",
+   "group": "street",
+   "families": [
+    "civilian"
+   ],
+   "badge": null,
+   "bodies": [
+    "pmh0",
+    "pmh2",
+    "pmd0",
+    "pmd2",
+    "pme0",
+    "pme2",
+    "pmo0",
+    "pmo2",
+    "pmg0",
+    "pmg2",
+    "pfh0",
+    "pfh2",
+    "pfd0",
+    "pfd2",
+    "pfe0",
+    "pfe2",
+    "pfo0",
+    "pfo2",
+    "pfg0",
+    "pfg2"
+   ],
+   "mesh": "skinned",
+   "genderedCut": false,
+   "tiers": {},
+   "coverage": {
+    "skin": false,
+    "headgear": false
+   },
+   "channels": [
+    "cloth1",
+    "cloth2",
+    "metal2"
+   ],
+   "hide": [
+    "BICEPR",
+    "BICEPL",
+    "FORER",
+    "FOREL"
+   ],
+   "colours": {
+    "cloth1": [
+     38,
+     38,
+     42
+    ],
+    "cloth2": [
+     140,
+     36,
+     32
+    ],
+    "metal2": [
+     120,
+     120,
+     124
+    ]
+   },
+   "table": "parts_robe",
+   "block": "civilian",
+   "setNumber": 3010,
+   "variant": 0,
+   "itemFields": [
+    "xArmorPart_Robe"
+   ],
+   "itemModelIndices": [
+    18
+   ],
+   "models": {
+    "pmh0": [
+     "pmh0_robe3010"
+    ],
+    "pmh2": [
+     "pmh2_robe3010"
+    ],
+    "pmd0": [
+     "pmd0_robe3010"
+    ],
+    "pmd2": [
+     "pmd2_robe3010"
+    ],
+    "pme0": [
+     "pme0_robe3010"
+    ],
+    "pme2": [
+     "pme2_robe3010"
+    ],
+    "pmo0": [
+     "pmo0_robe3010"
+    ],
+    "pmo2": [
+     "pmo2_robe3010"
+    ],
+    "pmg0": [
+     "pmg0_robe3010"
+    ],
+    "pmg2": [
+     "pmg2_robe3010"
+    ],
+    "pfh0": [
+     "pfh0_robe3010"
+    ],
+    "pfh2": [
+     "pfh2_robe3010"
+    ],
+    "pfd0": [
+     "pfd0_robe3010"
+    ],
+    "pfd2": [
+     "pfd2_robe3010"
+    ],
+    "pfe0": [
+     "pfe0_robe3010"
+    ],
+    "pfe2": [
+     "pfe2_robe3010"
+    ],
+    "pfo0": [
+     "pfo0_robe3010"
+    ],
+    "pfo2": [
+     "pfo2_robe3010"
+    ],
+    "pfg0": [
+     "pfg0_robe3010"
+    ],
+    "pfg2": [
+     "pfg2_robe3010"
+    ]
+   },
+   "tintTextures": [
+    "pfh0_robe3010",
+    "pmh0_robe3010"
+   ]
+  },
+  {
    "slot": "shin",
    "number": 3010,
    "set": "street-casual",
@@ -2369,6 +2512,7 @@
   }
  },
  "pack": "srn_parts",
+ "robePack": "srn_robe",
  "tablePack": "srn_2da",
  "tables": [
   "parts_belt",
@@ -2378,6 +2522,7 @@
   "parts_hand",
   "parts_legs",
   "parts_pelvis",
+  "parts_robe",
   "parts_shin",
   "parts_shoulder"
  ],
@@ -2388,6 +2533,7 @@
   "ipf_chest6020",
   "ipf_pelvis3010",
   "ipf_pelvis6020",
+  "ipf_robe3010",
   "ipf_shol1000",
   "ipf_shor1000",
   "ipm_belt3010",
@@ -2396,6 +2542,7 @@
   "ipm_chest6020",
   "ipm_pelvis3010",
   "ipm_pelvis6020",
+  "ipm_robe3010",
   "ipm_shol1000",
   "ipm_shor1000"
  ],
@@ -2478,6 +2625,16 @@
   {
    "name": "ipm_pelvis3010.plt",
    "sha256": "495e165a3216c5058af922fc187b58cbcebc5816ac143f5309986314fbe95c39",
+   "bytes": 16408
+  },
+  {
+   "name": "ipf_robe3010.plt",
+   "sha256": "1090f9c97e032fdb323696d4e9dedd352f1524f926c72de273db4295198d9f15",
+   "bytes": 16408
+  },
+  {
+   "name": "ipm_robe3010.plt",
+   "sha256": "c7c5e948b40071881689cea3a181ffc0d22919c50fd9f0c6270ef2df42dc98d5",
    "bytes": 16408
   }
  ],
@@ -22004,6 +22161,2491 @@
      "name": "pfg2_belt3010.plt",
      "sha256": "560d0e602997fdc94a8964aec33145e71dcba0b7314587a521b5bd3215c28d84",
      "bytes": 524312
+    }
+   ]
+  },
+  {
+   "model": "street-casual-jacket",
+   "body": "pfh0",
+   "number": 3010,
+   "tier": 2,
+   "brief": {
+    "name": "street-casual-jacket.json",
+    "sha256": "dace3d4dd4c7bbd6a3294897060547116d1a2ac0520633bfa2c3a9de4d657dca"
+   },
+   "bake": {
+    "sha256": "1d5ad8de2f60113ea8a17e691d82eccfa8004d19749815b5e8765e99da5b42e0",
+    "materials": [
+     {
+      "name": "jacket",
+      "kind": "cloth",
+      "channels": [
+       "cloth1"
+      ],
+      "colour": [
+       92,
+       139,
+       161
+      ],
+      "lit": 179.9,
+      "suggested": [
+       38,
+       38,
+       42
+      ]
+     },
+     {
+      "name": "panels",
+      "kind": "cloth",
+      "channels": [
+       "cloth2"
+      ],
+      "colour": [
+       188,
+       163,
+       52
+      ],
+      "lit": 189.5,
+      "suggested": [
+       140,
+       36,
+       32
+      ]
+     },
+     {
+      "name": "zip",
+      "kind": "metal",
+      "channels": [
+       "metal2"
+      ],
+      "colour": [
+       1,
+       2,
+       3
+      ],
+      "lit": 240.0,
+      "suggested": [
+       120,
+       120,
+       124
+      ]
+     }
+    ],
+    "triangles": null
+   },
+   "records": [
+    {
+     "name": "corpsec-pilot/trial-ledger.json",
+     "sha256": "8050a0e4a33c4d7640168ed8bedda470599c1034d52f8d18e5ec03854fb7d723",
+     "bytes": 6981
+    },
+    {
+     "name": "run-1/record.json",
+     "sha256": "50cf03fe6d191006b36492daf66190d6b195d05d04b414db348c6ce14ca68fd9",
+     "bytes": 389
+    },
+    {
+     "name": "calibrate-2/record.json",
+     "sha256": "fd01c8b4e6f4a22a5e4238361184c7584db2786d87b7192c350e55bff9aa36e5",
+     "bytes": 1519
+    },
+    {
+     "name": "geometry-2/record.json",
+     "sha256": "fb43755150f948eb10bfe7a629557a2cdd5155dfee7b9d0d1b89545001233545",
+     "bytes": 1425
+    },
+    {
+     "name": "export-2/record.json",
+     "sha256": "81a3a60aa9f22897277a7928703ab769ba16b07d5099899c862895bd4ee659fb",
+     "bytes": 590
+    },
+    {
+     "name": "appearance-2/record.json",
+     "sha256": "1373cb34b9c295d10ebfcbbc6bb9acfd9e2c43727fc8f01771ac1b3b5a34a5f5",
+     "bytes": 1903
+    }
+   ],
+   "resources": [
+    {
+     "name": "pfh0_robe3010.mdl",
+     "sha256": "27dad53725c6c752c056b4ea47bfb284aadc52943725293ea76f317039effec8",
+     "bytes": 2685871
+    },
+    {
+     "name": "pfh0_robe3010.mtr",
+     "sha256": "1ef60f781fbd74476d136b7b8f8c27178689bbc939d717e26a3f5eda7503ca64",
+     "bytes": 170
+    },
+    {
+     "name": "pfh0_robe3010.plt",
+     "sha256": "7643cf385aaa5811c6ae7f17883775b288d186221d739737649edb92695fa207",
+     "bytes": 8388632
+    },
+    {
+     "name": "pfh0_robe3010n.tga",
+     "sha256": "30cb8a15d7c4f7975e1aa4caf21f8246f7138f77c27d3cafc146cc1cef34d7b2",
+     "bytes": 3145746
+    },
+    {
+     "name": "robe3010r_7bb8.tga",
+     "sha256": "7bb8c4331bec2ec30c345ce405ff44542b48ca1537005f02b6dedb64a9e2572d",
+     "bytes": 66
+    }
+   ]
+  },
+  {
+   "model": "street-casual-jacket",
+   "body": "pmh0",
+   "number": 3010,
+   "tier": 2,
+   "brief": {
+    "name": "street-casual-jacket.json",
+    "sha256": "dace3d4dd4c7bbd6a3294897060547116d1a2ac0520633bfa2c3a9de4d657dca"
+   },
+   "bake": {
+    "sha256": "ea18bb9b51234162be637f2036b4267846100a42c84b24b6006727b366e283c7",
+    "materials": [
+     {
+      "name": "jacket",
+      "kind": "cloth",
+      "channels": [
+       "cloth1"
+      ],
+      "colour": [
+       92,
+       139,
+       161
+      ],
+      "lit": 179.9,
+      "suggested": [
+       38,
+       38,
+       42
+      ]
+     },
+     {
+      "name": "panels",
+      "kind": "cloth",
+      "channels": [
+       "cloth2"
+      ],
+      "colour": [
+       188,
+       163,
+       52
+      ],
+      "lit": 189.7,
+      "suggested": [
+       140,
+       36,
+       32
+      ]
+     },
+     {
+      "name": "zip",
+      "kind": "metal",
+      "channels": [
+       "metal2"
+      ],
+      "colour": [
+       1,
+       2,
+       3
+      ],
+      "lit": 240.0,
+      "suggested": [
+       120,
+       120,
+       124
+      ]
+     }
+    ],
+    "triangles": null
+   },
+   "records": [
+    {
+     "name": "corpsec-pilot/trial-ledger.json",
+     "sha256": "8050a0e4a33c4d7640168ed8bedda470599c1034d52f8d18e5ec03854fb7d723",
+     "bytes": 6981
+    },
+    {
+     "name": "run-1/record.json",
+     "sha256": "50cf03fe6d191006b36492daf66190d6b195d05d04b414db348c6ce14ca68fd9",
+     "bytes": 389
+    },
+    {
+     "name": "calibrate-2/record.json",
+     "sha256": "fd01c8b4e6f4a22a5e4238361184c7584db2786d87b7192c350e55bff9aa36e5",
+     "bytes": 1519
+    },
+    {
+     "name": "geometry-2/record.json",
+     "sha256": "fb43755150f948eb10bfe7a629557a2cdd5155dfee7b9d0d1b89545001233545",
+     "bytes": 1425
+    },
+    {
+     "name": "export-2/record.json",
+     "sha256": "81a3a60aa9f22897277a7928703ab769ba16b07d5099899c862895bd4ee659fb",
+     "bytes": 590
+    },
+    {
+     "name": "appearance-2/record.json",
+     "sha256": "1373cb34b9c295d10ebfcbbc6bb9acfd9e2c43727fc8f01771ac1b3b5a34a5f5",
+     "bytes": 1903
+    }
+   ],
+   "resources": [
+    {
+     "name": "pmh0_robe3010.mdl",
+     "sha256": "c8e83140937b70be93a7b94db0edaa862b90bb9c638d6f922b773252b28a1273",
+     "bytes": 2621722
+    },
+    {
+     "name": "pmh0_robe3010.mtr",
+     "sha256": "40abe7e040b4300fd96cf0ea5d132073fa59fad8e24ef0b78906eacda559e651",
+     "bytes": 170
+    },
+    {
+     "name": "pmh0_robe3010.plt",
+     "sha256": "f230f5c52a5ded6140fd20bf8589b955caed2d0a94b83d9fbfea6d7fa5151a7c",
+     "bytes": 8388632
+    },
+    {
+     "name": "pmh0_robe3010n.tga",
+     "sha256": "d1c32a7df1422ef69263c84e63c17fbddbcd40698fd40645194720d32764bc94",
+     "bytes": 3145746
+    }
+   ]
+  },
+  {
+   "model": "street-casual-jacket",
+   "body": "pmh2",
+   "number": 3010,
+   "tier": 2,
+   "brief": {
+    "name": "street-casual-jacket.json",
+    "sha256": "dace3d4dd4c7bbd6a3294897060547116d1a2ac0520633bfa2c3a9de4d657dca"
+   },
+   "bake": {
+    "sha256": "5349d42f817614ef1711d86b026584924c5c6ffd1bae58a1193a01e3bc765871",
+    "materials": [
+     {
+      "name": "jacket",
+      "kind": "cloth",
+      "channels": [
+       "cloth1"
+      ],
+      "colour": [
+       92,
+       139,
+       161
+      ],
+      "lit": 179.9,
+      "suggested": [
+       38,
+       38,
+       42
+      ]
+     },
+     {
+      "name": "panels",
+      "kind": "cloth",
+      "channels": [
+       "cloth2"
+      ],
+      "colour": [
+       188,
+       163,
+       52
+      ],
+      "lit": 189.6,
+      "suggested": [
+       140,
+       36,
+       32
+      ]
+     },
+     {
+      "name": "zip",
+      "kind": "metal",
+      "channels": [
+       "metal2"
+      ],
+      "colour": [
+       2,
+       3,
+       4
+      ],
+      "lit": 240.0,
+      "suggested": [
+       120,
+       120,
+       124
+      ]
+     }
+    ],
+    "triangles": null
+   },
+   "records": [
+    {
+     "name": "corpsec-pilot/trial-ledger.json",
+     "sha256": "8050a0e4a33c4d7640168ed8bedda470599c1034d52f8d18e5ec03854fb7d723",
+     "bytes": 6981
+    },
+    {
+     "name": "run-1/record.json",
+     "sha256": "50cf03fe6d191006b36492daf66190d6b195d05d04b414db348c6ce14ca68fd9",
+     "bytes": 389
+    },
+    {
+     "name": "calibrate-2/record.json",
+     "sha256": "fd01c8b4e6f4a22a5e4238361184c7584db2786d87b7192c350e55bff9aa36e5",
+     "bytes": 1519
+    },
+    {
+     "name": "geometry-2/record.json",
+     "sha256": "fb43755150f948eb10bfe7a629557a2cdd5155dfee7b9d0d1b89545001233545",
+     "bytes": 1425
+    },
+    {
+     "name": "export-2/record.json",
+     "sha256": "81a3a60aa9f22897277a7928703ab769ba16b07d5099899c862895bd4ee659fb",
+     "bytes": 590
+    },
+    {
+     "name": "appearance-2/record.json",
+     "sha256": "1373cb34b9c295d10ebfcbbc6bb9acfd9e2c43727fc8f01771ac1b3b5a34a5f5",
+     "bytes": 1903
+    }
+   ],
+   "resources": [
+    {
+     "name": "pmh2_robe3010.mdl",
+     "sha256": "5c30c187a77665ad88056e1cbdf95abe6eb1bca2015b24969ba786b911da341a",
+     "bytes": 2636114
+    },
+    {
+     "name": "pmh2_robe3010.mtr",
+     "sha256": "f45c742a4634a92f8d2832bc862458a4ebfb1738fc4e066844996ed764582836",
+     "bytes": 170
+    },
+    {
+     "name": "pmh2_robe3010.plt",
+     "sha256": "2cf47d3f118f7f32ca6f13ac1ea68c886d727a3f7871bbdc8e24bb8b4abe4f17",
+     "bytes": 8388632
+    },
+    {
+     "name": "pmh2_robe3010n.tga",
+     "sha256": "63cbd02456ee486e02c85bb51c9ced2922ccc88c2c872b992641f73f7a388ce5",
+     "bytes": 3145746
+    }
+   ]
+  },
+  {
+   "model": "street-casual-jacket",
+   "body": "pfe0",
+   "number": 3010,
+   "tier": 2,
+   "brief": {
+    "name": "street-casual-jacket.json",
+    "sha256": "dace3d4dd4c7bbd6a3294897060547116d1a2ac0520633bfa2c3a9de4d657dca"
+   },
+   "bake": {
+    "sha256": "f25c8b60a8ae4d74709acd8f19f9176a133e097df954805d50eaa5a9b08bacdd",
+    "materials": [
+     {
+      "name": "jacket",
+      "kind": "cloth",
+      "channels": [
+       "cloth1"
+      ],
+      "colour": [
+       92,
+       139,
+       161
+      ],
+      "lit": 179.9,
+      "suggested": [
+       38,
+       38,
+       42
+      ]
+     },
+     {
+      "name": "panels",
+      "kind": "cloth",
+      "channels": [
+       "cloth2"
+      ],
+      "colour": [
+       189,
+       163,
+       52
+      ],
+      "lit": 189.2,
+      "suggested": [
+       140,
+       36,
+       32
+      ]
+     },
+     {
+      "name": "zip",
+      "kind": "metal",
+      "channels": [
+       "metal2"
+      ],
+      "colour": [
+       1,
+       2,
+       3
+      ],
+      "lit": 240.0,
+      "suggested": [
+       120,
+       120,
+       124
+      ]
+     }
+    ],
+    "triangles": null
+   },
+   "records": [
+    {
+     "name": "corpsec-pilot/trial-ledger.json",
+     "sha256": "8050a0e4a33c4d7640168ed8bedda470599c1034d52f8d18e5ec03854fb7d723",
+     "bytes": 6981
+    },
+    {
+     "name": "run-1/record.json",
+     "sha256": "50cf03fe6d191006b36492daf66190d6b195d05d04b414db348c6ce14ca68fd9",
+     "bytes": 389
+    },
+    {
+     "name": "calibrate-2/record.json",
+     "sha256": "fd01c8b4e6f4a22a5e4238361184c7584db2786d87b7192c350e55bff9aa36e5",
+     "bytes": 1519
+    },
+    {
+     "name": "geometry-2/record.json",
+     "sha256": "fb43755150f948eb10bfe7a629557a2cdd5155dfee7b9d0d1b89545001233545",
+     "bytes": 1425
+    },
+    {
+     "name": "export-2/record.json",
+     "sha256": "81a3a60aa9f22897277a7928703ab769ba16b07d5099899c862895bd4ee659fb",
+     "bytes": 590
+    },
+    {
+     "name": "appearance-2/record.json",
+     "sha256": "1373cb34b9c295d10ebfcbbc6bb9acfd9e2c43727fc8f01771ac1b3b5a34a5f5",
+     "bytes": 1903
+    }
+   ],
+   "resources": [
+    {
+     "name": "pfe0_robe3010.mdl",
+     "sha256": "dfb0f33fefc6fe19aedf3554d9f7742989ebda4f9ce7b2fc5068b2596876a2c2",
+     "bytes": 2662466
+    },
+    {
+     "name": "pfe0_robe3010.mtr",
+     "sha256": "380b25aa003a155f556abf0a2fca299a0090e74a2ee0eadd2d65d76403753451",
+     "bytes": 170
+    },
+    {
+     "name": "pfe0_robe3010.plt",
+     "sha256": "4a8d7a43d904ce35a5f47c4077d0e9ec8ae660375bb18200a4afae5fa5bfe23b",
+     "bytes": 8388632
+    },
+    {
+     "name": "pfe0_robe3010n.tga",
+     "sha256": "f234ed709c84fd81986f698022c0ab5ac4ff552802a1bc625dc39cfdede787f5",
+     "bytes": 3145746
+    }
+   ]
+  },
+  {
+   "model": "street-casual-jacket",
+   "body": "pme0",
+   "number": 3010,
+   "tier": 2,
+   "brief": {
+    "name": "street-casual-jacket.json",
+    "sha256": "dace3d4dd4c7bbd6a3294897060547116d1a2ac0520633bfa2c3a9de4d657dca"
+   },
+   "bake": {
+    "sha256": "9ba03c889e643973dc8fea63b4a6f3744fd0ee9c5f3171c6ccbf3930ab8bfe94",
+    "materials": [
+     {
+      "name": "jacket",
+      "kind": "cloth",
+      "channels": [
+       "cloth1"
+      ],
+      "colour": [
+       92,
+       139,
+       161
+      ],
+      "lit": 179.9,
+      "suggested": [
+       38,
+       38,
+       42
+      ]
+     },
+     {
+      "name": "panels",
+      "kind": "cloth",
+      "channels": [
+       "cloth2"
+      ],
+      "colour": [
+       188,
+       163,
+       52
+      ],
+      "lit": 189.7,
+      "suggested": [
+       140,
+       36,
+       32
+      ]
+     },
+     {
+      "name": "zip",
+      "kind": "metal",
+      "channels": [
+       "metal2"
+      ],
+      "colour": [
+       1,
+       2,
+       3
+      ],
+      "lit": 240.0,
+      "suggested": [
+       120,
+       120,
+       124
+      ]
+     }
+    ],
+    "triangles": null
+   },
+   "records": [
+    {
+     "name": "corpsec-pilot/trial-ledger.json",
+     "sha256": "8050a0e4a33c4d7640168ed8bedda470599c1034d52f8d18e5ec03854fb7d723",
+     "bytes": 6981
+    },
+    {
+     "name": "run-1/record.json",
+     "sha256": "50cf03fe6d191006b36492daf66190d6b195d05d04b414db348c6ce14ca68fd9",
+     "bytes": 389
+    },
+    {
+     "name": "calibrate-2/record.json",
+     "sha256": "fd01c8b4e6f4a22a5e4238361184c7584db2786d87b7192c350e55bff9aa36e5",
+     "bytes": 1519
+    },
+    {
+     "name": "geometry-2/record.json",
+     "sha256": "fb43755150f948eb10bfe7a629557a2cdd5155dfee7b9d0d1b89545001233545",
+     "bytes": 1425
+    },
+    {
+     "name": "export-2/record.json",
+     "sha256": "81a3a60aa9f22897277a7928703ab769ba16b07d5099899c862895bd4ee659fb",
+     "bytes": 590
+    },
+    {
+     "name": "appearance-2/record.json",
+     "sha256": "1373cb34b9c295d10ebfcbbc6bb9acfd9e2c43727fc8f01771ac1b3b5a34a5f5",
+     "bytes": 1903
+    }
+   ],
+   "resources": [
+    {
+     "name": "pme0_robe3010.mdl",
+     "sha256": "45bc0a0dce034453267638f0a43d43a8c1b87e52ee1cb1aa90aae31dc12b0742",
+     "bytes": 2624165
+    },
+    {
+     "name": "pme0_robe3010.mtr",
+     "sha256": "20b0bc422b0d85d10a3b2c192f854864843eef83d98746617062f6d87d5957ee",
+     "bytes": 170
+    },
+    {
+     "name": "pme0_robe3010.plt",
+     "sha256": "3790bfe7fbe9f8e335f215a847138604a4336852eb2d09fba7c6ca73ab1da463",
+     "bytes": 8388632
+    },
+    {
+     "name": "pme0_robe3010n.tga",
+     "sha256": "8805f2a4885980a4a5e60b43a5ae69cfe78658a333021234f9f1810862fff64b",
+     "bytes": 3145746
+    }
+   ]
+  },
+  {
+   "model": "street-casual-jacket",
+   "body": "pme2",
+   "number": 3010,
+   "tier": 2,
+   "brief": {
+    "name": "street-casual-jacket.json",
+    "sha256": "dace3d4dd4c7bbd6a3294897060547116d1a2ac0520633bfa2c3a9de4d657dca"
+   },
+   "bake": {
+    "sha256": "d0581e323e0f8e15bd1b32324d7943c525c91b087a5c8495dbd23b6ba795a763",
+    "materials": [
+     {
+      "name": "jacket",
+      "kind": "cloth",
+      "channels": [
+       "cloth1"
+      ],
+      "colour": [
+       92,
+       139,
+       161
+      ],
+      "lit": 180.0,
+      "suggested": [
+       38,
+       38,
+       42
+      ]
+     },
+     {
+      "name": "panels",
+      "kind": "cloth",
+      "channels": [
+       "cloth2"
+      ],
+      "colour": [
+       188,
+       163,
+       52
+      ],
+      "lit": 189.7,
+      "suggested": [
+       140,
+       36,
+       32
+      ]
+     },
+     {
+      "name": "zip",
+      "kind": "metal",
+      "channels": [
+       "metal2"
+      ],
+      "colour": [
+       2,
+       3,
+       3
+      ],
+      "lit": 240.0,
+      "suggested": [
+       120,
+       120,
+       124
+      ]
+     }
+    ],
+    "triangles": null
+   },
+   "records": [
+    {
+     "name": "corpsec-pilot/trial-ledger.json",
+     "sha256": "8050a0e4a33c4d7640168ed8bedda470599c1034d52f8d18e5ec03854fb7d723",
+     "bytes": 6981
+    },
+    {
+     "name": "run-1/record.json",
+     "sha256": "50cf03fe6d191006b36492daf66190d6b195d05d04b414db348c6ce14ca68fd9",
+     "bytes": 389
+    },
+    {
+     "name": "calibrate-2/record.json",
+     "sha256": "fd01c8b4e6f4a22a5e4238361184c7584db2786d87b7192c350e55bff9aa36e5",
+     "bytes": 1519
+    },
+    {
+     "name": "geometry-2/record.json",
+     "sha256": "fb43755150f948eb10bfe7a629557a2cdd5155dfee7b9d0d1b89545001233545",
+     "bytes": 1425
+    },
+    {
+     "name": "export-2/record.json",
+     "sha256": "81a3a60aa9f22897277a7928703ab769ba16b07d5099899c862895bd4ee659fb",
+     "bytes": 590
+    },
+    {
+     "name": "appearance-2/record.json",
+     "sha256": "1373cb34b9c295d10ebfcbbc6bb9acfd9e2c43727fc8f01771ac1b3b5a34a5f5",
+     "bytes": 1903
+    }
+   ],
+   "resources": [
+    {
+     "name": "pme2_robe3010.mdl",
+     "sha256": "ef4fb88c2fb39b54c442f29ee03aef01d3427427cf9d6457c18c60d3da1eff4a",
+     "bytes": 2614607
+    },
+    {
+     "name": "pme2_robe3010.mtr",
+     "sha256": "9f2281fd7ddd89c18715bb1c805925bb43d495a1df5b3dc50f77d5f649e0ae71",
+     "bytes": 170
+    },
+    {
+     "name": "pme2_robe3010.plt",
+     "sha256": "d18c9bb28182e03a02e7da3cd0ea4ad9a5476553560776991f1ae593231c7786",
+     "bytes": 8388632
+    },
+    {
+     "name": "pme2_robe3010n.tga",
+     "sha256": "2e26c52ed56f221c3320c38c7d6b8d52bed333edcf80e8f41c4451ff24ac78a4",
+     "bytes": 3145746
+    }
+   ]
+  },
+  {
+   "model": "street-casual-jacket",
+   "body": "pfh2",
+   "number": 3010,
+   "tier": 2,
+   "brief": {
+    "name": "street-casual-jacket.json",
+    "sha256": "dace3d4dd4c7bbd6a3294897060547116d1a2ac0520633bfa2c3a9de4d657dca"
+   },
+   "bake": {
+    "sha256": "dd8b850d1917d1b3311533b1f0cff2394831351969a9cfb1338a85b09a3eeae5",
+    "materials": [
+     {
+      "name": "jacket",
+      "kind": "cloth",
+      "channels": [
+       "cloth1"
+      ],
+      "colour": [
+       92,
+       139,
+       161
+      ],
+      "lit": 180.0,
+      "suggested": [
+       38,
+       38,
+       42
+      ]
+     },
+     {
+      "name": "panels",
+      "kind": "cloth",
+      "channels": [
+       "cloth2"
+      ],
+      "colour": [
+       188,
+       163,
+       52
+      ],
+      "lit": 189.7,
+      "suggested": [
+       140,
+       36,
+       32
+      ]
+     },
+     {
+      "name": "zip",
+      "kind": "metal",
+      "channels": [
+       "metal2"
+      ],
+      "colour": [
+       2,
+       3,
+       3
+      ],
+      "lit": 240.0,
+      "suggested": [
+       120,
+       120,
+       124
+      ]
+     }
+    ],
+    "triangles": null
+   },
+   "records": [
+    {
+     "name": "corpsec-pilot/trial-ledger.json",
+     "sha256": "8050a0e4a33c4d7640168ed8bedda470599c1034d52f8d18e5ec03854fb7d723",
+     "bytes": 6981
+    },
+    {
+     "name": "run-1/record.json",
+     "sha256": "50cf03fe6d191006b36492daf66190d6b195d05d04b414db348c6ce14ca68fd9",
+     "bytes": 389
+    },
+    {
+     "name": "calibrate-2/record.json",
+     "sha256": "fd01c8b4e6f4a22a5e4238361184c7584db2786d87b7192c350e55bff9aa36e5",
+     "bytes": 1519
+    },
+    {
+     "name": "geometry-2/record.json",
+     "sha256": "fb43755150f948eb10bfe7a629557a2cdd5155dfee7b9d0d1b89545001233545",
+     "bytes": 1425
+    },
+    {
+     "name": "export-2/record.json",
+     "sha256": "81a3a60aa9f22897277a7928703ab769ba16b07d5099899c862895bd4ee659fb",
+     "bytes": 590
+    },
+    {
+     "name": "appearance-2/record.json",
+     "sha256": "1373cb34b9c295d10ebfcbbc6bb9acfd9e2c43727fc8f01771ac1b3b5a34a5f5",
+     "bytes": 1903
+    }
+   ],
+   "resources": [
+    {
+     "name": "pfh2_robe3010.mdl",
+     "sha256": "dc60eb460aea588e18f937e6f699935b59fa131aee2495fa1f07c7ff888ae93a",
+     "bytes": 2677955
+    },
+    {
+     "name": "pfh2_robe3010.mtr",
+     "sha256": "927b4a6535a79b5c283c4038b3148e13449ec70ceea4445fb8b7e68c08db8a2a",
+     "bytes": 170
+    },
+    {
+     "name": "pfh2_robe3010.plt",
+     "sha256": "f5f56c1b80ec5da6cc610e6254e6d904ee1d61972a2e29c486a414fd7fa29015",
+     "bytes": 8388632
+    },
+    {
+     "name": "pfh2_robe3010n.tga",
+     "sha256": "0a2de7e844f3c8b3634d273daf41f8742c42325d025a02f6b7809618ebbd789c",
+     "bytes": 3145746
+    }
+   ]
+  },
+  {
+   "model": "street-casual-jacket",
+   "body": "pfd0",
+   "number": 3010,
+   "tier": 2,
+   "brief": {
+    "name": "street-casual-jacket.json",
+    "sha256": "dace3d4dd4c7bbd6a3294897060547116d1a2ac0520633bfa2c3a9de4d657dca"
+   },
+   "bake": {
+    "sha256": "279b62a80b7abd5951efc93030815708883f499ea1404b5fdad63fcf596de200",
+    "materials": [
+     {
+      "name": "jacket",
+      "kind": "cloth",
+      "channels": [
+       "cloth1"
+      ],
+      "colour": [
+       92,
+       139,
+       161
+      ],
+      "lit": 179.9,
+      "suggested": [
+       38,
+       38,
+       42
+      ]
+     },
+     {
+      "name": "panels",
+      "kind": "cloth",
+      "channels": [
+       "cloth2"
+      ],
+      "colour": [
+       188,
+       163,
+       52
+      ],
+      "lit": 189.6,
+      "suggested": [
+       140,
+       36,
+       32
+      ]
+     },
+     {
+      "name": "zip",
+      "kind": "metal",
+      "channels": [
+       "metal2"
+      ],
+      "colour": [
+       1,
+       2,
+       3
+      ],
+      "lit": 240.0,
+      "suggested": [
+       120,
+       120,
+       124
+      ]
+     }
+    ],
+    "triangles": null
+   },
+   "records": [
+    {
+     "name": "corpsec-pilot/trial-ledger.json",
+     "sha256": "8050a0e4a33c4d7640168ed8bedda470599c1034d52f8d18e5ec03854fb7d723",
+     "bytes": 6981
+    },
+    {
+     "name": "run-1/record.json",
+     "sha256": "50cf03fe6d191006b36492daf66190d6b195d05d04b414db348c6ce14ca68fd9",
+     "bytes": 389
+    },
+    {
+     "name": "calibrate-2/record.json",
+     "sha256": "fd01c8b4e6f4a22a5e4238361184c7584db2786d87b7192c350e55bff9aa36e5",
+     "bytes": 1519
+    },
+    {
+     "name": "geometry-2/record.json",
+     "sha256": "fb43755150f948eb10bfe7a629557a2cdd5155dfee7b9d0d1b89545001233545",
+     "bytes": 1425
+    },
+    {
+     "name": "export-2/record.json",
+     "sha256": "81a3a60aa9f22897277a7928703ab769ba16b07d5099899c862895bd4ee659fb",
+     "bytes": 590
+    },
+    {
+     "name": "appearance-2/record.json",
+     "sha256": "1373cb34b9c295d10ebfcbbc6bb9acfd9e2c43727fc8f01771ac1b3b5a34a5f5",
+     "bytes": 1903
+    }
+   ],
+   "resources": [
+    {
+     "name": "pfd0_robe3010.mdl",
+     "sha256": "84caec8122584cabd89f2a9c503833459240d8135dc3c4c6219f671503cb06f7",
+     "bytes": 2744602
+    },
+    {
+     "name": "pfd0_robe3010.mtr",
+     "sha256": "894553ab5f1427205fad84a28f469b6f6b6bed911f8d677267a43c6b60b610b9",
+     "bytes": 170
+    },
+    {
+     "name": "pfd0_robe3010.plt",
+     "sha256": "d9af171a71894b4a62f76526c00380d3c95354846a89485e8882a6ba86b7a02c",
+     "bytes": 8388632
+    },
+    {
+     "name": "pfd0_robe3010n.tga",
+     "sha256": "68a2071aee46435ed8ba9885f49886c3e3a380696f71e327f2a34cabae0bee44",
+     "bytes": 3145746
+    }
+   ]
+  },
+  {
+   "model": "street-casual-jacket",
+   "body": "pfd2",
+   "number": 3010,
+   "tier": 2,
+   "brief": {
+    "name": "street-casual-jacket.json",
+    "sha256": "dace3d4dd4c7bbd6a3294897060547116d1a2ac0520633bfa2c3a9de4d657dca"
+   },
+   "bake": {
+    "sha256": "0074f129a7efa1ecd5dec1937b4132467324862b34a0b9d98401d8eb467608d7",
+    "materials": [
+     {
+      "name": "jacket",
+      "kind": "cloth",
+      "channels": [
+       "cloth1"
+      ],
+      "colour": [
+       92,
+       139,
+       161
+      ],
+      "lit": 179.9,
+      "suggested": [
+       38,
+       38,
+       42
+      ]
+     },
+     {
+      "name": "panels",
+      "kind": "cloth",
+      "channels": [
+       "cloth2"
+      ],
+      "colour": [
+       188,
+       163,
+       52
+      ],
+      "lit": 189.8,
+      "suggested": [
+       140,
+       36,
+       32
+      ]
+     },
+     {
+      "name": "zip",
+      "kind": "metal",
+      "channels": [
+       "metal2"
+      ],
+      "colour": [
+       2,
+       3,
+       4
+      ],
+      "lit": 240.0,
+      "suggested": [
+       120,
+       120,
+       124
+      ]
+     }
+    ],
+    "triangles": null
+   },
+   "records": [
+    {
+     "name": "corpsec-pilot/trial-ledger.json",
+     "sha256": "8050a0e4a33c4d7640168ed8bedda470599c1034d52f8d18e5ec03854fb7d723",
+     "bytes": 6981
+    },
+    {
+     "name": "run-1/record.json",
+     "sha256": "50cf03fe6d191006b36492daf66190d6b195d05d04b414db348c6ce14ca68fd9",
+     "bytes": 389
+    },
+    {
+     "name": "calibrate-2/record.json",
+     "sha256": "fd01c8b4e6f4a22a5e4238361184c7584db2786d87b7192c350e55bff9aa36e5",
+     "bytes": 1519
+    },
+    {
+     "name": "geometry-2/record.json",
+     "sha256": "fb43755150f948eb10bfe7a629557a2cdd5155dfee7b9d0d1b89545001233545",
+     "bytes": 1425
+    },
+    {
+     "name": "export-2/record.json",
+     "sha256": "81a3a60aa9f22897277a7928703ab769ba16b07d5099899c862895bd4ee659fb",
+     "bytes": 590
+    },
+    {
+     "name": "appearance-2/record.json",
+     "sha256": "1373cb34b9c295d10ebfcbbc6bb9acfd9e2c43727fc8f01771ac1b3b5a34a5f5",
+     "bytes": 1903
+    }
+   ],
+   "resources": [
+    {
+     "name": "pfd2_robe3010.mdl",
+     "sha256": "520b51f82c6b53f7c74ba500c052c17e847ad5415171f1a874fd1a7a6feeca62",
+     "bytes": 2742955
+    },
+    {
+     "name": "pfd2_robe3010.mtr",
+     "sha256": "f29dc76f61ffafa36e8beb21eb72bcf00a18030bf030de0587023e249ae91935",
+     "bytes": 170
+    },
+    {
+     "name": "pfd2_robe3010.plt",
+     "sha256": "3081628d843dd85be315affa915fb57cbb2ef08fe69f194ec593c1ba3ff0c29d",
+     "bytes": 8388632
+    },
+    {
+     "name": "pfd2_robe3010n.tga",
+     "sha256": "7823d460c3d94a5f1edafb7ced5f5ba2d4a4639cd1e7e5ac474cad596a138a06",
+     "bytes": 3145746
+    }
+   ]
+  },
+  {
+   "model": "street-casual-jacket",
+   "body": "pfe2",
+   "number": 3010,
+   "tier": 2,
+   "brief": {
+    "name": "street-casual-jacket.json",
+    "sha256": "dace3d4dd4c7bbd6a3294897060547116d1a2ac0520633bfa2c3a9de4d657dca"
+   },
+   "bake": {
+    "sha256": "54061a32f14757dec9b5a00c8299847114924825f9d15ba89909542fd2105cb1",
+    "materials": [
+     {
+      "name": "jacket",
+      "kind": "cloth",
+      "channels": [
+       "cloth1"
+      ],
+      "colour": [
+       92,
+       139,
+       161
+      ],
+      "lit": 179.9,
+      "suggested": [
+       38,
+       38,
+       42
+      ]
+     },
+     {
+      "name": "panels",
+      "kind": "cloth",
+      "channels": [
+       "cloth2"
+      ],
+      "colour": [
+       188,
+       162,
+       52
+      ],
+      "lit": 189.8,
+      "suggested": [
+       140,
+       36,
+       32
+      ]
+     },
+     {
+      "name": "zip",
+      "kind": "metal",
+      "channels": [
+       "metal2"
+      ],
+      "colour": [
+       1,
+       2,
+       3
+      ],
+      "lit": 240.0,
+      "suggested": [
+       120,
+       120,
+       124
+      ]
+     }
+    ],
+    "triangles": null
+   },
+   "records": [
+    {
+     "name": "corpsec-pilot/trial-ledger.json",
+     "sha256": "8050a0e4a33c4d7640168ed8bedda470599c1034d52f8d18e5ec03854fb7d723",
+     "bytes": 6981
+    },
+    {
+     "name": "run-1/record.json",
+     "sha256": "50cf03fe6d191006b36492daf66190d6b195d05d04b414db348c6ce14ca68fd9",
+     "bytes": 389
+    },
+    {
+     "name": "calibrate-2/record.json",
+     "sha256": "fd01c8b4e6f4a22a5e4238361184c7584db2786d87b7192c350e55bff9aa36e5",
+     "bytes": 1519
+    },
+    {
+     "name": "geometry-2/record.json",
+     "sha256": "fb43755150f948eb10bfe7a629557a2cdd5155dfee7b9d0d1b89545001233545",
+     "bytes": 1425
+    },
+    {
+     "name": "export-2/record.json",
+     "sha256": "81a3a60aa9f22897277a7928703ab769ba16b07d5099899c862895bd4ee659fb",
+     "bytes": 590
+    },
+    {
+     "name": "appearance-2/record.json",
+     "sha256": "1373cb34b9c295d10ebfcbbc6bb9acfd9e2c43727fc8f01771ac1b3b5a34a5f5",
+     "bytes": 1903
+    }
+   ],
+   "resources": [
+    {
+     "name": "pfe2_robe3010.mdl",
+     "sha256": "b0a3d4a13c248bb39474730dd20e27ca6d009d441271f648e007e10d85a41ecd",
+     "bytes": 2682597
+    },
+    {
+     "name": "pfe2_robe3010.mtr",
+     "sha256": "933d65ab33c19b9e9155aa880da235c73a11d112ff16de5d096e2474ae6383fc",
+     "bytes": 170
+    },
+    {
+     "name": "pfe2_robe3010.plt",
+     "sha256": "8438da2eb4178d4930c77c82828d6732730526920d8da342d7d05e5082ed1d4c",
+     "bytes": 8388632
+    },
+    {
+     "name": "pfe2_robe3010n.tga",
+     "sha256": "2493e2519df124e93fca39990c7ea3ebaaa3885c06b3898db2d955133eaafeda",
+     "bytes": 3145746
+    }
+   ]
+  },
+  {
+   "model": "street-casual-jacket",
+   "body": "pfo0",
+   "number": 3010,
+   "tier": 2,
+   "brief": {
+    "name": "street-casual-jacket.json",
+    "sha256": "dace3d4dd4c7bbd6a3294897060547116d1a2ac0520633bfa2c3a9de4d657dca"
+   },
+   "bake": {
+    "sha256": "004b44599b6a24d36123a669ebb2d1082768ce2e273eb41e6dc9b9669f152458",
+    "materials": [
+     {
+      "name": "jacket",
+      "kind": "cloth",
+      "channels": [
+       "cloth1"
+      ],
+      "colour": [
+       92,
+       139,
+       161
+      ],
+      "lit": 179.9,
+      "suggested": [
+       38,
+       38,
+       42
+      ]
+     },
+     {
+      "name": "panels",
+      "kind": "cloth",
+      "channels": [
+       "cloth2"
+      ],
+      "colour": [
+       188,
+       163,
+       52
+      ],
+      "lit": 189.6,
+      "suggested": [
+       140,
+       36,
+       32
+      ]
+     },
+     {
+      "name": "zip",
+      "kind": "metal",
+      "channels": [
+       "metal2"
+      ],
+      "colour": [
+       2,
+       3,
+       3
+      ],
+      "lit": 240.0,
+      "suggested": [
+       120,
+       120,
+       124
+      ]
+     }
+    ],
+    "triangles": null
+   },
+   "records": [
+    {
+     "name": "corpsec-pilot/trial-ledger.json",
+     "sha256": "8050a0e4a33c4d7640168ed8bedda470599c1034d52f8d18e5ec03854fb7d723",
+     "bytes": 6981
+    },
+    {
+     "name": "run-1/record.json",
+     "sha256": "50cf03fe6d191006b36492daf66190d6b195d05d04b414db348c6ce14ca68fd9",
+     "bytes": 389
+    },
+    {
+     "name": "calibrate-2/record.json",
+     "sha256": "fd01c8b4e6f4a22a5e4238361184c7584db2786d87b7192c350e55bff9aa36e5",
+     "bytes": 1519
+    },
+    {
+     "name": "geometry-2/record.json",
+     "sha256": "fb43755150f948eb10bfe7a629557a2cdd5155dfee7b9d0d1b89545001233545",
+     "bytes": 1425
+    },
+    {
+     "name": "export-2/record.json",
+     "sha256": "81a3a60aa9f22897277a7928703ab769ba16b07d5099899c862895bd4ee659fb",
+     "bytes": 590
+    },
+    {
+     "name": "appearance-2/record.json",
+     "sha256": "1373cb34b9c295d10ebfcbbc6bb9acfd9e2c43727fc8f01771ac1b3b5a34a5f5",
+     "bytes": 1903
+    }
+   ],
+   "resources": [
+    {
+     "name": "pfo0_robe3010.mdl",
+     "sha256": "9f9251f0cdc088c6ea39ef0dec9a690386c94d4a0edde1a59d8d0ee4512e7671",
+     "bytes": 2680144
+    },
+    {
+     "name": "pfo0_robe3010.mtr",
+     "sha256": "486550305d612ad4f8e48a6cb7ef0d650886ab58c8d1379589e39a759088ce9a",
+     "bytes": 170
+    },
+    {
+     "name": "pfo0_robe3010.plt",
+     "sha256": "2ee0dd3a6d800926b5fb39a2c929ed3633f7c98b7aa8ae7a1c07cec1417f8e51",
+     "bytes": 8388632
+    },
+    {
+     "name": "pfo0_robe3010n.tga",
+     "sha256": "18f97208ec1dae102cca38345afae4a4cbccbaf05c6166da10b180817d712493",
+     "bytes": 3145746
+    }
+   ]
+  },
+  {
+   "model": "street-casual-jacket",
+   "body": "pmd0",
+   "number": 3010,
+   "tier": 2,
+   "brief": {
+    "name": "street-casual-jacket.json",
+    "sha256": "dace3d4dd4c7bbd6a3294897060547116d1a2ac0520633bfa2c3a9de4d657dca"
+   },
+   "bake": {
+    "sha256": "a375270c7cae32966060d0f8074daf0d48a82051dcdcbd9a2d465071e9168dc0",
+    "materials": [
+     {
+      "name": "jacket",
+      "kind": "cloth",
+      "channels": [
+       "cloth1"
+      ],
+      "colour": [
+       92,
+       139,
+       161
+      ],
+      "lit": 179.9,
+      "suggested": [
+       38,
+       38,
+       42
+      ]
+     },
+     {
+      "name": "panels",
+      "kind": "cloth",
+      "channels": [
+       "cloth2"
+      ],
+      "colour": [
+       188,
+       163,
+       52
+      ],
+      "lit": 189.7,
+      "suggested": [
+       140,
+       36,
+       32
+      ]
+     },
+     {
+      "name": "zip",
+      "kind": "metal",
+      "channels": [
+       "metal2"
+      ],
+      "colour": [
+       1,
+       2,
+       3
+      ],
+      "lit": 240.0,
+      "suggested": [
+       120,
+       120,
+       124
+      ]
+     }
+    ],
+    "triangles": null
+   },
+   "records": [
+    {
+     "name": "corpsec-pilot/trial-ledger.json",
+     "sha256": "8050a0e4a33c4d7640168ed8bedda470599c1034d52f8d18e5ec03854fb7d723",
+     "bytes": 6981
+    },
+    {
+     "name": "run-1/record.json",
+     "sha256": "50cf03fe6d191006b36492daf66190d6b195d05d04b414db348c6ce14ca68fd9",
+     "bytes": 389
+    },
+    {
+     "name": "calibrate-2/record.json",
+     "sha256": "fd01c8b4e6f4a22a5e4238361184c7584db2786d87b7192c350e55bff9aa36e5",
+     "bytes": 1519
+    },
+    {
+     "name": "geometry-2/record.json",
+     "sha256": "fb43755150f948eb10bfe7a629557a2cdd5155dfee7b9d0d1b89545001233545",
+     "bytes": 1425
+    },
+    {
+     "name": "export-2/record.json",
+     "sha256": "81a3a60aa9f22897277a7928703ab769ba16b07d5099899c862895bd4ee659fb",
+     "bytes": 590
+    },
+    {
+     "name": "appearance-2/record.json",
+     "sha256": "1373cb34b9c295d10ebfcbbc6bb9acfd9e2c43727fc8f01771ac1b3b5a34a5f5",
+     "bytes": 1903
+    }
+   ],
+   "resources": [
+    {
+     "name": "pmd0_robe3010.mdl",
+     "sha256": "5c98857605a5d1db76698163673ce6e783e72eac5cacf6b7360eaa51825463e4",
+     "bytes": 2708705
+    },
+    {
+     "name": "pmd0_robe3010.mtr",
+     "sha256": "42d373b21169fd778f6308d4f6e0641c03817c8f090b5bfd1044829975d7e304",
+     "bytes": 170
+    },
+    {
+     "name": "pmd0_robe3010.plt",
+     "sha256": "5d16d42fdc0a60dcdd06e5aa0f994bea67325b5a5abfa221275749e55518ce12",
+     "bytes": 8388632
+    },
+    {
+     "name": "pmd0_robe3010n.tga",
+     "sha256": "2143d3b0b0c7aa8a821e33adb2a7b9dd518c42bb7f8cc43d613dee6665715778",
+     "bytes": 3145746
+    }
+   ]
+  },
+  {
+   "model": "street-casual-jacket",
+   "body": "pfg0",
+   "number": 3010,
+   "tier": 2,
+   "brief": {
+    "name": "street-casual-jacket.json",
+    "sha256": "dace3d4dd4c7bbd6a3294897060547116d1a2ac0520633bfa2c3a9de4d657dca"
+   },
+   "bake": {
+    "sha256": "8b968c19843e7ec26d612fde029b69bcc5ccd05f5033e2957c69f480a5493bcc",
+    "materials": [
+     {
+      "name": "jacket",
+      "kind": "cloth",
+      "channels": [
+       "cloth1"
+      ],
+      "colour": [
+       92,
+       139,
+       161
+      ],
+      "lit": 179.9,
+      "suggested": [
+       38,
+       38,
+       42
+      ]
+     },
+     {
+      "name": "panels",
+      "kind": "cloth",
+      "channels": [
+       "cloth2"
+      ],
+      "colour": [
+       187,
+       162,
+       52
+      ],
+      "lit": 190.4,
+      "suggested": [
+       140,
+       36,
+       32
+      ]
+     },
+     {
+      "name": "zip",
+      "kind": "metal",
+      "channels": [
+       "metal2"
+      ],
+      "colour": [
+       2,
+       3,
+       4
+      ],
+      "lit": 240.0,
+      "suggested": [
+       120,
+       120,
+       124
+      ]
+     }
+    ],
+    "triangles": null
+   },
+   "records": [
+    {
+     "name": "corpsec-pilot/trial-ledger.json",
+     "sha256": "8050a0e4a33c4d7640168ed8bedda470599c1034d52f8d18e5ec03854fb7d723",
+     "bytes": 6981
+    },
+    {
+     "name": "run-1/record.json",
+     "sha256": "50cf03fe6d191006b36492daf66190d6b195d05d04b414db348c6ce14ca68fd9",
+     "bytes": 389
+    },
+    {
+     "name": "calibrate-2/record.json",
+     "sha256": "fd01c8b4e6f4a22a5e4238361184c7584db2786d87b7192c350e55bff9aa36e5",
+     "bytes": 1519
+    },
+    {
+     "name": "geometry-2/record.json",
+     "sha256": "fb43755150f948eb10bfe7a629557a2cdd5155dfee7b9d0d1b89545001233545",
+     "bytes": 1425
+    },
+    {
+     "name": "export-2/record.json",
+     "sha256": "81a3a60aa9f22897277a7928703ab769ba16b07d5099899c862895bd4ee659fb",
+     "bytes": 590
+    },
+    {
+     "name": "appearance-2/record.json",
+     "sha256": "1373cb34b9c295d10ebfcbbc6bb9acfd9e2c43727fc8f01771ac1b3b5a34a5f5",
+     "bytes": 1903
+    }
+   ],
+   "resources": [
+    {
+     "name": "pfg0_robe3010.mdl",
+     "sha256": "fcad8eaf9719afc34d4514b032b05923b2543d42c6fbc5734587f32f26b67405",
+     "bytes": 2605521
+    },
+    {
+     "name": "pfg0_robe3010.mtr",
+     "sha256": "18c7dc240b33bc31597453f872d1cc87e7c83ffecfb611f1a639becdbcbda8a3",
+     "bytes": 170
+    },
+    {
+     "name": "pfg0_robe3010.plt",
+     "sha256": "6a33db1763919f1a229595d120dc533d57acb8a06d82590ae288dd98d2ed8452",
+     "bytes": 8388632
+    },
+    {
+     "name": "pfg0_robe3010n.tga",
+     "sha256": "189c4c412fba9e9fb5d259e7ed9355adb20ce2b80d6af897b70fc91a31fd920f",
+     "bytes": 3145746
+    }
+   ]
+  },
+  {
+   "model": "street-casual-jacket",
+   "body": "pfo2",
+   "number": 3010,
+   "tier": 2,
+   "brief": {
+    "name": "street-casual-jacket.json",
+    "sha256": "dace3d4dd4c7bbd6a3294897060547116d1a2ac0520633bfa2c3a9de4d657dca"
+   },
+   "bake": {
+    "sha256": "2eb101d38a91649e59e8a8f8097b8b24720b2dcb63bb64aa35bd34e366cccfaf",
+    "materials": [
+     {
+      "name": "jacket",
+      "kind": "cloth",
+      "channels": [
+       "cloth1"
+      ],
+      "colour": [
+       92,
+       139,
+       161
+      ],
+      "lit": 179.9,
+      "suggested": [
+       38,
+       38,
+       42
+      ]
+     },
+     {
+      "name": "panels",
+      "kind": "cloth",
+      "channels": [
+       "cloth2"
+      ],
+      "colour": [
+       188,
+       163,
+       52
+      ],
+      "lit": 189.8,
+      "suggested": [
+       140,
+       36,
+       32
+      ]
+     },
+     {
+      "name": "zip",
+      "kind": "metal",
+      "channels": [
+       "metal2"
+      ],
+      "colour": [
+       2,
+       3,
+       4
+      ],
+      "lit": 240.0,
+      "suggested": [
+       120,
+       120,
+       124
+      ]
+     }
+    ],
+    "triangles": null
+   },
+   "records": [
+    {
+     "name": "corpsec-pilot/trial-ledger.json",
+     "sha256": "8050a0e4a33c4d7640168ed8bedda470599c1034d52f8d18e5ec03854fb7d723",
+     "bytes": 6981
+    },
+    {
+     "name": "run-1/record.json",
+     "sha256": "50cf03fe6d191006b36492daf66190d6b195d05d04b414db348c6ce14ca68fd9",
+     "bytes": 389
+    },
+    {
+     "name": "calibrate-2/record.json",
+     "sha256": "fd01c8b4e6f4a22a5e4238361184c7584db2786d87b7192c350e55bff9aa36e5",
+     "bytes": 1519
+    },
+    {
+     "name": "geometry-2/record.json",
+     "sha256": "fb43755150f948eb10bfe7a629557a2cdd5155dfee7b9d0d1b89545001233545",
+     "bytes": 1425
+    },
+    {
+     "name": "export-2/record.json",
+     "sha256": "81a3a60aa9f22897277a7928703ab769ba16b07d5099899c862895bd4ee659fb",
+     "bytes": 590
+    },
+    {
+     "name": "appearance-2/record.json",
+     "sha256": "1373cb34b9c295d10ebfcbbc6bb9acfd9e2c43727fc8f01771ac1b3b5a34a5f5",
+     "bytes": 1903
+    }
+   ],
+   "resources": [
+    {
+     "name": "pfo2_robe3010.mdl",
+     "sha256": "362d612c2a4eed96bb37f6643ffff75da17bb8cb4263899eb39a48f89650dd22",
+     "bytes": 2652607
+    },
+    {
+     "name": "pfo2_robe3010.mtr",
+     "sha256": "963d02eb70a8cdfd11dea6314280b740b6e21fd68858fa051f45797c011b4948",
+     "bytes": 170
+    },
+    {
+     "name": "pfo2_robe3010.plt",
+     "sha256": "57c8f9d3f0be2c0774ead51cdcb5e76582822ef07d375f4b657d944be95ff528",
+     "bytes": 8388632
+    },
+    {
+     "name": "pfo2_robe3010n.tga",
+     "sha256": "79a9728d456d91ccae9dfe2e6f55f842b88bfba1e15903fd39e9c57c1e5df482",
+     "bytes": 3145746
+    }
+   ]
+  },
+  {
+   "model": "street-casual-jacket",
+   "body": "pmg2",
+   "number": 3010,
+   "tier": 2,
+   "brief": {
+    "name": "street-casual-jacket.json",
+    "sha256": "dace3d4dd4c7bbd6a3294897060547116d1a2ac0520633bfa2c3a9de4d657dca"
+   },
+   "bake": {
+    "sha256": "644640aa1c7495e3a2287c95c73752e360c25c8169b27aa64b2e5a6485fc527d",
+    "materials": [
+     {
+      "name": "jacket",
+      "kind": "cloth",
+      "channels": [
+       "cloth1"
+      ],
+      "colour": [
+       92,
+       139,
+       161
+      ],
+      "lit": 179.9,
+      "suggested": [
+       38,
+       38,
+       42
+      ]
+     },
+     {
+      "name": "panels",
+      "kind": "cloth",
+      "channels": [
+       "cloth2"
+      ],
+      "colour": [
+       186,
+       161,
+       52
+      ],
+      "lit": 191.5,
+      "suggested": [
+       140,
+       36,
+       32
+      ]
+     },
+     {
+      "name": "zip",
+      "kind": "metal",
+      "channels": [
+       "metal2"
+      ],
+      "colour": [
+       3,
+       4,
+       5
+      ],
+      "lit": 240.0,
+      "suggested": [
+       120,
+       120,
+       124
+      ]
+     }
+    ],
+    "triangles": null
+   },
+   "records": [
+    {
+     "name": "corpsec-pilot/trial-ledger.json",
+     "sha256": "8050a0e4a33c4d7640168ed8bedda470599c1034d52f8d18e5ec03854fb7d723",
+     "bytes": 6981
+    },
+    {
+     "name": "run-1/record.json",
+     "sha256": "50cf03fe6d191006b36492daf66190d6b195d05d04b414db348c6ce14ca68fd9",
+     "bytes": 389
+    },
+    {
+     "name": "calibrate-2/record.json",
+     "sha256": "fd01c8b4e6f4a22a5e4238361184c7584db2786d87b7192c350e55bff9aa36e5",
+     "bytes": 1519
+    },
+    {
+     "name": "geometry-2/record.json",
+     "sha256": "fb43755150f948eb10bfe7a629557a2cdd5155dfee7b9d0d1b89545001233545",
+     "bytes": 1425
+    },
+    {
+     "name": "export-2/record.json",
+     "sha256": "81a3a60aa9f22897277a7928703ab769ba16b07d5099899c862895bd4ee659fb",
+     "bytes": 590
+    },
+    {
+     "name": "appearance-2/record.json",
+     "sha256": "1373cb34b9c295d10ebfcbbc6bb9acfd9e2c43727fc8f01771ac1b3b5a34a5f5",
+     "bytes": 1903
+    }
+   ],
+   "resources": [
+    {
+     "name": "pmg2_robe3010.mdl",
+     "sha256": "7058c3939dce59225e45ede751fe80902081b6ecb9ba80770e53f92eae0d41be",
+     "bytes": 2501019
+    },
+    {
+     "name": "pmg2_robe3010.mtr",
+     "sha256": "164f99c6417bee0e7d1e4eb0c83490e63116a5261a22f85ea2f9e05afa9c8b35",
+     "bytes": 170
+    },
+    {
+     "name": "pmg2_robe3010.plt",
+     "sha256": "37c5397dc619a75707c19961a92360d3ed00498a3e6b14af133ac7fd834e569e",
+     "bytes": 8388632
+    },
+    {
+     "name": "pmg2_robe3010n.tga",
+     "sha256": "bbe7bbd78e10c49a1602096b54faf0e0d9efb779836cdd2324840c11405ab84d",
+     "bytes": 3145746
+    }
+   ]
+  },
+  {
+   "model": "street-casual-jacket",
+   "body": "pmo0",
+   "number": 3010,
+   "tier": 2,
+   "brief": {
+    "name": "street-casual-jacket.json",
+    "sha256": "dace3d4dd4c7bbd6a3294897060547116d1a2ac0520633bfa2c3a9de4d657dca"
+   },
+   "bake": {
+    "sha256": "c2b093e5686268eceef836d3a0d17d94354809bf0b3a2b4e6657e15a0bb2ce6e",
+    "materials": [
+     {
+      "name": "jacket",
+      "kind": "cloth",
+      "channels": [
+       "cloth1"
+      ],
+      "colour": [
+       92,
+       139,
+       161
+      ],
+      "lit": 179.9,
+      "suggested": [
+       38,
+       38,
+       42
+      ]
+     },
+     {
+      "name": "panels",
+      "kind": "cloth",
+      "channels": [
+       "cloth2"
+      ],
+      "colour": [
+       188,
+       162,
+       52
+      ],
+      "lit": 189.9,
+      "suggested": [
+       140,
+       36,
+       32
+      ]
+     },
+     {
+      "name": "zip",
+      "kind": "metal",
+      "channels": [
+       "metal2"
+      ],
+      "colour": [
+       2,
+       3,
+       4
+      ],
+      "lit": 240.0,
+      "suggested": [
+       120,
+       120,
+       124
+      ]
+     }
+    ],
+    "triangles": null
+   },
+   "records": [
+    {
+     "name": "corpsec-pilot/trial-ledger.json",
+     "sha256": "8050a0e4a33c4d7640168ed8bedda470599c1034d52f8d18e5ec03854fb7d723",
+     "bytes": 6981
+    },
+    {
+     "name": "run-1/record.json",
+     "sha256": "50cf03fe6d191006b36492daf66190d6b195d05d04b414db348c6ce14ca68fd9",
+     "bytes": 389
+    },
+    {
+     "name": "calibrate-2/record.json",
+     "sha256": "fd01c8b4e6f4a22a5e4238361184c7584db2786d87b7192c350e55bff9aa36e5",
+     "bytes": 1519
+    },
+    {
+     "name": "geometry-2/record.json",
+     "sha256": "fb43755150f948eb10bfe7a629557a2cdd5155dfee7b9d0d1b89545001233545",
+     "bytes": 1425
+    },
+    {
+     "name": "export-2/record.json",
+     "sha256": "81a3a60aa9f22897277a7928703ab769ba16b07d5099899c862895bd4ee659fb",
+     "bytes": 590
+    },
+    {
+     "name": "appearance-2/record.json",
+     "sha256": "1373cb34b9c295d10ebfcbbc6bb9acfd9e2c43727fc8f01771ac1b3b5a34a5f5",
+     "bytes": 1903
+    }
+   ],
+   "resources": [
+    {
+     "name": "pmo0_robe3010.mdl",
+     "sha256": "53f193cde3af2a9b7906515586ac52751290a942714c811b66420d0d5db14ef6",
+     "bytes": 2585163
+    },
+    {
+     "name": "pmo0_robe3010.mtr",
+     "sha256": "0caaaf9429d873953bf0a5745f2bf51c96dff06cadca40c5a43aae87f8c1ec48",
+     "bytes": 170
+    },
+    {
+     "name": "pmo0_robe3010.plt",
+     "sha256": "b76c470b323eca2a95e5cf996e8cd9ec4188a72091dded0301e2332a3fde9bab",
+     "bytes": 8388632
+    },
+    {
+     "name": "pmo0_robe3010n.tga",
+     "sha256": "f5b25eef54b6d840a6eefc6c31e4e43b8265e0584d7d4cda0519b27aceb188e5",
+     "bytes": 3145746
+    }
+   ]
+  },
+  {
+   "model": "street-casual-jacket",
+   "body": "pmd2",
+   "number": 3010,
+   "tier": 2,
+   "brief": {
+    "name": "street-casual-jacket.json",
+    "sha256": "dace3d4dd4c7bbd6a3294897060547116d1a2ac0520633bfa2c3a9de4d657dca"
+   },
+   "bake": {
+    "sha256": "a63a215a263e4befee7aee8877f3cfd0d7bc85d61a0a94a970d2dc6239bf5a60",
+    "materials": [
+     {
+      "name": "jacket",
+      "kind": "cloth",
+      "channels": [
+       "cloth1"
+      ],
+      "colour": [
+       92,
+       139,
+       161
+      ],
+      "lit": 179.9,
+      "suggested": [
+       38,
+       38,
+       42
+      ]
+     },
+     {
+      "name": "panels",
+      "kind": "cloth",
+      "channels": [
+       "cloth2"
+      ],
+      "colour": [
+       188,
+       163,
+       52
+      ],
+      "lit": 189.8,
+      "suggested": [
+       140,
+       36,
+       32
+      ]
+     },
+     {
+      "name": "zip",
+      "kind": "metal",
+      "channels": [
+       "metal2"
+      ],
+      "colour": [
+       2,
+       3,
+       4
+      ],
+      "lit": 240.0,
+      "suggested": [
+       120,
+       120,
+       124
+      ]
+     }
+    ],
+    "triangles": null
+   },
+   "records": [
+    {
+     "name": "corpsec-pilot/trial-ledger.json",
+     "sha256": "8050a0e4a33c4d7640168ed8bedda470599c1034d52f8d18e5ec03854fb7d723",
+     "bytes": 6981
+    },
+    {
+     "name": "run-1/record.json",
+     "sha256": "50cf03fe6d191006b36492daf66190d6b195d05d04b414db348c6ce14ca68fd9",
+     "bytes": 389
+    },
+    {
+     "name": "calibrate-2/record.json",
+     "sha256": "fd01c8b4e6f4a22a5e4238361184c7584db2786d87b7192c350e55bff9aa36e5",
+     "bytes": 1519
+    },
+    {
+     "name": "geometry-2/record.json",
+     "sha256": "fb43755150f948eb10bfe7a629557a2cdd5155dfee7b9d0d1b89545001233545",
+     "bytes": 1425
+    },
+    {
+     "name": "export-2/record.json",
+     "sha256": "81a3a60aa9f22897277a7928703ab769ba16b07d5099899c862895bd4ee659fb",
+     "bytes": 590
+    },
+    {
+     "name": "appearance-2/record.json",
+     "sha256": "1373cb34b9c295d10ebfcbbc6bb9acfd9e2c43727fc8f01771ac1b3b5a34a5f5",
+     "bytes": 1903
+    }
+   ],
+   "resources": [
+    {
+     "name": "pmd2_robe3010.mdl",
+     "sha256": "1acba006c9839ff734553fd32200a0e0107f56f511685eeef9fbe29c8d08ac2d",
+     "bytes": 2691914
+    },
+    {
+     "name": "pmd2_robe3010.mtr",
+     "sha256": "b38a18f9727b57aa3a5c715266f1ff553ef23124df5dca406c8f318116fc7fcc",
+     "bytes": 170
+    },
+    {
+     "name": "pmd2_robe3010.plt",
+     "sha256": "527d31f07df2f0b6378e9cd4486e43d985f877d1c5414ed6a877168e4316f5b3",
+     "bytes": 8388632
+    },
+    {
+     "name": "pmd2_robe3010n.tga",
+     "sha256": "7cc0651f8c05332eacd0664e1bc4aea44b8101bb5564f95e9721bee6d7f398b4",
+     "bytes": 3145746
+    }
+   ]
+  },
+  {
+   "model": "street-casual-jacket",
+   "body": "pmg0",
+   "number": 3010,
+   "tier": 2,
+   "brief": {
+    "name": "street-casual-jacket.json",
+    "sha256": "dace3d4dd4c7bbd6a3294897060547116d1a2ac0520633bfa2c3a9de4d657dca"
+   },
+   "bake": {
+    "sha256": "a4a9977c90b4f493486c9a55c68576982cc89cc5251fc93e2c82580796abf9a7",
+    "materials": [
+     {
+      "name": "jacket",
+      "kind": "cloth",
+      "channels": [
+       "cloth1"
+      ],
+      "colour": [
+       92,
+       139,
+       161
+      ],
+      "lit": 179.9,
+      "suggested": [
+       38,
+       38,
+       42
+      ]
+     },
+     {
+      "name": "panels",
+      "kind": "cloth",
+      "channels": [
+       "cloth2"
+      ],
+      "colour": [
+       187,
+       161,
+       52
+      ],
+      "lit": 191.2,
+      "suggested": [
+       140,
+       36,
+       32
+      ]
+     },
+     {
+      "name": "zip",
+      "kind": "metal",
+      "channels": [
+       "metal2"
+      ],
+      "colour": [
+       2,
+       4,
+       5
+      ],
+      "lit": 240.0,
+      "suggested": [
+       120,
+       120,
+       124
+      ]
+     }
+    ],
+    "triangles": null
+   },
+   "records": [
+    {
+     "name": "corpsec-pilot/trial-ledger.json",
+     "sha256": "8050a0e4a33c4d7640168ed8bedda470599c1034d52f8d18e5ec03854fb7d723",
+     "bytes": 6981
+    },
+    {
+     "name": "run-1/record.json",
+     "sha256": "50cf03fe6d191006b36492daf66190d6b195d05d04b414db348c6ce14ca68fd9",
+     "bytes": 389
+    },
+    {
+     "name": "calibrate-2/record.json",
+     "sha256": "fd01c8b4e6f4a22a5e4238361184c7584db2786d87b7192c350e55bff9aa36e5",
+     "bytes": 1519
+    },
+    {
+     "name": "geometry-2/record.json",
+     "sha256": "fb43755150f948eb10bfe7a629557a2cdd5155dfee7b9d0d1b89545001233545",
+     "bytes": 1425
+    },
+    {
+     "name": "export-2/record.json",
+     "sha256": "81a3a60aa9f22897277a7928703ab769ba16b07d5099899c862895bd4ee659fb",
+     "bytes": 590
+    },
+    {
+     "name": "appearance-2/record.json",
+     "sha256": "1373cb34b9c295d10ebfcbbc6bb9acfd9e2c43727fc8f01771ac1b3b5a34a5f5",
+     "bytes": 1903
+    }
+   ],
+   "resources": [
+    {
+     "name": "pmg0_robe3010.mdl",
+     "sha256": "6c5d7bd6d96bc24bd95994093655c17b3fc785ac85a0a0ce84c278bc3b71d333",
+     "bytes": 2522404
+    },
+    {
+     "name": "pmg0_robe3010.mtr",
+     "sha256": "08a57329c49b75ef2c3d4be7ef006f4b6c8e47d4a703af144dcd8ccdf70d469b",
+     "bytes": 170
+    },
+    {
+     "name": "pmg0_robe3010.plt",
+     "sha256": "a52b4d0813ddb8c6a18f63ff098a836262f39a404eb9555f1b103364eee3d834",
+     "bytes": 8388632
+    },
+    {
+     "name": "pmg0_robe3010n.tga",
+     "sha256": "83e3a4905b96fa506b27575ee32ed5ea9eb663a0a65c3203193d9a2880d86fb9",
+     "bytes": 3145746
+    }
+   ]
+  },
+  {
+   "model": "street-casual-jacket",
+   "body": "pfg2",
+   "number": 3010,
+   "tier": 2,
+   "brief": {
+    "name": "street-casual-jacket.json",
+    "sha256": "dace3d4dd4c7bbd6a3294897060547116d1a2ac0520633bfa2c3a9de4d657dca"
+   },
+   "bake": {
+    "sha256": "3967ee77d49426602ef44a74dc10a336b5f37d45666fd6290c64f2b9963eb781",
+    "materials": [
+     {
+      "name": "jacket",
+      "kind": "cloth",
+      "channels": [
+       "cloth1"
+      ],
+      "colour": [
+       92,
+       139,
+       161
+      ],
+      "lit": 180.0,
+      "suggested": [
+       38,
+       38,
+       42
+      ]
+     },
+     {
+      "name": "panels",
+      "kind": "cloth",
+      "channels": [
+       "cloth2"
+      ],
+      "colour": [
+       187,
+       161,
+       52
+      ],
+      "lit": 190.9,
+      "suggested": [
+       140,
+       36,
+       32
+      ]
+     },
+     {
+      "name": "zip",
+      "kind": "metal",
+      "channels": [
+       "metal2"
+      ],
+      "colour": [
+       2,
+       4,
+       5
+      ],
+      "lit": 240.0,
+      "suggested": [
+       120,
+       120,
+       124
+      ]
+     }
+    ],
+    "triangles": null
+   },
+   "records": [
+    {
+     "name": "corpsec-pilot/trial-ledger.json",
+     "sha256": "8050a0e4a33c4d7640168ed8bedda470599c1034d52f8d18e5ec03854fb7d723",
+     "bytes": 6981
+    },
+    {
+     "name": "run-1/record.json",
+     "sha256": "50cf03fe6d191006b36492daf66190d6b195d05d04b414db348c6ce14ca68fd9",
+     "bytes": 389
+    },
+    {
+     "name": "calibrate-2/record.json",
+     "sha256": "fd01c8b4e6f4a22a5e4238361184c7584db2786d87b7192c350e55bff9aa36e5",
+     "bytes": 1519
+    },
+    {
+     "name": "geometry-2/record.json",
+     "sha256": "fb43755150f948eb10bfe7a629557a2cdd5155dfee7b9d0d1b89545001233545",
+     "bytes": 1425
+    },
+    {
+     "name": "export-2/record.json",
+     "sha256": "81a3a60aa9f22897277a7928703ab769ba16b07d5099899c862895bd4ee659fb",
+     "bytes": 590
+    },
+    {
+     "name": "appearance-2/record.json",
+     "sha256": "1373cb34b9c295d10ebfcbbc6bb9acfd9e2c43727fc8f01771ac1b3b5a34a5f5",
+     "bytes": 1903
+    }
+   ],
+   "resources": [
+    {
+     "name": "pfg2_robe3010.mdl",
+     "sha256": "1f88357b1d44b5facbb5ad290ce28c7bbcea1d4f7707bf2df1c6e576a21028e4",
+     "bytes": 2554973
+    },
+    {
+     "name": "pfg2_robe3010.mtr",
+     "sha256": "bda16b1c6a5f921c70e32319690c47a86451291285ee6789f804e2ad80592da6",
+     "bytes": 170
+    },
+    {
+     "name": "pfg2_robe3010.plt",
+     "sha256": "8ee678ea9bfcafdd9b0ea77041aebd92bc6e884a501321272f321ffe33e21a02",
+     "bytes": 8388632
+    },
+    {
+     "name": "pfg2_robe3010n.tga",
+     "sha256": "cb3935f2a3566d07f8a66352cf9a67955925da1ac701dfa65d3d298577e05889",
+     "bytes": 3145746
+    }
+   ]
+  },
+  {
+   "model": "street-casual-jacket",
+   "body": "pmo2",
+   "number": 3010,
+   "tier": 2,
+   "brief": {
+    "name": "street-casual-jacket.json",
+    "sha256": "dace3d4dd4c7bbd6a3294897060547116d1a2ac0520633bfa2c3a9de4d657dca"
+   },
+   "bake": {
+    "sha256": "bd7b170113f676b2927854dbed36f8cdf54c51f8a4a23319c52557441f0ba240",
+    "materials": [
+     {
+      "name": "jacket",
+      "kind": "cloth",
+      "channels": [
+       "cloth1"
+      ],
+      "colour": [
+       92,
+       139,
+       161
+      ],
+      "lit": 179.9,
+      "suggested": [
+       38,
+       38,
+       42
+      ]
+     },
+     {
+      "name": "panels",
+      "kind": "cloth",
+      "channels": [
+       "cloth2"
+      ],
+      "colour": [
+       188,
+       163,
+       52
+      ],
+      "lit": 189.8,
+      "suggested": [
+       140,
+       36,
+       32
+      ]
+     },
+     {
+      "name": "zip",
+      "kind": "metal",
+      "channels": [
+       "metal2"
+      ],
+      "colour": [
+       2,
+       3,
+       4
+      ],
+      "lit": 240.0,
+      "suggested": [
+       120,
+       120,
+       124
+      ]
+     }
+    ],
+    "triangles": null
+   },
+   "records": [
+    {
+     "name": "corpsec-pilot/trial-ledger.json",
+     "sha256": "8050a0e4a33c4d7640168ed8bedda470599c1034d52f8d18e5ec03854fb7d723",
+     "bytes": 6981
+    },
+    {
+     "name": "run-1/record.json",
+     "sha256": "50cf03fe6d191006b36492daf66190d6b195d05d04b414db348c6ce14ca68fd9",
+     "bytes": 389
+    },
+    {
+     "name": "calibrate-2/record.json",
+     "sha256": "fd01c8b4e6f4a22a5e4238361184c7584db2786d87b7192c350e55bff9aa36e5",
+     "bytes": 1519
+    },
+    {
+     "name": "geometry-2/record.json",
+     "sha256": "fb43755150f948eb10bfe7a629557a2cdd5155dfee7b9d0d1b89545001233545",
+     "bytes": 1425
+    },
+    {
+     "name": "export-2/record.json",
+     "sha256": "81a3a60aa9f22897277a7928703ab769ba16b07d5099899c862895bd4ee659fb",
+     "bytes": 590
+    },
+    {
+     "name": "appearance-2/record.json",
+     "sha256": "1373cb34b9c295d10ebfcbbc6bb9acfd9e2c43727fc8f01771ac1b3b5a34a5f5",
+     "bytes": 1903
+    }
+   ],
+   "resources": [
+    {
+     "name": "pmo2_robe3010.mdl",
+     "sha256": "550775fd1fb55f70bc04d05689963229fbd7e68eaf366487e6c49477b6c4634a",
+     "bytes": 2573692
+    },
+    {
+     "name": "pmo2_robe3010.mtr",
+     "sha256": "b0b11826c9c98440c645f77225e67c263cb2500c1de4e768b913c78a1d3c35a5",
+     "bytes": 170
+    },
+    {
+     "name": "pmo2_robe3010.plt",
+     "sha256": "8dab34566de7c7c1d0b22909ae48d3e72858365287f92033c2bb4a0d98a92e38",
+     "bytes": 8388632
+    },
+    {
+     "name": "pmo2_robe3010n.tga",
+     "sha256": "50853b0f8ddc2ebfbf3afbef25f7d1c690542fd5a31e4892f34bbed3f1b227fe",
+     "bytes": 3145746
     }
    ]
   }

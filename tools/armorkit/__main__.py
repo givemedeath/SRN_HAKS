@@ -198,6 +198,32 @@ def command_accessory(args):
         raise SystemExit(1)
 
 
+def command_robe(args):
+    from . import brief, robe
+    if args.step == 'build':
+        registry.require(all(given for given in (args.mesh, args.colours, args.raw, args.xatlas, args.number, args.body_pack)),
+                         'build takes --mesh, --colours, --raw, --xatlas, --number and --body-pack')
+        record = robe.run(brief.load(args.brief), args.mesh, args.colours, args.raw, layout_library(args.xatlas), args.output, args.body_pack,
+                          args.number, body=args.body, outfit=over_outfit(args.over), animations=args.animations, say=lambda *said: print(*said, flush=True))
+        print(json.dumps({key: record[key] for key in ('model', 'body', 'number', 'models', 'gates')}))
+        if not record['gates']['passed']:
+            raise SystemExit(1)
+        return
+    registry.require(args.body_pack, 'review takes --body-pack')
+    print(json.dumps(robe.review(args.output, args.body_pack, args.animations, body=args.body, sheet=args.sheet, outfit=over_outfit(args.over)), indent=1))
+
+
+def command_coat_overlays(args):
+    from pathlib import Path
+    from . import robe
+    output = Path(args.output)
+    output.mkdir(parents=True, exist_ok=True)
+    written = robe.overlays(args.body_pack, args.animations, args.body or registry.BODIES)
+    for name, text in written.items():
+        (output / (name + '.mdl')).write_text(text, encoding='cp1252', newline='\n')
+    print(json.dumps(sorted(written)))
+
+
 def command_brassard(args):
     from . import brassard
     record = brassard.run(args.output, args.body_pack, args.number, body=args.body, outfit=over_outfit(args.over), packs=args.pack, game=args.nwn_root, resources=args.resources)
@@ -263,7 +289,8 @@ def command_poses(args):
         under = {slot: int(number) for slot in filled if slot not in mine}
     spec, labels = poses.spec(args.bake, args.output, args.stock, args.hak, tlk=args.tlk, preset=args.preset, without=args.without,
                               colours=json.loads(args.colours) if args.colours else None, under=under,
-                              cells=[int(cell) for cell in listed(args.cells)] if args.cells else (), body_pack=args.body_pack)
+                              cells=[int(cell) for cell in listed(args.cells)] if args.cells else (), body_pack=args.body_pack,
+                              robe_colours=json.loads(args.robe_colours) if args.robe_colours else None)
     if args.hold:
         spec['hold'] = args.hold  # seconds the game stays on each shot: longer where the machine is busy and the capture falls behind
     record = poses.build(spec, labels, args.output, args.nwn_root)
@@ -294,7 +321,8 @@ def command_wear(args):
         heads[kind] = int(number)
     slots, worn_on = bodies.published(registry.load(args.registry), args.number, listed(args.bodies) if args.bodies else None)
     spec, layout = bodies.check_spec(worn_on, slots, args.number, args.hak, args.body_pack, tlk=args.tlk, heads=heads,
-                                     colours=json.loads(args.colours) if args.colours else None, hold=args.hold, icons=not args.no_icons)
+                                     colours=json.loads(args.colours) if args.colours else None, hold=args.hold, icons=not args.no_icons,
+                                     robe_colours=json.loads(args.robe_colours) if args.robe_colours else None)
     record = bodies.check(spec, layout, args.output, args.nwn_root, run=args.run, wait=args.wait, settle=args.settle, retries=args.retries)
     print(json.dumps({key: record[key] for key in ('module', 'shots', 'evidence') if key in record}))
 
@@ -406,6 +434,21 @@ def main(argv=None):
     p.add_argument('--pack', action='append', default=[]); p.add_argument('--nwn-root'); p.add_argument('--resources', action='append', default=[])
     p.set_defaults(handler=command_accessory)
 
+    p = commands.add_parser('robe', help="build a generated jacket as a skinned robe on one body, then review it over the body's clips")
+    p.add_argument('step', choices=('build', 'review')); p.add_argument('brief'); p.add_argument('output')
+    p.add_argument('--mesh'); p.add_argument('--colours'); p.add_argument('--raw'); p.add_argument('--xatlas'); p.add_argument('--number', type=int)
+    p.add_argument('--body-pack'); p.add_argument('--body', default='pmh0')
+    p.add_argument('--animations', action='append', default=[], help="folders holding the stock animation models the body's chain inherits and the base game's coat animations (*_coat.mdl): build rides the jacket below the waist on the coat bones, its supermodel the coat overlay of the body's own animations (coat-overlays), and fits it in the idle; review skins over them")
+    p.add_argument('--sheet', help='review: the sheet of posed views to draw')
+    p.add_argument('--over', help='PACK=NUMBER, the outfit the jacket is fitted over (build) and counted against (review), as compiled models in a pack folder')
+    p.set_defaults(handler=command_robe)
+
+    p = commands.add_parser('coat-overlays', help="write the coat overlays robes play our own animation models' clips from (<model>_coat.mdl, one each, shared by every robe)")
+    p.add_argument('output'); p.add_argument('--body-pack', required=True)
+    p.add_argument('--body', action='append', help='the bodies whose overlays to write (all bodies when left out)')
+    p.add_argument('--animations', action='append', default=[], help="folders holding the stock animation models and the base game's coat animations (*_coat.mdl)")
+    p.set_defaults(handler=command_coat_overlays)
+
     p = commands.add_parser('brassard', help="build the brassard, a band on the upper arm with the logo badge, for one body's shoulder slot")
     p.add_argument('output'); p.add_argument('--number', type=int, required=True); p.add_argument('--body-pack', required=True)
     p.add_argument('--body', default='pmh0'); p.add_argument('--over', help='PACK=NUMBER: the outfit whose sleeve the band goes round')
@@ -466,6 +509,7 @@ def main(argv=None):
     p.add_argument('--cells', help='comma-separated logo cells the actors are set to in turn, for a part with a badge')
     p.add_argument('--under', help='REGISTRY=NUMBER: every actor also wears that published outfit, from the packs in --hak (an accessory is looked at on it)')
     p.add_argument('--colours', help='JSON of colour channels to wear in another colour than the six contrasting ones, e.g. {"cloth1": 22}; no two channels the same')
+    p.add_argument('--robe-colours', help='JSON of colour channels a worn robe wears in place of its contrasting ones (a realistic run), e.g. {"cloth1": 45}')
     p.add_argument('--run', action='store_true', help='start the game client on the fixture and capture its shots')
     p.add_argument('--wait', type=float, help='seconds to wait for another session\'s client to close first')
     p.add_argument('--settle', type=float, default=1.2, help='seconds between a shot line and its capture')
@@ -497,6 +541,7 @@ def main(argv=None):
     p.add_argument('--bodies', help='comma-separated bodies to look at (default every body the outfit is made for)')
     p.add_argument('--head', action='append', default=[], help='KIND=NUMBER: the head a kind of body wears, as pmh=86')
     p.add_argument('--colours', help='JSON of colour channels to wear in another colour than the six contrasting ones')
+    p.add_argument('--robe-colours', help="JSON of colour channels a robe worn over the outfit wears in place of its own contrasting ones (poses.ROBE_COLOURS)")
     p.add_argument('--no-icons', action='store_true', help='leave out the shot of the outfit as an item')
     p.add_argument('--run', action='store_true', help='start the game client on the fixture and capture its shots')
     p.add_argument('--wait', type=float, help="seconds to wait for another session's client to close first")
@@ -511,7 +556,7 @@ def main(argv=None):
     p.add_argument('--timeout', type=float, help='seconds to wait for the run (default: scaled to the number of shots)')
     p.add_argument('--settle', type=float, default=1.5, help='seconds between a shot line and its capture')
     p.set_defaults(handler=command_fixture)
-    p = commands.add_parser('publish', help='publish baked outfits into the srn_parts pack, with tables, registry, handoff and gates')
+    p = commands.add_parser('publish', help='publish baked outfits into the srn_parts and srn_robe packs, with tables, registry, handoff and gates')
     p.add_argument('registry', help='the whole registry as it stands after the publication')
     p.add_argument('--bake', action='append', default=[], required=True, help="a bake's output folder, compiled at the part's registry number")
     p.add_argument('--stock', required=True, help="folder of the game's own parts_*.2da tables")
@@ -520,13 +565,13 @@ def main(argv=None):
     p.add_argument('--body-pack', help="folder of the bodies' models (default: the repository's srn_body)")
     p.add_argument('--trial', help='scratch folder to write the publication into whatever the gates say, instead of the repository')
     p.add_argument('--dry-run', action='store_true', help='run the gates and print the report; write nothing')
-    p.add_argument('--build', action='store_true', help='pack srn_parts and srn_2da once written (a trial: into its own output folder)')
+    p.add_argument('--build', action='store_true', help='pack srn_parts, srn_robe (where it exists) and srn_2da once written (a trial: into its own output folder)')
     p.add_argument('--report', help='file to write the whole report to; the printed one stops at 40 failures')
     p.set_defaults(handler=command_publish)
     p = commands.add_parser('logos', help="put the kit's logo strip in place of the published one: a new logo, every published cell kept")
     p.add_argument('--trial', help='scratch folder to write into whatever the gates say, instead of the repository')
     p.add_argument('--dry-run', action='store_true', help='run the gates and print the report; write nothing')
-    p.add_argument('--build', action='store_true', help='pack srn_parts and srn_2da once written (a trial: into its own output folder)')
+    p.add_argument('--build', action='store_true', help='pack srn_parts, srn_robe (where it exists) and srn_2da once written (a trial: into its own output folder)')
     p.add_argument('--report', help='file to write the report to')
     p.set_defaults(handler=command_logos)
     args = parser.parse_args(argv)

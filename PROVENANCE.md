@@ -2455,6 +2455,55 @@ pinned generation records and the refit reports are in
 Raw references, generation outputs, kept parts, bakes and trial packs stay in ignored
 `output/armorkit/` and are not redistributed.
 
+## Street Casual jacket (`srn_parts`, `srn_2da`; 2026-12-03)
+
+The Street Casual jacket joins `srn_parts` as robe 3010 (set `street-casual`, group
+`street`, civilian family), worn open over the Street Casual outfit: one skinned model
+with its sleeves on each of the 20 SRN bodies. Its row hides the upper arms and forearms
+under the sleeves.
+
+Its brief is `tools/armorkit/briefs/street-casual-jacket.json` (model
+`street-casual-jacket`). The reference image was generated locally from the brief's
+prompt with the Flux.2 image model in the shared ComfyUI (profile `flux2-turbo-v1`);
+geometry and appearance were generated locally from it with Pixal3D
+(`pixal3d_int8_convrot`, Trellis 2 shape VAE, DINOv3 image encoder) in the same ComfyUI,
+from geometry submission 2 of the model. No third-party generation service was used.
+
+Local processing (`armorkit robe build`) kept the jacket's outer shell, lined it, fitted it
+to each body over the outfit, its girth and length scaled apart, weighted it to the
+body's bones and to the base game's coat bones below the waist, and baked tint, normal
+and roughness textures; the bands drawn round the upper sleeves are tinted as the
+sleeves. Nothing was generated per body. The models ship as ASCII skinned models, which
+the client compiles, as the stock robes do.
+
+The jackets play their clips from coat overlays published with them
+(`srn_ba_coat`, `srn_fa_coat`, `srn_fa_h0_coat` and `srn_an_<race><gender>_coat`, one of
+each): animation-only models whose body keys are read from the installed game's and our
+own body animations and whose coat-bone keys are derived from them and from the base
+game's coat animations (`a_ba_coat`, `a_fa_coat`), parented on those. They are
+installed-game derivatives like the parts tables.
+
+`srn_2da` gains live row 3010 in `parts_robe.2da`. Per-file hashes, the pinned generation
+records and the overlays' hashes are in `docs/armorkit/parts-handoff.json`; the registry
+is `docs/armorkit/parts-registry.json`. Raw references, generation outputs and builds stay
+in ignored folders and are not redistributed. Since 2026-12-04 the jacket is packed in
+`srn_robe` and the overlays in `srn_body` (next entry).
+
+## Robe pack and coat overlays (`srn_robe`, `srn_body`; 2026-12-04)
+
+The built `srn_parts.hak` reached 1.47 GB with the Street Casual jacket, so robes moved
+to a pack of their own, `srn_robe` (user decision 2026-12-04): robe 3010's 20 models, tint
+textures, material files, normal maps, its shared roughness map and its two inventory
+icons, unchanged in origin. Its normal maps were brought down from 2048 to 1024 texels a
+side by averaging their directions (`texture.relief_at`); every other file moved byte for
+byte. Future robes are published into `srn_robe` with 1024-texel normal maps.
+
+The 11 coat overlays described above moved byte for byte into `srn_body` as part of body
+contract 1.10.0 (`docs/phenomorpher/README.md`), since they derive from the body
+animations held there. Their origin is unchanged: installed-game derivatives like the
+parts tables. Hashes: `docs/armorkit/parts-handoff.json` for the robe files,
+`docs/phenomorpher/game-ready-assets.json` for the overlays.
+
 ## Firearm wave 1: Fichetti Security 600, Yamaha Pulsar, HK MP-5 TX, AK-97, Defiance T-250 (srn_weapon, srn_2da; 2026-11-17)
 
 Same origin and pipeline as the Ares Predator IV above: SR4 catalog references, then
