@@ -839,8 +839,10 @@ def published(root):
     held = json.loads(handoff.read_text(encoding='utf-8'))
     files = [resource for outfit in held.get('outfits', []) if isinstance(outfit, dict) for resource in outfit.get('resources', [])] if isinstance(held, dict) else []
     require(isinstance(held, dict) and held.get('kind') == HANDOFF_KIND and isinstance(held.get('outfits'), list) and isinstance(held.get('iconFiles', []), list)
+            and isinstance(held.get('overlayFiles', []), list)
             and all(isinstance(outfit, dict) for outfit in held['outfits'])
-            and all(isinstance(one, dict) and isinstance(one.get('name'), str) and isinstance(one.get('sha256'), str) for one in files + held.get('iconFiles', [])),
+            and all(isinstance(one, dict) and isinstance(one.get('name'), str) and isinstance(one.get('sha256'), str)
+                    for one in files + held.get('iconFiles', []) + held.get('overlayFiles', [])),
             f'{handoff} is no parts handoff: it names the files published and their hashes')
     return parts, held
 

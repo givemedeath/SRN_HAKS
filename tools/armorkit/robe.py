@@ -401,7 +401,8 @@ def place(vertices, lines, middle, frames, parts, clearance=CLEARANCE):
             low = length * hem_j + moved[2] - lowest
             if abs(low) < 0.002 or low == low_was:
                 break
-            was, low_was, length = length, low, min(scale, length - low * (length - was) / (low - low_was))
+            # a step that overshoots is held to a quarter of the girth: no jacket shortened to nothing or turned over
+            was, low_was, length = length, low, min(scale, max(0.25 * scale, length - low * (length - was) / (low - low_was)))
         return length, seated(scale, length, forward)
 
     rows = []

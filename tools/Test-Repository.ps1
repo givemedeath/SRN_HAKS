@@ -435,14 +435,20 @@ if ((Test-Path -LiteralPath $partsRegistryPath -PathType Leaf) -or (Test-Path -L
         $partsRegistry = Get-Content -LiteralPath $partsRegistryPath -Raw | ConvertFrom-Json
         if ($partsRegistry.kind -cne 'srn-armorkit-registry' -or $partsRegistry.schemaVersion -ne 1) { throw 'not a part registry (schema 1)' }
         $partsHandoffPath = Join-Path $repoRoot 'docs/armorkit/parts-handoff.json'
+        $partsOverlays = [System.Collections.Generic.HashSet[string]]::new([System.StringComparer]::Ordinal)
         if (-not (Test-Path -LiteralPath $partsHandoffPath -PathType Leaf)) { Add-ValidationError 'The part registry is published without docs/armorkit/parts-handoff.json, which holds the hashes of what was published.' }
         else {
-            # The pack holds exactly the files the handoff records: each outfit's resources and the inventory icons.
+            # The pack holds exactly the files the handoff records: each outfit's resources, the inventory icons
+            # and the coat overlays its robes play (review of PR 230, 2026-12-04).
             $partsHandoff = Get-Content -LiteralPath $partsHandoffPath -Raw | ConvertFrom-Json
             $partsRecorded = [System.Collections.Generic.HashSet[string]]::new([System.StringComparer]::Ordinal)
             $partsHashes = [System.Collections.Generic.Dictionary[string, string]]::new([System.StringComparer]::Ordinal)
             $partsResources = @(foreach ($outfit in @($partsHandoff.outfits)) { @($outfit.resources) })
             if ($partsHandoff.PSObject.Properties['iconFiles']) { $partsResources += @($partsHandoff.iconFiles) }
+            if ($partsHandoff.PSObject.Properties['overlayFiles']) {
+                foreach ($overlay in @($partsHandoff.overlayFiles)) { [void]$partsOverlays.Add([string]$overlay.name) }
+                $partsResources += @($partsHandoff.overlayFiles)
+            }
             foreach ($resource in $partsResources) {
                 [void]$partsRecorded.Add([string]$resource.name)
                 $partsHashes[[string]$resource.name] = [string]$resource.sha256
@@ -519,7 +525,7 @@ if ((Test-Path -LiteralPath $partsRegistryPath -PathType Leaf) -or (Test-Path -L
         }
         if (Test-Path -LiteralPath $partsPackPath -PathType Container) {
             foreach ($file in @(Get-ChildItem -LiteralPath $partsPackPath -File -Filter '*.mdl')) {
-                if (-not $partModels.Contains($file.BaseName)) { Add-ValidationError "srn_parts/$($file.Name) is no model of the part registry." }
+                if (-not $partModels.Contains($file.BaseName) -and -not $partsOverlays.Contains($file.Name)) { Add-ValidationError "srn_parts/$($file.Name) is no model of the part registry." }
             }
         }
     }
