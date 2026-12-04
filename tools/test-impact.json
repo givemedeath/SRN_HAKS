@@ -6585,7 +6585,8 @@
       "srn_2da",
       "srn_armor",
       "srn_body",
-      "srn_parts"
+      "srn_parts",
+      "srn_robe"
     ],
     "tools/armorkit/test_bake.py": [
       "srn_body"
@@ -6607,7 +6608,8 @@
       "srn_armor",
       "srn_body",
       "srn_head",
-      "srn_parts"
+      "srn_parts",
+      "srn_robe"
     ],
     "tools/combat_release_manifest.py": [
       "srn_2da",
@@ -6768,6 +6770,7 @@
     "tools/pbr/check.py": [
       "srn_body_tex",
       "srn_parts",
+      "srn_robe",
       "srn_skybox",
       "srn_t_common"
     ],
