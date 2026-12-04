@@ -223,6 +223,8 @@ class RunTests(unittest.TestCase):
             self.assertEqual(run(keep_going=True, fine=True, seed=7), ['stool'])
             self.assertEqual(json.loads(lines[0])['differs'], {'triangles': [3000, 12000], 'remesh': [local.REMESH, local.REMESH_FINE]})
             (self.references / 'keg-s202-b0.png').unlink()
+            (self.root / 'local' / 'hs-keg-l1.json').write_text('{"triangles": 30', encoding='utf-8'); lines.clear()  # a record cut short: kept, and said
+            self.assertEqual(run(keep_going=True), ['stool']); self.assertEqual(json.loads(lines[0])['warnings'], ['hs-keg-l1.json could not be read, so what the prop was made with is not known'])
             for wrong, said in (({'comfyInput': str(self.root)}, 'comfyOutput'), ({**bound, 'comfyInput': str(self.root / 'moved')}, 'comfyInput')):
                 with self.assertRaisesRegex(ValueError, f'missing or no folder: {said}$'):  # before the first job, not after it
                     local.run('client', wrong, jobs, self.references, self.root / 'local', 'l1', prefix='hs-', say=lines.append)

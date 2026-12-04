@@ -226,9 +226,14 @@ def run(client, local, jobs, references, output, run, *, seed=101, prefix='', fi
         folder = folders[name]
         if folder.exists():
             asked = {'triangles': triangles, 'remesh': remesh, 'seed': seed}; receipt = folder.parent / (folder.name + '.json')
-            made = json.loads(receipt.read_text(encoding='utf-8')) if receipt.is_file() else {}
+            try:  # a record that cannot be read is said and the prop kept: it is the folder that says the prop is made
+                made = json.loads(receipt.read_text(encoding='utf-8')) if receipt.is_file() else {}; unread = not isinstance(made, dict)
+            except (OSError, ValueError):
+                unread = True
+            made = {} if unread else made
             differs = {key: [made[key], value] for key, value in asked.items() if key in made and made[key] != value}  # [as made, as asked]: kept all the same, and said
-            say(json.dumps({'asset': name, 'state': 'kept', 'folder': str(folder), **({'differs': differs} if differs else {})})); continue
+            say(json.dumps({'asset': name, 'state': 'kept', 'folder': str(folder), **({'differs': differs} if differs else {}),
+                            **({'warnings': [f'{receipt.name} could not be read, so what the prop was made with is not known']} if unread else {})})); continue
         try:
             record = make(client, local, name, pictures[name], seed, triangles, folder, deadline=deadline, remesh=remesh)
         except Exception as failure:
