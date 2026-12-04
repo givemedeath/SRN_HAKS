@@ -191,6 +191,20 @@ def eye(text):
 NEAR = 0.05  # metres in front of the eye at which a face is cut
 
 
+def around(low, high):
+    """Five eyes about a model that fills the box `low` to `high` (metres, as it will stand): from the front left and
+    right, from behind, from above and from below, each looking at its middle from a distance set by its longest
+    side, and never nearer than holds the whole box in the picture (a crate's corner to corner is 1.7 of its side). What
+    a locally generated prop is judged from: square on, its picture's texels beat against the screen and draw a mesh
+    over it (Happenstance, 2026-12-04)."""
+    low, high = np.asarray(low, float), np.asarray(high, float); middle = (low + high) / 2
+    # The nearest eye stands 1.65 reaches off once it is held above the ground; the ball about the box fills the upright
+    # field (38 degrees) from 3.07 of its radius, and a tenth is left as a margin.
+    reach = max(float((high - low).max()), float(np.linalg.norm(high - low)) / 2 * 3.4 / 1.65)
+    places = (('front-left', (1.0, 1.5, 0.7)), ('front-right', (-1.0, 1.5, 0.7)), ('back', (1.0, -1.5, 0.7)), ('above', (0.3, 0.6, 1.8)), ('below', (-0.4, 1.6, -0.5)))
+    return [(label, np.array([middle[0] + x * reach, middle[1] + y * reach, max(middle[2] + z * reach, 0.15)]), middle.copy(), 38.0, 14.0 + reach) for label, (x, y, z) in places]
+
+
 def _in_front(corners):
     """A triangle cut at the near plane: the triangles of what lies in front of it. `corners` is three rows of (across,
     up, depth, u, v) in the eye's space."""
@@ -238,8 +252,8 @@ def perspective(models, root, name, output, eyes, *, size=(1280, 800), grid=None
     on each eye's plane."""
     from PIL import Image
     require(name in models, 'No such model in the game set: ' + name); require(eyes, 'Give an eye at least')
-    require(grid is None or grid > 0, 'A measuring grid is more than nothing apart')
-    level = [label for label, at, target, *_ in eyes if abs(at[2] - target[2]) > 1e-6]
+    require(grid is None or grid > 0, 'A measuring grid is more than nothing apart'); require(grid is None or not callable(eyes), 'Eyes set by the model have no measuring grid')
+    level = [label for label, at, target, *_ in ([] if callable(eyes) else eyes) if abs(at[2] - target[2]) > 1e-6]
     require(grid is None or not level, 'A measuring grid is drawn for an eye level with its target: give ' + ', '.join(level) + ' its target\'s height')
     meshes = []  # (points, uvs, faces, picture, repeated): each picture with the faces that show it
 
@@ -262,6 +276,9 @@ def perspective(models, root, name, output, eyes, *, size=(1280, 800), grid=None
     whole = tile.join([{'vertices': mesh[0], 'uvs': mesh[1], 'faces': mesh[2]} for mesh in meshes], ('vertices', 'uvs', 'faces'))
     points, uvs, faces = whole['vertices'], whole['uvs'], whole['faces']; owner = np.concatenate([np.full(len(mesh[2]), index) for index, mesh in enumerate(meshes)])
     wide, high = size; output = Path(output); output.mkdir(parents=True, exist_ok=True); report = {'pictures': [], 'faces': {}}
+    about = callable(eyes)
+    if about:  # eyes set by the model's own size (`around`)
+        eyes = eyes(points.min(0), points.max(0)); report['size'] = [round(float(value), 3) for value in points.max(0) - points.min(0)]
     for label, at, target, fov, reach in eyes:
         ahead = target - at; ahead = ahead / np.linalg.norm(ahead); right = np.cross(ahead, [0.0, 0.0, 1.0])
         require(np.linalg.norm(right) > 1e-6, f'The eye {label} looks straight up or down: move it a little to the side'); right /= np.linalg.norm(right); up = np.cross(right, ahead)
@@ -292,12 +309,15 @@ def perspective(models, root, name, output, eyes, *, size=(1280, 800), grid=None
                     spot = np.clip((spot * [texture.shape[1], texture.shape[0]]).astype(int), 0, [texture.shape[1] - 1, texture.shape[0] - 1]); texel = texture[spot[:, 1], spot[:, 0]]
                 py, px = (ys[inside] - 0.5).astype(int), (xs[inside] - 0.5).astype(int); keep = (texel[:, 3] >= 128) & (z < buffer[py, px])
                 image[py[keep], px[keep]] = texel[keep, :3]; buffer[py[keep], px[keep]] = z[keep]
+        if about and not np.isfinite(buffer).any():
+            continue  # one of the eyes set about it sees nothing (a sheet from behind): the others show it
         require(np.isfinite(buffer).any(), f'Nothing of {name} is seen from the eye {label}')
         # 2. named apart from the square-on views (`<name>-side<n>.png`), whatever the label
         path = output / f'{name}-eye-{label}.png'; picture = Image.fromarray(image)
         if grid is not None:
             report.setdefault('pixelsPerMetre', {})[label] = round(_measure(picture, at, target, right, focal, grid), 3)
         picture.save(path); report['pictures'].append(str(path)); report['faces'][label] = int(shown.sum())
+    require(report['pictures'], f'Nothing of {name} is seen from any eye')
     return report
 
 

@@ -82,3 +82,38 @@ def _laid(spans, values, width):
     for start, value in zip(spans, values):
         line = (line.ljust(start) if len(line) < start else line + ' ') + value
     return line.ljust(width)
+
+
+def listed(text):
+    """{model: (row number, label)} of every row in the table, the label without its quotes."""
+    end = '\r\n' if '\r\n' in text else '\n'; found = {}
+    for line in text.rstrip('\r\n').split(end)[3:]:
+        tokens = TOKEN.findall(line)
+        if len(tokens) > 3 and tokens[0].isdigit():
+            found.setdefault(tokens[3].lower(), (int(tokens[0]), tokens[1].strip('"')))
+    return found
+
+
+def withdraw(text, model, published):
+    """(text, the row taken out, {model: its new row}) with `model`'s row gone and every row after it one lower.
+    `published` is the table as others have it (the base branch's): the table is never renumbered for them, so only
+    a row that stands after the last one published can go, and with it only unpublished rows move. Happenstance's
+    trash can was taken out of an unpublished batch by hand, its 26 later rows moved one by one (2026-12-04)."""
+    end = '\r\n' if '\r\n' in text else '\n'; lines = text.rstrip('\r\n').split(end); found = rows(text)
+    require(model in found, 'The placeables table names no ' + model)
+    # Every numbered line counts: the stock table names some models in several rows, and `listed` keeps one of each.
+    numbered = (TOKEN.findall(line) for line in published.rstrip('\r\n').replace('\r\n', '\n').split('\n')[3:])
+    row = found[model]; last = max((int(tokens[0]) for tokens in numbered if tokens and tokens[0].isdigit()), default=-1)
+    require(row > last, f'{model} has row {row} and the published table runs to {last}: a placed object names its row by number, so a published row is '
+            'never taken out or moved. Leave the row and stop offering the prop (take its blueprint out of the palette)')
+    kept, moved = lines[:3], {}
+    for line in lines[3:]:
+        tokens = TOKEN.findall(line); number = int(tokens[0]) if tokens and tokens[0].isdigit() else None
+        if number == row:
+            continue
+        if number is not None and number > row:
+            line = _laid([match.start() for match in TOKEN.finditer(line)], [str(number - 1), *tokens[1:]], len(line))
+            if len(tokens) > 3:
+                moved[tokens[3].lower()] = number - 1
+        kept.append(line)
+    return end.join(kept) + end, row, moved
