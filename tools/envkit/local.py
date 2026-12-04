@@ -20,19 +20,27 @@ MAPS = ('base_color', 'metallic', 'roughness', 'normal')
 MASTER_TRIANGLES = 200000
 
 
-def matte(source, target, tolerance=18):
-    """Write `source` with its plain background made transparent: everything reachable from the image border through
-    pixels within `tolerance` of the corner colour. White inside the object (a label, a recycling mark) is kept."""
+def subject(image, tolerance=18):
+    """Where `image` is its subject and not its plain background (a boolean array): everything not reachable from the
+    image border through pixels within `tolerance` of the corner colour. White inside the object (a label, a recycling
+    mark) is kept."""
     import numpy as np
-    from PIL import Image, ImageDraw
-    image = Image.open(source).convert('RGB'); width, height = image.size
+    from PIL import ImageDraw
+    image = image.convert('RGB'); width, height = image.size
     key = (255, 0, 255) if image.getpixel((0, 0)) != (255, 0, 255) else (0, 255, 0)
     filled = image.copy()
     for x, y in [(0, 0), (width - 1, 0), (0, height - 1), (width - 1, height - 1), (width // 2, 0), (width // 2, height - 1),
                  (0, height // 2), (width - 1, height // 2)]:
         if filled.getpixel((x, y)) != key:
             ImageDraw.floodfill(filled, (x, y), key, thresh=tolerance)
-    kept = (np.asarray(filled) != np.array(key, np.uint8)).any(axis=2)
+    return (np.asarray(filled) != np.array(key, np.uint8)).any(axis=2)
+
+
+def matte(source, target, tolerance=18):
+    """Write `source` with its plain background made transparent (`subject`)."""
+    import numpy as np
+    from PIL import Image
+    image = Image.open(source).convert('RGB'); kept = subject(image, tolerance)
     covered = float(kept.mean())
     require(0.03 < covered < 0.97, f'The matte kept {covered:.0%} of the image; the background is not plain or the subject fills the frame')
     image.putalpha(Image.fromarray(kept.astype(np.uint8) * 255, 'L')); target = Path(target); target.parent.mkdir(parents=True, exist_ok=True); image.save(target)

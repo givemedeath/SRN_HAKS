@@ -13,6 +13,7 @@ the game install folder (the one holding `data/`). Everything under `output/` is
 | --- | --- |
 | `tools/envkit/sets/<sheet>.json` | the sheet, and each asset's crop box, kind, type and subject; `same` where another sheet's model serves |
 | `tools/envkit/sets/<sheet>-meshy.json` | the plan: which assets go through Meshy, at what triangle target, under which ledger keys |
+| `tools/envkit/sets/<sheet>-built.json` | the flat props built here instead of generated: each one's shape, size, reference and the corners of the faces its picture shows |
 | `tools/envkit/sets/<sheet>-game.json` | each generated model's height, name, lit parts, retouching, and the building's tiles and door |
 
 ## 1. References
@@ -146,6 +147,37 @@ generated again under a new key needs a new `"remesh"` key with it: `collect` re
 from an earlier generation. `collect` ends
 in an error while any call has no working model, and `status` lists as `unplanned` whatever the set holds that
 the plan makes nothing of.
+
+### Flat props, built
+
+A curb, a piece of sidewalk and a painted wall panel are boxes, and a generator given one picture of a box invents
+the side it cannot see. They are built instead:
+
+```
+envkit built --set tools/envkit/sets/<sheet>-built.json --references <root>/references/sent --output <root>/built [--prop <name>]
+```
+
+Each prop becomes `<root>/built/<name>`: `model.glb`, the four maps and `built.json`, a folder a game set reads by
+`"source": "built/<name>"` as it reads a Meshy download. The set states, for each prop:
+
+- `shape`: `slab` (lies on the ground; its picture shows its top and its front) or `panel` (stands upright; its
+  picture shows its front).
+- `size`: `[length, depth, height]` in metres. A slab's `round` is the radius of its front top edge.
+- `reference`: the file name of its chosen reference.
+- `top`, `front`: the four corners of that face in the picture, as fractions of it from its top left, clockwise from
+  the face's top left. A slab's top starts at its back edge; its front runs from the front edge of the top (the
+  rounded edge is part of the front) down to the ground.
+- `roughness` (0.9) and `relief` (2.0, how deep the normal map reads the picture's light and dark), where the
+  defaults do not suit.
+
+The faces the picture hides (back, ends, a panel's top) are painted plain: the front blurred past reading and greyed,
+with noise as coarse as the front's grain. The floor is left out. A face whose corners reach past the prop into the
+picture's white background is refused, with the share of it that is background; move the corners in. Read the
+corners off the reference, build, and look at the result with `envkit view --eye` through a scratch game set before
+giving the props their entries in the game set.
+
+A top drawn from a low camera is a thin strip of the picture, so it is soft from front to back once pulled square.
+That reads as worn concrete on the ground; a face that must be crisp wants a reference drawn square on to it.
 
 ## 3. The game set
 
@@ -448,6 +480,11 @@ spacing alone: `envkit onboard layout --set <set file>` writes it again as the k
 
 ## When something looks wrong
 
+- **A flat prop has a skirt of ground along the side its picture does not show, or its thin parts are in shards**
+  (the Happenstance curb made locally, 2026-12-03: two seeds, the same skirt along the hidden long side; the satellite
+  dish: struts torn at 5,000 triangles, whole at 15,000, its underside ragged at both). The generator invents what
+  one picture hides. A box is built, not generated: see "Flat props, built". A prop of thin members wants 15,000
+  triangles or more, and a reference that shows the side that matters.
 - **Part of the picture is smudged, or has a mesh printed on it, while the rest is crisp** (the power station: a
   warning sign crisp below the height of the fence's razor wire and smudged above it; user, 2026-11-17: "most of the
   texture is crisp and only some parts look smeared. Are those detectable and repairable in a systematic way?"). The
