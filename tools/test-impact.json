@@ -313,6 +313,7 @@
       "tools/armorkit/examples/registry.json",
       "tools/armorkit/generate.py",
       "tools/armorkit/poses.py",
+      "tools/armorkit/prints.py",
       "tools/armorkit/publish.py",
       "tools/armorkit/reference.py",
       "tools/armorkit/refit.py",

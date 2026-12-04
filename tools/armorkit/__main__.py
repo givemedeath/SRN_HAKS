@@ -324,6 +324,7 @@ def command_wear(args):
     without = getattr(args, 'without', None) or []
     filled = [part['slot'] for part in parts if part['number'] == args.number]
     registry.require(set(without) <= set(filled), f'--without names a slot the outfit fills: {", ".join(filled)}')
+    registry.require(not filled or set(filled) - set(without), '--without leaves out every slot of the outfit: nothing is left to wear')
     # the bodies are those the parts worn are made for: a slot left off does not narrow them
     worn = [part for part in parts if not (part['number'] == args.number and part['slot'] in without)]
     slots, worn_on = bodies.published(worn, args.number, listed(args.bodies) if args.bodies else None)

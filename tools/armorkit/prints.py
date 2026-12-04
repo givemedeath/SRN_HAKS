@@ -101,8 +101,9 @@ def cover(pictures=PICTURES, alpha=None):
     the badge may stand off the chest unseen. `alpha`, a strip's alpha as rows running up (a written strip as
     `texture.read_tga` reads it), is read in place of the pictures'."""
     alpha = strip(pictures)[::-1, :, 3] if alpha is None else np.asarray(alpha, float)
-    require(alpha.shape == (CELL, CELL * len(CELLS)), f'A print strip is {len(CELLS)} cells of {CELL} texels side by side')
-    seen = np.max([alpha[:, cell * CELL:(cell + 1) * CELL] for cell in range(len(CELLS))], axis=0)  # rows up
+    # any count of cells: a strip that grew cells is compared with the one before it (`publish.grown`)
+    require(alpha.ndim == 2 and alpha.shape[0] == CELL and alpha.shape[1] and alpha.shape[1] % CELL == 0, f'A print strip is cells of {CELL} texels side by side')
+    seen = np.max([alpha[:, cell * CELL:(cell + 1) * CELL] for cell in range(alpha.shape[1] // CELL)], axis=0)  # rows up
     step = CELL / GRID
     out = np.zeros((GRID + 1, GRID + 1))
     for row in range(GRID + 1):
@@ -209,6 +210,17 @@ def with_badge(text, name, node):
     return head.rstrip('\n') + '\n' + '\n'.join(node) + '\n' + end + tail
 
 
+def without_badge(text, name):
+    """The ASCII chest model `text` without the print's badge node `<name>p`, where it carries one: a chest given
+    the print again (after a strip that shows a print where its badge was not fitted, `publish.grown`) is fitted
+    afresh over the chest alone."""
+    start = text.find(f'node trimesh {name}p\n')
+    if start < 0:
+        return text
+    end = text.index('\n', text.index('endnode', start)) + 1
+    return text[:start] + text[end:]
+
+
 def soup(blob, name, skip=()):
     """Every triangle of a compiled model's meshes but those named in `skip`, as sorted rows of its corners'
     positions, texture coordinates and normals: the same rows whatever order and welding the compiler chose."""
@@ -241,7 +253,8 @@ def run(output, body_pack, number, *, body='pmh0', pack='srn_parts', game=None, 
     bone = np.asarray(bones['torso_g'], float)
     local = export.to_bone(points, bone)
     normals = export.to_bone(export.vertex_normals(points, badge_faces), bone, direction=True)
-    text = with_badge(export.decompiled(published, game=game), name, node_text(name, local, badge_faces, uvs, normals))
+    # a chest that shows the print already is given it afresh: its old badge goes (`measure.mesh` never read it)
+    text = with_badge(without_badge(export.decompiled(published, game=game), name), name, node_text(name, local, badge_faces, uvs, normals))
     ascii_dir, written = Path(output) / 'ascii', Path(output) / 'resources'
     for made in (ascii_dir, written):
         made.mkdir(parents=True, exist_ok=True)
@@ -258,10 +271,12 @@ def run(output, body_pack, number, *, body='pmh0', pack='srn_parts', game=None, 
     if report['through']:
         failures.append(f'{name}: the chest still comes {report["through"] * 1000:.1f} mm through the print after {ROUNDS} lifts')
     blob = Path(compiled[0]).read_bytes()
-    kept = soup(published.read_bytes(), name)
+    kept = soup(published.read_bytes(), name, skip=(name + 'p',))
     again = soup(blob, name, skip=(name + 'p',))
-    if kept.shape != again.shape or (len(kept) and float(np.abs(kept - again).max()) > 1e-5):
+    if kept.shape != again.shape:
         failures.append(f'{name}: compiled again, the chest is not the published one: {len(again)} triangles against {len(kept)}')
+    elif len(kept) and float(np.abs(kept - again).max()) > 1e-5:
+        failures.append(f'{name}: compiled again, the chest is not the published one: a corner moved by up to {float(np.abs(kept - again).max()):.6f}')
     if len(soup(blob, name)) - len(again) != len(badge_faces):
         failures.append(f'{name}: the compiled model does not hold the print\'s {len(badge_faces)} triangles')
     handoff = json.loads((Path(__file__).resolve().parents[2] / 'docs' / 'armorkit' / 'parts-handoff.json').read_text(encoding='utf-8'))

@@ -375,6 +375,13 @@ class PrintTests(unittest.TestCase):
         self.assertIn('does not name', logo.node_failures(done, 'pmh0_chest3010p')[0])  # the logo's material is not the print's
         with self.assertRaisesRegex(ValueError, 'already carries a print'):
             prints.with_badge(done, 'pmh0_chest3010', prints.node_text('pmh0_chest3010', *quad))
+        # given the print again, the old badge goes and the chest is as it was
+        self.assertEqual(prints.without_badge(done, 'pmh0_chest3010'), text)
+        self.assertEqual(prints.without_badge(text, 'pmh0_chest3010'), text)
+        again = prints.with_badge(prints.without_badge(done, 'pmh0_chest3010'), 'pmh0_chest3010', prints.node_text('pmh0_chest3010', *quad))
+        self.assertEqual((again.count('node trimesh pmh0_chest3010p'), again), (1, done))
+        # a strip that grew cells is read for its cover all the same
+        self.assertEqual(prints.cover(alpha=np.zeros((prints.CELL, prints.CELL * 16))).shape, (prints.GRID + 1, prints.GRID + 1))
 
 
 class BrassardTests(unittest.TestCase):

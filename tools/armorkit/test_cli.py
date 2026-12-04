@@ -201,6 +201,19 @@ class CommandLineTests(unittest.TestCase):
                 '--mesh', 'm', '--colours', 'c', '--raw', 'r', '--xatlas', 'x', '--capture', 'split.npz')
         self.assertEqual(given[0]['capture'], 'split.npz')
 
+    def test_chest_print_runs_on_the_chests_bodies_and_wear_keeps_a_slot_on(self):
+        from . import prints
+        chest = [{'slot': 'chest', 'number': 5010, 'bodies': ['pfh0', 'pmh0']}]
+        called = []
+        made = {'gates': {'passed': True, 'failures': [], 'fit': {'side': 0.2, 'share': 1.0, 'drop': 0.0, 'off': 0.005}}}
+        with mock.patch.object(registry, 'load', return_value=chest), contextlib.redirect_stdout(io.StringIO()), \
+                mock.patch.object(prints, 'run', lambda output, body_pack, number, **options: (called.append(options['body']), made)[1]):
+            cli.main(['chest-print', 'out', '--number', '5010', '--body-pack', 'srn_body', '--nwn-root', 'game'])
+        self.assertEqual(called, [body for body in registry.BODIES if body in ('pfh0', 'pmh0')])
+        with mock.patch.object(registry, 'load', return_value=chest), self.assertRaisesRegex(ValueError, 'every slot'):
+            cli.main(['wear', 'registry.json', 'out', '--number', '5010', '--nwn-root', 'game', '--body-pack', 'srn_body', '--hak', 'p.hak',
+                      '--without', 'chest'])
+
     def test_render_and_poses_route_their_options(self):
         from . import poses, view
         calls = {}
