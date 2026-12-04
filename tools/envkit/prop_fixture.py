@@ -186,19 +186,25 @@ def refused(path):
     return aside
 
 
+FLAT = 0.999  # a capture with this share of its pixels within 6 levels of its median colour is blank
+
+
 def blank(path):
     """Whether the picture at `path` is one flat colour: a client that opened behind the program in use drew nothing,
-    and a second run of the Happenstance checks filed plain white windows (2026-12-04). It is judged at its full size:
-    a dark room or a night view is a real frame, and one lit pixel or edge in it is enough (shrunk, such a frame
-    averages flat). A path that is no picture (a test's stand-in) is not judged."""
+    and a second run of the Happenstance checks filed plain white windows (2026-12-04). Those were not quite even: 54
+    pixels at the window's rounded bottom corners were off-white, so every pixel is not asked for, only FLAT of them.
+    A dark room or a night view is a real frame and stands far from that (the darkest of 640 real captures: 80%).
+    A path that is no picture (a test's stand-in) is not judged."""
     if not Path(str(path)).is_file():
         return False
+    import numpy as np
     from PIL import Image
     try:
         with Image.open(path) as picture:
-            return all(high - low <= 6 for low, high in picture.convert('RGB').getextrema())
+            pixels = np.asarray(picture.convert('RGB')).reshape(-1, 3).astype(int)
     except OSError:  # not a picture (a test's stand-in): not judged
         return False
+    return float((np.abs(pixels - np.median(pixels, axis=0)).max(axis=1) <= 6).mean()) >= FLAT
 
 
 def uncover(pid):

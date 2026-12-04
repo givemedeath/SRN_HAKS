@@ -513,8 +513,8 @@ spacing alone: `envkit onboard layout --set <set file>` writes it again as the k
   client's window is. `prop_fixture.grab` now puts the client above the other windows before each grab, without
   taking the focus (`uncover`), and refuses a capture while another window lies over it (`covered`). The run after
   that filed plain white windows: the client had opened behind the program in use and drew nothing, though its log
-  counted the shots. A capture of one flat colour is refused too (`blank`, judged at full size so that a dark room
-  with one lit edge still passes), and a refused capture is moved aside as `<shot>-refused.png`. Open the first capture of every check
+  counted the shots. A capture of one flat colour is refused too (`blank`: 99.9% of its pixels within 6 levels of its median colour, which the
+  white windows met and no dark room or night view comes near), and a refused capture is moved aside as `<shot>-refused.png`. Open the first capture of every check
   before reading its report, and run client checks when nobody is working at the machine.
 - **A cut meant for a stray part takes a piece of the prop** (the same sheet's slot machine and sconce: three tries
   each by eye). Measure the stray part first, square-on from two sides at 700 pixels a metre with `:0.1` grid, on a

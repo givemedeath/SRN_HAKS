@@ -190,9 +190,13 @@ class CheckTests(unittest.TestCase):
             white = Path(scratch) / 'white.png'; Image.new('RGB', (160, 90), (255, 255, 255)).save(white)
             drawn = Path(scratch) / 'drawn.png'; picture = Image.new('RGB', (160, 90), (20, 30, 40)); picture.paste((200, 180, 90), (40, 20, 120, 70)); picture.save(drawn)
             self.assertTrue(prop_fixture.blank(white)); self.assertFalse(prop_fixture.blank(drawn)); self.assertFalse(prop_fixture.blank('shot.png'))
-            # A dark room is a real frame: one lit edge in it is enough, though shrunk it averages flat.
-            dark = Path(scratch) / 'dark.png'; picture = Image.new('RGB', (1600, 900), (4, 4, 5)); picture.paste((60, 50, 30), (800, 450, 802, 451)); picture.save(dark)
+            # A dark room is a real frame: a lit doorway in it is enough.
+            dark = Path(scratch) / 'dark.png'; picture = Image.new('RGB', (1600, 900), (4, 4, 5)); picture.paste((60, 50, 30), (800, 400, 860, 520)); picture.save(dark)
             self.assertFalse(prop_fixture.blank(dark))
+            # The white windows were not quite even: off-white pixels at the window's rounded bottom corners (54 of them).
+            window = Path(scratch) / 'window.png'; picture = Image.new('RGB', (1600, 900), (255, 255, 255))
+            picture.paste((120, 120, 120), (0, 891, 6, 900)); picture.paste((120, 120, 120), (1594, 891, 1600, 900)); picture.save(window)
+            self.assertTrue(prop_fixture.blank(window))
             with mock.patch.object(prop_fixture.client, 'capture', return_value=white), mock.patch.object(prop_fixture, 'uncover'),                     mock.patch.object(prop_fixture, 'covered', return_value=None), self.assertRaisesRegex(ValueError, 'one flat colour'):
                 prop_fixture.grab(1, white)
             # A refused capture is moved aside, not left under its shot's name.

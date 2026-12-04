@@ -1648,7 +1648,7 @@ club chair `ek_hs_clubchr`, chesterfield sofa `ek_hs_sofa`, round, square and hi
 bar stools `ek_hs_stool`, `ek_hs_stoolsq` and `ek_hs_stoolhi`, square and round cafe tables `ek_hs_cafesq` and
 `ek_hs_caferd`, steel cafe chair `ek_hs_chairmt`, leather dining chair `ek_hs_chairup`, liquor crate `ek_hs_crate`,
 coffee table `ek_hs_coffee` and cocktail table `ek_hs_cocktail`. No existing row changes. Each prop is a compiled
-model, a collision file, a material file and its maps (colour 1024; the dish 2048), and a blueprint named as its
+model, a collision file, a material file and its maps (colour 1024; the dish, the sidewalk and the graffiti panel 2048), and a blueprint named as its
 model, offered through `srn_placeable`'s `placeablepalstd.itp`. The building will not be made (operator, 2026-12-04: "cancel the building").
 
 Fourteen more follow the same day (rows 22997-23010): wall speaker `ek_hs_speaker`, keypad access panel
@@ -1658,7 +1658,8 @@ Fourteen more follow the same day (rows 22997-23010): wall speaker `ek_hs_speake
 `ek_hs_fan` and a broad-leaved planter `ek_hs_planterb`. Their origin is the same: redrawn locally from the sheet
 and generated locally. Eight whose small parts matter (booth, corner booth, ceiling fan, sconce, DJ booth, meeting
 table, cash register and planter) were remeshed on a finer grid (384) and reduced to 12,000-40,000 triangles, the
-planter to 41,000; the others to 3,000-6,000. The booth was redrawn as a bench without its table, which every
+planter to 49,000, where the reduction stopped; the others to 3,000. Colour maps are 1024, and 2048 for the two
+booths, the DJ booth and the meeting table. The booth was redrawn as a bench without its table, which every
 attempt set askew. The ceiling vent is hung as a wall grille, with the depth the generator invented behind it cut
 away, as is a scrap behind the trideo screen, a cylinder behind the DJ booth and a strip behind the sconce. Six
 glow at night (keypad, trideo screen, register, AR cabinet, DJ booth and sconce) and the sconce casts a light.
@@ -1669,7 +1670,7 @@ still have quality issues, especially bottles and screens"; "Only the worst four
 and bar end, the pendant light, the back bar, the bottle display, the news kiosk and the slot machine. Eight are
 dropped as kinds the packs already hold enough of (operator, 2026-12-04: "don't we have enough security cameras
 already?"; "check for other unnecessary duplication while still retaining a bit of variety"): the bollard, the
-security camera (the sheet's stands as the Stuffer Shack one), the concrete barrier, the wooden crate, the fern
+security camera (the sheet's stands as the Stuffer Shack one; its trash can as Pulse Tech's), the concrete barrier, the wooden crate, the fern
 planter, the pool table, the rope barrier and the trash can ("Drop trash can"; Stuffer Shack and Pulse Tech have one
 each). Each of the eight was generated and reviewed before it was dropped,
 except the bollard, which never came out whole.
