@@ -1,0 +1,8 @@
+renderhint NormalAndSpecMapped
+
+texture0 ek_hs_fan
+texture1 ek_hs_fan_n
+texture2 ek_hs_fan_s
+texture3 ek_hs_fan_r
+texture4 null
+texture5 null

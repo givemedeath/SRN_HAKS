@@ -485,6 +485,7 @@
     "tools/envkit/__main__.py": [
       "docs/additions/catalog.json",
       "tools/envkit/additions.py",
+      "tools/envkit/built.py",
       "tools/envkit/checks.py",
       "tools/envkit/convert.py",
       "tools/envkit/local.py",
@@ -516,6 +517,10 @@
     ],
     "tools/envkit/blueprints.py": [
       "tools/envkit/placeables.py"
+    ],
+    "tools/envkit/built.py": [
+      "tools/envkit/local.py",
+      "tools/envkit/track.py"
     ],
     "tools/envkit/cache.py": [],
     "tools/envkit/catalog.py": [
@@ -552,7 +557,8 @@
     ],
     "tools/envkit/local.py": [
       "tools/headkit/__init__.py",
-      "tools/headkit/design.py"
+      "tools/headkit/design.py",
+      "tools/thin_walls.py"
     ],
     "tools/envkit/measure.py": [
       "tools/envkit/convert.py"
@@ -592,6 +598,12 @@
       "tools/armorkit/toolchain.py",
       "tools/envkit/tile.py"
     ],
+    "tools/envkit/test_built.py": [
+      "tools/envkit/__init__.py",
+      "tools/envkit/built.py",
+      "tools/envkit/local.py",
+      "tools/envkit/track.py"
+    ],
     "tools/envkit/test_cache.py": [
       "tools/envkit/__init__.py",
       "tools/envkit/cache.py"
@@ -625,7 +637,8 @@
       "tools/envkit/placeables.py"
     ],
     "tools/envkit/test_local.py": [
-      "tools/envkit/local.py"
+      "tools/envkit/local.py",
+      "tools/test_thin_walls.py"
     ],
     "tools/envkit/test_measure.py": [
       "tools/envkit/__init__.py",
@@ -5908,6 +5921,10 @@
     "tools/test_test_impact.py": [
       "tools/test_impact.py"
     ],
+    "tools/test_thin_walls.py": [
+      "tools/thin_walls.py"
+    ],
+    "tools/thin_walls.py": [],
     "tools/tilekit/__init__.py": [],
     "tools/tilekit/__main__.py": [
       "hakbuilder.json",
@@ -7188,6 +7205,7 @@
     "tools/armorkit/test_texture.py",
     "tools/armorkit/test_toolchain.py",
     "tools/armorkit/test_view.py",
+    "tools/envkit/test_built.py",
     "tools/envkit/test_cache.py",
     "tools/envkit/test_catalog.py",
     "tools/envkit/test_checks.py",
@@ -7490,6 +7508,7 @@
     "tools/test_hak_copies.py",
     "tools/test_shared_tools.py",
     "tools/test_test_impact.py",
+    "tools/test_thin_walls.py",
     "tools/tilekit/test_apply.py",
     "tools/tilekit/test_audit.py",
     "tools/tilekit/test_baked.py",

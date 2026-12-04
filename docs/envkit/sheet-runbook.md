@@ -13,13 +13,14 @@ the game install folder (the one holding `data/`). Everything under `output/` is
 | --- | --- |
 | `tools/envkit/sets/<sheet>.json` | the sheet, and each asset's crop box, kind, type and subject; `same` where another sheet's model serves |
 | `tools/envkit/sets/<sheet>-meshy.json` | the plan: which assets go through Meshy, at what triangle target, under which ledger keys |
+| `tools/envkit/sets/<sheet>-built.json` | the flat props built here instead of generated: each one's shape, size, reference and the corners of the faces its picture shows |
 | `tools/envkit/sets/<sheet>-game.json` | each generated model's height, name, lit parts, retouching, and the building's tiles and door |
 
 ## 1. References
 
 ```
 envkit crops     --set tools/envkit/sets/<sheet>.json --sheets <sheets> --output <root>/references/<run>
-envkit reference --set ... --sheets <sheets> --output <root>/references/<run> --bindings <root>/references/bindings.json [--asset <a>] [--seed <n>] [--keep-going]
+envkit reference --set ... --sheets <sheets> --output <root>/references/<run> --bindings <root>/references/bindings.json [--asset <a>] [--same] [--seed <n>] [--keep-going]
 envkit contact   --references <root>/references/<run> --output <root>/references/<run>-contact.png
 ```
 
@@ -146,6 +147,37 @@ generated again under a new key needs a new `"remesh"` key with it: `collect` re
 from an earlier generation. `collect` ends
 in an error while any call has no working model, and `status` lists as `unplanned` whatever the set holds that
 the plan makes nothing of.
+
+### Flat props, built
+
+A curb, a piece of sidewalk and a painted wall panel are boxes, and a generator given one picture of a box invents
+the side it cannot see. They are built instead:
+
+```
+envkit built --set tools/envkit/sets/<sheet>-built.json --references <root>/references/sent --output <root>/built [--prop <name>]
+```
+
+Each prop becomes `<root>/built/<name>`: `model.glb`, the four maps and `built.json`, a folder a game set reads by
+`"source": "built/<name>"` as it reads a Meshy download. The set states, for each prop:
+
+- `shape`: `slab` (lies on the ground; its picture shows its top and its front) or `panel` (stands upright; its
+  picture shows its front).
+- `size`: `[length, depth, height]` in metres. A slab's `round` is the radius of its front top edge.
+- `reference`: the file name of its chosen reference.
+- `top`, `front`: the four corners of that face in the picture, as fractions of it from its top left, clockwise from
+  the face's top left. A slab's top starts at its back edge; its front runs from the front edge of the top (the
+  rounded edge is part of the front) down to the ground.
+- `roughness` (0.9) and `relief` (2.0, how deep the normal map reads the picture's light and dark), where the
+  defaults do not suit.
+
+The faces the picture hides (back, ends, a panel's top) are painted plain: the front blurred past reading and greyed,
+with noise as coarse as the front's grain. The floor is left out. A face whose corners reach past the prop into the
+picture's white background is refused, with the share of it that is background; move the corners in. Read the
+corners off the reference, build, and look at the result with `envkit view --eye` through a scratch game set before
+giving the props their entries in the game set.
+
+A top drawn from a low camera is a thin strip of the picture, so it is soft from front to back once pulled square.
+That reads as worn concrete on the ground; a face that must be crisp wants a reference drawn square on to it.
 
 ## 3. The game set
 
@@ -448,6 +480,65 @@ spacing alone: `envkit onboard layout --set <set file>` writes it again as the k
 
 ## When something looks wrong
 
+- **A prop the set states the `same` as another sheet's was drawn, generated and packed anyway** (Happenstance,
+  2026-12-04: the security camera, storage crate, rope barrier, concrete barrier, concrete planter and bar end, named
+  one by one with `--asset`; user: "don't we have enough security cameras already?"). `envkit reference` left a
+  `same` out only when no asset was named. It now refuses a named `same` and says which prop serves; `--same` makes
+  the duplicate on purpose. Before a sheet's props are made, also look in `srn_2da/placeables.2da` for each kind the
+  set makes new: a kind the packs hold several of (cameras, crates, barriers, trash cans, bollards, dumpsters) is
+  stated `same` or left out, keeping the ones that are particular to the place.
+- **A flat prop has a skirt of ground along the side its picture does not show** (the Happenstance curb made
+  locally, 2026-12-03: two seeds, the same skirt along the hidden long side). The generator invents what one picture
+  hides. A box is built, not generated: see "Flat props, built". For a prop whose back or mount matters, draw the
+  reference from an angle that shows it (the satellite dish: redrawn from lower down on a pedestal, it got one).
+- **A locally generated prop's thin walls and members are in tatters** (the same dish: rim, struts and back ragged
+  at 15,000 triangles, shards at 5,000). The generator's own mesh is a broken shell far thinner than the remesh grid,
+  and a fine grid leaves walls thinner than the model's triangles are long, so the cut crosses the two skins. The
+  local job now remeshes on a coarse grid (`local.REMESH`, 192, closing radius 2): walls thicker than the edges, and
+  the dish whole at 15,000 and at 5,000. A model made before 2026-12-03 on the 512 grid is made again, not repaired.
+  Each local job now records the shared thin-wall check in its record (`walls`, from `tools/thin_walls.py`): read
+  its `warnings` before taking the prop. A wire-framed chair at 3,000 triangles was warned of on all three measures
+  (walls 0.39 of an edge); such a prop wants more triangles or Meshy.
+- **A locally generated prop's small parts are rounded into blobs** (Happenstance's back bar, 2026-12-04: bottles
+  as lumps at 6,000, 12,000 and 40,000 triangles; user: "some of them may need higher poly remesh"). The coarse grid
+  does it, not the count. Make it again with `local.make(..., remesh=local.REMESH_FINE)` (384) and
+  `local.FINE_TRIANGLES` (12,000) or more, which the job refuses below. Read `walls` afterwards: foliage, a bottle
+  stand and a table with chairs were still warned of on the fine grid; look at those in the client before taking them.
+- **A locally generated prop is a deep slab, or has a cabinet behind it** (Happenstance's straight bar, bollard and
+  ceiling vent, 2026-12-04: four attempts each, every seed the same). Its reference was drawn face-on, and the
+  generator invents the depth one flat face does not show. Before generating, look at every reference for a second
+  face (a top, an end): where there is none, add a view to the asset's `notes` ("from a little above", "three-quarter
+  from the front") and draw it again. A new seed does not help. A prop drawn from below (a pendant lamp, a ceiling
+  vent) comes back tilted or standing on edge and the converter cannot lay it flat: draw it level from the side, or
+  leave it for Meshy.
+- **A locally generated prop looks torn or see-through in `envkit view`'s square-on pictures** (the same sheet's
+  barrier, bar corner and meeting table, remade for nothing). At 300-500 pixels a metre the picture's texels beat
+  against the screen and draw a mesh over the model. Judge a model from `--eye` views, and use the square-on ones
+  with a grid only to measure.
+- **A client check's captures show another program, not the game** (Happenstance, 2026-12-04: seven checks, 79
+  pictures of the desktop app, which had been left in front of the client). The grab reads the screen where the
+  client's window is. `prop_fixture.grab` now puts the client above the other windows before each grab, without
+  taking the focus (`uncover`), and refuses a capture while another window lies over it (`covered`). The run after
+  that filed plain white windows: the client had opened behind the program in use and drew nothing, though its log
+  counted the shots. A capture of one flat colour is refused too (`blank`: 99.9% of its pixels within 6 levels of its median colour, which the
+  white windows met and no dark room or night view comes near), and a refused capture is moved aside as `<shot>-refused.png`. Open the first capture of every check
+  before reading its report, and run client checks when nobody is working at the machine.
+- **A cut meant for a stray part takes a piece of the prop** (the same sheet's slot machine and sconce: three tries
+  each by eye). Measure the stray part first, square-on from two sides at 700 pixels a metre with `:0.1` grid, on a
+  scratch set without the cut, then state the `clear` box. A part fused to the prop (a booth's table on its seat) has
+  no skin under it and leaves a hole: draw the reference again without it.
+- **A locally generated prop has scraps floating beside it, or white unpainted patches** (Happenstance's round café
+  table and cocktail table, 2026-12-04: 4 and 2 pieces, white streaks on the pedestal). The job's `walls` record
+  counts `pieces` and warns of more than one. The cause was the cut-out: specks of background left at the picture's
+  border and in the prop's shadow, each made into a sheet beside the prop. `local.matte` now drops islands under 1% of
+  the largest (`local.SPECK`). A model with scraps is made again from the same reference, not repaired.
+- **A locally generated prop has white streaks along its legs, rungs or edges** (Happenstance's stools, upholstered
+  chair and coffee table, 2026-12-04). The cut-out kept the background seen through the prop, which the fill from the
+  border cannot reach, and the one pale pixel of its edge; both were baked on. `local.matte` now cuts out flat,
+  background-coloured openings (`local.openings`) and the edge pixel. A flat pale part of the prop itself (a blank
+  screen, a white door) is cut the same way and comes back a hole: the job's record states what was cut (`cutOut`:
+  `openings` and `specks` as shares of the subject) and warns past 15%. Look at the cut-out (`local.matte`) on a colour
+  before a job when a prop has openings; made again, not repaired.
 - **Part of the picture is smudged, or has a mesh printed on it, while the rest is crisp** (the power station: a
   warning sign crisp below the height of the fence's razor wire and smudged above it; user, 2026-11-17: "most of the
   texture is crisp and only some parts look smeared. Are those detectable and repairable in a systematic way?"). The

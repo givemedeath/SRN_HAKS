@@ -186,6 +186,20 @@ def register(folder):
             'reuse': sum(len(r['same']) for r in types.values())}
 
 
+def named(data, wanted, same=False):
+    """The assets a run draws: those `wanted`, or every asset the set does not state the `same` as another's. A wanted
+    asset that is a `same` is refused unless `same` says the duplicate is meant: named one by one, Happenstance's
+    camera, crate, rope barrier, concrete barrier, concrete planter and bar end were all drawn, generated and packed
+    though the set said another sheet's prop serves (2026-12-04; user: "don't we have enough security cameras
+    already?")."""
+    unknown = [name for name in wanted if name not in data['assets']]
+    require(not unknown, 'Unknown assets: ' + ', '.join(unknown))
+    reused = [f"{name} (same as {data['assets'][name]['same']})" for name in wanted if 'same' in data['assets'][name]]
+    require(same or not reused, 'The set states these the same as props that exist, so they are not made: ' + ', '.join(reused)
+            + '. Use the existing prop; to make a duplicate on purpose, give --same')
+    return list(wanted) or [name for name, asset in data['assets'].items() if 'same' not in asset]
+
+
 def resolve_sheet(sheets, sheet):
     """The sheet as bytes on this machine: found by name in the given folder and accepted only at the recorded hash."""
     path = Path(sheets) / sheet['file']

@@ -163,12 +163,92 @@ def grab(pid, path):
     is using the machine) cannot be grabbed, so it is shown, without taking the focus, and grabbed again: the time is
     the second grab's, since the wait before it can carry the grab past its shot (review, 2026-11-14)."""
     try:
-        began = clock(); return client.capture(pid, path), began
+        uncover(pid); began = clock(); saved = client.capture(pid, path)
     except OSError:
         import ctypes
         ctypes.WinDLL('user32').ShowWindow(ctypes.c_void_p(client.window(pid)), 4)  # SW_SHOWNOACTIVATE
         time.sleep(0.7)
-        began = clock(); return client.capture(pid, path), began
+        uncover(pid); began = clock(); saved = client.capture(pid, path)
+    hidden = covered(pid); flat = blank(saved)  # judged once: it reads the whole picture
+    if hidden or flat:
+        saved = refused(saved)  # not left under its shot's name, to be read later as the prop's view
+    require(not hidden, f'Another window covers the client ({hidden}): the capture shows that window, not the game ({saved}). Move it off the client and run the check again')
+    require(not flat, f'The capture is one flat colour: the client is drawing nothing ({saved}). It was seen with someone working in another program, the client never in front. Run the check again when the client can take the screen')
+    return saved, began
+
+
+def refused(path):
+    """A capture that is not the game's, moved aside as `<name>-refused<suffix>`; a path that is no file is left."""
+    path = Path(str(path))
+    if not path.is_file():
+        return path
+    aside = path.with_name(path.stem + '-refused' + path.suffix); path.replace(aside)
+    return aside
+
+
+FLAT = 0.999  # a capture with this share of its pixels within 6 levels of its median colour is blank
+
+
+def blank(path):
+    """Whether the picture at `path` is one flat colour: a client that opened behind the program in use drew nothing,
+    and a second run of the Happenstance checks filed plain white windows (2026-12-04). Those were not quite even: 54
+    pixels at the window's rounded bottom corners were off-white, so every pixel is not asked for, only FLAT of them.
+    A dark room or a night view is a real frame and stands far from that (the darkest of 640 real captures: 80%).
+    A path that is no picture (a test's stand-in) is not judged."""
+    if not Path(str(path)).is_file():
+        return False
+    import numpy as np
+    from PIL import Image
+    try:
+        with Image.open(path) as picture:
+            pixels = np.asarray(picture.convert('RGB'))[::4, ::4].reshape(-1, 3).astype(np.int16)  # every fourth pixel each way: a share is what is asked
+    except OSError:  # not a picture (a test's stand-in): not judged
+        return False
+    return float((np.abs(pixels - np.median(pixels, axis=0)).max(axis=1) <= 6).mean()) >= FLAT
+
+
+def uncover(pid):
+    """Put the client window above the others without giving it the focus. The grab reads the screen where the window
+    is: with the desktop app left in front of it, seven Happenstance checks filed 79 pictures of that app as their
+    props (2026-12-04). Nothing is done where there is no Windows desktop (a test run elsewhere)."""
+    import ctypes
+    if not hasattr(ctypes, 'WinDLL'):
+        return
+    handle = client.window(pid)
+    if handle is not None:
+        user32 = ctypes.WinDLL('user32'); user32.SetWindowPos.argtypes = (ctypes.c_void_p, ctypes.c_void_p, ctypes.c_int, ctypes.c_int, ctypes.c_int, ctypes.c_int, ctypes.c_uint)
+        user32.SetWindowPos(handle, ctypes.c_void_p(-1), 0, 0, 0, 0, 0x0001 | 0x0002 | 0x0010)  # HWND_TOPMOST; SWP_NOSIZE | SWP_NOMOVE | SWP_NOACTIVATE
+
+
+def covered(pid, probe=None, own=None):
+    """The title of a window that lies over the client's, found at five points of it, or None. `probe` (x, y -> a
+    top-level handle) and `own` ((handle, (left, top, right, bottom))) stand in for the system in tests."""
+    import ctypes
+    if (probe is None or own is None) and not hasattr(ctypes, 'WinDLL'):
+        return None  # no Windows desktop to ask (a test run elsewhere)
+    user32 = ctypes.WinDLL('user32') if probe is None or own is None else None
+    if user32 is not None:  # the system's types are wanted only where the system is asked
+        from ctypes import wintypes
+    if own is None:
+        handle = client.window(pid)
+        if handle is None:
+            return None
+        rect = wintypes.RECT(); user32.GetWindowRect.argtypes = (wintypes.HWND, ctypes.POINTER(wintypes.RECT)); user32.GetWindowRect(handle, ctypes.byref(rect))
+        own = (handle, (rect.left, rect.top, rect.right, rect.bottom))
+    handle, (left, top, right, bottom) = own
+    if probe is None:
+        user32.WindowFromPoint.argtypes = (wintypes.POINT,); user32.WindowFromPoint.restype = wintypes.HWND
+        user32.GetAncestor.argtypes = (wintypes.HWND, ctypes.c_uint); user32.GetAncestor.restype = wintypes.HWND
+        probe = lambda x, y: user32.GetAncestor(user32.WindowFromPoint(wintypes.POINT(x, y)), 2)  # GA_ROOT
+    for u, v in ((0.5, 0.5), (0.25, 0.3), (0.75, 0.3), (0.25, 0.75), (0.75, 0.75)):
+        over = probe(int(left + (right - left) * u), int(top + (bottom - top) * v))
+        if over and over != handle:
+            if user32 is None:
+                return str(over)
+            user32.GetWindowTextW.argtypes = (wintypes.HWND, wintypes.LPWSTR, ctypes.c_int)
+            title = ctypes.create_unicode_buffer(200); user32.GetWindowTextW(over, title, 200)
+            return title.value or 'an untitled window'
+    return None
 
 
 def capture(pid, path):
