@@ -778,6 +778,8 @@ class ReliefTests(unittest.TestCase):
         np.testing.assert_allclose(vectors[0, 0], [0.6, 0.0, 0.8], atol=0.01)
         np.testing.assert_allclose(vectors[1, 1], [0.0, 0.0, 1.0], atol=0.01)
         self.assertIs(texture.relief_at(image, 4), image)  # no larger than asked: kept
+        opposed = np.full((2, 2, 3), 0.5); opposed[0, 0, 0], opposed[1, 1, 0] = 1.0, 0.0  # (1,0,0), (-1,0,0) and two zeros
+        np.testing.assert_allclose(texture.relief_at(opposed, 1)[0, 0], [0.5, 0.5, 1.0])  # cancelled out: flat, not grey
         with self.assertRaises(ValueError):
             texture.relief_at(np.zeros((6, 6, 3)), 4)  # does not come down evenly
         with self.assertRaises(ValueError):

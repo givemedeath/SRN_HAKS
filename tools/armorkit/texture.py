@@ -1005,7 +1005,8 @@ def read_tga(blob):
 
 def relief_at(image, side):
     """A normal map (0-1 RGB rows, as `tga` takes it) brought down to `side` texels a side: each block of texels
-    one, its directions averaged and made whole again, so a crease keeps its slope. A map no larger is kept.
+    one, its directions averaged and made whole again, so a crease keeps its slope; directions that cancel out
+    come down flat. A map no larger is kept.
     A robe's normal map is 1024 texels a side and its tint texture 2048 (user, 2026-12-04: the 2048 map was half
     of a jacket's 25 MB a body)."""
     image = np.asarray(image, float)
@@ -1015,7 +1016,8 @@ def relief_at(image, side):
     step = max(height, width) // side
     require(max(height, width) % side == 0 and height % step == 0 and width % step == 0, f'A {width}x{height} map does not come down evenly to {side}')
     vectors = (image * 2.0 - 1.0).reshape(height // step, step, width // step, step, 3).mean(axis=(1, 3))
-    vectors /= np.maximum(np.linalg.norm(vectors, axis=-1, keepdims=True), 1e-9)
+    length = np.linalg.norm(vectors, axis=-1, keepdims=True)
+    vectors = np.where(length > 1e-6, vectors / np.maximum(length, 1e-9), [0.0, 0.0, 1.0])  # directions that cancel out: flat
     return (vectors + 1.0) / 2.0
 
 

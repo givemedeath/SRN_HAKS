@@ -38,8 +38,9 @@ animation models in this pack with the base game's coat flaps keyed, and go stal
   shadow no stock model. `tools/armorkit/publish.py` now finds a robe's overlays in `srn_body` (gate `overlays`) and
   publishes none.
 
-Rollback is contract 1.9.0: move the 11 overlays back to `srn_parts` with the parts handoff's `overlayFiles`, and
-restore this contract.
+Rollback is contract 1.9.0: revert PR 231 as a whole, which puts the 11 overlays back in `srn_parts` together with the
+parts handoff's `overlayFiles`, `srn_robe`'s files and the `--overlays` option of `publish`; moving the overlays alone
+fails `tools/Test-Repository.ps1`.
 
 ## Release 1.9.0: burst and single-shot fire
 

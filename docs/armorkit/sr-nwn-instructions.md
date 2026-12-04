@@ -45,7 +45,7 @@ The shoulder slot is free on 6020, which is why the brassard goes there.
 | `coverage` | `skin`: the part shows the body's skin; `headgear`: it covers the head |
 | `genderedCut`, `tiers`, `bodies`, `models`, `tintTextures` | What the kit made; not needed to wear a part |
 
-At the top level: `pack`, `tablePack`, `tables`, `icons`, and `logo` (below). `outfits` and `iconFiles` are the
+At the top level: `pack`, `robePack` (once a robe is published), `tablePack`, `tables`, `icons`, and `logo` (below). `outfits` and `iconFiles` are the
 kit's own record of files and hashes; SR_NWN does not need them.
 
 ## Wearing a part
