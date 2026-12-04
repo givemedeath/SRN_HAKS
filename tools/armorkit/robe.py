@@ -424,7 +424,10 @@ def place(vertices, lines, middle, frames, parts, clearance=CLEARANCE):
     require(ratio <= 1.0, f'The jacket holds the body {ratio:.2f} times too tightly even at {scale:.2f} of its size')
     placed = np.array([scale, scale, length]) * (vertices - [middle, 0.0, 0.0]) + shift
     return placed, {'scale': round(float(scale), 4), 'length': round(float(length), 4), 'shift': np.round(shift, 4).tolist(),
-                    'enclosed': round(ratio, 3), 'centreY': round(middle_y, 4)}
+                    'enclosed': round(ratio, 3), 'centreY': round(middle_y, 4),
+                    # metres the hem lies above the lowest it may (`HEM_BELOW`): below zero `hung` could not shorten it
+                    # that far, and the build report shows it (review of PR 230, 2026-12-04)
+                    'hemAbove': round(float(length * hem_j + shift[2] - lowest), 4)}
 
 
 def regions(vertices, faces, lines=None):
@@ -1111,10 +1114,14 @@ def weights(weight):
         matrix[:, bones.index(name)] += row
     order = np.argsort(-matrix, axis=1, kind='stable')
     matrix[np.arange(len(matrix))[:, None], order[:, INFLUENCES:]] = 0.0
-    matrix /= matrix.sum(axis=1, keepdims=True)
+    # a vertex that follows no bone keeps no weight, for the gates to name it: divided, its NaN row took every
+    # bone's column with it (review of PR 230, 2026-12-04)
+    total = matrix.sum(axis=1, keepdims=True)
+    bound = total[:, 0] > 0
+    matrix = np.divide(matrix, total, out=np.zeros_like(matrix), where=total > 0)
     matrix = np.round(matrix, DECIMALS)
     top = order[:, 0]
-    matrix[np.arange(len(matrix)), top] += 1.0 - matrix.sum(axis=1)
+    matrix[np.flatnonzero(bound), top[bound]] += 1.0 - matrix[bound].sum(axis=1)
     used = matrix.max(axis=0) > 0
     return [bone for bone, kept in zip(bones, used) if kept], matrix[:, used]
 
@@ -1258,13 +1265,14 @@ def deform(vertices, bones, matrix, rest_frames, posed_frames):
 def robe_nodes(nodes, frames, root):
     """The body's nodes with each one's own transform set to its rest frame here: the robe's skeleton, as the
     client holds it, keyed only where a clip keys it."""
+    from scipy.spatial.transform import Rotation
     out = {}
     for name, node in nodes.items():
         parent = node['parent']
         local = np.linalg.inv(frames[parent]) @ frames[name] if parent is not None else np.asarray(frames[name], float)
-        w = np.sqrt(max(1.0 + np.trace(local[:3, :3]), 1e-12)) / 2
-        r = local[:3, :3]
-        quaternion = np.array([(r[2, 1] - r[1, 2]) / (4 * w), (r[0, 2] - r[2, 0]) / (4 * w), (r[1, 0] - r[0, 1]) / (4 * w), w])
+        # xyzw at any angle: the trace alone loses a half turn (review of PR 230, 2026-12-04)
+        quaternion = Rotation.from_matrix(local[:3, :3]).as_quat()
+        quaternion = -quaternion if quaternion[3] < 0 else quaternion
         constant = lambda value: {'times': np.array([0.0]), 'values': np.array([value], float)}
         out[name] = {**node, 'controls': {8: constant(local[:3, 3]), 20: constant(quaternion)}}
     return out

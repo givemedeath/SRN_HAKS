@@ -277,6 +277,15 @@ class WeightsTest(unittest.TestCase):
         self.assertAlmostEqual(row['torso_g'], 0.55 / 0.96, places=3)
         np.testing.assert_allclose(matrix.sum(axis=1), 1.0, atol=1e-9)
 
+    def test_a_vertex_on_no_bone_keeps_no_weight_and_the_others_keep_their_bones(self):
+        names = [name for name, _, _ in repose.BONES]
+        weight = np.zeros((len(names), 2))
+        weight[names.index('pelvis'), 0] = 1.0  # the second vertex follows nothing
+        bones, matrix = robe.weights(weight)
+        self.assertEqual(bones, ['pelvis_g'])
+        np.testing.assert_allclose(matrix, [[1.0], [0.0]])
+        self.assertIn('1 vertices follow no bone', robe.gates(np.zeros((2, 3)), [[0, 1, 1]], bones, matrix, {'pelvis_g': {}}))
+
 
 class ModelTest(unittest.TestCase):
     def test_the_skin_model_lists_the_skeleton_to_its_bones_and_a_weight_row_per_vertex(self):
