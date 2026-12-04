@@ -1650,7 +1650,7 @@ bar stools `ek_hs_stool`, `ek_hs_stoolsq` and `ek_hs_stoolhi`, square and round 
 coffee table `ek_hs_coffee` and cocktail table `ek_hs_cocktail`. No existing row changes. Each prop is a compiled
 model, a collision file, a material file and its maps (colour 1024; the dish 2048), and a blueprint named as its
 model, offered through `srn_placeable`'s `placeablepalstd.itp`. Twenty-nine of the sheet's interior and street props
-are not made, nor is its building.
+are not made. The building will not be made (operator, 2026-12-04: "cancel the building").
 
 Origin: no paid service and no third-party mesh or texture was used. Each prop was cropped from the operator's
 concept sheet and redrawn locally with Qwen-Image as a plain reference, as the earlier Happenstance props were. The
