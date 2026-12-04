@@ -297,6 +297,21 @@ rebuilt the same way. Build `output/firearm-burst-v1` (ignored); the clips and t
   between bursts and the feet stayed planted. The dual pistols' right-then-left order couldn't be told apart at the
   capture rate. Look approval is the user's.
 
+### SMG clips on the AK-98 part (2026-12-03)
+
+SR_NWN's stocked SMGs (Uzi IV, HK-227X) are base 6 on parts 15/15/15, so they play `wbwxh_t_015` and SR maps
+`xbowshot` to `fire_smgs`, `fire_smgb` and `fire_smgt`. The part had only rifle clips, so SMG shots sent no `detonate`
+(EA23 sitting r1). `EXTRA_CLIPS` now gives the part those three clips, which `effect_clips` plans with the body clips'
+round times (1, 3 and 10 detonates, every slot). The shipped binary was decompiled with `tools/Invoke-NwnMdlComp.ps1`,
+brought up to the plan with `refreshed_gun(text, 'fire_rfl')` (45 clips added; the rifle clips' times are unchanged)
+and compiled with `nwnmdlcomp` as in 1.5.0. A decompile, recompile and decompile of the old binary gave identical text,
+and the new binary decompiles to the refreshed text. Its hash is in `approved-weapons-v1.json`.
+
+`python tools/itemkit/firearm_clip_coverage.py` is the desk check: for each SR firearm (`SR_FIREARMS`, from SR_NWN's
+item catalog and `FirearmClipTable`) and each fire name SR maps for its class, the part with the emitters must carry the
+clip on every slot the body has, with the body clip's round times. It was red for the Uzi IV and HK-227X before the
+change and is green after it.
+
 ### Refreshing the wave-1 guns
 
 The wave-1 effect guns (`wbwsl_b_076`, `wbwsl_b_077`, `wbwsl_m_038`, `wbwxh_t_017`, `wbwxh_t_018`) are not built by this
