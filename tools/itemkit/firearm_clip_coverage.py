@@ -36,10 +36,11 @@ SR_FIREARMS = {
     'AK-97': ('rifle', 6, (15, 15, 15)),
     'FN HAR': ('rifle', 6, (15, 15, 15)),
 }
-# The fire names SR maps for each class: single shot, burst, full auto (pistol full auto plays fire_pst).
+# The fire names SR maps for each class: single shot, burst, full auto. Pistol full auto played fire_pst until
+# fire_pstt shipped (2026-12-04, EA23 sitting r2).
 SR_CLASS_CLIPS = {'rifle': ('fire_rfl', 'fire_rflb', 'fire_rflt'),
                   'stockedSmg': ('fire_smgs', 'fire_smgb', 'fire_smgt'),
-                  'pistol': ('fire_pst', 'fire_pstb')}
+                  'pistol': ('fire_pst', 'fire_pstb', 'fire_pstt')}
 BASE_PREFIX = {6: 'wbwxh', 61: 'wbwsl'}
 CRLF, LF = chr(13) + chr(10), chr(10)
 CLIP = re.compile(r'(?ms)^newanim (\S+) \S+\n(.*?)^doneanim ')

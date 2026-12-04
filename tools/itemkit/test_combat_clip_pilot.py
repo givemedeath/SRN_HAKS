@@ -126,7 +126,7 @@ class Retarget(unittest.TestCase):
         bursts |= {f'{code}_{slot}l' for code, spec in pilot.BURSTS.items() if spec['source'] not in pilot.DUAL
                    for slot in pilot.SLOTS if slot.endswith('f')}
         self.assertEqual(bursts - clips, set())
-        self.assertEqual(len(bursts), 100)
+        self.assertEqual(len(bursts), 115)
 
     def test_shipped_bursts_start_and_end_at_rest_with_feet_still(self):
         # 1.9.0: every burst starts and ends on the fire clip's first pose, with no events and the hips and legs held.
@@ -141,6 +141,24 @@ class Retarget(unittest.TestCase):
                         self.assertTrue(np.allclose(rows[0, 1:], rows[-1, 1:], atol=1e-5), f'{code}_{slot} {node}')
                         if node in pilot.HELD:
                             self.assertEqual(len(rows), 2, f'{code}_{slot} {node}')
+
+    def test_spliced_burst_rebuilds_the_shipped_pistol_burst(self):
+        # 2026-12-04: fire_pstt was added by splicing; the same splice rebuilds the shipped fire_pstb from fire_pst.
+        text = (pilot.REPO / 'srn_body' / 'a_ba_custom.mdl').read_text(encoding='cp1252')
+        stripped = re.sub(r'(?ms)^newanim fire_pstb_\S+ a_ba_custom$.*?^doneanim fire_pstb_\S+ a_ba_custom\s', '', text)
+        rebuilt, added = pilot.spliced_burst(stripped, 'fire_pstb', 'fire_pst')
+        self.assertEqual(len(added), 15)
+        for name in added:
+            ours, shipped = pilot.read_clip(rebuilt, name), pilot.read_clip(text, name)
+            for node, keys in shipped['nodes'].items():
+                for kind, rows in keys.items():
+                    self.assertTrue(np.allclose(ours['nodes'][node][kind], rows, atol=2e-5), f'{name} {node} {kind}')
+        with self.assertRaisesRegex(ValueError, 'already exists'):
+            pilot.spliced_burst(text, 'fire_pstt', 'fire_pstb')
+        with self.assertRaisesRegex(ValueError, 'unshifted'):
+            pilot.spliced_burst(text, 'fire_rflt', 'fire_rflb')
+        with self.assertRaisesRegex(ValueError, 'No fire_pst_<slot>'):
+            pilot.spliced_burst(stripped.replace('\n', '\r\n'), 'fire_pstb', 'fire_pst')
 
     def test_burst_weight_rounds_climb_and_settle(self):
         times, weight = pilot.burst_weight((.4, .5, .6), .5, .2, rise=.02, recover=.05, settle=.2, cap=.3)

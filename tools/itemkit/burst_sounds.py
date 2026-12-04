@@ -33,7 +33,7 @@ PACK = ROOT / 'srn_sound'
 SOUNDS = {'fire_ar_b3': ('fire_aslt_rifle', 'fire_rflb'), 'fire_ar_b10': ('fire_aslt_rifle', 'fire_rflt'),
           'fire_supr_b3': ('fire_sup_rifle', 'fire_rflb'), 'fire_supr_b10': ('fire_sup_rifle', 'fire_rflt'),
           'fire_ltp_b3': ('fire_lt_pistol', 'fire_pstb'), 'fire_hvp_b3': ('fire_hvy_pistol', 'fire_pstb'),
-          'fire_supp_b3': ('fire_sup_pst_smg', 'fire_pstb'),
+          'fire_supp_b3': ('fire_sup_pst_smg', 'fire_pstb'), 'fire_hvp_b10': ('fire_hvy_pistol', 'fire_pstt'),
           'fire_ltp_d3': ('fire_lt_pistol', 'fire_dpstb'), 'fire_hvp_d3': ('fire_hvy_pistol', 'fire_dpstb'),
           'fire_supp_d3': ('fire_sup_pst_smg', 'fire_dpstb'),
           'fire_smg_b3': ('fire_smg', 'fire_smgb'), 'fire_smg_b10': ('fire_smg', 'fire_smgt'),
