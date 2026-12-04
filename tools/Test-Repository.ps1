@@ -534,6 +534,31 @@ if ((Test-Path -LiteralPath $partsRegistryPath -PathType Leaf) -or (Test-Path -L
                 if (-not $partModels.Contains($file.BaseName)) { Add-ValidationError "$(Split-Path -Leaf $packPath)/$($file.Name) is no model of the part registry." }
             }
         }
+        # A robe plays its clips from its supermodel chain: every coat overlay of it is srn_body's (body contract
+        # 1.10.0), down to the base game's coat model (publish.py gate `overlays`, held here for later body releases).
+        $bodyPackPath = Join-Path $repoRoot 'srn_body'
+        $overlaySupers = @{}
+        function Get-AsciiSupermodel([string]$Path) {
+            foreach ($line in [System.IO.File]::ReadLines($Path)) {
+                if ($line -match '^\s*setsupermodel\s+\S+\s+(\S+)') { return $Matches[1].ToLowerInvariant() }
+                if ($line -match '^\s*beginmodelgeom\b') { break }
+            }
+            ''
+        }
+        if (Test-Path -LiteralPath $robePackPath -PathType Container) {
+            foreach ($file in @(Get-ChildItem -LiteralPath $robePackPath -File -Filter '*.mdl')) {
+                $chained = Get-AsciiSupermodel $file.FullName
+                $seen = [System.Collections.Generic.HashSet[string]]::new([System.StringComparer]::Ordinal)
+                while ($chained.StartsWith('srn_') -and $seen.Add($chained)) {
+                    if (-not $overlaySupers.ContainsKey($chained)) {
+                        $overlayPath = Join-Path $bodyPackPath "$chained.mdl"
+                        $overlaySupers[$chained] = if (Test-Path -LiteralPath $overlayPath -PathType Leaf) { Get-AsciiSupermodel $overlayPath } else { $null }
+                    }
+                    if ($null -eq $overlaySupers[$chained]) { Add-ValidationError "srn_robe/$($file.Name) plays its clips from $chained, and srn_body has no $chained.mdl."; break }
+                    $chained = $overlaySupers[$chained]
+                }
+            }
+        }
     }
     catch { Add-ValidationError "Armor parts validation failed: $($_.Exception.Message)" }
 }

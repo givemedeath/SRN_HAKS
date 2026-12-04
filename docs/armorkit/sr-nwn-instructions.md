@@ -18,13 +18,14 @@ All three are in `hakbuilder.json`; the module lists them as it lists the other 
 `srn_body.hak` (body contract 1.10.0), which the module already lists. The new rows carry no
 armor value (`ACBONUS 0.00`): mechanics are SR_NWN's.
 
-Published parts as of 2026-11-17, each on all 20 SRN bodies:
+Published parts as of 2026-12-04, each on all 20 SRN bodies:
 
 | Piece | Slot | Number | Item fields | Colour channels |
 |---|---|---|---|---|
 | Facility Security outfit | chest, pelvis, bicep, hand, thigh, shin, foot | 6020 | see handoff | see handoff |
 | Duty belt (Facility Security set) | belt | 6020 | `xArmorPart_Belt` | leather1, metal2 |
 | Logo brassard (standalone) | shoulder, left and right | 1000 | `xArmorPart_LShou`, `xArmorPart_RShou` | cloth2, leather1 |
+| Street Casual jacket (`srn_robe`) | robe | 3010 | `xArmorPart_Robe` | cloth1, cloth2, metal2 |
 
 The upper-arm part of 6020 shows the body's skin (its `coverage.skin` is true), so the bicep slot is taken.
 The shoulder slot is free on 6020, which is why the brassard goes there.
