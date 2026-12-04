@@ -210,8 +210,10 @@ def blank(path):
 def uncover(pid):
     """Put the client window above the others without giving it the focus. The grab reads the screen where the window
     is: with the desktop app left in front of it, seven Happenstance checks filed 79 pictures of that app as their
-    props (2026-12-04)."""
+    props (2026-12-04). Nothing is done where there is no Windows desktop (a test run elsewhere)."""
     import ctypes
+    if not hasattr(ctypes, 'WinDLL'):
+        return
     handle = client.window(pid)
     if handle is not None:
         user32 = ctypes.WinDLL('user32'); user32.SetWindowPos.argtypes = (ctypes.c_void_p, ctypes.c_void_p, ctypes.c_int, ctypes.c_int, ctypes.c_int, ctypes.c_int, ctypes.c_uint)
@@ -222,8 +224,11 @@ def covered(pid, probe=None, own=None):
     """The title of a window that lies over the client's, found at five points of it, or None. `probe` (x, y -> a
     top-level handle) and `own` ((handle, (left, top, right, bottom))) stand in for the system in tests."""
     import ctypes
-    from ctypes import wintypes
+    if (probe is None or own is None) and not hasattr(ctypes, 'WinDLL'):
+        return None  # no Windows desktop to ask (a test run elsewhere)
     user32 = ctypes.WinDLL('user32') if probe is None or own is None else None
+    if user32 is not None:  # the system's types are wanted only where the system is asked
+        from ctypes import wintypes
     if own is None:
         handle = client.window(pid)
         if handle is None:

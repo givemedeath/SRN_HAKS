@@ -3430,7 +3430,7 @@
    "provenance": "Happenstance props made locally (`srn_envprop`, `srn_2da`; 2026-12-04)",
    "added": "2026-12-04",
    "blueprint": "ek_hs_keypad",
-   "category": 215
+   "category": 210
   },
   {
    "row": 22999,
@@ -3459,7 +3459,7 @@
    "provenance": "Happenstance props made locally (`srn_envprop`, `srn_2da`; 2026-12-04)",
    "added": "2026-12-04",
    "blueprint": "ek_hs_trideo",
-   "category": 215
+   "category": 208
   },
   {
    "row": 23001,
@@ -3505,7 +3505,7 @@
    "provenance": "Happenstance props made locally (`srn_envprop`, `srn_2da`; 2026-12-04)",
    "added": "2026-12-04",
    "blueprint": "ek_hs_register",
-   "category": 215
+   "category": 218
   },
   {
    "row": 23004,
@@ -3522,7 +3522,7 @@
    "provenance": "Happenstance props made locally (`srn_envprop`, `srn_2da`; 2026-12-04)",
    "added": "2026-12-04",
    "blueprint": "ek_hs_arterm",
-   "category": 218
+   "category": 214
   },
   {
    "row": 23005,

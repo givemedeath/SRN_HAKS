@@ -2110,15 +2110,15 @@
   "categories": [
    {
     "name": "Signs and Screens",
-    "blueprints": 21
+    "blueprints": 22
    },
    {
     "name": "Lights",
-    "blueprints": 6
+    "blueprints": 7
    },
    {
     "name": "Security",
-    "blueprints": 11
+    "blueprints": 12
    },
    {
     "name": "Barriers, Fences and Gates",
@@ -2134,23 +2134,23 @@
    },
    {
     "name": "Machines and Vending",
-    "blueprints": 13
+    "blueprints": 14
    },
    {
     "name": "Utilities and Power",
-    "blueprints": 22
+    "blueprints": 26
    },
    {
     "name": "Storage and Cargo",
-    "blueprints": 25
+    "blueprints": 29
    },
    {
     "name": "Building Parts",
-    "blueprints": 24
+    "blueprints": 27
    },
    {
     "name": "Shop and Workshop Fittings",
-    "blueprints": 21
+    "blueprints": 39
    }
   ],
   "blueprints": [
@@ -3192,6 +3192,171 @@
     "resref": "ek_hs_antenna",
     "name": "Happenstance, Antenna Mast",
     "to": "Shadowrun City > Utilities and Power"
+   },
+   {
+    "resref": "ek_hs_curb",
+    "name": "Happenstance, Curb Section",
+    "to": "Shadowrun City > Building Parts"
+   },
+   {
+    "resref": "ek_hs_sidewalk",
+    "name": "Happenstance, Sidewalk Section",
+    "to": "Shadowrun City > Building Parts"
+   },
+   {
+    "resref": "ek_hs_graffiti",
+    "name": "Happenstance, Graffiti Panel",
+    "to": "Shadowrun City > Building Parts"
+   },
+   {
+    "resref": "ek_hs_dish",
+    "name": "Happenstance, Satellite Dish",
+    "to": "Shadowrun City > Utilities and Power"
+   },
+   {
+    "resref": "ek_hs_keg",
+    "name": "Happenstance, Beer Keg",
+    "to": "Shadowrun City > Storage and Cargo"
+   },
+   {
+    "resref": "ek_hs_safe",
+    "name": "Happenstance, Floor Safe",
+    "to": "Shadowrun City > Storage and Cargo"
+   },
+   {
+    "resref": "ek_hs_gearcase",
+    "name": "Happenstance, Gear Case",
+    "to": "Shadowrun City > Storage and Cargo"
+   },
+   {
+    "resref": "ek_hs_clubchr",
+    "name": "Happenstance, Club Chair",
+    "to": "Shadowrun City > Shop and Workshop Fittings"
+   },
+   {
+    "resref": "ek_hs_sofa",
+    "name": "Happenstance, Chesterfield Sofa",
+    "to": "Shadowrun City > Shop and Workshop Fittings"
+   },
+   {
+    "resref": "ek_hs_stool",
+    "name": "Happenstance, Bar Stool, Round",
+    "to": "Shadowrun City > Shop and Workshop Fittings"
+   },
+   {
+    "resref": "ek_hs_stoolsq",
+    "name": "Happenstance, Bar Stool, Square",
+    "to": "Shadowrun City > Shop and Workshop Fittings"
+   },
+   {
+    "resref": "ek_hs_stoolhi",
+    "name": "Happenstance, Bar Stool, High Back",
+    "to": "Shadowrun City > Shop and Workshop Fittings"
+   },
+   {
+    "resref": "ek_hs_cafesq",
+    "name": "Happenstance, Cafe Table, Square",
+    "to": "Shadowrun City > Shop and Workshop Fittings"
+   },
+   {
+    "resref": "ek_hs_chairmt",
+    "name": "Happenstance, Steel Cafe Chair",
+    "to": "Shadowrun City > Shop and Workshop Fittings"
+   },
+   {
+    "resref": "ek_hs_crate",
+    "name": "Happenstance, Liquor Crate",
+    "to": "Shadowrun City > Storage and Cargo"
+   },
+   {
+    "resref": "ek_hs_coffee",
+    "name": "Happenstance, Coffee Table",
+    "to": "Shadowrun City > Shop and Workshop Fittings"
+   },
+   {
+    "resref": "ek_hs_chairup",
+    "name": "Happenstance, Leather Dining Chair",
+    "to": "Shadowrun City > Shop and Workshop Fittings"
+   },
+   {
+    "resref": "ek_hs_caferd",
+    "name": "Happenstance, Cafe Table, Round",
+    "to": "Shadowrun City > Shop and Workshop Fittings"
+   },
+   {
+    "resref": "ek_hs_cocktail",
+    "name": "Happenstance, Cocktail Table",
+    "to": "Shadowrun City > Shop and Workshop Fittings"
+   },
+   {
+    "resref": "ek_hs_speaker",
+    "name": "Happenstance, Wall Speaker",
+    "to": "Shadowrun City > Utilities and Power"
+   },
+   {
+    "resref": "ek_hs_keypad",
+    "name": "Happenstance, Keypad Access Panel",
+    "to": "Shadowrun City > Security"
+   },
+   {
+    "resref": "ek_hs_vent",
+    "name": "Happenstance, Vent Grille",
+    "to": "Shadowrun City > Utilities and Power"
+   },
+   {
+    "resref": "ek_hs_trideo",
+    "name": "Happenstance, Trideo Screen",
+    "to": "Shadowrun City > Signs and Screens"
+   },
+   {
+    "resref": "ek_hs_darts",
+    "name": "Happenstance, Dartboard",
+    "to": "Shadowrun City > Shop and Workshop Fittings"
+   },
+   {
+    "resref": "ek_hs_sconce",
+    "name": "Happenstance, Wall Sconce",
+    "to": "Shadowrun City > Lights"
+   },
+   {
+    "resref": "ek_hs_register",
+    "name": "Happenstance, Cash Register",
+    "to": "Shadowrun City > Shop and Workshop Fittings"
+   },
+   {
+    "resref": "ek_hs_arterm",
+    "name": "Happenstance, AR Gaming Cabinet",
+    "to": "Shadowrun City > Machines and Vending"
+   },
+   {
+    "resref": "ek_hs_booth",
+    "name": "Happenstance, Booth Bench",
+    "to": "Shadowrun City > Shop and Workshop Fittings"
+   },
+   {
+    "resref": "ek_hs_boothcnr",
+    "name": "Happenstance, Booth, Corner",
+    "to": "Shadowrun City > Shop and Workshop Fittings"
+   },
+   {
+    "resref": "ek_hs_djbooth",
+    "name": "Happenstance, DJ Booth",
+    "to": "Shadowrun City > Shop and Workshop Fittings"
+   },
+   {
+    "resref": "ek_hs_meeting",
+    "name": "Happenstance, Meeting Table",
+    "to": "Shadowrun City > Shop and Workshop Fittings"
+   },
+   {
+    "resref": "ek_hs_fan",
+    "name": "Happenstance, Ceiling Fan",
+    "to": "Shadowrun City > Utilities and Power"
+   },
+   {
+    "resref": "ek_hs_planterb",
+    "name": "Happenstance, Planter, Broad Leaves",
+    "to": "Shadowrun City > Shop and Workshop Fittings"
    }
   ]
  },
