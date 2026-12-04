@@ -1967,12 +1967,25 @@ def overlay_text(name, overlay):
 
 
 def overlays(body_pack, folders, bodies):
-    """{overlay: ASCII model}: every coat overlay robes on `bodies` take (`animated`), each written once."""
-    out = {}
+    """{overlay: ASCII model}: every coat overlay robes on `bodies` take (`animated`), each written once with every
+    clip any of them plays from it. A stock overlay holds the clips a body takes from the stock model, fewer where
+    the body's own models play more: built per body, the Dwarves' `srn_ba_coat` held 238 of the Human male's 407
+    clips and the other races' 260, under one name a pack holds once (robe builds, 2026-12-03). A clip, or the
+    skeleton, two bodies write differently is refused."""
+    heads, blocks = {}, {}
     for body in bodies:
         for name, overlay in animated(body, body_pack, folders)['overlays'].items():
-            out.setdefault(name, overlay_text(name, overlay))
-    return out
+            text = overlay_text(name, overlay)
+            end = f'\ndonemodel {name}\n'
+            require(text.endswith(end), f'{name}: an overlay ends with its donemodel line')
+            head, *anims = text[:-len(end)].split('\nnewanim ')
+            require(heads.setdefault(name, head) == head, f'{name}: two bodies give the overlay different skeletons')
+            held = blocks.setdefault(name, {})
+            for anim in anims:
+                clip = anim.split(None, 1)[0]
+                require(held.setdefault(clip, anim) == anim, f'{name}: two bodies give its clip {clip} different keys')
+    return {name: heads[name] + ''.join('\nnewanim ' + blocks[name][clip] for clip in sorted(blocks[name])) + f'\ndonemodel {name}\n'
+            for name in heads}
 
 
 def robe_keys(clip, owner, data, root):
@@ -2355,16 +2368,16 @@ def run(document, mesh, colours, raw, xatlas, output, body_pack, number, body='p
 
 
 def fixture_record(output, record):
-    """Write `<output>/bake.json`, what `poses` builds a client check from, for a robe `run` built, and put its
-    ASCII model with its resources: the client compiles a skin mesh itself, and a robe hides the parts under
-    its sleeves (`HIDE`)."""
+    """Write `<output>/bake.json`, what `poses` builds a client check from and `publish` publishes, for a robe `run`
+    built, and put its ASCII model with its resources: the client compiles a skin mesh itself, and a robe hides
+    the parts under its sleeves (`HIDE`). Its materials are its brief's, as a bake's are (`publish.suggested`)."""
     import json
     import shutil
     from pathlib import Path
     output, name = Path(output), record['models']['robe']
     shutil.copyfile(output / 'ascii' / (name + '.mdl'), output / 'resources' / (name + '.mdl'))
     bake = {'model': record['model'], 'body': record['body'], 'number': record['number'], 'tier': TIER, 'models': record['models'],
-            'compiled': 0, 'ascii': ['robe'], 'hide': list(HIDE), 'gates': record['gates']}
+            'compiled': 0, 'ascii': ['robe'], 'hide': list(HIDE), 'materials': record.get('materials', []), 'gates': record['gates']}
     (output / 'bake.json').write_text(json.dumps(bake, indent=1) + '\n', encoding='utf-8', newline='\n')
     return bake
 

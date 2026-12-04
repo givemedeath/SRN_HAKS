@@ -429,6 +429,22 @@ class CoatTest(unittest.TestCase):
         with self.assertRaises(ValueError):
             robe.overlay_name('srn_a_long_model')
 
+    def test_an_overlay_is_written_once_with_every_clip_any_body_plays_from_it(self):
+        from unittest import mock
+        text = lambda name, overlay: '\n'.join([f'newmodel {name}', 'skeleton'] + [f'newanim {clip} {name}\n  keys {keys}\ndoneanim {clip} {name}'
+                                                                                  for clip, keys in sorted(overlay['clips'].items())] + [f'donemodel {name}']) + '\n'
+        plays = {'human': {'srn_ba_coat': {'clips': {'walk': 1, 'run': 2, 'sit': 3}}},
+                 'dwarf': {'srn_ba_coat': {'clips': {'walk': 1}}, 'srn_an_dm_coat': {'clips': {'run': 9}}}}
+        with mock.patch.object(robe, 'animated', lambda body, *_: {'overlays': plays[body]}), mock.patch.object(robe, 'overlay_text', text):
+            one = robe.overlays(None, (), ['human'])
+            self.assertEqual(one, {'srn_ba_coat': text('srn_ba_coat', plays['human']['srn_ba_coat'])})  # one body: as written alone
+            both = robe.overlays(None, (), ['dwarf', 'human'])
+            self.assertEqual(both['srn_ba_coat'], one['srn_ba_coat'])  # the dwarf's fewer clips take nothing away
+            self.assertEqual(both['srn_an_dm_coat'], text('srn_an_dm_coat', plays['dwarf']['srn_an_dm_coat']))
+            plays['dwarf']['srn_ba_coat']['clips']['walk'] = 5  # a clip two bodies key differently is refused
+            with self.assertRaisesRegex(ValueError, 'clip walk'):
+                robe.overlays(None, (), ['dwarf', 'human'])
+
     def test_coat_bones_are_written_as_hidden_meshes_spelled_as_the_base_game_does(self):
         from tools.phenomorpher.phenomorpher.engine import anim_library
         self.assertEqual([robe.nwn_name(b) for b in ('coat_fl1a', 'coat_br2', 'coat_root', 'torso_g')],
