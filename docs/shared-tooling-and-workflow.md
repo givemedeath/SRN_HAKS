@@ -71,6 +71,36 @@ the Windows Store Python shim is rejected.
 
 All sessions and the user share one ComfyUI on one GPU. Every toolkit submits through `tools/headkit/shared_comfy.py`: host GPU lease (`<tools root>/locks/gpu-<index>`), idle queue, proven server. The slot yields its dispatch proof (`proven`: the identity and the one approval it matched), rechecked before any output is accepted (`recheck`): same server process, still matching the approval it ran under. A ComfyUI the toolkit did not start (Comfy Desktop) is usable only while it matches the snapshot the user approved, published in `<tools root>/comfy/shared-comfy.json`. Never start, stop or restart a shared server from a driver. Capture, approval and status: `docs/heads/head-generation-toolkit.md`, "Shared Comfy Desktop (attested)".
 
+## Thin walls after a cut
+
+`tools/thin_walls.py` says whether a reduced model's thin walls survived its cut. Any toolkit may run it on a model it
+has made; it reads a binary glTF and changes nothing, measuring each mesh where the scene's nodes put it.
+
+```
+python tools/thin_walls.py <model.glb> [more.glb ...] [--strict]
+```
+
+A generated shell is remeshed into a solid and then cut to a triangle count. Where the solid's walls are thinner than
+the cut model's triangles are long, the two skins are simplified apart and cross: rims and thin members come out in
+tatters and the shading is patchy. The check prints three measures and warns when one is past its limit:
+
+| Measure | Warns | The dish in tatters | The same dish whole |
+| --- | --- | --- | --- |
+| `wallOverEdge`: median wall thickness over median edge length | under 0.5 | 0.32 | 0.87 and over |
+| `sharedEdgeShare`: edges shared by three faces or more | over 1% | 2.3% | 0.1% and under |
+| `normalsAgainstFaces`: faces whose corner normals point against them | over 5% | 21% | 1.7% and under |
+
+It also counts `pieces` and `looseFaces` (faces outside the largest piece) without a limit, since a model may be
+several parts by design; envkit, whose remesh makes one solid, warns of a second piece in its own job record.
+
+The figures are the Happenstance satellite dish's (envkit, 2026-12-03). A warning names a symptom, not a fix: the
+remedy is the toolkit's own, and differs by what it makes. Envkit made its remesh grid coarser (`local.REMESH`), which
+thickens every wall by half a cell and suits a prop. That same change would add millimetres to a weapon's grip and
+round off a head's features, so no toolkit takes another's grid: each tunes its own where the check warns. The limits
+are `thin_walls.LIMITS`, and `warnings(measured, limits)` takes a toolkit's own under the same three keys
+(`wallOverEdge`, `sharedEdges` for the share, `normalsAgainstFaces`); any other key is refused. On the command line a
+file that cannot be read has its error as its line, the rest are still measured, and the exit code is 2.
+
 ## Adopting the infrastructure
 
 Adoption happens independently in each active target session after it takes this
