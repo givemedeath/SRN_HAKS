@@ -6,7 +6,8 @@ so no muzzle flash or casing shows (EA23 sitting r1, 2026-12-03: SR's SMGs on ba
 For each SR_NWN firearm (`SR_FIREARMS`, its base item and model parts) and each fire name SR maps for its class
 (`SR_CLASS_CLIPS`), the part that carries the emitters must have that clip on every slot the body set (`a_ba_custom`)
 carries, with one `detonate` per round at the body clip's round times (`firearm_fx_pilot.KICK_TIMES`). Parts with no
-emitters (the AK's empty `b` and `m` parts) are listed but play nothing, so they need no clips.
+emitters (the AK's empty `b` and `m` parts) are listed but play nothing, so they need no clips. Only the parts
+`SR_FIREARMS` names are checked: if SR moves a firearm to another model part, update it.
 
     python tools/itemkit/firearm_clip_coverage.py [--weapon-dir srn_weapon] [--body srn_body/a_ba_custom.mdl]
 
@@ -51,7 +52,8 @@ def part_names(base, parts):
 
 def gun_clips(text):
     """{clip name: [detonate times]} for one decompiled gun."""
-    return {m[1]: [float(t) for t in re.findall(r'(?m)^\s*event (\S+) detonate\s*$', m[2])] for m in CLIP.finditer(text)}
+    return {m[1]: [float(t) for t in re.findall(r'(?m)^\s*event (\S+) detonate\s*$', m[2])]
+            for m in CLIP.finditer(text)}
 
 
 def has_emitters(text):
@@ -74,6 +76,11 @@ def check(guns, body):
         parts[part] = {'emitters': has_emitters(text), 'clips': gun_clips(text)}
     for item, (kind, base, numbers) in SR_FIREARMS.items():
         names = part_names(base, numbers)
+        absent = [name for name in names if name not in parts]
+        if absent:
+            rows += [{'item': item, 'class': kind, 'part': name, 'clip': None, 'status': 'part not supplied',
+                      'ok': False} for name in absent]
+            continue
         carriers = [name for name in names if parts[name]['emitters']]
         for code in SR_CLASS_CLIPS[kind]:
             want = expected_times(code)
@@ -104,8 +111,11 @@ def decompiled(path, work):
     if not data.startswith(b'\0\0\0\0'):
         return data.decode('cp1252').replace(CRLF, LF)
     out = work / path.name
-    subprocess.run(['pwsh', '-NoProfile', '-File', str(REPO / 'tools/Invoke-NwnMdlComp.ps1'), '-Mode', 'Decompile',
-                    '-InputModel', str(path), '-OutputModel', str(out)], check=True, capture_output=True, timeout=300)
+    command = ['pwsh', '-NoProfile', '-File', str(REPO / 'tools/Invoke-NwnMdlComp.ps1'), '-Mode', 'Decompile',
+               '-InputModel', str(path), '-OutputModel', str(out)]
+    run = subprocess.run(command, capture_output=True, text=True, timeout=300)
+    if run.returncode or not out.exists():
+        raise RuntimeError(f'Could not decompile {path.name}: {(run.stderr or run.stdout).strip()}')
     return out.read_text(encoding='cp1252')
 
 
@@ -122,9 +132,10 @@ def main(argv=None):
     for row in report['rows']:
         if row['status'] != 'no emitters':
             print(f"{'OK ' if row['ok'] else 'RED'} {row['item']:15} {row['class']:10} {row['part'] or '-':16} "
-                  f"{row['clip']:10} {row['status']}")
+                  f"{row['clip'] or '-':10} {row['status']}")
     quiet = sorted({row['part'] for row in report['rows'] if row['status'] == 'no emitters'})
     print('no emitters, play nothing:', ', '.join(quiet))
+    print('scope: the parts in SR_FIREARMS (SR_NWN catalog, 2026-12-03); other srn_weapon parts are not checked')
     print('GREEN' if report['ok'] else 'RED')
     if options.json:
         Path(options.json).write_text(json.dumps(report, indent=1), encoding='utf-8')

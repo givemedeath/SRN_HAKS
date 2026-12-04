@@ -70,6 +70,24 @@ class Coverage(unittest.TestCase):
             self.guns['wbwxh_t_015.mdl'] = coverage.decompiled(part, Path(work))
         self.assertTrue(coverage.check(self.guns, self.body)['ok'])
 
+    def test_a_missing_part_is_a_red_row_not_a_key_error(self):
+        report = coverage.check(self.guns, self.body)
+        self.assertFalse(report['ok'])
+        absent = {(row['item'], row['part']) for row in report['rows'] if row['status'] == 'part not supplied'}
+        self.assertIn(('Uzi IV', 'wbwxh_t_015.mdl'), absent)
+
+    def test_a_failed_decompile_names_the_part(self):
+        import tempfile
+        from pathlib import Path
+        import unittest.mock
+        failed = unittest.mock.Mock(returncode=1, stderr='hash mismatch', stdout='')
+        with tempfile.TemporaryDirectory() as work, \
+                unittest.mock.patch.object(coverage.subprocess, 'run', return_value=failed):
+            part = Path(work) / 'wbwxh_t_015.mdl'
+            part.write_bytes(b'\0\0\0\0binary')
+            with self.assertRaisesRegex(RuntimeError, 'wbwxh_t_015.mdl: hash mismatch'):
+                coverage.decompiled(part, Path(work) / 'out')
+
     def test_parts_follow_the_base_item(self):
         self.assertEqual(coverage.part_names(6, (15, 15, 15)), ['wbwxh_b_015.mdl', 'wbwxh_m_015.mdl', 'wbwxh_t_015.mdl'])
         self.assertEqual(coverage.part_names(61, (51, 11, 11)), ['wbwsl_b_051.mdl', 'wbwsl_m_011.mdl', 'wbwsl_t_011.mdl'])

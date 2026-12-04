@@ -4,9 +4,9 @@ Each burst is the single shot repeated at the round times of its clip in `combat
 the clip's kicks and muzzle flashes share one timing. The source shots stay near full scale for most of their first
 200 ms, so rounds cut only at the next onset ran together and a burst sounded like one long shot (EA23 sitting r1,
 2026-12-03). Every round but the last now keeps its first HOLD seconds, fades out over the rest of its share of the gap
-to the next round and is silent for the last GAP of it, so each round is heard on its own (`--envelope` checks it). Only the last keeps its full
-echo. Each round after the first gets a small fixed pitch and level change, so the burst doesn't sound like one sample
-looped.
+to the next round and is silent for the last GAP of it, so each round is heard on its own (`--envelope` checks it).
+Only the last keeps its full echo. Each round after the first gets a small fixed pitch and level change, so the burst
+doesn't sound like one sample looped.
 The mix is clipped at the single shot's peak and written in its format (22,050 Hz, 8-bit, mono).
 
     python tools/itemkit/burst_sounds.py            # writes the WAVs into srn_sound
@@ -38,15 +38,16 @@ SOUNDS = {'fire_ar_b3': ('fire_aslt_rifle', 'fire_rflb'), 'fire_ar_b10': ('fire_
           'fire_supp_d3': ('fire_sup_pst_smg', 'fire_dpstb'),
           'fire_smg_b3': ('fire_smg', 'fire_smgb'), 'fire_smg_b10': ('fire_smg', 'fire_smgt'),
           'fire_sups_b3': ('fire_sup_pst_smg', 'fire_smgb'), 'fire_sups_b10': ('fire_sup_pst_smg', 'fire_smgt')}
-# A cut round holds full level for HOLD seconds after its onset (or through the shot's peak, if later), then fades with a raised cosine to silence GAP of the
-# burst's closest round spacing before the next onset (60 ms apart: 12 ms held, 27 ms fade, 21 ms silent).
+# A cut round holds full level for HOLD seconds after its onset (or through the shot's peak, if later), then fades
+# with a raised cosine to silence GAP of the burst's closest round spacing before the next onset (60 ms apart: 12 ms
+# held, 27 ms fade, 21 ms silent).
 HOLD, GAP = .012, .35
 PITCH, LEVEL = .03, .1  # largest per-round pitch ratio and level changes, either way; LEVEL only turns rounds down
 ONSET = .25  # a shot starts at its first sample this far up to its peak
 # Envelope check: RMS over WINDOW seconds; a round is heard when the level reaches HIGH of the burst's peak, and a
 # separate round needs the level to fall at least DIP below the rounds' peaks between them, and to start REFRACTORY
-# seconds or more after the last. The source shots dip briefly about 20 ms after their crack, which is one shot, not two;
-# the closest rounds are 60 ms apart.
+# seconds or more after the last. The source shots dip briefly about 20 ms after their crack, which is one shot, not
+# two; the closest rounds are 60 ms apart.
 REFRACTORY = .03
 WINDOW, HIGH, DIP = .004, .5, .4
 HOP = .001  # envelope step, seconds
@@ -138,10 +139,11 @@ def envelope(samples, rate, window=WINDOW, hop=HOP):
 
 def separation(samples, rate, until=None, dip=DIP, high=HIGH, refractory=REFRACTORY, hop=HOP):
     """Rounds heard in a burst: an onset is the level reaching `high` of the burst's peak, and the next onset counts
-    only after the level has fallen `dip` below that round's peak. Only onsets before `until` seconds count. Returns the onsets (s), each
-    round's peak and the depth of each dip between consecutive rounds, as a fraction below the lower of their peaks."""
+    only after the level has fallen `dip` below that round's peak. Only onsets before `until` seconds count. Returns
+    the onsets (s), each round's peak and the depth of each dip between consecutive rounds, as a fraction below the
+    lower of their peaks."""
     level = envelope(samples, rate, hop=hop)
-    level = level[:int(until / hop)] if until is not None else level
+    level = level[:int(round(until / hop))] if until is not None else level
     onsets, peaks, armed = [], [], True
     for index, value in enumerate(level):
         if armed and value >= high:
