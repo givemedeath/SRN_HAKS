@@ -18,6 +18,7 @@ SHAPE_VAE, TEXTURE_VAE = 'trellis_2_shape_vae_bf16.safetensors', 'trellis_2_text
 MOGE = 'moge_2_vitl_normal_fp16.safetensors'
 MAPS = ('base_color', 'metallic', 'roughness', 'normal')
 MASTER_TRIANGLES = 200000
+REMESH, REMESH_BAND = 192, 2.0  # the remesh grid and its closing radius in cells (see compile_local)
 
 
 def subject(image, tolerance=18):
@@ -86,7 +87,13 @@ def compile_local(image, seed, triangles, prefix, *, texture=2048, shape_resolut
         # Game mesh: a clean surface, cut to the triangle target, unwrapped, with the maps baked from the dense result.
         # `solid` gives one watertight skin with sharp edges kept. The first trash can used `udf`, which leaves an inner
         # shell behind the outer one; cutting that pair to 3,000 triangles tore it into shards.
-        '50': node('RemeshMesh', mesh=link('33'), resolution=512, sign_mode='solid', band=1, project_back=0, fix_poles=False, smooth_iters=0,
+        # The grid is coarse on purpose. The generator's mesh is a broken shell thinner than a cell of any grid (the
+        # Happenstance dish: 11.6 million faces in 11,933 pieces, half a million open edges), and the remeshed surface
+        # sits half a cell out from it. At 512 the walls came out about 3 of those cells thick, a third of an edge of
+        # the 15,000-triangle model, and the cut crossed the two skins: 574 edges shared by three faces or more, a
+        # fifth of the normals against their faces, the rim and struts in tatters. At REMESH with a closing radius of
+        # REMESH_BAND cells the walls are thicker than the edges are long, and the same cut left 4 such edges.
+        '50': node('RemeshMesh', mesh=link('33'), resolution=REMESH, sign_mode='solid', band=REMESH_BAND, project_back=0, fix_poles=False, smooth_iters=0,
                    drop_small_components=0.01, precluster_max_verts=20000000, **{'sign_mode.fill': 20.0, 'sign_mode.qef': True}),
         '51': node('DecimateMesh', mesh=link('50'), target_face_count=triangles, placement_mode='qem',
                    **{'placement_mode.line_quadric_weight': 1.0, 'placement_mode.feature_edge_quadric_weight': 5.0,

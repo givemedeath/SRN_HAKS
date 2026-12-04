@@ -480,11 +480,15 @@ spacing alone: `envkit onboard layout --set <set file>` writes it again as the k
 
 ## When something looks wrong
 
-- **A flat prop has a skirt of ground along the side its picture does not show, or its thin parts are in shards**
-  (the Happenstance curb made locally, 2026-12-03: two seeds, the same skirt along the hidden long side; the satellite
-  dish: struts torn at 5,000 triangles, whole at 15,000, its underside ragged at both). The generator invents what
-  one picture hides. A box is built, not generated: see "Flat props, built". A prop of thin members wants 15,000
-  triangles or more, and a reference that shows the side that matters.
+- **A flat prop has a skirt of ground along the side its picture does not show** (the Happenstance curb made
+  locally, 2026-12-03: two seeds, the same skirt along the hidden long side). The generator invents what one picture
+  hides. A box is built, not generated: see "Flat props, built". For a prop whose back or mount matters, draw the
+  reference from an angle that shows it (the satellite dish: redrawn from lower down on a pedestal, it got one).
+- **A locally generated prop's thin walls and members are in tatters** (the same dish: rim, struts and back ragged
+  at 15,000 triangles, shards at 5,000). The generator's own mesh is a broken shell far thinner than the remesh grid,
+  and a fine grid leaves walls thinner than the model's triangles are long, so the cut crosses the two skins. The
+  local job now remeshes on a coarse grid (`local.REMESH`, 192, closing radius 2): walls thicker than the edges, and
+  the dish whole at 15,000 and at 5,000. A model made before 2026-12-03 on the 512 grid is made again, not repaired.
 - **Part of the picture is smudged, or has a mesh printed on it, while the rest is crisp** (the power station: a
   warning sign crisp below the height of the fence's razor wire and smudged above it; user, 2026-11-17: "most of the
   texture is crisp and only some parts look smeared. Are those detectable and repairable in a systematic way?"). The

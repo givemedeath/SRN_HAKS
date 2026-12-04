@@ -53,6 +53,8 @@ class GraphTests(unittest.TestCase):
         self.assertEqual(self.graph['56']['inputs'], {'mesh': ['55', 0], 'filename_prefix': 'envkit-local/t/model'})
         # One skin, not the two shells that tore the first trash can apart, and a spare of it at a high count.
         self.assertEqual(self.graph['50']['inputs']['sign_mode'], 'solid')
+        # A coarse grid, so the walls come out thicker than the model's edges are long (the dish: 512 left it in tatters).
+        self.assertEqual((self.graph['50']['inputs']['resolution'], self.graph['50']['inputs']['band']), (192, 2.0))
         self.assertEqual((self.graph['57']['inputs']['mesh'], self.graph['57']['inputs']['target_face_count']), (['50', 0], local.MASTER_TRIANGLES))
         self.assertEqual(self.graph['58']['inputs']['filename_prefix'], 'envkit-local/t/master')
         saved = sorted(node['inputs']['filename_prefix'].rsplit('/', 1)[1] for node in self.graph.values() if node['class_type'] == 'SaveImage')
