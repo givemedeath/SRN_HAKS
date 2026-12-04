@@ -62,6 +62,7 @@ LIFT = 0.002  # metres the badge stands in front of the most forward surface und
 WIDTH = 0.5  # the print's side, as a share of the chest's width at its centre
 HEIGHT = 0.62  # the print's centre, from the waist (0) to the base of the neck (1)
 TALL = 0.5  # the print's side at most, as a share of the height from the waist to the base of the neck
+DIP = 0.02  # metres: a dip under a print narrower than this either way is a crease it bridges, wider a gap it hangs over (`wide_gap`)
 THROUGH = 0.0001  # metres the compiled chest may stand in front of its badge (`standoff`): the compiler's rounding, no more
 ROUNDS = 32  # times `lay` lifts the cells the surface bulges through before it gives up
 OFF = 0.01  # metres a badge may stand off the chest where a print shows: more, and it hangs in front of what is under it
@@ -153,19 +154,56 @@ def peaks(vertices, faces, middle, centre, side):
     return np.clip(r[ahead], 0, GRID), np.clip(c[ahead], 0, GRID), points[ahead, 1]
 
 
-def standoff(chest, badge):
-    """How far the chest comes through the badge, both (vertices, faces) in body space (a compiled model's, as
-    `measure.mesh` and `badge_mesh` read them): the most the chest stands in front of the badge at the chest's
-    `peaks` and at the badge's own vertices, where alone the two flat-faced surfaces can cross. Above 0 it comes
-    through; a badge laid by `lay` stands `LIFT` / 2 clear, so about -0.001."""
+def wide_gap(gap, seen, step):
+    """How far a badge stands off the chest over a patch at least `DIP` square where a print shows: the most of the
+    least gap in any such patch of `gap` (a grid of badge-minus-chest samples `step` apart, NaN where no chest is)
+    that `seen` shows a print all over. A narrower dip is a crease the print bridges, not a gap it hangs over."""
+    from numpy.lib.stride_tricks import sliding_window_view
+    gap, seen = np.asarray(gap, float), np.asarray(seen, bool)
+    size = int(min(max(1, round(DIP / step)), *gap.shape))
+    held = np.where(seen & np.isfinite(gap), gap, -np.inf)
+    return max(float(sliding_window_view(held, (size, size)).min(axis=(-1, -2)).max()), 0.0)
+
+
+def fine_seen(shown, steps):
+    """Which of a `steps` square grid of samples over the badge lie in a cell a print shows in (`visible`)."""
+    cell = np.clip((np.arange(steps) / (steps - 1) * GRID).astype(int), 0, GRID - 1)
+    return visible(shown)[cell][:, cell]
+
+
+def visible(shown):
+    """Which cells of the badge's grid some print shows in, (`GRID`, `GRID`), from `cover`'s corners: a cell whose
+    every corner a print shows round. A cell that shows art has it round all four of its corners."""
+    shown = np.asarray(shown, float)
+    return np.minimum.reduce([shown[:-1, :-1], shown[:-1, 1:], shown[1:, :-1], shown[1:, 1:]]) > 0.1
+
+
+def standoff(chest, badge, shown=None):
+    """(through, off) of a badge over a chest, both (vertices, faces) in body space (a compiled model's, as
+    `measure.mesh` and `badge_mesh` read them): how far the chest comes through the badge, read at the chest's
+    `peaks` and at the badge's own vertices, where alone the two flat-faced surfaces can cross; and how far the
+    badge stands off the chest where a print shows (`shown`, `cover`), as `place` reads it: at the badge's corners,
+    and over any patch `DIP` square (`wide_gap`). A badge laid by `lay` stands `LIFT` / 2 clear, so `through` is
+    about -0.001; `off` is held to `OFF`."""
     (chest_v, chest_f), (badge_v, badge_f) = ((np.asarray(v, float), np.asarray(f, int)) for v, f in (chest, badge))
+    shown = cover() if shown is None else np.asarray(shown, float)
     low, high = badge_v.min(0), badge_v.max(0)
     middle, centre, side = (low[0] + high[0]) / 2, (low[2] + high[2]) / 2, high[0] - low[0]
     r, c, y = peaks(chest_v, chest_f, middle, centre, side)
     at = np.stack([middle - (c - GRID / 2) * side / GRID, centre + (r - GRID / 2) * side / GRID], axis=1)
-    over = np.concatenate([y - front_at(badge_v, badge_f, at), front_at(chest_v, chest_f, badge_v[:, [0, 2]]) - badge_v[:, 1]])
+    chest_over = y - front_at(badge_v, badge_f, at)  # the chest in front of the badge at the chest's peaks
+    badge_over = front_at(chest_v, chest_f, badge_v[:, [0, 2]]) - badge_v[:, 1]  # and at the badge's vertices
+    over = np.concatenate([chest_over, badge_over])
     over = over[np.isfinite(over)]
-    return float(over.max()) if len(over) else float('-inf')
+    through = float(over.max()) if len(over) else float('-inf')
+    corner_r = np.clip(np.round((badge_v[:, 2] - centre) / side * GRID + GRID / 2).astype(int), 0, GRID)
+    corner_c = np.clip(np.round((middle - badge_v[:, 0]) / side * GRID + GRID / 2).astype(int), 0, GRID)
+    corners = -badge_over[(shown[corner_r, corner_c] > 0.1) & np.isfinite(badge_over)]
+    steps = GRID * FINE + 1
+    across = np.linspace(-side / 2, side / 2, steps)
+    gap = front(badge_v, badge_f, middle - across, centre + across) - front(chest_v, chest_f, middle - across, centre + across)
+    patch = wide_gap(gap, fine_seen(shown, steps), side / (steps - 1))
+    return through, max(float(corners.max()) if len(corners) else 0.0, patch)
 
 
 def badge_mesh(blob, name, world):
@@ -183,7 +221,8 @@ def badge_mesh(blob, name, world):
 def lay(vertices, faces, middle, centre, side):
     """The badge of side `side` centred at (`middle`, `centre`) on the chest's front: (points, faces, uvs), how
     far each corner of its grid stands in front of the surface straight under it, how many samples found no
-    chest, and how far the surface still comes through it (`through`). Each corner stands `LIFT` in front of the
+    chest, how far the surface still comes through it (`through`), and how far the badge stands in front of the
+    surface at each sample of the fine grid (`apart`, NaN where no chest is: a dip between corners). Each corner stands `LIFT` in front of the
     surface under it; a cell the surface still bulges through, read on the two triangles the cell is drawn as,
     lifts its corners by as much, until none does or `ROUNDS` have run."""
     steps = GRID * FINE + 1
@@ -228,7 +267,9 @@ def lay(vertices, faces, middle, centre, side):
     if (normal @ OUTWARD).sum() < 0:
         faces_out = faces_out[:, [0, 2, 1]]
     through = max(float(bulge.max()) - LIFT / 2, 0.0)  # how far the surface still comes through the badge when the rounds ran out
-    return (points, faces_out, np.stack([u.ravel(), v.ravel()], axis=1)), corners - under, missed, through
+    # how far the badge stands off the chest at each sample of the fine grid, read on its triangles: inside the cells too
+    apart = np.where(np.isnan(surface), np.nan, (read[:steps * steps] - y[:steps * steps]).reshape(steps, steps))
+    return (points, faces_out, np.stack([u.ravel(), v.ravel()], axis=1)), corners - under, missed, through, apart
 
 
 def place(vertices, faces, bones, shown=None):
@@ -253,8 +294,10 @@ def place(vertices, faces, bones, shown=None):
         require(len(band), 'The chest has no surface at the height of the print')
         # a share of the chest's width, and no taller than the chest is long below the neck: a stocky chest is wide and short
         side = share * min(WIDTH * float(band[:, 0].max() - band[:, 0].min()), TALL * (neck - waist))
-        made, standing, missed, through = lay(vertices, faces, middle, centre, side)
-        off = float((standing * (shown > 0.1)).max())
+        made, standing, missed, through, apart = lay(vertices, faces, middle, centre, side)
+        # off at the corners, and over any patch `DIP` square inside the cells a print shows in: a wide dip between
+        # corners hid under the corners' measure (review of PR 235); a narrower crease the print bridges
+        off = max(float((standing * (shown > 0.1)).max()), wide_gap(apart, fine_seen(shown, len(apart)), side / (len(apart) - 1)))
         tried = ((missed, through, off), made, {'centre': [round(middle, 4), round(float(centre), 4)], 'side': round(float(side), 4), 'share': share,
                                                 'drop': drop, 'off': round(off, 4), 'missed': missed, 'through': round(through, 5)})
         if best is None or tried[0] < best[0]:
@@ -355,9 +398,12 @@ def run(output, body_pack, number, *, body='pmh0', pack='srn_parts', game=None, 
     if len(soup(blob, name)) - len(again) != len(badge_faces):
         failures.append(f'{name}: the compiled model does not hold the print\'s {len(badge_faces)} triangles')
     else:  # the compiled model itself, not `lay`'s own samples: a sampling slip in `lay` once passed its own gate
-        report['compiled'] = round(standoff(measure.mesh(blob, name, bone), badge_mesh(blob, name, bone)), 5)
-        if report['compiled'] > THROUGH:
-            failures.append(f'{name}: as compiled, the chest comes {report["compiled"] * 1000:.2f} mm through the print')
+        through, off = standoff(measure.mesh(blob, name, bone), badge_mesh(blob, name, bone))
+        report['compiled'], report['compiledOff'] = round(through, 5), round(off, 5)
+        if through > THROUGH:
+            failures.append(f'{name}: as compiled, the chest comes {through * 1000:.2f} mm through the print')
+        if off > OFF + THROUGH:
+            failures.append(f'{name}: as compiled, the print stands {off * 100:.2f} cm off the chest where a print shows, more than {OFF * 100:.0f} cm')
     handoff = json.loads((Path(__file__).resolve().parents[2] / 'docs' / 'armorkit' / 'parts-handoff.json').read_text(encoding='utf-8'))
     outfit = next((one for one in handoff['outfits'] if any(resource['name'] == name + '.mdl' for resource in one['resources'])), None)
     require(outfit is not None, f'{name}: the handoff records no outfit with this chest')

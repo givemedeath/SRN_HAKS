@@ -347,13 +347,13 @@ class PrintTests(unittest.TestCase):
         index = np.arange(x.size).reshape(x.shape)
         a, b, c, d = index[:-1, :-1].ravel(), index[:-1, 1:].ravel(), index[1:, 1:].ravel(), index[1:, :-1].ravel()
         faces = np.concatenate([np.stack([a, b, c], 1), np.stack([a, c, d], 1)])
-        (points, badge, _), standing, missed, through = prints.lay(vertices, faces, 0.0, 0.3, 0.2)
+        (points, badge, _), standing, missed, through, _ = prints.lay(vertices, faces, 0.0, 0.3, 0.2)
         fine = np.linspace(-0.0999, 0.0999, 157)  # off the grid's samples
         surface = prints.front(vertices, faces, -fine, 0.3 + fine)
         drawn = prints.front(points, badge, -fine, 0.3 + fine)
         self.assertEqual((missed, through), (0, 0.0))
         self.assertGreaterEqual(float((drawn - surface).min()), prints.LIFT / 2 - 1e-6)
-        self.assertLessEqual(prints.standoff((vertices, faces), (points, badge)), -prints.LIFT / 2 + 1e-6)
+        self.assertLessEqual(prints.standoff((vertices, faces), (points, badge))[0], -prints.LIFT / 2 + 1e-6)
 
     def test_a_ridge_whose_ends_lie_beyond_the_badge_stays_behind_it(self):
         from . import prints
@@ -363,13 +363,48 @@ class PrintTests(unittest.TestCase):
         section = [(-0.5, 0.0), (crest - 0.001, 0.0), (crest, 0.004), (crest + 0.001, 0.0), (0.5, 0.0)]
         vertices = np.array([(x, y, z) for z in (-1.0, 1.0) for x, y in section])
         faces = np.array([face for k in range(4) for face in ((k, k + 1, k + 6), (k, k + 6, k + 5))])
-        (points, badge, _), _, missed, through = prints.lay(vertices, faces, 0.0, 0.0, 0.2)
+        (points, badge, _), _, missed, through, _ = prints.lay(vertices, faces, 0.0, 0.0, 0.2)
         self.assertEqual((missed, through), (0, 0.0))
-        self.assertLessEqual(prints.standoff((vertices, faces), (points, badge)), -prints.LIFT / 2 + 1e-6)
+        self.assertLessEqual(prints.standoff((vertices, faces), (points, badge))[0], -prints.LIFT / 2 + 1e-6)
         # without the crossings, the grid's samples alone leave the crest through the badge
         with unittest.mock.patch.object(prints, 'peaks', lambda *given: (np.zeros(0), np.zeros(0), np.zeros(0))):
-            (points, badge, _), _, _, _ = prints.lay(vertices, faces, 0.0, 0.0, 0.2)
-        self.assertGreater(prints.standoff((vertices, faces), (points, badge)), 0.0)
+            (points, badge, _), _, _, _, _ = prints.lay(vertices, faces, 0.0, 0.0, 0.2)
+        self.assertGreater(prints.standoff((vertices, faces), (points, badge))[0], 0.0)
+
+    def test_a_patch_off_the_chest_counts_as_standing_off_and_a_crease_does_not(self):
+        from . import prints
+        everywhere = np.ones((prints.GRID + 1, prints.GRID + 1))
+        # the rule itself: a gap over a patch DIP square counts, a crease a sample wide does not
+        step = 0.0025
+        gap = np.zeros((65, 65))
+        gap[20, :] = 0.03  # a crease across the badge
+        seen = np.ones_like(gap, bool)
+        self.assertEqual(prints.wide_gap(gap, seen, step), 0.0)
+        gap[30:40, 30:40] = 0.015  # a patch 2.5 cm square
+        self.assertAlmostEqual(prints.wide_gap(gap, seen, step), 0.015)
+        self.assertEqual(prints.wide_gap(gap, np.zeros_like(seen), step), 0.0)  # where no print shows
+        for width, counts in ((0.006, False), (0.04, True)):
+            # a flat front with a square well 2 cm deep centred inside a cell, away from its corners; its walls a
+            # millimetre wide
+            edges = [0.00625 + sign * (width / 2 + wall) for sign in (-1, 1) for wall in (-0.0005, 0.0005)]
+            across = np.unique(np.concatenate([np.linspace(-0.15, 0.15, 31), edges]))
+            x, z = np.meshgrid(across, across)
+            index = np.arange(x.size).reshape(x.shape)
+            a, b, c, d = index[:-1, :-1].ravel(), index[:-1, 1:].ravel(), index[1:, 1:].ravel(), index[1:, :-1].ravel()
+            faces = np.concatenate([np.stack([a, b, c], 1), np.stack([a, c, d], 1)])
+            y = np.where(np.maximum(np.abs(x - 0.00625), np.abs(z - 0.00625)) < width / 2, -0.02, 0.0)
+            vertices = np.stack([x, y, z], -1).reshape(-1, 3)
+            (points, badge, _), standing, _, _, apart = prints.lay(vertices, faces, 0.0, 0.0, 0.2)
+            seen = prints.fine_seen(everywhere, len(apart))
+            off = max(float(standing.max()), prints.wide_gap(apart, seen, 0.2 / (len(apart) - 1)))  # as `place` reads it
+            compiled = prints.standoff((vertices, faces), (points, badge), everywhere)[1]
+            if counts:  # a well wider than a patch: the badge clears its rim and stands off its floor
+                self.assertGreater(min(off, compiled), prints.OFF, width)
+            else:  # a crease inside a cell the print bridges, 2 cm over its floor
+                self.assertGreater(float(np.nanmax(apart)), 0.015, width)
+                self.assertLess(max(off, compiled, float(standing.max())), 0.005, width)
+            # where no print shows, the badge may stand off unseen
+            self.assertLess(prints.standoff((vertices, faces), (points, badge), np.zeros_like(everywhere))[1], 0.005)
 
     def test_a_print_lies_on_the_chest_front_reading_right_and_never_behind_it(self):
         from . import prints
