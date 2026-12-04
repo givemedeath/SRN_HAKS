@@ -713,6 +713,11 @@ pack, `srn_robe` (`publish.pack_of`); the coat overlays moved into `srn_body` as
 map is 1024 texels a side (`robe.RELIEF_SIDE`), robe 3010's included; `brief.plain_arms` stays robes only. Next: step
 D1, the chest print proof on the Street Casual T-shirt.
 
+2026-12-04, step D1 done ([spikes.md](spikes.md), section 23): a print is a badge on its own material `srn_print`
+(strip `srn_prints`, value `PrintCell`), set per wearer beside the shoulder logo; a print with clear parts needs a
+32-bit strip, the fragment shader `srn_fsprint` and `alpha 0.99` on the badge. Next: stop 4, the user's decision on
+the mechanism and the first prints' art; the user asked whether the shoulder logo should take the same cut-out.
+
 State: brief rewritten without the jacket and sealed as `street-casual-male/reference-v3`; one Qwen image,
 `run-1/image-0.png`, seed 20261126. `reference-v2` keeps the image with the jacket, `reference-v1` the first
 design. Next: the user's review of the `reference-v3` image.

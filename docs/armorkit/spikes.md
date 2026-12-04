@@ -620,3 +620,45 @@ numbers a normal map bound by a material file. Human Fit male, standing, 20 stil
 
 Not checked: where between 240 and 254 the black begins, and whether it is the same for every channel and
 palette row; whether the compiled models carry tangents of their own; a compressed normal map; parts on any other body; the same parts in motion.
+
+## 23. A chest print beside the shoulder logo: a second material with its own value
+
+**Method.** Step D1 of [the starter outfits plan](starter-outfits-plan.md) (2026-12-04). A test chest 391 is the
+published Street Casual male chest 3010, its ASCII source, with a flat print badge on its front: 17 cm square,
+12 by 12 faces laid on the shirt 4 mm proud, 1.42 m up the Human male. The badge names a second material
+`srn_print` beside the logo's: strip `srn_prints` (four 256-texel cells, 32-bit with alpha), parameter
+`PrintCell`, vertex shader `srn_vsprint` (the logo's, with the cell count of this strip) and fragment shader
+`srn_fsprint`. Five actors wear 391 with the rest of 3010 and the logo brassard 1000 from the built packs; the
+pose script sets `LogoCell` on `srn_logo` and `PrintCell` on `srn_print` on the same wearer. Test cells: 1 an
+opaque square, 2 a cut-out, 3 a ring that fades out with a half-clear shadow; each has an "R" and an arrow, so a
+mirrored or turned print shows. Game build 89.8193.37, Human male, contrast and realistic colours (scratch
+script `.tmp/print-proof/proof.py`; sheets in `output/armorkit/street-casual/print-proof-*`).
+
+**Result.**
+
+| Run | Badge | Seen |
+|---|---|---|
+| 1 | stock `fslit`, `transparencyhint 1` | Print and logo show different cells on one wearer; the shirt keeps its tint; the print reads the right way round. Every clear texel is black: a print is a square patch |
+| 2 | `srn_fsprint` drops a texel under half alpha | Unchanged: the alpha was read before `SetupStandardShaderInputs`, which sets `vTexCoords` |
+| 3, 4 | debug: green over the badge, magenta where the strip reads clear | Run 3 magenta all over; run 4, the alpha read after `SetupStandardShaderInputs`: magenta exactly where the strip is clear |
+| 5 | run 4's shader, dropping texels | Still black where dropped: the badge's depth is written before the colour pass, so the shirt behind it is not drawn |
+| 6 | run 5 and the node's `alpha 0.99` | Clear texels show the shirt: cut-outs read cleanly; no call shows nothing at all |
+| 7 | run 6, dropping only texels under 0.02 and blending by alpha | Soft edges and the half-clear shadow blend into the shirt (*print-proof-7-contrast*, *-realistic*) |
+
+* A creature carries two material values at once: every actor showed its own print and its own shoulder logo
+  (cells 1 and 3, 2 and 1, 3 and 11, 2 and 5), standing and talking.
+* With no `PrintCell` call the print is cell 0. With run 6 or 7 a clear cell 0 shows nothing, so an unset
+  wearer looks like a plain shirt.
+* The client logs record no shader error in any run.
+
+**Verdict.** A print is a badge on its own material, `srn_print`, with its own strip and value, set per wearer as
+the logo is: no tie to the shoulder or lanyard logo. A print with clear parts needs three things together: a
+32-bit strip with alpha, a fragment shader that reads the alpha after `SetupStandardShaderInputs` and drops or
+blends by it, and `alpha 0.99` on the badge's node, which keeps its depth out of the pass before the colour.
+Without the last, a dropped texel shows the background, not the shirt.
+
+Not checked: the female chest and other bodies; a print over a fold the badge does not follow (the badge
+stands at most 2.1 cm deep across its width on this shirt); other players, saves, area changes and other
+cards and builds, as section 18; the order of two transparent meshes over one another; a print on the back.
+The shoulder logo has the same dark square: its pictures are RGB with a dark background, so a cut-out logo
+needs pictures with alpha, this shader and `alpha 0.99` on the brassard's badge, then a new brassard 1000.
