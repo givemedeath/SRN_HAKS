@@ -46,7 +46,7 @@ def rig(blob):
 
 def mesh(blob, name, world):
     """(vertices, faces) of a rigid part model, moved into body space by its bone's bind matrix."""
-    meshes = native_reader.decode(blob, name, require_tangents=False, apply_rigid_transforms=True)
+    meshes = native_reader.decode(blob, name, require_tangents=False, apply_rigid_transforms=True, allow_constant_alpha=True)
     require(meshes, 'Model has no rigid mesh: ' + name)
     offsets = np.cumsum([0] + [len(m['position']) for m in meshes])
     vertices = np.concatenate([m['position'] for m in meshes]) @ world[:3, :3].T + world[:3, 3]

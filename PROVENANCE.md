@@ -2365,6 +2365,13 @@ pinned generation records and the logo's material, parameter and cells are in
 publication; both files have changed since. Raw references, generation outputs, fits and
 trial packs stay in ignored `output/armorkit/` and are not redistributed.
 
+Since 2026-12-04 the logo strip is cut out: `logo.py` takes each picture's dark ground out
+(`logo.clear`) and writes `srn_logos.tga` with alpha, its blank cells clear. The pictures and
+their sources are unchanged. The brassard's 40 models were drawn again with the same band
+and badge geometry, the badge as a transparent node, so the band shows round the logo
+(user decision; `docs/armorkit/spikes.md`, section 23). The handoff keeps the hashes they
+replaced under `rebuilt`.
+
 ## Street Casual outfit and belt (`srn_parts`, `srn_2da`; 2026-11-26)
 
 Street Casual joins `srn_parts` at part number 3010 (set `street-casual`, group

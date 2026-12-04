@@ -9537,7 +9537,7 @@
    "tier": 1,
    "brief": null,
    "bake": {
-    "sha256": "52ce0187fb7d80b6a92e4be0a1d22a96c150d00d057cd442b658b5883dd7e767",
+    "sha256": "0adfcd19e0da6253f7926342639f93cc8906d7a824614b0d28ae44c6c8a8c501",
     "materials": [],
     "triangles": {
      "shol": 2528,
@@ -9547,20 +9547,20 @@
    "records": [
     {
      "name": "armorkit/brassard.py",
-     "sha256": "a1aa711fa3a968fb59d90ac5f08bf092743b09215fd7bf825e7063f803320025",
-     "bytes": 16644
+     "sha256": "5ed47aaf6fc94442bfe7655ee9a6f1275249aeadd66a9c633d93a01328ac3104",
+     "bytes": 17397
     },
     {
      "name": "armorkit/logo.py",
-     "sha256": "bf835a9e750da7afb9da8e76beceeea3263d80be0eb76b10ef91991f1fc28eae",
-     "bytes": 5896
+     "sha256": "2335762a0d8e8f7b10b4f931abde9b64989cd92921aa6a66521b39f5e8af2dd4",
+     "bytes": 7813
     }
    ],
    "resources": [
     {
      "name": "pmh0_shol1000.mdl",
-     "sha256": "19f0458b755704764d0923f17ae86549bdfd614235c695505a4c66a56f3e2069",
-     "bytes": 140948
+     "sha256": "7d6b616a4ce177d6f707e3a089c619f1ed305f7087ff1e6adb193945cb5b45af",
+     "bytes": 140968
     },
     {
      "name": "pmh0_shol1000.plt",
@@ -9569,8 +9569,8 @@
     },
     {
      "name": "pmh0_shor1000.mdl",
-     "sha256": "4f540216d9380fab083286b59dc516807651a7d921725ac993f586de867c1304",
-     "bytes": 140948
+     "sha256": "f6fa0f09d6efbd495f4c6209a30bca7c42e737537dd4a91ac5ce9af01f4b685d",
+     "bytes": 140968
     },
     {
      "name": "pmh0_shor1000.plt",
@@ -9584,13 +9584,51 @@
     },
     {
      "name": "srn_logos.tga",
-     "sha256": "81f2f41e3783e22c2532211d0eff0c0550d9bc63a7ba6e6dff3d2b1a195d617e",
-     "bytes": 786450
+     "sha256": "fc9498c237e45307fc5f66a9d5100db83a304e885e3f2facd2f78729d522a23b",
+     "bytes": 1048594
     },
     {
      "name": "srn_vslogo.shd",
      "sha256": "d8ff5131b3dea5fe8e0196baef7097e14a7fda287a1703d197a5ec4232a8ba3f",
      "bytes": 279
+    }
+   ],
+   "rebuilt": [
+    {
+     "date": "2026-12-04",
+     "reason": "the logo strip has alpha: the badge is a transparent node, so the band shows round the logo (user, 2026-12-04)",
+     "bake": {
+      "sha256": "52ce0187fb7d80b6a92e4be0a1d22a96c150d00d057cd442b658b5883dd7e767",
+      "materials": [],
+      "triangles": {
+       "shol": 2528,
+       "shor": 2528
+      }
+     },
+     "records": [
+      {
+       "name": "armorkit/brassard.py",
+       "sha256": "a1aa711fa3a968fb59d90ac5f08bf092743b09215fd7bf825e7063f803320025",
+       "bytes": 16644
+      },
+      {
+       "name": "armorkit/logo.py",
+       "sha256": "bf835a9e750da7afb9da8e76beceeea3263d80be0eb76b10ef91991f1fc28eae",
+       "bytes": 5896
+      }
+     ],
+     "files": [
+      {
+       "name": "pmh0_shol1000.mdl",
+       "sha256": "19f0458b755704764d0923f17ae86549bdfd614235c695505a4c66a56f3e2069",
+       "bytes": 140948
+      },
+      {
+       "name": "pmh0_shor1000.mdl",
+       "sha256": "4f540216d9380fab083286b59dc516807651a7d921725ac993f586de867c1304",
+       "bytes": 140948
+      }
+     ]
     }
    ]
   },
@@ -9692,7 +9730,7 @@
    "tier": 1,
    "brief": null,
    "bake": {
-    "sha256": "31e3255bb5bee69d16236111f35d6528a8532fe47937e827145adbff130df187",
+    "sha256": "b03d17cd9778c1d5ea165a969d7bb3ec0d06e1df28db572ec53feee68b3917a1",
     "materials": [],
     "triangles": {
      "shol": 2528,
@@ -9702,20 +9740,20 @@
    "records": [
     {
      "name": "armorkit/brassard.py",
-     "sha256": "a1aa711fa3a968fb59d90ac5f08bf092743b09215fd7bf825e7063f803320025",
-     "bytes": 16644
+     "sha256": "5ed47aaf6fc94442bfe7655ee9a6f1275249aeadd66a9c633d93a01328ac3104",
+     "bytes": 17397
     },
     {
      "name": "armorkit/logo.py",
-     "sha256": "bf835a9e750da7afb9da8e76beceeea3263d80be0eb76b10ef91991f1fc28eae",
-     "bytes": 5896
+     "sha256": "2335762a0d8e8f7b10b4f931abde9b64989cd92921aa6a66521b39f5e8af2dd4",
+     "bytes": 7813
     }
    ],
    "resources": [
     {
      "name": "pmh2_shol1000.mdl",
-     "sha256": "0b2e38b95811ae4d4916544b067fbc0b5a1407b63ec21d8ec9be029705f7d3d0",
-     "bytes": 140948
+     "sha256": "c871a874429b144bb4a6a496e151ae5e908a4134df09d6275dc774e6fded5196",
+     "bytes": 140968
     },
     {
      "name": "pmh2_shol1000.plt",
@@ -9724,13 +9762,51 @@
     },
     {
      "name": "pmh2_shor1000.mdl",
-     "sha256": "336cfe5eb330af048c5b347ce81a1e57a13f8c51fb0a90386c8d2cde5016299d",
-     "bytes": 140948
+     "sha256": "49f94203cce2e70c034e13fcdb25ccff79b7cf3327e4cb2bb180b88388bbc261",
+     "bytes": 140968
     },
     {
      "name": "pmh2_shor1000.plt",
      "sha256": "6b509e26f9d9b8618e56a17bacaab8162c3b22fc3df4d28c238b9e4fbb82223f",
      "bytes": 8216
+    }
+   ],
+   "rebuilt": [
+    {
+     "date": "2026-12-04",
+     "reason": "the logo strip has alpha: the badge is a transparent node, so the band shows round the logo (user, 2026-12-04)",
+     "bake": {
+      "sha256": "31e3255bb5bee69d16236111f35d6528a8532fe47937e827145adbff130df187",
+      "materials": [],
+      "triangles": {
+       "shol": 2528,
+       "shor": 2528
+      }
+     },
+     "records": [
+      {
+       "name": "armorkit/brassard.py",
+       "sha256": "a1aa711fa3a968fb59d90ac5f08bf092743b09215fd7bf825e7063f803320025",
+       "bytes": 16644
+      },
+      {
+       "name": "armorkit/logo.py",
+       "sha256": "bf835a9e750da7afb9da8e76beceeea3263d80be0eb76b10ef91991f1fc28eae",
+       "bytes": 5896
+      }
+     ],
+     "files": [
+      {
+       "name": "pmh2_shol1000.mdl",
+       "sha256": "0b2e38b95811ae4d4916544b067fbc0b5a1407b63ec21d8ec9be029705f7d3d0",
+       "bytes": 140948
+      },
+      {
+       "name": "pmh2_shor1000.mdl",
+       "sha256": "336cfe5eb330af048c5b347ce81a1e57a13f8c51fb0a90386c8d2cde5016299d",
+       "bytes": 140948
+      }
+     ]
     }
    ]
   },
@@ -9832,7 +9908,7 @@
    "tier": 1,
    "brief": null,
    "bake": {
-    "sha256": "a62636ddc092184e375f38ef36d7bfaa2c99c848342883a014cacceb390b8f87",
+    "sha256": "ce48238845dd25cbf69b7e4af50ecf9a4d742ae53fd80c2f3616e28992980848",
     "materials": [],
     "triangles": {
      "shol": 2528,
@@ -9842,20 +9918,20 @@
    "records": [
     {
      "name": "armorkit/brassard.py",
-     "sha256": "a1aa711fa3a968fb59d90ac5f08bf092743b09215fd7bf825e7063f803320025",
-     "bytes": 16644
+     "sha256": "5ed47aaf6fc94442bfe7655ee9a6f1275249aeadd66a9c633d93a01328ac3104",
+     "bytes": 17397
     },
     {
      "name": "armorkit/logo.py",
-     "sha256": "bf835a9e750da7afb9da8e76beceeea3263d80be0eb76b10ef91991f1fc28eae",
-     "bytes": 5896
+     "sha256": "2335762a0d8e8f7b10b4f931abde9b64989cd92921aa6a66521b39f5e8af2dd4",
+     "bytes": 7813
     }
    ],
    "resources": [
     {
      "name": "pmd0_shol1000.mdl",
-     "sha256": "7c9de85befdfd02084fa5d2ed1ede194a32f9a95ed14fc62bfc35892a178d8fe",
-     "bytes": 140948
+     "sha256": "ef95f86515cdab2d69c30f794b45f8072cd468fa8b03e6afa55aa0d97ca806a9",
+     "bytes": 140968
     },
     {
      "name": "pmd0_shol1000.plt",
@@ -9864,13 +9940,51 @@
     },
     {
      "name": "pmd0_shor1000.mdl",
-     "sha256": "a862b8a1f8ddb5baa667bfadfab5eb6aed81b2faa1ad682a17a608ea0f6d9c36",
-     "bytes": 140948
+     "sha256": "92a1d2a35971ba52b4dbbdac08124b35d289a3b545cd0e7f0cbf7c17583fc785",
+     "bytes": 140968
     },
     {
      "name": "pmd0_shor1000.plt",
      "sha256": "6b509e26f9d9b8618e56a17bacaab8162c3b22fc3df4d28c238b9e4fbb82223f",
      "bytes": 8216
+    }
+   ],
+   "rebuilt": [
+    {
+     "date": "2026-12-04",
+     "reason": "the logo strip has alpha: the badge is a transparent node, so the band shows round the logo (user, 2026-12-04)",
+     "bake": {
+      "sha256": "a62636ddc092184e375f38ef36d7bfaa2c99c848342883a014cacceb390b8f87",
+      "materials": [],
+      "triangles": {
+       "shol": 2528,
+       "shor": 2528
+      }
+     },
+     "records": [
+      {
+       "name": "armorkit/brassard.py",
+       "sha256": "a1aa711fa3a968fb59d90ac5f08bf092743b09215fd7bf825e7063f803320025",
+       "bytes": 16644
+      },
+      {
+       "name": "armorkit/logo.py",
+       "sha256": "bf835a9e750da7afb9da8e76beceeea3263d80be0eb76b10ef91991f1fc28eae",
+       "bytes": 5896
+      }
+     ],
+     "files": [
+      {
+       "name": "pmd0_shol1000.mdl",
+       "sha256": "7c9de85befdfd02084fa5d2ed1ede194a32f9a95ed14fc62bfc35892a178d8fe",
+       "bytes": 140948
+      },
+      {
+       "name": "pmd0_shor1000.mdl",
+       "sha256": "a862b8a1f8ddb5baa667bfadfab5eb6aed81b2faa1ad682a17a608ea0f6d9c36",
+       "bytes": 140948
+      }
+     ]
     }
    ]
   },
@@ -9972,7 +10086,7 @@
    "tier": 1,
    "brief": null,
    "bake": {
-    "sha256": "1d51357dae50275a1bb0e7af96a4627a51ccde54c7e5517487aa46edd0dda570",
+    "sha256": "4ddf47f57cdbaca4dad67d20bc788e64a394bbead9c618c15e9f2ade97882496",
     "materials": [],
     "triangles": {
      "shol": 2528,
@@ -9982,20 +10096,20 @@
    "records": [
     {
      "name": "armorkit/brassard.py",
-     "sha256": "a1aa711fa3a968fb59d90ac5f08bf092743b09215fd7bf825e7063f803320025",
-     "bytes": 16644
+     "sha256": "5ed47aaf6fc94442bfe7655ee9a6f1275249aeadd66a9c633d93a01328ac3104",
+     "bytes": 17397
     },
     {
      "name": "armorkit/logo.py",
-     "sha256": "bf835a9e750da7afb9da8e76beceeea3263d80be0eb76b10ef91991f1fc28eae",
-     "bytes": 5896
+     "sha256": "2335762a0d8e8f7b10b4f931abde9b64989cd92921aa6a66521b39f5e8af2dd4",
+     "bytes": 7813
     }
    ],
    "resources": [
     {
      "name": "pmd2_shol1000.mdl",
-     "sha256": "0cef2d981a96648fc91aa842dbb805573e688ee518e2a44d0752e8cdaf9005a4",
-     "bytes": 140948
+     "sha256": "95410fd16fadbae457ea3167ff4383cf8e500952bc03145a770c45f96282f284",
+     "bytes": 140968
     },
     {
      "name": "pmd2_shol1000.plt",
@@ -10004,13 +10118,51 @@
     },
     {
      "name": "pmd2_shor1000.mdl",
-     "sha256": "564d446967b735aa71f6e6ce8c6d6769c64dea60bac47677b88f4d053d891dae",
-     "bytes": 140948
+     "sha256": "c790c88f176b10926b4600d59ddd07c521c74c21becc65435bc8efb27acc4240",
+     "bytes": 140968
     },
     {
      "name": "pmd2_shor1000.plt",
      "sha256": "6b509e26f9d9b8618e56a17bacaab8162c3b22fc3df4d28c238b9e4fbb82223f",
      "bytes": 8216
+    }
+   ],
+   "rebuilt": [
+    {
+     "date": "2026-12-04",
+     "reason": "the logo strip has alpha: the badge is a transparent node, so the band shows round the logo (user, 2026-12-04)",
+     "bake": {
+      "sha256": "1d51357dae50275a1bb0e7af96a4627a51ccde54c7e5517487aa46edd0dda570",
+      "materials": [],
+      "triangles": {
+       "shol": 2528,
+       "shor": 2528
+      }
+     },
+     "records": [
+      {
+       "name": "armorkit/brassard.py",
+       "sha256": "a1aa711fa3a968fb59d90ac5f08bf092743b09215fd7bf825e7063f803320025",
+       "bytes": 16644
+      },
+      {
+       "name": "armorkit/logo.py",
+       "sha256": "bf835a9e750da7afb9da8e76beceeea3263d80be0eb76b10ef91991f1fc28eae",
+       "bytes": 5896
+      }
+     ],
+     "files": [
+      {
+       "name": "pmd2_shol1000.mdl",
+       "sha256": "0cef2d981a96648fc91aa842dbb805573e688ee518e2a44d0752e8cdaf9005a4",
+       "bytes": 140948
+      },
+      {
+       "name": "pmd2_shor1000.mdl",
+       "sha256": "564d446967b735aa71f6e6ce8c6d6769c64dea60bac47677b88f4d053d891dae",
+       "bytes": 140948
+      }
+     ]
     }
    ]
   },
@@ -10112,7 +10264,7 @@
    "tier": 1,
    "brief": null,
    "bake": {
-    "sha256": "507b99cf275823355e67fa71de2d45362392f33c8917a66d329034a0ef4cb402",
+    "sha256": "59e097be43337d3fdbbabd48d5e7c5c84831b6b0db50042499f587f930d4e9c9",
     "materials": [],
     "triangles": {
      "shol": 2528,
@@ -10122,20 +10274,20 @@
    "records": [
     {
      "name": "armorkit/brassard.py",
-     "sha256": "a1aa711fa3a968fb59d90ac5f08bf092743b09215fd7bf825e7063f803320025",
-     "bytes": 16644
+     "sha256": "5ed47aaf6fc94442bfe7655ee9a6f1275249aeadd66a9c633d93a01328ac3104",
+     "bytes": 17397
     },
     {
      "name": "armorkit/logo.py",
-     "sha256": "bf835a9e750da7afb9da8e76beceeea3263d80be0eb76b10ef91991f1fc28eae",
-     "bytes": 5896
+     "sha256": "2335762a0d8e8f7b10b4f931abde9b64989cd92921aa6a66521b39f5e8af2dd4",
+     "bytes": 7813
     }
    ],
    "resources": [
     {
      "name": "pme0_shol1000.mdl",
-     "sha256": "fabb64fd4422d3b71501bf7ccc3b7706f6681db8476181c323b75196cbc5298f",
-     "bytes": 140948
+     "sha256": "6ff05f6c9176b4015ee6ea136dc3fb2eac2641039a51289514b2050022a7ec4e",
+     "bytes": 140968
     },
     {
      "name": "pme0_shol1000.plt",
@@ -10144,13 +10296,51 @@
     },
     {
      "name": "pme0_shor1000.mdl",
-     "sha256": "ad9b1a366f89371e999053b39fc36ae735b9cb4a6776393614c2a8323de18cef",
-     "bytes": 140948
+     "sha256": "fc4272f42e7d290f597fb71818df16f16115f733f2ba575625a31cfbc559459c",
+     "bytes": 140968
     },
     {
      "name": "pme0_shor1000.plt",
      "sha256": "6b509e26f9d9b8618e56a17bacaab8162c3b22fc3df4d28c238b9e4fbb82223f",
      "bytes": 8216
+    }
+   ],
+   "rebuilt": [
+    {
+     "date": "2026-12-04",
+     "reason": "the logo strip has alpha: the badge is a transparent node, so the band shows round the logo (user, 2026-12-04)",
+     "bake": {
+      "sha256": "507b99cf275823355e67fa71de2d45362392f33c8917a66d329034a0ef4cb402",
+      "materials": [],
+      "triangles": {
+       "shol": 2528,
+       "shor": 2528
+      }
+     },
+     "records": [
+      {
+       "name": "armorkit/brassard.py",
+       "sha256": "a1aa711fa3a968fb59d90ac5f08bf092743b09215fd7bf825e7063f803320025",
+       "bytes": 16644
+      },
+      {
+       "name": "armorkit/logo.py",
+       "sha256": "bf835a9e750da7afb9da8e76beceeea3263d80be0eb76b10ef91991f1fc28eae",
+       "bytes": 5896
+      }
+     ],
+     "files": [
+      {
+       "name": "pme0_shol1000.mdl",
+       "sha256": "fabb64fd4422d3b71501bf7ccc3b7706f6681db8476181c323b75196cbc5298f",
+       "bytes": 140948
+      },
+      {
+       "name": "pme0_shor1000.mdl",
+       "sha256": "ad9b1a366f89371e999053b39fc36ae735b9cb4a6776393614c2a8323de18cef",
+       "bytes": 140948
+      }
+     ]
     }
    ]
   },
@@ -10252,7 +10442,7 @@
    "tier": 1,
    "brief": null,
    "bake": {
-    "sha256": "6bb160d4262865ea47301a6feb178f13e4f907e27e15ea23f8047e0661922328",
+    "sha256": "9d2d21f9e8afafe6137eeee084402db946ff00ffb53ce503583b883b1df82ae2",
     "materials": [],
     "triangles": {
      "shol": 2528,
@@ -10262,20 +10452,20 @@
    "records": [
     {
      "name": "armorkit/brassard.py",
-     "sha256": "a1aa711fa3a968fb59d90ac5f08bf092743b09215fd7bf825e7063f803320025",
-     "bytes": 16644
+     "sha256": "5ed47aaf6fc94442bfe7655ee9a6f1275249aeadd66a9c633d93a01328ac3104",
+     "bytes": 17397
     },
     {
      "name": "armorkit/logo.py",
-     "sha256": "bf835a9e750da7afb9da8e76beceeea3263d80be0eb76b10ef91991f1fc28eae",
-     "bytes": 5896
+     "sha256": "2335762a0d8e8f7b10b4f931abde9b64989cd92921aa6a66521b39f5e8af2dd4",
+     "bytes": 7813
     }
    ],
    "resources": [
     {
      "name": "pme2_shol1000.mdl",
-     "sha256": "800670cae9da0b302ed170eac9e4c5a63f94c14703296a62d2446ae6febd5266",
-     "bytes": 140948
+     "sha256": "3bf9ddb1853314e29cb24b891e2ec90184139f91d85047785ec4a9f2c43b3215",
+     "bytes": 140968
     },
     {
      "name": "pme2_shol1000.plt",
@@ -10284,13 +10474,51 @@
     },
     {
      "name": "pme2_shor1000.mdl",
-     "sha256": "b459054855f6f3abc1089816dc45eea8e9f6266cfa1fe9790dea280565f55abe",
-     "bytes": 140948
+     "sha256": "f5c819ea2691ba48c1d856b0091e33edfad6efdec03380011ab2343a90d2452a",
+     "bytes": 140968
     },
     {
      "name": "pme2_shor1000.plt",
      "sha256": "6b509e26f9d9b8618e56a17bacaab8162c3b22fc3df4d28c238b9e4fbb82223f",
      "bytes": 8216
+    }
+   ],
+   "rebuilt": [
+    {
+     "date": "2026-12-04",
+     "reason": "the logo strip has alpha: the badge is a transparent node, so the band shows round the logo (user, 2026-12-04)",
+     "bake": {
+      "sha256": "6bb160d4262865ea47301a6feb178f13e4f907e27e15ea23f8047e0661922328",
+      "materials": [],
+      "triangles": {
+       "shol": 2528,
+       "shor": 2528
+      }
+     },
+     "records": [
+      {
+       "name": "armorkit/brassard.py",
+       "sha256": "a1aa711fa3a968fb59d90ac5f08bf092743b09215fd7bf825e7063f803320025",
+       "bytes": 16644
+      },
+      {
+       "name": "armorkit/logo.py",
+       "sha256": "bf835a9e750da7afb9da8e76beceeea3263d80be0eb76b10ef91991f1fc28eae",
+       "bytes": 5896
+      }
+     ],
+     "files": [
+      {
+       "name": "pme2_shol1000.mdl",
+       "sha256": "800670cae9da0b302ed170eac9e4c5a63f94c14703296a62d2446ae6febd5266",
+       "bytes": 140948
+      },
+      {
+       "name": "pme2_shor1000.mdl",
+       "sha256": "b459054855f6f3abc1089816dc45eea8e9f6266cfa1fe9790dea280565f55abe",
+       "bytes": 140948
+      }
+     ]
     }
    ]
   },
@@ -10392,7 +10620,7 @@
    "tier": 1,
    "brief": null,
    "bake": {
-    "sha256": "9615d57f9614b25cf8234eb1c033640cf5eb956efd89af4a7be6d20b141d8b57",
+    "sha256": "603f744d35496c7c53395c9f9d5d316528c9f218dd39eda4836a2ee9e36c65f9",
     "materials": [],
     "triangles": {
      "shol": 2528,
@@ -10402,20 +10630,20 @@
    "records": [
     {
      "name": "armorkit/brassard.py",
-     "sha256": "a1aa711fa3a968fb59d90ac5f08bf092743b09215fd7bf825e7063f803320025",
-     "bytes": 16644
+     "sha256": "5ed47aaf6fc94442bfe7655ee9a6f1275249aeadd66a9c633d93a01328ac3104",
+     "bytes": 17397
     },
     {
      "name": "armorkit/logo.py",
-     "sha256": "bf835a9e750da7afb9da8e76beceeea3263d80be0eb76b10ef91991f1fc28eae",
-     "bytes": 5896
+     "sha256": "2335762a0d8e8f7b10b4f931abde9b64989cd92921aa6a66521b39f5e8af2dd4",
+     "bytes": 7813
     }
    ],
    "resources": [
     {
      "name": "pmo0_shol1000.mdl",
-     "sha256": "df485abb49482048c4b80f844a96f13d0fd1df0fd96a25d627e271ad6fd5851d",
-     "bytes": 140948
+     "sha256": "32061756827f6d83c28030448865df3df744bc4e3fbf6c1747d2afb5773b5c2a",
+     "bytes": 140968
     },
     {
      "name": "pmo0_shol1000.plt",
@@ -10424,13 +10652,51 @@
     },
     {
      "name": "pmo0_shor1000.mdl",
-     "sha256": "1d4f5b44ce78083d02ba4666006d74d935d7c6747990bb637e5e815279f6a2da",
-     "bytes": 140948
+     "sha256": "2867b5481c44a5f00bed01b20c396c16a552d711230f91ba32b4b88ca883e721",
+     "bytes": 140968
     },
     {
      "name": "pmo0_shor1000.plt",
      "sha256": "6b509e26f9d9b8618e56a17bacaab8162c3b22fc3df4d28c238b9e4fbb82223f",
      "bytes": 8216
+    }
+   ],
+   "rebuilt": [
+    {
+     "date": "2026-12-04",
+     "reason": "the logo strip has alpha: the badge is a transparent node, so the band shows round the logo (user, 2026-12-04)",
+     "bake": {
+      "sha256": "9615d57f9614b25cf8234eb1c033640cf5eb956efd89af4a7be6d20b141d8b57",
+      "materials": [],
+      "triangles": {
+       "shol": 2528,
+       "shor": 2528
+      }
+     },
+     "records": [
+      {
+       "name": "armorkit/brassard.py",
+       "sha256": "a1aa711fa3a968fb59d90ac5f08bf092743b09215fd7bf825e7063f803320025",
+       "bytes": 16644
+      },
+      {
+       "name": "armorkit/logo.py",
+       "sha256": "bf835a9e750da7afb9da8e76beceeea3263d80be0eb76b10ef91991f1fc28eae",
+       "bytes": 5896
+      }
+     ],
+     "files": [
+      {
+       "name": "pmo0_shol1000.mdl",
+       "sha256": "df485abb49482048c4b80f844a96f13d0fd1df0fd96a25d627e271ad6fd5851d",
+       "bytes": 140948
+      },
+      {
+       "name": "pmo0_shor1000.mdl",
+       "sha256": "1d4f5b44ce78083d02ba4666006d74d935d7c6747990bb637e5e815279f6a2da",
+       "bytes": 140948
+      }
+     ]
     }
    ]
   },
@@ -10532,7 +10798,7 @@
    "tier": 1,
    "brief": null,
    "bake": {
-    "sha256": "a1e11b5043e6f1b4ae9d3573c15ea467d1b146f9c1c7ef30bd6c007ad8e4f82c",
+    "sha256": "6dc1fde96b32bc6ad08b0852bb22c0debe98872b45ee60f29bb0385a443463b3",
     "materials": [],
     "triangles": {
      "shol": 2528,
@@ -10542,20 +10808,20 @@
    "records": [
     {
      "name": "armorkit/brassard.py",
-     "sha256": "a1aa711fa3a968fb59d90ac5f08bf092743b09215fd7bf825e7063f803320025",
-     "bytes": 16644
+     "sha256": "5ed47aaf6fc94442bfe7655ee9a6f1275249aeadd66a9c633d93a01328ac3104",
+     "bytes": 17397
     },
     {
      "name": "armorkit/logo.py",
-     "sha256": "bf835a9e750da7afb9da8e76beceeea3263d80be0eb76b10ef91991f1fc28eae",
-     "bytes": 5896
+     "sha256": "2335762a0d8e8f7b10b4f931abde9b64989cd92921aa6a66521b39f5e8af2dd4",
+     "bytes": 7813
     }
    ],
    "resources": [
     {
      "name": "pmo2_shol1000.mdl",
-     "sha256": "df5c13e0dcd6959adbd3f65d31151839ff7997f162389d65d6919b5ceb8323c6",
-     "bytes": 140948
+     "sha256": "8198e9c031c3142dc6a5945eaf01aa2e2c2696053e17dfd0ea648968c1680836",
+     "bytes": 140968
     },
     {
      "name": "pmo2_shol1000.plt",
@@ -10564,13 +10830,51 @@
     },
     {
      "name": "pmo2_shor1000.mdl",
-     "sha256": "568c7f6dd2580dc0d4baf1d482ad872e0970534741f929014088a08a5982b347",
-     "bytes": 140948
+     "sha256": "2543d20976215a158759b0d4c18c29736487f4fea91445bcc259235857eba59e",
+     "bytes": 140968
     },
     {
      "name": "pmo2_shor1000.plt",
      "sha256": "6b509e26f9d9b8618e56a17bacaab8162c3b22fc3df4d28c238b9e4fbb82223f",
      "bytes": 8216
+    }
+   ],
+   "rebuilt": [
+    {
+     "date": "2026-12-04",
+     "reason": "the logo strip has alpha: the badge is a transparent node, so the band shows round the logo (user, 2026-12-04)",
+     "bake": {
+      "sha256": "a1e11b5043e6f1b4ae9d3573c15ea467d1b146f9c1c7ef30bd6c007ad8e4f82c",
+      "materials": [],
+      "triangles": {
+       "shol": 2528,
+       "shor": 2528
+      }
+     },
+     "records": [
+      {
+       "name": "armorkit/brassard.py",
+       "sha256": "a1aa711fa3a968fb59d90ac5f08bf092743b09215fd7bf825e7063f803320025",
+       "bytes": 16644
+      },
+      {
+       "name": "armorkit/logo.py",
+       "sha256": "bf835a9e750da7afb9da8e76beceeea3263d80be0eb76b10ef91991f1fc28eae",
+       "bytes": 5896
+      }
+     ],
+     "files": [
+      {
+       "name": "pmo2_shol1000.mdl",
+       "sha256": "df5c13e0dcd6959adbd3f65d31151839ff7997f162389d65d6919b5ceb8323c6",
+       "bytes": 140948
+      },
+      {
+       "name": "pmo2_shor1000.mdl",
+       "sha256": "568c7f6dd2580dc0d4baf1d482ad872e0970534741f929014088a08a5982b347",
+       "bytes": 140948
+      }
+     ]
     }
    ]
   },
@@ -10672,7 +10976,7 @@
    "tier": 1,
    "brief": null,
    "bake": {
-    "sha256": "bbf4202aa9f2ba75c900c765a32c7333df9aad28c9663ddebc97eed0cea66165",
+    "sha256": "528fdb7d28a75cc9af3d62b36902562e904201696632128c6edf81967d1a7194",
     "materials": [],
     "triangles": {
      "shol": 2528,
@@ -10682,20 +10986,20 @@
    "records": [
     {
      "name": "armorkit/brassard.py",
-     "sha256": "a1aa711fa3a968fb59d90ac5f08bf092743b09215fd7bf825e7063f803320025",
-     "bytes": 16644
+     "sha256": "5ed47aaf6fc94442bfe7655ee9a6f1275249aeadd66a9c633d93a01328ac3104",
+     "bytes": 17397
     },
     {
      "name": "armorkit/logo.py",
-     "sha256": "bf835a9e750da7afb9da8e76beceeea3263d80be0eb76b10ef91991f1fc28eae",
-     "bytes": 5896
+     "sha256": "2335762a0d8e8f7b10b4f931abde9b64989cd92921aa6a66521b39f5e8af2dd4",
+     "bytes": 7813
     }
    ],
    "resources": [
     {
      "name": "pmg0_shol1000.mdl",
-     "sha256": "d31923a9d1a41fb72d817e75877add5db10b7c8b93f1a85d78b184eb0358af10",
-     "bytes": 140948
+     "sha256": "496437673d6fadb090d51acec9a7d73f713fe214e1cb3c5ff9dcb073c300e926",
+     "bytes": 140968
     },
     {
      "name": "pmg0_shol1000.plt",
@@ -10704,13 +11008,51 @@
     },
     {
      "name": "pmg0_shor1000.mdl",
-     "sha256": "cc04e287a9fb734ce255e4add939be5278aaa8df42346835b1f846dc6374a6be",
-     "bytes": 140948
+     "sha256": "43a4896f3429640c1f34e4ea95d52fbc44243c32f509b5b2d426896b5ee50eff",
+     "bytes": 140968
     },
     {
      "name": "pmg0_shor1000.plt",
      "sha256": "6b509e26f9d9b8618e56a17bacaab8162c3b22fc3df4d28c238b9e4fbb82223f",
      "bytes": 8216
+    }
+   ],
+   "rebuilt": [
+    {
+     "date": "2026-12-04",
+     "reason": "the logo strip has alpha: the badge is a transparent node, so the band shows round the logo (user, 2026-12-04)",
+     "bake": {
+      "sha256": "bbf4202aa9f2ba75c900c765a32c7333df9aad28c9663ddebc97eed0cea66165",
+      "materials": [],
+      "triangles": {
+       "shol": 2528,
+       "shor": 2528
+      }
+     },
+     "records": [
+      {
+       "name": "armorkit/brassard.py",
+       "sha256": "a1aa711fa3a968fb59d90ac5f08bf092743b09215fd7bf825e7063f803320025",
+       "bytes": 16644
+      },
+      {
+       "name": "armorkit/logo.py",
+       "sha256": "bf835a9e750da7afb9da8e76beceeea3263d80be0eb76b10ef91991f1fc28eae",
+       "bytes": 5896
+      }
+     ],
+     "files": [
+      {
+       "name": "pmg0_shol1000.mdl",
+       "sha256": "d31923a9d1a41fb72d817e75877add5db10b7c8b93f1a85d78b184eb0358af10",
+       "bytes": 140948
+      },
+      {
+       "name": "pmg0_shor1000.mdl",
+       "sha256": "cc04e287a9fb734ce255e4add939be5278aaa8df42346835b1f846dc6374a6be",
+       "bytes": 140948
+      }
+     ]
     }
    ]
   },
@@ -10812,7 +11154,7 @@
    "tier": 1,
    "brief": null,
    "bake": {
-    "sha256": "ff701503a4d9e4cfc9b4b68c38ddb5b6a17a5dd9721a80e62481f185bb1c398b",
+    "sha256": "2917e8245672bdafc3f0384503eaafae67e5057463ab494d2d2ff5a3afe8982e",
     "materials": [],
     "triangles": {
      "shol": 2528,
@@ -10822,20 +11164,20 @@
    "records": [
     {
      "name": "armorkit/brassard.py",
-     "sha256": "a1aa711fa3a968fb59d90ac5f08bf092743b09215fd7bf825e7063f803320025",
-     "bytes": 16644
+     "sha256": "5ed47aaf6fc94442bfe7655ee9a6f1275249aeadd66a9c633d93a01328ac3104",
+     "bytes": 17397
     },
     {
      "name": "armorkit/logo.py",
-     "sha256": "bf835a9e750da7afb9da8e76beceeea3263d80be0eb76b10ef91991f1fc28eae",
-     "bytes": 5896
+     "sha256": "2335762a0d8e8f7b10b4f931abde9b64989cd92921aa6a66521b39f5e8af2dd4",
+     "bytes": 7813
     }
    ],
    "resources": [
     {
      "name": "pmg2_shol1000.mdl",
-     "sha256": "e42ea87bf4c32a72e67d1c4edd7b99df807d33a725a48a269280bd2e30beaac6",
-     "bytes": 140948
+     "sha256": "5217b9366c69284e40f7819c29c528d55b3cf3ce9d9b31ccd377522e2c936df8",
+     "bytes": 140968
     },
     {
      "name": "pmg2_shol1000.plt",
@@ -10844,13 +11186,51 @@
     },
     {
      "name": "pmg2_shor1000.mdl",
-     "sha256": "60f5b1cfcabb9767f0191a9436a228655d181265f9ce74e927f9322509f555e0",
-     "bytes": 140948
+     "sha256": "0fbf2e3b099425375cb143cc80163580652dd9b7cadcc21be95c0b6193a0cd1c",
+     "bytes": 140968
     },
     {
      "name": "pmg2_shor1000.plt",
      "sha256": "6b509e26f9d9b8618e56a17bacaab8162c3b22fc3df4d28c238b9e4fbb82223f",
      "bytes": 8216
+    }
+   ],
+   "rebuilt": [
+    {
+     "date": "2026-12-04",
+     "reason": "the logo strip has alpha: the badge is a transparent node, so the band shows round the logo (user, 2026-12-04)",
+     "bake": {
+      "sha256": "ff701503a4d9e4cfc9b4b68c38ddb5b6a17a5dd9721a80e62481f185bb1c398b",
+      "materials": [],
+      "triangles": {
+       "shol": 2528,
+       "shor": 2528
+      }
+     },
+     "records": [
+      {
+       "name": "armorkit/brassard.py",
+       "sha256": "a1aa711fa3a968fb59d90ac5f08bf092743b09215fd7bf825e7063f803320025",
+       "bytes": 16644
+      },
+      {
+       "name": "armorkit/logo.py",
+       "sha256": "bf835a9e750da7afb9da8e76beceeea3263d80be0eb76b10ef91991f1fc28eae",
+       "bytes": 5896
+      }
+     ],
+     "files": [
+      {
+       "name": "pmg2_shol1000.mdl",
+       "sha256": "e42ea87bf4c32a72e67d1c4edd7b99df807d33a725a48a269280bd2e30beaac6",
+       "bytes": 140948
+      },
+      {
+       "name": "pmg2_shor1000.mdl",
+       "sha256": "60f5b1cfcabb9767f0191a9436a228655d181265f9ce74e927f9322509f555e0",
+       "bytes": 140948
+      }
+     ]
     }
    ]
   },
@@ -10957,7 +11337,7 @@
    "tier": 1,
    "brief": null,
    "bake": {
-    "sha256": "f0413505f608d4dd2fec0c194a5494f2ab86fb2349aae7c9269686376edd2161",
+    "sha256": "c48598d481e3863f27f5a180211ecec52d092adf7729d9393f9aff144c4b999a",
     "materials": [],
     "triangles": {
      "shol": 2528,
@@ -10967,20 +11347,20 @@
    "records": [
     {
      "name": "armorkit/brassard.py",
-     "sha256": "a1aa711fa3a968fb59d90ac5f08bf092743b09215fd7bf825e7063f803320025",
-     "bytes": 16644
+     "sha256": "5ed47aaf6fc94442bfe7655ee9a6f1275249aeadd66a9c633d93a01328ac3104",
+     "bytes": 17397
     },
     {
      "name": "armorkit/logo.py",
-     "sha256": "bf835a9e750da7afb9da8e76beceeea3263d80be0eb76b10ef91991f1fc28eae",
-     "bytes": 5896
+     "sha256": "2335762a0d8e8f7b10b4f931abde9b64989cd92921aa6a66521b39f5e8af2dd4",
+     "bytes": 7813
     }
    ],
    "resources": [
     {
      "name": "pfh0_shol1000.mdl",
-     "sha256": "0651b907b7f1504f232aaa931dc736eb867ff362baa515e457fcfd282a691fbf",
-     "bytes": 140948
+     "sha256": "45f4fc980cf46f9774c9475e25ab573f28e80e52f5e0a00c5ce0467925957781",
+     "bytes": 140968
     },
     {
      "name": "pfh0_shol1000.plt",
@@ -10989,13 +11369,51 @@
     },
     {
      "name": "pfh0_shor1000.mdl",
-     "sha256": "dcd8bc714acb21294a711a48ebdf69bd0a91038f653e04e4b255e18e8464a26d",
-     "bytes": 140948
+     "sha256": "24006adb72973020a7796f13c3b049c5e8ffd5eca4e80a1de62b1ce310f787bd",
+     "bytes": 140968
     },
     {
      "name": "pfh0_shor1000.plt",
      "sha256": "6b509e26f9d9b8618e56a17bacaab8162c3b22fc3df4d28c238b9e4fbb82223f",
      "bytes": 8216
+    }
+   ],
+   "rebuilt": [
+    {
+     "date": "2026-12-04",
+     "reason": "the logo strip has alpha: the badge is a transparent node, so the band shows round the logo (user, 2026-12-04)",
+     "bake": {
+      "sha256": "f0413505f608d4dd2fec0c194a5494f2ab86fb2349aae7c9269686376edd2161",
+      "materials": [],
+      "triangles": {
+       "shol": 2528,
+       "shor": 2528
+      }
+     },
+     "records": [
+      {
+       "name": "armorkit/brassard.py",
+       "sha256": "a1aa711fa3a968fb59d90ac5f08bf092743b09215fd7bf825e7063f803320025",
+       "bytes": 16644
+      },
+      {
+       "name": "armorkit/logo.py",
+       "sha256": "bf835a9e750da7afb9da8e76beceeea3263d80be0eb76b10ef91991f1fc28eae",
+       "bytes": 5896
+      }
+     ],
+     "files": [
+      {
+       "name": "pfh0_shol1000.mdl",
+       "sha256": "0651b907b7f1504f232aaa931dc736eb867ff362baa515e457fcfd282a691fbf",
+       "bytes": 140948
+      },
+      {
+       "name": "pfh0_shor1000.mdl",
+       "sha256": "dcd8bc714acb21294a711a48ebdf69bd0a91038f653e04e4b255e18e8464a26d",
+       "bytes": 140948
+      }
+     ]
     }
    ]
   },
@@ -11097,7 +11515,7 @@
    "tier": 1,
    "brief": null,
    "bake": {
-    "sha256": "6b5c4acffe9e0cd196015ead58a91e9f2798584ed7eedbeb94a64d24466303a6",
+    "sha256": "d345487a0483ee2a4b28c8f46345f0443816f1c13a61d1a949e0f5e6832175c4",
     "materials": [],
     "triangles": {
      "shol": 2528,
@@ -11107,20 +11525,20 @@
    "records": [
     {
      "name": "armorkit/brassard.py",
-     "sha256": "a1aa711fa3a968fb59d90ac5f08bf092743b09215fd7bf825e7063f803320025",
-     "bytes": 16644
+     "sha256": "5ed47aaf6fc94442bfe7655ee9a6f1275249aeadd66a9c633d93a01328ac3104",
+     "bytes": 17397
     },
     {
      "name": "armorkit/logo.py",
-     "sha256": "bf835a9e750da7afb9da8e76beceeea3263d80be0eb76b10ef91991f1fc28eae",
-     "bytes": 5896
+     "sha256": "2335762a0d8e8f7b10b4f931abde9b64989cd92921aa6a66521b39f5e8af2dd4",
+     "bytes": 7813
     }
    ],
    "resources": [
     {
      "name": "pfh2_shol1000.mdl",
-     "sha256": "40a575432ca72eb37270e57fc03e37be37741d3b883eef0730e8fbc391786db1",
-     "bytes": 140948
+     "sha256": "bed8262c1d389805252c027fb125f41cad83a32c0ecf41dfcf67a382cf87904e",
+     "bytes": 140968
     },
     {
      "name": "pfh2_shol1000.plt",
@@ -11129,13 +11547,51 @@
     },
     {
      "name": "pfh2_shor1000.mdl",
-     "sha256": "6ec381aee8c66f3585d39e4e521ae1ff908a63fa1408823b3e9a29a0ff3cd178",
-     "bytes": 140948
+     "sha256": "8b3cbda47e14e7047da4a97362f7296ca57d7aab1142c52cb59d2a1559f5f25a",
+     "bytes": 140968
     },
     {
      "name": "pfh2_shor1000.plt",
      "sha256": "6b509e26f9d9b8618e56a17bacaab8162c3b22fc3df4d28c238b9e4fbb82223f",
      "bytes": 8216
+    }
+   ],
+   "rebuilt": [
+    {
+     "date": "2026-12-04",
+     "reason": "the logo strip has alpha: the badge is a transparent node, so the band shows round the logo (user, 2026-12-04)",
+     "bake": {
+      "sha256": "6b5c4acffe9e0cd196015ead58a91e9f2798584ed7eedbeb94a64d24466303a6",
+      "materials": [],
+      "triangles": {
+       "shol": 2528,
+       "shor": 2528
+      }
+     },
+     "records": [
+      {
+       "name": "armorkit/brassard.py",
+       "sha256": "a1aa711fa3a968fb59d90ac5f08bf092743b09215fd7bf825e7063f803320025",
+       "bytes": 16644
+      },
+      {
+       "name": "armorkit/logo.py",
+       "sha256": "bf835a9e750da7afb9da8e76beceeea3263d80be0eb76b10ef91991f1fc28eae",
+       "bytes": 5896
+      }
+     ],
+     "files": [
+      {
+       "name": "pfh2_shol1000.mdl",
+       "sha256": "40a575432ca72eb37270e57fc03e37be37741d3b883eef0730e8fbc391786db1",
+       "bytes": 140948
+      },
+      {
+       "name": "pfh2_shor1000.mdl",
+       "sha256": "6ec381aee8c66f3585d39e4e521ae1ff908a63fa1408823b3e9a29a0ff3cd178",
+       "bytes": 140948
+      }
+     ]
     }
    ]
   },
@@ -11237,7 +11693,7 @@
    "tier": 1,
    "brief": null,
    "bake": {
-    "sha256": "0baa1c84b070884cf26579a10d6090ab9f5f716d8886b51b5e49c31d4efac379",
+    "sha256": "8f4ebd10a702586fe59690a2d0677f59d3e24ee6d526d8bdc29de291cc2bf4e5",
     "materials": [],
     "triangles": {
      "shol": 2528,
@@ -11247,20 +11703,20 @@
    "records": [
     {
      "name": "armorkit/brassard.py",
-     "sha256": "a1aa711fa3a968fb59d90ac5f08bf092743b09215fd7bf825e7063f803320025",
-     "bytes": 16644
+     "sha256": "5ed47aaf6fc94442bfe7655ee9a6f1275249aeadd66a9c633d93a01328ac3104",
+     "bytes": 17397
     },
     {
      "name": "armorkit/logo.py",
-     "sha256": "bf835a9e750da7afb9da8e76beceeea3263d80be0eb76b10ef91991f1fc28eae",
-     "bytes": 5896
+     "sha256": "2335762a0d8e8f7b10b4f931abde9b64989cd92921aa6a66521b39f5e8af2dd4",
+     "bytes": 7813
     }
    ],
    "resources": [
     {
      "name": "pfd0_shol1000.mdl",
-     "sha256": "b2992fbe0819cecc2b27f6d572ac0d4f93d72549d3c010806e6cb4b32e1af932",
-     "bytes": 140948
+     "sha256": "6ef0524053105c17dfebe63460d8224f16955e8a8b2f3365b3e6e833ce158ffe",
+     "bytes": 140968
     },
     {
      "name": "pfd0_shol1000.plt",
@@ -11269,13 +11725,51 @@
     },
     {
      "name": "pfd0_shor1000.mdl",
-     "sha256": "222f977acae8766a0e72acb043bd57a0f2b778531920271ab1c54932b98166fa",
-     "bytes": 140948
+     "sha256": "ab8eab703796468c5549a923051a3d76893e7229712394009ed175fd057ca858",
+     "bytes": 140968
     },
     {
      "name": "pfd0_shor1000.plt",
      "sha256": "6b509e26f9d9b8618e56a17bacaab8162c3b22fc3df4d28c238b9e4fbb82223f",
      "bytes": 8216
+    }
+   ],
+   "rebuilt": [
+    {
+     "date": "2026-12-04",
+     "reason": "the logo strip has alpha: the badge is a transparent node, so the band shows round the logo (user, 2026-12-04)",
+     "bake": {
+      "sha256": "0baa1c84b070884cf26579a10d6090ab9f5f716d8886b51b5e49c31d4efac379",
+      "materials": [],
+      "triangles": {
+       "shol": 2528,
+       "shor": 2528
+      }
+     },
+     "records": [
+      {
+       "name": "armorkit/brassard.py",
+       "sha256": "a1aa711fa3a968fb59d90ac5f08bf092743b09215fd7bf825e7063f803320025",
+       "bytes": 16644
+      },
+      {
+       "name": "armorkit/logo.py",
+       "sha256": "bf835a9e750da7afb9da8e76beceeea3263d80be0eb76b10ef91991f1fc28eae",
+       "bytes": 5896
+      }
+     ],
+     "files": [
+      {
+       "name": "pfd0_shol1000.mdl",
+       "sha256": "b2992fbe0819cecc2b27f6d572ac0d4f93d72549d3c010806e6cb4b32e1af932",
+       "bytes": 140948
+      },
+      {
+       "name": "pfd0_shor1000.mdl",
+       "sha256": "222f977acae8766a0e72acb043bd57a0f2b778531920271ab1c54932b98166fa",
+       "bytes": 140948
+      }
+     ]
     }
    ]
   },
@@ -11377,7 +11871,7 @@
    "tier": 1,
    "brief": null,
    "bake": {
-    "sha256": "23e87eff470b9960c0d7e07f2933c58e122553f1310b11cf3fe26ac130421e1f",
+    "sha256": "eb6aefcea633607ca2a79b2572938e50031d8a60815493fdf1431b052a347313",
     "materials": [],
     "triangles": {
      "shol": 2528,
@@ -11387,20 +11881,20 @@
    "records": [
     {
      "name": "armorkit/brassard.py",
-     "sha256": "a1aa711fa3a968fb59d90ac5f08bf092743b09215fd7bf825e7063f803320025",
-     "bytes": 16644
+     "sha256": "5ed47aaf6fc94442bfe7655ee9a6f1275249aeadd66a9c633d93a01328ac3104",
+     "bytes": 17397
     },
     {
      "name": "armorkit/logo.py",
-     "sha256": "bf835a9e750da7afb9da8e76beceeea3263d80be0eb76b10ef91991f1fc28eae",
-     "bytes": 5896
+     "sha256": "2335762a0d8e8f7b10b4f931abde9b64989cd92921aa6a66521b39f5e8af2dd4",
+     "bytes": 7813
     }
    ],
    "resources": [
     {
      "name": "pfd2_shol1000.mdl",
-     "sha256": "41edb1738f85e16338276f7121a8618488d54d11a59e7c748b4fb0e0e805e7f9",
-     "bytes": 140948
+     "sha256": "96b80464266e02cb031c37f7e4aa5ec896444aa14c73dd8cb2ae5f0847c2804d",
+     "bytes": 140968
     },
     {
      "name": "pfd2_shol1000.plt",
@@ -11409,13 +11903,51 @@
     },
     {
      "name": "pfd2_shor1000.mdl",
-     "sha256": "9880a49ce0866215084d908753797a25415860ea4667cb52dee121bb7ed3c1bf",
-     "bytes": 140948
+     "sha256": "c1464cff588884d3cf88b1c1378613612bb68e3cbd40b684733de3e3d0f10186",
+     "bytes": 140968
     },
     {
      "name": "pfd2_shor1000.plt",
      "sha256": "6b509e26f9d9b8618e56a17bacaab8162c3b22fc3df4d28c238b9e4fbb82223f",
      "bytes": 8216
+    }
+   ],
+   "rebuilt": [
+    {
+     "date": "2026-12-04",
+     "reason": "the logo strip has alpha: the badge is a transparent node, so the band shows round the logo (user, 2026-12-04)",
+     "bake": {
+      "sha256": "23e87eff470b9960c0d7e07f2933c58e122553f1310b11cf3fe26ac130421e1f",
+      "materials": [],
+      "triangles": {
+       "shol": 2528,
+       "shor": 2528
+      }
+     },
+     "records": [
+      {
+       "name": "armorkit/brassard.py",
+       "sha256": "a1aa711fa3a968fb59d90ac5f08bf092743b09215fd7bf825e7063f803320025",
+       "bytes": 16644
+      },
+      {
+       "name": "armorkit/logo.py",
+       "sha256": "bf835a9e750da7afb9da8e76beceeea3263d80be0eb76b10ef91991f1fc28eae",
+       "bytes": 5896
+      }
+     ],
+     "files": [
+      {
+       "name": "pfd2_shol1000.mdl",
+       "sha256": "41edb1738f85e16338276f7121a8618488d54d11a59e7c748b4fb0e0e805e7f9",
+       "bytes": 140948
+      },
+      {
+       "name": "pfd2_shor1000.mdl",
+       "sha256": "9880a49ce0866215084d908753797a25415860ea4667cb52dee121bb7ed3c1bf",
+       "bytes": 140948
+      }
+     ]
     }
    ]
   },
@@ -11517,7 +12049,7 @@
    "tier": 1,
    "brief": null,
    "bake": {
-    "sha256": "55fe2ff3776f674430a0aea75b34a175251f5454072097f09b2c991e733daa18",
+    "sha256": "0a04e9bb4fb7552cb872422580a84f3550d86d4c128f7275d3a084b735489d40",
     "materials": [],
     "triangles": {
      "shol": 2528,
@@ -11527,20 +12059,20 @@
    "records": [
     {
      "name": "armorkit/brassard.py",
-     "sha256": "a1aa711fa3a968fb59d90ac5f08bf092743b09215fd7bf825e7063f803320025",
-     "bytes": 16644
+     "sha256": "5ed47aaf6fc94442bfe7655ee9a6f1275249aeadd66a9c633d93a01328ac3104",
+     "bytes": 17397
     },
     {
      "name": "armorkit/logo.py",
-     "sha256": "bf835a9e750da7afb9da8e76beceeea3263d80be0eb76b10ef91991f1fc28eae",
-     "bytes": 5896
+     "sha256": "2335762a0d8e8f7b10b4f931abde9b64989cd92921aa6a66521b39f5e8af2dd4",
+     "bytes": 7813
     }
    ],
    "resources": [
     {
      "name": "pfe0_shol1000.mdl",
-     "sha256": "8c9a548f232e645327b2238c9247b3b4cb8062f3c3c20f26b33014afc7c51b76",
-     "bytes": 140948
+     "sha256": "9e9002ee65e84d0f12aa24b84cbccca043799259c5755e5ed4ea8c4cebcd4ce4",
+     "bytes": 140968
     },
     {
      "name": "pfe0_shol1000.plt",
@@ -11549,13 +12081,51 @@
     },
     {
      "name": "pfe0_shor1000.mdl",
-     "sha256": "5042f027ed11a285e0e3bd926cd681401a7186633c5a1341f01ff5d73ed17abf",
-     "bytes": 140948
+     "sha256": "f5d4d2466a5713da8144c02275a0eb9508ad331e2ad04b87d229b09843f11c40",
+     "bytes": 140968
     },
     {
      "name": "pfe0_shor1000.plt",
      "sha256": "6b509e26f9d9b8618e56a17bacaab8162c3b22fc3df4d28c238b9e4fbb82223f",
      "bytes": 8216
+    }
+   ],
+   "rebuilt": [
+    {
+     "date": "2026-12-04",
+     "reason": "the logo strip has alpha: the badge is a transparent node, so the band shows round the logo (user, 2026-12-04)",
+     "bake": {
+      "sha256": "55fe2ff3776f674430a0aea75b34a175251f5454072097f09b2c991e733daa18",
+      "materials": [],
+      "triangles": {
+       "shol": 2528,
+       "shor": 2528
+      }
+     },
+     "records": [
+      {
+       "name": "armorkit/brassard.py",
+       "sha256": "a1aa711fa3a968fb59d90ac5f08bf092743b09215fd7bf825e7063f803320025",
+       "bytes": 16644
+      },
+      {
+       "name": "armorkit/logo.py",
+       "sha256": "bf835a9e750da7afb9da8e76beceeea3263d80be0eb76b10ef91991f1fc28eae",
+       "bytes": 5896
+      }
+     ],
+     "files": [
+      {
+       "name": "pfe0_shol1000.mdl",
+       "sha256": "8c9a548f232e645327b2238c9247b3b4cb8062f3c3c20f26b33014afc7c51b76",
+       "bytes": 140948
+      },
+      {
+       "name": "pfe0_shor1000.mdl",
+       "sha256": "5042f027ed11a285e0e3bd926cd681401a7186633c5a1341f01ff5d73ed17abf",
+       "bytes": 140948
+      }
+     ]
     }
    ]
   },
@@ -11657,7 +12227,7 @@
    "tier": 1,
    "brief": null,
    "bake": {
-    "sha256": "7c7c571a1fe7765697a5ba98e0c9e802b023511105456fe26a1a11b2c14280e0",
+    "sha256": "f33760d74322d93c374506da51144a1ef5f660857ac223a56db524ca0219bf72",
     "materials": [],
     "triangles": {
      "shol": 2528,
@@ -11667,20 +12237,20 @@
    "records": [
     {
      "name": "armorkit/brassard.py",
-     "sha256": "a1aa711fa3a968fb59d90ac5f08bf092743b09215fd7bf825e7063f803320025",
-     "bytes": 16644
+     "sha256": "5ed47aaf6fc94442bfe7655ee9a6f1275249aeadd66a9c633d93a01328ac3104",
+     "bytes": 17397
     },
     {
      "name": "armorkit/logo.py",
-     "sha256": "bf835a9e750da7afb9da8e76beceeea3263d80be0eb76b10ef91991f1fc28eae",
-     "bytes": 5896
+     "sha256": "2335762a0d8e8f7b10b4f931abde9b64989cd92921aa6a66521b39f5e8af2dd4",
+     "bytes": 7813
     }
    ],
    "resources": [
     {
      "name": "pfe2_shol1000.mdl",
-     "sha256": "3075acd23031e48577ee9b42ae8b955f9d9d2d33dd02090aecaa3564ca97b273",
-     "bytes": 140948
+     "sha256": "89ae0b863a3d7aa588b5ca14d2703f742ebae49eb42275545674be49af3d01b9",
+     "bytes": 140968
     },
     {
      "name": "pfe2_shol1000.plt",
@@ -11689,13 +12259,51 @@
     },
     {
      "name": "pfe2_shor1000.mdl",
-     "sha256": "b93659d0d0d9ffd4b461968062df27f78d7cf4e71a34e1a6f33e68d5c8b4aa2c",
-     "bytes": 140948
+     "sha256": "74eef49dbb4bfae228fb2a3f97fae65ea4dfb845437bf7d62e8bd314beafd693",
+     "bytes": 140968
     },
     {
      "name": "pfe2_shor1000.plt",
      "sha256": "6b509e26f9d9b8618e56a17bacaab8162c3b22fc3df4d28c238b9e4fbb82223f",
      "bytes": 8216
+    }
+   ],
+   "rebuilt": [
+    {
+     "date": "2026-12-04",
+     "reason": "the logo strip has alpha: the badge is a transparent node, so the band shows round the logo (user, 2026-12-04)",
+     "bake": {
+      "sha256": "7c7c571a1fe7765697a5ba98e0c9e802b023511105456fe26a1a11b2c14280e0",
+      "materials": [],
+      "triangles": {
+       "shol": 2528,
+       "shor": 2528
+      }
+     },
+     "records": [
+      {
+       "name": "armorkit/brassard.py",
+       "sha256": "a1aa711fa3a968fb59d90ac5f08bf092743b09215fd7bf825e7063f803320025",
+       "bytes": 16644
+      },
+      {
+       "name": "armorkit/logo.py",
+       "sha256": "bf835a9e750da7afb9da8e76beceeea3263d80be0eb76b10ef91991f1fc28eae",
+       "bytes": 5896
+      }
+     ],
+     "files": [
+      {
+       "name": "pfe2_shol1000.mdl",
+       "sha256": "3075acd23031e48577ee9b42ae8b955f9d9d2d33dd02090aecaa3564ca97b273",
+       "bytes": 140948
+      },
+      {
+       "name": "pfe2_shor1000.mdl",
+       "sha256": "b93659d0d0d9ffd4b461968062df27f78d7cf4e71a34e1a6f33e68d5c8b4aa2c",
+       "bytes": 140948
+      }
+     ]
     }
    ]
   },
@@ -11797,7 +12405,7 @@
    "tier": 1,
    "brief": null,
    "bake": {
-    "sha256": "90aecb4f5109289fdaca8103903448da183a258426452ea01a4f8c7b327223b2",
+    "sha256": "ea5917f1ea38269f9da35a21577962616b363ce015f62f3518b8c6eaaa16db39",
     "materials": [],
     "triangles": {
      "shol": 2528,
@@ -11807,20 +12415,20 @@
    "records": [
     {
      "name": "armorkit/brassard.py",
-     "sha256": "a1aa711fa3a968fb59d90ac5f08bf092743b09215fd7bf825e7063f803320025",
-     "bytes": 16644
+     "sha256": "5ed47aaf6fc94442bfe7655ee9a6f1275249aeadd66a9c633d93a01328ac3104",
+     "bytes": 17397
     },
     {
      "name": "armorkit/logo.py",
-     "sha256": "bf835a9e750da7afb9da8e76beceeea3263d80be0eb76b10ef91991f1fc28eae",
-     "bytes": 5896
+     "sha256": "2335762a0d8e8f7b10b4f931abde9b64989cd92921aa6a66521b39f5e8af2dd4",
+     "bytes": 7813
     }
    ],
    "resources": [
     {
      "name": "pfo0_shol1000.mdl",
-     "sha256": "a27531bcd444128d7fedf4c7b4d77f193880d8e25b84b4a3f753b38d8e71b77a",
-     "bytes": 140948
+     "sha256": "9dbf2e283e7cdb0867c9ef7b3d823293823bef1d791d5de294aa3f8028efbf05",
+     "bytes": 140968
     },
     {
      "name": "pfo0_shol1000.plt",
@@ -11829,13 +12437,51 @@
     },
     {
      "name": "pfo0_shor1000.mdl",
-     "sha256": "8970c37869b6f95b9eedf6e639e8a508efb29a6c1e527df45cc617a320d4d6b4",
-     "bytes": 140948
+     "sha256": "2afb260a787ed5bef68e765d20cd78657a6e425ed73e3456876d016b495609d8",
+     "bytes": 140968
     },
     {
      "name": "pfo0_shor1000.plt",
      "sha256": "6b509e26f9d9b8618e56a17bacaab8162c3b22fc3df4d28c238b9e4fbb82223f",
      "bytes": 8216
+    }
+   ],
+   "rebuilt": [
+    {
+     "date": "2026-12-04",
+     "reason": "the logo strip has alpha: the badge is a transparent node, so the band shows round the logo (user, 2026-12-04)",
+     "bake": {
+      "sha256": "90aecb4f5109289fdaca8103903448da183a258426452ea01a4f8c7b327223b2",
+      "materials": [],
+      "triangles": {
+       "shol": 2528,
+       "shor": 2528
+      }
+     },
+     "records": [
+      {
+       "name": "armorkit/brassard.py",
+       "sha256": "a1aa711fa3a968fb59d90ac5f08bf092743b09215fd7bf825e7063f803320025",
+       "bytes": 16644
+      },
+      {
+       "name": "armorkit/logo.py",
+       "sha256": "bf835a9e750da7afb9da8e76beceeea3263d80be0eb76b10ef91991f1fc28eae",
+       "bytes": 5896
+      }
+     ],
+     "files": [
+      {
+       "name": "pfo0_shol1000.mdl",
+       "sha256": "a27531bcd444128d7fedf4c7b4d77f193880d8e25b84b4a3f753b38d8e71b77a",
+       "bytes": 140948
+      },
+      {
+       "name": "pfo0_shor1000.mdl",
+       "sha256": "8970c37869b6f95b9eedf6e639e8a508efb29a6c1e527df45cc617a320d4d6b4",
+       "bytes": 140948
+      }
+     ]
     }
    ]
   },
@@ -11937,7 +12583,7 @@
    "tier": 1,
    "brief": null,
    "bake": {
-    "sha256": "74277c7c87fa584c3b3838cb7f1beebdbaa5ad18be0c6eab23892e9f6faf7bba",
+    "sha256": "d9091f3f9123740365d8b0b4a997edd8501f70468e090d9c622c6bdec73aa7af",
     "materials": [],
     "triangles": {
      "shol": 2528,
@@ -11947,20 +12593,20 @@
    "records": [
     {
      "name": "armorkit/brassard.py",
-     "sha256": "a1aa711fa3a968fb59d90ac5f08bf092743b09215fd7bf825e7063f803320025",
-     "bytes": 16644
+     "sha256": "5ed47aaf6fc94442bfe7655ee9a6f1275249aeadd66a9c633d93a01328ac3104",
+     "bytes": 17397
     },
     {
      "name": "armorkit/logo.py",
-     "sha256": "bf835a9e750da7afb9da8e76beceeea3263d80be0eb76b10ef91991f1fc28eae",
-     "bytes": 5896
+     "sha256": "2335762a0d8e8f7b10b4f931abde9b64989cd92921aa6a66521b39f5e8af2dd4",
+     "bytes": 7813
     }
    ],
    "resources": [
     {
      "name": "pfo2_shol1000.mdl",
-     "sha256": "e44cb7546e8eb642b4eeb261542a976e31dc33b141bf1a1a9be410a9e66d0eb6",
-     "bytes": 140948
+     "sha256": "ac73cfcafa0aecae6af5f066c7071cc58f970fd040e785bcb94eebf00c01adef",
+     "bytes": 140968
     },
     {
      "name": "pfo2_shol1000.plt",
@@ -11969,13 +12615,51 @@
     },
     {
      "name": "pfo2_shor1000.mdl",
-     "sha256": "b368920de0c9637a39937970fb53936475458627d2b22f4cb36a65891137a272",
-     "bytes": 140948
+     "sha256": "987d654c8c6236462875d5cfb79617e97a0eb202fca1384f8c3366d2f554787a",
+     "bytes": 140968
     },
     {
      "name": "pfo2_shor1000.plt",
      "sha256": "6b509e26f9d9b8618e56a17bacaab8162c3b22fc3df4d28c238b9e4fbb82223f",
      "bytes": 8216
+    }
+   ],
+   "rebuilt": [
+    {
+     "date": "2026-12-04",
+     "reason": "the logo strip has alpha: the badge is a transparent node, so the band shows round the logo (user, 2026-12-04)",
+     "bake": {
+      "sha256": "74277c7c87fa584c3b3838cb7f1beebdbaa5ad18be0c6eab23892e9f6faf7bba",
+      "materials": [],
+      "triangles": {
+       "shol": 2528,
+       "shor": 2528
+      }
+     },
+     "records": [
+      {
+       "name": "armorkit/brassard.py",
+       "sha256": "a1aa711fa3a968fb59d90ac5f08bf092743b09215fd7bf825e7063f803320025",
+       "bytes": 16644
+      },
+      {
+       "name": "armorkit/logo.py",
+       "sha256": "bf835a9e750da7afb9da8e76beceeea3263d80be0eb76b10ef91991f1fc28eae",
+       "bytes": 5896
+      }
+     ],
+     "files": [
+      {
+       "name": "pfo2_shol1000.mdl",
+       "sha256": "e44cb7546e8eb642b4eeb261542a976e31dc33b141bf1a1a9be410a9e66d0eb6",
+       "bytes": 140948
+      },
+      {
+       "name": "pfo2_shor1000.mdl",
+       "sha256": "b368920de0c9637a39937970fb53936475458627d2b22f4cb36a65891137a272",
+       "bytes": 140948
+      }
+     ]
     }
    ]
   },
@@ -12077,7 +12761,7 @@
    "tier": 1,
    "brief": null,
    "bake": {
-    "sha256": "f57b23747ce4d29fdb8289fc19f8dbf031de4e81e60f5d1c169f0b058abf9c79",
+    "sha256": "fae434f9565c6569a7aceb042125bd907503a4146a53c9da9b13692a48039e95",
     "materials": [],
     "triangles": {
      "shol": 2528,
@@ -12087,20 +12771,20 @@
    "records": [
     {
      "name": "armorkit/brassard.py",
-     "sha256": "a1aa711fa3a968fb59d90ac5f08bf092743b09215fd7bf825e7063f803320025",
-     "bytes": 16644
+     "sha256": "5ed47aaf6fc94442bfe7655ee9a6f1275249aeadd66a9c633d93a01328ac3104",
+     "bytes": 17397
     },
     {
      "name": "armorkit/logo.py",
-     "sha256": "bf835a9e750da7afb9da8e76beceeea3263d80be0eb76b10ef91991f1fc28eae",
-     "bytes": 5896
+     "sha256": "2335762a0d8e8f7b10b4f931abde9b64989cd92921aa6a66521b39f5e8af2dd4",
+     "bytes": 7813
     }
    ],
    "resources": [
     {
      "name": "pfg0_shol1000.mdl",
-     "sha256": "99c04b3a10942441f23011f297352fb21a3bf4b7ff0b5888bcbbc1d3093b8bdb",
-     "bytes": 140948
+     "sha256": "e4b0142c499e74dd2e3bad16934a304c5effbda365489be94a76d8c44088e570",
+     "bytes": 140968
     },
     {
      "name": "pfg0_shol1000.plt",
@@ -12109,13 +12793,51 @@
     },
     {
      "name": "pfg0_shor1000.mdl",
-     "sha256": "a9ccc269fb7b0bd4e8cb3ce6902569af354bd7e2189f2376c286348eace09411",
-     "bytes": 140948
+     "sha256": "d495b5676940766363e052d33ee1b32eacd462084e9043eca6f5a035b0968f5f",
+     "bytes": 140968
     },
     {
      "name": "pfg0_shor1000.plt",
      "sha256": "6b509e26f9d9b8618e56a17bacaab8162c3b22fc3df4d28c238b9e4fbb82223f",
      "bytes": 8216
+    }
+   ],
+   "rebuilt": [
+    {
+     "date": "2026-12-04",
+     "reason": "the logo strip has alpha: the badge is a transparent node, so the band shows round the logo (user, 2026-12-04)",
+     "bake": {
+      "sha256": "f57b23747ce4d29fdb8289fc19f8dbf031de4e81e60f5d1c169f0b058abf9c79",
+      "materials": [],
+      "triangles": {
+       "shol": 2528,
+       "shor": 2528
+      }
+     },
+     "records": [
+      {
+       "name": "armorkit/brassard.py",
+       "sha256": "a1aa711fa3a968fb59d90ac5f08bf092743b09215fd7bf825e7063f803320025",
+       "bytes": 16644
+      },
+      {
+       "name": "armorkit/logo.py",
+       "sha256": "bf835a9e750da7afb9da8e76beceeea3263d80be0eb76b10ef91991f1fc28eae",
+       "bytes": 5896
+      }
+     ],
+     "files": [
+      {
+       "name": "pfg0_shol1000.mdl",
+       "sha256": "99c04b3a10942441f23011f297352fb21a3bf4b7ff0b5888bcbbc1d3093b8bdb",
+       "bytes": 140948
+      },
+      {
+       "name": "pfg0_shor1000.mdl",
+       "sha256": "a9ccc269fb7b0bd4e8cb3ce6902569af354bd7e2189f2376c286348eace09411",
+       "bytes": 140948
+      }
+     ]
     }
    ]
   },
@@ -12217,7 +12939,7 @@
    "tier": 1,
    "brief": null,
    "bake": {
-    "sha256": "d23efc8b8a84a15824f8112cb9def57785e748e6f03e4884caa3c5342f141b57",
+    "sha256": "dff764ff3873d09e1b63a70a1789f1524eab43ec111a7fe2a046b6a52fafbafe",
     "materials": [],
     "triangles": {
      "shol": 2528,
@@ -12227,20 +12949,20 @@
    "records": [
     {
      "name": "armorkit/brassard.py",
-     "sha256": "a1aa711fa3a968fb59d90ac5f08bf092743b09215fd7bf825e7063f803320025",
-     "bytes": 16644
+     "sha256": "5ed47aaf6fc94442bfe7655ee9a6f1275249aeadd66a9c633d93a01328ac3104",
+     "bytes": 17397
     },
     {
      "name": "armorkit/logo.py",
-     "sha256": "bf835a9e750da7afb9da8e76beceeea3263d80be0eb76b10ef91991f1fc28eae",
-     "bytes": 5896
+     "sha256": "2335762a0d8e8f7b10b4f931abde9b64989cd92921aa6a66521b39f5e8af2dd4",
+     "bytes": 7813
     }
    ],
    "resources": [
     {
      "name": "pfg2_shol1000.mdl",
-     "sha256": "45a71411cb842f87f9035a9e52092d07c6411a57727ba8dae3662737ca51c0cd",
-     "bytes": 140948
+     "sha256": "85558942428df8198aaef6107c47b4dc53cafa8cce962f1f07f706e7b5aa8094",
+     "bytes": 140968
     },
     {
      "name": "pfg2_shol1000.plt",
@@ -12249,13 +12971,51 @@
     },
     {
      "name": "pfg2_shor1000.mdl",
-     "sha256": "2cc4d11d64cbe011c922b91b430b78145aef3ded6469023730e5416c1c64a482",
-     "bytes": 140948
+     "sha256": "9c147dda03ea64008996debe5e37c546ba63ec66ca02326419bc940508765b3f",
+     "bytes": 140968
     },
     {
      "name": "pfg2_shor1000.plt",
      "sha256": "6b509e26f9d9b8618e56a17bacaab8162c3b22fc3df4d28c238b9e4fbb82223f",
      "bytes": 8216
+    }
+   ],
+   "rebuilt": [
+    {
+     "date": "2026-12-04",
+     "reason": "the logo strip has alpha: the badge is a transparent node, so the band shows round the logo (user, 2026-12-04)",
+     "bake": {
+      "sha256": "d23efc8b8a84a15824f8112cb9def57785e748e6f03e4884caa3c5342f141b57",
+      "materials": [],
+      "triangles": {
+       "shol": 2528,
+       "shor": 2528
+      }
+     },
+     "records": [
+      {
+       "name": "armorkit/brassard.py",
+       "sha256": "a1aa711fa3a968fb59d90ac5f08bf092743b09215fd7bf825e7063f803320025",
+       "bytes": 16644
+      },
+      {
+       "name": "armorkit/logo.py",
+       "sha256": "bf835a9e750da7afb9da8e76beceeea3263d80be0eb76b10ef91991f1fc28eae",
+       "bytes": 5896
+      }
+     ],
+     "files": [
+      {
+       "name": "pfg2_shol1000.mdl",
+       "sha256": "45a71411cb842f87f9035a9e52092d07c6411a57727ba8dae3662737ca51c0cd",
+       "bytes": 140948
+      },
+      {
+       "name": "pfg2_shor1000.mdl",
+       "sha256": "2cc4d11d64cbe011c922b91b430b78145aef3ded6469023730e5416c1c64a482",
+       "bytes": 140948
+      }
+     ]
     }
    ]
   },

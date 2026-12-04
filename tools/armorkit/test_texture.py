@@ -784,6 +784,8 @@ class ReliefTests(unittest.TestCase):
             texture.relief_at(np.zeros((6, 6, 3)), 4)  # does not come down evenly
         with self.assertRaises(ValueError):
             texture.read_tga(b'\x00' * 18)
+        clear = np.dstack([image, np.linspace(0, 1, 16).reshape(4, 4)])  # 32 bits: the alpha comes back with it
+        np.testing.assert_allclose(texture.read_tga(texture.tga(clear)), np.round(clear * 255) / 255, atol=1e-9)
 
 
 class ReliefShadeTests(unittest.TestCase):

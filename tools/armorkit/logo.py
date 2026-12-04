@@ -12,6 +12,10 @@ response sheets (user, 2026-11-17: the major corporations' logos are in the conc
 and Shiawase are on no sheet: they are cut from one image drawn in the sheets' header style (user, 2026-11-17:
 the rest of the major corporations' logos). Adding a logo replaces the strip (`publish.relogo`, the `logos`
 command); no part changes, and a cell once given keeps its number, since SR_NWN stores it.
+
+The pictures keep the dark ground they were cut with; the strip takes it out (`clear`), so the band shows round a
+logo and an unset wearer's badge shows nothing (user, 2026-12-04). A badge draws the strip's alpha only as a
+transparent node (`BADGE_LINES`): an opaque one drew every clear texel black (docs/armorkit/spikes.md, section 23).
 """
 from pathlib import Path
 
@@ -26,7 +30,10 @@ FILES = (MATERIAL + '.mtr', SHADER + '.shd', STRIP + '.tga')  # what `write` wri
 CELL = 128  # texels a side of one logo
 CELLS = (None, 'ares', 'renraku', 'saeder-krupp', 'wuxing', 'mitsuhama', 'aztechnology', 'evo', 'horizon', 'neonet', 'shiawase',
          'lone-star', None, None, None, None)  # the strip, cell by cell; None is blank
-BLANK = (0.09, 0.09, 0.1)
+GROUND = (14.0, 52.0)  # how far a texel stands from a picture's ground, in light or colour (0-255), from clear to whole
+# what a badge's node carries: a transparent node, drawn after the opaque ones with the strip's alpha. Without `alpha`
+# its depth is written before its colour, and a clear texel shows the background, not the part under it (spikes, 23)
+BADGE_LINES = ('  transparencyhint 1', '  alpha 0.99')
 PICTURES = Path(__file__).resolve().parent / 'logos'
 MATERIAL_TEXT = f'customshaderVS {SHADER}\ncustomshaderFS fslit\ntexture0 {STRIP}\nparameter float {PARAMETER} 0.0\n'
 # the stock `vslit` with one line more, which moves the badge's 0-1 texture coordinate into the chosen cell
@@ -45,16 +52,50 @@ def record():
     return {'material': MATERIAL, 'parameter': PARAMETER, 'strip': STRIP, 'cells': cells()}
 
 
+def clear(picture):
+    """A picture's 0-255 RGBA rows with its ground taken out: the median of its edge is the ground, and a texel is
+    clear as far as it stands no further than `GROUND` from it, in light or in colour. A half-clear edge has the
+    ground taken back out of its colour, so it leaves no dark fringe on a light band. A picture with alpha of its
+    own that clears something is kept as it is; one whose alpha is whole everywhere is cut out as an RGB one is.
+    Either way a clear texel takes the colour of the nearest whole one (`filled`)."""
+    if 'A' in picture.getbands() or 'transparency' in picture.info:  # RGBA, LA, or a palette with a clear entry
+        own = np.asarray(picture.convert('RGBA'), float)
+        if own[..., 3].min() < 255:
+            return filled(own)
+    rgb = np.asarray(picture.convert('RGB'), float)
+    ground = np.median(np.concatenate([rgb[0], rgb[-1], rgb[:, 0], rgb[:, -1]]), axis=0)
+    stand = np.maximum(rgb.mean(axis=2) - ground.mean(), 1.5 * (np.ptp(rgb, axis=2) - np.ptp(ground)))
+    alpha = np.clip((stand - GROUND[0]) / (GROUND[1] - GROUND[0]), 0.0, 1.0)
+    alpha = (alpha * alpha * (3 - 2 * alpha))[..., None]
+    colour = np.where(alpha > 0.02, (rgb - (1 - alpha) * ground) / np.maximum(alpha, 0.02), rgb)
+    return filled(np.concatenate([np.clip(colour, 0, 255), alpha * 255], axis=2))
+
+
+def filled(rgba):
+    """0-255 RGBA rows with every clear texel (alpha under 2% of whole) given the colour of the nearest texel at least
+    half whole, its alpha kept. The game filters and shrinks the strip by colour and alpha apart, so a clear texel's
+    colour still reaches the logo's edge, and the dark ground drew a dark ring round it and dimmed it from afar."""
+    from scipy import ndimage
+
+    rgba = np.array(rgba, float)
+    whole = rgba[..., 3] >= 127.5
+    if whole.any() and not whole.all():
+        _, (rows, columns) = ndimage.distance_transform_edt(~whole, return_indices=True)
+        clear = rgba[..., 3] < 0.02 * 255
+        rgba[clear, :3] = rgba[rows[clear], columns[clear], :3]
+    return rgba
+
+
 def strip(pictures=PICTURES):
-    """The strip as 0-1 RGB rows running down from the picture's top: every cell side by side, cell 0 first."""
-    row = np.empty((CELL, CELL * len(CELLS), 3))
-    row[:] = BLANK
+    """The strip as 0-1 RGBA rows running down from the picture's top: every cell side by side, cell 0 first. A
+    blank cell is clear."""
+    row = np.zeros((CELL, CELL * len(CELLS), 4))
     for index, name in enumerate(CELLS):
         if name is not None:
             require((Path(pictures) / (name + '.png')).is_file(), f'{name}: the strip names this logo and {Path(pictures).name}/{name}.png is not there')
-            picture = Image.open(Path(pictures) / (name + '.png')).convert('RGB')
+            picture = Image.open(Path(pictures) / (name + '.png'))
             require(picture.size == (CELL, CELL), f'{name}: a logo is {CELL} texels square')
-            row[:, index * CELL:(index + 1) * CELL] = np.asarray(picture, float) / 255
+            row[:, index * CELL:(index + 1) * CELL] = clear(picture) / 255
     return row
 
 
