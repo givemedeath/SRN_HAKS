@@ -46,6 +46,7 @@
       "tools/armorkit/export.py",
       "tools/armorkit/measure.py",
       "tools/armorkit/publish.py",
+      "tools/armorkit/recentre.py",
       "tools/armorkit/reduce.py",
       "tools/armorkit/refit.py",
       "tools/armorkit/registry.py",
@@ -171,7 +172,9 @@
       "tools/armorkit/export.py",
       "tools/armorkit/logo.py",
       "tools/armorkit/measure.py",
+      "tools/armorkit/recentre.py",
       "tools/armorkit/registry.py",
+      "tools/armorkit/seams.py",
       "tools/armorkit/texture.py",
       "tools/headkit/__init__.py",
       "tools/headkit/native_reader.py"
@@ -195,6 +198,13 @@
       "tools/headkit/__init__.py",
       "tools/headkit/native_reader.py",
       "tools/shared_tools.py"
+    ],
+    "tools/armorkit/recentre.py": [
+      "tools/armorkit/export.py",
+      "tools/armorkit/measure.py",
+      "tools/armorkit/publish.py",
+      "tools/armorkit/registry.py",
+      "tools/armorkit/seams.py"
     ],
     "tools/armorkit/reduce.py": [
       "tools/armorkit/registry.py"
@@ -400,6 +410,12 @@
       "tools/armorkit/test_registry.py",
       "tools/armorkit/test_tables.py",
       "tools/armorkit/texture.py"
+    ],
+    "tools/armorkit/test_recentre.py": [
+      "tools/armorkit/bake.py",
+      "tools/armorkit/recentre.py",
+      "tools/armorkit/test_repose.py",
+      "tools/armorkit/test_split.py"
     ],
     "tools/armorkit/test_reduce.py": [
       "tools/armorkit/reduce.py",
@@ -7238,6 +7254,7 @@
     "tools/armorkit/test_measure.py",
     "tools/armorkit/test_poses.py",
     "tools/armorkit/test_publish.py",
+    "tools/armorkit/test_recentre.py",
     "tools/armorkit/test_reduce.py",
     "tools/armorkit/test_reference.py",
     "tools/armorkit/test_refit.py",

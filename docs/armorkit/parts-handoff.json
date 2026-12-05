@@ -4228,8 +4228,13 @@
     },
     {
      "name": "armorkit/prints.py",
-     "sha256": "d7cfacde20c0e521f8664d379378c6909bfdf855a8e14faa94ff90b0027cd773",
-     "bytes": 23397
+     "sha256": "1cafeef914775941f8898f545ccb571d97316044683baa8849aefe9984417358",
+     "bytes": 31473
+    },
+    {
+     "name": "armorkit/recentre.py",
+     "sha256": "128a737c8aafd5a67577dfacb30706245a4a7036160161f0c93f54937cabba8c",
+     "bytes": 21630
     }
    ],
    "resources": [
@@ -4320,7 +4325,7 @@
     },
     {
      "name": "pfh0_chest6020.mdl",
-     "sha256": "67d25268451258ea8d87a6457a4a5f5d1e42d08ee53193fdec2238175f799180",
+     "sha256": "6e506bb03edf3f55f465532aaa8b9849764475c7601ff3dbb6ac2b03cf01f65d",
      "bytes": 667554
     },
     {
@@ -4831,6 +4836,177 @@
        "bytes": 667554
       }
      ]
+    },
+    {
+     "date": "2026-12-04",
+     "reason": "moved back onto the body's midline (recentre): the vest sat 1.7 to 3 cm toward her left, held at the waist and shoulders, and given the print again (user, 2026-12-04)",
+     "bake": {
+      "sha256": "4aab806bee2c3888fa563e30cd0232b3e3fcff56913eef71bd3da662cac995c9",
+      "materials": [
+       {
+        "name": "fabric",
+        "kind": "cloth",
+        "channels": [
+         "cloth1",
+         "cloth2"
+        ],
+        "colour": [
+         86,
+         85,
+         85
+        ],
+        "lit": 176.4,
+        "suggested": [
+         38,
+         48,
+         72
+        ]
+       },
+       {
+        "name": "gear",
+        "kind": "leather",
+        "channels": [
+         "leather1",
+         "leather2"
+        ],
+        "colour": [
+         120,
+         98,
+         74
+        ],
+        "lit": 181.7,
+        "suggested": [
+         46,
+         42,
+         38
+        ]
+       },
+       {
+        "name": "plates",
+        "kind": "metal",
+        "channels": [
+         "metal1",
+         "metal2"
+        ],
+        "colour": [
+         85,
+         118,
+         159
+        ],
+        "lit": 170.3,
+        "suggested": [
+         52,
+         56,
+         62
+        ]
+       }
+      ],
+      "triangles": 39812
+     },
+     "records": [
+      {
+       "name": "corpsec-pilot/trial-ledger.json",
+       "sha256": "4c36453c3a3bae120fe77a150db69f347eda6b4389a7c20c3a435a16630d62a9",
+       "bytes": 2330
+      },
+      {
+       "name": "geometry-1/record.json",
+       "sha256": "3b8ed81d8130b73a9bbdeb4f58749424ebfdff21ef0f251052d634e045381f80",
+       "bytes": 1470
+      },
+      {
+       "name": "appearance-1/record.json",
+       "sha256": "6fe008f9faa9b8bd3ccd6e0c3fc08730f8c8b0be65c2078ea62acefee780d859",
+       "bytes": 1993
+      },
+      {
+       "name": "export-1/record.json",
+       "sha256": "f03868ee3fb64709c20be516588c0290d388a27c699835bb37f6562acbb9c7c0",
+       "bytes": 671
+      },
+      {
+       "name": "geometry-1/record.json",
+       "sha256": "64b64ee8eb2e3a1dc5ed73f72b9340935aa26ab447e6952ca30ced79f03dc3e7",
+       "bytes": 1463
+      },
+      {
+       "name": "appearance-1/record.json",
+       "sha256": "510ce65451a1a528023525af3851d8b80b0bcc1c66a9fc69edf6752aee6f5b1c",
+       "bytes": 1985
+      },
+      {
+       "name": "export-3/record.json",
+       "sha256": "d2299bb5a779325b8b0acaca78bc81f0f0f1cb82794c17f2f6d19aa318b044d9",
+       "bytes": 668
+      },
+      {
+       "name": "facility-20/pfh0-refit-s1.json",
+       "sha256": "646d5d1cd4cf292af5845110805a4c15a12f1d659488d69bdba18ead6c3e8ff7",
+       "bytes": 975
+      },
+      {
+       "name": "facility-20/pfh0-combined-s1-combine.json",
+       "sha256": "c640e6ff9b321e1f40604fb576e0f1fa7fd0b5549aab13bfc7619a28f503ccc8",
+       "bytes": 1515
+      },
+      {
+       "name": "facility-20/pfh2-refit-s1-route.json",
+       "sha256": "de3846479ad761a4c83c0cdb4feb0f31811768b6505a7ab9122017f2e6c7d633",
+       "bytes": 910
+      },
+      {
+       "name": "facility-20/pfd0-refit-s1-route.json",
+       "sha256": "b950da384d1ee6af561309fc32fe76962a72c5056bfcfd9c2052c58ea6cb5e42",
+       "bytes": 1062
+      },
+      {
+       "name": "facility-20/pfd2-refit-s1-route.json",
+       "sha256": "2e98a1b89b61ac6c5cefbe3b5bcaaf72f4ccc2e039487f3b7f52155ff6ee088b",
+       "bytes": 1026
+      },
+      {
+       "name": "facility-20/pfe0-refit-s1-route.json",
+       "sha256": "97036fb72d189c161df402d4423b4708e24e64581559f39a520cbe74dfbc85f7",
+       "bytes": 961
+      },
+      {
+       "name": "facility-20/pfe2-refit-s1-route.json",
+       "sha256": "3196855c1dbcdb57ada99e26fb434ca7a17d78f0195de506d58aae0758b3a805",
+       "bytes": 941
+      },
+      {
+       "name": "facility-20/pfo0-refit-s1-route.json",
+       "sha256": "747b883f443e18f642d5ee788f174c781d4b072a486655346a861eee501049dc",
+       "bytes": 981
+      },
+      {
+       "name": "facility-20/pfo2-refit-s1-route.json",
+       "sha256": "a7aae194bcf29bce9833a692ac2c96b252bedb1a198335abf0ba9d0847851f91",
+       "bytes": 995
+      },
+      {
+       "name": "facility-20/pfg0-refit-s1-route.json",
+       "sha256": "6bcbaf58626c6dac1d4bfd054c333fa1fa342d07058b1533c3b52391fd9835ab",
+       "bytes": 1017
+      },
+      {
+       "name": "facility-20/pfg2-refit-s1-route.json",
+       "sha256": "3b23b0f69310345eee7eb9807476dc0e08a09192f0f633f4dd41487d4543b2b2",
+       "bytes": 1011
+      },
+      {
+       "name": "armorkit/prints.py",
+       "sha256": "d7cfacde20c0e521f8664d379378c6909bfdf855a8e14faa94ff90b0027cd773",
+       "bytes": 23397
+      }
+     ],
+     "files": [
+      {
+       "name": "pfh0_chest6020.mdl",
+       "sha256": "67d25268451258ea8d87a6457a4a5f5d1e42d08ee53193fdec2238175f799180",
+       "bytes": 667554
+      }
+     ]
     }
    ]
   },
@@ -4999,8 +5175,13 @@
     },
     {
      "name": "armorkit/prints.py",
-     "sha256": "d7cfacde20c0e521f8664d379378c6909bfdf855a8e14faa94ff90b0027cd773",
-     "bytes": 23397
+     "sha256": "1cafeef914775941f8898f545ccb571d97316044683baa8849aefe9984417358",
+     "bytes": 31473
+    },
+    {
+     "name": "armorkit/recentre.py",
+     "sha256": "128a737c8aafd5a67577dfacb30706245a4a7036160161f0c93f54937cabba8c",
+     "bytes": 21630
     }
    ],
    "resources": [
@@ -5036,7 +5217,7 @@
     },
     {
      "name": "pfh2_chest6020.mdl",
-     "sha256": "ea10c3107ac412715ad7d95fba6f41b10fdd01299b371a4659f2a32626cc59d0",
+     "sha256": "c618fde0f8d7cd4b3e9faec360c1fb6abe4bf8fd59ea448bf6d5529e2ae2dd04",
      "bytes": 667230
     },
     {
@@ -5534,6 +5715,177 @@
       {
        "name": "pfh2_chest6020.mdl",
        "sha256": "705ec479b614b716807e9aa1c95269f1aa359073a41556244722150614e292b0",
+       "bytes": 667230
+      }
+     ]
+    },
+    {
+     "date": "2026-12-04",
+     "reason": "moved back onto the body's midline (recentre): the vest sat 1.7 to 3 cm toward her left, held at the waist and shoulders, and given the print again (user, 2026-12-04)",
+     "bake": {
+      "sha256": "6088e61b7a7db1e06494bb1ebf4d9d7ba20204755808d3d901b49c4408b55b3d",
+      "materials": [
+       {
+        "name": "fabric",
+        "kind": "cloth",
+        "channels": [
+         "cloth1",
+         "cloth2"
+        ],
+        "colour": [
+         86,
+         85,
+         85
+        ],
+        "lit": 176.4,
+        "suggested": [
+         38,
+         48,
+         72
+        ]
+       },
+       {
+        "name": "gear",
+        "kind": "leather",
+        "channels": [
+         "leather1",
+         "leather2"
+        ],
+        "colour": [
+         120,
+         98,
+         74
+        ],
+        "lit": 181.7,
+        "suggested": [
+         46,
+         42,
+         38
+        ]
+       },
+       {
+        "name": "plates",
+        "kind": "metal",
+        "channels": [
+         "metal1",
+         "metal2"
+        ],
+        "colour": [
+         85,
+         118,
+         159
+        ],
+        "lit": 170.3,
+        "suggested": [
+         52,
+         56,
+         62
+        ]
+       }
+      ],
+      "triangles": 39805
+     },
+     "records": [
+      {
+       "name": "corpsec-pilot/trial-ledger.json",
+       "sha256": "4c36453c3a3bae120fe77a150db69f347eda6b4389a7c20c3a435a16630d62a9",
+       "bytes": 2330
+      },
+      {
+       "name": "geometry-1/record.json",
+       "sha256": "3b8ed81d8130b73a9bbdeb4f58749424ebfdff21ef0f251052d634e045381f80",
+       "bytes": 1470
+      },
+      {
+       "name": "appearance-1/record.json",
+       "sha256": "6fe008f9faa9b8bd3ccd6e0c3fc08730f8c8b0be65c2078ea62acefee780d859",
+       "bytes": 1993
+      },
+      {
+       "name": "export-1/record.json",
+       "sha256": "f03868ee3fb64709c20be516588c0290d388a27c699835bb37f6562acbb9c7c0",
+       "bytes": 671
+      },
+      {
+       "name": "geometry-1/record.json",
+       "sha256": "64b64ee8eb2e3a1dc5ed73f72b9340935aa26ab447e6952ca30ced79f03dc3e7",
+       "bytes": 1463
+      },
+      {
+       "name": "appearance-1/record.json",
+       "sha256": "510ce65451a1a528023525af3851d8b80b0bcc1c66a9fc69edf6752aee6f5b1c",
+       "bytes": 1985
+      },
+      {
+       "name": "export-3/record.json",
+       "sha256": "d2299bb5a779325b8b0acaca78bc81f0f0f1cb82794c17f2f6d19aa318b044d9",
+       "bytes": 668
+      },
+      {
+       "name": "facility-20/pfh0-refit-s1.json",
+       "sha256": "646d5d1cd4cf292af5845110805a4c15a12f1d659488d69bdba18ead6c3e8ff7",
+       "bytes": 975
+      },
+      {
+       "name": "facility-20/pfh0-combined-s1-combine.json",
+       "sha256": "c640e6ff9b321e1f40604fb576e0f1fa7fd0b5549aab13bfc7619a28f503ccc8",
+       "bytes": 1515
+      },
+      {
+       "name": "facility-20/pfh2-refit-s1-route.json",
+       "sha256": "de3846479ad761a4c83c0cdb4feb0f31811768b6505a7ab9122017f2e6c7d633",
+       "bytes": 910
+      },
+      {
+       "name": "facility-20/pfd0-refit-s1-route.json",
+       "sha256": "b950da384d1ee6af561309fc32fe76962a72c5056bfcfd9c2052c58ea6cb5e42",
+       "bytes": 1062
+      },
+      {
+       "name": "facility-20/pfd2-refit-s1-route.json",
+       "sha256": "2e98a1b89b61ac6c5cefbe3b5bcaaf72f4ccc2e039487f3b7f52155ff6ee088b",
+       "bytes": 1026
+      },
+      {
+       "name": "facility-20/pfe0-refit-s1-route.json",
+       "sha256": "97036fb72d189c161df402d4423b4708e24e64581559f39a520cbe74dfbc85f7",
+       "bytes": 961
+      },
+      {
+       "name": "facility-20/pfe2-refit-s1-route.json",
+       "sha256": "3196855c1dbcdb57ada99e26fb434ca7a17d78f0195de506d58aae0758b3a805",
+       "bytes": 941
+      },
+      {
+       "name": "facility-20/pfo0-refit-s1-route.json",
+       "sha256": "747b883f443e18f642d5ee788f174c781d4b072a486655346a861eee501049dc",
+       "bytes": 981
+      },
+      {
+       "name": "facility-20/pfo2-refit-s1-route.json",
+       "sha256": "a7aae194bcf29bce9833a692ac2c96b252bedb1a198335abf0ba9d0847851f91",
+       "bytes": 995
+      },
+      {
+       "name": "facility-20/pfg0-refit-s1-route.json",
+       "sha256": "6bcbaf58626c6dac1d4bfd054c333fa1fa342d07058b1533c3b52391fd9835ab",
+       "bytes": 1017
+      },
+      {
+       "name": "facility-20/pfg2-refit-s1-route.json",
+       "sha256": "3b23b0f69310345eee7eb9807476dc0e08a09192f0f633f4dd41487d4543b2b2",
+       "bytes": 1011
+      },
+      {
+       "name": "armorkit/prints.py",
+       "sha256": "d7cfacde20c0e521f8664d379378c6909bfdf855a8e14faa94ff90b0027cd773",
+       "bytes": 23397
+      }
+     ],
+     "files": [
+      {
+       "name": "pfh2_chest6020.mdl",
+       "sha256": "ea10c3107ac412715ad7d95fba6f41b10fdd01299b371a4659f2a32626cc59d0",
        "bytes": 667230
       }
      ]
@@ -6967,8 +7319,13 @@
     },
     {
      "name": "armorkit/prints.py",
-     "sha256": "d7cfacde20c0e521f8664d379378c6909bfdf855a8e14faa94ff90b0027cd773",
-     "bytes": 23397
+     "sha256": "1cafeef914775941f8898f545ccb571d97316044683baa8849aefe9984417358",
+     "bytes": 31473
+    },
+    {
+     "name": "armorkit/recentre.py",
+     "sha256": "128a737c8aafd5a67577dfacb30706245a4a7036160161f0c93f54937cabba8c",
+     "bytes": 21630
     }
    ],
    "resources": [
@@ -7019,7 +7376,7 @@
     },
     {
      "name": "pfd0_chest6020.mdl",
-     "sha256": "d8a647ad14e0aeb2e5cd2c82ca1b89d2116f3e060822565135a5fe8a897af488",
+     "sha256": "fae0458e8dfbaa453dd6d8e6e7cc20f124464038fb6ee1dcfb39b8d4ccc63a3f",
      "bytes": 667450
     },
     {
@@ -7520,6 +7877,177 @@
        "bytes": 667450
       }
      ]
+    },
+    {
+     "date": "2026-12-04",
+     "reason": "moved back onto the body's midline (recentre): the vest sat 1.7 to 3 cm toward her left, held at the waist and shoulders, and given the print again (user, 2026-12-04)",
+     "bake": {
+      "sha256": "35a2a1acd3b74d5d65deeed47831ff000ae531a1f06a98f70fa5de62f0f10e98",
+      "materials": [
+       {
+        "name": "fabric",
+        "kind": "cloth",
+        "channels": [
+         "cloth1",
+         "cloth2"
+        ],
+        "colour": [
+         86,
+         85,
+         85
+        ],
+        "lit": 176.4,
+        "suggested": [
+         38,
+         48,
+         72
+        ]
+       },
+       {
+        "name": "gear",
+        "kind": "leather",
+        "channels": [
+         "leather1",
+         "leather2"
+        ],
+        "colour": [
+         120,
+         98,
+         74
+        ],
+        "lit": 181.7,
+        "suggested": [
+         46,
+         42,
+         38
+        ]
+       },
+       {
+        "name": "plates",
+        "kind": "metal",
+        "channels": [
+         "metal1",
+         "metal2"
+        ],
+        "colour": [
+         85,
+         118,
+         159
+        ],
+        "lit": 170.3,
+        "suggested": [
+         52,
+         56,
+         62
+        ]
+       }
+      ],
+      "triangles": 39865
+     },
+     "records": [
+      {
+       "name": "corpsec-pilot/trial-ledger.json",
+       "sha256": "4c36453c3a3bae120fe77a150db69f347eda6b4389a7c20c3a435a16630d62a9",
+       "bytes": 2330
+      },
+      {
+       "name": "geometry-1/record.json",
+       "sha256": "3b8ed81d8130b73a9bbdeb4f58749424ebfdff21ef0f251052d634e045381f80",
+       "bytes": 1470
+      },
+      {
+       "name": "appearance-1/record.json",
+       "sha256": "6fe008f9faa9b8bd3ccd6e0c3fc08730f8c8b0be65c2078ea62acefee780d859",
+       "bytes": 1993
+      },
+      {
+       "name": "export-1/record.json",
+       "sha256": "f03868ee3fb64709c20be516588c0290d388a27c699835bb37f6562acbb9c7c0",
+       "bytes": 671
+      },
+      {
+       "name": "geometry-1/record.json",
+       "sha256": "64b64ee8eb2e3a1dc5ed73f72b9340935aa26ab447e6952ca30ced79f03dc3e7",
+       "bytes": 1463
+      },
+      {
+       "name": "appearance-1/record.json",
+       "sha256": "510ce65451a1a528023525af3851d8b80b0bcc1c66a9fc69edf6752aee6f5b1c",
+       "bytes": 1985
+      },
+      {
+       "name": "export-3/record.json",
+       "sha256": "d2299bb5a779325b8b0acaca78bc81f0f0f1cb82794c17f2f6d19aa318b044d9",
+       "bytes": 668
+      },
+      {
+       "name": "facility-20/pfh0-refit-s1.json",
+       "sha256": "646d5d1cd4cf292af5845110805a4c15a12f1d659488d69bdba18ead6c3e8ff7",
+       "bytes": 975
+      },
+      {
+       "name": "facility-20/pfh0-combined-s1-combine.json",
+       "sha256": "c640e6ff9b321e1f40604fb576e0f1fa7fd0b5549aab13bfc7619a28f503ccc8",
+       "bytes": 1515
+      },
+      {
+       "name": "facility-20/pfh2-refit-s1-route.json",
+       "sha256": "de3846479ad761a4c83c0cdb4feb0f31811768b6505a7ab9122017f2e6c7d633",
+       "bytes": 910
+      },
+      {
+       "name": "facility-20/pfd0-refit-s1-route.json",
+       "sha256": "b950da384d1ee6af561309fc32fe76962a72c5056bfcfd9c2052c58ea6cb5e42",
+       "bytes": 1062
+      },
+      {
+       "name": "facility-20/pfd2-refit-s1-route.json",
+       "sha256": "2e98a1b89b61ac6c5cefbe3b5bcaaf72f4ccc2e039487f3b7f52155ff6ee088b",
+       "bytes": 1026
+      },
+      {
+       "name": "facility-20/pfe0-refit-s1-route.json",
+       "sha256": "97036fb72d189c161df402d4423b4708e24e64581559f39a520cbe74dfbc85f7",
+       "bytes": 961
+      },
+      {
+       "name": "facility-20/pfe2-refit-s1-route.json",
+       "sha256": "3196855c1dbcdb57ada99e26fb434ca7a17d78f0195de506d58aae0758b3a805",
+       "bytes": 941
+      },
+      {
+       "name": "facility-20/pfo0-refit-s1-route.json",
+       "sha256": "747b883f443e18f642d5ee788f174c781d4b072a486655346a861eee501049dc",
+       "bytes": 981
+      },
+      {
+       "name": "facility-20/pfo2-refit-s1-route.json",
+       "sha256": "a7aae194bcf29bce9833a692ac2c96b252bedb1a198335abf0ba9d0847851f91",
+       "bytes": 995
+      },
+      {
+       "name": "facility-20/pfg0-refit-s1-route.json",
+       "sha256": "6bcbaf58626c6dac1d4bfd054c333fa1fa342d07058b1533c3b52391fd9835ab",
+       "bytes": 1017
+      },
+      {
+       "name": "facility-20/pfg2-refit-s1-route.json",
+       "sha256": "3b23b0f69310345eee7eb9807476dc0e08a09192f0f633f4dd41487d4543b2b2",
+       "bytes": 1011
+      },
+      {
+       "name": "armorkit/prints.py",
+       "sha256": "d7cfacde20c0e521f8664d379378c6909bfdf855a8e14faa94ff90b0027cd773",
+       "bytes": 23397
+      }
+     ],
+     "files": [
+      {
+       "name": "pfd0_chest6020.mdl",
+       "sha256": "d8a647ad14e0aeb2e5cd2c82ca1b89d2116f3e060822565135a5fe8a897af488",
+       "bytes": 667450
+      }
+     ]
     }
    ]
   },
@@ -7688,8 +8216,13 @@
     },
     {
      "name": "armorkit/prints.py",
-     "sha256": "d7cfacde20c0e521f8664d379378c6909bfdf855a8e14faa94ff90b0027cd773",
-     "bytes": 23397
+     "sha256": "1cafeef914775941f8898f545ccb571d97316044683baa8849aefe9984417358",
+     "bytes": 31473
+    },
+    {
+     "name": "armorkit/recentre.py",
+     "sha256": "128a737c8aafd5a67577dfacb30706245a4a7036160161f0c93f54937cabba8c",
+     "bytes": 21630
     }
    ],
    "resources": [
@@ -7730,7 +8263,7 @@
     },
     {
      "name": "pfd2_chest6020.mdl",
-     "sha256": "4ca12d855b11498ea1ae168b19372af82a1a05583fd8d4d15f4c8682cfa176db",
+     "sha256": "c1baad2dcb35cd417be402fcf830bf37e43a67b3f31ab43e676d32a81a6023a5",
      "bytes": 667134
     },
     {
@@ -8228,6 +8761,177 @@
       {
        "name": "pfd2_chest6020.mdl",
        "sha256": "1ecacb599b01564acda772546bdaff0eb0ea964fa4ea4739c36549f68b057313",
+       "bytes": 667134
+      }
+     ]
+    },
+    {
+     "date": "2026-12-04",
+     "reason": "moved back onto the body's midline (recentre): the vest sat 1.7 to 3 cm toward her left, held at the waist and shoulders, and given the print again (user, 2026-12-04)",
+     "bake": {
+      "sha256": "aee06421198dd9ebbb3a839572db13637abac5bd5a5d5baee4d508455ca4b287",
+      "materials": [
+       {
+        "name": "fabric",
+        "kind": "cloth",
+        "channels": [
+         "cloth1",
+         "cloth2"
+        ],
+        "colour": [
+         86,
+         85,
+         85
+        ],
+        "lit": 176.4,
+        "suggested": [
+         38,
+         48,
+         72
+        ]
+       },
+       {
+        "name": "gear",
+        "kind": "leather",
+        "channels": [
+         "leather1",
+         "leather2"
+        ],
+        "colour": [
+         120,
+         98,
+         74
+        ],
+        "lit": 181.7,
+        "suggested": [
+         46,
+         42,
+         38
+        ]
+       },
+       {
+        "name": "plates",
+        "kind": "metal",
+        "channels": [
+         "metal1",
+         "metal2"
+        ],
+        "colour": [
+         85,
+         118,
+         159
+        ],
+        "lit": 170.3,
+        "suggested": [
+         52,
+         56,
+         62
+        ]
+       }
+      ],
+      "triangles": 39864
+     },
+     "records": [
+      {
+       "name": "corpsec-pilot/trial-ledger.json",
+       "sha256": "4c36453c3a3bae120fe77a150db69f347eda6b4389a7c20c3a435a16630d62a9",
+       "bytes": 2330
+      },
+      {
+       "name": "geometry-1/record.json",
+       "sha256": "3b8ed81d8130b73a9bbdeb4f58749424ebfdff21ef0f251052d634e045381f80",
+       "bytes": 1470
+      },
+      {
+       "name": "appearance-1/record.json",
+       "sha256": "6fe008f9faa9b8bd3ccd6e0c3fc08730f8c8b0be65c2078ea62acefee780d859",
+       "bytes": 1993
+      },
+      {
+       "name": "export-1/record.json",
+       "sha256": "f03868ee3fb64709c20be516588c0290d388a27c699835bb37f6562acbb9c7c0",
+       "bytes": 671
+      },
+      {
+       "name": "geometry-1/record.json",
+       "sha256": "64b64ee8eb2e3a1dc5ed73f72b9340935aa26ab447e6952ca30ced79f03dc3e7",
+       "bytes": 1463
+      },
+      {
+       "name": "appearance-1/record.json",
+       "sha256": "510ce65451a1a528023525af3851d8b80b0bcc1c66a9fc69edf6752aee6f5b1c",
+       "bytes": 1985
+      },
+      {
+       "name": "export-3/record.json",
+       "sha256": "d2299bb5a779325b8b0acaca78bc81f0f0f1cb82794c17f2f6d19aa318b044d9",
+       "bytes": 668
+      },
+      {
+       "name": "facility-20/pfh0-refit-s1.json",
+       "sha256": "646d5d1cd4cf292af5845110805a4c15a12f1d659488d69bdba18ead6c3e8ff7",
+       "bytes": 975
+      },
+      {
+       "name": "facility-20/pfh0-combined-s1-combine.json",
+       "sha256": "c640e6ff9b321e1f40604fb576e0f1fa7fd0b5549aab13bfc7619a28f503ccc8",
+       "bytes": 1515
+      },
+      {
+       "name": "facility-20/pfh2-refit-s1-route.json",
+       "sha256": "de3846479ad761a4c83c0cdb4feb0f31811768b6505a7ab9122017f2e6c7d633",
+       "bytes": 910
+      },
+      {
+       "name": "facility-20/pfd0-refit-s1-route.json",
+       "sha256": "b950da384d1ee6af561309fc32fe76962a72c5056bfcfd9c2052c58ea6cb5e42",
+       "bytes": 1062
+      },
+      {
+       "name": "facility-20/pfd2-refit-s1-route.json",
+       "sha256": "2e98a1b89b61ac6c5cefbe3b5bcaaf72f4ccc2e039487f3b7f52155ff6ee088b",
+       "bytes": 1026
+      },
+      {
+       "name": "facility-20/pfe0-refit-s1-route.json",
+       "sha256": "97036fb72d189c161df402d4423b4708e24e64581559f39a520cbe74dfbc85f7",
+       "bytes": 961
+      },
+      {
+       "name": "facility-20/pfe2-refit-s1-route.json",
+       "sha256": "3196855c1dbcdb57ada99e26fb434ca7a17d78f0195de506d58aae0758b3a805",
+       "bytes": 941
+      },
+      {
+       "name": "facility-20/pfo0-refit-s1-route.json",
+       "sha256": "747b883f443e18f642d5ee788f174c781d4b072a486655346a861eee501049dc",
+       "bytes": 981
+      },
+      {
+       "name": "facility-20/pfo2-refit-s1-route.json",
+       "sha256": "a7aae194bcf29bce9833a692ac2c96b252bedb1a198335abf0ba9d0847851f91",
+       "bytes": 995
+      },
+      {
+       "name": "facility-20/pfg0-refit-s1-route.json",
+       "sha256": "6bcbaf58626c6dac1d4bfd054c333fa1fa342d07058b1533c3b52391fd9835ab",
+       "bytes": 1017
+      },
+      {
+       "name": "facility-20/pfg2-refit-s1-route.json",
+       "sha256": "3b23b0f69310345eee7eb9807476dc0e08a09192f0f633f4dd41487d4543b2b2",
+       "bytes": 1011
+      },
+      {
+       "name": "armorkit/prints.py",
+       "sha256": "d7cfacde20c0e521f8664d379378c6909bfdf855a8e14faa94ff90b0027cd773",
+       "bytes": 23397
+      }
+     ],
+     "files": [
+      {
+       "name": "pfd2_chest6020.mdl",
+       "sha256": "4ca12d855b11498ea1ae168b19372af82a1a05583fd8d4d15f4c8682cfa176db",
        "bytes": 667134
       }
      ]
@@ -9661,8 +10365,13 @@
     },
     {
      "name": "armorkit/prints.py",
-     "sha256": "d7cfacde20c0e521f8664d379378c6909bfdf855a8e14faa94ff90b0027cd773",
-     "bytes": 23397
+     "sha256": "1cafeef914775941f8898f545ccb571d97316044683baa8849aefe9984417358",
+     "bytes": 31473
+    },
+    {
+     "name": "armorkit/recentre.py",
+     "sha256": "128a737c8aafd5a67577dfacb30706245a4a7036160161f0c93f54937cabba8c",
+     "bytes": 21630
     }
    ],
    "resources": [
@@ -9698,7 +10407,7 @@
     },
     {
      "name": "pfe0_chest6020.mdl",
-     "sha256": "e397bfc837bf6520cdfa4c8a9149b402e7238bf3a1cd2b7577677c77e0bb4b97",
+     "sha256": "25f02b8422f0f33160cfd4f50907007eb642a649662767660d6a92802e2200dc",
      "bytes": 667402
     },
     {
@@ -10199,6 +10908,177 @@
        "bytes": 667402
       }
      ]
+    },
+    {
+     "date": "2026-12-04",
+     "reason": "moved back onto the body's midline (recentre): the vest sat 1.7 to 3 cm toward her left, held at the waist and shoulders, and given the print again (user, 2026-12-04)",
+     "bake": {
+      "sha256": "e58e9d6e85e112a7e8a0254536e30862f3c9484f1563b78b129e9a07d7a6c6a1",
+      "materials": [
+       {
+        "name": "fabric",
+        "kind": "cloth",
+        "channels": [
+         "cloth1",
+         "cloth2"
+        ],
+        "colour": [
+         86,
+         85,
+         85
+        ],
+        "lit": 176.4,
+        "suggested": [
+         38,
+         48,
+         72
+        ]
+       },
+       {
+        "name": "gear",
+        "kind": "leather",
+        "channels": [
+         "leather1",
+         "leather2"
+        ],
+        "colour": [
+         120,
+         98,
+         74
+        ],
+        "lit": 181.7,
+        "suggested": [
+         46,
+         42,
+         38
+        ]
+       },
+       {
+        "name": "plates",
+        "kind": "metal",
+        "channels": [
+         "metal1",
+         "metal2"
+        ],
+        "colour": [
+         85,
+         118,
+         159
+        ],
+        "lit": 170.3,
+        "suggested": [
+         52,
+         56,
+         62
+        ]
+       }
+      ],
+      "triangles": 39794
+     },
+     "records": [
+      {
+       "name": "corpsec-pilot/trial-ledger.json",
+       "sha256": "4c36453c3a3bae120fe77a150db69f347eda6b4389a7c20c3a435a16630d62a9",
+       "bytes": 2330
+      },
+      {
+       "name": "geometry-1/record.json",
+       "sha256": "3b8ed81d8130b73a9bbdeb4f58749424ebfdff21ef0f251052d634e045381f80",
+       "bytes": 1470
+      },
+      {
+       "name": "appearance-1/record.json",
+       "sha256": "6fe008f9faa9b8bd3ccd6e0c3fc08730f8c8b0be65c2078ea62acefee780d859",
+       "bytes": 1993
+      },
+      {
+       "name": "export-1/record.json",
+       "sha256": "f03868ee3fb64709c20be516588c0290d388a27c699835bb37f6562acbb9c7c0",
+       "bytes": 671
+      },
+      {
+       "name": "geometry-1/record.json",
+       "sha256": "64b64ee8eb2e3a1dc5ed73f72b9340935aa26ab447e6952ca30ced79f03dc3e7",
+       "bytes": 1463
+      },
+      {
+       "name": "appearance-1/record.json",
+       "sha256": "510ce65451a1a528023525af3851d8b80b0bcc1c66a9fc69edf6752aee6f5b1c",
+       "bytes": 1985
+      },
+      {
+       "name": "export-3/record.json",
+       "sha256": "d2299bb5a779325b8b0acaca78bc81f0f0f1cb82794c17f2f6d19aa318b044d9",
+       "bytes": 668
+      },
+      {
+       "name": "facility-20/pfh0-refit-s1.json",
+       "sha256": "646d5d1cd4cf292af5845110805a4c15a12f1d659488d69bdba18ead6c3e8ff7",
+       "bytes": 975
+      },
+      {
+       "name": "facility-20/pfh0-combined-s1-combine.json",
+       "sha256": "c640e6ff9b321e1f40604fb576e0f1fa7fd0b5549aab13bfc7619a28f503ccc8",
+       "bytes": 1515
+      },
+      {
+       "name": "facility-20/pfh2-refit-s1-route.json",
+       "sha256": "de3846479ad761a4c83c0cdb4feb0f31811768b6505a7ab9122017f2e6c7d633",
+       "bytes": 910
+      },
+      {
+       "name": "facility-20/pfd0-refit-s1-route.json",
+       "sha256": "b950da384d1ee6af561309fc32fe76962a72c5056bfcfd9c2052c58ea6cb5e42",
+       "bytes": 1062
+      },
+      {
+       "name": "facility-20/pfd2-refit-s1-route.json",
+       "sha256": "2e98a1b89b61ac6c5cefbe3b5bcaaf72f4ccc2e039487f3b7f52155ff6ee088b",
+       "bytes": 1026
+      },
+      {
+       "name": "facility-20/pfe0-refit-s1-route.json",
+       "sha256": "97036fb72d189c161df402d4423b4708e24e64581559f39a520cbe74dfbc85f7",
+       "bytes": 961
+      },
+      {
+       "name": "facility-20/pfe2-refit-s1-route.json",
+       "sha256": "3196855c1dbcdb57ada99e26fb434ca7a17d78f0195de506d58aae0758b3a805",
+       "bytes": 941
+      },
+      {
+       "name": "facility-20/pfo0-refit-s1-route.json",
+       "sha256": "747b883f443e18f642d5ee788f174c781d4b072a486655346a861eee501049dc",
+       "bytes": 981
+      },
+      {
+       "name": "facility-20/pfo2-refit-s1-route.json",
+       "sha256": "a7aae194bcf29bce9833a692ac2c96b252bedb1a198335abf0ba9d0847851f91",
+       "bytes": 995
+      },
+      {
+       "name": "facility-20/pfg0-refit-s1-route.json",
+       "sha256": "6bcbaf58626c6dac1d4bfd054c333fa1fa342d07058b1533c3b52391fd9835ab",
+       "bytes": 1017
+      },
+      {
+       "name": "facility-20/pfg2-refit-s1-route.json",
+       "sha256": "3b23b0f69310345eee7eb9807476dc0e08a09192f0f633f4dd41487d4543b2b2",
+       "bytes": 1011
+      },
+      {
+       "name": "armorkit/prints.py",
+       "sha256": "d7cfacde20c0e521f8664d379378c6909bfdf855a8e14faa94ff90b0027cd773",
+       "bytes": 23397
+      }
+     ],
+     "files": [
+      {
+       "name": "pfe0_chest6020.mdl",
+       "sha256": "e397bfc837bf6520cdfa4c8a9149b402e7238bf3a1cd2b7577677c77e0bb4b97",
+       "bytes": 667402
+      }
+     ]
     }
    ]
   },
@@ -10367,8 +11247,13 @@
     },
     {
      "name": "armorkit/prints.py",
-     "sha256": "d7cfacde20c0e521f8664d379378c6909bfdf855a8e14faa94ff90b0027cd773",
-     "bytes": 23397
+     "sha256": "1cafeef914775941f8898f545ccb571d97316044683baa8849aefe9984417358",
+     "bytes": 31473
+    },
+    {
+     "name": "armorkit/recentre.py",
+     "sha256": "128a737c8aafd5a67577dfacb30706245a4a7036160161f0c93f54937cabba8c",
+     "bytes": 21630
     }
    ],
    "resources": [
@@ -10404,7 +11289,7 @@
     },
     {
      "name": "pfe2_chest6020.mdl",
-     "sha256": "8f54a1aa05b0c9b4330ec1402db29879007658452d839c170a03113f8ff5eacc",
+     "sha256": "d7d57e782e7edcd7366de65ded871e3d00e44d5f7556d8cd367e05b87798d391",
      "bytes": 667086
     },
     {
@@ -10902,6 +11787,177 @@
       {
        "name": "pfe2_chest6020.mdl",
        "sha256": "f25c3f8269782bb9b64532456deb0e4fd9f4cd61df1eb886ef7e24a790520914",
+       "bytes": 667086
+      }
+     ]
+    },
+    {
+     "date": "2026-12-04",
+     "reason": "moved back onto the body's midline (recentre): the vest sat 1.7 to 3 cm toward her left, held at the waist and shoulders, and given the print again (user, 2026-12-04)",
+     "bake": {
+      "sha256": "717d4f1b55c63a033dea8016d65464cb026920ec6298c28e06665b0de0dbe69d",
+      "materials": [
+       {
+        "name": "fabric",
+        "kind": "cloth",
+        "channels": [
+         "cloth1",
+         "cloth2"
+        ],
+        "colour": [
+         86,
+         85,
+         85
+        ],
+        "lit": 176.4,
+        "suggested": [
+         38,
+         48,
+         72
+        ]
+       },
+       {
+        "name": "gear",
+        "kind": "leather",
+        "channels": [
+         "leather1",
+         "leather2"
+        ],
+        "colour": [
+         120,
+         98,
+         74
+        ],
+        "lit": 181.7,
+        "suggested": [
+         46,
+         42,
+         38
+        ]
+       },
+       {
+        "name": "plates",
+        "kind": "metal",
+        "channels": [
+         "metal1",
+         "metal2"
+        ],
+        "colour": [
+         85,
+         118,
+         159
+        ],
+        "lit": 170.3,
+        "suggested": [
+         52,
+         56,
+         62
+        ]
+       }
+      ],
+      "triangles": 39794
+     },
+     "records": [
+      {
+       "name": "corpsec-pilot/trial-ledger.json",
+       "sha256": "4c36453c3a3bae120fe77a150db69f347eda6b4389a7c20c3a435a16630d62a9",
+       "bytes": 2330
+      },
+      {
+       "name": "geometry-1/record.json",
+       "sha256": "3b8ed81d8130b73a9bbdeb4f58749424ebfdff21ef0f251052d634e045381f80",
+       "bytes": 1470
+      },
+      {
+       "name": "appearance-1/record.json",
+       "sha256": "6fe008f9faa9b8bd3ccd6e0c3fc08730f8c8b0be65c2078ea62acefee780d859",
+       "bytes": 1993
+      },
+      {
+       "name": "export-1/record.json",
+       "sha256": "f03868ee3fb64709c20be516588c0290d388a27c699835bb37f6562acbb9c7c0",
+       "bytes": 671
+      },
+      {
+       "name": "geometry-1/record.json",
+       "sha256": "64b64ee8eb2e3a1dc5ed73f72b9340935aa26ab447e6952ca30ced79f03dc3e7",
+       "bytes": 1463
+      },
+      {
+       "name": "appearance-1/record.json",
+       "sha256": "510ce65451a1a528023525af3851d8b80b0bcc1c66a9fc69edf6752aee6f5b1c",
+       "bytes": 1985
+      },
+      {
+       "name": "export-3/record.json",
+       "sha256": "d2299bb5a779325b8b0acaca78bc81f0f0f1cb82794c17f2f6d19aa318b044d9",
+       "bytes": 668
+      },
+      {
+       "name": "facility-20/pfh0-refit-s1.json",
+       "sha256": "646d5d1cd4cf292af5845110805a4c15a12f1d659488d69bdba18ead6c3e8ff7",
+       "bytes": 975
+      },
+      {
+       "name": "facility-20/pfh0-combined-s1-combine.json",
+       "sha256": "c640e6ff9b321e1f40604fb576e0f1fa7fd0b5549aab13bfc7619a28f503ccc8",
+       "bytes": 1515
+      },
+      {
+       "name": "facility-20/pfh2-refit-s1-route.json",
+       "sha256": "de3846479ad761a4c83c0cdb4feb0f31811768b6505a7ab9122017f2e6c7d633",
+       "bytes": 910
+      },
+      {
+       "name": "facility-20/pfd0-refit-s1-route.json",
+       "sha256": "b950da384d1ee6af561309fc32fe76962a72c5056bfcfd9c2052c58ea6cb5e42",
+       "bytes": 1062
+      },
+      {
+       "name": "facility-20/pfd2-refit-s1-route.json",
+       "sha256": "2e98a1b89b61ac6c5cefbe3b5bcaaf72f4ccc2e039487f3b7f52155ff6ee088b",
+       "bytes": 1026
+      },
+      {
+       "name": "facility-20/pfe0-refit-s1-route.json",
+       "sha256": "97036fb72d189c161df402d4423b4708e24e64581559f39a520cbe74dfbc85f7",
+       "bytes": 961
+      },
+      {
+       "name": "facility-20/pfe2-refit-s1-route.json",
+       "sha256": "3196855c1dbcdb57ada99e26fb434ca7a17d78f0195de506d58aae0758b3a805",
+       "bytes": 941
+      },
+      {
+       "name": "facility-20/pfo0-refit-s1-route.json",
+       "sha256": "747b883f443e18f642d5ee788f174c781d4b072a486655346a861eee501049dc",
+       "bytes": 981
+      },
+      {
+       "name": "facility-20/pfo2-refit-s1-route.json",
+       "sha256": "a7aae194bcf29bce9833a692ac2c96b252bedb1a198335abf0ba9d0847851f91",
+       "bytes": 995
+      },
+      {
+       "name": "facility-20/pfg0-refit-s1-route.json",
+       "sha256": "6bcbaf58626c6dac1d4bfd054c333fa1fa342d07058b1533c3b52391fd9835ab",
+       "bytes": 1017
+      },
+      {
+       "name": "facility-20/pfg2-refit-s1-route.json",
+       "sha256": "3b23b0f69310345eee7eb9807476dc0e08a09192f0f633f4dd41487d4543b2b2",
+       "bytes": 1011
+      },
+      {
+       "name": "armorkit/prints.py",
+       "sha256": "d7cfacde20c0e521f8664d379378c6909bfdf855a8e14faa94ff90b0027cd773",
+       "bytes": 23397
+      }
+     ],
+     "files": [
+      {
+       "name": "pfe2_chest6020.mdl",
+       "sha256": "8f54a1aa05b0c9b4330ec1402db29879007658452d839c170a03113f8ff5eacc",
        "bytes": 667086
       }
      ]
@@ -12335,8 +13391,13 @@
     },
     {
      "name": "armorkit/prints.py",
-     "sha256": "d7cfacde20c0e521f8664d379378c6909bfdf855a8e14faa94ff90b0027cd773",
-     "bytes": 23397
+     "sha256": "1cafeef914775941f8898f545ccb571d97316044683baa8849aefe9984417358",
+     "bytes": 31473
+    },
+    {
+     "name": "armorkit/recentre.py",
+     "sha256": "128a737c8aafd5a67577dfacb30706245a4a7036160161f0c93f54937cabba8c",
+     "bytes": 21630
     }
    ],
    "resources": [
@@ -12372,7 +13433,7 @@
     },
     {
      "name": "pfo0_chest6020.mdl",
-     "sha256": "5d4b18a38e39a4487c9d287a19b3f3e0f8d4b8699a57d02a4c35d85b4e1132cc",
+     "sha256": "080f6fe779d5b485a8de9cbee0295f2c46756b88a841d78a2c976a1fbd1e8e56",
      "bytes": 667230
     },
     {
@@ -12873,6 +13934,177 @@
        "bytes": 667230
       }
      ]
+    },
+    {
+     "date": "2026-12-04",
+     "reason": "moved back onto the body's midline (recentre): the vest sat 1.7 to 3 cm toward her left, held at the waist and shoulders, and given the print again (user, 2026-12-04)",
+     "bake": {
+      "sha256": "1a86880f48fae15e5333bcc84e0a0f6d8ee629f438fc1c3848ff324d05816be8",
+      "materials": [
+       {
+        "name": "fabric",
+        "kind": "cloth",
+        "channels": [
+         "cloth1",
+         "cloth2"
+        ],
+        "colour": [
+         86,
+         85,
+         85
+        ],
+        "lit": 176.4,
+        "suggested": [
+         38,
+         48,
+         72
+        ]
+       },
+       {
+        "name": "gear",
+        "kind": "leather",
+        "channels": [
+         "leather1",
+         "leather2"
+        ],
+        "colour": [
+         120,
+         98,
+         74
+        ],
+        "lit": 181.7,
+        "suggested": [
+         46,
+         42,
+         38
+        ]
+       },
+       {
+        "name": "plates",
+        "kind": "metal",
+        "channels": [
+         "metal1",
+         "metal2"
+        ],
+        "colour": [
+         85,
+         118,
+         159
+        ],
+        "lit": 170.3,
+        "suggested": [
+         52,
+         56,
+         62
+        ]
+       }
+      ],
+      "triangles": 39749
+     },
+     "records": [
+      {
+       "name": "corpsec-pilot/trial-ledger.json",
+       "sha256": "4c36453c3a3bae120fe77a150db69f347eda6b4389a7c20c3a435a16630d62a9",
+       "bytes": 2330
+      },
+      {
+       "name": "geometry-1/record.json",
+       "sha256": "3b8ed81d8130b73a9bbdeb4f58749424ebfdff21ef0f251052d634e045381f80",
+       "bytes": 1470
+      },
+      {
+       "name": "appearance-1/record.json",
+       "sha256": "6fe008f9faa9b8bd3ccd6e0c3fc08730f8c8b0be65c2078ea62acefee780d859",
+       "bytes": 1993
+      },
+      {
+       "name": "export-1/record.json",
+       "sha256": "f03868ee3fb64709c20be516588c0290d388a27c699835bb37f6562acbb9c7c0",
+       "bytes": 671
+      },
+      {
+       "name": "geometry-1/record.json",
+       "sha256": "64b64ee8eb2e3a1dc5ed73f72b9340935aa26ab447e6952ca30ced79f03dc3e7",
+       "bytes": 1463
+      },
+      {
+       "name": "appearance-1/record.json",
+       "sha256": "510ce65451a1a528023525af3851d8b80b0bcc1c66a9fc69edf6752aee6f5b1c",
+       "bytes": 1985
+      },
+      {
+       "name": "export-3/record.json",
+       "sha256": "d2299bb5a779325b8b0acaca78bc81f0f0f1cb82794c17f2f6d19aa318b044d9",
+       "bytes": 668
+      },
+      {
+       "name": "facility-20/pfh0-refit-s1.json",
+       "sha256": "646d5d1cd4cf292af5845110805a4c15a12f1d659488d69bdba18ead6c3e8ff7",
+       "bytes": 975
+      },
+      {
+       "name": "facility-20/pfh0-combined-s1-combine.json",
+       "sha256": "c640e6ff9b321e1f40604fb576e0f1fa7fd0b5549aab13bfc7619a28f503ccc8",
+       "bytes": 1515
+      },
+      {
+       "name": "facility-20/pfh2-refit-s1-route.json",
+       "sha256": "de3846479ad761a4c83c0cdb4feb0f31811768b6505a7ab9122017f2e6c7d633",
+       "bytes": 910
+      },
+      {
+       "name": "facility-20/pfd0-refit-s1-route.json",
+       "sha256": "b950da384d1ee6af561309fc32fe76962a72c5056bfcfd9c2052c58ea6cb5e42",
+       "bytes": 1062
+      },
+      {
+       "name": "facility-20/pfd2-refit-s1-route.json",
+       "sha256": "2e98a1b89b61ac6c5cefbe3b5bcaaf72f4ccc2e039487f3b7f52155ff6ee088b",
+       "bytes": 1026
+      },
+      {
+       "name": "facility-20/pfe0-refit-s1-route.json",
+       "sha256": "97036fb72d189c161df402d4423b4708e24e64581559f39a520cbe74dfbc85f7",
+       "bytes": 961
+      },
+      {
+       "name": "facility-20/pfe2-refit-s1-route.json",
+       "sha256": "3196855c1dbcdb57ada99e26fb434ca7a17d78f0195de506d58aae0758b3a805",
+       "bytes": 941
+      },
+      {
+       "name": "facility-20/pfo0-refit-s1-route.json",
+       "sha256": "747b883f443e18f642d5ee788f174c781d4b072a486655346a861eee501049dc",
+       "bytes": 981
+      },
+      {
+       "name": "facility-20/pfo2-refit-s1-route.json",
+       "sha256": "a7aae194bcf29bce9833a692ac2c96b252bedb1a198335abf0ba9d0847851f91",
+       "bytes": 995
+      },
+      {
+       "name": "facility-20/pfg0-refit-s1-route.json",
+       "sha256": "6bcbaf58626c6dac1d4bfd054c333fa1fa342d07058b1533c3b52391fd9835ab",
+       "bytes": 1017
+      },
+      {
+       "name": "facility-20/pfg2-refit-s1-route.json",
+       "sha256": "3b23b0f69310345eee7eb9807476dc0e08a09192f0f633f4dd41487d4543b2b2",
+       "bytes": 1011
+      },
+      {
+       "name": "armorkit/prints.py",
+       "sha256": "d7cfacde20c0e521f8664d379378c6909bfdf855a8e14faa94ff90b0027cd773",
+       "bytes": 23397
+      }
+     ],
+     "files": [
+      {
+       "name": "pfo0_chest6020.mdl",
+       "sha256": "5d4b18a38e39a4487c9d287a19b3f3e0f8d4b8699a57d02a4c35d85b4e1132cc",
+       "bytes": 667230
+      }
+     ]
     }
    ]
   },
@@ -13041,8 +14273,13 @@
     },
     {
      "name": "armorkit/prints.py",
-     "sha256": "d7cfacde20c0e521f8664d379378c6909bfdf855a8e14faa94ff90b0027cd773",
-     "bytes": 23397
+     "sha256": "1cafeef914775941f8898f545ccb571d97316044683baa8849aefe9984417358",
+     "bytes": 31473
+    },
+    {
+     "name": "armorkit/recentre.py",
+     "sha256": "128a737c8aafd5a67577dfacb30706245a4a7036160161f0c93f54937cabba8c",
+     "bytes": 21630
     }
    ],
    "resources": [
@@ -13078,7 +14315,7 @@
     },
     {
      "name": "pfo2_chest6020.mdl",
-     "sha256": "6a5cab1e4a0a9396508e1b67d7809c0deb8c85d93283b188d5cd6d4af91884c5",
+     "sha256": "a218364e8f89667bc9e164343c63690ba053d0165af6a4d2cf63c143885a598a",
      "bytes": 667182
     },
     {
@@ -13576,6 +14813,177 @@
       {
        "name": "pfo2_chest6020.mdl",
        "sha256": "86f28502bc5148a16714ea1011f31eb809ca3f505f830b17dba68c363a50472c",
+       "bytes": 667182
+      }
+     ]
+    },
+    {
+     "date": "2026-12-04",
+     "reason": "moved back onto the body's midline (recentre): the vest sat 1.7 to 3 cm toward her left, held at the waist and shoulders, and given the print again (user, 2026-12-04)",
+     "bake": {
+      "sha256": "8a6601d5224d4c720bac07bb32c1b4c2387d11a20c9132682f64dada798ab1fc",
+      "materials": [
+       {
+        "name": "fabric",
+        "kind": "cloth",
+        "channels": [
+         "cloth1",
+         "cloth2"
+        ],
+        "colour": [
+         86,
+         85,
+         85
+        ],
+        "lit": 176.4,
+        "suggested": [
+         38,
+         48,
+         72
+        ]
+       },
+       {
+        "name": "gear",
+        "kind": "leather",
+        "channels": [
+         "leather1",
+         "leather2"
+        ],
+        "colour": [
+         120,
+         98,
+         74
+        ],
+        "lit": 181.7,
+        "suggested": [
+         46,
+         42,
+         38
+        ]
+       },
+       {
+        "name": "plates",
+        "kind": "metal",
+        "channels": [
+         "metal1",
+         "metal2"
+        ],
+        "colour": [
+         85,
+         118,
+         159
+        ],
+        "lit": 170.3,
+        "suggested": [
+         52,
+         56,
+         62
+        ]
+       }
+      ],
+      "triangles": 39750
+     },
+     "records": [
+      {
+       "name": "corpsec-pilot/trial-ledger.json",
+       "sha256": "4c36453c3a3bae120fe77a150db69f347eda6b4389a7c20c3a435a16630d62a9",
+       "bytes": 2330
+      },
+      {
+       "name": "geometry-1/record.json",
+       "sha256": "3b8ed81d8130b73a9bbdeb4f58749424ebfdff21ef0f251052d634e045381f80",
+       "bytes": 1470
+      },
+      {
+       "name": "appearance-1/record.json",
+       "sha256": "6fe008f9faa9b8bd3ccd6e0c3fc08730f8c8b0be65c2078ea62acefee780d859",
+       "bytes": 1993
+      },
+      {
+       "name": "export-1/record.json",
+       "sha256": "f03868ee3fb64709c20be516588c0290d388a27c699835bb37f6562acbb9c7c0",
+       "bytes": 671
+      },
+      {
+       "name": "geometry-1/record.json",
+       "sha256": "64b64ee8eb2e3a1dc5ed73f72b9340935aa26ab447e6952ca30ced79f03dc3e7",
+       "bytes": 1463
+      },
+      {
+       "name": "appearance-1/record.json",
+       "sha256": "510ce65451a1a528023525af3851d8b80b0bcc1c66a9fc69edf6752aee6f5b1c",
+       "bytes": 1985
+      },
+      {
+       "name": "export-3/record.json",
+       "sha256": "d2299bb5a779325b8b0acaca78bc81f0f0f1cb82794c17f2f6d19aa318b044d9",
+       "bytes": 668
+      },
+      {
+       "name": "facility-20/pfh0-refit-s1.json",
+       "sha256": "646d5d1cd4cf292af5845110805a4c15a12f1d659488d69bdba18ead6c3e8ff7",
+       "bytes": 975
+      },
+      {
+       "name": "facility-20/pfh0-combined-s1-combine.json",
+       "sha256": "c640e6ff9b321e1f40604fb576e0f1fa7fd0b5549aab13bfc7619a28f503ccc8",
+       "bytes": 1515
+      },
+      {
+       "name": "facility-20/pfh2-refit-s1-route.json",
+       "sha256": "de3846479ad761a4c83c0cdb4feb0f31811768b6505a7ab9122017f2e6c7d633",
+       "bytes": 910
+      },
+      {
+       "name": "facility-20/pfd0-refit-s1-route.json",
+       "sha256": "b950da384d1ee6af561309fc32fe76962a72c5056bfcfd9c2052c58ea6cb5e42",
+       "bytes": 1062
+      },
+      {
+       "name": "facility-20/pfd2-refit-s1-route.json",
+       "sha256": "2e98a1b89b61ac6c5cefbe3b5bcaaf72f4ccc2e039487f3b7f52155ff6ee088b",
+       "bytes": 1026
+      },
+      {
+       "name": "facility-20/pfe0-refit-s1-route.json",
+       "sha256": "97036fb72d189c161df402d4423b4708e24e64581559f39a520cbe74dfbc85f7",
+       "bytes": 961
+      },
+      {
+       "name": "facility-20/pfe2-refit-s1-route.json",
+       "sha256": "3196855c1dbcdb57ada99e26fb434ca7a17d78f0195de506d58aae0758b3a805",
+       "bytes": 941
+      },
+      {
+       "name": "facility-20/pfo0-refit-s1-route.json",
+       "sha256": "747b883f443e18f642d5ee788f174c781d4b072a486655346a861eee501049dc",
+       "bytes": 981
+      },
+      {
+       "name": "facility-20/pfo2-refit-s1-route.json",
+       "sha256": "a7aae194bcf29bce9833a692ac2c96b252bedb1a198335abf0ba9d0847851f91",
+       "bytes": 995
+      },
+      {
+       "name": "facility-20/pfg0-refit-s1-route.json",
+       "sha256": "6bcbaf58626c6dac1d4bfd054c333fa1fa342d07058b1533c3b52391fd9835ab",
+       "bytes": 1017
+      },
+      {
+       "name": "facility-20/pfg2-refit-s1-route.json",
+       "sha256": "3b23b0f69310345eee7eb9807476dc0e08a09192f0f633f4dd41487d4543b2b2",
+       "bytes": 1011
+      },
+      {
+       "name": "armorkit/prints.py",
+       "sha256": "d7cfacde20c0e521f8664d379378c6909bfdf855a8e14faa94ff90b0027cd773",
+       "bytes": 23397
+      }
+     ],
+     "files": [
+      {
+       "name": "pfo2_chest6020.mdl",
+       "sha256": "6a5cab1e4a0a9396508e1b67d7809c0deb8c85d93283b188d5cd6d4af91884c5",
        "bytes": 667182
       }
      ]
@@ -15009,8 +16417,13 @@
     },
     {
      "name": "armorkit/prints.py",
-     "sha256": "d7cfacde20c0e521f8664d379378c6909bfdf855a8e14faa94ff90b0027cd773",
-     "bytes": 23397
+     "sha256": "1cafeef914775941f8898f545ccb571d97316044683baa8849aefe9984417358",
+     "bytes": 31473
+    },
+    {
+     "name": "armorkit/recentre.py",
+     "sha256": "128a737c8aafd5a67577dfacb30706245a4a7036160161f0c93f54937cabba8c",
+     "bytes": 21630
     }
    ],
    "resources": [
@@ -15046,7 +16459,7 @@
     },
     {
      "name": "pfg0_chest6020.mdl",
-     "sha256": "b0ba09c69301c521b24f7be2645e92342ffc44a3778a08eb4c26fd79668f650c",
+     "sha256": "f29710ed783bff462da3306aa0b6cc43b2d0674746def4822beee2080f6c3dd1",
      "bytes": 667182
     },
     {
@@ -15547,6 +16960,177 @@
        "bytes": 667182
       }
      ]
+    },
+    {
+     "date": "2026-12-04",
+     "reason": "moved back onto the body's midline (recentre): the vest sat 1.7 to 3 cm toward her left, held at the waist and shoulders, and given the print again (user, 2026-12-04)",
+     "bake": {
+      "sha256": "12909517107f5b4b1149d3a8a7b70d005ecb77a30926b81f4ce452cf08f6a0db",
+      "materials": [
+       {
+        "name": "fabric",
+        "kind": "cloth",
+        "channels": [
+         "cloth1",
+         "cloth2"
+        ],
+        "colour": [
+         86,
+         85,
+         85
+        ],
+        "lit": 176.4,
+        "suggested": [
+         38,
+         48,
+         72
+        ]
+       },
+       {
+        "name": "gear",
+        "kind": "leather",
+        "channels": [
+         "leather1",
+         "leather2"
+        ],
+        "colour": [
+         120,
+         98,
+         74
+        ],
+        "lit": 181.7,
+        "suggested": [
+         46,
+         42,
+         38
+        ]
+       },
+       {
+        "name": "plates",
+        "kind": "metal",
+        "channels": [
+         "metal1",
+         "metal2"
+        ],
+        "colour": [
+         85,
+         118,
+         159
+        ],
+        "lit": 170.3,
+        "suggested": [
+         52,
+         56,
+         62
+        ]
+       }
+      ],
+      "triangles": 39689
+     },
+     "records": [
+      {
+       "name": "corpsec-pilot/trial-ledger.json",
+       "sha256": "4c36453c3a3bae120fe77a150db69f347eda6b4389a7c20c3a435a16630d62a9",
+       "bytes": 2330
+      },
+      {
+       "name": "geometry-1/record.json",
+       "sha256": "3b8ed81d8130b73a9bbdeb4f58749424ebfdff21ef0f251052d634e045381f80",
+       "bytes": 1470
+      },
+      {
+       "name": "appearance-1/record.json",
+       "sha256": "6fe008f9faa9b8bd3ccd6e0c3fc08730f8c8b0be65c2078ea62acefee780d859",
+       "bytes": 1993
+      },
+      {
+       "name": "export-1/record.json",
+       "sha256": "f03868ee3fb64709c20be516588c0290d388a27c699835bb37f6562acbb9c7c0",
+       "bytes": 671
+      },
+      {
+       "name": "geometry-1/record.json",
+       "sha256": "64b64ee8eb2e3a1dc5ed73f72b9340935aa26ab447e6952ca30ced79f03dc3e7",
+       "bytes": 1463
+      },
+      {
+       "name": "appearance-1/record.json",
+       "sha256": "510ce65451a1a528023525af3851d8b80b0bcc1c66a9fc69edf6752aee6f5b1c",
+       "bytes": 1985
+      },
+      {
+       "name": "export-3/record.json",
+       "sha256": "d2299bb5a779325b8b0acaca78bc81f0f0f1cb82794c17f2f6d19aa318b044d9",
+       "bytes": 668
+      },
+      {
+       "name": "facility-20/pfh0-refit-s1.json",
+       "sha256": "646d5d1cd4cf292af5845110805a4c15a12f1d659488d69bdba18ead6c3e8ff7",
+       "bytes": 975
+      },
+      {
+       "name": "facility-20/pfh0-combined-s1-combine.json",
+       "sha256": "c640e6ff9b321e1f40604fb576e0f1fa7fd0b5549aab13bfc7619a28f503ccc8",
+       "bytes": 1515
+      },
+      {
+       "name": "facility-20/pfh2-refit-s1-route.json",
+       "sha256": "de3846479ad761a4c83c0cdb4feb0f31811768b6505a7ab9122017f2e6c7d633",
+       "bytes": 910
+      },
+      {
+       "name": "facility-20/pfd0-refit-s1-route.json",
+       "sha256": "b950da384d1ee6af561309fc32fe76962a72c5056bfcfd9c2052c58ea6cb5e42",
+       "bytes": 1062
+      },
+      {
+       "name": "facility-20/pfd2-refit-s1-route.json",
+       "sha256": "2e98a1b89b61ac6c5cefbe3b5bcaaf72f4ccc2e039487f3b7f52155ff6ee088b",
+       "bytes": 1026
+      },
+      {
+       "name": "facility-20/pfe0-refit-s1-route.json",
+       "sha256": "97036fb72d189c161df402d4423b4708e24e64581559f39a520cbe74dfbc85f7",
+       "bytes": 961
+      },
+      {
+       "name": "facility-20/pfe2-refit-s1-route.json",
+       "sha256": "3196855c1dbcdb57ada99e26fb434ca7a17d78f0195de506d58aae0758b3a805",
+       "bytes": 941
+      },
+      {
+       "name": "facility-20/pfo0-refit-s1-route.json",
+       "sha256": "747b883f443e18f642d5ee788f174c781d4b072a486655346a861eee501049dc",
+       "bytes": 981
+      },
+      {
+       "name": "facility-20/pfo2-refit-s1-route.json",
+       "sha256": "a7aae194bcf29bce9833a692ac2c96b252bedb1a198335abf0ba9d0847851f91",
+       "bytes": 995
+      },
+      {
+       "name": "facility-20/pfg0-refit-s1-route.json",
+       "sha256": "6bcbaf58626c6dac1d4bfd054c333fa1fa342d07058b1533c3b52391fd9835ab",
+       "bytes": 1017
+      },
+      {
+       "name": "facility-20/pfg2-refit-s1-route.json",
+       "sha256": "3b23b0f69310345eee7eb9807476dc0e08a09192f0f633f4dd41487d4543b2b2",
+       "bytes": 1011
+      },
+      {
+       "name": "armorkit/prints.py",
+       "sha256": "d7cfacde20c0e521f8664d379378c6909bfdf855a8e14faa94ff90b0027cd773",
+       "bytes": 23397
+      }
+     ],
+     "files": [
+      {
+       "name": "pfg0_chest6020.mdl",
+       "sha256": "b0ba09c69301c521b24f7be2645e92342ffc44a3778a08eb4c26fd79668f650c",
+       "bytes": 667182
+      }
+     ]
     }
    ]
   },
@@ -15715,8 +17299,13 @@
     },
     {
      "name": "armorkit/prints.py",
-     "sha256": "d7cfacde20c0e521f8664d379378c6909bfdf855a8e14faa94ff90b0027cd773",
-     "bytes": 23397
+     "sha256": "1cafeef914775941f8898f545ccb571d97316044683baa8849aefe9984417358",
+     "bytes": 31473
+    },
+    {
+     "name": "armorkit/recentre.py",
+     "sha256": "128a737c8aafd5a67577dfacb30706245a4a7036160161f0c93f54937cabba8c",
+     "bytes": 21630
     }
    ],
    "resources": [
@@ -15752,7 +17341,7 @@
     },
     {
      "name": "pfg2_chest6020.mdl",
-     "sha256": "55b8f96d70287eba16dfed928208706f2533cbbe80773f1e57d472e0255714a0",
+     "sha256": "e6e6f974cc2d67e043a46b3549f47724083a9c3d79ba8c7616eb69f6585f5e97",
      "bytes": 667134
     },
     {
@@ -16250,6 +17839,177 @@
       {
        "name": "pfg2_chest6020.mdl",
        "sha256": "0152ffdb3f539371474f5ce0dd0acbdc38a76597a88c5a08de65fdcafef68002",
+       "bytes": 667134
+      }
+     ]
+    },
+    {
+     "date": "2026-12-04",
+     "reason": "moved back onto the body's midline (recentre): the vest sat 1.7 to 3 cm toward her left, held at the waist and shoulders, and given the print again (user, 2026-12-04)",
+     "bake": {
+      "sha256": "7bf24b520ad0ddbed65f0bf0f33641d6f843d06afc454dfbed50a025cecd387d",
+      "materials": [
+       {
+        "name": "fabric",
+        "kind": "cloth",
+        "channels": [
+         "cloth1",
+         "cloth2"
+        ],
+        "colour": [
+         86,
+         85,
+         85
+        ],
+        "lit": 176.4,
+        "suggested": [
+         38,
+         48,
+         72
+        ]
+       },
+       {
+        "name": "gear",
+        "kind": "leather",
+        "channels": [
+         "leather1",
+         "leather2"
+        ],
+        "colour": [
+         120,
+         98,
+         74
+        ],
+        "lit": 181.7,
+        "suggested": [
+         46,
+         42,
+         38
+        ]
+       },
+       {
+        "name": "plates",
+        "kind": "metal",
+        "channels": [
+         "metal1",
+         "metal2"
+        ],
+        "colour": [
+         85,
+         118,
+         159
+        ],
+        "lit": 170.3,
+        "suggested": [
+         52,
+         56,
+         62
+        ]
+       }
+      ],
+      "triangles": 39687
+     },
+     "records": [
+      {
+       "name": "corpsec-pilot/trial-ledger.json",
+       "sha256": "4c36453c3a3bae120fe77a150db69f347eda6b4389a7c20c3a435a16630d62a9",
+       "bytes": 2330
+      },
+      {
+       "name": "geometry-1/record.json",
+       "sha256": "3b8ed81d8130b73a9bbdeb4f58749424ebfdff21ef0f251052d634e045381f80",
+       "bytes": 1470
+      },
+      {
+       "name": "appearance-1/record.json",
+       "sha256": "6fe008f9faa9b8bd3ccd6e0c3fc08730f8c8b0be65c2078ea62acefee780d859",
+       "bytes": 1993
+      },
+      {
+       "name": "export-1/record.json",
+       "sha256": "f03868ee3fb64709c20be516588c0290d388a27c699835bb37f6562acbb9c7c0",
+       "bytes": 671
+      },
+      {
+       "name": "geometry-1/record.json",
+       "sha256": "64b64ee8eb2e3a1dc5ed73f72b9340935aa26ab447e6952ca30ced79f03dc3e7",
+       "bytes": 1463
+      },
+      {
+       "name": "appearance-1/record.json",
+       "sha256": "510ce65451a1a528023525af3851d8b80b0bcc1c66a9fc69edf6752aee6f5b1c",
+       "bytes": 1985
+      },
+      {
+       "name": "export-3/record.json",
+       "sha256": "d2299bb5a779325b8b0acaca78bc81f0f0f1cb82794c17f2f6d19aa318b044d9",
+       "bytes": 668
+      },
+      {
+       "name": "facility-20/pfh0-refit-s1.json",
+       "sha256": "646d5d1cd4cf292af5845110805a4c15a12f1d659488d69bdba18ead6c3e8ff7",
+       "bytes": 975
+      },
+      {
+       "name": "facility-20/pfh0-combined-s1-combine.json",
+       "sha256": "c640e6ff9b321e1f40604fb576e0f1fa7fd0b5549aab13bfc7619a28f503ccc8",
+       "bytes": 1515
+      },
+      {
+       "name": "facility-20/pfh2-refit-s1-route.json",
+       "sha256": "de3846479ad761a4c83c0cdb4feb0f31811768b6505a7ab9122017f2e6c7d633",
+       "bytes": 910
+      },
+      {
+       "name": "facility-20/pfd0-refit-s1-route.json",
+       "sha256": "b950da384d1ee6af561309fc32fe76962a72c5056bfcfd9c2052c58ea6cb5e42",
+       "bytes": 1062
+      },
+      {
+       "name": "facility-20/pfd2-refit-s1-route.json",
+       "sha256": "2e98a1b89b61ac6c5cefbe3b5bcaaf72f4ccc2e039487f3b7f52155ff6ee088b",
+       "bytes": 1026
+      },
+      {
+       "name": "facility-20/pfe0-refit-s1-route.json",
+       "sha256": "97036fb72d189c161df402d4423b4708e24e64581559f39a520cbe74dfbc85f7",
+       "bytes": 961
+      },
+      {
+       "name": "facility-20/pfe2-refit-s1-route.json",
+       "sha256": "3196855c1dbcdb57ada99e26fb434ca7a17d78f0195de506d58aae0758b3a805",
+       "bytes": 941
+      },
+      {
+       "name": "facility-20/pfo0-refit-s1-route.json",
+       "sha256": "747b883f443e18f642d5ee788f174c781d4b072a486655346a861eee501049dc",
+       "bytes": 981
+      },
+      {
+       "name": "facility-20/pfo2-refit-s1-route.json",
+       "sha256": "a7aae194bcf29bce9833a692ac2c96b252bedb1a198335abf0ba9d0847851f91",
+       "bytes": 995
+      },
+      {
+       "name": "facility-20/pfg0-refit-s1-route.json",
+       "sha256": "6bcbaf58626c6dac1d4bfd054c333fa1fa342d07058b1533c3b52391fd9835ab",
+       "bytes": 1017
+      },
+      {
+       "name": "facility-20/pfg2-refit-s1-route.json",
+       "sha256": "3b23b0f69310345eee7eb9807476dc0e08a09192f0f633f4dd41487d4543b2b2",
+       "bytes": 1011
+      },
+      {
+       "name": "armorkit/prints.py",
+       "sha256": "d7cfacde20c0e521f8664d379378c6909bfdf855a8e14faa94ff90b0027cd773",
+       "bytes": 23397
+      }
+     ],
+     "files": [
+      {
+       "name": "pfg2_chest6020.mdl",
+       "sha256": "55b8f96d70287eba16dfed928208706f2533cbbe80773f1e57d472e0255714a0",
        "bytes": 667134
       }
      ]

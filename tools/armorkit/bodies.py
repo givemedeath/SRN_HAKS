@@ -264,7 +264,8 @@ def check_spec(bodies, slots, number, haks, body_pack, *, tlk=None, colours=None
     built packs `haks` (highest priority first: the parts pack and its tables before the bodies' and heads').
     With `icons` a bare Human male beside them is given the outfit as an item, and its examine window is
     one more shot (the inventory icon is not in it). Nothing of a bake is read: the fixture shows what the packs hold.
-    `under` is {slot: number} of parts every body also wears: the published outfit an accessory is looked at on."""
+    `under` is {slot: number} of parts every body also wears: the published outfit an accessory is looked at on.
+    `cells` are logo cells (`logo.CELLS`) the bodies are set to in turn, for a part with a badge (`cast`)."""
     require(bodies and len(set(bodies)) == len(bodies), 'The client check takes bodies, each once')
     require(slots and all(slot in registry.SLOTS for slot in slots), f'An outfit is worn on slots of {sorted(registry.SLOTS)}')
     if prints:

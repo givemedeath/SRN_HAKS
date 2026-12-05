@@ -216,7 +216,7 @@ class CommandLineTests(unittest.TestCase):
 
     def test_wear_puts_an_accessory_over_an_outfit_without_its_jacket(self):
         from . import bodies
-        parts = [{'slot': 'neck', 'number': 2000, 'bodies': list(registry.BODIES)},
+        parts = [{'slot': 'neck', 'number': 2000, 'bodies': list(registry.BODIES), 'badge': {'positions': ['lanyard']}},
                  *[{'slot': slot, 'number': 3010, 'bodies': ['pmh0', 'pfh0']} for slot in ('chest', 'pelvis', 'robe')]]
         given = {}
         with mock.patch.object(registry, 'load', return_value=parts), contextlib.redirect_stdout(io.StringIO()), \
@@ -232,6 +232,9 @@ class CommandLineTests(unittest.TestCase):
         with mock.patch.object(registry, 'load', return_value=parts), self.assertRaisesRegex(ValueError, 'give it with --under'):
             cli.main(['wear', 'registry.json', 'out', '--number', '2000', '--nwn-root', 'game', '--body-pack', 'srn_body', '--hak', 'p.hak',
                       '--under-without', 'robe'])
+        with mock.patch.object(registry, 'load', return_value=parts), self.assertRaisesRegex(ValueError, 'no part worn has a badge'):
+            cli.main(['wear', 'registry.json', 'out', '--number', '3010', '--nwn-root', 'game', '--body-pack', 'srn_body', '--hak', 'p.hak',
+                      '--cells', '1'])
         apart = [{**part, 'bodies': ['pmh1']} if part['number'] == 2000 else part for part in parts]
         with mock.patch.object(registry, 'load', return_value=apart), self.assertRaisesRegex(ValueError, 'No body is made for both'):
             cli.main(['wear', 'registry.json', 'out', '--number', '2000', '--nwn-root', 'game', '--body-pack', 'srn_body', '--hak', 'p.hak',
