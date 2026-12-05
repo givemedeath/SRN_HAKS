@@ -85,6 +85,18 @@ class CheckTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'taken again in'):
             checks.group('game', base, base, 'sbday1', base / 'none.json', base, 'ek_x', next(iter(checks.FILL)))
 
+    def test_a_slab_left_a_block_is_noted_until_its_set_says_which_it_is(self):
+        """The Talismonger ritual circle (2026-12-04) was packed as a block: `envkit game` says so beside its report."""
+        import contextlib, io, tempfile
+        from argparse import Namespace
+        from pathlib import Path
+        from . import __main__ as command, convert
+        models = {'ek_a': {'source': 'local/a', 'height': 0.2}, 'ek_b': {'source': 'local/b', 'height': 0.2, 'underfoot': False}}
+        with tempfile.TemporaryDirectory() as folder, mock.patch.object(convert, 'load_models', return_value=models),                 mock.patch.object(command, '_generated', return_value=(Path(folder), {})), mock.patch.object(command, '_crunch', return_value=None),                 mock.patch.object(convert, 'placeable', return_value={'blankPanels': [], 'blocksLow': 0.2}), mock.patch.object(convert, 'compile_placeable', return_value=[]),                 contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()) as noted:
+            command.command_game(Namespace(models='set.json', root=folder, output=str(Path(folder) / 'out'), model=[]))
+        self.assertEqual(noted.getvalue().count('note: '), 1)  # the one whose set says nothing; ek_b is stated a block
+        self.assertIn('note: ek_a is a slab 0.2 metres high', noted.getvalue())
+
     def test_a_check_refuses_a_mode_it_does_not_run(self):
         from argparse import Namespace
         from . import __main__ as command

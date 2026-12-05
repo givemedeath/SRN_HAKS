@@ -458,7 +458,9 @@ class ConvertTests(unittest.TestCase):
                   'ek_y': {'source': 'track/y', 'height': 0.3, 'underfoot': True}}
         path = self.root / 'set.json'; path.write_text(json.dumps({'models': models}), encoding='utf-8')
         self.assertIs(convert.load_models(path)['ek_y']['underfoot'], True)
-        for change in ({'ek_y': {**models['ek_y'], 'underfoot': False}}, {'ek_y': {**models['ek_y'], 'underfoot': 'yes'}}, {'ek_x': {**models['ek_x'], 'underfoot': True}}):
+        path.write_text(json.dumps({'models': {**models, 'ek_y': {**models['ek_y'], 'underfoot': False}}}), encoding='utf-8')
+        self.assertIs(convert.load_models(path)['ek_y']['underfoot'], False)  # stated the other way: a low slab that is meant to block (2026-12-05)
+        for change in ({'ek_y': {**models['ek_y'], 'underfoot': 'yes'}}, {'ek_x': {**models['ek_x'], 'underfoot': True}}, {'ek_x': {**models['ek_x'], 'underfoot': False}}):
             path.write_text(json.dumps({'models': {**models, **change}}), encoding='utf-8')
             with self.assertRaisesRegex(ValueError, 'underfoot is true'):
                 convert.load_models(path)

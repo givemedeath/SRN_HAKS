@@ -672,6 +672,7 @@
       "tools/armorkit/client_fixture.py",
       "tools/envkit/__main__.py",
       "tools/envkit/checks.py",
+      "tools/envkit/convert.py",
       "tools/envkit/prop_fixture.py"
     ],
     "tools/envkit/test_convert.py": [

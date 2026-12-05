@@ -1926,7 +1926,7 @@ def load_models(path):
     and the row of placeableobjsnds.2da it sounds like, and optionally the palette `category` its blueprint is offered
     under and whether the blueprint is `static` (by default a model with lit parts is not, so a script can reach it),
     and a `light` {colour, at} that lights what stands round it, as a lamp post does (`placeables.light_values`).
-    `underfoot` (true) lays the model on the ground as railway track is laid (`track`): a group it is placed in is walked
+    `underfoot` (true; false states that a low slab is meant to block, see `placeable`) lays the model on the ground as railway track is laid (`track`): a group it is placed in is walked
     flat across it, and it may run off the group's edges (`tile.group`). It is a part of groups, never a group itself;
     as a placeable it has no block to walk into and stands no higher than the knee (`placeable`). `walkUnder` (true)
     gives a placeable on legs a block for each part of it that stands under head height in place of one on its whole
@@ -2096,8 +2096,8 @@ def load_models(path):
         inside = model.get('inside', True)
         require(inside is True or (isinstance(inside, list) and inside and all(isinstance(part, dict) and {'box'} <= set(part) <= {'part', 'box'} and box(part) for part in inside)),
                 'inside is true, for a box whose openings show what stands behind it, or a list of boxes whose faces get backs: ' + name)
-        require(model.get('underfoot', True) is True and not ('underfoot' in model and tiles),
-                'underfoot is true, for a model laid on the ground of the groups it is placed in, and that is no group itself: ' + name)
+        require(isinstance(model.get('underfoot', True), bool) and not ('underfoot' in model and tiles),
+                'underfoot is true, for a model laid on the ground of the groups it is placed in, or false, for a low slab that is meant to block, and that is no group itself: ' + name)
         require(model.get('walkUnder', True) is True and not ('walkUnder' in model and (tiles or not placed or model.get('underfoot'))),
                 'walkUnder is true, for a placeable on legs that is walked under between them, and that is neither a group nor laid underfoot: ' + name)
         require(tiles is None or ({'ground', 'group', 'label', 'sets'} <= set(tiles) <= {'ground', 'group', 'label', 'sets', 'fade', 'door', 'parts', 'nodes', 'lamps'} and isinstance(tiles['sets'], dict) and tiles['sets']

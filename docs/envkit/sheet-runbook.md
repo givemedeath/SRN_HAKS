@@ -343,8 +343,11 @@ again until they hold.
 
 ## 5. Into the packs
 
-Give each prop the sound of what it is made of before its row is written (`sound`, a row of `placeableobjsnds.2da`):
-26 for stone and concrete, 27 for wood, cloth and upholstery, 28 for metal and machines.
+Give each prop the sound of what it is made of before its row is written (`sound`, a row of
+`srn_2da/placeableobjsnds.2da`; read the row's label there, do not copy a number from another set): wood 17 small and
+18 large, stone and concrete 25 and 26, metal and machines 27 and 28, cloth and upholstery 23 and 24. Row 27 is
+small metal: older sets gave it to wooden and cloth props as well, and the magic props' first correction repeated
+that (2026-12-05).
 
 ```
 envkit install    --models ... --built <root>/tiles<n> --model <building> --provenance "<section>"
@@ -738,7 +741,8 @@ spacing alone: `envkit onboard layout --set <set file>` writes it again as the k
   as a block 2.6 metres across until a reviewer read its `.pwk`). A placeable is a block the size of its footprint
   unless its set states `"underfoot": true`, which is for what stands no higher than the knee (0.45 m). `envkit
   game` notes `blocksLow`, its height, for every slab (at least four times as far across either way as it is high)
-  that lies on the ground that low and is not laid underfoot: decide each one when the set is written. Only the
+  that lies on the ground that low and whose set says nothing: decide each one when the set is written, `true` for
+  what is walked across and `false` for a slab that is meant to block (a dais, a plinth). Only the
   `.pwk` changes. What is laid underfoot does not raise the ground: a character crossing it stands on the tile's
   ground, feet inside the slab; `check props` stands a figure in the middle of one to show it. That is accepted
   (operator, 2026-12-05, of the sidewalk section and the tunnel hatch: "just let the feet clip through"). A collision

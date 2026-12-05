@@ -168,7 +168,7 @@
       "colour": 1024,
       "placeable": {
         "label": "Talismonger, Shelf Unit",
-        "sound": 27,
+        "sound": 18,
         "category": 218
       }
     },
@@ -178,7 +178,7 @@
       "colour": 1024,
       "placeable": {
         "label": "Talismonger, Charm Rack",
-        "sound": 27,
+        "sound": 17,
         "category": 218
       }
     },
@@ -188,7 +188,7 @@
       "colour": 1024,
       "placeable": {
         "label": "Talismonger, Consultation Table",
-        "sound": 27,
+        "sound": 18,
         "category": 218,
         "light": null
       },
