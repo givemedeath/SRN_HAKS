@@ -494,6 +494,56 @@
    }
   },
   {
+   "slot": "neck",
+   "number": 2000,
+   "neckCategory": "neckwear",
+   "families": [
+    "accessory",
+    "corporate",
+    "civilian"
+   ],
+   "genderedCut": false,
+   "tiers": {},
+   "coverage": {
+    "skin": true,
+    "headgear": false
+   },
+   "channels": [
+    "skin",
+    "cloth1",
+    "leather1",
+    "metal2"
+   ],
+   "badge": {
+    "positions": [
+     "lanyard"
+    ]
+   },
+   "bodies": [
+    "pmh0",
+    "pmh2",
+    "pmd0",
+    "pmd2",
+    "pme0",
+    "pme2",
+    "pmo0",
+    "pmo2",
+    "pmg0",
+    "pmg2",
+    "pfh0",
+    "pfh2",
+    "pfd0",
+    "pfd2",
+    "pfe0",
+    "pfe2",
+    "pfo0",
+    "pfo2",
+    "pfg0",
+    "pfg2"
+   ],
+   "mesh": "skinned"
+  },
+  {
    "slot": "pelvis",
    "number": 3010,
    "set": "street-casual",

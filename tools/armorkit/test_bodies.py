@@ -194,6 +194,14 @@ class CheckTests(unittest.TestCase):
                 bodies.check_spec(['pmh0'], ['chest'], 6020, [], 'pack', prints=[1, 8])
             printed, _ = bodies.check_spec(['pmh0', 'pfh0'], ['chest'], 6020, [], 'pack', icons=False, prints=[2, 3])
             self.assertEqual([actor['vars'].get('PRINT') for actor in printed['actors']][:2], [2, 3])
+            # an accessory looked at on an outfit worn under it, its badge showing the logo cells in turn
+            worn, _ = bodies.check_spec(['pmh0', 'pfh0'], ['neck'], 2000, [], 'pack', icons=False, under={'chest': 3010, 'pelvis': 3010}, cells=[1, 11])
+            self.assertEqual(worn['actors'][0]['parts'], {'chest': 3010, 'pelvis': 3010, 'neck': 2000})
+            self.assertEqual([actor['vars'].get('CELL') for actor in worn['actors']][:2], [1, 11])
+            with self.assertRaisesRegex(ValueError, 'fills none of the slots'):
+                bodies.check_spec(['pmh0'], ['neck'], 2000, [], 'pack', under={'neck': 3010})
+            with self.assertRaisesRegex(ValueError, 'A logo cell is one of'):
+                bodies.check_spec(['pmh0'], ['neck'], 2000, [], 'pack', cells=[16])
         count = 4 * len(bodies.VIEWS)
         self.assertEqual((len(document['shots']), len(layout['labels']), layout['columns'], layout['icons']), (count, count, len(bodies.VIEWS), True))
         self.assertEqual((document['haks'], document['tlk'], document['hold']), (['parts.hak', 'body.hak'], 'srn.tlk', 5.0))

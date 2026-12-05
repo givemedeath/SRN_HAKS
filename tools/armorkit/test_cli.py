@@ -214,6 +214,32 @@ class CommandLineTests(unittest.TestCase):
             cli.main(['wear', 'registry.json', 'out', '--number', '5010', '--nwn-root', 'game', '--body-pack', 'srn_body', '--hak', 'p.hak',
                       '--without', 'chest'])
 
+    def test_wear_puts_an_accessory_over_an_outfit_without_its_jacket(self):
+        from . import bodies
+        parts = [{'slot': 'neck', 'number': 2000, 'bodies': list(registry.BODIES), 'badge': {'positions': ['lanyard']}},
+                 *[{'slot': slot, 'number': 3010, 'bodies': ['pmh0', 'pfh0']} for slot in ('chest', 'pelvis', 'robe')]]
+        given = {}
+        with mock.patch.object(registry, 'load', return_value=parts), contextlib.redirect_stdout(io.StringIO()), \
+                mock.patch.object(bodies, 'check_spec', lambda *args, **options: given.update(args=args, **options) or ({}, {})), \
+                mock.patch.object(bodies, 'check', lambda *args, **options: {'module': 'm', 'shots': 0}):
+            cli.main(['wear', 'registry.json', 'out', '--number', '2000', '--nwn-root', 'game', '--body-pack', 'srn_body', '--hak', 'p.hak',
+                      '--under', '3010', '--under-without', 'robe', '--cells', '1,11'])
+        self.assertEqual(given['args'][:3], (['pmh0', 'pfh0'], ['neck'], 2000))  # the bodies both are made for
+        self.assertEqual((given['under'], given['cells']), ({'chest': 3010, 'pelvis': 3010}, [1, 11]))
+        with mock.patch.object(registry, 'load', return_value=parts), self.assertRaisesRegex(ValueError, 'does not fill'):
+            cli.main(['wear', 'registry.json', 'out', '--number', '2000', '--nwn-root', 'game', '--body-pack', 'srn_body', '--hak', 'p.hak',
+                      '--under', '3010', '--under-without', 'belt'])
+        with mock.patch.object(registry, 'load', return_value=parts), self.assertRaisesRegex(ValueError, 'give it with --under'):
+            cli.main(['wear', 'registry.json', 'out', '--number', '2000', '--nwn-root', 'game', '--body-pack', 'srn_body', '--hak', 'p.hak',
+                      '--under-without', 'robe'])
+        with mock.patch.object(registry, 'load', return_value=parts), self.assertRaisesRegex(ValueError, 'no part worn has a badge'):
+            cli.main(['wear', 'registry.json', 'out', '--number', '3010', '--nwn-root', 'game', '--body-pack', 'srn_body', '--hak', 'p.hak',
+                      '--cells', '1'])
+        apart = [{**part, 'bodies': ['pmh1']} if part['number'] == 2000 else part for part in parts]
+        with mock.patch.object(registry, 'load', return_value=apart), self.assertRaisesRegex(ValueError, 'No body is made for both'):
+            cli.main(['wear', 'registry.json', 'out', '--number', '2000', '--nwn-root', 'game', '--body-pack', 'srn_body', '--hak', 'p.hak',
+                      '--under', '3010'])
+
     def test_render_and_poses_route_their_options(self):
         from . import poses, view
         calls = {}
@@ -237,6 +263,22 @@ class CommandLineTests(unittest.TestCase):
         self.assertEqual([step[0] for step in steps], ['spec', 'build', 'wait', 'run', 'spec', 'build'])  # waits only to run, runs only when asked
         self.assertEqual((steps[3][1][0], steps[3][1][1]['module'], *steps[3][1][2:], steps[3][2]), ('game', 'm', layout, 'check', {'settle': 1.2}))
         self.assertEqual((steps[1][1][0].get('hold'), steps[5][1][0].get('hold')), (5.0, None))  # a longer hold only when asked
+
+    def test_poses_leaves_a_slot_off_the_outfit_under(self):
+        from . import poses
+        parts = [{'slot': slot, 'number': 3010, 'bodies': ['pmh0']} for slot in ('chest', 'pelvis', 'robe')]
+        given = {}
+        with tempfile.TemporaryDirectory() as folder:
+            Path(folder, 'bake.json').write_text(json.dumps({'models': {'neck': 'pmh0_neck2000'}}), encoding='utf-8')
+            with mock.patch.object(registry, 'load', return_value=parts), \
+                    mock.patch.object(poses, 'spec', lambda *args, **options: given.update(options) or ({'name': 'ak_poses'}, {'labels': [], 'columns': 4})), \
+                    mock.patch.object(poses, 'build', lambda *args: {'module': 'm', 'shots': 0}):
+                run('poses', folder, 'check', '--nwn-root', 'game', '--stock', 'stock', '--hak', 'a.hak', '--under', 'reg.json=3010', '--under-without', 'robe')
+                self.assertEqual(given['under'], {'chest': 3010, 'pelvis': 3010})
+                with self.assertRaisesRegex(ValueError, 'does not fill'):
+                    run('poses', folder, 'check', '--nwn-root', 'game', '--stock', 'stock', '--hak', 'a.hak', '--under', 'reg.json=3010', '--under-without', 'belt')
+                with self.assertRaisesRegex(ValueError, 'give it with --under'):
+                    run('poses', folder, 'check', '--nwn-root', 'game', '--stock', 'stock', '--hak', 'a.hak', '--under-without', 'robe')
 
     def test_the_accessory_commands_route_their_options(self):
         from . import accessory, brassard, brief, publish
