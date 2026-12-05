@@ -13,7 +13,9 @@ hem and 1.4 cm at the bust. The move is held at nothing at the waist plane and
 round each shoulder joint, where the seam contract's ends are cut and shaped and the pelvis and the upper arms meet
 the chest, and grows to all of it over `FADE` and `SHOULDER_FADE`, smoothly (no shelf: AGENTS.md, connector taper
 rule). The collar moves with the rest (user: "Slide, collar too"; the neck measure still holds it, `publish.neck`).
-A move along x keeps every normal and tangent; texture coordinates, faces and everything else stay.
+The move varies with height, depth and the way to the shoulders, so it shears the surface: each normal and
+tangent is turned with it (`Shift.turned`; left as they were, a tenth of pfh0's faces shaded 15 degrees or more off,
+2026-12-04). Texture coordinates, faces and everything else stay.
 
 Tried on pfh0 first (2026-12-04, the user chose this one from renders of the four): the whole part moved 2.4 cm put
 the left upper arm's end up to 1.9 cm out of the chest at rest (31% of it) and the pelvis's top 1.6 cm; a move found
@@ -46,6 +48,7 @@ ROUNDS = 3  # rounds of measuring what is left and moving by it
 SYMMETRIC = 0.005  # metres: once moved, each half band of `CORE` lies within this of the bone
 UNCOVERED = 0.01  # share of the body's chest skin that may come out from under the chest beyond what did before
 STRAIN = 0.7  # most change of the move along an edge, per metre of edge: more would fold the surface
+GRADIENT = 1e-4  # metres either way the move's change is measured over (`Shift.gradient`)
 KEPT = 1e-4  # most a compiled triangle may differ from the published one moved (positions, texture coordinates, normals)
 
 
@@ -146,6 +149,33 @@ class Shift:
         front, back = (self.amount[half, 0] + self.amount[half, 1] * up for half in range(2))
         return self.weight(points) * (back + (front - back) * toward)
 
+    def gradient(self, points):
+        """Per point, how the move changes along x, y and z (central differences over `GRADIENT`)."""
+        points = np.asarray(points, float)
+        found = np.empty_like(points)
+        for axis in range(3):
+            step = np.zeros(3)
+            step[axis] = GRADIENT
+            found[:, axis] = (self.moves(points + step) - self.moves(points - step)) / (2 * GRADIENT)
+        return found
+
+    def turned(self, points, normals=None, tangents=None):
+        """(normals, tangents) at body-space `points` (before the move) turned as the move turns the surface there:
+        it maps a direction `d` to `d + x (g . d)`, `g` its gradient, so a tangent goes so, and a normal by the inverse
+        transpose, `n - g n_x / (1 + g_x)`; a tangent is then square to its normal again. Either may be None."""
+        g = self.gradient(points)
+        unit = lambda d: d / np.linalg.norm(d, axis=1, keepdims=True)
+        if normals is not None:
+            normals = np.asarray(normals, float)
+            normals = unit(normals - g * (normals[:, :1] / (1 + g[:, :1])))
+        if tangents is not None:
+            tangents = np.array(tangents, float)
+            tangents[:, 0] += (g * tangents).sum(axis=1)
+            if normals is not None:
+                tangents -= normals * (normals * tangents).sum(axis=1, keepdims=True)
+            tangents = unit(tangents)
+        return normals, tangents
+
     def __call__(self, points):
         points = np.array(points, float)
         points[:, 0] += self.moves(points)
@@ -159,6 +189,7 @@ class Shift:
 
     def fit(self, vertices, faces):
         """Find the move, and measure the vest before and after it: the report (centimetres)."""
+        self.amount = np.zeros((2, 2))  # found afresh: fitted again, the move is not added to the last
         samples = surface(vertices, faces, SAMPLES, np.random.default_rng(1))
         samples = samples[self.weight(samples) >= WHOLE]  # `halves` reads only these, before the move and after it
         before = now = self.halves(samples)
@@ -172,6 +203,7 @@ class Shift:
         for _ in range(ROUNDS):  # each half moved by a line through what is left of its core bands, fitted, round by round
             for half in range(2):
                 found = np.array([[band - CORE[0], now[band][half]] for band in read[half] if not np.isnan(now[band][half])])
+                require(len(found) >= 2, 'The moved chest has too few bands left to measure between the waist and the neck')
                 slope, foot = np.polyfit(found[:, 0], found[:, 1], 1)
                 self.amount[half] -= [foot, slope]
             now = self.halves(self(samples))
@@ -191,18 +223,53 @@ def shifted(shift, vertices, bone):
     return export.to_bone(shift(np.asarray(vertices, float) @ bone[:3, :3].T + bone[:3, 3]), bone)
 
 
+def turned(shift, vertices, bone, normals=None, tangents=None):
+    """`Shift.turned` for a chest's local vertices, normals and tangents (xyz): the bone's 4x4 bind matrix."""
+    bone = np.asarray(bone, float)
+    turn = bone[:3, :3]
+    found = shift.turned(np.asarray(vertices, float) @ turn.T + bone[:3, 3],
+                         *(None if d is None else np.asarray(d, float) @ turn.T for d in (normals, tangents)))
+    return tuple(None if d is None else d @ turn for d in found)
+
+
+def _block(lines, start, end, key):
+    """(first row, count) of the `key` block between `start` and `end`, or None."""
+    first = next((i + 1 for i in range(start, end) if re.fullmatch(rf'\s*{key}\s+\d+\s*', lines[i])), None)
+    return None if first is None else (first, int(lines[first - 1].split()[1]))
+
+
 def shifted_text(text, name, shift, bone):
     """The ASCII chest model `text` with the vertices of its mesh `<name>g` moved; everything else as it was."""
     lines = text.split('\n')
     start = next((i for i, line in enumerate(lines) if line.strip() == f'node trimesh {name}g'), None)
     require(start is not None, f'{name}: the model has no mesh {name}g')
-    end = next(i for i in range(start, len(lines)) if lines[i].strip() == 'endnode')
-    first = next((i + 1 for i in range(start, end) if re.fullmatch(r'\s*verts\s+\d+\s*', lines[i])), None)
-    require(first is not None, f'{name}g has no vertices')
-    count = int(lines[first - 1].split()[1])
-    vertices = np.array([[float(x) for x in lines[i].split()[:3]] for i in range(first, first + count)])
+    end = next((i for i in range(start, len(lines)) if lines[i].strip() == 'endnode'), None)
+    require(end is not None, f'{name}: the mesh {name}g has no end')
+    found = _block(lines, start, end, 'verts')
+    require(found is not None, f'{name}g has no vertices')
+    first, count = found
+    rows = lambda first: [lines[i].split() for i in range(first, first + count)]
+    vertices = np.array([[float(x) for x in row[:3]] for row in rows(first)])
     for i, row in zip(range(first, first + count), shifted(shift, vertices, bone)):
         lines[i] = '            {:.6f} {:.6f} {:.6f}'.format(*row)
+    # the normals and tangents turn with the surface; a vertex the move leaves as it is keeps its line as it was
+    still = ~shift.gradient(np.asarray(vertices, float) @ np.asarray(bone, float)[:3, :3].T + np.asarray(bone, float)[:3, 3]).any(axis=1)
+    blocks = {key: _block(lines, start, end, key) for key in ('normals', 'tangents')}
+    for key, found in blocks.items():
+        require(found is None or found[1] == count, f'{name}g: its {key} are not one a vertex')
+    normals = None if blocks['normals'] is None else np.array([[float(x) for x in row[:3]] for row in rows(blocks['normals'][0])])
+    tangents = None if blocks['tangents'] is None else rows(blocks['tangents'][0])
+    new_normals, new_tangents = turned(shift, vertices, bone, normals, None if tangents is None else np.array([[float(x) for x in row[:3]] for row in tangents]))
+    if normals is not None:
+        for k, row in enumerate(new_normals):
+            if not still[k]:
+                i = blocks['normals'][0] + k
+                lines[i] = lines[i][:len(lines[i]) - len(lines[i].lstrip())] + '{:.6f} {:.6f} {:.6f}'.format(*row)
+    if tangents is not None:
+        for k, row in enumerate(new_tangents):
+            if not still[k]:
+                i = blocks['tangents'][0] + k
+                lines[i] = lines[i][:len(lines[i]) - len(lines[i].lstrip())] + ' '.join(['{:.8f}'.format(x) for x in row] + tangents[k][3:])
     return '\n'.join(lines)
 
 
@@ -253,7 +320,7 @@ def gates(shift, before, after, faces, parts, neck=None):
 
 
 def kept(published, compiled, shift, bone):
-    """How far, at most, a triangle of the `compiled` chest lies from its published one moved, and the other way:
+    """How far, at most, a triangle of the `compiled` chest lies from its published one moved (its normals turned), and the other way:
     `prints.soup` rows (each a triangle's corners' local positions, texture coordinates and normals), each matched
     to its nearest. Sorted and compared row by row, as the print's own gate does, triangles that share texture
     coordinates sorted apart once a corner moved a millionth (2026-12-04)."""
@@ -263,5 +330,7 @@ def kept(published, compiled, shift, bone):
         return float('inf')
     if not len(published):
         return 0.0
-    published[:, :9] = shifted(shift, published[:, :9].reshape(-1, 3), bone).reshape(-1, 9)
+    corners = published[:, :9].reshape(-1, 3)
+    published[:, 15:24] = turned(shift, corners, bone, published[:, 15:24].reshape(-1, 3))[0].reshape(-1, 9)
+    published[:, :9] = shifted(shift, corners, bone).reshape(-1, 9)
     return float(max(cKDTree(compiled).query(published)[0].max(), cKDTree(published).query(compiled)[0].max()))

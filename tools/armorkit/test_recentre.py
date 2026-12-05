@@ -87,6 +87,26 @@ class RecentreTests(unittest.TestCase):
         self.assertEqual(out[6], lines[6].replace('      ', '            '))  # on the waist plane: held
         self.assertEqual(out[8:], lines[8:])  # normals and the badge node as they were
 
+    def test_normals_and_tangents_turn_with_the_surface_the_move_shears(self):
+        moved = shift(self.bones, self.parts)
+        moved.amount = np.array([[0.02, 0.08], [0.03, 0.08]])  # leaning with height, and front and back apart
+        d = 0.0005
+        for point in ([-0.18, 0.0, 1.3], [-0.18, 0.05, 1.45], [0.18, -0.03, 1.25]):  # on a side, by the front, in the waist's fade
+            point = np.array(point)
+            normal = np.array([np.sign(point[0]), 0.0, 0.0])
+            across = np.array([0.0, 1.0, 0.0])
+            a, b, c = moved(np.array([point, point + across * d, point + [0.0, 0.0, d]]))
+            face = np.cross(b - a, c - a) * np.sign(np.cross(across, [0.0, 0.0, 1.0]) @ normal)
+            face /= np.linalg.norm(face)
+            normals, tangents = moved.turned(point[None], normal[None], np.array([[0.0, 0.0, 1.0]]))
+            self.assertLess(float(normal @ face), np.cos(np.radians(3.0)))  # the move did turn the surface here
+            self.assertGreater(float(normals[0] @ face), np.cos(np.radians(0.5)))
+            up = (c - a) / np.linalg.norm(c - a)
+            self.assertGreater(float(tangents[0] @ up), np.cos(np.radians(0.5)))
+            self.assertAlmostEqual(float(tangents[0] @ normals[0]), 0.0, places=9)
+        held = np.array([[0.0, 0.18, 1.2]])
+        self.assertTrue(np.array_equal(moved.turned(held, np.array([[0.0, 1.0, 0.0]]))[0], [[0.0, 1.0, 0.0]]))
+
     def test_a_compiled_chest_is_matched_to_the_published_one_moved_whatever_its_order(self):
         moved = shift(self.bones, self.parts)
         moved.amount = np.array([[0.02, 0.0], [0.02, 0.0]])

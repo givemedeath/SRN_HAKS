@@ -4098,8 +4098,8 @@
     },
     {
      "name": "armorkit/recentre.py",
-     "sha256": "0a2cdef6dcc8134ade62fe8fe121f6fbe3ddd47ee3ae7a5054ca43a71d4233d7",
-     "bytes": 17280
+     "sha256": "128a737c8aafd5a67577dfacb30706245a4a7036160161f0c93f54937cabba8c",
+     "bytes": 21630
     }
    ],
    "resources": [
@@ -4190,7 +4190,7 @@
     },
     {
      "name": "pfh0_chest6020.mdl",
-     "sha256": "774979cbe63618e4544dc49c3b94d9b7ffb4cde12f1980a1f47f0df7713bb87e",
+     "sha256": "6e506bb03edf3f55f465532aaa8b9849764475c7601ff3dbb6ac2b03cf01f65d",
      "bytes": 667554
     },
     {
@@ -5045,8 +5045,8 @@
     },
     {
      "name": "armorkit/recentre.py",
-     "sha256": "0a2cdef6dcc8134ade62fe8fe121f6fbe3ddd47ee3ae7a5054ca43a71d4233d7",
-     "bytes": 17280
+     "sha256": "128a737c8aafd5a67577dfacb30706245a4a7036160161f0c93f54937cabba8c",
+     "bytes": 21630
     }
    ],
    "resources": [
@@ -5082,7 +5082,7 @@
     },
     {
      "name": "pfh2_chest6020.mdl",
-     "sha256": "52a87df4fa16b52f4b617652f16615134df9209e9116fb91057e9cbf2a091f07",
+     "sha256": "c618fde0f8d7cd4b3e9faec360c1fb6abe4bf8fd59ea448bf6d5529e2ae2dd04",
      "bytes": 667230
     },
     {
@@ -7189,8 +7189,8 @@
     },
     {
      "name": "armorkit/recentre.py",
-     "sha256": "0a2cdef6dcc8134ade62fe8fe121f6fbe3ddd47ee3ae7a5054ca43a71d4233d7",
-     "bytes": 17280
+     "sha256": "128a737c8aafd5a67577dfacb30706245a4a7036160161f0c93f54937cabba8c",
+     "bytes": 21630
     }
    ],
    "resources": [
@@ -7241,7 +7241,7 @@
     },
     {
      "name": "pfd0_chest6020.mdl",
-     "sha256": "83fd78394c253d15fc373d89122196fd20a30105774848e5b7664199986a3233",
+     "sha256": "fae0458e8dfbaa453dd6d8e6e7cc20f124464038fb6ee1dcfb39b8d4ccc63a3f",
      "bytes": 667450
     },
     {
@@ -8086,8 +8086,8 @@
     },
     {
      "name": "armorkit/recentre.py",
-     "sha256": "0a2cdef6dcc8134ade62fe8fe121f6fbe3ddd47ee3ae7a5054ca43a71d4233d7",
-     "bytes": 17280
+     "sha256": "128a737c8aafd5a67577dfacb30706245a4a7036160161f0c93f54937cabba8c",
+     "bytes": 21630
     }
    ],
    "resources": [
@@ -8128,7 +8128,7 @@
     },
     {
      "name": "pfd2_chest6020.mdl",
-     "sha256": "3deb0c4f016c0fb417fb61134a1a05391feedfd56b1bdb774a843d14a368385c",
+     "sha256": "c1baad2dcb35cd417be402fcf830bf37e43a67b3f31ab43e676d32a81a6023a5",
      "bytes": 667134
     },
     {
@@ -10235,8 +10235,8 @@
     },
     {
      "name": "armorkit/recentre.py",
-     "sha256": "0a2cdef6dcc8134ade62fe8fe121f6fbe3ddd47ee3ae7a5054ca43a71d4233d7",
-     "bytes": 17280
+     "sha256": "128a737c8aafd5a67577dfacb30706245a4a7036160161f0c93f54937cabba8c",
+     "bytes": 21630
     }
    ],
    "resources": [
@@ -10272,7 +10272,7 @@
     },
     {
      "name": "pfe0_chest6020.mdl",
-     "sha256": "fa165fd3591e3b239eccf0bcfc8a006b3b9bb32b2bcfbd2e14bff00b503e27e6",
+     "sha256": "25f02b8422f0f33160cfd4f50907007eb642a649662767660d6a92802e2200dc",
      "bytes": 667402
     },
     {
@@ -11117,8 +11117,8 @@
     },
     {
      "name": "armorkit/recentre.py",
-     "sha256": "0a2cdef6dcc8134ade62fe8fe121f6fbe3ddd47ee3ae7a5054ca43a71d4233d7",
-     "bytes": 17280
+     "sha256": "128a737c8aafd5a67577dfacb30706245a4a7036160161f0c93f54937cabba8c",
+     "bytes": 21630
     }
    ],
    "resources": [
@@ -11154,7 +11154,7 @@
     },
     {
      "name": "pfe2_chest6020.mdl",
-     "sha256": "fab8a045d0d36ee1cd95c8e0aa2f122f8a3bebf422f04b996c9bfcc89ce62ce3",
+     "sha256": "d7d57e782e7edcd7366de65ded871e3d00e44d5f7556d8cd367e05b87798d391",
      "bytes": 667086
     },
     {
@@ -13261,8 +13261,8 @@
     },
     {
      "name": "armorkit/recentre.py",
-     "sha256": "0a2cdef6dcc8134ade62fe8fe121f6fbe3ddd47ee3ae7a5054ca43a71d4233d7",
-     "bytes": 17280
+     "sha256": "128a737c8aafd5a67577dfacb30706245a4a7036160161f0c93f54937cabba8c",
+     "bytes": 21630
     }
    ],
    "resources": [
@@ -13298,7 +13298,7 @@
     },
     {
      "name": "pfo0_chest6020.mdl",
-     "sha256": "ecabb28c13fb70596328f4fed482bb0f0454f5af6a1ce7dc130a8b06ec5c39e9",
+     "sha256": "080f6fe779d5b485a8de9cbee0295f2c46756b88a841d78a2c976a1fbd1e8e56",
      "bytes": 667230
     },
     {
@@ -14143,8 +14143,8 @@
     },
     {
      "name": "armorkit/recentre.py",
-     "sha256": "0a2cdef6dcc8134ade62fe8fe121f6fbe3ddd47ee3ae7a5054ca43a71d4233d7",
-     "bytes": 17280
+     "sha256": "128a737c8aafd5a67577dfacb30706245a4a7036160161f0c93f54937cabba8c",
+     "bytes": 21630
     }
    ],
    "resources": [
@@ -14180,7 +14180,7 @@
     },
     {
      "name": "pfo2_chest6020.mdl",
-     "sha256": "53db316e09ed6926caa51a44072f45128d632b1a260af0eed76c1764da3ec49c",
+     "sha256": "a218364e8f89667bc9e164343c63690ba053d0165af6a4d2cf63c143885a598a",
      "bytes": 667182
     },
     {
@@ -16287,8 +16287,8 @@
     },
     {
      "name": "armorkit/recentre.py",
-     "sha256": "0a2cdef6dcc8134ade62fe8fe121f6fbe3ddd47ee3ae7a5054ca43a71d4233d7",
-     "bytes": 17280
+     "sha256": "128a737c8aafd5a67577dfacb30706245a4a7036160161f0c93f54937cabba8c",
+     "bytes": 21630
     }
    ],
    "resources": [
@@ -16324,7 +16324,7 @@
     },
     {
      "name": "pfg0_chest6020.mdl",
-     "sha256": "ae8f00bfff59afff599df25c82408e3e9876001e9c5fcf622c5360bb8f0c6e4d",
+     "sha256": "f29710ed783bff462da3306aa0b6cc43b2d0674746def4822beee2080f6c3dd1",
      "bytes": 667182
     },
     {
@@ -17169,8 +17169,8 @@
     },
     {
      "name": "armorkit/recentre.py",
-     "sha256": "0a2cdef6dcc8134ade62fe8fe121f6fbe3ddd47ee3ae7a5054ca43a71d4233d7",
-     "bytes": 17280
+     "sha256": "128a737c8aafd5a67577dfacb30706245a4a7036160161f0c93f54937cabba8c",
+     "bytes": 21630
     }
    ],
    "resources": [
@@ -17206,7 +17206,7 @@
     },
     {
      "name": "pfg2_chest6020.mdl",
-     "sha256": "a78fdf9efd197e06078983ff70b6fd840f376bc734de7be072ec13122a78cf7c",
+     "sha256": "e6e6f974cc2d67e043a46b3549f47724083a9c3d79ba8c7616eb69f6585f5e97",
      "bytes": 667134
     },
     {

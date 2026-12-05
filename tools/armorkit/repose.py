@@ -405,8 +405,9 @@ def outfit_joints(vertices, faces, body):
             require(len(tube) >= 2, f'The {"left" if sign < 0 else "right"} sleeve is a tube for too short a way to give the line of its arm')
             middle, straight = through(tube, start, marks['height'])
             shoulder = middle + straight * (height - middle[2]) / straight[2] if straight[2] < -0.2 else None
-            # where the body's own shoulder would lie on this outfit: as far from its middle as the body's is from its own
-            own = np.array([marks['middle'] + body['shoulder' + side][0] / scale, middle[1], height])
+            # where the body's own shoulder would lie on this outfit: as far from the torso's own middle, where its
+            # joints are put (`central`), as the body's is from its spine
+            own = np.array([marks['axis'] + body['shoulder' + side][0] / scale, middle[1], height])
             off = None if shoulder is None else np.abs(shoulder - own) / marks['height']
             if off is None or np.hypot(off[0], off[2]) > SHOULDER_OFF or off[1] > SHOULDER_BEHIND:
                 # a short, loose sleeve is wider than it is long, and the line through its few rings is no arm's: on a
