@@ -13,6 +13,7 @@
       "tools/armorkit/generate.py",
       "tools/armorkit/head-envelopes.json",
       "tools/armorkit/headgear.py",
+      "tools/armorkit/lanyard.py",
       "tools/armorkit/measure.py",
       "tools/armorkit/poses.py",
       "tools/armorkit/prints.py",
@@ -60,6 +61,7 @@
       "tools/armorkit/bake.py",
       "tools/armorkit/client.py",
       "tools/armorkit/client_fixture.py",
+      "tools/armorkit/logo.py",
       "tools/armorkit/measure.py",
       "tools/armorkit/poses.py",
       "tools/armorkit/prints.py",
@@ -129,6 +131,17 @@
       "tools/armorkit/head-envelopes.json",
       "tools/armorkit/measure.py",
       "tools/armorkit/registry.py",
+      "tools/armorkit/texture.py"
+    ],
+    "tools/armorkit/lanyard.py": [
+      "tools/armorkit/bodyskin.py",
+      "tools/armorkit/export.py",
+      "tools/armorkit/headgear.py",
+      "tools/armorkit/logo.py",
+      "tools/armorkit/measure.py",
+      "tools/armorkit/registry.py",
+      "tools/armorkit/robe.py",
+      "tools/armorkit/seams.py",
       "tools/armorkit/texture.py"
     ],
     "tools/armorkit/logo.py": [
@@ -305,6 +318,7 @@
       "tools/armorkit/__main__.py",
       "tools/armorkit/accessory.py",
       "tools/armorkit/bake.py",
+      "tools/armorkit/bodies.py",
       "tools/armorkit/brassard.py",
       "tools/armorkit/brief.py",
       "tools/armorkit/briefs/corpsec-siteguard-male-2.json",
@@ -350,6 +364,13 @@
       "tools/armorkit/ends.py",
       "tools/armorkit/seams.py",
       "tools/armorkit/split.py"
+    ],
+    "tools/armorkit/test_lanyard.py": [
+      "tools/armorkit/__init__.py",
+      "tools/armorkit/lanyard.py",
+      "tools/armorkit/logo.py",
+      "tools/armorkit/measure.py",
+      "tools/armorkit/poses.py"
     ],
     "tools/armorkit/test_measure.py": [
       "tools/armorkit/head-envelopes.json",
@@ -7213,6 +7234,7 @@
     "tools/armorkit/test_export.py",
     "tools/armorkit/test_generate.py",
     "tools/armorkit/test_joins.py",
+    "tools/armorkit/test_lanyard.py",
     "tools/armorkit/test_measure.py",
     "tools/armorkit/test_poses.py",
     "tools/armorkit/test_publish.py",
