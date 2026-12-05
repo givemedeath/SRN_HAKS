@@ -190,6 +190,10 @@ class CheckTests(unittest.TestCase):
             for wrong in ((['pmh0', 'pmh0'], ['chest']), ([], ['chest']), (['pmh0'], ['wing']), (['pmh0'], [])):
                 with self.assertRaises(ValueError):
                     bodies.check_spec(*wrong, 6020, [], 'pack')
+            with self.assertRaisesRegex(ValueError, 'A print cell is one of'):
+                bodies.check_spec(['pmh0'], ['chest'], 6020, [], 'pack', prints=[1, 8])
+            printed, _ = bodies.check_spec(['pmh0', 'pfh0'], ['chest'], 6020, [], 'pack', icons=False, prints=[2, 3])
+            self.assertEqual([actor['vars'].get('PRINT') for actor in printed['actors']][:2], [2, 3])
         count = 4 * len(bodies.VIEWS)
         self.assertEqual((len(document['shots']), len(layout['labels']), layout['columns'], layout['icons']), (count, count, len(bodies.VIEWS), True))
         self.assertEqual((document['haks'], document['tlk'], document['hold']), (['parts.hak', 'body.hak'], 'srn.tlk', 5.0))

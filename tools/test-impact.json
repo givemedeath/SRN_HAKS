@@ -15,6 +15,7 @@
       "tools/armorkit/headgear.py",
       "tools/armorkit/measure.py",
       "tools/armorkit/poses.py",
+      "tools/armorkit/prints.py",
       "tools/armorkit/publish.py",
       "tools/armorkit/reference.py",
       "tools/armorkit/refit.py",
@@ -61,6 +62,7 @@
       "tools/armorkit/client_fixture.py",
       "tools/armorkit/measure.py",
       "tools/armorkit/poses.py",
+      "tools/armorkit/prints.py",
       "tools/armorkit/registry.py"
     ],
     "tools/armorkit/bodyskin.py": [
@@ -147,9 +149,19 @@
       "tools/armorkit/client.py",
       "tools/armorkit/client_fixture.py",
       "tools/armorkit/logo.py",
+      "tools/armorkit/prints.py",
       "tools/armorkit/registry.py",
       "tools/armorkit/seams.py",
       "tools/armorkit/tables.py"
+    ],
+    "tools/armorkit/prints.py": [
+      "tools/armorkit/export.py",
+      "tools/armorkit/logo.py",
+      "tools/armorkit/measure.py",
+      "tools/armorkit/registry.py",
+      "tools/armorkit/texture.py",
+      "tools/headkit/__init__.py",
+      "tools/headkit/native_reader.py"
     ],
     "tools/armorkit/publish.py": [
       "PROVENANCE.md",
@@ -160,10 +172,12 @@
       "tools/armorkit/export.py",
       "tools/armorkit/logo.py",
       "tools/armorkit/measure.py",
+      "tools/armorkit/prints.py",
       "tools/armorkit/registry.py",
       "tools/armorkit/robe.py",
       "tools/armorkit/seams.py",
       "tools/armorkit/tables.py",
+      "tools/armorkit/texture.py",
       "tools/armorkit/toolchain.py",
       "tools/headkit/__init__.py",
       "tools/headkit/native_reader.py",
@@ -241,7 +255,9 @@
       "tools/armorkit/export.py",
       "tools/armorkit/headgear.py",
       "tools/armorkit/logo.py",
+      "tools/armorkit/measure.py",
       "tools/armorkit/poses.py",
+      "tools/armorkit/prints.py",
       "tools/armorkit/registry.py",
       "tools/armorkit/test_brief.py",
       "tools/armorkit/test_poses.py"
@@ -297,6 +313,7 @@
       "tools/armorkit/examples/registry.json",
       "tools/armorkit/generate.py",
       "tools/armorkit/poses.py",
+      "tools/armorkit/prints.py",
       "tools/armorkit/publish.py",
       "tools/armorkit/reference.py",
       "tools/armorkit/refit.py",
@@ -355,11 +372,13 @@
       "tools/armorkit/examples/registry.json",
       "tools/armorkit/export.py",
       "tools/armorkit/logo.py",
+      "tools/armorkit/prints.py",
       "tools/armorkit/publish.py",
       "tools/armorkit/registry.py",
       "tools/armorkit/tables.py",
       "tools/armorkit/test_registry.py",
-      "tools/armorkit/test_tables.py"
+      "tools/armorkit/test_tables.py",
+      "tools/armorkit/texture.py"
     ],
     "tools/armorkit/test_reduce.py": [
       "tools/armorkit/reduce.py",
@@ -6601,6 +6620,9 @@
       "srn_body",
       "srn_parts",
       "srn_robe"
+    ],
+    "tools/armorkit/prints.py": [
+      "srn_parts"
     ],
     "tools/armorkit/publish.py": [
       "srn_2da",

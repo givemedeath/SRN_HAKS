@@ -110,6 +110,25 @@ def write(folder, pictures=PICTURES):
     return list(FILES)
 
 
+def node_failures(text, node, material=MATERIAL, strip=STRIP):
+    """Why the ASCII model `text` does not carry its badge as it must, as a list: the badge's node `node` names
+    `material` and `strip` and is the one transparent node (`BADGE_LINES`); every other node stays opaque. The
+    logo's badge on a brassard and the print's on a chest (`prints`) are held to it alike."""
+    before, found, rest = text.partition(f'node trimesh {node}\n')
+    if not found:
+        return [f'the model has no badge node {node}']
+    badge, _, after = rest.partition('endnode')
+    badge_lines = {line.strip() for line in badge.splitlines()}
+    transparent = {line.strip() for line in BADGE_LINES}
+    if f'materialname {material}' not in badge_lines or f'bitmap {strip}' not in badge_lines:
+        return [f'the badge does not name the material {material} and the strip {strip}']
+    if not transparent <= badge_lines:
+        return ['the badge is not a transparent node: its clear texels would draw black']
+    if transparent & {line.strip() for line in (before + after).splitlines()}:
+        return ['another node is a transparent node: only the badge may be']
+    return []
+
+
 def reads_right(vertices, faces, uvs, outward, up):
     """Why a badge would not read the right way round, as a list of reasons; empty when it does.
 

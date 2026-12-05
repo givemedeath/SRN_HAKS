@@ -39,14 +39,20 @@ def token(slot, side):
     return tokens[0] if len(tokens) == 1 else next(name for name in tokens if name.endswith(side))
 
 
+BADGES = ('srn_logos', 'srn_prints')  # the strips a badge is drawn from: `logo.STRIP`, `prints.STRIP`
+
+
 def rig(blob):
     """{bone: 4x4 world matrix} of a body model's bind pose."""
     return native_motion.sample(anim_library.load_model(None, blob)['nodes'])
 
 
 def mesh(blob, name, world):
-    """(vertices, faces) of a rigid part model, moved into body space by its bone's bind matrix."""
-    meshes = native_reader.decode(blob, name, require_tangents=False, apply_rigid_transforms=True, allow_constant_alpha=True)
+    """(vertices, faces) of a rigid part model, moved into body space by its bone's bind matrix. A badge (a mesh
+    on the logo or print strip, `BADGES`) is a picture laid on the part, not its surface, and is left out: an open
+    sheet in front of a chest would turn what is inside it and what is out."""
+    meshes = [mesh for mesh in native_reader.decode(blob, name, require_tangents=False, apply_rigid_transforms=True, allow_constant_alpha=True)
+              if ((mesh.get('textures') or [''])[0] or '').lower() not in BADGES]
     require(meshes, 'Model has no rigid mesh: ' + name)
     offsets = np.cumsum([0] + [len(m['position']) for m in meshes])
     vertices = np.concatenate([m['position'] for m in meshes]) @ world[:3, :3].T + world[:3, 3]
