@@ -748,6 +748,14 @@ ASCII model as a robe is; the neck stays rigid. The check of a piece over 3010 l
 four logos. Next: the user's look at it, then the other 18 bodies, then publication (`publish.survey` takes
 ASCII models of robes only so far).
 
+Same day, user: "Yes, all 20", then "Publish as is". Built on all 20 bodies (every gate passed), seen in the
+client from a trial publication on all 20 standing and with the arms up (`wear --under 3010 --under-without robe
+--cells`), and on five in Street Casual's realistic colours. `publish.survey` now takes a neck part's ASCII model
+and a drawn piece's material file (a trial had dropped the lanyard's). Published as neck 2000 (neckwear) with a
+new `srn_2da/parts_neck.2da`. Seen and left as published: in an outfit's own colours the strap (cloth 1) all but
+disappears on a cloth-1 shirt and the card (leather 1) takes the belt's colour; the neck part is coloured on its
+own in game. D is done. Next: E (office 5010, street vendor 4020).
+
 State: brief rewritten without the jacket and sealed as `street-casual-male/reference-v3`; one Qwen image,
 `run-1/image-0.png`, seed 20261126. `reference-v2` keeps the image with the jacket, `reference-v1` the first
 design. Next: the user's review of the `reference-v3` image.

@@ -1298,6 +1298,130 @@
    ]
   },
   {
+   "slot": "neck",
+   "number": 2000,
+   "neckCategory": "neckwear",
+   "families": [
+    "accessory",
+    "corporate",
+    "civilian"
+   ],
+   "genderedCut": false,
+   "tiers": {},
+   "coverage": {
+    "skin": true,
+    "headgear": false
+   },
+   "channels": [
+    "skin",
+    "cloth1",
+    "leather1",
+    "metal2"
+   ],
+   "badge": {
+    "positions": [
+     "lanyard"
+    ]
+   },
+   "bodies": [
+    "pmh0",
+    "pmh2",
+    "pmd0",
+    "pmd2",
+    "pme0",
+    "pme2",
+    "pmo0",
+    "pmo2",
+    "pmg0",
+    "pmg2",
+    "pfh0",
+    "pfh2",
+    "pfd0",
+    "pfd2",
+    "pfe0",
+    "pfe2",
+    "pfo0",
+    "pfo2",
+    "pfg0",
+    "pfg2"
+   ],
+   "mesh": "skinned",
+   "table": "parts_neck",
+   "block": "standalone",
+   "itemFields": [
+    "xArmorPart_Neck"
+   ],
+   "itemModelIndices": [
+    9
+   ],
+   "models": {
+    "pmh0": [
+     "pmh0_neck2000"
+    ],
+    "pmh2": [
+     "pmh2_neck2000"
+    ],
+    "pmd0": [
+     "pmd0_neck2000"
+    ],
+    "pmd2": [
+     "pmd2_neck2000"
+    ],
+    "pme0": [
+     "pme0_neck2000"
+    ],
+    "pme2": [
+     "pme2_neck2000"
+    ],
+    "pmo0": [
+     "pmo0_neck2000"
+    ],
+    "pmo2": [
+     "pmo2_neck2000"
+    ],
+    "pmg0": [
+     "pmg0_neck2000"
+    ],
+    "pmg2": [
+     "pmg2_neck2000"
+    ],
+    "pfh0": [
+     "pfh0_neck2000"
+    ],
+    "pfh2": [
+     "pfh2_neck2000"
+    ],
+    "pfd0": [
+     "pfd0_neck2000"
+    ],
+    "pfd2": [
+     "pfd2_neck2000"
+    ],
+    "pfe0": [
+     "pfe0_neck2000"
+    ],
+    "pfe2": [
+     "pfe2_neck2000"
+    ],
+    "pfo0": [
+     "pfo0_neck2000"
+    ],
+    "pfo2": [
+     "pfo2_neck2000"
+    ],
+    "pfg0": [
+     "pfg0_neck2000"
+    ],
+    "pfg2": [
+     "pfg2_neck2000"
+    ]
+   },
+   "tintTextures": [
+    "pfh0_neck2000",
+    "pmh0_neck2000"
+   ]
+  },
+  {
    "slot": "pelvis",
    "number": 3010,
    "set": "street-casual",
@@ -2513,6 +2637,16 @@
    "lone-star": 11
   }
  },
+ "print": {
+  "material": "srn_print",
+  "parameter": "PrintCell",
+  "strip": "srn_prints",
+  "cells": {
+   "troll-pride": 1,
+   "barrens": 2,
+   "jack-in": 3
+  }
+ },
  "pack": "srn_parts",
  "robePack": "srn_robe",
  "tablePack": "srn_2da",
@@ -2523,6 +2657,7 @@
   "parts_foot",
   "parts_hand",
   "parts_legs",
+  "parts_neck",
   "parts_pelvis",
   "parts_robe",
   "parts_shin",
@@ -42390,16 +42525,841 @@
      "bytes": 3145746
     }
    ]
+  },
+  {
+   "model": "badge-lanyard",
+   "body": "pfd0",
+   "number": 2000,
+   "tier": 1,
+   "brief": null,
+   "bake": {
+    "sha256": "b66ecfdb51546a2f97dacfe7a43f80ae041f87393200d37a7fe6307840e2744d",
+    "materials": [],
+    "triangles": 776
+   },
+   "records": [
+    {
+     "name": "armorkit/lanyard.py",
+     "sha256": "bed254992ed9774955ceb4ca1ffc0325f984530158c923627a57f7323516bb27",
+     "bytes": 28328
+    },
+    {
+     "name": "armorkit/logo.py",
+     "sha256": "ee74651fbc966003f0c0c05afe982af279f5f1cbb86cd7f428370eaf72438d70",
+     "bytes": 10204
+    }
+   ],
+   "resources": [
+    {
+     "name": "pfd0_neck2000.mdl",
+     "sha256": "dabdd23d65058ad9765e0e1e3a82aabbc706277194e4b15d7a4ecf15c81ec2a5",
+     "bytes": 188042
+    },
+    {
+     "name": "pfd0_neck2000.mtr",
+     "sha256": "cd279919e4b469ee934a8d270f650ba54f5a1dfd7d18e819203fe2fa958c6d38",
+     "bytes": 170
+    },
+    {
+     "name": "pfd0_neck2000.plt",
+     "sha256": "e4207701079b71bfe377bd66178888539a5f722f4345848b9350d06fb3b402d6",
+     "bytes": 131096
+    }
+   ]
+  },
+  {
+   "model": "badge-lanyard",
+   "body": "pfd2",
+   "number": 2000,
+   "tier": 1,
+   "brief": null,
+   "bake": {
+    "sha256": "282393a3dc7d54f2e31626cc69fa1af5f9443d39c806d91ac00966a0bf620ac0",
+    "materials": [],
+    "triangles": 776
+   },
+   "records": [
+    {
+     "name": "armorkit/lanyard.py",
+     "sha256": "bed254992ed9774955ceb4ca1ffc0325f984530158c923627a57f7323516bb27",
+     "bytes": 28328
+    },
+    {
+     "name": "armorkit/logo.py",
+     "sha256": "ee74651fbc966003f0c0c05afe982af279f5f1cbb86cd7f428370eaf72438d70",
+     "bytes": 10204
+    }
+   ],
+   "resources": [
+    {
+     "name": "neck2000r_1001.tga",
+     "sha256": "10019c80b87aa9364bfc2d86dcc6fe4730c2206daa3a29ff0266e34b73719799",
+     "bytes": 196626
+    },
+    {
+     "name": "pfd2_neck2000.mdl",
+     "sha256": "67a8ac655c19a49f58409063c59a563350c62ee42ddfe4e157bf40ae4f95fd35",
+     "bytes": 188020
+    },
+    {
+     "name": "pfd2_neck2000.mtr",
+     "sha256": "9cae1201df855a5a79f9d1a8e1abbe335c0195c779d3c92ec947f3120f996e6d",
+     "bytes": 170
+    },
+    {
+     "name": "pfd2_neck2000.plt",
+     "sha256": "e4207701079b71bfe377bd66178888539a5f722f4345848b9350d06fb3b402d6",
+     "bytes": 131096
+    }
+   ]
+  },
+  {
+   "model": "badge-lanyard",
+   "body": "pfe0",
+   "number": 2000,
+   "tier": 1,
+   "brief": null,
+   "bake": {
+    "sha256": "52ce2237ca54184b78911d33703f4c4cf5a59267c20d85093387c2c0fbac5a24",
+    "materials": [],
+    "triangles": 776
+   },
+   "records": [
+    {
+     "name": "armorkit/lanyard.py",
+     "sha256": "bed254992ed9774955ceb4ca1ffc0325f984530158c923627a57f7323516bb27",
+     "bytes": 28328
+    },
+    {
+     "name": "armorkit/logo.py",
+     "sha256": "ee74651fbc966003f0c0c05afe982af279f5f1cbb86cd7f428370eaf72438d70",
+     "bytes": 10204
+    }
+   ],
+   "resources": [
+    {
+     "name": "pfe0_neck2000.mdl",
+     "sha256": "3833b0add66422ae2585eaa43fe12869f19d1faaf09a69a6d0c078cc081c8db8",
+     "bytes": 188070
+    },
+    {
+     "name": "pfe0_neck2000.mtr",
+     "sha256": "cd279919e4b469ee934a8d270f650ba54f5a1dfd7d18e819203fe2fa958c6d38",
+     "bytes": 170
+    },
+    {
+     "name": "pfe0_neck2000.plt",
+     "sha256": "e4207701079b71bfe377bd66178888539a5f722f4345848b9350d06fb3b402d6",
+     "bytes": 131096
+    }
+   ]
+  },
+  {
+   "model": "badge-lanyard",
+   "body": "pfe2",
+   "number": 2000,
+   "tier": 1,
+   "brief": null,
+   "bake": {
+    "sha256": "7ad4b6a6fd6390d88b1c45b7afc3f03d82d5d8ef68635f05cf8e301192f4fa76",
+    "materials": [],
+    "triangles": 776
+   },
+   "records": [
+    {
+     "name": "armorkit/lanyard.py",
+     "sha256": "bed254992ed9774955ceb4ca1ffc0325f984530158c923627a57f7323516bb27",
+     "bytes": 28328
+    },
+    {
+     "name": "armorkit/logo.py",
+     "sha256": "ee74651fbc966003f0c0c05afe982af279f5f1cbb86cd7f428370eaf72438d70",
+     "bytes": 10204
+    }
+   ],
+   "resources": [
+    {
+     "name": "pfe2_neck2000.mdl",
+     "sha256": "4191ac2e00f0fb03c7bf9a81656ed4f4a66b8458948fe5e3521799de33fc7c7e",
+     "bytes": 188077
+    },
+    {
+     "name": "pfe2_neck2000.mtr",
+     "sha256": "9cae1201df855a5a79f9d1a8e1abbe335c0195c779d3c92ec947f3120f996e6d",
+     "bytes": 170
+    },
+    {
+     "name": "pfe2_neck2000.plt",
+     "sha256": "e4207701079b71bfe377bd66178888539a5f722f4345848b9350d06fb3b402d6",
+     "bytes": 131096
+    }
+   ]
+  },
+  {
+   "model": "badge-lanyard",
+   "body": "pfg0",
+   "number": 2000,
+   "tier": 1,
+   "brief": null,
+   "bake": {
+    "sha256": "6a9d23a4ca5a14bfb0bc4d9636799080d90213a9592c27a4be517f7504cd7f59",
+    "materials": [],
+    "triangles": 776
+   },
+   "records": [
+    {
+     "name": "armorkit/lanyard.py",
+     "sha256": "bed254992ed9774955ceb4ca1ffc0325f984530158c923627a57f7323516bb27",
+     "bytes": 28328
+    },
+    {
+     "name": "armorkit/logo.py",
+     "sha256": "ee74651fbc966003f0c0c05afe982af279f5f1cbb86cd7f428370eaf72438d70",
+     "bytes": 10204
+    }
+   ],
+   "resources": [
+    {
+     "name": "pfg0_neck2000.mdl",
+     "sha256": "961a12ef8b6057577622d4f94f5d5357d0917f981f5a3492343aa718bc3b3c7b",
+     "bytes": 188096
+    },
+    {
+     "name": "pfg0_neck2000.mtr",
+     "sha256": "cd279919e4b469ee934a8d270f650ba54f5a1dfd7d18e819203fe2fa958c6d38",
+     "bytes": 170
+    },
+    {
+     "name": "pfg0_neck2000.plt",
+     "sha256": "e4207701079b71bfe377bd66178888539a5f722f4345848b9350d06fb3b402d6",
+     "bytes": 131096
+    }
+   ]
+  },
+  {
+   "model": "badge-lanyard",
+   "body": "pfg2",
+   "number": 2000,
+   "tier": 1,
+   "brief": null,
+   "bake": {
+    "sha256": "c6cb818128c8105704882c3a2de68a6eac3cd5a780bf154ccf5b71337bda9430",
+    "materials": [],
+    "triangles": 776
+   },
+   "records": [
+    {
+     "name": "armorkit/lanyard.py",
+     "sha256": "bed254992ed9774955ceb4ca1ffc0325f984530158c923627a57f7323516bb27",
+     "bytes": 28328
+    },
+    {
+     "name": "armorkit/logo.py",
+     "sha256": "ee74651fbc966003f0c0c05afe982af279f5f1cbb86cd7f428370eaf72438d70",
+     "bytes": 10204
+    }
+   ],
+   "resources": [
+    {
+     "name": "pfg2_neck2000.mdl",
+     "sha256": "dabb4a62ed87804c5ecd55d26bfceea66ee9f7094f4e84270b52f4d6354bd78b",
+     "bytes": 188098
+    },
+    {
+     "name": "pfg2_neck2000.mtr",
+     "sha256": "9cae1201df855a5a79f9d1a8e1abbe335c0195c779d3c92ec947f3120f996e6d",
+     "bytes": 170
+    },
+    {
+     "name": "pfg2_neck2000.plt",
+     "sha256": "e4207701079b71bfe377bd66178888539a5f722f4345848b9350d06fb3b402d6",
+     "bytes": 131096
+    }
+   ]
+  },
+  {
+   "model": "badge-lanyard",
+   "body": "pfh0",
+   "number": 2000,
+   "tier": 1,
+   "brief": null,
+   "bake": {
+    "sha256": "5db8a8771105be3048d56d15391169490ebb9460abc510d76c1c7a1a907624d3",
+    "materials": [],
+    "triangles": 776
+   },
+   "records": [
+    {
+     "name": "armorkit/lanyard.py",
+     "sha256": "bed254992ed9774955ceb4ca1ffc0325f984530158c923627a57f7323516bb27",
+     "bytes": 28328
+    },
+    {
+     "name": "armorkit/logo.py",
+     "sha256": "ee74651fbc966003f0c0c05afe982af279f5f1cbb86cd7f428370eaf72438d70",
+     "bytes": 10204
+    }
+   ],
+   "resources": [
+    {
+     "name": "neck2000n_846a.tga",
+     "sha256": "846ad7ee48498b4f30ecead386e17732280ccefd5ce43af4ca5e35319d3eeea4",
+     "bytes": 196626
+    },
+    {
+     "name": "neck2000r_6efe.tga",
+     "sha256": "6efe8ba3bbc2bf27a3848ffeb3a6da9d4062e66ca50c093f112800ef39ddccd2",
+     "bytes": 196626
+    },
+    {
+     "name": "pfh0_neck2000.mdl",
+     "sha256": "c061196c7bd42fd6f76b42e410ef4514be97bae0058f1c26f861128d4d9e1ac4",
+     "bytes": 188066
+    },
+    {
+     "name": "pfh0_neck2000.mtr",
+     "sha256": "cd279919e4b469ee934a8d270f650ba54f5a1dfd7d18e819203fe2fa958c6d38",
+     "bytes": 170
+    },
+    {
+     "name": "pfh0_neck2000.plt",
+     "sha256": "e4207701079b71bfe377bd66178888539a5f722f4345848b9350d06fb3b402d6",
+     "bytes": 131096
+    }
+   ]
+  },
+  {
+   "model": "badge-lanyard",
+   "body": "pfh2",
+   "number": 2000,
+   "tier": 1,
+   "brief": null,
+   "bake": {
+    "sha256": "37cb7a589374f2e32b255da74bb2071928652484b542ea8b203a3ba1c1758d67",
+    "materials": [],
+    "triangles": 776
+   },
+   "records": [
+    {
+     "name": "armorkit/lanyard.py",
+     "sha256": "bed254992ed9774955ceb4ca1ffc0325f984530158c923627a57f7323516bb27",
+     "bytes": 28328
+    },
+    {
+     "name": "armorkit/logo.py",
+     "sha256": "ee74651fbc966003f0c0c05afe982af279f5f1cbb86cd7f428370eaf72438d70",
+     "bytes": 10204
+    }
+   ],
+   "resources": [
+    {
+     "name": "pfh2_neck2000.mdl",
+     "sha256": "1e552f3895e6ede342a940b34919112c8ca162b76419fc10be7c01630f7a23b1",
+     "bytes": 188084
+    },
+    {
+     "name": "pfh2_neck2000.mtr",
+     "sha256": "9cae1201df855a5a79f9d1a8e1abbe335c0195c779d3c92ec947f3120f996e6d",
+     "bytes": 170
+    },
+    {
+     "name": "pfh2_neck2000.plt",
+     "sha256": "e4207701079b71bfe377bd66178888539a5f722f4345848b9350d06fb3b402d6",
+     "bytes": 131096
+    }
+   ]
+  },
+  {
+   "model": "badge-lanyard",
+   "body": "pfo0",
+   "number": 2000,
+   "tier": 1,
+   "brief": null,
+   "bake": {
+    "sha256": "0e22b4efd4aa0f1315ac5478e08219c9ec1ba7ce8cf9dd6760163a41d3655ba3",
+    "materials": [],
+    "triangles": 776
+   },
+   "records": [
+    {
+     "name": "armorkit/lanyard.py",
+     "sha256": "bed254992ed9774955ceb4ca1ffc0325f984530158c923627a57f7323516bb27",
+     "bytes": 28328
+    },
+    {
+     "name": "armorkit/logo.py",
+     "sha256": "ee74651fbc966003f0c0c05afe982af279f5f1cbb86cd7f428370eaf72438d70",
+     "bytes": 10204
+    }
+   ],
+   "resources": [
+    {
+     "name": "pfo0_neck2000.mdl",
+     "sha256": "b831e2239ef05abbbea847543e0d48fa5e20fd003bba93c7b759f7b1fa62ddae",
+     "bytes": 188078
+    },
+    {
+     "name": "pfo0_neck2000.mtr",
+     "sha256": "cd279919e4b469ee934a8d270f650ba54f5a1dfd7d18e819203fe2fa958c6d38",
+     "bytes": 170
+    },
+    {
+     "name": "pfo0_neck2000.plt",
+     "sha256": "e4207701079b71bfe377bd66178888539a5f722f4345848b9350d06fb3b402d6",
+     "bytes": 131096
+    }
+   ]
+  },
+  {
+   "model": "badge-lanyard",
+   "body": "pfo2",
+   "number": 2000,
+   "tier": 1,
+   "brief": null,
+   "bake": {
+    "sha256": "967b9c0f9df2516b6c1ec1525e4fd15f6ac585386ab7ae35daaea2668bd364c6",
+    "materials": [],
+    "triangles": 776
+   },
+   "records": [
+    {
+     "name": "armorkit/lanyard.py",
+     "sha256": "bed254992ed9774955ceb4ca1ffc0325f984530158c923627a57f7323516bb27",
+     "bytes": 28328
+    },
+    {
+     "name": "armorkit/logo.py",
+     "sha256": "ee74651fbc966003f0c0c05afe982af279f5f1cbb86cd7f428370eaf72438d70",
+     "bytes": 10204
+    }
+   ],
+   "resources": [
+    {
+     "name": "pfo2_neck2000.mdl",
+     "sha256": "b978dcf39098b0c63b5eeb958f292857293ec6d2be81a09bacb8c98755478e0b",
+     "bytes": 188079
+    },
+    {
+     "name": "pfo2_neck2000.mtr",
+     "sha256": "9cae1201df855a5a79f9d1a8e1abbe335c0195c779d3c92ec947f3120f996e6d",
+     "bytes": 170
+    },
+    {
+     "name": "pfo2_neck2000.plt",
+     "sha256": "e4207701079b71bfe377bd66178888539a5f722f4345848b9350d06fb3b402d6",
+     "bytes": 131096
+    }
+   ]
+  },
+  {
+   "model": "badge-lanyard",
+   "body": "pmd0",
+   "number": 2000,
+   "tier": 1,
+   "brief": null,
+   "bake": {
+    "sha256": "67e6242b1a33f877284862241f53d6bdb237799e07b1c3faae8f3eb4fd67d0da",
+    "materials": [],
+    "triangles": 776
+   },
+   "records": [
+    {
+     "name": "armorkit/lanyard.py",
+     "sha256": "bed254992ed9774955ceb4ca1ffc0325f984530158c923627a57f7323516bb27",
+     "bytes": 28328
+    },
+    {
+     "name": "armorkit/logo.py",
+     "sha256": "ee74651fbc966003f0c0c05afe982af279f5f1cbb86cd7f428370eaf72438d70",
+     "bytes": 10204
+    }
+   ],
+   "resources": [
+    {
+     "name": "pmd0_neck2000.mdl",
+     "sha256": "096a8afc9e2fbffe5d7225bd62230ee86e12d23f4636d944f2af9a291b404d71",
+     "bytes": 180799
+    },
+    {
+     "name": "pmd0_neck2000.mtr",
+     "sha256": "cd279919e4b469ee934a8d270f650ba54f5a1dfd7d18e819203fe2fa958c6d38",
+     "bytes": 170
+    },
+    {
+     "name": "pmd0_neck2000.plt",
+     "sha256": "52637c7be54fec4f53285e7cf07a4246a9a95e561b1064ea903d988855275c4b",
+     "bytes": 131096
+    }
+   ]
+  },
+  {
+   "model": "badge-lanyard",
+   "body": "pmd2",
+   "number": 2000,
+   "tier": 1,
+   "brief": null,
+   "bake": {
+    "sha256": "b6c10ffffab826ba026dcb9dedfd8870bdf44e20b3f21bb06d3fc30e91c29f3d",
+    "materials": [],
+    "triangles": 776
+   },
+   "records": [
+    {
+     "name": "armorkit/lanyard.py",
+     "sha256": "bed254992ed9774955ceb4ca1ffc0325f984530158c923627a57f7323516bb27",
+     "bytes": 28328
+    },
+    {
+     "name": "armorkit/logo.py",
+     "sha256": "ee74651fbc966003f0c0c05afe982af279f5f1cbb86cd7f428370eaf72438d70",
+     "bytes": 10204
+    }
+   ],
+   "resources": [
+    {
+     "name": "pmd2_neck2000.mdl",
+     "sha256": "ce0c124b5daf693cfb24131bdca102adc029487e56d5602b82e61d722556561f",
+     "bytes": 180803
+    },
+    {
+     "name": "pmd2_neck2000.mtr",
+     "sha256": "9cae1201df855a5a79f9d1a8e1abbe335c0195c779d3c92ec947f3120f996e6d",
+     "bytes": 170
+    },
+    {
+     "name": "pmd2_neck2000.plt",
+     "sha256": "52637c7be54fec4f53285e7cf07a4246a9a95e561b1064ea903d988855275c4b",
+     "bytes": 131096
+    }
+   ]
+  },
+  {
+   "model": "badge-lanyard",
+   "body": "pme0",
+   "number": 2000,
+   "tier": 1,
+   "brief": null,
+   "bake": {
+    "sha256": "3a2fb7f20b96a5ffcfa61380e8956618e6c0fbec985e01479c7ddf18ad57f84f",
+    "materials": [],
+    "triangles": 776
+   },
+   "records": [
+    {
+     "name": "armorkit/lanyard.py",
+     "sha256": "bed254992ed9774955ceb4ca1ffc0325f984530158c923627a57f7323516bb27",
+     "bytes": 28328
+    },
+    {
+     "name": "armorkit/logo.py",
+     "sha256": "ee74651fbc966003f0c0c05afe982af279f5f1cbb86cd7f428370eaf72438d70",
+     "bytes": 10204
+    }
+   ],
+   "resources": [
+    {
+     "name": "pme0_neck2000.mdl",
+     "sha256": "19a9b3506f78814f31f414ae8d047e5b09c10627af761d1879a6d07435e57b1f",
+     "bytes": 180777
+    },
+    {
+     "name": "pme0_neck2000.mtr",
+     "sha256": "cd279919e4b469ee934a8d270f650ba54f5a1dfd7d18e819203fe2fa958c6d38",
+     "bytes": 170
+    },
+    {
+     "name": "pme0_neck2000.plt",
+     "sha256": "52637c7be54fec4f53285e7cf07a4246a9a95e561b1064ea903d988855275c4b",
+     "bytes": 131096
+    }
+   ]
+  },
+  {
+   "model": "badge-lanyard",
+   "body": "pme2",
+   "number": 2000,
+   "tier": 1,
+   "brief": null,
+   "bake": {
+    "sha256": "9b9ff9a176acbf03ffbdd8cbea30cc9f860856a46517664bc2f4644b1b1e7d36",
+    "materials": [],
+    "triangles": 776
+   },
+   "records": [
+    {
+     "name": "armorkit/lanyard.py",
+     "sha256": "bed254992ed9774955ceb4ca1ffc0325f984530158c923627a57f7323516bb27",
+     "bytes": 28328
+    },
+    {
+     "name": "armorkit/logo.py",
+     "sha256": "ee74651fbc966003f0c0c05afe982af279f5f1cbb86cd7f428370eaf72438d70",
+     "bytes": 10204
+    }
+   ],
+   "resources": [
+    {
+     "name": "pme2_neck2000.mdl",
+     "sha256": "c4c4b75a4e2ee03cf4bec8b2721f348f89eec911821d99fd67cb0da6e9c0e931",
+     "bytes": 180822
+    },
+    {
+     "name": "pme2_neck2000.mtr",
+     "sha256": "9cae1201df855a5a79f9d1a8e1abbe335c0195c779d3c92ec947f3120f996e6d",
+     "bytes": 170
+    },
+    {
+     "name": "pme2_neck2000.plt",
+     "sha256": "52637c7be54fec4f53285e7cf07a4246a9a95e561b1064ea903d988855275c4b",
+     "bytes": 131096
+    }
+   ]
+  },
+  {
+   "model": "badge-lanyard",
+   "body": "pmg0",
+   "number": 2000,
+   "tier": 1,
+   "brief": null,
+   "bake": {
+    "sha256": "5b2e991046e6ad4836fb0cb40e1a496671d2c3177583d5517aa83cb62ba72421",
+    "materials": [],
+    "triangles": 776
+   },
+   "records": [
+    {
+     "name": "armorkit/lanyard.py",
+     "sha256": "bed254992ed9774955ceb4ca1ffc0325f984530158c923627a57f7323516bb27",
+     "bytes": 28328
+    },
+    {
+     "name": "armorkit/logo.py",
+     "sha256": "ee74651fbc966003f0c0c05afe982af279f5f1cbb86cd7f428370eaf72438d70",
+     "bytes": 10204
+    }
+   ],
+   "resources": [
+    {
+     "name": "pmg0_neck2000.mdl",
+     "sha256": "f60d1f52b718f2330b3c04f74712fc786af8030875f5a9a66e827a8b50336c64",
+     "bytes": 180821
+    },
+    {
+     "name": "pmg0_neck2000.mtr",
+     "sha256": "cd279919e4b469ee934a8d270f650ba54f5a1dfd7d18e819203fe2fa958c6d38",
+     "bytes": 170
+    },
+    {
+     "name": "pmg0_neck2000.plt",
+     "sha256": "52637c7be54fec4f53285e7cf07a4246a9a95e561b1064ea903d988855275c4b",
+     "bytes": 131096
+    }
+   ]
+  },
+  {
+   "model": "badge-lanyard",
+   "body": "pmg2",
+   "number": 2000,
+   "tier": 1,
+   "brief": null,
+   "bake": {
+    "sha256": "6ce4ef2627f11623da7545af7ba85db078767acd4870a6f8c80ab21121e98abb",
+    "materials": [],
+    "triangles": 776
+   },
+   "records": [
+    {
+     "name": "armorkit/lanyard.py",
+     "sha256": "bed254992ed9774955ceb4ca1ffc0325f984530158c923627a57f7323516bb27",
+     "bytes": 28328
+    },
+    {
+     "name": "armorkit/logo.py",
+     "sha256": "ee74651fbc966003f0c0c05afe982af279f5f1cbb86cd7f428370eaf72438d70",
+     "bytes": 10204
+    }
+   ],
+   "resources": [
+    {
+     "name": "pmg2_neck2000.mdl",
+     "sha256": "1731c9d251a85fb44dd6a6f4a043edcbe3c171051a18a7af128c882b3b7b1f90",
+     "bytes": 180812
+    },
+    {
+     "name": "pmg2_neck2000.mtr",
+     "sha256": "9cae1201df855a5a79f9d1a8e1abbe335c0195c779d3c92ec947f3120f996e6d",
+     "bytes": 170
+    },
+    {
+     "name": "pmg2_neck2000.plt",
+     "sha256": "52637c7be54fec4f53285e7cf07a4246a9a95e561b1064ea903d988855275c4b",
+     "bytes": 131096
+    }
+   ]
+  },
+  {
+   "model": "badge-lanyard",
+   "body": "pmh0",
+   "number": 2000,
+   "tier": 1,
+   "brief": null,
+   "bake": {
+    "sha256": "6c08b6e1590ff2c2ecb988d6a74df19d95a0c09ef466f0c0a5bc729d489adbc7",
+    "materials": [],
+    "triangles": 776
+   },
+   "records": [
+    {
+     "name": "armorkit/lanyard.py",
+     "sha256": "bed254992ed9774955ceb4ca1ffc0325f984530158c923627a57f7323516bb27",
+     "bytes": 28328
+    },
+    {
+     "name": "armorkit/logo.py",
+     "sha256": "ee74651fbc966003f0c0c05afe982af279f5f1cbb86cd7f428370eaf72438d70",
+     "bytes": 10204
+    }
+   ],
+   "resources": [
+    {
+     "name": "pmh0_neck2000.mdl",
+     "sha256": "29150f5fe978f442183dc9eb361465214070078a3b99f80dd962009a82d4aced",
+     "bytes": 180771
+    },
+    {
+     "name": "pmh0_neck2000.mtr",
+     "sha256": "cd279919e4b469ee934a8d270f650ba54f5a1dfd7d18e819203fe2fa958c6d38",
+     "bytes": 170
+    },
+    {
+     "name": "pmh0_neck2000.plt",
+     "sha256": "52637c7be54fec4f53285e7cf07a4246a9a95e561b1064ea903d988855275c4b",
+     "bytes": 131096
+    }
+   ]
+  },
+  {
+   "model": "badge-lanyard",
+   "body": "pmh2",
+   "number": 2000,
+   "tier": 1,
+   "brief": null,
+   "bake": {
+    "sha256": "fb8216ae414fdf535a9e63b7f1db502cb411c423baf66ccad4fbc466cb35da95",
+    "materials": [],
+    "triangles": 776
+   },
+   "records": [
+    {
+     "name": "armorkit/lanyard.py",
+     "sha256": "bed254992ed9774955ceb4ca1ffc0325f984530158c923627a57f7323516bb27",
+     "bytes": 28328
+    },
+    {
+     "name": "armorkit/logo.py",
+     "sha256": "ee74651fbc966003f0c0c05afe982af279f5f1cbb86cd7f428370eaf72438d70",
+     "bytes": 10204
+    }
+   ],
+   "resources": [
+    {
+     "name": "pmh2_neck2000.mdl",
+     "sha256": "e56e773d3e336aefe02d25db225d7bc16f8d7493d1430b737648882730331056",
+     "bytes": 180813
+    },
+    {
+     "name": "pmh2_neck2000.mtr",
+     "sha256": "9cae1201df855a5a79f9d1a8e1abbe335c0195c779d3c92ec947f3120f996e6d",
+     "bytes": 170
+    },
+    {
+     "name": "pmh2_neck2000.plt",
+     "sha256": "52637c7be54fec4f53285e7cf07a4246a9a95e561b1064ea903d988855275c4b",
+     "bytes": 131096
+    }
+   ]
+  },
+  {
+   "model": "badge-lanyard",
+   "body": "pmo0",
+   "number": 2000,
+   "tier": 1,
+   "brief": null,
+   "bake": {
+    "sha256": "2dd5d4a7fe8de24b7403efda482d7fdd5669f91e9207847e6795a289ad9ec8d7",
+    "materials": [],
+    "triangles": 776
+   },
+   "records": [
+    {
+     "name": "armorkit/lanyard.py",
+     "sha256": "bed254992ed9774955ceb4ca1ffc0325f984530158c923627a57f7323516bb27",
+     "bytes": 28328
+    },
+    {
+     "name": "armorkit/logo.py",
+     "sha256": "ee74651fbc966003f0c0c05afe982af279f5f1cbb86cd7f428370eaf72438d70",
+     "bytes": 10204
+    }
+   ],
+   "resources": [
+    {
+     "name": "pmo0_neck2000.mdl",
+     "sha256": "80cb572f5a6a46dc0ce0c9ec75555fd7983744b4333f4f1f4676864537be4dae",
+     "bytes": 180773
+    },
+    {
+     "name": "pmo0_neck2000.mtr",
+     "sha256": "cd279919e4b469ee934a8d270f650ba54f5a1dfd7d18e819203fe2fa958c6d38",
+     "bytes": 170
+    },
+    {
+     "name": "pmo0_neck2000.plt",
+     "sha256": "52637c7be54fec4f53285e7cf07a4246a9a95e561b1064ea903d988855275c4b",
+     "bytes": 131096
+    }
+   ]
+  },
+  {
+   "model": "badge-lanyard",
+   "body": "pmo2",
+   "number": 2000,
+   "tier": 1,
+   "brief": null,
+   "bake": {
+    "sha256": "b484cd0f9d57c6cfe3a3499085162b7eeedc29d6b4088e4397cd6ef25f2880e7",
+    "materials": [],
+    "triangles": 776
+   },
+   "records": [
+    {
+     "name": "armorkit/lanyard.py",
+     "sha256": "bed254992ed9774955ceb4ca1ffc0325f984530158c923627a57f7323516bb27",
+     "bytes": 28328
+    },
+    {
+     "name": "armorkit/logo.py",
+     "sha256": "ee74651fbc966003f0c0c05afe982af279f5f1cbb86cd7f428370eaf72438d70",
+     "bytes": 10204
+    }
+   ],
+   "resources": [
+    {
+     "name": "pmo2_neck2000.mdl",
+     "sha256": "49a17768dc77bd0ad3bf77e031fd689a9d8512b2a8abac33ecc03fd8722a2224",
+     "bytes": 180820
+    },
+    {
+     "name": "pmo2_neck2000.mtr",
+     "sha256": "9cae1201df855a5a79f9d1a8e1abbe335c0195c779d3c92ec947f3120f996e6d",
+     "bytes": 170
+    },
+    {
+     "name": "pmo2_neck2000.plt",
+     "sha256": "52637c7be54fec4f53285e7cf07a4246a9a95e561b1064ea903d988855275c4b",
+     "bytes": 131096
+    }
+   ]
   }
- ],
- "print": {
-  "material": "srn_print",
-  "parameter": "PrintCell",
-  "strip": "srn_prints",
-  "cells": {
-   "troll-pride": 1,
-   "barrens": 2,
-   "jack-in": 3
-  }
- }
+ ]
 }
