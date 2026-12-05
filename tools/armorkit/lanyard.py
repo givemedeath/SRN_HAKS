@@ -4,8 +4,8 @@ whose card shows the logo, on the neck slot.
 It is built, not generated (user, 2026-12-04, as the brassard, `brassard.py`): a strap generates badly. The strap is a
 flat ribbon laid on what the body wears (an outfit's chest and the body's own neck): round the back of the neck it
 comes down onto the root of the neck from above and behind, and in front it runs straight, as seen from the front,
-from each side of the neck to the clip, each of its edges laid on the surface on its own so that it lies over a
-fold as cloth does. Under the clip hangs a card holder, a flat plate that rests on the chest's most forward points,
+from each side of the neck to the clip, flat across and pushed out wherever what is worn comes through it. Under
+the clip hangs a card holder, a flat plate that rests on the chest's most forward points,
 and on its card a badge that names the shared logo material (`logo.py`): SR_NWN sets the logo on the wearer.
 
 A neck part carries the body's own neck as well (docs/armorkit/plan.md, neck-slot rules), so the neck never
@@ -185,9 +185,10 @@ def box(corner, right, up, out, size, front_uv, side_uv):
 
 
 def strap_line(bones, worn, neck, clip_top):
-    """(middle line, its surface normals, index of each strand's end at the neck): the strap's middle line from the
+    """(middle line, its normals, index of each strand's end at the neck): the strap's middle line from the
     clip up the viewer's left strand, round the back of the neck and down the other strand to the clip, laid on
-    `worn` ((vertices, faces) of what is worn and the neck together)."""
+    `worn` ((vertices, faces) of what is worn and the neck together). The normals are the ways it was laid from,
+    evened along the line, not the surface's own."""
     point, up, radius, _ = frame(bones, neck)
     forward = _unit(np.array([0.0, 1.0, 0.0]) - up * up[1])
     left = np.cross(up, forward)
@@ -213,7 +214,7 @@ def strap_line(bones, worn, neck, clip_top):
 
 def ribbon(middle, normals, width=WIDTH, thick=THICK, clearance=CLEARANCE):
     """The strap's sections along its middle line, four corners each (under-left, under-right, top-right, top-left):
-    flat across, square to the surface's normal there (evened along the line), `clearance` off it and `thick` deep.
+    flat across, square to `normals` (the ways the line was laid from, `strap_line`), `clearance` off it and `thick` deep.
     Each edge laid on the surface on its own threw long faces wherever one edge's ray met another surface."""
     along = np.gradient(middle, axis=0)
     across = _unit(np.cross(along, normals))
@@ -408,9 +409,11 @@ def run(output, body_pack, body_textures, number, *, body='pmh0', outfit=None, p
     for folder in (ascii_dir, written):
         folder.mkdir(parents=True, exist_ok=True)
     logo.write(written)
-    text = model_text(name, (*to_part(neck_skin['v'], neck_skin['n'])[:1], neck_skin['f'], neck_uv, to_part(neck_skin['v'], neck_skin['n'])[1]),
-                      (to_part(piece[0], piece[3])[0], piece[1], piece_uv, to_part(piece[0], piece[3])[1]),
-                      (to_part(made['badge'][0], made['badge'][3])[0], made['badge'][1], made['badge'][2], to_part(made['badge'][0], made['badge'][3])[1]))
+    neck_v, neck_n = to_part(neck_skin['v'], neck_skin['n'])
+    piece_v, piece_n = to_part(piece[0], piece[3])
+    badge_v, badge_n = to_part(made['badge'][0], made['badge'][3])
+    text = model_text(name, (neck_v, neck_skin['f'], neck_uv, neck_n), (piece_v, piece[1], piece_uv, piece_n),
+                      (badge_v, made['badge'][1], made['badge'][2], badge_n))
     (ascii_dir / (name + '.mdl')).write_text(text, encoding='cp1252', newline='\n')
     (ascii_dir / (name + '.plt')).write_bytes(export.tint(*tinted))
     shutil.copyfile(ascii_dir / (name + '.plt'), written / (name + '.plt'))

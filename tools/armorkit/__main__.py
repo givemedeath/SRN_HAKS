@@ -343,6 +343,7 @@ def command_wear(args):
     if getattr(args, 'under', None):  # an accessory looked at on a published outfit, on the bodies both are made for
         filled_under, made = bodies.published(parts, args.under, worn_on if args.bodies else None)  # bodies asked for must have both
         worn_on = [body for body in worn_on if body in made]
+        registry.require(worn_on, f'No body is made for both outfit {args.number} and outfit {args.under} under it')
         registry.require(set(args.under_without) <= set(filled_under), f'--under-without names a slot the outfit under does not fill: {", ".join(filled_under)}')
         under = {slot: args.under for slot in filled_under if slot not in slots and slot not in args.under_without}
     spec, layout = bodies.check_spec(worn_on, slots, args.number, args.hak, args.body_pack, tlk=args.tlk, heads=heads,

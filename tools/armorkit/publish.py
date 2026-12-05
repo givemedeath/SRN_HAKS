@@ -319,8 +319,8 @@ def survey(folder):
     """One bake's output folder as a publication reads it: its record, the files of each of its models and what
     is wrong with it, as (model, reason) pairs. A folder that is no bake at all is refused.
 
-    A drawn piece (`brassard`; its record says `drawn`) is made from no brief, and its tint texture has no
-    material file. A piece that shows a logo (its record's `logo`) brings the logo's files, `logo.FILES`, and
+    A drawn piece (`brassard`, `lanyard`; its record says `drawn`) is made from no brief; its tint texture has a
+    material file only when it brings one (the lanyard's carries the body's neck and its maps). A piece that shows a logo (its record's `logo`) brings the logo's files, `logo.FILES`, and
     is refused when it was drawn for another strip than the kit's own: SR_NWN stores the cells."""
     folder = Path(folder)
     path = folder / 'bake.json'
