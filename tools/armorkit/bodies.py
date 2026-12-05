@@ -212,12 +212,13 @@ def place(index):
     return (12.0 + SPACING * (ROW - 1 - along if row % 2 else along), 20.0 + APART * row)
 
 
-def cast(bodies, worn, statures, colours=None, heads=None, stances=CAST, views=VIEWS, robe_colours=None):
+def cast(bodies, worn, statures, colours=None, heads=None, stances=CAST, views=VIEWS, robe_colours=None, prints=()):
     """(actors, shots, labels) of a client check: every body of `bodies` wearing `worn` ({slot: number}) in each
     pose of `stances`, with the shots of `views` round it. `statures` gives each body's height as a share of the
     Human of its gender's: its camera stands that much further off and higher, never nearer than a Human's. A
     robe worn wears `poses.ROBE_COLOURS`, or `robe_colours` in their place, as `poses.spec` colours it: in the
-    outfit's own colours a jacket could not be told from the shirt under it (user, 2026-11-27)."""
+    outfit's own colours a jacket could not be told from the shirt under it (user, 2026-11-27). `prints` are print
+    cells (`prints.CELLS`) the bodies wear in turn, for a chest with a print."""
     heads = {**HEADS, **(heads or {})}
     robe = {'partColours': {'robe': poses.worn_colours(robe_colours, poses.ROBE_COLOURS)}} if 'robe' in worn else {}
     # A single row of 40 actors ran out of the fixture's area, 160 m a side, at the thirtieth (review of PR 162, 2026-11-15).
@@ -228,7 +229,8 @@ def cast(bodies, worn, statures, colours=None, heads=None, stances=CAST, views=V
             require(body in registry.BODIES and body[:3] in heads, f'{body} is no body with a head to wear')
             index, stature = len(actors), float(statures[body])
             actors.append({'label': f'{body}, {pose}', 'body': body, 'head': heads[body[:3]], 'position': place(index), 'parts': dict(worn),
-                           'colours': poses.worn_colours(colours), **robe, 'script': 'ak_pose', 'vars': {'ANIM': animation}})
+                           'colours': poses.worn_colours(colours), **robe, 'script': 'ak_pose',
+                           'vars': {'ANIM': animation, **({'PRINT': int(prints[bodies.index(body) % len(prints)])} if prints else {})}})
             for facing, distance, view, height in views:
                 shots.append({'actor': index, 'facing': facing, 'distance': round(distance * max(1.0, stature), 3), 'pitch': poses.PITCH,
                               'height': round(height * stature, 3)})
@@ -254,14 +256,17 @@ def published(parts, number, bodies=None):
     return [part['slot'] for part in mine], list(bodies or made)
 
 
-def check_spec(bodies, slots, number, haks, body_pack, *, tlk=None, colours=None, heads=None, hold=fixture.HOLD, icons=True, robe_colours=None):
+def check_spec(bodies, slots, number, haks, body_pack, *, tlk=None, colours=None, heads=None, hold=fixture.HOLD, icons=True, robe_colours=None, prints=()):
     """(fixture spec, layout) of the client check of outfit `number`, worn on `slots`, on `bodies`, from the
     built packs `haks` (highest priority first: the parts pack and its tables before the bodies' and heads').
     With `icons` a bare Human male beside them is given the outfit as an item, and its examine window is
     one more shot (the inventory icon is not in it). Nothing of a bake is read: the fixture shows what the packs hold."""
     require(bodies and len(set(bodies)) == len(bodies), 'The client check takes bodies, each once')
     require(slots and all(slot in registry.SLOTS for slot in slots), f'An outfit is worn on slots of {sorted(registry.SLOTS)}')
-    actors, shots, labels = cast(bodies, {slot: number for slot in slots}, statures(bodies, body_pack), colours, heads, robe_colours=robe_colours)
+    if prints:
+        from . import prints as strip
+        require(all(type(cell) is int and 0 <= cell < len(strip.CELLS) for cell in prints), f'A print cell is one of 0 to {len(strip.CELLS) - 1}: the strip has no other')
+    actors, shots, labels = cast(bodies, {slot: number for slot in slots}, statures(bodies, body_pack), colours, heads, robe_colours=robe_colours, prints=prints)
     scripts = {'ak_pose': poses.POSE_SCRIPT}
     if icons:
         actors.append({'label': 'icon host', 'body': HUMANS['m'], 'head': {**HEADS, **(heads or {})}['pmh'], 'position': HOST, 'bare': True, 'script': 'ak_icons'})

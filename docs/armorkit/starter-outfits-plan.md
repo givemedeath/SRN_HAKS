@@ -116,8 +116,9 @@ its end, which the bake cuts off: the fit finds the wrist by the palm beyond it 
    different cells on one wearer, and the print reads the right way round. The result goes into
    [spikes.md](spikes.md).
 2. **Stop 4: the user decides on the mechanism and on the first prints' art.**
-3. `street-tee-male` and `-female`: briefs, references (stop for review), generation, bake, chest and bicep
-   kept, the print's badge placed, client check, 18 bodies, publication with approval.
+3. ~~`street-tee-male` and `-female`: briefs, references, generation, bake~~ Replaced (user, 2026-12-04): no new
+   outfit; every print is usable on every chest part. Each published chest is given the print's badge
+   (`chest-print`) and republished (`prints`), with a client check on all 20 bodies and publication with approval.
 4. `badge-lanyard`, neck 2000: an accessory brief for the neck slot; a new fit for a piece that lies on the
    chest and round the neck over what is worn, carrying the body's neck and a badge that names the logo
    material. Seen over 3010 and 5010; standing and idle only.
@@ -723,6 +724,18 @@ drawn again on all 20 bodies with a transparent badge, published with the strip 
 `srn_print`, with a 32-bit strip `srn_prints` and the value `PrintCell`. SR_NWN sets that value per wearer beside
 the shoulder logo, and the stock `fslit` draws it. The art for the first prints is still to be chosen. Next: that
 choice, then D3, `street-tee-male` and `-female`.
+2026-12-04, the first prints' art: street graphics (user). Troll Pride comes first (user), then Born in the Barrens
+and Jack In / Burn Out (user). Each was redrawn with Codex from its concept-sheet shirt, cut out at 256 texels and
+approved as drawn (user). They are in `tools/armorkit/prints/`, and `prints.py` writes the strip `srn_prints` with
+eight cells: 0 clear, 1 troll-pride, 2 barrens, 3 jack-in, 4-7 clear. Dark prints vanish on dark shirts, and Jack
+In fades on light ones. Next: D3, the `street-tee-male` and `-female` briefs.
+2026-12-04, D3 changed (user): no T-shirt briefs; every print usable on every chest part. `prints.place` lays a
+square badge on the front of a published chest, `prints.run` compiles it back in as the model's last node with
+the chest's every triangle unchanged, and `publish.reprint` (`prints` command) republished all 40 chests (3010 and
+6020 on 20 bodies) with the print's files. On the vest over a bust the first placement hung over the shirt above
+the vest; the fit now goes lower and smaller until it stands within 1 cm of the chest where a print shows (male
+6020 at 70%). Seen in the client on 8 bodies in trials, then on all 20 from the built packs. Next: the user's
+approval of the publication, then D4, the lanyard.
 
 State: brief rewritten without the jacket and sealed as `street-casual-male/reference-v3`; one Qwen image,
 `run-1/image-0.png`, seed 20261126. `reference-v2` keeps the image with the jacket, `reference-v1` the first

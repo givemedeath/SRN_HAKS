@@ -1,0 +1,4 @@
+customshaderVS srn_vsprint
+customshaderFS fslit
+texture0 srn_prints
+parameter float PrintCell 0.0

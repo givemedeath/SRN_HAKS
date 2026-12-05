@@ -290,7 +290,8 @@ def command_poses(args):
     spec, labels = poses.spec(args.bake, args.output, args.stock, args.hak, tlk=args.tlk, preset=args.preset, without=args.without,
                               colours=json.loads(args.colours) if args.colours else None, under=under,
                               cells=[int(cell) for cell in listed(args.cells)] if args.cells else (), body_pack=args.body_pack,
-                              robe_colours=json.loads(args.robe_colours) if args.robe_colours else None)
+                              robe_colours=json.loads(args.robe_colours) if args.robe_colours else None,
+                              prints=[int(cell) for cell in listed(args.prints)] if args.prints else ())
     if args.hold:
         spec['hold'] = args.hold  # seconds the game stays on each shot: longer where the machine is busy and the capture falls behind
     record = poses.build(spec, labels, args.output, args.nwn_root)
@@ -319,10 +320,18 @@ def command_wear(args):
         kind, named, number = given.partition('=')
         registry.require(named and number.isdigit() and kind in bodies.HEADS, f'--head takes KIND=NUMBER, as pmh=86, for a kind of {", ".join(bodies.HEADS)}: {given}')
         heads[kind] = int(number)
-    slots, worn_on = bodies.published(registry.load(args.registry), args.number, listed(args.bodies) if args.bodies else None)
+    parts = registry.load(args.registry)
+    without = getattr(args, 'without', None) or []
+    filled = [part['slot'] for part in parts if part['number'] == args.number]
+    registry.require(set(without) <= set(filled), f'--without names a slot the outfit fills: {", ".join(filled)}')
+    registry.require(not filled or set(filled) - set(without), '--without leaves out every slot of the outfit: nothing is left to wear')
+    # the bodies are those the parts worn are made for: a slot left off does not narrow them
+    worn = [part for part in parts if not (part['number'] == args.number and part['slot'] in without)]
+    slots, worn_on = bodies.published(worn, args.number, listed(args.bodies) if args.bodies else None)
     spec, layout = bodies.check_spec(worn_on, slots, args.number, args.hak, args.body_pack, tlk=args.tlk, heads=heads,
                                      colours=json.loads(args.colours) if args.colours else None, hold=args.hold, icons=not args.no_icons,
-                                     robe_colours=json.loads(args.robe_colours) if args.robe_colours else None)
+                                     robe_colours=json.loads(args.robe_colours) if args.robe_colours else None,
+                                     prints=[int(cell) for cell in listed(args.prints)] if getattr(args, 'prints', None) else ())
     record = bodies.check(spec, layout, args.output, args.nwn_root, run=args.run, wait=args.wait, settle=args.settle, retries=args.retries)
     print(json.dumps({key: record[key] for key in ('module', 'shots', 'evidence') if key in record}))
 
@@ -350,6 +359,33 @@ def command_logos(args):
     code = publish.command_logos(args)
     if code:
         sys.exit(code)
+
+
+def command_prints(args):
+    from . import publish
+    code = publish.command_prints(args)
+    if code:
+        sys.exit(code)
+
+
+def command_chest_print(args):
+    from . import prints, publish
+    if args.bodies:
+        bodies = listed(args.bodies)
+    else:  # the bodies the published chest is made for: a body without it has nothing to give the print
+        chest = [part for part in registry.load(publish.REPO / publish.REGISTRY) if part['slot'] == 'chest' and part['number'] == args.number]
+        registry.require(chest, f'The registry holds no chest numbered {args.number}')
+        bodies = [body for body in registry.BODIES if body in chest[0]['bodies']]
+    failed = []
+    for body in bodies:
+        record = prints.run(Path(args.output) / body, args.body_pack, args.number, body=body, pack=args.pack, game=args.nwn_root)
+        fit = record['gates']['fit']
+        print(f"{body}: {'pass' if record['gates']['passed'] else 'FAIL'}, side {fit['side'] * 100:.1f} cm at {fit['share']:.0%}, "
+              f"dropped {fit['drop']:.2f}, off {fit['off'] * 100:.2f} cm", *record['gates']['failures'], sep='\n  ')
+        if not record['gates']['passed']:
+            failed.append(body)
+    if failed:
+        sys.exit(1)
 
 
 def main(argv=None):
@@ -503,10 +539,11 @@ def main(argv=None):
     p.add_argument('--stock', required=True, help='folder of the stock parts tables the outfit is added to')
     p.add_argument('--hak', action='append', default=[], required=True, help='built pack the fixture loads, highest priority first')
     p.add_argument('--tlk', help='talk table the fixture loads')
-    p.add_argument('--preset', default='body', choices=('body', 'shoulders', 'waist', 'hips', 'head'), help='where the camera looks')
+    p.add_argument('--preset', default='body', choices=('body', 'shoulders', 'chest', 'waist', 'hips', 'head'), help='where the camera looks')
     p.add_argument('--without', action='append', default=[], help='also pose a second actor without the part in this slot (shoulder: no pads)')
     p.add_argument('--body-pack', help="folder of the bodies' models: the camera is then set for the body's height")
     p.add_argument('--cells', help='comma-separated logo cells the actors are set to in turn, for a part with a badge')
+    p.add_argument('--prints', help='comma-separated print cells the actors are set to in turn, for a chest with a print')
     p.add_argument('--under', help='REGISTRY=NUMBER: every actor also wears that published outfit, from the packs in --hak (an accessory is looked at on it)')
     p.add_argument('--colours', help='JSON of colour channels to wear in another colour than the six contrasting ones, e.g. {"cloth1": 22}; no two channels the same')
     p.add_argument('--robe-colours', help='JSON of colour channels a worn robe wears in place of its contrasting ones (a realistic run), e.g. {"cloth1": 45}')
@@ -543,6 +580,8 @@ def main(argv=None):
     p.add_argument('--colours', help='JSON of colour channels to wear in another colour than the six contrasting ones')
     p.add_argument('--robe-colours', help="JSON of colour channels a robe worn over the outfit wears in place of its own contrasting ones (poses.ROBE_COLOURS)")
     p.add_argument('--no-icons', action='store_true', help='leave out the shot of the outfit as an item')
+    p.add_argument('--without', action='append', default=[], help='a slot of the outfit not worn (robe: the chest under the jacket shows)')
+    p.add_argument('--prints', help='comma-separated print cells the bodies are set to in turn, for a chest with a print')
     p.add_argument('--run', action='store_true', help='start the game client on the fixture and capture its shots')
     p.add_argument('--wait', type=float, help="seconds to wait for another session's client to close first")
     p.add_argument('--settle', type=float, default=1.2, help='seconds between a shot line and its capture')
@@ -577,6 +616,23 @@ def main(argv=None):
     p.add_argument('--build', action='store_true', help='pack srn_parts, srn_robe (where it exists) and srn_2da once written (a trial: into its own output folder)')
     p.add_argument('--report', help='file to write the report to')
     p.set_defaults(handler=command_logos)
+    p = commands.add_parser('chest-print', help="give a published chest the T-shirt print's badge, body by body (prints.run)")
+    p.add_argument('output', help='folder: one folder per body is written in it')
+    p.add_argument('--number', type=int, required=True, help='the published chest number')
+    p.add_argument('--body-pack', required=True, help="folder of the bodies' models (srn_body)")
+    p.add_argument('--pack', default='srn_parts', help='the pack folder the chest is published in')
+    p.add_argument('--bodies', help="comma-separated bodies (default: every body the registry's chest is made for)")
+    p.add_argument('--nwn-root', required=True, help='the game folder: the chest is read back and compiled again')
+    p.set_defaults(handler=command_chest_print)
+    p = commands.add_parser('prints', help="publish chests given the print (chest-print), and the kit's print strip")
+    p.add_argument('--chest', action='append', default=[], help="DIR: one body's folder chest-print wrote; its model replaces the published chest")
+    p.add_argument('--record', action='append', default=[], help='prints=FILE: what gave the chests the print, pinned by hash')
+    p.add_argument('--reason', help='why the chests were given the print, kept in the handoff')
+    p.add_argument('--trial', help='scratch folder to write into whatever the gates say, instead of the repository')
+    p.add_argument('--dry-run', action='store_true', help='run the gates and print the report; write nothing')
+    p.add_argument('--build', action='store_true', help='pack srn_parts, srn_robe (where it exists) and srn_2da once written (a trial: into its own output folder)')
+    p.add_argument('--report', help='file to write the report to')
+    p.set_defaults(handler=command_prints)
     args = parser.parse_args(argv)
     args.handler(args)
 

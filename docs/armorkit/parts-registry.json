@@ -259,7 +259,8 @@
    },
    "channels": [
     "cloth1"
-   ]
+   ],
+   "print": true
   },
   {
    "slot": "chest",
@@ -324,7 +325,8 @@
      42,
      38
     ]
-   }
+   },
+   "print": true
   },
   {
    "slot": "foot",
