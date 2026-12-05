@@ -1151,6 +1151,14 @@ class PrintTests(Workspace):
         self.assertEqual(publish.reprint([], dry_run=True, write=writer((8, 8), colour=0.2), repo=self.repo)['failures'], [])
         report = publish.reprint([], dry_run=True, write=writer((8, 8), (0, 0)), repo=self.repo)
         self.assertEqual([(one['gate'], one['model']) for one in report['failures']], [('cells', f'chest {NUMBER}')])
+        # nor do two bodies given again alone under it: the others' badges were fitted to the old strip
+        grown_strip = self.root / 'grown'
+        grown_strip.mkdir()
+        writer((8, 8), (0, 0))(grown_strip)
+        alone = [printed(self.root / 'alone' / body, body, publish.sha(pack / (registry.model_name(body, 'chest', NUMBER) + '.mdl')),
+                         strip=(grown_strip / (prints.STRIP + '.tga')).read_bytes()) for body in ('pfh0', 'pfh2')]
+        report = publish.reprint(alone, reason='alone', dry_run=True, write=writer((8, 8), (0, 0)), **options)
+        self.assertEqual([(one['gate'], one['model']) for one in report['failures']], [('cells', f'chest {NUMBER}')])
         # given the print again, each outfit keeps one record of what gave it, the earlier one under `rebuilt`
         again = [printed(self.root / 'again' / body, body, publish.sha(pack / (registry.model_name(body, 'chest', NUMBER) + '.mdl')),
                          strip=(made / (prints.STRIP + '.tga')).read_bytes()) for body in registry.BODIES]

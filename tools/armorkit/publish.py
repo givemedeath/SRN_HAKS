@@ -1404,7 +1404,7 @@ def reprint(chests, *, root=None, trial=False, dry_run=False, repo=REPO, write=p
     again without the male ones, 2026-12-04), and with its records; and
     unless a published print keeps its material, parameter and strip names and every cell its name and number
     (`cells`), its files still the ones recorded (`published`), and a new strip shows a print only where the
-    published one did, or every chest with a print is given again (`grown`). `root`, `trial` and `dry_run` are `publish`'s."""
+    published one did, or every chest with a print is given again on every body (`grown`). `root`, `trial` and `dry_run` are `publish`'s."""
     repo = Path(repo).resolve()
     require(not (trial and dry_run), 'A trial writes its scratch root; a dry run writes nothing: ask for one of them')
     require(trial or root is None, 'A root is a trial\'s scratch folder: pass trial=True with it, or no root to publish into the repository')
@@ -1488,7 +1488,9 @@ def reprint(chests, *, root=None, trial=False, dry_run=False, repo=REPO, write=p
                      for label, strip in fitted if not strip.is_file() or sha(strip) != hashes[prints.STRIP + '.tga']]
         changed = sorted(name for name in prints.FILES if name not in entries or any(hashes[name] != one['sha256'] for one in entries[name]))
         require(changed or before != now or redrawn, f'The kit\'s print strip is the one {PACK} holds, and no chest is given: there is nothing to publish')
-        failures += grown(root / PACK / (prints.STRIP + '.tga'), work / (prints.STRIP + '.tga'), chest_parts, {number for number, _ in given}) \
+        # a chest counts as given again under a grown strip only on every body: one given alone keeps the others' badges
+        whole = {number for number, _ in given if set(chest_parts[number]['bodies']) <= {body for n, body in given if n == number}}
+        failures += grown(root / PACK / (prints.STRIP + '.tga'), work / (prints.STRIP + '.tga'), chest_parts, whole) \
             if before and prints.STRIP + '.tga' in changed else []
         report = {'root': str(root), 'trial': bool(trial), 'passed': not failures, 'failures': failures, 'failuresByGate': counted(failures), 'files': changed,
                   'cells': {'added': sorted(set(now['cells']) - set((before or {'cells': {}})['cells']), key=now['cells'].get)},
