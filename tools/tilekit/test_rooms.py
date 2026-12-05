@@ -161,10 +161,12 @@ class Made(unittest.TestCase):
         self.assertEqual(rooms.reshaped([[(0, 0, 0), (1, 1, 1)]], [[(0, -0.08, 0), (1, 1, 1)]]), 'its south side -8 cm')
 
     def test_a_furnished_tile_over_its_triangles_is_refused(self):  # the pilots' 39,600 and 10k more (user, 2026-12-05)
-        self.assertEqual(rooms.FACES, 49600); made(CHAIR)
-        faces = made(CHAIR)[1]['faces']['tst_denf_01']
-        with mock.patch.object(rooms, 'FACES', faces - 1), self.assertRaisesRegex(ValueError, f'den: a furnished tile draws at most .*tst_denf_01 draws {faces:,} triangles'):
+        self.assertEqual(rooms.FACES, 49600); faces = made(CHAIR)[1]['faces']['tst_denf_01']
+        with mock.patch.object(rooms, 'FACES', faces - 1), self.assertRaisesRegex(ValueError, f'den: a tile of a room draws at most .*tst_denf_01 draws {faces:,} triangles'):
             made(CHAIR)
+        quad = piece('quad', ['node trimesh quad', '  parent quad', '  verts 4', *['    %d %d 0' % corner for corner in ((0, 0), (1, 0), (1, 1), (0, 1))],
+                              '  tverts 6', *['    %g %g 0' % uv for uv in ((0, 0), (1, 0), (1, 1), (0.5, 0), (1, 1), (0, 1))], '  faces 2', '    0 1 2 1 0 1 2 0', '    0 2 3 1 3 4 5 0', 'endnode'])[1]
+        self.assertEqual(rooms.compiled_vertices(quad), 5)  # corner 0 at two picture points: two; corner 2 at 1 1 twice: one
 
     def test_a_room_with_no_props_is_the_same_twice(self):
         tiles, _ = made(); self.assertEqual(tiles['tst_denu_01'][0].replace('denu', 'denf'), tiles['tst_denf_01'][0])

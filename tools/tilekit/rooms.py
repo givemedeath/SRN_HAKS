@@ -30,7 +30,7 @@ taken for those of props that were gone (user, 2026-11-24). A node with no `shad
 (a couch, armchairs, dressers and wardrobes stood back to front: user, 2026-11-25). `budgets.json` beside it gives a
 piece fewer triangles than `MOST` to be baked with, or more (`budgets`): bar stools at a sofa's triangles took the bar to
 75k (2026-12-04), and locally made magic props broke up at 2,500 (2026-12-05); a budget for a piece no room has is
-refused. A furnished tile draws at most `FACES` triangles.
+refused. A room's tile draws at most `FACES` triangles, and a mesh of it at most `VERTICES` vertices compiled.
 
 Refused: a piece that is no row of placeables.2da, or that names a texture no pack holds, or that loses its shape when
 reduced (`reshaped`); a piece whose front is not
@@ -70,8 +70,8 @@ KEPT = 0.04  # metres a side of a welded reduction's box may move before it is r
 MOVED = 0.07  # and of the one kept, before the prop is refused: a reagent cabinet's back stood out 6 cm unwelded; a table that lost its crystal ball, 28
 MOST = 2500  # triangles of one baked prop: envkit's run to 12,000, and a store of them passed the 65,535 vertices a mesh may have (2026-11-25)
 MORE = 10000  # triangles budgets.json may give a prop: locally made magic props broke up at 2,500 (2026-12-05)
-FACES = 49600  # triangles a furnished tile draws: the pilots' 39,600 and 10k more (user, 2026-12-05)
-VERTICES = 65535  # of one mesh
+FACES = 49600  # triangles a room's tile draws: the pilots' 39,600 and 10k more (user, 2026-12-05)
+VERTICES = 65535  # of one mesh, compiled (`compiled_vertices`)
 WHOLE = 0.93  # and of one tile's alone: a creature finds its way from tile to tile, then within each
 THIN = 0.3  # metres: a seat is deeper
 NARROW = 0.45  # metres: a walkable gap narrower than this between furniture, or furniture and a wall, is closed: no creature
@@ -694,9 +694,17 @@ def made(room, spec, set_text, text_of, pieces, prefix):
     wrong = swung(placed, pieces, doors); require(not wrong, f'{room}f: ' + '; '.join(wrong))
     nodes = {name: geometry.parse(text)[2] for name, (text, _) in out.items()}; told['faces'] = {name: sum(len(node.faces) for node in one if node.rendered) for name, one in nodes.items()}
     heavy = [f'{name} draws {faces:,} triangles' for name, faces in told['faces'].items() if faces > FACES]
-    heavy += [f'{name}: {node.name} has {len(node.verts):,} vertices' for name, one in nodes.items() for node in one if len(node.verts) > VERTICES]
-    require(not heavy, f'{room}: a furnished tile draws at most {FACES:,} triangles, and a mesh has at most {VERTICES:,} vertices: ' + '; '.join(heavy) + ' (budgets.json)')
+    heavy += [f'{name}: {node.name} has {corners:,} vertices compiled' for name, one in nodes.items() for node in one for corners in [compiled_vertices(node)] if corners > VERTICES]
+    require(not heavy, f'{room}: a tile of a room draws at most {FACES:,} triangles, and a mesh has at most {VERTICES:,} vertices: ' + '; '.join(heavy) + ' (budgets.json)')
     return out, told
+
+
+def compiled_vertices(node):
+    """The vertices a node has compiled: one for each place and picture point its faces' corners meet at, as a vertex is
+    split wherever its picture is (a store's mesh of 16,110 vertices has 36,180)."""
+    if not node.tverts:
+        return len(node.verts)
+    return len({(tuple(round(value, 5) for value in node.verts[face[corner]]), tuple(round(value, 5) for value in node.tverts[face[4 + corner]])) for face in node.faces for corner in range(3)})
 
 
 def _walked(text):
