@@ -136,6 +136,12 @@ class Made(unittest.TestCase):
                         rooms.budgets(rooms_)
                 else:
                     self.assertEqual(rooms.budgets(rooms_), {'stool': 600})
+            rooms.budgets_path(rooms_).write_text(json.dumps({'stool': 600}), encoding='utf-8'); self.assertEqual(rooms.budgets(rooms_, {'bar': {'props': [{'piece': 'stool'}]}}), {'stool': 600})
+            with self.assertRaisesRegex(ValueError, 'no room has.*: stool'):  # a misspelt name would leave its piece heavy unseen
+                rooms.budgets(rooms_, {'bar': {'props': [{'piece': 'stol'}]}})
+            rooms.budgets_path(rooms_).write_text('[]', encoding='utf-8')
+            with self.assertRaisesRegex(ValueError, 'an object'):
+                rooms.budgets(rooms_)
 
     def test_a_room_with_no_props_is_the_same_twice(self):
         tiles, _ = made(); self.assertEqual(tiles['tst_denu_01'][0].replace('denu', 'denf'), tiles['tst_denf_01'][0])

@@ -27,7 +27,9 @@ What is baked or built in casts no shadow: a placeable's stencil shadow is hard,
 taken for those of props that were gone (user, 2026-11-24). A node with no `shadow` line casts one, so each is written.
 
 `fronts.json` beside the folder says which way every piece that `faces` somewhere looks unturned, each seen in a picture
-(a couch, armchairs, dressers and wardrobes stood back to front: user, 2026-11-25).
+(a couch, armchairs, dressers and wardrobes stood back to front: user, 2026-11-25). `budgets.json` beside it gives a
+piece fewer triangles than `MOST` to be baked with (`budgets`): bar stools at a sofa's triangles took the bar to 75k
+(2026-12-04); a budget for a piece no room has is refused.
 
 Refused: a piece that is no row of placeables.2da, or that names a texture no pack holds; a piece whose front is not
 recorded, or a seat or a cabinet recorded back to front (`leaning`, `bare`); a seat out of line with the table it faces (`misplaced`);
@@ -111,15 +113,19 @@ def budgets_path(folder):
     return Path(folder).parent / 'budgets.json'
 
 
-def budgets(folder):
+def budgets(folder, rooms=None):
     """{piece: the triangles it is baked with}, below `MOST`, from `budgets.json` beside the folder (none without it). A
-    small piece set many times over (a bar stool, a sconce) need not cost a sofa's triangles."""
+    small piece set many times over (a bar stool, a sconce) need not cost a sofa's triangles. With `rooms` ({id: spec}),
+    a budget for a piece none of them has is refused: a misspelt name would leave its piece at `MOST` unseen."""
     path = budgets_path(folder)
     if not path.is_file():
         return {}
     found = json.loads(path.read_text(encoding='utf-8'))
+    require(isinstance(found, dict), f'{path.name} is an object of piece: triangles')
     for piece, most in found.items():
         require(type(most) is int and 100 <= most <= MOST, f'{path.name}: {piece} is baked with 100 to {MOST} triangles, not {most!r}')
+    unused = sorted(set(found) - {prop['piece'] for spec in rooms.values() for prop in spec.get('props', ())}) if rooms is not None else []
+    require(not unused, f'{path.name} gives triangles to pieces no room has (misspelt, or no longer used): ' + ', '.join(unused))
     return found
 
 
@@ -804,7 +810,7 @@ def work(repo, merge_spec, blender=None, addon=None):
     repo = Path(repo); folder, sets = paths(repo, merge_spec); rooms = specs(folder); pack = f'srn_t_{merge_spec["set"]}'; files, told = {}, {}
     for room, spec in rooms.items():
         textured(repo, room, spec)
-    pieces = pieces_of(repo, rooms, blender, addon, budgets(folder)); untextured(repo, pieces)
+    pieces = pieces_of(repo, rooms, blender, addon, budgets(folder, rooms)); untextured(repo, pieces)
     lights = roomlights.load(repo / merge_spec['lights']) if merge_spec.get('lights') else None
     for room, spec in rooms.items():
         require(spec['shell']['set'] in sets, f'{room}: {spec["shell"]["set"]} is no family of the set')
