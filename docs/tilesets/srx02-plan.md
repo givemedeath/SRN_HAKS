@@ -832,6 +832,28 @@ caverns with no need to create a lot of ceilings", the SWLOR haks included.
   Door laid whole, saved and read back. Frame rate (`output/_perfd.py`, cap 200, a block of the heaviest cavern and
   sewer groups with lids): 178-179 fps over 12 s, 125-149 over 48 s (release C 176-178 and 114-163).
 
+## Props polish: bar props (2026-12-04, user: "rework the rooms that need them")
+
+The Happenstance props (rows 22978-23010, PR 234) furnish the bar (C03), cafe (C04) and nightclub (C06):
+- **Bar:** round stools along the counter, two booth pairs with square cafe tables and sconces, a cocktail table with
+  stools, two AR gaming cabinets, a dartboard, wall speakers, a trideo screen over the back bar; kegs and liquor crates
+  in the store. The jukebox and the martini sign stay.
+- **Cafe:** steel cafe chairs and square cafe tables; the register on the counter.
+- **Nightclub:** the DJ booth on the stage with a speaker each side, Chesterfield sofas, coffee tables and club chairs in
+  the lounge, round stools at the bar, trideo screens over the back bars, cocktail tables for the old standing tables, a
+  corner booth with a cafe table, an AR cabinet beside the arcade; kegs and crates in the store.
+- **Out:** `jvb_arcad03` (it shows the real "Activision PITFALL!" brand) in both rooms. The bars keep `bar_clutter`
+  until the back bar, bar corner and bar end (`ek_hs_backbar`, `barcnr`, `barend`) are published. The broad-leaf
+  planter is not used: its leaves start 17 cm up with no pot under them. The high-back stool's seat faces sideways (its
+  front is east), so the round stool is used.
+- **Triangles:** each new prop is 2,500 triangles and baked whole took the bar to 75.5k. `budgets.json` beside the
+  rooms gives a piece fewer (`rooms.budgets`; stools and crates 500, sconces 300, booths 1,200, DJ booth 2,000): bar
+  31.9k, cafe 28.8k, nightclub 10.7-15.0k, under the pilots' 39.6k.
+- **Hung pieces:** a wall piece must stand 2-3 cm off its wall: closer, the wall's own vertices count as a fixture it
+  runs into (`detail._clear`, 2 cm); farther than 3 cm, `unhung` refuses it.
+- **Views:** `review-bar.json` (bird's eye and eye level; `output/tilekit/bar3`, `bar4` after the arcade swap). Not
+  walked by a creature or laid in the Toolset again; the walkable floor was held by the room checks.
+
 ## Work order
 
 Each stage is one pull request into a `restyle/srx02` branch; `main` gets one merge per release. The running record

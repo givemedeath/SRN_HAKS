@@ -27,7 +27,9 @@ What is baked or built in casts no shadow: a placeable's stencil shadow is hard,
 taken for those of props that were gone (user, 2026-11-24). A node with no `shadow` line casts one, so each is written.
 
 `fronts.json` beside the folder says which way every piece that `faces` somewhere looks unturned, each seen in a picture
-(a couch, armchairs, dressers and wardrobes stood back to front: user, 2026-11-25).
+(a couch, armchairs, dressers and wardrobes stood back to front: user, 2026-11-25). `budgets.json` beside it gives a
+piece fewer triangles than `MOST` to be baked with (`budgets`): bar stools at a sofa's triangles took the bar to 75k
+(2026-12-04); a budget for a piece no room has is refused.
 
 Refused: a piece that is no row of placeables.2da, or that names a texture no pack holds; a piece whose front is not
 recorded, or a seat or a cabinet recorded back to front (`leaning`, `bare`); a seat out of line with the table it faces (`misplaced`);
@@ -105,6 +107,26 @@ def read(path):
 
 def fronts_path(folder):
     return Path(folder).parent / 'fronts.json'
+
+
+def budgets_path(folder):
+    return Path(folder).parent / 'budgets.json'
+
+
+def budgets(folder, rooms=None):
+    """{piece: the triangles it is baked with}, at most `MOST`, from `budgets.json` beside the folder (none without it). A
+    small piece set many times over (a bar stool, a sconce) need not cost a sofa's triangles. With `rooms` ({id: spec}),
+    a budget for a piece none of them has is refused: a misspelt name would leave its piece at `MOST` unseen."""
+    path = budgets_path(folder)
+    if not path.is_file():
+        return {}
+    found = json.loads(path.read_text(encoding='utf-8'))
+    require(isinstance(found, dict), f'{path.name} is an object of piece: triangles')
+    for piece, most in found.items():
+        require(type(most) is int and 100 <= most <= MOST, f'{path.name}: {piece} is baked with 100 to {MOST} triangles, not {most!r}')
+    unused = sorted(set(found) - {prop['piece'] for spec in rooms.values() for prop in spec.get('props', ())}) if rooms is not None else []
+    require(not unused, f'{path.name} gives triangles to pieces no room has (misspelt, or no longer used): ' + ', '.join(unused))
+    return found
 
 
 def specs(folder):
@@ -711,27 +733,29 @@ def _decompiled(paths_, blender, addon):
         return {piece: (Path(work) / path.name).read_bytes().decode('cp1252') for piece, path in paths_.items()}
 
 
-def pieces_of(repo, rooms, blender=None, addon=None):
-    """{piece: its model's nodes} of every prop; a compiled one is decompiled (`blender`, `addon`)."""
+def pieces_of(repo, rooms, blender=None, addon=None, most=None):
+    """{piece: its model's nodes} of every prop; a compiled one is decompiled (`blender`, `addon`). `most`: {piece:
+    triangles} of the pieces baked with fewer than `MOST`."""
     found = piece_paths(repo, rooms); binary = {piece: path for piece, path in found.items() if inventory.compiled(path.read_bytes())}
     texts = {piece: path.read_bytes().decode('cp1252') for piece, path in found.items() if piece not in binary}
     if binary:
         require(blender and addon, 'These props are compiled, and only Blender with NeverBlender reads them (--blender, --addon): ' + ', '.join(sorted(binary)))
         texts.update(_decompiled(binary, blender, addon))
-    return lighter({piece: without_halos(geometry.parse(text)[2]) for piece, text in texts.items()}, blender)
+    return lighter({piece: without_halos(geometry.parse(text)[2]) for piece, text in texts.items()}, blender, most)
 
 
-def lighter(pieces, blender):
-    """{piece: nodes} with every piece of more than `MOST` triangles brought down to about that many (Blender); its
-    drawn parts are then one mesh for each look, under its root."""
-    heavy = {piece: geometry.merged(geometry.baked(nodes)) for piece, nodes in pieces.items() if sum(len(node.faces) for node in nodes if node.rendered) > MOST}
+def lighter(pieces, blender, most=None):
+    """{piece: nodes} with every piece of more than `MOST` triangles, or of more than `most` gives it, brought down to
+    about that many (Blender); its drawn parts are then one mesh for each look, under its root."""
+    limit = lambda piece: min(MOST, (most or {}).get(piece, MOST))
+    heavy = {piece: geometry.merged(geometry.baked(nodes)) for piece, nodes in pieces.items() if sum(len(node.faces) for node in nodes if node.rendered) > limit(piece)}
     if not heavy:
         return pieces
     require(blender, 'These props are baked with fewer triangles, and Blender does that (--blender): ' + ', '.join(sorted(heavy))); jobs = []
     for piece in sorted(heavy):
         whole = sum(len(faces) for _, _, _, faces in heavy[piece])
         jobs += [{'verts': [list(vertex) for vertex in verts], 'faces': [list(face[:3]) for face in faces], 'uvs': [list((tverts[corner] if tverts else (0, 0))[:2]) for face in faces for corner in face[4:7]],
-                  'most': max(1, round(MOST * len(faces) / whole))} for _, verts, tverts, faces in heavy[piece]]
+                  'most': max(1, round(limit(piece) * len(faces) / whole))} for _, verts, tverts, faces in heavy[piece]]
     with tempfile.TemporaryDirectory(prefix='tilekit-reduce-') as work_:
         source, target = Path(work_) / 'in.json', Path(work_) / 'out.json'; source.write_text(json.dumps(jobs), encoding='utf-8')
         try:
@@ -786,7 +810,7 @@ def work(repo, merge_spec, blender=None, addon=None):
     repo = Path(repo); folder, sets = paths(repo, merge_spec); rooms = specs(folder); pack = f'srn_t_{merge_spec["set"]}'; files, told = {}, {}
     for room, spec in rooms.items():
         textured(repo, room, spec)
-    pieces = pieces_of(repo, rooms, blender, addon); untextured(repo, pieces)
+    pieces = pieces_of(repo, rooms, blender, addon, budgets(folder, rooms)); untextured(repo, pieces)
     lights = roomlights.load(repo / merge_spec['lights']) if merge_spec.get('lights') else None
     for room, spec in rooms.items():
         require(spec['shell']['set'] in sets, f'{room}: {spec["shell"]["set"]} is no family of the set')
@@ -811,6 +835,8 @@ def inputs(repo, merge_spec):
         for model in filter(None, shell_of(spec, sets[name].read_bytes().decode('cp1252'))[3]):
             found[f'shell:{model}'] = _hash(_model(repo, model, name).read_bytes())
     found.update({f'piece:{piece}': _hash(path.read_bytes()) for piece, path in piece_paths(repo, rooms).items()})
+    if budgets_path(folder).is_file():
+        found['budgets'] = _hash(budgets_path(folder).read_bytes())
     if merge_spec.get('lights'):
         found['lights'] = _hash((repo / merge_spec['lights']).read_bytes())
     return dict(sorted(found.items()))
