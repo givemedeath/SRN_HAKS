@@ -17,13 +17,20 @@ LIGHT_COLOURS = range(1, 32)
 LIGHT = slice(4, 8)  # a row's LightColor and LightOffsetX, Y and Z, counting its number as the first value
 
 
-def rows(text):
-    """{model: row number} of every row in the table, by the model it names (lower case)."""
-    end = '\r\n' if '\r\n' in text else '\n'; found = {}
+def _read(text):
+    """The values of every numbered row of the table that names a model, row by row."""
+    end = '\r\n' if '\r\n' in text else '\n'
     for line in text.rstrip('\r\n').split(end)[3:]:
         tokens = TOKEN.findall(line)
         if len(tokens) > 3 and tokens[0].isdigit():
-            found.setdefault(tokens[3].lower(), int(tokens[0]))
+            yield tokens
+
+
+def rows(text):
+    """{model: row number} of every row in the table, by the model it names (lower case)."""
+    found = {}
+    for tokens in _read(text):
+        found.setdefault(tokens[3].lower(), int(tokens[0]))
     return found
 
 
@@ -86,21 +93,18 @@ def _laid(spans, values, width):
 
 def sounds(text):
     """{model: sound row or None} of every row in the table: its SoundAppType, None where it has none."""
-    end = '\r\n' if '\r\n' in text else '\n'; found = {}
-    for line in text.rstrip('\r\n').split(end)[3:]:
-        tokens = TOKEN.findall(line)
-        if len(tokens) > 8 and tokens[0].isdigit():
+    found = {}
+    for tokens in _read(text):
+        if len(tokens) > 8:
             found.setdefault(tokens[3].lower(), int(tokens[8]) if tokens[8].isdigit() else None)
     return found
 
 
 def listed(text):
     """{model: (row number, label)} of every row in the table, the label without its quotes."""
-    end = '\r\n' if '\r\n' in text else '\n'; found = {}
-    for line in text.rstrip('\r\n').split(end)[3:]:
-        tokens = TOKEN.findall(line)
-        if len(tokens) > 3 and tokens[0].isdigit():
-            found.setdefault(tokens[3].lower(), (int(tokens[0]), tokens[1].strip('"')))
+    found = {}
+    for tokens in _read(text):
+        found.setdefault(tokens[3].lower(), (int(tokens[0]), tokens[1].strip('"')))
     return found
 
 

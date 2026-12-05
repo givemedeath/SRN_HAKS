@@ -313,7 +313,7 @@ def command_withdraw(args):
 
 
 def packed(models, source, text, data, pack, *, read=None, palette=None, built=None, home=None, own=None):
-    """[what is wrong] with a game set's placeables as the repository holds them: each model's row and label in the
+    """[what is wrong] with a game set's placeables as the repository holds them: each model's row, label and sound in the
     table (`text`), its catalog entry (`data`), its model and blueprint in `pack`, and with `read` (a GFF reader) the
     row and name its blueprint states, with `palette` ({resref: category}) its place there, and with `built`
     (folders `game` converted into, the last that holds a model being its latest; `home` says where a built file

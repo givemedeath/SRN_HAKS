@@ -1039,6 +1039,12 @@ class GhostRidersTests(unittest.TestCase):
             self.assertIn('ek_x_wg', (Path(scratch) / 'ek_x.pwk').read_text())  # a thing stood on the ground is walked round
             with self.assertRaisesRegex(ValueError, 'laid underfoot and stands 1.00 metres high'):  # a thing walked across is under the knee
                 convert_it(underfoot=True)
+            self.assertNotIn('blocksLow', told)  # a thing a metre high is an obstacle and nobody doubts it
+            made['vertices'] = vertices * [1.0, 1.0, 0.3]
+            self.assertEqual(convert_it()['blocksLow'], 0.3)  # a low thing on the ground left a block is told (the ritual circle, 2026-12-04)
+            self.assertNotIn('blocksLow', convert_it(underfoot=True))
+            made['vertices'] = vertices * [1.0, 1.0, 0.3] + [0.0, 0.0, 1.0]
+            self.assertNotIn('blocksLow', convert_it())  # a low thing hung on a wall lies on no ground
             made['vertices'] = vertices * [1.0, 1.0, 0.3]
             convert_it(underfoot=True)
             walk = (Path(scratch) / 'ek_x.pwk').read_text()  # one laid underfoot is walked across, and still used from beside it

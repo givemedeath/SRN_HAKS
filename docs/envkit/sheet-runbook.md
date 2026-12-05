@@ -326,7 +326,8 @@ envkit tiles --models ... --root <root> --output <root>/tiles<n> --model <buildi
 ## 4. Props in the client
 
 Each client check builds a throwaway module and user folder under `<root>/fixtures/<name>` (a new name every
-run: a lowercase resref of at most 11 characters, so `tmday1` and not `tm-day-1`, which is refused) and captures the views. It waits while another game client runs and never closes it.
+run: a lowercase resref of at most 11 characters, so `tmday1` and not `tm-day-1`, which is refused) and captures
+the views. It waits while another game client runs and never closes it.
 
 ```
 envkit check props --game <game> --models ... --root <root> --name <name> --built <root>/game<n> --model <a> --model <b> [--mode night]
@@ -334,7 +335,10 @@ envkit check props --game <game> --models ... --root <root> --name <name> --buil
 
 Each prop is shown from the front, the back and the side with a figure for scale and one behind it, straight
 from the converted folder: nothing is in the packs yet. Look for scale against the figure, holes and see-through
-faces, smeared markings, wires and thin members, and what glows by night. Correct the game set and convert
+faces, smeared markings, wires and thin members, and what glows by night, from the back as well as the front: a
+lit box that spans the prop's depth lights bright paint on its far side (see the row on lit strips below). A prop
+whose conversion reports `blocksLow` lies on the ground no higher than the knee and is a block all the same: state
+`"underfoot": true` for a floor marking or a slab that is walked across. Correct the game set and convert
 again until they hold.
 
 ## 5. Into the packs
@@ -646,7 +650,10 @@ spacing alone: `envkit onboard layout --set <set file>` writes it again as the k
   read off a drawing too fine for the texture is read wrong: the Iron Sight Arms range windows were lit 0.35
   metres too high and the shop's sign 0.25 metres short of one end (operator, 2026-11-14). Draw a building at
   60 to 120 pixels to the metre, where its texels still touch, and bound the box in depth (y on a front wall)
-  to the lit surface itself: glass in a recess stands behind the wall's face. `litParts` gives each part's
+  to the lit surface itself: glass in a recess stands behind the wall's face. A prop's box wants its depth bounded
+  as well: the magic props' console, lit by a box across its whole depth with a colour test, glowed in orange streaks
+  on its back, and a yellow box on a workbench glowed beside the lit surface (2026-12-04). Draw `view --lit` from
+  all four sides (`:0123`) and look at the back by night in the client. `litParts` gives each part's
   `planes`, the depths its light stands at with their shares; a window that shows the wall's depth as a second
   plane is lighting the wall. Each lit part spreads from halo cards of its own, just in front of its own
   foremost light, so name a sign, the windows under it and the strip lights over them as separate parts. A small part named on
@@ -727,6 +734,11 @@ spacing alone: `envkit onboard layout --set <set file>` writes it again as the k
   `"walkUnder": true`: the placeable gets a block for each part of it that stands under head height, told apart
   where 0.6 m of clear ground lies between (`convert.standing`), and the report's `walkBlocks` says how many. Only
   the `.pwk` changes. Every prop that spans something is asked this when its set is written.
+- **A floor marking, a slab or a cover cannot be walked across** (the Talismonger ritual circle, 2026-12-04, packed
+  as a block 2.6 metres across until a reviewer read its `.pwk`). A placeable is a block the size of its footprint
+  unless its set states `"underfoot": true`, which is for what stands no higher than the knee (0.45 m). `envkit
+  game` reports `blocksLow`, its height, for every prop that lies on the ground that low and is not laid underfoot:
+  decide each one when the set is written. Only the `.pwk` changes.
 - **A raised floor a character should walk on is closed** (a loading bay, a dock apron). A broad flat floor up to
   0.75 m high is walked at its own height (`tile.DECK`, `DECK_AREA`); a higher one, or one under 9 m², is closed.
   `walk.png` shows which. A floor up to 1.5 m high (`tile.PLATFORM`), a loading platform, is walked on where stairs
