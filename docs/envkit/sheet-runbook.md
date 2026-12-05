@@ -374,7 +374,7 @@ builds and verifies the packs and runs none of them.
 
 `packed` checks what the repository holds of the set against itself: each prop's row, label and sound (a row's sound
 follows the game set when `envkit placeables` registers the model again; a published row's may be corrected, since a
-placed object holds only the row's number, and without the built model `placeables.sounded` sets it in the table), its catalog entry,
+placed object holds only the row's number, and without the built model `envkit sounds --models <set>` sets it in the table), its catalog entry,
 its model and blueprint, the row, name and category the blueprint states, its place in the palette, catalog entries
 and pack files left over from a prop no longer in the set, and with `--built` every shipped file against its latest
 conversion. It writes nothing and fails where anything is wrong, and also where the standard palette is not in
@@ -744,7 +744,8 @@ spacing alone: `envkit onboard layout --set <set file>` writes it again as the k
   game` notes `blocksLow`, its height, for every slab (at least four times as far across either way as it is high)
   that lies on the ground that low and whose set says nothing: decide each one when the set is written, `true` for
   what is walked across and `false` for a slab that is meant to block (a dais, a plinth). `envkit placeables`
-  refuses to register one whose set still says nothing, the note being easy to miss in a long run. Only the
+  refuses to register one whose set still says nothing, the note being easy to miss in a long run, and one whose
+  set and conversion differ on `underfoot`: convert it again after stating it, since the `.pwk` is the conversion's. Only the
   `.pwk` changes. What is laid underfoot does not raise the ground: a character crossing it stands on the tile's
   ground, feet inside the slab; `check props` stands a figure in the middle of one to show it. That is accepted
   (operator, 2026-12-05, of the sidewalk section and the tunnel hatch: "just let the feet clip through"). A collision

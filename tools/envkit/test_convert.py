@@ -1049,6 +1049,7 @@ class GhostRidersTests(unittest.TestCase):
             made['vertices'] = slab * [0.5, 1.0, 1.0]; self.assertNotIn('blocksLow', convert_it())  # a curb: a metre across is under four times its height
             made['vertices'] = slab
             self.assertNotIn('blocksLow', convert_it(underfoot=True))
+            self.assertIs(convert_it(underfoot=True)['underfoot'], True); self.assertNotIn('underfoot', convert_it())  # what `envkit placeables` holds against the set
             made['vertices'] = slab + [0.0, 0.0, 1.0]
             self.assertNotIn('blocksLow', convert_it())  # a low thing hung on a wall lies on no ground
             made['vertices'] = vertices * [1.0, 1.0, 0.3]

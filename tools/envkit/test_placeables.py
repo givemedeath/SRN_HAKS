@@ -149,6 +149,34 @@ class CommandTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, 'slabs on the ground.*ek_a'):
                 run()
             set_as(underfoot=False); run()  # stated a block
+            set_as(underfoot=True)  # stated walked across after converting: the collision file built is still the block
+            with self.assertRaisesRegex(ValueError, r'Convert these again \(envkit game\).*differ on whether they are laid underfoot: ek_a'):
+                run()
+            (built / 'report.json').write_text(json.dumps({'lightAt': [0.0, 0.5, 2.0], 'underfoot': True}), encoding='utf-8'); run()
+            set_as()  # and the other way: built to be walked across, its set no longer saying so
+            with self.assertRaisesRegex(ValueError, 'differ on whether they are laid underfoot: ek_a'):
+                run()
+
+    def test_the_sounds_command_gives_rows_their_sets_sounds_without_a_built_model(self):
+        with tempfile.TemporaryDirectory() as scratch:
+            repo = Path(scratch); (repo / 'sets').mkdir(); (repo / 'tables').mkdir(); table = repo / 'tables' / 'placeables.2da'
+            text, _ = placeables.register(TABLE, [{'model': 'ek_a', 'label': 'Shop, Bin', 'sound': 28}, {'model': 'ek_b', 'label': 'Shop, Rug', 'sound': 27}])
+            table.write_bytes(text.encode('cp1252'))
+            placed = lambda label, sound: {'source': 'models/x', 'height': 1.0, 'placeable': {'label': label, 'sound': sound}}
+            (repo / 'sets' / 'shop.json').write_text(json.dumps({'models': {'ek_a': placed('Shop, Bin', 28), 'ek_b': placed('Shop, Rug', 24), 'ek_c': placed('Shop, New', 17)}}), encoding='utf-8')
+
+            def run(*only):
+                with contextlib.redirect_stdout(io.StringIO()) as said:
+                    additions.command_sounds(argparse.Namespace(models=str(repo / 'sets' / 'shop.json'), repo=str(repo), table='tables/placeables.2da', model=list(only)))
+                return json.loads(said.getvalue())['changed']
+            self.assertEqual(run(), {'ek_b': [27, 24]})  # ek_a is right already and ek_c has no row yet
+            after = table.read_bytes().decode('cp1252')
+            self.assertEqual(placeables.sounds(after), {**placeables.sounds(text), 'ek_b': 24}); self.assertEqual(placeables.listed(after), placeables.listed(text))
+            self.assertEqual(run(), {}); self.assertEqual(table.read_bytes().decode('cp1252'), after)
+            with self.assertRaisesRegex(ValueError, 'no row yet.*ek_c'):
+                run('ek_c')
+            with self.assertRaisesRegex(ValueError, 'no placeable row: ek_z'):
+                run('ek_z')
 
     def test_a_rows_sound_is_set_in_its_column_and_nothing_else_changes(self):
         text, _ = placeables.register(TABLE, [{'model': 'ek_a', 'label': 'Shop, Bin', 'sound': 28}, {'model': 'ek_b', 'label': 'Shop, Rug', 'sound': 27}])

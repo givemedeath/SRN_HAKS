@@ -141,6 +141,10 @@ def command_placeables(args):
     require(not moved, 'Convert these again (envkit game): their light is not the one their conversion measured from the model: ' + ', '.join(moved))
     # A slab on the ground left a block is told in its report (`blocksLow`) and by a note that a long run scrolls past:
     # the Talismonger ritual circle was packed as a block 2.6 metres across (2026-12-04). It is decided before it has a row.
+    # What ships is the collision file of the conversion, so the set and the conversion agree on whether it is walked across:
+    # `underfoot` stated after converting would register the block it was to do away with.
+    stale = [name for name in chosen if bool(told(name).get('underfoot')) != bool(models[name].get('underfoot'))]
+    require(not stale, 'Convert these again (envkit game): their set and their conversion differ on whether they are laid underfoot: ' + ', '.join(stale))
     slabs = [name for name in chosen if 'blocksLow' in told(name) and 'underfoot' not in models[name]]
     require(not slabs, 'These are slabs on the ground no higher than the knee and blocks to walk round: state "underfoot": true in the game set for one that is '
             'walked across (and convert it again) or false for one that is meant to block: ' + ', '.join(slabs))
@@ -337,7 +341,7 @@ def packed(models, source, text, data, pack, *, read=None, palette=None, built=N
             wrong.append(f'{name}: no row in the table'); continue
         if row[1] != label:
             wrong.append(f'{name}: row {row[0]} is labelled {row[1]}, the game set says {label}')
-        if 'sound' in said and sounds.get(name) != said['sound']:  # a row keeps the sound it was registered with: the table does not follow the set
+        if 'sound' in said and sounds.get(name) != said['sound']:  # the table takes a set's sound only when the model is registered again (`command_placeables`) or by `envkit sounds`
             wrong.append(f'{name}: row {row[0]} sounds as row {sounds.get(name)} of placeableobjsnds.2da, the game set says {said["sound"]}')
         if entry is None:
             wrong.append(f'{name}: not in the catalog'); continue
@@ -378,6 +382,26 @@ def packed(models, source, text, data, pack, *, read=None, palette=None, built=N
                         and not any(_owned(path.stem.lower(), name, ()) for name in known | parts)})
         wrong += [f'{name}: a file in {pack.name} that is no known model\'s' for name in stray]
     return wrong
+
+
+def command_sounds(args):
+    """Give each of a game set's placeables that has a row the sound its set states (`placeables.sounded`). A placed
+    object holds only its row's number, so a published row's sound may be corrected; this does it without the built
+    model `envkit placeables` wants (twenty-four published rows were set by one-off scripts, 2026-12-05)."""
+    from . import convert, placeables
+    models = convert.load_models(args.models); table = Path(args.repo) / args.table
+    require(table.is_file(), 'The placeables table is missing: ' + str(table))
+    unknown = [name for name in args.model if not models.get(name, {}).get('placeable')]
+    require(not unknown, 'The game set gives these no placeable row: ' + ', '.join(unknown))
+    text = table.read_bytes().decode('cp1252'); there = placeables.rows(text); before = placeables.sounds(text)
+    wanted = {name: model['placeable']['sound'] for name, model in models.items()
+              if model.get('placeable') and 'sound' in model['placeable'] and name in there and (not args.model or name in args.model)}
+    missing = [name for name in args.model if name not in there]
+    require(not missing, 'These have no row yet (envkit placeables): ' + ', '.join(missing))
+    changed = {name: [before.get(name), sound] for name, sound in wanted.items() if before.get(name) != sound}
+    if changed:
+        table.write_bytes(game_bytes(placeables.sounded(text, wanted), table.name))
+    print(json.dumps({'table': args.table, 'changed': changed}, indent=1), flush=True)
 
 
 def command_packed(args):

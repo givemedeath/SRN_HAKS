@@ -2443,7 +2443,7 @@ def placeable(name, model, maps, folder, crunch, *, height, colour=1024, sign_ti
     `shape`'s. A model lifted clear of a standing character's head gets no block to walk into, and nor does one laid
     `underfoot` (track, a floor marking), which is walked across. One to `walk_under` gets a block for each part of it
     that stands on the ground (`standing`) and the report tells how many, `walkBlocks`; `blocksLow` is the height of one
-    that lies on the ground as a slab no higher than the knee and is still a block, for the set to state `underfoot` or leave. `light` is the light
+    that lies on the ground as a slab no higher than the knee and is still a block, for the set to state `underfoot` or leave, and `underfoot` (true) says it was laid so, which `envkit placeables` holds against the set. `light` is the light
     its row of the placeables table casts ({colour, at}), refused further than LIGHT_NEAR from the model (`light_gap`).
     `fire` is the fires the game draws on it (`fire_lines`), each refused further than LIGHT_NEAR from the model as a
     light is: a fire stated before a turn or at another height would burn in the air. The report's `blankPanels` are
@@ -2475,5 +2475,5 @@ def placeable(name, model, maps, folder, crunch, *, height, colour=1024, sign_ti
     top = float(vertices[:, 2].max()); across = float(min(np.ptp(vertices[:, 0]), np.ptp(vertices[:, 1])))
     low = not underfoot and not walk_under and float(vertices[:, 2].min()) < LOW_FOOT and top <= UNDERFOOT_MOST + 1e-6 and across >= SLAB * top
     # `lightAt` is the light this conversion measured: `envkit placeables` writes a row no other light (`additions.command_placeables`).
-    return {'blankPanels': panels, 'fires': len(fire or []), **({} if blocks is None else {'walkBlocks': len(blocks)}), **({'blocksLow': round(top, 3)} if low else {}), **measured(name, made, skin(name, maps, folder, crunch, made, colour=colour), sign_tilt),
+    return {'blankPanels': panels, 'fires': len(fire or []), **({} if blocks is None else {'walkBlocks': len(blocks)}), **({'blocksLow': round(top, 3)} if low else {}), **({'underfoot': True} if underfoot else {}), **measured(name, made, skin(name, maps, folder, crunch, made, colour=colour), sign_tilt),
             **({} if gap is None else {'lightFromModel': round(gap, 3), 'lightAt': [float(value) for value in light['at']]})}

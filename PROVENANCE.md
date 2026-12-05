@@ -1719,8 +1719,8 @@ orb and side strips) and none casts a light. The circle lies underfoot and is wa
 in the air over the slab, and the circle glows without it. Seven of the candles burn with the game's own flame at
 their wicks and the stands cast no light (operator, 2026-12-04: "some of those candles should be lit with a small
 flame vfx"; "remove the light from the candles and keep the glow and flames"). The ritual circle sounds as stone
-when struck (row 26 of `placeableobjsnds.2da`), the Talismonger shelf unit and table as large wood (18), the charm
-rack as small wood (17), and the rest as large metal (28).
+when struck (row 26 of `placeableobjsnds.2da`), the Talismonger shelf unit and table as large wood (18), the brass
+charm rack as small metal (27), and the rest as large metal (28).
 
 Thirteen of the two sheets' props wait for Meshy. Ten fell short locally in shape or painting (operator,
 2026-12-04: "Failures + marginal"; "chamber needs meshy"): the Talismonger warded door, shop counter, display case,
