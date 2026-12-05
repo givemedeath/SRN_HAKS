@@ -36,16 +36,6 @@
       },
       "measuredAt": 0.11
     },
-    "ek_tm_reagent": {
-      "source": "local/tm-reagent-cabinet-l1",
-      "height": 2.0,
-      "colour": 1024,
-      "placeable": {
-        "label": "Talismonger, Reagent Cabinet",
-        "sound": 27,
-        "category": 218
-      }
-    },
     "ek_tm_bench": {
       "source": "local/tm-enchanting-workbench-l1",
       "height": 1.3,

@@ -16,6 +16,12 @@
     },
     "containment-chamber": {
       "triangles": 8000
+    },
+    "enchanting-workbench": {
+      "triangles": 10000
+    },
+    "hermetic-console": {
+      "triangles": 6000
     }
   }
 }

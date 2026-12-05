@@ -2134,7 +2134,7 @@
    },
    {
     "name": "Machines and Vending",
-    "blueprints": 15
+    "blueprints": 14
    },
    {
     "name": "Utilities and Power",
@@ -2150,7 +2150,7 @@
    },
    {
     "name": "Shop and Workshop Fittings",
-    "blueprints": 49
+    "blueprints": 47
    }
   ],
   "blueprints": [
@@ -3364,11 +3364,6 @@
     "to": "Shadowrun City > Shop and Workshop Fittings"
    },
    {
-    "resref": "ek_tm_reagent",
-    "name": "Talismonger, Reagent Cabinet",
-    "to": "Shadowrun City > Shop and Workshop Fittings"
-   },
-   {
     "resref": "ek_tm_bench",
     "name": "Talismonger, Enchanting Workbench",
     "to": "Shadowrun City > Shop and Workshop Fittings"
@@ -3397,16 +3392,6 @@
     "resref": "ek_st_door",
     "name": "Spiritech, Warded Door",
     "to": "Shadowrun City > Building Parts"
-   },
-   {
-    "resref": "ek_st_console",
-    "name": "Spiritech, Hermetic Console",
-    "to": "Shadowrun City > Machines and Vending"
-   },
-   {
-    "resref": "ek_st_bench",
-    "name": "Spiritech, Enchanting Workbench",
-    "to": "Shadowrun City > Shop and Workshop Fittings"
    },
    {
     "resref": "ek_st_reagent",

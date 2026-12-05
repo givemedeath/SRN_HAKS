@@ -2,10 +2,23 @@
   "set": "talismonger",
   "prefix": "tm",
   "props": {
-    "warded-door": {"triangles": 3000},
-    "shop-counter": {"triangles": 6000},
-    "display-case": {"triangles": 6000},
-    "sigil-panel": {"triangles": 2000},
-    "storefront-sign": {"triangles": 3000}
+    "warded-door": {
+      "triangles": 3000
+    },
+    "shop-counter": {
+      "triangles": 6000
+    },
+    "display-case": {
+      "triangles": 6000
+    },
+    "sigil-panel": {
+      "triangles": 2000
+    },
+    "storefront-sign": {
+      "triangles": 3000
+    },
+    "reagent-cabinet": {
+      "triangles": 8000
+    }
   }
 }
