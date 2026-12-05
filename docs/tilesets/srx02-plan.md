@@ -854,6 +854,27 @@ The Happenstance props (rows 22978-23010, PR 234) furnish the bar (C03), cafe (C
 - **Views:** `review-bar.json` (bird's eye and eye level; `output/tilekit/bar3`, `bar4` after the arcade swap). Not
   walked by a creature or laid in the Toolset again; the walkable floor was held by the room checks.
 
+## Props polish: magic props (2026-12-05, user: "new magic props are available")
+
+The Talismonger and Spiritech props (rows 23011-23019, PR 238) furnish the magical rooms:
+- **Talismonger Shop (A01):** the shelf unit on the west wall (for the steel shelves and their jars), the charm rack
+  in the shop (for the skull case), the candle stands on the rug (for the round table), and the consultation table
+  with its chairs and crystal ball in the back room (for the table, chairs and candle). The stands' seven flames are
+  room effects at their wicks; a glimmer over the crystal ball.
+- **Ritual Lodge (A02):** the ritual circle inside the ring of candles, for the great rug and its rune stones.
+- **Enchanting Lab (A03):** the enchanting workbench for the west lab bench and its glassware, the reagent cabinet for
+  the specimen shelves, the library shelf for the bookcase.
+- **Not used:** the warded door (doors are hooks; at 2.7 m it does not fill the 4 m openings).
+- **Reduction:** welded at their pictures' seams, the locally made props broke at 2,500 triangles: the table lost its
+  crystal ball and chairs (its top 28 cm lower), the shelf rose 6 cm off the floor, the reagent cabinet stopped at
+  8,832. `reduce_blender` now also reduces unwelded when, welded, a side of the box moves more than `rooms.KEPT`
+  (4 cm) or it stops more than a quarter (and 100 triangles) over, and keeps the better; `rooms.lighter` refuses a
+  prop whose box still moves (`reshaped`). Of the props already baked only the cafe's steel chair (stuck at 2,455 of
+  600) and the sconce (1,052 of 300) changed; at their budgets they broke up, so they are now 1,200 and 600. The cafe's
+  east-facing chairs moved 5 cm back and the sconces 1 cm off their wall.
+- **Triangles:** A01 29.7k, A02 25.0k, A03 30.8k; bar 31.0k, cafe 18.8k.
+- **Views:** `review-magic-props.json`.
+
 ## Work order
 
 Each stage is one pull request into a `restyle/srx02` branch; `main` gets one merge per release. The running record

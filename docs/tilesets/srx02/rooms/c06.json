@@ -278,7 +278,7 @@
   {"piece": "ek_hs_sofa", "at": [0.93, 6.5, 0.0], "faces": "e"},
   {"piece": "ek_hs_coffee", "at": [2.05, 6.5, 0.0], "turn": 90},
   {"piece": "ek_hs_clubchr", "at": [3.05, 6.5, 0.0], "faces": "w"},
-  {"piece": "ek_hs_sconce", "at": [0.3, 4.5, 0.0], "faces": "e"},
+  {"piece": "ek_hs_sconce", "at": [0.31, 4.5, 0.0], "faces": "e"},
   {"piece": "pooltable", "at": [12.361, 1.737, 0.0], "faces": "s"},
   {"piece": "jvb_arcad01", "at": [15.301, 0.811, 0.0], "faces": "n"},
   {"piece": "ek_hs_arterm", "at": [16.4, 0.85, 0.0], "faces": "n"},

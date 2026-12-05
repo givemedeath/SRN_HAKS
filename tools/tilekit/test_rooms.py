@@ -143,6 +143,22 @@ class Made(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, 'an object'):
                 rooms.budgets(rooms_)
 
+    def test_a_prop_that_loses_its_shape_when_reduced_is_refused(self):  # a table lost its crystal ball and chairs, a shelf rose 6 cm (2026-12-05)
+        pieces = {'table': piece('table', box('top', -1, 1, -0.5, 0.5, 0, 1.05))}
+
+        def blender(top):
+            def run(command, **_):
+                target = Path(command[-1]); jobs = json.loads(Path(command[-2]).read_text(encoding='utf-8'))
+                self.assertEqual({job['keep'] for job in jobs}, {rooms.KEPT}); self.assertEqual(sum(job['most'] for job in jobs), 10)
+                target.write_text(json.dumps([{'verts': [[-1, -0.5, 0], [1, -0.5, 0], [1, 0.5, top]], 'faces': [[0, 1, 2]], 'uvs': [[0, 0]] * 3}]), encoding='utf-8')
+                return mock.Mock(returncode=0, stdout='', stderr='')
+            return run
+        with mock.patch('tools.tilekit.rooms.subprocess.run', blender(1.04)):
+            self.assertEqual(sum(len(node.faces) for node in rooms.lighter(pieces, 'blender', {'table': 10})['table'] if node.rendered), 1)
+        with mock.patch('tools.tilekit.rooms.subprocess.run', blender(0.767)), self.assertRaisesRegex(ValueError, r'lose their shape.*table \(its top -28 cm\)'):
+            rooms.lighter(pieces, 'blender', {'table': 10})
+        self.assertEqual(rooms.reshaped([[(0, 0, 0), (1, 1, 1)]], [[(0, 0, 0.057), (1, 1, 1)]]), 'its foot +6 cm')
+
     def test_a_room_with_no_props_is_the_same_twice(self):
         tiles, _ = made(); self.assertEqual(tiles['tst_denu_01'][0].replace('denu', 'denf'), tiles['tst_denf_01'][0])
 

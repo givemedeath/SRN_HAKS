@@ -31,7 +31,8 @@ taken for those of props that were gone (user, 2026-11-24). A node with no `shad
 piece fewer triangles than `MOST` to be baked with (`budgets`): bar stools at a sofa's triangles took the bar to 75k
 (2026-12-04); a budget for a piece no room has is refused.
 
-Refused: a piece that is no row of placeables.2da, or that names a texture no pack holds; a piece whose front is not
+Refused: a piece that is no row of placeables.2da, or that names a texture no pack holds, or that loses its shape when
+reduced (`reshaped`); a piece whose front is not
 recorded, or a seat or a cabinet recorded back to front (`leaning`, `bare`); a seat out of line with the table it faces (`misplaced`);
 a piece that hangs over the edge of what it stands on, or hangs in the air short of the ceiling or off its wall (`unrested`) or off its wall (`unhung`); a walkmesh with cracks; a tile whose own floor is in parts, or that is
 open to the room's next tile in two places; a piece that `faces` a wall (two were put in backwards,
@@ -63,6 +64,7 @@ ROUND = 2  # cells all round a place that must be walked for a player to stand t
 DOORWAY = 6  # cells: how near a doorway the room's own floor must come
 TOGETHER = 0.85  # the share of the floor a player can stand on that must be one piece
 REDUCING = 1800  # seconds Blender is given to reduce the heavy props of a build
+KEPT = 0.04  # metres a side of a reduced prop's box may move: the props baked by 2026-12-05 moved 1.7 cm at most, a shelf's leaves 3.2; a table that lost its crystal ball, 28
 MOST = 2500  # triangles of one baked prop: envkit's run to 12,000, and a store of them passed the 65,535 vertices a mesh may have (2026-11-25)
 WHOLE = 0.93  # and of one tile's alone: a creature finds its way from tile to tile, then within each
 THIN = 0.3  # metres: a seat is deeper
@@ -755,7 +757,7 @@ def lighter(pieces, blender, most=None):
     for piece in sorted(heavy):
         whole = sum(len(faces) for _, _, _, faces in heavy[piece])
         jobs += [{'verts': [list(vertex) for vertex in verts], 'faces': [list(face[:3]) for face in faces], 'uvs': [list((tverts[corner] if tverts else (0, 0))[:2]) for face in faces for corner in face[4:7]],
-                  'most': max(1, round(limit(piece) * len(faces) / whole))} for _, verts, tverts, faces in heavy[piece]]
+                  'most': max(1, round(limit(piece) * len(faces) / whole)), 'keep': KEPT} for _, verts, tverts, faces in heavy[piece]]
     with tempfile.TemporaryDirectory(prefix='tilekit-reduce-') as work_:
         source, target = Path(work_) / 'in.json', Path(work_) / 'out.json'; source.write_text(json.dumps(jobs), encoding='utf-8')
         try:
@@ -764,13 +766,26 @@ def lighter(pieces, blender, most=None):
         except subprocess.TimeoutExpired:
             require(False, f'Blender did not reduce the props within {REDUCING} s: ' + ', '.join(sorted(heavy)))
         require(ran.returncode == 0 and target.is_file(), 'Blender could not reduce the props: ' + (ran.stderr or ran.stdout).strip()[-400:]); done = iter(json.loads(target.read_text(encoding='utf-8')))
-    out = dict(pieces)
+    out, lost = dict(pieces), []
     for piece in sorted(heavy):
-        lines = [f'newmodel {piece}', f'beginmodelgeom {piece}', f'node dummy {piece}', '  parent null', 'endnode']
+        lines, parts = [f'newmodel {piece}', f'beginmodelgeom {piece}', f'node dummy {piece}', '  parent null', 'endnode'], []
         for number, (look, *_) in enumerate(heavy[piece]):
-            part = next(done); lines += geometry.mesh_text(f'{piece}_{number:02d}', piece, look, part['verts'], part['uvs'], [(*face, 1, 3 * at, 3 * at + 1, 3 * at + 2, 0) for at, face in enumerate(part['faces'])])
+            part = next(done); parts.append(part); lines += geometry.mesh_text(f'{piece}_{number:02d}', piece, look, part['verts'], part['uvs'], [(*face, 1, 3 * at, 3 * at + 1, 3 * at + 2, 0) for at, face in enumerate(part['faces'])])
         out[piece] = geometry.parse('\n'.join(lines + [f'endmodelgeom {piece}', f'donemodel {piece}']))[2]
+        moved = reshaped([verts for _, verts, _, _ in heavy[piece]], [part['verts'] for part in parts])
+        if moved:
+            lost.append(f'{piece} ({moved})')
+    require(not lost, f'Reduced, these props lose their shape (a side of their box moved more than {KEPT * 100:.0f} cm); give them more triangles in budgets.json, or fix the reduction: ' + ', '.join(lost))
     return out
+
+
+def reshaped(before, after, most=KEPT):
+    """What moved more than `most` metres of a piece's box, reduced from the parts `before` to `after` (lists of
+    vertices), or ''."""
+    box = lambda parts: np.array([vertex for verts in parts for vertex in verts] or [(0.0, 0.0, 0.0)], float)
+    old, new = box(before), box(after); sides = np.concatenate([new.min(0) - old.min(0), new.max(0) - old.max(0)])
+    names = ('west side', 'south side', 'foot', 'east side', 'north side', 'top')
+    return ', '.join(f'its {name} {value * 100:+.0f} cm' for name, value in zip(names, sides) if abs(value) > most)
 
 
 def without_halos(nodes):
