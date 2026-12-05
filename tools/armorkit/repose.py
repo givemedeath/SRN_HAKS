@@ -127,7 +127,8 @@ def landmarks(vertices, faces):
     wider above that stretch than in it. That is a sleeve joining the torso. A shoulder guard that stands
     off above the armpit has something beside the torso too, and the torso is no wider above it: the arms
     joined it lower down. `torso(curve)` says whether a curve crosses the middle; `big` and `fine` hold the
-    sections' curves above the two size limits."""
+    sections' curves above the two size limits. `middle` is the median x of every vertex, which tells the sides;
+    `axis` is the torso's own middle, where its joints are put (`central`)."""
     vertices = np.asarray(vertices, float)
     floor, top = float(vertices[:, 2].min()), float(vertices[:, 2].max())
     height = top - floor
@@ -153,8 +154,12 @@ def landmarks(vertices, faces):
     require(armpit is not None, 'No armpit found: the arms must hang clear of the torso and join it at the shoulders')
     neck = next((i for i in range(armpit + 3, LEVELS) if width[i] < NECK * max(width[armpit:])), None)
     require(neck is not None, 'No neck found: the outfit must narrow to a collar above the shoulders')
+    # the torso's own middle: across each of its sections from the crotch to the neck, halfway between its sides, the
+    # median of them (as the torso's mirror axis reads it on the generated outfits, within 0.1% of their height)
+    across = [(curve['lo'][0] + curve['hi'][0]) / 2 for i in range(crotch, neck + 1) for curve in big[i] if torso(curve)]
+    axis = float(np.median(across)) if across else middle
     return {'floor': floor, 'top': top, 'crotch': float(levels[crotch]), 'armpit': float(levels[armpit]), 'neck': float(levels[neck]),
-            'middle': middle, 'height': height, 'levels': levels, 'torso': torso, 'big': big,
+            'middle': middle, 'axis': axis, 'height': height, 'levels': levels, 'torso': torso, 'big': big,
             'fine': [[curve for curve in row if curve['perimeter'] > FINE * height] for row in rows]}
 
 
@@ -288,14 +293,18 @@ def at(line, z):
 
 
 def central(marks, z):
-    """The middle of the torso's curve at the section nearest a height."""
+    """The middle of the torso's curve at the section nearest a height: across, on the torso's own middle
+    (`landmarks`' `axis`), not the median of every vertex (`middle`), which an outfit's other parts pull aside.
+    Facility Security female's export had its torso 1.5% of its height from that median; posed with the median on
+    the spine, her vest sat 2 to 3 cm off the midline on all ten female bodies and was moved back after publication
+    (`recentre`, 2026-12-04)."""
     index = int(np.argmin(np.abs(marks['levels'] - z)))
     for step in range(12):
         for near in (index + step, index - step):
             if 0 <= near < len(marks['levels']):
                 row = [curve for curve in marks['big'][near] if marks['torso'](curve)]
                 if row:
-                    return np.array([marks['middle'], row[0]['centre'][1], z])
+                    return np.array([marks['axis'], row[0]['centre'][1], z])
     raise ValueError('The outfit has no torso near the height asked for')
 
 
@@ -396,8 +405,9 @@ def outfit_joints(vertices, faces, body):
             require(len(tube) >= 2, f'The {"left" if sign < 0 else "right"} sleeve is a tube for too short a way to give the line of its arm')
             middle, straight = through(tube, start, marks['height'])
             shoulder = middle + straight * (height - middle[2]) / straight[2] if straight[2] < -0.2 else None
-            # where the body's own shoulder would lie on this outfit: as far from its middle as the body's is from its own
-            own = np.array([marks['middle'] + body['shoulder' + side][0] / scale, middle[1], height])
+            # where the body's own shoulder would lie on this outfit: as far from the torso's own middle, where its
+            # joints are put (`central`), as the body's is from its spine
+            own = np.array([marks['axis'] + body['shoulder' + side][0] / scale, middle[1], height])
             off = None if shoulder is None else np.abs(shoulder - own) / marks['height']
             if off is None or np.hypot(off[0], off[2]) > SHOULDER_OFF or off[1] > SHOULDER_BEHIND:
                 # a short, loose sleeve is wider than it is long, and the line through its few rings is no arm's: on a

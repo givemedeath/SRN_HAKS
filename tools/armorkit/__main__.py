@@ -378,8 +378,15 @@ def command_chest_print(args):
         bodies = [body for body in registry.BODIES if body in chest[0]['bodies']]
     failed = []
     for body in bodies:
-        record = prints.run(Path(args.output) / body, args.body_pack, args.number, body=body, pack=args.pack, game=args.nwn_root)
+        record = prints.run(Path(args.output) / body, args.body_pack, args.number, body=body, pack=args.pack, game=args.nwn_root,
+                            recentre=args.recentre)
         fit = record['gates']['fit']
+        if 'recentre' in record:
+            moved = record['recentre']['gates']
+            amount = record['recentre']['amount']
+            print(f"{body}: recentred, at the front {amount['front'][0]:+.2f} cm and {amount['front'][1]:+.2f} a share up, at the back "
+                  f"{amount['back'][0]:+.2f} and {amount['back'][1]:+.2f}, halves within {moved['symmetric'] * 100:.2f} cm of the bone, strain {moved['strain']}, "
+                  f"skin out {moved['covered']['outBefore']:.2%} -> {moved['covered']['outAfter']:.2%}")
         print(f"{body}: {'pass' if record['gates']['passed'] else 'FAIL'}, side {fit['side'] * 100:.1f} cm at {fit['share']:.0%}, "
               f"dropped {fit['drop']:.2f}, off {fit['off'] * 100:.2f} cm", *record['gates']['failures'], sep='\n  ')
         if not record['gates']['passed']:
@@ -623,6 +630,7 @@ def main(argv=None):
     p.add_argument('--pack', default='srn_parts', help='the pack folder the chest is published in')
     p.add_argument('--bodies', help="comma-separated bodies (default: every body the registry's chest is made for)")
     p.add_argument('--nwn-root', required=True, help='the game folder: the chest is read back and compiled again')
+    p.add_argument('--recentre', action='store_true', help="first move the chest sideways until it is symmetric about the body's midline (recentre)")
     p.set_defaults(handler=command_chest_print)
     p = commands.add_parser('prints', help="publish chests given the print (chest-print), and the kit's print strip")
     p.add_argument('--chest', action='append', default=[], help="DIR: one body's folder chest-print wrote; its model replaces the published chest")
