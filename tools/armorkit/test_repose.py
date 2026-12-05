@@ -114,6 +114,12 @@ def holstered(x, z):
     return inside(x, z) or (0.55 <= z < 0.62 and 0.52 < abs(x) < 0.60)
 
 
+def packed(x, z):
+    """As `inside`, with a large pack strapped to the right thigh alone: many vertices off to one side, the torso
+    as it was."""
+    return inside(x, z) or (0.30 <= z < 0.80 and 0.15 < x < 0.40)
+
+
 def doll(cell=0.02, depth=0.08, inside=inside):
     """A flat figure with shared vertices and no open edge: every cell of a grid that `inside` takes, extruded front
     to back, with a wall wherever a taken cell borders a free one. It is one surface from the feet to the collar,
@@ -174,6 +180,17 @@ class JointTests(unittest.TestCase):
         for name, height in (('floor', 0.0), ('crotch', CROTCH), ('armpit', ARMPIT), ('neck', NECK), ('top', TOP)):
             self.assertAlmostEqual((self.marks[name] - SHIFT[2]) / SCALE, height, delta=0.03, msg=name)
         self.assertAlmostEqual(self.marks['middle'], SHIFT[0], delta=0.01)
+
+    def test_the_torsos_joints_lie_on_its_own_mirror_axis_whatever_hangs_to_one_side(self):
+        v, faces = doll(inside=packed)
+        vertices = v * SCALE + SHIFT
+        here, marks = repose.outfit_joints(vertices, faces, self.there)
+        self.assertGreater(marks['middle'] - self.marks['middle'], 0.01)  # the pack pulls the median of every vertex aside
+        self.assertAlmostEqual(marks['axis'], self.marks['axis'], delta=0.002)  # and not the torso's own middle
+        for joint in ('waist', 'neck', 'top'):
+            self.assertAlmostEqual(here[joint][0], self.here[joint][0], delta=0.002, msg=joint)
+        # the grid's cells put the doll's torso half a cell to its left (-0.01), and its own middle there
+        self.assertAlmostEqual(self.own([self.marks['axis'], 0, 0])[0], -0.01, delta=0.002)
 
     def test_leg_joints_lie_on_the_outfits_own_legs(self):
         for sign, side in ((-1, 'l'), (1, 'r')):
