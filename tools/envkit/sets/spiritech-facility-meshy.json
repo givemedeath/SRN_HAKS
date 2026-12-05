@@ -1,0 +1,21 @@
+{
+  "set": "spiritech-facility",
+  "prefix": "st",
+  "props": {
+    "ritual-dais": {
+      "triangles": 8000
+    },
+    "focus-case": {
+      "triangles": 6000
+    },
+    "ward-pylons": {
+      "triangles": 5000
+    },
+    "reception-desk": {
+      "triangles": 8000
+    },
+    "containment-chamber": {
+      "triangles": 8000
+    }
+  }
+}

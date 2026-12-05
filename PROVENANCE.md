@@ -1698,6 +1698,37 @@ Checked in the game client from the converted files, with a figure for scale: th
 later props by day and their lit ones by night, also on 2026-12-04. Not checked from the pack's files, and the glows
 were not put out by script.
 
+## Talismonger and Spiritech magic props made locally (`srn_envprop`, `srn_2da`; 2026-12-04)
+
+Twelve envkit props from two magic concept sheets join `srn_envprop`, each with a row appended to
+`srn_2da/placeables.2da` (23011-23022). Seven are from the Talismonger and enchanting shop sheet (52, labelled
+`[envkit]Talismonger, ...`): ritual circle `ek_tm_circle`, reagent cabinet `ek_tm_reagent`, enchanting workbench
+`ek_tm_bench`, candle stands `ek_tm_candles`, shelf unit `ek_tm_shelf`, charm rack `ek_tm_charms` and consultation
+table `ek_tm_table`. Five are from the Spiritech arcane research facility sheet (22, `[envkit]Spiritech, ...`):
+warded door `ek_st_door`, hermetic console `ek_st_console`, enchanting workbench `ek_st_bench`, reagent cabinet
+`ek_st_reagent` and library shelf `ek_st_library`. No existing row changes. Each prop is a compiled model, a
+collision file, a material file and its maps (colour 1024), and a blueprint named as its model, offered through
+`srn_placeable`'s `placeablepalstd.itp`.
+
+Their origin is the Happenstance local props' own: each was redrawn alone on white from its sheet with the local
+image model and generated locally on the shared ComfyUI from that one picture. The ritual circle, the warded door
+and the console were reduced to 3,000 triangles (the console's reduction stopped at 24,900); the others were
+remeshed on the finer grid (384) and reduced to 15,000, the Talismonger reagent cabinet stopping at 44,900 and the
+Spiritech workbench at 27,600. A scrap the generator left beside the candle stands is cut away. Eight glow at
+night (the circle's runes, the Talismonger bench's work surface, the table's crystal ball, the door's lights, the
+console's screens, the Spiritech bench's crystals and lamp, the reagent jars and the library's orb and lamps) and
+none casts a light: a light on the circle drew the game's flare in the air over it (operator, 2026-12-04, of the
+candle stands: "remove the light from the candles and keep the glow and flames"). Seven of the candles burn with
+the game's own flame at their wicks ("some of those candles should be lit with a small flame vfx").
+
+Ten of the two sheets' props wait for Meshy, their local shapes or painting falling short (operator, 2026-12-04:
+"Failures + marginal"; "chamber needs meshy"): the Talismonger warded door, shop counter, display case, sigil panel
+and shop sign, and the Spiritech ritual dais, focus case, ward pylons, reception desk and containment chamber. Six
+are not made, as kinds the packs already hold or parts of a building (operator, 2026-12-04: "The 22"): the
+Talismonger service door and reagent locker, and the Spiritech service crate, pylon sign, wall sign and rooftop
+unit; its access kiosk stands as the Ares Depot checkpoint terminal, as the sheet set states. Neither building is
+made.
+
 ## Envkit props moved to their own pack (`srn_envprop`, `srn_placeable`; 2026-11-24)
 
 With the Happenstance props `srn_placeable` came to 2,103 MB, and a hak is not built past 2 GiB: the packer

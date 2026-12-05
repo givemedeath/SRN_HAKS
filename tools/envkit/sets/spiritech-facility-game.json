@@ -1,0 +1,306 @@
+{
+  "models": {
+    "ek_st_door": {
+      "source": "local/st-warded-door-l1",
+      "height": 2.5,
+      "colour": 1024,
+      "placeable": {
+        "label": "Spiritech, Warded Door",
+        "sound": 28,
+        "category": 217,
+        "light": null
+      },
+      "lit": [
+        {
+          "part": "keypad screen",
+          "box": [
+            [
+              0.85,
+              -0.38,
+              1.05
+            ],
+            [
+              1.05,
+              0.38,
+              1.4
+            ]
+          ],
+          "saturation": 0.4,
+          "value": 0.4
+        },
+        {
+          "part": "left strip",
+          "box": [
+            [
+              0.6,
+              -0.38,
+              1.0
+            ],
+            [
+              0.7,
+              0.38,
+              1.45
+            ]
+          ],
+          "value": 0.6
+        },
+        {
+          "part": "right strip",
+          "box": [
+            [
+              -0.85,
+              -0.38,
+              1.0
+            ],
+            [
+              -0.72,
+              0.38,
+              1.45
+            ]
+          ],
+          "value": 0.6
+        },
+        {
+          "part": "left corner light",
+          "box": [
+            [
+              0.45,
+              -0.38,
+              1.85
+            ],
+            [
+              0.7,
+              0.38,
+              2.05
+            ]
+          ],
+          "saturation": 0.4,
+          "value": 0.5
+        },
+        {
+          "part": "right corner light",
+          "box": [
+            [
+              -0.8,
+              -0.38,
+              1.85
+            ],
+            [
+              -0.55,
+              0.38,
+              2.05
+            ]
+          ],
+          "saturation": 0.4,
+          "value": 0.5
+        },
+        {
+          "part": "lintel light",
+          "box": [
+            [
+              -0.5,
+              -0.38,
+              2.1
+            ],
+            [
+              0.4,
+              0.38,
+              2.2
+            ]
+          ],
+          "value": 0.6
+        }
+      ],
+      "measuredAt": 2.5
+    },
+    "ek_st_console": {
+      "source": "local/st-hermetic-console-l1",
+      "height": 1.5,
+      "colour": 1024,
+      "placeable": {
+        "label": "Spiritech, Hermetic Console",
+        "sound": 28,
+        "category": 214,
+        "light": null
+      },
+      "lit": [
+        {
+          "part": "screens",
+          "box": [
+            [
+              -0.65,
+              -0.56,
+              0.6
+            ],
+            [
+              0.6,
+              0.56,
+              1.45
+            ]
+          ],
+          "saturation": 0.4,
+          "value": 0.15
+        }
+      ],
+      "measuredAt": 1.5
+    },
+    "ek_st_bench": {
+      "source": "local/st-enchanting-workbench-l1",
+      "height": 1.5,
+      "colour": 1024,
+      "placeable": {
+        "label": "Spiritech, Enchanting Workbench",
+        "sound": 28,
+        "category": 218,
+        "light": null
+      },
+      "lit": [
+        {
+          "part": "large crystal",
+          "box": [
+            [
+              -0.1,
+              -0.76,
+              0.8
+            ],
+            [
+              0.15,
+              0.76,
+              1.15
+            ]
+          ],
+          "saturation": 0.4,
+          "value": 0.4
+        },
+        {
+          "part": "small crystal",
+          "box": [
+            [
+              -0.75,
+              -0.76,
+              0.8
+            ],
+            [
+              -0.55,
+              0.76,
+              1.0
+            ]
+          ],
+          "saturation": 0.4,
+          "value": 0.4
+        },
+        {
+          "part": "lamp head",
+          "box": [
+            [
+              0.0,
+              -0.76,
+              1.3
+            ],
+            [
+              0.3,
+              0.76,
+              1.4
+            ]
+          ],
+          "value": 0.7
+        }
+      ],
+      "measuredAt": 1.5
+    },
+    "ek_st_reagent": {
+      "source": "local/st-reagent-cabinet-l1",
+      "height": 2.1,
+      "colour": 1024,
+      "placeable": {
+        "label": "Spiritech, Reagent Cabinet",
+        "sound": 28,
+        "category": 218,
+        "light": null
+      },
+      "lit": [
+        {
+          "part": "lit jars",
+          "box": [
+            [
+              -0.75,
+              -0.46,
+              0.55
+            ],
+            [
+              0.75,
+              0.46,
+              1.8
+            ]
+          ],
+          "gain": 0.4,
+          "value": 0.5
+        }
+      ],
+      "measuredAt": 2.1
+    },
+    "ek_st_library": {
+      "source": "local/st-library-shelf-l1",
+      "height": 2.0,
+      "colour": 1024,
+      "placeable": {
+        "label": "Spiritech, Library Shelf",
+        "sound": 28,
+        "category": 218,
+        "light": null
+      },
+      "lit": [
+        {
+          "part": "orb",
+          "box": [
+            [
+              -0.3,
+              -0.65,
+              0.85
+            ],
+            [
+              0.1,
+              0.65,
+              1.25
+            ]
+          ],
+          "saturation": 0.4,
+          "value": 0.3
+        },
+        {
+          "part": "left lamp",
+          "box": [
+            [
+              1.2,
+              -0.65,
+              0.9
+            ],
+            [
+              1.32,
+              0.65,
+              1.4
+            ]
+          ],
+          "value": 0.7
+        },
+        {
+          "part": "right lamp",
+          "box": [
+            [
+              -1.3,
+              -0.65,
+              0.9
+            ],
+            [
+              -1.2,
+              0.65,
+              1.5
+            ]
+          ],
+          "value": 0.7
+        }
+      ],
+      "measuredAt": 2.0
+    }
+  }
+}

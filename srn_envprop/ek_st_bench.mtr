@@ -1,0 +1,8 @@
+renderhint NormalAndSpecMapped
+
+texture0 ek_st_bench
+texture1 ek_st_bench_n
+texture2 ek_st_bench_s
+texture3 ek_st_bench_r
+texture4 null
+texture5 ek_st_bench_i
