@@ -155,14 +155,18 @@ def peaks(vertices, faces, middle, centre, side):
 
 
 def wide_gap(gap, seen, step):
-    """How far a badge stands off the chest over a patch at least `DIP` square where a print shows: the most of the
-    least gap in any such patch of `gap` (a grid of badge-minus-chest samples `step` apart, NaN where no chest is)
-    that `seen` shows a print all over. A narrower dip is a crease the print bridges, not a gap it hangs over."""
+    """How far a badge stands off the chest over a patch at least `DIP` across every way where a print shows: the
+    most of the least gap in any disc `DIP` across of `gap` (a grid of badge-minus-chest samples `step` apart, NaN
+    where no chest is) that `seen` shows a print all over. A disc, so a gap running slantwise counts as one running
+    along the grid. A narrower dip is a crease the print bridges, not a gap it hangs over."""
     from numpy.lib.stride_tricks import sliding_window_view
     gap, seen = np.asarray(gap, float), np.asarray(seen, bool)
-    size = int(min(max(1, round(DIP / step)), *gap.shape))
+    size = int(min(np.ceil(DIP / step - 1e-9) + 1, *gap.shape))  # samples a side that span DIP
     held = np.where(seen & np.isfinite(gap), gap, -np.inf)
-    return max(float(sliding_window_view(held, (size, size)).min(axis=(-1, -2)).max()), 0.0)
+    offset = np.arange(size) - (size - 1) / 2  # the disc fills the window, whose side spans DIP or a little more
+    disc = np.hypot(offset[:, None], offset[None]) <= (size - 1) / 2 + 1e-9
+    windows = sliding_window_view(held, (size, size))[..., disc]  # each window's samples inside its disc
+    return max(float(windows.min(axis=-1).max()), 0.0)
 
 
 def fine_seen(shown, steps):

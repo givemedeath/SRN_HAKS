@@ -380,9 +380,17 @@ class PrintTests(unittest.TestCase):
         gap[20, :] = 0.03  # a crease across the badge
         seen = np.ones_like(gap, bool)
         self.assertEqual(prints.wide_gap(gap, seen, step), 0.0)
-        gap[30:40, 30:40] = 0.015  # a patch 2.5 cm square
+        gap[30:40, 30:40] = 0.015  # a patch 2.25 cm square
         self.assertAlmostEqual(prints.wide_gap(gap, seen, step), 0.015)
         self.assertEqual(prints.wide_gap(gap, np.zeros_like(seen), step), 0.0)  # where no print shows
+        gap[30:37, 30:37] = 0.0  # 1.75 cm left of it a side: narrower than DIP
+        gap[:30, :] = gap[41:, :] = 0.0
+        self.assertEqual(prints.wide_gap(gap, seen, step), 0.0)
+        # a band running slantwise counts by its width across, as one running along the grid
+        row, column = np.meshgrid(np.arange(65), np.arange(65), indexing='ij')
+        for width, counts in ((0.023, True), (0.015, False)):
+            band = np.where(np.abs(row - column) * step / np.sqrt(2) <= width / 2, 0.015, 0.0)
+            self.assertEqual(prints.wide_gap(band, seen, step) > 0, counts, width)
         for width, counts in ((0.006, False), (0.04, True)):
             # a flat front with a square well 2 cm deep centred inside a cell, away from its corners; its walls a
             # millimetre wide
