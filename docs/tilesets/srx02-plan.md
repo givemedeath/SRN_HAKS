@@ -867,12 +867,19 @@ The Talismonger and Spiritech props (rows 23011-23019, PR 238) furnish the magic
 - **Not used:** the warded door (doors are hooks; at 2.7 m it does not fill the 4 m openings).
 - **Reduction:** welded at their pictures' seams, the locally made props broke at 2,500 triangles: the table lost its
   crystal ball and chairs (its top 28 cm lower), the shelf rose 6 cm off the floor, the reagent cabinet stopped at
-  8,832. `reduce_blender` now also reduces unwelded when, welded, a side of the box moves more than `rooms.KEPT`
-  (4 cm) or it stops more than a quarter (and 100 triangles) over, and keeps the better; `rooms.lighter` refuses a
-  prop whose box still moves (`reshaped`). Of the props already baked only the cafe's steel chair (stuck at 2,455 of
-  600) and the sconce (1,052 of 300) changed; at their budgets they broke up, so they are now 1,200 and 600. The cafe's
-  east-facing chairs moved 5 cm back and the sconces 1 cm off their wall.
-- **Triangles:** A01 29.7k, A02 25.0k, A03 30.8k; bar 31.0k, cafe 18.8k.
+  8,832 with its front collapsed into a few large faces. `reduce_blender` now also reduces unwelded when, welded, a
+  side of the box moves more than `rooms.KEPT` (4 cm) or it stops more than a quarter (and 100 triangles) over, and
+  keeps the one that meets its triangles, then the one whose box moves less; `rooms.lighter` refuses a prop whose box
+  still moves more than `rooms.MOVED` (7 cm: unwelded, the cabinet's back stood out 6 cm, so it stands 6 cm off its
+  wall). Of the props already baked only the cafe's steel chair (stuck at 2,455 of 600) and the sconce (1,052 of 300)
+  changed; at their budgets they broke up, so they are now 1,200 and 600. The cafe's east-facing chairs moved 5 cm
+  back and the sconces 1 cm off their wall.
+- **Room budget** (user, 2026-12-05: "increase interior room poly budget by 10k"): a furnished tile draws at most
+  49,600 triangles (`rooms.FACES`, the pilots' 39,600 and 10k), and a mesh at most 65,535 vertices; `rooms` refuses
+  either. `budgets.json` may now give a prop up to 10,000 (`rooms.MORE`): even at 2,500 the workbench came out in
+  slabs (user: "the desk got decimated too"), so the workbench, consultation table, shelf unit, reagent cabinet and
+  library shelf are baked at 5,000.
+- **Triangles:** A01 34.7k, A02 25.0k, A03 31.9k; bar 31.0k, cafe 18.8k.
 - **Views:** `review-magic-props.json`.
 
 ## Work order

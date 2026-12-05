@@ -16,5 +16,10 @@
  "ek_hs_sofa": 1500,
  "ek_hs_speaker": 500,
  "ek_hs_stool": 500,
- "ek_hs_trideo": 600
+ "ek_hs_trideo": 600,
+ "ek_st_library": 5000,
+ "ek_st_reagent": 5000,
+ "ek_tm_bench": 5000,
+ "ek_tm_shelf": 5000,
+ "ek_tm_table": 5000
 }

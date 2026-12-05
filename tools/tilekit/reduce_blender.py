@@ -4,9 +4,11 @@
 
 IN: [{verts, uvs (one for each corner of each face), faces: [[a, b, c]], most, keep}]; OUT the same without `most` and
 `keep`. A mesh is welded at its pictures' seams first. It is reduced unwelded too when, welded, a side of its box moves
-more than `keep` metres or it keeps more than a quarter (and 100) over `most` triangles, and the better is kept: welded, a locally
-made consultation table lost its crystal ball and chairs, a shelf rose 6 cm off the floor, and a reagent cabinet stopped
-at 8,832 of 2,500 triangles (2026-12-05); unwelded, each piece of the picture keeps its edge."""
+more than `keep` metres or it stops more than a quarter (and 100) over `most` triangles; the one that meets `most` is
+kept, and of two that do, the one whose box moves less. Welded, a locally made consultation table lost its crystal
+ball and chairs, a shelf rose 6 cm off the floor, and a reagent cabinet stopped at 8,832 of 2,500 triangles with its
+front collapsed into a few large faces, its box unmoved (2026-12-05); unwelded, each piece of the picture keeps its
+edge, though the cabinet's back stood out 6 cm."""
 import json
 import sys
 
@@ -39,9 +41,10 @@ def _moved(part, made):
 
 def reduced(part):
     keep, most = part.get('keep', float('inf')), max(OVER * part['most'], part['most'] + SPARE)
-    worse = lambda one: (_moved(part, one) > keep, len(one['faces']) > most, _moved(part, one))
     made = _reduced(part, True)
-    return made if not any(worse(made)[:2]) else min((made, _reduced(part, False)), key=worse)
+    if _moved(part, made) <= keep and len(made['faces']) <= most:
+        return made
+    return min((made, _reduced(part, False)), key=lambda one: (len(one['faces']) > most, _moved(part, one)))
 
 
 if __name__ == '__main__':

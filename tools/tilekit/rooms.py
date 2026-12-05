@@ -28,8 +28,9 @@ taken for those of props that were gone (user, 2026-11-24). A node with no `shad
 
 `fronts.json` beside the folder says which way every piece that `faces` somewhere looks unturned, each seen in a picture
 (a couch, armchairs, dressers and wardrobes stood back to front: user, 2026-11-25). `budgets.json` beside it gives a
-piece fewer triangles than `MOST` to be baked with (`budgets`): bar stools at a sofa's triangles took the bar to 75k
-(2026-12-04); a budget for a piece no room has is refused.
+piece fewer triangles than `MOST` to be baked with, or more (`budgets`): bar stools at a sofa's triangles took the bar to
+75k (2026-12-04), and locally made magic props broke up at 2,500 (2026-12-05); a budget for a piece no room has is
+refused. A furnished tile draws at most `FACES` triangles.
 
 Refused: a piece that is no row of placeables.2da, or that names a texture no pack holds, or that loses its shape when
 reduced (`reshaped`); a piece whose front is not
@@ -64,8 +65,13 @@ ROUND = 2  # cells all round a place that must be walked for a player to stand t
 DOORWAY = 6  # cells: how near a doorway the room's own floor must come
 TOGETHER = 0.85  # the share of the floor a player can stand on that must be one piece
 REDUCING = 1800  # seconds Blender is given to reduce the heavy props of a build
-KEPT = 0.04  # metres a side of a reduced prop's box may move: the props baked by 2026-12-05 moved 1.7 cm at most, a shelf's leaves 3.2; a table that lost its crystal ball, 28
+KEPT = 0.04  # metres a side of a welded reduction's box may move before it is reduced unwelded too: the props baked by 2026-12-05 moved
+# 1.7 cm at most, a shelf's leaves 3.2
+MOVED = 0.07  # and of the one kept, before the prop is refused: a reagent cabinet's back stood out 6 cm unwelded; a table that lost its crystal ball, 28
 MOST = 2500  # triangles of one baked prop: envkit's run to 12,000, and a store of them passed the 65,535 vertices a mesh may have (2026-11-25)
+MORE = 10000  # triangles budgets.json may give a prop: locally made magic props broke up at 2,500 (2026-12-05)
+FACES = 49600  # triangles a furnished tile draws: the pilots' 39,600 and 10k more (user, 2026-12-05)
+VERTICES = 65535  # of one mesh
 WHOLE = 0.93  # and of one tile's alone: a creature finds its way from tile to tile, then within each
 THIN = 0.3  # metres: a seat is deeper
 NARROW = 0.45  # metres: a walkable gap narrower than this between furniture, or furniture and a wall, is closed: no creature
@@ -116,8 +122,9 @@ def budgets_path(folder):
 
 
 def budgets(folder, rooms=None):
-    """{piece: the triangles it is baked with}, at most `MOST`, from `budgets.json` beside the folder (none without it). A
-    small piece set many times over (a bar stool, a sconce) need not cost a sofa's triangles. With `rooms` ({id: spec}),
+    """{piece: the triangles it is baked with}, at most `MORE`, from `budgets.json` beside the folder (none without it). A
+    small piece set many times over (a bar stool, a sconce) need not cost a sofa's triangles, and a detailed one may have
+    more than `MOST`. With `rooms` ({id: spec}),
     a budget for a piece none of them has is refused: a misspelt name would leave its piece at `MOST` unseen."""
     path = budgets_path(folder)
     if not path.is_file():
@@ -125,7 +132,7 @@ def budgets(folder, rooms=None):
     found = json.loads(path.read_text(encoding='utf-8'))
     require(isinstance(found, dict), f'{path.name} is an object of piece: triangles')
     for piece, most in found.items():
-        require(type(most) is int and 100 <= most <= MOST, f'{path.name}: {piece} is baked with 100 to {MOST} triangles, not {most!r}')
+        require(type(most) is int and 100 <= most <= MORE, f'{path.name}: {piece} is baked with 100 to {MORE} triangles, not {most!r}')
     unused = sorted(set(found) - {prop['piece'] for spec in rooms.values() for prop in spec.get('props', ())}) if rooms is not None else []
     require(not unused, f'{path.name} gives triangles to pieces no room has (misspelt, or no longer used): ' + ', '.join(unused))
     return found
@@ -685,7 +692,10 @@ def made(room, spec, set_text, text_of, pieces, prefix):
         doors += [(x + x0, y + y0, turn) for x, y, turn in doors_of(set_text, member) + (plan.hooks(index) if plan else [])]
         placed += [{**prop, 'at': [prop['at'][0] + x0, prop['at'][1] + y0, *prop['at'][2:]]} for prop in spec.get('props', ()) if prop.get('tile', 0) == index]
     wrong = swung(placed, pieces, doors); require(not wrong, f'{room}f: ' + '; '.join(wrong))
-    told['faces'] = {name: sum(len(node.faces) for node in geometry.parse(text)[2] if node.rendered) for name, (text, _) in out.items()}
+    nodes = {name: geometry.parse(text)[2] for name, (text, _) in out.items()}; told['faces'] = {name: sum(len(node.faces) for node in one if node.rendered) for name, one in nodes.items()}
+    heavy = [f'{name} draws {faces:,} triangles' for name, faces in told['faces'].items() if faces > FACES]
+    heavy += [f'{name}: {node.name} has {len(node.verts):,} vertices' for name, one in nodes.items() for node in one if len(node.verts) > VERTICES]
+    require(not heavy, f'{room}: a furnished tile draws at most {FACES:,} triangles, and a mesh has at most {VERTICES:,} vertices: ' + '; '.join(heavy) + ' (budgets.json)')
     return out, told
 
 
@@ -737,7 +747,7 @@ def _decompiled(paths_, blender, addon):
 
 def pieces_of(repo, rooms, blender=None, addon=None, most=None):
     """{piece: its model's nodes} of every prop; a compiled one is decompiled (`blender`, `addon`). `most`: {piece:
-    triangles} of the pieces baked with fewer than `MOST`."""
+    triangles} of the pieces baked with other than `MOST`."""
     found = piece_paths(repo, rooms); binary = {piece: path for piece, path in found.items() if inventory.compiled(path.read_bytes())}
     texts = {piece: path.read_bytes().decode('cp1252') for piece, path in found.items() if piece not in binary}
     if binary:
@@ -747,9 +757,9 @@ def pieces_of(repo, rooms, blender=None, addon=None, most=None):
 
 
 def lighter(pieces, blender, most=None):
-    """{piece: nodes} with every piece of more than `MOST` triangles, or of more than `most` gives it, brought down to
+    """{piece: nodes} with every piece of more triangles than `most` gives it (`MOST` unless it says), brought down to
     about that many (Blender); its drawn parts are then one mesh for each look, under its root."""
-    limit = lambda piece: min(MOST, (most or {}).get(piece, MOST))
+    limit = lambda piece: (most or {}).get(piece, MOST)
     heavy = {piece: geometry.merged(geometry.baked(nodes)) for piece, nodes in pieces.items() if sum(len(node.faces) for node in nodes if node.rendered) > limit(piece)}
     if not heavy:
         return pieces
@@ -775,11 +785,11 @@ def lighter(pieces, blender, most=None):
         moved = reshaped([verts for _, verts, _, _ in heavy[piece]], [part['verts'] for part in parts])
         if moved:
             lost.append(f'{piece} ({moved})')
-    require(not lost, f'Reduced, these props lose their shape (a side of their box moved more than {KEPT * 100:.0f} cm); give them more triangles in budgets.json, or fix the reduction: ' + ', '.join(lost))
+    require(not lost, f'Reduced, these props lose their shape (a side of their box moved more than {MOVED * 100:.0f} cm); give them more triangles in budgets.json, or fix the reduction: ' + ', '.join(lost))
     return out
 
 
-def reshaped(before, after, most=KEPT):
+def reshaped(before, after, most=MOVED):
     """What moved more than `most` metres of a piece's box, reduced from the parts `before` to `after` (lists of
     vertices), or ''."""
     box = lambda parts: np.array([vertex for verts in parts for vertex in verts] or [(0.0, 0.0, 0.0)], float)

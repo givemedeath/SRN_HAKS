@@ -161,7 +161,7 @@
  ],
  "props": [
   {"piece": "ek_tm_bench", "at": [3.0, 4.5, 0.0], "faces": "s"},
-  {"piece": "ek_st_reagent", "at": [9.275, 2.5, 0.0], "faces": "w"},
+  {"piece": "ek_st_reagent", "at": [9.21, 2.5, 0.0], "faces": "w"},
   {"piece": "ek_st_library", "at": [0.898, 6.4, 0.0], "faces": "e"},
   {"piece": "pkt_medbench", "at": [7.0, 4.502, 0.0], "turn": 0},
   {"piece": "p_x4x4brainjar01", "at": [6.4, 4.5, 0.77], "turn": 0},

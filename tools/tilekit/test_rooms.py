@@ -129,13 +129,13 @@ class Made(unittest.TestCase):
             rooms.lighter(pieces, None, {'stool': 10})
         with tempfile.TemporaryDirectory() as folder:
             rooms_ = Path(folder) / 'rooms'; self.assertEqual(rooms.budgets(rooms_), {})
-            for most, wanted in ((600, None), (99, '100 to'), (rooms.MOST + 1, '100 to'), (600.0, '100 to')):
+            for most, wanted in ((600, None), (99, '100 to'), (rooms.MORE + 1, '100 to'), (rooms.MOST + 1, None), (600.0, '100 to')):
                 rooms.budgets_path(rooms_).write_text(json.dumps({'stool': most}), encoding='utf-8')
                 if wanted:
                     with self.assertRaisesRegex(ValueError, wanted):
                         rooms.budgets(rooms_)
                 else:
-                    self.assertEqual(rooms.budgets(rooms_), {'stool': 600})
+                    self.assertEqual(rooms.budgets(rooms_), {'stool': most})
             rooms.budgets_path(rooms_).write_text(json.dumps({'stool': 600}), encoding='utf-8'); self.assertEqual(rooms.budgets(rooms_, {'bar': {'props': [{'piece': 'stool'}]}}), {'stool': 600})
             with self.assertRaisesRegex(ValueError, 'no room has.*: stool'):  # a misspelt name would leave its piece heavy unseen
                 rooms.budgets(rooms_, {'bar': {'props': [{'piece': 'stol'}]}})
@@ -157,7 +157,14 @@ class Made(unittest.TestCase):
             self.assertEqual(sum(len(node.faces) for node in rooms.lighter(pieces, 'blender', {'table': 10})['table'] if node.rendered), 1)
         with mock.patch('tools.tilekit.rooms.subprocess.run', blender(0.767)), self.assertRaisesRegex(ValueError, r'lose their shape.*table \(its top -28 cm\)'):
             rooms.lighter(pieces, 'blender', {'table': 10})
-        self.assertEqual(rooms.reshaped([[(0, 0, 0), (1, 1, 1)]], [[(0, 0, 0.057), (1, 1, 1)]]), 'its foot +6 cm')
+        self.assertEqual(rooms.reshaped([[(0, 0, 0), (1, 1, 1)]], [[(0, 0, 0.057), (1, 1, 1)]]), '')  # unwelded, a cabinet's back stood out 6 cm
+        self.assertEqual(rooms.reshaped([[(0, 0, 0), (1, 1, 1)]], [[(0, -0.08, 0), (1, 1, 1)]]), 'its south side -8 cm')
+
+    def test_a_furnished_tile_over_its_triangles_is_refused(self):  # the pilots' 39,600 and 10k more (user, 2026-12-05)
+        self.assertEqual(rooms.FACES, 49600); made(CHAIR)
+        faces = made(CHAIR)[1]['faces']['tst_denf_01']
+        with mock.patch.object(rooms, 'FACES', faces - 1), self.assertRaisesRegex(ValueError, f'den: a furnished tile draws at most .*tst_denf_01 draws {faces:,} triangles'):
+            made(CHAIR)
 
     def test_a_room_with_no_props_is_the_same_twice(self):
         tiles, _ = made(); self.assertEqual(tiles['tst_denu_01'][0].replace('denu', 'denf'), tiles['tst_denf_01'][0])
