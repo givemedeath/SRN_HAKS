@@ -139,6 +139,29 @@ void main()
 
 An NPC is set the same way from its spawn script.
 
+## Putting a T-shirt print on a wearer
+
+A chest part with `"print": true` (every published chest since 2026-12-04: 3010 and 6020) has a print badge on its
+front that reads one cell of a second strip. It works exactly as the logo does, on its own material and value,
+so a wearer can show a print and a shoulder logo at once. The handoff's `print`:
+
+```json
+"print": {"material": "srn_print", "parameter": "PrintCell", "strip": "srn_prints",
+          "cells": {"troll-pride": 1, "barrens": 2, "jack-in": 3}}
+```
+
+```nwscript
+// nCell: a value of print.cells; 0 is clear (the shirt shows no print), which is what a creature shows until this is called.
+void SetPrint(object oCreature, int nCell)
+{
+    SetMaterialShaderUniformVec4(oCreature, "srn_print", "PrintCell", IntToFloat(nCell));
+}
+```
+
+Every rule of the logo above holds for the print: call it on the creature, one print per creature, keep the cell
+with the item and set it on every equip, store the number or the name. Cells 4 to 7 are free; a new print takes
+one and changes the strip alone. A print on a chest under a closed jacket (robe) is hidden with the shirt.
+
 ## Not checked: decide or test in SR_NWN
 
 Every client check so far was one local client, one area, one session. These are open, and the first two

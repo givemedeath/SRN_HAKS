@@ -43,6 +43,10 @@ PRESETS = {
     'hips': {'views': ((62.0, 1.1, 'hips front', None), (152.0, 1.0, 'hip side', None), (242.0, 1.1, 'hips rear', None),
                        (332.0, 1.0, 'other hip side', None)),
              'heights': {'standing': 0.8, 'arms up': 0.8, 'arms forward': 0.8, 'sitting': 0.45, 'crouching': 0.4, 'talking': 0.8}},
+    # a chest print: straight on, from either side a little round, and from the side, where a badge standing off shows
+    'chest': {'views': ((62.0, 1.2, 'chest front', None), (32.0, 1.2, 'chest half side', None), (92.0, 1.2, 'chest other half side', None),
+                        (152.0, 1.2, 'chest side', None)),
+              'heights': {'standing': 1.35, 'arms up': 1.35, 'arms forward': 1.35, 'sitting': 0.95, 'crouching': 0.8, 'talking': 1.35}},
     'head': {'views': ((62.0, 1.0, 'head front', None), (152.0, 1.0, 'head side', None), (242.0, 1.0, 'head rear', None),
                        (332.0, 1.0, 'other head side', None)),
              'heights': {'standing': 1.7, 'arms up': 1.7, 'arms forward': 1.7, 'sitting': 1.25, 'crouching': 1.1, 'talking': 1.7}},
@@ -72,7 +76,9 @@ CHANNELS = ('cloth1', 'cloth2', 'leather1', 'leather2', 'metal1', 'metal2')
 # realistic check of the jacket showed it white and pink (user, 2026-12-03).
 ROBE_COLOURS = {'cloth1': 62, 'cloth2': 144, 'leather1': 150, 'leather2': 92, 'metal1': 116, 'metal2': 0}
 POSE_SCRIPT = ('void main() { ClearAllActions(); int a=GetLocalInt(OBJECT_SELF,"ANIM"); int c=GetLocalInt(OBJECT_SELF,"CELL"); '
+               'int p=GetLocalInt(OBJECT_SELF,"PRINT"); '
                'if(c>0) SetMaterialShaderUniformVec4(OBJECT_SELF,"srn_logo","LogoCell",IntToFloat(c)); '
+               'if(p>0) SetMaterialShaderUniformVec4(OBJECT_SELF,"srn_print","PrintCell",IntToFloat(p)); '
                'if(a>0) ActionPlayAnimation(a,1.0,3600.0); }\n')
 TILE = 480  # pixels a side of each capture in the sheet
 
@@ -116,7 +122,7 @@ def entries(slots, number, tier, hide=()):
 
 
 def spec(bake_output, output, stock, haks, tlk=None, preset='body', without=(), colours=None, under=None, cells=(), body_pack=None,
-         robe_colours=None):
+         robe_colours=None, prints=()):
     """(fixture spec, layout) for the outfit a bake wrote to `bake_output`, its resources gathered in
     `<output>/resources`, a fresh folder. `stock` is the folder of the stock parts tables, `haks` the built packs the
     fixture loads (highest priority first) and `tlk` its talk table. `layout` holds a label per shot and the
@@ -125,12 +131,16 @@ def spec(bake_output, output, stock, haks, tlk=None, preset='body', without=(), 
     (`logo.CELLS`) the actors are set to in turn, for a part with a badge; without them every badge is blank. Every actor wears a published head of its own
     kind of body (`bodies.HEADS`); with `body_pack`, the folder of the bodies' models, the camera stands further
     off and higher by the body's height against the Human's of its gender, as `wear` does it. A robe worn wears
-    `ROBE_COLOURS`, with those `robe_colours` gives in their place."""
+    `ROBE_COLOURS`, with those `robe_colours` gives in their place. `prints` are print cells (`prints.CELLS`) the
+    actors are set to in turn, as `cells` are for the logo."""
     from . import bodies
     under = dict(under or {})
     if cells:
         from . import logo
         require(all(type(cell) is int and 0 <= cell < len(logo.CELLS) for cell in cells), f'A logo cell is one of 0 to {len(logo.CELLS) - 1}: the strip has no other')
+    if prints:
+        from . import prints as strip
+        require(all(type(cell) is int and 0 <= cell < len(strip.CELLS) for cell in prints), f'A print cell is one of 0 to {len(strip.CELLS) - 1}: the strip has no other')
     require(preset in PRESETS, f'A camera preset is one of {sorted(PRESETS)}')
     bake_output, output = Path(bake_output), Path(output)
     record = json.loads((bake_output / 'bake.json').read_text(encoding='utf-8'))
@@ -165,7 +175,8 @@ def spec(bake_output, output, stock, haks, tlk=None, preset='body', without=(), 
         for suffix, parts in wardrobes:
             index = len(actors)
             actors.append({'label': pose + suffix, 'body': record['body'], 'head': bodies.HEADS.get(record['body'][:3], HEAD), 'position': (20.0 + 4.0 * index, 42.0), 'parts': {**under, **parts},
-                           'colours': worn_colours(colours), **({'partColours': {'robe': robe_worn}} if 'robe' in parts else {}), 'script': 'ak_pose', 'vars': {'ANIM': animation, **({'CELL': int(cells[index % len(cells)])} if cells else {})}})
+                           'colours': worn_colours(colours), **({'partColours': {'robe': robe_worn}} if 'robe' in parts else {}), 'script': 'ak_pose', 'vars': {'ANIM': animation, **({'CELL': int(cells[index % len(cells)])} if cells else {}),
+                                                **({'PRINT': int(prints[index % len(prints)])} if prints else {})}})
             for facing, distance, view, height in camera['views']:
                 shots.append({'actor': index, 'facing': facing, 'distance': round(distance * max(1.0, stature), 3), 'pitch': PITCH,
                               'height': round(shot_height(camera, pose, height) * stature, 3)})
