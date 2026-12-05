@@ -288,6 +288,9 @@ class WithdrawTests(unittest.TestCase):
                 (pack / stray).unlink()
             check = lambda **said: additions.packed(models, 'sets/shop.json', self.text, data, pack, read=read, palette=listing, own='ek_', **said)
             self.assertEqual(check(), [])
+            sound = models['ek_a']['placeable']['sound']; models['ek_a']['placeable']['sound'] = sound + 1  # a row keeps the sound it was registered with (the magic props, 2026-12-04)
+            self.assertEqual(check(), [f'ek_a: row 8 sounds as row {sound} of placeableobjsnds.2da, the game set says {sound + 1}'])
+            models['ek_a']['placeable']['sound'] = sound; self.assertEqual(placeables.sounds(self.text)['ek_a'], sound)
             built = repo / 'built'
             for name in ('ek_a', 'ek_b', 'ek_c'):
                 (built / name / 'compiled').mkdir(parents=True); (built / name / 'source').mkdir(); (built / name / 'compiled' / f'{name}.mdl').write_bytes(f'{name}.mdl'.encode())

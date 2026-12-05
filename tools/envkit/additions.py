@@ -321,7 +321,7 @@ def packed(models, source, text, data, pack, *, read=None, palette=None, built=N
     prefix (`own`, or what its models' names all begin with) that is no known model's. Written from the checks made by hand on Happenstance's 33 props (2026-12-04)."""
     import os
     from . import convert, placeables
-    pack = Path(pack); wrong = []; rows = placeables.listed(text); entries = {entry['model']: entry for entry in data['placeables']}
+    pack = Path(pack); wrong = []; rows = placeables.listed(text); sounds = placeables.sounds(text); entries = {entry['model']: entry for entry in data['placeables']}
     placed = {name: model['placeable'] for name, model in models.items() if model.get('placeable')}
     for name, said in placed.items():
         label = placeables.PREFIX + said['label']; row = rows.get(name); entry = entries.get(name)
@@ -329,6 +329,8 @@ def packed(models, source, text, data, pack, *, read=None, palette=None, built=N
             wrong.append(f'{name}: no row in the table'); continue
         if row[1] != label:
             wrong.append(f'{name}: row {row[0]} is labelled {row[1]}, the game set says {label}')
+        if 'sound' in said and sounds.get(name) != said['sound']:  # a row keeps the sound it was registered with: the table does not follow the set
+            wrong.append(f'{name}: row {row[0]} sounds as row {sounds.get(name)} of placeableobjsnds.2da, the game set says {said["sound"]}')
         if entry is None:
             wrong.append(f'{name}: not in the catalog'); continue
         for key, value in (('row', row[0]), ('label', label), ('pack', pack.name)) + ((('category', said['category']),) if 'category' in said else ()):

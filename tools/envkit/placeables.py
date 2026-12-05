@@ -84,6 +84,16 @@ def _laid(spans, values, width):
     return line.ljust(width)
 
 
+def sounds(text):
+    """{model: sound row or None} of every row in the table: its SoundAppType, None where it has none."""
+    end = '\r\n' if '\r\n' in text else '\n'; found = {}
+    for line in text.rstrip('\r\n').split(end)[3:]:
+        tokens = TOKEN.findall(line)
+        if len(tokens) > 8 and tokens[0].isdigit():
+            found.setdefault(tokens[3].lower(), int(tokens[8]) if tokens[8].isdigit() else None)
+    return found
+
+
 def listed(text):
     """{model: (row number, label)} of every row in the table, the label without its quotes."""
     end = '\r\n' if '\r\n' in text else '\n'; found = {}

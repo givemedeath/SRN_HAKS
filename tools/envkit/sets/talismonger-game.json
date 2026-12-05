@@ -6,7 +6,7 @@
       "colour": 1024,
       "placeable": {
         "label": "Talismonger, Ritual Circle",
-        "sound": 28,
+        "sound": 26,
         "category": 218,
         "light": null
       },
@@ -42,7 +42,7 @@
       "colour": 1024,
       "placeable": {
         "label": "Talismonger, Reagent Cabinet",
-        "sound": 28,
+        "sound": 27,
         "category": 218
       }
     },
@@ -61,14 +61,14 @@
           "part": "glowing work surface",
           "box": [
             [
-              -0.7,
+              -0.55,
               -0.83,
-              0.72
+              0.74
             ],
             [
-              0.7,
+              0.55,
               0.83,
-              0.92
+              0.845
             ]
           ],
           "saturation": 0.5,
@@ -177,7 +177,7 @@
       "colour": 1024,
       "placeable": {
         "label": "Talismonger, Shelf Unit",
-        "sound": 28,
+        "sound": 27,
         "category": 218
       }
     },
@@ -187,7 +187,7 @@
       "colour": 1024,
       "placeable": {
         "label": "Talismonger, Charm Rack",
-        "sound": 28,
+        "sound": 27,
         "category": 218
       }
     },
@@ -197,7 +197,7 @@
       "colour": 1024,
       "placeable": {
         "label": "Talismonger, Consultation Table",
-        "sound": 28,
+        "sound": 27,
         "category": 218,
         "light": null
       },

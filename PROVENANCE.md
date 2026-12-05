@@ -1716,10 +1716,13 @@ and the console were reduced to 3,000 triangles (the console's reduction stopped
 remeshed on the finer grid (384) and reduced to 15,000, the Talismonger reagent cabinet stopping at 44,900 and the
 Spiritech workbench at 27,600. A scrap the generator left beside the candle stands is cut away. Eight glow at
 night (the circle's runes, the Talismonger bench's work surface, the table's crystal ball, the door's lights, the
-console's screens, the Spiritech bench's crystals and lamp, the reagent jars and the library's orb and lamps) and
-none casts a light: a light on the circle drew the game's flare in the air over it (operator, 2026-12-04, of the
-candle stands: "remove the light from the candles and keep the glow and flames"). Seven of the candles burn with
-the game's own flame at their wicks ("some of those candles should be lit with a small flame vfx").
+console's screens, the Spiritech bench's crystals and lamp, the reagent jars and the library's orb and side
+strips). One casts a light, the Spiritech bench's desk lamp (DimWhite, at its head). The circle's first light is
+left out because the game drew its flare in the air over the slab, and the circle glows without it. Seven of the
+candles burn with the game's own flame at their wicks and the stands cast no light (operator, 2026-12-04: "some of
+those candles should be lit with a small flame vfx"; "remove the light from the candles and keep the glow and
+flames"). The ritual circle sounds as stone when struck, the Talismonger cabinet, shelf unit, charm rack and table as
+wood, and the rest as metal.
 
 Ten of the two sheets' props wait for Meshy, their local shapes or painting falling short (operator, 2026-12-04:
 "Failures + marginal"; "chamber needs meshy"): the Talismonger warded door, shop counter, display case, sigil panel

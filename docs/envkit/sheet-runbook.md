@@ -326,7 +326,7 @@ envkit tiles --models ... --root <root> --output <root>/tiles<n> --model <buildi
 ## 4. Props in the client
 
 Each client check builds a throwaway module and user folder under `<root>/fixtures/<name>` (a new name every
-run) and captures the views. It waits while another game client runs and never closes it.
+run: a lowercase resref of at most 11 characters, so `tmday1` and not `tm-day-1`, which is refused) and captures the views. It waits while another game client runs and never closes it.
 
 ```
 envkit check props --game <game> --models ... --root <root> --name <name> --built <root>/game<n> --model <a> --model <b> [--mode night]
@@ -338,6 +338,9 @@ faces, smeared markings, wires and thin members, and what glows by night. Correc
 again until they hold.
 
 ## 5. Into the packs
+
+Give each prop the sound of what it is made of before its row is written (`sound`, a row of `placeableobjsnds.2da`):
+26 for stone and concrete, 27 for wood, cloth and upholstery, 28 for metal and machines.
 
 ```
 envkit install    --models ... --built <root>/tiles<n> --model <building> --provenance "<section>"
@@ -362,7 +365,8 @@ python tools/test_impact.py --changed <each changed file> ... --run
 The second runs the helper tests the continuous integration will select for the change. `tools/Test-Repository.ps1`
 builds and verifies the packs and runs none of them.
 
-`packed` checks what the repository holds of the set against itself: each prop's row and label, its catalog entry,
+`packed` checks what the repository holds of the set against itself: each prop's row, label and sound (a row keeps the
+sound it was registered with: correct an unpublished row's `SoundAppType` in the table by hand), its catalog entry,
 its model and blueprint, the row, name and category the blueprint states, its place in the palette, catalog entries
 and pack files left over from a prop no longer in the set, and with `--built` every shipped file against its latest
 conversion. It writes nothing and fails where anything is wrong, and also where the standard palette is not in

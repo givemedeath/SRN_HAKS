@@ -128,12 +128,12 @@
           "part": "screens",
           "box": [
             [
-              -0.65,
-              -0.56,
+              -0.52,
+              -0.05,
               0.6
             ],
             [
-              0.6,
+              0.58,
               0.56,
               1.45
             ]
@@ -152,7 +152,14 @@
         "label": "Spiritech, Enchanting Workbench",
         "sound": 28,
         "category": 218,
-        "light": null
+        "light": {
+          "colour": 1,
+          "at": [
+            0.17,
+            0.08,
+            1.33
+          ]
+        }
       },
       "lit": [
         {
@@ -176,13 +183,13 @@
           "part": "small crystal",
           "box": [
             [
-              -0.75,
-              -0.76,
+              -0.74,
+              0.15,
               0.8
             ],
             [
-              -0.55,
-              0.76,
+              -0.61,
+              0.5,
               1.0
             ]
           ],
@@ -268,7 +275,7 @@
           "value": 0.3
         },
         {
-          "part": "left lamp",
+          "part": "left strip",
           "box": [
             [
               1.2,
@@ -284,7 +291,7 @@
           "value": 0.7
         },
         {
-          "part": "right lamp",
+          "part": "right strip",
           "box": [
             [
               -1.3,
