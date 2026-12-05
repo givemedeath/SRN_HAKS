@@ -36,7 +36,7 @@ from .registry import require
 TIER = 1  # every end of the pilot is cloth (`seams.TIER_OFFSETS`)
 LOOSE = {'chest': 0.014, 'bicep': 0.009}  # metres a part stands off the body along its smoothed normals: the sleeve inside the torso
 GAP = {'chest': 0.008, 'bicep': 0.004}  # metres cloth stands off the body at the least, where it is drawn over a hollow
-SLEEVE_LOOSE = (0.005, 0.021)  # metres a sleeve stands off the arm at the shoulder and at its hem: it opens as it falls
+SLEEVE_LOOSE = (0.003, 0.012)  # metres a sleeve stands off the arm at the shoulder and at its hem: it opens as it falls (more read as puffed, 2026-12-05)
 SHOULDER_LOOSE = 0.006  # metres the chest stands off the body where it runs into the sleeve: looser, the shoulders puffed
 HANG = 0.3  # metres cloth draws in for each metre it falls below what holds it out (the chest, the shoulder blades)
 FOLDS = ((0.004, 15, 0.07), (0.003, 7, 0.30))  # (metres out, folds round the waist, metres up from it they fade over):
@@ -55,9 +55,10 @@ SLEEVE = 0.45  # of the upper arm from the shoulder joint to the elbow: where a 
 CUFF = 0.032  # metres of the sleeve above its hem turned up as a cuff
 CUFF_OUT = 0.0025  # metres the cuff stands over the sleeve
 CUFF_EASE = 0.006  # metres the cuff's upper edge takes to stand out
-COLLAR = 0.026  # metres the collar stands up from the neckline
+COLLAR = (0.012, 0.021)  # metres the collar stands up from the neckline at the throat and at the nape: higher, it rode up to the jaw as the head bowed (2026-12-05)
 COLLAR_OFF = 0.007  # metres its top stands off the neck
 COLLAR_THICK = 0.003
+NECK_ROOM = 0.011  # metres the neckline stands off the neck: room for the neck to turn in it
 CAP_DEPTH = 0.5  # an under end's cap runs in this share of its rim's mean radius past its rim, `CAP_MOST` at most
 CAP_MOST = 0.03
 RINGS = 4  # rings of a cap
@@ -232,11 +233,13 @@ def dome(rim, way, depth, rings=RINGS):
     return out, middle + way * depth
 
 
-def clipped(vertices, faces, columns, point, normal):
+def clipped(vertices, faces, columns, point, normal, height=None, sources=False):
     """The surface cut on a plane: (vertices, columns, near, far), the vertices and columns with those the cut made
-    appended (each once, shared by both sides), and the faces on the near side (against `normal`) and the far one."""
+    appended (each once, shared by both sides), and the faces on the near side (against `normal`) and the far one.
+    `height`, a value per vertex, cuts where it is zero instead (near below it). With `sources`, also the face each
+    near and far face was cut from."""
     vertices, faces, columns = np.asarray(vertices, float), np.asarray(faces, int), np.asarray(columns, float)
-    height = (vertices - point) @ seams.unit(normal)
+    height = (vertices - point) @ seams.unit(normal) if height is None else np.asarray(height, float)
     height = np.where(np.abs(height) < 1e-9, 1e-9, height)
     made, new_v, new_c = {}, [], []
 
@@ -249,23 +252,28 @@ def clipped(vertices, faces, columns, point, normal):
             new_c.append(columns[key[0]] + t * (columns[key[1]] - columns[key[0]]))
         return made[key]
 
-    near, far = [], []
-    for face in faces.tolist():
+    near, far, from_near, from_far = [], [], [], []
+    for number, face in enumerate(faces.tolist()):
         side = [height[k] > 0 for k in face]
         if not any(side):
             near.append(face)
+            from_near.append(number)
         elif all(side):
             far.append(face)
+            from_far.append(number)
         else:
             lone = next(i for i in range(3) if side.count(side[i]) == 1)
             a, b, c = face[lone], face[(lone + 1) % 3], face[(lone + 2) % 3]
             ab, ac = cut(a, b), cut(a, c)
-            mine, rest = (far, near) if side[lone] else (near, far)
+            (mine, mine_from), (rest, rest_from) = ((far, from_far), (near, from_near)) if side[lone] else ((near, from_near), (far, from_far))
             mine.append([a, ab, ac])
+            mine_from.append(number)
             rest += [[ab, b, c], [ab, c, ac]]
+            rest_from += [number, number]
     if new_v:
         vertices, columns = np.concatenate([vertices, new_v]), np.concatenate([columns, new_c])
-    return vertices, columns, np.array(near, int).reshape(-1, 3), np.array(far, int).reshape(-1, 3)
+    out = vertices, columns, np.array(near, int).reshape(-1, 3), np.array(far, int).reshape(-1, 3)
+    return out + (np.array(from_near, int), np.array(from_far, int)) if sources else out
 
 
 def shaped(points, point, normal, ring, under, blend=BLEND, margin=MARGIN, keep=None):
@@ -342,23 +350,57 @@ def classify(rim_points, bones):
     return min(places, key=lambda key: np.linalg.norm(places[key] - middle))
 
 
-def collar_ring(rim, neck, bones):
-    """The collar's top: over each point of the neckline `rim`, `COLLAR` higher and `COLLAR_OFF` off the body's neck,
-    read from outside along the way out from the neck's axis, then evened round."""
-    point = np.asarray(seams.plane(bones, 'neck')[0], float)
-    up = np.array([0.0, 0.0, 1.0])
+def neck_reach(neck, pivot, turns=72, step=0.004):
+    """A reader of the body's neck: (angle round the vertical through `pivot`, height) -> how far out the neck's
+    outside lies there, read from outside along level rays; 0 above and below the neck."""
+    vertices, faces = neck
+    angles = np.arange(turns) * 2 * np.pi / turns
+    heights = np.arange(vertices[:, 2].min() - step, vertices[:, 2].max() + 2 * step, step)
+    ways = np.stack([np.sin(angles), np.cos(angles), np.zeros(turns)], axis=1)
+    origins = (pivot[None, None, :2] + 0.4 * ways[None, :, :2])
+    origins = np.concatenate([np.broadcast_to(origins, (len(heights), turns, 2)), np.broadcast_to(heights[:, None, None], (len(heights), turns, 1))], axis=2)
+    distance, _ = lanyard.hits(origins.reshape(-1, 3), -np.tile(ways, (len(heights), 1)), vertices, faces)
+    table = np.nan_to_num(0.4 - distance.reshape(len(heights), turns), nan=0.0).clip(0.0)
+
+    def read(angle, height):
+        x = (np.asarray(angle) % (2 * np.pi)) / (2 * np.pi) * turns
+        y = np.clip((np.asarray(height) - heights[0]) / step, 0, len(heights) - 1.001)
+        c0, r0 = np.floor(x).astype(int), np.floor(y).astype(int)
+        fc, fr = x - c0, y - r0
+        at = lambda r, c: table[r, c % turns]
+        return (1 - fr) * ((1 - fc) * at(r0, c0) + fc * at(r0, c0 + 1)) + fr * ((1 - fc) * at(r0 + 1, c0) + fc * at(r0 + 1, c0 + 1))
+    return read
+
+
+def collar(build, rim, reach, pivot):
+    """The collar's faces on `build`, standing up from the neckline `rim` (points, run as the shirt's faces run it)
+    about the neck `reach` reads: its outside rising `COLLAR` (lower at the throat) to a rolled top `COLLAR_OFF` off
+    the neck, its inside coming back down, and under it a lip turned in into the neck, where the neck hides it as it turns."""
     rim = np.asarray(rim, float)
-    out = rim - point
-    out = _unit(out - np.outer(out @ up, up))
-    level = rim + COLLAR * up
-    axis_at = point + np.outer((level - point) @ up, up)
-    distance, _ = lanyard.hits(axis_at + 0.4 * out, -out, *neck)
-    found = np.isfinite(distance)
-    top = np.where(found[:, None], axis_at + (0.4 - np.nan_to_num(distance) + COLLAR_OFF)[:, None] * out, level)
-    count = len(top)
-    for _ in range(4):  # evened round the neck
-        top = (np.roll(top, 1, axis=0) + 2 * top + np.roll(top, -1, axis=0)) / 4
-    return top, out
+    rel = rim - pivot
+    angle = np.arctan2(rel[:, 0], rel[:, 1])
+    out = _unit(np.stack([rel[:, 0], rel[:, 1], np.zeros(len(rim))], axis=1))
+    radius, low = np.hypot(rel[:, 0], rel[:, 1]), rim[:, 2]
+
+    def evened(values, rounds=3):
+        for _ in range(rounds):
+            values = (np.roll(values, 1) + 2 * values + np.roll(values, -1)) / 4
+        return values
+
+    tall = COLLAR[0] + (COLLAR[1] - COLLAR[0]) * (1 - np.cos(angle)) / 2  # angle 0 is the throat
+    top = evened(low) + tall
+    top_r = evened(reach(angle, top)) + COLLAR_OFF
+    ring = lambda r, z: build.ring(np.column_stack([pivot[0] + r * out[:, 0], pivot[1] + r * out[:, 1], z]))
+    middle_r = np.maximum(0.5 * (radius + top_r), evened(reach(angle, low + tall / 2)) + COLLAR_OFF)
+    neck_low = evened(reach(angle, low + 0.004))
+    rings = [build.ring(rim),  # its own copy of the neckline: the collar's edge creases there
+             ring(middle_r, low + tall / 2), ring(top_r, top),
+             ring(top_r - COLLAR_THICK / 2, top + COLLAR_THICK / 2),  # the rolled top
+             ring(top_r - COLLAR_THICK, top),
+             ring(np.maximum(top_r - COLLAR_THICK, neck_low + 0.002), low + 0.004),
+             ring(np.maximum(neck_low - 0.006, 0.01), low + 0.004)]  # into the neck
+    build.add_faces(chain(rings), 'collar')
+    return {'top': [round(float(tall.min()), 4), round(float(tall.max()), 4)], 'least off the neck': round(float((top_r - COLLAR_THICK - reach(angle, top)).min()), 4)}
 
 
 def inside(part, neighbours):
@@ -385,7 +427,6 @@ def shirt(bones, skin, own, contract, body, sleeve=SLEEVE, tier=TIER):
     part = lambda token: (np.asarray(skin[token][0], float), np.asarray(skin[token][1], int))
     chest = own('chest')
     capped = inside(chest, [part(token) for token in ('pelvis', 'bicepl', 'bicepr')])
-    under_neck = inside(chest, [part('neck')])
     ways = smooth_ways(chest['v'], chest['f'], chest['n'])
     arms = np.zeros(len(chest['v']))  # how far into an upper arm each point lies: the chest is drawn in there
     for token in ('bicepl', 'bicepr'):
@@ -401,24 +442,29 @@ def shirt(bones, skin, own, contract, body, sleeve=SLEEVE, tier=TIER):
     shell = shaped(shell, point, normal, waistband, under=True, blend=GATHER)
     shell = folded(shell, centre, point[2])
     shell = shaped(shell, point, normal, np.asarray(seams.envelope(contract, 'waist', body, tier)), under=False)
+    # the neckline: the shell cut where it comes within `NECK_ROOM` of the neck, read round the neck's own axis, so its
+    # edge runs evenly round the neck and not along the body's faces (a neckline along them was jagged, and its teeth
+    # came through the neck in the client, 2026-12-05)
+    pivot = np.asarray(bones['neck_g'], float)[:3, 3]
+    reach = neck_reach(part('neck'), pivot)
+    rel = shell - pivot
+    room = np.hypot(rel[:, 0], rel[:, 1]) - (reach(np.arctan2(rel[:, 0], rel[:, 1]), shell[:, 2]) + NECK_ROOM)
+    room = np.where(reach(np.arctan2(rel[:, 0], rel[:, 1]), shell[:, 2]) > 0, room, 1.0)
+    cut_v, _, _, kept, _, source = clipped(shell, chest['f'], np.zeros((len(shell), 1)), None, None, height=room, sources=True)
+    labels, _ = mesh_ops.islands(cut_v, kept)
+    largest = labels == np.bincount(labels).argmax()  # a crumb cut off inside the neck goes
+    kept, source = kept[largest], source[largest]
     build = Builder()
-    index = build.add_points(shell)
-    kept = chest['f'][~under_neck]
-    build.add_faces(kept[~capped[~under_neck]], 'shell')
-    build.add_faces(kept[capped[~under_neck]], 'dome')
-    rims = loops(chest['v'], kept)
-    require(rims, f'{body}: the chest does not open under the neck')
-    rim = max(rims, key=len)  # the neckline; anything else is a crumb of the neck's edge
-    top, out = collar_ring(shell[rim], part('neck'), bones)
-    outer, inner = build.ring(top), build.ring(top - COLLAR_THICK * out)
-    body_rim = build.ring(chest['v'][rim])  # turned in onto the body's own chest where it goes under the neck
-    build.add_faces(chain([build.ring(shell[rim]), outer]), 'collar')  # its own copy of the neckline: the collar's edge creases
-    build.add_faces(chain([outer, inner]), 'collar')
-    build.add_faces(chain([inner, body_rim]), 'collar')
+    build.add_points(cut_v)
+    build.add_faces(kept[~capped[source]], 'shell')
+    build.add_faces(kept[capped[source]], 'dome')
+    rims = loops(cut_v, kept)
+    require(len(rims) == 1, f'{body}: the chest opens {len(rims)} times round the neck, not once')
+    notes_collar = collar(build, cut_v[rims[0]], reach, pivot)
     v, f, role = build.mesh()
     made['chest'] = {'v': v, 'f': f, 'role': role}
     over = (v, f)
-    notes['chest'] = {'faces': int(len(f)), 'openings': len(rims), 'neckline': int(len(rim))}
+    notes['chest'] = {'faces': int(len(f)), 'neckline': int(len(rims[0])), 'collar': notes_collar}
 
     # each upper arm: a short sleeve over the body's arm, cut on a plane, the arm below it the body's own
     for side in 'lr':
@@ -503,16 +549,28 @@ def texels(vertices, faces, uvs, size, values=None):
 
 
 AO_REACH = 0.10  # metres: what is farther from a point than this does not shade it
-AO_RAYS = 24
+AO_RAYS = 16
 AO_DARK = 0.85  # how much of its shade a point closed in all round loses
 
 
-def occlusion(points, normals, scene, reach=AO_REACH, rays=AO_RAYS, cell=0.05, seed=5):
+def occlusion(points, normals, scene, reach=AO_REACH, rays=AO_RAYS, cell=0.025, seed=5, wanted=None):
     """Per point, 0-1 how open it lies (ambient occlusion): rays over the half of the sky its `normals` face, each
     stopped by `scene` (vertices, faces) within `reach` shutting out light the more the nearer it is met. The armpit,
     the collar's fold, the hem over the trousers and the apron's top come out darker, as cloth is in the shade of
-    what is beside it."""
+    what is beside it. Each place is read once, however many vertices lie there; with `wanted` (flags), only those
+    vertices are read and the rest are open (what is hidden: a dome, a cap, the body's skin). Rays are tested only
+    against the faces near their place, `cell` metres of places at a time."""
     points, normals = np.asarray(points, float), _unit(normals)
+    wanted = np.ones(len(points), bool) if wanted is None else np.asarray(wanted, bool)
+    result = np.ones(len(points))
+    if not wanted.any():
+        return result
+    place = mesh_ops.weld_ids(points, split.WELD)
+    chosen, first = np.unique(place[wanted], return_index=True)
+    first = np.flatnonzero(wanted)[first]
+    way = np.zeros((int(place.max()) + 1, 3))
+    np.add.at(way, place, normals)
+    points, normals = points[first], _unit(way[chosen])
     scene_v, scene_f = np.asarray(scene[0], float), np.asarray(scene[1], int)
     corners = scene_v[scene_f]
     low_t, high_t = corners.min(axis=1), corners.max(axis=1)
@@ -540,7 +598,10 @@ def occlusion(points, normals, scene, reach=AO_REACH, rays=AO_RAYS, cell=0.05, s
         distance = distance.reshape(len(mine), rays)
         shut = np.where(np.isfinite(distance) & (distance < reach), 1.0 - distance / reach, 0.0)
         opened[mine] = 1.0 - shut.mean(axis=1)
-    return opened
+    lookup = np.ones(int(place.max()) + 1)
+    lookup[chosen] = opened
+    result[wanted] = lookup[place[wanted]]
+    return result
 
 
 def _band(distance, width):
@@ -843,7 +904,8 @@ def run(output, body_pack, body_textures, number, xatlas, *, body='pmh0', over=(
     scene = joined(worn + [(parts[t]['v'], parts[t]['f']) for t in ('bicepl', 'bicepr')] + [(belt_v, belt_f)]
                    + [tuple(np.asarray(a) for a in skin[t][:2]) for t in ('neck', 'forel', 'forer')])
     for token, part in parts.items():
-        part['ao'] = occlusion(part['v'], normals_by_role(part['v'], part['f'], part['role'], GROUPS), scene)
+        seen = np.isin(part['role'], [ROLES.index(name) for name in ('shell', 'cuff', 'collar', 'hem')])
+        part['ao'] = occlusion(part['v'], normals_by_role(part['v'], part['f'], part['role'], GROUPS), scene, wanted=np.isin(np.arange(len(part['v'])), part['f'][seen]))
     belt_ao = occlusion(belt_v, belt_normals(belt_v, belt_f, belt_roles), scene)
     laid = {token: laid_part(xatlas, token, part, marks, own, bones, wear) for token, part in parts.items()}
     laid['belt'] = laid_belt(xatlas, belt_v, belt_f, belt_roles, bones, pack, wear, belt_ao)
@@ -872,6 +934,7 @@ FLARE = 0.03  # metres the apron's hem stands further out than its top: canvas h
 APRON_ROWS, APRON_COLUMNS = 18, 36
 APRON_FOLDS = 5  # folds the apron hangs in across its front
 APRON_FOLD = 0.011  # metres its folds stand out at its hem, growing from nothing at the strap
+APRON_FOLD_SHADE = 60  # how much lighter a fold's crest than its hollow at the hem
 HEM_WAVE = 0.008  # metres its hem hangs lower under a fold than between two
 PACK_BEVEL, FLAP_BEVEL = 0.012, 0.005  # metres the waist pack's and its flap's edges round over
 PACK = (0.15, 0.11, 0.055)  # metres: the waist pack's width, height and depth
@@ -1067,6 +1130,9 @@ def paint_belt(points, roles, normals, centre, bottom, hem, pack, wear=0.5, open
     apron = role('apron') | role('edge')
     hem_here = hem + HEM_WAVE * (apron_wave(around) - 0.5)
     shade = np.where(role('edge'), shade - 18, shade)
+    # its folds drawn as well as made: crests lighter, the hollows between them darker, more toward the hem
+    fall = np.clip(down / np.maximum(hem, 1e-6), 0.0, 1.0) ** 1.5
+    shade += APRON_FOLD_SHADE * apron * fall * (apron_wave(around) - 0.5)
     pockets = apron & (down > 0.10) & (down < 0.22) & (np.abs(side) < 0.17)
     rim = np.minimum(np.minimum(down - 0.10, 0.22 - down), 0.17 - np.abs(side))
     height += 0.0009 * pockets * _smooth(0.0, 0.002, rim)
