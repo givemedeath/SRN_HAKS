@@ -1,0 +1,103 @@
+{
+ "kind": "srn-armorkit-look",
+ "model": "street-vendor",
+ "reference": "FRFZ Street Food Vendor civilian outfit concept sheet, sent by the user in chat 2026-12-05 (not yet in the repository). Each colour is the palette row nearest (CIE Lab) the colour read off the sheet, averaged over the shades the part's own tint texture draws that channel in. The stripes on the shirt, sleeves and apron share one red; the trousers' parts one olive-brown.",
+ "colours": {
+  "cloth1": 23,
+  "cloth2": 37,
+  "leather1": 123,
+  "leather2": 22,
+  "metal1": 6,
+  "metal2": 5
+ },
+ "partColours": {
+  "chest": {
+   "cloth1": 23,
+   "cloth2": 37,
+   "leather1": 22,
+   "leather2": 22,
+   "metal1": 6
+  },
+  "bicep": {
+   "cloth1": 23,
+   "cloth2": 37,
+   "leather1": 22
+  },
+  "pelvis": {
+   "cloth2": 114,
+   "cloth1": 112,
+   "leather1": 114,
+   "metal1": 119
+  },
+  "thigh": {
+   "cloth2": 114,
+   "leather1": 114,
+   "metal1": 119
+  },
+  "shin": {
+   "cloth2": 114,
+   "leather1": 114
+  },
+  "foot": {
+   "leather1": 127,
+   "leather2": 173,
+   "cloth1": 23,
+   "cloth2": 127,
+   "metal1": 6
+  },
+  "neck": {
+   "cloth1": 129,
+   "cloth2": 37,
+   "leather1": 10,
+   "leather2": 56,
+   "metal1": 60,
+   "metal2": 5
+  },
+  "belt": {
+   "leather1": 123,
+   "leather2": 128,
+   "cloth1": 88,
+   "cloth2": 92,
+   "metal1": 79,
+   "metal2": 5
+  }
+ },
+ "blueprints": [
+  {
+   "resref": "srn_vendor4020",
+   "name": "Street Food Vendor's Outfit",
+   "parts": {
+    "neck": 4020,
+    "chest": 4020,
+    "belt": 4020,
+    "pelvis": 4020,
+    "robe": 0,
+    "shoulder": 0,
+    "bicep": 4020,
+    "forearm": 1,
+    "hand": 1,
+    "thigh": 4020,
+    "shin": 4020,
+    "foot": 4020
+   }
+  },
+  {
+   "resref": "srn_vendor4021",
+   "name": "Street Food Vendor's Outfit, Dirty Apron",
+   "parts": {
+    "neck": 4021,
+    "chest": 4020,
+    "belt": 4020,
+    "pelvis": 4020,
+    "robe": 0,
+    "shoulder": 0,
+    "bicep": 4020,
+    "forearm": 1,
+    "hand": 1,
+    "thigh": 4020,
+    "shin": 4020,
+    "foot": 4020
+   }
+  }
+ ]
+}

@@ -125,7 +125,7 @@ def entries(slots, number, tier, hide=()):
 
 
 def spec(bake_output, output, stock, haks, tlk=None, preset='body', without=(), colours=None, under=None, cells=(), body_pack=None,
-         robe_colours=None, prints=()):
+         robe_colours=None, prints=(), part_colours=None, look=None, wearing=None):
     """(fixture spec, layout) for the outfit a bake wrote to `bake_output`, its resources gathered in
     `<output>/resources`, a fresh folder. `stock` is the folder of the stock parts tables, `haks` the built packs the
     fixture loads (highest priority first) and `tlk` its talk table. `layout` holds a label per shot and the
@@ -135,7 +135,10 @@ def spec(bake_output, output, stock, haks, tlk=None, preset='body', without=(), 
     kind of body (`bodies.HEADS`); with `body_pack`, the folder of the bodies' models, the camera stands further
     off and higher by the body's height against the Human's of its gender, as `wear` does it. A robe worn wears
     `ROBE_COLOURS`, with those `robe_colours` gives in their place. `prints` are print cells (`prints.CELLS`) the
-    actors are set to in turn, as `cells` are for the logo."""
+    actors are set to in turn, as `cells` are for the logo. `part_colours` is {slot: {channel: colour}}, worn on that slot
+    over `colours`: a part may be coloured on its own in the game, and a realistic run matches each to the reference.
+    `look` is the outfit's look file (`blueprint`): every actor then wears its blueprint `wearing` (its first by
+    default) as the toolset would place it, its parts and colours the blueprint's own, nothing set by script."""
     from . import bodies
     under = dict(under or {})
     if cells:
@@ -160,6 +163,20 @@ def spec(bake_output, output, stock, haks, tlk=None, preset='body', without=(), 
     require(not set(under) & set(slots), f'The bake fills {sorted(set(under) & set(slots))} itself: nothing else is worn there')
     require(not output.exists(), f'The client check is built into a fresh folder; this one exists: {output}')
     checked = entries(slots, record['number'], record['tier'], record.get('hide', ()))  # everything is checked and read before the folder is made
+    worn_blueprint = None
+    if look is not None:
+        from . import blueprint
+        look = blueprint.load(look) if not isinstance(look, dict) else blueprint.validate(look)
+        chosen = [entry for entry in look['blueprints'] if wearing in (None, entry['resref'])]
+        require(chosen, f'The look has no blueprint {wearing}')
+        worn_blueprint = chosen[0]
+        require(not without and not part_colours and not colours, 'A blueprint is worn as it is: no slot left off, no colours set over it')
+        for slot in slots:  # the blueprint wears this bake's parts, or a variant baked beside them (`record['variants']`)
+            number = worn_blueprint['parts'][slot]
+            variants = {variant['number'] for variant in record.get('variants', {}).values() if variant.get('slot') == slot}
+            require(number == record['number'] or number in variants, f'The blueprint wears {slot} {number}, which this bake did not make')
+            if number != record['number']:
+                checked = registry.validate({'schemaVersion': 1, 'kind': registry.KIND, 'parts': [*checked, *entries([slot], number, record['tier'], record.get('hide', ()))]})
     given = {table: (Path(stock) / (table + '.2da')).read_bytes().decode('cp1252') for table in registry.TABLES}
     live = {table: text for table, text in tables.generate_all(given, checked).items() if tables.check(table, text, checked, given[table])['live']}
     resources = output / 'resources'
@@ -172,20 +189,31 @@ def spec(bake_output, output, stock, haks, tlk=None, preset='body', without=(), 
     wardrobes = [('', worn)] + ([(', without ' + ' and '.join(without), {slot: n for slot, n in worn.items() if slot not in without})] if without else [])
     camera = PRESETS[preset]
     robe_worn = worn_colours(robe_colours, ROBE_COLOURS)
+    part_colours = {slot: dict(given) for slot, given in (part_colours or {}).items()}
+    require(all(set(given) <= set(CHANNELS) for given in part_colours.values()), 'Part colours are {slot: {channel: colour}} on ' + ', '.join(CHANNELS))
     stature = 1.0 if body_pack is None else bodies.statures([record['body']], body_pack)[record['body']]
     actors, shots, labels = [], [], []
     for pose, animation in CAST:
         for suffix, parts in wardrobes:
             index = len(actors)
+            dressed = {'item': worn_blueprint['resref'], 'parts': dict(under)} if worn_blueprint else None
             actors.append({'label': pose + suffix, 'body': record['body'], 'head': bodies.HEADS.get(record['body'][:3], HEAD), 'position': (20.0 + 4.0 * index, 42.0), 'parts': {**under, **parts},
-                           'colours': worn_colours(colours), **({'partColours': {'robe': robe_worn}} if 'robe' in parts else {}), 'script': 'ak_pose', 'vars': {'ANIM': animation, **({'CELL': int(cells[index % len(cells)])} if cells else {}),
+                           'colours': worn_colours(colours), **({'partColours': {**{slot: given for slot, given in part_colours.items() if slot in parts}, **({'robe': robe_worn} if 'robe' in parts else {})}}
+                              if part_colours or 'robe' in parts else {}), 'script': 'ak_pose', 'vars': {'ANIM': animation, **({'CELL': int(cells[index % len(cells)])} if cells else {}),
                                                 **({'PRINT': int(prints[index % len(prints)])} if prints else {})}})
+            if dressed:  # the blueprint's parts and colours, nothing over them
+                actors[-1].update(dressed)
+                actors[-1].pop('colours')
+                actors[-1].pop('partColours', None)
             for facing, distance, view, height in camera['views']:
                 shots.append({'actor': index, 'facing': facing, 'distance': round(distance * max(1.0, stature), 3), 'pitch': PITCH,
                               'height': round(shot_height(camera, pose, height) * stature, 3)})
                 labels.append(f'{pose}{suffix}, {view}')
     document = {'name': NAME, 'resources': str(resources), 'haks': [str(hak) for hak in haks], 'actors': actors, 'shots': shots,
                 'scripts': {'ak_pose': POSE_SCRIPT}}
+    if worn_blueprint:
+        from . import blueprint
+        document['blueprints'] = {worn_blueprint['resref']: blueprint.fixture_blueprints({**look, 'blueprints': [worn_blueprint]})[worn_blueprint['resref']]}
     if tlk:
         document['tlk'] = str(tlk)
     return document, {'labels': labels, 'columns': len(camera['views'])}

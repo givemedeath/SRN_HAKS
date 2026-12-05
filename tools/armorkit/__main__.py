@@ -301,7 +301,9 @@ def command_poses(args):
                               colours=json.loads(args.colours) if args.colours else None, under=under,
                               cells=[int(cell) for cell in listed(args.cells)] if args.cells else (), body_pack=args.body_pack,
                               robe_colours=json.loads(args.robe_colours) if args.robe_colours else None,
-                              prints=[int(cell) for cell in listed(args.prints)] if args.prints else ())
+                              prints=[int(cell) for cell in listed(args.prints)] if args.prints else (),
+                              part_colours=json.loads(args.part_colours) if args.part_colours else None,
+                              look=args.look, wearing=args.wearing)
     if args.hold:
         spec['hold'] = args.hold  # seconds the game stays on each shot: longer where the machine is busy and the capture falls behind
     record = poses.build(spec, labels, args.output, args.nwn_root)
@@ -585,6 +587,9 @@ def main(argv=None):
     p.add_argument('--under-without', action='append', default=[], help="a slot of the outfit under not worn (robe: a lanyard under the outfit's jacket is hidden)")
     p.add_argument('--colours', help='JSON of colour channels to wear in another colour than the six contrasting ones, e.g. {"cloth1": 22}; no two channels the same')
     p.add_argument('--robe-colours', help='JSON of colour channels a worn robe wears in place of its contrasting ones (a realistic run), e.g. {"cloth1": 45}')
+    p.add_argument('--part-colours', help='JSON of colour channels per slot, worn over --colours on that slot alone (a realistic run matching a reference), e.g. {"neck": {"cloth1": 4}}')
+    p.add_argument('--look', help="the outfit's look file (docs/armorkit/looks): every actor wears its blueprint, coloured as the reference")
+    p.add_argument('--wearing', help='the resref of the blueprint in the look to wear (default its first)')
     p.add_argument('--run', action='store_true', help='start the game client on the fixture and capture its shots')
     p.add_argument('--wait', type=float, help='seconds to wait for another session\'s client to close first')
     p.add_argument('--settle', type=float, default=1.2, help='seconds between a shot line and its capture')
@@ -642,6 +647,7 @@ def main(argv=None):
     p.add_argument('--stock', required=True, help="folder of the game's own parts_*.2da tables")
     p.add_argument('--record', action='append', default=[], help="MODEL=FILE: a file of the outfit's history to pin by hash (generation ledger, log, refit report)")
     p.add_argument('--brief', action='append', default=[], help='MODEL=FILE: the brief an outfit was baked from, where two briefs are of one model')
+    p.add_argument('--look', action='append', default=[], help="an outfit's look file (docs/armorkit/looks): its toolset blueprints, in the reference's colours, go into srn_parts")
     p.add_argument('--body-pack', help="folder of the bodies' models (default: the repository's srn_body)")
     p.add_argument('--trial', help='scratch folder to write the publication into whatever the gates say, instead of the repository')
     p.add_argument('--dry-run', action='store_true', help='run the gates and print the report; write nothing')

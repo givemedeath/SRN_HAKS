@@ -1,7 +1,7 @@
 """Publish baked outfits into the `srn_parts` and `srn_robe` packs: models and maps, parts tables, registry, handoff and gates.
 
     python -m tools.armorkit publish REGISTRY --bake DIR [--bake DIR ...] --stock FOLDER --record MODEL=FILE [...]
-                                     [--brief MODEL=FILE] [--body-pack DIR] [--trial ROOT | --dry-run]
+                                     [--brief MODEL=FILE] [--look FILE ...] [--body-pack DIR] [--trial ROOT | --dry-run]
                                      [--build] [--report FILE]
     python -m tools.armorkit logos [--trial ROOT | --dry-run] [--build] [--report FILE]
 
@@ -21,6 +21,8 @@ What a publication writes, under the repository or under `--trial ROOT`:
 * `srn_parts/`: each model with its tint texture, material file and the maps that file names, and an inventory
   icon per gender for each chest, pelvis, belt, shoulder and robe part (`icon`); with the first part that shows a
   logo, the logo's material, shader and strip (`logo.FILES`), once for every such part;
+* `srn_parts/<resref>.uti`: each `--look`'s toolset blueprints, the outfit in its reference colours with each part's
+  own channel colours (`blueprint`), recorded in the handoff's `blueprints`;
 * `srn_robe/`: a robe's files, its icons too (`pack_of`): its model is the ASCII model it was built as (the client
   compiles skin meshes). A robe plays its clips from the coat overlays in `srn_body` (`coat-overlays`), which belong
   to the body contract and are not published here: gate `overlays` finds every one its supermodel chain names.
@@ -963,14 +965,17 @@ def build(root, packs=None, repo=REPO):
 
 
 def publish(registry_path, bakes, stock, *, records=(), briefs=(), root=None, trial=False, dry_run=False, body_pack=None,
-            repo=REPO, textures=model_textures, measure_neck=chest_neck, draw_icons=icons, channels=tint_channels):
+            repo=REPO, textures=model_textures, measure_neck=chest_neck, draw_icons=icons, channels=tint_channels, looks=(),
+            write_blueprints=None):
     """Publish the bakes in `bakes` under the registry at `registry_path`: the report.
 
     `root` is the tree written to, the repository unless `trial` names a scratch root (`seed`). `records` are
     (model, file) pairs of history to pin and `briefs` (model, file) pairs naming a brief where the briefs
     folder does not tell. A robe's files go to `srn_robe`, the rest to `srn_parts` (`pack_of`); every coat overlay a
     robe's supermodel chain names must be in `body_pack` (gate `overlays`), and a robe's maps are at most
-    `robe.RELIEF_SIDE` texels a side (gate `relief`). Everything is read and every gate run before the first write; the repository is
+    `robe.RELIEF_SIDE` texels a side (gate `relief`). `looks` are look files (`blueprint`): each blueprint is written to
+    `srn_parts` as `<resref>.uti`, coloured as the outfit's reference, every part it wears stock or in the registry
+    (gate `looks`), and recorded in the handoff. Everything is read and every gate run before the first write; the repository is
     written only when all pass, a trial root whatever they say, and nothing with `dry_run`. The report holds
     the failures, a count of them by gate, the neck measures and, once written, the files."""
     repo = Path(repo).resolve()
@@ -1000,7 +1005,7 @@ def publish(registry_path, bakes, stock, *, records=(), briefs=(), root=None, tr
             failures.append(failure('published', name, f'the copies list names it as a copy of {held}, which {PACK} does not hold'))
     pack.update({name: pack[held] for name, held in listed.items() if name not in pack and held in pack})
     # What is published is what its handoff recorded: a file changed or gone since fails by name.
-    recorded = [resource for outfit in handoff_before.get('outfits', []) for resource in outfit.get('resources', [])]
+    recorded = [resource for outfit in handoff_before.get('outfits', []) for resource in outfit.get('resources', [])] + handoff_before.get('blueprints', [])
     hashed = {}
 
     def once(path):  # a file's hash, taken once however many names or bodies share the file
@@ -1153,6 +1158,26 @@ def publish(registry_path, bakes, stock, *, records=(), briefs=(), root=None, tr
                     continue
                 (work / name).write_bytes(blob)
                 pack[name] = incoming[name] = work / name
+        # the outfits' toolset blueprints, in their reference colours (user, 2026-12-05)
+        from . import blueprint
+        made_blueprints = []
+        for path in looks:
+            try:
+                look = blueprint.load(path)
+            except (ValueError, OSError) as error:
+                failures.append(failure('looks', Path(path).name, str(error)))
+                continue
+            failures += [failure('looks', resref, f'it wears {slot} {number}, which is neither a stock part nor in the registry')
+                         for resref, slot, number in blueprint.missing_parts(look, parts)]
+            names = [entry['resref'] + '.uti' for entry in look['blueprints']]
+            clashes = [name for name in names if name in pack]
+            failures += [failure('looks', name, f'{PACK} already holds a file of that name') for name in clashes]
+            if clashes:
+                continue
+            work = Path(tempfile.mkdtemp(prefix='armorkit-blueprints-')) if work is None else work
+            for written in (write_blueprints or blueprint.write)(look, work):
+                pack[written.name] = incoming[written.name] = written
+                made_blueprints.append({'name': written.name, 'model': look['model'], 'look': Path(path).name})
         table_texts = merged(parts, stock, root / TABLE_PACK)
         measured = {}
         failures += gates(parts, pack, table_texts, body_pack, [repo / name for name in CLASH], textures, measure_neck, measured, set(incoming),
@@ -1199,7 +1224,9 @@ def publish(registry_path, bakes, stock, *, records=(), briefs=(), root=None, tr
                    'icons': sorted(name for part in parts for name in icon_names(part)),
                    'iconFiles': handoff_before.get('iconFiles', []) + [{'name': name, 'sha256': hashes[name], 'bytes': incoming[name].stat().st_size}
                                                                        for name in sorted(drawn) if name in incoming],
-                   'outfits': handoff_before.get('outfits', []) + outfits}
+                   'outfits': handoff_before.get('outfits', []) + outfits,
+                   'blueprints': handoff_before.get('blueprints', []) + [{**made, 'sha256': hashes[made['name']], 'bytes': incoming[made['name']].stat().st_size}
+                                                                         for made in made_blueprints]}
         texts = {root / TABLE_PACK / (table + '.2da'): text.encode('cp1252') for table, text in table_texts.items()}
         texts.update({root / path: (json.dumps(value, indent=1) + '\n').encode('utf-8') for path, value in ((REGISTRY, document), (HANDOFF, handoff))})
         if listed or doubled:
@@ -1568,7 +1595,7 @@ def pairs(values, what):
 def command(args):
     """The `publish` command of `python -m tools.armorkit`: prints the report and returns its exit code."""
     return finish(publish(args.registry, args.bake, args.stock, records=pairs(args.record, '--record'), briefs=pairs(args.brief, '--brief'),
-                          root=args.trial, trial=bool(args.trial), dry_run=args.dry_run, body_pack=args.body_pack), args)
+                          root=args.trial, trial=bool(args.trial), dry_run=args.dry_run, body_pack=args.body_pack, looks=getattr(args, 'look', ())), args)
 
 
 def command_logos(args):

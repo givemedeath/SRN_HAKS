@@ -1,0 +1,218 @@
+"""The street vendor's utility belt (2026-12-05), on the belt slot over the bib apron: a leather strap with a metal
+buckle, a payment reader's pouch on the right front, a holder on the left front with a red and a yellow sauce bottle
+in it, a towel hung from the strap on the left hip and a pack on the right hip. Rigid on the belt's bone, as every
+belt is.
+
+Channels: the strap and pouches in the first leather, the towel in the second (a spare channel: it is cloth), the red
+bottle and the towel's stripes in the first cloth, the yellow bottle in the second, the reader's face and the pouches'
+snaps in the first metal, the buckle and the pack's clip in the second."""
+
+import numpy as np
+
+from . import export, texture
+from .tailor import (AO_DARK, FLAP, FLAP_BEVEL, PACK, PACK_AT, PACK_BEVEL, ROUGH, SEAM_LINE, SHADE, STITCHED, STRAP, STRAP_OFF, Builder,
+                     _band, _box_edge, _box_local, _round, _smooth, _stitches, _unit, relief, rounded_box, texels)
+from .registry import require
+
+ROLES = ('strap', 'reader', 'holder', 'pack', 'red', 'yellow', 'towel')
+AROUND = 64
+READER = (np.radians(32), (0.085, 0.105, 0.036), (0.089, 0.034, 0.041))  # round the waist from the front (+x is the wearer's right); the pouch and its flap
+HOLDER = (np.radians(-36), (0.082, 0.070, 0.044))  # an open pouch on the left front
+BOTTLE = (0.0155, 0.115, 0.024, 0.006)  # metres: a sauce bottle's radius, its body's height, its nozzle's height and tip radius
+TOWEL = (np.radians(-80), 0.11, 0.30, 0.004)  # where it hangs round the waist, its width, its length below the strap, its thickness
+TOWEL_ROWS, TOWEL_COLUMNS = 20, 8
+
+
+def _wound(build, faces, role):
+    faces = np.asarray(faces, int)
+    v = np.concatenate(build.v)
+    a, b, c = (v[faces[:, k]] - v[faces].reshape(-1, 3).mean(axis=0) for k in range(3))
+    if np.einsum('ij,ij->i', a, np.cross(b, c)).sum() < 0:
+        faces = faces[:, ::-1]
+    build.add_faces(faces, role)
+
+
+def _boxed(build, corner, frame, size, bevel, role):
+    v, f = rounded_box(corner, frame['right'], frame['up'], frame['out'], size, bevel)
+    _wound(build, build.add_points(v)[f], role)
+
+
+def _frame(at):
+    out = np.array([np.sin(at), np.cos(at), 0.0])
+    return {'right': np.cross(out, [0.0, 0.0, 1.0]), 'up': np.array([0.0, 0.0, 1.0]), 'out': out}
+
+
+def _bottle(build, base, role, turns=20):
+    """A squeeze bottle standing at `base` (its bottom's middle): a rounded body, a shoulder, a cone nozzle."""
+    radius, tall, nozzle, tip = BOTTLE
+    heights = [0.0, 0.004, tall * 0.5, tall - 0.012, tall - 0.004, tall, tall + 0.004, tall + nozzle]
+    radii = [radius * 0.85, radius, radius, radius, radius * 0.7, radius * 0.45, radius * 0.4, tip]
+    angle = np.arange(turns) * 2 * np.pi / turns
+    rings = [build.add_points(base + np.column_stack([r * np.cos(angle), r * np.sin(angle), np.full(turns, h)])) for h, r in zip(heights, radii)]
+    poles = build.add_points([base, base + np.array([0.0, 0.0, tall + nozzle + 0.002])])
+    faces = []
+    for a, b in zip(rings[:-1], rings[1:]):
+        faces += [(a[i], a[(i + 1) % turns], b[(i + 1) % turns]) for i in range(turns)] + [(a[i], b[(i + 1) % turns], b[i]) for i in range(turns)]
+    faces += [(poles[0], rings[0][(i + 1) % turns], rings[0][i]) for i in range(turns)]
+    faces += [(poles[1], rings[-1][i], rings[-1][(i + 1) % turns]) for i in range(turns)]
+    _wound(build, faces, role)
+
+
+def made(bones, worn):
+    """(vertices, faces, roles, marks) of the utility belt in body space over `worn` ((vertices, faces) of what is worn
+    at the waist, the apron with it); `marks` where each pouch lies, for painting."""
+    centre = np.asarray(bones['belt_g'], float)[:3, 3]
+    angle = np.arange(AROUND) * 2 * np.pi / AROUND
+    ways = np.stack([np.sin(angle), np.cos(angle), np.zeros(AROUND)], axis=1)
+    height, thick = STRAP
+    rows = centre[2] + np.linspace(-height / 2, height / 2, 5)
+    reads = np.stack([_round(centre + np.array([0, 0, z - centre[2]]) + 0 * ways, centre, ways, worn) for z in rows])
+    radius = np.nanmax(reads, axis=0)
+    require(np.isfinite(radius).all(), 'Nothing is worn all round the waist where the belt goes')
+    radius = np.convolve(np.concatenate([radius[-2:], radius, radius[:2]]), np.ones(5) / 5, 'valid') + STRAP_OFF
+    build = Builder(ROLES)
+    level = lambda r, z: centre + r[:, None] * ways + np.array([0.0, 0.0, z - centre[2]])
+    bottom, top = centre[2] - height / 2, centre[2] + height / 2
+    numbered = [build.ring(ring) for ring in (level(radius, bottom), level(radius, top), level(radius + thick, top), level(radius + thick, bottom))]
+    faces = []
+    for a, b in zip(numbered, numbered[1:] + numbered[:1]):
+        faces += [(a[(i + 1) % AROUND], b[i], a[i]) for i in range(AROUND)] + [(a[(i + 1) % AROUND], b[(i + 1) % AROUND], b[i]) for i in range(AROUND)]
+    _wound(build, faces, 'strap')
+    at_radius = lambda a: float(np.interp(a % (2 * np.pi), np.append(angle, 2 * np.pi), np.append(radius, radius[0]))) + thick
+    marks = {'centre': centre, 'bottom': bottom, 'boxes': {}}
+    # the reader's pouch and its flap; the pack on the right hip and its flap
+    for name, at, size, flap, bevel in (('reader', READER[0], READER[1], READER[2], 0.008), ('pack', PACK_AT, PACK, FLAP, PACK_BEVEL)):
+        frame = _frame(at)
+        corner = centre + at_radius(at) * frame['out'] - frame['right'] * size[0] / 2 + frame['up'] * (top - centre[2] + 0.004)
+        _boxed(build, corner, frame, size, bevel, name)
+        flap_corner = corner + frame['up'] * 0.004 - frame['right'] * (flap[0] - size[0]) / 2 - frame['out'] * 0.002
+        _boxed(build, flap_corner, frame, flap, FLAP_BEVEL, name)
+        marks['boxes'][name] = (frame, (corner, np.asarray(size, float)), (flap_corner, np.asarray(flap, float)))
+    # the holder, open at its top, with its two bottles standing in it
+    at, size = HOLDER
+    frame = _frame(at)
+    corner = centre + at_radius(at) * frame['out'] - frame['right'] * size[0] / 2 + frame['up'] * (bottom - centre[2] + 0.010)
+    _boxed(build, corner, frame, size, 0.008, 'holder')
+    marks['boxes']['holder'] = (frame, (corner, np.asarray(size, float)), None)
+    middle = corner + frame['right'] * size[0] / 2 + frame['out'] * size[2] / 2 - frame['up'] * size[1]
+    for shift, role in ((-0.019, 'red'), (0.019, 'yellow')):
+        _bottle(build, middle + frame['right'] * shift + frame['up'] * 0.012, role)
+    # the towel: looped over the strap, hanging on the left hip, a little wavy
+    at, width, length, towel_thick = TOWEL
+    frame = _frame(at)
+    over = at_radius(at) + 0.004
+    across = np.linspace(-width / 2, width / 2, TOWEL_COLUMNS)
+    down = np.concatenate([[-0.012], np.linspace(0.0, length, TOWEL_ROWS - 1)])
+    lie = np.zeros((TOWEL_ROWS, TOWEL_COLUMNS))
+    lie += 0.006 * np.sin(across / width * 2 * np.pi * 1.5 + 0.7)[None] * (down / length)[:, None].clip(0)
+    lie += (0.012 + 0.06 * np.clip(down / length, 0.0, 1.0) ** 1.5)[:, None] * (down >= 0)[:, None]  # it hangs out over the hip, falling away below
+    z = top + 0.004 - down
+    outer = (centre + over * frame['out'])[None, None] + across[None, :, None] * frame['right'] + lie[..., None] * frame['out'] + (z - centre[2])[:, None, None] * frame['up']
+    inner = outer - towel_thick * frame['out']
+    o = build.add_points(outer.reshape(-1, 3)).reshape(TOWEL_ROWS, TOWEL_COLUMNS)
+    n = build.add_points(inner.reshape(-1, 3)).reshape(TOWEL_ROWS, TOWEL_COLUMNS)
+    faces = []
+    for g, flip in ((o, False), (n, True)):
+        for r in range(TOWEL_ROWS - 1):
+            for c in range(TOWEL_COLUMNS - 1):
+                quad = [(g[r, c], g[r + 1, c], g[r + 1, c + 1]), (g[r, c], g[r + 1, c + 1], g[r, c + 1])]
+                faces += [q[::-1] if flip else q for q in quad]
+    for a, b in ((o[:, 0], n[:, 0]), (n[:, -1], o[:, -1]), (n[-1], o[-1]), (o[0], n[0])):
+        faces += [(a[k], b[k], b[k + 1]) for k in range(len(a) - 1)] + [(a[k], b[k + 1], a[k + 1]) for k in range(len(a) - 1)]
+    _wound(build, faces, 'towel')
+    marks['towel'] = (frame, centre + over * frame['out'], top + 0.004, width, length)
+    v, f, role = build.mesh()
+    return v, f, role, marks
+
+
+def paint(points, roles, normals, marks, wear=0.5, opened=None):
+    """(shade, layer, height) per texel of the utility belt."""
+    role = lambda name: roles == ROLES.index(name)
+    shade = np.full(len(points), 138.0)
+    height = 0.00009 * texture.grain(points, 0.0011, seed=161)
+    layer = np.full(len(points), export.LAYERS['leather1'])
+    shade += 8 * (texture.grain(points, 0.006, seed=163) - 0.5)
+    centre = marks['centre']
+    around = np.arctan2(points[:, 0] - centre[0], points[:, 1] - centre[1])
+    side = around * np.hypot(points[:, 0] - centre[0], points[:, 1] - centre[1])
+    strap = role('strap')
+    across = np.abs(points[:, 2] - centre[2])
+    shade -= SEAM_LINE * strap * _band(across - STRAP[0] / 2 + 0.002, 0.0005)
+    shade -= STITCHED * strap * _stitches(across - (STRAP[0] / 2 - 0.004), side)
+    shade += 12 * strap * (np.abs(normals[:, 2]) > 0.7)
+    buckle = strap & (np.abs(side) < 0.030) & (across < STRAP[0] / 2 + 0.002)
+    layer = np.where(buckle, export.LAYERS['metal2'], layer)
+    frame_part = buckle & ((np.abs(np.abs(side) - 0.026) < 0.004) | (np.abs(across - 0.011) < 0.003))
+    shade = np.where(buckle, np.where(frame_part, 200, 112), shade)
+    height += 0.0015 * frame_part
+    # each pouch: stitched round its front, its edges rubbed lighter, its flap's shade on its front, a snap
+    for name in ('reader', 'pack', 'holder'):
+        frame, body, flap = marks['boxes'][name]
+        mine = role(name)
+        local, _ = _box_local(points, body, frame)
+        parts = [(mine, local, body[1])]
+        if flap is not None:
+            flap_local, on_flap = _box_local(points, flap, frame)
+            parts = [(mine & ~on_flap, local, body[1]), (mine & on_flap, flap_local, flap[1])]
+            below = local[:, 1] - (flap[1][1] - 0.003)
+            shade -= 40 * (mine & ~on_flap) * (below > 0) * (1 - _smooth(0.0, 0.012, below))
+            snap = mine & on_flap & (np.hypot(flap_local[:, 0] - flap[1][0] / 2, flap_local[:, 1] - (flap[1][1] - 0.010)) < 0.005) & (flap_local[:, 2] > flap[1][2] - 0.003)
+            layer = np.where(snap, export.LAYERS['metal1'], layer)
+            shade = np.where(snap, 196, shade)
+        for part, loc, size in parts:
+            facing = part & (loc[:, 2] > size[2] - 0.002)
+            edge = _box_edge(loc, size)
+            shade -= STITCHED * facing * _stitches(edge - 0.005, loc[:, 0] + loc[:, 1])
+        shade += 14 * mine * (np.max(np.abs(normals @ np.stack([frame['right'], frame['up'], frame['out']]).T), axis=1) < 0.93)
+        if name == 'reader':  # the reader's face on the pouch's front, below the flap: a dark glass panel with the contactless mark
+            face = mine & (local[:, 2] > body[1][2] - 0.002) & (local[:, 1] > 0.045) & (local[:, 1] < body[1][1] - 0.012) & \
+                (np.abs(local[:, 0] - body[1][0] / 2) < body[1][0] / 2 - 0.012)
+            cx, cy = local[:, 0] - body[1][0] / 2 + 0.008, local[:, 1] - (0.045 + body[1][1] - 0.012) / 2
+            r = np.hypot(cx, cy)
+            arcs = face & (cx > 0) & (np.abs(cy) < 0.8 * cx + 0.002) & (np.abs(np.mod(r, 0.0065) - 0.003) < 0.0011) & (r < 0.022)
+            layer = np.where(face, export.LAYERS['metal1'], layer)
+            shade = np.where(face, np.where(arcs, 205, 62), shade)
+    # the bottles: smooth plastic, a highlight down one side, their nozzles the same colour
+    for name in ('red', 'yellow'):
+        mine = role(name)
+        layer = np.where(mine, export.LAYERS['cloth1' if name == 'red' else 'cloth2'], layer)
+        shade = np.where(mine, 150 + 30 * np.clip(normals @ _unit(np.array([0.5, 0.6, 0.6])), 0, 1) ** 4, shade)
+    # the towel: a terry weave, two red stripes near its end
+    frame, origin, start, width, length = marks['towel']
+    towel = role('towel')
+    down = start - points[:, 2]
+    layer = np.where(towel, export.LAYERS['leather2'], layer)
+    shade = np.where(towel, 182 + 14 * (texture.grain(points, 0.0012, seed=165) - 0.5) - 10 * (texture.grain(points, 0.02, seed=167) - 0.5), shade)
+    height = np.where(towel, 0.00015 * texture.grain(points, 0.001, seed=169), height)
+    stripes = towel & ((np.abs(down - (length - 0.045)) < 0.008) | (np.abs(down - (length - 0.075)) < 0.004))
+    layer = np.where(stripes, export.LAYERS['cloth1'], layer)
+    shade = np.where(stripes, 150, shade)
+    if opened is not None:
+        shade *= 1.0 - AO_DARK * (1.0 - np.clip(opened, 0.0, 1.0))
+    shade += wear * (18 * (texture.grain(points, 0.03, seed=171) - 0.5) + 6 * (texture.grain(points, 0.004, seed=173) - 0.5))
+    return np.clip(np.round(shade), texture.SHADES[0], texture.SHADES[1]).astype(int), layer, height
+
+
+def normals_of(v, f, roles):
+    normals = np.tile([0.0, 0.0, 1.0], (len(v), 1))
+    for k in range(len(ROLES)):
+        mine = roles == k
+        if mine.any():
+            used = np.unique(f[mine])
+            normals[used] = export.vertex_normals(v, f[mine])[used]
+    return normals
+
+
+def laid(xatlas, v, f, roles, marks, wear=0.5, ao=None):
+    """The utility belt laid out and coloured, as `tailor.laid_part` does a garment's part."""
+    normals = normals_of(v, f, roles)
+    mapping, faces, uvs, side = texture.laid_out(xatlas, v, f, 1024)
+    span = texture.texel_span(v[mapping], faces, uvs, side)
+    covered, points, owner, opened = texels(v[mapping], faces, uvs, side, (np.ones(len(v)) if ao is None else ao)[mapping])
+    face_normals = _unit(np.cross(*(v[mapping][faces[:, k]] - v[mapping][faces[:, 0]] for k in (1, 2))))
+    shade, layer, height = paint(points.reshape(-1, 3), roles[np.maximum(owner, 0)].reshape(-1), face_normals[np.maximum(owner, 0)].reshape(-1, 3),
+                                 marks, wear, opened.reshape(-1))
+    shade, layer, height = (a.reshape(side, side) for a in (shade, layer, height))
+    _, shade, layer = texture.spread(covered, shade, layer, passes=None)
+    return {'v': v[mapping], 'f': faces, 'uv': uvs, 'n': normals[mapping], 'tint': (shade, layer), 'relief': relief(height, covered, span),
+            'rough': np.full((side, side), ROUGH), 'span': span}

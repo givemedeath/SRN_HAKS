@@ -570,6 +570,34 @@ class PublishTests(Workspace):
         report = self.publish(shared(), briefs=[('facility-test', gloved)], dry_run=True)  # a material baked that the brief does not list
         self.assertEqual(report['failuresByGate'].get('records', 0), 20)
 
+    def test_a_look_puts_its_blueprints_in_the_pack_and_the_handoff(self):
+        look = {'kind': 'srn-armorkit-look', 'model': 'facility-test', 'reference': 'test',
+                'colours': {'cloth1': 1, 'cloth2': 2, 'leather1': 3, 'leather2': 4, 'metal1': 5, 'metal2': 6},
+                'partColours': {'chest': {'cloth1': 9}},
+                'blueprints': [{'resref': 'srn_facility', 'name': 'Facility', 'parts': {slot: 1 for slot in registry.SLOTS}}]}
+        look['blueprints'][0]['parts'].update({'chest': NUMBER, 'pelvis': NUMBER, 'shin': NUMBER, 'robe': 0, 'shoulder': 0})
+        path = self.root / 'look.json'
+        path.write_text(json.dumps(look), encoding='utf-8')
+
+        def written(given, folder):  # the GFF tool's place: the document, as JSON
+            from . import blueprint
+            out = Path(folder) / 'srn_facility.uti'
+            out.write_text(json.dumps(blueprint.document(given, given['blueprints'][0])), encoding='utf-8')
+            return [out]
+        trial = self.root / 'trial'
+        report = self.publish(shared(('pmh0', 'pfh0')), root=trial, trial=True, looks=[path], write_blueprints=written)
+        self.assertNotIn('looks', report['failuresByGate'])
+        made = json.loads((trial / 'srn_parts' / 'srn_facility.uti').read_text(encoding='utf-8'))
+        self.assertEqual((made['xArmorPart_Torso']['value'], made['APart_7_Col_2']['value']), (NUMBER, 9))
+        handoff = json.loads((trial / publish.HANDOFF).read_text(encoding='utf-8'))
+        self.assertEqual([(one['name'], one['model'], one['look']) for one in handoff['blueprints']], [('srn_facility.uti', 'facility-test', 'look.json')])
+        self.assertEqual(handoff['blueprints'][0]['sha256'], publish.sha(trial / 'srn_parts' / 'srn_facility.uti'))
+        # a blueprint wearing a part nobody published is refused by name
+        look['blueprints'][0]['parts']['belt'] = 7777
+        path.write_text(json.dumps(look), encoding='utf-8')
+        report = self.publish(shared(('pmh0', 'pfh0')), dry_run=True, looks=[path], write_blueprints=written)
+        self.assertIn({'gate': 'looks', 'model': 'srn_facility', 'reason': 'it wears belt 7777, which is neither a stock part nor in the registry'}, report['failures'])
+
     def test_provenance_is_a_gate_for_the_repository_and_set_aside_in_a_trial(self):
         (self.repo / 'PROVENANCE.md').write_text('nothing yet\n', encoding='utf-8')
         report = self.publish(shared(), dry_run=True)
