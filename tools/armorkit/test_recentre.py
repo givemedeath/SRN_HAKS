@@ -107,6 +107,21 @@ class RecentreTests(unittest.TestCase):
         held = np.array([[0.0, 0.18, 1.2]])
         self.assertTrue(np.array_equal(moved.turned(held, np.array([[0.0, 1.0, 0.0]]))[0], [[0.0, 1.0, 0.0]]))
 
+    def test_a_vertex_the_move_leans_has_its_normal_and_tangent_turned_in_its_model_text(self):
+        moved = shift(self.bones, self.parts)
+        moved.amount = np.array([[0.02, 0.08], [0.02, 0.08]])  # leaning with height
+        lines = ['newmodel c', 'beginmodelgeom c', '  node trimesh cg', '    verts 1', '      -0.180000 0.000000 0.200000',
+                 '    normals 1', '      -1.000000 0.000000 0.000000', '    tangents 1', '      0.0 0.0 1.0 -1', '  endnode', 'endmodelgeom c']
+        out = recentre.shifted_text('\n'.join(lines), 'c', moved, self.bones['torso_g']).split('\n')
+        bone = np.asarray(self.bones['torso_g'], float)
+        at = np.array([[-0.18, 0.0, 0.2]]) @ bone[:3, :3].T + bone[:3, 3]
+        normal, tangent = (d[0] @ bone[:3, :3] for d in moved.turned(at, np.array([[-1.0, 0.0, 0.0]]) @ bone[:3, :3].T,
+                                                                       np.array([[0.0, 0.0, 1.0]]) @ bone[:3, :3].T))
+        self.assertTrue(np.allclose([float(x) for x in out[6].split()], normal, atol=1e-6))
+        self.assertTrue(np.allclose([float(x) for x in out[8].split()[:3]], tangent, atol=1e-6))
+        self.assertEqual(out[8].split()[3], '-1')  # the tangent's handedness as it was
+        self.assertGreater(np.degrees(np.arccos(abs(normal[0]))), 3.0)  # and the turn is no rounding
+
     def test_a_compiled_chest_is_matched_to_the_published_one_moved_whatever_its_order(self):
         moved = shift(self.bones, self.parts)
         moved.amount = np.array([[0.02, 0.0], [0.02, 0.0]])
@@ -120,6 +135,17 @@ class RecentreTests(unittest.TestCase):
         compiled[0, 0] += 0.001
         self.assertGreater(recentre.kept(rows, compiled, moved, self.bones['torso_g']), recentre.KEPT)
         self.assertEqual(recentre.kept(rows, compiled[1:], moved, self.bones['torso_g']), float('inf'))
+        # leaning with height, the move turns the sides' normals: the compiled chest carries them turned
+        moved.amount = np.array([[0.02, 0.08], [0.03, 0.08]])
+        corners = rows[:, :9].reshape(-1, 3)
+        radial = corners * [1.0, 1.0, 0.0] - [OFF, 0.0, 0.0]
+        rows[:, 15:24] = (radial / np.linalg.norm(radial, axis=1, keepdims=True)).reshape(-1, 9)
+        compiled = rows.copy()
+        compiled[:, :9] = recentre.shifted(moved, corners, self.bones['torso_g']).reshape(-1, 9)
+        stale = compiled.copy()
+        compiled[:, 15:24] = recentre.turned(moved, corners, self.bones['torso_g'], rows[:, 15:24].reshape(-1, 3))[0].reshape(-1, 9)
+        self.assertLess(recentre.kept(rows, compiled, moved, self.bones['torso_g']), 1e-9)
+        self.assertGreater(recentre.kept(rows, stale, moved, self.bones['torso_g']), recentre.KEPT)
 
     def test_the_bake_fails_a_chest_off_the_midline_and_passes_one_on_it(self):
         report, failures = bake.centred({'chest': {'v': self.vertices, 'f': self.faces}}, self.bones, self.parts)
