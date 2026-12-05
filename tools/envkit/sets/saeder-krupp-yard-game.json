@@ -58,7 +58,7 @@
     ], "halo": {"reach": 0.15, "strength": 0.4}, "placeable": {"label": "Saeder-Krupp Yard, Loading Console", "sound": 28, "category": 214, "light": null}},
     "ek_sk_lockers": {"source": "meshy/models/sk-tool-lockers-a1", "height": 2.0, "colour": 1024, "placeable": {"label": "Saeder-Krupp Yard, Tool Lockers", "sound": 28, "category": 216}},
     "ek_sk_crates": {"source": "meshy/models/sk-crate-set-a1", "height": 1.2, "colour": 1024, "placeable": {"label": "Saeder-Krupp Yard, Crate Set", "sound": 27, "category": 216}},
-    "ek_sk_pallets": {"source": "meshy/models/sk-pallet-stack-a1", "height": 1.6, "colour": 1024, "placeable": {"label": "Saeder-Krupp Yard, Pallet Stack", "sound": 27, "category": 216}},
+    "ek_sk_pallets": {"source": "meshy/models/sk-pallet-stack-a1", "height": 1.6, "colour": 1024, "placeable": {"label": "Saeder-Krupp Yard, Pallet Stack", "sound": 18, "category": 216}},
     "ek_sk_cont": {"source": "meshy/models/sk-shipping-container-a1", "height": 2.6, "colour": 2048, "placeable": {"label": "Saeder-Krupp Yard, Shipping Container", "sound": 28, "category": 216}},
     "ek_sk_gate": {"source": "meshy/models/sk-yard-gate-a1", "height": 2.8, "measuredAt": 2.8, "colour": 2048, "lit": [
       {"part": "left beacon and lamp", "box": [[2.45, -0.6, 1.98], [2.85, 0.6, 2.8]], "gain": 1.5, "saturation": 0.6, "value": 0.5},

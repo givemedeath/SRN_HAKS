@@ -129,10 +129,13 @@ def command_game(args):
                                        lift=model.get('lift', 0.0), light=(model.get('placeable') or {}).get('light'), fire=model.get('fire'),
                                        underfoot=model.get('underfoot', False), walk_under=model.get('walkUnder', False), **_retouching(model))
             report['compiled'] = {path.name: path.stat().st_size for path in convert.compile_placeable(folder / 'source' / f'{name}.mdl', folder / 'compiled')}
+            report['set'] = convert.stated(model)  # what was converted: `envkit placeables` refuses a set entry changed since
             (folder / 'report.json').write_text(json.dumps(report, indent=1) + '\n', encoding='utf-8')
         print(json.dumps(report), flush=True)
         for note in convert.blank_notes(name, report['blankPanels']):  # beside the report, which stays the only thing on standard output
             print('note: ' + note, file=sys.stderr, flush=True)
+        if 'blocksLow' in report and 'underfoot' not in model:  # a set that states it either way has decided
+            print(f'note: {name} is a slab {report["blocksLow"]} metres high and a block to walk round: state "underfoot": true if it is walked across, false if it is meant to block', file=sys.stderr, flush=True)
 
 
 def _ground_colour(pack, texture):
@@ -491,6 +494,10 @@ def main(argv=None):
     sub.add_argument('--repo', default='.'); sub.add_argument('--pack', default='srn_envprop'); sub.add_argument('--table', default='srn_2da/placeables.2da')
     sub.add_argument('--catalog', default=CATALOG); sub.add_argument('--palette-pack', default='srn_placeable')
     sub.set_defaults(run=additions.command_withdraw)
+    sub = commands.add_parser('sounds', help="give the rows of a game set's props the sounds the set states (a row's number never changes)")
+    sub.add_argument('--models', required=True); sub.add_argument('--model', action='append', default=[], help='a prop to set (repeatable; default: every prop of the set that has a row)')
+    sub.add_argument('--repo', default='.'); sub.add_argument('--table', default='srn_2da/placeables.2da')
+    sub.set_defaults(run=additions.command_sounds)
     sub = commands.add_parser('packed', help="check a game set's props as the repository holds them: table, catalog, files, blueprints and palette")
     sub.add_argument('--models', required=True); sub.add_argument('--built', action='append', default=[], help='also compare every shipped file with the folder `game` converted it into (repeatable: the last that holds a model is its latest)')
     sub.add_argument('--repo', default='.'); sub.add_argument('--pack', default='srn_envprop'); sub.add_argument('--table', default='srn_2da/placeables.2da')

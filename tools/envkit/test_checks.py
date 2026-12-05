@@ -35,6 +35,8 @@ class CheckTests(unittest.TestCase):
         self.assertEqual((shots[0]['stand'], shots[1]['stand'], shots[2]['stand']), ([13.0, 38.3], [13.0, 41.7], [15.2, 40.0]))
         self.assertEqual((shots[0]['distance'], shots[6]['distance']), (3.5, 6.0))  # the sign hangs three metres up: seen from further off
         self.assertEqual((len(shots), len(people)), (9, 6)); self.assertEqual(people[0]['position'], [14.8, 39.2])
+        laid = {**MODELS, 'ek_crate': {**MODELS['ek_crate'], 'underfoot': True}}  # one walked across has a figure in its middle, feet in it
+        self.assertEqual([one['position'] for one in checks.row_of_props(laid, SIZES, ['ek_crate'])[2]][2:], [[12.5, 40.0]])
         with self.assertRaisesRegex(ValueError, 'No such model'):
             checks.row_of_props(MODELS, SIZES, ['ek_other'])
         with self.assertRaisesRegex(ValueError, 'look at fewer at a time'):
@@ -82,6 +84,19 @@ class CheckTests(unittest.TestCase):
         base = Path(tempfile.mkdtemp()); (base / 'fixtures' / 'sbday1r').mkdir(parents=True)
         with self.assertRaisesRegex(ValueError, 'taken again in'):
             checks.group('game', base, base, 'sbday1', base / 'none.json', base, 'ek_x', next(iter(checks.FILL)))
+
+    def test_a_slab_left_a_block_is_noted_until_its_set_says_which_it_is(self):
+        """The Talismonger ritual circle (2026-12-04) was packed as a block: `envkit game` says so beside its report."""
+        import contextlib, io, json, tempfile
+        from argparse import Namespace
+        from pathlib import Path
+        from . import __main__ as command, convert
+        models = {'ek_a': {'source': 'local/a', 'height': 0.2}, 'ek_b': {'source': 'local/b', 'height': 0.2, 'underfoot': False}}
+        with tempfile.TemporaryDirectory() as folder, mock.patch.object(convert, 'load_models', return_value=models),                 mock.patch.object(command, '_generated', return_value=(Path(folder), {})), mock.patch.object(command, '_crunch', return_value=None),                 mock.patch.object(convert, 'placeable', return_value={'blankPanels': [], 'blocksLow': 0.2}), mock.patch.object(convert, 'compile_placeable', return_value=[]),                 contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()) as noted:
+            command.command_game(Namespace(models='set.json', root=folder, output=str(Path(folder) / 'out'), model=[]))
+            self.assertEqual(json.loads((Path(folder) / 'out' / 'ek_b' / 'report.json').read_text(encoding='utf-8'))['set'], convert.stated(models['ek_b']))  # what was converted
+        self.assertEqual(noted.getvalue().count('note: '), 1)  # the one whose set says nothing; ek_b is stated a block
+        self.assertIn('note: ek_a is a slab 0.2 metres high', noted.getvalue())
 
     def test_a_check_refuses_a_mode_it_does_not_run(self):
         from argparse import Namespace

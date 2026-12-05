@@ -122,7 +122,9 @@ def command_install(args):
 
 def command_placeables(args):
     """Put converted models into the placeable pack and give each a row in the placeables table. Models that all have
-    their rows already are converted again in place: their files are replaced and the table is left as it is."""
+    their rows already are converted again in place: their files are replaced and the table is left as it is but for
+    each row's light and sound, which follow the game set. A slab on the ground whose set does not say whether it is
+    walked across is refused (`blocksLow`)."""
     import shutil
     from . import convert, placeables
     models = convert.load_models(args.models); built, repo = Path(args.built), Path(args.repo); pack, table = repo / args.pack, repo / args.table
@@ -137,11 +139,25 @@ def command_placeables(args):
     told = lambda name: json.loads(report.read_text(encoding='utf-8')) if (report := built / name / 'report.json').is_file() else {}
     moved = [name for name, placed in chosen.items() if placed.get('light') and told(name).get('lightAt') != [float(value) for value in placed['light']['at']]]
     require(not moved, 'Convert these again (envkit game): their light is not the one their conversion measured from the model: ' + ', '.join(moved))
+    # A slab on the ground left a block is told in its report (`blocksLow`) and by a note that a long run scrolls past:
+    # the Talismonger ritual circle was packed as a block 2.6 metres across (2026-12-04). It is decided before it has a row.
+    # What ships is the collision file of the conversion, so the set and the conversion agree on whether it is walked across:
+    # `underfoot` stated after converting would register the block it was to do away with.
+    stale = [name for name in chosen if bool(told(name).get('underfoot')) != bool(models[name].get('underfoot'))]
+    require(not stale, 'Convert these again (envkit game): their set and their conversion differ on whether they are laid underfoot: ' + ', '.join(stale))
+    # The same holds of all a set says of converting a model (`walkUnder`, `fire`, `height`, `lit`, ...): a conversion that
+    # recorded its entry (`convert.stated`; older ones did not) is held to it.
+    changed = [name for name in chosen if 'set' in told(name) and told(name)['set'] != convert.stated(models[name])]
+    require(not changed, 'Convert these again (envkit game): their game set entry has changed since they were converted: ' + ', '.join(changed))
+    slabs = [name for name in chosen if 'blocksLow' in told(name) and 'underfoot' not in models[name]]
+    require(not slabs, 'These are slabs on the ground no higher than the knee and blocks to walk round: state "underfoot": true in the game set for one that is '
+            'walked across (and convert it again) or false for one that is meant to block: ' + ', '.join(slabs))
     text = table.read_bytes().decode('cp1252'); there = placeables.rows(text)
     require(all(name in there for name in chosen) or not any(name in there for name in chosen), 'Some of these models have rows and some have none: register them apart')
     if all(name in there for name in chosen):
         rows = {name: there[name] for name in chosen}
         text = placeables.lights(text, {name: placed.get('light') for name, placed in chosen.items()})  # a light follows the game set
+        text = placeables.sounded(text, {name: placed['sound'] for name, placed in chosen.items() if 'sound' in placed})  # and a sound: a row number is all a placed object holds
     else:
         text, rows = placeables.register(text, [{'model': name, **placed} for name, placed in chosen.items()])
     written = game_bytes(text, table.name)  # refused here, not after the copying, if a label has a character the game lacks
@@ -313,7 +329,7 @@ def command_withdraw(args):
 
 
 def packed(models, source, text, data, pack, *, read=None, palette=None, built=None, home=None, own=None):
-    """[what is wrong] with a game set's placeables as the repository holds them: each model's row and label in the
+    """[what is wrong] with a game set's placeables as the repository holds them: each model's row, label and sound in the
     table (`text`), its catalog entry (`data`), its model and blueprint in `pack`, and with `read` (a GFF reader) the
     row and name its blueprint states, with `palette` ({resref: category}) its place there, and with `built`
     (folders `game` converted into, the last that holds a model being its latest; `home` says where a built file
@@ -321,7 +337,7 @@ def packed(models, source, text, data, pack, *, read=None, palette=None, built=N
     prefix (`own`, or what its models' names all begin with) that is no known model's. Written from the checks made by hand on Happenstance's 33 props (2026-12-04)."""
     import os
     from . import convert, placeables
-    pack = Path(pack); wrong = []; rows = placeables.listed(text); entries = {entry['model']: entry for entry in data['placeables']}
+    pack = Path(pack); wrong = []; rows = placeables.listed(text); sounds = placeables.sounds(text); entries = {entry['model']: entry for entry in data['placeables']}
     placed = {name: model['placeable'] for name, model in models.items() if model.get('placeable')}
     for name, said in placed.items():
         label = placeables.PREFIX + said['label']; row = rows.get(name); entry = entries.get(name)
@@ -329,6 +345,8 @@ def packed(models, source, text, data, pack, *, read=None, palette=None, built=N
             wrong.append(f'{name}: no row in the table'); continue
         if row[1] != label:
             wrong.append(f'{name}: row {row[0]} is labelled {row[1]}, the game set says {label}')
+        if 'sound' in said and sounds.get(name) != said['sound']:  # the table takes a set's sound only when the model is registered again (`command_placeables`) or by `envkit sounds`
+            wrong.append(f'{name}: row {row[0]} sounds as row {sounds.get(name)} of placeableobjsnds.2da, the game set says {said["sound"]}')
         if entry is None:
             wrong.append(f'{name}: not in the catalog'); continue
         for key, value in (('row', row[0]), ('label', label), ('pack', pack.name)) + ((('category', said['category']),) if 'category' in said else ()):
@@ -368,6 +386,26 @@ def packed(models, source, text, data, pack, *, read=None, palette=None, built=N
                         and not any(_owned(path.stem.lower(), name, ()) for name in known | parts)})
         wrong += [f'{name}: a file in {pack.name} that is no known model\'s' for name in stray]
     return wrong
+
+
+def command_sounds(args):
+    """Give each of a game set's placeables that has a row the sound its set states (`placeables.sounded`). A placed
+    object holds only its row's number, so a published row's sound may be corrected; this does it without the built
+    model `envkit placeables` wants (twenty-four published rows were set by one-off scripts, 2026-12-05)."""
+    from . import convert, placeables
+    models = convert.load_models(args.models); table = Path(args.repo) / args.table
+    require(table.is_file(), 'The placeables table is missing: ' + str(table))
+    unknown = [name for name in args.model if not models.get(name, {}).get('placeable')]
+    require(not unknown, 'The game set gives these no placeable row: ' + ', '.join(unknown))
+    text = table.read_bytes().decode('cp1252'); there = placeables.rows(text); before = placeables.sounds(text)
+    wanted = {name: model['placeable']['sound'] for name, model in models.items()
+              if model.get('placeable') and 'sound' in model['placeable'] and name in there and (not args.model or name in args.model)}
+    missing = [name for name in args.model if name not in there]
+    require(not missing, 'These have no row yet (envkit placeables): ' + ', '.join(missing))
+    changed = {name: [before.get(name), sound] for name, sound in wanted.items() if before.get(name) != sound}
+    if changed:
+        table.write_bytes(game_bytes(placeables.sounded(text, wanted), table.name))
+    print(json.dumps({'table': args.table, 'changed': changed}, indent=1), flush=True)
 
 
 def command_packed(args):

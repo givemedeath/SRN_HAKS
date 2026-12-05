@@ -1,0 +1,8 @@
+renderhint NormalAndSpecMapped
+
+texture0 ek_tm_table
+texture1 ek_tm_table_n
+texture2 ek_tm_table_s
+texture3 ek_tm_table_r
+texture4 null
+texture5 ek_tm_table_i

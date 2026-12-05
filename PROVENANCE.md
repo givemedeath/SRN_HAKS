@@ -1698,6 +1698,62 @@ Checked in the game client from the converted files, with a figure for scale: th
 later props by day and their lit ones by night, also on 2026-12-04. Not checked from the pack's files, and the glows
 were not put out by script.
 
+## Talismonger and Spiritech magic props made locally (`srn_envprop`, `srn_2da`; 2026-12-04)
+
+Nine envkit props from two magic concept sheets join `srn_envprop`, each with a row appended to
+`srn_2da/placeables.2da` (23011-23019). Six are from the Talismonger and enchanting shop sheet (52, labelled
+`[envkit]Talismonger, ...`): ritual circle `ek_tm_circle`, enchanting workbench `ek_tm_bench`, candle stands
+`ek_tm_candles`, shelf unit `ek_tm_shelf`, charm rack `ek_tm_charms` and consultation table `ek_tm_table`. Three are
+from the Spiritech arcane research facility sheet (22, `[envkit]Spiritech, ...`): warded door `ek_st_door`, reagent
+cabinet `ek_st_reagent` and library shelf `ek_st_library`. No existing row moves or is relabelled; the sounds of
+twenty-four published rows are corrected with them, as told below. Each prop is a compiled model, a
+collision file, a material file and its maps (colour 1024), and a blueprint named as its model, offered through
+`srn_placeable`'s `placeablepalstd.itp`.
+
+Their origin is the Happenstance local props' own: each was redrawn alone on white from its sheet with the local
+image model and generated locally on the shared ComfyUI from that one picture. The ritual circle and the warded
+door were reduced to 3,000 triangles; the others were remeshed on the finer grid (384) and reduced to 15,000. A
+scrap the generator left beside the candle stands is cut away. Six glow at night (the circle's runes, the
+Talismonger bench's work surface, the table's crystal ball, the door's lights, the reagent jars and the library's
+orb and side strips) and none casts a light. The circle lies underfoot and is walked across. The circle's first light is left out because the game drew its flare
+in the air over the slab, and the circle glows without it. Seven of the candles burn with the game's own flame at
+their wicks and the stands cast no light (operator, 2026-12-04: "some of those candles should be lit with a small
+flame vfx"; "remove the light from the candles and keep the glow and flames"). The ritual circle sounds as stone
+when struck (row 26 of `placeableobjsnds.2da`), the Talismonger shelf unit and table as large wood (18), the brass
+charm rack as small metal (27), and the rest as large metal (28).
+
+Thirteen of the two sheets' props wait for Meshy. Ten fell short locally in shape or painting (operator,
+2026-12-04: "Failures + marginal"; "chamber needs meshy"): the Talismonger warded door, shop counter, display case,
+sigil panel and shop sign, and the Spiritech ritual dais, focus case, ward pylons, reception desk and containment
+chamber. Three were packed and taken out again before publication, their local reduction having stopped far over
+the count asked for (operator, 2026-12-04: "drop them and wait on meshy to regen"): the Talismonger reagent cabinet
+(44,900 triangles), the Spiritech enchanting workbench (27,600) and the hermetic console (24,900, of 3,000). Six
+are not made, as kinds the packs already hold or parts of a building (operator, 2026-12-04: "The 22"): the
+Talismonger service door and reagent locker, and the Spiritech service crate, pylon sign, wall sign and rooftop
+unit; its access kiosk stands as the Ares Depot checkpoint terminal, as the sheet set states. Neither building is
+made.
+
+Three published floor props are walked across from the same change (operator, 2026-12-05: "make the sidewalk,
+trench cover and hatch walkable"): the Happenstance sidewalk section `ek_hs_sidewalk` and the Shiawase Barrens cable
+trench cover `ek_sb_trench` and tunnel hatch `ek_sb_hatch` are laid underfoot, as the ritual circle is. Only their
+collision files change; each model converted again to the bytes it shipped with, the two Shiawase ones from the
+generated models kept in the sheet's archive. The Happenstance curb section stays a block. A character crossing one
+stands on the tile's ground, feet inside the slab, which is accepted (operator, 2026-12-05: "just let the feet clip
+through").
+
+Twenty-four published props of wood or cloth sounded as metal. The sets of twenty-three gave row 27 of
+`placeableobjsnds.2da`, read as wood when they were written, and it is `metal_object_small`. Each takes the row of
+its material in its set and in the table (operator, 2026-12-05: "Yes, in this PR"); no row number moves and no
+model changes. The twenty-fourth, the Happenstance antenna mast `ek_hs_antenna`, a timber pole, had large metal
+(28) and takes large wood (18), found by the review that followed. Small wood (17): the Happenstance round and square bar stools, square cafe table, liquor crate and
+dartboard. Large wood (18): the crates on pallets of the Aurora Warrens and the Rail Freight Yard, the yard's cable
+reel, the Shiawase Barrens cable drum, the Saeder-Krupp pallet stack and the Happenstance meeting table. Small cloth
+(23): the Happenstance trash bags, high-backed stool and leather dining chair, and the Iron Sight Arms paper target.
+Large cloth (24): the Aurora Warrens laundry line, the Chop Shop Clinic, Ghost Riders and Pulse Tech banners, and
+the Happenstance sofa, club chair, booth bench and corner booth. Nine stay on row 27 as metal or hard plastic: the
+Ares Depot gear crate and wall sign, the Ghost Riders scrap planning table and stash cases, the Saeder-Krupp crate
+set and wall sign, the Shiawase Barrens station sign, and the Stuffer Shack camera and sandwich board.
+
 ## Envkit props moved to their own pack (`srn_envprop`, `srn_placeable`; 2026-11-24)
 
 With the Happenstance props `srn_placeable` came to 2,103 MB, and a hak is not built past 2 GiB: the packer

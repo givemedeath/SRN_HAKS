@@ -3600,6 +3600,146 @@
    "added": "2026-12-04",
    "blueprint": "ek_hs_planterb",
    "category": 218
+  },
+  {
+   "row": 23011,
+   "model": "ek_tm_circle",
+   "label": "[envkit]Talismonger, Ritual Circle",
+   "pack": "srn_envprop",
+   "lights": {
+    "lit": "ek_tm_circle",
+    "out": "ek_tm_circle_o",
+    "glow": "ek_tm_circle_i",
+    "halo": "ek_tm_circle_h",
+    "dark": "ek_off"
+   },
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/talismonger-game.json",
+   "provenance": "Talismonger and Spiritech magic props made locally",
+   "added": "2026-12-04",
+   "blueprint": "ek_tm_circle",
+   "category": 218
+  },
+  {
+   "row": 23012,
+   "model": "ek_tm_bench",
+   "label": "[envkit]Talismonger, Enchanting Workbench",
+   "pack": "srn_envprop",
+   "lights": {
+    "lit": "ek_tm_bench",
+    "out": "ek_tm_bench_o",
+    "glow": "ek_tm_bench_i"
+   },
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/talismonger-game.json",
+   "provenance": "Talismonger and Spiritech magic props made locally",
+   "added": "2026-12-04",
+   "blueprint": "ek_tm_bench",
+   "category": 218
+  },
+  {
+   "row": 23013,
+   "model": "ek_tm_candles",
+   "label": "[envkit]Talismonger, Candle Stands",
+   "pack": "srn_envprop",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/talismonger-game.json",
+   "provenance": "Talismonger and Spiritech magic props made locally",
+   "added": "2026-12-04",
+   "blueprint": "ek_tm_candles",
+   "category": 218
+  },
+  {
+   "row": 23014,
+   "model": "ek_tm_shelf",
+   "label": "[envkit]Talismonger, Shelf Unit",
+   "pack": "srn_envprop",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/talismonger-game.json",
+   "provenance": "Talismonger and Spiritech magic props made locally",
+   "added": "2026-12-04",
+   "blueprint": "ek_tm_shelf",
+   "category": 218
+  },
+  {
+   "row": 23015,
+   "model": "ek_tm_charms",
+   "label": "[envkit]Talismonger, Charm Rack",
+   "pack": "srn_envprop",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/talismonger-game.json",
+   "provenance": "Talismonger and Spiritech magic props made locally",
+   "added": "2026-12-04",
+   "blueprint": "ek_tm_charms",
+   "category": 218
+  },
+  {
+   "row": 23016,
+   "model": "ek_tm_table",
+   "label": "[envkit]Talismonger, Consultation Table",
+   "pack": "srn_envprop",
+   "lights": {
+    "lit": "ek_tm_table",
+    "out": "ek_tm_table_o",
+    "glow": "ek_tm_table_i"
+   },
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/talismonger-game.json",
+   "provenance": "Talismonger and Spiritech magic props made locally",
+   "added": "2026-12-04",
+   "blueprint": "ek_tm_table",
+   "category": 218
+  },
+  {
+   "row": 23017,
+   "model": "ek_st_door",
+   "label": "[envkit]Spiritech, Warded Door",
+   "pack": "srn_envprop",
+   "lights": {
+    "lit": "ek_st_door",
+    "out": "ek_st_door_o",
+    "glow": "ek_st_door_i"
+   },
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/spiritech-facility-game.json",
+   "provenance": "Talismonger and Spiritech magic props made locally",
+   "added": "2026-12-04",
+   "blueprint": "ek_st_door",
+   "category": 217
+  },
+  {
+   "row": 23018,
+   "model": "ek_st_reagent",
+   "label": "[envkit]Spiritech, Reagent Cabinet",
+   "pack": "srn_envprop",
+   "lights": {
+    "lit": "ek_st_reagent",
+    "out": "ek_st_reagent_o",
+    "glow": "ek_st_reagent_i"
+   },
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/spiritech-facility-game.json",
+   "provenance": "Talismonger and Spiritech magic props made locally",
+   "added": "2026-12-04",
+   "blueprint": "ek_st_reagent",
+   "category": 218
+  },
+  {
+   "row": 23019,
+   "model": "ek_st_library",
+   "label": "[envkit]Spiritech, Library Shelf",
+   "pack": "srn_envprop",
+   "lights": {
+    "lit": "ek_st_library",
+    "out": "ek_st_library_o",
+    "glow": "ek_st_library_i"
+   },
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/spiritech-facility-game.json",
+   "provenance": "Talismonger and Spiritech magic props made locally",
+   "added": "2026-12-04",
+   "blueprint": "ek_st_library",
+   "category": 218
   }
  ],
  "tileGroups": [

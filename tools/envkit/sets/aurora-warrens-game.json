@@ -9,10 +9,10 @@
     "ek_aw_shack": {"source": "meshy/models/aw-rooftop-shack-a1", "height": 3.4, "colour": 2048, "placeable": {"label": "Aurora Warrens, Rooftop Shack", "sound": 28, "category": 217}},
     "ek_aw_barrier": {"source": "meshy/models/aw-scrap-barrier-a1", "height": 2.0, "colour": 2048, "placeable": {"label": "Aurora Warrens, Scrap Barrier", "sound": 28, "category": 211}},
     "ek_aw_bodega": {"source": "meshy/models/aw-bodega-counter-a1", "height": 2.8, "inside": true, "colour": 2048, "measuredAt": 2.8, "lit": [{"part": "neon sign", "box": [[-0.2, 0.7, 1.7], [1.25, 1.5, 2.12]], "saturation": 0.4, "value": 0.5}, {"part": "drinks fridge", "box": [[-1.3, 0.4, 0.4], [-0.55, 1.5, 1.65]], "gain": 0.5}], "halo": {"reach": 0.15, "strength": 0.4}, "placeable": {"label": "Aurora Warrens, Bodega Kiosk", "sound": 28, "category": 218, "light": null}},
-    "ek_aw_laundry": {"source": "meshy/models/aw-laundry-rack-a1", "height": 2.2, "colour": 1024, "inside": true, "placeable": {"label": "Aurora Warrens, Laundry Line", "sound": 27, "category": 217}},
+    "ek_aw_laundry": {"source": "meshy/models/aw-laundry-rack-a1", "height": 2.2, "colour": 1024, "inside": true, "placeable": {"label": "Aurora Warrens, Laundry Line", "sound": 24, "category": 217}},
     "ek_aw_trash": {"source": "meshy/models/aw-trash-pile-a1", "height": 1.15, "colour": 2048, "placeable": {"label": "Aurora Warrens, Trash Pile", "sound": 28, "category": 213}},
     "ek_aw_graffiti": {"source": "meshy/models/aw-graffiti-wall-a1", "height": 2.6, "colour": 2048, "placeable": {"label": "Aurora Warrens, Graffiti Wall", "sound": 26, "category": 211}},
     "ek_aw_namewall": {"source": "meshy/models/aw-name-wall-a1", "height": 2.6, "colour": 2048, "placeable": {"label": "Aurora Warrens, Name Wall", "sound": 26, "category": 208}},
-    "ek_aw_crates": {"source": "meshy/models/aw-crate-stack-a1", "height": 1.6, "colour": 2048, "placeable": {"label": "Aurora Warrens, Crates on Pallets", "sound": 27, "category": 216}}
+    "ek_aw_crates": {"source": "meshy/models/aw-crate-stack-a1", "height": 1.6, "colour": 2048, "placeable": {"label": "Aurora Warrens, Crates on Pallets", "sound": 18, "category": 216}}
   }
 }

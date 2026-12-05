@@ -54,6 +54,7 @@ DOOR_TYPE = 58  # the row of doortypes.2da every building's door hook takes: the
 LEVEL_MOST = 0.3  # metres: the thickest a levelled floor marking is left
 WALK_CELLS = 4  # cells to the gap that parts are told apart by (`standing`)
 WALK_GAP = 0.6  # metres of clear ground that part two legs of a model walked under (`standing`): narrower, and no character passes between
+LOW_FOOT, SLAB = 0.05, 4.0  # a placeable whose foot is lower than this (metres) lies on the ground, and one at least this many times as far across either way as it is high is a slab: a slab no higher than UNDERFOOT_MOST that is not laid underfoot is told in its report (`blocksLow`)
 UNDERFOOT_MOST = 0.45 # metres: the knee (`tile.KNEE`), the highest a placeable laid underfoot stands, as a part laid underfoot in a group
 # A bed of embers (`ember_beds`): its picture's pixels and lumps, the sides and rings of its mound, the share of its
 # radius the mound rises, and the seed its lumps are scattered from, so a model built again is the same.
@@ -1925,7 +1926,7 @@ def load_models(path):
     and the row of placeableobjsnds.2da it sounds like, and optionally the palette `category` its blueprint is offered
     under and whether the blueprint is `static` (by default a model with lit parts is not, so a script can reach it),
     and a `light` {colour, at} that lights what stands round it, as a lamp post does (`placeables.light_values`).
-    `underfoot` (true) lays the model on the ground as railway track is laid (`track`): a group it is placed in is walked
+    `underfoot` (true; false states that a low slab is meant to block, see `placeable`) lays the model on the ground as railway track is laid (`track`): a group it is placed in is walked
     flat across it, and it may run off the group's edges (`tile.group`). It is a part of groups, never a group itself;
     as a placeable it has no block to walk into and stands no higher than the knee (`placeable`). `walkUnder` (true)
     gives a placeable on legs a block for each part of it that stands under head height in place of one on its whole
@@ -2095,8 +2096,8 @@ def load_models(path):
         inside = model.get('inside', True)
         require(inside is True or (isinstance(inside, list) and inside and all(isinstance(part, dict) and {'box'} <= set(part) <= {'part', 'box'} and box(part) for part in inside)),
                 'inside is true, for a box whose openings show what stands behind it, or a list of boxes whose faces get backs: ' + name)
-        require(model.get('underfoot', True) is True and not ('underfoot' in model and tiles),
-                'underfoot is true, for a model laid on the ground of the groups it is placed in, and that is no group itself: ' + name)
+        require(isinstance(model.get('underfoot', True), bool) and not ('underfoot' in model and tiles),
+                'underfoot is true, for a model laid on the ground of the groups it is placed in, or false, for a low slab that is meant to block, and that is no group itself: ' + name)
         require(model.get('walkUnder', True) is True and not ('walkUnder' in model and (tiles or not placed or model.get('underfoot'))),
                 'walkUnder is true, for a placeable on legs that is walked under between them, and that is neither a group nor laid underfoot: ' + name)
         require(tiles is None or ({'ground', 'group', 'label', 'sets'} <= set(tiles) <= {'ground', 'group', 'label', 'sets', 'fade', 'door', 'parts', 'nodes', 'lamps'} and isinstance(tiles['sets'], dict) and tiles['sets']
@@ -2437,11 +2438,20 @@ def measured(name, made, files, sign_tilt=None):
             'size': [round(float(v), 3) for v in vertices.max(0) - vertices.min(0)], 'textures': {f.name: f.stat().st_size for f in files}}
 
 
+def stated(model):
+    """A digest of what a game set says of converting a model: all of its entry but `placeable`, which is its row's
+    (its light is held apart, `lightAt`). `envkit game` leaves it in the report and `envkit placeables` refuses a
+    model whose entry has changed since, whose files would be another conversion's than the set describes."""
+    import hashlib, json
+    return hashlib.sha256(json.dumps({key: value for key, value in model.items() if key != 'placeable'}, sort_keys=True, default=str).encode('utf-8')).hexdigest()[:16]
+
+
 def placeable(name, model, maps, folder, crunch, *, height, colour=1024, sign_tilt=None, light=None, fire=None, underfoot=False, walk_under=False, **keywords):
     """Write `name`.mdl (ASCII), .mtr, .pwk and the DDS maps into `folder`; returns what was measured. The keywords are
     `shape`'s. A model lifted clear of a standing character's head gets no block to walk into, and nor does one laid
     `underfoot` (track, a floor marking), which is walked across. One to `walk_under` gets a block for each part of it
-    that stands on the ground (`standing`) and the report tells how many, `walkBlocks`. `light` is the light
+    that stands on the ground (`standing`) and the report tells how many, `walkBlocks`; `blocksLow` is the height of one
+    that lies on the ground as a slab no higher than the knee and is still a block, for the set to state `underfoot` or leave, and `underfoot` (true) says it was laid so, which `envkit placeables` holds against the set. `light` is the light
     its row of the placeables table casts ({colour, at}), refused further than LIGHT_NEAR from the model (`light_gap`).
     `fire` is the fires the game draws on it (`fire_lines`), each refused further than LIGHT_NEAR from the model as a
     light is: a fire stated before a turn or at another height would burn in the air. The report's `blankPanels` are
@@ -2467,6 +2477,11 @@ def placeable(name, model, maps, folder, crunch, *, height, colour=1024, sign_ti
             f'what is walked across stands no higher than the knee, {UNDERFOOT_MOST} metres')
     (folder / f'{name}.pwk').write_text(walk_text(name, vertices, overhead=underfoot or float(vertices[:, 2].min()) >= OVERHEAD, blocks=blocks), encoding='cp1252', newline='\n')
     panels = shipped_blank_panels(made, maps, keywords.get('smooth'))
+    # A low thing lying on the ground that is not laid underfoot is an obstacle the size of its footprint. The report says so, since a floor
+    # marking or a slab wants `underfoot` (the Talismonger ritual circle was packed as a block 2.6 metres across, 2026-12-04).
+    # Only a slab is asked: a crate or a low table as low as that is an obstacle nobody means to walk across.
+    top = float(vertices[:, 2].max()); across = float(min(np.ptp(vertices[:, 0]), np.ptp(vertices[:, 1])))
+    low = not underfoot and not walk_under and float(vertices[:, 2].min()) < LOW_FOOT and top <= UNDERFOOT_MOST + 1e-6 and across >= SLAB * top
     # `lightAt` is the light this conversion measured: `envkit placeables` writes a row no other light (`additions.command_placeables`).
-    return {'blankPanels': panels, 'fires': len(fire or []), **({} if blocks is None else {'walkBlocks': len(blocks)}), **measured(name, made, skin(name, maps, folder, crunch, made, colour=colour), sign_tilt),
+    return {'blankPanels': panels, 'fires': len(fire or []), **({} if blocks is None else {'walkBlocks': len(blocks)}), **({'blocksLow': round(top, 3)} if low else {}), **({'underfoot': True} if underfoot else {}), **measured(name, made, skin(name, maps, folder, crunch, made, colour=colour), sign_tilt),
             **({} if gap is None else {'lightFromModel': round(gap, 3), 'lightAt': [float(value) for value in light['at']]})}

@@ -185,13 +185,15 @@ A simple prop can be made on the shared ComfyUI instead of through Meshy: no cre
 coarser painting (labels, bottles and screens come out better from Meshy).
 
 ```
-envkit local --set tools/envkit/sets/<sheet>.json --references <root>/references/<run> --bindings <root>/references/bindings.json
+envkit local --set tools/envkit/sets/<sheet>.json --references <root>/references/selected --bindings <root>/references/bindings.json
              --output <root>/local --prefix <sheet's two letters>- --attempt l1 --asset <name>[:triangles] [--asset ...] [--fine] [--keep-going]
 ```
 
 Each prop becomes `<root>/local/<prefix><name>-<attempt>` (`model.glb`, its maps and a record beside it), a folder a game
 set reads by `"source": "local/<prefix><name>-<attempt>"`. The references folder holds one picture of each prop
-(`<name>-s<seed>-b0.png` as `envkit reference` leaves it); two seeds of one prop there are refused. A prop whose
+(`<name>-s<seed>-b0.png` as `envkit reference` leaves it), so it is `selected`, where the chosen ones were copied, and
+not the run folder, which holds each prop's sheet crop `<name>.png` beside its references; two pictures of one prop
+there are refused. A prop whose
 folder is there is kept, so a run that stopped is taken up by the same command, and a new attempt takes a new
 `--attempt`: a kept prop's line says where it was made otherwise than is asked now (`differs`: count, grid or seed). A prop is cut to 3,000 triangles unless it names its own count; `--fine` remeshes on the fine grid for
 props whose small parts matter and wants 12,000 or more. A prop the set states the `same` as another's is refused
@@ -324,7 +326,8 @@ envkit tiles --models ... --root <root> --output <root>/tiles<n> --model <buildi
 ## 4. Props in the client
 
 Each client check builds a throwaway module and user folder under `<root>/fixtures/<name>` (a new name every
-run) and captures the views. It waits while another game client runs and never closes it.
+run: a lowercase resref of at most 11 characters, so `tmday1` and not `tm-day-1`, which is refused) and captures
+the views. It waits while another game client runs and never closes it.
 
 ```
 envkit check props --game <game> --models ... --root <root> --name <name> --built <root>/game<n> --model <a> --model <b> [--mode night]
@@ -332,10 +335,19 @@ envkit check props --game <game> --models ... --root <root> --name <name> --buil
 
 Each prop is shown from the front, the back and the side with a figure for scale and one behind it, straight
 from the converted folder: nothing is in the packs yet. Look for scale against the figure, holes and see-through
-faces, smeared markings, wires and thin members, and what glows by night. Correct the game set and convert
+faces, smeared markings, wires and thin members, and what glows by night, from the back as well as the front: a
+lit box that spans the prop's depth lights bright paint on its far side (see the row on lit strips below). A prop
+whose conversion notes `blocksLow` is a slab on the ground no higher than the knee and a block all the same: state
+`"underfoot": true` for a floor marking or a slab that is walked across. Correct the game set and convert
 again until they hold.
 
 ## 5. Into the packs
+
+Give each prop the sound of what it is made of before its row is written (`sound`, a row of
+`srn_2da/placeableobjsnds.2da`; read the row's label there, do not copy a number from another set): wood 17 small and
+18 large, stone and concrete 25 and 26, metal and machines 27 and 28, cloth and upholstery 23 and 24. Row 27 is
+small metal: older sets gave it to wooden and cloth props as well, the magic props' first correction repeated that,
+and twenty-four published props were given their own material's row (2026-12-05).
 
 ```
 envkit install    --models ... --built <root>/tiles<n> --model <building> --provenance "<section>"
@@ -360,7 +372,9 @@ python tools/test_impact.py --changed <each changed file> ... --run
 The second runs the helper tests the continuous integration will select for the change. `tools/Test-Repository.ps1`
 builds and verifies the packs and runs none of them.
 
-`packed` checks what the repository holds of the set against itself: each prop's row and label, its catalog entry,
+`packed` checks what the repository holds of the set against itself: each prop's row, label and sound (a row's sound
+follows the game set when `envkit placeables` registers the model again; a published row's may be corrected, since a
+placed object holds only the row's number, and without the built model `envkit sounds --models <set>` sets it in the table), its catalog entry,
 its model and blueprint, the row, name and category the blueprint states, its place in the palette, catalog entries
 and pack files left over from a prop no longer in the set, and with `--built` every shipped file against its latest
 conversion. It writes nothing and fails where anything is wrong, and also where the standard palette is not in
@@ -640,7 +654,10 @@ spacing alone: `envkit onboard layout --set <set file>` writes it again as the k
   read off a drawing too fine for the texture is read wrong: the Iron Sight Arms range windows were lit 0.35
   metres too high and the shop's sign 0.25 metres short of one end (operator, 2026-11-14). Draw a building at
   60 to 120 pixels to the metre, where its texels still touch, and bound the box in depth (y on a front wall)
-  to the lit surface itself: glass in a recess stands behind the wall's face. `litParts` gives each part's
+  to the lit surface itself: glass in a recess stands behind the wall's face. A prop's box wants its depth bounded
+  as well: the magic props' console, lit by a box across its whole depth with a colour test, glowed in orange streaks
+  on its back, and a yellow box on a workbench glowed beside the lit surface (2026-12-04). Draw `view --lit` from
+  all four sides (`:0123`) and look at the back by night in the client. `litParts` gives each part's
   `planes`, the depths its light stands at with their shares; a window that shows the wall's depth as a second
   plane is lighting the wall. Each lit part spreads from halo cards of its own, just in front of its own
   foremost light, so name a sign, the windows under it and the strip lights over them as separate parts. A small part named on
@@ -721,6 +738,21 @@ spacing alone: `envkit onboard layout --set <set file>` writes it again as the k
   `"walkUnder": true`: the placeable gets a block for each part of it that stands under head height, told apart
   where 0.6 m of clear ground lies between (`convert.standing`), and the report's `walkBlocks` says how many. Only
   the `.pwk` changes. Every prop that spans something is asked this when its set is written.
+- **A floor marking, a slab or a cover cannot be walked across** (the Talismonger ritual circle, 2026-12-04, packed
+  as a block 2.6 metres across until a reviewer read its `.pwk`). A placeable is a block the size of its footprint
+  unless its set states `"underfoot": true`, which is for what stands no higher than the knee (0.45 m). `envkit
+  game` notes `blocksLow`, its height, for every slab (at least four times as far across either way as it is high)
+  that lies on the ground that low and whose set says nothing: decide each one when the set is written, `true` for
+  what is walked across and `false` for a slab that is meant to block (a dais, a plinth). `envkit placeables`
+  refuses to register one whose set still says nothing, the note being easy to miss in a long run, and one whose
+  set and conversion differ on `underfoot`: convert it again after stating it, since the `.pwk` is the conversion's.
+  The same goes for anything else a set says of converting a model (`walkUnder`, `fire`, `height`, `lit`): `envkit
+  game` records the entry it converted and `envkit placeables` refuses one changed since. Only the
+  `.pwk` changes. What is laid underfoot does not raise the ground: a character crossing it stands on the tile's
+  ground, feet inside the slab; `check props` stands a figure in the middle of one to show it. That is accepted
+  (operator, 2026-12-05, of the sidewalk section and the tunnel hatch: "just let the feet clip through"). A collision
+  file cannot be stood on: with its faces marked as walkable stone, upright or ramped out to the ground, the sidewalk
+  still pushed a figure off (two client runs, 2026-12-05). Ground a character stands on at its own height is a tile's.
 - **A raised floor a character should walk on is closed** (a loading bay, a dock apron). A broad flat floor up to
   0.75 m high is walked at its own height (`tile.DECK`, `DECK_AREA`); a higher one, or one under 9 m², is closed.
   `walk.png` shows which. A floor up to 1.5 m high (`tile.PLATFORM`), a loading platform, is walked on where stairs

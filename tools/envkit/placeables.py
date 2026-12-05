@@ -15,15 +15,23 @@ RESREF = re.compile(r'[a-z0-9_]{1,16}')  # a model or blueprint name: the game r
 # stock table, kept as SR_NWN content/reference/nwn-ee/r1284/2da/effective/default/lightcolor.2da; review, 2026-11-14).
 LIGHT_COLOURS = range(1, 32)
 LIGHT = slice(4, 8)  # a row's LightColor and LightOffsetX, Y and Z, counting its number as the first value
+SOUND = slice(8, 9)  # a row's SoundAppType, counted likewise
+
+
+def _read(text):
+    """The values of every numbered row of the table that names a model, row by row."""
+    end = '\r\n' if '\r\n' in text else '\n'
+    for line in text.rstrip('\r\n').split(end)[3:]:
+        tokens = TOKEN.findall(line)
+        if len(tokens) > 3 and tokens[0].isdigit():
+            yield tokens
 
 
 def rows(text):
     """{model: row number} of every row in the table, by the model it names (lower case)."""
-    end = '\r\n' if '\r\n' in text else '\n'; found = {}
-    for line in text.rstrip('\r\n').split(end)[3:]:
-        tokens = TOKEN.findall(line)
-        if len(tokens) > 3 and tokens[0].isdigit():
-            found.setdefault(tokens[3].lower(), int(tokens[0]))
+    found = {}
+    for tokens in _read(text):
+        found.setdefault(tokens[3].lower(), int(tokens[0]))
     return found
 
 
@@ -65,12 +73,26 @@ def light_values(light):
 def lights(text, wanted):
     """(text) with the light values of each model's own row ({model: light or None}) set as given: a model converted
     again keeps its row, and its light follows the game set. Nothing else of the table changes."""
+    return _set(text, wanted, LIGHT, light_values, 'These have no row to light: ')
+
+
+def sounded(text, wanted):
+    """(text) with the sound of each model's own row ({model: row of placeableobjsnds.2da, or None}) set as given: a
+    row was left the sound it was registered with, so a sound corrected in a game set never reached the table (the
+    magic props, 2026-12-04, and twenty-three older props, 2026-12-05). Nothing else of the table changes."""
+    bad = sorted(model for model, sound in wanted.items() if not (sound is None or (type(sound) is int and sound >= 0)))
+    require(not bad, 'A sound is a row of placeableobjsnds.2da, or null for none: ' + ', '.join(bad))
+    return _set(text, wanted, SOUND, lambda sound: ['****' if sound is None else str(sound)], 'These have no row to give a sound: ')
+
+
+def _set(text, wanted, where, values_of, missing):
+    """(text) with the values at `where` of each wanted model's own row set to `values_of` what is wanted for it."""
     end = '\r\n' if '\r\n' in text else '\n'; lines = text.rstrip('\r\n').split(end); found = rows(text)
-    require(all(model in found for model in wanted), 'These have no row to light: ' + ', '.join(sorted(set(wanted) - set(found))))
+    require(all(model in found for model in wanted), missing + ', '.join(sorted(set(wanted) - set(found))))
     for index in range(3, len(lines)):
         tokens = TOKEN.findall(lines[index])
         if len(tokens) == len(COLUMNS) + 1 and tokens[0].isdigit() and tokens[3].lower() in wanted and found[tokens[3].lower()] == int(tokens[0]):
-            values = list(tokens); values[LIGHT] = light_values(wanted[tokens[3].lower()])
+            values = list(tokens); values[where] = values_of(wanted[tokens[3].lower()])
             if values != tokens:
                 lines[index] = _laid([match.start() for match in TOKEN.finditer(lines[index])], values, len(lines[index]))
     return end.join(lines) + end
@@ -84,13 +106,20 @@ def _laid(spans, values, width):
     return line.ljust(width)
 
 
+def sounds(text):
+    """{model: sound row or None} of every row in the table: its SoundAppType, None where it has none."""
+    found = {}
+    for tokens in _read(text):
+        if len(tokens) > 8:
+            found.setdefault(tokens[3].lower(), int(tokens[8]) if tokens[8].isdigit() else None)
+    return found
+
+
 def listed(text):
     """{model: (row number, label)} of every row in the table, the label without its quotes."""
-    end = '\r\n' if '\r\n' in text else '\n'; found = {}
-    for line in text.rstrip('\r\n').split(end)[3:]:
-        tokens = TOKEN.findall(line)
-        if len(tokens) > 3 and tokens[0].isdigit():
-            found.setdefault(tokens[3].lower(), (int(tokens[0]), tokens[1].strip('"')))
+    found = {}
+    for tokens in _read(text):
+        found.setdefault(tokens[3].lower(), (int(tokens[0]), tokens[1].strip('"')))
     return found
 
 

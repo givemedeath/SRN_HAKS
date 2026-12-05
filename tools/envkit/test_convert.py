@@ -458,7 +458,9 @@ class ConvertTests(unittest.TestCase):
                   'ek_y': {'source': 'track/y', 'height': 0.3, 'underfoot': True}}
         path = self.root / 'set.json'; path.write_text(json.dumps({'models': models}), encoding='utf-8')
         self.assertIs(convert.load_models(path)['ek_y']['underfoot'], True)
-        for change in ({'ek_y': {**models['ek_y'], 'underfoot': False}}, {'ek_y': {**models['ek_y'], 'underfoot': 'yes'}}, {'ek_x': {**models['ek_x'], 'underfoot': True}}):
+        path.write_text(json.dumps({'models': {**models, 'ek_y': {**models['ek_y'], 'underfoot': False}}}), encoding='utf-8')
+        self.assertIs(convert.load_models(path)['ek_y']['underfoot'], False)  # stated the other way: a low slab that is meant to block (2026-12-05)
+        for change in ({'ek_y': {**models['ek_y'], 'underfoot': 'yes'}}, {'ek_x': {**models['ek_x'], 'underfoot': True}}, {'ek_x': {**models['ek_x'], 'underfoot': False}}):
             path.write_text(json.dumps({'models': {**models, **change}}), encoding='utf-8')
             with self.assertRaisesRegex(ValueError, 'underfoot is true'):
                 convert.load_models(path)
@@ -1039,6 +1041,17 @@ class GhostRidersTests(unittest.TestCase):
             self.assertIn('ek_x_wg', (Path(scratch) / 'ek_x.pwk').read_text())  # a thing stood on the ground is walked round
             with self.assertRaisesRegex(ValueError, 'laid underfoot and stands 1.00 metres high'):  # a thing walked across is under the knee
                 convert_it(underfoot=True)
+            self.assertNotIn('blocksLow', told)  # a thing a metre high is an obstacle and nobody doubts it
+            made['vertices'] = vertices * [1.0, 1.0, 0.3]
+            self.assertNotIn('blocksLow', convert_it())  # a crate: a metre wide, no depth to speak of, and no slab
+            slab = np.array([[0, 0, 0], [2, 0, 0], [2, 2, 0.3], [0, 2, 0.3]], float); made['vertices'] = slab
+            self.assertEqual(convert_it()['blocksLow'], 0.3)  # a slab on the ground left a block is told (the ritual circle, 2026-12-04)
+            made['vertices'] = slab * [0.5, 1.0, 1.0]; self.assertNotIn('blocksLow', convert_it())  # a curb: a metre across is under four times its height
+            made['vertices'] = slab
+            self.assertNotIn('blocksLow', convert_it(underfoot=True))
+            self.assertIs(convert_it(underfoot=True)['underfoot'], True); self.assertNotIn('underfoot', convert_it())  # what `envkit placeables` holds against the set
+            made['vertices'] = slab + [0.0, 0.0, 1.0]
+            self.assertNotIn('blocksLow', convert_it())  # a low thing hung on a wall lies on no ground
             made['vertices'] = vertices * [1.0, 1.0, 0.3]
             convert_it(underfoot=True)
             walk = (Path(scratch) / 'ek_x.pwk').read_text()  # one laid underfoot is walked across, and still used from beside it
