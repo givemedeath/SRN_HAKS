@@ -1101,6 +1101,16 @@ class PrintTests(Workspace):
         # the same again has nothing to publish; the next publication stands on it
         with self.assertRaisesRegex(ValueError, 'nothing to publish'):
             publish.reprint([], **{**options, 'records': []})
+        # two chests given again alone (moved, then given the print): the others show it already
+        again = [printed(self.root / 'again' / body, body, publish.sha(pack / (registry.model_name(body, 'chest', NUMBER) + '.mdl'))) for body in ('pfh0', 'pfh2')]
+        for folder in again:
+            (folder / 'resources' / f'{folder.name}_chest6020.mdl').write_bytes(bytes(4) + b'moved and printed')
+        report = publish.reprint(again, reason='moved onto the midline', **options)
+        self.assertTrue(report['written'], report['failures'])
+        self.assertEqual(report['models'], ['pfh0_chest6020.mdl', 'pfh2_chest6020.mdl'])
+        handoff = json.loads(handoff_file.read_text(encoding='utf-8'))
+        reasons = {one['body']: [entry['reason'] for entry in one.get('rebuilt', [])] for one in handoff['outfits']}
+        self.assertEqual((reasons['pfh0'], reasons['pmh0']), (['a T-shirt print on every chest', 'moved onto the midline'], ['a T-shirt print on every chest']))
         more = self.root / 'more.json'
         hands = part(slot='hand', number=6030, set='siteguard', group='corpsec', genderedCut=False, tiers={'wrist': 2})
         more.write_text(json.dumps(document({**CHEST, 'print': True}, PELVIS, SHIN, hands)), encoding='utf-8')

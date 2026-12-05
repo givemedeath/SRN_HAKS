@@ -1399,7 +1399,9 @@ def reprint(chests, *, root=None, trial=False, dry_run=False, repo=REPO, write=p
 
     It fails, and writes nothing into the repository, unless each chest is a passing `prints.run` of the
     published model (`published`: the model it was made over, by hash, is still the one the handoff records and
-    the pack holds), fitted to the strip the kit writes (the one `prints.run` left in its resources), given once, of a chest part on every one of its bodies (`chests`), and with its records; and
+    the pack holds), fitted to the strip the kit writes (the one `prints.run` left in its resources), given once, of a chest part on every one of its bodies
+    but those whose published chest shows the print already (`chests`: the female Facility Security chests moved back onto the midline were given it
+    again without the male ones, 2026-12-04), and with its records; and
     unless a published print keeps its material, parameter and strip names and every cell its name and number
     (`cells`), its files still the ones recorded (`published`), and a new strip shows a print only where the
     published one did, or every chest with a print is given again (`grown`). `root`, `trial` and `dry_run` are `publish`'s."""
@@ -1471,8 +1473,11 @@ def reprint(chests, *, root=None, trial=False, dry_run=False, repo=REPO, write=p
             failures.append(failure('published', name + '.mdl', 'it was not given the print over the chest published, or the pack holds another one: give it again'))
         redrawn[name + '.mdl'] = (model, entry, sha(model))
         rebuilt.append((outfit, record, entry))
+    def showing(body, number):  # the body's published chest shows the print already: a chest given again alone keeps the rest
+        name = registry.model_name(body, 'chest', number) + '.mdl'
+        return any({name, *prints.FILES} <= {resource['name'] for resource in one.get('resources', [])} for one in handoff['outfits'])
     for number in sorted({number for number, _ in given}):
-        missing = sorted(set(chest_parts[number]['bodies']) - {body for n, body in given if n == number})
+        missing = sorted(body for body in set(chest_parts[number]['bodies']) - {body for n, body in given if n == number} if not showing(body, number))
         if missing:
             failures.append(failure('chests', f'chest {number}', 'a print is given on every body of a part, and these have none: ' + ', '.join(missing)))
     work = Path(tempfile.mkdtemp(prefix='armorkit-print-'))
