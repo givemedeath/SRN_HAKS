@@ -54,7 +54,7 @@ DOOR_TYPE = 58  # the row of doortypes.2da every building's door hook takes: the
 LEVEL_MOST = 0.3  # metres: the thickest a levelled floor marking is left
 WALK_CELLS = 4  # cells to the gap that parts are told apart by (`standing`)
 WALK_GAP = 0.6  # metres of clear ground that part two legs of a model walked under (`standing`): narrower, and no character passes between
-LOW_FOOT = 0.05  # metres: a placeable whose foot is lower than this lies on the ground; one no higher than UNDERFOOT_MOST that is not laid underfoot is told in its report (`blocksLow`)
+LOW_FOOT, SLAB = 0.05, 4.0  # a placeable whose foot is lower than this (metres) lies on the ground, and one at least this many times as far across either way as it is high is a slab: a slab no higher than UNDERFOOT_MOST that is not laid underfoot is told in its report (`blocksLow`)
 UNDERFOOT_MOST = 0.45 # metres: the knee (`tile.KNEE`), the highest a placeable laid underfoot stands, as a part laid underfoot in a group
 # A bed of embers (`ember_beds`): its picture's pixels and lumps, the sides and rings of its mound, the share of its
 # radius the mound rises, and the seed its lumps are scattered from, so a model built again is the same.
@@ -2443,7 +2443,7 @@ def placeable(name, model, maps, folder, crunch, *, height, colour=1024, sign_ti
     `shape`'s. A model lifted clear of a standing character's head gets no block to walk into, and nor does one laid
     `underfoot` (track, a floor marking), which is walked across. One to `walk_under` gets a block for each part of it
     that stands on the ground (`standing`) and the report tells how many, `walkBlocks`; `blocksLow` is the height of one
-    that lies on the ground no higher than the knee and is still a block, for the set to state `underfoot` or leave. `light` is the light
+    that lies on the ground as a slab no higher than the knee and is still a block, for the set to state `underfoot` or leave. `light` is the light
     its row of the placeables table casts ({colour, at}), refused further than LIGHT_NEAR from the model (`light_gap`).
     `fire` is the fires the game draws on it (`fire_lines`), each refused further than LIGHT_NEAR from the model as a
     light is: a fire stated before a turn or at another height would burn in the air. The report's `blankPanels` are
@@ -2471,7 +2471,9 @@ def placeable(name, model, maps, folder, crunch, *, height, colour=1024, sign_ti
     panels = shipped_blank_panels(made, maps, keywords.get('smooth'))
     # A low thing lying on the ground that is not laid underfoot is an obstacle the size of its footprint. The report says so, since a floor
     # marking or a slab wants `underfoot` (the Talismonger ritual circle was packed as a block 2.6 metres across, 2026-12-04).
-    low = not underfoot and not walk_under and float(vertices[:, 2].min()) < LOW_FOOT and float(vertices[:, 2].max()) <= UNDERFOOT_MOST + 1e-6
+    # Only a slab is asked: a crate or a low table as low as that is an obstacle nobody means to walk across.
+    top = float(vertices[:, 2].max()); across = float(min(np.ptp(vertices[:, 0]), np.ptp(vertices[:, 1])))
+    low = not underfoot and not walk_under and float(vertices[:, 2].min()) < LOW_FOOT and top <= UNDERFOOT_MOST + 1e-6 and across >= SLAB * top
     # `lightAt` is the light this conversion measured: `envkit placeables` writes a row no other light (`additions.command_placeables`).
-    return {'blankPanels': panels, 'fires': len(fire or []), **({} if blocks is None else {'walkBlocks': len(blocks)}), **({'blocksLow': round(float(vertices[:, 2].max()), 3)} if low else {}), **measured(name, made, skin(name, maps, folder, crunch, made, colour=colour), sign_tilt),
+    return {'blankPanels': panels, 'fires': len(fire or []), **({} if blocks is None else {'walkBlocks': len(blocks)}), **({'blocksLow': round(top, 3)} if low else {}), **measured(name, made, skin(name, maps, folder, crunch, made, colour=colour), sign_tilt),
             **({} if gap is None else {'lightFromModel': round(gap, 3), 'lightAt': [float(value) for value in light['at']]})}

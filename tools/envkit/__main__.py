@@ -133,6 +133,8 @@ def command_game(args):
         print(json.dumps(report), flush=True)
         for note in convert.blank_notes(name, report['blankPanels']):  # beside the report, which stays the only thing on standard output
             print('note: ' + note, file=sys.stderr, flush=True)
+        if 'blocksLow' in report:
+            print(f'note: {name} is a slab {report["blocksLow"]} metres high and a block to walk round: state "underfoot": true if it is walked across', file=sys.stderr, flush=True)
 
 
 def _ground_colour(pack, texture):

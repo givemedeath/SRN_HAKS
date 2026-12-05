@@ -1041,9 +1041,13 @@ class GhostRidersTests(unittest.TestCase):
                 convert_it(underfoot=True)
             self.assertNotIn('blocksLow', told)  # a thing a metre high is an obstacle and nobody doubts it
             made['vertices'] = vertices * [1.0, 1.0, 0.3]
-            self.assertEqual(convert_it()['blocksLow'], 0.3)  # a low thing on the ground left a block is told (the ritual circle, 2026-12-04)
+            self.assertNotIn('blocksLow', convert_it())  # a crate: a metre wide, no depth to speak of, and no slab
+            slab = np.array([[0, 0, 0], [2, 0, 0], [2, 2, 0.3], [0, 2, 0.3]], float); made['vertices'] = slab
+            self.assertEqual(convert_it()['blocksLow'], 0.3)  # a slab on the ground left a block is told (the ritual circle, 2026-12-04)
+            made['vertices'] = slab * [0.5, 1.0, 1.0]; self.assertNotIn('blocksLow', convert_it())  # a curb: a metre across is under four times its height
+            made['vertices'] = slab
             self.assertNotIn('blocksLow', convert_it(underfoot=True))
-            made['vertices'] = vertices * [1.0, 1.0, 0.3] + [0.0, 0.0, 1.0]
+            made['vertices'] = slab + [0.0, 0.0, 1.0]
             self.assertNotIn('blocksLow', convert_it())  # a low thing hung on a wall lies on no ground
             made['vertices'] = vertices * [1.0, 1.0, 0.3]
             convert_it(underfoot=True)

@@ -337,7 +337,7 @@ Each prop is shown from the front, the back and the side with a figure for scale
 from the converted folder: nothing is in the packs yet. Look for scale against the figure, holes and see-through
 faces, smeared markings, wires and thin members, and what glows by night, from the back as well as the front: a
 lit box that spans the prop's depth lights bright paint on its far side (see the row on lit strips below). A prop
-whose conversion reports `blocksLow` lies on the ground no higher than the knee and is a block all the same: state
+whose conversion notes `blocksLow` is a slab on the ground no higher than the knee and a block all the same: state
 `"underfoot": true` for a floor marking or a slab that is walked across. Correct the game set and convert
 again until they hold.
 
@@ -737,8 +737,13 @@ spacing alone: `envkit onboard layout --set <set file>` writes it again as the k
 - **A floor marking, a slab or a cover cannot be walked across** (the Talismonger ritual circle, 2026-12-04, packed
   as a block 2.6 metres across until a reviewer read its `.pwk`). A placeable is a block the size of its footprint
   unless its set states `"underfoot": true`, which is for what stands no higher than the knee (0.45 m). `envkit
-  game` reports `blocksLow`, its height, for every prop that lies on the ground that low and is not laid underfoot:
-  decide each one when the set is written. Only the `.pwk` changes.
+  game` notes `blocksLow`, its height, for every slab (at least four times as far across either way as it is high)
+  that lies on the ground that low and is not laid underfoot: decide each one when the set is written. Only the
+  `.pwk` changes. What is laid underfoot does not raise the ground: a character crossing it stands on the tile's
+  ground, feet inside the slab; `check props` stands a figure in the middle of one to show it. That is accepted
+  (operator, 2026-12-05, of the sidewalk section and the tunnel hatch: "just let the feet clip through"). A collision
+  file cannot be stood on: with its faces marked as walkable stone, upright or ramped out to the ground, the sidewalk
+  still pushed a figure off (two client runs, 2026-12-05). Ground a character stands on at its own height is a tile's.
 - **A raised floor a character should walk on is closed** (a loading bay, a dock apron). A broad flat floor up to
   0.75 m high is walked at its own height (`tile.DECK`, `DECK_AREA`); a higher one, or one under 9 m², is closed.
   `walk.png` shows which. A floor up to 1.5 m high (`tile.PLATFORM`), a loading platform, is walked on where stairs

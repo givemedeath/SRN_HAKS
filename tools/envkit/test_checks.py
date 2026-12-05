@@ -35,6 +35,8 @@ class CheckTests(unittest.TestCase):
         self.assertEqual((shots[0]['stand'], shots[1]['stand'], shots[2]['stand']), ([13.0, 38.3], [13.0, 41.7], [15.2, 40.0]))
         self.assertEqual((shots[0]['distance'], shots[6]['distance']), (3.5, 6.0))  # the sign hangs three metres up: seen from further off
         self.assertEqual((len(shots), len(people)), (9, 6)); self.assertEqual(people[0]['position'], [14.8, 39.2])
+        laid = {**MODELS, 'ek_crate': {**MODELS['ek_crate'], 'underfoot': True}}  # one walked across has a figure in its middle, feet in it
+        self.assertEqual([one['position'] for one in checks.row_of_props(laid, SIZES, ['ek_crate'])[2]][2:], [[12.5, 40.0]])
         with self.assertRaisesRegex(ValueError, 'No such model'):
             checks.row_of_props(MODELS, SIZES, ['ek_other'])
         with self.assertRaisesRegex(ValueError, 'look at fewer at a time'):
