@@ -15,7 +15,7 @@ import numpy as np
 
 from . import export, headgear, lanyard, registry, texture
 from .registry import require
-from .tailor import (AO_DARK, HEM_WAVE, ROUGH, SEAM_LINE, SHADE, STITCHED, Builder, _band, _ridge, _round, _smooth, _stitches,
+from .tailor import (AO_DARK, ROUGH, SEAM_LINE, SHADE, STITCHED, WEATHER, Builder, weathered, _band, _ridge, _round, _smooth, _stitches,
                      _unit, apron_wave, relief, rounded_box, soiled, texels)
 
 ROLES = ('skirt', 'bib', 'edge', 'strap', 'badge', 'clip', 'ring')
@@ -27,7 +27,7 @@ BIB = (0.105, 0.135, 0.095)  # metres: the bib's half width at its top and at th
 THICK = 0.003
 OFF = 0.006  # metres the canvas lies off what is worn
 FLARE = 0.03  # metres the hem stands further out than the skirt's top
-FOLD = 0.012  # metres its folds stand out at the hem
+FOLD = 0.024  # metres its folds stand out at the hem: canvas hangs in deep, uneven folds
 OVERLAP = 0.010  # metres the bib runs down past the waist, and the skirt up past it, both under the belt
 STRAP = (0.022, 0.003, 0.003)  # metres: the neck strap's width, thickness and how far it lies off what it crosses
 STRAP_FROM = np.radians(52)  # round the neck from the front where it leaves the shoulders for the bib's corners
@@ -36,8 +36,13 @@ BADGE = (0.054, 0.078, 0.0025)  # metres: the permit's card, wide, tall and thic
 BADGE_AT = (-0.055, 0.045)  # metres: its middle across the bib (body left is -x) and its top below the bib's
 CLIP = (0.014, 0.022, 0.005)
 STRIPE = (0.055, 0.024)  # metres: the red stripe's bottom above the hem, and its width
-TEXELS = 512  # the apron's own quarter of the neck part's texture (`headgear.beside_neck`)
+TEXELS = 1024  # the apron is painted at this square, then drawn into the top `APRON_ROWS` of the neck part's texture
+APRON_ROWS = 768  # rows of the 1,024 the apron takes; the neck's skin a 256 square below (`beside`): at a quarter of the
+# texture, and its inside laid out apart from its outside, the apron was drawn blurred (user, 2026-12-05)
+NECK_TEXELS = 256
 DIRTY = 1  # the dirty apron's variant: its number follows the outfit's, its texture soiled at full strength
+WORKED = 0.45  # how soiled the everyday apron is drawn: the reference's apron is stained (user, 2026-12-05)
+HEM_WAVE = 0.016  # metres its hem hangs lower under a fold than between two
 BONES = ('torso_g', 'pelvis_g', 'lthigh_g', 'rthigh_g')
 LEGS_TAKE = 0.97  # of the skirt's hold the thighs take, `LEGS_FROM` below the hip and on down; the pelvis the rest
 LEGS_FROM = 0.30  # of the thigh, from the hip joint toward the knee: within it the thighs take over from the pelvis (sitting, at half
@@ -52,6 +57,9 @@ def _sheet(build, outer, ways, role, edge='edge'):
     inner = outer - THICK * ways
     o = build.add_points(outer.reshape(-1, 3)).reshape(rows, columns)
     i_ = build.add_points(inner.reshape(-1, 3)).reshape(rows, columns)
+    if not hasattr(build, 'twins'):
+        build.twins = []
+    build.twins.append((i_.ravel(), o.ravel()))  # each inside point beside its outside one: they share the texture
     grid = lambda g, flip: [((g[r, c], g[r + 1, c], g[r + 1, c + 1]) if not flip else (g[r, c], g[r + 1, c + 1], g[r + 1, c]))
                             for r in range(rows - 1) for c in range(columns - 1)] + \
                            [((g[r, c], g[r + 1, c + 1], g[r, c + 1]) if not flip else (g[r, c], g[r, c + 1], g[r + 1, c + 1]))
@@ -173,7 +181,8 @@ def made(bones, worn, chest):
     v, f = rounded_box(clip_at, np.array([-1.0, 0.0, 0.0]), np.array([0.0, 0.0, 1.0]), np.array([0.0, 1.0, 0.0]), CLIP, 0.002)
     _wound(build, build.add_points(v)[f], ['clip'] * len(f))
     v, f, role = build.mesh()
-    marks = {'waist': waist, 'centre': centre, 'hem': hem_line, 'top': top, 'bib_top': bib_top, 'bib': (zs, half),
+    inside, outside = (np.concatenate(side) for side in zip(*build.twins))
+    marks = {'twins': (inside, outside), 'waist': waist, 'centre': centre, 'hem': hem_line, 'top': top, 'bib_top': bib_top, 'bib': (zs, half),
              'badge': (top_left, BADGE)}
     return v, f, role, marks
 
@@ -283,6 +292,7 @@ def paint(points, roles, normals, marks, wear=0.5, opened=None, dirt=0.0):
     if opened is not None:
         shade *= 1.0 - AO_DARK * (1.0 - np.clip(opened, 0.0, 1.0))
     shade += wear * (22 * (texture.grain(points, 0.03, seed=151) - 0.5) + 8 * (texture.grain(points, 0.004, seed=153) - 0.5))
+    shade += wear * WEATHER * weathered(points, normals, 241) * (canvas | strap)
     shade -= wear * 26 * np.clip(grime, 0, 1) * (0.5 + texture.grain(points, 0.012, seed=155))
     if dirt:
         down = marks['top'] - z
@@ -318,31 +328,88 @@ def model_text(name, neck, piece, weight):
     return '\n'.join(lines)
 
 
+def laid_out(xatlas, v, f, twins):
+    """(mapping, faces, uvs, inside): the apron laid out with its sheets' insides sharing their outsides' texture: the
+    faces with all three corners inside a sheet are left out of the layout and take the texture coordinates of the
+    outside face beside them, as new points; `inside` flags the laid faces that are such, painted by their twins."""
+    inside_ids, outside_ids = twins
+    twin = np.full(len(v), -1)
+    twin[inside_ids] = outside_ids
+    inner = (twin[f] >= 0).all(axis=1)
+    mapping, laid, uvs, _ = texture.laid_out(xatlas, v, f[~inner], TEXELS)
+    by_corners = {tuple(sorted(row)): k for k, row in enumerate(mapping[laid].tolist())}
+    new_v, new_uv, new_f = [], [], []
+    start = len(mapping)
+    for face in f[inner]:
+        k = by_corners[tuple(sorted(twin[face].tolist()))]
+        corners = []
+        for corner in face:
+            at = laid[k][list(mapping[laid[k]]).index(twin[corner])]
+            new_v.append(corner)
+            new_uv.append(uvs[at])
+            corners.append(start + len(new_v) - 1)
+        new_f.append(corners)
+    mapping = np.concatenate([mapping, np.asarray(new_v, int)])
+    uvs = np.concatenate([uvs, np.asarray(new_uv, float).reshape(-1, 2)])
+    faces = np.concatenate([laid, np.asarray(new_f, int).reshape(-1, 3)])
+    return mapping, faces, uvs, np.arange(len(faces)) >= len(laid)
+
+
+def beside(shade, layer, height_relief, skin):
+    """(apron uv scale, neck uv place, (shades, layers), relief, rough): one 1,024 texture, the apron's maps (painted at
+    `TEXELS` square) drawn into its top `APRON_ROWS` rows, the neck's skin in a `NECK_TEXELS` square below them."""
+    from . import bodyskin
+    side = TEXELS
+    rows = (np.arange(APRON_ROWS) * TEXELS / APRON_ROWS).astype(int)  # the apron's rows, every one of its 1,024 drawn from
+    shades = np.zeros((side, side), int)
+    layers = np.zeros((side, side), int)
+    relief_map = np.tile(np.array([0.5, 0.5, 1.0]), (side, side, 1))
+    rough = np.full((side, side), texture.ROUGHNESS)
+    shades[:APRON_ROWS], layers[:APRON_ROWS], relief_map[:APRON_ROWS] = shade[rows], layer[rows], height_relief[rows]
+    rough[:APRON_ROWS] = ROUGH
+    n = NECK_TEXELS
+    shades[APRON_ROWS:, :n] = np.round(bodyskin.resized(skin['tint'][..., 0].astype(float), n)).astype(int)
+    layers[APRON_ROWS:, :n] = bodyskin.resized(skin['tint'][..., 1], n, 'pick')
+    relief_map[APRON_ROWS:, :n] = bodyskin.resized(skin['relief'], n, 'normal')
+    given = np.asarray(skin['rough'], float)
+    rough[APRON_ROWS:, :n] = given if given.ndim == 0 else bodyskin.resized(given, n)
+    for target in (shades, layers):  # the strip beside the neck's square repeats its edge, so no seam bleeds black
+        target[APRON_ROWS:, n:] = target[APRON_ROWS:, n - 1:n]
+    neck_uv = np.asarray(skin['uv'], float) * np.array([n / side, n / side]) + np.array([0.0, APRON_ROWS / side])
+    return np.array([1.0, APRON_ROWS / side]), neck_uv, (shades, layers), relief_map, rough
+
+
 def write(xatlas, ascii_dir, resources, body, number, v, f, roles, marks, bones, neck_skin, wear=0.5, ao=None, dirt=0.0):
     """Lay out, paint and write the apron's neck part (`number`): returns (name, triangles). The neck's skin and the
-    apron share one texture, the apron in its first quarter (`headgear.beside_neck`)."""
+    apron share one texture (`beside`); each sheet's inside shares its outside's texture (`laid_out`)."""
     normals = normals_of(v, f, roles)
-    mapping, laid, uvs, _ = texture.laid_out(xatlas, v, f, TEXELS)
+    mapping, laid, uvs, inside = laid_out(xatlas, v, f, marks['twins'])
     side = TEXELS
-    span = texture.texel_span(v[mapping], laid, uvs, side)
-    covered, points, owner, opened = texels(v[mapping], laid, uvs, side, (np.ones(len(v)) if ao is None else ao)[mapping])
-    face_normals = _unit(np.cross(*(v[mapping][laid[:, k]] - v[mapping][laid[:, 0]] for k in (1, 2))))
-    shade, layer, height = paint(points.reshape(-1, 3), roles[np.maximum(owner, 0)].reshape(-1), face_normals[np.maximum(owner, 0)].reshape(-1, 3),
+    span = texture.texel_span(v[mapping], laid[~inside], uvs, side)
+    covered, points, owner, opened = texels(v[mapping], laid[~inside], uvs, side, (np.ones(len(v)) if ao is None else ao)[mapping])
+    face_normals = _unit(np.cross(*(v[mapping][laid[~inside][:, k]] - v[mapping][laid[~inside][:, 0]] for k in (1, 2))))
+    face_roles = roles_of(f, roles, mapping, laid[~inside])
+    shade, layer, height = paint(points.reshape(-1, 3), face_roles[np.maximum(owner, 0)].reshape(-1), face_normals[np.maximum(owner, 0)].reshape(-1, 3),
                                  marks, wear, opened.reshape(-1), dirt)
     shade, layer, height = (np.asarray(a).reshape(side, side) for a in (shade, layer, height))
     _, shade, layer = texture.spread(covered, shade, layer, passes=None)
-    piece = {'rgb': np.zeros((side, side)), 'relief': relief(height, covered, span), 'uv': uvs}
-    piece_uv, neck_uv, tinted, image, rough = headgear.beside_neck(piece, (np.round(shade).astype(int), layer), neck_skin)
+    scale, neck_uv, tinted, image, rough = beside(np.round(shade).astype(int), layer, relief(height, covered, span), neck_skin)
     name = registry.model_name(body, 'neck', number)
     neck_bone = np.asarray(bones['neck_g'], float)
     require(np.linalg.det(neck_bone[:3, :3]) > 0, name + ': a mirrored bone would turn the part inside out')
     to_part = lambda p, ways: (export.to_bone(p, neck_bone), export.to_bone(ways, neck_bone, direction=True))
     neck_v, neck_n = to_part(neck_skin['v'], neck_skin['n'])
     piece_v, piece_n = to_part(v[mapping], normals[mapping])
-    text = model_text(name, (neck_v, neck_skin['f'], neck_uv, neck_n), (piece_v, laid, piece_uv, _unit(piece_n)), weights(v[mapping], bones))
+    text = model_text(name, (neck_v, neck_skin['f'], neck_uv, neck_n), (piece_v, laid, uvs * scale, _unit(piece_n)), weights(v[mapping], bones))
     (Path(ascii_dir) / (name + '.mdl')).write_text(text, encoding='cp1252', newline='\n')
     (Path(ascii_dir) / (name + '.plt')).write_bytes(export.tint(*tinted))
     shutil.copyfile(Path(ascii_dir) / (name + '.plt'), Path(resources) / (name + '.plt'))
     shutil.copyfile(Path(ascii_dir) / (name + '.mdl'), Path(resources) / (name + '.mdl'))
     texture.write_relief(resources, name, image, rough=rough)
     return name, int(len(f))
+
+
+def roles_of(f, roles, mapping, laid):
+    """The role of each laid face: that of the face of `f` it was laid from (the same corners)."""
+    by_corners = {tuple(sorted(row)): k for k, row in enumerate(np.asarray(f).tolist())}
+    return np.array([roles[by_corners[tuple(sorted(row))]] for row in mapping[laid].tolist()], int)

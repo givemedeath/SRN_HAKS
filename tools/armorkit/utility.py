@@ -10,7 +10,7 @@ snaps in the first metal, the buckle and the pack's clip in the second."""
 import numpy as np
 
 from . import export, texture
-from .tailor import (AO_DARK, FLAP, FLAP_BEVEL, PACK, PACK_AT, PACK_BEVEL, ROUGH, SEAM_LINE, SHADE, STITCHED, STRAP, STRAP_OFF, Builder,
+from .tailor import (WEATHER, weathered, AO_DARK, FLAP, FLAP_BEVEL, PACK, PACK_AT, PACK_BEVEL, ROUGH, SEAM_LINE, SHADE, STITCHED, STRAP, STRAP_OFF, Builder,
                      _band, _box_edge, _box_local, _round, _smooth, _stitches, _unit, relief, rounded_box, texels)
 from .registry import require
 
@@ -190,6 +190,15 @@ def paint(points, roles, normals, marks, wear=0.5, opened=None):
     if opened is not None:
         shade *= 1.0 - AO_DARK * (1.0 - np.clip(opened, 0.0, 1.0))
     shade += wear * (18 * (texture.grain(points, 0.03, seed=171) - 0.5) + 6 * (texture.grain(points, 0.004, seed=173) - 0.5))
+    leather = role('strap') | role('reader') | role('holder') | role('pack')
+    shade += wear * WEATHER * weathered(points, normals, 251, fade=6.0) * (leather | towel)
+    # the towel: wiped hands and spills, darker toward its end
+    shade -= wear * WEATHER * towel * (18 * _smooth(0.58, 0.68, texture.grain(points, 0.02, seed=253)) + 10 * _smooth(0.0, length, down))
+    # the leather: rubbed lighter along its edges and scratched
+    rubbed = np.max(np.abs(normals @ np.stack([np.array([1.0, 0, 0]), np.array([0, 1.0, 0]), np.array([0, 0, 1.0])]).T), axis=1) < 0.80
+    shade += wear * WEATHER * 10 * leather * rubbed
+    scratch = leather & (_smooth(0.72, 0.76, texture.grain(points * np.array([1.0, 1.0, 6.0]), 0.004, seed=255)) > 0)
+    shade += wear * WEATHER * 12 * scratch
     return np.clip(np.round(shade), texture.SHADES[0], texture.SHADES[1]).astype(int), layer, height
 
 

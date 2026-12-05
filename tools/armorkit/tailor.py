@@ -973,11 +973,34 @@ def paint(token, points, roles, normals, marks, wear=0.5, hem=None, opened=None)
     # wear: a slight mottle, grime where it gathers, as the brief's `wear` has it
     mottle = texture.grain(points, 0.03, seed=7) - 0.5
     fine = texture.grain(points, 0.004, seed=11) - 0.5
-    shade += wear * (20 * mottle + 8 * fine)
+    shade += wear * (20 * mottle + 8 * fine) + wear * WEATHER * weathered(points, normals, 201)
     shade -= wear * 26 * np.clip(grime, 0, 1) * (0.5 + texture.grain(points, 0.012, seed=37))
     layer = np.where(snap, export.LAYERS['metal1'], np.where(trim, export.LAYERS['leather1'], np.where(stripe, export.LAYERS['cloth2'], export.LAYERS['cloth1'])))
     layer = np.where(hooded, export.LAYERS['leather2'], layer)
     return np.clip(np.round(shade), texture.SHADES[0], texture.SHADES[1]).astype(int), layer, height
+
+
+WEATHER = 2.0  # how strongly `weathered` draws a part at the brief's `wear` 0.5: once was too clean beside the reference (user, 2026-12-05)
+
+
+def weathered(points, normals, seed, fade=14.0, blotch=14.0, spots=12.0):
+    """How much lighter (above zero) or darker each texel of a worn garment is drawn: broad uneven fading and the
+    patches between, the sun's bleaching on what faces up, grime gathered in ragged blotches and a scatter of small
+    stains. Scaled by the caller by `wear` and `WEATHER`."""
+    points, normals = np.asarray(points, float), np.asarray(normals, float)
+    shift = 24.0 * (texture.grain(points, 0.08, seed=seed) - 0.5) + 12.0 * (texture.grain(points, 0.022, seed=seed + 1) - 0.5)
+    shift += fade * np.clip(normals[:, 2], 0.0, 1.0)
+    ragged = 0.6 + 0.8 * texture.grain(points, 0.005, seed=seed + 3)
+    shift -= blotch * _smooth(0.66, 0.80, texture.grain(points, 0.045, seed=seed + 2)) * ragged
+    shift -= spots * _smooth(0.78, 0.84, texture.grain(points, 0.009, seed=seed + 4))
+    return shift
+
+
+def dusted(points, ground, seed, reach=0.40, strength=26.0):
+    """How much lighter each texel is drawn for the street's dust: thickest at the ground, gone `reach` metres above
+    it, settled unevenly."""
+    up = np.asarray(points, float)[:, 2] - ground
+    return strength * (1.0 - _smooth(0.0, reach, up)) ** 1.5 * (0.4 + 1.2 * texture.grain(points, 0.012, seed=seed))
 
 
 def relief(height, covered, span, strength=RELIEF):
@@ -1503,6 +1526,12 @@ def paint_trousers(token, points, roles, normals, marks, legs, wear=0.5, opened=
     if opened is not None:
         shade *= 1.0 - AO_DARK * (1.0 - np.clip(opened, 0.0, 1.0))
     shade += wear * (20 * (texture.grain(points, 0.03, seed=75) - 0.5) + 8 * (texture.grain(points, 0.004, seed=77) - 0.5))
+    shade += wear * WEATHER * weathered(points, normals, 211)
+    if token != 'pelvis':
+        leg = legs[token[-1]]
+        shade += wear * WEATHER * dusted(points, leg['ground'], 213)
+        kneel = 1 - _smooth(0.03, 0.08, np.linalg.norm((points - leg['knee'] - np.array([0.0, 0.06, 0.0])) * np.array([1.0, 1.0, 0.7]), axis=1))
+        shade += wear * WEATHER * 14 * front * kneel * texture.grain(points, 0.01, seed=215)  # dust ground into the knees
     shade -= wear * 26 * np.clip(grime, 0, 1) * (0.5 + texture.grain(points, 0.012, seed=79))
     shade = np.where(rivet, np.where(texture.grain(points, 0.002, seed=80) > 0.5, 200, 176), shade)
     layer = np.where(rivet, export.LAYERS['metal1'], np.where(canvas, export.LAYERS['leather1'], np.where(lining, export.LAYERS['cloth1'], export.LAYERS['cloth2'])))
@@ -1568,6 +1597,9 @@ def paint_shoe(token, points, roles, normals, marks, legs, wear=0.5, opened=None
     if opened is not None:
         shade *= 1.0 - AO_DARK * (1.0 - np.clip(opened, 0.0, 1.0))
     shade += wear * 14 * (texture.grain(points, 0.02, seed=89) - 0.5)
+    shade += wear * WEATHER * (0.7 * weathered(points, normals, 221, fade=8.0) + dusted(points, ground, 223, reach=0.12, strength=34.0))
+    scuffs = upper & (_smooth(0.70, 0.76, texture.grain(points * np.array([1.0, 1.0, 3.0]), 0.006, seed=225)) > 0)
+    shade += wear * WEATHER * 16 * scuffs * (along > toe - 0.07)
     return np.clip(np.round(shade), texture.SHADES[0], texture.SHADES[1]).astype(int), layer, height
 
 
@@ -1646,7 +1678,7 @@ def run(output, body_pack, body_textures, number, xatlas, *, body='pmh0', game=N
     laid['belt'] = utility.laid(xatlas, belt_v, belt_f, belt_roles, belt_marks, wear, belt_ao)
     names = {token: write_part(ascii_dir, written, body, token, number, laid[token], bones) for token in laid}
     names['neck'], apron_triangles = bib.write(xatlas, ascii_dir, written, body, number, apron_v, apron_f, apron_roles, apron_marks, bones,
-                                               own('neck'), wear, apron_ao)
+                                               own('neck'), wear, apron_ao, dirt=bib.WORKED)
     # the dirty apron: the same piece in its own neck number, its texture soiled
     dirty_name, _ = bib.write(xatlas, ascii_dir, written, body, number + bib.DIRTY, apron_v, apron_f, apron_roles, apron_marks, bones,
                               own('neck'), wear, apron_ao, dirt=1.0)
