@@ -185,13 +185,15 @@ A simple prop can be made on the shared ComfyUI instead of through Meshy: no cre
 coarser painting (labels, bottles and screens come out better from Meshy).
 
 ```
-envkit local --set tools/envkit/sets/<sheet>.json --references <root>/references/<run> --bindings <root>/references/bindings.json
+envkit local --set tools/envkit/sets/<sheet>.json --references <root>/references/selected --bindings <root>/references/bindings.json
              --output <root>/local --prefix <sheet's two letters>- --attempt l1 --asset <name>[:triangles] [--asset ...] [--fine] [--keep-going]
 ```
 
 Each prop becomes `<root>/local/<prefix><name>-<attempt>` (`model.glb`, its maps and a record beside it), a folder a game
 set reads by `"source": "local/<prefix><name>-<attempt>"`. The references folder holds one picture of each prop
-(`<name>-s<seed>-b0.png` as `envkit reference` leaves it); two seeds of one prop there are refused. A prop whose
+(`<name>-s<seed>-b0.png` as `envkit reference` leaves it), so it is `selected`, where the chosen ones were copied, and
+not the run folder, which holds each prop's sheet crop `<name>.png` beside its references; two pictures of one prop
+there are refused. A prop whose
 folder is there is kept, so a run that stopped is taken up by the same command, and a new attempt takes a new
 `--attempt`: a kept prop's line says where it was made otherwise than is asked now (`differs`: count, grid or seed). A prop is cut to 3,000 triangles unless it names its own count; `--fine` remeshes on the fine grid for
 props whose small parts matter and wants 12,000 or more. A prop the set states the `same` as another's is refused
