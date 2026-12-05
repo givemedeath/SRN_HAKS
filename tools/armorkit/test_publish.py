@@ -1101,6 +1101,16 @@ class PrintTests(Workspace):
         # the same again has nothing to publish; the next publication stands on it
         with self.assertRaisesRegex(ValueError, 'nothing to publish'):
             publish.reprint([], **{**options, 'records': []})
+        # two chests given again alone (moved, then given the print): the others show it already
+        again = [printed(self.root / 'again' / body, body, publish.sha(pack / (registry.model_name(body, 'chest', NUMBER) + '.mdl'))) for body in ('pfh0', 'pfh2')]
+        for folder in again:
+            (folder / 'resources' / f'{folder.name}_chest6020.mdl').write_bytes(bytes(4) + b'moved and printed')
+        report = publish.reprint(again, reason='moved onto the midline', **options)
+        self.assertTrue(report['written'], report['failures'])
+        self.assertEqual(report['models'], ['pfh0_chest6020.mdl', 'pfh2_chest6020.mdl'])
+        handoff = json.loads(handoff_file.read_text(encoding='utf-8'))
+        reasons = {one['body']: [entry['reason'] for entry in one.get('rebuilt', [])] for one in handoff['outfits']}
+        self.assertEqual((reasons['pfh0'], reasons['pmh0']), (['a T-shirt print on every chest', 'moved onto the midline'], ['a T-shirt print on every chest']))
         more = self.root / 'more.json'
         hands = part(slot='hand', number=6030, set='siteguard', group='corpsec', genderedCut=False, tiers={'wrist': 2})
         more.write_text(json.dumps(document({**CHEST, 'print': True}, PELVIS, SHIN, hands)), encoding='utf-8')
@@ -1140,6 +1150,14 @@ class PrintTests(Workspace):
         # the same art in other colours stands where the badges were fitted; art at a corner does not
         self.assertEqual(publish.reprint([], dry_run=True, write=writer((8, 8), colour=0.2), repo=self.repo)['failures'], [])
         report = publish.reprint([], dry_run=True, write=writer((8, 8), (0, 0)), repo=self.repo)
+        self.assertEqual([(one['gate'], one['model']) for one in report['failures']], [('cells', f'chest {NUMBER}')])
+        # nor do two bodies given again alone under it: the others' badges were fitted to the old strip
+        grown_strip = self.root / 'grown'
+        grown_strip.mkdir()
+        writer((8, 8), (0, 0))(grown_strip)
+        alone = [printed(self.root / 'alone' / body, body, publish.sha(pack / (registry.model_name(body, 'chest', NUMBER) + '.mdl')),
+                         strip=(grown_strip / (prints.STRIP + '.tga')).read_bytes()) for body in ('pfh0', 'pfh2')]
+        report = publish.reprint(alone, reason='alone', dry_run=True, write=writer((8, 8), (0, 0)), **options)
         self.assertEqual([(one['gate'], one['model']) for one in report['failures']], [('cells', f'chest {NUMBER}')])
         # given the print again, each outfit keeps one record of what gave it, the earlier one under `rebuilt`
         again = [printed(self.root / 'again' / body, body, publish.sha(pack / (registry.model_name(body, 'chest', NUMBER) + '.mdl')),

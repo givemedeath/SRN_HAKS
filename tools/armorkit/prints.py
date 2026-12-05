@@ -357,11 +357,24 @@ def soup(blob, name, skip=()):
     return rows[np.lexsort(np.round(rows, 5).T[::-1])]
 
 
-def run(output, body_pack, number, *, body='pmh0', pack='srn_parts', game=None, resources=()):
+def _outfit(name):
+    """The handoff's outfit entry that holds chest model `name`."""
+    import json
+    handoff = json.loads((Path(__file__).resolve().parents[2] / 'docs' / 'armorkit' / 'parts-handoff.json').read_text(encoding='utf-8'))
+    outfit = next((one for one in handoff['outfits'] if any(resource['name'] == name + '.mdl' for resource in one['resources'])), None)
+    require(outfit is not None, f'{name}: the handoff records no outfit with this chest')
+    return outfit
+
+
+def run(output, body_pack, number, *, body='pmh0', pack='srn_parts', game=None, resources=(), recentre=False):
     """Give the published chest `number` of `body` in `pack` the print's badge (`place`), write and gate it: the
     record, also written as `<output>/bake.json`. The chest is read back from its compiled model and compiled
     again with the badge as its last node; nothing else of it changes, and the gate `kept` holds every triangle
-    of it to the published one. Needs `game`: the published model is compiled."""
+    of it to the published one. Needs `game`: the published model is compiled.
+
+    With `recentre`, the chest is first moved sideways until it is symmetric about the body's midline
+    (`recentre.Shift`), its own gates (`recentre.gates`) join the print's, the record holds the move as
+    `recentre`, and `kept` holds every triangle to the published one moved (`recentre.kept`)."""
     import json
 
     from . import export, measure
@@ -371,19 +384,33 @@ def run(output, body_pack, number, *, body='pmh0', pack='srn_parts', game=None, 
     require(published.is_file(), f'{published} is no published chest')
     bones = measure.rig((Path(body_pack) / (body + '.mdl')).read_bytes())
     vertices, faces = measure.mesh(published.read_bytes(), name, bones['torso_g'])
-    (points, badge_faces, uvs), report = place(vertices, faces, bones)
     bone = np.asarray(bones['torso_g'], float)
+    # a chest that shows the print already is given it afresh: its old badge goes (`measure.mesh` never read it)
+    text, shift, shift_failures = without_badge(export.decompiled(published, game=game), name), None, []
+    if recentre:
+        from . import recentre as recentring
+        from . import seams
+        parts = measure.body(body_pack, body)[1]
+        shift = recentring.Shift(bones, parts, body, _outfit(name)['tier'])
+        shift.fit(vertices, faces)
+        text = recentring.shifted_text(text, name, shift, bone)
+        before, vertices = np.asarray(vertices, float), shift(vertices)
+        contract = seams.load_contract()
+        held = contract['joints']['neck']['bodies'].get(body)
+        neck = (*seams.plane(bones, 'neck', 'c'), held['bend'][contract['designBend']] if held else None, {**seams.ENDS, **contract.get('ends', {})})
+        shift_report, shift_failures = recentring.gates(shift, before, vertices, faces, parts, neck=neck)
+        shift_failures = [f'{name}: recentred: {reason}' for reason in shift_failures]
+    (points, badge_faces, uvs), report = place(vertices, faces, bones)
     local = export.to_bone(points, bone)
     normals = export.to_bone(export.vertex_normals(points, badge_faces), bone, direction=True)
-    # a chest that shows the print already is given it afresh: its old badge goes (`measure.mesh` never read it)
-    text = with_badge(without_badge(export.decompiled(published, game=game), name), name, node_text(name, local, badge_faces, uvs, normals))
+    text = with_badge(text, name, node_text(name, local, badge_faces, uvs, normals))
     ascii_dir, written = Path(output) / 'ascii', Path(output) / 'resources'
     for made in (ascii_dir, written):
         made.mkdir(parents=True, exist_ok=True)
     (ascii_dir / (name + '.mdl')).write_text(text, encoding='cp1252', newline='\n')
     write(written)
     compiled = export.compile_models([ascii_dir / (name + '.mdl')], written, game=game, resources=[pack, *resources])
-    failures = [f'{name}: the print: {reason}' for reason in logo.reads_right(points, badge_faces, uvs, OUTWARD, UP)]
+    failures = shift_failures + [f'{name}: the print: {reason}' for reason in logo.reads_right(points, badge_faces, uvs, OUTWARD, UP)]
     failures += [f'{name}: {reason}' for reason in logo.node_failures(text, name + 'p', MATERIAL, STRIP)]
     if report['missed']:
         failures.append(f'{name}: {report["missed"]} of the print\'s samples find no chest in front of them: it runs off the chest')
@@ -397,6 +424,10 @@ def run(output, body_pack, number, *, body='pmh0', pack='srn_parts', game=None, 
     again = soup(blob, name, skip=(name + 'p',))
     if kept.shape != again.shape:
         failures.append(f'{name}: compiled again, the chest is not the published one: {len(again)} triangles against {len(kept)}')
+    elif shift is not None:  # each triangle where the move put it, matched to its nearest
+        off = recentring.kept(kept, again, shift, bone)
+        if off > recentring.KEPT:
+            failures.append(f'{name}: compiled again, the chest is not the published one moved: a triangle lies {off:.6f} from it')
     elif len(kept) and float(np.abs(kept - again).max()) > 1e-5:
         failures.append(f'{name}: compiled again, the chest is not the published one: a corner moved by up to {float(np.abs(kept - again).max()):.6f}')
     if len(soup(blob, name)) - len(again) != len(badge_faces):
@@ -408,12 +439,12 @@ def run(output, body_pack, number, *, body='pmh0', pack='srn_parts', game=None, 
             failures.append(f'{name}: as compiled, the chest comes {through * 1000:.2f} mm through the print')
         if off > OFF + THROUGH:
             failures.append(f'{name}: as compiled, the print stands {off * 100:.2f} cm off the chest where a print shows, more than {OFF * 100:.0f} cm')
-    handoff = json.loads((Path(__file__).resolve().parents[2] / 'docs' / 'armorkit' / 'parts-handoff.json').read_text(encoding='utf-8'))
-    outfit = next((one for one in handoff['outfits'] if any(resource['name'] == name + '.mdl' for resource in one['resources'])), None)
-    require(outfit is not None, f'{name}: the handoff records no outfit with this chest')
+    outfit = _outfit(name)
     made = {'model': outfit['model'], 'body': body, 'number': number, 'tier': outfit['tier'], 'models': {'chest': name}, 'print': record(), 'compiled': len(compiled),
             'over': {'pack': Path(pack).name, 'sha256': hashlib.sha256(published.read_bytes()).hexdigest()},
             'gates': {'passed': not failures, 'failures': failures, 'triangles': int(len(badge_faces)), 'fit': report}}
+    if shift is not None:
+        made['recentre'] = {**shift.report, 'gates': shift_report}
     (Path(output) / 'bake.json').write_text(json.dumps(made, indent=1) + '\n', encoding='utf-8', newline='\n')
     return made
 
