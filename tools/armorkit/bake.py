@@ -66,6 +66,7 @@ ON_PLANE = 1e-4  # metres: a point this near a joint's plane lies on it, whereve
 OPEN_LEAST = 0.01  # metres: a part is open on a plane when this much edge or more lies there on one face only. Less is a
 # slit where a closing along another cut meets the plane: 6 mm of the chest of Facility Security female at the waist, under its hem
 DOME_SLACK = 0.001  # metres: a dome may stand this much farther past its rim than the contract's `domeMost`
+CENTRED = 0.015  # metres: the most a chest's vest may lie off the torso bone across (`centred`)
 HIDDEN_STEP = 0.003  # a surface is sampled this densely to tell how far a point stands outside it
 HIDDEN_NEAR = 0.05  # and only within this of the points measured
 HINGES = {'elbow': 1.0, 'knee': -1.0}  # the way along body +Y a hinge's under part swings (`hidden`): a forearm forward, a shin back
@@ -507,6 +508,24 @@ def through(parts, bones):
         hidden = len(behind)
         if hidden:
             failures.append(f'{name}: {hidden} points of the body\'s own skin beside it are covered only by faces turned in, which the client does not draw')
+    return report, failures
+
+
+def centred(parts, bones, own):
+    """(report, failures): how far the chest's vest lies off the torso bone across (`recentre.off_middle`, its half
+    bands' mirror centres from a quarter to two thirds of the way from the waist to the neck), on the body whose own
+    parts are `own`; more than `CENTRED` fails. None for an outfit with no chest. The Human female's Facility Security
+    chest was posed with the median of every generated vertex on the spine, and her vest sat 2 to 3 cm off the
+    midline on all ten female bodies; nothing failed, and the user saw the print off the vest's middle in the client
+    (2026-12-04). A design drawn off the middle on purpose (a sash, a holster on the chest) would fail here too."""
+    if 'chest' not in parts or 'chest' not in own:
+        return None
+    from . import recentre
+    v, f = _outfit(parts['chest'], pads=True)[:2]
+    off, found = recentre.off_middle(v, f, bones, own['chest'])
+    report = {'off': None if np.isnan(off) else round(off, 4),
+              'halves': {f'{band:.2f}': [None if np.isnan(value) else round(value, 4) for value in pair] for band, pair in found.items()}}
+    failures = [] if not abs(off) > CENTRED else [f'chest: its vest lies {off * 100:+.1f} cm across from the torso bone, more than {CENTRED * 100:.1f} cm off the midline']
     return report, failures
 
 
@@ -1702,7 +1721,7 @@ def write(folder, parts, tinted, bones, body, number):
     return models
 
 
-def gates(parts, models, resources, packs=(), whole=None, joined=None, covered=None, skin=None, faced=None):
+def gates(parts, models, resources, packs=(), whole=None, joined=None, covered=None, skin=None, faced=None, middle=None):
     """The automatic gates of docs/armorkit/plan.md that can be checked on one written outfit: a report.
 
     Budgets: the triangles of each part, the chest's own and the whole outfit's, and the texels a side of
@@ -1717,7 +1736,7 @@ def gates(parts, models, resources, packs=(), whole=None, joined=None, covered=N
     rings of, that gate stays under `notBuilt`. So it is with `covered`, what `hidden` found, as `hidden`.
     With `skin`, what `through` found, the body's skin standing out through the outfit beside it fails too,
     and the report holds it as `through`; with `faced`, what `facing` found, a part with faces the client
-    shows a hole at, as `facing`."""
+    shows a hole at, as `facing`; with `middle`, what `centred` found, a chest off the midline, as `centred`."""
     resources, failures = Path(resources), []
     faces = {name: int(len(part['f'])) for name, part in parts.items()}
     for name, number in faces.items():
@@ -1755,12 +1774,14 @@ def gates(parts, models, resources, packs=(), whole=None, joined=None, covered=N
         failures += skin[1]
     if faced is not None:
         failures += faced[1]
+    if middle is not None:
+        failures += middle[1]
     checked = {WHOLE: whole is not None, SEAM: joined is not None, HIDDEN: covered is not None}
     return {'passed': not failures, 'failures': failures, 'triangles': {**faces, 'outfit': sum(faces.values())},
             'texels': {name: int(len(part['rgb'])) for name, part in parts.items()},
             **({} if whole is None else {'surface': whole}), **({} if joined is None else {'seams': joined[0]}),
             **({} if covered is None else {'hidden': covered[0]}), **({} if skin is None else {'through': skin[0]}),
-            **({} if faced is None else {'facing': faced[0]}), 'notBuilt': [gate for gate in NOT_BUILT if not checked.get(gate)]}
+            **({} if faced is None else {'facing': faced[0]}), **({} if middle is None else {'centred': middle[0]}), 'notBuilt': [gate for gate in NOT_BUILT if not checked.get(gate)]}
 
 
 def run(document, output, body_pack, number, *, mesh=None, colours=None, raw=None, xatlas=None, kept=None, body='pmh0', tier=2,
@@ -1833,7 +1854,7 @@ def run(document, output, body_pack, number, *, mesh=None, colours=None, raw=Non
     covered = hidden(parts, bones, body, skin=own, left=left_to_body(document))
     record = {'model': document['model'], 'body': body, 'tier': tier, **({'asDrawn': sorted(drawn)} if drawn else {}), 'number': number, 'models': models, **record,
               'gates': gates(parts, models, Path(output) / 'resources', packs, whole, ends(parts, bones, body, tier, drawn=drawn), covered, through(parts, bones),
-                             facing(parts, bones))}
+                             facing(parts, bones), centred(parts, bones, own))}
     mark('gates')
     if game is not None:
         compiled = export.compile_models(sorted(Path(output) / 'ascii' / (model + '.mdl') for model in models.values()),
