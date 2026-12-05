@@ -745,7 +745,9 @@ spacing alone: `envkit onboard layout --set <set file>` writes it again as the k
   that lies on the ground that low and whose set says nothing: decide each one when the set is written, `true` for
   what is walked across and `false` for a slab that is meant to block (a dais, a plinth). `envkit placeables`
   refuses to register one whose set still says nothing, the note being easy to miss in a long run, and one whose
-  set and conversion differ on `underfoot`: convert it again after stating it, since the `.pwk` is the conversion's. Only the
+  set and conversion differ on `underfoot`: convert it again after stating it, since the `.pwk` is the conversion's.
+  The same goes for anything else a set says of converting a model (`walkUnder`, `fire`, `height`, `lit`): `envkit
+  game` records the entry it converted and `envkit placeables` refuses one changed since. Only the
   `.pwk` changes. What is laid underfoot does not raise the ground: a character crossing it stands on the tile's
   ground, feet inside the slab; `check props` stands a figure in the middle of one to show it. That is accepted
   (operator, 2026-12-05, of the sidewalk section and the tunnel hatch: "just let the feet clip through"). A collision

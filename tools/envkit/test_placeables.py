@@ -153,6 +153,14 @@ class CommandTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, r'Convert these again \(envkit game\).*differ on whether they are laid underfoot: ek_a'):
                 run()
             (built / 'report.json').write_text(json.dumps({'lightAt': [0.0, 0.5, 2.0], 'underfoot': True}), encoding='utf-8'); run()
+            # All a set says of converting a model is held so, where the conversion recorded it (`convert.stated`).
+            laid = {'source': 'models/a', 'height': 1.0, 'underfoot': True}
+            (built / 'report.json').write_text(json.dumps({'lightAt': [0.0, 0.5, 2.0], 'underfoot': True, 'set': convert.stated({**laid, 'placeable': lamp})}), encoding='utf-8'); run()
+            self.assertEqual(convert.stated(laid), convert.stated({**laid, 'placeable': {'label': 'Other', 'sound': 17}}))  # its row's label and sound are no part of it
+            (built / 'report.json').write_text(json.dumps({'lightAt': [0.0, 0.5, 2.0], 'underfoot': True, 'set': convert.stated({**laid, 'height': 1.2})}), encoding='utf-8')
+            with self.assertRaisesRegex(ValueError, 'their game set entry has changed since they were converted: ek_a'):
+                run()
+            (built / 'report.json').write_text(json.dumps({'lightAt': [0.0, 0.5, 2.0], 'underfoot': True}), encoding='utf-8')
             set_as()  # and the other way: built to be walked across, its set no longer saying so
             with self.assertRaisesRegex(ValueError, 'differ on whether they are laid underfoot: ek_a'):
                 run()

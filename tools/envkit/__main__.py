@@ -129,6 +129,7 @@ def command_game(args):
                                        lift=model.get('lift', 0.0), light=(model.get('placeable') or {}).get('light'), fire=model.get('fire'),
                                        underfoot=model.get('underfoot', False), walk_under=model.get('walkUnder', False), **_retouching(model))
             report['compiled'] = {path.name: path.stat().st_size for path in convert.compile_placeable(folder / 'source' / f'{name}.mdl', folder / 'compiled')}
+            report['set'] = convert.stated(model)  # what was converted: `envkit placeables` refuses a set entry changed since
             (folder / 'report.json').write_text(json.dumps(report, indent=1) + '\n', encoding='utf-8')
         print(json.dumps(report), flush=True)
         for note in convert.blank_notes(name, report['blankPanels']):  # beside the report, which stays the only thing on standard output

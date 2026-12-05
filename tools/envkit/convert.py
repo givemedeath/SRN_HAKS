@@ -2438,6 +2438,14 @@ def measured(name, made, files, sign_tilt=None):
             'size': [round(float(v), 3) for v in vertices.max(0) - vertices.min(0)], 'textures': {f.name: f.stat().st_size for f in files}}
 
 
+def stated(model):
+    """A digest of what a game set says of converting a model: all of its entry but `placeable`, which is its row's
+    (its light is held apart, `lightAt`). `envkit game` leaves it in the report and `envkit placeables` refuses a
+    model whose entry has changed since, whose files would be another conversion's than the set describes."""
+    import hashlib, json
+    return hashlib.sha256(json.dumps({key: value for key, value in model.items() if key != 'placeable'}, sort_keys=True, default=str).encode('utf-8')).hexdigest()[:16]
+
+
 def placeable(name, model, maps, folder, crunch, *, height, colour=1024, sign_tilt=None, light=None, fire=None, underfoot=False, walk_under=False, **keywords):
     """Write `name`.mdl (ASCII), .mtr, .pwk and the DDS maps into `folder`; returns what was measured. The keywords are
     `shape`'s. A model lifted clear of a standing character's head gets no block to walk into, and nor does one laid

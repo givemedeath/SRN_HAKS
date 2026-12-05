@@ -145,6 +145,10 @@ def command_placeables(args):
     # `underfoot` stated after converting would register the block it was to do away with.
     stale = [name for name in chosen if bool(told(name).get('underfoot')) != bool(models[name].get('underfoot'))]
     require(not stale, 'Convert these again (envkit game): their set and their conversion differ on whether they are laid underfoot: ' + ', '.join(stale))
+    # The same holds of all a set says of converting a model (`walkUnder`, `fire`, `height`, `lit`, ...): a conversion that
+    # recorded its entry (`convert.stated`; older ones did not) is held to it.
+    changed = [name for name in chosen if 'set' in told(name) and told(name)['set'] != convert.stated(models[name])]
+    require(not changed, 'Convert these again (envkit game): their game set entry has changed since they were converted: ' + ', '.join(changed))
     slabs = [name for name in chosen if 'blocksLow' in told(name) and 'underfoot' not in models[name]]
     require(not slabs, 'These are slabs on the ground no higher than the knee and blocks to walk round: state "underfoot": true in the game set for one that is '
             'walked across (and convert it again) or false for one that is meant to block: ' + ', '.join(slabs))
