@@ -774,6 +774,27 @@ class DrawnPieceTests(Workspace):
         self.assertFalse(found['drawn'])
         self.assertIn(('pmh0_shol1000', 'the bake holds no pmh0_shol1000.mtr'), found['wrong'])
 
+    def test_a_drawn_neck_part_ships_its_ascii_skin_and_its_material_file(self):
+        # the lanyard (`lanyard.run`): a skin bound to the torso the client compiles, and the body's neck with its maps
+        folder = self.root / 'lanyard'
+        resources = folder / 'resources'
+        resources.mkdir(parents=True)
+        name = registry.model_name('pmh0', 'neck', 2000)
+        (resources / (name + '.mdl')).write_text(f'#MAXMODEL ASCII\nnewmodel {name}\nsetsupermodel {name} NULL\ndonemodel {name}\n', encoding='ascii')
+        (resources / (name + '.plt')).write_bytes(b'tint')
+        (resources / (name + '.mtr')).write_bytes(MATERIAL.format(name).encode('ascii'))
+        (resources / (name + 'n.tga')).write_bytes(b'relief')
+        for file in logo.FILES:
+            (resources / file).write_bytes(b'text\n')
+        record = {'model': 'badge-lanyard', 'body': 'pmh0', 'tier': 1, 'number': 2000, 'models': {'neck': name}, 'drawn': True, 'logo': logo.record(),
+                  'gates': {'passed': True, 'failures': []}, 'compiled': 0, 'ascii': ['neck']}
+        (folder / 'bake.json').write_text(json.dumps(record), encoding='utf-8')
+        found = publish.survey(folder)
+        self.assertEqual(found['wrong'], [])
+        self.assertEqual(sorted(found['files']), sorted([name + '.mdl', name + '.plt', name + '.mtr', name + 'n.tga', *logo.FILES]))
+        (resources / (name + '.mdl')).write_bytes(bytes(4) + b'binary')
+        self.assertIn((name, 'the model is not an ASCII model of its name'), publish.survey(folder)['wrong'])
+
     def test_a_shader_with_carriage_returns_fails(self):
         for folder in self.bakes:
             (folder / 'resources' / logo.FILES[1]).write_bytes(b'text\r\n')

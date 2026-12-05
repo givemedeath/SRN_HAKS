@@ -232,6 +232,14 @@ def command_brassard(args):
         raise SystemExit(1)
 
 
+def command_lanyard(args):
+    from . import lanyard
+    record = lanyard.run(args.output, args.body_pack, args.body_textures, args.number, body=args.body, outfit=over_outfit(args.over), packs=args.pack)
+    print(json.dumps({key: record[key] for key in ('model', 'body', 'number', 'models', 'gates', 'compiled') if key in record}))
+    if not record['gates']['passed']:
+        raise SystemExit(1)
+
+
 def command_headgear(args):
     from . import brief, headgear
     record = headgear.fit(brief.load(args.brief), args.folder, args.output, args.body_pack, args.body_textures, args.number, body=args.body, cover=args.cover,
@@ -280,13 +288,15 @@ def command_render(args):
 def command_poses(args):
     from . import client, poses
     under = None
+    registry.require(args.under or not args.under_without, '--under-without leaves a slot off the outfit under: give it with --under')
     if args.under:
         from . import bodies
         source, _, number = args.under.rpartition('=')
         registry.require(source and number.isdigit(), '--under is REGISTRY=NUMBER')
         filled = bodies.published(registry.load(source), int(number))[0]
         mine = {poses.slot_of(token) for token in json.loads((Path(args.bake) / 'bake.json').read_text(encoding='utf-8'))['models']}
-        under = {slot: int(number) for slot in filled if slot not in mine}
+        registry.require(set(args.under_without) <= set(filled), f'--under-without names a slot the outfit under does not fill: {", ".join(filled)}')
+        under = {slot: int(number) for slot in filled if slot not in mine and slot not in args.under_without}
     spec, labels = poses.spec(args.bake, args.output, args.stock, args.hak, tlk=args.tlk, preset=args.preset, without=args.without,
                               colours=json.loads(args.colours) if args.colours else None, under=under,
                               cells=[int(cell) for cell in listed(args.cells)] if args.cells else (), body_pack=args.body_pack,
@@ -328,10 +338,23 @@ def command_wear(args):
     # the bodies are those the parts worn are made for: a slot left off does not narrow them
     worn = [part for part in parts if not (part['number'] == args.number and part['slot'] in without)]
     slots, worn_on = bodies.published(worn, args.number, listed(args.bodies) if args.bodies else None)
+    under = None
+    registry.require(getattr(args, 'under', None) or not getattr(args, 'under_without', None), '--under-without leaves a slot off the outfit under: give it with --under')
+    if getattr(args, 'under', None):  # an accessory looked at on a published outfit, on the bodies both are made for
+        filled_under, made = bodies.published(parts, args.under, worn_on if args.bodies else None)  # bodies asked for must have both
+        worn_on = [body for body in worn_on if body in made]
+        registry.require(worn_on, f'No body is made for both outfit {args.number} and outfit {args.under} under it')
+        registry.require(set(args.under_without) <= set(filled_under), f'--under-without names a slot the outfit under does not fill: {", ".join(filled_under)}')
+        under = {slot: args.under for slot in filled_under if slot not in slots and slot not in args.under_without}
+    if getattr(args, 'cells', None):  # logo cells show only on a badge: a check of parts with none would show nothing
+        badged = [part for part in parts if part.get('badge') and ((part['number'] == args.number and part['slot'] in slots)
+                                                                    or (under and under.get(part['slot']) == part['number']))]
+        registry.require(badged, f'--cells sets the logo a badge shows, and no part worn has a badge: outfit {args.number}' + (f' over {args.under}' if under else ''))
     spec, layout = bodies.check_spec(worn_on, slots, args.number, args.hak, args.body_pack, tlk=args.tlk, heads=heads,
                                      colours=json.loads(args.colours) if args.colours else None, hold=args.hold, icons=not args.no_icons,
                                      robe_colours=json.loads(args.robe_colours) if args.robe_colours else None,
-                                     prints=[int(cell) for cell in listed(args.prints)] if getattr(args, 'prints', None) else ())
+                                     prints=[int(cell) for cell in listed(args.prints)] if getattr(args, 'prints', None) else (), under=under,
+                                     cells=[int(cell) for cell in listed(args.cells)] if getattr(args, 'cells', None) else ())
     record = bodies.check(spec, layout, args.output, args.nwn_root, run=args.run, wait=args.wait, settle=args.settle, retries=args.retries)
     print(json.dumps({key: record[key] for key in ('module', 'shots', 'evidence') if key in record}))
 
@@ -498,6 +521,13 @@ def main(argv=None):
     p.add_argument('--pack', action='append', default=[]); p.add_argument('--nwn-root'); p.add_argument('--resources', action='append', default=[])
     p.set_defaults(handler=command_brassard)
 
+    p = commands.add_parser('lanyard', help="build the badge lanyard, a strap round the neck to a card with the logo badge, in one body's neck part")
+    p.add_argument('output'); p.add_argument('--number', type=int, required=True); p.add_argument('--body-pack', required=True)
+    p.add_argument('--body-textures', required=True, help="folder of the bodies' material files and maps: the neck's skin comes with its own")
+    p.add_argument('--body', default='pmh0'); p.add_argument('--over', help="PACK=NUMBER: the outfit whose chest the strap and card lie on (else the body's own)")
+    p.add_argument('--pack', action='append', default=[])
+    p.set_defaults(handler=command_lanyard)
+
     p = commands.add_parser('headgear', help="fit a prepared piece of headgear to a body's head envelope, in a neck part that keeps the neck")
     p.add_argument('brief'); p.add_argument('folder', help='the folder `accessory prepare` kept the piece in'); p.add_argument('output')
     p.add_argument('--number', type=int, required=True); p.add_argument('--body-pack', required=True); p.add_argument('--body-textures', required=True)
@@ -552,6 +582,7 @@ def main(argv=None):
     p.add_argument('--cells', help='comma-separated logo cells the actors are set to in turn, for a part with a badge')
     p.add_argument('--prints', help='comma-separated print cells the actors are set to in turn, for a chest with a print')
     p.add_argument('--under', help='REGISTRY=NUMBER: every actor also wears that published outfit, from the packs in --hak (an accessory is looked at on it)')
+    p.add_argument('--under-without', action='append', default=[], help="a slot of the outfit under not worn (robe: a lanyard under the outfit's jacket is hidden)")
     p.add_argument('--colours', help='JSON of colour channels to wear in another colour than the six contrasting ones, e.g. {"cloth1": 22}; no two channels the same')
     p.add_argument('--robe-colours', help='JSON of colour channels a worn robe wears in place of its contrasting ones (a realistic run), e.g. {"cloth1": 45}')
     p.add_argument('--run', action='store_true', help='start the game client on the fixture and capture its shots')
@@ -589,6 +620,9 @@ def main(argv=None):
     p.add_argument('--no-icons', action='store_true', help='leave out the shot of the outfit as an item')
     p.add_argument('--without', action='append', default=[], help='a slot of the outfit not worn (robe: the chest under the jacket shows)')
     p.add_argument('--prints', help='comma-separated print cells the bodies are set to in turn, for a chest with a print')
+    p.add_argument('--cells', help='comma-separated logo cells the bodies are set to in turn, for a part with a badge')
+    p.add_argument('--under', type=int, help='NUMBER: every body also wears that published outfit (an accessory is looked at on it)')
+    p.add_argument('--under-without', action='append', default=[], help="a slot of the outfit under not worn (robe: a lanyard under the outfit's jacket is hidden)")
     p.add_argument('--run', action='store_true', help='start the game client on the fixture and capture its shots')
     p.add_argument('--wait', type=float, help="seconds to wait for another session's client to close first")
     p.add_argument('--settle', type=float, default=1.2, help='seconds between a shot line and its capture')
