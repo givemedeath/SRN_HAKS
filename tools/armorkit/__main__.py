@@ -338,10 +338,17 @@ def command_wear(args):
     # the bodies are those the parts worn are made for: a slot left off does not narrow them
     worn = [part for part in parts if not (part['number'] == args.number and part['slot'] in without)]
     slots, worn_on = bodies.published(worn, args.number, listed(args.bodies) if args.bodies else None)
+    under = None
+    if getattr(args, 'under', None):  # an accessory looked at on a published outfit, on the bodies both are made for
+        filled_under, made = bodies.published(parts, args.under, worn_on if args.bodies else None)  # bodies asked for must have both
+        worn_on = [body for body in worn_on if body in made]
+        registry.require(set(args.under_without) <= set(filled_under), f'--under-without names a slot the outfit under does not fill: {", ".join(filled_under)}')
+        under = {slot: args.under for slot in filled_under if slot not in slots and slot not in args.under_without}
     spec, layout = bodies.check_spec(worn_on, slots, args.number, args.hak, args.body_pack, tlk=args.tlk, heads=heads,
                                      colours=json.loads(args.colours) if args.colours else None, hold=args.hold, icons=not args.no_icons,
                                      robe_colours=json.loads(args.robe_colours) if args.robe_colours else None,
-                                     prints=[int(cell) for cell in listed(args.prints)] if getattr(args, 'prints', None) else ())
+                                     prints=[int(cell) for cell in listed(args.prints)] if getattr(args, 'prints', None) else (), under=under,
+                                     cells=[int(cell) for cell in listed(args.cells)] if getattr(args, 'cells', None) else ())
     record = bodies.check(spec, layout, args.output, args.nwn_root, run=args.run, wait=args.wait, settle=args.settle, retries=args.retries)
     print(json.dumps({key: record[key] for key in ('module', 'shots', 'evidence') if key in record}))
 
@@ -600,6 +607,9 @@ def main(argv=None):
     p.add_argument('--no-icons', action='store_true', help='leave out the shot of the outfit as an item')
     p.add_argument('--without', action='append', default=[], help='a slot of the outfit not worn (robe: the chest under the jacket shows)')
     p.add_argument('--prints', help='comma-separated print cells the bodies are set to in turn, for a chest with a print')
+    p.add_argument('--cells', help='comma-separated logo cells the bodies are set to in turn, for a part with a badge')
+    p.add_argument('--under', type=int, help='NUMBER: every body also wears that published outfit (an accessory is looked at on it)')
+    p.add_argument('--under-without', action='append', default=[], help="a slot of the outfit under not worn (robe: a lanyard under the outfit's jacket is hidden)")
     p.add_argument('--run', action='store_true', help='start the game client on the fixture and capture its shots')
     p.add_argument('--wait', type=float, help="seconds to wait for another session's client to close first")
     p.add_argument('--settle', type=float, default=1.2, help='seconds between a shot line and its capture')
