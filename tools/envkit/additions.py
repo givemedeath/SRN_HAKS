@@ -122,7 +122,9 @@ def command_install(args):
 
 def command_placeables(args):
     """Put converted models into the placeable pack and give each a row in the placeables table. Models that all have
-    their rows already are converted again in place: their files are replaced and the table is left as it is."""
+    their rows already are converted again in place: their files are replaced and the table is left as it is but for
+    each row's light and sound, which follow the game set. A slab on the ground whose set does not say whether it is
+    walked across is refused (`blocksLow`)."""
     import shutil
     from . import convert, placeables
     models = convert.load_models(args.models); built, repo = Path(args.built), Path(args.repo); pack, table = repo / args.pack, repo / args.table
@@ -137,11 +139,17 @@ def command_placeables(args):
     told = lambda name: json.loads(report.read_text(encoding='utf-8')) if (report := built / name / 'report.json').is_file() else {}
     moved = [name for name, placed in chosen.items() if placed.get('light') and told(name).get('lightAt') != [float(value) for value in placed['light']['at']]]
     require(not moved, 'Convert these again (envkit game): their light is not the one their conversion measured from the model: ' + ', '.join(moved))
+    # A slab on the ground left a block is told in its report (`blocksLow`) and by a note that a long run scrolls past:
+    # the Talismonger ritual circle was packed as a block 2.6 metres across (2026-12-04). It is decided before it has a row.
+    slabs = [name for name in chosen if 'blocksLow' in told(name) and 'underfoot' not in models[name]]
+    require(not slabs, 'These are slabs on the ground no higher than the knee and blocks to walk round: state "underfoot": true in the game set for one that is '
+            'walked across (and convert it again) or false for one that is meant to block: ' + ', '.join(slabs))
     text = table.read_bytes().decode('cp1252'); there = placeables.rows(text)
     require(all(name in there for name in chosen) or not any(name in there for name in chosen), 'Some of these models have rows and some have none: register them apart')
     if all(name in there for name in chosen):
         rows = {name: there[name] for name in chosen}
         text = placeables.lights(text, {name: placed.get('light') for name, placed in chosen.items()})  # a light follows the game set
+        text = placeables.sounded(text, {name: placed['sound'] for name, placed in chosen.items() if 'sound' in placed})  # and a sound: a row number is all a placed object holds
     else:
         text, rows = placeables.register(text, [{'model': name, **placed} for name, placed in chosen.items()])
     written = game_bytes(text, table.name)  # refused here, not after the copying, if a label has a character the game lacks

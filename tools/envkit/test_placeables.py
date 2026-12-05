@@ -138,6 +138,28 @@ class CommandTests(unittest.TestCase):
             self.assertNotIn(b'0.5000', (repo / 'tables' / 'placeables.2da').read_bytes())
             (built / 'report.json').write_text(json.dumps({'lightAt': [0.0, 0.5, 2.0]}), encoding='utf-8'); run()
             self.assertIn(b'0.5000', (repo / 'tables' / 'placeables.2da').read_bytes())
+            # A sound follows the game set as a light does: a row once kept the sound it was registered with (the magic props, 2026-12-04).
+            table = lambda: (repo / 'tables' / 'placeables.2da').read_bytes().decode('cp1252')
+            self.assertEqual(placeables.sounds(table())['ek_a'], 28)
+            set_as = lambda **more: (repo / 'sets' / 'shop.json').write_text(json.dumps({'models': {'ek_a': {'source': 'models/a', 'height': 1.0, 'placeable': {**lamp, 'sound': 18}, **more}}}), encoding='utf-8')
+            set_as(); before = table(); run()
+            self.assertEqual(placeables.sounds(table())['ek_a'], 18); self.assertEqual(len(table()), len(before))  # in its column, nothing else moved
+            # A slab left a block is decided before it is registered: its note alone let the ritual circle through (2026-12-04).
+            (built / 'report.json').write_text(json.dumps({'lightAt': [0.0, 0.5, 2.0], 'blocksLow': 0.11}), encoding='utf-8')
+            with self.assertRaisesRegex(ValueError, 'slabs on the ground.*ek_a'):
+                run()
+            set_as(underfoot=False); run()  # stated a block
+
+    def test_a_rows_sound_is_set_in_its_column_and_nothing_else_changes(self):
+        text, _ = placeables.register(TABLE, [{'model': 'ek_a', 'label': 'Shop, Bin', 'sound': 28}, {'model': 'ek_b', 'label': 'Shop, Rug', 'sound': 27}])
+        again = placeables.sounded(text, {'ek_b': 24, 'ek_a': None})
+        self.assertEqual(placeables.sounds(again), {**placeables.sounds(text), 'ek_a': None, 'ek_b': 24})
+        self.assertEqual([len(line) for line in again.split('\n')], [len(line) for line in text.split('\n')])
+        self.assertEqual(placeables.sounded(text, {'ek_b': 27}), text); self.assertEqual(placeables.listed(again), placeables.listed(text))
+        with self.assertRaisesRegex(ValueError, 'no row to give a sound: ek_z'):
+            placeables.sounded(text, {'ek_z': 28})
+        with self.assertRaisesRegex(ValueError, 'A sound is a row'):
+            placeables.sounded(text, {'ek_a': '28'})
 
 
 class WithdrawTests(unittest.TestCase):

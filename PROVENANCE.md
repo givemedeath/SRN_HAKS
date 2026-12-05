@@ -1705,7 +1705,8 @@ Nine envkit props from two magic concept sheets join `srn_envprop`, each with a 
 `[envkit]Talismonger, ...`): ritual circle `ek_tm_circle`, enchanting workbench `ek_tm_bench`, candle stands
 `ek_tm_candles`, shelf unit `ek_tm_shelf`, charm rack `ek_tm_charms` and consultation table `ek_tm_table`. Three are
 from the Spiritech arcane research facility sheet (22, `[envkit]Spiritech, ...`): warded door `ek_st_door`, reagent
-cabinet `ek_st_reagent` and library shelf `ek_st_library`. No existing row changes. Each prop is a compiled model, a
+cabinet `ek_st_reagent` and library shelf `ek_st_library`. No existing row moves or is relabelled; the sounds of
+twenty-four published rows are corrected with them, as told below. Each prop is a compiled model, a
 collision file, a material file and its maps (colour 1024), and a blueprint named as its model, offered through
 `srn_placeable`'s `placeablepalstd.itp`.
 
@@ -1740,10 +1741,11 @@ generated models kept in the sheet's archive. The Happenstance curb section stay
 stands on the tile's ground, feet inside the slab, which is accepted (operator, 2026-12-05: "just let the feet clip
 through").
 
-Twenty-three published props of wood or cloth sounded as small metal: their sets gave row 27 of
+Twenty-four published props of wood or cloth sounded as metal. The sets of twenty-three gave row 27 of
 `placeableobjsnds.2da`, read as wood when they were written, and it is `metal_object_small`. Each takes the row of
 its material in its set and in the table (operator, 2026-12-05: "Yes, in this PR"); no row number moves and no
-model changes. Small wood (17): the Happenstance round and square bar stools, square cafe table, liquor crate and
+model changes. The twenty-fourth, the Happenstance antenna mast `ek_hs_antenna`, a timber pole, had large metal
+(28) and takes large wood (18), found by the review that followed. Small wood (17): the Happenstance round and square bar stools, square cafe table, liquor crate and
 dartboard. Large wood (18): the crates on pallets of the Aurora Warrens and the Rail Freight Yard, the yard's cable
 reel, the Shiawase Barrens cable drum, the Saeder-Krupp pallet stack and the Happenstance meeting table. Small cloth
 (23): the Happenstance trash bags, high-backed stool and leather dining chair, and the Iron Sight Arms paper target.
