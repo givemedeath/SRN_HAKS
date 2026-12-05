@@ -130,8 +130,9 @@ def tint(shades, layers):
 
 
 def read_tint(blob):
-    """(shades, layers) of a tint texture's bytes."""
-    require(blob[:16] == TINT_HEADER and len(blob) >= 24, 'Not a tint texture')
+    """(shades, layers) of a tint texture's bytes. The eight bytes after the format tag are not read: the game's own
+    writer puts 10 in the first four, but the Large Human male's skin (pmh2) has 0 there and the game takes it."""
+    require(blob[:8] == TINT_HEADER[:8] and len(blob) >= 24, 'Not a tint texture')
     width, height = int.from_bytes(blob[16:20], 'little'), int.from_bytes(blob[20:24], 'little')
     require(len(blob) == 24 + 2 * width * height, 'The tint texture is cut short or overlong')
     pixels = np.frombuffer(blob, np.uint8, offset=24).reshape(height, width, 2)
