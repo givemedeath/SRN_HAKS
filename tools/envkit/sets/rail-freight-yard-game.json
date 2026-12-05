@@ -139,9 +139,9 @@
       {"part": "door end, lower panel left", "corners": [[2.958, -0.991, 1.024], [2.94, 1.156, 0.162], [2.958, -0.112, 1.028]]},
       {"part": "door end, lower panel middle", "corners": [[2.958, -0.112, 1.028], [2.94, 1.156, 0.162], [2.958, 0.102, 1.026]]}], "placeable": {"label": "Rail Freight Yard, Container, 20 ft", "sound": 28, "category": 216}},
     "ek_rf_cont40": {"source": "meshy/models/rf-container-40ft-a1", "height": 2.6, "length": 12.19, "colour": 2048, "placeable": {"label": "Rail Freight Yard, Container, 40 ft", "sound": 28, "category": 216}},
-    "ek_rf_crates": {"source": "meshy/models/rf-crates-pallets-a1", "height": 1.6, "colour": 1024, "placeable": {"label": "Rail Freight Yard, Crates on Pallets", "sound": 27, "category": 216}},
+    "ek_rf_crates": {"source": "meshy/models/rf-crates-pallets-a1", "height": 1.6, "colour": 1024, "placeable": {"label": "Rail Freight Yard, Crates on Pallets", "sound": 18, "category": 216}},
     "ek_rf_drums": {"source": "meshy/models/rf-drums-a1", "height": 0.9, "colour": 1024, "placeable": {"label": "Rail Freight Yard, Hazmat Drums", "sound": 28, "category": 216}},
-    "ek_rf_reel": {"source": "meshy/models/rf-cable-reel-a1", "height": 1.6, "colour": 1024, "placeable": {"label": "Rail Freight Yard, Cable Reel", "sound": 27, "category": 216}},
+    "ek_rf_reel": {"source": "meshy/models/rf-cable-reel-a1", "height": 1.6, "colour": 1024, "placeable": {"label": "Rail Freight Yard, Cable Reel", "sound": 18, "category": 216}},
     "ek_rf_pipes": {"source": "meshy/models/rf-pipe-stack-a1", "height": 1.1, "colour": 1024, "placeable": {"label": "Rail Freight Yard, Pipe Stack", "sound": 28, "category": 216}},
     "ek_rf_jack": {"source": "meshy/models/rf-pallet-jack-a1", "height": 1.25, "colour": 1024, "placeable": {"label": "Rail Freight Yard, Pallet Jack", "sound": 28, "category": 212}},
     "ek_rf_light": {"source": "meshy/models/rf-light-tower-a1", "height": 5.0, "measuredAt": 5.0, "colour": 2048, "lit": [

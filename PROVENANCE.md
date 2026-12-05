@@ -1740,6 +1740,18 @@ generated models kept in the sheet's archive. The Happenstance curb section stay
 stands on the tile's ground, feet inside the slab, which is accepted (operator, 2026-12-05: "just let the feet clip
 through").
 
+Twenty-three published props of wood or cloth sounded as small metal: their sets gave row 27 of
+`placeableobjsnds.2da`, read as wood when they were written, and it is `metal_object_small`. Each takes the row of
+its material in its set and in the table (operator, 2026-12-05: "Yes, in this PR"); no row number moves and no
+model changes. Small wood (17): the Happenstance round and square bar stools, square cafe table, liquor crate and
+dartboard. Large wood (18): the crates on pallets of the Aurora Warrens and the Rail Freight Yard, the yard's cable
+reel, the Shiawase Barrens cable drum, the Saeder-Krupp pallet stack and the Happenstance meeting table. Small cloth
+(23): the Happenstance trash bags, high-backed stool and leather dining chair, and the Iron Sight Arms paper target.
+Large cloth (24): the Aurora Warrens laundry line, the Chop Shop Clinic, Ghost Riders and Pulse Tech banners, and
+the Happenstance sofa, club chair, booth bench and corner booth. Nine stay on row 27 as metal or hard plastic: the
+Ares Depot gear crate and wall sign, the Ghost Riders scrap planning table and stash cases, the Saeder-Krupp crate
+set and wall sign, the Shiawase Barrens station sign, and the Stuffer Shack camera and sandwich board.
+
 ## Envkit props moved to their own pack (`srn_envprop`, `srn_placeable`; 2026-11-24)
 
 With the Happenstance props `srn_placeable` came to 2,103 MB, and a hak is not built past 2 GiB: the packer
