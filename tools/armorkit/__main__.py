@@ -232,6 +232,15 @@ def command_brassard(args):
         raise SystemExit(1)
 
 
+def command_lanyard(args):
+    from . import lanyard
+    record = lanyard.run(args.output, args.body_pack, args.body_textures, args.number, body=args.body, outfit=over_outfit(args.over), packs=args.pack,
+                         game=args.nwn_root, resources=args.resources)
+    print(json.dumps({key: record[key] for key in ('model', 'body', 'number', 'models', 'gates', 'compiled') if key in record}))
+    if not record['gates']['passed']:
+        raise SystemExit(1)
+
+
 def command_headgear(args):
     from . import brief, headgear
     record = headgear.fit(brief.load(args.brief), args.folder, args.output, args.body_pack, args.body_textures, args.number, body=args.body, cover=args.cover,
@@ -286,7 +295,8 @@ def command_poses(args):
         registry.require(source and number.isdigit(), '--under is REGISTRY=NUMBER')
         filled = bodies.published(registry.load(source), int(number))[0]
         mine = {poses.slot_of(token) for token in json.loads((Path(args.bake) / 'bake.json').read_text(encoding='utf-8'))['models']}
-        under = {slot: int(number) for slot in filled if slot not in mine}
+        registry.require(set(args.under_without) <= set(filled), f'--under-without names a slot the outfit under does not fill: {", ".join(filled)}')
+        under = {slot: int(number) for slot in filled if slot not in mine and slot not in args.under_without}
     spec, labels = poses.spec(args.bake, args.output, args.stock, args.hak, tlk=args.tlk, preset=args.preset, without=args.without,
                               colours=json.loads(args.colours) if args.colours else None, under=under,
                               cells=[int(cell) for cell in listed(args.cells)] if args.cells else (), body_pack=args.body_pack,
@@ -491,6 +501,13 @@ def main(argv=None):
     p.add_argument('--pack', action='append', default=[]); p.add_argument('--nwn-root'); p.add_argument('--resources', action='append', default=[])
     p.set_defaults(handler=command_brassard)
 
+    p = commands.add_parser('lanyard', help="build the badge lanyard, a strap round the neck to a card with the logo badge, in one body's neck part")
+    p.add_argument('output'); p.add_argument('--number', type=int, required=True); p.add_argument('--body-pack', required=True)
+    p.add_argument('--body-textures', required=True, help="folder of the bodies' material files and maps: the neck's skin comes with its own")
+    p.add_argument('--body', default='pmh0'); p.add_argument('--over', help="PACK=NUMBER: the outfit whose chest the strap and card lie on (else the body's own)")
+    p.add_argument('--pack', action='append', default=[]); p.add_argument('--nwn-root'); p.add_argument('--resources', action='append', default=[])
+    p.set_defaults(handler=command_lanyard)
+
     p = commands.add_parser('headgear', help="fit a prepared piece of headgear to a body's head envelope, in a neck part that keeps the neck")
     p.add_argument('brief'); p.add_argument('folder', help='the folder `accessory prepare` kept the piece in'); p.add_argument('output')
     p.add_argument('--number', type=int, required=True); p.add_argument('--body-pack', required=True); p.add_argument('--body-textures', required=True)
@@ -545,6 +562,7 @@ def main(argv=None):
     p.add_argument('--cells', help='comma-separated logo cells the actors are set to in turn, for a part with a badge')
     p.add_argument('--prints', help='comma-separated print cells the actors are set to in turn, for a chest with a print')
     p.add_argument('--under', help='REGISTRY=NUMBER: every actor also wears that published outfit, from the packs in --hak (an accessory is looked at on it)')
+    p.add_argument('--under-without', action='append', default=[], help="a slot of the outfit under not worn (robe: a lanyard under the outfit's jacket is hidden)")
     p.add_argument('--colours', help='JSON of colour channels to wear in another colour than the six contrasting ones, e.g. {"cloth1": 22}; no two channels the same')
     p.add_argument('--robe-colours', help='JSON of colour channels a worn robe wears in place of its contrasting ones (a realistic run), e.g. {"cloth1": 45}')
     p.add_argument('--run', action='store_true', help='start the game client on the fixture and capture its shots')

@@ -1225,10 +1225,11 @@ def gates(vertices, faces, bones, matrix, nodes, budget=BUDGET):
     return failures
 
 
-def model_failures(path, tool=None, run=None):
+def model_failures(path, tool=None, run=None, supermodels=None):
     """The warnings and errors the pinned model tool's `check` gives the written ASCII model at `path`, its
-    supermodels read from its own folder: a mesh over the game's limits (30,000 faces in one skin node, robe-f73 to
-    f77, which no gate of ours caught), edges three faces share, a skin's bones or weights the game cannot bind."""
+    supermodels read from its own folder, or from `supermodels` (a body part's skeleton is its body's model): a mesh
+    over the game's limits (30,000 faces in one skin node, robe-f73 to f77, which no gate of ours caught), edges three
+    faces share, a skin's bones or weights the game cannot bind."""
     import json
     import subprocess
     from pathlib import Path
@@ -1237,7 +1238,7 @@ def model_failures(path, tool=None, run=None):
     tool = tool or toolchain.cleanmodels()
     run = run or (lambda command: subprocess.run(command, capture_output=True, text=True, timeout=600,
                                                  creationflags=getattr(subprocess, 'CREATE_NO_WINDOW', 0)))
-    done = run([tool['path'], 'check', '--json', '--supermodel-dir', str(path.parent), str(path)])
+    done = run([tool['path'], 'check', '--json', '--supermodel-dir', str(supermodels or path.parent), str(path)])
     text = done.stdout
     try:
         found = json.JSONDecoder().raw_decode(text[text.index('{'):])[0]

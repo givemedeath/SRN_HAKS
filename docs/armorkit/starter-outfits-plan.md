@@ -737,6 +737,17 @@ the vest; the fit now goes lower and smaller until it stands within 1 cm of the 
 6020 at 70%). Seen in the client on 8 bodies in trials, then on all 20 from the built packs. Next: the user's
 approval of the publication, then D4, the lanyard.
 
+2026-12-04, D3 merged as PR 235. D4 begun on `claude/armorkit-lanyard`. The lanyard is built, not generated (user,
+2026-12-04: "Build in code", as the brassard): `lanyard.py`, command `lanyard`. A strap 1.8 cm wide laid on the
+3010 shirt and the body's neck, a clip, and a card holder 5.6 by 8.6 cm with its top 40% of the way from the neck
+to the waist, its card carrying the logo badge. Strap cloth 1, card leather 1, clip metal 2. Found in the client
+(pmh0): rigid on the neck part the lanyard turned with the neck, and standing and idle the card sank into the
+shirt; it showed only with the head thrown back. The lanyard is now a skin bound to `torso_g`, shipped as an
+ASCII model as a robe is; the neck stays rigid. The check of a piece over 3010 leaves the jacket off
+(`poses --under-without robe`): the jacket closes over it. Seen in the client on pmh0 and pfh0 in six poses with
+four logos. Next: the user's look at it, then the other 18 bodies, then publication (`publish.survey` takes
+ASCII models of robes only so far).
+
 State: brief rewritten without the jacket and sealed as `street-casual-male/reference-v3`; one Qwen image,
 `run-1/image-0.png`, seed 20261126. `reference-v2` keeps the image with the jacket, `reference-v1` the first
 design. Next: the user's review of the `reference-v3` image.

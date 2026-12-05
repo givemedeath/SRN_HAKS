@@ -115,6 +115,8 @@ def node_failures(text, node, material=MATERIAL, strip=STRIP):
     `material` and `strip` and is the one transparent node (`BADGE_LINES`); every other node stays opaque. The
     logo's badge on a brassard and the print's on a chest (`prints`) are held to it alike."""
     before, found, rest = text.partition(f'node trimesh {node}\n')
+    if not found:  # or a skin, bound to a bone: the lanyard's (`lanyard.model_text`)
+        before, found, rest = text.partition(f'node skin {node}\n')
     if not found:
         return [f'the model has no badge node {node}']
     badge, _, after = rest.partition('endnode')
