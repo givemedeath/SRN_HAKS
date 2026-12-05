@@ -114,7 +114,7 @@ def budgets_path(folder):
 
 
 def budgets(folder, rooms=None):
-    """{piece: the triangles it is baked with}, below `MOST`, from `budgets.json` beside the folder (none without it). A
+    """{piece: the triangles it is baked with}, at most `MOST`, from `budgets.json` beside the folder (none without it). A
     small piece set many times over (a bar stool, a sconce) need not cost a sofa's triangles. With `rooms` ({id: spec}),
     a budget for a piece none of them has is refused: a misspelt name would leave its piece at `MOST` unseen."""
     path = budgets_path(folder)
