@@ -875,7 +875,7 @@ The Talismonger and Spiritech props (rows 23011-23019, PR 238) furnish the magic
   changed; at their budgets they broke up, so they are now 1,200 and 600. The cafe's east-facing chairs moved 5 cm
   back and the sconces 1 cm off their wall.
 - **Room budget** (user, 2026-12-05: "increase interior room poly budget by 10k"): a furnished tile draws at most
-  49,600 triangles (`rooms.FACES`, the pilots' 39,600 and 10k), and a mesh at most 65,535 vertices; `rooms` refuses
+  49,600 triangles (`rooms.FACES`, the pilots' 39,600 and 10k), and a mesh at most 65,535 vertices compiled (`rooms.compiled_vertices`: one for each place and picture point, 36,180 for the heaviest store mesh of 16,110 ASCII vertices); `rooms` refuses
   either. `budgets.json` may now give a prop up to 10,000 (`rooms.MORE`): even at 2,500 the workbench came out in
   slabs (user: "the desk got decimated too"), so the workbench, consultation table, shelf unit, reagent cabinet and
   library shelf are baked at 5,000.

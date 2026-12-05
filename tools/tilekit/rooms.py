@@ -872,6 +872,7 @@ def inputs(repo, merge_spec):
         found['budgets'] = _hash(budgets_path(folder).read_bytes())
     if merge_spec.get('lights'):
         found['lights'] = _hash((repo / merge_spec['lights']).read_bytes())
+    found['reducing'] = _hash(Path(__file__).with_name('reduce_blender.py').read_bytes() + json.dumps([MOST, KEPT, MOVED]).encode())  # how a heavy prop is brought down
     return dict(sorted(found.items()))
 
 
