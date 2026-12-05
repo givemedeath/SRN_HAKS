@@ -34,7 +34,7 @@ DOWN = np.radians(65)  # round the neck the strap is laid from above and behind,
 # came down on the shirt's shoulders 3 to 5 cm out from the neck
 ROOT = 0.3  # times the neck's radius below the neck's plane the ring's rays are aimed, so they meet the neck at its root
 RUN = 28  # sections down each strand from the neck to the clip
-SMOOTH = 6  # times the strap's middle line is evened before it is laid again
+SMOOTH = 6  # times the strap's middle line is evened after it is laid (four times as many for its normals)
 CARD = (0.056, 0.086, 0.004)  # metres: the card holder's width, height and depth
 CARD_TOP = 0.4  # of the height from the neck's plane down to the waist's: where the card holder's top hangs
 CLIP = (0.014, 0.022, 0.006)  # metres: the clip's width, height and depth, between the strands and the card
@@ -126,8 +126,8 @@ def frame(bones, neck):
 
 
 def card_place(vertices, faces, centre_x, top_z, size=CARD, rest=REST):
-    """(corner, right, up, out) of the card holder's back face: its top-left corner seen from the front, the unit
-    ways to the viewer's right and up the card, and out of the chest. The card hangs with its top at `top_z` on
+    """(corner, right, up, out, gap) of the card holder's back face: its top-left corner seen from the front, the unit
+    ways to the viewer's right and up the card, out of the chest, and the card's mean gap over the chest under it. The card hangs with its top at `top_z` on
     `centre_x`, tried at every tilt in `SLOPES` and `TILTS`; the one that stands least off the chest under it,
     resting on its most forward point, is kept. A card over nothing of the chest is refused."""
     width, height, _ = size
@@ -382,9 +382,10 @@ def joined(*meshes):
             np.concatenate([m[2] for m in meshes]), np.concatenate([m[3] for m in meshes]))
 
 
-def run(output, body_pack, body_textures, number, *, body='pmh0', outfit=None, packs=(), game=None, resources=()):
+def run(output, body_pack, body_textures, number, *, body='pmh0', outfit=None, packs=()):
     """Build the lanyard for `body` over `outfit` = (pack folder, number), write and gate it: the record, also written
-    as `<output>/bake.json`. Without `outfit` it lies on the body's own chest. With `game` the model is compiled."""
+    as `<output>/bake.json`. Without `outfit` it lies on the body's own chest. The model ships as the ASCII it is
+    written as (a skin the command-line compiler refuses), checked by the pinned model tool against the body pack."""
     require(outfit is None or Path(outfit[0]).is_dir(), f'{outfit and outfit[0]} is no pack folder to fit over')
     bones, skin = measure.body(body_pack, body)
     require('neck' in skin and 'chest' in skin, f'{body_pack} holds no neck or chest part of {body}')
@@ -432,12 +433,12 @@ def run(output, body_pack, body_textures, number, *, body='pmh0', outfit=None, p
     # shipped as the ASCII model it was built as: the command-line compiler refuses a skin mesh (`robe.fixture_record`)
     shutil.copyfile(ascii_dir / (name + '.mdl'), written / (name + '.mdl'))
     record.update({'compiled': 0, 'ascii': ['neck']})
-    if game is not None:  # the model tool's own check of the written model: a skin's bones and weights the game cannot bind
-        from . import robe
-        found = robe.model_failures(ascii_dir / (name + '.mdl'), supermodels=Path(body_pack))
-        # every badge names its material with no render hint, as the brassard's and the prints' do, which the client draws
-        found = [reason for reason in found if not reason.startswith(f'renderhint_consistency ({name}b)')]
-        record['gates']['failures'] += [f'{name}: {reason}' for reason in found]
-        record['gates']['passed'] = not record['gates']['failures']
+    # the model tool's own check of the written model: a skin's bones and weights the game cannot bind
+    from . import robe
+    found = robe.model_failures(ascii_dir / (name + '.mdl'), supermodels=Path(body_pack))
+    # every badge names its material with no render hint, as the brassard's and the prints' do, which the client draws
+    found = [reason for reason in found if not reason.startswith(f'renderhint_consistency ({name}b)')]
+    record['gates']['failures'] += [f'{name}: {reason}' for reason in found]
+    record['gates']['passed'] = not record['gates']['failures']
     (Path(output) / 'bake.json').write_text(json.dumps(record, indent=1) + '\n', encoding='utf-8', newline='\n')
     return record

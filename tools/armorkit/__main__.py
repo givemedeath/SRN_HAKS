@@ -234,8 +234,7 @@ def command_brassard(args):
 
 def command_lanyard(args):
     from . import lanyard
-    record = lanyard.run(args.output, args.body_pack, args.body_textures, args.number, body=args.body, outfit=over_outfit(args.over), packs=args.pack,
-                         game=args.nwn_root, resources=args.resources)
+    record = lanyard.run(args.output, args.body_pack, args.body_textures, args.number, body=args.body, outfit=over_outfit(args.over), packs=args.pack)
     print(json.dumps({key: record[key] for key in ('model', 'body', 'number', 'models', 'gates', 'compiled') if key in record}))
     if not record['gates']['passed']:
         raise SystemExit(1)
@@ -289,6 +288,7 @@ def command_render(args):
 def command_poses(args):
     from . import client, poses
     under = None
+    registry.require(args.under or not args.under_without, '--under-without leaves a slot off the outfit under: give it with --under')
     if args.under:
         from . import bodies
         source, _, number = args.under.rpartition('=')
@@ -339,6 +339,7 @@ def command_wear(args):
     worn = [part for part in parts if not (part['number'] == args.number and part['slot'] in without)]
     slots, worn_on = bodies.published(worn, args.number, listed(args.bodies) if args.bodies else None)
     under = None
+    registry.require(getattr(args, 'under', None) or not getattr(args, 'under_without', None), '--under-without leaves a slot off the outfit under: give it with --under')
     if getattr(args, 'under', None):  # an accessory looked at on a published outfit, on the bodies both are made for
         filled_under, made = bodies.published(parts, args.under, worn_on if args.bodies else None)  # bodies asked for must have both
         worn_on = [body for body in worn_on if body in made]
@@ -512,7 +513,7 @@ def main(argv=None):
     p.add_argument('output'); p.add_argument('--number', type=int, required=True); p.add_argument('--body-pack', required=True)
     p.add_argument('--body-textures', required=True, help="folder of the bodies' material files and maps: the neck's skin comes with its own")
     p.add_argument('--body', default='pmh0'); p.add_argument('--over', help="PACK=NUMBER: the outfit whose chest the strap and card lie on (else the body's own)")
-    p.add_argument('--pack', action='append', default=[]); p.add_argument('--nwn-root'); p.add_argument('--resources', action='append', default=[])
+    p.add_argument('--pack', action='append', default=[])
     p.set_defaults(handler=command_lanyard)
 
     p = commands.add_parser('headgear', help="fit a prepared piece of headgear to a body's head envelope, in a neck part that keeps the neck")

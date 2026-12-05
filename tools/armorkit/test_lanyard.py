@@ -123,9 +123,9 @@ class LanyardTests(unittest.TestCase):
         self.assertEqual(layers[size // 8, 7 * size // 8], 3)  # metal2
         self.assertTrue(((shades >= 30) & (shades <= 240)).all())
 
-    def test_a_neckwear_part_is_rigid_in_the_client_check(self):
+    def test_a_neckwear_part_is_skinned_in_the_client_check(self):
         neck = poses.entries(['neck'], 2000, 1)[0]
-        self.assertEqual((neck['neckCategory'], neck['mesh'], neck['coverage']['headgear']), ('neckwear', 'rigid', False))
+        self.assertEqual((neck['neckCategory'], neck['mesh'], neck['coverage']['headgear']), ('neckwear', 'skinned', False))
         self.assertEqual(poses.entries(['neck'], 1000, 1)[0]['neckCategory'], 'headgear')
 
 

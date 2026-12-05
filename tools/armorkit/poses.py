@@ -112,11 +112,11 @@ def entries(slots, number, tier, hide=()):
     named = {'families': [family], 'set': NAME.replace('_', '-'), 'group': NAME.replace('_', '-')} if family in registry.FAMILY_BLOCKS else {'families': ['accessory']}
     base = {**named, 'genderedCut': False, 'coverage': {'skin': False, 'headgear': False}, 'channels': list(CHANNELS),
             'badge': None, 'bodies': list(registry.BODIES), 'mesh': 'rigid'}
-    # a neck part carries the body's neck. Its category is its number's band (`registry.NECK_BANDS`): headgear is skinned to
-    # the head (`headgear.fit`), anything else on the neck slot is rigid (the lanyard, `lanyard.run`); a test number is headgear
+    # a neck part carries the body's neck. Its category is its number's band (`registry.NECK_BANDS`); a test number is headgear.
+    # Every neck part the kit makes is skinned: headgear to the head (`headgear.fit`), the lanyard to the torso (`lanyard.run`)
     category = next((name for name, (first, last) in registry.NECK_BANDS.items() if first <= number <= last), 'headgear')
     neck = {'neckCategory': category, 'coverage': {'skin': True, 'headgear': category == 'headgear'},
-            'mesh': 'skinned' if category == 'headgear' else 'rigid', 'channels': ['skin', *CHANNELS]}
+            'mesh': 'skinned', 'channels': ['skin', *CHANNELS]}
     # a robe is a jacket, one skinned model, and hides the body parts its sleeves cover (`robe.HIDE`)
     robe = {'mesh': 'skinned', 'hide': list(hide)}
     parts = [{**base, 'slot': slot, 'number': number, 'genderedCut': slot == 'chest', 'tiers': {joint: seams.at(tier, joint) for joint in registry.SLOT_JOINTS[slot]},
