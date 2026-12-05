@@ -163,7 +163,7 @@
   {"piece": "ek_hs_stool", "at": [7.6, 1.05, 0.0], "turn": 0},
   {"piece": "ek_hs_stool", "at": [7.6, 2.95, 0.0], "turn": 0},
   {"piece": "ek_hs_arterm", "at": [9.15, 1.0, 0.0], "faces": "w"},
-  {"piece": "jvb_arcad03", "at": [9.211, 2.25, 0.0], "faces": "w"},
+  {"piece": "ek_hs_arterm", "at": [9.15, 2.3, 0.0], "faces": "w"},
   {"piece": "ek_hs_darts", "at": [9.622, 3.6, 0.0], "faces": "w"},
   {"piece": "jukebox", "at": [9.385, 4.992, 0.0], "faces": "w"},
   {"piece": "ek_hs_speaker", "at": [2.4, 0.44, 0.0], "faces": "n"},

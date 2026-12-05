@@ -5519,9 +5519,9 @@
    "compiled": "2026-11-30"
   },
   "srn_t_srx02/srx02_c03f_01.mdl": {
-   "source": "ef161defa175ac91679a394e8b9265dd191a54b3c163a39264efd4fcfc4d5910",
-   "binary": "e9966cd21edc4068185a073d5b20721a1171f29f02f2d3cba44fc2e75897196a",
-   "bytes": 2910646,
+   "source": "33ab4d728974fd5b4d3af2a4fb329bf356b1013aa7526ef8b8039fe3cfae26b1",
+   "binary": "57e1f6ab0d856d28f1ded4d0952809a5c935837b15c6498572430f8a2369be7a",
+   "bytes": 3003362,
    "audit": "rig",
    "compiled": "2026-12-04"
   },
@@ -5568,9 +5568,9 @@
    "compiled": "2026-12-04"
   },
   "srn_t_srx02/srx02_c06f_02.mdl": {
-   "source": "18e240350f227a821e0c1264d003a1ee7c445651cb51aa821e82bbe72b57ac05",
-   "binary": "59d3b3caf914190a19f32967cfca47186a4672a01293980816227eb5de2a8a88",
-   "bytes": 1022876,
+   "source": "8ce6badef788736137bcae180106c2557b684544afb903348e9567f7596763d6",
+   "binary": "3c12d49c1f17a82966209c3724d085dcef9ddad2ca695b7d47ae1d7a6bd46006",
+   "bytes": 1117568,
    "audit": "rig",
    "compiled": "2026-12-04"
   },
@@ -18167,5 +18167,5 @@
   "blender": "5.2.1 LTS",
   "compilerSha256": "d2c6aaf4620db0415417ee88fb251e18b0b4204b06190a228267e9e115665214"
  },
- "materials": "79e8838b36624a480479a2e016bd9eff3c7c3e5005a18f80c9157f2577b965c4"
+ "materials": "eeb1bc2b83783e313fe9e6033f2ebda8876420059f3b5d4a9f0c00d75b44ab69"
 }

@@ -281,7 +281,7 @@
   {"piece": "ek_hs_sconce", "at": [0.3, 4.5, 0.0], "faces": "e"},
   {"piece": "pooltable", "at": [12.361, 1.737, 0.0], "faces": "s"},
   {"piece": "jvb_arcad01", "at": [15.301, 0.811, 0.0], "faces": "n"},
-  {"piece": "jvb_arcad03", "at": [16.3, 0.789, 0.0], "faces": "n"},
+  {"piece": "ek_hs_arterm", "at": [16.4, 0.85, 0.0], "faces": "n"},
   {"piece": "ek_hs_boothcnr", "at": [18.866, 1.19, 0.0], "faces": "w"},
   {"piece": "ek_hs_cafesq", "at": [18.45, 1.6, 0.0], "turn": 0},
   {"piece": "ek_hs_cocktail", "at": [4.005, 11.0, 0.0], "turn": 0},
