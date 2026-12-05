@@ -84,6 +84,7 @@ CLASH = ('srn_body', 'srn_armor')  # the packs no name of ours may be found in (
 BRIEFS = Path(__file__).with_name('briefs')
 HANDOFF_KIND = registry.KIND + '-handoff'
 TOKEN_SLOT = {token: slot for slot, row in registry.SLOTS.items() for token in row['tokens']}
+ASCII_SLOTS = ('robe', 'neck')  # the slots a part may ship as an ASCII model in: a skin the client compiles itself (`survey`)
 UNREADABLE = (ValueError, OSError, LookupError, struct.error)  # what reading a model or a material file that is not one raises
 TEXT = ('.mtr', '.2da', '.shd')  # stored with LF in the repository (.gitattributes): a carriage return would change on commit
 
@@ -318,8 +319,8 @@ def survey(folder):
     """One bake's output folder as a publication reads it: its record, the files of each of its models and what
     is wrong with it, as (model, reason) pairs. A folder that is no bake at all is refused.
 
-    A drawn piece (`brassard`; its record says `drawn`) is made from no brief, and its tint texture has no
-    material file. A piece that shows a logo (its record's `logo`) brings the logo's files, `logo.FILES`, and
+    A drawn piece (`brassard`, `lanyard`; its record says `drawn`) is made from no brief; its tint texture has a
+    material file only when it brings one (the lanyard's carries the body's neck and its maps). A piece that shows a logo (its record's `logo`) brings the logo's files, `logo.FILES`, and
     is refused when it was drawn for another strip than the kit's own: SR_NWN stores the cells."""
     folder = Path(folder)
     path = folder / 'bake.json'
@@ -342,17 +343,19 @@ def survey(folder):
     if not record['gates'].get('passed'):
         wrong.append((f'{body} {record["model"]}', 'its bake did not pass its own gates: ' + '; '.join(record['gates'].get('failures', []))[:400]))
     # a robe ships as the ASCII model it was built as: the command-line compiler refuses skin meshes, and the client
-    # compiles them itself, as it does the stock robes (`robe.fixture_record`)
+    # compiles them itself, as it does the stock robes (`robe.fixture_record`); so does a neck part with a skin, the
+    # lanyard bound to the torso (`lanyard.run`)
     ascii = set(record.get('ascii', ()))
-    require(ascii <= set(record['models']) and all(TOKEN_SLOT.get(token) == 'robe' for token in ascii),
-            f'{path}: only a robe is published as an ASCII model')
+    require(ascii <= set(record['models']) and all(TOKEN_SLOT.get(token) in ASCII_SLOTS for token in ascii),
+            f'{path}: only a robe or a neck part is published as an ASCII model')
     if record.get('compiled') != len(record['models']) - len(ascii):
         wrong.append((f'{body} {record["model"]}', 'its models were not compiled: bake it with --nwn-root'))
     supermodels = {}
     for token, model in record['models'].items():
         require(token in TOKEN_SLOT and model == registry.model_name(body, token, number), f'{path}: {model} is not the model of {token} {number} on {body}')
-        names = [model + '.mdl', model + '.plt'] + ([] if drawn else [model + '.mtr'])
         material = resources / (model + '.mtr')
+        # a drawn piece may have a material file: the lanyard's carries the body's neck and its maps (`lanyard.run`)
+        names = [model + '.mdl', model + '.plt'] + ([] if drawn and not material.is_file() else [model + '.mtr'])
         if material.is_file():
             try:
                 names += [name + '.tga' for name in material_maps(material.read_text(encoding='ascii'))]
@@ -364,7 +367,11 @@ def survey(folder):
             else:
                 files[name] = resources / name
         compiled = resources / (model + '.mdl')
-        if compiled.is_file() and token in ascii:
+        if compiled.is_file() and token in ascii and TOKEN_SLOT[token] != 'robe':  # a body part: it binds to its body's skeleton
+            blob = compiled.read_bytes()
+            if not (is_ascii_model(blob) and re.search(rf'^newmodel {re.escape(model)}\s*$', blob.decode('cp1252', errors='replace'), re.M)):
+                wrong.append((model, 'the model is not an ASCII model of its name'))
+        elif compiled.is_file() and token in ascii:
             found = ascii_supermodel(compiled.read_bytes(), model)
             if found is None:
                 wrong.append((model, 'the model is not an ASCII model of its name with a supermodel'))

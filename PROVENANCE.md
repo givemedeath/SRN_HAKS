@@ -2537,6 +2537,21 @@ animations held there. Their origin is unchanged: installed-game derivatives lik
 parts tables. Hashes: `docs/armorkit/parts-handoff.json` for the robe files,
 `docs/phenomorpher/game-ready-assets.json` for the overlays.
 
+## Badge lanyard (`srn_parts`, `srn_2da`; 2026-12-04)
+
+A badge lanyard on the neck slot (neck 2000, neckwear; model `badge-lanyard`) on all 20 SRN
+bodies: a strap round the neck, a clip, and a card holder whose card shows a corporation's
+logo. It is drawn by `tools/armorkit/lanyard.py`, not generated (user decision 2026-12-04):
+the strap is laid on the Street Casual shirt (chest 3010) and the body's own neck, and the
+card rests on the chest's front. Nothing was generated for it. Each neck part carries that
+body's own neck from `srn_body` with its tint and maps, as every neck part must; the
+lanyard is a skin bound to the torso and is shipped as an ASCII model, which the client
+compiles. The badge reads the existing logo strip through `srn_logo` (entry above); SR_NWN
+picks the cell per wearer. Files: 20 models, their material files, tint textures (one kept
+per gender, the other names in `docs/armorkit/parts-copies.json`) and three neck maps shared
+by every body. Hashes and the history records (`lanyard.py`, `logo.py`) are in
+`docs/armorkit/parts-handoff.json`.
+
 ## Firearm wave 1: Fichetti Security 600, Yamaha Pulsar, HK MP-5 TX, AK-97, Defiance T-250 (srn_weapon, srn_2da; 2026-11-17)
 
 Same origin and pipeline as the Ares Predator IV above: SR4 catalog references, then
