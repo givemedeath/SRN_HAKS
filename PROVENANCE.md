@@ -1731,6 +1731,12 @@ Talismonger service door and reagent locker, and the Spiritech service crate, py
 unit; its access kiosk stands as the Ares Depot checkpoint terminal, as the sheet set states. Neither building is
 made.
 
+Three published floor props are walked across from the same change (operator, 2026-12-05: "make the sidewalk,
+trench cover and hatch walkable"): the Happenstance sidewalk section `ek_hs_sidewalk` and the Shiawase Barrens cable
+trench cover `ek_sb_trench` and tunnel hatch `ek_sb_hatch` are laid underfoot, as the ritual circle is. Only their
+collision files change; each model converted again to the bytes it shipped with, the two Shiawase ones from the
+generated models kept in the sheet's archive. The Happenstance curb section stays a block.
+
 ## Envkit props moved to their own pack (`srn_envprop`, `srn_placeable`; 2026-11-24)
 
 With the Happenstance props `srn_placeable` came to 2,103 MB, and a hak is not built past 2 GiB: the packer
