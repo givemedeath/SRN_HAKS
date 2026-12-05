@@ -1392,7 +1392,7 @@ def draped_legs(blender, legs, bones, skin):
 
 
 TROUSER_SHADE = 160  # the trousers' even shade, in the second cloth
-SHOE_SHADE, SOLE_SHADE = 100, 70  # the boots' leather (dark: the reference's work boots, 2026-12-05) and their rubber soles
+SHOE_SHADE, SOLE_SHADE = 78, 60  # the boots' leather (dark: the reference's work boots, 2026-12-05) and their rubber soles
 
 
 def leg_marks(bones, foot_ground):
@@ -1610,22 +1610,22 @@ def paint_shoe(token, points, roles, normals, marks, legs, wear=0.5, opened=None
     shade -= SEAM_LINE * upper * _band(up - (0.07 - 0.25 * np.clip(-along - 0.01, 0, 0.1)), 0.0005) * (along < -0.01)
     shade -= 6 * upper * heel
     # the tongue and the laces over the instep, through metal eyelets either side
-    instep = upper & (normals[:, 2] > 0.25) & (along > 0.0) & (along < 0.10) & (up > 0.035)
+    instep = upper & (normals[:, 2] > 0.25) & (along > 0.0) & (along < 0.135) & (up > 0.035)  # run forward of the trouser hem (2026-12-05)
     shade = np.where(instep & (np.abs(across) < 0.016), shade - 18, shade)
-    for k in range(6):
-        at = 0.012 + k * 0.014
+    for k in range(7):
+        at = 0.034 + k * 0.014
         for sign in (-1.0, 1.0):
             r = np.hypot(across - sign * 0.017, along - at)
             eyelet = instep & (r < 0.0026)
             layer = np.where(eyelet, export.LAYERS['metal1'], layer)
             shade = np.where(eyelet, np.where(r < 0.0012, 60, 190), shade)
             height += 0.0006 * eyelet
-    lace_band = instep & (np.abs(across) < 0.017) & (along > 0.008) & (along < 0.088)
+    lace_band = instep & (np.abs(across) < 0.017) & (along > 0.030) & (along < 0.122)
     cross = np.minimum(np.abs(np.mod(along - across * 0.82, 0.014) - 0.007), np.abs(np.mod(along + across * 0.82, 0.014) - 0.007))
     lace = lace_band & (cross < 0.0017)
     tongue = instep & (np.abs(across) < 0.016) & ~lace
     layer = np.where(tongue, export.LAYERS['cloth2'], layer)
-    shade = np.where(tongue, 150 + 8 * (texture.grain(points, 0.0015, seed=88) - 0.5), shade)
+    shade = np.where(tongue, 95 + 8 * (texture.grain(points, 0.0015, seed=88) - 0.5), shade)
     layer = np.where(lace, export.LAYERS['cloth1'], layer)
     shade = np.where(lace, 150 + 30 * (cross < 0.0008), shade)
     height += 0.0010 * lace * (1 - cross / 0.0017)
