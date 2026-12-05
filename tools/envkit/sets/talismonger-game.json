@@ -34,7 +34,8 @@
         "reach": 0.15,
         "strength": 0.4
       },
-      "measuredAt": 0.11
+      "measuredAt": 0.11,
+      "underfoot": true
     },
     "ek_tm_bench": {
       "source": "local/tm-enchanting-workbench-l1",

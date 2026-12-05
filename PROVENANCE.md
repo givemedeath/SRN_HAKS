@@ -1714,7 +1714,7 @@ image model and generated locally on the shared ComfyUI from that one picture. T
 door were reduced to 3,000 triangles; the others were remeshed on the finer grid (384) and reduced to 15,000. A
 scrap the generator left beside the candle stands is cut away. Six glow at night (the circle's runes, the
 Talismonger bench's work surface, the table's crystal ball, the door's lights, the reagent jars and the library's
-orb and side strips) and none casts a light. The circle's first light is left out because the game drew its flare
+orb and side strips) and none casts a light. The circle lies underfoot and is walked across. The circle's first light is left out because the game drew its flare
 in the air over the slab, and the circle glows without it. Seven of the candles burn with the game's own flame at
 their wicks and the stands cast no light (operator, 2026-12-04: "some of those candles should be lit with a small
 flame vfx"; "remove the light from the candles and keep the glow and flames"). The ritual circle sounds as stone
