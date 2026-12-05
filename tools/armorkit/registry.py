@@ -72,8 +72,8 @@ FAMILIES = ('accessory',) + FAMILY_BLOCKS
 NECK_BANDS = {'headgear': (1000, 1499), 'back': (1500, 1999), 'neckwear': (2000, 2499), 'torso': (2500, 2999)}
 
 PART_KEYS = {'slot', 'number', 'set', 'group', 'families', 'genderedCut', 'tiers', 'neckCategory', 'coverage',
-             'channels', 'badge', 'bodies', 'mesh', 'sides', 'hide', 'colours'}
-REQUIRED = PART_KEYS - {'set', 'group', 'neckCategory', 'sides', 'hide', 'colours'}
+             'channels', 'badge', 'bodies', 'mesh', 'sides', 'hide', 'colours', 'print'}
+REQUIRED = PART_KEYS - {'set', 'group', 'neckCategory', 'sides', 'hide', 'colours', 'print'}
 TAG = re.compile(r'[a-z0-9][a-z0-9-]{0,31}')
 
 
@@ -177,6 +177,8 @@ def validate_part(part, *, publish=False):
         require(slot in BADGE_POSITIONS, label + ': logos live only on shoulder parts and neck-slot lanyards')
         require(isinstance(badge, dict) and set(badge) == {'positions'}, label + ': badge is null or {positions: [...]}')
         _unique(badge['positions'], BADGE_POSITIONS[slot], label + ': badge positions')
+    if 'print' in part:  # a chest that shows a T-shirt print on its own badge, set per wearer (`prints`; user, 2026-12-04)
+        require(slot == 'chest' and part['print'] is True, label + ': print is true, and only on a chest part')
     if 'sides' in part:
         require(len(SLOTS[slot]['tokens']) == 2, label + ': sides belongs to paired slots')
         _unique(part['sides'], ('l', 'r'), label + ': sides')
@@ -229,7 +231,9 @@ def handoff(parts):
     (the units digit). A part's `badge` says where it shows a logo, and its `colours`, where it has them, the
     colour its design wears each of its channels in, as sRGB 0-255: a suggestion to start an item's colours
     from (the nearest of the game's palette), not a rule. The shared logo material, its parameter and the
-    logo cells are added by the publication, as `logo`, with the first part that has a badge."""
+    logo cells are added by the publication, as `logo`, with the first part that has a badge. A chest's `print`
+    says it shows a T-shirt print on a badge of its own (`prints`); the print's material, parameter and cells are
+    added so, as `print`."""
     rows = []
     for part in parts:
         slot = SLOTS[part['slot']]

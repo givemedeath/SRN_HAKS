@@ -280,6 +280,189 @@ class LogoTests(unittest.TestCase):
             self.assertIn(f'(vVertexTexCoords.x + LogoCell) / {len(logo.CELLS)}.0', (Path(folder) / 'srn_vslogo.shd').read_text(encoding='ascii'))
 
 
+class PrintTests(unittest.TestCase):
+    def test_the_print_strip_holds_each_print_cut_out_in_its_cell(self):
+        from . import prints
+        self.assertEqual(prints.cells(), {'troll-pride': 1, 'barrens': 2, 'jack-in': 3})  # a cell keeps its number: SR_NWN stores it
+        strip = prints.strip()
+        self.assertEqual(strip.shape, (prints.CELL, prints.CELL * len(prints.CELLS), 4))
+        self.assertEqual(float(strip[:, :prints.CELL, 3].max()), 0.0)  # cell 0 is clear: an unset wearer shows no print
+        self.assertEqual(float(strip[:, 4 * prints.CELL:, 3].max()), 0.0)
+        for name, cell in prints.cells().items():
+            picture = strip[:, cell * prints.CELL:(cell + 1) * prints.CELL]
+            alpha = picture[..., 3]
+            self.assertTrue(alpha[0].max() < 0.05 and alpha[-1].max() < 0.05 and 0.15 < alpha.mean() < 0.6 and alpha.max() == 1.0, name)
+            self.assertGreater(float(np.abs(picture - picture[:, ::-1]).mean()), 0.01, name)  # lettering: a mirrored badge would show
+
+    def test_the_print_material_is_the_logos_on_its_own_strip_and_value(self):
+        from . import prints
+        with tempfile.TemporaryDirectory() as folder:
+            self.assertEqual(prints.write(folder), ['srn_print.mtr', 'srn_vsprint.shd', 'srn_prints.tga'])
+            material = (Path(folder) / 'srn_print.mtr').read_text(encoding='ascii')
+            self.assertEqual(material, 'customshaderVS srn_vsprint\ncustomshaderFS fslit\ntexture0 srn_prints\nparameter float PrintCell 0.0\n')
+            shader = (Path(folder) / 'srn_vsprint.shd').read_text(encoding='ascii')
+            self.assertIn('uniform float PrintCell;', shader)
+            self.assertIn(f'(vVertexTexCoords.x + PrintCell) / {len(prints.CELLS)}.0;', shader)
+            self.assertNotIn('LogoCell', shader)
+            blob = (Path(folder) / 'srn_prints.tga').read_bytes()
+            self.assertEqual((blob[16], blob[17], int.from_bytes(blob[12:14], 'little')), (32, 8, prints.CELL * len(prints.CELLS)))
+
+    def test_a_print_must_be_cut_out(self):
+        from PIL import Image
+        from . import prints
+        with tempfile.TemporaryDirectory() as folder:
+            for name in prints.cells():
+                Image.new('RGB', (prints.CELL, prints.CELL), (200, 30, 30)).save(Path(folder) / (name + '.png'))
+            with self.assertRaisesRegex(ValueError, 'cut out with alpha'):
+                prints.strip(folder)
+
+    @staticmethod
+    def chest(bump=0.0):
+        """A rounded chest from the waist (z 1.1) to the neck (z 1.6), 40 cm across and 24 cm deep, facing +y; with
+        `bump`, a ridge that far forward across its upper front, as a strap or a pouch stands."""
+        turns, rows = 48, 21
+        angle = np.linspace(0.0, 2 * np.pi, turns, endpoint=False)
+        z = np.linspace(1.1, 1.6, rows)
+        x = 0.2 * np.cos(angle)[None].repeat(rows, 0)
+        y = 0.12 * np.sin(angle)[None].repeat(rows, 0) + bump * (np.abs(z - 1.45) < 0.03)[:, None] * (np.sin(angle) > 0.5)[None]
+        vertices = np.stack([x, y, z[:, None].repeat(turns, 1)], -1).reshape(-1, 3)
+        faces = []
+        for row in range(rows - 1):
+            for k in range(turns):
+                a, b, c, d = row * turns + k, row * turns + (k + 1) % turns, (row + 1) * turns + (k + 1) % turns, (row + 1) * turns + k
+                faces += [(a, c, b), (a, d, c)]
+        bones = {bone: np.eye(4) for bone in ('torso_g', 'neck_g')}
+        bones['torso_g'][2, 3], bones['neck_g'][2, 3] = 1.1, 1.6
+        return vertices, np.array(faces), bones
+
+    def test_a_fold_between_the_samples_stays_behind_the_badge_as_it_is_drawn(self):
+        from . import prints
+        # a flat front with one sharp peak 4 mm forward, narrower than the grid's samples and off them
+        across = np.linspace(-0.15, 0.15, 82)
+        x, z = np.meshgrid(across, across + 0.3)
+        y = np.zeros_like(x)
+        peak = np.unravel_index(np.argmin(np.hypot(x - 0.011, z - 0.311)), x.shape)
+        y[peak] = 0.004
+        vertices = np.stack([x, y, z], -1).reshape(-1, 3)
+        index = np.arange(x.size).reshape(x.shape)
+        a, b, c, d = index[:-1, :-1].ravel(), index[:-1, 1:].ravel(), index[1:, 1:].ravel(), index[1:, :-1].ravel()
+        faces = np.concatenate([np.stack([a, b, c], 1), np.stack([a, c, d], 1)])
+        (points, badge, _), standing, missed, through, _ = prints.lay(vertices, faces, 0.0, 0.3, 0.2)
+        fine = np.linspace(-0.0999, 0.0999, 157)  # off the grid's samples
+        surface = prints.front(vertices, faces, -fine, 0.3 + fine)
+        drawn = prints.front(points, badge, -fine, 0.3 + fine)
+        self.assertEqual((missed, through), (0, 0.0))
+        self.assertGreaterEqual(float((drawn - surface).min()), prints.LIFT / 2 - 1e-6)
+        self.assertLessEqual(prints.standoff((vertices, faces), (points, badge))[0], -prints.LIFT / 2 + 1e-6)
+
+    def test_a_ridge_whose_ends_lie_beyond_the_badge_stays_behind_it(self):
+        from . import prints
+        # a 4 mm ridge 2 mm wide running up the whole front, its vertices far above and below the badge and its
+        # crest between two columns of the grid's samples: only where its edges cross the badge's lines find it
+        crest = (8 - 6.875) * 0.2 / prints.GRID  # x of column 6.875 of a 0.2 m badge centred on x 0
+        section = [(-0.5, 0.0), (crest - 0.001, 0.0), (crest, 0.004), (crest + 0.001, 0.0), (0.5, 0.0)]
+        vertices = np.array([(x, y, z) for z in (-1.0, 1.0) for x, y in section])
+        faces = np.array([face for k in range(4) for face in ((k, k + 1, k + 6), (k, k + 6, k + 5))])
+        (points, badge, _), _, missed, through, _ = prints.lay(vertices, faces, 0.0, 0.0, 0.2)
+        self.assertEqual((missed, through), (0, 0.0))
+        self.assertLessEqual(prints.standoff((vertices, faces), (points, badge))[0], -prints.LIFT / 2 + 1e-6)
+        # without the crossings, the grid's samples alone leave the crest through the badge
+        with unittest.mock.patch.object(prints, 'peaks', lambda *given: (np.zeros(0), np.zeros(0), np.zeros(0))):
+            (points, badge, _), _, _, _, _ = prints.lay(vertices, faces, 0.0, 0.0, 0.2)
+        self.assertGreater(prints.standoff((vertices, faces), (points, badge))[0], 0.0)
+
+    def test_a_patch_off_the_chest_counts_as_standing_off_and_a_crease_does_not(self):
+        from . import prints
+        everywhere = np.ones((prints.GRID + 1, prints.GRID + 1))
+        # the rule itself: a gap over a patch DIP square counts, a crease a sample wide does not
+        step = 0.0025
+        gap = np.zeros((65, 65))
+        gap[20, :] = 0.03  # a crease across the badge
+        seen = np.ones_like(gap, bool)
+        self.assertEqual(prints.wide_gap(gap, seen, step), 0.0)
+        gap[30:40, 30:40] = 0.015  # a patch 2.25 cm square
+        self.assertAlmostEqual(prints.wide_gap(gap, seen, step), 0.015)
+        self.assertEqual(prints.wide_gap(gap, np.zeros_like(seen), step), 0.0)  # where no print shows
+        gap[30:37, 30:37] = 0.0  # 1.75 cm left of it a side: narrower than DIP
+        gap[:30, :] = gap[41:, :] = 0.0
+        self.assertEqual(prints.wide_gap(gap, seen, step), 0.0)
+        # a band running slantwise counts by its width across, as one running along the grid
+        row, column = np.meshgrid(np.arange(65), np.arange(65), indexing='ij')
+        for width, counts in ((0.023, True), (0.015, False)):
+            band = np.where(np.abs(row - column) * step / np.sqrt(2) <= width / 2, 0.015, 0.0)
+            self.assertEqual(prints.wide_gap(band, seen, step) > 0, counts, width)
+        for width, counts in ((0.006, False), (0.04, True)):
+            # a flat front with a square well 2 cm deep centred inside a cell, away from its corners; its walls a
+            # millimetre wide
+            edges = [0.00625 + sign * (width / 2 + wall) for sign in (-1, 1) for wall in (-0.0005, 0.0005)]
+            across = np.unique(np.concatenate([np.linspace(-0.15, 0.15, 31), edges]))
+            x, z = np.meshgrid(across, across)
+            index = np.arange(x.size).reshape(x.shape)
+            a, b, c, d = index[:-1, :-1].ravel(), index[:-1, 1:].ravel(), index[1:, 1:].ravel(), index[1:, :-1].ravel()
+            faces = np.concatenate([np.stack([a, b, c], 1), np.stack([a, c, d], 1)])
+            y = np.where(np.maximum(np.abs(x - 0.00625), np.abs(z - 0.00625)) < width / 2, -0.02, 0.0)
+            vertices = np.stack([x, y, z], -1).reshape(-1, 3)
+            (points, badge, _), standing, _, _, apart = prints.lay(vertices, faces, 0.0, 0.0, 0.2)
+            seen = prints.fine_seen(everywhere, len(apart))
+            off = max(float(standing.max()), prints.wide_gap(apart, seen, 0.2 / (len(apart) - 1)))  # as `place` reads it
+            compiled = prints.standoff((vertices, faces), (points, badge), everywhere)[1]
+            if counts:  # a well wider than a patch: the badge clears its rim and stands off its floor
+                self.assertGreater(min(off, compiled), prints.OFF, width)
+            else:  # a crease inside a cell the print bridges, 2 cm over its floor
+                self.assertGreater(float(np.nanmax(apart)), 0.015, width)
+                self.assertLess(max(off, compiled, float(standing.max())), 0.005, width)
+            # where no print shows, the badge may stand off unseen
+            self.assertLess(prints.standoff((vertices, faces), (points, badge), np.zeros_like(everywhere))[1], 0.005)
+
+    def test_a_print_lies_on_the_chest_front_reading_right_and_never_behind_it(self):
+        from . import prints
+        for bump in (0.0, 0.03):
+            vertices, faces, bones = self.chest(bump)
+            (points, badge, uvs), report = prints.place(vertices, faces, bones)
+            self.assertEqual(logo.reads_right(points, badge, uvs, prints.OUTWARD, prints.UP), [])
+            self.assertEqual(report['missed'], 0)
+            # half the width at 62% of the way from the waist to the neck, no taller than half that way
+            self.assertAlmostEqual(report['side'], min(0.5 * 0.4, 0.5 * 0.5), delta=0.01)
+            self.assertAlmostEqual(report['centre'][1], 1.1 + 0.62 * 0.5, places=6)
+            # every surface sample under the print is behind the badge as the badge is drawn between its corners
+            side, (middle, centre) = report['side'], report['centre']
+            fine = np.linspace(-side / 2, side / 2, prints.GRID * prints.FINE + 1)
+            surface = prints.front(vertices, faces, middle - fine, centre + fine)
+            drawn = prints.front(points, badge, middle - fine, centre + fine)
+            self.assertGreaterEqual(float((drawn - surface).min()), prints.LIFT / 2 - 1e-9, bump)
+            self.assertLess(report['off'], 0.01 if not bump else 0.05)
+            self.assertEqual(report['through'], 0.0)
+        # a badge on either strip is left out of a part's surface: `measure` names the strips the two modules draw from
+        from . import measure
+        self.assertEqual(set(measure.BADGES), {logo.STRIP, prints.STRIP})
+        # lifts that run out before the bulge is under the badge leave the chest coming through it, and say so
+        vertices, faces, bones = self.chest(0.03)
+        with unittest.mock.patch.object(prints, 'ROUNDS', 0), unittest.mock.patch.object(prints, 'LIFT', 0.0):  # corners on a rounded chest
+            _, report = prints.place(vertices, faces, bones)
+        self.assertGreater(report['through'], 0.0)
+
+    def test_the_badge_node_is_added_once_as_the_last_node_and_alone_transparent(self):
+        from . import prints
+        text = ('newmodel pmh0_chest3010\nbeginmodelgeom pmh0_chest3010\nnode dummy pmh0_chest3010\n  parent NULL\nendnode\n'
+                'node trimesh pmh0_chest3010g\n  parent pmh0_chest3010\n  bitmap pmh0_chest3010\n  transparencyhint 0\nendnode\n'
+                'endmodelgeom pmh0_chest3010\ndonemodel pmh0_chest3010\n')
+        quad = (np.zeros((3, 3)), np.array([[0, 1, 2]]), np.zeros((3, 2)), np.tile([0.0, 1.0, 0.0], (3, 1)))
+        done = prints.with_badge(text, 'pmh0_chest3010', prints.node_text('pmh0_chest3010', *quad))
+        self.assertLess(done.index('node trimesh pmh0_chest3010p'), done.index('endmodelgeom'))
+        self.assertGreater(done.index('node trimesh pmh0_chest3010p'), done.index('node trimesh pmh0_chest3010g'))
+        self.assertEqual(logo.node_failures(done, 'pmh0_chest3010p', prints.MATERIAL, prints.STRIP), [])
+        self.assertIn('does not name', logo.node_failures(done, 'pmh0_chest3010p')[0])  # the logo's material is not the print's
+        with self.assertRaisesRegex(ValueError, 'already carries a print'):
+            prints.with_badge(done, 'pmh0_chest3010', prints.node_text('pmh0_chest3010', *quad))
+        # given the print again, the old badge goes and the chest is as it was
+        self.assertEqual(prints.without_badge(done, 'pmh0_chest3010'), text)
+        self.assertEqual(prints.without_badge(text, 'pmh0_chest3010'), text)
+        again = prints.with_badge(prints.without_badge(done, 'pmh0_chest3010'), 'pmh0_chest3010', prints.node_text('pmh0_chest3010', *quad))
+        self.assertEqual((again.count('node trimesh pmh0_chest3010p'), again), (1, done))
+        # a strip that grew cells is read for its cover all the same
+        self.assertEqual(prints.cover(alpha=np.zeros((prints.CELL, prints.CELL * 16))).shape, (prints.GRID + 1, prints.GRID + 1))
+
+
 class BrassardTests(unittest.TestCase):
     def test_the_band_is_accent_cloth_hemmed_in_leather(self):
         from . import export
@@ -323,7 +506,7 @@ class BrassardTests(unittest.TestCase):
         band = opaque.replace('  bitmap pmh0_shol1000\n', '  bitmap pmh0_shol1000\n  transparencyhint 1\n  alpha 0.99\n')
         self.assertIn('not a transparent node', brassard.badge_failures('pmh0_shol1000', band)[0])
         moved = band.replace('  materialname srn_logo\n', '  materialname srn_logo\n  transparencyhint 1\n  alpha 0.99\n')
-        self.assertIn('the band is a transparent node', brassard.badge_failures('pmh0_shol1000', moved)[0])
+        self.assertIn('another node is a transparent node', brassard.badge_failures('pmh0_shol1000', moved)[0])
         self.assertIn('no badge node', brassard.badge_failures('pmh0_shol1000', text.replace('pmh0_shol1000b', 'pmh0_shol1000x'))[0])
         with self.assertRaises(ValueError):
             brassard.model_text('pmh0_shoulderl01000', mesh, mesh)

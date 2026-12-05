@@ -212,18 +212,7 @@ def model_text(name, band, badge):
 def badge_failures(name, text):
     """Why the ASCII model `text` of brassard `name` does not carry its badge as it must, as a list: the badge's own
     node names the logo material and strip and is the one transparent node (`logo.BADGE_LINES`); the band stays opaque."""
-    band_text, found, badge_text = text.partition(f'node trimesh {name}b\n')
-    if not found:
-        return [f'{name}: the model has no badge node {name}b']
-    badge_lines = {line.strip() for line in badge_text.partition('endnode')[0].splitlines()}
-    transparent = {line.strip() for line in logo.BADGE_LINES}
-    if f'materialname {logo.MATERIAL}' not in badge_lines or f'bitmap {logo.STRIP}' not in badge_lines:
-        return [f'{name}: the badge does not name the logo material and strip']
-    if not transparent <= badge_lines:
-        return [f'{name}: the badge is not a transparent node: its clear texels would draw black']
-    if transparent & {line.strip() for line in band_text.splitlines()}:
-        return [f'{name}: the band is a transparent node: only the badge may be']
-    return []
+    return [f'{name}: {reason}' for reason in logo.node_failures(text, name + 'b', logo.MATERIAL, logo.STRIP)]
 
 
 def run(output, body_pack, number, *, body='pmh0', outfit=None, packs=(), game=None, resources=()):
