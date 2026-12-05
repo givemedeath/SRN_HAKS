@@ -39,10 +39,10 @@
    "leather1": 114
   },
   "foot": {
-   "leather1": 127,
-   "leather2": 173,
+   "leather1": 3,
+   "leather2": 23,
    "cloth1": 23,
-   "cloth2": 127,
+   "cloth2": 95,
    "metal1": 6
   },
   "neck": {

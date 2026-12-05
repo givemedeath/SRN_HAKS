@@ -343,11 +343,12 @@ def clipped(vertices, faces, columns, point, normal, height=None, sources=False)
     return out + (np.array(from_near, int), np.array(from_far, int)) if sources else out
 
 
-def shaped(points, point, normal, ring, under, blend=BLEND, margin=MARGIN, keep=None):
+def shaped(points, point, normal, ring, under, blend=BLEND, margin=MARGIN, keep=None, fade=None):
     """`points` with those within `blend` of a joint plane brought to its envelope `ring` (16 radii about the joint's
     axis, `seams.frame`): an under end no farther out than `margin` inside it, an over end no nearer in than `margin`
     outside it, fully at the plane and less with the distance from it (one smooth slope). `keep` flags points left
-    as they are."""
+    as they are. `fade` (metres), on an under end, lets points on the part's own side of the plane farther out than
+    the envelope by up to it go less and less: a boot's toe in front of the ankle is the boot's, not the ankle's end."""
     points = np.array(points, float)
     normal = seams.unit(normal)
     u, w = seams.frame(normal)
@@ -359,6 +360,8 @@ def shaped(points, point, normal, ring, under, blend=BLEND, margin=MARGIN, keep=
     target = seams.around(ring, angle) + (-margin if under else margin)
     t = np.clip(1.0 - (np.abs(height) - PLATEAU) / blend, 0.0, 1.0)
     weight = t * t * (3 - 2 * t)
+    if fade is not None and under:
+        weight = weight * np.where(height > 0, 1.0 - _smooth(target + 0.005, target + fade, radius), 1.0)
     # an over end's dome past the plane is drawn in toward the axis: only its rim is brought out, not its middle; short
     # of the plane all of it is (a trouser leg's hem round the heel the ankle's ring holds, 2026-12-05)
     # and so is the first of the dome, within `PLATEAU` past it, but for its very middle: on a coarse end the faces from
@@ -1098,6 +1101,7 @@ JOIN_GATHER = 0.08  # metres from the knee and the ankle over which a trouser le
 KNEE_FLARE = (0.002, 0.05)  # metres inside the knee's envelope a shin's top is drawn out to, and below the plane that eases off
 SEEN_INSIDE = 0.85  # a trouser end's dome and cap are drawn this much of their cloth's shade: a hem's underside is seen from below
 TOE_BOX = (0.62, 0.80)  # a shoe's toe box: from this far along the foot (0 heel, 1 toe) its slices are raised and widened to the ball's, rounding off past the second
+BOOT_FADE = 0.03  # metres past the ankle's envelope a boot's foot is drawn in to it less and less: its toe box is its own
 SHOE_LOOSE, SHOE_GAP = 0.005, 0.003  # metres a shoe stands off the foot, and at the least
 SHOE_BRIDGE = 90  # rounds the foot is evened before the shoe is kept off it: a shoe does not show the toes
 RELAX = 60  # rounds a shoe is evened over its toe box
@@ -1179,7 +1183,7 @@ def fitted(token, slot, side, bones, skin, own, contract, body, built, loose, ga
                 u, w = seams.frame(normal)
                 factor = seams.around(factor, np.arctan2((shell - point) @ w, (shell - point) @ u))  # a sector is centred on its direction (`seams.sectors`)
                 shell = shell + np.where(height < 0, height * (factor - 1.0), 0.0)[:, None] * normal
-            shell = shaped(shell, point, normal, ring, under=True)
+            shell = shaped(shell, point, normal, ring, under=True, fade=BOOT_FADE if slot == 'foot' else None)
             if joint == 'knee':  # its top drawn out to the envelope, so no lip is seen under the thigh's hem (2026-12-05)
                 shell = flared(shell, point, normal, ring - KNEE_FLARE[0], KNEE_FLARE[1])
             hidden = measure.winding(v, *body_part(other)) > 0.5
@@ -1328,6 +1332,7 @@ def trousers_and_shoes(bones, skin, own, contract, body, chest):
     """{'pelvis', 'legl', 'legr', 'shinl', 'shinr', 'footl', 'footr'}: the work trousers and shoes on one body, cut from
     its parts, each brought to the contract at its joins and drawn back under what goes over it (the shirt's chest
     over the trousers at the waist, the trousers over the shoes at the ankles), and the notes of their making."""
+    from . import boot
     made, notes = {}, {}
     built = {'chest': chest}
     loose, gap = LEG['pelvis']
@@ -1347,19 +1352,47 @@ def trousers_and_shoes(bones, skin, own, contract, body, chest):
                                            shape=lambda shell, base, ways, faces, a=knee, b=ankle: hung_along(shell, a, b, LEG_HANG['shin']))
         built[token] = made[token]
         token = 'foot' + side
-        shape, ground = sole(own(token)['v'])
-        made[token], notes[token] = fitted(token, 'foot', side, bones, skin, own, contract, body, built, SHOE_LOOSE, SHOE_GAP, shape=shape,
-                                           bridge=SHOE_BRIDGE)
+        foot_v = np.asarray(own(token)['v'], float)
+        last = boot.Last(foot_v, float(foot_v[:, 2].min()) - GROUND)  # a work boot on a last, not the foot's own shape (user, 2026-12-05)
+        made[token], notes[token] = fitted(token, 'foot', side, bones, skin, own, contract, body, built, SHOE_LOOSE, SHOE_GAP,
+                                           shape=boot.shape(last), bridge=SHOE_BRIDGE)
         built[token] = made[token]
         shoe = made[token]
-        low = (shoe['v'][shoe['f']][:, :, 2] < ground + 1e-5).all(axis=1)
-        shoe['role'] = np.where(low, ROLES.index('sole'), shoe['role'])
-        notes[token]['ground'] = round(ground, 4)
+        sole_v, sole_f = boot.slab(last)
+        shoe['f'] = np.concatenate([shoe['f'], sole_f + len(shoe['v'])])
+        shoe['v'] = np.concatenate([shoe['v'], sole_v])
+        shoe['role'] = np.concatenate([shoe['role'], np.full(len(sole_f), ROLES.index('sole'))])
+        notes[token]['faces'] = int(len(shoe['f']))
+        notes[token]['ground'] = round(last.ground, 4)
     return made, notes
 
 
+DRAPED = {'leg': ('thigh', 0.05), 'shin': ('shin', 0.05)}  # model token stem: (slot, how much it is grown as it falls); the
+# trousers' seat is left as cut: under the apron, belt and shirt, and draped it crumples between its three held ends
+
+
+def draped_legs(blender, legs, bones, skin):
+    """The trouser legs in `legs` let fall as cloth in Blender (`drape`), each over the body's own part under it, in
+    place: what moved, in metres at the most, by part."""
+    from . import drape
+    parts = {}
+    for token in sorted(legs):
+        stem = token.rstrip('lr')
+        if stem in DRAPED and token != 'pelvis':
+            slot, grow = DRAPED[stem]
+            v = legs[token]['v']
+            parts[token] = {'v': v, 'f': legs[token]['f'], 'grow': grow, 'pins': drape.pins(v, bones, slot, token[-1]),
+                            'colliders': [(np.asarray(skin[token][0], float), np.asarray(skin[token][1], int))]}
+    fallen = drape.drape(blender, parts)
+    moved = {}
+    for token, points in fallen.items():
+        moved[token] = round(float(np.abs(points - legs[token]['v']).max()), 4)
+        legs[token]['v'] = points
+    return moved
+
+
 TROUSER_SHADE = 160  # the trousers' even shade, in the second cloth
-SHOE_SHADE, SOLE_SHADE = 150, 70  # the shoes' leather and their rubber soles
+SHOE_SHADE, SOLE_SHADE = 100, 70  # the boots' leather (dark: the reference's work boots, 2026-12-05) and their rubber soles
 
 
 def leg_marks(bones, foot_ground):
@@ -1541,6 +1574,7 @@ def paint_trousers(token, points, roles, normals, marks, legs, wear=0.5, opened=
 def paint_shoe(token, points, roles, normals, marks, legs, wear=0.5, opened=None):
     """(shade, layer, height) per texel of a shoe: pebbled leather (the first leather), the rubber sole with its tread
     and a stitched welt (the second), a toe cap, the heel counter, the padded tongue (the second cloth) under criss-crossed laces (the first cloth) through metal eyelets (the first metal), scuffs at the toe."""
+    from . import boot
     leg = legs[token[-1]]
     ground, ankle = leg['ground'], leg['ankle']
     shade = np.full(len(points), float(SHOE_SHADE))
@@ -1550,14 +1584,21 @@ def paint_shoe(token, points, roles, normals, marks, legs, wear=0.5, opened=None
     up = points[:, 2] - ground
     along = points[:, 1] - ankle[1]  # forward from the ankle
     across = (points[:, 0] - ankle[0]) * leg['out']  # out from the foot's middle
-    rubber = (up < SOLE) | (roles == ROLES.index('sole'))
+    rubber = roles == ROLES.index('sole')
     layer = np.where(rubber, export.LAYERS['leather2'], layer)
     shade = np.where(rubber, SOLE_SHADE + 8 * (texture.grain(points, 0.004, seed=85) - 0.5), shade)
-    tread = (roles == ROLES.index('sole')) & (np.sin(along * 2 * np.pi / 0.009) > 0.3)
-    shade -= 18 * tread
-    height -= 0.0008 * tread
-    shade -= SEAM_LINE * _band(up - SOLE, 0.0005)
-    shade -= STITCHED * ~rubber * _stitches(up - SOLE - 0.003, along + across)
+    # the sole: a lug tread underneath, a groove round its edge, the welt's top stitched round the boot
+    under = rubber & (normals[:, 2] < -0.5)
+    lugs = under & ((np.sin(along * 2 * np.pi / 0.014) > 0.2) | (np.abs(np.sin(across * 2 * np.pi / 0.020)) > 0.85))
+    shade -= 22 * lugs
+    height -= 0.0010 * lugs
+    edge = rubber & (np.abs(normals[:, 2]) < 0.5)
+    shade -= SEAM_LINE * edge * _band(up - 0.45 * boot.SLAB, 0.0007)
+    welt = rubber & (normals[:, 2] > 0.5)
+    shade += 14 * welt
+    shade -= STITCHED * welt * _stitches(np.full(len(points), 0.0), along + across)
+    shade -= SEAM_LINE * ~rubber * _band(up - boot.SLAB, 0.0006)
+    shade -= STITCHED * ~rubber * _stitches(up - boot.SLAB - 0.004, along + across)
     toe = along.max() if len(along) else 0.0
     upper = ~rubber
     # the toe cap's seam, round the front of the foot
@@ -1644,16 +1685,19 @@ def joined(meshes):
 
 
 def run(output, body_pack, body_textures, number, xatlas, *, body='pmh0', game=None, packs=(), resources=(), wear=0.5,
-        model='street-vendor'):
+        model='street-vendor', blender=None):
     """Build the street vendor's outfit for `body`, write and gate it: the work shirt with the hoodie's hood, trousers and
     shoes, the bib apron on the neck slot (`bib`, a skin: shipped as ASCII, with its dirty variant) and the utility belt
-    (`utility`). The record, also written as `<output>/bake.json`. With `game` the models are compiled."""
+    (`utility`). The record, also written as `<output>/bake.json`. With `game` the models are compiled; with `blender`
+    (an installed Blender's path) the trouser legs are draped as cloth (`drape`, `DRAPED`)."""
     import functools
     bones, skin = measure.body(body_pack, body)
     own = functools.lru_cache(maxsize=None)(lambda token: bodyskin.body_part(body_pack, body_textures, body, token, bones))
     contract = seams.load_contract()
     parts, notes = shirt(bones, skin, own, contract, body)
     legs, leg_notes = trousers_and_shoes(bones, skin, own, contract, body, parts['chest'])
+    if blender is not None:
+        leg_notes['draped'] = draped_legs(blender, legs, bones, skin)
     parts.update(legs)
     notes.update(leg_notes)
     marks = landmarks(bones)
