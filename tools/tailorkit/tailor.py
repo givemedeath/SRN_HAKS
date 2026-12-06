@@ -1757,13 +1757,24 @@ def paint_shoe(token, points, roles, normals, marks, legs, wear=0.5, opened=None
 
 # --- Writing and gating one body's garment ---
 
+def collapsed(vertices, faces, places=6):
+    """Which faces have two corners at one point as a model writes them (`places` decimals, `export.model_text`): the
+    game's compiler drops such a face. Seen on the female boots and chests, where the shaping drew two points of a
+    sliver together (2026-12-06)."""
+    printed = np.round(np.asarray(vertices, float), places)[np.asarray(faces)]
+    same = lambda a, b: np.all(printed[:, a] == printed[:, b], axis=1)
+    return same(0, 1) | same(1, 2) | same(2, 0)
+
+
 def write_part(ascii_dir, resources, body, token, number, laid, bones):
     """Write one part: its ASCII model and tint texture into `ascii_dir`, its tint texture, normal map, roughness map
     and material file into `resources`. Returns the model's name."""
     name = registry.model_name(body, token, number)
     bone = np.asarray(bones[seams.BONES[token]], float)
     require(np.linalg.det(bone[:3, :3]) > 0, name + ': a mirrored bone would turn the part inside out')
-    text = export.model_text(name, export.to_bone(laid['v'], bone), laid['f'], laid['uv'], export.to_bone(laid['n'], bone, direction=True))
+    local = export.to_bone(laid['v'], bone)
+    faces = laid['f'][~collapsed(local, laid['f'])]  # the compiler drops them, and refuses a model that lost faces
+    text = export.model_text(name, local, faces, laid['uv'], export.to_bone(laid['n'], bone, direction=True))
     (Path(ascii_dir) / (name + '.mdl')).write_text(text, encoding='cp1252', newline='\n')
     (Path(ascii_dir) / (name + '.plt')).write_bytes(export.tint(*laid['tint']))
     shutil.copyfile(Path(ascii_dir) / (name + '.plt'), Path(resources) / (name + '.plt'))

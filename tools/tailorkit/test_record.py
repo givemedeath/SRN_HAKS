@@ -75,5 +75,13 @@ class SourceTest(unittest.TestCase):
             self.assertNotEqual(tailor.source_digest(work), before)
 
 
+class CollapsedTest(unittest.TestCase):
+    def test_a_face_with_two_corners_at_one_written_point_is_found(self):
+        import numpy as np
+        vertices = np.array([[0, 0, 0], [1e-7, 0, 0], [0, 1, 0], [1, 0, 0], [0, 0, 1e-5]], float)
+        faces = np.array([[0, 1, 2], [0, 3, 2], [3, 2, 4], [4, 0, 3]])
+        self.assertEqual(tailor.collapsed(vertices, faces).tolist(), [True, False, False, False])
+
+
 if __name__ == '__main__':
     unittest.main()
