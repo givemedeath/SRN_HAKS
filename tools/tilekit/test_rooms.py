@@ -129,19 +129,44 @@ class Made(unittest.TestCase):
             rooms.lighter(pieces, None, {'stool': 10})
         with tempfile.TemporaryDirectory() as folder:
             rooms_ = Path(folder) / 'rooms'; self.assertEqual(rooms.budgets(rooms_), {})
-            for most, wanted in ((600, None), (99, '100 to'), (rooms.MOST + 1, '100 to'), (600.0, '100 to')):
+            for most, wanted in ((600, None), (99, '100 to'), (rooms.MORE + 1, '100 to'), (rooms.MOST + 1, None), (600.0, '100 to')):
                 rooms.budgets_path(rooms_).write_text(json.dumps({'stool': most}), encoding='utf-8')
                 if wanted:
                     with self.assertRaisesRegex(ValueError, wanted):
                         rooms.budgets(rooms_)
                 else:
-                    self.assertEqual(rooms.budgets(rooms_), {'stool': 600})
+                    self.assertEqual(rooms.budgets(rooms_), {'stool': most})
             rooms.budgets_path(rooms_).write_text(json.dumps({'stool': 600}), encoding='utf-8'); self.assertEqual(rooms.budgets(rooms_, {'bar': {'props': [{'piece': 'stool'}]}}), {'stool': 600})
             with self.assertRaisesRegex(ValueError, 'no room has.*: stool'):  # a misspelt name would leave its piece heavy unseen
                 rooms.budgets(rooms_, {'bar': {'props': [{'piece': 'stol'}]}})
             rooms.budgets_path(rooms_).write_text('[]', encoding='utf-8')
             with self.assertRaisesRegex(ValueError, 'an object'):
                 rooms.budgets(rooms_)
+
+    def test_a_prop_that_loses_its_shape_when_reduced_is_refused(self):  # a table lost its crystal ball and chairs, a shelf rose 6 cm (2026-12-05)
+        pieces = {'table': piece('table', box('top', -1, 1, -0.5, 0.5, 0, 1.05))}
+
+        def blender(top):
+            def run(command, **_):
+                target = Path(command[-1]); jobs = json.loads(Path(command[-2]).read_text(encoding='utf-8'))
+                self.assertEqual({job['keep'] for job in jobs}, {rooms.KEPT}); self.assertEqual(sum(job['most'] for job in jobs), 10)
+                target.write_text(json.dumps([{'verts': [[-1, -0.5, 0], [1, -0.5, 0], [1, 0.5, top]], 'faces': [[0, 1, 2]], 'uvs': [[0, 0]] * 3}]), encoding='utf-8')
+                return mock.Mock(returncode=0, stdout='', stderr='')
+            return run
+        with mock.patch('tools.tilekit.rooms.subprocess.run', blender(1.04)):
+            self.assertEqual(sum(len(node.faces) for node in rooms.lighter(pieces, 'blender', {'table': 10})['table'] if node.rendered), 1)
+        with mock.patch('tools.tilekit.rooms.subprocess.run', blender(0.767)), self.assertRaisesRegex(ValueError, r'lose their shape.*table \(its top -28 cm\)'):
+            rooms.lighter(pieces, 'blender', {'table': 10})
+        self.assertEqual(rooms.reshaped([[(0, 0, 0), (1, 1, 1)]], [[(0, 0, 0.057), (1, 1, 1)]]), '')  # unwelded, a cabinet's back stood out 6 cm
+        self.assertEqual(rooms.reshaped([[(0, 0, 0), (1, 1, 1)]], [[(0, -0.08, 0), (1, 1, 1)]]), 'its south side -8 cm')
+
+    def test_a_furnished_tile_over_its_triangles_is_refused(self):  # the pilots' 39,600 and 10k more (user, 2026-12-05)
+        self.assertEqual(rooms.FACES, 49600); faces = made(CHAIR)[1]['faces']['tst_denf_01']
+        with mock.patch.object(rooms, 'FACES', faces - 1), self.assertRaisesRegex(ValueError, f'den: a tile of a room draws at most .*tst_denf_01 draws {faces:,} triangles'):
+            made(CHAIR)
+        quad = piece('quad', ['node trimesh quad', '  parent quad', '  verts 4', *['    %d %d 0' % corner for corner in ((0, 0), (1, 0), (1, 1), (0, 1))],
+                              '  tverts 6', *['    %g %g 0' % uv for uv in ((0, 0), (1, 0), (1, 1), (0.5, 0), (1, 1), (0, 1))], '  faces 2', '    0 1 2 1 0 1 2 0', '    0 2 3 1 3 4 5 0', 'endnode'])[1]
+        self.assertEqual(rooms.compiled_vertices(quad), 5)  # corner 0 at two picture points: two; corner 2 at 1 1 twice: one
 
     def test_a_room_with_no_props_is_the_same_twice(self):
         tiles, _ = made(); self.assertEqual(tiles['tst_denu_01'][0].replace('denu', 'denf'), tiles['tst_denf_01'][0])

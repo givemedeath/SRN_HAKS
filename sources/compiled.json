@@ -5435,11 +5435,11 @@
    "compiled": "2026-11-24"
   },
   "srn_t_srx02/srx02_a01f_01.mdl": {
-   "source": "8d8f29dadfa6cb816b6853e742b97a90b588cbc6abe3dab39ac424f91935339f",
-   "binary": "bc547b37eb18c258c96777c7f4baa34fd45939fd53d58497f38474f21a6c9c1d",
-   "bytes": 3231596,
+   "source": "7ef74d920254c0d51c7c4d01dbb1847bbb0b992b849d13f535059490f89ff1c0",
+   "binary": "7eb1b9d7a0538839fbdb3d6cadba1ed04e446f5518166fd52007b96a84b79de7",
+   "bytes": 3656472,
    "audit": "rig",
-   "compiled": "2026-12-01"
+   "compiled": "2026-12-05"
   },
   "srn_t_srx02/srx02_a01u_01.mdl": {
    "source": "d916051a5a40c580b6a7741d16653500c60643c4f90064f544739fd6eb67dede",
@@ -5449,11 +5449,11 @@
    "compiled": "2026-11-30"
   },
   "srn_t_srx02/srx02_a02f_01.mdl": {
-   "source": "65fccd0c67bb943f10283420eb2f08394fe89377ae6834b8697bdc2955ea95bf",
-   "binary": "1ef7e1b102d28a312a829779618eca9e5715bf693afa9a8d262416ad60659960",
-   "bytes": 2562914,
+   "source": "29631ec54d553a7306df3402ff3456fa726b2bc5af751a633718f8fa73961080",
+   "binary": "e4324ccc838ecdd0c38dae4f6cb65cba89774f3615c17e8406ab07748bb8e149",
+   "bytes": 2795764,
    "audit": "rig",
-   "compiled": "2026-11-30"
+   "compiled": "2026-12-05"
   },
   "srn_t_srx02/srx02_a02u_01.mdl": {
    "source": "313f4c43cb256f6bf266c72fbc199443c439764c504938d4b6bb8a02fad25ebd",
@@ -5463,11 +5463,11 @@
    "compiled": "2026-11-30"
   },
   "srn_t_srx02/srx02_a03f_01.mdl": {
-   "source": "1b9553c45a7fb2cf0fd907aa6bfa36484e1e18b5d7ddde025333106b87a51dc1",
-   "binary": "10dab9c98730b75281dbfa083b8da1048aad7afcd9ed2285a6849c25f04fa1b8",
-   "bytes": 2560976,
+   "source": "ff19d490f6b02a66fab1a563e37ee7bd553f5b034277af4f6922fe443cdb8ced",
+   "binary": "320fd2c0012fd3f66273d9ca69742afdaa50b76e54cc23e8160adc3fe781c953",
+   "bytes": 3208192,
    "audit": "rig",
-   "compiled": "2026-11-30"
+   "compiled": "2026-12-05"
   },
   "srn_t_srx02/srx02_a03u_01.mdl": {
    "source": "00ef073e9bac46d7fc90210aae662d91941fa1697bfcd1ba8a0540407cc2e877",
@@ -5519,11 +5519,11 @@
    "compiled": "2026-11-30"
   },
   "srn_t_srx02/srx02_c03f_01.mdl": {
-   "source": "33ab4d728974fd5b4d3af2a4fb329bf356b1013aa7526ef8b8039fe3cfae26b1",
-   "binary": "57e1f6ab0d856d28f1ded4d0952809a5c935837b15c6498572430f8a2369be7a",
-   "bytes": 3003362,
+   "source": "9d2c1467d2638a632397021d6ece677020e816beebd22347f75dd65479b6cbf4",
+   "binary": "bfbb6f51ee232f808981a123afc5d41fec4a8fd1366250935504e643f5a02678",
+   "bytes": 2928038,
    "audit": "rig",
-   "compiled": "2026-12-04"
+   "compiled": "2026-12-05"
   },
   "srn_t_srx02/srx02_c03u_01.mdl": {
    "source": "0ac57b574ae59ff0593ce9fe6c557b32e07c5c9184069a937e0541c5a19189d7",
@@ -5533,11 +5533,11 @@
    "compiled": "2026-12-04"
   },
   "srn_t_srx02/srx02_c04f_01.mdl": {
-   "source": "29fe84f01e57a52881335cc25ceab32cbc745869a1ae8d19bf978171c89bee83",
-   "binary": "ef4dcb252ec0a7e9cf58ede3d2b3d14399582b4aa9854aabe2c5e9e06592cf35",
-   "bytes": 2797480,
+   "source": "613fc942b86da2031312214832cae84e0e8535c751e09b7bdb906e86a2730e04",
+   "binary": "ef5b214f25112219ab923bbf300fb309b8b010d1022f66dddaf488fef749a82f",
+   "bytes": 1982936,
    "audit": "rig",
-   "compiled": "2026-12-04"
+   "compiled": "2026-12-05"
   },
   "srn_t_srx02/srx02_c04u_01.mdl": {
    "source": "a3fee3037a98beca31602bd05c95be8ca91935101aac7b07b6217ae9f347e438",
@@ -5561,11 +5561,11 @@
    "compiled": "2026-12-01"
   },
   "srn_t_srx02/srx02_c06f_01.mdl": {
-   "source": "b4a6db3e56e394d05b50290101a3f582bd8682be533052823d2c7ef8b52f0006",
-   "binary": "ddc711dc067c9eebe64ee49adfe518059205ee7e4e46e2b586b353ba83e0f8fe",
-   "bytes": 1047188,
+   "source": "61759752a8a6f77406c59af6e53d77aed906a4fa8ea48940b05091a72cbdb88d",
+   "binary": "101657cf53c26ea697d68ecc26a8d24d436967ef38792e585e8eff8bd386b706",
+   "bytes": 1009526,
    "audit": "rig",
-   "compiled": "2026-12-04"
+   "compiled": "2026-12-05"
   },
   "srn_t_srx02/srx02_c06f_02.mdl": {
    "source": "8ce6badef788736137bcae180106c2557b684544afb903348e9567f7596763d6",
@@ -18167,5 +18167,5 @@
   "blender": "5.2.1 LTS",
   "compilerSha256": "d2c6aaf4620db0415417ee88fb251e18b0b4204b06190a228267e9e115665214"
  },
- "materials": "eeb1bc2b83783e313fe9e6033f2ebda8876420059f3b5d4a9f0c00d75b44ab69"
+ "materials": "01f7f4c8192d149d8b394850147d54cdeaf576843bc19257508a44ad76a2ef9f"
 }

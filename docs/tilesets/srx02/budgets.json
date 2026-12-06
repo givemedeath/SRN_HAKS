@@ -3,7 +3,7 @@
  "ek_hs_booth": 1200,
  "ek_hs_boothcnr": 1400,
  "ek_hs_cafesq": 700,
- "ek_hs_chairmt": 600,
+ "ek_hs_chairmt": 1200,
  "ek_hs_clubchr": 1200,
  "ek_hs_cocktail": 800,
  "ek_hs_coffee": 600,
@@ -12,9 +12,14 @@
  "ek_hs_djbooth": 2000,
  "ek_hs_keg": 600,
  "ek_hs_register": 800,
- "ek_hs_sconce": 300,
+ "ek_hs_sconce": 600,
  "ek_hs_sofa": 1500,
  "ek_hs_speaker": 500,
  "ek_hs_stool": 500,
- "ek_hs_trideo": 600
+ "ek_hs_trideo": 600,
+ "ek_st_library": 5000,
+ "ek_st_reagent": 5000,
+ "ek_tm_bench": 5000,
+ "ek_tm_shelf": 5000,
+ "ek_tm_table": 5000
 }
