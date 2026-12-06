@@ -1861,9 +1861,10 @@ def held_to_contract(parts, bones, body, contract, tier=None):
 
 def reached(parts, worn, token, over, joint, contract, body, tier, point, normal, limit):
     """Whether an under end that runs past its joint's plane less than the contract's overlap in some direction
-    (`bake._past`, the overlap capped by the room in a torso as `bake.ends` caps it) was lengthened: its own points past
-    the plane moved on along the plane's normal by the shortfall and `HELD[0]` more, nothing at the plane and all of it at
-    the part's deepest, so it stretches and does not fold. A drape drew pfg0's sleeve 2 mm short (2026-12-06). The most
+    (`bake._past`, the overlap capped by the room in a torso as `bake.ends` caps it) was lengthened: its points past the
+    plane, the cap that closes it too, moved on along the plane's normal by the shortfall and `HELD[0]` more, nothing at the plane and all of it from
+    the overlap's depth on, so it stretches and does not fold. A drape drew pfg0's sleeve 2 mm short (2026-12-06); its
+    flat end cap is what the gate reads in six directions. The most
     it moved is left in the part's `reached`."""
     overlap = seams.overlap(contract, joint, body, tier)
     if joint in measure.TORSO_OPENINGS and over in parts:
@@ -1875,14 +1876,13 @@ def reached(parts, worn, token, over, joint, contract, body, tier, point, normal
     if not short.any():
         return False
     part = parts[token]
-    own = np.unique(np.asarray(part['f'])[~worn[token]['added']])
     v = np.array(part['v'], float)
-    rel = v[own] - point
+    rel = v - point
     height = rel @ normal
     u, w = seams.frame(normal)
     delta = seams.around(short, np.arctan2(rel @ w, rel @ u) % (2 * np.pi))
-    weight = np.clip(-height / max(float(-height.min()), 1e-6), 0.0, 1.0)
-    v[own] = v[own] - (weight * delta)[:, None] * normal
+    weight = np.clip(-height / max(overlap, 1e-6), 0.0, 1.0)
+    v = v - (weight * delta)[:, None] * normal
     part['v'], part['reached'] = v, float(short.max())
     return True
 
