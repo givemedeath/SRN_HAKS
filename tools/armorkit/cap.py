@@ -29,7 +29,7 @@ AROUND, UP = 48, 12  # the crown's grid: directions round, rows from the band to
 THICK = 0.004  # metres the lining lies inside the crown
 ROUND = 2.6  # the crown's profile from the band to the button, a superellipse's exponent: 2 an ellipse, more squarer
 TUCK = 0.003  # metres the bill's back edge lies inside the crown (user 2026-12-05: "make it look like a ballcap")
-GROWN = 1.10  # the whole cap's scale from its band (user 2026-12-05: "make the hat 10% larger")
+GROWN = 1.15  # the whole cap's scale from its band (user 2026-12-05: "make the hat 10% larger", then 15%)
 SINK = 0.05  # metres the rounded crown may lie inside the drawn-in envelope (`clears`): the hair clips through it, which
 # the user accepted for now (2026-12-05: "accept significant hat clipping if needed")
 BILL = (0.070, np.radians(80), 0.014, 0.006, 0.020)  # metres long at the middle, half its span round the head, its droop at the tip, thickness, and how far its sides curve down
