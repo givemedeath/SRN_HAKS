@@ -217,10 +217,14 @@ FALL = {'grow': 0.02, 'held': (1.0, 1.0, 0.7, 0.4, 0.15),  # the skirt's rows fr
         'settings': {'bending_stiffness': 40.0, 'tension_stiffness': 60.0, 'compression_stiffness': 60.0, 'mass': 0.4}}  # canvas
 
 
+FALL_LIMIT = 0.06  # metres: a skirt the drape moved further than this is kept as made (`fallen`)
+
+
 def fallen(blender, v, f, marks, worn):
     """(vertices, moved): the apron with its skirt let fall as canvas in Blender (`drape`) over `worn`, held at the
     waist, its inside laid `THICK` under its outside again and its hem (`marks`) read anew; how far it moved at the
-    most, in metres. The bib, strap and badge are kept as made."""
+    most, in metres, negative when it moved more than `FALL_LIMIT` and the skirt was kept as made. The bib, strap and
+    badge are kept as made."""
     from . import drape
     inside, outside = marks['twins']
     grid = (ROWS, COLUMNS)
@@ -239,6 +243,8 @@ def fallen(blender, v, f, marks, worn):
     before = v[o] - v[i_]
     normal *= np.sign(np.sum(normal * before, axis=-1, keepdims=True) + 1e-12)
     moved = float(np.abs(out - v[o]).max())
+    if moved > FALL_LIMIT:  # the cloth blew up (the female hips, 17-49 cm, 2026-12-06): the skirt stays as made
+        return v, round(-moved, 4)
     v[o] = out
     v[i_] = out - THICK * normal
     marks['hem'] = (marks['hem'][0], out[-1, :, 2].copy())

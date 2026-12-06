@@ -35,6 +35,8 @@ SINK = 0.05  # metres the rounded crown may lie inside the drawn-in envelope (`c
 BILL = (0.070, np.radians(80), 0.014, 0.006, 0.020)  # metres long at the middle, half its span round the head, its droop at the tip, thickness, and how far its sides curve down
 BILL_GRID = (7, 21)
 WIDTH = 0.96  # the bill's width as a share of the crown's across its sides  # rows out from the band, columns across
+HUMAN = {'m': (0.097, 0.135), 'f': (0.086, 0.116)}  # metres: the Human cap's mean band radius and the Human neck's width, by gender
+HEADROOM = 1.05  # a cap's band may be this much wider than the Human's scaled by the neck
 BUTTON = (0.010, 0.004)  # metres: the button's radius and height
 CAP_SHADE, UNDER_SHADE = 120, 110
 TEXELS = 512
@@ -77,13 +79,23 @@ def _band_z(angle, chin, top):
     return chin + share * (top - chin)
 
 
-def made(row):
-    """(vertices, faces, roles, marks) of the cap in the envelope's own head space (`headgear.field`'s axis)."""
+def largest(neck, female):
+    """Metres: the widest a cap's band may be on average, by the body's own neck (`neck`, its part's vertices) against
+    the Human's of its gender (`HUMAN`). A race's head envelope takes in every head's horns, tusks and hair, and a cap
+    sized on it alone came out far too big on the Trolls and Orcs (user, 2026-12-06)."""
+    band, width = HUMAN['f' if female else 'm']
+    return band * float(np.ptp(np.asarray(neck, float)[:, 0])) / width * HEADROOM
+
+
+def made(row, widest=None):
+    """(vertices, faces, roles, marks) of the cap in the envelope's own head space (`headgear.field`'s axis), its band
+    the whole cap drawn in about its band to `widest` (`largest`) on average where the envelope would make it wider."""
     at, chin, top = _profile(row)
     turn = np.arange(AROUND) * 2 * np.pi / AROUND
     band = _band_z(turn, chin, top)
     crown_top = top + CLEAR
     base = at(band, turn)
+    shrink = 1.0 if widest is None or base.mean() <= widest else widest / float(base.mean())  # all of it, at the end
     rows = []
     for s in np.linspace(0.0, 0.97, UP):  # a ballcap's dome: upright from the band, rounded over to the button
         t = s * np.pi / 2
@@ -157,7 +169,7 @@ def made(row):
         roles.append(ROLES.index('button'))
     v = np.concatenate(v)
     pivot = np.array([0.0, 0.0, band.mean()])
-    v = pivot + (v - pivot) * GROWN  # grown from its band on the head's axis: it sits as high, all of it larger
+    v = pivot + (v - pivot) * GROWN * shrink  # grown from its band on the head's axis: it sits as high, all of it larger
     f = np.asarray(f, int)
     roles = np.asarray(roles, int)
     # wound out: each face turned away from the cap's middle, but the lining's and the bill's underside, toward it
@@ -166,11 +178,16 @@ def made(row):
     away = np.einsum('ij,ij->i', normal, v[f].mean(axis=1) - middle) > 0
     want = ~np.isin(roles, [ROLES.index('lining')])
     bill = np.isin(roles, [ROLES.index('bill'), ROLES.index('under')])
-    centre_bill = top_sheet.reshape(-1, 3).mean(axis=0) - [0, 0, thick / 2]
+    centre_bill = pivot + (top_sheet.reshape(-1, 3).mean(axis=0) - [0, 0, thick / 2] - pivot) * GROWN * shrink
     away = np.where(bill, np.einsum('ij,ij->i', normal, v[f].mean(axis=1) - centre_bill) > 0, away)
     want = np.where(bill, True, want)
+    # the bill's top up and its underside down, by their own normals: a drooping sheet 6 mm thick has its middle above
+    # some of its underside, which turned those faces in and left the bill clear from below (user, 2026-12-06)
+    flat = bill & (np.abs(normal[:, 2]) > 0.5 * np.linalg.norm(normal, axis=1))
+    away = np.where(flat, normal[:, 2] > 0, away)
+    want = np.where(flat, roles == ROLES.index('bill'), want)
     f = np.where((away != want)[:, None], f[:, ::-1], f)
-    marks = {'chin': chin, 'top': crown_top, 'front': np.pi / 2}
+    marks = {'chin': chin, 'top': crown_top, 'front': np.pi / 2, 'drawn in': shrink, 'pivot': float(band.mean())}
     return v, f, roles, marks
 
 
@@ -232,7 +249,7 @@ def paint(points, roles, normals, marks, wear=0.5):
 
 def write(xatlas, ascii_dir, resources, body, number, row, bones, neck_skin, wear=0.5):
     """Lay out, paint and write the cap's neck part (`number`): (name, triangles, gate failures)."""
-    v, f, roles, marks = made(row)
+    v, f, roles, marks = made(row, largest(neck_skin['v'], body[1] == 'f'))
     mapping, faces, uvs, side = texture.laid_out(xatlas, v, f, TEXELS)
     mapped = v[mapping]
     face_roles = roles
@@ -257,19 +274,20 @@ def write(xatlas, ascii_dir, resources, body, number, row, bones, neck_skin, wea
     (Path(ascii_dir) / (name + '.plt')).write_bytes(export.tint(*tint))
     shutil.copyfile(Path(ascii_dir) / (name + '.plt'), Path(resources) / (name + '.plt'))
     texture.write_relief(resources, name, relief_map, rough=rough)
-    failures = clears(v, f, roles, row)
+    failures = clears(v, f, roles, row, marks['drawn in'], marks['pivot'])  # read as the cap was before it was drawn in
     return name, int(len(faces)), failures
 
 
-def clears(v, f, roles, row):
+def clears(v, f, roles, row, shrink=1.0, pivot=0.0):
     """Gate failures: any point of the cap's outside (all but its lining, which the crown covers) nearer the head's
     axis than the envelope drawn in (`SNUG`) there by more than `SINK`: the hair's clipping through is accepted, a cap
-    sunk into the head is not."""
+    sunk into the head is not. A cap `made` drew in (its marks' `drawn in` about `pivot`) is read as it was before."""
     radius, known, bottom = headgear.field(row)
     radius = radius * SNUG[0]
     chin = bottom + float(np.flatnonzero(known[:, headgear.DIRECTIONS // 4]).min()) * headgear.LEVELS
     row = dict(row, max=[*row['max'][:2], chin + SNUG[1] * (float(row['max'][2]) - chin)])
     v = v[np.unique(f[roles != ROLES.index('lining')])]
+    v = np.array([0.0, 0.0, pivot]) + (v - [0.0, 0.0, pivot]) / shrink  # the cap as it was before `made` drew it in
     angle = np.arctan2(v[:, 1], v[:, 0]) % (2 * np.pi)
     level = ((v[:, 2] - bottom) / headgear.LEVELS).astype(int)
     column = (angle / (2 * np.pi) * headgear.DIRECTIONS).astype(int) % headgear.DIRECTIONS
