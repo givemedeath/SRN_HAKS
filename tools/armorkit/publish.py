@@ -86,7 +86,8 @@ CLASH = ('srn_body', 'srn_armor')  # the packs no name of ours may be found in (
 BRIEFS = Path(__file__).with_name('briefs')
 HANDOFF_KIND = registry.KIND + '-handoff'
 TOKEN_SLOT = {token: slot for slot, row in registry.SLOTS.items() for token in row['tokens']}
-ASCII_SLOTS = ('robe', 'neck')  # the slots a part may ship as an ASCII model in: a skin the client compiles itself (`survey`)
+ASCII_SLOTS = ('robe', 'neck', 'belt')  # the slots a part may ship as an ASCII model in: a skin the client compiles itself (`survey`);
+# a belt with a skin (tailorkit's apron, weighted to the chest, pelvis and thighs, user 2026-12-05) is one
 UNREADABLE = (ValueError, OSError, LookupError, struct.error)  # what reading a model or a material file that is not one raises
 TEXT = ('.mtr', '.2da', '.shd')  # stored with LF in the repository (.gitattributes): a carriage return would change on commit
 
@@ -346,10 +347,10 @@ def survey(folder):
         wrong.append((f'{body} {record["model"]}', 'its bake did not pass its own gates: ' + '; '.join(record['gates'].get('failures', []))[:400]))
     # a robe ships as the ASCII model it was built as: the command-line compiler refuses skin meshes, and the client
     # compiles them itself, as it does the stock robes (`robe.fixture_record`); so does a neck part with a skin, the
-    # lanyard bound to the torso (`lanyard.run`)
+    # lanyard bound to the torso (`lanyard.run`), and a belt with a skin, the tailored apron (`tools/tailorkit`)
     ascii = set(record.get('ascii', ()))
     require(ascii <= set(record['models']) and all(TOKEN_SLOT.get(token) in ASCII_SLOTS for token in ascii),
-            f'{path}: only a robe or a neck part is published as an ASCII model')
+            f'{path}: only a robe, a neck or a belt part is published as an ASCII model')
     if record.get('compiled') != len(record['models']) - len(ascii):
         wrong.append((f'{body} {record["model"]}', 'its models were not compiled: bake it with --nwn-root'))
     supermodels = {}

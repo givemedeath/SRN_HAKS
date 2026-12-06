@@ -5994,10 +5994,12 @@
       "tools/armorkit/__init__.py",
       "tools/armorkit/bake.py",
       "tools/armorkit/bodyskin.py",
+      "tools/armorkit/ends.py",
       "tools/armorkit/export.py",
       "tools/armorkit/headgear.py",
       "tools/armorkit/lanyard.py",
       "tools/armorkit/measure.py",
+      "tools/armorkit/reduce.py",
       "tools/armorkit/registry.py",
       "tools/armorkit/robe.py",
       "tools/armorkit/seams.py",
@@ -6020,6 +6022,12 @@
       "tools/armorkit/headgear.py",
       "tools/tailorkit/__init__.py",
       "tools/tailorkit/cap.py"
+    ],
+    "tools/tailorkit/test_record.py": [
+      "tools/armorkit/__init__.py",
+      "tools/armorkit/publish.py",
+      "tools/tailorkit/__init__.py",
+      "tools/tailorkit/tailor.py"
     ],
     "tools/tailorkit/utility.py": [
       "tools/armorkit/__init__.py",
@@ -7658,6 +7666,7 @@
     "tools/skykit/test_skykit.py",
     "tools/tailorkit/test_boot_drape.py",
     "tools/tailorkit/test_cap.py",
+    "tools/tailorkit/test_record.py",
     "tools/test_ci_result.py",
     "tools/test_ci_scope.py",
     "tools/test_clean_checkout.py",

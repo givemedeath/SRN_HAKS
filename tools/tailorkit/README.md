@@ -16,13 +16,17 @@ TailorKit turns a concept sheet into a finished, procedurally built outfit regis
 2. **Build** each garment on the Human bodies (`build`), gated as armorkit gates a bake.
 3. **Check in the client** with armorkit's `poses` (`--look`, short runs with `--poses`/`--views`, `walking`/`running`
    for what swings), and iterate.
-4. **Register with armorkit**: the parts in `docs/armorkit/parts-registry.json`, their tables, the look's blueprints,
-   and publication into the packs (`python -m tools.armorkit publish`), which asks for every body the registry
-   names. *Not yet done for any tailored outfit: the street vendor (4020, 4021) is built and checked on pmh0 and
-   pmh2 but not registered.*
+4. **Register with armorkit**: the parts in `docs/armorkit/parts-registry.json` on all twenty bodies (slot, number,
+   tiers, channels; no colours, since a built outfit is `drawn` and suggests none), then build every body, write the
+   ledger of the builds (`ledger`) and publish with armorkit: `python -m tools.armorkit publish REGISTRY --bake OUTPUT
+   --bake OUTPUT/4021 ... --stock FOLDER --record street-vendor=LEDGER --look docs/armorkit/looks/street-vendor.json`,
+   `--trial ROOT --build` first for the client check. A variant (the dirty apron) is a bake of its own at its number,
+   `OUTPUT/<number>/` (`[tailor.py:write_variant]`). Before a build is published, every end is held to the seam
+   contract as armorkit's gate reads it (`[tailor.py:held_to_contract]`). *The street vendor (4020, 4021) is in the
+   registry and passes its gates on all twenty bodies; its publication is not done yet.*
 
 ## Interface
-- `[__main__.py:main]` - Command line: `python -m tools.tailorkit build OUTPUT --number 4020 --body pmh0 --body-pack srn_body --body-textures srn_body_tex --xatlas FOLDER [--nwn-root GAME --pack srn_parts --pack srn_robe] [--blender BLENDER]` builds the outfit on one body, writes its parts (compiled with `--nwn-root`; the belt and neck parts are skins and ship as ASCII) and `OUTPUT/bake.json`, and exits 1 when a gate fails. Look at it in the client with armorkit's `poses` command (`--look docs/armorkit/looks/street-vendor.json`, `--poses`/`--views` for a short run).
+- `[__main__.py:main]` - Command line: `python -m tools.tailorkit build OUTPUT --number 4020 --body pmh0 --body-pack srn_body --body-textures srn_body_tex --xatlas FOLDER [--nwn-root GAME --pack srn_parts --pack srn_robe] [--blender BLENDER]` builds the outfit on one body, writes its parts (compiled with `--nwn-root`; the belt and neck parts are skins and ship as ASCII) and `OUTPUT/bake.json`, and exits 1 when a gate fails. Each build's record (`bake.json`) also says how it was built (`[tailor.py:built]`: commit, a digest of the kit's code, the body model's hash, options), and the variant is written beside it as `OUTPUT/<number>/`. `python -m tools.tailorkit ledger LEDGER --bake OUTPUT --bake OUTPUT/4021 ...` writes the ledger of the builds (`[tailor.py:ledger]`) that armorkit's `publish --record street-vendor=LEDGER` pins. Look at it in the client with armorkit's `poses` command (`--look docs/armorkit/looks/street-vendor.json`, `--poses`/`--views` for a short run).
 - `[tailor.py:run]` - Clothes cut from the body itself (pilot: the street vendor 4020): the work shirt with the hoodie's hood bunched round the neck (`[tailor.py:hood]`), trousers and work boots (`[boot.py:Last]`: the shoe pushed onto a last with a toe box, on a slab sole of its own), each part the body's own stood off its skin and brought to the seam contract, the trouser legs then let fall as cloth in Blender when one is given (`[drape.py:drape]`, `run(blender=...)`; Blender's results are kept in `.tmp/tailorkit-drape` by their inputs' hash, so a rebuild that changes nothing draped skips it); on the belt slot the bib apron (`[bib.py:made]`, one skin weighted to the chest, the pelvis and both thighs so it follows the legs) together with the utility belt and its pouches, sauce bottles (`[utility.py:made]`, rigid) and towel (a danglymesh hung over the hip, its lower three quarters swinging: `[utility.py:hang]`, `[bib.py:towel_held]`), one texture and six shared channels (`[bib.py:write_belt]`), shipped as ASCII with a dirty-apron variant at the next number; on the neck slot the work cap alone (`[cap.py:made]`, a skin on the head bone, shaped on the race's head envelope drawn in to a head's size, `SNUG`: hair may clip through). Each part uses every colour channel its own materials justify (user, 2026-12-05).
 - `[boot.py:Last]` / `[boot.py:slab]` - The work boot: the foot pushed onto a last with a toe box, on a slab sole of its own with a welt, arch and toe spring.
 - `[drape.py:drape]` - Garment parts let fall as cloth in Blender (`drape_blender.py`), each over its own body part, held at its joint planes; results kept in `.tmp/tailorkit-drape` by their inputs' hash.
@@ -30,4 +34,4 @@ TailorKit turns a concept sheet into a finished, procedurally built outfit regis
 - `[cap.py:made]` / `[cap.py:write]` - The work cap, a ballcap skinned to the head bone in the neck part beside the body's neck, sized from armorkit's head envelope (`SNUG`, `GROWN`).
 
 ## Tests
-`python -m unittest tools.tailorkit.test_boot_drape tools.tailorkit.test_cap`
+`python -m unittest tools.tailorkit.test_boot_drape tools.tailorkit.test_cap tools.tailorkit.test_record`

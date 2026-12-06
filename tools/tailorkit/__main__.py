@@ -1,4 +1,5 @@
-"""Command line for the tailor kit: build a procedural outfit on one body (`tailor.run`)."""
+"""Command line for the tailor kit: build a procedural outfit on one body (`tailor.run`), and write the ledger of an
+outfit's builds that armorkit's `publish --record` pins (`tailor.ledger`)."""
 import argparse
 import json
 import sys
@@ -21,6 +22,12 @@ def command_build(args):
         raise SystemExit(1)
 
 
+def command_ledger(args):
+    from . import tailor
+    document = tailor.ledger(args.ledger, args.bake, model=args.model)
+    print(json.dumps({'ledger': str(args.ledger), 'builds': len(document['builds'])}))
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(prog='python -m tools.tailorkit', description=__doc__)
     commands = parser.add_subparsers(dest='command', required=True)
@@ -36,6 +43,11 @@ def main(argv=None):
     p.add_argument('--resources', action='append', default=[], help='folder the compiler looks animations up in')
     p.add_argument('--blender', help="an installed Blender's path (from the local runtime binding): drape the shirt, sleeves, trousers and apron as cloth")
     p.set_defaults(handler=command_build)
+    p = commands.add_parser('ledger', help="write the record of an outfit's builds for armorkit's publish --record")
+    p.add_argument('ledger', help='the file to write')
+    p.add_argument('--bake', action='append', required=True, help="a build's folder or its variant's (OUTPUT/<number>); repeat for each")
+    p.add_argument('--model', default='street-vendor')
+    p.set_defaults(handler=command_ledger)
     args = parser.parse_args(argv)
     args.handler(args)
 

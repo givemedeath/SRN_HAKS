@@ -24,6 +24,7 @@ shapes laid on them: the hoodie's hood bunched round the neck (`hood`), the bib 
 weighted to the chest, the pelvis and the thighs) and the utility belt with its pouches, bottles and towel (`utility`).
 A coat's skirt or a plate stays with generation.
 """
+import hashlib
 import json
 import shutil
 from pathlib import Path
@@ -32,9 +33,11 @@ import numpy as np
 
 from tools.robes import mesh_ops
 
-from tools.armorkit import bake, bodyskin, export, lanyard, measure, registry, seams, split, texture
+from tools.armorkit import bake, bodyskin, export, lanyard, measure, reduce, registry, seams, split, texture
+from tools.armorkit import ends as shaping  # armorkit's end shaping; `bake.ends` is the seam gate
 from tools.armorkit.registry import require
 
+REPO = Path(__file__).resolve().parents[2]
 TIER = {'default': 1, 'ankle': 2}  # every end is cloth (`seams.TIER_OFFSETS`) but the ankles, where the trousers hang over the shoes
 LOOSE = {'chest': 0.014, 'bicep': 0.009}  # metres a part stands off the body along its smoothed normals: the sleeve inside the torso
 GAP = {'chest': 0.008, 'bicep': 0.004}  # metres cloth stands off the body at the least, where it is drawn over a hollow
@@ -52,6 +55,10 @@ SMOOTH = 6  # rounds the offset directions are evened over their neighbours: a c
 PLATEAU = 0.012  # metres from a joint plane an end stands fully on its envelope, before it blends back over `BLEND`
 DOME_MIDDLE = 0.7  # of the envelope's radius: a point of an over end nearer the axis than this is its dome's middle
 STRETCH = 2.0  # times at the most an under end is stretched past its plane to reach the contract's overlap
+FOOT_STRETCH = 30.0  # and a boot's: its shaft, under the trouser leg; the Human female's bare foot runs only 1.5 cm past
+# her ankle's plane, short of the 5.9 cm the contract asks (2026-12-05, every body)
+ROOM = 300  # triangles a part cut from the body keeps free under its budget (`bake.BUDGET`): a body part denser than that
+# is reduced first (`reduce.reduce`, its ends kept), as the Human female's pelvis is (8,132 against 5,800)
 DEEPER = 0.004  # metres an under end runs past the plane beyond the contract's overlap
 BLEND = 0.06  # metres from a joint plane over which an end is brought to its envelope
 MARGIN = 0.004  # metres an over end stands outside the envelope and an under end inside it: a coarse end's section, read between its rings, lies up to a millimetre nearer
@@ -1143,9 +1150,13 @@ def fitted(token, slot, side, bones, skin, own, contract, body, built, loose, ga
     ({'v', 'f', 'role'}, notes)."""
     tier = TIER if tier is None else tier
     part = own(token)
-    v, f = np.asarray(part['v'], float), np.asarray(part['f'], int)
+    v, f, n = np.asarray(part['v'], float), np.asarray(part['f'], int), np.asarray(part['n'], float)
+    budget = bake.BUDGET['chest' if slot == 'chest' else 'slot'] - ROOM
+    if len(f) > budget:  # a dense body part thinned first, its ends as they are
+        kept, f, _ = reduce.reduce(v, f, budget)
+        v, n = v[kept], n[kept]
     body_part = lambda name: (np.asarray(skin[name][0], float), np.asarray(skin[name][1], int))
-    ways = smooth_ways(v, f, part['n'])
+    ways = smooth_ways(v, f, n)
     loose = np.broadcast_to(np.asarray(loose, float), (len(v),))
     shell = draped(v + loose[:, None] * ways, v, ways, f, gap, bridge=bridge)
     shell = untangled(shell, v, ways, f, gap)
@@ -1179,7 +1190,7 @@ def fitted(token, slot, side, bones, skin, own, contract, body, built, loose, ga
                 depth = bake._past(shell, f, point, normal, limit)
                 wanted = float(seams.overlap(contract, joint, body, tier)) + DEEPER
                 # each direction stretched as far as it falls short, `STRETCH` times at the most, read round between them
-                factor = np.where(depth > 0.01, np.clip(wanted / np.maximum(depth, 1e-9), 1.0, STRETCH), 1.0)
+                factor = np.where(depth > (0.001 if slot == 'foot' else 0.01), np.clip(wanted / np.maximum(depth, 1e-9), 1.0, FOOT_STRETCH if slot == 'foot' else STRETCH), 1.0)
                 u, w = seams.frame(normal)
                 factor = seams.around(factor, np.arctan2((shell - point) @ w, (shell - point) @ u))  # a sector is centred on its direction (`seams.sectors`)
                 shell = shell + np.where(height < 0, height * (factor - 1.0), 0.0)[:, None] * normal
@@ -1353,7 +1364,7 @@ def trousers_and_shoes(bones, skin, own, contract, body, chest):
         built[token] = made[token]
         token = 'foot' + side
         foot_v = np.asarray(own(token)['v'], float)
-        last = boot.Last(foot_v, float(foot_v[:, 2].min()) - GROUND)  # a work boot on a last, not the foot's own shape (user, 2026-12-05)
+        last = boot.Last(foot_v, float(foot_v[:, 2].min()) - GROUND, ankle=float(ankle[2]))  # a work boot on a last, not the foot's own shape (user, 2026-12-05), sized to the body's foot
         made[token], notes[token] = fitted(token, 'foot', side, bones, skin, own, contract, body, built, SHOE_LOOSE, SHOE_GAP,
                                            shape=boot.shape(last), bridge=SHOE_BRIDGE)
         built[token] = made[token]
@@ -1364,6 +1375,7 @@ def trousers_and_shoes(bones, skin, own, contract, body, chest):
         shoe['role'] = np.concatenate([shoe['role'], np.full(len(sole_f), ROLES.index('sole'))])
         notes[token]['faces'] = int(len(shoe['f']))
         notes[token]['ground'] = round(last.ground, 4)
+        notes[token]['size'], notes[token]['rise'] = round(last.size, 4), round(last.rise, 4)
     return made, notes
 
 
@@ -1491,14 +1503,16 @@ TROUSER_SHADE = 160  # the trousers' even shade, in the second cloth
 SHOE_SHADE, SOLE_SHADE = 78, 60  # the boots' leather (dark: the reference's work boots, 2026-12-05) and their rubber soles
 
 
-def leg_marks(bones, foot_ground):
+def leg_marks(bones, feet):
     """Per side, where the trousers' and shoes' details are drawn from: the hip, knee and ankle joints, the way out
-    from the body (body left is -x) and the ground under the shoe."""
+    from the body (body left is -x), and from the boot's notes (`feet`, by side) the ground under it and its last's
+    `size` and `rise` against the Human male's (`boot.Last`)."""
     marks = {}
     for side, out in (('l', -1.0), ('r', 1.0)):
         hip, knee = split.bone_line(bones, 'leg' + side)
         _, ankle = split.bone_line(bones, 'shin' + side)
-        marks[side] = {'hip': hip, 'knee': knee, 'ankle': ankle, 'out': out, 'ground': foot_ground[side],
+        marks[side] = {'hip': hip, 'knee': knee, 'ankle': ankle, 'out': out, 'ground': feet[side]['ground'],
+                       'size': feet[side].get('size', 1.0), 'rise': feet[side].get('rise', 1.0),
                        'foot': np.asarray(bones[side + 'foot_g'], float)[:3, 3]}
     return marks
 
@@ -1677,9 +1691,10 @@ def paint_shoe(token, points, roles, normals, marks, legs, wear=0.5, opened=None
     height = 0.00009 * texture.grain(points, 0.0011, seed=81)
     shade += 10 * (texture.grain(points, 0.006, seed=83) - 0.5)
     layer = np.full(len(points), export.LAYERS['leather1'])
-    up = points[:, 2] - ground
-    along = points[:, 1] - ankle[1]  # forward from the ankle
-    across = (points[:, 0] - ankle[0]) * leg['out']  # out from the foot's middle
+    # drawn in the Human male's measures: the boot's lengths over its last's `size`, its heights over its `rise`
+    up = (points[:, 2] - ground) / leg['rise']
+    along = (points[:, 1] - ankle[1]) / leg['size']  # forward from the ankle
+    across = (points[:, 0] - ankle[0]) * leg['out'] / leg['size']  # out from the foot's middle
     rubber = roles == ROLES.index('sole')
     layer = np.where(rubber, export.LAYERS['leather2'], layer)
     shade = np.where(rubber, SOLE_SHADE + 8 * (texture.grain(points, 0.004, seed=85) - 0.5), shade)
@@ -1756,12 +1771,83 @@ def write_part(ascii_dir, resources, body, token, number, laid, bones):
     return name
 
 
+ADDED_ROLES = ('dome', 'cap', 'collar', 'hem', 'hood')  # what the seam gate reads as added to a part, not its own surface
+HELD = (0.003, 0.03, 8)  # metres past the gate's line an end is held, the band about the plane it is moved over, rounds
+
+
+def worn_parts(parts):
+    """The parts as the seam gate (`bake.ends`) reads them: what was added to each (`ADDED_ROLES`) flagged, and the
+    body's skin beside a sleeve."""
+    return {token: {'v': part['v'], 'f': part['f'], 'added': np.isin(part['role'], [ROLES.index(r) for r in ADDED_ROLES]),
+                    **({'skin': part['role'] == ROLES.index('skin')} if 'skin_uv' in part else {})} for token, part in parts.items()}
+
+
+def held_to_contract(parts, bones, body, contract, tier=None):
+    """`parts` with every end the seam gate measures (`bake.ends`) brought to it as the gate reads it: an over end's
+    section `bake.INSIDE` short of its plane out to the envelope, an under end's at the plane in to it, by what it falls
+    short in each direction and `HELD[0]` more, its points moved about the joint's axis over `HELD[1]` either side of the
+    plane, and read again (`HELD[2]` rounds). The shaping before holds every point to the envelope; on a coarse body (a
+    Troll's waist) the section between two points still dipped 0.5 cm inside it (2026-12-05). How far each end moved, in
+    metres at the most, by part and joint."""
+    tier = TIER if tier is None else tier
+    moved = {}
+    offsets = {t: contract['tierOffsets'][str(t)] for t in registry.TIERS}
+    for _ in range(HELD[2]):
+        changed = False
+        worn = worn_parts(parts)
+        for joint, spec in seams.JOINTS.items():
+            for side in seams.sides(joint):
+                letter, paired = ('l', None) if side == 'c' else (side, side)
+                point, normal = seams.plane(bones, joint, letter)
+                normal = seams.unit(normal)
+                envelope = {t: np.array(seams.envelope(contract, joint, body, t, paired)) for t in registry.TIERS}
+                ring = envelope[0] - offsets[0]
+                here = seams.at(tier, joint)
+                limit = bake.REACH * envelope[registry.TIERS[-1]].max()
+                for role in ('under', 'over'):
+                    token = split.token(spec[role], letter)
+                    if token not in parts or (role == 'over' and joint in measure.TORSO_OPENINGS):
+                        continue
+                    vertices, faces, _ = bake._outfit(worn[token], own=role == 'over')
+                    at = point - bake.INSIDE * normal if role == 'over' else point
+                    widest, nearest = seams.standoff(seams.section(vertices, faces, at, normal), ring, limit=limit)
+                    if role == 'under':  # as the gate reads it: the opening the part is cut on, not a boot's toe box past it
+                        skin_of = worn[token].get('skin', np.zeros(len(part_faces := np.asarray(parts[token]['f'])), bool))
+                        opened = shaping.opening(vertices, part_faces[~worn[token]['added'] & ~skin_of], mesh_ops.weld_ids(vertices, split.WELD), point, normal)
+                        if opened is not None:
+                            widest = np.minimum(widest, shaping._around(opened, np.arange(len(ring)) * 2 * np.pi / len(ring)) - ring)
+                    # out (over) or in (under), per direction: what it falls short of the envelope by, and `HELD[0]` more
+                    need = (offsets[here] - nearest + HELD[0]) if role == 'over' else -(widest - offsets[here] + HELD[0])
+                    need = np.where(np.isnan(need), 0.0, need)
+                    need = np.where(need > 0, need, 0.0) if role == 'over' else np.where(need < 0, need, 0.0)
+                    if not need.any():
+                        continue
+                    part = parts[token]
+                    own = np.unique(np.asarray(part['f'])[~worn[token]['added']])
+                    v = np.array(part['v'], float)
+                    u, w = seams.frame(normal)
+                    rel = v[own] - point
+                    height = rel @ normal
+                    flat = np.stack([rel @ u, rel @ w], axis=1)
+                    radius = np.linalg.norm(flat, axis=1)
+                    delta = seams.around(need, np.arctan2(flat[:, 1], flat[:, 0]) % (2 * np.pi))
+                    t = np.clip(1.0 - (np.abs(height) - PLATEAU) / HELD[1], 0.0, 1.0)
+                    weight = t * t * (3 - 2 * t)
+                    scale = np.where(radius > 1e-6, np.maximum(radius + weight * delta, 0.0) / np.maximum(radius, 1e-6), 1.0)
+                    v[own] = point + height[:, None] * normal + (flat * scale[:, None]) @ np.stack([u, w])
+                    part['v'] = v
+                    key = f'{token} {joint}'
+                    moved[key] = round(max(moved.get(key, 0.0), float(np.abs(need).max())), 4)
+                    changed = True
+        if not changed:
+            break
+    return moved
+
+
 def gates(parts, laid, bones, body, contract, names, packs=()):
     """(failures, measures) of one body's garment: the seam contract at every joint (`bake.ends`), each part within
     its triangle budget (`bake.BUDGET`) and texture size, and no pack holding a model of its name."""
-    worn = {token: {'v': part['v'], 'f': part['f'], 'added': np.isin(part['role'], [ROLES.index(r) for r in ('dome', 'cap', 'collar', 'hem', 'hood')]),
-                    **({'skin': part['role'] == ROLES.index('skin')} if 'skin_uv' in part else {})} for token, part in parts.items()}
-    report, failures = bake.ends(worn, bones, body, TIER, contract)
+    report, failures = bake.ends(worn_parts(parts), bones, body, TIER, contract)
     triangles = {token: int(len(part['f'])) for token, part in laid.items()}
     for token, count in triangles.items():
         budget = ACCESSORY_BUDGET if token in ('belt', 'neck') else bake.BUDGET['chest' if token == 'chest' else 'slot']
@@ -1797,8 +1883,9 @@ def run(output, body_pack, body_textures, number, xatlas, *, body='pmh0', game=N
     if blender is not None:  # the shirt, its sleeves and the trouser legs fall as cloth, before what is worn over them is made
         leg_notes['draped'] = draped_parts(blender, parts, bones, skin)
     notes.update(leg_notes)
+    notes['held'] = held_to_contract(parts, bones, body, contract)  # every end as the seam gate reads it, last
     marks = landmarks(bones)
-    leg_at = leg_marks(bones, {side: leg_notes['foot' + side]['ground'] for side in 'lr'})
+    leg_at = leg_marks(bones, {side: leg_notes['foot' + side] for side in 'lr'})
     ascii_dir, written = Path(output) / 'ascii', Path(output) / 'resources'
     for folder in (ascii_dir, written):
         folder.mkdir(parents=True, exist_ok=True)
@@ -1850,8 +1937,73 @@ def run(output, body_pack, body_textures, number, xatlas, *, body='pmh0', game=N
         record['compiled'] = sum(name.lower() in stems for name in names.values())  # the outfit's own models, as `poses` counts them
         record['ascii'] = ['belt', 'neck']  # skins, which the command-line compiler refuses (`lanyard`)
         record['variants']['dirty apron']['ascii'] = True
+    record['build'] = built(body_pack, body, {'wear': wear, 'draped': blender is not None, 'compiled': game is not None})
     (Path(output) / 'bake.json').write_text(json.dumps(record, indent=1) + '\n', encoding='utf-8', newline='\n')
+    write_variant(output, record, 'dirty apron')
     return record
+
+
+SOURCES = ('tools/tailorkit', 'tools/armorkit')  # the code an outfit is built by, hashed into its record (`built`)
+
+
+def source_digest(root=REPO):
+    """One sha256 over every Python file of `SOURCES` under `root`, each as its path and its own hash, in path order."""
+    digest = hashlib.sha256()
+    for path in sorted(p for folder in SOURCES for p in (Path(root) / folder).glob('*.py')):
+        digest.update(f'{path.relative_to(root).as_posix()} {hashlib.sha256(path.read_bytes()).hexdigest()}\n'.encode())
+    return digest.hexdigest()
+
+
+def built(body_pack, body, options, root=REPO):
+    """How an outfit was built, for its record: the commit and whether the tree had changes, the digest of the kit's
+    code (`source_digest`), the body model's hash and the build's options. The ledger (`ledger`) pins these."""
+    import subprocess
+    git = lambda *a: subprocess.run(['git', *a], cwd=root, capture_output=True, text=True).stdout.strip()
+    model = Path(body_pack) / (body + '.mdl')
+    return {'commit': git('rev-parse', 'HEAD') or None, 'changed': bool(git('status', '--porcelain', '--', *SOURCES)),
+            'source': source_digest(root), 'bodyModel': hashlib.sha256(model.read_bytes()).hexdigest() if model.is_file() else None,
+            'options': options}
+
+
+def write_variant(output, record, name):
+    """A variant (`record['variants'][name]`) as a bake of its own, `<output>/<number>/`: its record names its one
+    part model, as armorkit's `publish` reads a bake at its registry number, and its resources are copies of the
+    variant's files. The outfit's own folder keeps them too, for armorkit's `poses`. Returns the folder."""
+    variant = record['variants'][name]
+    folder = Path(output) / str(variant['number'])
+    resources = folder / 'resources'
+    if resources.is_dir():
+        shutil.rmtree(resources)
+    resources.mkdir(parents=True)
+    for path in sorted((Path(output) / 'resources').glob(variant['model'] + '.*')):
+        shutil.copyfile(path, resources / path.name)
+    token = registry.SLOTS[variant['slot']]['tokens'][0]
+    own = {key: value for key, value in record.items() if key not in ('models', 'variants', 'number', 'compiled', 'ascii')}
+    own.update({'number': variant['number'], 'models': {token: variant['model']}, 'variantOf': {'number': record['number'], 'variant': name}})
+    if variant.get('ascii'):
+        own.update({'compiled': 0, 'ascii': [token]})
+    (folder / 'bake.json').write_text(json.dumps(own, indent=1) + '\n', encoding='utf-8', newline='\n')
+    return folder
+
+
+def ledger(path, folders, model='street-vendor'):
+    """The generation record of an outfit's builds, for armorkit's `publish --record MODEL=FILE`: per bake folder (the
+    outfit's own and its variants'), its body, number, the hash of its `bake.json` and how it was built (`built`).
+    Every folder must be a bake of `model` that passed its gates."""
+    builds = []
+    for folder in folders:
+        found = Path(folder) / 'bake.json'
+        require(found.is_file(), f'{folder} holds no bake.json')
+        record = json.loads(found.read_text(encoding='utf-8'))
+        require(record.get('model') == model, f'{found} is a bake of {record.get("model")}, not {model}')
+        require(record.get('gates', {}).get('passed') is True, f'{found} did not pass its gates')
+        builds.append({'folder': Path(folder).name, 'body': record['body'], 'number': record['number'], 'models': record['models'],
+                       'bake': hashlib.sha256(found.read_bytes()).hexdigest(), 'build': record.get('build')})
+    builds.sort(key=lambda b: (b['number'], b['body']))
+    document = {'schemaVersion': 1, 'kind': 'srn-tailorkit-ledger', 'model': model, 'builds': builds}
+    Path(path).parent.mkdir(parents=True, exist_ok=True)
+    Path(path).write_text(json.dumps(document, indent=1) + '\n', encoding='utf-8', newline='\n')
+    return document
 
 
 # --- What the bib apron (`bib`) and the utility belt (`utility`) share: the belt's strap and pack, the apron's folds, boxes ---

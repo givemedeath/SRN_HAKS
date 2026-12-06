@@ -6,7 +6,11 @@ above the sole and rounding over the top, as wide and tall as the foot there and
 on, its height kept and its tip rounded in plan and in elevation; the heel rounded behind. The shoe `tailor.fitted`
 cuts from the foot is pushed out onto it below the ankle (`TOP`), eased into the shaft above, which the trousers
 cover and the seam contract shapes. Under it a sole of its own: a slab round the last's outline standing `WELT` out,
-thicker under the heel, its toe sprung up."""
+thicker under the heel, its toe sprung up.
+
+Every measure is the Human male's (`REFERENCE`): a last scales its lengths by the foot's length over his and its
+heights by its ankle's height over his (`size`, `rise`), so a Troll's boot is a Troll's and a Dwarf's a Dwarf's
+(2026-12-05: a Dwarf's toe box stood above his ankle's plane)."""
 
 import numpy as np
 
@@ -26,6 +30,7 @@ SLAB = 0.030  # metres the sole's top stands above the ground
 ARCH = (0.28, 0.58, 0.007)  # the sole's underside lifts this much between the heel block and the ball: the heel's step
 WELT = 0.0055  # metres the sole stands out round the last
 SLAB_AROUND = 96
+REFERENCE = (0.298, 0.140)  # metres: the Human male's foot, heel to toe, and his ankle's height over the ground under it
 BINS = 48
 
 
@@ -38,15 +43,22 @@ def _frame(foot):
 
 
 class Last:
-    """The last round one bare foot (`foot` its points) standing on `ground`."""
+    """The last round one bare foot (`foot` its points) standing on `ground`, its ankle at the height `ankle` (none:
+    the Human male's)."""
 
-    def __init__(self, foot, ground):
+    def __init__(self, foot, ground, ankle=None):
         foot = np.asarray(foot, float)
         self.ground = float(ground)
         self.middle, self.main, self.side = _frame(foot)
         a, x, z = self._local(foot)
-        low = z < TOP + 0.04  # the foot, not the leg above it
-        self.lo, self.hi = a[low].min() - HEEL, a[low].max() + TOE
+        self.size = float(np.ptp(a)) / REFERENCE[0]
+        self.rise = 1.0 if ankle is None else (float(ankle) - self.ground) / REFERENCE[1]
+        size, rise = self.size, self.rise
+        self.top, self.ease, self.slab, self.welt = TOP * rise, EASE * rise, SLAB * rise, WELT * size
+        self.spring, self.arch = SPRING * rise, ARCH[2] * rise
+        loose = LOOSE * size
+        low = z < self.top + 0.04 * rise  # the foot, not the leg above it
+        self.lo, self.hi = a[low].min() - HEEL * size, a[low].max() + TOE * size
         t = self._t(a)
         edges = np.linspace(0.0, 1.0, BINS + 1)
         self.at = (edges[:-1] + edges[1:]) / 2
@@ -56,14 +68,14 @@ class Last:
             mine = (which == k) & low
             if mine.any():
                 left, right = x[mine].min(), x[mine].max()
-                width[k], centre[k], tall[k] = (right - left) / 2 + LOOSE, (left + right) / 2, min(z[mine].max(), TOP + 0.04) + LOOSE
+                width[k], centre[k], tall[k] = (right - left) / 2 + loose, (left + right) / 2, min(z[mine].max(), self.top + 0.04 * rise) + loose
         ok = ~np.isnan(width)
         width, centre, tall = (np.interp(self.at, self.at[ok], q[ok]) for q in (width, centre, tall))
         for _ in range(3):  # evened along the foot: no toe or ankle bone stands out of the line
             width[1:-1] = np.maximum(width[1:-1], (width[:-2] + width[2:]) / 2)
             tall[1:-1] = np.maximum(tall[1:-1], (tall[:-2] + tall[2:]) / 2)
             centre[1:-1] = (centre[:-2] + 2 * centre[1:-1] + centre[2:]) / 4
-        tall = np.maximum(tall, np.interp(self.at, *LEAST_TALL))
+        tall = np.maximum(tall, np.interp(self.at, LEAST_TALL[0], np.asarray(LEAST_TALL[1]) * rise))
         ball = int(np.searchsorted(self.at, BALL))
         front = self.at > BALL
         on = np.clip((self.at - BALL) / (1 - BALL), 0, 1)
@@ -76,7 +88,7 @@ class Last:
         self.round = np.sqrt(np.clip(1 - tip ** 2, 0, 1)) * np.sqrt(np.clip(1 - back ** 2, 0, 1))
         self.nose = np.sqrt(np.clip(1 - nose ** 2, 0, 1))
         self.width, self.centre, self.tall = width, centre, tall
-        self.bottom = 0.004 + SPRING * np.clip((self.at - 0.72) / 0.28, 0, 1) ** 2
+        self.bottom = 0.004 * rise + self.spring * np.clip((self.at - 0.72) / 0.28, 0, 1) ** 2
 
     def _local(self, points):
         rel = points[:, :2] - self.middle
@@ -137,23 +149,23 @@ class Last:
         return np.where(outside[:, None], points, core + high[:, None] * ray)
 
     def outline(self, around=SLAB_AROUND):
-        """(points, t): round the last's widest outline on the ground, stood `WELT` out, and each point's share along
+        """(points, t): round the last's widest outline on the ground, stood its welt out, and each point's share along
         it (0 heel, 1 toe), the points closer together round the heel and the toe."""
         lean = np.linspace(0, 2 * np.pi, around, endpoint=False)
         t = 0.5 - 0.5 * np.cos(lean)
         centre, width, _, _, _ = self._slice(np.clip(t, 1e-4, 1 - 1e-4))
-        x = centre + np.sign(np.sin(lean)) * (np.maximum(width, 0.0) + WELT)
-        a = self.lo - WELT + t * (self.hi - self.lo + 2 * WELT)
+        x = centre + np.sign(np.sin(lean)) * (np.maximum(width, 0.0) + self.welt)
+        a = self.lo - self.welt + t * (self.hi - self.lo + 2 * self.welt)
         flat = self.middle + np.outer(a, self.main) + np.outer(x, self.side)
         return np.column_stack([flat, np.full(around, self.ground)]), t
 
 
 def shape(last):
-    """A shape (`tailor.fitted`'s): the shoe pushed out onto `last` below `TOP`, eased into its shaft above."""
+    """A shape (`tailor.fitted`'s): the shoe pushed out onto `last` below its top, eased into its shaft above."""
     def apply(shell, base, ways, faces):
         def hold(points):
             pushed = last.pushed(points)
-            weight = 1.0 - _smooth(TOP, TOP + EASE, points[:, 2] - last.ground)
+            weight = 1.0 - _smooth(last.top, last.top + last.ease, points[:, 2] - last.ground)
             return points + weight[:, None] * (pushed - points)
         return relaxed(hold(np.array(shell, float)), base, faces, hold, rounds=40)
     return apply
@@ -164,13 +176,13 @@ def slab(last):
     rounded edge between, a flat tread underneath (its toe sprung) and a top inside the boot, faces turned out."""
     edge, t = last.outline()
     arch = _smooth(ARCH[0], ARCH[0] + 0.02, t) * (1 - _smooth(ARCH[1] - 0.08, ARCH[1], t))
-    top = np.full(len(t), last.ground + SLAB)
-    floor = last.ground - 0.003 + SPRING * np.clip((t - 0.72) / 0.28, 0, 1) ** 2 + ARCH[2] * arch
+    top = np.full(len(t), last.ground + last.slab)
+    floor = last.ground - 0.003 + last.spring * np.clip((t - 0.72) / 0.28, 0, 1) ** 2 + last.arch * arch
     inward = edge[:, :2].mean(axis=0) - edge[:, :2]
     inward /= np.linalg.norm(inward, axis=1, keepdims=True)
     n = len(edge)
     rings = []
-    for up, back in ((0.0, 0.0025), (0.12, 0.0), (0.88, 0.0), (1.0, 0.002), (1.0, WELT + 0.004)):
+    for up, back in ((0.0, 0.0025), (0.12, 0.0), (0.88, 0.0), (1.0, 0.002), (1.0, last.welt + 0.004)):
         ring = edge.copy()
         ring[:, :2] += back * inward
         ring[:, 2] = floor + up * (top - floor)

@@ -823,6 +823,23 @@ class DrawnPieceTests(Workspace):
         (resources / (name + '.mdl')).write_bytes(bytes(4) + b'binary')
         self.assertIn((name, 'the model is not an ASCII model of its name'), publish.survey(folder)['wrong'])
 
+    def test_a_tailored_belt_ships_its_ascii_skin_and_a_chest_may_not(self):
+        # tailorkit's belt: the utility belt rigid with the apron a skin beside it, which the client compiles
+        folder = self.root / 'tailored'
+        resources = folder / 'resources'
+        resources.mkdir(parents=True)
+        name = registry.model_name('pmh0', 'belt', 4020)
+        (resources / (name + '.mdl')).write_text(f'#MAXMODEL ASCII\nnewmodel {name}\nsetsupermodel {name} NULL\ndonemodel {name}\n', encoding='ascii')
+        (resources / (name + '.plt')).write_bytes(b'tint')
+        record = {'model': 'street-vendor', 'body': 'pmh0', 'tier': 1, 'number': 4020, 'models': {'belt': name}, 'drawn': True,
+                  'gates': {'passed': True, 'failures': []}, 'compiled': 0, 'ascii': ['belt']}
+        (folder / 'bake.json').write_text(json.dumps(record), encoding='utf-8')
+        self.assertEqual(publish.survey(folder)['wrong'], [])
+        record.update({'models': {'chest': registry.model_name('pmh0', 'chest', 4020)}, 'ascii': ['chest']})
+        (folder / 'bake.json').write_text(json.dumps(record), encoding='utf-8')
+        with self.assertRaisesRegex(ValueError, 'only a robe, a neck or a belt part'):
+            publish.survey(folder)
+
     def test_a_shader_with_carriage_returns_fails(self):
         for folder in self.bakes:
             (folder / 'resources' / logo.FILES[1]).write_bytes(b'text\r\n')
