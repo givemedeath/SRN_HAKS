@@ -760,7 +760,7 @@ def icons(parts, pack, body_pack):
 
 # --- the gates ----------------------------------------------------------------------------------------------------
 
-def gates(parts, pack, table_texts, body_pack, clash=(), textures=model_textures, measure_neck=chest_neck, necks=None, fresh=None, plain=()):
+def gates(parts, pack, table_texts, body_pack, clash=(), textures=model_textures, measure_neck=chest_neck, necks=None, fresh=None, plain=(), blueprints=()):
     """The publication gates on a pack as it would stand: a list of failures, each with its gate, the model and
     the reason (docs/armorkit/plan.md, Gates).
 
@@ -782,7 +782,7 @@ def gates(parts, pack, table_texts, body_pack, clash=(), textures=model_textures
       among them read for the textures they name: a published model passed when it was published, names its
       own texture, and is held to the hash recorded then (`publish`).
     * `icons`: each part in an icon slot has its icons (`icon_names`).
-    * `unlisted`: every file of the pack belongs to a part of the registry.
+    * `unlisted`: every file of the pack belongs to a part of the registry, or is a look's blueprint (`blueprints`).
     * `format`: a name of the pack is a lowercase resource name of at most 16 characters, and a text file holds
       no carriage return, which the repository would take out."""
     failures, listed, parsed = [], set(), {}
@@ -848,6 +848,7 @@ def gates(parts, pack, table_texts, body_pack, clash=(), textures=model_textures
             listed.add(name + '.plt')
             if name + '.plt' not in pack:
                 failures.append(failure('icons', name, f'{label} has no inventory icon {name}.plt'))
+    listed.update(blueprints)  # the looks' toolset blueprints, published and incoming: a file of the pack no part has
     if any(part['badge'] for part in parts):
         listed.update(logo.FILES)
     if any(part.get('print') for part in parts):
@@ -1182,7 +1183,8 @@ def publish(registry_path, bakes, stock, *, records=(), briefs=(), root=None, tr
         table_texts = merged(parts, stock, root / TABLE_PACK)
         measured = {}
         failures += gates(parts, pack, table_texts, body_pack, [repo / name for name in CLASH], textures, measure_neck, measured, set(incoming),
-                          {model for bake in surveyed if bake['drawn'] for model in bake['record']['models'].values()})
+                          {model for bake in surveyed if bake['drawn'] for model in bake['record']['models'].values()},
+                          {one['name'] for one in made_blueprints + handoff_before.get('blueprints', [])})
         skipped = []
         provenance = (repo / PROVENANCE).read_text(encoding='utf-8') if (repo / PROVENANCE).is_file() else ''
         packs = sorted({PACK} | {pack_of(name) for name in incoming})

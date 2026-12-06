@@ -587,6 +587,7 @@ class PublishTests(Workspace):
         trial = self.root / 'trial'
         report = self.publish(shared(('pmh0', 'pfh0')), root=trial, trial=True, looks=[path], write_blueprints=written)
         self.assertNotIn('looks', report['failuresByGate'])
+        self.assertNotIn('srn_facility.uti', [one['model'] for one in report['failures'] if one['gate'] == 'unlisted'])
         made = json.loads((trial / 'srn_parts' / 'srn_facility.uti').read_text(encoding='utf-8'))
         self.assertEqual((made['xArmorPart_Torso']['value'], made['APart_7_Col_2']['value']), (NUMBER, 9))
         handoff = json.loads((trial / publish.HANDOFF).read_text(encoding='utf-8'))

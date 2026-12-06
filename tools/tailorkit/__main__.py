@@ -1,5 +1,6 @@
 """Command line for the tailor kit: build a procedural outfit on one body (`tailor.run`), and write the ledger of an
-outfit's builds that armorkit's `publish --record` pins (`tailor.ledger`)."""
+outfit's builds that armorkit's `publish --record` pins (`tailor.ledger`) and the registry its `publish REGISTRY` takes
+(`register.registered`)."""
 import argparse
 import json
 import sys
@@ -28,6 +29,12 @@ def command_ledger(args):
     print(json.dumps({'ledger': str(args.ledger), 'builds': len(document['builds'])}))
 
 
+def command_registry(args):
+    from . import register
+    document, added = register.registered(args.model, args.output, current=args.current)
+    print(json.dumps({'registry': str(args.output), 'parts': len(document['parts']), 'added': [f'{slot} {number}' for slot, number in added]}))
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(prog='python -m tools.tailorkit', description=__doc__)
     commands = parser.add_subparsers(dest='command', required=True)
@@ -48,6 +55,12 @@ def main(argv=None):
     p.add_argument('--bake', action='append', required=True, help="a build's folder or its variant's (OUTPUT/<number>); repeat for each")
     p.add_argument('--model', default='street-vendor')
     p.set_defaults(handler=command_ledger)
+    p = commands.add_parser('registry', help="write the registry with an outfit's parts (outfits/<model>.parts.json) for armorkit's publish")
+    p.add_argument('output', help="the registry file to write; not the repository's own, which publish writes")
+    p.add_argument('--model', default='street-vendor')
+    p.add_argument('--current', default=str(Path(__file__).resolve().parents[2] / 'docs' / 'armorkit' / 'parts-registry.json'),
+                   help="the registry as published (default: the repository's)")
+    p.set_defaults(handler=command_registry)
     args = parser.parse_args(argv)
     args.handler(args)
 

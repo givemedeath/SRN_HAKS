@@ -5956,6 +5956,7 @@
     "tools/tailorkit/__init__.py": [],
     "tools/tailorkit/__main__.py": [
       "tools/armorkit/__main__.py",
+      "tools/tailorkit/register.py",
       "tools/tailorkit/tailor.py"
     ],
     "tools/tailorkit/bib.py": [
@@ -5990,6 +5991,10 @@
       "tools/tailorkit/drape_blender.py"
     ],
     "tools/tailorkit/drape_blender.py": [],
+    "tools/tailorkit/register.py": [
+      "tools/armorkit/__init__.py",
+      "tools/armorkit/registry.py"
+    ],
     "tools/tailorkit/tailor.py": [
       "tools/armorkit/__init__.py",
       "tools/armorkit/bake.py",
@@ -5999,6 +6004,7 @@
       "tools/armorkit/headgear.py",
       "tools/armorkit/lanyard.py",
       "tools/armorkit/measure.py",
+      "tools/armorkit/publish.py",
       "tools/armorkit/reduce.py",
       "tools/armorkit/registry.py",
       "tools/armorkit/robe.py",
@@ -6025,8 +6031,10 @@
     ],
     "tools/tailorkit/test_record.py": [
       "tools/armorkit/__init__.py",
+      "tools/armorkit/examples/registry.json",
       "tools/armorkit/publish.py",
       "tools/tailorkit/__init__.py",
+      "tools/tailorkit/register.py",
       "tools/tailorkit/tailor.py"
     ],
     "tools/tailorkit/utility.py": [

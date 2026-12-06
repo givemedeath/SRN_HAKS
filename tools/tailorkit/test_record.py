@@ -5,7 +5,7 @@ import unittest
 from pathlib import Path
 
 from tools.armorkit import publish
-from tools.tailorkit import tailor
+from tools.tailorkit import register, tailor
 
 
 def outfit(folder, body='pmh0', passed=True):
@@ -16,6 +16,8 @@ def outfit(folder, body='pmh0', passed=True):
     for name in list(models.values()) + [f'{body}_belt4021']:
         (resources / (name + '.mdl')).write_text(f'newmodel {name}\n', encoding='ascii')
         (resources / (name + '.plt')).write_bytes(b'PLT')
+        (resources / (name + '.mtr')).write_text(f'renderhint NormalTangents\ntexture1 {name}n\n', encoding='ascii')
+        (resources / (name + 'n.tga')).write_bytes(b'TGA')
     record = {'model': 'street-vendor', 'body': body, 'tier': {'default': 1, 'ankle': 2}, 'number': 4020, 'models': models,
               'built': 'tailor', 'drawn': True, 'compiled': 1, 'ascii': ['belt', 'neck'],
               'variants': {'dirty apron': {'slot': 'belt', 'number': 4021, 'model': f'{body}_belt4021', 'ascii': True}},
@@ -34,9 +36,9 @@ class VariantTest(unittest.TestCase):
             self.assertEqual((own['number'], own['models'], own['ascii'], own['compiled']), (4021, {'belt': 'pmh0_belt4021'}, ['belt'], 0))
             self.assertEqual(own['variantOf'], {'number': 4020, 'variant': 'dirty apron'})
             self.assertNotIn('variants', own)
-            self.assertEqual(sorted(p.name for p in (folder / 'resources').iterdir()), ['pmh0_belt4021.mdl', 'pmh0_belt4021.plt'])
+            self.assertEqual(sorted(p.name for p in (folder / 'resources').iterdir()), ['pmh0_belt4021.mdl', 'pmh0_belt4021.mtr', 'pmh0_belt4021.plt', 'pmh0_belt4021n.tga'])
             surveyed = publish.survey(folder)
-            self.assertEqual(sorted(surveyed['files']), ['pmh0_belt4021.mdl', 'pmh0_belt4021.plt'])
+            self.assertEqual(sorted(surveyed['files']), ['pmh0_belt4021.mdl', 'pmh0_belt4021.mtr', 'pmh0_belt4021.plt', 'pmh0_belt4021n.tga'])
             self.assertEqual(surveyed['wrong'], [])
             # the outfit's own folder publishes only its own number's parts
             self.assertNotIn('pmh0_belt4021.mdl', publish.survey(work)['files'])
@@ -81,6 +83,23 @@ class CollapsedTest(unittest.TestCase):
         vertices = np.array([[0, 0, 0], [1e-7, 0, 0], [0, 1, 0], [1, 0, 0], [0, 0, 1e-5]], float)
         faces = np.array([[0, 1, 2], [0, 3, 2], [3, 2, 4], [4, 0, 3]])
         self.assertEqual(tailor.collapsed(vertices, faces).tolist(), [True, False, False, False])
+
+
+
+class RegistryTest(unittest.TestCase):
+    def test_the_outfits_parts_are_added_to_the_registry_as_published_and_checked(self):
+        with tempfile.TemporaryDirectory() as work:
+            out = Path(work) / 'registry.json'
+            document, added = register.registered('street-vendor', out)
+            self.assertIn(('belt', 4021), added)
+            self.assertEqual(json.loads(out.read_text(encoding='utf-8')), document)
+            # a registry that already holds them adds nothing; one that holds another part of that number is refused
+            self.assertEqual(register.registered('street-vendor', Path(work) / 'again.json', current=out)[1], [])
+            changed = json.loads(out.read_text(encoding='utf-8'))
+            next(part for part in changed['parts'] if (part['slot'], part['number']) == ('belt', 4021))['channels'] = ['cloth1']
+            (Path(work) / 'changed.json').write_text(json.dumps(changed), encoding='utf-8')
+            with self.assertRaises(ValueError):
+                register.registered('street-vendor', Path(work) / 'third.json', current=Path(work) / 'changed.json')
 
 
 if __name__ == '__main__':

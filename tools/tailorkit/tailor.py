@@ -1831,6 +1831,10 @@ def held_to_contract(parts, bones, body, contract, tier=None):
                     need = (offsets[here] - nearest + HELD[0]) if role == 'over' else -(widest - offsets[here] + HELD[0])
                     need = np.where(np.isnan(need), 0.0, need)
                     need = np.where(need > 0, need, 0.0) if role == 'over' else np.where(need < 0, need, 0.0)
+                    if role == 'under' and reached(parts, worn, token, split.token(spec['over'], letter), joint, contract, body, here, point, normal, limit):
+                        changed = True
+                        key = f'{token} {joint} overlap'
+                        moved[key] = round(max(moved.get(key, 0.0), parts[token].pop('reached')), 4)
                     if not need.any():
                         continue
                     part = parts[token]
@@ -1853,6 +1857,34 @@ def held_to_contract(parts, bones, body, contract, tier=None):
         if not changed:
             break
     return moved
+
+
+def reached(parts, worn, token, over, joint, contract, body, tier, point, normal, limit):
+    """Whether an under end that runs past its joint's plane less than the contract's overlap in some direction
+    (`bake._past`, the overlap capped by the room in a torso as `bake.ends` caps it) was lengthened: its own points past
+    the plane moved on along the plane's normal by the shortfall and `HELD[0]` more, nothing at the plane and all of it at
+    the part's deepest, so it stretches and does not fold. A drape drew pfg0's sleeve 2 mm short (2026-12-06). The most
+    it moved is left in the part's `reached`."""
+    overlap = seams.overlap(contract, joint, body, tier)
+    if joint in measure.TORSO_OPENINGS and over in parts:
+        deepest = split.room(*bake._outfit(worn[over])[:2], point, normal)
+        if deepest is not None:
+            overlap = min(overlap, deepest - split.SEAT_GAP - bake.ROOM_SLACK)
+    past = bake._past(*bake._outfit(worn[token], pads=True)[:2], point, normal, limit)
+    short = np.where(past < overlap, overlap - past + HELD[0], 0.0)
+    if not short.any():
+        return False
+    part = parts[token]
+    own = np.unique(np.asarray(part['f'])[~worn[token]['added']])
+    v = np.array(part['v'], float)
+    rel = v[own] - point
+    height = rel @ normal
+    u, w = seams.frame(normal)
+    delta = seams.around(short, np.arctan2(rel @ w, rel @ u) % (2 * np.pi))
+    weight = np.clip(-height / max(float(-height.min()), 1e-6), 0.0, 1.0)
+    v[own] = v[own] - (weight * delta)[:, None] * normal
+    part['v'], part['reached'] = v, float(short.max())
+    return True
 
 
 def gates(parts, laid, bones, body, contract, names, packs=()):
@@ -1979,15 +2011,22 @@ def built(body_pack, body, options, root=REPO):
 def write_variant(output, record, name):
     """A variant (`record['variants'][name]`) as a bake of its own, `<output>/<number>/`: its record names its one
     part model, as armorkit's `publish` reads a bake at its registry number, and its resources are copies of the
-    variant's files. The outfit's own folder keeps them too, for armorkit's `poses`. Returns the folder."""
+    variant's files: its model, tint texture, material file and the maps that names. The outfit's own folder keeps them
+    too, for armorkit's `poses`. Returns the folder."""
     variant = record['variants'][name]
     folder = Path(output) / str(variant['number'])
     resources = folder / 'resources'
     if resources.is_dir():
         shutil.rmtree(resources)
     resources.mkdir(parents=True)
-    for path in sorted((Path(output) / 'resources').glob(variant['model'] + '.*')):
-        shutil.copyfile(path, resources / path.name)
+    held = Path(output) / 'resources'
+    names = [variant['model'] + suffix for suffix in ('.mdl', '.plt', '.mtr')]
+    if (held / names[2]).is_file():  # and the maps its material file names (`publish.survey`)
+        from tools.armorkit import publish
+        names += [name + '.tga' for name in publish.material_maps((held / names[2]).read_text(encoding='ascii'))]
+    for file in names:
+        if (held / file).is_file():
+            shutil.copyfile(held / file, resources / file)
     token = registry.SLOTS[variant['slot']]['tokens'][0]
     own = {key: value for key, value in record.items() if key not in ('models', 'variants', 'number', 'compiled', 'ascii')}
     own.update({'number': variant['number'], 'models': {token: variant['model']}, 'variantOf': {'number': record['number'], 'variant': name}})
