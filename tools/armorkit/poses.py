@@ -24,6 +24,10 @@ NAME = 'ak_poses'  # the fixture's module and hak
 # label and the game's animation constant: 0 stands, conjure2 holds the arms up, conjure1 forward, then sitting in
 # a chair, getting low and talking forcefully
 CAST = (('standing', 0), ('arms up', 19), ('arms forward', 18), ('sitting', 6), ('crouching', 12), ('talking', 10))
+# poses only a short run asks for (`--poses`): pacing `PACE` metres away and back, walking (-1) or running (-2), the
+# camera following, so what swings (a danglymesh) is seen moving (user 2026-12-05: the held poses move only the arms)
+MOVING = (('walking', -1), ('running', -2))
+PACE = 5.0
 # per preset, each shot as (facing in degrees, distance, label, camera height or None for the pose's `heights`)
 PRESETS = {
     'body': {'views': ((62.0, 3.2, 'front', 0.95), (242.0, 3.2, 'rear', 0.95), (62.0, 1.2, 'elbows and waist', 1.15),
@@ -58,8 +62,8 @@ LOW = 0.6  # metres: a preset's fixed view above this is of the upper body, and 
 def shot_height(camera, pose, height):
     """A shot's camera height before the body's stature: the pose's own for a preset of `heights`, else the view's,
     the upper body's brought down by the preset's `drops` for a low pose."""
-    if height is None:
-        return camera['heights'][pose]
+    if height is None:  # a moving pose is seen as standing
+        return camera['heights'].get(pose, camera['heights']['standing'])
     return height - camera.get('drops', {}).get(pose, 0.0) if height > LOW else height
 HEAD = 86
 # What an outfit is coloured in for a look in the client: six colours of the game's palettes that are not mistaken for
@@ -79,7 +83,12 @@ POSE_SCRIPT = ('void main() { ClearAllActions(); int a=GetLocalInt(OBJECT_SELF,"
                'int p=GetLocalInt(OBJECT_SELF,"PRINT"); '
                'if(c>0) SetMaterialShaderUniformVec4(OBJECT_SELF,"srn_logo","LogoCell",IntToFloat(c)); '
                'if(p>0) SetMaterialShaderUniformVec4(OBJECT_SELF,"srn_print","PrintCell",IntToFloat(p)); '
-               'if(a>0) ActionPlayAnimation(a,1.0,3600.0); }\n')
+               'if(a>0) ActionPlayAnimation(a,1.0,3600.0); '
+               'if(a<0) { location h=GetLocalLocation(OBJECT_SELF,"HOME"); '
+               'if(!GetIsObjectValid(GetAreaFromLocation(h))) { h=GetLocation(OBJECT_SELF); SetLocalLocation(OBJECT_SELF,"HOME",h); } '
+               'vector v=GetPositionFromLocation(h); '
+               f'location t=Location(GetArea(OBJECT_SELF),Vector(v.x,v.y-{PACE:.1f},v.z),GetFacingFromLocation(h)); '
+               'ActionMoveToLocation(t,a==-2); ActionMoveToLocation(h,a==-2); ActionDoCommand(ExecuteScript("ak_pose",OBJECT_SELF)); } }\n')
 TILE = 480  # pixels a side of each capture in the sheet
 
 
@@ -125,7 +134,7 @@ def entries(slots, number, tier, hide=()):
 
 
 def spec(bake_output, output, stock, haks, tlk=None, preset='body', without=(), colours=None, under=None, cells=(), body_pack=None,
-         robe_colours=None, prints=(), part_colours=None, look=None, wearing=None):
+         robe_colours=None, prints=(), part_colours=None, look=None, wearing=None, cast=None, views=None):
     """(fixture spec, layout) for the outfit a bake wrote to `bake_output`, its resources gathered in
     `<output>/resources`, a fresh folder. `stock` is the folder of the stock parts tables, `haks` the built packs the
     fixture loads (highest priority first) and `tlk` its talk table. `layout` holds a label per shot and the
@@ -188,12 +197,20 @@ def spec(bake_output, output, stock, haks, tlk=None, preset='body', without=(), 
     worn = {slot: record['number'] for slot in slots}
     wardrobes = [('', worn)] + ([(', without ' + ' and '.join(without), {slot: n for slot, n in worn.items() if slot not in without})] if without else [])
     camera = PRESETS[preset]
+    # a short run (`short-client-test-runs`): only the poses of `cast` and the views of `views` (labels of any preset's)
+    chosen = list(CAST) if cast is None else [(pose, animation) for pose, animation in CAST + MOVING if pose in cast]
+    require(cast is None or len(chosen) == len(set(cast)), 'Poses are ' + ', '.join(pose for pose, _ in CAST + MOVING))
+    looks = [(camera, view) for view in camera['views']]
+    if views is not None:
+        every = {view[2]: (preset_of, view) for preset_of in PRESETS.values() for view in preset_of['views']}
+        require(set(views) <= set(every), 'Views are ' + ', '.join(every))
+        looks = [every[label] for label in views]
     robe_worn = worn_colours(robe_colours, ROBE_COLOURS)
     part_colours = {slot: dict(given) for slot, given in (part_colours or {}).items()}
     require(all(set(given) <= set(CHANNELS) for given in part_colours.values()), 'Part colours are {slot: {channel: colour}} on ' + ', '.join(CHANNELS))
     stature = 1.0 if body_pack is None else bodies.statures([record['body']], body_pack)[record['body']]
     actors, shots, labels = [], [], []
-    for pose, animation in CAST:
+    for pose, animation in chosen:
         for suffix, parts in wardrobes:
             index = len(actors)
             dressed = {'item': worn_blueprint['resref'], 'parts': dict(under)} if worn_blueprint else None
@@ -205,9 +222,9 @@ def spec(bake_output, output, stock, haks, tlk=None, preset='body', without=(), 
                 actors[-1].update(dressed)
                 actors[-1].pop('colours')
                 actors[-1].pop('partColours', None)
-            for facing, distance, view, height in camera['views']:
+            for seen_by, (facing, distance, view, height) in looks:
                 shots.append({'actor': index, 'facing': facing, 'distance': round(distance * max(1.0, stature), 3), 'pitch': PITCH,
-                              'height': round(shot_height(camera, pose, height) * stature, 3)})
+                              'height': round(shot_height(seen_by, pose, height) * stature, 3)})
                 labels.append(f'{pose}{suffix}, {view}')
     document = {'name': NAME, 'resources': str(resources), 'haks': [str(hak) for hak in haks], 'actors': actors, 'shots': shots,
                 'scripts': {'ak_pose': POSE_SCRIPT}}
@@ -216,7 +233,7 @@ def spec(bake_output, output, stock, haks, tlk=None, preset='body', without=(), 
         document['blueprints'] = {worn_blueprint['resref']: blueprint.fixture_blueprints({**look, 'blueprints': [worn_blueprint]})[worn_blueprint['resref']]}
     if tlk:
         document['tlk'] = str(tlk)
-    return document, {'labels': labels, 'columns': len(camera['views'])}
+    return document, {'labels': labels, 'columns': len(looks)}
 
 
 def build(document, layout, output, nwn_root):

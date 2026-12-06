@@ -1,4 +1,7 @@
+import tempfile
 import unittest
+from pathlib import Path
+from unittest import mock
 
 import numpy as np
 
@@ -58,6 +61,27 @@ class DrapeTest(unittest.TestCase):
         out = drape.smoothed(points, faces, pins)
         self.assertLess(np.std(out[:, 2]), 0.5 * np.std(points[:, 2]))
         np.testing.assert_allclose(out[0], points[0])
+
+    def test_a_drape_given_the_same_again_comes_from_the_cache(self):
+        v = np.array([[0.0, 0.0, 0.0], [0.1, 0.0, 0.0], [0.0, 0.0, -0.1]])
+        f = np.array([[0, 1, 2]])
+        part = {'v': v, 'f': f, 'pins': np.array([1.0, 1.0, 0.0]), 'colliders': [(v + [0, 0.05, 0], f)]}
+        calls = []
+
+        def blender(command, **_):
+            calls.append(command)
+            with np.load(command[-2]) as given:
+                np.savez(command[-1], cloth=given['cloth_v'] + [0.0, 0.0, -0.01])
+            return mock.Mock(returncode=0, stdout=b'', stderr=b'')
+        with tempfile.TemporaryDirectory() as folder, mock.patch.object(drape.subprocess, 'run', blender):
+            fake = Path(folder) / 'blender.exe'
+            fake.write_bytes(b'')
+            first = drape.drape(fake, {'cloth': part}, cache=Path(folder) / 'cache')
+            again = drape.drape(fake, {'cloth': part}, cache=Path(folder) / 'cache')
+            np.testing.assert_allclose(first['cloth'], again['cloth'])
+            self.assertEqual(len(calls), 1)
+            drape.drape(fake, {'cloth': {**part, 'grow': 0.02}}, cache=Path(folder) / 'cache')
+            self.assertEqual(len(calls), 2)
 
     def test_a_missing_blender_is_refused(self):
         with self.assertRaises(Exception):

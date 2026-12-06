@@ -1,12 +1,12 @@
-"""The street vendor's bib apron (2026-12-05): a canvas apron on the neck slot, its bib over the shirt's front, its skirt
-hung from the waist to above the knees, its strap round the back of the neck over the hood, a permit badge clipped
-to the bib. It is one skin, weighted to the chest above the waist and to the pelvis and both thighs below it, so it
-follows the legs as they move and does not stand rigid through them; the body's neck rides with it as a rigid mesh,
-as every neck part carries it (`headgear.model_text`). Shipped as ASCII: the command-line compiler refuses a skin.
+"""The street vendor's bib apron (2026-12-05): a canvas apron, its bib over the shirt's front, its skirt hung from the
+waist to above the knees, its strap round the back of the neck over the hood, a permit badge clipped to the bib. It
+is one skin, weighted to the chest above the waist and to the pelvis and both thighs below it, so it follows the legs
+as they move and does not stand rigid through them. It rides on the belt slot with the utility belt (`write_belt`,
+user 2026-12-05: the neck slot is left to headgear). Shipped as ASCII: the command-line compiler refuses a skin.
 
-Channels: the canvas in the first cloth, the red stripe above the hem in the second, the strap's webbing in the first
-leather, the badge's card in the second (spare channels: neither is leather), the strap's rings in the first metal and
-the badge's clip in the second."""
+Channels as the apron paints them: the canvas in the first cloth, the red stripe above the hem in the second, the
+strap in the first leather, the badge's card in the second, the strap's rings in the first metal and the badge's clip
+in the second; on the belt part they are shared out with the belt's (`BELT_CHANNELS`)."""
 
 import shutil
 from pathlib import Path
@@ -21,8 +21,8 @@ from .tailor import (AO_DARK, ROUGH, SEAM_LINE, SHADE, STITCHED, WEATHER, Builde
 ROLES = ('skirt', 'bib', 'edge', 'strap', 'badge', 'clip', 'ring')
 SPAN = np.radians(70)  # the skirt wraps this far either side of the front
 HEM = 0.92  # of the thigh, from the hip joint to the knee: where the skirt's hem hangs
-ROWS, COLUMNS = 22, 40  # the skirt's grid
-BIB_ROWS, BIB_COLUMNS = 16, 18
+ROWS, COLUMNS = 18, 32  # the skirt's grid
+BIB_ROWS, BIB_COLUMNS = 13, 14
 BIB = (0.105, 0.135, 0.095)  # metres: the bib's half width at its top and at the waist, and its top below the neck's plane
 THICK = 0.003
 OFF = 0.006  # metres the canvas lies off what is worn
@@ -36,10 +36,8 @@ BADGE = (0.054, 0.078, 0.0025)  # metres: the permit's card, wide, tall and thic
 BADGE_AT = (-0.055, 0.045)  # metres: its middle across the bib (body left is -x) and its top below the bib's
 CLIP = (0.014, 0.022, 0.005)
 STRIPE = (0.055, 0.024)  # metres: the red stripe's bottom above the hem, and its width
-TEXELS = 1024  # the apron is painted at this square, then drawn into the top `APRON_ROWS` of the neck part's texture
-APRON_ROWS = 768  # rows of the 1,024 the apron takes; the neck's skin a 256 square below (`beside`): at a quarter of the
+TEXELS = 1024  # the belt part's texture, the apron and the belt laid out on it together
 # texture, and its inside laid out apart from its outside, the apron was drawn blurred (user, 2026-12-05)
-NECK_TEXELS = 256
 DIRTY = 1  # the dirty apron's variant: its number follows the outfit's, its texture soiled at full strength
 WORKED = 0.45  # how soiled the everyday apron is drawn: the reference's apron is stained (user, 2026-12-05)
 HEM_WAVE = 0.016  # metres its hem hangs lower under a fold than between two
@@ -168,17 +166,17 @@ def made(bones, worn, chest):
     _swept(build, path, pivot, 'strap')
     for corner in corners:  # a ring where the strap meets each corner
         v, f = rounded_box(corner + np.array([RING[0] / 2, 0.0, RING[1] * 0.6]), np.array([-1.0, 0.0, 0.0]), np.array([0.0, 0.0, 1.0]),
-                           np.array([0.0, 1.0, 0.0]), RING, 0.004)
+                           np.array([0.0, 1.0, 0.0]), RING, 0.004, middle=False)
         _wound(build, build.add_points(v)[f], ['ring'] * len(f))
     # the permit badge, clipped to the bib's left side
     column = np.argmin(np.abs(xs[0] - (centre[0] + BADGE_AT[0])))
     row = np.argmin(np.abs(zs - (bib_top - BADGE_AT[1])))
     face_y = float(outer[max(row - 1, 0):row + 3, max(column - 1, 0):column + 2, 1].max()) + 0.0008
     top_left = np.array([centre[0] + BADGE_AT[0] + BADGE[0] / 2, face_y, bib_top - BADGE_AT[1]])
-    v, f = rounded_box(top_left, np.array([-1.0, 0.0, 0.0]), np.array([0.0, 0.0, 1.0]), np.array([0.0, 1.0, 0.0]), BADGE, 0.004)
+    v, f = rounded_box(top_left, np.array([-1.0, 0.0, 0.0]), np.array([0.0, 0.0, 1.0]), np.array([0.0, 1.0, 0.0]), BADGE, 0.004, middle=False)
     _wound(build, build.add_points(v)[f], ['badge'] * len(f))
     clip_at = np.array([centre[0] + BADGE_AT[0] + CLIP[0] / 2, face_y + BADGE[2] * 0.5, bib_top - BADGE_AT[1] + CLIP[1] * 0.55])
-    v, f = rounded_box(clip_at, np.array([-1.0, 0.0, 0.0]), np.array([0.0, 0.0, 1.0]), np.array([0.0, 1.0, 0.0]), CLIP, 0.002)
+    v, f = rounded_box(clip_at, np.array([-1.0, 0.0, 0.0]), np.array([0.0, 0.0, 1.0]), np.array([0.0, 1.0, 0.0]), CLIP, 0.002, middle=False)
     _wound(build, build.add_points(v)[f], ['clip'] * len(f))
     v, f, role = build.mesh()
     inside, outside = (np.concatenate(side) for side in zip(*build.twins))
@@ -343,11 +341,25 @@ def normals_of(v, f, roles):
     return normals
 
 
-def model_text(name, neck, piece, weight):
-    """The ASCII model of the neck part: the body's neck as a rigid mesh and the apron as a skin, each point weighted
-    to `BONES` as `weight` has it (rows summing to one)."""
+def model_text(name, neck, piece, weight, dangly=None):
+    """The ASCII model of a part with a rigid mesh (`neck`: the belt's pieces) and the apron as a skin, each point weighted
+    to `BONES` as `weight` has it (rows summing to one); with `dangly` ((vertices, faces, uvs, normals, constraints),
+    (period, tightness, displacement)) a danglymesh beside them, each point free to swing as far as its constraint
+    (0 fixed, 255 the freest)."""
     v, f, uv, n = piece
     lines = headgear.model_text(name, neck, piece, bone=BONES[0]).split('\n')
+    if dangly is not None:
+        (dv, df, duv, dn, held), (period, tightness, displacement) = dangly
+        node = [f'node danglymesh {name}i', f'  parent {name}', '  ambient 1 1 1', '  diffuse 1 1 1', '  specular 0 0 0', '  shininess 1',
+                f'  bitmap {name}', '  render 1', '  shadow 1', f'  period {period:g}', f'  tightness {tightness:g}',
+                f'  displacement {displacement:g}', f'  verts {len(dv)}']
+        node += [f'    {x:.6f} {y:.6f} {z:.6f}' for x, y, z in np.asarray(dv).tolist()]
+        node += [f'  tverts {len(duv)}'] + [f'    {a:.6f} {b:.6f} 0' for a, b in np.asarray(duv).tolist()]
+        node += [f'  normals {len(dn)}'] + [f'    {x:.6f} {y:.6f} {z:.6f}' for x, y, z in np.asarray(dn).tolist()]
+        node += [f'  faces {len(df)}'] + [f'    {a} {b} {c} 1 {a} {b} {c} 1' for a, b, c in np.asarray(df).tolist()]
+        node += [f'  constraints {len(dv)}'] + [f'    {c:.1f}' for c in np.asarray(held, float).tolist()] + ['endnode']
+        end = lines.index(f'endmodelgeom {name}')
+        lines[end:end] = node
     start = lines.index(f'node skin {name}h')
     at = start + lines[start:].index(f'  weights {len(v)}')
     rows = []
@@ -387,58 +399,87 @@ def laid_out(xatlas, v, f, twins):
     return mapping, faces, uvs, np.arange(len(faces)) >= len(laid)
 
 
-def beside(shade, layer, height_relief, skin):
-    """(apron uv scale, neck uv place, (shades, layers), relief, rough): one 1,024 texture, the apron's maps (painted at
-    `TEXELS` square) drawn into its top `APRON_ROWS` rows, the neck's skin in a `NECK_TEXELS` square below them."""
-    from . import bodyskin
-    side = TEXELS
-    rows = (np.arange(APRON_ROWS) * TEXELS / APRON_ROWS).astype(int)  # the apron's rows, every one of its 1,024 drawn from
-    shades = np.zeros((side, side), int)
-    layers = np.zeros((side, side), int)
-    relief_map = np.tile(np.array([0.5, 0.5, 1.0]), (side, side, 1))
-    rough = np.full((side, side), texture.ROUGHNESS)
-    shades[:APRON_ROWS], layers[:APRON_ROWS], relief_map[:APRON_ROWS] = shade[rows], layer[rows], height_relief[rows]
-    rough[:APRON_ROWS] = ROUGH
-    n = NECK_TEXELS
-    shades[APRON_ROWS:, :n] = np.round(bodyskin.resized(skin['tint'][..., 0].astype(float), n)).astype(int)
-    layers[APRON_ROWS:, :n] = bodyskin.resized(skin['tint'][..., 1], n, 'pick')
-    relief_map[APRON_ROWS:, :n] = bodyskin.resized(skin['relief'], n, 'normal')
-    given = np.asarray(skin['rough'], float)
-    rough[APRON_ROWS:, :n] = given if given.ndim == 0 else bodyskin.resized(given, n)
-    for target in (shades, layers):  # the strip beside the neck's square repeats its edge, so no seam bleeds black
-        target[APRON_ROWS:, n:] = target[APRON_ROWS:, n - 1:n]
-    neck_uv = np.asarray(skin['uv'], float) * np.array([n / side, n / side]) + np.array([0.0, APRON_ROWS / side])
-    return np.array([1.0, APRON_ROWS / side]), neck_uv, (shades, layers), relief_map, rough
+BELT_ROLES = 100  # a belt piece's role in `write_belt`'s joined roles: its own (`utility.ROLES`) and this
+# on the belt part the apron and the belt share six channels: the canvas and the towel the first cloth, every red (the
+# apron's stripe, the red bottle, the towel's stripes) the second, the leather of the belt, its pouches and the apron's
+# strap the first leather, the yellow bottle the second, dark metal (rings, the reader, snaps) the first metal, and
+# bright (the buckle, the clip, the badge's laminated card) the second. Each piece's own painter's channel -> the part's.
+BELT_CHANNELS = {'apron': {'leather2': 'metal2'}, 'belt': {'leather2': 'cloth1', 'cloth1': 'cloth2', 'cloth2': 'leather2'}}
 
 
-def write(xatlas, ascii_dir, resources, body, number, v, f, roles, marks, bones, neck_skin, wear=0.5, ao=None, dirt=0.0):
-    """Lay out, paint and write the apron's neck part (`number`): returns (name, triangles). The neck's skin and the
-    apron share one texture (`beside`); each sheet's inside shares its outside's texture (`laid_out`)."""
-    normals = normals_of(v, f, roles)
-    mapping, laid, uvs, inside = laid_out(xatlas, v, f, marks['twins'])
+def write_belt(xatlas, ascii_dir, resources, body, number, apron, belt, bones, wear=0.5, apron_ao=None, belt_ao=None, dirt=0.0):
+    """Lay out, paint and write the belt part (`number`) that carries the apron and the utility belt together (user,
+    2026-12-05: so the neck slot is free for headgear): the belt's pieces rigid on the belt bone, the apron a skin
+    weighted to `BONES` (it follows the chest, pelvis and thighs), both on one texture laid out together, each sheet's
+    inside sharing its outside's (`laid_out`). `apron` and `belt` are (vertices, faces, roles, marks) as `made` and
+    `utility.made` give them. Returns (name, triangles)."""
+    from . import seams, utility
+    av, af, ar, am = apron
+    bv, bf, br, bm = belt
+    v = np.concatenate([av, bv])
+    f = np.concatenate([af, bf + len(av)])
+    roles = np.concatenate([ar, br + BELT_ROLES])
+    ao = np.concatenate([np.ones(len(av)) if apron_ao is None else apron_ao, np.ones(len(bv)) if belt_ao is None else belt_ao])
+    normals = np.concatenate([normals_of(av, af, ar), utility.normals_of(bv, bf, br)])
+    mapping, laid, uvs, inside = laid_out(xatlas, v, f, am['twins'])
     side = TEXELS
-    span = texture.texel_span(v[mapping], laid[~inside], uvs, side)
-    covered, points, owner, opened = texels(v[mapping], laid[~inside], uvs, side, (np.ones(len(v)) if ao is None else ao)[mapping])
-    face_normals = _unit(np.cross(*(v[mapping][laid[~inside][:, k]] - v[mapping][laid[~inside][:, 0]] for k in (1, 2))))
-    face_roles = roles_of(f, roles, mapping, laid[~inside])
-    shade, layer, height = paint(points.reshape(-1, 3), face_roles[np.maximum(owner, 0)].reshape(-1), face_normals[np.maximum(owner, 0)].reshape(-1, 3),
-                                 marks, wear, opened.reshape(-1), dirt)
-    shade, layer, height = (np.asarray(a).reshape(side, side) for a in (shade, layer, height))
+    seen = laid[~inside]
+    span = texture.texel_span(v[mapping], seen, uvs, side)
+    covered, points, owner, opened = texels(v[mapping], seen, uvs, side, ao[mapping])
+    face_normals = _unit(np.cross(*(v[mapping][seen[:, k]] - v[mapping][seen[:, 0]] for k in (1, 2))))
+    face_roles = roles_of(f, roles, mapping, seen)
+    texel_roles = face_roles[np.maximum(owner, 0)].reshape(-1)
+    texel_normals = face_normals[np.maximum(owner, 0)].reshape(-1, 3)
+    points, opened = points.reshape(-1, 3), opened.reshape(-1)
+    shade, layer, height = np.zeros(side * side), np.zeros(side * side, int), np.zeros(side * side)
+    for mine, painted in ((texel_roles < BELT_ROLES, lambda m: paint(points[m], texel_roles[m], texel_normals[m], am, wear, opened[m], dirt)),
+                          (texel_roles >= BELT_ROLES, lambda m: utility.paint(points[m], texel_roles[m] - BELT_ROLES, texel_normals[m], bm, wear, opened[m]))):
+        if mine.any():
+            shade[mine], layer[mine], height[mine] = painted(mine)
+    # one part, one set of channels: the pieces' materials shared out (`BELT_CHANNELS`)
+    for mine, moves in ((texel_roles < BELT_ROLES, BELT_CHANNELS['apron']), (texel_roles >= BELT_ROLES, BELT_CHANNELS['belt'])):
+        before = layer.copy()
+        for source, target in moves.items():
+            layer = np.where(mine & (before == export.LAYERS[source]), export.LAYERS[target], layer)
+    shade, layer, height = (a.reshape(side, side) for a in (shade, layer, height))
     _, shade, layer = texture.spread(covered, shade, layer, passes=None)
-    scale, neck_uv, tinted, image, rough = beside(np.round(shade).astype(int), layer, relief(height, covered, span), neck_skin)
-    name = registry.model_name(body, 'neck', number)
-    neck_bone = np.asarray(bones['neck_g'], float)
-    require(np.linalg.det(neck_bone[:3, :3]) > 0, name + ': a mirrored bone would turn the part inside out')
-    to_part = lambda p, ways: (export.to_bone(p, neck_bone), export.to_bone(ways, neck_bone, direction=True))
-    neck_v, neck_n = to_part(neck_skin['v'], neck_skin['n'])
-    piece_v, piece_n = to_part(v[mapping], normals[mapping])
-    text = model_text(name, (neck_v, neck_skin['f'], neck_uv, neck_n), (piece_v, laid, uvs * scale, _unit(piece_n)), weights(v[mapping], bones))
+    name = registry.model_name(body, 'belt', number)
+    bone = np.asarray(bones[seams.BONES['belt']], float)
+    require(np.linalg.det(bone[:3, :3]) > 0, name + ': a mirrored bone would turn the part inside out')
+    to_part = lambda p, ways: (export.to_bone(p, bone), _unit(export.to_bone(ways, bone, direction=True)))
+    # the three meshes: the belt's pieces rigid, the apron a skin, the towel a danglymesh; each its own points
+    laid_roles = roles_of(f, roles, mapping, laid)
+    is_towel = laid_roles == BELT_ROLES + utility.ROLES.index('towel')
+    is_belt = (laid_roles >= BELT_ROLES) & ~is_towel
+
+    def mesh(chosen):
+        faces = laid[chosen]
+        used = np.unique(faces)
+        index = np.full(len(mapping), -1)
+        index[used] = np.arange(len(used))
+        p, n = to_part(v[mapping][used], normals[mapping][used])
+        return (p, index[faces], uvs[used], n), used
+    rigid, _ = mesh(is_belt)
+    skin, used = mesh(laid_roles < BELT_ROLES)
+    towel, towel_used = mesh(is_towel)
+    text = model_text(name, rigid, skin, weights(v[mapping][used], bones),
+                      dangly=(towel + (towel_held(v[mapping][towel_used], bm['towel']),), utility.TOWEL_SWING[1:]))
     (Path(ascii_dir) / (name + '.mdl')).write_text(text, encoding='cp1252', newline='\n')
-    (Path(ascii_dir) / (name + '.plt')).write_bytes(export.tint(*tinted))
+    (Path(ascii_dir) / (name + '.plt')).write_bytes(export.tint(np.round(shade).astype(int), layer))
     shutil.copyfile(Path(ascii_dir) / (name + '.plt'), Path(resources) / (name + '.plt'))
     shutil.copyfile(Path(ascii_dir) / (name + '.mdl'), Path(resources) / (name + '.mdl'))
-    texture.write_relief(resources, name, image, rough=rough)
+    texture.write_relief(resources, name, relief(height, covered, span), rough=np.full((side, side), ROUGH))
     return name, int(len(f))
+
+
+def towel_held(points, towel):
+    """Each towel point's danglymesh constraint: 0 down its top quarter (`utility.TOWEL_SWING`: held where it loops
+    over the strap), rising evenly to 255 at its end; `towel` is its mark (frame, origin, start, width, length)."""
+    from . import utility
+    _, _, start, _, length = towel
+    fixed = utility.TOWEL_SWING[0] * length
+    down = start - np.asarray(points, float)[:, 2]
+    return np.round(255.0 * np.clip((down - fixed) / (length - fixed), 0.0, 1.0), 1)
 
 
 def roles_of(f, roles, mapping, laid):

@@ -8,8 +8,10 @@ buckles as worn cloth does, and kept off the body and what is worn under it by `
 order; points a texture seam repeats are draped as one (`split.WELD`).
 
 The simulation runs in Blender (`drape_blender.py`), given by path (`--blender`): an installed runtime, its path never
-in a portable lock (AGENTS.md)."""
+in a portable lock (AGENTS.md). What it gives back is kept (`CACHE`, ignored), keyed by everything it was given and the
+script's own text, so a rebuild that changes nothing draped skips Blender (user 2026-12-05: speed up the round trip)."""
 
+import hashlib
 import os
 import subprocess
 import tempfile
@@ -28,6 +30,7 @@ REACHES = {'neck': 0.09, 'shoulder': 0.10, 'elbow': 0.07, 'wrist': 0.06, 'waist'
 # each joint its plane holds a part (easing off over `EASE` past it): a plane runs on past its joint, a shoulder's across the chest
 GROW = 0.05  # the share a part is grown by as it falls: the cloth it has more than the body
 GAP = 0.005  # metres the cloth is kept off what it falls on
+CACHE = Path(__file__).resolve().parents[2] / '.tmp' / 'armorkit-drape'  # Blender's results by their inputs' hash
 FRAMES = 60
 SMOOTH = 6  # rounds of `smoothed` after the fall
 SETTINGS = {'quality': 10, 'mass': 0.25, 'air_damping': 2.0, 'tension_stiffness': 20.0, 'compression_stiffness': 20.0,
@@ -57,7 +60,17 @@ def pins(points, bones, slot, side):
     return hold
 
 
-def drape(blender, parts, *, frames=FRAMES, grow=GROW, gap=GAP, settings=None, timeout=1800):
+def _key(arrays):
+    """The hash of a drape's inputs: every array's name, type, shape and bytes, and the Blender script's text."""
+    digest = hashlib.sha256(SCRIPT.read_bytes())
+    for name in sorted(arrays):
+        a = np.ascontiguousarray(arrays[name])
+        digest.update(f'{name}|{a.dtype.str}|{a.shape}|'.encode())
+        digest.update(a.tobytes())
+    return digest.hexdigest()
+
+
+def drape(blender, parts, *, frames=FRAMES, grow=GROW, gap=GAP, settings=None, timeout=1800, cache=CACHE):
     """{name: points}: each of `parts` ({name: {'v', 'f', 'pins', 'colliders'}}) draped in Blender over its own
     `colliders` ([(v, f)]) alone: a part's ends run inside the body's neighbouring parts, which would throw it off. A
     part's `grow` stands for `grow`'s; its `rest` (rounds of `smoothed`) gives the cloth a rest shape smoother than its
@@ -88,15 +101,25 @@ def drape(blender, parts, *, frames=FRAMES, grow=GROW, gap=GAP, settings=None, t
     arrays.update({'names': np.array(list(parts)),
                    'frames': np.array(frames), 'grow': np.array(grow), 'gap': np.array(gap),
                    'settings_keys': np.array(list(settings)), 'settings_values': np.array([float(x) for x in settings.values()])})
-    with tempfile.TemporaryDirectory(prefix='armorkit-drape-') as folder:
-        source, result = Path(folder) / 'in.npz', Path(folder) / 'out.npz'
-        np.savez(source, **arrays)
-        environment = {k: v for k, v in os.environ.items() if k not in ('PYTHONPATH', 'PYTHONHOME')}  # Blender's own Python, not ours
-        run = subprocess.run([str(blender), '-b', '--factory-startup', '--python', str(SCRIPT), '--', str(source), str(result)],
-                             capture_output=True, timeout=timeout, env=environment, creationflags=getattr(subprocess, 'CREATE_NO_WINDOW', 0))
-        require(run.returncode == 0 and result.is_file(), 'Blender drape failed: ' + (run.stdout + run.stderr).decode(errors='replace')[-3000:])
-        with np.load(result) as out:
+    kept = None if cache is None else Path(cache) / (_key(arrays) + '.npz')
+    if kept is not None and kept.is_file():
+        with np.load(kept) as out:
             draped = {name: out[name] for name in parts}
+    else:
+        with tempfile.TemporaryDirectory(prefix='armorkit-drape-') as folder:
+            source, result = Path(folder) / 'in.npz', Path(folder) / 'out.npz'
+            np.savez(source, **arrays)
+            environment = {k: v for k, v in os.environ.items() if k not in ('PYTHONPATH', 'PYTHONHOME')}  # Blender's own Python, not ours
+            run = subprocess.run([str(blender), '-b', '--factory-startup', '--python', str(SCRIPT), '--', str(source), str(result)],
+                                 capture_output=True, timeout=timeout, env=environment, creationflags=getattr(subprocess, 'CREATE_NO_WINDOW', 0))
+            require(run.returncode == 0 and result.is_file(), 'Blender drape failed: ' + (run.stdout + run.stderr).decode(errors='replace')[-3000:])
+            with np.load(result) as out:
+                draped = {name: out[name] for name in parts}
+        if kept is not None:
+            kept.parent.mkdir(parents=True, exist_ok=True)
+            partial = kept.with_suffix('.part.npz')
+            np.savez(partial, **draped)
+            os.replace(partial, kept)
     out = {}
     for name in parts:
         points = smoothed(draped[name], arrays[f'{name}_f'], arrays[f'{name}_pin'], rounds=int(parts[name].get('smooth', SMOOTH)))

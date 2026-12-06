@@ -1,7 +1,8 @@
 """The street vendor's utility belt (2026-12-05), on the belt slot over the bib apron: a leather strap with a metal
 buckle, a payment reader's pouch on the right front, a holder on the left front with a red and a yellow sauce bottle
-in it, a towel hung from the strap on the left hip and a pack on the right hip. Rigid on the belt's bone, as every
-belt is.
+in it, a towel hung from the strap on the left hip and a pack on the right hip. Rigid on the belt's bone but the
+towel, a danglymesh whose lower three quarters swing (user 2026-12-05, `bib.write_belt`); it hangs over the hip and
+thigh from where it loops over the strap (`hang`).
 
 Channels: the strap and pouches in the first leather, the towel in the second (a spare channel: it is cloth), the red
 bottle and the towel's stripes in the first cloth, the yellow bottle in the second, the reader's face and the pouches'
@@ -20,7 +21,10 @@ READER = (np.radians(32), (0.085, 0.105, 0.036), (0.089, 0.034, 0.041))  # round
 HOLDER = (np.radians(-36), (0.082, 0.070, 0.044))  # an open pouch on the left front
 BOTTLE = (0.0155, 0.115, 0.024, 0.006)  # metres: a sauce bottle's radius, its body's height, its nozzle's height and tip radius
 TOWEL = (np.radians(-80), 0.11, 0.30, 0.004)  # where it hangs round the waist, its width, its length below the strap, its thickness
-TOWEL_ROWS, TOWEL_COLUMNS = 20, 8
+TOWEL_ROWS, TOWEL_COLUMNS = 20, 9
+TOWEL_CLEAR = 0.010  # metres the towel's inside keeps off what is worn under it
+TOWEL_SWING = (0.25, 6.0, 4.0, 0.05)  # the fixed top's share of its length, then the danglymesh's period, tightness and
+# displacement (user 2026-12-05: "the towel looks stiff"; the bottom three quarters swing; a stock coat has 6, 5, 0.03)
 
 
 def _wound(build, faces, role):
@@ -33,7 +37,7 @@ def _wound(build, faces, role):
 
 
 def _boxed(build, corner, frame, size, bevel, role):
-    v, f = rounded_box(corner, frame['right'], frame['up'], frame['out'], size, bevel)
+    v, f = rounded_box(corner, frame['right'], frame['up'], frame['out'], size, bevel, middle=False)  # with the apron, within one accessory's budget
     _wound(build, build.add_points(v)[f], role)
 
 
@@ -97,7 +101,7 @@ def made(bones, worn):
     middle = corner + frame['right'] * size[0] / 2 + frame['out'] * size[2] / 2 - frame['up'] * size[1]
     for shift, role in ((-0.019, 'red'), (0.019, 'yellow')):
         _bottle(build, middle + frame['right'] * shift + frame['up'] * 0.012, role)
-    # the towel: looped over the strap, hanging on the left hip, a little wavy
+    # the towel: looped over the strap, hanging on the left hip over what is worn (`hang`)
     at, width, length, towel_thick = TOWEL
     frame = _frame(at)
     over = at_radius(at) + 0.004
@@ -105,9 +109,9 @@ def made(bones, worn):
     down = np.concatenate([[-0.012], np.linspace(0.0, length, TOWEL_ROWS - 1)])
     lie = np.zeros((TOWEL_ROWS, TOWEL_COLUMNS))
     lie += 0.006 * np.sin(across / width * 2 * np.pi * 1.5 + 0.7)[None] * (down / length)[:, None].clip(0)
-    lie += (0.012 + 0.06 * np.clip(down / length, 0.0, 1.0) ** 1.5)[:, None] * (down >= 0)[:, None]  # it hangs out over the hip, falling away below
     z = top + 0.004 - down
     outer = (centre + over * frame['out'])[None, None] + across[None, :, None] * frame['right'] + lie[..., None] * frame['out'] + (z - centre[2])[:, None, None] * frame['up']
+    outer = hang(outer, centre, worn, towel_thick)
     inner = outer - towel_thick * frame['out']
     o = build.add_points(outer.reshape(-1, 3)).reshape(TOWEL_ROWS, TOWEL_COLUMNS)
     n = build.add_points(inner.reshape(-1, 3)).reshape(TOWEL_ROWS, TOWEL_COLUMNS)
@@ -210,6 +214,31 @@ def normals_of(v, f, roles):
             used = np.unique(f[mine])
             normals[used] = export.vertex_normals(v, f[mine])[used]
     return normals
+
+
+def hang(grid, centre, worn, thick, rounds=4):
+    """A towel's (rows, columns, 3) outside points as it hangs: each row pushed off what is worn (`worn`) to keep
+    `TOWEL_CLEAR` under its inside, never drawn back in below a bulge it hangs over (a cloth does not tuck under the
+    hip), its columns evened so it lies as one sheet; the loop over the strap (the first row) is kept."""
+    grid = np.array(grid, float)
+    shape = grid.shape
+    flat = grid.reshape(-1, 3)
+    ways = flat - centre
+    ways[:, 2] = 0.0
+    radius = np.linalg.norm(ways, axis=1)
+    ways = _unit(ways)
+    found = np.nan_to_num(_round(flat, centre, ways, worn), nan=0.0)
+    need = (found + TOWEL_CLEAR + thick).reshape(shape[:2])
+    radius = radius.reshape(shape[:2])
+    wanted = np.maximum(radius, need)
+    wanted[1:] = np.maximum.accumulate(wanted[1:], axis=0)
+    for _ in range(rounds):  # even across, never back under what is needed
+        padded = np.pad(wanted, ((0, 0), (1, 1)), mode='edge')
+        wanted = np.maximum((padded[:, :-2] + 2 * wanted + padded[:, 2:]) / 4, need)
+        wanted[1:] = np.maximum.accumulate(wanted[1:], axis=0)
+    wanted[0] = radius[0]
+    flat = flat + ways * (wanted.ravel() - radius.ravel())[:, None]
+    return flat.reshape(shape)
 
 
 def laid(xatlas, v, f, roles, marks, wear=0.5, ao=None):

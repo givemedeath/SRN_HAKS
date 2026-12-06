@@ -1,7 +1,7 @@
 {
  "kind": "srn-armorkit-look",
  "model": "street-vendor",
- "reference": "FRFZ Street Food Vendor civilian outfit concept sheet, sent by the user in chat 2026-12-05 (not yet in the repository). Each colour is the palette row nearest (CIE Lab) the colour read off the sheet, averaged over the shades the part's own tint texture draws that channel in. The stripes on the shirt, sleeves and apron share one red; the trousers' parts one olive-brown. Checked in the client: the apron's canvas (130) and the badge's card (168) are the rows seen to match there; the nearest by the palette images (129, 56) came out near white and dark.",
+ "reference": "FRFZ Street Food Vendor civilian outfit concept sheet, sent by the user in chat 2026-12-05 (not yet in the repository). Each colour is the palette row nearest (CIE Lab) the colour read off the sheet, averaged over the shades the part's own tint texture draws that channel in. The neck slot holds the work cap alone and the belt slot the apron (a skin) with the utility belt (user, 2026-12-05); on the belt part the canvas and towel share the first cloth, every red the second, the yellow bottle the second leather and the badge's card the bright metal. The stripes on the shirt, sleeves and apron share one red; the trousers' parts one olive-brown. Checked in the client: the apron's canvas (130) and the badge's card (168) are the rows seen to match there; the nearest by the palette images (129, 56) came out near white and dark.",
  "colours": {
   "cloth1": 23,
   "cloth2": 37,
@@ -46,18 +46,17 @@
    "metal1": 6
   },
   "neck": {
-   "cloth1": 130,
+   "cloth1": 23,
    "cloth2": 37,
-   "leather1": 10,
-   "leather2": 168,
-   "metal1": 60,
-   "metal2": 5
+   "leather1": 22,
+   "leather2": 22,
+   "metal1": 6
   },
   "belt": {
+   "cloth1": 130,
+   "cloth2": 37,
    "leather1": 123,
-   "leather2": 128,
-   "cloth1": 88,
-   "cloth2": 92,
+   "leather2": 93,
    "metal1": 79,
    "metal2": 5
   }
@@ -85,9 +84,9 @@
    "resref": "srn_vendor4021",
    "name": "Street Food Vendor's Outfit, Dirty Apron",
    "parts": {
-    "neck": 4021,
+    "neck": 4020,
     "chest": 4020,
-    "belt": 4020,
+    "belt": 4021,
     "pelvis": 4020,
     "robe": 0,
     "shoulder": 0,

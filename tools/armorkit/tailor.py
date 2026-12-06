@@ -1377,12 +1377,15 @@ DRAPED = {  # model token stem: (slot, how much it is grown as it falls, roles h
 
 BRIDGED = (0.01, 0.04, 0.010, 72, 0.10)  # metres above the waist and below the shoulders a shirt is wrapped round the
 # trunk; the height of its slices, the directions round them, and how far cloth draws in falling a metre below a fullness
+BRIDGED_BACK = 0.55  # how far it draws in down the back, below the shoulder blades: tucked into the belt it follows the
+# small of the back (user 2026-12-05: at 0.10 "the shirt looks a bit ballooned out in the back")
 
 
 def bridged(points, faces, chosen, low, high):
     """`points` (those `chosen`) between the heights `low` and `high` pushed out to an envelope round the trunk,
     easing off toward both: each slice's convex outline, so cloth spans the hollows across the chest and belly, and
-    below a fullness (the chest's muscles) it hangs, drawing in only `BRIDGED[4]` a metre, as cloth falls."""
+    below a fullness (the chest's muscles) it hangs, drawing in only `BRIDGED[4]` a metre, as cloth falls; down the
+    back it draws in `BRIDGED_BACK`, as a shirt tucked into the belt follows the small of the back."""
     from scipy.spatial import ConvexHull
     step, directions, draw = BRIDGED[2], BRIDGED[3], BRIDGED[4]
     points = np.array(points, float)
@@ -1417,8 +1420,9 @@ def bridged(points, faces, chosen, low, high):
         t = np.where((u >= -1e-9) & (u <= 1 + 1e-9) & (t > 0), t, np.nan)
         envelope[k] = np.maximum(r, np.nan_to_num(np.nanmax(np.where(np.isnan(t), -np.inf, t), axis=1), neginf=0.0))
     envelope = np.where(np.isnan(envelope), 0.0, envelope)
+    drawn = draw + (BRIDGED_BACK - draw) * np.clip(-np.sin(turn), 0.0, 1.0)  # more down the back (-y) than the front
     for k in range(len(levels) - 2, -1, -1):  # downward from the top: below a fullness cloth hangs
-        envelope[k] = np.maximum(envelope[k], envelope[k + 1] - draw * step)
+        envelope[k] = np.maximum(envelope[k], envelope[k + 1] - drawn * step)
     for _ in range(2):
         envelope[1:-1] = np.maximum(envelope[1:-1], (envelope[:-2] + 2 * envelope[1:-1] + envelope[2:]) / 4)
         envelope = np.maximum(envelope, (np.roll(envelope, 1, axis=1) + 2 * envelope + np.roll(envelope, -1, axis=1)) / 4)
@@ -1779,8 +1783,8 @@ def joined(meshes):
 def run(output, body_pack, body_textures, number, xatlas, *, body='pmh0', game=None, packs=(), resources=(), wear=0.5,
         model='street-vendor', blender=None):
     """Build the street vendor's outfit for `body`, write and gate it: the work shirt with the hoodie's hood, trousers and
-    shoes, the bib apron on the neck slot (`bib`, a skin: shipped as ASCII, with its dirty variant) and the utility belt
-    (`utility`). The record, also written as `<output>/bake.json`. With `game` the models are compiled; with `blender`
+    boots; on the belt slot the bib apron (`bib`, a skin) with the utility belt (`utility`), with its dirty variant; on
+    the neck slot the work cap alone (`cap`, a skin on the head bone). Both are shipped as ASCII. The record, also written as `<output>/bake.json`. With `game` the models are compiled; with `blender`
     (an installed Blender's path) the shirt, its sleeves, the trouser legs (`DRAPED`) and the apron's skirt (`bib.fallen`)
     are draped as cloth (`drape`)."""
     import functools
@@ -1798,7 +1802,7 @@ def run(output, body_pack, body_textures, number, xatlas, *, body='pmh0', game=N
     ascii_dir, written = Path(output) / 'ascii', Path(output) / 'resources'
     for folder in (ascii_dir, written):
         folder.mkdir(parents=True, exist_ok=True)
-    from . import bib, utility
+    from . import bib, cap, headgear, utility
     # the bib apron, on the neck slot: a skin over the shirt and trousers; the utility belt over it, on the belt slot
     worn = joined([(parts[t]['v'], parts[t]['f']) for t in ('chest', 'pelvis', 'legl', 'legr')])
     apron_v, apron_f, apron_roles, apron_marks = bib.made(bones, worn, parts['chest'])
@@ -1814,33 +1818,36 @@ def run(output, body_pack, body_textures, number, xatlas, *, body='pmh0', game=N
     belt_ao = occlusion(belt_v, utility.normals_of(belt_v, belt_f, belt_roles), scene)
     apron_ao = occlusion(apron_v, bib.normals_of(apron_v, apron_f, apron_roles), scene)
     laid = {token: laid_part(xatlas, token, part, marks, own, bones, wear, leg_at) for token, part in parts.items()}
-    laid['belt'] = utility.laid(xatlas, belt_v, belt_f, belt_roles, belt_marks, wear, belt_ao)
     names = {token: write_part(ascii_dir, written, body, token, number, laid[token], bones) for token in laid}
-    names['neck'], apron_triangles = bib.write(xatlas, ascii_dir, written, body, number, apron_v, apron_f, apron_roles, apron_marks, bones,
-                                               own('neck'), wear, apron_ao, dirt=bib.WORKED)
-    # the dirty apron: the same piece in its own neck number, its texture soiled
-    dirty_name, _ = bib.write(xatlas, ascii_dir, written, body, number + bib.DIRTY, apron_v, apron_f, apron_roles, apron_marks, bones,
-                              own('neck'), wear, apron_ao, dirt=1.0)
+    # the apron and the utility belt together on the belt slot (the apron a skin), the neck slot left to the cap
+    apron, belt = (apron_v, apron_f, apron_roles, apron_marks), (belt_v, belt_f, belt_roles, belt_marks)
+    names['belt'], belt_triangles = bib.write_belt(xatlas, ascii_dir, written, body, number, apron, belt, bones, wear, apron_ao, belt_ao, dirt=bib.WORKED)
+    # the dirty apron: the same belt part in its own number, the apron's texture soiled
+    dirty_name, _ = bib.write_belt(xatlas, ascii_dir, written, body, number + bib.DIRTY, apron, belt, bones, wear, apron_ao, belt_ao, dirt=1.0)
+    names['neck'], cap_triangles, cap_failures = cap.write(xatlas, ascii_dir, written, body, number, headgear.envelope(body), bones, own('neck'), wear)
     failures, measures = gates(parts, laid, bones, body, contract, {token: name for token, name in names.items() if token in laid}, packs)
-    measures['triangles']['neck'] = apron_triangles
-    if apron_triangles > ACCESSORY_BUDGET:
-        failures.append(f'{names["neck"]}: {apron_triangles} triangles, over the budget of {ACCESSORY_BUDGET}')
-    failures += [f'{name}: {pack} holds a model of that name' for name in (names['neck'], dirty_name) for pack in packs if (Path(pack) / (name + '.mdl')).exists()]
+    measures['triangles'].update({'belt': belt_triangles, 'neck': cap_triangles})
+    for token, count in (('belt', belt_triangles), ('neck', cap_triangles)):
+        if count > ACCESSORY_BUDGET:
+            failures.append(f'{names[token]}: {count} triangles, over the budget of {ACCESSORY_BUDGET}')
+    failures += [f'{names["neck"]}: {reason}' for reason in cap_failures]
+    skins = (names['belt'], dirty_name, names['neck'])
+    failures += [f'{name}: {pack} holds a model of that name' for name in skins for pack in packs if (Path(pack) / (name + '.mdl')).exists()]
     from . import robe
-    for name in (names['neck'], dirty_name):  # the model tool's own check: a skin's bones and weights the game cannot bind
+    for name in skins:  # the model tool's own check: a skin's bones and weights the game cannot bind
         failures += [f'{name}: {reason}' for reason in robe.model_failures(ascii_dir / (name + '.mdl'), supermodels=Path(body_pack))]
     record = {'model': model, 'body': body, 'tier': TIER, 'number': number, 'models': names, 'built': 'tailor', 'drawn': True,
-              'variants': {'dirty apron': {'slot': 'neck', 'number': number + bib.DIRTY, 'model': dirty_name}},
+              'variants': {'dirty apron': {'slot': 'belt', 'number': number + bib.DIRTY, 'model': dirty_name}},
               'gates': {'passed': not failures, 'failures': failures, **measures, 'made': notes,
                         'texels': {token: int(len(part['tint'][0])) for token, part in laid.items()}}}
     if game is not None:
-        compiled = export.compile_models(sorted(ascii_dir / (name + '.mdl') for token, name in names.items() if token != 'neck'),
+        compiled = export.compile_models(sorted(ascii_dir / (name + '.mdl') for token, name in names.items() if token not in ('neck', 'belt')),
                                          written, game=game, resources=list(resources))
-        for name in (names['neck'], dirty_name):  # compiling may clear the folder's copy
+        for name in skins:  # compiling may clear the folder's copy
             shutil.copyfile(ascii_dir / (name + '.mdl'), written / (name + '.mdl'))
         stems = {Path(path).stem.lower() for path in compiled}
         record['compiled'] = sum(name.lower() in stems for name in names.values())  # the outfit's own models, as `poses` counts them
-        record['ascii'] = ['neck']  # a skin, which the command-line compiler refuses (`lanyard`)
+        record['ascii'] = ['belt', 'neck']  # skins, which the command-line compiler refuses (`lanyard`)
         record['variants']['dirty apron']['ascii'] = True
     (Path(output) / 'bake.json').write_text(json.dumps(record, indent=1) + '\n', encoding='utf-8', newline='\n')
     return record
@@ -1870,15 +1877,16 @@ def _round(points, centre, ways, worn):
     return 0.6 - distance
 
 
-def rounded_box(corner, right, up, out, size, bevel):
+def rounded_box(corner, right, up, out, size, bevel, middle=True):
     """(vertices, faces) of a box with rounded edges, placed as `lanyard.box` places one: from its back face's top-left
     `corner`, `size` = (width, height, depth) along `right`, down `up` and along `out`. Each face is cut where its
-    edges begin to round, so a few faces carry the bevel; every point is one vertex, so it is lit as one surface."""
+    edges begin to round, so a few faces carry the bevel; every point is one vertex, so it is lit as one surface.
+    `middle` False leaves out each face's middle cut: a third fewer triangles, for a box that stays flat."""
     size = np.asarray(size, float)
     axes = []
     for length in size:
         b = min(bevel, length / 2 - 1e-4)
-        axes.append(np.unique(np.round([0.0, 0.35 * b, b, length / 2, length - b, length - 0.35 * b, length], 7)))
+        axes.append(np.unique(np.round([0.0, 0.35 * b, b] + ([length / 2] if middle else []) + [length - b, length - 0.35 * b, length], 7)))
     points, faces = [], []
     for fixed in range(3):
         a1, a2 = [k for k in range(3) if k != fixed]

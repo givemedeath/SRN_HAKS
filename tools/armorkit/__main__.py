@@ -303,7 +303,8 @@ def command_poses(args):
                               robe_colours=json.loads(args.robe_colours) if args.robe_colours else None,
                               prints=[int(cell) for cell in listed(args.prints)] if args.prints else (),
                               part_colours=json.loads(args.part_colours) if args.part_colours else None,
-                              look=args.look, wearing=args.wearing)
+                              look=args.look, wearing=args.wearing, cast=listed(args.poses) if args.poses else None,
+                              views=listed(args.views) if args.views else None)
     if args.hold:
         spec['hold'] = args.hold  # seconds the game stays on each shot: longer where the machine is busy and the capture falls behind
     record = poses.build(spec, labels, args.output, args.nwn_root)
@@ -594,6 +595,8 @@ def main(argv=None):
     p.add_argument('--wait', type=float, help='seconds to wait for another session\'s client to close first')
     p.add_argument('--settle', type=float, default=1.2, help='seconds between a shot line and its capture')
     p.add_argument('--hold', type=float, help='seconds the game stays on each shot (default 3): longer on a busy machine, where shots stall')
+    p.add_argument('--poses', help='comma-separated poses to show (default all): standing, arms up, arms forward, sitting, crouching, talking; walking and running pace back and forth')
+    p.add_argument('--views', help="comma-separated views to take, by label from any preset (e.g. 'front,head side,waist side'; default the preset's)")
     p.set_defaults(handler=command_poses)
     p = commands.add_parser('bodies', help="put an outfit on every body: refit the Human bakes' kept parts and bake each, several at a time")
     p.add_argument('kept', help='the folder a bake of the Human male kept his parts in (`bake --kept`)')
