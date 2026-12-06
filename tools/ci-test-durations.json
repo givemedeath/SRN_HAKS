@@ -388,7 +388,7 @@
   "tools/pbr/test_uv_fill.py": 0.05,
   "tools/armorkit/test_blueprint.py": 0.01,
   "tools/tailorkit/test_boot_drape.py": 0.5,
-  "tools/tailorkit/test_cap.py": 0.06
- },
- "tools/tailorkit/test_record.py": 0.26
+  "tools/tailorkit/test_cap.py": 0.06,
+  "tools/tailorkit/test_record.py": 0.26
+ }
 }
