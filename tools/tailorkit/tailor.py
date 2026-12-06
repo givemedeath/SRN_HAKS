@@ -1525,21 +1525,6 @@ def _axis_at(points, top, bottom):
 
 RIVET = 0.0028  # metres: a copper rivet's radius
 CARGO = (0.13, 0.31, 0.065, 0.055)  # metres: a cargo pocket's bottom and top above the knee, its half width and its flap's depth
-KNEE_PATCH = (0.13, 0.07, 0.062)  # metres above and below the knee the canvas over it runs, and its half width
-
-
-def knee_patch(front, up, rel, shade, height, out):
-    """Where the canvas over a knee lies (a double knee, both leg parts across the joint): `up` metres above the knee,
-    `rel` from the leg's axis. Its edges are stitched and stand out a little (`shade`, `height` drawn in place)."""
-    across = np.abs(rel[:, 0])
-    mine = front & (up < KNEE_PATCH[0]) & (up > -KNEE_PATCH[1]) & (across < KNEE_PATCH[2])
-    rim = np.minimum(np.minimum(KNEE_PATCH[0] - up, up + KNEE_PATCH[1]), KNEE_PATCH[2] - across)
-    height += 0.0007 * mine * _smooth(0.0, 0.002, rim)
-    shade -= SEAM_LINE * mine * _band(rim, 0.0005)
-    shade -= STITCHED * mine * _stitches(rim - 0.004, up + across)
-    return mine
-
-
 def creases(points, along, seed, spacing=0.024):
     """0-1 per texel: soft creases across a trouser leg `along` (metres, up the leg), unevenly spaced and tilted, each
     fading in and out round the leg, not the even rings a single wave draws."""
@@ -1552,7 +1537,7 @@ def creases(points, along, seed, spacing=0.024):
 def paint_trousers(token, points, roles, normals, marks, legs, wear=0.5, opened=None):
     """(shade, layer, height) per texel of a trouser part: a twill in the second cloth, its seams (outside, inside,
     the seat's and the yoke's), the fly, slant front pockets (their bags in the first cloth) and patch pockets behind,
-    the canvas over the knees and the back pockets in the first leather (a spare channel, `TROUSER_PATCH`), copper
+    the back pockets in the first leather (a spare channel), no patches over the knees (user, 2026-12-06), copper
     rivets in the first metal, the folds at the crotch, behind the knee and stacked over the shoe, the hem, wear at the
     knees, the grime of a working day."""
     shade = np.full(len(points), float(TROUSER_SHADE))
@@ -1635,7 +1620,6 @@ def paint_trousers(token, points, roles, normals, marks, legs, wear=0.5, opened=
             near = 1 - _smooth(0.02, 0.09, np.linalg.norm((to_knee - np.array([0, 0.05, 0])) * np.array([1.0, 1.0, 0.6]), axis=1))
             shade += 16 * wear * front * near
             grime += 0.4 * front * near
-            canvas |= knee_patch(front, z - knee[2], rel, shade, height, out)
             # a cargo pocket on the outside of the thigh: a bellows patch, its flap over its top closed by a snap
             up_k = z - knee[2]
             pocket = (out > 0.0) & (np.abs(rel[:, 1]) < CARGO[2]) & (up_k > CARGO[0]) & (up_k < CARGO[1])
@@ -1654,7 +1638,6 @@ def paint_trousers(token, points, roles, normals, marks, legs, wear=0.5, opened=
             ankle = leg['ankle']
             near = 1 - _smooth(0.02, 0.09, np.linalg.norm((to_knee - np.array([0, 0.05, 0])) * np.array([1.0, 1.0, 0.6]), axis=1))
             shade += 16 * wear * front * near
-            canvas |= knee_patch(front, z - knee[2], rel, shade, height, out)
             fold += 0.0018 * back * creases(points, z - knee[2], 71) * (1 - _smooth(0.02, 0.08, np.abs(z - knee[2] + 0.02)))
             # stacked over the shoe: ripples round the leg, more toward the hem
             up = z - ankle[2]

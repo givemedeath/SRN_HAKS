@@ -188,7 +188,6 @@
   },
   "channels": [
    "cloth2",
-   "leather1",
    "metal1"
   ]
  },
@@ -234,8 +233,7 @@
    "headgear": false
   },
   "channels": [
-   "cloth2",
-   "leather1"
+   "cloth2"
   ]
  },
  {

@@ -31,12 +31,10 @@
   },
   "thigh": {
    "cloth2": 114,
-   "leather1": 114,
    "metal1": 119
   },
   "shin": {
-   "cloth2": 114,
-   "leather1": 114
+   "cloth2": 114
   },
   "foot": {
    "leather1": 131,
