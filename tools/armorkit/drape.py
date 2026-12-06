@@ -23,6 +23,9 @@ from . import registry, seams, split
 from .registry import require
 
 HOLD, EASE = 0.02, 0.06  # metres from a joint plane a part is held fully, and over which the hold eases off
+ACROSS = ('chest', 'pelvis')  # the trunk's parts, which other joints' planes run across; a limb's planes cross only its own ends
+REACHES = {'neck': 0.09, 'shoulder': 0.10, 'elbow': 0.07, 'wrist': 0.06, 'waist': 0.30, 'hip': 0.16, 'knee': 0.10, 'ankle': 0.09}  # metres round
+# each joint its plane holds a part (easing off over `EASE` past it): a plane runs on past its joint, a shoulder's across the chest
 GROW = 0.05  # the share a part is grown by as it falls: the cloth it has more than the body
 GAP = 0.005  # metres the cloth is kept off what it falls on
 FRAMES = 60
@@ -45,14 +48,20 @@ def pins(points, bones, slot, side):
             normal = seams.unit(normal)
             inward = -normal if seams.JOINTS[joint]['over'] == slot else normal  # the plane's normal runs from over to under
             depth = (points - point) @ inward
+            rel = points - point
+            radius = np.linalg.norm(rel - np.outer(rel @ normal, normal), axis=1)
+            reach = REACHES[joint]
             t = np.clip((depth - HOLD) / EASE, 0.0, 1.0)
-            hold = np.maximum(hold, 1.0 - t * t * (3 - 2 * t))
+            near = 1.0 - np.clip((radius - reach) / EASE, 0.0, 1.0) if slot in ACROSS else 1.0
+            hold = np.maximum(hold, (1.0 - t * t * (3 - 2 * t)) * near)
     return hold
 
 
 def drape(blender, parts, *, frames=FRAMES, grow=GROW, gap=GAP, settings=None, timeout=1800):
     """{name: points}: each of `parts` ({name: {'v', 'f', 'pins', 'colliders'}}) draped in Blender over its own
-    `colliders` ([(v, f)]) alone: a part's ends run inside the body's neighbouring parts, which would throw it off."""
+    `colliders` ([(v, f)]) alone: a part's ends run inside the body's neighbouring parts, which would throw it off. A
+    part's `grow` stands for `grow`'s; its `rest` (rounds of `smoothed`) gives the cloth a rest shape smoother than its
+    start: Blender's cloth keeps the bends it starts in, and a shell stood off the body starts in every muscle's."""
     require(Path(blender).is_file(), f'No Blender at {blender}')
     settings = {**SETTINGS, **(settings or {})}
     arrays, welds = {}, {}
@@ -65,7 +74,10 @@ def drape(blender, parts, *, frames=FRAMES, grow=GROW, gap=GAP, settings=None, t
         welded_f = welded_f[(welded_f[:, 0] != welded_f[:, 1]) & (welded_f[:, 1] != welded_f[:, 2]) & (welded_f[:, 0] != welded_f[:, 2])]
         pin = np.zeros(len(first))
         np.maximum.at(pin, place, np.asarray(part['pins'], float))
+        pin[np.setdiff1d(np.arange(len(first)), welded_f)] = 1.0  # a point no face uses has no cloth to hold it: it stays
         arrays.update({f'{name}_v': v[first], f'{name}_f': welded_f, f'{name}_pin': pin, f'{name}_grow': np.array(part.get('grow', grow))})
+        if part.get('rest'):  # the shape the cloth wants to lie in: the part smoothed, so it bridges the body's hollows
+            arrays[f'{name}_rest'] = smoothed(v[first], welded_f, pin, rounds=int(part['rest']))
         welds[name] = place
         body_v, body_f, start = [], [], 0
         for cv, cf in part['colliders']:
@@ -85,7 +97,13 @@ def drape(blender, parts, *, frames=FRAMES, grow=GROW, gap=GAP, settings=None, t
         require(run.returncode == 0 and result.is_file(), 'Blender drape failed: ' + (run.stdout + run.stderr).decode(errors='replace')[-3000:])
         with np.load(result) as out:
             draped = {name: out[name] for name in parts}
-    return {name: smoothed(draped[name], arrays[f'{name}_f'], arrays[f'{name}_pin'])[welds[name]] for name in parts}
+    out = {}
+    for name in parts:
+        points = smoothed(draped[name], arrays[f'{name}_f'], arrays[f'{name}_pin'], rounds=int(parts[name].get('smooth', SMOOTH)))
+        loose = np.setdiff1d(np.arange(len(points)), arrays[f'{name}_f'])
+        points[loose] = arrays[f'{name}_v'][loose]
+        out[name] = points[welds[name]]
+    return out
 
 
 def smoothed(points, faces, pins, rounds=SMOOTH):

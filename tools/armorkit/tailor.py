@@ -1367,27 +1367,119 @@ def trousers_and_shoes(bones, skin, own, contract, body, chest):
     return made, notes
 
 
-DRAPED = {'leg': ('thigh', 0.05), 'shin': ('shin', 0.05)}  # model token stem: (slot, how much it is grown as it falls); the
-# trousers' seat is left as cut: under the apron, belt and shirt, and draped it crumples between its three held ends
+DRAPED = {  # model token stem: (slot, how much it is grown as it falls, roles held where they are, rounds its rest shape is smoothed)
+    'chest': ('chest', 0.0, ('collar', 'hood'), 30),  # the shirt, its collar and hood kept as made; not grown: held at the neck and
+    # waist, grown cloth buckles in ridges across the belly
+    'bicep': ('bicep', 0.04, ('skin',), 10),  # a sleeve; the arm's skin below it the body's
+    'leg': ('thigh', 0.05, (), 20), 'shin': ('shin', 0.05, (), 15),
+}  # the trousers' seat is left as cut: under the apron, belt and shirt, and draped it crumples between its three held ends
 
 
-def draped_legs(blender, legs, bones, skin):
-    """The trouser legs in `legs` let fall as cloth in Blender (`drape`), each over the body's own part under it, in
-    place: what moved, in metres at the most, by part."""
+BRIDGED = (0.01, 0.04, 0.010, 72, 0.10)  # metres above the waist and below the shoulders a shirt is wrapped round the
+# trunk; the height of its slices, the directions round them, and how far cloth draws in falling a metre below a fullness
+
+
+def bridged(points, faces, chosen, low, high):
+    """`points` (those `chosen`) between the heights `low` and `high` pushed out to an envelope round the trunk,
+    easing off toward both: each slice's convex outline, so cloth spans the hollows across the chest and belly, and
+    below a fullness (the chest's muscles) it hangs, drawing in only `BRIDGED[4]` a metre, as cloth falls."""
+    from scipy.spatial import ConvexHull
+    step, directions, draw = BRIDGED[2], BRIDGED[3], BRIDGED[4]
+    points = np.array(points, float)
+    chosen = np.asarray(chosen, bool)
+    z = points[:, 2]
+    weight = _smooth(low, low + 0.09, z) * (1.0 - _smooth(high - 0.05, high, z)) * chosen  # eased in slowly at the waist: no shelf
+    middle = points[chosen & (z > low) & (z < high), :2].mean(axis=0)
+    rel = points[:, :2] - middle
+    angle = np.arctan2(rel[:, 1], rel[:, 0]) % (2 * np.pi)
+    radius = np.linalg.norm(rel, axis=1)
+    levels = np.arange(low - 0.02, high + 0.02, step)
+    rows, columns = np.clip(((z - levels[0]) / step).astype(int), 0, len(levels) - 1), (angle / (2 * np.pi) * directions).astype(int) % directions
+    envelope = np.full((len(levels), directions), np.nan)
+    inside = chosen & (z >= levels[0]) & (z < levels[-1] + step)
+    np.fmax.at(envelope, (rows[inside], columns[inside]), radius[inside])
+    turn = (np.arange(directions) + 0.5) / directions * 2 * np.pi
+    for k in range(len(levels)):  # each slice: its directions filled round, then its convex outline
+        known = ~np.isnan(envelope[k])
+        if known.sum() < 6:
+            continue
+        r = np.interp(turn, np.concatenate([turn[known] - 2 * np.pi, turn[known], turn[known] + 2 * np.pi]), np.tile(envelope[k, known], 3))
+        flat = np.stack([r * np.cos(turn), r * np.sin(turn)], axis=1)
+        hull = flat[ConvexHull(flat).vertices]
+        a, b = hull, np.roll(hull, -1, axis=0)
+        edge = b - a
+        cross = lambda u, w: u[..., 0] * w[..., 1] - u[..., 1] * w[..., 0]
+        ray = np.stack([np.cos(turn), np.sin(turn)], axis=1)
+        den = cross(ray[:, None], edge[None])
+        den = np.where(np.abs(den) < 1e-12, np.nan, den)
+        t = cross(a[None], edge[None]) / den
+        u = cross(a[None], ray[:, None]) / den
+        t = np.where((u >= -1e-9) & (u <= 1 + 1e-9) & (t > 0), t, np.nan)
+        envelope[k] = np.maximum(r, np.nan_to_num(np.nanmax(np.where(np.isnan(t), -np.inf, t), axis=1), neginf=0.0))
+    envelope = np.where(np.isnan(envelope), 0.0, envelope)
+    for k in range(len(levels) - 2, -1, -1):  # downward from the top: below a fullness cloth hangs
+        envelope[k] = np.maximum(envelope[k], envelope[k + 1] - draw * step)
+    for _ in range(2):
+        envelope[1:-1] = np.maximum(envelope[1:-1], (envelope[:-2] + 2 * envelope[1:-1] + envelope[2:]) / 4)
+        envelope = np.maximum(envelope, (np.roll(envelope, 1, axis=1) + 2 * envelope + np.roll(envelope, -1, axis=1)) / 4)
+    # each point pushed out to the envelope, then evened over its neighbours and pushed out again, by its weight (the
+    # held ends, collar and hood not at all): points from a hollow pushed onto one outline crowd and fold
+    place = mesh_ops.weld_ids(points, split.WELD)
+    count = int(place.max()) + 1
+    first = np.zeros(count, int)
+    first[place[::-1]] = np.arange(len(place))[::-1]
+    welded = place[np.asarray(faces, int)]
+    pairs = welded[:, [0, 1, 1, 2, 2, 0]].reshape(-1, 2)
+    pairs = np.unique(np.sort(pairs[pairs[:, 0] != pairs[:, 1]], axis=1), axis=0)
+    degree = np.maximum(np.bincount(pairs.ravel(), minlength=count), 1).astype(float)
+    start = points[first]
+    w = np.zeros(count)
+    np.maximum.at(w, place, weight)
+    row = np.clip(((start[:, 2] - levels[0]) / step).astype(int), 0, len(levels) - 1)
+
+    def hold(p):
+        r_ = p[:, :2] - middle
+        rad = np.linalg.norm(r_, axis=1)
+        column = ((np.arctan2(r_[:, 1], r_[:, 0]) % (2 * np.pi)) / (2 * np.pi) * directions).astype(int) % directions
+        wanted = np.maximum(envelope[row, column], rad)
+        p = p.copy()
+        p[:, :2] = middle + r_ * (wanted / np.maximum(rad, 1e-9))[:, None]
+        return start + (p - start) * w[:, None]
+    shell = hold(start)
+    for _ in range(40):
+        total = np.zeros_like(shell)
+        np.add.at(total, pairs[:, 0], shell[pairs[:, 1]])
+        np.add.at(total, pairs[:, 1], shell[pairs[:, 0]])
+        shell = hold(shell + 0.5 * (total / degree[:, None] - shell))
+    return shell[place]
+
+
+def draped_parts(blender, made, bones, skin):
+    """The garment parts of `made` named in `DRAPED` let fall as cloth in Blender (`drape`), each over the body's own
+    part under it, in place: what moved, in metres at the most, by part."""
     from . import drape
     parts = {}
-    for token in sorted(legs):
-        stem = token.rstrip('lr')
-        if stem in DRAPED and token != 'pelvis':
-            slot, grow = DRAPED[stem]
-            v = legs[token]['v']
-            parts[token] = {'v': v, 'f': legs[token]['f'], 'grow': grow, 'pins': drape.pins(v, bones, slot, token[-1]),
-                            'colliders': [(np.asarray(skin[token][0], float), np.asarray(skin[token][1], int))]}
+    for token in sorted(made):
+        stem = token if token in DRAPED else token[:-1]
+        if stem not in DRAPED:
+            continue
+        slot, grow, kept, rest = DRAPED[stem]
+        part = made[token]
+        v = part['v']
+        if stem == 'chest':  # the shirt wrapped round the trunk's hollows first: no muscle shows through cloth
+            waist = float(np.asarray(bones['belt_g'])[2, 3])
+            shoulder = min(float(np.asarray(bones[k])[2, 3]) for k in ('lbicep_g', 'rbicep_g'))
+            v = bridged(v, part['f'], np.isin(np.arange(len(v)), part['f'][part['role'] == ROLES.index('shell')]), waist + BRIDGED[0], shoulder - BRIDGED[1])
+        pins = drape.pins(v, bones, slot, None if token == stem else token[-1])
+        held = np.unique(part['f'][np.isin(part['role'], [ROLES.index(r) for r in kept])])
+        pins[held] = 1.0
+        parts[token] = {'v': v, 'f': part['f'], 'grow': grow, 'pins': pins, 'rest': rest,
+                        'colliders': [(np.asarray(skin[token][0], float), np.asarray(skin[token][1], int))]}
     fallen = drape.drape(blender, parts)
     moved = {}
     for token, points in fallen.items():
-        moved[token] = round(float(np.abs(points - legs[token]['v']).max()), 4)
-        legs[token]['v'] = points
+        moved[token] = round(float(np.abs(points - made[token]['v']).max()), 4)
+        made[token]['v'] = points
     return moved
 
 
@@ -1689,16 +1781,17 @@ def run(output, body_pack, body_textures, number, xatlas, *, body='pmh0', game=N
     """Build the street vendor's outfit for `body`, write and gate it: the work shirt with the hoodie's hood, trousers and
     shoes, the bib apron on the neck slot (`bib`, a skin: shipped as ASCII, with its dirty variant) and the utility belt
     (`utility`). The record, also written as `<output>/bake.json`. With `game` the models are compiled; with `blender`
-    (an installed Blender's path) the trouser legs are draped as cloth (`drape`, `DRAPED`)."""
+    (an installed Blender's path) the shirt, its sleeves, the trouser legs (`DRAPED`) and the apron's skirt (`bib.fallen`)
+    are draped as cloth (`drape`)."""
     import functools
     bones, skin = measure.body(body_pack, body)
     own = functools.lru_cache(maxsize=None)(lambda token: bodyskin.body_part(body_pack, body_textures, body, token, bones))
     contract = seams.load_contract()
     parts, notes = shirt(bones, skin, own, contract, body)
     legs, leg_notes = trousers_and_shoes(bones, skin, own, contract, body, parts['chest'])
-    if blender is not None:
-        leg_notes['draped'] = draped_legs(blender, legs, bones, skin)
     parts.update(legs)
+    if blender is not None:  # the shirt, its sleeves and the trouser legs fall as cloth, before what is worn over them is made
+        leg_notes['draped'] = draped_parts(blender, parts, bones, skin)
     notes.update(leg_notes)
     marks = landmarks(bones)
     leg_at = leg_marks(bones, {side: leg_notes['foot' + side]['ground'] for side in 'lr'})
@@ -1709,6 +1802,8 @@ def run(output, body_pack, body_textures, number, xatlas, *, body='pmh0', game=N
     # the bib apron, on the neck slot: a skin over the shirt and trousers; the utility belt over it, on the belt slot
     worn = joined([(parts[t]['v'], parts[t]['f']) for t in ('chest', 'pelvis', 'legl', 'legr')])
     apron_v, apron_f, apron_roles, apron_marks = bib.made(bones, worn, parts['chest'])
+    if blender is not None:
+        apron_v, notes['apron draped'] = bib.fallen(blender, apron_v, apron_f, apron_marks, worn)
     belt_v, belt_f, belt_roles, belt_marks = utility.made(bones, joined([worn, (apron_v, apron_f)]))
     # the shade each piece lies in: the whole outfit and the body's neck, forearms and hands
     scene = joined([(part['v'], part['f']) for part in parts.values()] + [(apron_v, apron_f), (belt_v, belt_f)]

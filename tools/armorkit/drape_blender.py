@@ -48,6 +48,12 @@ for name in names:
     for i, w in enumerate(data[name + '_pin'].tolist()):
         if w > 1e-4:
             group.add([i], float(min(w, 1.0)), 'REPLACE')
+    rest = name + '_rest'
+    if rest in data.files:  # the shape its springs rest in
+        ob.shape_key_add(name='Basis')
+        key = ob.shape_key_add(name='rest')
+        key.data.foreach_set('co', data[rest].ravel())
+        key.value = 0.0
     cloth = ob.modifiers.new('cloth', 'CLOTH')
     s = cloth.settings
     for key, value in settings.items():
@@ -56,6 +62,8 @@ for name in names:
         else:
             setattr(s, key, value)
     s.vertex_group_mass = 'pin'
+    if rest in data.files:
+        s.rest_shape_key = ob.data.shape_keys.key_blocks['rest']
     s.shrink_min = -float(data[name + '_grow'])
     c = cloth.collision_settings
     c.distance_min = float(data['gap'])

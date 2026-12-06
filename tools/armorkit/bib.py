@@ -215,6 +215,38 @@ def _swept(build, path, pivot, role):
     _wound(build, faces, [role] * len(faces))
 
 
+FALL = {'grow': 0.02, 'held': (1.0, 1.0, 0.7, 0.4, 0.15),  # the skirt's rows from the top: how firmly each is held at the waist
+        'settings': {'bending_stiffness': 40.0, 'tension_stiffness': 60.0, 'compression_stiffness': 60.0, 'mass': 0.4}}  # canvas
+
+
+def fallen(blender, v, f, marks, worn):
+    """(vertices, moved): the apron with its skirt let fall as canvas in Blender (`drape`) over `worn`, held at the
+    waist, its inside laid `THICK` under its outside again and its hem (`marks`) read anew; how far it moved at the
+    most, in metres. The bib, strap and badge are kept as made."""
+    from . import drape
+    inside, outside = marks['twins']
+    grid = (ROWS, COLUMNS)
+    o, i_ = outside[:ROWS * COLUMNS].reshape(grid), inside[:ROWS * COLUMNS].reshape(grid)  # the skirt is the first sheet
+    v = np.array(v, float)
+    k = np.arange(ROWS * COLUMNS).reshape(grid)
+    faces = np.concatenate([np.stack([k[:-1, :-1].ravel(), k[1:, :-1].ravel(), k[1:, 1:].ravel()], 1),
+                            np.stack([k[:-1, :-1].ravel(), k[1:, 1:].ravel(), k[:-1, 1:].ravel()], 1)])
+    held = np.zeros(grid)
+    held[:len(FALL['held'])] = np.asarray(FALL['held'])[:, None]
+    out = drape.drape(blender, {'skirt': {'v': v[o.ravel()], 'f': faces, 'pins': held.ravel(), 'grow': FALL['grow'],
+                                          'colliders': [worn]}}, settings=FALL['settings'])['skirt'].reshape(grid + (3,))
+    along_rows, along_columns = np.gradient(out, axis=0), np.gradient(out, axis=1)
+    normal = np.cross(along_rows, along_columns)
+    normal /= np.maximum(np.linalg.norm(normal, axis=-1, keepdims=True), 1e-12)
+    before = v[o] - v[i_]
+    normal *= np.sign(np.sum(normal * before, axis=-1, keepdims=True) + 1e-12)
+    moved = float(np.abs(out - v[o]).max())
+    v[o] = out
+    v[i_] = out - THICK * normal
+    marks['hem'] = (marks['hem'][0], out[-1, :, 2].copy())
+    return v, round(moved, 4)
+
+
 def weights(v, bones):
     """(vertices, `BONES`) the weight of each bone on each point: the chest above the waist, the pelvis at it, and below
     it more and more the thighs toward the hem, each thigh the side it is on, both alike down the middle."""
