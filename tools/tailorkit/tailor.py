@@ -32,8 +32,8 @@ import numpy as np
 
 from tools.robes import mesh_ops
 
-from . import bake, bodyskin, export, lanyard, measure, registry, seams, split, texture
-from .registry import require
+from tools.armorkit import bake, bodyskin, export, lanyard, measure, registry, seams, split, texture
+from tools.armorkit.registry import require
 
 TIER = {'default': 1, 'ankle': 2}  # every end is cloth (`seams.TIER_OFFSETS`) but the ankles, where the trousers hang over the shoes
 LOOSE = {'chest': 0.014, 'bicep': 0.009}  # metres a part stands off the body along its smoothed normals: the sleeve inside the torso
@@ -1802,7 +1802,8 @@ def run(output, body_pack, body_textures, number, xatlas, *, body='pmh0', game=N
     ascii_dir, written = Path(output) / 'ascii', Path(output) / 'resources'
     for folder in (ascii_dir, written):
         folder.mkdir(parents=True, exist_ok=True)
-    from . import bib, cap, headgear, utility
+    from . import bib, cap, utility
+    from tools.armorkit import headgear
     # the bib apron, on the neck slot: a skin over the shirt and trousers; the utility belt over it, on the belt slot
     worn = joined([(parts[t]['v'], parts[t]['f']) for t in ('chest', 'pelvis', 'legl', 'legr')])
     apron_v, apron_f, apron_roles, apron_marks = bib.made(bones, worn, parts['chest'])
@@ -1833,7 +1834,7 @@ def run(output, body_pack, body_textures, number, xatlas, *, body='pmh0', game=N
     failures += [f'{names["neck"]}: {reason}' for reason in cap_failures]
     skins = (names['belt'], dirty_name, names['neck'])
     failures += [f'{name}: {pack} holds a model of that name' for name in skins for pack in packs if (Path(pack) / (name + '.mdl')).exists()]
-    from . import robe
+    from tools.armorkit import robe
     for name in skins:  # the model tool's own check: a skin's bones and weights the game cannot bind
         failures += [f'{name}: {reason}' for reason in robe.model_failures(ascii_dir / (name + '.mdl'), supermodels=Path(body_pack))]
     record = {'model': model, 'body': body, 'tier': TIER, 'number': number, 'models': names, 'built': 'tailor', 'drawn': True,

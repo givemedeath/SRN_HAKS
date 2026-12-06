@@ -2,7 +2,8 @@ import unittest
 
 import numpy as np
 
-from tools.armorkit import cap, headgear
+from tools.tailorkit import cap
+from tools.armorkit import headgear
 
 
 class CapTest(unittest.TestCase):

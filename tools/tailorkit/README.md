@@ -1,0 +1,33 @@
+# Tailor Toolkit (tools/tailorkit)
+
+## Overview
+The `tools/tailorkit` package builds clothes procedurally from the body itself rather than from a generated reference
+image: each garment part is the body's own part stood off its skin, shaped to armorkit's seam contract, draped as cloth in
+Blender when one is given, painted procedurally and gated as armorkit gates a bake. Its pilot is the street vendor
+(4020, `docs/armorkit/looks/street-vendor.json`). It imports armorkit's foundation (registry, seam contract, split,
+bake gates, texture and export, head envelopes, client checks) and adds nothing to it; armorkit does not import it.
+
+## Workflow
+TailorKit turns a concept sheet into a finished, procedurally built outfit registered with armorkit (user, 2026-12-05):
+
+1. **Concept sheet to design.** Read the sheet's garments, materials and colours into the outfit's look
+   (`docs/armorkit/looks/<model>.json`: per-part colour channels and blueprints). *Today the garments themselves are
+   coded per outfit in `tailor.py` (the street vendor); a design document read from the sheet is still to come.*
+2. **Build** each garment on the Human bodies (`build`), gated as armorkit gates a bake.
+3. **Check in the client** with armorkit's `poses` (`--look`, short runs with `--poses`/`--views`, `walking`/`running`
+   for what swings), and iterate.
+4. **Register with armorkit**: the parts in `docs/armorkit/parts-registry.json`, their tables, the look's blueprints,
+   and publication into the packs (`python -m tools.armorkit publish`), which asks for every body the registry
+   names. *Not yet done for any tailored outfit: the street vendor (4020, 4021) is built and checked on pmh0 and
+   pmh2 but not registered.*
+
+## Interface
+- `[__main__.py:main]` - Command line: `python -m tools.tailorkit build OUTPUT --number 4020 --body pmh0 --body-pack srn_body --body-textures srn_body_tex --xatlas FOLDER [--nwn-root GAME --pack srn_parts --pack srn_robe] [--blender BLENDER]` builds the outfit on one body, writes its parts (compiled with `--nwn-root`; the belt and neck parts are skins and ship as ASCII) and `OUTPUT/bake.json`, and exits 1 when a gate fails. Look at it in the client with armorkit's `poses` command (`--look docs/armorkit/looks/street-vendor.json`, `--poses`/`--views` for a short run).
+- `[tailor.py:run]` - Clothes cut from the body itself (pilot: the street vendor 4020): the work shirt with the hoodie's hood bunched round the neck (`[tailor.py:hood]`), trousers and work boots (`[boot.py:Last]`: the shoe pushed onto a last with a toe box, on a slab sole of its own), each part the body's own stood off its skin and brought to the seam contract, the trouser legs then let fall as cloth in Blender when one is given (`[drape.py:drape]`, `run(blender=...)`; Blender's results are kept in `.tmp/tailorkit-drape` by their inputs' hash, so a rebuild that changes nothing draped skips it); on the belt slot the bib apron (`[bib.py:made]`, one skin weighted to the chest, the pelvis and both thighs so it follows the legs) together with the utility belt and its pouches, sauce bottles (`[utility.py:made]`, rigid) and towel (a danglymesh hung over the hip, its lower three quarters swinging: `[utility.py:hang]`, `[bib.py:towel_held]`), one texture and six shared channels (`[bib.py:write_belt]`), shipped as ASCII with a dirty-apron variant at the next number; on the neck slot the work cap alone (`[cap.py:made]`, a skin on the head bone, shaped on the race's head envelope drawn in to a head's size, `SNUG`: hair may clip through). Each part uses every colour channel its own materials justify (user, 2026-12-05).
+- `[boot.py:Last]` / `[boot.py:slab]` - The work boot: the foot pushed onto a last with a toe box, on a slab sole of its own with a welt, arch and toe spring.
+- `[drape.py:drape]` - Garment parts let fall as cloth in Blender (`drape_blender.py`), each over its own body part, held at its joint planes; results kept in `.tmp/tailorkit-drape` by their inputs' hash.
+- `[bib.py:made]` / `[bib.py:write_belt]` - The bib apron, a skin weighted to the chest, pelvis and thighs, written with the utility belt (`[utility.py:made]`) on the belt slot: one texture, six shared channels (`BELT_CHANNELS`); the towel a danglymesh (`[bib.py:towel_held]`).
+- `[cap.py:made]` / `[cap.py:write]` - The work cap, a ballcap skinned to the head bone in the neck part beside the body's neck, sized from armorkit's head envelope (`SNUG`, `GROWN`).
+
+## Tests
+`python -m unittest tools.tailorkit.test_boot_drape tools.tailorkit.test_cap`

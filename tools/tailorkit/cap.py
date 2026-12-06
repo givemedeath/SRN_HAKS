@@ -17,7 +17,7 @@ from pathlib import Path
 
 import numpy as np
 
-from . import export, headgear, registry, texture
+from tools.armorkit import export, headgear, registry, texture
 from .tailor import SEAM_LINE, STITCHED, WEATHER, _band, _smooth, _stitches, _unit, weathered
 
 ROLES = ('crown', 'lining', 'bill', 'under', 'button')
@@ -176,7 +176,7 @@ def made(row):
 
 def paint(points, roles, normals, marks, wear=0.5):
     """(shade, layer, height) per texel of the cap."""
-    from . import texture as tex
+    from tools.armorkit import texture as tex
     n = len(points)
     role = lambda name: roles == ROLES.index(name)
     shade = np.full(n, float(CAP_SHADE))

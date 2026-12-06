@@ -13,8 +13,8 @@ from pathlib import Path
 
 import numpy as np
 
-from . import export, headgear, lanyard, registry, texture
-from .registry import require
+from tools.armorkit import export, headgear, lanyard, registry, texture
+from tools.armorkit.registry import require
 from .tailor import (AO_DARK, ROUGH, SEAM_LINE, SHADE, STITCHED, WEATHER, Builder, weathered, _band, _ridge, _round, _smooth, _stitches,
                      _unit, apron_wave, relief, rounded_box, soiled, texels)
 
@@ -413,7 +413,8 @@ def write_belt(xatlas, ascii_dir, resources, body, number, apron, belt, bones, w
     weighted to `BONES` (it follows the chest, pelvis and thighs), both on one texture laid out together, each sheet's
     inside sharing its outside's (`laid_out`). `apron` and `belt` are (vertices, faces, roles, marks) as `made` and
     `utility.made` give them. Returns (name, triangles)."""
-    from . import seams, utility
+    from . import utility
+    from tools.armorkit import seams
     av, af, ar, am = apron
     bv, bf, br, bm = belt
     v = np.concatenate([av, bv])

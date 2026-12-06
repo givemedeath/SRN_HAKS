@@ -10,10 +10,10 @@ snaps in the first metal, the buckle and the pack's clip in the second."""
 
 import numpy as np
 
-from . import export, texture
+from tools.armorkit import export, texture
 from .tailor import (WEATHER, weathered, AO_DARK, FLAP, FLAP_BEVEL, PACK, PACK_AT, PACK_BEVEL, ROUGH, SEAM_LINE, SHADE, STITCHED, STRAP, STRAP_OFF, Builder,
                      _band, _box_edge, _box_local, _round, _smooth, _stitches, _unit, relief, rounded_box, texels)
-from .registry import require
+from tools.armorkit.registry import require
 
 ROLES = ('strap', 'reader', 'holder', 'pack', 'red', 'yellow', 'towel')
 AROUND = 64

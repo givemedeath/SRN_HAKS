@@ -58,6 +58,10 @@
       "tools/headkit/gltf.py",
       "tools/robes/mesh_ops.py"
     ],
+    "tools/armorkit/blueprint.py": [
+      "tools/armorkit/registry.py",
+      "tools/phenotypes/tool_runtime.py"
+    ],
     "tools/armorkit/bodies.py": [
       "tools/armorkit/bake.py",
       "tools/armorkit/client.py",
@@ -159,6 +163,7 @@
       "tools/phenomorpher/phenomorpher/engine/native_motion.py"
     ],
     "tools/armorkit/poses.py": [
+      "tools/armorkit/blueprint.py",
       "tools/armorkit/bodies.py",
       "tools/armorkit/client.py",
       "tools/armorkit/client_fixture.py",
@@ -185,6 +190,7 @@
       "docs/armorkit/parts-handoff.json",
       "docs/armorkit/parts-registry.json",
       "hakbuilder.json",
+      "tools/armorkit/blueprint.py",
       "tools/armorkit/export.py",
       "tools/armorkit/logo.py",
       "tools/armorkit/measure.py",
@@ -299,6 +305,10 @@
       "tools/armorkit/test_split.py",
       "tools/armorkit/texture.py"
     ],
+    "tools/armorkit/test_blueprint.py": [
+      "tools/armorkit/blueprint.py",
+      "tools/armorkit/registry.py"
+    ],
     "tools/armorkit/test_bodies.py": [
       "tools/armorkit/bake.py",
       "tools/armorkit/bodies.py",
@@ -391,6 +401,7 @@
       "tools/armorkit/test_split.py"
     ],
     "tools/armorkit/test_poses.py": [
+      "tools/armorkit/blueprint.py",
       "tools/armorkit/client.py",
       "tools/armorkit/poses.py",
       "tools/armorkit/registry.py",
@@ -400,6 +411,7 @@
       "PROVENANCE.md",
       "docs/armorkit/parts-copies.json",
       "hakbuilder.json",
+      "tools/armorkit/blueprint.py",
       "tools/armorkit/examples/registry.json",
       "tools/armorkit/export.py",
       "tools/armorkit/logo.py",
@@ -5941,6 +5953,81 @@
     "tools/skykit/upscale.py": [
       "tools/skykit/panorama.py"
     ],
+    "tools/tailorkit/__init__.py": [],
+    "tools/tailorkit/__main__.py": [
+      "tools/armorkit/__main__.py",
+      "tools/tailorkit/tailor.py"
+    ],
+    "tools/tailorkit/bib.py": [
+      "tools/armorkit/__init__.py",
+      "tools/armorkit/export.py",
+      "tools/armorkit/headgear.py",
+      "tools/armorkit/lanyard.py",
+      "tools/armorkit/registry.py",
+      "tools/armorkit/seams.py",
+      "tools/armorkit/texture.py",
+      "tools/tailorkit/drape.py",
+      "tools/tailorkit/tailor.py",
+      "tools/tailorkit/utility.py"
+    ],
+    "tools/tailorkit/boot.py": [
+      "tools/tailorkit/tailor.py"
+    ],
+    "tools/tailorkit/cap.py": [
+      "tools/armorkit/__init__.py",
+      "tools/armorkit/export.py",
+      "tools/armorkit/headgear.py",
+      "tools/armorkit/registry.py",
+      "tools/armorkit/texture.py",
+      "tools/tailorkit/tailor.py"
+    ],
+    "tools/tailorkit/drape.py": [
+      "tools/armorkit/__init__.py",
+      "tools/armorkit/registry.py",
+      "tools/armorkit/seams.py",
+      "tools/armorkit/split.py",
+      "tools/robes/mesh_ops.py",
+      "tools/tailorkit/drape_blender.py"
+    ],
+    "tools/tailorkit/drape_blender.py": [],
+    "tools/tailorkit/tailor.py": [
+      "tools/armorkit/__init__.py",
+      "tools/armorkit/bake.py",
+      "tools/armorkit/bodyskin.py",
+      "tools/armorkit/export.py",
+      "tools/armorkit/headgear.py",
+      "tools/armorkit/lanyard.py",
+      "tools/armorkit/measure.py",
+      "tools/armorkit/registry.py",
+      "tools/armorkit/robe.py",
+      "tools/armorkit/seams.py",
+      "tools/armorkit/split.py",
+      "tools/armorkit/texture.py",
+      "tools/robes/mesh_ops.py",
+      "tools/tailorkit/bib.py",
+      "tools/tailorkit/boot.py",
+      "tools/tailorkit/cap.py",
+      "tools/tailorkit/drape.py",
+      "tools/tailorkit/utility.py"
+    ],
+    "tools/tailorkit/test_boot_drape.py": [
+      "tools/tailorkit/__init__.py",
+      "tools/tailorkit/boot.py",
+      "tools/tailorkit/drape.py"
+    ],
+    "tools/tailorkit/test_cap.py": [
+      "tools/armorkit/__init__.py",
+      "tools/armorkit/headgear.py",
+      "tools/tailorkit/__init__.py",
+      "tools/tailorkit/cap.py"
+    ],
+    "tools/tailorkit/utility.py": [
+      "tools/armorkit/__init__.py",
+      "tools/armorkit/export.py",
+      "tools/armorkit/registry.py",
+      "tools/armorkit/texture.py",
+      "tools/tailorkit/tailor.py"
+    ],
     "tools/test_ci_result.py": [
       "tools/ci_result.py"
     ],
@@ -6948,6 +7035,10 @@
       "srn_2da",
       "srn_skybox"
     ],
+    "tools/tailorkit/__main__.py": [
+      "srn_parts",
+      "srn_robe"
+    ],
     "tools/test_combat_release_manifest.py": [
       "srn_2da",
       "srn_body",
@@ -7240,6 +7331,7 @@
   "tests": [
     "tools/armorkit/test_accessories.py",
     "tools/armorkit/test_bake.py",
+    "tools/armorkit/test_blueprint.py",
     "tools/armorkit/test_bodies.py",
     "tools/armorkit/test_bodyskin.py",
     "tools/armorkit/test_brief.py",
@@ -7564,6 +7656,8 @@
     "tools/robes/test_robe_packaging.py",
     "tools/robes/test_robe_pipeline.py",
     "tools/skykit/test_skykit.py",
+    "tools/tailorkit/test_boot_drape.py",
+    "tools/tailorkit/test_cap.py",
     "tools/test_ci_result.py",
     "tools/test_ci_scope.py",
     "tools/test_clean_checkout.py",

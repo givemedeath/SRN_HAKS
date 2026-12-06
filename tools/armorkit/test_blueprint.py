@@ -21,7 +21,8 @@ class BlueprintTests(unittest.TestCase):
         self.assertEqual(fields['ArmorPart_Torso'], ('byte', 0))
         every = [name for row in registry.SLOTS.values() for name in row['fields']]
         self.assertTrue(all(name in fields for name in every))
-        self.assertEqual(blueprint.fields(self.look, self.look['blueprints'][1])['xArmorPart_Neck'], ('word', 4021))
+        variant = blueprint.fields(self.look, self.look['blueprints'][1])  # the dirty apron rides the belt slot; the cap keeps the neck
+        self.assertEqual((variant['xArmorPart_Belt'], variant['xArmorPart_Neck']), (('word', 4021), ('word', 4020)))
 
     def test_each_part_wears_its_own_colours_on_both_sides(self):
         fields = blueprint.fields(self.look, self.look['blueprints'][0])

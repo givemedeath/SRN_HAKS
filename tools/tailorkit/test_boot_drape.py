@@ -5,7 +5,7 @@ from unittest import mock
 
 import numpy as np
 
-from tools.armorkit import boot, drape
+from tools.tailorkit import boot, drape
 
 
 def _foot():

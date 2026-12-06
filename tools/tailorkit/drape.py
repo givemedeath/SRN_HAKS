@@ -21,8 +21,8 @@ import numpy as np
 
 from tools.robes import mesh_ops
 
-from . import registry, seams, split
-from .registry import require
+from tools.armorkit import registry, seams, split
+from tools.armorkit.registry import require
 
 HOLD, EASE = 0.02, 0.06  # metres from a joint plane a part is held fully, and over which the hold eases off
 ACROSS = ('chest', 'pelvis')  # the trunk's parts, which other joints' planes run across; a limb's planes cross only its own ends
@@ -30,7 +30,7 @@ REACHES = {'neck': 0.09, 'shoulder': 0.10, 'elbow': 0.07, 'wrist': 0.06, 'waist'
 # each joint its plane holds a part (easing off over `EASE` past it): a plane runs on past its joint, a shoulder's across the chest
 GROW = 0.05  # the share a part is grown by as it falls: the cloth it has more than the body
 GAP = 0.005  # metres the cloth is kept off what it falls on
-CACHE = Path(__file__).resolve().parents[2] / '.tmp' / 'armorkit-drape'  # Blender's results by their inputs' hash
+CACHE = Path(__file__).resolve().parents[2] / '.tmp' / 'tailorkit-drape'  # Blender's results by their inputs' hash
 FRAMES = 60
 SMOOTH = 6  # rounds of `smoothed` after the fall
 SETTINGS = {'quality': 10, 'mass': 0.25, 'air_damping': 2.0, 'tension_stiffness': 20.0, 'compression_stiffness': 20.0,
@@ -106,7 +106,7 @@ def drape(blender, parts, *, frames=FRAMES, grow=GROW, gap=GAP, settings=None, t
         with np.load(kept) as out:
             draped = {name: out[name] for name in parts}
     else:
-        with tempfile.TemporaryDirectory(prefix='armorkit-drape-') as folder:
+        with tempfile.TemporaryDirectory(prefix='tailorkit-drape-') as folder:
             source, result = Path(folder) / 'in.npz', Path(folder) / 'out.npz'
             np.savez(source, **arrays)
             environment = {k: v for k, v in os.environ.items() if k not in ('PYTHONPATH', 'PYTHONHOME')}  # Blender's own Python, not ours
