@@ -95,5 +95,6 @@ export function companionSet(source,variants){
    .replace(/^((?:TopLeft|TopRight|BottomLeft|BottomRight)Height)=-?\d+$/gm,(_,key)=>key+'='+heights[key.slice(0,-6)]));
  }
  if(!/^\[GROUPS\]$/m.test(next))throw Error('Missing SRX01 group table.');
- return next.replace(/^\[GROUPS\]$/m,()=>appended.length?appended.join('\n\n')+'\n\n[GROUPS]':'[GROUPS]');
+ // The NWN:EE Windows SET parser rejects this table when delivered with bare LF.
+ return next.replace(/^\[GROUPS\]$/m,()=>appended.length?appended.join('\n\n')+'\n\n[GROUPS]':'[GROUPS]').replaceAll('\n','\r\n');
 }
