@@ -1,8 +1,9 @@
-# ASCII sources of compiled pack models
+# Pack model sources and PBR companion manifests
 
-The packs ship compiled tile models. Their ASCII sources are kept here (user, 2026-11-20).
+The packs ship compiled tile models whose ASCII sources are kept here (user, 2026-11-20), alongside PBR companion base manifests for `srn_plc_pbr`.
 
-- **Layout:** `sources/<pack>/<model>.mdl` is the source of `<pack>/<model>.mdl`.
+- **Tile model layout:** `sources/<pack>/<model>.mdl` is the source of `<pack>/<model>.mdl`.
+- **PBR companion bases:** `sources/srn_plc_pbr/bases.json` (`"kind": "pbr-companion-bases"`) pins each `srn_placeable` base texture to its generated companion `.dds` and `.mtr` outputs in `srn_plc_pbr` by SHA-256.
 - **Who uses which:**
   - the game loads the binary in the pack;
   - the tile tools (`tools/tilekit`) read and write the source.

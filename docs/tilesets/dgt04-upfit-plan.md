@@ -4,8 +4,8 @@ Status: revision 3, 2026-11-18. Release 1 (materials, lamps, shadows) passed the
 packs, 2026-11-19; see "Release 1 in the packs". Strata 4 and 5 passed the user's look gate and are in the
 packs, 2026-11-19; see "Strata 4 and 5 in the packs". Release 2 work is now recorded through the applied batch
 work, universal door set, crowned remesh terrain, finish fixes and compiled tile publication completed in
-2026-11-20. The deferred corporate Highrise batch decision/application and the final merge-to-main step remain
-open.
+2026-11-20 and merged to `main` (PR 188 / PR 189). Only the deferred corporate Highrise batch decision/application
+remains open.
 
 Source: `SR_NWN_Modern_Exterior_Upfit_Plan_Complete.zip` (revision 1.1, 2026-11-18), reviewed against this
 repository. The package's art direction and its insistence on in-game proof stand. Its inventory, packaging and
@@ -179,10 +179,9 @@ a tile's source lights on goes dark at those 152 tiles until its main lights are
 - Edge tiles of their own (`edges` in `terrains.json`): `srt04_r07_01` from `dgt05_z08_01` and `srt04_x07_01` from
   `dgt05_z06_01`, named by edge rows 132 and 137 in place of the sources' models (`walkmesh.json` 603 entries).
   Border views (`edges-review.json`, `tkedg0`-`tkedg3`) showed no difference; applied on the user's go.
-- Not reproducible from the specs alone: `hr08_trim`, `hr09_build_g` and `hr09_win08_g` are `redrawn` in
-  `materials-terrains.json` but not in `redraw-terrains.json`; their pictures were placed by hand in the ignored
-  `output/tilekit/redrawn-terrains` without records (`hr08_trim` is release 1's `hrise_05_trim`). A rebuild needs
-  them redrawn, and looked at again, first.
+- Historical note (resolved 2026-11-20): at stratum 4 landing, `hr08_trim`, `hr09_build_g` and `hr09_win08_g` were
+  `redrawn` in `materials-terrains.json` without entries in `redraw-terrains.json`. All three were subsequently redrawn
+  and added to `docs/tilesets/dgt04/redraw-terrains.json` (see `docs/tilesets/dgt04-release2-plan.md`).
 - Facades by the local Qwen image edit model (`redraw-terrains.json`), because the Codex image quota was out:
   curtains and balconies for the residential block, broken and plywood-boarded windows for the derelict tower
   (seed 2; seed 1 ignored the boarding). Night windows of the residential block take the warm lit grade.
@@ -379,7 +378,7 @@ surface in a further 17–24.
 
 ## Open items
 
-- Other sessions append envkit groups to `dgt04.set`; stratum 4 lands as one short-lived change to that file.
+- Resolved: stratum 4 landed in `srn_t_dgt04/dgt04.set` (see "Strata 4 and 5 in the packs" above).
 
 ## Windows lit by the hour (user, 2026-11-24)
 
@@ -402,9 +401,11 @@ into every animation that names its lit pane, with the same keys; `--again` rema
 each day pane to its lit pane's moves. Seen in the client on the brick block at x03 y11: the window is there by day
 and lit by night.
 
-Left lit at every hour: the signs (`checks`, `motel2`, `hosp_wings`, `hosp_emergency`), the crossing signal
-(`walk`) and the shop window `window_store003`, which has no day picture. Not looked at closely: the highrise
-facades (`hrise_05_wall_g`, `hrise_06_wall2_g`), which the block's low views barely show.
+Initially left lit at every hour: the signs (`checks`, `motel2`, `hosp_wings`, `hosp_emergency`), the crossing signal
+(`walk`) and the shop window `window_store003` — subsequently updated in the PR 194 review below so `checks` and
+`motel2` are `switched` and `window_store003` is listed as its own day texture in `docs/tilesets/dgt04/daylight.json`.
+Not looked at closely at first: the highrise facades (`hrise_05_wall_g`, `hrise_06_wall2_g`), which the block's low
+views barely show (checked in the built-packs pass below).
 
 **Checked from the built packs (2026-11-24).** The review block by day and by night, with views looking up the
 highrise facades from the two northern crossings (camera 30 m back, pitch 120): every facade is whole by day and

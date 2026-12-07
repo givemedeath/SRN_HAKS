@@ -1,5 +1,7 @@
 # Purpose-built foot process
 
+> **Superseded:** The foot-task state restrictions recorded below (pending native/client checks, deferred worktree space evaluation, and holding hands) were completed in the 2026-10-03 Human male delivery and subsequently superseded by the v2 LEAN rebuild (PR #42) and the PhenoMorpher body contract ([`docs/phenomorpher/game-ready-assets.json`](phenomorpher/game-ready-assets.json), currently `1.11.0`; see [`docs/phenotypes/human-assets-superseded.md`](phenotypes/human-assets-superseded.md)). Preserved as historical process documentation.
+
 Current scope and job state come from [the foot checkpoint](phenotype-foot-checkpoint.md).
 Historical trials are archived rather than copied into the active recipe.
 
@@ -49,11 +51,13 @@ shade shift instead of inheriting an old foot/pelvis correction. Source-color
 Blender renders do not represent palette/shader runtime appearance.
 
 Offline motion review and clean ASCII/native-mixed body collection can precede
-bulk engine testing. Label new feet native/client-pending. Complete actual native
-TBN/palette/boot/ground/performance checks in the later authorized bulk pass.
-After completing feet, evaluate requested worktree space savings and await
-instructions. Future hands require nearly closed gripping
-fingers and a weapon-ready thumb; do not start them in this foot task.
+bulk engine testing. *(Historical foot-phase task-state instructions, now
+completed in the 2026-10-03 Human male delivery and superseded by v2 and
+PhenoMorpher: label new feet native/client-pending; complete actual native
+TBN/palette/boot/ground/performance checks in the later authorized bulk pass;
+evaluate requested worktree space savings after completing feet; and hold
+future hands — nearly closed gripping fingers and a weapon-ready thumb — until
+after the foot task.)*
 
 ## Lessons retained from rejected trials
 

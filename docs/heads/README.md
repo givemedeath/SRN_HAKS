@@ -1,7 +1,21 @@
 # Head production pipeline
 
-The current [current checkpoint](checkpoint-head-review-fixes-v1.md) binds the exact resume ledger.
-The delivery is recorded in [delivery.md](delivery.md), with the
+## Active head production toolchains and status
+
+`srn_head` is registered in `hakbuilder.json` with 236 published resources (118 heads across Human, Elf, Dwarf, Orc and Troll, both sexes). Male and female body contracts are published (Human c7/c8 contract `1.6.0` and all five races at contract `1.7.0`).
+
+Active head production uses:
+
+- **Single-head generation toolkit (`tools/headkit`):** [head-generation-toolkit.md](head-generation-toolkit.md) — staged ComfyUI / local geometry, fit, UV, face-mask, ownership, tone, palette, quality, export and native pipeline.
+- **Batch orchestration (`tools/headbatch`):** [head-batch-orchestration.md](head-batch-orchestration.md) — multi-head workspace layout, GPU scheduling, guards, review sheets and spooler.
+- **Library publication (`tools/headbatch/publish_library.py`):** [head-library-publication.md](head-library-publication.md) — staging and verifying client-reviewed heads into `srn_head`.
+- **Race head sizing standard:** [race-head-standard-v1.md](race-head-standard-v1.md) — size and placement contract across all five races.
+- **Active `tools/heads/` utilities:** `build_head_trial.py` and `verify_head_trial.py` (client trial module builder and verifier), `client_capture_review.py` (automated client-capture inspection), `plt_repair.py` ([plt-repair.md](plt-repair.md), direct in-place PLT repair), and `reindex_head.py` (slot reindexing).
+
+## Historical Meshy pilot pipeline (`tools/heads/`)
+
+The historical pilot checkpoint is bound in [checkpoint-head-review-fixes-v1.md](checkpoint-head-review-fixes-v1.md).
+The pilot delivery is recorded in [delivery.md](delivery.md), with the
 [seven-design catalog](pilot-catalog.json), [selected 200-entry roster](roster-selected.json),
 [Human target](human-male-target.json), [Troll target](troll-male-target.json),
 [protected Troll body resources](troll-body-resources.json), [slot audit](slot-catalog.json), and
@@ -9,16 +23,13 @@ The delivery is recorded in [delivery.md](delivery.md), with the
 Additional portable contracts cover [Elf](elf-male-target.json),
 [Dwarf](dwarf-male-target.json) and [Orc](orc-male-target.json) males. Their
 protected resource hashes are included in the pilot catalog.
-Initial gallery client startup and NPC/item spawning pass. Full visual head
-validation and production acceptance remain pending.
 
 The portable roster reserves 200 designs: 20 male and 20 female for Human, Elf,
 Dwarf, Orc and Troll, phenotype 0. Troll uses NWN's `g` model family. The pilot
-contains two Human males (natural and cyberware), one male each for Elf, Dwarf,
+contained two Human males (natural and cyberware), one male each for Elf, Dwarf,
 Orc and Troll, and an Elf female donor.
-The merged `codex/derived-phenotypes` branch supplies male body contracts for all
-five races. All six male candidates have passed native checks.
-The Elf female donor stays pending until an approved female body contract exists.
+The merged `codex/derived-phenotypes` branch supplied male body contracts for all
+five races; female body contracts were later published under c7/c8 (`1.6.0` / `1.7.0`).
 The gallery module that prestaged all six male candidates was removed on
 2026-10-14 pending a redesign. See the historical [startup investigation](../gallery/startup-investigation.md).
 
@@ -44,7 +55,9 @@ launcher freezes them before execution, snapshots helpers and verifies them
 again afterward. Refresh migration evidence if launcher dependencies change.
 
 Initialize an ignored session with `head_workflow.py init --roster
-tools/heads/roster.json --output <session> --budget 300`. Keep a local binding
+tools/heads/roster.json --output <session> --budget 300`. `head_workflow.py`
+provides subcommands `init`, `status`, `adopt-spending`, `reconcile-rejection`,
+`review`, `reserve`, `record-task`, `settle`, `allocate`, and `publish`. Keep a local binding
 that explicitly identifies that session, the allocation, current contract,
 selected source revisions and migration receipt. Resume those exact bindings;
 never select the newest-looking file. Session events have consecutive names
@@ -75,8 +88,11 @@ remain immutable. A held operation lock requires explicit reconciliation.
    their reservation. An uncertain create must be reconciled with the CLI's
    operation journal and task history before another create. An operation ID is
    a local journal key, not server-side idempotency.
-4. `wait` uses the recorded resource and task ID. `collect` immediately downloads
-   all outputs, including the pre-remesh source, and hashes every file. Meshy's
+4. `meshy_cli.py` supports `dispatch`, `wait`, `collect`, and `reconcile-rejection`.
+   `wait` uses the recorded resource and task ID. `collect` immediately downloads
+   all outputs, including the pre-remesh source, and hashes every file.
+   `reconcile-rejection` reconciles a rejected request against saved response and
+   task history evidence. Meshy's
    [API retention](https://docs.meshy.ai/en/api/asset-retention) is short; the local
    source bank is required for reproducibility and recovery.
 5. Inspect anatomy, axes, components, winding, UVs and topology with
@@ -212,9 +228,9 @@ also requires redistribution evidence and unchanged body dependencies.
 
 Use `publish_head_pack.py` after both client and acceptance reports pass; it calls
 the guarded session publisher and registers `srn_head` in `hakbuilder.json` with
-already compiled native resources. The low-level `head_workflow.py publish`
-copies accepted resources only and does not register the HAK. Register the pack
-when it has accepted content;
+already compiled native resources (`srn_head` is already registered in
+`hakbuilder.json` for published head libraries). The low-level `head_workflow.py publish`
+copies accepted resources only and does not register the HAK;
 required production tables remain in `srn_2da`. Rebuild the HAK and verify its
 entire payload against publication pins with `verify_head_hak.py`. Keep built
 HAKs outside Git. Before PR readiness run head tests, full shared-tool and
@@ -251,10 +267,9 @@ The adapter removes `NODE_OPTIONS` and `NODE_PATH` from the child environment.
 Request validation, writable output setup and payload serialization finish before
 credit reservation. The generated payload is pinned and checked before dispatch.
 
-The current user-authorized stopping point is **before client testing**.
-Client and production acceptance must remain pending in pilot evidence and the
-PR. Only the Elf female donor remains pending a body contract; all male heads
-have fitting, assembly and native evidence.
+Historically, the Meshy pilot stopped before client testing; active head
+production now runs through `tools/headkit`, `tools/headbatch`, and
+`publish_library.py` with 118 heads published in `srn_head`.
 
 Before retiring a disposable checkout, preserve verified source masters in a
 durable bank outside it and run the read-only retirement audit. Provenance is

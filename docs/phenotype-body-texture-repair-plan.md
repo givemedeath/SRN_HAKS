@@ -115,8 +115,8 @@ change. Verify the effective result rather than assuming bindings alone prove
 the maps are consumed. Shader quality affects the resulting lighting.
 
 These are the installed resource hashes, resource type 2069, read on
-2026-10-03 from
-`C:/Program Files (x86)/GOG Galaxy/Games/Neverwinter Nights Enhanced Edition/data/base_shaders.bif`:
+2026-10-03 from `<nwn-game-root>/data/base_shaders.bif` (resolved from local
+runtime bindings):
 
 | Resource | SHA256 |
 | --- | --- |

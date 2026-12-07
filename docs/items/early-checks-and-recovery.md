@@ -1,7 +1,9 @@
 # Early checks, measured shadows and retained-bake recovery
 
-These are maintained itemkit paths for future work. The four approved weapon
-packages remain unchanged. The SMG remains on hold. No generation or GPU work is
+These are maintained itemkit paths for item finishing and recovery (46 weapon
+designs, including Ingram Smartgun X `srn_weapon/sre9a211be_3.uti`, are now
+approved and published in `srn_weapon/` / `docs/items/approved-weapons-v1.json`;
+see `approved-weapons-release.md`). No generation or GPU work is
 needed to use these CPU finishing operations.
 
 ## Early geometry and UV checks

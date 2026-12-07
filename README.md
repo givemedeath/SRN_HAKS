@@ -10,7 +10,7 @@ The repository incorporates automated pipelines and verification fixtures for ch
 
 ### Purpose-built Phenotype Process
 
-The [process package](docs/phenotype-process-package.md) documents individual-part generation, stock-rig fitting, material preservation and assembled client testing, with the accepted Human male as its reference case. Its 72 runtime resources are versioned in `srn_body`; build `output/srn_body.hak` with the normal HAK builder. Generation masters and local ComfyUI/game installations are separate dependencies.
+The [process package](docs/phenotype-process-package.md) documents individual-part generation, stock-rig fitting, material preservation and assembled client testing, with the accepted Human male as its reference case. `srn_body` currently versions 678 runtime resources across all 20 published bodies; build `output/srn_body.hak` with the normal HAK builder. Generation masters and local ComfyUI/game installations are separate dependencies.
 
 The SRN inspection gallery was removed on 2026-10-14 pending a redesign. Its historical checkpoints remain under `docs/heads` and `docs/gallery`, and the validation records they cite remain in `test-modules/srn_gallery`; the code is in Git history.
 
@@ -158,20 +158,29 @@ For production workflows, pipelines, and manifests, see:
 - [Tools & Infrastructure](./tools/README.md): Shared development tools, CI test impact analysis, build scripts, toolchain verification, and pipeline launchers.
   - [Headbatch](./tools/headbatch/README.md): Multi-head batch orchestration, GPU inference pipeline, stage progression, submission budgeting, and client trial module builder.
   - [Armorkit](./tools/armorkit/README.md): Modular armor and clothing parts: part registry, `parts_*.2da` table generation, measured seam contract and head envelopes, and isolated game-client fixtures.
+  - `tools/envkit`: Environment prop and tile-group generation, onboarding, library blueprints, light switching, and additions catalog tooling.
   - [Headkit](./tools/headkit/README.md): Character head creation, fitting, UV unwrapping, texturing, quality gate verification, and NWN native model compilation toolkit.
   - [Heads Pipeline](./tools/heads/README.md): Head production pipeline, landmark fitting, neck closure/taper auditing, and PBR/PLT material generation across a 200-head roster and 7 acceptance gates.
   - [Itemkit](./tools/itemkit/README.md): Single-image 3D generation, fitting, UV atlasing, texture baking, shadow proxy generation, inspection fixtures, and native equipment packaging for Neverwinter Nights: Enhanced Edition.
+  - `tools/pbr`: Cross-pack PBR material generation, verification (`check.py`), and companion texture tooling.
   - [PhenoMorpher](./tools/phenomorpher/README.md): Numerical morphology fitting, continuous mesh morphing, animation library extraction, and static armor retargeting.
   - [Phenotypes Toolchain](./tools/phenotypes/README.md): Architectural toolchain for purpose-built and derived NWN character phenotypes, ComfyUI generation, RBF deformation, and multi-gate client testing.
   - [Robes Pipeline](./tools/robes/README.md): Automated pipeline for generating, inspecting, fitting, skinning, and packaging custom NWN robes and garments for Human male phenotype 0 (pmh0) via Meshy AI, Blender, and NWN toolchain fixtures.
+  - [Skykit](./tools/skykit/README.md): Dynamic skyboxes, keyed land panoramas, animated sky shaders, sky dome models, `skyboxes.2da` rows, and client fixtures.
+  - `tools/tilekit`: Tileset restyle, material, geometry, walkmesh, compilation, and client-review tooling.
   - [Import Profiles](./tools/import-profiles/README.md): JSON import specifications for MDRNEE audio, item, placeable, tile, and talk table assets.
+  - `tools/vendor`: Pinned vendored legacy executables (`nwnmdlcomp`, `nwn_crunch`).
+- [Sources](./sources/README.md): ASCII `.mdl` sources for compiled tile pack models (`sources/compiled.json`) and PBR companion base manifests (`sources/srn_plc_pbr/bases.json`).
 - `srn_2da`: Core 2DA game data tables defining phenotypes, appearances, equipment slots, base items, and talk table linkages.
 - `srn_body`: Native compiled trimeshes (`.mdl`) and models for 20 published Fit and Large character phenotypes across all playable races.
 - `srn_body_tex`: High-resolution PLT, TGA, and DDS texture maps supporting the character body catalog.
 - `srn_head`: Native compiled character head models and PLT textures for playable races.
 - `srn_weapon`: Native weapon models, ammunition packages, firearm FX, and sound-linked visual props.
 - `srn_armor`: Fitted armor variants, robe donor models, and accessory attachments.
+- `srn_parts`: Modular armorkit body/clothing parts, shared logo/print shaders and textures, and repeated tint copies listed in `docs/armorkit/parts-copies.json`.
+- `srn_robe`: Modular robe and coat-overlay models and textures produced by armorkit.
 - `srn_placeable`, `srn_door`, `srn_sound`, `srn_music`, `srn_skybox`: Game environment audio, architectural props, and ambient resources.
+- `srn_plc_pbr`: PBR companion materials (`.mtr`) and textures (`.dds`) layered over `srn_placeable` base textures.
 - `srn_envprop`: Envkit props (`ek_*` models, maps and blueprints). A module that uses them, or any envkit tile group with lit parts, lists it beside `srn_placeable`, which keeps the placeable palette.
 - `srn_t_*`: Tileset packs (e.g. `srn_t_common`, `srn_t_dgt04`, `srn_t_fcx01`, `srn_t_fifi`, `srn_t_nac01`, `srn_t_shp02`, etc.) implementing dungeon, urban, and wilderness environments.
 - `srn_tlk`: Canonical talk table (`srn.tlk.json`) managing global, monotonically increasing string references (`0x01000000 + n`).

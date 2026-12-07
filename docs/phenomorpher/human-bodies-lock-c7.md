@@ -1,5 +1,8 @@
 # Locked Human bodies: c7 (2026-10-27)
 
+> **Published in contract 1.3.0 (2026-10-27) and superseded as the current lock by [c8](human-bodies-lock-c8.md) (2026-11-26, contract 1.6.0)**, which adds anatomical `neck001` meshes, lowers female `head_g` by 3.5 cm with a trapezius slope on the female chests, and scales Human male library heads by 1.06.
+> The historical c7 record below is unchanged.
+
 The current locked Human bodies are **c7**: the c6 lock plus the Large Human male `pmh2` from race-sizing build
 r3. The user toured `pmh2` in game on 2026-10-27 (r3, `client-1.2.0-root-rebase/profile-combo`) and said "pmh2
 looks good. Record the c7 Human lock."

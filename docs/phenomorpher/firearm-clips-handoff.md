@@ -49,7 +49,7 @@ Nothing plays these resources yet. SRN_HAKS supplies them, and SR_NWN owns the f
 
 ## Clips
 
-Names are `<action>_<weapon>_<slot>`. All 320 are in `a_ba_custom`, which every playable body reaches.
+Names are `<action>_<weapon>_<slot>`. All 335 firearm clips (338 total clips including the 3 stock clips) are in `a_ba_custom`, which every playable body reaches.
 
 | Clip stem | Use | Clips | Length | `hit` event | Stock name to replace |
 |---|---|---:|---:|---|---|
@@ -329,7 +329,7 @@ request 2026-11-07). Rifles and shotguns are heavy-crossbow class (base item 6),
 - **Upright rifle out of combat:** fixed in contract 1.5.0. `srn_body/a_ba_non_combat.mdl` keeps stock `xbowr`'s
   nodes but drops its keys, so crossbow-class rifles stay aimed outside combat. Stock crossbows lose their shoulder carry
   too. See `docs/items/firearm-fx-pilot.md`.
-- **Shotgun:** there's no model yet, so its clips were solved on the rifle. It wasn't viewed on Elf or Orc after the rename.
+- **Shotgun:** the Defiance T-250 shotgun (`srn_weapon/wbwxh_t_018.mdl`) is now shipped in `srn_weapon`, though its clips (`fire_sg`, `ready_sg`) were solved against the AK-98 rifle (`wbwxh_t_015.mdl` in `tools/itemkit/combat_clip_pilot.py`) before the shotgun model existed and weren't viewed on Elf or Orc after the rename.
 - **Robes:** refit is deferred, and Trolls in robes break.
 - **Close-up review** covers Human male only. Other races were checked in group shots.
 - **The 1.5.0 client check** covers Trolls only, which the user accepted on 2026-11-07. Default camera and frame rate

@@ -28,7 +28,11 @@ AO strengths0,0.15,0.35 independently reuse this same original recipe. No pre-AO
 For a no-stage replay, call:
 
 ```text
-launch_shared_tool.py --tool python --output <fresh launch directory> --
+tools/phenotypes/launch_shared_tool.py
+  --toolchain <shared-toolchain JSON>
+  --migration-receipt <passed-migration-receipt JSON>
+  --tool python
+  --output <fresh launch directory> --
   tools/phenotypes/replay_stage_skin_detail.py
   --config <target-original-source-detail-replay-diagnostic-inputs JSON>
   --output <fresh replay directory>

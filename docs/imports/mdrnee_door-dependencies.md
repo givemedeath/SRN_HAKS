@@ -24,12 +24,13 @@ The machine-readable manifest records exact byte sizes, hashes, source identitie
 
 ## Remaining missing identities
 
-The complete scan covers all 113 staged door models, including quarantine-only ASCII
-decompilations of all six binary models. After the supplemental import:
+The import-time scan covered all 113 staged door models, including quarantine-only ASCII
+decompilations of all six binary models. *(Current state: `srn_door` now contains 123 `.mdl` models, including the 10
+`srn_dr_*` universal doors, and `hakbuilder.json` registers 37 packs.)* After the supplemental import:
 
 - 31 external texture identities resolve from the installed NWN:EE baseline.
 - `standardmaterial` is an engine material token, not a missing file.
-- Two texture identities and one walkmesh identity remain absent from all 24 staged packs, the 21 source HAKs, NWN:EE, and
+- Two texture identities and one walkmesh identity remained absent from all 24 staged packs (at import time), the 21 source HAKs, NWN:EE, and
   the checked SWLOR tree.
 
 ### `t_door93.dwk`
@@ -45,7 +46,7 @@ after the original DWK is found or a derived replacement passes open/closed path
 
 This is a surface texture on `t_door12.mdl`. It affects:
 
-- `doortypes.2da` row 117, GlassWindow, in **D20 Shadowrun Exterior (`srt04`)**
+- `doortypes.2da` row 117, GlassWindow — originally keyed to **D20 Shadowrun Exterior (`srt04`)** at import time *(current state: `srn_t_srt04` was retired in PR #118; row 117 is now keyed to `DGT04`, and row 266 `SRX_GlassWindow` also references `t_door12` for `SRX01`)*
 - `genericdoors.2da` row 1010, Glass_Window
 
 This is the remaining gap most likely to produce an obviously untextured door. Recommended landing:

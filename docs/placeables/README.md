@@ -17,7 +17,8 @@ disagree, and on any `.utp` there that no entry names.
 
 ## Where the names come from
 
-Some 3,420 of the 4,226 names are those of the blueprints in the d20 Modern update module (`_mdrn_pl_*.utp`, its palette
+`library.json` holds 4,286 entries in total: 4,226 `[mdrn]` rows plus 60 `[lpat]` rows. Some 3,420 of the 4,226 `[mdrn]`
+names are those of the blueprints in the d20 Modern update module (`_mdrn_pl_*.utp`, its palette
 categories used as a hint only), with spelling put right and names that stood twice numbered. A picture sheet of 112
 rows taken at random matched their names, and so did the 400 or so pieces looked at for the srx02 rooms. The rest were
 looked at and named here. The 745 `[mdrn]` rows
@@ -35,7 +36,8 @@ Futuristic Interior and Exterior, whose category numbers (155 to 207) most of th
 named one of those now shows under the new category of that number.
 
 Lady Patricia's 60 alchemy and occult props (rows 22918–22977) are entries too, under Shadowrun Interior > Magic and
-Occult (id 234, added 2026-12-01). An entry's `prefix` keeps their `[lpat]` label lead in place of `[mdrn]`.
+Occult (id 234, added 2026-12-01). An entry's `prefix` keeps their `[lpat]` label lead in place of `[mdrn]`. Their
+archive hashes, row assignments, and `lpx_` texture-copy provenance are recorded in `docs/placeables/lpat-import.json`.
 
 ## Pictures made anew
 
@@ -61,6 +63,7 @@ name were redrawn for the 2070s.
   writes a material of the picture's own name beside it, and `srn_screen_fs.shd` moves what the still picture shows: an
   interface's cells and scan bar, a trace's sweep, a broadcast's drift and tears, a map's rings, a menu's chosen row.
   Envkit props move the blue and green light of their illumination map (`srn_screenp_fs.shd`); amber, white and red are lamps.
+  Both fragment shaders include the shared helper `srn_placeable/srn_screen.shd`.
   A flipbook of each would not fit the pack. Dark screens (`udp2_p_tv`, `monitor`, `monitor2`) are off and stay still.
 - The game plays a flipbook (`proceduretype cycle` in its TXI) only from a TGA; eight were DDS and stood still, so they are
   TGAs now. Two are television screens, made of eight of the contents (`rooms.flipbook`): `display`, whose televisions

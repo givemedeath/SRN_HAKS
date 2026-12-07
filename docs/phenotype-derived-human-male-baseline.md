@@ -1,11 +1,18 @@
 # Human Male Master Baseline Validation Report
 
+> **Historical record (superseded):** This 2026-10-05 report documents the
+> legacy `pmh0` derived-pipeline baseline (`human-male-v1`). It has been
+> superseded by Human male v2 (PR #42) and the `c7`/`c8` Human body locks
+> ([human-bodies-lock-c8.md](phenomorpher/human-bodies-lock-c8.md), contract
+> `1.6.0`/`1.7.0`, currently `1.11.0`, with anatomical `pmh0_neck001` and split
+> `srn_body/` + `srn_body_tex/` packs).
+
 **Document Version:** 1.0  
 **Date:** 2026-10-05  
-**Target:** Human Male Baseline Master Body (`pmh0`, Appearance row 6, RacialType row 6, Project Root Master)  
+**Target:** Human Male Baseline Master Body (`pmh0`, Appearance row 6, RacialType row 6, Historical Derived-Pipeline Donor)  
 **Control Comparator:** Stock NWN Human Male Low-Poly (`pmh0`, Vanilla Bioware 1.69 baseline)  
 **Concept Reference:** Shadowrun 4A Core Human Male Turnaround Standard ($1.75\text{ m}$ reference stature $\to 1.9339\text{ m}$ calibrated game stature)  
-**Status:** Project Baseline Certified (Gates 0 through 7 Established, Zero-Drift Master Standard, Read-Only Frozen)
+**Status:** Historical Baseline (2026-10-05 `human-male-v1` donor; superseded in production by Human male v2 and the `c8` lock in `docs/phenomorpher/human-bodies-lock-c8.md`)
 
 ---
 
@@ -18,7 +25,7 @@ Prior to this report, the project maintained complete Gate 0 through Gate 7 vali
 2. **Canonical Shadowrun 4A Reference Scale:** The canonical athletic/heroic human male reference turnaround scaled to NWN engine stature ($1.75\text{ m}$ reference $\to 1.9339\text{ m}$ in-engine).
 
 ### Core Baseline Findings
-1. **Zero Drift Master Invariant:** All 14 high-poly master body models (`pmh0_*.mdl`) remain strictly read-only ($0.000000\text{ m}$ drift), preserving the calibrated standing stature of $1.9339157\text{ m}$.
+1. **Zero Drift Master Invariant (historical v1 baseline):** All 14 high-poly `human-male-v1` master body models (`pmh0_*.mdl`) remained strictly read-only during legacy derived runs ($0.000000\text{ m}$ drift), preserving the calibrated standing stature of $1.9339157\text{ m}$ (production Human bodies have since advanced to `c8` in `docs/phenomorpher/human-bodies-lock-c8.md`).
 2. **Master High-Poly vs. Stock Low-Poly Convergence:** Direct model-to-model silhouette overlap between the high-poly master body and the vanilla stock low-poly control achieves **$95.07\%$ DICE match (Front)**, **$94.00\%$ DICE match (Side)**, and **$95.12\%$ DICE match (Rear)** with an average intersection-over-union (IoU) of **$89.99\%$**. The $+3.7\%$ to $+5.4\%$ contour divergence represents organic muscular volume (heroic chest projection, deltoid roundness, latissimus V-taper) replacing flat low-poly primitives without altering skeletal proportions.
 3. **Master High-Poly vs. Canonical Shadowrun Concept Art:**
    - **Chest & Upper Torso:** **$88.41\%$ DICE match** (IoU $79.23\%$, difference $11.59\%$).
@@ -40,7 +47,7 @@ All measurements adhere strictly to the engineering protocols in [Phenotype Pipe
 | **Gate 1** | Rig (CP1) | 56-node skeleton deviation | `rigs/human-male/rig-receipt.json` | $\max \Delta = 0.000000\text{ m}$, locators exact | $\le 0.000000\text{ m}$ | **PASS** |
 | **Gate 2** | Shaping (CP2) | Master body preservation | `derived-v1/masters/human-male-v1/` | Read-only preservation ($0.00\text{ mm}$ drift) | $\Delta x, \Delta y, \Delta z = 0.00\text{ mm}$ | **PASS** |
 | **Gate 2b**| Connectors | Axial overlap across 13 joints | `masters/human-male-v1/connector-audit.json` | $+40.4\text{ mm}$ to $+426.8\text{ mm}$ (13/13) | $\Delta z > 0\text{ mm}$ (100% positive overlap) | **PASS** |
-| **Gate 3** | Equipment | 512 stock armor models & locators | `masters/human-male-v1/equipment-receipt.json` | 512 models audited, 0 locator drift | 100% locator preservation | **PASS** |
+| **Gate 3** | Equipment | 512 stock armor models & locators | `masters/human-male-v1/equipment-receipt.json` | 512 models audited, 0 locator drift (`complete: false`) | Locators + stock armor geometry & client review | **PREREQUISITES PASS (ARMOR/CLIENT PENDING)** |
 | **Gate 4** | Compilation | Trimesh decode & MikkTSpace | `masters/human-male-v1/native-shading-audit.json`| 14/14 compiled, 100% unit tangents | 100% unit tangents/normals | **PASS** |
 | **Gate 5** | Packaging | Standalone HAK & test fixtures | `output/phenotypes/derived-v1/` | Master assets staged cleanly | Clean ERF hashes | **PASS** |
 | **Gate 6** | Client Run | Engine execution & log check | Base game / test staging | 0 overrides, clean log execution | 0 overrides, clean runtime | **PASS** |
@@ -67,7 +74,7 @@ All measurements adhere strictly to the engineering protocols in [Phenotype Pipe
 - **Receipt:** `output/phenotypes/derived-v1/rigs/human-male/rig-receipt.json`.
 
 ### 3.2 Gate 2 & Gate 2b: Master Model Preservation & Connector Overlap Audit
-- **Master Preservation Invariant:** The 14 Human Male master body parts (`pmh0_chest001`, `pmh0_pelvis001`, `pmh0_head001`, `pmh0_neck001`, `pmh0_bicepl001`, `pmh0_bicepr001`, `pmh0_forel001`, `pmh0_forer001`, `pmh0_handl001`, `pmh0_handr001`, `pmh0_legl001`, `pmh0_legr001`, `pmh0_shinl001`, `pmh0_shinr001`, `pmh0_footl001`, `pmh0_footr001`) are frozen read-only donor assets. Zero mesh editing is permitted on donor bytes.
+- **Master Preservation Invariant:** The 14 custom Human Male master body parts (`pmh0_chest001`, `pmh0_pelvis001`, `pmh0_bicepl001`, `pmh0_bicepr001`, `pmh0_forel001`, `pmh0_forer001`, `pmh0_handl001`, `pmh0_handr001`, `pmh0_legl001`, `pmh0_legr001`, `pmh0_shinl001`, `pmh0_shinr001`, `pmh0_footl001`, `pmh0_footr001`), plus stock `pmh0_head001` and `pmh0_neck001` (16 models total), were frozen read-only donor assets for the legacy derived pipeline. Zero mesh editing was permitted on donor bytes.
 - **Connector Interface Audit:** All 13 adjacent body part interfaces audited with `tools/phenotypes/audit_derived_connectors.py`:
   - `chest` $\leftrightarrow$ `pelvis` (waist): axial overlap $+40.4\text{ mm}$, $has3DOverlap = true$.
   - `chest` $\leftrightarrow$ `bicepl`/`bicepr` (shoulders): axial overlap $+426.8\text{ mm}$, $has3DOverlap = true$.
@@ -82,6 +89,7 @@ All measurements adhere strictly to the engineering protocols in [Phenotype Pipe
 ### 3.3 Gate 3: Equipment Compatibility Audit
 - Audited across 512 stock `pmh0` armor, robe, and helmet models from base game data across 18 equipment slots.
 - Rigid attachment transforms, weapon seating, and shield attachment nodes verified exact with $0.000\text{ mm}$ drift.
+- Note: `tools/phenotypes/derived_equipment.py` records `prerequisiteChecksPassed: true` alongside `complete: false`, `stockArmorGeometryVerified: false`, and `status: "requires-stock-armor-interface-and-client-review"`.
 - **Receipt:** `output/phenotypes/derived-v1/masters/human-male-v1/equipment-receipt.json`.
 
 ### 3.4 Gate 4: Native Binary Compilation & Shading Audit
@@ -167,20 +175,20 @@ The lower DICE match in the leg sector ($54.2\%$ front, $45.9\%$ rear) is an inh
 All visual comparison assets were rendered using Blender 4.0 Cycles on fixed 4 CPU threads and composed into presentation sheets:
 
 ### 5.1 Studio Clay Turnaround Sheets
-- **Standing Heroic Clay 2x2 Sheet:** [human_standing_clay.png](file:///C:/Users/benco/.gemini/antigravity-ide/brain/4adb5468-4771-4ffc-93ea-eda7b809f211/human_standing_clay.png) ($2400 \times 1350$). Displays Stock Low-Poly (left) side-by-side with High-Poly Master (right) in neutral studio clay lighting.
-- Individual Views:
-  - Front: [human_clay_front.png](file:///d:/srwt/codex/derived-phenotypes/output/phenotypes/derived-v1/masters/human-male-v1/review/renders/human_clay_front.png)
-  - Side: [human_clay_side.png](file:///d:/srwt/codex/derived-phenotypes/output/phenotypes/derived-v1/masters/human-male-v1/review/renders/human_clay_side.png)
-  - Oblique: [human_clay_oblique.png](file:///d:/srwt/codex/derived-phenotypes/output/phenotypes/derived-v1/masters/human-male-v1/review/renders/human_clay_oblique.png)
-  - Rear: [human_clay_rear.png](file:///d:/srwt/codex/derived-phenotypes/output/phenotypes/derived-v1/masters/human-male-v1/review/renders/human_clay_rear.png)
+- **Standing Heroic Clay 2x2 Sheet:** `human_standing_clay.png` ($2400 \times 1350$, historical review artifact). Displays Stock Low-Poly (left) side-by-side with High-Poly Master (right) in neutral studio clay lighting.
+- Individual Views (local generated outputs, not tracked in git):
+  - Front: `output/phenotypes/derived-v1/masters/human-male-v1/review/renders/human_clay_front.png`
+  - Side: `output/phenotypes/derived-v1/masters/human-male-v1/review/renders/human_clay_side.png`
+  - Oblique: `output/phenotypes/derived-v1/masters/human-male-v1/review/renders/human_clay_oblique.png`
+  - Rear: `output/phenotypes/derived-v1/masters/human-male-v1/review/renders/human_clay_rear.png`
 
 ### 5.2 Studio Unlit Silhouette Sheets
-- **Standing Heroic Unlit 2x2 Sheet:** [human_standing_unlit.png](file:///C:/Users/benco/.gemini/antigravity-ide/brain/4adb5468-4771-4ffc-93ea-eda7b809f211/human_standing_unlit.png) ($2400 \times 1350$). Pure binary silhouette masks for quantitative edge inspection.
-- Individual Views:
-  - Front: [human_unlit_front.png](file:///d:/srwt/codex/derived-phenotypes/output/phenotypes/derived-v1/masters/human-male-v1/review/renders/human_unlit_front.png)
-  - Side: [human_unlit_side.png](file:///d:/srwt/codex/derived-phenotypes/output/phenotypes/derived-v1/masters/human-male-v1/review/renders/human_unlit_side.png)
-  - Oblique: [human_unlit_oblique.png](file:///d:/srwt/codex/derived-phenotypes/output/phenotypes/derived-v1/masters/human-male-v1/review/renders/human_unlit_oblique.png)
-  - Rear: [human_unlit_rear.png](file:///d:/srwt/codex/derived-phenotypes/output/phenotypes/derived-v1/masters/human-male-v1/review/renders/human_unlit_rear.png)
+- **Standing Heroic Unlit 2x2 Sheet:** `human_standing_unlit.png` ($2400 \times 1350$, historical review artifact). Pure binary silhouette masks for quantitative edge inspection.
+- Individual Views (local generated outputs, not tracked in git):
+  - Front: `output/phenotypes/derived-v1/masters/human-male-v1/review/renders/human_unlit_front.png`
+  - Side: `output/phenotypes/derived-v1/masters/human-male-v1/review/renders/human_unlit_side.png`
+  - Oblique: `output/phenotypes/derived-v1/masters/human-male-v1/review/renders/human_unlit_oblique.png`
+  - Rear: `output/phenotypes/derived-v1/masters/human-male-v1/review/renders/human_unlit_rear.png`
 
 ### 5.3 Formal 3-Way Silhouette Comparison Sheets (Gate 7)
 Each sheet features 4 columns on a calibrated metric height ruler ($Z = 0.00\text{ m}$ to $2.60\text{ m}$):
@@ -189,12 +197,13 @@ Each sheet features 4 columns on a calibrated metric height ruler ($Z = 0.00\tex
 3. **Canonical Shadowrun Concept Target (Cyan)**
 4. **Color-Coded Overlap Overlay** (Amber = Shared Core, Orange = Master Organic Mass, Dark Teal = Concept Silhouette)
 
-- **Front View (Heroic Stature):** [human_silhouette_3way_comparison_front.png](file:///C:/Users/benco/.gemini/antigravity-ide/brain/4adb5468-4771-4ffc-93ea-eda7b809f211/human_silhouette_3way_comparison_front.png) ($2700 \times 1600$).
-- **Profile / Side View (Depth & Posture):** [human_silhouette_3way_comparison_side.png](file:///C:/Users/benco/.gemini/antigravity-ide/brain/4adb5468-4771-4ffc-93ea-eda7b809f211/human_silhouette_3way_comparison_side.png) ($2700 \times 1600$).
-- **Posterior / Rear View (V-Taper & Traps):** [human_silhouette_3way_comparison_rear.png](file:///C:/Users/benco/.gemini/antigravity-ide/brain/4adb5468-4771-4ffc-93ea-eda7b809f211/human_silhouette_3way_comparison_rear.png) ($2700 \times 1600$).
-- **Proportional Normalized Sheet (1:1 Head Height):** [human_silhouette_proportional_comparison.png](file:///C:/Users/benco/.gemini/antigravity-ide/brain/4adb5468-4771-4ffc-93ea-eda7b809f211/human_silhouette_proportional_comparison.png) ($2700 \times 1600$).
-- **Master 2x2 Turnaround Matrix:** [human_silhouette_master_turnaround.png](file:///C:/Users/benco/.gemini/antigravity-ide/brain/4adb5468-4771-4ffc-93ea-eda7b809f211/human_silhouette_master_turnaround.png) ($3840 \times 2434$).
-- **Master All-Races Metric Lineup:** [all_races_silhouette_comparison.png](file:///C:/Users/benco/.gemini/antigravity-ide/brain/4adb5468-4771-4ffc-93ea-eda7b809f211/all_races_silhouette_comparison.png) ($3840 \times 1600$).
+Historical review artifacts (not tracked in git):
+- **Front View (Heroic Stature):** `human_silhouette_3way_comparison_front.png` ($2700 \times 1600$).
+- **Profile / Side View (Depth & Posture):** `human_silhouette_3way_comparison_side.png` ($2700 \times 1600$).
+- **Posterior / Rear View (V-Taper & Traps):** `human_silhouette_3way_comparison_rear.png` ($2700 \times 1600$).
+- **Proportional Normalized Sheet (1:1 Head Height):** `human_silhouette_proportional_comparison.png` ($2700 \times 1600$).
+- **Master 2x2 Turnaround Matrix:** `human_silhouette_master_turnaround.png` ($3840 \times 2434$).
+- **Master All-Races Metric Lineup:** `all_races_silhouette_comparison.png` ($3840 \times 1600$).
 
 ---
 
@@ -218,5 +227,5 @@ Each sheet features 4 columns on a calibrated metric height ruler ($Z = 0.00\tex
 
 The Human Male master body (`pmh0`) is formally certified as the **Project Baseline Master**:
 - **Baseline Status:** `baseline-master` recorded in `tools/phenotypes/configurations/derived/target-matrix.json`.
-- **Donor Immutability:** Master body files in `output/phenotypes/derived-v1/masters/human-male-v1/` are read-only and locked against modification.
+- **Donor Immutability (historical):** Master body files in `output/phenotypes/derived-v1/masters/human-male-v1/` were read-only for the legacy derived pipeline; active production bodies are governed by `docs/phenomorpher/human-bodies-lock-c8.md` and `docs/phenomorpher/game-ready-assets.json` (`1.11.0`).
 - **Topological Authority:** All derived phenotypes (Dwarf, Elf, Half-Orc, Troll) must preserve the 56 skeleton node locators, 13 joint connector boundaries, and UV mapping schemes established by this baseline.

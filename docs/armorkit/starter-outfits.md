@@ -14,10 +14,15 @@ content of each recipe, so that the parts can be made to fit it.
 
 ## What exists today
 
-* Published parts: Facility Security 6020 on seven slots, its duty belt 6020 and the logo brassard, shoulder
-  1000, on all 20 bodies ([parts-registry.json](parts-registry.json)). It is a guard's outfit at tier 2, not a
-  civilian baseline.
-* No civilian, workwear or corporate part exists. No recipe exists.
+*(Historical snapshot as of 2026-11-24; since then, Street Casual `3010` — outfit, belt, and robe jacket — and
+badge lanyard `neck 2000` have been published in [parts-registry.json](parts-registry.json), along with chest
+prints on chests `3010` and `6020`.)*
+
+* Published parts at drafting time: Facility Security 6020 on seven slots, its duty belt 6020 and the logo brassard,
+  shoulder 1000, on all 20 bodies ([parts-registry.json](parts-registry.json)). It is a guard's outfit at tier 2, not
+  a civilian baseline.
+* No civilian, workwear or corporate part existed at drafting time; Street Casual `3010` and lanyard `2000` are now
+  published, while workwear (`4010`/`4020`), corporate (`5010`), and SR_NWN recipes remain planned.
 * The starter areas are the three exterior pilots of SRN_SPRAWLER (`docs/PILOT-SELECTION.md`, frozen as
   `checkpoints/pilot-v1`): **Hub** (Council Hall / Café Giovanni, downtown Denver), **Middle** (the Happenstance
   working neighbourhood, South Denver) and **Barrens** (Sable / Alameda mixed-use streets, Aurora). Its ledger is
@@ -119,13 +124,13 @@ and the wearer shows the body's own part (user, 2026-11-24).
 | Role | Chest | Bicep | Forearm | Hand | Pelvis, thigh, shin | Foot | Belt | Neck | Shoulder |
 |---|---|---|---|---|---|---|---|---|---|
 | R1 Citizen | 3010 | 3010 | 3010 | 1 | 3010 | 3010 | — | — | — |
-| R1 Citizen, warm day | 3011 | 3011 | 1 | 0 | 3010 | 3010 | — | — | — |
+| R1 Citizen, warm day | 3011 | 3011 | 1 | 1 | 3010 | 3010 | — | — | — |
 | R2 Barrens resident | 3010 or 3011 | same | same | 1 | 3010 or 4010 | 4010 | — | — | — |
-| R3 Street vendor | 4020 | 4020 | 1 | 0 | 3010 | 4010 | 4020 | — | — |
-| R4 Bartender | 4010 | 4010 | 1 | 0 | 4010 | 4010 | 4010 | — | — |
-| R5 Café staff | 4010 | 4010 | 1 | 0 | 5010 | 5010 | 4010 | — | — |
-| R6 Office worker | 5010 | 5010 | 1 | 0 | 5010 | 5010 | — | 2000 | — |
-| R7 Front desk (first slice) | 5010 | 5010 | 1 | 0 | 5010 | 5010 | — | 2000 | — |
+| R3 Street vendor | 4020 | 4020 | 1 | 1 | 3010 | 4010 | 4020 | — | — |
+| R4 Bartender | 4010 | 4010 | 1 | 1 | 4010 | 4010 | 4010 | — | — |
+| R5 Café staff | 4010 | 4010 | 1 | 1 | 5010 | 5010 | 4010 | — | — |
+| R6 Office worker | 5010 | 5010 | 1 | 1 | 5010 | 5010 | — | 2000 | — |
+| R7 Front desk (first slice) | 5010 | 5010 | 1 | 1 | 5010 | 5010 | — | 2000 | — |
 | R8 Guard | 6020 | 6020 | 1 | 6020 | 6020 | 6020 | 6020 | — | 1000 |
 
 Colours tell roles apart where the parts are shared: R2 in faded earth colours against R1's dark base and one
@@ -153,16 +158,16 @@ Thirteen generated models, each with its own brief, references and at most five 
 That is five male outfit models, five female cuts and three accessories; the T-shirt and the vendor torso are generated as whole outfits and only their upper slots are kept (`combine`). Each is then
 carried to the other 18 bodies (`bodies`), gated and published.
 
-Kit work the recipes depend on, none of it built:
+Kit work the recipes depended on (at drafting time on 2026-11-24; items 1, 3, and the first pack split are now
+implemented):
 
-1. **Bare hands in the brief.** A bare slot needs no model, only part 1 in the recipe. The brief's `bare` list
-   takes only `forearm` today (`brief.BARE`), so it has to take `hand` as well, for the bake to make no hand
-   part and to finish the wrist against the body's hand. Three of the four looks have bare hands; Facility
-   Security always had gloves.
+1. **Bare hands in the brief.** A bare slot needs no model, only part 1 in the recipe. *(Done 2026-11-24:
+   `tools/armorkit/brief.py:BARE` now includes all 8 outfit slots, not only `forearm`.)*
 2. **A long sleeve ending at the wrist with no glove.** Street Casual's jacket sleeve meets the body's own hand;
-   the forearm's wrist end has only been built against a glove, so it is checked in the client first.
-3. **A neck-slot piece that is not headgear.** The lanyard is torso-bound and carries the logo badge. The
-   brassard proved the badge on the shoulder; the neck slot has had only the respirator, which is on hold.
+   the forearm's wrist end has only been built against a glove, so it is checked in the client first. *(Street
+   Casual's jacket moved to the skinned robe slot as robe `3010`.)*
+3. **A neck-slot piece that is not headgear.** The lanyard is torso-bound and carries the logo badge. *(Done
+   2026-12-04: `tools/armorkit/lanyard.py` builds torso-bound neck `2000`, published on all 20 bodies.)*
 4. **Pack size.** One full outfit on 20 bodies is about 423 MB in the hak. The three full sets beside
    6020 come to about 1.7 GB, and the two torso-only sets and the accessories take it to about the 2 GB limit
    of a hak (an estimate from 6020's size, not measured). `srn_parts` has to be split before the last of them
@@ -187,7 +192,7 @@ Kit work the recipes depend on, none of it built:
 |---|---|
 | Concepts reconciled with the first-slice roster | Done against a provisional roster; no roster existed. Waits for the user's confirmation |
 | Recipes and part requirements written for each required role | Done here, as proposals |
-| A representative outfit validated in the client | Not done. No civilian part exists; step 2 above |
+| A representative outfit validated in the client | Done: Street Casual `3010` (outfit, belt, and robe jacket) is validated in the client and published (2026-11-27 / 2026-12-03) |
 
 Evidence: the concept sheets are in `SRN_Concept_Art/Metahumans/Clothing` (`10_outfits_streetwear_01.png`,
 `10_outfits_service_01.png`, `10_outfits_workwear_01.png`, `10_outfits_corporate_01.png`,

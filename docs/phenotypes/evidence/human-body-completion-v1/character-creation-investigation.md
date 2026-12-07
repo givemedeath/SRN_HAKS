@@ -57,4 +57,4 @@ Then enter the module with the created character.
   - A female Human Fighter (default skin) and a male Human Fighter were created and entered the game.
   - With their starting outfits removed, both showed the LEAN bodies with cream (undyed) garments.
   - Heads and necks were fine.
-  - Evidence: `gate4-v1/client-session-v2.json`.
+  - Evidence: [`client-session-v2.json`](client-session-v2.json) (`docs/phenotypes/evidence/human-body-completion-v1/client-session-v2.json`).

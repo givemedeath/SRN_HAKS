@@ -1,6 +1,14 @@
 # Human male body material repair: validation and selection
 
-Completed 2026-10-03 in `D:/srwt/codex/f0b3/SRN_HAKS`. The user authorized
+> **Historical record (superseded):** This 2026-10-03 validation record covers
+> the early 6/8-part Human male material repair pilot. It is preserved for
+> lineage and superseded by the completed 14-part Human male body, Human female
+> master, and the `c8` anatomical `neck001` lock
+> ([human-bodies-lock-c8.md](phenomorpher/human-bodies-lock-c8.md), contract
+> `1.6.0`/`1.7.0`, currently `1.11.0`).
+
+Completed 2026-10-03 in `<retired-human-male-worktree>` (archived in
+`human-male-worktree-retirement-2026-10-03-v2`). The user authorized
 material repair and actual game tests on every latest custom Human male part.
 The selected runtime material descendant is **combined-v2**. It restores a
 controlled portion of source AO to recolorable PLT shades and carries source
@@ -30,7 +38,10 @@ resized equipment or comparator/test resources. They are replacement payloads,
 not a finished multi-race phenotype deployment. The six-part HAK is an exact
 subset of the eight-part assembly tested here, not a separately tested new
 assembly. Current feet still have an extra underside lobe and remain
-anatomically unaccepted. Regeneration is stopped. Arms, neck and head are stock.
+anatomically unaccepted (historical 2026-10-03 state: regeneration was stopped
+and arms, neck, and head were stock; since superseded by the completed 14-part
+Human male body and the `c8` anatomical `neck001` lock in
+[human-bodies-lock-c8.md](phenomorpher/human-bodies-lock-c8.md)).
 
 `client-combined-front3-v1/userdir` is the isolated review installation,
 loaded directly with `+TestNewModule srn_pheno_test`. Its camera is unlocked.
@@ -154,7 +165,10 @@ montage uses cleared High Quality captures and labels the rejected trial.
 Evidence index SHA256:
 `ad673aaae0852a753e1d9de1e76f72db1c2d406de71cd5b25d0ab1ecbafe96e4`.
 
-Seven focused regression tests pass. `independent-material-audit-v1.json`
+Seven focused regression tests passed at the time of this record;
+`tools/phenotypes/test_body_material_repair.py` now defines 9 focused regression
+tests (adding `test_measured_joint_plane_protects_seam_inside_mesh_extrema` and
+`test_missing_operation_flags_fail_before_output_creation`). `independent-material-audit-v1.json`
 (SHA256 `05de00e0462901fb0b36c056a31b74d743d2a54bf2beeaf7c25d2ea3d40c3d0a`)
 independently checks frozen inputs, output limits/pixels, normal/model hashes,
 roughness channel/binding, mirrored maps, actual HAK inventories and empty

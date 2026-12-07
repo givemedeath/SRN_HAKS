@@ -18,7 +18,8 @@ and `pmh0_shinr001` at `rshin_g`.
 
 ## Measure and generate one donor
 
-`prepare_shin_connector_guides.py` measures actual stock shin/foot triangles,
+The historical pilot script `prepare_shin_connector_guides.py` (no longer
+present in `tools/phenotypes/`) measured actual stock shin/foot triangles,
 joint frames, section centres and moving ownership against the accepted
 thighs. `stock-connectors-v1/measurements.json` and its triangle archive retain
 the input hashes and six stock poses. Stock shin extent is

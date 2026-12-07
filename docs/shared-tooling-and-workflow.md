@@ -157,7 +157,10 @@ Large input sets may use `--input-manifest <file>`: a nonempty JSON array of
 individual `path`/`sha256` pins. The launcher verifies each file before dispatch,
 freezes the manifest itself, and registers/verifies every enumerated file after
 execution. This avoids Windows command-line length limits without treating a
-directory as a complete input declaration.
+directory as a complete input declaration. When a job consumes a whole input
+directory, `--input-tree <dir>` freezes every file and the directory's membership
+before and after dispatch; `--provenance <path>` records historical provenance
+references alongside active inputs.
 Mid-run changes invalidate the result even if the subprocess exits successfully;
 the rejected launch still retains its original pins and failure reason. Addon
 source files are registered as consumed inputs. Historical schema1 configurations
@@ -422,10 +425,10 @@ no reference, working, native, client or production approval.
 
 ## Validation results and limits
 
-The extraction manifest in `shared-tool-extraction.json` records reviewed helper
+The extraction manifest in `docs/shared-tool-extraction.json` records reviewed helper
 hashes before changes. Tool, workflow and CI/documentation changes are separate
 commits within one PR. Active source worktrees and historical evidence remain
-unchanged. The validation record in `shared-tool-validation.json` contains the
+unchanged. The validation record in `docs/shared-tool-validation.json` contains the
 executed test results and representative preparation timings.
 
 The benchmark is a synthetic CPU sampler workload, not a production render,

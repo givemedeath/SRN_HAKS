@@ -3,8 +3,8 @@
 ## Verified source and landing
 
 - Source SHA-256: `012841691F5AB20EDAD8F2924DC63CC638C84CB8FD3D6A188F13388905E7742F`
-- 158 resources are accounted for: 142 BMUs in `srn_music`, 15 WAVs in `srn_sound`, and
-  `mdrnmod_barclub.wav` explicitly excluded
+- 158 resources are accounted for from `mdrnee_audio.hak`: 142 BMUs in `srn_music`, 15 WAVs in `srn_sound`, and
+  `mdrnmod_barclub.wav` explicitly excluded *(current state: `srn_sound` now holds 49 WAVs after subsequent imports)*
 - Global tables are generated into `srn_2da` from the pinned NWN:EE 89.8193.37-17 (`r1284`) baseline
 - The manifest records one differing base collision: `it_materialcloth.wav`
 
@@ -49,8 +49,10 @@ It remains represented in the source manifest as `exclude`, but is absent from `
 The SET files contain no authoritative `TILEnSOUNDj` sections that name or select these resources;
 their stale nonzero `Sounds` counts are among the fields normalized by the repaired SET pipeline.
 The audio is therefore shared modern-setting content, not a dependency unique to one friendly
-tileset. The 24-HAK smoke module includes `srn_music`, `srn_sound`, and `srn_2da`, making the
-registered tracks and loops available to areas from all 18 friendly tilesets.
+tileset. The initial 24-HAK smoke module included `srn_music`, `srn_sound`, and `srn_2da`, making the
+registered tracks and loops available to areas from all 18 friendly tilesets at import time. *(Current state:
+`hakbuilder.json` now registers 37 HAKs; `srn_t_srt04` was retired in PR #118, and `srn_t_srx01`, `srn_t_srx02`,
+`srn_t_sxc01`, and `srn_t_sxs01` have been added.)*
 
 Existing modules that used the monolithic source table must map ambient IDs 201→204, 202→205,
 204→207, 205→208, and 206→209. Source ID 203 has no replacement because its WAV was excluded.

@@ -1,5 +1,7 @@
 # Purpose-built phenotype production contract
 
+> **Superseded for shipped bodies:** The purpose-built single-part workflow below is preserved as historical method documentation. Shipped runtime bodies across all five races and both sexes (`p{m|f}{d|e|g|h|o}{0|2}`) are now governed by the PhenoMorpher contract ([`docs/phenomorpher/game-ready-assets.json`](phenomorpher/game-ready-assets.json), currently `1.11.0`; see [`docs/phenotypes/human-assets-superseded.md`](phenotypes/human-assets-superseded.md)).
+
 Use individual purpose-built parts to build a coherent body, replacing actual
 stock parts one at a time. The [current runbook](phenotype-purpose-built-current-runbook.md)
 identifies the accepted neighbours and selected inputs. The
@@ -230,16 +232,19 @@ target/table inventory; a finished local part is not whole-body deployment.
 
 Measure each target against the stock Human height basis and explicitly record
 its race slot, physique, part family and deliberate rig policy. Troll replaces
-the default Gnome race slot as requested; that branch still requires validated
-race/appearance/phenotype mappings and target-specific assembled motion checks.
-Do not reuse Human resize profiles or old whole-body assets as racial inputs.
+the default Gnome race slot as requested. *(Historical status note: when this
+contract was authored, Troll and the remaining race/gender/body-type builds
+were future phases; `srn_body` and
+[`docs/phenomorpher/game-ready-assets.json`](phenomorpher/game-ready-assets.json)
+(`1.11.0`) now ship validated Dwarf, Elf, Human, Orc, and Troll bodies
+(`p{m|f}{d|e|g|h|o}{0|2}`).)* Do not reuse Human resize profiles or old
+whole-body assets as racial inputs.
 
 Targets needing NWNArmory profiles derive them from their accepted cumulative
 assembly and actual equipment groups. Bind calibration, body/equipment/tool
 hashes, mapped anatomical regions and profile parameters; validate worn items
 through native motion and palette tests. A body revision reopens affected
-profile checks. Those profiles and remaining race/gender/body-type production
-are future phases, not claims made by this Human part contract.
+profile checks. Those profiles are not claims made by this Human part contract.
 
 The older production schema, Human example and validator are preserved in the
 [dated design-template archive](history/phenotype-production-2026-10-03-023336-utc/README.md).

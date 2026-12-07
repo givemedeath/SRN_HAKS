@@ -103,6 +103,9 @@ The maintained measurement, conservative fitting and static clothing-transfer in
 
 ### Subdirectories
 - [comfy_nodes](./comfy_nodes/README.md) - Custom node packages and extensions for ComfyUI supporting the SRN phenotype generation pipeline.
+- `configurations/` - Versioned JSON part-generation and derived-phenotype configurations (`derived/`, `purpose-built-human-*.json`).
+- `fixtures/` - Client fixture definitions and scripts (e.g. `shared-female-transitions/`).
+- `references/` - Tracked concept and fixture reference assets (`concepts/`, `fixtures/`).
 
 ### Core Modules and CLI Symbols
 - **Rigging & Retargeting**:
@@ -127,9 +130,16 @@ The maintained measurement, conservative fitting and static clothing-transfer in
   - `freeze_part_references.py`: Records reference images, prompts, ancestry hashes, and verified donor copies.
   - `bake_body_materials.py` / `bake_target_skin_lighting.py`: Headless material baking and skin ambient occlusion passes.
   - `native_compile.py`: `supermodel_chains()`, `main()` — Compiles ASCII trimesh models into engine-native binary models.
-- **Tooling Runtime & Launchers**:
+- **Derived Race Fixtures & Packaging**:
+  - `build_derived_elf_fixture.py`, `build_derived_orc_fixture.py`, `build_derived_troll_fixture.py`: Build side-by-side derived race comparison test fixtures.
+  - `pack_derived_elf.py`, `pack_derived_orc.py`, `pack_derived_troll.py`: Package derived Elf, Orc, and Troll bodies into verified HAKs and contracts.
+  - `stage_derived_dwarf.py`, `stock_dwarf_control.py`, `stock_body_control.py`, `build_test_module.py`: Stage derived bodies, stock control aliases, and comparison test modules.
+- **Tooling Runtime, Launchers & Core Helpers**:
   - `tool_runtime.py`: `tool()`, `runtime()`, `record_dependencies()` — Resolves runtime dependencies and records input/output execution receipts.
   - `launch_shared_tool.py`: `tree_files()`, `manifest_inputs()`, `helper_snapshots()` — Managed launcher capturing fresh local migration evidence.
+  - `bind_shared_runtimes.py`, `bootstrap_shared_blender_addons.py`, `shared_toolchain.py`: Create immutable local runtime bindings, bootstrap isolated Blender Neverblender addons, and resolve byte-pinned shared tools.
+  - `pipeline.py`, `retarget.py`, `baseline.py`, `target_contract.py`, `target_part_pipeline.py`, `target_part_stage.py`, `target_fixture.py`: Shared measurement/extraction helpers, rig retargeting, NWN baseline inventory, and hash-bound v2 target staging/fixture pipelines (alongside specialized per-part audit, repair, and material scripts in this directory).
+  - PowerShell launchers: `Launch-CompleteBodyClient.ps1`, `Launch-DerivedPhenotypeClient.ps1`, `Launch-TargetBodyClient.ps1`, and `install_orthographic_comfy_node.ps1`.
 
 ## Invariants
 - **Connector Taper Rule (No Shelves)**: Connector transitions must form a continuous sloped gradient between measured starting and ending contours across eligible anatomy; flat shelves, rolled lips, cuff ledges, or secondary shoulder steps are strictly forbidden (`taper_foot_ankle.py`, `taper_generated_waist_back.py`, `AGENTS.md`).
@@ -146,7 +156,7 @@ The maintained measurement, conservative fitting and static clothing-transfer in
 - Invokes local ComfyUI API on `127.0.0.1:8188` to execute Pixal3D multi-view image conditioning workflows (`generate_purpose_built_part.py`).
 - Executes Blender headlessly (`blender -b -P ...`) to perform mesh baking, AO computation, and turnaround rendering (`blender_part_skin_bake.py`, `blender_target_skin_lighting.py`).
 - Spawns NWN:EE client or engine test processes to execute automated preflight visual inspection and animation validation (`preflight_derived_dwarf_client.py`, `run_derived_dwarf_client_test.py`).
-- Writes receipt logs, manifest hashes, diagnostic CSVs, and rendered turnaround comparison sheets to local disk (`tools/phenotypes/evidence/`, `staging/`).
+- Writes receipt logs, manifest hashes, diagnostic CSVs, and rendered turnaround comparison sheets to caller-specified or ignored local output directories outside tracked source trees.
 
 ## Verification
 - Run: `pytest tools/phenotypes`

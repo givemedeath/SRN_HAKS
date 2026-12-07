@@ -28,10 +28,10 @@ its Phase 2 made concrete for the three starter areas. Revisions are appended as
 |---|---|---|
 | The body's bare part is number 1, not 0 | `srn_body` holds `pmh0_<slot>001` models only; `client_fixture.NAKED` dresses a naked actor in part 1 | Part 1. Decision 1 |
 | The numbers fit the registry's rules | `registry.validate` on the published registry plus 3010, 3011 (chest, bicep), 4020 (chest, belt), 5010 | Accepted. A variant may exist in only some slots |
-| A brief can leave the hands bare | `brief.validate` with `"bare": ["forearm", "hand"]` | **Refused.** `brief.BARE` holds `forearm` only: step A1 |
+| A brief can leave the hands bare | `brief.validate` with `"bare": ["forearm", "hand"]` | **Refused at planning time** (`brief.BARE` held `forearm` only): resolved in step A1; `brief.BARE` now holds all 8 outfit slots |
 | Parts of several bakes can be kept as one outfit | `bake.combine` | Yes, when every source was baked for the same `bare` and `skin` slots |
 | A belt piece is fitted per body over a worn outfit | `accessory fit` (belt 6020, all 20 bodies) | Yes |
-| A torso-bound neck piece can be fitted | `accessory.py`, `headgear` | **No.** Only head-bound neck pieces are fitted: step D2 |
+| A torso-bound neck piece can be fitted | `accessory.py`, `headgear` | **No at planning time** (only head-bound neck pieces were fitted): resolved in step D4 (`tools/armorkit/lanyard.py` builds torso-bound neck `2000`) |
 | A logo badge works inside a tinted part | The published brassard, shoulder 1000 | Yes, through the shared material and a shader value |
 | The generation work folder and attempt ledger | `.tools/armorkit/corpsec-pilot/trial-ledger.json` in the primary checkout | Present; cap of five per model |
 | Pack size | `srn_parts/` is 164 MB on disk for 6020; plan.md gives about 423 MB in the hak | The 2 GB estimate is arithmetic from that, not measured: step F |
@@ -133,8 +133,9 @@ pack are one belt piece (`accessory prepare`, `accessory fit`), drawn in three-q
 
 1. Measure the built `srn_parts` hak after each publication. Split it into several haks before it passes
    1.5 GB.
-2. [sr-nwn-instructions.md](sr-nwn-instructions.md) gains the recipes above, the part 1 rule and the print's
-   value. SR_NWN must list any new hak.
+2. [sr-nwn-instructions.md](sr-nwn-instructions.md) gains the part 1 bare-slot rule, the print's value, and
+   the published Street Casual `3010` parts (done; recipes for still-unpublished sets `4020` and `5010` remain
+   above until those sets publish). SR_NWN must list any new hak (`srn_robe`).
 
 ## Validation
 
@@ -603,8 +604,9 @@ robe 3010 for a citizen in a jacket, none without.
 Step B for the base outfit is as before. The jacket is a track of its own, **step J**, started once the base
 outfit has been seen on the Human male in the client:
 
-1. **Brief and reference for a piece worn on the robe slot.** `brief.ACCESSORIES` takes belt, shoulder and
-   neck; a robe piece is added. Drawn alone, in an A-pose, front view.
+1. **Brief and reference for a piece worn on the robe slot.** `brief.ACCESSORIES` previously took belt, shoulder
+   and neck; `robe` is now included (`('belt', 'shoulder', 'neck', 'robe')` in `tools/armorkit/brief.py`). Drawn
+   alone, in an A-pose, front view.
 2. **Fit and weights.** `tools/robes` has the pieces from the Meshy workwear trial (fit to the body, weight
    transfer, an A-pose rest skeleton, a deformation review over the stock clips, a skinned ASCII model).
    Weights are transferred in the A-pose, never the arms-down bind pose. Which of it Armorkit calls and which
@@ -730,7 +732,8 @@ approved as drawn (user). They are in `tools/armorkit/prints/`, and `prints.py` 
 eight cells: 0 clear, 1 troll-pride, 2 barrens, 3 jack-in, 4-7 clear. Dark prints vanish on dark shirts, and Jack
 In fades on light ones. Next: D3, the `street-tee-male` and `-female` briefs.
 2026-12-04, D3 changed (user): no T-shirt briefs; every print usable on every chest part. `prints.place` lays a
-square badge on the front of a published chest, `prints.run` compiles it back in as the model's last node with
+square badge on the front of a published chest, `prints.run` (`armorkit chest-print`, which also accepts `--recentre`
+via `tools/armorkit/recentre.py` to recenter an off-axis chest mesh before placement) compiles it back in as the model's last node with
 the chest's every triangle unchanged, and `publish.reprint` (`prints` command) republished all 40 chests (3010 and
 6020 on 20 bodies) with the print's files. On the vest over a bust the first placement hung over the shirt above
 the vest; the fit now goes lower and smaller until it stands within 1 cm of the chest where a print shows (male

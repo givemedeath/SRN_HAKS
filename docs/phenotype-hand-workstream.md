@@ -1,4 +1,7 @@
-# Purpose-built muscular Human male hands
+# Purpose-built muscular Human male hands (HISTORICAL — SUPERSEDED)
+
+> [!NOTE]
+> **SUPERSEDED (2026-10-08 / 2026-11-26 / 2026-12-04)**: This 2026-10-03 Human male v1 hand workstream record and its `phenotype-human-male-delivery.md` pointers are preserved historical records. Human male v1 was superseded by Human male v2 (PR #42, 2026-10-08), the `c6`/`c7`/`c8` Human body locks ([human-bodies-lock-c8.md](phenomorpher/human-bodies-lock-c8.md), contract `1.6.0`), and the current PhenoMorpher contract ([game-ready-assets.json](phenomorpher/game-ready-assets.json), `1.11.0`; see [human-assets-superseded.md](phenotypes/human-assets-superseded.md)).
 
 Updated 2026-10-03. The completed full-body deliverable supersedes the older stop-after-feet
 restriction and authorizes this hand workstream. The latest user direction
@@ -16,11 +19,11 @@ up soon, they don't need to be perfect," ends further cosmetic source trials.
 Keep the current five-digit silhouette, curled grip and selected fitting.
 The coordinator completed cumulative packaging, offline review and three actual
 client runs with this pair. Both full-body animation sheets are complete.
-See [the final delivery](phenotype-human-male-delivery.md). The hand worker itself
+See [the final delivery](phenotype-human-male-delivery.md) (historical v1 delivery; superseded by Human male v2 in PR #42 and the `c8` Human body lock). The hand worker itself
 performed no client operations; no further hand trial is required.
 
 All pilot paths in this record are beneath
-`D:/srwt/codex/f0b3/SRN_HAKS/output/phenotypes/purposebuilt-hand-pilot-v1`.
+`<worktree-f0b3>/output/phenotypes/purposebuilt-hand-pilot-v1` (retired worktree, archived in `human-male-worktree-retirement-2026-10-03-v2`).
 The current pair is:
 
 | Native replacement | Selected geometry | SHA256 |
@@ -330,7 +333,7 @@ topologies before any fitting. No hand pair is selected yet.
 
 The coordinator subsequently copied 87 current-reference and ancestry files
 byte-for-byte to
-`D:/source/repos/SRN_HAKS/.tools/reference_images/human-male-muscular-purposebuilt-hand-v6`.
+`<tools-root>/reference_images/human-male-muscular-purposebuilt-hand-v6`.
 `reference-copy-v6.json` reports a passing exact-copy audit. The second trial
 was submitted exactly once as `d6d729af-2cd1-4fe7-b223-71d01fcbc7f3` in
 `comfy-v6`; check its actual `generation.json` and service history before
@@ -470,7 +473,7 @@ installed implementations and six references are checked again. The builder
 does not submit. Root can prepare with the bundled Python:
 
 ```powershell
-& 'C:/Users/benco/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/python.exe' `
+& '<workspace-python>' `
   output/phenotypes/purposebuilt-hand-pilot-v1/prepare-clean-hand-retexture-v1.py instantiate `
   --source-contract output/phenotypes/purposebuilt-hand-pilot-v1/source-contract.json `
   --output output/phenotypes/purposebuilt-hand-pilot-v1/clean-retexture-prepared-v1
@@ -728,5 +731,6 @@ above. Cumulative offline assembly, package proof and actual client palette,
 lighting, continuous motion, representative equipment, stability and sampled
 performance checks are complete. The selected hand pair was present in all
 three actual full-body runs. See [the final delivery](phenotype-human-male-delivery.md)
+(historical v1 delivery; superseded by Human male v2 in PR #42 and [human-bodies-lock-c8.md](phenomorpher/human-bodies-lock-c8.md))
 and [client validation](phenotype-full-body-client-validation.md) for exact
 evidence and practical limits. No further cosmetic hand iteration remains.

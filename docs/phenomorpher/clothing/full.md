@@ -2,7 +2,9 @@
 
 After the user approved the pilot client sheets (2026-10-16), every stock Human armour part with geometry was
 converted onto the 16 non-Human bodies and published as `srn_armor`. Contract:
-[`srn-armor-assets.json`](srn-armor-assets.json) `d82aa6cd…` (per-resource source, conversion and compile pins).
+[`srn-armor-assets.json`](srn-armor-assets.json) `773eefaf8adf…` (re-published in Release 1.3.0 against
+`bodyContractSHA256` `aa78f15d2e5c…`, superseding the initial 1.1.0 publication `d82aa6cd…`; per-resource
+source, conversion and compile pins).
 This records evidence only and creates no asset approval beyond the user's request to publish.
 
 ## Coverage
@@ -13,7 +15,9 @@ This records evidence only and creates no asset approval beyond the user's reque
 | `pmh0` | `pmd0 pme0 pmo0 pmg0` | 387 | 1,548 |
 | `pmh2` | `pmd2 pme2 pmo2 pmg2` | 370 | 1,480 |
 
-6,180 models (764 danglymesh), 48 MB; `srn_armor.hak` `3b635e1f…` (36,841,976 bytes). Style sets:
+6,180 models (764 danglymesh), totaling 37,562,512 bytes (37.56 MB, compiled with Neverblender
+`nativeCompilerSHA256` `d2c6aaf4…`; the initial client-compiled 1.1.0 batch was 48 MB,
+`srn_armor.hak` `3b635e1f…`, 36,841,976 bytes). Style sets:
 `full-set-<source>.json`. Stock is kept for:
 * robes, cloaks, heads and the bare style-001 parts that `srn_body` overrides (out of scope);
 * the geometry-free foot styles `footl015/016` and `footr013/014`, which are empty on the targets too;

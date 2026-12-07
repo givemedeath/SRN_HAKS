@@ -1,8 +1,17 @@
 # Pilot set: corporate security
 
+> **Historical pilot brief (written 2026-11-10).** The Phase 1 tooling (`repose.py`, `bake.py`, `texture.py`,
+> `refit.py`, `bodies.py`, `accessory.py`, `brassard.py`, `logo.py`, `publish.py`, and related modules) is now
+> implemented. From this pilot set, Facility Security `6020`, duty belt `6020` (not `6010`), and logo brassard
+> `1000` are published in `docs/armorkit/parts-registry.json` and `srn_parts/`; Patrol `6010` and Site Guard `6030`
+> were not published. `neck 1000` was taken by the on-hold respirator (`tools/armorkit/briefs/respirator-fullface.json`)
+> rather than a balaclava, and the only published neck part is badge lanyard `2000`. Eleven corporation logos
+> (including all five corporations below) are committed in `tools/armorkit/logos/` and compiled into
+> `srn_parts/srn_logos.tga`. The text below is preserved as the Phase 1 design and iteration record.
+
 Phase 1 of the [armorkit plan](plan.md). This is the brief (pipeline step 1) for the pilot and the order the
-work is taken in. Written 2026-11-10 when Phase 1 started. Of the tooling the splitter and the export step exist
-(`tools/armorkit/split.py`, `export.py`); no model is generated or built yet. The concept is the
+work is taken in. Written 2026-11-10 when Phase 1 started (at that time only `tools/armorkit/split.py` and
+`export.py` existed and no model was built yet). The concept is the
 "Corporate Security: Facility & Patrol Uniforms" sheet in the SRN concept art folder. Choices marked
 *proposed* were made while drafting and are open to the user's correction.
 
@@ -151,8 +160,9 @@ sleeve's closed inner side shows under a lifted arm as a flat face; and the fan 
 a dark wedge. The accent and
 hardware uses in the table need materials of their own in a reference (two of a kind) and are not built.
 
-Each corporation is a palette over these channels plus one cell of the logo strip. The five logos are not in
-the repository; the logo art has to be supplied or made before the brassard is reviewed in the client.
+Each corporation is a palette over these channels plus one cell of the logo strip. *(Historical note: at drafting
+time the five logos were not yet in the repository; 11 logos including all five corporations are now in
+`tools/armorkit/logos/` and compiled into `srn_parts/srn_logos.tga` via `tools/armorkit/logo.py`.)*
 
 ## Models to generate
 
@@ -178,8 +188,9 @@ the client, as the plan requires.
 2. References for the Human male Site Guard outfit: garment only, headless, rest stance, a clay image for
    geometry and a colour image for appearance. User review.
 3. Split and fit tooling written against the seam contract. It takes the Xenomech kit's method, not its code
-   or its recipe per outfit, and uses tint textures in place of the kit's tint shaders. The splitter and
-   the export of parts as compiled models are built; reading a source, fitting and materials are not.
+   or its recipe per outfit, and uses tint textures in place of the kit's tint shaders. *(At drafting time only
+   `split.py` and `export.py` existed; reading a source, fitting, materials, refit, bodies, accessories, logos,
+   and publication are now implemented in `tools/armorkit/`.)*
 4. Generate, split, fit, write materials, compile. Offline gates.
 5. Human male Site Guard outfit in the client: standing, idle and motion. User review.
 6. The remaining male models, then the female chest cuts. User review.

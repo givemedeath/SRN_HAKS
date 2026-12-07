@@ -1,5 +1,7 @@
 # MDRNEE deferred-content and edge-review map
 
+> **Current-state note (historical import triage):** This map reflects the initial `mdrnee_tile.hak` quarantine snapshot (`mdrnee_tile-manifest.json`). Since it was written, `srn_placeable` has landed as an active pack in `hakbuilder.json` (now holding all 56 `cq*.pwk` walkmeshes and `shp_ceilg01.mdl`–`shp_ceilg05.mdl`), and `srt04` / `srn_t_srt04` ("D20 Shadowrun Exterior", listed in five cross-tileset owner rows below) was retired and removed in PR #118.
+
 This document turns the current 1,462-resource quarantine and the source archive's 48 missing
 edge-model identities into decision-sized work. Counts come from `mdrnee_tile-manifest.json`.
 
@@ -19,8 +21,8 @@ edge-model identities into decision-sized work. Counts come from `mdrnee_tile-ma
 |---|---:|---|---|
 | Deliberately excluded texture overrides | 4 | `black.dds/.tga` (shared by tjsb0, vac01, vmp01) and `tin01_bed02.dds/.tga` (shp02) | Keep quarantined unless visual comparison proves the source override is required |
 | Unproven textures | 1,382 | 727 TGA, 652 DDS, 3 TXI; large families include minimap-like `mi*` assets, ships, windows, concrete, hospital, sidewalk, and arcology | Keep by family; promote only with a model, palette, placeable, or visual consumer |
-| Placeable walkmeshes | 56 | `cq*.pwk` only | Find matching placeable MDL/templates first; then create `srn_placeable` |
-| Unproven models | 9 | six curtain models, two ship ceilings, and `c_decap_npc` | Split into placeable/tile and character investigations |
+| Placeable walkmeshes | 56 | `cq*.pwk` only | *(Superseded: `srn_placeable` is now active and holds all 56 `cq*.pwk` files.)* Originally: find matching placeable MDL/templates first; then create `srn_placeable` |
+| Unproven models | 9 | six curtain models, two ship ceilings, and `c_decap_npc` | Split into placeable/tile and character investigations *(ship ceilings `shp_ceilg01.mdl`–`05.mdl` are now landed in `srn_placeable`)* |
 | Unused tile walkmeshes | 8 | `dgw01_34_01`, `tid01_d0[8-10]`, `enginec`, and three `mod01_o01*` WOKs | Pair with matching MDLs and a SET/group reference before promotion |
 | Effects | 2 | `asteriods.mdl`, `fx_flame01.mdl` | Future `srn_fx` after a consumer is identified |
 | Source global table | 1 | legacy `doortypes.2da` | The source table remains quarantined; the generated EE-baseline merge is active in `srn_2da` |

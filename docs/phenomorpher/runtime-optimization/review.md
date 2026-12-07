@@ -99,7 +99,7 @@ terminal contact and source-calibrated clearance gate passes (self and against t
 | F3 | Soles in `walk` +8–12 mm deeper than the scaled Human female (Dwarf 11–12, Troll 9, Orc 8); `pause2` +5–6 mm (Troll, Orc) and `nwkickl` +5 mm (Dwarf, Troll). | Dwarf, Orc, Troll F | inspect in client |
 | F4 | Shin–foot seam opens 0.2–0.6 mm beyond the scaled donor in `walk`, `run` and kicks. | Elf M | inspect in client |
 | F5 | Fit neck meshes have different topology from the Human Fit neck, so they drop out of the donor-relative connector comparison. Neck–chest and neck–head are not in the connector link set at all. | Elf, Orc, Troll Fit | adjust in tooling |
-| F6 | Penetration is unavailable for every connector of the female bodies: the opposing terminal bands are open, not closed manifolds. Clearance and coverage are still measured. | all F | adjust in tooling |
+| F6 | Penetration was reported unavailable under v15 for female connectors (originally attributed to open terminal bands; **corrected in Phase 9**: `engine/check_connector_surfaces_v16.py` and [phase9.md](phase9.md#correction-to-f6-reviewmd) showed female parts have no open rims — their pelvis and feet have non-manifold submesh seams whose directed edges still cancel, so only links opposite a pelvis or foot were unavailable under v15, and v16 measures them). Clearance and coverage are still measured. | all F | adjust in tooling |
 | F7 | Donor-relative seam residuals up to 76 mm (Troll M chest–bicep; up to 54 mm for Dwarf hips and shoulders). They quantify the approved proportion changes against the scaled Human donor, not a defect; static gates pass. | non-Human | none (informational) |
 
 Absolute reference: with the stock `a_fa`/`a_ba` clips, the client-approved Human bodies already dip
@@ -111,7 +111,7 @@ release.
 ### Known gaps
 
 * No neck–chest or neck–head connector check (F5).
-* No solid penetration measure for open meshes (F6).
+* No solid penetration measure under v15 for non-manifold submesh seams (F6; resolved in `check_connector_surfaces_v16.py`, see [phase9.md](phase9.md#correction-to-f6-reviewmd)).
 * The 1.0.0 static checks ran on two bodies, not 20; the byte-identical body parts make the rest
   identical by construction.
 * The motion baseline is the scaled Human donor, a heuristic; it is not the stock race model.

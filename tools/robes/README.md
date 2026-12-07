@@ -56,8 +56,7 @@ The `tools/robes` component provides an automated pipeline for generating, inspe
 - `[extract_stock_robes.py:COMPILER_SHA256]`: Pinned hash for the `mdlcomp` compiler binary.
 - `[extract_stock_robes.py:BODY_PARTS]`: Canonical list of 19 phenotype body parts.
 - `[extract_stock_robes.py:TABLES]`: Required 2DA tables and color palette TGAs.
-- `[finalize_robe_migration.py:finalize]`: Verifies smoke launch receipts, tool versions, and frozen helpers to produce migration receipts.
-- `[finalize_robe_migration.py:main]`: CLI driver for migration finalization (`--toolchain`, `--verification-dir`, `--output`).
+- `[finalize_robe_migration.py:finalize]`: Verifies smoke launch receipts, tool versions, and frozen helpers to produce migration receipts; CLI parsing (`--toolchain`, `--verification-dir`, `--output`) runs directly under `if __name__ == "__main__":` (no `main()` function).
 - `[fit_math.py:smoothstep]`: Hermite interpolation polynomial between low and high bounds.
 - `[fit_math.py:rotate_front]`: Reorients vertex coordinates between coordinate front conventions (`-Y` to `+Y`).
 - `[fit_math.py:stock_targets]`: Extracts geometric target landmarks from stock phenotype body assemblies.
@@ -242,6 +241,9 @@ The `tools/robes` component provides an automated pipeline for generating, inspe
 - `[blender_roundtrip.py:main]`, `[inspect_source.py:main]`, `[repair_source.py:main]`, `[fit_outfit.py:main]`, `[transfer_weights.py:main]`, `[reduce_runtime.py:main]`, `[render_review.py:main]`: Execute headless Blender (`bpy`) sessions; import/export GLTF/GLB models; write `.npz` arrays, `.npy` masks, and PNG review renders.
 - `[Launch-RobeTrialClient.ps1:main-flow]`: Launches external interactive NWN client process (`nwmain.exe`), blocks until exit, and records process launch receipts.
 - `[package_trial.py:main]`: Copies validated HAK, MOD, UTI, and 2DA files into destination package directories; generates package `manifest.json` and `README.md`.
+
+## Subdirectories
+- `configurations/`: 32 JSON configuration files for robe generation, fitting, material preparation, fixture builds, and trial packaging.
 
 ## Verification
 - Run: `pytest tools/robes`

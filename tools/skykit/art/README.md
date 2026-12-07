@@ -1,6 +1,6 @@
 # Sky panorama sources
 
-`profiles.PANORAMAS` names every picture a build reads; each has its prompt beside it.
+`profiles.PANORAMAS` names every picture a build reads; most have their prompt beside them, except `peaks/join_bc.png` and `peaks/join_ca.png` which use the shared `join.qwen-prompt.txt` (only `join_ab.qwen-prompt.txt` sits beside its image in `peaks/`).
 
 - `denver/`: `view_w.png` (Codex CLI image generation from the user's concept, `view_w.prompt.txt`), four extensions
   `ext_<n>.png` and the closing join `join_close.png`, each redrawn by the local Qwen-Image 2.1 profile from its

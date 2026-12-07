@@ -1,5 +1,15 @@
 # Complete Human male client validation
 
+> **Historical record (superseded):** This 2026-10-03 validation record covers
+> the v1 14-part / 72-resource Human male body (`pmh0`, stock neck, bundled
+> textures in `srn_body`). It has been superseded by the `c8` / contract `1.7.0`
+> (currently `1.11.0`) split-pack layout (`srn_body/` with 678 files across 20
+> bodies including anatomical `neck001`, and `srn_body_tex/` for
+> `.mtr`/`n.tga`/`r.tga`; see
+> [human-bodies-lock-c8.md](phenomorpher/human-bodies-lock-c8.md),
+> [race-necks-c8.md](phenomorpher/race-necks-c8.md), and
+> [human-assets-superseded.md](phenotypes/human-assets-superseded.md)).
+
 Updated 2026-10-03. The latest user direction authorizes automated NWN:EE tests
 after the complete body is ready and requires a full-body animation reference
 sheet. The practical hand work is closed; finish validation and delivery without
@@ -11,11 +21,13 @@ actual client work, superseding its earlier pending/unexecuted-only description.
 
 ## Readiness and package identity
 
-The final body contains fourteen custom style001 Human male parts: chest, pelvis,
-and both upper arms, forearms, gripping hands, thighs, shins and feet. Its actual
-body-only inventory must contain exactly 72 declared resources: five per part
-plus the accepted pelvis fixed-underwear material and texture. Stock neck and
-provisional head remain installed references. Preserve the 32 accepted-six
+The historical v1 body documented here contained fourteen custom style001 Human
+male parts: chest, pelvis, and both upper arms, forearms, gripping hands,
+thighs, shins and feet. Its v1 body-only inventory contained exactly 72 declared
+resources: five per part plus the accepted pelvis fixed-underwear material and
+texture, with stock neck and provisional head as installed references. (In
+current `main`, `srn_body/` and `srn_body_tex/` ship the `c8` / contract `1.7.0`
+split-pack layout with anatomical `neck001` across all 20 bodies.) Preserve the 32 accepted-six
 resource bytes, original male rig/controllers, measured 1.9339157 m bind height
 and Human equipment identity sizing. Bare shoulder/belt styles remain 0; optional
 stock equipment shoulders are separate coverage cases.
@@ -60,20 +72,34 @@ bank or complete compiler/material ancestry. The
 is byte-exact historical evidence, not a runnable launcher in that evidence
 folder. Even its `-NoLaunch` mode needs the external files listed below.
 
-To use the accepted body in a new checkout, build and verify the published pack:
+To build the current split body packs in a fresh checkout, run
+`pwsh ./tools/Build-Haks.ps1 -Pack srn_body,srn_body_tex` and verify against the
+PhenoMorpher contract (`docs/phenomorpher/game-ready-assets.json`, `1.11.0`).
 
-```powershell
-$taskPython = '<absolute path to your bundled workspace Python executable>'
-pwsh ./tools/Build-Haks.ps1 -Pack srn_body
-& $taskPython ./tools/phenotypes/verify_published_body.py --hak ./output/srn_body.hak
-```
+> **Historical v1/v2 command note:** The original v1 verification command below
+> (`tools/phenotypes/verify_published_body.py --hak ./output/srn_body.hak`) no
+> longer passes against current `main` because `verify_published_body.py`
+> defaults `--manifest` to `docs/phenotypes/human-male-v2-assets.json` (70
+> resources in `srn_body`), whereas `srn_body/` now contains 678 files across 20
+> bodies (31 `pmh0` files), with all 42 `.mtr`/`n.tga`/`r.tga` manifest entries
+> moved to `srn_body_tex/` and all 28 `.mdl`/`.plt` entries updated in
+> `c6`/`c7`/`c8`:
+>
+> ```powershell
+> $taskPython = '<absolute path to your bundled workspace Python executable>'
+> pwsh ./tools/Build-Haks.ps1 -Pack srn_body
+> & $taskPython ./tools/phenotypes/verify_published_body.py --hak ./output/srn_body.hak
+> ```
 
-Install that HAK into your NWN:EE user directory's `hak` folder and attach
-`srn_body` to a separate test module in the Toolset's module properties/custom
-content. Use a Human male with stock normal phenotype (0), bare flesh part style
-001, stock neck/head and no worn armor for the initial body inspection. Test
-stock equipment separately. The pack replaces those fourteen Human part models;
-it contains no module, comparator aliases or animation overrides. A module made
+Install the built HAKs into your NWN:EE user directory's `hak` folder and attach
+`srn_body` (and `srn_body_tex`) to a separate test module in the Toolset's
+module properties/custom content. In the historical v1 inspection, a Human male
+with stock normal phenotype (0), bare flesh part style 001, stock neck/head and
+no worn armor was used for the initial body inspection, with stock equipment
+tested separately; the v1 pack replaced those fourteen Human part models and
+contained no module, comparator aliases or animation overrides. (Current `c8`
+packs ship 20 bodies with anatomical `neck001` across `srn_body/` and
+`srn_body_tex/`.) A module made
 this way is a new test fixture, not a replay of the three archived runs. Record
 its actual package hashes and new observations using the checks below.
 
@@ -163,7 +189,9 @@ Each fresh launch records PID/time, userdir, working directory, actual HAK/MOD,
 client, fixture receipt, preflight and launcher SHA256 values. Preflight separately
 records body resource hashes and its executed code hash. Pin settings/quality and
 captured logs too. The historical tested launcher SHA256 was
-`8c799f026ca3792f4a34c0559fe35c8c1ff1eb0b2c543908080a2f8ea4282842`;
+`8c799f026ca3792f4a34c0559fe35c8c1ff1eb0b2c543908080a2f8ea4282842` (current
+`tools/phenotypes/Launch-CompleteBodyClient.ps1` SHA256:
+`00ad0a3771628a12feb09f2c61f5bc1b4c5c61f683e2ae1a6cc14f2b44bfbd0d`);
 each launch pins its exact executed preflight and package receipts.
 
 Captures are in goal `client-evidence-v1/run-40868`, `run-26740` and `run-48948`. The fixture's

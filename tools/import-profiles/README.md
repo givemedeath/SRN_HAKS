@@ -5,8 +5,9 @@ run without one, but `Repair` and `Apply` always require a reviewed profile.
 
 Required fields for schema version 1:
 
+- `schemaVersion` declares the profile schema version (`1`), present in all HAK and TLK profiles.
 - `name`, `reportStem`, `expectedSha256`, and `expectedResourceCount` identify the import.
-- `promotedTilesets` and `packNames` select clean SET files and their candidate landing packs.
+- `promotedTilesets`, `preserveRawSets`, and `packNames` select clean SET files, optional raw SET files to keep unmodified, and their candidate landing packs.
 - `paletteFiles` and `lightmapPrefixes` declare indirect resources that cannot be inferred reliably
   from ASCII model bitmap directives.
 - `resourcePrefixes` assigns otherwise unreferenced legacy variants and indirect filename families
@@ -40,6 +41,7 @@ Required fields for schema version 1:
   original name and bytes remain in quarantine. Analyze records both names and rejects duplicate
   target identities.
 - `registerPacks` lists the packs that `Apply` adds to `hakbuilder.json`.
+- `promoteRecommendedPacks` lists additional recommended component packs (such as `srn_door`, `srn_skybox` in `mdrnee_tile.json`) promoted alongside tileset packs.
 - `expectedOverrides` declares reviewed cross-HAK duplicate identities and their complete provider
   lists. Apply merges these into `hakbuilder.json` and refuses a conflicting prior declaration.
 - `reportNotes` contains archive-specific findings included in the generated report.
@@ -48,7 +50,7 @@ Every pack name must follow the repository's lowercase `srn_*` convention and re
 characters. `OutputRelativePath` is never stored in a profile: callers choose a contained workspace
 beneath `.quarantine/` for every run.
 
-A schema-version-1 TLK import profile for `tools/Import-Tlk.ps1` uses `name`, `reportStem`,
+A schema-version-1 TLK import profile for `tools/Import-Tlk.ps1` uses `schemaVersion`, `name`, `reportStem`,
 `expectedSha256`, and `entries`. Each entry declares a stable `key`, `owner`, and either a
 pinned `sourceId` plus `expectedText`, or explicit synthesized `text` with a documented
 `reason`. Exact normalized payloads are deduplicated against active canonical entries, with the

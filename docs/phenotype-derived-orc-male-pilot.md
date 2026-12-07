@@ -1,10 +1,16 @@
 # Derived Orc Male (Fit) Pilot Validation Report
 
+> **Historical record (superseded):** This 2026-10-05 pilot report documents the
+> legacy `tools/phenotypes` Wendland RBF derivation for Orc Male Fit (`pmo0`).
+> Production Orc bodies (`pmo0`, `pmo2`, `pfo0`, `pfo2`) now ship in
+> `srn_body/` and `srn_body_tex/` via `tools/phenomorpher` (contract `1.7.0`,
+> currently `1.11.0`; see [race-necks-c8.md](phenomorpher/race-necks-c8.md)).
+
 **Document Version:** 1.0  
 **Date:** 2026-10-05  
 **Target:** Orc Male Fit (`pmo0`, NWN slot Half-Orc, Appearance row 5, RacialType row 5, supermodel `a_da`)  
 **Parent Source:** Human Male Master Body (`pmh0`, Appearance 0)  
-**Status:** Pilot Validation Complete (Gates 0 through 7 Certified, Standalone Package Built, In-Engine Client Inspection Verified)
+**Status:** Historical Pilot Complete (`pilot-accepted` in legacy matrix; superseded in production by `tools/phenomorpher` contract `1.7.0`)
 
 ---
 
@@ -16,7 +22,7 @@ This report certifies the successful top-down derivation of the Orc Male (Fit ph
 1. **Rig Retargeting & Stature (Gates 0 & 1 - Approved):** Retargeted stock `pmo0` supermodel with working height $1.9339\text{ m}$ scaled to runtime stature $2.10\text{ m}$ ($2.0997\text{ m}$) via standard engine appearance scaling ($S_{\text{runtime}} = \frac{1.90}{1.75} \approx 1.0857143$). 56-node skeleton retargeting achieved exact $\max \Delta p = 0.000000\text{ m}$ deviation, establishing a broad $0.602\text{ m}$ shoulder span and exact stock weapon dummy locators (`rhand`, `lhand`).
 2. **Localized Shaping (Gate 2 - Approved):** Wendland $C^2$ localized radial basis function (RBF) deformation refined anatomical contours—including heavy trapezius cranial elevation ($+14\text{ mm}$), pectoral expansion ($+12\text{ mm}$), broadened latissimus, and massive quadriceps, calves, and thickened muscular arms/forearms ($+78\%$ arm cross-sectional volume expansion with balanced 10% shortened reach)—while maintaining strictly positive Jacobians ($\min J = 0.4827 > 0$), volume conservation within $\pm 0.91\%$ (strictly within $\pm 1.0\%$), and zero displacement at connector boundaries ($< 10^{-12}\text{ m}$).
 3. **Joint Interface Overlap (Gate 2b - Passed):** All 13 primary joint interfaces certified with positive axial overlap ($+50.4\text{ mm}$ waist, $+524.1\text{ mm}$ shoulders, $+61.1\text{ mm}$ elbows, $+27.3\text{ mm}$ wrists, $+158.7\text{ mm}$ hips, $+48.6\text{ mm}$ knees, $+107.8\text{ mm}$ ankles), completely eliminating seam separation, fluting, and cap tearing. The calibrated chest vertical stretch ($Z_{\text{scale}} = 1.2772$) and pelvis stretch ($Z_{\text{scale}} = 1.1644$) eliminate any neck or hip socket gaps against the stock `pmo0` rig frames.
-4. **Equipment Compatibility (Gate 3 - Passed):** Audited across all 440 stock `pmo0` equipment models across 18 slots; weapon locators `rhand`/`lhand` verified exact with $0.000\text{ mm}$ drift.
+4. **Equipment Compatibility (Gate 3 - Prerequisites Passed, Stock Armor Geometry Pending):** Audited across all 440 stock `pmo0` equipment models across 18 slots; weapon locators `rhand`/`lhand` verified exact with $0.000\text{ mm}$ drift (`tools/phenotypes/derived_equipment.py` records `complete: false`, `stockArmorGeometryVerified: false`, `status: "requires-stock-armor-interface-and-client-review"`).
 5. **Native NWN Binary Compilation (Gate 4 - Passed):** 14/14 trimesh models compiled cleanly using `nwmain.exe` in isolated staging, verifying 100% normalized MikkTSpace tangent spaces ($|T|=1.0$) and normals ($|N|=1.0$) with multi-node pelvis (`pmo0_pelvis001p` unskinned PLT node + `pmo0_pelvis001f` flesh diffuse underwear node) and shared human normal/roughness map linkage (`pmh0_*n`, `pmh0_*r`), saving ~340 MiB distribution footprint.
 6. **Packaging & In-Engine Client Inspection (Gates 5 & 6 - Passed):** Built standalone distribution HAK (`srn_derived_orc_test.hak`, 44 resources, SHA256: `87149237e8d42b4b4395be509ca60dd292ba5aed7e5ac5c25a5274434232ca43`), test module (`srn_pheno_test.mod`, SHA256: `0dcd0559078a449fd6028ca720ab377db7cc664178d1109b163b03bcdd8f5561`), and test HAK (`srn_pheno_test.hak`, 47 resources, SHA256: `c3b70c6e219764c2fd1101297e63f4f0ce8c6ee8cfa7bc8330bcb873f2746814`) with verified SHA256 hashes and 0 client override files. Automated 142-second multi-phase client inspection sequence verified live in-engine with 0 errors across all 7 inspection phases (PID 30004).
 7. **3-Way Silhouette Overlap Audit (Gate 7 - Passed):** Evaluated against canonical Shadowrun 4A concept art across Front, Side, Rear, and Proportional views. Front view achieved **$79.9\%$ Chest/Torso** and **$90.7\%$ Pelvis & Hands** DICE match, with a **$+8.87\%$ pipeline convergence gain** over stock human baseline and **$+37.82\%$ muscular organic expansion**, and side profile reaching **$82.5\%$ Torso** and **$78.8\%$ Pelvis & Hands** match while maintaining standard engine A-pose arm clearances.
@@ -29,11 +35,11 @@ All verification gates comply with the formal engineering protocols and mathemat
 
 | Gate | Phase | Measurement Scope | Output Receipt | Measured Value | Strict Threshold | Status |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| **Gate 0** | Contract | Target stature & scale factor | `tools/phenotypes/target-matrix.json` | $1.9339\text{ m}$ work / $2.0997\text{ m}$ runtime | Contract match | **Passed** |
+| **Gate 0** | Contract | Target stature & scale factor | `tools/phenotypes/configurations/derived/target-matrix.json` | $1.9339\text{ m}$ work / $2.0997\text{ m}$ runtime | Contract match | **Passed** |
 | **Gate 1** | Rig (CP1) | 56-node skeleton deviation | `output/phenotypes/derived-v1/rigs/orc-male/rig-receipt.json` | $\max \Delta = 0.000000\text{ m}$, locators exact | $\le 0.000000\text{ m}$ | **Approved** |
 | **Gate 2** | Shaping (CP2) | Jacobians & volume delta | `output/phenotypes/derived-v1/parts/orc-male/ascii/refinement-proof.json` | $\min J = 0.4827$, $\Delta V \le \pm 0.91\%$ | $J > 0$, $\Delta V \le \pm 1\%$ | **Approved** |
 | **Gate 2b**| Connectors | Axial overlap across 13 joints | `output/phenotypes/derived-v1/parts/orc-male/ascii/connector-audit.json` | $+27.3\text{ mm}$ to $+524.1\text{ mm}$ (13/13) | $\Delta z > 0\text{ mm}$ (0 tears) | **Passed** |
-| **Gate 3** | Equipment | 440 stock armor models & locators | `output/phenotypes/derived-orc-male-v1/review/equipment-receipt.json` | 440 models, 0 locator drift | 100% locator match | **Passed** |
+| **Gate 3** | Equipment | 440 stock armor models & locators | `output/phenotypes/derived-orc-male-v1/review/equipment-receipt.json` | 440 models, 0 locator drift (`complete: false`) | Locators + stock armor geometry & client review | **Prerequisites Passed (Armor/Client Pending)** |
 | **Gate 4** | Compilation | Trimesh decode & MikkTSpace | `output/phenotypes/derived-orc-male-v1/review/native-shading-audit.json` | 14/14 compiled, 100% unit tangents | 100% unit tangents/normals | **Passed** |
 | **Gate 5** | Packaging | Standalone HAK & test module | `output/phenotypes/derived-orc-male-v1/package/srn_derived_orc_test.hak` | 44 entries, clean SHA256 (`87149237...`) | Clean ERF hashes | **Passed** |
 | **Gate 6** | Client Run | Override check & live run | `output/phenotypes/derived-orc-male-v1/review/client-evidence-run-30004.json` | 0 overrides, 142s sequence complete (7/7 phases, PID 30004) | 0 overrides, matching binary | **Passed** |
@@ -82,6 +88,7 @@ All verification gates comply with the formal engineering protocols and mathemat
 - Evaluated against 440 stock `pmo0` armor and weapon models extracted from base game data across 18 slots.
 - Rigid attachment transforms match stock placement precisely.
 - Weapon seating matches stock hand orientation with zero locator offset drift.
+- Status: `prerequisiteChecksPassed: true`, `complete: false`, `stockArmorGeometryVerified: false`, `status: "requires-stock-armor-interface-and-client-review"` (`tools/phenotypes/derived_equipment.py` verifies inventory and locators only; stock armor geometry and equipped client review remain separate).
 - Receipt: `output/phenotypes/derived-orc-male-v1/review/equipment-receipt.json`.
 
 ### 3.5 Gate 4: Native Binary Compilation & Shading Audit

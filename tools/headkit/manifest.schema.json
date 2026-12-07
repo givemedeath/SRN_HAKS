@@ -83,7 +83,7 @@
               "enum": ["pending", "approved", "rejected"]
             },
             "geometryInput": {
-              "enum": ["uvMesh", "repairedMesh", "comfyExport"]
+              "enum": ["uvMesh", "repairedMesh", "comfyExport", "raw"]
             },
             "geometrySha256": {
               "type": "string",

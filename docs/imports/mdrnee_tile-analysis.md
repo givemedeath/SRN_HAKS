@@ -1,5 +1,10 @@
 # `mdrnee_tile.hak` import analysis
 
+> **Current-state note (historical import snapshot):** The tables below preserve the original `mdrnee_tile.hak` import analysis. Subsequent changes on disk supersede several items:
+> - `srt04` / `srn_t_srt04` ("D20 Shadowrun Exterior") was retired and removed in PR #118.
+> - `srn_placeable` is now landed and active in `hakbuilder.json` and holds the 56 `cq*.pwk` files originally quarantined below; only `srn_fx` remains absent.
+> - Restyles expanded several tilesets (for example, `dgt04` now has 575 tiles in `srn_t_dgt04/dgt04.set` instead of 429, and `udp1` now has 798 tiles in `srn_t_udp1/udp1.set` instead of 676), and `nac01`'s malformed door coordinate (`[TILE8DOOR1] X=-4.75` in `srn_t_nac01/nac01.set`) has been repaired.
+
 - SHA-256: `B52CFAA8823826B1262AB19836D66C0DD04797AC2DD02ED9C03FE37309C59F44`
 - Source resources: 14992
 - Initially landed: 13529
@@ -67,7 +72,7 @@
 
 - Candidate `srn_t_*` resources may be promoted after deterministic SET repair and dependency packaging; targeted engine checks should catalogue visual or walkmesh defects rather than treat them as whole-tileset failures.
 - `srn_t_common` is reserved for dependencies proven to be shared by multiple promoted tilesets.
-- `srn_door`, `srn_skybox`, `srn_music`, and `srn_sound` are active component destinations when a reviewed profile proves their registrations and dependencies; `srn_placeable` and `srn_fx` remain deferred.
+- `srn_door`, `srn_skybox`, `srn_music`, and `srn_sound` are active component destinations when a reviewed profile proves their registrations and dependencies; at the time of this import `srn_placeable` and `srn_fx` remained deferred (`srn_placeable` has since landed and is active in `hakbuilder.json`; only `srn_fx` remains deferred).
 - `.quarantine/deferred/unproven-textures` and `.quarantine/deferred/unproven-models` have no proven consumer; they stay local until ownership is established.
 - `.quarantine/deferred/unused-tile-assets` contains unreferenced tile companions or variants awaiting a SET consumer.
 - Missing edge models are tracked as localized known issues. Preserve the edge table unless a tested replacement or remap is available.
