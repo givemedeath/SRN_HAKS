@@ -15,7 +15,7 @@ contract 1.0.0 and its resources at `0866bcaf`. Phase 9 (the toolkit upfit) is a
 | Base release | `codex/phenomorpher-bodies-v1` @ `0866bcaf5931735ce7cc4489681b9c933ee9257c` (kept as the 1.0.0 rollback anchor; PR #45 closed, superseded by this branch's PR) |
 | `main` merged | `ea0b6678a340435c2b43bae5fc489f8f6fb13498` (via `df008031`) |
 | Phase commits | baseline `6a5249db`, pilots `c08d85d2`, libraries `12a0bced`, textures `14b48832`, contract `7c163844`, inventory/managed commands `d44c6d20`, offline review `8951f1ae`, client `3e6e8160`, this checkpoint (next commit) |
-| Plan | [plan.md](plan.md) SHA-256 `14f052a9368e50879e7cdf80367853f7606c1256ab9a85adb607fec72ec695a1` (with dated revisions) |
+| Plan | [plan.md](plan.md) SHA-256 `928cdbb0dc7837d1c990e65be8f83746cc2cc40a6d7843704763daa4a6c87d37` (with dated revisions) |
 
 ### Contract
 

@@ -2,7 +2,6 @@
 
   python -m tools.skykit build      panoramas -> DDS halves and light masks, models, materials, fallback pictures,
                                     skyboxes.2da rows, previews and the manifest
-  python -m tools.skykit preview    previews only, from the panoramas' intermediate TGAs of the last build
 
 Intermediate pictures and previews go to output/skykit/ (ignored); the HAK resources and the manifest are tracked.
 """

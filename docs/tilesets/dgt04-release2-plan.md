@@ -1,9 +1,10 @@
 # Modern Exterior (`dgt04`) upfit, release 2 — plan
 
-Status: revision 2, 2026-11-19. The scope was decided by the user, and the baseline method was revised after a
-review with the user. Nothing has been built yet. Release 1 (materials, lamps, shadows,
-edge tiles, strata 4 and 5; `docs/tilesets/dgt04-upfit-plan.md`) is on `main` (PR 181, 816c5aa6). Release 2 works on
-`restyle/dgt04-r2`.
+Status: completed and merged to `main` (PR 188 / PR 189; originally revision 2, 2026-11-19 on `restyle/dgt04-r2`).
+Release 1 (materials, lamps, shadows, edge tiles, strata 4 and 5; `docs/tilesets/dgt04-upfit-plan.md`) landed first
+(PR 181, 816c5aa6). Release 2 is now in `main`: `srn_t_dgt04/dgt04.set` holds 575 tiles including `Highrise_10`,
+`srn_door` holds the 10 `srn_dr_*` universal doors, and `sources/srn_t_common` + `sources/srn_t_dgt04` hold the 500
+compiled ASCII sources (Batch 2 corporate highrises remain deferred).
 
 ## Decisions (user, 2026-11-19)
 
@@ -138,8 +139,8 @@ material or bitmap names.
 
 Slums tiles already average 87 mesh nodes. Kit pieces are therefore merged per material, and the budget counts nodes.
 
-The measurement script becomes a `tilekit` command in stage 1. Until then the run's records are in
-`output/tilekit/perf/` (`base5`, `base6`).
+The measurement script is now implemented as `tilekit perf` (`tools/tilekit/perf.py`, registered in
+`tools/tilekit/commands.py`); the original stage 0 run's records were kept in `output/tilekit/perf/` (`base5`, `base6`).
 
 ### 1 — Tooling
 
@@ -285,8 +286,8 @@ Each batch ends with a day-and-night contact sheet and a look gate. Each lands a
   by each street door), civic (a canopy and a lit red-cross sign at each entrance), and lab (watched walls: a large
   camera at each end and a hazard panel). Three roofs (`dgt05_i07_11`, `i07_13`, `rdt02_a05_51`) run 2,828–3,054
   added faces, over the 2,700 budget, since the kit rework.
-- **Not applied:** the batch waits for its look gate. The camera tiles need `AnimLoop1` set in `dgt04.set` when it
-  is applied, and areas built before that need `Tile_AnimLoop1` on for those tiles.
+- **Applied (2026-11-20):** approved by the user and applied to `srn_t_common` and `srn_t_dgt04` (after the review fixes
+  below). Camera tiles have `AnimLoop1` set in `dgt04.set`; areas built before that need `Tile_AnimLoop1` on for those tiles.
 
 - **Review fixes (user, 2026-11-20):**
   - A kit AC unit sat inside the tile's own AC on `rdt02_a01_01`. Two guards missed it: the placer's fitted-window
@@ -610,6 +611,7 @@ rate that this test can see.
 ## Open after the pilot
 
 - The budget and the geometry source are settled (see the pilot result).
-- Whether the Concrete tiles are detailed at all, or left to envkit and placeables.
+- Concrete tiles: settled — Batch 5 (drains, manholes, and street furniture on 36 tiles) was approved and applied on
+  2026-11-20, and further Concrete detailing was left to envkit and placeables (see Batch 5 result and stage 4 decisions above).
 - Frame rate with effects in, and load times: measured on the first batch (see its result).
 - Desk time per batch: estimated from the first batch.

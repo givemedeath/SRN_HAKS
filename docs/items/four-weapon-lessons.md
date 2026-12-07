@@ -1,7 +1,7 @@
 # Four-weapon workflow review — 2026-10-24
 
 The Cougar Longblade, Knife, Longsword and Colt L36 are user-approved.
-Their selected package bytes remain unchanged. The Ingram Smartgun X is on hold.
+Their selected package bytes remain unchanged. (At the time of this 2026-10-24 review, the Ingram Smartgun X was on hold; it has since been approved and published as `srn_weapon/sre9a211be_3.uti` in `docs/items/approved-weapons-v1.json`.)
 This review changes tooling for future runs, not historical receipts or approvals.
 
 ## What the four weapons taught us
@@ -308,7 +308,7 @@ Guards now in the toolkit:
 
 | Mistake | Guard |
 | --- | --- |
-| Geometry attempt spent on a long weapon from a flat side view | `request --stage geometry` refuses a `shortsword`, `longsword`, `greatsword` or `staff` manifest without `approval.referenceView` (`view: oblique`, or `view: side` with `sideViewWaiver: true` and review notes). |
+| Geometry attempt spent on a long weapon from a flat side view | `request --stage geometry` refuses a `shortsword`, `longsword`, `greatsword`, `staff`, `club`, `handaxe`, `battleaxe`, `greataxe`, `halberd`, `scythe`, or `spear` manifest (`straightness.LONG_FAMILIES`) without `approval.referenceView` (`view: oblique`, or `view: side` with `sideViewWaiver: true` and review notes). |
 | Bent or twisted clay reaches review unnoticed | `python -m tools.itemkit.straightness check MESH.glb --family F` reports centreline bend, blade twist and guard skew against advisory limits (1.5% of length, 12 degrees, 6 degrees). Run it on every collected clay; a flag goes to the reviewer with the views. |
 | Seeds spent on a bow that seeds do not fix | `python -m tools.itemkit.straightness straighten MESH.glb OUT_DIR` unbends about the smoothed centreline. Cross-sections move and turn rigidly; triangles, UVs and textures are carried exactly. |
 | A hafted head stays cocked after straightening (wave-4 Mace: haft straight to 1.5 mm, head 2 degrees off, bend 1.8%) | The default skips wide sections so a cross-guard does not steer the centreline, which leaves a wide head where it is. `straighten ... --whole` follows the head too (Mace bend 2.4% to 0.75%). Use it for maces and other hafted heads, not for guarded blades. |
@@ -362,7 +362,7 @@ attempt 3 of 5, from an oblique reference pair. It exposed four gaps, each now c
 The Club's grip is 4.9 cm round: face width on standard, depth +65%. The Human male hand closes around it in game.
 The Human female was seen only mid-swing, so the both-body hand-fit review for this departure is half done.
 
-Fit-driver notes for designs without a blade or cross-guard: `auto_fit.py` cannot find landmarks on a round club.
+Fit-driver notes for designs without a blade or cross-guard: `autofit.py` (`autofit.landmarks`) cannot find landmarks on a round club.
 Name the striking end and all four landmarks by measurement (`bladeAtLowEnd`, `pommelEnd`, `gripStart`, `gripEnd`,
 `bladeStart`), read from the width profile along the straightened shell. The thickness probes fall back to the
 nearest far-side vertex when a sparse thick shaft has none straight above. The round route needs two fit passes, like

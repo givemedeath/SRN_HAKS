@@ -1,5 +1,7 @@
 # Purpose-built phenotype process package
 
+> **Superseded:** The Human male v1 runtime assets (`docs/phenotypes/human-male-assets.json`, 72 resources) and v2 LEAN rebuild (`docs/phenotypes/human-male-v2-assets.json`, 70 resources, PR #42) have been superseded in `srn_body` by the PhenoMorpher game-ready body contract ([`docs/phenomorpher/game-ready-assets.json`](phenomorpher/game-ready-assets.json), currently `1.11.0`). See [`docs/phenotypes/human-assets-superseded.md`](phenotypes/human-assets-superseded.md). This document is preserved as a historical process record.
+
 Start with [the tool entry point](../tools/phenotypes/README.md) and
 [the current runbook](phenotype-purpose-built-current-runbook.md).
 This package preserves the current individual-part process and its required
@@ -31,11 +33,13 @@ steps are not mandatory stages or default parameters for future hands.
 
 ## Evidence and installation boundaries
 
-The user-accepted fourteen-part Human male runtime assets are versioned in
-[`srn_body`](../srn_body), registered for the normal HAK builder, and pinned by
-[the publication manifest](phenotypes/human-male-assets.json). Rebuild the HAK
-with `pwsh ./tools/Build-Haks.ps1 -Pack srn_body`. Every runtime resource retains
-its exact native/client-tested bytes; the archive container is a fresh build.
+Historically, the user-accepted v1 fourteen-part Human male runtime assets were
+versioned in [`srn_body`](../srn_body) and pinned by
+[the v1 publication manifest](phenotypes/human-male-assets.json) (72 resources),
+later replaced by v2 ([`human-male-v2-assets.json`](phenotypes/human-male-v2-assets.json),
+70 resources) and then by PhenoMorpher (`docs/phenomorpher/game-ready-assets.json`,
+`1.11.0`, split across `srn_body/` and `srn_body_tex/`). Rebuild the current HAK
+with `pwsh ./tools/Build-Haks.ps1 -Pack srn_body`.
 
 Selected small receipts, frozen case helpers and two animation sheets are
 included under `docs/phenotypes/evidence`. Generated HAKs, generation masters,
@@ -78,18 +82,24 @@ this packaging step did not regenerate models or launch another client.
 Byte-exact archived documents retain their original relative-link context. Use
 the active index and current documents for navigation and continuation.
 
-## Verify the published Human assets
+## Verify the published Human assets (historical)
 
-After building `srn_body`, check the source bank and every rebuilt resource:
+Historically, after building `srn_body`, the legacy verifier checked the source
+bank and every rebuilt resource:
 
 ```powershell
 & $taskPython tools/phenotypes/verify_published_body.py --hak output/srn_body.hak
 ```
 
-This verifies the exact previously tested resource payload. The HAK's container
-metadata can differ from the original client archive. The source manifest and
-client evidence retain the original package identity. The accepted Human baseline
-can be used now; the remaining races take priority over optional further polish.
+Note that `verify_published_body.py` now defaults `--manifest` to
+[`docs/phenotypes/human-male-v2-assets.json`](phenotypes/human-male-v2-assets.json)
+(70 resources) rather than the v1 72-resource manifest, and because `srn_body` on
+`main` is now governed by PhenoMorpher
+([`docs/phenomorpher/game-ready-assets.json`](phenomorpher/game-ready-assets.json),
+`1.11.0`), `verify_published_body.py` reports a mismatch against `main` (see
+[`docs/phenotypes/human-assets-superseded.md`](phenotypes/human-assets-superseded.md)).
+The source manifest and client evidence retain the original package identity as
+historical records.
 
 The [repository publication check](phenotypes/evidence/human-male-publication-v1/validation.json)
 records the 26-pack rebuild, 107 passing unit tests, repository regression check

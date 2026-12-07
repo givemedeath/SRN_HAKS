@@ -85,7 +85,8 @@ The exported interface is:
 
 ```python
 reviewed_staging_inputs(proposal_path, review_path, target_path, target,
-                        part, space, source, source_receipt, ao_strength=0)
+                        part, space, source, source_receipt, ao_strength=0,
+                        *, material_execution=None)
 ```
 
 It returns a partitioned document and original BIN, complete face/material

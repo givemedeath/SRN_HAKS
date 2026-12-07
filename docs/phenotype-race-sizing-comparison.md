@@ -41,7 +41,7 @@ The user chose these canon figures for stature and build (lore audit, 2026-10-25
 | Troll | 2.50 m | 300 kg | 1.32 |
 
 * The lore gives no split by sex. Female bodies use the same race-to-Human ratios as males, measured against the
-  Human female of the same phenotype. The Human female baseline is the locked c6 body.
+  Human female of the same phenotype. The Human female baseline started from the locked c6 body and is now locked at c8 ([`docs/phenomorpher/human-bodies-lock-c8.md`](phenomorpher/human-bodies-lock-c8.md), contract `1.6.0` / `1.11.0`).
 * The female Elf reference height changes from 1.85 m to **1.77 m**: 0.93 of the male, the same female/male ratio
   as Human and Ork.
 * Rejected alternatives:
@@ -70,11 +70,13 @@ The male Dwarf skeleton has slightly wider shoulder pivots than the male Human d
 
 ## Implications for later expansion
 
-### Queued task: Troll male proportions and equipment scaling
+### Queued task (historical): Troll male proportions and equipment scaling
+
+> **Superseded:** Recorded 2026-10-03 while Troll work was still queued. Troll bodies (`pmg0`, `pmg2`, `pfg0`, `pfg2`) — along with Dwarf, Elf, Human, and Orc bodies — are now shipped in `srn_body` and [`docs/phenomorpher/game-ready-assets.json`](phenomorpher/game-ready-assets.json) (`1.11.0`). The original checklist is preserved below as historical context.
 
 Recorded 2026-10-03 from the user's direction: **Troll male is the next phenotype
-after Human male is complete.** This task is pending; documenting it does not
-start Troll generation or change the current Human work.
+after Human male is complete.** This task was pending when recorded; documenting it did not
+start Troll generation or change the Human work at that time.
 
 Use the height table as a stature seed, then establish the non-height dimensions
 before fitting Troll parts or batch-converting equipment. The existing
@@ -114,7 +116,7 @@ batch conversion or correct assembled height alone does not complete this task.
 ### Other race sizing notes
 
 - **Human:** Male stature is the calibration anchor. The female target is only about 0.8% shorter than the stock female assembly, but female parts still require their own joint and socket measurements.
-- **Elf:** The targets reverse stock NWN's shorter-than-Human Elf stature. The planned Elves are taller than Humans; fitting must account for the roughly 21% male and 25% female height increases.
+- **Elf:** The targets reverse stock NWN's shorter-than-Human Elf stature. The planned Elves are taller than Humans; fitting must account for the roughly +21.1% male (`+21.11%`) and +19.4% female (`+19.40%`, updated from the earlier 1.85 m reference to `1.77` m in `tools/phenotypes/height_targets.json`) height increases.
 - **Dwarf:** The targets are roughly 9–10% shorter than stock. The Dwarf Male (Fit) pilot has been completed and validated: see [Dwarf Male pilot validation](phenotype-derived-dwarf-pilot.md) and [the derived workflow runbook](phenotype-derived-workflow.md). Preserved the intended broad build with localized RBF shaping while maintaining all 18 rigid connector frames.
 - **Orc:** Target height is close to stock Half-Orc height. The broad native skeleton still requires a separate comparison with the intended Shadowrun physique before choosing part or equipment resizing.
 
@@ -141,4 +143,4 @@ The fresh male Human measurement agreed with the existing calibration within 0.0
 - `tools/phenotypes/inspect_stock_joints.py`: stock part attachment mapping.
 - Original compiler definitions used to interpret binary models: [NwnMdlNodes.h](https://github.com/niv/nwn-tools/blob/master/_NwnLib/NwnMdlNodes.h), [NwnMdlGeometry.h](https://github.com/niv/nwn-tools/blob/master/_NwnLib/NwnMdlGeometry.h), and [NwnModel.h](https://github.com/niv/nwn-tools/blob/master/_NwnLib/NwnModel.h).
 
-Incorporate this note when expanding `docs/phenotype-implementation-plan.md` to additional races and genders. The comparisons are planning inputs; each finished combination still needs its own assembled-body, equipment and motion checks.
+Incorporate this note alongside [`docs/phenomorpher/race-sizing/plan.md`](phenomorpher/race-sizing/plan.md) when expanding or revising race and gender sizing. The comparisons are planning inputs; each finished combination still needs its own assembled-body, equipment and motion checks.

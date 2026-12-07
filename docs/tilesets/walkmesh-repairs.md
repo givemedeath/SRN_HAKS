@@ -1,10 +1,12 @@
 # Walkmesh repairs (2026-11-25)
 
-74 tiles have a walkmesh that differs from their tileset's first baseline, on purpose, and 20 have a `.wok` they lacked.
+75 tiles have a walkmesh that differs from their tileset's first baseline, on purpose, and 20 have a `.wok` they lacked.
 Creatures walked round a floor edge there instead of across it, or through the walls of a tile without a `.wok`. Their
 `walkmesh.json` entries record the repaired walkmeshes; do not bring the older ones back. The packs that `srx01` and
-`srx02` take tiles from are all checked; `tfb01`, `udp2` and `nac01` have no sources, so their models and `.wok` files
-were repaired in the pack and their baselines are on the `srx02` branch.
+`srx02` take tiles from are all checked; `tfb01`, `udp2` and `nac01` were originally repaired in the pack on the `srx02`
+branch, and all three now have adopted ASCII sources on `main` (`sources/srn_t_tfb01/` with 393 models,
+`sources/srn_t_udp2/` with 251 models, `sources/srn_t_nac01/` with 17 models) with their `walkmesh.json` baselines merged
+on `main`.
 
 ## What bends a route
 

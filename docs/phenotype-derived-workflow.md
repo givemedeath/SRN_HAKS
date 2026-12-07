@@ -1,5 +1,12 @@
 # Derived Phenotype Pipeline & Workflow Runbook
 
+> **Historical runbook (superseded):** This document describes the legacy
+> `tools/phenotypes` Wendland RBF derivation workflow. Active multi-race body
+> production has been superseded by `tools/phenomorpher`
+> ([docs/phenomorpher/README.md](phenomorpher/README.md), contract `1.7.0`,
+> currently `1.11.0`, with all five races in male/female Fit/Large variants
+> shipped in `srn_body/` and `srn_body_tex/`).
+
 **Document Version:** 1.0  
 **Date:** 2026-10-05  
 **Scope:** Reusable pipeline for deriving race/gender/body-type phenotype variants from Human master bodies
@@ -12,7 +19,7 @@ The derived phenotype pipeline establishes a systematic, repeatable method for g
 
 ### Core Principles
 1. **Source Isolation:** Never modify `srn_body` master bytes. All derivations consume human master models read-only and stage outputs into target-isolated directories (`output/phenotypes/derived-<race>-<gender>-<version>`).
-2. **Prerequisite Gates:** Derived targets strictly require an approved donor master body. Female derivations remain blocked until approval of the Human female master body.
+2. **Prerequisite Gates:** Derived targets strictly require an approved donor master body. (Historical note: at the time of this 2026-10-05 runbook, female derivations were blocked on the Human female master; the Human female master subsequently shipped in PR #42 and was locked at `c7`/`c8` in [human-bodies-lock-c8.md](phenomorpher/human-bodies-lock-c8.md), and female race bodies `pfd0`, `pfe0`, `pfo0`, `pfg0` plus Large `2` variants now ship in `srn_body/` via `tools/phenomorpher` contract `1.7.0`.)
 3. **Rig & Connector Compatibility:** Stock equipment compatibility requires strict preservation of stock joint placement, orientation, and attachment coordinate frames. All 18 rigid connector attachment nodes must retain zero displacement during localized shaping.
 4. **Controlled Mesh Deformation:** Localized shaping uses Wendland $C^2$ radial basis functions (RBF) with anatomical anchor pairs. Deformation is constrained to flesh regions, preserves positive Jacobian determinants ($J > 0$), and limits total mesh volume variance to within $\pm 0.5\%$.
 5. **Shared Shading Assets:** Where UV topology is preserved from the donor, `.mtr` material files reference shared human normal and roughness maps (`pmh0_*n.tga`, `pmh0_*r.tga`), eliminating redundant high-resolution normal maps and saving ~340 MiB per race in distribution packages.

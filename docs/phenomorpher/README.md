@@ -3,14 +3,17 @@
 Version 1.0 published twenty reviewed bodies: Human, Dwarf, Elf, Orc and Troll,
 female and male, Fit and Large. Version 1.1.0 keeps those shapes, UVs and rigs and
 optimizes their runtime resources (see [Runtime optimization](#runtime-optimization-110)).
+Version 1.2.0 rebases offset model roots onto the origin (see [root-rebase/client.md](root-rebase/client.md)).
 Version 1.3.0 reshapes the race bodies to canon lore and publishes the c7 Human lock
 (see [Release 1.3.0](#release-130-race-lore-sizing-and-the-c7-human-lock)).
+Version 1.4.0 adds firearm animation clips in `srn_body/a_ba_custom.mdl` (see [Release 1.4.0](#release-140-firearm-clips)).
 Version 1.5.0 adds firearm effects and fixes the crossbow carry (see [Release 1.5.0](#release-150-firearm-effects-and-crossbow-carry)).
 Version 1.6.0 publishes the c8 Human lock: new necks and a shorter female neck (see [Release 1.6.0](#release-160-the-c8-human-necks)).
 Version 1.7.0 puts the c8 neck on the other races and resizes 56 race library heads (see [Release 1.7.0](#release-170-the-c8-neck-on-every-race)).
 Version 1.8.0 rebuilds the pistol and SMG stance clips so they hold the aim instead of firing (see [Release 1.8.0](#release-180-pistol-and-smg-stances-hold-the-aim)).
 Version 1.9.0 adds burst and single-shot fire clips for the rifle, pistol, SMG and dual pistols (see [Release 1.9.0](#release-190-burst-and-single-shot-fire)).
 Version 1.10.0 takes in the coat overlays robes play their clips from (see [Release 1.10.0](#release-1100-the-robe-coat-overlays)).
+Version 1.11.0 adds pistol full-auto clips (`fire_pstt`) to `srn_body/a_ba_custom.mdl` (see [Release 1.11.0](#release-1110-pistol-full-auto)).
 Use [game-ready-assets.json](game-ready-assets.json) as the current resource and
 target contract. Previous Human delivery manifests remain historical records.
 
@@ -259,8 +262,9 @@ Rollback is contract 1.2.0 and its resources at commit `d5f3645d`.
 
 ## Build and consume
 
-Native models, PLTs, the eight shared animation libraries and `srn_fa_h0` land
-in the flat `srn_body` pack. Required material descriptors and new skin maps land in `srn_body_tex`, keeping the body pack below the bundler's 2 GB limit. Appearance, race and phenotype tables land in `srn_2da`.
+Native models, PLTs, the eight shared animation libraries, `srn_fa_h0`, the two
+declared stock animation overrides (`a_ba_custom.mdl`, `a_ba_non_combat.mdl`), and the
+eleven robe coat overlays (`*_coat.mdl`) land in the flat `srn_body` pack. Required material descriptors and new skin maps land in `srn_body_tex`, keeping the body pack below the bundler's 2 GB limit. Appearance, race and phenotype tables land in `srn_2da`.
 
 ```powershell
 ./tools/Build-Haks.ps1 -Pack srn_body,srn_body_tex,srn_2da
@@ -284,9 +288,10 @@ model/node name fields change in those model binaries; raw geometry, UVs,
 lighting attributes, transforms and animation data remain exact. Large native
 models and fitted rigs are copied byte-for-byte apart from the 1.1.0 supermodel
 field; texture payloads above 1024 px are 1.1.0 reductions of the selected ones.
-The dependency inventory records original archive and payload hashes. No
-diagnostic garments, alternate skin comparisons, test areas or global stock
-animation overrides are published.
+The dependency inventory records original archive and payload hashes. No diagnostic garments, alternate skin comparisons, test areas, or undeclared stock
+animation overrides are published (only the two pinned overrides `a_ba_custom.mdl`
+and `a_ba_non_combat.mdl` in `tools/phenomorpher/phenomorpher/engine/runtime_rules.py:DECLARED_STOCK_OVERRIDES`
+ship in `srn_body`).
 
 ## Runtime optimization (1.1.0)
 
@@ -337,11 +342,13 @@ present before this package; the final checks had no in-session crash.
 
 The earlier Human body asset records no longer match these files and are kept as history; see
 [superseded Human records](../phenotypes/human-assets-superseded.md). The toolkit's `verify-runtime`
-checks the 1.1.0 runtime layout rules (no private animation carriers, stock-terminated chains, textures
-at most 1024 px); see [Phase 9](runtime-optimization/phase9.md).
+checks the runtime layout rules (no private animation carriers, stock-terminated chains,
+textures at most 1024 px, `root-transform` keeping published rig/library/carrier roots
+at the origin and unkeyed, and `stock-shadow` forbidding pack models that shadow the
+installed chain unless pinned in `DECLARED_STOCK_OVERRIDES`); see [Phase 9](runtime-optimization/phase9.md).
 
-PhenoMorpher tooling is delivered in a separate PR. This asset pack can be built
-and consumed using the repository's existing HAK bundler without that toolkit.
+PhenoMorpher tooling lives in `tools/phenomorpher` in this repository. This asset pack
+can also be built and consumed using the repository's HAK bundler without running that toolkit.
 
 ## Race and phenotype tables
 

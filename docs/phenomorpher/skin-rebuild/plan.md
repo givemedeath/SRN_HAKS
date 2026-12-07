@@ -1,7 +1,8 @@
 # Human skin texture rebuild: plan (draft, 2026-10-25)
 
-Status: **proposed, not approved.** No asset changes until the user approves this plan and its open decisions.
-Baseline: contract 1.2.0 on `main` @ `769673e7`. Evidence from the review that prompted this plan:
+Status: **implemented and published** — the rebuilt skin textures (including `srn_body_tex/s20f_chest2n.tga`,
+`s20f_chest2r.tga`, `s20m_chest2n.tga`, `s20m_chest2r.tga` and updated `*2_*.mtr`) were published in contract 1.3.0.
+Original draft baseline: contract 1.2.0 on `main` @ `769673e7`. Evidence from the review that prompted this plan:
 `output/phenomorpher/human-texture-review/` (ignored; client close-ups, texture sheets, measurement scripts).
 
 ## Correction after the G1 pilot (2026-10-25), which supersedes D1, D2 and Decision A below
@@ -68,11 +69,13 @@ It is harmless, but it is the kind of residue `armor-publish` now zeroes.
 ## 3. Method
 
 Each step reads only the contract's pinned resources and writes to a fresh staged folder with a receipt. The
-steps are new `phenomorpher` commands launched through `launch_shared_tool.py` with declared inputs. Reuse
+original draft proposed new `phenomorpher` CLI commands launched through `launch_shared_tool.py` with declared inputs
+(none of those proposed commands, including `skin-audit`, was added to `tools/phenomorpher/phenomorpher/cli.py` or
+`tools/phenomorpher/phenomorpher/engine/`; the rebuild ran via standalone pilot scripts). Reuse
 `audit_target_native_part.decode` (mesh UV/positions), `uv_atlas_raster.raster`, `lean_common.dilate_values` and
 the existing PLT/TGA helpers; do not add parallel parsers.
 
-**Step 0: Baseline and metrics** (`skin-audit`, read-only)
+**Step 0: Baseline and metrics** (`skin-audit`, read-only; proposed in original draft, not implemented in `cli.py`)
 * Classify each texel per part as filler, detail, garment or empty.
 * Build the 3D seam graph from the mesh: edges whose vertices share a position but not a UV.
 * Record these metrics: filler fraction, seam-step p50/p95 (PLT value difference across 3D-adjacent texels),

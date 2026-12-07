@@ -9,7 +9,7 @@ engine behaviour is in [the spike record](spikes.md), and what was not checked i
 
 | Pack | Holds |
 |---|---|
-| `srn_parts.hak` | Part models, tint textures, material files, maps, inventory icons, and the logo's three files |
+| `srn_parts.hak` | Part models, tint textures, material files, maps, inventory icons, the logo's three files (`srn_logo.mtr`, `srn_vslogo.shd`, `srn_logos.tga`), and the chest print's three files (`srn_print.mtr`, `srn_vsprint.shd`, `srn_prints.tga`) |
 | `srn_robe.hak` | Robes (jackets and coats on the robe slot): their skinned models, textures, maps and icons (the handoff's `robePack`) |
 | `srn_2da.hak` | `parts_*.2da` with the game's rows unchanged and a live row per published part |
 
@@ -22,14 +22,19 @@ Published parts as of 2026-12-04, each on all 20 SRN bodies:
 
 | Piece | Slot | Number | Item fields | Colour channels |
 |---|---|---|---|---|
+| Street Casual outfit | chest, pelvis, bicep, thigh, shin, foot | 3010 | see handoff | see handoff |
+| Street Casual belt | belt | 3010 | `xArmorPart_Belt` | leather1, metal2 |
+| Street Casual jacket (`srn_robe`) | robe | 3010 | `xArmorPart_Robe` | cloth1, cloth2, metal2 |
 | Facility Security outfit | chest, pelvis, bicep, hand, thigh, shin, foot | 6020 | see handoff | see handoff |
 | Duty belt (Facility Security set) | belt | 6020 | `xArmorPart_Belt` | leather1, metal2 |
 | Logo brassard (standalone) | shoulder, left and right | 1000 | `xArmorPart_LShou`, `xArmorPart_RShou` | cloth2, leather1 |
 | Badge lanyard (standalone) | neck | 2000 | `xArmorPart_Neck` | cloth1, leather1, metal2 |
-| Street Casual jacket (`srn_robe`) | robe | 3010 | `xArmorPart_Robe` | cloth1, cloth2, metal2 |
 
-The upper-arm part of 6020 shows the body's skin (its `coverage.skin` is true), so the bicep slot is taken.
-The shoulder slot is free on 6020, which is why the brassard goes there.
+The upper-arm parts of 3010 and 6020 show the body's skin (their `coverage.skin` is true), so the bicep slot is
+taken. For slots left bare (such as forearms on 6020, or forearms and hands on 3010), use **part 1** (the body's
+own part, e.g., `pmh0_forel001`, `pmh0_handl001`), not 0. The shoulder slot is free on 6020, which is why the
+brassard goes there. First-slice starter outfit recipes (including planned sets 4020 and 5010) are tracked in
+[starter-outfits-plan.md](starter-outfits-plan.md#first-slice-recipes).
 
 ## The handoff file
 
@@ -47,7 +52,7 @@ The shoulder slot is free on 6020, which is why the brassard goes there.
 | `coverage` | `skin`: the part shows the body's skin; `headgear`: it covers the head |
 | `genderedCut`, `tiers`, `bodies`, `models`, `tintTextures` | What the kit made; not needed to wear a part |
 
-At the top level: `pack`, `robePack` (once a robe is published), `tablePack`, `tables`, `icons`, and `logo` (below). `outfits` and `iconFiles` are the
+At the top level: `pack`, `robePack` (once a robe is published), `tablePack`, `tables`, `icons`, `logo`, and `print` (below). `outfits` and `iconFiles` are the
 kit's own record of files and hashes; SR_NWN does not need them.
 
 ## Wearing a part
@@ -87,8 +92,8 @@ along with whatever else on that item uses them. The lanyard's strap is on cloth
 its clip on metal2, so it too takes the outfit's colours. Its card shows the wearer's logo, as the brassard does
 (below): a creature wearing only the lanyard still needs the logo call.
 
-Inventory icons exist for the chest, pelvis, belt and shoulder parts (`icons` in the handoff); the game picks
-them up by name. An icon shows no logo.
+Inventory icons exist for the chest, pelvis, belt, shoulder, and robe parts (`icons` in the handoff;
+`tools/armorkit/publish.py:ICON_SLOTS`); the game picks them up by name. An icon shows no logo.
 
 ## Putting a logo on a wearer
 
@@ -174,8 +179,8 @@ decide where else the logo call has to be made:
    again on client enter and on area enter for the armor the character wears.
 2. What other players see, including a player who arrives after the call was made.
 3. The toolset's preview and the character sheet and inventory views of a badge.
-4. Other graphics cards and drivers, and other game builds: `srn_vslogo.shd` includes the game's stock
-   `inc_standard`, so it is rechecked on a new build (game build 89.8193.37 was used).
+4. Other graphics cards and drivers, and other game builds: `srn_vslogo.shd` and `srn_vsprint.shd` include the
+   game's stock `inc_standard`, so both are rechecked on a new build (game build 89.8193.37 was used).
 5. A brassard on one shoulder only. Both sides were worn in every check; leaving the other side's field at 0
    should show nothing there, and that was not looked at.
 6. The belt and the brassard were looked at over Facility Security 6020 only. Over another outfit or a bare

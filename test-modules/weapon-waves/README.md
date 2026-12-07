@@ -30,19 +30,24 @@ Use a separate NWN user directory. Supply the released `srn_weapon.hak` and
 `srn_2da.hak`, the existing `srn_body.hak` and `srn_body_tex.hak`, plus the two
 fixture HAKs built above. The module IFO records the priority order. It starts
 on Cougar Knife pair 11; click the male reviewer for the next pair or the female
-for a 60-second action test. There are twenty-six distinct male/female NPC pairs:
-the ten designs of the original weapon waves 1 and 2 (2026-11-03, not the later
-melee waves), all three Cougar blades, both Colt finishes, the Vibro
-Blades Sword, the Ares Predator IV, the five melee wave 2 designs (Ceramic Knife,
-Extendable Baton, Tomahawk, Baseball Bat, Stun Staff) and the four melee wave 1
-designs (Survival Knife, Sword, Club, Claymore). The Cougar, Colt, Vibro, Predator
-and melee pairs occupy the southern row and are included in the full selector
-cycle. The Vibro and Predator pairs were added 2026-11-05. In this module's client
-the selector stages both pairs and both bodies hold the weapon (static
-inspection); their 60-second attack tests were not run. The melee wave 2 (`sw5_`)
-and wave 1 (`sw6_`) pairs were added 2026-11-13 and have not been run in this
-module's client. Each was reviewed in its own itemkit fixture instead. Both
-shipped Human bodies are represented for every weapon/finish.
+for a 60-second action test. There are 47 distinct male/female NPC pairs (94
+reviewer NPCs, `SwPairCount()` returns `47`):
+the ten designs of the original weapon waves 1 and 2 (2026-11-03, `sw1_` and `sw2_`,
+not the later melee waves), all three Cougar blades and both Colt finishes (`sw3_`),
+the Vibro Blades Sword and the Ares Predator IV (`sw4_`), the five melee wave 2
+designs (`sw5_`: Ceramic Knife, Extendable Baton, Tomahawk, Baseball Bat, Stun Staff),
+the four melee wave 1 designs (`sw6_`: Survival Knife, Sword, Club, Claymore),
+`sw7_` (Vibro Blades Knife, Rapier, Combat Axe, Spear), `sw8_` (Sai, Mace, Macauitl,
+Nodachi, Pole Arm), `sw9_` (Katar, Tonfa, Telescopic Staff), `sw10_` (Kris,
+Monofilament Sword, Jupiter Taser Club, Rattan Stick), and `sw11_` (Fichetti
+Security 600, Yamaha Pulsar, HK MP-5 TX, AK-97, Defiance T-250). The Cougar, Colt,
+Vibro, Predator and later weapon pairs occupy the southern rows and are included in
+the full selector cycle. The Vibro and Predator pairs were added 2026-11-05. In this
+module's client the selector stages both pairs and both bodies hold the weapon (static
+inspection); their 60-second attack tests were not run. The `sw5_`–`sw11_` pairs were
+added between 2026-11-13 and 2026-11-17 and have not been run in this module's client.
+Each was reviewed in its own itemkit fixture instead. Both shipped Human bodies are
+represented for every weapon/finish.
 Launching and client controls remain manual.
 
 `sw_f7motion` and `sr_f7_*` are itemkit experiments only. They retain the approved

@@ -485,7 +485,8 @@ Contract 1.5.0, 2026-11-07, at the user's request ("let's ship it", with the cro
   ([Release 1.8.0](../phenomorpher/README.md#release-180-pistol-and-smg-stances-hold-the-aim)).
 - **Sideways lean (2026-11-17, user: "Refit published"):** the build stands the Colt, Ingram and Predator upright by a
   rigid turn about the grip point (`STRAIGHTEN`; see `early-checks-and-recovery.md`, "Guns published before the
-  check"). Fired in game on the Human male from the ASCII build; not shipped into the packs until approved.
+  check"). Fired in game on the Human male from the ASCII build, then approved and shipped into `srn_weapon/`
+  (recorded with `sidewaysLeanStraightened` in `approved-weapons-v1.json` and `approved-weapons-release.md`).
 - **Pre-effects source:** later builds take the guns from commit `2805a5ec` (`gun_source`), checked against the
   `preEffectsSha256` the weapon record keeps for each part.
 - **Client check (build `firearm-fx-ship-check2`):** the test hak carried no gun or body model, so the client ran

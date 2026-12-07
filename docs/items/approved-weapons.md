@@ -1,9 +1,11 @@
 # Approved weapon assets
 
-This content-only publication contains the four user-approved weapons, with both
-accepted Colt finishes. It is independent of the itemkit tooling PR #56. Models,
-diffuse maps and icons are copied byte-for-byte from the accepted private
-packages. Blueprint display metadata is cleaned as described below; models are
+> **Superseded by [approved-weapons-release.md](approved-weapons-release.md):** This document records the initial four-weapon publication (44 `srn_weapon` resources, 5 UTI blueprints). Current `srn_weapon/` ships 637 files across 46 weapon designs / 48 blueprints (including `srn_weapon/sre9a211be_3.uti` for Ingram Smartgun X, plus 48 PBR `.mtr` materials and 192 PBR `.dds` textures), `sr_cougar` was migrated to F1 / BaseItem 22 (`wswdg_*_081`), `srn_2da/baseitems.2da` now extends row 61 `MaxRange` to `77` (along with `MaxRange` extensions on rows 1, 13, 22, and 50), and current validation is recorded in `docs/items/approved-weapon-waves-release-validation.json` (396 pre-PBR weapon / 31 table resources; 637 / 37 files currently on disk).
+
+This initial content-only publication contained the four user-approved weapons, with both
+accepted Colt finishes. It was independent of the itemkit tooling PR #56. Models,
+diffuse maps and icons were copied byte-for-byte from the accepted private
+packages. Blueprint display metadata was cleaned as described below; models were
 not regenerated or recompiled.
 
 | Item | Native family | Blueprint | Appearance |
@@ -14,8 +16,9 @@ not regenerated or recompiled.
 | Colt L36, base finish | Sling | `sr_cl36_1` | bottom `051`, top/middle `011` |
 | Colt L36, cool gunmetal finish | Sling | `sr_cl36_2` | bottom `052`, top/middle `012` |
 
-`srn_weapon` contains 44 native resources: 17 compiled models, 22 TGA diffuse/icon
-maps and five UTI blueprints. The tiny invisible pistol parts are intentional
+In that initial publication, `srn_weapon` contained 44 native resources: 17 compiled models, 22 TGA diffuse/icon
+maps and five UTI blueprints (`sr_cougar` was later migrated to F1 / BaseItem 22 `wswdg_*_081`, and subsequent waves
+plus PBR materials brought `srn_weapon/` to 637 files across 46 designs / 48 blueprints). The tiny invisible pistol parts are intentional
 components of its tested multipart contract. They remain in the pack and budget.
 All five runtime diffuse maps are 1024 square. Only each design's matching
 assembly is supported; arbitrary part interchange is not qualified.
@@ -28,7 +31,9 @@ by `tools/combat_release_manifest.py` and grants no approval.
 ## Sling display-table change requiring review
 
 The pistol fixture uses `ModelType=2` for BaseItem 61, `ItemClass=WBwSl`, and
-extends the appearance range from 50 to 52. The operator explicitly requested
+initially extended the appearance range from 50 to 52 (subsequent firearm waves
+extended row 61 `MaxRange` to 77, along with `MaxRange` extensions on rows 1, 13,
+22, and 50). The operator explicitly requested
 including that table change in this PR. The exact accepted table is published
 in `srn_2da`, where repository policy places all 2DA resources.
 
@@ -62,16 +67,19 @@ implied by visual approval.
 The user accepted all four weapons after viewing the test module on the shipped
 Human fixture. Individual animation, armor, glove and off-hand checklist cases
 were not separately reported. This does not claim qualification for other bodies
-or arbitrary item combinations. The Ingram Smartgun X remains on hold and is not
-part of this publication.
+or arbitrary item combinations. At the time of this initial publication, the Ingram Smartgun X was on hold and not
+part of it (Ingram Smartgun X was subsequently approved and published as `srn_weapon/sre9a211be_3.uti`; see
+[approved-weapons-release.md](approved-weapons-release.md)).
 
 ## Validation
 
-`approved-weapons-validation.json` records the publication checks: repository
+`approved-weapons-validation.json` records the initial publication checks: repository
 structure passed; 17 native models decoded; 22 images and every texture reference
 checked; five blueprints roundtripped with only the documented display edits.
 Both affected HAKs were rebuilt and reopened, then all 44 weapon and 22 table
-payload hashes were compared to their source files. The accepted original
+payload hashes were compared to their source files. Current wave-release validation
+is recorded in `approved-weapon-waves-release-validation.json` (396 pre-PBR weapon /
+31 table resources; 637 `srn_weapon/` and 37 `srn_2da/` files currently on disk). The accepted original
 archives remain unchanged. No full regression suite or new client run was used.
 
 To rebuild only this publication's affected packs in PowerShell:

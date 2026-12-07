@@ -11,7 +11,7 @@
 In character derivation pipelines for Neverwinter Nights: Enhanced Edition, numerical connector alignment ($0.000000\text{ m}$ joint drift) is necessary but insufficient to certify visible anatomy. The **3-Way Silhouette Comparison Audit** provides a rigorous, visual, and mathematical verification gate (**Gate 7 / Checkpoint CP3**, as formally defined in [Phenotype Pipeline: Gate Measurement Process & Verification Standards](phenotype-gate-measurement-standards.md#gate-7-3-way-silhouette--morphological-overlap-audit-checkpoint-cp3)) comparing:
 1. **Stock Baseline Silhouette:** The original stock unaugmented model (`pmh0` heroic human for derived races; `pmd0` stock segmented low-poly for Dwarf).
 2. **Derived Phenotype Silhouette:** The continuous high-poly derived phenotype model (`pmg0`, `pmd0`, etc.) generated via analytic affine retargeting and Wendland $C^2$ localized RBF field displacement.
-3. **Ideal Race Silhouette:** The canonical Shadowrun 4A concept art reference extracted directly from the project's official turnaround reference sheets (`.tools/reference_images/<race>_<gender>_<physique>.png`).
+3. **Ideal Race Silhouette:** The canonical Shadowrun 4A concept art reference extracted directly from the project's official turnaround reference sheets (`tools/phenotypes/references/concepts/<race>_<gender>_<physique>.png`, the `DEFAULT_REFERENCE_ROOT` in both silhouette scripts).
 4. **Superimposed Ghosted Contour Overlay:** Pixel-accurate, ground-aligned ($Z = 0.00\text{ m}$) contour overlay visually exposing where derived anatomy departs from stock and conforms to ideal targets.
 
 ```mermaid
@@ -122,7 +122,7 @@ To ensure presentation-grade aesthetic quality, all silhouette sheets adhere to 
 Follow this procedure when deriving any new race/gender phenotype (e.g., Elf Male `pme0`, Orc Male `pmo0`, Troll Female `pfg0`):
 
 ### Step 1: Prepare Canonical Reference Images
-1. Locate the multi-view turnaround reference sheet in `.tools/reference_images/<race>_<gender>_<physique>.png` (standard $1916 \times 821$ layout on black `[0, 0, 0]` background).
+1. Locate the multi-view turnaround reference sheet in `tools/phenotypes/references/concepts/<race>_<gender>_<physique>.png` (`DEFAULT_REFERENCE_ROOT` in both `build_silhouette_comparison_sheet.py` and `calculate_silhouette_difference.py`; standard $1916 \times 821$ layout on black `[0, 0, 0]` background).
 2. Measure the horizontal pixel boundaries for Front, Left Side, and Rear views:
    - Typical Front: `X in [15, 435]`
    - Typical Side: `X in [630, 835]`
@@ -206,7 +206,7 @@ The initial audit results recorded during Checkpoint CP2 serve as the standard r
 | **Dwarf Male (`pmd0`)** | **Front** | $69.26\%$ | $30.74\%$ | $52.97\%$ | **$81.0\%$** | $85.4\%$ | High-poly continuous upgrade |
 | | **Profile** | $75.95\%$ | $24.05\%$ | $61.23\%$ | **$81.3\%$** | $94.6\%$ | High-poly continuous upgrade |
 
-All generated evidence receipts and visual presentation sheets remain archived in:
-- Review Artifact: `silhouette_comparison_review.md`
+All generated evidence receipts and visual presentation sheets remain in external/local outputs:
+- Historical Session Review Artifact: `silhouette_comparison_review.md` *(external session artifact, not tracked in this repository)*
 - Metric Data: `output/phenotypes/silhouette_metrics.json`
 - Presentation Sheets: `output/phenotypes/derived-troll-male-v1/review/renders/*silhouette*.png`

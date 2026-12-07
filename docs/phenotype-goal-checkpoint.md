@@ -1,7 +1,10 @@
-# Phenotype continuation checkpoint
+# Phenotype continuation checkpoint (HISTORICAL — SUPERSEDED)
+
+> [!NOTE]
+> **SUPERSEDED (2026-10-08 / 2026-11-26 / 2026-12-04)**: This 2026-10-03 Human male v1 (`native-fourteen-v1`, 72-resource) checkpoint and its "Queued next: Troll male" direction are preserved historical records. Human male v1 was superseded by Human male v2 and Human female (PR #42, 2026-10-08), the `c6`/`c7`/`c8` Human body locks ([human-bodies-lock-c8.md](phenomorpher/human-bodies-lock-c8.md), contract `1.6.0`), and race necks across all five races (male/female, Fit/Large) ([race-necks-c8.md](phenomorpher/race-necks-c8.md), contract `1.7.0`). The current authority for all published body assets in `srn_body/`, `srn_body_tex/`, and `srn_2da/` is the PhenoMorpher contract ([game-ready-assets.json](phenomorpher/game-ready-assets.json), `1.11.0`; see [human-assets-superseded.md](phenotypes/human-assets-superseded.md)).
 
 Updated 2026-10-03. **The complete muscular Human male deliverable is finished.** Its
-authoritative scope is `C:/Users/benco/.codex/attachments/cc18ed20-997b-45e6-b5ec-d89c5d1da831/goal-objective.md`.
+authoritative scope is `<codex-attachments>/cc18ed20-997b-45e6-b5ec-d89c5d1da831/goal-objective.md` (archived external Codex goal attachment).
 All fourteen body parts are now selected and assembled into a verified native
 body HAK, including the completed upper arms, forearms, gripping hands and v5 feet.
 The practical complete Human male pass is **ready for user review with disclosed
@@ -323,8 +326,8 @@ and inspect uncertain dispatch outcomes instead of rerunning them.
 
 ## Preserved baseline
 
-All source paths below are relative to `output/phenotypes` in
-`D:/srwt/codex/f0b3/SRN_HAKS`. These six geometry authorities stay immutable.
+All source paths below are relative to `output/phenotypes` in the retired
+`<worktree-f0b3>` checkout (archived in `human-male-worktree-retirement-2026-10-03-v2`). These six geometry authorities stay immutable.
 Actual stock Human male rig/attachment transforms, controllers, supermodel,
 1.9339157 m height and identity equipment scaling remain unchanged.
 

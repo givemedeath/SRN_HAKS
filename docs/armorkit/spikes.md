@@ -292,10 +292,10 @@ resolution around the torso. The chest shells were also compared offline with th
 
 **Verdict.** Not a pass. `variants` is good enough for male bodies and for Fit female bodies at this zoom, and
 not for Large female bodies or for headgear on Dwarf and Troll. The shared cleanmodels pin was therefore **not**
-moved (plan decision 14); `tools/shared-tools.lock.json` has no cleanmodels entry today, so the move would add
-one. The "repository pin (4.0.0-rc17)" of section 8 and of the plan is a folder in the shared tool root that
-no lock file names: adopting cleanmodels is a new shared-tool entry, not a version move, and every compile and
-race version in these proofs used the unpinned 4.17.5 download.
+moved at this spike (plan decision 14); at the time of this 2026-11-10 proof `tools/shared-tools.lock.json` had no
+cleanmodels entry yet, and every compile and race version in these proofs used the unpinned 4.17.5 download.
+*(Superseded later on 2026-11-10: `tools/shared-tools.lock.json` now pins `cleanmodels` `4.17.5`; see
+[plan.md](plan.md), Revision 2026-11-10: cleanmodels 4.17.5 adopted.)*
 
 **Limits.** One hand-made, skin-tight chest shell and one shoulder plate; no limb parts. Standing poses only.
 The female shell is faceted because of how it was made, which is not a race-version fault. The offline

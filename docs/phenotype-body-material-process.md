@@ -1,5 +1,14 @@
 # Native body material preservation
 
+> **Historical note (superseded layout):** This document records the legacy
+> `tools/phenotypes/` single-HAK (14 parts / 72 resources with bundled 2K TGAs
+> and fixed underwear) material-repair process. Production bodies now ship via
+> `tools/phenomorpher` in the `c8` / contract `1.7.0` (currently `1.11.0`)
+> split-pack layout (`srn_body/` for `.mdl`/`.plt` including anatomical
+> `neck001`, and `srn_body_tex/` for `.mtr`/`n.tga`/`r.tga`; see
+> [human-bodies-lock-c8.md](phenomorpher/human-bodies-lock-c8.md) and
+> [race-necks-c8.md](phenomorpher/race-necks-c8.md)).
+
 Use this step after fitting/staging each purpose-built part and before adopting
 its cumulative native package. The generator's GLB materials and the engine's
 PLT/MTR material are different representations. Exporting just PLT and normal
@@ -90,10 +99,13 @@ rounding must be measured and reported rather than called exact.
 material changes/additions, native fixture and empty override. It keeps
 comparator/test payloads separate from the body-only HAK. A reused HAK requires
 its pin and equality of every actual resource payload, not just its filename.
-`launch_material_fixture.ps1` loads the module directly with an absolute
-isolated user directory; it replaces only the previously observed owned
-client and archives its logs. Keep camera controls unlocked and respect the
-latest user direction on client access.
+The historical pilot launcher (`launch_material_fixture.ps1`, no longer in the
+repository; current PowerShell launchers in `tools/phenotypes/` are
+`Launch-CompleteBodyClient.ps1`, `Launch-DerivedPhenotypeClient.ps1`, and
+`Launch-TargetBodyClient.ps1`) loaded the module directly with an absolute
+isolated user directory, replacing only the previously observed owned client and
+archiving its logs. Keep camera controls unlocked and respect the latest user
+direction on client access.
 
 Compare control, AO-only, roughness-only and combined with matching camera,
 palette, pose, lighting and quality. Clear actor highlighting first. Check
@@ -122,7 +134,8 @@ Use the bundled Python and the current workspace. These commands inspect the
 existing selected trial; fresh bakes/packages require a new output directory.
 
 ```powershell
-$taskPython = 'C:/Users/benco/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/python.exe'
+# Resolve the bundled workspace Python from local runtime bindings (tools/SrnTools.psm1):
+$taskPython = '<bundled-workspace-python>'
 $materialPilot = 'output/phenotypes/human-male-material-repair-v1'
 & $taskPython tools/phenotypes/test_body_material_repair.py
 & $taskPython tools/phenotypes/validate_body_material_repair.py --operation "$materialPilot/materials-combined-v2/material-operation.json" --fixture "$materialPilot/client-combined-front3-v1/fixture.json" --output "$materialPilot/independent-material-audit-recheck.json"
@@ -220,8 +233,10 @@ not force their palette bytes to match by changing accepted outputs. Current
 authorities are `human-male-complete-goal-v1/hand-effective-materials-v1` and
 `purposebuilt-upperarm-pilot-v1/hand-material-independent-audit-v1`.
 
-The complete fourteen-part HAK preserves all 32 accepted-six resource payloads
-exactly. Actual client runs checked skin rows 3 and 8 in original and directional
+The complete fourteen-part historical v1 HAK (72 resources including bundled 2K
+TGAs and fixed underwear; superseded in `srn_body/` + `srn_body_tex/` by the
+`c8` / contract `1.7.0` split-pack layout with anatomical `neck001`) preserves
+all 32 accepted-six resource payloads exactly. Actual client runs checked skin rows 3 and 8 in original and directional
 lighting, moving joints and representative stock armor/weapon/shield coverage.
 Anatomical definition remained visible and fixed dark underwear retained its
 own material. This is a practical pass, not coverage of every palette or quality

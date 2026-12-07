@@ -132,6 +132,9 @@ envkit sheet submit  --plan ... --root <root>
 envkit sheet collect --plan ... --root <root>
 ```
 
+Low-level single-call ledger actions are also available via `envkit meshy <action>` (`init`, `status`, `cap`, `prop`,
+`building`, `remesh`, `wait`, `download`, `master`), though full sheets normally go through `envkit sheet`.
+
 `status` says what the sheet's unsent calls cost (`unsentCredits`) against what the cap has left. Raise the cap only on the
 user's word, and say so in the reason. `submit` finds every chosen reference's picture in `<root>/references/sent` and checks the whole of what is unsent
 against the cap before it sends anything; a call already in the ledger is not sent again. Meshy holds ten
@@ -209,7 +212,8 @@ envkit view --models <scratch game set> --root <root> --model <name> [--model ..
 
 `--closeup` draws each model from five eyes set by its own size (front left, front right, back, from above, from
 below) and `--page` lays them out a model to a row under its name and size. This is the sheet a batch of props is
-reviewed from.
+reviewed from. For standalone flat-lit Blender review renders of a single `.glb` (four views plus `stats.json`), run
+`blender -b -t 4 --python tools/envkit/preview_blender.py -- MODEL.glb OUT_DIR`.
 
 ## 3. The game set
 
@@ -355,6 +359,9 @@ envkit placeables --models ... --built <root>/game<n> --provenance "<section>"
 envkit blueprints --models ... --game <game>
 ```
 
+(Imported placeable blueprints and palette entries live in `docs/placeables/library.json` and are written by
+`envkit library --game <game>`; see `docs/placeables/README.md`.)
+
 Each new blueprint is then listed under its category in `docs/tilesets/srx01/names.json` (`placeables`, with the
 category's count), and the srx01 set merged again, which records the names file:
 
@@ -402,12 +409,14 @@ the prop is converted again, so that none goes into the table where the game wou
 ## 6. The group and the lights in the client
 
 ```
-envkit check group  --game <game> --models ... --root <root> --name <name> --built <root>/tiles<n> --model <building> --tileset dgt04 [--mode night|near|walk]
+envkit check group  --game <game> --models ... --root <root> --name <name> --built <root>/tiles<n> --model <building> --tileset dgt04 [--mode night|near|walk] [--second-storey <val>] [--target label=x,y ...]
 envkit check lights --game <game> --models ... --root <root> --name <name> --built <root>/game<n> [--built <root>/game<m>]
 ```
 
 Both read the packs, so they follow step 5. `group` lays the pack's tile numbers with the built models, and
-refuses where the pack holds another build: a building built again is installed again first. `walk` also takes the
+refuses where the pack holds another build: a building built again is installed again first. `--second-storey` sets the
+client's second-storey visibility setting in `--mode near` (default `0`), and `--target label=x,y` (repeatable) adds
+extra walker targets in `--mode walk` (in metres from the group's south-west corner as `walk.png` shows it). `walk` also takes the
 day's views once its walkers have arrived, so one run of the client checks both, and `day` alone is seldom needed. A
 view captured after its shot had passed is taken again once, in a second short run (`retake-<label>.png`), and the
 check is refused only if it is late again; a walk is judged by its log, so a late picture of a walker refuses nothing.
@@ -511,6 +520,7 @@ holding the concept sheets, each named `NN_<what>.png`. `boxes` finds drawings o
 white if a sheet comes dark (the rail yard's first version was, and half its drawings went unfound).
 
 ```
+envkit props           [--sets tools/envkit/sets]
 envkit onboard boxes   --sheet <sheets>/NN_<what>.png --output <scratch>/boxes.png [--split <row>]
 envkit onboard sets    --spec <scratch>/spec.txt --sheets <sheets>
 envkit onboard crops   --set tools/envkit/sets/<sheet>.json --sheets <sheets> --output <scratch>/crops.png
@@ -520,6 +530,9 @@ envkit onboard types   --sheets <sheets> --output <scratch>/types.png --type <ty
 envkit onboard same    --sheets <sheets> --output <scratch>/same [--only <sheet>]
 envkit onboard revise  --decisions <scratch>/decisions.txt
 ```
+
+`envkit props` lists the props of every onboarded sheet by type and refuses any shared type without a declared `same`
+or `variant` relation.
 
 A type can be closed (`reference.CLOSED`): it has designs enough, and a set that states another made prop of it is
 refused with the props to choose a `same` from. `dumpster` is closed after the Happenstance nightclub's (user,

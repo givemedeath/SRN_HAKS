@@ -3,15 +3,15 @@
 `catalog.json` in this folder lists everything the project has added, on top of what it imported, to two kinds of
 shared game data:
 
-- rows of `srn_2da/placeables.2da`
-- tiles and groups of a tileset's set file
+- rows of `srn_2da/placeables.2da` (`placeables`)
+- tiles and groups of a tileset's set file (`tileGroups` and `terrainTiles`)
 
 An area names a placeable by its row number and a tile by its tile number, so a number once given is never changed
 or given to something else. The catalog is the record of who has which number.
 
 Imported rows are recorded separately, under `docs/imports/*-global-row-allocations.json`. The catalog starts where
 the imports end: its `baseline` gives the last imported row of the table and the number of imported tiles and groups
-of each tileset that has additions.
+of each tileset that has additions. Top-level keys are `baseline`, `placeables`, `tileGroups`, and `terrainTiles`.
 
 ## What repository verification enforces
 
@@ -39,13 +39,28 @@ A row or tile added without its entry fails verification, and so does an entry l
    has a category and rebuilds `srn_placeable/placeablepalstd.itp` (the palette is one file for all of a module's
    placeables and stays in that pack: `--palette-pack`).
 
-Running step 3 again for models that already have rows replaces their files and leaves the table alone. A model
-built again without lit parts has its old glow map, lights-out material and halo removed from the pack.
+Running step 3 again for models that already have rows replaces their files and leaves the table alone (except each
+row's light and sound, which follow the game set). Rebuilding a model without features it previously shipped removes
+the stale sidecar files from the pack (`tools/envkit/additions.py:_unlit`): glow map (`_i`), lights-out material
+(`_o`), halo (`_h`), fence wire (`_w`), glass (`_g`), and embers (`_e`).
+
+Other `envkit` commands that maintain or validate `catalog.json`, `srn_2da/placeables.2da`, and `srn_envprop`:
+
+- `python -B -m tools.envkit sounds --models <set> [--model <name> ...]`: updates `placeables.2da` sound rows from the
+  game set without rebuilding the model.
+- `python -B -m tools.envkit packed --models <set> [--built <dir> ...]`: verifies `placeables.2da`, `catalog.json`,
+  pack files, blueprints, and palette entries against the game set (and against converted output when `--built` is
+  given).
+- `python -B -m tools.envkit withdraw --models <set> --model <name> --game <game folder> [--base origin/main]`: removes
+  unpublished props from `srn_envprop`, `placeables.2da`, and `catalog.json`, renumbering later unpublished rows and
+  regenerating blueprints and the palette (refuses any row already present in `--base`).
 
 Rules the commands follow, and that a row added by hand must follow too:
 
 - rows are appended; no row is renumbered, reused or left empty
-- the label starts with `[envkit]`, as imported rows start with their own tag (`[mdrn]`)
+- the label starts with `[envkit]`, as imported rows start with their own tag (`[mdrn]`, or `[lpat]` for Lady
+  Patricia's 60 props, rows `22918`–`22977`, supported via `prefix` in `tools/envkit/library.py` and
+  `docs/placeables/library.json`)
 - the model is named `ek_<set>_<thing>` in lowercase, at most 14 characters (11 for a tile group, whose tiles add
   `_t` and two digits and are named in 15 at most: the Toolset loses a tile whose model's name is a full 16); `ek_ss_` is the Stuffer Shack set
 
@@ -57,8 +72,9 @@ the Toolset's Custom tab, which lists only the module's own. They are offered on
 tree in `placeablepal.itp`. It is rebuilt whole by `envkit blueprints` and by `envkit library` (the imported
 placeables: `docs/placeables/README.md`), so it needs the game installed; do not edit it by hand.
 
-Categories are the IDs of `placeablepal.itp`. Envkit blueprints sit under Shadowrun City (208 to 218), and each is
-listed with its category in `docs/tilesets/srx01/names.json` (`placeables`), which `tilekit merge` locks:
+Categories are the IDs of `placeablepal.itp`, defined across 9 top-level branches in `docs/placeables/categories.json`.
+Envkit blueprints sit under Shadowrun City (19 categories: IDs 208 to 226), and each is listed with its category in
+`docs/tilesets/srx01/names.json` (`placeables`), which `tilekit merge` locks:
 
 | ID | Category | Used for |
 | --- | --- | --- |
@@ -73,6 +89,14 @@ listed with its category in `docs/tilesets/srx01/names.json` (`placeables`), whi
 | 216 | Shadowrun City > Storage and Cargo | crates, racks and containers |
 | 217 | Shadowrun City > Building Parts | doors, windows, canopies and planters |
 | 218 | Shadowrun City > Shop and Workshop Fittings | shop and workshop equipment |
+| 219 | Shadowrun City > Billboards and Adverts | billboards, hoardings and street ads |
+| 220 | Shadowrun City > Road Signs and Markings | street signs, signals and road markings |
+| 221 | Shadowrun City > Street Furniture | benches, booths, kiosks and street fixtures |
+| 222 | Shadowrun City > Market and Street Food | stalls, carts and street-food fixtures |
+| 223 | Shadowrun City > Playground and Sport | playground and outdoor sport props |
+| 224 | Shadowrun City > Ground Stains and Litter | ground decals, stains and loose litter |
+| 225 | Shadowrun City > Graffiti and Bullet Holes | graffiti, tags and bullet-hole decals |
+| 226 | Shadowrun City > Buildings and Ruins | exterior buildings, shacks and ruins |
 
 A blueprint is scenery: it cannot be destroyed or used. A model with lit parts gets a blueprint that is not static,
 so a script can put its lights out; the others are static.
@@ -95,7 +119,9 @@ is the standard for those files and shows how a script uses them.
 
 A tileset's first addition needs a baseline first: add `"<name>": {"set": ..., "importedTiles": ..., "importedGroups": ...}`
 under `baseline.tilesets`, with the counts the set file has before anything is added. Running step 3 again for a
-group already installed rebuilds it under the tile numbers it has.
+group already installed rebuilds it under the tile numbers it has (recording entries under `tileGroups`), removing
+stale feature files (`_i`, `_o`, `_h`, `_w`, `_g`, `_e` via `_unlit`) and dropped group-part textures (`<name>p1`–`p9`
+via `_dropped_parts`).
 
 ## Adding something by hand
 

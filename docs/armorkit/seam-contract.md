@@ -1,9 +1,10 @@
-# Seam contract and head envelopes (version 6, 2026-11-27)
+# Seam contract and head envelopes (version 9, 2026-12-04)
 
 Measured in Phase 0 of [the plan](plan.md) on the locked Human Fit bodies in `srn_body` (`pmh0`, `pfh0`; c7 through
-version 4, the c8 necks since version 5, the c8 race necks since version 6) and
+version 4, the c8 necks since version 5, the c8 race necks since version 6, and animation clip updates through
+contract 1.11.0 in versions 7–9) and
 the published heads in `srn_head`; since version 4 the seam contract holds all 20 bodies of `srn_body`, each
-measured on its own models (**Version 4** below). The tables on this page are the two Human Fit bodies'. The numbers live in `tools/armorkit/seam-contract.json` and
+measured on its own models (**Version 4** below). The tables on this page are the two Human Fit bodies' (version 9). The numbers live in `tools/armorkit/seam-contract.json` and
 `tools/armorkit/head-envelopes.json`; this page says what they mean and how they were taken. They are
 measurements and starting rules for the pilot, not asset approvals. A change to either file is a new contract
 version, recorded here as a dated section.
@@ -72,29 +73,30 @@ which the user saw clean in the client with every end domed: turned, it stands a
 
 | Joint | Over | Under | Body | Swing p95 / max (deg) | Body ring mean / max (cm) | Envelope radius T0-T3 (cm) | Minimum overlap T0-T3 (cm) | Body skin past plane: under / over (cm) |
 |---|---|---|---|---|---|---|---|---|
-| neck | chest | neck | male | 18 / 55 | 6.4 / 8.2 | 8.6 / 9.4 / 10.7 / 13.2 | 2.3 / 2.5 / 3.0 / 3.8 | 7.1 / n/a |
-| neck | chest | neck | female | 19 / 55 | 4.9 / 5.9 | 6.3 / 7.1 / 8.4 / 10.9 | 1.8 / 2.0 / 2.5 / 3.3 | 5.3 / n/a |
-| shoulder | chest | bicep | male | 101 / 148 | 6.6 / 10.5 | 10.9 / 11.7 / 13.0 / 15.5 | 7.0 / 7.8 / 9.1 / 11.6 | 6.3 / n/a |
-| shoulder | chest | bicep | female | 101 / 151 | 4.2 / 5.2 | 5.6 / 6.4 / 7.7 / 10.2 | 4.6 / 5.4 / 6.7 / 9.2 | 2.6 / n/a |
-| elbow | bicep | forearm | male | 109 / 150 | 4.5 / 5.3 | 5.7 / 6.5 / 7.8 / 10.3 | 4.9 / 5.7 / 7.0 / 9.5 | 4.1 / 4.3 |
-| elbow | bicep | forearm | female | 109 / 146 | 3.1 / 3.4 | 3.8 / 4.5 / 5.9 / 8.3 | 3.5 / 4.3 / 5.6 / 8.1 | 2.0 / 0.5 |
-| wrist | forearm | hand | male | 51 / 105 | 3.8 / 4.3 | 4.7 / 5.5 / 6.8 / 9.3 | 4.2 / 5.0 / 6.3 / 8.8 | 1.7 / 3.2 |
-| wrist | forearm | hand | female | 52 / 107 | 2.6 / 2.8 | 3.2 / 4.0 / 5.3 / 7.8 | 3.0 / 3.8 / 5.1 / 7.6 | 0.9 / 1.1 |
-| waist | chest | pelvis | male | 37 / 96 | 13.7 / 15.9 | 16.3 / 17.1 / 18.4 / 20.9 | 10.6 / 11.2 / 12.2 / 14.1 | 0.0 / 3.0 |
-| waist | chest | pelvis | female | 37 / 96 | 9.5 / 11.9 | 12.3 / 13.1 / 14.4 / 16.9 | 7.5 / 8.1 / 9.1 / 11.0 | 4.9 / 6.1 |
-| hip | pelvis | thigh | male | 67 / 152 | 9.4 / 9.8 | 10.2 / 11.0 / 12.3 / 14.8 | 9.8 / 10.6 / 11.9 / 14.4 | 6.9 / n/a |
-| hip | pelvis | thigh | female | 67 / 149 | 9.0 / 9.7 | 10.1 / 10.9 / 12.2 / 14.7 | 9.4 / 10.2 / 11.5 / 14.0 | 11.2 / n/a |
-| knee | thigh | shin | male | 81 / 153 | 6.1 / 8.4 | 8.8 / 9.6 / 10.9 / 13.4 | 6.5 / 7.3 / 8.6 / 11.1 | 4.4 / 0.3 |
-| knee | thigh | shin | female | 80 / 154 | 4.7 / 5.3 | 5.7 / 6.5 / 7.8 / 10.3 | 5.1 / 5.9 / 7.2 / 9.8 | 4.0 / 4.0 |
-| ankle | shin | foot | male | 48 / 86 | 4.7 / 6.1 | 6.5 / 7.3 / 8.6 / 11.1 | 5.1 / 5.9 / 7.2 / 9.7 | 6.4 / 3.8 |
-| ankle | shin | foot | female | 48 / 87 | 3.4 / 4.0 | 4.4 / 5.2 / 6.5 / 9.0 | 3.8 / 4.6 / 5.9 / 8.4 | 1.7 / 1.3 |
+| neck | chest | neck | male | 17.3 / 54.6 | 6.6 / 7.0 | 7.45 / 8.25 / 9.55 / 12.05 | 2.2 / 2.4 / 2.8 / 3.6 | 7.3 / n/a |
+| neck | chest | neck | female | 17.3 / 54.6 | 5.6 / 6.3 | 6.72 / 7.52 / 8.82 / 11.32 | 1.9 / 2.1 / 2.5 / 3.3 | 6.3 / n/a |
+| shoulder | chest | bicep | male | 101.2 / 148.5 | 6.6 / 10.5 | 10.91 / 11.71 / 13.01 / 15.51 | 7.0 / 7.8 / 9.1 / 11.6 | 6.3 / n/a |
+| shoulder | chest | bicep | female | 101.1 / 151.3 | 4.2 / 5.2 | 5.62 / 6.42 / 7.72 / 10.22 | 4.6 / 5.4 / 6.7 / 9.2 | 2.6 / n/a |
+| elbow | bicep | forearm | male | 110.9 / 150.2 | 4.5 / 5.3 | 5.67 / 6.47 / 7.77 / 10.27 | 4.9 / 5.7 / 7.0 / 9.5 | 4.1 / 4.4 |
+| elbow | bicep | forearm | female | 111.1 / 146.5 | 3.1 / 3.4 | 3.75 / 4.55 / 5.85 / 8.35 | 3.5 / 4.3 / 5.6 / 8.1 | 2.0 / 0.5 |
+| wrist | forearm | hand | male | 50.5 / 105.3 | 3.8 / 4.3 | 4.74 / 5.54 / 6.84 / 9.34 | 4.2 / 5.0 / 6.3 / 8.8 | 1.7 / 3.2 |
+| wrist | forearm | hand | female | 50.4 / 107.4 | 2.6 / 2.8 | 3.19 / 3.99 / 5.29 / 7.79 | 3.0 / 3.8 / 5.1 / 7.6 | 0.9 / 1.1 |
+| waist | chest | pelvis | male | 34.1 / 96.4 | 13.7 / 15.9 | 16.33 / 17.13 / 18.43 / 20.93 | 9.6 / 10.1 / 11.0 / 12.7 | 0.0 / 3.0 |
+| waist | chest | pelvis | female | 34.1 / 96.4 | 9.5 / 11.9 | 12.31 / 13.11 / 14.41 / 16.91 | 6.7 / 7.2 / 8.1 / 9.8 | 4.9 / 6.1 |
+| hip | pelvis | thigh | male | 64.0 / 151.9 | 9.4 / 9.8 | 10.23 / 11.03 / 12.33 / 14.83 | 9.8 / 10.6 / 11.9 / 14.4 | 6.9 / n/a |
+| hip | pelvis | thigh | female | 63.7 / 148.8 | 9.0 / 9.7 | 10.13 / 10.93 / 12.23 / 14.73 | 9.4 / 10.2 / 11.5 / 14.0 | 11.2 / n/a |
+| knee | thigh | shin | male | 76.2 / 153.4 | 6.1 / 8.4 | 8.83 / 9.63 / 10.93 / 13.43 | 6.5 / 7.3 / 8.6 / 11.1 | 4.4 / 0.3 |
+| knee | thigh | shin | female | 75.2 / 154.2 | 4.7 / 5.3 | 5.74 / 6.54 / 7.84 / 10.34 | 5.2 / 6.0 / 7.2 / 9.8 | 4.0 / 4.0 |
+| ankle | shin | foot | male | 48.1 / 86.5 | 4.7 / 6.1 | 6.48 / 7.28 / 8.58 / 11.08 | 5.1 / 5.9 / 7.2 / 9.7 | 6.4 / 3.8 |
+| ankle | shin | foot | female | 48.2 / 86.9 | 3.4 / 4.0 | 4.44 / 5.24 / 6.54 / 9.04 | 3.8 / 4.6 / 5.9 / 8.4 | 1.7 / 1.3 |
 
 The numbers are the left side (the wider side sets the tier numbers; the two differ by less than 0.1 mm here).
 The last column is how far the body's own skin parts run past each plane. It is context, not a rule: the bodies
 join by matched rings, and several skin parts overlap far less than the clothing rule asks (the male pelvis stops
 on the waist plane). It has no "over" figure at the neck, shoulder and hip, where the over part is the torso.
 
-Swing was sampled over the 407 clips each body plays (every key time and the midpoints between keys). A clip
+Swing in version 9 is sampled over the 507 clips each body plays (up from 407 in versions 2–7 and 492 in version 8;
+every key time and the midpoints between keys). A clip
 name carried by several models in the body's chain plays from the nearest one; the 138 (male) and 189 (female)
 copies behind those are not sampled. The worst clips are `dodgelr` (neck, knee), `throw_gren_df` (shoulder),
 `plstab` and `victorymg` (elbow), `reload_smg_dm` (wrist), `whirlwind` (waist), `mount1start` (hip) and
@@ -167,7 +169,8 @@ bones are 2 and 3.3 cm lower. The Human and Troll female rows do not change.
   are far from round, so their overlaps are generous.
 * A head envelope is the union of all heads of a race, so one wide head sets it. The Troll envelopes are
   dominated by horns: headgear that clears them will float on a hornless Troll head. Dwarf male has one wide
-  head (beard or hair) that sets its 32 cm width.
+  head (beard or hair) that sets its 28.3 cm width (see the Head envelopes table above and
+  `tools/armorkit/head-envelopes.json`).
 * New heads change the envelopes. The file lists the heads it was measured from, and the package's test fails
   when the published heads differ from that list or an animation model in `srn_body` differs from the one the
   swing was sampled from: re-measure then. The stock animation models are not in the repository, so a change
