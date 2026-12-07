@@ -82,16 +82,18 @@ export function companionSet(source,variants){
  const tiles=/^\[TILES\]\s*\nCount=(\d+)/im.exec(text),parts=new Map([...text.matchAll(/^\[TILE(\d+)\]\n([^[]*)/gm)].map(m=>[Number(m[1]),m[2]]));
  if(!tiles||parts.size!==Number(tiles[1]))throw Error('Incomplete SRX01 set.');
  const count=Number(tiles[1]);
- let next=text.replace(/^Name=SRX01$/im,'Name=SRX01G').replace(/^Transition=15$/im,'Transition=1')
+ const next=text.replace(/^Name=SRX01$/im,'Name=SRX01G').replace(/^Transition=15$/im,'Transition=1')
   .replace(/^UnlocalizedName=.*$/im,'UnlocalizedName=SRN City Exterior (Graded)')
   .replace(/^((?:TopLeft|TopRight|BottomLeft|BottomRight)Height=)(-?\d+)$/gm,(_,key,height)=>key+Number(height)*15)
   .replace(tiles[0],tiles[0].replace(/\d+$/,count+variants.length));
+ const appended=[];
  for(const [i,{tileIndex,mask,model}] of variants.entries()){
   const block=parts.get(tileIndex);
   if(!block||!/^Doors=0\s*$/m.test(block))throw Error('Slope variants require a ground tile without door hooks.');
   const heights={BottomLeft:mask&1,BottomRight:(mask>>1)&1,TopLeft:(mask>>2)&1,TopRight:(mask>>3)&1};
-  next+=`\n[TILE${count+i}]\n`+block.trim().replace(/^Model=.*$/m,'Model='+model)
-   .replace(/^((?:TopLeft|TopRight|BottomLeft|BottomRight)Height)=-?\d+$/gm,(_,key)=>key+'='+heights[key.slice(0,-6)])+'\n';
+  appended.push(`[TILE${count+i}]\n`+block.trim().replace(/^Model=.*$/m,'Model='+model)
+   .replace(/^((?:TopLeft|TopRight|BottomLeft|BottomRight)Height)=-?\d+$/gm,(_,key)=>key+'='+heights[key.slice(0,-6)]));
  }
- return next;
+ if(!/^\[GROUPS\]$/m.test(next))throw Error('Missing SRX01 group table.');
+ return next.replace(/^\[GROUPS\]$/m,()=>appended.length?appended.join('\n\n')+'\n\n[GROUPS]':'[GROUPS]');
 }
