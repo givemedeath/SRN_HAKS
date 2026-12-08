@@ -5,12 +5,13 @@ over rows 4 and 5, and comes down a ramp at row 6 (mask 3) to the ground again. 
 two lanes of the arterial (Road, Straight 2, its rows alternating as the group lays them), the Asphalt street (local and
 collector) and the Plaza_Light walkway. A one-step hill of corner ramps stands at rows 7 and 8.
 
-Rows 10 to 16 are a raise as the Toolset paints one now: a plateau 3 m up (Tile_Height 3, the most the raise tool
-lifts), its cliff edges, the Stairway group up its west face and the Subway entrance (a door hook, type 58) on top, all
-rebuilt 3 m high (`raises`). The doors are placed where the Toolset puts a door on its hook, in metres.
+Rows 10 to 16 are a raise laid in the area file, as a tool such as SRN_SPRAWLER lays one (the Toolset cannot paint a
+tile that rises three steps inside itself): a plateau 3 m up (Tile_Height 3, the most the raise tool lifts), its cliff
+edges, the Stairway group up its west face and the Subway entrance (a door hook, type 58) on top, all rebuilt 3 m high
+(`raises`). The doors are placed where the Toolset puts a door on its hook, in metres.
 
-Walkers (a Human and a Troll) go up and down each ramp column and up and down the stair, logging where they are; the
-check reads their heights from the log (`verdict`)."""
+A Human walks each ramp column, the hill, the stair and the plateau; a Troll the arterial's west lane and the stair
+(`WALKS`). Each logs where it is, and the check reads their heights from the log (`verdict`)."""
 import math
 import re
 

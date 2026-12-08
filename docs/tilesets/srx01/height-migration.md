@@ -117,13 +117,20 @@ hand:
 python -B -m tools.tilekit heights <.are, .mod or folders> --out <folder>
 ```
 
-The tool never changes the originals. It writes migrated copies and `migration-report.json`. That report has, for
-each area:
+The tool never changes the originals. It writes a copy of every area it is given into `--out`: migrated, or as it was
+when it is left alone. It also writes `migration-report.json` there. Before writing anything it refuses:
+
+- an `--out` that is an input's own folder;
+- two areas with the same file name (their copies would overwrite each other);
+- a missing path, or one that is no .are, .mod or folder.
+
+An `--out` folder inside a folder being migrated is skipped, so a second run does not read the first run's copies.
+The report has, for each area:
 
 - the heights before and after;
 - the legacy raised tiles the area lays;
 - `manual`, for an area with raised ground: its objects there need moving (flag 2);
-- `review`, for an area laying a retired tile (flag 1).
+- `review`, for an area laying a retired tile (flag 1), whether migrated or left alone.
 
 The report's `limitations` list the flags that hold for every area.
 
