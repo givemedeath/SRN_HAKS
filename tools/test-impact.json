@@ -660,6 +660,7 @@
       "tools/envkit/tile.py"
     ],
     "tools/envkit/test_bar.py": [
+      "tools/envkit/__main__.py",
       "tools/envkit/bar.py",
       "tools/envkit/convert.py",
       "tools/envkit/glow.py",

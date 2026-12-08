@@ -226,7 +226,7 @@ envkit bar --output <root>/bar --style club|neon|scrap|lounge --piece straight1|
 ```
 
 Each piece becomes `<root>/bar/<style>-<piece, lower case>-s<seed>` (`model.glb`, its maps and `bar.json`), a folder a
-game set reads by `"source"`; a folder that is there is refused. `bar.json` gives the piece's joints (a place and a
+game set reads by `"source"`; a folder that is there, an unknown piece or style refuses the whole run before any piece is built. `bar.json` gives the piece's joints (a place and a
 heading on the floor: pieces placed joint to joint meet in one outline) and its `lit` boxes, which the game set
 copies. The styles are materials alone: `club` is the Happenstance sheet's (steel top, dark framed panels, red light
 under the top), `neon` gloss black with lines of light, `scrap` tread plate and corrugated sheet with no light, and

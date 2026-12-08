@@ -170,6 +170,7 @@ def _made(piece):
                 _post(made, step, look, side)
             flat = lambda point: (point[0] / MODULE, _v('top', (REACH - point[1]) / (2 * REACH)))
             made.quad([(0.0, 0.0, HEIGHT), rim[0], rim[1], (0.0, 0.0, HEIGHT)], [flat((0.0, 0.0)), flat(rim[0]), flat(rim[1]), flat((0.0, 0.0))], [(0, 0, 1)] * 4)
+        _cut(made, (0.0, 0.0, 0.0), -1)  # closed where it meets the run, as a run is: it stood open, a shell wherever no counter met it (review, 2026-12-08)
         return made
     modules = line(piece)
     for number, samples in enumerate(modules):  # each module's faces have the whole of the maps' width, so the maps start again at every panel
@@ -357,6 +358,7 @@ SHELVES = (HEIGHT, 1.44, 1.76)  # the heights bottles stand at: the worktop's ba
 # Rows of its maps: the counter's own bands (the top's in fewer rows), then what is the back bar's alone.
 SHELF_BANDS = {'panel': (0, 384), 'plinth': (384, 440), 'lip': (440, 468), 'strip': (468, 488), 'top': (488, 584), 'wood': (584, 648), 'back': (648, 768), 'bottles': (768, 1024)}
 SKINS = 8  # bottles' paintings, side by side in their band
+UPRIGHT_PROUD = 0.005  # an upright stands this far before the shelves' edges: in one plane with them, the game drew now one, now the other (review, 2026-12-08)
 BOTTLE_CLEAR = 0.015  # the least room between a bottle's top and what is over its shelf
 SHELF_PIECES = ('backbar1', 'backbar2')
 # A bottle's shape: the sides it is turned in, how tall and wide it is (metres, from-to), and its rings (how far up it, its width there).
@@ -425,7 +427,7 @@ def shelf_mesh(piece, seed=0):
     # counter's own rows: drawn last, the cornice's ends put half of every lit edge outside its box, and its underside
     # and the uprights' sides, inside the lit back's, lit a stripe across a steel worktop (review, 2026-12-08).
     for x in [-half + SHELF_SIDE / 2, half - SHELF_SIDE / 2, *(-half + module * MODULE for module in range(1, modules))]:
-        _upright(made, x, back, shelf_front, HEIGHT, under)
+        _upright(made, x, back, shelf_front + UPRIGHT_PROUD, HEIGHT, under)
     for module, (x0, x1) in enumerate(spans):
         for at in SHELVES[1:]:
             _slab(made, (x0, back, at - SHELF_BOARD), (x1, shelf_front, at))

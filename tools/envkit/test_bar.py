@@ -165,6 +165,31 @@ class BarTest(unittest.TestCase):
             with tempfile.TemporaryDirectory() as scratch, self.assertRaisesRegex(ValueError, 'is one of .*(backbar2|lounge): '):
                 bar.build(Path(scratch) / 'piece', piece, style)
 
+    def test_no_shelf_edge_lies_in_an_uprights_face_and_an_end_is_closed(self):
+        """Two faces in one plane are drawn now one, now the other: the shelves' edges crossed the uprights so (review, 2026-12-08)."""
+        vertices, normals, uvs, faces = bar.shelf_mesh('backbar2', 0); row = uvs[:, 1] * bar.SIZE
+        ahead = (np.abs(normals[:, 1] - 1) < 1e-9) & (vertices[:, 2] > bar.HEIGHT + 1e-6)  # what faces the room over the worktop
+        band = lambda name: (row > bar.SHELF_BANDS[name][0]) & (row < bar.SHELF_BANDS[name][1])
+        uprights, edges = set(np.round(vertices[ahead & band('panel'), 1], 6)), set(np.round(vertices[ahead & band('lip'), 1], 6))
+        self.assertTrue(uprights and edges and not uprights & edges, (uprights, edges))
+        vertices, normals, _, _ = bar.mesh('end'); joint = np.abs(vertices[:, 0] - vertices[:, 0].min()) < 1e-9
+        self.assertTrue((joint & (np.abs(normals[:, 0] + 1) < 1e-9)).any())  # a face over its joint: it stood open there
+
+    def test_the_command_refuses_a_run_before_it_builds_any_of_it(self):
+        from argparse import Namespace
+        from . import __main__ as command
+        with tempfile.TemporaryDirectory() as scratch:
+            asked = lambda *pieces, style='club': Namespace(output=scratch, style=style, piece=list(pieces), seed=0)
+            for args, said in ((asked('straight1', 'cornerout'), 'A piece of bar is one of .*backbar2: cornerout'), (asked('straight1', style='tiki'), 'A style of bar is one of'),
+                               (asked('end', 'end'), 'named once')):
+                with self.assertRaisesRegex(ValueError, said):
+                    command.command_bar(args)
+            self.assertEqual(list(Path(scratch).iterdir()), [])
+            (Path(scratch) / 'club-end-s0').mkdir()
+            with self.assertRaisesRegex(ValueError, 'fresh folder is required for each piece'):
+                command.command_bar(asked('straight1', 'end'))
+            self.assertEqual([path.name for path in Path(scratch).iterdir()], ['club-end-s0'])
+
 
 if __name__ == '__main__':
     unittest.main()

@@ -231,8 +231,16 @@ def command_local(args):
 
 def command_bar(args):
     from . import bar
-    for piece in args.piece or bar.PIECES + bar.SHELF_PIECES:
-        record = bar.build(Path(args.output) / f'{args.style}-{piece.lower()}-s{args.seed}', piece, args.style, args.seed)
+    pieces = args.piece or bar.PIECES + bar.SHELF_PIECES; folders = {piece: Path(args.output) / f'{args.style}-{piece.lower()}-s{args.seed}' for piece in pieces}
+    # Every piece is checked before any is built: a run refused part way left the pieces before it, which then refused the corrected run.
+    require(args.style in bar.STYLES, 'A style of bar is one of ' + ', '.join(bar.STYLES) + ': ' + str(args.style))
+    unknown = [piece for piece in pieces if piece not in bar.PIECES + bar.SHELF_PIECES]
+    require(not unknown, 'A piece of bar is one of ' + ', '.join(bar.PIECES + bar.SHELF_PIECES) + ': ' + ', '.join(unknown))
+    require(len(folders) == len(pieces), 'A piece is named once: ' + ', '.join(pieces))
+    there = [str(folder) for folder in folders.values() if folder.exists()]
+    require(not there, 'A fresh folder is required for each piece; these are there: ' + ', '.join(there))
+    for piece, folder in folders.items():
+        record = bar.build(folder, piece, args.style, args.seed)
         print(json.dumps({key: record[key] for key in ('piece', 'style', 'seed', 'box', 'joints', 'triangles', 'lit')}), flush=True)
 
 
