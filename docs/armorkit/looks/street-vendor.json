@@ -59,7 +59,7 @@
   },
   "forearm": {
    "cloth1": 23,
-   "cloth2": 22
+   "cloth2": 21
   },
   "hand": {
    "leather1": 22
@@ -139,7 +139,7 @@
    },
    "partColours": {
     "belt": {
-     "cloth1": 22
+     "cloth1": 23
     }
    }
   }

@@ -483,7 +483,7 @@ BELT_ROLES = 100  # a belt piece's role in `write_belt`'s joined roles: its own 
 BELT_CHANNELS = {'apron': {'leather2': 'metal2'}, 'belt': {'leather2': 'cloth1', 'cloth1': 'cloth2', 'cloth2': 'leather2'}}
 
 
-COATED_ROUGH = 0.3  # the splash-resistant apron's coated face
+COATED_ROUGH = 0.18  # the splash-resistant apron's coated face: it carries a sheen (user, 2026-12-08)
 
 
 def write_belt(xatlas, ascii_dir, resources, body, number, apron, belt, bones, wear=0.5, apron_ao=None, belt_ao=None, dirt=0.0, coated=False):
