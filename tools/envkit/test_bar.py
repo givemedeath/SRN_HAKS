@@ -66,8 +66,9 @@ class BarTest(unittest.TestCase):
                 self.assertLess(seam, 2.5 * step + 2, (style, band))  # from the last column to the first little more than from one to the next
         with self.assertRaisesRegex(ValueError, 'A style of bar is one of'):
             bar.maps('tiki')
-        self.assertEqual(bar.lit('straight2', 'dive'), [])  # no strip, nothing lit
+        self.assertEqual(bar.lit('straight2', 'scrap'), [])  # no strip, nothing lit
         box, = bar.lit('cornerOut', 'club')
+        self.assertEqual([one['part'] for one in bar.lit('end', 'neon')], ['light strip under the top', 'lines of light in the panels', "light in the top's edge"])
         self.assertEqual((box['box'][0][2], box['box'][1][2]), (round(bar.HEIGHT - bar.TOP - bar.STRIP - 0.005, 3), round(bar.HEIGHT - bar.TOP + 0.005, 3)))
 
     def test_a_piece_is_written_as_a_model_folder_and_converts_as_it_was_built(self):

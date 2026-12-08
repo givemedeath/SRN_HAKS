@@ -555,7 +555,7 @@ def main(argv=None):
     sub.set_defaults(run=command_track)
     sub = commands.add_parser('bar', help='pieces of a modular bar counter, built to one cross-section, as model folders a game set reads')
     sub.add_argument('--output', required=True, help="a folder under the set's output root: each piece gets <style>-<piece>-s<seed> in it")
-    sub.add_argument('--style', choices=['club', 'dive', 'lounge'], default='club', help="the counter's materials")
+    sub.add_argument('--style', choices=['club', 'neon', 'scrap', 'lounge'], default='club', help="the counter's materials")
     sub.add_argument('--piece', action='append', default=[], choices=['straight1', 'straight2', 'straight3', 'cornerOut', 'cornerIn', 'end'], help='limit to these pieces (repeatable)')
     sub.add_argument('--seed', type=int, default=0, help='the seed of its maps')
     sub.set_defaults(run=command_bar)

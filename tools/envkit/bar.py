@@ -38,17 +38,22 @@ INSET = 2  # pixels kept off a band's edge, so that a filtered sample stays insi
 BANDS = {'top': (0, 320), 'panel': (320, 704), 'back': (704, 880), 'plinth': (880, 936), 'lip': (936, 964), 'strip': (964, 984), 'plain': (984, 1024)}
 PIECES = ('straight1', 'straight2', 'straight3', 'cornerOut', 'cornerIn', 'end')
 
-# A style is the counter's materials: colours are linear-looking sRGB 0-1. `strip` None is a counter with no light.
+# A style is the counter's materials (user, 2026-12-07: club, neon, scrap and a corporate lounge): colours are sRGB 0-1.
+# `strip` None is a counter with no light; `glow` is how a game set tells the strip's light from what stands by it.
 STYLES = {
     # Happenstance's own (sheet 61): a worn steel top over dark panelled fronts, lit red from under the top.
-    'club': {'top': 'steel', 'topColour': (0.3, 0.31, 0.33), 'panel': 'framed', 'panelColour': (0.115, 0.095, 0.09), 'trimColour': (0.2, 0.17, 0.16),
-             'wear': (0.36, 0.2, 0.13), 'strip': (1.0, 0.1, 0.13)},
-    # A neighbourhood dive: a varnished plank top over painted boards, no light.
-    'dive': {'top': 'planks', 'topColour': (0.34, 0.2, 0.11), 'panel': 'boards', 'panelColour': (0.13, 0.2, 0.17), 'trimColour': (0.2, 0.13, 0.08),
-             'wear': (0.42, 0.33, 0.24), 'strip': None},
-    # A corporate lounge: polished black stone over pale fluted fronts with brass posts, lit cool violet.
-    'lounge': {'top': 'stone', 'topColour': (0.045, 0.045, 0.05), 'panel': 'fluted', 'panelColour': (0.62, 0.6, 0.57), 'trimColour': (0.62, 0.47, 0.2),
-               'wear': (0.4, 0.38, 0.36), 'strip': (0.62, 0.42, 1.0)},
+    'club': {'top': 'steel', 'topColour': (0.3, 0.31, 0.33), 'panel': 'framed', 'panelColour': (0.115, 0.095, 0.09), 'carcassColour': (0.1, 0.085, 0.08),
+             'trimColour': (0.2, 0.17, 0.16), 'trimMetal': 0.4, 'wear': (0.36, 0.2, 0.13), 'strip': (1.0, 0.1, 0.13), 'glow': {'saturation': 0.6, 'value': 0.6}},
+    # Black glass lit at every edge: a cyan strip under the top and in the top's edge, a magenta line in each panel.
+    'neon': {'top': 'gloss', 'topColour': (0.02, 0.02, 0.028), 'panel': 'neon', 'panelColour': (0.02, 0.02, 0.03), 'carcassColour': (0.05, 0.05, 0.06),
+             'trimColour': (0.1, 0.1, 0.12), 'trimMetal': 0.9, 'wear': (0.2, 0.2, 0.22), 'accent': (1.0, 0.12, 0.72), 'strip': (0.1, 0.9, 1.0),
+             'glow': {'saturation': 0.5, 'value': 0.6}},
+    # A gang's bar knocked up from scrap: tread plate over corrugated sheet between angle irons, a primed plate welded on, no light.
+    'scrap': {'top': 'plate', 'topColour': (0.3, 0.3, 0.31), 'panel': 'corrugated', 'panelColour': (0.36, 0.38, 0.39), 'carcassColour': (0.16, 0.15, 0.14),
+              'trimColour': (0.17, 0.16, 0.15), 'trimMetal': 0.5, 'wear': (0.38, 0.19, 0.1), 'accent': (0.36, 0.11, 0.07), 'strip': None},
+    # A corporate lounge: polished black stone over dark veneer with brass posts and a brass line, a thin warm light under the top.
+    'lounge': {'top': 'stone', 'topColour': (0.045, 0.045, 0.05), 'panel': 'veneer', 'panelColour': (0.2, 0.11, 0.06), 'carcassColour': (0.14, 0.08, 0.045),
+               'trimColour': (0.62, 0.47, 0.2), 'trimMetal': 0.9, 'wear': (0.3, 0.2, 0.12), 'strip': (1.0, 0.8, 0.5), 'glow': {'saturation': 0.3, 'value': 0.8}},
 }
 
 
@@ -219,103 +224,126 @@ def maps(style='club', seed=0):
     u = (np.arange(SIZE) + 0.5)[None, :] / SIZE; trim = np.array(look['trimColour']); wear = np.array(look['wear'])
     post = np.minimum(u, 1 - u) * MODULE < POST / 2  # half a post at each end of the module
     grain = lambda rows, across, along: _noise(rows, SIZE, rng, across, along)
+    strip = None if look['strip'] is None else np.array(look['strip'])
 
     def band(name):
         top, bottom = BANDS[name]; rows = bottom - top
         return slice(top, bottom), rows, ((np.arange(rows) + 0.5)[:, None] - INSET) / (rows - 2 * INSET)
 
     # The top.
-    rows_at, rows, v = band('top'); base = np.array(look['topColour']); edge = np.minimum(v, 1 - v).clip(0, 1)
+    rows_at, rows, v = band('top'); base = np.array(look['topColour']); edge = np.minimum(v, 1 - v).clip(0, 1); relief = np.zeros((rows, SIZE))
     if look['top'] == 'steel':  # brushed along the counter, scuffed pale where glasses stand, dull and rust-flecked at its edges
         brushed = 0.035 * grain(rows, 1.0, 140) + 0.04 * grain(rows, 40, 40); scuff = _smooth(0.6, 2.0, grain(rows, 22, 40))
         face = base * (1 + brushed)[..., None] * (1 + 0.18 * scuff)[..., None]
         rusted = _smooth(1.9, 3.0, grain(rows, 9, 14) + 1.5 * (1 - _smooth(0.0, 0.08, edge)))
         face = face * (1 - 0.75 * rusted[..., None]) + wear * 0.75 * rusted[..., None]
-        metal[rows_at] = 0.9 * (1 - rusted); rough[rows_at] = (0.38 + 0.2 * scuff + 0.4 * rusted).clip(0, 1); height[rows_at] = 0.15 * grain(rows, 2, 60)
-    elif look['top'] == 'planks':  # four planks along the counter, each its own tone, ringed and worn pale down the middle
-        plank = np.floor(v.clip(0, 0.999) * 4); tone = rng.uniform(0.82, 1.12, 4)[plank.astype(int)]
-        seam = np.abs(v * 4 - np.round(v * 4)) * rows / 4 < 1.2
-        figure = 0.1 * grain(rows, 2.5, 120) + 0.05 * np.sin(40 * v + 3 * grain(rows, 30, 200))
-        worn = _smooth(0.3, 1.8, grain(rows, 26, 60)) * _smooth(0.05, 0.35, edge)
-        face = base * (tone * (1 + figure))[..., None]; face = face * (1 - 0.35 * worn[..., None]) + wear * 0.35 * worn[..., None]
-        face = np.where(seam[..., None], face * 0.45, face)
-        rough[rows_at] = (0.35 + 0.35 * worn).clip(0, 1); height[rows_at] = 0.2 * figure - 0.8 * seam
+        metal[rows_at] = 0.9 * (1 - rusted); rough[rows_at] = (0.38 + 0.2 * scuff + 0.4 * rusted).clip(0, 1); relief = 0.15 * grain(rows, 2, 60)
+    elif look['top'] == 'plate':  # tread plate: rows of raised lozenges turned one way and the other, worn bright, grime between them
+        cell = MODULE / 32; along, across = u * MODULE / cell * np.ones((rows, 1)), v * 2 * REACH / cell * np.ones((1, SIZE))
+        turn = np.where((np.floor(along) + np.floor(across)) % 2 == 0, 1.0, -1.0); a, b = along % 1 - 0.5, across % 1 - 0.5
+        lozenge = _smooth(1.0, 0.7, ((a + turn * b) / 0.62) ** 2 + ((a - turn * b) / 0.2) ** 2)
+        rusted = _smooth(1.2, 2.4, grain(rows, 14, 22) + 1.2 * (1 - _smooth(0.0, 0.1, edge)))[..., None]
+        face = base * (0.72 + 0.6 * lozenge)[..., None] * (1 + 0.07 * grain(rows, 30, 30))[..., None] * _shade(lozenge, 0.5)[..., None]
+        face = face * (1 - 0.7 * rusted) + wear * (0.8 + 0.4 * lozenge[..., None]) * 0.7 * rusted
+        metal[rows_at] = 0.85 * (1 - rusted[..., 0]); rough[rows_at] = (0.6 - 0.25 * lozenge + 0.3 * rusted[..., 0]).clip(0, 1); relief = lozenge
+    elif look['top'] == 'gloss':  # black glass: nothing on it but a faint bloom of the room's light, and the strip's colour along its front edge
+        face = base * (1 + 0.5 * _smooth(-0.5, 1.5, grain(rows, 70, 160)))[..., None] * np.ones((rows, SIZE, 1))
+        if strip is not None:
+            face = face + strip * (0.55 * np.exp(-v / 0.02) + 0.08 * np.exp(-v / 0.12))[..., None]
+        rough[rows_at] = 0.06
     else:  # polished stone: near black, veined pale
         vein = np.abs(grain(rows, 60, 90) + 0.4 * grain(rows, 12, 16)); streak = (1 - _smooth(0.0, 0.07, vein)) * _smooth(-0.2, 0.8, grain(rows, 80, 120))
-        face = base * (1 + 0.3 * grain(rows, 40, 40))[..., None]; face = face + np.array([0.5, 0.48, 0.44]) * 0.55 * streak[..., None]
-        rough[rows_at] = 0.14 + 0.08 * streak; height[rows_at] = 0.0
-    colour[rows_at] = face * (0.8 + 0.2 * _smooth(0.0, 0.05, edge))[..., None]
+        face = base * (1 + 0.3 * grain(rows, 40, 40))[..., None]; face = face + np.array([0.5, 0.48, 0.44]) * 0.5 * streak[..., None]
+        rough[rows_at] = 0.14 + 0.08 * streak
+    colour[rows_at] = face * (0.8 + 0.2 * _smooth(0.0, 0.05, edge))[..., None]; height[rows_at] = relief
 
-    # The panelled front: a module's panel between two half posts, dirtier towards the floor.
-    rows_at, rows, v = band('panel'); base = np.array(look['panelColour']); x = u * MODULE; z = (1 - v) * (HEIGHT - TOP - PLINTH)
-    grime = 1 - 0.3 * _smooth(0.35, 0.0, z)[..., None] * (0.6 + 0.4 * _smooth(-1, 1, grain(rows, 30, 30)))[..., None]
-    bump = np.zeros((rows, SIZE))
+    # The front: a module's panel between two half posts, dirtier towards the floor where the style is a worn one.
+    rows_at, rows, v = band('panel'); base = np.array(look['panelColour']); rise = HEIGHT - TOP - PLINTH
+    x = u * MODULE * np.ones((rows, 1)); z = (1 - v) * rise * np.ones((1, SIZE)); bump = np.zeros((rows, SIZE))
+    inside = np.minimum(np.minimum(x, MODULE - x) - POST / 2 - 0.07, np.minimum(z - 0.07, rise - STRIP - 0.09 - z))  # into the panel from its border
+    glow = np.zeros((rows, SIZE))  # what of the panel is itself a light, 0-1
     if look['panel'] == 'framed':  # a raised frame about a sunk field, its edges rubbed to bare metal
-        inset_x, inset_z = np.minimum(x, MODULE - x) - POST / 2 - 0.07, np.minimum(z - 0.07, HEIGHT - TOP - PLINTH - STRIP - 0.09 - z)
-        inside = np.minimum(inset_x, inset_z) * np.ones((rows, SIZE)); sunk = _smooth(0.05, 0.062, inside); frame = _smooth(0.0, 0.01, inside) - sunk
-        bump = frame - 0.5 * sunk
+        sunk = _smooth(0.05, 0.062, inside); frame = _smooth(0.0, 0.01, inside) - sunk; bump = frame - 0.5 * sunk
         rubbed = (_smooth(1.0, 2.2, grain(rows, 5, 5)) * frame + 0.4 * _smooth(1.6, 2.8, grain(rows, 14, 20)))[..., None]
         face = base * (1 + 0.07 * grain(rows, 2, 40) + 0.08 * grain(rows, 26, 26))[..., None] * (1 - 0.22 * sunk + 0.35 * frame)[..., None]
         face = face * (1 - 0.55 * rubbed) + wear * 0.55 * rubbed
-        metal[rows_at] = 0.35 + 0.3 * rubbed[..., 0]; rough[rows_at] = 0.62
-    elif look['panel'] == 'boards':  # upright painted boards, the paint chipped to the wood at their edges and feet
-        width = MODULE / 8; board = np.floor(x / width); groove = np.abs(x / width - np.round(x / width)) * width < 0.004
-        tone = rng.uniform(0.88, 1.1, 8)[(board % 8).astype(int)]
-        chipped = _smooth(1.7, 2.8, grain(rows, 9, 5) + 1.5 * _smooth(0.25, 0.0, z) + 0.9 * (np.abs(x / width - np.round(x / width)) * width < 0.012))[..., None]
-        face = base * (tone * (1 + 0.08 * grain(rows, 60, 2)))[..., None] * np.ones((rows, SIZE, 1))
-        face = face * (1 - chipped) + wear * (1 + 0.15 * grain(rows, 50, 2))[..., None] * chipped
-        face = np.where(groove[..., None], face * 0.35, face); bump = -1.0 * groove + 0.15 * chipped[..., 0]
-        rough[rows_at] = 0.7 + 0.2 * chipped[..., 0]
-    else:  # fluted: narrow upright flutes, clean, with a brass line let in above the plinth
-        flute = MODULE / 32; phase = (x / flute) % 1.0; bump = np.sin(np.pi * phase) * np.ones((rows, 1))
-        face = base * ((0.85 + 0.15 * bump) * (1 + 0.03 * grain(rows, 40, 40)))[..., None]
-        inlay = np.broadcast_to(np.abs(z - 0.1) < 0.012, (rows, SIZE))
-        face = np.where(inlay[..., None], trim, face); metal[rows_at] = np.where(inlay, 0.9, 0.0); rough[rows_at] = np.where(inlay, 0.3, 0.45); bump = np.where(inlay, 0.0, bump)
+        metal[rows_at] = 0.35 + 0.3 * rubbed[..., 0]; rough[rows_at] = 0.62; dirt = 0.3
+    elif look['panel'] == 'neon':  # black glass with a line of light let into it, and the line's bloom on the glass about it
+        glow = np.exp(-((inside - 0.05) / 0.007) ** 2); bloom = 0.4 * np.exp(-np.abs(inside - 0.05) / 0.05) * (inside > -0.03)
+        face = base * (1 + 0.4 * _smooth(-0.5, 1.5, grain(rows, 90, 90)))[..., None] + np.array(look['accent']) * (glow + bloom)[..., None]
+        rough[rows_at] = 0.08; dirt = 0.0
+    elif look['panel'] == 'corrugated':  # corrugated sheet, rust run down it from the top and up it from the floor, a plate welded over a hole
+        pitch = MODULE / 14; wave = np.sin(2 * np.pi * x / pitch); bump = 0.8 * wave
+        run = _smooth(0.5, 2.0, grain(rows, 70, 4) + 0.8 * grain(rows, 12, 12) + 1.5 * _smooth(0.3, 0.0, z) + 0.5 * _smooth(rise - 0.25, rise, z))[..., None]
+        face = base * (0.8 + 0.22 * wave)[..., None] * (1 + 0.06 * grain(rows, 30, 30))[..., None]
+        face = face * (1 - 0.8 * run) + wear * (0.85 + 0.2 * wave)[..., None] * 0.8 * run
+        plate = np.minimum(np.minimum(x - 0.5, 0.86 - x), np.minimum(z - 0.3, 0.62 - z))  # into the plate from its edge
+        on, bead = plate > 0, (plate > -0.012) & (plate <= 0)
+        primer = np.array(look['accent']) * (1 + 0.1 * grain(rows, 8, 8) + 0.06 * grain(rows, 40, 40))[..., None]
+        face = np.where(on[..., None], primer * (0.85 + 0.15 * _smooth(0.0, 0.03, plate))[..., None], face)
+        face = np.where(bead[..., None], np.array([0.42, 0.4, 0.38]) * (1 + 0.3 * grain(rows, 3, 3))[..., None], face)
+        bump = np.where(on, 1.3, np.where(bead, 1.9 + 0.5 * grain(rows, 3, 3), bump))
+        metal[rows_at] = np.where(on, 0.2, 0.7 * (1 - run[..., 0])); rough[rows_at] = np.where(on, 0.7, 0.5 + 0.35 * run[..., 0]); dirt = 0.35
+    else:  # veneer: one sheet of dark wood, its figure running along the counter, a brass line let in near its foot
+        figure = 0.1 * grain(rows, 2.5, 200) + 0.07 * np.sin(55 * z + 2.5 * grain(rows, 40, 300)) + 0.05 * grain(rows, 50, 50)
+        face = base * (1 + figure)[..., None]; inlay = np.abs(z - 0.1) < 0.008
+        face = np.where(inlay[..., None], trim * (1 + 0.06 * grain(rows, 1, 60))[..., None], face)
+        metal[rows_at] = np.where(inlay, 0.9, 0.0); rough[rows_at] = np.where(inlay, 0.3, 0.3); bump = 0.15 * figure; dirt = 0.05
+    grime = 1 - dirt * _smooth(0.35, 0.0, z)[..., None] * (0.6 + 0.4 * _smooth(-1, 1, grain(rows, 30, 30)))[..., None]
     face = face * grime * _shade(bump)[..., None]
-    posts = np.broadcast_to(post, (rows, SIZE)); posted = trim * (1 + 0.12 * grain(rows, 40, 3) + 0.08 * grain(rows, 10, 10))[..., None]
-    posted = posted * (1 - 0.3 * _smooth(0.3, 0.0, z)[..., None]) * (0.75 + 0.25 * _smooth(0.0, POST / 2, np.minimum(u, 1 - u) * MODULE))[..., None]
-    face = np.where(posts[..., None], posted, face); bump = np.where(posts, 1.6, bump)
-    if look['panel'] == 'fluted':
-        metal[rows_at] = np.where(posts, 0.9, metal[rows_at]); rough[rows_at] = np.where(posts, 0.32, rough[rows_at])
-    if look['strip']:  # the strip's light on the panel under it, strongest at its top and between the posts
-        spill = (np.exp(-((HEIGHT - TOP - PLINTH - STRIP - z) / 0.16)) * 0.55)[..., None] * np.where(posts, 0.5, 1.0)[..., None]
-        face = face * (1 - 0.5 * spill) + np.array(look['strip']) * spill * 0.8
+    nearness = _smooth(0.0, POST / 2, np.minimum(u, 1 - u) * MODULE) * np.ones((rows, 1))  # 0 at the module's end, the post's middle
+    posted = trim * (1 + 0.1 * grain(rows, 40, 3) + 0.06 * grain(rows, 10, 10))[..., None] * (1 - dirt * _smooth(0.3, 0.0, z))[..., None] * (1.1 - 0.3 * nearness)[..., None]
+    posts = np.broadcast_to(post, (rows, SIZE)); face = np.where(posts[..., None], posted, face); bump = np.where(posts, 1.6, bump); glow = np.where(posts, 0.0, glow)
+    metal[rows_at] = np.where(posts, look['trimMetal'], metal[rows_at]); rough[rows_at] = np.where(posts, 0.35 if look['trimMetal'] > 0.5 else 0.7, rough[rows_at])
+    if strip is not None:  # the strip's light on the panel under it, strongest at its top and between the posts
+        spill = (np.exp(-((rise - STRIP - z) / 0.16)) * 0.5 * (z < rise - STRIP))[..., None] * np.where(posts, 0.5, 1.0)[..., None]
+        face = face * (1 - 0.4 * spill) + strip * spill * 0.7
     colour[rows_at] = face; height[rows_at] = 0.5 * bump
 
     # The bartender's side: two open shelves in the carcass, dark inside, a rail of trim above and between them.
-    rows_at, rows, v = band('back'); x = u * MODULE; z = (1 - v) * (HEIGHT - TOP - PLINTH)
+    rows_at, rows, v = band('back'); x = u * MODULE; z = (1 - v) * rise
     opening = (np.minimum(x, MODULE - x) > POST / 2 + 0.02) & (((z > 0.05) & (z < 0.43)) | ((z > 0.49) & (z < 0.84)))
-    carcass = np.array(look['panelColour']) * 0.9 * (1 + 0.1 * grain(rows, 2, 40) + 0.08 * grain(rows, 20, 20))[..., None]
+    side = np.array(look['carcassColour'])
+    carcass = side * (1 + 0.08 * grain(rows, 2, 40) + 0.06 * grain(rows, 20, 20))[..., None]
     depth = np.where((z > 0.49), (z - 0.49) / 0.35, (z - 0.05) / 0.38).clip(0, 1)  # darker up under each shelf's lid
-    inside = np.array(look['panelColour']) * (0.5 - 0.3 * depth)[..., None] * (1 + 0.1 * grain(rows, 12, 12))[..., None]
-    colour[rows_at] = np.where(opening[..., None], inside, carcass); height[rows_at] = np.where(opening, -1.0, 0.0); rough[rows_at] = 0.75
+    within = side * (0.5 - 0.3 * depth)[..., None] * (1 + 0.1 * grain(rows, 12, 12))[..., None]
+    colour[rows_at] = np.where(opening[..., None], within, carcass); height[rows_at] = np.where(opening, -1.0, 0.0); rough[rows_at] = 0.75
 
     # The plinth, the top's edge, the strip and the plain patch the hidden faces and the cuts are painted from.
-    rows_at, rows, v = band('plinth'); scuffed = _smooth(1.3, 2.6, grain(rows, 4, 14) + 1.4 * v)[..., None]
-    colour[rows_at] = (trim * 0.7 * (1 + 0.08 * grain(rows, 3, 30))[..., None] * (1.15 - 0.4 * v)[..., None]) * (1 - 0.5 * scuffed) + wear * 0.5 * scuffed; rough[rows_at] = 0.75
-    rows_at, rows, v = band('lip'); shine = (1 - 0.35 * np.abs(v - 0.35) * 2)[..., None]
-    top_at = BANDS['top'][0] + INSET + 2
-    colour[rows_at] = colour[BANDS['top'][0]:BANDS['top'][1]].mean((0, 1)) * shine * (1 + 0.06 * grain(rows, 1.5, 120))[..., None]
+    rows_at, rows, v = band('plinth'); scuffed = (dirt / 0.3) * _smooth(1.6, 2.8, grain(rows, 4, 14) + 1.4 * v)[..., None]
+    colour[rows_at] = (trim * 0.7 * (1 + 0.08 * grain(rows, 3, 30))[..., None] * (1.15 - 0.4 * v)[..., None]) * (1 - 0.5 * scuffed) + wear * 0.5 * scuffed
+    metal[rows_at] = look['trimMetal']; rough[rows_at] = 0.4 if look['trimMetal'] > 0.5 else 0.75
+    rows_at, rows, v = band('lip'); shine = (1 - 0.35 * np.abs(v - 0.35) * 2)[..., None]; top_at = BANDS['top'][0] + INSET + 2
+    colour[rows_at] = np.array(look['topColour']) * shine * (1 + 0.06 * grain(rows, 1.5, 120))[..., None]
+    if look['top'] == 'gloss' and strip is not None:  # the glass's edge carries the light
+        colour[rows_at] = colour[rows_at] + strip * (0.5 * np.exp(-((v - 0.5) / 0.12) ** 2))[..., None]
     metal[rows_at] = float(metal[top_at:top_at + 1].mean()); rough[rows_at] = float(rough[top_at:top_at + 1].mean())
     rows_at, rows, v = band('strip')
-    if look['strip']:  # a tube of light between the posts, in a dark channel
-        lit = (~np.broadcast_to(post, (rows, SIZE)) & (np.abs(v - 0.5) < 0.3))[..., None]
-        colour[rows_at] = np.where(lit, np.array(look['strip']), np.array(look['strip']) * 0.25 * np.ones((rows, SIZE, 1))); rough[rows_at] = 0.4
+    if strip is not None:  # a tube of light between the posts, in a dark channel
+        tube = (~np.broadcast_to(post, (rows, SIZE)) & (np.abs(v - 0.5) < 0.3))[..., None]
+        colour[rows_at] = np.where(tube, strip, strip * 0.25 * np.ones((rows, SIZE, 1))); rough[rows_at] = 0.4
     else:
         colour[rows_at] = trim * 0.7 * (1 + 0.1 * grain(rows, 2, 30))[..., None]
     rows_at, rows, v = band('plain')
-    colour[rows_at] = np.array(look['panelColour']) * 0.6 * (1 + 0.08 * grain(rows, 6, 6))[..., None]; rough[rows_at] = 0.85
+    colour[rows_at] = side * 0.6 * (1 + 0.08 * grain(rows, 6, 6))[..., None]; rough[rows_at] = 0.85
     return {'base_color': colour.clip(0, 1), 'metallic': metal.clip(0, 1), 'roughness': rough.clip(0, 1), 'normal': _relief(height) * 0.5 + 0.5}
 
 
 def lit(piece, style):
-    """The game set's `lit` boxes of a piece (`convert.load_models`): its strip of light, by its colour, wherever it
-    runs on the piece; none for a style with no light. The piece is taken as `build` writes it."""
-    if not STYLES[style]['strip']:
+    """The game set's `lit` boxes of a piece (`convert.load_models`): its strip of light and, where the style's panels
+    carry a line of light, the panels, each by the colour its light is painted in so that nothing beside it glows;
+    none for a style with no light. The piece is taken as `build` writes it."""
+    look = STYLES[style]
+    if not look['strip']:
         return []
-    vertices = mesh(piece)[0]; low, high = vertices.min(0), vertices.max(0)
-    return [{'part': 'light strip under the top', 'box': [[round(float(low[0]) - 0.01, 3), round(float(low[1]) - 0.01, 3), round(HEIGHT - TOP - STRIP - 0.005, 3)],
-                                                           [round(float(high[0]) + 0.01, 3), round(float(high[1]) + 0.01, 3), round(HEIGHT - TOP + 0.005, 3)]]}]
+    vertices = mesh(piece)[0]; low, high = vertices.min(0), vertices.max(0); test = look['glow']
+    span = lambda z0, z1: [[round(float(low[0]) - 0.01, 3), round(float(low[1]) - 0.01, 3), round(z0, 3)], [round(float(high[0]) + 0.01, 3), round(float(high[1]) + 0.01, 3), round(z1, 3)]]
+    boxes = [{'part': 'light strip under the top', 'box': span(HEIGHT - TOP - STRIP - 0.005, HEIGHT - TOP + 0.005), **test}]
+    if look['panel'] == 'neon':
+        boxes.append({'part': 'lines of light in the panels', 'box': span(PLINTH + 0.02, HEIGHT - TOP - STRIP - 0.01), 'saturation': 0.5, 'value': 0.55})
+    if look['top'] == 'gloss':
+        boxes.append({'part': "light in the top's edge", 'box': span(HEIGHT - TOP + 0.005, HEIGHT + 0.005), 'saturation': 0.5, 'value': 0.55})
+    return boxes
 
 
 def build(output, piece='straight2', style='club', seed=0):
