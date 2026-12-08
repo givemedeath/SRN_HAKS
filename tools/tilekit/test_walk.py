@@ -85,6 +85,12 @@ class Walkers(unittest.TestCase):
         self.assertLess(text.index('void Walk()'), text.index('void main()')); self.assertLess(text.index('void main()'), text.index(statement))
         self.assertNotIn('Walk', review.enter_script([{'area': 'wlk', 'label': 'row0', 'stand': [10.0, 20.0], 'facing': 90, 'distance': 70, 'pitch': 35, 'height': 1}]))
 
+    def test_a_walker_that_waits_sets_off_later_and_is_given_the_time(self):
+        legs = [[0, 'to', [1.0, 2.0, 0.0]], [0, 'ab', [3.0, 4.0, 0.0]]]
+        functions, _ = walk.script([{'tag': 'a', 'appearance': 6, 'legs': legs}, {'tag': 'b', 'appearance': 6, 'legs': legs, 'wait': 60.0}], walk.AREA)
+        self.assertIn('DelayCommand(0.0,W0());', functions); self.assertIn('DelayCommand(60.2,W1());', functions)
+        self.assertAlmostEqual(walk.seconds([{'legs': legs}, {'legs': legs, 'wait': 60.0}]), 60.0 + 2 * walk.LEG + 40.0)
+
     def test_a_bent_route_a_short_stop_a_leg_never_reached_and_a_walker_never_made_are_told(self):
         legs = [[0, 'to', [0, 0, 0]], [0, 'ab', [2, 0, 0]], [0, 'ba', [0, 0, 0]]]
         walkers = [{'tag': 'a.human', 'appearance': 6, 'legs': legs}, {'tag': 'b.troll', 'appearance': 15104, 'legs': legs}]

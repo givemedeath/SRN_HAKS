@@ -90,12 +90,17 @@ WALKS = [  # (tag, appearance, [x, y, z] points): to the first, across to the se
 ]
 
 
+WAIT = {'stair.troll': 60.0}  # seconds: the Troll sets off up the stair once the Human is back down. Sent up together, the
+# two met in the stair's one lane and the Troll gave up at its foot (2026-12-08); sent alone it climbed to 3.2 m and back
+
+
 def walkers():
     made = []
     for index, (tag, appearance, points) in enumerate(WALKS):
         at = lambda point: [*point[:2], point[2] if len(point) > 2 else 0.0]
         legs = [[0, 'to', at(points[0])], [0, 'ab', at(points[1])], [0, 'ba', at(points[0])]]
-        made.append({'tag': f'{tag}.{"troll" if appearance != 6 else "human"}', 'appearance': appearance, 'legs': legs})
+        name = f'{tag}.{"troll" if appearance != 6 else "human"}'
+        made.append({'tag': name, 'appearance': appearance, 'legs': legs, **({'wait': WAIT[name]} if name in WAIT else {})})
     return made
 
 

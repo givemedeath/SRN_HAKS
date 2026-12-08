@@ -11,7 +11,7 @@
 | Ground height along the ramps | Pass: within 5 mm of the 0 → 1 → 0 m profile on every column |
 | Grade | Pass: 10.4–10.9% over 1 m windows (10% plus logging noise) |
 | Street joins | Pass: both arterial lanes keep their kerbs, lane marks and lamps continuous across the ramp |
-| 3 m raise (rebuilt cliffs, Stairway, Subway entrance on top) walked in NWN:EE | Pass for a Human: up the stair to 3.2 m and back; the plateau holds 3.0 m. A Troll did not climb the stair |
+| 3 m raise (rebuilt cliffs, Stairway, Subway entrance on top) walked in NWN:EE | Pass: a Human and a Troll up the stair to 3.2 m and back; the plateau holds 3.0 m |
 | Subway door on the 3 m plateau | Pass: the hook's door stands at 0.0 m (3 m − 3), as the Toolset places it |
 | Toolset: paint, save, reopen a new ramp | Pass: the arterial ramp group and the Asphalt ramp |
 | Toolset: raise tool on Concrete | Pass: it lifts ground one 1 m step and rings it with ramp tiles; stacked to 3 m |
@@ -26,8 +26,8 @@ that climb a ramp (mask 0011) at row 3, run 1 m up over rows 4 and 5, and come d
 arterial columns are the two lanes of Road, Straight 2, A and B rows alternating as their groups lay them. A one-step
 hill of four corner ramps (masks 1000, 0100, 0010, 0001 in the tile's frame) stands at rows 7 and 8.
 
-Each walker goes to the south end, across to the north end (up and down), then back (up and down again). Two runs
-(2026-12-07 and 2026-12-08) agree:
+Each walker goes to the south end, across to the north end (up and down), then back (up and down again). Three runs
+(2026-12-07 and two on 2026-12-08) agree:
 
 | Walker | Legs reached | Highest (m) | Worst height error (m) | Steepest grade |
 |---|---|---|---|---|
@@ -57,7 +57,7 @@ Stairway (`srx01_h0050`, `h0291`, `h0292`) up the west face, and the Subway entr
 |---|---|
 | stair.human: bottom → top → bottom | 0.2 → 3.2 → 0.2 m, every leg reached |
 | plateau.human, across the top | 3.0 m throughout |
-| stair.troll | did not move from the stair's foot |
+| stair.troll: bottom → top → bottom | 0.2 → 3.2 → 0.2 m, every leg reached (third run, set off after the Human) |
 | Subway door | at 0.0 m, on its hook |
 
 The stair is a 3 m flight with 0.2 m risers beside a 3 m retaining wall. The cliff reads as a retaining wall with its
@@ -68,8 +68,12 @@ texture at its own scale.
 ![3 m cliff](ramp-validation/raise-cliff.jpg)
 ![Subway entrance on the plateau](ramp-validation/raise-subway.jpg)
 
-**Follow-up:** the Troll (appearance 15104) found no path up the stair. Whether the 15 m source stair let a Troll
-up was not tested.
+**The Troll and the stair (2026-12-08):** in the first 3 m run the Troll (appearance 15104) stopped 4 m short of the
+stair's foot. It had set off beside the Human, 1 m apart, and gave up as the two met at the stair's one lane
+(4.8 m wide). The stair is not at fault: both appearances have the same personal space (0.3 m), and a Troll sent alone
+climbed to 3.2 m and back. The check now holds the Troll back 60 s (`ramp_check.WAIT`, a walker's `wait` in
+`walk.script`), and in the third full run both walkers climbed the stair and came back. The ramp results matched the
+earlier runs.
 
 ## NWN:EE: the border
 
