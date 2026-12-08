@@ -32,6 +32,7 @@ OVERLAP = 0.010  # metres the bib runs down past the waist, and the skirt up pas
 STRAP = (0.022, 0.003, 0.003)  # metres: the neck strap's width, thickness and how far it lies off what it crosses
 STRAP_FROM = np.radians(52)  # round the neck from the front where it leaves the shoulders for the bib's corners
 RING = (0.016, 0.016, 0.004)  # metres: the strap's rings at the bib's top corners
+RING_ABOVE = 0.004  # metres a ring stands above the bib's top
 BADGE = (0.054, 0.078, 0.0025)  # metres: the permit's card, wide, tall and thick
 BADGE_AT = (-0.055, 0.045)  # metres: its middle across the bib (body left is -x) and its top below the bib's
 CLIP = (0.014, 0.022, 0.005)
@@ -125,8 +126,10 @@ def made(bones, worn, chest):
     distance, _ = lanyard.hits(origins, np.tile([0.0, -1.0, 0.0], (len(origins), 1)), *worn)
     front = (origins[:, 1] - distance).reshape(BIB_ROWS, BIB_COLUMNS)
     front = np.where(np.isfinite(front), front, np.nanmin(front))
-    padded = np.pad(front, 1, mode='edge')
-    front = np.max([padded[1 + dr:1 + dr + BIB_ROWS, 1 + dc:1 + dc + BIB_COLUMNS] for dr in (-1, 0, 1) for dc in (-1, 0, 1)], axis=0)
+    # bridged across each row (between the breasts), not from the rows below: taking the bust's front, the top's
+    # corners stood off the upper chest and came through a jacket worn over it (pfh0, 2026-12-08)
+    padded = np.pad(front, ((0, 0), (1, 1)), mode='edge')
+    front = np.max([padded[:, 1 + dc:1 + dc + BIB_COLUMNS] for dc in (-1, 0, 1)], axis=0)
     # below the chest's fullest it runs straight to the waist, where the belt holds it to what is worn
     fullest = np.argmax(front, axis=0)
     for c in range(BIB_COLUMNS):
@@ -166,8 +169,9 @@ def made(bones, worn, chest):
     path = np.vstack([corners[0][None], descent(corners[0], back[0]), back, descent(back[-1], corners[1]), corners[1][None]])
     path = _evened(path)
     _swept(build, path, pivot, 'strap')
-    for corner in corners:  # a ring where the strap meets each corner
-        v, f = rounded_box(corner + np.array([RING[0] / 2, 0.0, RING[1] * 0.6]), np.array([-1.0, 0.0, 0.0]), np.array([0.0, 0.0, 1.0]),
+    for corner in corners:  # a ring where the strap meets each corner, mostly over the bib: standing 1 cm above its top,
+        # where the chest falls back, it came through a jacket worn over it (pfh0, 2026-12-08)
+        v, f = rounded_box(corner + np.array([RING[0] / 2, 0.0, RING_ABOVE]), np.array([-1.0, 0.0, 0.0]), np.array([0.0, 0.0, 1.0]),
                            np.array([0.0, 1.0, 0.0]), RING, 0.004, middle=False, steps=1)
         _wound(build, build.add_points(v)[f], ['ring'] * len(f))
     # the permit badge, clipped to the bib's left side

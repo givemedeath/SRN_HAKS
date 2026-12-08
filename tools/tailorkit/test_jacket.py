@@ -61,6 +61,15 @@ class JacketTest(unittest.TestCase):
         points = np.array([[0.3, 0.6, 0.2], [0.8, 0.1, -0.1], [1.5, 0.5, 0.3]])
         np.testing.assert_allclose(jacket.on_surface(points, square, faces), [[0.3, 0.6, 0], [0.8, 0.1, 0], [1, 0.5, 0]], atol=1e-12)
 
+    def test_a_dip_in_the_hem_is_levelled_straight_round(self):
+        vertices, faces = jacket.subdivided(*tube(rings=12, around=48, radius=0.15, height=0.6))
+        front = (vertices[:, 1] > 0.148) & (vertices[:, 2] < 0.06)
+        vertices[front, 2] -= 0.05  # a narrow point at the front
+        level = jacket.levelled(vertices, faces, np.array([0.0, 0.0, 0.3]), np.zeros(len(vertices)))
+        self.assertGreater(level[front, 2].min(), vertices[front, 2].min() + 0.04)
+        self.assertAlmostEqual(level[:, 2].min(), 0.0, places=6)  # straight at the hem's own height
+        np.testing.assert_allclose(level[vertices[:, 2] > 0.3], vertices[vertices[:, 2] > 0.3])  # above the ease untouched
+
     def test_an_arm_turns_out_about_its_shoulder_by_its_weights(self):
         joints = {'lbicep_g': np.array([-0.2, 0, 1.4]), 'rbicep_g': np.array([0.2, 0, 1.4])}
         points = np.array([[-0.2, 0, 1.0], [0.2, 0, 1.0], [0, 0, 1.0]])

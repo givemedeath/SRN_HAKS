@@ -40,12 +40,15 @@ SLEEVE_FROM = 0.3  # the share of a triangle's weight on an arm from which it is
 EVEN = (3, 0.4)  # rounds the subdivided donor is evened over its neighbours, and how far each: its facets rounded off
 SETTLE = (1, 0.35)  # rounds the puffed shell is evened over, and how far each: its creases at the hem and in the armpit settled
 HEM_BINS = 48  # directions round the trunk the hem's height is read in
+HEM_EASE = 0.06  # metres up from the hem the trunk is eased over to level it: the donor's hem fell 3 cm to a point at
+# the middle of the back and front (the zip, 2026-12-08); a puffer's hem runs straight round
 HEM_ROOM = 0.012  # metres below the waist the jacket stands outside the trunk's girth at the waist at most: it hangs straight
 BAFFLE = (0.085, 0.068)  # metres from stitch line to stitch line, round the body and down the sleeves
 PUFF = (0.006, 0.016)  # metres the shell stands out at a stitch line, and more at a baffle's middle: rowed, 2 mm
 # more at the stitch lines, the coarse columns between its points lying that far inside the fitted surface
-SNUG = ((0.05, 0.05, 0.25), (0.02, 0.04, 0.35), (0.03, 0.05, 0.3), (0.012, 0.03, 0.3))  # (from the edge, over, the least share
-# of the puff) at the collar's top, the hem, each cuff (knit bands, close) and an open jacket's zipped edges
+SNUG = ((0.05, 0.05, 0.25), (0.02, 0.04, 0.35), (0.03, 0.05, 0.3), (0.012, 0.03, 0.0))  # (from the edge, over, the least share
+# of the puff) at the collar's top, the hem, each cuff (knit bands, close) and an open jacket's zipped edges, flat
+# there: puffed a third, each baffle stepped the edge out and back, a saw-tooth down each front (2026-12-08)
 HIDE = ('CHEST', 'BICEPR', 'BICEPL', 'FORER', 'FOREL')  # zipped shut, it covers the shirt too; the gloves show below its cuffs
 OPEN_HIDE = ('BICEPR', 'BICEPL', 'FORER', 'FOREL')  # worn open, the shirt shows between its fronts
 OPEN = (0.05, 0.11)  # metres from the middle to each front's edge at the collar's top and at the hem, an open jacket's V
@@ -364,6 +367,26 @@ def on_surface(points, vertices, faces, near=12):
     return candidates[np.arange(len(points)), best]
 
 
+def levelled(vertices, faces, torso, on_arm, ease=HEM_EASE):
+    """The jacket's hem run straight round: direction by direction round the trunk its lowest point set at the hem's
+    median height and the trunk eased to it over `ease` metres above."""
+    vertices = np.array(vertices, float)
+    rel = vertices - torso
+    which = (((np.arctan2(rel[:, 1], rel[:, 0]) + np.pi) / (2 * np.pi) * HEM_BINS).astype(int)) % HEM_BINS
+    trunk = on_arm < 0.3
+    lowest = np.full(HEM_BINS, np.inf)
+    np.minimum.at(lowest, which[trunk], vertices[trunk, 2])
+    found = np.isfinite(lowest)
+    lowest = np.where(found, lowest, np.median(lowest[found]))
+    level = float(np.median(lowest[found]))
+    low = lowest[which]
+    top = max(level, float(lowest.max())) + ease
+    eased = trunk & (vertices[:, 2] < top)
+    z = vertices[eased, 2]
+    vertices[eased, 2] = top - (top - z) * (top - level) / (top - low[eased])
+    return evened(vertices, faces, 2, 0.3, keep=~eased)
+
+
 def marks_of(vertices, frames, arms):
     """What puffing and painting read per point: where round the body's baffles and down each sleeve's, how far from
     the collar's top, the hem and each cuff, and how much of it is sleeve."""
@@ -471,7 +494,9 @@ def lined_front(vertices, faces, torso, on_arm, marked, gap=shell.GAP):
     inside, are left unlined (`robe.BUDGET`). `lining` flags the vertices added, `source` the shell vertex each copies
     (its weights); `marked` flags the fronts' edges (`_front_rim`)."""
     centre = vertices[faces].mean(axis=1)
-    front = (centre[:, 1] > torso[1]) & (on_arm[faces].mean(axis=1) < 0.3)
+    up = np.abs(_unit(np.cross(vertices[faces[:, 1]] - vertices[faces[:, 0]], vertices[faces[:, 2]] - vertices[faces[:, 0]]))[:, 2])
+    # the fronts' walls only: lined too, the hem's underside and the collar's top folded out at the corners (2026-12-08)
+    front = (centre[:, 1] > torso[1]) & (on_arm[faces].mean(axis=1) < 0.3) & (up < 0.5)
     used = np.unique(faces[front])
     copy = np.full(len(vertices), -1)
     copy[used] = len(vertices) + np.arange(len(used))
@@ -496,7 +521,9 @@ def made(base_mesh, body_pack, body, outfit=None, open_front=False):
     fitted, faces, frames, bones, matrix, record = robe.rig(*base_mesh[:2], body_pack, body, outfit)
     require('coat' not in record, 'A hip-length jacket rides no coat bones')
     arms = arm_share(bones, matrix)
-    surface = boxed(cuffed(fitted, frames, arms), faces, frames, np.maximum(arms['l'], arms['r'])), faces
+    torso = np.asarray(frames['torso_g'], float)[:3, 3]
+    surface = boxed(cuffed(fitted, frames, arms), faces, frames, np.maximum(arms['l'], arms['r']))
+    surface = levelled(surface, faces, torso, np.maximum(arms['l'], arms['r'])), faces
     kept = np.unique(base_mesh[2])  # fitted fine, built coarse: the finer cuts' points dropped (`rowed` rebuilds them)
     index = np.full(len(fitted), -1)
     index[kept] = np.arange(len(kept))
