@@ -3740,6 +3740,510 @@
    "added": "2026-12-04",
    "blueprint": "ek_st_library",
    "category": 218
+  },
+  {
+   "row": 23020,
+   "model": "ek_bar_c_s1",
+   "label": "[envkit]Bar Counter, Club, Straight 1 m",
+   "pack": "srn_envprop",
+   "lights": {
+    "lit": "ek_bar_c_s1",
+    "out": "ek_bar_c_s1_o",
+    "glow": "ek_bar_c_s1_i"
+   },
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/bar-game.json",
+   "provenance": "Envkit bar counters (procedural)",
+   "added": "2026-12-08",
+   "blueprint": "ek_bar_c_s1",
+   "category": 218
+  },
+  {
+   "row": 23021,
+   "model": "ek_bar_c_s2",
+   "label": "[envkit]Bar Counter, Club, Straight 2 m",
+   "pack": "srn_envprop",
+   "lights": {
+    "lit": "ek_bar_c_s2",
+    "out": "ek_bar_c_s2_o",
+    "glow": "ek_bar_c_s2_i"
+   },
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/bar-game.json",
+   "provenance": "Envkit bar counters (procedural)",
+   "added": "2026-12-08",
+   "blueprint": "ek_bar_c_s2",
+   "category": 218
+  },
+  {
+   "row": 23022,
+   "model": "ek_bar_c_s3",
+   "label": "[envkit]Bar Counter, Club, Straight 3 m",
+   "pack": "srn_envprop",
+   "lights": {
+    "lit": "ek_bar_c_s3",
+    "out": "ek_bar_c_s3_o",
+    "glow": "ek_bar_c_s3_i"
+   },
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/bar-game.json",
+   "provenance": "Envkit bar counters (procedural)",
+   "added": "2026-12-08",
+   "blueprint": "ek_bar_c_s3",
+   "category": 218
+  },
+  {
+   "row": 23023,
+   "model": "ek_bar_c_cout",
+   "label": "[envkit]Bar Counter, Club, Corner, Outside",
+   "pack": "srn_envprop",
+   "lights": {
+    "lit": "ek_bar_c_cout",
+    "out": "ek_bar_c_cout_o",
+    "glow": "ek_bar_c_cout_i"
+   },
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/bar-game.json",
+   "provenance": "Envkit bar counters (procedural)",
+   "added": "2026-12-08",
+   "blueprint": "ek_bar_c_cout",
+   "category": 218
+  },
+  {
+   "row": 23024,
+   "model": "ek_bar_c_cin",
+   "label": "[envkit]Bar Counter, Club, Corner, Inside",
+   "pack": "srn_envprop",
+   "lights": {
+    "lit": "ek_bar_c_cin",
+    "out": "ek_bar_c_cin_o",
+    "glow": "ek_bar_c_cin_i"
+   },
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/bar-game.json",
+   "provenance": "Envkit bar counters (procedural)",
+   "added": "2026-12-08",
+   "blueprint": "ek_bar_c_cin",
+   "category": 218
+  },
+  {
+   "row": 23025,
+   "model": "ek_bar_c_end",
+   "label": "[envkit]Bar Counter, Club, End Cap",
+   "pack": "srn_envprop",
+   "lights": {
+    "lit": "ek_bar_c_end",
+    "out": "ek_bar_c_end_o",
+    "glow": "ek_bar_c_end_i"
+   },
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/bar-game.json",
+   "provenance": "Envkit bar counters (procedural)",
+   "added": "2026-12-08",
+   "blueprint": "ek_bar_c_end",
+   "category": 218
+  },
+  {
+   "row": 23026,
+   "model": "ek_bar_n_s1",
+   "label": "[envkit]Bar Counter, Neon, Straight 1 m",
+   "pack": "srn_envprop",
+   "lights": {
+    "lit": "ek_bar_n_s1",
+    "out": "ek_bar_n_s1_o",
+    "glow": "ek_bar_n_s1_i"
+   },
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/bar-game.json",
+   "provenance": "Envkit bar counters (procedural)",
+   "added": "2026-12-08",
+   "blueprint": "ek_bar_n_s1",
+   "category": 218
+  },
+  {
+   "row": 23027,
+   "model": "ek_bar_n_s2",
+   "label": "[envkit]Bar Counter, Neon, Straight 2 m",
+   "pack": "srn_envprop",
+   "lights": {
+    "lit": "ek_bar_n_s2",
+    "out": "ek_bar_n_s2_o",
+    "glow": "ek_bar_n_s2_i"
+   },
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/bar-game.json",
+   "provenance": "Envkit bar counters (procedural)",
+   "added": "2026-12-08",
+   "blueprint": "ek_bar_n_s2",
+   "category": 218
+  },
+  {
+   "row": 23028,
+   "model": "ek_bar_n_s3",
+   "label": "[envkit]Bar Counter, Neon, Straight 3 m",
+   "pack": "srn_envprop",
+   "lights": {
+    "lit": "ek_bar_n_s3",
+    "out": "ek_bar_n_s3_o",
+    "glow": "ek_bar_n_s3_i"
+   },
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/bar-game.json",
+   "provenance": "Envkit bar counters (procedural)",
+   "added": "2026-12-08",
+   "blueprint": "ek_bar_n_s3",
+   "category": 218
+  },
+  {
+   "row": 23029,
+   "model": "ek_bar_n_cout",
+   "label": "[envkit]Bar Counter, Neon, Corner, Outside",
+   "pack": "srn_envprop",
+   "lights": {
+    "lit": "ek_bar_n_cout",
+    "out": "ek_bar_n_cout_o",
+    "glow": "ek_bar_n_cout_i"
+   },
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/bar-game.json",
+   "provenance": "Envkit bar counters (procedural)",
+   "added": "2026-12-08",
+   "blueprint": "ek_bar_n_cout",
+   "category": 218
+  },
+  {
+   "row": 23030,
+   "model": "ek_bar_n_cin",
+   "label": "[envkit]Bar Counter, Neon, Corner, Inside",
+   "pack": "srn_envprop",
+   "lights": {
+    "lit": "ek_bar_n_cin",
+    "out": "ek_bar_n_cin_o",
+    "glow": "ek_bar_n_cin_i"
+   },
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/bar-game.json",
+   "provenance": "Envkit bar counters (procedural)",
+   "added": "2026-12-08",
+   "blueprint": "ek_bar_n_cin",
+   "category": 218
+  },
+  {
+   "row": 23031,
+   "model": "ek_bar_n_end",
+   "label": "[envkit]Bar Counter, Neon, End Cap",
+   "pack": "srn_envprop",
+   "lights": {
+    "lit": "ek_bar_n_end",
+    "out": "ek_bar_n_end_o",
+    "glow": "ek_bar_n_end_i"
+   },
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/bar-game.json",
+   "provenance": "Envkit bar counters (procedural)",
+   "added": "2026-12-08",
+   "blueprint": "ek_bar_n_end",
+   "category": 218
+  },
+  {
+   "row": 23032,
+   "model": "ek_bar_s_s1",
+   "label": "[envkit]Bar Counter, Scrap, Straight 1 m",
+   "pack": "srn_envprop",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/bar-game.json",
+   "provenance": "Envkit bar counters (procedural)",
+   "added": "2026-12-08",
+   "blueprint": "ek_bar_s_s1",
+   "category": 218
+  },
+  {
+   "row": 23033,
+   "model": "ek_bar_s_s2",
+   "label": "[envkit]Bar Counter, Scrap, Straight 2 m",
+   "pack": "srn_envprop",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/bar-game.json",
+   "provenance": "Envkit bar counters (procedural)",
+   "added": "2026-12-08",
+   "blueprint": "ek_bar_s_s2",
+   "category": 218
+  },
+  {
+   "row": 23034,
+   "model": "ek_bar_s_s3",
+   "label": "[envkit]Bar Counter, Scrap, Straight 3 m",
+   "pack": "srn_envprop",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/bar-game.json",
+   "provenance": "Envkit bar counters (procedural)",
+   "added": "2026-12-08",
+   "blueprint": "ek_bar_s_s3",
+   "category": 218
+  },
+  {
+   "row": 23035,
+   "model": "ek_bar_s_cout",
+   "label": "[envkit]Bar Counter, Scrap, Corner, Outside",
+   "pack": "srn_envprop",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/bar-game.json",
+   "provenance": "Envkit bar counters (procedural)",
+   "added": "2026-12-08",
+   "blueprint": "ek_bar_s_cout",
+   "category": 218
+  },
+  {
+   "row": 23036,
+   "model": "ek_bar_s_cin",
+   "label": "[envkit]Bar Counter, Scrap, Corner, Inside",
+   "pack": "srn_envprop",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/bar-game.json",
+   "provenance": "Envkit bar counters (procedural)",
+   "added": "2026-12-08",
+   "blueprint": "ek_bar_s_cin",
+   "category": 218
+  },
+  {
+   "row": 23037,
+   "model": "ek_bar_s_end",
+   "label": "[envkit]Bar Counter, Scrap, End Cap",
+   "pack": "srn_envprop",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/bar-game.json",
+   "provenance": "Envkit bar counters (procedural)",
+   "added": "2026-12-08",
+   "blueprint": "ek_bar_s_end",
+   "category": 218
+  },
+  {
+   "row": 23038,
+   "model": "ek_bar_l_s1",
+   "label": "[envkit]Bar Counter, Lounge, Straight 1 m",
+   "pack": "srn_envprop",
+   "lights": {
+    "lit": "ek_bar_l_s1",
+    "out": "ek_bar_l_s1_o",
+    "glow": "ek_bar_l_s1_i"
+   },
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/bar-game.json",
+   "provenance": "Envkit bar counters (procedural)",
+   "added": "2026-12-08",
+   "blueprint": "ek_bar_l_s1",
+   "category": 218
+  },
+  {
+   "row": 23039,
+   "model": "ek_bar_l_s2",
+   "label": "[envkit]Bar Counter, Lounge, Straight 2 m",
+   "pack": "srn_envprop",
+   "lights": {
+    "lit": "ek_bar_l_s2",
+    "out": "ek_bar_l_s2_o",
+    "glow": "ek_bar_l_s2_i"
+   },
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/bar-game.json",
+   "provenance": "Envkit bar counters (procedural)",
+   "added": "2026-12-08",
+   "blueprint": "ek_bar_l_s2",
+   "category": 218
+  },
+  {
+   "row": 23040,
+   "model": "ek_bar_l_s3",
+   "label": "[envkit]Bar Counter, Lounge, Straight 3 m",
+   "pack": "srn_envprop",
+   "lights": {
+    "lit": "ek_bar_l_s3",
+    "out": "ek_bar_l_s3_o",
+    "glow": "ek_bar_l_s3_i"
+   },
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/bar-game.json",
+   "provenance": "Envkit bar counters (procedural)",
+   "added": "2026-12-08",
+   "blueprint": "ek_bar_l_s3",
+   "category": 218
+  },
+  {
+   "row": 23041,
+   "model": "ek_bar_l_cout",
+   "label": "[envkit]Bar Counter, Lounge, Corner, Outside",
+   "pack": "srn_envprop",
+   "lights": {
+    "lit": "ek_bar_l_cout",
+    "out": "ek_bar_l_cout_o",
+    "glow": "ek_bar_l_cout_i"
+   },
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/bar-game.json",
+   "provenance": "Envkit bar counters (procedural)",
+   "added": "2026-12-08",
+   "blueprint": "ek_bar_l_cout",
+   "category": 218
+  },
+  {
+   "row": 23042,
+   "model": "ek_bar_l_cin",
+   "label": "[envkit]Bar Counter, Lounge, Corner, Inside",
+   "pack": "srn_envprop",
+   "lights": {
+    "lit": "ek_bar_l_cin",
+    "out": "ek_bar_l_cin_o",
+    "glow": "ek_bar_l_cin_i"
+   },
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/bar-game.json",
+   "provenance": "Envkit bar counters (procedural)",
+   "added": "2026-12-08",
+   "blueprint": "ek_bar_l_cin",
+   "category": 218
+  },
+  {
+   "row": 23043,
+   "model": "ek_bar_l_end",
+   "label": "[envkit]Bar Counter, Lounge, End Cap",
+   "pack": "srn_envprop",
+   "lights": {
+    "lit": "ek_bar_l_end",
+    "out": "ek_bar_l_end_o",
+    "glow": "ek_bar_l_end_i"
+   },
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/bar-game.json",
+   "provenance": "Envkit bar counters (procedural)",
+   "added": "2026-12-08",
+   "blueprint": "ek_bar_l_end",
+   "category": 218
+  },
+  {
+   "row": 23044,
+   "model": "ek_bar_c_bb1",
+   "label": "[envkit]Back Bar, Club, 1 m",
+   "pack": "srn_envprop",
+   "lights": {
+    "lit": "ek_bar_c_bb1",
+    "out": "ek_bar_c_bb1_o",
+    "glow": "ek_bar_c_bb1_i"
+   },
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/bar-game.json",
+   "provenance": "Envkit bar counters (procedural)",
+   "added": "2026-12-08",
+   "blueprint": "ek_bar_c_bb1",
+   "category": 218
+  },
+  {
+   "row": 23045,
+   "model": "ek_bar_c_bb2",
+   "label": "[envkit]Back Bar, Club, 2 m",
+   "pack": "srn_envprop",
+   "lights": {
+    "lit": "ek_bar_c_bb2",
+    "out": "ek_bar_c_bb2_o",
+    "glow": "ek_bar_c_bb2_i"
+   },
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/bar-game.json",
+   "provenance": "Envkit bar counters (procedural)",
+   "added": "2026-12-08",
+   "blueprint": "ek_bar_c_bb2",
+   "category": 218
+  },
+  {
+   "row": 23046,
+   "model": "ek_bar_n_bb1",
+   "label": "[envkit]Back Bar, Neon, 1 m",
+   "pack": "srn_envprop",
+   "lights": {
+    "lit": "ek_bar_n_bb1",
+    "out": "ek_bar_n_bb1_o",
+    "glow": "ek_bar_n_bb1_i"
+   },
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/bar-game.json",
+   "provenance": "Envkit bar counters (procedural)",
+   "added": "2026-12-08",
+   "blueprint": "ek_bar_n_bb1",
+   "category": 218
+  },
+  {
+   "row": 23047,
+   "model": "ek_bar_n_bb2",
+   "label": "[envkit]Back Bar, Neon, 2 m",
+   "pack": "srn_envprop",
+   "lights": {
+    "lit": "ek_bar_n_bb2",
+    "out": "ek_bar_n_bb2_o",
+    "glow": "ek_bar_n_bb2_i"
+   },
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/bar-game.json",
+   "provenance": "Envkit bar counters (procedural)",
+   "added": "2026-12-08",
+   "blueprint": "ek_bar_n_bb2",
+   "category": 218
+  },
+  {
+   "row": 23048,
+   "model": "ek_bar_s_bb1",
+   "label": "[envkit]Back Bar, Scrap, 1 m",
+   "pack": "srn_envprop",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/bar-game.json",
+   "provenance": "Envkit bar counters (procedural)",
+   "added": "2026-12-08",
+   "blueprint": "ek_bar_s_bb1",
+   "category": 218
+  },
+  {
+   "row": 23049,
+   "model": "ek_bar_s_bb2",
+   "label": "[envkit]Back Bar, Scrap, 2 m",
+   "pack": "srn_envprop",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/bar-game.json",
+   "provenance": "Envkit bar counters (procedural)",
+   "added": "2026-12-08",
+   "blueprint": "ek_bar_s_bb2",
+   "category": 218
+  },
+  {
+   "row": 23050,
+   "model": "ek_bar_l_bb1",
+   "label": "[envkit]Back Bar, Lounge, 1 m",
+   "pack": "srn_envprop",
+   "lights": {
+    "lit": "ek_bar_l_bb1",
+    "out": "ek_bar_l_bb1_o",
+    "glow": "ek_bar_l_bb1_i"
+   },
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/bar-game.json",
+   "provenance": "Envkit bar counters (procedural)",
+   "added": "2026-12-08",
+   "blueprint": "ek_bar_l_bb1",
+   "category": 218
+  },
+  {
+   "row": 23051,
+   "model": "ek_bar_l_bb2",
+   "label": "[envkit]Back Bar, Lounge, 2 m",
+   "pack": "srn_envprop",
+   "lights": {
+    "lit": "ek_bar_l_bb2",
+    "out": "ek_bar_l_bb2_o",
+    "glow": "ek_bar_l_bb2_i"
+   },
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/bar-game.json",
+   "provenance": "Envkit bar counters (procedural)",
+   "added": "2026-12-08",
+   "blueprint": "ek_bar_l_bb2",
+   "category": 218
   }
  ],
  "tileGroups": [

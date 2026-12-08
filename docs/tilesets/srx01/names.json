@@ -2150,7 +2150,7 @@
    },
    {
     "name": "Shop and Workshop Fittings",
-    "blueprints": 47
+    "blueprints": 79
    }
   ],
   "blueprints": [
@@ -3401,6 +3401,166 @@
    {
     "resref": "ek_st_library",
     "name": "Spiritech, Library Shelf",
+    "to": "Shadowrun City > Shop and Workshop Fittings"
+   },
+   {
+    "resref": "ek_bar_c_s1",
+    "name": "Bar Counter, Club, Straight 1 m",
+    "to": "Shadowrun City > Shop and Workshop Fittings"
+   },
+   {
+    "resref": "ek_bar_c_s2",
+    "name": "Bar Counter, Club, Straight 2 m",
+    "to": "Shadowrun City > Shop and Workshop Fittings"
+   },
+   {
+    "resref": "ek_bar_c_s3",
+    "name": "Bar Counter, Club, Straight 3 m",
+    "to": "Shadowrun City > Shop and Workshop Fittings"
+   },
+   {
+    "resref": "ek_bar_c_cout",
+    "name": "Bar Counter, Club, Corner, Outside",
+    "to": "Shadowrun City > Shop and Workshop Fittings"
+   },
+   {
+    "resref": "ek_bar_c_cin",
+    "name": "Bar Counter, Club, Corner, Inside",
+    "to": "Shadowrun City > Shop and Workshop Fittings"
+   },
+   {
+    "resref": "ek_bar_c_end",
+    "name": "Bar Counter, Club, End Cap",
+    "to": "Shadowrun City > Shop and Workshop Fittings"
+   },
+   {
+    "resref": "ek_bar_n_s1",
+    "name": "Bar Counter, Neon, Straight 1 m",
+    "to": "Shadowrun City > Shop and Workshop Fittings"
+   },
+   {
+    "resref": "ek_bar_n_s2",
+    "name": "Bar Counter, Neon, Straight 2 m",
+    "to": "Shadowrun City > Shop and Workshop Fittings"
+   },
+   {
+    "resref": "ek_bar_n_s3",
+    "name": "Bar Counter, Neon, Straight 3 m",
+    "to": "Shadowrun City > Shop and Workshop Fittings"
+   },
+   {
+    "resref": "ek_bar_n_cout",
+    "name": "Bar Counter, Neon, Corner, Outside",
+    "to": "Shadowrun City > Shop and Workshop Fittings"
+   },
+   {
+    "resref": "ek_bar_n_cin",
+    "name": "Bar Counter, Neon, Corner, Inside",
+    "to": "Shadowrun City > Shop and Workshop Fittings"
+   },
+   {
+    "resref": "ek_bar_n_end",
+    "name": "Bar Counter, Neon, End Cap",
+    "to": "Shadowrun City > Shop and Workshop Fittings"
+   },
+   {
+    "resref": "ek_bar_s_s1",
+    "name": "Bar Counter, Scrap, Straight 1 m",
+    "to": "Shadowrun City > Shop and Workshop Fittings"
+   },
+   {
+    "resref": "ek_bar_s_s2",
+    "name": "Bar Counter, Scrap, Straight 2 m",
+    "to": "Shadowrun City > Shop and Workshop Fittings"
+   },
+   {
+    "resref": "ek_bar_s_s3",
+    "name": "Bar Counter, Scrap, Straight 3 m",
+    "to": "Shadowrun City > Shop and Workshop Fittings"
+   },
+   {
+    "resref": "ek_bar_s_cout",
+    "name": "Bar Counter, Scrap, Corner, Outside",
+    "to": "Shadowrun City > Shop and Workshop Fittings"
+   },
+   {
+    "resref": "ek_bar_s_cin",
+    "name": "Bar Counter, Scrap, Corner, Inside",
+    "to": "Shadowrun City > Shop and Workshop Fittings"
+   },
+   {
+    "resref": "ek_bar_s_end",
+    "name": "Bar Counter, Scrap, End Cap",
+    "to": "Shadowrun City > Shop and Workshop Fittings"
+   },
+   {
+    "resref": "ek_bar_l_s1",
+    "name": "Bar Counter, Lounge, Straight 1 m",
+    "to": "Shadowrun City > Shop and Workshop Fittings"
+   },
+   {
+    "resref": "ek_bar_l_s2",
+    "name": "Bar Counter, Lounge, Straight 2 m",
+    "to": "Shadowrun City > Shop and Workshop Fittings"
+   },
+   {
+    "resref": "ek_bar_l_s3",
+    "name": "Bar Counter, Lounge, Straight 3 m",
+    "to": "Shadowrun City > Shop and Workshop Fittings"
+   },
+   {
+    "resref": "ek_bar_l_cout",
+    "name": "Bar Counter, Lounge, Corner, Outside",
+    "to": "Shadowrun City > Shop and Workshop Fittings"
+   },
+   {
+    "resref": "ek_bar_l_cin",
+    "name": "Bar Counter, Lounge, Corner, Inside",
+    "to": "Shadowrun City > Shop and Workshop Fittings"
+   },
+   {
+    "resref": "ek_bar_l_end",
+    "name": "Bar Counter, Lounge, End Cap",
+    "to": "Shadowrun City > Shop and Workshop Fittings"
+   },
+   {
+    "resref": "ek_bar_c_bb1",
+    "name": "Back Bar, Club, 1 m",
+    "to": "Shadowrun City > Shop and Workshop Fittings"
+   },
+   {
+    "resref": "ek_bar_c_bb2",
+    "name": "Back Bar, Club, 2 m",
+    "to": "Shadowrun City > Shop and Workshop Fittings"
+   },
+   {
+    "resref": "ek_bar_n_bb1",
+    "name": "Back Bar, Neon, 1 m",
+    "to": "Shadowrun City > Shop and Workshop Fittings"
+   },
+   {
+    "resref": "ek_bar_n_bb2",
+    "name": "Back Bar, Neon, 2 m",
+    "to": "Shadowrun City > Shop and Workshop Fittings"
+   },
+   {
+    "resref": "ek_bar_s_bb1",
+    "name": "Back Bar, Scrap, 1 m",
+    "to": "Shadowrun City > Shop and Workshop Fittings"
+   },
+   {
+    "resref": "ek_bar_s_bb2",
+    "name": "Back Bar, Scrap, 2 m",
+    "to": "Shadowrun City > Shop and Workshop Fittings"
+   },
+   {
+    "resref": "ek_bar_l_bb1",
+    "name": "Back Bar, Lounge, 1 m",
+    "to": "Shadowrun City > Shop and Workshop Fittings"
+   },
+   {
+    "resref": "ek_bar_l_bb2",
+    "name": "Back Bar, Lounge, 2 m",
     "to": "Shadowrun City > Shop and Workshop Fittings"
    }
   ]

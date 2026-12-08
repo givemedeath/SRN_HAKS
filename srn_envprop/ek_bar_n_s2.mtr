@@ -1,0 +1,8 @@
+renderhint NormalAndSpecMapped
+
+texture0 ek_bar_n_s2
+texture1 ek_bar_n_s2_n
+texture2 ek_bar_n_s2_s
+texture3 ek_bar_n_s2_r
+texture4 null
+texture5 ek_bar_n_s2_i
