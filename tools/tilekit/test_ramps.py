@@ -182,6 +182,10 @@ class Migrating(unittest.TestCase):
             (root / 'b' / 'town.are').write_bytes(b'')
             with self.assertRaisesRegex(ValueError, 'Two areas are named town.are'):
                 list(heights._area_files([root], out))
+            (root / 'b' / 'town.are').unlink()
+            with self.assertRaisesRegex(ValueError, 'would overwrite the originals'):  # out is an input's own folder
+                heights.migrate_paths([root / 'a' / 'town.are'], root / 'a', repo=REPO, dry=True)
+            self.assertFalse((root / 'a' / 'migration-report.json').exists())
 
 
 class ClientCheck(unittest.TestCase):

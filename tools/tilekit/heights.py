@@ -92,14 +92,14 @@ def migrate_area(are, tileset='srx01', scale=3, legacy=LEGACY_TILES, raised=None
 
 
 def _area_files(paths, out=None):
-    """Each .are and .mod of `paths`, once, none under `out` (an earlier run's copies); two of one file name are refused,
-    since their copies would overwrite each other in `out`."""
+    """Each .are and .mod of `paths`, once, none from an `out` folder inside a scanned one (an earlier run's copies); two
+    of one file name are refused, since their copies would overwrite each other in `out`."""
     out = Path(out).resolve() if out else None; seen = {}
     for path in paths:
-        path = Path(path)
+        path = Path(path); inside = path.is_dir() and out is not None and path.resolve() in out.parents  # an out folder inside a scanned one
         found = sorted(one for one in path.rglob('*') if one.suffix.lower() in ('.are', '.mod')) if path.is_dir() else [path]
         for one in found:
-            if out and out in one.resolve().parents:
+            if inside and out in one.resolve().parents:
                 continue
             require(seen.setdefault(one.name.lower(), one.resolve()) == one.resolve(), f'Two areas are named {one.name} ({seen.get(one.name.lower())} and {one}): migrate them apart')
             yield one
@@ -118,11 +118,15 @@ def _migrate_are(path, out, tileset, scale, raised, dry, gff):
 def migrate_paths(paths, out, tileset='srx01', scale=3, repo=None, *, dry=False):
     """Migrate every .are and .mod of `paths` into `out` (a .mod's copy has each of its areas migrated), and write
     `out`/migration-report.json. Returns the report."""
-    repo = Path(repo) if repo else Path(__file__).resolve().parents[2]; out = Path(out); out.mkdir(parents=True, exist_ok=True)
+    repo = Path(repo) if repo else Path(__file__).resolve().parents[2]; out = Path(out)
+    found = list(dict.fromkeys(_area_files(paths, out)))  # every input, checked before anything is written
+    clash = [str(path) for path in found if (out / path.name).resolve() == path.resolve()]
+    require(not clash, f'--out would overwrite the originals {clash}: give a folder of its own')
+    out.mkdir(parents=True, exist_ok=True)
     raised = raised_tiles((repo / f'srn_t_{tileset}' / f'{tileset}.set').read_bytes().decode('cp1252'))
     gff, erf = _tool('nwn_gff'), _tool('nwn_erf'); report = {'schemaVersion': 1, 'kind': 'tilekit-height-migration', 'tileset': tileset, 'scale': scale,
                                                            'rule': 'Tile_Height x scale; objects keep their metres', 'limitations': LIMITATIONS, 'files': []}
-    for path in dict.fromkeys(_area_files(paths, out)):
+    for path in found:
         if path.suffix.lower() == '.are':
             entry = _migrate_are(path, out / path.name, tileset, scale, raised, dry, gff)
             report['files'].append({'file': str(path), 'areas': {path.stem: entry}})
