@@ -2552,6 +2552,30 @@ per gender, the other names in `docs/armorkit/parts-copies.json`) and three neck
 by every body. Hashes and the history records (`lanyard.py`, `logo.py`) are in
 `docs/armorkit/parts-handoff.json`.
 
+## Street vendor (`srn_parts`, `srn_2da`; 2026-12-06)
+
+The street food vendor's outfit (set `street-vendor`, model `street-vendor`) on all 20 SRN
+bodies: a striped work shirt with a hood bunched round the neck and its sleeves (chest and
+bicep 4020), work trousers (pelvis, thigh and shin 4020), work boots (foot 4020), a bib
+apron with a utility belt, pouches, sauce bottles and a hanging towel on the belt slot (belt
+4020, and belt 4021 with the apron soiled), and a work cap alone on the neck slot (neck
+4020). It follows the project operator's "FRFZ Street Food Vendor" concept sheet, sent in
+chat on 2026-12-05 and not in the repository. Nothing was generated for it: every piece is
+built in code by TailorKit (`tools/tailorkit`) from the body's own parts in `srn_body`,
+stood off the skin, held to the seam contract, let fall as cloth in a local Blender where
+it drapes, and painted procedurally. The belt and neck parts are skins (the apron weighted
+to the chest, pelvis and thighs, the towel a danglymesh, the cap on the head bone) and are
+shipped as ASCII models, which the client compiles; each neck part carries that body's own
+neck with its tint and maps. Files: the part models, their material files, normal and
+roughness maps, tint textures (a tint texture that is one image under several names is
+kept once, the other names in `docs/armorkit/parts-copies.json`), eight inventory icons,
+and two toolset blueprints in the sheet's colours (`srn_vendor4020.uti`,
+`srn_vendor4021.uti`, from `docs/armorkit/looks/street-vendor.json`). `srn_2da` gains live
+row 4020 in the chest, bicep, pelvis, legs, shin, foot, belt and neck tables and 4021 in
+the belt table, installed-game derivatives as before. Hashes and the history record (the
+TailorKit build ledger: each body's bake record and the commit and code digest it was
+built with) are in `docs/armorkit/parts-handoff.json`.
+
 ## Firearm wave 1: Fichetti Security 600, Yamaha Pulsar, HK MP-5 TX, AK-97, Defiance T-250 (srn_weapon, srn_2da; 2026-11-17)
 
 Same origin and pipeline as the Ares Predator IV above: SR4 catalog references, then

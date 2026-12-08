@@ -218,6 +218,7 @@ FALL = {'grow': 0.02, 'held': (1.0, 1.0, 0.7, 0.4, 0.15),  # the skirt's rows fr
 
 
 FALL_LIMIT = 0.06  # metres: a skirt the drape moved further than this is kept as made (`fallen`)
+SIDE_ROOM = 0.025  # metres a skirt kept as made stands further out at its side edges, nothing at its middle
 
 
 def fallen(blender, v, f, marks, worn):
@@ -243,7 +244,12 @@ def fallen(blender, v, f, marks, worn):
     before = v[o] - v[i_]
     normal *= np.sign(np.sum(normal * before, axis=-1, keepdims=True) + 1e-12)
     moved = float(np.abs(out - v[o]).max())
-    if moved > FALL_LIMIT:  # the cloth blew up (the female hips, 17-49 cm, 2026-12-06): the skirt stays as made
+    if moved > FALL_LIMIT:  # the cloth blew up (the female hips, 17-49 cm, 2026-12-06): the skirt stays as made,
+        # with room at its sides, where the trousers came through it as the hips turned (user, 2026-12-07)
+        side = (np.abs(np.linspace(-1.0, 1.0, COLUMNS)) ** 2)[None, :, None] * SIDE_ROOM
+        out_dir = v[o] - v[i_]
+        out_dir /= np.maximum(np.linalg.norm(out_dir, axis=-1, keepdims=True), 1e-12)
+        v[o], v[i_] = v[o] + side * out_dir, v[i_] + side * out_dir
         return v, round(-moved, 4)
     v[o] = out
     v[i_] = out - THICK * normal
