@@ -319,6 +319,34 @@ def joins_command(chosen):
     return 0
 
 
+def ramps_command(chosen):
+    from . import ramps
+    lock = chosen.lock or chosen.spec.with_name('ramps-built.json')
+    if chosen.check:
+        changed = ramps.stale(chosen.repo, chosen.spec, lock)
+        print(json.dumps({'stale': changed}, indent=1))
+        return 1 if changed else 0
+    print(json.dumps(ramps.build(chosen.repo, chosen.spec, lock), indent=1))
+    return 0
+
+
+def ramp_catalog_command(chosen):
+    from . import ramp_catalog
+    out = chosen.out or chosen.spec.with_name('ramp-catalog.json')
+    if chosen.check:
+        changed = ramp_catalog.stale(chosen.repo, chosen.spec, out)
+        print(json.dumps({'stale': changed}, indent=1))
+        return 1 if changed else 0
+    print(json.dumps(ramp_catalog.write(chosen.repo, chosen.spec, out), indent=1))
+    return 0
+
+
+def heights_command(chosen):
+    from . import heights
+    print(json.dumps(heights.migrate_paths(chosen.paths, chosen.out, chosen.tileset, chosen.scale, chosen.repo, dry=chosen.dry), indent=1))
+    return 0
+
+
 def main(arguments=None):
     parser = argparse.ArgumentParser(prog='tilekit', description=__doc__)
     commands = parser.add_subparsers(dest='command', required=True)
@@ -446,6 +474,22 @@ def main(arguments=None):
     cut.add_argument('--lock', type=Path, help='the record of what a build read and wrote (joins-built.json beside the spec without it)')
     cut.add_argument('--check', action='store_true', help='write nothing: say what has changed since the last build (exit 1 when anything has)')
     cut.add_argument('--repo', type=Path, default=REPO)
+    bent = commands.add_parser('ramps', help='write the ramp tiles of a merged tileset: flat tiles bent one height step up (then: compile, merge, ramp-catalog)')
+    bent.add_argument('--spec', required=True, type=Path, help='the ramps spec (docs/tilesets/<set>/ramps.json)')
+    bent.add_argument('--lock', type=Path, help='the record of what a build read and wrote (ramps-built.json beside the spec without it)')
+    bent.add_argument('--check', action='store_true', help='write nothing: say what has changed since the last build (exit 1 when anything has)')
+    bent.add_argument('--repo', type=Path, default=REPO)
+    listed = commands.add_parser('ramp-catalog', help='write the machine-readable ramp catalog of a merged tileset (after merge and compile)')
+    listed.add_argument('--spec', required=True, type=Path, help='the ramps spec (docs/tilesets/<set>/ramps.json)')
+    listed.add_argument('--out', type=Path, help='the catalog (ramp-catalog.json beside the spec without it)')
+    listed.add_argument('--check', action='store_true', help='write nothing: say whether the catalog is out of date (exit 1 when it is)')
+    listed.add_argument('--repo', type=Path, default=REPO)
+    raised = commands.add_parser('heights', help='migrate saved areas of a tileset whose height step shrank: every Tile_Height times the scale')
+    raised.add_argument('paths', nargs='+', type=Path, help='.are files, .mod files or folders of them')
+    raised.add_argument('--out', required=True, type=Path, help='the folder the migrated copies and migration-report.json go to (the originals are never changed)')
+    raised.add_argument('--tileset', default='srx01'); raised.add_argument('--scale', type=int, default=15)
+    raised.add_argument('--dry', action='store_true', help='write only the report')
+    raised.add_argument('--repo', type=Path, default=REPO)
     ten = commands.add_parser('terrain', help='copy building terrains under names of their own and make the palette names descriptive, into a folder')
     ten.add_argument('--spec', required=True, type=Path, help='the tileset\'s terrain spec (docs/tilesets/<tileset>/terrains.json)')
     ten.add_argument('--out', required=True, type=Path, help='the folder written to: a review\'s overlay'); ten.add_argument('--repo', type=Path, default=REPO)
@@ -490,6 +534,12 @@ def main(arguments=None):
             return merge_command(chosen)
         if chosen.command == 'joins':
             return joins_command(chosen)
+        if chosen.command == 'ramps':
+            return ramps_command(chosen)
+        if chosen.command == 'ramp-catalog':
+            return ramp_catalog_command(chosen)
+        if chosen.command == 'heights':
+            return heights_command(chosen)
         if chosen.command == 'terrain':
             return terrain_command(chosen)
         if chosen.command == 'apply':

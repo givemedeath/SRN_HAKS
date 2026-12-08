@@ -5,7 +5,7 @@ import re
 import unittest
 from pathlib import Path
 
-from tools.tilekit import joins, inventory, merge
+from tools.tilekit import joins, inventory, merge, ramps
 
 REPO = Path(__file__).resolve().parents[2]
 PACKS = ('srn_t_srx01', 'srn_t_dgt04', 'srn_t_udp1', 'srn_t_fcx01', 'srn_t_common', 'srn_2da')  # what this reads: named so the test selector runs it when one changes
@@ -14,6 +14,8 @@ SPEC = json.loads(SPEC_PATH.read_text(encoding='utf-8'))
 NAMES = json.loads((REPO / SPEC['names']).read_text(encoding='utf-8'))
 INPUTS, OUTPUTS = merge.paths(REPO, SPEC)
 ORDER = [family['set'] for family in SPEC['families']]
+RAMPS = json.loads((REPO / SPEC['ramps']).read_text(encoding='utf-8')) if SPEC.get('ramps') else None
+SCALE = int(SPEC.get('heightScale', 1))
 
 
 def keyed(text):
@@ -217,6 +219,28 @@ class Merged(unittest.TestCase):
         used = {keys['Type'] for section, keys in self.merged.items() if re.fullmatch(r'TILE\d+DOOR\d+', section)}
         self.assertEqual(sorted(kind for kind in used if rows[kind][3] not in ('****', SPEC['set'].upper()) and kind != '58'), [])
 
+    def test_the_height_step_is_the_spec_s_and_a_legacy_raise_keeps_its_metres(self):
+        """srx01's step is 1 m (a 10% ramp over a tile); a source set's raised corner, rule and edge row are 15 of them."""
+        self.assertEqual(self.merged['GENERAL']['Transition'], str(SPEC['transition']))
+        heights = [int(keys[corner + 'Height']) for section, keys in self.merged.items() if re.fullmatch(r'TILE\d+', section) and int(section[4:]) < self.made['first']['fcx01'] + 239
+                   for corner in ('TopLeft', 'TopRight', 'BottomLeft', 'BottomRight')]
+        self.assertEqual(sorted(set(heights)), [0, SCALE])
+        rules = {int(keys[key]) for section, keys in self.merged.items() if re.fullmatch(r'PRIMARY RULE\d+', section) for key in ('PlacedHeight', 'AdjacentHeight', 'ChangedHeight')}
+        self.assertEqual(rules, {0, SCALE})
+        rows = [inventory.words(line) for line in OUTPUTS['edge'].read_bytes().decode('cp1252').splitlines()[3:] if line.strip()]
+        self.assertEqual({row[4] for row in rows}, {'0', str(SCALE)}); self.assertEqual({row[4] for row in rows if not row[1].endswith('+') and not row[3].endswith('+')}, {'0'})
+
+    def test_merged_heights_are_scaled_and_ramps_take_their_donor_s_section(self):
+        raw = '[TILE3]\r\nModel=a\r\nTopLeftHeight=1\r\nTopRightHeight=0\r\nBottomLeftHeight=-1\r\nBottomRightHeight=1\r\n'
+        self.assertEqual(merge.scaled(raw, 15), raw.replace('TopLeftHeight=1', 'TopLeftHeight=15').replace('=-1', '=-15').replace('BottomRightHeight=1', 'BottomRightHeight=15'))
+        self.assertEqual(merge.scaled(raw, 1), raw)
+        rule = merge.rules([], {'C': 'a', 'A': 'b'}, {}, raised=('C',), joins=[('C', 'A')], scale=15)
+        self.assertEqual([(one['PlacedHeight'], one['AdjacentHeight']) for one in rule], [('15', '0'), ('0', '15')])
+        number, record = merge.numbered({'s': 2}, ['j'], [['s', 0, 2], ['join', 'j']], (), ['r1', 'r2'])
+        self.assertEqual((number[('ramp', 'r1')], number[('ramp', 'r2')]), (3, 4)); self.assertEqual(record[-2:], [['ramp', 'r1'], ['ramp', 'r2']])
+        with self.assertRaisesRegex(ValueError, 'no longer built'):
+            merge.numbered({'s': 2}, ['j'], record, (), ['r2'])
+
     def test_no_two_groups_begin_with_one_model(self):
         models = [group['model'].lower() for group in self.made['groups']]  # the Toolset would lay the first for both
         self.assertEqual(len(models), len(set(models)))
@@ -225,8 +249,9 @@ class Merged(unittest.TestCase):
     def test_every_source_tile_is_there_once_and_only_its_names_changed(self):
         # Where a tile stands is the numbers record's to say: a family's later tiles (an envkit building's) come after the joins.
         joined = joins.tiles(json.loads((REPO / SPEC['joinTiles']).read_text(encoding='utf-8')))
+        bent = ramps.tiles(RAMPS) if RAMPS else []
         number, _ = merge.numbered({name: len(inventory.read_set(self.sources[name])['tiles']) for name in ORDER}, [record['model'] for record in joined],
-                                   json.loads((REPO / SPEC['numbers']).read_text(encoding='utf-8'))['tiles'])
+                                   json.loads((REPO / SPEC['numbers']).read_text(encoding='utf-8'))['tiles'], (), [one['model'] for one in bent])
         count = 0
         for name in ORDER:
             source = keyed(self.sources[name]); self.assertEqual(self.made['first'][name], number[(name, 0)])
@@ -241,12 +266,21 @@ class Merged(unittest.TestCase):
                         want[key] = self.terrains[name][keys[key].lower()]
                     for key in ('Top', 'Right', 'Bottom', 'Left'):
                         want[key] = self.crossers[name][keys[key].lower()] if keys.get(key) else keys.get(key, '')
+                    for key in ('TopLeftHeight', 'TopRightHeight', 'BottomLeftHeight', 'BottomRightHeight'):  # in the merged set's steps: a raised tile is as high
+                        want[key] = str(int(keys[key]) * SCALE)
                 if found.group(2) and want['Type'] in DOORS:  # a keyed door type is its copy keyed to this set
                     want['Type'] = str(DOORS[want['Type']])
                 self.assertEqual(now, want, f'{name} {section}')
         for record in joined:
             self.assertEqual(self.laid['tiles'][number[('join', record['model'])]]['model'], record['model'])
-        count += len(joined); self.assertEqual(sorted(number.values()), list(range(count)))  # every number once, none left out
+        for one in bent:  # the donor's section under the ramp's model, minimap and corner heights
+            at = number[('ramp', one['model'])]; now = dict(self.merged[f'TILE{at}']); donor = dict(self.merged[f'TILE{one["donor"]}'])
+            self.assertEqual(now.pop('Model'), one['model']); self.assertEqual(now.pop('ImageMap2D'), one['minimap']); self.assertEqual(donor.pop('Model'), one['donorModel'])
+            donor.pop('ImageMap2D')
+            for corner, height in ramps.corners(one['mask']).items():
+                self.assertEqual(now.pop(corner + 'Height'), str(height)); self.assertEqual(donor.pop(corner + 'Height'), '0')
+            self.assertEqual(now, donor, one['model'])
+        count += len(joined) + len(bent); self.assertEqual(sorted(number.values()), list(range(count)))  # every number once, none left out
         self.assertEqual(count, len(self.laid['tiles'])); self.assertEqual(int(self.merged['TILES']['Count']), count)
         self.assertEqual(len([section for section in self.merged if re.fullmatch(r'TILE\d+', section)]), count)
 
@@ -287,6 +321,10 @@ class Merged(unittest.TestCase):
                 begun.add(lead); now = groups[index]; index += 1
                 self.assertEqual((now['Rows'], now['Columns']), (keys['Rows'], keys['Columns']))
                 self.assertEqual([models.get(int(now[f'Tile{at}'])) for at in range(size)], [source.get(int(keys[f'Tile{at}'])) for at in range(size)], f'{name} {keys["Name"]}')
+        for group in ramps.groups(RAMPS) if RAMPS else ():  # then the ramps' groups, after every other: a group keeps its number
+            now = groups[index]; index += 1
+            self.assertEqual((now['Name'], int(now['Rows']), int(now['Columns'])), (group['name'], group['rows'], group['columns']))
+            self.assertEqual([models.get(int(now[f'Tile{at}'])) for at in range(group['rows'] * group['columns'])], group['models'])
         self.assertEqual(index, len(groups))
         listed = [entry['RESREF']['value'] for node in self.made['palette']['MAIN']['value'][:2] for entry in node['LIST']['value']]
         self.assertEqual(len(listed), len(groups))
