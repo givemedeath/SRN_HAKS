@@ -45,6 +45,31 @@ def _skinned(pack, name):
     return all((Path(pack) / f'{name}{suffix}.dds').is_file() for suffix in ('', '_n', '_s', '_r'))
 
 
+def _twins(built, chosen, models):
+    """[[names]] of the converted models among `chosen` whose colour and relief maps are the same, byte for byte, and
+    that each ship their own: pieces built from one picture, of which all but one want a `skin`."""
+    import hashlib
+    same = {}
+    for name in chosen:
+        files = [Path(built) / name / 'source' / f'{name}{suffix}.dds' for suffix in ('', '_n')]
+        if 'skin' not in models[name] and all(path.is_file() for path in files):
+            same.setdefault(hashlib.sha256(b''.join(path.read_bytes() for path in files)).hexdigest(), []).append(name)
+    return [names for names in same.values() if len(names) > 1]
+
+
+def _unnamed(pack, name):
+    """The pictures a model's shipped materials name that the pack does not hold: its own material's, its lights-out
+    one's, its halo's and its embers'."""
+    import re
+    missing = []
+    for stem in (name, f'{name}_o', f'{name}_h', f'{name}_e'):
+        material = Path(pack) / f'{stem}.mtr'
+        for texture in re.findall(r'(?im)^\s*texture\d\s+(\S+)', material.read_text(encoding='cp1252')) if material.is_file() else ():
+            if texture.lower() != 'null' and not (Path(pack) / f'{texture}.dds').is_file() and f'{material.name} names {texture}' not in missing:
+                missing.append(f'{material.name} names {texture}')
+    return missing
+
+
 def _unlit(pack, name, built, models):
     """Remove from a pack the light files of a model built again without them, and return their names: a glow map
     left behind would read as a lit model whose entry records no lights. A fence's wire picture goes the same way
@@ -165,6 +190,11 @@ def command_placeables(args):
     # A model that shows another's pictures (`skin`) is nothing without them: the other is registered with it or is in the pack.
     bare = [name for name in chosen if 'skin' in models[name] and models[name]['skin'] not in chosen and not _skinned(pack, models[name]['skin'])]
     require(not bare, 'Register the models whose pictures these show (skin) with them or before them: ' + ', '.join(bare))
+    # Pieces built from one picture ship it once: the bar's 32 pieces were registered with 8 pictures 32 times (2026-12-08).
+    import sys
+    for names in _twins(built, chosen, models):
+        print(f'note: {", ".join(names)} have the same colour and relief maps: state "skin": "{names[0]}" for the others in the game set and convert them again, '
+              'so that the pack holds the pictures once', file=sys.stderr, flush=True)
     text = table.read_bytes().decode('cp1252'); there = placeables.rows(text)
     require(all(name in there for name in chosen) or not any(name in there for name in chosen), 'Some of these models have rows and some have none: register them apart')
     if all(name in there for name in chosen):
@@ -362,6 +392,9 @@ def packed(models, source, text, data, pack, *, read=None, palette=None, built=N
             wrong.append(f'{name}: row {row[0]} sounds as row {sounds.get(name)} of placeableobjsnds.2da, the game set says {said["sound"]}')
         if 'skin' in models[name] and not _skinned(pack, models[name]['skin']):
             wrong.append(f'{name}: shows the pictures of {models[name]["skin"]} (skin), which {pack.name} does not hold')
+        # What its shipped materials name, whatever the set says now: a model registered alone after its set changed left
+        # another's material naming maps that had gone with it (review, 2026-12-08).
+        wrong += [f'{name}: {one}, which {pack.name} does not hold' for one in _unnamed(pack, name)]
         if entry is None:
             wrong.append(f'{name}: not in the catalog'); continue
         for key, value in (('row', row[0]), ('label', label), ('pack', pack.name)) + ((('category', said['category']),) if 'category' in said else ()):

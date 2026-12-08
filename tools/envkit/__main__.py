@@ -134,7 +134,7 @@ def command_game(args):
             report = convert.placeable(name, source / 'model.glb', maps, folder / 'source', crunch, height=model['height'],
                                        colour=model.get('colour', 1024), sign_tilt=model.get('signTilt'), lit=model.get('lit'), halo=model.get('halo'),
                                        lift=model.get('lift', 0.0), light=(model.get('placeable') or {}).get('light'), fire=model.get('fire'),
-                                       underfoot=model.get('underfoot', False), walk_under=model.get('walkUnder', False), shared=model.get('skin'), **_retouching(model))
+                                       underfoot=model.get('underfoot', False), walk_under=model.get('walkUnder', False), shared=model.get('skin'), blocks=model.get('blocks'), **_retouching(model))
             report['compiled'] = {path.name: path.stat().st_size for path in convert.compile_placeable(folder / 'source' / f'{name}.mdl', folder / 'compiled')}
             report['set'] = convert.stated(model)  # what was converted: `envkit placeables` refuses a set entry changed since
             (folder / 'report.json').write_text(json.dumps(report, indent=1) + '\n', encoding='utf-8')
@@ -248,7 +248,7 @@ def command_bar(args):
     require(not there, 'A fresh folder is required for each piece; these are there: ' + ', '.join(there))
     for piece, folder in folders.items():
         record = bar.build(folder, piece, args.style, args.seed)
-        print(json.dumps({key: record[key] for key in ('piece', 'style', 'seed', 'box', 'joints', 'triangles', 'lit')}), flush=True)
+        print(json.dumps({key: record[key] for key in ('piece', 'style', 'seed', 'box', 'joints', 'triangles', 'lit', 'blocks')}), flush=True)
 
 
 def command_built(args):

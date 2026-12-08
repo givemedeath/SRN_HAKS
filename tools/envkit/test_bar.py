@@ -161,6 +161,24 @@ class BarTest(unittest.TestCase):
         middle = top & (reach < bar.END_RING * bar.REACH + 1e-6)
         self.assertTrue(((across[middle] > (1 - bar.END_RING) / 2 - 1e-6) & (across[middle] < (1 + bar.END_RING) / 2 + 1e-6)).all())  # the middle keeps clear of both edges
 
+    def test_a_corner_blocks_its_counter_and_not_the_floor_inside_its_curve(self):
+        """One block on a corner's footprint shut the bartender out of the crook of the bar (review, 2026-12-08)."""
+        for piece in bar.PIECES:
+            stated = bar.blocks(piece)
+            if piece not in ('cornerOut', 'cornerIn'):
+                self.assertIsNone(stated, piece); continue  # convex from above: its footprint is its block
+            vertices = bar.mesh(piece)[0]; polygons = [convert.hull(one) for one in stated]
+            self.assertEqual(len(convert.outside(vertices, polygons, convert.BLOCK_SLACK)), 0, piece)  # nothing of it is walked through
+            self.assertTrue(all(len(one) == 4 for one in polygons), piece)
+            # The floor just inside its inner edge lies in its footprint's hull, which reaches the chord across the curve.
+            low, high = vertices[:, :2].min(0), vertices[:, :2].max(0); rim = vertices[np.isclose(vertices[:, 2], bar.HEIGHT)][:, :2]
+            centre = min(([low[0], low[1]], [low[0], high[1]], [high[0], low[1]], [high[0], high[1]]), key=lambda corner: float(np.ptp(np.hypot(*(rim - corner).T))))  # the box's corner the curve turns about
+            reach = np.hypot(*(rim - centre).T); self.assertAlmostEqual(float(reach.min()), bar.RADIUS - bar.REACH, places=3, msg=piece)
+            floor = [np.array(centre) + (bar.RADIUS - bar.REACH - gap) * np.array([np.cos(angle), np.sin(angle)]) * np.sign(np.array([(low + high)[0] / 2 - centre[0], (low + high)[1] / 2 - centre[1]]))
+                     for gap, angle in ((0.05, 20), (0.05, 45), (0.05, 70), (0.15, 45)) for angle in [np.radians(angle)]]  # between the inner edge and the chord across it, 0.2 m deep
+            self.assertEqual(len(convert.outside(floor, polygons)), len(floor), piece)
+            self.assertEqual(len(convert.outside(floor, [convert.hull(vertices)])), 0, piece)  # which one block on its footprint shut
+
     def test_the_published_set_states_what_the_builder_gives(self):
         """Its boxes are copies of the builder's: a measure changed here leaves the set lighting the model that was."""
         models = json.loads((Path(__file__).parent / 'sets' / 'bar-game.json').read_text(encoding='utf-8'))['models']
@@ -171,7 +189,8 @@ class BarTest(unittest.TestCase):
             self.assertEqual(model['height'], bar.SHELF_HEIGHT if shelf else bar.HEIGHT, name)
             boxes = bar.shelf_lit(piece, style) if shelf else bar.lit(piece, style)
             self.assertEqual(model.get('lit', []), boxes, name)
-            self.assertEqual(model.get('measuredAt'), {'height': model['height'], 'square': False} if boxes else None, name)
+            blocks = None if shelf else bar.blocks(piece); self.assertEqual(model.get('blocks'), blocks, name)  # where a corner blocks the ground
+            self.assertEqual(model.get('measuredAt'), {'height': model['height'], 'square': False} if boxes or blocks else None, name)
             # one picture a style for the counters and one for the back bars: the first of each holds it, the rest show it
             owner = name.rsplit('_', 1)[0] + ('_bb1' if shelf else '_s1'); self.assertEqual(model.get('skin'), None if name == owner else owner, name)
         for piece, style in (('zigzag', 'club'), ('end', 'tiki')):

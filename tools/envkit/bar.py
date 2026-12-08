@@ -195,6 +195,22 @@ def _made(piece):
     return made
 
 
+BLOCK_STEPS = 2  # a curve's faces to each of a corner's collision blocks: 15 degrees, its chord 12 mm inside the top's rim at most
+
+
+def blocks(piece):
+    """The game set's `blocks` of a piece (`convert.load_models`): where it blocks the ground, as convex polygons on the
+    piece as `mesh` gives it. None for a piece that is convex from above, which its footprint blocks; a corner's are a
+    run of them along its curve, each as wide as its top, so the floor inside the curve is walked on: one block on a
+    corner's footprint shut the bartender out of the crook of the bar (review, 2026-12-08; user: "fix this too")."""
+    if piece not in ('cornerOut', 'cornerIn'):
+        return None
+    middle = _middle(_made(piece).arrays()[0]); samples = [sample for module in line(piece) for sample in module]
+    samples = [sample for index, sample in enumerate(samples) if index == 0 or sample != samples[index - 1]][::BLOCK_STEPS]  # a module starts where the last ended
+    corner = lambda sample, y: [round(float(value), 4) for value in (np.array(_across(sample, y, 0.0)) - middle)[:2]]
+    return [[corner(first, REACH), corner(second, REACH), corner(second, -REACH), corner(first, -REACH)] for first, second in zip(samples, samples[1:])]
+
+
 def _middle(vertices):
     """The middle of a piece's footprint: a conversion stands a model there (`convert.stand`), so a piece is built there."""
     return np.array([(vertices[:, 0].min() + vertices[:, 0].max()) / 2, (vertices[:, 1].min() + vertices[:, 1].max()) / 2, 0.0])
@@ -563,7 +579,7 @@ def build(output, piece='straight2', style='club', seed=0):
         low, high = vertices.min(0), vertices.max(0)
         record = {'schemaVersion': 1, 'kind': 'envkit-bar', 'piece': piece, 'style': style, 'seed': seed, 'height': SHELF_HEIGHT if shelf else HEIGHT, 'module': MODULE,
                   'radius': RADIUS, 'depth': SHELF_DEPTH if shelf else 2 * REACH, 'box': [[round(float(v), 4) for v in low], [round(float(v), 4) for v in high]],
-                  'joints': [] if shelf else [list(joint) for joint in joints(piece)], 'triangles': int(len(faces)), 'lit': shelf_lit(piece, style) if shelf else lit(piece, style),
+                  'joints': [] if shelf else [list(joint) for joint in joints(piece)], 'triangles': int(len(faces)), 'lit': shelf_lit(piece, style) if shelf else lit(piece, style), 'blocks': None if shelf else blocks(piece),
                   'files': {path.name: hashlib.sha256(path.read_bytes()).hexdigest() for path in sorted(folder.iterdir())}}
         (folder / 'bar.json').write_text(json.dumps(record, indent=1) + '\n', encoding='utf-8')
     return record

@@ -390,6 +390,15 @@ class WithdrawTests(unittest.TestCase):
             # Another model's files stay: `ek_b_s` is a model of another set here (review, 2026-12-08), and its picture went with ek_b's shine.
             self.assertEqual(sorted(path.name for path in pack.iterdir()), ['ek_a_n.dds', 'ek_b.dds', 'ek_b_i.dds', 'ek_b_n.mtr', 'ek_b_s.dds', 'ek_b_s.mdl'])
             self.assertFalse(additions._skinned(pack, 'ek_a'))
+            # What a shipped material names and the pack does not hold is told, whatever the set says (review, 2026-12-08).
+            (pack / 'ek_b.mtr').write_text('renderhint NormalAndSpecMapped\n\ntexture0 ek_a\ntexture1 ek_a_n\ntexture2 null\ntexture5 ek_b_i\n', encoding='cp1252')
+            self.assertEqual(additions._unnamed(pack, 'ek_b'), ['ek_b.mtr names ek_a']); self.assertEqual(additions._unnamed(pack, 'ek_c'), [])
+            # And models registered with the same pictures, each its own, are named for a skin.
+            for name, shade in (('ek_a', b'1'), ('ek_b', b'1'), ('ek_c', b'1'), ('ek_d', b'2')):
+                (built / name / 'source').mkdir(parents=True)
+                for suffix in ('', '_n'):
+                    (built / name / 'source' / f'{name}{suffix}.dds').write_bytes(shade)
+            self.assertEqual(additions._twins(built, ['ek_a', 'ek_b', 'ek_c', 'ek_d'], {'ek_a': {}, 'ek_b': {}, 'ek_c': {'skin': 'ek_a'}, 'ek_d': {}}), [['ek_a', 'ek_b']])
             for name in ('ek_a.dds', 'ek_a_s.dds', 'ek_a_r.dds'):
                 (pack / name).write_bytes(b'')
             self.assertTrue(additions._skinned(pack, 'ek_a'))

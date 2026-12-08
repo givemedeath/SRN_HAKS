@@ -237,6 +237,10 @@ bottles before a lit back; its bottles stand where its seed puts them.
 In the game set a built piece states `"square": false`: a conversion otherwise turns a model to its smallest box
 (a quarter round by 45 degrees) and its joints no longer lie where `bar.json` says. A piece with `lit` boxes says
 so in `measuredAt` too (`{"height": 1.1, "square": false}`): the boxes are of the piece as it was built.
+A corner states `blocks` too, the builder's own (`bar.blocks`): six convex polygons along its curve in place of the
+one block on its footprint, which shut the floor between the counter's inner edge and the chord across it, 0.2 m
+deep (review, 2026-12-08). Any placeable that bends round walked ground can state them; the conversion refuses
+blocks that leave a corner of the model under head height more than 3 cm outside them.
 A style's counter pieces are painted from one picture and its back bars from another, so only the first of each
 (`s1`, `bb1`) ships its colour, relief, shine and roughness maps; the others state `"skin": "<that model>"` and their
 materials name its maps (32 full sets were 38 of the pieces' 56 MB, 2026-12-08). A piece with a skin still ships a
@@ -1041,9 +1045,12 @@ spacing alone: `envkit onboard layout --set <set file>` writes it again as the k
 - **A built piece shows a slot at a bare end, or a part of it stands through another** (the bar's posts at a cut,
   bottles through the shelf over them, 2026-12-08). `game` reports `seenFromBehind`; look from that way before
   the client check, and hold what is set out at random (a bottle's height) inside the room it stands in.
+- **A placeable that bends shuts the floor inside its bend** (the bar's corners, 2026-12-08). A conversion blocks a
+  model's whole footprint, to eight sides. State `blocks` in the game set, convex polygons on the finished model,
+  with `measuredAt`; look at the `.pwk` from above before the client check.
 - **Pieces built from one picture each ship a copy of it** (the bar's 32 pieces, 8 pictures, 38 MB of copies,
   2026-12-08). Compare the maps of a built set by hash before registering it; state `"skin"` on every piece but the
-  one that holds the picture. `game` holds the pictures to be the same and `packed` that the pack holds them.
+  one that holds the picture (`envkit placeables` notes pieces registered with the same maps). `game` holds the pictures to be the same and `packed` that the pack holds them.
 
 ## Tests
 

@@ -1288,6 +1288,31 @@ class WalkUnderTests(unittest.TestCase):
                                                                      (2, 3, 7), (2, 7, 6), (3, 0, 4), (3, 4, 7))]
         return np.array(points, float), np.array(faces)
 
+    def test_a_set_states_where_a_model_that_bends_blocks_the_ground(self):
+        """A bar's quarter round (review, 2026-12-08): one block on its footprint shut the floor inside its curve."""
+        wedge = [[0, 0], [1, 0], [1, 1], [0.5, 0.5], [0, 1]]; corners = convert.hull(wedge)
+        self.assertEqual(corners.tolist(), [[0, 0], [1, 0], [1, 1], [0, 1]])  # counter-clockwise, the point inside it dropped
+        ell = [[[0, 0], [3, 0], [3, 1], [0, 1]], [[0, 1], [1, 1], [1, 3], [0, 3]]]; polygons = [convert.hull(one) for one in ell]
+        points = np.array([[0.5, 0.5, 0], [2.5, 0.5, 0], [0.5, 2.5, 0], [2.5, 2.5, 0], [1.02, 2.0, 0]])
+        self.assertEqual(convert.outside(points, polygons).tolist(), [[2.5, 2.5], [1.02, 2.0]]); self.assertEqual(convert.outside(points, polygons, 0.03).tolist(), [[2.5, 2.5]])
+        vertices = np.array([[0, 0, 0], [3, 0, 0], [3, 1, 0], [0, 3, 0], [1, 3, 2.0]], float)
+        stated = convert.walk_text('ek_x', vertices, stated=polygons); one = convert.walk_text('ek_x', vertices)
+        self.assertIn('  verts 16\n', stated); self.assertIn('  faces 20\n', stated); self.assertEqual(stated.count('node trimesh'), 1)  # a block each, as tall as the model
+        self.assertNotEqual(stated, one); self.assertIn('    1.00000 3.00000 2.00000\n', stated)
+        import tempfile
+        placed = {'source': 'bar/x', 'height': 1.1, 'placeable': {'label': 'Bar', 'sound': 28}}; path = Path(tempfile.mkdtemp()) / 'set.json'
+        given = lambda model: path.write_text(json.dumps({'models': {'ek_x': model}}), encoding='utf-8')
+        given({**placed, 'blocks': ell, 'measuredAt': 1.1}); self.assertEqual(convert.load_models(path)['ek_x']['blocks'], ell)
+        given({**placed, 'blocks': ell})  # measured on the model: it says how it stood
+        with self.assertRaisesRegex(ValueError, 'measuredAt'):
+            convert.load_models(path)
+        for wrong in ({**placed, 'blocks': []}, {**placed, 'blocks': [[[0, 0], [1, 0]]]}, {**placed, 'blocks': [[[0, 0], [1, 0], [2, 0]]]}, {**placed, 'blocks': ell, 'walkUnder': True}, {**placed, 'blocks': ell, 'underfoot': True},
+                      {'source': 'bar/x', 'height': 1.1, 'blocks': ell}):
+            given({**wrong, 'measuredAt': 1.1})
+            with self.assertRaisesRegex(ValueError, 'blocks are convex polygons|walkUnder is true|underfoot is true'):
+                convert.load_models(path)
+        self.assertIn('blocks', convert.MEASURED); self.assertNotIn('blocks', convert.RETOUCHING)
+
     def test_each_part_that_stands_under_head_height_is_a_block_of_its_own(self):
         vertices, faces = self.boxes(((-5, -1, 0), (-4, 1, 6)), ((4, -1, 0), (5, 1, 6)), ((-5, -1, 5.5), (5, 1, 6)))  # two legs and the beam they carry
         parts = convert.standing(vertices, faces); self.assertEqual(len(parts), 2)
