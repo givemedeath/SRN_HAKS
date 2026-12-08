@@ -9,11 +9,11 @@ import numpy as np
 from . import convert, fittings
 
 SIZES = {'booth1': (1.0, 0.62, 1.1), 'booth2': (2.0, 0.62, 1.1), 'boothCorner': (1.62, 1.62, 1.1), 'ventCeiling': (0.6, 0.6, 0.07), 'ventWall': (0.6, 0.07, 0.6),
-         'cafeSquare': (0.7, 0.7, 0.75), 'cafeRound': (0.8, 0.8, 0.75), 'cocktail': (0.72, 0.72, 1.1), 'meetingTable': (2.4, 1.1, 0.75)}
+         'cafeSquare': (0.7, 0.7, 0.75), 'cafeRound': (0.8, 0.8, 0.75), 'cocktail': (0.72, 0.72, 1.1), 'meetingTable': (2.4, 1.1, 0.75), 'arcade': (0.72, 0.75, 1.75)}
 
-# The pack's name of each piece: the eight generated Happenstance props' own, and two more (2026-12-08).
+# The pack's name of each piece: nine generated Happenstance props' own, and two more (2026-12-08).
 PUBLISHED = {'ek_hs_booth': 'booth2', 'ek_hs_booth1': 'booth1', 'ek_hs_boothcnr': 'boothCorner', 'ek_hs_vent': 'ventWall', 'ek_hs_ventc': 'ventCeiling', 'ek_hs_fan': 'fan',
-             'ek_hs_meeting': 'meetingTable', 'ek_hs_cafesq': 'cafeSquare', 'ek_hs_caferd': 'cafeRound', 'ek_hs_cocktail': 'cocktail'}
+             'ek_hs_meeting': 'meetingTable', 'ek_hs_cafesq': 'cafeSquare', 'ek_hs_caferd': 'cafeRound', 'ek_hs_cocktail': 'cocktail', 'ek_hs_arterm': 'arcade'}
 
 
 class FittingsTest(unittest.TestCase):
@@ -41,14 +41,16 @@ class FittingsTest(unittest.TestCase):
         self.assertEqual(len(convert.outside(corner, polygons, convert.BLOCK_SLACK)), 0); self.assertEqual(len(convert.outside([[0.4, 0.4]], polygons)), 1)  # its crook is floor
         self.assertIsNone(fittings.blocks('booth2'))
 
-    def test_maps_are_whole_and_the_cocktail_table_alone_is_lit(self):
+    def test_maps_are_whole_and_what_gives_light_is_lit(self):
         maps = fittings.maps('cocktail', 0)
         for name, picture in maps.items():
             self.assertEqual(picture.shape[:2], (fittings.SIZE, fittings.SIZE), name); self.assertTrue(np.isfinite(picture).all() and picture.min() >= 0 and picture.max() <= 1, name)
         np.testing.assert_array_equal(maps['base_color'], fittings.maps('cocktail', 0)['base_color'])  # a seed gives the same pictures again
-        self.assertEqual([piece for piece in fittings.PIECES if fittings.lit(piece)], ['cocktail'])
+        self.assertEqual([piece for piece in fittings.PIECES if fittings.lit(piece)], ['cocktail', 'arcade'])
         x, y, columns, rows = fittings._made('cocktail')[1].patches['glow']; tube = maps['base_color'][y + rows // 2, x + columns // 2]
         self.assertGreater(float(tube.max()), 0.9)
+        x, y, columns, rows = fittings._made('arcade')[1].patches['screen']; screen = fittings.maps('arcade', 0)['base_color'][y:y + rows, x:x + columns]
+        self.assertGreater(float((screen.min(2) > 0.8).mean()), 0.01); self.assertLess(float((screen.max(2) > 0.5).mean()), 0.5)  # letters of light on a dark field
 
     def test_a_piece_is_written_as_a_model_folder(self):
         with tempfile.TemporaryDirectory() as root:

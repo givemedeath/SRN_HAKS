@@ -151,11 +151,12 @@
   }
  ],
  "props": [
-  {"piece": "mc_cntr", "at": [3.197, 5.896, 0.0], "faces": "s"},
-  {"piece": "mc_cntr", "at": [4.497, 5.896, 0.0], "faces": "s"},
-  {"piece": "mc_cntr", "at": [5.796, 5.896, 0.0], "faces": "s"},
-  {"piece": "udp2-p-26", "at": [3.2, 6.05, 1.08], "faces": "s"},
-  {"piece": "ek_hs_register", "at": [5.8, 6.003, 1.08], "faces": "s"},
+  {"piece": "ek_bar_l_end", "at": [2.325, 5.896, 0.0], "faces": "s"},
+  {"piece": "ek_bar_l_s3", "at": [4.0, 5.896, 0.0], "faces": "s"},
+  {"piece": "ek_bar_l_s1", "at": [6.0, 5.896, 0.0], "faces": "s"},
+  {"piece": "ek_bar_l_end", "at": [6.675, 5.896, 0.0], "faces": "n"},
+  {"piece": "udp2-p-26", "at": [3.2, 6.05, 1.1], "faces": "s"},
+  {"piece": "ek_hs_register", "at": [5.8, 6.003, 1.1], "faces": "s"},
   {"piece": "udp2-p-41", "at": [3.5, 7.229, 0.0], "faces": "s"},
   {"piece": "udp2-p-41", "at": [5.2, 7.229, 0.0], "faces": "s"},
   {"piece": "ek_hs_cafesq", "at": [1.405, 1.6, 0.0], "turn": 0},

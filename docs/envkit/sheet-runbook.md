@@ -269,7 +269,7 @@ a run comes out cleaner, lighter (58 to 776 triangles where the generated ones h
 asked for, and pieces that join share a section and a picture.
 
 ```
-envkit fittings --output <root>/fittings [--piece booth1|booth2|boothCorner|ventCeiling|ventWall|fan|cafeSquare|cafeRound|cocktail|meetingTable] [--seed <n>]
+envkit fittings --output <root>/fittings [--piece booth1|booth2|boothCorner|ventCeiling|ventWall|fan|cafeSquare|cafeRound|cocktail|meetingTable|arcade] [--seed <n>]
 ```
 
 Each piece becomes `<root>/fittings/<piece, lower case>-s<seed>` (`model.glb`, its maps and `fittings.json`, which
@@ -281,7 +281,15 @@ game set each states `"square": false` and says so in `measuredAt`; the booth pi
 heights, boxes and blocks: after a change to `fittings.py` build and convert them again, register them (`envkit
 placeables`), and rebuild the srx02 rooms, which bake the booths and tables (`tilekit rooms --spec
 docs/tilesets/srx02/merge.json`, then `merge` and `compile`). A piece of another size than the one it replaces moves
-what stands with it in a room: seats, lamps over a table, the wall it backs on to. The fan does not turn.
+what stands with it in a room: seats, lamps over a table, the wall it backs on to. The fan does not turn. `arcade` is
+the AR gaming cabinet: its screen's letters are strokes (`AR_STROKES`) drawn as tubes of light, and its one `lit` box
+takes in the screen, the marquee and the trim on the side panels' front edges, by their colour.
+
+In a room (`docs/tilesets/srx02/rooms/`) a bar is laid piece by piece, joint to joint: a counter's front is +y
+(`fronts.json`: `n`), an end cap that `faces` as the counter does closes the end to the counter's left as its
+customers see it, and one that faces the other way the other end. A room of several tiles keeps its counters and back
+bars clear of the lines between its tiles (the nightclub's long bar is two for that) and out of a door's swing; the
+build refuses both.
 
 ## 3. The game set
 

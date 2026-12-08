@@ -705,7 +705,8 @@
     ],
     "tools/envkit/test_fittings.py": [
       "tools/envkit/convert.py",
-      "tools/envkit/fittings.py"
+      "tools/envkit/fittings.py",
+      "tools/envkit/sets/happenstance-game.json"
     ],
     "tools/envkit/test_glow.py": [
       "tools/envkit/convert.py",

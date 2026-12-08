@@ -7472,9 +7472,9 @@
    "compiled": "2026-11-30"
   },
   "srn_t_srx02/srx02_c03f_01.mdl": {
-   "source": "691e9be7f8ca3eca7367bae3186aad869900123fbb6657fee17650c23e5e72d5",
-   "binary": "52ec2a02055351f4f6fda6456cf6d908437491bb46cb3b06fed44bcb0dbf5efa",
-   "bytes": 2579778,
+   "source": "64746c48dee687a816641cbd4315a72083be23a57a49370beb9ba4c8ff84f48c",
+   "binary": "ffb99b3f4181c690b2b1a6b5a37154b9db318bdc9e992fcbffb9d3c73c87e2ea",
+   "bytes": 3075524,
    "audit": "rig",
    "compiled": "2026-12-08"
   },
@@ -7486,9 +7486,9 @@
    "compiled": "2026-12-08"
   },
   "srn_t_srx02/srx02_c04f_01.mdl": {
-   "source": "9695b0be3ef2ffc8aca03338e5f6838ea75f95f852fb2556ff365015cb767b72",
-   "binary": "01d015f2f4fa4cba294e2acf51b2c358ea1b34b2e60e7c001e7f9270ada26eda",
-   "bytes": 1889200,
+   "source": "2805bdd8cd2baf24d68e0003ee4d56dcef0258f62a96ea2c5de2d6d9395a8e1d",
+   "binary": "b52d1ad2790d50f1d19d95549040ddb0a3cb3d0ad67beee32942edf6d9add9e7",
+   "bytes": 1883436,
    "audit": "rig",
    "compiled": "2026-12-08"
   },
@@ -7521,9 +7521,9 @@
    "compiled": "2026-12-05"
   },
   "srn_t_srx02/srx02_c06f_02.mdl": {
-   "source": "0183fd95e245a6387e74be71e341ab1523d58650f6c448cea23318751a89b057",
-   "binary": "6a6e71ab8227832a8179081ac9859c9fcbcfa1e3e0ddff273c4ebcf1bcb50330",
-   "bytes": 998312,
+   "source": "f5e016120e5e7e5df01f52b85354e73e276b58c7df6d2772eda66d98e1950632",
+   "binary": "b0f48354c85c0324af9d0afbe86607aef91743bb4b6997c92962dd1b357eff4f",
+   "bytes": 1081858,
    "audit": "rig",
    "compiled": "2026-12-08"
   },
@@ -7535,9 +7535,9 @@
    "compiled": "2026-12-08"
   },
   "srn_t_srx02/srx02_c06f_04.mdl": {
-   "source": "1704d8f5018be3770062bd9f0ef53a83717309f982fd4f5e01385d7f67122297",
-   "binary": "d31eb45afd961512b0968dc680120b1267aea0f704efdd0476f202395da5c2b6",
-   "bytes": 1543240,
+   "source": "e6038a1cea2557b1bf21ae03f206570595a37b89910eaa544cd157c15cbaf58b",
+   "binary": "cd33ba39cb3a3b9111b536e45600214c75ae8ffb8f10acecfe245ff64dcf2cfd",
+   "bytes": 1697156,
    "audit": "rig",
    "compiled": "2026-12-08"
   },
@@ -20120,5 +20120,5 @@
   "blender": "5.2.1 LTS",
   "compilerSha256": "d2c6aaf4620db0415417ee88fb251e18b0b4204b06190a228267e9e115665214"
  },
- "materials": "c1e8c8afbb5b375db89df9b7d4511585e30165f8a3600261a37a3a223d6c61fe"
+ "materials": "1b6bc89e65a5b9e3920f7113a855c69528d3add7ed86e95c32094a1b6efeb933"
 }

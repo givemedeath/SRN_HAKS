@@ -1788,6 +1788,13 @@ pieces share one picture set, shipped with `ek_hs_booth`, and the two grilles an
 srx02 rooms that bake the booths and tables (C03 Bar, C04 Cafe, C06 Nightclub) were laid out again to the new sizes
 and rebuilt.
 
+The AR gaming cabinet `ek_hs_arterm` followed the same day, in the same way (user, 2026-12-08: "looks like the AR
+game station needs a rework too"): an upright cabinet 0.72 by 0.75 by 1.75 m with a screen lettered AR, a lit marquee
+and edge trim, under its own name and row. The three rooms' counters are the built bar pieces now (user, 2026-12-08:
+"get the new bars setup with the bar parts"): the neon style in the bar (C03), the lounge style as the cafe's counter
+(C04) and the club style in the nightclub (C06), each with its back bar where it had one, in place of `bar_clutter`
+and `mc_cntr`; the screens that hung where a back bar now stands moved along their walls.
+
 ## Envkit props moved to their own pack (`srn_envprop`, `srn_placeable`; 2026-11-24)
 
 With the Happenstance props `srn_placeable` came to 2,103 MB, and a hak is not built past 2 GiB: the packer

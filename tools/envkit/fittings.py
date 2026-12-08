@@ -1,4 +1,4 @@
-"""Fittings built here, not generated: booth seating, a vent grille, a ceiling fan and tables, written as model folders
+"""Fittings built here, not generated: booth seating, a vent grille, a ceiling fan, tables and a gaming cabinet, written as model folders
 (model.glb and its four maps) that a game set reads as it reads a Meshy download.
 
 A survey of the props made on the shared ComfyUI (2026-12-08) found a few that code does better than a generator: seating
@@ -6,7 +6,9 @@ that has to join (the booth bench and its corner came out in two leathers on two
 (ragged slats and a torn corner), a fan (15,000 triangles for four warped blades), and plain tables (a meeting table of
 40,000 triangles with ten chairs fused to it). User, 2026-12-08: "procedurally generate all of these as well and show me
 side by side comparisons", and of the first build, "polish them all up". Each is a few boxes, turned shapes and one
-section carried along a line, painted from an atlas of patches (`_Atlas`), a patch to a material.
+section carried along a line, painted from an atlas of patches (`_Atlas`), a patch to a material. The AR gaming cabinet
+followed (user, 2026-12-08, of the generated one seen in the rebuilt bar: "looks like the AR game station needs a rework
+ too").
 
 Measures are in metres in the game's frame: a model's front is its +y side, z up. A piece stands on z = 0 over the middle
 of its footprint; one that hangs (the fan, the ceiling grille) is built from z = 0 up and a game set lifts it."""
@@ -419,7 +421,101 @@ def _tables(piece):
     return made, atlas
 
 
-PIECES = {**{piece: _booth for piece in BOOTHS}, 'ventCeiling': _vent, 'ventWall': _vent, 'fan': _fan, 'cafeSquare': _tables, 'cafeRound': _tables, 'cocktail': _tables, 'meetingTable': _tables}
+# The AR gaming cabinet: an upright arcade cabinet between two side panels cut to one outline, their edges trimmed with
+# a tube of light where they face the player; a screen lettered AR, a lit marquee over it and a control deck.
+ARCADE = (0.72, 0.75, 1.75)  # wide, deep, high
+ARCADE_PANEL = 0.03  # a side panel's thickness
+# The outline from the foot of the front up, over and down the back: (y, z, the patch of the face that leaves the point, its edge lit).
+ARCADE_LINE = [(0.22, 0.0, 'door', True), (0.22, 0.78, 'dark', True), (0.375, 0.86, 'lip', True), (0.375, 0.92, 'deck', True), (0.16, 1.02, 'screen', True), (0.06, 1.5, 'dark', True),
+               (0.2, 1.56, 'marquee', True), (0.2, 1.75, 'body', False), (-0.3, 1.75, 'body', False), (-0.375, 1.6, 'body', False), (-0.375, 0.0, None, False)]
+# The outline in convex parts, for the side panels.
+ARCADE_PARTS = [[(-0.375, 0.0), (0.22, 0.0), (0.22, 0.78), (-0.375, 0.78)], [(-0.375, 0.78), (0.22, 0.78), (0.375, 0.86), (0.375, 0.92), (0.16, 1.02), (-0.375, 1.02)],
+                [(-0.375, 1.02), (0.16, 1.02), (0.06, 1.5), (-0.375, 1.5)], [(-0.375, 1.5), (0.06, 1.5), (0.2, 1.56), (0.2, 1.75), (-0.3, 1.75), (-0.375, 1.6)]]
+AR_STROKES = [((0.2, 0.8), (0.34, 0.2)), ((0.34, 0.2), (0.48, 0.8)), ((0.25, 0.58), (0.43, 0.58)),  # A
+              ((0.58, 0.8), (0.58, 0.2)), ((0.58, 0.2), (0.72, 0.22)), ((0.72, 0.22), (0.78, 0.34)), ((0.78, 0.34), (0.72, 0.47)), ((0.72, 0.47), (0.58, 0.5)), ((0.66, 0.5), (0.8, 0.8))]  # R
+
+
+def _strokes(u, v, strokes, wide, tall):
+    """How far each pixel lies from the nearest of some strokes, in the patch's heights: u and v are 0-1 along and down it."""
+    x, y = u * wide / tall, v; far = np.full(u.shape, 9.0)
+    for (ax, ay), (bx, by) in strokes:
+        ax, bx = ax * wide / tall, bx * wide / tall; along = (((x - ax) * (bx - ax) + (y - ay) * (by - ay)) / ((bx - ax) ** 2 + (by - ay) ** 2)).clip(0, 1)
+        far = np.minimum(far, np.hypot(x - ax - along * (bx - ax), y - ay - along * (by - ay)))
+    return far
+
+
+def _screen():
+    """The cabinet's screen: AR in tubes of light on a dark violet field with scan lines, in a lit frame."""
+    def paint(rows, columns, rng):
+        u, v = _grid(rows, columns); far = _strokes(u, v, AR_STROKES, columns, rows); edge = np.minimum(np.minimum(u, 1 - u) * columns / rows, np.minimum(v, 1 - v))
+        field = np.array([0.1, 0.03, 0.22]) * (0.75 + 0.25 * np.sin(v * rows * np.pi / 2) ** 2 + 0.2 * _noise(rows, columns, rng, 40))[..., None] * (0.55 + 0.9 * np.exp(-((u - 0.5) ** 2 + (v - 0.5) ** 2) / 0.12))[..., None]
+        tube = np.exp(-(far / 0.022) ** 2)[..., None]; halo = np.exp(-(far / 0.09) ** 2)[..., None]
+        colour = field + halo * np.array([0.45, 0.2, 0.9]) * 0.7 + tube * np.array([0.9, 0.82, 1.0])
+        frame = ((edge > 0.025) & (edge < 0.055))[..., None]; colour = np.where(frame, np.array([0.85, 0.3, 1.0]), colour); colour = np.where((edge <= 0.025)[..., None], np.array([0.03, 0.03, 0.04]), colour)
+        return {'colour': colour, 'rough': np.where(edge <= 0.025, 0.6, 0.12), 'bump': np.where(edge <= 0.025, 0.4, 0.0)}
+    return paint
+
+
+def _marquee():
+    """The band over the screen: a lit violet panel, three bars of brighter light across it."""
+    def paint(rows, columns, rng):
+        u, v = _grid(rows, columns); edge = np.minimum(np.minimum(u, 1 - u) * columns / rows, np.minimum(v, 1 - v)); panel = np.array([0.42, 0.16, 0.85]) * (0.8 + 0.2 * np.cos((u - 0.5) * np.pi))[..., None]
+        bars = (np.abs(v - 0.5) < 0.16) & (np.abs(((u - 0.14) * 3 / 0.72) % 1 - 0.5) < 0.38) & (u > 0.14) & (u < 0.86)
+        colour = np.where(bars[..., None], np.array([0.95, 0.85, 1.0]), panel); colour = np.where((edge < 0.08)[..., None], np.array([0.03, 0.03, 0.04]), colour)
+        return {'colour': colour, 'rough': np.where(edge < 0.08, 0.6, 0.15), 'bump': np.where(edge < 0.08, 0.4, 0.0)}
+    return paint
+
+
+def _cabinet(*, door=False, deck=False, stripes=False):
+    """The cabinet's black laminate, scuffed along its edges: with a coin door let into it, with the deck's buttons and
+    its stick's plate painted on, or with two violet stripes across a side."""
+    def paint(rows, columns, rng):
+        u, v = _grid(rows, columns); wide = columns / rows; edge = np.minimum(np.minimum(u, 1 - u) * wide, np.minimum(v, 1 - v))
+        scuff = (0.5 + 0.5 * _noise(rows, columns, rng, 12, 30)).clip(0, 1) * np.exp(-edge / 0.05) + 0.25 * (_noise(rows, columns, rng, 3) > 1.9)
+        colour = np.array([0.045, 0.04, 0.06]) * (1 + 0.25 * _noise(rows, columns, rng, 24))[..., None] + scuff[..., None] * np.array([0.07, 0.065, 0.075])
+        metal = np.zeros((rows, columns)); rough = 0.55 + 0.3 * scuff; bump = -0.1 * scuff
+        if stripes:
+            band = v + 0.55 * (u - 0.5); lines = (np.abs(band - 0.42) < 0.035) | (np.abs(band - 0.52) < 0.012)
+            colour = np.where(lines[..., None], np.array([0.3, 0.1, 0.5]) * (0.7 + 0.3 * (1 - scuff))[..., None], colour)
+        if door:
+            x, y = (u - 0.5) * wide, v - 0.56; inside = (np.abs(x) < 0.2) & (np.abs(y) < 0.24); rim = inside & ~((np.abs(x) < 0.18) & (np.abs(y) < 0.22))
+            plate = np.array(STEEL) * 0.55 * (1 + 0.12 * _noise(rows, columns, rng, 2, 60))[..., None]; colour = np.where(inside[..., None], plate, colour); metal = np.where(inside, 0.85, metal); rough = np.where(inside, 0.45, rough)
+            slots = (np.abs(np.abs(x) - 0.08) < 0.035) & (np.abs(y + 0.1) < 0.045); colour = np.where(slots[..., None], np.array([0.3, 0.07, 0.03]), colour); metal = np.where(slots, 0.0, metal)
+            lock = np.hypot(x, y - 0.12) < 0.022; colour = np.where(lock[..., None], np.array(STEEL) * 1.3, colour); bump = np.where(rim | lock, 0.8, np.where(slots, -0.6, bump))
+            band = np.abs(v - 0.1) < 0.018; colour = np.where(band[..., None], np.array([0.3, 0.1, 0.5]), colour)
+        if deck:
+            x, y = u * wide, v; colour = colour + np.array([0.05, 0.02, 0.1]) * np.exp(-v / 0.5)[..., None]  # the screen's light on it
+            for index, (bx, by) in enumerate([(1.45 + 0.3 * column + 0.08 * row, 0.34 + 0.34 * row) for row in range(2) for column in range(3)]):
+                far = np.hypot(x - bx, y - by); cap = far < 0.095; ring = (far < 0.125) & ~cap
+                colour = np.where(cap[..., None], np.array([(0.5, 0.18, 0.75), (0.75, 0.75, 0.8), (0.12, 0.5, 0.6)][index % 3]) * 0.8, np.where(ring[..., None], np.array([0.02, 0.02, 0.02]), colour))
+                bump = np.where(cap, 1.0, np.where(ring, -0.5, bump)); rough = np.where(cap, 0.3, rough)
+            far = np.hypot(x - 0.62, y - 0.5); plate = far < 0.3; colour = np.where(plate[..., None], np.array(STEEL) * 0.5, colour); metal = np.where(plate, 0.8, metal); rough = np.where(plate, 0.4, rough); bump = np.where(plate, 0.4, bump)
+        return {'colour': colour, 'metal': metal, 'rough': rough, 'bump': bump}
+    return paint
+
+
+def _arcade(piece):
+    made = _Mesh(); wide, deep, high = ARCADE; out = wide / 2; inner = out - ARCADE_PANEL
+    atlas = _Atlas([('side', 220, 512, _cabinet(stripes=True)), ('door', 420, 512, _cabinet(door=True)), ('screen', 384, 288, _screen()), ('deck', 512, 184, _cabinet(deck=True)), ('marquee', 384, 112, _marquee()),
+                    ('body', 128, 128, _cabinet()), ('glow', 512, 24, _light((0.75, 0.3, 1.0))), ('lip', 256, 24, _light((0.75, 0.3, 1.0))), ('edge', 64, 64, _flat((0.03, 0.03, 0.035), rough=0.5)),
+                    ('dark', 64, 64, _flat((0.02, 0.02, 0.025))), ('stick', 64, 64, _flat((0.5, 0.1, 0.12), rough=0.3)), ('shaft', 64, 64, _steel(rust=0.1))])
+    for (y0, z0, patch, lit_), (y1, z1, _, _) in zip(ARCADE_LINE, ARCADE_LINE[1:]):
+        normal = np.array([0.0, z1 - z0, -(y1 - y0)]); normal = normal / np.linalg.norm(normal)
+        _face(made, atlas, patch, [(inner, y0, z0), (-inner, y0, z0), (-inner, y1, z1), (inner, y1, z1)], normal, (0, 0, 1, 1))
+        for near, far in ((out, inner), (-inner, -out)):  # a side panel's edge: its length along the patch, a tube of light where it faces the player
+            _face(made, atlas, 'glow' if lit_ else 'edge', [(near, y1, z1), (near, y0, z0), (far, y0, z0), (far, y1, z1)], normal, (0, 0, 1, 1))
+    for part in ARCADE_PARTS:
+        for x in (out, -out):
+            point = lambda y, z: (x, y, z); paint = lambda y, z: atlas.uv('side', (0.375 - y if x > 0 else y + 0.375) / deep, 1 - z / high)
+            for second, third in zip(part[1:], part[2:]):
+                made.quad([point(*part[0]), point(*second), point(*third), point(*part[0])], [paint(*part[0]), paint(*second), paint(*third), paint(*part[0])], [(np.sign(x), 0, 0)] * 4)
+    x, y = -0.155, 0.273; foot = 0.92 + (0.375 - y) / 0.215 * 0.1 - 0.012  # the stick, upright through the deck's plate
+    _lathe(made, atlas, 'shaft', (x, y, 0), [(0.011, foot), (0.011, foot + 0.085)], 8); _lathe(made, atlas, 'stick', (x, y, 0), [(0.011, foot + 0.085), (0.03, foot + 0.098), (0.034, foot + 0.12), (0.024, foot + 0.142)], 10)
+    _disc(made, atlas, 'stick', (x, y, foot + 0.142), 0.024, 10)
+    return made, atlas
+
+
+PIECES = {**{piece: _booth for piece in BOOTHS}, 'ventCeiling': _vent, 'ventWall': _vent, 'fan': _fan, 'cafeSquare': _tables, 'cafeRound': _tables, 'cocktail': _tables, 'meetingTable': _tables, 'arcade': _arcade}
 
 
 def _made(piece):
@@ -439,7 +535,10 @@ def maps(piece, seed=0):
 
 
 def lit(piece):
-    """The game set's `lit` boxes of a piece: the cocktail table's ring of light, by its colour."""
+    """The game set's `lit` boxes of a piece: the cocktail table's ring of light and the cabinet's screen, marquee and
+    trim, by their colour."""
+    if piece == 'arcade':
+        return [{'part': 'screen, marquee and edge trim', 'box': [[-ARCADE[0] / 2 - 0.01, 0.0, 0.0], [ARCADE[0] / 2 + 0.01, ARCADE[1] / 2 + 0.01, ARCADE[2] + 0.01]], 'saturation': 0.5, 'value': 0.6}]
     if piece != 'cocktail':
         return []
     reach = COCKTAIL + 0.01
