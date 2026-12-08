@@ -317,6 +317,10 @@ emitter orientation component rounded at 1e-7 on 076. One client compile of 076 
 which the shipped gun doesn't have. A second compile was clean and is the one shipped. Decompile any client-compiled
 gun before shipping it. Each new binary decompiles to the refreshed text, apart from the decompiler's `#MAXANIM`
 header lines. `firearm_clip_coverage.py` stays green: SR maps only `wbwsl_b_051` for pistols.
+Client check (2026-12-07, shipped `srn_weapon`, `srn_body` and their sibling packs, no test hak): Human male and female
+actors each held one of 051, 052, 065, 076 and 077 and looped `fire_pstt` at quarter speed. In 50 window grabs, every
+gun flashed in bursts with a pause between them, and 051 to 076 ejected casings each round. The Pulsar (077) showed its
+blue taser flash and no casings, as its effects were built. The guns held the pistol stance. Look approval is the user's.
 [Release 1.11.0](../phenomorpher/README.md#release-1110-pistol-full-auto) has the desk check.
 
 ### SMG clips on the AK-98 part (2026-12-03)
