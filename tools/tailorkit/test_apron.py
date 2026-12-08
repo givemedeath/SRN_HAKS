@@ -1,4 +1,4 @@
-"""The apron's pieces as `bib` builds them: a band swept round a loop is closed, a small box is cheap."""
+"""The apron's pieces as `bib` builds them: a band swept round a loop is closed, a small box is cheap; a sleeve's bare end is the body's."""
 import unittest
 
 import numpy as np
@@ -29,6 +29,16 @@ class ApronPiecesTest(unittest.TestCase):
         two = tailor.rounded_box(*frame, bib.RING, 0.004, middle=False)
         self.assertTrue(edges_shared_twice(one[1]))
         self.assertLess(len(one[1]), len(two[1]) / 2)
+
+
+class SkinEndTest(unittest.TestCase):
+    def test_an_end_of_the_bodys_own_skin_is_not_held_to_the_contract(self):
+        v = np.array([[0, 0, 0.0], [1, 0, 0.0], [0, 1, 0.0], [0, 0, 0.5], [1, 0, 0.5], [0, 1, 0.5]])
+        part = {'v': v, 'f': np.array([[0, 1, 2], [3, 4, 5]]), 'role': np.array([tailor.ROLES.index('skin'), tailor.ROLES.index('shell')]),
+                'skin_uv': np.zeros((6, 2))}
+        self.assertTrue(tailor.skin_end(part, np.zeros(3), np.array([0, 0, 1.0])))  # the skin lies at this plane
+        self.assertFalse(tailor.skin_end(part, np.array([0, 0, 0.5]), np.array([0, 0, 1.0])))  # the cloth at this one
+        self.assertFalse(tailor.skin_end({k: part[k] for k in ('v', 'f', 'role')}, np.zeros(3), np.array([0, 0, 1.0])))
 
 
 if __name__ == '__main__':

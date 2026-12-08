@@ -1941,6 +1941,9 @@ def held_to_contract(parts, bones, body, contract, tier=None):
                     token = split.token(spec[role], letter)
                     if token not in parts or (role == 'over' and joint in measure.TORSO_OPENINGS):
                         continue
+                    if role == 'under' and skin_end(parts[token], point, normal):  # the body's own arm meets the body's own
+                        continue  # upper arm there, as a bare body does: read without its skin, it fell 6 cm short and was
+                        # drawn up through the upper arm (the forearm's top at the elbow, 2026-12-08)
                     vertices, faces, _ = bake._outfit(worn[token], own=role == 'over')
                     at = point - bake.INSIDE * normal if role == 'over' else point
                     widest, nearest = seams.standoff(seams.section(vertices, faces, at, normal), ring, limit=limit)
@@ -1979,6 +1982,16 @@ def held_to_contract(parts, bones, body, contract, tier=None):
         if not changed:
             break
     return moved
+
+
+def skin_end(part, point, normal, near=0.02):
+    """Whether a part's end at a joint plane is the body's own skin (role 'skin' within `near` metres of the plane):
+    a sleeve cut short of the joint, the arm past it bare."""
+    if 'skin_uv' not in part:
+        return False
+    v, f = np.asarray(part['v'], float), np.asarray(part['f'], int)
+    mine = f[np.asarray(part['role']) == ROLES.index('skin')]
+    return bool(len(mine)) and bool((np.abs((v[mine].mean(axis=1) - point) @ seams.unit(normal)) < near).any())
 
 
 def reached(parts, worn, token, over, joint, contract, body, tier, point, normal, limit):
