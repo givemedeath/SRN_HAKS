@@ -33,8 +33,9 @@ a tile's ASCII source in `sources/<pack>/` where the pack ships a compiled model
 | `merge` | Builds a merged `.set`, `.itp` palette, and `_edge.2da` from a merge spec (`--check` verifies against the lock) |
 | `joins` | Builds join/adapter tiles where merged families meet (`--check` verifies against the lock; then run `compile`) |
 | `ramps` | Builds one-step ramp tiles of a merged set from flat donors (`docs/tilesets/<set>/ramps.json`; `--check` verifies against the lock; then `compile`, `merge`, `ramp-catalog`). srx01: 1 m step, 10% grade (`docs/tilesets/srx01/height-migration.md`) |
+| `raises` | Rebuilds a merged set's legacy raised tiles for its lower raise (`docs/tilesets/<set>/raises.json`: srx01's 15 m cliffs, stairs, raised streets, fences and walls at 3 m; `--check` verifies against the lock; then `compile`, `merge`) |
 | `ramp-catalog` | Writes the machine-readable ramp catalog (`ramp-catalog.json`: by base tile and BL, BR, TL, TR corner mask; `--check` says whether it is out of date) |
-| `heights` | Migrates saved areas of a set whose height step shrank: every `Tile_Height` × scale, copies and `migration-report.json` into `--out`, originals untouched |
+| `heights` | Migrates saved areas of a set whose height step shrank: every `Tile_Height` × scale (srx01: 3), copies and `migration-report.json` into `--out`, originals untouched; flags objects on raised ground and retired tiles |
 | `terrain` | Copies building terrains under new names and writes descriptive palette names into an overlay |
 | `detail` | Adds kit pieces from a placement spec into tile model copies (cutting blocking roof clutter / obstacles into the walkmesh) |
 | `remesh` | Replaces visible meshes of listed tiles with rebuilt ones (`--joins` / `--add` for crowns), keeping walkmesh, hooks, and lamps |

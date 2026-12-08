@@ -1,25 +1,59 @@
-# srx01: 1 m height step and permanent 10% ramp tiles
+# srx01: 1 m height step, permanent 10% ramp tiles and 3 m raises
 
 2026-12-07. `srx01` keeps its resref. Its height step (`Transition`) is now **1 m**, so a ramp tile rises 1 m over
-10 m: a 10% grade. 260 ramp tiles and 7 groups are added. The old tiles and groups keep their numbers.
+10 m: a 10% grade. 260 ramp tiles and 7 groups are added. The Toolset's raise tool lifts ground at most three steps, so
+a raise is now **3 m**: the source sets' 15 m cliffs, stairs, raised streets and the fences and walls along them are
+rebuilt 3 m high. The old tiles and groups keep their numbers.
 
 ## What changed in the set
 
 | | Before | After |
 |---|---|---|
 | `Transition` | 15 | 1 |
-| Tiles | 0–1625 | 0–1625 unchanged, then ramps 1626–1885 |
-| Groups | 0–212 | 0–212 unchanged, then ramp groups 213–219 |
-| Legacy corner heights | 0 / 1 | 0 / 15 (27 tiles) |
-| Primary rules 600–603 (raised Concrete next to a join) | height 1 | height 15 |
-| Edge table, raised rows (`Concrete+`) | Height 1 | Height 15 (16 rows) |
+| Tiles | 0–1625 | 0–1625 keep their numbers, then ramps 1626–1885 |
+| Groups | 0–212 | 0–212 keep their numbers, then ramp groups 213–219 |
+| Raised tiles (18) | one 15 m step, source models | 3 steps (3 m), rebuilt models `srx01_h<tile>` |
+| Retired raised tiles (9) | one 15 m step | 15 steps, off the palette |
+| Primary rules 600–603 (raised Concrete next to a join) | height 1 | height 3 |
+| Edge table, raised rows (`Concrete+`) | Height 1 | Height 3 (16 rows); the cliff edge piece rebuilt as `srx01_hz14_01` |
 
-The set is written by the merge (`tilekit merge`, `docs/tilesets/srx01/merge.json`: `transition`, `heightScale`,
-`ramps`). The merge multiplies the source sets' heights by 15; `dgt04`, `udp1` and `fcx01` keep their own 15 m step.
-The SET keeps CRLF line ends throughout.
+The set is written by the merge (`tilekit merge`, `docs/tilesets/srx01/merge.json`: `transition`, `heightScale` 3,
+`ramps`, `raises`). `dgt04`, `udp1` and `fcx01` keep their own 15 m step and models. The SET keeps CRLF line ends
+throughout.
 
 **Tile numbers:** `numbers.json` records each ramp as `["ramp", model]`, after the join tiles. A rerun keeps every
 number. A recorded ramp that is no longer built is refused, as joins are.
+
+## 3 m raises
+
+`tilekit raises` rebuilds the raised tiles from `docs/tilesets/srx01/raises.json` into `srn_t_srx01` (ASCII sources in
+`sources/srn_t_srx01/`, walkmeshes beside the compiled models). Each point of the source model moves:
+
+- on top of the raise: down 12 m, so a fence, wall, rail or parapet up there keeps its size;
+- on the low ground (up to 6 m): where it is, so a fence or wall running up to the cliff keeps its height;
+- on a cliff face or a stair: squeezed from 15 m into 3 m. A stair's treads snap to 0.2 m risers, and a face's
+  texture keeps its density where it runs with height.
+
+| Tiles | What | At 3 m |
+|---|---|---|
+| 1–4 | cliffs and cliff corners | a 3 m retaining wall |
+| 50, 291, 292 (Stairway) | the stair up a cliff, three tiles | 3 m over 30 m (14% at most, 28% onto the top landing), 0.2 m risers |
+| 74, 266 (Street_Raise) | the road up to a raised street | 5% at most |
+| 22, 23, 301, 302, 425, 426 | chain and board fences over a cliff | fence below and on top keep their height |
+| 293, 294 | brick walls over a cliff | the same |
+| 262 | the tall wall (Wall_2) on a cliff | squeezed whole below the top; 9 m above the raise as before |
+
+**Painting:** the Toolset places only tiles whose corners differ by one step, so it cannot paint these 3 m tiles
+(2026-12-07; `ramp-validation.md`). Their groups (Stairway, Street_Raise) are off the palette. The game shows and walks
+them, so tools that write the area file lay them (SRN_SPRAWLER), or a builder sets the tiles in the area file. The
+raise tool never picks them, since it lifts ground one step at a time. In the stock Toolset, raised ground is sloped
+ground: the raise tool lifts Concrete one 1 m step and rings it with ramps, up to three steps (user decision,
+2026-12-08: sloped ground only for now).
+
+**Retired:** the overpass ends (267, 268), the transit tunnel entrance (277, 278) and the arcology edges, corner and
+gates (429–433). A 3 m raise leaves no room under an overpass deck or for a train, and the arcology pieces are 10 m
+buildings. They keep their 15 m corners, so the raise tool never lays them, and their groups are off the palette; an
+area that lays them still loads.
 
 ## Ramp tiles
 
@@ -65,53 +99,19 @@ Check `arterialGroupForMask` and the turn convention before exporting to srx01. 
 SRX01G companion. srx01 now carries the ramps under stable numbers, so the companion's per-export numbers are not
 needed.
 
-## Legacy raised tiles, groups and edges (inventory)
-
-Each tile and group below is listed with its corner heights in BL, BR, TL, TR order, then (where measured) where its
-geometry and walkmesh reach.
-
-**Cliffs and raises:**
-
-| Tile | Model | Corners (now) | Geometry / walkmesh top |
-|---|---|---|---|
-| 1 | dgt04_a01_01 | 0, 15, 15, 15 | 15.45 / 15.2 |
-| 2 | dgt04_a02_01 | 0, 15, 0, 15 | 15.45 / 15.2 |
-| 3 | dgt04_a03_01 | 15, 0, 0, 15 | 15.45 / 15.2 |
-| 4 | dgt04_a04_01 | 0, 0, 15, 0 | 15.45 / 15.2 |
-| 22, 23 | dgt04_l11_01, dgt04_l12_01 (chain fence) | 0, 15, 0, 15 | walkmesh 15.2 |
-| 301, 302 | dgt04_l25_01, dgt04_l26_01 (chain fence) | 0, 15, 0, 15 | walkmesh 15.2 |
-| 425, 426 | dgt05_f25_90, dgt05_f25_91 (board fence) | 0, 15, 0, 15 | walkmesh 15.2 / 18.0 |
-| 262 | dgw01_d36_01 (wall) | 0, 15, 0, 15 | walkmesh 24.2 |
-| 293, 294 | rdt01_e15_01, rdt01_e16_01 (wall) | 0, 15, 0, 15 | walkmesh 15.2 / 19.45 |
-
-**Groups:**
-
-| Group | Name | Raised tiles | Corners (now) | Walkmesh top |
-|---|---|---|---|---|
-| 0 | Stairway | 50, 291, 292 | 0, 15, 0, 15 | 15.2, 15.2, 16.2 |
-| 7 | Street_Raise | 74, 266 | 0, 15, 0, 15 | 15.2 |
-| 18 | Transit_Tunnel_Entrance | 277, 278 | 0, 15, 0, 15 | 20.2 |
-| — | Overpass ends (no group) | 267, 268 | 0, 15, 0, 15 | 16.45 |
-| 52–56 | Arcology edges and gates | 429–433 | 0, 15, 0, 15 (431: 0, 0, 15, 0) | see the flags below |
-
-**Edges:** 16 rows of `srn_2da/srx01_edge.2da` have a raised corner (`Concrete+`). Their Height is now 15.
-
-Tiles 430, 432 and 433 have door hooks, in the tile's own frame:
-
-- 430: type 266, Z 2.0;
-- 432: Z 0;
-- 433: Z 0.
 
 ## How heights are kept
 
-| What | Where it is measured | Effect of the new step |
+| What | Where it is measured | Effect of the change |
 |---|---|---|
-| A tile | Tile_Height × Transition metres up | ×15 Tile_Height under a 1 m step lands on the same metres |
-| Model geometry, walkmesh, door hooks | the tile's own frame | none: they move with the tile |
-| Creatures, placeables, doors, triggers, waypoints, sounds, start point | absolute metres (`.git`, `.ifo`) | none: they keep their metres, and so stay on their tiles |
-| Area transitions | absolute metres (`.git` triggers and doors) | none: they keep their metres |
+| A tile | Tile_Height × Transition metres up | ×3 Tile_Height under a 1 m step: a legacy raise becomes 3 m |
+| Model geometry, walkmesh, door hooks | the tile's own frame | rebuilt 3 m high with the tile |
+| Creatures, placeables, doors, triggers, waypoints, sounds, start point | absolute metres (`.git`, `.ifo`) | not moved: on raised ground they stand 12 m too high per legacy step |
+| Area transitions | absolute metres (`.git` triggers and doors) | the same |
 
-So a legacy area is migrated by multiplying every `Tile_Height` by 15 and nothing else:
+So a legacy area keeps its shape when every `Tile_Height` is multiplied by 3. Flat ground at `Tile_Height` 0, the
+common case, is unchanged. Raised ground is 3 m up instead of 15 m, and what was placed on it must be moved down by
+hand:
 
 ```
 python -B -m tools.tilekit heights <.are, .mod or folders> --out <folder>
@@ -121,53 +121,50 @@ The tool never changes the originals. It writes migrated copies and `migration-r
 each area:
 
 - the heights before and after;
-- the legacy raised tiles the area lays, with a `manual` note (flag 3);
-- review flags (flag 1).
+- the legacy raised tiles the area lays;
+- `manual`, for an area with raised ground: its objects there need moving (flag 2);
+- `review`, for an area laying a retired tile (flag 1).
 
 The report's `limitations` list the flags that hold for every area.
 
 An area is left alone when any of these holds:
 
 - it lays a ramp (a tile numbered 1626 or above);
-- it has a tile 15 or more steps up;
+- it has a tile 3 or more steps up (a legacy area raised three legacy steps reads so too: migrate it by hand);
 - it uses another tileset.
 
-**Verified:**
+No hand-built area lays the legacy raised features (user, 2026-12-07). The 30 modules the Toolset saved in the srx01
+check of 2026-11-24 (archive `srx01-toolset-check-2026-11-24-v1`, 564 areas) lay them only at `Tile_Height` 0.
 
-- **The 30 modules the Toolset saved in the srx01 check of 2026-11-24** (archive
-  `srx01-toolset-check-2026-11-24-v1`): 564 areas. Every legacy raised feature there (Stairway, Street_Raise, cliff
-  tiles 2 and 4, Arcology tiles 430 and 432) is laid at Tile_Height 0. Those areas migrate unchanged, so their base
-  elevations, objects and transitions are unchanged by construction.
-- **A legacy plateau at Tile_Height 1 (15 m), migrated to 15:**
-  - the Stairway group on its west face, cliff tiles on its south face;
-  - the Subway entrance (a door hook of type 58) on top, its door placed in metres as the Toolset places it;
-  - walked in NWN:EE: see `ramp-validation.md`.
+## Legacy raised tiles, groups and edges (inventory)
+
+| Tile | Model | Corners (now, BL, BR, TL, TR) | Now |
+|---|---|---|---|
+| 1 | dgt04_a01_01 | 0, 3, 3, 3 | srx01_h0001 |
+| 2 | dgt04_a02_01 | 0, 3, 0, 3 | srx01_h0002 |
+| 3 | dgt04_a03_01 | 3, 0, 0, 3 | srx01_h0003 |
+| 4 | dgt04_a04_01 | 0, 0, 3, 0 | srx01_h0004 |
+| 22, 23, 301, 302 | chain fences | 0, 3, 0, 3 | srx01_h0022 … |
+| 425, 426 | board fences | 0, 3, 0, 3 | srx01_h0425, srx01_h0426 |
+| 262 | dgw01_d36_01 (wall) | 0, 3, 0, 3 | srx01_h0262 |
+| 293, 294 | rdt01 walls | 0, 3, 0, 3 | srx01_h0293, srx01_h0294 |
+| 50, 291, 292 | Stairway (group 0) | 0, 3, 0, 3 | srx01_h0050, srx01_h0291, srx01_h0292 |
+| 74, 266 | Street_Raise (group 7) | 0, 3, 0, 3 | srx01_h0074, srx01_h0266 |
+| 267, 268 | overpass ends | 0, 15, 0, 15 | retired |
+| 277, 278 | Transit_Tunnel_Entrance (group 18) | 0, 15, 0, 15 | retired, off the palette |
+| 429–433 | arcology edges and gates (groups 52–56) | 0, 15, 0, 15 (431: 0, 0, 15, 0) | retired, off the palette |
+
+**Edges:** 16 rows of `srn_2da/srx01_edge.2da` have a raised corner (`Concrete+`); their Height is 3. The row from a
+raised corner down to a low one names the rebuilt cliff edge `srx01_hz14_01`.
 
 ## Flagged for manual review
 
-1. **Arcology edges and gates, tiles 429–433 (`srt04_*`).**
-   - **The mismatch:** they declare one 15 m step, but their geometry and walkmesh reach 10 m (432's walkmesh 3 m).
-     This predates the change. ×15 keeps exactly the legacy behaviour: the Toolset matches them to a 15 m plateau,
-     and the top stands 5 m short.
-   - **Two options:** declare them at 10 (which changes which neighbours the Toolset lays), or rebuild them at 15 m.
-   - **Seen in the archive:** areas laying 430 or 432 are listed in the migration report's `review`. Two areas in
-     the archive do.
-2. **Raised tiles whose walkable top is not the 15 m ground.** These are tiles 262, 267, 268, 277, 278, 292, 294 and
-   426: walls, overpass decks, the tunnel entrance and the stair top. They stand as they did; nothing to migrate.
-3. **New 1 m terrain next to a legacy 15 m raise.**
-   - **The gap:** no tile spans 1 m to 15 m. A legacy cliff stands on ground at its own Tile_Height and is matched
-     only at multiples of 15.
-   - **What to do:** a builder raising ground with ramps next to a legacy cliff lays the cliff on the ramped level
-     by hand, or keeps 1 m terraces away from it.
-   - **Seen in the Toolset (2026-12-07):** a **new** legacy raised group cannot be painted under the 1 m step.
-     Painting the Stairway made the Toolset raise the ground towards it with 1 m ramps (3 m over a 7 × 8 block) and
-     never place the stair. Areas that already lay raised features open, save and walk correctly once migrated.
-   - **Needs:** a replacement raised set (stairs, cliffs, raises built for whole 1 m multiples, or declared as 15
-     one-step tiles) before new 15 m features can be painted. Until then, moving or laying one is manual work on the
-     area's `Tile_ID` and `Tile_Height`. The migration report gives every area that lays a legacy raised tile a
-     `manual` note, and lists this under `limitations`. See `ramp-validation.md`.
-4. **Ramps on the area's border.**
-   - **What shows:** the border's edge pieces are laid level at the tile's height. Beside a ramp's raised side, a
-     wedge of sky shows under the edge (NWN:EE, 2026-12-07, `ramp-validation.md`).
-   - **The rule:** keep ramps one tile in from the border. The catalog lists it under `unsupported`.
-   - **Edge table:** its raised rows (`Concrete+`) now say Height 15, the legacy raise.
+1. **Retired tiles in an area** (267, 268, 277, 278, 429–433): they no longer match their neighbours. The report lists
+   them under `review`; replace them. Two archived areas lay 430 or 432.
+2. **Objects on raised ground** in a migrated area stand 12 m too high per legacy step. The report marks such an area
+   `manual`.
+3. **Higher ground:** one raise is 3 m. A taller rise is a run of raises, each a cliff or stair over 3 m, or ramps.
+   In the Toolset a raise is painted as ramps only; the 3 m cliffs and stairs are laid in the area file.
+4. **Ramps on the area's border:** the border's edge pieces are laid level at the tile's height, so beside a ramp's
+   raised side a wedge of sky shows under the edge (NWN:EE, 2026-12-07, `ramp-validation.md`). Keep ramps one tile in
+   from the border; the catalog lists it under `unsupported`.

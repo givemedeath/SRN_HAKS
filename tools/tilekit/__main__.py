@@ -330,6 +330,17 @@ def ramps_command(chosen):
     return 0
 
 
+def raises_command(chosen):
+    from . import raises
+    lock = chosen.lock or chosen.spec.with_name('raises-built.json')
+    if chosen.check:
+        changed = raises.stale(chosen.repo, chosen.spec, lock)
+        print(json.dumps({'stale': changed}, indent=1))
+        return 1 if changed else 0
+    print(json.dumps(raises.build(chosen.repo, chosen.spec, lock), indent=1))
+    return 0
+
+
 def ramp_catalog_command(chosen):
     from . import ramp_catalog
     out = chosen.out or chosen.spec.with_name('ramp-catalog.json')
@@ -479,6 +490,11 @@ def main(arguments=None):
     bent.add_argument('--lock', type=Path, help='the record of what a build read and wrote (ramps-built.json beside the spec without it)')
     bent.add_argument('--check', action='store_true', help='write nothing: say what has changed since the last build (exit 1 when anything has)')
     bent.add_argument('--repo', type=Path, default=REPO)
+    lowered = commands.add_parser('raises', help='rebuild the legacy raised tiles of a merged tileset for its lower raise (srx01: 15 m to 3 m; then: compile, merge)')
+    lowered.add_argument('--spec', required=True, type=Path, help='the raises spec (docs/tilesets/<set>/raises.json)')
+    lowered.add_argument('--lock', type=Path, help='the record of what a build read and wrote (raises-built.json beside the spec without it)')
+    lowered.add_argument('--check', action='store_true', help='write nothing: say what has changed since the last build (exit 1 when anything has)')
+    lowered.add_argument('--repo', type=Path, default=REPO)
     listed = commands.add_parser('ramp-catalog', help='write the machine-readable ramp catalog of a merged tileset (after merge and compile)')
     listed.add_argument('--spec', required=True, type=Path, help='the ramps spec (docs/tilesets/<set>/ramps.json)')
     listed.add_argument('--out', type=Path, help='the catalog (ramp-catalog.json beside the spec without it)')
@@ -487,7 +503,7 @@ def main(arguments=None):
     raised = commands.add_parser('heights', help='migrate saved areas of a tileset whose height step shrank: every Tile_Height times the scale')
     raised.add_argument('paths', nargs='+', type=Path, help='.are files, .mod files or folders of them')
     raised.add_argument('--out', required=True, type=Path, help='the folder the migrated copies and migration-report.json go to (the originals are never changed)')
-    raised.add_argument('--tileset', default='srx01'); raised.add_argument('--scale', type=int, default=15)
+    raised.add_argument('--tileset', default='srx01'); raised.add_argument('--scale', type=int, default=3)
     raised.add_argument('--dry', action='store_true', help='write only the report')
     raised.add_argument('--repo', type=Path, default=REPO)
     ten = commands.add_parser('terrain', help='copy building terrains under names of their own and make the palette names descriptive, into a folder')
@@ -536,6 +552,8 @@ def main(arguments=None):
             return joins_command(chosen)
         if chosen.command == 'ramps':
             return ramps_command(chosen)
+        if chosen.command == 'raises':
+            return raises_command(chosen)
         if chosen.command == 'ramp-catalog':
             return ramp_catalog_command(chosen)
         if chosen.command == 'heights':

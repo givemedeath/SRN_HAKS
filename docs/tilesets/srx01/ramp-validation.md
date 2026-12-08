@@ -1,7 +1,7 @@
-# srx01 ramps and 1 m step: validation report
+# srx01 ramps, 1 m step and 3 m raises: validation report
 
-2026-12-07, NWN:EE and the Aurora Toolset (Enhanced Edition) on the built `srn_t_srx01` hak (`output/srn_t_srx01.hak`).
-The change itself is described in `height-migration.md`; the ramp catalog is `ramp-catalog.json`.
+2026-12-07 and 2026-12-08, NWN:EE and the Aurora Toolset (Enhanced Edition) on the built `srn_t_srx01` hak
+(`output/srn_t_srx01.hak`). The change is described in `height-migration.md`; the ramp catalog is `ramp-catalog.json`.
 
 ## Summary
 
@@ -9,13 +9,14 @@ The change itself is described in `height-migration.md`; the ramp catalog is `ra
 |---|---|
 | Ramps walked in NWN:EE, up and back down | Pass: Concrete, both arterial lanes (Human and Troll), Asphalt, Plaza, a corner-ramp hill |
 | Ground height along the ramps | Pass: within 5 mm of the 0 → 1 → 0 m profile on every column |
-| Grade | Pass: 10.5–10.7% over 1 m windows (10% plus logging noise) |
+| Grade | Pass: 10.4–10.9% over 1 m windows (10% plus logging noise) |
 | Street joins | Pass: both arterial lanes keep their kerbs, lane marks and lamps continuous across the ramp |
-| Legacy raised feature after migration (×15) | Pass: same heights at every probe as the unmigrated area on the old set |
-| Door alignment (Subway entrance, type 58) | Pass: the walker reaches the hook at 12.0 m on both sets |
+| 3 m raise (rebuilt cliffs, Stairway, Subway entrance on top) walked in NWN:EE | Pass for a Human: up the stair to 3.2 m and back; the plateau holds 3.0 m. A Troll did not climb the stair |
+| Subway door on the 3 m plateau | Pass: the hook's door stands at 0.0 m (3 m − 3), as the Toolset places it |
 | Toolset: paint, save, reopen a new ramp | Pass: the arterial ramp group and the Asphalt ramp |
-| Toolset: open, save, reopen a migrated legacy raised feature | Pass: the Stairway area, unchanged stair and cliff tiles |
-| Toolset: paint a **new** legacy raised feature | **Fails**: flagged, see below |
+| Toolset: raise tool on Concrete | Pass: it lifts ground one 1 m step and rings it with ramp tiles; stacked to 3 m |
+| Toolset: paint a 3 m raise (cliff, Stairway) | **Not possible:** the Toolset places only tiles that rise one step inside themselves. Their groups are off the palette |
+| Toolset: edit and save an area that lays the 3 m raise | Pass: the raise, stair, cliffs and door unchanged |
 | Ramps on the area's outer ring | **Unsupported**: a sky wedge shows under the border edge |
 
 ## NWN:EE: the ramps
@@ -25,67 +26,56 @@ that climb a ramp (mask 0011) at row 3, run 1 m up over rows 4 and 5, and come d
 arterial columns are the two lanes of Road, Straight 2, A and B rows alternating as their groups lay them. A one-step
 hill of four corner ramps (masks 1000, 0100, 0010, 0001 in the tile's frame) stands at rows 7 and 8.
 
-Each walker goes to the south end, across to the north end (up and down), then back (up and down again):
+Each walker goes to the south end, across to the north end (up and down), then back (up and down again). Two runs
+(2026-12-07 and 2026-12-08) agree:
 
 | Walker | Legs reached | Highest (m) | Worst height error (m) | Steepest grade |
 |---|---|---|---|---|
-| concrete.human | 3/3 | 1.00 | 0.005 | 0.107 |
-| art-w.human (lamp/plain lane west) | 3/3 | 1.00 | 0.005 | 0.107 |
-| art-w.troll | 3/3 | 1.00 | 0.005 | 0.107 |
+| concrete.human | 3/3 | 1.00 | 0.005 | 0.105–0.107 |
+| art-w.human (west lane) | 3/3 | 1.00 | 0.005 | 0.107–0.109 |
+| art-w.troll | 3/3 | 1.00 | 0.005 | 0.104–0.107 |
 | art-e.human | 3/3 | 1.00 | 0.005 | 0.105 |
 | asphalt.human (local street, collector) | 3/3 | 1.00 | 0.005 | 0.105 |
-| plaza.human (pedestrian) | 3/3 | 1.00 | 0.005 | 0.105 |
+| plaza.human (pedestrian) | 3/3 | 1.00 | 0.005 | 0.105–0.106 |
 | hill.human | 3/3 | 0.99 | — | — |
 
-The art-w walkers stop up to 0.66 m short of one end, at the lamp post's footprint on the kerb, as on the flat
-donor tiles. Their heights still follow the ramp.
+The art-w walkers stop up to 0.66 m short of one end, at the lamp post's footprint on the kerb, as on the flat donor
+tiles. In the second run the Troll's return leg on the west lane stopped 78 m short; it passed in the first run. Its
+heights still followed the ramp.
 
 ![Arterial ramp from the side](ramp-validation/arterial-side.jpg)
 ![Arterial ramp looking up the grade](ramp-validation/arterial-up.jpg)
 ![Corner-ramp hill](ramp-validation/hill.jpg)
 
-## NWN:EE: a legacy raised feature, migrated
+## NWN:EE: the 3 m raise
 
-Rows 10–16 of the check area are a legacy plateau as a pre-change area holds it: one 15 m step up (`Tile_Height` 1),
-cliff tiles on its south and west faces, the Stairway group up the west face, the Subway entrance (door hook type 58)
-on top and an Arcology edge (430). The rows are written with the legacy heights and migrated by
-`heights.migrate_area` (`Tile_Height` × 15). Doors are placed in metres where the Toolset places them, and are not
-migrated.
+Rows 10–16 of the check area are a raise laid in the area file, as a tool such as SRN_SPRAWLER lays it: a plateau
+at `Tile_Height` 3, the rebuilt cliffs (`srx01_h0002`, `srx01_h0004`) on its south and west faces, the rebuilt
+Stairway (`srx01_h0050`, `h0291`, `h0292`) up the west face, and the Subway entrance (door hook type 58) on top.
 
-As a control, the same unmigrated area was run on the old `srx01.set` (15 m step, from `ac744fed1~1`) over the new
-hak. Every probe matched:
+| Probe | Result |
+|---|---|
+| stair.human: bottom → top → bottom | 0.2 → 3.2 → 0.2 m, every leg reached |
+| plateau.human, across the top | 3.0 m throughout |
+| stair.troll | did not move from the stair's foot |
+| Subway door | at 0.0 m, on its hook |
 
-| Probe | Old set, Tile_Height 1 | New set, Tile_Height 15 |
-|---|---|---|
-| Ground west of the plateau | 0.0 | 0.0 |
-| Plateau top (two walks) | 15.0 | 15.0 |
-| Cliff top along the edge | 15.0 | 15.0 |
-| Stairway, bottom → top → bottom | 1.2 → 15.2 → 1.2 | 1.2 → 15.2 → 1.2 |
-| Stairway from the street | 0.0 → 15.2 | 0.0 → 15.2 |
-| Subway entrance door hook | 12.0 (15 − 3) | 12.0 |
+The stair is a 3 m flight with 0.2 m risers beside a 3 m retaining wall. The cliff reads as a retaining wall with its
+texture at its own scale.
 
-The stair walkers sent from far below in the ramp check (`stair.*`, 25 m short) do not move on the old set either: a
-long-path limit of the walker, not the migration.
+![3 m Stairway](ramp-validation/raise-stair.jpg)
+![3 m Stairway, close](ramp-validation/raise-stair-close.jpg)
+![3 m cliff](ramp-validation/raise-cliff.jpg)
+![Subway entrance on the plateau](ramp-validation/raise-subway.jpg)
 
-![Legacy Stairway](ramp-validation/legacy-stair.jpg)
-![Legacy Subway entrance](ramp-validation/legacy-subway.jpg)
-
-**Arcology 430:** its window door floats above the geometry, which reaches 10 m, not 15 (flag 1 in
-`height-migration.md`). It does the same on the old set.
-
-![Arcology 430](ramp-validation/legacy-430.jpg)
+**Follow-up:** the Troll (appearance 15104) found no path up the stair. Whether the 15 m source stair let a Troll
+up was not tested.
 
 ## NWN:EE: the border
 
 Ramps laid on the area's outermost ring show a wedge of sky beside their raised side: the border's edge pieces stand
-level at the tile's height. Keep ramps one tile in from the border (catalog `unsupported`, flag 4).
-
-## Archived areas
-
-`tilekit heights` ran over the 30 modules the Toolset saved in the srx01 check of 2026-11-24 (archive
-`srx01-toolset-check-2026-11-24-v1`): 564 areas. Every legacy raised feature there is laid at `Tile_Height` 0, so
-each migrates to the same bytes of tile heights. Two areas are flagged for review in the report, for laying 430
-(module 53) and 432 (module 55).
+level at the tile's height. Keep ramps one tile in from the border (catalog `unsupported`, flag 4 in
+`height-migration.md`). A 3 m raise on the border was not checked.
 
 ## Aurora Toolset
 
@@ -96,16 +86,25 @@ The Toolset ran on the built haks in an isolated user folder.
    reopened: the tiles were the same, and the status bar named `srx01_r0067c`.
 2. **A new street ramp:** the Asphalt ramp (r0633c, 1875) laid from the palette; the Toolset fitted the neighbouring
    Asphalt ramps (1864–1871).
-3. **A migrated legacy raised feature:** an archived area with the Stairway and cliff tiles, migrated by
-   `tilekit heights`, opened and drew as before. A Concrete ramp (1637) was added to force a save. After saving and
-   reopening, the stair and cliff tiles had the same IDs, turns and heights as before the save, and the ramp was kept.
-4. **Painting a new legacy raised feature fails.** Painting the Stairway group under the 1 m step makes the Toolset raise the terrain towards it with 1 m ramps. Over a 7 × 8 block it reached
-   3 m and never placed the stair. Existing raised features load, save and walk correctly; new ones cannot be painted
-   (`height-migration.md`, flag 3).
+3. **The raise tool on Concrete** lifted a patch one step (tile 199 at `Tile_Height` 1) and ringed it with Concrete
+   ramps (1626–1665). Painting the Stairway earlier made the Toolset raise ground the same way, three steps high.
+   Raised ground in the stock Toolset is sloped ground.
+4. **A raise of more than one step inside one tile cannot be painted.** The Toolset places only tiles whose corners
+   differ by one step:
+   - the 15 m Stairway (15 steps): not placed; the Toolset raised the ground with ramps instead;
+   - the 3 m Stairway (3 steps): not placed;
+   - the same Stairway declared one step up (a test build, not shipped): placed, with ramps fitted beside it, since
+     cliffs and ramps then share their corners.
 
-The palette shows all seven ramp groups.
+   So the 3 m groups (Stairway, Street_Raise) are off the palette. The game shows and walks them, so tools that write
+   the area file lay them.
+5. **An area that lays the 3 m raise** (the client check area) opened in the Toolset. A Grass patch painted beside it
+   changed twelve tiles, including the hill's corner ramps, which the Toolset refitted as Grass ramps. After saving,
+   every tile of the raise had the same number, height and turn, and the Subway door stood where it was.
+
+The palette shows the seven ramp groups and no longer the Stairway, Street_Raise, transit tunnel or arcology groups.
 
 ## Where the evidence is
 
-The screenshots above are copies of the client captures. The full run folders (module, logs, `walk.json`, probes) were
+The screenshots above are copies of the client captures. The run folders (modules, logs, `walk.json`, probes) were
 kept in the session scratchpad and are not in the repository.

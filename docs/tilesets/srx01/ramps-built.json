@@ -2,7 +2,7 @@
  "schemaVersion": 1,
  "kind": "tilekit-ramps",
  "inputs": {
-  "spec": "72e4552ef8f1a7b18815ae8fab726d05cb75f6a1713af010910bca939ad88c91",
+  "spec": "43141aee0292f892871303a06f62b2061db09fee77cd92ebf3f656adf2521c1e",
   "minimap:MI_udp1_a01_01": "e2db8b354563b0003c078ede7fb99c82b3c0f6161311539045327654fc8e6b4a",
   "minimap:MI_udp1_a02_01": "3d6d85a9f8e181b8d962e3f81407e5a1b7be1b411fd3e231b8ae7edfdd0aa2e2",
   "minimap:MI_udp1_a03_01": "f3ff227ecf8e5bc99215190b4e97d39ad407f1ad772c4eba28402675c0636cac",

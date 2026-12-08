@@ -14,7 +14,8 @@ raised tiles, numbers (the record of tile numbers, `numbered`), joinTiles (the j
 specs, `rooms`: each adds two groups of tiles of its own), doors, transition (the metres of one height step, where it
 is not the general family's), heightScale (the steps a source set's height of 1 is: a source set's 15 m step is 15
 steps of 1 m, so its raised tiles keep their heights), ramps (the ramps spec, `ramps`: tiles bent one step up at a side
-or corner, and their groups)}.
+or corner, and their groups), raises (the raises spec, `raises`: the source sets' raised tiles rebuilt for a lower
+raise, and the tall ones retired)}.
 
 Tile numbers never move: an area keeps the numbers of the tiles it was painted with. The numbers record lists what has
 each number, and a tile new to a source set, or a new join tile, takes the next number after the last. A room's tile does too.
@@ -29,7 +30,7 @@ import re
 from collections import deque
 from pathlib import Path
 
-from . import inventory, joins, ramps, require, rooms, walls
+from . import inventory, joins, ramps, raises, require, rooms, walls
 from .terrain import _sections
 
 END = '\r\n'
@@ -185,14 +186,19 @@ def numbered(counts, joined, record=(), roomed=(), ramped=()):
     return number, record
 
 
-def merged_set(sets, names, spec, joined=(), numbers=(), roomed=(), ramped=(), ramp_groups=()):
+def merged_set(sets, names, spec, joined=(), numbers=(), roomed=(), ramped=(), ramp_groups=(), raised=None):
     """(the merged set file's text, {family: the number its first tile takes}, [{set, name (in the merged set), was,
     display, tiles, model (its first tile's)}] of its groups) from the source set files' texts ({set: text}).
     joined: the join tiles (`joins.tiles`). roomed: the room groups (`rooms.records`). numbers: the numbers record
     (`numbered`); without one each family's tiles follow the one before, then the join tiles and the rooms'.
     ramped: the ramp tiles (`ramps.tiles`), each its donor's section with its own model, minimap and corner heights;
-    ramp_groups: their groups (`ramps.groups`)."""
-    scale = int(spec.get('heightScale', 1))
+    ramp_groups: their groups (`ramps.groups`). raised: the raises spec (`raises`): its tiles take their rebuilt models,
+    its retired tiles keep their source height (`from` metres), and its retired and `offPalette` groups leave the
+    palette."""
+    scale = int(spec.get('heightScale', 1)); raised = raised or {'tiles': (), 'retired': {'tiles': (), 'groups': ()}}
+    rebuilt = {one['tile']: one['name'] for one in raises.tiles(raised)} if raised['tiles'] else {}
+    retired = set(raised['retired']['tiles']); kept = int(raised.get('from', scale))
+    hidden = set(raised['retired']['groups']) | set(raised.get('offPalette', ()))  # the Toolset cannot paint a 3-step tile: off the palette
     terrains, crossers = maps(names); order = [family['set'] for family in spec['families']]
     require(set(order) <= set(sets), 'The spec names a set that was not given'); require(spec['general'] in order and spec['grass'] in order, 'general and grass name a family')
     read = {name: inventory.sections(sets[name]) for name in order}; laid = {name: inventory.read_set(sets[name]) for name in order}
@@ -207,8 +213,11 @@ def merged_set(sets, names, spec, joined=(), numbers=(), roomed=(), ramped=(), r
             if found:
                 if found.group(2):  # a door type keyed to a source set is one the Toolset does not know in the merged set: its copy, keyed to this set
                     raw = re.sub(r'(?m)^Type=(\d+)', lambda said: f'Type={doors.get(said.group(1), said.group(1))}', raw)
-                tiles.setdefault(number[(name, int(found.group(1)))], []).append(
-                    scaled(_crlf(_tile(raw, number[(name, int(found.group(1)))], terrains.get(name, {}), crossers.get(name, {}), f'{name} tile {found.group(1)}')).rstrip(END) + END, scale))
+                at = number[(name, int(found.group(1)))]
+                if at in rebuilt and not found.group(2):  # a raise rebuilt for the merged set's lower raise: its own model
+                    raw = re.sub(r'(?m)^Model=[^\r\n]*', lambda _: f'Model={rebuilt[at]}', raw)
+                tiles.setdefault(at, []).append(
+                    scaled(_crlf(_tile(raw, at, terrains.get(name, {}), crossers.get(name, {}), f'{name} tile {found.group(1)}')).rstrip(END) + END, kept if at in retired else scale))
     for record in joined:  # flat, open ground with no light, door or sound of its own
         keys = {'Model': record['model'], 'WalkMesh': 'msb01'}
         for corner in ('TopLeft', 'TopRight', 'BottomLeft', 'BottomRight'):
@@ -250,7 +259,8 @@ def merged_set(sets, names, spec, joined=(), numbers=(), roomed=(), ramped=(), r
     # groups
     shown = {(entry['set'], entry['name']): entry for entry in names['groups']}; groups, taken, begun, met = [], set(), set(), {}
     for name in order:
-        label = next(family['label'] for family in spec['families'] if family['set'] == name); models = {tile['number']: tile['model'] for tile in laid[name]['tiles']}
+        label = next(family['label'] for family in spec['families'] if family['set'] == name)
+        models = {tile['number']: rebuilt.get(number[(name, tile['number'])], tile['model']) for tile in laid[name]['tiles']}  # the palette and the Toolset find a group by its first tile's model: a rebuilt one's
         for section, raw in _sections(sets[name]):
             if not re.fullmatch(r'GROUP\d+', section):
                 continue
@@ -272,7 +282,7 @@ def merged_set(sets, names, spec, joined=(), numbers=(), roomed=(), ramped=(), r
             raw = re.sub(r'^\[GROUP\d+', f'[GROUP{len(groups)}', raw, count=1)
             raw = re.sub(r'(?m)^Name=[^\r\n]*', lambda _: f'Name={called}', raw, count=1)
             raw = MEMBER.sub(lambda found: f'{found.group(1)}={number[(name, int(found.group(2)))] if int(found.group(2)) >= 0 else -1}', raw)
-            groups.append({'set': name, 'name': called, 'was': was, 'display': display, 'palette': entry.get('palette', True), 'tiles': [number[(name, member)] if member >= 0 else -1 for member in members],
+            groups.append({'set': name, 'name': called, 'was': was, 'display': display, 'palette': entry.get('palette', True) and called not in hidden, 'tiles': [number[(name, member)] if member >= 0 else -1 for member in members],
                            'model': models[real[0]], 'raw': _crlf(raw).rstrip(END) + END})
     for room in roomed:
         require(room['name'].lower() not in taken, f'Two groups are named {room["name"]}'); taken.add(room['name'].lower())
@@ -342,11 +352,12 @@ def room_models(roomed):
     return [one[1] for room in roomed for one in room['tiles'] if one]
 
 
-def merged_edge(edges, names, spec, joined=()):
+def merged_edge(edges, names, spec, joined=(), raised=None):
     """The merged edge table's text from the source sets' ({set: text}): every row of each, in the families' order,
     under the new names and with its height in the merged set's steps (`heightScale`); then the border rows of the
-    join pairs (`joins.edges`)."""
+    join pairs (`joins.edges`). raised: the raises spec, whose rebuilt edge pieces stand in for their sources."""
     terrains, crossers = maps(names); rows = []; scale = int(spec.get('heightScale', 1))
+    renamed = {one['model'].lower(): one['name'] for one in (raised or {}).get('edges', ())}
     terrains = {name: dict(found) for name, found in terrains.items()}; crossers = {name: dict(found) for name, found in crossers.items()}
     for other in names.get('edgeNames', ()):  # a name only an edge table spells: its rows never matched the source set, and do here
         kind = terrains if other['into'] in {entry['key'] for entry in names['terrains']} else crossers
@@ -366,7 +377,7 @@ def merged_edge(edges, names, spec, joined=()):
                 return terrains[name][base.lower()] + raised
             between = crossers.get(name, {}).get(edge.lower()) or (corner(edge) if edge == '****' or edge.rstrip('+').lower() in terrains.get(name, {}) else None)
             require(between, f'{name}: an edge row has {edge!r} between its corners, which is no crosser or terrain with a name')  # a terrain stands there too (a bridge's deck)
-            rows.append((corner(one), between, corner(other), str(int(height) * scale), model))
+            rows.append((corner(one), between, corner(other), str(int(height) * scale), renamed.get(model.lower(), model)))
     rows += [(one, '****', other, '0', model) for one, other, model in joined]
     wide = [max((len(row[index]) for row in rows), default=0) + 2 for index in range(5)]; head = ('Corner1', 'Edge', 'Corner2', 'Height', 'Model'); number = len(str(len(rows))) + 2
     lines = ['2DA V2.0', '', ' ' * number + ''.join(cell.ljust(max(width, len(cell) + 2)) for cell, width in zip(head, wide)).rstrip()]
@@ -403,6 +414,8 @@ def paths(repo, spec):
         inputs['joins'] = repo / spec['joinTiles']
     if spec.get('ramps'):
         inputs['ramps'] = repo / spec['ramps']
+    if spec.get('raises'):
+        inputs['raises'] = repo / spec['raises']
     if spec.get('lights'):  # which room tiles are switched, so lit when painted (AnimLoop3), follows the list of lights
         inputs['lights'] = repo / spec['lights']
     outputs = {'set': pack / f'{name}.set', 'palette': pack / f'{name}palstd.itp', 'edge': repo / 'srn_2da' / f'{name}_edge.2da'}
@@ -420,6 +433,7 @@ def work(repo, spec):
     roomed = rooms.records(rooms.specs(Path(repo) / spec['rooms']), sets, spec['set']) if spec.get('rooms') else ()
     ramp_spec = json.loads(inputs['ramps'].read_text(encoding='utf-8')) if 'ramps' in inputs else None
     ramped, ramp_groups = (ramps.tiles(ramp_spec), ramps.groups(ramp_spec)) if ramp_spec else ((), ())
+    raised = json.loads(inputs['raises'].read_text(encoding='utf-8')) if 'raises' in inputs else None
     if spec.get('lights'):  # a room tile whose lights are switched (roomlights) is lit while its third loop is on
         from .compiled import SOURCES
         from .roomlights import switched
@@ -431,14 +445,14 @@ def work(repo, spec):
         require(isinstance(kept, dict) and isinstance(kept.get('tiles'), list), f'{outputs["numbers"].name} is no numbers record: it has no list of tiles')
         _, record = numbered({name: len(inventory.read_set(sets[name])['tiles']) for name in order}, [one['model'] for one in joined], kept['tiles'], room_models(roomed),
                              [one['model'] for one in ramped])
-    text, first, groups = merged_set(sets, names, spec, joined, record or (), roomed, ramped, ramp_groups)
+    text, first, groups = merged_set(sets, names, spec, joined, record or (), roomed, ramped, ramp_groups, raised)
     if 'numbers' in outputs and not outputs['numbers'].is_file() and outputs['set'].is_file():
         # The record is lost and the set is there: numbered afresh, a tile added since would take a number in the
         # middle. A set whose tiles all keep their numbers so is one the record is first kept for.
         models = lambda found: [tile['model'].lower() for tile in inventory.read_set(found)['tiles']]
         was, now = models(outputs['set'].read_bytes().decode('cp1252')), models(text)
         require(now[:len(was)] == was, f'The numbers record {outputs["numbers"].name} is missing, and without it tiles of {outputs["set"].name} would take other numbers: restore it')
-    edge = merged_edge({name: inputs[f'edge:{name}'].read_bytes().decode('cp1252') for name in order if f'edge:{name}' in inputs}, names, spec, joins.edges(cut) if cut else ())
+    edge = merged_edge({name: inputs[f'edge:{name}'].read_bytes().decode('cp1252') for name in order if f'edge:{name}' in inputs}, names, spec, joins.edges(cut) if cut else (), raised)
     numbers = None if record is None else '{\n "schemaVersion": 1,\n "kind": "tilekit-merge-numbers",\n "tiles": [\n' + ',\n'.join('  ' + json.dumps(run) for run in record) + '\n ]\n}\n'
     return {'set': text, 'edge': edge, 'palette': palette(names, groups), 'first': first, 'groups': groups, 'numbers': numbers}
 

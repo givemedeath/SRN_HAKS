@@ -1,18 +1,20 @@
-"""Saved areas of a tileset whose height step shrank (srx01, 2026-12-07: 15 m to 1 m, so ramp tiles rise 10%).
+"""Saved areas of a tileset whose height step shrank (srx01, 2026-12-07: from 15 m to 1 m, so ramp tiles rise 10%,
+and its raises from 15 m to 3 m, the most the Toolset's raise tool lifts at a 1 m step).
 
 An area lays a tile `Tile_Height` steps up: the engine and the Toolset place it at Tile_Height x Transition metres.
-With the step `scale` times smaller, a tile laid before keeps its place when its Tile_Height is `scale` times larger:
-a tile raised one 15 m step is raised fifteen 1 m steps, 15 m either way. Nothing else in an area names a tile's
-height: creatures, placeables, doors, triggers, waypoints, sounds and the start point stand at their own metres in the
-.git, .ifo and .are, and a tile's door hooks and walkmesh are in the tile's own frame, so all of them stay where they
-were once the tile is. The tile models and their walkmeshes are unchanged; the merged set's corner, rule and edge
-heights are multiplied by the same scale (`merge.scaled`).
+srx01's raised tiles (cliffs, stairs, raised streets and the fences and walls along them) are rebuilt 3 m high
+(`raises`), and the merged set's corners, rules and edges say 3 steps where they said one. So a saved area keeps its
+shape when every Tile_Height is multiplied by `scale` (3): ground one legacy step up stands 3 m up now, on 3 m cliffs.
+Flat ground at Tile_Height 0 is where it was. The area's objects stand at their own metres in the .git, .ifo and .are
+and are not moved: on ground that was raised they stand (15 - 3) m higher per legacy step than the ground now is, so
+an area that lays raised ground needs them moved by hand (`manual`). The retired tiles (`RETIRED`: too tall for a 3 m
+raise) keep their 15 m corners and no longer match their neighbours: an area laying one needs it replaced.
 
 An area is legacy (migrated) or current (left alone): current when it lays a tile the legacy set did not have (a ramp,
-number `legacy` or above) or a tile at `scale` steps or more (no legacy area stands 15 x 15 m up); legacy otherwise.
-Only areas of `tileset` are touched. The originals are never changed: migrated copies go to a folder of their own,
-with a report of every area: its heights before and after, the legacy raised tiles it lays, and anything that needs a
-person (`REVIEW`)."""
+number `legacy` or above) or a tile `scale` steps up or more; legacy otherwise. (A legacy area raised three legacy
+steps reads as current: migrate it by hand.) Only areas of `tileset` are touched. The originals are never changed:
+migrated copies go to a folder of their own, with a report of every area: its heights before and after, the legacy
+raised tiles it lays, and anything that needs a person (`review`, `manual`)."""
 import json
 import shutil
 import subprocess
@@ -23,19 +25,24 @@ from pathlib import Path
 from . import require
 
 LEGACY_TILES = 1626  # srx01's tiles before the ramps: 0..1625
-# Legacy raised tiles whose geometry does not reach the set's 15 m raise: a person checks what stands beside them.
-REVIEW = {
-    429: 'srt04_a02_01 Arcology edge: raised corners declared one 15 m step, geometry and walkmesh reach 10 m',
-    430: 'srt04_a02_02 Arcology edge with window: raised corners declared one 15 m step, geometry reaches 10 m; door hook at Z 2.0 in the tile',
-    431: 'srt04_a04_01 Arcology corner: raised corner declared one 15 m step, geometry reaches 10 m',
-    432: 'srt04_a05_01 Arcology gate: raised corners declared one 15 m step, geometry reaches 10 m, walkmesh 3 m; door hook at Z 0',
-    433: 'srt04_a05_02 Arcology gate: raised corners declared one 15 m step, geometry reaches 10 m; door hook at Z 0',
+# Legacy raised tiles retired from srx01 (docs/tilesets/srx01/raises.json): too tall for a 3 m raise.
+RETIRED = {
+    267: 'dgt04_f23_01 Overpass end: retired, a 3 m raise leaves no room under the deck; replace it',
+    268: 'dgt04_f25_01 Overpass end: retired, a 3 m raise leaves no room under the deck; replace it',
+    277: 'dgt04_d18_01 Transit tunnel entrance: retired, too low for a train at 3 m; replace it',
+    278: 'dgt04_d18_02 Transit tunnel entrance: retired, too low for a train at 3 m; replace it',
+    429: 'srt04_a02_01 Arcology edge: retired, a 10 m building on a 15 m raise; replace it',
+    430: 'srt04_a02_02 Arcology edge with window: retired, a 10 m building on a 15 m raise (door hook at Z 2.0); replace it',
+    431: 'srt04_a04_01 Arcology corner: retired, a 10 m building on a 15 m raise; replace it',
+    432: 'srt04_a05_01 Arcology gate: retired, a 10 m building on a 15 m raise (door hook at Z 0); replace it',
+    433: 'srt04_a05_02 Arcology gate: retired, a 10 m building on a 15 m raise (door hook at Z 0); replace it',
 }
-# What holds for every legacy raised tile under the 1 m step (Toolset, 2026-12-07; docs/tilesets/srx01/ramp-validation.md).
-REPAINT = ('legacy raised tiles load, save and walk as before once migrated, but cannot be painted again in the Toolset: '
-           'it answers a 15 m raise with 1 m ramps and never places the tile. Moving or re-laying one is manual work '
-           "(the area's Tile_ID and Tile_Height) until a raised set is made for the 1 m step")
-LIMITATIONS = [REPAINT, 'no tile spans 1 m to 15 m: a legacy cliff or stair stands only on ground at a multiple of 15 m',
+REVIEW = RETIRED  # the name earlier reports used
+MOVE = ('this area lays raised ground: the raise is 3 m now, not 15 m, so creatures, placeables, doors, triggers, '
+        'waypoints and transitions placed on raised ground stand 12 m too high per legacy step and must be moved down')
+LIMITATIONS = ["a raise is 3 m: the Toolset lifts ground at most three 1 m steps, and srx01's cliffs, stairs and raised streets are rebuilt 3 m high",
+               MOVE.replace('this area lays', 'an area that lays'),
+               'the overpass ends, transit tunnel entrance and arcology edges and gates are retired (RETIRED): an area laying them needs them replaced',
                "ramps on the area's outer ring show a wedge of sky under the border: keep them one tile in"]
 
 
@@ -62,7 +69,7 @@ def raised_tiles(set_text, legacy=LEGACY_TILES):
     return found
 
 
-def migrate_area(are, tileset='srx01', scale=15, legacy=LEGACY_TILES, raised=None):
+def migrate_area(are, tileset='srx01', scale=3, legacy=LEGACY_TILES, raised=None):
     """(the area again, or None when it is left as it is, its report entry) from an area's JSON (nwn_gff's)."""
     said = are.get('Tileset', {}).get('value', '')
     entry = {'tileset': said, 'width': are['Width']['value'], 'height': are['Height']['value']}
@@ -73,14 +80,14 @@ def migrate_area(are, tileset='srx01', scale=15, legacy=LEGACY_TILES, raised=Non
     used = sorted({tile for tile in ids if raised and tile in raised})
     entry['legacyRaisedTiles'] = {str(tile): ids.count(tile) for tile in used}
     if any(tile >= legacy for tile in ids) or max(heights, default=0) >= scale:
-        return None, {**entry, 'state': 'current', 'why': 'lays a ramp or a tile 15 or more steps up: already in 1 m steps'}
+        return None, {**entry, 'state': 'current', 'why': f'lays a ramp or a tile {scale} or more steps up: already in 1 m steps'}
     require(min(heights, default=0) >= 0, 'A tile is below the ground')
     for one in tiles:
         one['Tile_Height']['value'] *= scale
     entry.update({'state': 'migrated', 'heightsAfter': dict(sorted(Counter(one['Tile_Height']['value'] for one in tiles).items()))})
-    entry['review'] = [f'{REVIEW[tile]} (laid {ids.count(tile)} times)' for tile in used if tile in REVIEW]
-    if used:
-        entry['manual'] = REPAINT
+    entry['review'] = [f'{RETIRED[tile]} (laid {ids.count(tile)} times)' for tile in used if tile in RETIRED]
+    if used or any(heights):
+        entry['manual'] = MOVE
     return are, entry
 
 
@@ -103,7 +110,7 @@ def _migrate_are(path, out, tileset, scale, raised, dry, gff):
     return entry
 
 
-def migrate_paths(paths, out, tileset='srx01', scale=15, repo=None, *, dry=False):
+def migrate_paths(paths, out, tileset='srx01', scale=3, repo=None, *, dry=False):
     """Migrate every .are and .mod of `paths` into `out` (a .mod's copy has each of its areas migrated), and write
     `out`/migration-report.json. Returns the report."""
     repo = Path(repo) if repo else Path(__file__).resolve().parents[2]; out = Path(out); out.mkdir(parents=True, exist_ok=True)

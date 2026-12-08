@@ -5,7 +5,7 @@ import re
 import unittest
 from pathlib import Path
 
-from tools.tilekit import joins, inventory, merge, ramps
+from tools.tilekit import joins, inventory, merge, ramps, raises
 
 REPO = Path(__file__).resolve().parents[2]
 PACKS = ('srn_t_srx01', 'srn_t_dgt04', 'srn_t_udp1', 'srn_t_fcx01', 'srn_t_common', 'srn_2da')  # what this reads: named so the test selector runs it when one changes
@@ -16,6 +16,9 @@ INPUTS, OUTPUTS = merge.paths(REPO, SPEC)
 ORDER = [family['set'] for family in SPEC['families']]
 RAMPS = json.loads((REPO / SPEC['ramps']).read_text(encoding='utf-8')) if SPEC.get('ramps') else None
 SCALE = int(SPEC.get('heightScale', 1))
+RAISES = json.loads((REPO / SPEC['raises']).read_text(encoding='utf-8')) if SPEC.get('raises') else {'tiles': [], 'retired': {'tiles': [], 'groups': []}, 'from': SCALE}
+REBUILT = {one['tile']: one['name'] for one in raises.tiles(RAISES)} if RAISES['tiles'] else {}
+RETIRED = set(RAISES['retired']['tiles'])
 
 
 def keyed(text):
@@ -220,11 +223,17 @@ class Merged(unittest.TestCase):
         self.assertEqual(sorted(kind for kind in used if rows[kind][3] not in ('****', SPEC['set'].upper()) and kind != '58'), [])
 
     def test_the_height_step_is_the_spec_s_and_a_legacy_raise_keeps_its_metres(self):
-        """srx01's step is 1 m (a 10% ramp over a tile); a source set's raised corner, rule and edge row are 15 of them."""
+        """srx01's step is 1 m (a 10% ramp over a tile) and a raise is 3 of them, the most the Toolset's raise tool
+        lifts: a source set's raised corner, rule and edge row are 3 steps, a retired tile's 15 (raises.json)."""
         self.assertEqual(self.merged['GENERAL']['Transition'], str(SPEC['transition']))
-        heights = [int(keys[corner + 'Height']) for section, keys in self.merged.items() if re.fullmatch(r'TILE\d+', section) and int(section[4:]) < self.made['first']['fcx01'] + 239
-                   for corner in ('TopLeft', 'TopRight', 'BottomLeft', 'BottomRight')]
-        self.assertEqual(sorted(set(heights)), [0, SCALE])
+        legacy = [(int(section[4:]), int(keys[corner + 'Height'])) for section, keys in self.merged.items() if re.fullmatch(r'TILE\d+', section) and int(section[4:]) < self.made['first']['fcx01'] + 239
+                  for corner in ('TopLeft', 'TopRight', 'BottomLeft', 'BottomRight')]
+        self.assertEqual(sorted({height for at, height in legacy if at not in RETIRED}), [0, SCALE])
+        self.assertEqual(sorted({height for at, height in legacy if at in RETIRED}), [0, int(RAISES['from'])])
+        for at, name in REBUILT.items():  # a raise rebuilt for the lower raise lays its own model
+            self.assertEqual(self.merged[f'TILE{at}']['Model'], name)
+        off = {group['name'] for group in self.made['groups'] if not group['palette']}
+        self.assertLessEqual(set(RAISES['retired']['groups']) | set(RAISES.get('offPalette', ())), off)
         rules = {int(keys[key]) for section, keys in self.merged.items() if re.fullmatch(r'PRIMARY RULE\d+', section) for key in ('PlacedHeight', 'AdjacentHeight', 'ChangedHeight')}
         self.assertEqual(rules, {0, SCALE})
         rows = [inventory.words(line) for line in OUTPUTS['edge'].read_bytes().decode('cp1252').splitlines()[3:] if line.strip()]
@@ -266,8 +275,11 @@ class Merged(unittest.TestCase):
                         want[key] = self.terrains[name][keys[key].lower()]
                     for key in ('Top', 'Right', 'Bottom', 'Left'):
                         want[key] = self.crossers[name][keys[key].lower()] if keys.get(key) else keys.get(key, '')
-                    for key in ('TopLeftHeight', 'TopRightHeight', 'BottomLeftHeight', 'BottomRightHeight'):  # in the merged set's steps: a raised tile is as high
-                        want[key] = str(int(keys[key]) * SCALE)
+                    at = number[(name, int(found.group(1)))]
+                    for key in ('TopLeftHeight', 'TopRightHeight', 'BottomLeftHeight', 'BottomRightHeight'):  # in the merged set's steps: a raise is 3 m, a retired one 15
+                        want[key] = str(int(keys[key]) * (int(RAISES['from']) if at in RETIRED else SCALE))
+                    if at in REBUILT:  # rebuilt 3 m high under its own model
+                        want['Model'] = REBUILT[at]
                 if found.group(2) and want['Type'] in DOORS:  # a keyed door type is its copy keyed to this set
                     want['Type'] = str(DOORS[want['Type']])
                 self.assertEqual(now, want, f'{name} {section}')
@@ -320,14 +332,15 @@ class Merged(unittest.TestCase):
                     continue
                 begun.add(lead); now = groups[index]; index += 1
                 self.assertEqual((now['Rows'], now['Columns']), (keys['Rows'], keys['Columns']))
-                self.assertEqual([models.get(int(now[f'Tile{at}'])) for at in range(size)], [source.get(int(keys[f'Tile{at}'])) for at in range(size)], f'{name} {keys["Name"]}')
+                self.assertEqual([models.get(int(now[f'Tile{at}'])) for at in range(size)], [REBUILT.get(int(now[f'Tile{at}']), source.get(int(keys[f'Tile{at}']))) for at in range(size)], f'{name} {keys["Name"]}')  # a raise rebuilt 3 m high: its own model
         for group in ramps.groups(RAMPS) if RAMPS else ():  # then the ramps' groups, after every other: a group keeps its number
             now = groups[index]; index += 1
             self.assertEqual((now['Name'], int(now['Rows']), int(now['Columns'])), (group['name'], group['rows'], group['columns']))
             self.assertEqual([models.get(int(now[f'Tile{at}'])) for at in range(group['rows'] * group['columns'])], group['models'])
         self.assertEqual(index, len(groups))
         listed = [entry['RESREF']['value'] for node in self.made['palette']['MAIN']['value'][:2] for entry in node['LIST']['value']]
-        self.assertEqual(len(listed), len(groups))
+        self.assertEqual(len(listed), sum(group['palette'] for group in self.made['groups']))  # the retired raises are off the palette
+        self.assertEqual(len(listed), len(groups) - len(RAISES['retired']['groups']) - len(RAISES.get('offPalette', ())))  # nor the 3 m raises the Toolset cannot paint
 
     def test_every_model_the_set_and_its_edge_table_name_is_in_a_pack_it_loads_with(self):
         held = {path.stem.lower() for pack in PACKS for path in (REPO / pack).glob('*.mdl')}

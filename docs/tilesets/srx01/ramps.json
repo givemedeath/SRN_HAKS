@@ -5,7 +5,7 @@
  "pack": "srn_t_srx01",
  "prefix": "srx01_r",
  "step": 1.0,
- "legacyScale": 15,
+ "legacyScale": 3,
  "source": "Donors and roles from the SRX01G prototype (SRN_HAKS e7a298bb7, tools/tilekit/srx01g-build.mjs) and SRN_SPRAWLER draft PR 75 (dist/surface-elevation.js gradeDonors, terrainTilePolicy).",
  "roles": {
   "ground": {"description": "open ground: any one-step mask", "streetMasks": null},

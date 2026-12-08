@@ -147,7 +147,7 @@ class Built(unittest.TestCase):
 
 
 class Migrated(unittest.TestCase):
-    RAISED = {2: (0, 1, 0, 1), 430: (0, 1, 0, 1)}
+    RAISED = {2: (0, 3, 0, 3), 430: (0, 15, 0, 15)}
 
     def area(self, ids, levels, tileset='srx01'):
         return {'Tileset': {'value': tileset}, 'Width': {'value': len(ids)}, 'Height': {'value': 1},
@@ -155,20 +155,20 @@ class Migrated(unittest.TestCase):
 
     def test_a_legacy_area_s_heights_are_fifteen_times_and_its_flagged_tiles_named(self):
         made, entry = heights.migrate_area(self.area([0, 2, 0, 430], [0, 0, 1, 2]), raised=self.RAISED)
-        self.assertEqual([one['Tile_Height']['value'] for one in made['Tile_List']['value']], [0, 0, 15, 30])
+        self.assertEqual([one['Tile_Height']['value'] for one in made['Tile_List']['value']], [0, 0, 3, 6])
         self.assertEqual(entry['state'], 'migrated'); self.assertEqual(entry['legacyRaisedTiles'], {'2': 1, '430': 1}); self.assertEqual(len(entry['review']), 1)
-        self.assertEqual(entry['manual'], heights.REPAINT)  # the Toolset cannot paint them again
-        self.assertNotIn('manual', heights.migrate_area(self.area([0, 0], [0, 1]), raised=self.RAISED)[1])
+        self.assertEqual(entry['manual'], heights.MOVE)  # its objects on raised ground stand 12 m too high
+        self.assertNotIn('manual', heights.migrate_area(self.area([0, 0], [0, 0]), raised=self.RAISED)[1])
 
     def test_a_current_area_or_another_tileset_s_is_left_alone(self):
         self.assertEqual(heights.migrate_area(self.area([0, 1700], [0, 1]))[1]['state'], 'current')  # it lays a ramp
-        self.assertEqual(heights.migrate_area(self.area([0, 0], [0, 15]))[1]['state'], 'current')
+        self.assertEqual(heights.migrate_area(self.area([0, 0], [0, 3]))[1]['state'], 'current')
         self.assertEqual(heights.migrate_area(self.area([0], [1], 'dgt04'))[1]['state'], 'other tileset')
 
     def test_the_legacy_raised_tiles_are_read_from_the_set(self):
         found = heights.raised_tiles((REPO / 'srn_t_srx01' / 'srx01.set').read_bytes().decode('cp1252'))
-        self.assertEqual(len(found), 27); self.assertEqual(found[2], (0, 15, 0, 15))
-        self.assertTrue(set(heights.REVIEW) <= set(found))
+        self.assertEqual(len(found), 27); self.assertEqual(found[2], (0, 3, 0, 3)); self.assertEqual(found[430], (0, 15, 0, 15))  # rebuilt 3 m high; retired at 15
+        self.assertTrue(set(heights.RETIRED) <= set(found))
 
 
 if __name__ == '__main__':

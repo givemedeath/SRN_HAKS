@@ -5,20 +5,18 @@ over rows 4 and 5, and comes down a ramp at row 6 (mask 3) to the ground again. 
 two lanes of the arterial (Road, Straight 2, its rows alternating as the group lays them), the Asphalt street (local and
 collector) and the Plaza_Light walkway. A one-step hill of corner ramps stands at rows 7 and 8.
 
-Rows 10 to 16 are a legacy raised feature as an area laid before the step shrank would hold it: a plateau one 15 m
-step up (Tile_Height 1), its cliff edges, the Stairway group up its west face, the Subway entrance (a door hook, type
-58) on top and an Arcology edge with a window door (flagged: its geometry reaches 10 m, not 15). The rows are written
-with those legacy heights and then migrated by `heights.migrate_area`, as a saved area would be; the doors are placed
-where the Toolset puts a door on its hook, in metres, and are not migrated.
+Rows 10 to 16 are a raise as the Toolset paints one now: a plateau 3 m up (Tile_Height 3, the most the raise tool
+lifts), its cliff edges, the Stairway group up its west face and the Subway entrance (a door hook, type 58) on top, all
+rebuilt 3 m high (`raises`). The doors are placed where the Toolset puts a door on its hook, in metres.
 
 Walkers (a Human and a Troll) go up and down each ramp column and up and down the stair, logging where they are; the
 check reads their heights from the log (`verdict`)."""
 import math
 import re
 
-from . import heights, inventory, require
+from . import inventory
 
-LEGACY_STEP = 15.0
+RAISE = 3  # steps: the rebuilt raises stand 3 m up
 STEP = 1.0
 WIDTH, HEIGHT = 8, 17
 TAG = 'rmp'
@@ -30,7 +28,7 @@ def numbers(set_text):
 
 def layout(set_text):
     """(laid {(column, row): (number, turn, Tile_Height)} in 1 m steps, doors [{appearance, position, bearing}],
-    the legacy rows' migration report entry)."""
+    None)."""
     number = numbers(set_text); laid = {}
     ramp = lambda tile, mask: number[f'srx01_r{tile:04d}{mask:x}']
     columns = {0: 0, 1: 0, 2: 0, 5: 0, 6: 633, 7: 1373}
@@ -48,33 +46,25 @@ def layout(set_text):
                 laid[(column, row)] = (tile, 0, 0)
     for (column, row), mask in (((0, 7), 8), ((1, 7), 4), ((0, 8), 2), ((1, 8), 1)):  # the vertex at (10, 80) one step up
         laid[(column, row)] = (ramp(0, mask), 0, 0)
-    # the legacy rows, in 15 m steps: Tile_Height 1 is the plateau
+    # the raise: Tile_Height 3 is the plateau
     legacy = {}
     for row in range(10, HEIGHT):
         for column in range(WIDTH):
-            legacy[(column, row)] = (0, 0, 1 if column >= 4 and row >= 11 else 0)
-    legacy[(3, 10)] = (number['dgt04_a04_01'], 3, 0)  # outer corner: its top right up
+            legacy[(column, row)] = (0, 0, RAISE if column >= 4 and row >= 11 else 0)
+    legacy[(3, 10)] = (number['srx01_h0004'], 3, 0)  # outer corner: its top right up
     for column in range(4, WIDTH):
-        legacy[(column, 10)] = (number['dgt04_a02_01'], 1, 0)  # the south face: its north side up
-    for row, model in ((11, 'dgt04_a02_01'), (12, 'dgt04_a05_01'), (13, 'dgt04_a05_02'), (14, 'dgt04_a05_03'), (15, 'dgt04_a02_01'), (16, 'srt04_a02_02')):
+        legacy[(column, 10)] = (number['srx01_h0002'], 1, 0)  # the south face: its north side up
+    for row, model in ((11, 'srx01_h0002'), (12, 'srx01_h0050'), (13, 'srx01_h0291'), (14, 'srx01_h0292'), (15, 'srx01_h0002'), (16, 'srx01_h0002')):
         legacy[(3, row)] = (number[model], 0, 0)  # the west face: the Stairway group's three tiles in rows 12 to 14
-    legacy[(6, 13)] = (number['dgt05_g06_01'], 0, 1)  # the Subway entrance on top
-    are = {'Tileset': {'value': 'srx01'}, 'Width': {'value': WIDTH}, 'Height': {'value': HEIGHT - 10},
-           'Tile_List': {'value': [{'Tile_ID': {'value': legacy[(column, row)][0]}, 'Tile_Height': {'value': legacy[(column, row)][2]}}
-                                   for row in range(10, HEIGHT) for column in range(WIDTH)]}}
-    raised = heights.raised_tiles(set_text)
-    migrated, entry = heights.migrate_area(are, raised=raised)
-    require(entry['state'] == 'migrated', 'The legacy rows were not migrated')
-    for index, one in enumerate(migrated['Tile_List']['value']):
-        column, row = index % WIDTH, 10 + index // WIDTH
-        laid[(column, row)] = (legacy[(column, row)][0], legacy[(column, row)][1], one['Tile_Height']['value'])
+    legacy[(6, 13)] = (number['dgt05_g06_01'], 0, RAISE)  # the Subway entrance on top
+    laid.update(legacy); entry = None
     doors = []
     for (column, row), (tile, turn, _) in legacy.items():  # each hook's door where the Toolset lays it, in metres
         for hook in hooks(set_text, tile):
             x, y = hook['x'], hook['y']
             for _ in range(turn):
                 x, y = -y, x
-            doors.append({'tile': tile, 'appearance': hook['type'], 'position': (column * 10 + 5 + x, row * 10 + 5 + y, legacy[(column, row)][2] * LEGACY_STEP + hook['z']),
+            doors.append({'tile': tile, 'appearance': hook['type'], 'position': (column * 10 + 5 + x, row * 10 + 5 + y, legacy[(column, row)][2] * STEP + hook['z']),
                           'bearing': hook['orientation'] + 90 * turn})
     return laid, doors, entry
 
@@ -95,7 +85,8 @@ WALKS = [  # (tag, appearance, [x, y, z] points): to the first, across to the se
     ('asphalt', 6, [(65, 12), (65, 95)]),
     ('plaza', 6, [(75, 12), (75, 95)]),
     ('hill', 6, [(3, 72), (17, 88)]),
-    ('stair', 6, [(15, 135), (55, 135, LEGACY_STEP)]), ('stair', 15104, [(15, 132), (55, 132, LEGACY_STEP)]),
+    ('stair', 6, [(32, 112), (38, 148, RAISE * STEP)]), ('stair', 15104, [(33, 112), (37, 148, RAISE * STEP)]),
+    ('plateau', 6, [(45, 125, RAISE * STEP), (75, 155, RAISE * STEP)]),
 ]
 
 

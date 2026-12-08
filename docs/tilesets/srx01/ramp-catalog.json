@@ -6,7 +6,7 @@
  "hak": "srn_t_srx01.hak",
  "step": 1.0,
  "transition": 1.0,
- "legacyScale": 15,
+ "legacyScale": 3,
  "grade": 0.1,
  "maskOrder": [
   "BL",
@@ -22,9 +22,9 @@
   "groups": "atomic: the arterial ramps are laid as a whole row of both lanes, never one lane alone"
  },
  "inputs": {
-  "set": "2962dcdda2ea680649d89795b4f553a06fc38244770b18a00131d34b998e3010",
+  "set": "ad978ac7e153e81b5abb49f5c3a764e3cdf188151ec8eb3eaac5553e9cf6279d",
   "numbers": "90ac74d8288d0383e159b4849be1a089262579312617afd52177c3b4fcae8cf8",
-  "spec": "72e4552ef8f1a7b18815ae8fab726d05cb75f6a1713af010910bca939ad88c91"
+  "spec": "43141aee0292f892871303a06f62b2061db09fee77cd92ebf3f656adf2521c1e"
  },
  "roles": {
   "ground": {
@@ -17977,10 +17977,6 @@
     74,
     262,
     266,
-    267,
-    268,
-    277,
-    278,
     291,
     292,
     293,
@@ -17988,14 +17984,23 @@
     301,
     302,
     425,
-    426,
+    426
+   ],
+   "reason": "raised tiles (cliffs, stairs, raised streets, fences and walls on a raise): one 3 m raise, no ramp of their own. The Toolset cannot paint them (it places only tiles that rise one step inside themselves) and their groups are off the palette; the game shows and walks them, so tools that write the area lay them"
+  },
+  {
+   "tiles": [
+    267,
+    268,
+    277,
+    278,
     429,
     430,
     431,
     432,
     433
    ],
-   "reason": "legacy raised tiles (one 15 m step, now 15 steps): no 1 m variant; laid as before at Tile_Height x 15"
+   "reason": "retired raised tiles (overpass ends, transit tunnel entrance, arcology edges and gates): too tall for a 3 m raise, off the palette"
   },
   {
    "tiles": [

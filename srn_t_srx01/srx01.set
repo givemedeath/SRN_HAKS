@@ -5008,7 +5008,7 @@ ChangedHeight=0
 
 [PRIMARY RULE600]
 Placed=Concrete
-PlacedHeight=15
+PlacedHeight=3
 Adjacent=Asphalt
 AdjacentHeight=0
 Changed=Concrete
@@ -5018,13 +5018,13 @@ ChangedHeight=0
 Placed=Asphalt
 PlacedHeight=0
 Adjacent=Concrete
-AdjacentHeight=15
+AdjacentHeight=3
 Changed=Concrete
 ChangedHeight=0
 
 [PRIMARY RULE602]
 Placed=Concrete
-PlacedHeight=15
+PlacedHeight=3
 Adjacent=Plaza_Light
 AdjacentHeight=0
 Changed=Concrete
@@ -5034,7 +5034,7 @@ ChangedHeight=0
 Placed=Plaza_Light
 PlacedHeight=0
 Adjacent=Concrete
-AdjacentHeight=15
+AdjacentHeight=3
 Changed=Concrete
 ChangedHeight=0
 
@@ -5073,16 +5073,16 @@ Orientation=0
 ImageMap2D=midg04_c01_01
 
 [TILE1]
-Model=dgt04_a01_01
+Model=srx01_h0001
 WalkMesh=msb01
 TopLeft=Concrete
-TopLeftHeight=15
+TopLeftHeight=3
 TopRight=Concrete
-TopRightHeight=15
+TopRightHeight=3
 BottomLeft=Concrete
 BottomLeftHeight=0
 BottomRight=Concrete
-BottomRightHeight=15
+BottomRightHeight=3
 Top=
 Right=
 Bottom=
@@ -5101,16 +5101,16 @@ Orientation=0
 ImageMap2D=midg04_a01_01
 
 [TILE2]
-Model=dgt04_a02_01
+Model=srx01_h0002
 WalkMesh=msb01
 TopLeft=Concrete
 TopLeftHeight=0
 TopRight=Concrete
-TopRightHeight=15
+TopRightHeight=3
 BottomLeft=Concrete
 BottomLeftHeight=0
 BottomRight=Concrete
-BottomRightHeight=15
+BottomRightHeight=3
 Top=
 Right=
 Bottom=
@@ -5129,14 +5129,14 @@ Orientation=0
 ImageMap2D=midg04_a02_01
 
 [TILE3]
-Model=dgt04_a03_01
+Model=srx01_h0003
 WalkMesh=msb01
 TopLeft=Concrete
 TopLeftHeight=0
 TopRight=Concrete
-TopRightHeight=15
+TopRightHeight=3
 BottomLeft=Concrete
-BottomLeftHeight=15
+BottomLeftHeight=3
 BottomRight=Concrete
 BottomRightHeight=0
 Top=
@@ -5157,10 +5157,10 @@ Orientation=0
 ImageMap2D=midg04_a03_01
 
 [TILE4]
-Model=dgt04_a04_01
+Model=srx01_h0004
 WalkMesh=msb01
 TopLeft=Concrete
-TopLeftHeight=15
+TopLeftHeight=3
 TopRight=Concrete
 TopRightHeight=0
 BottomLeft=Concrete
@@ -5661,16 +5661,16 @@ Orientation=0
 ImageMap2D=midg04_l10_01
 
 [TILE22]
-Model=dgt04_l11_01
+Model=srx01_h0022
 WalkMesh=msb01
 TopLeft=Concrete
 TopLeftHeight=0
 TopRight=Concrete
-TopRightHeight=15
+TopRightHeight=3
 BottomLeft=Concrete
 BottomLeftHeight=0
 BottomRight=Concrete
-BottomRightHeight=15
+BottomRightHeight=3
 Top=
 Right=
 Bottom=
@@ -5689,16 +5689,16 @@ Orientation=0
 ImageMap2D=midg04_l11_01
 
 [TILE23]
-Model=dgt04_l12_01
+Model=srx01_h0023
 WalkMesh=msb01
 TopLeft=Concrete
 TopLeftHeight=0
 TopRight=Concrete
-TopRightHeight=15
+TopRightHeight=3
 BottomLeft=Concrete
 BottomLeftHeight=0
 BottomRight=Concrete
-BottomRightHeight=15
+BottomRightHeight=3
 Top=
 Right=Fence_Chain_1
 Bottom=
@@ -6474,16 +6474,16 @@ VisibilityOrientation=0
 ImageMap2D=midg04_l17_01
 
 [TILE50]
-Model=dgt04_a05_01
+Model=srx01_h0050
 WalkMesh=msb01
 TopLeft=Concrete
 TopLeftHeight=0
 TopRight=Concrete
-TopRightHeight=15
+TopRightHeight=3
 BottomLeft=Concrete
 BottomLeftHeight=0
 BottomRight=Concrete
-BottomRightHeight=15
+BottomRightHeight=3
 Top=
 Right=
 Bottom=
@@ -7146,16 +7146,16 @@ Orientation=270
 ImageMap2D=midg04_c06_01
 
 [TILE74]
-Model=dgt04_c06_04
+Model=srx01_h0074
 WalkMesh=msb01
 TopLeft=Concrete
 TopLeftHeight=0
 TopRight=Concrete
-TopRightHeight=15
+TopRightHeight=3
 BottomLeft=Concrete
 BottomLeftHeight=0
 BottomRight=Concrete
-BottomRightHeight=15
+BottomRightHeight=3
 Top=
 Right=
 Bottom=
@@ -12753,16 +12753,16 @@ Orientation=0
 ImageMap2D=midg04_d16_04
 
 [TILE262]
-Model=dgw01_d36_01
+Model=srx01_h0262
 WalkMesh=msb01
 TopLeft=Concrete
 TopLeftHeight=0
 TopRight=Concrete
-TopRightHeight=15
+TopRightHeight=3
 BottomLeft=Concrete
 BottomLeftHeight=0
 BottomRight=Concrete
-BottomRightHeight=15
+BottomRightHeight=3
 Top=
 Right=Wall_2
 Bottom=
@@ -12865,16 +12865,16 @@ Orientation=90
 ImageMap2D=midg04_c06_05
 
 [TILE266]
-Model=dgt04_c06_08
+Model=srx01_h0266
 WalkMesh=msb01
 TopLeft=Concrete
 TopLeftHeight=0
 TopRight=Concrete
-TopRightHeight=15
+TopRightHeight=3
 BottomLeft=Concrete
 BottomLeftHeight=0
 BottomRight=Concrete
-BottomRightHeight=15
+BottomRightHeight=3
 Top=
 Right=
 Bottom=
@@ -13565,16 +13565,16 @@ Orientation=0
 ImageMap2D=midg04_d20_08
 
 [TILE291]
-Model=dgt04_a05_02
+Model=srx01_h0291
 WalkMesh=msb01
 TopLeft=Concrete
 TopLeftHeight=0
 TopRight=Concrete
-TopRightHeight=15
+TopRightHeight=3
 BottomLeft=Concrete
 BottomLeftHeight=0
 BottomRight=Concrete
-BottomRightHeight=15
+BottomRightHeight=3
 Top=
 Right=
 Bottom=
@@ -13593,16 +13593,16 @@ Orientation=0
 ImageMap2D=midg04_a05_01
 
 [TILE292]
-Model=dgt04_a05_03
+Model=srx01_h0292
 WalkMesh=msb01
 TopLeft=Concrete
 TopLeftHeight=0
 TopRight=Concrete
-TopRightHeight=15
+TopRightHeight=3
 BottomLeft=Concrete
 BottomLeftHeight=0
 BottomRight=Concrete
-BottomRightHeight=15
+BottomRightHeight=3
 Top=
 Right=
 Bottom=
@@ -13621,16 +13621,16 @@ Orientation=0
 ImageMap2D=midg04_a05_03
 
 [TILE293]
-Model=rdt01_e15_01
+Model=srx01_h0293
 WalkMesh=msb01
 TopLeft=Concrete
 TopLeftHeight=0
 TopRight=Concrete
-TopRightHeight=15
+TopRightHeight=3
 BottomLeft=Concrete
 BottomLeftHeight=0
 BottomRight=Concrete
-BottomRightHeight=15
+BottomRightHeight=3
 Top=
 Right=
 Bottom=
@@ -13649,16 +13649,16 @@ Orientation=0
 ImageMap2D=mird01_e15_01
 
 [TILE294]
-Model=rdt01_e16_01
+Model=srx01_h0294
 WalkMesh=msb01
 TopLeft=Concrete
 TopLeftHeight=0
 TopRight=Concrete
-TopRightHeight=15
+TopRightHeight=3
 BottomLeft=Concrete
 BottomLeftHeight=0
 BottomRight=Concrete
-BottomRightHeight=15
+BottomRightHeight=3
 Top=
 Right=Wall_1
 Bottom=
@@ -13845,16 +13845,16 @@ Orientation=0
 ImageMap2D=midg04_l24_02
 
 [TILE301]
-Model=dgt04_l25_01
+Model=srx01_h0301
 WalkMesh=msb01
 TopLeft=Concrete
 TopLeftHeight=0
 TopRight=Concrete
-TopRightHeight=15
+TopRightHeight=3
 BottomLeft=Concrete
 BottomLeftHeight=0
 BottomRight=Concrete
-BottomRightHeight=15
+BottomRightHeight=3
 Top=
 Right=
 Bottom=
@@ -13873,16 +13873,16 @@ Orientation=0
 ImageMap2D=midg04_l25_01
 
 [TILE302]
-Model=dgt04_l26_01
+Model=srx01_h0302
 WalkMesh=msb01
 TopLeft=Concrete
 TopLeftHeight=0
 TopRight=Concrete
-TopRightHeight=15
+TopRightHeight=3
 BottomLeft=Concrete
 BottomLeftHeight=0
 BottomRight=Concrete
-BottomRightHeight=15
+BottomRightHeight=3
 Top=
 Right=Fence_Chain_2
 Bottom=
@@ -17505,16 +17505,16 @@ Orientation=0
 ImageMap2D=midg04_l02_01
 
 [TILE425]
-Model=dgt05_f25_90
+Model=srx01_h0425
 WalkMesh=msb01
 TopLeft=Concrete
 TopLeftHeight=0
 TopRight=Concrete
-TopRightHeight=15
+TopRightHeight=3
 BottomLeft=Concrete
 BottomLeftHeight=0
 BottomRight=Concrete
-BottomRightHeight=15
+BottomRightHeight=3
 Top=
 Right=
 Bottom=
@@ -17533,16 +17533,16 @@ Orientation=0
 ImageMap2D=midg05_f25_90
 
 [TILE426]
-Model=dgt05_f25_91
+Model=srx01_h0426
 WalkMesh=msb01
 TopLeft=Concrete
 TopLeftHeight=0
 TopRight=Concrete
-TopRightHeight=15
+TopRightHeight=3
 BottomLeft=Concrete
 BottomLeftHeight=0
 BottomRight=Concrete
-BottomRightHeight=15
+BottomRightHeight=3
 Top=
 Right=Fence_Board
 Bottom=
