@@ -215,6 +215,33 @@ below) and `--page` lays them out a model to a row under its name and size. This
 reviewed from. For standalone flat-lit Blender review renders of a single `.glb` (four views plus `stats.json`), run
 `blender -b -t 4 --python tools/envkit/preview_blender.py -- MODEL.glb OUT_DIR`.
 
+### Bar counters, built
+
+Pieces that must join are built, not generated: a generated straight, corner and end never shared one section
+(Happenstance's bar, 2026-12-04; user 2026-12-07: "procedurally generate the modular bar parts"). `tools/envkit/bar.py`
+draws every piece from one cross-section (1.10 m high, 0.70 m deep at the top, a 1 m module) and paints it in a style:
+
+```
+envkit bar --output <root>/bar --style club|neon|scrap|lounge --piece straight1|straight2|straight3|cornerOut|cornerIn|end|backbar1|backbar2 [--seed <n>]
+```
+
+Each piece becomes `<root>/bar/<style>-<piece, lower case>-s<seed>` (`model.glb`, its maps and `bar.json`), a folder a
+game set reads by `"source"`; a folder that is there is refused. `bar.json` gives the piece's joints (a place and a
+heading on the floor: pieces placed joint to joint meet in one outline) and its `lit` boxes, which the game set
+copies. The styles are materials alone: `club` is the Happenstance sheet's (steel top, dark framed panels, red light
+under the top), `neon` gloss black with lines of light, `scrap` tread plate and corrugated sheet with no light, and
+`lounge` black stone, dark veneer and brass. A corner turns a quarter round a 1.05 m radius; `cornerOut` has its
+customers outside the curve and `cornerIn` inside. A back bar is the counter against a wall with two shelves of
+bottles before a lit back; its bottles stand where its seed puts them.
+
+In the game set a built piece states `"square": false`: a conversion otherwise turns a model to its smallest box
+(a quarter round by 45 degrees) and its joints no longer lie where `bar.json` says. Its maps never repeat (the
+game does not tile a texture), so a piece's faces are cut a module at a time. A texel glows by the one place it is
+read at: where faces at several places are painted from the same rows (a back bar's top, shelves and cornice), one
+`lit` box takes in all of them. The published set is `tools/envkit/sets/bar-game.json` (`ek_bar_<c|n|s|l>_<piece>`,
+rows 23020-23051); the Happenstance sheet's `bar-straight`, `bar-corner`, `bar-end` and `back-bar` views are covered
+by the `club` pieces and are not generated.
+
 ## 3. The game set
 
 ```
