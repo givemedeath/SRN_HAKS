@@ -72,7 +72,10 @@ def lowered(text, name, spec, kind):
         kind_ = node.kind.lower()
         if kind_ == 'aabb':
             points = [moves[id(node)](vertex) for vertex in node.verts]
-            vertices = np.array([moved(point, True) if not stair else (point[0], point[1], squeeze(point[2], high)) for point in points], float)
+            # as the visible meshes move, point by point: the top comes down, a fence or wall's collision on the low
+            # ground keeps its height (else it stands a metre high behind a 3 m fence; the cliff face's walkmesh shares
+            # its corners), what lies between is squeezed; a stair, a block and a raised street's road squeezed whole
+            vertices = np.array([(point[0], point[1], squeeze(point[2], high)) if stair or whole or kind == 'street' else moved(point, False) for point in points], float)
             walk = (np.round(vertices, 5), np.array([(*face[:3], face[7] if len(face) > 7 else 0) for face in node.faces], int)); replaced[id(node)] = None
         elif node.verts and node.faces:
             require(kind_ in ('trimesh', 'danglymesh'), f'{root}: {node.name} is a {kind_}, which a raise does not rebuild')

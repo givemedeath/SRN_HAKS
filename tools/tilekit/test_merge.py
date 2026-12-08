@@ -201,6 +201,7 @@ class Merged(unittest.TestCase):
     def setUpClass(cls):
         cls.made = merge.work(REPO, SPEC); cls.text = OUTPUTS['set'].read_bytes().decode('cp1252')
         cls.merged = keyed(cls.text); cls.laid = inventory.read_set(cls.text)
+        cls.first_ramp = min((tile['number'] for tile in cls.laid['tiles'] if RAMPS and tile['model'].lower().startswith(RAMPS['prefix'])), default=len(cls.laid['tiles']))  # the legacy tiles come before it
         cls.sources = {name: INPUTS[f'set:{name}'].read_bytes().decode('cp1252') for name in ORDER}
         cls.terrains, cls.crossers = merge.maps(NAMES)
 
@@ -226,7 +227,7 @@ class Merged(unittest.TestCase):
         """srx01's step is 1 m (a 10% ramp over a tile) and a raise is 3 of them, the most the Toolset's raise tool
         lifts: a source set's raised corner, rule and edge row are 3 steps, a retired tile's 15 (raises.json)."""
         self.assertEqual(self.merged['GENERAL']['Transition'], str(SPEC['transition']))
-        legacy = [(int(section[4:]), int(keys[corner + 'Height'])) for section, keys in self.merged.items() if re.fullmatch(r'TILE\d+', section) and int(section[4:]) < self.made['first']['fcx01'] + 239
+        legacy = [(int(section[4:]), int(keys[corner + 'Height'])) for section, keys in self.merged.items() if re.fullmatch(r'TILE\d+', section) and int(section[4:]) < self.first_ramp
                   for corner in ('TopLeft', 'TopRight', 'BottomLeft', 'BottomRight')]
         self.assertEqual(sorted({height for at, height in legacy if at not in RETIRED}), [0, SCALE])
         self.assertEqual(sorted({height for at, height in legacy if at in RETIRED}), [0, int(RAISES['from'])])

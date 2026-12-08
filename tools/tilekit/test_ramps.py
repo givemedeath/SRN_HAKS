@@ -5,7 +5,7 @@ from pathlib import Path
 
 import numpy as np
 
-from tools.tilekit import geometry, heights, joins, ramp_catalog, ramps, walk
+from tools.tilekit import geometry, heights, joins, ramp_catalog, ramp_check, ramps, walk
 
 REPO = Path(__file__).resolve().parents[2]
 PACKS = ('srn_t_srx01', 'srn_t_dgt04', 'srn_t_udp1', 'srn_t_fcx01', 'srn_t_common')  # what this reads: named so the test selector runs it when one changes
@@ -169,6 +169,34 @@ class Migrated(unittest.TestCase):
         found = heights.raised_tiles((REPO / 'srn_t_srx01' / 'srx01.set').read_bytes().decode('cp1252'))
         self.assertEqual(len(found), 27); self.assertEqual(found[2], (0, 3, 0, 3)); self.assertEqual(found[430], (0, 15, 0, 15))  # rebuilt 3 m high; retired at 15
         self.assertTrue(set(heights.RETIRED) <= set(found))
+
+
+class Migrating(unittest.TestCase):
+    def test_two_areas_of_one_name_are_refused_and_earlier_copies_skipped(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder); out = root / 'migrated'
+            for one in (root / 'a' / 'town.are', root / 'b' / 'other.are', out / 'town.are'):
+                one.parent.mkdir(parents=True, exist_ok=True); one.write_bytes(b'')
+            self.assertEqual(sorted(one.name for one in heights._area_files([root], out)), ['other.are', 'town.are'])  # not the copy in out
+            (root / 'b' / 'town.are').write_bytes(b'')
+            with self.assertRaisesRegex(ValueError, 'Two areas are named town.are'):
+                list(heights._area_files([root], out))
+
+
+class ClientCheck(unittest.TestCase):
+    def test_the_check_area_lays_the_live_set_s_tiles(self):
+        laid, doors, _ = ramp_check.layout((REPO / 'srn_t_srx01' / 'srx01.set').read_bytes().decode('cp1252'))
+        self.assertEqual(len(laid), ramp_check.WIDTH * ramp_check.HEIGHT); self.assertTrue(doors)
+        self.assertEqual({height for _, _, height in laid.values()}, {0, 1, ramp_check.RAISE})
+
+    def test_the_stair_troll_waits_and_each_walker_is_judged_by_its_own_ground(self):
+        made = {one['tag']: one for one in ramp_check.walkers()}
+        self.assertEqual(made['stair.troll'].get('wait'), ramp_check.WAIT['stair.troll']); self.assertNotIn('wait', made['stair.human'])
+        lines = [f'{walk.PREFIX} walk=plateau.human trace=  45.00, 125.00,  3.00', f'{walk.PREFIX} walk=plateau.human leg=0 at=  45.00, 125.00,  3.00',
+                 f'{walk.PREFIX} walk=concrete.human trace=  25.00, 50.00,  1.00', f'{walk.PREFIX} walk=concrete.human leg=0 at=  25.00, 12.00,  0.00']
+        told = ramp_check.verdict(lines, [made['plateau.human'], made['concrete.human']])
+        self.assertEqual((told['plateau.human']['worst'], told['concrete.human']['worst']), (0.0, 0.0))
 
 
 if __name__ == '__main__':

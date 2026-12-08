@@ -39,9 +39,12 @@ class Built(unittest.TestCase):
                 rebuilt = _heights((REPO / 'sources' / SPEC['pack'] / f'{one["name"]}.mdl').read_text(encoding='ascii'))
                 self.assertAlmostEqual(max(rebuilt), max(source - drop, max(z for z in rebuilt if z <= SPEC['keep'])), places=3)  # what stands on top keeps its size, and a low fence or wall its height
                 self.assertGreaterEqual(min(rebuilt), -0.5)
-                before = walk.load(raises._find(REPO, one['model'], '.wok').read_text(encoding='ascii'))[2][:, 2].max()
-                after = walk.load((REPO / SPEC['pack'] / f'{one["name"]}.wok').read_text(encoding='ascii'))[2][:, 2].max()
-                self.assertAlmostEqual(after, before - drop, places=3)  # the top of the raise and whatever walks above it
+                before = walk.load(raises._find(REPO, one['model'], '.wok').read_text(encoding='ascii'))[2][:, 2]
+                after = walk.load((REPO / SPEC['pack'] / f'{one["name"]}.wok').read_text(encoding='ascii'))[2][:, 2]
+                self.assertAlmostEqual(after.max(), max(before.max() - drop, max(z for z in after if z <= SPEC['keep'])), places=3)  # the top of the raise, or a fence or wall's own height
+                if one['kind'] in ('fence', 'wall'):  # a fence or wall's collision on the low ground stands as high as the fence or wall
+                    low = [index for index, z in enumerate(before) if 0.25 < z <= SPEC['keep']]  # the walkmesh keeps its corners in order
+                    self.assertEqual([round(after[index], 3) for index in low], [round(before[index], 3) for index in low])
 
     def test_the_stairs_and_raised_street_climb_gently(self):
         for one in (one for one in raises.tiles(SPEC) if one['kind'] in ('stair', 'street')):

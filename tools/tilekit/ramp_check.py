@@ -115,8 +115,11 @@ def door_documents(tag, doors):
     return made
 
 
-def expected(x, y):
-    """The ground's height at (x, y) in rows 0 to 9: 0, a 10% climb over row 3, 1 over rows 4 and 5, a 10% fall over row 6."""
+def expected(x, y, tag=''):
+    """The ground's height at (x, y) in rows 0 to 9: 0, a 10% climb over row 3, 1 over rows 4 and 5, a 10% fall over row 6;
+    on the plateau (a `plateau` walker), the raise's height."""
+    if tag.startswith('plateau'):
+        return RAISE * STEP
     if y < 30 or y >= 70:
         return 0.0
     if y < 40:
@@ -146,7 +149,7 @@ def verdict(lines, walkers_):
         reached = [math.dist(one['at'][:2], (goal if one['leg'] == 1 else back if one['leg'] == 2 else walker['legs'][0][2])[:2]) for one in legs]
         entry = {'legs': len(legs), 'off': [round(one, 3) for one in reached], 'highest': round(max((point[2] for point in trace), default=0.0), 2)}
         if not tag.startswith(('stair', 'hill')) and trace:
-            entry['worst'] = round(max(abs(point[2] - expected(point[0], point[1])) for point in trace), 3)
+            entry['worst'] = round(max(abs(point[2] - expected(point[0], point[1], tag)) for point in trace), 3)
             steep, start = [], 0  # over at least a metre of route: the trace is logged more often than that
             for at, point in enumerate(trace):
                 run = math.dist(trace[start][:2], point[:2])

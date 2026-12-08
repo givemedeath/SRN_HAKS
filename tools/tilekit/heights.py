@@ -91,13 +91,18 @@ def migrate_area(are, tileset='srx01', scale=3, legacy=LEGACY_TILES, raised=None
     return are, entry
 
 
-def _area_files(paths):
+def _area_files(paths, out=None):
+    """Each .are and .mod of `paths`, once, none under `out` (an earlier run's copies); two of one file name are refused,
+    since their copies would overwrite each other in `out`."""
+    out = Path(out).resolve() if out else None; seen = {}
     for path in paths:
         path = Path(path)
-        if path.is_dir():
-            yield from sorted(found for found in path.rglob('*') if found.suffix.lower() in ('.are', '.mod'))
-        else:
-            yield path
+        found = sorted(one for one in path.rglob('*') if one.suffix.lower() in ('.are', '.mod')) if path.is_dir() else [path]
+        for one in found:
+            if out and out in one.resolve().parents:
+                continue
+            require(seen.setdefault(one.name.lower(), one.resolve()) == one.resolve(), f'Two areas are named {one.name} ({seen.get(one.name.lower())} and {one}): migrate them apart')
+            yield one
 
 
 def _migrate_are(path, out, tileset, scale, raised, dry, gff):
@@ -117,7 +122,7 @@ def migrate_paths(paths, out, tileset='srx01', scale=3, repo=None, *, dry=False)
     raised = raised_tiles((repo / f'srn_t_{tileset}' / f'{tileset}.set').read_bytes().decode('cp1252'))
     gff, erf = _tool('nwn_gff'), _tool('nwn_erf'); report = {'schemaVersion': 1, 'kind': 'tilekit-height-migration', 'tileset': tileset, 'scale': scale,
                                                            'rule': 'Tile_Height x scale; objects keep their metres', 'limitations': LIMITATIONS, 'files': []}
-    for path in _area_files(paths):
+    for path in dict.fromkeys(_area_files(paths, out)):
         if path.suffix.lower() == '.are':
             entry = _migrate_are(path, out / path.name, tileset, scale, raised, dry, gff)
             report['files'].append({'file': str(path), 'areas': {path.stem: entry}})

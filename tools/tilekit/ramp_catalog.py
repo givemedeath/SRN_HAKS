@@ -121,7 +121,7 @@ def unsupported(spec, tiles, groups):
     found.append({'tiles': crossed, 'reason': 'a tile a crosser runs over (streets, sidewalks, alleys, fences, walls, rails): its crosser joins only at one height'})
     raised = sorted(at for at in legacy if any(int(tiles[at][corner + 'Height']) for corner in ramps.CORNERS))
     tall = [at for at in raised if max(int(tiles[at][corner + 'Height']) for corner in ramps.CORNERS) > spec['legacyScale']]
-    found.append({'tiles': [at for at in raised if at not in tall], 'reason': f'raised tiles (cliffs, stairs, raised streets, fences and walls on a raise): one {spec["legacyScale"]} m raise, no ramp of their own. The Toolset cannot paint them (it places only tiles that rise one step inside themselves) and their groups are off the palette; the game shows and walks them, so tools that write the area lay them'})
+    found.append({'tiles': [at for at in raised if at not in tall], 'reason': f'raised tiles (cliffs, stairs, raised streets, fences and walls on a raise): one {spec["legacyScale"] * spec["step"]:g} m raise, no ramp of their own. The Toolset cannot paint them (it places only tiles that rise one step inside themselves) and their groups are off the palette; the game shows and walks them, so tools that write the area lay them'})
     found.append({'tiles': tall, 'reason': 'retired raised tiles (overpass ends, transit tunnel entrance, arcology edges and gates): too tall for a 3 m raise, off the palette'})
     doors = sorted(at for at in legacy if at not in donors and int(tiles[at].get('Doors', 0)))
     found.append({'tiles': doors, 'reason': 'a tile with a door hook stays level: its doors stand on its floor'})
