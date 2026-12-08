@@ -6573,6 +6573,7 @@
       "tools/tilekit/heights.py",
       "tools/tilekit/joins.py",
       "tools/tilekit/ramp_catalog.py",
+      "tools/tilekit/ramp_check.py",
       "tools/tilekit/ramps.py",
       "tools/tilekit/walk.py"
     ],
