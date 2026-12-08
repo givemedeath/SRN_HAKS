@@ -379,7 +379,7 @@ def paint(points, normals, marks, wear=0.5, opened=None):
     height -= 0.0006 * (1 - _smooth(0.0, 0.004, seam))
     torso = marks['torso']
     front = (points[:, 1] > torso[1]) & (arm < 0.5)
-    if np.isfinite(marks['edge']).any():  # worn open: half a zip down each front's edge
+    if (marks['edge'] < FAR).any():  # worn open: half a zip down each front's edge (zipped, it reads `FAR` everywhere)
         across = marks['edge']
     else:
         across = np.abs(points[:, 0] - torso[0])
