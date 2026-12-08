@@ -1422,8 +1422,11 @@ def model_text(name, vertices, normals, uvs, faces, cards=None, wire=None, glass
     return '\n'.join(lines + [f'endmodelgeom {name}', *(fire_anim_lines(name, len(fire)) if fire else []), f'donemodel {name}']) + '\n'
 
 
-def material_text(name, illumination=False):
-    lines = ['renderhint NormalAndSpecMapped', '', f'texture0 {name}', f'texture1 {name}_n', f'texture2 {name}_s', f'texture3 {name}_r',
+def material_text(name, illumination=False, maps=None):
+    """A model's material. `maps` names the model whose colour, relief, shine and roughness pictures it shows in place
+    of its own (a game set's `skin`); the glow map is always its own, being of its own lit parts."""
+    shown = maps or name
+    lines = ['renderhint NormalAndSpecMapped', '', f'texture0 {shown}', f'texture1 {shown}_n', f'texture2 {shown}_s', f'texture3 {shown}_r',
              'texture4 null', f'texture5 {name}_i' if illumination else 'texture5 null']
     return '\n'.join(lines) + '\n'
 
@@ -1934,14 +1937,16 @@ def load_models(path):
     footprint, so it is walked under between them (`standing`; a gantry crane). `level` lays a floor
     marking that came back a wedge flat, that many metres thick (`levelled`), on a model that is neither lifted nor a
     group. `fire` is the fires the game draws on a placeable, [{part, at: [x, y, z], width}] on the finished model
-    (`fire_lines`); a model with a fire is no part of a group, which draws none."""
+    (`fire_lines`); a model with a fire is no part of a group, which draws none. `skin` names another model of the
+    set whose colour, relief, shine and roughness pictures this one shows in place of its own (`skin`, the function):
+    pieces built from one picture, whose generated pictures `envkit game` holds to be the same."""
     data = json.loads(Path(path).read_text(encoding='utf-8'))
     require(isinstance(data, dict) and set(data) == {'models'} and isinstance(data['models'], dict) and data['models'], 'A game set has exactly models')
     for name, model in data['models'].items():
         require(name == name.lower() and name.isidentifier() and len(name) <= NAME_LENGTH, f'Model names are lowercase, at most {NAME_LENGTH} characters: {name}')
         if isinstance(model, dict) and 'perimeter' in model:  # a fence stated in a few lines, built as the parts it is made of
             made, hung = perimeter(model['perimeter']); model['frame'] = [*model.get('frame', []), *made]; model['fence'] = [*model.get('fence', []), *hung]
-        require(isinstance(model, dict) and {'source', 'height'} <= set(model) <= {'perimeter', 'source', 'height', 'length', 'colour', 'signTilt', 'lift', 'turn', 'tone', 'paint', 'copy', 'smooth', 'mesh', 'fence', 'frame', 'close', 'clear', 'fill', 'built', 'move', 'inside', 'wheels', 'glass', 'embers', 'lit', 'halo', 'tiles', 'placeable', 'measuredAt', 'underfoot', 'level', 'fire', 'walkUnder', 'square'},
+        require(isinstance(model, dict) and {'source', 'height'} <= set(model) <= {'perimeter', 'source', 'height', 'length', 'colour', 'signTilt', 'lift', 'turn', 'tone', 'paint', 'copy', 'smooth', 'mesh', 'fence', 'frame', 'close', 'clear', 'fill', 'built', 'move', 'inside', 'wheels', 'glass', 'embers', 'lit', 'halo', 'tiles', 'placeable', 'measuredAt', 'underfoot', 'level', 'fire', 'walkUnder', 'square', 'skin'},
                 'Model needs source and height: ' + name)
         number = lambda value: isinstance(value, (int, float)) and not isinstance(value, bool)
         box = lambda part: np.asarray(part.get('box', 0), float).shape == (2, 3)
@@ -2101,6 +2106,12 @@ def load_models(path):
                 'underfoot is true, for a model laid on the ground of the groups it is placed in, or false, for a low slab that is meant to block, and that is no group itself: ' + name)
         # A piece built to the game's axes keeps them: squaring turns a quarter-round bar corner 45 degrees, to the smaller box (2026-12-07).
         require(model.get('square', False) is False, 'square is false, for a model built square to the axes that is not to be turned to its smallest box: ' + name)
+        if 'skin' in model:  # the pictures of another model of the set, which `envkit game` holds to be the same as its own, byte for byte
+            other = data['models'].get(model['skin']) if isinstance(model['skin'], str) else None
+            require(isinstance(other, dict) and model['skin'] != name and 'skin' not in other, f'skin names another model of the set, one that shows its own pictures: {name}')
+            require(model.get('colour', 1024) == other.get('colour', 1024), f'{name} shows the pictures of {model["skin"]}, at its size: state the same colour for both')
+            require(not any(key in one for one in (model, other) for key in SKIN_OWN) and not any(key in model for key in ('halo', 'glass', 'embers', 'fence', 'frame', 'perimeter', 'tiles')),
+                    f'{name} shows the pictures of {model["skin"]}: neither has its pictures retouched ({", ".join(SKIN_OWN)}), and {name} has no halo, glass, embers, fence or tiles')
         require(model.get('walkUnder', True) is True and not ('walkUnder' in model and (tiles or not placed or model.get('underfoot'))),
                 'walkUnder is true, for a placeable on legs that is walked under between them, and that is neither a group nor laid underfoot: ' + name)
         require(tiles is None or ({'ground', 'group', 'label', 'sets'} <= set(tiles) <= {'ground', 'group', 'label', 'sets', 'fade', 'door', 'parts', 'nodes', 'lamps'} and isinstance(tiles['sets'], dict) and tiles['sets']
@@ -2228,7 +2239,7 @@ def place(made, at, turn=0):
 HALO_OUT = 'ek_off'  # one for every model: a black sheet added to the picture adds nothing
 
 
-def lights_out(name, folder, crunch, halo):
+def lights_out(name, folder, crunch, halo, maps=None):
     """Write what a script swaps in to put a lit model's lights out, and return the texture files.
 
     `ReplaceObjectTexture(object, old, new)` works on these models only when `old` is a mesh's `bitmap` and `new` is
@@ -2245,7 +2256,7 @@ def lights_out(name, folder, crunch, halo):
     (`lights_script`, `blackout_script`); docs/envkit/lights.md is the account of them for those who write scripts."""
     from PIL import Image
     folder = Path(folder); dark = Image.new('RGB', (16, 16)); written = [_compress(dark, folder / f'{name}_o.dds', '-DXT1', 16, crunch, data=False)]
-    (folder / f'{name}_o.mtr').write_text(material_text(name), encoding='cp1252', newline='\n')
+    (folder / f'{name}_o.mtr').write_text(material_text(name, maps=maps), encoding='cp1252', newline='\n')
     if halo:
         written.append(_compress(dark, folder / f'{HALO_OUT}.dds', '-DXT1', 16, crunch, data=False))
         (folder / f'{HALO_OUT}.mtr').write_text('\n'.join(['renderhint NormalAndSpecMapped', '', f'texture0 {HALO_OUT}'] + [f'texture{slot} null' for slot in range(1, 6)]) + '\n',
@@ -2407,10 +2418,33 @@ def _hung(vertices, faces, fences, frame=None):
                     f'between its heights (the nearest is {away:.2f} away); fences are on the finished model, turned and lifted: ' + str(one.get('part', '')))
 
 
-def skin(name, maps, folder, crunch, made, *, colour=1024):
-    """Write the model's material file and maps, its halo's and its lights-out set into `folder`; returns the textures."""
+SKIN_OWN = ('tone', 'paint', 'copy', 'smooth', 'mesh')  # what of a game set changes a model's pictures: a model with one of these has pictures no other shows, and shows no other's
+
+
+def same_pictures(maps, other):
+    """Whether two generated models have the same four pictures, byte for byte: what lets one show the other's (`skin`)."""
+    return all(Path(maps[key]).read_bytes() == Path(other[key]).read_bytes() for key in maps)
+
+
+def skin(name, maps, folder, crunch, made, *, colour=1024, shared=None):
+    """Write the model's material file and maps, its halo's and its lights-out set into `folder`; returns the textures.
+
+    `shared` names the model whose colour, relief, shine and roughness pictures this one shows (a game set's `skin`):
+    the pieces of a built bar are one picture each style, and 32 copies of 8 were 38 of the 56 MB they added to the pack
+    (2026-12-08). Such a model writes its material, naming the other's pictures, its own glow map, which is of its own
+    lit parts, and a 16-pixel picture of its own name, as a lights-out material has: `ReplaceObjectTexture` took a
+    name with a material file and a texture of that name (`lights_out`), so each material keeps one."""
     folder = Path(folder); folder.mkdir(parents=True, exist_ok=True); illumination, card = made['illumination'], made['card']
-    (folder / f'{name}.mtr').write_text(material_text(name, illumination is not None), encoding='cp1252', newline='\n')
+    (folder / f'{name}.mtr').write_text(material_text(name, illumination is not None, shared), encoding='cp1252', newline='\n')
+    if shared:
+        from PIL import Image
+        require(made.get('colour') is None and not card and not made.get('glass') and made.get('embers') is None and not made.get('wire'),
+                f'{name} shows the pictures of {shared}: it has none retouched and no halo, glass, embers or fence of its own')
+        files = [_compress(Image.new('RGB', (16, 16)), folder / f'{name}.dds', '-DXT1', 16, crunch, data=False)]
+        if illumination is not None:
+            files.append(_compress((illumination if isinstance(illumination, Image.Image) else Image.open(illumination)).convert('RGB'), folder / f'{name}_i.dds', '-DXT1', max(colour // 2, 256), crunch, data=False))
+            files += lights_out(name, folder, crunch, False, shared)
+        return files
     files = textures(name, maps, folder, crunch, colour=colour, illumination=illumination, base=made.get('colour'), flat=made.get('flat'), plain=made.get('plain'))
     if card:
         files.append(_compress(card.image, folder / f'{name}_h.dds', '-DXT1', 512, crunch, data=False))
@@ -2450,7 +2484,7 @@ def stated(model):
     return hashlib.sha256(json.dumps({key: value for key, value in model.items() if key != 'placeable'}, sort_keys=True, default=str).encode('utf-8')).hexdigest()[:16]
 
 
-def placeable(name, model, maps, folder, crunch, *, height, colour=1024, sign_tilt=None, light=None, fire=None, underfoot=False, walk_under=False, **keywords):
+def placeable(name, model, maps, folder, crunch, *, height, colour=1024, sign_tilt=None, light=None, fire=None, underfoot=False, walk_under=False, shared=None, **keywords):
     """Write `name`.mdl (ASCII), .mtr, .pwk and the DDS maps into `folder`; returns what was measured. The keywords are
     `shape`'s. A model lifted clear of a standing character's head gets no block to walk into, and nor does one laid
     `underfoot` (track, a floor marking), which is walked across. One to `walk_under` gets a block for each part of it
@@ -2487,5 +2521,5 @@ def placeable(name, model, maps, folder, crunch, *, height, colour=1024, sign_ti
     top = float(vertices[:, 2].max()); across = float(min(np.ptp(vertices[:, 0]), np.ptp(vertices[:, 1])))
     low = not underfoot and not walk_under and float(vertices[:, 2].min()) < LOW_FOOT and top <= UNDERFOOT_MOST + 1e-6 and across >= SLAB * top
     # `lightAt` is the light this conversion measured: `envkit placeables` writes a row no other light (`additions.command_placeables`).
-    return {'blankPanels': panels, 'fires': len(fire or []), **({} if blocks is None else {'walkBlocks': len(blocks)}), **({'blocksLow': round(top, 3)} if low else {}), **({'underfoot': True} if underfoot else {}), **measured(name, made, skin(name, maps, folder, crunch, made, colour=colour), sign_tilt),
+    return {'blankPanels': panels, 'fires': len(fire or []), **({} if blocks is None else {'walkBlocks': len(blocks)}), **({'blocksLow': round(top, 3)} if low else {}), **({'underfoot': True} if underfoot else {}), **measured(name, made, skin(name, maps, folder, crunch, made, colour=colour, shared=shared), sign_tilt),
             **({} if gap is None else {'lightFromModel': round(gap, 3), 'lightAt': [float(value) for value in light['at']]})}

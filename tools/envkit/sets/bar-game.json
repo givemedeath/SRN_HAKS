@@ -68,7 +68,8 @@
     "sound": 28,
     "category": 218,
     "light": null
-   }
+   },
+   "skin": "ek_bar_c_s1"
   },
   "ek_bar_c_s3": {
    "source": "bar/club-straight3-s0",
@@ -103,7 +104,8 @@
     "sound": 28,
     "category": 218,
     "light": null
-   }
+   },
+   "skin": "ek_bar_c_s1"
   },
   "ek_bar_c_cout": {
    "source": "bar/club-cornerout-s0",
@@ -138,7 +140,8 @@
     "sound": 28,
     "category": 218,
     "light": null
-   }
+   },
+   "skin": "ek_bar_c_s1"
   },
   "ek_bar_c_cin": {
    "source": "bar/club-cornerin-s0",
@@ -173,7 +176,8 @@
     "sound": 28,
     "category": 218,
     "light": null
-   }
+   },
+   "skin": "ek_bar_c_s1"
   },
   "ek_bar_c_end": {
    "source": "bar/club-end-s0",
@@ -208,7 +212,8 @@
     "sound": 28,
     "category": 218,
     "light": null
-   }
+   },
+   "skin": "ek_bar_c_s1"
   },
   "ek_bar_n_s1": {
    "source": "bar/neon-straight1-s0",
@@ -346,7 +351,8 @@
     "sound": 28,
     "category": 218,
     "light": null
-   }
+   },
+   "skin": "ek_bar_n_s1"
   },
   "ek_bar_n_s3": {
    "source": "bar/neon-straight3-s0",
@@ -415,7 +421,8 @@
     "sound": 28,
     "category": 218,
     "light": null
-   }
+   },
+   "skin": "ek_bar_n_s1"
   },
   "ek_bar_n_cout": {
    "source": "bar/neon-cornerout-s0",
@@ -484,7 +491,8 @@
     "sound": 28,
     "category": 218,
     "light": null
-   }
+   },
+   "skin": "ek_bar_n_s1"
   },
   "ek_bar_n_cin": {
    "source": "bar/neon-cornerin-s0",
@@ -553,7 +561,8 @@
     "sound": 28,
     "category": 218,
     "light": null
-   }
+   },
+   "skin": "ek_bar_n_s1"
   },
   "ek_bar_n_end": {
    "source": "bar/neon-end-s0",
@@ -622,7 +631,8 @@
     "sound": 28,
     "category": 218,
     "light": null
-   }
+   },
+   "skin": "ek_bar_n_s1"
   },
   "ek_bar_s_s1": {
    "source": "bar/scrap-straight1-s0",
@@ -644,7 +654,8 @@
     "label": "Bar Counter, Scrap, Straight 2 m",
     "sound": 28,
     "category": 218
-   }
+   },
+   "skin": "ek_bar_s_s1"
   },
   "ek_bar_s_s3": {
    "source": "bar/scrap-straight3-s0",
@@ -655,7 +666,8 @@
     "label": "Bar Counter, Scrap, Straight 3 m",
     "sound": 28,
     "category": 218
-   }
+   },
+   "skin": "ek_bar_s_s1"
   },
   "ek_bar_s_cout": {
    "source": "bar/scrap-cornerout-s0",
@@ -666,7 +678,8 @@
     "label": "Bar Counter, Scrap, Corner, Outside",
     "sound": 28,
     "category": 218
-   }
+   },
+   "skin": "ek_bar_s_s1"
   },
   "ek_bar_s_cin": {
    "source": "bar/scrap-cornerin-s0",
@@ -677,7 +690,8 @@
     "label": "Bar Counter, Scrap, Corner, Inside",
     "sound": 28,
     "category": 218
-   }
+   },
+   "skin": "ek_bar_s_s1"
   },
   "ek_bar_s_end": {
    "source": "bar/scrap-end-s0",
@@ -688,7 +702,8 @@
     "label": "Bar Counter, Scrap, End Cap",
     "sound": 28,
     "category": 218
-   }
+   },
+   "skin": "ek_bar_s_s1"
   },
   "ek_bar_l_s1": {
    "source": "bar/lounge-straight1-s0",
@@ -758,7 +773,8 @@
     "sound": 18,
     "category": 218,
     "light": null
-   }
+   },
+   "skin": "ek_bar_l_s1"
   },
   "ek_bar_l_s3": {
    "source": "bar/lounge-straight3-s0",
@@ -793,7 +809,8 @@
     "sound": 18,
     "category": 218,
     "light": null
-   }
+   },
+   "skin": "ek_bar_l_s1"
   },
   "ek_bar_l_cout": {
    "source": "bar/lounge-cornerout-s0",
@@ -828,7 +845,8 @@
     "sound": 18,
     "category": 218,
     "light": null
-   }
+   },
+   "skin": "ek_bar_l_s1"
   },
   "ek_bar_l_cin": {
    "source": "bar/lounge-cornerin-s0",
@@ -863,7 +881,8 @@
     "sound": 18,
     "category": 218,
     "light": null
-   }
+   },
+   "skin": "ek_bar_l_s1"
   },
   "ek_bar_l_end": {
    "source": "bar/lounge-end-s0",
@@ -898,7 +917,8 @@
     "sound": 18,
     "category": 218,
     "light": null
-   }
+   },
+   "skin": "ek_bar_l_s1"
   },
   "ek_bar_c_bb1": {
    "source": "bar/club-backbar1-s0",
@@ -998,7 +1018,8 @@
     "sound": 28,
     "category": 218,
     "light": null
-   }
+   },
+   "skin": "ek_bar_c_bb1"
   },
   "ek_bar_n_bb1": {
    "source": "bar/neon-backbar1-s0",
@@ -1166,7 +1187,8 @@
     "sound": 28,
     "category": 218,
     "light": null
-   }
+   },
+   "skin": "ek_bar_n_bb1"
   },
   "ek_bar_s_bb1": {
    "source": "bar/scrap-backbar1-s0",
@@ -1188,7 +1210,8 @@
     "label": "Back Bar, Scrap, 2 m",
     "sound": 28,
     "category": 218
-   }
+   },
+   "skin": "ek_bar_s_bb1"
   },
   "ek_bar_l_bb1": {
    "source": "bar/lounge-backbar1-s0",
@@ -1288,7 +1311,8 @@
     "sound": 18,
     "category": 218,
     "light": null
-   }
+   },
+   "skin": "ek_bar_l_bb1"
   }
  }
 }

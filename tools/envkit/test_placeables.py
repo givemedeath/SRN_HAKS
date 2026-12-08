@@ -346,6 +346,10 @@ class WithdrawTests(unittest.TestCase):
                 (pack / stray).unlink()
             check = lambda **said: additions.packed(models, 'sets/shop.json', self.text, data, pack, read=read, palette=listing, own='ek_', **said)
             self.assertEqual(check(), [])
+            models['ek_b']['skin'] = 'ek_a'; self.assertEqual(check(), ['ek_b: shows the pictures of ek_a (skin), which props does not hold'])
+            for suffix in ('', '_n', '_s', '_r'):
+                (pack / f'ek_a{suffix}.dds').write_bytes(b'')
+            self.assertEqual(check(), []); del models['ek_b']['skin']
             sound = models['ek_a']['placeable']['sound']; models['ek_a']['placeable']['sound'] = sound + 1  # a row keeps the sound it was registered with (the magic props, 2026-12-04)
             self.assertEqual(check(), [f'ek_a: row 8 sounds as row {sound} of placeableobjsnds.2da, the game set says {sound + 1}'])
             models['ek_a']['placeable']['sound'] = sound; self.assertEqual(placeables.sounds(self.text)['ek_a'], sound)
@@ -370,6 +374,22 @@ class WithdrawTests(unittest.TestCase):
             read = torn; self.assertIn('ek_a: its blueprint could not be read (ek_a.utp could not be read)', check()); self.assertEqual(len(check()), len(wrong) + 1)
             self.given('a', 'c'); models = convert.load_models(repo / 'sets' / 'shop.json')
             self.assertIn('ek_b: catalogued from this set (row 9) and not in it', check())
+
+    def test_a_model_that_shows_anothers_pictures_ships_with_them_and_without_its_own(self):
+        """The built bar (2026-12-08): a piece given a `skin` after it was packed left its own three maps behind."""
+        import tempfile
+        with tempfile.TemporaryDirectory() as folder:
+            pack, built = Path(folder) / 'pack', Path(folder) / 'built'; pack.mkdir(); built.mkdir()
+            for name in ('ek_b.dds', 'ek_b_n.dds', 'ek_b_s.dds', 'ek_b_r.dds', 'ek_b_i.dds', 'ek_b_s.mdl', 'ek_a_n.dds'):
+                (pack / name).write_bytes(b'old')
+            for name in ('ek_b.dds', 'ek_b_i.dds'):  # what a conversion with a skin writes
+                (built / name).write_bytes(b'new')
+            self.assertEqual(additions._unlit(pack, 'ek_b', built, {'ek_a': {}, 'ek_b': {'skin': 'ek_a'}}), ['ek_b_n.dds', 'ek_b_s.dds', 'ek_b_r.dds'])
+            self.assertEqual(sorted(path.name for path in pack.iterdir()), ['ek_a_n.dds', 'ek_b.dds', 'ek_b_i.dds', 'ek_b_s.mdl'])  # another model's files stay
+            self.assertFalse(additions._skinned(pack, 'ek_a'))
+            for name in ('ek_a.dds', 'ek_a_s.dds', 'ek_a_r.dds'):
+                (pack / name).write_bytes(b'')
+            self.assertTrue(additions._skinned(pack, 'ek_a'))
 
 
 if __name__ == '__main__':

@@ -1,8 +1,8 @@
 renderhint NormalAndSpecMapped
 
-texture0 ek_bar_n_cin
-texture1 ek_bar_n_cin_n
-texture2 ek_bar_n_cin_s
-texture3 ek_bar_n_cin_r
+texture0 ek_bar_n_s1
+texture1 ek_bar_n_s1_n
+texture2 ek_bar_n_s1_s
+texture3 ek_bar_n_s1_r
 texture4 null
 texture5 ek_bar_n_cin_i

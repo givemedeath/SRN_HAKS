@@ -314,6 +314,25 @@ class CheckTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'two at least'):
             checks.chained(walk[:1])
 
+    def test_a_model_is_staged_with_the_pictures_of_the_model_it_shows(self):
+        """A bar piece with a `skin` (2026-12-08) has a material naming another piece's maps: alone it is drawn in its 16-pixel stand-in."""
+        import json, tempfile
+        from pathlib import Path
+        with tempfile.TemporaryDirectory() as scratch:
+            built, pack = Path(scratch) / 'built', Path(scratch) / 'pack'; pack.mkdir()
+            material = '\n'.join(['renderhint NormalAndSpecMapped', '', 'texture0 ek_a', 'texture1 ek_a_n', 'texture2 ek_a_s', 'texture3 ek_a_r', 'texture4 null', 'texture5 ek_b_i', ''])
+            for name, files in (('ek_a', ('ek_a.dds', 'ek_a_n.dds', 'ek_a_s.dds', 'ek_a_r.dds')), ('ek_b', ('ek_b.dds', 'ek_b_i.dds', 'ek_b.mtr'))):
+                (built / name / 'source').mkdir(parents=True); (built / name / 'compiled').mkdir()
+                for file in (built / name / 'compiled' / f'{name}.mdl', pack / f'{name}.mdl', *((folder / one) for one in files for folder in (built / name / 'source', pack))):
+                    file.write_text(material if file.suffix == '.mtr' else file.name, encoding='cp1252')
+                (built / name / 'report.json').write_text(json.dumps({'size': [1, 1, 1]}), encoding='utf-8')
+            wanted = ['ek_a.dds', 'ek_a_n.dds', 'ek_a_r.dds', 'ek_a_s.dds', 'ek_b.dds', 'ek_b.mdl', 'ek_b.mtr', 'ek_b_i.dds']
+            checks.stage(built, 'ek_b', Path(scratch) / 'one'); self.assertEqual(sorted(path.name for path in (Path(scratch) / 'one').iterdir()), wanted)
+            checks.from_pack(pack, 'ek_b', Path(scratch) / 'two'); self.assertEqual(sorted(path.name for path in (Path(scratch) / 'two').iterdir()), wanted)
+            (pack / 'ek_a_n.dds').unlink()
+            with self.assertRaisesRegex(ValueError, 'ek_b.mtr names ek_a_n'):
+                checks.from_pack(pack, 'ek_b', Path(scratch) / 'three')
+
     def test_the_watch_logs_where_the_player_is_and_the_stages_are_read_back(self):
         script = checks.watch_script(3, 270.0, 20, 8.0)
         self.assertIn('Probe("ek_d1"); Probe("ek_d2"); Probe("ek_d3");', script); self.assertIn('if(n>=20)', script)

@@ -237,6 +237,12 @@ bottles before a lit back; its bottles stand where its seed puts them.
 In the game set a built piece states `"square": false`: a conversion otherwise turns a model to its smallest box
 (a quarter round by 45 degrees) and its joints no longer lie where `bar.json` says. A piece with `lit` boxes says
 so in `measuredAt` too (`{"height": 1.1, "square": false}`): the boxes are of the piece as it was built.
+A style's counter pieces are painted from one picture and its back bars from another, so only the first of each
+(`s1`, `bb1`) ships its colour, relief, shine and roughness maps; the others state `"skin": "<that model>"` and their
+materials name its maps (32 full sets were 38 of the pieces' 56 MB, 2026-12-08). A piece with a skin still ships a
+material and a lights-out material of its own name, its own glow map, which is of its own lit parts, and a 16-pixel
+picture of its own name for the game to find its material by. `envkit game` refuses a skin whose generated pictures
+differ from its own, byte for byte, and the set refuses one on a model whose pictures are retouched.
 `test_bar` holds the published set to the builder's own heights and boxes, so after a change to `bar.py` copy the
 new boxes into the set, build and convert the pieces again and register them (`envkit placeables`). Its maps never repeat (the
 game does not tile a texture), so a piece's faces are cut a module at a time. A texel glows by the one place it is
@@ -1034,6 +1040,9 @@ spacing alone: `envkit onboard layout --set <set file>` writes it again as the k
 - **A built piece shows a slot at a bare end, or a part of it stands through another** (the bar's posts at a cut,
   bottles through the shelf over them, 2026-12-08). `game` reports `seenFromBehind`; look from that way before
   the client check, and hold what is set out at random (a bottle's height) inside the room it stands in.
+- **Pieces built from one picture each ship a copy of it** (the bar's 32 pieces, 8 pictures, 38 MB of copies,
+  2026-12-08). Compare the maps of a built set by hash before registering it; state `"skin"` on every piece but the
+  one that holds the picture. `game` holds the pictures to be the same and `packed` that the pack holds them.
 
 ## Tests
 

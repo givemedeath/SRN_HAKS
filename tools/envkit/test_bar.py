@@ -161,6 +161,8 @@ class BarTest(unittest.TestCase):
             boxes = bar.shelf_lit(piece, style) if shelf else bar.lit(piece, style)
             self.assertEqual(model.get('lit', []), boxes, name)
             self.assertEqual(model.get('measuredAt'), {'height': model['height'], 'square': False} if boxes else None, name)
+            # one picture a style for the counters and one for the back bars: the first of each holds it, the rest show it
+            owner = name.rsplit('_', 1)[0] + ('_bb1' if shelf else '_s1'); self.assertEqual(model.get('skin'), None if name == owner else owner, name)
         for piece, style in (('zigzag', 'club'), ('end', 'tiki')):
             with tempfile.TemporaryDirectory() as scratch, self.assertRaisesRegex(ValueError, 'is one of .*(backbar2|lounge): '):
                 bar.build(Path(scratch) / 'piece', piece, style)

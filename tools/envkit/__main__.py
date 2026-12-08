@@ -123,11 +123,14 @@ def command_game(args):
     crunch = _crunch()
     for name in args.model or list(models):
         model = models[name]; source, maps = _generated(args.root, model)
+        # A model that shows another's pictures (`skin`) is held to it here: pictures that differ would ship as the other's.
+        require('skin' not in model or convert.same_pictures(maps, _generated(args.root, models[model['skin']])[1]),
+                f'{name} shows the pictures of {model.get("skin")} (skin) and its own differ from them: take the key out, or build both from one picture')
         with fresh(output / name) as folder:  # a model that fails leaves nothing in the way of the next attempt
             report = convert.placeable(name, source / 'model.glb', maps, folder / 'source', crunch, height=model['height'],
                                        colour=model.get('colour', 1024), sign_tilt=model.get('signTilt'), lit=model.get('lit'), halo=model.get('halo'),
                                        lift=model.get('lift', 0.0), light=(model.get('placeable') or {}).get('light'), fire=model.get('fire'),
-                                       underfoot=model.get('underfoot', False), walk_under=model.get('walkUnder', False), **_retouching(model))
+                                       underfoot=model.get('underfoot', False), walk_under=model.get('walkUnder', False), shared=model.get('skin'), **_retouching(model))
             report['compiled'] = {path.name: path.stat().st_size for path in convert.compile_placeable(folder / 'source' / f'{name}.mdl', folder / 'compiled')}
             report['set'] = convert.stated(model)  # what was converted: `envkit placeables` refuses a set entry changed since
             (folder / 'report.json').write_text(json.dumps(report, indent=1) + '\n', encoding='utf-8')

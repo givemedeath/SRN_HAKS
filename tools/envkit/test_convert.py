@@ -496,6 +496,45 @@ class ConvertTests(unittest.TestCase):
             convert.load_models(path)
         self.assertIn('square', convert.PLACING); self.assertIn('square', convert.RETOUCHING)
 
+    def test_a_model_shows_the_pictures_of_another_of_its_set(self):
+        """The built bar (2026-12-08): 32 pieces shipped 8 pictures 32 times, 38 MB of copies."""
+        from PIL import Image
+        one = {'source': 'bar/a', 'height': 1.1}; path = self.root / 'set.json'
+        given = lambda models: path.write_text(json.dumps({'models': models}), encoding='utf-8')
+        given({'ek_a': one, 'ek_b': {**one, 'skin': 'ek_a'}}); self.assertEqual(convert.load_models(path)['ek_b']['skin'], 'ek_a')
+        for models in ({'ek_a': one, 'ek_b': {**one, 'skin': 'ek_c'}}, {'ek_b': {**one, 'skin': 'ek_b'}}, {'ek_a': one, 'ek_b': {**one, 'skin': 'ek_a'}, 'ek_c': {**one, 'skin': 'ek_b'}}):
+            given(models)  # no model of the set, itself, and one that shows another's
+            with self.assertRaisesRegex(ValueError, 'skin names another model of the set'):
+                convert.load_models(path)
+        given({'ek_a': {**one, 'colour': 2048}, 'ek_b': {**one, 'skin': 'ek_a'}})
+        with self.assertRaisesRegex(ValueError, 'state the same colour'):
+            convert.load_models(path)
+        for models in ({'ek_a': {**one, 'tone': [0.9, 0.9, 0.9]}, 'ek_b': {**one, 'skin': 'ek_a'}}, {'ek_a': one, 'ek_b': {**one, 'skin': 'ek_a', 'tone': [0.9, 0.9, 0.9]}}):
+            given(models)
+            with self.assertRaisesRegex(ValueError, 'neither has its pictures retouched'):
+                convert.load_models(path)
+        self.assertNotEqual(convert.stated(one), convert.stated({**one, 'skin': 'ek_a'}))  # a model converted before it was given one is converted again
+        self.assertNotIn('skin', convert.RETOUCHING)  # nothing of its shape
+        maps = {}
+        for folder, shade in (('a', 10), ('b', 10), ('c', 11)):
+            (self.root / folder).mkdir(); maps[folder] = {key: self.root / folder / f'{key}.png' for key in ('base_color', 'normal')}
+            for file in maps[folder].values():
+                Image.new('RGB', (4, 4), (shade, 0, 0)).save(file)
+        self.assertTrue(convert.same_pictures(maps['a'], maps['b'])); self.assertFalse(convert.same_pictures(maps['a'], maps['c']))
+        made = {'illumination': Image.new('RGB', (8, 8)), 'card': None}; out = self.root / 'out'
+        from unittest import mock
+        with mock.patch.object(convert, 'textures', side_effect=AssertionError('its own maps are not written')), \
+                mock.patch.object(convert, '_compress', side_effect=lambda image, file, kind, size, *more, **said: (file.write_bytes(b'%d' % size), file)[1]):
+            files = convert.skin('ek_b', {}, out, None, made, shared='ek_a')
+            self.assertEqual(sorted(file.name for file in files), ['ek_b.dds', 'ek_b_i.dds', 'ek_b_o.dds'])
+            self.assertEqual((out / 'ek_b.dds').read_bytes(), b'16')  # a stand-in of its own name, as a lights-out material has
+            for name, glow in (('ek_b', 'ek_b_i'), ('ek_b_o', 'null')):
+                words = dict(line.split() for line in (out / f'{name}.mtr').read_text(encoding='cp1252').splitlines()[2:])
+                self.assertEqual(words, {'texture0': 'ek_a', 'texture1': 'ek_a_n', 'texture2': 'ek_a_s', 'texture3': 'ek_a_r', 'texture4': 'null', 'texture5': glow})
+            self.assertEqual(convert.lights('ek_b', out), {'lit': 'ek_b', 'out': 'ek_b_o', 'glow': 'ek_b_i'})  # what a script swaps is its own, as before
+            with self.assertRaisesRegex(ValueError, 'none retouched'):
+                convert.skin('ek_b', {}, out, None, {**made, 'colour': Image.new('RGB', (8, 8))}, shared='ek_a')
+
     def test_a_face_seen_from_behind_is_turned_round(self):
         """The rail yard (2026-11-13): faces wound inward were holes onto whatever stood behind them."""
         corners = np.array([[x, y, z] for x in (0, 1) for y in (0, 1) for z in (0, 1)], float)

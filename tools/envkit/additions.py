@@ -40,13 +40,19 @@ def _lit(old, core, lights):
     return {**core, 'lights': lights} if lights else core
 
 
+def _skinned(pack, name):
+    """Whether a pack holds the four pictures of a model that others show (`skin`)."""
+    return all((Path(pack) / f'{name}{suffix}.dds').is_file() for suffix in ('', '_n', '_s', '_r'))
+
+
 def _unlit(pack, name, built, models):
     """Remove from a pack the light files of a model built again without them, and return their names: a glow map
     left behind would read as a lit model whose entry records no lights. A fence's wire picture goes the same way
     when the model is built again without its fence, and its glass's when it is built again without glass, and its
-    embers' without them. Only the three names of the lights standard and the wire's, the glass's and the embers'
-    pictures are looked at, and never one that is a model of the set in its own right."""
-    gone = [path for stem in (f'{name}_i', f'{name}_o', f'{name}_h', f'{name}_w', f'{name}_g', f'{name}_e') if stem not in models for path in sorted(Path(pack).glob(stem + '.*'))
+    embers' without them, and its relief, shine and roughness maps when it is built again to show another model's
+    (`skin`). Only the three names of the lights standard, the wire's, the glass's and the embers' pictures and those
+    three maps are looked at, and never one that is a model of the set in its own right."""
+    gone = [path for stem in (f'{name}_i', f'{name}_o', f'{name}_h', f'{name}_w', f'{name}_g', f'{name}_e', f'{name}_n', f'{name}_s', f'{name}_r') if stem not in models for path in sorted(Path(pack).glob(stem + '.*'))
             if path.suffix in ('.mtr', '.dds', '.txi') and not (Path(built) / path.name).is_file()]
     for path in gone:
         path.unlink()
@@ -152,6 +158,9 @@ def command_placeables(args):
     slabs = [name for name in chosen if 'blocksLow' in told(name) and 'underfoot' not in models[name]]
     require(not slabs, 'These are slabs on the ground no higher than the knee and blocks to walk round: state "underfoot": true in the game set for one that is '
             'walked across (and convert it again) or false for one that is meant to block: ' + ', '.join(slabs))
+    # A model that shows another's pictures (`skin`) is nothing without them: the other is registered with it or is in the pack.
+    bare = [name for name in chosen if 'skin' in models[name] and models[name]['skin'] not in chosen and not _skinned(pack, models[name]['skin'])]
+    require(not bare, 'Register the models whose pictures these show (skin) with them or before them: ' + ', '.join(bare))
     text = table.read_bytes().decode('cp1252'); there = placeables.rows(text)
     require(all(name in there for name in chosen) or not any(name in there for name in chosen), 'Some of these models have rows and some have none: register them apart')
     if all(name in there for name in chosen):
@@ -347,6 +356,8 @@ def packed(models, source, text, data, pack, *, read=None, palette=None, built=N
             wrong.append(f'{name}: row {row[0]} is labelled {row[1]}, the game set says {label}')
         if 'sound' in said and sounds.get(name) != said['sound']:  # the table takes a set's sound only when the model is registered again (`command_placeables`) or by `envkit sounds`
             wrong.append(f'{name}: row {row[0]} sounds as row {sounds.get(name)} of placeableobjsnds.2da, the game set says {said["sound"]}')
+        if 'skin' in models[name] and not _skinned(pack, models[name]['skin']):
+            wrong.append(f'{name}: shows the pictures of {models[name]["skin"]} (skin), which {pack.name} does not hold')
         if entry is None:
             wrong.append(f'{name}: not in the catalog'); continue
         for key, value in (('row', row[0]), ('label', label), ('pack', pack.name)) + ((('category', said['category']),) if 'category' in said else ()):

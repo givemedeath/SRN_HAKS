@@ -1764,9 +1764,10 @@ Corporate lounge") share one cross-section, and each has eight pieces: straights
 inside corner, a rounded end, and back bars of 1 and 2 m (`ek_bar_<c|n|s|l>_<s1|s2|s3|cout|cin|end|bb1|bb2>`). The
 club style follows the Happenstance nightclub concept sheet (61): steel top, dark framed panels and red light under
 the top; its generated straight, corner, end and back bar were never published and are not made. No existing row
-changes. Each piece is a compiled model, a collision file, a material file and its maps (colour 1024), and a
-blueprint named as its model, offered through `srn_placeable`'s `placeablepalstd.itp`; the lit styles carry a glow
-map and no placeable light.
+changes. Each piece is a compiled model, a collision file, a material file and a blueprint named as its model,
+offered through `srn_placeable`'s `placeablepalstd.itp`; the lit styles carry a glow map and no placeable light. A
+style's counters are one picture and its back bars another, so the maps (colour 1024) ship once for each, with the
+1 m straight and the 1 m back bar, and the other pieces' materials name them.
 
 ## Envkit props moved to their own pack (`srn_envprop`, `srn_placeable`; 2026-11-24)
 
