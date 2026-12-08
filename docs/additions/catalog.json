@@ -4307,6 +4307,30 @@
    "added": "2026-12-08",
    "blueprint": "ek_bar_l_flap",
    "category": 218
+  },
+  {
+   "row": 23056,
+   "model": "ek_hs_booth1",
+   "label": "[envkit]Happenstance, Booth Bench, 1 m",
+   "pack": "srn_envprop",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/happenstance-game.json",
+   "provenance": "Happenstance props made locally (`srn_envprop`, `srn_2da`; 2026-12-04)",
+   "added": "2026-12-08",
+   "blueprint": "ek_hs_booth1",
+   "category": 218
+  },
+  {
+   "row": 23057,
+   "model": "ek_hs_ventc",
+   "label": "[envkit]Happenstance, Vent Grille, Ceiling",
+   "pack": "srn_envprop",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/happenstance-game.json",
+   "provenance": "Happenstance props made locally (`srn_envprop`, `srn_2da`; 2026-12-04)",
+   "added": "2026-12-08",
+   "blueprint": "ek_hs_ventc",
+   "category": 215
   }
  ],
  "tileGroups": [

@@ -2138,7 +2138,7 @@
    },
    {
     "name": "Utilities and Power",
-    "blueprints": 26
+    "blueprints": 27
    },
    {
     "name": "Storage and Cargo",
@@ -2150,7 +2150,7 @@
    },
    {
     "name": "Shop and Workshop Fittings",
-    "blueprints": 83
+    "blueprints": 84
    }
   ],
   "blueprints": [
@@ -3582,6 +3582,16 @@
     "resref": "ek_bar_l_flap",
     "name": "Bar Counter, Lounge, Lift-up Flap",
     "to": "Shadowrun City > Shop and Workshop Fittings"
+   },
+   {
+    "resref": "ek_hs_booth1",
+    "name": "Happenstance, Booth Bench, 1 m",
+    "to": "Shadowrun City > Shop and Workshop Fittings"
+   },
+   {
+    "resref": "ek_hs_ventc",
+    "name": "Happenstance, Vent Grille, Ceiling",
+    "to": "Shadowrun City > Utilities and Power"
    }
   ]
  },
