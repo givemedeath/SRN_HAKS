@@ -15,7 +15,6 @@
    "cloth1": 23,
    "cloth2": 37,
    "leather1": 22,
-   "leather2": 22,
    "metal1": 6
   },
   "bicep": {
@@ -57,6 +56,13 @@
    "leather2": 93,
    "metal1": 79,
    "metal2": 5
+  },
+  "forearm": {
+   "cloth1": 23,
+   "cloth2": 22
+  },
+  "hand": {
+   "leather1": 22
   }
  },
  "blueprints": [
@@ -71,8 +77,8 @@
     "robe": 0,
     "shoulder": 0,
     "bicep": 4020,
-    "forearm": 1,
-    "hand": 1,
+    "forearm": 4020,
+    "hand": 4020,
     "thigh": 4020,
     "shin": 4020,
     "foot": 4020
@@ -89,11 +95,52 @@
     "robe": 0,
     "shoulder": 0,
     "bicep": 4020,
-    "forearm": 1,
-    "hand": 1,
+    "forearm": 4020,
+    "hand": 4020,
     "thigh": 4020,
     "shin": 4020,
     "foot": 4020
+   }
+  },
+  {
+   "resref": "srn_vendor4022",
+   "name": "Street Food Vendor's Outfit, Apron Only",
+   "parts": {
+    "neck": 4020,
+    "chest": 4020,
+    "belt": 4022,
+    "pelvis": 4020,
+    "robe": 0,
+    "shoulder": 0,
+    "bicep": 4020,
+    "forearm": 4020,
+    "hand": 4020,
+    "thigh": 4020,
+    "shin": 4020,
+    "foot": 4020
+   }
+  },
+  {
+   "resref": "srn_vendor4023",
+   "name": "Street Food Vendor's Outfit, Splash Apron",
+   "parts": {
+    "neck": 4020,
+    "chest": 4020,
+    "belt": 4023,
+    "pelvis": 4020,
+    "robe": 0,
+    "shoulder": 0,
+    "bicep": 4020,
+    "forearm": 4020,
+    "hand": 4020,
+    "thigh": 4020,
+    "shin": 4020,
+    "foot": 4020
+   },
+   "partColours": {
+    "belt": {
+     "cloth1": 22
+    }
    }
   }
  ]

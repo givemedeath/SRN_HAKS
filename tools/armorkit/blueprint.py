@@ -6,7 +6,11 @@ A look file (`docs/armorkit/looks/<model>.json`, kind `srn-armorkit-look`) names
     {"kind": "srn-armorkit-look", "model": "street-vendor", "reference": "...",
      "colours": {channel: palette row, all six},
      "partColours": {slot: {channel: palette row}},
-     "blueprints": [{"resref": "...", "name": "...", "parts": {slot: number, every slot}}]}
+     "blueprints": [{"resref": "...", "name": "...", "parts": {slot: number, every slot},
+                     "partColours": {slot: {channel: palette row}}}]}
+
+A blueprint's own `partColours` (optional) colour its parts over the look's: the street vendor's splash-resistant apron
+is black where its canvas apron is tan, on the same channel (user, 2026-12-07).
 
 The fields, as the game reads them (docs/armorkit/spikes.md, sections 1 and 11; nwmain.exe):
 
@@ -59,6 +63,11 @@ def validate(look):
     blueprints = look.get('blueprints', [])
     require(blueprints, 'A look names at least one blueprint')
     for entry in blueprints:
+        for slot, given in entry.get('partColours', {}).items():
+            require(slot in registry.SLOTS, f'{entry.get("resref")}: part colours on a slot there is none of: {slot}')
+            require(set(given) <= set(CHANNELS), f'{entry.get("resref")} {slot}: part colours are on ' + ', '.join(CHANNELS))
+            for channel, value in given.items():
+                _row(value, f'{entry.get("resref")} {slot} {channel}')
         require(isinstance(entry.get('resref'), str) and len(entry['resref']) <= 16 and entry['resref'] == entry['resref'].lower()
                 and entry['resref'].replace('_', '').isalnum(), f'A blueprint resref is a lowercase name of at most 16 characters: {entry.get("resref")}')
         require(isinstance(entry.get('name'), str) and entry['name'], f'{entry["resref"]}: a blueprint has a name')
@@ -82,10 +91,11 @@ def fields(look, entry):
             out[byte] = ('byte', 0)
     for channel, value in look['colours'].items():
         out[COLOUR_FIELDS[channel]] = ('byte', value)
-    for slot, given in look.get('partColours', {}).items():
-        for model in registry.SLOTS[slot]['models']:
-            for channel, value in given.items():
-                out[f'APart_{model}_Col_{CHANNELS[channel]}'] = ('byte', value)
+    for given_by in (look.get('partColours', {}), entry.get('partColours', {})):  # the blueprint's own over the look's
+        for slot, given in given_by.items():
+            for model in registry.SLOTS[slot]['models']:
+                for channel, value in given.items():
+                    out[f'APart_{model}_Col_{CHANNELS[channel]}'] = ('byte', value)
     return out
 
 

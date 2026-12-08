@@ -6018,6 +6018,11 @@
       "tools/tailorkit/drape.py",
       "tools/tailorkit/utility.py"
     ],
+    "tools/tailorkit/test_apron.py": [
+      "tools/tailorkit/__init__.py",
+      "tools/tailorkit/bib.py",
+      "tools/tailorkit/tailor.py"
+    ],
     "tools/tailorkit/test_boot_drape.py": [
       "tools/tailorkit/__init__.py",
       "tools/tailorkit/boot.py",
@@ -7672,6 +7677,7 @@
     "tools/robes/test_robe_packaging.py",
     "tools/robes/test_robe_pipeline.py",
     "tools/skykit/test_skykit.py",
+    "tools/tailorkit/test_apron.py",
     "tools/tailorkit/test_boot_drape.py",
     "tools/tailorkit/test_cap.py",
     "tools/tailorkit/test_record.py",
