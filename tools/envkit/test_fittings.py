@@ -11,6 +11,10 @@ from . import convert, fittings
 SIZES = {'booth1': (1.0, 0.62, 1.1), 'booth2': (2.0, 0.62, 1.1), 'boothCorner': (1.62, 1.62, 1.1), 'ventCeiling': (0.6, 0.6, 0.07), 'ventWall': (0.6, 0.07, 0.6),
          'cafeSquare': (0.7, 0.7, 0.75), 'cafeRound': (0.8, 0.8, 0.75), 'cocktail': (0.72, 0.72, 1.1), 'meetingTable': (2.4, 1.1, 0.75)}
 
+# The pack's name of each piece: the eight generated Happenstance props' own, and two more (2026-12-08).
+PUBLISHED = {'ek_hs_booth': 'booth2', 'ek_hs_booth1': 'booth1', 'ek_hs_boothcnr': 'boothCorner', 'ek_hs_vent': 'ventWall', 'ek_hs_ventc': 'ventCeiling', 'ek_hs_fan': 'fan',
+             'ek_hs_meeting': 'meetingTable', 'ek_hs_cafesq': 'cafeSquare', 'ek_hs_caferd': 'cafeRound', 'ek_hs_cocktail': 'cocktail'}
+
 
 class FittingsTest(unittest.TestCase):
     def test_every_piece_stands_over_its_middle_at_its_size_and_is_light(self):
@@ -53,6 +57,18 @@ class FittingsTest(unittest.TestCase):
             self.assertEqual(json.loads((folder / 'fittings.json').read_text(encoding='utf-8'))['piece'], 'fan'); self.assertEqual(record['kind'], 'envkit-fittings')
             with self.assertRaisesRegex(ValueError, 'A fitting is one of'):
                 fittings.build(Path(root) / 'x', 'sofa')
+
+    def test_the_published_props_are_the_builders_own(self):
+        """The Happenstance set reads these pieces: its heights, lit boxes and blocks are of the pieces as they are built."""
+        models = json.loads((Path(__file__).parent / 'sets' / 'happenstance-game.json').read_text(encoding='utf-8'))['models']
+        self.assertEqual(sorted(PUBLISHED.values()), sorted(fittings.PIECES))
+        for name, piece in PUBLISHED.items():
+            entry = models[name]; height = round(float(fittings.mesh(piece)[0][:, 2].max()), 4)
+            self.assertEqual(entry['source'], f'fittings/{piece.lower()}-s0', name); self.assertEqual(entry['height'], height, name)
+            self.assertIs(entry['square'], False, name); self.assertEqual(entry['measuredAt'], {key: entry[key] for key in ('height', 'lift', 'square') if key in entry}, name)
+            self.assertEqual(entry.get('lit', []), fittings.lit(piece), name); self.assertEqual(entry.get('blocks'), fittings.blocks(piece), name)
+        for name, skin in (('ek_hs_booth1', 'ek_hs_booth'), ('ek_hs_boothcnr', 'ek_hs_booth'), ('ek_hs_ventc', 'ek_hs_vent')):  # one picture set for what is painted alike
+            self.assertEqual(models[name]['skin'], skin); np.testing.assert_array_equal(fittings.maps(PUBLISHED[name], 0)['base_color'], fittings.maps(PUBLISHED[skin], 0)['base_color'])
 
 
 if __name__ == '__main__':

@@ -1773,6 +1773,21 @@ A ninth counter piece, a lift-up flap, joined each style the same day (rows 2305
 `[envkit]Bar Counter, <Style>, Lift-up Flap`; user, 2026-12-08: "yes, build the flap section"): a module of counter
 with the way through it open under its top, shut across it (user, 2026-12-08: "i'd rather have the flap closed"), built by the same code from the same pictures.
 
+## Envkit fittings (procedural) (`srn_envprop`, `srn_2da`, `srn_t_srx02`; 2026-12-08)
+
+Eight Happenstance props that were generated locally are built and painted in code instead, by
+`tools/envkit/fittings.py` (`envkit fittings`, seed 0; user, 2026-12-08: "procedurally generate all of these as well",
+then, of which should replace the generated ones in the pack, "All of them"): booth bench `ek_hs_booth` (2 m) and
+booth corner `ek_hs_boothcnr`, vent grille `ek_hs_vent` (on a wall), ceiling fan `ek_hs_fan`, meeting table
+`ek_hs_meeting`, square and round cafe tables `ek_hs_cafesq` and `ek_hs_caferd` and cocktail table `ek_hs_cocktail`.
+Each keeps its name, row, label and blueprint, so what is placed in a module stays; its model, collision file and maps
+are new, and its size is the builder's (the meeting table is 2.4 by 1.1 m without chairs, the cocktail table 0.72 m
+across). Two pieces are new, rows 23056-23057: a 1 m bench `ek_hs_booth1` and the grille on a ceiling `ek_hs_ventc`.
+They are original work: no generated model, reference picture or third-party texture goes into them. The booth
+pieces share one picture set, shipped with `ek_hs_booth`, and the two grilles another, shipped with `ek_hs_vent`. The
+srx02 rooms that bake the booths and tables (C03 Bar, C04 Cafe, C06 Nightclub) were laid out again to the new sizes
+and rebuilt.
+
 ## Envkit props moved to their own pack (`srn_envprop`, `srn_placeable`; 2026-11-24)
 
 With the Happenstance props `srn_placeable` came to 2,103 MB, and a hak is not built past 2 GiB: the packer

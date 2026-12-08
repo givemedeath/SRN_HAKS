@@ -261,6 +261,28 @@ read at: where faces at several places are painted from the same rows (a back ba
 rows 23020-23055); the Happenstance sheet's `bar-straight`, `bar-corner`, `bar-end` and `back-bar` views are covered
 by the `club` pieces and are not generated.
 
+### Fittings, built
+
+Plain furniture and fittings are built too (`tools/envkit/fittings.py`; user, 2026-12-08, shown each beside its
+generated one: all of them replace the generated ones): what is made of boxes, turned parts and a section drawn along
+a run comes out cleaner, lighter (58 to 776 triangles where the generated ones had 12,000 to 40,000) and to the size
+asked for, and pieces that join share a section and a picture.
+
+```
+envkit fittings --output <root>/fittings [--piece booth1|booth2|boothCorner|ventCeiling|ventWall|fan|cafeSquare|cafeRound|cocktail|meetingTable] [--seed <n>]
+```
+
+Each piece becomes `<root>/fittings/<piece, lower case>-s<seed>` (`model.glb`, its maps and `fittings.json`, which
+gives its height, its `lit` boxes and its `blocks`). A booth's back is to -y and a wall grille looks to +y; a corner
+booth's legs lie along -y and -x and it states two `blocks`, its legs, so the floor in its crook is walked. In the
+game set each states `"square": false` and says so in `measuredAt`; the booth pieces state the 2 m bench as their
+`skin` and the ceiling grille the wall one. They are published under the Happenstance props' names in
+`tools/envkit/sets/happenstance-game.json` (`test_fittings.PUBLISHED`), which `test_fittings` holds to the builder's
+heights, boxes and blocks: after a change to `fittings.py` build and convert them again, register them (`envkit
+placeables`), and rebuild the srx02 rooms, which bake the booths and tables (`tilekit rooms --spec
+docs/tilesets/srx02/merge.json`, then `merge` and `compile`). A piece of another size than the one it replaces moves
+what stands with it in a room: seats, lamps over a table, the wall it backs on to. The fan does not turn.
+
 ## 3. The game set
 
 ```
