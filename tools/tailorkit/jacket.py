@@ -47,8 +47,9 @@ OPEN_HIDE = ('BICEPR', 'BICEPL', 'FORER', 'FOREL')  # worn open, the shirt shows
 OPEN = (0.05, 0.11)  # metres from the middle to each front's edge at the collar's top and at the hem, an open jacket's V
 LINING_SHADE = 90
 SIDE = 2048  # texels a side of its tint texture (`robe.BUDGET`); its normal map `robe.RELIEF_SIDE`
-SHELL_SHADE, KNIT_SHADE = 150, 110
-SHELL_ROUGH, KNIT_ROUGH = 0.3, 0.8  # the nylon shell's sheen, the knit's none
+SHELL_SHADE, KNIT_SHADE = 95, 80  # drawn dark: under the shell's sheen its black row read light slate at 150 (2026-12-08)
+SHELL_ROUGH, KNIT_ROUGH = 0.45, 0.8  # the nylon shell's sheen (at 0.3 the client's reflections greyed it), the knit's none
+FAR = 9.0  # metres: a mark farther than this reads as this between corners (a cuff's distance off the sleeves)
 ZIP = (0.009, 0.0035)  # metres: the zip's half width with its tape, and its teeth's
 
 
@@ -426,8 +427,10 @@ def write(xatlas, output, body_pack, body, number, donor_path, outfit=None, wear
     covered, points, owner, opened = texels(vertices[mapping], laid, uvs, side, ao[mapping])
     owner = np.maximum(owner, 0).reshape(-1)
     face_normals = _unit(np.cross(*(vertices[mapping][laid[:, k]] - vertices[mapping][laid[:, 0]] for k in (1, 2))))
-    corner = mapping[laid][owner, 0]  # a texel reads the marks of its face's first corner
-    texel_marks = {key: (value[corner] if np.ndim(value) == 1 and len(value) == len(vertices) else value) for key, value in marks.items()}
+    # each mark read where the texel lies between its face's corners: read at one corner, the baffles' shading stepped
+    # face by face into triangles in the client (2026-12-08); a mark that is far everywhere off its part held at `FAR`
+    texel_marks = {key: (texels(vertices[mapping], laid, uvs, side, np.minimum(np.asarray(value, float), FAR)[mapping])[3].reshape(-1)
+                         if np.ndim(value) == 1 and len(value) == len(vertices) else value) for key, value in marks.items()}
     shade, layer, height, rough = paint(points.reshape(-1, 3), face_normals[owner], texel_marks, wear, opened.reshape(-1))
     shade, layer, height, rough = (a.reshape(side, side) for a in (shade, layer, height, rough))
     _, shade, layer = texture.spread(covered, shade, layer, passes=None)

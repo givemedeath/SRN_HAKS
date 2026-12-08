@@ -400,6 +400,8 @@ def paint(points, roles, normals, marks, wear=0.5, opened=None, dirt=0.0, coated
     shade += wear * (22 * (texture.grain(points, 0.03, seed=151) - 0.5) + 8 * (texture.grain(points, 0.004, seed=153) - 0.5))
     shade += wear * WEATHER * (0.4 if coated else 1.0) * weathered(points, normals, 241) * (canvas | strap)
     shade -= wear * (10 if coated else 26) * np.clip(grime, 0, 1) * (0.5 + texture.grain(points, 0.012, seed=155))
+    if coated:
+        shade = np.where(canvas, shade * COATED_DARK, shade)
     if dirt:
         down = marks['top'] - z
         shade -= dirt * soiled(points, canvas, strap, np.arctan2(x, y) * np.hypot(x, y), down, marks['top'] - hem_z)
@@ -483,7 +485,9 @@ BELT_ROLES = 100  # a belt piece's role in `write_belt`'s joined roles: its own 
 BELT_CHANNELS = {'apron': {'leather2': 'metal2'}, 'belt': {'leather2': 'cloth1', 'cloth1': 'cloth2', 'cloth2': 'leather2'}}
 
 
-COATED_ROUGH = 0.18  # the splash-resistant apron's coated face: it carries a sheen (user, 2026-12-08)
+COATED_ROUGH = 0.32  # the splash-resistant apron's coated face: it carries a sheen (user, 2026-12-08); at 0.18 the client's
+# reflections lit its black row slate blue-grey
+COATED_DARK = 0.6  # its coated face's shade against the canvas's: drawn darker so its row reads black under the sheen
 
 
 def write_belt(xatlas, ascii_dir, resources, body, number, apron, belt, bones, wear=0.5, apron_ao=None, belt_ao=None, dirt=0.0, coated=False):
