@@ -1303,6 +1303,8 @@ class WalkUnderTests(unittest.TestCase):
         placed = {'source': 'bar/x', 'height': 1.1, 'placeable': {'label': 'Bar', 'sound': 28}}; path = Path(tempfile.mkdtemp()) / 'set.json'
         given = lambda model: path.write_text(json.dumps({'models': {'ek_x': model}}), encoding='utf-8')
         given({**placed, 'blocks': ell, 'measuredAt': 1.1}); self.assertEqual(convert.load_models(path)['ek_x']['blocks'], ell)
+        given({**placed, 'blocks': [[[0, 0], [1, 0], [2, 0], [2, 1], [0, 1]]], 'measuredAt': 1.1}); convert.load_models(path)  # a corner on a straight side is no dent
+        self.assertTrue(convert.dented([[0, 0], [2, 0], [1, 0.5], [2, 2], [0, 2]])); self.assertFalse(convert.dented(ell[0]))
         given({**placed, 'blocks': ell})  # measured on the model: it says how it stood
         with self.assertRaisesRegex(ValueError, 'measuredAt'):
             convert.load_models(path)

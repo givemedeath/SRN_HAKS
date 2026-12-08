@@ -1499,6 +1499,14 @@ def outside(points, polygons, slack=0.0):
     return flat[~held]
 
 
+def dented(points):
+    """Whether a polygon's stated corners are not all on its hull: one lies inside it, so the polygon as stated has a
+    dent that its hull fills. A corner on a straight side is on the hull."""
+    corners = hull(points); edge = np.roll(corners, -1, 0) - corners; flat = np.asarray(points, float)[:, :2]
+    off = (edge[None, :, 0] * (flat[:, None, 1] - corners[None, :, 1]) - edge[None, :, 1] * (flat[:, None, 0] - corners[None, :, 0])) / np.linalg.norm(edge, axis=1)[None, :]
+    return bool((off.min(1) > 1e-6).any())
+
+
 BLOCK_SLACK = 0.03  # metres a model may stand out of its stated blocks: a curve's faces bow that far out of the chords that block it
 
 
@@ -2148,7 +2156,7 @@ def load_models(path):
         # Each is convex as stated: one with a dent in it would be widened to its hull, over the floor it was to leave (review, 2026-12-08).
         corner = lambda point: isinstance(point, list) and len(point) == 2 and all(number(value) for value in point)
         require('blocks' not in model or (isinstance(stated, list) and stated and all(isinstance(one, list) and all(corner(point) for point in one)
-                                                                                     and len(one) >= 3 and len(hull(one)) == len({tuple(point) for point in one}) for one in stated)
+                                                                                     and len(hull(one)) >= 3 and not dented(one) for one in stated)
                                           and placed and not tiles and not model.get('underfoot') and not model.get('walkUnder')),
                 'blocks are convex polygons, each three or more [x, y] corners in metres on the finished model, that a placeable blocks the ground with in place of '
                 'its whole footprint; it is neither a group, laid underfoot nor walked under: ' + name)
