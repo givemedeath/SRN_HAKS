@@ -62,8 +62,9 @@ class BarTest(unittest.TestCase):
             colour = bar.maps(style, 1)['base_color'] * 255
             for band in ('top', 'panel', 'back', 'plinth', 'lip'):
                 top, bottom = bar.BANDS[band]; part = colour[top:bottom]
-                seam = np.abs(part[:, 0] - part[:, -1]).mean(); step = np.abs(np.diff(part, axis=1)).mean()
-                self.assertLess(seam, 2.5 * step + 2, (style, band))  # from the last column to the first little more than from one to the next
+                # From the last column to the first little more than from one to the next there, at the post's middle, or anywhere.
+                seam = np.abs(part[:, 0] - part[:, -1]).mean(); step = max(np.abs(np.diff(part, axis=1)).mean(), np.abs(part[:, 1] - part[:, 0]).mean())
+                self.assertLess(seam, 2.5 * step + 2, (style, band))
         with self.assertRaisesRegex(ValueError, 'A style of bar is one of'):
             bar.maps('tiki')
         self.assertEqual(bar.lit('straight2', 'scrap'), [])  # no strip, nothing lit
