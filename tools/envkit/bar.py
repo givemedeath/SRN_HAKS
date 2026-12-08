@@ -38,7 +38,6 @@ INSET = 2  # pixels kept off a band's edge, so that a filtered sample stays insi
 # Rows of the maps, top to bottom: each band is a strip of the counter's surface, run along it.
 BANDS = {'top': (0, 320), 'panel': (320, 704), 'back': (704, 880), 'plinth': (880, 936), 'lip': (936, 964), 'strip': (964, 984), 'plain': (984, 1024)}
 PIECES = ('straight1', 'straight2', 'straight3', 'cornerOut', 'cornerIn', 'end', 'flap')
-FLAP_BACK = 0.01  # a raised flap stands this far back from its stub's face to the way through: in one plane with it, a conversion mended that face with the flap's picture (`convert.relaid`)
 STUB = 0.08  # the length of counter left standing either side of a flap's way through: a post's width
 
 # A style is the counter's materials (user, 2026-12-07: club, neon, scrap and a corporate lounge): colours are sRGB 0-1.
@@ -128,7 +127,7 @@ def _cut(made, sample, outward, shown=False):
     """The flat face where a piece is cut off, across the counter at `sample` and facing `outward` (1 on along the
     line, -1 back along it): seen only where a run stops with no end piece. `shown` is one that is always seen, a side
     of a flap's way through: it is painted as the bartender's side is, across the whole of that band. A sliver of the
-    plain band drawn out over it, a conversion mended with the raised flap's own picture, which stands within reach
+    plain band drawn out over it, a conversion mended with the flap's own picture, which stood within reach
     of its plane (`convert.relaid`; the scrap flap's first build, 2026-12-08)."""
     heading = sample[2]; normal = (outward * np.cos(heading), outward * np.sin(heading), 0.0)
     paint = (lambda y, z: (0.12 + 0.76 * (y + REACH) / (2 * REACH), _v('back', 1 - z / HEIGHT))) if shown else (lambda y, z: (0.05 + 0.1 * (y + REACH), _v('plain', 0.7 + 0.25 * z / HEIGHT)))
@@ -187,19 +186,17 @@ def _made(piece):
     if piece == 'flap':
         # The way behind the bar (user, 2026-12-08: "yes, build the flap section"): a module of counter with its middle
         # taken out. A stub of the counter stands at either end, a post's width of it, cut flat toward the way through,
-        # and the top that covered the way stands raised on the first stub, hinged there: drawn shut, whoever walked
-        # through would pass through the top at the chest. The flap is drawn first and the stubs last: a texel glows by
-        # the one place it is read at, the last face's (`glow.position_map`), and the flap's are the top's and its edge's
-        # own, read high over the boxes that light them.
-        rise = MODULE - 2 * STUB; x0, x1 = STUB - TOP - FLAP_BACK, STUB - FLAP_BACK; across = lambda y: _v('top', (REACH - y) / (2 * REACH))
-        for x, facing in ((x1, 1), (x0, -1)):  # its upper face to the way through, its underside to the run it stands by
-            made.quad([(x, REACH, HEIGHT), (x, -REACH, HEIGHT), (x, -REACH, HEIGHT + rise), (x, REACH, HEIGHT + rise)],
-                      [(STUB / MODULE, across(REACH)), (STUB / MODULE, across(-REACH)), ((STUB + rise) / MODULE, across(-REACH)), ((STUB + rise) / MODULE, across(REACH))], [(facing, 0, 0)] * 4)
-        for y, facing in ((REACH, 1), (-REACH, -1)):  # its two long edges, the top's edge stood on end
-            made.quad([(x0, y, HEIGHT), (x1, y, HEIGHT), (x1, y, HEIGHT + rise), (x0, y, HEIGHT + rise)],
-                      [(STUB / MODULE, _v('lip', 1.0)), (STUB / MODULE, _v('lip', 0.0)), ((STUB + rise) / MODULE, _v('lip', 0.0)), ((STUB + rise) / MODULE, _v('lip', 1.0))], [(0, facing, 0)] * 4)
-        made.quad([(x0, REACH, HEIGHT + rise), (x1, REACH, HEIGHT + rise), (x1, -REACH, HEIGHT + rise), (x0, -REACH, HEIGHT + rise)],  # the edge that met the far stub
-                  [(0.3, _v('lip', 1.0)), (0.3, _v('lip', 0.0)), (0.7, _v('lip', 0.0)), (0.7, _v('lip', 1.0))], [(0, 0, 1)] * 4)
+        # and the top lies shut across the way between them (user, 2026-12-08: "i'd rather have the flap closed"; it
+        # was first drawn raised on one stub). Whoever walks through passes under the shut top: only the stubs block.
+        # Its underside is the top's own picture, read again: a sliver of the plain band drawn out over it a
+        # conversion would mend (`convert.relaid`). The underside comes first, so its texels glow by the top's place.
+        x0, x1 = STUB, MODULE - STUB; u0, u1 = x0 / MODULE, x1 / MODULE; across = lambda y: _v('top', (REACH - y) / (2 * REACH))
+        for z, facing in ((HEIGHT - TOP, -1), (HEIGHT, 1)):
+            made.quad([(x0, REACH, z), (x1, REACH, z), (x1, -REACH, z), (x0, -REACH, z)],
+                      [(u0, across(REACH)), (u1, across(REACH)), (u1, across(-REACH)), (u0, across(-REACH))], [(0, 0, facing)] * 4)
+        for y, facing in ((REACH, 1), (-REACH, -1)):  # its two long edges, the top's edge carried across
+            made.quad([(x0, y, HEIGHT - TOP), (x1, y, HEIGHT - TOP), (x1, y, HEIGHT), (x0, y, HEIGHT)],
+                      [(u0, _v('lip', 1.0)), (u1, _v('lip', 1.0)), (u1, _v('lip', 0.0)), (u0, _v('lip', 0.0))], [(0, facing, 0)] * 4)
         for side, (start, stop) in enumerate(((0.0, STUB), (MODULE - STUB, MODULE))):
             first, second = (start, 0.0, 0.0), (stop, 0.0, 0.0)
             for y0, z0, y1, z1, band, across0, across1, facing in profile():
@@ -251,8 +248,8 @@ def blocks(piece):
 
 
 def height(piece):
-    """How high a piece stands, which a game set states as its `height`: the counter's, a back bar's, or a flap's raised."""
-    return SHELF_HEIGHT if piece in SHELF_PIECES else HEIGHT + MODULE - 2 * STUB if piece == 'flap' else HEIGHT
+    """How high a piece stands, which a game set states as its `height`: the counter's or a back bar's."""
+    return SHELF_HEIGHT if piece in SHELF_PIECES else HEIGHT
 
 
 def _middle(vertices):
@@ -410,7 +407,7 @@ def lit(piece, style):
     if look['panel'] == 'neon' and piece != 'flap':  # a flap's stubs are its posts, with no panel between them
         boxes.append({'part': 'lines of light in the panels', 'box': span(PLINTH + 0.02, HEIGHT - TOP - STRIP - 0.01), 'saturation': 0.5, 'value': 0.55})
     if look['top'] == 'gloss':
-        boxes.append({'part': "light in the top's edge", 'box': span(HEIGHT - TOP - 0.002, float(high[2]) + 0.005), 'saturation': 0.5, 'value': 0.55})  # to the piece's top, a raised flap's edges with it; the whole of the edge's face: a box that cut it lit nothing on the back bar
+        boxes.append({'part': "light in the top's edge", 'box': span(HEIGHT - TOP - 0.002, float(high[2]) + 0.005), 'saturation': 0.5, 'value': 0.55})  # the whole of the edge's face: a box that cut it lit nothing on the back bar
     return boxes
 
 

@@ -238,9 +238,9 @@ In the game set a built piece states `"square": false`: a conversion otherwise t
 (a quarter round by 45 degrees) and its joints no longer lie where `bar.json` says. A piece with `lit` boxes says
 so in `measuredAt` too (`{"height": 1.1, "square": false}`): the boxes are of the piece as it was built.
 A `flap` is the way behind the bar: a module long and joined as a 1 m straight is, two posts' width of counter with
-the 0.84 m between them open and the top raised on the first, so nobody walks through a shut top. It states two
+the 0.84 m between them open under the top, which lies shut across it (user, 2026-12-08; first drawn raised). It states two
 `blocks`, its stubs. Its faces to the way through are painted from the whole of the bartender's band: a sliver of
-the plain band drawn out over them, the conversion mended with the raised flap's picture (`convert.relaid` takes
+the plain band drawn out over them, the conversion mended with the flap's picture when it stood raised beside them (`convert.relaid` takes
 any sound surface within 12 cm of a face's plane).
 A corner states `blocks` too, the builder's own (`bar.blocks`): six convex polygons along its curve in place of the
 one block on its footprint, which shut the floor between the counter's inner edge and the chord across it, 0.2 m

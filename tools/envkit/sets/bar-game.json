@@ -2204,7 +2204,7 @@
   },
   "ek_bar_c_flap": {
    "source": "bar/club-flap-s0",
-   "height": 1.94,
+   "height": 1.1,
    "colour": 1024,
    "square": false,
    "lit": [
@@ -2227,7 +2227,7 @@
     }
    ],
    "measuredAt": {
-    "height": 1.94,
+    "height": 1.1,
     "square": false
    },
    "placeable": {
@@ -2278,7 +2278,7 @@
   },
   "ek_bar_n_flap": {
    "source": "bar/neon-flap-s0",
-   "height": 1.94,
+   "height": 1.1,
    "colour": 1024,
    "square": false,
    "lit": [
@@ -2310,7 +2310,7 @@
       [
        0.51,
        0.36,
-       1.945
+       1.105
       ]
      ],
      "saturation": 0.5,
@@ -2318,7 +2318,7 @@
     }
    ],
    "measuredAt": {
-    "height": 1.94,
+    "height": 1.1,
     "square": false
    },
    "placeable": {
@@ -2369,11 +2369,11 @@
   },
   "ek_bar_s_flap": {
    "source": "bar/scrap-flap-s0",
-   "height": 1.94,
+   "height": 1.1,
    "colour": 1024,
    "square": false,
    "measuredAt": {
-    "height": 1.94,
+    "height": 1.1,
     "square": false
    },
    "placeable": {
@@ -2423,7 +2423,7 @@
   },
   "ek_bar_l_flap": {
    "source": "bar/lounge-flap-s0",
-   "height": 1.94,
+   "height": 1.1,
    "colour": 1024,
    "square": false,
    "lit": [
@@ -2446,7 +2446,7 @@
     }
    ],
    "measuredAt": {
-    "height": 1.94,
+    "height": 1.1,
     "square": false
    },
    "placeable": {

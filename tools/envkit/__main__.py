@@ -571,7 +571,7 @@ def main(argv=None):
     sub = commands.add_parser('bar', help='pieces of a modular bar counter, built to one cross-section, as model folders a game set reads')
     sub.add_argument('--output', required=True, help="a folder under the set's output root: each piece gets <style>-<piece>-s<seed> in it")
     sub.add_argument('--style', default='club', help="the counter's materials: club, neon, scrap or lounge (`bar.STYLES`, which refuses any other)")
-    sub.add_argument('--piece', action='append', default=[], help='limit to these pieces (repeatable): straight1, straight2, straight3, cornerOut, cornerIn, end, flap (the way behind the bar, its top raised), backbar1, backbar2 (`bar.PIECES`, `bar.SHELF_PIECES`); a backbar is the counter against the wall under shelves of bottles')
+    sub.add_argument('--piece', action='append', default=[], help='limit to these pieces (repeatable): straight1, straight2, straight3, cornerOut, cornerIn, end, flap (the way behind the bar, its top shut across it), backbar1, backbar2 (`bar.PIECES`, `bar.SHELF_PIECES`); a backbar is the counter against the wall under shelves of bottles')
     sub.add_argument('--seed', type=int, default=0, help='the seed of its maps')
     sub.set_defaults(run=command_bar)
     sub = commands.add_parser('local', help="a sheet's props made on the shared ComfyUI instead of through Meshy, one after another")

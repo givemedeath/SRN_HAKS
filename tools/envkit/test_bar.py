@@ -182,22 +182,21 @@ class BarTest(unittest.TestCase):
             self.assertEqual(len(convert.outside(floor, [convert.hull(vertices)])), 0, piece)  # which one block on its footprint shut
 
     def test_a_flap_is_a_way_through_between_two_stubs_of_the_counter(self):
-        """The way behind the bar (user, 2026-12-08): a module long, joined as a 1 m straight is, its top raised on one stub."""
+        """The way behind the bar (user, 2026-12-08): a module long, joined as a 1 m straight is, its top shut across the way ("i'd rather have the flap closed")."""
         vertices, normals, uvs, faces = bar.mesh('flap'); self.assertEqual(bar.joints('flap'), bar.joints('straight1'))
-        self.assertAlmostEqual(float(np.ptp(vertices[:, 0])), bar.MODULE); self.assertAlmostEqual(bar.height('flap'), bar.HEIGHT + bar.MODULE - 2 * bar.STUB)
-        low = vertices[vertices[:, 2] < bar.HEIGHT - 1e-6]; way = (np.abs(low[:, 0]) < bar.MODULE / 2 - bar.STUB - 1e-6)
-        self.assertFalse(way.any())  # nothing of the counter stands in the way through
-        raised = vertices[vertices[:, 2] > bar.HEIGHT + 1e-6]; self.assertAlmostEqual(float(raised[:, 0].max()), -bar.MODULE / 2 + bar.STUB - bar.FLAP_BACK)  # the flap stands on the first stub, back from its face
-        self.assertAlmostEqual(float(np.ptp(raised[:, 1])), 2 * bar.REACH)  # as wide as the top it was
+        self.assertAlmostEqual(float(np.ptp(vertices[:, 0])), bar.MODULE); self.assertAlmostEqual(bar.height('flap'), bar.HEIGHT)
+        self.assertAlmostEqual(float(vertices[:, 2].max()), bar.HEIGHT)  # nothing stands over the counter's top
+        low = vertices[vertices[:, 2] < bar.HEIGHT - bar.TOP - 1e-6]; way = (np.abs(low[:, 0]) < bar.MODULE / 2 - bar.STUB - 1e-6)
+        self.assertFalse(way.any())  # nothing of the counter stands in the way through, under its top
+        centres = vertices[faces].mean(1); over = centres[(np.abs(centres[:, 0]) < 0.3) & (np.abs(centres[:, 1]) < bar.REACH - 1e-6)]
+        self.assertEqual(sorted({round(float(z), 4) for z in over[:, 2]}), [round(bar.HEIGHT - bar.TOP, 4), round(bar.HEIGHT, 4)])  # the top lies across it, with an underside
         stated = bar.blocks('flap'); polygons = [convert.hull(one) for one in stated]; self.assertEqual(len(polygons), 2)
         self.assertEqual(len(convert.outside(vertices, polygons, convert.BLOCK_SLACK)), 0)  # all of it is blocked,
         walked = [[x, y] for x in (-0.3, 0.0, 0.3) for y in (-0.3, 0.0, 0.3)]; self.assertEqual(len(convert.outside(walked, polygons)), len(walked))  # and the way is not
         self.assertGreaterEqual(bar.MODULE - 2 * bar.STUB, 0.8)  # wide enough to walk
-        # Its lights are a 1 m straight's, and the flap's own faces come before the stubs', whose places the boxes hold.
-        self.assertEqual([one['part'] for one in bar.lit('flap', 'neon')], ['light strip under the top', "light in the top's edge"])  # no panel stands between its posts
-        self.assertEqual(bar.lit('flap', 'neon')[1]['box'][1][2], round(bar.height('flap') + 0.005, 3))  # the raised flap's edges with the stubs'
-        first_low = int(np.argmax(vertices[faces].max(1)[:, 2] <= bar.HEIGHT + 1e-6)); self.assertTrue((vertices[faces[:first_low]].max(1)[:, 2] > bar.HEIGHT).all())
-        self.assertTrue((vertices[faces[first_low:]][:, :, 2] <= bar.HEIGHT + 1e-6).all())
+        # Its lights are a 1 m straight's but the panel's, which no stub has.
+        self.assertEqual([one['part'] for one in bar.lit('flap', 'neon')], ['light strip under the top', "light in the top's edge"])
+        self.assertEqual(bar.lit('flap', 'neon')[1]['box'][1][2], round(bar.HEIGHT + 0.005, 3))
 
     def test_the_published_set_states_what_the_builder_gives(self):
         """Its boxes are copies of the builder's: a measure changed here leaves the set lighting the model that was."""
