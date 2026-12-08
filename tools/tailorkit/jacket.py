@@ -351,6 +351,7 @@ def made(base_mesh, body_pack, body, outfit=None, open_front=False):
     marks = marks_of(vertices, frames, arms)
     marks['lining'] = np.zeros(len(vertices), bool)
     marks['edge'] = np.full(len(vertices), np.inf)
+    marks['open'] = bool(open_front)
     if open_front:
         marks['edge'] = scipy.spatial.cKDTree(vertices[_front_rim(vertices, faces, torso)]).query(vertices)[0]
     vertices = puffed(vertices, faces, marks)
@@ -379,7 +380,7 @@ def paint(points, normals, marks, wear=0.5, opened=None):
     height -= 0.0006 * (1 - _smooth(0.0, 0.004, seam))
     torso = marks['torso']
     front = (points[:, 1] > torso[1]) & (arm < 0.5)
-    if (marks['edge'] < FAR).any():  # worn open: half a zip down each front's edge (zipped, it reads `FAR` everywhere)
+    if marks['open']:  # worn open: half a zip down each front's edge
         across = marks['edge']
     else:
         across = np.abs(points[:, 0] - torso[0])
