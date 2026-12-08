@@ -123,9 +123,13 @@ def command_game(args):
     crunch = _crunch()
     for name in args.model or list(models):
         model = models[name]; source, maps = _generated(args.root, model)
-        # A model that shows another's pictures (`skin`) is held to it here: pictures that differ would ship as the other's.
-        require('skin' not in model or convert.same_pictures(maps, _generated(args.root, models[model['skin']])[1]),
-                f'{name} shows the pictures of {model.get("skin")} (skin) and its own differ from them: take the key out, or build both from one picture')
+        # A model that shows another's pictures (`skin`) is held to it here, and so is one whose pictures others show:
+        # pictures that differ would ship as the other's, whichever of the two is converted (review, 2026-12-08).
+        for partner in [model['skin']] if 'skin' in model else [one for one, said in models.items() if said.get('skin') == name]:
+            theirs = _generated(args.root, models[partner])[1]; built = all(path.is_file() for path in theirs.values())
+            require(built or 'skin' not in model, f'{name} shows the pictures of {partner} (skin), which is not built under {args.root}: build it first')
+            require(not built or convert.same_pictures(maps, theirs), f'{name} and {partner} show one set of pictures (skin) and their own differ: '
+                    'build both from one picture and convert both, or take the key out')
         with fresh(output / name) as folder:  # a model that fails leaves nothing in the way of the next attempt
             report = convert.placeable(name, source / 'model.glb', maps, folder / 'source', crunch, height=model['height'],
                                        colour=model.get('colour', 1024), sign_tilt=model.get('signTilt'), lit=model.get('lit'), halo=model.get('halo'),

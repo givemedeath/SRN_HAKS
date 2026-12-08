@@ -67,7 +67,8 @@ def _named(resources, model, find):
         for stem in re.findall(r'(?im)^\s*texture\d\s+(\S+)', material.read_text(encoding='cp1252')):
             if stem.lower() != 'null' and not (Path(resources) / f'{stem}.dds').is_file():
                 found = sorted(find(stem))
-                require(found, f'{material.name} names {stem}, and no picture of that name was found')
+                require(found, f'{material.name} names {stem}, and no picture of that name was found: a model that shows another\'s pictures (skin) '
+                        'is checked from a folder or a pack that holds the other too')
                 shutil.copyfile(found[0], Path(resources) / found[0].name)
 
 

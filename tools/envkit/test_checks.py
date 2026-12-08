@@ -85,6 +85,33 @@ class CheckTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'taken again in'):
             checks.group('game', base, base, 'sbday1', base / 'none.json', base, 'ek_x', next(iter(checks.FILL)))
 
+    def test_models_that_show_one_set_of_pictures_are_held_to_it_whichever_is_converted(self):
+        """The bar (review, 2026-12-08): the 1 m straight built and converted again alone left five pieces showing a picture not theirs."""
+        import contextlib, io, tempfile
+        from argparse import Namespace
+        from pathlib import Path
+        from . import __main__ as command, convert, local
+        models = {'ek_a': {'source': 'bar/a', 'height': 1.1}, 'ek_b': {'source': 'bar/b', 'height': 1.1, 'skin': 'ek_a'}}
+        with tempfile.TemporaryDirectory() as folder, mock.patch.object(convert, 'load_models', return_value=models), mock.patch.object(command, '_crunch', return_value=None), \
+                mock.patch.object(convert, 'placeable', return_value={'blankPanels': []}), mock.patch.object(convert, 'compile_placeable', return_value=[]):
+            def paint(name, shade):
+                (Path(folder) / 'bar' / name).mkdir(parents=True, exist_ok=True)
+                for key in local.MAPS:
+                    (Path(folder) / 'bar' / name / f'texture_0_{key}.png').write_bytes(bytes([shade]))
+            def run(name, out):
+                with contextlib.redirect_stdout(io.StringIO()):
+                    command.command_game(Namespace(models='set.json', root=folder, output=str(Path(folder) / out), model=[name]))
+            paint('b', 1)
+            with self.assertRaisesRegex(ValueError, 'ek_b shows the pictures of ek_a .skin., which is not built'):
+                run('ek_b', 'one')
+            paint('a', 1); run('ek_b', 'two'); run('ek_a', 'two')
+            paint('a', 2)  # the one that holds the pictures, built again with another paint
+            for name in ('ek_a', 'ek_b'):
+                with self.assertRaisesRegex(ValueError, 'show one set of pictures .skin. and their own differ'):
+                    run(name, 'three')
+            paint('b', 2); run('ek_a', 'four'); run('ek_b', 'four')
+            (Path(folder) / 'bar' / 'b' / 'texture_0_normal.png').unlink(); run('ek_a', 'five')  # one not built yet is held to it when it is converted
+
     def test_a_slab_left_a_block_is_noted_until_its_set_says_which_it_is(self):
         """The Talismonger ritual circle (2026-12-04) was packed as a block: `envkit game` says so beside its report."""
         import contextlib, io, json, tempfile

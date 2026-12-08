@@ -384,8 +384,11 @@ class WithdrawTests(unittest.TestCase):
                 (pack / name).write_bytes(b'old')
             for name in ('ek_b.dds', 'ek_b_i.dds'):  # what a conversion with a skin writes
                 (built / name).write_bytes(b'new')
-            self.assertEqual(additions._unlit(pack, 'ek_b', built, {'ek_a': {}, 'ek_b': {'skin': 'ek_a'}}), ['ek_b_n.dds', 'ek_b_s.dds', 'ek_b_r.dds'])
-            self.assertEqual(sorted(path.name for path in pack.iterdir()), ['ek_a_n.dds', 'ek_b.dds', 'ek_b_i.dds', 'ek_b_s.mdl'])  # another model's files stay
+            (pack / 'ek_b_n.mtr').write_bytes(b'old')  # no file of a conversion: a material of that name is another model's
+            self.assertEqual(additions._unlit(pack, 'ek_b', built, {'ek_a': {}, 'ek_b': {}}), [])  # a model with maps of its own, whatever its conversion holds
+            self.assertEqual(additions._unlit(pack, 'ek_b', built, {'ek_a': {}, 'ek_b': {'skin': 'ek_a'}}), ['ek_b_n.dds', 'ek_b_r.dds'])
+            # Another model's files stay: `ek_b_s` is a model of another set here (review, 2026-12-08), and its picture went with ek_b's shine.
+            self.assertEqual(sorted(path.name for path in pack.iterdir()), ['ek_a_n.dds', 'ek_b.dds', 'ek_b_i.dds', 'ek_b_n.mtr', 'ek_b_s.dds', 'ek_b_s.mdl'])
             self.assertFalse(additions._skinned(pack, 'ek_a'))
             for name in ('ek_a.dds', 'ek_a_s.dds', 'ek_a_r.dds'):
                 (pack / name).write_bytes(b'')

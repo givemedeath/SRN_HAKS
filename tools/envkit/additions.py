@@ -51,9 +51,13 @@ def _unlit(pack, name, built, models):
     when the model is built again without its fence, and its glass's when it is built again without glass, and its
     embers' without them, and its relief, shine and roughness maps when it is built again to show another model's
     (`skin`). Only the three names of the lights standard, the wire's, the glass's and the embers' pictures and those
-    three maps are looked at, and never one that is a model of the set in its own right."""
-    gone = [path for stem in (f'{name}_i', f'{name}_o', f'{name}_h', f'{name}_w', f'{name}_g', f'{name}_e', f'{name}_n', f'{name}_s', f'{name}_r') if stem not in models for path in sorted(Path(pack).glob(stem + '.*'))
-            if path.suffix in ('.mtr', '.dds', '.txi') and not (Path(built) / path.name).is_file()]
+    three maps are looked at, and never one that is a model of the set in its own right. The three maps are looked at
+    for a model with a skin alone, as pictures alone, and never where the pack holds a model of that name: `ek_x_s`
+    is as likely another set's model as the shine of `ek_x` (review, 2026-12-08)."""
+    pack = Path(pack); lights = (f'{name}_i', f'{name}_o', f'{name}_h', f'{name}_w', f'{name}_g', f'{name}_e')
+    maps = tuple(stem for stem in (f'{name}_n', f'{name}_s', f'{name}_r') if not (pack / f'{stem}.mdl').is_file()) if 'skin' in models.get(name, {}) else ()
+    gone = [path for stem in lights + maps if stem not in models for path in sorted(pack.glob(stem + '.*'))
+            if path.suffix in (('.mtr', '.dds', '.txi') if stem in lights else ('.dds',)) and not (Path(built) / path.name).is_file()]
     for path in gone:
         path.unlink()
     return [path.name for path in gone]

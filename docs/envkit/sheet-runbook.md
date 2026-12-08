@@ -241,8 +241,9 @@ A style's counter pieces are painted from one picture and its back bars from ano
 (`s1`, `bb1`) ships its colour, relief, shine and roughness maps; the others state `"skin": "<that model>"` and their
 materials name its maps (32 full sets were 38 of the pieces' 56 MB, 2026-12-08). A piece with a skin still ships a
 material and a lights-out material of its own name, its own glow map, which is of its own lit parts, and a 16-pixel
-picture of its own name for the game to find its material by. `envkit game` refuses a skin whose generated pictures
-differ from its own, byte for byte, and the set refuses one on a model whose pictures are retouched.
+picture of its own name for the game to find its material by. `envkit game` refuses to convert either of two such models while their generated
+pictures differ, byte for byte, so after a change of paint build and convert the whole style again; the set refuses a
+skin on a model whose pictures are retouched.
 `test_bar` holds the published set to the builder's own heights and boxes, so after a change to `bar.py` copy the
 new boxes into the set, build and convert the pieces again and register them (`envkit placeables`). Its maps never repeat (the
 game does not tile a texture), so a piece's faces are cut a module at a time. A texel glows by the one place it is
