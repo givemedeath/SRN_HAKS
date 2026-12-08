@@ -2088,6 +2088,10 @@ def run(output, body_pack, body_textures, number, xatlas, *, body='pmh0', game=N
         part['ao'] = occlusion(part['v'], normals_by_role(part['v'], part['f'], part['role'], GROUPS), scene, wanted=np.isin(np.arange(len(part['v'])), part['f'][seen]))
     belt_ao = occlusion(belt_v, utility.normals_of(belt_v, belt_f, belt_roles), scene)
     apron_ao = occlusion(apron_v, bib.normals_of(apron_v, apron_f, apron_roles), scene)
+    # worn alone the apron lies in no shade of the utility belt: it left a dark band under the waistband (2026-12-08)
+    bare = joined([(part['v'], part['f']) for part in parts.values()] + [(apron_v, apron_f)]
+                  + [tuple(np.asarray(a) for a in skin[t][:2]) for t in ('neck', 'forel', 'forer', 'handl', 'handr') if t not in parts])
+    apron_alone_ao = occlusion(apron_v, bib.normals_of(apron_v, apron_f, apron_roles), bare)
     laid = {token: laid_part(xatlas, token, part, marks, own, bones, wear, leg_at) for token, part in parts.items()}
     names = {token: write_part(ascii_dir, written, body, token, number, laid[token], bones) for token in laid}
     # the apron and the utility belt together on the belt slot (the apron a skin), the neck slot left to the cap
@@ -2098,7 +2102,8 @@ def run(output, body_pack, body_textures, number, xatlas, *, body='pmh0', game=N
     variants = {}
     for variant, offset, worn_belt, how in (('dirty apron', bib.DIRTY, belt, {'dirt': 1.0}), ('apron', bib.PLAIN, None, {'dirt': bib.WORKED}),
                                             ('splash apron', bib.COATED, None, {'coated': True})):
-        variant_name, variant_triangles = bib.write_belt(xatlas, ascii_dir, written, body, number + offset, apron, worn_belt, bones, wear, apron_ao,
+        variant_name, variant_triangles = bib.write_belt(xatlas, ascii_dir, written, body, number + offset, apron, worn_belt, bones, wear,
+                                                         apron_ao if worn_belt is not None else apron_alone_ao,
                                                          belt_ao if worn_belt is not None else None, **how)
         variants[variant] = {'slot': 'belt', 'number': number + offset, 'model': variant_name, 'triangles': variant_triangles}
     names['neck'], cap_triangles, cap_failures = cap.write(xatlas, ascii_dir, written, body, number, headgear.envelope(body), bones, own('neck'), wear)
