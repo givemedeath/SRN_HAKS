@@ -310,7 +310,7 @@ def maps(style='club', seed=0):
     rows_at, rows, v = band('lip'); shine = (1 - 0.35 * np.abs(v - 0.35) * 2)[..., None]; top_at = BANDS['top'][0] + INSET + 2
     colour[rows_at] = np.array(look['topColour']) * shine * (1 + 0.06 * grain(rows, 1.5, 120))[..., None]
     if look['top'] == 'gloss' and strip is not None:  # the glass's edge carries the light
-        colour[rows_at] = colour[rows_at] + strip * (0.5 * np.exp(-((v - 0.5) / 0.12) ** 2))[..., None]
+        colour[rows_at] = colour[rows_at] + strip * (0.95 * np.exp(-((v - 0.5) / 0.16) ** 2))[..., None]  # bright enough for its lit box to tell (`lit`): at half this the back bar's lit nothing
     metal[rows_at] = float(metal[top_at:top_at + 1].mean()); rough[rows_at] = float(rough[top_at:top_at + 1].mean())
     rows_at, rows, v = band('strip')
     if strip is not None:  # a tube of light between the posts, in a dark channel
@@ -336,7 +336,7 @@ def lit(piece, style):
     if look['panel'] == 'neon':
         boxes.append({'part': 'lines of light in the panels', 'box': span(PLINTH + 0.02, HEIGHT - TOP - STRIP - 0.01), 'saturation': 0.5, 'value': 0.55})
     if look['top'] == 'gloss':
-        boxes.append({'part': "light in the top's edge", 'box': span(HEIGHT - TOP + 0.005, HEIGHT + 0.005), 'saturation': 0.5, 'value': 0.55})
+        boxes.append({'part': "light in the top's edge", 'box': span(HEIGHT - TOP - 0.002, HEIGHT + 0.005), 'saturation': 0.5, 'value': 0.55})  # the whole of the edge's face: a box that cut it lit nothing on the back bar
     return boxes
 
 
@@ -506,7 +506,10 @@ def shelf_lit(piece, style):
     if look['panel'] == 'neon':
         boxes.append({'part': 'lines of light in the panels', 'box': span(0.0, front + 0.01, PLINTH + 0.02, HEIGHT - TOP - STRIP - 0.01), 'saturation': 0.5, 'value': 0.55})
     if look['top'] == 'gloss':
-        boxes.append({'part': "light in the top's edge", 'box': span(front - 0.04, front + 0.01, HEIGHT - TOP + 0.005, HEIGHT + 0.002), 'saturation': 0.5, 'value': 0.55})
+        # Every edge of the top's material, the shelves' and the cornice's with the worktop's: they are painted from the same
+        # rows, and a texel glows by the one place it is read at (`glow.position_map`), so a box about the worktop's edge
+        # alone lit nothing. The bottles stand behind the shelves' edges, out of the box.
+        boxes.append({'part': "light in the edges of the top and the shelves", 'box': span(back + SHELF_UPPER - 0.005, front + 0.01, HEIGHT - TOP - 0.002, SHELF_HEIGHT + 0.005), 'saturation': 0.5, 'value': 0.55})
     return boxes
 
 

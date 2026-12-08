@@ -103,7 +103,12 @@ class BarTest(unittest.TestCase):
         self.assertEqual(bar.shelf_lit('backbar2', 'scrap'), [])
         box, *counters = bar.shelf_lit('backbar2', 'neon')  # the back alone, of what is behind the bottles: a bottle before it does not glow
         self.assertLess(box['box'][1][1], -bar.SHELF_DEPTH / 2 + 0.05)
-        self.assertEqual([one['part'] for one in counters], [one['part'] for one in bar.lit('straight2', 'neon')])  # its lower half is lit as the counter is
+        # Its lower half is lit as the counter is, but for the top's edge: the shelves and the cornice are painted from the
+        # same rows, and a texel glows by the one place it is read at, so one box takes in every edge of that material.
+        self.assertEqual([one['part'] for one in counters[:2]], [one['part'] for one in bar.lit('straight2', 'neon')[:2]])
+        edges = counters[2]['box']; self.assertEqual(counters[2]['part'], 'light in the edges of the top and the shelves')
+        self.assertLess(edges[0][2], bar.HEIGHT - bar.TOP); self.assertGreater(edges[1][2], bar.SHELF_HEIGHT)
+        self.assertGreater(edges[0][1], -bar.SHELF_DEPTH / 2 + 0.05)  # clear of the lit back, and of the bottles before it
         # Its lower half is the counter: the same section to the front, and the counter's own paint, row for row.
         vertices = bar.shelf_mesh('backbar1')[0]; front = vertices[:, 1].max()
         for reach, z in ((bar.REACH, bar.HEIGHT), (bar.BODY, bar.PLINTH), (bar.FOOT, 0.0)):
