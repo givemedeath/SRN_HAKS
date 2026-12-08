@@ -229,6 +229,13 @@ def command_local(args):
     require(not missed, f'{len(missed)} of {len(jobs)} props were not made: ' + ', '.join(missed))
 
 
+def command_bar(args):
+    from . import bar
+    for piece in args.piece or bar.PIECES:
+        record = bar.build(Path(args.output) / f'{args.style}-{piece.lower()}-s{args.seed}', piece, args.style, args.seed)
+        print(json.dumps({key: record[key] for key in ('piece', 'style', 'seed', 'box', 'joints', 'triangles', 'lit')}), flush=True)
+
+
 def command_built(args):
     from . import built
     props = json.loads(Path(args.set).read_text(encoding='utf-8'))['props']
@@ -546,6 +553,12 @@ def main(argv=None):
     sub.add_argument('--piece', choices=['straight', 'merge', 'crane'], default='straight',
                      help="a straight 10 m piece, a 30 m merge of the next row's track into this one, or 10 m of a gantry crane's runway rail")
     sub.set_defaults(run=command_track)
+    sub = commands.add_parser('bar', help='pieces of a modular bar counter, built to one cross-section, as model folders a game set reads')
+    sub.add_argument('--output', required=True, help="a folder under the set's output root: each piece gets <style>-<piece>-s<seed> in it")
+    sub.add_argument('--style', choices=['club', 'dive', 'lounge'], default='club', help="the counter's materials")
+    sub.add_argument('--piece', action='append', default=[], choices=['straight1', 'straight2', 'straight3', 'cornerOut', 'cornerIn', 'end'], help='limit to these pieces (repeatable)')
+    sub.add_argument('--seed', type=int, default=0, help='the seed of its maps')
+    sub.set_defaults(run=command_bar)
     sub = commands.add_parser('local', help="a sheet's props made on the shared ComfyUI instead of through Meshy, one after another")
     sub.add_argument('--set', required=True, help='the sheet set: a prop it states the same as another is refused'); sub.add_argument('--references', required=True, help='folder holding one reference picture of each prop')
     sub.add_argument('--bindings', required=True, help='local JSON with absolute comfyInput and comfyOutput'); sub.add_argument('--output', required=True, help='folder that takes one fresh folder per prop, <prefix><name>-<attempt>')
