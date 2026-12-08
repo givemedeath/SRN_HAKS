@@ -40,8 +40,10 @@ single-shot clip and the 3-round sound on full auto, because no pistol full-auto
   Dwarf male 2.4 to 4.4, Troll male 6.2 to 11.2. How it reads in the client is a person's call.
 * **Effect gun (`srn_weapon`):** only the Colt L36 part `wbwsl_b_051`, which SR's pistols use, gets the 15 matching
   `fire_pstt` clips with 10 `detonate`s each (`refreshed_gun`, compiled with `nwnmdlcomp`; the old binary round-trips
-  to identical text). The other pistol effect guns (`wbwsl_b_052`, `b_065`, `b_076`, `b_077`) are unchanged and have
-  no `fire_pstt` yet: run `refreshed_gun(text, 'fire_pst')` on each when one is needed.
+  to identical text). The other pistol effect guns (`wbwsl_b_052`, `b_065`, `b_076`, `b_077`) were left unchanged in 1.11.0
+  and got `fire_pstt` on 2026-12-07 with `refreshed_gun(text, 'fire_pst')`
+  (weapon parts only, no body or contract change; see
+  [firearm-fx-pilot.md](../items/firearm-fx-pilot.md#pistol-full-auto-contract-1110-2026-12-04)).
 * **Sound (`srn_sound`):** `fire_hvp_b10`, the heavy-pistol shot at `fire_pstt`'s ten round times, built by
   `burst_sounds.py` like the other bursts (1.74 s, 22,050 Hz, 8-bit, mono). Every other WAV is unchanged.
 * **Armorkit seam contract** re-measured on 1.11.0 (version 9), at the user's request
