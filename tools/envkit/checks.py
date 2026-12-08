@@ -56,7 +56,20 @@ def stage(built, model, resources):
     for path in (built / 'source').iterdir():
         if path.suffix in MAPS:
             shutil.copyfile(path, resources / path.name)
+    _named(resources, model, lambda stem: built.parent.glob(f'*/source/{stem}.dds'))
     return json.loads((built / 'report.json').read_text(encoding='utf-8'))['size']
+
+
+def _named(resources, model, find):
+    """Copy into a fixture's resources the pictures a model's materials name that are another model's (a game set's
+    `skin`): `find(stem)` gives the files of that name. Without them the model is drawn in its 16-pixel stand-in."""
+    for material in sorted(Path(resources).glob(model + '*.mtr')):
+        for stem in re.findall(r'(?im)^\s*texture\d\s+(\S+)', material.read_text(encoding='cp1252')):
+            if stem.lower() != 'null' and not (Path(resources) / f'{stem}.dds').is_file():
+                found = sorted(find(stem))
+                require(found, f'{material.name} names {stem}, and no picture of that name was found: a model that shows another\'s pictures (skin) '
+                        'is checked from a folder or a pack that holds the other too')
+                shutil.copyfile(found[0], Path(resources) / found[0].name)
 
 
 def from_pack(pack, model, resources):
@@ -66,6 +79,7 @@ def from_pack(pack, model, resources):
     Path(resources).mkdir(parents=True, exist_ok=True)
     for path in found:
         shutil.copyfile(path, Path(resources) / path.name)
+    _named(resources, model, lambda stem: Path(pack).glob(stem + '.dds'))
 
 
 def row_of_props(models, sizes, wanted, *, x=12.0, y=40.0):

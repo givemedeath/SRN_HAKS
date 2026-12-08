@@ -85,6 +85,33 @@ class CheckTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'taken again in'):
             checks.group('game', base, base, 'sbday1', base / 'none.json', base, 'ek_x', next(iter(checks.FILL)))
 
+    def test_models_that_show_one_set_of_pictures_are_held_to_it_whichever_is_converted(self):
+        """The bar (review, 2026-12-08): the 1 m straight built and converted again alone left five pieces showing a picture not theirs."""
+        import contextlib, io, tempfile
+        from argparse import Namespace
+        from pathlib import Path
+        from . import __main__ as command, convert, local
+        models = {'ek_a': {'source': 'bar/a', 'height': 1.1}, 'ek_b': {'source': 'bar/b', 'height': 1.1, 'skin': 'ek_a'}}
+        with tempfile.TemporaryDirectory() as folder, mock.patch.object(convert, 'load_models', return_value=models), mock.patch.object(command, '_crunch', return_value=None), \
+                mock.patch.object(convert, 'placeable', return_value={'blankPanels': []}), mock.patch.object(convert, 'compile_placeable', return_value=[]):
+            def paint(name, shade):
+                (Path(folder) / 'bar' / name).mkdir(parents=True, exist_ok=True)
+                for key in local.MAPS:
+                    (Path(folder) / 'bar' / name / f'texture_0_{key}.png').write_bytes(bytes([shade]))
+            def run(name, out):
+                with contextlib.redirect_stdout(io.StringIO()):
+                    command.command_game(Namespace(models='set.json', root=folder, output=str(Path(folder) / out), model=[name]))
+            paint('b', 1)
+            with self.assertRaisesRegex(ValueError, 'ek_b shows the pictures of ek_a .skin., which is not built'):
+                run('ek_b', 'one')
+            paint('a', 1); run('ek_b', 'two'); run('ek_a', 'two')
+            paint('a', 2)  # the one that holds the pictures, built again with another paint
+            for name in ('ek_a', 'ek_b'):
+                with self.assertRaisesRegex(ValueError, 'show one set of pictures .skin. and their own differ'):
+                    run(name, 'three')
+            paint('b', 2); run('ek_a', 'four'); run('ek_b', 'four')
+            (Path(folder) / 'bar' / 'b' / 'texture_0_normal.png').unlink(); run('ek_a', 'five')  # one not built yet is held to it when it is converted
+
     def test_a_slab_left_a_block_is_noted_until_its_set_says_which_it_is(self):
         """The Talismonger ritual circle (2026-12-04) was packed as a block: `envkit game` says so beside its report."""
         import contextlib, io, json, tempfile
@@ -313,6 +340,25 @@ class CheckTests(unittest.TestCase):
         self.assertEqual(walk[0][1]['Appearance']['value'], 58)  # nothing else of a door is changed
         with self.assertRaisesRegex(ValueError, 'two at least'):
             checks.chained(walk[:1])
+
+    def test_a_model_is_staged_with_the_pictures_of_the_model_it_shows(self):
+        """A bar piece with a `skin` (2026-12-08) has a material naming another piece's maps: alone it is drawn in its 16-pixel stand-in."""
+        import json, tempfile
+        from pathlib import Path
+        with tempfile.TemporaryDirectory() as scratch:
+            built, pack = Path(scratch) / 'built', Path(scratch) / 'pack'; pack.mkdir()
+            material = '\n'.join(['renderhint NormalAndSpecMapped', '', 'texture0 ek_a', 'texture1 ek_a_n', 'texture2 ek_a_s', 'texture3 ek_a_r', 'texture4 null', 'texture5 ek_b_i', ''])
+            for name, files in (('ek_a', ('ek_a.dds', 'ek_a_n.dds', 'ek_a_s.dds', 'ek_a_r.dds')), ('ek_b', ('ek_b.dds', 'ek_b_i.dds', 'ek_b.mtr'))):
+                (built / name / 'source').mkdir(parents=True); (built / name / 'compiled').mkdir()
+                for file in (built / name / 'compiled' / f'{name}.mdl', pack / f'{name}.mdl', *((folder / one) for one in files for folder in (built / name / 'source', pack))):
+                    file.write_text(material if file.suffix == '.mtr' else file.name, encoding='cp1252')
+                (built / name / 'report.json').write_text(json.dumps({'size': [1, 1, 1]}), encoding='utf-8')
+            wanted = ['ek_a.dds', 'ek_a_n.dds', 'ek_a_r.dds', 'ek_a_s.dds', 'ek_b.dds', 'ek_b.mdl', 'ek_b.mtr', 'ek_b_i.dds']
+            checks.stage(built, 'ek_b', Path(scratch) / 'one'); self.assertEqual(sorted(path.name for path in (Path(scratch) / 'one').iterdir()), wanted)
+            checks.from_pack(pack, 'ek_b', Path(scratch) / 'two'); self.assertEqual(sorted(path.name for path in (Path(scratch) / 'two').iterdir()), wanted)
+            (pack / 'ek_a_n.dds').unlink()
+            with self.assertRaisesRegex(ValueError, 'ek_b.mtr names ek_a_n'):
+                checks.from_pack(pack, 'ek_b', Path(scratch) / 'three')
 
     def test_the_watch_logs_where_the_player_is_and_the_stages_are_read_back(self):
         script = checks.watch_script(3, 270.0, 20, 8.0)

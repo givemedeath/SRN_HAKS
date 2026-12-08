@@ -1754,6 +1754,21 @@ the Happenstance sofa, club chair, booth bench and corner booth. Nine stay on ro
 Ares Depot gear crate and wall sign, the Ghost Riders scrap planning table and stash cases, the Saeder-Krupp crate
 set and wall sign, the Shiawase Barrens station sign, and the Stuffer Shack camera and sandwich board.
 
+## Envkit bar counters (procedural) (`srn_envprop`, `srn_2da`; 2026-12-08)
+
+Thirty-two modular bar pieces join `srn_envprop`, each with a row appended to `srn_2da/placeables.2da` (23020-23051,
+labelled `[envkit]Bar Counter, <Style>, ...` and `[envkit]Back Bar, <Style>, ...`). They are original work, built and
+painted in code by `tools/envkit/bar.py` (`envkit bar`, seed 0): no generated model, reference picture or third-party
+texture goes into them. Four styles (operator, 2026-12-07: "Club (sheet 61), Neon cyberpunk, Scrap / gang bar,
+Corporate lounge") share one cross-section, and each has eight pieces: straights of 1, 2 and 3 m, an outside and an
+inside corner, a rounded end, and back bars of 1 and 2 m (`ek_bar_<c|n|s|l>_<s1|s2|s3|cout|cin|end|bb1|bb2>`). The
+club style follows the Happenstance nightclub concept sheet (61): steel top, dark framed panels and red light under
+the top; its generated straight, corner, end and back bar were never published and are not made. No existing row
+changes. Each piece is a compiled model, a collision file, a material file and a blueprint named as its model,
+offered through `srn_placeable`'s `placeablepalstd.itp`; the lit styles carry a glow map and no placeable light. A
+style's counters are one picture and its back bars another, so the maps (colour 1024) ship once for each, with the
+1 m straight and the 1 m back bar, and the other pieces' materials name them.
+
 ## Envkit props moved to their own pack (`srn_envprop`, `srn_placeable`; 2026-11-24)
 
 With the Happenstance props `srn_placeable` came to 2,103 MB, and a hak is not built past 2 GiB: the packer

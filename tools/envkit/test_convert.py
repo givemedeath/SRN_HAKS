@@ -478,6 +478,63 @@ class ConvertTests(unittest.TestCase):
         given({'source': 'meshy/x', 'height': 2.0, 'placeable': placed}); convert.load_models(path)  # a prop with nothing lit has nothing to say
         given({**lamp, 'tiles': {'ground': 'pavement', 'group': 'G', 'label': 'G', 'sets': {'dgt04': 'Concrete'}}}); convert.load_models(path)  # nor a building, lit by its tile
 
+    def test_a_model_left_as_built_says_so_where_its_boxes_were_measured(self):
+        """A bar's quarter round (2026-12-07): squared, it is turned 45 degrees and its boxes hold another part of it."""
+        built = {'source': 'bar/x', 'height': 1.1, 'square': False}; lit = {'lit': [{'box': [[0, 0, 1], [1, 1, 1.1]]}]}
+        path = self.root / 'set.json'; given = lambda model: path.write_text(json.dumps({'models': {'ek_x': model}}), encoding='utf-8')
+        given(built); self.assertIs(convert.load_models(path)['ek_x']['square'], False)
+        given({**built, 'square': True})
+        with self.assertRaisesRegex(ValueError, 'square is false'):
+            convert.load_models(path)
+        given({**built, **lit, 'measuredAt': {'height': 1.1, 'square': False}}); convert.load_models(path)
+        for stated in (1.1, {'height': 1.1}, {'height': 1.1, 'square': True}):  # measured on the model squared, or not said
+            given({**built, **lit, 'measuredAt': stated})
+            with self.assertRaisesRegex(ValueError, 'measured with the model at'):
+                convert.load_models(path)
+        given({'source': 'bar/x', 'height': 1.1, **lit, 'measuredAt': {'height': 1.1, 'square': False}})  # and a squared model's were not measured so
+        with self.assertRaisesRegex(ValueError, 'measured with the model at'):
+            convert.load_models(path)
+        self.assertIn('square', convert.PLACING); self.assertIn('square', convert.RETOUCHING)
+
+    def test_a_model_shows_the_pictures_of_another_of_its_set(self):
+        """The built bar (2026-12-08): 32 pieces shipped 8 pictures 32 times, 38 MB of copies."""
+        from PIL import Image
+        one = {'source': 'bar/a', 'height': 1.1}; path = self.root / 'set.json'
+        given = lambda models: path.write_text(json.dumps({'models': models}), encoding='utf-8')
+        given({'ek_a': one, 'ek_b': {**one, 'skin': 'ek_a'}}); self.assertEqual(convert.load_models(path)['ek_b']['skin'], 'ek_a')
+        for models in ({'ek_a': one, 'ek_b': {**one, 'skin': 'ek_c'}}, {'ek_b': {**one, 'skin': 'ek_b'}}, {'ek_a': one, 'ek_b': {**one, 'skin': 'ek_a'}, 'ek_c': {**one, 'skin': 'ek_b'}}):
+            given(models)  # no model of the set, itself, and one that shows another's
+            with self.assertRaisesRegex(ValueError, 'skin names another model of the set'):
+                convert.load_models(path)
+        given({'ek_a': {**one, 'colour': 2048}, 'ek_b': {**one, 'skin': 'ek_a'}})
+        with self.assertRaisesRegex(ValueError, 'state the same colour'):
+            convert.load_models(path)
+        for models in ({'ek_a': {**one, 'tone': [0.9, 0.9, 0.9]}, 'ek_b': {**one, 'skin': 'ek_a'}}, {'ek_a': one, 'ek_b': {**one, 'skin': 'ek_a', 'tone': [0.9, 0.9, 0.9]}}):
+            given(models)
+            with self.assertRaisesRegex(ValueError, 'neither has its pictures retouched'):
+                convert.load_models(path)
+        self.assertNotEqual(convert.stated(one), convert.stated({**one, 'skin': 'ek_a'}))  # a model converted before it was given one is converted again
+        self.assertNotIn('skin', convert.RETOUCHING)  # nothing of its shape
+        maps = {}
+        for folder, shade in (('a', 10), ('b', 10), ('c', 11)):
+            (self.root / folder).mkdir(); maps[folder] = {key: self.root / folder / f'{key}.png' for key in ('base_color', 'normal')}
+            for file in maps[folder].values():
+                Image.new('RGB', (4, 4), (shade, 0, 0)).save(file)
+        self.assertTrue(convert.same_pictures(maps['a'], maps['b'])); self.assertFalse(convert.same_pictures(maps['a'], maps['c']))
+        made = {'illumination': Image.new('RGB', (8, 8)), 'card': None}; out = self.root / 'out'
+        from unittest import mock
+        with mock.patch.object(convert, 'textures', side_effect=AssertionError('its own maps are not written')), \
+                mock.patch.object(convert, '_compress', side_effect=lambda image, file, kind, size, *more, **said: (file.write_bytes(b'%d' % size), file)[1]):
+            files = convert.skin('ek_b', {}, out, None, made, shared='ek_a')
+            self.assertEqual(sorted(file.name for file in files), ['ek_b.dds', 'ek_b_i.dds', 'ek_b_o.dds'])
+            self.assertEqual((out / 'ek_b.dds').read_bytes(), b'16')  # a stand-in of its own name, as a lights-out material has
+            for name, glow in (('ek_b', 'ek_b_i'), ('ek_b_o', 'null')):
+                words = dict(line.split() for line in (out / f'{name}.mtr').read_text(encoding='cp1252').splitlines()[2:])
+                self.assertEqual(words, {'texture0': 'ek_a', 'texture1': 'ek_a_n', 'texture2': 'ek_a_s', 'texture3': 'ek_a_r', 'texture4': 'null', 'texture5': glow})
+            self.assertEqual(convert.lights('ek_b', out), {'lit': 'ek_b', 'out': 'ek_b_o', 'glow': 'ek_b_i'})  # what a script swaps is its own, as before
+            with self.assertRaisesRegex(ValueError, 'none retouched'):
+                convert.skin('ek_b', {}, out, None, {**made, 'colour': Image.new('RGB', (8, 8))}, shared='ek_a')
+
     def test_a_face_seen_from_behind_is_turned_round(self):
         """The rail yard (2026-11-13): faces wound inward were holes onto whatever stood behind them."""
         corners = np.array([[x, y, z] for x in (0, 1) for y in (0, 1) for z in (0, 1)], float)
@@ -1230,6 +1287,39 @@ class WalkUnderTests(unittest.TestCase):
             faces += [[first + a, first + b, first + c] for a, b, c in ((0, 2, 1), (0, 3, 2), (4, 5, 6), (4, 6, 7), (0, 1, 5), (0, 5, 4), (1, 2, 6), (1, 6, 5),
                                                                      (2, 3, 7), (2, 7, 6), (3, 0, 4), (3, 4, 7))]
         return np.array(points, float), np.array(faces)
+
+    def test_a_set_states_where_a_model_that_bends_blocks_the_ground(self):
+        """A bar's quarter round (review, 2026-12-08): one block on its footprint shut the floor inside its curve."""
+        wedge = [[0, 0], [1, 0], [1, 1], [0.5, 0.5], [0, 1]]; corners = convert.hull(wedge)
+        self.assertEqual(corners.tolist(), [[0, 0], [1, 0], [1, 1], [0, 1]])  # counter-clockwise, the point inside it dropped
+        ell = [[[0, 0], [3, 0], [3, 1], [0, 1]], [[0, 1], [1, 1], [1, 3], [0, 3]]]; polygons = [convert.hull(one) for one in ell]
+        points = np.array([[0.5, 0.5, 0], [2.5, 0.5, 0], [0.5, 2.5, 0], [2.5, 2.5, 0], [1.02, 2.0, 0]])
+        self.assertEqual(convert.outside(points, polygons).tolist(), [[2.5, 2.5], [1.02, 2.0]]); self.assertEqual(convert.outside(points, polygons, 0.03).tolist(), [[2.5, 2.5]])
+        vertices = np.array([[0, 0, 0], [3, 0, 0], [3, 1, 0], [0, 3, 0], [1, 3, 2.0]], float)
+        stated = convert.walk_text('ek_x', vertices, stated=polygons); one = convert.walk_text('ek_x', vertices)
+        self.assertIn('  verts 16\n', stated); self.assertIn('  faces 20\n', stated); self.assertEqual(stated.count('node trimesh'), 1)  # a block each, as tall as the model
+        self.assertNotEqual(stated, one); self.assertIn('    1.00000 3.00000 2.00000\n', stated)
+        import tempfile
+        placed = {'source': 'bar/x', 'height': 1.1, 'placeable': {'label': 'Bar', 'sound': 28}}; path = Path(tempfile.mkdtemp()) / 'set.json'
+        given = lambda model: path.write_text(json.dumps({'models': {'ek_x': model}}), encoding='utf-8')
+        given({**placed, 'blocks': ell, 'measuredAt': 1.1}); self.assertEqual(convert.load_models(path)['ek_x']['blocks'], ell)
+        given({**placed, 'blocks': [[[0, 0], [1, 0], [2, 0], [2, 1], [0, 1]]], 'measuredAt': 1.1}); convert.load_models(path)  # a corner on a straight side is no dent
+        self.assertTrue(convert.dented([[0, 0], [2, 0], [1, 0.5], [2, 2], [0, 2]])); self.assertFalse(convert.dented(ell[0]))
+        given({**placed, 'blocks': ell})  # measured on the model: it says how it stood
+        with self.assertRaisesRegex(ValueError, 'measuredAt'):
+            convert.load_models(path)
+        dented = [[0, 0], [3, 0], [3, 1], [1, 1], [1, 3], [0, 3]]  # the two as one polygon: its hull shuts the floor it bends round
+        for wrong in ({**placed, 'blocks': []}, {**placed, 'blocks': [[[0, 0], [1, 0]]]}, {**placed, 'blocks': [[[0, 0], [1, 0], [2, 0]]]}, {**placed, 'blocks': [dented]},
+                      {**placed, 'blocks': [[[0, 0], [1, 0], [1]]]}, {**placed, 'blocks': [[[0, 0], [1, 0], [1, 'a']]]}, {**placed, 'blocks': [[0, 0, 1]]}, {**placed, 'blocks': ell, 'walkUnder': True}, {**placed, 'blocks': ell, 'underfoot': True},
+                      {'source': 'bar/x', 'height': 1.1, 'blocks': ell}):
+            given({**wrong, 'measuredAt': 1.1})
+            with self.assertRaisesRegex(ValueError, 'blocks are convex polygons|walkUnder is true|underfoot is true'):
+                convert.load_models(path)
+        self.assertIn('blocks', convert.MEASURED); self.assertNotIn('blocks', convert.RETOUCHING)
+        group = {'source': 'meshy/g', 'height': 3.0, 'measuredAt': 3.0, 'tiles': {'ground': 'pavement', 'group': 'G', 'label': 'G', 'sets': {'dgt04': 'Concrete'}, 'parts': [{'model': 'ek_x', 'at': [0, 0, 0]}]}}
+        path.write_text(json.dumps({'models': {'ek_x': {**placed, 'blocks': ell, 'measuredAt': 1.1}, 'ek_g': group}}), encoding='utf-8')
+        with self.assertRaisesRegex(ValueError, 'A part of ek_g states blocks'):  # a group blocks what stands in it by its footprint
+            convert.load_models(path)
 
     def test_each_part_that_stands_under_head_height_is_a_block_of_its_own(self):
         vertices, faces = self.boxes(((-5, -1, 0), (-4, 1, 6)), ((4, -1, 0), (5, 1, 6)), ((-5, -1, 5.5), (5, 1, 6)))  # two legs and the beam they carry

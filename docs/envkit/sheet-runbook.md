@@ -215,6 +215,47 @@ below) and `--page` lays them out a model to a row under its name and size. This
 reviewed from. For standalone flat-lit Blender review renders of a single `.glb` (four views plus `stats.json`), run
 `blender -b -t 4 --python tools/envkit/preview_blender.py -- MODEL.glb OUT_DIR`.
 
+### Bar counters, built
+
+Pieces that must join are built, not generated: a generated straight, corner and end never shared one section
+(Happenstance's bar, 2026-12-04; user 2026-12-07: "procedurally generate the modular bar parts"). `tools/envkit/bar.py`
+draws every piece from one cross-section (1.10 m high, 0.70 m deep at the top, a 1 m module) and paints it in a style:
+
+```
+envkit bar --output <root>/bar --style club|neon|scrap|lounge --piece straight1|straight2|straight3|cornerOut|cornerIn|end|backbar1|backbar2 [--seed <n>]
+```
+
+Each piece becomes `<root>/bar/<style>-<piece, lower case>-s<seed>` (`model.glb`, its maps and `bar.json`), a folder a
+game set reads by `"source"`; a folder that is there, an unknown piece or style refuses the whole run before any piece is built. `bar.json` gives the piece's joints (a place and a
+heading on the floor: pieces placed joint to joint meet in one outline) and its `lit` boxes, which the game set
+copies. The styles are materials alone: `club` is the Happenstance sheet's (steel top, dark framed panels, red light
+under the top), `neon` gloss black with lines of light, `scrap` tread plate and corrugated sheet with no light, and
+`lounge` black stone, dark veneer and brass. A corner turns a quarter round a 1.05 m radius; `cornerOut` has its
+customers outside the curve and `cornerIn` inside. A back bar is the counter against a wall with two shelves of
+bottles before a lit back; its bottles stand where its seed puts them.
+
+In the game set a built piece states `"square": false`: a conversion otherwise turns a model to its smallest box
+(a quarter round by 45 degrees) and its joints no longer lie where `bar.json` says. A piece with `lit` boxes says
+so in `measuredAt` too (`{"height": 1.1, "square": false}`): the boxes are of the piece as it was built.
+A corner states `blocks` too, the builder's own (`bar.blocks`): six convex polygons along its curve in place of the
+one block on its footprint, which shut the floor between the counter's inner edge and the chord across it, 0.2 m
+deep (review, 2026-12-08). Any placeable that bends round walked ground can state them; the conversion refuses
+blocks that leave a corner of the model under head height more than 3 cm outside them.
+A style's counter pieces are painted from one picture and its back bars from another, so only the first of each
+(`s1`, `bb1`) ships its colour, relief, shine and roughness maps; the others state `"skin": "<that model>"` and their
+materials name its maps (32 full sets were 38 of the pieces' 56 MB, 2026-12-08). A piece with a skin still ships a
+material and a lights-out material of its own name, its own glow map, which is of its own lit parts, and a 16-pixel
+picture of its own name for the game to find its material by. `envkit game` refuses to convert either of two such models while their generated
+pictures differ, byte for byte, so after a change of paint build and convert the whole style again; the set refuses a
+skin on a model whose pictures are retouched.
+`test_bar` holds the published set to the builder's own heights and boxes, so after a change to `bar.py` copy the
+new boxes into the set, build and convert the pieces again and register them (`envkit placeables`). Its maps never repeat (the
+game does not tile a texture), so a piece's faces are cut a module at a time. A texel glows by the one place it is
+read at: where faces at several places are painted from the same rows (a back bar's top, shelves and cornice), one
+`lit` box takes in all of them. The published set is `tools/envkit/sets/bar-game.json` (`ek_bar_<c|n|s|l>_<piece>`,
+rows 23020-23051); the Happenstance sheet's `bar-straight`, `bar-corner`, `bar-end` and `back-bar` views are covered
+by the `club` pieces and are not generated.
+
 ## 3. The game set
 
 ```
@@ -995,6 +1036,21 @@ spacing alone: `envkit onboard layout --set <set file>` writes it again as the k
   `envkit study pathnodes --tileset <tileset>` checks the path-node table against a tileset's stock tiles,
   turning each by its Orientation both ways; run it before a group goes into a tileset whose tiles were not
   looked at.
+- **A built model glows where it has no light, or a light of it is dark in part** (the club back bar's steel
+  worktop glowed in a stripe and the left of every neon back bar edge was dark, 2026-12-08). A texel glows by the
+  one place it is read at, the last face's that reads it, and a built model paints several parts from the same
+  rows. Keep each `lit` box to its light alone, draw last the faces that lie in the box wherever rows are shared,
+  and test it on the position map (`test_bar`: nothing but the lit back in its box, every edge texel in the
+  edges' box). A converted glow map (`<name>_i.dds`) shows it: read which rows of it are lit.
+- **A built piece shows a slot at a bare end, or a part of it stands through another** (the bar's posts at a cut,
+  bottles through the shelf over them, 2026-12-08). `game` reports `seenFromBehind`; look from that way before
+  the client check, and hold what is set out at random (a bottle's height) inside the room it stands in.
+- **A placeable that bends shuts the floor inside its bend** (the bar's corners, 2026-12-08). A conversion blocks a
+  model's whole footprint, to eight sides. State `blocks` in the game set, convex polygons on the finished model,
+  with `measuredAt`; look at the `.pwk` from above before the client check.
+- **Pieces built from one picture each ship a copy of it** (the bar's 32 pieces, 8 pictures, 38 MB of copies,
+  2026-12-08). Compare the maps of a built set by hash before registering it; state `"skin"` on every piece but the
+  one that holds the picture (`envkit placeables` notes pieces registered with the same maps). `game` holds the pictures to be the same and `packed` that the pack holds them.
 
 ## Tests
 

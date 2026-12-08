@@ -37,7 +37,7 @@ FENCE_NEAR = 0.3  # metres: how near each end of a fence some part of the model 
 OVERHEAD = 2.2  # metres: what hangs at least this high is walked under
 DIELECTRIC = 0.04  # share of light a non-metal reflects head on
 DOOR_LEAF = (1.9, 2.5)  # metres: how tall a door a character walks through may be
-MEASURED = ('lit', 'paint', 'copy', 'smooth', 'mesh', 'fence', 'frame', 'close', 'clear', 'wheels', 'fill', 'built', 'move', 'glass', 'embers')  # what a game set states in metres on the finished model, beside a tile group's door and fade height
+MEASURED = ('lit', 'paint', 'copy', 'smooth', 'mesh', 'fence', 'frame', 'close', 'clear', 'wheels', 'fill', 'built', 'move', 'glass', 'embers', 'blocks')  # what a game set states in metres on the finished model, beside a tile group's door and fade height
 FILL_NEAR, FILL_WELD, FILL_MOST = 0.1, 0.002, 64  # metres from a stated point to a hole's rim; how near two corners are one place; a hole's most corners
 STEP_RISE, RAIL_HEIGHT, POST_EVERY = 0.19, 0.95, 1.2  # metres: a built stair's most rise a step, its handrail's height over the nosings, posts at most this far apart
 STAIR_STEEPEST = 1.2  # a built stair flight's most rise over its run (about 50 degrees): steeper, it is a ladder
@@ -46,8 +46,8 @@ TREAD, STRINGER, RAIL, POST = (0.04,), (0.05, 0.22), (0.045, 0.045), (0.045, 0.0
 GLASS_COLOUR, GLASS_STRENGTH, GLASS_FLAT, GLASS_MOST, GLASS_PICTURE = (150, 170, 185), 0.25, 0.02, 8, 64  # a pane's colour and how much of it is added to what stands behind; metres its corners may stand off its plane; its most corners; its picture's width
 LIGHT_NEAR = 0.3  # metres a placeable's cast light may stand from the model: the game draws a flare where it stands
 CLOSE_NEAR = 0.02  # how near one of the model's own vertices a closing face's stated corner lies, metres
-PLACING = ('lift', 'turn', 'signTilt', 'length', 'level')  # what, with its height, places a model's parts: the boxes of a game set are on the model as lifted, turned, tilted, stretched and levelled
-RETOUCHING = ('turn', 'length', 'level', 'tone', 'paint', 'copy', 'smooth', 'mesh', 'fence', 'frame', 'close', 'clear', 'inside', 'wheels', 'fill', 'built', 'move', 'glass', 'embers')  # what of a game set `shape` takes to turn, clear, close and retouch a model
+PLACING = ('lift', 'turn', 'signTilt', 'length', 'level', 'square')  # what, with its height, places a model's parts: the boxes of a game set are on the model as lifted, turned, tilted, stretched and levelled, and as squared to the axes or left as it was built
+RETOUCHING = ('turn', 'length', 'level', 'tone', 'paint', 'copy', 'smooth', 'mesh', 'fence', 'frame', 'close', 'clear', 'inside', 'wheels', 'fill', 'built', 'move', 'glass', 'embers', 'square')  # what of a game set `shape` takes to turn, clear, close and retouch a model
 WHEEL_BACK = 0.68  # metres from a car's middle to the back of each wheel: a wheelset's backs stand 1.360 m apart on standard gauge (track.GAUGE)
 WHEEL_BLEND = 0.15  # metres over which a truck drawn in to gauge eases back to the car round it
 DOOR_TYPE = 58  # the row of doortypes.2da every building's door hook takes: the invisible transition door (user, 2026-11-11, until further notice)
@@ -1422,8 +1422,11 @@ def model_text(name, vertices, normals, uvs, faces, cards=None, wire=None, glass
     return '\n'.join(lines + [f'endmodelgeom {name}', *(fire_anim_lines(name, len(fire)) if fire else []), f'donemodel {name}']) + '\n'
 
 
-def material_text(name, illumination=False):
-    lines = ['renderhint NormalAndSpecMapped', '', f'texture0 {name}', f'texture1 {name}_n', f'texture2 {name}_s', f'texture3 {name}_r',
+def material_text(name, illumination=False, maps=None):
+    """A model's material. `maps` names the model whose colour, relief, shine and roughness pictures it shows in place
+    of its own (a game set's `skin`); the glow map is always its own, being of its own lit parts."""
+    shown = maps or name
+    lines = ['renderhint NormalAndSpecMapped', '', f'texture0 {shown}', f'texture1 {shown}_n', f'texture2 {shown}_s', f'texture3 {shown}_r',
              'texture4 null', f'texture5 {name}_i' if illumination else 'texture5 null']
     return '\n'.join(lines) + '\n'
 
@@ -1472,16 +1475,52 @@ def standing(vertices, faces):
     return [points[part == number] for number in range(1, parts + 1)]
 
 
-def walk_text(name, vertices, *, overhead=False, blocks=None):
+def hull(points):
+    """The corners of the smallest convex polygon that holds every point, counter-clockwise seen from above."""
+    flat = sorted({(round(float(x), 6), round(float(y), 6)) for x, y in np.asarray(points, float)[:, :2]})
+    turn = lambda o, a, b: (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0])
+    def half(run):
+        kept = []
+        for point in run:
+            while len(kept) >= 2 and turn(kept[-2], kept[-1], point) <= 1e-12:
+                kept.pop()
+            kept.append(point)
+        return kept[:-1]
+    return np.array(half(flat) + half(flat[::-1]))
+
+
+def outside(points, polygons, slack=0.0):
+    """The points that lie in none of the convex `polygons` (each its corners counter-clockwise, `hull`), nor within `slack` of one."""
+    flat = np.asarray(points, float)[:, :2]; held = np.zeros(len(flat), bool)
+    for corners in polygons:
+        corners = np.asarray(corners, float); edge = np.roll(corners, -1, 0) - corners; long = np.linalg.norm(edge, axis=1)
+        off = (edge[None, :, 0] * (flat[:, None, 1] - corners[None, :, 1]) - edge[None, :, 1] * (flat[:, None, 0] - corners[None, :, 0])) / long[None, :]  # left of each side, metres
+        held |= (off >= -slack).all(1)
+    return flat[~held]
+
+
+def dented(points):
+    """Whether a polygon's stated corners are not all on its hull: one lies inside it, so the polygon as stated has a
+    dent that its hull fills. A corner on a straight side is on the hull."""
+    corners = hull(points); edge = np.roll(corners, -1, 0) - corners; flat = np.asarray(points, float)[:, :2]
+    off = (edge[None, :, 0] * (flat[:, None, 1] - corners[None, :, 1]) - edge[None, :, 1] * (flat[:, None, 0] - corners[None, :, 0])) / np.linalg.norm(edge, axis=1)[None, :]
+    return bool((off.min(1) > 1e-6).any())
+
+
+BLOCK_SLACK = 0.03  # metres a model may stand out of its stated blocks: a curve's faces bow that far out of the chords that block it
+
+
+def walk_text(name, vertices, *, overhead=False, blocks=None, stated=None):
     """Collision: an upright block on the model's footprint (`outline`), as tall as the model, and where a character
     stands to use it (in front and behind). `overhead` leaves the block out: a thing hung above head height is walked
     under. `blocks` are the points of each part that stands on the ground (`standing`), a block for each in place of
-    the one: a thing on legs is walked under between them."""
+    the one: a thing on legs is walked under between them. `stated` are blocks a game set states, each the corners of
+    a convex polygon (`hull`), taken as they are: a curved counter is walked up to inside its curve."""
     vertices = np.asarray(vertices, float); (x0, y0, _), (x1, y1, z1) = vertices.min(0), vertices.max(0); lines = []
     if not overhead:
         verts, faces = [], []
-        for block in [vertices] if blocks is None else blocks:
-            corners = outline(block); count = len(corners); first = len(verts)
+        for corners in stated if stated is not None else [outline(block) for block in ([vertices] if blocks is None else blocks)]:
+            count = len(corners); first = len(verts)
             verts += [(x, y, 0.0) for x, y in corners] + [(x, y, z1) for x, y in corners]
             sides = [face for index in range(count) for face in ((index, (index + 1) % count, (index + 1) % count + count), (index, (index + 1) % count + count, index + count))]
             sides += [(count, count + index, count + index + 1) for index in range(1, count - 1)]
@@ -1920,7 +1959,8 @@ def load_models(path):
     mean we have to generate it as one single mesh"): `parts` places other models of the set in it, each
     {model, at: [x, y, z], turn} in metres on this one and turned a quarter at a time, with a texture of its own (`part_textures`).
     `measuredAt` is how the model stood when its boxes, fences, door and fade height were measured: its height, or
-    {height, lift, turn, signTilt, length, level} with each of the five the model states. `length` draws the model out (or in)
+    {height, lift, turn, signTilt, length, level, square} with each of the six the model states. `square` false keeps a model built square to the
+    axes as it was built, where any other is turned to its smallest box (`fit`). `length` draws the model out (or in)
     along the longer side of its footprint to that many metres, its height and width kept (`stretched`). A model that states any measurement states
     it, and it must be how the model stands still. `placeable` gives it a row in the placeables table: its label
     and the row of placeableobjsnds.2da it sounds like, and optionally the palette `category` its blueprint is offered
@@ -1933,14 +1973,19 @@ def load_models(path):
     footprint, so it is walked under between them (`standing`; a gantry crane). `level` lays a floor
     marking that came back a wedge flat, that many metres thick (`levelled`), on a model that is neither lifted nor a
     group. `fire` is the fires the game draws on a placeable, [{part, at: [x, y, z], width}] on the finished model
-    (`fire_lines`); a model with a fire is no part of a group, which draws none."""
+    (`fire_lines`); a model with a fire is no part of a group, which draws none. `skin` names another model of the
+    set whose colour, relief, shine and roughness pictures this one shows in place of its own (`skin`, the function):
+    pieces built from one picture, whose generated pictures `envkit game` holds to be the same. `blocks` states where
+    a placeable blocks the ground, [[[x, y], ...]]: convex polygons on the finished model in place of the one block on
+    its footprint (`walk_text`), for a model that bends round ground that is walked on; every corner of the model
+    under head height lies in one (`placeable`)."""
     data = json.loads(Path(path).read_text(encoding='utf-8'))
     require(isinstance(data, dict) and set(data) == {'models'} and isinstance(data['models'], dict) and data['models'], 'A game set has exactly models')
     for name, model in data['models'].items():
         require(name == name.lower() and name.isidentifier() and len(name) <= NAME_LENGTH, f'Model names are lowercase, at most {NAME_LENGTH} characters: {name}')
         if isinstance(model, dict) and 'perimeter' in model:  # a fence stated in a few lines, built as the parts it is made of
             made, hung = perimeter(model['perimeter']); model['frame'] = [*model.get('frame', []), *made]; model['fence'] = [*model.get('fence', []), *hung]
-        require(isinstance(model, dict) and {'source', 'height'} <= set(model) <= {'perimeter', 'source', 'height', 'length', 'colour', 'signTilt', 'lift', 'turn', 'tone', 'paint', 'copy', 'smooth', 'mesh', 'fence', 'frame', 'close', 'clear', 'fill', 'built', 'move', 'inside', 'wheels', 'glass', 'embers', 'lit', 'halo', 'tiles', 'placeable', 'measuredAt', 'underfoot', 'level', 'fire', 'walkUnder'},
+        require(isinstance(model, dict) and {'source', 'height'} <= set(model) <= {'perimeter', 'source', 'height', 'length', 'colour', 'signTilt', 'lift', 'turn', 'tone', 'paint', 'copy', 'smooth', 'mesh', 'fence', 'frame', 'close', 'clear', 'fill', 'built', 'move', 'inside', 'wheels', 'glass', 'embers', 'lit', 'halo', 'tiles', 'placeable', 'measuredAt', 'underfoot', 'level', 'fire', 'walkUnder', 'square', 'skin', 'blocks'},
                 'Model needs source and height: ' + name)
         number = lambda value: isinstance(value, (int, float)) and not isinstance(value, bool)
         box = lambda part: np.asarray(part.get('box', 0), float).shape == (2, 3)
@@ -2098,6 +2143,23 @@ def load_models(path):
                 'inside is true, for a box whose openings show what stands behind it, or a list of boxes whose faces get backs: ' + name)
         require(isinstance(model.get('underfoot', True), bool) and not ('underfoot' in model and tiles),
                 'underfoot is true, for a model laid on the ground of the groups it is placed in, or false, for a low slab that is meant to block, and that is no group itself: ' + name)
+        # A piece built to the game's axes keeps them: squaring turns a quarter-round bar corner 45 degrees, to the smaller box (2026-12-07).
+        require(model.get('square', False) is False, 'square is false, for a model built square to the axes that is not to be turned to its smallest box: ' + name)
+        if 'skin' in model:  # the pictures of another model of the set, which `envkit game` holds to be the same as its own, byte for byte
+            other = data['models'].get(model['skin']) if isinstance(model['skin'], str) else None
+            require(isinstance(other, dict) and model['skin'] != name and 'skin' not in other, f'skin names another model of the set, one that shows its own pictures: {name}')
+            require(model.get('colour', 1024) == other.get('colour', 1024), f'{name} shows the pictures of {model["skin"]}, at its size: state the same colour for both')
+            require(not any(key in one for one in (model, other) for key in SKIN_OWN) and not any(key in model for key in ('halo', 'glass', 'embers', 'fence', 'frame', 'perimeter', 'tiles')),
+                    f'{name} shows the pictures of {model["skin"]}: neither has its pictures retouched ({", ".join(SKIN_OWN)}), and {name} has no halo, glass, embers, fence or tiles')
+        # A model that is no convex thing from above states where it blocks: one block on a bar's quarter round shut the floor inside the curve (review, 2026-12-08).
+        stated = model.get('blocks')
+        # Each is convex as stated: one with a dent in it would be widened to its hull, over the floor it was to leave (review, 2026-12-08).
+        corner = lambda point: isinstance(point, list) and len(point) == 2 and all(number(value) for value in point)
+        require('blocks' not in model or (isinstance(stated, list) and stated and all(isinstance(one, list) and all(corner(point) for point in one)
+                                                                                     and len(hull(one)) >= 3 and not dented(one) for one in stated)
+                                          and placed and not tiles and not model.get('underfoot') and not model.get('walkUnder')),
+                'blocks are convex polygons, each three or more [x, y] corners in metres on the finished model, that a placeable blocks the ground with in place of '
+                'its whole footprint; it is neither a group, laid underfoot nor walked under: ' + name)
         require(model.get('walkUnder', True) is True and not ('walkUnder' in model and (tiles or not placed or model.get('underfoot'))),
                 'walkUnder is true, for a placeable on legs that is walked under between them, and that is neither a group nor laid underfoot: ' + name)
         require(tiles is None or ({'ground', 'group', 'label', 'sets'} <= set(tiles) <= {'ground', 'group', 'label', 'sets', 'fade', 'door', 'parts', 'nodes', 'lamps'} and isinstance(tiles['sets'], dict) and tiles['sets']
@@ -2148,7 +2210,7 @@ def load_models(path):
         require('measuredAt' in model if measured else True, 'A model that states boxes, fences, a door or a fade height says how it stood when they were measured '
                 f'(measuredAt: {json.dumps(stands if len(stands) > 1 else model["height"])}, if they were measured on the model as it is now): ' + name)
         stated = model.get('measuredAt'); stated = {'height': stated} if number(stated) else stated
-        require('measuredAt' not in model or (isinstance(stated, dict) and all(number(value) for value in stated.values()) and stated == stands),
+        require('measuredAt' not in model or (isinstance(stated, dict) and all(number(value) or (key == 'square' and value is False) for key, value in stated.items()) and stated == stands),
                 f'The boxes, fences, door and fade height of a model were measured with the model at {told(stated) if isinstance(stated, dict) else json.dumps(stated)} '
                 f'and it is now at {told(stands)}: measure them again on the model as it is, and say so in measuredAt: ' + name)
     for name, model in data['models'].items():
@@ -2157,6 +2219,7 @@ def load_models(path):
             require(other is not None and part['model'] != name and not other.get('tiles'),
                     f'A part of {name} is another model of the set, and no tile group itself: {part["model"]}')
             require(not other.get('glass'), f'A part of {name} has glass, which a tile group does not draw: {part["model"]}')
+            require(not other.get('blocks'), f'A part of {name} states blocks, and a tile group blocks the whole footprint of what stands in it: {part["model"]}')
             require(not other.get('embers'), f'A part of {name} has a bed of embers, which a tile group does not draw: {part["model"]}')
             # `shape` knows nothing of a fire: placed in a group the barrel would stand there cold, and nothing would say so.
             require(not other.get('fire'), f'A part of {name} has a fire, which a tile group does not draw: place it in the area as a placeable: {part["model"]}')
@@ -2225,7 +2288,7 @@ def place(made, at, turn=0):
 HALO_OUT = 'ek_off'  # one for every model: a black sheet added to the picture adds nothing
 
 
-def lights_out(name, folder, crunch, halo):
+def lights_out(name, folder, crunch, halo, maps=None):
     """Write what a script swaps in to put a lit model's lights out, and return the texture files.
 
     `ReplaceObjectTexture(object, old, new)` works on these models only when `old` is a mesh's `bitmap` and `new` is
@@ -2242,7 +2305,7 @@ def lights_out(name, folder, crunch, halo):
     (`lights_script`, `blackout_script`); docs/envkit/lights.md is the account of them for those who write scripts."""
     from PIL import Image
     folder = Path(folder); dark = Image.new('RGB', (16, 16)); written = [_compress(dark, folder / f'{name}_o.dds', '-DXT1', 16, crunch, data=False)]
-    (folder / f'{name}_o.mtr').write_text(material_text(name), encoding='cp1252', newline='\n')
+    (folder / f'{name}_o.mtr').write_text(material_text(name, maps=maps), encoding='cp1252', newline='\n')
     if halo:
         written.append(_compress(dark, folder / f'{HALO_OUT}.dds', '-DXT1', 16, crunch, data=False))
         (folder / f'{HALO_OUT}.mtr').write_text('\n'.join(['renderhint NormalAndSpecMapped', '', f'texture0 {HALO_OUT}'] + [f'texture{slot} null' for slot in range(1, 6)]) + '\n',
@@ -2287,7 +2350,7 @@ def blackout_script(name, player, on, halo=True):
 
 
 def shape(model, maps, *, height, colour=1024, illumination=None, sign_tilt=None, lit=None, halo=None, lift=0.0, turn=0.0, length=None, level=None, tone=None, paint=None,
-          copy=None, smooth=None, mesh=None, fence=None, frame=None, close=None, clear=None, fill=None, inside=False, wheels=None, built=None, move=None, glass=None, embers=None, sight=True):
+          copy=None, smooth=None, mesh=None, fence=None, frame=None, close=None, clear=None, fill=None, inside=False, wheels=None, built=None, move=None, glass=None, embers=None, sight=True, square=True):
     """The finished model in game space and what lights it: {vertices, normals, uvs, faces, scale, angles, repaired,
     illumination, card, colour, flat, plain, turn, wire}. `turn` turns it about the vertical before anything is measured on it; `clear`
     takes away what stands in its boxes (`cleared`) and `close` closes holes in it with faces between its own vertices
@@ -2297,9 +2360,10 @@ def shape(model, maps, *, height, colour=1024, illumination=None, sign_tilt=None
     names the parts lit from within as boxes on the finished model (`glow.glow`); `illumination` is a ready-made glow
     map instead. `halo` ({reach, strength, core}) adds the cards that spread the lit parts' light (`glow.halo`).
     `glass` gives `glass`, its panes (`glazed`), which are no part of its own faces, and `embers` gives `embers`, its
-    beds of embers (`ember_beds`), which are none either. `placed` is the map of its places its lit parts were found by."""
+    beds of embers (`ember_beds`), which are none either. `placed` is the map of its places its lit parts were found by.
+    `square` false leaves a model built square to the game's axes as it was built (`fit`)."""
     vertices, normals, uvs, faces = read_glb(model); card = None
-    vertices, normals, uvs, scale, angles = fit(vertices, normals, uvs, height, faces=faces)
+    vertices, normals, uvs, scale, angles = fit(vertices, normals, uvs, height, faces=faces, square=square)
     if sign_tilt is not None:
         vertices, normals, uvs, faces = two_sided(vertices, normals, uvs, faces, sign_tilt)
         vertices, again = stand(vertices, height); scale *= again
@@ -2403,10 +2467,33 @@ def _hung(vertices, faces, fences, frame=None):
                     f'between its heights (the nearest is {away:.2f} away); fences are on the finished model, turned and lifted: ' + str(one.get('part', '')))
 
 
-def skin(name, maps, folder, crunch, made, *, colour=1024):
-    """Write the model's material file and maps, its halo's and its lights-out set into `folder`; returns the textures."""
+SKIN_OWN = ('tone', 'paint', 'copy', 'smooth', 'mesh')  # what of a game set changes a model's pictures: a model with one of these has pictures no other shows, and shows no other's
+
+
+def same_pictures(maps, other):
+    """Whether two generated models have the same four pictures, byte for byte: what lets one show the other's (`skin`)."""
+    return all(Path(maps[key]).read_bytes() == Path(other[key]).read_bytes() for key in maps)
+
+
+def skin(name, maps, folder, crunch, made, *, colour=1024, shared=None):
+    """Write the model's material file and maps, its halo's and its lights-out set into `folder`; returns the textures.
+
+    `shared` names the model whose colour, relief, shine and roughness pictures this one shows (a game set's `skin`):
+    the pieces of a built bar are one picture each style, and 32 copies of 8 were 38 of the 56 MB they added to the pack
+    (2026-12-08). Such a model writes its material, naming the other's pictures, its own glow map, which is of its own
+    lit parts, and a 16-pixel picture of its own name, as a lights-out material has: `ReplaceObjectTexture` took a
+    name with a material file and a texture of that name (`lights_out`), so each material keeps one."""
     folder = Path(folder); folder.mkdir(parents=True, exist_ok=True); illumination, card = made['illumination'], made['card']
-    (folder / f'{name}.mtr').write_text(material_text(name, illumination is not None), encoding='cp1252', newline='\n')
+    (folder / f'{name}.mtr').write_text(material_text(name, illumination is not None, shared), encoding='cp1252', newline='\n')
+    if shared:
+        from PIL import Image
+        require(made.get('colour') is None and not card and not made.get('glass') and made.get('embers') is None and not made.get('wire'),
+                f'{name} shows the pictures of {shared}: it has none retouched and no halo, glass, embers or fence of its own')
+        files = [_compress(Image.new('RGB', (16, 16)), folder / f'{name}.dds', '-DXT1', 16, crunch, data=False)]
+        if illumination is not None:
+            files.append(_compress((illumination if isinstance(illumination, Image.Image) else Image.open(illumination)).convert('RGB'), folder / f'{name}_i.dds', '-DXT1', max(colour // 2, 256), crunch, data=False))
+            files += lights_out(name, folder, crunch, False, shared)
+        return files
     files = textures(name, maps, folder, crunch, colour=colour, illumination=illumination, base=made.get('colour'), flat=made.get('flat'), plain=made.get('plain'))
     if card:
         files.append(_compress(card.image, folder / f'{name}_h.dds', '-DXT1', 512, crunch, data=False))
@@ -2446,7 +2533,7 @@ def stated(model):
     return hashlib.sha256(json.dumps({key: value for key, value in model.items() if key != 'placeable'}, sort_keys=True, default=str).encode('utf-8')).hexdigest()[:16]
 
 
-def placeable(name, model, maps, folder, crunch, *, height, colour=1024, sign_tilt=None, light=None, fire=None, underfoot=False, walk_under=False, **keywords):
+def placeable(name, model, maps, folder, crunch, *, height, colour=1024, sign_tilt=None, light=None, fire=None, underfoot=False, walk_under=False, shared=None, blocks=None, **keywords):
     """Write `name`.mdl (ASCII), .mtr, .pwk and the DDS maps into `folder`; returns what was measured. The keywords are
     `shape`'s. A model lifted clear of a standing character's head gets no block to walk into, and nor does one laid
     `underfoot` (track, a floor marking), which is walked across. One to `walk_under` gets a block for each part of it
@@ -2471,11 +2558,15 @@ def placeable(name, model, maps, folder, crunch, *, height, colour=1024, sign_ti
                 f'({part.get("part", part["at"])})')
     (folder / f'{name}.mdl').write_text(model_text(name, vertices, made['normals'], made['uvs'], made['faces'], card.cards if card else None, made['wire'], made.get('glass'), fire, made.get('embers')),
                                         encoding='cp1252', newline='\n')
-    blocks = standing(vertices, made['faces']) if walk_under else None
+    stated = [hull(one) for one in blocks] if blocks else None; blocks = standing(vertices, made['faces']) if walk_under else None
+    if stated:  # they are the model's: blocks measured on another build of it would leave part of it to walk through
+        free = outside(vertices[vertices[:, 2] < OVERHEAD], stated, BLOCK_SLACK)
+        require(not len(free), f'The blocks of {name} leave {len(free)} of its corners under head height outside them (one at {[round(float(v), 2) for v in free[:1].ravel()]}): '
+                'state them on the finished model')
     # What is walked across is low enough to step over, as a part laid underfoot in a group is (`tile.group`).
     require(not underfoot or float(vertices[:, 2].max()) <= UNDERFOOT_MOST + 1e-6, f'{name} is laid underfoot and stands {float(vertices[:, 2].max()):.2f} metres high: '
             f'what is walked across stands no higher than the knee, {UNDERFOOT_MOST} metres')
-    (folder / f'{name}.pwk').write_text(walk_text(name, vertices, overhead=underfoot or float(vertices[:, 2].min()) >= OVERHEAD, blocks=blocks), encoding='cp1252', newline='\n')
+    (folder / f'{name}.pwk').write_text(walk_text(name, vertices, overhead=underfoot or float(vertices[:, 2].min()) >= OVERHEAD, blocks=blocks, stated=stated), encoding='cp1252', newline='\n')
     panels = shipped_blank_panels(made, maps, keywords.get('smooth'))
     # A low thing lying on the ground that is not laid underfoot is an obstacle the size of its footprint. The report says so, since a floor
     # marking or a slab wants `underfoot` (the Talismonger ritual circle was packed as a block 2.6 metres across, 2026-12-04).
@@ -2483,5 +2574,5 @@ def placeable(name, model, maps, folder, crunch, *, height, colour=1024, sign_ti
     top = float(vertices[:, 2].max()); across = float(min(np.ptp(vertices[:, 0]), np.ptp(vertices[:, 1])))
     low = not underfoot and not walk_under and float(vertices[:, 2].min()) < LOW_FOOT and top <= UNDERFOOT_MOST + 1e-6 and across >= SLAB * top
     # `lightAt` is the light this conversion measured: `envkit placeables` writes a row no other light (`additions.command_placeables`).
-    return {'blankPanels': panels, 'fires': len(fire or []), **({} if blocks is None else {'walkBlocks': len(blocks)}), **({'blocksLow': round(top, 3)} if low else {}), **({'underfoot': True} if underfoot else {}), **measured(name, made, skin(name, maps, folder, crunch, made, colour=colour), sign_tilt),
+    return {'blankPanels': panels, 'fires': len(fire or []), **({} if blocks is None and not stated else {'walkBlocks': len(stated or blocks)}), **({'blocksLow': round(top, 3)} if low else {}), **({'underfoot': True} if underfoot else {}), **measured(name, made, skin(name, maps, folder, crunch, made, colour=colour, shared=shared), sign_tilt),
             **({} if gap is None else {'lightFromModel': round(gap, 3), 'lightAt': [float(value) for value in light['at']]})}

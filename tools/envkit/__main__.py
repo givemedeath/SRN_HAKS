@@ -123,11 +123,18 @@ def command_game(args):
     crunch = _crunch()
     for name in args.model or list(models):
         model = models[name]; source, maps = _generated(args.root, model)
+        # A model that shows another's pictures (`skin`) is held to it here, and so is one whose pictures others show:
+        # pictures that differ would ship as the other's, whichever of the two is converted (review, 2026-12-08).
+        for partner in [model['skin']] if 'skin' in model else [one for one, said in models.items() if said.get('skin') == name]:
+            theirs = _generated(args.root, models[partner])[1]; built = all(path.is_file() for path in theirs.values())
+            require(built or 'skin' not in model, f'{name} shows the pictures of {partner} (skin), which is not built under {args.root}: build it first')
+            require(not built or convert.same_pictures(maps, theirs), f'{name} and {partner} show one set of pictures (skin) and their own differ: '
+                    'build both from one picture and convert both, or take the key out')
         with fresh(output / name) as folder:  # a model that fails leaves nothing in the way of the next attempt
             report = convert.placeable(name, source / 'model.glb', maps, folder / 'source', crunch, height=model['height'],
                                        colour=model.get('colour', 1024), sign_tilt=model.get('signTilt'), lit=model.get('lit'), halo=model.get('halo'),
                                        lift=model.get('lift', 0.0), light=(model.get('placeable') or {}).get('light'), fire=model.get('fire'),
-                                       underfoot=model.get('underfoot', False), walk_under=model.get('walkUnder', False), **_retouching(model))
+                                       underfoot=model.get('underfoot', False), walk_under=model.get('walkUnder', False), shared=model.get('skin'), blocks=model.get('blocks'), **_retouching(model))
             report['compiled'] = {path.name: path.stat().st_size for path in convert.compile_placeable(folder / 'source' / f'{name}.mdl', folder / 'compiled')}
             report['set'] = convert.stated(model)  # what was converted: `envkit placeables` refuses a set entry changed since
             (folder / 'report.json').write_text(json.dumps(report, indent=1) + '\n', encoding='utf-8')
@@ -227,6 +234,21 @@ def command_local(args):
     missed = local.run(Client(args.url), bound, jobs, args.references, args.output, args.attempt, seed=args.seed, prefix=args.prefix, fine=args.fine,
                        deadline=args.deadline, keep_going=args.keep_going, say=lambda line: print(line, flush=True))
     require(not missed, f'{len(missed)} of {len(jobs)} props were not made: ' + ', '.join(missed))
+
+
+def command_bar(args):
+    from . import bar
+    pieces = args.piece or bar.PIECES + bar.SHELF_PIECES; folders = {piece: Path(args.output) / f'{args.style}-{piece.lower()}-s{args.seed}' for piece in pieces}
+    # Every piece is checked before any is built: a run refused part way left the pieces before it, which then refused the corrected run.
+    require(args.style in bar.STYLES, 'A style of bar is one of ' + ', '.join(bar.STYLES) + ': ' + str(args.style))
+    unknown = [piece for piece in pieces if piece not in bar.PIECES + bar.SHELF_PIECES]
+    require(not unknown, 'A piece of bar is one of ' + ', '.join(bar.PIECES + bar.SHELF_PIECES) + ': ' + ', '.join(unknown))
+    require(len(folders) == len(pieces), 'A piece is named once: ' + ', '.join(pieces))
+    there = [str(folder) for folder in folders.values() if folder.exists()]
+    require(not there, 'A fresh folder is required for each piece; these are there: ' + ', '.join(there))
+    for piece, folder in folders.items():
+        record = bar.build(folder, piece, args.style, args.seed)
+        print(json.dumps({key: record[key] for key in ('piece', 'style', 'seed', 'box', 'joints', 'triangles', 'lit', 'blocks')}), flush=True)
 
 
 def command_built(args):
@@ -546,6 +568,12 @@ def main(argv=None):
     sub.add_argument('--piece', choices=['straight', 'merge', 'crane'], default='straight',
                      help="a straight 10 m piece, a 30 m merge of the next row's track into this one, or 10 m of a gantry crane's runway rail")
     sub.set_defaults(run=command_track)
+    sub = commands.add_parser('bar', help='pieces of a modular bar counter, built to one cross-section, as model folders a game set reads')
+    sub.add_argument('--output', required=True, help="a folder under the set's output root: each piece gets <style>-<piece>-s<seed> in it")
+    sub.add_argument('--style', default='club', help="the counter's materials: club, neon, scrap or lounge (`bar.STYLES`, which refuses any other)")
+    sub.add_argument('--piece', action='append', default=[], help='limit to these pieces (repeatable): straight1, straight2, straight3, cornerOut, cornerIn, end, backbar1, backbar2 (`bar.PIECES`, `bar.SHELF_PIECES`); a backbar is the counter against the wall under shelves of bottles')
+    sub.add_argument('--seed', type=int, default=0, help='the seed of its maps')
+    sub.set_defaults(run=command_bar)
     sub = commands.add_parser('local', help="a sheet's props made on the shared ComfyUI instead of through Meshy, one after another")
     sub.add_argument('--set', required=True, help='the sheet set: a prop it states the same as another is refused'); sub.add_argument('--references', required=True, help='folder holding one reference picture of each prop')
     sub.add_argument('--bindings', required=True, help='local JSON with absolute comfyInput and comfyOutput'); sub.add_argument('--output', required=True, help='folder that takes one fresh folder per prop, <prefix><name>-<attempt>')
