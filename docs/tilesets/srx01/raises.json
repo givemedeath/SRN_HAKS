@@ -1,0 +1,42 @@
+{
+ "schemaVersion": 1,
+ "kind": "tilekit-raises",
+ "set": "srx01",
+ "pack": "srn_t_srx01",
+ "prefix": "srx01_h",
+ "from": 15,
+ "to": 3,
+ "keep": 6,
+ "riser": 0.2,
+ "note": "2026-12-07: srx01's step is 1 m and the Toolset's raise tool lifts ground at most three steps, so a raise is 3 m. The source sets' 15 m cliffs, stairs, raised streets and the fences and walls along them are rebuilt 3 m high under models of their own; the tiles keep their numbers.",
+ "tiles": [
+  {"tile": 1, "model": "dgt04_a01_01", "kind": "cliff"},
+  {"tile": 2, "model": "dgt04_a02_01", "kind": "cliff"},
+  {"tile": 3, "model": "dgt04_a03_01", "kind": "cliff"},
+  {"tile": 4, "model": "dgt04_a04_01", "kind": "cliff"},
+  {"tile": 22, "model": "dgt04_l11_01", "kind": "fence"},
+  {"tile": 23, "model": "dgt04_l12_01", "kind": "fence"},
+  {"tile": 301, "model": "dgt04_l25_01", "kind": "fence"},
+  {"tile": 302, "model": "dgt04_l26_01", "kind": "fence"},
+  {"tile": 425, "model": "dgt05_f25_90", "kind": "fence"},
+  {"tile": 426, "model": "dgt05_f25_91", "kind": "fence"},
+  {"tile": 262, "model": "dgw01_d36_01", "kind": "block"},
+  {"tile": 293, "model": "rdt01_e15_01", "kind": "wall"},
+  {"tile": 294, "model": "rdt01_e16_01", "kind": "wall"},
+  {"tile": 50, "model": "dgt04_a05_01", "kind": "stair"},
+  {"tile": 291, "model": "dgt04_a05_02", "kind": "stair"},
+  {"tile": 292, "model": "dgt04_a05_03", "kind": "stair"},
+  {"tile": 74, "model": "dgt04_c06_04", "kind": "street"},
+  {"tile": 266, "model": "dgt04_c06_08", "kind": "street"}
+ ],
+ "offPalette": ["Stairway", "Street_Raise"],
+ "offPaletteNote": "The Toolset paints only tiles that rise one step (1 m) inside themselves; these rise 3 m, so it cannot place them (2026-12-07). The game shows and walks them: they are laid by tools that write the area (SRN_SPRAWLER) or by hand in the area file. Their tiles stay in the set; the raise tool never picks them, since it lifts one step at a time.",
+ "edges": [
+  {"model": "dgt05_z14_01", "name": "srx01_hz14_01"}
+ ],
+ "retired": {
+  "tiles": [267, 268, 277, 278, 429, 430, 431, 432, 433],
+  "groups": ["Transit_Tunnel_Entrance", "Arcology_Edge_01", "Arcology_Edge_02_Window", "Arcology_Corner", "Arcology_Gate_01", "Arcology_Gate_02"],
+  "reason": "Too tall for a 3 m raise: the overpass ends need about 5 m under the deck, the transit tunnel portal a train's height, and the arcology edges and gates are 10 m buildings. They keep their 15 m corners, so the raise tool never lays them, and are off the palette; an area laid with them still reads."
+ }
+}
