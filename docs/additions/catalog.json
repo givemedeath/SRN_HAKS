@@ -3321,7 +3321,7 @@
    "pack": "srn_envprop",
    "madeBy": "envkit",
    "source": "tools/envkit/sets/happenstance-game.json",
-   "provenance": "Happenstance props made locally (`srn_envprop`, `srn_2da`; 2026-12-04)",
+   "provenance": "Envkit fittings (procedural) (`srn_envprop`, `srn_2da`, `srn_t_srx02`; 2026-12-08)",
    "added": "2026-12-04",
    "blueprint": "ek_hs_cafesq",
    "category": 218
@@ -3381,7 +3381,7 @@
    "pack": "srn_envprop",
    "madeBy": "envkit",
    "source": "tools/envkit/sets/happenstance-game.json",
-   "provenance": "Happenstance props made locally (`srn_envprop`, `srn_2da`; 2026-12-04)",
+   "provenance": "Envkit fittings (procedural) (`srn_envprop`, `srn_2da`, `srn_t_srx02`; 2026-12-08)",
    "added": "2026-12-04",
    "blueprint": "ek_hs_caferd",
    "category": 218
@@ -3398,7 +3398,7 @@
    },
    "madeBy": "envkit",
    "source": "tools/envkit/sets/happenstance-game.json",
-   "provenance": "Happenstance props made locally (`srn_envprop`, `srn_2da`; 2026-12-04)",
+   "provenance": "Envkit fittings (procedural) (`srn_envprop`, `srn_2da`, `srn_t_srx02`; 2026-12-08)",
    "added": "2026-12-04",
    "blueprint": "ek_hs_cocktail",
    "category": 218
@@ -3439,7 +3439,7 @@
    "pack": "srn_envprop",
    "madeBy": "envkit",
    "source": "tools/envkit/sets/happenstance-game.json",
-   "provenance": "Happenstance props made locally (`srn_envprop`, `srn_2da`; 2026-12-04)",
+   "provenance": "Envkit fittings (procedural) (`srn_envprop`, `srn_2da`, `srn_t_srx02`; 2026-12-08)",
    "added": "2026-12-04",
    "blueprint": "ek_hs_vent",
    "category": 215
@@ -3519,7 +3519,7 @@
    },
    "madeBy": "envkit",
    "source": "tools/envkit/sets/happenstance-game.json",
-   "provenance": "Happenstance props made locally (`srn_envprop`, `srn_2da`; 2026-12-04)",
+   "provenance": "Envkit fittings (procedural) (`srn_envprop`, `srn_2da`, `srn_t_srx02`; 2026-12-08)",
    "added": "2026-12-04",
    "blueprint": "ek_hs_arterm",
    "category": 214
@@ -3531,7 +3531,7 @@
    "pack": "srn_envprop",
    "madeBy": "envkit",
    "source": "tools/envkit/sets/happenstance-game.json",
-   "provenance": "Happenstance props made locally (`srn_envprop`, `srn_2da`; 2026-12-04)",
+   "provenance": "Envkit fittings (procedural) (`srn_envprop`, `srn_2da`, `srn_t_srx02`; 2026-12-08)",
    "added": "2026-12-04",
    "blueprint": "ek_hs_booth",
    "category": 218
@@ -3543,7 +3543,7 @@
    "pack": "srn_envprop",
    "madeBy": "envkit",
    "source": "tools/envkit/sets/happenstance-game.json",
-   "provenance": "Happenstance props made locally (`srn_envprop`, `srn_2da`; 2026-12-04)",
+   "provenance": "Envkit fittings (procedural) (`srn_envprop`, `srn_2da`, `srn_t_srx02`; 2026-12-08)",
    "added": "2026-12-04",
    "blueprint": "ek_hs_boothcnr",
    "category": 218
@@ -3572,7 +3572,7 @@
    "pack": "srn_envprop",
    "madeBy": "envkit",
    "source": "tools/envkit/sets/happenstance-game.json",
-   "provenance": "Happenstance props made locally (`srn_envprop`, `srn_2da`; 2026-12-04)",
+   "provenance": "Envkit fittings (procedural) (`srn_envprop`, `srn_2da`, `srn_t_srx02`; 2026-12-08)",
    "added": "2026-12-04",
    "blueprint": "ek_hs_meeting",
    "category": 218
@@ -3584,7 +3584,7 @@
    "pack": "srn_envprop",
    "madeBy": "envkit",
    "source": "tools/envkit/sets/happenstance-game.json",
-   "provenance": "Happenstance props made locally (`srn_envprop`, `srn_2da`; 2026-12-04)",
+   "provenance": "Envkit fittings (procedural) (`srn_envprop`, `srn_2da`, `srn_t_srx02`; 2026-12-08)",
    "added": "2026-12-04",
    "blueprint": "ek_hs_fan",
    "category": 215
@@ -4315,7 +4315,7 @@
    "pack": "srn_envprop",
    "madeBy": "envkit",
    "source": "tools/envkit/sets/happenstance-game.json",
-   "provenance": "Happenstance props made locally (`srn_envprop`, `srn_2da`; 2026-12-04)",
+   "provenance": "Envkit fittings (procedural) (`srn_envprop`, `srn_2da`, `srn_t_srx02`; 2026-12-08)",
    "added": "2026-12-08",
    "blueprint": "ek_hs_booth1",
    "category": 218
@@ -4327,7 +4327,7 @@
    "pack": "srn_envprop",
    "madeBy": "envkit",
    "source": "tools/envkit/sets/happenstance-game.json",
-   "provenance": "Happenstance props made locally (`srn_envprop`, `srn_2da`; 2026-12-04)",
+   "provenance": "Envkit fittings (procedural) (`srn_envprop`, `srn_2da`, `srn_t_srx02`; 2026-12-08)",
    "added": "2026-12-08",
    "blueprint": "ek_hs_ventc",
    "category": 215

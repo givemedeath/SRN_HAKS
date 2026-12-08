@@ -1656,7 +1656,8 @@ Fourteen more follow the same day (rows 22997-23010): wall speaker `ek_hs_speake
 `ek_hs_sconce`, cash register `ek_hs_register`, AR gaming cabinet `ek_hs_arterm`, booth bench and corner booth
 `ek_hs_booth` and `ek_hs_boothcnr`, DJ booth `ek_hs_djbooth`, meeting table `ek_hs_meeting`, ceiling fan
 `ek_hs_fan` and a broad-leaved planter `ek_hs_planterb`. Their origin is the same: redrawn locally from the sheet
-and generated locally. Eight whose small parts matter (booth, corner booth, ceiling fan, sconce, DJ booth, meeting
+and generated locally (the vent grille, AR cabinet, two booths, meeting table and fan, and the two cafe tables and the
+cocktail table of the first nineteen, were built in code instead on 2026-12-08: see "Envkit fittings (procedural)"). Eight whose small parts matter (booth, corner booth, ceiling fan, sconce, DJ booth, meeting
 table, cash register and planter) were remeshed on a finer grid (384) and reduced to 12,000-40,000 triangles, the
 planter to 49,000, where the reduction stopped; the others to 3,000. Colour maps are 1024, and 2048 for the two
 booths, the DJ booth and the meeting table. The booth was redrawn as a bench without its table, which every

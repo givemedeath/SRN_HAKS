@@ -7,8 +7,8 @@ that has to join (the booth bench and its corner came out in two leathers on two
 40,000 triangles with ten chairs fused to it). User, 2026-12-08: "procedurally generate all of these as well and show me
 side by side comparisons", and of the first build, "polish them all up". Each is a few boxes, turned shapes and one
 section carried along a line, painted from an atlas of patches (`_Atlas`), a patch to a material. The AR gaming cabinet
-followed (user, 2026-12-08, of the generated one seen in the rebuilt bar: "looks like the AR game station needs a rework
- too").
+followed (user, 2026-12-08, of the generated one seen in the rebuilt bar: "looks like the AR game station needs a
+rework too").
 
 Measures are in metres in the game's frame: a model's front is its +y side, z up. A piece stands on z = 0 over the middle
 of its footprint; one that hangs (the fan, the ceiling grille) is built from z = 0 up and a game set lifts it."""
@@ -425,6 +425,7 @@ def _tables(piece):
 # a tube of light where they face the player; a screen lettered AR, a lit marquee over it and a control deck.
 ARCADE = (0.72, 0.75, 1.75)  # wide, deep, high
 ARCADE_PANEL = 0.03  # a side panel's thickness
+ARCADE_STICK = (0.62, 0.5)  # the stick's plate on the deck's picture: along it and down it, in the picture's heights
 # The outline from the foot of the front up, over and down the back: (y, z, the patch of the face that leaves the point, its edge lit).
 ARCADE_LINE = [(0.22, 0.0, 'door', True), (0.22, 0.78, 'dark', True), (0.375, 0.86, 'lip', True), (0.375, 0.92, 'deck', True), (0.16, 1.02, 'screen', True), (0.06, 1.5, 'dark', True),
                (0.2, 1.56, 'marquee', True), (0.2, 1.75, 'body', False), (-0.3, 1.75, 'body', False), (-0.375, 1.6, 'body', False), (-0.375, 0.0, None, False)]
@@ -487,9 +488,9 @@ def _cabinet(*, door=False, deck=False, stripes=False):
             x, y = u * wide, v; colour = colour + np.array([0.05, 0.02, 0.1]) * np.exp(-v / 0.5)[..., None]  # the screen's light on it
             for index, (bx, by) in enumerate([(1.45 + 0.3 * column + 0.08 * row, 0.34 + 0.34 * row) for row in range(2) for column in range(3)]):
                 far = np.hypot(x - bx, y - by); cap = far < 0.095; ring = (far < 0.125) & ~cap
-                colour = np.where(cap[..., None], np.array([(0.5, 0.18, 0.75), (0.75, 0.75, 0.8), (0.12, 0.5, 0.6)][index % 3]) * 0.8, np.where(ring[..., None], np.array([0.02, 0.02, 0.02]), colour))
+                colour = np.where(cap[..., None], np.array([(0.5, 0.18, 0.75), (0.75, 0.75, 0.8), (0.12, 0.5, 0.6)][index % 3]) * 0.7, np.where(ring[..., None], np.array([0.02, 0.02, 0.02]), colour))
                 bump = np.where(cap, 1.0, np.where(ring, -0.5, bump)); rough = np.where(cap, 0.3, rough)
-            far = np.hypot(x - 0.62, y - 0.5); plate = far < 0.3; colour = np.where(plate[..., None], np.array(STEEL) * 0.5, colour); metal = np.where(plate, 0.8, metal); rough = np.where(plate, 0.4, rough); bump = np.where(plate, 0.4, bump)
+            far = np.hypot(x - ARCADE_STICK[0], y - ARCADE_STICK[1]); plate = far < 0.3; colour = np.where(plate[..., None], np.array(STEEL) * 0.5, colour); metal = np.where(plate, 0.8, metal); rough = np.where(plate, 0.4, rough); bump = np.where(plate, 0.4, bump)
         return {'colour': colour, 'metal': metal, 'rough': rough, 'bump': bump}
     return paint
 
@@ -509,7 +510,8 @@ def _arcade(piece):
             point = lambda y, z: (x, y, z); paint = lambda y, z: atlas.uv('side', (0.375 - y if x > 0 else y + 0.375) / deep, 1 - z / high)
             for second, third in zip(part[1:], part[2:]):
                 made.quad([point(*part[0]), point(*second), point(*third), point(*part[0])], [paint(*part[0]), paint(*second), paint(*third), paint(*part[0])], [(np.sign(x), 0, 0)] * 4)
-    x, y = -0.155, 0.273; foot = 0.92 + (0.375 - y) / 0.215 * 0.1 - 0.012  # the stick, upright through the deck's plate
+    # The stick, upright through the plate painted on the deck: the deck's picture runs from the player's left (+x) and down to its front edge.
+    columns, rows = atlas.patches['deck'][2:]; x = inner - ARCADE_STICK[0] * rows / columns * 2 * inner; y = 0.16 + ARCADE_STICK[1] * 0.215; foot = 0.92 + (0.375 - y) / 0.215 * 0.1 - 0.012
     _lathe(made, atlas, 'shaft', (x, y, 0), [(0.011, foot), (0.011, foot + 0.085)], 8); _lathe(made, atlas, 'stick', (x, y, 0), [(0.011, foot + 0.085), (0.03, foot + 0.098), (0.034, foot + 0.12), (0.024, foot + 0.142)], 10)
     _disc(made, atlas, 'stick', (x, y, foot + 0.142), 0.024, 10)
     return made, atlas

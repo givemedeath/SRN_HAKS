@@ -211,7 +211,7 @@ class BarTest(unittest.TestCase):
             blocks = None if shelf else bar.blocks(piece); self.assertEqual(model.get('blocks'), blocks, name)  # where a corner blocks the ground
             self.assertEqual(model.get('measuredAt'), {'height': model['height'], 'square': False} if boxes or blocks else None, name)
             # one picture a style for the counters and one for the back bars: the first of each holds it, the rest show it
-            owner = name.rsplit('_', 1)[0] + ('_bb1' if shelf else '_s1')  # a flap is the counter's paint too; self.assertEqual(model.get('skin'), None if name == owner else owner, name)
+            owner = name.rsplit('_', 1)[0] + ('_bb1' if shelf else '_s1'); self.assertEqual(model.get('skin'), None if name == owner else owner, name)  # a flap is the counter's paint too
         for piece, style in (('zigzag', 'club'), ('end', 'tiki')):
             with tempfile.TemporaryDirectory() as scratch, self.assertRaisesRegex(ValueError, 'is one of .*(backbar2|lounge): '):
                 bar.build(Path(scratch) / 'piece', piece, style)
