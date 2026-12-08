@@ -2571,7 +2571,7 @@ neck with its tint and maps. The puffer jacket's shape starts from a published c
 male Human cut of SWLOR's robe 221 (`pmh0_robe221.mdl` in SWLOR_Haks `sw_pt_robe`, read as
 ASCII with its own skin weights; its file hash is in each jacket build's `robe.json`), its
 arms turned out by those weights, subdivided, fitted to each body by armorkit's robe rig,
-squared off, puffed into baffles in code and painted procedurally; none of the donor's
+squared off, its sleeves drawn up to end at the wrists, rebuilt in rows along its baffles, puffed in code and painted procedurally; none of the donor's
 texture is used. The jacket is a skin and ships as ASCII in `srn_robe`. Files: the part models, their material files, normal and
 roughness maps, tint textures (a tint texture that is one image under several names is
 kept once, the other names in `docs/armorkit/parts-copies.json`), eight inventory icons,

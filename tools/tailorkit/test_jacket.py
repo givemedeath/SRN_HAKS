@@ -32,6 +32,35 @@ class JacketTest(unittest.TestCase):
         np.testing.assert_array_equal(evened[rims], noisy[rims])
         self.assertFalse(np.allclose(evened[~rims], noisy[~rims]))
 
+    def test_a_sleeve_past_the_wrist_is_drawn_up_to_it(self):
+        frame = lambda x, z: np.array([[1, 0, 0, x], [0, 1, 0, 0], [0, 0, 1, z], [0, 0, 0, 1]], float)
+        frames = {'lforearm_g': frame(-0.2, 1.0), 'lhand_g': frame(-0.2, 0.7), 'rforearm_g': frame(0.2, 1.0), 'rhand_g': frame(0.2, 0.7)}
+        vertices = np.array([[-0.2, 0.05, 0.95], [-0.2, 0.05, 0.6], [-0.2, 0.05, 0.53], [0.0, 0.0, 0.5]])
+        arms = {'l': np.array([1.0, 1.0, 1.0, 0.0]), 'r': np.zeros(4)}
+        out = jacket.cuffed(vertices, frames, arms, from_wrist=0.15, end=0.0)
+        np.testing.assert_allclose(out[[0, 3]], vertices[[0, 3]])  # above the squeeze and off the sleeve: unmoved
+        self.assertAlmostEqual(out[2, 2], 0.7)  # the cuff's end at the wrist
+        self.assertTrue(out[2, 2] < out[1, 2] < 0.85)  # in order, within the squeeze
+        np.testing.assert_allclose(out[:, :2], vertices[:, :2])  # drawn along the forearm only
+
+    def test_a_level_cut_leaves_its_line_as_edges_and_no_cracks(self):
+        vertices, faces = tube(rings=3, height=0.4)
+        data = np.column_stack([vertices, vertices[:, 2]])
+        data, out = jacket.cut(data, faces, 3, np.ones(len(faces), bool), 0.1)
+        on = np.isclose(data[:, 3], 0.1)
+        self.assertEqual(on.sum(), 24)  # a ring of new points round the tube, on its sides and diagonals
+        edges = np.sort(np.concatenate([out[:, [0, 1]], out[:, [1, 2]], out[:, [2, 0]]]), axis=1)
+        pairs, counts = np.unique(edges, axis=0, return_counts=True)
+        self.assertEqual((counts == 1).sum(), 24)  # only the tube's two rims are open: no point sits in an edge
+        self.assertEqual((on[pairs].all(axis=1) & (counts == 2)).sum(), 24)  # the level runs along edges
+        self.assertFalse(((data[out, 3] - 0.1).min(axis=1) < -1e-9).__and__((data[out, 3] - 0.1).max(axis=1) > 1e-9).any())
+
+    def test_points_are_laid_on_the_nearest_surface(self):
+        square = np.array([[0, 0, 0], [1, 0, 0], [1, 1, 0], [0, 1, 0]], float)
+        faces = np.array([[0, 1, 2], [0, 2, 3]])
+        points = np.array([[0.3, 0.6, 0.2], [0.8, 0.1, -0.1], [1.5, 0.5, 0.3]])
+        np.testing.assert_allclose(jacket.on_surface(points, square, faces), [[0.3, 0.6, 0], [0.8, 0.1, 0], [1, 0.5, 0]], atol=1e-12)
+
     def test_an_arm_turns_out_about_its_shoulder_by_its_weights(self):
         joints = {'lbicep_g': np.array([-0.2, 0, 1.4]), 'rbicep_g': np.array([0.2, 0, 1.4])}
         points = np.array([[-0.2, 0, 1.0], [0.2, 0, 1.0], [0, 0, 1.0]])
@@ -62,12 +91,14 @@ class JacketTest(unittest.TestCase):
         vertices, faces = jacket.subdivided(*jacket.subdivided(*tube(rings=10, around=24, radius=0.15, height=0.7)))
         torso = np.array([0.0, 0.0, 0.35])
         on_arm = np.zeros(len(vertices))
-        opened, cut, kept = jacket.opened_front(vertices, faces, torso, on_arm)
+        opened, cut, kept, flag = jacket.opened_front(vertices, faces, torso, on_arm)
         self.assertLess(len(cut), len(faces))
-        edge = jacket._front_rim(opened, cut, torso)
+        edge = jacket._front_rim(cut, flag)
+        self.assertGreater(len(edge), 0)
+        self.assertFalse(np.isin(edge, np.unique(jacket.rims(cut))[np.abs(opened[np.unique(jacket.rims(cut)), 2] - 0.35) > 0.34]).all())
         share = (opened[:, 2].max() - opened[edge, 2]) / np.ptp(opened[:, 2])
         np.testing.assert_allclose(np.abs(opened[edge, 0]), jacket.OPEN[0] + (jacket.OPEN[1] - jacket.OPEN[0]) * share, atol=1e-9)
-        lined, lined_faces, lining, source = jacket.lined_front(opened, cut, torso, np.zeros(len(opened)))
+        lined, lined_faces, lining, source = jacket.lined_front(opened, cut, torso, np.zeros(len(opened)), flag)
         self.assertEqual(len(lined), len(source))
         self.assertTrue(lining[len(opened):].all() and not lining[:len(opened)].any())
         fronts = jacket.rims(cut)

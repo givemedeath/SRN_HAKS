@@ -3,7 +3,8 @@ the wrists, zipped shut. Its shape starts from a published coat (user: "start wi
 base"): SWLOR's robe 221, a fitted hip-length jacket with a stand collar, read from its ASCII model with its own skin
 weights (`donor`), its arms turned out into an A-pose by those weights and its surface subdivided (`base`). Armorkit's
 robe rig sizes and seats it on a body over the vendor's own shirt and trousers and weights it in that A-pose
-(`robe.rig`); here its trunk is wrapped round its hollows and its hem hung straight (`boxed`), and it is puffed out in
+(`robe.rig`); here its trunk is wrapped round its hollows and its hem hung straight (`boxed`), its sleeves drawn up to
+end at the wrists (`cuffed`), it is rebuilt in rows that follow its baffles (`rowed`) and puffed out in those
 baffles, horizontal round the body and in rings down the sleeves, held close at the collar, cuffs and hem (`puffed`).
 The donor is closed, its hem, cuffs and collar turned in, so it needs no lining. It is laid out and painted
 procedurally (`paint`) and written as armorkit writes a robe (`robe.model_text`), shipped as ASCII.
@@ -32,14 +33,17 @@ from .tailor import AO_DARK, STITCHED, WEATHER, _smooth, _stitches, _unit, bridg
 DONOR = 'pmh0_robe221.mdl'  # SWLOR's (sw_pt_robe), its male Human cut, fitted to every body by the rig as one armorkit robe
 # is: its female cut's sleeves are not apart from its body below the armpits, however far its arms are turned out
 ARMS_OUT = 40.0  # degrees each of the donor's arms is turned out from its side by its own weights: an A-pose `robe.sleeves` reads
-SUBDIVIDE = 2  # times each of the donor's triangles is cut in four: 654 become 10,464, a body baffle 4-5 rows deep
-SLEEVE_FROM = 0.3  # the share of a triangle's weight on an arm from which it is cut once more: a sleeve baffle 6 rows deep
+SUBDIVIDE = 2  # times each of the donor's triangles is cut in four for the rig and the fit: 654 become 10,464; after the
+# first (2,616) they are the columns `rowed` cuts in rows, each point laid back on the fitted surface (`on_surface`)
+SLEEVE_FROM = 0.3  # the share of a triangle's weight on an arm from which it is cut once more for the rig: rigged with
+# sleeves as coarse as the trunk, `robe.sleeves` misreads them and the jacket was seated half a metre high
 EVEN = (3, 0.4)  # rounds the subdivided donor is evened over its neighbours, and how far each: its facets rounded off
 SETTLE = (1, 0.35)  # rounds the puffed shell is evened over, and how far each: its creases at the hem and in the armpit settled
 HEM_BINS = 48  # directions round the trunk the hem's height is read in
 HEM_ROOM = 0.012  # metres below the waist the jacket stands outside the trunk's girth at the waist at most: it hangs straight
 BAFFLE = (0.085, 0.068)  # metres from stitch line to stitch line, round the body and down the sleeves
-PUFF = (0.004, 0.016)  # metres the shell stands out at a stitch line, and more at a baffle's middle
+PUFF = (0.006, 0.016)  # metres the shell stands out at a stitch line, and more at a baffle's middle: rowed, 2 mm
+# more at the stitch lines, the coarse columns between its points lying that far inside the fitted surface
 SNUG = ((0.05, 0.05, 0.25), (0.02, 0.04, 0.35), (0.03, 0.05, 0.3), (0.012, 0.03, 0.3))  # (from the edge, over, the least share
 # of the puff) at the collar's top, the hem, each cuff (knit bands, close) and an open jacket's zipped edges
 HIDE = ('CHEST', 'BICEPR', 'BICEPL', 'FORER', 'FOREL')  # zipped shut, it covers the shirt too; the gloves show below its cuffs
@@ -51,6 +55,10 @@ SHELL_SHADE, KNIT_SHADE = 95, 80  # drawn dark: under the shell's sheen its blac
 SHELL_ROUGH, KNIT_ROUGH = 0.45, 0.8  # the nylon shell's sheen (at 0.3 the client's reflections greyed it), the knit's none
 FAR = 9.0  # metres: a mark farther than this reads as this between corners (a cuff's distance off the sleeves)
 ZIP = (0.009, 0.0035)  # metres: the zip's half width with its tape, and its teeth's
+ROWS = 2  # edges a baffle is built with from stitch line to stitch line, its stitch line and its crest (`rowed`):
+# about 7,200 triangles on pmh0 against 23,376 subdivided (about 9,800 at 3); the subdivided donor gives the rows their columns
+CUFF = (0.15, 0.0)  # metres before the wrist joint the sleeve is squeezed from, and from it to the cuff's end: the hand
+# bends free below the cuff (the donor's sleeves ended 17 cm past the wrist, over the hands)
 
 
 def donor(path):
@@ -184,9 +192,10 @@ def refined(points, faces, chosen):
 
 
 def base(path):
-    """(vertices, faces) of the jacket's base: the donor (`donor`) A-posed (`a_posed`), welded, subdivided, its
-    sleeves once more (`refined`: a sleeve's baffles are narrower) and evened. The donor is closed, its hem, cuffs
-    and collar turned in: it needs no lining."""
+    """(vertices, faces, coarse) of the jacket's base: the donor (`donor`) A-posed (`a_posed`), welded, subdivided,
+    its sleeves once more (`refined`) and evened, for the rig and the fit; `coarse` its faces after the first cut,
+    on the same vertices, that `made` builds in rows. The donor is closed, its hem, cuffs and collar turned in: it
+    needs no lining."""
     vertices, faces, weights, joints = donor(path)
     posed = a_posed(vertices, weights, joints)
     arm = np.array([sum(share for bone, share in weight.items() if bone[1:] in ('bicep_g', 'forearm_g', 'hand_g')) / sum(weight.values())
@@ -197,10 +206,12 @@ def base(path):
     np.add.at(points, back, np.column_stack([posed, arm]))  # the arm's share rides along as a fourth coordinate
     points /= np.bincount(back)[:, None]
     faces = back[faces]
+    coarse = None
     for _ in range(SUBDIVIDE):
         points, faces = subdivided(points, faces)
+        coarse = faces if coarse is None else coarse
     points, faces = refined(points, faces, points[faces, 3].mean(axis=1) > SLEEVE_FROM)
-    return evened(points[:, :3], faces, *EVEN), faces
+    return evened(points[:, :3], faces, *EVEN), faces, coarse
 
 
 def arm_share(bones, matrix):
@@ -229,6 +240,128 @@ def boxed(vertices, faces, frames, on_arm):
     vertices = vertices.copy()
     vertices[:, :2] = torso[:2] + rel[:, :2] * scale[:, None]
     return evened(vertices, faces, 6, 0.4, keep=on_arm > 0.3)
+
+
+def cuffed(vertices, frames, arms, from_wrist=CUFF[0], end=CUFF[1]):
+    """Each sleeve drawn up its forearm so its cuff ends `end` along the forearm from the wrist joint: the donor's
+    sleeves reach over the hands, rigid on the forearms, and the hand turned out through them in the client
+    (2026-12-08). The sleeve from `from_wrist` before the wrist on is squeezed along the forearm, its turned-in cuff
+    with it."""
+    vertices = np.array(vertices, float)
+    for side in 'lr':
+        elbow, wrist = (np.asarray(frames[side + name], float)[:3, 3] for name in ('forearm_g', 'hand_g'))
+        axis = seams.unit(wrist - elbow)
+        mine = arms[side] > 0.5
+        along = (vertices - wrist) @ axis
+        reach = float(along[mine].max()) if mine.any() else end
+        if reach <= end:
+            continue
+        moved = mine & (along > -from_wrist)
+        scale = (end + from_wrist) / (reach + from_wrist)
+        vertices[moved] += np.outer((-from_wrist + (along[moved] + from_wrist) * scale) - along[moved], axis)
+    return vertices
+
+
+def cut(data, faces, column, region, level):
+    """(data, faces): every edge of a `region` face whose ends lie either side of `level` in `data[:, column]` cut
+    there, its point's row the ends' rows mixed, and every face with a cut edge split along it (cut on two edges in
+    three, on one in two toward its far corner, on three in four), so no edge keeps a point one of its faces lacks."""
+    data, faces = np.asarray(data, float), np.asarray(faces, int)
+    value = data[:, column]
+    ends = faces[region]
+    ends = np.unique(np.sort(np.concatenate([ends[:, [0, 1]], ends[:, [1, 2]], ends[:, [2, 0]]]), axis=1), axis=0)
+    ends = ends[(value[ends[:, 0]] - level) * (value[ends[:, 1]] - level) < 0]
+    if not len(ends):
+        return data, faces
+    a, b = ends[:, 0], ends[:, 1]
+    points = data[a] + ((level - value[a]) / (value[b] - value[a]))[:, None] * (data[b] - data[a])
+    points[:, column] = level
+    made = {(p, q): len(data) + k for k, (p, q) in enumerate(ends.tolist())}
+    data = np.concatenate([data, points])
+
+    def middle(p, q):
+        return made.get((p, q) if p < q else (q, p), -1)
+    out = []
+    for p, q, r in faces.tolist():
+        cuts = (middle(p, q), middle(q, r), middle(r, p))
+        many = sum(c >= 0 for c in cuts)
+        if many == 0:
+            out.append((p, q, r))
+        elif many == 3:
+            pq, qr, rp = cuts
+            out += [(p, pq, rp), (pq, q, qr), (rp, qr, r), (pq, qr, rp)]
+        elif many == 1:
+            while middle(p, q) < 0:
+                p, q, r = q, r, p
+            m = middle(p, q)
+            out += [(p, m, r), (m, q, r)]
+        else:
+            while middle(q, r) >= 0:  # turned so q-r is the edge left whole: p alone on its side of the level
+                p, q, r = q, r, p
+            pq, rp = middle(p, q), middle(r, p)
+            out.append((p, pq, rp))  # the quad (pq, q, r, rp) beyond split on its shorter diagonal
+            if np.linalg.norm(data[pq, :3] - data[r, :3]) <= np.linalg.norm(data[q, :3] - data[rp, :3]):
+                out += [(pq, q, r), (pq, r, rp)]
+            else:
+                out += [(pq, q, rp), (q, r, rp)]
+    return data, np.array(out)
+
+
+def rowed(vertices, faces, frames, matrix, arms, carried, rows=ROWS):
+    """(vertices, faces, matrix, arms, seam, carried): the jacket rebuilt in rows that follow its baffles (user, 2026-12-08):
+    cut first where its weight turns from trunk to arm (half on an arm: the armhole's `seam`), then the trunk along
+    `rows` levels a body baffle and each sleeve along as many a sleeve baffle, so every stitch line and crest is an
+    edge and the rings come out clean and even. Each new point's weights, and `carried`, are its edge's ends' mixed."""
+    vertices, faces = np.asarray(vertices, float), np.asarray(faces, int)
+    on_arm = np.maximum(arms['l'], arms['r'])
+    z = vertices[:, 2]
+    body = (z - z.min()) / BAFFLE[0]
+    sleeve = np.zeros(len(vertices))
+    for side, other in (('l', 'r'), ('r', 'l')):
+        shoulder, hand = np.asarray(frames[side + 'bicep_g'])[:3, 3], np.asarray(frames[side + 'hand_g'])[:3, 3]
+        sleeve = np.where(arms[side] >= arms[other], ((vertices - shoulder) @ seams.unit(hand - shoulder)) / BAFFLE[1], sleeve)
+    width = matrix.shape[1]
+    data = np.column_stack([vertices, matrix, arms['l'], arms['r'], on_arm - 0.5, body, sleeve, np.asarray(carried, float)])
+    turn, rise, along = 3 + width + 2, 3 + width + 3, 3 + width + 4
+    data, faces = cut(data, faces, turn, np.ones(len(faces), bool), 0.0)
+    for column, arm in ((rise, False), (along, True)):
+        region = (data[faces, turn].mean(axis=1) > 0) == arm
+        span = data[np.unique(faces[region]), column]
+        for k in range(int(np.ceil(span.min() * rows)), int(np.floor(span.max() * rows)) + 1):
+            data, faces = cut(data, faces, column, region, k / rows)
+            region = (data[faces, turn].mean(axis=1) > 0) == arm
+    keep = np.unique(faces)
+    index = np.full(len(data), -1)
+    index[keep] = np.arange(len(keep))
+    data, faces = data[keep], index[faces]
+    matrix = robe.limited(data[:, 3:3 + width])
+    return (data[:, :3], faces, matrix, {'l': data[:, 3 + width], 'r': data[:, 3 + width + 1]},
+            np.abs(data[:, turn]) < 1e-9, data[:, -1])
+
+
+def on_surface(points, vertices, faces, near=12):
+    """Each of `points` moved to the closest point of the surface (`vertices`, `faces`), sought on the `near` faces
+    whose middles lie nearest it."""
+    points, vertices, faces = np.asarray(points, float), np.asarray(vertices, float), np.asarray(faces, int)
+    near = min(near, len(faces))
+    which = scipy.spatial.cKDTree(vertices[faces].mean(axis=1)).query(points, k=near)[1].reshape(len(points), near)
+    a, b, c = (vertices[faces[which, k]] for k in range(3))  # (P, near, 3) each
+    p = points[:, None, :]
+    normal = np.cross(b - a, c - a)
+    normal /= np.maximum(np.linalg.norm(normal, axis=2, keepdims=True), 1e-12)
+    flat = p - np.einsum('pki,pki->pk', p - a, normal)[..., None] * normal
+
+    def inside(u, v, w):
+        return np.einsum('pki,pki->pk', np.cross(v - u, flat - u), normal) >= 0
+    within = inside(a, b, c) & inside(b, c, a) & inside(c, a, b)
+
+    def along(u, v):
+        t = np.clip(np.einsum('pki,pki->pk', p - u, v - u) / np.maximum(np.einsum('pki,pki->pk', v - u, v - u), 1e-12), 0, 1)
+        return u + t[..., None] * (v - u)
+    candidates = np.stack([np.where(within[..., None], flat, along(a, b)), along(b, c), along(c, a)], axis=2)  # (P, near, 3, 3)
+    candidates = candidates.reshape(len(points), near * 3, 3)
+    best = np.linalg.norm(candidates - p, axis=2).argmin(axis=1)
+    return candidates[np.arange(len(points)), best]
 
 
 def marks_of(vertices, frames, arms):
@@ -270,7 +403,7 @@ def puffed(vertices, faces, marks):
     if (np.einsum('ij,ij->i', normals, vertices - vertices.mean(axis=0)) < 0).mean() > 0.5:
         normals = -normals
     arm = marks['arm']
-    puff = PUFF[0] + PUFF[1] * ((1 - arm) * _rows(marks['body']) + arm * _rows(marks['sleeve']))
+    puff = PUFF[0] + PUFF[1] * ((1 - arm) * _rows(marks['body']) + arm * _rows(marks['sleeve'])) * (1 - marks.get('seam', 0))
     for key, (edge, over, least) in zip(('collar', 'hem', 'cuff', 'edge'), SNUG):
         if key in marks:
             puff *= np.clip((marks[key] - edge) / over, least, 1.0)
@@ -278,30 +411,51 @@ def puffed(vertices, faces, marks):
 
 
 def opened_front(vertices, faces, torso, on_arm):
-    """(vertices, faces, kept): the jacket with its front cut away in a V, `OPEN` from the middle at the collar's top
-    and at the hem, the vertices no face uses dropped; `kept` the old index of each vertex left."""
+    """(vertices, faces, kept, edge): the jacket with its front cut away in a V, `OPEN` from the middle at the
+    collar's top and at the hem, the vertices no face uses dropped; `kept` the old index of each vertex left, `edge`
+    the fronts' edges' vertices, those on rims the cut made. A point both fronts still share (the V's tip at the collar
+    on a coarse surface) is split, one for each, and each edge point set on its own front's side of the V by the faces
+    it bounds: drawn to one side, the other front's faces spanned the opening (pfh2, 2026-12-08)."""
     centre = vertices[faces].mean(axis=1)
     z = vertices[:, 2]
     share = np.clip((z.max() - centre[:, 2]) / max(float(np.ptp(z)), 1e-9), 0.0, 1.0)
     half = OPEN[0] + (OPEN[1] - OPEN[0]) * share
     cut = (centre[:, 1] > torso[1]) & (np.abs(centre[:, 0] - torso[0]) < half) & (on_arm[faces].mean(axis=1) < 0.3)
-    faces = faces[~cut]
-    kept = np.unique(faces)
+    before = {tuple(e) for e in np.sort(rims(faces), axis=1).tolist()}
+    faces = faces[~cut].copy()
+    made = np.unique(np.array([e for e in np.sort(rims(faces), axis=1).tolist() if tuple(e) not in before], int).reshape(-1, 2))
+    sides = np.sign(vertices[faces].mean(axis=1)[:, 0] - torso[0])
+    kept, edge = list(range(len(vertices))), set(made.tolist())
+    for point in made.tolist():
+        around = np.flatnonzero((faces == point).any(axis=1))
+        if (sides[around] > 0).any() and (sides[around] < 0).any():
+            twin = len(kept)
+            kept.append(point)
+            edge.add(twin)
+            for face in around[sides[around] < 0]:
+                faces[face][faces[face] == point] = twin
+    kept = np.array(kept)
+    vertices = vertices[kept].copy()
+    flag = np.zeros(len(vertices), bool)
+    flag[list(edge)] = True
+    used = np.unique(faces)
     index = np.full(len(vertices), -1)
-    index[kept] = np.arange(len(kept))
-    vertices, faces = vertices[kept].copy(), index[faces]
-    # each front's edge drawn straight: its rim's points set on the V, cut along the faces it steps through
-    edge = _front_rim(vertices, faces, torso)
+    index[used] = np.arange(len(used))
+    vertices, faces, kept, flag = vertices[used], index[faces], kept[used], flag[used]
+    # each front's edge drawn straight: its points set on the V, on the side of the faces they bound
+    edge = np.flatnonzero(flag)
+    middles = np.zeros(len(vertices))
+    np.add.at(middles, faces.ravel(), np.repeat(vertices[faces].mean(axis=1)[:, 0], 3))
+    side = np.sign(middles[edge] / np.maximum(np.bincount(faces.ravel(), minlength=len(vertices))[edge], 1) - torso[0])
     share = np.clip((z.max() - vertices[edge, 2]) / max(float(np.ptp(z)), 1e-9), 0.0, 1.0)
-    side = np.sign(vertices[edge, 0] - torso[0])
     vertices[edge, 0] = torso[0] + side * (OPEN[0] + (OPEN[1] - OPEN[0]) * share)
-    return vertices, faces, kept
+    return vertices, faces, kept, flag
 
 
-def _front_rim(vertices, faces, torso):
-    """The vertices on the fronts' edges: rim vertices ahead of the trunk within reach of the middle."""
+def _front_rim(faces, edge):
+    """The vertices on the fronts' edges: rim vertices `edge` marks (`opened_front`'s, carried through `rowed`)."""
     rim = np.unique(rims(faces))
-    return rim[(vertices[rim, 1] > torso[1]) & (np.abs(vertices[rim, 0] - torso[0]) < OPEN[1] + 0.03)]
+    return rim[np.asarray(edge, float)[rim] > 1 - 1e-6]
 
 
 def rims(faces):
@@ -311,11 +465,11 @@ def rims(faces):
     return edges[counts[back.ravel()] == 1]
 
 
-def lined_front(vertices, faces, torso, on_arm, gap=shell.GAP):
+def lined_front(vertices, faces, torso, on_arm, marked, gap=shell.GAP):
     """(vertices, faces, lining, source): an open jacket with its front panels lined `gap` inside, as `shell.lined`
     lines a whole robe, and the lining joined to the shell along each front's edge; the back and sleeves, unseen
     inside, are left unlined (`robe.BUDGET`). `lining` flags the vertices added, `source` the shell vertex each copies
-    (its weights)."""
+    (its weights); `marked` flags the fronts' edges (`_front_rim`)."""
     centre = vertices[faces].mean(axis=1)
     front = (centre[:, 1] > torso[1]) & (on_arm[faces].mean(axis=1) < 0.3)
     used = np.unique(faces[front])
@@ -326,7 +480,7 @@ def lined_front(vertices, faces, torso, on_arm, gap=shell.GAP):
     lining = copy[faces[front]][:, ::-1]
     edge = rims(faces)
     fronts = np.zeros(len(vertices), bool)
-    fronts[_front_rim(vertices, faces, torso)] = True
+    fronts[_front_rim(faces, marked)] = True
     edge = edge[(copy[edge] >= 0).all(axis=1) & fronts[edge].all(axis=1)]  # the fronts' edges
     a, b = edge[:, 0], edge[:, 1]
     band = np.concatenate([np.stack([b, a, copy[a]], axis=1), np.stack([b, copy[a], copy[b]], axis=1)])
@@ -339,24 +493,36 @@ def made(base_mesh, body_pack, body, outfit=None, open_front=False):
     """(vertices, faces, frames, bones, matrix, marks, record) of the jacket on `body`: the base rigged (`robe.rig`,
     over `outfit` = (pack folder, number), the vendor's own parts), boxed and puffed, with `open_front` cut open and
     lined behind its fronts; `marks` per vertex."""
-    fitted, faces, frames, bones, matrix, record = robe.rig(*base_mesh, body_pack, body, outfit)
+    fitted, faces, frames, bones, matrix, record = robe.rig(*base_mesh[:2], body_pack, body, outfit)
     require('coat' not in record, 'A hip-length jacket rides no coat bones')
     arms = arm_share(bones, matrix)
+    surface = boxed(cuffed(fitted, frames, arms), faces, frames, np.maximum(arms['l'], arms['r'])), faces
+    kept = np.unique(base_mesh[2])  # fitted fine, built coarse: the finer cuts' points dropped (`rowed` rebuilds them)
+    index = np.full(len(fitted), -1)
+    index[kept] = np.arange(len(kept))
+    vertices, faces, matrix = surface[0][kept], index[base_mesh[2]], matrix[kept]
+    arms = arm_share(bones, matrix)
     on_arm = np.maximum(arms['l'], arms['r'])
-    vertices = boxed(fitted, faces, frames, on_arm)
     torso = np.asarray(frames['torso_g'], float)[:3, 3]
     if open_front:
-        vertices, faces, kept = opened_front(vertices, faces, torso, on_arm)
+        vertices, faces, kept, edge = opened_front(vertices, faces, torso, on_arm)
         matrix, arms, on_arm = matrix[kept], {side: share[kept] for side, share in arms.items()}, on_arm[kept]
+    else:
+        edge = np.zeros(len(vertices), bool)
+    vertices, faces, matrix, arms, seam, edge = rowed(vertices, faces, frames, matrix, arms, edge)
+    vertices = on_surface(vertices, *surface)  # the coarse faces cut across the fitted bust and shoulders by up to 2 cm
+    on_arm = np.maximum(arms['l'], arms['r'])
     marks = marks_of(vertices, frames, arms)
+    marks['arm'] = (on_arm > 0.5 + 1e-9).astype(float)  # rowed, each part follows its own baffles to the armhole's seam
+    marks['seam'] = seam
     marks['lining'] = np.zeros(len(vertices), bool)
     marks['edge'] = np.full(len(vertices), np.inf)
     marks['open'] = bool(open_front)
     if open_front:
-        marks['edge'] = scipy.spatial.cKDTree(vertices[_front_rim(vertices, faces, torso)]).query(vertices)[0]
+        marks['edge'] = scipy.spatial.cKDTree(vertices[_front_rim(faces, edge)]).query(vertices)[0]
     vertices = puffed(vertices, faces, marks)
     if open_front:
-        vertices, faces, lining, source = lined_front(vertices, faces, torso, on_arm)
+        vertices, faces, lining, source = lined_front(vertices, faces, torso, on_arm, edge)
         matrix = matrix[source]
         marks = {key: (value[source] if np.ndim(value) == 1 and len(value) == len(source) - lining.sum() else value) for key, value in marks.items()}
         marks['lining'] = lining
