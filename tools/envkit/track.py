@@ -398,15 +398,16 @@ def maps(seed=0):
     return {'base_color': colour.clip(0, 1), 'metallic': metal.clip(0, 1), 'roughness': rough.clip(0, 1), 'normal': normal * 0.5 + 0.5}
 
 
-def write_glb(path, vertices, normals, uvs, faces):
-    """A binary glTF of one mesh under one node, from a mesh in the game's frame (`convert.TO_GAME` turned back)."""
+def write_glb(path, vertices, normals, uvs, faces, *, generator='envkit track'):
+    """A binary glTF of one mesh under one node, from a mesh in the game's frame (`convert.TO_GAME` turned back), signed
+    by the `generator` that built it."""
     blobs = [np.asarray(vertices @ convert.TO_GAME, '<f4').tobytes(), np.asarray(normals @ convert.TO_GAME, '<f4').tobytes(),
              np.asarray(uvs, '<f4').tobytes(), np.asarray(faces, '<u4').tobytes()]
     views, offset = [], 0
     for blob in blobs:
         views.append({'buffer': 0, 'byteOffset': offset, 'byteLength': len(blob)}); offset += len(blob)
     count = len(vertices); turned = vertices @ convert.TO_GAME
-    document = {'asset': {'version': '2.0', 'generator': 'envkit track'}, 'scene': 0, 'scenes': [{'nodes': [0]}], 'nodes': [{'mesh': 0}],
+    document = {'asset': {'version': '2.0', 'generator': generator}, 'scene': 0, 'scenes': [{'nodes': [0]}], 'nodes': [{'mesh': 0}],
                 'meshes': [{'primitives': [{'attributes': {'POSITION': 0, 'NORMAL': 1, 'TEXCOORD_0': 2}, 'indices': 3}]}],
                 'buffers': [{'byteLength': offset}], 'bufferViews': views,
                 'accessors': [{'bufferView': 0, 'componentType': 5126, 'count': count, 'type': 'VEC3', 'min': turned.min(0).tolist(), 'max': turned.max(0).tolist()},

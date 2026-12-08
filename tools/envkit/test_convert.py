@@ -478,6 +478,24 @@ class ConvertTests(unittest.TestCase):
         given({'source': 'meshy/x', 'height': 2.0, 'placeable': placed}); convert.load_models(path)  # a prop with nothing lit has nothing to say
         given({**lamp, 'tiles': {'ground': 'pavement', 'group': 'G', 'label': 'G', 'sets': {'dgt04': 'Concrete'}}}); convert.load_models(path)  # nor a building, lit by its tile
 
+    def test_a_model_left_as_built_says_so_where_its_boxes_were_measured(self):
+        """A bar's quarter round (2026-12-07): squared, it is turned 45 degrees and its boxes hold another part of it."""
+        built = {'source': 'bar/x', 'height': 1.1, 'square': False}; lit = {'lit': [{'box': [[0, 0, 1], [1, 1, 1.1]]}]}
+        path = self.root / 'set.json'; given = lambda model: path.write_text(json.dumps({'models': {'ek_x': model}}), encoding='utf-8')
+        given(built); self.assertIs(convert.load_models(path)['ek_x']['square'], False)
+        given({**built, 'square': True})
+        with self.assertRaisesRegex(ValueError, 'square is false'):
+            convert.load_models(path)
+        given({**built, **lit, 'measuredAt': {'height': 1.1, 'square': False}}); convert.load_models(path)
+        for stated in (1.1, {'height': 1.1}, {'height': 1.1, 'square': True}):  # measured on the model squared, or not said
+            given({**built, **lit, 'measuredAt': stated})
+            with self.assertRaisesRegex(ValueError, 'measured with the model at'):
+                convert.load_models(path)
+        given({'source': 'bar/x', 'height': 1.1, **lit, 'measuredAt': {'height': 1.1, 'square': False}})  # and a squared model's were not measured so
+        with self.assertRaisesRegex(ValueError, 'measured with the model at'):
+            convert.load_models(path)
+        self.assertIn('square', convert.PLACING); self.assertIn('square', convert.RETOUCHING)
+
     def test_a_face_seen_from_behind_is_turned_round(self):
         """The rail yard (2026-11-13): faces wound inward were holes onto whatever stood behind them."""
         corners = np.array([[x, y, z] for x in (0, 1) for y in (0, 1) for z in (0, 1)], float)

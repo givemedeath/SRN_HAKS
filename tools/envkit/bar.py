@@ -373,15 +373,22 @@ def _bottle(made, x, y, z, kind, tall, wide, skin):
     faces the room (+y), and a square one stands with a flat side to it."""
     sides, _, _, rings = BOTTLES[kind]; top, bottom = SHELF_BANDS['bottles']; turn = np.pi / 4 if sides == 4 else np.pi / 2 - np.pi / sides
     v = lambda up: (bottom - INSET - up * (bottom - top - 2 * INSET)) / SIZE
-    # Round the front half of the bottle the skin runs from edge to edge, its label in the middle; the back half is its edge's glass.
-    u = lambda angle: (skin + 0.5 + 0.46 * float(np.clip(-np.cos(angle), -1, 1)) * (1.0 if np.sin(angle) >= -1e-9 else 0.15)) / SKINS
+    # Round the facets that face the room the skin runs from edge to edge, its label in the middle. Every other facet is
+    # its edge's glass, a sliver of the skin at the edge nearer it: read by each corner's own angle, a side or a back
+    # facet ran from the skin's edge to its middle and showed half the label, mirrored (review, 2026-12-08).
+    def u(angle, facet, far):
+        if np.sin(facet) > 1e-9:
+            return (skin + 0.5 + 0.46 * float(np.clip(-np.cos(angle), -1, 1))) / SKINS
+        side = 1.0 if -np.cos(facet) >= 0 else -1.0
+        return (skin + 0.5 + side * (0.46 - 0.03 * far)) / SKINS
     at = lambda angle, width, up: (x + wide * width * np.cos(angle), y + wide * width * np.sin(angle), z + up * tall)
     for index in range(sides):
         a0, a1 = turn + 2 * np.pi * index / sides, turn + 2 * np.pi * (index + 1) / sides
         for (up0, w0), (up1, w1) in zip(rings, rings[1:]):
             lift = wide * (w0 - w1) / max(tall * (up1 - up0), 1e-9)  # a shoulder faces up as it slopes in
             flat = (np.cos((a0 + a1) / 2), np.sin((a0 + a1) / 2)); facing = (lambda angle: flat) if sides == 4 else (lambda angle: (np.cos(angle), np.sin(angle)))
-            made.quad([at(a0, w0, up0), at(a1, w0, up0), at(a1, w1, up1), at(a0, w1, up1)], [(u(a0), v(up0)), (u(a1), v(up0)), (u(a1), v(up1)), (u(a0), v(up1))],
+            middle = (a0 + a1) / 2; near, far = (0, 1) if -np.cos(middle) >= 0 else (1, 0)  # the skin's edge at the facet's corner nearer the front
+            made.quad([at(a0, w0, up0), at(a1, w0, up0), at(a1, w1, up1), at(a0, w1, up1)], [(u(a0, middle, near), v(up0)), (u(a1, middle, far), v(up0)), (u(a1, middle, far), v(up1)), (u(a0, middle, near), v(up1))],
                       [(*facing(a0), lift), (*facing(a1), lift), (*facing(a1), lift), (*facing(a0), lift)])
         made.quad([(x, y, z + tall), at(a0, rings[-1][1], 1.0), at(a1, rings[-1][1], 1.0), (x, y, z + tall)], [((skin + 0.5) / SKINS, v(0.995))] * 4, [(0, 0, 1)] * 4)
 
@@ -543,7 +550,7 @@ def build(output, piece='straight2', style='club', seed=0):
     shelf = piece in SHELF_PIECES
     vertices, normals, uvs, faces = shelf_mesh(piece, seed) if shelf else mesh(piece); pictures = shelf_maps(style, seed) if shelf else maps(style, seed)
     with fresh(output) as folder:
-        write_glb(folder / 'model.glb', vertices, normals, uvs, faces)
+        write_glb(folder / 'model.glb', vertices, normals, uvs, faces, generator='envkit bar')
         for name, picture in pictures.items():
             require(name in local.MAPS, 'An unknown map: ' + name)
             Image.fromarray((picture * 255).round().astype(np.uint8)).save(folder / f'texture_0_{name}.png')

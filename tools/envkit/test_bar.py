@@ -190,6 +190,14 @@ class BarTest(unittest.TestCase):
                 command.command_bar(asked('straight1', 'end'))
             self.assertEqual([path.name for path in Path(scratch).iterdir()], ['club-end-s0'])
 
+    def test_a_bottles_label_is_on_the_side_of_it_that_faces_the_room(self):
+        """Its sides and back are its glass: they ran from the skin's edge to its middle, half the label mirrored (review, 2026-12-08)."""
+        top, _ = bar.SHELF_BANDS['bottles']; vertices, normals, uvs, faces = bar.shelf_mesh('backbar2', 3)
+        bottles = np.unique(faces[(uvs[faces][:, :, 1] * bar.SIZE > top).all(1)]); across = (uvs[bottles, 0] * bar.SKINS) % 1 - 0.5  # through its skin, from its middle
+        away = (normals[bottles, 1] < -1e-6) & (normals[bottles, 2] < 0.99)  # what faces the wall, its cap apart
+        self.assertTrue(away.any() and (np.abs(across[away]) > 0.42).all(), float(np.abs(across[away]).min()))
+        self.assertTrue((np.abs(across[~away]) < 0.3).any())  # and the label where it is looked at
+
 
 if __name__ == '__main__':
     unittest.main()

@@ -2300,7 +2300,8 @@ def shape(model, maps, *, height, colour=1024, illumination=None, sign_tilt=None
     names the parts lit from within as boxes on the finished model (`glow.glow`); `illumination` is a ready-made glow
     map instead. `halo` ({reach, strength, core}) adds the cards that spread the lit parts' light (`glow.halo`).
     `glass` gives `glass`, its panes (`glazed`), which are no part of its own faces, and `embers` gives `embers`, its
-    beds of embers (`ember_beds`), which are none either. `placed` is the map of its places its lit parts were found by."""
+    beds of embers (`ember_beds`), which are none either. `placed` is the map of its places its lit parts were found by.
+    `square` false leaves a model built square to the game's axes as it was built (`fit`)."""
     vertices, normals, uvs, faces = read_glb(model); card = None
     vertices, normals, uvs, scale, angles = fit(vertices, normals, uvs, height, faces=faces, square=square)
     if sign_tilt is not None:
