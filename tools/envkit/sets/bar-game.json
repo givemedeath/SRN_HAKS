@@ -866,6 +866,23 @@
        2.09
       ]
      ]
+    },
+    {
+     "part": "light strip under the top",
+     "box": [
+      [
+       -0.51,
+       -0.25,
+       0.995
+      ],
+      [
+       0.51,
+       0.26,
+       1.045
+      ]
+     ],
+     "saturation": 0.6,
+     "value": 0.6
     }
    ],
    "measuredAt": 2.16,
@@ -896,6 +913,23 @@
        2.09
       ]
      ]
+    },
+    {
+     "part": "light strip under the top",
+     "box": [
+      [
+       -1.01,
+       -0.25,
+       0.995
+      ],
+      [
+       1.01,
+       0.26,
+       1.045
+      ]
+     ],
+     "saturation": 0.6,
+     "value": 0.6
     }
    ],
    "measuredAt": 2.16,
@@ -926,6 +960,57 @@
        2.09
       ]
      ]
+    },
+    {
+     "part": "light strip under the top",
+     "box": [
+      [
+       -0.51,
+       -0.25,
+       0.995
+      ],
+      [
+       0.51,
+       0.26,
+       1.045
+      ]
+     ],
+     "saturation": 0.5,
+     "value": 0.6
+    },
+    {
+     "part": "lines of light in the panels",
+     "box": [
+      [
+       -0.51,
+       0.0,
+       0.14
+      ],
+      [
+       0.51,
+       0.26,
+       0.99
+      ]
+     ],
+     "saturation": 0.5,
+     "value": 0.55
+    },
+    {
+     "part": "light in the top's edge",
+     "box": [
+      [
+       -0.51,
+       0.21,
+       1.045
+      ],
+      [
+       0.51,
+       0.26,
+       1.102
+      ]
+     ],
+     "saturation": 0.5,
+     "value": 0.55
     }
    ],
    "measuredAt": 2.16,
@@ -956,6 +1041,57 @@
        2.09
       ]
      ]
+    },
+    {
+     "part": "light strip under the top",
+     "box": [
+      [
+       -1.01,
+       -0.25,
+       0.995
+      ],
+      [
+       1.01,
+       0.26,
+       1.045
+      ]
+     ],
+     "saturation": 0.5,
+     "value": 0.6
+    },
+    {
+     "part": "lines of light in the panels",
+     "box": [
+      [
+       -1.01,
+       0.0,
+       0.14
+      ],
+      [
+       1.01,
+       0.26,
+       0.99
+      ]
+     ],
+     "saturation": 0.5,
+     "value": 0.55
+    },
+    {
+     "part": "light in the top's edge",
+     "box": [
+      [
+       -1.01,
+       0.21,
+       1.045
+      ],
+      [
+       1.01,
+       0.26,
+       1.102
+      ]
+     ],
+     "saturation": 0.5,
+     "value": 0.55
     }
    ],
    "measuredAt": 2.16,
@@ -1008,6 +1144,23 @@
        2.09
       ]
      ]
+    },
+    {
+     "part": "light strip under the top",
+     "box": [
+      [
+       -0.51,
+       -0.25,
+       0.995
+      ],
+      [
+       0.51,
+       0.26,
+       1.045
+      ]
+     ],
+     "saturation": 0.3,
+     "value": 0.8
     }
    ],
    "measuredAt": 2.16,
@@ -1038,6 +1191,23 @@
        2.09
       ]
      ]
+    },
+    {
+     "part": "light strip under the top",
+     "box": [
+      [
+       -1.01,
+       -0.25,
+       0.995
+      ],
+      [
+       1.01,
+       0.26,
+       1.045
+      ]
+     ],
+     "saturation": 0.3,
+     "value": 0.8
     }
    ],
    "measuredAt": 2.16,

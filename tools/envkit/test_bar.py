@@ -101,8 +101,17 @@ class BarTest(unittest.TestCase):
             bottles = vertices[np.unique(faces[(uvs[faces][:, :, 1] * bar.SIZE > top).all(1)])]
             self.assertTrue((np.abs(bottles[:, 0]) < wide / 2 - bar.SHELF_SIDE).all() and (np.abs(bottles[:, 1]) < bar.SHELF_DEPTH / 2).all(), piece)  # inside the unit
         self.assertEqual(bar.shelf_lit('backbar2', 'scrap'), [])
-        box, = bar.shelf_lit('backbar2', 'neon')  # the back alone: a bottle before it does not glow
+        box, *counters = bar.shelf_lit('backbar2', 'neon')  # the back alone, of what is behind the bottles: a bottle before it does not glow
         self.assertLess(box['box'][1][1], -bar.SHELF_DEPTH / 2 + 0.05)
+        self.assertEqual([one['part'] for one in counters], [one['part'] for one in bar.lit('straight2', 'neon')])  # its lower half is lit as the counter is
+        # Its lower half is the counter: the same section to the front, and the counter's own paint, row for row.
+        vertices = bar.shelf_mesh('backbar1')[0]; front = vertices[:, 1].max()
+        for reach, z in ((bar.REACH, bar.HEIGHT), (bar.BODY, bar.PLINTH), (bar.FOOT, 0.0)):
+            self.assertTrue((np.abs(vertices[:, 1] - (front - bar.REACH + reach)) + np.abs(vertices[:, 2] - z) < 1e-9).any(), (reach, z))
+        counter, unit = bar.maps('club', 1), bar.shelf_maps('club', 1)
+        for band in ('panel', 'plinth', 'lip', 'strip'):
+            (top, bottom), (from_top, from_bottom) = bar.SHELF_BANDS[band], bar.BANDS[band]
+            np.testing.assert_array_equal(unit['base_color'][top:bottom], counter['base_color'][from_top:from_bottom], band)
         with tempfile.TemporaryDirectory() as scratch:
             record = bar.build(Path(scratch) / 'unit', 'backbar1', 'lounge', 1)
             self.assertEqual((record['height'], record['depth'], record['joints']), (bar.SHELF_HEIGHT, bar.SHELF_DEPTH, []))
