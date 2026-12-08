@@ -235,7 +235,10 @@ customers outside the curve and `cornerIn` inside. A back bar is the counter aga
 bottles before a lit back; its bottles stand where its seed puts them.
 
 In the game set a built piece states `"square": false`: a conversion otherwise turns a model to its smallest box
-(a quarter round by 45 degrees) and its joints no longer lie where `bar.json` says. Its maps never repeat (the
+(a quarter round by 45 degrees) and its joints no longer lie where `bar.json` says. A piece with `lit` boxes says
+so in `measuredAt` too (`{"height": 1.1, "square": false}`): the boxes are of the piece as it was built.
+`test_bar` holds the published set to the builder's own heights and boxes, so after a change to `bar.py` copy the
+new boxes into the set, build and convert the pieces again and register them (`envkit placeables`). Its maps never repeat (the
 game does not tile a texture), so a piece's faces are cut a module at a time. A texel glows by the one place it is
 read at: where faces at several places are painted from the same rows (a back bar's top, shelves and cornice), one
 `lit` box takes in all of them. The published set is `tools/envkit/sets/bar-game.json` (`ek_bar_<c|n|s|l>_<piece>`,
@@ -1022,6 +1025,15 @@ spacing alone: `envkit onboard layout --set <set file>` writes it again as the k
   `envkit study pathnodes --tileset <tileset>` checks the path-node table against a tileset's stock tiles,
   turning each by its Orientation both ways; run it before a group goes into a tileset whose tiles were not
   looked at.
+- **A built model glows where it has no light, or a light of it is dark in part** (the club back bar's steel
+  worktop glowed in a stripe and the left of every neon back bar edge was dark, 2026-12-08). A texel glows by the
+  one place it is read at, the last face's that reads it, and a built model paints several parts from the same
+  rows. Keep each `lit` box to its light alone, draw last the faces that lie in the box wherever rows are shared,
+  and test it on the position map (`test_bar`: nothing but the lit back in its box, every edge texel in the
+  edges' box). A converted glow map (`<name>_i.dds`) shows it: read which rows of it are lit.
+- **A built piece shows a slot at a bare end, or a part of it stands through another** (the bar's posts at a cut,
+  bottles through the shelf over them, 2026-12-08). `game` reports `seenFromBehind`; look from that way before
+  the client check, and hold what is set out at random (a bottle's height) inside the room it stands in.
 
 ## Tests
 

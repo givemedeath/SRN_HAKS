@@ -24,7 +24,10 @@
      "value": 0.6
     }
    ],
-   "measuredAt": 1.1,
+   "measuredAt": {
+    "height": 1.1,
+    "square": false
+   },
    "placeable": {
     "label": "Bar Counter, Club, Straight 1 m",
     "sound": 28,
@@ -56,7 +59,10 @@
      "value": 0.6
     }
    ],
-   "measuredAt": 1.1,
+   "measuredAt": {
+    "height": 1.1,
+    "square": false
+   },
    "placeable": {
     "label": "Bar Counter, Club, Straight 2 m",
     "sound": 28,
@@ -88,7 +94,10 @@
      "value": 0.6
     }
    ],
-   "measuredAt": 1.1,
+   "measuredAt": {
+    "height": 1.1,
+    "square": false
+   },
    "placeable": {
     "label": "Bar Counter, Club, Straight 3 m",
     "sound": 28,
@@ -120,7 +129,10 @@
      "value": 0.6
     }
    ],
-   "measuredAt": 1.1,
+   "measuredAt": {
+    "height": 1.1,
+    "square": false
+   },
    "placeable": {
     "label": "Bar Counter, Club, Corner, Outside",
     "sound": 28,
@@ -152,7 +164,10 @@
      "value": 0.6
     }
    ],
-   "measuredAt": 1.1,
+   "measuredAt": {
+    "height": 1.1,
+    "square": false
+   },
    "placeable": {
     "label": "Bar Counter, Club, Corner, Inside",
     "sound": 28,
@@ -184,7 +199,10 @@
      "value": 0.6
     }
    ],
-   "measuredAt": 1.1,
+   "measuredAt": {
+    "height": 1.1,
+    "square": false
+   },
    "placeable": {
     "label": "Bar Counter, Club, End Cap",
     "sound": 28,
@@ -250,7 +268,10 @@
      "value": 0.55
     }
    ],
-   "measuredAt": 1.1,
+   "measuredAt": {
+    "height": 1.1,
+    "square": false
+   },
    "placeable": {
     "label": "Bar Counter, Neon, Straight 1 m",
     "sound": 28,
@@ -316,7 +337,10 @@
      "value": 0.55
     }
    ],
-   "measuredAt": 1.1,
+   "measuredAt": {
+    "height": 1.1,
+    "square": false
+   },
    "placeable": {
     "label": "Bar Counter, Neon, Straight 2 m",
     "sound": 28,
@@ -382,7 +406,10 @@
      "value": 0.55
     }
    ],
-   "measuredAt": 1.1,
+   "measuredAt": {
+    "height": 1.1,
+    "square": false
+   },
    "placeable": {
     "label": "Bar Counter, Neon, Straight 3 m",
     "sound": 28,
@@ -448,7 +475,10 @@
      "value": 0.55
     }
    ],
-   "measuredAt": 1.1,
+   "measuredAt": {
+    "height": 1.1,
+    "square": false
+   },
    "placeable": {
     "label": "Bar Counter, Neon, Corner, Outside",
     "sound": 28,
@@ -514,7 +544,10 @@
      "value": 0.55
     }
    ],
-   "measuredAt": 1.1,
+   "measuredAt": {
+    "height": 1.1,
+    "square": false
+   },
    "placeable": {
     "label": "Bar Counter, Neon, Corner, Inside",
     "sound": 28,
@@ -580,7 +613,10 @@
      "value": 0.55
     }
    ],
-   "measuredAt": 1.1,
+   "measuredAt": {
+    "height": 1.1,
+    "square": false
+   },
    "placeable": {
     "label": "Bar Counter, Neon, End Cap",
     "sound": 28,
@@ -678,7 +714,10 @@
      "value": 0.8
     }
    ],
-   "measuredAt": 1.1,
+   "measuredAt": {
+    "height": 1.1,
+    "square": false
+   },
    "placeable": {
     "label": "Bar Counter, Lounge, Straight 1 m",
     "sound": 18,
@@ -710,7 +749,10 @@
      "value": 0.8
     }
    ],
-   "measuredAt": 1.1,
+   "measuredAt": {
+    "height": 1.1,
+    "square": false
+   },
    "placeable": {
     "label": "Bar Counter, Lounge, Straight 2 m",
     "sound": 18,
@@ -742,7 +784,10 @@
      "value": 0.8
     }
    ],
-   "measuredAt": 1.1,
+   "measuredAt": {
+    "height": 1.1,
+    "square": false
+   },
    "placeable": {
     "label": "Bar Counter, Lounge, Straight 3 m",
     "sound": 18,
@@ -774,7 +819,10 @@
      "value": 0.8
     }
    ],
-   "measuredAt": 1.1,
+   "measuredAt": {
+    "height": 1.1,
+    "square": false
+   },
    "placeable": {
     "label": "Bar Counter, Lounge, Corner, Outside",
     "sound": 18,
@@ -806,7 +854,10 @@
      "value": 0.8
     }
    ],
-   "measuredAt": 1.1,
+   "measuredAt": {
+    "height": 1.1,
+    "square": false
+   },
    "placeable": {
     "label": "Bar Counter, Lounge, Corner, Inside",
     "sound": 18,
@@ -838,7 +889,10 @@
      "value": 0.8
     }
    ],
-   "measuredAt": 1.1,
+   "measuredAt": {
+    "height": 1.1,
+    "square": false
+   },
    "placeable": {
     "label": "Bar Counter, Lounge, End Cap",
     "sound": 18,
@@ -858,12 +912,12 @@
       [
        -0.51,
        -0.24,
-       1.09
+       1.102
       ],
       [
        0.51,
        -0.22,
-       2.09
+       2.078
       ]
      ]
     },
@@ -885,7 +939,10 @@
      "value": 0.6
     }
    ],
-   "measuredAt": 2.16,
+   "measuredAt": {
+    "height": 2.16,
+    "square": false
+   },
    "placeable": {
     "label": "Back Bar, Club, 1 m",
     "sound": 28,
@@ -905,12 +962,12 @@
       [
        -1.01,
        -0.24,
-       1.09
+       1.102
       ],
       [
        1.01,
        -0.22,
-       2.09
+       2.078
       ]
      ]
     },
@@ -932,7 +989,10 @@
      "value": 0.6
     }
    ],
-   "measuredAt": 2.16,
+   "measuredAt": {
+    "height": 2.16,
+    "square": false
+   },
    "placeable": {
     "label": "Back Bar, Club, 2 m",
     "sound": 28,
@@ -952,12 +1012,12 @@
       [
        -0.51,
        -0.24,
-       1.09
+       1.102
       ],
       [
        0.51,
        -0.22,
-       2.09
+       2.078
       ]
      ]
     },
@@ -1013,7 +1073,10 @@
      "value": 0.55
     }
    ],
-   "measuredAt": 2.16,
+   "measuredAt": {
+    "height": 2.16,
+    "square": false
+   },
    "placeable": {
     "label": "Back Bar, Neon, 1 m",
     "sound": 28,
@@ -1033,12 +1096,12 @@
       [
        -1.01,
        -0.24,
-       1.09
+       1.102
       ],
       [
        1.01,
        -0.22,
-       2.09
+       2.078
       ]
      ]
     },
@@ -1094,7 +1157,10 @@
      "value": 0.55
     }
    ],
-   "measuredAt": 2.16,
+   "measuredAt": {
+    "height": 2.16,
+    "square": false
+   },
    "placeable": {
     "label": "Back Bar, Neon, 2 m",
     "sound": 28,
@@ -1136,12 +1202,12 @@
       [
        -0.51,
        -0.24,
-       1.09
+       1.102
       ],
       [
        0.51,
        -0.22,
-       2.09
+       2.078
       ]
      ]
     },
@@ -1163,7 +1229,10 @@
      "value": 0.8
     }
    ],
-   "measuredAt": 2.16,
+   "measuredAt": {
+    "height": 2.16,
+    "square": false
+   },
    "placeable": {
     "label": "Back Bar, Lounge, 1 m",
     "sound": 18,
@@ -1183,12 +1252,12 @@
       [
        -1.01,
        -0.24,
-       1.09
+       1.102
       ],
       [
        1.01,
        -0.22,
-       2.09
+       2.078
       ]
      ]
     },
@@ -1210,7 +1279,10 @@
      "value": 0.8
     }
    ],
-   "measuredAt": 2.16,
+   "measuredAt": {
+    "height": 2.16,
+    "square": false
+   },
    "placeable": {
     "label": "Back Bar, Lounge, 2 m",
     "sound": 18,

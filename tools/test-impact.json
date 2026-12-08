@@ -662,7 +662,9 @@
     "tools/envkit/test_bar.py": [
       "tools/envkit/bar.py",
       "tools/envkit/convert.py",
-      "tools/envkit/local.py"
+      "tools/envkit/glow.py",
+      "tools/envkit/local.py",
+      "tools/envkit/sets/bar-game.json"
     ],
     "tools/envkit/test_built.py": [
       "tools/envkit/__init__.py",

@@ -46,7 +46,7 @@ TREAD, STRINGER, RAIL, POST = (0.04,), (0.05, 0.22), (0.045, 0.045), (0.045, 0.0
 GLASS_COLOUR, GLASS_STRENGTH, GLASS_FLAT, GLASS_MOST, GLASS_PICTURE = (150, 170, 185), 0.25, 0.02, 8, 64  # a pane's colour and how much of it is added to what stands behind; metres its corners may stand off its plane; its most corners; its picture's width
 LIGHT_NEAR = 0.3  # metres a placeable's cast light may stand from the model: the game draws a flare where it stands
 CLOSE_NEAR = 0.02  # how near one of the model's own vertices a closing face's stated corner lies, metres
-PLACING = ('lift', 'turn', 'signTilt', 'length', 'level')  # what, with its height, places a model's parts: the boxes of a game set are on the model as lifted, turned, tilted, stretched and levelled
+PLACING = ('lift', 'turn', 'signTilt', 'length', 'level', 'square')  # what, with its height, places a model's parts: the boxes of a game set are on the model as lifted, turned, tilted, stretched and levelled, and as squared to the axes or left as it was built
 RETOUCHING = ('turn', 'length', 'level', 'tone', 'paint', 'copy', 'smooth', 'mesh', 'fence', 'frame', 'close', 'clear', 'inside', 'wheels', 'fill', 'built', 'move', 'glass', 'embers', 'square')  # what of a game set `shape` takes to turn, clear, close and retouch a model
 WHEEL_BACK = 0.68  # metres from a car's middle to the back of each wheel: a wheelset's backs stand 1.360 m apart on standard gauge (track.GAUGE)
 WHEEL_BLEND = 0.15  # metres over which a truck drawn in to gauge eases back to the car round it
@@ -1920,7 +1920,8 @@ def load_models(path):
     mean we have to generate it as one single mesh"): `parts` places other models of the set in it, each
     {model, at: [x, y, z], turn} in metres on this one and turned a quarter at a time, with a texture of its own (`part_textures`).
     `measuredAt` is how the model stood when its boxes, fences, door and fade height were measured: its height, or
-    {height, lift, turn, signTilt, length, level} with each of the five the model states. `length` draws the model out (or in)
+    {height, lift, turn, signTilt, length, level, square} with each of the six the model states. `square` false keeps a model built square to the
+    axes as it was built, where any other is turned to its smallest box (`fit`). `length` draws the model out (or in)
     along the longer side of its footprint to that many metres, its height and width kept (`stretched`). A model that states any measurement states
     it, and it must be how the model stands still. `placeable` gives it a row in the placeables table: its label
     and the row of placeableobjsnds.2da it sounds like, and optionally the palette `category` its blueprint is offered
@@ -2150,7 +2151,7 @@ def load_models(path):
         require('measuredAt' in model if measured else True, 'A model that states boxes, fences, a door or a fade height says how it stood when they were measured '
                 f'(measuredAt: {json.dumps(stands if len(stands) > 1 else model["height"])}, if they were measured on the model as it is now): ' + name)
         stated = model.get('measuredAt'); stated = {'height': stated} if number(stated) else stated
-        require('measuredAt' not in model or (isinstance(stated, dict) and all(number(value) for value in stated.values()) and stated == stands),
+        require('measuredAt' not in model or (isinstance(stated, dict) and all(number(value) or (key == 'square' and value is False) for key, value in stated.items()) and stated == stands),
                 f'The boxes, fences, door and fade height of a model were measured with the model at {told(stated) if isinstance(stated, dict) else json.dumps(stated)} '
                 f'and it is now at {told(stands)}: measure them again on the model as it is, and say so in measuredAt: ' + name)
     for name, model in data['models'].items():

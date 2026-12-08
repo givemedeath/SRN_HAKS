@@ -7,7 +7,7 @@ from pathlib import Path
 import numpy as np
 from PIL import Image
 
-from . import bar, convert, local
+from . import bar, convert, glow, local
 
 
 def _outline(piece, joint):
@@ -120,6 +120,50 @@ class BarTest(unittest.TestCase):
         with tempfile.TemporaryDirectory() as scratch:
             record = bar.build(Path(scratch) / 'unit', 'backbar1', 'lounge', 1)
             self.assertEqual((record['height'], record['depth'], record['joints']), (bar.SHELF_HEIGHT, bar.SHELF_DEPTH, []))
+
+    def test_a_back_bars_lights_are_its_lights_alone_and_whole(self):
+        """A texel glows by the one place it is read at, and the shelves, cornice and uprights are painted from the
+        counter's rows: a steel worktop glowed in a stripe and half of each neon edge was dark (review, 2026-12-08)."""
+        size = 256; rows = lambda band: slice(*(edge * size // bar.SIZE for edge in bar.SHELF_BANDS[band]))
+        vertices, _, uvs, faces = bar.shelf_mesh('backbar2', 0); where, covered = glow.position_map(vertices, uvs, faces, size)
+        back, *_, edges = bar.shelf_lit('backbar2', 'neon')
+        held = glow.inside(where, covered, back['box']); within = np.zeros_like(held); within[rows('back')] = True
+        self.assertTrue(held[rows('back')].mean() > 0.9); self.assertFalse((held & ~within).any())  # the lit back, and nothing else of the unit
+        self.assertEqual(edges['part'], 'light in the edges of the top and the shelves')
+        lip = np.zeros_like(held); lip[rows('lip')] = True; lip &= covered
+        self.assertTrue(glow.inside(where, covered, edges['box'])[lip].all())  # every edge of the top's material is in its box
+
+    def test_no_bottle_stands_up_into_what_is_over_its_shelf(self):
+        top, _ = bar.SHELF_BANDS['bottles']; under = bar.SHELF_HEIGHT - bar.CORNICE
+        for seed in range(6):
+            vertices, _, uvs, faces = bar.shelf_mesh('backbar2', seed); z = vertices[np.unique(faces[(uvs[faces][:, :, 1] * bar.SIZE > top).all(1)])][:, 2]
+            for over in (*(shelf - bar.SHELF_BOARD for shelf in bar.SHELVES[1:]), under):
+                self.assertFalse(((z > over - bar.BOTTLE_CLEAR + 1e-9) & (z < over + bar.SHELF_BOARD - 1e-9)).any(), (seed, over))
+
+    def test_a_cut_closes_its_posts_and_a_panel_is_painted_at_its_own_height(self):
+        for piece in ('straight1', 'straight3'):
+            vertices, normals, _, _ = bar.mesh(piece); proud = np.abs(vertices[:, 1] - (bar.BODY + bar.PROUD)) < 1e-9
+            for way in (-1.0, 1.0):  # the post's end at either cut, looking out of the piece
+                self.assertTrue((proud & (np.abs(normals[:, 0] - way) < 1e-9) & (np.abs(vertices[:, 0] - way * np.ptp(vertices[:, 0]) / 2) < 1e-9)).any(), (piece, way))
+        rise = bar.HEIGHT - bar.TOP - bar.PLINTH
+        for y0, z0, y1, z1, band, across0, across1, _ in bar.profile():
+            if band in ('panel', 'back') and {z0, z1} == {bar.PLINTH, bar.HEIGHT - bar.TOP - bar.STRIP}:  # the face under the strip, front and back
+                self.assertEqual({across0, across1}, {1.0, bar.STRIP / rise}, band)
+
+    def test_the_published_set_states_what_the_builder_gives(self):
+        """Its boxes are copies of the builder's: a measure changed here leaves the set lighting the model that was."""
+        models = json.loads((Path(__file__).parent / 'sets' / 'bar-game.json').read_text(encoding='utf-8'))['models']
+        pieces = {piece.lower(): piece for piece in bar.PIECES + bar.SHELF_PIECES}; self.assertEqual(len(models), len(bar.STYLES) * len(pieces))
+        for name, model in models.items():
+            style, piece, seed = model['source'].removeprefix('bar/').split('-'); piece = pieces[piece]; shelf = piece in bar.SHELF_PIECES
+            self.assertEqual(seed, 's0', name); self.assertIs(model['square'], False, name)
+            self.assertEqual(model['height'], bar.SHELF_HEIGHT if shelf else bar.HEIGHT, name)
+            boxes = bar.shelf_lit(piece, style) if shelf else bar.lit(piece, style)
+            self.assertEqual(model.get('lit', []), boxes, name)
+            self.assertEqual(model.get('measuredAt'), {'height': model['height'], 'square': False} if boxes else None, name)
+        for piece, style in (('zigzag', 'club'), ('end', 'tiki')):
+            with tempfile.TemporaryDirectory() as scratch, self.assertRaisesRegex(ValueError, 'is one of .*(backbar2|lounge): '):
+                bar.build(Path(scratch) / 'piece', piece, style)
 
 
 if __name__ == '__main__':

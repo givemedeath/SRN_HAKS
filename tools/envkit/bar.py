@@ -66,7 +66,9 @@ def profile():
     for sign, face in ((1, 'panel'), (-1, 'back')):
         rise = HEIGHT - TOP - PLINTH  # the face's height: a strip of light, where the style has one, over the panel
         runs = [(FOOT, 0.0, FOOT, PLINTH, 'plinth', 1.0, 0.0, (sign, 0)), (FOOT, PLINTH, BODY, PLINTH, 'plain', 0.2, 0.3, (0, 1)),
-                (BODY, PLINTH, BODY, HEIGHT - TOP - STRIP, face, 1.0, STRIP / rise if face == 'back' else 0.0, (sign, 0)),
+                # Either face's band is painted `rise` high, its top STRIP behind the strip: the face under the strip stops short of it
+                # (the front's ran to the band's top, its panels squeezed and an unlit band of them under the strip; review, 2026-12-08).
+                (BODY, PLINTH, BODY, HEIGHT - TOP - STRIP, face, 1.0, STRIP / rise, (sign, 0)),
                 (BODY, HEIGHT - TOP - STRIP, BODY, HEIGHT - TOP, face if face == 'back' else 'strip', STRIP / rise if face == 'back' else 1.0, 0.0, (sign, 0)),
                 (BODY, HEIGHT - TOP, REACH, HEIGHT - TOP, 'plain', 0.5, 0.6, (0, -1)), (REACH, HEIGHT - TOP, REACH, HEIGHT, 'lip', 1.0, 0.0, (sign, 0))]
         runs = [(sign * y0, z0, sign * y1, z1, band, a0, a1, facing) for y0, z0, y1, z1, band, a0, a1, facing in runs]
@@ -128,16 +130,21 @@ def _cut(made, sample, outward):
         made.quad(corners, [(0.05 + 0.1 * (y + REACH), _v('plain', 0.7 + 0.25 * z / HEIGHT)) for y, z in ((y0, z0), (y1, z0), (y1, z1), (y0, z1))], [normal] * 4)
 
 
-def _post(made, place, facing, side, v=None):
+def _post(made, place, facing, side, v=None, closed=False):
     """Half a post at a module's end, standing PROUD of the panels from the plinth to the top: `place(along, out, z)`
     gives a point `along` metres into the module from its end and `out` metres from the counter's middle, `facing(x)`
-    the way a face looks that looks `x` along the module (0 straight out). `side` is 0 at a module's start, 1 at its end."""
+    the way a face looks that looks `x` along the module (0 straight out, 1 on into it, -1 back out of it). `side` is 0
+    at a module's start, 1 at its end. `closed` gives it its end face, where the piece is cut off there: a cut
+    closes the counter's section and the post stands proud of that (a slot the game drew nothing in; review, 2026-12-08)."""
     half = POST / 2; u = lambda along: along / MODULE if side == 0 else 1 - along / MODULE; v = v or _v
     low, high = PLINTH, HEIGHT - TOP
     made.quad([place(0.0, BODY + PROUD, low), place(half, BODY + PROUD, low), place(half, BODY + PROUD, high), place(0.0, BODY + PROUD, high)],
               [(u(0.0), v('panel', 1.0)), (u(half), v('panel', 1.0)), (u(half), v('panel', 0.0)), (u(0.0), v('panel', 0.0))], [facing(0)] * 4)
     made.quad([place(half, BODY, low), place(half, BODY + PROUD, low), place(half, BODY + PROUD, high), place(half, BODY, high)],
               [(u(half * 0.5), v('panel', 1.0)), (u(half * 0.8), v('panel', 1.0)), (u(half * 0.8), v('panel', 0.0)), (u(half * 0.5), v('panel', 0.0))], [facing(1)] * 4)
+    if closed:  # where the piece stops: the post's own end, which no next piece's post stands against
+        made.quad([place(0.0, BODY, low), place(0.0, BODY + PROUD, low), place(0.0, BODY + PROUD, high), place(0.0, BODY, high)],
+                  [(u(half * 0.2), v('panel', 1.0)), (u(half * 0.5), v('panel', 1.0)), (u(half * 0.5), v('panel', 0.0)), (u(half * 0.2), v('panel', 0.0))], [facing(-1)] * 4)
 
 
 def _made(piece):
@@ -165,7 +172,7 @@ def _made(piece):
             made.quad([(0.0, 0.0, HEIGHT), rim[0], rim[1], (0.0, 0.0, HEIGHT)], [flat((0.0, 0.0)), flat(rim[0]), flat(rim[1]), flat((0.0, 0.0))], [(0, 0, 1)] * 4)
         return made
     modules = line(piece)
-    for samples in modules:  # each module's faces have the whole of the maps' width, so the maps start again at every panel
+    for number, samples in enumerate(modules):  # each module's faces have the whole of the maps' width, so the maps start again at every panel
         for index, (first, second) in enumerate(zip(samples, samples[1:])):
             u0, u1 = index / (len(samples) - 1), (index + 1) / (len(samples) - 1)
             for y0, z0, y1, z1, band, across0, across1, facing in profile():
@@ -175,8 +182,8 @@ def _made(piece):
         for side, sample in ((0, samples[0]), (1, samples[-1])):
             heading = sample[2]; sense = 1 if side == 0 else -1  # into the module from its end
             step = lambda along, out, z, sample=sample, sense=sense: tuple(np.array(_across(sample, out, z)) + sense * along * np.array([np.cos(sample[2]), np.sin(sample[2]), 0.0]))
-            look = lambda x, heading=heading, sense=sense: ((-np.sin(heading), np.cos(heading), 0.0) if x == 0 else (sense * np.cos(heading), sense * np.sin(heading), 0.0))
-            _post(made, step, look, side)
+            look = lambda x, heading=heading, sense=sense: ((-np.sin(heading), np.cos(heading), 0.0) if x == 0 else (x * sense * np.cos(heading), x * sense * np.sin(heading), 0.0))
+            _post(made, step, look, side, closed=(number, side) in ((0, 0), (len(modules) - 1, 1)))
     _cut(made, modules[0][0], -1); _cut(made, modules[-1][-1], 1)
     return made
 
@@ -282,7 +289,7 @@ def maps(style='club', seed=0):
         figure = 0.1 * grain(rows, 2.5, 200) + 0.07 * np.sin(55 * z + 2.5 * grain(rows, 40, 300)) + 0.05 * grain(rows, 50, 50)
         face = base * (1 + figure)[..., None]; inlay = np.abs(z - 0.1) < 0.008
         face = np.where(inlay[..., None], trim * (1 + 0.06 * grain(rows, 1, 60))[..., None], face)
-        metal[rows_at] = np.where(inlay, 0.9, 0.0); rough[rows_at] = np.where(inlay, 0.3, 0.3); bump = 0.15 * figure; dirt = 0.05
+        metal[rows_at] = np.where(inlay, 0.9, 0.0); rough[rows_at] = 0.3; bump = 0.15 * figure; dirt = 0.05  # polished wood and polished brass alike
     grime = 1 - dirt * _smooth(0.35, 0.0, z)[..., None] * (0.6 + 0.4 * _smooth(-1, 1, grain(rows, 30, 30)))[..., None]
     face = face * grime * _shade(bump)[..., None]
     nearness = _smooth(0.0, POST / 2, np.minimum(u, 1 - u) * MODULE) * np.ones((rows, 1))  # 0 at the module's end, the post's middle
@@ -350,6 +357,7 @@ SHELVES = (HEIGHT, 1.44, 1.76)  # the heights bottles stand at: the worktop's ba
 # Rows of its maps: the counter's own bands (the top's in fewer rows), then what is the back bar's alone.
 SHELF_BANDS = {'panel': (0, 384), 'plinth': (384, 440), 'lip': (440, 468), 'strip': (468, 488), 'top': (488, 584), 'wood': (584, 648), 'back': (648, 768), 'bottles': (768, 1024)}
 SKINS = 8  # bottles' paintings, side by side in their band
+BOTTLE_CLEAR = 0.015  # the least room between a bottle's top and what is over its shelf
 SHELF_PIECES = ('backbar1', 'backbar2')
 # A bottle's shape: the sides it is turned in, how tall and wide it is (metres, from-to), and its rings (how far up it, its width there).
 BOTTLES = {'tall': (10, (0.29, 0.34), (0.036, 0.041), [(0.0, 1.0), (0.55, 1.0), (0.64, 0.82), (0.72, 0.36), (0.96, 0.33), (1.0, 0.4)]),
@@ -411,15 +419,14 @@ def shelf_mesh(piece, seed=0):
     modules = int(piece[len('backbar'):]); half = modules * MODULE / 2; back, front = -SHELF_DEPTH / 2, SHELF_DEPTH / 2; shelf_front = back + SHELF_UPPER
     made = _Mesh(); rng = np.random.default_rng([seed, modules]); under = SHELF_HEIGHT - CORNICE; shift = front - REACH  # the counter's middle, were it whole
     runs = [run for run in profile() if run[4] != 'top' and run[0] >= 0 and run[2] >= 0]; v = lambda band, across: _box_v('wood' if band == 'plain' else band, across)
-    for module in range(modules):  # each module's faces have the whole of the maps' width
-        x0, x1 = -half + module * MODULE, -half + (module + 1) * MODULE
-        for y0, z0, y1, z1, band, across0, across1, (ny, nz) in runs:
-            made.quad([(x0, y0 + shift, z0), (x1, y0 + shift, z0), (x1, y1 + shift, z1), (x0, y1 + shift, z1)],
-                      [(0, v(band, across0)), (1, v(band, across0)), (1, v(band, across1)), (0, v(band, across1))], [(0, ny, nz)] * 4)
-        _post(made, lambda along, out, z, x0=x0: (x0 + along, out + shift, z), lambda x: (0, 1, 0) if x == 0 else (1, 0, 0), 0, v=v)
-        _post(made, lambda along, out, z, x1=x1: (x1 - along, out + shift, z), lambda x: (0, 1, 0) if x == 0 else (-1, 0, 0), 1, v=v)
-        deep = SHELF_DEPTH / (2 * REACH)
-        made.quad([(x0, front, HEIGHT), (x1, front, HEIGHT), (x1, back, HEIGHT), (x0, back, HEIGHT)], [(0, v('top', 0.0)), (1, v('top', 0.0)), (1, v('top', deep)), (0, v('top', deep))], [(0, 0, 1)] * 4)
+    spans = [(-half + module * MODULE, -half + (module + 1) * MODULE) for module in range(modules)]  # each module's faces have the whole of the maps' width
+    # What stands over the counter is drawn first and the counter last. A texel glows by the one place it is read at, the
+    # last face's that reads it (`glow.position_map`), and the shelves, the cornice and the uprights are painted from the
+    # counter's own rows: drawn last, the cornice's ends put half of every lit edge outside its box, and its underside
+    # and the uprights' sides, inside the lit back's, lit a stripe across a steel worktop (review, 2026-12-08).
+    for x in [-half + SHELF_SIDE / 2, half - SHELF_SIDE / 2, *(-half + module * MODULE for module in range(1, modules))]:
+        _upright(made, x, back, shelf_front, HEIGHT, under)
+    for module, (x0, x1) in enumerate(spans):
         for at in SHELVES[1:]:
             _slab(made, (x0, back, at - SHELF_BOARD), (x1, shelf_front, at))
         _slab(made, (x0, back, under), (x1, shelf_front + 0.04, SHELF_HEIGHT), ends=(('-x',) if module == 0 else ()) + (('+x',) if module == modules - 1 else ()))
@@ -430,17 +437,25 @@ def shelf_mesh(piece, seed=0):
     for x, facing in ((-half, -1), (half, 1)):  # the unit's ends: the counter's section, cut flat
         for y1, z0, z1 in ((FOOT + shift, 0.0, PLINTH), (BODY + shift, PLINTH, HEIGHT - TOP), (front, HEIGHT - TOP, HEIGHT)):
             made.quad([(x, back, z0), (x, y1, z0), (x, y1, z1), (x, back, z1)], [(0.0, _box_v('wood', z0 / HEIGHT)), (0.45, _box_v('wood', z0 / HEIGHT)), (0.45, _box_v('wood', z1 / HEIGHT)), (0.0, _box_v('wood', z1 / HEIGHT))], [(facing, 0, 0)] * 4)
-    for x in [-half + SHELF_SIDE / 2, half - SHELF_SIDE / 2, *(-half + module * MODULE for module in range(1, modules))]:
-        _upright(made, x, back, shelf_front, HEIGHT, under)
+    for module, (x0, x1) in enumerate(spans):  # the counter itself
+        for y0, z0, y1, z1, band, across0, across1, (ny, nz) in runs:
+            made.quad([(x0, y0 + shift, z0), (x1, y0 + shift, z0), (x1, y1 + shift, z1), (x0, y1 + shift, z1)],
+                      [(0, v(band, across0)), (1, v(band, across0)), (1, v(band, across1)), (0, v(band, across1))], [(0, ny, nz)] * 4)
+        _post(made, lambda along, out, z, x0=x0: (x0 + along, out + shift, z), lambda x: (0, 1, 0) if x == 0 else (x, 0, 0), 0, v=v, closed=module == 0)
+        _post(made, lambda along, out, z, x1=x1: (x1 - along, out + shift, z), lambda x: (0, 1, 0) if x == 0 else (-x, 0, 0), 1, v=v, closed=module == modules - 1)
+        deep = SHELF_DEPTH / (2 * REACH)
+        made.quad([(x0, front, HEIGHT), (x1, front, HEIGHT), (x1, back, HEIGHT), (x0, back, HEIGHT)], [(0, v('top', 0.0)), (1, v('top', 0.0)), (1, v('top', deep)), (0, v('top', deep))], [(0, 0, 1)] * 4)
     kinds = list(BOTTLES); room = 2 * half - 2 * SHELF_SIDE - 0.06
-    for at in SHELVES:
+    for at, above in zip(SHELVES, (*(shelf - SHELF_BOARD for shelf in SHELVES[1:]), under)):  # each shelf, and the underside of what is over it
         count = 6 * modules
         for index in range(count):
             x = -half + SHELF_SIDE + 0.03 + (index + 0.5 + rng.uniform(-0.12, 0.12)) * room / count
             if any(abs(x - (-half + module * MODULE)) < SHELF_SIDE / 2 + 0.06 for module in range(1, modules)):
                 continue  # a divider stands here
             kind = kinds[int(rng.integers(len(kinds)))]; _, tall, wide, _ = BOTTLES[kind]
-            _bottle(made, x, back + SHELF_UPPER / 2 + rng.uniform(-0.03, 0.05), at, kind, rng.uniform(*tall), rng.uniform(*wide), int(rng.integers(SKINS)))
+            y, tall, wide, skin = back + SHELF_UPPER / 2 + rng.uniform(-0.03, 0.05), rng.uniform(*tall), rng.uniform(*wide), int(rng.integers(SKINS))
+            # No taller than its shelf has room for: a tall one stood up through the board over it (review, 2026-12-08).
+            _bottle(made, x, y, at, kind, min(tall, above - at - BOTTLE_CLEAR), wide, skin)
     vertices, normals, uvs, faces = made.arrays()
     return vertices - _middle(vertices), normals, uvs, faces
 
@@ -501,7 +516,9 @@ def shelf_lit(piece, style):
         return []
     half = int(piece[len('backbar'):]) * MODULE / 2; front, back = SHELF_DEPTH / 2, -SHELF_DEPTH / 2
     span = lambda y0, y1, z0, z1: [[round(-half - 0.01, 3), round(y0, 3), round(z0, 3)], [round(half + 0.01, 3), round(y1, 3), round(z1, 3)]]
-    boxes = [{'part': 'the lit back behind the bottles', 'box': span(back + 0.01, back + 0.03, HEIGHT - 0.01, SHELF_HEIGHT - CORNICE + 0.01)},
+    # The lit back alone: clear of the worktop it stands on and of the cornice over it. The shelves and the uprights pass
+    # through the box, and none of their texels is placed there (`shelf_mesh` draws the counter after them).
+    boxes = [{'part': 'the lit back behind the bottles', 'box': span(back + 0.01, back + 0.03, HEIGHT + 0.002, SHELF_HEIGHT - CORNICE - 0.002)},
              {'part': 'light strip under the top', 'box': span(back, front + 0.01, HEIGHT - TOP - STRIP - 0.005, HEIGHT - TOP + 0.005), **look['glow']}]
     if look['panel'] == 'neon':
         boxes.append({'part': 'lines of light in the panels', 'box': span(0.0, front + 0.01, PLINTH + 0.02, HEIGHT - TOP - STRIP - 0.01), 'saturation': 0.5, 'value': 0.55})
@@ -519,6 +536,8 @@ def build(output, piece='straight2', style='club', seed=0):
     hash. Returns that record."""
     from PIL import Image
     require(isinstance(seed, int) and seed >= 0, 'A seed is a whole number from 0')
+    require(piece in PIECES + SHELF_PIECES, 'A piece of bar is one of ' + ', '.join(PIECES + SHELF_PIECES) + ': ' + str(piece))
+    require(style in STYLES, 'A style of bar is one of ' + ', '.join(STYLES) + ': ' + str(style))
     shelf = piece in SHELF_PIECES
     vertices, normals, uvs, faces = shelf_mesh(piece, seed) if shelf else mesh(piece); pictures = shelf_maps(style, seed) if shelf else maps(style, seed)
     with fresh(output) as folder:
