@@ -92,7 +92,7 @@ class Built(unittest.TestCase):
             self.assertTrue((REPO / 'srn_t_srx01' / f'{model}.mdl').is_file(), model)
 
     def test_a_join_is_walked_across_and_stays_in_its_tile(self):
-        for path in sorted((REPO / 'sources' / 'srn_t_srx01').glob('*.mdl')):
+        for path in sorted((REPO / 'sources' / 'srn_t_srx01').glob(f'{SPEC["prefix"]}*.mdl')):  # the joins: the ramps are test_ramps'
             with self.subTest(model=path.stem):
                 _, _, nodes = geometry.parse(path.read_text(encoding='ascii')); walk = [node for node in nodes if node.kind == 'aabb']
                 self.assertEqual(len(walk), 1); points = np.array(walk[0].verts)

@@ -193,14 +193,15 @@ def layout(found, fill, columns=COLUMNS):
 
 def seconds(walkers):
     """How long the longest walk is given, from the walkers' start."""
-    return max(len(walker['legs']) for walker in walkers) * LEG + 40.0
+    return max(walker.get('wait', 0.0) + len(walker['legs']) * LEG for walker in walkers) + 40.0
 
 
 def script(walkers, area):
     """(functions, statement) of the walkers for review's entry script (`more`): each walker made in the area tagged
     `area` at its first point, as its appearance, sent along its legs and logging `<PREFIX> walk=<tag> leg=<n> at=x,y,z` on each arrival and
     `trace=x,y,z` four times a second until it reaches its last leg (a trace cut short would leave a late leg's route
-    unseen, and so straight)."""
+    unseen, and so straight). A walker's `wait` (seconds, optional) holds it back, so two walkers sharing a narrow way
+    (the check area's one stair) do not block each other."""
     at = 'FloatToString(v.x,7,2)+","+FloatToString(v.y,7,2)+","+FloatToString(v.z,6,2)'
     lines = [f'void Arrived(string who,int n) {{ vector v=GetPosition(OBJECT_SELF); WriteTimestampedLogEntry("{PREFIX} walk="+who+" leg="+IntToString(n)+" at="+{at}); '
              'if(n==GetLocalInt(OBJECT_SELF,"LAST")) SetLocalInt(OBJECT_SELF,"WALKED",1); }',
@@ -215,7 +216,7 @@ def script(walkers, area):
                 f'SetLocalInt(c,"LAST",{len(legs) - 1}); WriteTimestampedLogEntry("{PREFIX} walk={tag} made="+IntToString(GetIsObjectValid(c))+" app="+IntToString(GetAppearanceType(c))); '
                 f'AssignCommand(c,DelayCommand(3.5,Trace("{tag}",{ticks})));']
         body += [f'  AssignCommand(c,DelayCommand({4 + number * .1:.1f},Go("{tag}",{number},{x:.3f},{y:.3f},{z:.3f})));' for number, (_, _, (x, y, z)) in enumerate(legs)]
-        lines.append('\n'.join(body) + ' }'); calls.append(f'  DelayCommand({index * .2:.1f},W{index}());')
+        lines.append('\n'.join(body) + ' }'); calls.append(f'  DelayCommand({index * .2 + walker.get("wait", 0.0):.1f},W{index}());')
     lines.append('void Walk() {\n' + '\n'.join(calls) + '\n}')
     return '\n'.join(lines), f'DelayCommand({START:.1f},Walk());'
 

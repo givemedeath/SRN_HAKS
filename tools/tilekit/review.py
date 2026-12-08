@@ -403,7 +403,7 @@ def door(tag, generic, position, bearing, opened=0):
 
 
 def area_documents(tag, title, tileset, width, height, laid, light, lamps=None, props=(), doors=()):
-    """{file: document} of one area: its tiles as laid ({(column, row): (tile number, turn)}, every cell), its lighting
+    """{file: document} of one area: its tiles as laid ({(column, row): (tile number, turn) or (tile number, turn, Tile_Height)}, every cell), its lighting
     one of LIGHTS, nothing standing in it but `props` (`prop_rows`) and `doors` ([{row, position, bearing, opened}],
     `door`). lamps: {main, source} switches every tile's own lights on, as a builder does in the Toolset: each a row of
     lightcolor.2da for both of that kind, 0 for off."""
@@ -413,8 +413,8 @@ def area_documents(tag, title, tileset, width, height, laid, light, lamps=None, 
     cells = []
     for row in range(height):
         for column in range(width):
-            cell = copy.deepcopy(template); number, turn = laid[(column, row)]
-            cell['Tile_ID'] = field('int', number); cell['Tile_Orientation'] = field('int', turn)
+            cell = copy.deepcopy(template); number, turn, *up = laid[(column, row)]  # (number, turn) or (number, turn, Tile_Height)
+            cell['Tile_ID'] = field('int', number); cell['Tile_Orientation'] = field('int', turn); cell['Tile_Height'] = field('int', up[0] if up else 0)
             for kind, key in (('main', 'Tile_MainLight'), ('source', 'Tile_SrcLight')):
                 for which in (1, 2):
                     cell[f'{key}{which}'] = field('byte', int((lamps or {}).get(kind, 0)))
