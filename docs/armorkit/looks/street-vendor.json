@@ -150,13 +150,31 @@
   },
   {
    "resref": "srn_vendorjkt",
-   "name": "Street Food Vendor's Outfit, Puffer Jacket",
+   "name": "Street Food Vendor's Outfit, Puffer Jacket Zipped",
    "parts": {
     "neck": 4020,
     "chest": 4020,
     "belt": 4022,
     "pelvis": 4020,
     "robe": 4020,
+    "shoulder": 0,
+    "bicep": 4020,
+    "forearm": 4020,
+    "hand": 4020,
+    "thigh": 4020,
+    "shin": 4020,
+    "foot": 4020
+   }
+  },
+  {
+   "resref": "srn_vendorjko",
+   "name": "Street Food Vendor's Outfit, Puffer Jacket Open",
+   "parts": {
+    "neck": 4020,
+    "chest": 4020,
+    "belt": 4022,
+    "pelvis": 4020,
+    "robe": 4021,
     "shoulder": 0,
     "bicep": 4020,
     "forearm": 4020,

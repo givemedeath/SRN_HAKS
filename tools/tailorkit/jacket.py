@@ -8,8 +8,13 @@ baffles, horizontal round the body and in rings down the sleeves, held close at 
 The donor is closed, its hem, cuffs and collar turned in, so it needs no lining. It is laid out and painted
 procedurally (`paint`) and written as armorkit writes a robe (`robe.model_text`), shipped as ASCII.
 
+Worn open (`made(open_front=True)`, robe 4021 beside the zipped 4020; user, 2026-12-08: "both zipped and unzipped
+versions"), its front is cut away in a narrow V that widens to the hem (`OPEN`), as the sheet's cold-weather layer
+hangs, its front panels lined behind (`lined_front`) and a half zip down each edge; the shirt shows, only the arms
+are hidden.
+
 Channels: the shell's nylon in the first cloth, the knit collar, cuffs and hem band in the second, the zip in the
-first metal."""
+first metal; an open jacket's lining in the second cloth."""
 
 import hashlib
 import json
@@ -18,7 +23,9 @@ from pathlib import Path
 
 import numpy as np
 
-from tools.armorkit import export, registry, robe, seams, texture
+import scipy.spatial
+
+from tools.armorkit import export, registry, robe, seams, shell, texture
 from tools.armorkit.registry import require
 from .tailor import AO_DARK, STITCHED, WEATHER, _smooth, _stitches, _unit, bridged, occlusion, relief, texels, weathered
 
@@ -29,12 +36,16 @@ SUBDIVIDE = 2  # times each of the donor's triangles is cut in four: 654 become 
 SLEEVE_FROM = 0.3  # the share of a triangle's weight on an arm from which it is cut once more: a sleeve baffle 6 rows deep
 EVEN = (3, 0.4)  # rounds the subdivided donor is evened over its neighbours, and how far each: its facets rounded off
 SETTLE = (1, 0.35)  # rounds the puffed shell is evened over, and how far each: its creases at the hem and in the armpit settled
+HEM_BINS = 48  # directions round the trunk the hem's height is read in
 HEM_ROOM = 0.012  # metres below the waist the jacket stands outside the trunk's girth at the waist at most: it hangs straight
 BAFFLE = (0.085, 0.068)  # metres from stitch line to stitch line, round the body and down the sleeves
 PUFF = (0.004, 0.016)  # metres the shell stands out at a stitch line, and more at a baffle's middle
-SNUG = ((0.05, 0.05, 0.25), (0.02, 0.04, 0.35), (0.03, 0.05, 0.3))  # (from the edge, over, the least share of the puff) at the
-# collar's top, the hem and each cuff: knit bands, close
+SNUG = ((0.05, 0.05, 0.25), (0.02, 0.04, 0.35), (0.03, 0.05, 0.3), (0.012, 0.03, 0.3))  # (from the edge, over, the least share
+# of the puff) at the collar's top, the hem, each cuff (knit bands, close) and an open jacket's zipped edges
 HIDE = ('CHEST', 'BICEPR', 'BICEPL', 'FORER', 'FOREL')  # zipped shut, it covers the shirt too; the gloves show below its cuffs
+OPEN_HIDE = ('BICEPR', 'BICEPL', 'FORER', 'FOREL')  # worn open, the shirt shows between its fronts
+OPEN = (0.05, 0.11)  # metres from the middle to each front's edge at the collar's top and at the hem, an open jacket's V
+LINING_SHADE = 90
 SIDE = 2048  # texels a side of its tint texture (`robe.BUDGET`); its normal map `robe.RELIEF_SIDE`
 SHELL_SHADE, KNIT_SHADE = 150, 110
 SHELL_ROUGH, KNIT_ROUGH = 0.3, 0.8  # the nylon shell's sheen, the knit's none
@@ -227,6 +238,15 @@ def marks_of(vertices, frames, arms):
     marks = {'arm': np.clip((on_arm - 0.3) / 0.4, 0.0, 1.0), 'body': (z - z.min()) / BAFFLE[0], 'sleeve': np.zeros(len(vertices)),
              'collar': z.max() - z, 'hem': z - z.min(), 'cuff': np.full(len(vertices), np.inf),
              'torso': np.asarray(frames['torso_g'], float)[:3, 3]}
+    # the hem is not level (it falls lower behind): each point's height above the hem in its own direction round the trunk
+    rel = vertices - marks['torso']
+    which = (((np.arctan2(rel[:, 1], rel[:, 0]) + np.pi) / (2 * np.pi) * HEM_BINS).astype(int)) % HEM_BINS
+    trunk = on_arm < 0.3
+    lowest = np.full(HEM_BINS, np.inf)
+    np.minimum.at(lowest, which[trunk], z[trunk])
+    lowest = np.where(np.isfinite(lowest), lowest, z.min())
+    lowest = np.minimum.reduce([lowest, np.roll(lowest, 1), np.roll(lowest, -1)])
+    marks['hem'] = np.where(trunk, z - lowest[which], z - z.min())
     for side in 'lr':
         shoulder, hand = np.asarray(frames[side + 'bicep_g'])[:3, 3], np.asarray(frames[side + 'hand_g'])[:3, 3]
         axis = seams.unit(hand - shoulder)
@@ -250,21 +270,94 @@ def puffed(vertices, faces, marks):
         normals = -normals
     arm = marks['arm']
     puff = PUFF[0] + PUFF[1] * ((1 - arm) * _rows(marks['body']) + arm * _rows(marks['sleeve']))
-    for key, (edge, over, least) in zip(('collar', 'hem', 'cuff'), SNUG):
-        puff *= np.clip((marks[key] - edge) / over, least, 1.0)
+    for key, (edge, over, least) in zip(('collar', 'hem', 'cuff', 'edge'), SNUG):
+        if key in marks:
+            puff *= np.clip((marks[key] - edge) / over, least, 1.0)
     return evened(vertices + puff[:, None] * normals, faces, *SETTLE)
 
 
-def made(base_mesh, body_pack, body, outfit=None):
+def opened_front(vertices, faces, torso, on_arm):
+    """(vertices, faces, kept): the jacket with its front cut away in a V, `OPEN` from the middle at the collar's top
+    and at the hem, the vertices no face uses dropped; `kept` the old index of each vertex left."""
+    centre = vertices[faces].mean(axis=1)
+    z = vertices[:, 2]
+    share = np.clip((z.max() - centre[:, 2]) / max(float(np.ptp(z)), 1e-9), 0.0, 1.0)
+    half = OPEN[0] + (OPEN[1] - OPEN[0]) * share
+    cut = (centre[:, 1] > torso[1]) & (np.abs(centre[:, 0] - torso[0]) < half) & (on_arm[faces].mean(axis=1) < 0.3)
+    faces = faces[~cut]
+    kept = np.unique(faces)
+    index = np.full(len(vertices), -1)
+    index[kept] = np.arange(len(kept))
+    vertices, faces = vertices[kept].copy(), index[faces]
+    # each front's edge drawn straight: its rim's points set on the V, cut along the faces it steps through
+    edge = _front_rim(vertices, faces, torso)
+    share = np.clip((z.max() - vertices[edge, 2]) / max(float(np.ptp(z)), 1e-9), 0.0, 1.0)
+    side = np.sign(vertices[edge, 0] - torso[0])
+    vertices[edge, 0] = torso[0] + side * (OPEN[0] + (OPEN[1] - OPEN[0]) * share)
+    return vertices, faces, kept
+
+
+def _front_rim(vertices, faces, torso):
+    """The vertices on the fronts' edges: rim vertices ahead of the trunk within reach of the middle."""
+    rim = np.unique(rims(faces))
+    return rim[(vertices[rim, 1] > torso[1]) & (np.abs(vertices[rim, 0] - torso[0]) < OPEN[1] + 0.03)]
+
+
+def rims(faces):
+    """The edges (a, b) only one face has, in that face's order."""
+    edges = np.concatenate([faces[:, [0, 1]], faces[:, [1, 2]], faces[:, [2, 0]]])
+    keys, back, counts = np.unique(np.sort(edges, axis=1), axis=0, return_inverse=True, return_counts=True)
+    return edges[counts[back.ravel()] == 1]
+
+
+def lined_front(vertices, faces, torso, on_arm, gap=shell.GAP):
+    """(vertices, faces, lining, source): an open jacket with its front panels lined `gap` inside, as `shell.lined`
+    lines a whole robe, and the lining joined to the shell along each front's edge; the back and sleeves, unseen
+    inside, are left unlined (`robe.BUDGET`). `lining` flags the vertices added, `source` the shell vertex each copies
+    (its weights)."""
+    centre = vertices[faces].mean(axis=1)
+    front = (centre[:, 1] > torso[1]) & (on_arm[faces].mean(axis=1) < 0.3)
+    used = np.unique(faces[front])
+    copy = np.full(len(vertices), -1)
+    copy[used] = len(vertices) + np.arange(len(used))
+    normals = export.vertex_normals(vertices, faces)
+    inside = vertices[used] - gap * normals[used]
+    lining = copy[faces[front]][:, ::-1]
+    edge = rims(faces)
+    fronts = np.zeros(len(vertices), bool)
+    fronts[_front_rim(vertices, faces, torso)] = True
+    edge = edge[(copy[edge] >= 0).all(axis=1) & fronts[edge].all(axis=1)]  # the fronts' edges
+    a, b = edge[:, 0], edge[:, 1]
+    band = np.concatenate([np.stack([b, a, copy[a]], axis=1), np.stack([b, copy[a], copy[b]], axis=1)])
+    source = np.concatenate([np.arange(len(vertices)), used])
+    flags = np.concatenate([np.zeros(len(vertices), bool), np.ones(len(used), bool)])
+    return np.concatenate([vertices, inside]), np.concatenate([faces, lining, band]), flags, source
+
+
+def made(base_mesh, body_pack, body, outfit=None, open_front=False):
     """(vertices, faces, frames, bones, matrix, marks, record) of the jacket on `body`: the base rigged (`robe.rig`,
-    over `outfit` = (pack folder, number), the vendor's own parts), boxed and puffed; `marks` per vertex."""
+    over `outfit` = (pack folder, number), the vendor's own parts), boxed and puffed, with `open_front` cut open and
+    lined behind its fronts; `marks` per vertex."""
     fitted, faces, frames, bones, matrix, record = robe.rig(*base_mesh, body_pack, body, outfit)
     require('coat' not in record, 'A hip-length jacket rides no coat bones')
     arms = arm_share(bones, matrix)
     on_arm = np.maximum(arms['l'], arms['r'])
     vertices = boxed(fitted, faces, frames, on_arm)
+    torso = np.asarray(frames['torso_g'], float)[:3, 3]
+    if open_front:
+        vertices, faces, kept = opened_front(vertices, faces, torso, on_arm)
+        matrix, arms, on_arm = matrix[kept], {side: share[kept] for side, share in arms.items()}, on_arm[kept]
     marks = marks_of(vertices, frames, arms)
+    marks['lining'] = np.zeros(len(vertices), bool)
+    marks['edge'] = np.full(len(vertices), np.inf)
+    if open_front:
+        marks['edge'] = scipy.spatial.cKDTree(vertices[_front_rim(vertices, faces, torso)]).query(vertices)[0]
     vertices = puffed(vertices, faces, marks)
+    if open_front:
+        vertices, faces, lining, source = lined_front(vertices, faces, torso, on_arm)
+        matrix = matrix[source]
+        marks = {key: (value[source] if np.ndim(value) == 1 and len(value) == len(source) - lining.sum() else value) for key, value in marks.items()}
+        marks['lining'] = lining
     return vertices, faces, frames, bones, matrix, marks, record
 
 
@@ -284,15 +377,18 @@ def paint(points, normals, marks, wear=0.5, opened=None):
     shade -= STITCHED * _stitches(seam, points[:, 0] + points[:, 1] + points[:, 2])
     height -= 0.0006 * (1 - _smooth(0.0, 0.004, seam))
     torso = marks['torso']
-    across = points[:, 0] - torso[0]
     front = (points[:, 1] > torso[1]) & (arm < 0.5)
-    zip_ = front & (np.abs(across) < ZIP[0])
-    teeth = zip_ & (np.abs(across) < ZIP[1])
+    if np.isfinite(marks['edge']).any():  # worn open: half a zip down each front's edge
+        across = marks['edge']
+    else:
+        across = np.abs(points[:, 0] - torso[0])
+    zip_ = front & (across < ZIP[0])
+    teeth = zip_ & (across < ZIP[1])
     shade = np.where(zip_, 70, shade)
     layer = np.where(teeth, export.LAYERS['metal1'], layer)
     shade = np.where(teeth, 150 + 40 * (np.mod(points[:, 2], 0.004) < 0.002), shade)
     height += 0.0004 * teeth
-    shade -= STITCHED * front * _stitches(np.abs(across) - ZIP[0] - 0.003, points[:, 2])
+    shade -= STITCHED * front * _stitches(across - ZIP[0] - 0.003, points[:, 2])
     knit = (marks['collar'] < SNUG[0][0]) | (marks['hem'] < SNUG[1][0]) | (marks['cuff'] < SNUG[2][0])
     knit &= ~teeth
     ribs = 0.5 + 0.5 * np.sin(2 * np.pi * (points[:, 0] + points[:, 1]) / 0.004)
@@ -300,6 +396,11 @@ def paint(points, normals, marks, wear=0.5, opened=None):
     shade = np.where(knit, KNIT_SHADE + 12 * ribs, shade)
     height = np.where(knit, 0.0003 * ribs, height)
     rough = np.where(knit, KNIT_ROUGH, rough)
+    lining = marks['lining'] > 0.5
+    layer = np.where(lining, export.LAYERS['cloth2'], layer)
+    shade = np.where(lining, LINING_SHADE, shade)
+    height = np.where(lining, 0.0, height)
+    rough = np.where(lining, KNIT_ROUGH, rough)
     if opened is not None:
         shade *= 1.0 - AO_DARK * (1.0 - np.clip(opened, 0.0, 1.0))
     shade += wear * (12 * (texture.grain(points, 0.03, seed=401) - 0.5) + 5 * (texture.grain(points, 0.004, seed=403) - 0.5))
@@ -309,13 +410,14 @@ def paint(points, normals, marks, wear=0.5, opened=None):
     return np.clip(np.round(shade), texture.SHADES[0], texture.SHADES[1]).astype(int), layer, height, rough
 
 
-def write(xatlas, output, body_pack, body, number, donor_path, outfit=None, wear=0.5):
+def write(xatlas, output, body_pack, body, number, donor_path, outfit=None, wear=0.5, open_front=False):
     """Build the jacket on `body` as robe `number` into `output` (`ascii`, `resources`, `robe.npz`, `robe.json` and
-    `bake.json` as `robe.fixture_record` writes them, but hiding the chest too: `HIDE`). The record."""
+    `bake.json` as `robe.fixture_record` writes them, but hiding the chest too when zipped: `HIDE`, `OPEN_HIDE`), worn
+    open with `open_front`. The record."""
     output = Path(output)
     for folder in (output / 'ascii', output / 'resources'):
         folder.mkdir(parents=True, exist_ok=True)
-    vertices, faces, frames, bones, matrix, marks, fit = made(base(donor_path), body_pack, body, outfit)
+    vertices, faces, frames, bones, matrix, marks, fit = made(base(donor_path), body_pack, body, outfit, open_front)
     mapping, laid, uvs, _ = texture.laid_out(xatlas, vertices, faces, SIDE)
     side = SIDE
     span = texture.texel_span(vertices[mapping], laid, uvs, side)
@@ -345,10 +447,10 @@ def write(xatlas, output, body_pack, body, number, donor_path, outfit=None, wear
     record = {'model': 'street-vendor', 'body': body, 'number': number, 'models': {'robe': name}, 'built': 'tailor', 'drawn': True,
               'donor': {'model': Path(donor_path).name, 'sha256': hashlib.sha256(Path(donor_path).read_bytes()).hexdigest()},
               'over': None if outfit is None else {'pack': Path(outfit[0]).name, 'number': outfit[1]}, 'fit': fit,
-              'triangles': int(len(welded)), 'gates': {'passed': not failures, 'failures': failures}}
+              'open': bool(open_front), 'triangles': int(len(welded)), 'gates': {'passed': not failures, 'failures': failures}}
     (output / 'robe.json').write_text(json.dumps(record, indent=1) + '\n', encoding='utf-8', newline='\n')
     shutil.copyfile(output / 'ascii' / (name + '.mdl'), output / 'resources' / (name + '.mdl'))
     bake = {'model': 'street-vendor', 'body': body, 'number': number, 'tier': robe.TIER, 'models': {'robe': name}, 'compiled': 0,
-            'ascii': ['robe'], 'hide': list(HIDE), 'built': 'tailor', 'drawn': True, 'gates': record['gates']}
+            'ascii': ['robe'], 'hide': list(OPEN_HIDE if open_front else HIDE), 'built': 'tailor', 'drawn': True, 'gates': record['gates']}
     (output / 'bake.json').write_text(json.dumps(bake, indent=1) + '\n', encoding='utf-8', newline='\n')
     return record

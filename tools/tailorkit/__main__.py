@@ -26,7 +26,7 @@ def command_build(args):
 def command_jacket(args):
     from . import jacket
     record = jacket.write(layout_library(args.xatlas), args.output, args.body_pack, args.body, args.number, args.donor,
-                          outfit=None if args.over is None else (args.over, args.over_number), wear=args.wear)
+                          outfit=None if args.over is None else (args.over, args.over_number), wear=args.wear, open_front=args.open)
     print(json.dumps({'body': args.body, 'models': record['models'], 'triangles': record['triangles'], 'gates': record['gates']}))
     if not record['gates']['passed']:
         raise SystemExit(1)
@@ -68,6 +68,7 @@ def main(argv=None):
     p.add_argument('--over', help="folder of the outfit's compiled parts it is fitted over (the vendor build's resources)")
     p.add_argument('--over-number', type=int, default=4020, help='their part number')
     p.add_argument('--wear', type=float, default=0.5)
+    p.add_argument('--open', action='store_true', help='worn open: its front cut away and lined (robe 4021), the shirt showing')
     p.set_defaults(handler=command_jacket)
     p = commands.add_parser('ledger', help="write the record of an outfit's builds for armorkit's publish --record")
     p.add_argument('ledger', help='the file to write')

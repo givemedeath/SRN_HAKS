@@ -5998,6 +5998,7 @@
       "tools/armorkit/registry.py",
       "tools/armorkit/robe.py",
       "tools/armorkit/seams.py",
+      "tools/armorkit/shell.py",
       "tools/armorkit/texture.py",
       "tools/tailorkit/tailor.py"
     ],

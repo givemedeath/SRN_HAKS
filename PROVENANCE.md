@@ -2560,7 +2560,7 @@ and work gloves (forearm and hand 4020), work trousers (pelvis, thigh and shin 4
 boots (foot 4020), a bib apron tied behind in a bow with a utility belt, pouches, sauce
 bottles and a hanging towel on the belt slot (belt 4020; belt 4021 with the apron soiled;
 belt 4022 the apron alone; belt 4023 a coated splash-resistant apron alone), and a work cap
-alone on the neck slot (neck 4020), and a quilted puffer jacket on the robe slot (robe 4020). It follows the project operator's "FRFZ Street Food Vendor" concept sheet, sent in
+alone on the neck slot (neck 4020), and a quilted puffer jacket on the robe slot, zipped (robe 4020) and worn open (robe 4021). It follows the project operator's "FRFZ Street Food Vendor" concept sheet, sent in
 chat on 2026-12-05 and not in the repository. Nothing was generated for it: every piece is
 built in code by TailorKit (`tools/tailorkit`) from the body's own parts in `srn_body`,
 stood off the skin, held to the seam contract, let fall as cloth in a local Blender where
@@ -2576,9 +2576,9 @@ texture is used. The jacket is a skin and ships as ASCII in `srn_robe`. Files: t
 roughness maps, tint textures (a tint texture that is one image under several names is
 kept once, the other names in `docs/armorkit/parts-copies.json`), eight inventory icons,
 and toolset blueprints in the sheet's colours (`srn_vendor4020.uti` to `srn_vendor4023.uti`
-and `srn_vendorjkt.uti`, the jacket over the apron alone, from `docs/armorkit/looks/street-vendor.json`). `srn_2da` gains live
+and `srn_vendorjkt.uti` and `srn_vendorjko.uti`, the jacket zipped and open over the apron alone, from `docs/armorkit/looks/street-vendor.json`). `srn_2da` gains live
 row 4020 in the chest, bicep, pelvis, legs, shin, foot, belt and neck tables and 4021 in
-the belt table (and 4022, 4023), 4020 in the robe table, installed-game derivatives as before. Hashes and the history record (the
+the belt table (and 4022, 4023), 4020 and 4021 in the robe table, installed-game derivatives as before. Hashes and the history record (the
 TailorKit build ledger: each body's bake record and the commit and code digest it was
 built with) are in `docs/armorkit/parts-handoff.json`.
 

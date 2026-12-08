@@ -58,11 +58,12 @@ class BlueprintTests(unittest.TestCase):
 
     def test_a_fixture_builds_the_blueprint_from_the_stock_clothing(self):
         built = blueprint.fixture_blueprints(self.look)
-        self.assertEqual(set(built), {'srn_vendor4020', 'srn_vendor4021', 'srn_vendor4022', 'srn_vendor4023', 'srn_vendorjkt'})
+        self.assertEqual(set(built), {'srn_vendor4020', 'srn_vendor4021', 'srn_vendor4022', 'srn_vendor4023', 'srn_vendorjkt', 'srn_vendorjko'})
         self.assertEqual(built['srn_vendor4020']['template'], blueprint.STOCK)
         self.assertEqual(built['srn_vendor4020']['fields']['xArmorPart_Belt'], ['word', 4020])
         self.assertEqual(built['srn_vendorjkt']['fields']['xArmorPart_Robe'], ['word', 4020])  # the puffer jacket, over the apron alone
         self.assertEqual(built['srn_vendorjkt']['fields']['xArmorPart_Belt'], ['word', 4022])
+        self.assertEqual(built['srn_vendorjko']['fields']['xArmorPart_Robe'], ['word', 4021])  # worn open
         json.dumps(built)
 
 

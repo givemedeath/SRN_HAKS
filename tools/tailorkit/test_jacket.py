@@ -58,6 +58,23 @@ class JacketTest(unittest.TestCase):
         self.assertLess(rise[z == 0].max(), 0.5 * rise[middle].max())
         self.assertLessEqual(rise.max(), sum(jacket.PUFF) + 1e-9)
 
+    def test_a_front_cut_open_leaves_straight_edges_and_a_lining_joined_to_them(self):
+        vertices, faces = jacket.subdivided(*jacket.subdivided(*tube(rings=10, around=24, radius=0.15, height=0.7)))
+        torso = np.array([0.0, 0.0, 0.35])
+        on_arm = np.zeros(len(vertices))
+        opened, cut, kept = jacket.opened_front(vertices, faces, torso, on_arm)
+        self.assertLess(len(cut), len(faces))
+        edge = jacket._front_rim(opened, cut, torso)
+        share = (opened[:, 2].max() - opened[edge, 2]) / np.ptp(opened[:, 2])
+        np.testing.assert_allclose(np.abs(opened[edge, 0]), jacket.OPEN[0] + (jacket.OPEN[1] - jacket.OPEN[0]) * share, atol=1e-9)
+        lined, lined_faces, lining, source = jacket.lined_front(opened, cut, torso, np.zeros(len(opened)))
+        self.assertEqual(len(lined), len(source))
+        self.assertTrue(lining[len(opened):].all() and not lining[:len(opened)].any())
+        fronts = jacket.rims(cut)
+        fronts = fronts[np.isin(fronts, edge).all(axis=1)]
+        still = {tuple(sorted(e)) for e in jacket.rims(lined_faces).tolist()}
+        self.assertFalse(any(tuple(sorted(e)) in still for e in fronts.tolist()))  # each front's edge is joined to its lining
+
 
 if __name__ == '__main__':
     unittest.main()
