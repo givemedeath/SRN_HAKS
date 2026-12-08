@@ -1464,7 +1464,9 @@ def worn_under(body, bind, parts, outfit, tokens=UNDER):
     out = dict(parts)
     for token in tokens:
         path = Path(outfit[0]) / (registry.model_name(body, token, outfit[1]) + '.mdl')
-        if path.is_file():
+        # an ASCII part is a skin the client compiles itself (a cap on the neck slot, TailorKit's street vendor): it
+        # stays on the head, above the collar, and the body's own part is kept in its place
+        if path.is_file() and path.read_bytes()[:4] == b'\0\0\0\0':
             out[token] = measure.mesh(path.read_bytes(), path.stem, np.asarray(bind[seams.BONES[token]], float))
     return out
 

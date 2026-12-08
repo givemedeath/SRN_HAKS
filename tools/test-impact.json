@@ -5956,6 +5956,7 @@
     "tools/tailorkit/__init__.py": [],
     "tools/tailorkit/__main__.py": [
       "tools/armorkit/__main__.py",
+      "tools/tailorkit/jacket.py",
       "tools/tailorkit/register.py",
       "tools/tailorkit/tailor.py"
     ],
@@ -5991,6 +5992,15 @@
       "tools/tailorkit/drape_blender.py"
     ],
     "tools/tailorkit/drape_blender.py": [],
+    "tools/tailorkit/jacket.py": [
+      "tools/armorkit/__init__.py",
+      "tools/armorkit/export.py",
+      "tools/armorkit/registry.py",
+      "tools/armorkit/robe.py",
+      "tools/armorkit/seams.py",
+      "tools/armorkit/texture.py",
+      "tools/tailorkit/tailor.py"
+    ],
     "tools/tailorkit/register.py": [
       "tools/armorkit/__init__.py",
       "tools/armorkit/registry.py"
@@ -6033,6 +6043,10 @@
       "tools/armorkit/headgear.py",
       "tools/tailorkit/__init__.py",
       "tools/tailorkit/cap.py"
+    ],
+    "tools/tailorkit/test_jacket.py": [
+      "tools/tailorkit/__init__.py",
+      "tools/tailorkit/jacket.py"
     ],
     "tools/tailorkit/test_record.py": [
       "tools/armorkit/__init__.py",
@@ -7680,6 +7694,7 @@
     "tools/tailorkit/test_apron.py",
     "tools/tailorkit/test_boot_drape.py",
     "tools/tailorkit/test_cap.py",
+    "tools/tailorkit/test_jacket.py",
     "tools/tailorkit/test_record.py",
     "tools/test_ci_result.py",
     "tools/test_ci_scope.py",

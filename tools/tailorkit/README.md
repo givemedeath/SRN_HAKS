@@ -36,7 +36,8 @@ TailorKit turns a concept sheet into a finished, procedurally built outfit regis
 - `[boot.py:Last]` / `[boot.py:slab]` - The work boot: the foot pushed onto a last with a toe box, on a slab sole of its own with a welt, arch and toe spring.
 - `[drape.py:drape]` - Garment parts let fall as cloth in Blender (`drape_blender.py`), each over its own body part, held at its joint planes; results kept in `.tmp/tailorkit-drape` by their inputs' hash.
 - `[bib.py:made]` / `[bib.py:write_belt]` - The bib apron, a skin weighted to the chest, pelvis and thighs, written with the utility belt (`[utility.py:made]`) on the belt slot: one texture, six shared channels (`BELT_CHANNELS`); the towel a danglymesh (`[bib.py:towel_held]`).
+- `[jacket.py:write]` - The puffer jacket on the robe slot (robe 4020; `python -m tools.tailorkit jacket OUTPUT --number 4020 --body pmh0 --body-pack srn_body --xatlas FOLDER --donor pmh0_robe221.mdl --over VENDOR_BUILD/resources`): SWLOR's robe 221 read with its weights and A-posed (`[jacket.py:base]`, sleeves cut finer, `[jacket.py:refined]`), fitted by armorkit's robe rig over the vendor's shirt and trousers (`robe.rig`), squared off with a straight hem (`[jacket.py:boxed]`), puffed into baffles (`[jacket.py:puffed]`) and painted (`[jacket.py:paint]`: nylon shell, knit collar, cuffs and hem, zip). It hides the chest and arms; its bake goes to the ledger beside the outfit's (`OUTPUT` = `VENDOR_BUILD/robe`).
 - `[cap.py:made]` / `[cap.py:write]` - The work cap, a ballcap skinned to the head bone in the neck part beside the body's neck, sized from armorkit's head envelope (`SNUG`, `GROWN`).
 
 ## Tests
-`python -m unittest tools.tailorkit.test_apron tools.tailorkit.test_boot_drape tools.tailorkit.test_cap tools.tailorkit.test_record`
+`python -m unittest tools.tailorkit.test_apron tools.tailorkit.test_boot_drape tools.tailorkit.test_cap tools.tailorkit.test_jacket tools.tailorkit.test_record`

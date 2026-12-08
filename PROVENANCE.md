@@ -2552,7 +2552,7 @@ per gender, the other names in `docs/armorkit/parts-copies.json`) and three neck
 by every body. Hashes and the history records (`lanyard.py`, `logo.py`) are in
 `docs/armorkit/parts-handoff.json`.
 
-## Street vendor (`srn_parts`, `srn_2da`; 2026-12-06)
+## Street vendor (`srn_parts`, `srn_robe`, `srn_2da`; 2026-12-06)
 
 The street food vendor's outfit (set `street-vendor`, model `street-vendor`) on all 20 SRN
 bodies: a striped work shirt and its sleeves (chest and bicep 4020), knit protective sleeves
@@ -2560,20 +2560,25 @@ and work gloves (forearm and hand 4020), work trousers (pelvis, thigh and shin 4
 boots (foot 4020), a bib apron tied behind in a bow with a utility belt, pouches, sauce
 bottles and a hanging towel on the belt slot (belt 4020; belt 4021 with the apron soiled;
 belt 4022 the apron alone; belt 4023 a coated splash-resistant apron alone), and a work cap
-alone on the neck slot (neck 4020). It follows the project operator's "FRFZ Street Food Vendor" concept sheet, sent in
+alone on the neck slot (neck 4020), and a quilted puffer jacket on the robe slot (robe 4020). It follows the project operator's "FRFZ Street Food Vendor" concept sheet, sent in
 chat on 2026-12-05 and not in the repository. Nothing was generated for it: every piece is
 built in code by TailorKit (`tools/tailorkit`) from the body's own parts in `srn_body`,
 stood off the skin, held to the seam contract, let fall as cloth in a local Blender where
 it drapes, and painted procedurally. The belt and neck parts are skins (the apron weighted
 to the chest, pelvis and thighs, the towel a danglymesh, the cap on the head bone) and are
 shipped as ASCII models, which the client compiles; each neck part carries that body's own
-neck with its tint and maps. Files: the part models, their material files, normal and
+neck with its tint and maps. The puffer jacket's shape starts from a published coat: the
+male Human cut of SWLOR's robe 221 (`pmh0_robe221.mdl` in SWLOR_Haks `sw_pt_robe`, read as
+ASCII with its own skin weights; its file hash is in each jacket build's `robe.json`), its
+arms turned out by those weights, subdivided, fitted to each body by armorkit's robe rig,
+squared off, puffed into baffles in code and painted procedurally; none of the donor's
+texture is used. The jacket is a skin and ships as ASCII in `srn_robe`. Files: the part models, their material files, normal and
 roughness maps, tint textures (a tint texture that is one image under several names is
 kept once, the other names in `docs/armorkit/parts-copies.json`), eight inventory icons,
-and two toolset blueprints in the sheet's colours (`srn_vendor4020.uti`,
-`srn_vendor4021.uti`, from `docs/armorkit/looks/street-vendor.json`). `srn_2da` gains live
+and toolset blueprints in the sheet's colours (`srn_vendor4020.uti` to `srn_vendor4023.uti`
+and `srn_vendorjkt.uti`, the jacket over the apron alone, from `docs/armorkit/looks/street-vendor.json`). `srn_2da` gains live
 row 4020 in the chest, bicep, pelvis, legs, shin, foot, belt and neck tables and 4021 in
-the belt table, installed-game derivatives as before. Hashes and the history record (the
+the belt table (and 4022, 4023), 4020 in the robe table, installed-game derivatives as before. Hashes and the history record (the
 TailorKit build ledger: each body's bake record and the commit and code digest it was
 built with) are in `docs/armorkit/parts-handoff.json`.
 
