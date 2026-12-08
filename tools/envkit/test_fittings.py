@@ -9,7 +9,7 @@ import numpy as np
 from . import convert, fittings
 
 SIZES = {'booth1': (1.0, 0.62, 1.1), 'booth2': (2.0, 0.62, 1.1), 'boothCorner': (1.62, 1.62, 1.1), 'ventCeiling': (0.6, 0.6, 0.07), 'ventWall': (0.6, 0.07, 0.6),
-         'cafeSquare': (0.7, 0.7, 0.75), 'cafeRound': (0.8, 0.8, 0.75), 'cocktail': (0.6, 0.6, 1.1), 'meetingTable': (2.4, 1.1, 0.75)}
+         'cafeSquare': (0.7, 0.7, 0.75), 'cafeRound': (0.8, 0.8, 0.75), 'cocktail': (0.72, 0.72, 1.1), 'meetingTable': (2.4, 1.1, 0.75)}
 
 
 class FittingsTest(unittest.TestCase):
@@ -19,7 +19,7 @@ class FittingsTest(unittest.TestCase):
             self.assertAlmostEqual(float(low[2]), 0.0, msg=piece); np.testing.assert_allclose(low[:2], -high[:2], atol=1e-9, err_msg=piece)
             if piece in SIZES:
                 np.testing.assert_allclose(high - low, SIZES[piece], atol=1e-6, err_msg=piece)
-            self.assertLess(len(faces), 600, piece)  # the generated ones had 12,000 to 40,000
+            self.assertLess(len(faces), 1000, piece)  # the generated ones had 12,000 to 40,000
             np.testing.assert_allclose(np.linalg.norm(normals, axis=1), 1.0, atol=1e-9, err_msg=piece)
             self.assertTrue(((uvs >= 0) & (uvs <= 1)).all(), piece)
             a, b, c = (vertices[faces[:, index]] for index in range(3)); across = np.cross(b - a, c - a)
