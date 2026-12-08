@@ -337,13 +337,28 @@ def stale(repo, spec_path, lock_path):
     return changed + sorted(path for path, said in lock['outputs'].items() if not (repo / path).is_file() or _hash((repo / path).read_bytes()) != said)
 
 
+def forget(repo, paths):
+    """Remove files an earlier build wrote and this one does not; a model's source takes its compiled pack copy and
+    its row in the compiled models' manifest with it (else `compile --check` finds a row with no source)."""
+    from .compiled import MANIFEST
+    repo = Path(repo); rows = []
+    for path in sorted(paths):
+        (repo / path).unlink(missing_ok=True); parts = Path(path).parts
+        if len(parts) == 3 and parts[0] == 'sources' and parts[2].lower().endswith('.mdl'):
+            (repo / parts[1] / parts[2]).unlink(missing_ok=True); rows.append(f'{parts[1]}/{parts[2]}')
+    listed = repo / MANIFEST
+    if rows and listed.is_file():
+        told = json.loads(listed.read_text(encoding='utf-8-sig'))
+        if [row for row in rows if told['models'].pop(row, None) is not None]:  # every row taken, not only up to the first
+            listed.write_text(json.dumps(told, indent=1) + '\n', encoding='utf-8', newline='\n')
+
+
 def build(repo, spec_path, lock_path):
     """Write the ramps' sources, walkmeshes and minimaps, and the lock. The sources are then compiled (`tilekit
     compile`) and the set merged again (`tilekit merge`). Returns {models, files}."""
     repo = Path(repo); spec = json.loads(Path(spec_path).read_text(encoding='utf-8')); made = work(repo, spec)
     if Path(lock_path).is_file():  # what the last build wrote and this one does not (a tile taken out of the spec) goes
-        for path in set(json.loads(Path(lock_path).read_text(encoding='utf-8'))['outputs']) - set(made):
-            (repo / path).unlink(missing_ok=True)
+        forget(repo, set(json.loads(Path(lock_path).read_text(encoding='utf-8'))['outputs']) - set(made))
     for path, data in made.items():
         (repo / path).parent.mkdir(parents=True, exist_ok=True); (repo / path).write_bytes(data)
     lock = {'schemaVersion': 1, 'kind': 'tilekit-ramps', 'inputs': {'spec': _hash(Path(spec_path).read_bytes()), **{key: _hash(path.read_bytes()) for key, path in sorted(inputs(repo, spec).items())}},

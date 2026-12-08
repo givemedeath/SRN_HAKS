@@ -189,6 +189,19 @@ class Migrating(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, 'would overwrite the originals'):  # out is an input's own folder
                 heights.migrate_paths([root / 'a' / 'town.are'], root / 'a', repo=REPO, dry=True)
             self.assertFalse((root / 'a' / 'migration-report.json').exists())
+            with self.assertRaisesRegex(ValueError, 'no .are, .mod or folder'):  # a misspelled path stops the run before anything is written
+                list(heights._area_files([root / 'a' / 'town.are', root / 'nope.are'], out))
+
+    def test_a_build_forgets_a_tile_with_its_compiled_copy_and_manifest_row(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            for one in ('sources/srn_t_x/a.mdl', 'srn_t_x/a.mdl', 'srn_t_x/a.wok', 'sources/srn_t_x/b.mdl'):
+                (root / one).parent.mkdir(parents=True, exist_ok=True); (root / one).write_bytes(b'x')
+            (root / 'sources' / 'compiled.json').write_text(json.dumps({'kind': 'tilekit-compiled-models', 'models': {'srn_t_x/a.mdl': {}, 'srn_t_x/b.mdl': {}}}), encoding='utf-8')
+            ramps.forget(root, {'sources/srn_t_x/a.mdl', 'srn_t_x/a.wok'})
+            self.assertEqual(sorted(one.relative_to(root).as_posix() for one in root.rglob('*.*')), ['sources/compiled.json', 'sources/srn_t_x/b.mdl'])
+            self.assertEqual(list(json.loads((root / 'sources' / 'compiled.json').read_text(encoding='utf-8'))['models']), ['srn_t_x/b.mdl'])
 
 
 class ClientCheck(unittest.TestCase):

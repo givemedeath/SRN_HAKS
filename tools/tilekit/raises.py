@@ -15,7 +15,8 @@ height across the mesh). The walkmesh is moved the same way and lights with it. 
 minimap and groups stay; the merge gives the tile its new model and its corners the new height (`merge`, the spec's
 `raises`).
 
-spec: {set, pack, prefix, from (metres the source tiles rise), to (metres they rise now), keep, riser, tiles: [{tile,
+spec: {set, pack, prefix, from (metres the source tiles rise), to (metres they rise now), keep, riser, low (the source
+tiles' low ground, metres: 0.2 without it), tiles: [{tile,
 model (the source model), kind: cliff | fence | wall | stair | street | block (squeezed whole)}], edges: [{model, name}]
 (the border's edge pieces from a raised corner down to a low one, rebuilt the same way and named by the edge table),
 offPalette: [group] (the rebuilt groups the Toolset cannot paint: it places only tiles that rise one step inside
@@ -28,7 +29,7 @@ from pathlib import Path
 import numpy as np
 
 from . import geometry, require
-from .ramps import SPOTS, _find, _local, _number, _renamed
+from .ramps import SPOTS, _find, _local, _number, _renamed, forget
 
 def name_of(spec, tile):
     return f'{spec["prefix"]}{tile:04d}'
@@ -48,6 +49,7 @@ def lowered(text, name, spec, kind):
     """(the rebuilt tile's uncompiled model, its walkmesh file) from the source tile's uncompiled model."""
     from tools.envkit import tile
     high = {'from': float(spec['from']), 'to': float(spec['to'])}; drop = high['from'] - high['to']; keep = float(spec['keep']); riser = float(spec['riser'])
+    low = float(spec.get('low', 0.2))  # the source tiles' low ground
     lines, root, nodes = geometry.parse(text); moves = geometry.placed(nodes); back = _local(nodes)
     require(sum(node.kind.lower() == 'aabb' for node in nodes) <= 1, f'{root} has more than one walkmesh')
     root_node = next(node for node in nodes if node.name.lower() == root.lower())
@@ -57,15 +59,15 @@ def lowered(text, name, spec, kind):
     def moved(point, face_mesh):
         x, y, z = point
         if face_mesh or stair or whole:
-            new = squeeze(z, high)
-            if stair and 0.2 < new < 0.2 + high['to'] - 1e-6 and not face_mesh:
-                new = 0.2 + round((new - 0.2) / riser) * riser
+            new = squeeze(z, high, low)
+            if stair and low < new < low + high['to'] - 1e-6 and not face_mesh:
+                new = low + round((new - low) / riser) * riser
             return (x, y, new)
-        if z >= high['from'] + 0.2 - 0.25:  # on top of the raise
+        if z >= high['from'] + low - 0.25:  # on top of the raise
             return (x, y, z - drop)
         if z <= keep:  # on the low ground: a fence or wall running up to the cliff keeps its height
             return (x, y, z)
-        return (x, y, squeeze(z, high))
+        return (x, y, squeeze(z, high, low))
 
     replaced, walk = {}, None
     for node in nodes:
@@ -75,7 +77,7 @@ def lowered(text, name, spec, kind):
             # as the visible meshes move, point by point: the top comes down, a fence or wall's collision on the low
             # ground keeps its height (else it stands a metre high behind a 3 m fence; the cliff face's walkmesh shares
             # its corners), what lies between is squeezed; a stair, a block, a cliff and a raised street's road squeezed whole
-            vertices = np.array([(point[0], point[1], squeeze(point[2], high)) if stair or whole or kind in ('street', 'cliff') else moved(point, False) for point in points], float)
+            vertices = np.array([(point[0], point[1], squeeze(point[2], high, low)) if stair or whole or kind in ('street', 'cliff') else moved(point, False) for point in points], float)
             walk = (np.round(vertices, 5), np.array([(*face[:3], face[7] if len(face) > 7 else 0) for face in node.faces], int)); replaced[id(node)] = None
         elif node.verts and node.faces:
             require(kind_ in ('trimesh', 'danglymesh'), f'{root}: {node.name} is a {kind_}, which a raise does not rebuild')
@@ -188,8 +190,7 @@ def build(repo, spec_path, lock_path):
     """Write the rebuilt tiles' sources and walkmeshes and the lock (then `compile` and `merge`)."""
     repo = Path(repo); spec = json.loads(Path(spec_path).read_text(encoding='utf-8')); made = work(repo, spec)
     if Path(lock_path).is_file():  # what the last build wrote and this one does not (a tile taken out of the spec) goes
-        for path in set(json.loads(Path(lock_path).read_text(encoding='utf-8'))['outputs']) - set(made):
-            (repo / path).unlink(missing_ok=True)
+        forget(repo, set(json.loads(Path(lock_path).read_text(encoding='utf-8'))['outputs']) - set(made))
     for path, data in made.items():
         (repo / path).parent.mkdir(parents=True, exist_ok=True); (repo / path).write_bytes(data)
     lock = {'schemaVersion': 1, 'kind': 'tilekit-raises', 'inputs': {'spec': _hash(Path(spec_path).read_bytes()), **{key: _hash(path.read_bytes()) for key, path in sorted(inputs(repo, spec).items())}},

@@ -6265,6 +6265,7 @@
     "tools/tilekit/ramps.py": [
       "tools/envkit/__init__.py",
       "tools/envkit/tile.py",
+      "tools/tilekit/compiled.py",
       "tools/tilekit/geometry.py",
       "tools/tilekit/inventory.py",
       "tools/tilekit/joins.py",
@@ -6568,6 +6569,7 @@
       "tools/tilekit/walk.py"
     ],
     "tools/tilekit/test_ramps.py": [
+      "sources/compiled.json",
       "tools/tilekit/__init__.py",
       "tools/tilekit/geometry.py",
       "tools/tilekit/heights.py",

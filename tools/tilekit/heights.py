@@ -98,6 +98,7 @@ def _area_files(paths, out=None):
     out = Path(out).resolve() if out else None; seen, given = {}, set()
     for path in paths:
         path = Path(path); inside = path.is_dir() and out is not None and path.resolve() in out.parents  # an out folder inside a scanned one
+        require(path.is_dir() or (path.is_file() and path.suffix.lower() in ('.are', '.mod')), f'{path} is no .are, .mod or folder of them')
         found = sorted(one for one in path.rglob('*') if one.suffix.lower() in ('.are', '.mod')) if path.is_dir() else [path]
         for one in found:
             if inside and out in one.resolve().parents:

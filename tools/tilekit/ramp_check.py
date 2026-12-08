@@ -90,9 +90,9 @@ WALKS = [  # (tag, appearance, [x, y, z] points): to the first, across to the se
 ]
 
 
-WAIT = {'stair.troll': 60.0, 'art-w.troll': 60.0}  # seconds: a Troll sharing a lane with a Human sets off once the Human is
-# back. Sent up together, the two met in the stair's one lane and the Troll gave up at its foot (2026-12-08); sent alone it
-# climbed to 3.2 m and back. The west lane's Troll, 0.8 m from its Human, once stopped a leg 78 m short
+WAIT = {'stair.troll': 60.0}  # seconds: the Troll sets off up the stair once the Human is back down (its walk takes about
+# 45 s). Sent up together, the two met in the stair's one lane and the Troll gave up at its foot (2026-12-08); sent alone it
+# climbed to 3.2 m and back. The west lane's walkers go side by side: held back, its Troll would meet its Human head-on
 
 
 def walkers():
