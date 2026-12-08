@@ -39,7 +39,8 @@ class BarTest(unittest.TestCase):
             for joint in bar.joints(piece):
                 self.assertTrue(wanted <= _outline(piece, joint) or piece == 'end', (piece, joint))
         # An end rounds off both sides of the run it closes: its outline at the joint is the front half's, either side.
-        self.assertEqual({point for point in _outline('end', bar.joints('end')[0]) if point[0] > 0.01}, {point for point in wanted if point[0] > 0.01})
+        ring = (round(bar.END_RING * bar.REACH, 3), bar.HEIGHT)  # on the top's line, where its paint turns to follow the rim: no corner of the section
+        self.assertEqual({point for point in _outline('end', bar.joints('end')[0]) if point[0] > 0.01} - {ring}, {point for point in wanted if point[0] > 0.01})
         self.assertEqual(bar.joints('cornerOut'), [(-0.7, 0.35, 180.0), (0.35, -0.7, -90.0)])  # a quarter turn, to a round measure
         self.assertEqual(bar.joints('cornerIn'), [(-0.7, -0.35, 180.0), (0.35, 0.7, 90.0)])
 
@@ -149,6 +150,16 @@ class BarTest(unittest.TestCase):
         for y0, z0, y1, z1, band, across0, across1, _ in bar.profile():
             if band in ('panel', 'back') and {z0, z1} == {bar.PLINTH, bar.HEIGHT - bar.TOP - bar.STRIP}:  # the face under the strip, front and back
                 self.assertEqual({across0, across1}, {1.0, bar.STRIP / rise}, band)
+
+    def test_an_ends_top_follows_its_rim(self):
+        """Laid flat, the top's edge paint ran straight and stopped where the curve began (review, 2026-12-08)."""
+        vertices, _, uvs, _ = bar._made('end').arrays(); reach = np.hypot(vertices[:, 0], vertices[:, 1])
+        top = np.isclose(vertices[:, 2], bar.HEIGHT) & (uvs[:, 1] * bar.SIZE < bar.BANDS['top'][1])  # the top's own faces, not the lip's that meet them
+        rim = top & np.isclose(reach, bar.REACH); self.assertGreater(int(rim.sum()), 20)
+        across = (uvs[:, 1] * bar.SIZE - bar.BANDS['top'][0] - bar.INSET) / (bar.BANDS['top'][1] - bar.BANDS['top'][0] - 2 * bar.INSET)
+        np.testing.assert_allclose(across[rim], 0.0, atol=1e-6)  # the paint's front edge, all the way round: laid flat it read from 0 to 1 across
+        middle = top & (reach < bar.END_RING * bar.REACH + 1e-6)
+        self.assertTrue(((across[middle] > (1 - bar.END_RING) / 2 - 1e-6) & (across[middle] < (1 + bar.END_RING) / 2 + 1e-6)).all())  # the middle keeps clear of both edges
 
     def test_the_published_set_states_what_the_builder_gives(self):
         """Its boxes are copies of the builder's: a measure changed here leaves the set lighting the model that was."""

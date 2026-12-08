@@ -32,6 +32,7 @@ POST = 0.08  # a post's width, half of it at each end of a module
 PROUD = 0.022  # how far a post stands out from the panels
 RADIUS = 1.05  # a corner's radius at the counter's middle
 STEP = np.radians(7.5)  # a curve's faces turn this far each
+END_RING = 0.8  # an end's top is laid flat out to this part of its reach and follows the rim beyond: wider than any style's edge paint
 SIZE = 1024
 INSET = 2  # pixels kept off a band's edge, so that a filtered sample stays inside it
 # Rows of the maps, top to bottom: each band is a strip of the counter's surface, run along it.
@@ -168,8 +169,13 @@ def _made(piece):
                 step = lambda along, out, z, angle=angle, sense=sense: turned(angle + sense * along / out, out, z)  # into the end from where it meets the run
                 look = lambda x, angle=angle, sense=sense: ((np.cos(angle), np.sin(angle), 0.0) if x == 0 else (-sense * np.sin(angle), sense * np.cos(angle), 0.0))
                 _post(made, step, look, side)
+            # The top's edge follows the rim: a ring of the paint's front edge, turned with the end as the lip under it is, round a
+            # middle laid flat. Laid flat to the rim, the edge's paint (a line of light, a worn rim) ran straight on and stopped
+            # where the curve began (review, 2026-12-08; user: "Yes, paint it").
+            inner = [turned(a0, END_RING * REACH, HEIGHT), turned(a1, END_RING * REACH, HEIGHT)]; ring = _v('top', (1 - END_RING) / 2)
+            made.quad([inner[0], rim[0], rim[1], inner[1]], [(u0, ring), (u0, _v('top', 0.0)), (u1, _v('top', 0.0)), (u1, ring)], [(0, 0, 1)] * 4)
             flat = lambda point: (point[0] / MODULE, _v('top', (REACH - point[1]) / (2 * REACH)))
-            made.quad([(0.0, 0.0, HEIGHT), rim[0], rim[1], (0.0, 0.0, HEIGHT)], [flat((0.0, 0.0)), flat(rim[0]), flat(rim[1]), flat((0.0, 0.0))], [(0, 0, 1)] * 4)
+            made.quad([(0.0, 0.0, HEIGHT), inner[0], inner[1], (0.0, 0.0, HEIGHT)], [flat((0.0, 0.0)), flat(inner[0]), flat(inner[1]), flat((0.0, 0.0))], [(0, 0, 1)] * 4)
         _cut(made, (0.0, 0.0, 0.0), -1)  # closed where it meets the run, as a run is: it stood open, a shell wherever no counter met it (review, 2026-12-08)
         return made
     modules = line(piece)
