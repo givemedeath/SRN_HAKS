@@ -2201,6 +2201,299 @@
     "light": null
    },
    "skin": "ek_bar_l_bb1"
+  },
+  "ek_bar_c_flap": {
+   "source": "bar/club-flap-s0",
+   "height": 1.94,
+   "colour": 1024,
+   "square": false,
+   "lit": [
+    {
+     "part": "light strip under the top",
+     "box": [
+      [
+       -0.51,
+       -0.36,
+       0.995
+      ],
+      [
+       0.51,
+       0.36,
+       1.045
+      ]
+     ],
+     "saturation": 0.6,
+     "value": 0.6
+    }
+   ],
+   "measuredAt": {
+    "height": 1.94,
+    "square": false
+   },
+   "placeable": {
+    "label": "Bar Counter, Club, Lift-up Flap",
+    "sound": 28,
+    "category": 218,
+    "light": null
+   },
+   "skin": "ek_bar_c_s1",
+   "blocks": [
+    [
+     [
+      -0.5,
+      -0.35
+     ],
+     [
+      -0.42,
+      -0.35
+     ],
+     [
+      -0.42,
+      0.35
+     ],
+     [
+      -0.5,
+      0.35
+     ]
+    ],
+    [
+     [
+      0.42,
+      -0.35
+     ],
+     [
+      0.5,
+      -0.35
+     ],
+     [
+      0.5,
+      0.35
+     ],
+     [
+      0.42,
+      0.35
+     ]
+    ]
+   ]
+  },
+  "ek_bar_n_flap": {
+   "source": "bar/neon-flap-s0",
+   "height": 1.94,
+   "colour": 1024,
+   "square": false,
+   "lit": [
+    {
+     "part": "light strip under the top",
+     "box": [
+      [
+       -0.51,
+       -0.36,
+       0.995
+      ],
+      [
+       0.51,
+       0.36,
+       1.045
+      ]
+     ],
+     "saturation": 0.5,
+     "value": 0.6
+    },
+    {
+     "part": "light in the top's edge",
+     "box": [
+      [
+       -0.51,
+       -0.36,
+       1.038
+      ],
+      [
+       0.51,
+       0.36,
+       1.945
+      ]
+     ],
+     "saturation": 0.5,
+     "value": 0.55
+    }
+   ],
+   "measuredAt": {
+    "height": 1.94,
+    "square": false
+   },
+   "placeable": {
+    "label": "Bar Counter, Neon, Lift-up Flap",
+    "sound": 28,
+    "category": 218,
+    "light": null
+   },
+   "skin": "ek_bar_n_s1",
+   "blocks": [
+    [
+     [
+      -0.5,
+      -0.35
+     ],
+     [
+      -0.42,
+      -0.35
+     ],
+     [
+      -0.42,
+      0.35
+     ],
+     [
+      -0.5,
+      0.35
+     ]
+    ],
+    [
+     [
+      0.42,
+      -0.35
+     ],
+     [
+      0.5,
+      -0.35
+     ],
+     [
+      0.5,
+      0.35
+     ],
+     [
+      0.42,
+      0.35
+     ]
+    ]
+   ]
+  },
+  "ek_bar_s_flap": {
+   "source": "bar/scrap-flap-s0",
+   "height": 1.94,
+   "colour": 1024,
+   "square": false,
+   "measuredAt": {
+    "height": 1.94,
+    "square": false
+   },
+   "placeable": {
+    "label": "Bar Counter, Scrap, Lift-up Flap",
+    "sound": 28,
+    "category": 218
+   },
+   "skin": "ek_bar_s_s1",
+   "blocks": [
+    [
+     [
+      -0.5,
+      -0.35
+     ],
+     [
+      -0.42,
+      -0.35
+     ],
+     [
+      -0.42,
+      0.35
+     ],
+     [
+      -0.5,
+      0.35
+     ]
+    ],
+    [
+     [
+      0.42,
+      -0.35
+     ],
+     [
+      0.5,
+      -0.35
+     ],
+     [
+      0.5,
+      0.35
+     ],
+     [
+      0.42,
+      0.35
+     ]
+    ]
+   ]
+  },
+  "ek_bar_l_flap": {
+   "source": "bar/lounge-flap-s0",
+   "height": 1.94,
+   "colour": 1024,
+   "square": false,
+   "lit": [
+    {
+     "part": "light strip under the top",
+     "box": [
+      [
+       -0.51,
+       -0.36,
+       0.995
+      ],
+      [
+       0.51,
+       0.36,
+       1.045
+      ]
+     ],
+     "saturation": 0.3,
+     "value": 0.8
+    }
+   ],
+   "measuredAt": {
+    "height": 1.94,
+    "square": false
+   },
+   "placeable": {
+    "label": "Bar Counter, Lounge, Lift-up Flap",
+    "sound": 18,
+    "category": 218,
+    "light": null
+   },
+   "skin": "ek_bar_l_s1",
+   "blocks": [
+    [
+     [
+      -0.5,
+      -0.35
+     ],
+     [
+      -0.42,
+      -0.35
+     ],
+     [
+      -0.42,
+      0.35
+     ],
+     [
+      -0.5,
+      0.35
+     ]
+    ],
+    [
+     [
+      0.42,
+      -0.35
+     ],
+     [
+      0.5,
+      -0.35
+     ],
+     [
+      0.5,
+      0.35
+     ],
+     [
+      0.42,
+      0.35
+     ]
+    ]
+   ]
   }
  }
 }

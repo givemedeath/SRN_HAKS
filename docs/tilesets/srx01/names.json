@@ -2150,7 +2150,7 @@
    },
    {
     "name": "Shop and Workshop Fittings",
-    "blueprints": 79
+    "blueprints": 83
    }
   ],
   "blueprints": [
@@ -3561,6 +3561,26 @@
    {
     "resref": "ek_bar_l_bb2",
     "name": "Back Bar, Lounge, 2 m",
+    "to": "Shadowrun City > Shop and Workshop Fittings"
+   },
+   {
+    "resref": "ek_bar_c_flap",
+    "name": "Bar Counter, Club, Lift-up Flap",
+    "to": "Shadowrun City > Shop and Workshop Fittings"
+   },
+   {
+    "resref": "ek_bar_n_flap",
+    "name": "Bar Counter, Neon, Lift-up Flap",
+    "to": "Shadowrun City > Shop and Workshop Fittings"
+   },
+   {
+    "resref": "ek_bar_s_flap",
+    "name": "Bar Counter, Scrap, Lift-up Flap",
+    "to": "Shadowrun City > Shop and Workshop Fittings"
+   },
+   {
+    "resref": "ek_bar_l_flap",
+    "name": "Bar Counter, Lounge, Lift-up Flap",
     "to": "Shadowrun City > Shop and Workshop Fittings"
    }
   ]

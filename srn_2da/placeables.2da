@@ -23053,3 +23053,7 @@
  23049     "[envkit]Back Bar, Scrap, 2 m"                                       ****     ek_bar_s_bb2        ****       ****         ****         ****         28           1          0       ****    ****           1      
  23050     "[envkit]Back Bar, Lounge, 1 m"                                      ****     ek_bar_l_bb1        ****       ****         ****         ****         18           1          0       ****    ****           1      
  23051     "[envkit]Back Bar, Lounge, 2 m"                                      ****     ek_bar_l_bb2        ****       ****         ****         ****         18           1          0       ****    ****           1      
+ 23052     "[envkit]Bar Counter, Club, Lift-up Flap"                            ****     ek_bar_c_flap       ****       ****         ****         ****         28           1          0       ****    ****           1      
+ 23053     "[envkit]Bar Counter, Neon, Lift-up Flap"                            ****     ek_bar_n_flap       ****       ****         ****         ****         28           1          0       ****    ****           1      
+ 23054     "[envkit]Bar Counter, Scrap, Lift-up Flap"                           ****     ek_bar_s_flap       ****       ****         ****         ****         28           1          0       ****    ****           1      
+ 23055     "[envkit]Bar Counter, Lounge, Lift-up Flap"                          ****     ek_bar_l_flap       ****       ****         ****         ****         18           1          0       ****    ****           1      

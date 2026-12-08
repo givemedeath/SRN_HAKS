@@ -1769,6 +1769,10 @@ offered through `srn_placeable`'s `placeablepalstd.itp`; the lit styles carry a 
 style's counters are one picture and its back bars another, so the maps (colour 1024) ship once for each, with the
 1 m straight and the 1 m back bar, and the other pieces' materials name them.
 
+A ninth counter piece, a lift-up flap, joined each style the same day (rows 23052-23055, `ek_bar_<c|n|s|l>_flap`,
+`[envkit]Bar Counter, <Style>, Lift-up Flap`; user, 2026-12-08: "yes, build the flap section"): a module of counter
+with the way through it open and its top raised on one post, built by the same code from the same pictures.
+
 ## Envkit props moved to their own pack (`srn_envprop`, `srn_placeable`; 2026-11-24)
 
 With the Happenstance props `srn_placeable` came to 2,103 MB, and a hak is not built past 2 GiB: the packer

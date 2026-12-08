@@ -22,7 +22,7 @@ class BarTest(unittest.TestCase):
     def test_every_piece_is_the_counters_height_and_depth_and_stands_over_its_middle(self):
         for piece in bar.PIECES:
             vertices, normals, uvs, faces = bar.mesh(piece); low, high = vertices.min(0), vertices.max(0)
-            self.assertAlmostEqual(float(high[2]), bar.HEIGHT, msg=piece); self.assertAlmostEqual(float(low[2]), 0.0, msg=piece)
+            self.assertAlmostEqual(float(high[2]), bar.height(piece), msg=piece); self.assertAlmostEqual(float(low[2]), 0.0, msg=piece)
             np.testing.assert_allclose(low[:2] + high[:2], 0.0, atol=1e-9, err_msg=piece)  # where a conversion stands it: its joints hold
             self.assertTrue(0.0 <= uvs.min() and uvs.max() <= 1.0, piece)  # no face runs past the maps' edge: the game does not repeat them
             np.testing.assert_allclose(np.linalg.norm(normals, axis=1), 1.0, atol=1e-9, err_msg=piece)
@@ -165,6 +165,8 @@ class BarTest(unittest.TestCase):
         """One block on a corner's footprint shut the bartender out of the crook of the bar (review, 2026-12-08)."""
         for piece in bar.PIECES:
             stated = bar.blocks(piece)
+            if piece == 'flap':
+                continue  # its own test
             if piece not in ('cornerOut', 'cornerIn'):
                 self.assertIsNone(stated, piece); continue  # convex from above: its footprint is its block
             vertices = bar.mesh(piece)[0]; polygons = [convert.hull(one) for one in stated]
@@ -179,6 +181,24 @@ class BarTest(unittest.TestCase):
             self.assertEqual(len(convert.outside(floor, polygons)), len(floor), piece)
             self.assertEqual(len(convert.outside(floor, [convert.hull(vertices)])), 0, piece)  # which one block on its footprint shut
 
+    def test_a_flap_is_a_way_through_between_two_stubs_of_the_counter(self):
+        """The way behind the bar (user, 2026-12-08): a module long, joined as a 1 m straight is, its top raised on one stub."""
+        vertices, normals, uvs, faces = bar.mesh('flap'); self.assertEqual(bar.joints('flap'), bar.joints('straight1'))
+        self.assertAlmostEqual(float(np.ptp(vertices[:, 0])), bar.MODULE); self.assertAlmostEqual(bar.height('flap'), bar.HEIGHT + bar.MODULE - 2 * bar.STUB)
+        low = vertices[vertices[:, 2] < bar.HEIGHT - 1e-6]; way = (np.abs(low[:, 0]) < bar.MODULE / 2 - bar.STUB - 1e-6)
+        self.assertFalse(way.any())  # nothing of the counter stands in the way through
+        raised = vertices[vertices[:, 2] > bar.HEIGHT + 1e-6]; self.assertAlmostEqual(float(raised[:, 0].max()), -bar.MODULE / 2 + bar.STUB - bar.FLAP_BACK)  # the flap stands on the first stub, back from its face
+        self.assertAlmostEqual(float(np.ptp(raised[:, 1])), 2 * bar.REACH)  # as wide as the top it was
+        stated = bar.blocks('flap'); polygons = [convert.hull(one) for one in stated]; self.assertEqual(len(polygons), 2)
+        self.assertEqual(len(convert.outside(vertices, polygons, convert.BLOCK_SLACK)), 0)  # all of it is blocked,
+        walked = [[x, y] for x in (-0.3, 0.0, 0.3) for y in (-0.3, 0.0, 0.3)]; self.assertEqual(len(convert.outside(walked, polygons)), len(walked))  # and the way is not
+        self.assertGreaterEqual(bar.MODULE - 2 * bar.STUB, 0.8)  # wide enough to walk
+        # Its lights are a 1 m straight's, and the flap's own faces come before the stubs', whose places the boxes hold.
+        self.assertEqual([one['part'] for one in bar.lit('flap', 'neon')], ['light strip under the top', "light in the top's edge"])  # no panel stands between its posts
+        self.assertEqual(bar.lit('flap', 'neon')[1]['box'][1][2], round(bar.height('flap') + 0.005, 3))  # the raised flap's edges with the stubs'
+        first_low = int(np.argmax(vertices[faces].max(1)[:, 2] <= bar.HEIGHT + 1e-6)); self.assertTrue((vertices[faces[:first_low]].max(1)[:, 2] > bar.HEIGHT).all())
+        self.assertTrue((vertices[faces[first_low:]][:, :, 2] <= bar.HEIGHT + 1e-6).all())
+
     def test_the_published_set_states_what_the_builder_gives(self):
         """Its boxes are copies of the builder's: a measure changed here leaves the set lighting the model that was."""
         models = json.loads((Path(__file__).parent / 'sets' / 'bar-game.json').read_text(encoding='utf-8'))['models']
@@ -186,13 +206,13 @@ class BarTest(unittest.TestCase):
         for name, model in models.items():
             style, piece, seed = model['source'].removeprefix('bar/').split('-'); piece = pieces[piece]; shelf = piece in bar.SHELF_PIECES
             self.assertEqual(seed, 's0', name); self.assertIs(model['square'], False, name)
-            self.assertEqual(model['height'], bar.SHELF_HEIGHT if shelf else bar.HEIGHT, name)
+            self.assertEqual(model['height'], round(bar.height(piece), 4), name)
             boxes = bar.shelf_lit(piece, style) if shelf else bar.lit(piece, style)
             self.assertEqual(model.get('lit', []), boxes, name)
             blocks = None if shelf else bar.blocks(piece); self.assertEqual(model.get('blocks'), blocks, name)  # where a corner blocks the ground
             self.assertEqual(model.get('measuredAt'), {'height': model['height'], 'square': False} if boxes or blocks else None, name)
             # one picture a style for the counters and one for the back bars: the first of each holds it, the rest show it
-            owner = name.rsplit('_', 1)[0] + ('_bb1' if shelf else '_s1'); self.assertEqual(model.get('skin'), None if name == owner else owner, name)
+            owner = name.rsplit('_', 1)[0] + ('_bb1' if shelf else '_s1')  # a flap is the counter's paint too; self.assertEqual(model.get('skin'), None if name == owner else owner, name)
         for piece, style in (('zigzag', 'club'), ('end', 'tiki')):
             with tempfile.TemporaryDirectory() as scratch, self.assertRaisesRegex(ValueError, 'is one of .*(backbar2|lounge): '):
                 bar.build(Path(scratch) / 'piece', piece, style)

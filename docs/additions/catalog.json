@@ -4244,6 +4244,69 @@
    "added": "2026-12-08",
    "blueprint": "ek_bar_l_bb2",
    "category": 218
+  },
+  {
+   "row": 23052,
+   "model": "ek_bar_c_flap",
+   "label": "[envkit]Bar Counter, Club, Lift-up Flap",
+   "pack": "srn_envprop",
+   "lights": {
+    "lit": "ek_bar_c_flap",
+    "out": "ek_bar_c_flap_o",
+    "glow": "ek_bar_c_flap_i"
+   },
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/bar-game.json",
+   "provenance": "Envkit bar counters (procedural)",
+   "added": "2026-12-08",
+   "blueprint": "ek_bar_c_flap",
+   "category": 218
+  },
+  {
+   "row": 23053,
+   "model": "ek_bar_n_flap",
+   "label": "[envkit]Bar Counter, Neon, Lift-up Flap",
+   "pack": "srn_envprop",
+   "lights": {
+    "lit": "ek_bar_n_flap",
+    "out": "ek_bar_n_flap_o",
+    "glow": "ek_bar_n_flap_i"
+   },
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/bar-game.json",
+   "provenance": "Envkit bar counters (procedural)",
+   "added": "2026-12-08",
+   "blueprint": "ek_bar_n_flap",
+   "category": 218
+  },
+  {
+   "row": 23054,
+   "model": "ek_bar_s_flap",
+   "label": "[envkit]Bar Counter, Scrap, Lift-up Flap",
+   "pack": "srn_envprop",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/bar-game.json",
+   "provenance": "Envkit bar counters (procedural)",
+   "added": "2026-12-08",
+   "blueprint": "ek_bar_s_flap",
+   "category": 218
+  },
+  {
+   "row": 23055,
+   "model": "ek_bar_l_flap",
+   "label": "[envkit]Bar Counter, Lounge, Lift-up Flap",
+   "pack": "srn_envprop",
+   "lights": {
+    "lit": "ek_bar_l_flap",
+    "out": "ek_bar_l_flap_o",
+    "glow": "ek_bar_l_flap_i"
+   },
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/bar-game.json",
+   "provenance": "Envkit bar counters (procedural)",
+   "added": "2026-12-08",
+   "blueprint": "ek_bar_l_flap",
+   "category": 218
   }
  ],
  "tileGroups": [

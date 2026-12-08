@@ -237,6 +237,11 @@ bottles before a lit back; its bottles stand where its seed puts them.
 In the game set a built piece states `"square": false`: a conversion otherwise turns a model to its smallest box
 (a quarter round by 45 degrees) and its joints no longer lie where `bar.json` says. A piece with `lit` boxes says
 so in `measuredAt` too (`{"height": 1.1, "square": false}`): the boxes are of the piece as it was built.
+A `flap` is the way behind the bar: a module long and joined as a 1 m straight is, two posts' width of counter with
+the 0.84 m between them open and the top raised on the first, so nobody walks through a shut top. It states two
+`blocks`, its stubs. Its faces to the way through are painted from the whole of the bartender's band: a sliver of
+the plain band drawn out over them, the conversion mended with the raised flap's picture (`convert.relaid` takes
+any sound surface within 12 cm of a face's plane).
 A corner states `blocks` too, the builder's own (`bar.blocks`): six convex polygons along its curve in place of the
 one block on its footprint, which shut the floor between the counter's inner edge and the chord across it, 0.2 m
 deep (review, 2026-12-08). Any placeable that bends round walked ground can state them; the conversion refuses
@@ -253,7 +258,7 @@ new boxes into the set, build and convert the pieces again and register them (`e
 game does not tile a texture), so a piece's faces are cut a module at a time. A texel glows by the one place it is
 read at: where faces at several places are painted from the same rows (a back bar's top, shelves and cornice), one
 `lit` box takes in all of them. The published set is `tools/envkit/sets/bar-game.json` (`ek_bar_<c|n|s|l>_<piece>`,
-rows 23020-23051); the Happenstance sheet's `bar-straight`, `bar-corner`, `bar-end` and `back-bar` views are covered
+rows 23020-23055); the Happenstance sheet's `bar-straight`, `bar-corner`, `bar-end` and `back-bar` views are covered
 by the `club` pieces and are not generated.
 
 ## 3. The game set
