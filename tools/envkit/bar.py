@@ -206,7 +206,8 @@ def blocks(piece):
     if piece not in ('cornerOut', 'cornerIn'):
         return None
     middle = _middle(_made(piece).arrays()[0]); samples = [sample for module in line(piece) for sample in module]
-    samples = [sample for index, sample in enumerate(samples) if index == 0 or sample != samples[index - 1]][::BLOCK_STEPS]  # a module starts where the last ended
+    samples = [sample for index, sample in enumerate(samples) if index == 0 or sample != samples[index - 1]]  # a module starts where the last ended
+    samples = samples[:-1:BLOCK_STEPS] + samples[-1:]  # to the curve's end, whatever its faces number
     corner = lambda sample, y: [round(float(value), 4) for value in (np.array(_across(sample, y, 0.0)) - middle)[:2]]
     return [[corner(first, REACH), corner(second, REACH), corner(second, -REACH), corner(first, -REACH)] for first, second in zip(samples, samples[1:])]
 

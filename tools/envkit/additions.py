@@ -49,11 +49,13 @@ def _twins(built, chosen, models):
     """[[names]] of the converted models among `chosen` whose colour and relief maps are the same, byte for byte, and
     that each ship their own: pieces built from one picture, of which all but one want a `skin`."""
     import hashlib
-    same = {}
-    for name in chosen:
+    sized, same = {}, {}
+    for name in chosen:  # by their sizes first: only maps as large as another model's are read
         files = [Path(built) / name / 'source' / f'{name}{suffix}.dds' for suffix in ('', '_n')]
         if 'skin' not in models[name] and all(path.is_file() for path in files):
-            same.setdefault(hashlib.sha256(b''.join(path.read_bytes() for path in files)).hexdigest(), []).append(name)
+            sized.setdefault(tuple(path.stat().st_size for path in files), []).append((name, files))
+    for name, files in (one for group in sized.values() if len(group) > 1 for one in group):
+        same.setdefault(hashlib.sha256(b''.join(path.read_bytes() for path in files)).hexdigest(), []).append(name)
     return [names for names in same.values() if len(names) > 1]
 
 

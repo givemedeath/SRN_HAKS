@@ -1306,12 +1306,18 @@ class WalkUnderTests(unittest.TestCase):
         given({**placed, 'blocks': ell})  # measured on the model: it says how it stood
         with self.assertRaisesRegex(ValueError, 'measuredAt'):
             convert.load_models(path)
-        for wrong in ({**placed, 'blocks': []}, {**placed, 'blocks': [[[0, 0], [1, 0]]]}, {**placed, 'blocks': [[[0, 0], [1, 0], [2, 0]]]}, {**placed, 'blocks': ell, 'walkUnder': True}, {**placed, 'blocks': ell, 'underfoot': True},
+        dented = [[0, 0], [3, 0], [3, 1], [1, 1], [1, 3], [0, 3]]  # the two as one polygon: its hull shuts the floor it bends round
+        for wrong in ({**placed, 'blocks': []}, {**placed, 'blocks': [[[0, 0], [1, 0]]]}, {**placed, 'blocks': [[[0, 0], [1, 0], [2, 0]]]}, {**placed, 'blocks': [dented]},
+                      {**placed, 'blocks': [[[0, 0], [1, 0], [1]]]}, {**placed, 'blocks': [[[0, 0], [1, 0], [1, 'a']]]}, {**placed, 'blocks': [[0, 0, 1]]}, {**placed, 'blocks': ell, 'walkUnder': True}, {**placed, 'blocks': ell, 'underfoot': True},
                       {'source': 'bar/x', 'height': 1.1, 'blocks': ell}):
             given({**wrong, 'measuredAt': 1.1})
             with self.assertRaisesRegex(ValueError, 'blocks are convex polygons|walkUnder is true|underfoot is true'):
                 convert.load_models(path)
         self.assertIn('blocks', convert.MEASURED); self.assertNotIn('blocks', convert.RETOUCHING)
+        group = {'source': 'meshy/g', 'height': 3.0, 'measuredAt': 3.0, 'tiles': {'ground': 'pavement', 'group': 'G', 'label': 'G', 'sets': {'dgt04': 'Concrete'}, 'parts': [{'model': 'ek_x', 'at': [0, 0, 0]}]}}
+        path.write_text(json.dumps({'models': {'ek_x': {**placed, 'blocks': ell, 'measuredAt': 1.1}, 'ek_g': group}}), encoding='utf-8')
+        with self.assertRaisesRegex(ValueError, 'A part of ek_g states blocks'):  # a group blocks what stands in it by its footprint
+            convert.load_models(path)
 
     def test_each_part_that_stands_under_head_height_is_a_block_of_its_own(self):
         vertices, faces = self.boxes(((-5, -1, 0), (-4, 1, 6)), ((4, -1, 0), (5, 1, 6)), ((-5, -1, 5.5), (5, 1, 6)))  # two legs and the beam they carry

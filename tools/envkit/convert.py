@@ -2145,8 +2145,10 @@ def load_models(path):
                     f'{name} shows the pictures of {model["skin"]}: neither has its pictures retouched ({", ".join(SKIN_OWN)}), and {name} has no halo, glass, embers, fence or tiles')
         # A model that is no convex thing from above states where it blocks: one block on a bar's quarter round shut the floor inside the curve (review, 2026-12-08).
         stated = model.get('blocks')
-        require('blocks' not in model or (isinstance(stated, list) and stated and all(isinstance(one, list) and np.asarray(one, float).ndim == 2 and np.asarray(one, float).shape[1] == 2
-                                                                                     and len(hull(one)) >= 3 for one in stated)
+        # Each is convex as stated: one with a dent in it would be widened to its hull, over the floor it was to leave (review, 2026-12-08).
+        corner = lambda point: isinstance(point, list) and len(point) == 2 and all(number(value) for value in point)
+        require('blocks' not in model or (isinstance(stated, list) and stated and all(isinstance(one, list) and all(corner(point) for point in one)
+                                                                                     and len(one) >= 3 and len(hull(one)) == len({tuple(point) for point in one}) for one in stated)
                                           and placed and not tiles and not model.get('underfoot') and not model.get('walkUnder')),
                 'blocks are convex polygons, each three or more [x, y] corners in metres on the finished model, that a placeable blocks the ground with in place of '
                 'its whole footprint; it is neither a group, laid underfoot nor walked under: ' + name)
@@ -2209,6 +2211,7 @@ def load_models(path):
             require(other is not None and part['model'] != name and not other.get('tiles'),
                     f'A part of {name} is another model of the set, and no tile group itself: {part["model"]}')
             require(not other.get('glass'), f'A part of {name} has glass, which a tile group does not draw: {part["model"]}')
+            require(not other.get('blocks'), f'A part of {name} states blocks, and a tile group blocks the whole footprint of what stands in it: {part["model"]}')
             require(not other.get('embers'), f'A part of {name} has a bed of embers, which a tile group does not draw: {part["model"]}')
             # `shape` knows nothing of a fire: placed in a group the barrel would stand there cold, and nothing would say so.
             require(not other.get('fire'), f'A part of {name} has a fire, which a tile group does not draw: place it in the area as a placeable: {part["model"]}')
