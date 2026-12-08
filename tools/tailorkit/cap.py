@@ -273,7 +273,8 @@ def write(xatlas, ascii_dir, resources, body, number, row, bones, neck_skin, wea
     (Path(ascii_dir) / (name + '.mdl')).write_text(text, encoding='cp1252', newline='\n')
     (Path(ascii_dir) / (name + '.plt')).write_bytes(export.tint(*tint))
     shutil.copyfile(Path(ascii_dir) / (name + '.plt'), Path(resources) / (name + '.plt'))
-    texture.write_relief(resources, name, relief_map, rough=rough)
+    from .tailor import write_relief
+    write_relief(resources, name, relief_map, rough=rough)
     failures = clears(v, f, roles, row, marks['drawn in'], marks['pivot'])  # read as the cap was before it was drawn in
     return name, int(len(faces)), failures
 

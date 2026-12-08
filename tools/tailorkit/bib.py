@@ -16,7 +16,7 @@ import numpy as np
 from tools.armorkit import export, headgear, lanyard, registry, texture
 from tools.armorkit.registry import require
 from .tailor import (AO_DARK, ROUGH, SEAM_LINE, SHADE, STITCHED, WEATHER, Builder, weathered, _band, _ridge, _round, _smooth, _stitches,
-                     _unit, apron_wave, relief, rounded_box, soiled, texels)
+                     _unit, apron_wave, relief, rounded_box, soiled, texels, write_relief)
 
 ROLES = ('skirt', 'bib', 'edge', 'strap', 'badge', 'clip', 'ring', 'band', 'tie', 'knot')  # appended only
 SPAN = np.radians(70)  # the skirt wraps this far either side of the front
@@ -562,7 +562,7 @@ def write_belt(xatlas, ascii_dir, resources, body, number, apron, belt, bones, w
     rough = np.full(side * side, ROUGH)
     if coated:  # the apron's coated fabric takes a sheen; its strap, badge and metal as they were
         rough[np.isin(texel_roles, [ROLES.index(r) for r in ('skirt', 'bib', 'edge', 'band', 'tie', 'knot')])] = COATED_ROUGH
-    texture.write_relief(resources, name, relief(height, covered, span), rough=rough.reshape(side, side))
+    write_relief(resources, name, relief(height, covered, span), rough=rough.reshape(side, side))
     return name, int(len(f))
 
 

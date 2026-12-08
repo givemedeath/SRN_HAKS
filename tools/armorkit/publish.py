@@ -72,6 +72,12 @@ REPO = Path(__file__).resolve().parents[2]
 PACK = 'srn_parts'
 ROBE_PACK = 'srn_robe'  # a robe's files: its model, tint texture, maps and icons (`pack_of`)
 ROBE_FILE = re.compile(r'(?:^|_)robe\d')  # pmh0_robe3010.mdl, robe3010r_7bb8.tga, ipm_robe3010.plt
+# Outfits with a pack of their own (`pack_of`), by number: the street vendor's 20 bodies of rigid parts came to
+# 1.54 GB and took srn_parts past the archive format's 2 GB (user, 2026-12-08: "New hak for it"). Mirrored in
+# tools/Test-Repository.ps1 (Get-ArmorPackName).
+OUTFIT_PACKS = {4020: 'srn_vendor', 4021: 'srn_vendor', 4022: 'srn_vendor', 4023: 'srn_vendor'}
+OUTFIT_NUMBER = re.compile(r'[a-z](\d{3,4})(?=[a-z_.])')  # the first: pmh0_chest4020.mdl, belt4020n_a123.tga, ipm_belt007.plt
+PACK_LIMIT = 2_000_000_000  # bytes a pack may hold built (gate `size`): the archive format stops short of 2 GiB
 TABLE_PACK = 'srn_2da'
 REGISTRY = Path('docs/armorkit/parts-registry.json')
 HANDOFF = Path('docs/armorkit/parts-handoff.json')
@@ -254,14 +260,23 @@ def shared_name(names, digest):
 
 
 def pack_of(name):
-    """The pack a published file lies in: a robe's files (`ROBE_FILE`) in `ROBE_PACK`, the rest in `PACK`."""
-    return ROBE_PACK if ROBE_FILE.search(name) else PACK
+    """The pack a published file lies in: a robe's files (`ROBE_FILE`) in `ROBE_PACK`, an outfit's with a pack of
+    its own (`OUTFIT_PACKS`, by the first number in its name) in that, the rest in `PACK`."""
+    if ROBE_FILE.search(name):
+        return ROBE_PACK
+    number = OUTFIT_NUMBER.search(name)
+    return OUTFIT_PACKS.get(int(number.group(1)), PACK) if number else PACK
+
+
+def part_packs():
+    """The packs `pack_of` puts a published file in, `PACK` first."""
+    return (PACK, ROBE_PACK) + tuple(sorted(set(OUTFIT_PACKS.values())))
 
 
 def held_files(root):
     """{file name: path} of the files the parts and robe packs under `root` hold, the copies list's not yet read."""
     out = {}
-    for pack in (PACK, ROBE_PACK):
+    for pack in part_packs():
         folder = Path(root) / pack
         for path in (folder.iterdir() if folder.is_dir() else ()):
             if path.is_file():
@@ -899,7 +914,7 @@ def seed(root, repo=REPO):
             f'{root} holds a trial publication already, and a second would read its parts as published: write the trial to a new folder')
     root.mkdir(parents=True, exist_ok=True)
     (root / TRIAL).write_text(json.dumps(TRIAL_MARK) + '\n', encoding='utf-8')
-    for pack in (TABLE_PACK, PACK, ROBE_PACK):
+    for pack in (TABLE_PACK,) + part_packs():
         if not (root / pack).is_dir() and (repo / pack).is_dir():
             shutil.copytree(repo / pack, root / pack)
     for record in (REGISTRY, HANDOFF, COPIES):
@@ -909,9 +924,10 @@ def seed(root, repo=REPO):
     return root
 
 
-def registered(text, copied=False, robes=False):
+def registered(text, copied=False, robes=False, outfits=()):
     """`hakbuilder.json`'s text with the `srn_parts` pack in its list, after `srn_armor`, with `copied` its
-    entry naming the copies list, and with `robes` the `srn_robe` pack after it; unchanged if it is all there."""
+    entry naming the copies list, with `robes` the `srn_robe` pack after it and each of `outfits` (packs of
+    `OUTFIT_PACKS`) after those; unchanged if it is all there."""
     document = json.loads(text)
     require(json.dumps(document, indent=2) + '\n' == text, 'hakbuilder.json is not in the indent-2 form this command rewrites')
     names = [pack['Name'] for pack in document['HakList']]
@@ -924,18 +940,24 @@ def registered(text, copied=False, robes=False):
     names = [pack['Name'] for pack in document['HakList']]
     if robes and ROBE_PACK not in names:
         document['HakList'].insert(names.index(PACK) + 1, {'Name': ROBE_PACK, 'Path': f'./{ROBE_PACK}/', 'CompileModels': False})
+    for pack in sorted(set(outfits)):
+        names = [one['Name'] for one in document['HakList']]
+        if pack not in names:
+            after = max(names.index(one) for one in (PACK, ROBE_PACK, *OUTFIT_PACKS.values()) if one in names)
+            document['HakList'].insert(after + 1, {'Name': pack, 'Path': f'./{pack}/', 'CompileModels': False})
     return json.dumps(document, indent=2) + '\n'
 
 
 def build(root, packs=None, repo=REPO):
     """Pack a trial root's folders into `<root>/output/<pack>.hak` with the pinned archive tool, as
     `tools/Build-Haks.ps1` packs the repository's, and read each back: {pack: {resources, sha256, path}}. The
-    packs are `srn_parts`, `srn_robe` where the root has it, and `srn_2da` unless `packs` names others."""
+    packs are `srn_parts`, `srn_robe` and the outfits' own (`OUTFIT_PACKS`) where the root has them, and `srn_2da`
+    unless `packs` names others."""
     from tools import shared_tools
     tool = shared_tools.resolve_tool('erf', repo)['path']
     root, built = Path(root), {}
     if packs is None:
-        packs = (PACK,) + ((ROBE_PACK,) if (root / ROBE_PACK).is_dir() else ()) + (TABLE_PACK,)
+        packs = (PACK,) + tuple(pack for pack in part_packs()[1:] if (root / pack).is_dir()) + (TABLE_PACK,)
     (root / 'output').mkdir(exist_ok=True)
     for pack in packs:
         source, target = root / pack, root / 'output' / (pack + '.hak')
@@ -1193,6 +1215,13 @@ def publish(registry_path, bakes, stock, *, records=(), briefs=(), root=None, tr
             skipped.append(f'provenance: PROVENANCE.md names no {", ".join(unnamed)}; a trial does not need the entry, a publication does')
         elif unnamed:
             failures += [failure('provenance', name, 'PROVENANCE.md has no entry naming it: write the content entry before publishing') for name in unnamed]
+        # Each pack built holds every name it is given, a copy as a whole file: one past the archive format's limit
+        # is not built at all (srn_parts reached 2,048.5 MB with the street vendor, 2026-12-08).
+        sizes = {}
+        for name, path in pack.items():
+            sizes[pack_of(name)] = sizes.get(pack_of(name), 0) + Path(path).stat().st_size
+        failures += [failure('size', held, f'{held} would hold {size / 2 ** 20:,.1f} MB built, past the {PACK_LIMIT / 2 ** 20:,.0f} MB a pack may: '
+                             'give the outfit a pack of its own (OUTFIT_PACKS)') for held, size in sorted(sizes.items()) if size > PACK_LIMIT]
         by_gate = counted(failures)
         missing = sorted({found['model'][:4] for found in failures if found['gate'] == 'bodies'})
         report = {'root': str(root), 'trial': bool(trial), 'passed': not failures, 'failures': failures, 'failuresByGate': by_gate,
@@ -1220,9 +1249,10 @@ def publish(registry_path, bakes, stock, *, records=(), briefs=(), root=None, tr
         document = {'schemaVersion': 1, 'kind': registry.KIND, 'parts': parts}
         shown = next((bake['record']['logo'] for bake in surveyed if 'logo' in bake['record']), handoff_before.get('logo'))
         robes = any(pack_of(name) == ROBE_PACK for name in pack)
+        own = sorted({pack_of(name) for name in pack} & set(OUTFIT_PACKS.values()))
         handoff = {**registry.handoff(parts), **({'logo': shown} if shown else {}),
                    **({'print': handoff_before['print']} if 'print' in handoff_before else {}),  # the print is published by `reprint` alone
-                   'pack': PACK, **({'robePack': ROBE_PACK} if robes else {}),
+                   'pack': PACK, **({'robePack': ROBE_PACK} if robes else {}), **({'outfitPacks': own} if own else {}),
                    'tablePack': TABLE_PACK, 'tables': sorted(table_texts),
                    'icons': sorted(name for part in parts for name in icon_names(part)),
                    'iconFiles': handoff_before.get('iconFiles', []) + [{'name': name, 'sha256': hashes[name], 'bytes': incoming[name].stat().st_size}
@@ -1235,7 +1265,7 @@ def publish(registry_path, bakes, stock, *, records=(), briefs=(), root=None, tr
         if listed or doubled:
             texts[root / COPIES] = (json.dumps({'schemaVersion': 1, 'kind': COPIES_KIND, 'pack': PACK, 'copies': dict(sorted({**listed, **doubled}.items()))}, indent=1) + '\n').encode('utf-8')
         if not trial:
-            texts[root / HAKBUILDER] = registered((root / HAKBUILDER).read_text(encoding='utf-8'), bool(listed or doubled), robes).encode('utf-8')
+            texts[root / HAKBUILDER] = registered((root / HAKBUILDER).read_text(encoding='utf-8'), bool(listed or doubled), robes, own).encode('utf-8')
         saved = {path: path.read_bytes() if path.is_file() else None for path in texts}
         folders = {name: root / pack_of(name) for name in incoming}
         made = {folder for folder in set(folders.values()) if not folder.is_dir()}
@@ -1478,7 +1508,7 @@ def reprint(chests, *, root=None, trial=False, dry_run=False, repo=REPO, write=p
                 entries.setdefault(resource['name'], []).append(resource)
     require(bool(before) == bool(entries), f'{HANDOFF.name} records the print and not its files, or its files and not the print')
     for name, held in sorted(entries.items()):
-        on_disk = root / PACK / name
+        on_disk = root / pack_of(name) / name
         if not on_disk.is_file() or any(sha(on_disk) != one['sha256'] for one in held):
             failures.append(failure('published', name, f'{PACK} holds another file than the one published, or none: its hash is not the one the handoff records'))
     chest_parts = {part['number']: part for part in parts if part['slot'] == 'chest'}
@@ -1505,7 +1535,7 @@ def reprint(chests, *, root=None, trial=False, dry_run=False, repo=REPO, write=p
             failures.append(failure('chests', label, f'it holds no compiled {name}.mdl'))
             continue
         entry = next(resource for resource in outfit['resources'] if resource['name'] == name + '.mdl')
-        on_disk = root / PACK / (name + '.mdl')
+        on_disk = root / pack_of(name + '.mdl') / (name + '.mdl')
         if record['over'].get('sha256') != entry['sha256'] or not on_disk.is_file() or sha(on_disk) != entry['sha256']:
             failures.append(failure('published', name + '.mdl', 'it was not given the print over the chest published, or the pack holds another one: give it again'))
         redrawn[name + '.mdl'] = (model, entry, sha(model))
@@ -1555,7 +1585,7 @@ def reprint(chests, *, root=None, trial=False, dry_run=False, repo=REPO, write=p
         handoff.update({**registry.handoff(parts), 'kind': handoff['kind']})
         handoff['print'] = now
         targets = {root / PACK / name: (work / name).read_bytes() for name in changed}
-        targets.update({root / PACK / name: path.read_bytes() for name, (path, _, _) in redrawn.items()})
+        targets.update({root / pack_of(name) / name: path.read_bytes() for name, (path, _, _) in redrawn.items()})
         targets[root / REGISTRY] = (json.dumps(document, indent=1) + '\n').encode('utf-8')
         targets[root / HANDOFF] = (json.dumps(handoff, indent=1) + '\n').encode('utf-8')
         saved = {path: path.read_bytes() if path.is_file() else None for path in targets}
@@ -1623,7 +1653,7 @@ def finish(report, args):
             else:
                 shell = shutil.which('pwsh') or shutil.which('powershell')
                 require(shell, 'PowerShell is needed to run tools/Build-Haks.ps1')
-                packs = [PACK] + ([ROBE_PACK] if (REPO / ROBE_PACK).is_dir() else []) + [TABLE_PACK]
+                packs = [PACK] + [pack for pack in part_packs()[1:] if (REPO / pack).is_dir()] + [TABLE_PACK]
                 listed = ','.join(f"'{pack}'" for pack in packs)
                 done = subprocess.run([shell, '-NoProfile', '-Command', f"& ./tools/Build-Haks.ps1 -Pack @({listed}) -SkipTlk"],
                                       cwd=REPO, capture_output=True, text=True)

@@ -718,6 +718,10 @@ def shirt(bones, skin, own, contract, body, sleeve=SLEEVE, tier=TIER, hooded=Tru
 
 SHADE = 168  # the cloth's even shade (`texture.MIDDLE` is the generated outfits' middle lightness)
 RELIEF = 1.0  # how steeply the drawn relief tilts the normal map: 1 is as the heights say
+# texels a side a part's normal map is written at most (`write_relief`): at 1024 the street vendor's 20 bodies of
+# rigid parts came to 1.62 GB in their own hak; at 512 to 1.10 GB, and alike in the client on pmh0 and pfh0 (user,
+# 2026-12-08: "Use 512 px"). The tint and roughness maps keep their sizes; a jacket's is `robe.RELIEF_SIDE`.
+RELIEF_SIDE = 512
 ROUGH = 0.85  # the cloth's roughness
 STITCH = 0.004  # metres from one stitch to the next
 STRIPE = (0.215, 0.026, 0.035)  # metres: the red stripe's top below the neck's plane, its width, and its start down each sleeve from the shoulder
@@ -1012,6 +1016,11 @@ def dusted(points, ground, seed, reach=0.40, strength=26.0):
     it, settled unevenly."""
     up = np.asarray(points, float)[:, 2] - ground
     return strength * (1.0 - _smooth(0.0, reach, up)) ** 1.5 * (0.4 + 1.2 * texture.grain(points, 0.012, seed=seed))
+
+
+def write_relief(resources, name, image, rough=None):
+    """`texture.write_relief` with the normal map brought down to `RELIEF_SIDE` texels a side (`texture.relief_at`)."""
+    return texture.write_relief(resources, name, texture.relief_at(image, RELIEF_SIDE), rough=rough)
 
 
 def relief(height, covered, span, strength=RELIEF):
@@ -1900,7 +1909,7 @@ def write_part(ascii_dir, resources, body, token, number, laid, bones):
     (Path(ascii_dir) / (name + '.mdl')).write_text(text, encoding='cp1252', newline='\n')
     (Path(ascii_dir) / (name + '.plt')).write_bytes(export.tint(*laid['tint']))
     shutil.copyfile(Path(ascii_dir) / (name + '.plt'), Path(resources) / (name + '.plt'))
-    texture.write_relief(resources, name, laid['relief'], rough=laid['rough'])
+    write_relief(resources, name, laid['relief'], rough=laid['rough'])
     return name
 
 

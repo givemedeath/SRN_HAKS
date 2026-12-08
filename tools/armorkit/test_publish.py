@@ -3,6 +3,7 @@ import json
 import struct
 import tempfile
 import unittest
+from unittest import mock
 from pathlib import Path
 
 import numpy as np
@@ -1093,6 +1094,19 @@ class RobeTests(Workspace):
         (self.repo / 'srn_parts' / f'pmh0_robe{NUMBER}.mdl').write_text('misplaced', encoding='ascii')
         with self.assertRaisesRegex(ValueError, 'belongs in srn_robe'):
             publish.held_files(self.repo)
+
+    def test_an_outfit_with_a_pack_of_its_own_is_packed_there_and_registered_after_the_others(self):
+        names = ('pmh0_chest4020.mdl', 'belt4020n_a123.tga', 'ipm_belt4021.plt', 'ipm_belt007.plt', 'pmh0_robe4020.mdl', 'pmh0_chest6020.mdl', 'chest6020n_a402.tga')
+        self.assertEqual([publish.pack_of(name) for name in names], ['srn_vendor'] * 3 + ['srn_parts', 'srn_robe', 'srn_parts', 'srn_parts'])
+        text = publish.registered(publish.registered((self.repo / 'hakbuilder.json').read_text(encoding='utf-8'), True, True), True, True, ['srn_vendor'])
+        names = [pack['Name'] for pack in json.loads(text)['HakList']]
+        self.assertEqual(names[names.index('srn_parts'):names.index('srn_parts') + 3], ['srn_parts', 'srn_robe', 'srn_vendor'])
+        self.assertEqual(publish.registered(text, True, True, ['srn_vendor']), text)
+
+    def test_a_pack_past_the_archive_limit_is_refused(self):
+        with mock.patch.object(publish, 'PACK_LIMIT', 10):
+            report = self.publish(self.bakes, dry_run=True)
+        self.assertEqual([found['model'] for found in report['failures'] if found['gate'] == 'size'], ['srn_robe'])
 
     def _ascii_chest(self):
         folder = bake(self.root / 'chest', 'pmh0', tokens=('chest',))

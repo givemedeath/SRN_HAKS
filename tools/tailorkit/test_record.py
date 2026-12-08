@@ -102,5 +102,19 @@ class RegistryTest(unittest.TestCase):
                 register.registered('street-vendor', Path(work) / 'third.json', current=Path(work) / 'changed.json')
 
 
+
+class ReliefTests(unittest.TestCase):
+    def test_a_parts_normal_map_is_written_at_most_relief_side_and_its_roughness_as_drawn(self):
+        import numpy as np
+        image = np.full((1024, 1024, 3), 0.5)
+        image[..., 2] = 1.0
+        with tempfile.TemporaryDirectory() as work:
+            tailor.write_relief(work, 'pmh0_chest4020', image, rough=np.full((1024, 1024), 0.7))
+            normal, rough = (Path(work) / 'pmh0_chest4020n.tga').read_bytes(), (Path(work) / 'pmh0_chest4020r.tga').read_bytes()
+            self.assertEqual([int.from_bytes(blob[12:14], 'little') for blob in (normal, rough)], [tailor.RELIEF_SIDE, 1024])
+            tailor.write_relief(work, 'pmh0_hand4020', image[:256, :256])
+            self.assertEqual(int.from_bytes((Path(work) / 'pmh0_hand4020n.tga').read_bytes()[12:14], 'little'), 256)
+
+
 if __name__ == '__main__':
     unittest.main()
