@@ -341,6 +341,9 @@ def build(repo, spec_path, lock_path):
     """Write the ramps' sources, walkmeshes and minimaps, and the lock. The sources are then compiled (`tilekit
     compile`) and the set merged again (`tilekit merge`). Returns {models, files}."""
     repo = Path(repo); spec = json.loads(Path(spec_path).read_text(encoding='utf-8')); made = work(repo, spec)
+    if Path(lock_path).is_file():  # what the last build wrote and this one does not (a tile taken out of the spec) goes
+        for path in set(json.loads(Path(lock_path).read_text(encoding='utf-8'))['outputs']) - set(made):
+            (repo / path).unlink(missing_ok=True)
     for path, data in made.items():
         (repo / path).parent.mkdir(parents=True, exist_ok=True); (repo / path).write_bytes(data)
     lock = {'schemaVersion': 1, 'kind': 'tilekit-ramps', 'inputs': {'spec': _hash(Path(spec_path).read_bytes()), **{key: _hash(path.read_bytes()) for key, path in sorted(inputs(repo, spec).items())}},

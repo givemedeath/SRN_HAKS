@@ -197,6 +197,7 @@ def merged_set(sets, names, spec, joined=(), numbers=(), roomed=(), ramped=(), r
     palette."""
     scale = int(spec.get('heightScale', 1)); raised = raised or {'tiles': (), 'retired': {'tiles': (), 'groups': ()}}
     rebuilt = {one['tile']: one['name'] for one in raises.tiles(raised)} if raised['tiles'] else {}
+    rebuilt_from = {one['tile']: one['model'] for one in raised['tiles']}
     retired = set(raised['retired']['tiles']); kept = int(raised.get('from', scale))
     hidden = set(raised['retired']['groups']) | set(raised.get('offPalette', ()))  # the Toolset cannot paint a 3-step tile: off the palette
     terrains, crossers = maps(names); order = [family['set'] for family in spec['families']]
@@ -215,6 +216,8 @@ def merged_set(sets, names, spec, joined=(), numbers=(), roomed=(), ramped=(), r
                     raw = re.sub(r'(?m)^Type=(\d+)', lambda said: f'Type={doors.get(said.group(1), said.group(1))}', raw)
                 at = number[(name, int(found.group(1)))]
                 if at in rebuilt and not found.group(2):  # a raise rebuilt for the merged set's lower raise: its own model
+                    had = re.search(r'(?m)^Model=([^\r\n]*)', raw).group(1).strip()
+                    require(had.lower() == rebuilt_from[at].lower(), f'Tile {at} is {had}, not the raise {rebuilt_from[at]} that {rebuilt[at]} is rebuilt from')
                     raw = re.sub(r'(?m)^Model=[^\r\n]*', lambda _: f'Model={rebuilt[at]}', raw)
                 tiles.setdefault(at, []).append(
                     scaled(_crlf(_tile(raw, at, terrains.get(name, {}), crossers.get(name, {}), f'{name} tile {found.group(1)}')).rstrip(END) + END, kept if at in retired else scale))

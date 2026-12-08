@@ -79,13 +79,14 @@ def migrate_area(are, tileset='srx01', scale=3, legacy=LEGACY_TILES, raised=None
     entry.update({'tiles': len(tiles), 'heightsBefore': dict(sorted(Counter(heights).items()))})
     used = sorted({tile for tile in ids if raised and tile in raised})
     entry['legacyRaisedTiles'] = {str(tile): ids.count(tile) for tile in used}
+    review = [f'{RETIRED[tile]} (laid {ids.count(tile)} times)' for tile in used if tile in RETIRED]  # a tool may still lay one in a current area
     if any(tile >= legacy for tile in ids) or max(heights, default=0) >= scale:
-        return None, {**entry, 'state': 'current', 'why': f'lays a ramp or a tile {scale} or more steps up: already in 1 m steps'}
+        return None, {**entry, 'state': 'current', 'why': f'lays a ramp or a tile {scale} or more steps up: already in 1 m steps', **({'review': review} if review else {})}
     require(min(heights, default=0) >= 0, 'A tile is below the ground')
     for one in tiles:
         one['Tile_Height']['value'] *= scale
     entry.update({'state': 'migrated', 'heightsAfter': dict(sorted(Counter(one['Tile_Height']['value'] for one in tiles).items()))})
-    entry['review'] = [f'{RETIRED[tile]} (laid {ids.count(tile)} times)' for tile in used if tile in RETIRED]
+    entry['review'] = review
     if used or any(heights):
         entry['manual'] = MOVE
     return are, entry
@@ -94,7 +95,7 @@ def migrate_area(are, tileset='srx01', scale=3, legacy=LEGACY_TILES, raised=None
 def _area_files(paths, out=None):
     """Each .are and .mod of `paths`, once, none from an `out` folder inside a scanned one (an earlier run's copies); two
     of one file name are refused, since their copies would overwrite each other in `out`."""
-    out = Path(out).resolve() if out else None; seen = {}
+    out = Path(out).resolve() if out else None; seen, given = {}, set()
     for path in paths:
         path = Path(path); inside = path.is_dir() and out is not None and path.resolve() in out.parents  # an out folder inside a scanned one
         found = sorted(one for one in path.rglob('*') if one.suffix.lower() in ('.are', '.mod')) if path.is_dir() else [path]
@@ -102,7 +103,8 @@ def _area_files(paths, out=None):
             if inside and out in one.resolve().parents:
                 continue
             require(seen.setdefault(one.name.lower(), one.resolve()) == one.resolve(), f'Two areas are named {one.name} ({seen.get(one.name.lower())} and {one}): migrate them apart')
-            yield one
+            if one.resolve() not in given:  # one area named twice (its folder and itself) is migrated once
+                given.add(one.resolve()); yield one
 
 
 def _migrate_are(path, out, tileset, scale, raised, dry, gff):
@@ -112,6 +114,8 @@ def _migrate_are(path, out, tileset, scale, raised, dry, gff):
         with tempfile.TemporaryDirectory() as folder:
             staged = Path(folder) / (path.stem + '.are.json'); staged.write_text(json.dumps(changed), encoding='utf-8')
             _run([gff, '-i', str(staged), '-o', str(out)])
+    elif not dry and Path(out).resolve() != Path(path).resolve():  # left as it is: copied, so `out` holds every area given
+        shutil.copyfile(path, out)
     return entry
 
 
@@ -119,7 +123,7 @@ def migrate_paths(paths, out, tileset='srx01', scale=3, repo=None, *, dry=False)
     """Migrate every .are and .mod of `paths` into `out` (a .mod's copy has each of its areas migrated), and write
     `out`/migration-report.json. Returns the report."""
     repo = Path(repo) if repo else Path(__file__).resolve().parents[2]; out = Path(out)
-    found = list(dict.fromkeys(_area_files(paths, out)))  # every input, checked before anything is written
+    found = list(_area_files(paths, out))  # every input, checked before anything is written
     clash = [str(path) for path in found if (out / path.name).resolve() == path.resolve()]
     require(not clash, f'--out would overwrite the originals {clash}: give a folder of its own')
     out.mkdir(parents=True, exist_ok=True)

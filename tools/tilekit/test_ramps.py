@@ -164,6 +164,8 @@ class Migrated(unittest.TestCase):
         self.assertEqual(heights.migrate_area(self.area([0, 1700], [0, 1]))[1]['state'], 'current')  # it lays a ramp
         self.assertEqual(heights.migrate_area(self.area([0, 0], [0, 3]))[1]['state'], 'current')
         self.assertEqual(heights.migrate_area(self.area([0], [1], 'dgt04'))[1]['state'], 'other tileset')
+        entry = heights.migrate_area(self.area([0, 430], [0, 3]), raised=self.RAISED)[1]  # a tool laid a retired tile in a current area
+        self.assertEqual((entry['state'], len(entry['review'])), ('current', 1))
 
     def test_the_legacy_raised_tiles_are_read_from_the_set(self):
         found = heights.raised_tiles((REPO / 'srn_t_srx01' / 'srx01.set').read_bytes().decode('cp1252'))
@@ -183,6 +185,7 @@ class Migrating(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, 'Two areas are named town.are'):
                 list(heights._area_files([root], out))
             (root / 'b' / 'town.are').unlink()
+            self.assertEqual(len(list(heights._area_files([root / 'a', root / 'a' / 'town.are'], out))), 1)  # one area named twice is one
             with self.assertRaisesRegex(ValueError, 'would overwrite the originals'):  # out is an input's own folder
                 heights.migrate_paths([root / 'a' / 'town.are'], root / 'a', repo=REPO, dry=True)
             self.assertFalse((root / 'a' / 'migration-report.json').exists())

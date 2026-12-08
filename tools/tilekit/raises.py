@@ -74,8 +74,8 @@ def lowered(text, name, spec, kind):
             points = [moves[id(node)](vertex) for vertex in node.verts]
             # as the visible meshes move, point by point: the top comes down, a fence or wall's collision on the low
             # ground keeps its height (else it stands a metre high behind a 3 m fence; the cliff face's walkmesh shares
-            # its corners), what lies between is squeezed; a stair, a block and a raised street's road squeezed whole
-            vertices = np.array([(point[0], point[1], squeeze(point[2], high)) if stair or whole or kind == 'street' else moved(point, False) for point in points], float)
+            # its corners), what lies between is squeezed; a stair, a block, a cliff and a raised street's road squeezed whole
+            vertices = np.array([(point[0], point[1], squeeze(point[2], high)) if stair or whole or kind in ('street', 'cliff') else moved(point, False) for point in points], float)
             walk = (np.round(vertices, 5), np.array([(*face[:3], face[7] if len(face) > 7 else 0) for face in node.faces], int)); replaced[id(node)] = None
         elif node.verts and node.faces:
             require(kind_ in ('trimesh', 'danglymesh'), f'{root}: {node.name} is a {kind_}, which a raise does not rebuild')
@@ -187,6 +187,9 @@ def stale(repo, spec_path, lock_path):
 def build(repo, spec_path, lock_path):
     """Write the rebuilt tiles' sources and walkmeshes and the lock (then `compile` and `merge`)."""
     repo = Path(repo); spec = json.loads(Path(spec_path).read_text(encoding='utf-8')); made = work(repo, spec)
+    if Path(lock_path).is_file():  # what the last build wrote and this one does not (a tile taken out of the spec) goes
+        for path in set(json.loads(Path(lock_path).read_text(encoding='utf-8'))['outputs']) - set(made):
+            (repo / path).unlink(missing_ok=True)
     for path, data in made.items():
         (repo / path).parent.mkdir(parents=True, exist_ok=True); (repo / path).write_bytes(data)
     lock = {'schemaVersion': 1, 'kind': 'tilekit-raises', 'inputs': {'spec': _hash(Path(spec_path).read_bytes()), **{key: _hash(path.read_bytes()) for key, path in sorted(inputs(repo, spec).items())}},
