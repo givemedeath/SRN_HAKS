@@ -31,6 +31,12 @@ REVIEW = {
     432: 'srt04_a05_01 Arcology gate: raised corners declared one 15 m step, geometry reaches 10 m, walkmesh 3 m; door hook at Z 0',
     433: 'srt04_a05_02 Arcology gate: raised corners declared one 15 m step, geometry reaches 10 m; door hook at Z 0',
 }
+# What holds for every legacy raised tile under the 1 m step (Toolset, 2026-12-07; docs/tilesets/srx01/ramp-validation.md).
+REPAINT = ('legacy raised tiles load, save and walk as before once migrated, but cannot be painted again in the Toolset: '
+           'it answers a 15 m raise with 1 m ramps and never places the tile. Moving or re-laying one is manual work '
+           "(the area's Tile_ID and Tile_Height) until a raised set is made for the 1 m step")
+LIMITATIONS = [REPAINT, 'no tile spans 1 m to 15 m: a legacy cliff or stair stands only on ground at a multiple of 15 m',
+               "ramps on the area's outer ring show a wedge of sky under the border: keep them one tile in"]
 
 
 def _tool(name):
@@ -73,6 +79,8 @@ def migrate_area(are, tileset='srx01', scale=15, legacy=LEGACY_TILES, raised=Non
         one['Tile_Height']['value'] *= scale
     entry.update({'state': 'migrated', 'heightsAfter': dict(sorted(Counter(one['Tile_Height']['value'] for one in tiles).items()))})
     entry['review'] = [f'{REVIEW[tile]} (laid {ids.count(tile)} times)' for tile in used if tile in REVIEW]
+    if used:
+        entry['manual'] = REPAINT
     return are, entry
 
 
@@ -101,7 +109,7 @@ def migrate_paths(paths, out, tileset='srx01', scale=15, repo=None, *, dry=False
     repo = Path(repo) if repo else Path(__file__).resolve().parents[2]; out = Path(out); out.mkdir(parents=True, exist_ok=True)
     raised = raised_tiles((repo / f'srn_t_{tileset}' / f'{tileset}.set').read_bytes().decode('cp1252'))
     gff, erf = _tool('nwn_gff'), _tool('nwn_erf'); report = {'schemaVersion': 1, 'kind': 'tilekit-height-migration', 'tileset': tileset, 'scale': scale,
-                                                           'rule': 'Tile_Height x scale; objects keep their metres', 'files': []}
+                                                           'rule': 'Tile_Height x scale; objects keep their metres', 'limitations': LIMITATIONS, 'files': []}
     for path in _area_files(paths):
         if path.suffix.lower() == '.are':
             entry = _migrate_are(path, out / path.name, tileset, scale, raised, dry, gff)
@@ -118,4 +126,5 @@ def migrate_paths(paths, out, tileset='srx01', scale=15, repo=None, *, dry=False
             report['files'].append({'file': str(path), 'areas': areas})
     (out / 'migration-report.json').write_text(json.dumps(report, indent=1) + '\n', encoding='utf-8', newline='\n')
     return {'files': len(report['files']), 'migrated': sum(entry['state'] == 'migrated' for one in report['files'] for entry in one['areas'].values()),
-            'review': sorted({line for one in report['files'] for entry in one['areas'].values() for line in entry.get('review', ())})}
+            'review': sorted({line for one in report['files'] for entry in one['areas'].values() for line in entry.get('review', ())}),
+            'manual': sum('manual' in entry for one in report['files'] for entry in one['areas'].values())}

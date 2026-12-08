@@ -121,8 +121,10 @@ The tool never changes the originals. It writes migrated copies and `migration-r
 each area:
 
 - the heights before and after;
-- the legacy raised tiles the area lays;
-- review flags.
+- the legacy raised tiles the area lays, with a `manual` note (flag 3);
+- review flags (flag 1).
+
+The report's `limitations` list the flags that hold for every area.
 
 An area is left alone when any of these holds:
 
@@ -157,7 +159,13 @@ An area is left alone when any of these holds:
      only at multiples of 15.
    - **What to do:** a builder raising ground with ramps next to a legacy cliff lays the cliff on the ramped level
      by hand, or keeps 1 m terraces away from it.
-   - **Status:** the Toolset behaviour is recorded in `ramp-validation.md`.
+   - **Seen in the Toolset (2026-12-07):** a **new** legacy raised group cannot be painted under the 1 m step.
+     Painting the Stairway made the Toolset raise the ground towards it with 1 m ramps (3 m over a 7 × 8 block) and
+     never place the stair. Areas that already lay raised features open, save and walk correctly once migrated.
+   - **Needs:** a replacement raised set (stairs, cliffs, raises built for whole 1 m multiples, or declared as 15
+     one-step tiles) before new 15 m features can be painted. Until then, moving or laying one is manual work on the
+     area's `Tile_ID` and `Tile_Height`. The migration report gives every area that lays a legacy raised tile a
+     `manual` note, and lists this under `limitations`. See `ramp-validation.md`.
 4. **Ramps on the area's border.**
    - **What shows:** the border's edge pieces are laid level at the tile's height. Beside a ramp's raised side, a
      wedge of sky shows under the edge (NWN:EE, 2026-12-07, `ramp-validation.md`).

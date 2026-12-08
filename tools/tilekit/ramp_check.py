@@ -151,7 +151,11 @@ def verdict(lines, walkers_):
         entry = {'legs': len(legs), 'off': [round(one, 3) for one in reached], 'highest': round(max((point[2] for point in trace), default=0.0), 2)}
         if not tag.startswith(('stair', 'hill')) and trace:
             entry['worst'] = round(max(abs(point[2] - expected(point[0], point[1])) for point in trace), 3)
-            steep = [abs(two[2] - one[2]) / math.dist(one[:2], two[:2]) for one, two in zip(trace, trace[1:]) if math.dist(one[:2], two[:2]) > 0.5]
+            steep, start = [], 0  # over at least a metre of route: the trace is logged more often than that
+            for at, point in enumerate(trace):
+                run = math.dist(trace[start][:2], point[:2])
+                if run >= 1.0:
+                    steep.append(abs(point[2] - trace[start][2]) / run); start = at
             entry['grade'] = round(max(steep, default=0.0), 3)
         told[tag] = entry
     return told

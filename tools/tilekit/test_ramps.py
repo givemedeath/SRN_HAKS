@@ -157,6 +157,8 @@ class Migrated(unittest.TestCase):
         made, entry = heights.migrate_area(self.area([0, 2, 0, 430], [0, 0, 1, 2]), raised=self.RAISED)
         self.assertEqual([one['Tile_Height']['value'] for one in made['Tile_List']['value']], [0, 0, 15, 30])
         self.assertEqual(entry['state'], 'migrated'); self.assertEqual(entry['legacyRaisedTiles'], {'2': 1, '430': 1}); self.assertEqual(len(entry['review']), 1)
+        self.assertEqual(entry['manual'], heights.REPAINT)  # the Toolset cannot paint them again
+        self.assertNotIn('manual', heights.migrate_area(self.area([0, 0], [0, 1]), raised=self.RAISED)[1])
 
     def test_a_current_area_or_another_tileset_s_is_left_alone(self):
         self.assertEqual(heights.migrate_area(self.area([0, 1700], [0, 1]))[1]['state'], 'current')  # it lays a ramp
