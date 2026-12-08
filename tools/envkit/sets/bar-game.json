@@ -1,0 +1,850 @@
+{
+ "models": {
+  "ek_bar_c_s1": {
+   "source": "bar/club-straight1-s0",
+   "height": 1.1,
+   "colour": 1024,
+   "square": false,
+   "lit": [
+    {
+     "part": "light strip under the top",
+     "box": [
+      [
+       -0.51,
+       -0.36,
+       0.995
+      ],
+      [
+       0.51,
+       0.36,
+       1.045
+      ]
+     ],
+     "saturation": 0.6,
+     "value": 0.6
+    }
+   ],
+   "measuredAt": 1.1,
+   "placeable": {
+    "label": "Bar Counter, Club, Straight 1 m",
+    "sound": 28,
+    "category": 218,
+    "light": null
+   }
+  },
+  "ek_bar_c_s2": {
+   "source": "bar/club-straight2-s0",
+   "height": 1.1,
+   "colour": 1024,
+   "square": false,
+   "lit": [
+    {
+     "part": "light strip under the top",
+     "box": [
+      [
+       -1.01,
+       -0.36,
+       0.995
+      ],
+      [
+       1.01,
+       0.36,
+       1.045
+      ]
+     ],
+     "saturation": 0.6,
+     "value": 0.6
+    }
+   ],
+   "measuredAt": 1.1,
+   "placeable": {
+    "label": "Bar Counter, Club, Straight 2 m",
+    "sound": 28,
+    "category": 218,
+    "light": null
+   }
+  },
+  "ek_bar_c_s3": {
+   "source": "bar/club-straight3-s0",
+   "height": 1.1,
+   "colour": 1024,
+   "square": false,
+   "lit": [
+    {
+     "part": "light strip under the top",
+     "box": [
+      [
+       -1.51,
+       -0.36,
+       0.995
+      ],
+      [
+       1.51,
+       0.36,
+       1.045
+      ]
+     ],
+     "saturation": 0.6,
+     "value": 0.6
+    }
+   ],
+   "measuredAt": 1.1,
+   "placeable": {
+    "label": "Bar Counter, Club, Straight 3 m",
+    "sound": 28,
+    "category": 218,
+    "light": null
+   }
+  },
+  "ek_bar_c_cout": {
+   "source": "bar/club-cornerout-s0",
+   "height": 1.1,
+   "colour": 1024,
+   "square": false,
+   "lit": [
+    {
+     "part": "light strip under the top",
+     "box": [
+      [
+       -0.71,
+       -0.71,
+       0.995
+      ],
+      [
+       0.71,
+       0.71,
+       1.045
+      ]
+     ],
+     "saturation": 0.6,
+     "value": 0.6
+    }
+   ],
+   "measuredAt": 1.1,
+   "placeable": {
+    "label": "Bar Counter, Club, Corner, Outside",
+    "sound": 28,
+    "category": 218,
+    "light": null
+   }
+  },
+  "ek_bar_c_cin": {
+   "source": "bar/club-cornerin-s0",
+   "height": 1.1,
+   "colour": 1024,
+   "square": false,
+   "lit": [
+    {
+     "part": "light strip under the top",
+     "box": [
+      [
+       -0.71,
+       -0.71,
+       0.995
+      ],
+      [
+       0.71,
+       0.71,
+       1.045
+      ]
+     ],
+     "saturation": 0.6,
+     "value": 0.6
+    }
+   ],
+   "measuredAt": 1.1,
+   "placeable": {
+    "label": "Bar Counter, Club, Corner, Inside",
+    "sound": 28,
+    "category": 218,
+    "light": null
+   }
+  },
+  "ek_bar_c_end": {
+   "source": "bar/club-end-s0",
+   "height": 1.1,
+   "colour": 1024,
+   "square": false,
+   "lit": [
+    {
+     "part": "light strip under the top",
+     "box": [
+      [
+       -0.185,
+       -0.36,
+       0.995
+      ],
+      [
+       0.185,
+       0.36,
+       1.045
+      ]
+     ],
+     "saturation": 0.6,
+     "value": 0.6
+    }
+   ],
+   "measuredAt": 1.1,
+   "placeable": {
+    "label": "Bar Counter, Club, End Cap",
+    "sound": 28,
+    "category": 218,
+    "light": null
+   }
+  },
+  "ek_bar_n_s1": {
+   "source": "bar/neon-straight1-s0",
+   "height": 1.1,
+   "colour": 1024,
+   "square": false,
+   "lit": [
+    {
+     "part": "light strip under the top",
+     "box": [
+      [
+       -0.51,
+       -0.36,
+       0.995
+      ],
+      [
+       0.51,
+       0.36,
+       1.045
+      ]
+     ],
+     "saturation": 0.5,
+     "value": 0.6
+    },
+    {
+     "part": "lines of light in the panels",
+     "box": [
+      [
+       -0.51,
+       -0.36,
+       0.14
+      ],
+      [
+       0.51,
+       0.36,
+       0.99
+      ]
+     ],
+     "saturation": 0.5,
+     "value": 0.55
+    },
+    {
+     "part": "light in the top's edge",
+     "box": [
+      [
+       -0.51,
+       -0.36,
+       1.045
+      ],
+      [
+       0.51,
+       0.36,
+       1.105
+      ]
+     ],
+     "saturation": 0.5,
+     "value": 0.55
+    }
+   ],
+   "measuredAt": 1.1,
+   "placeable": {
+    "label": "Bar Counter, Neon, Straight 1 m",
+    "sound": 28,
+    "category": 218,
+    "light": null
+   }
+  },
+  "ek_bar_n_s2": {
+   "source": "bar/neon-straight2-s0",
+   "height": 1.1,
+   "colour": 1024,
+   "square": false,
+   "lit": [
+    {
+     "part": "light strip under the top",
+     "box": [
+      [
+       -1.01,
+       -0.36,
+       0.995
+      ],
+      [
+       1.01,
+       0.36,
+       1.045
+      ]
+     ],
+     "saturation": 0.5,
+     "value": 0.6
+    },
+    {
+     "part": "lines of light in the panels",
+     "box": [
+      [
+       -1.01,
+       -0.36,
+       0.14
+      ],
+      [
+       1.01,
+       0.36,
+       0.99
+      ]
+     ],
+     "saturation": 0.5,
+     "value": 0.55
+    },
+    {
+     "part": "light in the top's edge",
+     "box": [
+      [
+       -1.01,
+       -0.36,
+       1.045
+      ],
+      [
+       1.01,
+       0.36,
+       1.105
+      ]
+     ],
+     "saturation": 0.5,
+     "value": 0.55
+    }
+   ],
+   "measuredAt": 1.1,
+   "placeable": {
+    "label": "Bar Counter, Neon, Straight 2 m",
+    "sound": 28,
+    "category": 218,
+    "light": null
+   }
+  },
+  "ek_bar_n_s3": {
+   "source": "bar/neon-straight3-s0",
+   "height": 1.1,
+   "colour": 1024,
+   "square": false,
+   "lit": [
+    {
+     "part": "light strip under the top",
+     "box": [
+      [
+       -1.51,
+       -0.36,
+       0.995
+      ],
+      [
+       1.51,
+       0.36,
+       1.045
+      ]
+     ],
+     "saturation": 0.5,
+     "value": 0.6
+    },
+    {
+     "part": "lines of light in the panels",
+     "box": [
+      [
+       -1.51,
+       -0.36,
+       0.14
+      ],
+      [
+       1.51,
+       0.36,
+       0.99
+      ]
+     ],
+     "saturation": 0.5,
+     "value": 0.55
+    },
+    {
+     "part": "light in the top's edge",
+     "box": [
+      [
+       -1.51,
+       -0.36,
+       1.045
+      ],
+      [
+       1.51,
+       0.36,
+       1.105
+      ]
+     ],
+     "saturation": 0.5,
+     "value": 0.55
+    }
+   ],
+   "measuredAt": 1.1,
+   "placeable": {
+    "label": "Bar Counter, Neon, Straight 3 m",
+    "sound": 28,
+    "category": 218,
+    "light": null
+   }
+  },
+  "ek_bar_n_cout": {
+   "source": "bar/neon-cornerout-s0",
+   "height": 1.1,
+   "colour": 1024,
+   "square": false,
+   "lit": [
+    {
+     "part": "light strip under the top",
+     "box": [
+      [
+       -0.71,
+       -0.71,
+       0.995
+      ],
+      [
+       0.71,
+       0.71,
+       1.045
+      ]
+     ],
+     "saturation": 0.5,
+     "value": 0.6
+    },
+    {
+     "part": "lines of light in the panels",
+     "box": [
+      [
+       -0.71,
+       -0.71,
+       0.14
+      ],
+      [
+       0.71,
+       0.71,
+       0.99
+      ]
+     ],
+     "saturation": 0.5,
+     "value": 0.55
+    },
+    {
+     "part": "light in the top's edge",
+     "box": [
+      [
+       -0.71,
+       -0.71,
+       1.045
+      ],
+      [
+       0.71,
+       0.71,
+       1.105
+      ]
+     ],
+     "saturation": 0.5,
+     "value": 0.55
+    }
+   ],
+   "measuredAt": 1.1,
+   "placeable": {
+    "label": "Bar Counter, Neon, Corner, Outside",
+    "sound": 28,
+    "category": 218,
+    "light": null
+   }
+  },
+  "ek_bar_n_cin": {
+   "source": "bar/neon-cornerin-s0",
+   "height": 1.1,
+   "colour": 1024,
+   "square": false,
+   "lit": [
+    {
+     "part": "light strip under the top",
+     "box": [
+      [
+       -0.71,
+       -0.71,
+       0.995
+      ],
+      [
+       0.71,
+       0.71,
+       1.045
+      ]
+     ],
+     "saturation": 0.5,
+     "value": 0.6
+    },
+    {
+     "part": "lines of light in the panels",
+     "box": [
+      [
+       -0.71,
+       -0.71,
+       0.14
+      ],
+      [
+       0.71,
+       0.71,
+       0.99
+      ]
+     ],
+     "saturation": 0.5,
+     "value": 0.55
+    },
+    {
+     "part": "light in the top's edge",
+     "box": [
+      [
+       -0.71,
+       -0.71,
+       1.045
+      ],
+      [
+       0.71,
+       0.71,
+       1.105
+      ]
+     ],
+     "saturation": 0.5,
+     "value": 0.55
+    }
+   ],
+   "measuredAt": 1.1,
+   "placeable": {
+    "label": "Bar Counter, Neon, Corner, Inside",
+    "sound": 28,
+    "category": 218,
+    "light": null
+   }
+  },
+  "ek_bar_n_end": {
+   "source": "bar/neon-end-s0",
+   "height": 1.1,
+   "colour": 1024,
+   "square": false,
+   "lit": [
+    {
+     "part": "light strip under the top",
+     "box": [
+      [
+       -0.185,
+       -0.36,
+       0.995
+      ],
+      [
+       0.185,
+       0.36,
+       1.045
+      ]
+     ],
+     "saturation": 0.5,
+     "value": 0.6
+    },
+    {
+     "part": "lines of light in the panels",
+     "box": [
+      [
+       -0.185,
+       -0.36,
+       0.14
+      ],
+      [
+       0.185,
+       0.36,
+       0.99
+      ]
+     ],
+     "saturation": 0.5,
+     "value": 0.55
+    },
+    {
+     "part": "light in the top's edge",
+     "box": [
+      [
+       -0.185,
+       -0.36,
+       1.045
+      ],
+      [
+       0.185,
+       0.36,
+       1.105
+      ]
+     ],
+     "saturation": 0.5,
+     "value": 0.55
+    }
+   ],
+   "measuredAt": 1.1,
+   "placeable": {
+    "label": "Bar Counter, Neon, End Cap",
+    "sound": 28,
+    "category": 218,
+    "light": null
+   }
+  },
+  "ek_bar_s_s1": {
+   "source": "bar/scrap-straight1-s0",
+   "height": 1.1,
+   "colour": 1024,
+   "square": false,
+   "placeable": {
+    "label": "Bar Counter, Scrap, Straight 1 m",
+    "sound": 28,
+    "category": 218
+   }
+  },
+  "ek_bar_s_s2": {
+   "source": "bar/scrap-straight2-s0",
+   "height": 1.1,
+   "colour": 1024,
+   "square": false,
+   "placeable": {
+    "label": "Bar Counter, Scrap, Straight 2 m",
+    "sound": 28,
+    "category": 218
+   }
+  },
+  "ek_bar_s_s3": {
+   "source": "bar/scrap-straight3-s0",
+   "height": 1.1,
+   "colour": 1024,
+   "square": false,
+   "placeable": {
+    "label": "Bar Counter, Scrap, Straight 3 m",
+    "sound": 28,
+    "category": 218
+   }
+  },
+  "ek_bar_s_cout": {
+   "source": "bar/scrap-cornerout-s0",
+   "height": 1.1,
+   "colour": 1024,
+   "square": false,
+   "placeable": {
+    "label": "Bar Counter, Scrap, Corner, Outside",
+    "sound": 28,
+    "category": 218
+   }
+  },
+  "ek_bar_s_cin": {
+   "source": "bar/scrap-cornerin-s0",
+   "height": 1.1,
+   "colour": 1024,
+   "square": false,
+   "placeable": {
+    "label": "Bar Counter, Scrap, Corner, Inside",
+    "sound": 28,
+    "category": 218
+   }
+  },
+  "ek_bar_s_end": {
+   "source": "bar/scrap-end-s0",
+   "height": 1.1,
+   "colour": 1024,
+   "square": false,
+   "placeable": {
+    "label": "Bar Counter, Scrap, End Cap",
+    "sound": 28,
+    "category": 218
+   }
+  },
+  "ek_bar_l_s1": {
+   "source": "bar/lounge-straight1-s0",
+   "height": 1.1,
+   "colour": 1024,
+   "square": false,
+   "lit": [
+    {
+     "part": "light strip under the top",
+     "box": [
+      [
+       -0.51,
+       -0.36,
+       0.995
+      ],
+      [
+       0.51,
+       0.36,
+       1.045
+      ]
+     ],
+     "saturation": 0.3,
+     "value": 0.8
+    }
+   ],
+   "measuredAt": 1.1,
+   "placeable": {
+    "label": "Bar Counter, Lounge, Straight 1 m",
+    "sound": 18,
+    "category": 218,
+    "light": null
+   }
+  },
+  "ek_bar_l_s2": {
+   "source": "bar/lounge-straight2-s0",
+   "height": 1.1,
+   "colour": 1024,
+   "square": false,
+   "lit": [
+    {
+     "part": "light strip under the top",
+     "box": [
+      [
+       -1.01,
+       -0.36,
+       0.995
+      ],
+      [
+       1.01,
+       0.36,
+       1.045
+      ]
+     ],
+     "saturation": 0.3,
+     "value": 0.8
+    }
+   ],
+   "measuredAt": 1.1,
+   "placeable": {
+    "label": "Bar Counter, Lounge, Straight 2 m",
+    "sound": 18,
+    "category": 218,
+    "light": null
+   }
+  },
+  "ek_bar_l_s3": {
+   "source": "bar/lounge-straight3-s0",
+   "height": 1.1,
+   "colour": 1024,
+   "square": false,
+   "lit": [
+    {
+     "part": "light strip under the top",
+     "box": [
+      [
+       -1.51,
+       -0.36,
+       0.995
+      ],
+      [
+       1.51,
+       0.36,
+       1.045
+      ]
+     ],
+     "saturation": 0.3,
+     "value": 0.8
+    }
+   ],
+   "measuredAt": 1.1,
+   "placeable": {
+    "label": "Bar Counter, Lounge, Straight 3 m",
+    "sound": 18,
+    "category": 218,
+    "light": null
+   }
+  },
+  "ek_bar_l_cout": {
+   "source": "bar/lounge-cornerout-s0",
+   "height": 1.1,
+   "colour": 1024,
+   "square": false,
+   "lit": [
+    {
+     "part": "light strip under the top",
+     "box": [
+      [
+       -0.71,
+       -0.71,
+       0.995
+      ],
+      [
+       0.71,
+       0.71,
+       1.045
+      ]
+     ],
+     "saturation": 0.3,
+     "value": 0.8
+    }
+   ],
+   "measuredAt": 1.1,
+   "placeable": {
+    "label": "Bar Counter, Lounge, Corner, Outside",
+    "sound": 18,
+    "category": 218,
+    "light": null
+   }
+  },
+  "ek_bar_l_cin": {
+   "source": "bar/lounge-cornerin-s0",
+   "height": 1.1,
+   "colour": 1024,
+   "square": false,
+   "lit": [
+    {
+     "part": "light strip under the top",
+     "box": [
+      [
+       -0.71,
+       -0.71,
+       0.995
+      ],
+      [
+       0.71,
+       0.71,
+       1.045
+      ]
+     ],
+     "saturation": 0.3,
+     "value": 0.8
+    }
+   ],
+   "measuredAt": 1.1,
+   "placeable": {
+    "label": "Bar Counter, Lounge, Corner, Inside",
+    "sound": 18,
+    "category": 218,
+    "light": null
+   }
+  },
+  "ek_bar_l_end": {
+   "source": "bar/lounge-end-s0",
+   "height": 1.1,
+   "colour": 1024,
+   "square": false,
+   "lit": [
+    {
+     "part": "light strip under the top",
+     "box": [
+      [
+       -0.185,
+       -0.36,
+       0.995
+      ],
+      [
+       0.185,
+       0.36,
+       1.045
+      ]
+     ],
+     "saturation": 0.3,
+     "value": 0.8
+    }
+   ],
+   "measuredAt": 1.1,
+   "placeable": {
+    "label": "Bar Counter, Lounge, End Cap",
+    "sound": 18,
+    "category": 218,
+    "light": null
+   }
+  }
+ }
+}
