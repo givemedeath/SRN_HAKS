@@ -568,10 +568,10 @@ Each item closure (blueprint, part models, icons, diffuse maps) matches the publ
 | `srn_weapon/wbwsl_b_017.mdl` | sr4-yamaha-pulsar-4ec98e3ab9 | 1588 | `914223d859d7b19f8c778561a568c9bcf80f6b247d05889691be373bf9f55711` | (invisible part) | yes |
 | `srn_weapon/wbwsl_b_018.mdl` | sr4-hk-mp-5-tx-ade01f2396 | 1588 | `901504476e72ee3fb5a19077007cff6519166a76f042eb2e68f45eb32d0d8a80` | (invisible part) | yes |
 | `srn_weapon/wbwsl_b_051.mdl` | colt-l36-pistol | 1308028 | `359152ff28dbd122ee54a8519d6d9b933249c9695726be36c5cb6980234be49f` | sr_cl36_051, srnfx_casing | yes |
-| `srn_weapon/wbwsl_b_052.mdl` | colt-l36-pistol | 1248148 | `90b4d957a6b42d914fcc18f2f58530c2f8b284a86d8d3aafca913a7d0d6f1dd3` | sr_cl36_052, srnfx_casing | yes |
-| `srn_weapon/wbwsl_b_065.mdl` | sr4-ares-predator-iv-3ab64906ed | 1123860 | `6d0123b6062ff947b33ff522d9e4a59993dcb056cd5cb23331e436dc1c9f4699` | sr3ab64906_065, srnfx_casing | yes |
-| `srn_weapon/wbwsl_b_076.mdl` | sr4-fichetti-security-600-186f9abc33 | 1281752 | `c1a5e579950cdf6a5fffeeb7e04cc91a9bfcbf8a7526840d61965794a8f31574` | sr186f9abc_076, srnfx_casing | yes |
-| `srn_weapon/wbwsl_b_077.mdl` | sr4-yamaha-pulsar-4ec98e3ab9 | 1164604 | `45c8a4840b9d1dcf407e69c5c24e6b4ca9f29fb18c36a0566bee30c2c16070e9` | sr4ec98e3a_077 | yes |
+| `srn_weapon/wbwsl_b_052.mdl` | colt-l36-pistol | 1308028 | `1b67e772f74658220a8af4ce81b6e59286eb7a7a4444165c40a40654166b4f3e` | sr_cl36_052, srnfx_casing | yes |
+| `srn_weapon/wbwsl_b_065.mdl` | sr4-ares-predator-iv-3ab64906ed | 1183740 | `94b306febfc103b2ce095d8fb6deb4d0b2b79a905365efb6190c96db46c17a81` | sr3ab64906_065, srnfx_casing | yes |
+| `srn_weapon/wbwsl_b_076.mdl` | sr4-fichetti-security-600-186f9abc33 | 1543200 | `612b3e7e703827ed160a468a08c80886625bf8ffae49ef05ab351bbfc4d9cc35` | sr186f9abc_076, srnfx_casing | yes |
+| `srn_weapon/wbwsl_b_077.mdl` | sr4-yamaha-pulsar-4ec98e3ab9 | 1371360 | `f59b02878ff9ee754cb1042b9615fafeeeb0f79326a9eef4f04d565419d72461` | sr4ec98e3a_077 | yes |
 | `srn_weapon/wbwsl_m_011.mdl` | colt-l36-pistol | 1588 | `06d11150f4674c6ddfa315b1bd5ab42a15a797ae8c0406a4cb422e80ac621dad` | (invisible part) | yes |
 | `srn_weapon/wbwsl_m_012.mdl` | colt-l36-pistol | 1588 | `b53ef2ae16bdb84bd38318ea67a333ffdf7efa60ae000310b9322e957a1cbe56` | (invisible part) | yes |
 | `srn_weapon/wbwsl_m_013.mdl` | ingram-smartgun-x | 1588 | `2dd90ec38e56ff8815c3acc7c122ccd700492e623d433d80d78b1157c6b39b2c` | (invisible part) | yes |
