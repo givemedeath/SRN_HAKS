@@ -1905,7 +1905,9 @@ def write_part(ascii_dir, resources, body, token, number, laid, bones):
 
 
 ADDED_ROLES = ('dome', 'cap', 'collar', 'hem', 'hood')  # what the seam gate reads as added to a part, not its own surface
-HELD = (0.003, 0.03, 8)  # metres past the gate's line an end is held, the band about the plane it is moved over, rounds
+HELD = (0.003, 0.03, 24)  # metres past the gate's line an end is held, the band about the plane it is moved over, rounds:
+# a glove's cuff short of the wrist's overlap in some directions is read at its closed end's depth there (`bake._past`'s
+# pole), so each round lengthens it little; in 8 the left glove still fell 3 mm short on pmg0, pmg2 and pmo2 (2026-12-08)
 
 
 def worn_parts(parts):
