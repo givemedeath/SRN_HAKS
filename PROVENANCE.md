@@ -2555,11 +2555,12 @@ by every body. Hashes and the history records (`lanyard.py`, `logo.py`) are in
 ## Street vendor (`srn_parts`, `srn_2da`; 2026-12-06)
 
 The street food vendor's outfit (set `street-vendor`, model `street-vendor`) on all 20 SRN
-bodies: a striped work shirt with a hood bunched round the neck and its sleeves (chest and
-bicep 4020), work trousers (pelvis, thigh and shin 4020), work boots (foot 4020), a bib
-apron with a utility belt, pouches, sauce bottles and a hanging towel on the belt slot (belt
-4020, and belt 4021 with the apron soiled), and a work cap alone on the neck slot (neck
-4020). It follows the project operator's "FRFZ Street Food Vendor" concept sheet, sent in
+bodies: a striped work shirt and its sleeves (chest and bicep 4020), knit protective sleeves
+and work gloves (forearm and hand 4020), work trousers (pelvis, thigh and shin 4020), work
+boots (foot 4020), a bib apron tied behind in a bow with a utility belt, pouches, sauce
+bottles and a hanging towel on the belt slot (belt 4020; belt 4021 with the apron soiled;
+belt 4022 the apron alone; belt 4023 a coated splash-resistant apron alone), and a work cap
+alone on the neck slot (neck 4020). It follows the project operator's "FRFZ Street Food Vendor" concept sheet, sent in
 chat on 2026-12-05 and not in the repository. Nothing was generated for it: every piece is
 built in code by TailorKit (`tools/tailorkit`) from the body's own parts in `srn_body`,
 stood off the skin, held to the seam contract, let fall as cloth in a local Blender where
