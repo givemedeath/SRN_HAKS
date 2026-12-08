@@ -845,6 +845,208 @@
     "category": 218,
     "light": null
    }
+  },
+  "ek_bar_c_bb1": {
+   "source": "bar/club-backbar1-s0",
+   "height": 2.0,
+   "colour": 1024,
+   "square": false,
+   "lit": [
+    {
+     "part": "the lit back behind the bottles",
+     "box": [
+      [
+       -0.51,
+       -0.17,
+       0.11
+      ],
+      [
+       0.51,
+       -0.15,
+       2.0
+      ]
+     ]
+    }
+   ],
+   "measuredAt": 2.0,
+   "placeable": {
+    "label": "Back Bar, Club, 1 m",
+    "sound": 28,
+    "category": 218,
+    "light": null
+   }
+  },
+  "ek_bar_c_bb2": {
+   "source": "bar/club-backbar2-s0",
+   "height": 2.0,
+   "colour": 1024,
+   "square": false,
+   "lit": [
+    {
+     "part": "the lit back behind the bottles",
+     "box": [
+      [
+       -1.01,
+       -0.17,
+       0.11
+      ],
+      [
+       1.01,
+       -0.15,
+       2.0
+      ]
+     ]
+    }
+   ],
+   "measuredAt": 2.0,
+   "placeable": {
+    "label": "Back Bar, Club, 2 m",
+    "sound": 28,
+    "category": 218,
+    "light": null
+   }
+  },
+  "ek_bar_n_bb1": {
+   "source": "bar/neon-backbar1-s0",
+   "height": 2.0,
+   "colour": 1024,
+   "square": false,
+   "lit": [
+    {
+     "part": "the lit back behind the bottles",
+     "box": [
+      [
+       -0.51,
+       -0.17,
+       0.11
+      ],
+      [
+       0.51,
+       -0.15,
+       2.0
+      ]
+     ]
+    }
+   ],
+   "measuredAt": 2.0,
+   "placeable": {
+    "label": "Back Bar, Neon, 1 m",
+    "sound": 28,
+    "category": 218,
+    "light": null
+   }
+  },
+  "ek_bar_n_bb2": {
+   "source": "bar/neon-backbar2-s0",
+   "height": 2.0,
+   "colour": 1024,
+   "square": false,
+   "lit": [
+    {
+     "part": "the lit back behind the bottles",
+     "box": [
+      [
+       -1.01,
+       -0.17,
+       0.11
+      ],
+      [
+       1.01,
+       -0.15,
+       2.0
+      ]
+     ]
+    }
+   ],
+   "measuredAt": 2.0,
+   "placeable": {
+    "label": "Back Bar, Neon, 2 m",
+    "sound": 28,
+    "category": 218,
+    "light": null
+   }
+  },
+  "ek_bar_s_bb1": {
+   "source": "bar/scrap-backbar1-s0",
+   "height": 2.0,
+   "colour": 1024,
+   "square": false,
+   "placeable": {
+    "label": "Back Bar, Scrap, 1 m",
+    "sound": 28,
+    "category": 218
+   }
+  },
+  "ek_bar_s_bb2": {
+   "source": "bar/scrap-backbar2-s0",
+   "height": 2.0,
+   "colour": 1024,
+   "square": false,
+   "placeable": {
+    "label": "Back Bar, Scrap, 2 m",
+    "sound": 28,
+    "category": 218
+   }
+  },
+  "ek_bar_l_bb1": {
+   "source": "bar/lounge-backbar1-s0",
+   "height": 2.0,
+   "colour": 1024,
+   "square": false,
+   "lit": [
+    {
+     "part": "the lit back behind the bottles",
+     "box": [
+      [
+       -0.51,
+       -0.17,
+       0.11
+      ],
+      [
+       0.51,
+       -0.15,
+       2.0
+      ]
+     ]
+    }
+   ],
+   "measuredAt": 2.0,
+   "placeable": {
+    "label": "Back Bar, Lounge, 1 m",
+    "sound": 18,
+    "category": 218,
+    "light": null
+   }
+  },
+  "ek_bar_l_bb2": {
+   "source": "bar/lounge-backbar2-s0",
+   "height": 2.0,
+   "colour": 1024,
+   "square": false,
+   "lit": [
+    {
+     "part": "the lit back behind the bottles",
+     "box": [
+      [
+       -1.01,
+       -0.17,
+       0.11
+      ],
+      [
+       1.01,
+       -0.15,
+       2.0
+      ]
+     ]
+    }
+   ],
+   "measuredAt": 2.0,
+   "placeable": {
+    "label": "Back Bar, Lounge, 2 m",
+    "sound": 18,
+    "category": 218,
+    "light": null
+   }
   }
  }
 }

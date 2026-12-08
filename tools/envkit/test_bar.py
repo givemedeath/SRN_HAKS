@@ -88,6 +88,25 @@ class BarTest(unittest.TestCase):
             self.assertAlmostEqual(made['scale'], 1.0, places=6); self.assertEqual(made['angles'], (0.0, 0.0, 0.0))
             np.testing.assert_allclose(made['vertices'], bar.mesh('cornerOut')[0], atol=1e-5)
 
+    def test_a_back_bar_is_a_shelf_unit_of_bottles_lit_from_behind(self):
+        for piece, wide in (('backbar1', 1.0), ('backbar2', 2.0)):
+            vertices, normals, uvs, faces = bar.shelf_mesh(piece, 4); low, high = vertices.min(0), vertices.max(0)
+            np.testing.assert_allclose(high - low, [wide, bar.SHELF_DEPTH, bar.SHELF_HEIGHT], atol=1e-9)
+            np.testing.assert_allclose(low[:2] + high[:2], 0.0, atol=1e-9); self.assertTrue(0.0 <= uvs.min() and uvs.max() <= 1.0, piece)
+            across = np.cross(vertices[faces[:, 1]] - vertices[faces[:, 0]], vertices[faces[:, 2]] - vertices[faces[:, 0]])
+            self.assertTrue((np.einsum('ij,ij->i', across, normals[faces].sum(1)) > 0).all(), piece)  # seen from outside
+            self.assertLess(len(faces), 5000 * wide / 2 + 1, piece)  # a room's budget gives a prop up to 10,000
+            np.testing.assert_array_equal(bar.shelf_mesh(piece, 4)[0], vertices)  # its bottles stand where its seed puts them
+            top, bottom = bar.SHELF_BANDS['bottles']
+            bottles = vertices[np.unique(faces[(uvs[faces][:, :, 1] * bar.SIZE > top).all(1)])]
+            self.assertTrue((np.abs(bottles[:, 0]) < wide / 2 - bar.SHELF_SIDE).all() and (np.abs(bottles[:, 1]) < bar.SHELF_DEPTH / 2).all(), piece)  # inside the unit
+        self.assertEqual(bar.shelf_lit('backbar2', 'scrap'), [])
+        box, = bar.shelf_lit('backbar2', 'neon')  # the back alone: a bottle before it does not glow
+        self.assertLess(box['box'][1][1], -bar.SHELF_DEPTH / 2 + 0.05)
+        with tempfile.TemporaryDirectory() as scratch:
+            record = bar.build(Path(scratch) / 'unit', 'backbar1', 'lounge', 1)
+            self.assertEqual((record['height'], record['depth'], record['joints']), (bar.SHELF_HEIGHT, bar.SHELF_DEPTH, []))
+
 
 if __name__ == '__main__':
     unittest.main()

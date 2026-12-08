@@ -340,22 +340,149 @@ def lit(piece, style):
     return boxes
 
 
+# The back bar: a shelf unit of bottles that stands behind the counter, a module or two wide, in the counter's styles.
+SHELF_HEIGHT, SHELF_DEPTH = 2.0, 0.36  # the unit's height, and its depth from its back to the front of its sides
+SHELF_BOARD, SHELF_SIDE = 0.04, 0.045  # a shelf's thickness and a side's
+SHELVES = (PLINTH, 0.73, 1.34)  # the height each shelf's bottles stand at; the first is the top of the plinth
+SHELF_BANDS = {'wood': (0, 224), 'back': (224, 640), 'bottles': (640, 1024)}
+SKINS = 8  # bottles' paintings, side by side in their band
+SHELF_PIECES = ('backbar1', 'backbar2')
+
+
+def _box(made, low, high, band, *, skip=(), bands=SHELF_BANDS):
+    """A box between two corners, each face painted from `band` with its longer side along the maps, but for the
+    faces named in `skip` ('-x', '+x', '-y', '+y', '-z', '+z'): what stands against something, and floors."""
+    (x0, y0, z0), (x1, y1, z1) = low, high; top, bottom = bands[band]
+    v = lambda across: (top + INSET + min(max(across, 0.0), 1.0) * (bottom - top - 2 * INSET)) / SIZE
+    faces = {'-x': ([(x0, y0, z0), (x0, y1, z0), (x0, y1, z1), (x0, y0, z1)], (-1, 0, 0)), '+x': ([(x1, y0, z0), (x1, y1, z0), (x1, y1, z1), (x1, y0, z1)], (1, 0, 0)),
+             '-y': ([(x0, y0, z0), (x1, y0, z0), (x1, y0, z1), (x0, y0, z1)], (0, -1, 0)), '+y': ([(x0, y1, z0), (x1, y1, z0), (x1, y1, z1), (x0, y1, z1)], (0, 1, 0)),
+             '-z': ([(x0, y0, z0), (x1, y0, z0), (x1, y1, z0), (x0, y1, z0)], (0, 0, -1)), '+z': ([(x0, y0, z1), (x1, y0, z1), (x1, y1, z1), (x0, y1, z1)], (0, 0, 1))}
+    for name, (corners, facing) in faces.items():
+        if name in skip:
+            continue
+        a, b = np.linalg.norm(np.subtract(corners[1], corners[0])), np.linalg.norm(np.subtract(corners[3], corners[0]))
+        along, across = (min(a / MODULE, 1.0), min(b / 0.45, 1.0)) if a >= b else (min(b / MODULE, 1.0), min(a / 0.45, 1.0))
+        uvs = [(0, v(0)), (along, v(0)), (along, v(across)), (0, v(across))] if a >= b else [(0, v(0)), (0, v(across)), (along, v(across)), (along, v(0))]
+        made.quad(corners, uvs, [facing] * 4)
+
+
+def _bottle(made, x, y, z, tall, wide, skin, sides=8):
+    """A bottle stood at (x, y, z): a body, a shoulder and a neck turned about its middle, painted from its skin."""
+    top, bottom = SHELF_BANDS['bottles']; v = lambda up: (bottom - INSET - up * (bottom - top - 2 * INSET)) / SIZE
+    rings = [(0.0, wide), (0.58, wide), (0.72, 0.3 * wide), (0.97, 0.3 * wide), (1.0, 0.36 * wide)]
+    slope = [(wide, 0.0), (wide, 0.0), (0.6, 0.8), (wide, 0.0), (wide, 0.0)]  # the way each ring faces: out, and up at the shoulder
+    for index in range(sides):
+        a0, a1 = 2 * np.pi * index / sides, 2 * np.pi * (index + 1) / sides
+        # The half of a skin that holds the label faces the room; the bottle's back takes the plain glass at the skin's edge.
+        u = lambda angle: (skin + 0.5 + 0.42 * np.sin(angle - np.pi / 2) * (1 if np.cos(angle - np.pi / 2) >= -1e-9 else 0.2)) / SKINS
+        for (up0, r0), (up1, r1), (n0, _), (n1, rise) in zip(rings, rings[1:], slope, slope[1:]):
+            at = lambda angle, r, up: (x + r * np.cos(angle), y + r * np.sin(angle), z + up * tall)
+            out = lambda angle, lift: (np.cos(angle), np.sin(angle), lift)
+            lift = 0.8 if (r0 != r1 and up1 < 0.9) else 0.0
+            made.quad([at(a0, r0, up0), at(a1, r0, up0), at(a1, r1, up1), at(a0, r1, up1)], [(u(a0), v(up0)), (u(a1), v(up0)), (u(a1), v(up1)), (u(a0), v(up1))],
+                      [out(a0, lift), out(a1, lift), out(a1, lift), out(a0, lift)])
+        made.quad([(x, y, z + tall), (x + rings[-1][1] * np.cos(a0), y + rings[-1][1] * np.sin(a0), z + tall), (x + rings[-1][1] * np.cos(a1), y + rings[-1][1] * np.sin(a1), z + tall), (x, y, z + tall)],
+                  [((skin + 0.5) / SKINS, v(0.99))] * 4, [(0, 0, 1)] * 4)
+
+
+def shelf_mesh(piece, seed=0):
+    """(vertices, normals, uvs, faces) of a back bar `backbar<modules>` wide, standing on z = 0 over the middle of its
+    footprint, its open front to +y: a plinth, two sides, a top, a back and two shelves over the plinth's, with a row
+    of bottles on each, set out from `seed`."""
+    require(piece in SHELF_PIECES, 'A back bar is one of ' + ', '.join(SHELF_PIECES) + ': ' + str(piece))
+    modules = int(piece[len('backbar'):]); half = modules * MODULE / 2; front, back = SHELF_DEPTH / 2, -SHELF_DEPTH / 2
+    made = _Mesh(); rng = np.random.default_rng([seed, modules])
+    _box(made, (-half, back, 0.0), (-half + SHELF_SIDE, front, SHELF_HEIGHT), 'wood', skip=('-z',))
+    _box(made, (half - SHELF_SIDE, back, 0.0), (half, front, SHELF_HEIGHT), 'wood', skip=('-z',))
+    for module in range(modules):  # each module's boards have the whole of the maps' width
+        x0, x1 = max(-half + module * MODULE, -half + SHELF_SIDE), min(-half + (module + 1) * MODULE, half - SHELF_SIDE)
+        _box(made, (x0, back, 0.0), (x1, front - 0.02, PLINTH), 'wood', skip=('-z', '-x', '+x'))
+        _box(made, (x0, back, SHELF_HEIGHT - 0.06), (x1, front, SHELF_HEIGHT), 'wood', skip=('-x', '+x'))
+        for at in SHELVES[1:]:
+            _box(made, (x0, back, at - SHELF_BOARD), (x1, front - 0.02, at), 'wood', skip=('-x', '+x', '-y'))
+        top, bottom = SHELF_BANDS['back']; v = lambda z: (bottom - INSET - z / SHELF_HEIGHT * (bottom - top - 2 * INSET)) / SIZE
+        u0, u1 = (x0 - (-half + module * MODULE)) / MODULE, (x1 - (-half + module * MODULE)) / MODULE
+        made.quad([(x0, back + 0.02, PLINTH), (x1, back + 0.02, PLINTH), (x1, back + 0.02, SHELF_HEIGHT - 0.06), (x0, back + 0.02, SHELF_HEIGHT - 0.06)],
+                  [(u0, v(PLINTH)), (u1, v(PLINTH)), (u1, v(SHELF_HEIGHT - 0.06)), (u0, v(SHELF_HEIGHT - 0.06))], [(0, 1, 0)] * 4)
+        made.quad([(x0, back, 0.0), (x1, back, 0.0), (x1, back, SHELF_HEIGHT), (x0, back, SHELF_HEIGHT)],
+                  [(u0, _box_v('wood', 0.0)), (u1, _box_v('wood', 0.0)), (u1, _box_v('wood', 1.0)), (u0, _box_v('wood', 1.0))], [(0, -1, 0)] * 4)
+    count = 7 * modules
+    for at in SHELVES:
+        for index in range(count):
+            x = -half + SHELF_SIDE + 0.05 + (index + 0.5 + rng.uniform(-0.18, 0.18)) * (2 * half - 2 * SHELF_SIDE - 0.1) / count
+            _bottle(made, x, rng.uniform(-0.02, 0.05), at, rng.uniform(0.25, 0.34), rng.uniform(0.034, 0.044), int(rng.integers(SKINS)))
+    vertices, normals, uvs, faces = made.arrays()
+    return vertices - _middle(vertices), normals, uvs, faces
+
+
+def _box_v(band, across):
+    top, bottom = SHELF_BANDS[band]
+    return (top + INSET + across * (bottom - top - 2 * INSET)) / SIZE
+
+
+def shelf_maps(style='club', seed=0):
+    """{base_color, metallic, roughness, normal} of a style's back bar: its carcass in the counter's own material, a
+    back lit from behind in the style's light where it has one, and SKINS bottles' glass and labels."""
+    require(style in STYLES, 'A style of bar is one of ' + ', '.join(STYLES) + ': ' + str(style))
+    look = STYLES[style]; rng = np.random.default_rng([seed, 7])
+    colour = np.empty((SIZE, SIZE, 3)); metal = np.zeros((SIZE, SIZE)); rough = np.full((SIZE, SIZE), 0.7); height = np.zeros((SIZE, SIZE))
+    grain = lambda rows, across, along: _noise(rows, SIZE, rng, across, along)
+    light = None if look['strip'] is None else np.array(look.get('accent', look['strip'])); side = np.array(look['carcassColour']); wear = np.array(look['wear'])
+    top, bottom = SHELF_BANDS['wood']; rows = bottom - top
+    figure = 0.1 * grain(rows, 2.5, 160) + 0.06 * grain(rows, 30, 30); worn = (0.0 if style in ('neon', 'lounge') else 0.5) * _smooth(1.2, 2.6, grain(rows, 8, 14))[..., None]
+    board = side * 1.35 * (1 + figure)[..., None]; colour[top:bottom] = board * (1 - worn) + wear * worn
+    metal[top:bottom] = 0.6 if style in ('scrap', 'neon') else 0.0; rough[top:bottom] = 0.2 if style == 'neon' else 0.35 if style == 'lounge' else 0.7; height[top:bottom] = 0.3 * figure
+    top, bottom = SHELF_BANDS['back']; rows = bottom - top; z = (1 - (np.arange(rows) + 0.5)[:, None] / rows) * SHELF_HEIGHT
+    if light is None:  # no light: the sheet the counter is fronted with, in the unit's shadow
+        wave = np.sin(2 * np.pi * (np.arange(SIZE)[None, :] + 0.5) / SIZE * 14)
+        colour[top:bottom] = np.array(look['panelColour']) * 0.45 * (0.8 + 0.22 * wave)[..., None] * (1 + 0.1 * grain(rows, 40, 6))[..., None]; height[top:bottom] = 0.8 * wave
+    else:  # lit from behind each shelf: brightest low in a compartment, where the tube lies, fading up it
+        over = z[:, 0][:, None] - np.array(SHELVES)[None, :]; above = np.where(over >= 0, over, 9.0).min(1)[:, None]  # how far over the shelf it stands on
+        glow = (0.25 + 0.75 * np.exp(-above / 0.22)) * (1 + 0.05 * grain(rows, 30, 60))
+        colour[top:bottom] = light * glow[..., None] * 0.95; rough[top:bottom] = 0.5
+    top, bottom = SHELF_BANDS['bottles']; rows = bottom - top; wide = SIZE // SKINS
+    glasses = [(0.45, 0.24, 0.06), (0.1, 0.26, 0.12), (0.62, 0.66, 0.68), (0.5, 0.1, 0.08), (0.12, 0.2, 0.42), (0.56, 0.4, 0.1), (0.08, 0.08, 0.09), (0.6, 0.56, 0.44)]
+    papers = [(0.86, 0.8, 0.62), (0.9, 0.9, 0.86), (0.12, 0.1, 0.1), (0.82, 0.68, 0.3), (0.86, 0.84, 0.8), (0.14, 0.14, 0.2), (0.78, 0.2, 0.16), (0.9, 0.86, 0.7)]
+    up = 1 - (np.arange(rows) + 0.5)[:, None] / rows; across = ((np.arange(wide) + 0.5)[None, :] / wide - 0.5) * 2
+    for skin in range(SKINS):
+        glass = np.array(glasses[skin]); paper = np.array(papers[skin]); columns = slice(skin * wide, (skin + 1) * wide)
+        round_ = 0.55 + 0.45 * np.sqrt(np.clip(1 - (across * 0.95) ** 2, 0, 1)) + 0.5 * np.exp(-((across + 0.45) / 0.07) ** 2)  # round to the eye, a highlight down one side
+        full = _smooth(0.52 + 0.1 * rng.random(), 0.46, up)  # the drink's level: thinner colour above it
+        face = glass * (0.5 + 0.5 * full)[..., None] * round_[..., None] * np.ones((rows, wide, 1))
+        label = (np.abs(across) < 0.6) & (up > 0.14 + 0.06 * rng.random()) & (up < 0.42 + 0.08 * rng.random())
+        ink = _smooth(0.4, 1.2, _noise(rows, wide, rng, 3, 9)) * (np.abs(across) < 0.5)
+        face = np.where(label[..., None], paper * (1 - 0.7 * ink)[..., None] * (0.75 + 0.25 * round_)[..., None], face)
+        cap = up > 0.955; face = np.where(cap[..., None] * np.ones((1, wide, 1), bool), np.array([0.5, 0.42, 0.2]) if skin % 2 else np.array([0.1, 0.1, 0.1]), face)
+        colour[top:bottom, columns] = face; rough[top:bottom, columns] = np.where(label, 0.8, 0.12); metal[top:bottom, columns] = np.where(cap, 0.8, 0.0)
+    return {'base_color': colour.clip(0, 1), 'metallic': metal.clip(0, 1), 'roughness': rough.clip(0, 1), 'normal': _relief(height) * 0.5 + 0.5}
+
+
+def shelf_lit(piece, style):
+    """The game set's `lit` box of a back bar: its lit back and nothing before it, so no bottle glows; none for a
+    style with no light."""
+    if not STYLES[style]['strip']:
+        return []
+    half = int(piece[len('backbar'):]) * MODULE / 2
+    return [{'part': 'the lit back behind the bottles', 'box': [[round(-half - 0.01, 3), round(-SHELF_DEPTH / 2 + 0.01, 3), round(PLINTH - 0.01, 3)], [round(half + 0.01, 3), round(-SHELF_DEPTH / 2 + 0.03, 3), round(SHELF_HEIGHT, 3)]]}]
+
+
 def build(output, piece='straight2', style='club', seed=0):
     """Write a piece in a style into the fresh folder `output`: model.glb, its maps as `texture_0_<map>.png`
     (`local.MAPS`) and bar.json, which records its measures, where it joins the next piece, its seed and each file's
     hash. Returns that record."""
     from PIL import Image
     require(isinstance(seed, int) and seed >= 0, 'A seed is a whole number from 0')
-    vertices, normals, uvs, faces = mesh(piece); pictures = maps(style, seed)
+    shelf = piece in SHELF_PIECES
+    vertices, normals, uvs, faces = shelf_mesh(piece, seed) if shelf else mesh(piece); pictures = shelf_maps(style, seed) if shelf else maps(style, seed)
     with fresh(output) as folder:
         write_glb(folder / 'model.glb', vertices, normals, uvs, faces)
         for name, picture in pictures.items():
             require(name in local.MAPS, 'An unknown map: ' + name)
             Image.fromarray((picture * 255).round().astype(np.uint8)).save(folder / f'texture_0_{name}.png')
         low, high = vertices.min(0), vertices.max(0)
-        record = {'schemaVersion': 1, 'kind': 'envkit-bar', 'piece': piece, 'style': style, 'seed': seed, 'height': HEIGHT, 'module': MODULE, 'radius': RADIUS,
-                  'depth': 2 * REACH, 'box': [[round(float(v), 4) for v in low], [round(float(v), 4) for v in high]], 'joints': [list(joint) for joint in joints(piece)],
-                  'triangles': int(len(faces)), 'lit': lit(piece, style),
+        record = {'schemaVersion': 1, 'kind': 'envkit-bar', 'piece': piece, 'style': style, 'seed': seed, 'height': SHELF_HEIGHT if shelf else HEIGHT, 'module': MODULE,
+                  'radius': RADIUS, 'depth': SHELF_DEPTH if shelf else 2 * REACH, 'box': [[round(float(v), 4) for v in low], [round(float(v), 4) for v in high]],
+                  'joints': [] if shelf else [list(joint) for joint in joints(piece)], 'triangles': int(len(faces)), 'lit': shelf_lit(piece, style) if shelf else lit(piece, style),
                   'files': {path.name: hashlib.sha256(path.read_bytes()).hexdigest() for path in sorted(folder.iterdir())}}
         (folder / 'bar.json').write_text(json.dumps(record, indent=1) + '\n', encoding='utf-8')
     return record
