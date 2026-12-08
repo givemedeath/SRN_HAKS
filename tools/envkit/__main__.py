@@ -251,6 +251,19 @@ def command_bar(args):
         print(json.dumps({key: record[key] for key in ('piece', 'style', 'seed', 'box', 'joints', 'triangles', 'lit', 'blocks')}), flush=True)
 
 
+def command_fittings(args):
+    from . import fittings
+    pieces = args.piece or list(fittings.PIECES); folders = {piece: Path(args.output) / f'{piece.lower()}-s{args.seed}' for piece in pieces}
+    unknown = [piece for piece in pieces if piece not in fittings.PIECES]
+    require(not unknown, 'A fitting is one of ' + ', '.join(fittings.PIECES) + ': ' + ', '.join(unknown))
+    require(len(folders) == len(pieces), 'A piece is named once: ' + ', '.join(pieces))
+    there = [str(folder) for folder in folders.values() if folder.exists()]
+    require(not there, 'A fresh folder is required for each piece; these are there: ' + ', '.join(there))
+    for piece, folder in folders.items():
+        record = fittings.build(folder, piece, args.seed)
+        print(json.dumps({key: record[key] for key in ('piece', 'seed', 'box', 'triangles', 'lit', 'blocks')}), flush=True)
+
+
 def command_built(args):
     from . import built
     props = json.loads(Path(args.set).read_text(encoding='utf-8'))['props']
@@ -574,6 +587,11 @@ def main(argv=None):
     sub.add_argument('--piece', action='append', default=[], help='limit to these pieces (repeatable): straight1, straight2, straight3, cornerOut, cornerIn, end, flap (the way behind the bar, its top shut across it), backbar1, backbar2 (`bar.PIECES`, `bar.SHELF_PIECES`); a backbar is the counter against the wall under shelves of bottles')
     sub.add_argument('--seed', type=int, default=0, help='the seed of its maps')
     sub.set_defaults(run=command_bar)
+    sub = commands.add_parser('fittings', help='booth seating, a vent grille, a ceiling fan and tables built in code, as model folders a game set reads')
+    sub.add_argument('--output', required=True, help='folder that takes one fresh folder per piece, <piece>-s<seed>')
+    sub.add_argument('--piece', action='append', default=[], help='limit to these pieces (repeatable): booth1, booth2, boothCorner, ventCeiling, ventWall, fan, cafeSquare, cafeRound, cocktail, meetingTable')
+    sub.add_argument('--seed', type=int, default=0, help='the seed of its maps')
+    sub.set_defaults(run=command_fittings)
     sub = commands.add_parser('local', help="a sheet's props made on the shared ComfyUI instead of through Meshy, one after another")
     sub.add_argument('--set', required=True, help='the sheet set: a prop it states the same as another is refused'); sub.add_argument('--references', required=True, help='folder holding one reference picture of each prop')
     sub.add_argument('--bindings', required=True, help='local JSON with absolute comfyInput and comfyOutput'); sub.add_argument('--output', required=True, help='folder that takes one fresh folder per prop, <prefix><name>-<attempt>')

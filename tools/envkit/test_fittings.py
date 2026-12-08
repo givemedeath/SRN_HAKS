@@ -1,0 +1,59 @@
+"""Fittings built in code: each piece's measures, its faces and its maps."""
+import json
+import tempfile
+import unittest
+from pathlib import Path
+
+import numpy as np
+
+from . import convert, fittings
+
+SIZES = {'booth1': (1.0, 0.62, 1.1), 'booth2': (2.0, 0.62, 1.1), 'boothCorner': (1.62, 1.62, 1.1), 'ventCeiling': (0.6, 0.6, 0.07), 'ventWall': (0.6, 0.07, 0.6),
+         'cafeSquare': (0.7, 0.7, 0.75), 'cafeRound': (0.8, 0.8, 0.75), 'cocktail': (0.6, 0.6, 1.1), 'meetingTable': (2.4, 1.1, 0.75)}
+
+
+class FittingsTest(unittest.TestCase):
+    def test_every_piece_stands_over_its_middle_at_its_size_and_is_light(self):
+        for piece in fittings.PIECES:
+            vertices, normals, uvs, faces = fittings.mesh(piece); low, high = vertices.min(0), vertices.max(0)
+            self.assertAlmostEqual(float(low[2]), 0.0, msg=piece); np.testing.assert_allclose(low[:2], -high[:2], atol=1e-9, err_msg=piece)
+            if piece in SIZES:
+                np.testing.assert_allclose(high - low, SIZES[piece], atol=1e-6, err_msg=piece)
+            self.assertLess(len(faces), 600, piece)  # the generated ones had 12,000 to 40,000
+            np.testing.assert_allclose(np.linalg.norm(normals, axis=1), 1.0, atol=1e-9, err_msg=piece)
+            self.assertTrue(((uvs >= 0) & (uvs <= 1)).all(), piece)
+            a, b, c = (vertices[faces[:, index]] for index in range(3)); across = np.cross(b - a, c - a)
+            self.assertTrue((np.einsum('ij,ij->i', across, normals[faces].sum(1)) > 0).all(), piece)  # every face is seen from the side its normals point to
+
+    def test_booth_pieces_share_a_section_and_their_pictures(self):
+        """Seating that has to join: the generated bench and corner came out in two leathers on two bases."""
+        one, two, corner = (fittings.mesh(piece)[0] for piece in fittings.BOOTHS)
+        section = lambda points: sorted({(round(float(d), 4), round(float(z), 4)) for d, z in points})
+        ends = section((one[np.isclose(one[:, 0], one[:, 0].max())][:, 1:] - [one[:, 1].min(), 0]))
+        self.assertEqual(ends, section(two[np.isclose(two[:, 0], two[:, 0].max())][:, 1:] - [two[:, 1].min(), 0]))
+        self.assertEqual(ends, section(corner[np.isclose(corner[:, 0], corner[:, 0].max())][:, 1:] - [corner[:, 1].min(), 0]))  # a corner's open end is a bench's
+        self.assertEqual(fittings._made('booth1')[1].patches, fittings._made('boothCorner')[1].patches)
+        stated = fittings.blocks('boothCorner'); polygons = [convert.hull(block) for block in stated]
+        self.assertEqual(len(convert.outside(corner, polygons, convert.BLOCK_SLACK)), 0); self.assertEqual(len(convert.outside([[0.4, 0.4]], polygons)), 1)  # its crook is floor
+        self.assertIsNone(fittings.blocks('booth2'))
+
+    def test_maps_are_whole_and_the_cocktail_table_alone_is_lit(self):
+        maps = fittings.maps('cocktail', 0)
+        for name, picture in maps.items():
+            self.assertEqual(picture.shape[:2], (fittings.SIZE, fittings.SIZE), name); self.assertTrue(np.isfinite(picture).all() and picture.min() >= 0 and picture.max() <= 1, name)
+        np.testing.assert_array_equal(maps['base_color'], fittings.maps('cocktail', 0)['base_color'])  # a seed gives the same pictures again
+        self.assertEqual([piece for piece in fittings.PIECES if fittings.lit(piece)], ['cocktail'])
+        x, y, columns, rows = fittings._made('cocktail')[1].patches['glow']; tube = maps['base_color'][y + rows // 2, x + columns // 2]
+        self.assertGreater(float(tube.max()), 0.9)
+
+    def test_a_piece_is_written_as_a_model_folder(self):
+        with tempfile.TemporaryDirectory() as root:
+            record = fittings.build(Path(root) / 'fan-s0', 'fan'); folder = Path(root) / 'fan-s0'
+            self.assertEqual(sorted(path.name for path in folder.iterdir()), ['fittings.json', 'model.glb', 'texture_0_base_color.png', 'texture_0_metallic.png', 'texture_0_normal.png', 'texture_0_roughness.png'])
+            self.assertEqual(json.loads((folder / 'fittings.json').read_text(encoding='utf-8'))['piece'], 'fan'); self.assertEqual(record['kind'], 'envkit-fittings')
+            with self.assertRaisesRegex(ValueError, 'A fitting is one of'):
+                fittings.build(Path(root) / 'x', 'sofa')
+
+
+if __name__ == '__main__':
+    unittest.main()
