@@ -31,7 +31,7 @@ Nothing plays these resources yet. SRN_HAKS supplies them, and SR_NWN owns the f
 |---|---|---|
 | `srn_body` | `a_ba_custom.mdl` | Overrides the installed model: stock clips unchanged, 335 clips added, parent still `a_ba_casts` |
 | `srn_body` | `a_ba_non_combat.mdl` | New in 1.5.0. Overrides the installed model: `xbowr` keeps its nodes but has no keys; every other clip is stock |
-| `srn_weapon` | `wbwsl_b_051`, `wbwsl_b_052`, `wbwsl_b_065`, `wbwsl_m_023`, `wbwxh_t_015` | New in 1.5.0: muzzle flash and casing emitters with their clips (Colt L36 both colours, Ares Predator IV, Ingram, AK-98). 1.9.0 adds the burst clips. Since 2026-12-03 `wbwxh_t_015` also carries `fire_smgs`, `fire_smgb` and `fire_smgt`, for SR's SMGs on base 6. 1.11.0 adds `fire_pstt` to `wbwsl_b_051` only |
+| `srn_weapon` | `wbwsl_b_051`, `wbwsl_b_052`, `wbwsl_b_065`, `wbwsl_m_023`, `wbwxh_t_015` | New in 1.5.0: muzzle flash and casing emitters with their clips (Colt L36 both colours, Ares Predator IV, Ingram, AK-98). 1.9.0 adds the burst clips. Since 2026-12-03 `wbwxh_t_015` also carries `fire_smgs`, `fire_smgb` and `fire_smgt`, for SR's SMGs on base 6. 1.11.0 adds `fire_pstt` to `wbwsl_b_051`; since 2026-12-07 `wbwsl_b_052`, `wbwsl_b_065`, `wbwsl_b_076` and `wbwsl_b_077` carry it too |
 | `srn_weapon` | `wbwsl_b_076`, `wbwsl_b_077`, `wbwsl_m_038`, `wbwxh_t_017`, `wbwxh_t_018` | Firearm wave 1 (Fichetti, Pulsar, MP-5 TX, AK-97, Defiance), published with effects. 1.9.0 adds the burst clips to all but the Defiance |
 | `srn_weapon` | `srnfx_casing.tga` | New in 1.5.0: tumbling casing sheet |
 | `srn_weapon` | `srn_noprj.mdl`, an invisible projectile model (one dummy node) | Added 2026-12-01 for `ammunitiontypes.2da` firearm rows, see [No projectile models](#no-projectile-models) |
@@ -158,7 +158,7 @@ with no clip for the name the body plays keeps looping its last clip, effects an
 | `fire_rflb` | 0.42, 0.5 and 0.58 s (0.4, 0.5 and 0.6 before 1.9.0) |
 | `fire_rflt` | 0.02 to 0.74 s, every 0.08 s, 10 per clip |
 | `fire_pstb` | 0.44, 0.5 and 0.56 s |
-| `fire_pstt` | 0.0625 to 0.625 s, every 0.0625 s, 10 per clip (Colt L36 `wbwsl_b_051` only) |
+| `fire_pstt` | 0.0625 to 0.625 s, every 0.0625 s, 10 per clip (`wbwsl_b_051`; since 2026-12-07 also `wbwsl_b_052`, `b_065`, `b_076`, `b_077`) |
 | `fire_smgs` | 0.5 s |
 | `fire_smgb` | 0.4375, 0.5 and 0.5625 s |
 | `fire_smgt` | 0.0625 to 0.625 s, every 0.0625 s, 10 per clip |
