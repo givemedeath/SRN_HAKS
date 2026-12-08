@@ -48,9 +48,9 @@ STYLES = {
     'neon': {'top': 'gloss', 'topColour': (0.02, 0.02, 0.028), 'panel': 'neon', 'panelColour': (0.02, 0.02, 0.03), 'carcassColour': (0.05, 0.05, 0.06),
              'trimColour': (0.1, 0.1, 0.12), 'trimMetal': 0.9, 'wear': (0.2, 0.2, 0.22), 'accent': (1.0, 0.12, 0.72), 'strip': (0.1, 0.9, 1.0),
              'glow': {'saturation': 0.5, 'value': 0.6}},
-    # A gang's bar knocked up from scrap: tread plate over corrugated sheet between angle irons, a primed plate welded on, no light.
+    # A gang's bar knocked up from scrap: tread plate over corrugated sheet between angle irons, no light (user, 2026-12-07: "drop the welded plate": one painted on every panel read as a pattern).
     'scrap': {'top': 'plate', 'topColour': (0.3, 0.3, 0.31), 'panel': 'corrugated', 'panelColour': (0.36, 0.38, 0.39), 'carcassColour': (0.16, 0.15, 0.14),
-              'trimColour': (0.17, 0.16, 0.15), 'trimMetal': 0.5, 'wear': (0.38, 0.19, 0.1), 'accent': (0.36, 0.11, 0.07), 'strip': None},
+              'trimColour': (0.17, 0.16, 0.15), 'trimMetal': 0.5, 'wear': (0.38, 0.19, 0.1), 'strip': None},
     # A corporate lounge: polished black stone over dark veneer with brass posts and a brass line, a thin warm light under the top.
     'lounge': {'top': 'stone', 'topColour': (0.045, 0.045, 0.05), 'panel': 'veneer', 'panelColour': (0.2, 0.11, 0.06), 'carcassColour': (0.14, 0.08, 0.045),
                'trimColour': (0.62, 0.47, 0.2), 'trimMetal': 0.9, 'wear': (0.3, 0.2, 0.12), 'strip': (1.0, 0.8, 0.5), 'glow': {'saturation': 0.3, 'value': 0.8}},
@@ -272,18 +272,12 @@ def maps(style='club', seed=0):
         glow = np.exp(-((inside - 0.05) / 0.007) ** 2); bloom = 0.4 * np.exp(-np.abs(inside - 0.05) / 0.05) * (inside > -0.03)
         face = base * (1 + 0.4 * _smooth(-0.5, 1.5, grain(rows, 90, 90)))[..., None] + np.array(look['accent']) * (glow + bloom)[..., None]
         rough[rows_at] = 0.08; dirt = 0.0
-    elif look['panel'] == 'corrugated':  # corrugated sheet, rust run down it from the top and up it from the floor, a plate welded over a hole
+    elif look['panel'] == 'corrugated':  # corrugated sheet, rust run down it from the top and up it from the floor
         pitch = MODULE / 14; wave = np.sin(2 * np.pi * x / pitch); bump = 0.8 * wave
         run = _smooth(0.5, 2.0, grain(rows, 70, 4) + 0.8 * grain(rows, 12, 12) + 1.5 * _smooth(0.3, 0.0, z) + 0.5 * _smooth(rise - 0.25, rise, z))[..., None]
         face = base * (0.8 + 0.22 * wave)[..., None] * (1 + 0.06 * grain(rows, 30, 30))[..., None]
         face = face * (1 - 0.8 * run) + wear * (0.85 + 0.2 * wave)[..., None] * 0.8 * run
-        plate = np.minimum(np.minimum(x - 0.5, 0.86 - x), np.minimum(z - 0.3, 0.62 - z))  # into the plate from its edge
-        on, bead = plate > 0, (plate > -0.012) & (plate <= 0)
-        primer = np.array(look['accent']) * (1 + 0.1 * grain(rows, 8, 8) + 0.06 * grain(rows, 40, 40))[..., None]
-        face = np.where(on[..., None], primer * (0.85 + 0.15 * _smooth(0.0, 0.03, plate))[..., None], face)
-        face = np.where(bead[..., None], np.array([0.42, 0.4, 0.38]) * (1 + 0.3 * grain(rows, 3, 3))[..., None], face)
-        bump = np.where(on, 1.3, np.where(bead, 1.9 + 0.5 * grain(rows, 3, 3), bump))
-        metal[rows_at] = np.where(on, 0.2, 0.7 * (1 - run[..., 0])); rough[rows_at] = np.where(on, 0.7, 0.5 + 0.35 * run[..., 0]); dirt = 0.35
+        metal[rows_at] = 0.7 * (1 - run[..., 0]); rough[rows_at] = 0.5 + 0.35 * run[..., 0]; dirt = 0.35
     else:  # veneer: one sheet of dark wood, its figure running along the counter, a brass line let in near its foot
         figure = 0.1 * grain(rows, 2.5, 200) + 0.07 * np.sin(55 * z + 2.5 * grain(rows, 40, 300)) + 0.05 * grain(rows, 50, 50)
         face = base * (1 + figure)[..., None]; inlay = np.abs(z - 0.1) < 0.008
