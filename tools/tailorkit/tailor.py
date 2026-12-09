@@ -2085,7 +2085,7 @@ def run(output, body_pack, body_textures, number, xatlas, *, body='pmh0', game=N
         folder.mkdir(parents=True, exist_ok=True)
     from . import bib, cap, utility
     from tools.armorkit import headgear
-    # the bib apron, on the neck slot: a skin over the shirt and trousers; the utility belt over it, on the belt slot
+    # the bib apron, on the belt slot: a skin over the shirt and trousers; the utility belt over it, in the same part
     worn = joined([(parts[t]['v'], parts[t]['f']) for t in ('chest', 'pelvis', 'legl', 'legr')])
     apron_v, apron_f, apron_roles, apron_marks = bib.made(bones, worn, parts['chest'])
     if blender is not None:

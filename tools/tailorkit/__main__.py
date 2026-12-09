@@ -55,7 +55,7 @@ def main(argv=None):
     p.add_argument('--xatlas', required=True, help='folder holding the layout library (from the local runtime binding)')
     p.add_argument('--model', default='street-vendor'); p.add_argument('--wear', type=float, default=0.5)
     p.add_argument('--nwn-root', help='game install folder: the parts are compiled with its compiler')
-    p.add_argument('--pack', action='append', default=[], help='built pack folder the compiler reads (srn_parts, srn_robe)')
+    p.add_argument('--pack', action='append', default=[], help="built pack folder the compiler reads and the skins' names are checked against (srn_parts, srn_robe, srn_vendor)")
     p.add_argument('--resources', action='append', default=[], help='folder the compiler looks animations up in')
     p.add_argument('--blender', help="an installed Blender's path (from the local runtime binding): drape the shirt, sleeves, trousers and apron as cloth")
     p.set_defaults(handler=command_build)

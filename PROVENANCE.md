@@ -2682,8 +2682,8 @@ squared off, its sleeves drawn up to end at the wrists, rebuilt in rows along it
 texture is used. The jacket is a skin and ships as ASCII in `srn_robe`; every other part of the outfit, its
 maps, tint textures and its blueprints `srn_vendor4020.uti` to `srn_vendor4023.uti` are in a hak of their own,
 `srn_vendor`; the jacket's two blueprints are in `srn_parts`. Files: the part models, their material files, normal and
-roughness maps, tint textures (a tint texture that is one image under several names is
-kept once, the other names in `docs/armorkit/parts-copies.json`), eight inventory icons,
+roughness maps, tint textures (each kept under its own name: `srn_vendor` and `srn_robe` have no copies list),
+sixteen inventory icons (chest, pelvis, belt 4020 to 4023 and robe 4020 and 4021, each per gender),
 and toolset blueprints in the sheet's colours (`srn_vendor4020.uti` to `srn_vendor4023.uti`
 and `srn_vendorjkt.uti` and `srn_vendorjko.uti`, the jacket zipped and open over the apron alone, from `docs/armorkit/looks/street-vendor.json`). `srn_2da` gains live
 row 4020 in the chest, bicep, pelvis, legs, shin, foot, belt and neck tables and 4021 in
