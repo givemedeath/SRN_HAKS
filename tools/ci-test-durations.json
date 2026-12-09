@@ -389,7 +389,7 @@
   "tools/tilekit/test_baked.py": 0.3,
   "tools/pbr/test_check.py": 0.5,
   "tools/pbr/test_tangent_probe.py": 0.05,
-  "tools/pbr/test_uv_fill.py": 0.05
- },
- "tools/itemkit/test_donor_plug.py": 0.5
+  "tools/pbr/test_uv_fill.py": 0.05,
+  "tools/itemkit/test_donor_plug.py": 0.5
+ }
 }
