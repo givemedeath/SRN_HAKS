@@ -25,7 +25,7 @@ Bake misses and shell recovery (CPU; docs/items/early-checks-and-recovery.md):
     screen ID SUFFIX DONOR [--distance M --alignment A]     patch-measure ID SUFFIX DONOR REPORT
     patch-add ID SUFFIX NEW_SUFFIX --faces F,F,... --distance M --notes "review" [--user-approval "user's words"]
     shell-from-donor IN OUT [--voxel M|auto --flush --faces N --dilate N --erode N --sigma S --taubin N]
-    plug-donor ID SUFFIX OUT_DIR --faces F,F,... [--mode shell|target --radius M]   (donor_plug: surface for bake misses)
+    plug-donor ID SUFFIX OUT_DIR --faces F,F,... [--mode shell|target --radius M --arrays A --fit R]   (donor_plug)
     drop-specks IN OUT        repair-shell IN OUT [--rings N]        remesh-shell IN OUT EDGE [--taubin N]
 
 Nothing here approves a design: every approval a command records quotes words the user gave (`--notes`,
@@ -750,6 +750,11 @@ class Driver:
         return {**report, 'source': str(source), 'sourceSha256': sha(source), 'output': str(target), 'sha256': sha(target)}
 
 
+def voxel_value(text):
+    """shell-from-donor's --voxel: metres, or auto (None)."""
+    return None if text == 'auto' else float(text)
+
+
 def shell_settings(a):
     """shell-from-donor's dilate, erode and sigma: --flush's values, the defaults (1, 0, 0.8), or the ones given."""
     from tools.itemkit.shell_repair import FLUSH
@@ -827,7 +832,7 @@ def parser():
     s.add_argument('--mode', choices=('shell', 'target'), default='shell'); s.add_argument('--radius', type=float, default=.012)
     s.add_argument('--arrays'); s.add_argument('--fit')
     s = c.add_parser('shell-from-donor'); s.add_argument('source'); s.add_argument('target')
-    s.add_argument('--voxel', type=lambda t: None if t == 'auto' else float(t), default=.001,
+    s.add_argument('--voxel', type=voxel_value, default=.001,
                    help="metres, or auto: the finest voxel whose grid fits the limit (guns overrun 0.001)")
     s.add_argument('--flush', action='store_true', help='--dilate 0 --erode 0 --sigma 0.5: the flush shell for detailed guns')
     s.add_argument('--faces', type=int, default=200000)

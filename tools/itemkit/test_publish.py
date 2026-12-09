@@ -293,8 +293,10 @@ class SharedPlaceholderTests(unittest.TestCase):
             self.assertEqual(sorted(package.shared), ['wbwsl_m_019', 'wbwsl_t_019'])
             (Path(folder)/'repo').mkdir(); repo = make_repo(Path(folder)/'repo')
             run = make_firearm_run(repo)
-            with self.assertRaisesRegex(P.PublishError, 'Shared placeholder models neither'): P.plan(repo, [('gun', run)])
+            with self.assertRaisesRegex(P.PublishError, 'Shared placeholder models or icons neither'): P.plan(repo, [('gun', run)])
             for name in ('wbwsl_m_019.mdl', 'wbwsl_t_019.mdl'): (repo/'srn_weapon'/name).write_bytes(b'published')
+            with self.assertRaisesRegex(P.PublishError, 'iwbwsl_m_019.tga'): P.plan(repo, [('gun', run)])   # icons too
+            for name in ('iwbwsl_m_019.tga', 'iwbwsl_t_019.tga'): (repo/'srn_weapon'/name).write_bytes(b'published')
             with self.assertRaisesRegex(P.PublishError, 'Base items not in'):   # past the shared check
                 P.plan(repo, [('gun', run)])
 

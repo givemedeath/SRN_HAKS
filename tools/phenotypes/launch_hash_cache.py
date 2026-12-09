@@ -12,7 +12,9 @@ detected; without the variable every file is hashed in full, as before. Guards:
 - a digest is stored only when the stat before and after hashing match;
 - rows are keyed by the resolved path; any stat difference is a miss and the row is replaced;
 - a SQLite failure after the cache opened (locked past the timeout, disk full, corrupt file) drops the cache for the
-  rest of the launch, so every later file is hashed in full and the receipt records the error.
+  rest of the launch, so every later file is hashed in full and the receipt records the error;
+- a helper-store entry another launch has just published may refuse a stat or open for a moment on Windows: the stat
+  counts it as present and the verifying read retries for about two seconds, without counting a miss per refusal.
 The cache file is local machine state (never a portable lock or a receipt input). Several launches may share it
 (SQLite WAL, short transactions, retry on lock).
 """
