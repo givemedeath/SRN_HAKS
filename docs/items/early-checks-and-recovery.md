@@ -65,7 +65,7 @@ preflight refuses (`donor-distance-or-facing`). Build the working shell flush fo
 shell sits a voxel outside the donor and a closed one (`--dilate 2 --erode 2`) webs over gaps between parts. On the
 firearm wave 1 MP-5 TX these two changes took the refused share of the texture from 0.33% to about 0.01%.
 `shell-from-donor --flush --voxel auto` gives those settings with the finest voxel whose grid fits the 50M limit: the
-1 mm default overruns it on a whole gun (wave 7: 1.2 mm for the FN HAR, 1.8 mm for the Colt Manhunter).
+1 mm default overruns it on a whole gun (wave 7's donors: 1.1 mm for the FN HAR, 1.7 mm for the Colt Manhunter).
 A third shadow method, `{"method": "voxel-shell", "voxel": 0.002, "closing": 2}`, builds the shadow from the part's
 closed voxel shell. Use it when a detailed one-piece part cannot be collapsed under 500 triangles at all (`Per-part
 shadow budget exceeded` from the plain shadow, `Invalid shadow topology/budget` from the quadric): pin-sized tunnels in

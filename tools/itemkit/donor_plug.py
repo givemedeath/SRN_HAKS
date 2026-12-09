@@ -104,6 +104,8 @@ def plugged_glb(payload, triangles, plug_uv, plug_normals):
     require(len(d.get('meshes', [])) == 1 and len(d['meshes'][0]['primitives']) == 1, 'A plugged donor has one primitive')
     require('TEXCOORD_0' in att and len(d.get('images', [])) == 1 and 'bufferView' in d['images'][0],
             'A plugged donor has UVs and one embedded image')
+    require(set(p) <= {'attributes', 'indices', 'material', 'mode'} and p.get('mode', 4) == 4,
+            f"A plugged donor's primitive is plain triangles, not {sorted(set(p) - {'attributes', 'indices', 'material', 'mode'})}")
     require(set(att) <= {'POSITION', 'NORMAL', 'TEXCOORD_0'}, f'A plugged donor carries only positions, normals and UVs, not '
             f"{sorted(set(att) - {'POSITION', 'NORMAL', 'TEXCOORD_0'})}: plugging would drop them")
     n = len(triangles); columns = {'POSITION': (np.vstack([dv, triangles.reshape(-1, 3)]), 'VEC3'),
@@ -129,7 +131,8 @@ def plugged_glb(payload, triangles, plug_uv, plug_normals):
     out = encode(document, bytes(blob))
     cv, cf, ca = arrays(*load(out))
     require(np.array_equal(cv[:len(dv)], dv) and np.array_equal(cf[:len(df)], df) and
-            np.array_equal(ca['TEXCOORD_0'][:len(dv)], att['TEXCOORD_0']), "The donor's own arrays must survive the plug")
+            np.array_equal(ca['TEXCOORD_0'][:len(dv)], att['TEXCOORD_0']) and
+            ('NORMAL' not in att or np.array_equal(ca['NORMAL'][:len(dv)], att['NORMAL'])), "The donor's own arrays must survive the plug")
     return out
 
 

@@ -90,6 +90,9 @@ class DonorPlugTests(unittest.TestCase):
         from tools.headkit.gltf import encode
         with self.assertRaisesRegex(ValueError, 'COLOR_0'):
             self.plug.plugged_glb(encode(coloured, bytes(b)), triangles, uv, normals)
+        extra = dict(d); extra['meshes'] = [{'primitives': [{**d['meshes'][0]['primitives'][0], 'extras': {'note': 1}}]}]   # load refuses targets itself
+        with self.assertRaisesRegex(ValueError, 'extras'):
+            self.plug.plugged_glb(encode(extra, bytes(b)), triangles, uv, normals)
         json.dumps(d)
 
 
