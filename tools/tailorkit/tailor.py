@@ -911,9 +911,9 @@ def paint(token, points, roles, normals, marks, wear=0.5, hem=None, opened=None)
         tall = marks['tall']
         waist = (points - marks['waist']) @ np.array([0.0, 0.0, -1.0])  # past the waist plane, into the trousers
         # the button strip: two layers of cloth, raised, its edges folded and stitched
-        opened = cut['neck'] == 'open'
-        bare = front & opened & (below < OPEN[1]) & (np.abs(x) < OPEN[0] * np.clip(1 - below / OPEN[1], 0, 1) ** 0.8)
-        strip = front & (below > (OPEN[1] - 0.005 if opened else -0.02)) & bool(cut['placket'])
+        open_neck = cut['neck'] == 'open'
+        bare = front & open_neck & (below < OPEN[1]) & (np.abs(x) < OPEN[0] * np.clip(1 - below / OPEN[1], 0, 1) ** 0.8)
+        strip = front & (below > (OPEN[1] - 0.005 if open_neck else -0.02)) & bool(cut['placket'])
         trim |= strip & (np.abs(x) < PLACKET + 0.0006)
         height += 0.0011 * _smooth(PLACKET + 0.0012, PLACKET - 0.0008, np.abs(x)) * strip
         shade -= SEAM_LINE * _band(np.abs(x) - PLACKET - 0.0006, 0.0004) * strip
@@ -923,7 +923,7 @@ def paint(token, points, roles, normals, marks, wear=0.5, hem=None, opened=None)
             at = 0.045 + k * BUTTONS
             if at > tall - 0.04:
                 break
-            if opened and at < OPEN[1]:  # undone: the open neck reaches past it
+            if open_neck and at < OPEN[1]:  # undone: the open neck reaches past it
                 continue
             r = np.hypot(x, below - at)
             button = front & (r < BUTTON)
@@ -1020,7 +1020,7 @@ def paint(token, points, roles, normals, marks, wear=0.5, hem=None, opened=None)
     shade -= wear * 26 * np.clip(grime, 0, 1) * (0.5 + texture.grain(points, 0.012, seed=37))
     layer = np.where(snap, export.LAYERS['metal1'], np.where(trim, export.LAYERS['leather1'], np.where(stripe, export.LAYERS['cloth2'], export.LAYERS['cloth1'])))
     layer = np.where(hooded, export.LAYERS['leather2'], layer)
-    if token == 'chest' and opened:  # the bare chest in the open neck: the body's own skin (`laid_part` copies its
+    if token == 'chest' and cut['neck'] == 'open':  # the bare chest in the open neck: the body's own skin (`laid_part` copies its
         # shades in), its edges the shirt's fronts laid open, shaded where they turn, a thin chain hung across it
         edge = OPEN[0] * np.clip(1 - below / OPEN[1], 0, 1) ** 0.8 - np.abs(x)
         lapel = front & ~bare & (below < OPEN[1] + 0.01) & (edge > -0.012)
