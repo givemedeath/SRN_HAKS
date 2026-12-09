@@ -24,11 +24,11 @@ class FirearmTests(unittest.TestCase):
             a=f.longarm_plan(None,occupied,'sr_ar',f'ar{i}')
             v=a['variants'][0];values.append(a['appearanceByte'])
             self.assertEqual(a['baseItem'],6)
-            self.assertEqual(set(v['utiParts'].values()),{a['appearanceByte']})
+            self.assertEqual(v['utiParts'],{'ModelPart1':15,'ModelPart2':15,'ModelPart3':a['appearanceByte']})
             counts={p:{'visible':4,'shadow':0} for p in f.PART_FIELDS};counts['t']={'visible':9992,'shadow':500}
             self.assertTrue(f.validate_assembly(a,v,counts))
             self.assertEqual(variant_blueprint(a,v,counts,'AK')['BaseItem']['value'],6)
-            self.assertEqual(len(a['resources']),8)
+            self.assertEqual(len(a['resources']),4 if i else 8)     # the first one writes the shared pair
             self.assertFalse(set(a['resources'])&occupied)
             occupied.update(a['resources'])
         self.assertEqual(len(set(values)),80)
@@ -37,12 +37,25 @@ class FirearmTests(unittest.TestCase):
     def test_longarm_explicit_address_collisions_and_mixed_parts_reject(self):
         for n in [0,10,20,256,True]:
             with self.assertRaises(ValueError): f.longarm_plan(n,[],'sr_a','sr_a')
-        for suffix in ['wbwxh_b_015.mdl','iwbwxh_m_015.dds','sr_a_015.txi','sr_a_5.uti']:
-            with self.assertRaisesRegex(ValueError,'collision'): f.longarm_plan(15,[suffix],'sr_a','sr_a')
-        a=f.longarm_plan(15,[],'sr_a','sr_a');v=a['variants'][0]
+        for suffix in ['wbwxh_t_025.mdl','iwbwxh_t_025.dds','sr_a_025.txi','sr_a_5.uti']:
+            with self.assertRaisesRegex(ValueError,'collision'): f.longarm_plan(25,[suffix],'sr_a','sr_a')
+        with self.assertRaisesRegex(ValueError,'collision'): f.longarm_plan(15,[],'sr_a','sr_a')     # the pair's number
+        for half in ['wbwxh_b_015.mdl','iwbwxh_m_015.dds']:
+            with self.assertRaisesRegex(ValueError,'Placeholder'): f.longarm_plan(25,[half],'sr_a','sr_a')
+        # other guns' hidden parts at the number do not matter: only the top part is the gun
+        self.assertEqual(f.longarm_plan(25,['wbwxh_b_025.mdl','wbwxh_m_025.mdl'],'sr_a','sr_a')['appearanceByte'],25)
+        a=f.longarm_plan(25,[],'sr_a','sr_a');v=a['variants'][0]
         v['models']['b']='wbwxh_b_011'
         counts={p:{'visible':4,'shadow':0} for p in f.PART_FIELDS}
         with self.assertRaisesRegex(ValueError,'Mixed'): f.validate_assembly(a,v,counts)
+
+    def test_longarm_packages_with_private_placeholders_still_validate(self):
+        a=f.longarm_plan(25,[],'sr_a','sr_a');v=a['variants'][0];del a['placeholderNumber']
+        counts={p:{'visible':4,'shadow':0} for p in f.PART_FIELDS}
+        with self.assertRaisesRegex(ValueError,'Mixed'): f.validate_assembly(a,v,counts)
+        for p in 'bm':
+            v['models'][p]=f'wbwxh_{p}_025';v['icons'][p]='i'+v['models'][p];v['utiParts'][f.PART_FIELDS[p]]=25
+        self.assertTrue(f.validate_assembly(a,v,counts))
 
     def test_longarm_effective_identity_and_dimensions_are_verified(self):
         table=(b'2DA V2.0\n\nlabel ItemClass ModelType MinRange MaxRange InvSlotWidth InvSlotHeight\n'

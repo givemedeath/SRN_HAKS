@@ -12,8 +12,10 @@ from .contracts import FIREARM_ROUTE_BUDGET, integer, resref, twoda
 
 SLOTS = {'pistol': 'b', 'smg': 'm', 'rifle': 't'}
 PART_FIELDS = {'b': 'ModelPart1', 'm': 'ModelPart2', 't': 'ModelPart3'}
-# The Sling's invisible parts every new gun hides behind: wbwsl_b/m/t_011 and their icons, shipped with the Colt L36.
+# The invisible parts every new gun hides behind, with their icons: wbwsl_b/m/t_011, shipped with the Colt L36, and
+# wbwxh_b/m_015, shipped with the AK-98 (the base game's own crossbows hold wbwxh 011 to 014).
 SHARED_PLACEHOLDER = 11
+LONGARM_PLACEHOLDER = 15
 
 
 def sling_row(table):
@@ -45,33 +47,48 @@ def longarm_row(table):
     return '6', row
 
 
-def longarm_plan(appearance, occupied, texture_prefix, blueprint_prefix):
-    """One rigid longarm, with private placeholders at the SAME raw byte.
+def shared_pair(hidden, occupied):
+    """(names, already shipped) of the hidden parts' models and icons; half a pair is neither usable nor free."""
+    pair = {n + '.mdl' for n in hidden.values()} | {'i' + n + '.tga' for n in hidden.values()}
+    shipped = pair <= occupied
+    # A DDS icon would shadow the written one.
+    require(shipped or not (pair | {'i' + n + '.dds' for n in hidden.values()}) & occupied,
+            'Placeholder resource collision')
+    return pair, shipped
 
-    Reserving individual bytes instead of entire ten-value shape groups leaves
-    room for the catalog's F8 owners. These addresses do not prove client lookup
-    or toolset discovery beyond the installed table's advertised range.
+
+def longarm_plan(appearance, occupied, texture_prefix, blueprint_prefix):
+    """One rigid longarm at one free top-part number, behind the shared pair.
+
+    Every Color of every shape is a separate place for a whole longarm, as in
+    `plan`; the hidden bottom and middle point at LONGARM_PLACEHOLDER, so only
+    the top part's names must be free. These addresses do not prove client
+    lookup or toolset discovery beyond the installed table's advertised range.
     """
     resref(texture_prefix); resref(blueprint_prefix)
     if appearance is not None:
         integer(appearance, 11, 255, 'raw appearance')
         require(appearance % 10 != 0, 'Raw appearance needs a nonzero colour digit')
     occupied = {name.lower() for name in occupied}
+    hidden = {p:resref(f'wbwxh_{p}_{LONGARM_PLACEHOLDER:03d}') for p in ('b','m')}
+    pair, shipped = shared_pair(hidden, occupied)
     for value in ([appearance] if appearance is not None else range(11,256)):
-        if value % 10 == 0: continue
-        models = {p:resref(f'wbwxh_{p}_{value:03d}') for p in PART_FIELDS}
+        if value % 10 == 0 or value == LONGARM_PLACEHOLDER: continue
+        models = {**hidden,'t':resref(f'wbwxh_t_{value:03d}')}
         icons = {p:resref('i'+name) for p,name in models.items()}
         texture = resref(f'{texture_prefix}_{value:03d}')
         blueprint = resref(f'{blueprint_prefix}_{value%10}')
-        resources = {name+'.mdl' for name in models.values()} | {name+'.tga' for name in icons.values()} | {texture+'.tga',blueprint+'.uti'}
-        conflicts = resources | {name+'.dds' for name in icons.values()} | {texture+ext for ext in ('.dds','.mtr','.txi')}
+        resources = {models['t']+'.mdl',icons['t']+'.tga',texture+'.tga',blueprint+'.uti'}
+        conflicts = resources | {name+ext for name in (models['t'],icons['t']) for ext in ('.mdl','.tga','.dds')} | {texture+ext for ext in ('.dds','.mtr','.txi')}
         if conflicts & occupied: continue
         variant = {'colour':value%10,'models':models,'icons':icons,
-                   'utiParts':dict.fromkeys(PART_FIELDS.values(),value),'texture':texture,'blueprint':blueprint}
+                   'utiParts':{PART_FIELDS[p]:value if p=='t' else LONGARM_PLACEHOLDER for p in PART_FIELDS},
+                   'texture':texture,'blueprint':blueprint}
         return {'schemaVersion':1,'baseItem':6,'itemClass':'wbwxh','modelType':2,
                 'subtype':'rifle','slot':'t','modelIndex':value//10,'appearanceByte':value,
-                'colours':[value%10],'placeholders':sorted(models[p] for p in ('b','m')),
-                'variants':[variant],'resources':sorted(resources),'clientValidated':False}
+                'placeholderNumber':LONGARM_PLACEHOLDER,
+                'colours':[value%10],'placeholders':[] if shipped else sorted(hidden.values()),
+                'variants':[variant],'resources':sorted(resources if shipped else resources | pair),'clientValidated':False}
     raise ValueError('No collision-free raw longarm appearance')
 
 
@@ -111,11 +128,7 @@ def plan(subtype, colours, occupied, texture_prefix, blueprint_prefix):
     occupied = {name.lower() for name in occupied}
     slot = SLOTS[subtype]
     hidden = {p: part_name(p, *divmod(SHARED_PLACEHOLDER, 10)) for p in PART_FIELDS if p != slot}
-    pair = {n + '.mdl' for n in hidden.values()} | {'i' + n + '.tga' for n in hidden.values()}
-    shipped = pair <= occupied
-    # A part of the pair, or a DDS icon that would shadow the written one, is neither usable nor free.
-    require(shipped or not (pair | {'i' + n + '.dds' for n in hidden.values()}) & occupied,
-            'Placeholder resource collision')
+    pair, shipped = shared_pair(hidden, occupied)
 
     def free(number):
         model = part_name(slot, *divmod(number, 10)); texture = resref(f'{texture_prefix}_{number:03d}')
@@ -209,11 +222,10 @@ def validate_assembly(allocation, variant, counts):
     else:
         require(allocation['baseItem']==61 and allocation['itemClass']=='wbwsl', 'Unsupported firearm carrier')
     for p in PART_FIELDS:
-        if longarm: number = value
-        elif p == slot: number = allocation['modelIndex']*10+variant['colour']
-        # Packages planned before the shared pair hid their parts at shape 1 of their own Color.
-        else: number = integer(allocation.get('placeholderNumber', 10+variant['colour']), 11, 255, 'placeholder number')
-        expected = f'wbwxh_{p}_{value:03d}' if longarm else part_name(p, *divmod(number, 10))
+        if p == slot: number = allocation['modelIndex']*10+variant['colour']
+        # Packages planned before the shared pair hid their parts at the longarm's own byte, or a Sling's shape 1 in its own Color.
+        else: number = integer(allocation.get('placeholderNumber', value if longarm else 10+variant['colour']), 11, 255, 'placeholder number')
+        expected = f'wbwxh_{p}_{number:03d}' if longarm else part_name(p, *divmod(number, 10))
         require(variant['models'][p] == expected and variant['icons'][p] == 'i'+expected,
                 'Mixed or malformed firearm assembly')
         require(variant['utiParts'][PART_FIELDS[p]] == number, 'UTI part mismatch')
