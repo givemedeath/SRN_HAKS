@@ -4,7 +4,9 @@ Durable copy of the approved plan (2026-10-15, section C of the session plan, wi
 Revisions are appended as dated sections; this text stays as approved.
 
 ## Context
-The 20 PhenoMorpher bodies (contract 1.1.0, `srn_body`) override only the bare style-001 body parts.
+The 20 PhenoMorpher bodies (originally contract 1.1.0 in `srn_body`; now contract 1.11.0 in
+`docs/phenomorpher/game-ready-assets.json`, with `srn_armor` re-published against contract 1.3.0)
+override only the bare style-001 body parts.
 Every other armour style still renders the stock part, sized for the stock body, so stock clothing
 shows gaps and overlaps on the new bodies. The user named this as the cause of the clothing gaps.
 
@@ -22,7 +24,8 @@ at most 3 parallel runs, previews at 4 threads; historical receipts and lineage-
 unchanged; no `tools/phenotypes` edits (they widen CI selection).
 
 ## Plan
-The code is a new toolkit module `engine/stock_armor.py` plus a CLI command. It reuses
+The code is a toolkit module `engine/stock_armor.py` plus five CLI commands in `cli.py`
+(`armor-extract`, `armor-profiles`, `armor-convert`, `armor-publish`, `verify-armor`). It reuses
 `armory_rigid.profile_affine`, `correct_rigid` and `stage_target_rigid_equipment.armory_ini` as lineage
 copies; `tools/phenotypes` is not edited. `armory_body_profile.py` is not used: it hard-codes zero
 rotation, drops danglymesh and silently falls back to Python.

@@ -54,3 +54,5 @@ shows the same. The offline comparison uses that rule.
 
 This is an inference from stock behaviour, not a client run of these libraries; the
 client session still has to show inherited clips on these bodies.
+
+> **Correction (2026-11-06):** A subsequent in-client probe ([animation-chain-probe.md](../animation-chain-probe.md#corrections-to-earlier-assumptions)) showed that this inference does not hold for a node already moved by a previous clip: unkeyed nodes retain the previous clip's pose rather than resetting to the root's frame, so custom clips must key every node they own.

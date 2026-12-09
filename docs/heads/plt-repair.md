@@ -6,12 +6,12 @@ The tool works for any single-PLT native model whose trimeshes sample one square
 
 ## Commands
 
-All three take `--mdl`, `--plt`, `--palettes` (a folder with the stock `pal-*.tga` files, as in a headbatch workspace's `references/palettes`), `--embree` (the `embree4.dll` binding) and `--out`.
+All three take `--mdl`, `--plt`, `--palettes` (a folder with the stock `pal-*.tga` files, as in a headbatch workspace's `references/palettes`), `--embree` (the `embree4.dll` binding), `--out`, and optional `--model`, `--texture`, and `--size` (view tile size in pixels, `64..2048`, default `384`).
 
 | Command | What it does |
 |---|---|
 | `view --rows 0:5,1:65,9:120 [--channels]` | Decoded views of the PLT on the model (eight angles), plus an optional channel false-colour sheet. |
-| `probe --rows ... --when '{predicate}'` | Measures a selection: per-channel texel counts, plus shade, lightness and position percentiles. Writes a views sheet with the selection in magenta. Read-only. |
+| `probe --rows ... --when '{predicate}\|@file' [--spec SPEC.json]` | Measures a selection (inline JSON predicate or `@file` path; optional `--spec` supplies `model`, `texture`, `previewRows`, `regions` and `surfaceOutlines`): per-channel texel counts, plus shade, lightness and position percentiles. Writes a views sheet with the selection in magenta. Read-only. |
 | `apply --spec SPEC.json` | Runs a repair spec. Writes `<texture>.plt` (the model name by default), `receipt.json`, and `before.png`, `after.png` and `changed.png` sheets. |
 
 Run it with the bundled workspace Python (never the Windows Store `python` shim) and the bound packages on `PYTHONPATH`, for example:
@@ -42,12 +42,12 @@ Operations run in order. Each acts only on mapped texels that its `when` selects
 
 | Operation | Use |
 |---|---|
-| `fill` | Sets each texel's shade to the median of its k nearest unselected texels of the same channel (3D distance). Optional `channel` moves the texels first; `donors` restricts the donor texels. Use it for blotches and stray patches. It flattens texture, so keep the patches small. |
-| `despeckle` | Replaces texels that differ by more than `threshold` shades from the median of themselves and their `neighbours` nearest texels. `side` takes `both`, `darker` or `lighter`. Use it for specks and flecks. A large `neighbours` value smears strands, so prefer 24-64. |
-| `match` | Quantile-maps the selection onto a `reference` selection's shade distribution, keeping rank order. Use it for brows, or to bring one region's tone to another's. It keeps relative darkness, so a dark patch stays the darkest part of what you select. |
+| `fill` | Sets each texel's shade to the median of its `neighbours` (1..256) nearest unselected texels of the same channel (3D distance). Optional `channel` moves the texels first; `donors` restricts the donor texels. Use it for blotches and stray patches. It flattens texture, so keep the patches small. |
+| `despeckle` | Replaces texels that differ by more than `threshold` shades from the median of themselves and their `neighbours` nearest texels, repeating for `passes` (1..8, default 1). `side` takes `both`, `darker` or `lighter`. Use it for specks and flecks. A large `neighbours` value smears strands, so prefer 24-64. |
+| `match` | Quantile-maps the selection onto a `reference` selection's shade distribution, keeping rank order; optional `strength` in `(0, 1]` (default `1.0`) blends toward the matched shade. Use it for brows, or to bring one region's tone to another's. It keeps relative darkness, so a dark patch stays the darkest part of what you select. |
 | `curve` | Remaps shades through piecewise-linear `points`, from 0 to 255. Use it to compress baked highlights or shadows without losing detail. |
 | `clamp` | Clips shades to absolute `lo` and `hi`, or to `percentiles` of a `reference` selection, not both. |
-| `relabel` | Majority vote: a texel whose neighbours mostly (`minShare`) belong to another channel moves to that channel. `to` limits the target channels. Use it for skin flecks in hair and hair bits on skin. |
+| `relabel` | Majority vote over `neighbours` (1..256) nearest texels: a texel whose neighbours mostly (`minShare`) belong to another channel moves to that channel. `to` limits the target channels. Use it for skin flecks in hair and hair bits on skin. |
 | `channel`, `shade` | Set the channel, or set an absolute shade. |
 
 `match` and `curve` take an optional `ramp` that feathers the weight from 0 at `from` to 1 at `to`. `center` measures the distance from that value, and a list of ramps multiplies. Use a ramp wherever a selection edge would otherwise show a hard step.

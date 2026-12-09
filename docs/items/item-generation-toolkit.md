@@ -4,7 +4,9 @@ For new runs, follow the [four-weapon lessons and faster finishing sequence](fou
 Use the maintained `render-variants` worker for finish-only variants sharing one
 scene; it reuses the eight verified clay views while rendering every finish's
 lit/unlit views and icons. Separate geometry variants into separate batches.
-The four completed weapons are approved; the SMG remains on hold.
+Forty-six weapon designs (48 blueprints), including Ingram Smartgun X
+(`srn_weapon/sre9a211be_3.uti`), are approved and published (see
+[approved-weapons-release.md](approved-weapons-release.md) and `approved-weapons-v1.json`).
 
 The [early-check and recovery guide](early-checks-and-recovery.md) documents the
 automatic pre-bake UV/donor checks, measured per-part silhouette shadows and
@@ -54,7 +56,7 @@ their independent fresh byte and runtime checks.
 Current implementation and pilot status: [Cougar checkpoint](cougar-fineblade-checkpoint.md).
 Knife preparation and corrections: [workflow audit](cougar-workflow-audit.md).
 
-Intake accepts `--id` and `--family shortsword|dagger|longsword`; omitted values preserve the
+Intake accepts `--id` and `--family shortsword|dagger|longsword|firearm-sling`; omitted values preserve the
 original Cougar shortsword defaults. New weapon fitting binds `inputs.gripStandard`
 to the approved grip JSON. Dagger profiles use the measured installed dagger
 contract, not copied shortsword donor dimensions. Optional family `resources`
@@ -70,8 +72,8 @@ candidate and any bound HAK sharing a resource with it, because the candidate is
 listed last and would lose that resource. A two-hand fit whose midpoint width departs
 over 5% needs a `gripDeparture` review tied to its `measurementDigest`.
 Longsword profiles verify BaseItem1 / WSwLs / ModelType2 against the effective
-stack, use separately measured native donors, and start at a recorded12K visible
-budget. Private fixtures accept `inputs.comparisonBlueprint` and additional
+stack, use separately measured native donors, and start at a recorded 18K visible
+budget (`b: 1800, m: 3450, t: 12750`). Private fixtures accept `inputs.comparisonBlueprint` and additional
 numbered roles such as `comparisonBlueprint2`; each native UTI supplies its own
 verified resref/tag. All comparisons are included in consumed-input verification,
 collision checks and the player's inventory. Existing single-comparison defaults
@@ -82,8 +84,9 @@ native normals, UVs, protected axes and shadow winding. Rebuild dependent packag
 and fixture outputs for every accepted geometry revision.
 
 Pistol intake uses `--family firearm-sling --id EXPLICIT_DESIGN_ID`. It allocates
-the complete pistol to bottom (9,992 visible / 500 shadow), with four-triangle,
-zero-shadow inactive slots, within the complete 10,000 / 500 cap. Intake leaves
+the complete pistol to bottom (14,992 visible / 500 shadow), with four-triangle,
+zero-shadow inactive slots, within a 15,000 / 500 intake budget (the firearm route
+cap in `contracts.FIREARM_ROUTE_BUDGET` is 37,500 / 500). Intake leaves
 the generic native gate blocked and grants no fit or generation approval.
 The maintained separate firearm adapter is exposed by `firearm-inputs`,
 `firearm-prepare`, `firearm-native` and `firearm-fixture`. A preparation specification binds a source
@@ -227,8 +230,11 @@ Processing uses this pattern with absolute local binding paths:
   -- tools/itemkit/run_itemkit.py COMMAND --manifest ASSET --bindings BINDINGS --run RUN
 ```
 
-Commands are `init-trial`, `prepare`, `request`, `submit`, `collect`, `reconcile`, `release`,
-`run`, `resume`, `review` and `status`; use help for stage-specific arguments.
+Commands are `init-trial`, `set-trial-limit`, `prepare`, `request`, `submit`, `collect`,
+`reconcile`, `release`, `run`, `resume`, `review`, `status`, `chain`, `adopt`, `measure-fit`,
+`refixture`, `resize-corners`, `firearm-inputs`, `firearm-prepare`, `firearm-native`,
+`firearm-fixture`, `shield-inputs`, `shield-prepare`, and `shield-native` (in addition to
+`intake`, `inputs`, and `preflight` above); use help for stage-specific arguments.
 Submission/collection commands use bindings and the shared ledger rather than a run.
 Use the same `--output` job directory for `submit` and `collect`: collection reads
 that directory's immutable `submission-intent.json`. A new collection directory
@@ -311,8 +317,10 @@ Import the reviewed high-resolution textured donor into a fresh fitting manifest
 with its own hash-bound review and retained donor-stage evidence. Keep the prior
 manifest/run immutable when recording the donor hash and measured fit.
 
-CPU stages are `donor`, `fit`, `reduce`, `unwrap`, `finish`, `bake`, `shadow`, `render`, `export`,
-`native`, `fixture`, `client`. Each numerical success needs a recorded review before
+CPU processing stages (`PROCESSING_STAGES` in `tools/itemkit/__main__.py`) are `prepare`,
+`inspect`, `donor`, `fit`, `reduce`, `unwrap`, `finish`, `bake`, `shadow`, `render`,
+`native`, `fixture`, `client`; `export` belongs to `GENERATION_STAGES` (though `runner.py:DEPENDENCIES`
+and `inputs --stages` also accept `export` for whole-firearm/runner export). Each numerical success needs a recorded review before
 consumption. Rejected parents invalidate descendants, including cached results.
 Two failures on one code/manifest snapshot stop repeated processing. Preserve failed
 attempts and use corrected snapshots; never overwrite historical receipts.
@@ -348,8 +356,10 @@ material graphs fail. Do not sample the original generated appearance field.
 
 The render-only donor may contain inward surfaces. A small explicit
 `unorientedSourcePatch` is permitted only with exact target-corner hashing, reviewed
-face IDs, less than 3% of faces and surface area, at most 2.1 mm source distance,
-and at most 0.01% of mapped texels. It changes colour only; native geometry keeps
+face IDs, less than 3% of faces and surface area, `maximumUnorientedDistance`
+(default 2.1 mm, up to 3.0 mm by policy) and at most 0.01% of mapped texels, or up to
+3.25 mm and 0.05% of mapped texels when `userApproval` quotes the user's approval
+(`tools/itemkit/transfer.py:validate_texture_patch`). It changes colour only; native geometry keeps
 its closed, outward topology requirements. Record its distinct texel mask and
 require actual lit/unlit review. Missing unapproved surfaces still fail.
 
@@ -371,7 +381,8 @@ Keep a textured fitted scene and a final visible GLB alongside the native files.
 
 ## Long-weapon straightness
 
-Long thin weapons (`shortsword`, `longsword`, `greatsword`, `staff`) need
+Long thin weapons (`straightness.LONG_FAMILIES`: `shortsword`, `longsword`, `greatsword`,
+`staff`, `club`, `handaxe`, `battleaxe`, `greataxe`, `halberd`, `scythe`, `spear`) need
 `approval.referenceView` before a geometry request: an approved `oblique` pair, or
 `side` with `sideViewWaiver: true` and review notes. After each collected clay run
 `python -m tools.itemkit.straightness check MESH.glb --family F`; bend, twist and
@@ -883,4 +894,6 @@ acceptance. Publication/promotion requires the user's explicit approval.
 Unqualified firearm/Sling profiles remain blocked. The separate pistol adapter
 supports the explicit multipart/Color contract above; synthetic native qualification
 does not validate a generated pistol or observed ammunition/animation behavior.
-Shields, multiview qualification, tinting and other player appearances remain deferred.
+The shield route (`tools/itemkit/shield_native.py`: `shield-inputs`, `shield-prepare`,
+`shield-native`) is implemented and Riot Shield (`srn_weapon/sr800e341u.uti`) is published.
+Multiview qualification, tinting and other player appearances remain deferred.

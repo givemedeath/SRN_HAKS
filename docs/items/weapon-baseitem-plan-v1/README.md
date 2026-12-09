@@ -1,7 +1,7 @@
 # Weapon base-item plan: ten-family baseline
 
 Release status: [approved weapon release packs](../approved-weapons-release.md)
-records the implemented fourteen-design subset and its Cougar/Colt migration.
+records the implemented forty-six-design subset (48 blueprints) and its Cougar/Colt migration.
 The mapping retains its original planning markers for the broader catalog;
 it does not claim that every proposed carrier or gameplay gate is implemented.
 
@@ -100,7 +100,7 @@ These are snapshot counts, not live production status or generated-model counts.
 The original mapping SHA-256 was
 `a5f99447a81b942ba19a79785a0cc8b13b3fb690c32ab7b2ed7fc034b3267ed1`.
 The saved portable mapping SHA-256 is
-`5f2f3a3ba91df596fde960653f3dbb9e1e4d9b6fb72546fc1e1dfa1bba98139e`.
+`7a0438c6aeade78644595883a603425d45043bf54f4f28db5e0303d96a79eb8b`.
 Only workspace path strings were normalized: mapping filesystem paths are
 repository-relative; review links resolve from this directory. All records,
 assignments, source hashes, holds and gates were preserved. The review page embeds

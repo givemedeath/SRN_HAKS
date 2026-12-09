@@ -3,8 +3,12 @@
 This is the original standalone offline foot validation record. Its later-client
 and stop-after-cleanup statements describe that task's historical scope. Both
 selected v5 feet subsequently passed native and full-body practical client
-checks; see [the current delivery](phenotype-human-male-delivery.md) and
-[checkpoint](phenotype-goal-checkpoint.md). Do not treat the old restrictions
+checks; historical v1 records are in
+[phenotype-human-male-delivery.md](phenotype-human-male-delivery.md) and
+[phenotype-goal-checkpoint.md](phenotype-goal-checkpoint.md), and current
+production Human bodies are locked at `c8` in
+[human-bodies-lock-c8.md](phenomorpher/human-bodies-lock-c8.md) (contract
+`1.6.0`/`1.7.0`, currently `1.11.0`). Do not treat the old restrictions
 below as current instructions.
 
 Updated 2026-10-03. Both orthographic v5 feet are selected for the later bulk
@@ -13,7 +17,8 @@ performed in this foot task. Older foot/material client evidence cannot validate
 this geometry. Stop after the requested [space assessment](phenotype-worktree-space-assessment.md).
 
 All receipt paths below are relative to
-`D:/srwt/codex/f0b3/SRN_HAKS/output/phenotypes/purposebuilt-foot-orthographic-v5`.
+`<retired-human-male-worktree>/output/phenotypes/purposebuilt-foot-orthographic-v5`
+(archived in `human-male-worktree-retirement-2026-10-03-v2`).
 Selection: `selected-offline-v1/selection.json`, SHA256
 `9e077056214e6fee4e8692db38b97c2fca9786cda1d476416325dea80b751db4`.
 Final independent audit: `final-offline-audit-v1/audit.json`, SHA256

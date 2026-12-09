@@ -1,0 +1,50 @@
+{
+ "schemaVersion": 1,
+ "kind": "tilekit-ramps",
+ "set": "srx01",
+ "pack": "srn_t_srx01",
+ "prefix": "srx01_r",
+ "step": 1.0,
+ "legacyScale": 3,
+ "source": "Donors and roles from the SRX01G prototype (SRN_HAKS e7a298bb7, tools/tilekit/srx01g-build.mjs) and SRN_SPRAWLER draft PR 75 (dist/surface-elevation.js gradeDonors, terrainTilePolicy).",
+ "roles": {
+  "ground": {"description": "open ground: any one-step mask", "streetMasks": null},
+  "ground-join": {"description": "a join of two grounds (Grass/Asphalt, Concrete/Asphalt, Concrete/Plaza_Light): any one-step mask", "streetMasks": null},
+  "pedestrian": {"description": "Plaza_Light, the arcology walkway: straight along a walkway, any mask as open plaza", "streetMasks": [3, 5, 10, 12]},
+  "street": {"description": "Asphalt, the SPRAWLER local and collector street (both tiers lay the same tile): straight along a street, any mask as open ground", "streetMasks": [3, 5, 10, 12]},
+  "arterial": {"description": "Road, Straight 2 (two lanes, two tiles wide; in the tile's own frame it runs north-south): straight along the road only, both lanes together", "streetMasks": [3, 12]}
+ },
+ "donors": [
+  {"tile": 0, "model": "dgt04_c01_01", "role": "ground", "masks": "all"},
+  {"tile": 198, "model": "dgt04_c01_02", "role": "ground", "masks": "all"},
+  {"tile": 199, "model": "dgt04_c01_03", "role": "ground", "masks": "all"},
+  {"tile": 627, "model": "udp1_a05_01", "role": "ground", "masks": "all"},
+  {"tile": 575, "model": "udp1_a01_01", "role": "ground-join", "masks": "all"},
+  {"tile": 591, "model": "udp1_a02_01", "role": "ground-join", "masks": "all"},
+  {"tile": 595, "model": "udp1_a03_01", "role": "ground-join", "masks": "all"},
+  {"tile": 611, "model": "udp1_a04_01", "role": "ground-join", "masks": "all"},
+  {"tile": 1612, "model": "srx01_ja1_01", "role": "ground-join", "masks": "all"},
+  {"tile": 1613, "model": "srx01_ja2_01", "role": "ground-join", "masks": "all"},
+  {"tile": 1614, "model": "srx01_ja3_01", "role": "ground-join", "masks": "all"},
+  {"tile": 1615, "model": "srx01_ja4_01", "role": "ground-join", "masks": "all"},
+  {"tile": 1619, "model": "srx01_jp1_01", "role": "ground-join", "masks": "all"},
+  {"tile": 1620, "model": "srx01_jp2_01", "role": "ground-join", "masks": "all"},
+  {"tile": 1621, "model": "srx01_jp3_01", "role": "ground-join", "masks": "all"},
+  {"tile": 1622, "model": "srx01_jp4_01", "role": "ground-join", "masks": "all"},
+  {"tile": 1373, "model": "fcx01_i01_01", "role": "pedestrian", "masks": "all"},
+  {"tile": 633, "model": "udp1_a06_01", "role": "street", "masks": "all"},
+  {"tile": 67, "model": "dgt04_d11_01", "role": "arterial", "masks": [3, 12]},
+  {"tile": 68, "model": "dgt04_d11_02", "role": "arterial", "masks": [3, 12]},
+  {"tile": 69, "model": "dgt04_d11_03", "role": "arterial", "masks": [3, 12]},
+  {"tile": 70, "model": "dgt04_d11_04", "role": "arterial", "masks": [3, 12]}
+ ],
+ "groups": [
+  {"name": "Street_Ramp2_A_N", "display": "Streets: Road, Straight 2, ramp up north, lamp row", "rows": 1, "columns": 2, "tiles": [[67, 12], [68, 12]]},
+  {"name": "Street_Ramp2_A_S", "display": "Streets: Road, Straight 2, ramp up south, lamp row", "rows": 1, "columns": 2, "tiles": [[67, 3], [68, 3]]},
+  {"name": "Street_Ramp2_B_N", "display": "Streets: Road, Straight 2, ramp up north", "rows": 1, "columns": 2, "tiles": [[69, 12], [70, 12]]},
+  {"name": "Street_Ramp2_B_S", "display": "Streets: Road, Straight 2, ramp up south", "rows": 1, "columns": 2, "tiles": [[69, 3], [70, 3]]},
+  {"name": "Asphalt_Ramp", "display": "Streets: Asphalt street ramp", "rows": 1, "columns": 1, "tiles": [[633, 12]]},
+  {"name": "Concrete_Ramp", "display": "Streets: Concrete ramp", "rows": 1, "columns": 1, "tiles": [[0, 12]]},
+  {"name": "Plaza_Ramp", "display": "Arcology: Plaza walkway ramp", "rows": 1, "columns": 1, "tiles": [[1373, 12]]}
+ ]
+}

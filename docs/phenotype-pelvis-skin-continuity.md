@@ -125,10 +125,11 @@ The original shin index remains byte-identical.
 Keep the selected pelvis GLB and native MDL as geometry authorities. For skin,
 use the corrected PLT and its separate material-patch receipt. Copying the old
 thigh donor or restaging the source RGB alone would restore the rejected
-lighter map. The current diagnostic composer
-`compose_pelvis_palette_patch.py` and `audit_pelvis_palette_patch.py` explicitly
-bind the selected six-part, 68-resource shin baseline; do not silently reuse
-that exact inventory for a larger future body package. Extend its declared
+lighter map. The historical diagnostic scripts
+`compose_pelvis_palette_patch.py` and `audit_pelvis_palette_patch.py` (removed
+from `tools/phenotypes/` after the six-part shin pilot) explicitly bound the
+selected six-part, 68-resource shin baseline; do not silently reuse that exact
+inventory for a larger future body package. Extend any declared
 resource/preservation contract when adding the next part, retaining the
 selected pelvis PLT and honest compiler/runtime dependency distinction.
 No earlier pelvis mesh edit, image generation, rig fit or whole-body slicing

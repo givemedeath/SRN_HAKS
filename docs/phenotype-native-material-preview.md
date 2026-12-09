@@ -88,9 +88,13 @@ reviewed chest/pelvis ownership first. Keep the favored original-detail ankle
 RGB recipe as its immutable reviewed compiler parent, independently replayed
 from archived originals. Do not multiply an already treated PLT or feed a
 calibrated child back as an untreated parent. Build all AO 0/.15/.35 comparisons
-independently from the same declared parent and original AO. The current
-`skinIntensityInputs` API supports only the recorded C1 skin-lighting replay;
-the ankle recipe and general calibration need an explicitly replayable additive
-interface before native staging. This controller consumes eventual audited
-native results and does not bypass that dependency.
+independently from the same declared parent and original AO. In
+[`tools/phenotypes/target_part_stage.py`](../tools/phenotypes/target_part_stage.py),
+`skinIntensityInputs` supports the recorded C1 skin-lighting replay (via
+`tools/phenotypes/replay_stage_skin_intensity.py`),
+`mode: "original-source-uv-detail-v1"` (via
+`tools/phenotypes/replay_stage_skin_detail.py`), and
+`mode: "source-bound-skin-calibration-v1"` (via
+`tools/phenotypes/replay_stage_skin_calibration.py`). This controller consumes
+eventual audited native results and does not bypass that dependency.
 

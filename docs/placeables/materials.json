@@ -129,7 +129,6 @@
   "udp2_p_laptop": {"route": "upscale", "size": [1024, 1024], "plain": true, "redrawn": true, "doubled": 1},
   "udp2_p_pc": {"route": "upscale", "size": [1024, 1024], "plain": true, "redrawn": true, "doubled": 1},
   "udp2_p_table": {"route": "upscale", "size": [1024, 1024], "plain": true, "redrawn": true, "doubled": 2, "recolour": true, "join": true},
-  "udp2_p_tv": {"route": "upscale", "size": [1024, 1024], "plain": true, "redrawn": true, "doubled": 1},
   "vos_awn_blk": {"route": "upscale", "size": [1024, 1024], "plain": true, "redrawn": true, "doubled": 2, "recolour": true, "join": true},
   "vos_awn_or": {"route": "upscale", "size": [1024, 1024], "plain": true, "redrawn": true, "doubled": 2, "recolour": true, "join": true},
   "vos_awn_prp": {"route": "upscale", "size": [1024, 1024], "plain": true, "redrawn": true, "doubled": 2, "recolour": true, "join": true},

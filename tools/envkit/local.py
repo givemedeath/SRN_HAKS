@@ -192,7 +192,8 @@ def chosen(references, name):
     leaves it. Two of them (two seeds) are refused: which one is meant is said by a folder that holds one."""
     import re
     found = sorted(path for path in Path(references).glob(name + '*.png') if re.fullmatch(re.escape(name) + r'(-s\d+-b0)?\.png', path.name))
-    require(len(found) == 1, f'One reference of {name} is wanted in {references}, found {len(found)}: ' + ', '.join(path.name for path in found))
+    crop = ' (a run folder holds the sheet crop beside its references: give the folder of chosen ones, references/selected)' if len(found) > 1 and any(path.name == name + '.png' for path in found) else ''
+    require(len(found) == 1, f'One reference of {name} is wanted in {references}, found {len(found)}: ' + ', '.join(path.name for path in found) + crop)
     return found[0]
 
 

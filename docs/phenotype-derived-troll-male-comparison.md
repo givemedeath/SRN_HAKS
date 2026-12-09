@@ -1,9 +1,16 @@
 # Troll Male: Purpose-Built Method vs. Derived Phenotype Method Comparison Report
 
+> **Historical record (superseded):** This 2026-10-05 comparison evaluates the
+> legacy `tools/phenotypes` Wendland RBF derived pipeline. Active multi-race
+> body production subsequently moved to `tools/phenomorpher` (contract `1.7.0`,
+> currently `1.11.0`; `srn_body/` and `srn_body_tex/` now ship `pmg0`, `pmg2`,
+> `pfg0`, and `pfg2` with `c8` necks; see
+> [race-necks-c8.md](phenomorpher/race-necks-c8.md)).
+
 **Date:** 2026-10-05  
 **Branch:** `codex/derived-phenotypes`  
 **Target:** Troll Male Fit Phenotype 0 (Shadowrun NWN replacement for Gnome, `pmg0`, `appearance.2da` row 2, `racialtypes.2da` row 2)  
-**Reference Comparison Worktree:** `D:\srwt\codex\troll-male-purposebuilt\SRN_HAKS` (branch `codex/troll-male-purposebuilt`)  
+**Reference Comparison Worktree:** `<retired-troll-purposebuilt-worktree>` (branch `codex/troll-male-purposebuilt`)  
 
 ---
 
@@ -29,7 +36,7 @@ The **Derived Phenotype Method** successfully achieved **100% complete native co
 | **Triangle Quality & Inversion** | Manual cap slicing created degenerate/thin triangles at junctions | 14/14 parts passed with strictly positive Jacobians ($min\_J \ge 0.5066 > 0$); zero inverted elements | **Derived**: Mathematically certified foldover prevention. |
 | **Anatomical Styling** | Manual sculpting of traps, forward chest, and neck rim; required dozens of donor iterations | Wendland RBF field displacement: forward pecs $+25\text{ mm}$, traps $+22\text{ mm}$, delts $\pm 15\text{ mm}$, neck rim $+18\text{ mm}$, $150\%$ hands, $120\%$ feet | **Derived**: Parametric, reproducible, instant iteration. |
 | **UV & Texture Mapping** | Custom piecemeal UV unwrapping across donors; mismatched seam packing | Inherits continuous master UV layout and standard PLT color channels; zero UV drift | **Derived**: Flawless palette colorization and normal map reuse. |
-| **Equipment Compatibility** | Partial equipment smoke migrations; risk of wrist/ankle armor clipping | 440 stock `pmg0` models across 18 slots audited; weapon locators `rhand`/`lhand` verified exact | **Derived**: 100% stock equipment compatibility certified. |
+| **Equipment Compatibility** | Partial equipment smoke migrations; risk of wrist/ankle armor clipping | 440 stock `pmg0` models across 18 slots inventoried; weapon locators `rhand`/`lhand` verified exact (`derived_equipment.py` emits `complete: false`, `stockArmorGeometryVerified: false`) | **Pending**: Locator/inventory prerequisites passed; stock armor geometry & equipped-client review remained pending (`pending-equipment-validation` in `target-matrix.json` and `phenotype-derived-troll-male-pilot.md` v1.1). |
 | **Native Shading & Tangents** | Incomplete compilation; multiple AO tuning passes needed to hide seams | 14/14 parts compiled via clean `nwmain.exe`; 100% finite unit MikkTSpace tangents and unit normals | **Derived**: Certified native in-engine shading without artifacts. |
 | **Packaging & Client Preflight** | Halted at restart stop; client execution blocked by Node runner crashes | Standalone HAK (`srn_pheno_test.hak`) and test module (`srn_pheno_test.mod`) built; preflight passed | **Derived**: Ready for in-engine inspection immediately. |
 | **Development Velocity** | Multiple weeks of manual patching, retopology passes, and repair scripts | Fully automated pipeline executes in < 5 minutes end-to-end | **Derived**: Massive velocity and maintainability improvement. |
@@ -54,23 +61,25 @@ The **Derived Phenotype Method** successfully achieved **100% complete native co
 
 ## 4. Evidence Artifacts Generated
 
-1. **Rig Receipt:** [output/phenotypes/derived-v1/rigs/troll-male/rig-receipt.json](file:///d:/srwt/codex/derived-phenotypes/output/phenotypes/derived-v1/rigs/troll-male/rig-receipt.json)
+Local generated outputs from the historical `codex/derived-phenotypes` run (not tracked in git):
+
+1. **Rig Receipt:** `output/phenotypes/derived-v1/rigs/troll-male/rig-receipt.json`
    - 56 nodes verified against target contract; max deviation $0.000000\text{ m}$; status: `verified-exact`.
-2. **Affine Preservation Proof:** [output/phenotypes/derived-v1/parts/troll-male/affine/affine-preservation-proof.json](file:///d:/srwt/codex/derived-phenotypes/output/phenotypes/derived-v1/parts/troll-male/affine/affine-preservation-proof.json)
+2. **Affine Preservation Proof:** `output/phenotypes/derived-v1/parts/troll-male/affine/affine-preservation-proof.json`
    - 14/14 body parts scaled with analytic inverse-transpose normals.
-3. **Refinement Proof:** [output/phenotypes/derived-v1/parts/troll-male/ascii/refinement-proof.json](file:///d:/srwt/codex/derived-phenotypes/output/phenotypes/derived-v1/parts/troll-male/ascii/refinement-proof.json)
+3. **Refinement Proof:** `output/phenotypes/derived-v1/parts/troll-male/ascii/refinement-proof.json`
    - 14/14 parts passed with $min\_J \ge 0.5066 > 0$, volume change within $\pm 0.9\%$, zero connector drift.
-4. **Connector Audit:** [output/phenotypes/derived-v1/parts/troll-male/ascii/connector-audit.json](file:///d:/srwt/codex/derived-phenotypes/output/phenotypes/derived-v1/parts/troll-male/ascii/connector-audit.json)
+4. **Connector Audit:** `output/phenotypes/derived-v1/parts/troll-male/ascii/connector-audit.json`
    - 13/13 joint interfaces passed with positive axial overlap ($+0.7\text{ mm}$ to $+15.2\text{ mm}$).
-5. **Equipment Receipt:** [output/phenotypes/derived-troll-male-v1/review/equipment-receipt.json](file:///d:/srwt/codex/derived-phenotypes/output/phenotypes/derived-troll-male-v1/review/equipment-receipt.json)
-   - 440 stock `pmg0` equipment models audited across 18 slots; weapon locators `rhand`/`lhand` verified exact.
-6. **Native Compile Receipt:** [output/phenotypes/derived-troll-male-v1/candidate/converted/native-compile.json](file:///d:/srwt/codex/derived-phenotypes/output/phenotypes/derived-troll-male-v1/candidate/converted/native-compile.json)
+5. **Equipment Receipt:** `output/phenotypes/derived-troll-male-v1/review/equipment-receipt.json`
+   - 440 stock `pmg0` equipment models inventoried across 18 slots; weapon locators `rhand`/`lhand` verified exact (`complete: false`, `stockArmorGeometryVerified: false`, `status: "requires-stock-armor-interface-and-client-review"`).
+6. **Native Compile Receipt:** `output/phenotypes/derived-troll-male-v1/candidate/converted/native-compile.json`
    - 14/14 models compiled cleanly with `compilemodel` using clean `nwmain.exe`.
-7. **Native Shading Audit:** [output/phenotypes/derived-troll-male-v1/review/native-shading-audit.json](file:///d:/srwt/codex/derived-phenotypes/output/phenotypes/derived-troll-male-v1/review/native-shading-audit.json)
+7. **Native Shading Audit:** `output/phenotypes/derived-troll-male-v1/review/native-shading-audit.json`
    - 14/14 models verified with 100% finite unit MikkTSpace tangent spaces and normalized normals.
-8. **Standalone Package Receipt:** [output/phenotypes/derived-troll-male-v1/package/srn_derived_troll_test.hak](file:///d:/srwt/codex/derived-phenotypes/output/phenotypes/derived-troll-male-v1/package/srn_derived_troll_test.hak)
+8. **Standalone Package Receipt:** `output/phenotypes/derived-troll-male-v1/package/srn_derived_troll_test.hak`
    - Standalone HAK (44 resources, 175,563,023 bytes, SHA256: `4049569c9b91867bdc77ea33b1d27ce2cd507521f3d027a9f645b72cae3b02ce`).
-9. **Client Test Evidence Receipt:** [output/phenotypes/derived-troll-male-v1/review/client-evidence-run-13932.json](file:///d:/srwt/codex/derived-phenotypes/output/phenotypes/derived-troll-male-v1/review/client-evidence-run-13932.json)
+9. **Client Test Evidence Receipt:** `output/phenotypes/derived-troll-male-v1/review/client-evidence-run-13932.json`
    - Standalone HAK (`srn_pheno_test.hak`, 47 resources) and test module (`srn_pheno_test.mod`) verified; 135s live inspection sequence complete (PID 13932, 7/7 phases, status: `sequenceComplete: true`).
 
 ### 4.1 Gate Verification Summary Matrix
@@ -79,11 +88,11 @@ All verification gates comply with the formal engineering protocols and mathemat
 
 | Gate | Phase | Measurement Scope | Output Receipt | Measured Value | Threshold | Status |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| **Gate 0** | Contract | Target stature & scale factor | `tools/phenotypes/target-matrix.json` | $1.9339\text{ m}$ working / $2.7627\text{ m}$ runtime ($10/7$) | Contract match | **Passed** |
+| **Gate 0** | Contract | Target stature & scale factor | `tools/phenotypes/configurations/derived/target-matrix.json` | $1.9339\text{ m}$ working / $2.7627\text{ m}$ runtime ($10/7$) | Contract match | **Passed** |
 | **Gate 1** | Rig (CP1) | 56-node skeleton deviation | `output/phenotypes/derived-v1/rigs/troll-male/rig-receipt.json` | $\max \Delta = 0.000000\text{ m}$, locators exact | $\le 0.000000\text{ m}$ | **Approved** |
 | **Gate 2** | Shaping (CP2) | Jacobians & volume delta | `output/phenotypes/derived-v1/parts/troll-male/ascii/refinement-proof.json` | $\min J = 0.5066$, $\Delta V = \pm 0.9\%$ | $J > 0$, $\Delta V \le \pm 1\%$ | **Approved** |
 | **Gate 2b**| Connectors | Axial overlap across 13 joints | `output/phenotypes/derived-v1/parts/troll-male/ascii/connector-audit.json` | $+0.7\text{ mm}$ to $+15.2\text{ mm}$ (13/13) | $\Delta z > 0\text{ mm}$ (0 tears) | **Passed** |
-| **Gate 3** | Equipment | 440 stock armor models & locators | `output/phenotypes/derived-troll-male-v1/review/equipment-receipt.json` | 440 models, 0 locator drift | 100% locator match | **Passed** |
+| **Gate 3** | Equipment | Stock armor interfaces & locators | `output/phenotypes/derived-troll-male-v1/review/equipment-receipt.json` | 440 models inventoried, 0 locator drift (`complete: false`, `stockArmorGeometryVerified: false`) | Armor interface geometry & equipped-client review | **Pending** |
 | **Gate 4** | Compilation | Trimesh decode & MikkTSpace | `output/phenotypes/derived-troll-male-v1/review/native-shading-audit.json` | 14/14 compiled, 100% unit tangents | 100% unit tangents/normals | **Passed** |
 | **Gate 5** | Packaging | Standalone HAK & test module | `output/phenotypes/derived-troll-male-v1/package/srn_derived_troll_test.hak` | 44 entries, clean SHA256 | Clean ERF hashes | **Passed** |
 | **Gate 6** | Client Run | Override check & live run | `output/phenotypes/derived-troll-male-v1/review/client-evidence-run-13932.json` | 0 overrides, 135s run verified | 0 overrides, matching binary | **Passed** |
@@ -100,17 +109,17 @@ The derived Troll Male character exhibits:
 - **Joints:** Continuous, seamless transitions through combat ready, deep crouch, and running stride poses without edge gaps or dark banding.
 
 ### 5.1 3-Way Silhouette Comparison Audit
-To directly verify anatomical proportions and stature against the canonical target, high-resolution silhouette comparison sheets were generated side-by-side on a calibrated metric height scale ($Z = 0.00\text{ m}$ ground):
-1. **Front View Runtime Stature:** [troll_silhouette_3way_comparison_front.png](file:///d:/srwt/codex/derived-phenotypes/output/phenotypes/derived-troll-male-v1/review/renders/troll_silhouette_3way_comparison_front.png)
+To directly verify anatomical proportions and stature against the canonical target, high-resolution silhouette comparison sheets were generated side-by-side on a calibrated metric height scale ($Z = 0.00\text{ m}$ ground; local generated outputs, not tracked in git):
+1. **Front View Runtime Stature:** `output/phenotypes/derived-troll-male-v1/review/renders/troll_silhouette_3way_comparison_front.png`
    - Stock Human Master ($1.9339\text{ m}$, slate blue) vs. Derived Troll ($2.7627\text{ m}$, electric cyan) vs. Canonical Shadowrun 4A Concept Target ($2.7627\text{ m}$, warm amber).
    - Column 4 Superimposed Ghosted Overlay demonstrates that the Derived phenotype matches the canonical silhouette contour while maintaining exact engine-compliant joints.
-2. **Normalized Proportional Anatomy:** [troll_silhouette_proportional_comparison.png](file:///d:/srwt/codex/derived-phenotypes/output/phenotypes/derived-troll-male-v1/review/renders/troll_silhouette_proportional_comparison.png)
+2. **Normalized Proportional Anatomy:** `output/phenotypes/derived-troll-male-v1/review/renders/troll_silhouette_proportional_comparison.png`
    - Normalized 1:1 head-height comparison isolating trapezius slope, deltoid lateral span, and waist taper.
-3. **Profile / Side View:** [troll_silhouette_3way_comparison_side.png](file:///d:/srwt/codex/derived-phenotypes/output/phenotypes/derived-troll-male-v1/review/renders/troll_silhouette_3way_comparison_side.png)
+3. **Profile / Side View:** `output/phenotypes/derived-troll-male-v1/review/renders/troll_silhouette_3way_comparison_side.png`
    - Evaluates forward pectoral projection ($+25\text{ mm}$), calf curvature ($0.85$ taper), and foot length ($120\%$).
-4. **Master 2x2 Turnaround Presentation Matrix:** [troll_silhouette_master_turnaround.png](file:///d:/srwt/codex/derived-phenotypes/output/phenotypes/derived-troll-male-v1/review/renders/troll_silhouette_master_turnaround.png)
+4. **Master 2x2 Turnaround Presentation Matrix:** `output/phenotypes/derived-troll-male-v1/review/renders/troll_silhouette_master_turnaround.png`
    - Ultra-high resolution ($3840 \times 2434$) master turnaround matrix combining Front, Proportional, Side, and Rear views.
-5. **Complete Racial Lineup:** [all_races_silhouette_comparison.png](file:///d:/srwt/codex/derived-phenotypes/output/phenotypes/derived-troll-male-v1/review/renders/all_races_silhouette_comparison.png)
+5. **Complete Racial Lineup:** `output/phenotypes/derived-troll-male-v1/review/renders/all_races_silhouette_comparison.png`
    - Full scale lineup across Human, Dwarf, and Troll.
 
 ---
@@ -122,5 +131,5 @@ The derived phenotype pipeline proves dramatically superior to the purpose-built
 2. **Deterministic Reproducibility:** Entire body generated and mathematically audited via automated Python tools.
 3. **Turnaround Time:** Hours to minutes rather than weeks of donor-welding and cap-patching.
 
-**Recommendation:** Formally adopt the Derived Phenotype Method as the standard pipeline for all remaining humanoid phenotype targets in Shadowrun NWN.
+**Historical Recommendation (superseded):** At the time of this 2026-10-05 comparison, the Derived Phenotype Method was recommended over the purpose-built method. Active multi-race body production subsequently moved to `tools/phenomorpher` (contract `1.7.0`, currently `1.11.0`; see [docs/phenomorpher/README.md](phenomorpher/README.md)).
 

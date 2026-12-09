@@ -17,7 +17,8 @@ runtime binding and a robe-scoped migration receipt.
 | Step | Helper | Notes |
 |---|---|---|
 | Shared | `robe_common.py`, `parts_robe.py`, `blender_io.py`, `mesh_ops.py`, `mdl_ascii.py`, `lbs.py`, `stock_body.py`, `robe_weights.py` | Pinning (`read_pinned` hashes the exact bytes read, `merge_pins` refuses one path with two hashes), `parts_robe.2da` columns and position-true writer, the Blender GLB import and base-colour sampling, mesh connectivity, skin-aware ASCII MDL (unknown counted arrays are rejected), linear blend skinning, the stock body parts, weight limits and limb corrections. |
-| Migration | `run_robe_migration.py`, `finalize_robe_migration.py` | Python/Blender scope; stock robe extraction and Neverblender import smokes. Main's equipment finalizer needs an Armory tool that is not on main and is not used here. |
+| Migration | `run_robe_migration.py`, `finalize_robe_migration.py`, `smoke_robe_tools.py` | Python/Blender scope; stock robe extraction, bundled-Python tool smoke (`smoke_robe_tools.py`) and Neverblender import smokes. Main's equipment finalizer needs an Armory tool that is not on main and is not used here. |
+| Configurations | `tools/robes/configurations/` | 32 JSON configuration files for candidate builds, fixtures, and trial packages. |
 | Stock extraction | `extract_stock_robes.py` | Every installed `pmh0_robe*`, `parts_robe.2da`, the `pmh0` animation chain and the `*001` body parts, overrides disabled. |
 | Inventory | `inventory_stock_robes.py` | Skin nodes, bones, influences, hide flags, hem coverage; donor proposals. |
 | Control | `blender_roundtrip.py`, `compare_skin_models.py`, `freeze_tolerances.py` | Neverblender import → export → re-import of unchanged stock robes; tolerances frozen from measured loss. |

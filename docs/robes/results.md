@@ -15,8 +15,8 @@ reduction (316 of 9,785 runtime vertices change by more than 0.1). Same row 46 a
 resref `pmh0_robe046`, rebuilt under migration receipt v2, export compare as before
 (only the 8.2e-6 rad rest-rotation precision), client-compiled again and approved by
 the operator in the client (2026-10-06).
-Built from `configurations/package-workwear-r2.json` and the
-`fixture-workwear-final-r2.json` build; the HAK and module are byte-identical to
+Built from `tools/robes/configurations/package-workwear-r2.json` and the
+`tools/robes/configurations/fixture-workwear-final-r2.json` build; the HAK and module are byte-identical to
 the reviewed ones.
 
 **Correction (2026-11-04):** the r2 figures first recorded here (worst stretch 7.7x,
@@ -32,7 +32,7 @@ and the r2 export compare has not been rerun.
 ### Final pilot package
 
 `package/workwear-pilot-final/` (built by `package_trial.py` from
-`configurations/package-workwear.json` and the `fixture-workwear-final.json` build):
+`tools/robes/configurations/package-workwear.json` and the `tools/robes/configurations/fixture-workwear-final.json` build):
 `srn_robetrial.hak` (compiled `pmh0_robe046.mdl`, skin PLT, fixed-colour MTR/TGA,
 padded `parts_robe.2da`), the robe item, the `srn_robetrial` demo module (stock
 robe004 beside the pilot on light and dark skin and with sword and shield), a loose

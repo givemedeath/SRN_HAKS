@@ -1,10 +1,16 @@
 # Derived Dwarf Male (Fit) Pilot Validation
 
+> **Historical record (superseded):** This 2026-10-05 pilot report documents the
+> legacy `tools/phenotypes` Wendland RBF derivation for Dwarf Male Fit (`pmd0`).
+> Production Dwarf bodies (`pmd0`, `pmd2`, `pfd0`, `pfd2`) now ship in
+> `srn_body/` and `srn_body_tex/` via `tools/phenomorpher` (contract `1.7.0`,
+> currently `1.11.0`; see [race-necks-c8.md](phenomorpher/race-necks-c8.md)).
+
 **Document Version:** 1.0  
 **Date:** 2026-10-05  
 **Target:** Dwarf Male Fit (`pmd0`, Appearance 0)  
 **Parent Source:** Human Male Master Body (`pmh0`, Appearance 0)  
-**Status:** Pilot Validation Complete (Checkpoints CP1, CP2, Native Shading, Equipment, Client Preflight & In-Game Inspection)
+**Status:** Historical Pilot Complete (Checkpoints CP1, CP2, Native Shading, Equipment Prerequisites, Client Preflight & In-Game Inspection; superseded in production by `tools/phenomorpher` contract `1.7.0`)
 
 ---
 
@@ -26,11 +32,11 @@ All verification gates comply with the formal engineering protocols and mathemat
 
 | Gate | Phase | Measurement Scope | Output Receipt | Measured Value | Threshold | Status |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| **Gate 0** | Contract | Target stature & row IDs | `tools/phenotypes/target-matrix.json` | $1.4864\text{ m}$ ($+0.88\%$) | Stock contract | **Passed** |
+| **Gate 0** | Contract | Target stature & row IDs | `tools/phenotypes/configurations/derived/target-matrix.json` | $1.4864\text{ m}$ ($+0.88\%$) | Stock contract | **Passed** |
 | **Gate 1** | Rig (CP1) | 56-node skeleton deviation | `output/phenotypes/derived-v1/rigs/dwarf-male/rig-receipt.json` | $\max \Delta = 0.000000\text{ m}$ | $\le 0.000000\text{ m}$ | **Approved** |
 | **Gate 2** | Shaping (CP2) | Jacobians & volume delta | `output/phenotypes/derived-v1/parts/dwarf-male/ascii/refinement-proof.json` | $\min J = 0.6277$, $\Delta V = -0.28\%$ | $J > 0$, $\Delta V \le \pm 1\%$ | **Approved** |
 | **Gate 2b**| Connectors | Axial overlap across 13 joints | `output/phenotypes/derived-v1/parts/dwarf-male/ascii/connector-audit.json` | $+0.7\text{ mm}$ to $+14.8\text{ mm}$ (13/13) | $\Delta z > 0\text{ mm}$ (0 tears) | **Passed** |
-| **Gate 3** | Equipment | 440 stock armor models & locators | `output/phenotypes/derived-dwarf-male-v1/review/equipment-receipt.json` | 440 models, 0 locator drift | 100% locator match | **Passed** |
+| **Gate 3** | Equipment | 440 stock armor models & locators | `output/phenotypes/derived-dwarf-male-v1/review/equipment-receipt.json` | 440 models, 0 locator drift (`complete: false`) | Locators + stock armor geometry & client review | **Prerequisites Passed (Armor/Client Pending)** |
 | **Gate 4** | Compilation | Trimesh decode & MikkTSpace | `output/phenotypes/derived-dwarf-male-v1/review/native-shading-audit.json` | 14/14 compiled, 100% unit tangents | 100% unit tangents/normals | **Passed** |
 | **Gate 5** | Packaging | Standalone HAK & test module | `output/phenotypes/derived-dwarf-male-v1/package/srn_derived_dwarf_test.hak` | 44 entries, clean SHA256 | Clean ERF hashes | **Passed** |
 | **Gate 6** | Client Run | Override check & 135s live run | `output/phenotypes/derived-dwarf-male-v1/review/client-preflight-receipt.json` | 0 overrides, 135s sequence complete | 0 overrides, matching binary | **Passed** |
@@ -86,7 +92,7 @@ All verification gates comply with the formal engineering protocols and mathemat
 - Weapon locators (`rhand` under `rhand_g`, `lhand` under `lhand_g`) verified at rest coordinates:
   - `rhand`: `[0.4578, -0.0652, 0.4357]`
   - `lhand`: `[-0.4578, -0.0652, 0.4357]`
-- Status: `100% locator match` in `output/phenotypes/derived-dwarf-male-v1/review/equipment-receipt.json`.
+- Status: `prerequisiteChecksPassed: true` (`100% locator match`), `complete: false`, `stockArmorGeometryVerified: false`, `status: "requires-stock-armor-interface-and-client-review"` in `output/phenotypes/derived-dwarf-male-v1/review/equipment-receipt.json` (`tools/phenotypes/derived_equipment.py` verifies inventory and locators only; stock armor geometry and equipped client review remain separate).
 
 ### 3.5 Gate 4: Native Binary Compilation & Shading Audit
 - Compiled with clean `nwmain.exe` in isolated staging directory `compiler-userdir`.
@@ -137,8 +143,8 @@ Evaluated via `build_silhouette_comparison_sheet.py` and `calculate_silhouette_d
 
 ## 4. Acceptance Conclusion
 
-The Dwarf Male pilot fulfills all engineering and visual acceptance criteria:
-- **No changes to `srn_body` master bytes.**
+The Dwarf Male pilot fulfilled its historical pilot engineering and visual criteria (subsequently superseded in production by `tools/phenomorpher` contract `1.7.0`, which ships `pmd0`, `pmd2`, `pfd0`, and `pfd2` with `c8` necks in `srn_body/` and `srn_body_tex/`):
+- **At pilot time, no changes were made to `srn_body` master bytes.**
 - **No regression in existing human male, female, or troll baselines.**
 - **All 14 derived body models render cleanly with full normal mapping in native NWN:EE.**
 - **The derived phenotype methodology is fully validated and ready for expansion to remaining race targets.**

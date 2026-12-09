@@ -31,9 +31,15 @@ Bind-space paint travels with animated limbs and can conflict with live lights o
 
 The current female arm diagnostic successfully adds unlit muscle relief, but direct review found thin atlas lines and conspicuous high-strength connector transitions. Its independently recorded source-byte protections pass; its material selection, anatomy, native compilation and client acceptance remain open. See the [female runbook](human-female-purposebuilt-runbook.md) and current checkpoint for delivery gates. Raw generation/bake outputs remain local outside Git.
 
-## Proposed staging interface
+## Staging interface
 
-`skinIntensityTreatment` is a **proposal only**. The stage tool now rejects unknown controls and does not consume that key; never insert it into a staging configuration before implementing and validating an explicit lighting adapter. A supported adapter must verify the exact target/rig/part, working parent and any single runtime-conversion lineage, lighting/ownership receipt hashes, chosen intensity image/hash, original map/attribute pins and protected masks. It must replace skin shade bytes only, keep cloth and original normal/ORM inputs exact, use explicit AO0 unless a separate composition was reviewed, independently decode the PLT/layer serialization, and record the effective material descendant separately from original compiler inputs. No diagnostic receipt grants selection, final approval or publication authority.
+The earlier `skinIntensityTreatment` key name remained a **proposal only** (unknown controls are rejected by `target_part_stage.py`). The implemented staging adapter key in [`tools/phenotypes/target_part_stage.py`](../../tools/phenotypes/target_part_stage.py) is `skinIntensityInputs`, which now supports:
+
+- C1 skin-lighting replay via `tools/phenotypes/replay_stage_skin_intensity.py`;
+- `mode: "original-source-uv-detail-v1"` via `tools/phenotypes/replay_stage_skin_detail.py`; and
+- `mode: "source-bound-skin-calibration-v1"` via `tools/phenotypes/replay_stage_skin_calibration.py`.
+
+Each adapter verifies the exact target/rig/part, working parent and any single runtime-conversion lineage, lighting/ownership receipt hashes, chosen intensity image/hash, original map/attribute pins and protected masks. It replaces skin shade bytes only, keeps cloth and original normal/ORM inputs exact, uses explicit AO0 unless a separate composition was reviewed, independently decodes the PLT/layer serialization, and records the effective material descendant separately from original compiler inputs. No diagnostic receipt grants selection, final approval or publication authority.
 
 ## Fresh C1 mask and chart-padding descendants
 

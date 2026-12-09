@@ -6,18 +6,22 @@ Build the normal release through the existing pack builder:
 ./tools/Build-Haks.ps1 -Pack @('srn_weapon','srn_2da') -SkipTlk
 ```
 
-`srn_weapon` contains the approved models, runtime diffuse maps, inventory icons
-and thirty-six builder blueprints for thirty-four weapon designs. `srn_2da` supplies
-the native carrier table. No custom TLK is required. The inventory and resource
-hashes are in `approved-weapons-v1.json`; the generated combat release manifest
-describes the complete resource closure.
+`srn_weapon` contains the approved models, runtime diffuse maps, inventory icons,
+forty-eight builder blueprints for forty-six weapon designs, and forty-eight PBR
+`.mtr` material files with 192 PBR `.dds` textures (diffuse, `_n`, `_r`, `_s`;
+637 files on disk vs 396 pre-PBR `srn_weapon` resources in
+`approved-weapon-waves-release-validation.json` and 397 pins in
+`approved-weapons-v1.json`). `srn_2da` supplies the native carrier table. No
+custom TLK is required. The pre-PBR inventory and resource hashes are in
+`approved-weapons-v1.json`; the generated combat release manifest describes the
+complete resource closure.
 
 | Family | BaseItem / ItemClass | Released designs |
 |---|---|---|
-| F1 | 22 / WSwDg | Cougar Fineblade Knife; Cougar Fineblade Longblade; Survival Knife; Ceramic Knife; Vibro Blades — Knife; Sai |
-| F2 | 1 / WSwLs | Cougar Fineblade Longsword; Stun Baton; Vibro Blades — Sword; Sword; Club; Extendable Baton; Tomahawk; Rapier; Mace; Macauitl |
+| F1 | 22 / WSwDg | Cougar Fineblade Knife; Cougar Fineblade Longblade; Survival Knife; Ceramic Knife; Vibro Blades — Knife; Sai; Katar; Kris |
+| F2 | 1 / WSwLs | Cougar Fineblade Longsword; Stun Baton; Vibro Blades — Sword; Sword; Club; Extendable Baton; Tomahawk; Rapier; Mace; Macauitl; Tonfa; Monofilament Sword; Jupiter Taser Club; Rattan Stick |
 | F4 | 13 / WSwGs | Katana; Claymore; Baseball Bat; Combat Axe; Nodachi |
-| F5 | 50 / WDbQs | Staff; Stun Staff; Spear; Pole Arm |
+| F5 | 50 / WDbQs | Staff; Stun Staff; Spear; Pole Arm; Telescopic Staff |
 | F6 | 111 / WWhip | Whip |
 | F7 | 61 / WBwSl | Colt L36 (both finishes); Ingram Smartgun X; Ares Predator IV; Fichetti Security 600; Yamaha Pulsar; HK MP-5 TX |
 | F8 | 6 / WBwXh | AK-98 and its separate launcher entry; Heavy Crossbow; AK-97; Defiance T-250 |
@@ -305,8 +309,9 @@ Table changes are appearance-picker extensions only:
 - F1 `MaxRange` 141 to 151
 - F2 `MaxRange` 221 to 231
 
-The release validation now counts 29 `srn_2da` resources, up from 22. The seven others are 2DA files other packs added
-on main since wave 5; this wave changes only `baseitems.2da`.
+At wave 6, the release validation counted 29 `srn_2da` resources, up from 22. The seven others were 2DA files other packs added
+on main since wave 5; this wave changes only `baseitems.2da`. Subsequent updates brought `approved-weapon-waves-release-validation.json`
+to 31 `srn_2da.hak` resources, and `srn_2da/` currently contains 37 files.
 
 No gameplay, price or item-property field changes. The comparison module gained a male/female reviewer pair for each
 in the `sw1_` row (`sw10_`), but those pairs have not been run in its client.
@@ -388,6 +393,9 @@ For each item, the command:
    DDS, whose payload is not a whole mip chain, or whose size differs from its TGA (`tools/itemkit/dds.py`). Each is
    recorded in
    `approved-weapons-v1.json` with its source archive and hash. The item's family is taken from the grouping plan.
+   (Separate from `publish.py`, PBR conversion subsequently added 48 `.mtr` material files and 192 PBR `.dds` textures
+   — diffuse, `_n`, `_r`, `_s` — to `srn_weapon/`, bringing it to 637 files on disk vs 396 pre-PBR resources in
+   `approved-weapon-waves-release-validation.json` and 397 pins in `approved-weapons-v1.json`.)
 4. **Extends the table only when needed.** If an appearance number is above its row's `MaxRange`, only that token in
    `srn_2da/baseitems.2da` changes. A longer number takes the padding after it, and no other byte of the table moves.
 5. **Adds reviewers.** It adds a male and a female reviewer per item to `test-modules/weapon-waves` in groups of five

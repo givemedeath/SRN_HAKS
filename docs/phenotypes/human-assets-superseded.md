@@ -17,6 +17,7 @@ They stay unchanged as historical evidence, and so does
 That verifier checks those records, so run against `main` it reports the replacement as a mismatch.
 
 The current authority for every published body file is the PhenoMorpher contract
-[`docs/phenomorpher/game-ready-assets.json`](../phenomorpher/game-ready-assets.json) (1.1.0). Check it with
+[`docs/phenomorpher/game-ready-assets.json`](../phenomorpher/game-ready-assets.json)
+(currently version `1.11.0`, accepted `2026-12-04`, covering `srn_body`, `srn_body_tex`, and `srn_2da`). Check it with
 `verify-assets` and `verify-runtime` (see the [toolkit README](../../tools/phenomorpher/README.md)).
 Restore an earlier Human release from its merge commit or from the archives, never by editing these records.

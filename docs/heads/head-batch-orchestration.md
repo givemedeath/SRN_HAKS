@@ -14,15 +14,19 @@ Pass `--workspace DIR` or set `SRN_HEAD_WORKSPACE`.
 |---|---|
 | `toolchain`, `migrationReceipt` | Fresh local runtime binding and migration, from `docs/shared-tooling-and-workflow.md` |
 | `headBindings` | Headkit bindings copied into each head |
-| `designBindings`, `comfy` | Design and GPU work: bindings, ComfyUI `url` and `root` |
+| `designBindings`, `comfy` | Design and GPU work: bindings, ComfyUI `url`, `root`, and optional memory/device settings (`memoryLimitBytes`, `minimumFreeRAMGiB`, `minimumStartRAMGiB`, `multiviewGeometryStartRAMGiB`, `gpuIndex`) |
 | `mdlCompiler`, `palettes`, `bodyNecks` | Per-head inputs for `setup`. `bodyNecks` is the folder where `setup` writes each body's neck reference, made from the repository's `srn_body` and rebuilt when the body changes |
+| `bodySkinReferences`, `bodyTorsoReferences` | Optional per-race/sex neck PLT (`RACE-SEX`) for face-profile body-skin matching and per-prefix native torso `.mdl` for upper-body fit-assembly sheets |
 | `fitReferences`, `fitReferenceOverrides` | Decompiled stock heads, plus explicit models for prefixes with none (Trolls) |
 | `landmarks` | Optional coarse face marks for the jaw guard; until the file exists the jaw needs a visual review |
 | `designReferences` | Optional species reference by race and sex |
+| `requirePairedReferences`, `headQualityProfile`, `geometryShapeGrid` | Optional defaults: require paired clay/detail references in `setup`, default quality profile (`"face-v1"`), and workspace-wide Trellis shape grid (`1024..2048`, step `128`) |
+| `renderDevice` | Optional studio GPU rendering configuration (`device`, `backend`, `gpuIndex`, `memoryLimitBytes`, optional `deviceId`) |
+| `toolsRoot` | Optional explicit shared tools root (overrides `SRN_TOOLS_ROOT` and primary checkout `.tools`) |
 | `game`, `trialBase`, `clientSettings`, `trialInspection` | Client trials: install paths, base HAKs/module, optional settings and measured per-race framing |
 | `slots` | Slot numbers this batch fills, from `docs/heads/slot-catalog.json`: `"elf-male": [20, 21]` gives `elf-male-a`, `elf-male-b` |
 | `headsDirectory`, `hashCache`, `cpuSlots`, `loopBudget` | Optional. A `cpu-slots` file in the workspace changes the limit while launches wait |
-| `ramGates` | Optional `{slot: free GB}` a slot needs to start a job; replaces the defaults of 10, 13, 16 and 16 GB for slots 3 to 6 |
+| `ramGates` | Optional `{slot: free GB}` a slot needs to start a job; may raise, never lower, the per-slot minimums of 6, 8, 10, 13, 16 and 16 GB for slots 1 to 6 |
 | `repairDefaults` | Optional replacement for the fine relief `presets` applies |
 
 Race constants that do not depend on the machine are in `tools/headbatch/races.json`.
@@ -35,17 +39,27 @@ On the tested Windows ComfyUI 0.42.5 deployment, dynamic VRAM changes `aimdo_ena
 
 ```text
 run_headbatch.py design RACE HEAD:SEED[:BATCH] ...       design proposals from design/designs-RACE.json
-run_headbatch.py setup HEAD DESIGN.png --approval TEXT   create a head from the picked design
+run_headbatch.py reference-check HEAD RECORD.json --output DIR
+                                                         validate hash-bound external reference and optional pair
+run_headbatch.py setup HEAD DESIGN.png --approval TEXT [--reach R] [--slope S] [--deviation TEXT]...
+                 [--reference-record RECORD.json] [--revised-clay-check CHECK.json | --revised-pair-check CHECK.json]
+                 [--quality-profile face-v1] [--no-neck-cut]
+                                                         create a head from the picked design
 run_headbatch.py run NAME prepare HEAD                   stages through the matte
-run_headbatch.py gpu HEAD [--stages S] [--seed-offset N] calibrate, geometry with occiput check, appearance
+run_headbatch.py gpu HEAD [--stages S] [--seed-offset N] [--detail-camera-attempt ATTEMPT --camera-approval TEXT]
+                 [--shape-grid N] [--single-submission]  calibrate, geometry with occiput check, appearance
+run_headbatch.py gpu-camera HEAD --attempt ATTEMPT       show the two camera estimates for a calibration attempt
+run_headbatch.py gpu-review HEAD --attempt ATTEMPT --approval TEXT
+                                                         record user review of a raw geometry submission
 run_headbatch.py manifest HEAD                           rewrite the manifest from overrides.json
-run_headbatch.py components HEAD --notes TEXT             record the reviewed shell selection
-run_headbatch.py ownership HEAD RULES.json                record a reviewed ownership rule set
-run_headbatch.py run NAME STAGES HEAD... [--approve STAGE --notes TEXT [--approve-attempt ATTEMPT]]
+run_headbatch.py components HEAD --notes TEXT            record the reviewed shell selection
+run_headbatch.py ownership HEAD RULES.json               record a reviewed ownership rule set
+run_headbatch.py run NAME STAGES HEAD... [--approve STAGE --notes TEXT [--approve-attempt ATTEMPT]] [--result FILE.json]
 run_headbatch.py spool [--once]                          auto-advance queued heads
 run_headbatch.py trial-spec RACE [--version N] [--gender male|female] [--native-fits FILE.json]
                                                          specs/trial-RACE-vN.json
 run_headbatch.py trial NAME [--version N]                build trials/NAME-vN
+run_headbatch.py client NAME [--version N]               supervised private client QA (reserves CPU lanes + shared GPU)
 run_headbatch.py presets HEAD... [--uv-only] [--apply] [--review-floor NOTES]
                                                          plan or apply the repair policies; exit 1 on HOLD
 run_headbatch.py status                                  one line per head; flags WAITING ON REVIEW
@@ -63,11 +77,11 @@ To use the installed smaller text-only stack, set `"profile": "qwen21-int8-v1"` 
 
 | Check | Tools |
 |---|---|
-| Geometry | `repairclay HEAD ATTEMPT OUT.png` compares the before and final meshes with their saved normals in matched front, side, rear and under-jaw views. The spooler queues it for repairs with a staged fit. Use `clay` (uncut/final pair; `--two-sided` tells inverted precluster normals from a real shell), `chinprofile`, `backcount`, `hot`, `boundary`, `jaw` |
-| Fit | `fitcheck` compares base profile and nose placements. For an explicit chin-down correction, set `fit.chinDownDegrees` on the head and rerun fit. Positive degrees rotate the fitted head about the head_g attachment in its local frame. An optional positive `fit.scaleMultiplier` scales uniformly. With nose alignment, `fit.realignAfterPose: true` translates the transformed nose back to the reference tip. Compare the exact receipts with `review --slot fitcheck --poses HEAD OLD_ATTEMPT NEW_ATTEMPT OUT.png`. The spooler also queues `review --slot fitcheck --reference HEAD ATTEMPT OUT.png` with matched front and side views of the bound reference and the posed head. Check the mouth seam, chin and eye heights on its millimetre rulers before neck work. If the whole head needs a vertical correction, `fit.heightOffset` shifts the finished pose in head-local metres. A negative value lowers it. To enlarge or shrink the fitted head uniformly while preserving its final XYZ placement and rotation, set `fit.localScaleMultiplier`. This multiplies all three local axes after positioning. Rerun fit and inspect the new sheet. |
+| Geometry | `gpuclay` (raw geometry, `--precluster`, `--field`, `--rejected-geometry`, and `--camera` calibration sheets); `repairclay HEAD ATTEMPT OUT.png` compares the before and final meshes with their saved normals in matched front, side, rear and under-jaw views. The spooler queues it for repairs with a staged fit. Use `clay` (uncut/final pair; `--two-sided` tells inverted precluster normals from a real shell), `chinprofile`, `backcount`, `hot`, `boundary`, `jaw` |
+| Fit and export | `fitcheck` compares base profile and nose placements; `fitassembly HEAD ATTEMPT OUT.png` renders the fitted head against the bound torso and neck; `exportfit HEAD ATTEMPT` verifies native/race sizing factors and pivots. For an explicit chin-down correction, set `fit.chinDownDegrees` on the head and rerun fit. Positive degrees rotate the fitted head about the head_g attachment in its local frame. An optional positive `fit.scaleMultiplier` scales uniformly. With nose alignment, `fit.realignAfterPose: true` translates the transformed nose back to the reference tip. Compare the exact receipts with `review --slot fitcheck --poses HEAD OLD_ATTEMPT NEW_ATTEMPT OUT.png`. The spooler also queues `review --slot fitcheck --reference HEAD ATTEMPT OUT.png` with matched front and side views of the bound reference and the posed head. Check the mouth seam, chin and eye heights on its millimetre rulers before neck work. If the whole head needs a vertical correction, `fit.heightOffset` shifts the finished pose in head-local metres. A negative value lowers it. To enlarge or shrink the fitted head uniformly while preserving its final XYZ placement and rotation, set `fit.localScaleMultiplier`. This multiplies all three local axes after positioning. Rerun fit and inspect the new sheet. |
 | Neck cut, before a repair | `slopescan` (seconds), `cutdry`, `cutreplay` (prints unverified for a skirt or several rings, which need the rewrap), `skirtzone` |
-| Shells | `shells`, `cutshells` |
-| Texture and rows | `bakeviews` (textured views and iso-line grid), `grid`, `own_draft` (draft ownership rules, no launch), `ownsheet` (a finished attempt's saved atlas), `rowramps`; `irisrows HEAD ATTEMPT --rows N ...` compares irises and `gamesize HEAD ATTEMPT --look 1=ROW,8=ROW` compares candidate looks before another palette pass |
+| Shells and UV | `shells`, `cutshells`, `uvfinal` (measures a coverage-stopped unwrap's final pack against policy) |
+| Texture, masks and rows | `bakeviews` (textured views and iso-line grid), `bakelook HEAD ATTEMPT` (unlit ray-sampled baked base colour on the UV mesh), `texturesheet HEAD STAGE ATTEMPT OUT.png` (labeled diagnostic atlas/mask contact sheet for `paint`, `masks`, `tone`), `eyereference` (native reference vs baked eye crops and hash-bound registration proposal), `materialchart` (normalized `xy`/`zy` surface coordinate charts), `grid`, `own_draft` (draft ownership rules, no launch), `ownsheet` (a finished attempt's saved atlas), `roles` (numeric channel/speck preflight on saved 1K ownership), `hairgaps` (source-semantic scalp hair left on skin; optional `--repair-skin-hair`), `rowramps`; `irisrows HEAD ATTEMPT --rows N ...` compares irises and `gamesize HEAD ATTEMPT --look 1=ROW,8=ROW` compares candidate looks before another palette pass |
 | Face marks | `design_landmarks OUT_DIR HEAD...` writes the `landmarks.json` the jaw guard reads; `OUT_DIR` must be absolute. Check both halves of the sheet. When silhouette registration misses the actual mesh eyes or mouth, supply separate `design` and `front` pixel maps in `--override` and inspect the new sheet. `front` is in the 1536-pixel mesh view. |
 
 After a rejected geometry, a selected replacement clay can use the original slot and diffuse image. Run `reference-check` on the new record and show the pair. Pass that exact check to `setup HEAD ORIGINAL_DESIGN --reference-record NEW_RECORD --revised-clay-check CHECK_JSON --approval WORDS`. This versions the clay under the head's inputs and preserves earlier submissions and conditioning. Run prepare and calibrate again before geometry. Review the new raw mesh before appearance.
@@ -78,7 +92,7 @@ External ImageGen proposals and conditioning edits must write `design/submission
 
 Quality-gate prototypes that headkit adopted are not here; nor are one-off audits from past batches.
 
-For a head that already ends at the jaw, compare `review --slot fitcheck --body-neck HEAD ATTEMPT OUT.png` in front, side, rear and under-jaw views. The blue surface is the actual body neck in the head attachment frame. If the uncut assembly is selected, use `setup --no-neck-cut` for a new head, or set the existing headÃ¢â‚¬â„¢s `mesh.neck` override to `null` and rebuild its manifest. Keep the body-neck binding for assembly review. The shell selection and the repair visual gate still apply.
+For a head that already ends at the jaw, compare `review --slot fitcheck --body-neck HEAD ATTEMPT OUT.png` in front, side, rear and under-jaw views. The blue surface is the actual body neck in the head attachment frame. If the uncut assembly is selected, use `setup --no-neck-cut` for a new head, or set the existing head's `mesh.neck` override to `null` and rebuild its manifest. Keep the body-neck binding for assembly review. The shell selection and the repair visual gate still apply.
 
 For an uncut head, record the exact fit review before `slopescan` or `cutdry`. Both report the fitted jaw against the body neck and require a current fit approval. The dispatcher refuses a missing, pending, rejected or stale fit review before waiting for a CPU slot. Fit comparison and shell inspection remain available before that review.
 
@@ -86,7 +100,7 @@ For a head that needs a neck cut, before the first repair, compare slopes, inspe
 
 After a reseed or a change to the exterior wrap distances, rerun `review --slot shells` before recording a component selection or starting repair with an existing bound selection. The report records the exact precluster receipt and wrap settings.
 
-For an unwrap stopped on coverage before face priority, `review --slot uvfinal HEAD ATTEMPT NEW_EVIDENCE_FOLDER` measures the final pack once against that attemptÃ¢â‚¬â„¢s policy and reviewed repair. Compare the two atlas sheets, achieved facial density and the final checks. This diagnostic does not change a floor or launch bake.
+For an unwrap stopped on coverage before face priority, `review --slot uvfinal HEAD ATTEMPT NEW_EVIDENCE_FOLDER` measures the final pack once against that attempt's policy and reviewed repair. Compare the two atlas sheets, achieved facial density and the final checks. This diagnostic does not change a floor or launch bake.
 
 For a confirmed near miss, `mesh.uv.refinePacking: true` narrows the pack-density interval to 0.05% and checks for up to 1.5% spare scale when a changed layout fits on the first try. Use this for an explicitly selected retry. The coverage floor applies both before and after face priority.
 
@@ -120,15 +134,19 @@ A byte-identical, reviewed four-view prepare replay may reuse its original calib
 
 ## Guards
 
-`run` refuses before taking a CPU slot:
+`run` (and `review` for uncut jaw probes) refuses before taking a CPU slot:
 
 - CRLF in pinned headkit code;
 - unpinned files in the bound package tree, after removing stray bytecode;
-- a head over its stage loop budget, unless `HEAD/budget-override-STAGE` contains the exact `head`, `stage`, a bounded integer `maximumAttempts`, and the reviewerÃ¢â‚¬â„¢s explicit `approval`;
+- a head over its stage loop budget, unless `HEAD/budget-override-STAGE` contains the exact `head`, `stage`, a bounded integer `maximumAttempts`, and the reviewer's explicit `approval`;
 - a repair on a head too close to its UV floor;
+- a repair whose recorded shell selection (`reviewBasis`) is missing or stale for the current precluster and wrap settings (`repair_shell_review`);
 - export or a later stage on palette rows missing from `spool/reviewed-rows.json`;
-- an ownership stage with no rules;
-- a repair approval whose neck cut can reach the mouth, unless `HEAD/jaw-reviewed` exists.
+- an ownership stage with no rules, or with declared tusks/horns in `features` that have no rule assigning them to `tattoo2` / channel 9 (`ownership_rules`, RUNBOOK 442);
+- a tone stage with `tone.referenceEyes` configured when reviewed `faceMasks.eyeContours` are missing (`reference_eye_prerequisites`);
+- a tone or palette stage (or ownership approval) on a face-quality head whose hash-bound saved-ownership `roles` report is missing, stale, candidate-only or failing (`ownership_roles`, RUNBOOK 312);
+- a repair approval whose neck cut can reach the mouth, unless `HEAD/jaw-reviewed` exists;
+- a no-cut `slopescan` or `cutdry` review probe before the current fit is approved (`uncut_review_ready`, RUNBOOK 305).
 
 `gpu` stops at 5 geometry submissions per slot, counted in `gpu/gpu.json` and, for older ledgers, from ComfyUI's numbering of the head's geometry files; at the cap, stop and ask the user. A `HEAD/geometry-cap-override` file records the user's exception as JSON with `head`, an integer `maximumSubmissions` and the exact `approval` words. `design` stops the same way at 3 designs per slot, counting launches, and `design/design-cap-override-HEAD` records the exception. A design exception must be JSON such as `{"head": "troll-male-a", "maximumDesigns": 4, "approval": "the user's exact authorization"}`. Legacy blank/text design exceptions are refused. A refused or invalid design is reported and the rest still run. Every GPU run keeps its own folder under `gpu`, and a shape that fails the occiput check goes to `rejectedGeometry`, so the ledger keeps its shape and appearance pair. `manifest` holds the head lock from its first read to the replace, because the manifest and inputs are pinned, and refuses while a launch of that head is queued or running.
 
@@ -138,20 +156,22 @@ A `run` or `gpu` launch holds a lock on its head from queueing to its end, so a 
 
 Drop JSON requests into the workspace's `spool` folder and run `spool`; a second spooler on one workspace is refused. The module docstring in `tools/headbatch/spool.py` gives the formats.
 
-It launches each head separately and advances by itself only on numeric gates: unwrap to bake, palette to export when rows equal the pins in `spool/reviewed-rows.json`, export to native, native to render. Everything else lands in `spool/review.md` or `spool/attention.md`. A launch with no result goes to attention rather than passing silently, and so does a bad request file or head: the file moves to `spool/done` and the batch keeps going. An approval names the attempt reviewed per head, and its launch refuses it under the head lock if that is no longer the current attempt. A review closes only when its launch has recorded the approval; a refused approval stays open with the reason. Export and later stages refuse rows missing from `spool/reviewed-rows.json` however they are launched. A queue file changed while its presets ran stays queued and is read afresh, and heads it already launched do not launch again. A stage that later runs closes its attention entry.
+It launches each head separately and advances by itself only on numeric gates (`NUMERIC_GATES`: `unwrap`, `palette`, `quality`, `export`, `native`): unwrap to bake, palette to export (or quality) when rows equal the pins in `spool/reviewed-rows.json` (face-profile heads pause for visual review of `gamesize` and `irisrows` first), quality to export when all numeric face-quality gates pass, export to native, native to render. Everything else lands in `spool/review.md` or `spool/attention.md`. A launch with no result goes to attention rather than passing silently, and so does a bad request file or head: the file moves to `spool/done` and the batch keeps going. An approval names the attempt reviewed per head, and its launch refuses it under the head lock if that is no longer the current attempt. A review closes only when its launch has recorded the approval; a refused approval stays open with the reason. Export and later stages refuse rows missing from `spool/reviewed-rows.json` however they are launched. A queue file changed while its presets ran stays queued and is read afresh, and heads it already launched do not launch again. A stage that later runs closes its attention entry.
 
 Each finished stage gets its evidence before it reaches the review list:
 
 | Event | What the spooler does |
 |---|---|
 | Repair queued or approved as next | `presets --apply`; a HOLD goes to attention and no launch starts |
-| Precluster ran | Queues the eight-view clay sheet of the exact oriented mesh under `spool/sheets` before fit review. |
-| Repair ran | Jaw result, stating when nothing could be checked; queues the clay pair in `spool/sheets`, and the skirt zone at its gap and at 3 cm when the head has a skirt |
+| Precluster ran | Queues the eight-view `gpuclay --precluster` sheet under `spool/sheets` before fit review |
+| Fit ran | Queues `fitcheck --reference` (and `fitassembly` when `inputs.bodyTorso` is bound) |
+| Repair ran | Jaw result, stating when nothing could be checked; queues `repairclay` (for repairs with a staged fit or `localSeal`) or the `clay` pair in `spool/sheets`, and `skirtzone` at its gap and at 3 cm when the head has a skirt |
 | Neck cut left several shells | Queues `cutshells` from the uncut master |
 | Unwrap failed on coverage | Attention, with the floor `presets --uv-only` proposes |
-| Bake ran | Queues `bakeviews` |
-| Ownership ran | Queues `ownsheet`: the saved atlas on the mesh it consumed |
-| Palette ran | Draws `rowramps`, then checks the pins |
+| Bake ran | Queues `bakeviews` and (when fit is staged) `bakelook` |
+| Paint, masks, or tone ran | Queues `texturesheet`; for face-profile `masks`, also queues `eyereference` (proposal only) |
+| Ownership ran | Queues `ownsheet` (the saved atlas on the mesh it consumed); for face-profile heads without `sourceHairRoles`, also queues `roles` and `hairgaps` |
+| Palette ran | Draws `rowramps`, and for face-profile heads runs `gamesize` and `irisrows` before holding for visual review; otherwise checks the reviewed row pins |
 
 Queued sheets wait for a CPU slot in their own process, so a review line can arrive before its sheet. Each writes a log in `spool/sheets`, and one that exits nonzero goes to attention. A reused stage keeps the sheet it has, except `bakeviews` and `rowramps`, which always redraw. The spooler changes `overrides.json` only through `presets`, and never lowers a UV floor: that records a review, so a person runs `presets HEAD --uv-only --apply --review-floor NOTES`. Any other neck cut is a reviewer's edit.
 
@@ -167,7 +187,7 @@ When refreshing `tools/test-impact.json` in a sparse worktree, include the compl
 
 When carrying reviewed private fits into a new trial, pass `trial-spec --native-fits FILE.json`. In the workspace, map each affected head ID to an object with `sourceNativeSha256` (the completed native attempt's `receipt.json` hash) and `native` (a `path` to the selected `native.json` and its `sha256`). The selected fit must use the same slot, PLT and native material as the source attempt. The generated spec binds the selected receipt, and `trial` rechecks its hash before packaging. Record visual approval separately against the exact client evidence.
 
-Check current shipped resources and in-progress reservations before using slot-catalog blocks. The Troll collection now occupies slots 001Ã¢â‚¬â€œ020 for both sexes; see docs/heads/troll-head-reindex-v1.md. For authorized renumbering, use the bounded native renamer and whole-pack validation described there; filename-only changes leave internal model and PLT references behind.
+Check current shipped resources and in-progress reservations before using slot-catalog blocks. The Troll collection now occupies slots 001–020 for both sexes; see docs/heads/troll-head-reindex-v1.md. For authorized renumbering, use the bounded native renamer and whole-pack validation described there; filename-only changes leave internal model and PLT references behind.
 
 Run the built private trial with `run_headbatch.py client RACE --version N`. This reserves every workspace CPU lane and the shared GPU until the owned client exits; do not run tests, generation or other heavy work alongside it. The private profile automatically enables a 30 FPS foreground / 10 FPS background limiter and a decorated window no larger than 1920x1080. Admission requires 6 GiB free RAM and either a stopped local ComfyUI or an empty Comfy queue. A timeout, invalid response or busy queue blocks launch. The client is supervised at a 4 GiB live RAM floor and the 12 GB sampled device budget. It stops only its own process on unsafe memory, a session STOP file or the 180-second deadline. Session settings, ownership and memory receipts are under trials/client-sessions; runtime/current-client.json identifies the current session. For a trial with `captureCoverageRequired`, the session captures the owned client window itself (the itemkit route): after each logged `HEAD_INSPECT actor=` placement or `HEAD_MOTION` it waits for the view to settle (1.5 s for the repeated first placement, 1 s for later angles, 1.6 s after the animation), saves three frames of the window's own pixels whether or not it is in front, and keeps but never files a burst that a newer log event overran. When the last head's final look is on file it closes the client as a completed tour. `trials/client-sessions/SESSION/captures` then holds every frame, `capture-record.json` (all bursts, rejected ones with their reason) and `captures.json` (`head-client-captures-v1`, the last frame of each accepted burst bound to its exact log event) for the coverage check. Keep the client window restored (a minimized window cannot be read) and the desktop unlocked. These frames are evidence only: review four three-quarter views, one motion frame and a second look in them, reject obscured, highlighted or wrong-pose frames, and verify closure. See the client trial section of `docs/heads/head-generation-toolkit.md`.
 
@@ -435,9 +455,9 @@ Every new manifest also binds the race head standard (`raceSizing: race-head-sta
 
 The workspace can set `comfy.multiviewGeometryStartRAMGiB` to reserve more host RAM specifically for four-view geometry. The normal admission and live limits still apply. The example reserves 22 GiB after a 17.49 GiB start failed during model loading. It is a measured lower-bound estimate, so the live guard remains necessary.
 
-External proposals and clay/diffuse edits share the same design cap. Record every submission once in design/external-attempts/HEAD/NNN.json, preserving the input, disposition and any resulting image pin. The local design launcher includes these records automatically.
+External proposals and clay/diffuse edits share the same design cap. Record every submission once—either in the newer `design/submissions/HEAD/design-NNNN-submitted.json` ledger (written before dispatch, including failures, as noted above) or in the legacy `design/external-attempts/HEAD/NNN.json` ledger, never both—preserving the input, disposition and any resulting image pin. The local design launcher (`guards.design_cap`) counts both ledgers automatically.
 
-A GPU launch with a live host RAM cutoff waits for this workspaceÃ¢â‚¬â„¢s CPU workers to finish and reserves their lanes until dispatch returns. The CPU review sheet runs after releasing those lanes. The face-v1 setup profile uses refined UV packing at the normal thresholds.
+A GPU launch with a live host RAM cutoff waits for this workspace's CPU workers to finish and reserves their lanes until dispatch returns. The CPU review sheet runs after releasing those lanes. The face-v1 setup profile uses refined UV packing at the normal thresholds.
 
 For measured client framing, set workspace `trialInspection.RACE` to an `inspect`
 object with per-prefix `height` and camera `distance` in meters. Derive eye height

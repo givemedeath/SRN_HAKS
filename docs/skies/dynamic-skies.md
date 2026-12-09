@@ -6,7 +6,8 @@ storm, lightning flashes and searchlights sweep. Dawn, day, dusk and night are t
 into each other the game's own way.
 
 Built by `tools/skykit` (2026-11-19). Client-checked on one local client (Windows, NVIDIA RTX 3060, game build in
-`D:/Program Files/GOG Galaxy/...`), one area, one session; not yet seen in SR_NWN.
+`D:/Program Files/GOG Galaxy/...`), one area, one session; not yet seen in SR_NWN. `docs/skies/manifest.json` keeps
+`"runtimeTestedInNwn": false` (hardcoded by `tools/skykit/__main__.py` on build) until full SR_NWN runtime validation.
 
 ## Rows
 
@@ -91,22 +92,27 @@ python -m tools.skykit.client_fixture --nwn-root <game install> --transition  # 
 python -m tools.skykit.client_fixture --nwn-root <game install> --live 8       # the game's clock at 8 min/hour; chat /sky, /time, /rain, /clear
 ```
 
+`tools/skykit/client_fixture.py` also accepts `--out <dir>` (default `output/skykit/client`), `--wait <seconds>` (wait
+for an already-running client to exit), `--build-only` (build the fixture without launching the client), and `--play`.
+
 A panorama without detail tiles is upscaled 2x with RealESRGAN (`RealESRGAN_x2plus.pth`) on the shared ComfyUI before keying
 (`tools/skykit/upscale.py`, its HTTP API only; `SRN_COMFY_URL` overrides the address). The result is cached in
 `output/skykit/<key>/x2-<hash>.png` by input and model, so a rebuild of unchanged art needs no GPU; `--no-upscale`
 builds at the source size. The manifest names the model and cache file.
 
-Both skylines have a detail pass instead: `python -m tools.skykit.detail den` (or `pk`) redraws the assembled land in
+Both skylines have a detail pass instead: `python -m tools.skykit.detail den` (or `pk`; options `--tiles <comma-list>`,
+`--seed <int>`, `--redo`) redraws the assembled land in
 overlapping
-close-ups (Denver 14, Peaks 10) with the local Qwen-Image 2.1 edit profile (`art/<set>/detail.qwen-prompt.txt`), each the land's full height and
+close-ups (Denver 14, Peaks 10) with the local Qwen-Image 2.1 edit profile (`tools/skykit/art/<set>/detail.qwen-prompt.txt`), each the land's full height and
 about 1248 x 832 at the model, so windows, roofs and ridges get real detail rather than sharpened edges. The tiles are
-tracked art (`art/<set>/detail/`, with `detail.json` naming the input they were drawn from); the build holds each to
+tracked art (`tools/skykit/art/<set>/detail/`, with `detail.json` naming the input they were drawn from); the build holds each to
 its input's grade, cuts between neighbours where they agree and blends band by band, giving Denver's strip at about 2.8 times
 its source size and the Peaks' at 2.
 
-Previews and fallback pictures need ModernGL with an OpenGL 3.3 context; `--no-render` skips them. Intermediate
+Previews and fallback pictures need ModernGL with an OpenGL 3.3 context; `--no-render` skips them, and `--no-dds` skips
+NWN Crunch DDS generation. Intermediate
 pictures, previews and client captures go to `output/skykit/` (ignored). `docs/skies/manifest.json` records source
-and resource hashes; the tests check the pack against it and the materials against the profiles.
+and resource hashes (and hardcodes `"runtimeTestedInNwn": false`); the tests check the pack against it and the materials against the profiles.
 
 ## Client check (2026-11-19)
 
@@ -126,15 +132,15 @@ and resource hashes; the tests check the pack against it and the materials again
 
 ## Art
 
-- `den`, Denver, is grown from one start view, `art/denver/view_w.png` (Codex CLI image generation from the user's
-  concept). `panorama.extend_input` puts the strip's last 500 columns beside a blurred mirror of them, the image model
-  repaints the placeholder (`ext_<n>.qwen-prompt.txt`) and `panorama.chain` adds it along a cut and a band-by-band
+- `den`, Denver, is grown from one start view, `tools/skykit/art/denver/view_w.png` (Codex CLI image generation from the user's
+  concept; prompt in `tools/skykit/art/denver/view_w.prompt.txt`). `panorama.extend_input` puts the strip's last 500 columns beside a blurred mirror of them, the image model
+  repaints the placeholder (`tools/skykit/art/denver/ext_<n>.qwen-prompt.txt`) and `panorama.chain` adds it along a cut and a band-by-band
   blend; four extensions (refinery, chemical plant and rail yard, the arcology on the plains, the southern sprawl)
-  and a closing join (`join_close.png`) go round, so every piece keeps the start's scale and horizon. The views drawn
+  and a closing join (`tools/skykit/art/denver/join_close.png`) go round, so every piece keeps the start's scale and horizon. The views drawn
   apart, used before, did not line up (user, 2026-11-19). Hazy hills under a green-keyed silhouette are cleared of
   key tint (`panorama.EDGE_ROWS`).
-- `pk`, the Awakened peaks: three views of 120 degrees (`art/<set>/view_*.png`) and three
-  redrawn joins between them (`join_*.png`) from `panorama.join_input`. `panorama.assemble` switches from view to join
+- `pk`, the Awakened peaks: three views of 120 degrees (`tools/skykit/art/peaks/view_*.png`) and three
+  redrawn joins between them (`tools/skykit/art/peaks/join_*.png`) from `panorama.join_input`. `panorama.assemble` switches from view to join
   and back along a minimum-cost cut through each overlap (`seam_path`, image quilting) and blends across it band by
   band (`multiband`). The peaks view a to b join was redrawn a second time (2026-11-19): the first repaint had kept
   part of the crossfade.
@@ -144,8 +150,9 @@ trial of the local route while the Codex quota was spent); the peaks views are e
 
 ## Known limits and next steps
 
-- **Photographic art.** Qwen's views are photographic rather than painted. The Codex prompts of a full painted set
-  are kept as `view_*.codex-prompt.txt` for when the quota returns.
+- **Photographic art.** Qwen's views are photographic rather than painted. The Codex prompts for Peaks
+  are kept as `tools/skykit/art/peaks/view_{a,b,c}.codex-prompt.txt` (Denver's start-view prompt is
+  `tools/skykit/art/denver/view_w.prompt.txt`) for when the quota returns.
 - **Day uses dusk- and night-lit city art**, recoloured by the day material, which also dims the windows into their
   surroundings. The peaks art is neutral daylight, tinted per phase.
 - **Fast-cycle check:** `client_fixture --play` jumps the clock an hour every 2.5 seconds (a day a minute) and shows the next sky each

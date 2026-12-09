@@ -132,6 +132,9 @@ envkit sheet submit  --plan ... --root <root>
 envkit sheet collect --plan ... --root <root>
 ```
 
+Low-level single-call ledger actions are also available via `envkit meshy <action>` (`init`, `status`, `cap`, `prop`,
+`building`, `remesh`, `wait`, `download`, `master`), though full sheets normally go through `envkit sheet`.
+
 `status` says what the sheet's unsent calls cost (`unsentCredits`) against what the cap has left. Raise the cap only on the
 user's word, and say so in the reason. `submit` finds every chosen reference's picture in `<root>/references/sent` and checks the whole of what is unsent
 against the cap before it sends anything; a call already in the ledger is not sent again. Meshy holds ten
@@ -185,13 +188,15 @@ A simple prop can be made on the shared ComfyUI instead of through Meshy: no cre
 coarser painting (labels, bottles and screens come out better from Meshy).
 
 ```
-envkit local --set tools/envkit/sets/<sheet>.json --references <root>/references/<run> --bindings <root>/references/bindings.json
+envkit local --set tools/envkit/sets/<sheet>.json --references <root>/references/selected --bindings <root>/references/bindings.json
              --output <root>/local --prefix <sheet's two letters>- --attempt l1 --asset <name>[:triangles] [--asset ...] [--fine] [--keep-going]
 ```
 
 Each prop becomes `<root>/local/<prefix><name>-<attempt>` (`model.glb`, its maps and a record beside it), a folder a game
 set reads by `"source": "local/<prefix><name>-<attempt>"`. The references folder holds one picture of each prop
-(`<name>-s<seed>-b0.png` as `envkit reference` leaves it); two seeds of one prop there are refused. A prop whose
+(`<name>-s<seed>-b0.png` as `envkit reference` leaves it), so it is `selected`, where the chosen ones were copied, and
+not the run folder, which holds each prop's sheet crop `<name>.png` beside its references; two pictures of one prop
+there are refused. A prop whose
 folder is there is kept, so a run that stopped is taken up by the same command, and a new attempt takes a new
 `--attempt`: a kept prop's line says where it was made otherwise than is asked now (`differs`: count, grid or seed). A prop is cut to 3,000 triangles unless it names its own count; `--fine` remeshes on the fine grid for
 props whose small parts matter and wants 12,000 or more. A prop the set states the `same` as another's is refused
@@ -207,7 +212,92 @@ envkit view --models <scratch game set> --root <root> --model <name> [--model ..
 
 `--closeup` draws each model from five eyes set by its own size (front left, front right, back, from above, from
 below) and `--page` lays them out a model to a row under its name and size. This is the sheet a batch of props is
-reviewed from.
+reviewed from. For standalone flat-lit Blender review renders of a single `.glb` (four views plus `stats.json`), run
+`blender -b -t 4 --python tools/envkit/preview_blender.py -- MODEL.glb OUT_DIR`.
+
+### Bar counters, built
+
+Pieces that must join are built, not generated: a generated straight, corner and end never shared one section
+(Happenstance's bar, 2026-12-04; user 2026-12-07: "procedurally generate the modular bar parts"). `tools/envkit/bar.py`
+draws every piece from one cross-section (1.10 m high, 0.70 m deep at the top, a 1 m module) and paints it in a style:
+
+```
+envkit bar --output <root>/bar --style club|neon|scrap|lounge --piece straight1|straight2|straight3|cornerOut|cornerIn|end|backbar1|backbar2 [--seed <n>]
+```
+
+Each piece becomes `<root>/bar/<style>-<piece, lower case>-s<seed>` (`model.glb`, its maps and `bar.json`), a folder a
+game set reads by `"source"`; a folder that is there, an unknown piece or style refuses the whole run before any piece is built. `bar.json` gives the piece's joints (a place and a
+heading on the floor: pieces placed joint to joint meet in one outline) and its `lit` boxes, which the game set
+copies. The styles are materials alone: `club` is the Happenstance sheet's (steel top, dark framed panels, red light
+under the top), `neon` gloss black with lines of light, `scrap` tread plate and corrugated sheet with no light, and
+`lounge` black stone, dark veneer and brass. A corner turns a quarter round a 1.05 m radius; `cornerOut` has its
+customers outside the curve and `cornerIn` inside. A back bar is the counter against a wall with two shelves of
+bottles before a lit back; its bottles stand where its seed puts them.
+
+In the game set a built piece states `"square": false`: a conversion otherwise turns a model to its smallest box
+(a quarter round by 45 degrees) and its joints no longer lie where `bar.json` says. A piece with `lit` boxes says
+so in `measuredAt` too (`{"height": 1.1, "square": false}`): the boxes are of the piece as it was built.
+A `flap` is the way behind the bar: a module long and joined as a 1 m straight is, two posts' width of counter with
+the 0.84 m between them open under the top, which lies shut across it (user, 2026-12-08; first drawn raised). It states two
+`blocks`, its stubs. Its faces to the way through are painted from the whole of the bartender's band: a sliver of
+the plain band drawn out over them, the conversion mended with the flap's picture when it stood raised beside them (`convert.relaid` takes
+any sound surface within 12 cm of a face's plane).
+A corner states `blocks` too, the builder's own (`bar.blocks`): six convex polygons along its curve in place of the
+one block on its footprint, which shut the floor between the counter's inner edge and the chord across it, 0.2 m
+deep (review, 2026-12-08). Any placeable that bends round walked ground can state them; the conversion refuses
+blocks that leave a corner of the model under head height more than 3 cm outside them.
+A style's counter pieces are painted from one picture and its back bars from another, so only the first of each
+(`s1`, `bb1`) ships its colour, relief, shine and roughness maps; the others state `"skin": "<that model>"` and their
+materials name its maps (32 full sets were 38 of the pieces' 56 MB, 2026-12-08). A piece with a skin still ships a
+material and a lights-out material of its own name, its own glow map, which is of its own lit parts, and a 16-pixel
+picture of its own name for the game to find its material by. `envkit game` refuses to convert either of two such models while their generated
+pictures differ, byte for byte, so after a change of paint build and convert the whole style again; the set refuses a
+skin on a model whose pictures are retouched.
+`test_bar` holds the published set to the builder's own heights and boxes, so after a change to `bar.py` copy the
+new boxes into the set, build and convert the pieces again and register them (`envkit placeables`). Its maps never repeat (the
+game does not tile a texture), so a piece's faces are cut a module at a time. A texel glows by the one place it is
+read at: where faces at several places are painted from the same rows (a back bar's top, shelves and cornice), one
+`lit` box takes in all of them. The published set is `tools/envkit/sets/bar-game.json` (`ek_bar_<c|n|s|l>_<piece>`,
+rows 23020-23055); the Happenstance sheet's `bar-straight`, `bar-corner`, `bar-end` and `back-bar` views are covered
+by the `club` pieces and are not generated.
+
+### Fittings, built
+
+Plain furniture and fittings are built too (`tools/envkit/fittings.py`; user, 2026-12-08, shown each beside its
+generated one: all of them replace the generated ones): what is made of boxes, turned parts and a section drawn along
+a run comes out cleaner, lighter (58 to 776 triangles where the generated ones had 12,000 to 40,000) and to the size
+asked for, and pieces that join share a section and a picture.
+
+```
+envkit fittings --output <root>/fittings [--piece booth1|booth2|boothCorner|ventCeiling|ventWall|fan|cafeSquare|cafeRound|cocktail|meetingTable|boothTable|arcade] [--seed <n>]
+```
+
+Each piece becomes `<root>/fittings/<piece, lower case>-s<seed>` (`model.glb`, its maps and `fittings.json`, which
+gives its height, its `lit` boxes and its `blocks`). A booth's back is to -y and a wall grille looks to +y; a corner
+booth's legs lie along -y and -x and it states two `blocks`, its legs, so the floor in its crook is walked. In the
+game set each states `"square": false` and says so in `measuredAt`; the booth pieces state the 2 m bench as their
+`skin` and the ceiling grille the wall one. They are published under the Happenstance props' names in
+`tools/envkit/sets/happenstance-game.json` (`test_fittings.PUBLISHED`), which `test_fittings` holds to the builder's
+heights, boxes and blocks: after a change to `fittings.py` build and convert them again, register them (`envkit
+placeables`), and rebuild the srx02 rooms, which bake the booths and tables (`tilekit rooms --spec
+docs/tilesets/srx02/merge.json`, then `merge` and `compile`). A piece of another size than the one it replaces moves
+what stands with it in a room: seats, lamps over a table, the wall it backs on to. The fan does not turn. The
+Happenstance sheet's `booth`, `booth-corner`, `ceiling-vent`, `ceiling-fan`, `meeting-table`, `cafe-table-square`,
+`cafe-table-round`, `cocktail-table` and `ar-terminal` views are covered by these pieces and are not generated.
+`boothTable` is a 1.4 by 0.75 m top on two columns, for between two 2 m benches: a cafe table there was too small
+(user, 2026-12-08). A prop with a screen is listed under `glowing` in `docs/placeables/screen-motion.json` (user,
+2026-12-08: "Our displays should all be animated"), or under `pulsing` where its display is not blue or green, which
+`tilekit motion` tells by refusing it; `envkit placeables` writes its material anew, so run `tilekit
+motion` after registering one again (`test_motion` fails until then). A changed material also asks for `tilekit
+compile` again, which `test_compiled` says (CI of PR 246 failed on it, 2026-12-08). `arcade` is
+the AR gaming cabinet: its screen's letters are strokes (`AR_STROKES`) drawn as tubes of light, and its one `lit` box
+takes in the screen, the marquee and the trim on the side panels' front edges, by their colour.
+
+In a room (`docs/tilesets/srx02/rooms/`) a bar is laid piece by piece, joint to joint: a counter's front is +y
+(`fronts.json`: `n`), an end cap that `faces` as the counter does closes the end to the counter's left as its
+customers see it, and one that faces the other way the other end. A room of several tiles keeps its counters and back
+bars clear of the lines between its tiles (the nightclub's long bar is two for that) and out of a door's swing; the
+build refuses both.
 
 ## 3. The game set
 
@@ -324,7 +414,8 @@ envkit tiles --models ... --root <root> --output <root>/tiles<n> --model <buildi
 ## 4. Props in the client
 
 Each client check builds a throwaway module and user folder under `<root>/fixtures/<name>` (a new name every
-run) and captures the views. It waits while another game client runs and never closes it.
+run: a lowercase resref of at most 11 characters, so `tmday1` and not `tm-day-1`, which is refused) and captures
+the views. It waits while another game client runs and never closes it.
 
 ```
 envkit check props --game <game> --models ... --root <root> --name <name> --built <root>/game<n> --model <a> --model <b> [--mode night]
@@ -332,16 +423,28 @@ envkit check props --game <game> --models ... --root <root> --name <name> --buil
 
 Each prop is shown from the front, the back and the side with a figure for scale and one behind it, straight
 from the converted folder: nothing is in the packs yet. Look for scale against the figure, holes and see-through
-faces, smeared markings, wires and thin members, and what glows by night. Correct the game set and convert
+faces, smeared markings, wires and thin members, and what glows by night, from the back as well as the front: a
+lit box that spans the prop's depth lights bright paint on its far side (see the row on lit strips below). A prop
+whose conversion notes `blocksLow` is a slab on the ground no higher than the knee and a block all the same: state
+`"underfoot": true` for a floor marking or a slab that is walked across. Correct the game set and convert
 again until they hold.
 
 ## 5. Into the packs
+
+Give each prop the sound of what it is made of before its row is written (`sound`, a row of
+`srn_2da/placeableobjsnds.2da`; read the row's label there, do not copy a number from another set): wood 17 small and
+18 large, stone and concrete 25 and 26, metal and machines 27 and 28, cloth and upholstery 23 and 24. Row 27 is
+small metal: older sets gave it to wooden and cloth props as well, the magic props' first correction repeated that,
+and twenty-four published props were given their own material's row (2026-12-05).
 
 ```
 envkit install    --models ... --built <root>/tiles<n> --model <building> --provenance "<section>"
 envkit placeables --models ... --built <root>/game<n> --provenance "<section>"
 envkit blueprints --models ... --game <game>
 ```
+
+(Imported placeable blueprints and palette entries live in `docs/placeables/library.json` and are written by
+`envkit library --game <game>`; see `docs/placeables/README.md`.)
 
 Each new blueprint is then listed under its category in `docs/tilesets/srx01/names.json` (`placeables`, with the
 category's count), and the srx01 set merged again, which records the names file:
@@ -360,7 +463,9 @@ python tools/test_impact.py --changed <each changed file> ... --run
 The second runs the helper tests the continuous integration will select for the change. `tools/Test-Repository.ps1`
 builds and verifies the packs and runs none of them.
 
-`packed` checks what the repository holds of the set against itself: each prop's row and label, its catalog entry,
+`packed` checks what the repository holds of the set against itself: each prop's row, label and sound (a row's sound
+follows the game set when `envkit placeables` registers the model again; a published row's may be corrected, since a
+placed object holds only the row's number, and without the built model `envkit sounds --models <set>` sets it in the table), its catalog entry,
 its model and blueprint, the row, name and category the blueprint states, its place in the palette, catalog entries
 and pack files left over from a prop no longer in the set, and with `--built` every shipped file against its latest
 conversion. It writes nothing and fails where anything is wrong, and also where the standard palette is not in
@@ -388,12 +493,14 @@ the prop is converted again, so that none goes into the table where the game wou
 ## 6. The group and the lights in the client
 
 ```
-envkit check group  --game <game> --models ... --root <root> --name <name> --built <root>/tiles<n> --model <building> --tileset dgt04 [--mode night|near|walk]
+envkit check group  --game <game> --models ... --root <root> --name <name> --built <root>/tiles<n> --model <building> --tileset dgt04 [--mode night|near|walk] [--second-storey <val>] [--target label=x,y ...]
 envkit check lights --game <game> --models ... --root <root> --name <name> --built <root>/game<n> [--built <root>/game<m>]
 ```
 
 Both read the packs, so they follow step 5. `group` lays the pack's tile numbers with the built models, and
-refuses where the pack holds another build: a building built again is installed again first. `walk` also takes the
+refuses where the pack holds another build: a building built again is installed again first. `--second-storey` sets the
+client's second-storey visibility setting in `--mode near` (default `0`), and `--target label=x,y` (repeatable) adds
+extra walker targets in `--mode walk` (in metres from the group's south-west corner as `walk.png` shows it). `walk` also takes the
 day's views once its walkers have arrived, so one run of the client checks both, and `day` alone is seldom needed. A
 view captured after its shot had passed is taken again once, in a second short run (`retake-<label>.png`), and the
 check is refused only if it is late again; a walk is judged by its log, so a late picture of a walker refuses nothing.
@@ -497,6 +604,7 @@ holding the concept sheets, each named `NN_<what>.png`. `boxes` finds drawings o
 white if a sheet comes dark (the rail yard's first version was, and half its drawings went unfound).
 
 ```
+envkit props           [--sets tools/envkit/sets]
 envkit onboard boxes   --sheet <sheets>/NN_<what>.png --output <scratch>/boxes.png [--split <row>]
 envkit onboard sets    --spec <scratch>/spec.txt --sheets <sheets>
 envkit onboard crops   --set tools/envkit/sets/<sheet>.json --sheets <sheets> --output <scratch>/crops.png
@@ -506,6 +614,9 @@ envkit onboard types   --sheets <sheets> --output <scratch>/types.png --type <ty
 envkit onboard same    --sheets <sheets> --output <scratch>/same [--only <sheet>]
 envkit onboard revise  --decisions <scratch>/decisions.txt
 ```
+
+`envkit props` lists the props of every onboarded sheet by type and refuses any shared type without a declared `same`
+or `variant` relation.
 
 A type can be closed (`reference.CLOSED`): it has designs enough, and a set that states another made prop of it is
 refused with the props to choose a `same` from. `dumpster` is closed after the Happenstance nightclub's (user,
@@ -640,7 +751,10 @@ spacing alone: `envkit onboard layout --set <set file>` writes it again as the k
   read off a drawing too fine for the texture is read wrong: the Iron Sight Arms range windows were lit 0.35
   metres too high and the shop's sign 0.25 metres short of one end (operator, 2026-11-14). Draw a building at
   60 to 120 pixels to the metre, where its texels still touch, and bound the box in depth (y on a front wall)
-  to the lit surface itself: glass in a recess stands behind the wall's face. `litParts` gives each part's
+  to the lit surface itself: glass in a recess stands behind the wall's face. A prop's box wants its depth bounded
+  as well: the magic props' console, lit by a box across its whole depth with a colour test, glowed in orange streaks
+  on its back, and a yellow box on a workbench glowed beside the lit surface (2026-12-04). Draw `view --lit` from
+  all four sides (`:0123`) and look at the back by night in the client. `litParts` gives each part's
   `planes`, the depths its light stands at with their shares; a window that shows the wall's depth as a second
   plane is lighting the wall. Each lit part spreads from halo cards of its own, just in front of its own
   foremost light, so name a sign, the windows under it and the strip lights over them as separate parts. A small part named on
@@ -721,6 +835,21 @@ spacing alone: `envkit onboard layout --set <set file>` writes it again as the k
   `"walkUnder": true`: the placeable gets a block for each part of it that stands under head height, told apart
   where 0.6 m of clear ground lies between (`convert.standing`), and the report's `walkBlocks` says how many. Only
   the `.pwk` changes. Every prop that spans something is asked this when its set is written.
+- **A floor marking, a slab or a cover cannot be walked across** (the Talismonger ritual circle, 2026-12-04, packed
+  as a block 2.6 metres across until a reviewer read its `.pwk`). A placeable is a block the size of its footprint
+  unless its set states `"underfoot": true`, which is for what stands no higher than the knee (0.45 m). `envkit
+  game` notes `blocksLow`, its height, for every slab (at least four times as far across either way as it is high)
+  that lies on the ground that low and whose set says nothing: decide each one when the set is written, `true` for
+  what is walked across and `false` for a slab that is meant to block (a dais, a plinth). `envkit placeables`
+  refuses to register one whose set still says nothing, the note being easy to miss in a long run, and one whose
+  set and conversion differ on `underfoot`: convert it again after stating it, since the `.pwk` is the conversion's.
+  The same goes for anything else a set says of converting a model (`walkUnder`, `fire`, `height`, `lit`): `envkit
+  game` records the entry it converted and `envkit placeables` refuses one changed since. Only the
+  `.pwk` changes. What is laid underfoot does not raise the ground: a character crossing it stands on the tile's
+  ground, feet inside the slab; `check props` stands a figure in the middle of one to show it. That is accepted
+  (operator, 2026-12-05, of the sidewalk section and the tunnel hatch: "just let the feet clip through"). A collision
+  file cannot be stood on: with its faces marked as walkable stone, upright or ramped out to the ground, the sidewalk
+  still pushed a figure off (two client runs, 2026-12-05). Ground a character stands on at its own height is a tile's.
 - **A raised floor a character should walk on is closed** (a loading bay, a dock apron). A broad flat floor up to
   0.75 m high is walked at its own height (`tile.DECK`, `DECK_AREA`); a higher one, or one under 9 m², is closed.
   `walk.png` shows which. A floor up to 1.5 m high (`tile.PLATFORM`), a loading platform, is walked on where stairs
@@ -950,6 +1079,21 @@ spacing alone: `envkit onboard layout --set <set file>` writes it again as the k
   `envkit study pathnodes --tileset <tileset>` checks the path-node table against a tileset's stock tiles,
   turning each by its Orientation both ways; run it before a group goes into a tileset whose tiles were not
   looked at.
+- **A built model glows where it has no light, or a light of it is dark in part** (the club back bar's steel
+  worktop glowed in a stripe and the left of every neon back bar edge was dark, 2026-12-08). A texel glows by the
+  one place it is read at, the last face's that reads it, and a built model paints several parts from the same
+  rows. Keep each `lit` box to its light alone, draw last the faces that lie in the box wherever rows are shared,
+  and test it on the position map (`test_bar`: nothing but the lit back in its box, every edge texel in the
+  edges' box). A converted glow map (`<name>_i.dds`) shows it: read which rows of it are lit.
+- **A built piece shows a slot at a bare end, or a part of it stands through another** (the bar's posts at a cut,
+  bottles through the shelf over them, 2026-12-08). `game` reports `seenFromBehind`; look from that way before
+  the client check, and hold what is set out at random (a bottle's height) inside the room it stands in.
+- **A placeable that bends shuts the floor inside its bend** (the bar's corners, 2026-12-08). A conversion blocks a
+  model's whole footprint, to eight sides. State `blocks` in the game set, convex polygons on the finished model,
+  with `measuredAt`; look at the `.pwk` from above before the client check.
+- **Pieces built from one picture each ship a copy of it** (the bar's 32 pieces, 8 pictures, 38 MB of copies,
+  2026-12-08). Compare the maps of a built set by hash before registering it; state `"skin"` on every piece but the
+  one that holds the picture (`envkit placeables` notes pieces registered with the same maps). `game` holds the pictures to be the same and `packed` that the pack holds them.
 
 ## Tests
 

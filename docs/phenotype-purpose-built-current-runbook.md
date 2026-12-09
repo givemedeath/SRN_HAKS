@@ -1,5 +1,7 @@
 # Current purpose-built Human male workflow
 
+> **Superseded:** This runbook records the historical Human male v1 14-part / 72-resource package (`01524cd39ad1...`). It was superseded first by the Human male v2 LEAN single-PLT rebuild ([`docs/phenotypes/human-male-v2-assets.json`](phenotypes/human-male-v2-assets.json), PR #42) and subsequently by the PhenoMorpher game-ready body contract in `srn_body` ([`docs/phenomorpher/game-ready-assets.json`](phenomorpher/game-ready-assets.json), currently `1.11.0`). See [`docs/phenotypes/human-assets-superseded.md`](phenotypes/human-assets-superseded.md). Preserved as historical workflow documentation.
+
 Updated 2026-10-03. **The full muscular Human male deliverable is finished.** All fourteen
 body parts, including upper arms, forearms, nearly closed gripping hands and v5
 feet, are selected and compiled into the current verified native body HAK.

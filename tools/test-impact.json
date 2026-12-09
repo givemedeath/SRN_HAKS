@@ -553,9 +553,11 @@
     "tools/envkit/__main__.py": [
       "docs/additions/catalog.json",
       "tools/envkit/additions.py",
+      "tools/envkit/bar.py",
       "tools/envkit/built.py",
       "tools/envkit/checks.py",
       "tools/envkit/convert.py",
+      "tools/envkit/fittings.py",
       "tools/envkit/local.py",
       "tools/envkit/measure.py",
       "tools/envkit/meshy.py",
@@ -582,6 +584,10 @@
       "tools/phenotypes/tool_runtime.py",
       "tools/tilekit/__init__.py",
       "tools/tilekit/merge.py"
+    ],
+    "tools/envkit/bar.py": [
+      "tools/envkit/local.py",
+      "tools/envkit/track.py"
     ],
     "tools/envkit/blueprints.py": [
       "tools/envkit/placeables.py"
@@ -612,6 +618,11 @@
       "tools/envkit/glow.py",
       "tools/envkit/placeables.py",
       "tools/tilekit/__init__.py"
+    ],
+    "tools/envkit/fittings.py": [
+      "tools/envkit/bar.py",
+      "tools/envkit/local.py",
+      "tools/envkit/track.py"
     ],
     "tools/envkit/glow.py": [
       "tools/envkit/cache.py"
@@ -666,6 +677,14 @@
       "tools/armorkit/toolchain.py",
       "tools/envkit/tile.py"
     ],
+    "tools/envkit/test_bar.py": [
+      "tools/envkit/__main__.py",
+      "tools/envkit/bar.py",
+      "tools/envkit/convert.py",
+      "tools/envkit/glow.py",
+      "tools/envkit/local.py",
+      "tools/envkit/sets/bar-game.json"
+    ],
     "tools/envkit/test_built.py": [
       "tools/envkit/__init__.py",
       "tools/envkit/built.py",
@@ -684,6 +703,8 @@
       "tools/armorkit/client_fixture.py",
       "tools/envkit/__main__.py",
       "tools/envkit/checks.py",
+      "tools/envkit/convert.py",
+      "tools/envkit/local.py",
       "tools/envkit/prop_fixture.py"
     ],
     "tools/envkit/test_convert.py": [
@@ -693,6 +714,11 @@
       "tools/envkit/convert.py",
       "tools/envkit/glow.py",
       "tools/envkit/prop_fixture.py"
+    ],
+    "tools/envkit/test_fittings.py": [
+      "tools/envkit/convert.py",
+      "tools/envkit/fittings.py",
+      "tools/envkit/sets/happenstance-game.json"
     ],
     "tools/envkit/test_glow.py": [
       "tools/envkit/convert.py",
@@ -6128,12 +6154,16 @@
       "tools/tilekit/doors.py",
       "tools/tilekit/enlarge.py",
       "tools/tilekit/finish.py",
+      "tools/tilekit/heights.py",
       "tools/tilekit/inventory.py",
       "tools/tilekit/joins.py",
       "tools/tilekit/lamps.py",
       "tools/tilekit/material.py",
       "tools/tilekit/merge.py",
       "tools/tilekit/motion.py",
+      "tools/tilekit/raises.py",
+      "tools/tilekit/ramp_catalog.py",
+      "tools/tilekit/ramps.py",
       "tools/tilekit/redraw.py",
       "tools/tilekit/remesh.py",
       "tools/tilekit/retexture.py",
@@ -6292,6 +6322,10 @@
       "tools/tilekit/geometry.py"
     ],
     "tools/tilekit/geometry.py": [],
+    "tools/tilekit/heights.py": [
+      "tools/phenotypes/tool_runtime.py",
+      "tools/tilekit/inventory.py"
+    ],
     "tools/tilekit/inventory.py": [
       "tools/tilekit/compiled.py",
       "tools/tilekit/merged.py"
@@ -6323,6 +6357,8 @@
       "tools/tilekit/compiled.py",
       "tools/tilekit/inventory.py",
       "tools/tilekit/joins.py",
+      "tools/tilekit/raises.py",
+      "tools/tilekit/ramps.py",
       "tools/tilekit/roomlights.py",
       "tools/tilekit/rooms.py",
       "tools/tilekit/terrain.py",
@@ -6356,6 +6392,33 @@
       "tools/tilekit/geometry.py"
     ],
     "tools/tilekit/props_blender.py": [],
+    "tools/tilekit/raises.py": [
+      "tools/envkit/__init__.py",
+      "tools/envkit/tile.py",
+      "tools/tilekit/geometry.py",
+      "tools/tilekit/ramps.py"
+    ],
+    "tools/tilekit/ramp_catalog.py": [
+      "tools/tilekit/inventory.py",
+      "tools/tilekit/ramps.py"
+    ],
+    "tools/tilekit/ramp_check.py": [
+      "tools/armorkit/__init__.py",
+      "tools/armorkit/client.py",
+      "tools/armorkit/client_fixture.py",
+      "tools/tilekit/inventory.py",
+      "tools/tilekit/review.py",
+      "tools/tilekit/walk.py"
+    ],
+    "tools/tilekit/ramps.py": [
+      "tools/envkit/__init__.py",
+      "tools/envkit/tile.py",
+      "tools/tilekit/compiled.py",
+      "tools/tilekit/geometry.py",
+      "tools/tilekit/inventory.py",
+      "tools/tilekit/joins.py",
+      "tools/tilekit/pictures.py"
+    ],
     "tools/tilekit/redraw.py": [
       "tools/envkit/__init__.py",
       "tools/envkit/reference.py",
@@ -6618,7 +6681,9 @@
       "tools/tilekit/__init__.py",
       "tools/tilekit/inventory.py",
       "tools/tilekit/joins.py",
-      "tools/tilekit/merge.py"
+      "tools/tilekit/merge.py",
+      "tools/tilekit/raises.py",
+      "tools/tilekit/ramps.py"
     ],
     "tools/tilekit/test_merge_interior.py": [
       "tools/tilekit/__init__.py",
@@ -6644,6 +6709,23 @@
     "tools/tilekit/test_perf.py": [
       "tools/tilekit/__init__.py",
       "tools/tilekit/perf.py"
+    ],
+    "tools/tilekit/test_raises.py": [
+      "tools/tilekit/__init__.py",
+      "tools/tilekit/geometry.py",
+      "tools/tilekit/raises.py",
+      "tools/tilekit/walk.py"
+    ],
+    "tools/tilekit/test_ramps.py": [
+      "sources/compiled.json",
+      "tools/tilekit/__init__.py",
+      "tools/tilekit/geometry.py",
+      "tools/tilekit/heights.py",
+      "tools/tilekit/joins.py",
+      "tools/tilekit/ramp_catalog.py",
+      "tools/tilekit/ramp_check.py",
+      "tools/tilekit/ramps.py",
+      "tools/tilekit/walk.py"
     ],
     "tools/tilekit/test_redraw.py": [
       "tools/tilekit/material.py",
@@ -7301,6 +7383,7 @@
       "srn_t_udp2"
     ],
     "tools/tilekit/test_motion.py": [
+      "srn_envprop",
       "srn_placeable"
     ],
     "tools/tilekit/test_names.py": [
@@ -7309,6 +7392,18 @@
       "srn_t_fcx01",
       "srn_t_udp1",
       "srn_tlk"
+    ],
+    "tools/tilekit/test_raises.py": [
+      "srn_t_common",
+      "srn_t_dgt04",
+      "srn_t_srx01"
+    ],
+    "tools/tilekit/test_ramps.py": [
+      "srn_t_common",
+      "srn_t_dgt04",
+      "srn_t_fcx01",
+      "srn_t_srx01",
+      "srn_t_udp1"
     ],
     "tools/tilekit/test_redraw.py": [
       "srn_t_common"
@@ -7396,11 +7491,13 @@
     "tools/armorkit/test_texture.py",
     "tools/armorkit/test_toolchain.py",
     "tools/armorkit/test_view.py",
+    "tools/envkit/test_bar.py",
     "tools/envkit/test_built.py",
     "tools/envkit/test_cache.py",
     "tools/envkit/test_catalog.py",
     "tools/envkit/test_checks.py",
     "tools/envkit/test_convert.py",
+    "tools/envkit/test_fittings.py",
     "tools/envkit/test_glow.py",
     "tools/envkit/test_library.py",
     "tools/envkit/test_local.py",
@@ -7739,6 +7836,8 @@
     "tools/tilekit/test_names.py",
     "tools/tilekit/test_openings.py",
     "tools/tilekit/test_perf.py",
+    "tools/tilekit/test_raises.py",
+    "tools/tilekit/test_ramps.py",
     "tools/tilekit/test_redraw.py",
     "tools/tilekit/test_remesh.py",
     "tools/tilekit/test_repair.py",

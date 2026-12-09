@@ -2,7 +2,7 @@
  "id": "a02",
  "category": "Magical",
  "name": "Ritual Lodge",
- "note": "Floorplan A02: a ring of candles and rune stones on a great rug before an altar hung with banners, motes rising over the circle, fire urns either side, kneeling figures, urns, herbs and bones hung from the ceiling, and the lodge's books along the walls.",
+ "note": "Floorplan A02: a ring of candles round a ritual circle inlaid in the floor before an altar hung with banners, motes rising over the circle, fire urns either side, kneeling figures, urns, herbs and bones hung from the ceiling, and the lodge's books along the walls.",
  "shell": {
   "set": "udp2",
   "box": {
@@ -220,14 +220,13 @@
   }
  ],
  "props": [
-  {"piece": "jvb_carpt01", "at": [5.0, 5.4, 0.0], "turn": 90, "obstacle": false, "scale": 0.9},
+  {"piece": "ek_tm_circle", "at": [5.0, 5.4, 0.0], "turn": 0, "obstacle": false},
   {"piece": "m3_cnd01", "at": [6.7, 5.4, 0.0], "turn": 0, "scale": 0.6},
   {"piece": "m3_cnd01", "at": [5.85, 6.61, 0.0], "turn": 0, "scale": 0.6},
   {"piece": "m3_cnd01", "at": [4.15, 6.61, 0.0], "turn": 0, "scale": 0.6},
   {"piece": "m3_cnd01", "at": [3.3, 5.4, 0.0], "turn": 0, "scale": 0.6},
   {"piece": "m3_cnd01", "at": [4.15, 4.19, 0.0], "turn": 0, "scale": 0.6},
   {"piece": "m3_cnd01", "at": [5.85, 4.19, 0.0], "turn": 0, "scale": 0.6},
-  {"piece": "lpat_wic_rstones", "at": [4.999, 5.243, 0.0], "turn": 0, "obstacle": false},
   {"piece": "p_x4x4altar01", "at": [5.0, 9.077, 0.0], "faces": "s"},
   {"piece": "m3_cnd01", "at": [4.0, 9.075, 1.13], "turn": 0, "scale": 0.6},
   {"piece": "m3_cnd01", "at": [6.0, 9.075, 1.13], "turn": 0, "scale": 0.6},

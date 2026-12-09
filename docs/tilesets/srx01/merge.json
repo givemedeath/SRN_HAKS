@@ -30,6 +30,11 @@
   ],
   "joinTiles": "docs/tilesets/srx01/joins.json",
   "numbers": "docs/tilesets/srx01/numbers.json",
+  "ramps": "docs/tilesets/srx01/ramps.json",
+  "transition": 1,
+  "raises": "docs/tilesets/srx01/raises.json",
+  "heightScale": 3,
+  "heightNote": "Transition 1 (2026-12-07): a 1 m step, so a ramp tile rises 1 m over 10 m (10%). The Toolset raises ground at most three steps, so a raise is 3 m: the source sets' corner, rule and edge heights are multiplied by heightScale 3, and their raised tiles are rebuilt 3 m high (raises.json); the retired ones keep 15. Saved srx01 areas are migrated with tilekit heights (Tile_Height x 3): docs/tilesets/srx01/height-migration.md.",
   "doors": {"117": 266, "260": 267, "261": 268},
   "doorsNote": "doortypes.2da rows keyed to DGT04 and FCX01, copied to rows keyed SRX01: the Toolset lists a door's types by its area's tileset (2026-11-21: Door Properties failed on a gate laid in srx01).",
   "raised": [

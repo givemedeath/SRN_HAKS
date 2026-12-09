@@ -28,9 +28,8 @@ Read the current authoritative checkpoints and their exact bindings before actin
 especially:
 
 - `docs/items/ingram-smartgun-x-checkpoint.md`
-- `docs/items/sr4-generation-preparation-checkpoint.md`
-- `docs/items/sr4-reference-images-checkpoint.md`
-- `docs/items/approved-weapons.md`
+- `docs/items/sr4-catalog/README.md` (the earlier `sr4-generation-preparation-checkpoint.md` and `sr4-reference-images-checkpoint.md` files were not committed to this repository)
+- `docs/items/approved-weapons.md` and `docs/items/approved-weapons-release.md`
 
 Reconcile the existing Ingram operation before dispatching anything. Resume its
 retained work rather than restarting it or duplicating submissions.

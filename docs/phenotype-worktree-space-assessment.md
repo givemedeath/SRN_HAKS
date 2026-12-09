@@ -101,14 +101,15 @@ Other generated `.tga`, `.plt`, `.mdl` and `.glb` files remain retain/archive-fi
 This pass does not establish which individual copies those pipelines can safely
 lose. Ignored/untracked status alone does not make an asset disposable.
 
-## Repeat the assessment
+## Repeat the assessment (historical command)
 
-Use a fresh output directory and the bundled workspace Python. This tool reads
-and hashes; it has no deletion operation.
+> **Note:** The historical assessment script `tools/phenotypes/assess_worktree_space.py` is no longer present in `tools/phenotypes/` (its frozen executed copy was recorded alongside the 2026-10-03 assessment output in the retired worktree). The invocation below is preserved as historical provenance only.
+
+This tool read and hashed files with no deletion operation:
 
 ```powershell
-$taskPython = 'C:/Users/benco/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/python.exe'
-& $taskPython tools/phenotypes/assess_worktree_space.py --root D:/srwt/codex/f0b3/SRN_HAKS --output output/phenotypes/worktree-space-assessment-next --duplicate-extension .hak
+$taskPython = '<bundled workspace Python executable>'
+& $taskPython tools/phenotypes/assess_worktree_space.py --root <worktree-root> --output output/phenotypes/worktree-space-assessment-next --duplicate-extension .hak
 ```
 
 Before any future recursive purge, verify each absolute target remains in this

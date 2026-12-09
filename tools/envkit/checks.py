@@ -56,7 +56,20 @@ def stage(built, model, resources):
     for path in (built / 'source').iterdir():
         if path.suffix in MAPS:
             shutil.copyfile(path, resources / path.name)
+    _named(resources, model, lambda stem: built.parent.glob(f'*/source/{stem}.dds'))
     return json.loads((built / 'report.json').read_text(encoding='utf-8'))['size']
+
+
+def _named(resources, model, find):
+    """Copy into a fixture's resources the pictures a model's materials name that are another model's (a game set's
+    `skin`): `find(stem)` gives the files of that name. Without them the model is drawn in its 16-pixel stand-in."""
+    for material in sorted(Path(resources).glob(model + '*.mtr')):
+        for stem in re.findall(r'(?im)^\s*texture\d\s+(\S+)', material.read_text(encoding='cp1252')):
+            if stem.lower() != 'null' and not (Path(resources) / f'{stem}.dds').is_file():
+                found = sorted(find(stem))
+                require(found, f'{material.name} names {stem}, and no picture of that name was found: a model that shows another\'s pictures (skin) '
+                        'is checked from a folder or a pack that holds the other too')
+                shutil.copyfile(found[0], Path(resources) / found[0].name)
 
 
 def from_pack(pack, model, resources):
@@ -66,11 +79,13 @@ def from_pack(pack, model, resources):
     Path(resources).mkdir(parents=True, exist_ok=True)
     for path in found:
         shutil.copyfile(path, Path(resources) / path.name)
+    _named(resources, model, lambda stem: Path(pack).glob(stem + '.dds'))
 
 
 def row_of_props(models, sizes, wanted, *, x=12.0, y=40.0):
     """(props, shots, people) for props stood in a row along x: each seen from the front, the back and the side, from
-    far enough to hold it, with a figure at its front corner and one behind it. sizes: {model: [x, y, z] metres}."""
+    far enough to hold it, with a figure at its front corner and one behind it, and one in the middle of a prop laid
+    underfoot. sizes: {model: [x, y, z] metres}."""
     props, shots, people = [], [], []
     for model in wanted:
         require(model in models, 'No such model in the game set: ' + model)
@@ -81,6 +96,8 @@ def row_of_props(models, sizes, wanted, *, x=12.0, y=40.0):
                   {'label': model + '-back', 'stand': [x, y + size[1] / 2 + 1.2], 'facing': 270, 'pitch': 76, **view},
                   {'label': model + '-side', 'stand': [x + size[0] / 2 + 1.2, y], 'facing': 180, 'pitch': 70, **view}]
         people += [{'position': [x + size[0] / 2 + 0.8, y - size[1] / 2 - 0.3], 'facing': 270.0}, {'position': [x - 0.5, y + size[1] / 2 + 1.0], 'facing': 270.0}]
+        if models[model].get('underfoot'):  # what is walked across does not raise the ground: a figure on it shows how deep its feet stand in it
+            people.append({'position': [x, y], 'facing': 270.0})
         x += size[0] / 2 + GAP
     require(x - GAP <= 78.0, 'These props do not fit one row of the check area: look at fewer at a time')
     return props, shots, people

@@ -509,6 +509,7 @@
   "ek_sb_hatch": {
    "source": "meshy/models/sb-tunnel-hatch-a1",
    "height": 0.25,
+   "underfoot": true,
    "colour": 1024,
    "placeable": {
     "label": "Shiawase Barrens, Tunnel Hatch",
@@ -522,7 +523,7 @@
    "colour": 2048,
    "placeable": {
     "label": "Shiawase Barrens, Cable Drum",
-    "sound": 27,
+    "sound": 18,
     "category": 216
    }
   },
@@ -549,6 +550,7 @@
   "ek_sb_trench": {
    "source": "meshy/models/sb-trench-cover-a1",
    "height": 0.12,
+   "underfoot": true,
    "colour": 1024,
    "placeable": {
     "label": "Shiawase Barrens, Cable Trench Cover",

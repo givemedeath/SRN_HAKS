@@ -7,8 +7,10 @@ This establishes a startup gate, not visual approval of heads or tile geometry.
 
 The investigation preserved the failed fixtures and ran sequential client tests
 with fixed module resources, HAK payloads and order, area layout, and launch
-method. Each client observation lasted 24 seconds; the full-gallery test lasted
-30 seconds. Success required both a live process and evidence of starting-area
+method. Each controlled client observation lasted 24 seconds; the full-gallery
+test lasted 30 seconds (recorded in `test-modules/srn_gallery/startup-validation.json`
+under the 20-second survival gate, `"survived20Seconds": true`). Success required
+both a live process and evidence of starting-area
 placeable loading. Surviving at a missing-HAK error screen did not count.
 
 | Controlled comparison | Result |
@@ -34,8 +36,10 @@ and source models remain byte-identical. Imported production SET files are still
 LF in the repository; these sheet tests do not establish that their unmodified
 production metadata loads safely in a consumer module.
 
-**Update 2026-11-04:** all 18 production tileset SET files are now stored as CRLF
-blobs, per SR_NWN decision D414. A server boot on SR_NWN's pinned stack crashed in
+**Update 2026-11-04:** all 18 production tileset SET files present at that time
+were converted to CRLF blobs, per SR_NWN decision D414 (the repository now holds
+21 production tileset SET files across `srn_t_*/*.set`, all stored as CRLF). A
+server boot on SR_NWN's pinned stack crashed in
 `CResSET::CreateSectionTable`, and the same module loaded server-side after four
 SET files changed from LF to CRLF. That spike did not isolate which of the four
 caused the crash, and it does not establish client, rendering or door behavior.
@@ -62,4 +66,7 @@ clothing items. This does not approve clothing fit on the derived bodies.
 The configured bay starts at (104, 28), uses six-unit column spacing and twelve-unit
 row spacing, and lies beyond the object grid's maximum anchor x=74. The
 **Male race rows** control and `.gallery pilots` jump to (114, 16).
-`.gallery home` returns to the ordinary spawn. Layout is editable in `gallery.json`.
+`.gallery home` returns to the ordinary spawn. Layout was editable in a local
+ignored `gallery.json` configuration (not committed to the repository;
+`test-modules/srn_gallery/` tracks only `startup-validation.json` and
+`validation.json`).

@@ -1,8 +1,11 @@
 # Armorkit plan
 
 Written 2026-11-09; every decision raised with the draft was settled by the user the same day. The published
-Armorkit outputs now include the Facility Security outfit 6020 (2026-11-15) and its duty belt 6020 and logo
-brassard 1000 (2026-11-17); outfit recipes and the civilian baseline remain planned rather than published.
+Armorkit outputs in `docs/armorkit/parts-registry.json` and `docs/armorkit/parts-handoff.json` now include
+Facility Security `6020` (2026-11-15), duty belt `6020` and logo brassard `1000` (2026-11-17), Street Casual
+`3010` (chest, pelvis, bicep, thigh, shin, foot, belt `3010`, and robe jacket `3010` in `srn_robe/`), badge
+lanyard `neck 2000`, and chest prints (`srn_print`, `srn_prints`, `srn_vsprint` on chests `3010` and `6020`);
+further civilian/workwear/corporate sets and SR_NWN outfit recipes remain planned.
 This records the user's decisions from the planning session, what was proven in the client, and the work in
 order. Evidence for every "proven" statement is in
 [spikes.md](spikes.md). Revisions are appended as dated sections; this text stays as approved.
@@ -170,8 +173,10 @@ matching rings, each part end is built to overlap:
 * The chest is always authored as a separate male and female cut. Each set's brief says which other slots also
   get their own female cut; the rest are one design fitted to both. Every separate cut is its own generated
   model with its own references and submission count.
-* The other 18 bodies (Large Human and both builds of Dwarf, Elf, Orc, Troll) come from `cleanmodels variants`,
-  learning its fit from our own `srn_body` and `srn_armor` haks.
+* The other 18 bodies (Large Human and both builds of Dwarf, Elf, Orc, Troll) were originally planned via
+  `cleanmodels variants`, learning its fit from our own `srn_body` and `srn_armor` haks. *(Superseded in
+  implementation: `tools/armorkit/bodies.py` and `tools/armorkit/refit.py` carry parts to the other 18 bodies via
+  `refit` + `bake` against the 20-body seam contract rather than `cleanmodels variants --shape`.)*
 * Hard-surface plates distort under strong non-uniform scaling (Dwarf, Troll). Heavy kits are deferred until a
   per-race plate fit is designed.
 * Every number exists on all 20 bodies, so recipes never depend on the wearer. A cut designed for one gender
@@ -582,6 +587,8 @@ in the Phase 0 revision.
   on a Large female body is the case for a fit that follows the body surface, which is not built.
 * Phase 1 builds the probe and the factors into armorkit and checks what this proof did not cover: slots
   other than the chest, and Large male bodies, four of which showed the same inward error without factors.
+  *(Superseded in implementation on 2026-11-14: `tools/armorkit/bodies.py` and `tools/armorkit/refit.py` carry
+  parts to the other 18 bodies via `refit` + `bake` rather than `cleanmodels variants --shape`.)*
 * Headgear is not part of this decision. It is still to be fitted per race from the head envelopes, as the
   Phase 0 revision says, and that is not yet proven.
 * Seen on the way, outside armorkit: the published race clothing in `srn_armor` under-fits Large female bodies
@@ -737,7 +744,8 @@ outfit. The user decided that future outfits are generated without shoulder pads
 made as its own item: one closed pad, mirrored for the other side, fitted onto the body's shoulder and worn
 whole on the shoulder slot, so that any pad can go with any outfit.
 
-The outfit's construction rules are at version 2 (`tools/armorkit/brief.py`, `CONSTRUCTIONS`): rule 3 now
+The outfit's construction rules are at version 2 (`tools/armorkit/brief.py`, `CONSTRUCTIONS` — since updated to
+version 3, `NAMED_ONLY`): rule 3 now
 says nothing is worn on the shoulders, no new reference folder is sealed with version 1, and a brief of
 version 2 lists no `pads`. Still to build: the pad needs its own brief and a fitting step that places and scales it on the shoulder bone, with its
 clearance over the upper arm checked with the arms up and forward (`python -m tools.armorkit render`) before
@@ -774,8 +782,9 @@ geometry; the client is still the evidence for how an end looks.
 Step 12 has its command (`tools/armorkit/publish.py`). It copies bakes written at their registry number into
 `srn_parts`, merges the parts tables into `srn_2da`, draws inventory icons, writes the registry and the SR_NWN
 handoff with each outfit's hashes, and runs the publication gates, each failing with the model and the reason.
-`tools/Test-Repository.ps1` checks a published registry against the pack and the tables. Nothing is published:
-there is no `srn_parts` folder and no change to `srn_2da`.
+`tools/Test-Repository.ps1` checks a published registry against the pack and the tables. *(At the time of this
+2026-11-14 dry run nothing was published yet; `srn_parts/`, `srn_robe/`, and `srn_2da/parts_*.2da` are now
+published.)*
 
 Dry run on Facility Security as number 6020, Human male and female, into a scratch root, built and worn in the
 client from the built packs:
@@ -867,7 +876,8 @@ Nothing here is published; the other 18 bodies, the registry entries and the pac
   (`accessory.BUDGET`), twice the 2,000 of the part rules. A whole worn outfit's 40,000 is unchanged.
 * **Numbers (user decision).** The duty belt takes its outfit's number, 6020, on the belt slot. The brassard is
   shoulder 1000 and the respirator neck 1000, the first of the standalone numbers.
-* **A brief for an accessory.** `accessory` names the slot (`belt`, `shoulder`, `neck`) in place of a
+* **A brief for an accessory.** `accessory` names the slot (`belt`, `shoulder`, `neck` — since extended to
+  `('belt', 'shoulder', 'neck', 'robe')` in `tools/armorkit/brief.py:ACCESSORIES`) in place of a
   construction; a material may name its colour `channel` (1 or 2 of its kind), and no two materials of one kind
   share one. An object with depth to the side (a holster) is drawn in three-quarter view: a straight front view
   generated the holster as a flat slab.
@@ -925,3 +935,14 @@ Nothing here is published; the other 18 bodies, the registry entries and the pac
 
 Not checked: motion beyond the six poses, a logo value across a save or in multiplayer, Dwarf and Elf heads,
 Large bodies, publication gates, item icons.
+
+## Current CLI and module additions (as of 2026-12-06)
+
+Beyond the subcommands cited in the earlier revisions above, `tools/armorkit/__main__.py` now implements:
+
+* `split` (re-run split from a captured bake), `bodies` (carry and bake across the 20 bodies via `refit` + `bake`),
+  `wear` (client review of published outfits across bodies), and `fixture` (generic client fixture runner).
+* `robe` (`build` / `review`) and `coat-overlays` (skinned coat overlays for `srn_body` / `srn_robe`).
+* `lanyard` (torso-bound neck `2000` badge lanyard).
+* `chest-print` (add/recentre chest print badges on published chests, backed by `tools/armorkit/recentre.py` and
+  `tools/armorkit/shell.py`) and `prints` (republish the shared chest print strip/material/shader and updated chests).

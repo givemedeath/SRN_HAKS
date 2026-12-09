@@ -29,7 +29,7 @@ graph TD
 | **Gate 1** | Rig | Max skeleton node deviation & weapon locators | `derive_rig.py` | `rig-receipt.json` | $\max \Delta \le 0.000000\text{ m}$ |
 | **Gate 2** | Shaping | Element Jacobians, volume change, connector drift | `localized_refine.py` | `refinement-proof.json` | $\min J > 0$, drift $= 0.000\text{ mm}$ |
 | **Gate 2b**| Connectors | Axial overlap & radial gap across 13 joint pairs | `audit_derived_connectors.py` | `connector-audit.json` | $\Delta z_{\text{axial}} > 0\text{ mm}$ (0 tears) |
-| **Gate 3** | Equipment | 440 stock armor models & attachment frames | `derived_equipment.py` | `equipment-receipt.json` | 100% locator match |
+| **Gate 3** | Equipment | 440 stock armor models, locator frames, armor geometry & client fit | `derived_equipment.py` | `equipment-receipt.json` | Prerequisites + armor geometry & client fit |
 | **Gate 4** | Compilation | NWN binary trimesh decode & MikkTSpace tangents | `audit_derived_dwarf_native.py`| `native-shading-audit.json` | 100% unit tangents & normals |
 | **Gate 5** | Packaging | Standalone HAK & comparison fixture staging | `build_test_module.py` | `manifest.json` | Clean ERF hashes |
 | **Gate 6** | Client | Override cleanliness, binary hash, runtime log | `preflight_derived_dwarf_client.py` | `client-preflight-receipt.json` | 0 overrides, matching binary |
@@ -113,7 +113,7 @@ python tools/phenotypes/localized_refine.py --target <target-slug>
 #### Pass Criteria
 - Recorded in `refinement-proof.json`:
   - `minJacobian > 0.0` (Troll: $0.5066$, Dwarf: $0.6277$).
-  - `maxOutsideDisplacement < 1e-12 m` (exactly $0.000000\text{ m}$).
+  - `zeroOutsideSupportProof == true` (zero displacement outside support radius, $< 10^{-12}\text{ m}$; `maxDisplacementMeters` records the bounded peak displacement inside support).
   - Volume change within $\pm 0.9\%$.
 
 ---
@@ -148,7 +148,7 @@ python tools/phenotypes/audit_derived_connectors.py
 ```
 #### Pass Criteria
 - Recorded in `connector-audit.json`:
-  - 13/13 connector interfaces have `has3dOverlap == true`.
+  - 13/13 connector interfaces have `has3DOverlap == true`.
   - Axial overlap $\Delta z_{\text{axial}} \ge +0.7\text{ mm}$ (no gaps, no negative clearance).
   - Overall status: `"allConnectorsPassed": true`.
 
@@ -166,10 +166,10 @@ Measures compatibility across the full matrix of stock armor and equipment parts
 python tools/phenotypes/derived_equipment.py --race <race> --gender <gender>
 ```
 #### Pass Criteria
-- Recorded in `equipment-receipt.json`:
-  - 0 missing locator dummies.
-  - Attachment coordinate offsets match stock engine expectations ($0.000\text{ mm}$ tolerance).
-  - Weapon seating matches stock hand orientation.
+- Prerequisite checks recorded in `equipment-receipt.json` (automated by `derived_equipment.py`):
+  - `"prerequisiteChecksPassed": true`: 0 missing stock models or attachment frames, hand weapon locators (`rhand`/`lhand`) valid, and derived body overlap preserved (`"derivedBodyOverlapStatus": "verified-positive"`).
+  - Because `derived_equipment.py` audits prerequisites only, it intentionally emits `"stockArmorGeometryVerified": false`, `"status": "requires-stock-armor-interface-and-client-review"`, and `"complete": false`.
+- Full Gate 3 acceptance additionally requires separate stock armor geometry interface verification and equipped-client visual fit review (see Sections 4 and 5).
 
 ---
 
@@ -209,7 +209,7 @@ Verifies that distribution HAKs and test comparison fixtures are assembled clean
 
 #### Verification Tool & Command
 ```powershell
-python tools/phenotypes/build_test_module.py --slugs <race_slug>,<stock_slug> --torso-inspection-sequence --staging <stage-dir> --game-root "<game-dir>" --client "<path-to-nwmain.exe>"
+python tools/phenotypes/build_test_module.py --slugs <race_slug>,<stock_slug> --torso-inspection-sequence --output <output-dir> --game-root "<game-dir>"
 ```
 #### Pass Criteria
 - Built files exist and match SHA256 in manifest:
@@ -235,7 +235,7 @@ Measures the client test environment prior to and during live client execution t
    - Running stride loop (`run`).
    - Deep crouch / knocked down (`gutokdf`).
 3. Extract timestamped engine log entries:
-   - Confirm `PHENOTYPE_TEST_STARTED` and `PHENOTYPE_TEST_COMPLETED` markers.
+   - Confirm `PHENOTYPE_CAMERA_SET`, `PHENOTYPE_EQUIPMENT_WORN`, `PHENOTYPE_TORSO_PHASE`, and `PHENOTYPE_TORSO_SEQUENCE_COMPLETE` markers.
    - Confirm 0 engine model-loading errors.
 
 #### Verification Tools & Commands
@@ -248,8 +248,8 @@ python tools/phenotypes/run_derived_dwarf_client_test.py
 ```
 #### Pass Criteria
 - Recorded in `client-preflight-receipt.json`:
-  - `"overrideFileCount": 0`.
-  - `"status": "READY_FOR_USER_CONFIRMATION"`.
+  - `"overrideEmpty": true`.
+  - `"preflightAuthorization": "READY_FOR_USER_CONFIRMATION"`.
 - Engine test log records clean execution without crash or missing resource errors.
 
 ---

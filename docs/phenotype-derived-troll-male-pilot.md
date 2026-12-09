@@ -1,5 +1,13 @@
 # Derived Troll Male (Fit) Pilot Validation Report
 
+> **Historical record (superseded in production):** This 2026-10-05 pilot
+> report (and legacy `tools/phenotypes/configurations/derived/target-matrix.json`)
+> recorded Troll Male Fit (`pmg0`) as `pending-equipment-validation` under the
+> legacy `tools/phenotypes` Wendland RBF pipeline. Production Troll bodies
+> (`pmg0`, `pmg2`, `pfg0`, `pfg2`) now ship in `srn_body/` and `srn_body_tex/`
+> via `tools/phenomorpher` (contract `1.7.0`, currently `1.11.0`; see
+> [race-necks-c8.md](phenomorpher/race-necks-c8.md)).
+
 **Document Version:** 1.1
 **Date:** 2026-10-05  
 **Target:** Troll Male Fit (`pmg0`, Appearance row 2, RacialType row 2, Gnome replacement slot)  
@@ -14,7 +22,7 @@ This report retains historical Troll derivation measurements and checkpoints. It
 
 ### Core Achievements
 1. **Rig Retargeting & Stature (Gates 0 & 1 - Approved):** Calibrated working height $1.9339\text{ m}$ scaled to runtime stature $2.7627\text{ m}$ via standard engine appearance scaling ($S_{\text{runtime}} = 10/7 \approx 1.4285714$). 56-node skeleton retargeting achieved exact $\max \Delta p = 0.000000\text{ m}$ deviation, preserving broad $0.5399\text{ m}$ shoulder span and exact stock weapon dummy locators (`rhand`, `lhand`).
-2. **Localized Shaping (Gate 2 - Approved):** Wendland $C^2$ localized radial basis function (RBF) deformation successfully sculpted massive troll anatomyâ€”including forward pectorals ($+25\text{ mm}$), heavy trapezius slope ($+22\text{ mm}$), deltoid lateral flare ($\pm 15\text{ mm}$), collar-like neck rim ($+18\text{ mm}$), $150\%$ enlarged hands, and $120\%$ feetâ€”while maintaining strictly positive Jacobians ($\min J = 0.5066 > 0$), volume conservation within $\pm 0.9\%$, and zero displacement at connector boundaries ($< 10^{-12}\text{ m}$).
+2. **Localized Shaping (Gate 2 - Approved):** Wendland $C^2$ localized radial basis function (RBF) deformation successfully sculpted massive troll anatomy—including forward pectorals ($+25\text{ mm}$), heavy trapezius slope ($+22\text{ mm}$), deltoid lateral flare ($\pm 15\text{ mm}$), collar-like neck rim ($+18\text{ mm}$), $150\%$ enlarged hands, and $120\%$ feet—while maintaining strictly positive Jacobians ($\min J = 0.5066 > 0$), volume conservation within $\pm 0.9\%$, and zero displacement at connector boundaries ($< 10^{-12}\text{ m}$).
 3. **Joint Interface Overlap (Gate 2b - Passed):** All 13 primary joint interfaces certified with positive axial overlap ($+0.7\text{ mm}$ to $+15.2\text{ mm}$), completely resolving the severe joint fluting and donor cap tearing observed in the purpose-built method.
 4. **Equipment Compatibility (Gate 3 - Pending):** The 440 model count is an inventory. Locator checks are prerequisite evidence; stock armor geometry and visible equipped fit remain unverified.
 5. **Native NWN Binary Compilation (Gate 4 - Passed):** 14/14 trimesh models compiled cleanly using `nwmain.exe` in isolated staging, verifying 100% normalized MikkTSpace tangent spaces ($|T|=1.0$) and normals ($|N|=1.0$) with multi-node pelvis and shared human normal/roughness map linkage (`pmh0_*n`, `pmh0_*r`), saving ~340 MiB distribution footprint.
@@ -29,7 +37,7 @@ All verification gates comply with the formal engineering protocols and mathemat
 
 | Gate | Phase | Measurement Scope | Output Receipt | Measured Value | Strict Threshold | Status |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| **Gate 0** | Contract | Target stature & scale factor | `tools/phenotypes/target-matrix.json` | $1.9339\text{ m}$ work / $2.7627\text{ m}$ runtime | Contract match | **Passed** |
+| **Gate 0** | Contract | Target stature & scale factor | `tools/phenotypes/configurations/derived/target-matrix.json` | $1.9339\text{ m}$ work / $2.7627\text{ m}$ runtime | Contract match | **Passed** |
 | **Gate 1** | Rig (CP1) | 56-node skeleton deviation | `output/phenotypes/derived-v1/rigs/troll-male/rig-receipt.json` | $\max \Delta = 0.000000\text{ m}$, locators exact | $\le 0.000000\text{ m}$ | **Approved** |
 | **Gate 2** | Shaping (CP2) | Jacobians & volume delta | `output/phenotypes/derived-v1/parts/troll-male/ascii/refinement-proof.json` | $\min J = 0.5066$, $\Delta V = \pm 0.9\%$ | $J > 0$, $\Delta V \le \pm 1\%$ | **Approved** |
 | **Gate 2b**| Connectors | Axial overlap across 13 joints | `output/phenotypes/derived-v1/parts/troll-male/ascii/connector-audit.json` | $+0.7\text{ mm}$ to $+15.2\text{ mm}$ (13/13) | $\Delta z > 0\text{ mm}$ (0 tears) | **Passed** |
@@ -79,7 +87,7 @@ All verification gates comply with the formal engineering protocols and mathemat
   - `shinl`/`shinr` $\leftrightarrow$ `footl`/`footr` (ankles): axial overlap $+0.7\text{ mm}$, $has3DOverlap = true$.
 - **Result:** 13/13 joints verified with positive axial overlap ($has3DOverlap = true$, 0 tearing, 0 dark banding). Receipt: `output/phenotypes/derived-v1/parts/troll-male/ascii/connector-audit.json`.
 
-### 3.4 Gate 3: Equipment Compatibility â€” Pending
+### 3.4 Gate 3: Equipment Compatibility — Pending
 - The 440 stock `pmg0` model filenames establish presence, not compatible armor surfaces.
 - Target rig locators and derived-body connectors are prerequisite checks only.
 - `equipment-receipt.json` records `complete: false` and unmeasured stock armor interfaces.
@@ -122,18 +130,18 @@ Evaluated via `build_silhouette_comparison_sheet.py` and `calculate_silhouette_d
   - **Stance Width Ratio:** **$85.40\%$** -> **PASS (Gate $80\% - 95\%$)**.
   - **Convergence Gain over Stock:** **$+7.28\%$** closer to canonical target than stock human master.
   - Posterior Upper Back V-Taper: **$87.41\%$ DICE match**.
-- **Presentation Sheets Generated:**
-  - Front View Runtime Stature: [troll_silhouette_3way_comparison_front.png](file:///C:/Users/benco/.gemini/antigravity-ide/brain/4adb5468-4771-4ffc-93ea-eda7b809f211/troll_silhouette_3way_comparison_front.png) ($2700 \times 1600$).
-  - Proportional 1:1 Head Height: [troll_silhouette_proportional_comparison.png](file:///C:/Users/benco/.gemini/antigravity-ide/brain/4adb5468-4771-4ffc-93ea-eda7b809f211/troll_silhouette_proportional_comparison.png) ($2700 \times 1600$).
-  - Profile / Side View: [troll_silhouette_3way_comparison_side.png](file:///C:/Users/benco/.gemini/antigravity-ide/brain/4adb5468-4771-4ffc-93ea-eda7b809f211/troll_silhouette_3way_comparison_side.png) ($2700 \times 1600$).
-  - Posterior / Rear View: [troll_silhouette_3way_comparison_rear.png](file:///C:/Users/benco/.gemini/antigravity-ide/brain/4adb5468-4771-4ffc-93ea-eda7b809f211/troll_silhouette_3way_comparison_rear.png) ($2700 \times 1600$).
-  - Master 2x2 Turnaround Board: [troll_silhouette_master_turnaround.png](file:///C:/Users/benco/.gemini/antigravity-ide/brain/4adb5468-4771-4ffc-93ea-eda7b809f211/troll_silhouette_master_turnaround.png) ($3840 \times 2434$).
-  - Master Racial Lineup: [all_races_silhouette_comparison.png](file:///C:/Users/benco/.gemini/antigravity-ide/brain/4adb5468-4771-4ffc-93ea-eda7b809f211/all_races_silhouette_comparison.png) ($3840 \times 1600$).
+- **Presentation Sheets Generated** (historical review artifacts, not tracked in git):
+  - Front View Runtime Stature: `troll_silhouette_3way_comparison_front.png` ($2700 \times 1600$).
+  - Proportional 1:1 Head Height: `troll_silhouette_proportional_comparison.png` ($2700 \times 1600$).
+  - Profile / Side View: `troll_silhouette_3way_comparison_side.png` ($2700 \times 1600$).
+  - Posterior / Rear View: `troll_silhouette_3way_comparison_rear.png` ($2700 \times 1600$).
+  - Master 2x2 Turnaround Board: `troll_silhouette_master_turnaround.png` ($3840 \times 2434$).
+  - Master Racial Lineup: `all_races_silhouette_comparison.png` ($3840 \times 1600$).
 - Receipt: `output/phenotypes/silhouette_metrics.json`.
 
 ---
 
-## 4. Production Acceptance â€” Pending
+## 4. Production Acceptance — Pending (Legacy Derived Pipeline)
 
 The Troll Male (`pmg0`) is not production-accepted. Existing rig, shaping, native,
 silhouette and bare-client records remain historical checkpoints. The target and

@@ -488,8 +488,10 @@ def _find(repo, name, suffix):
 
 
 def _picture(repo, name):
-    """A tile's area-map picture: its TGA, or the DDS of a tile that has no other."""
-    found = [path for suffix in ('.tga', '.dds') for path in sorted(Path(repo).glob(f'srn_t_*/{name}{suffix}'))]
+    """A tile's area-map picture: its TGA, or the DDS of a tile that has no other. A set may spell the name in another
+    case than the file (MI_udp1_a05_01 for mi_udp1_a05_01.tga): the game does not mind, and a case-sensitive file system
+    is asked for both."""
+    found = [path for suffix in ('.tga', '.dds') for spelt in dict.fromkeys((name, name.lower())) for path in sorted(Path(repo).glob(f'srn_t_*/{spelt}{suffix}'))]
     require(found, f'No tile pack holds the picture {name}')
     return found[0]
 

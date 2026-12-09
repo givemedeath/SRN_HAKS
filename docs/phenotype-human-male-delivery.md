@@ -1,5 +1,7 @@
 # Completed muscular Human male
 
+> **Superseded:** Both the Human male v1 (`docs/phenotypes/human-male-assets.json`, 72 resources) and v2 (`docs/phenotypes/human-male-v2-assets.json`, 70 resources, PR #42) releases recorded below have been superseded in `srn_body` by the PhenoMorpher game-ready body contract ([`docs/phenomorpher/game-ready-assets.json`](phenomorpher/game-ready-assets.json), currently `1.11.0`). See [`docs/phenotypes/human-assets-superseded.md`](phenotypes/human-assets-superseded.md). This document is preserved as historical delivery evidence.
+
 Updated 2026-10-03. All fourteen purpose-built body parts are selected, native
 compiled and tested together in NWN:EE. The gripping hands are finished under
 the user's practical quality scope. The package is ready for user review.

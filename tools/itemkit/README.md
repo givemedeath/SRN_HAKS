@@ -4,7 +4,11 @@
 The `tools/itemkit` package provides single-image 3D generation, geometric fitting, UV atlasing, texture baking, shadow proxy generation, client inspection fixtures, and native equipment packaging for Neverwinter Nights: Enhanced Edition. It supports composite melee weapons (shortswords, daggers, longswords, greatswords, staves, throwing knives), rigged weapons (bows, whips), whole-skinned weapons (crossbows), rigid longarms and slings (firearms), shields, and catalog objects. Mutating generation and processing workflows operate through immutable execution snapshots and receipts managed by a dedicated stage runner.
 
 ## Interface
-- `[__main__.py:main]` - Command-line entry point dispatching intake, input pin extraction, preflight checks, ComfyUI generation requests, stage runs, reviews, and native packaging.
+- `[__main__.py:main]` - Command-line entry point dispatching `intake`, `firearm-inputs`, `firearm-prepare`, `firearm-native`, `shield-inputs`, `shield-prepare`, `shield-native`, `firearm-fixture`, `init-trial`, `set-trial-limit`, `resize-corners`, `chain`, `adopt`, `measure-fit`, `refixture`, `preflight`, `inputs`, and `request` subcommands.
+- `[run_itemkit.py]` - Script bridge for the shared-tool launcher.
+- `[workspace.py:Workspace]` - Loads `workspace.json` holding machine paths required by the item driver.
+- `[drive.py]` - Wave driver executing each item step as one command using paths from `workspace.py`.
+- `[publish.py]` - Publishes user-approved itemkit weapons into release packs (`srn_weapon`, `srn_2da`) and the comparison module.
 - `[__main__.py:intake]` - Initialize a fresh item workspace directory with reference images, family configuration, and asset manifests.
 - `[__main__.py:preflight]` - Read-only validation of runtime bindings, ComfyUI client connectivity, camera calibration, and conditioning reviews.
 - `[__main__.py:consumed_inputs]` / `[__main__.py:consumed_pins]` - Resolve and verify SHA256 input pins consumed by an item stage or pipeline run.
@@ -23,19 +27,29 @@ The `tools/itemkit` package provides single-image 3D generation, geometric fitti
 - `[geometry.py:check_budgets]` / `[geometry.py:topology]` / `[geometry.py:protected_checks]` - Verify triangle counts, manifold closed-wound topologies, and intentional opening preservation.
 - `[grip.py:calibration]` / `[grip.py:affine_corners]` - Calibrate item geometry to native hand attachment origins and transform corners while preserving UV coordinates.
 - `[firearm_grip.py:measured_fit]` - Measure firearm grips along their natural axes against `colt-l36-approved-firearm-grip-v1` standard without distortion.
+- `[firearm_intake.py:intake_pistol]` / `[firearms.py]` / `[firearm_native.py]` / `[firearm_lean.py]` - Reference-only pistol intake, Sling/longarm multipart contracts, native firearm placeholders/blueprints, and sideways-lean measurements.
+- `[firearm_fx_pilot.py]` / `[firearm_clip_coverage.py]` / `[combat_clip_pilot.py]` / `[burst_sounds.py]` / `[anim_chain_probe.py]` - Firearm muzzle-flash/casing FX pilot, fire-clip coverage checks, `a_ba_custom` combat-clip retargeting, burst shot WAV generation, and client animation-layer probing.
+- `[autofit.py]` / `[carrier.py]` / `[family_contract.py]` / `[fit_manifest.py]` / `[opening_probes.py]` / `[straightness.py]` / `[profile_mesh.py]` - Automatic fit measurement for straight bladed weapons, stock melee carrier measurement, composite melee native contracts, fitting manifest generation, opening probes, centreline straightening, and direct side-view profile meshing.
+- `[oblique.py]` / `[reference_conditioning.py]` / `[parts.py]` / `[preflight.py]` / `[shell_repair.py]` / `[resize.py]` - Angled colour/clay reference conditioning, CPU alpha transfer and 2K conditioning, visible/placeholder part accounting, read-only geometry/UV preflight, CPU working-shell recovery, and post-bake affine corner resizing.
 - `[donor.py:build]` - Bake raw appearance onto source geometry and construct diffuse textured donor meshes.
 - `[reduction.py:reduce]` / `[reduction.py:validate]` - Bounded mesh decimation preserving exact multipart mating contours and source surface tolerance.
 - `[atlas.py:unwrap_parts]` / `[source_atlas.py:unwrap]` - Generate bounded UV unwraps and packed runtime texture atlases.
 - `[textures.py:finish_bake]` / `[transfer.py:finished_colour]` - Material palette assignment, unmapped margin dilation, and projection-miss colour transfer.
+- `[miss_patch.py]` / `[recovery.py]` / `[texture_check.py]` / `[dds.py]` - Bake-miss screening and colour patches, immutable bake recovery pixel checks, advisory texture outlier checks, and BioWare DDS/TGA header validation.
 - `[shadow.py:build_candidates]` / `[shadow.py:silhouette_proxy]` - Generate planar projected shadow proxies within 500-triangle budgets and >= 0.95 silhouette IoU.
-- `[fixture.py:build]` - Construct private inspection modules and creature UTC donors for visual review.
-- `[native.py:compile_package]` / `[native.py:ascii_model]` / `[native.py:write_verified_hak]` - Export diffuse composite models, compile binary MDLs, and assemble verified HAK archives.
+- `[blender_worker.py]` / `[preview_views.py]` / `[review.py]` - Pinned Blender 4.0 fitting/baking worker, 8-view orthographic GLB contact sheets, and bounded finish-variant rendering.
+- `[fixture.py:build]` / `[client_fixture_repair.py]` / `[client_capture.py]` / `[review_session.py]` - Private inspection modules and UTC donors, bounded client-fixture repairs, unattended client screenshot capture, and multi-fixture shared review sessions.
+- `[native.py:compile_package]` / `[native.py:ascii_model]` / `[native.py:write_verified_hak]` / `[native_stack.py]` - Export diffuse composite models, compile binary MDLs, verify collision namespaces, and assemble verified HAK archives.
 - `[firearm_package.py:compile_package]` - Compile isolated Sling multipart firearm packages with per-color whole meshes.
 - `[shield_native.py:compile_package]` - Compile single-model shield packages with opaque fittings and alpha panes.
 - `[skinned_native.py:audit]` / `[onehand_fire_motion.py:build]` - Export and verify skinned native weapon models and firing animations.
+- `[smoke_blender.py]` / `[smoke_recovery_blender.py]` / `[smoke_review_blender.py]` / `[smoke_shadow_blender.py]` - CPU/Blender integration smoke tests for fitting, recovery, rendering, and shadow proxy installation.
 - `[verification.py:VerificationPass]` - Operation-local byte verification pass avoiding persistent unverified caches.
 
 ### Subdirectories & Data Assets
+- `budget-policy.json` - Shared triangle, texture, and attempt budget policy defaults.
+- `source-lock.json` - Pinned source hashes for itemkit inputs and contracts.
+- `workspace.example.json` - Example local `workspace.json` mapping machine paths for `workspace.py` and `drive.py`.
 - `examples/` - Reference JSON manifests (e.g. `cougar.json`, `firearm-sling-blocked.json`) for intake configuration and testing.
 - `profiles/` - Reference family profiles (e.g. `cougar-shortsword.json`) defining polygon budgets, part mappings, and resource names.
 

@@ -69,10 +69,11 @@ Camera controls remain unlocked and chat collapsed. Reobserve actual process
 and window ownership before any control; this saved PID is not authorization
 to terminate a future process.
 
-Active references: `docs/phenotype-purpose-built-current-runbook.md`,
-`docs/phenotype-purpose-built-thigh-process.md`,
-`docs/purposebuilt-thigh-fitting-pilot.md` and
-`docs/phenotype-thigh-validation.md`. These describe individual-part generation,
+Historical references: `docs/phenotype-purpose-built-current-runbook.md` and
+`docs/phenotype-thigh-validation.md` (the earlier thigh-pilot notes
+`docs/phenotype-purpose-built-thigh-process.md` and
+`docs/purposebuilt-thigh-fitting-pilot.md` are no longer present in `docs/`).
+These describe individual-part generation,
 uniform fitting before measured local connector edits, geometry-only mirroring,
 independent native validation and byte-preserved neighbours. Historical
 operational journals are archived under

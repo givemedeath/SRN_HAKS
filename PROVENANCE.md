@@ -1656,7 +1656,8 @@ Fourteen more follow the same day (rows 22997-23010): wall speaker `ek_hs_speake
 `ek_hs_sconce`, cash register `ek_hs_register`, AR gaming cabinet `ek_hs_arterm`, booth bench and corner booth
 `ek_hs_booth` and `ek_hs_boothcnr`, DJ booth `ek_hs_djbooth`, meeting table `ek_hs_meeting`, ceiling fan
 `ek_hs_fan` and a broad-leaved planter `ek_hs_planterb`. Their origin is the same: redrawn locally from the sheet
-and generated locally. Eight whose small parts matter (booth, corner booth, ceiling fan, sconce, DJ booth, meeting
+and generated locally (the vent grille, AR cabinet, two booths, meeting table and fan, and the two cafe tables and the
+cocktail table of the first nineteen, were built in code instead on 2026-12-08: see "Envkit fittings (procedural)"). Eight whose small parts matter (booth, corner booth, ceiling fan, sconce, DJ booth, meeting
 table, cash register and planter) were remeshed on a finer grid (384) and reduced to 12,000-40,000 triangles, the
 planter to 49,000, where the reduction stopped; the others to 3,000. Colour maps are 1024, and 2048 for the two
 booths, the DJ booth and the meeting table. The booth was redrawn as a bench without its table, which every
@@ -1697,6 +1698,112 @@ Checked in the game client from the converted files, with a figure for scale: th
 2026-12-03, the interior props by day on 2026-12-04, and the gear case and cocktail table by night that day; the
 later props by day and their lit ones by night, also on 2026-12-04. Not checked from the pack's files, and the glows
 were not put out by script.
+
+## Talismonger and Spiritech magic props made locally (`srn_envprop`, `srn_2da`; 2026-12-04)
+
+Nine envkit props from two magic concept sheets join `srn_envprop`, each with a row appended to
+`srn_2da/placeables.2da` (23011-23019). Six are from the Talismonger and enchanting shop sheet (52, labelled
+`[envkit]Talismonger, ...`): ritual circle `ek_tm_circle`, enchanting workbench `ek_tm_bench`, candle stands
+`ek_tm_candles`, shelf unit `ek_tm_shelf`, charm rack `ek_tm_charms` and consultation table `ek_tm_table`. Three are
+from the Spiritech arcane research facility sheet (22, `[envkit]Spiritech, ...`): warded door `ek_st_door`, reagent
+cabinet `ek_st_reagent` and library shelf `ek_st_library`. No existing row moves or is relabelled; the sounds of
+twenty-four published rows are corrected with them, as told below. Each prop is a compiled model, a
+collision file, a material file and its maps (colour 1024), and a blueprint named as its model, offered through
+`srn_placeable`'s `placeablepalstd.itp`.
+
+Their origin is the Happenstance local props' own: each was redrawn alone on white from its sheet with the local
+image model and generated locally on the shared ComfyUI from that one picture. The ritual circle and the warded
+door were reduced to 3,000 triangles; the others were remeshed on the finer grid (384) and reduced to 15,000. A
+scrap the generator left beside the candle stands is cut away. Six glow at night (the circle's runes, the
+Talismonger bench's work surface, the table's crystal ball, the door's lights, the reagent jars and the library's
+orb and side strips) and none casts a light. The circle lies underfoot and is walked across. The circle's first light is left out because the game drew its flare
+in the air over the slab, and the circle glows without it. Seven of the candles burn with the game's own flame at
+their wicks and the stands cast no light (operator, 2026-12-04: "some of those candles should be lit with a small
+flame vfx"; "remove the light from the candles and keep the glow and flames"). The ritual circle sounds as stone
+when struck (row 26 of `placeableobjsnds.2da`), the Talismonger shelf unit and table as large wood (18), the brass
+charm rack as small metal (27), and the rest as large metal (28).
+
+Thirteen of the two sheets' props wait for Meshy. Ten fell short locally in shape or painting (operator,
+2026-12-04: "Failures + marginal"; "chamber needs meshy"): the Talismonger warded door, shop counter, display case,
+sigil panel and shop sign, and the Spiritech ritual dais, focus case, ward pylons, reception desk and containment
+chamber. Three were packed and taken out again before publication, their local reduction having stopped far over
+the count asked for (operator, 2026-12-04: "drop them and wait on meshy to regen"): the Talismonger reagent cabinet
+(44,900 triangles), the Spiritech enchanting workbench (27,600) and the hermetic console (24,900, of 3,000). Six
+are not made, as kinds the packs already hold or parts of a building (operator, 2026-12-04: "The 22"): the
+Talismonger service door and reagent locker, and the Spiritech service crate, pylon sign, wall sign and rooftop
+unit; its access kiosk stands as the Ares Depot checkpoint terminal, as the sheet set states. Neither building is
+made.
+
+Three published floor props are walked across from the same change (operator, 2026-12-05: "make the sidewalk,
+trench cover and hatch walkable"): the Happenstance sidewalk section `ek_hs_sidewalk` and the Shiawase Barrens cable
+trench cover `ek_sb_trench` and tunnel hatch `ek_sb_hatch` are laid underfoot, as the ritual circle is. Only their
+collision files change; each model converted again to the bytes it shipped with, the two Shiawase ones from the
+generated models kept in the sheet's archive. The Happenstance curb section stays a block. A character crossing one
+stands on the tile's ground, feet inside the slab, which is accepted (operator, 2026-12-05: "just let the feet clip
+through").
+
+Twenty-four published props of wood or cloth sounded as metal. The sets of twenty-three gave row 27 of
+`placeableobjsnds.2da`, read as wood when they were written, and it is `metal_object_small`. Each takes the row of
+its material in its set and in the table (operator, 2026-12-05: "Yes, in this PR"); no row number moves and no
+model changes. The twenty-fourth, the Happenstance antenna mast `ek_hs_antenna`, a timber pole, had large metal
+(28) and takes large wood (18), found by the review that followed. Small wood (17): the Happenstance round and square bar stools, square cafe table, liquor crate and
+dartboard. Large wood (18): the crates on pallets of the Aurora Warrens and the Rail Freight Yard, the yard's cable
+reel, the Shiawase Barrens cable drum, the Saeder-Krupp pallet stack and the Happenstance meeting table. Small cloth
+(23): the Happenstance trash bags, high-backed stool and leather dining chair, and the Iron Sight Arms paper target.
+Large cloth (24): the Aurora Warrens laundry line, the Chop Shop Clinic, Ghost Riders and Pulse Tech banners, and
+the Happenstance sofa, club chair, booth bench and corner booth. Nine stay on row 27 as metal or hard plastic: the
+Ares Depot gear crate and wall sign, the Ghost Riders scrap planning table and stash cases, the Saeder-Krupp crate
+set and wall sign, the Shiawase Barrens station sign, and the Stuffer Shack camera and sandwich board.
+
+## Envkit bar counters (procedural) (`srn_envprop`, `srn_2da`; 2026-12-08)
+
+Thirty-two modular bar pieces join `srn_envprop`, each with a row appended to `srn_2da/placeables.2da` (23020-23051,
+labelled `[envkit]Bar Counter, <Style>, ...` and `[envkit]Back Bar, <Style>, ...`). They are original work, built and
+painted in code by `tools/envkit/bar.py` (`envkit bar`, seed 0): no generated model, reference picture or third-party
+texture goes into them. Four styles (operator, 2026-12-07: "Club (sheet 61), Neon cyberpunk, Scrap / gang bar,
+Corporate lounge") share one cross-section, and each has eight pieces: straights of 1, 2 and 3 m, an outside and an
+inside corner, a rounded end, and back bars of 1 and 2 m (`ek_bar_<c|n|s|l>_<s1|s2|s3|cout|cin|end|bb1|bb2>`). The
+club style follows the Happenstance nightclub concept sheet (61): steel top, dark framed panels and red light under
+the top; its generated straight, corner, end and back bar were never published and are not made. No existing row
+changes. Each piece is a compiled model, a collision file, a material file and a blueprint named as its model,
+offered through `srn_placeable`'s `placeablepalstd.itp`; the lit styles carry a glow map and no placeable light. A
+style's counters are one picture and its back bars another, so the maps (colour 1024) ship once for each, with the
+1 m straight and the 1 m back bar, and the other pieces' materials name them.
+
+A ninth counter piece, a lift-up flap, joined each style the same day (rows 23052-23055, `ek_bar_<c|n|s|l>_flap`,
+`[envkit]Bar Counter, <Style>, Lift-up Flap`; user, 2026-12-08: "yes, build the flap section"): a module of counter
+with the way through it open under its top, shut across it (user, 2026-12-08: "i'd rather have the flap closed"), built by the same code from the same pictures.
+
+## Envkit fittings (procedural) (`srn_envprop`, `srn_2da`, `srn_t_srx02`; 2026-12-08)
+
+Eight Happenstance props that were generated locally are built and painted in code instead, by
+`tools/envkit/fittings.py` (`envkit fittings`, seed 0; user, 2026-12-08: "procedurally generate all of these as well",
+then, of which should replace the generated ones in the pack, "All of them"): booth bench `ek_hs_booth` (2 m) and
+booth corner `ek_hs_boothcnr`, vent grille `ek_hs_vent` (on a wall), ceiling fan `ek_hs_fan`, meeting table
+`ek_hs_meeting`, square and round cafe tables `ek_hs_cafesq` and `ek_hs_caferd` and cocktail table `ek_hs_cocktail`.
+Each keeps its name, row, label and blueprint, so what is placed in a module stays; its model, collision file and maps
+are new, and its size is the builder's (the meeting table is 2.4 by 1.1 m without chairs, the cocktail table 0.72 m
+across). Two pieces are new, rows 23056-23057: a 1 m bench `ek_hs_booth1` and the grille on a ceiling `ek_hs_ventc`.
+They are original work: no generated model, reference picture or third-party texture goes into them. The booth
+pieces share one picture set, shipped with `ek_hs_booth`, and the two grilles another, shipped with `ek_hs_vent`. The
+srx02 rooms that bake the booths and tables (C03 Bar, C04 Cafe, C06 Nightclub) were laid out again to the new sizes
+and rebuilt.
+
+The AR gaming cabinet `ek_hs_arterm` followed the same day, in the same way (user, 2026-12-08: "looks like the AR
+game station needs a rework too"): an upright cabinet 0.72 by 0.75 by 1.75 m with a screen lettered AR, a lit marquee
+and edge trim, under its own name and row. The three rooms' counters are the built bar pieces now (user, 2026-12-08:
+"get the new bars setup with the bar parts"): the neon style in the bar (C03), the lounge style as the cafe's counter
+(C04) and the club style in the nightclub (C06), each with its back bar where it had one, in place of `bar_clutter`
+and `mc_cntr`; the screens that hung where a back bar now stands moved along their walls. A booth table
+`ek_hs_boothtbl` (row 23058, 1.4 by 0.75 m) stands between the bar's benches in place of the square cafe table (user,
+2026-12-08: "the booth tables are too small"), and the nightclub's pool table moved off its wall to open floor.
+
+The screens of these rooms move (user, 2026-12-08: "Our displays should all be animated"): the trideo screen, AR
+cabinet and cash register take the moving-light shader (`docs/placeables/screen-motion.json`, `glowing`), the DJ
+booth, whose waveform and strips are pink, the same shader moving all of its light (`pulsing`),
+and the wall television `udp2_p_tv`, drawn switched off until now, shows the `skyline-a` broadcast of
+`docs/placeables/screen-pictures.json` (drawn by the local Qwen model on 2026-11-25) and left `srn_plc_pbr`, whose
+material would have stood before the moving one.
 
 ## Envkit props moved to their own pack (`srn_envprop`, `srn_placeable`; 2026-11-24)
 

@@ -116,7 +116,7 @@ and a `review.json`. The census of all three sets is `docs/tilesets/srx01/census
 ## Stage 1 names (approved by the user, 2026-11-21)
 
 The proposal is `docs/tilesets/srx01/names.json`: 35 terrains, 23 crossers, 224 groups, the 149 envkit placeable
-blueprints and the door labels. Nothing in the packs has changed.
+blueprints (at stage 1; since moved to `srn_envprop`, now 220 `.utp` blueprints) and the door labels. Nothing in the packs has changed.
 
 **How names work, found in the palettes:**
 - A terrain or crosser has two names. The set file holds a key (16 characters at most); the palette (`.itp`) holds
@@ -142,7 +142,8 @@ blueprints and the door labels. Nothing in the packs has changed.
 
 **Applied after the approval (2026-11-21):**
 - **Placeables:** `placeablepal.itp` has a new top-level category, Shadowrun City, with eleven kinds under it
-  (palette categories 208–218, talk table rows 144–155). The 149 envkit blueprints carry their new category in the
+  (palette categories 208–218, talk table rows 144–155). The 149 envkit blueprints (at stage 1; since moved to
+  `srn_envprop`, now 220 `.utp` blueprints) carry their new category in the
   envkit game sets, the additions catalog and their `.utp` files, and `placeablepalstd.itp` is rebuilt with
   `envkit blueprints`. The Modern Exterior and Modern Interior categories they left are empty of envkit pieces.
 - **Doors:** the ten universal doors each have a name (talk table rows 156–165); `tilekit/doorset.py` writes it into
@@ -294,7 +295,7 @@ buildings' terrains over a district's ground (a patch's `over`, new). **Look app
   `srn_t_common` 841 MB.
 - **Names review:** closed at stage 1 (approved by the user); terrain and crosser names are frozen from here.
 
-## Release B pilot (2026-11-23, awaiting the user's gate)
+## Release B pilot (2026-11-23; passed and applied below)
 
 Shown through a review overlay; nothing is in the packs. Spec `docs/tilesets/udp1/materials.json` (19 textures, the
 top of the coverage list), block `docs/tilesets/udp1/pilot.json` (a suburb street, two houses, a mall, a strip mall
@@ -420,7 +421,8 @@ dgt04 upfit did.
 ### 0. Inventory and baselines
 
 Run the existing tools on the two newcomers:
-- `python -B -m tools.tilekit inventory --set udp1` and `--set fcx01` write their `inventory.json`,
+- `python -B -m tools.tilekit inventory --tileset udp1 --out docs/tilesets/udp1` and
+  `--tileset fcx01 --out docs/tilesets/fcx01` write their `inventory.json`,
   `textures.csv` and `walkmesh.json` baselines into `docs/tilesets/udp1/` and `docs/tilesets/fcx01/`;
 - `tilekit count` says what each tile costs to draw.
 
@@ -461,7 +463,7 @@ once areas exist on `srx01`, a rename breaks them. The names review is a gate fo
 - the envkit buildings sit under their districts, not in one flat list.
 
 **Placeable blueprints:**
-- the 149 envkit blueprints in `srn_placeable` are re-sorted on the `placeablepal.itp` category tree, where a city
+- the envkit blueprints (149 in `srn_placeable` at stage 1; since moved to `srn_envprop`, now 220 `.utp` blueprints) are re-sorted on the `placeablepal.itp` category tree, where a city
   category fits better than the current one: Street furniture, Signs and screens, Lights, Barriers and fences,
   Vehicles, Rubble and debris, Corporate, Barrens;
 - `tools/envkit/blueprints.py` (`palette`, `blueprint(... category)`) rebuilds `placeablepalstd.itp`;
@@ -476,7 +478,7 @@ once areas exist on `srx01`, a rename breaks them. The names review is a gate fo
 **Spec and guards:**
 - **Spec:** `docs/tilesets/srx01/names.json` holds an old→new map for terrains, crossers, groups and categories, with
   a reason for each rename. The user approves it at a picture review.
-- **Guards** (`tools/tilekit/test_merge.py` and `tools/envkit/test_blueprints`):
+- **Guards** (`tools/tilekit/test_merge.py` and `tools/tilekit/test_names.py`):
   - every name is unique within its kind and fits its length limit;
   - every source name, declared or only used, maps to exactly one new name;
   - no blueprint is lost or doubled across categories;
@@ -551,7 +553,7 @@ once areas exist on `srx01`, a rename breaks them. The names review is a gate fo
 
 **Shipping and checks:**
 - **Compiled:** the joins ship compiled from the start, ASCII in `sources/srn_t_srx01/`, through
-  `tools/tilekit/compiled.py` and `tilekit compile`. That pack joins `compiled.PACKS`/`PACKS` in `test_compiled.py`.
+  `tools/tilekit/compiled.py` and `tilekit compile`. That pack joins `PACKS` in `tools/tilekit/test_compiled.py`.
 - **Toolset check:** by computer use, following `nwn-toolset-by-computer-use`. Paint each boundary, rotate, undo and
   redo, then reopen the area. Every pair must paint without a missing-tile hole. This also covers a suburb building
   painted beside a city building, raised Concrete beside a join, a join at the area border, and the keyed doors.
@@ -598,7 +600,7 @@ The same process on fcx01:
 
 The four textures it shares with dgt04 keep dgt04's look.
 
-**Started (2026-11-24), nothing applied yet:**
+**Started (2026-11-24; passed and applied below):**
 - **Pilot:** `docs/tilesets/fcx01/materials.json` (16 textures, about 80% of the surface, as a review overlay) and the
   pilot block `docs/tilesets/fcx01/pilot.json`: the pale plaza and the dark one with their towers on either side of the
   void. The user asked for the dark plaza lighter (its grade's gain 0.7 to 1.05).
@@ -608,7 +610,7 @@ The four textures it shares with dgt04 keep dgt04's look.
   the interior was viewed tile by tile from close above instead (14 tiles, before and restyled).
 - **One exception: the slab floor `d_ground03` (user, 2026-11-24).** Restyled, the starship's warm beige floor beside
   its sand walls turned blue-grey. The arcology draws its own copy, `fcx_ground03` (86 tiles,
-  `docs/tilesets/fcx01/retexture-ground.json`), and the starship keeps the floor it had. The other shared textures
+  `docs/tilesets/fcx01/retexture.json`), and the starship keeps the floor it had. The other shared textures
   barely change the interior (pale trims and pillars take a light concrete grain).
 - **Lamps:** the set's lamps are main lights already (196 tiles). 45 tiles carry their lamps under another tile's name
   (`tme01_z01_01ml1`, `fcx01_v01_01ml1`), where the game never switches them on: `tilekit lamps` now gives such a lamp

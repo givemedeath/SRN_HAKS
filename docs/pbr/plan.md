@@ -15,7 +15,7 @@ material standard every kit emits.
 | --- | --- |
 | Tile models used by `srx01.set` and `srx02.set`, in whatever pack they live | 2,286 |
 | Placeables listed in `srn_2da/placeables.2da` (`srn_placeable`), plus unlisted models a listed one depends on | 4,721 |
-| `srn_envprop` props without a material | 178 total, most done |
+| `srn_envprop` props without a material | 280 total in `docs/additions/catalog.json` (178 at plan start), most done |
 | Doors (`srn_door`) and weapons (`srn_weapon`) | 273 |
 
 Out of scope: tile packs the srx sets do not use (srx01 and srx02 replace every other tileset), unlisted
@@ -206,7 +206,7 @@ A confirmed mistake gets an automatic guard (user rule), recorded here.
 ## Phase 4 results — placeables (user-approved 2026-11-30)
 
 - **Scope (`srn_plc_pbr` companion pack + `srn_placeable` cleanup)**: Generated PBR materials (`upscale`) in `srn_plc_pbr/` for **3,475** placeable textures (bringing `srn_plc_pbr/` to **3,492** total materials including Phase 1's pilot props), tracked with `sources/srn_plc_pbr/bases.json`:
-  - **4A — Lit, Screens & Consoles** (`docs/pbr/phase4a-lit-materials.json`): 102 textures (41 with tuned glow masks); day/night client review (`output/pbr/phase4/review-4a`, 10 shots) approved by user.
+  - **4A — Lit, Screens & Consoles** (`docs/pbr/phase4a-lit-materials.json`): 101 textures (41 with tuned glow masks); day/night client review (`output/pbr/phase4/review-4a`, 10 shots) approved by user.
   - **4B+4C — Glass, Tubes, Windows, Wet & Plumbing** (`docs/pbr/phase4bc-glass-wet-materials.json`): 146 textures (2 missing-UV skips).
   - **4D — Metal, Machines & Vehicles** (`docs/pbr/phase4d-metal-materials.json`): 283 textures (5 missing-UV skips).
   - **4E — `srx02` Prefab Room Props** (`docs/pbr/phase4e-srx02-props-materials.json`): 302 textures (3 missing-UV skips); combined 4B–4E day/night client review (`output/pbr/phase4/review-4be`, 10 shots) approved by user.
@@ -262,7 +262,9 @@ This follow-up builds the real surfaces among them and records the rest.
   - Water: `lpx_tds01water01`, `pkt_sfwater`, `tcn01_water01`, `tfb01_water02`, `tze01_water01`.
   - Screens, signs and lights, which glow or move by their own rules: `display`, `fxpa_screen`, `jz_lighti01`,
     `jz_lighti02`, `jz_txtscreen01`, `movies`, `neon`, `pkt_swscrn01`-`03`, `serverlight`, `cclight`,
-    `sgp_an*01` (seven animated sprite sheets), `srx02_scrnews`, `walk`, `impmodulesid5`, `pub` (a lit poster), `powerc3` (an additive 2x2 cycling sheet; its follow-up material was
+    `sgp_an*01` (seven animated sprite sheets), `srx02_scrnews`, `udp2_p_tv` (a wall screen: it had a material
+    while it was drawn switched off, and left the pack when it was given a broadcast, 2026-12-08), `walk`,
+    `impmodulesid5`, `pub` (a lit poster), `powerc3` (an additive 2x2 cycling sheet; its follow-up material was
     removed in the review of PR 220).
   - Decals: `az-msc-drtdr`, `dirtmap_003`.
   - Envkit's own pictures, under envkit's rules: `ek_sb_power_w`, `pc2`.
@@ -310,9 +312,11 @@ Each gate is the user's approval.
 
 ## Checks per family
 
-`python -m tools.pbr.check --pack P [--only NAME ...]` runs the material checks below and exits 1 on a problem; a
+`python -m tools.pbr.check [--repo DIR] [--pack P ...] [--only NAME ...] [--full NAME ...] [--stock DIR] [--no-models] [--json OUT]` runs the material checks below and exits 1 on a problem; a
 roughness map that is mostly a mirror is only noted (glass, chrome and polished floors are meant to be). A texture a
-review gave full-resolution maps is named with `--full`. A companion's build calls `check.record_bases` for every
+review gave full-resolution maps is named with `--full`, `--repo` selects the repository root (default `.`), `--stock`
+points to a folder of base-game textures, `--no-models` skips model UV checks, and `--json` writes the structured result
+to a file. A companion's build calls `check.record_bases` for every
 picture, material or TXI it writes over its base's, so a base file changed later is caught. Compiled tiles stay pinned to the
 materials they were compiled with by `tilekit.compiled.check`, which now reads the companion's materials too.
 
@@ -327,16 +331,18 @@ which; an `ek_` name alone does not. Envkit's lights-out and halo materials coun
 name.
 
 `docs/pbr/check-exceptions.json` lists materials whose maps are known to break their rule, each with why and when it
-is fixed. The check notes them instead of failing, and fails an entry once its maps keep the rule. It holds the 183
-MDRNEE materials (PR #32, `m3_`) whose maps are at full colour size, 178 MiB: they are shrunk to the plan's rule in
-the placeables phase, family by family with a before-and-after look, saving about 130 MiB in `srn_placeable`.
+is fixed. The check notes them instead of failing, and fails an entry once its maps keep the rule. It originally held
+the 183 MDRNEE materials (PR #32, `m3_`) whose maps were at full colour size; all 183 were shrunk to the plan's rule in
+Phase 4G (saving 125.4 MiB in `srn_placeable`), leaving `"sizes": {}` (0 entries).
 
 Run over every in-scope pack (2026-11-29, 1,353 materials, models of every in-scope pack read): 117 problems left,
-all in work already shipped and each fixed when its phase reaches it (user, 2026-11-29). All 117 problems are now
-resolved (2026-11-30): `srn_t_fcx01`'s `gris3` UVs were fixed earlier, and `srn_placeable`'s 17 legacy errors (6
+all in work already shipped and each fixed when its phase reaches it (user, 2026-11-29). All 117 problems were
+resolved by Phase 5 (2026-11-30): `srn_t_fcx01`'s `gris3` UVs were fixed earlier, and `srn_placeable`'s 17 legacy errors (6
 BioWare DDS `bg3_006*` maps + swapped `bg3_006_3.mtr` slots, `m3_bmt_v13.mtr`, `m3_medmet3.mtr`, `m3_ba_lyic.mtr`,
-`m3_windows2.mtr`, and 0-byte `m3_shadow.mtr`) were fixed in the legacy cleanup pass (`tools.pbr.check`: **4,989
-materials in 17 packs, 0 problems**).
+`m3_windows2.mtr`, and 0-byte `m3_shadow.mtr`) were fixed in the legacy cleanup pass (`tools.pbr.check` at Phase 5:
+**4,989 materials in 17 packs, 0 problems**; following the 2026-12-01 follow-up that added 32 materials across
+`srn_plc_pbr`, `srn_t_zsf01`, and `srn_t_shp02` and subsequent additions, the in-scope packs now hold **5,078 materials
+in 18 packs**).
 
 - `tools.pbr.check` passes for the family's materials. A model that fails stays on its colour map.
 - The built pack is under its limit, measured after the build.

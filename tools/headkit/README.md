@@ -6,16 +6,18 @@ Comprehensive generation, processing, fitting, UV unwrapping, texturing, quality
 ## Interface
 - Child Subdirectories:
   - [`comfy_nodes`](./comfy_nodes/README.md): Custom ComfyUI runtime adapter, verified model loaders, shape/field checkpoints, and controlled deployment/runtime-file provenance.
-  - `examples`: Pipeline configuration and binding examples (`face-masks.json`, `multiview.json`, `texture-rules.json`).
-  - `templates`: Workflow JSON templates for ComfyUI generation (`geometry.json`, `appearance.json`, `flux2-design.json`, `calibrate.json`).
+  - `examples`: Pipeline configuration and binding examples (`face-masks.json`, `local-bindings.example.json`, `multiview.json`, `processing.json`, `single-image.json`, `texture-rules.json`).
+  - `templates`: Workflow JSON templates for ComfyUI generation (`appearance.json`, `calibrate.json`, `export.json`, `flux2-design.json`, `flux2-inpaint.json`, `geometry.json`, `multiview-appearance.json`, `multiview-geometry.json`, `qwen21-design.json`).
 - Core Orchestration & CLI:
   - `Runner`: Multi-stage pipeline executor generating immutable, input-hashed stage receipts (`runner.py`).
   - `main()`: CLI entry point coordinating stage batches, node installations, and processing chains (`__main__.py`).
   - `request_stage(name, args)`: Parses and executes an individual pipeline stage from CLI flags (`__main__.py`).
   - `launch_inputs(stage, manifest, paths)`: Compiles input argument dictionaries and evidence pins for a pipeline stage (`__main__.py`).
   - `install_nodes(target_dir)`: Deploys `comfy_nodes` adapter into ComfyUI custom nodes directory (`__main__.py`).
+  - `package_root()`: Script bridge locating the package root when invoked through the shared-tool launcher (`run_headkit.py`).
   - `replay(receipt_path)`: Replays historical head generation run from accepted stage receipts (`replay.py`).
   - `benchmark_verification(iterations)`: Benchmarks CPU verification pass hashing and AST analysis performance (`benchmark_verification.py`).
+  - `peak_rss_bytes()`: Low-cost process peak RSS measurement helper (`measure.py`).
 - ComfyUI Dispatch & Generation:
   - `Client`: HTTP client managing ComfyUI prompt submission, queuing, and status queries (`comfy.py`).
   - `CompletionClient`: Polling and collection client retrieving generated latent/image artifacts (`comfy.py`).
@@ -32,6 +34,9 @@ Comprehensive generation, processing, fitting, UV unwrapping, texturing, quality
   - `compile_inpaint(spec, prompt, guide, template)`: Compiles face inpainting workflow graph (`design.py`).
   - `GeneratedField`: Voxel appearance sampler for Trellis 6-channel generated fields (`field.py`).
   - `load_generated_field(path)`: Loads and validates NPZ voxel appearance field (`field.py`).
+  - `verify_sources` / `capture_sources` / `validate_comfy_runtime` / `freeze_sources`: Membership and byte snapshots of configured Comfy/Pixal implementation trees (`source_inventory.py`).
+  - `analyze_reference` / `mask_report` / `require_conditioning_review`: Reference foreground analysis and conditioning review checks (`reference_background.py`).
+  - `prepare` / `prepare_multiview` / `feature_landmarks` / `eye_evidence`: Measured positive pair alignment, shared alpha cropping, and feature/eye landmark evidence (`images.py`).
 - Mesh, Fit & Alignment:
   - `propose(generated_mesh, reference_mesh)`: Computes rigid transformation (scale, rotation, translation) aligning generated head with reference head midline profile (`fit.py`).
   - `match(profile, reference_profile)`: Calculates profile alignment offsets and residual fitting errors (`fit.py`).
@@ -44,7 +49,11 @@ Comprehensive generation, processing, fitting, UV unwrapping, texturing, quality
   - `outer_faces(scene, origins, directions)`: CPU ray-casting triangle visibility queries via Embree4 (`rays.py`).
   - `back_coverage(mesh, camera)`: Measures occipital / back-of-head triangle visibility and coverage (`occiput.py`).
   - `restore(head_mesh, scalp_reference)`: Reconstructs scalp geometry patches beneath hair/horns (`scalp_patch.py`).
+  - `ScalpDonor`: Transfers saved-field appearance from intact neighboring hair onto reviewed scalp repairs (`scalp_appearance.py`).
   - `smooth(mesh, regions, iterations)`: Applies Taubin smoothing steps over declared head-local regions (`relief.py`).
+  - `build` / `mesh_parts` / `world`: Builds head-local body neck references for `mesh.neck.cut` (`body_neck.py`).
+  - `load` / `encode` / `mesh` / `positions`: Strict single-primitive GLB transport (`gltf.py`).
+  - `config` / `standard` / `fit_align`: Per-race head sizing at export against `docs/heads/race-head-standard-v1.json` (`race_sizing.py`).
 - UV & Atlas Unwrapping:
   - `unwrap(mesh, charts, rules)`: Unwraps mesh charts into 1024x1024 texture atlas with padding and island packing (`uv.py`).
   - `audit_imported_uvs(uvs, faces)`: Checks UV coordinate validity, winding order, overlap, and boundary margins (`uv.py`).
@@ -62,6 +71,10 @@ Comprehensive generation, processing, fitting, UV unwrapping, texturing, quality
   - `plt_shades(texture)`: Extracts discrete palette shade index assignments from texture map (`palette.py`).
   - `match_shades(source_shades, reference_palette)`: Maps extracted colors to NWN 256-color palette entries (`palette.py`).
   - `quality(plt_texture, thresholds)`: Validates face quality gates (lip hair, upper eyelid hair, seam step ratio, skin median offset) (`quality.py`).
+  - `source_regions(...)`: Reproduces reviewed source-pigment regions used in facial role audits (`quality_reference.py`).
+  - `balance(...)`: Reviewed material-local de-lighting from an intact reference region, continuous across UV seams (`material_light.py`).
+  - `lab(...)`: Colour-space helpers shared by face-mask stages and palette encoding (`colour.py`).
+  - `Values` / `when(...)`: JSON selection predicates shared by texture and mesh stages (`predicates.py`).
   - `restore(eye_bake, reference_eyes)`: Replaces front-bake eye regions with approved reference eye bitmaps (`reference_eyes.py`).
   - `upper_lids(masks, skin)`: Ensures upper eyelid regions maintain skin pigmentation rather than brow hair (`brow_edges.py`).
 - Reusable Local Quality Corrections:
@@ -73,6 +86,9 @@ Comprehensive generation, processing, fitting, UV unwrapping, texturing, quality
   - `render(blend_file, cameras, output_dir)`: Coordinates 4-thread Cycles GPU inspection renders (`blender_render.py`).
   - `lease(device_id)`: Claims exclusive Cycles GPU render device with VRAM memory watch (`render_device.py`).
   - `preview(stage_receipt, outputs)`: Generates quick diagnostic previews of texture rules and relief maps (`preview.py`).
+  - `review_cameras(...)`: Measured-bounds camera set in the retained glTF anatomical frame (`cameras.py`).
+  - `sheet` / `geometry_sheet` / `palette_sheet`: Small CPU ray-cast diagnostic contact sheets (`diagnostics.py`).
+  - `render_plan` / `validate_frames` / `atlas_sets`: CPU-only atlas derivatives and labeled review sheets for rendered images (`review_images.py`).
   - `prepare(head_mesh, skeleton)`: Prepares head model geometry for NWN binary MDL export (`native.py`).
   - `audit_native(mdl_path)`: Verifies compiled NWN model hierarchy, node naming, and bounding volumes (`native.py`).
   - `decode(mdl_stream)`: Decodes NWN binary and ASCII MDL model structures (`native_reader.py`).

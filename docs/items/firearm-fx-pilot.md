@@ -304,7 +304,23 @@ the shipped `a_ba_custom` with `spliced_burst(text, 'fire_pstt', 'fire_pstb')`, 
 `fire_pst`. Because `fire_pst` ships unshifted, this matches a pilot build: the same splice rebuilds the shipped `fire_pstb`
 to within 1e-5. `effect_clips('fire_pst')` now plans `fire_pstt` on every pistol effect gun. Only `wbwsl_b_051` (SR's
 pistols) was refreshed and recompiled, with the same decompile, `refreshed_gun` and `nwnmdlcomp` steps as the AK-98
-below. The other pistol guns get it when they are next refreshed.
+below. The other pistol guns were left for their next refresh, which came on 2026-12-07:
+
+**The other pistol guns (2026-12-07):** `wbwsl_b_052` (Colt L36), `wbwsl_b_065` (Ares Predator IV), `wbwsl_b_076`
+(Fichetti Security 600) and `wbwsl_b_077` (Yamaha Pulsar) now carry the 15 `fire_pstt` clips, 10 detonates each, and every
+other clip is unchanged. Each shipped binary was decompiled with `nwnmdlcomp`; decompiling, recompiling and decompiling
+again gave the same text for all four. Then `refreshed_gun(text, 'fire_pst')` was applied to each. 052 and 065 were
+compiled with `nwnmdlcomp`, as 051 was. The wave-1 guns 076 and 077 were compiled with the client (`native_compile.py`),
+as they were first built: `nwnmdlcomp` output for them is about 24% larger. Their archived ASCII sources (step 1 below)
+are now only on Drive. The decompiled text was used in their place: a client recompile matches it except for one
+emitter orientation component rounded at 1e-7 on 076. One client compile of 076 wrote `lightmapped 152` on two meshes,
+which the shipped gun doesn't have. A second compile was clean and is the one shipped. Decompile any client-compiled
+gun before shipping it. Each new binary decompiles to the refreshed text, apart from the decompiler's `#MAXANIM`
+header lines. `firearm_clip_coverage.py` stays green: SR maps only `wbwsl_b_051` for pistols.
+Client check (2026-12-07, shipped `srn_weapon`, `srn_body` and their sibling packs, no test hak): Human male and female
+actors each held one of 051, 052, 065, 076 and 077 and looped `fire_pstt` at quarter speed. In 50 window grabs, every
+gun flashed in bursts with a pause between them, and 051 to 076 ejected casings each round. The Pulsar (077) showed its
+blue taser flash and no casings, as its effects were built. The guns held the pistol stance. Look approval is the user's.
 [Release 1.11.0](../phenomorpher/README.md#release-1110-pistol-full-auto) has the desk check.
 
 ### SMG clips on the AK-98 part (2026-12-03)
@@ -485,7 +501,8 @@ Contract 1.5.0, 2026-11-07, at the user's request ("let's ship it", with the cro
   ([Release 1.8.0](../phenomorpher/README.md#release-180-pistol-and-smg-stances-hold-the-aim)).
 - **Sideways lean (2026-11-17, user: "Refit published"):** the build stands the Colt, Ingram and Predator upright by a
   rigid turn about the grip point (`STRAIGHTEN`; see `early-checks-and-recovery.md`, "Guns published before the
-  check"). Fired in game on the Human male from the ASCII build; not shipped into the packs until approved.
+  check"). Fired in game on the Human male from the ASCII build, then approved and shipped into `srn_weapon/`
+  (recorded with `sidewaysLeanStraightened` in `approved-weapons-v1.json` and `approved-weapons-release.md`).
 - **Pre-effects source:** later builds take the guns from commit `2805a5ec` (`gun_source`), checked against the
   `preEffectsSha256` the weapon record keeps for each part.
 - **Client check (build `firearm-fx-ship-check2`):** the test hak carried no gun or body model, so the client ran

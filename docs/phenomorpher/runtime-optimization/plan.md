@@ -41,7 +41,7 @@ PR 44 merged on 2026-10-14 (`main` = `ba77021a`). Create a fresh worktree `D:/sr
 
   Slowest single tests: 10–13 s.
 - **Scope is discovered independently:**
-  - `verify.yml` and `shared-tooling.yml` each diff the base.
+  - `verify.yml` (subsequently consolidated into `.github/workflows/ci.yml`) and `shared-tooling.yml` each diff the base.
   - Both run `Test-ItemImportScope.ps1`/`Test-ItemImportTools.ps1`, so item import runs three times: verify plus Linux and Windows helpers.
   - The helper suites run unconditionally.
 - **`test_impact.py --run`** runs `python -m unittest <stem>` from each test's own folder. That breaks package tests that use relative imports (`tools/phenomorpher/phenomorpher/**`). The committed `tools/test-impact.json` lists 168 tests and **no** PhenoMorpher package tests.
@@ -54,7 +54,7 @@ PR 44 merged on 2026-10-14 (`main` = `ba77021a`). Create a fresh worktree `D:/sr
 ### Design
 1. **One scope plan per run.**
    - New entry workflow `.github/workflows/ci.yml` (PR, push to main, `workflow_dispatch` with a `full` input) runs a `scope` job.
-   - `verify.yml` and `shared-tooling.yml` become `workflow_call` reusables that consume the plan JSON as an input.
+   - `verify.yml` (later folded into `.github/workflows/ci.yml`, leaving only `ci.yml` and `shared-tooling.yml` in `.github/workflows/`) and `shared-tooling.yml` become `workflow_call` reusables that consume the plan JSON as an input.
    - Planner `tools/ci_scope.py` reuses `test_impact.catalog/select`. It resolves the base (PR base SHA / push `before`) and publishes:
      - changed files;
      - selected suites with test modules;
@@ -369,12 +369,14 @@ first draft corrected it. Results and ledger bindings are in [phase9.md](phase9.
   parents from the contract's `installedAnimationChain`, so no game install is needed. A deep mode
   also checks installed bytes against an extracted stock manifest. Rules:
   * no private carriers, except declared posture layers (role `rig-inheritance`, parent `a_fa`/`a_ba`,
-    only `pause1`/`pause2`, i.e. `srn_fa_h0`), with no name hard-coded;
+    only `pause1`/`pause2`, pinned by name and SHA-256 in `DECLARED_POSTURE_LAYERS` in `engine/runtime_rules.py` — currently `'srn_fa_h0'`);
   * at most one pack layer before the stock chain, and the first installed link is `a_fa` (female) or `a_ba` (male);
   * the installed chain reaches `a_ba`;
   * each library has one gender and the matching parent, plus `restorationSHA256` evidence;
   * Fit and Large of one slot share their immediate supermodel;
-  * every PLT/TGA is at most 1024 px, and any other format is an error.
+  * every PLT/TGA is at most 1024 px, and any other format is an error;
+  * `root-transform`: published rigs, libraries and carriers keep their root node at the origin, unkeyed by any clip;
+  * `stock-shadow`: pack models shadowing installed-chain models fail unless pinned by name, role and SHA-256 in `DECLARED_STOCK_OVERRIDES`.
 
   The female `2hslashl` authorization does not apply in 1.1.0, because Fit and Large share a
   supermodel. A structured field is added only in the next contract version, so the 1.1.0 bytes stay.

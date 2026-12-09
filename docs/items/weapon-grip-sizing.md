@@ -1,7 +1,9 @@
 # Weapon grip sizing reference
 
 Use **cougar-approved-grip-v1** as the default hand-contact sizing reference for
-future weapons. The user approved the latest Cougar's grip size on 2026-10-22.
+future melee weapons. Firearms are governed by **colt-l36-approved-firearm-grip-v1**
+in [firearm-grip-standard-v1.json](firearm-grip-standard-v1.json) (enforced by
+`tools/itemkit/firearm_grip.py`). The user approved the latest Cougar's grip size on 2026-10-22.
 The portable measurements and source hashes are in
 [weapon-grip-standard-v1.json](weapon-grip-standard-v1.json).
 
@@ -45,6 +47,7 @@ reference like any other departure. See `item-generation-toolkit.md`.
 
 This is a sizing reference, not a requirement to copy the Cougar's grip shape.
 Two-handed weapons or unusual grip mechanisms still need their own contact and
-native contracts. Firearm packaging remains blocked until its multipart contract
-is supplied. Grip approval does not establish the full client validation matrix
+native contracts. Firearm packaging is implemented in `tools/itemkit/firearm_package.py`
+(`firearm-inputs`, `firearm-prepare`, `firearm-native`, `firearm-fixture`), with eight
+firearms published in `srn_weapon/`. Grip approval does not establish the full client validation matrix
 or authorize production promotion.

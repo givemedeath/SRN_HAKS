@@ -42,7 +42,8 @@ stock flat skin, but attachment footprints and motion remain measured targets.
 
 ## Stock measurements and guide evidence
 
-`prepare_shin_connector_guides.py` records actual source triangles, ownership
+The historical pilot script `prepare_shin_connector_guides.py` (no longer
+present in `tools/phenotypes/`) recorded actual source triangles, ownership
 IDs, horizontal sections, bind frames and six actual male poses in
 `output/phenotypes/purposebuilt-shin-pilot-v1/stock-connectors-v1`.
 `measurements.json` binds every input/hash and command argument;
@@ -107,9 +108,10 @@ reconstruction of a known proper rotated/scaled/translated stock source to
 1.11e-16 m. Both helpers compile. This calibration does not establish any
 generated shin's topology, anatomy, fit, runtime or client acceptance.
 
-Use bundled Python; never the Windows Store shim. Guide execution used Blender
-`-b --python-exit-code 1 --python tools/phenotypes/prepare_shin_connector_guides.py`
-with the stock bank, accepted left/right receipt paths and fresh output above.
+Use bundled Python; never the Windows Store shim. Historical guide execution
+used Blender `-b --python-exit-code 1 --python tools/phenotypes/prepare_shin_connector_guides.py`
+(a historical pilot script no longer present in `tools/phenotypes/`) with the
+stock bank, accepted left/right receipt paths and fresh output above.
 The receipt and executed helper retain the exact arguments and source hashes.
 Do not regenerate accepted neighbours, or reapply a completed uniform fit to
 its own descendant. Subsequent local refinement requires fresh measured

@@ -22,8 +22,8 @@ those and replaces the method with the srx01 method.
 | One merged HAK holding every model (`dist/srx_interior.hak`) | srx01 pattern: the new pack holds the set, palette and new tiles only; models stay in the four source packs. |
 | Register through `tilesets.2da` | NWN1 has no `tilesets.2da`. The Toolset lists every `.set` in the hak stack. |
 | Integrate 117 UDP placeables and 10 UDP doors (P2-04, P2-05) | Done: 117 `udp2-p-*` models in `srn_placeable` with `placeables.2da` rows; `t_door82`–`91` in `srn_door`. |
-| 149 envkit placeables, rows 22740–22888, in `srn_placeable` | 178, rows 22740–22917, all in `srn_envprop` (moved 2026-11-24). |
-| 24 furnishing families have no standalone model; 26 have no envkit match (bed, bunk, sofa, wardrobe, chair, bath, kitchen…) | `placeables.2da` has 6,219 labelled rows, ~790 `[mdrn]`. Label hits: bed 43, bunk 6, sofa/couch 20, locker 4, wardrobe/closet 8, toilet/sink/shower 16, chair 75, desk 44, table 66, fridge/kitchen 17, medical 6, safe 4, computer/terminal 54. The real gap is far smaller than 74 work orders. |
+| 149 envkit placeables, rows 22740–22888, in `srn_placeable` | 178 at plan time (rows 22740–22917), all in `srn_envprop` (moved 2026-11-24; now 220 `.utp` blueprints on disk). |
+| 24 furnishing families have no standalone model; 26 have no envkit match (bed, bunk, sofa, wardrobe, chair, bath, kitchen…) | `placeables.2da` had 6,219 labelled rows at plan time (now 6,321 active rows on disk), ~790 `[mdrn]`. Label hits: bed 43, bunk 6, sofa/couch 20, locker 4, wardrobe/closet 8, toilet/sink/shower 16, chair 75, desk 44, table 66, fridge/kitchen 17, medical 6, safe 4, computer/terminal 54. The real gap is far smaller than 74 work orders. |
 | Canonical asset → `master.blend` → placeable **and** tile | Reverse it: the shipped placeable is the master. A furnished tile is built from placeables, so "every furnishing has a placeable" holds by construction. |
 | Build a "furnished tile compositor" | `tilekit detail` already bakes pieces into tiles from a placement spec (`{piece, at, turn, scale}`), merges them to one node per material, cuts `obstacle` footprints out of the walkmesh as NonWalk, and hashes the walkmesh. |
 | 3 missing models, 24 missing WOKs to triage | `tall_*` and `tin01_o20_01` are base-game models. The rest are recorded in `docs/imports/mdrnee_tile-analysis.md` and `mdrnee_tile-repair-log.json`. Stage 0 walkmesh baselines settle what is left. |
@@ -481,7 +481,8 @@ floorplans are done. 16 tiles numbered after the Security batch's, no earlier nu
 - **Signs hung high:** a neon sign over a walkable floor is no obstacle and hangs at or above head height (2.5 m); an
   obstacle cannot stand below the floor, and a piece above it must rest on something. Ceilings stop at 4 m, so a panel
   sign taller than the bar's wall was left out.
-- **On a counter:** a coffee maker and a register rest at the top of the counter they stand on (1.08 m for `mc_cntr`).
+- **On a counter:** a coffee maker and a register rest at the top of the counter they stand on (1.08 m for `mc_cntr`; 1.10 m for the built bar pieces
+  that took its place in C04, 2026-12-08).
 - **Fronts put right:** `jvb_couch04`, `jvb_chair08`, `sgp_spt02` and `dj_equipt` faced the wrong way in `fronts.json`
   (they were read from thumbnails, whose east and west views mislead).
 - **No gap a creature cannot pass:** the bar's walk stalled a Human and a Troll in the 4 cm between a chair and its
@@ -842,8 +843,10 @@ The Happenstance props (rows 22978-23010, PR 234) furnish the bar (C03), cafe (C
 - **Nightclub:** the DJ booth on the stage with a speaker each side, Chesterfield sofas, coffee tables and club chairs in
   the lounge, round stools at the bar, trideo screens over the back bars, cocktail tables for the old standing tables, a
   corner booth with a cafe table, an AR cabinet beside the arcade; kegs and crates in the store.
-- **Out:** `jvb_arcad03` (it shows the real "Activision PITFALL!" brand) in both rooms. The bars keep `bar_clutter`
-  until the back bar, bar corner and bar end (`ek_hs_backbar`, `barcnr`, `barend`) are published. The broad-leaf
+- **Out:** `jvb_arcad03` (it shows the real "Activision PITFALL!" brand) in both rooms. The bars kept `bar_clutter`
+  until the back bar, bar corner and bar end were published: the built bar pieces took its place on 2026-12-08
+  (`ek_bar_n_*` in C03, `ek_bar_c_*` in C06, and `ek_bar_l_*` for C04's `mc_cntr`), and the booths, tables and AR
+  cabinet became the ones built in code (`tools/envkit/fittings.py`). The broad-leaf
   planter is not used: its leaves start 17 cm up with no pot under them. The high-back stool's seat faces sideways (its
   front is east), so the round stool is used.
 - **Triangles:** each new prop is 2,500 triangles and baked whole took the bar to 75.5k. `budgets.json` beside the
@@ -854,6 +857,34 @@ The Happenstance props (rows 22978-23010, PR 234) furnish the bar (C03), cafe (C
 - **Views:** `review-bar.json` (bird's eye and eye level; `output/tilekit/bar3`, `bar4` after the arcade swap). Not
   walked by a creature or laid in the Toolset again; the walkable floor was held by the room checks.
 
+## Props polish: magic props (2026-12-05, user: "new magic props are available")
+
+The Talismonger and Spiritech props (rows 23011-23019, PR 238) furnish the magical rooms:
+- **Talismonger Shop (A01):** the shelf unit on the west wall (for the steel shelves and their jars), the charm rack
+  in the shop (for the skull case), the candle stands on the rug (for the round table), and the consultation table
+  with its chairs and crystal ball in the back room (for the table, chairs and candle). The stands' seven flames are
+  room effects at their wicks; a glimmer over the crystal ball.
+- **Ritual Lodge (A02):** the ritual circle inside the ring of candles, for the great rug and its rune stones.
+- **Enchanting Lab (A03):** the enchanting workbench for the west lab bench and its glassware, the reagent cabinet for
+  the specimen shelves, the library shelf for the bookcase.
+- **Not used:** the warded door (doors are hooks; at 2.7 m it does not fill the 4 m openings).
+- **Reduction:** welded at their pictures' seams, the locally made props broke at 2,500 triangles: the table lost its
+  crystal ball and chairs (its top 28 cm lower), the shelf rose 6 cm off the floor, the reagent cabinet stopped at
+  8,832 with its front collapsed into a few large faces. `reduce_blender` now also reduces unwelded when, welded, a
+  side of the box moves more than `rooms.KEPT` (4 cm) or it stops more than a quarter (and 100 triangles) over, and
+  keeps the one that meets its triangles, then the one whose box moves less; `rooms.lighter` refuses a prop whose box
+  still moves more than `rooms.MOVED` (7 cm: unwelded, the cabinet's back stood out 6 cm, so it stands 6 cm off its
+  wall). Of the props already baked only the cafe's steel chair (stuck at 2,455 of 600) and the sconce (1,052 of 300)
+  changed; at their budgets they broke up, so they are now 1,200 and 600. The cafe's east-facing chairs moved 5 cm
+  back and the sconces 1 cm off their wall.
+- **Room budget** (user, 2026-12-05: "increase interior room poly budget by 10k"): a furnished tile draws at most
+  49,600 triangles (`rooms.FACES`, the pilots' 39,600 and 10k), and a mesh at most 65,535 vertices compiled (`rooms.compiled_vertices`: one for each place and picture point, 36,180 for the heaviest store mesh of 16,110 ASCII vertices); `rooms` refuses
+  either. `budgets.json` may now give a prop up to 10,000 (`rooms.MORE`): even at 2,500 the workbench came out in
+  slabs (user: "the desk got decimated too"), so the workbench, consultation table, shelf unit, reagent cabinet and
+  library shelf are baked at 5,000.
+- **Triangles:** A01 34.7k, A02 25.0k, A03 31.9k; bar 31.0k, cafe 18.8k.
+- **Views:** `review-magic-props.json`.
+
 ## Work order
 
 Each stage is one pull request into a `restyle/srx02` branch; `main` gets one merge per release. The running record
@@ -861,7 +892,7 @@ is `docs/tilesets/srx02-plan.md`, written at stage 0 from this plan.
 
 ### 0. Inventory, census, baselines
 
-- `tilekit inventory --set udp2|tfb01|tbx78|nac01` → `docs/tilesets/<set>/inventory.json`, `textures.csv`,
+- `tilekit inventory --tileset <set> --out docs/tilesets/<set>` (for `udp2`, `tfb01`, `tbx78`, `nac01`) → `docs/tilesets/<set>/inventory.json`, `textures.csv`,
   `walkmesh.json`; `tilekit count` for cost.
 - `docs/tilesets/srx02/census.json`: terrains, crossers, rules, groups, door hooks and types, edge rows.
 - `tilekit openings` on every door hook and corridor end: width, height, floor level and position of each crosser's
@@ -935,7 +966,7 @@ A room spec per floorplan, `docs/tilesets/srx02/rooms/<id>.json`:
   `srn_envprop` (already required by srx01).
 - **Walkmesh:** furniture is `obstacle` (footprint NonWalk). `detail` already refuses a piece in a walking lane
   unless it is one. Check that `obstacle` works at floor level indoors; it was written for streets.
-- **Budget:** a furnished tile is held by `tilekit count --budget`; envkit props run 4,000–11,000 triangles, so a
+- **Budget:** a furnished tile is held by `tilekit count --faces <N> --nodes <N> --materials <N>`; envkit props run 4,000–11,000 triangles, so a
   dense room needs a reduced bake copy of a prop. The budget is set from the pilot's `perf` numbers.
 - **Lights:** a baked screen keeps its glow; a baked lamp gets a tile light. No halo models are baked.
 - **Never baked:** doors (they stay door hooks), containers, terminals, cameras, turrets meant to be used. The spec
@@ -982,7 +1013,9 @@ repeat), so the four families share a material standard; joins and rooms re-chec
 
 - New: `docs/tilesets/srx02-plan.md`, `docs/tilesets/srx02/*` (census, names, merge, numbers, joins, props, rooms),
   `docs/tilesets/{udp2,tfb01,tbx78,nac01}/*` baselines, `srn_t_srx02/`, `sources/srn_t_srx02/`,
-  `srn_2da/srx02_edge.2da`, `tools/tilekit/rooms.py`, `test_rooms.py`.
+  `srn_2da/srx02_edge.2da`, `tools/tilekit/rooms.py`, `walls.py`, `ceilings.py`, `strip.py`, `roomlights.py`,
+  `based.py`, `drawn.py`, `texels.py`, `door_names.py`, `reduce_blender.py`, `test_rooms.py`,
+  `test_merge_interior.py`, `test_joins_passage.py`.
 - Changed: `tools/tilekit/merge.py` (crosser folds), `joins.py` (adapter shape), `__main__.py`/`commands.py`
   (`rooms`), `test_merge.py`, `test_joins.py`, `test_names.py`, `srn_2da/doortypes.2da`, `hakbuilder.json`,
   `PROVENANCE.md`, `tools/ci-test-durations.json`, `tools/test-impact.json`, `docs/tilesets/tilekit-tools.md`.

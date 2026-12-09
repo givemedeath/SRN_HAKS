@@ -1,5 +1,7 @@
 # Ingram Smartgun X: reference preparation
 
+> **Superseded (historical checkpoint preserved below):** Ingram Smartgun X was subsequently generated, approved, and published in `srn_weapon/` as `sre9a211be_3.uti` (`wbwsl_m_023.mdl`, Color 3) under `docs/items/firearm-grip-standard-v1.json`. See `docs/items/approved-weapons-v1.json` and `docs/items/approved-weapons-release.md` for the current published record.
+
 Authoritative evidence: `output/itemkit/ingram-smartgun-x/checkpoint-v1.json`
 (SHA256 `f4461b83dd9111357ca108dbb81b741bab81d5f5f2da840c5989e454ad77517b`).
 Read its exact bindings before continuing. This is preparation requested while

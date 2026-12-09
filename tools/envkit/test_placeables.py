@@ -138,6 +138,64 @@ class CommandTests(unittest.TestCase):
             self.assertNotIn(b'0.5000', (repo / 'tables' / 'placeables.2da').read_bytes())
             (built / 'report.json').write_text(json.dumps({'lightAt': [0.0, 0.5, 2.0]}), encoding='utf-8'); run()
             self.assertIn(b'0.5000', (repo / 'tables' / 'placeables.2da').read_bytes())
+            # A sound follows the game set as a light does: a row once kept the sound it was registered with (the magic props, 2026-12-04).
+            table = lambda: (repo / 'tables' / 'placeables.2da').read_bytes().decode('cp1252')
+            self.assertEqual(placeables.sounds(table())['ek_a'], 28)
+            set_as = lambda **more: (repo / 'sets' / 'shop.json').write_text(json.dumps({'models': {'ek_a': {'source': 'models/a', 'height': 1.0, 'placeable': {**lamp, 'sound': 18}, **more}}}), encoding='utf-8')
+            set_as(); before = table(); run()
+            self.assertEqual(placeables.sounds(table())['ek_a'], 18); self.assertEqual(len(table()), len(before))  # in its column, nothing else moved
+            # A slab left a block is decided before it is registered: its note alone let the ritual circle through (2026-12-04).
+            (built / 'report.json').write_text(json.dumps({'lightAt': [0.0, 0.5, 2.0], 'blocksLow': 0.11}), encoding='utf-8')
+            with self.assertRaisesRegex(ValueError, 'slabs on the ground.*ek_a'):
+                run()
+            set_as(underfoot=False); run()  # stated a block
+            set_as(underfoot=True)  # stated walked across after converting: the collision file built is still the block
+            with self.assertRaisesRegex(ValueError, r'Convert these again \(envkit game\).*differ on whether they are laid underfoot: ek_a'):
+                run()
+            (built / 'report.json').write_text(json.dumps({'lightAt': [0.0, 0.5, 2.0], 'underfoot': True}), encoding='utf-8'); run()
+            # All a set says of converting a model is held so, where the conversion recorded it (`convert.stated`).
+            laid = {'source': 'models/a', 'height': 1.0, 'underfoot': True}
+            (built / 'report.json').write_text(json.dumps({'lightAt': [0.0, 0.5, 2.0], 'underfoot': True, 'set': convert.stated({**laid, 'placeable': lamp})}), encoding='utf-8'); run()
+            self.assertEqual(convert.stated(laid), convert.stated({**laid, 'placeable': {'label': 'Other', 'sound': 17}}))  # its row's label and sound are no part of it
+            (built / 'report.json').write_text(json.dumps({'lightAt': [0.0, 0.5, 2.0], 'underfoot': True, 'set': convert.stated({**laid, 'height': 1.2})}), encoding='utf-8')
+            with self.assertRaisesRegex(ValueError, 'their game set entry has changed since they were converted: ek_a'):
+                run()
+            (built / 'report.json').write_text(json.dumps({'lightAt': [0.0, 0.5, 2.0], 'underfoot': True}), encoding='utf-8')
+            set_as()  # and the other way: built to be walked across, its set no longer saying so
+            with self.assertRaisesRegex(ValueError, 'differ on whether they are laid underfoot: ek_a'):
+                run()
+
+    def test_the_sounds_command_gives_rows_their_sets_sounds_without_a_built_model(self):
+        with tempfile.TemporaryDirectory() as scratch:
+            repo = Path(scratch); (repo / 'sets').mkdir(); (repo / 'tables').mkdir(); table = repo / 'tables' / 'placeables.2da'
+            text, _ = placeables.register(TABLE, [{'model': 'ek_a', 'label': 'Shop, Bin', 'sound': 28}, {'model': 'ek_b', 'label': 'Shop, Rug', 'sound': 27}])
+            table.write_bytes(text.encode('cp1252'))
+            placed = lambda label, sound: {'source': 'models/x', 'height': 1.0, 'placeable': {'label': label, 'sound': sound}}
+            (repo / 'sets' / 'shop.json').write_text(json.dumps({'models': {'ek_a': placed('Shop, Bin', 28), 'ek_b': placed('Shop, Rug', 24), 'ek_c': placed('Shop, New', 17)}}), encoding='utf-8')
+
+            def run(*only):
+                with contextlib.redirect_stdout(io.StringIO()) as said:
+                    additions.command_sounds(argparse.Namespace(models=str(repo / 'sets' / 'shop.json'), repo=str(repo), table='tables/placeables.2da', model=list(only)))
+                return json.loads(said.getvalue())['changed']
+            self.assertEqual(run(), {'ek_b': [27, 24]})  # ek_a is right already and ek_c has no row yet
+            after = table.read_bytes().decode('cp1252')
+            self.assertEqual(placeables.sounds(after), {**placeables.sounds(text), 'ek_b': 24}); self.assertEqual(placeables.listed(after), placeables.listed(text))
+            self.assertEqual(run(), {}); self.assertEqual(table.read_bytes().decode('cp1252'), after)
+            with self.assertRaisesRegex(ValueError, 'no row yet.*ek_c'):
+                run('ek_c')
+            with self.assertRaisesRegex(ValueError, 'no placeable row: ek_z'):
+                run('ek_z')
+
+    def test_a_rows_sound_is_set_in_its_column_and_nothing_else_changes(self):
+        text, _ = placeables.register(TABLE, [{'model': 'ek_a', 'label': 'Shop, Bin', 'sound': 28}, {'model': 'ek_b', 'label': 'Shop, Rug', 'sound': 27}])
+        again = placeables.sounded(text, {'ek_b': 24, 'ek_a': None})
+        self.assertEqual(placeables.sounds(again), {**placeables.sounds(text), 'ek_a': None, 'ek_b': 24})
+        self.assertEqual([len(line) for line in again.split('\n')], [len(line) for line in text.split('\n')])
+        self.assertEqual(placeables.sounded(text, {'ek_b': 27}), text); self.assertEqual(placeables.listed(again), placeables.listed(text))
+        with self.assertRaisesRegex(ValueError, 'no row to give a sound: ek_z'):
+            placeables.sounded(text, {'ek_z': 28})
+        with self.assertRaisesRegex(ValueError, 'A sound is a row'):
+            placeables.sounded(text, {'ek_a': '28'})
 
 
 class WithdrawTests(unittest.TestCase):
@@ -288,6 +346,13 @@ class WithdrawTests(unittest.TestCase):
                 (pack / stray).unlink()
             check = lambda **said: additions.packed(models, 'sets/shop.json', self.text, data, pack, read=read, palette=listing, own='ek_', **said)
             self.assertEqual(check(), [])
+            models['ek_b']['skin'] = 'ek_a'; self.assertEqual(check(), ['ek_b: shows the pictures of ek_a (skin), which props does not hold'])
+            for suffix in ('', '_n', '_s', '_r'):
+                (pack / f'ek_a{suffix}.dds').write_bytes(b'')
+            self.assertEqual(check(), []); del models['ek_b']['skin']
+            sound = models['ek_a']['placeable']['sound']; models['ek_a']['placeable']['sound'] = sound + 1  # a row keeps the sound it was registered with (the magic props, 2026-12-04)
+            self.assertEqual(check(), [f'ek_a: row 8 sounds as row {sound} of placeableobjsnds.2da, the game set says {sound + 1}'])
+            models['ek_a']['placeable']['sound'] = sound; self.assertEqual(placeables.sounds(self.text)['ek_a'], sound)
             built = repo / 'built'
             for name in ('ek_a', 'ek_b', 'ek_c'):
                 (built / name / 'compiled').mkdir(parents=True); (built / name / 'source').mkdir(); (built / name / 'compiled' / f'{name}.mdl').write_bytes(f'{name}.mdl'.encode())
@@ -309,6 +374,34 @@ class WithdrawTests(unittest.TestCase):
             read = torn; self.assertIn('ek_a: its blueprint could not be read (ek_a.utp could not be read)', check()); self.assertEqual(len(check()), len(wrong) + 1)
             self.given('a', 'c'); models = convert.load_models(repo / 'sets' / 'shop.json')
             self.assertIn('ek_b: catalogued from this set (row 9) and not in it', check())
+
+    def test_a_model_that_shows_anothers_pictures_ships_with_them_and_without_its_own(self):
+        """The built bar (2026-12-08): a piece given a `skin` after it was packed left its own three maps behind."""
+        import tempfile
+        with tempfile.TemporaryDirectory() as folder:
+            pack, built = Path(folder) / 'pack', Path(folder) / 'built'; pack.mkdir(); built.mkdir()
+            for name in ('ek_b.dds', 'ek_b_n.dds', 'ek_b_s.dds', 'ek_b_r.dds', 'ek_b_i.dds', 'ek_b_s.mdl', 'ek_a_n.dds'):
+                (pack / name).write_bytes(b'old')
+            for name in ('ek_b.dds', 'ek_b_i.dds'):  # what a conversion with a skin writes
+                (built / name).write_bytes(b'new')
+            (pack / 'ek_b_n.mtr').write_bytes(b'old')  # no file of a conversion: a material of that name is another model's
+            self.assertEqual(additions._unlit(pack, 'ek_b', built, {'ek_a': {}, 'ek_b': {}}), [])  # a model with maps of its own, whatever its conversion holds
+            self.assertEqual(additions._unlit(pack, 'ek_b', built, {'ek_a': {}, 'ek_b': {'skin': 'ek_a'}}), ['ek_b_n.dds', 'ek_b_r.dds'])
+            # Another model's files stay: `ek_b_s` is a model of another set here (review, 2026-12-08), and its picture went with ek_b's shine.
+            self.assertEqual(sorted(path.name for path in pack.iterdir()), ['ek_a_n.dds', 'ek_b.dds', 'ek_b_i.dds', 'ek_b_n.mtr', 'ek_b_s.dds', 'ek_b_s.mdl'])
+            self.assertFalse(additions._skinned(pack, 'ek_a'))
+            # What a shipped material names and the pack does not hold is told, whatever the set says (review, 2026-12-08).
+            (pack / 'ek_b.mtr').write_text('renderhint NormalAndSpecMapped\n\ntexture0 ek_a\ntexture1 ek_a_n\ntexture2 null\ntexture5 ek_b_i\n', encoding='cp1252')
+            self.assertEqual(additions._unnamed(pack, 'ek_b'), ['ek_b.mtr names ek_a']); self.assertEqual(additions._unnamed(pack, 'ek_c'), [])
+            # And models registered with the same pictures, each its own, are named for a skin.
+            for name, shade in (('ek_a', b'1'), ('ek_b', b'1'), ('ek_c', b'1'), ('ek_d', b'2')):
+                (built / name / 'source').mkdir(parents=True)
+                for suffix in ('', '_n'):
+                    (built / name / 'source' / f'{name}{suffix}.dds').write_bytes(shade)
+            self.assertEqual(additions._twins(built, ['ek_a', 'ek_b', 'ek_c', 'ek_d'], {'ek_a': {}, 'ek_b': {}, 'ek_c': {'skin': 'ek_a'}, 'ek_d': {}}), [['ek_a', 'ek_b']])
+            for name in ('ek_a.dds', 'ek_a_s.dds', 'ek_a_r.dds'):
+                (pack / name).write_bytes(b'')
+            self.assertTrue(additions._skinned(pack, 'ek_a'))
 
 
 if __name__ == '__main__':

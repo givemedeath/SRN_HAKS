@@ -20,13 +20,15 @@
   - `[api.py:bound]`: Resolves and verifies SHA-256 integrity of root-scoped source bindings.
   - `[api.py:digest]`: Computes SHA-256 hash of a file stream.
 - **CLI & Input Dispatch**:
-  - `[cli.py:main]`: Entry point for managed CLI commands (`doctor`, `catalog`, `verify-assets`, `measure`, `candidate`, `replay`, `convert-clothing`, `anim-library`, `compare-motion`, `downsample-textures`, `adopt-runtime`, `audit-native`, `sweep`, `mdl-compile`, `mdl-decompile`, `armor-extract`, `armor-profiles`, `armor-convert`, `armor-publish`, `verify-armor`, `retarget-v2`, `verify-runtime`, `rebase-roots`).
+  - `[cli.py:main]`: Entry point for managed CLI commands (`doctor`, `catalog`, `verify-assets`, `measure`, `native-info`, `candidate`, `replay`, `convert-clothing`, `anim-library`, `compare-motion`, `downsample-textures`, `adopt-runtime`, `audit-native`, `sweep`, `mdl-compile`, `mdl-decompile`, `armor-extract`, `armor-profiles`, `armor-convert`, `armor-publish`, `verify-armor`, `retarget-v2`, `verify-runtime`, `rebase-roots`).
   - `[cli.py:Strict]`: Strict ArgumentParser subclass that disallows option abbreviations.
   - `[inputs.py:consumed]`: Strict parser and validator that deterministically enumerates consumed file paths for any CLI invocation.
   - `[inputs.py:installed_models]`: Scans NWN game installation key files and BIFs to resolve model dependencies.
   - `[inputs.py:key_table]`: Parses NWN KEY V1 index headers and BIF routing tables.
-- **Subdirectories**:
+- **Subdirectories & Data**:
   - [engine](./engine/README.md): Internal numerical backends for anatomy deformation, silhouette rasterization, connector surface continuity, Neverblender compilation, and runtime rules.
+  - `schemas/`: JSON schemas for assembled models and candidate recipes (`assembly.schema.json`, `candidate.schema.json`).
+  - `source-lineage.json`: Recorded provenance and lineage bindings for PhenoMorpher source inputs.
 
 ## Invariants
 - `[api.py:bound]`: Source bindings must resolve strictly within the declared root and match the recorded SHA-256 digest (`ValueError('Source binding escaped root')` or `ValueError('Escaped or stale source binding')`).

@@ -39565,18 +39565,6 @@
     "udp2_p_table.dds": "825ff0dc26b3fcf1ec25b1f97c3e0a894ff99a491f281196ccad658cba88c228"
    }
   },
-  "udp2_p_tv": {
-   "base": [
-    "srn_placeable/udp2_p_tv.dds"
-   ],
-   "made": {
-    "udp2_p_tv.dds": "43b38e4fbcca9f0494d4beaa48d39d688af738ee5b914a5f21c4f5c0d0649a25",
-    "udp2_p_tv.mtr": "8aa26fb6a08a0173c9a66e24f9c15a85237d7afac66ee3c6925d60ae2e798969"
-   },
-   "sha256": {
-    "udp2_p_tv.dds": "81b47c100dd867d3b94c5b821829aa770418b77aa9699e60bbcbf3048841a790"
-   }
-  },
   "udp2_p_wht": {
    "base": [
     "srn_placeable/udp2_p_wht.dds"

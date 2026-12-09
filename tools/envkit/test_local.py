@@ -191,6 +191,13 @@ class RunTests(unittest.TestCase):
         for name, said in (('sofa', 'found 2: sofa-s101-b0.png, sofa-s202-b0.png'), ('lamp', 'found 0')):
             with self.assertRaisesRegex(ValueError, f'One reference of {name} is wanted.*{said}'):
                 local.chosen(self.references, name)
+        with self.assertRaises(ValueError) as two:  # two seeds: no crop lies there, so nothing points at another folder
+            local.chosen(self.references, 'sofa')
+        self.assertNotIn('references/selected', str(two.exception))
+        (self.references / 'keg.png').write_bytes(b'png')  # a run folder: the sheet crop beside the reference drawn from it
+        with self.assertRaisesRegex(ValueError, r'found 2: keg-s101-b0.png, keg.png \(a run folder holds the sheet crop.*references/selected'):
+            local.chosen(self.references, 'keg')
+        (self.references / 'keg.png').unlink()
         self.assertEqual((local.wanted('keg', 3000), local.wanted('booth:12000', 3000)), (('keg', 3000), ('booth', 12000)))
         for text in ('', ':3000', 'keg:many'):
             with self.assertRaisesRegex(ValueError, 'name\\[:triangles\\]'):

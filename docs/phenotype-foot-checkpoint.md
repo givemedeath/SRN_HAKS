@@ -3,8 +3,12 @@
 This records the standalone offline foot task before the full Human male goal.
 Its no-hands/no-client directions, goal-state statement and pending native/client
 gates are superseded. The selected v5 feet are now native-compiled and tested in
-the completed fourteen-part Human body. Use [the current checkpoint](phenotype-goal-checkpoint.md)
-and [delivery](phenotype-human-male-delivery.md) for continuation and current results.
+the completed fourteen-part Human body. Historical v1 follow-ups are in
+[phenotype-goal-checkpoint.md](phenotype-goal-checkpoint.md) and
+[phenotype-human-male-delivery.md](phenotype-human-male-delivery.md); for
+current production Human bodies, use the `c8` lock in
+[human-bodies-lock-c8.md](phenomorpher/human-bodies-lock-c8.md) (contract
+`1.6.0`/`1.7.0`, currently `1.11.0`).
 The original stage record below is historical evidence; do not replay its work.
 
 Updated 2026-10-03. **Both regenerated feet are complete offline.**
@@ -39,7 +43,7 @@ bounds. Generated images are intended orthographic, not a calibrated scan; minor
 silhouette disparities remain for reconstruction review. Five toes are visible
 in front/top/sole references and the upper ankle has an ordinary closed end.
 Nineteen exact reference/prompt/config/provenance files are saved to
-`D:/source/repos/SRN_HAKS/.tools/reference_images/normalized/purposebuilt-human-male-left-foot-orthographic-v5`.
+`<shared-tools-root>/reference_images/normalized/purposebuilt-human-male-left-foot-orthographic-v5`.
 
 An additive installed `SRNOrthographicMultiViewConditioning` node supplies all
 six parallel-projection cameras to the original live workflow's samplers. Its
@@ -114,7 +118,8 @@ from older geometry. See [completed evidence and limits](phenotype-foot-validati
 ## Preserved baseline
 
 All source paths below are relative to `output/phenotypes` in
-`D:/srwt/codex/f0b3/SRN_HAKS`. These six geometry authorities stay immutable.
+`<retired-human-male-worktree>` (archived in
+`human-male-worktree-retirement-2026-10-03-v2`). These six geometry authorities stay immutable.
 Actual stock Human male rig/attachment transforms, controllers, supermodel,
 1.9339157 m height and identity equipment scaling remain unchanged.
 

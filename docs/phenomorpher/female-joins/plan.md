@@ -1,7 +1,7 @@
 # Female hip and knee joins: geometry fix plan (draft, 2026-10-25)
 
-Status: **proposed, not approved.** No asset changes until the user approves this plan and its open
-decisions. Baseline: contract 1.2.0 on `main` @ `769673e7`.
+Status: **implemented and published** — the b13 female joins and c6 torso polish were published in `srn_body/`
+in contract 1.3.0 (and later updated to c8 in contract 1.6.0). Original draft baseline: contract 1.2.0 on `main` @ `769673e7`.
 
 Evidence lives under `output/phenomorpher/skin-pilot/evidence/` (ignored):
 * `legs-back/`: client captures under white, warm and flat light;
@@ -621,7 +621,9 @@ most clearly in the client. Outputs are under `output/phenomorpher/joins-pilot/`
         idle, castup, conjure1, victoryfr, walk, run, sit, worship, meditate, getlowlp. The client was left running
         at idle. User, 2026-10-26: "looks good". c6 (combo-c6) is now the user-reviewed torso polish on top of b13.
       * Locked by the user as the current Human bodies (2026-10-26): `docs/phenomorpher/human-bodies-lock.md`, with
-        the hash manifest in `human-bodies-lock-c6.json`. It is not yet promoted into `srn_body/`.
+        the hash manifest in `human-bodies-lock-c6.json`. (At lock time it was not yet promoted into `srn_body/`;
+        the b13 female joins and c6 torso polish were subsequently published in `srn_body/` in contract 1.3.0 and
+        updated to c8 in contract 1.6.0.)
   * Tools snapshot (scratchpad copy): `joins-pilot/scratchpad-snapshot-2026-10-25/` (`joins/`, `skin/`,
     `stock-anim/`). Installed client hak: combo-v39.
   * Build time: 1,255 s, of which the bake is 1,190 s. Only the female pelvis, legs and shins change
@@ -689,9 +691,10 @@ native binaries with no ASCII masters in the repo, and the PM25 sources aren't o
 * Decompile the stock `pfh0_pelvis001`/`legl001`/`shinl001` the same way, as the reference stock join
   layout. The strict native decoder rejects stock BioWare binaries.
 
-**Step 1: `join-audit` command (read-only)**
-* Productionise the scratch measurement scripts (`joins.py`, `overlap.py`, `section.py`) as a
-  `phenomorpher join-audit` command: managed launch, declared inputs.
+**Step 1: `join-audit` command (read-only; planned in original draft, not implemented in `tools/phenomorpher/phenomorpher/cli.py` or `engine/`)**
+* Proposed productionising the scratch measurement scripts (`joins.py`, `overlap.py`, `section.py`) as a
+  `phenomorpher join-audit` command: managed launch, declared inputs. (In practice, the b13/c6 work ran via the
+  scratchpad scripts archived in `joins-pilot/scratchpad-snapshot-2026-10-25/` rather than a `cli.py` subcommand.)
 * Per join it reports:
   * the visible-surface crossing (which part is outermost per height and angle);
   * the normal angle across the crossing;
@@ -700,7 +703,7 @@ native binaries with no ASCII masters in the repo, and the PM25 sources aren't o
   * front, side and rear section images.
 * It writes the acceptance numbers for step 4.
 
-**Step 2: `join-taper` command (the edit)**
+**Step 2: `join-taper` command (the edit; planned in original draft, not implemented in `tools/phenomorpher/phenomorpher/cli.py` or `engine/`)**
 * Port the shared-junction math into a phenomorpher engine module:
   * `Cylinder` outer profiles about the bind-pose centre curve between the joint pivots;
   * `shared_targets`;

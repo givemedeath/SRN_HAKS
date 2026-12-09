@@ -1,5 +1,7 @@
 # `mdrnee_placeable.hak` cross-HAK audit
 
+> **Current-state note (historical import audit):** This report records the original `mdrnee_placeable.hak` import audit. Since it was written, `srn_t_srt04` (`srt04`, listed as a tile owner on 7 rows below) was retired and removed in PR #118, and subsequent tileset restyles and the `srn_plc_pbr` PBR companion pack removed 29 of the 65 listed files from `srn_placeable` and introduced intentional byte differences on 16 cross-pack duplicate pairs (against `srn_door` and `srn_plc_pbr`).
+
 This audit compares the full placeables archive with the previously imported `mdrnee_tile.hak`, `mdrnee_audio.hak` landing packs, and every current `srn_*` source directory.
 
 - Placeable resources: 15256
@@ -123,4 +125,4 @@ runtime order sensitivity while keeping every consuming pack self-contained:
 
 The complete exception registry is `mdrnee_texture-equivalence-exceptions.json`; apply it with
 `tools/Resolve-MdrneeEquivalentTextures.ps1 -Apply`. The declarations remain in
-`hakbuilder.json` as reviewed cross-pack exceptions, but their staged bytes are now identical.
+`hakbuilder.json` as reviewed cross-pack exceptions; their staged bytes were identical at import time, though later tileset restyles and the `srn_plc_pbr` PBR upfit have since removed 29 of the 65 listed files from `srn_placeable` and left 16 cross-pack duplicate pairs differing in bytes (`dgt04_chrome.dds` and `shiny_elevator.dds` vs `srn_door`, and 14 textures vs `srn_plc_pbr`).

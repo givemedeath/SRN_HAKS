@@ -1,6 +1,6 @@
 # Adopt head texture steps 1-5 into headkit (plan)
 
-Approved by the user 2026-10-30. Status: in progress.
+Approved by the user 2026-10-30. Status: complete (adopted and shipped in `tools/headkit/` as an opt-in feature; see Results below).
 
 **Naming change during implementation:** `features` is already the manifest's feature-inventory key, so the new stage is `masks` (manifest section `faceMasks`) and the modules are `face_masks.py`, `face_encode.py` and `quality.py`. The tone switch is `tone.faceTreatment`. Wherever the plan below says `features`, read `masks` / `faceMasks`.
 
@@ -76,7 +76,7 @@ Changes to existing files:
 - **Embree:** the features stage needs Embree 4.4.0 (`trellis-embreex-python-libs-v1/embreex.libs/embree4.dll`). The race-heads bindings currently point at pymeshlab's 4.3.3, so validation copies get bindings with 4.4.0. No version-gate relaxation.
 
 **Docs:**
-- `docs/heads/head-generation-toolkit.md`: a new "Face features (optional)" section covering manifest keys, the review points (features QA sheet, quality report), and that the quality gate must pass before a client check.
+- `docs/heads/head-generation-toolkit.md`: a new `7a. **Face masks (optional, all together):**` section covering manifest keys, the review points (masks QA sheet, quality report), and that the quality gate must pass before a client check.
 - `docs/heads/head-texture-quality-plan.md`: adoption status.
 - `docs/heads/race-heads-v1-runbook.md`: rows for the guards that moved into headkit.
 - Example manifest under `tools/headkit/examples/`.

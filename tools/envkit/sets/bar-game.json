@@ -1,0 +1,2499 @@
+{
+ "models": {
+  "ek_bar_c_s1": {
+   "source": "bar/club-straight1-s0",
+   "height": 1.1,
+   "colour": 1024,
+   "square": false,
+   "lit": [
+    {
+     "part": "light strip under the top",
+     "box": [
+      [
+       -0.51,
+       -0.36,
+       0.995
+      ],
+      [
+       0.51,
+       0.36,
+       1.045
+      ]
+     ],
+     "saturation": 0.6,
+     "value": 0.6
+    }
+   ],
+   "measuredAt": {
+    "height": 1.1,
+    "square": false
+   },
+   "placeable": {
+    "label": "Bar Counter, Club, Straight 1 m",
+    "sound": 28,
+    "category": 218,
+    "light": null
+   }
+  },
+  "ek_bar_c_s2": {
+   "source": "bar/club-straight2-s0",
+   "height": 1.1,
+   "colour": 1024,
+   "square": false,
+   "lit": [
+    {
+     "part": "light strip under the top",
+     "box": [
+      [
+       -1.01,
+       -0.36,
+       0.995
+      ],
+      [
+       1.01,
+       0.36,
+       1.045
+      ]
+     ],
+     "saturation": 0.6,
+     "value": 0.6
+    }
+   ],
+   "measuredAt": {
+    "height": 1.1,
+    "square": false
+   },
+   "placeable": {
+    "label": "Bar Counter, Club, Straight 2 m",
+    "sound": 28,
+    "category": 218,
+    "light": null
+   },
+   "skin": "ek_bar_c_s1"
+  },
+  "ek_bar_c_s3": {
+   "source": "bar/club-straight3-s0",
+   "height": 1.1,
+   "colour": 1024,
+   "square": false,
+   "lit": [
+    {
+     "part": "light strip under the top",
+     "box": [
+      [
+       -1.51,
+       -0.36,
+       0.995
+      ],
+      [
+       1.51,
+       0.36,
+       1.045
+      ]
+     ],
+     "saturation": 0.6,
+     "value": 0.6
+    }
+   ],
+   "measuredAt": {
+    "height": 1.1,
+    "square": false
+   },
+   "placeable": {
+    "label": "Bar Counter, Club, Straight 3 m",
+    "sound": 28,
+    "category": 218,
+    "light": null
+   },
+   "skin": "ek_bar_c_s1"
+  },
+  "ek_bar_c_cout": {
+   "source": "bar/club-cornerout-s0",
+   "height": 1.1,
+   "colour": 1024,
+   "square": false,
+   "lit": [
+    {
+     "part": "light strip under the top",
+     "box": [
+      [
+       -0.71,
+       -0.71,
+       0.995
+      ],
+      [
+       0.71,
+       0.71,
+       1.045
+      ]
+     ],
+     "saturation": 0.6,
+     "value": 0.6
+    }
+   ],
+   "measuredAt": {
+    "height": 1.1,
+    "square": false
+   },
+   "placeable": {
+    "label": "Bar Counter, Club, Corner, Outside",
+    "sound": 28,
+    "category": 218,
+    "light": null
+   },
+   "skin": "ek_bar_c_s1",
+   "blocks": [
+    [
+     [
+      -0.7,
+      0.7
+     ],
+     [
+      -0.3377,
+      0.6523
+     ],
+     [
+      -0.5188,
+      -0.0239
+     ],
+     [
+      -0.7,
+      -0.0
+     ]
+    ],
+    [
+     [
+      -0.3377,
+      0.6523
+     ],
+     [
+      -0.0,
+      0.5124
+     ],
+     [
+      -0.35,
+      -0.0938
+     ],
+     [
+      -0.5188,
+      -0.0239
+     ]
+    ],
+    [
+     [
+      -0.0,
+      0.5124
+     ],
+     [
+      0.2899,
+      0.2899
+     ],
+     [
+      -0.205,
+      -0.205
+     ],
+     [
+      -0.35,
+      -0.0938
+     ]
+    ],
+    [
+     [
+      0.2899,
+      0.2899
+     ],
+     [
+      0.5124,
+      0.0
+     ],
+     [
+      -0.0938,
+      -0.35
+     ],
+     [
+      -0.205,
+      -0.205
+     ]
+    ],
+    [
+     [
+      0.5124,
+      0.0
+     ],
+     [
+      0.6523,
+      -0.3377
+     ],
+     [
+      -0.0239,
+      -0.5188
+     ],
+     [
+      -0.0938,
+      -0.35
+     ]
+    ],
+    [
+     [
+      0.6523,
+      -0.3377
+     ],
+     [
+      0.7,
+      -0.7
+     ],
+     [
+      0.0,
+      -0.7
+     ],
+     [
+      -0.0239,
+      -0.5188
+     ]
+    ]
+   ]
+  },
+  "ek_bar_c_cin": {
+   "source": "bar/club-cornerin-s0",
+   "height": 1.1,
+   "colour": 1024,
+   "square": false,
+   "lit": [
+    {
+     "part": "light strip under the top",
+     "box": [
+      [
+       -0.71,
+       -0.71,
+       0.995
+      ],
+      [
+       0.71,
+       0.71,
+       1.045
+      ]
+     ],
+     "saturation": 0.6,
+     "value": 0.6
+    }
+   ],
+   "measuredAt": {
+    "height": 1.1,
+    "square": false
+   },
+   "placeable": {
+    "label": "Bar Counter, Club, Corner, Inside",
+    "sound": 28,
+    "category": 218,
+    "light": null
+   },
+   "skin": "ek_bar_c_s1",
+   "blocks": [
+    [
+     [
+      -0.7,
+      0.0
+     ],
+     [
+      -0.5188,
+      0.0239
+     ],
+     [
+      -0.3377,
+      -0.6523
+     ],
+     [
+      -0.7,
+      -0.7
+     ]
+    ],
+    [
+     [
+      -0.5188,
+      0.0239
+     ],
+     [
+      -0.35,
+      0.0938
+     ],
+     [
+      -0.0,
+      -0.5124
+     ],
+     [
+      -0.3377,
+      -0.6523
+     ]
+    ],
+    [
+     [
+      -0.35,
+      0.0938
+     ],
+     [
+      -0.205,
+      0.205
+     ],
+     [
+      0.2899,
+      -0.2899
+     ],
+     [
+      -0.0,
+      -0.5124
+     ]
+    ],
+    [
+     [
+      -0.205,
+      0.205
+     ],
+     [
+      -0.0938,
+      0.35
+     ],
+     [
+      0.5124,
+      -0.0
+     ],
+     [
+      0.2899,
+      -0.2899
+     ]
+    ],
+    [
+     [
+      -0.0938,
+      0.35
+     ],
+     [
+      -0.0239,
+      0.5188
+     ],
+     [
+      0.6523,
+      0.3377
+     ],
+     [
+      0.5124,
+      -0.0
+     ]
+    ],
+    [
+     [
+      -0.0239,
+      0.5188
+     ],
+     [
+      0.0,
+      0.7
+     ],
+     [
+      0.7,
+      0.7
+     ],
+     [
+      0.6523,
+      0.3377
+     ]
+    ]
+   ]
+  },
+  "ek_bar_c_end": {
+   "source": "bar/club-end-s0",
+   "height": 1.1,
+   "colour": 1024,
+   "square": false,
+   "lit": [
+    {
+     "part": "light strip under the top",
+     "box": [
+      [
+       -0.185,
+       -0.36,
+       0.995
+      ],
+      [
+       0.185,
+       0.36,
+       1.045
+      ]
+     ],
+     "saturation": 0.6,
+     "value": 0.6
+    }
+   ],
+   "measuredAt": {
+    "height": 1.1,
+    "square": false
+   },
+   "placeable": {
+    "label": "Bar Counter, Club, End Cap",
+    "sound": 28,
+    "category": 218,
+    "light": null
+   },
+   "skin": "ek_bar_c_s1"
+  },
+  "ek_bar_n_s1": {
+   "source": "bar/neon-straight1-s0",
+   "height": 1.1,
+   "colour": 1024,
+   "square": false,
+   "lit": [
+    {
+     "part": "light strip under the top",
+     "box": [
+      [
+       -0.51,
+       -0.36,
+       0.995
+      ],
+      [
+       0.51,
+       0.36,
+       1.045
+      ]
+     ],
+     "saturation": 0.5,
+     "value": 0.6
+    },
+    {
+     "part": "lines of light in the panels",
+     "box": [
+      [
+       -0.51,
+       -0.36,
+       0.14
+      ],
+      [
+       0.51,
+       0.36,
+       0.99
+      ]
+     ],
+     "saturation": 0.5,
+     "value": 0.55
+    },
+    {
+     "part": "light in the top's edge",
+     "box": [
+      [
+       -0.51,
+       -0.36,
+       1.038
+      ],
+      [
+       0.51,
+       0.36,
+       1.105
+      ]
+     ],
+     "saturation": 0.5,
+     "value": 0.55
+    }
+   ],
+   "measuredAt": {
+    "height": 1.1,
+    "square": false
+   },
+   "placeable": {
+    "label": "Bar Counter, Neon, Straight 1 m",
+    "sound": 28,
+    "category": 218,
+    "light": null
+   }
+  },
+  "ek_bar_n_s2": {
+   "source": "bar/neon-straight2-s0",
+   "height": 1.1,
+   "colour": 1024,
+   "square": false,
+   "lit": [
+    {
+     "part": "light strip under the top",
+     "box": [
+      [
+       -1.01,
+       -0.36,
+       0.995
+      ],
+      [
+       1.01,
+       0.36,
+       1.045
+      ]
+     ],
+     "saturation": 0.5,
+     "value": 0.6
+    },
+    {
+     "part": "lines of light in the panels",
+     "box": [
+      [
+       -1.01,
+       -0.36,
+       0.14
+      ],
+      [
+       1.01,
+       0.36,
+       0.99
+      ]
+     ],
+     "saturation": 0.5,
+     "value": 0.55
+    },
+    {
+     "part": "light in the top's edge",
+     "box": [
+      [
+       -1.01,
+       -0.36,
+       1.038
+      ],
+      [
+       1.01,
+       0.36,
+       1.105
+      ]
+     ],
+     "saturation": 0.5,
+     "value": 0.55
+    }
+   ],
+   "measuredAt": {
+    "height": 1.1,
+    "square": false
+   },
+   "placeable": {
+    "label": "Bar Counter, Neon, Straight 2 m",
+    "sound": 28,
+    "category": 218,
+    "light": null
+   },
+   "skin": "ek_bar_n_s1"
+  },
+  "ek_bar_n_s3": {
+   "source": "bar/neon-straight3-s0",
+   "height": 1.1,
+   "colour": 1024,
+   "square": false,
+   "lit": [
+    {
+     "part": "light strip under the top",
+     "box": [
+      [
+       -1.51,
+       -0.36,
+       0.995
+      ],
+      [
+       1.51,
+       0.36,
+       1.045
+      ]
+     ],
+     "saturation": 0.5,
+     "value": 0.6
+    },
+    {
+     "part": "lines of light in the panels",
+     "box": [
+      [
+       -1.51,
+       -0.36,
+       0.14
+      ],
+      [
+       1.51,
+       0.36,
+       0.99
+      ]
+     ],
+     "saturation": 0.5,
+     "value": 0.55
+    },
+    {
+     "part": "light in the top's edge",
+     "box": [
+      [
+       -1.51,
+       -0.36,
+       1.038
+      ],
+      [
+       1.51,
+       0.36,
+       1.105
+      ]
+     ],
+     "saturation": 0.5,
+     "value": 0.55
+    }
+   ],
+   "measuredAt": {
+    "height": 1.1,
+    "square": false
+   },
+   "placeable": {
+    "label": "Bar Counter, Neon, Straight 3 m",
+    "sound": 28,
+    "category": 218,
+    "light": null
+   },
+   "skin": "ek_bar_n_s1"
+  },
+  "ek_bar_n_cout": {
+   "source": "bar/neon-cornerout-s0",
+   "height": 1.1,
+   "colour": 1024,
+   "square": false,
+   "lit": [
+    {
+     "part": "light strip under the top",
+     "box": [
+      [
+       -0.71,
+       -0.71,
+       0.995
+      ],
+      [
+       0.71,
+       0.71,
+       1.045
+      ]
+     ],
+     "saturation": 0.5,
+     "value": 0.6
+    },
+    {
+     "part": "lines of light in the panels",
+     "box": [
+      [
+       -0.71,
+       -0.71,
+       0.14
+      ],
+      [
+       0.71,
+       0.71,
+       0.99
+      ]
+     ],
+     "saturation": 0.5,
+     "value": 0.55
+    },
+    {
+     "part": "light in the top's edge",
+     "box": [
+      [
+       -0.71,
+       -0.71,
+       1.038
+      ],
+      [
+       0.71,
+       0.71,
+       1.105
+      ]
+     ],
+     "saturation": 0.5,
+     "value": 0.55
+    }
+   ],
+   "measuredAt": {
+    "height": 1.1,
+    "square": false
+   },
+   "placeable": {
+    "label": "Bar Counter, Neon, Corner, Outside",
+    "sound": 28,
+    "category": 218,
+    "light": null
+   },
+   "skin": "ek_bar_n_s1",
+   "blocks": [
+    [
+     [
+      -0.7,
+      0.7
+     ],
+     [
+      -0.3377,
+      0.6523
+     ],
+     [
+      -0.5188,
+      -0.0239
+     ],
+     [
+      -0.7,
+      -0.0
+     ]
+    ],
+    [
+     [
+      -0.3377,
+      0.6523
+     ],
+     [
+      -0.0,
+      0.5124
+     ],
+     [
+      -0.35,
+      -0.0938
+     ],
+     [
+      -0.5188,
+      -0.0239
+     ]
+    ],
+    [
+     [
+      -0.0,
+      0.5124
+     ],
+     [
+      0.2899,
+      0.2899
+     ],
+     [
+      -0.205,
+      -0.205
+     ],
+     [
+      -0.35,
+      -0.0938
+     ]
+    ],
+    [
+     [
+      0.2899,
+      0.2899
+     ],
+     [
+      0.5124,
+      0.0
+     ],
+     [
+      -0.0938,
+      -0.35
+     ],
+     [
+      -0.205,
+      -0.205
+     ]
+    ],
+    [
+     [
+      0.5124,
+      0.0
+     ],
+     [
+      0.6523,
+      -0.3377
+     ],
+     [
+      -0.0239,
+      -0.5188
+     ],
+     [
+      -0.0938,
+      -0.35
+     ]
+    ],
+    [
+     [
+      0.6523,
+      -0.3377
+     ],
+     [
+      0.7,
+      -0.7
+     ],
+     [
+      0.0,
+      -0.7
+     ],
+     [
+      -0.0239,
+      -0.5188
+     ]
+    ]
+   ]
+  },
+  "ek_bar_n_cin": {
+   "source": "bar/neon-cornerin-s0",
+   "height": 1.1,
+   "colour": 1024,
+   "square": false,
+   "lit": [
+    {
+     "part": "light strip under the top",
+     "box": [
+      [
+       -0.71,
+       -0.71,
+       0.995
+      ],
+      [
+       0.71,
+       0.71,
+       1.045
+      ]
+     ],
+     "saturation": 0.5,
+     "value": 0.6
+    },
+    {
+     "part": "lines of light in the panels",
+     "box": [
+      [
+       -0.71,
+       -0.71,
+       0.14
+      ],
+      [
+       0.71,
+       0.71,
+       0.99
+      ]
+     ],
+     "saturation": 0.5,
+     "value": 0.55
+    },
+    {
+     "part": "light in the top's edge",
+     "box": [
+      [
+       -0.71,
+       -0.71,
+       1.038
+      ],
+      [
+       0.71,
+       0.71,
+       1.105
+      ]
+     ],
+     "saturation": 0.5,
+     "value": 0.55
+    }
+   ],
+   "measuredAt": {
+    "height": 1.1,
+    "square": false
+   },
+   "placeable": {
+    "label": "Bar Counter, Neon, Corner, Inside",
+    "sound": 28,
+    "category": 218,
+    "light": null
+   },
+   "skin": "ek_bar_n_s1",
+   "blocks": [
+    [
+     [
+      -0.7,
+      0.0
+     ],
+     [
+      -0.5188,
+      0.0239
+     ],
+     [
+      -0.3377,
+      -0.6523
+     ],
+     [
+      -0.7,
+      -0.7
+     ]
+    ],
+    [
+     [
+      -0.5188,
+      0.0239
+     ],
+     [
+      -0.35,
+      0.0938
+     ],
+     [
+      -0.0,
+      -0.5124
+     ],
+     [
+      -0.3377,
+      -0.6523
+     ]
+    ],
+    [
+     [
+      -0.35,
+      0.0938
+     ],
+     [
+      -0.205,
+      0.205
+     ],
+     [
+      0.2899,
+      -0.2899
+     ],
+     [
+      -0.0,
+      -0.5124
+     ]
+    ],
+    [
+     [
+      -0.205,
+      0.205
+     ],
+     [
+      -0.0938,
+      0.35
+     ],
+     [
+      0.5124,
+      -0.0
+     ],
+     [
+      0.2899,
+      -0.2899
+     ]
+    ],
+    [
+     [
+      -0.0938,
+      0.35
+     ],
+     [
+      -0.0239,
+      0.5188
+     ],
+     [
+      0.6523,
+      0.3377
+     ],
+     [
+      0.5124,
+      -0.0
+     ]
+    ],
+    [
+     [
+      -0.0239,
+      0.5188
+     ],
+     [
+      0.0,
+      0.7
+     ],
+     [
+      0.7,
+      0.7
+     ],
+     [
+      0.6523,
+      0.3377
+     ]
+    ]
+   ]
+  },
+  "ek_bar_n_end": {
+   "source": "bar/neon-end-s0",
+   "height": 1.1,
+   "colour": 1024,
+   "square": false,
+   "lit": [
+    {
+     "part": "light strip under the top",
+     "box": [
+      [
+       -0.185,
+       -0.36,
+       0.995
+      ],
+      [
+       0.185,
+       0.36,
+       1.045
+      ]
+     ],
+     "saturation": 0.5,
+     "value": 0.6
+    },
+    {
+     "part": "lines of light in the panels",
+     "box": [
+      [
+       -0.185,
+       -0.36,
+       0.14
+      ],
+      [
+       0.185,
+       0.36,
+       0.99
+      ]
+     ],
+     "saturation": 0.5,
+     "value": 0.55
+    },
+    {
+     "part": "light in the top's edge",
+     "box": [
+      [
+       -0.185,
+       -0.36,
+       1.038
+      ],
+      [
+       0.185,
+       0.36,
+       1.105
+      ]
+     ],
+     "saturation": 0.5,
+     "value": 0.55
+    }
+   ],
+   "measuredAt": {
+    "height": 1.1,
+    "square": false
+   },
+   "placeable": {
+    "label": "Bar Counter, Neon, End Cap",
+    "sound": 28,
+    "category": 218,
+    "light": null
+   },
+   "skin": "ek_bar_n_s1"
+  },
+  "ek_bar_s_s1": {
+   "source": "bar/scrap-straight1-s0",
+   "height": 1.1,
+   "colour": 1024,
+   "square": false,
+   "placeable": {
+    "label": "Bar Counter, Scrap, Straight 1 m",
+    "sound": 28,
+    "category": 218
+   }
+  },
+  "ek_bar_s_s2": {
+   "source": "bar/scrap-straight2-s0",
+   "height": 1.1,
+   "colour": 1024,
+   "square": false,
+   "placeable": {
+    "label": "Bar Counter, Scrap, Straight 2 m",
+    "sound": 28,
+    "category": 218
+   },
+   "skin": "ek_bar_s_s1"
+  },
+  "ek_bar_s_s3": {
+   "source": "bar/scrap-straight3-s0",
+   "height": 1.1,
+   "colour": 1024,
+   "square": false,
+   "placeable": {
+    "label": "Bar Counter, Scrap, Straight 3 m",
+    "sound": 28,
+    "category": 218
+   },
+   "skin": "ek_bar_s_s1"
+  },
+  "ek_bar_s_cout": {
+   "source": "bar/scrap-cornerout-s0",
+   "height": 1.1,
+   "colour": 1024,
+   "square": false,
+   "placeable": {
+    "label": "Bar Counter, Scrap, Corner, Outside",
+    "sound": 28,
+    "category": 218
+   },
+   "skin": "ek_bar_s_s1",
+   "blocks": [
+    [
+     [
+      -0.7,
+      0.7
+     ],
+     [
+      -0.3377,
+      0.6523
+     ],
+     [
+      -0.5188,
+      -0.0239
+     ],
+     [
+      -0.7,
+      -0.0
+     ]
+    ],
+    [
+     [
+      -0.3377,
+      0.6523
+     ],
+     [
+      -0.0,
+      0.5124
+     ],
+     [
+      -0.35,
+      -0.0938
+     ],
+     [
+      -0.5188,
+      -0.0239
+     ]
+    ],
+    [
+     [
+      -0.0,
+      0.5124
+     ],
+     [
+      0.2899,
+      0.2899
+     ],
+     [
+      -0.205,
+      -0.205
+     ],
+     [
+      -0.35,
+      -0.0938
+     ]
+    ],
+    [
+     [
+      0.2899,
+      0.2899
+     ],
+     [
+      0.5124,
+      0.0
+     ],
+     [
+      -0.0938,
+      -0.35
+     ],
+     [
+      -0.205,
+      -0.205
+     ]
+    ],
+    [
+     [
+      0.5124,
+      0.0
+     ],
+     [
+      0.6523,
+      -0.3377
+     ],
+     [
+      -0.0239,
+      -0.5188
+     ],
+     [
+      -0.0938,
+      -0.35
+     ]
+    ],
+    [
+     [
+      0.6523,
+      -0.3377
+     ],
+     [
+      0.7,
+      -0.7
+     ],
+     [
+      0.0,
+      -0.7
+     ],
+     [
+      -0.0239,
+      -0.5188
+     ]
+    ]
+   ],
+   "measuredAt": {
+    "height": 1.1,
+    "square": false
+   }
+  },
+  "ek_bar_s_cin": {
+   "source": "bar/scrap-cornerin-s0",
+   "height": 1.1,
+   "colour": 1024,
+   "square": false,
+   "placeable": {
+    "label": "Bar Counter, Scrap, Corner, Inside",
+    "sound": 28,
+    "category": 218
+   },
+   "skin": "ek_bar_s_s1",
+   "blocks": [
+    [
+     [
+      -0.7,
+      0.0
+     ],
+     [
+      -0.5188,
+      0.0239
+     ],
+     [
+      -0.3377,
+      -0.6523
+     ],
+     [
+      -0.7,
+      -0.7
+     ]
+    ],
+    [
+     [
+      -0.5188,
+      0.0239
+     ],
+     [
+      -0.35,
+      0.0938
+     ],
+     [
+      -0.0,
+      -0.5124
+     ],
+     [
+      -0.3377,
+      -0.6523
+     ]
+    ],
+    [
+     [
+      -0.35,
+      0.0938
+     ],
+     [
+      -0.205,
+      0.205
+     ],
+     [
+      0.2899,
+      -0.2899
+     ],
+     [
+      -0.0,
+      -0.5124
+     ]
+    ],
+    [
+     [
+      -0.205,
+      0.205
+     ],
+     [
+      -0.0938,
+      0.35
+     ],
+     [
+      0.5124,
+      -0.0
+     ],
+     [
+      0.2899,
+      -0.2899
+     ]
+    ],
+    [
+     [
+      -0.0938,
+      0.35
+     ],
+     [
+      -0.0239,
+      0.5188
+     ],
+     [
+      0.6523,
+      0.3377
+     ],
+     [
+      0.5124,
+      -0.0
+     ]
+    ],
+    [
+     [
+      -0.0239,
+      0.5188
+     ],
+     [
+      0.0,
+      0.7
+     ],
+     [
+      0.7,
+      0.7
+     ],
+     [
+      0.6523,
+      0.3377
+     ]
+    ]
+   ],
+   "measuredAt": {
+    "height": 1.1,
+    "square": false
+   }
+  },
+  "ek_bar_s_end": {
+   "source": "bar/scrap-end-s0",
+   "height": 1.1,
+   "colour": 1024,
+   "square": false,
+   "placeable": {
+    "label": "Bar Counter, Scrap, End Cap",
+    "sound": 28,
+    "category": 218
+   },
+   "skin": "ek_bar_s_s1"
+  },
+  "ek_bar_l_s1": {
+   "source": "bar/lounge-straight1-s0",
+   "height": 1.1,
+   "colour": 1024,
+   "square": false,
+   "lit": [
+    {
+     "part": "light strip under the top",
+     "box": [
+      [
+       -0.51,
+       -0.36,
+       0.995
+      ],
+      [
+       0.51,
+       0.36,
+       1.045
+      ]
+     ],
+     "saturation": 0.3,
+     "value": 0.8
+    }
+   ],
+   "measuredAt": {
+    "height": 1.1,
+    "square": false
+   },
+   "placeable": {
+    "label": "Bar Counter, Lounge, Straight 1 m",
+    "sound": 18,
+    "category": 218,
+    "light": null
+   }
+  },
+  "ek_bar_l_s2": {
+   "source": "bar/lounge-straight2-s0",
+   "height": 1.1,
+   "colour": 1024,
+   "square": false,
+   "lit": [
+    {
+     "part": "light strip under the top",
+     "box": [
+      [
+       -1.01,
+       -0.36,
+       0.995
+      ],
+      [
+       1.01,
+       0.36,
+       1.045
+      ]
+     ],
+     "saturation": 0.3,
+     "value": 0.8
+    }
+   ],
+   "measuredAt": {
+    "height": 1.1,
+    "square": false
+   },
+   "placeable": {
+    "label": "Bar Counter, Lounge, Straight 2 m",
+    "sound": 18,
+    "category": 218,
+    "light": null
+   },
+   "skin": "ek_bar_l_s1"
+  },
+  "ek_bar_l_s3": {
+   "source": "bar/lounge-straight3-s0",
+   "height": 1.1,
+   "colour": 1024,
+   "square": false,
+   "lit": [
+    {
+     "part": "light strip under the top",
+     "box": [
+      [
+       -1.51,
+       -0.36,
+       0.995
+      ],
+      [
+       1.51,
+       0.36,
+       1.045
+      ]
+     ],
+     "saturation": 0.3,
+     "value": 0.8
+    }
+   ],
+   "measuredAt": {
+    "height": 1.1,
+    "square": false
+   },
+   "placeable": {
+    "label": "Bar Counter, Lounge, Straight 3 m",
+    "sound": 18,
+    "category": 218,
+    "light": null
+   },
+   "skin": "ek_bar_l_s1"
+  },
+  "ek_bar_l_cout": {
+   "source": "bar/lounge-cornerout-s0",
+   "height": 1.1,
+   "colour": 1024,
+   "square": false,
+   "lit": [
+    {
+     "part": "light strip under the top",
+     "box": [
+      [
+       -0.71,
+       -0.71,
+       0.995
+      ],
+      [
+       0.71,
+       0.71,
+       1.045
+      ]
+     ],
+     "saturation": 0.3,
+     "value": 0.8
+    }
+   ],
+   "measuredAt": {
+    "height": 1.1,
+    "square": false
+   },
+   "placeable": {
+    "label": "Bar Counter, Lounge, Corner, Outside",
+    "sound": 18,
+    "category": 218,
+    "light": null
+   },
+   "skin": "ek_bar_l_s1",
+   "blocks": [
+    [
+     [
+      -0.7,
+      0.7
+     ],
+     [
+      -0.3377,
+      0.6523
+     ],
+     [
+      -0.5188,
+      -0.0239
+     ],
+     [
+      -0.7,
+      -0.0
+     ]
+    ],
+    [
+     [
+      -0.3377,
+      0.6523
+     ],
+     [
+      -0.0,
+      0.5124
+     ],
+     [
+      -0.35,
+      -0.0938
+     ],
+     [
+      -0.5188,
+      -0.0239
+     ]
+    ],
+    [
+     [
+      -0.0,
+      0.5124
+     ],
+     [
+      0.2899,
+      0.2899
+     ],
+     [
+      -0.205,
+      -0.205
+     ],
+     [
+      -0.35,
+      -0.0938
+     ]
+    ],
+    [
+     [
+      0.2899,
+      0.2899
+     ],
+     [
+      0.5124,
+      0.0
+     ],
+     [
+      -0.0938,
+      -0.35
+     ],
+     [
+      -0.205,
+      -0.205
+     ]
+    ],
+    [
+     [
+      0.5124,
+      0.0
+     ],
+     [
+      0.6523,
+      -0.3377
+     ],
+     [
+      -0.0239,
+      -0.5188
+     ],
+     [
+      -0.0938,
+      -0.35
+     ]
+    ],
+    [
+     [
+      0.6523,
+      -0.3377
+     ],
+     [
+      0.7,
+      -0.7
+     ],
+     [
+      0.0,
+      -0.7
+     ],
+     [
+      -0.0239,
+      -0.5188
+     ]
+    ]
+   ]
+  },
+  "ek_bar_l_cin": {
+   "source": "bar/lounge-cornerin-s0",
+   "height": 1.1,
+   "colour": 1024,
+   "square": false,
+   "lit": [
+    {
+     "part": "light strip under the top",
+     "box": [
+      [
+       -0.71,
+       -0.71,
+       0.995
+      ],
+      [
+       0.71,
+       0.71,
+       1.045
+      ]
+     ],
+     "saturation": 0.3,
+     "value": 0.8
+    }
+   ],
+   "measuredAt": {
+    "height": 1.1,
+    "square": false
+   },
+   "placeable": {
+    "label": "Bar Counter, Lounge, Corner, Inside",
+    "sound": 18,
+    "category": 218,
+    "light": null
+   },
+   "skin": "ek_bar_l_s1",
+   "blocks": [
+    [
+     [
+      -0.7,
+      0.0
+     ],
+     [
+      -0.5188,
+      0.0239
+     ],
+     [
+      -0.3377,
+      -0.6523
+     ],
+     [
+      -0.7,
+      -0.7
+     ]
+    ],
+    [
+     [
+      -0.5188,
+      0.0239
+     ],
+     [
+      -0.35,
+      0.0938
+     ],
+     [
+      -0.0,
+      -0.5124
+     ],
+     [
+      -0.3377,
+      -0.6523
+     ]
+    ],
+    [
+     [
+      -0.35,
+      0.0938
+     ],
+     [
+      -0.205,
+      0.205
+     ],
+     [
+      0.2899,
+      -0.2899
+     ],
+     [
+      -0.0,
+      -0.5124
+     ]
+    ],
+    [
+     [
+      -0.205,
+      0.205
+     ],
+     [
+      -0.0938,
+      0.35
+     ],
+     [
+      0.5124,
+      -0.0
+     ],
+     [
+      0.2899,
+      -0.2899
+     ]
+    ],
+    [
+     [
+      -0.0938,
+      0.35
+     ],
+     [
+      -0.0239,
+      0.5188
+     ],
+     [
+      0.6523,
+      0.3377
+     ],
+     [
+      0.5124,
+      -0.0
+     ]
+    ],
+    [
+     [
+      -0.0239,
+      0.5188
+     ],
+     [
+      0.0,
+      0.7
+     ],
+     [
+      0.7,
+      0.7
+     ],
+     [
+      0.6523,
+      0.3377
+     ]
+    ]
+   ]
+  },
+  "ek_bar_l_end": {
+   "source": "bar/lounge-end-s0",
+   "height": 1.1,
+   "colour": 1024,
+   "square": false,
+   "lit": [
+    {
+     "part": "light strip under the top",
+     "box": [
+      [
+       -0.185,
+       -0.36,
+       0.995
+      ],
+      [
+       0.185,
+       0.36,
+       1.045
+      ]
+     ],
+     "saturation": 0.3,
+     "value": 0.8
+    }
+   ],
+   "measuredAt": {
+    "height": 1.1,
+    "square": false
+   },
+   "placeable": {
+    "label": "Bar Counter, Lounge, End Cap",
+    "sound": 18,
+    "category": 218,
+    "light": null
+   },
+   "skin": "ek_bar_l_s1"
+  },
+  "ek_bar_c_bb1": {
+   "source": "bar/club-backbar1-s0",
+   "height": 2.16,
+   "colour": 1024,
+   "square": false,
+   "lit": [
+    {
+     "part": "the lit back behind the bottles",
+     "box": [
+      [
+       -0.51,
+       -0.24,
+       1.102
+      ],
+      [
+       0.51,
+       -0.22,
+       2.078
+      ]
+     ]
+    },
+    {
+     "part": "light strip under the top",
+     "box": [
+      [
+       -0.51,
+       -0.25,
+       0.995
+      ],
+      [
+       0.51,
+       0.26,
+       1.045
+      ]
+     ],
+     "saturation": 0.6,
+     "value": 0.6
+    }
+   ],
+   "measuredAt": {
+    "height": 2.16,
+    "square": false
+   },
+   "placeable": {
+    "label": "Back Bar, Club, 1 m",
+    "sound": 28,
+    "category": 218,
+    "light": null
+   }
+  },
+  "ek_bar_c_bb2": {
+   "source": "bar/club-backbar2-s0",
+   "height": 2.16,
+   "colour": 1024,
+   "square": false,
+   "lit": [
+    {
+     "part": "the lit back behind the bottles",
+     "box": [
+      [
+       -1.01,
+       -0.24,
+       1.102
+      ],
+      [
+       1.01,
+       -0.22,
+       2.078
+      ]
+     ]
+    },
+    {
+     "part": "light strip under the top",
+     "box": [
+      [
+       -1.01,
+       -0.25,
+       0.995
+      ],
+      [
+       1.01,
+       0.26,
+       1.045
+      ]
+     ],
+     "saturation": 0.6,
+     "value": 0.6
+    }
+   ],
+   "measuredAt": {
+    "height": 2.16,
+    "square": false
+   },
+   "placeable": {
+    "label": "Back Bar, Club, 2 m",
+    "sound": 28,
+    "category": 218,
+    "light": null
+   },
+   "skin": "ek_bar_c_bb1"
+  },
+  "ek_bar_n_bb1": {
+   "source": "bar/neon-backbar1-s0",
+   "height": 2.16,
+   "colour": 1024,
+   "square": false,
+   "lit": [
+    {
+     "part": "the lit back behind the bottles",
+     "box": [
+      [
+       -0.51,
+       -0.24,
+       1.102
+      ],
+      [
+       0.51,
+       -0.22,
+       2.078
+      ]
+     ]
+    },
+    {
+     "part": "light strip under the top",
+     "box": [
+      [
+       -0.51,
+       -0.25,
+       0.995
+      ],
+      [
+       0.51,
+       0.26,
+       1.045
+      ]
+     ],
+     "saturation": 0.5,
+     "value": 0.6
+    },
+    {
+     "part": "lines of light in the panels",
+     "box": [
+      [
+       -0.51,
+       0.0,
+       0.14
+      ],
+      [
+       0.51,
+       0.26,
+       0.99
+      ]
+     ],
+     "saturation": 0.5,
+     "value": 0.55
+    },
+    {
+     "part": "light in the edges of the top and the shelves",
+     "box": [
+      [
+       -0.51,
+       0.045,
+       1.038
+      ],
+      [
+       0.51,
+       0.26,
+       2.165
+      ]
+     ],
+     "saturation": 0.5,
+     "value": 0.55
+    }
+   ],
+   "measuredAt": {
+    "height": 2.16,
+    "square": false
+   },
+   "placeable": {
+    "label": "Back Bar, Neon, 1 m",
+    "sound": 28,
+    "category": 218,
+    "light": null
+   }
+  },
+  "ek_bar_n_bb2": {
+   "source": "bar/neon-backbar2-s0",
+   "height": 2.16,
+   "colour": 1024,
+   "square": false,
+   "lit": [
+    {
+     "part": "the lit back behind the bottles",
+     "box": [
+      [
+       -1.01,
+       -0.24,
+       1.102
+      ],
+      [
+       1.01,
+       -0.22,
+       2.078
+      ]
+     ]
+    },
+    {
+     "part": "light strip under the top",
+     "box": [
+      [
+       -1.01,
+       -0.25,
+       0.995
+      ],
+      [
+       1.01,
+       0.26,
+       1.045
+      ]
+     ],
+     "saturation": 0.5,
+     "value": 0.6
+    },
+    {
+     "part": "lines of light in the panels",
+     "box": [
+      [
+       -1.01,
+       0.0,
+       0.14
+      ],
+      [
+       1.01,
+       0.26,
+       0.99
+      ]
+     ],
+     "saturation": 0.5,
+     "value": 0.55
+    },
+    {
+     "part": "light in the edges of the top and the shelves",
+     "box": [
+      [
+       -1.01,
+       0.045,
+       1.038
+      ],
+      [
+       1.01,
+       0.26,
+       2.165
+      ]
+     ],
+     "saturation": 0.5,
+     "value": 0.55
+    }
+   ],
+   "measuredAt": {
+    "height": 2.16,
+    "square": false
+   },
+   "placeable": {
+    "label": "Back Bar, Neon, 2 m",
+    "sound": 28,
+    "category": 218,
+    "light": null
+   },
+   "skin": "ek_bar_n_bb1"
+  },
+  "ek_bar_s_bb1": {
+   "source": "bar/scrap-backbar1-s0",
+   "height": 2.16,
+   "colour": 1024,
+   "square": false,
+   "placeable": {
+    "label": "Back Bar, Scrap, 1 m",
+    "sound": 28,
+    "category": 218
+   }
+  },
+  "ek_bar_s_bb2": {
+   "source": "bar/scrap-backbar2-s0",
+   "height": 2.16,
+   "colour": 1024,
+   "square": false,
+   "placeable": {
+    "label": "Back Bar, Scrap, 2 m",
+    "sound": 28,
+    "category": 218
+   },
+   "skin": "ek_bar_s_bb1"
+  },
+  "ek_bar_l_bb1": {
+   "source": "bar/lounge-backbar1-s0",
+   "height": 2.16,
+   "colour": 1024,
+   "square": false,
+   "lit": [
+    {
+     "part": "the lit back behind the bottles",
+     "box": [
+      [
+       -0.51,
+       -0.24,
+       1.102
+      ],
+      [
+       0.51,
+       -0.22,
+       2.078
+      ]
+     ]
+    },
+    {
+     "part": "light strip under the top",
+     "box": [
+      [
+       -0.51,
+       -0.25,
+       0.995
+      ],
+      [
+       0.51,
+       0.26,
+       1.045
+      ]
+     ],
+     "saturation": 0.3,
+     "value": 0.8
+    }
+   ],
+   "measuredAt": {
+    "height": 2.16,
+    "square": false
+   },
+   "placeable": {
+    "label": "Back Bar, Lounge, 1 m",
+    "sound": 18,
+    "category": 218,
+    "light": null
+   }
+  },
+  "ek_bar_l_bb2": {
+   "source": "bar/lounge-backbar2-s0",
+   "height": 2.16,
+   "colour": 1024,
+   "square": false,
+   "lit": [
+    {
+     "part": "the lit back behind the bottles",
+     "box": [
+      [
+       -1.01,
+       -0.24,
+       1.102
+      ],
+      [
+       1.01,
+       -0.22,
+       2.078
+      ]
+     ]
+    },
+    {
+     "part": "light strip under the top",
+     "box": [
+      [
+       -1.01,
+       -0.25,
+       0.995
+      ],
+      [
+       1.01,
+       0.26,
+       1.045
+      ]
+     ],
+     "saturation": 0.3,
+     "value": 0.8
+    }
+   ],
+   "measuredAt": {
+    "height": 2.16,
+    "square": false
+   },
+   "placeable": {
+    "label": "Back Bar, Lounge, 2 m",
+    "sound": 18,
+    "category": 218,
+    "light": null
+   },
+   "skin": "ek_bar_l_bb1"
+  },
+  "ek_bar_c_flap": {
+   "source": "bar/club-flap-s0",
+   "height": 1.1,
+   "colour": 1024,
+   "square": false,
+   "lit": [
+    {
+     "part": "light strip under the top",
+     "box": [
+      [
+       -0.51,
+       -0.36,
+       0.995
+      ],
+      [
+       0.51,
+       0.36,
+       1.045
+      ]
+     ],
+     "saturation": 0.6,
+     "value": 0.6
+    }
+   ],
+   "measuredAt": {
+    "height": 1.1,
+    "square": false
+   },
+   "placeable": {
+    "label": "Bar Counter, Club, Lift-up Flap",
+    "sound": 28,
+    "category": 218,
+    "light": null
+   },
+   "skin": "ek_bar_c_s1",
+   "blocks": [
+    [
+     [
+      -0.5,
+      -0.35
+     ],
+     [
+      -0.42,
+      -0.35
+     ],
+     [
+      -0.42,
+      0.35
+     ],
+     [
+      -0.5,
+      0.35
+     ]
+    ],
+    [
+     [
+      0.42,
+      -0.35
+     ],
+     [
+      0.5,
+      -0.35
+     ],
+     [
+      0.5,
+      0.35
+     ],
+     [
+      0.42,
+      0.35
+     ]
+    ]
+   ]
+  },
+  "ek_bar_n_flap": {
+   "source": "bar/neon-flap-s0",
+   "height": 1.1,
+   "colour": 1024,
+   "square": false,
+   "lit": [
+    {
+     "part": "light strip under the top",
+     "box": [
+      [
+       -0.51,
+       -0.36,
+       0.995
+      ],
+      [
+       0.51,
+       0.36,
+       1.045
+      ]
+     ],
+     "saturation": 0.5,
+     "value": 0.6
+    },
+    {
+     "part": "light in the top's edge",
+     "box": [
+      [
+       -0.51,
+       -0.36,
+       1.038
+      ],
+      [
+       0.51,
+       0.36,
+       1.105
+      ]
+     ],
+     "saturation": 0.5,
+     "value": 0.55
+    }
+   ],
+   "measuredAt": {
+    "height": 1.1,
+    "square": false
+   },
+   "placeable": {
+    "label": "Bar Counter, Neon, Lift-up Flap",
+    "sound": 28,
+    "category": 218,
+    "light": null
+   },
+   "skin": "ek_bar_n_s1",
+   "blocks": [
+    [
+     [
+      -0.5,
+      -0.35
+     ],
+     [
+      -0.42,
+      -0.35
+     ],
+     [
+      -0.42,
+      0.35
+     ],
+     [
+      -0.5,
+      0.35
+     ]
+    ],
+    [
+     [
+      0.42,
+      -0.35
+     ],
+     [
+      0.5,
+      -0.35
+     ],
+     [
+      0.5,
+      0.35
+     ],
+     [
+      0.42,
+      0.35
+     ]
+    ]
+   ]
+  },
+  "ek_bar_s_flap": {
+   "source": "bar/scrap-flap-s0",
+   "height": 1.1,
+   "colour": 1024,
+   "square": false,
+   "measuredAt": {
+    "height": 1.1,
+    "square": false
+   },
+   "placeable": {
+    "label": "Bar Counter, Scrap, Lift-up Flap",
+    "sound": 28,
+    "category": 218
+   },
+   "skin": "ek_bar_s_s1",
+   "blocks": [
+    [
+     [
+      -0.5,
+      -0.35
+     ],
+     [
+      -0.42,
+      -0.35
+     ],
+     [
+      -0.42,
+      0.35
+     ],
+     [
+      -0.5,
+      0.35
+     ]
+    ],
+    [
+     [
+      0.42,
+      -0.35
+     ],
+     [
+      0.5,
+      -0.35
+     ],
+     [
+      0.5,
+      0.35
+     ],
+     [
+      0.42,
+      0.35
+     ]
+    ]
+   ]
+  },
+  "ek_bar_l_flap": {
+   "source": "bar/lounge-flap-s0",
+   "height": 1.1,
+   "colour": 1024,
+   "square": false,
+   "lit": [
+    {
+     "part": "light strip under the top",
+     "box": [
+      [
+       -0.51,
+       -0.36,
+       0.995
+      ],
+      [
+       0.51,
+       0.36,
+       1.045
+      ]
+     ],
+     "saturation": 0.3,
+     "value": 0.8
+    }
+   ],
+   "measuredAt": {
+    "height": 1.1,
+    "square": false
+   },
+   "placeable": {
+    "label": "Bar Counter, Lounge, Lift-up Flap",
+    "sound": 18,
+    "category": 218,
+    "light": null
+   },
+   "skin": "ek_bar_l_s1",
+   "blocks": [
+    [
+     [
+      -0.5,
+      -0.35
+     ],
+     [
+      -0.42,
+      -0.35
+     ],
+     [
+      -0.42,
+      0.35
+     ],
+     [
+      -0.5,
+      0.35
+     ]
+    ],
+    [
+     [
+      0.42,
+      -0.35
+     ],
+     [
+      0.5,
+      -0.35
+     ],
+     [
+      0.5,
+      0.35
+     ],
+     [
+      0.42,
+      0.35
+     ]
+    ]
+   ]
+  }
+ }
+}
