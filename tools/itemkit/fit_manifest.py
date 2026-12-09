@@ -66,6 +66,32 @@ def _oriented(q, U, flip):
     return q, U
 
 
+AXES = {'+x': (1, 0, 0), '-x': (-1, 0, 0), '+y': (0, 1, 0), '-y': (0, -1, 0), '+z': (0, 0, 1), '-z': (0, 0, -1)}
+
+
+def _gltf_point(p):
+    """A fit-frame (Blender) point back in the working shell's own glTF axes, rounded for the review."""
+    return [round(float(p[0]), 4), round(float(p[2]), 4), round(float(-p[1]), 4)]
+
+
+def oriented_overrides(overrides, U, hafted, side):
+    """`bladeToward` (the blade or head end's direction in the working shell's glTF axes, e.g. "+y") as the
+    bladeAtLowEnd / headAtLowEnd the landmark readers take. Those two name an end of the principal frame's long axis,
+    whose sign the eigensolver chooses: a reviewer cannot tell which end is "low" from the shell, and the wave-7
+    AZ-150's first fit (2026-12-08) put the hand on the control box at the wrong end. The landmarks still count from
+    the pommel (or butt) end, so bladeToward also fixes where they start."""
+    toward = overrides.get('bladeToward')
+    if toward is None: return overrides
+    low = 'headAtLowEnd' if hafted else 'bladeAtLowEnd'
+    require(not side, 'bladeToward is for a fit along the long axis; a side grip keeps its reviewed bladeAtLowEnd')
+    require(low not in overrides, f'Give bladeToward or {low}, not both')
+    require(isinstance(toward, str) and toward in AXES, f"bladeToward is one of {', '.join(AXES)}: the blade end's direction in the working shell's glTF axes")
+    along = float(U[:, 0] @ gltf_to_blender(np.array([AXES[toward]], float))[0])
+    require(abs(along) >= .7, f'bladeToward {toward} is {np.degrees(np.arccos(min(1, abs(along)))):.0f} degrees off the long axis: '
+                              'name the axis the weapon lies along')
+    return {**overrides, low: along < 0}
+
+
 def bladed_landmarks(q, U, overrides):
     N = st.SLICES; centres, mid, extent, wide, _ = st._sections(q)
     known = ~np.isnan(extent[:, 0]); depth = np.where(known, extent.min(1), 0)
@@ -196,7 +222,10 @@ def measure(manifest, family, working, overrides=None, standard=None, *, profile
         require('bladeAtLowEnd' in overrides and all(k in overrides for k in LANDMARKS) and 'targetLength' in overrides,
                 'A side grip needs bladeAtLowEnd, every landmark (reviewed along the grip axis) and the chosen targetLength')
         q = np.column_stack([q[:, 1], q[:, 0], -q[:, 2]]); U = np.column_stack([U[:, 1], U[:, 0], -U[:, 2]])
+    given = dict(overrides); overrides = oriented_overrides(overrides, U, hafted, side)
     method, q, U, marks = (hafted_landmarks if hafted else bladed_landmarks)(q, U, overrides)
+    # The weapon's two ends in the shell's own axes, for checking the orientation; a side grip's frame runs along its grip.
+    ends = {'pommel': _gltf_point(b[np.argmin(q[:, 0])]), 'blade': _gltf_point(b[np.argmax(q[:, 0])])} if not side else None
     # Landmarks count along the frame the landmark step leaves: aligning a side grip's axis (alignGripAxis) changes its
     # extent, and the length from before would put the far probes past the end (the shortened wave-5 Tonfa).
     L = float(np.ptp(q[:, 0]))
@@ -319,7 +348,9 @@ def measure(manifest, family, working, overrides=None, standard=None, *, profile
         # collar (the wave-1 Spear's 11 cm, 2026-11-12) is several millimetres off its surface without thinning at all.
         probes.append({'name': f'blade-section-{k}', 'sourcePoints': pts, 'points': fit.tolist(), 'measuredThickness': t,
                        'minimum': t / 2, 'maximumSampleError': max(.0025, PROBE_SAMPLE_FRACTION * t)})
-    return {'family': name, 'method': method, 'automaticLandmarks': auto, 'overrides': overrides, 'landmarks': marks,
+    return {'family': name, 'method': method, 'automaticLandmarks': auto, 'overrides': given, 'landmarks': marks, **({'ends': ends} if ends else {}),
+            **({'bladeAtLowEnd' if not hafted else 'headAtLowEnd': overrides['bladeAtLowEnd' if not hafted else 'headAtLowEnd']}
+               if 'bladeToward' in given else {}),
             'gripEndpoints': [A.tolist(), B.tolist()], 'gripAxisPoint': np.asarray(centre).tolist(), 'matrix': M.tolist(), 'fitMatrix': np.asarray(F).tolist(), 'scale': float(s),
             'usableSourceLength': usable, 'joinY': joins, 'joinClearance': [c[1] for c in cleared], 'thicknessProbes': probes,
             'sizingAuthority': authority, 'gripReport': report, 'departurePending': bool(pending), 'chosenLength': bool(chosen_round),

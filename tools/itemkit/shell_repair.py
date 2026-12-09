@@ -47,14 +47,32 @@ def _closed(vertices, faces, what):
     return report
 
 
+MAXIMUM_VOXELS = 50_000_000                 # about 1.2 GB of float64 grid coordinates
+FLUSH = {'dilate': 0, 'erode': 0, 'sigma': .5}   # neither offsets the surface nor bridges slots: detailed guns
+
+
+def fitting_voxel(vertices, maximum_voxels=MAXIMUM_VOXELS, step=.0001):
+    """The smallest voxel, rounded up to `step`, whose grid around these vertices fits `maximum_voxels` (at least 1 mm).
+    Wave 7's guns (0.27-0.73 m) overran the 1 mm default's grid; 1.7 mm was found by hand."""
+    span = np.ptp(np.asarray(vertices, float), axis=0)
+    n = int(np.ceil(max(.001, float(np.cbrt(np.prod(span) / maximum_voxels))) / step - 1e-9))   # whole steps
+    voxel = lambda k: round(k * step, 6)            # the value returned is the value checked
+    while np.prod(np.ceil((span + 12*voxel(n))/voxel(n)) + 1) > maximum_voxels: n += 1
+    return voxel(n)
+
+
 def shell_from_donor(vertices, faces, *, voxel=.001, faces_target=200000, dilate=1, erode=0, sigma=.8, taubin=5,
-                     minimum_component=1000, maximum_voxels=50_000_000):     # about 1.2 GB of float64 grid coordinates
+                     minimum_component=1000, maximum_voxels=MAXIMUM_VOXELS):
     """A closed exterior shell around the donor surface: rasterise it into voxels, dilate, flood-fill the outside,
     smooth the solid, marching cubes, clean, Taubin-smooth and decimate. The dilation pushes the surface outward by
-    about `dilate` voxels; `erode` takes voxels back off the solid. Holes narrower than the dilation close."""
+    about `dilate` voxels; `erode` takes voxels back off the solid. Holes narrower than the dilation close.
+    `voxel=None` takes fitting_voxel: the finest grid within `maximum_voxels`."""
     import igl
     from scipy import ndimage
     v = np.asarray(vertices, float); f = np.asarray(faces, np.int64)
+    if voxel is None:
+        voxel = fitting_voxel(v, maximum_voxels)
+        require(voxel <= .01, f'--voxel auto needs {voxel * 1e3:.1f} mm to fit {maximum_voxels:,} voxels, over the 10 mm bound')
     require(0 < voxel <= .01 and 0 <= erode <= dilate <= 4 and 0 <= sigma <= 3 and 0 <= taubin <= 50, 'Bounded shell settings required')
     lo = v.min(0) - 6*voxel; dims = np.ceil((v.max(0) + 6*voxel - lo)/voxel).astype(int) + 1
     require(int(np.prod(dims)) <= maximum_voxels, f'{tuple(dims)} voxels exceed the {maximum_voxels:,} limit: use a larger voxel')

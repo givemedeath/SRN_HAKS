@@ -105,6 +105,37 @@ class HashCacheTests(unittest.TestCase):
             self.assertEqual(cache.store(helper, digest), target)
         self.assertEqual(list(target.parent.glob('*.tmp')), []); self.assertEqual(sha(target), digest)
 
+    def test_a_just_published_store_entry_that_briefly_refuses_to_open_is_retried(self):
+        from unittest import mock
+        import launch_hash_cache
+        helper = self.root / 'helper.py'; helper.write_text('print(4)'); aged(helper); digest = sha(helper)
+        cache = HashCache(self.root / 'cache' / 'cache.sqlite'); self.addCleanup(cache.close)
+        real = launch_hash_cache.sha; refusals = []
+        def busy_twice(path):  # wave 7: another launch's fresh entry refused to open for a moment
+            if Path(path).suffix == '.py' and Path(path).parent.parent.name == 'helper-store' and len(refusals) < 2:
+                refusals.append(path); raise PermissionError(13, 'Permission denied', str(path))
+            return real(path)
+        with mock.patch.object(launch_hash_cache, 'sha', side_effect=busy_twice), mock.patch.object(launch_hash_cache.time, 'sleep'):
+            target = cache.store(helper, digest)
+        self.assertEqual(len(refusals), 2); self.assertEqual(sha(target), digest)
+        misses = cache.misses
+        calls = []
+        def stat_refused_once(path, *a, real=launch_hash_cache.os.stat, **k):
+            # only HashCache.sha's own stat (a str key); Path.resolve stats the Path first and swallows a refusal
+            if isinstance(path, str) and Path(path).suffix == '.py' and Path(path).parent.parent.name == 'helper-store' and not calls:
+                calls.append(path); raise PermissionError(13, 'Permission denied', str(path))
+            return real(path, *a, **k)
+        with mock.patch.object(launch_hash_cache.os, 'stat', side_effect=stat_refused_once), mock.patch.object(launch_hash_cache.time, 'sleep'):
+            self.assertEqual(cache._settled_sha(target), digest)
+        # the refused stat counted no miss: only the one real hash after it did
+        self.assertEqual(len(calls), 1); self.assertEqual(cache.misses, misses + 1)
+        with mock.patch.object(Path, 'exists', side_effect=PermissionError(13, 'Permission denied')):
+            self.assertTrue(cache._exists(target))
+        def always_busy(path):
+            raise PermissionError(13, 'Permission denied', str(path))
+        with mock.patch.object(launch_hash_cache, 'sha', side_effect=always_busy), mock.patch.object(launch_hash_cache.time, 'sleep'):
+            with self.assertRaises(PermissionError):cache._settled_sha(target)
+
     def test_launcher_uses_the_cache_only_when_enabled_and_still_detects_drift(self):
         config = self.root / 'binding.json'; source = self.root / 'input.txt'; source.write_text('parent'); aged(source)
         write_json(config, {'schemaVersion': 2, 'kind': 'phenotype-shared-toolchain', 'requiredTools': ['python'],

@@ -2280,11 +2280,17 @@
       "tools/itemkit/source_atlas.py",
       "tools/itemkit/transfer.py"
     ],
+    "tools/itemkit/donor_plug.py": [
+      "tools/headkit/common.py",
+      "tools/headkit/gltf.py",
+      "tools/itemkit/miss_patch.py"
+    ],
     "tools/itemkit/drive.py": [
       "tools/headkit/gltf.py",
       "tools/itemkit/__init__.py",
       "tools/itemkit/autofit.py",
       "tools/itemkit/donor.py",
+      "tools/itemkit/donor_plug.py",
       "tools/itemkit/family_contract.py",
       "tools/itemkit/fit_manifest.py",
       "tools/itemkit/miss_patch.py",
@@ -2635,6 +2641,12 @@
       "tools/headkit/gltf.py",
       "tools/itemkit/donor.py",
       "tools/itemkit/preflight.py"
+    ],
+    "tools/itemkit/test_donor_plug.py": [
+      "tools/headkit/gltf.py",
+      "tools/itemkit/__init__.py",
+      "tools/itemkit/donor_plug.py",
+      "tools/itemkit/test_shell_repair.py"
     ],
     "tools/itemkit/test_firearm_clip_coverage.py": [
       "tools/itemkit/__init__.py",
@@ -7574,6 +7586,7 @@
     "tools/itemkit/test_curved_caps.py",
     "tools/itemkit/test_donor.py",
     "tools/itemkit/test_donor_caps.py",
+    "tools/itemkit/test_donor_plug.py",
     "tools/itemkit/test_firearm_clip_coverage.py",
     "tools/itemkit/test_firearm_fx_pilot.py",
     "tools/itemkit/test_firearm_lean.py",
