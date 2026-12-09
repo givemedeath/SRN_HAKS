@@ -531,7 +531,7 @@ def update_publication(repo, packages, needs, statements, review, policy, overri
 
 def update_records(repo, packages, needs, statements, tags, total, today):
     weapons = repo/WEAPONS; built = {}
-    for archive, folder, suffixes in ((repo/BUILT/'srn_weapon.hak', weapons, ('.tga', '.mdl', '.uti', '.dds', '.txi')),
+    for archive, folder, suffixes in ((repo/BUILT/'srn_weapon.hak', weapons, ('.tga', '.mdl', '.uti', '.dds', '.txi', '.mtr')),
                                       (repo/BUILT/'srn_2da.hak', repo/'srn_2da', ('.2da',)),
                                       (repo/MODULE_BUILT, repo/MODULE, None)):
         if suffixes is None: suffixes = tuple({p.suffix.lower() for p in Path(folder).iterdir() if p.is_file()})
