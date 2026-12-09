@@ -81,12 +81,16 @@ def part_name(part, index, colour):
     return resref(f'wbwsl_{part}_{index * 10 + colour:03d}')
 
 
-def plan(subtype, colours, occupied, texture_prefix, blueprint_prefix):
+def plan(subtype, colours, occupied, texture_prefix, blueprint_prefix, shared_placeholders=False):
     """Reserve a whole shape index, including other colours and orphan icons.
 
-    Placeholders are private resources too: existing ones cannot be silently
-    reused without an exact byte-bound adoption contract. This first trial
-    therefore fails on a placeholder collision.
+    Placeholders are private resources too: existing ones are not silently
+    reused, so by default a placeholder collision fails. `shared_placeholders`
+    opts in to the next shape index on a Color whose placeholders another
+    design already ships (wave 7: the Sling's nine Color digits ran out, so the
+    Steyr TMP takes Color 9 beside the Colt Manhunter, user 2026-12-08 "next
+    model digit"). Then every placeholder must already be occupied, none is
+    written again, and the package relies on the design that ships them.
     """
     require(subtype in SLOTS, 'Unknown firearm subtype')
     require(isinstance(colours, (list, tuple)) and len(colours) >= 1,
@@ -103,6 +107,10 @@ def plan(subtype, colours, occupied, texture_prefix, blueprint_prefix):
     placeholders = {part_name(p, 1, c) for p in PART_FIELDS for c in colours}
     def resource_names(model):
         return {model + '.mdl', 'i' + model + '.tga', 'i' + model + '.dds'}
+    if shared_placeholders:
+        require(all(n + '.mdl' in occupied for n in placeholders),
+                'Shared placeholders must already be shipped by another design')
+        placeholders = set()
     require(not set().union(*(resource_names(n) for n in placeholders)) & occupied,
             'Placeholder resource collision')
     # Reserve one design's entire shape slot, so a later Color cannot overwrite

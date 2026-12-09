@@ -84,6 +84,18 @@ class FirearmTests(unittest.TestCase):
         for name in ['wbwsl_t_011.mdl', 'iwbwsl_m_012.dds', 'iwbwsl_b_011.tga']:
             with self.assertRaisesRegex(ValueError, 'Placeholder'): self.allocation([name])
 
+    def test_shared_placeholders_take_the_next_shape_on_a_shipped_colour(self):
+        # wave 7: the Colt Manhunter ships Color 9's placeholders; the Steyr TMP shares them on the next free shape
+        shipped = ['wbwsl_b_019.mdl', 'wbwsl_m_019.mdl', 'wbwsl_t_019.mdl', 'iwbwsl_b_019.tga', 'iwbwsl_m_019.tga',
+                   'iwbwsl_t_019.tga', 'wbwsl_b_089.mdl', 'iwbwsl_b_089.tga']
+        with self.assertRaisesRegex(ValueError, 'Placeholder'): self.allocation(shipped, colours=(9,))
+        a = f.plan('pistol', [9], shipped, 'sr_tm', 'sr_tm', shared_placeholders=True)
+        self.assertEqual((a['modelIndex'], a['placeholders']), (2, []))
+        self.assertEqual(a['variants'][0]['models'], {'b': 'wbwsl_b_029', 'm': 'wbwsl_m_019', 't': 'wbwsl_t_019'})
+        self.assertFalse(set(a['resources']) & set(shipped))
+        with self.assertRaisesRegex(ValueError, 'already be shipped'):
+            f.plan('pistol', [9], shipped[1:], 'sr_tm', 'sr_tm', shared_placeholders=True)
+
     def test_blueprint_collision_fails(self):
         with self.assertRaisesRegex(ValueError, 'Blueprint resource collision'): self.allocation(['sr_pt_2.uti'])
 
