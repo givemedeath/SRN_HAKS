@@ -370,11 +370,12 @@ def _fan(piece):
     return made, atlas
 
 
-# Tables. A cafe table is a top on a column over a base plate; the cocktail table stands at bar height on a trumpet
+# Tables. A cafe table is a top on a column over a base plate, and a booth's table a longer one on two; the cocktail table stands at bar height on a trumpet
 # foot, a ring of light under its top; the meeting table is a board glued up of planks on two steel trestles.
 TABLE = 0.75
 MEETING = (2.4, 1.1)  # the meeting table's top
 COCKTAIL = 0.36  # the cocktail table's top, its radius
+BOOTH_TABLE = (1.4, 0.75)  # a booth's table, between two 2 m benches: a cafe table there was too small (user, 2026-12-08)
 
 
 def _tables(piece):
@@ -387,6 +388,17 @@ def _tables(piece):
         square = _placed(_about('z', 45)); wide = 0.23 * np.sqrt(2)  # a plate of four flats, bevelled
         _lathe(made, atlas, 'skirt', (0, 0, 0), [(wide, 0.0), (wide, 0.014), (wide - 0.035, 0.03)], 4, turn=square, flat=True); _disc(made, atlas, 'base', (0, 0, 0.03), wide - 0.035, 4, turn=square)
         _lathe(made, atlas, 'column', (0, 0, 0), [(0.085, 0.03), (0.085, 0.045), (0.05, 0.075), (0.042, 0.1), (0.042, TABLE - thick - 0.1), (0.05, TABLE - thick - 0.05), (0.12, TABLE - thick - 0.012), (0.12, TABLE - thick)], 14)
+    elif piece == 'boothTable':
+        long, wide = BOOTH_TABLE; thick = 0.055
+        atlas = _Atlas([('top', 1024, 548, _steel((0.4, 0.41, 0.44), rust=0.6, brushed=60, rings=7, tint=0.5)), ('edge', 1024, 40, _wood(worn=0.4)), ('column', 512, 256, _steel(rust=0.45)), ('base', 256, 256, _steel((0.3, 0.3, 0.31), rust=0.8)),
+                        ('skirt', 512, 24, _steel((0.3, 0.3, 0.31), rust=0.7)), ('dark', 64, 64, _flat((0.04, 0.035, 0.03)))])
+        _box(made, atlas, (-long / 2, -wide / 2, TABLE - thick), (long / 2, wide / 2, TABLE), {'*': 'edge', '+z': 'top', '-z': 'dark'},
+             rects={'+y': (0, 0, 0.5, 1), '-y': (0.5, 0, 1, 1), '+x': (0, 0, 0.27, 1), '-x': (0.3, 0, 0.57, 1), '+z': (0, 0, 1, 1)})
+        plate = 0.2 * np.sqrt(2)
+        for x in (-0.4, 0.4):  # two columns, each on a bevelled plate of four flats
+            square, stood = _placed(_about('z', 45), (x, 0, 0)), _placed(offset=(x, 0, 0))
+            _lathe(made, atlas, 'skirt', (0, 0, 0), [(plate, 0.0), (plate, 0.014), (plate - 0.035, 0.03)], 4, turn=square, flat=True); _disc(made, atlas, 'base', (0, 0, 0.03), plate - 0.035, 4, turn=square)
+            _lathe(made, atlas, 'column', (0, 0, 0), [(0.085, 0.03), (0.085, 0.045), (0.05, 0.075), (0.042, 0.1), (0.042, TABLE - thick - 0.1), (0.05, TABLE - thick - 0.05), (0.12, TABLE - thick - 0.012), (0.12, TABLE - thick)], 14, turn=stood)
     elif piece == 'cafeRound':
         atlas = _Atlas([('top', 512, 512, _steel((0.5, 0.47, 0.5), rust=0.75, brushed=8, round_=True, rings=3, tint=0.5)), ('column', 512, 320, _steel(rust=0.5)), ('edge', 1024, 40, _steel((0.47, 0.45, 0.46), rust=0.5)),
                         ('dark', 64, 64, _flat((0.05, 0.05, 0.05)))])
@@ -517,7 +529,7 @@ def _arcade(piece):
     return made, atlas
 
 
-PIECES = {**{piece: _booth for piece in BOOTHS}, 'ventCeiling': _vent, 'ventWall': _vent, 'fan': _fan, 'cafeSquare': _tables, 'cafeRound': _tables, 'cocktail': _tables, 'meetingTable': _tables, 'arcade': _arcade}
+PIECES = {**{piece: _booth for piece in BOOTHS}, 'ventCeiling': _vent, 'ventWall': _vent, 'fan': _fan, 'cafeSquare': _tables, 'cafeRound': _tables, 'cocktail': _tables, 'meetingTable': _tables, 'boothTable': _tables, 'arcade': _arcade}
 
 
 def _made(piece):

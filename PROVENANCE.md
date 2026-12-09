@@ -1794,7 +1794,15 @@ game station needs a rework too"): an upright cabinet 0.72 by 0.75 by 1.75 m wit
 and edge trim, under its own name and row. The three rooms' counters are the built bar pieces now (user, 2026-12-08:
 "get the new bars setup with the bar parts"): the neon style in the bar (C03), the lounge style as the cafe's counter
 (C04) and the club style in the nightclub (C06), each with its back bar where it had one, in place of `bar_clutter`
-and `mc_cntr`; the screens that hung where a back bar now stands moved along their walls.
+and `mc_cntr`; the screens that hung where a back bar now stands moved along their walls. A booth table
+`ek_hs_boothtbl` (row 23058, 1.4 by 0.75 m) stands between the bar's benches in place of the square cafe table (user,
+2026-12-08: "the booth tables are too small"), and the nightclub's pool table moved off its wall to open floor.
+
+The screens of these rooms move (user, 2026-12-08: "Our displays should all be animated"): the trideo screen, AR
+cabinet, cash register and DJ booth take the moving-light shader (`docs/placeables/screen-motion.json`, `glowing`),
+and the wall television `udp2_p_tv`, drawn switched off until now, shows the `skyline-a` broadcast of
+`docs/placeables/screen-pictures.json` (drawn by the local Qwen model on 2026-11-25) and left `srn_plc_pbr`, whose
+material would have stood before the moving one.
 
 ## Envkit props moved to their own pack (`srn_envprop`, `srn_placeable`; 2026-11-24)
 

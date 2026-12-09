@@ -63,6 +63,7 @@
     "ek_hs_fan": {"source": "fittings/fan-s0", "height": 0.5, "colour": 1024, "square": false, "lift": 2.5, "measuredAt": {"height": 0.5, "lift": 2.5, "square": false}, "placeable": {"label": "Happenstance, Ceiling Fan", "sound": 28, "category": 215}},
     "ek_hs_planterb": {"source": "local/hs-planter-indoor-h1", "height": 1.0, "colour": 1024, "placeable": {"label": "Happenstance, Planter, Broad Leaves", "sound": 26, "category": 218}},
     "ek_hs_booth1": {"source": "fittings/booth1-s0", "height": 1.1, "colour": 1024, "square": false, "measuredAt": {"height": 1.1, "square": false}, "placeable": {"label": "Happenstance, Booth Bench, 1 m", "sound": 24, "category": 218}, "skin": "ek_hs_booth"},
-    "ek_hs_ventc": {"source": "fittings/ventceiling-s0", "height": 0.07, "colour": 1024, "square": false, "lift": 2.93, "measuredAt": {"height": 0.07, "lift": 2.93, "square": false}, "placeable": {"label": "Happenstance, Vent Grille, Ceiling", "sound": 28, "category": 215}, "skin": "ek_hs_vent"}
+    "ek_hs_ventc": {"source": "fittings/ventceiling-s0", "height": 0.07, "colour": 1024, "square": false, "lift": 2.93, "measuredAt": {"height": 0.07, "lift": 2.93, "square": false}, "placeable": {"label": "Happenstance, Vent Grille, Ceiling", "sound": 28, "category": 215}, "skin": "ek_hs_vent"},
+    "ek_hs_boothtbl": {"source": "fittings/boothtable-s0", "height": 0.75, "colour": 1024, "square": false, "measuredAt": {"height": 0.75, "square": false}, "placeable": {"label": "Happenstance, Booth Table", "sound": 28, "category": 218}}
   }
 }

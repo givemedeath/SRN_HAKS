@@ -589,7 +589,7 @@ def main(argv=None):
     sub.set_defaults(run=command_bar)
     sub = commands.add_parser('fittings', help='booth seating, a vent grille, a ceiling fan, tables and a gaming cabinet built in code, as model folders a game set reads')
     sub.add_argument('--output', required=True, help='folder that takes one fresh folder per piece, <piece>-s<seed>')
-    sub.add_argument('--piece', action='append', default=[], help='limit to these pieces (repeatable): booth1, booth2, boothCorner, ventCeiling, ventWall, fan, cafeSquare, cafeRound, cocktail, meetingTable, arcade')
+    sub.add_argument('--piece', action='append', default=[], help='limit to these pieces (repeatable): booth1, booth2, boothCorner, ventCeiling, ventWall, fan, cafeSquare, cafeRound, cocktail, meetingTable, boothTable, arcade (`fittings.PIECES`, which refuses any other)')
     sub.add_argument('--seed', type=int, default=0, help='the seed of its maps')
     sub.set_defaults(run=command_fittings)
     sub = commands.add_parser('local', help="a sheet's props made on the shared ComfyUI instead of through Meshy, one after another")

@@ -25,13 +25,7 @@
   "race": "picture"
  },
  "glow": 0.85,
- "glowing": [
-  "ek_ad_console",
-  "ek_ad_dronedk",
-  "ek_ad_terminal",
-  "ek_sk_console",
-  "ek_sk_desk"
- ],
+ "glowing": ["ek_ad_console", "ek_ad_dronedk", "ek_ad_terminal", "ek_hs_arterm", "ek_hs_djbooth", "ek_hs_register", "ek_hs_trideo", "ek_sk_console", "ek_sk_desk"],
  "textures": {
   "compbank": [{"box": [0, 0, 1, 1], "kind": "lit"}],
   "i_panel01": [{"box": [0, 0, 1, 1], "kind": "lit"}],

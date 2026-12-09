@@ -21,6 +21,7 @@
   "serverscreen": {"route": "upscale", "size": [512, 512], "plain": true, "redrawn": true, "screen": [{"box": [0, 0, 1, 1], "picture": "server"}]},
   "udp1-msc-atm": {"route": "upscale", "size": [1024, 1024], "plain": true, "redrawn": true, "doubled": 1, "screen": [{"box": [0.062, 0.06, 0.318, 0.25], "picture": "menu", "crop": [0, 0, 0.55, 0.5]}, {"box": [0.65, 0.07, 0.98, 0.44], "mend": true}, {"box": [0.055, 0.035, 0.15, 0.058], "mend": true}]},
   "udp2_p_kybd": {"route": "upscale", "size": [1024, 1024], "plain": true, "redrawn": true, "over": "redrawn", "screen": [{"box": [0.056, 0.057, 0.947, 0.557], "picture": "desktop-a"}]},
-  "udp2_p_phn": {"route": "upscale", "size": [1024, 1024], "plain": true, "redrawn": true, "doubled": 1, "screen": [{"box": [0.393, 0.14, 0.787, 0.478], "picture": "call"}, {"box": [0.385, 0.055, 0.49, 0.125], "mend": true}, {"box": [0.59, 0.06, 0.8, 0.13], "mend": true}]}
+  "udp2_p_phn": {"route": "upscale", "size": [1024, 1024], "plain": true, "redrawn": true, "doubled": 1, "screen": [{"box": [0.393, 0.14, 0.787, 0.478], "picture": "call"}, {"box": [0.385, 0.055, 0.49, 0.125], "mend": true}, {"box": [0.59, 0.06, 0.8, 0.13], "mend": true}]},
+  "udp2_p_tv": {"route": "upscale", "size": [1024, 1024], "plain": true, "redrawn": true, "over": "redrawn", "screen": [{"box": [0.047, 0.115, 0.953, 0.935], "picture": "skyline-a", "crop": [0.06, 0, 0.94, 1]}]}
  }
 }

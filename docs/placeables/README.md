@@ -64,7 +64,8 @@ name were redrawn for the 2070s.
   interface's cells and scan bar, a trace's sweep, a broadcast's drift and tears, a map's rings, a menu's chosen row.
   Envkit props move the blue and green light of their illumination map (`srn_screenp_fs.shd`); amber, white and red are lamps.
   Both fragment shaders include the shared helper `srn_placeable/srn_screen.shd`.
-  A flipbook of each would not fit the pack. Dark screens (`udp2_p_tv`, `monitor`, `monitor2`) are off and stay still.
+  A flipbook of each would not fit the pack. Dark screens (`monitor`, `monitor2`) are off and stay still; `udp2_p_tv`, the wall television, was
+  off too until 2026-12-08 (user: "Our displays should all be animated") and shows a broadcast now (`screens.json`).
 - The game plays a flipbook (`proceduretype cycle` in its TXI) only from a TGA; eight were DDS and stood still, so they are
   TGAs now. Two are television screens, made of eight of the contents (`rooms.flipbook`): `display`, whose televisions
   show it upside down, so each frame is turned over, and `fxpa_screen`. Both play when the placeable is switched on.

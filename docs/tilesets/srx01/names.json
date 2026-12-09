@@ -2150,7 +2150,7 @@
    },
    {
     "name": "Shop and Workshop Fittings",
-    "blueprints": 84
+    "blueprints": 85
    }
   ],
   "blueprints": [
@@ -3586,6 +3586,11 @@
    {
     "resref": "ek_hs_booth1",
     "name": "Happenstance, Booth Bench, 1 m",
+    "to": "Shadowrun City > Shop and Workshop Fittings"
+   },
+   {
+    "resref": "ek_hs_boothtbl",
+    "name": "Happenstance, Booth Table",
     "to": "Shadowrun City > Shop and Workshop Fittings"
    },
    {

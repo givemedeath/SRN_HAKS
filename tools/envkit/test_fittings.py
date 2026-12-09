@@ -9,11 +9,11 @@ import numpy as np
 from . import convert, fittings
 
 SIZES = {'booth1': (1.0, 0.62, 1.1), 'booth2': (2.0, 0.62, 1.1), 'boothCorner': (1.62, 1.62, 1.1), 'ventCeiling': (0.6, 0.6, 0.07), 'ventWall': (0.6, 0.07, 0.6),
-         'cafeSquare': (0.7, 0.7, 0.75), 'cafeRound': (0.8, 0.8, 0.75), 'cocktail': (0.72, 0.72, 1.1), 'meetingTable': (2.4, 1.1, 0.75), 'arcade': (0.72, 0.75, 1.75)}
+         'cafeSquare': (0.7, 0.7, 0.75), 'cafeRound': (0.8, 0.8, 0.75), 'cocktail': (0.72, 0.72, 1.1), 'meetingTable': (2.4, 1.1, 0.75), 'arcade': (0.72, 0.75, 1.75), 'boothTable': (1.4, 0.75, 0.75)}
 
-# The pack's name of each piece: nine generated Happenstance props' own, and two more (2026-12-08).
+# The pack's name of each piece: nine generated Happenstance props' own, and three more (2026-12-08).
 PUBLISHED = {'ek_hs_booth': 'booth2', 'ek_hs_booth1': 'booth1', 'ek_hs_boothcnr': 'boothCorner', 'ek_hs_vent': 'ventWall', 'ek_hs_ventc': 'ventCeiling', 'ek_hs_fan': 'fan',
-             'ek_hs_meeting': 'meetingTable', 'ek_hs_cafesq': 'cafeSquare', 'ek_hs_caferd': 'cafeRound', 'ek_hs_cocktail': 'cocktail', 'ek_hs_arterm': 'arcade'}
+             'ek_hs_meeting': 'meetingTable', 'ek_hs_cafesq': 'cafeSquare', 'ek_hs_caferd': 'cafeRound', 'ek_hs_cocktail': 'cocktail', 'ek_hs_arterm': 'arcade', 'ek_hs_boothtbl': 'boothTable'}
 
 
 class FittingsTest(unittest.TestCase):

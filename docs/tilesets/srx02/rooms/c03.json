@@ -98,7 +98,7 @@
    "kind": "dome",
    "at": [
     1.29,
-    1.36
+    1.385
    ],
    "under": 4.0
   },
@@ -106,7 +106,7 @@
    "kind": "dome",
    "at": [
     1.29,
-    3.5
+    3.575
    ],
    "under": 4.0
   },
@@ -157,13 +157,13 @@
   {"piece": "ek_hs_stool", "at": [5.8, 5.25, 0.0], "turn": 0},
   {"piece": "ek_hs_stool", "at": [6.6, 5.25, 0.0], "turn": 0},
   {"piece": "ek_hs_booth", "at": [1.29, 0.6, 0.0], "faces": "n"},
-  {"piece": "ek_hs_cafesq", "at": [1.29, 1.36, 0.0], "turn": 0},
-  {"piece": "ek_hs_booth", "at": [1.29, 2.12, 0.0], "faces": "s"},
-  {"piece": "ek_hs_booth", "at": [1.29, 2.74, 0.0], "faces": "n"},
-  {"piece": "ek_hs_cafesq", "at": [1.29, 3.5, 0.0], "turn": 0},
-  {"piece": "ek_hs_booth", "at": [1.29, 4.26, 0.0], "faces": "s"},
-  {"piece": "ek_hs_sconce", "at": [0.31, 1.36, 0.0], "faces": "e"},
-  {"piece": "ek_hs_sconce", "at": [0.31, 3.5, 0.0], "faces": "e"},
+  {"piece": "ek_hs_boothtbl", "at": [1.29, 1.385, 0.0], "turn": 0},
+  {"piece": "ek_hs_booth", "at": [1.29, 2.17, 0.0], "faces": "s"},
+  {"piece": "ek_hs_booth", "at": [1.29, 2.79, 0.0], "faces": "n"},
+  {"piece": "ek_hs_boothtbl", "at": [1.29, 3.575, 0.0], "turn": 0},
+  {"piece": "ek_hs_booth", "at": [1.29, 4.36, 0.0], "faces": "s"},
+  {"piece": "ek_hs_sconce", "at": [0.31, 1.385, 0.0], "faces": "e"},
+  {"piece": "ek_hs_sconce", "at": [0.31, 3.575, 0.0], "faces": "e"},
   {"piece": "ek_hs_cocktail", "at": [7.6, 2.0, 0.0], "turn": 0},
   {"piece": "ek_hs_stool", "at": [7.6, 1.23, 0.0], "turn": 0},
   {"piece": "ek_hs_stool", "at": [7.6, 2.77, 0.0], "turn": 0},

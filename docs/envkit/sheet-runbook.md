@@ -269,7 +269,7 @@ a run comes out cleaner, lighter (58 to 776 triangles where the generated ones h
 asked for, and pieces that join share a section and a picture.
 
 ```
-envkit fittings --output <root>/fittings [--piece booth1|booth2|boothCorner|ventCeiling|ventWall|fan|cafeSquare|cafeRound|cocktail|meetingTable|arcade] [--seed <n>]
+envkit fittings --output <root>/fittings [--piece booth1|booth2|boothCorner|ventCeiling|ventWall|fan|cafeSquare|cafeRound|cocktail|meetingTable|boothTable|arcade] [--seed <n>]
 ```
 
 Each piece becomes `<root>/fittings/<piece, lower case>-s<seed>` (`model.glb`, its maps and `fittings.json`, which
@@ -281,7 +281,13 @@ game set each states `"square": false` and says so in `measuredAt`; the booth pi
 heights, boxes and blocks: after a change to `fittings.py` build and convert them again, register them (`envkit
 placeables`), and rebuild the srx02 rooms, which bake the booths and tables (`tilekit rooms --spec
 docs/tilesets/srx02/merge.json`, then `merge` and `compile`). A piece of another size than the one it replaces moves
-what stands with it in a room: seats, lamps over a table, the wall it backs on to. The fan does not turn. `arcade` is
+what stands with it in a room: seats, lamps over a table, the wall it backs on to. The fan does not turn. The
+Happenstance sheet's `booth`, `booth-corner`, `ceiling-vent`, `ceiling-fan`, `meeting-table`, `cafe-table-square`,
+`cafe-table-round`, `cocktail-table` and `ar-terminal` views are covered by these pieces and are not generated.
+`boothTable` is a 1.4 by 0.75 m top on two columns, for between two 2 m benches: a cafe table there was too small
+(user, 2026-12-08). A prop with a screen is listed under `glowing` in `docs/placeables/screen-motion.json` (user,
+2026-12-08: "Our displays should all be animated"); `envkit placeables` writes its material anew, so run `tilekit
+motion` after registering one again (`test_motion` fails until then). `arcade` is
 the AR gaming cabinet: its screen's letters are strokes (`AR_STROKES`) drawn as tubes of light, and its one `lit` box
 takes in the screen, the marquee and the trim on the side panels' front edges, by their colour.
 

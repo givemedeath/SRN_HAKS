@@ -4331,6 +4331,18 @@
    "added": "2026-12-08",
    "blueprint": "ek_hs_ventc",
    "category": 215
+  },
+  {
+   "row": 23058,
+   "model": "ek_hs_boothtbl",
+   "label": "[envkit]Happenstance, Booth Table",
+   "pack": "srn_envprop",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/happenstance-game.json",
+   "provenance": "Envkit fittings (procedural) (`srn_envprop`, `srn_2da`, `srn_t_srx02`; 2026-12-08)",
+   "added": "2026-12-08",
+   "blueprint": "ek_hs_boothtbl",
+   "category": 218
   }
  ],
  "tileGroups": [

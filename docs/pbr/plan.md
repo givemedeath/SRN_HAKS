@@ -262,7 +262,8 @@ This follow-up builds the real surfaces among them and records the rest.
   - Water: `lpx_tds01water01`, `pkt_sfwater`, `tcn01_water01`, `tfb01_water02`, `tze01_water01`.
   - Screens, signs and lights, which glow or move by their own rules: `display`, `fxpa_screen`, `jz_lighti01`,
     `jz_lighti02`, `jz_txtscreen01`, `movies`, `neon`, `pkt_swscrn01`-`03`, `serverlight`, `cclight`,
-    `sgp_an*01` (seven animated sprite sheets), `srx02_scrnews`, `walk`, `impmodulesid5`, `pub` (a lit poster), `powerc3` (an additive 2x2 cycling sheet; its follow-up material was
+    `sgp_an*01` (seven animated sprite sheets), `srx02_scrnews`, `udp2_p_tv` (a wall screen: it had a material
+    while it was drawn switched off, and left the pack when it was given a broadcast, 2026-12-08), `walk`, `impmodulesid5`, `pub` (a lit poster), `powerc3` (an additive 2x2 cycling sheet; its follow-up material was
     removed in the review of PR 220).
   - Decals: `az-msc-drtdr`, `dirtmap_003`.
   - Envkit's own pictures, under envkit's rules: `ek_sb_power_w`, `pc2`.
