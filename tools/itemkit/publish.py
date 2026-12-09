@@ -138,6 +138,7 @@ class Package:
     archives: dict = field(default_factory=dict)  # source archive name -> sha256, hashed once by survey
     firearm: bool = False                         # published from a firearm package; its reviewers hold ammunition
     effects: dict = field(default_factory=dict)   # file name -> the firing-effect build that ships in its place
+    shared: list = field(default_factory=list)    # hidden placeholder models another design ships (sharedPlaceholders)
 
 
 def one(paths, what):
@@ -207,9 +208,15 @@ def survey_firearm(item, run):
     parts = [fields.get(f'ModelPart{i}') for i in (1, 2, 3)]
     require(all(type(number) is int for number in parts), f'{item}: blueprint {blueprint} lacks a ModelPart field: {parts}')
     missing = [f'{prefix}_{slot}_{number:03}' for slot, number in zip('bmt', parts) if (f'{prefix}_{slot}_{number:03}', 2002) not in resources]
-    require(not missing, f'{item}: the blueprint shows models the package does not carry: {missing}')
+    # A package planned with sharedPlaceholders (firearms.plan) writes no placeholders: its hidden parts are another
+    # design's, which srn_weapon or another package of this run must carry (checked in plan).
+    slot = native['allocation'].get('slot')
+    hidden = {f'{prefix}_{s}_{number:03}' for s, number in zip('bmt', parts) if s != slot}
+    shared = missing if slot in ('b', 'm', 't') and not native['allocation'].get('placeholders') else []
+    require(not missing or (shared and set(missing) <= hidden),
+            f'{item}: the blueprint shows models the package does not carry: {missing}')
     package = Package(item, run, native['identity']['displayName'], blueprint, native['baseItem'], max(parts), hak, module,
-                      archives={hak.name: sha(hak_bytes)}, firearm=True)
+                      archives={hak.name: sha(hak_bytes)}, firearm=True, shared=shared)
     for (resref, kind), body in resources.items():
         if kind == 2017 and resref == 'baseitems': continue         # the package's private table; the release has its own
         require(kind in EXT, f'{item}: unexpected resource type {kind} in {hak.name}')
@@ -245,9 +252,15 @@ def dds_problems(files):
 
 def folder_dds_problems(folder):
     """(DDS names, dds_problems) for every DDS in a pack folder: each DDS read in full (its length is checked), only
-    the 18-byte header of its TGA, both matched by name in any case."""
+    the 18-byte header of its TGA, both matched by name in any case. A DDS that a material (.mtr) in the folder names
+    is a PBR map (the PBR upfit's standard DDS, its TGA kept as the fallback), not a twin, and is left out."""
     files = {p.name.lower(): p for p in Path(folder).iterdir() if p.is_file()}
-    dds = {n: p.read_bytes() for n, p in files.items() if n.endswith('.dds')}
+    materials = set()
+    for n, path in files.items():
+        if n.endswith('.mtr'):
+            materials |= {re.sub(r'\.(dds|tga)$', '', m[1].lower()) + '.dds'
+                          for m in re.finditer(r'(?mi)^\s*texture\d+\s+(\S+)', path.read_text(encoding='latin-1'))}
+    dds = {n: p.read_bytes() for n, p in files.items() if n.endswith('.dds') and n not in materials}
     def header(path):
         with open(path, 'rb') as f: return f.read(18)
     tgas = {n[:-4]+'.tga': header(files[n[:-4]+'.tga']) for n in dds if n[:-4]+'.tga' in files}
@@ -521,7 +534,7 @@ def update_publication(repo, packages, needs, statements, review, policy, overri
 
 def update_records(repo, packages, needs, statements, tags, total, today):
     weapons = repo/WEAPONS; built = {}
-    for archive, folder, suffixes in ((repo/BUILT/'srn_weapon.hak', weapons, ('.tga', '.mdl', '.uti', '.dds', '.txi')),
+    for archive, folder, suffixes in ((repo/BUILT/'srn_weapon.hak', weapons, ('.tga', '.mdl', '.uti', '.dds', '.txi', '.mtr')),
                                       (repo/BUILT/'srn_2da.hak', repo/'srn_2da', ('.2da',)),
                                       (repo/MODULE_BUILT, repo/MODULE, None)):
         if suffixes is None: suffixes = tuple({p.suffix.lower() for p in Path(folder).iterdir() if p.is_file()})
@@ -591,6 +604,9 @@ def plan(repo, items, stock=None):
     clashes = sorted({n for n in names if n in published} | {n for n in names if names.count(n) > 1})
     require(not clashes, f'Already in srn_weapon or listed twice: {clashes}')
     require(not known & {p.item for p in packages}, f'Already published: {sorted(known & {p.item for p in packages})}')
+    unshipped = sorted({(p.item, f) for p in packages for n in p.shared for f in (n + '.mdl', 'i' + n + '.tga')
+                        if f not in published and f not in names})   # the inventory icon is built from every part's icon
+    require(not unshipped, f'Shared placeholder models or icons neither in srn_weapon nor in another package: {unshipped}')
     _, rows = crm.parse_2da((repo/BASEITEMS).read_text(encoding='latin-1'))
     missing = [p.item for p in packages if p.base_item not in rows]
     require(not missing, f'Base items not in {BASEITEMS.as_posix()}: {missing}')

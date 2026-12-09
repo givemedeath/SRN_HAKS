@@ -39,7 +39,9 @@ def prepare(spec_path, output):
         spec = read(spec_path)
         require(spec.get('schemaVersion') == 1, 'Unsupported firearm package specification')
         require(set(spec) <= {'schemaVersion', 'sourceProfile', 'comparisonHaks', 'variants',
-                             'subtype', 'identity', 'placeholderCenter', 'carrierAppearance'}, 'Unknown package specification field')
+                             'subtype', 'identity', 'placeholderCenter', 'carrierAppearance', 'sharedPlaceholders'},
+                'Unknown package specification field')
+        require(type(spec.get('sharedPlaceholders', False)) is bool, 'sharedPlaceholders is true or false')
         identity = spec['identity']
         require(set(identity) == {'texturePrefix', 'blueprintPrefix', 'hak', 'module', 'displayName'},
                 'Explicit firearm resource identity required')
@@ -73,6 +75,7 @@ def prepare(spec_path, output):
         if longarm:
             require(spec['subtype']==('crossbow' if skinned else 'rifle') and len(variants)==1 and 'carrierAppearance' in spec,
                     'One explicit raw-byte longarm assembly required')
+            require(not spec.get('sharedPlaceholders'), 'sharedPlaceholders applies only to the Sling route')
             allocation = longarm_plan(spec['carrierAppearance'],occupied,identity['texturePrefix'],identity['blueprintPrefix'])
             if skinned: allocation['subtype'] = 'crossbow'
             require(variants[0]['colour']==allocation['colours'][0], 'Variant colour differs from its raw appearance byte')
@@ -81,7 +84,8 @@ def prepare(spec_path, output):
         else:
             require('carrierAppearance' not in spec, 'Raw appearance applies only to the qualified F8 longarm route')
             allocation = plan(spec['subtype'], [v['colour'] for v in variants], occupied,
-                              identity['texturePrefix'], identity['blueprintPrefix'])
+                              identity['texturePrefix'], identity['blueprintPrefix'],
+                              shared_placeholders=spec.get('sharedPlaceholders', False))
             override, override_report = private_override(table, allocation)
         placeholder = placeholder_geometry(spec.get('placeholderCenter', (0, 0, 0)))
         # Validate every variant before producing a partial prepared directory.
