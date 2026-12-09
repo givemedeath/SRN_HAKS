@@ -41,6 +41,7 @@ def prepare(spec_path, output):
         require(set(spec) <= {'schemaVersion', 'sourceProfile', 'comparisonHaks', 'variants',
                              'subtype', 'identity', 'placeholderCenter', 'carrierAppearance', 'sharedPlaceholders'},
                 'Unknown package specification field')
+        # Sling guns share their hidden parts anyway; a spec that says so also refuses to write them again.
         require(type(spec.get('sharedPlaceholders', False)) is bool, 'sharedPlaceholders is true or false')
         identity = spec['identity']
         require(set(identity) == {'texturePrefix', 'blueprintPrefix', 'hak', 'module', 'displayName'},
@@ -83,9 +84,13 @@ def prepare(spec_path, output):
                                'originalSha256':original['sha256'],'changes':{}}
         else:
             require('carrierAppearance' not in spec, 'Raw appearance applies only to the qualified F8 longarm route')
-            allocation = plan(spec['subtype'], [v['colour'] for v in variants], occupied,
-                              identity['texturePrefix'], identity['blueprintPrefix'],
-                              shared_placeholders=spec.get('sharedPlaceholders', False))
+            # A lone variant with colour null takes the lowest free part number, whatever its Color digit.
+            colours = [v['colour'] for v in variants]
+            allocation = plan(spec['subtype'], None if colours == [None] else colours, occupied,
+                              identity['texturePrefix'], identity['blueprintPrefix'])
+            if colours == [None]: variants = [{**variants[0], 'colour': allocation['colours'][0]}]
+            require(not (spec.get('sharedPlaceholders') and allocation['placeholders']),
+                    'Shared placeholders (models and icons) must already be shipped by another design')
             override, override_report = private_override(table, allocation)
         placeholder = placeholder_geometry(spec.get('placeholderCenter', (0, 0, 0)))
         # Validate every variant before producing a partial prepared directory.

@@ -12,6 +12,8 @@ from .contracts import FIREARM_ROUTE_BUDGET, integer, resref, twoda
 
 SLOTS = {'pistol': 'b', 'smg': 'm', 'rifle': 't'}
 PART_FIELDS = {'b': 'ModelPart1', 'm': 'ModelPart2', 't': 'ModelPart3'}
+# The Sling's invisible parts every new gun hides behind: wbwsl_b/m/t_011 and their icons, shipped with the Colt L36.
+SHARED_PLACEHOLDER = 11
 
 
 def sling_row(table):
@@ -81,53 +83,57 @@ def part_name(part, index, colour):
     return resref(f'wbwsl_{part}_{index * 10 + colour:03d}')
 
 
-def plan(subtype, colours, occupied, texture_prefix, blueprint_prefix, shared_placeholders=False):
-    """Reserve a whole shape index, including other colours and orphan icons.
+def plan(subtype, colours, occupied, texture_prefix, blueprint_prefix):
+    """One free part number (11..255, nonzero Color digit) per finish of a gun.
 
-    Placeholders are private resources too: existing ones are not silently
-    reused, so by default a placeholder collision fails. `shared_placeholders`
-    opts in to the next shape index on a Color whose placeholders another
-    design already ships (wave 7: the Sling's nine Color digits ran out, so the
-    Steyr TMP takes Color 9 beside the Colt Manhunter, user 2026-12-08 "next
-    model digit"). Then every placeholder must already be occupied, none is
-    written again, and the package relies on the design that ships them.
+    The whole gun is the one model in the shown slot, so every Color of every
+    shape is a separate place for one; other guns may hold the other Colors of
+    the same shape. `colours=None` takes the lowest free number. Explicit
+    Colors take the lowest shape with all of those numbers free; several must
+    be contiguous, so the Toolset steps through one design's finishes. A lone
+    Color needs no neighbours (the Colt Manhunter ships 089 alone).
+
+    The two hidden parts point at one shared invisible pair at
+    SHARED_PLACEHOLDER. The pair is listed in `placeholders` (to be written)
+    only while nothing occupies it; afterwards that list is empty and the gun
+    relies on the shipped pair. No gun is ever placed at that number.
     """
     require(subtype in SLOTS, 'Unknown firearm subtype')
-    require(isinstance(colours, (list, tuple)) and len(colours) >= 1,
+    require(colours is None or isinstance(colours, (list, tuple)) and len(colours) >= 1,
             'At least one explicit Color required')
-    require(len(set(colours)) == len(colours), 'Duplicate Color')
-    for colour in colours:
-        integer(colour, 1, 9, 'colour index')
-    colours = sorted(colours)
-    # Toolset Color discovery expects a contiguous range.
-    require(colours == list(range(colours[0], colours[-1] + 1)), 'Contiguous Colors required')
+    if colours is not None:
+        require(len(set(colours)) == len(colours), 'Duplicate Color')
+        for colour in colours:
+            integer(colour, 1, 9, 'colour index')
+        colours = sorted(colours)
+        require(colours == list(range(colours[0], colours[-1] + 1)), 'Contiguous Colors required')
     resref(texture_prefix); resref(blueprint_prefix)
     occupied = {name.lower() for name in occupied}
     slot = SLOTS[subtype]
-    placeholders = {part_name(p, 1, c) for p in PART_FIELDS for c in colours}
-    def resource_names(model):
-        return {model + '.mdl', 'i' + model + '.tga', 'i' + model + '.dds'}
-    if shared_placeholders:
-        require(all(n + '.mdl' in occupied and 'i' + n + '.tga' in occupied for n in placeholders),
-                'Shared placeholders (models and icons) must already be shipped by another design')
-        placeholders = set()
-    require(not set().union(*(resource_names(n) for n in placeholders)) & occupied,
+    hidden = {p: part_name(p, *divmod(SHARED_PLACEHOLDER, 10)) for p in PART_FIELDS if p != slot}
+    pair = {n + '.mdl' for n in hidden.values()} | {'i' + n + '.tga' for n in hidden.values()}
+    shipped = pair <= occupied
+    # A part of the pair, or a DDS icon that would shadow the written one, is neither usable nor free.
+    require(shipped or not (pair | {'i' + n + '.dds' for n in hidden.values()}) & occupied,
             'Placeholder resource collision')
-    # Reserve one design's entire shape slot, so a later Color cannot overwrite
-    # an older finish. Build the occupied index set once rather than rescanning.
-    pattern = re.compile(rf'^i?wbwsl_{slot}_(\d{{3}})\.(?:mdl|tga|dds)$')
-    taken = {int(m.group(1)) // 10 for name in occupied if (m := pattern.fullmatch(name))}
-    def textures(i):
-        return {resref(f'{texture_prefix}_{i:02d}{c}')+ext for c in colours for ext in ('.tga', '.dds', '.txi', '.mtr')}
-    # Texture names depend on the index, so an occupied texture skips to the next free index.
-    candidates = [i for i in range(2, 26) if i not in taken and i * 10 + colours[-1] <= 255
-                  and not textures(i) & occupied]
-    require(candidates, 'No collision-free firearm shape index')
-    index = candidates[0]
+
+    def free(number):
+        model = part_name(slot, *divmod(number, 10)); texture = resref(f'{texture_prefix}_{number:03d}')
+        return not ({n + ext for n in (model, 'i' + model) for ext in ('.mdl', '.tga', '.dds')}
+                    | {texture + ext for ext in ('.tga', '.dds', '.txi', '.mtr')}) & occupied
+    numbers = [n for n in range(11, 256) if n % 10 and n != SHARED_PLACEHOLDER and free(n)]
+    if colours is None:
+        require(numbers, 'No collision-free firearm part number')
+        colours = [numbers[0] % 10]; index = numbers[0] // 10
+    else:
+        candidates = [i for i in range(1, 26) if all(i * 10 + c in numbers for c in colours)]
+        require(candidates, 'No collision-free firearm part number')
+        index = candidates[0]
     variants = []
-    all_resources = set().union(*(resource_names(n) - {('i' + n + '.dds')} for n in placeholders))
+    all_resources = set() if shipped else set(pair)
     for colour in colours:
-        models = {p: part_name(p, index if p == slot else 1, colour) for p in PART_FIELDS}
+        models = {**hidden, slot: part_name(slot, index, colour)}
+        models = {p: models[p] for p in PART_FIELDS}
         texture = resref(f'{texture_prefix}_{index:02d}{colour}')
         blueprint = resref(f'{blueprint_prefix}_{colour}')
         require(blueprint + '.uti' not in occupied, 'Blueprint resource collision')
@@ -136,13 +142,13 @@ def plan(subtype, colours, occupied, texture_prefix, blueprint_prefix, shared_pl
         all_resources |= names
         variants.append({'colour': colour, 'models': models,
                          'icons': {p: 'i'+name for p, name in models.items()},
-                         'utiParts': {PART_FIELDS[p]: (index if p == slot else 1)*10+colour
+                         'utiParts': {PART_FIELDS[p]: index*10+colour if p == slot else SHARED_PLACEHOLDER
                                       for p in PART_FIELDS},
                          'texture': texture, 'blueprint': blueprint})
     return {'schemaVersion': 1, 'baseItem': 61, 'itemClass': 'wbwsl', 'modelType': 2,
-            'subtype': subtype, 'slot': slot, 'modelIndex': index,
-            'slotReservations': dict(SLOTS), 'colours': colours,
-            'placeholders': sorted(placeholders), 'variants': variants,
+            'subtype': subtype, 'slot': slot, 'modelIndex': index, 'placeholderNumber': SHARED_PLACEHOLDER,
+            'slotReservations': dict(SLOTS), 'colours': list(colours),
+            'placeholders': [] if shipped else sorted(hidden.values()), 'variants': variants,
             'resources': sorted(all_resources), 'clientValidated': False}
 
 
@@ -203,11 +209,14 @@ def validate_assembly(allocation, variant, counts):
     else:
         require(allocation['baseItem']==61 and allocation['itemClass']=='wbwsl', 'Unsupported firearm carrier')
     for p in PART_FIELDS:
-        index = allocation['modelIndex'] if p == slot else 1
-        expected = f'wbwxh_{p}_{value:03d}' if longarm else part_name(p, index, variant['colour'])
+        if longarm: number = value
+        elif p == slot: number = allocation['modelIndex']*10+variant['colour']
+        # Packages planned before the shared pair hid their parts at shape 1 of their own Color.
+        else: number = integer(allocation.get('placeholderNumber', 10+variant['colour']), 11, 255, 'placeholder number')
+        expected = f'wbwxh_{p}_{value:03d}' if longarm else part_name(p, *divmod(number, 10))
         require(variant['models'][p] == expected and variant['icons'][p] == 'i'+expected,
                 'Mixed or malformed firearm assembly')
-        require(variant['utiParts'][PART_FIELDS[p]] == (value if longarm else index*10+variant['colour']), 'UTI part mismatch')
+        require(variant['utiParts'][PART_FIELDS[p]] == number, 'UTI part mismatch')
     require(set(counts) == set(PART_FIELDS), 'All active parts must be counted')
     for p, values in counts.items():
         require(set(values) == {'visible', 'shadow'}, 'Visible and shadow counts required')

@@ -114,13 +114,36 @@ the ignored local bindings. Stock KEY namespaces include UTI names as well as
 models, icons and textures, so blueprint collisions cannot hide in stock indexes.
 
 The adapter re-resolves allocation against the effective stack plus comparison
-HAKs, checks each complete Color assembly, emits the private table override and
-all six placeholder resources for two Colors, compiles fresh models, and audits
+HAKs, checks each complete Color assembly, emits the private table override,
+compiles fresh models, and audits
 exact native corners, render/shadow flags, blueprint part bytes and HAK payload.
 The fixture consumes those exact packaged UTIs, makes both variants accessible,
 and adds ranged/reload, projectile/ammunition and variant/placeholder client
 checks. This static/native tooling does not establish pistol grip placement,
 visual acceptance or observed client behavior. Those gates remain required.
+
+A Sling gun takes one free part number per finish, not a whole shape
+(`firearms.plan`). The whole gun is one model in its shown slot (bottom for a
+pistol, middle for an SMG, top for a rifle), so each of the nine Colors of each
+shape is a separate place for a gun: 220 per slot, from 012 to 255. Set the
+package specification's `colour` to `null` for a lone variant to take the lowest
+free number, or to an explicit digit to take the lowest free number ending in it.
+A number is free when no `.mdl`, `.tga` or `.dds` of that model or icon name, and
+no texture of the new gun's name, is in the effective stack or a comparison HAK.
+Several finishes in one package still need contiguous Colors on one shape, so the
+Toolset can step through them; a lone Color needs no neighbours (the Colt
+Manhunter ships 089 alone).
+
+The two hidden parts of every new gun point at one shared invisible pair, number
+011 (`wbwsl_b/m/t_011` and their icons, shipped with the Colt L36). No gun is
+placed at 011. The package writes the pair only when the stack holds none of it,
+and refuses half a pair, so bind the current `srn_weapon` HAK in the stack or as
+a comparison HAK. `publish` then requires the pair in `srn_weapon`, and the
+publication record lists it under `sharedPlaceholders`; it stays owned by the
+Colt. The older specification field `sharedPlaceholders: true` is still accepted
+and only adds a refusal when the pair is not shipped. Guns already published
+keep their numbers and their own placeholders. F8 longarms (`longarm_plan`)
+already take one number each, with their hidden parts at that same number.
 
 A firearm processing profile may enable fitting only after binding its own
 reviewed Sling stack, `whole` model and `icon` donors, native frame and grip.
