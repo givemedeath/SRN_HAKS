@@ -1,30 +1,72 @@
 {
  "kind": "srn-armorkit-look",
  "model": "bartender",
- "reference": "FRFZ service outfits concept sheet, panel 02 Bartender (SRN_Concept_Art/Metahumans/Clothing/10_outfits_service_01.png). Each colour is the palette row nearest (CIE Lab) the colour read off the sheet, averaged over the shades the part's own tint texture draws that channel in (pmh0 build, 2026-12-09). The shirt, its trim and the trousers on the near-black cloth row; on the belt part the apron's leather is the first leather, the belt the second, the towel the first cloth and its stripes the second, the rivets, rings and bottle opener the first metal and the buckle the second. Not yet checked in the client.",
+ "reference": "FRFZ service outfits concept sheet, panel 02 Bartender (SRN_Concept_Art/Metahumans/Clothing/10_outfits_service_01.png). Each colour is the palette row nearest (CIE Lab) the colour read off the sheet, averaged over the shades the part's own tint texture draws that channel in (pmh0 build, 2026-12-09). The shirt, its trim and the trousers on the near-black cloth row; on the belt part the apron's leather is the first leather, the belt the second, the towel the first cloth and its stripes the second, the rivets, rings and bottle opener the first metal and the buckle the second. Revised after client checks (2026-12-09): the apron on the brown row 131 drawn darker (`bib.LEATHER_DARK`) and the belt on 173 (173 read maroon on the apron; 15 and 127 pinkish mauve; 123 khaki), the boots black on row 23, the chain and buttons silver (metal row 5). The shirt and trousers stay on 23: the palettes hold no neutral black ramp, 23 the darkest, with a slight blue cast.",
  "colours": {
   "cloth1": 23,
   "cloth2": 23,
-  "leather1": 22,
-  "leather2": 14,
-  "metal1": 7,
+  "leather1": 131,
+  "leather2": 173,
+  "metal1": 5,
   "metal2": 5
  },
  "partColours": {
-  "chest": {"cloth1": 23, "leather1": 22, "metal1": 7},
-  "bicep": {"cloth1": 23, "leather1": 22},
-  "pelvis": {"cloth2": 23, "cloth1": 75, "leather1": 23, "metal1": 2},
-  "thigh": {"cloth2": 23, "metal1": 2},
-  "shin": {"cloth2": 23},
-  "foot": {"leather1": 14, "leather2": 23, "cloth1": 23, "cloth2": 15, "metal1": 54},
-  "belt": {"leather1": 173, "leather2": 14, "cloth1": 128, "cloth2": 100, "metal1": 60, "metal2": 5}
+  "chest": {
+   "cloth1": 23,
+   "leather1": 22,
+   "metal1": 5
+  },
+  "bicep": {
+   "cloth1": 23,
+   "leather1": 22
+  },
+  "pelvis": {
+   "cloth2": 23,
+   "cloth1": 75,
+   "leather1": 23,
+   "metal1": 2
+  },
+  "thigh": {
+   "cloth2": 23,
+   "metal1": 2
+  },
+  "shin": {
+   "cloth2": 23
+  },
+  "foot": {
+   "leather1": 23,
+   "leather2": 23,
+   "cloth1": 23,
+   "cloth2": 23,
+   "metal1": 54
+  },
+  "belt": {
+   "leather1": 131,
+   "leather2": 173,
+   "cloth1": 128,
+   "cloth2": 100,
+   "metal1": 60,
+   "metal2": 5
+  }
  },
  "blueprints": [
   {
    "resref": "srn_bartender",
    "name": "Bartender's Outfit",
-   "parts": {"neck": 1, "chest": 4010, "belt": 4010, "pelvis": 4010, "robe": 0, "shoulder": 0, "bicep": 4010, "forearm": 1, "hand": 1,
-             "thigh": 4010, "shin": 4010, "foot": 4010}
+   "parts": {
+    "neck": 1,
+    "chest": 4010,
+    "belt": 4010,
+    "pelvis": 4010,
+    "robe": 0,
+    "shoulder": 0,
+    "bicep": 4010,
+    "forearm": 1,
+    "hand": 1,
+    "thigh": 4010,
+    "shin": 4010,
+    "foot": 4010
+   }
   }
  ]
 }

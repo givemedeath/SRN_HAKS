@@ -2202,7 +2202,8 @@ def run(output, body_pack, body_textures, number, xatlas, *, body='pmh0', game=N
     # the apron and the utility belt together on the belt slot (the apron a skin), the neck slot left to the cap
     apron, belt = (apron_v, apron_f, apron_roles, apron_marks), (belt_v, belt_f, belt_roles, belt_marks)
     names['belt'], belt_triangles = bib.write_belt(xatlas, ascii_dir, written, body, number, apron, belt, bones, wear, apron_ao, belt_ao,
-                                                   dirt=garments['apron']['dirt'], channels=channels)
+                                                   dirt=garments['apron']['dirt'], channels=channels,
+                                                   towel_skinned=garments['apron']['material'] == 'leather')
     # the variants, each the belt part in its own number: the dirty apron, its texture soiled; the apron alone, without
     # the utility belt; the splash-resistant apron, coated, alone (user, 2026-12-07)
     variants = {}
@@ -2210,7 +2211,8 @@ def run(output, body_pack, body_textures, number, xatlas, *, body='pmh0', game=N
         worn_belt = belt if one['belt'] else None
         variant_name, variant_triangles = bib.write_belt(xatlas, ascii_dir, written, body, one['number'], apron, worn_belt, bones, wear,
                                                          apron_ao if worn_belt is not None else apron_alone_ao,
-                                                         belt_ao if worn_belt is not None else None, dirt=one['dirt'], coated=one['coated'], channels=channels)
+                                                         belt_ao if worn_belt is not None else None, dirt=one['dirt'], coated=one['coated'], channels=channels,
+                                                         towel_skinned=garments['apron']['material'] == 'leather')
         variants[one['name']] = {'slot': 'belt', 'number': one['number'], 'model': variant_name, 'triangles': variant_triangles}
     cap_triangles, cap_failures = 0, []
     if garments['neck'] is not None:
