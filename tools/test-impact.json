@@ -6871,7 +6871,8 @@
       "srn_armor",
       "srn_body",
       "srn_parts",
-      "srn_robe"
+      "srn_robe",
+      "srn_vendor"
     ],
     "tools/armorkit/test_bake.py": [
       "srn_body"
@@ -6894,7 +6895,8 @@
       "srn_body",
       "srn_head",
       "srn_parts",
-      "srn_robe"
+      "srn_robe",
+      "srn_vendor"
     ],
     "tools/combat_release_manifest.py": [
       "srn_2da",
