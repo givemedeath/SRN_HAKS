@@ -56,6 +56,9 @@ LEGS_TAKE = 0.97  # of the skirt's hold the thighs take, `LEGS_FROM` below the h
 LEGS_FROM = 0.30  # of the thigh, from the hip joint toward the knee: within it the thighs take over from the pelvis (sitting, at half
 # the thighs came through the skirt, 2026-12-05)
 LEGS_APART = 0.12  # of the distance between the hips: how soft the change from one thigh to the other across the middle
+LEATHER_APART = None  # over a stiff leather skirt, eased from one hip joint to the other instead, each thigh taking all of
+# its own side: softer in the middle, where wide legs (arms up) creased it. A logistic as soft (0.40) let the thighs
+# come through: inside them running, 6% of the Human male's skirt became 19% (bartender, 2026-12-09)
 
 
 def _sheet(build, outer, ways, role, edge='edge'):
@@ -399,7 +402,7 @@ def fallen(blender, v, f, marks, worn):
     return v, round(moved, 4)
 
 
-def weights(v, bones):
+def weights(v, bones, apart=LEGS_APART):
     """(vertices, `BONES`) the weight of each bone on each point: the chest above the waist, the pelvis at it, and below
     it more and more the thighs toward the hem, each thigh the side it is on, both alike down the middle."""
     v = np.asarray(v, float)
@@ -409,7 +412,11 @@ def weights(v, bones):
     torso = _smooth(waist - 0.01, waist + 0.04, v[:, 2])
     down = np.clip((hip - v[:, 2]) / (LEGS_FROM * (hip - knee)), 0.0, 1.0)
     legs = (1 - torso) * LEGS_TAKE * down * down * (3 - 2 * down)
-    to_right = 1 / (1 + np.exp(-(v[:, 0] - (left + right) / 2) / (LEGS_APART * (right - left))))
+    across = (v[:, 0] - (left + right) / 2) / (right - left)
+    if apart is None:
+        to_right = _smooth(-0.5, 0.5, across)
+    else:
+        to_right = 1 / (1 + np.exp(-(v[:, 0] - (left + right) / 2) / (apart * (right - left))))
     w = np.stack([torso, (1 - torso) - legs, legs * (1 - to_right), legs * to_right], axis=1)
     w = np.where(w < 0.01, 0.0, w)
     return w / w.sum(axis=1, keepdims=True)
@@ -613,7 +620,7 @@ COATED_DARK = 0.6  # its coated face's shade against the canvas's: drawn darker 
 
 
 def write_belt(xatlas, ascii_dir, resources, body, number, apron, belt, bones, wear=0.5, apron_ao=None, belt_ao=None, dirt=0.0, coated=False,
-               channels=BELT_CHANNELS, towel_skinned=False):
+               channels=BELT_CHANNELS, towel_skinned=False, apart=LEGS_APART):
     """Lay out, paint and write the belt part (`number`) that carries the apron and the utility belt together (user,
     2026-12-05: so the neck slot is free for headgear): the belt's pieces rigid on the belt bone, the apron a skin
     weighted to `BONES` (it follows the chest, pelvis and thighs), both on one texture laid out together, each sheet's
@@ -674,7 +681,7 @@ def write_belt(xatlas, ascii_dir, resources, body, number, apron, belt, bones, w
     if is_towel.any() and not towel_skinned:
         towel, towel_used = mesh(is_towel)
         dangly = (towel + (towel_held(v[mapping][towel_used], bm['towel']),), utility.TOWEL_SWING[1:])
-    text = model_text(name, rigid, skin, weights(v[mapping][used], bones), dangly=dangly)
+    text = model_text(name, rigid, skin, weights(v[mapping][used], bones, apart), dangly=dangly)
     (Path(ascii_dir) / (name + '.mdl')).write_text(text, encoding='cp1252', newline='\n')
     (Path(ascii_dir) / (name + '.plt')).write_bytes(export.tint(np.round(shade).astype(int), layer))
     shutil.copyfile(Path(ascii_dir) / (name + '.plt'), Path(resources) / (name + '.plt'))

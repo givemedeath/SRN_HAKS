@@ -868,7 +868,7 @@ def folds(token, points, normals, marks, line=None):
             angle = np.arctan2(down, inward)  # 0 straight in across the chest, a quarter turn straight down the side
             wave = 0.5 + 0.5 * np.sin(angle * 13 + 3 * texture.grain(points, 0.03, seed=29))
             fade = _smooth(0.015, 0.05, reach) * (1 - _smooth(0.10, 0.21, reach)) * _smooth(-0.35, 0.0, angle) * (1 - _smooth(1.5, 1.8, angle))
-            height += 0.0028 * wave ** 2 * fade * (np.abs(normals[:, 0]) < 0.97)
+            height += 0.0028 * wave ** 2 * fade  # not cut off by each face's normal: that drew odd triangles (bartender, 2026-12-09)
     elif line is not None:  # a sleeve: bunched under the arm, where it meets the side
         start, along = line
         down = (points - start) @ along
@@ -938,7 +938,8 @@ def paint(token, points, roles, normals, marks, wear=0.5, hem=None, opened=None)
         # the breast pocket: a patch, raised, its flap over its top casting a shade on it
         px, pw = POCKET['x'] * {'left': 1.0, 'right': -1.0, None: 1.0}[cut['pocket']], POCKET['width']
         top, bottom, flap = POCKET['top'] * tall, POCKET['bottom'] * tall, POCKET['flap'] * tall
-        inside_x, inside_z = (np.abs(x - px) < pw / 2) & (cut['pocket'] is not None), (below > top) & (below < bottom)
+        inside_x, inside_z = ((np.abs(x - px) < pw / 2) & (cut['pocket'] is not None),
+                              (below > top) & (below < bottom) & (cut['pocket'] is not None))  # no pocket, no stitching of one
         pocket = front & inside_x & inside_z
         rim = np.minimum(pw / 2 - np.abs(x - px), np.minimum(below - top, bottom - below))
         height += 0.0010 * pocket * _smooth(0.0, 0.002, rim)
@@ -1154,6 +1155,27 @@ def laid_part(xatlas, token, part, marks, own, bones, wear=0.5, legs=None):
         out_uv = np.concatenate([uvs / 2, 0.5 + part['skin_uv'][used] / 2])
         out_n = np.concatenate([out_n, normals[used]])
     return {'v': out_v, 'f': out_f, 'uv': out_uv, 'n': _unit(out_n), 'tint': (shade, layer), 'relief': image, 'rough': rough, 'span': span}
+
+
+def eased_in(values, faces, unread, points, rounds=40):
+    """`values` with the vertices `unread` given what their neighbours across `faces` have, spread in from the read
+    ones; vertices at one place of `points` (a seam's) count as one, read if any of them is."""
+    values = np.array(values, float)
+    if not len(unread):
+        return values
+    place = mesh_ops.weld_ids(points, split.WELD)
+    size = int(place.max()) + 1
+    blank = np.zeros(len(values), bool)
+    blank[unread] = True
+    known = np.bincount(place[~blank], minlength=size)
+    at = np.where(known > 0, np.bincount(place[~blank], weights=values[~blank], minlength=size) / np.maximum(known, 1), 1.0)
+    edges = place[np.concatenate([faces[:, [0, 1]], faces[:, [1, 2]], faces[:, [2, 0]]])]
+    a, b = np.concatenate([edges, edges[:, ::-1]]).T
+    count = np.maximum(np.bincount(a, minlength=size), 1)
+    for _ in range(rounds):
+        at = np.where(known > 0, at, np.bincount(a, weights=at[b], minlength=size) / count)
+    values[unread] = at[place[unread]]
+    return values
 
 
 def skin_shades(points, shade, layer, covered, body):
@@ -1606,6 +1628,7 @@ def paint_arm(token, points, roles, normals, line, wear=0.5, opened=None, sleeve
     return np.clip(np.round(shade), texture.SHADES[0], texture.SHADES[1]).astype(int), layer, height
 
 
+ROLL_HOLD = 0.04  # metres up a rolled sleeve over which the hold on its roll eases off as it drapes
 DRAPED = {  # model token stem: (slot, how much it is grown as it falls, roles held where they are, rounds its rest shape is smoothed)
     'chest': ('chest', 0.0, ('collar', 'hood'), 30),  # the shirt, its collar and hood kept as made; not grown: held at the neck and
     # waist, grown cloth buckles in ridges across the belly
@@ -1697,9 +1720,11 @@ def bridged(points, faces, chosen, low, high):
     return shell[place]
 
 
-def draped_parts(blender, made, bones, skin):
+def draped_parts(blender, made, bones, skin, rolled=False):
     """The garment parts of `made` named in `DRAPED` let fall as cloth in Blender (`drape`), each over the body's own
-    part under it, in place: what moved, in metres at the most, by part."""
+    part under it, in place: what moved, in metres at the most, by part. `rolled`: a sleeve's roll and hem are held as
+    cut, the hold easing off `ROLL_HOLD` up the sleeve (bartender 2026-12-09: let fall, the roll's edge came out
+    ragged)."""
     from . import drape
     parts = {}
     for token in sorted(made):
@@ -1716,6 +1741,13 @@ def draped_parts(blender, made, bones, skin):
         pins = drape.pins(v, bones, slot, None if token == stem else token[-1])
         held = np.unique(part['f'][np.isin(part['role'], [ROLES.index(r) for r in kept])])
         pins[held] = 1.0
+        if rolled and stem == 'bicep':
+            start, end = split.bone_line(bones, token)
+            down = (v - start) @ seams.unit(end - start)
+            ends = np.unique(part['f'][np.isin(part['role'], [ROLES.index('cuff'), ROLES.index('hem')])])
+            if len(ends):
+                t = np.clip((down[ends].min() - down) / ROLL_HOLD, 0.0, 1.0)
+                pins = np.maximum(pins, 1.0 - t * t * (3 - 2 * t))
         parts[token] = {'v': v, 'f': part['f'], 'grow': grow, 'pins': pins, 'rest': rest,
                         'colliders': [(np.asarray(skin[token][0], float), np.asarray(skin[token][1], int))]}
     fallen = drape.drape(blender, parts)
@@ -2167,7 +2199,7 @@ def run(output, body_pack, body_textures, number, xatlas, *, body='pmh0', game=N
         parts.update(sleeves)
         notes.update(arm_notes)
     if blender is not None:  # the shirt, its sleeves and the trouser legs fall as cloth, before what is worn over them is made
-        leg_notes['draped'] = draped_parts(blender, parts, bones, skin)
+        leg_notes['draped'] = draped_parts(blender, parts, bones, skin, rolled=shirt_cut['sleeve']['end'] == 'rolled')
     notes.update(leg_notes)
     notes['held'] = held_to_contract(parts, bones, body, contract)  # every end as the seam gate reads it, last
     marks = {**landmarks(bones), 'shirt': shirt_cut, 'forearms': garments['forearms'] if garments['forearms']['kind'] != 'bare' else None}
@@ -2191,6 +2223,9 @@ def run(output, body_pack, body_textures, number, xatlas, *, body='pmh0', game=N
     for token, part in parts.items():
         seen = np.isin(part['role'], [ROLES.index(name) for name in ('shell', 'cuff', 'collar', 'hem', 'hood')])
         part['ao'] = occlusion(part['v'], normals_by_role(part['v'], part['f'], part['role'], GROUPS), scene, wanted=np.isin(np.arange(len(part['v'])), part['f'][seen]))
+        if token == 'chest':  # with an arm raised the hidden dome shows: unread and so fully open, it met the shaded cloth
+            # at a hard edge, a pale star at the armpit (bartender, 2026-12-09)
+            part['ao'] = eased_in(part['ao'], part['f'], np.setdiff1d(part['f'][part['role'] == ROLES.index('dome')], part['f'][seen]), part['v'])
     belt_ao = occlusion(belt_v, utility.normals_of(belt_v, belt_f, belt_roles), scene)
     apron_ao = occlusion(apron_v, bib.normals_of(apron_v, apron_f, apron_roles), scene)
     # worn alone the apron lies in no shade of the utility belt: it left a dark band under the waistband (2026-12-08)
@@ -2203,7 +2238,8 @@ def run(output, body_pack, body_textures, number, xatlas, *, body='pmh0', game=N
     apron, belt = (apron_v, apron_f, apron_roles, apron_marks), (belt_v, belt_f, belt_roles, belt_marks)
     names['belt'], belt_triangles = bib.write_belt(xatlas, ascii_dir, written, body, number, apron, belt, bones, wear, apron_ao, belt_ao,
                                                    dirt=garments['apron']['dirt'], channels=channels,
-                                                   towel_skinned=garments['apron']['material'] == 'leather')
+                                                   towel_skinned=garments['apron']['material'] == 'leather',
+                                                   apart=bib.LEATHER_APART if garments['apron']['material'] == 'leather' else bib.LEGS_APART)
     # the variants, each the belt part in its own number: the dirty apron, its texture soiled; the apron alone, without
     # the utility belt; the splash-resistant apron, coated, alone (user, 2026-12-07)
     variants = {}
@@ -2212,7 +2248,8 @@ def run(output, body_pack, body_textures, number, xatlas, *, body='pmh0', game=N
         variant_name, variant_triangles = bib.write_belt(xatlas, ascii_dir, written, body, one['number'], apron, worn_belt, bones, wear,
                                                          apron_ao if worn_belt is not None else apron_alone_ao,
                                                          belt_ao if worn_belt is not None else None, dirt=one['dirt'], coated=one['coated'], channels=channels,
-                                                         towel_skinned=garments['apron']['material'] == 'leather')
+                                                         towel_skinned=garments['apron']['material'] == 'leather',
+                                                   apart=bib.LEATHER_APART if garments['apron']['material'] == 'leather' else bib.LEGS_APART)
         variants[one['name']] = {'slot': 'belt', 'number': one['number'], 'model': variant_name, 'triangles': variant_triangles}
     cap_triangles, cap_failures = 0, []
     if garments['neck'] is not None:

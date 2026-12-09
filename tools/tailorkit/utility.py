@@ -24,9 +24,11 @@ READER = (np.radians(32), (0.085, 0.105, 0.036), (0.089, 0.034, 0.041))  # round
 HOLDER = (np.radians(-36), (0.082, 0.070, 0.044))  # an open pouch on the left front
 BOTTLE = (0.0155, 0.115, 0.024, 0.006)  # metres: a sauce bottle's radius, its body's height, its nozzle's height and tip radius
 TOWEL = (np.radians(-80), 0.11, 0.30, 0.004)  # where it hangs round the waist, its width, its length below the strap, its thickness
-TOWEL_ON_APRON = (np.radians(-58), 0.15, 0.27)  # over a stiff leather apron: on the front of the hip over the skirt's side,
+TOWEL_ON_APRON = (np.radians(-46), 0.14, 0.27)  # over a stiff leather apron: on the front of the hip over the skirt's side,
 # wider, its width and length; weighted with the skirt under it so it swings with the thigh (bartender, 2026-12-09:
-# hung on the belt alone the walking thigh pushed the skirt through it)
+# hung on the belt alone the walking thigh pushed the skirt through it). All of it over the skirt, which wraps
+# `bib.SPAN` (70 degrees) round: at -58 its back corner reached past the skirt onto the trousers and the thigh came
+# through it there
 TOWEL_ROWS, TOWEL_COLUMNS = 20, 9
 TUCK = (0.42, 0.40, 0.012, 0.22, 13)  # a tucked towel (`tucked`): its width under the strap, the share of its length it fans
 # out over, metres its roll over the strap stands out, how much longer its outer corner hangs, its columns
