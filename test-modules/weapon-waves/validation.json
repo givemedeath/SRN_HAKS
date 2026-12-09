@@ -142,7 +142,7 @@
         "Uzi IV refitted at 0.45 m (\"0.45 m (Recommended)\"), on its in-game captures: \"Approve (Recommended)\""
       ],
       "moduleSha256": "15f0d4d877927ec26e516c606f9ca9fb153d69cd71b72ecda5addb6b830b29e2",
-      "note": "Victorinox Memory Blade, Az 150 Stun Baton, Colt Manhunter, Steyr TMP, Uzi IV, FN HAR reviewer pairs were added (sw12_, sw13_). They were not run in this module's client; each item was reviewed in its own itemkit fixture."
+      "note": "Victorinox Memory Blade, AZ-150 Stun Baton, Colt Manhunter, Steyr TMP, Uzi IV, FN HAR reviewer pairs were added (sw12_, sw13_). They were not run in this module's client; each item was reviewed in its own itemkit fixture."
     }
   }
 }

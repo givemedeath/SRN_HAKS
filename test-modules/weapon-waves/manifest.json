@@ -92,7 +92,7 @@
     },
     {
       "path": "test-modules/weapon-waves/module/sr_it_floor.git",
-      "sha256": "73c803cdfb139af3eb6d23a3eb1b753cb4b761c9c5da7584c8e88906eea0dde5",
+      "sha256": "79331e2a7e1d900bd7cd311ae6479d8701701e2e9583f84b124999354839cfa0",
       "bytes": 271908
     },
     {
@@ -707,7 +707,7 @@
     },
     {
       "path": "test-modules/weapon-waves/module/sw12_f1.utc",
-      "sha256": "c934a6eae7a2a69317442b6539e9ad4f59d127e440b552c8d72e8ad182e31f6d",
+      "sha256": "c5ee3db5921ae1b0d4e984e4b39c6793c91d1cec8ceeefb1018ae8b9b4d26736",
       "bytes": 4144
     },
     {
@@ -732,7 +732,7 @@
     },
     {
       "path": "test-modules/weapon-waves/module/sw12_m1.utc",
-      "sha256": "697aab0cca6f21fe54b28c35c0fac5ba31e906fc5e09199847200f17b6d56b7a",
+      "sha256": "79044bcd6550d413ce290689fe8f32d30987331b7961b7b2c5861101926e3133",
       "bytes": 4142
     },
     {

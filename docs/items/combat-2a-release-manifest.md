@@ -61,7 +61,7 @@ Packs: `srn_weapon`, `srn_2da` (TLK not required). Build only these with `./tool
 | AK-97 | user-approved | `sr32dc7d7e_7` | 6 heavycrossbow | 17/17/17 | no | srn_weapon |
 | Defiance T-250 | user-approved | `sr65882fcd_8` | 6 heavycrossbow | 18/18/18 | no | srn_weapon |
 | Victorinox Memory Blade | user-approved | `sr8be642a3` | 22 dagger | 161/161/161 | no | srn_2da, srn_weapon |
-| Az 150 Stun Baton | user-approved | `sr01fdfcd3` | 1 longsword | 91/91/91 | no | srn_2da, srn_weapon |
+| AZ-150 Stun Baton | user-approved | `sr01fdfcd3` | 1 longsword | 91/91/91 | no | srn_2da, srn_weapon |
 | Colt Manhunter | user-approved | `src3eaecaa_9` | 61 sling | 89/19/19 | **yes** | srn_2da, srn_weapon |
 | Steyr TMP | user-approved | `sr351213c4_9` | 61 sling | 99/19/19 | **yes** | srn_2da, srn_weapon |
 | Uzi IV | user-approved | `srbba70b98_9` | 6 heavycrossbow | 19/19/19 | no | srn_weapon |
@@ -248,7 +248,7 @@ Each item closure (blueprint, part models, icons, diffuse maps) matches the publ
 | `srn_weapon/iwwhip_b_021.tga` | sr4-whip-eab35fc25c | 16428 | `55e91947026eef4f17d5d0172638f1cddc9cdb1b7e4b2a806ecc4d1d8a65c178` |  | yes |
 | `srn_weapon/iwwhip_m_021.tga` | sr4-whip-eab35fc25c | 16428 | `d9c9d60d021309dd7161f28c656eb8b7120c4b4cc4cd31109059516b0481dcd8` |  | yes |
 | `srn_weapon/iwwhip_t_021.tga` | sr4-whip-eab35fc25c | 16428 | `55e91947026eef4f17d5d0172638f1cddc9cdb1b7e4b2a806ecc4d1d8a65c178` |  | yes |
-| `srn_weapon/sr01fdfcd3.uti` | sr4-az-150-stun-baton-6814da7647 | 743 | `069b97386966257eb12615f909d006bbf58ea21f2955a8b392376a3c60e60fd9` |  | yes |
+| `srn_weapon/sr01fdfcd3.uti` | sr4-az-150-stun-baton-6814da7647 | 743 | `e45d38cf020e77c5b419e515821ae1f38f4a73e1a3a2065eee48a6ee7094be8d` |  | yes |
 | `srn_weapon/sr01fdfcd3_09.dds` | sr4-az-150-stun-baton-6814da7647 | 2796236 | `1791ca51bfe5286266b4472bb732b69ec73589e0d1e5f4c7b04ce479e0f6d845` |  | yes |
 | `srn_weapon/sr01fdfcd3_09.tga` | sr4-az-150-stun-baton-6814da7647 | 12582956 | `41a89638f4a98f3a956d6f534542d96904a28de06e1bd12fd134345be9a38616` |  | yes |
 | `srn_weapon/sr05afd23e.uti` | sr4-stun-staff-00af501c83 | 736 | `44ee3a03288174d004e03d890b5d8f338ef5466fd466acbe3d8f91753a9a5783` |  | yes |

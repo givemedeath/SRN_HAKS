@@ -200,6 +200,19 @@ class StaffSectionTests(unittest.TestCase):
             self.assertAlmostEqual(probe['maximumSampleError'], max(.0025, PROBE_SAMPLE_FRACTION * probe['measuredThickness']))
 
 
+class DisplayNameTests(unittest.TestCase):
+    def test_melee_contracts_take_the_catalogs_name(self):
+        # the slug made "Az 150 Stun Baton" (wave 7); the catalog says "AZ-150 Stun Baton"
+        import json, tempfile
+        from tools.itemkit.family_contract import display_name
+        self.assertEqual(display_name('sr4-az-150-stun-baton-6814da7647'), 'AZ-150 Stun Baton')
+        with tempfile.TemporaryDirectory() as folder:
+            catalog = Path(folder)/'catalog.json'
+            catalog.write_text(json.dumps({'rows': [{'designId': 'sr4-x-1-gun-0000000000', 'name': 'X-1 Gun'}]}))
+            self.assertEqual(display_name('sr4-x-1-gun-0000000000', catalog), 'X-1 Gun')
+            self.assertEqual(display_name('sr4-not-listed-0000000000', catalog), 'Not Listed')
+
+
 class BladeFaceFrameTests(unittest.TestCase):
     """A handle thicker than it is tall must not turn the blade a quarter round (the wave-3 Vibro Knife, 2026-11-13)."""
     def knife(self, handle_depth):

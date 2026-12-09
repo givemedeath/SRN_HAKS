@@ -29,6 +29,16 @@ BASE = 'contracts/wave1-f45-v1'      # the measured wave-1 contract every new on
 PART_SHARE = {'b': .10, 'm': .19, 't': .71}      # pommel/butt, grip, blade or head (wave-1 allocations)
 SHADOW = {'b': 100, 'm': 100, 't': 300}
 TWO_HAND_SPAN = 0.21516236561400143    # the Katana's measured two-hand usable length (provisional two-hand reference)
+CATALOG = ROOT/'docs/items/sr4-catalog/catalog.json'
+
+
+def display_name(design, catalog=CATALOG):
+    """The in-game name: the catalog's own name for the design. Capitalising the slug lost its punctuation (wave 7:
+    "Az 150 Stun Baton" shipped for the AZ-150, renamed in its publication PR, user 2026-12-09). A design missing
+    from the catalog keeps the slug-made name."""
+    rows = json.loads(Path(catalog).read_text(encoding='utf-8'))['rows'] if Path(catalog).is_file() else []
+    named = [r['name'] for r in rows if r.get('designId') == design and r.get('name')]
+    return named[0] if named else ' '.join(w.capitalize() for w in design.split('-')[1:-1])
 
 
 def sha(path): return hashlib.sha256(Path(path).read_bytes()).hexdigest()
@@ -229,7 +239,7 @@ def build(ws, family_name, design, wave, *, visible=None, base=BASE, replace_sto
                    notes=(f'{design} on the installed {route.carrier.label} carrier (BaseItem {route.carrier.base_item}, {cls}). '
                           f'{budget["visible"]} visible triangles for a {carrier["length"]:.2f} m stock carrier (budget-policy.json melee range).'),
                    resources={'texturePrefix': stem, 'blueprint': stem, 'hak': stem+'h', 'module': stem+'m',
-                              'displayName': ' '.join(w.capitalize() for w in design.split('-')[1:-1])},
+                              'displayName': display_name(design)},
                    native={'baseItem': route.carrier.base_item, 'itemClass': cls, 'modelType': 2,
                            'donors': {p: f'{cls}_{p}_011.mdl' for p in 'bmt'}, 'iconDonors': {p: f'i{cls}_{p}_011.tga' for p in 'bmt'},
                            **icons, 'frame': np.eye(3).tolist(), 'gripOrigin': carrier['gripOrigin'], 'gripLength': grip_length,
