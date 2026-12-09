@@ -1,0 +1,6 @@
+renderhint NormalTangents
+texture1 belt4020n_9fd3
+parameter float Roughness 0
+parameter float Specularity 0.04
+parameter float Metallicness 0.001
+texture3 belt4020r_d2ed
