@@ -281,6 +281,17 @@ class FolderDdsTests(unittest.TestCase):
             self.assertEqual(names, ['iwswls_b_051.dds', 'lone.dds', 'sr1_10.dds'])
             self.assertEqual(bad, {'lone.dds': 'no TGA beside it', 'sr1_10.dds': '32x32 differs from its TGA 64x64'})
 
+    def test_pbr_maps_a_material_names_are_not_twins(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            (root/'sr2_08.tga').write_bytes(tga(64, 64)); (root/'sr2_08.dds').write_bytes(b'DDS standard')
+            (root/'sr2_08_n.dds').write_bytes(b'DDS standard')
+            (root/'sr2_08.mtr').write_text('renderhint NormalAndSpecMapped\ntexture0 sr2_08\ntexture1 SR2_08_N\ntexture4 null\n')
+            (root/'stray_n.dds').write_bytes(b'DDS standard')
+            names, bad = P.folder_dds_problems(root)
+            self.assertEqual(names, ['stray_n.dds'])
+            self.assertEqual(bad, {'stray_n.dds': 'no TGA beside it'})
+
 
 class ReviewerTests(unittest.TestCase):
     def setUp(self):
