@@ -44,6 +44,8 @@ FORWARD = np.linspace(-0.06, 0.06, 25)  # metres the jacket is tried forward of 
 ENCLOSED = 0.9  # the share of the cells round the torso the jacket holds the body in, clear (`place`)
 SCALES = np.linspace(0.8, 2.8, 801)  # the jacket's girth to the body is looked for among these: the Trolls need 2.1 and more
 HEM_BELOW = 0.0  # metres: the hem lies this far below the crotch at most as placed; a jacket that would hang lower is made shorter
+HEM_HELD = 0.005  # metres: with `place`'s `held` a seat whose hem lies more than this above the crotch is passed over
+COLLAR_HELD = 0.15  # metres: with `place`'s `held` a seat whose top stands more than this over the shoulder tops is passed over
 # (`place`). The fit lowers it 1-3 cm more: the approved Humans hang 1.5-6.6 cm above it, and are not shortened
 CUFF_PAST = 0.02  # metres: a cuff ends this far past the wrist joint, toward the hand
 ARMHOLE_NEAR = 0.06  # metres from the torso's armhole edge within which a face is tinted as the sleeves (`run`, `plain_sleeves`): the
@@ -336,7 +338,7 @@ def _sleeve_points(vertices, lines):
     return found
 
 
-def place(vertices, lines, middle, frames, parts, clearance=CLEARANCE):
+def place(vertices, lines, middle, frames, parts, clearance=CLEARANCE, held=False):
     """(vertices, record): the jacket scaled about its middle so its torso holds the body's chest and pelvis
     `clearance` clear in `ENCLOSED` of the directions and heights round them, centred on the chest across and
     front to back, and set so its shoulder tops lie `SHOULDER_GAP` or more over the body's all along them.
@@ -348,7 +350,14 @@ def place(vertices, lines, middle, frames, parts, clearance=CLEARANCE):
     Its girth (`SCALES`, across and front to back) and its length are scaled apart: at each girth the jacket is as
     long as that scale makes it, or shorter, so its hem lies no more than `HEM_BELOW` below the crotch. Scaled
     evenly, the street jacket hung to the knees on the Dwarves and halfway down the thigh on the large Orc female,
-    and no scale up to 1.6 held the Trolls (user, 2026-12-03: fit girth and length separately)."""
+    and no scale up to 1.6 held the Trolls (user, 2026-12-03: fit girth and length separately).
+
+    With `held` a seat whose hem lies more than `HEM_HELD` above the crotch, or whose top stands more than
+    `COLLAR_HELD` over the body's shoulder tops, is passed over: the shoulder tops are read per 1 cm from vertices,
+    and at some girths the street jacket's collar and shoulder fill alternate bins, so their median flipped between
+    them. On the large Orc male it dropped the jacket 46 cm, its collar 75 cm over the head and its hem 13 cm above
+    the crotch, and that seat held the chest best; sound seats put the collar 6.5 to 12.6 cm over the shoulder tops
+    on the Human, Dwarf, Elf and Orc bodies (2026-12-08)."""
     vertices = np.asarray(vertices, float)
     sleeve = _sleeve_points(vertices, lines)
     torso_j = vertices[~sleeve] - [middle, 0.0, 0.0]
@@ -364,6 +373,8 @@ def place(vertices, lines, middle, frames, parts, clearance=CLEARANCE):
     def enclosed(placed):
         low, high = placed[:, 2].min(), min(placed[:, 2].max(), armpit)
         inside = body[(body[:, 2] > low) & (body[:, 2] < high)]
+        if not len(inside):  # a jacket seated wholly above or below the torso holds none of it
+            return np.inf
         ring_b, ring_j = np.floor(inside[:, 2] / 0.02).astype(int), np.floor(placed[:, 2] / 0.02).astype(int)
         base = min(ring_b.min(), ring_j.min())
         cells = (max(ring_b.max(), ring_j.max()) - base + 1, 24)
@@ -375,6 +386,7 @@ def place(vertices, lines, middle, frames, parts, clearance=CLEARANCE):
         return float(np.percentile((need[both] + clearance) / (total[both] / count[both]), 100 * ENCLOSED)) if both.any() else np.inf
 
     hem_j, lowest = float(torso_j[:, 2].min()), float(np.asarray(parts['pelvis'][0])[:, 2].min()) - HEM_BELOW
+    top_j, shoulder_top = float(vertices[:, 2].max()), float(np.nanmean(body_tops))
 
     def seated(scale, length, forward):
         """The shift that sets the jacket, `scale` across and `length` up, `forward` of the chest's middle, on the
@@ -416,6 +428,9 @@ def place(vertices, lines, middle, frames, parts, clearance=CLEARANCE):
             length, shift = hung(scale, forward)
             if shift is None:
                 continue
+            if held and (length * hem_j + shift[2] - lowest > HEM_HELD
+                         or length * top_j + shift[2] - shoulder_top > COLLAR_HELD):
+                continue  # seated off its shoulders: its hem short of the crotch or its collar up over the head
             ratio = enclosed(np.array([scale, scale, length]) * torso_j + shift)
             if best is None or ratio < best[3]:
                 best = (scale, length, shift, ratio)
@@ -1464,7 +1479,9 @@ def worn_under(body, bind, parts, outfit, tokens=UNDER):
     out = dict(parts)
     for token in tokens:
         path = Path(outfit[0]) / (registry.model_name(body, token, outfit[1]) + '.mdl')
-        if path.is_file():
+        # an ASCII part is a skin the client compiles itself (a cap on the neck slot, TailorKit's street vendor): it
+        # stays on the head, above the collar, and the body's own part is kept in its place
+        if path.is_file() and path.read_bytes()[:4] == b'\0\0\0\0':
             out[token] = measure.mesh(path.read_bytes(), path.stem, np.asarray(bind[seams.BONES[token]], float))
     return out
 
@@ -2126,18 +2143,18 @@ def outward(vertices, faces, bones, matrix, frames):
     return out
 
 
-def rig(vertices, faces, body_pack, body='pmh0', outfit=None, animations=(), say=lambda *_: None, lines=None):
+def rig(vertices, faces, body_pack, body='pmh0', outfit=None, animations=(), say=lambda *_: None, lines=None, held=False):
     """(fitted, faces, frames, bones, matrix, record): the reduced jacket fitted on `body` in its A-pose, its rest
     frames and its weights: `sleeves`, `rest`, `place`, the arms aimed at the cuffs, `fitted`, `narrowed`, `weights`.
     With `outfit` = (pack folder, number) it is widened to stand clear of that outfit's chest and pelvis, not the bare
     body; it is sized and seated on the body all the same. Sized on Street Casual's boxy shirt it came out at 1.36 of
     its generated size, its sleeves 15% too long. `lines` is `sleeves`'s answer when it was found on another surface
-    of the jacket than this one (its shell's is found on both walls: `run`)."""
+    of the jacket than this one (its shell's is found on both walls: `run`). `held`: `place`'s."""
     nodes, bind, parts = body_rig(body_pack, body)
     under = worn_under(body, bind, parts, outfit)
     lines, middle = sleeves(vertices, faces) if lines is None else lines
     frames = rest(nodes, bind, {side: lines[side]['axis'] for side in 'lr'})
-    placed, record = place(vertices, lines, middle, frames, moved_parts(parts, bind, frames))
+    placed, record = place(vertices, lines, middle, frames, moved_parts(parts, bind, frames), held=held)
     scale, shift = np.array([record['scale'], record['scale'], record['length']]), np.array(record['shift'])
     cuffs = {side: scale * (lines[side]['cuff'] - [middle, 0.0, 0.0]) + shift for side in 'lr'}
     # each arm runs from its shoulder joint to its cuff: the sleeve's own line, at the jacket's size, misses the shoulder

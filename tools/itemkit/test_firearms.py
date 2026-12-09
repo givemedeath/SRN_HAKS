@@ -95,6 +95,8 @@ class FirearmTests(unittest.TestCase):
         self.assertFalse(set(a['resources']) & set(shipped))
         with self.assertRaisesRegex(ValueError, 'already be shipped'):
             f.plan('pistol', [9], shipped[1:], 'sr_tm', 'sr_tm', shared_placeholders=True)
+        with self.assertRaisesRegex(ValueError, 'already be shipped'):           # an icon missing
+            f.plan('pistol', [9], [n for n in shipped if n != 'iwbwsl_t_019.tga'], 'sr_tm', 'sr_tm', shared_placeholders=True)
 
     def test_blueprint_collision_fails(self):
         with self.assertRaisesRegex(ValueError, 'Blueprint resource collision'): self.allocation(['sr_pt_2.uti'])

@@ -258,7 +258,8 @@ def folder_dds_problems(folder):
     materials = set()
     for n, path in files.items():
         if n.endswith('.mtr'):
-            materials |= {m[1].lower()+'.dds' for m in re.finditer(r'(?mi)^\s*texture\d+\s+(\S+)', path.read_text(encoding='latin-1'))}
+            materials |= {re.sub(r'\.(dds|tga)$', '', m[1].lower()) + '.dds'
+                          for m in re.finditer(r'(?mi)^\s*texture\d+\s+(\S+)', path.read_text(encoding='latin-1'))}
     dds = {n: p.read_bytes() for n, p in files.items() if n.endswith('.dds') and n not in materials}
     def header(path):
         with open(path, 'rb') as f: return f.read(18)
@@ -603,8 +604,9 @@ def plan(repo, items, stock=None):
     clashes = sorted({n for n in names if n in published} | {n for n in names if names.count(n) > 1})
     require(not clashes, f'Already in srn_weapon or listed twice: {clashes}')
     require(not known & {p.item for p in packages}, f'Already published: {sorted(known & {p.item for p in packages})}')
-    unshipped = sorted({(p.item, n) for p in packages for n in p.shared if n + '.mdl' not in published and n + '.mdl' not in names})
-    require(not unshipped, f'Shared placeholder models neither in srn_weapon nor in another package: {unshipped}')
+    unshipped = sorted({(p.item, f) for p in packages for n in p.shared for f in (n + '.mdl', 'i' + n + '.tga')
+                        if f not in published and f not in names})   # the inventory icon is built from every part's icon
+    require(not unshipped, f'Shared placeholder models or icons neither in srn_weapon nor in another package: {unshipped}')
     _, rows = crm.parse_2da((repo/BASEITEMS).read_text(encoding='latin-1'))
     missing = [p.item for p in packages if p.base_item not in rows]
     require(not missing, f'Base items not in {BASEITEMS.as_posix()}: {missing}')

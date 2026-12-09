@@ -12,7 +12,9 @@ detected; without the variable every file is hashed in full, as before. Guards:
 - a digest is stored only when the stat before and after hashing match;
 - rows are keyed by the resolved path; any stat difference is a miss and the row is replaced;
 - a SQLite failure after the cache opened (locked past the timeout, disk full, corrupt file) drops the cache for the
-  rest of the launch, so every later file is hashed in full and the receipt records the error.
+  rest of the launch, so every later file is hashed in full and the receipt records the error;
+- a helper-store entry another launch has just published may refuse a stat or open for a moment on Windows: the stat
+  counts it as present and the verifying read retries for about two seconds, without counting a miss per refusal.
 The cache file is local machine state (never a portable lock or a receipt input). Several launches may share it
 (SQLite WAL, short transactions, retry on lock).
 """
@@ -83,7 +85,7 @@ class HashCache:
         """The read-only content-addressed copy of `path` (bytes `digest`) beside the cache, created once and verified
         (stat-keyed) on every use. Concurrent creators write a private temporary file and rename it into place."""
         target = self.path.parent / 'helper-store' / digest[:2] / (digest + Path(path).suffix)
-        if not target.exists():
+        if not self._exists(target):
             target.parent.mkdir(parents=True, exist_ok=True)
             temporary = target.with_name(f'{target.name}.{os.getpid()}.tmp'); temporary.write_bytes(Path(path).read_bytes())
             if sha(temporary) != digest:temporary.unlink();raise ValueError('Helper changed while storing: ' + str(path))
@@ -91,9 +93,27 @@ class HashCache:
             try:os.replace(temporary, target)
             except OSError:  # lost a publication race (Windows refuses to replace the read-only winner): drop ours
                 os.chmod(temporary, 0o644); temporary.unlink(missing_ok=True)
-            if not target.exists():raise ValueError('Helper store entry missing: ' + str(target))
-        if self.sha(target) != digest:raise ValueError('Helper store entry changed: ' + str(target))
+            if not self._exists(target):raise ValueError('Helper store entry missing: ' + str(target))
+        if self._settled_sha(target) != digest:raise ValueError('Helper store entry changed: ' + str(target))
         return target
+
+    @staticmethod
+    def _exists(target):
+        """A store entry whose stat is refused exists: another launch has just published it (the settled read checks it)."""
+        try:return target.exists()
+        except PermissionError:return True
+
+    def _settled_sha(self, target, attempts=40, pause=.05):
+        """sha of a store entry another launch may have just published. On Windows an entry a few milliseconds old can
+        refuse to open (PermissionError, no Windows error code) while something else still holds it: wave 7's parallel
+        firearm fits failed on it (2026-12-08). Retry for up to about two seconds; a lasting refusal still raises."""
+        for attempt in range(attempts):
+            misses = self.misses
+            try:return self.sha(target)
+            except PermissionError:
+                self.misses = misses  # a refused stat or open is not a hash
+                if attempt == attempts - 1:raise
+                time.sleep(pause)
 
     def report(self):
         return {'path': str(self.path), 'hits': self.hits, 'misses': self.misses, 'recentRefusals': self.recentRefusals,

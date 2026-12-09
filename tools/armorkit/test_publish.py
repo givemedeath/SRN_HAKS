@@ -3,6 +3,7 @@ import json
 import struct
 import tempfile
 import unittest
+from unittest import mock
 from pathlib import Path
 
 import numpy as np
@@ -570,6 +571,35 @@ class PublishTests(Workspace):
         report = self.publish(shared(), briefs=[('facility-test', gloved)], dry_run=True)  # a material baked that the brief does not list
         self.assertEqual(report['failuresByGate'].get('records', 0), 20)
 
+    def test_a_look_puts_its_blueprints_in_the_pack_and_the_handoff(self):
+        look = {'kind': 'srn-armorkit-look', 'model': 'facility-test', 'reference': 'test',
+                'colours': {'cloth1': 1, 'cloth2': 2, 'leather1': 3, 'leather2': 4, 'metal1': 5, 'metal2': 6},
+                'partColours': {'chest': {'cloth1': 9}},
+                'blueprints': [{'resref': 'srn_facility', 'name': 'Facility', 'parts': {slot: 1 for slot in registry.SLOTS}}]}
+        look['blueprints'][0]['parts'].update({'chest': NUMBER, 'pelvis': NUMBER, 'shin': NUMBER, 'robe': 0, 'shoulder': 0})
+        path = self.root / 'look.json'
+        path.write_text(json.dumps(look), encoding='utf-8')
+
+        def written(given, folder):  # the GFF tool's place: the document, as JSON
+            from . import blueprint
+            out = Path(folder) / 'srn_facility.uti'
+            out.write_text(json.dumps(blueprint.document(given, given['blueprints'][0])), encoding='utf-8')
+            return [out]
+        trial = self.root / 'trial'
+        report = self.publish(shared(('pmh0', 'pfh0')), root=trial, trial=True, looks=[path], write_blueprints=written)
+        self.assertNotIn('looks', report['failuresByGate'])
+        self.assertNotIn('srn_facility.uti', [one['model'] for one in report['failures'] if one['gate'] == 'unlisted'])
+        made = json.loads((trial / 'srn_parts' / 'srn_facility.uti').read_text(encoding='utf-8'))
+        self.assertEqual((made['xArmorPart_Torso']['value'], made['APart_7_Col_2']['value']), (NUMBER, 9))
+        handoff = json.loads((trial / publish.HANDOFF).read_text(encoding='utf-8'))
+        self.assertEqual([(one['name'], one['model'], one['look']) for one in handoff['blueprints']], [('srn_facility.uti', 'facility-test', 'look.json')])
+        self.assertEqual(handoff['blueprints'][0]['sha256'], publish.sha(trial / 'srn_parts' / 'srn_facility.uti'))
+        # a blueprint wearing a part nobody published is refused by name
+        look['blueprints'][0]['parts']['belt'] = 7777
+        path.write_text(json.dumps(look), encoding='utf-8')
+        report = self.publish(shared(('pmh0', 'pfh0')), dry_run=True, looks=[path], write_blueprints=written)
+        self.assertIn({'gate': 'looks', 'model': 'srn_facility', 'reason': 'it wears belt 7777, which is neither a stock part nor in the registry'}, report['failures'])
+
     def test_provenance_is_a_gate_for_the_repository_and_set_aside_in_a_trial(self):
         (self.repo / 'PROVENANCE.md').write_text('nothing yet\n', encoding='utf-8')
         report = self.publish(shared(), dry_run=True)
@@ -794,6 +824,23 @@ class DrawnPieceTests(Workspace):
         self.assertEqual(sorted(found['files']), sorted([name + '.mdl', name + '.plt', name + '.mtr', name + 'n.tga', *logo.FILES]))
         (resources / (name + '.mdl')).write_bytes(bytes(4) + b'binary')
         self.assertIn((name, 'the model is not an ASCII model of its name'), publish.survey(folder)['wrong'])
+
+    def test_a_tailored_belt_ships_its_ascii_skin_and_a_chest_may_not(self):
+        # tailorkit's belt: the utility belt rigid with the apron a skin beside it, which the client compiles
+        folder = self.root / 'tailored'
+        resources = folder / 'resources'
+        resources.mkdir(parents=True)
+        name = registry.model_name('pmh0', 'belt', 4020)
+        (resources / (name + '.mdl')).write_text(f'#MAXMODEL ASCII\nnewmodel {name}\nsetsupermodel {name} NULL\ndonemodel {name}\n', encoding='ascii')
+        (resources / (name + '.plt')).write_bytes(b'tint')
+        record = {'model': 'street-vendor', 'body': 'pmh0', 'tier': 1, 'number': 4020, 'models': {'belt': name}, 'drawn': True,
+                  'gates': {'passed': True, 'failures': []}, 'compiled': 0, 'ascii': ['belt']}
+        (folder / 'bake.json').write_text(json.dumps(record), encoding='utf-8')
+        self.assertEqual(publish.survey(folder)['wrong'], [])
+        record.update({'models': {'chest': registry.model_name('pmh0', 'chest', 4020)}, 'ascii': ['chest']})
+        (folder / 'bake.json').write_text(json.dumps(record), encoding='utf-8')
+        with self.assertRaisesRegex(ValueError, 'only a robe, a neck or a belt part'):
+            publish.survey(folder)
 
     def test_a_shader_with_carriage_returns_fails(self):
         for folder in self.bakes:
@@ -1047,6 +1094,19 @@ class RobeTests(Workspace):
         (self.repo / 'srn_parts' / f'pmh0_robe{NUMBER}.mdl').write_text('misplaced', encoding='ascii')
         with self.assertRaisesRegex(ValueError, 'belongs in srn_robe'):
             publish.held_files(self.repo)
+
+    def test_an_outfit_with_a_pack_of_its_own_is_packed_there_and_registered_after_the_others(self):
+        names = ('pmh0_chest4020.mdl', 'belt4020n_a123.tga', 'ipm_belt4021.plt', 'ipm_belt007.plt', 'pmh0_robe4020.mdl', 'pmh0_chest6020.mdl', 'chest6020n_a402.tga')
+        self.assertEqual([publish.pack_of(name) for name in names], ['srn_vendor'] * 3 + ['srn_parts', 'srn_robe', 'srn_parts', 'srn_parts'])
+        text = publish.registered(publish.registered((self.repo / 'hakbuilder.json').read_text(encoding='utf-8'), True, True), True, True, ['srn_vendor'])
+        names = [pack['Name'] for pack in json.loads(text)['HakList']]
+        self.assertEqual(names[names.index('srn_parts'):names.index('srn_parts') + 3], ['srn_parts', 'srn_robe', 'srn_vendor'])
+        self.assertEqual(publish.registered(text, True, True, ['srn_vendor']), text)
+
+    def test_a_pack_past_the_archive_limit_is_refused(self):
+        with mock.patch.object(publish, 'PACK_LIMIT', 10):
+            report = self.publish(self.bakes, dry_run=True)
+        self.assertEqual([found['model'] for found in report['failures'] if found['gate'] == 'size'], ['srn_robe'])
 
     def _ascii_chest(self):
         folder = bake(self.root / 'chest', 'pmh0', tokens=('chest',))

@@ -89,6 +89,50 @@ class PosesTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, 'six different colours'):
                 poses.worn_colours({'cloth1': poses.ROBE_COLOURS['metal1']}, poses.ROBE_COLOURS)
 
+    def test_each_slot_may_wear_its_own_colours_over_the_outfits(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            document, _ = poses.spec(baked(root / 'bake'), root / 'check', stock(root / 'stock'), [root / 'srn_body.hak'],
+                                     part_colours={'bicep': {'cloth2': 103}, 'neck': {'cloth1': 4}})
+            for actor in document['actors']:  # only a slot the actor wears; the rest of its channels the outfit's
+                self.assertEqual(actor['partColours'], {'bicep': {'cloth2': 103}})
+                self.assertEqual(actor['colours'], poses.COLOURS)
+            with self.assertRaisesRegex(ValueError, 'Part colours'):
+                poses.spec(baked(root / 'bake2'), root / 'check2', stock(root / 'stock2'), [root / 'srn_body.hak'], part_colours={'chest': {'silk': 3}})
+
+    def test_a_look_dresses_every_actor_in_its_blueprint_alone(self):
+        from . import blueprint
+        look = blueprint.load(Path(__file__).resolve().parents[2] / 'docs' / 'armorkit' / 'looks' / 'street-vendor.json')
+        models = ('chest', 'bicepl', 'bicepr', 'neck', 'belt')
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            bake = baked(root / 'bake', models)
+            record = json.loads((bake / 'bake.json').read_text(encoding='utf-8'))
+            record.update({'number': 4020, 'models': {token: f'pmh0_{token}4020' for token in models}, 'tier': {'default': 1, 'ankle': 2},
+                           'variants': {'dirty apron': {'slot': 'belt', 'number': 4021, 'model': 'pmh0_belt4021'}}})
+            (bake / 'bake.json').write_text(json.dumps(record), encoding='utf-8')
+            document, _ = poses.spec(bake, root / 'check', stock(root / 'stock'), [root / 'srn_body.hak'], look=look, wearing='srn_vendor4021')
+            self.assertEqual(set(document['blueprints']), {'srn_vendor4021'})
+            for actor in document['actors']:
+                self.assertEqual((actor['item'], actor['parts']), ('srn_vendor4021', {}))
+                self.assertNotIn('colours', actor)
+            belt = (root / 'check' / 'resources' / 'parts_belt.2da').read_text(encoding='cp1252')
+            self.assertTrue(any(line.split()[:1] == ['4021'] for line in belt.splitlines()))  # the variant's row too
+            with self.assertRaisesRegex(ValueError, 'no colours'):
+                poses.spec(bake, root / 'check2', stock(root / 'stock2'), [root / 'srn_body.hak'], look=look, colours={'cloth1': 4})
+
+    def test_a_short_run_takes_only_the_poses_and_views_named(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            document, layout = poses.spec(baked(root / 'bake'), root / 'check', stock(root / 'stock'), [root / 'srn_body.hak'],
+                                          cast=['standing', 'talking'], views=['front', 'head side', 'waist side'])
+            self.assertEqual([actor['label'] for actor in document['actors']], ['standing', 'talking'])
+            self.assertEqual(layout['columns'], 3)
+            self.assertEqual(layout['labels'][:3], ['standing, front', 'standing, head side', 'standing, waist side'])
+            self.assertEqual(document['shots'][1]['height'], poses.PRESETS['head']['heights']['standing'])
+            with self.assertRaisesRegex(ValueError, 'Views are'):
+                poses.spec(baked(root / 'bake2'), root / 'check2', stock(root / 'stock2'), [root / 'srn_body.hak'], views=['nowhere'])
+
     def test_a_bake_that_cannot_be_worn_is_refused_before_anything_is_written(self):
         with tempfile.TemporaryDirectory() as folder:
             root = Path(folder)

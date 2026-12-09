@@ -108,8 +108,8 @@ def plan(subtype, colours, occupied, texture_prefix, blueprint_prefix, shared_pl
     def resource_names(model):
         return {model + '.mdl', 'i' + model + '.tga', 'i' + model + '.dds'}
     if shared_placeholders:
-        require(all(n + '.mdl' in occupied for n in placeholders),
-                'Shared placeholders must already be shipped by another design')
+        require(all(n + '.mdl' in occupied and 'i' + n + '.tga' in occupied for n in placeholders),
+                'Shared placeholders (models and icons) must already be shipped by another design')
         placeholders = set()
     require(not set().union(*(resource_names(n) for n in placeholders)) & occupied,
             'Placeholder resource collision')
