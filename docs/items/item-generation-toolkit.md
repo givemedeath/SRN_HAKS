@@ -656,7 +656,7 @@ at the wrong end. Name the end in the working shell's own glTF axes instead: `"b
 `bladeAtLowEnd` (or `headAtLowEnd` on a hafted route) and refuses an axis more than about 45 degrees off the long one.
 The landmarks still count from the pommel or butt end. `drive fit` (with `--measure-only` too)
 reports `ends`: the pommel and blade end points in the shell's glTF coordinates, so check them against the shell
-before the fit is written. A side grip keeps its reviewed `bladeAtLowEnd`.
+before the fit is written. A side grip keeps its reviewed `bladeAtLowEnd` and reports no `ends`.
 
 A staff is one long shaft, not a hilt. The per-axis hilt calibration sizes a hilt's depth and face width separately
 to the Cougar section (30 x 50 mm). On the 1.90 m stun staff, whose shaft is 1.2:1, it scaled one cross axis by 0.40

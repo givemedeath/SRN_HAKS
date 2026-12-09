@@ -118,6 +118,16 @@ class HashCacheTests(unittest.TestCase):
         with mock.patch.object(launch_hash_cache, 'sha', side_effect=busy_twice), mock.patch.object(launch_hash_cache.time, 'sleep'):
             target = cache.store(helper, digest)
         self.assertEqual(len(refusals), 2); self.assertEqual(sha(target), digest)
+        misses = cache.misses
+        def stat_refused_once(path, *a, real=launch_hash_cache.os.stat, calls=[], **k):
+            if Path(path).suffix == '.py' and Path(path).parent.parent.name == 'helper-store' and not calls:
+                calls.append(path); raise PermissionError(13, 'Permission denied', str(path))
+            return real(path, *a, **k)
+        with mock.patch.object(launch_hash_cache.os, 'stat', side_effect=stat_refused_once), mock.patch.object(launch_hash_cache.time, 'sleep'):
+            self.assertEqual(cache._settled_sha(target), digest)
+        self.assertGreaterEqual(cache.misses, misses)                 # a refused stat counts no miss, and never subtracts one
+        with mock.patch.object(Path, 'exists', side_effect=PermissionError(13, 'Permission denied')):
+            self.assertTrue(cache._exists(target))
         def always_busy(path):
             raise PermissionError(13, 'Permission denied', str(path))
         with mock.patch.object(launch_hash_cache, 'sha', side_effect=always_busy), mock.patch.object(launch_hash_cache.time, 'sleep'):

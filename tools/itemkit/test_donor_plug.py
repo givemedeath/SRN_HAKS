@@ -83,6 +83,11 @@ class DonorPlugTests(unittest.TestCase):
         view = d['bufferViews'][d['images'][0]['bufferView']]
         self.assertEqual(bytes(b[view['byteOffset']:view['byteOffset'] + view['byteLength']]), png)
         self.assertEqual(set(att), {'POSITION', 'NORMAL', 'TEXCOORD_0'})
+        coloured = dict(d); coloured['meshes'] = [{'primitives': [{**d['meshes'][0]['primitives'][0],
+                                                              'attributes': {**d['meshes'][0]['primitives'][0]['attributes'], 'COLOR_0': 1}}]}]
+        from tools.headkit.gltf import encode
+        with self.assertRaisesRegex(ValueError, 'COLOR_0'):
+            self.plug.plugged_glb(encode(coloured, bytes(b)), triangles, uv, normals)
         json.dumps(d)
 
 

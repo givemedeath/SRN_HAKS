@@ -13,8 +13,8 @@ Two modes, both reviewed by the user before use (wave-6 Sword edge; wave 7 "Plug
   already covered and the reduction moved those faces off the surface.
 
 The shell and the donor share the raw frame; the fit's rawToNativeMatrix maps it to the target's native frame. The
-report predicts the preflight against the plugged donor (nearest-face test, as miss_patch.screen) for review; the bake
-still decides. A plugged donor is a new donor: its manifest binds it like any other reviewed donor.
+report predicts the preflight against the plugged donor (miss_patch.screen, with the manifest's reviewed patch) for
+review; the bake still decides. A plugged donor is a new donor: its manifest binds it like any other reviewed donor.
 """
 import hashlib
 import json
@@ -45,7 +45,7 @@ def _native(vertices, matrix):
 
 
 def plug(donor_vertices, donor_faces, donor_uv, shell_vertices, shell_faces, target_corners, hidden, failed, matrix, *,
-         mode='shell', radius=.012, distance=.003, alignment=.5):
+         mode='shell', radius=.012, distance=.003, alignment=.5, patch=None):
     """New plug triangles (raw frame), their UVs and normals, and the prediction for review.
 
     donor_* and shell_* are raw-frame arrays; target_corners (F, 3, 3) and the failed face indices are the bake's
@@ -79,17 +79,17 @@ def plug(donor_vertices, donor_faces, donor_uv, shell_vertices, shell_faces, tar
     at = bu[:, None]*uv[df[nearest, 0]] + bv[:, None]*uv[df[nearest, 1]] + bw[:, None]*uv[df[nearest, 2]]
     at = np.clip(at, 2*UV_STEP, 1 - 2*UV_STEP)
     plug_uv = np.stack([at, at + [UV_STEP, 0], at + [0, UV_STEP]], 1)
-    # prediction for every visible target face, before and after
-    visible = np.flatnonzero(~hidden); tn = _normals(corners[visible])
-    before = _covered(centres[visible], tn, dvn, df, distance, alignment)
+    # prediction for every visible target face, before and after: the preflight's own test (miss_patch.screen: any
+    # facing donor face in reach, and the manifest's reviewed patch), not the nearest-face test above
+    from .miss_patch import screen
     pv = np.vstack([dvn, _native(triangles.reshape(-1, 3), M)])
     pf = np.vstack([df, len(dv) + np.arange(3*len(triangles)).reshape(-1, 3)])
-    after = _covered(centres[visible], tn, pv, pf, distance, alignment)
-    still = visible[~after]
+    before = screen(corners, hidden, dvn, df, distance=distance, alignment=alignment, patch=patch)['failedFaces']
+    still = screen(corners, hidden, pv, pf, distance=distance, alignment=alignment, patch=patch)['failedFaces']
     report = {'mode': mode, 'radius': radius, 'policyDistance': distance, 'minimumNormalAlignment': alignment,
               'failedFaces': [int(f) for f in failed], 'candidates': int(len(candidates)), 'plugFaces': int(len(triangles)),
-              'donorFaces': int(len(df)), 'predictedFailedBefore': int((~before).sum()), 'predictedFailedAfter': int(len(still)),
-              'failedNowCovered': [int(f) for f in failed if f not in set(still.tolist())], 'stillFailing': still.tolist()[:50],
+              'donorFaces': int(len(df)), 'predictedFailedBefore': len(before), 'predictedFailedAfter': len(still),
+              'failedNowCovered': [int(f) for f in failed if f not in set(still)], 'stillFailing': still[:50],
               'continuousSurfaceProof': False}
     return triangles, plug_uv, _normals(triangles), report
 
@@ -101,6 +101,8 @@ def plugged_glb(payload, triangles, plug_uv, plug_normals):
     require(len(d.get('meshes', [])) == 1 and len(d['meshes'][0]['primitives']) == 1, 'A plugged donor has one primitive')
     require('TEXCOORD_0' in att and len(d.get('images', [])) == 1 and 'bufferView' in d['images'][0],
             'A plugged donor has UVs and one embedded image')
+    require(set(att) <= {'POSITION', 'NORMAL', 'TEXCOORD_0'}, f'A plugged donor carries only positions, normals and UVs, not '
+            f"{sorted(set(att) - {'POSITION', 'NORMAL', 'TEXCOORD_0'})}: plugging would drop them")
     n = len(triangles); columns = {'POSITION': (np.vstack([dv, triangles.reshape(-1, 3)]), 'VEC3'),
                                    'TEXCOORD_0': (np.vstack([att['TEXCOORD_0'], plug_uv.reshape(-1, 2)]), 'VEC2')}
     if 'NORMAL' in att: columns['NORMAL'] = (np.vstack([att['NORMAL'], np.repeat(plug_normals, 3, 0)]), 'VEC3')
@@ -144,7 +146,8 @@ def plug_run(run, manifest_path, faces, output, *, mode='shell', radius=.012, ar
     require('TEXCOORD_0' in att, f'{donor_path.name}: the donor has no UVs')
     triangles, uv, normals, report = plug(dv, df, att['TEXCOORD_0'], shell['positions'], shell['faces'], target['corners'],
                                           target['hiddenCaps'], faces, matrix, mode=mode, radius=radius,
-                                          distance=policy.get('maximumDistance', .003), alignment=policy.get('minimumNormalAlignment', .5))
+                                          distance=policy.get('maximumDistance', .003), alignment=policy.get('minimumNormalAlignment', .5),
+                                          patch=policy.get('unorientedSourcePatch'))
     glb = plugged_glb(payload, triangles, uv, normals)
     output.mkdir(parents=True); (output/'textured-donor.glb').write_bytes(glb)
     report = {**report, 'manifest': str(manifest_path), 'run': str(run), 'target': target['source'], 'fit': str(fit_result),

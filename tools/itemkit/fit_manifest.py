@@ -224,7 +224,8 @@ def measure(manifest, family, working, overrides=None, standard=None, *, profile
         q = np.column_stack([q[:, 1], q[:, 0], -q[:, 2]]); U = np.column_stack([U[:, 1], U[:, 0], -U[:, 2]])
     given = dict(overrides); overrides = oriented_overrides(overrides, U, hafted, side)
     method, q, U, marks = (hafted_landmarks if hafted else bladed_landmarks)(q, U, overrides)
-    ends = {'pommel': _gltf_point(b[np.argmin(q[:, 0])]), 'blade': _gltf_point(b[np.argmax(q[:, 0])])}
+    # The weapon's two ends in the shell's own axes, for checking the orientation; a side grip's frame runs along its grip.
+    ends = {'pommel': _gltf_point(b[np.argmin(q[:, 0])]), 'blade': _gltf_point(b[np.argmax(q[:, 0])])} if not side else None
     # Landmarks count along the frame the landmark step leaves: aligning a side grip's axis (alignGripAxis) changes its
     # extent, and the length from before would put the far probes past the end (the shortened wave-5 Tonfa).
     L = float(np.ptp(q[:, 0]))
@@ -347,7 +348,7 @@ def measure(manifest, family, working, overrides=None, standard=None, *, profile
         # collar (the wave-1 Spear's 11 cm, 2026-11-12) is several millimetres off its surface without thinning at all.
         probes.append({'name': f'blade-section-{k}', 'sourcePoints': pts, 'points': fit.tolist(), 'measuredThickness': t,
                        'minimum': t / 2, 'maximumSampleError': max(.0025, PROBE_SAMPLE_FRACTION * t)})
-    return {'family': name, 'method': method, 'automaticLandmarks': auto, 'overrides': given, 'landmarks': marks, 'ends': ends,
+    return {'family': name, 'method': method, 'automaticLandmarks': auto, 'overrides': given, 'landmarks': marks, **({'ends': ends} if ends else {}),
             **({'bladeAtLowEnd' if not hafted else 'headAtLowEnd': overrides['bladeAtLowEnd' if not hafted else 'headAtLowEnd']}
                if 'bladeToward' in given else {}),
             'gripEndpoints': [A.tolist(), B.tolist()], 'gripAxisPoint': np.asarray(centre).tolist(), 'matrix': M.tolist(), 'fitMatrix': np.asarray(F).tolist(), 'scale': float(s),

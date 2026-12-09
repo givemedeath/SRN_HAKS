@@ -54,10 +54,11 @@ FLUSH = {'dilate': 0, 'erode': 0, 'sigma': .5}   # neither offsets the surface n
 def fitting_voxel(vertices, maximum_voxels=MAXIMUM_VOXELS, step=.0001):
     """The smallest voxel, rounded up to `step`, whose grid around these vertices fits `maximum_voxels` (at least 1 mm).
     Wave 7's guns (0.27-0.73 m) overran the 1 mm default's grid; 1.7 mm was found by hand."""
-    span = np.ptp(np.asarray(vertices, float), axis=0); voxel = max(.001, float(np.cbrt(np.prod(span) / maximum_voxels)))
-    voxel = np.ceil(voxel / step) * step
-    while np.prod(np.ceil((span + 12*voxel)/voxel) + 1) > maximum_voxels: voxel += step
-    return round(float(voxel), 6)
+    span = np.ptp(np.asarray(vertices, float), axis=0)
+    n = int(np.ceil(max(.001, float(np.cbrt(np.prod(span) / maximum_voxels))) / step - 1e-9))   # whole steps
+    voxel = lambda k: round(k * step, 6)            # the value returned is the value checked
+    while np.prod(np.ceil((span + 12*voxel(n))/voxel(n)) + 1) > maximum_voxels: n += 1
+    return voxel(n)
 
 
 def shell_from_donor(vertices, faces, *, voxel=.001, faces_target=200000, dilate=1, erode=0, sigma=.8, taubin=5,

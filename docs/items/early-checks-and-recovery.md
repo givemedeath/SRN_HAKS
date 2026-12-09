@@ -255,8 +255,9 @@ values; the plug triangles are appended, each coloured by a tiny UV triangle at 
 The report predicts the preflight before and after (`predictedFailedBefore`, `predictedFailedAfter`,
 `failedNowCovered`), with the same centroid test as `screen`. Show the user the failed faces (a picture of where they
 are) before plugging: the plugged donor is a new donor, so a new manifest binds it with the user's review, and the bake
-still decides. Rebuilt from wave 7's four plugs, the command gives the same plug faces and predictions; 2 of the
-Victorinox's 114 plug faces take their texel from the other side of a UV seam, an equally near point.
+still decides. Rebuilt from wave 7's four plugs, the command gives the same plug faces and predicts no failed face
+after any of them, as their bakes found; 2 of the Victorinox's 114 plug faces take their texel from the other side of a
+UV seam, an equally near point.
 
 ## Shorter reruns after a donor miss
 
