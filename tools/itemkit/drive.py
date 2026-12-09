@@ -24,7 +24,8 @@ Publication (tools/itemkit/publish.py; docs/items/approved-weapons-release.md):
 Bake misses and shell recovery (CPU; docs/items/early-checks-and-recovery.md):
     screen ID SUFFIX DONOR [--distance M --alignment A]     patch-measure ID SUFFIX DONOR REPORT
     patch-add ID SUFFIX NEW_SUFFIX --faces F,F,... --distance M --notes "review" [--user-approval "user's words"]
-    shell-from-donor IN OUT [--voxel M --faces N --dilate N --erode N --sigma S --taubin N]
+    shell-from-donor IN OUT [--voxel M|auto --flush --faces N --dilate N --erode N --sigma S --taubin N]
+    plug-donor ID SUFFIX OUT_DIR --faces F,F,... [--mode shell|target --radius M]   (donor_plug: surface for bake misses)
     drop-specks IN OUT        repair-shell IN OUT [--rings N]        remesh-shell IN OUT EDGE [--taubin N]
 
 Nothing here approves a design: every approval a command records quotes words the user gave (`--notes`,
@@ -493,7 +494,8 @@ class Driver:
         overrides = read(overrides) if isinstance(overrides, (str, Path)) else dict(overrides or {})
         m = read(self.manifest(design, src)); family = read(self.ws.handoff/m['familyProfile']['path'])
         data = fit_manifest.measure(m, family, mesh(working), overrides)
-        summary = {k: data[k] for k in ('method', 'landmarks', 'scale', 'nativeLength', 'stockLength', 'joinY', 'sizingAuthority', 'departurePending')}
+        summary = {k: data[k] for k in ('method', 'landmarks', 'ends', 'scale', 'nativeLength', 'stockLength', 'joinY', 'sizingAuthority',
+                                        'departurePending', 'bladeAtLowEnd', 'headAtLowEnd') if k in data}
         summary['probeThickness'] = [round(p['measuredThickness'], 4) for p in data['thicknessProbes']]
         if measure_only: return summary
         words = authority or overrides.get('uniformAuthority')
@@ -729,6 +731,13 @@ class Driver:
         return {'manifest': str(path), 'sha256': sha(path), 'target': target['source'], 'patch': patch, 'adopted': adopted,
                 'maximumUnorientedDistance': manifest['processing']['missCorrection'].get('maximumUnorientedDistance')}
 
+    def plug_donor(self, design, suffix, output, faces, mode='shell', radius=.012, arrays=None, fit=None):
+        """A plugged copy of the run's textured donor for the faces its bake could not reach (see donor_plug); the copy
+        is a new donor for the user's review, bound by a new manifest."""
+        from tools.itemkit import donor_plug
+        return donor_plug.plug_run(self.run_dir(design, suffix), self.manifest(design, suffix), faces, output,
+                                   mode=mode, radius=radius, arrays=arrays, fit=fit)
+
     def shell(self, operation, source, target, *arguments, **settings):
         """One shell_repair operation from a GLB to a new GLB; a failed check writes nothing."""
         from tools.headkit.gltf import mesh, write_mesh
@@ -739,6 +748,13 @@ class Driver:
         except ValueError as error: raise SystemExit(f'{operation}: {error}')
         write_mesh(target, v, f)
         return {**report, 'source': str(source), 'sourceSha256': sha(source), 'output': str(target), 'sha256': sha(target)}
+
+
+def shell_settings(a):
+    """shell-from-donor's dilate, erode and sigma: --flush's values, the defaults (1, 0, 0.8), or the ones given."""
+    from tools.itemkit.shell_repair import FLUSH
+    base = dict(FLUSH) if a.flush else {'dilate': 1, 'erode': 0, 'sigma': .8}
+    return {k: base[k] if getattr(a, k) is None else getattr(a, k) for k in base}
 
 
 def stage_list(text):
@@ -806,10 +822,17 @@ def parser():
     s.add_argument('--faces', required=True, type=face_list)
     s.add_argument('--distance', type=float, required=True, help='metres, from patch-measure'); s.add_argument('--notes', required=True)
     s.add_argument('--user-approval', help="the user's own words approving the extended 3.25 mm / 0.05%% scope")
+    s = c.add_parser('plug-donor'); [s.add_argument(k) for k in ('id', 'suffix', 'output')]
+    s.add_argument('--faces', required=True, type=face_list, help="the bake's failed faces (preflight or screen)")
+    s.add_argument('--mode', choices=('shell', 'target'), default='shell'); s.add_argument('--radius', type=float, default=.012)
+    s.add_argument('--arrays'); s.add_argument('--fit')
     s = c.add_parser('shell-from-donor'); s.add_argument('source'); s.add_argument('target')
-    s.add_argument('--voxel', type=float, default=.001); s.add_argument('--faces', type=int, default=200000)
-    s.add_argument('--dilate', type=int, default=1); s.add_argument('--erode', type=int, default=0)
-    s.add_argument('--sigma', type=float, default=.8); s.add_argument('--taubin', type=int, default=5)
+    s.add_argument('--voxel', type=lambda t: None if t == 'auto' else float(t), default=.001,
+                   help="metres, or auto: the finest voxel whose grid fits the limit (guns overrun 0.001)")
+    s.add_argument('--flush', action='store_true', help='--dilate 0 --erode 0 --sigma 0.5: the flush shell for detailed guns')
+    s.add_argument('--faces', type=int, default=200000)
+    s.add_argument('--dilate', type=int); s.add_argument('--erode', type=int); s.add_argument('--sigma', type=float)
+    s.add_argument('--taubin', type=int, default=5)
     s = c.add_parser('drop-specks'); s.add_argument('source'); s.add_argument('target'); s.add_argument('--fraction', type=float, default=1e-6)
     s = c.add_parser('repair-shell'); s.add_argument('source'); s.add_argument('target'); s.add_argument('--rings', type=int, default=2)
     s = c.add_parser('remesh-shell'); s.add_argument('source'); s.add_argument('target'); s.add_argument('edge', type=float)
@@ -838,15 +861,16 @@ def main(argv=None):
         'screen': lambda: d.screen(a.id, a.suffix, a.donor, a.distance, a.alignment, a.arrays, a.fit),
         'patch-measure': lambda: d.patch_measure(a.id, a.suffix, a.donor, a.report, a.arrays, a.fit, a.faces),
         'patch-add': lambda: d.patch_add(a.id, a.suffix, a.new_suffix, a.faces, a.distance, a.notes, a.user_approval, a.arrays, a.replace),
+        'plug-donor': lambda: d.plug_donor(a.id, a.suffix, a.output, a.faces, a.mode, a.radius, a.arrays, a.fit),
         'shell-from-donor': lambda: d.shell('shell_from_donor', a.source, a.target, voxel=a.voxel, faces_target=a.faces,
-                                            dilate=a.dilate, erode=a.erode, sigma=a.sigma, taubin=a.taubin),
+                                            taubin=a.taubin, **shell_settings(a)),
         'drop-specks': lambda: d.shell('drop_specks', a.source, a.target, fraction=a.fraction),
         'repair-shell': lambda: d.shell('repair_nonmanifold', a.source, a.target, rings=a.rings),
         'remesh-shell': lambda: d.shell('remesh', a.source, a.target, a.edge, taubin=a.taubin),
     }
     try: result = commands[a.command]()
     except ValueError as error:                       # a refused publication, screen or patch is a message, not a traceback
-        if a.command not in ('publish', 'screen', 'patch-measure', 'patch-add', 'opening-probes', 'retire-contracts'): raise
+        if a.command not in ('publish', 'screen', 'patch-measure', 'patch-add', 'plug-donor', 'opening-probes', 'retire-contracts'): raise
         raise SystemExit(f'{a.command}: {error}')
     print(json.dumps(result, indent=1, default=str))
     # A chain that stopped at its donor screen or failed after it reports that in its result: the exit code says so too.

@@ -64,6 +64,8 @@ preflight refuses (`donor-distance-or-facing`). Build the working shell flush fo
 `shell-from-donor --dilate 0 --erode 0 --sigma 0.5` neither offsets the surface nor bridges slots, where a dilated
 shell sits a voxel outside the donor and a closed one (`--dilate 2 --erode 2`) webs over gaps between parts. On the
 firearm wave 1 MP-5 TX these two changes took the refused share of the texture from 0.33% to about 0.01%.
+`shell-from-donor --flush --voxel auto` gives those settings with the finest voxel whose grid fits the 50M limit: the
+1 mm default overruns it on a whole gun (wave 7: 1.2 mm for the FN HAR, 1.8 mm for the Colt Manhunter).
 A third shadow method, `{"method": "voxel-shell", "voxel": 0.002, "closing": 2}`, builds the shadow from the part's
 closed voxel shell. Use it when a detailed one-piece part cannot be collapsed under 500 triangles at all (`Per-part
 shadow budget exceeded` from the plain shadow, `Invalid shadow topology/budget` from the quadric): pin-sized tunnels in
@@ -72,6 +74,18 @@ a flush shell hold Blender's collapse well above the budget (MP-5 TX: 1,292 tria
 An opening probe may carry `"visibleOnly": true` with a `visibleOnlyReview` note: the shadow stage then does not hold
 it (the visible stages still do). Use it only when the 500-triangle shadow closes a small opening and neither shadow
 proxy builds (MP-5 TX trigger guard, firearm wave 1); the shadow report lists the probe as `notHeldAgainstShadow`.
+
+Plan the shadow of a detailed gun up front. In firearm wave 7 (2026-12-08) all four guns failed the plain shadow one
+after another and each needed the same three changes, so the chains ran again for every one:
+
+- a `voxel-shell` proxy (`"voxel": 0.002, "closing": 2`) on the active part;
+- every opening probe `visibleOnly`, with the user's review quoted ("Shadow may close all" for the TMP and Uzi IV, the
+  same for the Colt and FN HAR): at 500 triangles the closed shell fills the trigger guards and ports;
+- the thickness probes' `maximumSampleError` raised to 0.012 m, as for the MP-5 TX. The FN HAR needed 0.016 m: its
+  voxel shadow still missed the stock's section by 13.8 mm. This is the shadow only; the visible gun keeps its probes.
+
+Write a detailed gun's first fit manifest this way, with the reviews in place, rather than finding each in a failed
+shadow stage. A simple, chunky gun can still try the plain shadow first.
 `processing.uvCoordinateScale` (default 1) and `processing.materialPalettes` reach
 the atlas and finish steps the same way.
 
@@ -220,6 +234,30 @@ python -m tools.itemkit.drive patch-add ID SUFFIX NEW_SUFFIX --faces F,F,... --d
 None of these approves a patch. The user reviews the measured faces, the note quotes that review, and the baked
 colour still needs the lit and unlit review.
 
+### Plugging the donor past a patch's reach
+
+A patch reaches 3.25 mm at most. Where the donor has no surface near a failed face at all (a hole or an inward sheet:
+a sword's thin edge, a trigger guard), give the donor that surface instead (`tools/itemkit/donor_plug.py`):
+
+```text
+python -m tools.itemkit.drive plug-donor ID SUFFIX OUT_DIR --faces F,F,... [--mode shell|target] [--radius 0.012] [--arrays A --fit R]
+```
+
+It writes `OUT_DIR/textured-donor.glb` and `report.json`. The donor's own triangles, UVs, normals and image keep their
+values; the plug triangles are appended, each coloured by a tiny UV triangle at the nearest donor texel.
+
+- **`--mode shell`** (default) adds the working shell's faces within `--radius` (native metres) of each failed face
+  whose nearest donor surface is out of reach or faces away. Use it when the shell has the surface the donor lacks
+  (the wave-6 Sword's edge; the wave-7 Victorinox and AZ-150).
+- **`--mode target`** adds the failed reduced faces themselves, mapped back to the raw frame. Use it when the shell
+  around them is covered already and the reduction moved them off the surface (the wave-7 Colt Manhunter and FN HAR).
+
+The report predicts the preflight before and after (`predictedFailedBefore`, `predictedFailedAfter`,
+`failedNowCovered`), with the same centroid test as `screen`. Show the user the failed faces (a picture of where they
+are) before plugging: the plugged donor is a new donor, so a new manifest binds it with the user's review, and the bake
+still decides. Rebuilt from wave 7's four plugs, the command gives the same plug faces and predictions; 2 of the
+Victorinox's 114 plug faces take their texel from the other side of a UV seam, an equally near point.
+
 ## Shorter reruns after a donor miss
 
 A patched manifest used to repeat the whole chain (about 13 minutes for a pistol) twice or three times. Three steps
@@ -251,7 +289,7 @@ When a generated or donor-derived working shell is not one closed outward solid,
 (writing nothing) when the result fails the same `topology` check the pipeline uses (`tools/itemkit/shell_repair.py`):
 
 ```text
-python -m tools.itemkit.drive shell-from-donor IN.glb OUT.glb [--voxel 0.001 --faces 200000 --dilate 1 --erode 0 --sigma 0.8 --taubin 5]
+python -m tools.itemkit.drive shell-from-donor IN.glb OUT.glb [--voxel 0.001|auto --flush --faces 200000 --dilate 1 --erode 0 --sigma 0.8 --taubin 5]
 python -m tools.itemkit.drive drop-specks IN.glb OUT.glb [--fraction 1e-6]
 python -m tools.itemkit.drive repair-shell IN.glb OUT.glb [--rings 2]
 python -m tools.itemkit.drive remesh-shell IN.glb OUT.glb EDGE [--taubin N]
@@ -260,7 +298,9 @@ python -m tools.itemkit.drive remesh-shell IN.glb OUT.glb EDGE [--taubin N]
 - **`shell-from-donor`** rasterises the donor surface into voxels. It dilates them, flood-fills the outside, smooths
   the solid, runs marching cubes, cleans the result, Taubin-smooths it and decimates to the face target. The shell
   sits about one dilation outside the donor, and holes narrower than the dilation close. It refuses grids over 50M
-  voxels (about 1.2 GB of grid coordinates alone); use a larger voxel for a bigger donor.
+  voxels (about 1.2 GB of grid coordinates alone); use a larger voxel for a bigger donor, or `--voxel auto` for the
+  finest one that fits. `--flush` is `--dilate 0 --erode 0 --sigma 0.5` (detailed guns, above); options given
+  with it still win.
 - **`drop-specks`** removes components under the volume fraction of the largest one. It reports the closed state
   rather than requiring it.
 - **`repair-shell`** cuts rings of faces around every vertex whose faces do not form one fan (the topology check's

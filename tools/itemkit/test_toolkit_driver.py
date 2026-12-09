@@ -221,6 +221,24 @@ class BladeFaceFrameTests(unittest.TestCase):
             self.assertGreater(np.ptp(blade[:, 1]), 4 * np.ptp(blade[:, 2]), handle_depth)
             self.assertAlmostEqual(abs(U[2, 1]), 1, places=3); self.assertAlmostEqual(np.linalg.det(U), 1, places=9)
 
+    def test_blade_toward_names_the_blade_end_in_the_shells_own_axes(self):
+        # bladeAtLowEnd names an end of an eigenvector whose sign the solver picks (the wave-7 AZ-150's first fit held
+        # the wrong end); bladeToward names it in glTF axes. The knife's blade is Blender +Y, glTF -Z.
+        from tools.itemkit import fit_manifest as fm
+        _, U, q = fm._frame(self.knife(.6))
+        for flipped in (False, True):
+            V = U * [-1, -1, 1] if flipped else U                       # either sign the solver might return
+            given = fm.oriented_overrides({'bladeToward': '-z'}, V, False, False)
+            self.assertEqual(given['bladeAtLowEnd'], bool(V[1, 0] < 0))
+            self.assertEqual(fm.oriented_overrides({'bladeToward': '+z'}, V, False, False)['bladeAtLowEnd'], bool(V[1, 0] >= 0))
+        self.assertEqual(fm.oriented_overrides({'bladeToward': '-z'}, U, True, False), {'bladeToward': '-z', 'headAtLowEnd': bool(U[1, 0] < 0)})
+        self.assertEqual(fm.oriented_overrides({'gripEnd': .3}, U, False, False), {'gripEnd': .3})
+        for bad, message in ((({'bladeToward': '+x'}, U, False, False), 'off the long axis'),
+                             (({'bladeToward': 'up'}, U, False, False), 'one of'),
+                             (({'bladeToward': '-z', 'bladeAtLowEnd': True}, U, False, False), 'not both'),
+                             (({'bladeToward': '-z'}, U, False, True), 'side grip')):
+            with self.assertRaisesRegex(ValueError, message): fm.oriented_overrides(*bad)
+
     def test_a_flat_axe_head_on_a_thick_haft_faces_the_width_axis(self):
         from tools.itemkit import fit_manifest as fm
         haft, _ = lathe([(y, .03) for y in np.linspace(-.4, .45, 340)], sides=48, depth=2.5)     # thicker than it is tall

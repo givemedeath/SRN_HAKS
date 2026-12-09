@@ -649,6 +649,15 @@ client, then refit with `"turnAboutAxis": true` in the overrides. This turns the
 axis (native Y), so the edge and back swap sides. The landmarks, scale and grip measurements stay the same, but
 earlier bake patches name faces by their corners and must be measured again.
 
+The long axis's sign is arbitrary too. `bladeAtLowEnd` and `headAtLowEnd` name an end of that axis, so nobody can
+tell from the shell which end they mean: the wave-7 AZ-150's first fit (2026-12-08) put the hand on the control box,
+at the wrong end. Name the end in the working shell's own glTF axes instead: `"bladeToward": "+x"` (one of `+x`,
+`-x`, `+y`, `-y`, `+z`, `-z`) is the direction from the grip to the blade or head. The fit turns it into the frame's
+`bladeAtLowEnd` (or `headAtLowEnd` on a hafted route) and refuses an axis more than about 45 degrees off the long one.
+The landmarks still count from the pommel or butt end. `drive fit` (with `--measure-only` too)
+reports `ends`: the pommel and blade end points in the shell's glTF coordinates, so check them against the shell
+before the fit is written. A side grip keeps its reviewed `bladeAtLowEnd`.
+
 A staff is one long shaft, not a hilt. The per-axis hilt calibration sizes a hilt's depth and face width separately
 to the Cougar section (30 x 50 mm). On the 1.90 m stun staff, whose shaft is 1.2:1, it scaled one cross axis by 0.40
 and the other by 0.56, so the staff looked flattened from the side (user, 2026-11-12). The `staff` route therefore has

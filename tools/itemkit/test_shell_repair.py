@@ -80,6 +80,18 @@ class ShellRepairTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'voxels exceed'): self.repair.shell_from_donor(v, f, voxel=.002, maximum_voxels=1000)
 
 
+    def test_an_auto_voxel_is_the_finest_grid_within_the_limit(self):
+        v = np.array([[0, 0, 0], [1.0, .45, .11]])          # the wave-7 FN HAR's raw box: 1 mm overran 50M voxels
+        voxel = self.repair.fitting_voxel(v)
+        self.assertGreater(voxel, .001)
+        grid = lambda size: np.prod(np.ceil((np.ptp(v, 0) + 12*size)/size) + 1)
+        self.assertLessEqual(grid(voxel), self.repair.MAXIMUM_VOXELS); self.assertGreater(grid(voxel - .0001), self.repair.MAXIMUM_VOXELS)
+        self.assertEqual(self.repair.fitting_voxel(np.array([[0, 0, 0], [.05, .05, .05]])), .001)   # small items keep 1 mm
+        sv, sf = sphere(radius=.02)
+        _, _, report = self.repair.shell_from_donor(sv, sf, voxel=None, maximum_voxels=50_000, minimum_component=50)
+        self.assertGreater(report['voxel'], .001); self.assertLessEqual(np.prod(report['grid']), 50_000)
+
+
 class DriverWiringTests(unittest.TestCase):
     """The drive subcommands reach their functions with the right arguments, write new files only, and refuse cleanly."""
     def setUp(self):
@@ -110,6 +122,20 @@ class DriverWiringTests(unittest.TestCase):
             opened = str(Path(folder)/'open.glb'); v, f = sphere(); write_mesh(opened, v, f[:-3])
             with self.assertRaisesRegex(SystemExit, 'remesh: Remesh input'): self.run_drive('remesh-shell', opened, str(Path(folder)/'x.glb'), '0.008')
             self.assertFalse((Path(folder)/'x.glb').exists())
+
+    def test_shell_from_donor_flush_and_auto_voxel_reach_the_function(self):
+        from unittest import mock
+        from tools.itemkit import drive, shell_repair
+        calls = []
+        def fake(self, operation, source, target, *arguments, **settings):
+            calls.append(settings); return {}
+        with mock.patch.object(drive.Driver, 'shell', fake):
+            self.run_drive('shell-from-donor', 'a.glb', 'b.glb', '--flush', '--voxel', 'auto')
+            self.run_drive('shell-from-donor', 'a.glb', 'b.glb', '--flush', '--sigma', '0.3')
+            self.run_drive('shell-from-donor', 'a.glb', 'b.glb')
+        self.assertEqual(calls[0], {'voxel': None, 'faces_target': 200000, 'taubin': 5, **shell_repair.FLUSH})
+        self.assertEqual((calls[1]['dilate'], calls[1]['sigma'], calls[1]['voxel']), (0, .3, .001))
+        self.assertEqual((calls[2]['dilate'], calls[2]['erode'], calls[2]['sigma']), (1, 0, .8))
 
 
 if __name__ == '__main__':
