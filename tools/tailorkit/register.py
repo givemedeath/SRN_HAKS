@@ -27,6 +27,8 @@ def registered(model, output, current=REGISTRY, folder=OUTFITS):
     """Write `current` (the registry as published) with `model`'s parts (`parts_of`) to `output` and check it as a
     publication does (`registry.load(publish=True)`). A part already in it must be the same; returns the document and
     the (slot, number) of the parts it added."""
+    require(Path(output).resolve() not in (Path(current).resolve(), REGISTRY.resolve()),
+            f'{output}: write the registry to another file; publish writes the repository\'s own')
     document = json.loads(Path(current).read_text(encoding='utf-8'))
     held = {(part['slot'], part['number']): part for part in document['parts']}
     added = []

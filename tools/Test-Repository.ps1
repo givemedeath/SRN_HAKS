@@ -440,7 +440,7 @@ function Get-ArmorPackName([string]$Name) {
     'srn_parts'
 }
 function Get-ArmorPackPath([string]$Name) { Join-Path $repoRoot (Get-ArmorPackName $Name) }
-if ((Test-Path -LiteralPath $partsRegistryPath -PathType Leaf) -or (Test-Path -LiteralPath $partsPackPath -PathType Container) -or (Test-Path -LiteralPath $robePackPath -PathType Container)) {
+if ((Test-Path -LiteralPath $partsRegistryPath -PathType Leaf) -or (Test-Path -LiteralPath $partsPackPath -PathType Container) -or (Test-Path -LiteralPath $robePackPath -PathType Container) -or @($armorPackPaths | Where-Object { Test-Path -LiteralPath $_ -PathType Container }).Count) {
     try {
         if (-not (Test-Path -LiteralPath $partsRegistryPath -PathType Leaf)) { throw 'srn_parts or srn_robe exists without docs/armorkit/parts-registry.json' }
         $partsRegistry = Get-Content -LiteralPath $partsRegistryPath -Raw | ConvertFrom-Json

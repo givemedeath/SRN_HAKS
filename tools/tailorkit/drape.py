@@ -60,9 +60,13 @@ def pins(points, bones, slot, side):
     return hold
 
 
-def _key(arrays):
-    """The hash of a drape's inputs: every array's name, type, shape and bytes, and the Blender script's text."""
+def _key(arrays, blender=None):
+    """The hash of a drape's inputs: every array's name, type, shape and bytes, the Blender script's text and which
+    Blender runs it (its path, size and time), so another Blender's cloth is not taken for this one's."""
     digest = hashlib.sha256(SCRIPT.read_bytes())
+    if blender is not None and Path(blender).is_file():
+        found = Path(blender).stat()
+        digest.update(f'{Path(blender).resolve()}|{found.st_size}|{found.st_mtime_ns}|'.encode())
     for name in sorted(arrays):
         a = np.ascontiguousarray(arrays[name])
         digest.update(f'{name}|{a.dtype.str}|{a.shape}|'.encode())
@@ -101,7 +105,7 @@ def drape(blender, parts, *, frames=FRAMES, grow=GROW, gap=GAP, settings=None, t
     arrays.update({'names': np.array(list(parts)),
                    'frames': np.array(frames), 'grow': np.array(grow), 'gap': np.array(gap),
                    'settings_keys': np.array(list(settings)), 'settings_values': np.array([float(x) for x in settings.values()])})
-    kept = None if cache is None else Path(cache) / (_key(arrays) + '.npz')
+    kept = None if cache is None else Path(cache) / (_key(arrays, blender) + '.npz')
     if kept is not None and kept.is_file():
         with np.load(kept) as out:
             draped = {name: out[name] for name in parts}
