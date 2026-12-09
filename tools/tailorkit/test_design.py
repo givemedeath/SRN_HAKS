@@ -48,11 +48,6 @@ class DesignTest(unittest.TestCase):
             with self.assertRaises(ValueError):
                 design.validate(document)
 
-    def test_an_armband_takes_its_own_defaults(self):
-        document = vendor()
-        document['garments']['shirt']['armband'] = {'side': 'right'}
-        self.assertEqual(design.validate(document)['garments']['shirt']['armband'], {**design.ARMBAND, 'side': 'right'})
-
     def test_the_bartenders_design_is_read(self):
         loaded = design.load('bartender')
         self.assertEqual((loaded['number'], loaded['garments']['apron']['straps'], loaded['garments']['forearms']['kind']), (4010, 'crossback', 'bare'))

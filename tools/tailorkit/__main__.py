@@ -14,9 +14,10 @@ from tools.armorkit.__main__ import layout_library
 
 
 def command_build(args):
-    from . import tailor
+    from . import design, tailor
     record = tailor.run(args.output, args.body_pack, args.body_textures, args.number, layout_library(args.xatlas), body=args.body,
-                        game=args.nwn_root, packs=args.pack, resources=args.resources, wear=args.wear, model=args.model, blender=args.blender)
+                        game=args.nwn_root, packs=args.pack, resources=args.resources, wear=args.wear, model=args.model, blender=args.blender,
+                        designed=design.load(args.design))
     print(json.dumps({'body': record.get('body', args.body), 'models': record.get('models'), 'gates': {key: record['gates'][key] for key in ('passed', 'failures', 'triangles')},
                       'compiled': record.get('compiled')}))
     if not record['gates']['passed']:
@@ -49,11 +50,12 @@ def main(argv=None):
     commands = parser.add_subparsers(dest='command', required=True)
     p = commands.add_parser('build', help="build a procedural outfit on one body, write and gate its parts (the street vendor's)")
     p.add_argument('output', help='a folder for the outfit: its ASCII and compiled parts, textures and bake.json')
-    p.add_argument('--number', type=int, required=True, help="the outfit's part number (its dirty-apron variant takes the next)")
+    p.add_argument('--design', default='street-vendor', help="the outfit's design: a file, or a model's name in docs/tailorkit/designs (default street-vendor)")
+    p.add_argument('--number', type=int, help="the outfit's part number (default the design's); its variants keep the design's numbers")
     p.add_argument('--body', default='pmh0'); p.add_argument('--body-pack', required=True, help="folder holding the bodies' models")
     p.add_argument('--body-textures', required=True, help="folder of the bodies' material files and maps")
     p.add_argument('--xatlas', required=True, help='folder holding the layout library (from the local runtime binding)')
-    p.add_argument('--model', default='street-vendor'); p.add_argument('--wear', type=float, default=0.5)
+    p.add_argument('--model', help="the model's name (default the design's)"); p.add_argument('--wear', type=float, help="default the design's")
     p.add_argument('--nwn-root', help='game install folder: the parts are compiled with its compiler')
     p.add_argument('--pack', action='append', default=[], help="built pack folder the compiler reads and the skins' names are checked against (srn_parts, srn_robe, srn_vendor)")
     p.add_argument('--resources', action='append', default=[], help='folder the compiler looks animations up in')

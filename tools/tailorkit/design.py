@@ -32,7 +32,6 @@ DEFAULTS = {
             'collar': True, 'placket': True, 'pocket': 'left', 'hood': False,
             'stripe': {'below_neck': 0.215, 'width': 0.026, 'sleeve_from': 0.035},  # metres, or None
             'patch': 'right',  # a patch on that sleeve's outside, in the stripe's channel, or None
-            'armband': None,  # {'side': 'left' | 'right', 'at': share of the upper arm, 'width': metres, 'bow': bool}: a sleeve garter
         },
     },
     'forearms': {
@@ -68,11 +67,9 @@ DEFAULTS = {
 # The settings that take one of a few values (a list setting: any of them, each once); the rest are numbers or flags.
 CHOICES = {
     ('shirt', 'sleeve.end'): ('cuff', 'rolled'), ('shirt', 'pocket'): ('left', 'right', None), ('shirt', 'patch'): ('left', 'right', None),
-    ('shirt', 'armband.side'): ('left', 'right'),
     ('apron', 'material'): ('canvas', 'leather'), ('apron', 'straps'): ('neck', 'crossback'), ('apron', 'pockets'): ('chest', 'hip'),
     ('belt', 'pieces'): ('reader', 'holder', 'bottles', 'towel', 'opener'),
 }
-ARMBAND = {'side': 'left', 'at': 0.3, 'width': 0.045, 'bow': True}  # a sleeve garter's settings, when a shirt has one
 GARMENTS = tuple(DEFAULTS)
 OPTIONAL = ('apron', 'belt', 'neck')  # may be null: the outfit has none
 KINDS = {garment: tuple(kinds) for garment, kinds in DEFAULTS.items()}
@@ -97,10 +94,7 @@ def _garment(name, given, where):
     require(isinstance(given, dict) and isinstance(given.get('kind'), str), f'{where}: a garment names its kind')
     kind = given['kind']
     require(kind in DEFAULTS[name], f'{where}: TailorKit builds no {name} of kind {kind!r}; it builds {", ".join(KINDS[name])}')
-    defaults = DEFAULTS[name][kind]
-    if name == 'shirt' and given.get('armband') is not None:
-        defaults = {**defaults, 'armband': ARMBAND}
-    settings = _merged({key: value for key, value in given.items() if key != 'kind'}, defaults, where)
+    settings = _merged({key: value for key, value in given.items() if key != 'kind'}, DEFAULTS[name][kind], where)
     for (garment, path), allowed in CHOICES.items():
         if garment != name:
             continue

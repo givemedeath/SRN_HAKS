@@ -7,12 +7,12 @@
   "name": "FRFZ service outfits concept sheet",
   "panel": "02 Bartender (Dive Bar)",
   "file": "SRN_Concept_Art/Metahumans/Clothing/10_outfits_service_01.png",
-  "note": "Read by Claude on 2026-12-09; set bar-service 4010 of docs/armorkit/starter-outfits.md. Draft: waiting for the user's approval."
+  "note": "Read by Claude on 2026-12-09; set bar-service 4010 of docs/armorkit/starter-outfits.md. Reviewed by the user on 2026-12-09, who dropped the sleeve garter."
  },
  "look": "docs/armorkit/looks/bartender.json",
  "wear": 0.5,
  "notes": [
-  "Shirt: black, long sleeves rolled up to just below the elbows, collar open at the throat, a buttoned front; no pocket, stripe or patch. A red sleeve garter tied in a bow round the wearer's left upper arm.",
+  "Shirt: black, long sleeves rolled up to just below the elbows, collar open at the throat, a buttoned front; no pocket, stripe or patch. The sheet's red sleeve garter on the left upper arm is left out (user, 2026-12-09).",
   "Forearms and hands bare.",
   "Apron: dark brown leather bib apron to the knees, its straps over each shoulder with buckles, two patch pockets on the chest (pens in the right), two on the hips; rivets; worn, scuffed and spotted. No stripe or badge; its ties hidden under the belt.",
   "Belt: a brown leather belt with a square buckle over the apron at the waist; a steel bottle opener hanging from a ring at the wearer's right hip and a cream bar towel with red stripes tucked in at the left.",
@@ -28,8 +28,7 @@
    "pocket": null,
    "hood": false,
    "stripe": null,
-   "patch": null,
-   "armband": {"side": "left", "at": 0.3, "width": 0.045, "bow": true}
+   "patch": null
   },
   "forearms": {"kind": "bare"},
   "hands": {"kind": "bare"},
