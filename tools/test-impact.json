@@ -7256,6 +7256,7 @@
       "srn_t_udp2"
     ],
     "tools/tilekit/test_motion.py": [
+      "srn_envprop",
       "srn_placeable"
     ],
     "tools/tilekit/test_names.py": [

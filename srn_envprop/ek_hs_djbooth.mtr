@@ -9,4 +9,4 @@ texture5 ek_hs_djbooth_i
 // screens move: tools/tilekit/motion.py
 customshaderVS vslit_sm_nm
 customshaderFS srn_screenp_fs
-parameter float ScreenHow0 1.0 0.83 9.0 1.0
+parameter float ScreenHow0 2.0 0.83 9.0 1.0

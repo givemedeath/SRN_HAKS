@@ -1799,7 +1799,8 @@ and `mc_cntr`; the screens that hung where a back bar now stands moved along the
 2026-12-08: "the booth tables are too small"), and the nightclub's pool table moved off its wall to open floor.
 
 The screens of these rooms move (user, 2026-12-08: "Our displays should all be animated"): the trideo screen, AR
-cabinet, cash register and DJ booth take the moving-light shader (`docs/placeables/screen-motion.json`, `glowing`),
+cabinet and cash register take the moving-light shader (`docs/placeables/screen-motion.json`, `glowing`), the DJ
+booth, whose waveform and strips are pink, the same shader moving all of its light (`pulsing`),
 and the wall television `udp2_p_tv`, drawn switched off until now, shows the `skyline-a` broadcast of
 `docs/placeables/screen-pictures.json` (drawn by the local Qwen model on 2026-11-25) and left `srn_plc_pbr`, whose
 material would have stood before the moving one.

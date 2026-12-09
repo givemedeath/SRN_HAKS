@@ -1,5 +1,5 @@
 {
- "note": "What moves on lit screens (tools/tilekit/motion.py). contents: the kind of every screen picture of screens.json, whose boxes are that list's; textures: other screens, each a list of {box: [left, top, right, bottom] in shares of the upright picture, kind}; glowing: envkit materials whose blue and green light is a screen.",
+ "note": "What moves on lit screens (tools/tilekit/motion.py). contents: the kind of every screen picture of screens.json, whose boxes are that list's; textures: other screens, each a list of {box: [left, top, right, bottom] in shares of the upright picture, kind}; glowing: envkit materials whose blue and green light is a screen; pulsing: envkit materials whose whole light moves, of whatever colour (a DJ booth's pink waveform and strips).",
  "kinds": [
   "interface",
   "trace",
@@ -25,7 +25,19 @@
   "race": "picture"
  },
  "glow": 0.85,
- "glowing": ["ek_ad_console", "ek_ad_dronedk", "ek_ad_terminal", "ek_hs_arterm", "ek_hs_djbooth", "ek_hs_register", "ek_hs_trideo", "ek_sk_console", "ek_sk_desk"],
+ "glowing": [
+  "ek_ad_console",
+  "ek_ad_dronedk",
+  "ek_ad_terminal",
+  "ek_hs_arterm",
+  "ek_hs_register",
+  "ek_hs_trideo",
+  "ek_sk_console",
+  "ek_sk_desk"
+ ],
+ "pulsing": [
+  "ek_hs_djbooth"
+ ],
  "textures": {
   "compbank": [{"box": [0, 0, 1, 1], "kind": "lit"}],
   "i_panel01": [{"box": [0, 0, 1, 1], "kind": "lit"}],

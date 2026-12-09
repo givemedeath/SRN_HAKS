@@ -3,6 +3,8 @@ import json
 import unittest
 from pathlib import Path
 
+import numpy as np
+
 from tools.tilekit import motion
 
 REPO = Path(__file__).resolve().parents[2]
@@ -22,6 +24,14 @@ class Motion(unittest.TestCase):
     def test_an_envkit_material_keeps_its_lines_and_is_made_once(self):
         text = motion.glowing('ek_a', 'renderhint NormalAndSpecMapped\r\n\r\ntexture0 ek_a\r\ntexture5 ek_a_i\r\n')
         self.assertIn('customshaderFS srn_screenp_fs', text); self.assertIn('texture5 ek_a_i', text); self.assertEqual(motion.glowing('ek_a', text), text)
+        self.assertIn('ScreenHow0 1.0 ', text); self.assertIn('ScreenHow0 2.0 ', motion.glowing('ek_a', text, whole=True))
+
+    def test_only_light_the_shader_moves_counts(self):  # the DJ booth's pink waveform was listed as `glowing` and stood still (2026-12-08)
+        pink, cyan = np.zeros((8, 8, 3), np.uint8), np.zeros((8, 8, 3), np.uint8); pink[:4] = (255, 80, 220); cyan[:4] = (40, 220, 255)
+        self.assertEqual(motion.moving(pink), 0.0); self.assertEqual(motion.moving(pink, whole=True), 0.5); self.assertEqual(motion.moving(cyan), 0.5)
+        spec = json.loads((REPO / motion.SPEC).read_text(encoding='utf-8')); self.assertIn('ek_hs_djbooth', spec['pulsing'])
+        with self.assertRaisesRegex(ValueError, 'none of its light would move'):
+            motion.lit(REPO, 'ek_hs_djbooth', (REPO / 'srn_envprop' / 'ek_hs_djbooth.mtr').read_text(encoding='ascii'), False)
 
     def test_what_is_refused(self):
         for spec, screens, wanted in (({**SPEC, 'contents': {}}, SCREENS, 'does not say what moves'), ({**SPEC, 'textures': {'laptop': []}}, SCREENS, 'its boxes are there'),
