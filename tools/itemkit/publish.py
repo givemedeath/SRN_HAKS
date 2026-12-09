@@ -210,8 +210,10 @@ def survey_firearm(item, run):
     missing = [f'{prefix}_{slot}_{number:03}' for slot, number in zip('bmt', parts) if (f'{prefix}_{slot}_{number:03}', 2002) not in resources]
     # A package planned with sharedPlaceholders (firearms.plan) writes no placeholders: its hidden parts are another
     # design's, which srn_weapon or another package of this run must carry (checked in plan).
-    shared = missing if not native['allocation'].get('placeholders') and native['allocation'].get('slot') else []
-    require(not missing or (shared and f'{prefix}_{native["allocation"]["slot"]}_{parts["bmt".index(native["allocation"]["slot"])]:03}' not in missing),
+    slot = native['allocation'].get('slot')
+    hidden = {f'{prefix}_{s}_{number:03}' for s, number in zip('bmt', parts) if s != slot}
+    shared = missing if slot in ('b', 'm', 't') and not native['allocation'].get('placeholders') else []
+    require(not missing or (shared and set(missing) <= hidden),
             f'{item}: the blueprint shows models the package does not carry: {missing}')
     package = Package(item, run, native['identity']['displayName'], blueprint, native['baseItem'], max(parts), hak, module,
                       archives={hak.name: sha(hak_bytes)}, firearm=True, shared=shared)

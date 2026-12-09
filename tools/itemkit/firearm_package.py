@@ -41,7 +41,7 @@ def prepare(spec_path, output):
         require(set(spec) <= {'schemaVersion', 'sourceProfile', 'comparisonHaks', 'variants',
                              'subtype', 'identity', 'placeholderCenter', 'carrierAppearance', 'sharedPlaceholders'},
                 'Unknown package specification field')
-        require(spec.get('sharedPlaceholders', False) in (True, False), 'sharedPlaceholders is true or false')
+        require(type(spec.get('sharedPlaceholders', False)) is bool, 'sharedPlaceholders is true or false')
         identity = spec['identity']
         require(set(identity) == {'texturePrefix', 'blueprintPrefix', 'hak', 'module', 'displayName'},
                 'Explicit firearm resource identity required')
@@ -75,6 +75,7 @@ def prepare(spec_path, output):
         if longarm:
             require(spec['subtype']==('crossbow' if skinned else 'rifle') and len(variants)==1 and 'carrierAppearance' in spec,
                     'One explicit raw-byte longarm assembly required')
+            require(not spec.get('sharedPlaceholders'), 'sharedPlaceholders applies only to the Sling route')
             allocation = longarm_plan(spec['carrierAppearance'],occupied,identity['texturePrefix'],identity['blueprintPrefix'])
             if skinned: allocation['subtype'] = 'crossbow'
             require(variants[0]['colour']==allocation['colours'][0], 'Variant colour differs from its raw appearance byte')
