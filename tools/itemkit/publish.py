@@ -258,7 +258,8 @@ def folder_dds_problems(folder):
     materials = set()
     for n, path in files.items():
         if n.endswith('.mtr'):
-            materials |= {m[1].lower()+'.dds' for m in re.finditer(r'(?mi)^\s*texture\d+\s+(\S+)', path.read_text(encoding='latin-1'))}
+            materials |= {re.sub(r'\.(dds|tga)$', '', m[1].lower()) + '.dds'
+                          for m in re.finditer(r'(?mi)^\s*texture\d+\s+(\S+)', path.read_text(encoding='latin-1'))}
     dds = {n: p.read_bytes() for n, p in files.items() if n.endswith('.dds') and n not in materials}
     def header(path):
         with open(path, 'rb') as f: return f.read(18)

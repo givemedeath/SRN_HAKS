@@ -235,6 +235,7 @@ class BladeFaceFrameTests(unittest.TestCase):
         self.assertEqual(fm.oriented_overrides({'gripEnd': .3}, U, False, False), {'gripEnd': .3})
         for bad, message in ((({'bladeToward': '+x'}, U, False, False), 'off the long axis'),
                              (({'bladeToward': 'up'}, U, False, False), 'one of'),
+                             (({'bladeToward': ['-z']}, U, False, False), 'one of'),
                              (({'bladeToward': '-z', 'bladeAtLowEnd': True}, U, False, False), 'not both'),
                              (({'bladeToward': '-z'}, U, False, True), 'side grip')):
             with self.assertRaisesRegex(ValueError, message): fm.oriented_overrides(*bad)

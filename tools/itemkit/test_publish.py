@@ -326,7 +326,8 @@ class FolderDdsTests(unittest.TestCase):
             root = Path(folder)
             (root/'sr2_08.tga').write_bytes(tga(64, 64)); (root/'sr2_08.dds').write_bytes(b'DDS standard')
             (root/'sr2_08_n.dds').write_bytes(b'DDS standard')
-            (root/'sr2_08.mtr').write_text('renderhint NormalAndSpecMapped\ntexture0 sr2_08\ntexture1 SR2_08_N\ntexture4 null\n')
+            (root/'sr2_08.mtr').write_text('renderhint NormalAndSpecMapped\ntexture0 sr2_08\ntexture1 SR2_08_N\ntexture2 sr2_08_s.dds\ntexture4 null\n')
+            (root/'sr2_08_s.dds').write_bytes(b'DDS standard')                       # named with its extension
             (root/'stray_n.dds').write_bytes(b'DDS standard')
             names, bad = P.folder_dds_problems(root)
             self.assertEqual(names, ['stray_n.dds'])

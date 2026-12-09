@@ -55,13 +55,15 @@ class DonorPlugTests(unittest.TestCase):
         triangles, uv, normals, report = self.run_plug('shell', self.hole)
         self.assertEqual(report['plugFaces'], len(self.hole))
         self.assertEqual(report['predictedFailedBefore'], len(self.hole)); self.assertEqual(report['predictedFailedAfter'], 0)
-        self.assertEqual(sorted(report['failedNowCovered']), sorted(self.hole))
+        self.assertEqual(sorted(report['failedNowCovered']), sorted(self.hole)); self.assertEqual(report['givenButNotFailing'], [])
         self.assertTrue(np.allclose(np.sort(triangles.reshape(-1, 3), 0), np.sort(self.v[self.f[self.hole]].reshape(-1, 3), 0)))
         self.assertTrue(np.all((uv > 0) & (uv < 1)))
 
     def test_target_mode_plugs_exactly_the_failed_faces_in_the_raw_frame(self):
         triangles, _, _, report = self.run_plug('target', self.hole[:2])
         self.assertEqual(report['plugFaces'], 2)
+        far = int(np.argmin(self.corners.mean(1)[:, 2]))                  # never failed: named, plugged, and flagged
+        self.assertEqual(self.run_plug('target', [self.hole[0], far])[3]['givenButNotFailing'], [far])
         self.assertTrue(np.allclose(triangles, self.v[self.f[self.hole[:2]]]))
 
     def test_refusals(self):

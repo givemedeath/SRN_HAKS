@@ -70,7 +70,9 @@ def shell_from_donor(vertices, faces, *, voxel=.001, faces_target=200000, dilate
     import igl
     from scipy import ndimage
     v = np.asarray(vertices, float); f = np.asarray(faces, np.int64)
-    if voxel is None: voxel = fitting_voxel(v, maximum_voxels)
+    if voxel is None:
+        voxel = fitting_voxel(v, maximum_voxels)
+        require(voxel <= .01, f'--voxel auto needs {voxel * 1e3:.1f} mm to fit {maximum_voxels:,} voxels, over the 10 mm bound')
     require(0 < voxel <= .01 and 0 <= erode <= dilate <= 4 and 0 <= sigma <= 3 and 0 <= taubin <= 50, 'Bounded shell settings required')
     lo = v.min(0) - 6*voxel; dims = np.ceil((v.max(0) + 6*voxel - lo)/voxel).astype(int) + 1
     require(int(np.prod(dims)) <= maximum_voxels, f'{tuple(dims)} voxels exceed the {maximum_voxels:,} limit: use a larger voxel')

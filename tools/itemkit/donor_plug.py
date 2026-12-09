@@ -65,6 +65,8 @@ def plug(donor_vertices, donor_faces, donor_uv, shell_vertices, shell_faces, tar
         near = np.zeros(len(sf), bool)
         for face in failed: near |= np.linalg.norm(sc - centres[face], axis=1) <= radius
         candidates = np.flatnonzero(near)
+        # The nearest-face test, stricter than the preflight's on thin parts, as in the reviewed wave-6/7 plugs: it may
+        # plug a shell face the preflight would already cover, never miss one it would refuse.
         ok = _covered(sc[candidates], _normals(svn[sf[candidates]]), dvn, df, distance, alignment)
         triangles = sv[sf[candidates[~ok]]]
     else:
@@ -90,6 +92,7 @@ def plug(donor_vertices, donor_faces, donor_uv, shell_vertices, shell_faces, tar
               'failedFaces': [int(f) for f in failed], 'candidates': int(len(candidates)), 'plugFaces': int(len(triangles)),
               'donorFaces': int(len(df)), 'predictedFailedBefore': len(before), 'predictedFailedAfter': len(still),
               'failedNowCovered': [int(f) for f in failed if f not in set(still)], 'stillFailing': still[:50],
+              'givenButNotFailing': [int(f) for f in failed if f not in set(before)],   # check these were meant
               'continuousSurfaceProof': False}
     return triangles, plug_uv, _normals(triangles), report
 

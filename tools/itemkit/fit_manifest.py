@@ -85,7 +85,7 @@ def oriented_overrides(overrides, U, hafted, side):
     low = 'headAtLowEnd' if hafted else 'bladeAtLowEnd'
     require(not side, 'bladeToward is for a fit along the long axis; a side grip keeps its reviewed bladeAtLowEnd')
     require(low not in overrides, f'Give bladeToward or {low}, not both')
-    require(toward in AXES, f"bladeToward is one of {', '.join(AXES)}: the blade end's direction in the working shell's glTF axes")
+    require(isinstance(toward, str) and toward in AXES, f"bladeToward is one of {', '.join(AXES)}: the blade end's direction in the working shell's glTF axes")
     along = float(U[:, 0] @ gltf_to_blender(np.array([AXES[toward]], float))[0])
     require(abs(along) >= .7, f'bladeToward {toward} is {np.degrees(np.arccos(min(1, abs(along)))):.0f} degrees off the long axis: '
                               'name the axis the weapon lies along')

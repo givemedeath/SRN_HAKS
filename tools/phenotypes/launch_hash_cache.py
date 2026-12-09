@@ -91,7 +91,7 @@ class HashCache:
             try:os.replace(temporary, target)
             except OSError:  # lost a publication race (Windows refuses to replace the read-only winner): drop ours
                 os.chmod(temporary, 0o644); temporary.unlink(missing_ok=True)
-            if not target.exists():raise ValueError('Helper store entry missing: ' + str(target))
+            if not self._exists(target):raise ValueError('Helper store entry missing: ' + str(target))
         if self._settled_sha(target) != digest:raise ValueError('Helper store entry changed: ' + str(target))
         return target
 
