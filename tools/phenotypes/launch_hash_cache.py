@@ -92,8 +92,19 @@ class HashCache:
             except OSError:  # lost a publication race (Windows refuses to replace the read-only winner): drop ours
                 os.chmod(temporary, 0o644); temporary.unlink(missing_ok=True)
             if not target.exists():raise ValueError('Helper store entry missing: ' + str(target))
-        if self.sha(target) != digest:raise ValueError('Helper store entry changed: ' + str(target))
+        if self._settled_sha(target) != digest:raise ValueError('Helper store entry changed: ' + str(target))
         return target
+
+    def _settled_sha(self, target, attempts=40, pause=.05):
+        """sha of a store entry another launch may have just published. On Windows an entry a few milliseconds old can
+        refuse to open (PermissionError, no Windows error code) while something else still holds it: wave 7's parallel
+        firearm fits failed on it (2026-12-08). Retry for up to about two seconds; a lasting refusal still raises."""
+        for attempt in range(attempts):
+            try:return self.sha(target)
+            except PermissionError:
+                self.misses -= 1  # the refused open is not a hash
+                if attempt == attempts - 1:raise
+                time.sleep(pause)
 
     def report(self):
         return {'path': str(self.path), 'hits': self.hits, 'misses': self.misses, 'recentRefusals': self.recentRefusals,

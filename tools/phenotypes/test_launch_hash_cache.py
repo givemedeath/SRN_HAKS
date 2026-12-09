@@ -105,6 +105,24 @@ class HashCacheTests(unittest.TestCase):
             self.assertEqual(cache.store(helper, digest), target)
         self.assertEqual(list(target.parent.glob('*.tmp')), []); self.assertEqual(sha(target), digest)
 
+    def test_a_just_published_store_entry_that_briefly_refuses_to_open_is_retried(self):
+        from unittest import mock
+        import launch_hash_cache
+        helper = self.root / 'helper.py'; helper.write_text('print(4)'); aged(helper); digest = sha(helper)
+        cache = HashCache(self.root / 'cache' / 'cache.sqlite'); self.addCleanup(cache.close)
+        real = launch_hash_cache.sha; refusals = []
+        def busy_twice(path):  # wave 7: another launch's fresh entry refused to open for a moment
+            if Path(path).suffix == '.py' and Path(path).parent.parent.name == 'helper-store' and len(refusals) < 2:
+                refusals.append(path); raise PermissionError(13, 'Permission denied', str(path))
+            return real(path)
+        with mock.patch.object(launch_hash_cache, 'sha', side_effect=busy_twice), mock.patch.object(launch_hash_cache.time, 'sleep'):
+            target = cache.store(helper, digest)
+        self.assertEqual(len(refusals), 2); self.assertEqual(sha(target), digest)
+        def always_busy(path):
+            raise PermissionError(13, 'Permission denied', str(path))
+        with mock.patch.object(launch_hash_cache, 'sha', side_effect=always_busy), mock.patch.object(launch_hash_cache.time, 'sleep'):
+            with self.assertRaises(PermissionError):cache._settled_sha(target)
+
     def test_launcher_uses_the_cache_only_when_enabled_and_still_detects_drift(self):
         config = self.root / 'binding.json'; source = self.root / 'input.txt'; source.write_text('parent'); aged(source)
         write_json(config, {'schemaVersion': 2, 'kind': 'phenotype-shared-toolchain', 'requiredTools': ['python'],
