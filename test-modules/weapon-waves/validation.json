@@ -23,8 +23,8 @@
     },
     {
       "archive": "sw_weapon_w2.mod",
-      "resources": 128,
-      "sha256": "b1072c06e108bbb7f750e098b9139923d33cf5a6ffab167f5551726e56338da3",
+      "resources": 140,
+      "sha256": "15f0d4d877927ec26e516c606f9ca9fb153d69cd71b72ecda5addb6b830b29e2",
       "exactPayload": true
     }
   ],
@@ -32,8 +32,8 @@
   "motionOverlaysTestingOnly": true,
   "newClientAcceptanceClaimed": true,
   "reviewers": {
-    "pairs": 47,
-    "NPCs": 94,
+    "pairs": 53,
+    "NPCs": 106,
     "allWeaponFinishesOnBothHumanBodies": true,
     "initialPair": "Cougar Fineblade Knife",
     "clientReviewPending": false
@@ -131,6 +131,18 @@
       ],
       "moduleSha256": "b1072c06e108bbb7f750e098b9139923d33cf5a6ffab167f5551726e56338da3",
       "note": "Fichetti Security 600, Yamaha Pulsar, HK MP-5 TX, AK-97, Defiance T-250 reviewer pairs were added (sw11_). They were not run in this module's client; each item was reviewed in its own itemkit fixture."
+    },
+    "extension9": {
+      "date": "2026-12-08",
+      "addedPairs": 6,
+      "status": "items-approved-from-private-itemkit-fixtures",
+      "statements": [
+        "Victorinox Memory Blade and AZ-150 Stun Baton, on the in-game captures: \"Approve both (Recommended)\"",
+        "Colt Manhunter, Steyr TMP, FN HAR and Uzi IV, on the in-game captures: \"Redo some\", then \"Uzi is too small\" (the other three kept as they are)",
+        "Uzi IV refitted at 0.45 m (\"0.45 m (Recommended)\"), on its in-game captures: \"Approve (Recommended)\""
+      ],
+      "moduleSha256": "15f0d4d877927ec26e516c606f9ca9fb153d69cd71b72ecda5addb6b830b29e2",
+      "note": "Victorinox Memory Blade, Az 150 Stun Baton, Colt Manhunter, Steyr TMP, Uzi IV, FN HAR reviewer pairs were added (sw12_, sw13_). They were not run in this module's client; each item was reviewed in its own itemkit fixture."
     }
   }
 }
