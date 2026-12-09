@@ -11,14 +11,16 @@ engine behaviour is in [the spike record](spikes.md), and what was not checked i
 |---|---|
 | `srn_parts.hak` | Part models, tint textures, material files, maps, inventory icons, and the logo's three files |
 | `srn_robe.hak` | Robes (jackets and coats on the robe slot): their skinned models, textures, maps and icons (the handoff's `robePack`) |
+| `srn_vendor.hak` | The street vendor's outfit (4020 to 4023): its models, tint textures, material files, maps and blueprints `srn_vendor4020.uti` to `srn_vendor4023.uti` (the handoff's `outfitPacks`) |
 | `srn_2da.hak` | `parts_*.2da` with the game's rows unchanged and a live row per published part |
 
-All three are in `hakbuilder.json`; the module lists them as it lists the other SRN packs. **`srn_robe` is new
+All four are in `hakbuilder.json`; the module lists them as it lists the other SRN packs. **`srn_robe` is new
 (2026-12-04): add it to the module's hak list beside `srn_parts`.** A robe plays its clips from coat overlays in
-`srn_body.hak` (body contract 1.10.0), which the module already lists. The new rows carry no
+`srn_body.hak` (body contract 1.10.0), which the module already lists. **`srn_vendor` is new (2026-12-09): add it to the module's hak list beside
+`srn_parts`.** An outfit with a pack of its own is named in the handoff's `outfitPacks` (number to pack). The new rows carry no
 armor value (`ACBONUS 0.00`): mechanics are SR_NWN's.
 
-Published parts as of 2026-12-04, each on all 20 SRN bodies:
+Published parts as of 2026-12-09, each on all 20 SRN bodies:
 
 | Piece | Slot | Number | Item fields | Colour channels |
 |---|---|---|---|---|
@@ -27,6 +29,9 @@ Published parts as of 2026-12-04, each on all 20 SRN bodies:
 | Logo brassard (standalone) | shoulder, left and right | 1000 | `xArmorPart_LShou`, `xArmorPart_RShou` | cloth2, leather1 |
 | Badge lanyard (standalone) | neck | 2000 | `xArmorPart_Neck` | cloth1, leather1, metal2 |
 | Street Casual jacket (`srn_robe`) | robe | 3010 | `xArmorPart_Robe` | cloth1, cloth2, metal2 |
+| Street vendor outfit (`srn_vendor`) | chest, bicep, forearm, hand, pelvis, thigh, shin, foot, neck (cap) | 4020 | see handoff | see handoff |
+| Street vendor apron and utility belt (`srn_vendor`) | belt | 4020; 4021 soiled, 4022 apron alone, 4023 coated apron alone | `xArmorPart_Belt` | see handoff |
+| Puffer jacket (`srn_robe`) | robe | 4020 zipped, 4021 open | `xArmorPart_Robe` | see handoff |
 
 The upper-arm part of 6020 shows the body's skin (its `coverage.skin` is true), so the bicep slot is taken.
 The shoulder slot is free on 6020, which is why the brassard goes there.

@@ -455,6 +455,8 @@ if ((Test-Path -LiteralPath $partsRegistryPath -PathType Leaf) -or (Test-Path -L
             $partsHashes = [System.Collections.Generic.Dictionary[string, string]]::new([System.StringComparer]::Ordinal)
             $partsResources = @(foreach ($outfit in @($partsHandoff.outfits)) { @($outfit.resources) })
             if ($partsHandoff.PSObject.Properties['iconFiles']) { $partsResources += @($partsHandoff.iconFiles) }
+            # An outfit's toolset blueprints (publish --look), in the pack pack_of names (an outfit's own pack by number).
+            if ($partsHandoff.PSObject.Properties['blueprints']) { $partsResources += @($partsHandoff.blueprints) }
             foreach ($resource in $partsResources) {
                 [void]$partsRecorded.Add([string]$resource.name)
                 $partsHashes[[string]$resource.name] = [string]$resource.sha256
@@ -511,7 +513,8 @@ if ((Test-Path -LiteralPath $partsRegistryPath -PathType Leaf) -or (Test-Path -L
                 foreach ($body in @($part.bodies)) {
                     $model = '{0}_{1}{2:000}' -f $body, $token, $number
                     [void]$partModels.Add($model)
-                    if (-not (Test-Path -LiteralPath (Join-Path (Get-ArmorPackPath $model) "$model.mdl") -PathType Leaf)) { Add-ValidationError "$(Get-ArmorPackName $model) has no $model.mdl for $slot $number of the part registry." }
+                    # By the file's name, as publish.py pack_of reads it: the outfit number is followed by its extension.
+                    if (-not (Test-Path -LiteralPath (Join-Path (Get-ArmorPackPath "$model.mdl") "$model.mdl") -PathType Leaf)) { Add-ValidationError "$(Get-ArmorPackName "$model.mdl") has no $model.mdl for $slot $number of the part registry." }
                 }
                 if ($partIconSlots -ccontains $slot) {
                     foreach ($gender in 'm', 'f') {

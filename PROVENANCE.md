@@ -2552,7 +2552,7 @@ per gender, the other names in `docs/armorkit/parts-copies.json`) and three neck
 by every body. Hashes and the history records (`lanyard.py`, `logo.py`) are in
 `docs/armorkit/parts-handoff.json`.
 
-## Street vendor (`srn_parts`, `srn_robe`, `srn_2da`; 2026-12-06)
+## Street vendor (`srn_vendor`, `srn_robe`, `srn_parts`, `srn_2da`; 2026-12-09)
 
 The street food vendor's outfit (set `street-vendor`, model `street-vendor`) on all 20 SRN
 bodies: a striped work shirt and its sleeves (chest and bicep 4020), knit protective sleeves
@@ -2572,7 +2572,9 @@ male Human cut of SWLOR's robe 221 (`pmh0_robe221.mdl` in SWLOR_Haks `sw_pt_robe
 ASCII with its own skin weights; its file hash is in each jacket build's `robe.json`), its
 arms turned out by those weights, subdivided, fitted to each body by armorkit's robe rig,
 squared off, its sleeves drawn up to end at the wrists, rebuilt in rows along its baffles, puffed in code and painted procedurally; none of the donor's
-texture is used. The jacket is a skin and ships as ASCII in `srn_robe`. Files: the part models, their material files, normal and
+texture is used. The jacket is a skin and ships as ASCII in `srn_robe`; every other part of the outfit, its
+maps, tint textures and its blueprints `srn_vendor4020.uti` to `srn_vendor4023.uti` are in a hak of their own,
+`srn_vendor`; the jacket's two blueprints are in `srn_parts`. Files: the part models, their material files, normal and
 roughness maps, tint textures (a tint texture that is one image under several names is
 kept once, the other names in `docs/armorkit/parts-copies.json`), eight inventory icons,
 and toolset blueprints in the sheet's colours (`srn_vendor4020.uti` to `srn_vendor4023.uti`

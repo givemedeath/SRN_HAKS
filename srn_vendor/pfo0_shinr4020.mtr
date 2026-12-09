@@ -1,0 +1,6 @@
+renderhint NormalTangents
+texture1 pfo0_shinr4020n
+parameter float Roughness 0
+parameter float Specularity 0.04
+parameter float Metallicness 0.001
+texture3 chest4020r_ce68
