@@ -37,7 +37,8 @@ SIZE = 1024
 INSET = 2  # pixels kept off a band's edge, so that a filtered sample stays inside it
 # Rows of the maps, top to bottom: each band is a strip of the counter's surface, run along it.
 BANDS = {'top': (0, 320), 'panel': (320, 704), 'back': (704, 880), 'plinth': (880, 936), 'lip': (936, 964), 'strip': (964, 984), 'plain': (984, 1024)}
-PIECES = ('straight1', 'straight2', 'straight3', 'cornerOut', 'cornerIn', 'end')
+PIECES = ('straight1', 'straight2', 'straight3', 'cornerOut', 'cornerIn', 'end', 'flap')
+STUB = 0.08  # the length of counter left standing either side of a flap's way through: a post's width
 
 # A style is the counter's materials (user, 2026-12-07: club, neon, scrap and a corporate lounge): colours are sRGB 0-1.
 # `strip` None is a counter with no light; `glow` is how a game set tells the strip's light from what stands by it.
@@ -106,8 +107,8 @@ def line(piece):
     straight run heads along +x from the origin. A corner turns a quarter about RADIUS: `cornerOut` to the right, its
     customers round the outside of the curve, `cornerIn` to the left, its customers inside it. The maps are spread
     over whole modules by the length of the panelled face, so a corner's panels are whole ones too."""
-    if piece.startswith('straight'):
-        return [[(float(module), 0.0, 0.0), (float(module + 1), 0.0, 0.0)] for module in range(int(piece[len('straight'):]))]
+    if piece.startswith('straight') or piece == 'flap':  # a flap is a module long, as a 1 m straight is
+        return [[(float(module), 0.0, 0.0), (float(module + 1), 0.0, 0.0)] for module in range(1 if piece == 'flap' else int(piece[len('straight'):]))]
     turn = {'cornerOut': -1, 'cornerIn': 1}[piece]; modules = max(1, round(np.pi / 2 * (RADIUS - turn * BODY) / MODULE))
     steps = int(np.ceil((np.pi / 2) / STEP / modules)); at = lambda angle: (RADIUS * float(np.sin(angle)), turn * RADIUS * float(1 - np.cos(angle)), turn * float(angle))
     return [[at((module + index / steps) * (np.pi / 2) / modules) for index in range(steps + 1)] for module in range(modules)]
@@ -122,13 +123,17 @@ def _facing(sample, facing):
     return (-np.sin(sample[2]) * facing[0], np.cos(sample[2]) * facing[0], facing[1])
 
 
-def _cut(made, sample, outward):
+def _cut(made, sample, outward, shown=False):
     """The flat face where a piece is cut off, across the counter at `sample` and facing `outward` (1 on along the
-    line, -1 back along it): seen only where a run stops with no end piece."""
+    line, -1 back along it): seen only where a run stops with no end piece. `shown` is one that is always seen, a side
+    of a flap's way through: it is painted as the bartender's side is, across the whole of that band. A sliver of the
+    plain band drawn out over it, a conversion mended with the flap's own picture, which stood within reach
+    of its plane (`convert.relaid`; the scrap flap's first build, 2026-12-08)."""
     heading = sample[2]; normal = (outward * np.cos(heading), outward * np.sin(heading), 0.0)
+    paint = (lambda y, z: (0.12 + 0.76 * (y + REACH) / (2 * REACH), _v('back', 1 - z / HEIGHT))) if shown else (lambda y, z: (0.05 + 0.1 * (y + REACH), _v('plain', 0.7 + 0.25 * z / HEIGHT)))
     for y0, y1, z0, z1 in ((-FOOT, FOOT, 0.0, PLINTH), (-BODY, BODY, PLINTH, HEIGHT - TOP), (-REACH, REACH, HEIGHT - TOP, HEIGHT)):
         corners = [_across(sample, y0, z0), _across(sample, y1, z0), _across(sample, y1, z1), _across(sample, y0, z1)]
-        made.quad(corners, [(0.05 + 0.1 * (y + REACH), _v('plain', 0.7 + 0.25 * z / HEIGHT)) for y, z in ((y0, z0), (y1, z0), (y1, z1), (y0, z1))], [normal] * 4)
+        made.quad(corners, [paint(y, z) for y, z in ((y0, z0), (y1, z0), (y1, z1), (y0, z1))], [normal] * 4)
 
 
 def _post(made, place, facing, side, v=None, closed=False):
@@ -178,6 +183,32 @@ def _made(piece):
             made.quad([(0.0, 0.0, HEIGHT), inner[0], inner[1], (0.0, 0.0, HEIGHT)], [flat((0.0, 0.0)), flat(inner[0]), flat(inner[1]), flat((0.0, 0.0))], [(0, 0, 1)] * 4)
         _cut(made, (0.0, 0.0, 0.0), -1)  # closed where it meets the run, as a run is: it stood open, a shell wherever no counter met it (review, 2026-12-08)
         return made
+    if piece == 'flap':
+        # The way behind the bar (user, 2026-12-08: "yes, build the flap section"): a module of counter with its middle
+        # taken out. A stub of the counter stands at either end, a post's width of it, cut flat toward the way through,
+        # and the top lies shut across the way between them (user, 2026-12-08: "i'd rather have the flap closed"; it
+        # was first drawn raised on one stub). Whoever walks through passes under the shut top: only the stubs block.
+        # Its underside is the top's own picture, read again: a sliver of the plain band drawn out over it a
+        # conversion would mend (`convert.relaid`). The underside comes first, so its texels glow by the top's place.
+        x0, x1 = STUB, MODULE - STUB; u0, u1 = x0 / MODULE, x1 / MODULE; across = lambda y: _v('top', (REACH - y) / (2 * REACH))
+        for z, facing in ((HEIGHT - TOP, -1), (HEIGHT, 1)):
+            made.quad([(x0, REACH, z), (x1, REACH, z), (x1, -REACH, z), (x0, -REACH, z)],
+                      [(u0, across(REACH)), (u1, across(REACH)), (u1, across(-REACH)), (u0, across(-REACH))], [(0, 0, facing)] * 4)
+        for y, facing in ((REACH, 1), (-REACH, -1)):  # its two long edges, the top's edge carried across
+            made.quad([(x0, y, HEIGHT - TOP), (x1, y, HEIGHT - TOP), (x1, y, HEIGHT), (x0, y, HEIGHT)],
+                      [(u0, _v('lip', 1.0)), (u1, _v('lip', 1.0)), (u1, _v('lip', 0.0)), (u0, _v('lip', 0.0))], [(0, facing, 0)] * 4)
+        for side, (start, stop) in enumerate(((0.0, STUB), (MODULE - STUB, MODULE))):
+            first, second = (start, 0.0, 0.0), (stop, 0.0, 0.0)
+            for y0, z0, y1, z1, band, across0, across1, facing in profile():
+                made.quad([_across(first, y0, z0), _across(second, y0, z0), _across(second, y1, z1), _across(first, y1, z1)],
+                          [(start / MODULE, _v(band, across0)), (stop / MODULE, _v(band, across0)), (stop / MODULE, _v(band, across1)), (start / MODULE, _v(band, across1))],
+                          [_facing(first, facing), _facing(second, facing), _facing(second, facing), _facing(first, facing)])
+            sample = (0.0, 0.0, 0.0) if side == 0 else (MODULE, 0.0, 0.0); sense = 1 if side == 0 else -1
+            step = lambda along, out, z, sample=sample, sense=sense: (sample[0] + sense * along, out, z)
+            look = lambda x, sense=sense: (0.0, 1.0, 0.0) if x == 0 else (x * sense, 0.0, 0.0)
+            _post(made, step, look, side, closed=True)
+            _cut(made, first, -1, shown=True); _cut(made, second, 1, shown=True)  # to the next piece and to the way through
+        return made
     modules = line(piece)
     for number, samples in enumerate(modules):  # each module's faces have the whole of the maps' width, so the maps start again at every panel
         for index, (first, second) in enumerate(zip(samples, samples[1:])):
@@ -203,6 +234,10 @@ def blocks(piece):
     piece as `mesh` gives it. None for a piece that is convex from above, which its footprint blocks; a corner's are a
     run of them along its curve, each as wide as its top, so the floor inside the curve is walked on: one block on a
     corner's footprint shut the bartender out of the crook of the bar (review, 2026-12-08; user: "fix this too")."""
+    if piece == 'flap':  # its two stubs: the way through between them is walked
+        middle = _middle(_made(piece).arrays()[0])[:2]
+        return [[[round(float(x - middle[0]), 4), round(float(y - middle[1]), 4)] for x, y in ((start, -REACH), (stop, -REACH), (stop, REACH), (start, REACH))]
+                for start, stop in ((0.0, STUB), (MODULE - STUB, MODULE))]
     if piece not in ('cornerOut', 'cornerIn'):
         return None
     middle = _middle(_made(piece).arrays()[0]); samples = [sample for module in line(piece) for sample in module]
@@ -210,6 +245,11 @@ def blocks(piece):
     samples = samples[:-1:BLOCK_STEPS] + samples[-1:]  # to the curve's end, whatever its faces number
     corner = lambda sample, y: [round(float(value), 4) for value in (np.array(_across(sample, y, 0.0)) - middle)[:2]]
     return [[corner(first, REACH), corner(second, REACH), corner(second, -REACH), corner(first, -REACH)] for first, second in zip(samples, samples[1:])]
+
+
+def height(piece):
+    """How high a piece stands, which a game set states as its `height`: the counter's or a back bar's."""
+    return SHELF_HEIGHT if piece in SHELF_PIECES else HEIGHT
 
 
 def _middle(vertices):
@@ -364,10 +404,10 @@ def lit(piece, style):
     vertices = mesh(piece)[0]; low, high = vertices.min(0), vertices.max(0); test = look['glow']
     span = lambda z0, z1: [[round(float(low[0]) - 0.01, 3), round(float(low[1]) - 0.01, 3), round(z0, 3)], [round(float(high[0]) + 0.01, 3), round(float(high[1]) + 0.01, 3), round(z1, 3)]]
     boxes = [{'part': 'light strip under the top', 'box': span(HEIGHT - TOP - STRIP - 0.005, HEIGHT - TOP + 0.005), **test}]
-    if look['panel'] == 'neon':
+    if look['panel'] == 'neon' and piece != 'flap':  # a flap's stubs are its posts, with no panel between them
         boxes.append({'part': 'lines of light in the panels', 'box': span(PLINTH + 0.02, HEIGHT - TOP - STRIP - 0.01), 'saturation': 0.5, 'value': 0.55})
     if look['top'] == 'gloss':
-        boxes.append({'part': "light in the top's edge", 'box': span(HEIGHT - TOP - 0.002, HEIGHT + 0.005), 'saturation': 0.5, 'value': 0.55})  # the whole of the edge's face: a box that cut it lit nothing on the back bar
+        boxes.append({'part': "light in the top's edge", 'box': span(HEIGHT - TOP - 0.002, float(high[2]) + 0.005), 'saturation': 0.5, 'value': 0.55})  # the whole of the edge's face: a box that cut it lit nothing on the back bar
     return boxes
 
 
@@ -578,7 +618,7 @@ def build(output, piece='straight2', style='club', seed=0):
             require(name in local.MAPS, 'An unknown map: ' + name)
             Image.fromarray((picture * 255).round().astype(np.uint8)).save(folder / f'texture_0_{name}.png')
         low, high = vertices.min(0), vertices.max(0)
-        record = {'schemaVersion': 1, 'kind': 'envkit-bar', 'piece': piece, 'style': style, 'seed': seed, 'height': SHELF_HEIGHT if shelf else HEIGHT, 'module': MODULE,
+        record = {'schemaVersion': 1, 'kind': 'envkit-bar', 'piece': piece, 'style': style, 'seed': seed, 'height': height(piece), 'module': MODULE,
                   'radius': RADIUS, 'depth': SHELF_DEPTH if shelf else 2 * REACH, 'box': [[round(float(v), 4) for v in low], [round(float(v), 4) for v in high]],
                   'joints': [] if shelf else [list(joint) for joint in joints(piece)], 'triangles': int(len(faces)), 'lit': shelf_lit(piece, style) if shelf else lit(piece, style), 'blocks': None if shelf else blocks(piece),
                   'files': {path.name: hashlib.sha256(path.read_bytes()).hexdigest() for path in sorted(folder.iterdir())}}

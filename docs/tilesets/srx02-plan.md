@@ -481,7 +481,8 @@ floorplans are done. 16 tiles numbered after the Security batch's, no earlier nu
 - **Signs hung high:** a neon sign over a walkable floor is no obstacle and hangs at or above head height (2.5 m); an
   obstacle cannot stand below the floor, and a piece above it must rest on something. Ceilings stop at 4 m, so a panel
   sign taller than the bar's wall was left out.
-- **On a counter:** a coffee maker and a register rest at the top of the counter they stand on (1.08 m for `mc_cntr`).
+- **On a counter:** a coffee maker and a register rest at the top of the counter they stand on (1.08 m for `mc_cntr`; 1.10 m for the built bar pieces
+  that took its place in C04, 2026-12-08).
 - **Fronts put right:** `jvb_couch04`, `jvb_chair08`, `sgp_spt02` and `dj_equipt` faced the wrong way in `fronts.json`
   (they were read from thumbnails, whose east and west views mislead).
 - **No gap a creature cannot pass:** the bar's walk stalled a Human and a Troll in the 4 cm between a chair and its
@@ -842,8 +843,10 @@ The Happenstance props (rows 22978-23010, PR 234) furnish the bar (C03), cafe (C
 - **Nightclub:** the DJ booth on the stage with a speaker each side, Chesterfield sofas, coffee tables and club chairs in
   the lounge, round stools at the bar, trideo screens over the back bars, cocktail tables for the old standing tables, a
   corner booth with a cafe table, an AR cabinet beside the arcade; kegs and crates in the store.
-- **Out:** `jvb_arcad03` (it shows the real "Activision PITFALL!" brand) in both rooms. The bars keep `bar_clutter`
-  until the back bar, bar corner and bar end (`ek_hs_backbar`, `barcnr`, `barend`) are published. The broad-leaf
+- **Out:** `jvb_arcad03` (it shows the real "Activision PITFALL!" brand) in both rooms. The bars kept `bar_clutter`
+  until the back bar, bar corner and bar end were published: the built bar pieces took its place on 2026-12-08
+  (`ek_bar_n_*` in C03, `ek_bar_c_*` in C06, and `ek_bar_l_*` for C04's `mc_cntr`), and the booths, tables and AR
+  cabinet became the ones built in code (`tools/envkit/fittings.py`). The broad-leaf
   planter is not used: its leaves start 17 cm up with no pot under them. The high-back stool's seat faces sideways (its
   front is east), so the round stool is used.
 - **Triangles:** each new prop is 2,500 triangles and baked whole took the bar to 75.5k. `budgets.json` beside the

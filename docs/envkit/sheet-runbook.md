@@ -237,6 +237,11 @@ bottles before a lit back; its bottles stand where its seed puts them.
 In the game set a built piece states `"square": false`: a conversion otherwise turns a model to its smallest box
 (a quarter round by 45 degrees) and its joints no longer lie where `bar.json` says. A piece with `lit` boxes says
 so in `measuredAt` too (`{"height": 1.1, "square": false}`): the boxes are of the piece as it was built.
+A `flap` is the way behind the bar: a module long and joined as a 1 m straight is, two posts' width of counter with
+the 0.84 m between them open under the top, which lies shut across it (user, 2026-12-08; first drawn raised). It states two
+`blocks`, its stubs. Its faces to the way through are painted from the whole of the bartender's band: a sliver of
+the plain band drawn out over them, the conversion mended with the flap's picture when it stood raised beside them (`convert.relaid` takes
+any sound surface within 12 cm of a face's plane).
 A corner states `blocks` too, the builder's own (`bar.blocks`): six convex polygons along its curve in place of the
 one block on its footprint, which shut the floor between the counter's inner edge and the chord across it, 0.2 m
 deep (review, 2026-12-08). Any placeable that bends round walked ground can state them; the conversion refuses
@@ -253,8 +258,46 @@ new boxes into the set, build and convert the pieces again and register them (`e
 game does not tile a texture), so a piece's faces are cut a module at a time. A texel glows by the one place it is
 read at: where faces at several places are painted from the same rows (a back bar's top, shelves and cornice), one
 `lit` box takes in all of them. The published set is `tools/envkit/sets/bar-game.json` (`ek_bar_<c|n|s|l>_<piece>`,
-rows 23020-23051); the Happenstance sheet's `bar-straight`, `bar-corner`, `bar-end` and `back-bar` views are covered
+rows 23020-23055); the Happenstance sheet's `bar-straight`, `bar-corner`, `bar-end` and `back-bar` views are covered
 by the `club` pieces and are not generated.
+
+### Fittings, built
+
+Plain furniture and fittings are built too (`tools/envkit/fittings.py`; user, 2026-12-08, shown each beside its
+generated one: all of them replace the generated ones): what is made of boxes, turned parts and a section drawn along
+a run comes out cleaner, lighter (58 to 776 triangles where the generated ones had 12,000 to 40,000) and to the size
+asked for, and pieces that join share a section and a picture.
+
+```
+envkit fittings --output <root>/fittings [--piece booth1|booth2|boothCorner|ventCeiling|ventWall|fan|cafeSquare|cafeRound|cocktail|meetingTable|boothTable|arcade] [--seed <n>]
+```
+
+Each piece becomes `<root>/fittings/<piece, lower case>-s<seed>` (`model.glb`, its maps and `fittings.json`, which
+gives its height, its `lit` boxes and its `blocks`). A booth's back is to -y and a wall grille looks to +y; a corner
+booth's legs lie along -y and -x and it states two `blocks`, its legs, so the floor in its crook is walked. In the
+game set each states `"square": false` and says so in `measuredAt`; the booth pieces state the 2 m bench as their
+`skin` and the ceiling grille the wall one. They are published under the Happenstance props' names in
+`tools/envkit/sets/happenstance-game.json` (`test_fittings.PUBLISHED`), which `test_fittings` holds to the builder's
+heights, boxes and blocks: after a change to `fittings.py` build and convert them again, register them (`envkit
+placeables`), and rebuild the srx02 rooms, which bake the booths and tables (`tilekit rooms --spec
+docs/tilesets/srx02/merge.json`, then `merge` and `compile`). A piece of another size than the one it replaces moves
+what stands with it in a room: seats, lamps over a table, the wall it backs on to. The fan does not turn. The
+Happenstance sheet's `booth`, `booth-corner`, `ceiling-vent`, `ceiling-fan`, `meeting-table`, `cafe-table-square`,
+`cafe-table-round`, `cocktail-table` and `ar-terminal` views are covered by these pieces and are not generated.
+`boothTable` is a 1.4 by 0.75 m top on two columns, for between two 2 m benches: a cafe table there was too small
+(user, 2026-12-08). A prop with a screen is listed under `glowing` in `docs/placeables/screen-motion.json` (user,
+2026-12-08: "Our displays should all be animated"), or under `pulsing` where its display is not blue or green, which
+`tilekit motion` tells by refusing it; `envkit placeables` writes its material anew, so run `tilekit
+motion` after registering one again (`test_motion` fails until then). A changed material also asks for `tilekit
+compile` again, which `test_compiled` says (CI of PR 246 failed on it, 2026-12-08). `arcade` is
+the AR gaming cabinet: its screen's letters are strokes (`AR_STROKES`) drawn as tubes of light, and its one `lit` box
+takes in the screen, the marquee and the trim on the side panels' front edges, by their colour.
+
+In a room (`docs/tilesets/srx02/rooms/`) a bar is laid piece by piece, joint to joint: a counter's front is +y
+(`fronts.json`: `n`), an end cap that `faces` as the counter does closes the end to the counter's left as its
+customers see it, and one that faces the other way the other end. A room of several tiles keeps its counters and back
+bars clear of the lines between its tiles (the nightclub's long bar is two for that) and out of a door's swing; the
+build refuses both.
 
 ## 3. The game set
 

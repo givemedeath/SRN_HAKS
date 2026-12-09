@@ -1656,7 +1656,8 @@ Fourteen more follow the same day (rows 22997-23010): wall speaker `ek_hs_speake
 `ek_hs_sconce`, cash register `ek_hs_register`, AR gaming cabinet `ek_hs_arterm`, booth bench and corner booth
 `ek_hs_booth` and `ek_hs_boothcnr`, DJ booth `ek_hs_djbooth`, meeting table `ek_hs_meeting`, ceiling fan
 `ek_hs_fan` and a broad-leaved planter `ek_hs_planterb`. Their origin is the same: redrawn locally from the sheet
-and generated locally. Eight whose small parts matter (booth, corner booth, ceiling fan, sconce, DJ booth, meeting
+and generated locally (the vent grille, AR cabinet, two booths, meeting table and fan, and the two cafe tables and the
+cocktail table of the first nineteen, were built in code instead on 2026-12-08: see "Envkit fittings (procedural)"). Eight whose small parts matter (booth, corner booth, ceiling fan, sconce, DJ booth, meeting
 table, cash register and planter) were remeshed on a finer grid (384) and reduced to 12,000-40,000 triangles, the
 planter to 49,000, where the reduction stopped; the others to 3,000. Colour maps are 1024, and 2048 for the two
 booths, the DJ booth and the meeting table. The booth was redrawn as a bench without its table, which every
@@ -1768,6 +1769,41 @@ changes. Each piece is a compiled model, a collision file, a material file and a
 offered through `srn_placeable`'s `placeablepalstd.itp`; the lit styles carry a glow map and no placeable light. A
 style's counters are one picture and its back bars another, so the maps (colour 1024) ship once for each, with the
 1 m straight and the 1 m back bar, and the other pieces' materials name them.
+
+A ninth counter piece, a lift-up flap, joined each style the same day (rows 23052-23055, `ek_bar_<c|n|s|l>_flap`,
+`[envkit]Bar Counter, <Style>, Lift-up Flap`; user, 2026-12-08: "yes, build the flap section"): a module of counter
+with the way through it open under its top, shut across it (user, 2026-12-08: "i'd rather have the flap closed"), built by the same code from the same pictures.
+
+## Envkit fittings (procedural) (`srn_envprop`, `srn_2da`, `srn_t_srx02`; 2026-12-08)
+
+Eight Happenstance props that were generated locally are built and painted in code instead, by
+`tools/envkit/fittings.py` (`envkit fittings`, seed 0; user, 2026-12-08: "procedurally generate all of these as well",
+then, of which should replace the generated ones in the pack, "All of them"): booth bench `ek_hs_booth` (2 m) and
+booth corner `ek_hs_boothcnr`, vent grille `ek_hs_vent` (on a wall), ceiling fan `ek_hs_fan`, meeting table
+`ek_hs_meeting`, square and round cafe tables `ek_hs_cafesq` and `ek_hs_caferd` and cocktail table `ek_hs_cocktail`.
+Each keeps its name, row, label and blueprint, so what is placed in a module stays; its model, collision file and maps
+are new, and its size is the builder's (the meeting table is 2.4 by 1.1 m without chairs, the cocktail table 0.72 m
+across). Two pieces are new, rows 23056-23057: a 1 m bench `ek_hs_booth1` and the grille on a ceiling `ek_hs_ventc`.
+They are original work: no generated model, reference picture or third-party texture goes into them. The booth
+pieces share one picture set, shipped with `ek_hs_booth`, and the two grilles another, shipped with `ek_hs_vent`. The
+srx02 rooms that bake the booths and tables (C03 Bar, C04 Cafe, C06 Nightclub) were laid out again to the new sizes
+and rebuilt.
+
+The AR gaming cabinet `ek_hs_arterm` followed the same day, in the same way (user, 2026-12-08: "looks like the AR
+game station needs a rework too"): an upright cabinet 0.72 by 0.75 by 1.75 m with a screen lettered AR, a lit marquee
+and edge trim, under its own name and row. The three rooms' counters are the built bar pieces now (user, 2026-12-08:
+"get the new bars setup with the bar parts"): the neon style in the bar (C03), the lounge style as the cafe's counter
+(C04) and the club style in the nightclub (C06), each with its back bar where it had one, in place of `bar_clutter`
+and `mc_cntr`; the screens that hung where a back bar now stands moved along their walls. A booth table
+`ek_hs_boothtbl` (row 23058, 1.4 by 0.75 m) stands between the bar's benches in place of the square cafe table (user,
+2026-12-08: "the booth tables are too small"), and the nightclub's pool table moved off its wall to open floor.
+
+The screens of these rooms move (user, 2026-12-08: "Our displays should all be animated"): the trideo screen, AR
+cabinet and cash register take the moving-light shader (`docs/placeables/screen-motion.json`, `glowing`), the DJ
+booth, whose waveform and strips are pink, the same shader moving all of its light (`pulsing`),
+and the wall television `udp2_p_tv`, drawn switched off until now, shows the `skyline-a` broadcast of
+`docs/placeables/screen-pictures.json` (drawn by the local Qwen model on 2026-11-25) and left `srn_plc_pbr`, whose
+material would have stood before the moving one.
 
 ## Envkit props moved to their own pack (`srn_envprop`, `srn_placeable`; 2026-11-24)
 

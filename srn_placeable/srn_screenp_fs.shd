@@ -3,7 +3,9 @@
 // srn_screenp_fs.shd -- fslit_sm_nm with moving screens: where the
 // illumination map is blue or green, not amber, white or red, which are lamps.
 //
-// ScreenHow0  y how fast, z where in its run it starts (seconds).
+// ScreenHow0  x 1 the blue and green light moves, 2 all of the light does (a
+//             prop whose light is a display of another colour), y how fast,
+//             z where in its run it starts (seconds).
 //
 //=============================================================================
 
@@ -32,7 +34,8 @@ void main ()
     ApplyStandardShader();
     gl_FragColor = FragmentColor;
     vec3 glow = texture2D(texUnit5, vTexCoords).rgb;
-    float lit = smoothstep(0.04, 0.14, max(glow.g, glow.b) - glow.r);
+    float hue = ScreenHow0.x > 1.5 ? max(glow.r, max(glow.g, glow.b)) : max(glow.g, glow.b) - glow.r;
+    float lit = smoothstep(0.04, 0.14, hue);
     if (lit > 0.0)
     {
         float t = SrnSeconds() * ScreenHow0.y + ScreenHow0.z;

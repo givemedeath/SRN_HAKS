@@ -545,6 +545,7 @@
       "tools/envkit/built.py",
       "tools/envkit/checks.py",
       "tools/envkit/convert.py",
+      "tools/envkit/fittings.py",
       "tools/envkit/local.py",
       "tools/envkit/measure.py",
       "tools/envkit/meshy.py",
@@ -605,6 +606,11 @@
       "tools/envkit/glow.py",
       "tools/envkit/placeables.py",
       "tools/tilekit/__init__.py"
+    ],
+    "tools/envkit/fittings.py": [
+      "tools/envkit/bar.py",
+      "tools/envkit/local.py",
+      "tools/envkit/track.py"
     ],
     "tools/envkit/glow.py": [
       "tools/envkit/cache.py"
@@ -696,6 +702,11 @@
       "tools/envkit/convert.py",
       "tools/envkit/glow.py",
       "tools/envkit/prop_fixture.py"
+    ],
+    "tools/envkit/test_fittings.py": [
+      "tools/envkit/convert.py",
+      "tools/envkit/fittings.py",
+      "tools/envkit/sets/happenstance-game.json"
     ],
     "tools/envkit/test_glow.py": [
       "tools/envkit/convert.py",
@@ -7245,6 +7256,7 @@
       "srn_t_udp2"
     ],
     "tools/tilekit/test_motion.py": [
+      "srn_envprop",
       "srn_placeable"
     ],
     "tools/tilekit/test_names.py": [
@@ -7357,6 +7369,7 @@
     "tools/envkit/test_catalog.py",
     "tools/envkit/test_checks.py",
     "tools/envkit/test_convert.py",
+    "tools/envkit/test_fittings.py",
     "tools/envkit/test_glow.py",
     "tools/envkit/test_library.py",
     "tools/envkit/test_local.py",

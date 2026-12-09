@@ -1102,17 +1102,6 @@
       "roughness": 0.4,
       "metal": 0.45
     },
-    "udp2_p_tv": {
-      "route": "upscale",
-      "size": [
-        1024,
-        1024
-      ],
-      "delight": 0.6,
-      "over": true,
-      "roughness": 0.28,
-      "metal": 0.35
-    },
     "upd1-msc-vend1": {
       "route": "upscale",
       "size": [

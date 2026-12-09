@@ -206,7 +206,7 @@ A confirmed mistake gets an automatic guard (user rule), recorded here.
 ## Phase 4 results — placeables (user-approved 2026-11-30)
 
 - **Scope (`srn_plc_pbr` companion pack + `srn_placeable` cleanup)**: Generated PBR materials (`upscale`) in `srn_plc_pbr/` for **3,475** placeable textures (bringing `srn_plc_pbr/` to **3,492** total materials including Phase 1's pilot props), tracked with `sources/srn_plc_pbr/bases.json`:
-  - **4A — Lit, Screens & Consoles** (`docs/pbr/phase4a-lit-materials.json`): 102 textures (41 with tuned glow masks); day/night client review (`output/pbr/phase4/review-4a`, 10 shots) approved by user.
+  - **4A — Lit, Screens & Consoles** (`docs/pbr/phase4a-lit-materials.json`): 101 textures (41 with tuned glow masks); day/night client review (`output/pbr/phase4/review-4a`, 10 shots) approved by user.
   - **4B+4C — Glass, Tubes, Windows, Wet & Plumbing** (`docs/pbr/phase4bc-glass-wet-materials.json`): 146 textures (2 missing-UV skips).
   - **4D — Metal, Machines & Vehicles** (`docs/pbr/phase4d-metal-materials.json`): 283 textures (5 missing-UV skips).
   - **4E — `srx02` Prefab Room Props** (`docs/pbr/phase4e-srx02-props-materials.json`): 302 textures (3 missing-UV skips); combined 4B–4E day/night client review (`output/pbr/phase4/review-4be`, 10 shots) approved by user.
@@ -262,7 +262,9 @@ This follow-up builds the real surfaces among them and records the rest.
   - Water: `lpx_tds01water01`, `pkt_sfwater`, `tcn01_water01`, `tfb01_water02`, `tze01_water01`.
   - Screens, signs and lights, which glow or move by their own rules: `display`, `fxpa_screen`, `jz_lighti01`,
     `jz_lighti02`, `jz_txtscreen01`, `movies`, `neon`, `pkt_swscrn01`-`03`, `serverlight`, `cclight`,
-    `sgp_an*01` (seven animated sprite sheets), `srx02_scrnews`, `walk`, `impmodulesid5`, `pub` (a lit poster), `powerc3` (an additive 2x2 cycling sheet; its follow-up material was
+    `sgp_an*01` (seven animated sprite sheets), `srx02_scrnews`, `udp2_p_tv` (a wall screen: it had a material
+    while it was drawn switched off, and left the pack when it was given a broadcast, 2026-12-08), `walk`,
+    `impmodulesid5`, `pub` (a lit poster), `powerc3` (an additive 2x2 cycling sheet; its follow-up material was
     removed in the review of PR 220).
   - Decals: `az-msc-drtdr`, `dirtmap_003`.
   - Envkit's own pictures, under envkit's rules: `ek_sb_power_w`, `pc2`.
