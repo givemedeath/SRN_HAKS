@@ -180,6 +180,11 @@
       "CompileModels": false
     },
     {
+      "Name": "srn_vendor",
+      "Path": "./srn_vendor/",
+      "CompileModels": false
+    },
+    {
       "Name": "srn_head",
       "Path": "./srn_head/",
       "CompileModels": false

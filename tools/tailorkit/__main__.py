@@ -1,0 +1,89 @@
+"""Command line for the tailor kit: build a procedural outfit on one body (`tailor.run`), and write the ledger of an
+outfit's builds that armorkit's `publish --record` pins (`tailor.ledger`) and the registry its `publish REGISTRY` takes
+(`register.registered`)."""
+import argparse
+import json
+import sys
+from pathlib import Path
+
+if __package__ in (None, ''):
+    sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+    __package__ = 'tools.tailorkit'
+
+from tools.armorkit.__main__ import layout_library
+
+
+def command_build(args):
+    from . import tailor
+    record = tailor.run(args.output, args.body_pack, args.body_textures, args.number, layout_library(args.xatlas), body=args.body,
+                        game=args.nwn_root, packs=args.pack, resources=args.resources, wear=args.wear, model=args.model, blender=args.blender)
+    print(json.dumps({'body': record.get('body', args.body), 'models': record.get('models'), 'gates': {key: record['gates'][key] for key in ('passed', 'failures', 'triangles')},
+                      'compiled': record.get('compiled')}))
+    if not record['gates']['passed']:
+        raise SystemExit(1)
+
+
+def command_jacket(args):
+    from . import jacket
+    record = jacket.write(layout_library(args.xatlas), args.output, args.body_pack, args.body, args.number, args.donor,
+                          outfit=None if args.over is None else (args.over, args.over_number), wear=args.wear, open_front=args.open)
+    print(json.dumps({'body': args.body, 'models': record['models'], 'triangles': record['triangles'], 'gates': record['gates']}))
+    if not record['gates']['passed']:
+        raise SystemExit(1)
+
+
+def command_ledger(args):
+    from . import tailor
+    document = tailor.ledger(args.ledger, args.bake, model=args.model)
+    print(json.dumps({'ledger': str(args.ledger), 'builds': len(document['builds'])}))
+
+
+def command_registry(args):
+    from . import register
+    document, added = register.registered(args.model, args.output, current=args.current)
+    print(json.dumps({'registry': str(args.output), 'parts': len(document['parts']), 'added': [f'{slot} {number}' for slot, number in added]}))
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(prog='python -m tools.tailorkit', description=__doc__)
+    commands = parser.add_subparsers(dest='command', required=True)
+    p = commands.add_parser('build', help="build a procedural outfit on one body, write and gate its parts (the street vendor's)")
+    p.add_argument('output', help='a folder for the outfit: its ASCII and compiled parts, textures and bake.json')
+    p.add_argument('--number', type=int, required=True, help="the outfit's part number (its dirty-apron variant takes the next)")
+    p.add_argument('--body', default='pmh0'); p.add_argument('--body-pack', required=True, help="folder holding the bodies' models")
+    p.add_argument('--body-textures', required=True, help="folder of the bodies' material files and maps")
+    p.add_argument('--xatlas', required=True, help='folder holding the layout library (from the local runtime binding)')
+    p.add_argument('--model', default='street-vendor'); p.add_argument('--wear', type=float, default=0.5)
+    p.add_argument('--nwn-root', help='game install folder: the parts are compiled with its compiler')
+    p.add_argument('--pack', action='append', default=[], help="built pack folder the compiler reads and the skins' names are checked against (srn_parts, srn_robe, srn_vendor)")
+    p.add_argument('--resources', action='append', default=[], help='folder the compiler looks animations up in')
+    p.add_argument('--blender', help="an installed Blender's path (from the local runtime binding): drape the shirt, sleeves, trousers and apron as cloth")
+    p.set_defaults(handler=command_build)
+    p = commands.add_parser('jacket', help="build the street vendor's puffer jacket on the robe slot on one body, from SWLOR's robe 221")
+    p.add_argument('output', help='a folder for the jacket: its ASCII model, textures, robe.json and bake.json')
+    p.add_argument('--number', type=int, required=True, help="the jacket's robe number")
+    p.add_argument('--body', default='pmh0'); p.add_argument('--body-pack', required=True, help="folder holding the bodies' models")
+    p.add_argument('--xatlas', required=True, help='folder holding the layout library (from the local runtime binding)')
+    p.add_argument('--donor', required=True, help="SWLOR's pmh0_robe221.mdl (sw_pt_robe), the ASCII coat it is shaped from")
+    p.add_argument('--over', help="folder of the outfit's compiled parts it is fitted over (the vendor build's resources)")
+    p.add_argument('--over-number', type=int, default=4020, help='their part number')
+    p.add_argument('--wear', type=float, default=0.5)
+    p.add_argument('--open', action='store_true', help='worn open: its front cut away and lined (robe 4021), the shirt showing')
+    p.set_defaults(handler=command_jacket)
+    p = commands.add_parser('ledger', help="write the record of an outfit's builds for armorkit's publish --record")
+    p.add_argument('ledger', help='the file to write')
+    p.add_argument('--bake', action='append', required=True, help="a build's folder or its variant's (OUTPUT/<number>); repeat for each")
+    p.add_argument('--model', default='street-vendor')
+    p.set_defaults(handler=command_ledger)
+    p = commands.add_parser('registry', help="write the registry with an outfit's parts (outfits/<model>.parts.json) for armorkit's publish")
+    p.add_argument('output', help="the registry file to write; not the repository's own, which publish writes")
+    p.add_argument('--model', default='street-vendor')
+    p.add_argument('--current', default=str(Path(__file__).resolve().parents[2] / 'docs' / 'armorkit' / 'parts-registry.json'),
+                   help="the registry as published (default: the repository's)")
+    p.set_defaults(handler=command_registry)
+    args = parser.parse_args(argv)
+    args.handler(args)
+
+
+if __name__ == '__main__':
+    main()

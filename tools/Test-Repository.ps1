@@ -426,14 +426,21 @@ catch { Add-ValidationError "Additions catalog validation failed: $($_.Exception
 
 # Armor parts (tools/armorkit/publish.py): once the part registry is published, srn_parts and srn_robe hold every model and
 # inventory icon it implies and no other model, hold exactly the files the handoff records, each in its own pack (a robe's
-# files in srn_robe, user 2026-12-04: publish.py pack_of), every part has its
+# files in srn_robe, user 2026-12-04; an outfit with a pack of its own in that, user 2026-12-08: publish.py pack_of
+# and OUTFIT_PACKS), every part has its
 # live row in its parts table, the table's rows count from 0 without a gap, and the packs are registered. The names are derived as tools/armorkit/registry.py does.
 $partsRegistryPath = Join-Path $repoRoot 'docs/armorkit/parts-registry.json'
 $partsPackPath = Join-Path $repoRoot 'srn_parts'
 $robePackPath = Join-Path $repoRoot 'srn_robe'
-function Get-ArmorPackPath([string]$Name) { if ($Name -cmatch '(^|_)robe\d') { $robePackPath } else { $partsPackPath } }
-function Get-ArmorPackName([string]$Name) { Split-Path -Leaf (Get-ArmorPackPath $Name) }
-if ((Test-Path -LiteralPath $partsRegistryPath -PathType Leaf) -or (Test-Path -LiteralPath $partsPackPath -PathType Container) -or (Test-Path -LiteralPath $robePackPath -PathType Container)) {
+$outfitPacks = @{ 4020 = 'srn_vendor'; 4021 = 'srn_vendor'; 4022 = 'srn_vendor'; 4023 = 'srn_vendor' }  # publish.py OUTFIT_PACKS
+$armorPackPaths = @($partsPackPath, $robePackPath) + @($outfitPacks.Values | Sort-Object -Unique | ForEach-Object { Join-Path $repoRoot $_ })
+function Get-ArmorPackName([string]$Name) {
+    if ($Name -cmatch '(^|_)robe\d') { return 'srn_robe' }
+    if ($Name -cmatch '[a-z](\d{3,4})(?=[a-z_.])' -and $outfitPacks.ContainsKey([int]$Matches[1])) { return $outfitPacks[[int]$Matches[1]] }
+    'srn_parts'
+}
+function Get-ArmorPackPath([string]$Name) { Join-Path $repoRoot (Get-ArmorPackName $Name) }
+if ((Test-Path -LiteralPath $partsRegistryPath -PathType Leaf) -or (Test-Path -LiteralPath $partsPackPath -PathType Container) -or (Test-Path -LiteralPath $robePackPath -PathType Container) -or @($armorPackPaths | Where-Object { Test-Path -LiteralPath $_ -PathType Container }).Count) {
     try {
         if (-not (Test-Path -LiteralPath $partsRegistryPath -PathType Leaf)) { throw 'srn_parts or srn_robe exists without docs/armorkit/parts-registry.json' }
         $partsRegistry = Get-Content -LiteralPath $partsRegistryPath -Raw | ConvertFrom-Json
@@ -448,6 +455,8 @@ if ((Test-Path -LiteralPath $partsRegistryPath -PathType Leaf) -or (Test-Path -L
             $partsHashes = [System.Collections.Generic.Dictionary[string, string]]::new([System.StringComparer]::Ordinal)
             $partsResources = @(foreach ($outfit in @($partsHandoff.outfits)) { @($outfit.resources) })
             if ($partsHandoff.PSObject.Properties['iconFiles']) { $partsResources += @($partsHandoff.iconFiles) }
+            # An outfit's toolset blueprints (publish --look), in the pack pack_of names (an outfit's own pack by number).
+            if ($partsHandoff.PSObject.Properties['blueprints']) { $partsResources += @($partsHandoff.blueprints) }
             foreach ($resource in $partsResources) {
                 [void]$partsRecorded.Add([string]$resource.name)
                 $partsHashes[[string]$resource.name] = [string]$resource.sha256
@@ -472,7 +481,7 @@ if ((Test-Path -LiteralPath $partsRegistryPath -PathType Leaf) -or (Test-Path -L
             foreach ($name in $partsCopies.Keys) {
                 if (-not $partsRecorded.Contains($name)) { Add-ValidationError "The copies list of srn_parts names $name, which is not a file the parts handoff records as published." }
             }
-            foreach ($packPath in @($partsPackPath, $robePackPath)) {
+            foreach ($packPath in $armorPackPaths) {
                 if (-not (Test-Path -LiteralPath $packPath -PathType Container)) { continue }
                 $packName = Split-Path -Leaf $packPath
                 foreach ($file in @(Get-ChildItem -LiteralPath $packPath -File)) {
@@ -480,9 +489,12 @@ if ((Test-Path -LiteralPath $partsRegistryPath -PathType Leaf) -or (Test-Path -L
                     elseif ((Get-ArmorPackName $file.Name) -cne $packName) { Add-ValidationError "$packName/$($file.Name) belongs in $(Get-ArmorPackName $file.Name)." }
                 }
             }
-            if (@($partsCopies.Keys) + @($partsCopies.Values) | Where-Object { (Get-ArmorPackName ([string]$_)) -cne 'srn_parts' }) { Add-ValidationError 'The copies list of srn_parts names a robe file: robes are packed in srn_robe, which has no copies list.' }
+            if (@($partsCopies.Keys) + @($partsCopies.Values) | Where-Object { (Get-ArmorPackName ([string]$_)) -cne 'srn_parts' }) { Add-ValidationError 'The copies list of srn_parts names a file of another pack: srn_robe and the outfits'' own packs have no copies list.' }
         }
         if (-not $packByName.ContainsKey('srn_parts')) { Add-ValidationError 'The part registry is published and hakbuilder.json does not register srn_parts.' }
+        foreach ($outfitPack in @($outfitPacks.Values | Sort-Object -Unique)) {
+            if ((Test-Path -LiteralPath (Join-Path $repoRoot $outfitPack) -PathType Container) -and -not $packByName.ContainsKey($outfitPack)) { Add-ValidationError "$outfitPack holds published parts and hakbuilder.json does not register it." }
+        }
         if (@($partsRegistry.parts | Where-Object { $_.slot -ceq 'robe' }).Count -and -not $packByName.ContainsKey('srn_robe')) { Add-ValidationError 'The part registry publishes a robe and hakbuilder.json does not register srn_robe.' }
         $partTokens = @{ neck = @('neck'); chest = @('chest'); belt = @('belt'); pelvis = @('pelvis'); robe = @('robe'); shoulder = @('shol', 'shor')
             bicep = @('bicepl', 'bicepr'); forearm = @('forel', 'forer'); hand = @('handl', 'handr'); thigh = @('legl', 'legr'); shin = @('shinl', 'shinr'); foot = @('footl', 'footr') }
@@ -501,7 +513,8 @@ if ((Test-Path -LiteralPath $partsRegistryPath -PathType Leaf) -or (Test-Path -L
                 foreach ($body in @($part.bodies)) {
                     $model = '{0}_{1}{2:000}' -f $body, $token, $number
                     [void]$partModels.Add($model)
-                    if (-not (Test-Path -LiteralPath (Join-Path (Get-ArmorPackPath $model) "$model.mdl") -PathType Leaf)) { Add-ValidationError "$(Get-ArmorPackName $model) has no $model.mdl for $slot $number of the part registry." }
+                    # By the file's name, as publish.py pack_of reads it: the outfit number is followed by its extension.
+                    if (-not (Test-Path -LiteralPath (Join-Path (Get-ArmorPackPath "$model.mdl") "$model.mdl") -PathType Leaf)) { Add-ValidationError "$(Get-ArmorPackName "$model.mdl") has no $model.mdl for $slot $number of the part registry." }
                 }
                 if ($partIconSlots -ccontains $slot) {
                     foreach ($gender in 'm', 'f') {
@@ -528,7 +541,7 @@ if ((Test-Path -LiteralPath $partsRegistryPath -PathType Leaf) -or (Test-Path -L
             $rows = $partTables[$table]
             if ($number -ge $rows.Count -or $rows[$number][1] -ceq '****') { Add-ValidationError "srn_2da/$table.2da has no live row $number for the part registry." }
         }
-        foreach ($packPath in @($partsPackPath, $robePackPath)) {
+        foreach ($packPath in $armorPackPaths) {
             if (-not (Test-Path -LiteralPath $packPath -PathType Container)) { continue }
             foreach ($file in @(Get-ChildItem -LiteralPath $packPath -File -Filter '*.mdl')) {
                 if (-not $partModels.Contains($file.BaseName)) { Add-ValidationError "$(Split-Path -Leaf $packPath)/$($file.Name) is no model of the part registry." }
