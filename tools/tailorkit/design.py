@@ -30,6 +30,7 @@ DEFAULTS = {
         'work shirt': {
             'sleeve': {'to': 0.45, 'end': 'cuff'},  # of the upper arm from the shoulder joint to the elbow; its end a cuff turned up or `rolled`
             'collar': True, 'placket': True, 'pocket': 'left', 'hood': False,
+            'neck': 'buttoned',  # or `open`: unbuttoned at the top, the collar laid open and the chest bare in a V with a chain on it
             'stripe': {'below_neck': 0.215, 'width': 0.026, 'sleeve_from': 0.035},  # metres, or None
             'patch': 'right',  # a patch on that sleeve's outside, in the stripe's channel, or None
         },
@@ -66,7 +67,7 @@ DEFAULTS = {
 }
 # The settings that take one of a few values (a list setting: any of them, each once); the rest are numbers or flags.
 CHOICES = {
-    ('shirt', 'sleeve.end'): ('cuff', 'rolled'), ('shirt', 'pocket'): ('left', 'right', None), ('shirt', 'patch'): ('left', 'right', None),
+    ('shirt', 'sleeve.end'): ('cuff', 'rolled'), ('shirt', 'neck'): ('buttoned', 'open'), ('shirt', 'pocket'): ('left', 'right', None), ('shirt', 'patch'): ('left', 'right', None),
     ('apron', 'material'): ('canvas', 'leather'), ('apron', 'straps'): ('neck', 'crossback'), ('apron', 'pockets'): ('chest', 'hip'),
     ('belt', 'pieces'): ('reader', 'holder', 'bottles', 'towel', 'opener'),
 }

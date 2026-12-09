@@ -24,6 +24,7 @@
    "kind": "work shirt",
    "sleeve": {"to": 0.92, "end": "rolled"},
    "collar": true,
+   "neck": "open",
    "placket": true,
    "pocket": null,
    "hood": false,
