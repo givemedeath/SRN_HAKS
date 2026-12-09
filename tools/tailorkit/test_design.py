@@ -1,0 +1,79 @@
+"""An outfit's design document (`design`): read, checked and filled with its kinds' defaults."""
+import copy
+import json
+import tempfile
+import unittest
+from pathlib import Path
+
+from tools.tailorkit import design
+
+
+def vendor():
+    return json.loads((design.DESIGNS / 'street-vendor.json').read_text(encoding='utf-8'))
+
+
+class DesignTest(unittest.TestCase):
+    def test_the_street_vendors_design_is_its_kinds_defaults(self):
+        # the defaults are the street vendor as it was built before designs: its design repeats them
+        loaded = design.load('street-vendor')
+        for name, garment in loaded['garments'].items():
+            if garment is None or name == 'robe':
+                continue
+            self.assertEqual({key: value for key, value in garment.items() if key != 'kind'}, design.DEFAULTS[name][garment['kind']], name)
+        self.assertEqual([(v['name'], v['number'], v['belt'], v['coated'], v['dirt']) for v in loaded['variants']],
+                         [('dirty apron', 4021, True, False, 1.0), ('apron', 4022, False, False, 0.45), ('splash apron', 4023, False, True, 0.0)])
+
+    def test_what_a_garment_leaves_out_takes_its_kinds_default(self):
+        document = vendor()
+        document['garments']['shirt'] = {'kind': 'work shirt', 'sleeve': {'to': 0.9}, 'stripe': None}
+        shirt = design.validate(document)['garments']['shirt']
+        self.assertEqual(shirt['sleeve'], {'to': 0.9, 'end': 'cuff'})
+        self.assertIsNone(shirt['stripe'])
+        self.assertEqual(shirt['pocket'], 'left')
+
+    def test_an_unknown_kind_setting_or_garment_is_refused(self):
+        for change in (lambda d: d['garments'].update(shirt={'kind': 'tunic'}),
+                       lambda d: d['garments']['shirt'].update(cufflinks=True),
+                       lambda d: d['garments']['shirt']['sleeve'].update(roll=2),
+                       lambda d: d['garments']['shirt']['sleeve'].update(end='frayed'),
+                       lambda d: d['garments']['apron'].update(pockets=['hip', 'hip']),
+                       lambda d: d['garments']['belt'].update(pieces=['sword']),
+                       lambda d: d['garments'].update(cape={'kind': 'cape'}),
+                       lambda d: d['garments'].pop('trousers'),
+                       lambda d: d['garments'].update(trousers=None),
+                       lambda d: d['variants'].append({'name': 'twin', 'number': 4021}),
+                       lambda d: d.update(number=12)):
+            document = vendor()
+            change(document)
+            with self.assertRaises(ValueError):
+                design.validate(document)
+
+    def test_an_armband_takes_its_own_defaults(self):
+        document = vendor()
+        document['garments']['shirt']['armband'] = {'side': 'right'}
+        self.assertEqual(design.validate(document)['garments']['shirt']['armband'], {**design.ARMBAND, 'side': 'right'})
+
+    def test_the_bartenders_design_is_read(self):
+        loaded = design.load('bartender')
+        self.assertEqual((loaded['number'], loaded['garments']['apron']['straps'], loaded['garments']['forearms']['kind']), (4010, 'crossback', 'bare'))
+
+    def test_an_outfit_may_go_without_an_apron_belt_cap_or_robe(self):
+        document = vendor()
+        document['garments'].update(apron=None, belt=None, neck=None, robe=[])
+        document['variants'] = []
+        loaded = design.validate(document)
+        self.assertIsNone(loaded['garments']['apron'])
+        self.assertEqual(loaded['garments']['robe'], [])
+
+    def test_a_design_is_read_by_its_path_or_its_models_name(self):
+        with tempfile.TemporaryDirectory() as work:
+            path = Path(work) / 'other.json'
+            document = copy.deepcopy(vendor())
+            document['model'] = 'other'
+            path.write_text(json.dumps(document), encoding='utf-8')
+            self.assertEqual(design.load(path)['model'], 'other')
+        self.assertEqual(design.load('street-vendor')['model'], 'street-vendor')
+
+
+if __name__ == '__main__':
+    unittest.main()

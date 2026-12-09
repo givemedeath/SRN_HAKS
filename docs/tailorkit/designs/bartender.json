@@ -1,0 +1,44 @@
+{
+ "schemaVersion": 1,
+ "kind": "srn-tailorkit-design",
+ "model": "bartender",
+ "number": 4010,
+ "sheet": {
+  "name": "FRFZ service outfits concept sheet",
+  "panel": "02 Bartender (Dive Bar)",
+  "file": "SRN_Concept_Art/Metahumans/Clothing/10_outfits_service_01.png",
+  "note": "Read by Claude on 2026-12-09; set bar-service 4010 of docs/armorkit/starter-outfits.md. Draft: waiting for the user's approval."
+ },
+ "look": "docs/armorkit/looks/bartender.json",
+ "wear": 0.5,
+ "notes": [
+  "Shirt: black, long sleeves rolled up to just below the elbows, collar open at the throat, a buttoned front; no pocket, stripe or patch. A red sleeve garter tied in a bow round the wearer's left upper arm.",
+  "Forearms and hands bare.",
+  "Apron: dark brown leather bib apron to the knees, its straps over each shoulder with buckles, two patch pockets on the chest (pens in the right), two on the hips; rivets; worn, scuffed and spotted. No stripe or badge; its ties hidden under the belt.",
+  "Belt: a brown leather belt with a square buckle over the apron at the waist; a steel bottle opener hanging from a ring at the wearer's right hip and a cream bar towel with red stripes tucked in at the left.",
+  "Trousers: dark charcoal work trousers. Boots: black leather work boots, laced.",
+  "No cap; no jacket. The pendant on a chain at the throat is left out (a neck-slot piece of its own if wanted)."
+ ],
+ "garments": {
+  "shirt": {
+   "kind": "work shirt",
+   "sleeve": {"to": 1.0, "end": "rolled"},
+   "collar": true,
+   "placket": true,
+   "pocket": null,
+   "hood": false,
+   "stripe": null,
+   "patch": null,
+   "armband": {"side": "left", "at": 0.3, "width": 0.045, "bow": true}
+  },
+  "forearms": {"kind": "bare"},
+  "hands": {"kind": "bare"},
+  "trousers": {"kind": "work trousers"},
+  "feet": {"kind": "work boots"},
+  "apron": {"kind": "bib apron", "material": "leather", "straps": "crossback", "pockets": ["chest", "hip"], "stripe": false, "badge": false, "bow": false, "dirt": 0.6},
+  "belt": {"kind": "leather belt", "pieces": ["opener", "towel"]},
+  "neck": null,
+  "robe": []
+ },
+ "variants": []
+}
