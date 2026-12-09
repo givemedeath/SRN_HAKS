@@ -288,7 +288,8 @@ Happenstance sheet's `booth`, `booth-corner`, `ceiling-vent`, `ceiling-fan`, `me
 (user, 2026-12-08). A prop with a screen is listed under `glowing` in `docs/placeables/screen-motion.json` (user,
 2026-12-08: "Our displays should all be animated"), or under `pulsing` where its display is not blue or green, which
 `tilekit motion` tells by refusing it; `envkit placeables` writes its material anew, so run `tilekit
-motion` after registering one again (`test_motion` fails until then). `arcade` is
+motion` after registering one again (`test_motion` fails until then). A changed material also asks for `tilekit
+compile` again, which `test_compiled` says (CI of PR 246 failed on it, 2026-12-08). `arcade` is
 the AR gaming cabinet: its screen's letters are strokes (`AR_STROKES`) drawn as tubes of light, and its one `lit` box
 takes in the screen, the marquee and the trim on the side panels' front edges, by their colour.
 
