@@ -55,6 +55,35 @@ class JacketTest(unittest.TestCase):
         self.assertEqual((on[pairs].all(axis=1) & (counts == 2)).sum(), 24)  # the level runs along edges
         self.assertFalse(((data[out, 3] - 0.1).min(axis=1) < -1e-9).__and__((data[out, 3] - 0.1).max(axis=1) > 1e-9).any())
 
+    def test_the_trunks_sides_are_drawn_in_below_the_armpits_and_front_and_back_left(self):
+        frame = lambda x, z: np.array([[1, 0, 0, x], [0, 1, 0, 0], [0, 0, 1, z], [0, 0, 0, 1]], float)
+        frames = {'torso_g': frame(0.0, 0.3), 'lbicep_g': frame(-0.2, 0.75), 'rbicep_g': frame(0.2, 0.75)}
+        vertices, faces = tube(rings=13, around=24, radius=0.4, height=0.6)
+        chest = tube(rings=13, around=48, radius=0.15, height=0.6)
+        out = jacket.sides_in(vertices, faces, frames, {'chest': chest}, np.zeros(len(vertices)), room=(0.03, 0.08, 0.6))
+        radius = np.hypot(out[:, 0], out[:, 1])
+        angle = np.arctan2(vertices[:, 1], vertices[:, 0])
+        side = (np.abs(np.cos(angle)) > 0.99) & (vertices[:, 2] < 0.55) & (vertices[:, 2] > 0.0)
+        np.testing.assert_allclose(radius[side], 0.18, atol=0.02)  # out to the shirt and the room, no farther
+        front = np.abs(np.cos(angle)) < 0.5
+        np.testing.assert_allclose(out[front], vertices[front])  # front and back hang as they were
+
+    def test_a_point_weighted_to_an_arm_far_off_it_takes_the_trunks_weights(self):
+        frame = lambda x, z: np.array([[1, 0, 0, x], [0, 1, 0, 0], [0, 0, 1, z], [0, 0, 0, 1]], float)
+        frames = {'lbicep_g': frame(-0.2, 1.0), 'lforearm_g': frame(-0.2, 0.7), 'lhand_g': frame(-0.2, 0.45),
+                  'rbicep_g': frame(0.2, 1.0), 'rforearm_g': frame(0.2, 0.7), 'rhand_g': frame(0.2, 0.45)}
+        bones = ['torso_g', 'lbicep_g', 'lforearm_g', 'rbicep_g', 'rforearm_g']
+        # a trunk point, a sleeve point, one on the forearm far off its line, one mostly trunk but partly forearm by the cuff
+        # one in the sleeve past the elbow weighted to the trunk, and a sleeve end past the hand weighted to the trunk
+        vertices = np.array([[0.0, 0.0, 0.8], [-0.22, 0.0, 0.8], [0.15, 0.0, 0.5], [0.0, 0.0, 0.55], [-0.2, 0.05, 0.6],
+                             [-0.2, 0.0, 0.2]])
+        matrix = np.array([[1, 0, 0, 0, 0], [0, 1, 0, 0, 0], [0, 0, 1, 0, 0], [0.7, 0, 0.3, 0, 0], [1, 0, 0, 0, 0],
+                           [1, 0, 0, 0, 0]], float)
+        out, count = jacket.unstrayed(vertices, frames, bones, matrix)
+        self.assertEqual(count, 4)
+        np.testing.assert_allclose(out, [[1, 0, 0, 0, 0], [0, 1, 0, 0, 0], [1, 0, 0, 0, 0], [1, 0, 0, 0, 0], [0, 1, 0, 0, 0],
+                                         [0, 1, 0, 0, 0]])
+
     def test_points_are_laid_on_the_nearest_surface(self):
         square = np.array([[0, 0, 0], [1, 0, 0], [1, 1, 0], [0, 1, 0]], float)
         faces = np.array([[0, 1, 2], [0, 2, 3]])

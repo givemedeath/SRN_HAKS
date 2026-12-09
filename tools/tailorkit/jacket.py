@@ -62,6 +62,14 @@ ROWS = 2  # edges a baffle is built with from stitch line to stitch line, its st
 # about 7,200 triangles on pmh0 against 23,376 subdivided (about 9,800 at 3); the subdivided donor gives the rows their columns
 CUFF = (0.15, 0.0)  # metres before the wrist joint the sleeve is squeezed from, and from it to the cuff's end: the hand
 # bends free below the cuff (the donor's sleeves ended 17 cm past the wrist, over the hands)
+SIDE_ROOM = (0.03, 0.08, 0.6)  # (metres the trunk's sides stand outside the shirt and trousers at most below the
+# armpits, metres up to the armpits it is eased over, |cos| of the angle off the side from which it is held): sized
+# round the chest's depth the donor's sides stood well out past the arms on the Dwarf, Orc and Troll bodies, and the
+# hanging sleeves were lost inside them, a quilted barrel with the hands below it (pfd0, pfg2, 2026-12-08)
+STRAY = 0.9  # upper arms' lengths off its arm's line past which a point weighted to that arm takes its nearest trunk
+# point's weights: on the short-armed Dwarves the rig weighted hem points by the cuffs to the forearm (pmd2, pfd2)
+ELBOW_PAST = 1.15  # upper arms' lengths from the shoulder past which a point mostly on the trunk keeps no arm weight:
+# by the armholes they lie within 0.93 on every body; the Dwarves' strays at 1.2 to 2.3 (2026-12-08)
 
 
 def donor(path):
@@ -243,6 +251,77 @@ def boxed(vertices, faces, frames, on_arm):
     vertices = vertices.copy()
     vertices[:, :2] = torso[:2] + rel[:, :2] * scale[:, None]
     return evened(vertices, faces, 6, 0.4, keep=on_arm > 0.3)
+
+
+def sides_in(vertices, faces, frames, parts, on_arm, room=SIDE_ROOM):
+    """The trunk's sides below the armpits drawn in to `room[0]` outside the reach of the outfit's chest and pelvis
+    (`parts`, in the rest `frames`) round the upright line through the torso, direction by direction and per height,
+    eased in over `room[1]` below the armpits and from the side's middle to `room[2]` of the way round; front and back
+    are left as they hang (the apron's bib lies under them)."""
+    from scipy.ndimage import maximum_filter
+    vertices = np.array(vertices, float)
+    torso = np.asarray(frames['torso_g'], float)[:3, 3]
+    reach, bottom = robe.round_outside(parts, [name for name in ('chest', 'pelvis') if name in parts], torso)
+    reach = maximum_filter(reach, size=(11, 5), mode='wrap')  # 5 degrees and 1 cm each way: sampled faces leave gaps
+    top = min(float(np.asarray(frames[side + 'bicep_g'])[2, 3]) for side in 'lr') - robe.ARMPIT
+    rel = vertices[:, :2] - torso[:2]
+    radius = np.linalg.norm(rel, axis=1)
+    angle = np.arctan2(rel[:, 1], rel[:, 0])
+    turn = ((angle + np.pi) / robe.ROUND_STEP[0]).astype(int).clip(0, reach.shape[0] - 1)
+    level = ((vertices[:, 2] - bottom) / robe.ROUND_STEP[1]).astype(int)
+    there = np.zeros(len(vertices))
+    within = (level >= 0) & (level < reach.shape[1])
+    there[within] = reach[turn[within], level[within]]
+    side = np.clip((np.abs(np.cos(angle)) - room[2]) / (1.0 - room[2]), 0.0, 1.0)
+    ease = np.clip((top - vertices[:, 2]) / room[1], 0.0, 1.0)
+    share = side * ease * (on_arm < 0.3) * (there > 0)
+    target = np.where(radius > there + room[0], there + room[0], radius)
+    scale = (radius + share * (target - radius)) / np.maximum(radius, 1e-9)
+    moved = share * (radius - target) > 1e-6
+    vertices[:, :2] = torso[:2] + rel * scale[:, None]
+    return evened(vertices, faces, 4, 0.4, keep=~moved | (on_arm >= 0.3)) if moved.any() else vertices
+
+
+def unstrayed(vertices, frames, bones, matrix, far=STRAY):
+    """(matrix, count): each point weighted to an arm but `far` upper arms' lengths off that arm's line (shoulder to
+    hand) given the weights of the nearest point weighted to no arm."""
+    matrix = np.array(matrix, float)
+    arms = arm_share(bones, matrix)
+    stray = np.zeros(len(vertices), bool)
+    for side in 'lr':
+        shoulder, elbow, hand = (np.asarray(frames[side + name], float)[:3, 3] for name in ('bicep_g', 'forearm_g', 'hand_g'))
+        # off the arm's line run on past the hand: the donor's sleeve ends lie past it until `cuffed` draws them in
+        # (pmd2's 48 cm out), and they are still in the sleeve
+        line = hand - shoulder
+        t = np.clip((vertices - shoulder) @ line / float(line @ line), 0.0, None)
+        off = np.linalg.norm(vertices - (shoulder + t[:, None] * line), axis=1)
+        upper = float(np.linalg.norm(elbow - shoulder))
+        stray |= (arms[side] > 0) & (off > far * upper)
+        # mostly trunk, partly arm: only by the armhole, on the upper arm. Past the elbow or on the forearm it is a
+        # hem point by the cuff (the Dwarves' arms end near the hem), drawn across to the hand as the arm hangs
+        lower = matrix[:, [bones.index(side + b) for b in ('forearm_g', 'hand_g') if side + b in bones]].sum(axis=1)
+        mixed = (arms[side] > 0) & (arms[side] < 0.5)
+        stray |= mixed & ((lower > 0) | (np.linalg.norm(vertices - shoulder, axis=1) > ELBOW_PAST * upper))
+    trunk = (arms['l'] == 0) & (arms['r'] == 0)
+    count = int(stray.sum())
+    if stray.any() and trunk.any():
+        nearest = np.flatnonzero(trunk)[scipy.spatial.cKDTree(vertices[trunk]).query(vertices[stray])[1]]
+        matrix[stray] = matrix[nearest]
+    arms = arm_share(bones, matrix)  # a stray just given the trunk's weights is no sleeve point to copy
+    # the other way: a point in a sleeve past the elbow weighted mostly to the trunk stayed by the hip as the arm hung,
+    # and the sleeve's underside was drawn out to it (pmd2, pfd2, 2026-12-08): it takes its nearest sleeve point's
+    for side in 'lr':
+        shoulder, elbow, hand = (np.asarray(frames[side + name], float)[:3, 3] for name in ('bicep_g', 'forearm_g', 'hand_g'))
+        upper, line = float(np.linalg.norm(elbow - shoulder)), hand - shoulder
+        t = np.clip((vertices - shoulder) @ line / float(line @ line), 0.0, None)
+        off = np.linalg.norm(vertices - (shoulder + t[:, None] * line), axis=1)
+        past = (vertices - shoulder) @ ((elbow - shoulder) / upper) > upper
+        sleeve = arms[side] >= 0.5
+        lost = past & (off < 0.5 * upper) & (arms[side] < 0.5)
+        if lost.any() and sleeve.any():
+            matrix[lost] = matrix[np.flatnonzero(sleeve)[scipy.spatial.cKDTree(vertices[sleeve]).query(vertices[lost])[1]]]
+            count += int(lost.sum())
+    return matrix, count
 
 
 def cuffed(vertices, frames, arms, from_wrist=CUFF[0], end=CUFF[1]):
@@ -522,7 +601,15 @@ def made(base_mesh, body_pack, body, outfit=None, open_front=False):
     require('coat' not in record, 'A hip-length jacket rides no coat bones')
     arms = arm_share(bones, matrix)
     torso = np.asarray(frames['torso_g'], float)[:3, 3]
-    surface = boxed(cuffed(fitted, frames, arms), faces, frames, np.maximum(arms['l'], arms['r']))
+    nodes, bind, parts = robe.body_rig(body_pack, body)
+    under = robe.moved_parts(robe.worn_under(body, bind, parts, outfit), bind, frames)
+    # strays read first: a sleeve end the rig gave the trunk (the Dwarves') is drawn in to the cuff only once it is
+    # the arm's, else it stays where the fit left it, past the hand
+    matrix, record['strayWeights'] = unstrayed(fitted, frames, bones, matrix)
+    arms = arm_share(bones, matrix)
+    drawn = cuffed(fitted, frames, arms)
+    surface = boxed(drawn, faces, frames, np.maximum(arms['l'], arms['r']))
+    surface = sides_in(surface, faces, frames, under, np.maximum(arms['l'], arms['r']))
     surface = levelled(surface, faces, torso, np.maximum(arms['l'], arms['r'])), faces
     kept = np.unique(base_mesh[2])  # fitted fine, built coarse: the finer cuts' points dropped (`rowed` rebuilds them)
     index = np.full(len(fitted), -1)
