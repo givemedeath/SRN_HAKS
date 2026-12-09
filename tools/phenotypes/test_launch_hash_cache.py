@@ -119,13 +119,16 @@ class HashCacheTests(unittest.TestCase):
             target = cache.store(helper, digest)
         self.assertEqual(len(refusals), 2); self.assertEqual(sha(target), digest)
         misses = cache.misses
-        def stat_refused_once(path, *a, real=launch_hash_cache.os.stat, calls=[], **k):
-            if Path(path).suffix == '.py' and Path(path).parent.parent.name == 'helper-store' and not calls:
+        calls = []
+        def stat_refused_once(path, *a, real=launch_hash_cache.os.stat, **k):
+            # only HashCache.sha's own stat (a str key); Path.resolve stats the Path first and swallows a refusal
+            if isinstance(path, str) and Path(path).suffix == '.py' and Path(path).parent.parent.name == 'helper-store' and not calls:
                 calls.append(path); raise PermissionError(13, 'Permission denied', str(path))
             return real(path, *a, **k)
         with mock.patch.object(launch_hash_cache.os, 'stat', side_effect=stat_refused_once), mock.patch.object(launch_hash_cache.time, 'sleep'):
             self.assertEqual(cache._settled_sha(target), digest)
-        self.assertGreaterEqual(cache.misses, misses)                 # a refused stat counts no miss, and never subtracts one
+        # the refused stat counted no miss: only the one real hash after it did
+        self.assertEqual(len(calls), 1); self.assertEqual(cache.misses, misses + 1)
         with mock.patch.object(Path, 'exists', side_effect=PermissionError(13, 'Permission denied')):
             self.assertTrue(cache._exists(target))
         def always_busy(path):
