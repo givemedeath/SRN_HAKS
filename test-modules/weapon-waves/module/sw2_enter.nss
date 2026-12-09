@@ -2,8 +2,8 @@
 void Equip(string tag,string name,int slot,int bow) {
  object actor=GetObjectByTag(tag);if(!GetIsObjectValid(actor)||GetLocalInt(actor,"SW2_EQUIPPED"))return;
  if(bow) {object ammo=CreateItemOnObject("sw2_arrow",actor,99);AssignCommand(actor,ActionEquipItem(ammo,INVENTORY_SLOT_ARROWS));}
- int count=1;if(name=="sr2273b8c")count=20;if(name=="sre9a211be_3"||name=="sr_cl36_1"||name=="sr_cl36_2"||name=="sr3ab64906_5"||name=="sr186f9abc_6"||name=="sr4ec98e3a_7"||name=="srade01f23_8") {object bullets=CreateItemOnObject("nw_wambu001",actor,99);AssignCommand(actor,ActionEquipItem(bullets,INVENTORY_SLOT_BULLETS));}
- if(name=="sra84e4660_5"||name=="sr6abe18c_6"||name=="sr32dc7d7e_7"||name=="sr65882fcd_8") {object bolts=CreateItemOnObject("nw_wambo001",actor,99);AssignCommand(actor,ActionEquipItem(bolts,INVENTORY_SLOT_BOLTS));}
+ int count=1;if(name=="sr2273b8c")count=20;if(name=="sre9a211be_3"||name=="sr_cl36_1"||name=="sr_cl36_2"||name=="sr3ab64906_5"||name=="sr186f9abc_6"||name=="sr4ec98e3a_7"||name=="srade01f23_8"||name=="src3eaecaa_9"||name=="sr351213c4_9") {object bullets=CreateItemOnObject("nw_wambu001",actor,99);AssignCommand(actor,ActionEquipItem(bullets,INVENTORY_SLOT_BULLETS));}
+ if(name=="sra84e4660_5"||name=="sr6abe18c_6"||name=="sr32dc7d7e_7"||name=="sr65882fcd_8"||name=="srbba70b98_9"||name=="sr7eed1f39_9") {object bolts=CreateItemOnObject("nw_wambo001",actor,99);AssignCommand(actor,ActionEquipItem(bolts,INVENTORY_SLOT_BOLTS));}
  object item=CreateItemOnObject(name,actor,count);AssignCommand(actor,ActionEquipItem(item,slot));SetLocalInt(actor,"SW2_EQUIPPED",1);DelayCommand(0.5,SyncFirearm(actor));
 }
 void ReviewBody(object pc) {
@@ -72,6 +72,12 @@ CreateItemOnObject("sr4ec98e3a_7",pc);
 CreateItemOnObject("srade01f23_8",pc);
 CreateItemOnObject("sr32dc7d7e_7",pc);
 CreateItemOnObject("sr65882fcd_8",pc);
+CreateItemOnObject("sr8be642a3",pc);
+CreateItemOnObject("sr01fdfcd3",pc);
+CreateItemOnObject("src3eaecaa_9",pc);
+CreateItemOnObject("sr351213c4_9",pc);
+CreateItemOnObject("srbba70b98_9",pc);
+CreateItemOnObject("sr7eed1f39_9",pc);
 CreateItemOnObject("sr_cl36_1",pc);SetLocalInt(pc,"SW2_ITEMS",1);}
 Equip("sw1_m0","sre9a211be_3",INVENTORY_SLOT_RIGHTHAND,0);
 Equip("sw1_f0","sre9a211be_3",INVENTORY_SLOT_RIGHTHAND,0);
@@ -167,5 +173,17 @@ Equip("sw11_m3","sr32dc7d7e_7",INVENTORY_SLOT_RIGHTHAND,0);
 Equip("sw11_f3","sr32dc7d7e_7",INVENTORY_SLOT_RIGHTHAND,0);
 Equip("sw11_m4","sr65882fcd_8",INVENTORY_SLOT_RIGHTHAND,0);
 Equip("sw11_f4","sr65882fcd_8",INVENTORY_SLOT_RIGHTHAND,0);
-SendMessageToPC(pc,"Forty-seven weapon/finish NPC pairs and inventory controls supplied. Cougar/Colt reviewers stand in the southern row; all pairs are in the selector. Bow arrows use native consumption only. Client/gameplay acceptance remains pending.");if(!GetLocalInt(GetModule(),"SW_REVIEW_STARTED")){SetLocalInt(GetModule(),"SW_REVIEW_STARTED",1);DelayCommand(3.0,ExecuteScript("c",GetModule()));}
+Equip("sw12_m0","sr8be642a3",INVENTORY_SLOT_RIGHTHAND,0);
+Equip("sw12_f0","sr8be642a3",INVENTORY_SLOT_RIGHTHAND,0);
+Equip("sw12_m1","sr01fdfcd3",INVENTORY_SLOT_RIGHTHAND,0);
+Equip("sw12_f1","sr01fdfcd3",INVENTORY_SLOT_RIGHTHAND,0);
+Equip("sw12_m2","src3eaecaa_9",INVENTORY_SLOT_RIGHTHAND,0);
+Equip("sw12_f2","src3eaecaa_9",INVENTORY_SLOT_RIGHTHAND,0);
+Equip("sw12_m3","sr351213c4_9",INVENTORY_SLOT_RIGHTHAND,0);
+Equip("sw12_f3","sr351213c4_9",INVENTORY_SLOT_RIGHTHAND,0);
+Equip("sw12_m4","srbba70b98_9",INVENTORY_SLOT_RIGHTHAND,0);
+Equip("sw12_f4","srbba70b98_9",INVENTORY_SLOT_RIGHTHAND,0);
+Equip("sw13_m0","sr7eed1f39_9",INVENTORY_SLOT_RIGHTHAND,0);
+Equip("sw13_f0","sr7eed1f39_9",INVENTORY_SLOT_RIGHTHAND,0);
+SendMessageToPC(pc,"Fifty-three weapon/finish NPC pairs and inventory controls supplied. Cougar/Colt reviewers stand in the southern row; all pairs are in the selector. Bow arrows use native consumption only. Client/gameplay acceptance remains pending.");if(!GetLocalInt(GetModule(),"SW_REVIEW_STARTED")){SetLocalInt(GetModule(),"SW_REVIEW_STARTED",1);DelayCommand(3.0,ExecuteScript("c",GetModule()));}
 }
