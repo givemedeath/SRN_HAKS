@@ -33,8 +33,8 @@ GROWN = 1.15  # the whole cap's scale from its band (user 2026-12-05: "make the 
 SINK = 0.05  # metres the rounded crown may lie inside the drawn-in envelope (`clears`): the hair clips through it, which
 # the user accepted for now (2026-12-05: "accept significant hat clipping if needed")
 BILL = (0.070, np.radians(80), 0.014, 0.006, 0.020)  # metres long at the middle, half its span round the head, its droop at the tip, thickness, and how far its sides curve down
-BILL_GRID = (7, 21)
-WIDTH = 0.96  # the bill's width as a share of the crown's across its sides  # rows out from the band, columns across
+BILL_GRID = (7, 21)  # rows out from the band, columns across
+WIDTH = 0.96  # the bill's width as a share of the crown's across its sides
 HUMAN = {'m': (0.097, 0.135), 'f': (0.086, 0.116)}  # metres: the Human cap's mean band radius and the Human neck's width, by gender
 HEADROOM = 1.05  # a cap's band may be this much wider than the Human's scaled by the neck
 BUTTON = (0.010, 0.004)  # metres: the button's radius and height
@@ -290,7 +290,7 @@ def clears(v, f, roles, row, shrink=1.0, pivot=0.0):
     v = v[np.unique(f[roles != ROLES.index('lining')])]
     v = np.array([0.0, 0.0, pivot]) + (v - [0.0, 0.0, pivot]) / shrink  # the cap as it was before `made` drew it in
     angle = np.arctan2(v[:, 1], v[:, 0]) % (2 * np.pi)
-    level = ((v[:, 2] - bottom) / headgear.LEVELS).astype(int)
+    level = np.floor((v[:, 2] - bottom) / headgear.LEVELS).astype(int)  # below the envelope's bottom is no level of it
     column = (angle / (2 * np.pi) * headgear.DIRECTIONS).astype(int) % headgear.DIRECTIONS
     inside = (level >= 0) & (level < len(radius)) & (v[:, 2] <= float(row['max'][2]))  # above the envelope's top nothing is to clear
     short = np.where(inside, radius[np.clip(level, 0, len(radius) - 1), column] - np.hypot(v[:, 0], v[:, 1]), -1.0)
