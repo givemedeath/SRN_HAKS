@@ -513,7 +513,8 @@ def update_publication(repo, packages, needs, statements, review, policy, overri
                                      **({'preEffectsSha256': sha(body), 'firearmEffects': FIREARM_EFFECTS} if name in p.effects else {})})
         pub['items'].append({'id': p.item, 'name': p.name, 'blueprints': [p.blueprint], 'sourceArchive': p.hak.name,
                              'status': 'user-approved', 'family': families[p.base_item],
-                             **({'replacesStock': p.replaces_stock} if p.replaces_stock else {})})
+                             **({'replacesStock': p.replaces_stock} if p.replaces_stock else {}),
+                             **({'sharedPlaceholders': sorted(f'{m}.mdl' for m in p.shared)} if p.shared else {})})
         pub['sources'].update(p.archives)
     pub['approvalEvidence']['userStatements'] += [s for s in statements if s not in pub['approvalEvidence']['userStatements']]
     pub['clientReview'] += ' ' + review

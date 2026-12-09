@@ -363,10 +363,12 @@ def build(check_git: bool = True) -> dict:
                 owned |= pbr_for_tga[n.lower()]
         # A firearm packaged with sharedPlaceholders shows another design's hidden parts (and their icons): they stay
         # that design's, and this item borrows them (itemkit firearms.plan, wave 7's Steyr TMP on the Colt Manhunter's).
-        def invisible(n):
-            return ((n.endswith('.mdl') and by_name.get(n.lower(), {}).get('invisiblePart'))
-                    or (n.startswith('i') and n.endswith('.tga') and by_name.get(n[1:-4].lower() + '.mdl', {}).get('invisiblePart')))
-        borrowed = sorted(n for n in closure - owned if n in published_weapon and invisible(n))
+        # Only the models its publication record declares are borrowed: any other part of another item stays a mismatch.
+        declared = {m.lower() for m in item.get('sharedPlaceholders', [])}
+        def borrowable(n):
+            model = n.lower() if n.lower().endswith('.mdl') else (n[1:-4].lower() + '.mdl' if n.startswith('i') and n.lower().endswith('.tga') else None)
+            return model in declared and by_name.get(model, {}).get('invisiblePart')
+        borrowed = sorted(n for n in closure - owned if n in published_weapon and borrowable(n))
         owned |= set(borrowed)
         closure_missing = sorted(set(missing) | {n for n in closure | owned if n.lower() not in by_name})
         # Hidden placeholder parts (and their icons) fill unused multipart slots; see pistol-trial-checkpoint.md.

@@ -90,6 +90,17 @@ class RepositoryManifestTests(unittest.TestCase):
         self.assertEqual(items['sr4-colt-manhunter-c3eaecaa8e']['borrowedPlaceholders'], [])
         self.assertTrue(all(not i['borrowedPlaceholders'] for k, i in items.items() if k != 'sr4-steyr-tmp-351213c494'))
 
+    def test_an_undeclared_hidden_part_of_another_item_is_not_borrowed(self):
+        from unittest.mock import patch
+        publication = crm.load_json(crm.PUBLICATION)
+        for item in publication['items']: item.pop('sharedPlaceholders', None)
+        real = crm.load_json
+        with patch.object(crm, 'load_json', side_effect=lambda path: publication if path == crm.PUBLICATION else real(path)):
+            items = {i['id']: i for i in crm.build(check_git=False)['items']}
+        tmp = items['sr4-steyr-tmp-351213c494']
+        self.assertEqual(tmp['borrowedPlaceholders'], [])
+        self.assertFalse(tmp['closureMatchesPublicationOwnership'])
+
     def test_approved_controls_use_the_selected_family_groups(self):
         expected={'cougar-fineblade-knife':('F1',22),'cougar-fineblade-longblade':('F1',22),
                   'cougar-fineblade-longsword':('F2',1),'colt-l36-pistol':('F7',61)}

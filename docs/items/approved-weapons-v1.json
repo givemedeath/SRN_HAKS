@@ -619,7 +619,11 @@
       ],
       "sourceArchive": "sr351213c4h.hak",
       "status": "user-approved",
-      "family": "F7"
+      "family": "F7",
+      "sharedPlaceholders": [
+        "wbwsl_m_019.mdl",
+        "wbwsl_t_019.mdl"
+      ]
     },
     {
       "id": "sr4-uzi-iv-bba70b9875",
