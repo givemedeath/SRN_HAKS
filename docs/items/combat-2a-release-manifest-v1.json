@@ -98,6 +98,7 @@
       ],
       "closureMissing": [],
       "contractPlaceholders": [],
+      "borrowedPlaceholders": [],
       "closureMatchesPublicationOwnership": true,
       "tlkStrings": "none required; names are embedded CExoLocStrings",
       "tables": [
@@ -183,6 +184,7 @@
       ],
       "closureMissing": [],
       "contractPlaceholders": [],
+      "borrowedPlaceholders": [],
       "closureMatchesPublicationOwnership": true,
       "tlkStrings": "none required; names are embedded CExoLocStrings",
       "tables": [
@@ -274,6 +276,7 @@
       ],
       "closureMissing": [],
       "contractPlaceholders": [],
+      "borrowedPlaceholders": [],
       "closureMatchesPublicationOwnership": true,
       "tlkStrings": "none required; names are embedded CExoLocStrings",
       "tables": [
@@ -422,6 +425,7 @@
         "wbwsl_b_011.mdl",
         "wbwsl_b_012.mdl"
       ],
+      "borrowedPlaceholders": [],
       "closureMatchesPublicationOwnership": true,
       "tlkStrings": "none required; names are embedded CExoLocStrings",
       "tables": [
@@ -510,6 +514,7 @@
       ],
       "closureMissing": [],
       "contractPlaceholders": [],
+      "borrowedPlaceholders": [],
       "closureMatchesPublicationOwnership": true,
       "tlkStrings": "none required; names are embedded CExoLocStrings",
       "tables": [
@@ -596,6 +601,7 @@
       ],
       "closureMissing": [],
       "contractPlaceholders": [],
+      "borrowedPlaceholders": [],
       "closureMatchesPublicationOwnership": true,
       "tlkStrings": "none required; names are embedded CExoLocStrings",
       "tables": [
@@ -678,6 +684,7 @@
       ],
       "closureMissing": [],
       "contractPlaceholders": [],
+      "borrowedPlaceholders": [],
       "closureMatchesPublicationOwnership": true,
       "tlkStrings": "none required; names are embedded CExoLocStrings",
       "tables": [
@@ -764,6 +771,7 @@
       ],
       "closureMissing": [],
       "contractPlaceholders": [],
+      "borrowedPlaceholders": [],
       "closureMatchesPublicationOwnership": true,
       "tlkStrings": "none required; names are embedded CExoLocStrings",
       "tables": [
@@ -899,6 +907,7 @@
       ],
       "closureMissing": [],
       "contractPlaceholders": [],
+      "borrowedPlaceholders": [],
       "closureMatchesPublicationOwnership": true,
       "tlkStrings": "none required; names are embedded CExoLocStrings",
       "tables": [
@@ -985,6 +994,7 @@
       ],
       "closureMissing": [],
       "contractPlaceholders": [],
+      "borrowedPlaceholders": [],
       "closureMatchesPublicationOwnership": true,
       "tlkStrings": "none required; names are embedded CExoLocStrings",
       "tables": [
@@ -1072,6 +1082,7 @@
       ],
       "closureMissing": [],
       "contractPlaceholders": [],
+      "borrowedPlaceholders": [],
       "closureMatchesPublicationOwnership": true,
       "tlkStrings": "none required; names are embedded CExoLocStrings",
       "tables": [
@@ -1167,6 +1178,7 @@
         "iwbwsl_m_013.tga",
         "wbwsl_m_013.mdl"
       ],
+      "borrowedPlaceholders": [],
       "closureMatchesPublicationOwnership": true,
       "tlkStrings": "none required; names are embedded CExoLocStrings",
       "tables": [
@@ -1254,6 +1266,7 @@
       ],
       "closureMissing": [],
       "contractPlaceholders": [],
+      "borrowedPlaceholders": [],
       "closureMatchesPublicationOwnership": true,
       "tlkStrings": "none required; names are embedded CExoLocStrings",
       "tables": [
@@ -1340,6 +1353,7 @@
       ],
       "closureMissing": [],
       "contractPlaceholders": [],
+      "borrowedPlaceholders": [],
       "closureMatchesPublicationOwnership": true,
       "tlkStrings": "none required; names are embedded CExoLocStrings",
       "tables": [
@@ -1427,6 +1441,7 @@
       ],
       "closureMissing": [],
       "contractPlaceholders": [],
+      "borrowedPlaceholders": [],
       "closureMatchesPublicationOwnership": true,
       "tlkStrings": "none required; names are embedded CExoLocStrings",
       "tables": [
@@ -1523,6 +1538,7 @@
         "iwbwsl_b_015.tga",
         "wbwsl_b_015.mdl"
       ],
+      "borrowedPlaceholders": [],
       "closureMatchesPublicationOwnership": true,
       "tlkStrings": "none required; names are embedded CExoLocStrings",
       "tables": [
@@ -1610,6 +1626,7 @@
       ],
       "closureMissing": [],
       "contractPlaceholders": [],
+      "borrowedPlaceholders": [],
       "closureMatchesPublicationOwnership": true,
       "tlkStrings": "none required; names are embedded CExoLocStrings",
       "tables": [
@@ -1697,6 +1714,7 @@
       ],
       "closureMissing": [],
       "contractPlaceholders": [],
+      "borrowedPlaceholders": [],
       "closureMatchesPublicationOwnership": true,
       "tlkStrings": "none required; names are embedded CExoLocStrings",
       "tables": [
@@ -1784,6 +1802,7 @@
       ],
       "closureMissing": [],
       "contractPlaceholders": [],
+      "borrowedPlaceholders": [],
       "closureMatchesPublicationOwnership": true,
       "tlkStrings": "none required; names are embedded CExoLocStrings",
       "tables": [
@@ -1871,6 +1890,7 @@
       ],
       "closureMissing": [],
       "contractPlaceholders": [],
+      "borrowedPlaceholders": [],
       "closureMatchesPublicationOwnership": true,
       "tlkStrings": "none required; names are embedded CExoLocStrings",
       "tables": [
@@ -1958,6 +1978,7 @@
       ],
       "closureMissing": [],
       "contractPlaceholders": [],
+      "borrowedPlaceholders": [],
       "closureMatchesPublicationOwnership": true,
       "tlkStrings": "none required; names are embedded CExoLocStrings",
       "tables": [
@@ -2045,6 +2066,7 @@
       ],
       "closureMissing": [],
       "contractPlaceholders": [],
+      "borrowedPlaceholders": [],
       "closureMatchesPublicationOwnership": true,
       "tlkStrings": "none required; names are embedded CExoLocStrings",
       "tables": [
@@ -2132,6 +2154,7 @@
       ],
       "closureMissing": [],
       "contractPlaceholders": [],
+      "borrowedPlaceholders": [],
       "closureMatchesPublicationOwnership": true,
       "tlkStrings": "none required; names are embedded CExoLocStrings",
       "tables": [
@@ -2219,6 +2242,7 @@
       ],
       "closureMissing": [],
       "contractPlaceholders": [],
+      "borrowedPlaceholders": [],
       "closureMatchesPublicationOwnership": true,
       "tlkStrings": "none required; names are embedded CExoLocStrings",
       "tables": [
@@ -2306,6 +2330,7 @@
       ],
       "closureMissing": [],
       "contractPlaceholders": [],
+      "borrowedPlaceholders": [],
       "closureMatchesPublicationOwnership": true,
       "tlkStrings": "none required; names are embedded CExoLocStrings",
       "tables": [
@@ -2393,6 +2418,7 @@
       ],
       "closureMissing": [],
       "contractPlaceholders": [],
+      "borrowedPlaceholders": [],
       "closureMatchesPublicationOwnership": true,
       "tlkStrings": "none required; names are embedded CExoLocStrings",
       "tables": [
@@ -2480,6 +2506,7 @@
       ],
       "closureMissing": [],
       "contractPlaceholders": [],
+      "borrowedPlaceholders": [],
       "closureMatchesPublicationOwnership": true,
       "tlkStrings": "none required; names are embedded CExoLocStrings",
       "tables": [
@@ -2567,6 +2594,7 @@
       ],
       "closureMissing": [],
       "contractPlaceholders": [],
+      "borrowedPlaceholders": [],
       "closureMatchesPublicationOwnership": true,
       "tlkStrings": "none required; names are embedded CExoLocStrings",
       "tables": [
@@ -2654,6 +2682,7 @@
       ],
       "closureMissing": [],
       "contractPlaceholders": [],
+      "borrowedPlaceholders": [],
       "closureMatchesPublicationOwnership": true,
       "tlkStrings": "none required; names are embedded CExoLocStrings",
       "tables": [
@@ -2741,6 +2770,7 @@
       ],
       "closureMissing": [],
       "contractPlaceholders": [],
+      "borrowedPlaceholders": [],
       "closureMatchesPublicationOwnership": true,
       "tlkStrings": "none required; names are embedded CExoLocStrings",
       "tables": [
@@ -2828,6 +2858,7 @@
       ],
       "closureMissing": [],
       "contractPlaceholders": [],
+      "borrowedPlaceholders": [],
       "closureMatchesPublicationOwnership": true,
       "tlkStrings": "none required; names are embedded CExoLocStrings",
       "tables": [
@@ -2915,6 +2946,7 @@
       ],
       "closureMissing": [],
       "contractPlaceholders": [],
+      "borrowedPlaceholders": [],
       "closureMatchesPublicationOwnership": true,
       "tlkStrings": "none required; names are embedded CExoLocStrings",
       "tables": [
@@ -3002,6 +3034,7 @@
       ],
       "closureMissing": [],
       "contractPlaceholders": [],
+      "borrowedPlaceholders": [],
       "closureMatchesPublicationOwnership": true,
       "tlkStrings": "none required; names are embedded CExoLocStrings",
       "tables": [
@@ -3089,6 +3122,7 @@
       ],
       "closureMissing": [],
       "contractPlaceholders": [],
+      "borrowedPlaceholders": [],
       "closureMatchesPublicationOwnership": true,
       "tlkStrings": "none required; names are embedded CExoLocStrings",
       "tables": [
@@ -3176,6 +3210,7 @@
       ],
       "closureMissing": [],
       "contractPlaceholders": [],
+      "borrowedPlaceholders": [],
       "closureMatchesPublicationOwnership": true,
       "tlkStrings": "none required; names are embedded CExoLocStrings",
       "tables": [
@@ -3263,6 +3298,7 @@
       ],
       "closureMissing": [],
       "contractPlaceholders": [],
+      "borrowedPlaceholders": [],
       "closureMatchesPublicationOwnership": true,
       "tlkStrings": "none required; names are embedded CExoLocStrings",
       "tables": [
@@ -3350,6 +3386,7 @@
       ],
       "closureMissing": [],
       "contractPlaceholders": [],
+      "borrowedPlaceholders": [],
       "closureMatchesPublicationOwnership": true,
       "tlkStrings": "none required; names are embedded CExoLocStrings",
       "tables": [
@@ -3437,6 +3474,7 @@
       ],
       "closureMissing": [],
       "contractPlaceholders": [],
+      "borrowedPlaceholders": [],
       "closureMatchesPublicationOwnership": true,
       "tlkStrings": "none required; names are embedded CExoLocStrings",
       "tables": [
@@ -3524,6 +3562,7 @@
       ],
       "closureMissing": [],
       "contractPlaceholders": [],
+      "borrowedPlaceholders": [],
       "closureMatchesPublicationOwnership": true,
       "tlkStrings": "none required; names are embedded CExoLocStrings",
       "tables": [
@@ -3611,6 +3650,7 @@
       ],
       "closureMissing": [],
       "contractPlaceholders": [],
+      "borrowedPlaceholders": [],
       "closureMatchesPublicationOwnership": true,
       "tlkStrings": "none required; names are embedded CExoLocStrings",
       "tables": [
@@ -3698,6 +3738,7 @@
       ],
       "closureMissing": [],
       "contractPlaceholders": [],
+      "borrowedPlaceholders": [],
       "closureMatchesPublicationOwnership": true,
       "tlkStrings": "none required; names are embedded CExoLocStrings",
       "tables": [
@@ -3794,6 +3835,7 @@
         "iwbwsl_b_016.tga",
         "wbwsl_b_016.mdl"
       ],
+      "borrowedPlaceholders": [],
       "closureMatchesPublicationOwnership": true,
       "tlkStrings": "none required; names are embedded CExoLocStrings",
       "tables": [
@@ -3884,6 +3926,7 @@
         "iwbwsl_b_017.tga",
         "wbwsl_b_017.mdl"
       ],
+      "borrowedPlaceholders": [],
       "closureMatchesPublicationOwnership": true,
       "tlkStrings": "none required; names are embedded CExoLocStrings",
       "tables": [
@@ -3980,6 +4023,7 @@
         "iwbwsl_m_018.tga",
         "wbwsl_m_018.mdl"
       ],
+      "borrowedPlaceholders": [],
       "closureMatchesPublicationOwnership": true,
       "tlkStrings": "none required; names are embedded CExoLocStrings",
       "tables": [
@@ -4073,6 +4117,7 @@
       ],
       "closureMissing": [],
       "contractPlaceholders": [],
+      "borrowedPlaceholders": [],
       "closureMatchesPublicationOwnership": true,
       "tlkStrings": "none required; names are embedded CExoLocStrings",
       "tables": [
@@ -4166,6 +4211,7 @@
       ],
       "closureMissing": [],
       "contractPlaceholders": [],
+      "borrowedPlaceholders": [],
       "closureMatchesPublicationOwnership": true,
       "tlkStrings": "none required; names are embedded CExoLocStrings",
       "tables": [
@@ -4251,6 +4297,7 @@
       ],
       "closureMissing": [],
       "contractPlaceholders": [],
+      "borrowedPlaceholders": [],
       "closureMatchesPublicationOwnership": true,
       "tlkStrings": "none required; names are embedded CExoLocStrings",
       "tables": [
@@ -4337,6 +4384,7 @@
       ],
       "closureMissing": [],
       "contractPlaceholders": [],
+      "borrowedPlaceholders": [],
       "closureMatchesPublicationOwnership": true,
       "tlkStrings": "none required; names are embedded CExoLocStrings",
       "tables": [
@@ -4428,6 +4476,7 @@
         "iwbwsl_b_019.tga",
         "wbwsl_b_019.mdl"
       ],
+      "borrowedPlaceholders": [],
       "closureMatchesPublicationOwnership": true,
       "tlkStrings": "none required; names are embedded CExoLocStrings",
       "tables": [
@@ -4516,7 +4565,13 @@
       ],
       "closureMissing": [],
       "contractPlaceholders": [],
-      "closureMatchesPublicationOwnership": false,
+      "borrowedPlaceholders": [
+        "iwbwsl_m_019.tga",
+        "iwbwsl_t_019.tga",
+        "wbwsl_m_019.mdl",
+        "wbwsl_t_019.mdl"
+      ],
+      "closureMatchesPublicationOwnership": true,
       "tlkStrings": "none required; names are embedded CExoLocStrings",
       "tables": [
         {
@@ -4604,6 +4659,7 @@
       ],
       "closureMissing": [],
       "contractPlaceholders": [],
+      "borrowedPlaceholders": [],
       "closureMatchesPublicationOwnership": true,
       "tlkStrings": "none required; names are embedded CExoLocStrings",
       "tables": [
@@ -4691,6 +4747,7 @@
       ],
       "closureMissing": [],
       "contractPlaceholders": [],
+      "borrowedPlaceholders": [],
       "closureMatchesPublicationOwnership": true,
       "tlkStrings": "none required; names are embedded CExoLocStrings",
       "tables": [

@@ -83,6 +83,13 @@ class RepositoryManifestTests(unittest.TestCase):
             self.assertEqual(item['closureMissing'], [], item['id'])
             self.assertTrue(item['closureMatchesPublicationOwnership'], item['id'])
 
+    def test_a_shared_placeholder_firearm_borrows_the_shipping_designs_hidden_parts(self):
+        items = {i['id']: i for i in self.manifest['items']}
+        self.assertEqual(items['sr4-steyr-tmp-351213c494']['borrowedPlaceholders'],
+                         ['iwbwsl_m_019.tga', 'iwbwsl_t_019.tga', 'wbwsl_m_019.mdl', 'wbwsl_t_019.mdl'])
+        self.assertEqual(items['sr4-colt-manhunter-c3eaecaa8e']['borrowedPlaceholders'], [])
+        self.assertTrue(all(not i['borrowedPlaceholders'] for k, i in items.items() if k != 'sr4-steyr-tmp-351213c494'))
+
     def test_approved_controls_use_the_selected_family_groups(self):
         expected={'cougar-fineblade-knife':('F1',22),'cougar-fineblade-longblade':('F1',22),
                   'cougar-fineblade-longsword':('F2',1),'colt-l36-pistol':('F7',61)}
@@ -150,7 +157,8 @@ class RepositoryManifestTests(unittest.TestCase):
     def test_sling_is_flagged_and_loads_table_pack(self):
         sling = [i for i in self.manifest['items'] if i['slingRelevant']]
         self.assertEqual({i['id'] for i in sling}, {'colt-l36-pistol','ingram-smartgun-x','sr4-ares-predator-iv-3ab64906ed',
-                                                    'sr4-fichetti-security-600-186f9abc33','sr4-yamaha-pulsar-4ec98e3ab9','sr4-hk-mp-5-tx-ade01f2396'})
+                                                    'sr4-fichetti-security-600-186f9abc33','sr4-yamaha-pulsar-4ec98e3ab9','sr4-hk-mp-5-tx-ade01f2396',
+                                                    'sr4-colt-manhunter-c3eaecaa8e','sr4-steyr-tmp-351213c494'})
         self.assertIn('srn_2da', sling[0]['packs'])
         roles = {r['row']: r['role'] for r in self.manifest['tables'][0]['rows']}
         self.assertIn('sling ammunition', roles[27])

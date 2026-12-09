@@ -361,6 +361,13 @@ def build(check_git: bool = True) -> dict:
         for n in list(owned):
             if n.lower() in pbr_for_tga:
                 owned |= pbr_for_tga[n.lower()]
+        # A firearm packaged with sharedPlaceholders shows another design's hidden parts (and their icons): they stay
+        # that design's, and this item borrows them (itemkit firearms.plan, wave 7's Steyr TMP on the Colt Manhunter's).
+        def invisible(n):
+            return ((n.endswith('.mdl') and by_name.get(n.lower(), {}).get('invisiblePart'))
+                    or (n.startswith('i') and n.endswith('.tga') and by_name.get(n[1:-4].lower() + '.mdl', {}).get('invisiblePart')))
+        borrowed = sorted(n for n in closure - owned if n in published_weapon and invisible(n))
+        owned |= set(borrowed)
         closure_missing = sorted(set(missing) | {n for n in closure | owned if n.lower() not in by_name})
         # Hidden placeholder parts (and their icons) fill unused multipart slots; see pistol-trial-checkpoint.md.
         placeholders = sorted(n for n in owned - closure
@@ -379,6 +386,7 @@ def build(check_git: bool = True) -> dict:
             'resourceClosure': sorted(closure),
             'closureMissing': closure_missing,
             'contractPlaceholders': placeholders,
+            'borrowedPlaceholders': borrowed,
             'closureMatchesPublicationOwnership': sorted(closure | set(placeholders)) == sorted(owned),
             'tlkStrings': 'none required; names are embedded CExoLocStrings' if all(bp['tlkDependency'].startswith('none') for bp in bps)
                           else 'required by ' + ', '.join(bp['resRef'] for bp in bps if not bp['tlkDependency'].startswith('none')),
