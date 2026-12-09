@@ -7157,7 +7157,8 @@
     ],
     "tools/tailorkit/__main__.py": [
       "srn_parts",
-      "srn_robe"
+      "srn_robe",
+      "srn_vendor"
     ],
     "tools/test_combat_release_manifest.py": [
       "srn_2da",
