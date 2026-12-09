@@ -89,8 +89,12 @@ class CollapsedTest(unittest.TestCase):
 class RegistryTest(unittest.TestCase):
     def test_the_outfits_parts_are_added_to_the_registry_as_published_and_checked(self):
         with tempfile.TemporaryDirectory() as work:
+            # the registry as it stood before the outfit was published: the repository's own holds it since 2026-12-09
+            before = json.loads(register.REGISTRY.read_text(encoding='utf-8'))
+            before['parts'] = [part for part in before['parts'] if part.get('set') != 'street-vendor']
+            (Path(work) / 'before.json').write_text(json.dumps(before), encoding='utf-8')
             out = Path(work) / 'registry.json'
-            document, added = register.registered('street-vendor', out)
+            document, added = register.registered('street-vendor', out, current=Path(work) / 'before.json')
             self.assertIn(('belt', 4021), added)
             self.assertEqual(json.loads(out.read_text(encoding='utf-8')), document)
             # a registry that already holds them adds nothing; one that holds another part of that number is refused

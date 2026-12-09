@@ -28,7 +28,7 @@ import scipy.spatial
 
 from tools.armorkit import export, registry, robe, seams, shell, texture
 from tools.armorkit.registry import require
-from .tailor import AO_DARK, STITCHED, WEATHER, _smooth, _stitches, _unit, bridged, occlusion, relief, texels, weathered
+from .tailor import AO_DARK, STITCHED, WEATHER, _smooth, _stitches, _unit, bridged, built, occlusion, relief, texels, weathered
 
 DONOR = 'pmh0_robe221.mdl'  # SWLOR's (sw_pt_robe), its male Human cut, fitted to every body by the rig as one armorkit robe
 # is: its female cut's sleeves are not apart from its body below the armpits, however far its arms are turned out
@@ -826,6 +826,7 @@ def write(xatlas, output, body_pack, body, number, donor_path, outfit=None, wear
     (output / 'robe.json').write_text(json.dumps(record, indent=1) + '\n', encoding='utf-8', newline='\n')
     shutil.copyfile(output / 'ascii' / (name + '.mdl'), output / 'resources' / (name + '.mdl'))
     bake = {'model': 'street-vendor', 'body': body, 'number': number, 'tier': robe.TIER, 'models': {'robe': name}, 'compiled': 0,
-            'ascii': ['robe'], 'hide': list(OPEN_HIDE if open_front else HIDE), 'built': 'tailor', 'drawn': True, 'gates': record['gates']}
+            'ascii': ['robe'], 'hide': list(OPEN_HIDE if open_front else HIDE), 'built': 'tailor', 'drawn': True, 'gates': record['gates'],
+            'build': built(body_pack, body, {'wear': wear, 'open': bool(open_front), 'over': record['over']})}  # how it was built, for the ledger
     (output / 'bake.json').write_text(json.dumps(bake, indent=1) + '\n', encoding='utf-8', newline='\n')
     return record

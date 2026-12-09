@@ -650,7 +650,7 @@ def main(argv=None):
     p.add_argument('--stock', required=True, help="folder of the game's own parts_*.2da tables")
     p.add_argument('--record', action='append', default=[], help="MODEL=FILE: a file of the outfit's history to pin by hash (generation ledger, log, refit report)")
     p.add_argument('--brief', action='append', default=[], help='MODEL=FILE: the brief an outfit was baked from, where two briefs are of one model')
-    p.add_argument('--look', action='append', default=[], help="an outfit's look file (docs/armorkit/looks): its toolset blueprints, in the reference's colours, go into srn_parts")
+    p.add_argument('--look', action='append', default=[], help="an outfit's look file (docs/armorkit/looks): its toolset blueprints, in the reference's colours, go into srn_parts or the outfit's own pack")
     p.add_argument('--body-pack', help="folder of the bodies' models (default: the repository's srn_body)")
     p.add_argument('--trial', help='scratch folder to write the publication into whatever the gates say, instead of the repository')
     p.add_argument('--dry-run', action='store_true', help='run the gates and print the report; write nothing')

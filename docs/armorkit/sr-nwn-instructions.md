@@ -17,7 +17,8 @@ engine behaviour is in [the spike record](spikes.md), and what was not checked i
 All four are in `hakbuilder.json`; the module lists them as it lists the other SRN packs. **`srn_robe` is new
 (2026-12-04): add it to the module's hak list beside `srn_parts`.** A robe plays its clips from coat overlays in
 `srn_body.hak` (body contract 1.10.0), which the module already lists. **`srn_vendor` is new (2026-12-09): add it to the module's hak list beside
-`srn_parts`.** An outfit with a pack of its own is named in the handoff's `outfitPacks` (number to pack). The new rows carry no
+`srn_parts`.** The handoff's `outfitPacks` lists the outfits' own packs; a file is in the one its name's outfit number
+belongs to (4020 to 4023: `srn_vendor`). The new rows carry no
 armor value (`ACBONUS 0.00`): mechanics are SR_NWN's.
 
 Published parts as of 2026-12-09, each on all 20 SRN bodies:

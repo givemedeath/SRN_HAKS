@@ -21,7 +21,7 @@ What a publication writes, under the repository or under `--trial ROOT`:
 * `srn_parts/`: each model with its tint texture, material file and the maps that file names, and an inventory
   icon per gender for each chest, pelvis, belt, shoulder and robe part (`icon`); with the first part that shows a
   logo, the logo's material, shader and strip (`logo.FILES`), once for every such part;
-* `srn_parts/<resref>.uti`: each `--look`'s toolset blueprints, the outfit in its reference colours with each part's
+* `srn_parts/<resref>.uti` (an outfit's own pack where `pack_of` names one): each `--look`'s toolset blueprints, the outfit in its reference colours with each part's
   own channel colours (`blueprint`), recorded in the handoff's `blueprints`;
 * `srn_robe/`: a robe's files, its icons too (`pack_of`): its model is the ASCII model it was built as (the client
   compiles skin meshes). A robe plays its clips from the coat overlays in `srn_body` (`coat-overlays`), which belong
@@ -998,7 +998,7 @@ def publish(registry_path, bakes, stock, *, records=(), briefs=(), root=None, tr
     folder does not tell. A robe's files go to `srn_robe`, the rest to `srn_parts` (`pack_of`); every coat overlay a
     robe's supermodel chain names must be in `body_pack` (gate `overlays`), and a robe's maps are at most
     `robe.RELIEF_SIDE` texels a side (gate `relief`). `looks` are look files (`blueprint`): each blueprint is written to
-    `srn_parts` as `<resref>.uti`, coloured as the outfit's reference, every part it wears stock or in the registry
+    its pack (`pack_of`: an outfit's own where it has one, else `srn_parts`) as `<resref>.uti`, coloured as the outfit's reference, every part it wears stock or in the registry
     (gate `looks`), and recorded in the handoff. Everything is read and every gate run before the first write; the repository is
     written only when all pass, a trial root whatever they say, and nothing with `dry_run`. The report holds
     the failures, a count of them by gate, the neck measures and, once written, the files."""
@@ -1040,7 +1040,7 @@ def publish(registry_path, bakes, stock, *, records=(), briefs=(), root=None, tr
         if resource['name'] not in pack:
             failures.append(failure('published', resource['name'], f'{PACK} no longer holds this published file'))
         elif once(pack[resource['name']]) != resource['sha256']:
-            failures.append(failure('published', resource['name'], f'{PACK} holds another file than the one published: its hash is not the one the handoff records'))
+            failures.append(failure('published', resource['name'], f'{pack_of(resource["name"])} holds another file than the one published: its hash is not the one the handoff records'))
     # And nothing else is in the pack: a file staged there by hand would stand for a model with no bake, no
     # neck measure and no hash.
     held = {resource['name'] for resource in recorded + handoff_before.get('iconFiles', [])}
@@ -1082,7 +1082,7 @@ def publish(registry_path, bakes, stock, *, records=(), briefs=(), root=None, tr
                                             + ('published: put the kit\'s strip in place first (`armorkit logos`), then draw the piece again' if name in pack else 'the other bakes hold')))
                 continue
             if name in pack or name in incoming:
-                failures.append(failure('bake', name, f'{PACK} already holds a file of that name' if name in pack else 'two bakes hold a file of that name'))
+                failures.append(failure('bake', name, f'{pack_of(name)} already holds a file of that name' if name in pack else 'two bakes hold a file of that name'))
             else:
                 incoming[name] = path
                 bake.setdefault('taken', set()).add(name)
@@ -1148,7 +1148,7 @@ def publish(registry_path, bakes, stock, *, records=(), briefs=(), root=None, tr
                     source, shared = incoming.pop(name), stands[name[:-4]] + '.tga'
                     if kept[stands[name[:-4]]] == name[:-4]:  # the bake recorded as holding the shared map
                         if shared in pack or shared in incoming:
-                            failures.append(failure('bake', shared, f'{PACK} already holds a file of that name'))
+                            failures.append(failure('bake', shared, f'{pack_of(shared)} already holds a file of that name'))
                         else:
                             bake['files'][shared] = incoming[shared] = source
                             bake['taken'].add(shared)
@@ -1178,7 +1178,7 @@ def publish(registry_path, bakes, stock, *, records=(), briefs=(), root=None, tr
             work = Path(tempfile.mkdtemp(prefix='armorkit-icons-')) if work is None else work
             for name, blob in drawn.items():
                 if name in pack:
-                    failures.append(failure('icons', name, f'{PACK} already holds an icon of that name'))
+                    failures.append(failure('icons', name, f'{pack_of(name)} already holds an icon of that name'))
                     continue
                 (work / name).write_bytes(blob)
                 pack[name] = incoming[name] = work / name
@@ -1195,7 +1195,7 @@ def publish(registry_path, bakes, stock, *, records=(), briefs=(), root=None, tr
                          for resref, slot, number in blueprint.missing_parts(look, parts)]
             names = [entry['resref'] + '.uti' for entry in look['blueprints']]
             clashes = [name for name in names if name in pack]
-            failures += [failure('looks', name, f'{PACK} already holds a file of that name') for name in clashes]
+            failures += [failure('looks', name, f'{pack_of(name)} already holds a file of that name') for name in clashes]
             if clashes:
                 continue
             work = Path(tempfile.mkdtemp(prefix='armorkit-blueprints-')) if work is None else work
@@ -1344,7 +1344,7 @@ def relogo(*, root=None, trial=False, dry_run=False, repo=REPO, write=logo.write
     failures = []
     for name in logo.FILES:
         if not (root / PACK / name).is_file() or sha(root / PACK / name) != entries[name]['sha256']:
-            failures.append(failure('published', name, f'{PACK} holds another file than the one published, or none: its hash is not the one the handoff records'))
+            failures.append(failure('published', name, f'{pack_of(name)} holds another file than the one published, or none: its hash is not the one the handoff records'))
     failures += [failure('cells', key, f'the published logo names its {key} {before[key]}, which every badge and SR_NWN use, and the kit {now[key]}')
                  for key in ('material', 'parameter', 'strip') if before[key] != now[key]]
     for name, cell in sorted(before['cells'].items(), key=lambda item: item[1]):
@@ -1510,7 +1510,7 @@ def reprint(chests, *, root=None, trial=False, dry_run=False, repo=REPO, write=p
     for name, held in sorted(entries.items()):
         on_disk = root / pack_of(name) / name
         if not on_disk.is_file() or any(sha(on_disk) != one['sha256'] for one in held):
-            failures.append(failure('published', name, f'{PACK} holds another file than the one published, or none: its hash is not the one the handoff records'))
+            failures.append(failure('published', name, f'{pack_of(name)} holds another file than the one published, or none: its hash is not the one the handoff records'))
     chest_parts = {part['number']: part for part in parts if part['slot'] == 'chest'}
     redrawn, rebuilt, given, fitted = {}, [], {}, []
     for folder, record in found:

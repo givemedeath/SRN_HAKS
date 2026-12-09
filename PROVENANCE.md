@@ -2688,8 +2688,9 @@ and toolset blueprints in the sheet's colours (`srn_vendor4020.uti` to `srn_vend
 and `srn_vendorjkt.uti` and `srn_vendorjko.uti`, the jacket zipped and open over the apron alone, from `docs/armorkit/looks/street-vendor.json`). `srn_2da` gains live
 row 4020 in the chest, bicep, pelvis, legs, shin, foot, belt and neck tables and 4021 in
 the belt table (and 4022, 4023), 4020 and 4021 in the robe table, installed-game derivatives as before. Hashes and the history record (the
-TailorKit build ledger: each body's bake record and the commit and code digest it was
-built with) are in `docs/armorkit/parts-handoff.json`.
+TailorKit build ledger: each body's bake record and, for the outfit's builds, the commit
+and code digest it was built with; the jackets' builds of this publication record their bake alone, built
+with the jacket code of commit aec347f06) are in `docs/armorkit/parts-handoff.json`.
 
 ## Firearm wave 1: Fichetti Security 600, Yamaha Pulsar, HK MP-5 TX, AK-97, Defiance T-250 (srn_weapon, srn_2da; 2026-11-17)
 
