@@ -270,6 +270,46 @@ class StockReplacementTests(unittest.TestCase):
                 P.survey('knife', make_run(Path(folder), bad_dds=True))
 
 
+def make_firearm_run(root, placeholders=(), shown=99, hidden=19):
+    """A Sling package (base 61) whose blueprint shows wbwsl_b_<shown> over hidden m/t parts <hidden>; it carries only
+    the hidden models listed in `placeholders` (none: sharedPlaceholders)."""
+    run = root/'firearm-package-fit-v1'; (run/'native').mkdir(parents=True)
+    uti = gff(b'UTI ', [('BaseItem', 4, 61), ('ModelPart1', 0, shown), ('ModelPart2', 0, hidden), ('ModelPart3', 0, hidden)])
+    hak = erf(b'HAK ', {(f'wbwsl_b_{shown:03}', 2002): b'shown', **{(n, 2002): b'placeholder' for n in placeholders},
+                        ('srgun_9', 2025): uti})
+    (run/'native/srgunh.hak').write_bytes(hak)
+    record = {'hak': {'path': 'X:/elsewhere/srgunh.hak', 'sha256': hashlib.sha256(hak).hexdigest()}, 'baseItem': 61,
+              'identity': {'blueprint': 'srgun_9', 'displayName': 'Test Gun'},
+              'allocation': {'itemClass': 'wbwsl', 'slot': 'b', 'placeholders': list(placeholders)}}
+    (run/'native/native.json').write_text(json.dumps(record), encoding='utf-8')
+    modules = run/'fixture/userdir/modules'; modules.mkdir(parents=True); (modules/'srgunm.mod').write_bytes(b'module')
+    return run
+
+
+class SharedPlaceholderTests(unittest.TestCase):
+    def test_a_shared_placeholder_package_relies_on_shipped_hidden_parts(self):
+        with tempfile.TemporaryDirectory() as folder:
+            package = P.survey('gun', make_firearm_run(Path(folder)))
+            self.assertEqual(sorted(package.shared), ['wbwsl_m_019', 'wbwsl_t_019'])
+            (Path(folder)/'repo').mkdir(); repo = make_repo(Path(folder)/'repo')
+            run = make_firearm_run(repo)
+            with self.assertRaisesRegex(P.PublishError, 'Shared placeholder models neither'): P.plan(repo, [('gun', run)])
+            for name in ('wbwsl_m_019.mdl', 'wbwsl_t_019.mdl'): (repo/'srn_weapon'/name).write_bytes(b'published')
+            with self.assertRaisesRegex(P.PublishError, 'Base items not in'):   # past the shared check
+                P.plan(repo, [('gun', run)])
+
+    def test_a_package_with_its_own_placeholders_must_carry_them(self):
+        with tempfile.TemporaryDirectory() as folder:
+            with self.assertRaisesRegex(P.PublishError, 'does not carry'):
+                P.survey('gun', make_firearm_run(Path(folder), placeholders=('wbwsl_m_019',)))
+        with tempfile.TemporaryDirectory() as folder:
+            run = make_firearm_run(Path(folder)); hak = run/'native/srgunh.hak'
+            entries = P.read_erf(hak.read_bytes()); del entries[('wbwsl_b_099', 2002)]; hak.write_bytes(erf(b'HAK ', entries))
+            record = json.loads((run/'native/native.json').read_text()); record['hak']['sha256'] = hashlib.sha256(hak.read_bytes()).hexdigest()
+            (run/'native/native.json').write_text(json.dumps(record))
+            with self.assertRaisesRegex(P.PublishError, 'does not carry'): P.survey('gun', run)
+
+
 class FolderDdsTests(unittest.TestCase):
     def test_every_pack_dds_is_checked_against_its_tga_header_in_any_case(self):
         with tempfile.TemporaryDirectory() as folder:
