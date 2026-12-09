@@ -43,6 +43,25 @@ class JacketTest(unittest.TestCase):
         self.assertTrue(out[2, 2] < out[1, 2] < 0.85)  # in order, within the squeeze
         np.testing.assert_allclose(out[:, :2], vertices[:, :2])  # drawn along the forearm only
 
+    def test_a_sleeve_short_of_the_wrist_is_drawn_down_to_it_along_the_forearm(self):
+        frame = lambda x, z: np.array([[1, 0, 0, x], [0, 1, 0, 0], [0, 0, 1, z], [0, 0, 0, 1]], float)
+        frames = {'lforearm_g': frame(-0.2, 1.0), 'lhand_g': frame(-0.2, 0.7), 'rforearm_g': frame(0.2, 1.0), 'rhand_g': frame(0.2, 0.7)}
+        vertices = np.array([[-0.2, 0.05, 1.1], [-0.2, 0.05, 0.95], [-0.2, 0.05, 0.76]])  # ends 6 cm up the forearm
+        arms = {'l': np.ones(3), 'r': np.zeros(3)}
+        out = jacket.cuffed(vertices, frames, arms, from_wrist=0.15, end=0.0)
+        np.testing.assert_allclose(out[0], vertices[0])  # above the elbow: unmoved
+        self.assertAlmostEqual(out[2, 2], 0.7)  # the cuff's end at the wrist
+        self.assertAlmostEqual(out[1, 2], 0.9375)  # the forearm's sleeve drawn down evenly, by 0.3 / 0.24
+
+    def test_points_together_share_their_weights(self):
+        vertices = np.array([[0.0, 0.0, 0.0], [0.0009, 0.0, 0.0], [0.5, 0.0, 0.0]])
+        matrix = np.array([[0.85, 0.15], [0.23, 0.77], [1.0, 0.0]])
+        out, count = jacket.together(vertices, matrix)
+        self.assertEqual(count, 2)
+        np.testing.assert_allclose(out[0], out[1])
+        np.testing.assert_allclose(out[0], [0.54, 0.46])
+        np.testing.assert_allclose(out[2], [1.0, 0.0])  # apart: its own
+
     def test_a_level_cut_leaves_its_line_as_edges_and_no_cracks(self):
         vertices, faces = tube(rings=3, height=0.4)
         data = np.column_stack([vertices, vertices[:, 2]])
@@ -83,6 +102,19 @@ class JacketTest(unittest.TestCase):
         self.assertEqual(count, 4)
         np.testing.assert_allclose(out, [[1, 0, 0, 0, 0], [0, 1, 0, 0, 0], [1, 0, 0, 0, 0], [1, 0, 0, 0, 0], [0, 1, 0, 0, 0],
                                          [0, 1, 0, 0, 0]])
+
+    def test_the_trunk_stands_no_wider_than_its_hanging_sleeve(self):
+        frame = lambda x, z: np.array([[1, 0, 0, x], [0, 1, 0, 0], [0, 0, 1, z], [0, 0, 0, 1]], float)
+        frames = {'torso_g': frame(0, 1.0), 'lbicep_g': frame(-0.2, 1.4), 'lforearm_g': frame(-0.2, 1.1),
+                  'rbicep_g': frame(0.2, 1.4), 'rforearm_g': frame(0.2, 1.1)}
+        bones = ['torso_g', 'lbicep_g', 'lforearm_g', 'rbicep_g', 'rforearm_g']
+        # a sleeve point each side, a trunk corner wider than the left sleeve, one inside it and one half on the arm
+        vertices = np.array([[-0.3, 0, 1.2], [0.3, 0, 1.2], [-0.4, -0.2, 1.35], [-0.25, -0.2, 1.35], [-0.38, 0, 1.38]])
+        matrix = np.array([[0, 1, 0, 0, 0], [0, 0, 0, 1, 0], [1, 0, 0, 0, 0], [1, 0, 0, 0, 0], [0.75, 0.25, 0, 0, 0]], float)
+        out = jacket.shoulders_in(vertices, frames, bones, matrix, frames)
+        np.testing.assert_allclose(out[2], [-0.3, -0.2, 1.35])  # drawn in across only
+        np.testing.assert_allclose(out[[0, 1, 3]], vertices[[0, 1, 3]])
+        self.assertAlmostEqual(out[4, 0], -0.38 + 0.08 * 0.5)  # half on the arm: half the way
 
     def test_points_are_laid_on_the_nearest_surface(self):
         square = np.array([[0, 0, 0], [1, 0, 0], [1, 1, 0], [0, 1, 0]], float)
