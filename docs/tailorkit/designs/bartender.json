@@ -22,7 +22,7 @@
  "garments": {
   "shirt": {
    "kind": "work shirt",
-   "sleeve": {"to": 1.0, "end": "rolled"},
+   "sleeve": {"to": 0.92, "end": "rolled"},
    "collar": true,
    "placket": true,
    "pocket": null,

@@ -15,7 +15,10 @@ from .tailor import (WEATHER, weathered, AO_DARK, FLAP, FLAP_BEVEL, PACK, PACK_A
                      _band, _box_edge, _box_local, _round, _smooth, _stitches, _unit, relief, rounded_box, texels)
 from tools.armorkit.registry import require
 
-ROLES = ('strap', 'reader', 'holder', 'pack', 'red', 'yellow', 'towel')
+ROLES = ('strap', 'reader', 'holder', 'pack', 'red', 'yellow', 'towel', 'opener')  # appended only
+PIECES = ('reader', 'holder', 'bottles', 'towel')  # the street vendor's: the reader's pouch with the pack, the holder, its bottles, the towel
+OPENER = (np.radians(38), (0.028, 0.110, 0.003), 0.004, (0.020, 0.020, 0.004))  # a bottle opener on a ring: round the waist from the
+# front, its plate wide, long and thick, how far it hangs off what is under it, and its ring
 AROUND = 64
 READER = (np.radians(32), (0.085, 0.105, 0.036), (0.089, 0.034, 0.041))  # round the waist from the front (+x is the wearer's right); the pouch and its flap
 HOLDER = (np.radians(-36), (0.082, 0.070, 0.044))  # an open pouch on the left front
@@ -62,9 +65,11 @@ def _bottle(build, base, role, turns=20):
     _wound(build, faces, role)
 
 
-def made(bones, worn):
+def made(bones, worn, pieces=PIECES):
     """(vertices, faces, roles, marks) of the utility belt in body space over `worn` ((vertices, faces) of what is worn
-    at the waist, the apron with it); `marks` where each pouch lies, for painting."""
+    at the waist, the apron with it); `marks` where each pouch lies, for painting. `pieces` is what hangs on the strap
+    (the design's belt, `design`): the reader's pouch with the pack, the holder, its bottles, the towel, a bottle opener;
+    none of them, a plain belt and its buckle."""
     centre = np.asarray(bones['belt_g'], float)[:3, 3]
     angle = np.arange(AROUND) * 2 * np.pi / AROUND
     ways = np.stack([np.sin(angle), np.cos(angle), np.zeros(AROUND)], axis=1)
@@ -85,7 +90,7 @@ def made(bones, worn):
     at_radius = lambda a: float(np.interp(a % (2 * np.pi), np.append(angle, 2 * np.pi), np.append(radius, radius[0]))) + thick
     marks = {'centre': centre, 'bottom': bottom, 'boxes': {}}
     # the reader's pouch and its flap; the pack on the right hip and its flap
-    for name, at, size, flap, bevel in (('reader', READER[0], READER[1], READER[2], 0.008), ('pack', PACK_AT, PACK, FLAP, PACK_BEVEL)):
+    for name, at, size, flap, bevel in (('reader', READER[0], READER[1], READER[2], 0.008), ('pack', PACK_AT, PACK, FLAP, PACK_BEVEL)) if 'reader' in pieces else ():
         frame = _frame(at)
         corner = centre + at_radius(at) * frame['out'] - frame['right'] * size[0] / 2 + frame['up'] * (top - centre[2] + 0.004)
         _boxed(build, corner, frame, size, bevel, name)
@@ -93,15 +98,43 @@ def made(bones, worn):
         _boxed(build, flap_corner, frame, flap, FLAP_BEVEL, name)
         marks['boxes'][name] = (frame, (corner, np.asarray(size, float)), (flap_corner, np.asarray(flap, float)))
     # the holder, open at its top, with its two bottles standing in it
-    at, size = HOLDER
+    if 'holder' in pieces:
+        at, size = HOLDER
+        frame = _frame(at)
+        corner = centre + at_radius(at) * frame['out'] - frame['right'] * size[0] / 2 + frame['up'] * (bottom - centre[2] + 0.010)
+        _boxed(build, corner, frame, size, 0.008, 'holder')
+        marks['boxes']['holder'] = (frame, (corner, np.asarray(size, float)), None)
+        middle = corner + frame['right'] * size[0] / 2 + frame['out'] * size[2] / 2 - frame['up'] * size[1]
+        for shift, role in ((-0.019, 'red'), (0.019, 'yellow')) if 'bottles' in pieces else ():
+            _bottle(build, middle + frame['right'] * shift + frame['up'] * 0.012, role)
+    if 'opener' in pieces:
+        marks['opener'] = _opener(build, centre, bottom, worn, at_radius)
+    if 'towel' in pieces:
+        _towel(build, centre, top, worn, at_radius, marks)
+    v, f, role = build.mesh()
+    return v, f, role, marks
+
+
+def _opener(build, centre, bottom, worn, at_radius):
+    """A steel bottle opener hanging from a ring under the strap at `OPENER`'s place, its plate standing off what is
+    under it all down its length. Returns (frame, plate's top left corner, plate size) for painting."""
+    at, plate, off, ring = OPENER
     frame = _frame(at)
-    corner = centre + at_radius(at) * frame['out'] - frame['right'] * size[0] / 2 + frame['up'] * (bottom - centre[2] + 0.010)
-    _boxed(build, corner, frame, size, 0.008, 'holder')
-    marks['boxes']['holder'] = (frame, (corner, np.asarray(size, float)), None)
-    middle = corner + frame['right'] * size[0] / 2 + frame['out'] * size[2] / 2 - frame['up'] * size[1]
-    for shift, role in ((-0.019, 'red'), (0.019, 'yellow')):
-        _bottle(build, middle + frame['right'] * shift + frame['up'] * 0.012, role)
-    # the towel: looped over the strap, hanging on the left hip over what is worn (`hang`)
+    ring_top = bottom - 0.002
+    ring_corner = centre + (at_radius(at) - 0.002) * frame['out'] - frame['right'] * ring[0] / 2 + frame['up'] * (ring_top - centre[2])
+    _boxed(build, ring_corner, frame, ring, 0.006, 'opener')
+    plate_top = ring_top - ring[1] + 0.004
+    heights = plate_top - np.linspace(0.0, plate[1], 6)
+    probes = np.array([centre + np.array([0.0, 0.0, h - centre[2]]) for h in heights])
+    found = _round(probes, centre, np.tile(frame['out'], (len(probes), 1)), worn)
+    out = float(np.nanmax(np.append(np.nan_to_num(found, nan=0.0), at_radius(at)))) + off
+    corner = centre + out * frame['out'] - frame['right'] * plate[0] / 2 + frame['up'] * (plate_top - centre[2])
+    _boxed(build, corner, frame, plate, 0.010, 'opener')
+    return frame, corner, np.asarray(plate, float)
+
+
+def _towel(build, centre, top, worn, at_radius, marks):
+    """The towel: looped over the strap, hanging on the left hip over what is worn (`hang`)."""
     at, width, length, towel_thick = TOWEL
     frame = _frame(at)
     over = at_radius(at) + 0.004
@@ -125,8 +158,6 @@ def made(bones, worn):
         faces += [(a[k], b[k], b[k + 1]) for k in range(len(a) - 1)] + [(a[k], b[k + 1], a[k + 1]) for k in range(len(a) - 1)]
     _wound(build, faces, 'towel')
     marks['towel'] = (frame, centre + over * frame['out'], top + 0.004, width, length)
-    v, f, role = build.mesh()
-    return v, f, role, marks
 
 
 def paint(points, roles, normals, marks, wear=0.5, opened=None):
@@ -150,7 +181,7 @@ def paint(points, roles, normals, marks, wear=0.5, opened=None):
     shade = np.where(buckle, np.where(frame_part, 200, 112), shade)
     height += 0.0015 * frame_part
     # each pouch: stitched round its front, its edges rubbed lighter, its flap's shade on its front, a snap
-    for name in ('reader', 'pack', 'holder'):
+    for name in [name for name in ('reader', 'pack', 'holder') if name in marks['boxes']]:
         frame, body, flap = marks['boxes'][name]
         mine = role(name)
         local, _ = _box_local(points, body, frame)
@@ -181,8 +212,17 @@ def paint(points, roles, normals, marks, wear=0.5, opened=None):
         mine = role(name)
         layer = np.where(mine, export.LAYERS['cloth1' if name == 'red' else 'cloth2'], layer)
         shade = np.where(mine, 150 + 30 * np.clip(normals @ _unit(np.array([0.5, 0.6, 0.6])), 0, 1) ** 4, shade)
+    # the bottle opener: brushed steel, its cap-lifting mouth near its end and a hole at its top
+    if 'opener' in marks:
+        frame, corner, size = marks['opener']
+        mine = role('opener')
+        local, _ = _box_local(points, (corner, size), frame)
+        mouth = mine & (np.hypot((local[:, 0] - size[0] / 2) / 0.009, (local[:, 1] - (size[1] - 0.018)) / 0.006) < 1.0)
+        hole = mine & (np.hypot(local[:, 0] - size[0] / 2, local[:, 1] - 0.010) < 0.005)
+        layer = np.where(mine, export.LAYERS['metal1'], layer)
+        shade = np.where(mine, np.where(mouth | hole, 40, 196 + 10 * (np.sin(2 * np.pi * local[:, 1] / 0.0008) > 0)), shade)
     # the towel: a terry weave, two red stripes near its end
-    frame, origin, start, width, length = marks['towel']
+    frame, origin, start, width, length = marks.get('towel', (None, None, 0.0, 1.0, 1.0))
     towel = role('towel')
     down = start - points[:, 2]
     layer = np.where(towel, export.LAYERS['leather2'], layer)

@@ -68,6 +68,7 @@ MARGIN = 0.004  # metres an over end stands outside the envelope and an under en
 SLEEVE = 0.45  # of the upper arm from the shoulder joint to the elbow: where a short sleeve's hem lies
 CUFF = 0.032  # metres of the sleeve above its hem turned up as a cuff
 CUFF_OUT = 0.0025  # metres the cuff stands over the sleeve
+ROLL = (0.050, 0.007)  # metres: a long sleeve rolled up to the elbow, how tall its roll and how far it stands over the sleeve
 CUFF_EASE = 0.006  # metres the cuff's upper edge takes to stand out
 COLLAR = (0.012, 0.021)  # metres the collar stands up from the neckline at the throat and at the nape: higher, it rode up to the jaw as the head bowed (2026-12-05)
 COLLAR_OFF = 0.007  # metres its top stands off the neck
@@ -605,7 +606,7 @@ def inside(part, neighbours):
     return hidden
 
 
-def shirt(bones, skin, own, contract, body, sleeve=SLEEVE, tier=TIER, hooded=True):
+def shirt(bones, skin, own, contract, body, sleeve=SLEEVE, tier=TIER, hooded=True, sleeve_end='cuff'):
     """{'chest', 'bicepl', 'bicepr'}: the work shirt on one body, each part {'v', 'f', 'role'} in body space (an upper
     arm also the body's texture coordinates and normals on its skin, `skin_uv` and `skin_n`), and the measures of its
     making. `skin` is the body's parts (`measure.body`), `own` reads a part with its normals and textures
@@ -615,7 +616,8 @@ def shirt(bones, skin, own, contract, body, sleeve=SLEEVE, tier=TIER, hooded=Tru
     pushed out are the domes the contract asks of an over end, past the waist into the trousers and past each
     shoulder into the sleeve, and the upper arm's cap is its under end, rounded in inside the chest. Only the neck is
     opened, where the chest's skin comes out from under the body's neck, for the collar. `hooded`: the hoodie worn
-    under it shows as its hood bunched round the neck and down the back (`hood`)."""
+    under it shows as its hood bunched round the neck and down the back (`hood`). `sleeve_end`: the sleeve's end, a cuff turned
+    up (`CUFF`) or a long sleeve rolled up (`ROLL`, thicker and taller)."""
     made, notes = {}, {}
     part = lambda token: (np.asarray(skin[token][0], float), np.asarray(skin[token][1], int))
     chest = own('chest')
@@ -677,13 +679,14 @@ def shirt(bones, skin, own, contract, body, sleeve=SLEEVE, tier=TIER, hooded=Tru
         v, columns, near, far = clipped(arm['v'], arm['f'], columns, hem, along)
         ways, normals, uv = _unit(columns[:, :3]), _unit(columns[:, 3:6]), columns[:, 6:8]
         height = (v - hem) @ along  # below zero: above the hem, toward the shoulder
-        t = np.clip((height + CUFF) / CUFF_EASE, 0.0, 1.0)
+        cuff_tall, cuff_out = (CUFF, CUFF_OUT) if sleeve_end == 'cuff' else ROLL
+        t = np.clip((height + cuff_tall) / CUFF_EASE, 0.0, 1.0)
         cuff = t * t * (3 - 2 * t) * (height <= 0)
         down = np.clip(((v - start) @ along) / (sleeve * float(np.linalg.norm(end - start))), 0.0, 1.0)
         loose = SLEEVE_LOOSE[0] + (SLEEVE_LOOSE[1] - SLEEVE_LOOSE[0]) * down ** 2
         sleeve_v = draped(v + loose[:, None] * ways, v, ways, near, GAP['bicep'])
         sleeve_v = untangled(sleeve_v, v, ways, near, GAP['bicep'])
-        sleeve_v = sleeve_v + (CUFF_OUT * cuff)[:, None] * ways
+        sleeve_v = sleeve_v + (cuff_out * cuff)[:, None] * ways
         point, normal = seams.plane(bones, 'shoulder', side)
         normal = seams.unit(normal)
         # the end under the chest runs past the plane by the contract's overlap: what lies past it is drawn on deeper
@@ -972,11 +975,19 @@ def paint(token, points, roles, normals, marks, wear=0.5, hem=None, opened=None)
             start, along, point = hem
             d = (points - point) @ along  # below zero: above the hem
             ring = points[:, 2] + points[:, 0]
-            shade -= STITCHED * (_stitches(d + CUFF - 0.004, ring) + _stitches(d + 0.004, ring))
-            shade -= SEAM_LINE * _band(d + CUFF, 0.0004)
-            height += 0.0006 * _ridge(d + CUFF + 0.001, 0.0025)
-            grime += 0.5 * (1 - _smooth(0.0, 0.02, -d))
-            trim |= d > -CUFF - 0.0004
+            if cut['sleeve']['end'] == 'rolled':  # turned up twice over itself: two folds, the cloth's inside showing between
+                tall = ROLL[0]
+                for fold in (0.0, tall / 2, tall):
+                    shade -= SEAM_LINE * 1.6 * _band(d + fold, 0.0012)
+                    height += 0.0010 * _ridge(d + fold + tall / 4, tall / 5) * (fold < tall)
+                shade += 6 * (np.mod(d + tall, tall / 2) < tall / 4) * (d > -tall)
+                grime += 0.5 * (1 - _smooth(0.0, 0.02, -d))
+            else:
+                shade -= STITCHED * (_stitches(d + CUFF - 0.004, ring) + _stitches(d + 0.004, ring))
+                shade -= SEAM_LINE * _band(d + CUFF, 0.0004)
+                height += 0.0006 * _ridge(d + CUFF + 0.001, 0.0025)
+                grime += 0.5 * (1 - _smooth(0.0, 0.02, -d))
+                trim |= d > -CUFF - 0.0004
             # the chest's stripe carried round the top of the sleeve, and a patch on the right shoulder's outside
             from_shoulder = (points - start) @ along
             if band_at is not None:
@@ -986,7 +997,7 @@ def paint(token, points, roles, normals, marks, wear=0.5, hem=None, opened=None)
                 spot = (from_shoulder > PATCH[0]) & (from_shoulder < PATCH[0] + PATCH[1]) & (outside > 0.0) & (np.abs(points[:, 1] - start[1]) < PATCH[2])
                 stripe |= spot
                 shade -= STITCHED * spot * _stitches(np.minimum(np.minimum(from_shoulder - PATCH[0], PATCH[0] + PATCH[1] - from_shoulder), PATCH[2] - np.abs(points[:, 1] - start[1])) - 0.003, from_shoulder + points[:, 1])
-        trim |= cuff | role('hem')
+        trim |= (cuff if cut['sleeve']['end'] == 'cuff' else False) | role('hem')  # a rolled sleeve is the shirt's own cloth
         shade = np.where(cuff, shade - 5, shade)
         grime += 0.4 * np.clip(-normals[:, 2], 0.0, 1.0)
     shade = np.where(role('hem'), shade * INSIDE_SHADE, shade)  # a sleeve's top (`cap`) shows with the arm raised: it is cloth
@@ -2089,7 +2100,7 @@ def run(output, body_pack, body_textures, number, xatlas, *, body='pmh0', game=N
     own = functools.lru_cache(maxsize=None)(lambda token: bodyskin.body_part(body_pack, body_textures, body, token, bones))
     contract = seams.load_contract()
     shirt_cut = garments['shirt']
-    parts, notes = shirt(bones, skin, own, contract, body, sleeve=shirt_cut['sleeve']['to'], hooded=shirt_cut['hood'])  # the vendor's without its hood (user, 2026-12-07)
+    parts, notes = shirt(bones, skin, own, contract, body, sleeve=shirt_cut['sleeve']['to'], hooded=shirt_cut['hood'], sleeve_end=shirt_cut['sleeve']['end'])  # the vendor's without its hood (user, 2026-12-07)
     legs, leg_notes = trousers_and_shoes(bones, skin, own, contract, body, parts['chest'])
     parts.update(legs)
     if garments['forearms']['kind'] != 'bare':  # knit sleeves and gloves (`unbuilt_settings`: the two together)
@@ -2109,10 +2120,11 @@ def run(output, body_pack, body_textures, number, xatlas, *, body='pmh0', game=N
     from tools.armorkit import headgear
     # the bib apron, on the belt slot: a skin over the shirt and trousers; the utility belt over it, in the same part
     worn = joined([(parts[t]['v'], parts[t]['f']) for t in ('chest', 'pelvis', 'legl', 'legr')])
-    apron_v, apron_f, apron_roles, apron_marks = bib.made(bones, worn, parts['chest'])
+    apron_v, apron_f, apron_roles, apron_marks = bib.made(bones, worn, parts['chest'], garments['apron'])
     if blender is not None:
         apron_v, notes['apron draped'] = bib.fallen(blender, apron_v, apron_f, apron_marks, worn)
-    belt_v, belt_f, belt_roles, belt_marks = utility.made(bones, joined([worn, (apron_v, apron_f)]))
+    belt_v, belt_f, belt_roles, belt_marks = utility.made(bones, joined([worn, (apron_v, apron_f)]), tuple(garments['belt']['pieces']))
+    channels = bib.LEATHER_CHANNELS if garments['apron']['material'] == 'leather' else bib.BELT_CHANNELS
     # the shade each piece lies in: the whole outfit and the body's neck, forearms and hands
     scene = joined([(part['v'], part['f']) for part in parts.values()] + [(apron_v, apron_f), (belt_v, belt_f)]
                    + [tuple(np.asarray(a) for a in skin[t][:2]) for t in ('neck', 'forel', 'forer', 'handl', 'handr') if t not in parts])
@@ -2130,7 +2142,7 @@ def run(output, body_pack, body_textures, number, xatlas, *, body='pmh0', game=N
     # the apron and the utility belt together on the belt slot (the apron a skin), the neck slot left to the cap
     apron, belt = (apron_v, apron_f, apron_roles, apron_marks), (belt_v, belt_f, belt_roles, belt_marks)
     names['belt'], belt_triangles = bib.write_belt(xatlas, ascii_dir, written, body, number, apron, belt, bones, wear, apron_ao, belt_ao,
-                                                   dirt=garments['apron']['dirt'])
+                                                   dirt=garments['apron']['dirt'], channels=channels)
     # the variants, each the belt part in its own number: the dirty apron, its texture soiled; the apron alone, without
     # the utility belt; the splash-resistant apron, coated, alone (user, 2026-12-07)
     variants = {}
@@ -2138,16 +2150,18 @@ def run(output, body_pack, body_textures, number, xatlas, *, body='pmh0', game=N
         worn_belt = belt if one['belt'] else None
         variant_name, variant_triangles = bib.write_belt(xatlas, ascii_dir, written, body, one['number'], apron, worn_belt, bones, wear,
                                                          apron_ao if worn_belt is not None else apron_alone_ao,
-                                                         belt_ao if worn_belt is not None else None, dirt=one['dirt'], coated=one['coated'])
+                                                         belt_ao if worn_belt is not None else None, dirt=one['dirt'], coated=one['coated'], channels=channels)
         variants[one['name']] = {'slot': 'belt', 'number': one['number'], 'model': variant_name, 'triangles': variant_triangles}
-    names['neck'], cap_triangles, cap_failures = cap.write(xatlas, ascii_dir, written, body, number, headgear.envelope(body), bones, own('neck'), wear)
+    cap_triangles, cap_failures = 0, []
+    if garments['neck'] is not None:
+        names['neck'], cap_triangles, cap_failures = cap.write(xatlas, ascii_dir, written, body, number, headgear.envelope(body), bones, own('neck'), wear)
     failures, measures = gates(parts, laid, bones, body, contract, {token: name for token, name in names.items() if token in laid}, packs)
-    measures['triangles'].update({'belt': belt_triangles, 'neck': cap_triangles})
-    for name, count in [(names['belt'], belt_triangles), (names['neck'], cap_triangles)] + [(v['model'], v.pop('triangles')) for v in variants.values()]:
+    measures['triangles'].update({'belt': belt_triangles, **({'neck': cap_triangles} if 'neck' in names else {})})
+    for name, count in [(names['belt'], belt_triangles)] + ([(names['neck'], cap_triangles)] if 'neck' in names else []) + [(v['model'], v.pop('triangles')) for v in variants.values()]:
         if count > ACCESSORY_BUDGET:
             failures.append(f'{name}: {count} triangles, over the budget of {ACCESSORY_BUDGET}')
     failures += [f'{names["neck"]}: {reason}' for reason in cap_failures]
-    skins = (names['belt'], names['neck']) + tuple(v['model'] for v in variants.values())
+    skins = (names['belt'],) + ((names['neck'],) if 'neck' in names else ()) + tuple(v['model'] for v in variants.values())
     failures += [f'{name}: {pack} holds a model of that name' for name in skins for pack in packs if (Path(pack) / (name + '.mdl')).exists()]
     from tools.armorkit import robe
     for name in skins:  # the model tool's own check: a skin's bones and weights the game cannot bind
@@ -2163,7 +2177,7 @@ def run(output, body_pack, body_textures, number, xatlas, *, body='pmh0', game=N
             shutil.copyfile(ascii_dir / (name + '.mdl'), written / (name + '.mdl'))
         stems = {Path(path).stem.lower() for path in compiled}
         record['compiled'] = sum(name.lower() in stems for name in names.values())  # the outfit's own models, as `poses` counts them
-        record['ascii'] = ['belt', 'neck']  # skins, which the command-line compiler refuses (`lanyard`)
+        record['ascii'] = [token for token in ('belt', 'neck') if token in names]  # skins, which the command-line compiler refuses (`lanyard`)
         for variant in variants.values():
             variant['ascii'] = True
     record['build'] = built(body_pack, body, {'wear': wear, 'draped': blender is not None, 'compiled': game is not None})
@@ -2182,22 +2196,19 @@ def unbuilt_settings(designed):
     and approved first; this keeps a build from passing over one without a word."""
     garments, out = designed['garments'], []
     shirt_cut = garments['shirt']
-    if shirt_cut['sleeve']['end'] != 'cuff':
-        out.append(f"a sleeve ending {shirt_cut['sleeve']['end']}")
+    if shirt_cut['sleeve']['to'] > 0.95:
+        out.append('a sleeve past 0.95 of the upper arm: its hem would lie on the elbow, the join to the forearm')
     if not shirt_cut['collar']:
         out.append('a shirt without its collar')
     arms = (garments['forearms']['kind'], garments['hands']['kind'])
     if arms not in (('knit sleeves', 'gloves'), ('bare', 'bare')):
         out.append(f'{arms[0]} forearms with {arms[1]} hands')
-    for name in ('apron', 'belt', 'neck'):
+    for name in ('apron', 'belt'):
         if garments[name] is None:
             out.append(f'an outfit without its {name}')
-    apron = garments['apron']
-    if apron is not None:
-        out += [f'an apron with {key} {apron[key]!r}' for key, value in design.DEFAULTS['apron']['bib apron'].items() if key != 'dirt' and apron[key] != value]
     belt = garments['belt']
-    if belt is not None and (belt['kind'], belt['pieces']) != ('utility belt', design.DEFAULTS['belt']['utility belt']['pieces']):
-        out.append(f"a {belt['kind']} with {', '.join(belt['pieces'])}")
+    if belt is not None and 'bottles' in belt['pieces'] and 'holder' not in belt['pieces']:
+        out.append('bottles without their holder')
     return out
 
 

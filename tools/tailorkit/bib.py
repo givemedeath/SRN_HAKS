@@ -33,6 +33,11 @@ STRAP = (0.022, 0.003, 0.003)  # metres: the neck strap's width, thickness and h
 STRAP_FROM = np.radians(52)  # round the neck from the front where it leaves the shoulders for the bib's corners
 RING = (0.016, 0.016, 0.004)  # metres: the strap's rings at the bib's top corners
 RING_ABOVE = 0.004  # metres a ring stands above the bib's top
+LEATHER_FOLD = 0.35  # leather hangs in shallower folds than canvas: this much of `FOLD`
+CROSS = (0.55, 0.075, 40)  # a crossback strap: how far out over the shoulder from the neck toward the shoulder joint, how far
+# past the spine it ends at the waist, and its points
+POCKETS = {'chest': (0.045, 0.030, 0.070, 0.085), 'hip': (np.radians(32), 0.045, 0.13, 0.14)}  # (middle across, top below the bib's
+# top or the waist, width, height) in metres; a hip pocket's middle is an angle round the waist from the front
 BADGE = (0.054, 0.078, 0.0025)  # metres: the permit's card, wide, tall and thick
 BADGE_AT = (-0.055, 0.045)  # metres: its middle across the bib (body left is -x) and its top below the bib's
 CLIP = (0.014, 0.022, 0.005)
@@ -82,11 +87,15 @@ def _wound(build, faces, roles):
         build.add_faces(faces[np.asarray(roles) == role], role)
 
 
-def made(bones, worn, chest):
+def made(bones, worn, chest, cut=None):
     """(vertices, faces, roles, marks) of the bib apron in body space over `worn` ((vertices, faces) of the shirt with
     its hood, the trousers' pelvis and thighs) and `chest` (the shirt's chest part, {'v', 'f', 'role'}, whose hood
-    the strap goes over); `marks` what painting reads: the waist, the hem round the skirt, the bib's outline."""
-    from . import tailor
+    the strap goes over); `marks` what painting reads: the waist, the hem round the skirt, the bib's outline. `cut` is
+    the design's apron (`design`, the street vendor's by default): its material (leather hangs stiffer, `LEATHER_FOLD`),
+    its straps round the neck or crossed behind (`crossback`), its pockets, badge and bow."""
+    from . import design, tailor
+    cut = design.DEFAULTS['apron']['bib apron'] if cut is None else cut
+    fold_depth = FOLD * (LEATHER_FOLD if cut['material'] == 'leather' else 1.0)
     centre = np.asarray(bones['belt_g'], float)[:3, 3]
     pivot = np.asarray(bones['neck_g'], float)[:3, 3]
     hip, knee = float(np.asarray(bones['lthigh_g'])[2, 3]), float(np.asarray(bones['lshin_g'])[2, 3])
@@ -112,7 +121,7 @@ def made(bones, worn, chest):
     for _ in range(3):
         reach[:, 1:-1] = (reach[:, :-2] + 2 * reach[:, 1:-1] + reach[:, 2:]) / 4
     wave = apron_wave(across * tailor.APRON_SPAN / SPAN)[None]
-    reach = reach + FOLD * share ** 1.5 * wave
+    reach = reach + fold_depth * share ** 1.5 * wave
     drop = levels[:, None] - share * HEM_WAVE * (wave - 0.5)
     outer = centre + reach[..., None] * cols[None] + np.array([0.0, 0.0, 1.0]) * (drop[..., None] - centre[2])
     _sheet(build, outer, np.broadcast_to(cols[None], outer.shape), 'skirt')
@@ -142,7 +151,80 @@ def made(bones, worn, chest):
     outer = np.stack([xs, front, np.repeat(zs[:, None], BIB_COLUMNS, 1)], axis=-1)
     _sheet(build, outer, np.broadcast_to(np.array([0.0, 1.0, 0.0]), outer.shape), 'bib')
     corners = [outer[0, -1], outer[0, 0]]  # the wearer's right (+x) then left
-    # the strap: from the right corner up over the shoulder, round the back of the neck over the hood, down to the left
+    if cut['straps'] == 'crossback':
+        for corner, side in zip(corners, (1.0, -1.0)):
+            path, outward = crossed(corner, side, bones, worn)
+            _swept(build, path, pivot, 'strap', outward=outward)
+    else:
+        _neck_strap(build, corners, pivot, chest, worn)
+    for corner in corners:  # a ring where the strap meets each corner, mostly over the bib: standing 1 cm above its top,
+        # where the chest falls back, it came through a jacket worn over it (pfh0, 2026-12-08)
+        v, f = rounded_box(corner + np.array([RING[0] / 2, 0.0, RING_ABOVE]), np.array([-1.0, 0.0, 0.0]), np.array([0.0, 0.0, 1.0]),
+                           np.array([0.0, 1.0, 0.0]), RING, 0.004, middle=False, steps=1)
+        _wound(build, build.add_points(v)[f], ['ring'] * len(f))
+    column = np.argmin(np.abs(xs[0] - (centre[0] + BADGE_AT[0])))
+    row = np.argmin(np.abs(zs - (bib_top - BADGE_AT[1])))
+    face_y = float(outer[max(row - 1, 0):row + 3, max(column - 1, 0):column + 2, 1].max()) + 0.0008
+    top_left = np.array([centre[0] + BADGE_AT[0] + BADGE[0] / 2, face_y, bib_top - BADGE_AT[1]])
+    if cut['badge']:  # the permit badge, clipped to the bib's left side
+        v, f = rounded_box(top_left, np.array([-1.0, 0.0, 0.0]), np.array([0.0, 0.0, 1.0]), np.array([0.0, 1.0, 0.0]), BADGE, 0.004, middle=False, steps=1)
+        _wound(build, build.add_points(v)[f], ['badge'] * len(f))
+        clip_at = np.array([centre[0] + BADGE_AT[0] + CLIP[0] / 2, face_y + BADGE[2] * 0.5, bib_top - BADGE_AT[1] + CLIP[1] * 0.55])
+        v, f = rounded_box(clip_at, np.array([-1.0, 0.0, 0.0]), np.array([0.0, 0.0, 1.0]), np.array([0.0, 1.0, 0.0]), CLIP, 0.002, middle=False, steps=1)
+        _wound(build, build.add_points(v)[f], ['clip'] * len(f))
+    sheets = build.mesh()
+    tie_knot = waistband(build, centre, waist, tailor.joined([worn, sheets[:2]]), bow=cut['bow'])
+    v, f, role = build.mesh()
+    inside, outside = (np.concatenate(side) for side in zip(*build.twins))
+    marks = {'twins': (inside, outside), 'waist': waist, 'centre': centre, 'hem': hem_line, 'top': top, 'bib_top': bib_top, 'bib': (zs, half),
+             'badge': (top_left, BADGE), 'knot': tie_knot, 'cut': cut, 'pockets': pockets(cut, bib_top, waist, half)}
+    return v, f, role, marks
+
+
+def crossed(corner, side, bones, worn):
+    """(path, outward): a crossback strap's path from a bib corner (`side` +1 the wearer's right): up over that shoulder, down the back
+    across the spine to the other side's waist, every point laid on what is worn from outside (over the shoulder from
+    above, front and back from before and behind) and kept `STRAP[2]` off it."""
+    pivot = np.asarray(bones['neck_g'], float)[:3, 3]
+    centre = np.asarray(bones['belt_g'], float)[:3, 3]
+    shoulder = np.asarray(bones['rbicep_g' if side > 0 else 'lbicep_g'], float)[:3, 3]
+    over_x = pivot[0] + CROSS[0] * (shoulder[0] - pivot[0])
+    top = shoulder[2] + 0.15
+    waypoints = np.array([corner, [over_x, pivot[1] + 0.05, corner[2] + 0.06], [over_x, pivot[1], top], [over_x, pivot[1] - 0.06, corner[2] + 0.02],
+                          [centre[0] - side * CROSS[1], centre[1] - 0.15, centre[2] + 0.03]])
+    lengths = np.linalg.norm(np.diff(waypoints, axis=0), axis=1)
+    at = np.concatenate([[0.0], np.cumsum(lengths)])
+    path = np.stack([np.interp(np.linspace(0.0, at[-1], CROSS[2]), at, waypoints[:, k]) for k in range(3)], axis=1)
+    # each point laid on what is worn along the way toward the torso's axis a little below it: from above over the
+    # shoulder, from in front and behind lower down
+    axis = np.column_stack([np.full(len(path), pivot[0]), np.full(len(path), pivot[1]), np.minimum(path[:, 2], shoulder[2]) - 0.12])
+    axis[:, 0] = path[:, 0] * 0.6 + pivot[0] * 0.4
+    ways = _unit(axis - path)
+    origins = path - 0.5 * ways
+    distance, _ = lanyard.hits(origins, ways, *worn)
+    laid = origins + (np.where(np.isfinite(distance), distance, 0.5) - STRAP[2] - STRAP[1])[:, None] * ways
+    laid[0] = corner
+    outward = -ways
+    outward[0] = [0.0, 1.0, 0.0]  # at the corner it lies on the bib's face
+    for _ in range(6):
+        outward[1:-1] = (outward[:-2] + 2 * outward[1:-1] + outward[2:]) / 4
+    return _evened(laid, rounds=6), outward
+
+
+def pockets(cut, bib_top, waist, half):
+    """The apron's patch pockets as painting reads them: [(where, middle across, top, width, height)], `where` 'bib'
+    (across from the middle, heights in body space) or 'skirt' (across as an angle round the waist)."""
+    out = []
+    if 'chest' in cut['pockets']:
+        out += [('bib', sign * POCKETS['chest'][0], bib_top - POCKETS['chest'][1], *POCKETS['chest'][2:]) for sign in (-1.0, 1.0)]
+    if 'hip' in cut['pockets']:
+        out += [('skirt', sign * POCKETS['hip'][0], waist - POCKETS['hip'][1], *POCKETS['hip'][2:]) for sign in (-1.0, 1.0)]
+    return out
+
+
+def _neck_strap(build, corners, pivot, chest, worn):
+    """The strap: from the right corner up over the shoulder, round the back of the neck over the hood, down to the left."""
+    from . import tailor
     hooded = (chest['role'] == tailor.ROLES.index('hood')).any()  # over the hood, or without one the collar (user, 2026-12-07)
     hood_v = chest['v'][np.unique(chest['f'][chest['role'] == tailor.ROLES.index('hood' if hooded else 'collar')])]
     rel = hood_v - pivot
@@ -169,28 +251,6 @@ def made(bones, worn, chest):
     path = np.vstack([corners[0][None], descent(corners[0], back[0]), back, descent(back[-1], corners[1]), corners[1][None]])
     path = _evened(path)
     _swept(build, path, pivot, 'strap')
-    for corner in corners:  # a ring where the strap meets each corner, mostly over the bib: standing 1 cm above its top,
-        # where the chest falls back, it came through a jacket worn over it (pfh0, 2026-12-08)
-        v, f = rounded_box(corner + np.array([RING[0] / 2, 0.0, RING_ABOVE]), np.array([-1.0, 0.0, 0.0]), np.array([0.0, 0.0, 1.0]),
-                           np.array([0.0, 1.0, 0.0]), RING, 0.004, middle=False, steps=1)
-        _wound(build, build.add_points(v)[f], ['ring'] * len(f))
-    # the permit badge, clipped to the bib's left side
-    column = np.argmin(np.abs(xs[0] - (centre[0] + BADGE_AT[0])))
-    row = np.argmin(np.abs(zs - (bib_top - BADGE_AT[1])))
-    face_y = float(outer[max(row - 1, 0):row + 3, max(column - 1, 0):column + 2, 1].max()) + 0.0008
-    top_left = np.array([centre[0] + BADGE_AT[0] + BADGE[0] / 2, face_y, bib_top - BADGE_AT[1]])
-    v, f = rounded_box(top_left, np.array([-1.0, 0.0, 0.0]), np.array([0.0, 0.0, 1.0]), np.array([0.0, 1.0, 0.0]), BADGE, 0.004, middle=False, steps=1)
-    _wound(build, build.add_points(v)[f], ['badge'] * len(f))
-    clip_at = np.array([centre[0] + BADGE_AT[0] + CLIP[0] / 2, face_y + BADGE[2] * 0.5, bib_top - BADGE_AT[1] + CLIP[1] * 0.55])
-    v, f = rounded_box(clip_at, np.array([-1.0, 0.0, 0.0]), np.array([0.0, 0.0, 1.0]), np.array([0.0, 1.0, 0.0]), CLIP, 0.002, middle=False, steps=1)
-    _wound(build, build.add_points(v)[f], ['clip'] * len(f))
-    sheets = build.mesh()
-    tie_knot = waistband(build, centre, waist, tailor.joined([worn, sheets[:2]]))
-    v, f, role = build.mesh()
-    inside, outside = (np.concatenate(side) for side in zip(*build.twins))
-    marks = {'twins': (inside, outside), 'waist': waist, 'centre': centre, 'hem': hem_line, 'top': top, 'bib_top': bib_top, 'bib': (zs, half),
-             'badge': (top_left, BADGE), 'knot': tie_knot}
-    return v, f, role, marks
 
 
 def _evened(path, rounds=4):
@@ -201,14 +261,18 @@ def _evened(path, rounds=4):
     return path
 
 
-def _swept(build, path, pivot, role, width=STRAP[0], thick=STRAP[1], closed=False):
+def _swept(build, path, pivot, role, width=STRAP[0], thick=STRAP[1], closed=False, outward=None):
     """Add a flat band along `path`: `width` wide across the way it runs, `thick` out from the neck's or waist's axis
-    through `pivot`; `closed`, a loop, its last point joined to its first."""
+    through `pivot` (or along `outward`, per point: a strap over the shoulder lies flat on its top); `closed`, a loop,
+    its last point joined to its first."""
     path = np.asarray(path, float)
     tangent = _unit(np.roll(path, -1, axis=0) - np.roll(path, 1, axis=0)) if closed else _unit(np.gradient(path, axis=0))
-    out = path - pivot
-    out[:, 2] = 0.0
-    out = _unit(out)
+    if outward is not None:
+        out = _unit(np.asarray(outward, float))
+    else:
+        out = path - pivot
+        out[:, 2] = 0.0
+        out = _unit(out)
     across = _unit(np.cross(tangent, out))
     out = _unit(np.cross(across, tangent))
     half = width / 2
@@ -233,7 +297,7 @@ TAILS = (0.26, 0.020, 0.035)  # metres: the ties' ends, how far they hang below 
 TIE_OFF = 0.004  # metres a tie's end lies off the seat at the least
 
 
-def waistband(build, centre, waist, over):
+def waistband(build, centre, waist, over, bow=True):
     """Add the apron's waistband round the waist over `over` ((vertices, faces): what is worn and the apron's sheets),
     its ties knotted behind in a bow with their ends hanging (the reference's back view). Returns the knot's middle."""
     count = WAISTBAND[3]
@@ -248,6 +312,8 @@ def waistband(build, centre, waist, over):
     path = centre + radius[:, None] * ways + np.array([0.0, 0.0, waist - centre[2]])
     pivot = np.array([centre[0], centre[1], waist])
     _swept(build, path, pivot, 'band', WAISTBAND[0], WAISTBAND[1], closed=True)
+    if not bow:  # tied flat behind, out of sight under the belt
+        return None
     back = path[count // 2] + np.array([0.0, -WAISTBAND[1], 0.0])  # the band's outside behind (-y)
     top = waist - WAISTBAND[0] / 2 + 0.004
     knot = np.array([back[0], back[1] - KNOT[2] * 0.4, top - KNOT[1] / 2])
@@ -338,15 +404,24 @@ def paint(points, roles, normals, marks, wear=0.5, opened=None, dirt=0.0, coated
     the clip; grime toward the hem and, `dirt`, the stains of a working day (`tailor.soiled`). `coated`: the
     splash-resistant apron (user, 2026-12-07), smooth coated fabric with no weave and no stripe, wiped clean, its
     sheen in its roughness (`COATED_ROUGH`)."""
+    from . import design
+    cut = marks.get('cut') or design.DEFAULTS['apron']['bib apron']
+    leather = cut['material'] == 'leather'
     role = lambda name: roles == ROLES.index(name)
     shade = np.full(len(points), float(SHADE))
     height = np.zeros(len(points))
-    layer = np.full(len(points), export.LAYERS['cloth1'])
+    layer = np.full(len(points), export.LAYERS['leather1' if leather else 'cloth1'])
     x, y, z = points[:, 0] - marks['centre'][0], points[:, 1] - marks['centre'][1], points[:, 2]
     canvas = role('skirt') | role('bib') | role('edge') | role('band') | role('tie') | role('knot')
-    if not coated:
+    if leather:  # a hide's pebbled grain, lighter where it is scuffed
+        height += canvas * 0.00012 * (texture.grain(points, 0.0009, seed=171) - 0.5)
+        shade += canvas * (12 * (texture.grain(points, 0.0011, seed=173) - 0.5) + 18 * (texture.grain(points, 0.02, seed=175) - 0.5))
+        scuff = canvas & (texture.grain(points, 0.006, seed=177) > 0.8)
+        shade += 16 * scuff
+    elif not coated:
         height += canvas * 0.00009 * (np.sin(2 * np.pi * x / 0.0015) + np.sin(2 * np.pi * z / 0.0015))
-    shade += canvas * (3 if coated else 10) * (texture.grain(points, 0.0012, seed=145) - 0.5)
+    if not leather:
+        shade += canvas * (3 if coated else 10) * (texture.grain(points, 0.0012, seed=145) - 0.5)
     around = np.arctan2(x, y)
     hem_z = np.interp(around, *marks['hem'])
     up = z - hem_z  # metres above the hem
@@ -358,7 +433,7 @@ def paint(points, roles, normals, marks, wear=0.5, opened=None, dirt=0.0, coated
     # the hem: turned up and stitched; the red stripe above it, stitched along both edges
     shade -= STITCHED * skirt * _stitches(up - 0.012, x + y)
     height += 0.0005 * skirt * _ridge(up - 0.008, 0.004)
-    stripe = skirt & (up > STRIPE[0]) & (up < STRIPE[0] + STRIPE[1]) & (not coated)
+    stripe = skirt & (up > STRIPE[0]) & (up < STRIPE[0] + STRIPE[1]) & (not coated) & bool(cut['stripe'])
     layer = np.where(stripe, export.LAYERS['cloth2'], layer)
     shade -= STITCHED * stripe * (_stitches(up - STRIPE[0] - 0.003, x + y) + _stitches(up - STRIPE[0] - STRIPE[1] + 0.003, x + y))
     # the bib's edges: turned and stitched round
@@ -375,10 +450,28 @@ def paint(points, roles, normals, marks, wear=0.5, opened=None, dirt=0.0, coated
     shade -= SEAM_LINE * role('band') * _band(edge_gap - 0.0008, 0.0005)
     shade += 6 * tape - 10 * role('knot')
     grime = 0.7 * skirt * (1 - _smooth(0.0, 0.06, up)) + 0.4 * bib * (1 - _smooth(0.0, 0.08, marks['bib_top'] - z))
-    # the strap: webbing, its ribs running along it
+    # the strap: webbing, its ribs running along it; or leather as the apron, stitched along its edges
     strap = role('strap')
     layer = np.where(strap, export.LAYERS['leather1'], layer)
-    shade = np.where(strap, SHADE - 5 + 14 * (np.sin(2 * np.pi * (points @ np.array([0.3, 0.3, 0.9])) / 0.0016) > 0.6), shade)
+    if leather:
+        shade = np.where(strap, SHADE - 8 + 10 * (texture.grain(points, 0.0011, seed=179) - 0.5), shade)
+    else:
+        shade = np.where(strap, SHADE - 5 + 14 * (np.sin(2 * np.pi * (points @ np.array([0.3, 0.3, 0.9])) / 0.0016) > 0.6), shade)
+    # the patch pockets: raised, stitched round inside their edges, darker inside their mouths, a rivet at each top corner
+    rivet = np.zeros(len(points), bool)
+    radius_round = np.hypot(x, y)
+    for where, middle, top, width, tall in marks.get('pockets', ()):
+        on = bib if where == 'bib' else skirt
+        u = (x - middle) if where == 'bib' else (around - middle) * radius_round
+        v = top - z
+        inside = on & (np.abs(u) < width / 2) & (v > 0.0) & (v < tall)
+        rim = np.minimum(width / 2 - np.abs(u), np.minimum(v, tall - v))
+        height += 0.0009 * inside * _smooth(0.0, 0.003, rim)
+        shade -= SEAM_LINE * on * (_band(np.abs(u) - width / 2, 0.0005) * (v > 0) * (v < tall) + _band(v - tall, 0.0005) * (np.abs(u) < width / 2))
+        shade -= STITCHED * inside * _stitches(rim - 0.005, u + v)
+        shade -= 18 * inside * (1 - _smooth(0.0, 0.012, v))
+        for corner_u in (-width / 2 + 0.006, width / 2 - 0.006):
+            rivet |= on & (np.hypot(u - corner_u, v - 0.006) < 0.0035)
     # the badge: a light card with a photo, a bar code and lines of print; its clip and the strap's rings in metal
     badge = role('badge')
     corner, size = marks['badge']
@@ -397,8 +490,10 @@ def paint(points, roles, normals, marks, wear=0.5, opened=None, dirt=0.0, coated
     layer = np.where(badge, export.LAYERS['leather2'], layer)
     layer = np.where(role('clip'), export.LAYERS['metal2'], layer)
     shade = np.where(role('clip'), 190 - 30 * (texture.grain(points, 0.003, seed=149) > 0.7), shade)
-    layer = np.where(role('ring'), export.LAYERS['metal1'], layer)
+    layer = np.where(role('ring') | rivet, export.LAYERS['metal1'], layer)
     shade = np.where(role('ring'), 185, shade)
+    shade = np.where(rivet, 200, shade)
+    height += 0.0008 * rivet
     if opened is not None:
         shade *= 1.0 - AO_DARK * (1.0 - np.clip(opened, 0.0, 1.0))
     shade += wear * (22 * (texture.grain(points, 0.03, seed=151) - 0.5) + 8 * (texture.grain(points, 0.004, seed=153) - 0.5))
@@ -486,6 +581,10 @@ BELT_ROLES = 100  # a belt piece's role in `write_belt`'s joined roles: its own 
 # apron's stripe, the red bottle, the towel's stripes) the second, the leather of the belt, its pouches and the apron's
 # strap the first leather, the yellow bottle the second, dark metal (rings, the reader, snaps) the first metal, and
 # bright (the buckle, the clip, the badge's laminated card) the second. Each piece's own painter's channel -> the part's.
+# A leather apron (the bartender, 2026-12-09) takes the first leather and its rivets and rings the first metal; the belt over
+# it the second leather, its buckle the second metal, the towel the first cloth and its stripes the second, an opener the
+# first metal.
+LEATHER_CHANNELS = {'apron': {}, 'belt': {'leather1': 'leather2', 'leather2': 'cloth1', 'cloth1': 'cloth2'}}
 BELT_CHANNELS = {'apron': {'leather2': 'metal2'}, 'belt': {'leather2': 'cloth1', 'cloth1': 'cloth2', 'cloth2': 'leather2'}}
 
 
@@ -494,7 +593,8 @@ COATED_ROUGH = 0.32  # the splash-resistant apron's coated face: it carries a sh
 COATED_DARK = 0.6  # its coated face's shade against the canvas's: drawn darker so its row reads black under the sheen
 
 
-def write_belt(xatlas, ascii_dir, resources, body, number, apron, belt, bones, wear=0.5, apron_ao=None, belt_ao=None, dirt=0.0, coated=False):
+def write_belt(xatlas, ascii_dir, resources, body, number, apron, belt, bones, wear=0.5, apron_ao=None, belt_ao=None, dirt=0.0, coated=False,
+               channels=BELT_CHANNELS):
     """Lay out, paint and write the belt part (`number`) that carries the apron and the utility belt together (user,
     2026-12-05: so the neck slot is free for headgear): the belt's pieces rigid on the belt bone, the apron a skin
     weighted to `BONES` (it follows the chest, pelvis and thighs), both on one texture laid out together, each sheet's
@@ -526,7 +626,7 @@ def write_belt(xatlas, ascii_dir, resources, body, number, apron, belt, bones, w
         if mine.any():
             shade[mine], layer[mine], height[mine] = painted(mine)
     # one part, one set of channels: the pieces' materials shared out (`BELT_CHANNELS`)
-    for mine, moves in ((texel_roles < BELT_ROLES, BELT_CHANNELS['apron']), (texel_roles >= BELT_ROLES, BELT_CHANNELS['belt'])):
+    for mine, moves in ((texel_roles < BELT_ROLES, channels['apron']), (texel_roles >= BELT_ROLES, channels['belt'])):
         before = layer.copy()
         for source, target in moves.items():
             layer = np.where(mine & (before == export.LAYERS[source]), export.LAYERS[target], layer)
