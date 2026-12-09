@@ -24,6 +24,8 @@ READER = (np.radians(32), (0.085, 0.105, 0.036), (0.089, 0.034, 0.041))  # round
 HOLDER = (np.radians(-36), (0.082, 0.070, 0.044))  # an open pouch on the left front
 BOTTLE = (0.0155, 0.115, 0.024, 0.006)  # metres: a sauce bottle's radius, its body's height, its nozzle's height and tip radius
 TOWEL = (np.radians(-80), 0.11, 0.30, 0.004)  # where it hangs round the waist, its width, its length below the strap, its thickness
+TOWEL_ON_APRON = (np.radians(-40), 0.22)  # over a stiff leather apron's front, clear of the thigh it leaves bare on the hip
+# (bartender, 2026-12-09: on the hip the walking thigh came through the towel)
 TOWEL_ROWS, TOWEL_COLUMNS = 20, 9
 TOWEL_CLEAR = 0.010  # metres the towel's inside keeps off what is worn under it
 TOWEL_SWING = (0.25, 6.0, 4.0, 0.05)  # the fixed top's share of its length, then the danglymesh's period, tightness and
@@ -65,11 +67,11 @@ def _bottle(build, base, role, turns=20):
     _wound(build, faces, role)
 
 
-def made(bones, worn, pieces=PIECES):
+def made(bones, worn, pieces=PIECES, towel=None):
     """(vertices, faces, roles, marks) of the utility belt in body space over `worn` ((vertices, faces) of what is worn
     at the waist, the apron with it); `marks` where each pouch lies, for painting. `pieces` is what hangs on the strap
     (the design's belt, `design`): the reader's pouch with the pack, the holder, its bottles, the towel, a bottle opener;
-    none of them, a plain belt and its buckle."""
+    none of them, a plain belt and its buckle. `towel` is (where round the waist, length) when not `TOWEL`'s."""
     centre = np.asarray(bones['belt_g'], float)[:3, 3]
     angle = np.arange(AROUND) * 2 * np.pi / AROUND
     ways = np.stack([np.sin(angle), np.cos(angle), np.zeros(AROUND)], axis=1)
@@ -110,7 +112,7 @@ def made(bones, worn, pieces=PIECES):
     if 'opener' in pieces:
         marks['opener'] = _opener(build, centre, bottom, worn, at_radius)
     if 'towel' in pieces:
-        _towel(build, centre, top, worn, at_radius, marks)
+        _towel(build, centre, top, worn, at_radius, marks, towel)
     v, f, role = build.mesh()
     return v, f, role, marks
 
@@ -133,9 +135,11 @@ def _opener(build, centre, bottom, worn, at_radius):
     return frame, corner, np.asarray(plate, float)
 
 
-def _towel(build, centre, top, worn, at_radius, marks):
-    """The towel: looped over the strap, hanging on the left hip over what is worn (`hang`)."""
+def _towel(build, centre, top, worn, at_radius, marks, placed=None):
+    """The towel: looped over the strap, hanging on the left hip over what is worn (`hang`), or where `placed` says."""
     at, width, length, towel_thick = TOWEL
+    if placed is not None:
+        at, length = placed
     frame = _frame(at)
     over = at_radius(at) + 0.004
     across = np.linspace(-width / 2, width / 2, TOWEL_COLUMNS)
