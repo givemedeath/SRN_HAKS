@@ -14,7 +14,7 @@
     "welding-station": {"kind": "prop", "type": "welding-station", "variant": "Red welder cart with gas bottles and a mask.", "subject": "red welder cart with gas bottles and a welding mask", "box": [637, 746, 769, 886]},
     "heavy-workbench": {"kind": "prop", "type": "workbench", "same": "ghost-riders/repair-bench", "subject": "heavy steel workbench under a pegboard of wrenches", "box": [794, 763, 1019, 886]},
     "parts-rack": {"kind": "prop", "type": "shelf-unit", "same": "ghost-riders/parts-rack", "subject": "steel rack of engine blocks and parts crates", "box": [1040, 747, 1246, 886]},
-    "tool-chest": {"kind": "prop", "type": "tool-chest", "same": "shiawase-barrens/tool-cart", "subject": "red rolling tool chest", "box": [1286, 749, 1429, 886]},
+    "tool-chest": {"kind": "prop", "type": "tool-chest", "same": "street-doc/tool-cabinet", "subject": "red rolling tool chest", "box": [1286, 749, 1429, 886]},
     "scrap-bin": {"kind": "prop", "type": "dumpster", "variant": "Open skip of scrap body parts lettered Scrap.", "subject": "open skip full of scrap body parts", "box": [6, 935, 202, 1042]},
     "fence-section": {"kind": "prop", "type": "fence-section", "same": "ares-depot/fence-section", "subject": "chain-link fence section with razor wire on striped footings", "box": [207, 926, 376, 1042]},
     "garage-door": {"kind": "prop", "type": "dock-door", "variant": "Branding: roll-up door painted with the gear emblem over a hazard sill.", "subject": "roll-up garage door painted with a gear emblem", "box": [391, 925, 560, 1041]},

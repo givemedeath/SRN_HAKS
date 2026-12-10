@@ -32,7 +32,7 @@
     "gas-rack": {"kind": "prop", "type": "gas-cylinders", "subject": "rack of medical gas cylinders", "box": [722, 936, 774, 998]},
     "utility-sink": {"kind": "prop", "type": "utility-sink", "subject": "steel utility sink on legs", "box": [812, 936, 868, 998]},
     "workbench": {"kind": "prop", "type": "workbench", "same": "ghost-riders/repair-bench", "subject": "steel repair workbench with drawers and tools", "box": [905, 930, 1020, 992]},
-    "tool-cabinet": {"kind": "prop", "type": "tool-chest", "same": "shiawase-barrens/tool-cart", "subject": "red rolling tool chest", "box": [1037, 938, 1112, 1002]},
+    "tool-cabinet": {"kind": "prop", "type": "tool-chest", "subject": "red rolling tool chest", "box": [1037, 938, 1112, 1002]},
     "doc-stool": {"kind": "prop", "type": "stool", "subject": "wheeled round stool", "box": [1141, 940, 1190, 1000]}
   }
 }

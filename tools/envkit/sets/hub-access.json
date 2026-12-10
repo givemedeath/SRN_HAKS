@@ -23,7 +23,7 @@
     "lit-barrier": {"kind": "prop", "type": "concrete-barrier", "same": "saeder-krupp-yard/utility-barrier", "subject": "long concrete barrier with an amber light strip", "box": [178, 738, 360, 812]},
     "bollards": {"kind": "prop", "type": "bollard", "same": "council-hall/security-bollard", "subject": "pair of steel bollards with light bands", "box": [373, 733, 482, 804]},
     "spike-strip": {"kind": "prop", "type": "spike-strip", "subject": "retractable tyre spike strip", "box": [490, 758, 634, 800]},
-    "wedge-barrier": {"kind": "prop", "type": "concrete-barrier", "same": "ares-depot/concrete-barrier", "subject": "low concrete wedge barrier", "box": [640, 756, 760, 804]},
+    "wedge-barrier": {"kind": "prop", "type": "concrete-barrier", "variant": "Low concrete wedge block.", "subject": "low concrete wedge barrier", "box": [640, 756, 760, 804]},
     "fence-run": {"kind": "prop", "type": "fence-section", "same": "ares-depot/fence-section", "subject": "chain-link fence run with barbed wire", "box": [768, 736, 974, 814]},
     "razor-fence": {"kind": "prop", "type": "fence-section", "same": "ares-depot/fence-section", "subject": "chain-link fence panel topped with a razor-wire coil", "box": [983, 727, 1097, 816]},
     "fence-gate": {"kind": "prop", "type": "vehicle-gate", "variant": "Chain-link double swing gate with barbed wire.", "subject": "chain-link double swing gate", "box": [1116, 733, 1280, 816]},

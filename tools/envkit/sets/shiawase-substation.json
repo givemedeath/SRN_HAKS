@@ -9,7 +9,7 @@
     "building-front": {"kind": "building", "subject": "front elevation of a two-storey white utility control substation", "box": [844, 120, 1252, 312]},
     "building-rear": {"kind": "building", "subject": "rear service elevation of a two-storey white utility control substation", "box": [851, 349, 1256, 530]},
     "control-console": {"kind": "prop", "type": "console-desk", "same": "saeder-krupp-yard/office-desk", "subject": "hooded utility control console with screens and a chair", "box": [12, 657, 246, 810]},
-    "breaker-cabinet": {"kind": "prop", "type": "power-cabinet", "same": "shiawase-barrens/switchgear-cabinet", "subject": "four-bay electrical breaker cabinet", "box": [260, 661, 426, 810]},
+    "breaker-cabinet": {"kind": "prop", "type": "power-cabinet", "same": "neonet-hub/battery-cabinet", "subject": "four-bay electrical breaker cabinet", "box": [260, 661, 426, 810]},
     "transformer-bank": {"kind": "prop", "type": "transformer", "subject": "power transformer with four insulators and cooling fins", "box": [443, 642, 674, 810]},
     "junction-box": {"kind": "prop", "type": "power-cabinet", "same": "happenstance/electrical-box", "subject": "utility junction box on legs with conduit pipes", "box": [689, 670, 822, 810]},
     "maintenance-kiosk": {"kind": "prop", "type": "guard-booth", "variant": "Branding: square prefab kiosk, Shiawase livery.", "subject": "square prefab maintenance kiosk with a window", "box": [838, 656, 1021, 810]},

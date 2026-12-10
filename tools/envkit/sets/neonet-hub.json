@@ -15,7 +15,7 @@
     "matrix-kiosk": {"kind": "prop", "type": "access-terminal", "same": "ares-depot/checkpoint-terminal", "subject": "freestanding public data kiosk", "box": [894, 621, 1018, 790]},
     "turnstile": {"kind": "prop", "type": "turnstile", "variant": "Pair of turnstiles with violet glass gates.", "subject": "pair of security turnstiles with glass gates", "box": [1037, 653, 1223, 788]},
     "cable-bundle": {"kind": "prop", "type": "conduit", "variant": "Wall bundle of blue and violet cables on brackets.", "subject": "wall-mounted bundle of coloured cables on brackets", "box": [1237, 614, 1445, 789]},
-    "battery-cabinet": {"kind": "prop", "type": "power-cabinet", "same": "shiawase-barrens/switchgear-cabinet", "subject": "three-bay battery backup cabinet", "box": [7, 847, 182, 1020]},
+    "battery-cabinet": {"kind": "prop", "type": "power-cabinet", "variant": "Three-bay UPS cabinet with status screens.", "unbranded": true, "subject": "three-bay battery backup cabinet", "box": [7, 847, 182, 1020]},
     "checkpoint-terminal": {"kind": "prop", "type": "access-terminal", "same": "ares-depot/checkpoint-terminal", "subject": "freestanding checkpoint terminal with a fingerprint scanner", "box": [206, 852, 299, 1017]},
     "exterior-camera": {"kind": "prop", "type": "security-camera", "same": "stuffer-shack/security-camera", "subject": "wall-mounted security camera", "box": [326, 855, 462, 1013]},
     "wall-sign": {"kind": "prop", "type": "storefront-sign", "variant": "Branding: dark NeoNET Matrix Services Hub panel.", "subject": "wall-mounted corporate sign reading NeoNET", "box": [467, 896, 691, 1007]},

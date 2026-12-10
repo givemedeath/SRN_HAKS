@@ -10,7 +10,7 @@
     "building-yard": {"kind": "building", "subject": "yard elevation of a grey industrial vehicle plant with loading doors and silos", "box": [552, 485, 1062, 600]},
     "utility-truck": {"kind": "prop", "type": "utility-truck", "subject": "white and yellow service truck", "box": [5, 926, 166, 1018]},
     "work-drone": {"kind": "prop", "type": "excavator", "subject": "tracked yellow excavator work drone", "box": [170, 903, 330, 1018]},
-    "tool-cabinet": {"kind": "prop", "type": "tool-chest", "same": "shiawase-barrens/tool-cart", "subject": "red rolling tool chest", "box": [332, 931, 405, 1015]},
+    "tool-cabinet": {"kind": "prop", "type": "tool-chest", "same": "street-doc/tool-cabinet", "subject": "red rolling tool chest", "box": [332, 931, 405, 1015]},
     "engine-hoist": {"kind": "prop", "type": "engine-hoist", "subject": "red workshop engine hoist with a chain", "box": [408, 922, 490, 1020]},
     "parts-rack": {"kind": "prop", "type": "shelf-unit", "variant": "Steel pallet rack of parts bins and boxes.", "subject": "steel pallet rack of parts bins", "box": [489, 916, 582, 1017]},
     "welding-station": {"kind": "prop", "type": "welding-station", "subject": "welding bench with gas bottles and a red screen", "box": [584, 924, 708, 1015]},

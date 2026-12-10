@@ -17,7 +17,7 @@
     "parts-cabinet": {"kind": "prop", "type": "storage-cabinet", "variant": "Two-door glazed cabinet of parts bins.", "subject": "glass-door cabinet of parts bins", "box": [1258, 647, 1437, 821]},
     "cage-barrier": {"kind": "prop", "type": "fence-section", "variant": "Indoor steel mesh safety cage with hazard stripes.", "subject": "steel mesh safety cage barrier with hazard stripes", "box": [4, 869, 230, 1025]},
     "security-console": {"kind": "prop", "type": "console-desk", "same": "ares-depot/surveillance-console", "subject": "security console of six screens with a desk and a chair", "box": [235, 871, 451, 1032]},
-    "tool-chest": {"kind": "prop", "type": "tool-chest", "same": "shiawase-barrens/tool-cart", "subject": "red rolling tool chest", "box": [453, 882, 597, 1030]},
+    "tool-chest": {"kind": "prop", "type": "tool-chest", "same": "street-doc/tool-cabinet", "subject": "red rolling tool chest", "box": [453, 882, 597, 1030]},
     "crate-set": {"kind": "prop", "type": "hard-case", "same": "pulse-tech/case-stack", "subject": "group of three hard equipment cases", "box": [604, 878, 785, 1032]},
     "wall-sign": {"kind": "prop", "type": "storefront-sign", "variant": "Branding: lit white Mitsuhama panel sign.", "subject": "lit wall-mounted corporate sign reading Mitsuhama", "box": [792, 905, 984, 1000]},
     "pylon-sign": {"kind": "prop", "type": "pylon-sign", "variant": "Branding: Mitsuhama Robotics Fab Lab pylon.", "subject": "freestanding corporate pylon sign reading Mitsuhama Robotics Fab Lab", "box": [981, 871, 1067, 1032]},
