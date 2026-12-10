@@ -36,7 +36,7 @@
     "forklift": {"kind": "prop", "type": "forklift", "same": "saeder-krupp-yard/forklift", "subject": "yellow forklift truck", "box": [29, 637, 123, 714]},
     "pallet-jack": {"kind": "prop", "type": "pallet-jack", "subject": "yellow manual pallet jack", "box": [165, 640, 232, 713]},
     "generator": {"kind": "prop", "type": "generator", "same": "night-bazaar/generator", "subject": "yellow enclosed generator on a wheeled frame", "box": [269, 647, 361, 711]},
-    "light-tower": {"kind": "prop", "type": "floodlight", "variant": "Portable light tower: four lamps on a mast over a wheeled trailer.", "subject": "portable light tower on a wheeled trailer", "box": [392, 641, 464, 714]},
+    "light-tower": {"kind": "prop", "type": "floodlight", "subject": "portable light tower on a wheeled trailer", "box": [392, 641, 464, 714]},
     "security-camera": {"kind": "prop", "type": "security-camera", "same": "stuffer-shack/security-camera", "subject": "pole-mounted dome security camera", "box": [495, 640, 548, 712]},
     "utility-cabinet": {"kind": "prop", "type": "power-cabinet", "same": "happenstance/utility-cabinet", "subject": "grey two-door electrical and data cabinet", "box": [585, 644, 677, 711]},
     "dumpster": {"kind": "prop", "type": "dumpster", "variant": "Green steel dumpster with a black lid.", "subject": "green steel dumpster", "box": [696, 650, 791, 716]},

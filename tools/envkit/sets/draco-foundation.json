@@ -18,7 +18,7 @@
     "beam-gate": {"kind": "prop", "type": "turnstile", "variant": "Glass-wing gate between posts with a red beam.", "subject": "glass-wing access gate with a red beam", "box": [296, 947, 424, 1008]},
     "scanner-arch": {"kind": "prop", "type": "scanner-arch", "same": "hub-access/scanner-arch", "subject": "walk-through security scanner arch", "box": [429, 923, 510, 1012]},
     "executive-desk": {"kind": "prop", "type": "executive-desk", "variant": "Dark wooden L-desk with two terminals, no backdrop.", "subject": "dark wooden executive desk with two terminals", "box": [577, 840, 722, 907]},
-    "office-chair": {"kind": "prop", "type": "office-chair", "subject": "black leather office chair", "box": [737, 832, 778, 897]},
+    "office-chair": {"kind": "prop", "type": "office-chair", "skip": "Stock placeable: [mdrn]Chair, Desk (Black/Dark Gray), row 1416.", "subject": "black leather office chair", "box": [737, 832, 778, 897]},
     "sofa": {"kind": "prop", "type": "sofa", "subject": "dark leather two-seat sofa", "box": [574, 953, 670, 1010]},
     "conference-table": {"kind": "prop", "type": "table-and-chairs", "variant": "Rectangular wooden conference table with six chairs.", "subject": "rectangular wooden conference table with six chairs", "box": [670, 905, 785, 970]},
     "credenza": {"kind": "prop", "type": "storage-cabinet", "variant": "Low wooden credenza with two drawers.", "subject": "low wooden credenza", "box": [712, 972, 775, 1010]},

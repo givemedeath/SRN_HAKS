@@ -80,6 +80,6 @@
     "council-wall-screen": {"kind": "prop", "type": "wall-monitor", "same": "council-hall/wall-display-monitor", "subject": "large wall-mounted display monitor", "box": [1086, 789, 1169, 850]},
     "council-seal-plaque": {"kind": "prop", "type": "storefront-sign", "variant": "Branding: round seal of the gold Council emblem on a dark disc.", "subject": "round dark seal plaque of the gold Council mountain and laurel emblem", "box": [1171, 780, 1242, 852], "notes": "Ignore the caption."},
     "translation-and-audio-console": {"kind": "prop", "type": "console-desk", "variant": "Interpreter audio console with a mixer, a screen and headphones.", "subject": "interpreter audio console desk with a mixer, a screen and headphones", "box": [1246, 792, 1346, 858], "notes": "Ignore the caption."},
-    "executive-conference-chair": {"kind": "prop", "type": "office-chair", "same": "draco-foundation/office-chair", "subject": "black leather office chair", "box": [1350, 788, 1441, 846]}
+    "executive-conference-chair": {"kind": "prop", "type": "office-chair", "skip": "Stock placeable: [mdrn]Chair, Desk (Black/Dark Gray), row 1416.", "subject": "black leather office chair", "box": [1350, 788, 1441, 846]}
   }
 }

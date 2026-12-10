@@ -15,7 +15,7 @@
     "med-cabinet": {"kind": "prop", "type": "storage-cabinet", "same": "street-doc/medical-cabinet", "subject": "glass-door medical supply cabinet", "box": [869, 619, 1035, 792]},
     "monitoring-station": {"kind": "prop", "type": "console-desk", "same": "ares-depot/surveillance-console", "subject": "nurse monitoring station with five screens", "box": [1045, 628, 1294, 791]},
     "records-terminal": {"kind": "prop", "type": "access-terminal", "same": "ares-depot/checkpoint-terminal", "subject": "secure records terminal with a lock screen", "box": [1310, 621, 1439, 793]},
-    "specimen-fridge": {"kind": "prop", "type": "fridge", "same": "evo-clinic/specimen-fridge", "subject": "glass-door specimen refrigerator", "box": [7, 839, 166, 1026]},
+    "specimen-fridge": {"kind": "prop", "type": "fridge", "skip": "Stock placeable: N! M3 Med, Fridge 01, row 16870.", "subject": "glass-door specimen refrigerator", "box": [7, 839, 166, 1026]},
     "wheelchair": {"kind": "prop", "type": "wheelchair", "subject": "powered wheelchair", "box": [179, 879, 313, 1020]},
     "gurney": {"kind": "prop", "type": "gurney", "same": "chop-shop-clinic/gurney", "subject": "padded patient gurney with side rails", "box": [315, 880, 530, 1015]},
     "pylon-sign": {"kind": "prop", "type": "pylon-sign", "variant": "Branding: lit Hargreaves wayfinding pylon.", "subject": "freestanding wayfinding pylon sign reading Hargreaves Gerontology Clinic", "box": [550, 838, 690, 1020]},
