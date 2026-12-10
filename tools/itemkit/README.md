@@ -42,6 +42,7 @@ The `tools/itemkit` package provides single-image 3D generation, geometric fitti
 - `[native.py:compile_package]` / `[native.py:ascii_model]` / `[native.py:write_verified_hak]` / `[native_stack.py]` - Export diffuse composite models, compile binary MDLs, verify collision namespaces, and assemble verified HAK archives.
 - `[firearm_package.py:compile_package]` - Compile isolated Sling multipart firearm packages with per-color whole meshes.
 - `[shield_native.py:compile_package]` - Compile single-model shield packages with opaque fittings and alpha panes.
+- `[jointed.py]` / `[chain_motion.py]` / `[jointed_wave8.py]` / `[jointed_cut.py]` - Jointed weapons (chain, nunchaku, whip): code-built pieces and donor-baked atlas, swing clips the weapon plays with the body, and wave 8's four recipes. See `docs/items/jointed-weapons.md`.
 - `[skinned_native.py:audit]` / `[onehand_fire_motion.py:build]` - Export and verify skinned native weapon models and firing animations.
 - `[smoke_blender.py]` / `[smoke_recovery_blender.py]` / `[smoke_review_blender.py]` / `[smoke_shadow_blender.py]` - CPU/Blender integration smoke tests for fitting, recovery, rendering, and shadow proxy installation.
 - `[verification.py:VerificationPass]` - Operation-local byte verification pass avoiding persistent unverified caches.

@@ -2237,6 +2237,10 @@
       "tools/headkit/common.py",
       "tools/headkit/native_reader.py"
     ],
+    "tools/itemkit/chain_motion.py": [
+      "tools/headkit/common.py",
+      "tools/phenomorpher/phenomorpher/engine/native_motion.py"
+    ],
     "tools/itemkit/client_capture.py": [
       "tools/armorkit/__init__.py",
       "tools/armorkit/client.py",
@@ -2399,6 +2403,19 @@
       "tools/headkit/common.py",
       "tools/itemkit/geometry.py",
       "tools/itemkit/routes.py"
+    ],
+    "tools/itemkit/jointed.py": [],
+    "tools/itemkit/jointed_cut.py": [],
+    "tools/itemkit/jointed_wave8.py": [
+      "tools/headkit/common.py",
+      "tools/itemkit/__init__.py",
+      "tools/itemkit/chain_motion.py",
+      "tools/itemkit/family_contract.py",
+      "tools/itemkit/fixture.py",
+      "tools/itemkit/jointed.py",
+      "tools/itemkit/native.py",
+      "tools/itemkit/review_session.py",
+      "tools/phenomorpher/phenomorpher/engine/anim_library.py"
     ],
     "tools/itemkit/miss_patch.py": [
       "tools/headkit/common.py",
@@ -2616,6 +2633,9 @@
       "tools/itemkit/parts.py",
       "tools/itemkit/test_itemkit.py"
     ],
+    "tools/itemkit/test_chain_motion.py": [
+      "tools/itemkit/chain_motion.py"
+    ],
     "tools/itemkit/test_combat_clip_pilot.py": [
       "tools/itemkit/__init__.py",
       "tools/itemkit/combat_clip_pilot.py"
@@ -2722,6 +2742,10 @@
       "tools/itemkit/runner.py",
       "tools/itemkit/textures.py",
       "tools/itemkit/transfer.py"
+    ],
+    "tools/itemkit/test_jointed.py": [
+      "tools/itemkit/jointed.py",
+      "tools/phenomorpher/phenomorpher/engine/anim_library.py"
     ],
     "tools/itemkit/test_material_palette.py": [
       "tools/itemkit/textures.py"
@@ -7057,6 +7081,9 @@
       "srn_body",
       "srn_weapon"
     ],
+    "tools/itemkit/jointed_wave8.py": [
+      "srn_weapon"
+    ],
     "tools/itemkit/native_stack.py": [
       "srn_body"
     ],
@@ -7068,6 +7095,10 @@
       "srn_body"
     ],
     "tools/itemkit/test_firearm_fx_pilot.py": [
+      "srn_body",
+      "srn_weapon"
+    ],
+    "tools/itemkit/test_jointed.py": [
       "srn_body",
       "srn_weapon"
     ],
@@ -7596,6 +7627,7 @@
     "tools/itemkit/test_autofit.py",
     "tools/itemkit/test_burst_sounds.py",
     "tools/itemkit/test_catalog_object.py",
+    "tools/itemkit/test_chain_motion.py",
     "tools/itemkit/test_combat_clip_pilot.py",
     "tools/itemkit/test_conditioning.py",
     "tools/itemkit/test_curved_caps.py",
@@ -7611,6 +7643,7 @@
     "tools/itemkit/test_fixture_placement.py",
     "tools/itemkit/test_greatsword.py",
     "tools/itemkit/test_itemkit.py",
+    "tools/itemkit/test_jointed.py",
     "tools/itemkit/test_material_palette.py",
     "tools/itemkit/test_metal_treatment.py",
     "tools/itemkit/test_miss_patch.py",
