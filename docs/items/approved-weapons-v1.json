@@ -575,6 +575,75 @@
       "sourceArchive": "sr65882fcdh.hak",
       "status": "user-approved",
       "family": "F8"
+    },
+    {
+      "id": "sr4-victorinox-memory-blade-92083024bb",
+      "name": "Victorinox Memory Blade",
+      "blueprints": [
+        "sr8be642a3"
+      ],
+      "sourceArchive": "sr8be642a3h.hak",
+      "status": "user-approved",
+      "family": "F1"
+    },
+    {
+      "id": "sr4-az-150-stun-baton-6814da7647",
+      "name": "AZ-150 Stun Baton",
+      "blueprints": [
+        "sr01fdfcd3"
+      ],
+      "sourceArchive": "sr01fdfcd3h.hak",
+      "status": "user-approved",
+      "family": "F2",
+      "replacesStock": [
+        "wswls_b_091.mdl",
+        "wswls_m_091.mdl",
+        "wswls_t_091.mdl"
+      ]
+    },
+    {
+      "id": "sr4-colt-manhunter-c3eaecaa8e",
+      "name": "Colt Manhunter",
+      "blueprints": [
+        "src3eaecaa_9"
+      ],
+      "sourceArchive": "src3eaecaah.hak",
+      "status": "user-approved",
+      "family": "F7"
+    },
+    {
+      "id": "sr4-steyr-tmp-351213c494",
+      "name": "Steyr TMP",
+      "blueprints": [
+        "sr351213c4_9"
+      ],
+      "sourceArchive": "sr351213c4h.hak",
+      "status": "user-approved",
+      "family": "F7",
+      "sharedPlaceholders": [
+        "wbwsl_m_019.mdl",
+        "wbwsl_t_019.mdl"
+      ]
+    },
+    {
+      "id": "sr4-uzi-iv-bba70b9875",
+      "name": "Uzi IV",
+      "blueprints": [
+        "srbba70b98_9"
+      ],
+      "sourceArchive": "srbba70b98h.hak",
+      "status": "user-approved",
+      "family": "F8"
+    },
+    {
+      "id": "sr4-fn-har-7eed1f3941",
+      "name": "FN HAR",
+      "blueprints": [
+        "sr7eed1f39_9"
+      ],
+      "sourceArchive": "sr7eed1f39h.hak",
+      "status": "user-approved",
+      "family": "F8"
     }
   ],
   "resources": [
@@ -1849,7 +1918,7 @@
     },
     {
       "path": "srn_2da/baseitems.2da",
-      "sha256": "99ffb9b08b7ddc9413e01130aa60abd0e8afa5db8d30ef1031d6551f6b3c562a",
+      "sha256": "180553e39ff61d1339150680ab8475b2420f640c58fe195a663a1c111b1c2363",
       "bytes": 133484,
       "resourceType": 2017,
       "item": "colt-l36-pistol",
@@ -4546,6 +4615,557 @@
       "sha256": "5a233bcd23230f7f552fe8d610bfcead04bd39c92019238f47fb9e5e7e8b95b0",
       "bytes": 744,
       "resourceType": 2025
+    },
+    {
+      "item": "sr4-victorinox-memory-blade-92083024bb",
+      "sourceArchive": "sr8be642a3h.hak",
+      "sourceResource": "iwswdg_b_161.dds",
+      "approvedSourceSha256": "6c7f071870b0bd5fd75e7c69ed76fb1ee1d3ac18f5cf0a6e8ef73b7b6fb6884d",
+      "path": "srn_weapon/iwswdg_b_161.dds",
+      "sha256": "6c7f071870b0bd5fd75e7c69ed76fb1ee1d3ac18f5cf0a6e8ef73b7b6fb6884d",
+      "bytes": 1412,
+      "resourceType": 2033
+    },
+    {
+      "item": "sr4-victorinox-memory-blade-92083024bb",
+      "sourceArchive": "sr8be642a3h.hak",
+      "sourceResource": "iwswdg_b_161.tga",
+      "approvedSourceSha256": "df6844e0a29bd7a5760d6385b6f881258625e57c790a1e0d1a0aa03f025bdf66",
+      "path": "srn_weapon/iwswdg_b_161.tga",
+      "sha256": "df6844e0a29bd7a5760d6385b6f881258625e57c790a1e0d1a0aa03f025bdf66",
+      "bytes": 4140,
+      "resourceType": 3
+    },
+    {
+      "item": "sr4-victorinox-memory-blade-92083024bb",
+      "sourceArchive": "sr8be642a3h.hak",
+      "sourceResource": "iwswdg_m_161.dds",
+      "approvedSourceSha256": "f7cab42537a02c62ffeddcbe170ffd550861f62a83bb76ae81fc4e650433caa2",
+      "path": "srn_weapon/iwswdg_m_161.dds",
+      "sha256": "f7cab42537a02c62ffeddcbe170ffd550861f62a83bb76ae81fc4e650433caa2",
+      "bytes": 1412,
+      "resourceType": 2033
+    },
+    {
+      "item": "sr4-victorinox-memory-blade-92083024bb",
+      "sourceArchive": "sr8be642a3h.hak",
+      "sourceResource": "iwswdg_m_161.tga",
+      "approvedSourceSha256": "e88ed3ebf73b5016f3754666d56746b4a13107626267131b4bf827c31684c60b",
+      "path": "srn_weapon/iwswdg_m_161.tga",
+      "sha256": "e88ed3ebf73b5016f3754666d56746b4a13107626267131b4bf827c31684c60b",
+      "bytes": 4140,
+      "resourceType": 3
+    },
+    {
+      "item": "sr4-victorinox-memory-blade-92083024bb",
+      "sourceArchive": "sr8be642a3h.hak",
+      "sourceResource": "iwswdg_t_161.dds",
+      "approvedSourceSha256": "ed2abd031183208c7deb7064af7d24389fa4110e19358434fed013b68d125049",
+      "path": "srn_weapon/iwswdg_t_161.dds",
+      "sha256": "ed2abd031183208c7deb7064af7d24389fa4110e19358434fed013b68d125049",
+      "bytes": 1412,
+      "resourceType": 2033
+    },
+    {
+      "item": "sr4-victorinox-memory-blade-92083024bb",
+      "sourceArchive": "sr8be642a3h.hak",
+      "sourceResource": "iwswdg_t_161.tga",
+      "approvedSourceSha256": "3134265865a58778545bbd35fb715a86bb1fbc7bd033000ef10d93b70589d47d",
+      "path": "srn_weapon/iwswdg_t_161.tga",
+      "sha256": "3134265865a58778545bbd35fb715a86bb1fbc7bd033000ef10d93b70589d47d",
+      "bytes": 4140,
+      "resourceType": 3
+    },
+    {
+      "item": "sr4-victorinox-memory-blade-92083024bb",
+      "sourceArchive": "sr8be642a3h.hak",
+      "sourceResource": "sr8be642a3_16.dds",
+      "approvedSourceSha256": "2dbfb0ade3c08d7aa15a3b2833a0582036c4a2a7e492d069ed6422313b83c39f",
+      "path": "srn_weapon/sr8be642a3_16.dds",
+      "sha256": "2dbfb0ade3c08d7aa15a3b2833a0582036c4a2a7e492d069ed6422313b83c39f",
+      "bytes": 2796236,
+      "resourceType": 2033
+    },
+    {
+      "item": "sr4-victorinox-memory-blade-92083024bb",
+      "sourceArchive": "sr8be642a3h.hak",
+      "sourceResource": "sr8be642a3_16.tga",
+      "approvedSourceSha256": "3269bfb0661352d90b4d2000b2c12d4896f1e671d7b0682305bfb05571096359",
+      "path": "srn_weapon/sr8be642a3_16.tga",
+      "sha256": "3269bfb0661352d90b4d2000b2c12d4896f1e671d7b0682305bfb05571096359",
+      "bytes": 12582956,
+      "resourceType": 3
+    },
+    {
+      "item": "sr4-victorinox-memory-blade-92083024bb",
+      "sourceArchive": "sr8be642a3h.hak",
+      "sourceResource": "wswdg_b_161.mdl",
+      "approvedSourceSha256": "34254fafb693e2fb58546eae0c01467b46fe16e0be2e3ba047cb9fe7c083474b",
+      "path": "srn_weapon/wswdg_b_161.mdl",
+      "sha256": "34254fafb693e2fb58546eae0c01467b46fe16e0be2e3ba047cb9fe7c083474b",
+      "bytes": 79956,
+      "resourceType": 2002
+    },
+    {
+      "item": "sr4-victorinox-memory-blade-92083024bb",
+      "sourceArchive": "sr8be642a3h.hak",
+      "sourceResource": "wswdg_m_161.mdl",
+      "approvedSourceSha256": "de96df8d557191aa60df275bcd40ae6356cb7f1c6b9a10701cdaba8ad3bea238",
+      "path": "srn_weapon/wswdg_m_161.mdl",
+      "sha256": "de96df8d557191aa60df275bcd40ae6356cb7f1c6b9a10701cdaba8ad3bea238",
+      "bytes": 140692,
+      "resourceType": 2002
+    },
+    {
+      "item": "sr4-victorinox-memory-blade-92083024bb",
+      "sourceArchive": "sr8be642a3h.hak",
+      "sourceResource": "wswdg_t_161.mdl",
+      "approvedSourceSha256": "0430ceed7441b78621e105885258e3e7748cc8ea93e63c9890c23215622bffaa",
+      "path": "srn_weapon/wswdg_t_161.mdl",
+      "sha256": "0430ceed7441b78621e105885258e3e7748cc8ea93e63c9890c23215622bffaa",
+      "bytes": 456620,
+      "resourceType": 2002
+    },
+    {
+      "item": "sr4-victorinox-memory-blade-92083024bb",
+      "sourceArchive": "sr8be642a3m.mod",
+      "sourceResource": "sr8be642a3.uti",
+      "approvedSourceSha256": "180ec81c817e6447b4efe1024a741173a4d3522cfacae4e1490b584fef676a9a",
+      "path": "srn_weapon/sr8be642a3.uti",
+      "sha256": "180ec81c817e6447b4efe1024a741173a4d3522cfacae4e1490b584fef676a9a",
+      "bytes": 749,
+      "resourceType": 2025
+    },
+    {
+      "item": "sr4-az-150-stun-baton-6814da7647",
+      "sourceArchive": "sr01fdfcd3h.hak",
+      "sourceResource": "iwswls_b_091.dds",
+      "approvedSourceSha256": "fb043f78ed87ee908264fdb43aa0bb31599876c7b3983cda5cb4a1fc527c6429",
+      "path": "srn_weapon/iwswls_b_091.dds",
+      "sha256": "fb043f78ed87ee908264fdb43aa0bb31599876c7b3983cda5cb4a1fc527c6429",
+      "bytes": 5540,
+      "resourceType": 2033
+    },
+    {
+      "item": "sr4-az-150-stun-baton-6814da7647",
+      "sourceArchive": "sr01fdfcd3h.hak",
+      "sourceResource": "iwswls_b_091.tga",
+      "approvedSourceSha256": "de0adf912158fb1854055198ce628e221f5b36d1e5a4b39418778dd19a41cbf7",
+      "path": "srn_weapon/iwswls_b_091.tga",
+      "sha256": "de0adf912158fb1854055198ce628e221f5b36d1e5a4b39418778dd19a41cbf7",
+      "bytes": 16428,
+      "resourceType": 3
+    },
+    {
+      "item": "sr4-az-150-stun-baton-6814da7647",
+      "sourceArchive": "sr01fdfcd3h.hak",
+      "sourceResource": "iwswls_m_091.dds",
+      "approvedSourceSha256": "903c1e80dedb19fbe53a0db1fd2f6fadf0df8e686078db80b0e5c1bc22658f75",
+      "path": "srn_weapon/iwswls_m_091.dds",
+      "sha256": "903c1e80dedb19fbe53a0db1fd2f6fadf0df8e686078db80b0e5c1bc22658f75",
+      "bytes": 5540,
+      "resourceType": 2033
+    },
+    {
+      "item": "sr4-az-150-stun-baton-6814da7647",
+      "sourceArchive": "sr01fdfcd3h.hak",
+      "sourceResource": "iwswls_m_091.tga",
+      "approvedSourceSha256": "3759383c29600f2fa5754e4115c5ad7db954728aacb16ed4597e43e90ed5987a",
+      "path": "srn_weapon/iwswls_m_091.tga",
+      "sha256": "3759383c29600f2fa5754e4115c5ad7db954728aacb16ed4597e43e90ed5987a",
+      "bytes": 16428,
+      "resourceType": 3
+    },
+    {
+      "item": "sr4-az-150-stun-baton-6814da7647",
+      "sourceArchive": "sr01fdfcd3h.hak",
+      "sourceResource": "iwswls_t_091.dds",
+      "approvedSourceSha256": "75dceaa38a760da444cdad6dada261e3659dd2609ec0bce71032fb12aaee8ef6",
+      "path": "srn_weapon/iwswls_t_091.dds",
+      "sha256": "75dceaa38a760da444cdad6dada261e3659dd2609ec0bce71032fb12aaee8ef6",
+      "bytes": 5540,
+      "resourceType": 2033
+    },
+    {
+      "item": "sr4-az-150-stun-baton-6814da7647",
+      "sourceArchive": "sr01fdfcd3h.hak",
+      "sourceResource": "iwswls_t_091.tga",
+      "approvedSourceSha256": "177e3befe0b9412b4cdea48f99ec8b72a2e4fdcd392f37b6c7ed0dd13bc3e11d",
+      "path": "srn_weapon/iwswls_t_091.tga",
+      "sha256": "177e3befe0b9412b4cdea48f99ec8b72a2e4fdcd392f37b6c7ed0dd13bc3e11d",
+      "bytes": 16428,
+      "resourceType": 3
+    },
+    {
+      "item": "sr4-az-150-stun-baton-6814da7647",
+      "sourceArchive": "sr01fdfcd3h.hak",
+      "sourceResource": "sr01fdfcd3_09.dds",
+      "approvedSourceSha256": "1791ca51bfe5286266b4472bb732b69ec73589e0d1e5f4c7b04ce479e0f6d845",
+      "path": "srn_weapon/sr01fdfcd3_09.dds",
+      "sha256": "1791ca51bfe5286266b4472bb732b69ec73589e0d1e5f4c7b04ce479e0f6d845",
+      "bytes": 2796236,
+      "resourceType": 2033
+    },
+    {
+      "item": "sr4-az-150-stun-baton-6814da7647",
+      "sourceArchive": "sr01fdfcd3h.hak",
+      "sourceResource": "sr01fdfcd3_09.tga",
+      "approvedSourceSha256": "41a89638f4a98f3a956d6f534542d96904a28de06e1bd12fd134345be9a38616",
+      "path": "srn_weapon/sr01fdfcd3_09.tga",
+      "sha256": "41a89638f4a98f3a956d6f534542d96904a28de06e1bd12fd134345be9a38616",
+      "bytes": 12582956,
+      "resourceType": 3
+    },
+    {
+      "item": "sr4-az-150-stun-baton-6814da7647",
+      "sourceArchive": "sr01fdfcd3h.hak",
+      "sourceResource": "wswls_b_091.mdl",
+      "approvedSourceSha256": "3a113738056d218e39c70377fbb0d886c840f900daf782e25ce74b62d9c9964a",
+      "path": "srn_weapon/wswls_b_091.mdl",
+      "sha256": "3a113738056d218e39c70377fbb0d886c840f900daf782e25ce74b62d9c9964a",
+      "bytes": 125372,
+      "resourceType": 2002,
+      "replacesStock": true
+    },
+    {
+      "item": "sr4-az-150-stun-baton-6814da7647",
+      "sourceArchive": "sr01fdfcd3h.hak",
+      "sourceResource": "wswls_m_091.mdl",
+      "approvedSourceSha256": "eeea48faffcc30ecf358f34b50ef7c8e083111944f61a7f769c30194cfd4f6f8",
+      "path": "srn_weapon/wswls_m_091.mdl",
+      "sha256": "eeea48faffcc30ecf358f34b50ef7c8e083111944f61a7f769c30194cfd4f6f8",
+      "bytes": 201900,
+      "resourceType": 2002,
+      "replacesStock": true
+    },
+    {
+      "item": "sr4-az-150-stun-baton-6814da7647",
+      "sourceArchive": "sr01fdfcd3h.hak",
+      "sourceResource": "wswls_t_091.mdl",
+      "approvedSourceSha256": "9c4183d8eb3613de302a9ab522cc617e1e59986b6b8e39b083780f850ddb3cee",
+      "path": "srn_weapon/wswls_t_091.mdl",
+      "sha256": "9c4183d8eb3613de302a9ab522cc617e1e59986b6b8e39b083780f850ddb3cee",
+      "bytes": 790044,
+      "resourceType": 2002,
+      "replacesStock": true
+    },
+    {
+      "item": "sr4-az-150-stun-baton-6814da7647",
+      "sourceArchive": "sr01fdfcd3m.mod",
+      "sourceResource": "sr01fdfcd3.uti",
+      "approvedSourceSha256": "069b97386966257eb12615f909d006bbf58ea21f2955a8b392376a3c60e60fd9",
+      "path": "srn_weapon/sr01fdfcd3.uti",
+      "sha256": "e45d38cf020e77c5b419e515821ae1f38f4a73e1a3a2065eee48a6ee7094be8d",
+      "bytes": 743,
+      "resourceType": 2025
+    },
+    {
+      "item": "sr4-colt-manhunter-c3eaecaa8e",
+      "sourceArchive": "src3eaecaah.hak",
+      "sourceResource": "iwbwsl_b_019.tga",
+      "approvedSourceSha256": "737393c43e5100e502950245539b908aa90203b0e123a9a21745aa2f7a6ff783",
+      "path": "srn_weapon/iwbwsl_b_019.tga",
+      "sha256": "737393c43e5100e502950245539b908aa90203b0e123a9a21745aa2f7a6ff783",
+      "bytes": 8236,
+      "resourceType": 3
+    },
+    {
+      "item": "sr4-colt-manhunter-c3eaecaa8e",
+      "sourceArchive": "src3eaecaah.hak",
+      "sourceResource": "iwbwsl_b_089.tga",
+      "approvedSourceSha256": "f96884cb8caff60d0bd1d569c16ab9a8c2cf395e0b11b52432ffa93a33b68868",
+      "path": "srn_weapon/iwbwsl_b_089.tga",
+      "sha256": "f96884cb8caff60d0bd1d569c16ab9a8c2cf395e0b11b52432ffa93a33b68868",
+      "bytes": 8236,
+      "resourceType": 3
+    },
+    {
+      "item": "sr4-colt-manhunter-c3eaecaa8e",
+      "sourceArchive": "src3eaecaah.hak",
+      "sourceResource": "iwbwsl_m_019.tga",
+      "approvedSourceSha256": "737393c43e5100e502950245539b908aa90203b0e123a9a21745aa2f7a6ff783",
+      "path": "srn_weapon/iwbwsl_m_019.tga",
+      "sha256": "737393c43e5100e502950245539b908aa90203b0e123a9a21745aa2f7a6ff783",
+      "bytes": 8236,
+      "resourceType": 3
+    },
+    {
+      "item": "sr4-colt-manhunter-c3eaecaa8e",
+      "sourceArchive": "src3eaecaah.hak",
+      "sourceResource": "iwbwsl_t_019.tga",
+      "approvedSourceSha256": "737393c43e5100e502950245539b908aa90203b0e123a9a21745aa2f7a6ff783",
+      "path": "srn_weapon/iwbwsl_t_019.tga",
+      "sha256": "737393c43e5100e502950245539b908aa90203b0e123a9a21745aa2f7a6ff783",
+      "bytes": 8236,
+      "resourceType": 3
+    },
+    {
+      "item": "sr4-colt-manhunter-c3eaecaa8e",
+      "sourceArchive": "src3eaecaah.hak",
+      "sourceResource": "src3eaecaa_089.tga",
+      "approvedSourceSha256": "266135ae54e2a1615ef48c7f910ef65d68a89d74cad93d0621b2d0e221a22200",
+      "path": "srn_weapon/src3eaecaa_089.tga",
+      "sha256": "266135ae54e2a1615ef48c7f910ef65d68a89d74cad93d0621b2d0e221a22200",
+      "bytes": 12582956,
+      "resourceType": 3
+    },
+    {
+      "item": "sr4-colt-manhunter-c3eaecaa8e",
+      "sourceArchive": "src3eaecaah.hak",
+      "sourceResource": "wbwsl_b_019.mdl",
+      "approvedSourceSha256": "2f9df60f5914f3c5cb41906395a54781d9963a5be94708fdcc4dcbd421edec99",
+      "path": "srn_weapon/wbwsl_b_019.mdl",
+      "sha256": "2f9df60f5914f3c5cb41906395a54781d9963a5be94708fdcc4dcbd421edec99",
+      "bytes": 1588,
+      "resourceType": 2002
+    },
+    {
+      "item": "sr4-colt-manhunter-c3eaecaa8e",
+      "sourceArchive": "src3eaecaah.hak",
+      "sourceResource": "wbwsl_b_089.mdl",
+      "approvedSourceSha256": "45456ce4e7bcf50af7bcd68aa4e6427d90412d225a11bf6b81d02173a2007338",
+      "path": "srn_weapon/wbwsl_b_089.mdl",
+      "sha256": "6216eb533d1df70593194be28ab5bcd0ab7062ab827923528f0f0e83bcb68283",
+      "bytes": 1355116,
+      "resourceType": 2002,
+      "preEffectsSha256": "45456ce4e7bcf50af7bcd68aa4e6427d90412d225a11bf6b81d02173a2007338",
+      "firearmEffects": "docs/items/firearm-fx-pilot.md (muzzle flash and casing emitters with their detonate clips)"
+    },
+    {
+      "item": "sr4-colt-manhunter-c3eaecaa8e",
+      "sourceArchive": "src3eaecaah.hak",
+      "sourceResource": "wbwsl_m_019.mdl",
+      "approvedSourceSha256": "1cab681312b41734f8de4dbe8619d4a253b714db219b725803910565d5e1a07d",
+      "path": "srn_weapon/wbwsl_m_019.mdl",
+      "sha256": "1cab681312b41734f8de4dbe8619d4a253b714db219b725803910565d5e1a07d",
+      "bytes": 1588,
+      "resourceType": 2002
+    },
+    {
+      "item": "sr4-colt-manhunter-c3eaecaa8e",
+      "sourceArchive": "src3eaecaah.hak",
+      "sourceResource": "wbwsl_t_019.mdl",
+      "approvedSourceSha256": "ca1316ac4b3c6146e6e188159f5dd834c2810a3f5e39e87ce94d1a0d304d885e",
+      "path": "srn_weapon/wbwsl_t_019.mdl",
+      "sha256": "ca1316ac4b3c6146e6e188159f5dd834c2810a3f5e39e87ce94d1a0d304d885e",
+      "bytes": 1588,
+      "resourceType": 2002
+    },
+    {
+      "item": "sr4-colt-manhunter-c3eaecaa8e",
+      "sourceArchive": "src3eaecaah.hak",
+      "sourceResource": "src3eaecaa_9.uti",
+      "approvedSourceSha256": "4f353d09e3ab0fea9627c53c3c0aae48fed42aa819de46a86fa290c35fb3f88f",
+      "path": "srn_weapon/src3eaecaa_9.uti",
+      "sha256": "4f353d09e3ab0fea9627c53c3c0aae48fed42aa819de46a86fa290c35fb3f88f",
+      "bytes": 744,
+      "resourceType": 2025
+    },
+    {
+      "item": "sr4-steyr-tmp-351213c494",
+      "sourceArchive": "sr351213c4h.hak",
+      "sourceResource": "iwbwsl_b_099.tga",
+      "approvedSourceSha256": "301d8737b4a788d9a4c1635db66680bae0ff13a7fa0995e53856e64c41124c71",
+      "path": "srn_weapon/iwbwsl_b_099.tga",
+      "sha256": "301d8737b4a788d9a4c1635db66680bae0ff13a7fa0995e53856e64c41124c71",
+      "bytes": 8236,
+      "resourceType": 3
+    },
+    {
+      "item": "sr4-steyr-tmp-351213c494",
+      "sourceArchive": "sr351213c4h.hak",
+      "sourceResource": "sr351213c4_099.tga",
+      "approvedSourceSha256": "ed871a4844297f18e71a0dc198b6aac5d0e691512fa5f7c8456e5d1fb4998916",
+      "path": "srn_weapon/sr351213c4_099.tga",
+      "sha256": "ed871a4844297f18e71a0dc198b6aac5d0e691512fa5f7c8456e5d1fb4998916",
+      "bytes": 12582956,
+      "resourceType": 3
+    },
+    {
+      "item": "sr4-steyr-tmp-351213c494",
+      "sourceArchive": "sr351213c4h.hak",
+      "sourceResource": "wbwsl_b_099.mdl",
+      "approvedSourceSha256": "f6de6c90540a2ab9982b5f944b84e4b378f8043622757c762c489592dbbc190c",
+      "path": "srn_weapon/wbwsl_b_099.mdl",
+      "sha256": "3d13a279343522dc48e6b70528cf1b70aa4f041f255414e82b9fc92125df20e2",
+      "bytes": 1371596,
+      "resourceType": 2002,
+      "preEffectsSha256": "f6de6c90540a2ab9982b5f944b84e4b378f8043622757c762c489592dbbc190c",
+      "firearmEffects": "docs/items/firearm-fx-pilot.md (muzzle flash and casing emitters with their detonate clips)"
+    },
+    {
+      "item": "sr4-steyr-tmp-351213c494",
+      "sourceArchive": "sr351213c4h.hak",
+      "sourceResource": "sr351213c4_9.uti",
+      "approvedSourceSha256": "a367bfd260a7ece65fa6f23b790ea3972c654735f9e2d4c024aef4cfb43f9bee",
+      "path": "srn_weapon/sr351213c4_9.uti",
+      "sha256": "a367bfd260a7ece65fa6f23b790ea3972c654735f9e2d4c024aef4cfb43f9bee",
+      "bytes": 739,
+      "resourceType": 2025
+    },
+    {
+      "item": "sr4-uzi-iv-bba70b9875",
+      "sourceArchive": "srbba70b98h.hak",
+      "sourceResource": "iwbwxh_b_019.tga",
+      "approvedSourceSha256": "263412557ea7b6621de3121b5aca7e9fadbf68b225bacf2acd5f123dbb75940b",
+      "path": "srn_weapon/iwbwxh_b_019.tga",
+      "sha256": "263412557ea7b6621de3121b5aca7e9fadbf68b225bacf2acd5f123dbb75940b",
+      "bytes": 32812,
+      "resourceType": 3
+    },
+    {
+      "item": "sr4-uzi-iv-bba70b9875",
+      "sourceArchive": "srbba70b98h.hak",
+      "sourceResource": "iwbwxh_m_019.tga",
+      "approvedSourceSha256": "263412557ea7b6621de3121b5aca7e9fadbf68b225bacf2acd5f123dbb75940b",
+      "path": "srn_weapon/iwbwxh_m_019.tga",
+      "sha256": "263412557ea7b6621de3121b5aca7e9fadbf68b225bacf2acd5f123dbb75940b",
+      "bytes": 32812,
+      "resourceType": 3
+    },
+    {
+      "item": "sr4-uzi-iv-bba70b9875",
+      "sourceArchive": "srbba70b98h.hak",
+      "sourceResource": "iwbwxh_t_019.tga",
+      "approvedSourceSha256": "c7483cf70015777662d007510cedd6e4219ae02dc31898893fd375aec34c2394",
+      "path": "srn_weapon/iwbwxh_t_019.tga",
+      "sha256": "c7483cf70015777662d007510cedd6e4219ae02dc31898893fd375aec34c2394",
+      "bytes": 32812,
+      "resourceType": 3
+    },
+    {
+      "item": "sr4-uzi-iv-bba70b9875",
+      "sourceArchive": "srbba70b98h.hak",
+      "sourceResource": "srbba70b98_019.tga",
+      "approvedSourceSha256": "221992d9de6a897e51c5190617b99cebd16f75cf9c2f96af78db90386dab816d",
+      "path": "srn_weapon/srbba70b98_019.tga",
+      "sha256": "221992d9de6a897e51c5190617b99cebd16f75cf9c2f96af78db90386dab816d",
+      "bytes": 12582956,
+      "resourceType": 3
+    },
+    {
+      "item": "sr4-uzi-iv-bba70b9875",
+      "sourceArchive": "srbba70b98h.hak",
+      "sourceResource": "wbwxh_b_019.mdl",
+      "approvedSourceSha256": "467c0992305e3443b7198da7c6e91b840eeb17282c9985f50c9e2eb83f6bfbbb",
+      "path": "srn_weapon/wbwxh_b_019.mdl",
+      "sha256": "467c0992305e3443b7198da7c6e91b840eeb17282c9985f50c9e2eb83f6bfbbb",
+      "bytes": 1588,
+      "resourceType": 2002
+    },
+    {
+      "item": "sr4-uzi-iv-bba70b9875",
+      "sourceArchive": "srbba70b98h.hak",
+      "sourceResource": "wbwxh_m_019.mdl",
+      "approvedSourceSha256": "00174d78b8cb22dd2eb0fab385866f2bdeb573595ae4b9fbdd44d8e5ab6f0699",
+      "path": "srn_weapon/wbwxh_m_019.mdl",
+      "sha256": "00174d78b8cb22dd2eb0fab385866f2bdeb573595ae4b9fbdd44d8e5ab6f0699",
+      "bytes": 1588,
+      "resourceType": 2002
+    },
+    {
+      "item": "sr4-uzi-iv-bba70b9875",
+      "sourceArchive": "srbba70b98h.hak",
+      "sourceResource": "wbwxh_t_019.mdl",
+      "approvedSourceSha256": "9dcb68fcc7c0464af615e3c3ecae291e34cd73613ce0f8dc181f90bdc21ceee5",
+      "path": "srn_weapon/wbwxh_t_019.mdl",
+      "sha256": "b7db6e0c669d5307d754fe8414b96fdac9e18fef5ae05b4bb7e2654702425bdb",
+      "bytes": 2289132,
+      "resourceType": 2002,
+      "preEffectsSha256": "9dcb68fcc7c0464af615e3c3ecae291e34cd73613ce0f8dc181f90bdc21ceee5",
+      "firearmEffects": "docs/items/firearm-fx-pilot.md (muzzle flash and casing emitters with their detonate clips)"
+    },
+    {
+      "item": "sr4-uzi-iv-bba70b9875",
+      "sourceArchive": "srbba70b98h.hak",
+      "sourceResource": "srbba70b98_9.uti",
+      "approvedSourceSha256": "1a52fd843b27e51108df2d37cbdc743876a5e13175b55fb4d58d8cb952b6ecfe",
+      "path": "srn_weapon/srbba70b98_9.uti",
+      "sha256": "1a52fd843b27e51108df2d37cbdc743876a5e13175b55fb4d58d8cb952b6ecfe",
+      "bytes": 736,
+      "resourceType": 2025
+    },
+    {
+      "item": "sr4-fn-har-7eed1f3941",
+      "sourceArchive": "sr7eed1f39h.hak",
+      "sourceResource": "iwbwxh_b_029.tga",
+      "approvedSourceSha256": "263412557ea7b6621de3121b5aca7e9fadbf68b225bacf2acd5f123dbb75940b",
+      "path": "srn_weapon/iwbwxh_b_029.tga",
+      "sha256": "263412557ea7b6621de3121b5aca7e9fadbf68b225bacf2acd5f123dbb75940b",
+      "bytes": 32812,
+      "resourceType": 3
+    },
+    {
+      "item": "sr4-fn-har-7eed1f3941",
+      "sourceArchive": "sr7eed1f39h.hak",
+      "sourceResource": "iwbwxh_m_029.tga",
+      "approvedSourceSha256": "263412557ea7b6621de3121b5aca7e9fadbf68b225bacf2acd5f123dbb75940b",
+      "path": "srn_weapon/iwbwxh_m_029.tga",
+      "sha256": "263412557ea7b6621de3121b5aca7e9fadbf68b225bacf2acd5f123dbb75940b",
+      "bytes": 32812,
+      "resourceType": 3
+    },
+    {
+      "item": "sr4-fn-har-7eed1f3941",
+      "sourceArchive": "sr7eed1f39h.hak",
+      "sourceResource": "iwbwxh_t_029.tga",
+      "approvedSourceSha256": "a48ca3f515fc6289b241e7413ab705d79edda0428cbf279772edbfb2a9d76a02",
+      "path": "srn_weapon/iwbwxh_t_029.tga",
+      "sha256": "a48ca3f515fc6289b241e7413ab705d79edda0428cbf279772edbfb2a9d76a02",
+      "bytes": 32812,
+      "resourceType": 3
+    },
+    {
+      "item": "sr4-fn-har-7eed1f3941",
+      "sourceArchive": "sr7eed1f39h.hak",
+      "sourceResource": "sr7eed1f39_029.tga",
+      "approvedSourceSha256": "5249e4e184612586c85e34c80afb48a97b820650e78ab9a96a22fc8d2da9669c",
+      "path": "srn_weapon/sr7eed1f39_029.tga",
+      "sha256": "5249e4e184612586c85e34c80afb48a97b820650e78ab9a96a22fc8d2da9669c",
+      "bytes": 12582956,
+      "resourceType": 3
+    },
+    {
+      "item": "sr4-fn-har-7eed1f3941",
+      "sourceArchive": "sr7eed1f39h.hak",
+      "sourceResource": "wbwxh_b_029.mdl",
+      "approvedSourceSha256": "5d0b60cf3e276cccc7895c0b4fb5afbbe87608a2c369d263ee9fbd9c5f578e3c",
+      "path": "srn_weapon/wbwxh_b_029.mdl",
+      "sha256": "5d0b60cf3e276cccc7895c0b4fb5afbbe87608a2c369d263ee9fbd9c5f578e3c",
+      "bytes": 1588,
+      "resourceType": 2002
+    },
+    {
+      "item": "sr4-fn-har-7eed1f3941",
+      "sourceArchive": "sr7eed1f39h.hak",
+      "sourceResource": "wbwxh_m_029.mdl",
+      "approvedSourceSha256": "073f56dc959f23449178cdc89d4d20b19dbe8a4bde58a34d436cb270c6d9a9e1",
+      "path": "srn_weapon/wbwxh_m_029.mdl",
+      "sha256": "073f56dc959f23449178cdc89d4d20b19dbe8a4bde58a34d436cb270c6d9a9e1",
+      "bytes": 1588,
+      "resourceType": 2002
+    },
+    {
+      "item": "sr4-fn-har-7eed1f3941",
+      "sourceArchive": "sr7eed1f39h.hak",
+      "sourceResource": "wbwxh_t_029.mdl",
+      "approvedSourceSha256": "7be42339eb68c3a65f8c2130c11352d69b943e0417fc8e9eed3b429050314afb",
+      "path": "srn_weapon/wbwxh_t_029.mdl",
+      "sha256": "8860a5915432c2f602f67999f168d5d5194e652d384d7162b81bcf507d250f2c",
+      "bytes": 2904332,
+      "resourceType": 2002,
+      "preEffectsSha256": "7be42339eb68c3a65f8c2130c11352d69b943e0417fc8e9eed3b429050314afb",
+      "firearmEffects": "docs/items/firearm-fx-pilot.md (muzzle flash and casing emitters with their detonate clips)"
+    },
+    {
+      "item": "sr4-fn-har-7eed1f3941",
+      "sourceArchive": "sr7eed1f39h.hak",
+      "sourceResource": "sr7eed1f39_9.uti",
+      "approvedSourceSha256": "b475ea5fdda1fc48cfd27c36ddb56bb7ebd93e2e684815fa1395410fec3cb653",
+      "path": "srn_weapon/sr7eed1f39_9.uti",
+      "sha256": "b475ea5fdda1fc48cfd27c36ddb56bb7ebd93e2e684815fa1395410fec3cb653",
+      "bytes": 736,
+      "resourceType": 2025
     }
   ],
   "sharedResourceItems": [
@@ -4630,7 +5250,15 @@
     "sr4ec98e3ah.hak": "ae61ca3740759d6fab671a85e3608f0cd2df89aed3a4bc9686b96649edb57707",
     "srade01f23h.hak": "199e3ba6790a7549479ed90219765b8e93753e2ed05f1c46989ed145d11a13d9",
     "sr32dc7d7eh.hak": "cd0f6c7be70970b89d5260af74d19cc54ef3bad16f4846631d9c305d0052f297",
-    "sr65882fcdh.hak": "23b645124565977aa3525bd6177fca88352cfc98dd3bdacd909d81ac76894c29"
+    "sr65882fcdh.hak": "23b645124565977aa3525bd6177fca88352cfc98dd3bdacd909d81ac76894c29",
+    "sr8be642a3h.hak": "68ad4b3bf21360e80d17cc76caa06f399b5c6f0b3e78f3e66437e96b1f392aea",
+    "sr8be642a3m.mod": "424a5551dd244f8460ca61b6166d335a36bfbe8a83eb1111a0f413652a3a8005",
+    "sr01fdfcd3h.hak": "af30d9d2a1dba76713e202be1b562c9c94c84e7d0dfb5748b8b99ca77755e7b3",
+    "sr01fdfcd3m.mod": "5eec42e0dd62436a258dd92a2791e7ce1509d1fe32e500d70a431f90dd6ce14f",
+    "src3eaecaah.hak": "1108f9c1e565f2cfb2e1f93215c281ec770924012b0de80a944a8e439fe4f093",
+    "sr351213c4h.hak": "234cb60267bb6f475d8507d8aae5213e2f4ff512c3787a1af19f4718c08d1b85",
+    "srbba70b98h.hak": "b9b95695735504a8d9633889af5a10dc6c2d72641a05cadd55ceb88ddbf03f9a",
+    "sr7eed1f39h.hak": "1ad08063a86acb1ea51c6a1099727fc98a0cb48bdb3571ca958ded56bba3b99f"
   },
   "approvalEvidence": {
     "completedWeaponsSha256": "28da1b6dbcde332078ec2468f5a292d2c89f13735c7a1a2ff7ef1b0d803d8e38",
@@ -4661,14 +5289,17 @@
       "Looks good",
       "Approve the Rattan",
       "Looks good, do effects",
-      "accepted, finish everything up"
+      "accepted, finish everything up",
+      "Victorinox Memory Blade and AZ-150 Stun Baton, on the in-game captures: \"Approve both (Recommended)\"",
+      "Colt Manhunter, Steyr TMP, FN HAR and Uzi IV, on the in-game captures: \"Redo some\", then \"Uzi is too small\" (the other three kept as they are)",
+      "Uzi IV refitted at 0.45 m (\"0.45 m (Recommended)\"), on its in-game captures: \"Approve (Recommended)\""
     ]
   },
   "displayTable": {
     "baseItem": 61,
     "changes": {
       "MaxRange": {
-        "after": "77",
+        "after": "99",
         "before": "50"
       },
       "ModelType": {
@@ -4678,15 +5309,15 @@
     },
     "intentionalOverride": true,
     "originalSha256": "3fbdcd012b55f0b869c6324cc7d4ece44ed63a78f00e7889e7acefac28c8fdf4",
-    "overrideSha256": "99ffb9b08b7ddc9413e01130aa60abd0e8afa5db8d30ef1031d6551f6b3c562a",
+    "overrideSha256": "180553e39ff61d1339150680ab8475b2420f640c58fe195a663a1c111b1c2363",
     "resource": "baseitems.2da",
     "unrelatedBytesPreserved": true,
     "ordinarySlingCompatibility": "Not newly client-qualified; changes the whole Sling family"
   },
-  "clientReview": "User accepted the original weapon appearances and repaired wave fixture. Long-blade F1 routing and expanded Colt test-motion selection have native/package validation; no new client acceptance is claimed. Production motion overlays are excluded. Vibro Blades — Sword (F2/row 1, appearance 121) and Ares Predator IV (F7/row 61, colour 5, bottom 065) were reviewed in the NWN:EE client on both shipped Human bodies from their private itemkit fixtures (screenshots and logs retained locally); the user approved both visually. This is not production animation, ammunition or exhaustive equipment acceptance. Ceramic Knife (F1/row 22, 111), Extendable Baton (F2/row 1, 171), Tomahawk (F2, 181), Baseball Bat (F4/row 13, 091) and Stun Staff (F5/row 50, 081) were reviewed in the NWN:EE client on both shipped Human bodies from their private itemkit fixtures (scripted captures retained locally); the user approved each visually. This is not production acceptance. Melee wave 1: Survival Knife (F1/row 22, 091), Sword (F2/row 1, 131), Club (F2, 141) and Claymore (F4/row 13, 081) were viewed in the NWN:EE client from their private itemkit fixtures; the user kept each (\"Yes, keep it\"; for the Sword this was its 1.10 m size). Not production acceptance. The Claymore and Club grip-depth departures were hand-fit reviewed on both Human bodies from scripted idle captures of rebuilds of the same fits (Claymore run-fixture-v5 refixture-2 captures-2, Club run-fixture-v2 captures-1); user: \"Hand fit is fine\". Melee wave 3 (Vibro Knife, Rapier, Combat Axe) and the Spear were look-approved by the user from unattended in-client captures on both shipped Human bodies (2026-11-13); not production acceptance. The user approved melee wave 4 (Sai, Mace, Macauitl, Nodachi, Pole Arm) after unattended in-client captures on both shipped Human bodies: \"Approve all five\" (2026-11-14), after the Sai was redone on the user's words \"the side blades fan out too wide\". Not a client-stage receipt or production acceptance. The user approved melee wave 5 (Katar, Tonfa, Telescopic Staff) after unattended in-client captures on both shipped Human bodies: \"Looks good\" (2026-11-14), after the Tonfa was redone on the user's words \"Tonfa is too long and not facing the right direction\" (\"Shorten shaft only (Recommended)\"). Not a client-stage receipt or production acceptance. Approved by the user in chat on 2026-11-15 after unattended in-client captures on both Human bodies: Kris, Jupiter Taser Club and Monofilament Sword (\"Approve all three\"), then the Rattan Stick after it was rebuilt (\"rattan is a little too thick and one of the ends has some mesh and texture defects\", \"3.0 cm (Recommended)\", \"Trim and repaint (Recommended)\"): \"Approve the Rattan\". Firearm wave 1 (2026-11-17): Fichetti Security 600, Yamaha Pulsar, HK MP-5 TX, AK-97 and Defiance T-250 were captured in the client on both Human bodies in their first fits (user: \"Looks good, do effects\"); after the sideways-lean refits of the Fichetti, Pulsar, MP-5 TX and Defiance and the firing effects, Claude fired all five in the firing test module on the Human male, and the user accepted them without a further in-game review (\"accepted, finish everything up\"). The Defiance's muzzle flash was not caught on a frame after its refit.",
+  "clientReview": "User accepted the original weapon appearances and repaired wave fixture. Long-blade F1 routing and expanded Colt test-motion selection have native/package validation; no new client acceptance is claimed. Production motion overlays are excluded. Vibro Blades — Sword (F2/row 1, appearance 121) and Ares Predator IV (F7/row 61, colour 5, bottom 065) were reviewed in the NWN:EE client on both shipped Human bodies from their private itemkit fixtures (screenshots and logs retained locally); the user approved both visually. This is not production animation, ammunition or exhaustive equipment acceptance. Ceramic Knife (F1/row 22, 111), Extendable Baton (F2/row 1, 171), Tomahawk (F2, 181), Baseball Bat (F4/row 13, 091) and Stun Staff (F5/row 50, 081) were reviewed in the NWN:EE client on both shipped Human bodies from their private itemkit fixtures (scripted captures retained locally); the user approved each visually. This is not production acceptance. Melee wave 1: Survival Knife (F1/row 22, 091), Sword (F2/row 1, 131), Club (F2, 141) and Claymore (F4/row 13, 081) were viewed in the NWN:EE client from their private itemkit fixtures; the user kept each (\"Yes, keep it\"; for the Sword this was its 1.10 m size). Not production acceptance. The Claymore and Club grip-depth departures were hand-fit reviewed on both Human bodies from scripted idle captures of rebuilds of the same fits (Claymore run-fixture-v5 refixture-2 captures-2, Club run-fixture-v2 captures-1); user: \"Hand fit is fine\". Melee wave 3 (Vibro Knife, Rapier, Combat Axe) and the Spear were look-approved by the user from unattended in-client captures on both shipped Human bodies (2026-11-13); not production acceptance. The user approved melee wave 4 (Sai, Mace, Macauitl, Nodachi, Pole Arm) after unattended in-client captures on both shipped Human bodies: \"Approve all five\" (2026-11-14), after the Sai was redone on the user's words \"the side blades fan out too wide\". Not a client-stage receipt or production acceptance. The user approved melee wave 5 (Katar, Tonfa, Telescopic Staff) after unattended in-client captures on both shipped Human bodies: \"Looks good\" (2026-11-14), after the Tonfa was redone on the user's words \"Tonfa is too long and not facing the right direction\" (\"Shorten shaft only (Recommended)\"). Not a client-stage receipt or production acceptance. Approved by the user in chat on 2026-11-15 after unattended in-client captures on both Human bodies: Kris, Jupiter Taser Club and Monofilament Sword (\"Approve all three\"), then the Rattan Stick after it was rebuilt (\"rattan is a little too thick and one of the ends has some mesh and texture defects\", \"3.0 cm (Recommended)\", \"Trim and repaint (Recommended)\"): \"Approve the Rattan\". Firearm wave 1 (2026-11-17): Fichetti Security 600, Yamaha Pulsar, HK MP-5 TX, AK-97 and Defiance T-250 were captured in the client on both Human bodies in their first fits (user: \"Looks good, do effects\"); after the sideways-lean refits of the Fichetti, Pulsar, MP-5 TX and Defiance and the firing effects, Claude fired all five in the firing test module on the Human male, and the user accepted them without a further in-game review (\"accepted, finish everything up\"). The Defiance's muzzle flash was not caught on a frame after its refit. All six captured in the NWN:EE client on the Human male and female bodies (32 of 32 shots each); the four guns fired in one review session with muzzle flash on both bodies and ejected casings (output/itemkit/wave7-review-session-1). Look approval only; no production acceptance.",
   "smgOnHold": false,
   "productionDeploymentPerformed": false,
-  "blueprintPublicationPolicy": "Approved wave blueprints unchanged. Cougar long blade: BaseItem 0->22 and three part bytes 71->81 only; equal-length model aliases preserve all corner attributes. Legacy model/icon resources remain. New F1 icons fit the existing silhouette into32x32. The Vibro sword and Ares Predator IV blueprints and resources are byte-identical to their accepted itemkit packages; F2 MaxRange 111->121 and Sling MaxRange 52->65 only extend the appearance picker. The five wave-2 melee blueprints and resources are byte-identical to their reviewed itemkit packages; F1 MaxRange 100->111 and F2 MaxRange 121->181 only extend the appearance picker. The four wave-1 melee blueprints and resources are byte-identical to the native packages and fixture modules of the runs the user approved; no table change. Vibro Blades Knife, Rapier, Combat Axe, Spear: blueprints and resources byte-identical to the approved itemkit packages; row 1 MaxRange 181->191; row 13 MaxRange 100->101; row 22 MaxRange 111->121. Sai, Mace, Macauitl, Nodachi, Pole Arm: blueprints and resources byte-identical to the approved itemkit packages; row 1 MaxRange 191->211; row 13 MaxRange 101->111; row 22 MaxRange 121->131. Katar, Tonfa, Telescopic Staff: blueprints and resources byte-identical to the approved itemkit packages; row 1 MaxRange 211->221; row 22 MaxRange 131->141; row 50 MaxRange 100->101. Kris, Monofilament Sword, Jupiter Taser Club, Rattan Stick: blueprints and resources byte-identical to the approved itemkit packages; row 1 MaxRange 221->231; row 22 MaxRange 141->151. Fichetti Security 600, Yamaha Pulsar, HK MP-5 TX, AK-97, Defiance T-250: blueprints and resources byte-identical to the approved itemkit packages (Fichetti Security 600, Yamaha Pulsar, HK MP-5 TX, AK-97, Defiance T-250: the shown model ships as its firing-effect build, the package model kept as preEffectsSha256); row 61 MaxRange 65->77.",
+  "blueprintPublicationPolicy": "Approved wave blueprints unchanged. Cougar long blade: BaseItem 0->22 and three part bytes 71->81 only; equal-length model aliases preserve all corner attributes. Legacy model/icon resources remain. New F1 icons fit the existing silhouette into32x32. The Vibro sword and Ares Predator IV blueprints and resources are byte-identical to their accepted itemkit packages; F2 MaxRange 111->121 and Sling MaxRange 52->65 only extend the appearance picker. The five wave-2 melee blueprints and resources are byte-identical to their reviewed itemkit packages; F1 MaxRange 100->111 and F2 MaxRange 121->181 only extend the appearance picker. The four wave-1 melee blueprints and resources are byte-identical to the native packages and fixture modules of the runs the user approved; no table change. Vibro Blades Knife, Rapier, Combat Axe, Spear: blueprints and resources byte-identical to the approved itemkit packages; row 1 MaxRange 181->191; row 13 MaxRange 100->101; row 22 MaxRange 111->121. Sai, Mace, Macauitl, Nodachi, Pole Arm: blueprints and resources byte-identical to the approved itemkit packages; row 1 MaxRange 191->211; row 13 MaxRange 101->111; row 22 MaxRange 121->131. Katar, Tonfa, Telescopic Staff: blueprints and resources byte-identical to the approved itemkit packages; row 1 MaxRange 211->221; row 22 MaxRange 131->141; row 50 MaxRange 100->101. Kris, Monofilament Sword, Jupiter Taser Club, Rattan Stick: blueprints and resources byte-identical to the approved itemkit packages; row 1 MaxRange 221->231; row 22 MaxRange 141->151. Fichetti Security 600, Yamaha Pulsar, HK MP-5 TX, AK-97, Defiance T-250: blueprints and resources byte-identical to the approved itemkit packages (Fichetti Security 600, Yamaha Pulsar, HK MP-5 TX, AK-97, Defiance T-250: the shown model ships as its firing-effect build, the package model kept as preEffectsSha256); row 61 MaxRange 65->77. Victorinox Memory Blade, AZ-150 Stun Baton, Colt Manhunter, Steyr TMP, Uzi IV, FN HAR: blueprints and resources byte-identical to the approved itemkit packages (Colt Manhunter, Steyr TMP, Uzi IV, FN HAR: the shown model ships as its firing-effect build, the package model kept as preEffectsSha256); row 22 MaxRange 151->161; row 61 MaxRange 77->99; AZ-150 Stun Baton replaces base-game wswls_b_091.mdl, wswls_m_091.mdl, wswls_t_091.mdl; its blueprint's LocalizedName is corrected from the package's slug-made \"Az 150 Stun Baton\" to the catalog's \"AZ-150 Stun Baton\" (same length, the only byte change; user 2026-12-09 \"Rename it in 248\").",
   "additionalDisplayRows": [
     {
       "baseItem": 1,
@@ -4702,7 +5333,7 @@
       "changes": {
         "MaxRange": {
           "before": "100",
-          "after": "151"
+          "after": "161"
         }
       }
     },
