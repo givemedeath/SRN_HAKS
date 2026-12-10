@@ -12,7 +12,7 @@
     "check-in-kiosk": {"kind": "prop", "type": "access-terminal", "same": "ares-depot/checkpoint-terminal", "subject": "biometric check-in kiosk", "box": [313, 624, 412, 793]},
     "waiting-seats": {"kind": "prop", "type": "bench", "variant": "Burgundy three-seat sofa with a side table, a lamp and planters.", "subject": "burgundy waiting sofa with a side table and planters", "box": [423, 618, 665, 796]},
     "treatment-chair": {"kind": "prop", "type": "surgery-chair", "variant": "Padded treatment chair with a lamp arm and a monitor stand.", "subject": "padded treatment chair with an overhead lamp and a monitor", "box": [659, 614, 857, 791]},
-    "med-cabinet": {"kind": "prop", "type": "storage-cabinet", "same": "spiritech-facility/reagent-cabinet", "subject": "glass-door medical supply cabinet", "box": [869, 619, 1035, 792]},
+    "med-cabinet": {"kind": "prop", "type": "storage-cabinet", "same": "street-doc/medical-cabinet", "subject": "glass-door medical supply cabinet", "box": [869, 619, 1035, 792]},
     "monitoring-station": {"kind": "prop", "type": "console-desk", "same": "ares-depot/surveillance-console", "subject": "nurse monitoring station with five screens", "box": [1045, 628, 1294, 791]},
     "records-terminal": {"kind": "prop", "type": "access-terminal", "same": "ares-depot/checkpoint-terminal", "subject": "secure records terminal with a lock screen", "box": [1310, 621, 1439, 793]},
     "specimen-fridge": {"kind": "prop", "type": "fridge", "same": "evo-clinic/specimen-fridge", "subject": "glass-door specimen refrigerator", "box": [7, 839, 166, 1026]},

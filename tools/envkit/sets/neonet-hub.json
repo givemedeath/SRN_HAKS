@@ -20,7 +20,7 @@
     "exterior-camera": {"kind": "prop", "type": "security-camera", "same": "stuffer-shack/security-camera", "subject": "wall-mounted security camera", "box": [326, 855, 462, 1013]},
     "wall-sign": {"kind": "prop", "type": "storefront-sign", "variant": "Branding: dark NeoNET Matrix Services Hub panel.", "subject": "wall-mounted corporate sign reading NeoNET", "box": [467, 896, 691, 1007]},
     "pylon-sign": {"kind": "prop", "type": "pylon-sign", "variant": "Branding: NeoNET Matrix Services Hub pylon.", "subject": "freestanding pylon sign reading NeoNET", "box": [693, 840, 816, 1020]},
-    "secure-crate": {"kind": "prop", "type": "hard-case", "same": "ares-depot/gear-crate", "subject": "grey strapped hard case", "box": [831, 898, 1019, 1020]},
+    "secure-crate": {"kind": "prop", "type": "hard-case", "same": "happenstance/gear-case", "subject": "grey strapped hard case", "box": [831, 898, 1019, 1020]},
     "comms-unit": {"kind": "prop", "type": "comms-array", "same": "renraku-node/comms-array", "subject": "rooftop communications unit with a dish and antennas", "box": [1031, 843, 1260, 1017]},
     "barrier-block": {"kind": "prop", "type": "concrete-barrier", "same": "ares-depot/concrete-barrier", "subject": "concrete road barrier with violet stripes", "box": [1267, 924, 1441, 1017]}
   }

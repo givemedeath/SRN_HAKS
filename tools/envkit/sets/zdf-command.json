@@ -15,12 +15,12 @@
     "cell-door": {"kind": "prop", "type": "cell-door", "same": "lone-star-precinct/cell-door", "subject": "barred detention-cell door in a steel frame", "box": [911, 618, 1051, 790]},
     "evidence-locker": {"kind": "prop", "type": "locker", "same": "smuggling-tunnel/stash-locker", "subject": "mesh-fronted secure evidence locker", "box": [1068, 625, 1253, 791]},
     "checkpoint-booth": {"kind": "prop", "type": "guard-booth", "variant": "Branding: octagonal booth with a camera, ZDF mark.", "subject": "octagonal prefab checkpoint booth with a camera", "box": [1263, 616, 1438, 791]},
-    "vehicle-gate": {"kind": "prop", "type": "vehicle-gate", "same": "ares-depot/vehicle-gate", "subject": "armoured vehicle gate between two floodlit posts", "box": [6, 859, 290, 1028]},
+    "vehicle-gate": {"kind": "prop", "type": "vehicle-gate", "variant": "Unmarked plate gate between floodlit posts.", "subject": "armoured vehicle gate between two floodlit posts", "box": [6, 859, 290, 1028]},
     "vehicle-barrier": {"kind": "prop", "type": "concrete-barrier", "same": "ares-depot/concrete-barrier", "subject": "concrete road barrier with red hazard stripes", "box": [293, 920, 467, 1027]},
     "access-terminal": {"kind": "prop", "type": "access-terminal", "same": "ares-depot/checkpoint-terminal", "subject": "freestanding access terminal with a palm scanner", "box": [474, 867, 574, 1027]},
     "comms-mast": {"kind": "prop", "type": "comms-array", "same": "renraku-node/comms-array", "subject": "cluster of three antenna masts with a dish", "box": [583, 848, 751, 1028]},
     "sensor-unit": {"kind": "prop", "type": "comms-array", "same": "gridguide-center/sensor-cluster", "subject": "rooftop radome and sensor unit on a railed platform", "box": [755, 864, 1007, 1026]},
     "fence-section": {"kind": "prop", "type": "fence-section", "same": "saeder-krupp-yard/fence-section", "subject": "chain-link fence section with razor wire on striped footings", "box": [1012, 882, 1206, 1027]},
-    "crate-set": {"kind": "prop", "type": "hard-case", "same": "saeder-krupp-yard/crate-set", "subject": "group of four military hard cases", "box": [1209, 884, 1444, 1027]}
+    "crate-set": {"kind": "prop", "type": "hard-case", "same": "pulse-tech/case-stack", "subject": "group of four military hard cases", "box": [1209, 884, 1444, 1027]}
   }
 }

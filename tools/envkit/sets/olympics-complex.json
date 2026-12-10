@@ -15,7 +15,7 @@
     "aquatics-center": {"kind": "building", "subject": "glazed wave-roof aquatics centre", "box": [505, 588, 795, 668]},
     "media-center": {"kind": "building", "subject": "broadcast centre with rooftop dishes and a lattice mast", "box": [812, 582, 1080, 672]},
     "event-tent": {"kind": "prop", "type": "event-tent", "subject": "white peaked event tent", "box": [8, 760, 112, 847]},
-    "vendor-booth": {"kind": "prop", "type": "market-stall", "same": "night-bazaar/vendor-stall", "subject": "red canopy vendor booth", "box": [120, 766, 207, 847]},
+    "vendor-booth": {"kind": "prop", "type": "market-stall", "variant": "Red canopy vendor booth with a counter.", "subject": "red canopy vendor booth", "box": [120, 766, 207, 847]},
     "concession-stand": {"kind": "prop", "type": "market-stall", "variant": "Enclosed concession stand with a yellow header and serving windows.", "subject": "enclosed concession stand with serving windows", "box": [213, 773, 317, 847]},
     "ticket-booth": {"kind": "prop", "type": "guard-booth", "variant": "Self-serve ticket booth with a blue header.", "subject": "self-serve ticket booth", "box": [326, 768, 392, 847]},
     "info-kiosk": {"kind": "prop", "type": "guard-booth", "variant": "Round information kiosk with a blue beacon.", "subject": "round information kiosk", "box": [403, 766, 464, 847]},

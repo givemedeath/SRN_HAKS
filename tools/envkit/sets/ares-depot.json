@@ -19,7 +19,7 @@
     "checkpoint-terminal": {"kind": "prop", "type": "access-terminal", "unbranded": true, "subject": "freestanding checkpoint terminal with a palm scanner", "box": [196, 856, 302, 1025]},
     "drone-dock": {"kind": "prop", "type": "drone-dock", "unbranded": true, "subject": "drone docking post of four pillars over a lit landing pad", "box": [320, 854, 476, 1025]},
     "turret": {"kind": "prop", "type": "turret", "unbranded": true, "subject": "automated gun turret on a pedestal", "box": [492, 862, 645, 1025], "notes": "The base panels are plain dark steel with no triangle emblems."},
-    "gear-crate": {"kind": "prop", "type": "hard-case", "subject": "black hard equipment case with a red emblem", "box": [658, 908, 845, 1021]},
+    "gear-crate": {"kind": "prop", "type": "hard-case", "variant": "Branding: black case with the Ares emblem.", "subject": "black hard equipment case with a red emblem", "box": [658, 908, 845, 1021]},
     "pylon-sign": {"kind": "prop", "type": "pylon-sign", "variant": "Branding: Ares Security Services Depot pylon.", "subject": "freestanding corporate pylon sign reading Ares Security Services Depot", "box": [864, 846, 972, 1034], "notes": "The sign reads ARES with MACROTECHNOLOGY in small letters under it, and SECURITY SERVICES DEPOT on the red panel."},
     "wall-sign": {"kind": "prop", "type": "storefront-sign", "variant": "Branding: dark Ares Macrotechnology panel sign with a light bar.", "subject": "wall-mounted corporate sign panel reading Ares Macrotechnology", "box": [983, 866, 1177, 1021]},
     "rooftop-unit": {"kind": "prop", "type": "rooftop-unit", "variant": "Large unit with pipes, a dish and antennas.", "subject": "rooftop air-conditioning and communications unit with a dish", "box": [1178, 855, 1445, 1026]}

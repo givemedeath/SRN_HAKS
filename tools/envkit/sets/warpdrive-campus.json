@@ -15,7 +15,7 @@
     "bollard": {"kind": "prop", "type": "bollard", "same": "council-hall/security-bollard", "subject": "steel security bollard with a light band", "box": [426, 926, 486, 1005]},
     "cctv-camera": {"kind": "prop", "type": "security-camera", "same": "stuffer-shack/security-camera", "subject": "wall-mounted security camera", "box": [487, 904, 555, 977]},
     "scanner-arch": {"kind": "prop", "type": "scanner-arch", "same": "council-hall/metal-detector-arch", "subject": "walk-through scanner arch with violet light strips", "box": [557, 880, 648, 1010]},
-    "data-crate": {"kind": "prop", "type": "hard-case", "same": "ares-depot/gear-crate", "subject": "black hard data case with violet trim", "box": [650, 917, 742, 994]},
+    "data-crate": {"kind": "prop", "type": "hard-case", "same": "happenstance/gear-case", "subject": "black hard data case with violet trim", "box": [650, 917, 742, 994]},
     "uplink-dish": {"kind": "prop", "type": "comms-array", "same": "happenstance/satellite-dish", "subject": "large satellite dish on a pedestal mount", "box": [744, 870, 832, 1004]},
     "comms-mast": {"kind": "prop", "type": "comms-array", "variant": "Lattice tower with panel antennas and a red beacon.", "subject": "lattice communications tower with a red beacon", "box": [841, 858, 897, 1009]},
     "wall-panel": {"kind": "prop", "type": "storefront-sign", "variant": "Branding: grey Warpdrive Systems panel.", "subject": "wall panel sign reading Warpdrive Systems", "box": [901, 896, 1022, 1001]},

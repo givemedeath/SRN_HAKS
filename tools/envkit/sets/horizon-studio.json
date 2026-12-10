@@ -16,7 +16,7 @@
     "green-screen": {"kind": "prop", "type": "green-screen", "subject": "green screen on a truss frame with lamps", "box": [988, 634, 1234, 815]},
     "drone-dock": {"kind": "prop", "type": "drone-dock", "variant": "Round dock with a hovering camera drone.", "unbranded": true, "subject": "round drone dock with a hovering camera drone", "box": [1237, 649, 1440, 815]},
     "stanchions": {"kind": "prop", "type": "stanchions", "same": "chavez-casino/velvet-stanchions", "subject": "pair of chrome queue stanchions with a rope", "box": [13, 908, 184, 1033]},
-    "road-case": {"kind": "prop", "type": "hard-case", "variant": "Branding: wheeled black road case with the Horizon mark.", "subject": "wheeled black equipment road case", "box": [196, 900, 354, 1032]},
+    "road-case": {"kind": "prop", "type": "hard-case", "variant": "Wheeled black equipment road case.", "unbranded": true, "subject": "wheeled black equipment road case", "box": [196, 900, 354, 1032]},
     "wall-sign": {"kind": "prop", "type": "storefront-sign", "variant": "Branding: white Horizon panel sign.", "subject": "wall-mounted corporate sign reading Horizon", "box": [363, 903, 577, 1018]},
     "pylon-sign": {"kind": "prop", "type": "pylon-sign", "variant": "Branding: magenta Horizon pylon.", "subject": "freestanding pylon sign reading Horizon", "box": [580, 864, 686, 1034]},
     "access-kiosk": {"kind": "prop", "type": "access-terminal", "same": "ares-depot/checkpoint-terminal", "subject": "slim credential access kiosk", "box": [709, 894, 812, 1032]},
