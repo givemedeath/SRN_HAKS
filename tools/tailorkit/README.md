@@ -28,7 +28,8 @@ TailorKit turns a concept sheet into a finished, procedurally built outfit regis
    (`[tailor.py:write_variant]`). Before a build is written, every end is held to the seam contract as armorkit's gate
    reads it (`[tailor.py:held_to_contract]`, `[tailor.py:reached]`), and faces the compiler would drop are left out
    (`[tailor.py:collapsed]`). *The street vendor (4020-4023) and its puffer jacket (robe 4020, 4021) are published on all twenty bodies
-   (2026-12-09): the outfit in `srn_vendor`, the jacket in `srn_robe`.*
+   (2026-12-09): the outfit in `srn_vendor`, the jacket in `srn_robe`; so is the bartender (4010, `srn_vendor`), built from its design
+   document, with `--model bartender` to `ledger` and `registry`.*
 
 ## Interface
 - `[__main__.py:main]` - Command line: `python -m tools.tailorkit build OUTPUT --number 4020 --body pmh0 --body-pack srn_body --body-textures srn_body_tex --xatlas FOLDER [--nwn-root GAME --pack srn_parts --pack srn_robe --pack srn_vendor] [--blender BLENDER]` builds the outfit on one body, writes its parts (compiled with `--nwn-root`; the belt and neck parts are skins and ship as ASCII) and `OUTPUT/bake.json`, and exits 1 when a gate fails. Each build's record (`bake.json`) also says how it was built (`[tailor.py:built]`: commit, a digest of the kit's code, the body model's hash, options), and the variant is written beside it as `OUTPUT/<number>/`. `python -m tools.tailorkit ledger LEDGER --bake OUTPUT --bake OUTPUT/4021 ...` writes the ledger of the builds (`[tailor.py:ledger]`) that armorkit's `publish --record street-vendor=LEDGER` pins, and `python -m tools.tailorkit registry REGISTRY [--model street-vendor]` the registry its `publish REGISTRY` takes (`[register.py:registered]`). Look at it in the client with armorkit's `poses` command (`--look docs/armorkit/looks/street-vendor.json`, `--poses`/`--views` for a short run).

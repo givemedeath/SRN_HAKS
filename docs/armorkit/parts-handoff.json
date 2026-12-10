@@ -137,6 +137,131 @@
   },
   {
    "slot": "belt",
+   "number": 4010,
+   "set": "bartender",
+   "group": "street-trade",
+   "families": [
+    "workwear"
+   ],
+   "badge": null,
+   "bodies": [
+    "pmh0",
+    "pmh2",
+    "pmd0",
+    "pmd2",
+    "pme0",
+    "pme2",
+    "pmo0",
+    "pmo2",
+    "pmg0",
+    "pmg2",
+    "pfh0",
+    "pfh2",
+    "pfd0",
+    "pfd2",
+    "pfe0",
+    "pfe2",
+    "pfo0",
+    "pfo2",
+    "pfg0",
+    "pfg2"
+   ],
+   "genderedCut": false,
+   "mesh": "skinned",
+   "tiers": {
+    "waist": 1
+   },
+   "coverage": {
+    "skin": false,
+    "headgear": false
+   },
+   "channels": [
+    "cloth1",
+    "cloth2",
+    "leather1",
+    "leather2",
+    "metal1",
+    "metal2"
+   ],
+   "table": "parts_belt",
+   "block": "workwear",
+   "setNumber": 4010,
+   "variant": 0,
+   "itemFields": [
+    "xArmorPart_Belt"
+   ],
+   "itemModelIndices": [
+    8
+   ],
+   "models": {
+    "pmh0": [
+     "pmh0_belt4010"
+    ],
+    "pmh2": [
+     "pmh2_belt4010"
+    ],
+    "pmd0": [
+     "pmd0_belt4010"
+    ],
+    "pmd2": [
+     "pmd2_belt4010"
+    ],
+    "pme0": [
+     "pme0_belt4010"
+    ],
+    "pme2": [
+     "pme2_belt4010"
+    ],
+    "pmo0": [
+     "pmo0_belt4010"
+    ],
+    "pmo2": [
+     "pmo2_belt4010"
+    ],
+    "pmg0": [
+     "pmg0_belt4010"
+    ],
+    "pmg2": [
+     "pmg2_belt4010"
+    ],
+    "pfh0": [
+     "pfh0_belt4010"
+    ],
+    "pfh2": [
+     "pfh2_belt4010"
+    ],
+    "pfd0": [
+     "pfd0_belt4010"
+    ],
+    "pfd2": [
+     "pfd2_belt4010"
+    ],
+    "pfe0": [
+     "pfe0_belt4010"
+    ],
+    "pfe2": [
+     "pfe2_belt4010"
+    ],
+    "pfo0": [
+     "pfo0_belt4010"
+    ],
+    "pfo2": [
+     "pfo2_belt4010"
+    ],
+    "pfg0": [
+     "pfg0_belt4010"
+    ],
+    "pfg2": [
+     "pfg2_belt4010"
+    ]
+   },
+   "tintTextures": [
+    "pfh0_belt4010",
+    "pmh0_belt4010"
+   ]
+  },
+  {
+   "slot": "belt",
    "number": 4020,
    "set": "street-vendor",
    "group": "street-trade",
@@ -913,6 +1038,153 @@
   },
   {
    "slot": "bicep",
+   "number": 4010,
+   "set": "bartender",
+   "group": "street-trade",
+   "families": [
+    "workwear"
+   ],
+   "badge": null,
+   "bodies": [
+    "pmh0",
+    "pmh2",
+    "pmd0",
+    "pmd2",
+    "pme0",
+    "pme2",
+    "pmo0",
+    "pmo2",
+    "pmg0",
+    "pmg2",
+    "pfh0",
+    "pfh2",
+    "pfd0",
+    "pfd2",
+    "pfe0",
+    "pfe2",
+    "pfo0",
+    "pfo2",
+    "pfg0",
+    "pfg2"
+   ],
+   "genderedCut": false,
+   "mesh": "rigid",
+   "tiers": {
+    "shoulder": 1,
+    "elbow": 1
+   },
+   "coverage": {
+    "skin": true,
+    "headgear": false
+   },
+   "channels": [
+    "cloth1",
+    "leather1",
+    "skin"
+   ],
+   "table": "parts_bicep",
+   "block": "workwear",
+   "setNumber": 4010,
+   "variant": 0,
+   "itemFields": [
+    "xArmorPart_LBice",
+    "xArmorPart_RBice"
+   ],
+   "itemModelIndices": [
+    13,
+    12
+   ],
+   "models": {
+    "pmh0": [
+     "pmh0_bicepl4010",
+     "pmh0_bicepr4010"
+    ],
+    "pmh2": [
+     "pmh2_bicepl4010",
+     "pmh2_bicepr4010"
+    ],
+    "pmd0": [
+     "pmd0_bicepl4010",
+     "pmd0_bicepr4010"
+    ],
+    "pmd2": [
+     "pmd2_bicepl4010",
+     "pmd2_bicepr4010"
+    ],
+    "pme0": [
+     "pme0_bicepl4010",
+     "pme0_bicepr4010"
+    ],
+    "pme2": [
+     "pme2_bicepl4010",
+     "pme2_bicepr4010"
+    ],
+    "pmo0": [
+     "pmo0_bicepl4010",
+     "pmo0_bicepr4010"
+    ],
+    "pmo2": [
+     "pmo2_bicepl4010",
+     "pmo2_bicepr4010"
+    ],
+    "pmg0": [
+     "pmg0_bicepl4010",
+     "pmg0_bicepr4010"
+    ],
+    "pmg2": [
+     "pmg2_bicepl4010",
+     "pmg2_bicepr4010"
+    ],
+    "pfh0": [
+     "pfh0_bicepl4010",
+     "pfh0_bicepr4010"
+    ],
+    "pfh2": [
+     "pfh2_bicepl4010",
+     "pfh2_bicepr4010"
+    ],
+    "pfd0": [
+     "pfd0_bicepl4010",
+     "pfd0_bicepr4010"
+    ],
+    "pfd2": [
+     "pfd2_bicepl4010",
+     "pfd2_bicepr4010"
+    ],
+    "pfe0": [
+     "pfe0_bicepl4010",
+     "pfe0_bicepr4010"
+    ],
+    "pfe2": [
+     "pfe2_bicepl4010",
+     "pfe2_bicepr4010"
+    ],
+    "pfo0": [
+     "pfo0_bicepl4010",
+     "pfo0_bicepr4010"
+    ],
+    "pfo2": [
+     "pfo2_bicepl4010",
+     "pfo2_bicepr4010"
+    ],
+    "pfg0": [
+     "pfg0_bicepl4010",
+     "pfg0_bicepr4010"
+    ],
+    "pfg2": [
+     "pfg2_bicepl4010",
+     "pfg2_bicepr4010"
+    ]
+   },
+   "tintTextures": [
+    "pfh0_bicepl4010",
+    "pfh0_bicepr4010",
+    "pmh0_bicepl4010",
+    "pmh0_bicepr4010"
+   ]
+  },
+  {
+   "slot": "bicep",
    "number": 4020,
    "set": "street-vendor",
    "group": "street-trade",
@@ -1337,6 +1609,131 @@
   },
   {
    "slot": "chest",
+   "number": 4010,
+   "set": "bartender",
+   "group": "street-trade",
+   "families": [
+    "workwear"
+   ],
+   "badge": null,
+   "bodies": [
+    "pmh0",
+    "pmh2",
+    "pmd0",
+    "pmd2",
+    "pme0",
+    "pme2",
+    "pmo0",
+    "pmo2",
+    "pmg0",
+    "pmg2",
+    "pfh0",
+    "pfh2",
+    "pfd0",
+    "pfd2",
+    "pfe0",
+    "pfe2",
+    "pfo0",
+    "pfo2",
+    "pfg0",
+    "pfg2"
+   ],
+   "genderedCut": true,
+   "mesh": "rigid",
+   "tiers": {
+    "neck": 1,
+    "shoulder": 1,
+    "waist": 1
+   },
+   "coverage": {
+    "skin": true,
+    "headgear": false
+   },
+   "channels": [
+    "cloth1",
+    "leather1",
+    "metal1",
+    "skin"
+   ],
+   "table": "parts_chest",
+   "block": "workwear",
+   "setNumber": 4010,
+   "variant": 0,
+   "itemFields": [
+    "xArmorPart_Torso"
+   ],
+   "itemModelIndices": [
+    7
+   ],
+   "models": {
+    "pmh0": [
+     "pmh0_chest4010"
+    ],
+    "pmh2": [
+     "pmh2_chest4010"
+    ],
+    "pmd0": [
+     "pmd0_chest4010"
+    ],
+    "pmd2": [
+     "pmd2_chest4010"
+    ],
+    "pme0": [
+     "pme0_chest4010"
+    ],
+    "pme2": [
+     "pme2_chest4010"
+    ],
+    "pmo0": [
+     "pmo0_chest4010"
+    ],
+    "pmo2": [
+     "pmo2_chest4010"
+    ],
+    "pmg0": [
+     "pmg0_chest4010"
+    ],
+    "pmg2": [
+     "pmg2_chest4010"
+    ],
+    "pfh0": [
+     "pfh0_chest4010"
+    ],
+    "pfh2": [
+     "pfh2_chest4010"
+    ],
+    "pfd0": [
+     "pfd0_chest4010"
+    ],
+    "pfd2": [
+     "pfd2_chest4010"
+    ],
+    "pfe0": [
+     "pfe0_chest4010"
+    ],
+    "pfe2": [
+     "pfe2_chest4010"
+    ],
+    "pfo0": [
+     "pfo0_chest4010"
+    ],
+    "pfo2": [
+     "pfo2_chest4010"
+    ],
+    "pfg0": [
+     "pfg0_chest4010"
+    ],
+    "pfg2": [
+     "pfg2_chest4010"
+    ]
+   },
+   "tintTextures": [
+    "pfh0_chest4010",
+    "pmh0_chest4010"
+   ]
+  },
+  {
+   "slot": "chest",
    "number": 4020,
    "set": "street-vendor",
    "group": "street-trade",
@@ -1757,6 +2154,154 @@
     "pfh0_footr3010",
     "pmh0_footl3010",
     "pmh0_footr3010"
+   ]
+  },
+  {
+   "slot": "foot",
+   "number": 4010,
+   "set": "bartender",
+   "group": "street-trade",
+   "families": [
+    "workwear"
+   ],
+   "badge": null,
+   "bodies": [
+    "pmh0",
+    "pmh2",
+    "pmd0",
+    "pmd2",
+    "pme0",
+    "pme2",
+    "pmo0",
+    "pmo2",
+    "pmg0",
+    "pmg2",
+    "pfh0",
+    "pfh2",
+    "pfd0",
+    "pfd2",
+    "pfe0",
+    "pfe2",
+    "pfo0",
+    "pfo2",
+    "pfg0",
+    "pfg2"
+   ],
+   "genderedCut": false,
+   "mesh": "rigid",
+   "tiers": {
+    "ankle": 2
+   },
+   "coverage": {
+    "skin": false,
+    "headgear": false
+   },
+   "channels": [
+    "cloth1",
+    "cloth2",
+    "leather1",
+    "leather2",
+    "metal1"
+   ],
+   "table": "parts_foot",
+   "block": "workwear",
+   "setNumber": 4010,
+   "variant": 0,
+   "itemFields": [
+    "xArmorPart_LFoot",
+    "xArmorPart_RFoot"
+   ],
+   "itemModelIndices": [
+    1,
+    0
+   ],
+   "models": {
+    "pmh0": [
+     "pmh0_footl4010",
+     "pmh0_footr4010"
+    ],
+    "pmh2": [
+     "pmh2_footl4010",
+     "pmh2_footr4010"
+    ],
+    "pmd0": [
+     "pmd0_footl4010",
+     "pmd0_footr4010"
+    ],
+    "pmd2": [
+     "pmd2_footl4010",
+     "pmd2_footr4010"
+    ],
+    "pme0": [
+     "pme0_footl4010",
+     "pme0_footr4010"
+    ],
+    "pme2": [
+     "pme2_footl4010",
+     "pme2_footr4010"
+    ],
+    "pmo0": [
+     "pmo0_footl4010",
+     "pmo0_footr4010"
+    ],
+    "pmo2": [
+     "pmo2_footl4010",
+     "pmo2_footr4010"
+    ],
+    "pmg0": [
+     "pmg0_footl4010",
+     "pmg0_footr4010"
+    ],
+    "pmg2": [
+     "pmg2_footl4010",
+     "pmg2_footr4010"
+    ],
+    "pfh0": [
+     "pfh0_footl4010",
+     "pfh0_footr4010"
+    ],
+    "pfh2": [
+     "pfh2_footl4010",
+     "pfh2_footr4010"
+    ],
+    "pfd0": [
+     "pfd0_footl4010",
+     "pfd0_footr4010"
+    ],
+    "pfd2": [
+     "pfd2_footl4010",
+     "pfd2_footr4010"
+    ],
+    "pfe0": [
+     "pfe0_footl4010",
+     "pfe0_footr4010"
+    ],
+    "pfe2": [
+     "pfe2_footl4010",
+     "pfe2_footr4010"
+    ],
+    "pfo0": [
+     "pfo0_footl4010",
+     "pfo0_footr4010"
+    ],
+    "pfo2": [
+     "pfo2_footl4010",
+     "pfo2_footr4010"
+    ],
+    "pfg0": [
+     "pfg0_footl4010",
+     "pfg0_footr4010"
+    ],
+    "pfg2": [
+     "pfg2_footl4010",
+     "pfg2_footr4010"
+    ]
+   },
+   "tintTextures": [
+    "pfh0_footl4010",
+    "pfh0_footr4010",
+    "pmh0_footl4010",
+    "pmh0_footr4010"
    ]
   },
   {
@@ -2885,6 +3430,130 @@
   },
   {
    "slot": "pelvis",
+   "number": 4010,
+   "set": "bartender",
+   "group": "street-trade",
+   "families": [
+    "workwear"
+   ],
+   "badge": null,
+   "bodies": [
+    "pmh0",
+    "pmh2",
+    "pmd0",
+    "pmd2",
+    "pme0",
+    "pme2",
+    "pmo0",
+    "pmo2",
+    "pmg0",
+    "pmg2",
+    "pfh0",
+    "pfh2",
+    "pfd0",
+    "pfd2",
+    "pfe0",
+    "pfe2",
+    "pfo0",
+    "pfo2",
+    "pfg0",
+    "pfg2"
+   ],
+   "genderedCut": false,
+   "mesh": "rigid",
+   "tiers": {
+    "waist": 1,
+    "hip": 1
+   },
+   "coverage": {
+    "skin": false,
+    "headgear": false
+   },
+   "channels": [
+    "cloth1",
+    "cloth2",
+    "leather1",
+    "metal1"
+   ],
+   "table": "parts_pelvis",
+   "block": "workwear",
+   "setNumber": 4010,
+   "variant": 0,
+   "itemFields": [
+    "xArmorPart_Pelvi"
+   ],
+   "itemModelIndices": [
+    6
+   ],
+   "models": {
+    "pmh0": [
+     "pmh0_pelvis4010"
+    ],
+    "pmh2": [
+     "pmh2_pelvis4010"
+    ],
+    "pmd0": [
+     "pmd0_pelvis4010"
+    ],
+    "pmd2": [
+     "pmd2_pelvis4010"
+    ],
+    "pme0": [
+     "pme0_pelvis4010"
+    ],
+    "pme2": [
+     "pme2_pelvis4010"
+    ],
+    "pmo0": [
+     "pmo0_pelvis4010"
+    ],
+    "pmo2": [
+     "pmo2_pelvis4010"
+    ],
+    "pmg0": [
+     "pmg0_pelvis4010"
+    ],
+    "pmg2": [
+     "pmg2_pelvis4010"
+    ],
+    "pfh0": [
+     "pfh0_pelvis4010"
+    ],
+    "pfh2": [
+     "pfh2_pelvis4010"
+    ],
+    "pfd0": [
+     "pfd0_pelvis4010"
+    ],
+    "pfd2": [
+     "pfd2_pelvis4010"
+    ],
+    "pfe0": [
+     "pfe0_pelvis4010"
+    ],
+    "pfe2": [
+     "pfe2_pelvis4010"
+    ],
+    "pfo0": [
+     "pfo0_pelvis4010"
+    ],
+    "pfo2": [
+     "pfo2_pelvis4010"
+    ],
+    "pfg0": [
+     "pfg0_pelvis4010"
+    ],
+    "pfg2": [
+     "pfg2_pelvis4010"
+    ]
+   },
+   "tintTextures": [
+    "pfh0_pelvis4010",
+    "pmh0_pelvis4010"
+   ]
+  },
+  {
+   "slot": "pelvis",
    "number": 4020,
    "set": "street-vendor",
    "group": "street-trade",
@@ -3704,6 +4373,151 @@
   },
   {
    "slot": "shin",
+   "number": 4010,
+   "set": "bartender",
+   "group": "street-trade",
+   "families": [
+    "workwear"
+   ],
+   "badge": null,
+   "bodies": [
+    "pmh0",
+    "pmh2",
+    "pmd0",
+    "pmd2",
+    "pme0",
+    "pme2",
+    "pmo0",
+    "pmo2",
+    "pmg0",
+    "pmg2",
+    "pfh0",
+    "pfh2",
+    "pfd0",
+    "pfd2",
+    "pfe0",
+    "pfe2",
+    "pfo0",
+    "pfo2",
+    "pfg0",
+    "pfg2"
+   ],
+   "genderedCut": false,
+   "mesh": "rigid",
+   "tiers": {
+    "knee": 1,
+    "ankle": 2
+   },
+   "coverage": {
+    "skin": false,
+    "headgear": false
+   },
+   "channels": [
+    "cloth2"
+   ],
+   "table": "parts_shin",
+   "block": "workwear",
+   "setNumber": 4010,
+   "variant": 0,
+   "itemFields": [
+    "xArmorPart_LShin",
+    "xArmorPart_RShin"
+   ],
+   "itemModelIndices": [
+    3,
+    2
+   ],
+   "models": {
+    "pmh0": [
+     "pmh0_shinl4010",
+     "pmh0_shinr4010"
+    ],
+    "pmh2": [
+     "pmh2_shinl4010",
+     "pmh2_shinr4010"
+    ],
+    "pmd0": [
+     "pmd0_shinl4010",
+     "pmd0_shinr4010"
+    ],
+    "pmd2": [
+     "pmd2_shinl4010",
+     "pmd2_shinr4010"
+    ],
+    "pme0": [
+     "pme0_shinl4010",
+     "pme0_shinr4010"
+    ],
+    "pme2": [
+     "pme2_shinl4010",
+     "pme2_shinr4010"
+    ],
+    "pmo0": [
+     "pmo0_shinl4010",
+     "pmo0_shinr4010"
+    ],
+    "pmo2": [
+     "pmo2_shinl4010",
+     "pmo2_shinr4010"
+    ],
+    "pmg0": [
+     "pmg0_shinl4010",
+     "pmg0_shinr4010"
+    ],
+    "pmg2": [
+     "pmg2_shinl4010",
+     "pmg2_shinr4010"
+    ],
+    "pfh0": [
+     "pfh0_shinl4010",
+     "pfh0_shinr4010"
+    ],
+    "pfh2": [
+     "pfh2_shinl4010",
+     "pfh2_shinr4010"
+    ],
+    "pfd0": [
+     "pfd0_shinl4010",
+     "pfd0_shinr4010"
+    ],
+    "pfd2": [
+     "pfd2_shinl4010",
+     "pfd2_shinr4010"
+    ],
+    "pfe0": [
+     "pfe0_shinl4010",
+     "pfe0_shinr4010"
+    ],
+    "pfe2": [
+     "pfe2_shinl4010",
+     "pfe2_shinr4010"
+    ],
+    "pfo0": [
+     "pfo0_shinl4010",
+     "pfo0_shinr4010"
+    ],
+    "pfo2": [
+     "pfo2_shinl4010",
+     "pfo2_shinr4010"
+    ],
+    "pfg0": [
+     "pfg0_shinl4010",
+     "pfg0_shinr4010"
+    ],
+    "pfg2": [
+     "pfg2_shinl4010",
+     "pfg2_shinr4010"
+    ]
+   },
+   "tintTextures": [
+    "pfh0_shinl4010",
+    "pfh0_shinr4010",
+    "pmh0_shinl4010",
+    "pmh0_shinr4010"
+   ]
+  },
+  {
+   "slot": "shin",
    "number": 4020,
    "set": "street-vendor",
    "group": "street-trade",
@@ -4311,6 +5125,152 @@
   },
   {
    "slot": "thigh",
+   "number": 4010,
+   "set": "bartender",
+   "group": "street-trade",
+   "families": [
+    "workwear"
+   ],
+   "badge": null,
+   "bodies": [
+    "pmh0",
+    "pmh2",
+    "pmd0",
+    "pmd2",
+    "pme0",
+    "pme2",
+    "pmo0",
+    "pmo2",
+    "pmg0",
+    "pmg2",
+    "pfh0",
+    "pfh2",
+    "pfd0",
+    "pfd2",
+    "pfe0",
+    "pfe2",
+    "pfo0",
+    "pfo2",
+    "pfg0",
+    "pfg2"
+   ],
+   "genderedCut": false,
+   "mesh": "rigid",
+   "tiers": {
+    "hip": 1,
+    "knee": 1
+   },
+   "coverage": {
+    "skin": false,
+    "headgear": false
+   },
+   "channels": [
+    "cloth2",
+    "metal1"
+   ],
+   "table": "parts_legs",
+   "block": "workwear",
+   "setNumber": 4010,
+   "variant": 0,
+   "itemFields": [
+    "xArmorPart_LThig",
+    "xArmorPart_RThig"
+   ],
+   "itemModelIndices": [
+    4,
+    5
+   ],
+   "models": {
+    "pmh0": [
+     "pmh0_legl4010",
+     "pmh0_legr4010"
+    ],
+    "pmh2": [
+     "pmh2_legl4010",
+     "pmh2_legr4010"
+    ],
+    "pmd0": [
+     "pmd0_legl4010",
+     "pmd0_legr4010"
+    ],
+    "pmd2": [
+     "pmd2_legl4010",
+     "pmd2_legr4010"
+    ],
+    "pme0": [
+     "pme0_legl4010",
+     "pme0_legr4010"
+    ],
+    "pme2": [
+     "pme2_legl4010",
+     "pme2_legr4010"
+    ],
+    "pmo0": [
+     "pmo0_legl4010",
+     "pmo0_legr4010"
+    ],
+    "pmo2": [
+     "pmo2_legl4010",
+     "pmo2_legr4010"
+    ],
+    "pmg0": [
+     "pmg0_legl4010",
+     "pmg0_legr4010"
+    ],
+    "pmg2": [
+     "pmg2_legl4010",
+     "pmg2_legr4010"
+    ],
+    "pfh0": [
+     "pfh0_legl4010",
+     "pfh0_legr4010"
+    ],
+    "pfh2": [
+     "pfh2_legl4010",
+     "pfh2_legr4010"
+    ],
+    "pfd0": [
+     "pfd0_legl4010",
+     "pfd0_legr4010"
+    ],
+    "pfd2": [
+     "pfd2_legl4010",
+     "pfd2_legr4010"
+    ],
+    "pfe0": [
+     "pfe0_legl4010",
+     "pfe0_legr4010"
+    ],
+    "pfe2": [
+     "pfe2_legl4010",
+     "pfe2_legr4010"
+    ],
+    "pfo0": [
+     "pfo0_legl4010",
+     "pfo0_legr4010"
+    ],
+    "pfo2": [
+     "pfo2_legl4010",
+     "pfo2_legr4010"
+    ],
+    "pfg0": [
+     "pfg0_legl4010",
+     "pfg0_legr4010"
+    ],
+    "pfg2": [
+     "pfg2_legl4010",
+     "pfg2_legr4010"
+    ]
+   },
+   "tintTextures": [
+    "pfh0_legl4010",
+    "pfh0_legr4010",
+    "pmh0_legl4010",
+    "pmh0_legr4010"
+   ]
+  },
+  {
+   "slot": "thigh",
    "number": 4020,
    "set": "street-vendor",
    "group": "street-trade",
@@ -4670,15 +5630,18 @@
  ],
  "icons": [
   "ipf_belt3010",
+  "ipf_belt4010",
   "ipf_belt4020",
   "ipf_belt4021",
   "ipf_belt4022",
   "ipf_belt4023",
   "ipf_belt6020",
   "ipf_chest3010",
+  "ipf_chest4010",
   "ipf_chest4020",
   "ipf_chest6020",
   "ipf_pelvis3010",
+  "ipf_pelvis4010",
   "ipf_pelvis4020",
   "ipf_pelvis6020",
   "ipf_robe3010",
@@ -4687,15 +5650,18 @@
   "ipf_shol1000",
   "ipf_shor1000",
   "ipm_belt3010",
+  "ipm_belt4010",
   "ipm_belt4020",
   "ipm_belt4021",
   "ipm_belt4022",
   "ipm_belt4023",
   "ipm_belt6020",
   "ipm_chest3010",
+  "ipm_chest4010",
   "ipm_chest4020",
   "ipm_chest6020",
   "ipm_pelvis3010",
+  "ipm_pelvis4010",
   "ipm_pelvis4020",
   "ipm_pelvis6020",
   "ipm_robe3010",
@@ -4873,6 +5839,36 @@
   {
    "name": "ipm_robe4021.plt",
    "sha256": "2bd966b4de4a1c093f94dd654256489e5fe130d573114b0b932d29924dc52668",
+   "bytes": 16408
+  },
+  {
+   "name": "ipf_belt4010.plt",
+   "sha256": "3a833022f83a48eb9d9bc5fcbffb1f3ceac8d6192de65d8ee7c3cece0b0f09ec",
+   "bytes": 16408
+  },
+  {
+   "name": "ipf_chest4010.plt",
+   "sha256": "e49219e2e113c1545bb7412602763b1caec235e8a52470b9785eea74e7d198dd",
+   "bytes": 16408
+  },
+  {
+   "name": "ipf_pelvis4010.plt",
+   "sha256": "7f705ce5714743a78f2e9f3ef12d6d3b6aab3d5f812eec7dc0ad0abdda756466",
+   "bytes": 16408
+  },
+  {
+   "name": "ipm_belt4010.plt",
+   "sha256": "49e6d55dbc82c8246c7125c6b8544fc675ec584dfb44cdd3ad664e4e9d9fba76",
+   "bytes": 16408
+  },
+  {
+   "name": "ipm_chest4010.plt",
+   "sha256": "d9eb0a553a4ccb3edced4de882dee3f2005feba9f1e42ea1eefe338e8c7de0c1",
+   "bytes": 16408
+  },
+  {
+   "name": "ipm_pelvis4010.plt",
+   "sha256": "3de27bb69626b600f65fdcab49333ceb50594649062e750140561c77959d5b99",
    "bytes": 16408
   }
  ],
@@ -60066,6 +61062,5176 @@
      "bytes": 3145746
     }
    ]
+  },
+  {
+   "model": "bartender",
+   "body": "pfd0",
+   "number": 4010,
+   "tier": {
+    "default": 1,
+    "ankle": 2,
+    "wrist": 0
+   },
+   "brief": null,
+   "bake": {
+    "sha256": "f87f5d254340d981d0123f99ed0d13b53775d082cd5e1e9e5cb322322b90d1b7",
+    "materials": [],
+    "triangles": {
+     "chest": 6566,
+     "bicepl": 1724,
+     "bicepr": 1720,
+     "pelvis": 5500,
+     "legl": 2832,
+     "shinl": 1500,
+     "footl": 3460,
+     "legr": 2828,
+     "shinr": 1500,
+     "footr": 3460,
+     "belt": 6556
+    }
+   },
+   "records": [
+    {
+     "name": "bartender-final/ledger.json",
+     "sha256": "322eee86785ac26c9df6d8b7ee7b0d282ebf03c2566acf5cea92f38613935903",
+     "bytes": 17236
+    }
+   ],
+   "resources": [
+    {
+     "name": "bicepl4010r_6519.tga",
+     "sha256": "65196be777137f0c67d4044f1096b078fa53830a3a4ada1da31e9c485cc11c93",
+     "bytes": 3145746
+    },
+    {
+     "name": "pfd0_belt4010.mdl",
+     "sha256": "8e67e0952c4284d22dba2a26145146dfc97c266f8ede6be707a85beaac1712a6",
+     "bytes": 1189203
+    },
+    {
+     "name": "pfd0_belt4010.mtr",
+     "sha256": "c1b59e4b1f67c2f33f6a2dc8c6c888a28204c5b79570eb34d531ba8028042e7a",
+     "bytes": 170
+    },
+    {
+     "name": "pfd0_belt4010.plt",
+     "sha256": "863a3db85f327c3454240cc96b72a8c69a41dd06b0ccea41580b42dcca39d5a5",
+     "bytes": 2097176
+    },
+    {
+     "name": "pfd0_belt4010n.tga",
+     "sha256": "89648f8bda8bb5a34a93b7ba6145684de2677ed04c4d3db070f2bd43cb3ad646",
+     "bytes": 786450
+    },
+    {
+     "name": "pfd0_bicepl4010.mdl",
+     "sha256": "313a262bd17b3af1efe6d8b2c7eb1dde13def3ba3fad23eabe09e080e7705e69",
+     "bytes": 110372
+    },
+    {
+     "name": "pfd0_bicepl4010.mtr",
+     "sha256": "af1cddbbd5fa148565fcf36023eb169add5b7480f6b7bf1857c10453be7ad553",
+     "bytes": 174
+    },
+    {
+     "name": "pfd0_bicepl4010.plt",
+     "sha256": "d6713b71cfffca355d138d25f7cd29cf1e332cd14f93d75b1eefa2d47fd9321b",
+     "bytes": 2097176
+    },
+    {
+     "name": "pfd0_bicepl4010n.tga",
+     "sha256": "927a302773f192708164b59d864193160f9ed37a92c62befa9d86351e9bbe162",
+     "bytes": 786450
+    },
+    {
+     "name": "pfd0_bicepr4010.mdl",
+     "sha256": "b80d0d19ddddf9d21b58f6d193023be8eb815d02ae716f768c8d79e10a99120a",
+     "bytes": 109772
+    },
+    {
+     "name": "pfd0_bicepr4010.mtr",
+     "sha256": "32ff578821eac176490cf716a6cd0ff0da54a139ef70b338cbec106331f1f549",
+     "bytes": 174
+    },
+    {
+     "name": "pfd0_bicepr4010.plt",
+     "sha256": "758c702be8a0092734aaea64e4fa078cab88b56dc62489f9687b0eb93f4a7b35",
+     "bytes": 2097176
+    },
+    {
+     "name": "pfd0_bicepr4010n.tga",
+     "sha256": "2a1510b0481fff485a51518bd8a3f034aa1a38bd9f4ffcae8c9ffafc7dd3550d",
+     "bytes": 786450
+    },
+    {
+     "name": "pfd0_chest4010.mdl",
+     "sha256": "4e3ac0bad820eef11f56252a3347d45a2161aa3996e26720ec5b102349baf1cf",
+     "bytes": 411508
+    },
+    {
+     "name": "pfd0_chest4010.mtr",
+     "sha256": "4014d186b9070871a71b8469f2c3e370aa29328a883bf3ef367b9d55534f7a49",
+     "bytes": 172
+    },
+    {
+     "name": "pfd0_chest4010.plt",
+     "sha256": "258780c0e83daf5d3be20772e4a19a1c6f73eb71dabfefb223b16d2e03d2c991",
+     "bytes": 524312
+    },
+    {
+     "name": "pfd0_chest4010n.tga",
+     "sha256": "3c8f4c069a958182ba08fd00db3126b7a07123290d152ba88c11197873dbdb26",
+     "bytes": 786450
+    },
+    {
+     "name": "pfd0_footl4010.mdl",
+     "sha256": "b1a0fed6905e5f38edc2cdf438b70db7cc03a0a2b82e61fcdc37bfdfdceac1fe",
+     "bytes": 218788
+    },
+    {
+     "name": "pfd0_footl4010.mtr",
+     "sha256": "6665802aef902087fcc6eaa95c66aecad2ac137a000bfdca19a10536361653e3",
+     "bytes": 172
+    },
+    {
+     "name": "pfd0_footl4010.plt",
+     "sha256": "7cde422a2a60c506d07f1e38649f442fc2e9c7c55ce858060fb0528deb03d27b",
+     "bytes": 524312
+    },
+    {
+     "name": "pfd0_footl4010n.tga",
+     "sha256": "bab10b00fecf02f4ca948c5e4e8388ed29e00d681285db2c45b61e84b0ab618d",
+     "bytes": 786450
+    },
+    {
+     "name": "pfd0_footr4010.mdl",
+     "sha256": "bcc12c845dd3c807bfbeb9db5c609d50e6a6596321d6f8c0bc1fa1f1787381a8",
+     "bytes": 221156
+    },
+    {
+     "name": "pfd0_footr4010.mtr",
+     "sha256": "c77a2bca8fd8eccef17e741d73fd6bc6374d8488d8533e7c32b1e0b6779789a5",
+     "bytes": 172
+    },
+    {
+     "name": "pfd0_footr4010.plt",
+     "sha256": "2242fe52526314c822df750a428a1647247347287968d8a47e0786e1e99131fa",
+     "bytes": 524312
+    },
+    {
+     "name": "pfd0_footr4010n.tga",
+     "sha256": "f147a18765f4f20976e30cccd874a32971b804347ea92e347bde1b4f644543f7",
+     "bytes": 786450
+    },
+    {
+     "name": "pfd0_legl4010.mdl",
+     "sha256": "540f0486de2f5d83f2a930973235365e5554697defd908e4a3b62e630b73848d",
+     "bytes": 160732
+    },
+    {
+     "name": "pfd0_legl4010.mtr",
+     "sha256": "14c2ae2c2fd5f3d253d2029843a07e15c0ca2086b9479b718aafccc7e110ebfb",
+     "bytes": 171
+    },
+    {
+     "name": "pfd0_legl4010.plt",
+     "sha256": "188626f6e6af6c73b68a0d28ac945ad5c93b3608f2d2024370fb14eb36749ee9",
+     "bytes": 524312
+    },
+    {
+     "name": "pfd0_legl4010n.tga",
+     "sha256": "a3a0bc0e4af25b217a45e9673f228559f0f0f67f2e52a0ebe0118df8d0384888",
+     "bytes": 786450
+    },
+    {
+     "name": "pfd0_legr4010.mdl",
+     "sha256": "bcca3811757730809b0fa1498ea5b2caa9480f4e0c3ee1dd348dae7b3f6d6beb",
+     "bytes": 162532
+    },
+    {
+     "name": "pfd0_legr4010.mtr",
+     "sha256": "34349db50036416c4927776b1dc1d0de884c65aa5a052fdb3e0815fd6c8da02c",
+     "bytes": 171
+    },
+    {
+     "name": "pfd0_legr4010.plt",
+     "sha256": "34353c3f48f8bc5ecd98a0c81807314a6bb85dcb69922b4011c29fea15a049e8",
+     "bytes": 524312
+    },
+    {
+     "name": "pfd0_legr4010n.tga",
+     "sha256": "3a9bb2d3b1545f0d0604efa34ce4d4c1162c04e6e5cb639a5892c2ce501637c8",
+     "bytes": 786450
+    },
+    {
+     "name": "pfd0_pelvis4010.mdl",
+     "sha256": "48e5e6a48a37fc80ddee2ee3135a68ed55f12d749c4625a2384fbc218598631a",
+     "bytes": 361984
+    },
+    {
+     "name": "pfd0_pelvis4010.mtr",
+     "sha256": "27ed326e1ef1afef569576fc98dfe6750c6103cf5f8b453f6d30d7f736b89e73",
+     "bytes": 173
+    },
+    {
+     "name": "pfd0_pelvis4010.plt",
+     "sha256": "18cf3fb17c58d25045180e198d2be96a36739c41e4866beb0d2f1389a3ca4af5",
+     "bytes": 524312
+    },
+    {
+     "name": "pfd0_pelvis4010n.tga",
+     "sha256": "f0d505b6a838caaada4c8fbe942d2092271b925e85f44fc168239c4811bc3415",
+     "bytes": 786450
+    },
+    {
+     "name": "pfd0_shinl4010.mdl",
+     "sha256": "3bf1e9573c970081146f1531a2079c01e7e5891bbe55984e9d9b935cf45aaf13",
+     "bytes": 89892
+    },
+    {
+     "name": "pfd0_shinl4010.mtr",
+     "sha256": "e1b675d1f7e3af766a4a32a57eb58b26a8eb63c2364467ce535f42ec83970796",
+     "bytes": 172
+    },
+    {
+     "name": "pfd0_shinl4010.plt",
+     "sha256": "6fddb6a802243552ee273abade5d5b057bba26014309e056510c8651e2812ec6",
+     "bytes": 524312
+    },
+    {
+     "name": "pfd0_shinl4010n.tga",
+     "sha256": "8fe5ab6a0b033d7871925b43038b477ad13b8f860593eb6e9d3a5e6439bf69ef",
+     "bytes": 786450
+    },
+    {
+     "name": "pfd0_shinr4010.mdl",
+     "sha256": "ee170f7e03fd5fac8fc55528e30d28a38c09949a0e6a4d28c8ed6d92b1863aa6",
+     "bytes": 89764
+    },
+    {
+     "name": "pfd0_shinr4010.mtr",
+     "sha256": "0cc8f7c1f7d172d9b03a51406e173cc7c69b73193dae300b38632b7aa5212fdd",
+     "bytes": 172
+    },
+    {
+     "name": "pfd0_shinr4010.plt",
+     "sha256": "b16af24a27541a99af2de77d2c424053b7994b6aae4d6a74b1d90d0ee75ffcf5",
+     "bytes": 524312
+    },
+    {
+     "name": "pfd0_shinr4010n.tga",
+     "sha256": "cd5fd62a7738c8f8aa0780c5c5e3628f03429ab68f460f392e74ba625227eb67",
+     "bytes": 786450
+    }
+   ]
+  },
+  {
+   "model": "bartender",
+   "body": "pfd2",
+   "number": 4010,
+   "tier": {
+    "default": 1,
+    "ankle": 2,
+    "wrist": 0
+   },
+   "brief": null,
+   "bake": {
+    "sha256": "bde41de9f9be3238017740be5aac0e15eb1cada2ba28b30b235014a7547e132a",
+    "materials": [],
+    "triangles": {
+     "chest": 6218,
+     "bicepl": 1724,
+     "bicepr": 1720,
+     "pelvis": 5500,
+     "legl": 2542,
+     "shinl": 1500,
+     "footl": 3460,
+     "legr": 2532,
+     "shinr": 1500,
+     "footr": 3460,
+     "belt": 6556
+    }
+   },
+   "records": [
+    {
+     "name": "bartender-final/ledger.json",
+     "sha256": "322eee86785ac26c9df6d8b7ee7b0d282ebf03c2566acf5cea92f38613935903",
+     "bytes": 17236
+    }
+   ],
+   "resources": [
+    {
+     "name": "pfd2_belt4010.mdl",
+     "sha256": "05cebb8fe8159f3b3eeedbb5dbe54bfbd609775a10b3e166c045c0e6e705faff",
+     "bytes": 1200765
+    },
+    {
+     "name": "pfd2_belt4010.mtr",
+     "sha256": "7305161dfecd48ab26bdd7267a949e632b64cb417c09709c611f9e58a56400ea",
+     "bytes": 170
+    },
+    {
+     "name": "pfd2_belt4010.plt",
+     "sha256": "e6d248f8f161a6a1d9c2d28d1da9820b9efa575015bf20bcb35d16951933dc76",
+     "bytes": 2097176
+    },
+    {
+     "name": "pfd2_belt4010n.tga",
+     "sha256": "ee9db399fc69afd12a3936a048f31328445079cde8133995213ebba3486c1530",
+     "bytes": 786450
+    },
+    {
+     "name": "pfd2_bicepl4010.mdl",
+     "sha256": "929cf8c396b651cd6365936a20529d5cc341578611e915564f62bc076b8c5a71",
+     "bytes": 109764
+    },
+    {
+     "name": "pfd2_bicepl4010.mtr",
+     "sha256": "7d8b5802e91fb760dc573034085413eae0f7c7aa60254f166587ced49564465b",
+     "bytes": 172
+    },
+    {
+     "name": "pfd2_bicepl4010.plt",
+     "sha256": "335089f99bc27304a8c60ff91701c8b9c8afdd526106caf9341329773ffa0781",
+     "bytes": 2097176
+    },
+    {
+     "name": "pfd2_bicepl4010n.tga",
+     "sha256": "82d5a816be5664dc77a6630765963f454f55ca5e5f7e224dfbb57b17bc971320",
+     "bytes": 786450
+    },
+    {
+     "name": "pfd2_bicepr4010.mdl",
+     "sha256": "e3a44e12c7c34111f9f1f712d04655e0a55f23afddeba391111a9f908e9e9222",
+     "bytes": 109196
+    },
+    {
+     "name": "pfd2_bicepr4010.mtr",
+     "sha256": "f1c8db12bbe569f0ee746cbc26178e9521c478fa35684c258b7e19053fbf5645",
+     "bytes": 172
+    },
+    {
+     "name": "pfd2_bicepr4010.plt",
+     "sha256": "865fd42a2365906bc9713d131d8ee10d4ce37ef31c69ec46671e2ecdbbf3466f",
+     "bytes": 2097176
+    },
+    {
+     "name": "pfd2_bicepr4010n.tga",
+     "sha256": "0b02c4feddeb3c3c645a0a6254eafd620be1005e4c22c63bdbc99790cbf562fd",
+     "bytes": 786450
+    },
+    {
+     "name": "pfd2_chest4010.mdl",
+     "sha256": "1d07f11f4a99b6aca611a40bb5fc6f0d38c25091b7c3e93dddbf5bde669766eb",
+     "bytes": 371960
+    },
+    {
+     "name": "pfd2_chest4010.mtr",
+     "sha256": "458e0c83855a75c7cf587bba8c42a6219c1a1132bcda17f364976ca3990541c8",
+     "bytes": 171
+    },
+    {
+     "name": "pfd2_chest4010.plt",
+     "sha256": "9a2123c6b0ca2f101e2acabaa2b1a9e261c364dee75f1f78c7c76fcc11ec8d2b",
+     "bytes": 2097176
+    },
+    {
+     "name": "pfd2_chest4010n.tga",
+     "sha256": "eab98feb6dba3927ca97ba664943b86b665ae11d05eb20a88e90a65552759842",
+     "bytes": 786450
+    },
+    {
+     "name": "pfd2_footl4010.mdl",
+     "sha256": "dd7370dfbe6ed3e8d40fd92365a8d7848fd14b7b8dfa8199f63fc408846fef5d",
+     "bytes": 216644
+    },
+    {
+     "name": "pfd2_footl4010.mtr",
+     "sha256": "0520a00e4a70903355a90e9caef19a7e34929c2139ef65e5578d076e1ca4d7c5",
+     "bytes": 172
+    },
+    {
+     "name": "pfd2_footl4010.plt",
+     "sha256": "008582ed16f01b16ff8098d772d9889998213b1f5da41316fb61a484527096c4",
+     "bytes": 524312
+    },
+    {
+     "name": "pfd2_footl4010n.tga",
+     "sha256": "9b9f5012a466f48d913ca456e42a4ac53c59e62f31e5f23a752ff89a78ceb4d2",
+     "bytes": 786450
+    },
+    {
+     "name": "pfd2_footr4010.mdl",
+     "sha256": "eda1b0df3a83e9d07687dbe05b234206919353f4b3beff04e7c0199c5af5766b",
+     "bytes": 217988
+    },
+    {
+     "name": "pfd2_footr4010.mtr",
+     "sha256": "44ee4b9baf164306c4e9ebdb0a0579b166b04fc0b13c1da4c0578a99e75b5873",
+     "bytes": 172
+    },
+    {
+     "name": "pfd2_footr4010.plt",
+     "sha256": "f54b43fded9eb47c9c838b233c31d8e48d8ecdb1d66750a56373d090fcba0bd3",
+     "bytes": 524312
+    },
+    {
+     "name": "pfd2_footr4010n.tga",
+     "sha256": "a74ec87e8fe22f1fa57daa19328ef4bb9a44021bff13c697844ef65bd212599f",
+     "bytes": 786450
+    },
+    {
+     "name": "pfd2_legl4010.mdl",
+     "sha256": "73fb82831666a34093420c4d40e9fb69a7596e0620b5aed20767b7a104b59d53",
+     "bytes": 144688
+    },
+    {
+     "name": "pfd2_legl4010.mtr",
+     "sha256": "3966bd1eb508439e3c134742f49c091b9b92f36e4495c623a348b6eb98cef4e6",
+     "bytes": 171
+    },
+    {
+     "name": "pfd2_legl4010.plt",
+     "sha256": "990a307cd9dc5b526f7b5b6ddcafa0c7d45abd6ed3bdfc5bb66277e429b17f89",
+     "bytes": 524312
+    },
+    {
+     "name": "pfd2_legl4010n.tga",
+     "sha256": "b6c0be0eccc9c5fa5dc1dc7c8831154b04e6415b70f831d244f2d10d56b5bdf7",
+     "bytes": 786450
+    },
+    {
+     "name": "pfd2_legr4010.mdl",
+     "sha256": "d9ff3b114abe65517241a07d4754c0443e27b0716574db9072897ac2b8d58ac3",
+     "bytes": 144372
+    },
+    {
+     "name": "pfd2_legr4010.mtr",
+     "sha256": "e6fbe56cf4c84b7993a9f26f911f98310210ff49939afffa0977851733a7516d",
+     "bytes": 171
+    },
+    {
+     "name": "pfd2_legr4010.plt",
+     "sha256": "4c13a6db36910dfe48620766089d0382f4d4d1445ecba1dcafe4371c336ba480",
+     "bytes": 524312
+    },
+    {
+     "name": "pfd2_legr4010n.tga",
+     "sha256": "840796a73cc1595bbec8606881659fa16f5024cb3e8ff66a08865f0036d4ad21",
+     "bytes": 786450
+    },
+    {
+     "name": "pfd2_pelvis4010.mdl",
+     "sha256": "ce4283701c12626c86d435cbf2b7bf88ca05ce9f984e1537956ef1435350f21c",
+     "bytes": 365888
+    },
+    {
+     "name": "pfd2_pelvis4010.mtr",
+     "sha256": "5d3762ef64de4dd450c78a9a8f808e287a7d28939eb9e408c03f5e404d5799db",
+     "bytes": 172
+    },
+    {
+     "name": "pfd2_pelvis4010.plt",
+     "sha256": "4e534d7892a7e7323d8ee997982c10ab39bcb35c1fa057a46cc3f13ee67b5717",
+     "bytes": 2097176
+    },
+    {
+     "name": "pfd2_pelvis4010n.tga",
+     "sha256": "8cc45613be55635af81bcd38945ac7ba0847ee17aff9f9911940b62cec7591b4",
+     "bytes": 786450
+    },
+    {
+     "name": "pfd2_shinl4010.mdl",
+     "sha256": "9081f3657d0d8fca31e088c65d4dd148e697441fc3a9efe7cb56e786b661635d",
+     "bytes": 89156
+    },
+    {
+     "name": "pfd2_shinl4010.mtr",
+     "sha256": "8652188ab1dae7b32c8750e08ee2c577e91b087fad712a20385719c63146a7bd",
+     "bytes": 172
+    },
+    {
+     "name": "pfd2_shinl4010.plt",
+     "sha256": "b8e349d5d7caea0c95b93aa45fb3d0d5c1dc00778acda581b6f4263b4b2e8849",
+     "bytes": 524312
+    },
+    {
+     "name": "pfd2_shinl4010n.tga",
+     "sha256": "0f186765f0890647786d7abd153bac6dcde393c3d774f237507a6e32ec8c5f59",
+     "bytes": 786450
+    },
+    {
+     "name": "pfd2_shinr4010.mdl",
+     "sha256": "a7178484e57b9ad0d633c891140b23f36fdf1940f6dfe48ac5cbce0b832210aa",
+     "bytes": 92772
+    },
+    {
+     "name": "pfd2_shinr4010.mtr",
+     "sha256": "f6b02ae699376078b0a57e6218bc6b65171fba6e7f9e8033455b699b3198f567",
+     "bytes": 172
+    },
+    {
+     "name": "pfd2_shinr4010.plt",
+     "sha256": "933ba43f3438c89fa7e9185410da3fc93f4dc43fee80d43304497f4dd636b56f",
+     "bytes": 524312
+    },
+    {
+     "name": "pfd2_shinr4010n.tga",
+     "sha256": "c3dcb9992a71fb29c0bccd72f4236b758791e46b9f20338abcb051379687d8c2",
+     "bytes": 786450
+    }
+   ]
+  },
+  {
+   "model": "bartender",
+   "body": "pfe0",
+   "number": 4010,
+   "tier": {
+    "default": 1,
+    "ankle": 2,
+    "wrist": 0
+   },
+   "brief": null,
+   "bake": {
+    "sha256": "176ce15114f0ea0784b3560f4234b7f38c46fafe0002df63e6aafe477d8ab318",
+    "materials": [],
+    "triangles": {
+     "chest": 6626,
+     "bicepl": 1716,
+     "bicepr": 1716,
+     "pelvis": 5500,
+     "legl": 3326,
+     "shinl": 1500,
+     "footl": 3460,
+     "legr": 3320,
+     "shinr": 1500,
+     "footr": 3460,
+     "belt": 6556
+    }
+   },
+   "records": [
+    {
+     "name": "bartender-final/ledger.json",
+     "sha256": "322eee86785ac26c9df6d8b7ee7b0d282ebf03c2566acf5cea92f38613935903",
+     "bytes": 17236
+    }
+   ],
+   "resources": [
+    {
+     "name": "pfe0_belt4010.mdl",
+     "sha256": "297ca160624f577ba12f7ace54aeb793b35edfc6978703edec77a867c22052e5",
+     "bytes": 1193843
+    },
+    {
+     "name": "pfe0_belt4010.mtr",
+     "sha256": "a4286ae48bd09db23e9ac0cc095b1c8d5b81811471b570d16edc19f259c0bd88",
+     "bytes": 170
+    },
+    {
+     "name": "pfe0_belt4010.plt",
+     "sha256": "8811bb0d95dafc67fb115478438834b2563d2f811823cbf5255a2d0f00ef2972",
+     "bytes": 2097176
+    },
+    {
+     "name": "pfe0_belt4010n.tga",
+     "sha256": "9c2843ee7d57cc34c254d579fc124e92bc421a127fc1544e14719de547860da3",
+     "bytes": 786450
+    },
+    {
+     "name": "pfe0_bicepl4010.mdl",
+     "sha256": "60f6222108f265e30c7ca3a3f45d257872faf13c8df27445ac2ebeab1b273a79",
+     "bytes": 111028
+    },
+    {
+     "name": "pfe0_bicepl4010.mtr",
+     "sha256": "8afac99f23208cb97057939b8913f48bbaaa3f9f951694634e59b20f4f50b3a3",
+     "bytes": 174
+    },
+    {
+     "name": "pfe0_bicepl4010.plt",
+     "sha256": "5dcfadf9f3451bc92c9e18234e744abc4d6bbf0bbbe4f4988947e6d5e62ed68a",
+     "bytes": 2097176
+    },
+    {
+     "name": "pfe0_bicepl4010n.tga",
+     "sha256": "f7d05636ec8290c4cebb7c5889ed76d5fbf6517440b66a12e3d74b1cc18eb8ef",
+     "bytes": 786450
+    },
+    {
+     "name": "pfe0_bicepr4010.mdl",
+     "sha256": "853be919c5fa1ff1829ce815383d71a5d570251f8f0943f1db791853000936ae",
+     "bytes": 109492
+    },
+    {
+     "name": "pfe0_bicepr4010.mtr",
+     "sha256": "92746a7adaf51f97fc2efbec393ae0ae8991858ea7b854e2c4fed8c6933e1d3b",
+     "bytes": 174
+    },
+    {
+     "name": "pfe0_bicepr4010.plt",
+     "sha256": "4078a9cf7314dacc783258c13c174cdc93e6b85f9245848c91c85b7d82a3ef46",
+     "bytes": 2097176
+    },
+    {
+     "name": "pfe0_bicepr4010n.tga",
+     "sha256": "d04a2f44dfbced99d1b68f5d287fc32f3ad6d350c073d15abc7cd27cad7bb596",
+     "bytes": 786450
+    },
+    {
+     "name": "pfe0_chest4010.mdl",
+     "sha256": "90d49956a62cba733c3ac2153f397d3890ce7d246226cb55f097f8e6d59ee00b",
+     "bytes": 418920
+    },
+    {
+     "name": "pfe0_chest4010.mtr",
+     "sha256": "a0fe36c1bc3d98cd0267b3b58918248c66f9e2ec707175f22abe418ad8b1c355",
+     "bytes": 172
+    },
+    {
+     "name": "pfe0_chest4010.plt",
+     "sha256": "d90044d452a8be93835405c9707b7437c00781a3b4941e2291d635d610ecbf9c",
+     "bytes": 524312
+    },
+    {
+     "name": "pfe0_chest4010n.tga",
+     "sha256": "dfa34c81a87fee1752e01e710cf8f99a8f0204c2f31a2f7777142f0081131c5d",
+     "bytes": 786450
+    },
+    {
+     "name": "pfe0_footl4010.mdl",
+     "sha256": "a461d7c3200e0a389cb8de23750f37b0d8d184c05228848b10fba189d42cd70c",
+     "bytes": 216484
+    },
+    {
+     "name": "pfe0_footl4010.mtr",
+     "sha256": "fe4cfe61d17f76f448d084e949beac1025c497a566f7521cea05353e569834a4",
+     "bytes": 172
+    },
+    {
+     "name": "pfe0_footl4010.plt",
+     "sha256": "19c3d3441b26eecb39c34048792ca6924b7bddbfc6907d419f50e036719604da",
+     "bytes": 524312
+    },
+    {
+     "name": "pfe0_footl4010n.tga",
+     "sha256": "4669ab4a5c21345e8c5ddb501b7c88f5d7ccd98147a7996eb14e055ff59ef79d",
+     "bytes": 786450
+    },
+    {
+     "name": "pfe0_footr4010.mdl",
+     "sha256": "138be3626fc69f5590ee552181bf0cb43bcbec23f87bb69516b849affcb8357d",
+     "bytes": 217348
+    },
+    {
+     "name": "pfe0_footr4010.mtr",
+     "sha256": "fd680cf2f929082da0d86d8c99115f5243a395e51aeeff00c30b47e07bbf0dfb",
+     "bytes": 172
+    },
+    {
+     "name": "pfe0_footr4010.plt",
+     "sha256": "1a8794803e79ec5eb6db6de1d6d3f8d74731e9ddc169b4122a56fa0e7d722f75",
+     "bytes": 524312
+    },
+    {
+     "name": "pfe0_footr4010n.tga",
+     "sha256": "10e527dde54f56cf56489a1aeb743fb7d679a246f8de291c58316a1e64ed1102",
+     "bytes": 786450
+    },
+    {
+     "name": "pfe0_legl4010.mdl",
+     "sha256": "896ac75ec5d68a34f5b62a26e0dee93d7f2c843691309498cb55be490cf679a0",
+     "bytes": 197040
+    },
+    {
+     "name": "pfe0_legl4010.mtr",
+     "sha256": "9a3a6ed0ea61ee8c50585091bface059a5402dc6c347f9eb668b31fee091a591",
+     "bytes": 171
+    },
+    {
+     "name": "pfe0_legl4010.plt",
+     "sha256": "fd00ff674841fd1e7e4a135c618d9d614b7f5685b0c709d3ff2bd0bafb1bded7",
+     "bytes": 524312
+    },
+    {
+     "name": "pfe0_legl4010n.tga",
+     "sha256": "517efb3a07a82455fc1e21d477fb521404715e5ae78bd62c6a307cc256e1832e",
+     "bytes": 786450
+    },
+    {
+     "name": "pfe0_legr4010.mdl",
+     "sha256": "680767feaba6b2a129ece53b9c20f29d2c7eef7ac182b967933fd3f6dcf61d60",
+     "bytes": 194572
+    },
+    {
+     "name": "pfe0_legr4010.mtr",
+     "sha256": "4a9256d3b609c020c692a2c9f12ba76bf7a6fb2090bb37ae60229b9b2003133f",
+     "bytes": 171
+    },
+    {
+     "name": "pfe0_legr4010.plt",
+     "sha256": "ece22bfa4b7d38707ff1cd14e3168f002b1b234c913e3becfc34f43a763f6d1b",
+     "bytes": 524312
+    },
+    {
+     "name": "pfe0_legr4010n.tga",
+     "sha256": "2cd30bb9d738bde307f45b304597953a6b6ea45d221717cdb3b91b8845c2ff9c",
+     "bytes": 786450
+    },
+    {
+     "name": "pfe0_pelvis4010.mdl",
+     "sha256": "e0005a1327d0a28641d8d8918a89691e35cff01673a76aec8d3591680b2c612f",
+     "bytes": 358784
+    },
+    {
+     "name": "pfe0_pelvis4010.mtr",
+     "sha256": "474e20f909d50cf5253fe5013ba844b14e076c5713cdc487bd5d70d2844b02fc",
+     "bytes": 172
+    },
+    {
+     "name": "pfe0_pelvis4010.plt",
+     "sha256": "aa4e957c8f0fddc80517d7ad6cfd64556abba49f021af9515c7f3ff6c398dd62",
+     "bytes": 2097176
+    },
+    {
+     "name": "pfe0_pelvis4010n.tga",
+     "sha256": "7dc53a209bd71a1e9e4b6c5dca9fe6adabc51905f9f532b7a3cfd9178f4c37f6",
+     "bytes": 786450
+    },
+    {
+     "name": "pfe0_shinl4010.mdl",
+     "sha256": "4d38684ad0bcf427737abd689c363efe9cc986372ebc84c9b58627d9da2c318f",
+     "bytes": 89028
+    },
+    {
+     "name": "pfe0_shinl4010.mtr",
+     "sha256": "150cfa39e860bbfb42cbeee0caebced1e29e523a6130ad11f3f4bd746644d964",
+     "bytes": 172
+    },
+    {
+     "name": "pfe0_shinl4010.plt",
+     "sha256": "cb97d008cbcd8a59721b387da47971bc5b526affa8426cad9358c42515ba9653",
+     "bytes": 524312
+    },
+    {
+     "name": "pfe0_shinl4010n.tga",
+     "sha256": "5c892067077e30dcd349a92e15ae6130cc211047d5a74c42d61c83e318d4efec",
+     "bytes": 786450
+    },
+    {
+     "name": "pfe0_shinr4010.mdl",
+     "sha256": "e7888d5b506c798d0e8f176cb6a7856c1a311ea2dd24dbe2b370158177feb319",
+     "bytes": 89700
+    },
+    {
+     "name": "pfe0_shinr4010.mtr",
+     "sha256": "091a2a04aa09e144807aa638f9d5e8e30d37430fae46d8d0cad6e46bfce3b473",
+     "bytes": 172
+    },
+    {
+     "name": "pfe0_shinr4010.plt",
+     "sha256": "e152cdfe8b7cf2474ee15f2fdaa4f98463207b19dfaa3219a27fae2c71aa4bbc",
+     "bytes": 524312
+    },
+    {
+     "name": "pfe0_shinr4010n.tga",
+     "sha256": "9047cf4a58e951ab6c2bb6b39cd08ee1e0632bef370b8346d7fd0dc47e25a50b",
+     "bytes": 786450
+    }
+   ]
+  },
+  {
+   "model": "bartender",
+   "body": "pfe2",
+   "number": 4010,
+   "tier": {
+    "default": 1,
+    "ankle": 2,
+    "wrist": 0
+   },
+   "brief": null,
+   "bake": {
+    "sha256": "3152d179e46e3c454a9b9b0f55501c1d11c0990a543ea231bb2da224916b5438",
+    "materials": [],
+    "triangles": {
+     "chest": 6149,
+     "bicepl": 1716,
+     "bicepr": 1716,
+     "pelvis": 5500,
+     "legl": 3156,
+     "shinl": 1500,
+     "footl": 3460,
+     "legr": 3152,
+     "shinr": 1500,
+     "footr": 3460,
+     "belt": 6556
+    }
+   },
+   "records": [
+    {
+     "name": "bartender-final/ledger.json",
+     "sha256": "322eee86785ac26c9df6d8b7ee7b0d282ebf03c2566acf5cea92f38613935903",
+     "bytes": 17236
+    }
+   ],
+   "resources": [
+    {
+     "name": "pfe2_belt4010.mdl",
+     "sha256": "40b7e2b2772ee7ca0237cc2e2fc56417c768d5ac0a82d1ca9569b878187adf25",
+     "bytes": 1186365
+    },
+    {
+     "name": "pfe2_belt4010.mtr",
+     "sha256": "8136b534eb6f2f568b3633685318572a7ea86f646792b17c0e07dd3f59fc7ee2",
+     "bytes": 170
+    },
+    {
+     "name": "pfe2_belt4010.plt",
+     "sha256": "7b3ae7e474f25f073a344bec01c4dacf475429c2c60f1145bc98ad54abd296d8",
+     "bytes": 2097176
+    },
+    {
+     "name": "pfe2_belt4010n.tga",
+     "sha256": "e2ae58677ba0e3ba7ba2a09f703f7e621fee2a06a34411108568d8f9902ca68e",
+     "bytes": 786450
+    },
+    {
+     "name": "pfe2_bicepl4010.mdl",
+     "sha256": "f72f900f729a7ecefacbc51db23098562c1f105b82720986791a3896a6a3f069",
+     "bytes": 108628
+    },
+    {
+     "name": "pfe2_bicepl4010.mtr",
+     "sha256": "da18f44f6e6de16394f154e6cf4542074cf0d15204ee4353d8f567039161e485",
+     "bytes": 172
+    },
+    {
+     "name": "pfe2_bicepl4010.plt",
+     "sha256": "f53334854a042f11cd18d5525d4b7e8cc0578e2ef9bb8dc7799ee224b6a8d49f",
+     "bytes": 2097176
+    },
+    {
+     "name": "pfe2_bicepl4010n.tga",
+     "sha256": "a959df675c3b341b36474390a8869858de75727d8869b2973072b19b96c0e554",
+     "bytes": 786450
+    },
+    {
+     "name": "pfe2_bicepr4010.mdl",
+     "sha256": "9b1cba767276849f47a78dd8e094380ea285da88f7c31744b966f23934a40ec8",
+     "bytes": 106420
+    },
+    {
+     "name": "pfe2_bicepr4010.mtr",
+     "sha256": "e4a86d78cb0c3097788ac295992616808b772aec2481c23bde9d9b441424c25a",
+     "bytes": 172
+    },
+    {
+     "name": "pfe2_bicepr4010.plt",
+     "sha256": "4f1cbff47a4b02e11c4a6353912d0c82f0fde00fc3310d175faceaf868e7ac26",
+     "bytes": 2097176
+    },
+    {
+     "name": "pfe2_bicepr4010n.tga",
+     "sha256": "80910f433c3ce8698d3b3dff1844a27cc1807c4627ddfbd0a87dac900f22e18d",
+     "bytes": 786450
+    },
+    {
+     "name": "pfe2_chest4010.mdl",
+     "sha256": "7c01f6a25a77914238737ff49ef582ae91dd25c557a3e2a055f664c4dd72c7e0",
+     "bytes": 367258
+    },
+    {
+     "name": "pfe2_chest4010.mtr",
+     "sha256": "ca10126c07dc0d826a0833ce567de5bd938270915cf7528316f09685ecdf8af5",
+     "bytes": 171
+    },
+    {
+     "name": "pfe2_chest4010.plt",
+     "sha256": "c457be280a4632c31a0d9ca8bb4d59e7968861d6c4ce941aefa6399e17a236a6",
+     "bytes": 2097176
+    },
+    {
+     "name": "pfe2_chest4010n.tga",
+     "sha256": "a559546fb79ec79d32c768b57f9abbeee169c0dc77ea7e8fce968d1a96079a18",
+     "bytes": 786450
+    },
+    {
+     "name": "pfe2_footl4010.mdl",
+     "sha256": "4aa31589ce22416491236b48ad01fb903fbd458d1d86fd18de341ef5015e6053",
+     "bytes": 217540
+    },
+    {
+     "name": "pfe2_footl4010.mtr",
+     "sha256": "0812ddb8506df94b23ffd5cd25e1acec08d382e76ba5525e2ebe6dcb5627b172",
+     "bytes": 172
+    },
+    {
+     "name": "pfe2_footl4010.plt",
+     "sha256": "181090543725c75906fb584591d402f285ff5f7b5fceec91f2c199588294b36b",
+     "bytes": 524312
+    },
+    {
+     "name": "pfe2_footl4010n.tga",
+     "sha256": "fa3d8301f7a83659d405afa4bd2cabe407ce77e00e4ee4063607a1bf6752afe0",
+     "bytes": 786450
+    },
+    {
+     "name": "pfe2_footr4010.mdl",
+     "sha256": "8a504d44277993ace9ef76d9aca2c5b01a3215bb83be82c54df3992b38971c71",
+     "bytes": 218020
+    },
+    {
+     "name": "pfe2_footr4010.mtr",
+     "sha256": "16519e75c6b9d68e5ad54b8f4080911abd1d3ee9fc991b245c5e12e14e6d3b80",
+     "bytes": 172
+    },
+    {
+     "name": "pfe2_footr4010.plt",
+     "sha256": "531d0fd3415c6d5a31e2aea3a8a08c7777552c169b009698619f16ddc3feca61",
+     "bytes": 524312
+    },
+    {
+     "name": "pfe2_footr4010n.tga",
+     "sha256": "3b4a3bd594245b0bbb7c578eac319bed84b4f85abf9e56eb68f56f15a88fa0f6",
+     "bytes": 786450
+    },
+    {
+     "name": "pfe2_legl4010.mdl",
+     "sha256": "f48b3375568a292a737f859ed182ed728cf0419d23b3f9dc1d00d241408f8447",
+     "bytes": 185876
+    },
+    {
+     "name": "pfe2_legl4010.mtr",
+     "sha256": "9129508987de67ec601527fffb5f13b3f942d02ebbb3d7f79e4ec45c159039e9",
+     "bytes": 170
+    },
+    {
+     "name": "pfe2_legl4010.plt",
+     "sha256": "aa12e84a7dc1bed61273aacb4b611c17b2a9537db349cd80e224ebe41517426e",
+     "bytes": 2097176
+    },
+    {
+     "name": "pfe2_legl4010n.tga",
+     "sha256": "cbe1d289fd9b9ea046b0a023395c1c8ccd6a26e82fb7c649b17311cb4065caa0",
+     "bytes": 786450
+    },
+    {
+     "name": "pfe2_legr4010.mdl",
+     "sha256": "50c58b653c9f8490a720a877bec224fec5cea0af501cb7da2404481bdf010bd6",
+     "bytes": 181436
+    },
+    {
+     "name": "pfe2_legr4010.mtr",
+     "sha256": "ebfa18128d291fffeafb71901ac65960f37816fcde0308b401ffd6ca1f12ada5",
+     "bytes": 170
+    },
+    {
+     "name": "pfe2_legr4010.plt",
+     "sha256": "97882452a1af828a8010810dfed488a3ab01169aae2e89819720fa432f25468d",
+     "bytes": 2097176
+    },
+    {
+     "name": "pfe2_legr4010n.tga",
+     "sha256": "cb17740ce3939e43d582b96522031c00db19dcd8bc05b4f6e54e4613e60b63e3",
+     "bytes": 786450
+    },
+    {
+     "name": "pfe2_pelvis4010.mdl",
+     "sha256": "38f58ee32aacb14aaa52f9bbfc7122a5cadf510cf44d386daf5e08f6d789eb89",
+     "bytes": 360512
+    },
+    {
+     "name": "pfe2_pelvis4010.mtr",
+     "sha256": "44cc23ade27384dd437d107c6efbf7ae8c6f470ba5a237c919986b5d07af705c",
+     "bytes": 172
+    },
+    {
+     "name": "pfe2_pelvis4010.plt",
+     "sha256": "7315aa04df49e12b97a0f5d8a9a1b05138716ebab668c0a1b55b006197a8eecd",
+     "bytes": 2097176
+    },
+    {
+     "name": "pfe2_pelvis4010n.tga",
+     "sha256": "1ff073a06d3ee9b815b19c8ad3ebf30d23638140490f54e5480044a811350f15",
+     "bytes": 786450
+    },
+    {
+     "name": "pfe2_shinl4010.mdl",
+     "sha256": "02d665e316f9f9ce9ba9ccbf44388bbcbccf907bfe4d96be08a11ac0f69f3035",
+     "bytes": 89188
+    },
+    {
+     "name": "pfe2_shinl4010.mtr",
+     "sha256": "24adec3e583d09d553f1e82bda2d1ffc0383644d0c959214b778d4ca7eae09f2",
+     "bytes": 172
+    },
+    {
+     "name": "pfe2_shinl4010.plt",
+     "sha256": "0926bd4f1459d10c37aaeb233ae81ee3641a5bb34995c33d51d3dc29a11d99a4",
+     "bytes": 524312
+    },
+    {
+     "name": "pfe2_shinl4010n.tga",
+     "sha256": "d348c8c46cd70e7b1a5204ba10b597288339f1357f03306d89b96fc5429ad8f1",
+     "bytes": 786450
+    },
+    {
+     "name": "pfe2_shinr4010.mdl",
+     "sha256": "cd6d4fde700308f2cc95ec0a5c40a3bc5dbbac6ea47aadaa7a097530c1fa17b3",
+     "bytes": 88772
+    },
+    {
+     "name": "pfe2_shinr4010.mtr",
+     "sha256": "38aa460cb1b59a6ca155e5dc96bc97aabdc7f804018eb5cb4b436c6d9b9add01",
+     "bytes": 172
+    },
+    {
+     "name": "pfe2_shinr4010.plt",
+     "sha256": "1fa6d277c09fe85f27bf4d518e704fcd51fd4f007894fc22120f14c5033b4083",
+     "bytes": 524312
+    },
+    {
+     "name": "pfe2_shinr4010n.tga",
+     "sha256": "1f4f8038ef80cf4d049208fa317a7e4b6cb71e5708f30086d78687103de60002",
+     "bytes": 786450
+    }
+   ]
+  },
+  {
+   "model": "bartender",
+   "body": "pfg0",
+   "number": 4010,
+   "tier": {
+    "default": 1,
+    "ankle": 2,
+    "wrist": 0
+   },
+   "brief": null,
+   "bake": {
+    "sha256": "4f609e6da73a1bc34bef62b9dd6d76d1069e112ecb645601802aca3343707d2d",
+    "materials": [],
+    "triangles": {
+     "chest": 6558,
+     "bicepl": 1716,
+     "bicepr": 1716,
+     "pelvis": 5500,
+     "legl": 3036,
+     "shinl": 1500,
+     "footl": 3460,
+     "legr": 3028,
+     "shinr": 1500,
+     "footr": 3460,
+     "belt": 6556
+    }
+   },
+   "records": [
+    {
+     "name": "bartender-final/ledger.json",
+     "sha256": "322eee86785ac26c9df6d8b7ee7b0d282ebf03c2566acf5cea92f38613935903",
+     "bytes": 17236
+    }
+   ],
+   "resources": [
+    {
+     "name": "pfg0_belt4010.mdl",
+     "sha256": "bb70f83e3a3e4f66ea685ecd9c998ddc35fb4d19966e8f00919fb4356bfe5924",
+     "bytes": 1207010
+    },
+    {
+     "name": "pfg0_belt4010.mtr",
+     "sha256": "9a121476023c419437875506a9bc19427ed3131c40d163d30b5bc884bfec04fd",
+     "bytes": 170
+    },
+    {
+     "name": "pfg0_belt4010.plt",
+     "sha256": "b98823f6e8b550e23cd1c9da58b51690e33a1cdc04285b0bd571cf289a474a31",
+     "bytes": 2097176
+    },
+    {
+     "name": "pfg0_belt4010n.tga",
+     "sha256": "83dc004693a48ea33e82cfb90ec604263a20e61b092f7be74bdc423f49ba52cd",
+     "bytes": 786450
+    },
+    {
+     "name": "pfg0_bicepl4010.mdl",
+     "sha256": "faf7c811a2dc93af9adf354fd3c340d794ec4697169e604f9dba3a8a83f30657",
+     "bytes": 109204
+    },
+    {
+     "name": "pfg0_bicepl4010.mtr",
+     "sha256": "fc2280dc01fbdbd283b95ada4c7e061d92a931bbf9f9ed57ce63ada465397751",
+     "bytes": 174
+    },
+    {
+     "name": "pfg0_bicepl4010.plt",
+     "sha256": "be2a885b836e6c617faa0acf3df490404c22c2578f5273eaf77a37aa5f5329d1",
+     "bytes": 2097176
+    },
+    {
+     "name": "pfg0_bicepl4010n.tga",
+     "sha256": "9b668e631e1f2d99f937a71c27e21a931123f6552630d1e2543f034126a37482",
+     "bytes": 786450
+    },
+    {
+     "name": "pfg0_bicepr4010.mdl",
+     "sha256": "8f885ace7948108de9feaa3f655f508e744337fd98410bfc388bc1ba69db7627",
+     "bytes": 109204
+    },
+    {
+     "name": "pfg0_bicepr4010.mtr",
+     "sha256": "727eeb57c544a419a6c7bc88bfb8f80169086da585c5ef39896406fd7a053f22",
+     "bytes": 174
+    },
+    {
+     "name": "pfg0_bicepr4010.plt",
+     "sha256": "def52f7394c27acd54d8aca5cc0cc84364d62d500792749d100b7fca758c7737",
+     "bytes": 2097176
+    },
+    {
+     "name": "pfg0_bicepr4010n.tga",
+     "sha256": "a96de70a513f03cc4fddcbd9bab6ba868c7779512437c61df99b5d6a3a82290c",
+     "bytes": 786450
+    },
+    {
+     "name": "pfg0_chest4010.mdl",
+     "sha256": "cabf24191792c6a29101d377fed1722f2bc9e0efa9e5ce2b5d6e5c23ad5960ba",
+     "bytes": 405572
+    },
+    {
+     "name": "pfg0_chest4010.mtr",
+     "sha256": "aef40b2a47dd7577be6d10eb9b5c87f4d9a5a4f4fbcd5a95cd0812254d7ec8a4",
+     "bytes": 171
+    },
+    {
+     "name": "pfg0_chest4010.plt",
+     "sha256": "ee7d955cd2f89a53f4b06f3b9b78d49cc1c105fd58ee0f1e2433110cf1792c26",
+     "bytes": 2097176
+    },
+    {
+     "name": "pfg0_chest4010n.tga",
+     "sha256": "9816835bcd6ecbd04702e319c1a58dcfab63a9b10f4f23659e7735b8c1d2b659",
+     "bytes": 786450
+    },
+    {
+     "name": "pfg0_footl4010.mdl",
+     "sha256": "2abd81bcff93e4102eb2153266b8b7bab97f8fa4c649c9b06424dc76e4315f5e",
+     "bytes": 216804
+    },
+    {
+     "name": "pfg0_footl4010.mtr",
+     "sha256": "aca1e92d439286b08e03519b08cf70e7141da25b28a8c5ef994791d54bad362a",
+     "bytes": 172
+    },
+    {
+     "name": "pfg0_footl4010.plt",
+     "sha256": "6707af065bd79c3a1afd27bc515b4a088d02d03a958afefb86f6512b8ce3c0ab",
+     "bytes": 524312
+    },
+    {
+     "name": "pfg0_footl4010n.tga",
+     "sha256": "a7bdf3292b04440aedbc021e2f75b7dfa44192496f59931c25c773b4eea90de0",
+     "bytes": 786450
+    },
+    {
+     "name": "pfg0_footr4010.mdl",
+     "sha256": "3ba9697fbaff8c57d6dceab9673218980eee44896b20f5eef72c0e85e3ae6352",
+     "bytes": 216740
+    },
+    {
+     "name": "pfg0_footr4010.mtr",
+     "sha256": "b042c36e48275d755ef0925c136eb551bcb7fc5280ae655224c90a256c87e387",
+     "bytes": 172
+    },
+    {
+     "name": "pfg0_footr4010.plt",
+     "sha256": "c168148a02c97711c4e50730530ebeabf70ccd5752e0b96db1505a187b39e907",
+     "bytes": 524312
+    },
+    {
+     "name": "pfg0_footr4010n.tga",
+     "sha256": "19abe51d0f9365d7e04f4caf27beae900fed49072464d3fb185151cc46d43b2a",
+     "bytes": 786450
+    },
+    {
+     "name": "pfg0_legl4010.mdl",
+     "sha256": "a94978108fcdabb241c7cbaa9b832e26b5247aa875eccf2b09943bd25086477e",
+     "bytes": 175556
+    },
+    {
+     "name": "pfg0_legl4010.mtr",
+     "sha256": "ddcc8b9793a80e0f1e2fdfd8eed1942fe9a841df017ecf3e0be1f7dad52e2dad",
+     "bytes": 170
+    },
+    {
+     "name": "pfg0_legl4010.plt",
+     "sha256": "7874354bda6398b3892fd049492f7421ffd1701bd9b54be4a730639279748242",
+     "bytes": 2097176
+    },
+    {
+     "name": "pfg0_legl4010n.tga",
+     "sha256": "8c496af9f30aeda0953a67a3e7b03ca26ea7c455016453c3333bdd63d9b41911",
+     "bytes": 786450
+    },
+    {
+     "name": "pfg0_legr4010.mdl",
+     "sha256": "f5084b6f6297c08f218deb21b7dbe19178e67a51d559358fab2974ece796dc46",
+     "bytes": 184404
+    },
+    {
+     "name": "pfg0_legr4010.mtr",
+     "sha256": "5c751b857ddef9967080b34dfd1e6e055bf650b8d0461074d9365bf8ad83aeba",
+     "bytes": 170
+    },
+    {
+     "name": "pfg0_legr4010.plt",
+     "sha256": "c6ef73de5759f202f6fa9775a87a86be3e92fed876fd9fee7630b4e74e448133",
+     "bytes": 2097176
+    },
+    {
+     "name": "pfg0_legr4010n.tga",
+     "sha256": "03d20383dfc0b1688dee49e8337e009e7f49e873fa13c5c51ad1801f9eec7663",
+     "bytes": 786450
+    },
+    {
+     "name": "pfg0_pelvis4010.mdl",
+     "sha256": "9bb9f33c30874f7d982cf006a977c7957472618acfd63af78dcf3d0f0640ce8c",
+     "bytes": 364000
+    },
+    {
+     "name": "pfg0_pelvis4010.mtr",
+     "sha256": "c01dd67bff94c35d51247f55aa075cbc58b715296e706d7ee786ddc5eac3e7d5",
+     "bytes": 172
+    },
+    {
+     "name": "pfg0_pelvis4010.plt",
+     "sha256": "5f8ff74489e6c5eb5fb8f1f82350a66e2176919f4e157e5d3461dfcb5781c753",
+     "bytes": 2097176
+    },
+    {
+     "name": "pfg0_pelvis4010n.tga",
+     "sha256": "e623d39f2214eb498435b60bc32a303c771af7f31618309de8745d532f68ec09",
+     "bytes": 786450
+    },
+    {
+     "name": "pfg0_shinl4010.mdl",
+     "sha256": "29c72fc9e24978eae9ebbab0f6eb79ec147f87b346161fcab98f0202d7ea7fd6",
+     "bytes": 89092
+    },
+    {
+     "name": "pfg0_shinl4010.mtr",
+     "sha256": "fef82662861adc36dd5a33c118d9136ab0f552a2cfcc2f74d3d92a2e425a7f93",
+     "bytes": 171
+    },
+    {
+     "name": "pfg0_shinl4010.plt",
+     "sha256": "3c0ba609cd7bd09d4923fd3c3fc1fab7af72389f315dfb77f92dbc9efb5f694d",
+     "bytes": 2097176
+    },
+    {
+     "name": "pfg0_shinl4010n.tga",
+     "sha256": "52f26d85079d54ac15c192265e348400cc3376bb205eb866ab565c5c495d0bae",
+     "bytes": 786450
+    },
+    {
+     "name": "pfg0_shinr4010.mdl",
+     "sha256": "066b54d7af6e4cc8c1405fa4ecf6561585817db643a95f54ecefd6ee5d3a67ab",
+     "bytes": 89668
+    },
+    {
+     "name": "pfg0_shinr4010.mtr",
+     "sha256": "2d1c574a1159de79d91582084fcb45a2dcc6d173c4282b953bcddbd49009e4a4",
+     "bytes": 171
+    },
+    {
+     "name": "pfg0_shinr4010.plt",
+     "sha256": "ab38ea3cb361bf17d0021765bdb327c4bd851b33df52d91b635999e69dd4b15e",
+     "bytes": 2097176
+    },
+    {
+     "name": "pfg0_shinr4010n.tga",
+     "sha256": "9d0ac20aa0c03fa161a5bb5d80619f85f660d0105f6fec02980e56620da74ccb",
+     "bytes": 786450
+    }
+   ]
+  },
+  {
+   "model": "bartender",
+   "body": "pfg2",
+   "number": 4010,
+   "tier": {
+    "default": 1,
+    "ankle": 2,
+    "wrist": 0
+   },
+   "brief": null,
+   "bake": {
+    "sha256": "40cf820f84c3e43b02729d33123af16e8a4adb2fb2af081dc08b9d74163301de",
+    "materials": [],
+    "triangles": {
+     "chest": 6301,
+     "bicepl": 1716,
+     "bicepr": 1716,
+     "pelvis": 5500,
+     "legl": 2828,
+     "shinl": 1500,
+     "footl": 3460,
+     "legr": 2824,
+     "shinr": 1500,
+     "footr": 3460,
+     "belt": 6556
+    }
+   },
+   "records": [
+    {
+     "name": "bartender-final/ledger.json",
+     "sha256": "322eee86785ac26c9df6d8b7ee7b0d282ebf03c2566acf5cea92f38613935903",
+     "bytes": 17236
+    }
+   ],
+   "resources": [
+    {
+     "name": "pfg2_belt4010.mdl",
+     "sha256": "ddbb00973b0606e4c9b303f6c55595cc3e7355d093390b988c3d036db5b6ebad",
+     "bytes": 1183728
+    },
+    {
+     "name": "pfg2_belt4010.mtr",
+     "sha256": "0dede14390e20f0be67897524afedafb2e4dc4738e81bff602773e9de58638ba",
+     "bytes": 170
+    },
+    {
+     "name": "pfg2_belt4010.plt",
+     "sha256": "1a1015a0c7d98d573006e556bdd4249485f366c48297d2ff93efe74ab9797118",
+     "bytes": 2097176
+    },
+    {
+     "name": "pfg2_belt4010n.tga",
+     "sha256": "d272dc8952236f610569475261c21d1e08e148b6af72d62038f9d22901555372",
+     "bytes": 786450
+    },
+    {
+     "name": "pfg2_bicepl4010.mdl",
+     "sha256": "bca78c643d7e3d9e86ff3748ab417b4055449e08c1b1dcdc12ac45e69fecdeed",
+     "bytes": 108692
+    },
+    {
+     "name": "pfg2_bicepl4010.mtr",
+     "sha256": "22411110327f08ba7c19788c717268f41962ee1f6375e0fd0628b3a1ef72bba1",
+     "bytes": 172
+    },
+    {
+     "name": "pfg2_bicepl4010.plt",
+     "sha256": "3146d81a1e2b3255f3e603b7c5595eb8eb83ebb5a2af40416c8eb6c8578ecfc0",
+     "bytes": 2097176
+    },
+    {
+     "name": "pfg2_bicepl4010n.tga",
+     "sha256": "451bc8b7ec21e20e231b2ae757e5313717f42a78cb52aba762cf00981a2b08ff",
+     "bytes": 786450
+    },
+    {
+     "name": "pfg2_bicepr4010.mdl",
+     "sha256": "8e9f1d6351addacdfefca5939265a755adf7909524886399ebe5332b0e5f9d45",
+     "bytes": 108308
+    },
+    {
+     "name": "pfg2_bicepr4010.mtr",
+     "sha256": "00e84da793b7e547140001a265ddd13cf307c1962e01425baf7a01bd0b7963b9",
+     "bytes": 172
+    },
+    {
+     "name": "pfg2_bicepr4010.plt",
+     "sha256": "692d53677e464a152e01c9f1f21620e5f936823f0203b9f7d64eaa49a657593e",
+     "bytes": 2097176
+    },
+    {
+     "name": "pfg2_bicepr4010n.tga",
+     "sha256": "c9c2d4f6f5c6f90fceae22889736b30f3bd11c2c2e07c6b3b3181f8ce5974629",
+     "bytes": 786450
+    },
+    {
+     "name": "pfg2_chest4010.mdl",
+     "sha256": "42ceeffd8846cb46520be5d27c4e61253ecfa46c68458ff92a368cc6d0459d30",
+     "bytes": 370794
+    },
+    {
+     "name": "pfg2_chest4010.mtr",
+     "sha256": "3406efa3c82784aba6c02a27556c067b7416b190d9e252fb11e84cf9ebb94ae7",
+     "bytes": 171
+    },
+    {
+     "name": "pfg2_chest4010.plt",
+     "sha256": "bca4947ff8574dd2a682bfc49f8ee1e4688cb7f9c1e05d9cd4ba61659eabc005",
+     "bytes": 2097176
+    },
+    {
+     "name": "pfg2_chest4010n.tga",
+     "sha256": "f5b11271ca00233f49221a89a3b7e91a617d9341545e1e30f16bd7d6eed3d947",
+     "bytes": 786450
+    },
+    {
+     "name": "pfg2_footl4010.mdl",
+     "sha256": "4658c8c7d837cc210630f643655d204731a5cb4cc38fc66db46d3ec4f3b7d41a",
+     "bytes": 216452
+    },
+    {
+     "name": "pfg2_footl4010.mtr",
+     "sha256": "54e5fcb254965eca619cc269153543cda6a3a398f3a4fb94937aeaa486dcebee",
+     "bytes": 172
+    },
+    {
+     "name": "pfg2_footl4010.plt",
+     "sha256": "3cd2ffca8b51f07ed19081d29fa4f1cf9b74aa3dfb241d33ebb914c1b18579de",
+     "bytes": 524312
+    },
+    {
+     "name": "pfg2_footl4010n.tga",
+     "sha256": "435ebb5401dc1c30ddc28a69d14fcc2ddd5a0620e8b4453306245aaa9d3eb4a9",
+     "bytes": 786450
+    },
+    {
+     "name": "pfg2_footr4010.mdl",
+     "sha256": "ed7cedef415222869fcbb926692d89bc305dd4ed42c93c5730031e85432bcf6c",
+     "bytes": 217028
+    },
+    {
+     "name": "pfg2_footr4010.mtr",
+     "sha256": "55bdcaefaa2c209db0c1953b109d48c0cbf963ccbcedc5e01a9bff577af04382",
+     "bytes": 172
+    },
+    {
+     "name": "pfg2_footr4010.plt",
+     "sha256": "025ecf8b3ab7e1844e59227e80fa40610c306dcdddc72a469e214cde9a9fabfe",
+     "bytes": 524312
+    },
+    {
+     "name": "pfg2_footr4010n.tga",
+     "sha256": "21b00d97c7a25a94f5f472367aa20838d05d8c7aab54f8b10a84cbddb78b15ee",
+     "bytes": 786450
+    },
+    {
+     "name": "pfg2_legl4010.mdl",
+     "sha256": "3fa4118eab364f2e53a11955a543a293f7d93788519873c293268ee6020dcba5",
+     "bytes": 167236
+    },
+    {
+     "name": "pfg2_legl4010.mtr",
+     "sha256": "becbd2a334e24154a0ff2ddcd96113bd10493636087ddaffe30ece29e998b146",
+     "bytes": 170
+    },
+    {
+     "name": "pfg2_legl4010.plt",
+     "sha256": "1fcca6ffd87f726ccb7e178241ed471bd50427535f929b15df02418d20c6d2b3",
+     "bytes": 2097176
+    },
+    {
+     "name": "pfg2_legl4010n.tga",
+     "sha256": "c8c5fbe68e022dd165fd2d4d0ae39abe5ff1ad58adfa2c1bc6e9d71c0766fbac",
+     "bytes": 786450
+    },
+    {
+     "name": "pfg2_legr4010.mdl",
+     "sha256": "517b0ff27867efe58427c00a9af1a369c34e30bedd4a8fbbf8ca37505ca6a3f2",
+     "bytes": 167308
+    },
+    {
+     "name": "pfg2_legr4010.mtr",
+     "sha256": "dbabe0a2bb8d2d83f24c5602691a4b9027a7f62237a21170f1c38b154ef10aae",
+     "bytes": 170
+    },
+    {
+     "name": "pfg2_legr4010.plt",
+     "sha256": "3dcc06f845c9bd74142cb67394815269db32351123402f31d4319f782f3388fa",
+     "bytes": 2097176
+    },
+    {
+     "name": "pfg2_legr4010n.tga",
+     "sha256": "47abc7a3be13507eac1c5ec64eaec1c45eed5ca204f1383d3a138a55f62cd59c",
+     "bytes": 786450
+    },
+    {
+     "name": "pfg2_pelvis4010.mdl",
+     "sha256": "19f6e5982a6495d7911b566484ee175ebff8d221e4c6ce2d3aa417f865c3dc80",
+     "bytes": 365952
+    },
+    {
+     "name": "pfg2_pelvis4010.mtr",
+     "sha256": "430a0a40d7838bfc7f2f0019b742a6e4f0b579c8c15375c5277b654dfd3433c6",
+     "bytes": 172
+    },
+    {
+     "name": "pfg2_pelvis4010.plt",
+     "sha256": "3eb2e47e2e254399c4752e3ce85566f0509f34cd9d4090ddf5e38e02c562fb66",
+     "bytes": 2097176
+    },
+    {
+     "name": "pfg2_pelvis4010n.tga",
+     "sha256": "373dd94073ba9833b5132ce495070ac205aa728a6d796a32f056f4409d9b4cd3",
+     "bytes": 786450
+    },
+    {
+     "name": "pfg2_shinl4010.mdl",
+     "sha256": "ee04d159be10ecca9bc6cbb8a813db068af7d97ea1b090960e207cbc715265a8",
+     "bytes": 90116
+    },
+    {
+     "name": "pfg2_shinl4010.mtr",
+     "sha256": "0bc1d1a1a195d35a022ff28e12730f9d0a252712d37a6b03d8325defdadce629",
+     "bytes": 171
+    },
+    {
+     "name": "pfg2_shinl4010.plt",
+     "sha256": "ff8fb10db4062a23cde717dc9d4368e854794d772003a58d49f819aa3a9db098",
+     "bytes": 2097176
+    },
+    {
+     "name": "pfg2_shinl4010n.tga",
+     "sha256": "e7a2dbdf480d54e0df067d790dcd0a1405c01b30f8e30fafca1b76c01eeab604",
+     "bytes": 786450
+    },
+    {
+     "name": "pfg2_shinr4010.mdl",
+     "sha256": "68f66c1e162db31508ce2b6952f799bdd1f34b4809a02daca7b4ffe5f4b9f6ef",
+     "bytes": 90340
+    },
+    {
+     "name": "pfg2_shinr4010.mtr",
+     "sha256": "c77f126ffd0661dd42a336f339e92ef149bb9cb424e0a01e57dcb07facf27c51",
+     "bytes": 171
+    },
+    {
+     "name": "pfg2_shinr4010.plt",
+     "sha256": "12338e987138e77ed521421f8a855192732a22cd17277723e4f0155a796adaaa",
+     "bytes": 2097176
+    },
+    {
+     "name": "pfg2_shinr4010n.tga",
+     "sha256": "646a6076cf5c65ffd73aac3c775d7ed7e61a98dd1db4a0f0bc56c2e7f4789f51",
+     "bytes": 786450
+    }
+   ]
+  },
+  {
+   "model": "bartender",
+   "body": "pfh0",
+   "number": 4010,
+   "tier": {
+    "default": 1,
+    "ankle": 2,
+    "wrist": 0
+   },
+   "brief": null,
+   "bake": {
+    "sha256": "666b8c9a82227746bc1ec5366804dd21b59d19c5f8c94b7a376942401c52d9ce",
+    "materials": [],
+    "triangles": {
+     "chest": 6579,
+     "bicepl": 1716,
+     "bicepr": 1716,
+     "pelvis": 5500,
+     "legl": 3236,
+     "shinl": 1500,
+     "footl": 3460,
+     "legr": 3234,
+     "shinr": 1500,
+     "footr": 3460,
+     "belt": 6556
+    }
+   },
+   "records": [
+    {
+     "name": "bartender-final/ledger.json",
+     "sha256": "322eee86785ac26c9df6d8b7ee7b0d282ebf03c2566acf5cea92f38613935903",
+     "bytes": 17236
+    }
+   ],
+   "resources": [
+    {
+     "name": "belt4010r_d2ed.tga",
+     "sha256": "d2ed4b6ea5922ab17c41a9fc34c3d1b39057300ce139be7d4c6e2ce51701e1e3",
+     "bytes": 3145746
+    },
+    {
+     "name": "bicepl4010r_2d30.tga",
+     "sha256": "2d30a526c687a9715b23290e87e4ed9e59cc3869cff1939fc64d2654d7ab50a5",
+     "bytes": 3145746
+    },
+    {
+     "name": "chest4010r_ce68.tga",
+     "sha256": "ce686b196d12252d90e956d0c8381333cd5d09f6904870bebd8b04f3db09805a",
+     "bytes": 786450
+    },
+    {
+     "name": "pfh0_belt4010.mdl",
+     "sha256": "142ff561d9e230fd2713f7f210166bac4b625f65a40711d974ff5f8f5c3f4a16",
+     "bytes": 1196321
+    },
+    {
+     "name": "pfh0_belt4010.mtr",
+     "sha256": "a06dc60f111a27a762db789fe30db0f89340ebd4c0b6cc37b4529b9fdeafd777",
+     "bytes": 170
+    },
+    {
+     "name": "pfh0_belt4010.plt",
+     "sha256": "a4ac8a873b38446f23420b15ff0d4302f4ed639f10a9b4518dc9d1c1746499e8",
+     "bytes": 2097176
+    },
+    {
+     "name": "pfh0_belt4010n.tga",
+     "sha256": "be33a9d107293b474db316eca9c75c9f864b9c750eed6e68fde5bd6117d2a6f6",
+     "bytes": 786450
+    },
+    {
+     "name": "pfh0_bicepl4010.mdl",
+     "sha256": "cabde85b562a909d1af2edb5146374023a84c3e8abfff93e14698978415b59eb",
+     "bytes": 110356
+    },
+    {
+     "name": "pfh0_bicepl4010.mtr",
+     "sha256": "dbba328bea65701a91a555a4c436acd9b7f91d572b68633f919290c56baffc35",
+     "bytes": 174
+    },
+    {
+     "name": "pfh0_bicepl4010.plt",
+     "sha256": "c66cf2c902ebdda52cb2d3f1ad5b58373deb852bbbe04d9230626c1036f5328e",
+     "bytes": 2097176
+    },
+    {
+     "name": "pfh0_bicepl4010n.tga",
+     "sha256": "456ad19625f168d082a0f4b9a25207cc4d7f339fd86d283cdfeba5df3cab881d",
+     "bytes": 786450
+    },
+    {
+     "name": "pfh0_bicepr4010.mdl",
+     "sha256": "d117b75d2ba23a78505f878c58071f900725f0f980adb5a9a6c826f9d46607aa",
+     "bytes": 108564
+    },
+    {
+     "name": "pfh0_bicepr4010.mtr",
+     "sha256": "3e42dcbc3792a29f9e53b664bc59f5deea624f3b3dcf76308d9650e74855497f",
+     "bytes": 174
+    },
+    {
+     "name": "pfh0_bicepr4010.plt",
+     "sha256": "c1560edcc965b76a6903858b175f2672d85c01395e6470bdd2b58a92af005929",
+     "bytes": 2097176
+    },
+    {
+     "name": "pfh0_bicepr4010n.tga",
+     "sha256": "7b33d31f815ffde3c00980a3efd8859e11f9efe3a52f1215fe6d4fd5ae980e0c",
+     "bytes": 786450
+    },
+    {
+     "name": "pfh0_chest4010.mdl",
+     "sha256": "472fdd0c3e1d9f46e8a03d0059134a7d69d7a91a07845befe89f47f8f97bfec9",
+     "bytes": 417922
+    },
+    {
+     "name": "pfh0_chest4010.mtr",
+     "sha256": "ca2906fa7506d909c69b22f27f9dd8a01ce962a85ebd2aa92d60ae58ddab1d96",
+     "bytes": 171
+    },
+    {
+     "name": "pfh0_chest4010.plt",
+     "sha256": "93981e39bde39d013069126bcdf4be90d08d8495371216b0b59092202c31d9ed",
+     "bytes": 2097176
+    },
+    {
+     "name": "pfh0_chest4010n.tga",
+     "sha256": "390239b9cc7b40562548b21bc2b56145d33dd8ec9c2101f9bca7d50a43e9885b",
+     "bytes": 786450
+    },
+    {
+     "name": "pfh0_footl4010.mdl",
+     "sha256": "305acb006b385bd1793e2f978c682f6576d2d820c45c6bc5b7802b2c4cc1eb0b",
+     "bytes": 217604
+    },
+    {
+     "name": "pfh0_footl4010.mtr",
+     "sha256": "3b0db0c8db45a30300aa5c2ca1fa68a3f1de7bab9ab8d100f11dae01e12e0cfd",
+     "bytes": 172
+    },
+    {
+     "name": "pfh0_footl4010.plt",
+     "sha256": "82b47f0c28398383cbe6cbea97e68dd43931aa0b61b78266d673b810a11e4810",
+     "bytes": 524312
+    },
+    {
+     "name": "pfh0_footl4010n.tga",
+     "sha256": "a243d5d83efb04683ea7095aca93933a6667f2be4a780802c09b6a7d4610cc17",
+     "bytes": 786450
+    },
+    {
+     "name": "pfh0_footr4010.mdl",
+     "sha256": "1121008dbb123bef44d814a88c58ae1bf3abed37619d1d8f69ffb87c6de67b3f",
+     "bytes": 217028
+    },
+    {
+     "name": "pfh0_footr4010.mtr",
+     "sha256": "53c2396e47059670e736ed82021de38629f5d8313bc991e58460cb841714dfe3",
+     "bytes": 172
+    },
+    {
+     "name": "pfh0_footr4010.plt",
+     "sha256": "f881bacfb819d206a55566bc416381aab8305a349f8300fe83d870e6e2433fc8",
+     "bytes": 524312
+    },
+    {
+     "name": "pfh0_footr4010n.tga",
+     "sha256": "015f41545df6280de941c8bcc7e835b9a18c91b4326b734e3ac8f042f1db04a8",
+     "bytes": 786450
+    },
+    {
+     "name": "pfh0_legl4010.mdl",
+     "sha256": "38155da50146f228d6a4d5ec15c1a3fd3e75e7e15a2f11f64875fa37744b4af3",
+     "bytes": 198676
+    },
+    {
+     "name": "pfh0_legl4010.mtr",
+     "sha256": "06ccc57ba2e1e9203fcdb645d14036dc92644f7a3d801a719c83f4f24bcf6dbe",
+     "bytes": 171
+    },
+    {
+     "name": "pfh0_legl4010.plt",
+     "sha256": "5f29635293d2a016ac0f4f76a0a4dc6929f82e23aec996b2f784c519d8c98d87",
+     "bytes": 524312
+    },
+    {
+     "name": "pfh0_legl4010n.tga",
+     "sha256": "c6d3afe0704b41e6cdd91b7f49a3d9a9ca23b1fa70beffef8431703ac3a30cb7",
+     "bytes": 786450
+    },
+    {
+     "name": "pfh0_legr4010.mdl",
+     "sha256": "493bc6f18995deca959767db32eb19a1ef07ae7b49ed514b26a6295e14753243",
+     "bytes": 189480
+    },
+    {
+     "name": "pfh0_legr4010.mtr",
+     "sha256": "be98ab1ef13cf01dfae7915277bd9c758be9a08b309288316de170a91d8c0285",
+     "bytes": 171
+    },
+    {
+     "name": "pfh0_legr4010.plt",
+     "sha256": "87c71f273e2286a8b7805aec80a3cfc6308b921a6af9db390303beb9be507b9c",
+     "bytes": 524312
+    },
+    {
+     "name": "pfh0_legr4010n.tga",
+     "sha256": "9889facabdba79d87cab9386bb20469473473be5077809374c8b87fa69647d49",
+     "bytes": 786450
+    },
+    {
+     "name": "pfh0_pelvis4010.mdl",
+     "sha256": "84ecb3842e62f558b9791810741e8f83df4178ddc2fd7cca0a8facc4c7471137",
+     "bytes": 354304
+    },
+    {
+     "name": "pfh0_pelvis4010.mtr",
+     "sha256": "a674784c69c36b34dc543074e4d038b8a59c4a322ac1364612b9ce28e428d9a7",
+     "bytes": 172
+    },
+    {
+     "name": "pfh0_pelvis4010.plt",
+     "sha256": "fef5b865422a6f720288c9378e98a70cd4de9575f460173bfc8508396ca1d07d",
+     "bytes": 2097176
+    },
+    {
+     "name": "pfh0_pelvis4010n.tga",
+     "sha256": "9bfc175ca7999916168f46895c120a4d0469b0b3c75fe9f1ea7daa2c314928bf",
+     "bytes": 786450
+    },
+    {
+     "name": "pfh0_shinl4010.mdl",
+     "sha256": "cf429ebf5eb1933c44baced3222d0757635ff441366ee9812acb317f5b0d9740",
+     "bytes": 89380
+    },
+    {
+     "name": "pfh0_shinl4010.mtr",
+     "sha256": "83084a2ff191c0efffa9f1c57a8dff451c0d625a727562055e9aa80757d24db0",
+     "bytes": 172
+    },
+    {
+     "name": "pfh0_shinl4010.plt",
+     "sha256": "3a72e033e9c9479389b7daa0a25144fea4bff70cfa348db7c671ee82b16ccb5b",
+     "bytes": 524312
+    },
+    {
+     "name": "pfh0_shinl4010n.tga",
+     "sha256": "d4f7434275726d6b923ca41a99a0590b8555dbb6220e9b4056691a16aafdf271",
+     "bytes": 786450
+    },
+    {
+     "name": "pfh0_shinr4010.mdl",
+     "sha256": "6ceadba564d682438c93c218939b9c747f20ec783870354dcf5dcedd8fb11462",
+     "bytes": 88740
+    },
+    {
+     "name": "pfh0_shinr4010.mtr",
+     "sha256": "a33281ec1a749a1d56590d385867e150edf9793b0c92a08ad92b0e8bd6fe4fd7",
+     "bytes": 172
+    },
+    {
+     "name": "pfh0_shinr4010.plt",
+     "sha256": "1e428dfed1ebd00b0168d79292ea62e63d8eb7c6b4f801ef411a826f9ced2dbf",
+     "bytes": 524312
+    },
+    {
+     "name": "pfh0_shinr4010n.tga",
+     "sha256": "60b2e846327ca7bacb854cc3af60e5c2fc492e44d6c5b3f8e566c9070c55f667",
+     "bytes": 786450
+    }
+   ]
+  },
+  {
+   "model": "bartender",
+   "body": "pfh2",
+   "number": 4010,
+   "tier": {
+    "default": 1,
+    "ankle": 2,
+    "wrist": 0
+   },
+   "brief": null,
+   "bake": {
+    "sha256": "9eab5b60e9cbaf122de522dd96c38256f99cc1f76b589f11c5ca2e8b10a215e2",
+    "materials": [],
+    "triangles": {
+     "chest": 6196,
+     "bicepl": 1716,
+     "bicepr": 1716,
+     "pelvis": 5500,
+     "legl": 3050,
+     "shinl": 1500,
+     "footl": 3460,
+     "legr": 3044,
+     "shinr": 1500,
+     "footr": 3460,
+     "belt": 6556
+    }
+   },
+   "records": [
+    {
+     "name": "bartender-final/ledger.json",
+     "sha256": "322eee86785ac26c9df6d8b7ee7b0d282ebf03c2566acf5cea92f38613935903",
+     "bytes": 17236
+    }
+   ],
+   "resources": [
+    {
+     "name": "pfh2_belt4010.mdl",
+     "sha256": "e1609d8efd2b3f449d5df70e6c43cb73cd88b82b87e21c826aa091f8f5373e6b",
+     "bytes": 1202205
+    },
+    {
+     "name": "pfh2_belt4010.mtr",
+     "sha256": "b093fd0265ba140d0dc4a90a54de0ddb18ee54f7b2e75d815abb9da891259d6b",
+     "bytes": 170
+    },
+    {
+     "name": "pfh2_belt4010.plt",
+     "sha256": "5340581ec38f2850e4d52c60a2ef592293e4ddb0ebb3e67adb8d43a8fbf5fec9",
+     "bytes": 2097176
+    },
+    {
+     "name": "pfh2_belt4010n.tga",
+     "sha256": "15386f400b97cca30ccf35bd4d2c91db26e902e4e70bed8ef70a0cbdf5958c64",
+     "bytes": 786450
+    },
+    {
+     "name": "pfh2_bicepl4010.mdl",
+     "sha256": "ec9f1acdce0bffb6b90b43dcaf77518ea6dda7e55a16a15e3d4e7351e919be98",
+     "bytes": 109844
+    },
+    {
+     "name": "pfh2_bicepl4010.mtr",
+     "sha256": "414889e7529a4721a37d13489d010e77710d4e8f827824ba410c83517d6d39bc",
+     "bytes": 172
+    },
+    {
+     "name": "pfh2_bicepl4010.plt",
+     "sha256": "7734767ee17802dd206970a6274822ba20b08f0592c38e9e4cd85c89e2f438da",
+     "bytes": 2097176
+    },
+    {
+     "name": "pfh2_bicepl4010n.tga",
+     "sha256": "60d16dcea2678727f4a2c9286ceb5f472c44c1db67df1e27abf777fe322b0ca2",
+     "bytes": 786450
+    },
+    {
+     "name": "pfh2_bicepr4010.mdl",
+     "sha256": "ec56991e88abc7800d4a29529b795cc36e7a2baaa0b71f9bd33137fb29cb7c9f",
+     "bytes": 109588
+    },
+    {
+     "name": "pfh2_bicepr4010.mtr",
+     "sha256": "3dab222f5b90e61310b637ce4903ef5027bf138af820c58d843fd5e70dc4a6e5",
+     "bytes": 172
+    },
+    {
+     "name": "pfh2_bicepr4010.plt",
+     "sha256": "1a92dccd65bb7b881fbe434e5bf2d6d8e8222c370e9f465410ba5f0382a81478",
+     "bytes": 2097176
+    },
+    {
+     "name": "pfh2_bicepr4010n.tga",
+     "sha256": "7295327025a7a2134f0ec78096fdbde062da55dab008267932a9fe72963112a0",
+     "bytes": 786450
+    },
+    {
+     "name": "pfh2_chest4010.mdl",
+     "sha256": "5985613050e8a555e288516df99140ae8f1ce0b44c146c88c664963f10f9f36c",
+     "bytes": 374676
+    },
+    {
+     "name": "pfh2_chest4010.mtr",
+     "sha256": "c6c249eb31d311d8106dac3365ff92043b41656391d664dc50ba2bd7a3acf949",
+     "bytes": 171
+    },
+    {
+     "name": "pfh2_chest4010.plt",
+     "sha256": "e078c10b87df4cff854d0f3b5ccde01ddbf74f2927f048a055e390a3522b4bcb",
+     "bytes": 2097176
+    },
+    {
+     "name": "pfh2_chest4010n.tga",
+     "sha256": "a501a25208ef0ac2482231162afe7b7848d0ee7d3aeca0cb89546715b51c13ca",
+     "bytes": 786450
+    },
+    {
+     "name": "pfh2_footl4010.mdl",
+     "sha256": "08d109a04e2761cf52ae6a7613e593c39d90399e941da09a4c9e251e265fcac9",
+     "bytes": 216036
+    },
+    {
+     "name": "pfh2_footl4010.mtr",
+     "sha256": "af5dd0ca9d57e7b717916d9db6776488a8956ba4cf26f776d48810bb8ea60426",
+     "bytes": 172
+    },
+    {
+     "name": "pfh2_footl4010.plt",
+     "sha256": "2b41ee45c7ef9d2b33c685c8b39787c8b6423d07883938ba77c037e59158f6ce",
+     "bytes": 524312
+    },
+    {
+     "name": "pfh2_footl4010n.tga",
+     "sha256": "79134d44a6063a5499eeb8b78ff25440784c7c984a6dc80268664aedc89a9fe8",
+     "bytes": 786450
+    },
+    {
+     "name": "pfh2_footr4010.mdl",
+     "sha256": "dea2dcc3603b8c694a9fe19781a19784b0c35c0bedd4a069ca2ab98278b5e89c",
+     "bytes": 216356
+    },
+    {
+     "name": "pfh2_footr4010.mtr",
+     "sha256": "7c707ed1216f953fa04d35ed19a3c3f917153b2677a74ba763f1103a64f35001",
+     "bytes": 172
+    },
+    {
+     "name": "pfh2_footr4010.plt",
+     "sha256": "28f050a99832b74294331aef8af0860739783c0e8f67890550b0281318142083",
+     "bytes": 524312
+    },
+    {
+     "name": "pfh2_footr4010n.tga",
+     "sha256": "81468aa927b7e3b5ecd2643e1ff8f459ca3dddc77f97ccc7fbcc2144a8d30b80",
+     "bytes": 786450
+    },
+    {
+     "name": "pfh2_legl4010.mdl",
+     "sha256": "2b6f59a140022fb6ccf844ed42193a8c6443df08ec110987aa3df3879a9d5b6b",
+     "bytes": 186808
+    },
+    {
+     "name": "pfh2_legl4010.mtr",
+     "sha256": "de579718e718524786c7789d756147105e730cca029894830337375187d3a4df",
+     "bytes": 170
+    },
+    {
+     "name": "pfh2_legl4010.plt",
+     "sha256": "97eb8515d2749543741d5f22eeedfaa4df01b74476a646bc4611c495fc97321a",
+     "bytes": 2097176
+    },
+    {
+     "name": "pfh2_legl4010n.tga",
+     "sha256": "2df860f2313e74fc0304fe31ac06940158d874d89ab2e96a453921bab4a4b644",
+     "bytes": 786450
+    },
+    {
+     "name": "pfh2_legr4010.mdl",
+     "sha256": "37058ce0e64675335216c5c905eb52778e4725d783046161543a20770bb6f835",
+     "bytes": 175988
+    },
+    {
+     "name": "pfh2_legr4010.mtr",
+     "sha256": "e59b6e26ff5c58c7e10f5e8c18f822628e33641f2bf4ddd3909d659f68e5dba1",
+     "bytes": 170
+    },
+    {
+     "name": "pfh2_legr4010.plt",
+     "sha256": "f985bd12be2d79730acc9848e0ed392a174bdae541087269635c7908e740e1dd",
+     "bytes": 2097176
+    },
+    {
+     "name": "pfh2_legr4010n.tga",
+     "sha256": "6fcd04f118ac8a0d07ae9f2e0cf16e56d8393f8db5bd83f07bd32fcc059c5c0d",
+     "bytes": 786450
+    },
+    {
+     "name": "pfh2_pelvis4010.mdl",
+     "sha256": "bb897a17a05aaaaa4ba6bc91df504406a523309082b1c145a66ae0c979f2b9b6",
+     "bytes": 362144
+    },
+    {
+     "name": "pfh2_pelvis4010.mtr",
+     "sha256": "b3033f64c8265c61c3a5cc21d51792838edbff08886aa0df9a65aa7562e716e5",
+     "bytes": 172
+    },
+    {
+     "name": "pfh2_pelvis4010.plt",
+     "sha256": "d1714a4e3a83cf3204a3bd0752ffe576fe40754894d282c8b31cdb7d02b86dec",
+     "bytes": 2097176
+    },
+    {
+     "name": "pfh2_pelvis4010n.tga",
+     "sha256": "64c4e461a88afcce8a5edf301dcacd406cda14bd8bd9f560c0f58bd5f36e7176",
+     "bytes": 786450
+    },
+    {
+     "name": "pfh2_shinl4010.mdl",
+     "sha256": "bfa36b11761e513c6f49e268036393bc38215e58095242122a72c40da19a86c3",
+     "bytes": 89572
+    },
+    {
+     "name": "pfh2_shinl4010.mtr",
+     "sha256": "7f467ca04724031378f159a6a49b3ba57cfd425d9072d28e72eb411438bc4d22",
+     "bytes": 172
+    },
+    {
+     "name": "pfh2_shinl4010.plt",
+     "sha256": "90d6cfcce027f867612977ad388a2e78ca254e9350780ef2f146e1e9ee357877",
+     "bytes": 524312
+    },
+    {
+     "name": "pfh2_shinl4010n.tga",
+     "sha256": "d42f5d1402935ad28c0e065c5fd61ccaf0ed693b93eef16f86b861d2762aeb26",
+     "bytes": 786450
+    },
+    {
+     "name": "pfh2_shinr4010.mdl",
+     "sha256": "35b622b112b75567396fc0da705f266dd73232c60800e0a73bb425e0b389da82",
+     "bytes": 89124
+    },
+    {
+     "name": "pfh2_shinr4010.mtr",
+     "sha256": "e98bf7221d65fcb5da92de929b2fbd996acb8345cc036ad6803aa286f001bf6b",
+     "bytes": 172
+    },
+    {
+     "name": "pfh2_shinr4010.plt",
+     "sha256": "24ced26aa5716980ebfdf81d362247e1ffd9e314ab3ecf13d2aca7de806fe79b",
+     "bytes": 524312
+    },
+    {
+     "name": "pfh2_shinr4010n.tga",
+     "sha256": "69579fd3b3dfaaba16ab5b8647e1c2cb53df28228f44a19c84d112de09cba723",
+     "bytes": 786450
+    }
+   ]
+  },
+  {
+   "model": "bartender",
+   "body": "pfo0",
+   "number": 4010,
+   "tier": {
+    "default": 1,
+    "ankle": 2,
+    "wrist": 0
+   },
+   "brief": null,
+   "bake": {
+    "sha256": "6d0a750321a07f1e7464147448d577d4e66012437e9ab665da20a066a72a09ef",
+    "materials": [],
+    "triangles": {
+     "chest": 6594,
+     "bicepl": 1716,
+     "bicepr": 1716,
+     "pelvis": 5500,
+     "legl": 3060,
+     "shinl": 1500,
+     "footl": 3460,
+     "legr": 3058,
+     "shinr": 1500,
+     "footr": 3460,
+     "belt": 6556
+    }
+   },
+   "records": [
+    {
+     "name": "bartender-final/ledger.json",
+     "sha256": "322eee86785ac26c9df6d8b7ee7b0d282ebf03c2566acf5cea92f38613935903",
+     "bytes": 17236
+    }
+   ],
+   "resources": [
+    {
+     "name": "pfo0_belt4010.mdl",
+     "sha256": "c5f03a67ebd73e656b7e3df9222faff0067b1f285c60e5165abde3ed274da143",
+     "bytes": 1187666
+    },
+    {
+     "name": "pfo0_belt4010.mtr",
+     "sha256": "3b7275f36c178cbeba576d9f45274908ec1685963ae64c5e0db2827bd584ecf4",
+     "bytes": 170
+    },
+    {
+     "name": "pfo0_belt4010.plt",
+     "sha256": "628a4f3088a5a3f091b2c72a0c71edc8951be1a5deb06d03f737a3576e40b204",
+     "bytes": 2097176
+    },
+    {
+     "name": "pfo0_belt4010n.tga",
+     "sha256": "f7953fb42eed31a7a4915e8367c33747e24dfc3d82ed8f26079b16970f6dcfa2",
+     "bytes": 786450
+    },
+    {
+     "name": "pfo0_bicepl4010.mdl",
+     "sha256": "dc4b0d8fe18f32612751b3735564f0b4c8fd6514e29c5033add1bfc6583a87b2",
+     "bytes": 108692
+    },
+    {
+     "name": "pfo0_bicepl4010.mtr",
+     "sha256": "21cbee68978411d92939406d30ddfe8f46da1c4e9a7897bc0c604211dbcc7e47",
+     "bytes": 174
+    },
+    {
+     "name": "pfo0_bicepl4010.plt",
+     "sha256": "a5f16921cad97052fdbf907d27f4b028f9898472b6b791e53cf2112b323b1e7c",
+     "bytes": 2097176
+    },
+    {
+     "name": "pfo0_bicepl4010n.tga",
+     "sha256": "9e119b5f191f3f26f5eb8137c1551889df906d9dbd6ac096b2c8aad094917e2b",
+     "bytes": 786450
+    },
+    {
+     "name": "pfo0_bicepr4010.mdl",
+     "sha256": "6cbd61837d31a17e0d35801ba0b0bd6b70bbb2bf66cba563936eca904e099b7a",
+     "bytes": 109780
+    },
+    {
+     "name": "pfo0_bicepr4010.mtr",
+     "sha256": "1e710113a41a776537cd0166bb1840a57492f6de356b7608b0c78cd93bfbca7f",
+     "bytes": 174
+    },
+    {
+     "name": "pfo0_bicepr4010.plt",
+     "sha256": "037b40ff22dbfe26ffb198e3e96bf55365c5262928236e62d3d5cc65f1edf460",
+     "bytes": 2097176
+    },
+    {
+     "name": "pfo0_bicepr4010n.tga",
+     "sha256": "61836adb651aace11a52e550d13ee58d4bd982ed2b605ce46e281baa25653f6b",
+     "bytes": 786450
+    },
+    {
+     "name": "pfo0_chest4010.mdl",
+     "sha256": "e02df41836d6f1ebb1525438c58cdb2893863e319e157ec9d937fa0f8ee35e97",
+     "bytes": 412624
+    },
+    {
+     "name": "pfo0_chest4010.mtr",
+     "sha256": "1cf5120cd52fbc23b47ec1c09f869376b6b59bdcf0808af72e1be2707af71aed",
+     "bytes": 171
+    },
+    {
+     "name": "pfo0_chest4010.plt",
+     "sha256": "ede773a61634836611b7dbc1489086b5dfa0c5ac8dd0ee015fd6bb1a0d176edd",
+     "bytes": 2097176
+    },
+    {
+     "name": "pfo0_chest4010n.tga",
+     "sha256": "7289150837a06d50942cfe28ae3fcceea5f30173c63cc2dd7b1760fb537174a6",
+     "bytes": 786450
+    },
+    {
+     "name": "pfo0_footl4010.mdl",
+     "sha256": "010e918f88be361187f9d63640df2f19740e84112f83029fd7b21ce211bb4f68",
+     "bytes": 217540
+    },
+    {
+     "name": "pfo0_footl4010.mtr",
+     "sha256": "6851871d94228482dc60b15c23dcfc66f80dbe4d316535d58d6129e0436bba54",
+     "bytes": 172
+    },
+    {
+     "name": "pfo0_footl4010.plt",
+     "sha256": "c12f97271d4345b7a5cfc8305308efd4fa5ee711ef4938381f903266c802bfc9",
+     "bytes": 524312
+    },
+    {
+     "name": "pfo0_footl4010n.tga",
+     "sha256": "fa113e5577979a862fa2048429d5aee7af4734308ff5c34f5b4239fbe86969dc",
+     "bytes": 786450
+    },
+    {
+     "name": "pfo0_footr4010.mdl",
+     "sha256": "6eef31f87232ad5451e0b774b9c9256519f66d46f82c77c13e141a9c347ed68e",
+     "bytes": 216612
+    },
+    {
+     "name": "pfo0_footr4010.mtr",
+     "sha256": "3ac20d3d3472392439a4db8768d32f7d22f1e5d477977dc4dffd812bb75a23bf",
+     "bytes": 172
+    },
+    {
+     "name": "pfo0_footr4010.plt",
+     "sha256": "d662a5a7b44f4ad1171a122e6265cc7748339f3765324a0d0ebe1a4d93534b79",
+     "bytes": 524312
+    },
+    {
+     "name": "pfo0_footr4010n.tga",
+     "sha256": "de9e2d79b88856d7c20cc3cae003061df67c684c429863d6742e09d0de5ffd6b",
+     "bytes": 786450
+    },
+    {
+     "name": "pfo0_legl4010.mdl",
+     "sha256": "9d4e41838821972f2a56f8b44e8808da67ab340162a6215e62a274699fdf5701",
+     "bytes": 185076
+    },
+    {
+     "name": "pfo0_legl4010.mtr",
+     "sha256": "d1242348a8c0ed2ed6fd3b095af2d52e60b76b465401ce64b22f0e7c39ed961e",
+     "bytes": 170
+    },
+    {
+     "name": "pfo0_legl4010.plt",
+     "sha256": "00cefcca2017c30e0845b2a0bc7fe5cbc69aa7333f4034513f2cbaf5de3cb028",
+     "bytes": 2097176
+    },
+    {
+     "name": "pfo0_legl4010n.tga",
+     "sha256": "282072b23edecc333c437132bc5555132da052e142b53edd3a95241b452bfa63",
+     "bytes": 786450
+    },
+    {
+     "name": "pfo0_legr4010.mdl",
+     "sha256": "3a3f900d3ac7ed5617a02c8f6ce056c568bea544b439e70ae8a709bd0a0d79a5",
+     "bytes": 182344
+    },
+    {
+     "name": "pfo0_legr4010.mtr",
+     "sha256": "4b5cb9f20413c60c88beac760595505c731d4d0f0c4565bdb6f6f1d43e18cb12",
+     "bytes": 170
+    },
+    {
+     "name": "pfo0_legr4010.plt",
+     "sha256": "586aca736f6599fa281067352ba95c1bde362871bd0c0696b72fec176ffc6f5f",
+     "bytes": 2097176
+    },
+    {
+     "name": "pfo0_legr4010n.tga",
+     "sha256": "0796d7a5dec62af99b1cee9f2ec4b3ec87b3aa9a45fc5dc2fbe727aa97f8cdb1",
+     "bytes": 786450
+    },
+    {
+     "name": "pfo0_pelvis4010.mdl",
+     "sha256": "d741841b89abaa0be47920e761de9747143cbd00f700f927d1f1e633b44929df",
+     "bytes": 361472
+    },
+    {
+     "name": "pfo0_pelvis4010.mtr",
+     "sha256": "66143836c4b822c3f74aae5ba5a3b76cc6b6706c8ae7b7ae8abb9077ea78195f",
+     "bytes": 172
+    },
+    {
+     "name": "pfo0_pelvis4010.plt",
+     "sha256": "9c034f742c607d52c6bcfd38a96f9ffcee6d769a6d78dfcd1f57657c34ea416d",
+     "bytes": 2097176
+    },
+    {
+     "name": "pfo0_pelvis4010n.tga",
+     "sha256": "0af3b473214d6d6fe24474e80ce11ca0fa2a648b1cb1166e512402466264e74d",
+     "bytes": 786450
+    },
+    {
+     "name": "pfo0_shinl4010.mdl",
+     "sha256": "dd6b54c9761f9cbd1ffd5f0510f738f6f514b1a9bcf3ba73063e7cd6b74d786d",
+     "bytes": 89284
+    },
+    {
+     "name": "pfo0_shinl4010.mtr",
+     "sha256": "d14b4a3b13755c34c48f3fa5e214e1629d1f9dba87180f187680ea85805f08ee",
+     "bytes": 172
+    },
+    {
+     "name": "pfo0_shinl4010.plt",
+     "sha256": "ffc07834e4230f37d6e55f7af28527d5115cc96290df734b4a5dbf90e9c0b524",
+     "bytes": 524312
+    },
+    {
+     "name": "pfo0_shinl4010n.tga",
+     "sha256": "d5993bf1ba3cef7b53147b8c7d81d65ebb84676faeeb57910c77a098d02f3a9c",
+     "bytes": 786450
+    },
+    {
+     "name": "pfo0_shinr4010.mdl",
+     "sha256": "441e540834d13453908d55f45db0b84f2a7bf4f42717e062f1ca2fd4ab8b658e",
+     "bytes": 89572
+    },
+    {
+     "name": "pfo0_shinr4010.mtr",
+     "sha256": "034268b81ec6b069443b5339da6ed47c633567a5882fc1eebe21b73234bd00e3",
+     "bytes": 172
+    },
+    {
+     "name": "pfo0_shinr4010.plt",
+     "sha256": "abf9562a34766d2665aaf07fa667513efba7456ca11ba4c49e4482ad3609967b",
+     "bytes": 524312
+    },
+    {
+     "name": "pfo0_shinr4010n.tga",
+     "sha256": "e613ec92aaccb9d4f40b8b2cfceda3215b5946579435d84f2eb507163dc841de",
+     "bytes": 786450
+    }
+   ]
+  },
+  {
+   "model": "bartender",
+   "body": "pfo2",
+   "number": 4010,
+   "tier": {
+    "default": 1,
+    "ankle": 2,
+    "wrist": 0
+   },
+   "brief": null,
+   "bake": {
+    "sha256": "e6979a2b56d41ac1acb1e51e4313a7cd6530c6b50449ed2b40aff77c893ea08d",
+    "materials": [],
+    "triangles": {
+     "chest": 6187,
+     "bicepl": 1716,
+     "bicepr": 1716,
+     "pelvis": 5500,
+     "legl": 2854,
+     "shinl": 1500,
+     "footl": 3460,
+     "legr": 2850,
+     "shinr": 1500,
+     "footr": 3460,
+     "belt": 6556
+    }
+   },
+   "records": [
+    {
+     "name": "bartender-final/ledger.json",
+     "sha256": "322eee86785ac26c9df6d8b7ee7b0d282ebf03c2566acf5cea92f38613935903",
+     "bytes": 17236
+    }
+   ],
+   "resources": [
+    {
+     "name": "pfo2_belt4010.mdl",
+     "sha256": "6a43fd5dc5d3cfcb94411804850ff0ca69de6a4753f9c661f7cc2fe8c27382f1",
+     "bytes": 1191522
+    },
+    {
+     "name": "pfo2_belt4010.mtr",
+     "sha256": "8cc01a127137d448e38e0bd667377432ad1278a2ba6ac26b1f8ce8ec61fc4483",
+     "bytes": 170
+    },
+    {
+     "name": "pfo2_belt4010.plt",
+     "sha256": "a8be3898c9c41873d5eb4f5f2696e460d6c1a6d3f7b584d6a1162cba53def4d9",
+     "bytes": 2097176
+    },
+    {
+     "name": "pfo2_belt4010n.tga",
+     "sha256": "80935d590baad8e010c006a3569716eb7a2349c0e04c9ba13d3e7d8c13de1329",
+     "bytes": 786450
+    },
+    {
+     "name": "pfo2_bicepl4010.mdl",
+     "sha256": "6e72e07e10e99a209eda045cbd4389ebe840399f92f2bdbd90f8bfc75b6ed532",
+     "bytes": 107988
+    },
+    {
+     "name": "pfo2_bicepl4010.mtr",
+     "sha256": "43f56a7ff5f937c4338987ded059f6a48f83c43de351c45ecfdd88d670f2a218",
+     "bytes": 172
+    },
+    {
+     "name": "pfo2_bicepl4010.plt",
+     "sha256": "06dead47f43ad01fc2e6055e121546bfc39c5252c810cbcc9b74cde429c7dc16",
+     "bytes": 2097176
+    },
+    {
+     "name": "pfo2_bicepl4010n.tga",
+     "sha256": "fc97799c947abc6d4a00e29fb80be201e3e13f5c6768a95513a14afdfc2004fe",
+     "bytes": 786450
+    },
+    {
+     "name": "pfo2_bicepr4010.mdl",
+     "sha256": "e3107dc0fa937938d8a21aaa99ea9e3ec70fd972065925fe83d09b0981114a52",
+     "bytes": 108340
+    },
+    {
+     "name": "pfo2_bicepr4010.mtr",
+     "sha256": "b7333ce2b1de6ab31d78a067a9f804c5b004f77626edcdf6c7b84a7c7578c46b",
+     "bytes": 172
+    },
+    {
+     "name": "pfo2_bicepr4010.plt",
+     "sha256": "1e21be98c2673c6d44e261c21de3f68c08895d14a05acd3d7a3b261430970435",
+     "bytes": 2097176
+    },
+    {
+     "name": "pfo2_bicepr4010n.tga",
+     "sha256": "d299397d6bde42dde6821f51165f87019898bd952cdfa86974102237ff171cea",
+     "bytes": 786450
+    },
+    {
+     "name": "pfo2_chest4010.mdl",
+     "sha256": "fa9604002b9b498a75b34f16fcb0e805f1836ce462672e2662a78dc796024cf0",
+     "bytes": 363838
+    },
+    {
+     "name": "pfo2_chest4010.mtr",
+     "sha256": "98a41e227027ef945c78f4b358b0e3df227e367a0aafb6d67b11262d4e6003a9",
+     "bytes": 171
+    },
+    {
+     "name": "pfo2_chest4010.plt",
+     "sha256": "cfe4d745524798a7a524ecfb0eab490074237bdd9d8944203101d6cf50448516",
+     "bytes": 2097176
+    },
+    {
+     "name": "pfo2_chest4010n.tga",
+     "sha256": "8d2eaa65dc36c5b58fe54417fbbfe4f4552ffd9c93f1dadd7049092fd5a21ee4",
+     "bytes": 786450
+    },
+    {
+     "name": "pfo2_footl4010.mdl",
+     "sha256": "3af85494c587f5c03bbd88d28455f25e27bbf18b4be71780c8071ab98cc48b26",
+     "bytes": 217060
+    },
+    {
+     "name": "pfo2_footl4010.mtr",
+     "sha256": "3379da282dbd3f1eb2f26008c05108ce3695b02530b59f28d0d1e8470a4871d5",
+     "bytes": 172
+    },
+    {
+     "name": "pfo2_footl4010.plt",
+     "sha256": "e02f7feb32e136ed25fde7d2eee3bfc0b34fe312093402b68ecf6ef9e92353f1",
+     "bytes": 524312
+    },
+    {
+     "name": "pfo2_footl4010n.tga",
+     "sha256": "f42ae449411b7c717d2c91a283c8ede119ab2069a89358d0d3e2850a362199e3",
+     "bytes": 786450
+    },
+    {
+     "name": "pfo2_footr4010.mdl",
+     "sha256": "3a1721b8bb5c9407d2c1a8e44029e1ae47264f44eb0639e0a865588edf22460a",
+     "bytes": 217156
+    },
+    {
+     "name": "pfo2_footr4010.mtr",
+     "sha256": "9f12520a07c8f50ac3027fe504fed5b43a926687364aa87b2000ad12ddc0e36d",
+     "bytes": 172
+    },
+    {
+     "name": "pfo2_footr4010.plt",
+     "sha256": "2b232a67c976090e207124e65f3f5b54c4622b4b7838e3bdc82bd8d81d56cb88",
+     "bytes": 524312
+    },
+    {
+     "name": "pfo2_footr4010n.tga",
+     "sha256": "7a9dd6d7d22363203c3a0e40e9ce035e18ce5231896de59856a2482c64d44df9",
+     "bytes": 786450
+    },
+    {
+     "name": "pfo2_legl4010.mdl",
+     "sha256": "d37fa465638e55e7b5c6c886b4e37e93bdcf214c64caca60a5a35a7dd15de3ac",
+     "bytes": 171712
+    },
+    {
+     "name": "pfo2_legl4010.mtr",
+     "sha256": "39057c390a5e8bad8a0302a0054a591eea3eaecdc4ca4bfc6ac27c7fb47370c0",
+     "bytes": 170
+    },
+    {
+     "name": "pfo2_legl4010.plt",
+     "sha256": "90f9acd489d563d02ecab7a9ffa6b0937928822530b587384411639fd1e1598d",
+     "bytes": 2097176
+    },
+    {
+     "name": "pfo2_legl4010n.tga",
+     "sha256": "0bec93e1775e052f732b528233fe211e6ee939c793024a487e0a66bd6a3e2472",
+     "bytes": 786450
+    },
+    {
+     "name": "pfo2_legr4010.mdl",
+     "sha256": "275cdbca81747d59ba6a42a042cf7a229dda811643686d53ffc350bb2056641a",
+     "bytes": 169256
+    },
+    {
+     "name": "pfo2_legr4010.mtr",
+     "sha256": "c18f4ce4ba0ef9759747f4812f713ada0bb376de522a13b492dbc745d1250844",
+     "bytes": 170
+    },
+    {
+     "name": "pfo2_legr4010.plt",
+     "sha256": "8cfb3f650da50edd86a9e7ed5254c7db3387c38adf22df8d244d9012cfdfdf0e",
+     "bytes": 2097176
+    },
+    {
+     "name": "pfo2_legr4010n.tga",
+     "sha256": "db4ffa8cb627ee1341180fdb8fcdf3e98c43191d09ced81badf9c66acb71fe73",
+     "bytes": 786450
+    },
+    {
+     "name": "pfo2_pelvis4010.mdl",
+     "sha256": "4c4e2303b6387446690f14e1de323c31ed1f5d9e63f1ed8e4ebae1e75ecfd022",
+     "bytes": 360000
+    },
+    {
+     "name": "pfo2_pelvis4010.mtr",
+     "sha256": "3c8433bdf84269868c51f8533b493c81911e06658baf751c8d2a80ec8b40d251",
+     "bytes": 172
+    },
+    {
+     "name": "pfo2_pelvis4010.plt",
+     "sha256": "957fc21c90037a6ce4a26117942cc1b019ff88ec4ade062b7cfbdd33a43c3696",
+     "bytes": 2097176
+    },
+    {
+     "name": "pfo2_pelvis4010n.tga",
+     "sha256": "c5ef4d7aee423b68feb255a864ade85b3b25db6bf23dc7d4db8d7d5641abfffd",
+     "bytes": 786450
+    },
+    {
+     "name": "pfo2_shinl4010.mdl",
+     "sha256": "7a5c1a075b2168788d4f9326dc5a3c5460a3bf54ce8f475250ab0b2db9fa2d54",
+     "bytes": 89636
+    },
+    {
+     "name": "pfo2_shinl4010.mtr",
+     "sha256": "cf50484db74e341b65f1c665d245d68a634a979edfe92a47c06bcb57424fb62d",
+     "bytes": 172
+    },
+    {
+     "name": "pfo2_shinl4010.plt",
+     "sha256": "f88588042c2d5aa782d06e000bad2bfa3430eae9a3ffa60090bc49f58fea27bb",
+     "bytes": 524312
+    },
+    {
+     "name": "pfo2_shinl4010n.tga",
+     "sha256": "739b95113d6face2368fd511b589ee4c0809403c39a4bf18f7cc55a5e9764196",
+     "bytes": 786450
+    },
+    {
+     "name": "pfo2_shinr4010.mdl",
+     "sha256": "462117f88a624d14d7e3c73613510c92c4508b28a5dffa8ef6ff42837a40f270",
+     "bytes": 90404
+    },
+    {
+     "name": "pfo2_shinr4010.mtr",
+     "sha256": "e61e2d9ea890b6d7dd79d78e1bcee2ce4a5af2a9cb38856c92da666d41ff5857",
+     "bytes": 172
+    },
+    {
+     "name": "pfo2_shinr4010.plt",
+     "sha256": "afd53814929287becb4e1d70986d2a27da88a2e70538b17a2f313424df4dfe93",
+     "bytes": 524312
+    },
+    {
+     "name": "pfo2_shinr4010n.tga",
+     "sha256": "3e2d3e43cb992b794a08be6776c002c8e982f2b72f045ac93d304856cb65936a",
+     "bytes": 786450
+    }
+   ]
+  },
+  {
+   "model": "bartender",
+   "body": "pmd0",
+   "number": 4010,
+   "tier": {
+    "default": 1,
+    "ankle": 2,
+    "wrist": 0
+   },
+   "brief": null,
+   "bake": {
+    "sha256": "3e30d0aee24ffc66b0b482bb659d351b74438056cba68592ee39f14628b0e1a4",
+    "materials": [],
+    "triangles": {
+     "chest": 6202,
+     "bicepl": 2014,
+     "bicepr": 2018,
+     "pelvis": 5250,
+     "legl": 2750,
+     "shinl": 2250,
+     "footl": 3460,
+     "legr": 2750,
+     "shinr": 2250,
+     "footr": 3460,
+     "belt": 6556
+    }
+   },
+   "records": [
+    {
+     "name": "bartender-final/ledger.json",
+     "sha256": "322eee86785ac26c9df6d8b7ee7b0d282ebf03c2566acf5cea92f38613935903",
+     "bytes": 17236
+    }
+   ],
+   "resources": [
+    {
+     "name": "pmd0_belt4010.mdl",
+     "sha256": "a8ff63e24617a06b856fb5c77b406c4afe0b08e95acdff4e66d10409d8fc34ec",
+     "bytes": 1179585
+    },
+    {
+     "name": "pmd0_belt4010.mtr",
+     "sha256": "73f2509ce3e56b23a31c77185180d201c91d20e3293bdc1b0ee028d5a2065f7b",
+     "bytes": 170
+    },
+    {
+     "name": "pmd0_belt4010.plt",
+     "sha256": "50bb9519c1142e9204f7fc7517fee4b35162632429475bdd2fb828bdc4e78567",
+     "bytes": 2097176
+    },
+    {
+     "name": "pmd0_belt4010n.tga",
+     "sha256": "1621b394065528a59b6a21635235e13d59d6d1463753f5b6080e7eee9f0f8832",
+     "bytes": 786450
+    },
+    {
+     "name": "pmd0_bicepl4010.mdl",
+     "sha256": "4fb5e906692a3e5b844d0d31dc98b23332fe77d956d0830c781fd1c04bfe0cba",
+     "bytes": 130000
+    },
+    {
+     "name": "pmd0_bicepl4010.mtr",
+     "sha256": "954a61994e667757df599a4c41ef3254a28f301ca7e100cb4b60cab71008fffd",
+     "bytes": 174
+    },
+    {
+     "name": "pmd0_bicepl4010.plt",
+     "sha256": "ed22d75dcd9d53dde0ff04ef8599e9998fcedbec68b1b7edc7a0abd3e6f4016a",
+     "bytes": 2097176
+    },
+    {
+     "name": "pmd0_bicepl4010n.tga",
+     "sha256": "985ca896578580ec20d95ecc1bf52d557b764ca5840ad4ba1e358eec78e63d63",
+     "bytes": 786450
+    },
+    {
+     "name": "pmd0_bicepr4010.mdl",
+     "sha256": "28ce7e60fd024441666265e3620cc562a0ca5a743417cba8d4df9c382ae9fd54",
+     "bytes": 127656
+    },
+    {
+     "name": "pmd0_bicepr4010.mtr",
+     "sha256": "17cd9868832f87eee42b3ad4fa0510f6e622b4cae4c68a648b20fae0e9314a40",
+     "bytes": 174
+    },
+    {
+     "name": "pmd0_bicepr4010.plt",
+     "sha256": "16e10ca479b341ec3f2d9ce52dddfece24557332edb4c5c8480514490e7a85b7",
+     "bytes": 2097176
+    },
+    {
+     "name": "pmd0_bicepr4010n.tga",
+     "sha256": "239d95d8bf7c6f6655b611559ea5fb5cc28655f9bf06726727b2f01cc25dfba8",
+     "bytes": 786450
+    },
+    {
+     "name": "pmd0_chest4010.mdl",
+     "sha256": "639a2b5095d65ffe21cde8bd4755b2fe37fa2e799e34020e4b0d3a1bdc9841ca",
+     "bytes": 360952
+    },
+    {
+     "name": "pmd0_chest4010.mtr",
+     "sha256": "4643ac3af4b29fdf6dec299f127161c50230a78edd09682dba1b93d32f6a8c4f",
+     "bytes": 171
+    },
+    {
+     "name": "pmd0_chest4010.plt",
+     "sha256": "76292c00bbd2eff93fa82c82bb0618be488ebb07143f63db4f96146582ea13c4",
+     "bytes": 2097176
+    },
+    {
+     "name": "pmd0_chest4010n.tga",
+     "sha256": "078dd335bf69bae6ba199a321d6bdc9ff463c7b9bf8674bc52d778bde19117cb",
+     "bytes": 786450
+    },
+    {
+     "name": "pmd0_footl4010.mdl",
+     "sha256": "4210728897496030b4200e986e5d210b5904b507172e45d984f144f54ed6f9ba",
+     "bytes": 210036
+    },
+    {
+     "name": "pmd0_footl4010.mtr",
+     "sha256": "75a93e302fc6371b4c1468e6e530a948cb5408abf66a8cc6010751cd0bb61a19",
+     "bytes": 172
+    },
+    {
+     "name": "pmd0_footl4010.plt",
+     "sha256": "f216a73e838dcefb755c87c89a13f92a92322f4b7fbb0a2eba896aca4ab608fc",
+     "bytes": 524312
+    },
+    {
+     "name": "pmd0_footl4010n.tga",
+     "sha256": "656e59167306482305de18e799e32c510078d38d5f6d430993fc3d69dcb23d7c",
+     "bytes": 786450
+    },
+    {
+     "name": "pmd0_footr4010.mdl",
+     "sha256": "beadfe2daf8a5dbd5f29aa1e1da377ff0f38fb2b39d52fadcd11b2623027ae6c",
+     "bytes": 208628
+    },
+    {
+     "name": "pmd0_footr4010.mtr",
+     "sha256": "a6e0ea7b9f72648ed41bbb540cabb58bceb3bdeac80bf4d0eb18e6997a146850",
+     "bytes": 172
+    },
+    {
+     "name": "pmd0_footr4010.plt",
+     "sha256": "570844b392d03e77e4051b6be48e1d28e6995f1e09f41f330ed51480869c0e59",
+     "bytes": 524312
+    },
+    {
+     "name": "pmd0_footr4010n.tga",
+     "sha256": "39d99d9a295fe8943682441612279a8208172a02e0eb70254d492348af72fdaf",
+     "bytes": 786450
+    },
+    {
+     "name": "pmd0_legl4010.mdl",
+     "sha256": "536e0a5e856a5fb73c03fe853c95b38833b635f9cc9f666ea5134da3cfe58c47",
+     "bytes": 162288
+    },
+    {
+     "name": "pmd0_legl4010.mtr",
+     "sha256": "a96e7b6c8853b691d8ba5558cce03ca875550f421018803916b8a9f4d3be9f5b",
+     "bytes": 171
+    },
+    {
+     "name": "pmd0_legl4010.plt",
+     "sha256": "30e95e14c9e303335f44d0574d231294e992753eb8f03e1651bd767ac7531268",
+     "bytes": 524312
+    },
+    {
+     "name": "pmd0_legl4010n.tga",
+     "sha256": "08c6ee1b0ba5a0ba9b15f3e4535740cd4a7a80e22d2c41f29ed461e8648538b2",
+     "bytes": 786450
+    },
+    {
+     "name": "pmd0_legr4010.mdl",
+     "sha256": "5c8d60739653139f65259019c09379b2b33c0986cfdd09ec4a9d93d1b9e4b9a7",
+     "bytes": 157712
+    },
+    {
+     "name": "pmd0_legr4010.mtr",
+     "sha256": "f920137d21a1b0f8a67a11f899f62f32d50ed8c342859cd60a9e06d0c8dc0078",
+     "bytes": 171
+    },
+    {
+     "name": "pmd0_legr4010.plt",
+     "sha256": "5b5c7c9f19a79b87022fd04c3daa725ede681a3fadfb386bce119ad087350728",
+     "bytes": 524312
+    },
+    {
+     "name": "pmd0_legr4010n.tga",
+     "sha256": "780069cdc355189536dd43d35451353a8e732d37fc2aca7417aea11b46a1b827",
+     "bytes": 786450
+    },
+    {
+     "name": "pmd0_pelvis4010.mdl",
+     "sha256": "c7443aab49e79e8a2be37a5411b99ea560667e7a3b385029604e3f33ca0ba878",
+     "bytes": 322056
+    },
+    {
+     "name": "pmd0_pelvis4010.mtr",
+     "sha256": "ebca4386a502cd75f5a403cee10b4dc38aac13a99341f21ce5778ff160f733f3",
+     "bytes": 173
+    },
+    {
+     "name": "pmd0_pelvis4010.plt",
+     "sha256": "9462fb2a24367c6ea0fdb718bccf2fa66337f42d1b948401184e5ad6f82d7b3c",
+     "bytes": 524312
+    },
+    {
+     "name": "pmd0_pelvis4010n.tga",
+     "sha256": "2693399831ae20da741f99bf2658b3c76e3f58e8193a72a435a4c9587ccc346b",
+     "bytes": 786450
+    },
+    {
+     "name": "pmd0_shinl4010.mdl",
+     "sha256": "13a7eefd5fe85ac4f1281b31354351c170798d4674728e6de6383b91f948896e",
+     "bytes": 132088
+    },
+    {
+     "name": "pmd0_shinl4010.mtr",
+     "sha256": "3ec36017b151a51c0bfb8be10a9c9eed00b4df703e0d54ef807228d040549cf2",
+     "bytes": 172
+    },
+    {
+     "name": "pmd0_shinl4010.plt",
+     "sha256": "89dbeb23c4061c436baa8b8f9cf99aa0acbad2ed092b52f4d11da1ac692d71a3",
+     "bytes": 524312
+    },
+    {
+     "name": "pmd0_shinl4010n.tga",
+     "sha256": "368ac58cffde77d7af2057a7e50151eb63d495899be2eacd0f85ac6d73993d0b",
+     "bytes": 786450
+    },
+    {
+     "name": "pmd0_shinr4010.mdl",
+     "sha256": "5d47c2d45805e7fe082ee4618fc13ac299a53e0d2bdde05289f57815e8e0b3a3",
+     "bytes": 129752
+    },
+    {
+     "name": "pmd0_shinr4010.mtr",
+     "sha256": "5dc15188d8eac7e842d966c18b62bfc8ac2f25fb4d901e31d0b8326e6fc401ae",
+     "bytes": 172
+    },
+    {
+     "name": "pmd0_shinr4010.plt",
+     "sha256": "c9eb8924dbdaa570ec9fba7ee2d4baa675a91ad93d10de7c9df9f8f3641b65e1",
+     "bytes": 524312
+    },
+    {
+     "name": "pmd0_shinr4010n.tga",
+     "sha256": "700a8fb120f2945a3ea03db88508babba8934345791145c336ab4f447068d284",
+     "bytes": 786450
+    }
+   ]
+  },
+  {
+   "model": "bartender",
+   "body": "pmd2",
+   "number": 4010,
+   "tier": {
+    "default": 1,
+    "ankle": 2,
+    "wrist": 0
+   },
+   "brief": null,
+   "bake": {
+    "sha256": "26a453556cf02f1cd45f3294cd676b8014e9e13248764cc7c67e3db6b49215ae",
+    "materials": [],
+    "triangles": {
+     "chest": 6172,
+     "bicepl": 2014,
+     "bicepr": 2018,
+     "pelvis": 5250,
+     "legl": 2750,
+     "shinl": 2250,
+     "footl": 3460,
+     "legr": 2750,
+     "shinr": 2250,
+     "footr": 3460,
+     "belt": 6556
+    }
+   },
+   "records": [
+    {
+     "name": "bartender-final/ledger.json",
+     "sha256": "322eee86785ac26c9df6d8b7ee7b0d282ebf03c2566acf5cea92f38613935903",
+     "bytes": 17236
+    }
+   ],
+   "resources": [
+    {
+     "name": "pmd2_belt4010.mdl",
+     "sha256": "2051ade180e58bd25985ef331fdc16b7a056780fe40fd3bbeaa509d005292d9d",
+     "bytes": 1193568
+    },
+    {
+     "name": "pmd2_belt4010.mtr",
+     "sha256": "925197281c4b830242a20f06a394ecbccbe5a2d924371e4a33d54666ec223bf3",
+     "bytes": 170
+    },
+    {
+     "name": "pmd2_belt4010.plt",
+     "sha256": "be2d63a8b1df852b63959b56b59fafa41bf75d4d71ae958c35199f710961ef97",
+     "bytes": 2097176
+    },
+    {
+     "name": "pmd2_belt4010n.tga",
+     "sha256": "45afab56e0ddad6a4735c9ea7cdba20103516dc8fabb2061f3e545d66d5427d5",
+     "bytes": 786450
+    },
+    {
+     "name": "pmd2_bicepl4010.mdl",
+     "sha256": "371abbcc8c29165fa41a3a0b53f4b6d2dedb2e4197527e949e2640650c94c3c2",
+     "bytes": 128720
+    },
+    {
+     "name": "pmd2_bicepl4010.mtr",
+     "sha256": "9c2393ac524a493c4fe2ba51d4d82205e9bd7be1ae55c2a70246da146c801991",
+     "bytes": 172
+    },
+    {
+     "name": "pmd2_bicepl4010.plt",
+     "sha256": "eea16b1b784f05eec577296b2ba19281c493b54420e99ef86f302d78f6ad6699",
+     "bytes": 2097176
+    },
+    {
+     "name": "pmd2_bicepl4010n.tga",
+     "sha256": "e8d5a0f9899a44b535734161d441a78314fde4a65872f7ff76d959fde9cfd035",
+     "bytes": 786450
+    },
+    {
+     "name": "pmd2_bicepr4010.mdl",
+     "sha256": "6ad8e61cb1f5de171ec49516d095b062c1e5d4d918862d3890d0a401dcf4f34e",
+     "bytes": 129576
+    },
+    {
+     "name": "pmd2_bicepr4010.mtr",
+     "sha256": "fdd9dd24e654376bed1dff848fa0f6bc7d4820e088757f74d4cf938dc5f2ff5b",
+     "bytes": 172
+    },
+    {
+     "name": "pmd2_bicepr4010.plt",
+     "sha256": "dcff8cc91beeba4a7f54786b7c072150e50c78d6817a5409b9692380c8307258",
+     "bytes": 2097176
+    },
+    {
+     "name": "pmd2_bicepr4010n.tga",
+     "sha256": "7508247585931352242a0377fd49e4e84d0489c5c2fe7dbb3b9084e26f66e0f2",
+     "bytes": 786450
+    },
+    {
+     "name": "pmd2_chest4010.mdl",
+     "sha256": "18a019ece53e940f47689cfae692be47700617aa06bfd617c690f4b3c3f7f517",
+     "bytes": 362884
+    },
+    {
+     "name": "pmd2_chest4010.mtr",
+     "sha256": "a2cfb96c71fd133ebd7f4714b24789b70263bcf530482253191e85eb18fa3dab",
+     "bytes": 171
+    },
+    {
+     "name": "pmd2_chest4010.plt",
+     "sha256": "5b0594f6d656e22167481010dcfd2046da2682f7c04e9c57fa49a353d199a3c7",
+     "bytes": 2097176
+    },
+    {
+     "name": "pmd2_chest4010n.tga",
+     "sha256": "9628de71164b74e797f76c44f30ae05a2d1bd1db416416764e475f3d492048d5",
+     "bytes": 786450
+    },
+    {
+     "name": "pmd2_footl4010.mdl",
+     "sha256": "d493b34883d3fdf5ff4a4c7fd68fa4738e72a3cdd9fe3227ec0b108b690ec8b7",
+     "bytes": 211316
+    },
+    {
+     "name": "pmd2_footl4010.mtr",
+     "sha256": "92c2574214706c6d4256f86a3ced61ececc06334ee4c0fbeb6dab0664363758b",
+     "bytes": 172
+    },
+    {
+     "name": "pmd2_footl4010.plt",
+     "sha256": "7744f172e4122927561babfdd57cf8fbcf4bcf95be25755363d710daf459c799",
+     "bytes": 524312
+    },
+    {
+     "name": "pmd2_footl4010n.tga",
+     "sha256": "84f21528249cf8773f69b477f97ca864d7a16cf10ccef3d47fa7fca3228b519f",
+     "bytes": 786450
+    },
+    {
+     "name": "pmd2_footr4010.mdl",
+     "sha256": "804857f154df82911f92b10c66bfb0d97364e9cea1a870e308ec9c077f018589",
+     "bytes": 210388
+    },
+    {
+     "name": "pmd2_footr4010.mtr",
+     "sha256": "c9f261a3488c641e66d28779b11a90b0bf625d8bc0768f1c58690fdc9cea91df",
+     "bytes": 172
+    },
+    {
+     "name": "pmd2_footr4010.plt",
+     "sha256": "d05543feba53ee76cf722d1388a18fe48e76206e6a981f628dcb9786b74d02f0",
+     "bytes": 524312
+    },
+    {
+     "name": "pmd2_footr4010n.tga",
+     "sha256": "8a72cc4bb1956617ff4cf69992c4bd5189ac09831b139a6fa312c2fa7b8e36f2",
+     "bytes": 786450
+    },
+    {
+     "name": "pmd2_legl4010.mdl",
+     "sha256": "282124eb1596ba31e93cacb6c5a2d6677959fb3341a3cf0692ca7b45075e69d1",
+     "bytes": 161296
+    },
+    {
+     "name": "pmd2_legl4010.mtr",
+     "sha256": "f833a55ed059fd822aa0c1f0aa1d6d039e7fe804f1b77c1d6195c65689a61f35",
+     "bytes": 171
+    },
+    {
+     "name": "pmd2_legl4010.plt",
+     "sha256": "682df761c0f8aca920361a19ad9edb6270fa9ab65be719b86f6c7c4c95bbc955",
+     "bytes": 524312
+    },
+    {
+     "name": "pmd2_legl4010n.tga",
+     "sha256": "b8e0568b64733769f437da0e5a11f6fca3412ec0b2f36602dddad755742cc832",
+     "bytes": 786450
+    },
+    {
+     "name": "pmd2_legr4010.mdl",
+     "sha256": "bf0ebab6063b3af592011d8ccea6580344fd8959f8696716e4e8904554b9b2db",
+     "bytes": 160464
+    },
+    {
+     "name": "pmd2_legr4010.mtr",
+     "sha256": "1a72a840f289167b90041123e6d9b5df76f5a7ff9172b0c99a3e9e4b32d0ce10",
+     "bytes": 171
+    },
+    {
+     "name": "pmd2_legr4010.plt",
+     "sha256": "b127cc7213a0ff81d53410f18c44c7655c8d209100da5002b3d9551fa2d2b8e2",
+     "bytes": 524312
+    },
+    {
+     "name": "pmd2_legr4010n.tga",
+     "sha256": "807c08283d77aeee4702984fcea8987600efb4e33f503fd518e81e92f72f4dc5",
+     "bytes": 786450
+    },
+    {
+     "name": "pmd2_pelvis4010.mdl",
+     "sha256": "0785df231a451086b2811d9dafe7f81e96f08d1a801a06f0c9e778fb241b1a71",
+     "bytes": 326184
+    },
+    {
+     "name": "pmd2_pelvis4010.mtr",
+     "sha256": "4cb5f45a95b65832d3b7243275716b2aa66d4cd3f5eabac90e5c89d25303b47f",
+     "bytes": 172
+    },
+    {
+     "name": "pmd2_pelvis4010.plt",
+     "sha256": "f5d2cd125aaa77b3bc2f11ca666e0704537a4dda9cf12d21740fdefe63a0556b",
+     "bytes": 2097176
+    },
+    {
+     "name": "pmd2_pelvis4010n.tga",
+     "sha256": "b4adb779a2ee5869adc0ad956e0e70c8a791407e757e6601cd658e20f9eaa5c8",
+     "bytes": 786450
+    },
+    {
+     "name": "pmd2_shinl4010.mdl",
+     "sha256": "7b1b95402bae3f35c96307c1e33cba8c2f5481dd063dc6170c0e97759c9f53c2",
+     "bytes": 132760
+    },
+    {
+     "name": "pmd2_shinl4010.mtr",
+     "sha256": "3fd698085a27e12c84e923730cbbd816d69cf25e9fe48bcdc902531f877d5cbc",
+     "bytes": 172
+    },
+    {
+     "name": "pmd2_shinl4010.plt",
+     "sha256": "6e185eda9f983ee8ecb05438d3671e8373cd511d97c8b6e68a32c5232ec07041",
+     "bytes": 524312
+    },
+    {
+     "name": "pmd2_shinl4010n.tga",
+     "sha256": "2b25a191df2e767f78eff0b67ea10ef6c19578dd9ddd41f25e7927da60ec9aef",
+     "bytes": 786450
+    },
+    {
+     "name": "pmd2_shinr4010.mdl",
+     "sha256": "ea29714a6aa51d783280fe492ce030af46c8333f0d6d69be0006a6c610b09ffc",
+     "bytes": 128792
+    },
+    {
+     "name": "pmd2_shinr4010.mtr",
+     "sha256": "1a18745a05193c995002d676888039a7a0b25eb60001e7ffb6c6fc115035643a",
+     "bytes": 172
+    },
+    {
+     "name": "pmd2_shinr4010.plt",
+     "sha256": "9060243989e5ab5e09098154af06c8bb58fa3a1742abb97daff81b5178be5424",
+     "bytes": 524312
+    },
+    {
+     "name": "pmd2_shinr4010n.tga",
+     "sha256": "5cb48ca38e601d09c1468e93a62371be7967c348ce941867aba774f553a3dee2",
+     "bytes": 786450
+    }
+   ]
+  },
+  {
+   "model": "bartender",
+   "body": "pme0",
+   "number": 4010,
+   "tier": {
+    "default": 1,
+    "ankle": 2,
+    "wrist": 0
+   },
+   "brief": null,
+   "bake": {
+    "sha256": "c880897751027671ad9612b007cae7d97e9c4aae8e2dacd206fe5d6ca14c8a90",
+    "materials": [],
+    "triangles": {
+     "chest": 6263,
+     "bicepl": 2018,
+     "bicepr": 2022,
+     "pelvis": 5250,
+     "legl": 2750,
+     "shinl": 2250,
+     "footl": 3460,
+     "legr": 2750,
+     "shinr": 2250,
+     "footr": 3460,
+     "belt": 6556
+    }
+   },
+   "records": [
+    {
+     "name": "bartender-final/ledger.json",
+     "sha256": "322eee86785ac26c9df6d8b7ee7b0d282ebf03c2566acf5cea92f38613935903",
+     "bytes": 17236
+    }
+   ],
+   "resources": [
+    {
+     "name": "pme0_belt4010.mdl",
+     "sha256": "718e9925d9a96aa399c4b93c25631eef39271e8cad4552004e46719644bee1b8",
+     "bytes": 1183368
+    },
+    {
+     "name": "pme0_belt4010.mtr",
+     "sha256": "906e5fbf60c40f40132c7d00051a35b5fbd538cf2cca7184baa68a5a4217650b",
+     "bytes": 170
+    },
+    {
+     "name": "pme0_belt4010.plt",
+     "sha256": "2db585c309454519463973a9065347116ef6c22692a5650649b1344253ccf42c",
+     "bytes": 2097176
+    },
+    {
+     "name": "pme0_belt4010n.tga",
+     "sha256": "cf797b1c9c1220b1d0fbd5af04a4966570bd5552b014989a8512830d8d573aac",
+     "bytes": 786450
+    },
+    {
+     "name": "pme0_bicepl4010.mdl",
+     "sha256": "cfffcc5d2362cab882ecef58fc8dfd6a93cfa54c60cb3b3fbe9d9886cbdc24dc",
+     "bytes": 126344
+    },
+    {
+     "name": "pme0_bicepl4010.mtr",
+     "sha256": "b5fc10909de5c045d0b4b0b30646da06ff994f47a91bf546ecdd6d357f4256d4",
+     "bytes": 174
+    },
+    {
+     "name": "pme0_bicepl4010.plt",
+     "sha256": "1973928698104c84318ed21dcba6dfdbe0459329c138c220b1daaf69ba7eb5e3",
+     "bytes": 2097176
+    },
+    {
+     "name": "pme0_bicepl4010n.tga",
+     "sha256": "c7977757f71b17556ce0967e9691fc752e7fe5e1831d97ffe4dec5ae369055e0",
+     "bytes": 786450
+    },
+    {
+     "name": "pme0_bicepr4010.mdl",
+     "sha256": "d403f2bff1a57a0f33465aca15902fa5b546a4efae21f273d991b78fe5b23fb1",
+     "bytes": 129376
+    },
+    {
+     "name": "pme0_bicepr4010.mtr",
+     "sha256": "096dd07ccbffcec538a6eb8ae7ea5d828dd0517f5d4bcdd84f788f04c81c546d",
+     "bytes": 174
+    },
+    {
+     "name": "pme0_bicepr4010.plt",
+     "sha256": "ed57ce87a7dae5d72bddb5fccb41701fcdd7511e674ea4b3c2029ee77fe6096c",
+     "bytes": 2097176
+    },
+    {
+     "name": "pme0_bicepr4010n.tga",
+     "sha256": "1018b1fa8d4bf3aab37318fa779595be29b219ece1a050a67803bcccc4dc7c67",
+     "bytes": 786450
+    },
+    {
+     "name": "pme0_chest4010.mdl",
+     "sha256": "db4b81fe548849c45d40c7d43f75a8e272d05cf69f012fe2d51d6e72ef7071db",
+     "bytes": 369062
+    },
+    {
+     "name": "pme0_chest4010.mtr",
+     "sha256": "77a474d7f978a1788fe11e6deaf9eeea938561b774a7be31fb65aa521e63f040",
+     "bytes": 171
+    },
+    {
+     "name": "pme0_chest4010.plt",
+     "sha256": "c716fb272540c2c25110653c47365531ae405115921b9aa101635d04e91e47ea",
+     "bytes": 2097176
+    },
+    {
+     "name": "pme0_chest4010n.tga",
+     "sha256": "cfae002f0b00ad41e6e9bfba3728c1e14971e7c4a3ec7a1e4a9059d82aed7c43",
+     "bytes": 786450
+    },
+    {
+     "name": "pme0_footl4010.mdl",
+     "sha256": "bff73eb8dd6682a515d5dfbcce65b600e25bd63f241bf6275798a0c3a97d67ce",
+     "bytes": 209492
+    },
+    {
+     "name": "pme0_footl4010.mtr",
+     "sha256": "626369c40402f1c8aa3e1d78ccafb6f3c7bd12bffdf0e0a1ebdc0ae891600907",
+     "bytes": 172
+    },
+    {
+     "name": "pme0_footl4010.plt",
+     "sha256": "df2a943111b77e354d03d08c9ec2c1056cfd051513712c105f4413878f4c7010",
+     "bytes": 524312
+    },
+    {
+     "name": "pme0_footl4010n.tga",
+     "sha256": "694a87465e81fc47d112fd3d79c49cceab658973b4d854fb800d991144aadda3",
+     "bytes": 786450
+    },
+    {
+     "name": "pme0_footr4010.mdl",
+     "sha256": "a5420fa7f7b7c4e4fc99f7b0f48a6878dcd2ebe4326d4e0799e786d7650e6a1f",
+     "bytes": 212724
+    },
+    {
+     "name": "pme0_footr4010.mtr",
+     "sha256": "55b204dc3c40083d23ec7d32de704de76bcb9f72604ea9ef145b23bb579b92c3",
+     "bytes": 172
+    },
+    {
+     "name": "pme0_footr4010.plt",
+     "sha256": "50835f9f01f4273f348314460326899f51e630cf0a207fccc03370b85c873872",
+     "bytes": 524312
+    },
+    {
+     "name": "pme0_footr4010n.tga",
+     "sha256": "88547bc07c31f0bbf59ff00c1fb9e5bd7346a59f7186e3c00859c7ffb9260899",
+     "bytes": 786450
+    },
+    {
+     "name": "pme0_legl4010.mdl",
+     "sha256": "b929d0639cab677e38dff72b7d11ce09e94550af58d512519ff153c29cca2881",
+     "bytes": 160464
+    },
+    {
+     "name": "pme0_legl4010.mtr",
+     "sha256": "2feeb092a209c6de063fd38c8104ad6a0faf593590ebbc1fc0733a8502d6d9ed",
+     "bytes": 171
+    },
+    {
+     "name": "pme0_legl4010.plt",
+     "sha256": "636be7c4b0f8ab15d9622d8ca6d901b3302c2541d3ee9d06d9e3d6a4ecb0ebb0",
+     "bytes": 524312
+    },
+    {
+     "name": "pme0_legl4010n.tga",
+     "sha256": "e30c034f81e40d71c19dcf226fc4cc550cbe96a302ce000d91b256814ccfeebd",
+     "bytes": 786450
+    },
+    {
+     "name": "pme0_legr4010.mdl",
+     "sha256": "f55c3849cd756d712f086ff840a74fe41c04e9a90695a936a861332c58a93ea1",
+     "bytes": 158320
+    },
+    {
+     "name": "pme0_legr4010.mtr",
+     "sha256": "1fe903a6e58c64a2183f377ecec5c68137863c9183f2214c9623741432a55f32",
+     "bytes": 171
+    },
+    {
+     "name": "pme0_legr4010.plt",
+     "sha256": "e371c4d956b9b80699f0463a65185ababcc66931be6fd048121e9a57ab667e70",
+     "bytes": 524312
+    },
+    {
+     "name": "pme0_legr4010n.tga",
+     "sha256": "08f4a39114249404932daba97775fb78e21c84387b052fdfcd837ebcc04b8a76",
+     "bytes": 786450
+    },
+    {
+     "name": "pme0_pelvis4010.mdl",
+     "sha256": "2b02ea028711067fdcb90464ccd31121264dc252137b568a8ceeacae6fd8b1dd",
+     "bytes": 318216
+    },
+    {
+     "name": "pme0_pelvis4010.mtr",
+     "sha256": "43b952eee619404fa3f0d4dd9028cf5eda67582a882bfbd871d1a6e336789482",
+     "bytes": 172
+    },
+    {
+     "name": "pme0_pelvis4010.plt",
+     "sha256": "f6f3a1d10de864146765fe1d6b8e8ac2e8fdef9fe2ebe7fbf5c6007ffd383354",
+     "bytes": 2097176
+    },
+    {
+     "name": "pme0_pelvis4010n.tga",
+     "sha256": "cebe51bc383434de15cd3f5deae0fd6bad49350fa3a718b4808d8e6a65f1e615",
+     "bytes": 786450
+    },
+    {
+     "name": "pme0_shinl4010.mdl",
+     "sha256": "ae084a8a33a71b869e66ae9832cb788dc7413b65a78d449b74a976e38e6a005b",
+     "bytes": 128504
+    },
+    {
+     "name": "pme0_shinl4010.mtr",
+     "sha256": "e88706aecbf9105fb7ea3ff5634f7f693724f9423783ef4d2fbeed21fd4b9819",
+     "bytes": 172
+    },
+    {
+     "name": "pme0_shinl4010.plt",
+     "sha256": "949b6662c5d1302d19713ac543e795bfe1726d0545bececc7d1e797c36492706",
+     "bytes": 524312
+    },
+    {
+     "name": "pme0_shinl4010n.tga",
+     "sha256": "ed8ca03e088c05828655875b8e469eb845ef1dc82b2ee2f346a200a438a95076",
+     "bytes": 786450
+    },
+    {
+     "name": "pme0_shinr4010.mdl",
+     "sha256": "81f0326add230417fa87c6aa46624be888a21ee2bf477b107fa9c46ca7444821",
+     "bytes": 128856
+    },
+    {
+     "name": "pme0_shinr4010.mtr",
+     "sha256": "c325858e39bf3c0728f14aae39516afcf9221df7bb6394fa58f4fb963d1ba8af",
+     "bytes": 172
+    },
+    {
+     "name": "pme0_shinr4010.plt",
+     "sha256": "a0665d473121f483c6e60f5b6479637c4fcb8d35bdf3ddb7900de7125dfd61ec",
+     "bytes": 524312
+    },
+    {
+     "name": "pme0_shinr4010n.tga",
+     "sha256": "b0c545827aaccc7273e94c663149df604edb6e3a1c33e27fa5f49a9bace74655",
+     "bytes": 786450
+    }
+   ]
+  },
+  {
+   "model": "bartender",
+   "body": "pme2",
+   "number": 4010,
+   "tier": {
+    "default": 1,
+    "ankle": 2,
+    "wrist": 0
+   },
+   "brief": null,
+   "bake": {
+    "sha256": "43ad010ba07a4d5a93497b574effb084db4a220bbf2eaef8604430dee0866c5a",
+    "materials": [],
+    "triangles": {
+     "chest": 6192,
+     "bicepl": 2018,
+     "bicepr": 2022,
+     "pelvis": 5250,
+     "legl": 2750,
+     "shinl": 2250,
+     "footl": 3460,
+     "legr": 2750,
+     "shinr": 2250,
+     "footr": 3460,
+     "belt": 6556
+    }
+   },
+   "records": [
+    {
+     "name": "bartender-final/ledger.json",
+     "sha256": "322eee86785ac26c9df6d8b7ee7b0d282ebf03c2566acf5cea92f38613935903",
+     "bytes": 17236
+    }
+   ],
+   "resources": [
+    {
+     "name": "pme2_belt4010.mdl",
+     "sha256": "9a0e6d2847509981e6f322af2575828b0c4f3f44b17cd5e49f1042b93e699cfa",
+     "bytes": 1183177
+    },
+    {
+     "name": "pme2_belt4010.mtr",
+     "sha256": "388f0e5ab1b4dc6b3e8d1dba2331df8f45e81ccd84e52aa2d9bc6f13157f4298",
+     "bytes": 170
+    },
+    {
+     "name": "pme2_belt4010.plt",
+     "sha256": "143a87ea783987386316d06204448c0902b50a081f122d2bf0c2bbea74b10f0b",
+     "bytes": 2097176
+    },
+    {
+     "name": "pme2_belt4010n.tga",
+     "sha256": "a111ba13969b671d6a56a975271aa89772aeadb567367d57fc500c381330147a",
+     "bytes": 786450
+    },
+    {
+     "name": "pme2_bicepl4010.mdl",
+     "sha256": "bad1b3b324ae3e351662244fcc645c2693cde2e8231e689e570db48a5b3dbfcd",
+     "bytes": 127496
+    },
+    {
+     "name": "pme2_bicepl4010.mtr",
+     "sha256": "88cb2aa39d1b6557d85fa1ea15e0e6765889403bb70081e7d67c3b0e0d2f64f6",
+     "bytes": 172
+    },
+    {
+     "name": "pme2_bicepl4010.plt",
+     "sha256": "1390d4e20d28d9310b135aa32cae7d53ed747e73ca3f4b5b180e43e90199de8d",
+     "bytes": 2097176
+    },
+    {
+     "name": "pme2_bicepl4010n.tga",
+     "sha256": "9cb72fc0fc38debc3fdd5b3ae58ec174b434ca116327799236f972b3c4ea8930",
+     "bytes": 786450
+    },
+    {
+     "name": "pme2_bicepr4010.mdl",
+     "sha256": "b477bb265fd54f1c5d4eeb9fbf8988c1974615cfd475b49fbf8aa9948c83a806",
+     "bytes": 127840
+    },
+    {
+     "name": "pme2_bicepr4010.mtr",
+     "sha256": "c1f4ae77b077821cff1fb65fcf46c5ce6a4c22ef66593e2ab972d4d8e360fd44",
+     "bytes": 172
+    },
+    {
+     "name": "pme2_bicepr4010.plt",
+     "sha256": "a9d92c9dad123bddd1cbb4879e50bd679a372c080d6948c94d59e629be35b64d",
+     "bytes": 2097176
+    },
+    {
+     "name": "pme2_bicepr4010n.tga",
+     "sha256": "ce57e6237ae423e4dbb8d2761af0f3f831a50c55f0f81cc39f9dfa5441c24931",
+     "bytes": 786450
+    },
+    {
+     "name": "pme2_chest4010.mdl",
+     "sha256": "32eb721dd3f07a05c0b7123c01c92c2dc03d0c2f7197d97f4ad083a35786faee",
+     "bytes": 370140
+    },
+    {
+     "name": "pme2_chest4010.mtr",
+     "sha256": "59ecddc1b8b6ed5ce057d58ab8e4e8b5211219112c6acf1e9da94a9075ffe00e",
+     "bytes": 171
+    },
+    {
+     "name": "pme2_chest4010.plt",
+     "sha256": "fc783870cfc1c49f9e2d44072d9d2ea3837f646be020814073a4f9714eddf695",
+     "bytes": 2097176
+    },
+    {
+     "name": "pme2_chest4010n.tga",
+     "sha256": "2088f60d5d12204a081208d05c0571b5caae72fbe9ca8e3059278e0bc972b478",
+     "bytes": 786450
+    },
+    {
+     "name": "pme2_footl4010.mdl",
+     "sha256": "7a92321e919a8c0f0409308997615c9f46315c44341b8c4283789e8544c065d6",
+     "bytes": 209492
+    },
+    {
+     "name": "pme2_footl4010.mtr",
+     "sha256": "d6fc32b0a937c86acfaa6d1804d6f24d37f1aca8bed77d7064bacb2f2d27e567",
+     "bytes": 172
+    },
+    {
+     "name": "pme2_footl4010.plt",
+     "sha256": "bef4a512dd5d03ae1a3923dadb42a8de91d732ba86c392a2e68dc886dde672f7",
+     "bytes": 524312
+    },
+    {
+     "name": "pme2_footl4010n.tga",
+     "sha256": "5962805f9584f55455a9c33f904da3bf2e900c43042d0131ad01fc41f3c91ce9",
+     "bytes": 786450
+    },
+    {
+     "name": "pme2_footr4010.mdl",
+     "sha256": "c4f78ca31d738f369621aed872cd8c3db5fe20c983fe8fde300ea76d862f60a2",
+     "bytes": 209108
+    },
+    {
+     "name": "pme2_footr4010.mtr",
+     "sha256": "fbb7bf62c537746dce26446819ae2bc4b9fed8ac5bba38f87dac970a01359e40",
+     "bytes": 172
+    },
+    {
+     "name": "pme2_footr4010.plt",
+     "sha256": "9d92113b98feecd4142c9bba7bb8aa78319a50541d4973bdfe8f32f7bd028a05",
+     "bytes": 524312
+    },
+    {
+     "name": "pme2_footr4010n.tga",
+     "sha256": "4496d27f95cb603d1a2bb81ada338f0b5fcf41fa432405d67fcf3f1306ff09ed",
+     "bytes": 786450
+    },
+    {
+     "name": "pme2_legl4010.mdl",
+     "sha256": "dea179ce121de807621e0b346af55f9be14af8b2ddbadaa53e3fca773203da62",
+     "bytes": 158288
+    },
+    {
+     "name": "pme2_legl4010.mtr",
+     "sha256": "0d1b8a715b8de88b3658c535016e231bcdd7b925287e4104af5e93e3c910061c",
+     "bytes": 171
+    },
+    {
+     "name": "pme2_legl4010.plt",
+     "sha256": "55723258dbf5ea57a3965ca88b6df4d6fcb7c6f26afabadcd9343d8db13283f5",
+     "bytes": 524312
+    },
+    {
+     "name": "pme2_legl4010n.tga",
+     "sha256": "647d0043bb18c2b31f6404a45e2d513eb5587c9f54834a705f97a4f161b193b2",
+     "bytes": 786450
+    },
+    {
+     "name": "pme2_legr4010.mdl",
+     "sha256": "c53f42834c3a4a60e60fa7e1693ef108e462c151b9bab4043e6cafdd1ca511da",
+     "bytes": 156912
+    },
+    {
+     "name": "pme2_legr4010.mtr",
+     "sha256": "9a2029057a070a5310e6f6c4923bb24ed30afed83f29d401958ae28a852a7788",
+     "bytes": 171
+    },
+    {
+     "name": "pme2_legr4010.plt",
+     "sha256": "0d31d8083eb93ffc81a017705c1845dda48ae0b21edd39a2e2f5e39f733597d6",
+     "bytes": 524312
+    },
+    {
+     "name": "pme2_legr4010n.tga",
+     "sha256": "7677b03433db85793946b58d129b3dcd28c25fa8b49b0cef6dd38d1b3dccc477",
+     "bytes": 786450
+    },
+    {
+     "name": "pme2_pelvis4010.mdl",
+     "sha256": "d6ded9868872022d795bced439d43012993925a2879a14d404968c7dad8a819e",
+     "bytes": 316232
+    },
+    {
+     "name": "pme2_pelvis4010.mtr",
+     "sha256": "8ce1ca63680704fe75302b9bbc809c02b4567c165bd937a5990987f4f9b2c6d8",
+     "bytes": 172
+    },
+    {
+     "name": "pme2_pelvis4010.plt",
+     "sha256": "551daea61554ef429e6e2072e640c448fbfcd195bb27314f5e0a507d7c543c94",
+     "bytes": 2097176
+    },
+    {
+     "name": "pme2_pelvis4010n.tga",
+     "sha256": "2a2eb2c6dcd569a8a26368a7ed74e690798d9ba08a2cee196d228bbfb604287b",
+     "bytes": 786450
+    },
+    {
+     "name": "pme2_shinl4010.mdl",
+     "sha256": "b39e4b49e205979a679958c98d653ca6758e5a0bedc7438513294c23b0d75cf1",
+     "bytes": 129432
+    },
+    {
+     "name": "pme2_shinl4010.mtr",
+     "sha256": "5fd1f0fa149783bd7003a1070d9089189a54d66e3b94fcd98bb649f4b8bdd95f",
+     "bytes": 172
+    },
+    {
+     "name": "pme2_shinl4010.plt",
+     "sha256": "bc61df2664b1ee45f458ed8a39582a4133be2ffa91b126ea7010796237addfc0",
+     "bytes": 524312
+    },
+    {
+     "name": "pme2_shinl4010n.tga",
+     "sha256": "33e59a636865483b18571646f9b0c758025514d75461a6893d6001185c698db1",
+     "bytes": 786450
+    },
+    {
+     "name": "pme2_shinr4010.mdl",
+     "sha256": "6a5c7de1d700b6731308815f1971a8f1d317a2d81d621e8cc76aaa86b1d6a850",
+     "bytes": 129592
+    },
+    {
+     "name": "pme2_shinr4010.mtr",
+     "sha256": "0fe8bac168aae7c4bc7533ff59a42b9ebdb25f56e4b52f5f0add169a50224de8",
+     "bytes": 172
+    },
+    {
+     "name": "pme2_shinr4010.plt",
+     "sha256": "c4e4a9cd559f928df4144e4e3d0e2248f94b21272527406406ed8d7f65167ab3",
+     "bytes": 524312
+    },
+    {
+     "name": "pme2_shinr4010n.tga",
+     "sha256": "4d0b5978e3aa5cd744c9250c22316a42400434981328effd53c2b7b2331496de",
+     "bytes": 786450
+    }
+   ]
+  },
+  {
+   "model": "bartender",
+   "body": "pmg0",
+   "number": 4010,
+   "tier": {
+    "default": 1,
+    "ankle": 2,
+    "wrist": 0
+   },
+   "brief": null,
+   "bake": {
+    "sha256": "5750e4c0dcf9cbaabbd75376e6501a3d2e2558b7053286c3e348760ddad21ffe",
+    "materials": [],
+    "triangles": {
+     "chest": 6157,
+     "bicepl": 2018,
+     "bicepr": 2022,
+     "pelvis": 5250,
+     "legl": 2750,
+     "shinl": 2250,
+     "footl": 3460,
+     "legr": 2750,
+     "shinr": 2250,
+     "footr": 3460,
+     "belt": 6556
+    }
+   },
+   "records": [
+    {
+     "name": "bartender-final/ledger.json",
+     "sha256": "322eee86785ac26c9df6d8b7ee7b0d282ebf03c2566acf5cea92f38613935903",
+     "bytes": 17236
+    }
+   ],
+   "resources": [
+    {
+     "name": "pmg0_belt4010.mdl",
+     "sha256": "35a3a2c8df674691e47d22887615db283897ad54b3ac675e116c73e9803228a2",
+     "bytes": 1190544
+    },
+    {
+     "name": "pmg0_belt4010.mtr",
+     "sha256": "bfccf2a80fca9e3c127dc2f15b5580657953f30acd17df56f32d9b3e9f6748b2",
+     "bytes": 170
+    },
+    {
+     "name": "pmg0_belt4010.plt",
+     "sha256": "6c59819ccdc68c74316440cfa9d7c7bf8d93d116546f62e22256ab4abd2cbd2e",
+     "bytes": 2097176
+    },
+    {
+     "name": "pmg0_belt4010n.tga",
+     "sha256": "897e99125a82df324505b5aae88e36dfc07ad5427341973c58000a7616dec611",
+     "bytes": 786450
+    },
+    {
+     "name": "pmg0_bicepl4010.mdl",
+     "sha256": "b5f756aeceb46108b57559115e6772ceb7a3ba0cb2f5ddaa04e1ea015629fa7e",
+     "bytes": 123272
+    },
+    {
+     "name": "pmg0_bicepl4010.mtr",
+     "sha256": "b0e7c0ab32c99134777030c200ae09ea8e2c23ec518428b53e97ac258bc97ac7",
+     "bytes": 174
+    },
+    {
+     "name": "pmg0_bicepl4010.plt",
+     "sha256": "47f327e054de3a852da9f50674033d907139209e2fae9397e538f32d71bb2816",
+     "bytes": 2097176
+    },
+    {
+     "name": "pmg0_bicepl4010n.tga",
+     "sha256": "2f4224ce691619686b38d3fe080cadf0eabf909d36bf21a717fb6d3b646198fb",
+     "bytes": 786450
+    },
+    {
+     "name": "pmg0_bicepr4010.mdl",
+     "sha256": "7cb1f0e8b420156acf11899b57f0e820b2a0bb2b37cce27596ff89f7ae987ede",
+     "bytes": 126656
+    },
+    {
+     "name": "pmg0_bicepr4010.mtr",
+     "sha256": "c49e19dda04e4b6992c36e64af15a87a235c7e62081e8327aee2a17eb0023367",
+     "bytes": 174
+    },
+    {
+     "name": "pmg0_bicepr4010.plt",
+     "sha256": "a53d83058343f14152d30495b373fd9e9bee1d7868f0030e53d414593869a506",
+     "bytes": 2097176
+    },
+    {
+     "name": "pmg0_bicepr4010n.tga",
+     "sha256": "64759d87b6a974cffeb5cba7056a9196e16bf98cb4bcf99b5c9efeebdc0a09d6",
+     "bytes": 786450
+    },
+    {
+     "name": "pmg0_chest4010.mdl",
+     "sha256": "a5f59e652b5e3ed7aa48d0e119e175738a8fe711d4be3ca4bba5708a01e43a03",
+     "bytes": 362634
+    },
+    {
+     "name": "pmg0_chest4010.mtr",
+     "sha256": "878814e225ad0e43a064a74d79eb4e60c64e0c2f6b70d20f8a086dee652f73ee",
+     "bytes": 171
+    },
+    {
+     "name": "pmg0_chest4010.plt",
+     "sha256": "947348fb15882f14972c84931273f53f1093fd2919c6ea93ce0245520d57bbfc",
+     "bytes": 2097176
+    },
+    {
+     "name": "pmg0_chest4010n.tga",
+     "sha256": "111e49c2456135b401e9875d4c8b3b07d4809cc5d1bb0e4a229a42dd1161ddb8",
+     "bytes": 786450
+    },
+    {
+     "name": "pmg0_footl4010.mdl",
+     "sha256": "dfbdf477baca3856a19959e72c73bd9467ca6dcd8bbc44c80abeb8d80d6975b4",
+     "bytes": 208980
+    },
+    {
+     "name": "pmg0_footl4010.mtr",
+     "sha256": "7eae69d07480780db45e699e675a9e3ea5e5e68e3197b2f2c83c96624becf348",
+     "bytes": 172
+    },
+    {
+     "name": "pmg0_footl4010.plt",
+     "sha256": "c42e8a790e5a1a671c3d4c0f76a3e1816dfc228e1a3ede0c4d45af6bc53a4473",
+     "bytes": 524312
+    },
+    {
+     "name": "pmg0_footl4010n.tga",
+     "sha256": "8072f85fa0a5b0d40fc8c06e52b5c3319ac678e2ae2296fc060d524b33328e0a",
+     "bytes": 786450
+    },
+    {
+     "name": "pmg0_footr4010.mdl",
+     "sha256": "a9c905b22a75ea3772b76adf0d7c0e9598d4f6e7fe0a68d3b05a593750ffb0e3",
+     "bytes": 210548
+    },
+    {
+     "name": "pmg0_footr4010.mtr",
+     "sha256": "bf0ea9edf9a9d6b7dfeae7d5e50fff7cc575970f00c9b75bdda2b43464b404a5",
+     "bytes": 172
+    },
+    {
+     "name": "pmg0_footr4010.plt",
+     "sha256": "86c8320fc3bba1494c30fcac0eac69807747e8d534e38450f08a806e2658d4c3",
+     "bytes": 524312
+    },
+    {
+     "name": "pmg0_footr4010n.tga",
+     "sha256": "0c2819888e7b7256e88d43bd7521b2c531c4228f7755cb3b472f559aea6b97b9",
+     "bytes": 786450
+    },
+    {
+     "name": "pmg0_legl4010.mdl",
+     "sha256": "b8c222b8ef5f3b492d4e9bfadf2125b0c98000b5793b4da4417abf4b4f960f72",
+     "bytes": 160176
+    },
+    {
+     "name": "pmg0_legl4010.mtr",
+     "sha256": "10ac293653de842df1a1eb74e9bc994d86b46f5d28ed4d1f538467aeef7a9ee8",
+     "bytes": 170
+    },
+    {
+     "name": "pmg0_legl4010.plt",
+     "sha256": "799f89a30e1e94804246767df950149850161c3560e769640ad4dc297bb1fea4",
+     "bytes": 2097176
+    },
+    {
+     "name": "pmg0_legl4010n.tga",
+     "sha256": "4818cda4c8f6a0e114b30792526c402c3d9b2bd639c9d4787568738912552d0d",
+     "bytes": 786450
+    },
+    {
+     "name": "pmg0_legr4010.mdl",
+     "sha256": "edd075e7ab360a6c4d07b2ad82c910a970bbfb1cfa1805a7a67b4d6df502b9d6",
+     "bytes": 156304
+    },
+    {
+     "name": "pmg0_legr4010.mtr",
+     "sha256": "ab83a179d73eff076187df6ac1a3a3f23344280e402244ac6cc758e5509c8d03",
+     "bytes": 170
+    },
+    {
+     "name": "pmg0_legr4010.plt",
+     "sha256": "e9d7193dac2eb96854c61c0130afadfb624147bf4f40544e261d9717e669d496",
+     "bytes": 2097176
+    },
+    {
+     "name": "pmg0_legr4010n.tga",
+     "sha256": "aa1b4cea9c8fea1c819fc7aa009ebfce1d46f8a3edbfd67e05c687424f5e043b",
+     "bytes": 786450
+    },
+    {
+     "name": "pmg0_pelvis4010.mdl",
+     "sha256": "80c2904f6aeb3d5e5bc2a2bac923642fdee4ee42eaaecf7a523ed17b5b1fe859",
+     "bytes": 324520
+    },
+    {
+     "name": "pmg0_pelvis4010.mtr",
+     "sha256": "6af724605fe72cf461e79de50f927089674b086966f4ef61715187f67d76149a",
+     "bytes": 172
+    },
+    {
+     "name": "pmg0_pelvis4010.plt",
+     "sha256": "706b7ddc5afc5275d4f2f1f16eedff39324d419ce63faa4c5a4314ce08ea50ae",
+     "bytes": 2097176
+    },
+    {
+     "name": "pmg0_pelvis4010n.tga",
+     "sha256": "9787888193fae537dbb05a3fcefd397ad9e1b935c5d3b167ecd93300caa3d666",
+     "bytes": 786450
+    },
+    {
+     "name": "pmg0_shinl4010.mdl",
+     "sha256": "9b3d0da5f4163333ebd7c409c9ba68bedc3037ebff1a37329e236f265de8a431",
+     "bytes": 129688
+    },
+    {
+     "name": "pmg0_shinl4010.mtr",
+     "sha256": "e95e2ce29b693baea00701dca60d4a39d4fd6f3b6b240eebec07cc2ad8f640fd",
+     "bytes": 171
+    },
+    {
+     "name": "pmg0_shinl4010.plt",
+     "sha256": "e3dfeda1ccf7a8286c19fc80c3228a53516e392f5894d5707b703a3869bc530b",
+     "bytes": 2097176
+    },
+    {
+     "name": "pmg0_shinl4010n.tga",
+     "sha256": "ba2f1e9ffc4adbaaac8a87f6055c6afbc8269022076ab31de10c65b15ff98e91",
+     "bytes": 786450
+    },
+    {
+     "name": "pmg0_shinr4010.mdl",
+     "sha256": "1cd3b1d0190f55ec8b5f5b9fd6a93987041002dd5b843d30d330e95f64a263ae",
+     "bytes": 128696
+    },
+    {
+     "name": "pmg0_shinr4010.mtr",
+     "sha256": "d6fe943a659fcc23d0efdf0f6e160ef3a205e7742c0d1050d661dbcffd7ce32b",
+     "bytes": 171
+    },
+    {
+     "name": "pmg0_shinr4010.plt",
+     "sha256": "d087ed24142a58107274d9fa275374f0f0738ede174eb23622df2f79ebd17f58",
+     "bytes": 2097176
+    },
+    {
+     "name": "pmg0_shinr4010n.tga",
+     "sha256": "eae2c5ef036d2323596ff9f42586dfcf3e0a51b05f271b414b146a30dd85468e",
+     "bytes": 786450
+    }
+   ]
+  },
+  {
+   "model": "bartender",
+   "body": "pmg2",
+   "number": 4010,
+   "tier": {
+    "default": 1,
+    "ankle": 2,
+    "wrist": 0
+   },
+   "brief": null,
+   "bake": {
+    "sha256": "8d4e74789e4da98cba404a391e24d92ed6f19554da2bdb7f5789421ea6597f0b",
+    "materials": [],
+    "triangles": {
+     "chest": 6215,
+     "bicepl": 2014,
+     "bicepr": 2018,
+     "pelvis": 5250,
+     "legl": 2750,
+     "shinl": 2250,
+     "footl": 3460,
+     "legr": 2750,
+     "shinr": 2250,
+     "footr": 3460,
+     "belt": 6556
+    }
+   },
+   "records": [
+    {
+     "name": "bartender-final/ledger.json",
+     "sha256": "322eee86785ac26c9df6d8b7ee7b0d282ebf03c2566acf5cea92f38613935903",
+     "bytes": 17236
+    }
+   ],
+   "resources": [
+    {
+     "name": "pmg2_belt4010.mdl",
+     "sha256": "90029aa5dfdf781f604a3f2efebb4121777ebe511765a7b7d321572baa534956",
+     "bytes": 1184333
+    },
+    {
+     "name": "pmg2_belt4010.mtr",
+     "sha256": "606175435e1444a49d13b5246d1d8f328427641bdf2420fe6c8ecdb069933178",
+     "bytes": 170
+    },
+    {
+     "name": "pmg2_belt4010.plt",
+     "sha256": "d63d002c55c5e62a3d29c7240a85652722186270903042d5ab65466432fe1c5b",
+     "bytes": 2097176
+    },
+    {
+     "name": "pmg2_belt4010n.tga",
+     "sha256": "cbde8574b938eaa3e535ec2b48fb414414c95c628f0439a2e3c7be6e3b3fb455",
+     "bytes": 786450
+    },
+    {
+     "name": "pmg2_bicepl4010.mdl",
+     "sha256": "f0a646b1698f2690da0c0712d4d90d212ca272f1ac92ce409824e9ddf5fdae19",
+     "bytes": 127440
+    },
+    {
+     "name": "pmg2_bicepl4010.mtr",
+     "sha256": "6d9c02376b2760eaecaf055ed8e96062ab512b8d1ed543fab071f104cf98c65b",
+     "bytes": 172
+    },
+    {
+     "name": "pmg2_bicepl4010.plt",
+     "sha256": "2c6896e741e6bd361caa11512d67643f263bc2952b57672f230feddad936987d",
+     "bytes": 2097176
+    },
+    {
+     "name": "pmg2_bicepl4010n.tga",
+     "sha256": "0c48f490d2a99999cbae465ba2ccf38a908e5d2b3539a8a156e7b36cfff2e3de",
+     "bytes": 786450
+    },
+    {
+     "name": "pmg2_bicepr4010.mdl",
+     "sha256": "99b6950f614c2b29ef09c631b49e89c336d9409c16179ee49ff6ef17abc9bbb3",
+     "bytes": 125096
+    },
+    {
+     "name": "pmg2_bicepr4010.mtr",
+     "sha256": "61f9b222ed48a093daeae89f4356ec8fb3dee91ba531cd12365f5c2890453fd7",
+     "bytes": 172
+    },
+    {
+     "name": "pmg2_bicepr4010.plt",
+     "sha256": "134ffa9262b8b37e06d6aec2e43e435bc6c3d684160eeb15cfb317ff4577d016",
+     "bytes": 2097176
+    },
+    {
+     "name": "pmg2_bicepr4010n.tga",
+     "sha256": "2e6ada769c0f81cf205fe4ccb7e342236413fee898dfeb0f342dbefff5bff082",
+     "bytes": 786450
+    },
+    {
+     "name": "pmg2_chest4010.mdl",
+     "sha256": "d2dc6882fbfc24ef4e4e0c1d5ab30ea34b28e8fa3eea56f6945766ebf59661c7",
+     "bytes": 368326
+    },
+    {
+     "name": "pmg2_chest4010.mtr",
+     "sha256": "38588622a5f1aa77ee51462ab53fc964415d91605f34b860c7d8b0b743b23338",
+     "bytes": 171
+    },
+    {
+     "name": "pmg2_chest4010.plt",
+     "sha256": "5cc4786f58f23e4291d816a7d9a92108a07a00f38a651043ae1177362b8056b6",
+     "bytes": 2097176
+    },
+    {
+     "name": "pmg2_chest4010n.tga",
+     "sha256": "a413be8dbcbfa1394d395ad3710f571caa62bed6ff0fbe6548e25c8a401fc642",
+     "bytes": 786450
+    },
+    {
+     "name": "pmg2_footl4010.mdl",
+     "sha256": "27e35f69576f4ace3563389862d016359dc7db39f46d0a64ee96b759c47e000d",
+     "bytes": 208788
+    },
+    {
+     "name": "pmg2_footl4010.mtr",
+     "sha256": "44640e24a129bfd93c978cbe0e2257c521e09acfc8315425ca48510fd514c775",
+     "bytes": 172
+    },
+    {
+     "name": "pmg2_footl4010.plt",
+     "sha256": "0f6cad30d779aa491693af10b34bdbf3c2d5cb64588f00082916a5daaba9abc4",
+     "bytes": 524312
+    },
+    {
+     "name": "pmg2_footl4010n.tga",
+     "sha256": "62958b40aa0e362372696ae054ca3057c8a7703abe2ffbd7ecfedf4adf125537",
+     "bytes": 786450
+    },
+    {
+     "name": "pmg2_footr4010.mdl",
+     "sha256": "062292fef9e34e1d6a415c985649e439c5829ff43087c05f7af980acfdd0c284",
+     "bytes": 210068
+    },
+    {
+     "name": "pmg2_footr4010.mtr",
+     "sha256": "ff2067fe2eae1a5191545cd339c142a2a495c1fb3a079e14fc0af120577e9ae8",
+     "bytes": 172
+    },
+    {
+     "name": "pmg2_footr4010.plt",
+     "sha256": "a0b2f5026094921719c31ce47ead4e8f84e382c86273eb8c121581695826e891",
+     "bytes": 524312
+    },
+    {
+     "name": "pmg2_footr4010n.tga",
+     "sha256": "fc6f088181764ead32bb4cd5f6431c4e4ee2b7b75d5a22782f2afd8cdb81b170",
+     "bytes": 786450
+    },
+    {
+     "name": "pmg2_legl4010.mdl",
+     "sha256": "d7f3fa5ac7a416e35adefc33a6cf4d013956eca3783d22a647d0d95d0d4b2c04",
+     "bytes": 157392
+    },
+    {
+     "name": "pmg2_legl4010.mtr",
+     "sha256": "1f8f3455a15e7135657d0a97de3a0c65f2837a1e4d5989a3efccf40a2c34aacf",
+     "bytes": 170
+    },
+    {
+     "name": "pmg2_legl4010.plt",
+     "sha256": "3532e70cadcb6db397807335ba70ae93a917c02352006334ac8d205bf7a66047",
+     "bytes": 2097176
+    },
+    {
+     "name": "pmg2_legl4010n.tga",
+     "sha256": "13e122fcbc6431bc5549b36e2ad1a65863c265a83ece2927c709af8cefa53940",
+     "bytes": 786450
+    },
+    {
+     "name": "pmg2_legr4010.mdl",
+     "sha256": "fbe350284dcbae0e49365a2b190bad6bd794dd4fa1f34987211578cef8c592d5",
+     "bytes": 156944
+    },
+    {
+     "name": "pmg2_legr4010.mtr",
+     "sha256": "253b53509ccb95606f84b7b608007199baf027d0dad1fa5d5e3c255b0d49c719",
+     "bytes": 170
+    },
+    {
+     "name": "pmg2_legr4010.plt",
+     "sha256": "2fa8c17e7d1d2de5f15baed134a0ee0d4b90466c39ca2d4d73914c83a1b67564",
+     "bytes": 2097176
+    },
+    {
+     "name": "pmg2_legr4010n.tga",
+     "sha256": "3bdf61f3c447bebc55967d3afb5aaa6406e0ea356f426ab4d29c5fee6739a9b7",
+     "bytes": 786450
+    },
+    {
+     "name": "pmg2_pelvis4010.mdl",
+     "sha256": "5b8072f1f167aa4cd79ed53bbabf04b1036fbe0ecc2ddcba0d972b27a8bda202",
+     "bytes": 323912
+    },
+    {
+     "name": "pmg2_pelvis4010.mtr",
+     "sha256": "bbdcd4d128b6c9c765f691912acd8acb89bc988969f9471f8db6ef83eb614cfe",
+     "bytes": 172
+    },
+    {
+     "name": "pmg2_pelvis4010.plt",
+     "sha256": "6fdcaca4a8ccdbe8eb930e2d745bc9d4e37f792f9f32d58aba558295a4f9bd23",
+     "bytes": 2097176
+    },
+    {
+     "name": "pmg2_pelvis4010n.tga",
+     "sha256": "05977ee97de9a8c2a0be761e7938f79a119e3e5b9e63a9800508f31d6580f173",
+     "bytes": 786450
+    },
+    {
+     "name": "pmg2_shinl4010.mdl",
+     "sha256": "6314154c4db6db416f9605925bd31894923a9a8f1dbe26152fb5a0ebb347b093",
+     "bytes": 131640
+    },
+    {
+     "name": "pmg2_shinl4010.mtr",
+     "sha256": "79e86aa3087eb579bbb4c01fe43f18ea7247800d0d1b186082c71fe303801ca1",
+     "bytes": 171
+    },
+    {
+     "name": "pmg2_shinl4010.plt",
+     "sha256": "50195dad57fe14cf745af2a35c194b4cd6d2a77ae32115babcdeffebb244d73e",
+     "bytes": 2097176
+    },
+    {
+     "name": "pmg2_shinl4010n.tga",
+     "sha256": "19588ceb9262deec70b14daf8b99c33e480914a6268334544834a24b080a0df0",
+     "bytes": 786450
+    },
+    {
+     "name": "pmg2_shinr4010.mdl",
+     "sha256": "e17807a404e9dc081dd02d972241b7aad500f58dac08800e07477bf16ba22dfd",
+     "bytes": 130744
+    },
+    {
+     "name": "pmg2_shinr4010.mtr",
+     "sha256": "023b7b52035931b7ece6a0314ffffdd93314715537616fa7d417b1ba04816207",
+     "bytes": 171
+    },
+    {
+     "name": "pmg2_shinr4010.plt",
+     "sha256": "2b13fa6a92ee1c98f80e677b6add8576afff141ac480e80bf41312f6f100e020",
+     "bytes": 2097176
+    },
+    {
+     "name": "pmg2_shinr4010n.tga",
+     "sha256": "05e49b0f7168da93ab0b8d938d445491b80b462b47ba820f6eddc105f0b9160e",
+     "bytes": 786450
+    }
+   ]
+  },
+  {
+   "model": "bartender",
+   "body": "pmh0",
+   "number": 4010,
+   "tier": {
+    "default": 1,
+    "ankle": 2,
+    "wrist": 0
+   },
+   "brief": null,
+   "bake": {
+    "sha256": "7581eb3a78c2143ac6d0c2b12bca1b427e25381908e3a78d07ad41a34b006f86",
+    "materials": [],
+    "triangles": {
+     "chest": 6227,
+     "bicepl": 2018,
+     "bicepr": 2022,
+     "pelvis": 5250,
+     "legl": 2750,
+     "shinl": 2250,
+     "footl": 3460,
+     "legr": 2750,
+     "shinr": 2250,
+     "footr": 3460,
+     "belt": 6556
+    }
+   },
+   "records": [
+    {
+     "name": "bartender-final/ledger.json",
+     "sha256": "322eee86785ac26c9df6d8b7ee7b0d282ebf03c2566acf5cea92f38613935903",
+     "bytes": 17236
+    }
+   ],
+   "resources": [
+    {
+     "name": "pmh0_belt4010.mdl",
+     "sha256": "9dd37f9f50d8e117b1be5f2aa5930bbdec4ce8f2b9ffbd336b8b1e6212317904",
+     "bytes": 1189510
+    },
+    {
+     "name": "pmh0_belt4010.mtr",
+     "sha256": "c29eff132ab0820b2e4e3fc7e1bc9fb4cbbed061ac715ac8c54ac296762107cd",
+     "bytes": 170
+    },
+    {
+     "name": "pmh0_belt4010.plt",
+     "sha256": "c5517dfe2ed055c9a1068a395509f3b9b1d891cedf9864d0e14d1a069a9fc033",
+     "bytes": 2097176
+    },
+    {
+     "name": "pmh0_belt4010n.tga",
+     "sha256": "11e8d2563c73d7825717a8710899528457851ee411a0118cb5489b24c1497038",
+     "bytes": 786450
+    },
+    {
+     "name": "pmh0_bicepl4010.mdl",
+     "sha256": "ae311cdf7da12f97cfe21df8cb6d6939ef3dd4a4a1bb704a2b58a5d06c72cddc",
+     "bytes": 127560
+    },
+    {
+     "name": "pmh0_bicepl4010.mtr",
+     "sha256": "d11a623464c178ab410944bf231b9ddcaf60f6cec8cc1e3a9d9a875841c5409f",
+     "bytes": 174
+    },
+    {
+     "name": "pmh0_bicepl4010.plt",
+     "sha256": "70779c14628c68cbcf5cc9c9ce72734fdd9c6c518e2ef747604acd0070b24668",
+     "bytes": 2097176
+    },
+    {
+     "name": "pmh0_bicepl4010n.tga",
+     "sha256": "12722d13fde84ab52a93e286b7c424725c7151485aeed2602873c8544bfc9354",
+     "bytes": 786450
+    },
+    {
+     "name": "pmh0_bicepl4010r.tga",
+     "sha256": "84910986ea0dd690a47044a1af40c4181c700b7b682aa39dfced5bec9174e439",
+     "bytes": 3145746
+    },
+    {
+     "name": "pmh0_bicepr4010.mdl",
+     "sha256": "b97931aedbe7276dc231b97477d18b89c78486afd5f44bb16756c45a5fd748f0",
+     "bytes": 127904
+    },
+    {
+     "name": "pmh0_bicepr4010.mtr",
+     "sha256": "f592bc6126bc2264a50c8b0e83fc892317dcdcedc1750ee57cbd98c5f9735205",
+     "bytes": 174
+    },
+    {
+     "name": "pmh0_bicepr4010.plt",
+     "sha256": "777b1add2220f7d27c246289592037b7cc91cfc42893dea259d669dffd20ca34",
+     "bytes": 2097176
+    },
+    {
+     "name": "pmh0_bicepr4010n.tga",
+     "sha256": "c56f5aef0d42042f58b243659f81be3515fc1aa036371d2cc0ee20fd344b85d2",
+     "bytes": 786450
+    },
+    {
+     "name": "pmh0_bicepr4010r.tga",
+     "sha256": "a08ae001bd061dbab87a2e81972a2c96abe2b2e9580bd6b6321f490eb4b6b9b8",
+     "bytes": 3145746
+    },
+    {
+     "name": "pmh0_chest4010.mdl",
+     "sha256": "0dc1f3c9c297764491a0a2c41bccb463967e4210079a0a049d7c77542ef71898",
+     "bytes": 360270
+    },
+    {
+     "name": "pmh0_chest4010.mtr",
+     "sha256": "c46f5b6dfbdad444bb73ec34c86fff90746cedf5225f2ec2a326e8a34a204f99",
+     "bytes": 171
+    },
+    {
+     "name": "pmh0_chest4010.plt",
+     "sha256": "f8b5b2b915b74088726a15edff2abafe43a2e91fe566afb835dcee69884ba0c7",
+     "bytes": 2097176
+    },
+    {
+     "name": "pmh0_chest4010n.tga",
+     "sha256": "b7fa212ac1ad3369f5641a7c78371ca876fe316246bda682ebffc29f4fde1793",
+     "bytes": 786450
+    },
+    {
+     "name": "pmh0_footl4010.mdl",
+     "sha256": "177b5b11635fd1594498ce9dfc92a67fcdf41490812ae2df96d69408224370e2",
+     "bytes": 212500
+    },
+    {
+     "name": "pmh0_footl4010.mtr",
+     "sha256": "127287123f45b7ee16f9482a224d4425f9ccd6c84021e09bb2e0f8176b287dac",
+     "bytes": 172
+    },
+    {
+     "name": "pmh0_footl4010.plt",
+     "sha256": "da9f80acca9a254810ce0de2a48ca83dff0e58b620bf171883f560025c9689ec",
+     "bytes": 524312
+    },
+    {
+     "name": "pmh0_footl4010n.tga",
+     "sha256": "7933dfd940fbc95230e1ca6cece44b6df75e7826095ec9535c9fa4b46d8c72dd",
+     "bytes": 786450
+    },
+    {
+     "name": "pmh0_footr4010.mdl",
+     "sha256": "2e3e6d45a719745196e94a80f2e2d4163bd2ea728f37e5224667ad58009456fa",
+     "bytes": 213108
+    },
+    {
+     "name": "pmh0_footr4010.mtr",
+     "sha256": "e20ecfcd26e89ad72697e5a91de86252ce0c70d60fcc861e17f4a6f90b526e13",
+     "bytes": 172
+    },
+    {
+     "name": "pmh0_footr4010.plt",
+     "sha256": "c36d548d99b0403793e18b570446d01ee7aeec32459580938da8d48b43726923",
+     "bytes": 524312
+    },
+    {
+     "name": "pmh0_footr4010n.tga",
+     "sha256": "adc29532a7a243471c0ad0661af89680973bf92cef769c964c4c07fa71455d6d",
+     "bytes": 786450
+    },
+    {
+     "name": "pmh0_legl4010.mdl",
+     "sha256": "6fc61183ee1075b6deea2d54c4b2a6299e744681469b4db6e9344ab26eac6ff0",
+     "bytes": 157904
+    },
+    {
+     "name": "pmh0_legl4010.mtr",
+     "sha256": "fd35a15eba1a76b772a5732d5013083357bdb45c680729eb5f793d405ba5d45a",
+     "bytes": 171
+    },
+    {
+     "name": "pmh0_legl4010.plt",
+     "sha256": "49f624f4bf50e73e26f31d12287812972a6bfec9fc9886c1b98e7585f37b3172",
+     "bytes": 524312
+    },
+    {
+     "name": "pmh0_legl4010n.tga",
+     "sha256": "d021566c4d3d8d72426e82ef08b7d417789e72cc1c7ecdda85a3ce01e2047226",
+     "bytes": 786450
+    },
+    {
+     "name": "pmh0_legr4010.mdl",
+     "sha256": "0de51dc6745cc58b0c368618f283f304a5fab519422ca7bfd2484abe22741c6c",
+     "bytes": 156400
+    },
+    {
+     "name": "pmh0_legr4010.mtr",
+     "sha256": "14b2a226adbb93783b901fe924a4ec27d18963c7609cccd2cf84cd5a5810efe7",
+     "bytes": 171
+    },
+    {
+     "name": "pmh0_legr4010.plt",
+     "sha256": "a48e117e23281983101f5df3eeaa80fa92bc7f789b34b5d7965b0042336cf79e",
+     "bytes": 524312
+    },
+    {
+     "name": "pmh0_legr4010n.tga",
+     "sha256": "910c3b5a51057bcf815a569daa573e89ce0de558763d956534b73da853f753c9",
+     "bytes": 786450
+    },
+    {
+     "name": "pmh0_pelvis4010.mdl",
+     "sha256": "db8501d9e429f6bc1d5194863bb6aa32a1de5891a9e6dd9b304614209668488b",
+     "bytes": 326984
+    },
+    {
+     "name": "pmh0_pelvis4010.mtr",
+     "sha256": "4ba771c2e620d91ca24d54e5a59fea95920c08933b58d8cda6656c6b0d8ecef6",
+     "bytes": 172
+    },
+    {
+     "name": "pmh0_pelvis4010.plt",
+     "sha256": "c1cce78c2a318a41be7d37fbfe49521f64987becaafd1ed59466ccd6eb9dc8e4",
+     "bytes": 2097176
+    },
+    {
+     "name": "pmh0_pelvis4010n.tga",
+     "sha256": "402c7b50a3758623abcdc5833604bbec337cb50679540ccdc5a4884d6dee6fe3",
+     "bytes": 786450
+    },
+    {
+     "name": "pmh0_shinl4010.mdl",
+     "sha256": "bb768db7da5a0ddbfdba4967756b305912954aa53339f81f39f75d917cc750a0",
+     "bytes": 128056
+    },
+    {
+     "name": "pmh0_shinl4010.mtr",
+     "sha256": "c92cdc5e2914acdc3220e39cb3a2c06cfa7dbe39b438b1ecf79b75d65646654a",
+     "bytes": 172
+    },
+    {
+     "name": "pmh0_shinl4010.plt",
+     "sha256": "aa19c21fde8dd6f2ac1b5b49b4540c9de5148ab904d4a81c07c371a2b50d999b",
+     "bytes": 524312
+    },
+    {
+     "name": "pmh0_shinl4010n.tga",
+     "sha256": "98878934e6618056b60e0d66b3b14b41c954f4fbbe331d91ef0e102863bc0bb1",
+     "bytes": 786450
+    },
+    {
+     "name": "pmh0_shinr4010.mdl",
+     "sha256": "d94e4a617b4eac7c907abfce7fa83da0265b5f173c049119f70622c2e1791032",
+     "bytes": 128248
+    },
+    {
+     "name": "pmh0_shinr4010.mtr",
+     "sha256": "ed3a7b8fc7c8c8bb30cd6261b660410459109d2a0720b822c62a2483539b0817",
+     "bytes": 172
+    },
+    {
+     "name": "pmh0_shinr4010.plt",
+     "sha256": "4bbb76d0039c7bf7dbb4798fed267ccd117d123896bd7f6ade6d6c85f5aabff0",
+     "bytes": 524312
+    },
+    {
+     "name": "pmh0_shinr4010n.tga",
+     "sha256": "35c95825371dea5cfcf494a80c98a4be0243e9b1cfcd182250afd13635e6e32b",
+     "bytes": 786450
+    }
+   ]
+  },
+  {
+   "model": "bartender",
+   "body": "pmh2",
+   "number": 4010,
+   "tier": {
+    "default": 1,
+    "ankle": 2,
+    "wrist": 0
+   },
+   "brief": null,
+   "bake": {
+    "sha256": "d2e56d009c34ecd40069f7acc0013a91cc850fac5bfa7808afca7feb0e5f0a65",
+    "materials": [],
+    "triangles": {
+     "chest": 6194,
+     "bicepl": 2018,
+     "bicepr": 2022,
+     "pelvis": 5250,
+     "legl": 2750,
+     "shinl": 2250,
+     "footl": 3460,
+     "legr": 2750,
+     "shinr": 2250,
+     "footr": 3460,
+     "belt": 6556
+    }
+   },
+   "records": [
+    {
+     "name": "bartender-final/ledger.json",
+     "sha256": "322eee86785ac26c9df6d8b7ee7b0d282ebf03c2566acf5cea92f38613935903",
+     "bytes": 17236
+    }
+   ],
+   "resources": [
+    {
+     "name": "pmh2_belt4010.mdl",
+     "sha256": "e87b5cf5238c9a79098a6efb71580ab1d9fffef05f54bf9ba0219f7ce91c48a4",
+     "bytes": 1182933
+    },
+    {
+     "name": "pmh2_belt4010.mtr",
+     "sha256": "f0d5228aacf7d7ea23bb11f1fac44269e5ac22c564d2d114eaf83da58e2912d7",
+     "bytes": 170
+    },
+    {
+     "name": "pmh2_belt4010.plt",
+     "sha256": "7ce1e30f099215810c2d70c0312f84d6fce56b6fe96edae44cf13845c0d9e61b",
+     "bytes": 2097176
+    },
+    {
+     "name": "pmh2_belt4010n.tga",
+     "sha256": "6d5141448859334097994cab2a05e9798437dcad99b21ad427fcc32932eecd21",
+     "bytes": 786450
+    },
+    {
+     "name": "pmh2_bicepl4010.mdl",
+     "sha256": "6d8ed67a99ef124f3f4f78fa66072e50a05b7c9204a6418c2b362a2851c4e42a",
+     "bytes": 128136
+    },
+    {
+     "name": "pmh2_bicepl4010.mtr",
+     "sha256": "1d794e9e78b37431b40288efe6c5ccc1e32a94d690b919836f32242ac2d634e2",
+     "bytes": 172
+    },
+    {
+     "name": "pmh2_bicepl4010.plt",
+     "sha256": "e496b1d2973c899391e338cbba61bd2fd878af63f92839e8f07a2002ddddbc1d",
+     "bytes": 2097176
+    },
+    {
+     "name": "pmh2_bicepl4010n.tga",
+     "sha256": "6cabd7e7bf24803a9cf4de30c9d4226dce3bd3ea7541044e4475f090846c4533",
+     "bytes": 786450
+    },
+    {
+     "name": "pmh2_bicepr4010.mdl",
+     "sha256": "6361ad038efc7dcb20be3c8ad5925c13d6fca20ada8be9fc7a771688d39d1a11",
+     "bytes": 130432
+    },
+    {
+     "name": "pmh2_bicepr4010.mtr",
+     "sha256": "e475643daf2818a6c50e5c113fe1c5e8751f96f2812fc84b581a7f3b16f53e58",
+     "bytes": 172
+    },
+    {
+     "name": "pmh2_bicepr4010.plt",
+     "sha256": "ceaf0bb7956487af6628682836cd0cf18cfc20d454d31a47908713df179bade9",
+     "bytes": 2097176
+    },
+    {
+     "name": "pmh2_bicepr4010n.tga",
+     "sha256": "5287befa2c5a1e47d60b87413021728e21672d1fd0c61c60682ce1b6d5a16a46",
+     "bytes": 786450
+    },
+    {
+     "name": "pmh2_chest4010.mdl",
+     "sha256": "e3445887f3110e28e96d72238abef390a3af139e325d40db335e0afaf7437959",
+     "bytes": 366856
+    },
+    {
+     "name": "pmh2_chest4010.mtr",
+     "sha256": "6e8e3c995a92fc55bbe9600ea9aa812cf360fa0d6ad96936a24c6a47d3075f41",
+     "bytes": 171
+    },
+    {
+     "name": "pmh2_chest4010.plt",
+     "sha256": "a165362e72be146519338e552e10e865f8134ccb7d250c2b3ee3b47dc3dabad9",
+     "bytes": 2097176
+    },
+    {
+     "name": "pmh2_chest4010n.tga",
+     "sha256": "1ddfb636b762e8de257440c756778c7eb7d6f6687d74daff90d2facb4b9cc373",
+     "bytes": 786450
+    },
+    {
+     "name": "pmh2_footl4010.mdl",
+     "sha256": "a154aeb836de794de454f32cf802ae21cb4d3bdbcc2cdbfc312da792acdf19bf",
+     "bytes": 211988
+    },
+    {
+     "name": "pmh2_footl4010.mtr",
+     "sha256": "eda1cd71a0b10a93036ef2c845d5414d276169f3a4591ceb28f50db663a92a4e",
+     "bytes": 172
+    },
+    {
+     "name": "pmh2_footl4010.plt",
+     "sha256": "a5dcd1b0a88c999a2325acd0e2bc2280e19ec99a746d13cbf579728646985164",
+     "bytes": 524312
+    },
+    {
+     "name": "pmh2_footl4010n.tga",
+     "sha256": "ba8d9e0adf6de20d6d3377c3b064cdc0ffa582592eb5ec6c4888b365b1c8049c",
+     "bytes": 786450
+    },
+    {
+     "name": "pmh2_footr4010.mdl",
+     "sha256": "0a52ee2026aed96340245750ac26a7acd75be0c1d8d2fff8101109a1ff4aacc5",
+     "bytes": 213140
+    },
+    {
+     "name": "pmh2_footr4010.mtr",
+     "sha256": "ab269f7cbab3c5e3fe9da097e458a2a25024bc1c5c9d12a6d66dc346b0396cf9",
+     "bytes": 172
+    },
+    {
+     "name": "pmh2_footr4010.plt",
+     "sha256": "b7fe1c2e6ea05b3ff2462258320be0016e5e623dbe682da8bb63f1e7d8f6496e",
+     "bytes": 524312
+    },
+    {
+     "name": "pmh2_footr4010n.tga",
+     "sha256": "da813ae3dd6ba665a2012f301d9a5a9b9adc21f45786dfa97351ef402e21e8c7",
+     "bytes": 786450
+    },
+    {
+     "name": "pmh2_legl4010.mdl",
+     "sha256": "e28eabc77f186061a2c518a8f11335feb53034bb6f4641d51974de34b5ae2001",
+     "bytes": 160048
+    },
+    {
+     "name": "pmh2_legl4010.mtr",
+     "sha256": "d9e2bad30ec3781c32441fde0bbfda1d18d5666bbf213fb2870315ebd9092815",
+     "bytes": 171
+    },
+    {
+     "name": "pmh2_legl4010.plt",
+     "sha256": "fd44756b078a5c95b62efc7b240275d7c23a987143ec82fff6774aae84fdc8b1",
+     "bytes": 524312
+    },
+    {
+     "name": "pmh2_legl4010n.tga",
+     "sha256": "5539eca6b6801f9db88f3c19a2ca920031a3586dca8588d334f87aed8f689b9f",
+     "bytes": 786450
+    },
+    {
+     "name": "pmh2_legr4010.mdl",
+     "sha256": "802ac8cd9172c856d0699b37225fd999efabd4763f75d0038eeeb077241ce057",
+     "bytes": 161744
+    },
+    {
+     "name": "pmh2_legr4010.mtr",
+     "sha256": "0103b8133b389e54f7f24de4d4fba9fd9a74e991018e789797116c54009520d7",
+     "bytes": 171
+    },
+    {
+     "name": "pmh2_legr4010.plt",
+     "sha256": "d856a4f5e562e597efd1009fd39bd99fe02fe425a1cd1fa7e1ecf88624170ece",
+     "bytes": 524312
+    },
+    {
+     "name": "pmh2_legr4010n.tga",
+     "sha256": "d2c5829674dcbf750ab315accf9bf91833fbda1ad0268bb75d3ab39099957c13",
+     "bytes": 786450
+    },
+    {
+     "name": "pmh2_pelvis4010.mdl",
+     "sha256": "94148362a9d62821b7c8a943784e7334d611efb5b672bd9aabfde692c0cc5d77",
+     "bytes": 317000
+    },
+    {
+     "name": "pmh2_pelvis4010.mtr",
+     "sha256": "90e44fa36bd52e4e318ed0cd26b0eb6232e267cb6486221ed4bb588be90e3d21",
+     "bytes": 172
+    },
+    {
+     "name": "pmh2_pelvis4010.plt",
+     "sha256": "cd70ee12cd86411ce0b97145475d80f88f2440352762d3fe00137121449b63e1",
+     "bytes": 2097176
+    },
+    {
+     "name": "pmh2_pelvis4010n.tga",
+     "sha256": "0d8b5c09bf6b835944112a42449422b8e8edaa6ff6fc3e17952cac0d18101fd3",
+     "bytes": 786450
+    },
+    {
+     "name": "pmh2_shinl4010.mdl",
+     "sha256": "8090e4680afd956538babc8074062f7f72540673d31b0275d346b5192b3c913a",
+     "bytes": 131032
+    },
+    {
+     "name": "pmh2_shinl4010.mtr",
+     "sha256": "ec2cb90ecbde5d980bac33b9427d453c42939c9fcdf9d2cfdbb34cf0e424236d",
+     "bytes": 172
+    },
+    {
+     "name": "pmh2_shinl4010.plt",
+     "sha256": "347a9e6c33f9e89d8515fb66568586a66321f373a7d54659a25211aea0ca8bd8",
+     "bytes": 524312
+    },
+    {
+     "name": "pmh2_shinl4010n.tga",
+     "sha256": "0ab8674a62775d0416cdf04d9e0f3d0707b6352541f6c46931f17dc1c7e3f083",
+     "bytes": 786450
+    },
+    {
+     "name": "pmh2_shinr4010.mdl",
+     "sha256": "97e0a4d1b2bdd412150d778d427f47212c83d1832ab5f7eaa42f5d29195d9d46",
+     "bytes": 130392
+    },
+    {
+     "name": "pmh2_shinr4010.mtr",
+     "sha256": "9adb122ec364cfd5cf1c53d462cbe449a1874602dce1715db8f17dbd3403cea4",
+     "bytes": 172
+    },
+    {
+     "name": "pmh2_shinr4010.plt",
+     "sha256": "30463019326821850a1e4599aa956e20b333586a1263b33354a0f539532003b3",
+     "bytes": 524312
+    },
+    {
+     "name": "pmh2_shinr4010n.tga",
+     "sha256": "799d52c479525e5a5682970038cc9dc112e98d9ea3ed4d867036190f20dbcadd",
+     "bytes": 786450
+    }
+   ]
+  },
+  {
+   "model": "bartender",
+   "body": "pmo0",
+   "number": 4010,
+   "tier": {
+    "default": 1,
+    "ankle": 2,
+    "wrist": 0
+   },
+   "brief": null,
+   "bake": {
+    "sha256": "a32ed01366e25cd4d80507e89f6f97d17f83a16b0c771353ab6c4f881b4bf2eb",
+    "materials": [],
+    "triangles": {
+     "chest": 6096,
+     "bicepl": 2014,
+     "bicepr": 2018,
+     "pelvis": 5250,
+     "legl": 2750,
+     "shinl": 2250,
+     "footl": 3460,
+     "legr": 2750,
+     "shinr": 2250,
+     "footr": 3460,
+     "belt": 6556
+    }
+   },
+   "records": [
+    {
+     "name": "bartender-final/ledger.json",
+     "sha256": "322eee86785ac26c9df6d8b7ee7b0d282ebf03c2566acf5cea92f38613935903",
+     "bytes": 17236
+    }
+   ],
+   "resources": [
+    {
+     "name": "pmo0_belt4010.mdl",
+     "sha256": "2b8bed800c01dbb995c93afac99d106d42c197131d26e483a01ad5dbd6a5a14d",
+     "bytes": 1185741
+    },
+    {
+     "name": "pmo0_belt4010.mtr",
+     "sha256": "be4d8cde24c43f567802188cc61d4c71f86072db346a923e451669fb4204282e",
+     "bytes": 170
+    },
+    {
+     "name": "pmo0_belt4010.plt",
+     "sha256": "ff163094c882291e982853923d3fb49dcc60d01aa6493a4888bfc1035277cb44",
+     "bytes": 2097176
+    },
+    {
+     "name": "pmo0_belt4010n.tga",
+     "sha256": "f09e238c11321ad3c5d57e1bcb40e0c8961b6a7309c77cfe3ced17672361d860",
+     "bytes": 786450
+    },
+    {
+     "name": "pmo0_bicepl4010.mdl",
+     "sha256": "6eae340e4a3aee15f7545f202ea06921971d935acaa542cb867fd0645b257733",
+     "bytes": 126160
+    },
+    {
+     "name": "pmo0_bicepl4010.mtr",
+     "sha256": "bb6a59173afafead40330b275f4145d604e678d15d91d3b6684b74bb85bb5578",
+     "bytes": 174
+    },
+    {
+     "name": "pmo0_bicepl4010.plt",
+     "sha256": "baf2d2c44267d9a88e18e9e655c6e52ad85f5f80d4c592ac63a5c00a23207271",
+     "bytes": 2097176
+    },
+    {
+     "name": "pmo0_bicepl4010n.tga",
+     "sha256": "8858ac59d70517deca17314a92b1db2873e18c106620849dc0ca491d324a49fa",
+     "bytes": 786450
+    },
+    {
+     "name": "pmo0_bicepr4010.mdl",
+     "sha256": "30948855c99204127ea7f01af5a3a49da4d9b0f1318aa70192942a38e7bb1f19",
+     "bytes": 127592
+    },
+    {
+     "name": "pmo0_bicepr4010.mtr",
+     "sha256": "74c208af6267324dc67d3641dece8abf8a861e871e0a7e521d9bcb4c90368c63",
+     "bytes": 174
+    },
+    {
+     "name": "pmo0_bicepr4010.plt",
+     "sha256": "d83cb2676549f71fa25beb637f46275f9131e23139a765b86b65fc15b9e68e7e",
+     "bytes": 2097176
+    },
+    {
+     "name": "pmo0_bicepr4010n.tga",
+     "sha256": "398235e9a4e2a84745f8581812cc7a7c6fc81da2c1ee6072ca74c8156296587e",
+     "bytes": 786450
+    },
+    {
+     "name": "pmo0_chest4010.mdl",
+     "sha256": "f561a87eda517a16f259600f0e38559a609d4768f1db6cf1ac1f02a6a24e12d1",
+     "bytes": 358588
+    },
+    {
+     "name": "pmo0_chest4010.mtr",
+     "sha256": "bd3408723c8f773eac6a250f4772901d8885f637972b0a0d744f3522e8aa4e5e",
+     "bytes": 171
+    },
+    {
+     "name": "pmo0_chest4010.plt",
+     "sha256": "3d41dd6b2194ce8ff52aeecc11fab28cc299df9e06da11b2961d1dd491874b40",
+     "bytes": 2097176
+    },
+    {
+     "name": "pmo0_chest4010n.tga",
+     "sha256": "6435fb24834ed7baedf32ca5139dcfbb24a7638276c1a37d268b114535ace8a7",
+     "bytes": 786450
+    },
+    {
+     "name": "pmo0_footl4010.mdl",
+     "sha256": "25b1b9ea62b76894d8f9577b23a31db6c8715f7ca1f277107c8cc8c48397c2de",
+     "bytes": 213044
+    },
+    {
+     "name": "pmo0_footl4010.mtr",
+     "sha256": "9be4e62178f1484061ddb50659eb1393c33d6dc2a554bd2d0654282022f80a9e",
+     "bytes": 172
+    },
+    {
+     "name": "pmo0_footl4010.plt",
+     "sha256": "272fdc418e962563ff7a8429d8167388d1512665967edaaef5cf165770cd3aca",
+     "bytes": 524312
+    },
+    {
+     "name": "pmo0_footl4010n.tga",
+     "sha256": "d88be2dbb4039d7ebdbb92f19f1c4b6f5dca5c04b65788f53441205986980633",
+     "bytes": 786450
+    },
+    {
+     "name": "pmo0_footr4010.mdl",
+     "sha256": "b7c53785edc7b73558641d81c67262525cbf35847892215039bd8c38fc603bc1",
+     "bytes": 212084
+    },
+    {
+     "name": "pmo0_footr4010.mtr",
+     "sha256": "75c9fc9d12803b5e73babb985cd5360f5c25d49addaa4a543256cee3c48dc703",
+     "bytes": 172
+    },
+    {
+     "name": "pmo0_footr4010.plt",
+     "sha256": "95eb7a3dbb1dd8df94df630552fe0e7e39c710490006a6e411cb4d8632c4b836",
+     "bytes": 524312
+    },
+    {
+     "name": "pmo0_footr4010n.tga",
+     "sha256": "e5df7576387b4be71c8addeb098f4fbc5cc22db8f7fa7958d2f1faf2567bd65b",
+     "bytes": 786450
+    },
+    {
+     "name": "pmo0_legl4010.mdl",
+     "sha256": "7543fd02db8aaa6879bb0e76cbf6471cb37f490a9a2ced7c9a8de93b68f14877",
+     "bytes": 160464
+    },
+    {
+     "name": "pmo0_legl4010.mtr",
+     "sha256": "b8875192b75ba4c549972e5df68a6e512eb86f95b6cc13ba411ef6456cae88b8",
+     "bytes": 170
+    },
+    {
+     "name": "pmo0_legl4010.plt",
+     "sha256": "a555a1fad8f68e3c536389fe50bd936dc484e6fce69b0f9b17dbe27abdc4c149",
+     "bytes": 2097176
+    },
+    {
+     "name": "pmo0_legl4010n.tga",
+     "sha256": "90203d7d8c56564e0eaca9ff62c4f1df78292436cba7212ceaf2bf36f8e7e433",
+     "bytes": 786450
+    },
+    {
+     "name": "pmo0_legr4010.mdl",
+     "sha256": "b65b6ffd799a1868278f701a87227b6d23f302f3eb58d03e313e07ff9e1a419e",
+     "bytes": 158192
+    },
+    {
+     "name": "pmo0_legr4010.mtr",
+     "sha256": "d25c9081b459642e6bec589896ebbbbd9ad6bc731c0acb384f2f361b77cd8721",
+     "bytes": 170
+    },
+    {
+     "name": "pmo0_legr4010.plt",
+     "sha256": "8d3baeac995f95cf2b7d80ba0726fe59f841ab86387357d863bc62ea9d80b853",
+     "bytes": 2097176
+    },
+    {
+     "name": "pmo0_legr4010n.tga",
+     "sha256": "16ab498b7c797aa1d6f567092ac83438e5a5e2ec9f543c1ea91baa98665f65be",
+     "bytes": 786450
+    },
+    {
+     "name": "pmo0_pelvis4010.mdl",
+     "sha256": "3b2b8bf689620fd143b7d7cd05a2389b3e5866920949158695d9b210ac16671d",
+     "bytes": 314472
+    },
+    {
+     "name": "pmo0_pelvis4010.mtr",
+     "sha256": "8e248be2679dccb02ac45d479ee3f51a642ee7e8cd876eee369512ca0ad3f154",
+     "bytes": 172
+    },
+    {
+     "name": "pmo0_pelvis4010.plt",
+     "sha256": "2a20df64e33b5faf0e303b4600e72fb28e4441aa843c5c18e9d9b90cbea9b015",
+     "bytes": 2097176
+    },
+    {
+     "name": "pmo0_pelvis4010n.tga",
+     "sha256": "c9b9dcfa11ed5d1b27d34ed28d722f18a2361a8fae8063985c82e1aa9e300a7e",
+     "bytes": 786450
+    },
+    {
+     "name": "pmo0_shinl4010.mdl",
+     "sha256": "adb50dcb6aa47b7eecbdd859d404438b04a49b1c453f66cceb6beac0fea9effc",
+     "bytes": 135928
+    },
+    {
+     "name": "pmo0_shinl4010.mtr",
+     "sha256": "03d966374712001a8cb87789b18684801f8aa1e6487079f2c5cda278631b87c4",
+     "bytes": 172
+    },
+    {
+     "name": "pmo0_shinl4010.plt",
+     "sha256": "42063ebe45696996729a559ffc5eba7544474c3bd90572145916435f7387f431",
+     "bytes": 524312
+    },
+    {
+     "name": "pmo0_shinl4010n.tga",
+     "sha256": "65eb543f36c5aa9962d8c7853611f98d2b01b323eb2cea035fd367ac7c9d91a5",
+     "bytes": 786450
+    },
+    {
+     "name": "pmo0_shinr4010.mdl",
+     "sha256": "4cfd5dc92068169e04420e870db5673ba56c89e68905ff81be6be615bdbd501d",
+     "bytes": 136408
+    },
+    {
+     "name": "pmo0_shinr4010.mtr",
+     "sha256": "348f45a7c549f48f53608391b58bef3b604e99bdfaa3ce0463f5d3412f779c57",
+     "bytes": 172
+    },
+    {
+     "name": "pmo0_shinr4010.plt",
+     "sha256": "ce1c6a851bc9a03a7a2cdea4c0403954b49c52f92ac2b59fcd33ad9a663457b3",
+     "bytes": 524312
+    },
+    {
+     "name": "pmo0_shinr4010n.tga",
+     "sha256": "9eb0b28f995664a53a594162974f311842ed331d0147e99d22b63b7af6514142",
+     "bytes": 786450
+    }
+   ]
+  },
+  {
+   "model": "bartender",
+   "body": "pmo2",
+   "number": 4010,
+   "tier": {
+    "default": 1,
+    "ankle": 2,
+    "wrist": 0
+   },
+   "brief": null,
+   "bake": {
+    "sha256": "6edf0deba6dbd05985a8f7f6f040fa5974143aeccd33d7be706c0c758a0f0a20",
+    "materials": [],
+    "triangles": {
+     "chest": 6227,
+     "bicepl": 2014,
+     "bicepr": 2018,
+     "pelvis": 5250,
+     "legl": 2750,
+     "shinl": 2250,
+     "footl": 3460,
+     "legr": 2750,
+     "shinr": 2250,
+     "footr": 3460,
+     "belt": 6556
+    }
+   },
+   "records": [
+    {
+     "name": "bartender-final/ledger.json",
+     "sha256": "322eee86785ac26c9df6d8b7ee7b0d282ebf03c2566acf5cea92f38613935903",
+     "bytes": 17236
+    }
+   ],
+   "resources": [
+    {
+     "name": "pmo2_belt4010.mdl",
+     "sha256": "9346bee9443a3ca1725aa0980b345edfab18dc0d884f357132934a92735adfbf",
+     "bytes": 1194213
+    },
+    {
+     "name": "pmo2_belt4010.mtr",
+     "sha256": "6a37e53b088afeb2a055fc75c8c1efaa692ae54d99db44b9b660c468c4484be1",
+     "bytes": 170
+    },
+    {
+     "name": "pmo2_belt4010.plt",
+     "sha256": "25c288dd71f0c9ab7e93258fbe61769fc999157a13ca697e06d0e31b54822b32",
+     "bytes": 2097176
+    },
+    {
+     "name": "pmo2_belt4010n.tga",
+     "sha256": "7f61780f3be15344834395134fa73c322fa5b89b7c74131204843ef047d63353",
+     "bytes": 786450
+    },
+    {
+     "name": "pmo2_bicepl4010.mdl",
+     "sha256": "95aaca32bfc3b5bfb943c89d9d8db9c4bb3a4df360aa752a8adeafd17e11a1e1",
+     "bytes": 128880
+    },
+    {
+     "name": "pmo2_bicepl4010.mtr",
+     "sha256": "3b9903112fcacd24c368d84780eecb73237a17e33ee901393d00ea8892bb12c7",
+     "bytes": 172
+    },
+    {
+     "name": "pmo2_bicepl4010.plt",
+     "sha256": "ee559d656338ce0515c625d2ea6010bba41249f0a6b0d303749240901ebae1ec",
+     "bytes": 2097176
+    },
+    {
+     "name": "pmo2_bicepl4010n.tga",
+     "sha256": "14eb6f010128b8dce088d33ef53fd00ada0c3ca2b7e85083abff1e54665a1ab5",
+     "bytes": 786450
+    },
+    {
+     "name": "pmo2_bicepr4010.mdl",
+     "sha256": "46c50b50d5a32b29afa43563337aaeb3f2553945fd5010fa94edd4aab2336d13",
+     "bytes": 126856
+    },
+    {
+     "name": "pmo2_bicepr4010.mtr",
+     "sha256": "4f44bbc2a382fa45f3c2e0afc3ead8a0f8c2249212f228f4a7d1641f18e9ada7",
+     "bytes": 172
+    },
+    {
+     "name": "pmo2_bicepr4010.plt",
+     "sha256": "1b0c56409054fca6c32b1b84220f6334abd9d0b40b8a6800c574acef92ab63d1",
+     "bytes": 2097176
+    },
+    {
+     "name": "pmo2_bicepr4010n.tga",
+     "sha256": "5e1b715e2923aaee64ece043aa4a156557e7d8ae262474fd3856964e565f7b79",
+     "bytes": 786450
+    },
+    {
+     "name": "pmo2_chest4010.mdl",
+     "sha256": "68888e94b5368c04731d53f43532f5a1211515e9419002aeb0d49f55427ff29b",
+     "bytes": 363438
+    },
+    {
+     "name": "pmo2_chest4010.mtr",
+     "sha256": "f168557bc63327730b901a9db9e60eeafe16d3559afa13b2f0a124cdc097f896",
+     "bytes": 171
+    },
+    {
+     "name": "pmo2_chest4010.plt",
+     "sha256": "ecfa2661c61b017564fd15785c2022c3c7ed741d981de7f9fea21deb1aae0d37",
+     "bytes": 2097176
+    },
+    {
+     "name": "pmo2_chest4010n.tga",
+     "sha256": "93e3581718f88df76ac0ff0da797047cacc180198b83f86b595616705a87a066",
+     "bytes": 786450
+    },
+    {
+     "name": "pmo2_footl4010.mdl",
+     "sha256": "53e132e2d2d0012cf7507a59a48bd6d05c3c21296bbea421429f6ab5dc3183a2",
+     "bytes": 210484
+    },
+    {
+     "name": "pmo2_footl4010.mtr",
+     "sha256": "2caa29474556c494f16c8d31437464282fb60fdcf2acb3971b773a536c51a2b9",
+     "bytes": 172
+    },
+    {
+     "name": "pmo2_footl4010.plt",
+     "sha256": "9c111273080ab16728072e43d8b33f4f6c9f5d74e3f874e7ad00e09b3ff1d085",
+     "bytes": 524312
+    },
+    {
+     "name": "pmo2_footl4010n.tga",
+     "sha256": "2a6c5366f78534a83489289e0e4b43791460d6fc5fe3ae47514aef7a7a2c6e32",
+     "bytes": 786450
+    },
+    {
+     "name": "pmo2_footr4010.mdl",
+     "sha256": "c26674e910484357497b55803e119f3d630eb6607d6a2ba56f4de41afb98a785",
+     "bytes": 209172
+    },
+    {
+     "name": "pmo2_footr4010.mtr",
+     "sha256": "29d264a0509ae3a5feda899df1a507d0bb5605b98c113460611c8b111b2ff93e",
+     "bytes": 172
+    },
+    {
+     "name": "pmo2_footr4010.plt",
+     "sha256": "6faf33d2f28969462236fac6ee756da8c42e00a1341d8df0d0dec38bd0663893",
+     "bytes": 524312
+    },
+    {
+     "name": "pmo2_footr4010n.tga",
+     "sha256": "516f9d4a2e6af4b4caafb9fa35a12a27a8eddadcd081da88985ff1965eb5e945",
+     "bytes": 786450
+    },
+    {
+     "name": "pmo2_legl4010.mdl",
+     "sha256": "ffee043cabc191d914967251d07140dc386aa211d4fa7fb56d9ff586841ea597",
+     "bytes": 160144
+    },
+    {
+     "name": "pmo2_legl4010.mtr",
+     "sha256": "7bd0ca454ecb62329def5c5360310655123502756b367a67292389e2e93100e5",
+     "bytes": 170
+    },
+    {
+     "name": "pmo2_legl4010.plt",
+     "sha256": "3897908c5469405ac78e5683fd4afc8020081a79d7247c69beeffeac07302498",
+     "bytes": 2097176
+    },
+    {
+     "name": "pmo2_legl4010n.tga",
+     "sha256": "3476cccb9e749bf377742da9dc497db7aa40b839094786c947b58d66c0beae5e",
+     "bytes": 786450
+    },
+    {
+     "name": "pmo2_legr4010.mdl",
+     "sha256": "d5a5e27b8b7ace68960316f27e64d2e3f3a671be76c98210417b12885ae552ba",
+     "bytes": 164080
+    },
+    {
+     "name": "pmo2_legr4010.mtr",
+     "sha256": "be38802b211b665743996b756ba0e0f5819a3592ea8c3e836ae586da49e48d80",
+     "bytes": 170
+    },
+    {
+     "name": "pmo2_legr4010.plt",
+     "sha256": "eaa69baa8b3042248999313cd11c32942f80001c18c50126ad9207efcc4ae21b",
+     "bytes": 2097176
+    },
+    {
+     "name": "pmo2_legr4010n.tga",
+     "sha256": "654fec64500f1c45ec8bafee783618bdbcc91b9bc255f40010fab0be665228f7",
+     "bytes": 786450
+    },
+    {
+     "name": "pmo2_pelvis4010.mdl",
+     "sha256": "4a7c275d6418f7c28277d89841021d61ee22182a3bc217c94a84789a772d3319",
+     "bytes": 315528
+    },
+    {
+     "name": "pmo2_pelvis4010.mtr",
+     "sha256": "211c65a582eaa522a665aa89b025d59e627d38e3de0774c93216da52ed455100",
+     "bytes": 172
+    },
+    {
+     "name": "pmo2_pelvis4010.plt",
+     "sha256": "44df94780e35a0cf687514fee88837d42a0667fc715eff16aedc71350762386b",
+     "bytes": 2097176
+    },
+    {
+     "name": "pmo2_pelvis4010n.tga",
+     "sha256": "5b7a61ed3561e5375de9722bde662086e6e849369233c6d6cce4ca5f6817c1cd",
+     "bytes": 786450
+    },
+    {
+     "name": "pmo2_shinl4010.mdl",
+     "sha256": "dfd156ce9135a56906a49b004a87eb551eec8b4bd9d16a6f729f3280bce5f50b",
+     "bytes": 132536
+    },
+    {
+     "name": "pmo2_shinl4010.mtr",
+     "sha256": "84ca130d27488c9652259ceec74d5fb2cf7ad72157ba2a062f08dfef9f8aeb0a",
+     "bytes": 172
+    },
+    {
+     "name": "pmo2_shinl4010.plt",
+     "sha256": "0d9516300cd0720ca14fb16b1df223d566f2de2e8099c3fcf3006dcb9aec2061",
+     "bytes": 524312
+    },
+    {
+     "name": "pmo2_shinl4010n.tga",
+     "sha256": "5227d8e36fc2be99e98159bc189e87b9f2e72740d6bd4941acc24a35250b1d51",
+     "bytes": 786450
+    },
+    {
+     "name": "pmo2_shinr4010.mdl",
+     "sha256": "c6995fe74f89d7e071427beae1dde357faea6adf1b23ac21c606853133aee6f9",
+     "bytes": 130840
+    },
+    {
+     "name": "pmo2_shinr4010.mtr",
+     "sha256": "0c878fe16134a87e8707ae65990bb58f25db995baf3eca25886fec9e02cb3d5f",
+     "bytes": 172
+    },
+    {
+     "name": "pmo2_shinr4010.plt",
+     "sha256": "5dc5277b6d34978d273fd078bdd3535924bb663edd1d45afbb9f93449a776bfd",
+     "bytes": 524312
+    },
+    {
+     "name": "pmo2_shinr4010n.tga",
+     "sha256": "dd5beb8f2e538fe094363dd0c99cff5df594e69fdc00ccae31c6734d783bf7cb",
+     "bytes": 786450
+    }
+   ]
   }
  ],
  "blueprints": [
@@ -60110,6 +66276,13 @@
    "look": "street-vendor.json",
    "sha256": "02a32dc2e212efce5b575d99fea2f3396bb5b48eb874a73cd586b018711f94b7",
    "bytes": 3745
+  },
+  {
+   "name": "srn_bartender.uti",
+   "model": "bartender",
+   "look": "bartender.json",
+   "sha256": "be7e508245d94c693386ec64f22ab9aafdea592c422dc1f752fbfc1ad8b835c4",
+   "bytes": 3168
   }
  ]
 }

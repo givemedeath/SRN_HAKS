@@ -2692,6 +2692,22 @@ TailorKit build ledger: each body's bake record and, for the outfit's builds, th
 and code digest it was built with; the jackets' builds of this publication record their bake alone, built
 with the jacket code of commit aec347f06) are in `docs/armorkit/parts-handoff.json`.
 
+## Bartender (`srn_vendor`, `srn_parts`, `srn_2da`; 2026-12-09)
+
+The dive bar bartender's outfit (set `bartender`, model `bartender`, number 4010) on all 20 SRN bodies: a dark work
+shirt open at the throat with its sleeves rolled up (chest and bicep), work trousers (pelvis, thigh and shin), work
+boots (foot) and, on the belt slot, a crossback leather bib apron under a leather belt with a bottle opener and a bar
+towel. It follows look 02 of the project operator's "FRFZ service outfits" concept sheet, which is not in the
+repository, by way of the design document `docs/tailorkit/designs/bartender.json`. Nothing was generated for it: every
+piece is built in code by TailorKit (`tools/tailorkit`) from the body's own parts in `srn_body`, stood off the skin,
+held to the seam contract, let fall as cloth in a local Blender where it drapes, and painted procedurally. The skin in
+the open neck and below the sleeves carries the body's own tint. The belt part is a skin (the apron and the towel
+weighted to the chest, pelvis and thighs) and ships as an ASCII model, which the client compiles. The part models,
+material files, maps, tint textures and inventory icons are in `srn_vendor`; the toolset blueprint
+`srn_bartender.uti`, in the sheet's colours (`docs/armorkit/looks/bartender.json`), is in `srn_parts`. `srn_2da` gains
+live row 4010 in the chest, bicep, pelvis, legs, shin, foot and belt tables. Hashes and the history record (the
+TailorKit build ledger) are in `docs/armorkit/parts-handoff.json`.
+
 ## Firearm wave 1: Fichetti Security 600, Yamaha Pulsar, HK MP-5 TX, AK-97, Defiance T-250 (srn_weapon, srn_2da; 2026-11-17)
 
 Same origin and pipeline as the Ares Predator IV above: SR4 catalog references, then
