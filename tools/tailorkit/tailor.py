@@ -911,7 +911,8 @@ def paint(token, points, roles, normals, marks, wear=0.5, hem=None, opened=None)
         waist = (points - marks['waist']) @ np.array([0.0, 0.0, -1.0])  # past the waist plane, into the trousers
         # the button strip: two layers of cloth, raised, its edges folded and stitched
         open_neck = cut['neck'] == 'open'
-        bare = front & open_neck & ~hooded & (below < OPEN[1]) & (np.abs(x) < OPEN[0] * np.clip(1 - below / OPEN[1], 0, 1) ** 0.8)
+        throat = front & ~hooded & (points[:, 1] > marks['neck'][1])  # before the neck: behind it the inside of the collar faces forward too
+        bare = throat & open_neck & (below < OPEN[1]) & (np.abs(x) < OPEN[0] * np.clip(1 - below / OPEN[1], 0, 1) ** 0.8)
         strip = front & (below > (OPEN[1] - 0.005 if open_neck else -0.02)) & bool(cut['placket'])
         trim |= strip & (np.abs(x) < PLACKET + 0.0006)
         height += 0.0011 * _smooth(PLACKET + 0.0012, PLACKET - 0.0008, np.abs(x)) * strip
@@ -1023,7 +1024,7 @@ def paint(token, points, roles, normals, marks, wear=0.5, hem=None, opened=None)
     if token == 'chest' and cut['neck'] == 'open':  # the bare chest in the open neck: the body's own skin (`laid_part` copies its
         # shades in), its edges the shirt's fronts laid open, shaded where they turn, a thin chain hung across it
         edge = OPEN[0] * np.clip(1 - below / OPEN[1], 0, 1) ** 0.8 - np.abs(x)
-        lapel = front & ~bare & ~hooded & (below < OPEN[1] + 0.01) & (edge > -0.012)
+        lapel = throat & ~bare & (below < OPEN[1] + 0.01) & (edge > -0.012)
         shade -= 30 * lapel * (1 - _smooth(-0.012, 0.0, edge))
         shade += 14 * lapel * _band(edge + 0.002, 0.0012)
         chain = bare & (np.abs(below - CHAIN[0] * (0.25 + 0.75 * (1 - (x / OPEN[0]) ** 2))) < CHAIN[1])
@@ -1499,7 +1500,7 @@ GLOVE_LOOSE = (0.0012, 0.0008, 4)  # (metres off the hand, least gap, rounds the
 
 def arms(bones, skin, own, contract, body, built, tier=TIER, sleeve_from=FOREARM_FROM):
     """{'forel', 'forer', 'handl', 'handr'}: the protective sleeves and the food-service gloves of the reference (user,
-    2026-12-07), and the notes of their making. A sleeve is cut from the body's forearm on a plane `FOREARM_FROM` down it,
+    2026-12-07), and the notes of their making. A sleeve is cut from the body's forearm on a plane `sleeve_from` (a share of it) down it,
     as the short sleeve is from the upper arm: the arm above it the body's own, so the elbow joins the upper arm's skin
     as the body does, its elastic top a band turned in to the arm; at the wrist it is drawn in to the join over
     `JOIN_GATHER` and held out of the envelope over the glove, as a trouser leg is over the boot. A glove is the hand cut

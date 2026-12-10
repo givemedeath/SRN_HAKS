@@ -1,4 +1,4 @@
-"""The street vendor's utility belt (2026-12-05), on the belt slot over the bib apron: a leather strap with a metal
+"""The utility belt (2026-12-05), as the street vendor's design has it, on the belt slot over the bib apron: a leather strap with a metal
 buckle, a payment reader's pouch on the right front, a holder on the left front with a red and a yellow sauce bottle
 in it, a towel hung from the strap on the left hip and a pack on the right hip. Rigid on the belt's bone but the
 towel, a danglymesh whose lower three quarters swing (user 2026-12-05, `bib.write_belt`); it hangs over the hip and
@@ -6,7 +6,10 @@ thigh from where it loops over the strap (`hang`).
 
 Channels: the strap and pouches in the first leather, the towel in the second (a spare channel: it is cloth), the red
 bottle and the towel's stripes in the first cloth, the yellow bottle in the second, the reader's face and the pouches'
-snaps in the first metal, the buckle and the pack's clip in the second."""
+snaps in the first metal, the buckle and the pack's clip in the second.
+
+A design (`design`) says which of the pieces hang on it; the bartender's leather belt (2026-12-09) has a bottle opener
+and, over the leather apron, a tucked towel weighted with the apron's skirt instead of swinging (`bib.write_belt`)."""
 
 import numpy as np
 

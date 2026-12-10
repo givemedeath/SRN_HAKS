@@ -13,7 +13,7 @@ Each garment names its `kind` from the kinds TailorKit can build (`KINDS`) and i
 look file's (armorkit's `blueprint`), each piece on the channel its kind paints it in. What a garment leaves out
 takes the kind's defaults (`DEFAULTS`), which are the street vendor's as it was built before designs (2026-12-09).
 A `robe` is a jacket, which the kit's `jacket` command builds on its own (`jacket.write`), not `tailor.run`.
-`load` reads and checks one and gives it back whole, every default filled in, so the builders read one shape."""
+Its `look` is a file of the repository. `load` reads and checks one and gives it back whole, every default filled in, so the builders read one shape."""
 
 import copy
 import hashlib
@@ -23,7 +23,8 @@ from pathlib import Path
 from tools.armorkit.registry import require
 
 KIND = 'srn-tailorkit-design'
-DESIGNS = Path(__file__).resolve().parents[2] / 'docs' / 'tailorkit' / 'designs'
+REPO = Path(__file__).resolve().parents[2]
+DESIGNS = REPO / 'docs' / 'tailorkit' / 'designs'
 
 # Per garment, per kind: every setting and its default. A setting given that is not here is refused, so a design
 # never names a feature the builders would pass over without a word.
@@ -153,6 +154,8 @@ def validate(document):
     require(type(number) is int and 1000 <= number <= 9999, f'{model}: its number is a part number 1000-9999')
     sheet = document.get('sheet')
     require(isinstance(sheet, dict) and isinstance(sheet.get('name'), str) and sheet['name'], f'{model}: it names the sheet it was read from')
+    look = document.get('look')
+    require('look' not in document or isinstance(look, str) and (REPO / look).is_file(), f'{model}: its look {look!r} is no file of the repository')
     wear = document.get('wear', 0.5)
     require(isinstance(wear, (int, float)) and not isinstance(wear, bool) and 0.0 <= wear <= 1.0, f'{model}: wear is 0-1')
     given = document.get('garments')
@@ -210,4 +213,6 @@ def load(path):
     if not path.suffix and not path.is_file():
         path = DESIGNS / f'{path.name}.json'
     require(path.is_file(), f'No design at {path}')
-    return validate(json.loads(path.read_text(encoding='utf-8')))
+    designed = validate(json.loads(path.read_text(encoding='utf-8')))
+    require(path.resolve().parent != DESIGNS or designed['model'] == path.stem, f'{path} is a design of {designed["model"]}, not {path.stem}')
+    return designed

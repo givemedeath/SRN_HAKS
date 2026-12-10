@@ -1,4 +1,4 @@
-"""The street vendor's bib apron (2026-12-05): a canvas apron, its bib over the shirt's front, its skirt hung from the
+"""The bib apron (2026-12-05), as the street vendor's design has it: a canvas apron, its bib over the shirt's front, its skirt hung from the
 waist to above the knees, its strap round the back of the neck over the hood, a permit badge clipped to the bib. It
 is one skin, weighted to the chest above the waist and to the pelvis and both thighs below it, so it follows the legs
 as they move and does not stand rigid through them. It rides on the belt slot with the utility belt (`write_belt`,
@@ -6,7 +6,10 @@ user 2026-12-05: the neck slot is left to headgear). Shipped as ASCII: the comma
 
 Channels as the apron paints them: the canvas in the first cloth, the red stripe above the hem in the second, the
 strap in the first leather, the badge's card in the second, the strap's rings in the first metal and the badge's clip
-in the second; on the belt part they are shared out with the belt's (`BELT_CHANNELS`)."""
+in the second; on the belt part they are shared out with the belt's (`BELT_CHANNELS`).
+
+A design (`design`) may have it in leather, its straps crossed behind, with patch pockets, or without its stripe, badge
+or bow (the bartender's, 2026-12-09); a leather apron is painted in the first leather (`LEATHER_CHANNELS`)."""
 
 import shutil
 from pathlib import Path

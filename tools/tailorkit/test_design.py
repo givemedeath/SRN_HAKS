@@ -3,6 +3,7 @@ import copy
 import json
 import tempfile
 import unittest
+import unittest.mock
 from pathlib import Path
 
 import numpy as np
@@ -61,6 +62,8 @@ class DesignTest(unittest.TestCase):
                        lambda d: d['garments']['apron'].update(dirt=5),
                        lambda d: d['variants'][0].update(dirt=5),
                        lambda d: d['garments']['robe'][0].update(number=3),
+                       lambda d: d.update(look='docs/armorkit/looks/nobody.json'),
+                       lambda d: d.update(look=5),
                        lambda d: d.update(wear=True),
                        lambda d: d.update(variants=None),
                        lambda d: d.update(number=12)):
@@ -91,6 +94,13 @@ class DesignTest(unittest.TestCase):
         points, normals = np.tile([0.0, 0.1, 1.42], (2, 1)), np.tile([0.0, 1.0, 0.0], (2, 1))
         _, layer, _ = tailor.paint('chest', points, np.array([tailor.ROLES.index(r) for r in ('shell', 'hood')]), normals, marks)
         self.assertEqual(layer.tolist(), [export.LAYERS['skin'], export.LAYERS['leather2']])
+
+    def test_the_inside_of_the_collar_behind_an_open_neck_is_not_bared(self):
+        marks = {'x': 0.0, 'y': 0.0, 'neck': np.array([0, -0.02, 1.5]), 'waist': np.array([0, 0, 1.0]), 'tall': 0.5, 'centre': np.array([0, 0, 1.25]),
+                 'arms': [np.array([-0.2, 0, 1.4]), np.array([0.2, 0, 1.4])], 'shirt': {**design.DEFAULTS['shirt']['work shirt'], 'neck': 'open'}}
+        points = np.stack([np.linspace(0.0, 0.06, 13), np.full(13, -0.08), np.linspace(1.47, 1.52, 13)], axis=1)
+        _, layer, _ = tailor.paint('chest', points, np.full(13, tailor.ROLES.index('collar')), np.tile([0.0, 1.0, 0.0], (13, 1)), marks)
+        self.assertEqual(set(layer.tolist()), {export.LAYERS['leather1']})
 
     def test_an_open_necks_lapels_are_not_drawn_on_a_hood(self):
         marks = {'x': 0.0, 'y': 0.0, 'neck': np.array([0, 0, 1.5]), 'waist': np.array([0, 0, 1.0]), 'tall': 0.5, 'centre': np.array([0, 0, 1.25]),
@@ -144,6 +154,13 @@ class DesignTest(unittest.TestCase):
             path.write_text(json.dumps(document), encoding='utf-8')
             self.assertEqual(design.load(path)['model'], 'other')
         self.assertEqual(design.load('street-vendor')['model'], 'street-vendor')
+
+    def test_a_kept_design_is_of_the_model_its_file_is_named_for(self):
+        document = vendor()
+        with tempfile.TemporaryDirectory() as work, unittest.mock.patch.object(design, 'DESIGNS', Path(work).resolve()):
+            (Path(work) / 'barista.json').write_text(json.dumps(document), encoding='utf-8')
+            with self.assertRaisesRegex(ValueError, 'street-vendor, not barista'):
+                design.load('barista')
 
 
 if __name__ == '__main__':
