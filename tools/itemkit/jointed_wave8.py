@@ -24,6 +24,8 @@ from tools.itemkit.jointed import unit
 
 B = Path('.')               # the work folder, set from the command line
 WHIP_START = (0.000394182, 0.000168169)     # the stock whip's first bone: x, z
+HALO = .015                 # metres the line's glow reaches each way: reeled in, it must fit inside the handle
+YELLOW = (255, 190, 25)
 WHIP_BACK = [-.04] + [0] * 7 + [.098]       # reeled in: only the weighted tip shows at the handle's mouth
 
 
@@ -118,14 +120,16 @@ def chn():
     pitch,wire,width=.0333333,.0078,.026
     L=link_piece(A,(8,8,1200,220),pitch,wire,width,STEEL,3)
     Rp,Ru=torus(.034,.034,.0042,(8,260,1000,180),16,6);Rn=corner_normals(Rp,60);A.bake(Rp,Ru,Rn,chain_shade(STEEL,.017,.0042,4))
-    for k in range(5):     # the length in the fist
+    for k in range(3):     # the length in the fist; behind it the loose end hangs (user, 2026-12-10)
         p,n=mv(L[0],L[2],QUARTER if k%2 else I3,(0,.05-pitch*(k+.5),0));add(parts,'body',p,L[1],n)
-    add(parts,'body',Rp@QUARTER.T+(0,.05-pitch*5-.009,0),Ru,Rn@QUARTER.T)
+    for i in range(4): links(parts,None,f't{i}',0,1,pitch,wire,width,1+i,L,-1)
+    add(parts,'t4',Rp@QUARTER.T+(0,-.0095,0),Ru,Rn@QUARTER.T)
+    tail=dict(segments=[pitch]*4+[.03],masses=[.03]*4+[.05],anchor=(0,.05-3*pitch,0),rest=(0,-1,0),names=[f't{i}' for i in range(5)])
     for i in range(10): links(parts,None,f'c{i}',0,3,pitch,wire,width,1+3*i,L)
     P,U,N=weight_part(A,D,(8,500,2032,1500),1)
     add(parts,'weight',Rp@QUARTER.T+(0,.0095,0),Ru,Rn@QUARTER.T)
     add(parts,'weight',P*1.1+(0,.021,0),U,N)
-    return A,parts,dict(segments=[.10]*10+[.14],masses=[.06]*9+[.15,.35],anchor=(0,.05,0),rest=(0,1,0),names=[f'c{i}' for i in range(10)]+['weight'],model='wwhip_m_051')
+    return A,parts,dict(segments=[.10]*10+[.14],masses=[.06]*9+[.15,.35],anchor=(0,.05,0),rest=(0,1,0),names=[f'c{i}' for i in range(10)]+['weight'],model='wwhip_m_051',tail=tail)
 
 
 def straight(P,U):
@@ -142,7 +146,8 @@ def whp():
     Cp,Cu=lathe([(-.1005,0),(-.1005,.0105),(-.0985,.015),(-.0945,.0198),(-.090,.0198)],20,(1420,160,580,90));Cn=corner_normals(Cp,35);A.bake(Cp,Cu,Cn,steel((96,92,88),5));add(parts,'body',Cp,Cu,Cn)
     Rp,Ru=torus(.034,.028,.0034,(1420,8,600,120),16,6);Rn=corner_normals(Rp,60);A.bake(Rp,Ru,Rn,chain_shade((110,108,104),.014,.0034,4));add(parts,'body',Rp+(0,-.1135,0),Ru,Rn)
     d=unit([.104,-.04,-.03]);e=unit(np.cross(d,(0,1,0)));P,U,N=part(A,D,'whp-tip.npz',(1420,260,600,500),(np.array([e,d,np.cross(e,d)]),np.array([.247,-.200,-.281]),.55));add(parts,'tip',P+(0,2.235-2.0967,0),U,N)
-    ys=np.r_[.185,np.arange(.22,2.24,.04),2.245];P,U=lathe([(float(y),.0028) for y in ys],6,(1420,800,60,1200));N=corner_normals(P,80);A.bake(P,U,N,steel((215,214,208),7));add(parts,'line',P,U,N)
+    ys=np.r_[.185,np.arange(.22,2.24,.03),2.245];P,U=lathe([(float(y),.0032) for y in ys],6,(1420,800,60,1200));N=corner_normals(P,80);A.bake(P,U,N,lambda p,n:np.tile([255.,238,150],(len(p),1)));add(parts,'line',P,U,N)
+    parts['halo']=[ribbons(ys[ys<2.15],HALO)]      # the line glows yellow (user, 2026-12-10)
     b=[.2176563,.1811241,.2052981,.2557753,.2409591,.2487121,.2580725,.2485803,.2405529];names=['whipbone0']+[f'whipbone{i:02d}' for i in range(1,9)]
     A.save(B/'whp.png');out={q:tuple(np.concatenate([x[i] for x in v]) for i in range(3)) for q,v in parts.items()}
     ch=dict(anchor=(0,0,0),segments=[2.0967,1],names=['line','tip'],rest=(0,1,0));pickle.dump(dict(parts=out,bones=list(zip(names,np.cumsum(b))),chain=ch),open(B/'whp.pkl','wb'));print({q:len(v[0]) for q,v in out.items()},out['body'][0].reshape(-1,3).min(0),out['body'][0].reshape(-1,3).max(0))
@@ -163,14 +168,14 @@ def jointed(k,anim,whip):
         for a,b in load_model(anim/(n+'.mdl'))['clips'].items(): clips.setdefault(a,b)
     wanted=re.findall(r'(?m)^newanim (\S+)',whip)+['walk','run','pause1','pause2','turnl','turnr','hturnl','hturnr','crun']
     use={w:clips[w] for w in wanted if w in clips};use['default']=clips['1hreadyr']
-    chain=cm.Chain(ch['segments'],ch['masses'],ch['anchor'],ch['rest']);x=head(name)
-    for b,p,o in cm.bones(chain,ch['names']): x+=f'node dummy {b}\n  parent {p or name}\n  position {o[0]:.6f} {o[1]:.6f} {o[2]:.6f}\n  orientation 0 0 0 0\nendnode\n'
+    chains=[(cm.Chain(c['segments'],c['masses'],c['anchor'],c['rest']),c['names']) for c in (ch,ch.get('tail')) if c];x=head(name)
+    for b,p,o in [r for c in chains for r in cm.bones(*c)]: x+=f'node dummy {b}\n  parent {p or name}\n  position {o[0]:.6f} {o[1]:.6f} {o[2]:.6f}\n  orientation 0 0 0 0\nendnode\n'
     for b,(P,U,N) in parts.items():
         x+=mesh('v_'+b,name if b=='body' else b,P,U,N,t)
     for i,P in enumerate(shadow_cells(parts['body'][0]) if k=='kus' else [parts['body'][0]]): x+=shadow(f's_body{i}',name,P)
     for b in parts:
         if b in ('stick','weight') or (b!='body' and b[-1] in '02468'): x+=shadow('s_'+b,b,parts[b][0])
-    x+=f'endmodelgeom {name}\n';s=time.time();x+=cm.clips_text(name,chain,ch['names'],root['nodes'],use,use['1hreadyr'],12)+f'donemodel {name}\n'
+    x+=f'endmodelgeom {name}\n';s=time.time();x+=cm.clips_text(name,chains,root['nodes'],use,use['1hreadyr'],12)+f'donemodel {name}\n'
     print(name,len(use),'clips',round(time.time()-s),'s');return name,x
 
 
@@ -178,12 +183,12 @@ def whip(k,ascii_,body):
     d=pickle.load(open(B/'whp.pkl','rb'));old='wwhip_m_021';name=f'wwhip_m_{IDS[k][2]:03d}';t=tex(k);parts=d['parts'];bones=d['bones']
     pre=ascii_[ascii_.index('newmodel '):ascii_.index('node skin ')];suf=retract(ascii_[ascii_.index('endmodelgeom '):],old,d['bones'],body,WHIP_START,WHIP_BACK,blow)
     x=mesh('v_body',name,*parts['body'],t)+mesh('v_tip','whipbone08',*parts['tip'],t)+shadow('s_body',name,parts['body'][0])
-    P,U,N=parts['line'];
-    m=mesh('v_line',name,P,U,N,t)
-    # weights follow mesh()'s welded vertices
-    vs=np.array([l.split() for l in re.search(r'  verts \d+\n((?:    .*\n)+)',m)[1].splitlines()],float);W=weights(vs[:,1],[b for _,b in bones])
-    rows=[f'  weights {len(vs)}']+['    '+' '.join(f'{bones[i][0]} {w:.6f}' for i,w in enumerate(r) if w>1e-6) for r in W]
-    x+=m.replace('node trimesh','node skin',1).rsplit('endnode',1)[0]+'\n'.join(rows)+'\nendnode\n'
+    for q,m in (('line',mesh('v_line',name,*parts['line'],t,glow=(1,.9,.45))),('halo',mesh('v_halo',name,*parts['halo'],t+'g',glow=(1,1,1)))):
+        if q=='halo': m=m.replace('diffuse 1 1 1','diffuse 0 0 0').replace('ambient 1 1 1','ambient 0 0 0').replace('  bitmap','  transparencyhint 1\n  bitmap')
+        # weights follow mesh()'s welded vertices
+        vs=np.array([l.split() for l in re.search(r'  verts \d+\n((?:    .*\n)+)',m)[1].splitlines()],float);W=smooth_weights(vs[:,1],[b for _,b in bones])
+        rows=[f'  weights {len(vs)}']+['    '+' '.join(f'{bones[i][0]} {w:.6f}' for i,w in enumerate(r) if w>1e-6) for r in W]
+        x+=m.replace('node trimesh','node skin',1).rsplit('endnode',1)[0]+'\n'.join(rows)+'\nendnode\n'
     return name,re.sub(r'\b'+old+r'\b',name,pre)+x+re.sub(r'\b'+old+r'\b',name,suf)
 
 
@@ -197,7 +202,10 @@ def model(anim,stock,keys):
         for p in 'bt':
             h=name.replace('_m_',f'_{p}_');v=np.array([[(0,0,0),(.0001,0,0),(0,.0001,0)]],float)
             (B/'ascii'/f'{h}.mdl').write_text(head(h)+mesh('hid',h,v,np.ones((1,3,2)),np.tile([0,0,1.],(1,3,1)),tex(k),0,0)+f'endmodelgeom {h}\ndonemodel {h}\n',encoding='ascii',newline='\n')
-        Image.open(B/f'{k}.png').save(B/'resources'/f'{tex(k)}.tga');print(name,len(x),tex(k))
+        Image.open(B/f'{k}.png').save(B/'resources'/f'{tex(k)}.tga')
+        if k=='whp':
+            Image.fromarray(glow_image(YELLOW)).save(B/'resources'/f'{tex(k)}g.tga');(B/'resources'/f'{tex(k)}g.txi').write_bytes(b'blending additive\n')
+        print(name,len(x),tex(k))
 
 
 def package(nwn):
@@ -213,6 +221,7 @@ def package(nwn):
         models={p:f'{cls}_{p}_{num:03d}' for p in 'bmt'}
         for p in models.values(): shutil.copyfile(B/'nvb/resources'/f'{p}.mdl',res/f'{p}.mdl')
         tgas=[(tex(k),'DXT1')]+[('i'+m,'DXT5') for m in models.values()]
+        if k=='whp': tgas.append((tex(k)+'g','DXT1'));shutil.copyfile(B/'resources'/f'{tex(k)}g.txi',res/f'{tex(k)}g.txi')
         for n,_ in tgas: shutil.copyfile(B/'resources'/f'{n}.tga',res/f'{n}.tga')
         crunch=native.dds_converter([res/f'{n}.tga' for n,_ in tgas])
         for n,c in tgas: native.nwn_dds(res/f'{n}.tga',res/f'{n}.dds',c,crunch=crunch)

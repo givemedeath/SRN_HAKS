@@ -65,6 +65,24 @@ class JointedTests(unittest.TestCase):
         np.testing.assert_allclose(W.sum(1), 1)
         self.assertEqual((W[0].argmax(), W[-1].argmax()), (0, 2))
 
+    def test_smoothed_weights_keep_four_bones_and_the_lines_two_ends(self):
+        b = np.arange(0, 2.1, .25); y = np.linspace(-.05, 2.15, 60)
+        W, hard = jt.smooth_weights(y, b), jt.weights(y, b)
+        np.testing.assert_allclose(W.sum(1), 1)
+        self.assertLessEqual((W > 0).sum(1).max(), 4)
+        ends = (y < 0) | (y > 2)
+        np.testing.assert_allclose(W[ends], hard[ends])
+
+    def test_glow_ribbons_show_from_both_sides_and_fade_to_black_at_the_edges(self):
+        P, U, N = jt.ribbons(np.array([0., .5, 1.]), .02)
+        facing = np.cross(P[:, 1] - P[:, 0], P[:, 2] - P[:, 0])
+        self.assertTrue((np.einsum('ij,ij->i', facing, N[:, 0]) > 0).all())
+        self.assertAlmostEqual(float(abs(facing.sum(0)).max()), 0)
+        self.assertEqual((U.min(), U.max()), (0, jt.SIZE))
+        image = jt.glow_image((255, 190, 25))
+        self.assertEqual(int(image[[0, -1]].max()) + int(image[:, [0, -1]].max()), 0)
+        self.assertGreater(int(image.max()), 200)
+
     def test_the_line_is_out_only_during_a_blow(self):
         text = jt.retract(STOCK, 'whip', [('bone0', .2), ('bone1', .5)], {'walk': 1., 'dance': 2.}, (.01, .02), [-.04, .1], lambda n: 'slash' in n)
         reach = {}

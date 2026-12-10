@@ -8,8 +8,13 @@ Monofilament Whip, Kusarigama and Weighted Chain (whip row, parts 031, 041 and 0
   the joints' turns. Every other body uses the same clips.
 - **The whip's line** is reeled into the handle except during a blow (`jointed.retract`; user, 2026-12-10). Every body
   clip needs an entry, or the line shows fully out in it. A new body clip therefore needs a rebuilt whip.
+- **The line's glow** (yellow; user, 2026-12-10) is a self-lit core plus crossed additive ribbons, all skinned to the
+  line's bones. The ribbons reach 15 mm, so that they fit inside the handle when reeled in. They cannot be faded by an
+  alpha key: the compiler check refuses clip keys other than position and orientation.
+- **Both ends of a chain hang.** The weighted chain's loose end behind the fist is a second short chain
+  (`clips_text` takes several).
 - **Geometry.** Links, sticks and line are built in code; sickle, weights and whip handle are cut from the approved
-  generated shell (`jointed_cut.py`). `jointed_wave8.py` lists the steps and rebuilds the published ASCII models exactly.
+  generated shell (`jointed_cut.py`). `jointed_wave8.py` lists the steps and rebuilds the ASCII models.
 - **Compiling.** Use `neverblender_mdl.compile_folder`: the command-line compiler rejects the whip's skin node.
 - **Shadows.** Closed hulls, one per piece. A hooked piece needs `jointed.shadow_cells`: a single hull fills the hook in
   and the client draws a dark wedge there.

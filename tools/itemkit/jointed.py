@@ -127,14 +127,35 @@ def chain_shade(base,R,r,seed=0):
     return f
 
 
-def mesh(name,parent,P,U,N,tex,render=1,shadow=0):
+def mesh(name,parent,P,U,N,tex,render=1,shadow=0,glow=None):
     m=len(P);L=[f'node trimesh {name}',f'  parent {parent}','  position 0 0 0','  orientation 0 0 0 0',f'  render {render}',f'  shadow {shadow}','  ambient 1 1 1','  diffuse 1 1 1','  specular 0 0 0','  shininess 0',f'  bitmap {tex if render else "NULL"}']
+    if glow: L+=['  selfillumcolor %g %g %g'%tuple(glow)]
     p=P.reshape(-1,3);n=N.reshape(-1,3);u=U.reshape(-1,2)/SIZE;u=np.c_[u[:,0],1-u[:,1]]
     key=np.round(np.c_[p*1e6,n*1e4,u*1e6]).astype(np.int64);_,first,inv=np.unique(key,axis=0,return_index=True,return_inverse=True);inv=inv.ravel()
     p,n,u=p[first],n[first],u[first];f=inv.reshape(-1,3);f=f[(f[:,0]!=f[:,1])&(f[:,1]!=f[:,2])&(f[:,0]!=f[:,2])]
     for h,rows in (('verts',p),('normals',n)): L+=[f'  {h} {len(rows)}']+['    %.6f %.6f %.6f'%tuple(x) for x in rows]
     L+=[f'  tverts {len(u)}']+['    %.6f %.6f 0'%tuple(x) for x in u]+[f'  faces {len(f)}']+['    %d %d %d 1 %d %d %d 1'%(*t,*t) for t in f]+['endnode']
     return '\n'.join(L)+'\n'
+
+
+def ribbons(ys,half,planes=3):
+    """A glow round a line along +Y: crossed double-sided ribbons, the atlas's whole width across and height along."""
+    P=[];U=[];N=[]
+    for k in range(planes):
+        a=math.pi*k/planes;d=np.array([math.cos(a),0,math.sin(a)]);n=np.array([-math.sin(a),0,math.cos(a)])
+        for y0,y1 in zip(ys,ys[1:]):
+            c=[(d*half*s+(0,y,0),(SIZE*(.5+.5*s),SIZE*(1-(y-ys[0])/(ys[-1]-ys[0])))) for s,y in ((-1,y0),(1,y0),(1,y1),(-1,y1))]
+            for t in ((0,1,2),(0,2,3)):
+                p=[c[i][0] for i in t];u=[c[i][1] for i in t];face=1 if np.cross(p[1]-p[0],p[2]-p[0])@n>0 else -1
+                P+=[p,p[::-1]];U+=[u,u[::-1]];N+=[[n*face]*3,[-n*face]*3]
+    return np.array(P),np.array(U),np.array(N)
+
+
+def glow_image(colour,size=(64,256)):
+    """The ribbons' picture for additive blending: bright down the middle, black at every edge."""
+    w,h=size;x=np.abs(np.linspace(-1,1,w));y=np.linspace(0,1,h)
+    across=(.5*np.exp(-(x/.2)**2)+.5*np.exp(-(x/.6)**2))*np.clip((1-x)/.25,0,1);along=np.clip(np.minimum(y,1-y)/.04,0,1)
+    k=np.outer(along,across);return np.clip(k[...,None]*np.array(colour,float),0,255).astype(np.uint8)
 
 
 def head(n): return f'newmodel {n}\nsetsupermodel {n} NULL\nclassification CHARACTER\nsetanimationscale 1\nbeginmodelgeom {n}\nnode dummy {n}\n  parent NULL\nendnode\n'
@@ -202,6 +223,15 @@ def retract(clips,old,bones,body,start,back,blow):
     for n,l in body.items():
         if n not in seen: out+=clip(n,max(l,.1),None)
     return head_+out+clips[clips.index('donemodel'):]
+
+
+def smooth_weights(y,b,reach=.12):
+    """weights() averaged over a stretch of line round each vertex, which bends in a curve and not at the bones. The
+    stretch closes to nothing at both ends, so the line stays with its handle and tip."""
+    W=[]
+    for v in y:
+        h=float(np.clip(min(v-b[0],b[-1]-v),0,reach));w=weights(v+np.linspace(-h,h,33),b).mean(0);w[np.argsort(w)[:-4]]=0;W.append(w/w.sum())
+    return np.array(W)
 
 
 def weights(y,b,tip=.19):

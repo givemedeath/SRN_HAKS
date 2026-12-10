@@ -219,26 +219,32 @@ def bones(chain, names):
     return [(name, names[i - 1] if i else None, offsets[i]) for i, name in enumerate(names)]
 
 
-def clip_text(model, name, clip, names, chain, turns, times, animroot=None):
+def clip_text(model, name, clip, moved, times, animroot=None):
+    """One clip as ASCII; moved: (chain, names, turns) of every chain that hangs from the model."""
     rows = [f'newanim {name} {model}', f'  length {clip["length"]:.6g}', f'  transtime {clip.get("transition", .25):.6g}',
             f'  animroot {animroot or model}', f'  node dummy {model}', '    parent NULL', '  endnode']
-    for i, (bone, parent, _) in enumerate(bones(chain, names)):
-        rows += [f'  node dummy {bone}', f'    parent {parent or model}', f'    orientationkey {len(times)}']
-        rows += [f'      {t:.5f} ' + ' '.join(f'{v:.6f}' for v in axis_angle(turns[k, i])) for k, t in enumerate(times)]
-        rows += ['  endnode']
+    for chain, names, turns in moved:
+        for i, (bone, parent, _) in enumerate(bones(chain, names)):
+            rows += [f'  node dummy {bone}', f'    parent {parent or model}', f'    orientationkey {len(times)}']
+            rows += [f'      {t:.5f} ' + ' '.join(f'{v:.6f}' for v in axis_angle(turns[k, i])) for k, t in enumerate(times)]
+            rows += ['  endnode']
     return '\n'.join([*rows, f'doneanim {name} {model}', ''])
 
 
 def one_clip(job):
-    model, chain, names, nodes, name, clip, ready = job
-    times, directions, hands = clip_directions(chain, nodes, clip, ready, name)
-    require(np.isfinite(directions).all(), f'The chain came apart in {name}')
-    return clip_text(model, name, clip, names, chain, local_turns(times, directions, hands, chain.rest, loops(name)), times)
+    model, chains, nodes, name, clip, ready = job
+    moved = []
+    for chain, names in chains:
+        times, directions, hands = clip_directions(chain, nodes, clip, ready, name)
+        require(np.isfinite(directions).all(), f'The chain came apart in {name}')
+        moved.append((chain, names, local_turns(times, directions, hands, chain.rest, loops(name))))
+    return clip_text(model, name, clip, moved, times)
 
 
-def clips_text(model, chain, names, nodes, clips, ready, jobs=1):
-    """Every clip of `clips` ({name: body clip}) as ASCII for one weapon model; `ready` is the stance attacks start from."""
-    work = [(model, chain, names, nodes, name, clip, ready) for name, clip in clips.items()]
+def clips_text(model, chains, nodes, clips, ready, jobs=1):
+    """Every clip of `clips` ({name: body clip}) as ASCII for one weapon model; `ready` is the stance attacks start from.
+    chains: (chain, bone names) of each chain the hand holds."""
+    work = [(model, chains, nodes, name, clip, ready) for name, clip in clips.items()]
     if jobs < 2:
         return ''.join(map(one_clip, work))
     with concurrent.futures.ProcessPoolExecutor(jobs) as pool:
