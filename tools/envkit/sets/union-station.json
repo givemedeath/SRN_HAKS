@@ -9,7 +9,7 @@
     "armored-barrier": {"kind": "prop", "type": "concrete-barrier", "same": "saeder-krupp-yard/utility-barrier", "subject": "concrete road barrier with yellow hazard stripes", "box": [18, 908, 128, 980]},
     "crowd-barrier": {"kind": "prop", "type": "crowd-barrier", "subject": "steel crowd control barrier", "box": [132, 904, 210, 974]},
     "queue-stanchion": {"kind": "prop", "type": "stanchions", "same": "chavez-casino/velvet-stanchions", "subject": "pair of queue stanchions with a red rope", "box": [216, 904, 286, 980]},
-    "security-scanner": {"kind": "prop", "type": "scanner-arch", "same": "council-hall/metal-detector-arch", "subject": "walk-through security scanner arch", "box": [292, 884, 364, 977]},
+    "security-scanner": {"kind": "prop", "type": "scanner-arch", "same": "hub-access/scanner-arch", "subject": "walk-through security scanner arch", "box": [292, 884, 364, 977]},
     "baggage-scanner": {"kind": "prop", "type": "baggage-scanner", "subject": "baggage X-ray scanner with a conveyor and an operator terminal", "box": [368, 890, 480, 977]},
     "inspection-booth": {"kind": "prop", "type": "guard-booth", "variant": "Glazed counter booth with warm light, unmarked.", "subject": "glazed inspection counter booth", "box": [488, 880, 584, 977]},
     "guard-post": {"kind": "prop", "type": "guard-booth", "variant": "Narrow sentry box with a pitched roof.", "subject": "narrow sentry box with a pitched roof", "box": [594, 874, 674, 977]},

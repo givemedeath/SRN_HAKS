@@ -17,7 +17,7 @@
     "vehicle-gate": {"kind": "prop", "type": "vehicle-gate", "variant": "Plate gate between two pillars, no company mark.", "unbranded": true, "subject": "steel vehicle gate between two pillars", "box": [1157, 628, 1441, 803]},
     "patrol-barrier": {"kind": "prop", "type": "concrete-barrier", "same": "ares-depot/concrete-barrier", "subject": "concrete road barrier with blue stripes", "box": [5, 935, 197, 1030]},
     "access-terminal": {"kind": "prop", "type": "access-terminal", "same": "ares-depot/checkpoint-terminal", "subject": "freestanding access terminal", "box": [202, 860, 303, 1027]},
-    "bollards": {"kind": "prop", "type": "bollard", "same": "council-hall/security-bollard", "subject": "pair of grey bollards with amber lights", "box": [317, 903, 451, 1024]},
+    "bollards": {"kind": "prop", "type": "bollard", "same": "hub-access/lit-bollard", "subject": "pair of grey bollards with amber lights", "box": [317, 903, 451, 1024]},
     "wall-sign": {"kind": "prop", "type": "storefront-sign", "variant": "Branding: blue Lone Star panel sign.", "subject": "wall-mounted sign reading Lone Star Private Security", "box": [462, 906, 671, 1030]},
     "pylon-sign": {"kind": "prop", "type": "pylon-sign", "variant": "Branding: Lone Star pylon.", "subject": "freestanding pylon sign reading Lone Star Private Security", "box": [673, 857, 795, 1030]},
     "exterior-camera": {"kind": "prop", "type": "security-camera", "same": "stuffer-shack/security-camera", "subject": "wall-mounted security camera", "box": [810, 882, 929, 1012]},

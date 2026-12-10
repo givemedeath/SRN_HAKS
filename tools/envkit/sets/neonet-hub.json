@@ -11,7 +11,7 @@
     "reception-desk": {"kind": "prop", "type": "reception-desk", "variant": "Branding: dark desk under a canopy with violet light, NeoNET livery.", "subject": "dark corporate reception desk under a canopy", "box": [8, 625, 255, 790]},
     "server-racks": {"kind": "prop", "type": "server-rack", "same": "renraku-node/server-racks", "subject": "bank of four server racks", "box": [261, 624, 474, 790]},
     "data-vault": {"kind": "prop", "type": "vault-cabinet", "subject": "secure data vault cabinet with a lock screen", "box": [482, 621, 627, 790]},
-    "cooling-unit": {"kind": "prop", "type": "rooftop-unit", "same": "happenstance/hvac-large", "subject": "cooling unit module with two fans", "box": [631, 627, 889, 790]},
+    "cooling-unit": {"kind": "prop", "type": "rooftop-unit", "variant": "Twin-fan cooling module with pipes inside a railing.", "unbranded": true, "subject": "cooling unit module with two fans", "box": [631, 627, 889, 790]},
     "matrix-kiosk": {"kind": "prop", "type": "access-terminal", "same": "ares-depot/checkpoint-terminal", "subject": "freestanding public data kiosk", "box": [894, 621, 1018, 790]},
     "turnstile": {"kind": "prop", "type": "turnstile", "variant": "Pair of turnstiles with violet glass gates.", "subject": "pair of security turnstiles with glass gates", "box": [1037, 653, 1223, 788]},
     "cable-bundle": {"kind": "prop", "type": "conduit", "variant": "Wall bundle of blue and violet cables on brackets.", "subject": "wall-mounted bundle of coloured cables on brackets", "box": [1237, 614, 1445, 789]},
