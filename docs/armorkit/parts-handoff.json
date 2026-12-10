@@ -5848,7 +5848,7 @@
   },
   {
    "name": "ipf_chest4010.plt",
-   "sha256": "c2ec047d96d038605fbef35c2404eb99f4373e2c2c4ad02c55347fad088def57",
+   "sha256": "22515531996da4eda93473cffd6ff57d8ff33036f54030de07c7146c51a58131",
    "bytes": 16408
   },
   {
@@ -61074,7 +61074,7 @@
    },
    "brief": null,
    "bake": {
-    "sha256": "ec8d940c4675caf378a4ccfa66a5fefb7260c95f3d6ec63792db3b33599acf87",
+    "sha256": "9faf36b8b05ed49f043d5469437eb7143e2174441e468d3e73547b1d74e6585c",
     "materials": [],
     "triangles": {
      "chest": 6566,
@@ -61092,8 +61092,8 @@
    },
    "records": [
     {
-     "name": "bartender-final2/ledger.json",
-     "sha256": "787c822ee62f28d2a868e11a0b7a7f54f4c32cc3546af64896c73851c5f30e61",
+     "name": "bartender-final3/ledger.json",
+     "sha256": "1043f0777810ae166a605bb8cf2d8dad7431f5f0ade609013861c276d2f657c6",
      "bytes": 18916
     }
    ],
@@ -61175,12 +61175,12 @@
     },
     {
      "name": "pfd0_chest4010.plt",
-     "sha256": "8f318bed95ba3b29ce9d81d48f76282cca31e21ca78c30fce4bfc02a5f01e88e",
+     "sha256": "e463f562e44e5baf613146658edac64aa12bae74caf9782b346c47f5555d5e4e",
      "bytes": 524312
     },
     {
      "name": "pfd0_chest4010n.tga",
-     "sha256": "3c8f4c069a958182ba08fd00db3126b7a07123290d152ba88c11197873dbdb26",
+     "sha256": "04c78f018f1945ef78284a998e1032ef7f017490824dd54fd209a8088e7146e5",
      "bytes": 786450
     },
     {
@@ -61336,7 +61336,7 @@
    },
    "brief": null,
    "bake": {
-    "sha256": "edffbb91ce260c044366683eef0838e4a5962d73b28191cbbff56ec0d88d29ff",
+    "sha256": "5fd10e186cd26b4f0e8533351baccdb15032e782628c09c83a7c7b3ddd657407",
     "materials": [],
     "triangles": {
      "chest": 6218,
@@ -61354,8 +61354,8 @@
    },
    "records": [
     {
-     "name": "bartender-final2/ledger.json",
-     "sha256": "787c822ee62f28d2a868e11a0b7a7f54f4c32cc3546af64896c73851c5f30e61",
+     "name": "bartender-final3/ledger.json",
+     "sha256": "1043f0777810ae166a605bb8cf2d8dad7431f5f0ade609013861c276d2f657c6",
      "bytes": 18916
     }
    ],
@@ -61432,12 +61432,12 @@
     },
     {
      "name": "pfd2_chest4010.plt",
-     "sha256": "2c91afa875e0b74ca5253e1b396ae0f3fab92bc2d9b48ddca05c2d898fccb007",
+     "sha256": "40e0ce2715b17408885e3e074c42714a380bb3045be0eb634b13568f6eeeb19c",
      "bytes": 2097176
     },
     {
      "name": "pfd2_chest4010n.tga",
-     "sha256": "eab98feb6dba3927ca97ba664943b86b665ae11d05eb20a88e90a65552759842",
+     "sha256": "9b4757cdf685bae40d944f9f0a6b9aa7b8881feddc7b424b41d8b4bd7110118b",
      "bytes": 786450
     },
     {
@@ -61593,7 +61593,7 @@
    },
    "brief": null,
    "bake": {
-    "sha256": "bbec260da1d2edb425c6d93b43bc959ec902a678438a73fe08e6c3a4c34b6fec",
+    "sha256": "c0ec525e324585c4cf530e48a29be3060dd5b602ef10db500db1d4ee0bf38292",
     "materials": [],
     "triangles": {
      "chest": 6626,
@@ -61611,8 +61611,8 @@
    },
    "records": [
     {
-     "name": "bartender-final2/ledger.json",
-     "sha256": "787c822ee62f28d2a868e11a0b7a7f54f4c32cc3546af64896c73851c5f30e61",
+     "name": "bartender-final3/ledger.json",
+     "sha256": "1043f0777810ae166a605bb8cf2d8dad7431f5f0ade609013861c276d2f657c6",
      "bytes": 18916
     }
    ],
@@ -61689,12 +61689,12 @@
     },
     {
      "name": "pfe0_chest4010.plt",
-     "sha256": "0a80f16b8dfe047e6c93f8b37266eea2b900cc9d4b07542516a7d9df366de6d9",
+     "sha256": "aec6cae2190621be6f9c46060114cf316abfe366a8cbe4cfb76522963326405e",
      "bytes": 524312
     },
     {
      "name": "pfe0_chest4010n.tga",
-     "sha256": "dfa34c81a87fee1752e01e710cf8f99a8f0204c2f31a2f7777142f0081131c5d",
+     "sha256": "19e08b28728883cc2da6f95693d774003d2d1d0950ada1d908e4542218bd5b9a",
      "bytes": 786450
     },
     {
@@ -61850,7 +61850,7 @@
    },
    "brief": null,
    "bake": {
-    "sha256": "279859487ff8660f916406ebda38abc035950d4dad931489c77d52456fe02c4d",
+    "sha256": "e206bb388f670262a7ffbea853879ce1972a435c19d4e3cfbc1af859c8d4aca5",
     "materials": [],
     "triangles": {
      "chest": 6149,
@@ -61868,8 +61868,8 @@
    },
    "records": [
     {
-     "name": "bartender-final2/ledger.json",
-     "sha256": "787c822ee62f28d2a868e11a0b7a7f54f4c32cc3546af64896c73851c5f30e61",
+     "name": "bartender-final3/ledger.json",
+     "sha256": "1043f0777810ae166a605bb8cf2d8dad7431f5f0ade609013861c276d2f657c6",
      "bytes": 18916
     }
    ],
@@ -61946,12 +61946,12 @@
     },
     {
      "name": "pfe2_chest4010.plt",
-     "sha256": "a3f875fdee6f76840c0e85ae709464c4b1a282c44a51292a4fcacc1f182792fa",
+     "sha256": "051888e5ff309329ca3a55f98a90bb7575efdcd70def19b793aa14b4fd70b025",
      "bytes": 2097176
     },
     {
      "name": "pfe2_chest4010n.tga",
-     "sha256": "a559546fb79ec79d32c768b57f9abbeee169c0dc77ea7e8fce968d1a96079a18",
+     "sha256": "8c6a1076252168d5dcbb5417f2e758d8826ef35628c791415baa7e01a84d269c",
      "bytes": 786450
     },
     {
@@ -62107,7 +62107,7 @@
    },
    "brief": null,
    "bake": {
-    "sha256": "c16df6bed27a12e57d09ecc1987e8b9e35163dfa4c1eaead1a3391e91a9c1b7c",
+    "sha256": "ad7e50598bf5aded6dcd03efca59a2d870fed133179262237f45b79126a9bb14",
     "materials": [],
     "triangles": {
      "chest": 6558,
@@ -62125,8 +62125,8 @@
    },
    "records": [
     {
-     "name": "bartender-final2/ledger.json",
-     "sha256": "787c822ee62f28d2a868e11a0b7a7f54f4c32cc3546af64896c73851c5f30e61",
+     "name": "bartender-final3/ledger.json",
+     "sha256": "1043f0777810ae166a605bb8cf2d8dad7431f5f0ade609013861c276d2f657c6",
      "bytes": 18916
     }
    ],
@@ -62203,12 +62203,12 @@
     },
     {
      "name": "pfg0_chest4010.plt",
-     "sha256": "620bc766a8c1dd84b66782a62ecee525e69b98c286feb7ca4b54d3cbdf4b4426",
+     "sha256": "76ad158c442ec87276684fdc7b6474ccf8564626c8b7e67347c7a3b2090a47fe",
      "bytes": 2097176
     },
     {
      "name": "pfg0_chest4010n.tga",
-     "sha256": "9816835bcd6ecbd04702e319c1a58dcfab63a9b10f4f23659e7735b8c1d2b659",
+     "sha256": "dd68562aa781cb9a857ba2fba173d50a9db15962469a03e3aa6a051c89320663",
      "bytes": 786450
     },
     {
@@ -62364,7 +62364,7 @@
    },
    "brief": null,
    "bake": {
-    "sha256": "a0256bede3fe9de1e218dfa244d066f0ec4812c27b59aac4f158e2f605d59277",
+    "sha256": "3b32749d7be00ac7eb865868b445a31183c96120609b02e467975b216964f63a",
     "materials": [],
     "triangles": {
      "chest": 6301,
@@ -62382,8 +62382,8 @@
    },
    "records": [
     {
-     "name": "bartender-final2/ledger.json",
-     "sha256": "787c822ee62f28d2a868e11a0b7a7f54f4c32cc3546af64896c73851c5f30e61",
+     "name": "bartender-final3/ledger.json",
+     "sha256": "1043f0777810ae166a605bb8cf2d8dad7431f5f0ade609013861c276d2f657c6",
      "bytes": 18916
     }
    ],
@@ -62460,12 +62460,12 @@
     },
     {
      "name": "pfg2_chest4010.plt",
-     "sha256": "defe9ea66dcbc2487f1d9b708921f4877d11170c42e96b85a3e6dc18ddbed400",
+     "sha256": "861897dc8478b60194f748bbed8e3be5b844620fe851623fd12330c5caee6e39",
      "bytes": 2097176
     },
     {
      "name": "pfg2_chest4010n.tga",
-     "sha256": "f5b11271ca00233f49221a89a3b7e91a617d9341545e1e30f16bd7d6eed3d947",
+     "sha256": "76b16cc4036f6350010a1006c9db8d44ee812568305d43465c039c92c95174c7",
      "bytes": 786450
     },
     {
@@ -62621,7 +62621,7 @@
    },
    "brief": null,
    "bake": {
-    "sha256": "6f6ed8ee6d068cc48216ed14f88c99eb96c494a1405d18e4cc8c498160ba1048",
+    "sha256": "bb5b3ee6282d9f98c360a4cc4ef12044a225c9ff7ee71e2cfe9e03bd8e688865",
     "materials": [],
     "triangles": {
      "chest": 6579,
@@ -62639,8 +62639,8 @@
    },
    "records": [
     {
-     "name": "bartender-final2/ledger.json",
-     "sha256": "787c822ee62f28d2a868e11a0b7a7f54f4c32cc3546af64896c73851c5f30e61",
+     "name": "bartender-final3/ledger.json",
+     "sha256": "1043f0777810ae166a605bb8cf2d8dad7431f5f0ade609013861c276d2f657c6",
      "bytes": 18916
     }
    ],
@@ -62732,12 +62732,12 @@
     },
     {
      "name": "pfh0_chest4010.plt",
-     "sha256": "bcaa60b07550087ab84cf2c41a7b465feda19ce170023243e9ac6e1573fb0344",
+     "sha256": "dde90e0bda7d546684672485d66c60c8931dbfa1ab0b7b29858662115cdc8fe3",
      "bytes": 2097176
     },
     {
      "name": "pfh0_chest4010n.tga",
-     "sha256": "390239b9cc7b40562548b21bc2b56145d33dd8ec9c2101f9bca7d50a43e9885b",
+     "sha256": "e254dafe0f46fe0380d30ba83bede14c9792b62bdfc2431ba6c260daaed01e6f",
      "bytes": 786450
     },
     {
@@ -62893,7 +62893,7 @@
    },
    "brief": null,
    "bake": {
-    "sha256": "36829db20267c63f2441337fa1e4aa926f0c32ab0dc4be2e697cb779009a0e87",
+    "sha256": "1054338da9a03710f2fa7b35494af1cf7cdfc7ea41698efd506852a30b63ce36",
     "materials": [],
     "triangles": {
      "chest": 6196,
@@ -62911,8 +62911,8 @@
    },
    "records": [
     {
-     "name": "bartender-final2/ledger.json",
-     "sha256": "787c822ee62f28d2a868e11a0b7a7f54f4c32cc3546af64896c73851c5f30e61",
+     "name": "bartender-final3/ledger.json",
+     "sha256": "1043f0777810ae166a605bb8cf2d8dad7431f5f0ade609013861c276d2f657c6",
      "bytes": 18916
     }
    ],
@@ -62989,12 +62989,12 @@
     },
     {
      "name": "pfh2_chest4010.plt",
-     "sha256": "2c99eb95cdd9ba6638e96316362bcaa185e0289277f04f7c665087351849c39e",
+     "sha256": "450e17d3f366463c06d9ae00603e371d69fa93bf83b8fb6d8dbc2bb208bd67d4",
      "bytes": 2097176
     },
     {
      "name": "pfh2_chest4010n.tga",
-     "sha256": "a501a25208ef0ac2482231162afe7b7848d0ee7d3aeca0cb89546715b51c13ca",
+     "sha256": "72def19e9ce1efb2b7d1d655873f8c985b4ed95aa629efa12e9d499565666bb9",
      "bytes": 786450
     },
     {
@@ -63150,7 +63150,7 @@
    },
    "brief": null,
    "bake": {
-    "sha256": "e6a48ab970050dbbd48eb2456860826f33e57fe7b43e8a14bfd0b249cbdd31d6",
+    "sha256": "abfa57be0acaea79f81ce7566dc92fb5d3e82ea3a725232620105dba92cd2449",
     "materials": [],
     "triangles": {
      "chest": 6594,
@@ -63168,8 +63168,8 @@
    },
    "records": [
     {
-     "name": "bartender-final2/ledger.json",
-     "sha256": "787c822ee62f28d2a868e11a0b7a7f54f4c32cc3546af64896c73851c5f30e61",
+     "name": "bartender-final3/ledger.json",
+     "sha256": "1043f0777810ae166a605bb8cf2d8dad7431f5f0ade609013861c276d2f657c6",
      "bytes": 18916
     }
    ],
@@ -63246,12 +63246,12 @@
     },
     {
      "name": "pfo0_chest4010.plt",
-     "sha256": "e9e6c102194beebfd832e0600a6c39cab8334a53e574771ca7be05a94ddc6571",
+     "sha256": "6f7e87196f9703fd9fbe32eb0d1c71ffe9639fbede42f3c300fc0536482fe505",
      "bytes": 2097176
     },
     {
      "name": "pfo0_chest4010n.tga",
-     "sha256": "7289150837a06d50942cfe28ae3fcceea5f30173c63cc2dd7b1760fb537174a6",
+     "sha256": "b7a03e2ede5ff13124b7debdaad3240a19f2ac828672d70e191501066f7bf4a7",
      "bytes": 786450
     },
     {
@@ -63407,7 +63407,7 @@
    },
    "brief": null,
    "bake": {
-    "sha256": "98f8f045be70448a3b5835697a9ab23dcf245654f7e5233eb8c32cb8502fe052",
+    "sha256": "1248a7d8189473f3879ede7e1676e042ac72dbbb5166b704fad90f2e15462899",
     "materials": [],
     "triangles": {
      "chest": 6187,
@@ -63425,8 +63425,8 @@
    },
    "records": [
     {
-     "name": "bartender-final2/ledger.json",
-     "sha256": "787c822ee62f28d2a868e11a0b7a7f54f4c32cc3546af64896c73851c5f30e61",
+     "name": "bartender-final3/ledger.json",
+     "sha256": "1043f0777810ae166a605bb8cf2d8dad7431f5f0ade609013861c276d2f657c6",
      "bytes": 18916
     }
    ],
@@ -63503,12 +63503,12 @@
     },
     {
      "name": "pfo2_chest4010.plt",
-     "sha256": "8ee0152807145b54dc12723ae7c0fbbc70416dd03e0d28130fdad0fe84ee8b9d",
+     "sha256": "99de9efbb6c66646f73e07aa46ac2f612755e5f74d86886f9eedaffc2c9f83d0",
      "bytes": 2097176
     },
     {
      "name": "pfo2_chest4010n.tga",
-     "sha256": "8d2eaa65dc36c5b58fe54417fbbfe4f4552ffd9c93f1dadd7049092fd5a21ee4",
+     "sha256": "9ed14d462201891143bda56d58b8008695dd377d99a2c3b2e0579f9f5d48e3b1",
      "bytes": 786450
     },
     {
@@ -63664,7 +63664,7 @@
    },
    "brief": null,
    "bake": {
-    "sha256": "ab588526a0842c3cfc750d802037e581e1676e62e631bc13524a12d7c74d6272",
+    "sha256": "5fd533635baa138353e1c07a95b5978d33721b72d092d479265bfc076c65cdb5",
     "materials": [],
     "triangles": {
      "chest": 6202,
@@ -63682,8 +63682,8 @@
    },
    "records": [
     {
-     "name": "bartender-final2/ledger.json",
-     "sha256": "787c822ee62f28d2a868e11a0b7a7f54f4c32cc3546af64896c73851c5f30e61",
+     "name": "bartender-final3/ledger.json",
+     "sha256": "1043f0777810ae166a605bb8cf2d8dad7431f5f0ade609013861c276d2f657c6",
      "bytes": 18916
     }
    ],
@@ -63760,12 +63760,12 @@
     },
     {
      "name": "pmd0_chest4010.plt",
-     "sha256": "aade7d05a7e1d0e1dee259af69a1897d80dda67cb5d67ca09b6cb3e1cfceb76c",
+     "sha256": "a14b97fa820073b26982be68ccefce02e8c4573258deb62e6429d3a19bfb6798",
      "bytes": 2097176
     },
     {
      "name": "pmd0_chest4010n.tga",
-     "sha256": "078dd335bf69bae6ba199a321d6bdc9ff463c7b9bf8674bc52d778bde19117cb",
+     "sha256": "7da02c3feaf4810662de5cfcb65bda9467517f45380f272a3368c30f9f160b9f",
      "bytes": 786450
     },
     {
@@ -63921,7 +63921,7 @@
    },
    "brief": null,
    "bake": {
-    "sha256": "0611e9ec2a9a62b66a83dd30b7688fd9b4608b7e875004eb10ce37739c6b6c98",
+    "sha256": "c25d789f91ac3a7ef560b59fdf00ed19c53880dfd3c0caa73e3bb0cacf83977b",
     "materials": [],
     "triangles": {
      "chest": 6172,
@@ -63939,8 +63939,8 @@
    },
    "records": [
     {
-     "name": "bartender-final2/ledger.json",
-     "sha256": "787c822ee62f28d2a868e11a0b7a7f54f4c32cc3546af64896c73851c5f30e61",
+     "name": "bartender-final3/ledger.json",
+     "sha256": "1043f0777810ae166a605bb8cf2d8dad7431f5f0ade609013861c276d2f657c6",
      "bytes": 18916
     }
    ],
@@ -64017,12 +64017,12 @@
     },
     {
      "name": "pmd2_chest4010.plt",
-     "sha256": "94d78cb460e79e37f64c91ca3cd918f4e0a90843b1ee0c4167ebc2a186d9247b",
+     "sha256": "99cb5da3f99a8d62dacafe446beab936ac4f1fa2834135150d103d25cd7bd138",
      "bytes": 2097176
     },
     {
      "name": "pmd2_chest4010n.tga",
-     "sha256": "9628de71164b74e797f76c44f30ae05a2d1bd1db416416764e475f3d492048d5",
+     "sha256": "f3b1a9b8dfedcaf97f42fa63069b37c71fb7d8100893ea4e18a4dc74a967e44e",
      "bytes": 786450
     },
     {
@@ -64178,7 +64178,7 @@
    },
    "brief": null,
    "bake": {
-    "sha256": "dbc73380a2c9fd99b39c162d80a4eed9f42fde304cf46012b4e83da4834c013c",
+    "sha256": "055d26ffd379ac1a3f83c1ea73e4be0dec565c3150e3a8b25b4a6f13a8e66127",
     "materials": [],
     "triangles": {
      "chest": 6263,
@@ -64196,8 +64196,8 @@
    },
    "records": [
     {
-     "name": "bartender-final2/ledger.json",
-     "sha256": "787c822ee62f28d2a868e11a0b7a7f54f4c32cc3546af64896c73851c5f30e61",
+     "name": "bartender-final3/ledger.json",
+     "sha256": "1043f0777810ae166a605bb8cf2d8dad7431f5f0ade609013861c276d2f657c6",
      "bytes": 18916
     }
    ],
@@ -64274,12 +64274,12 @@
     },
     {
      "name": "pme0_chest4010.plt",
-     "sha256": "b9ff8e37072728613cb09493e536d904e891b7e8c2352d3af8dfe00b574a853c",
+     "sha256": "6009a17b1a500ababd096f8f27727e955d443d4cc965a150777b357b9e755b3d",
      "bytes": 2097176
     },
     {
      "name": "pme0_chest4010n.tga",
-     "sha256": "cfae002f0b00ad41e6e9bfba3728c1e14971e7c4a3ec7a1e4a9059d82aed7c43",
+     "sha256": "d822a2bfb134b5c2bbfea06a4aa925c03716f2e6e0a26a20fd09a4bafc5bfb0f",
      "bytes": 786450
     },
     {
@@ -64435,7 +64435,7 @@
    },
    "brief": null,
    "bake": {
-    "sha256": "88f93c801458a60b3bcb923c32048fd487499eb383ce1923a65f5d08370d7646",
+    "sha256": "b0697d843c89a2bda7f8b0260971e6925983b0ebaee320ee7f57676d6d688b0e",
     "materials": [],
     "triangles": {
      "chest": 6192,
@@ -64453,8 +64453,8 @@
    },
    "records": [
     {
-     "name": "bartender-final2/ledger.json",
-     "sha256": "787c822ee62f28d2a868e11a0b7a7f54f4c32cc3546af64896c73851c5f30e61",
+     "name": "bartender-final3/ledger.json",
+     "sha256": "1043f0777810ae166a605bb8cf2d8dad7431f5f0ade609013861c276d2f657c6",
      "bytes": 18916
     }
    ],
@@ -64531,12 +64531,12 @@
     },
     {
      "name": "pme2_chest4010.plt",
-     "sha256": "2481f560d81ecf96547243c464ab93072fce93eb76c89d2b8d7d7be65deb1ed3",
+     "sha256": "1ecb86b097168ee44695a34e83f3ea31b5f77fd70529b3054f22e5d7db24a233",
      "bytes": 2097176
     },
     {
      "name": "pme2_chest4010n.tga",
-     "sha256": "2088f60d5d12204a081208d05c0571b5caae72fbe9ca8e3059278e0bc972b478",
+     "sha256": "9e1f9fa8967b485710697c0858f251336676ff2e5b342a06eceea3dc8e51eaf7",
      "bytes": 786450
     },
     {
@@ -64692,7 +64692,7 @@
    },
    "brief": null,
    "bake": {
-    "sha256": "0df487bdf80867175e3818ee91c17791c67f0c3cc27b67c44e064c93b0571728",
+    "sha256": "5fbc79ec79e01f85cd0265992b1eb49fb53367e6cb4c573aec1ee8c575f452ff",
     "materials": [],
     "triangles": {
      "chest": 6157,
@@ -64710,8 +64710,8 @@
    },
    "records": [
     {
-     "name": "bartender-final2/ledger.json",
-     "sha256": "787c822ee62f28d2a868e11a0b7a7f54f4c32cc3546af64896c73851c5f30e61",
+     "name": "bartender-final3/ledger.json",
+     "sha256": "1043f0777810ae166a605bb8cf2d8dad7431f5f0ade609013861c276d2f657c6",
      "bytes": 18916
     }
    ],
@@ -64788,12 +64788,12 @@
     },
     {
      "name": "pmg0_chest4010.plt",
-     "sha256": "c9fe61c7ead97d05ccd9a6da33f4f0c548ecfe5887922e7b0e61d9040e8aa4cc",
+     "sha256": "ebac0272b3761e49ca95e77daf1dd39f66c6683596da2243e8015eec9871c1dd",
      "bytes": 2097176
     },
     {
      "name": "pmg0_chest4010n.tga",
-     "sha256": "111e49c2456135b401e9875d4c8b3b07d4809cc5d1bb0e4a229a42dd1161ddb8",
+     "sha256": "ad5b5e00942bca54e04ed78860cc16fe5f211924b461029a00bd2063df97b76d",
      "bytes": 786450
     },
     {
@@ -64949,7 +64949,7 @@
    },
    "brief": null,
    "bake": {
-    "sha256": "3e2653721ac1358355c913c2a0b330c3bda0d13ad1c40e4f497c828ea58594ad",
+    "sha256": "a7b584626e35bed0b2aa01f041908c3d941ea098301ea6c91992b2bade05eeb0",
     "materials": [],
     "triangles": {
      "chest": 6215,
@@ -64967,8 +64967,8 @@
    },
    "records": [
     {
-     "name": "bartender-final2/ledger.json",
-     "sha256": "787c822ee62f28d2a868e11a0b7a7f54f4c32cc3546af64896c73851c5f30e61",
+     "name": "bartender-final3/ledger.json",
+     "sha256": "1043f0777810ae166a605bb8cf2d8dad7431f5f0ade609013861c276d2f657c6",
      "bytes": 18916
     }
    ],
@@ -65045,12 +65045,12 @@
     },
     {
      "name": "pmg2_chest4010.plt",
-     "sha256": "de3aee0b215c560cf7e71c766f230835ea02a6f9b87d2787a6ef52aaab6e8e71",
+     "sha256": "a9f1d80421ad8487ccae07ee2a9d48ae8a066471412647f4a0469b21d3ba7707",
      "bytes": 2097176
     },
     {
      "name": "pmg2_chest4010n.tga",
-     "sha256": "a413be8dbcbfa1394d395ad3710f571caa62bed6ff0fbe6548e25c8a401fc642",
+     "sha256": "6d7d32a8e361f8140094bc4363215cebe18f0b9073ee855a533cc82dd1799f34",
      "bytes": 786450
     },
     {
@@ -65206,7 +65206,7 @@
    },
    "brief": null,
    "bake": {
-    "sha256": "821dace1d53ec95ef4ef9ae720f70fd11869c5ac313f8b0382e948e1c19d4e4e",
+    "sha256": "099e21dc35776f0244aafb3b33e8e70e519af71f1131c6805077aca0c91aa842",
     "materials": [],
     "triangles": {
      "chest": 6227,
@@ -65224,8 +65224,8 @@
    },
    "records": [
     {
-     "name": "bartender-final2/ledger.json",
-     "sha256": "787c822ee62f28d2a868e11a0b7a7f54f4c32cc3546af64896c73851c5f30e61",
+     "name": "bartender-final3/ledger.json",
+     "sha256": "1043f0777810ae166a605bb8cf2d8dad7431f5f0ade609013861c276d2f657c6",
      "bytes": 18916
     }
    ],
@@ -65312,12 +65312,12 @@
     },
     {
      "name": "pmh0_chest4010.plt",
-     "sha256": "be6e3fc17ec2b5692cc06c4481c3a294de3fdf39b9b859f62f8b32571032d57d",
+     "sha256": "475f89a7c894a3ba4ff966b93b247752c5b32a60a5bdc32f9a09906286857a57",
      "bytes": 2097176
     },
     {
      "name": "pmh0_chest4010n.tga",
-     "sha256": "b7fa212ac1ad3369f5641a7c78371ca876fe316246bda682ebffc29f4fde1793",
+     "sha256": "d7c7f85a1b3ba8ab3a9ec1ec54ff467d3cbb6314ba8e55c7880979342af9f992",
      "bytes": 786450
     },
     {
@@ -65473,7 +65473,7 @@
    },
    "brief": null,
    "bake": {
-    "sha256": "84b1d67d864c0d47d3574c24bff70bec8dfca630ae27cd61f80ebdc0640c0f97",
+    "sha256": "b3922b3c6d7a08cee905b2e644642db24e323e820df62b473129b79febf70b1a",
     "materials": [],
     "triangles": {
      "chest": 6194,
@@ -65491,8 +65491,8 @@
    },
    "records": [
     {
-     "name": "bartender-final2/ledger.json",
-     "sha256": "787c822ee62f28d2a868e11a0b7a7f54f4c32cc3546af64896c73851c5f30e61",
+     "name": "bartender-final3/ledger.json",
+     "sha256": "1043f0777810ae166a605bb8cf2d8dad7431f5f0ade609013861c276d2f657c6",
      "bytes": 18916
     }
    ],
@@ -65569,12 +65569,12 @@
     },
     {
      "name": "pmh2_chest4010.plt",
-     "sha256": "b899ba02929477c5ae3f0bfe45802aacb58c0ed6e20a1595bce65e38fd30ae6b",
+     "sha256": "54808f111bf2abfc3c83c754c3b36976c467531c16ba3e3cf858ba73295c23cd",
      "bytes": 2097176
     },
     {
      "name": "pmh2_chest4010n.tga",
-     "sha256": "1ddfb636b762e8de257440c756778c7eb7d6f6687d74daff90d2facb4b9cc373",
+     "sha256": "d9de08b530eaa151c79471c65dda75f64bcc643cd51787febd0637c5ec72be3a",
      "bytes": 786450
     },
     {
@@ -65730,7 +65730,7 @@
    },
    "brief": null,
    "bake": {
-    "sha256": "d0e1ac1a0a73dbdfbc3ba998e17d78451def718e8db879e454b0427f6a422098",
+    "sha256": "9155688d3f4ccec4f3ec61a62755753409252635e46c8faeaa69761c07dc5e0e",
     "materials": [],
     "triangles": {
      "chest": 6096,
@@ -65748,8 +65748,8 @@
    },
    "records": [
     {
-     "name": "bartender-final2/ledger.json",
-     "sha256": "787c822ee62f28d2a868e11a0b7a7f54f4c32cc3546af64896c73851c5f30e61",
+     "name": "bartender-final3/ledger.json",
+     "sha256": "1043f0777810ae166a605bb8cf2d8dad7431f5f0ade609013861c276d2f657c6",
      "bytes": 18916
     }
    ],
@@ -65826,12 +65826,12 @@
     },
     {
      "name": "pmo0_chest4010.plt",
-     "sha256": "a1fbff623363d22b6d2601a0ac9c9690505c5b8be65fb16a30917b3fe8072f24",
+     "sha256": "b1e14c73c0e0c6af8c8fdb97ce1b2cad4f9fb2c0550cff2608d183188bfea9c0",
      "bytes": 2097176
     },
     {
      "name": "pmo0_chest4010n.tga",
-     "sha256": "6435fb24834ed7baedf32ca5139dcfbb24a7638276c1a37d268b114535ace8a7",
+     "sha256": "1914b99d72efc14fca0a56c12f231bdcaa74c22ec6607ea4622ba2f14ed1afd9",
      "bytes": 786450
     },
     {
@@ -65987,7 +65987,7 @@
    },
    "brief": null,
    "bake": {
-    "sha256": "62ea9ca52987bfabd142ab7f6c48e64cb9e8c21e4c40480258e98ec39cbb5741",
+    "sha256": "b7b5e6ceceb50372c77519b02cd530e24069ab2226208df9c97873c57e2ea9b2",
     "materials": [],
     "triangles": {
      "chest": 6227,
@@ -66005,8 +66005,8 @@
    },
    "records": [
     {
-     "name": "bartender-final2/ledger.json",
-     "sha256": "787c822ee62f28d2a868e11a0b7a7f54f4c32cc3546af64896c73851c5f30e61",
+     "name": "bartender-final3/ledger.json",
+     "sha256": "1043f0777810ae166a605bb8cf2d8dad7431f5f0ade609013861c276d2f657c6",
      "bytes": 18916
     }
    ],
@@ -66083,12 +66083,12 @@
     },
     {
      "name": "pmo2_chest4010.plt",
-     "sha256": "3f91ec38fa38366c316ff87b9815e9fb0d8e4e8bd02db731cff959a876561b71",
+     "sha256": "2de5c33e558b9617758eef80fda8959fb389bcacaa469facad84af0286f7b404",
      "bytes": 2097176
     },
     {
      "name": "pmo2_chest4010n.tga",
-     "sha256": "93e3581718f88df76ac0ff0da797047cacc180198b83f86b595616705a87a066",
+     "sha256": "d3877b72dfe112c11056b64cc69a4b24b0f492f0c94b9f580bdf6365b56fff80",
      "bytes": 786450
     },
     {
