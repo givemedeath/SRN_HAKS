@@ -647,7 +647,8 @@
       "tools/shared_tools.py"
     ],
     "tools/envkit/onboard.py": [
-      "tools/envkit/reference.py"
+      "tools/envkit/reference.py",
+      "tools/envkit/sheet.py"
     ],
     "tools/envkit/placeables.py": [],
     "tools/envkit/preview_blender.py": [],
