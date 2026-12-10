@@ -3,13 +3,13 @@
   "status": "passed",
   "kind": "normal-weapon-release-validation",
   "date": "2026-11-03",
-  "updated": "2026-11-17",
-  "weaponDesigns": 46,
-  "blueprints": 48,
-  "weaponResources": 396,
-  "publicationPins": 397,
-  "modelsDecoded": 150,
-  "imagesChecked": 197,
+  "updated": "2026-12-08",
+  "weaponDesigns": 52,
+  "blueprints": 54,
+  "weaponResources": 691,
+  "publicationPins": 452,
+  "modelsDecoded": 168,
+  "imagesChecked": 220,
   "textureDependenciesResolved": true,
   "normalReleasePacks": [
     "srn_weapon",
@@ -18,14 +18,14 @@
   "builtArchives": [
     {
       "archive": "srn_weapon.hak",
-      "resources": 396,
-      "sha256": "5e6b7a7658ae99650cff77c2006d28e7fcbedefd25b760964bb67a2f26e25818",
+      "resources": 691,
+      "sha256": "dd0bb5f6b117002c4b8fa11a38916ecbe15e4e6ac553bff81963af9e73cc72d6",
       "exactPayload": true
     },
     {
       "archive": "srn_2da.hak",
-      "resources": 31,
-      "sha256": "363fdb2b5de88a2ae1c49f9334909b8a4e4f3ad03e67a7cdd3733e312dc06076",
+      "resources": 37,
+      "sha256": "6f0cc80d2c377da5692ae170bdf634f36051d569cc9db833b9a9399317bad331",
       "exactPayload": true
     },
     {
@@ -42,8 +42,8 @@
     },
     {
       "archive": "sw_weapon_w2.mod",
-      "resources": 128,
-      "sha256": "b1072c06e108bbb7f750e098b9139923d33cf5a6ffab167f5551726e56338da3",
+      "resources": 140,
+      "sha256": "15f0d4d877927ec26e516c606f9ca9fb153d69cd71b72ecda5addb6b830b29e2",
       "exactPayload": true
     }
   ],
@@ -93,13 +93,13 @@
     "22": {
       "MaxRange": [
         "100",
-        "151"
+        "161"
       ]
     },
     "61": {
       "MaxRange": [
         "52",
-        "77"
+        "99"
       ]
     },
     "13": {
@@ -389,6 +389,42 @@
         "sw11_f4"
       ],
       "note": "Published with tools.itemkit.publish. The new comparison reviewers were not run in that module's client."
+    },
+    {
+      "date": "2026-12-08",
+      "items": [
+        "sr4-victorinox-memory-blade-92083024bb",
+        "sr4-az-150-stun-baton-6814da7647",
+        "sr4-colt-manhunter-c3eaecaa8e",
+        "sr4-steyr-tmp-351213c494",
+        "sr4-uzi-iv-bba70b9875",
+        "sr4-fn-har-7eed1f3941"
+      ],
+      "payloadsByteIdenticalToNativePackages": false,
+      "firingEffectModels": [
+        "wbwsl_b_089.mdl",
+        "wbwsl_b_099.mdl",
+        "wbwxh_t_019.mdl",
+        "wbwxh_t_029.mdl"
+      ],
+      "rebuiltArchivesPayloadExact": true,
+      "baseitemTableChanged": true,
+      "comparisonReviewers": [
+        "sw12_m0",
+        "sw12_f0",
+        "sw12_m1",
+        "sw12_f1",
+        "sw12_m2",
+        "sw12_f2",
+        "sw12_m3",
+        "sw12_f3",
+        "sw12_m4",
+        "sw12_f4",
+        "sw13_m0",
+        "sw13_f0"
+      ],
+      "note": "Published with tools.itemkit.publish. The new comparison reviewers were not run in that module's client."
     }
-  ]
+  ],
+  "ddsTwinsChecked": 8
 }
