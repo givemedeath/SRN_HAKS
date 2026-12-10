@@ -15,10 +15,10 @@
     "planter": {"kind": "prop", "type": "planter", "variant": "Stone block planter with an agave.", "subject": "stone block planter with an agave", "box": [278, 862, 374, 984]},
     "stone-bench": {"kind": "prop", "type": "bench", "variant": "Carved sandstone bench.", "subject": "carved sandstone bench", "box": [378, 895, 470, 982]},
     "secure-door": {"kind": "prop", "type": "door", "variant": "Heavy wooden double door with a painted Pueblo diamond in a steel frame.", "subject": "heavy wooden double door with a painted diamond in a steel frame", "box": [470, 842, 606, 984]},
-    "cargo-crates": {"kind": "prop", "type": "hard-case", "variant": "Three unmarked tan and grey cases.", "subject": "stack of three tan and grey cargo cases", "box": [610, 876, 704, 980]},
-    "trade-terminal": {"kind": "prop", "type": "access-terminal", "variant": "Dark console terminal with a tilted trade screen.", "subject": "dark console terminal with a tilted screen", "box": [706, 866, 792, 982]},
-    "comms-rack": {"kind": "prop", "type": "server-rack", "variant": "Open rack of radio and network gear with amber lights.", "subject": "open rack of radio and network gear", "box": [803, 852, 872, 982]},
-    "security-camera": {"kind": "prop", "type": "security-camera", "same": "denver-nexus/camera-post", "subject": "security camera on a short post", "box": [882, 860, 944, 978]},
-    "bollard-light": {"kind": "prop", "type": "bollard", "variant": "Stone bollard with a lantern top.", "subject": "stone bollard with a lantern top", "box": [954, 852, 1004, 978]}
+    "cargo-crates": {"kind": "prop", "type": "hard-case", "same": "pulse-tech/case-stack", "subject": "stack of three tan and grey cargo cases", "box": [610, 876, 704, 980]},
+    "trade-terminal": {"kind": "prop", "type": "access-terminal", "same": "saeder-krupp-yard/loading-console", "subject": "dark console terminal with a tilted screen", "box": [706, 866, 792, 982]},
+    "comms-rack": {"kind": "prop", "type": "server-rack", "same": "pulse-tech/server-rack", "subject": "open rack of radio and network gear", "box": [803, 852, 872, 982]},
+    "security-camera": {"kind": "prop", "type": "security-camera", "same": "stuffer-shack/security-camera", "subject": "security camera on a short post", "box": [882, 860, 944, 978]},
+    "bollard-light": {"kind": "prop", "type": "bollard", "same": "council-hall/security-bollard", "subject": "stone bollard with a lantern top", "box": [954, 852, 1004, 978]}
   }
 }
