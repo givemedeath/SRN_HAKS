@@ -11,7 +11,7 @@ the game install folder (the one holding `data/`). Everything under `output/` is
 
 | File | What it states |
 | --- | --- |
-| `tools/envkit/sets/<sheet>.json` | the sheet, and each asset's crop box, kind, type and subject; `same` where another sheet's model serves |
+| `tools/envkit/sets/<sheet>.json` | the sheet, and each asset's crop box, kind, type and subject; `same` where another sheet's model serves, `skip` where it is not made at all |
 | `tools/envkit/sets/<sheet>-meshy.json` | the plan: which assets go through Meshy, at what triangle target, under which ledger keys |
 | `tools/envkit/sets/<sheet>-built.json` | the flat props built here instead of generated: each one's shape, size, reference and the corners of the faces its picture shows |
 | `tools/envkit/sets/<sheet>-game.json` | each generated model's height, name, lit parts, retouching, and the building's tiles and door |
@@ -615,12 +615,24 @@ envkit onboard same    --sheets <sheets> --output <scratch>/same [--only <sheet>
 envkit onboard revise  --decisions <scratch>/decisions.txt
 ```
 
-`envkit props` lists the props of every onboarded sheet by type and refuses any shared type without a declared `same`
-or `variant` relation.
+`envkit props` lists the props of every onboarded sheet by type and refuses any shared type without a declared `same`,
+`variant` or `skip` relation. Its last line counts what is to make, what is reused and what is not made.
+
+An asset that is not made at all states `"skip"` with one line of why (`reference.SKIP`; user, 2026-12-10). It is for
+what `same` cannot say, since `same` names an envkit prop of the same type: a building that repeats a made building
+or is that building with another company's textures (`Reskin of ...`), and a prop a stock placeable covers
+(`Stock placeable: <label>, row <n>.`, the row of `srn_2da/placeables.2da`). A building is skipped view by view,
+all of its views together (`audit` tells a set skipped in part), and a view cut or turned from a skipped one is
+skipped with it. A skipped asset takes no `same`, `variant` or `unbranded`. A skipped prop keeps its type but is not
+its original, nothing is the `same` as it, and a type whose props are all skipped has no original. `envkit crops`,
+`reference` and `local` pass a skipped asset over and refuse one named (there is no `--same` for it: take the mark
+off with `^` first), a Meshy plan that names one is refused, and `sheet status` does not tell it as unplanned.
 
 A type can be closed (`reference.CLOSED`): it has designs enough, and a set that states another made prop of it is
 refused with the props to choose a `same` from. `dumpster` is closed after the Happenstance nightclub's (user,
-2026-11-24: "I'm pretty sure we have enough dumpsters now, make sure we don't do anymore after this one").
+2026-11-24: "I'm pretty sure we have enough dumpsters now, make sure we don't do anymore after this one"), and
+`bollard` since 2026-12-10 (user, 2026-12-04: the packs hold about ten). A skipped prop of a closed type is
+accepted: nothing is made.
 
 `boxes` proposes a numbered box round each thing drawn on the sheet (T for the building views, P for the prop
 set). A spec names them, one block a sheet:
@@ -633,7 +645,8 @@ gate | vehicle-gate | ~Branding: Gate with the yard's name. | sliding yard gate 
 ```
 
 The third field is empty for the original of its type, `=set/asset` for a prop another sheet's model serves,
-`~what differs` for a variant and `~!what differs` for a variant drawn unbranded. `sets` writes the set files
+`~what differs` for a variant, `~!what differs` for a variant drawn unbranded and `-why` for a prop that is not
+made (`skip`), which a building view takes too. `sets` writes the set files
 and refuses a spec the kit would not accept with the sets already there (a type shared without saying so, a box
 off the sheet); a set that exists is not written over. `crops` shows each name on its crop, `overlay` every
 sheet with its boxes on it, `audit` what a reading would not catch (the sheet changed, boxes overlapping, a
@@ -644,7 +657,8 @@ it or none:
 ```
 <sheet>/<asset> | =set/asset            the same as that prop
 <sheet>/<asset> | ~what differs         a variant (~! drawn unbranded)
-<sheet>/<asset> | ^                     the original of its type
+<sheet>/<asset> | -why                  not made, with this line of why (a prop or a building view)
+<sheet>/<asset> | ^                     the original of its type; a skipped asset is made after all
 <sheet>/<asset> | !                     drawn unbranded
 <sheet>/<asset> | type <name>           another type
 <sheet>/<asset> | box x0 y0 x1 y1       another crop box

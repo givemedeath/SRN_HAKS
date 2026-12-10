@@ -1,0 +1,28 @@
+# envkit sheet review, 2026-12-10: buildings that are not made (the skip mark, `-why`). The reviews before this one
+# could only state a prop the same as another envkit prop of its type, and a building has no type.
+# Drawings compared on the sheets; decided by the user 2026-12-10.
+# Applied with `envkit onboard revise` after 2026-12-10-dedup-corrections-7.txt.
+# Not here: Lone Star, Focused Consulting and Sports Medical (glass shopfronts, another shape than the depot) and
+# Chop Shop and Wuxing Terminal are kept and generated; the props a stock placeable may cover (chairs, exam tables,
+# sinks, fridges, most floodlights, display cases) wait until each is compared with the stock model by eye.
+
+# the fortified blocks of the Ares Depot family: the made depot (ares-depot) with each company's textures
+eagle-security/building-hero      | -Reskin of the made Ares Depot building: same mesh, this company's textures.
+eagle-security/building-front     | -Reskin of the made Ares Depot building: same mesh, this company's textures.
+eagle-security/building-rear      | -Reskin of the made Ares Depot building: same mesh, this company's textures.
+knight-errant-post/building-hero  | -Reskin of the made Ares Depot building: same mesh, this company's textures.
+knight-errant-post/building-front | -Reskin of the made Ares Depot building: same mesh, this company's textures.
+knight-errant-post/building-rear  | -Reskin of the made Ares Depot building: same mesh, this company's textures.
+zdf-command/building-hero         | -Reskin of the made Ares Depot building: same mesh, this company's textures.
+zdf-command/building-front        | -Reskin of the made Ares Depot building: same mesh, this company's textures.
+zdf-command/building-rear         | -Reskin of the made Ares Depot building: same mesh, this company's textures.
+
+# the Sioux checkpoint is the PCC customs station in its own colours
+sioux-checkpoint/building-hero  | -Reskin of the PCC Customs building (pcc-customs): same mesh, Sioux textures.
+sioux-checkpoint/building-front | -Reskin of the PCC Customs building (pcc-customs): same mesh, Sioux textures.
+sioux-checkpoint/building-rear  | -Reskin of the PCC Customs building (pcc-customs): same mesh, Sioux textures.
+
+# sheet 6 was drawn again for the Barrens as sheet 60, and that station is made
+shiawase-substation/building-hero  | -Repeats the made Shiawase Barrens power station (shiawase-barrens).
+shiawase-substation/building-front | -Repeats the made Shiawase Barrens power station (shiawase-barrens).
+shiawase-substation/building-rear  | -Repeats the made Shiawase Barrens power station (shiawase-barrens).

@@ -5,9 +5,9 @@
     "size": [1448, 1086]
   },
   "assets": {
-    "building-hero": {"kind": "building", "subject": "compact fortified grey security precinct with a glazed upper office, a hardened entry and a vehicle gate", "box": [0, 14, 925, 530], "notes": "Remove the title banner and all text outside the building."},
-    "building-front": {"kind": "building", "subject": "front elevation of a compact fortified security precinct", "box": [892, 125, 1220, 274]},
-    "building-rear": {"kind": "building", "subject": "rear service elevation of a compact fortified security precinct", "box": [925, 300, 1222, 465]},
+    "building-hero": {"kind": "building", "skip": "Reskin of the made Ares Depot building: same mesh, this company's textures.", "subject": "compact fortified grey security precinct with a glazed upper office, a hardened entry and a vehicle gate", "box": [0, 14, 925, 530], "notes": "Remove the title banner and all text outside the building."},
+    "building-front": {"kind": "building", "skip": "Reskin of the made Ares Depot building: same mesh, this company's textures.", "subject": "front elevation of a compact fortified security precinct", "box": [892, 125, 1220, 274]},
+    "building-rear": {"kind": "building", "skip": "Reskin of the made Ares Depot building: same mesh, this company's textures.", "subject": "rear service elevation of a compact fortified security precinct", "box": [925, 300, 1222, 465]},
     "reception-desk": {"kind": "prop", "type": "reception-desk", "variant": "Branding: grey desk under a canopy with the Eagle Security emblem wall.", "subject": "grey reception desk under a canopy with an emblem wall", "box": [5, 624, 275, 800]},
     "console-wall": {"kind": "prop", "type": "console-desk", "same": "ares-depot/surveillance-console", "subject": "monitoring console of six screens with a desk and a chair", "box": [276, 631, 488, 803]},
     "armory-rack": {"kind": "prop", "type": "weapon-rack", "same": "ares-depot/armory-rack", "subject": "open armoury rack of rifles and ammunition boxes", "box": [492, 620, 677, 802]},
