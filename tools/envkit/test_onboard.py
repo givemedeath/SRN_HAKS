@@ -155,6 +155,10 @@ class OnboardTests(unittest.TestCase):
                 onboard.revise(self.decide(text), self.sets)
             self.assertEqual((self.sets / 'yard.json').read_bytes(), before)
         self.assertEqual(onboard.revise(self.decide('yard/desk | -Stock placeable.\n'), self.sets), ['yard'])  # the plan does not make the desk
+        # A plan that did not load before the writing is not its doing, and a file that only looks like a plan is passed over.
+        (self.sets / 'yard-meshy.json').write_text(json.dumps({'set': 'yard', 'prefix': 'yd', 'props': {'crane': {'triangles': 8000}}}), encoding='utf-8')
+        (self.sets / 'notes.json').write_text(json.dumps({'set': ['yard'], 'prefix': 'x', 'props': {}}), encoding='utf-8')
+        self.assertEqual(onboard.revise(self.decide('yard/gate | box 290 510 470 650\n'), self.sets), ['yard'])
 
     def test_the_audit_reads_what_is_skipped(self):
         onboard.write_sets(self.spec, self.sheets, self.sets)

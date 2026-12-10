@@ -62,8 +62,23 @@ def concept_sets(sets):
 def _accepted(sets, texts):
     """Write set files, but only where the folder with them in it is one `reference.register` accepts and every Meshy
     plan of a set that is written still loads: a plan names props and building views of its set, and one of them
-    stated `same` or skipped since would only be found when the plan is next read, at `sheet status` or `submit`."""
+    stated `same` or skipped since would only be found when the plan is next read, at `sheet status` or `submit`. A
+    plan that does not load as the folder stands is not this writing's doing and does not hold it back."""
+    from . import sheet
     sets = Path(sets)
+
+    def plans(folder):
+        """{file name: why it does not load, or None} of the plans in a folder that are of a set being written."""
+        told = {}
+        for path in sorted(Path(folder).glob('*.json')):
+            plan = json.loads(path.read_text(encoding='utf-8'))
+            if isinstance(plan, dict) and {'set', 'prefix', 'props'} <= set(plan) and isinstance(plan['set'], str) and plan['set'] in texts:
+                try:
+                    sheet.load_plan(path); told[path.name] = None
+                except (ValueError, KeyError, TypeError, OSError) as error:  # a plan written by hand can be wrong in any way
+                    told[path.name] = str(error) or repr(error)
+        return told
+    before = plans(sets)
     with tempfile.TemporaryDirectory() as scratch:
         trial = Path(scratch)
         for path in sets.glob('*.json'):
@@ -71,14 +86,8 @@ def _accepted(sets, texts):
         for name, text in texts.items():
             (trial / f'{name}.json').write_bytes(text.encode('utf-8'))
         reference.register(trial)  # reads every set, and refuses a type shared without saying same or variant
-        from . import sheet
-        for path in sorted(trial.glob('*.json')):
-            plan = json.loads(path.read_text(encoding='utf-8'))
-            if isinstance(plan, dict) and {'set', 'prefix', 'props'} <= set(plan) and plan['set'] in texts:
-                try:
-                    sheet.load_plan(path)
-                except ValueError as error:
-                    require(False, f'The plan {path.name} makes what the set would no longer make: {error}')
+        for name, why in plans(trial).items():
+            require(why is None or before.get(name) is not None, f'The plan {name} makes what the set would no longer make: {why}')
     for name, text in texts.items():
         (sets / f'{name}.json').write_bytes(text.encode('utf-8'))
 
