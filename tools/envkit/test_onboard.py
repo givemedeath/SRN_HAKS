@@ -100,7 +100,8 @@ class OnboardTests(unittest.TestCase):
         onboard.write_sets(self.spec, self.sheets, self.sets); before = {path.name: path.read_bytes() for path in self.sets.glob('*.json')}
         self.assertEqual(onboard.revise(self.decide('# nothing\n'), self.sets), [])
         for said, text in (('No such asset', 'dock/crane | !\n'), ('Type console-desk needs one original', 'dock/desk | ^\n'), ('decided once', 'dock/desk | !\ndock/desk | ^\n'),
-                           ('has it already', '+ dock/desk | console-desk | =yard/desk | dock desk | 76 516 204 644\n'), ('its box alone', 'dock/building-hero | !\n'),
+                           ('has it already', '+ dock/desk | console-desk | =yard/desk | dock desk | 76 516 204 644\n'), ('A building view has its box to change', 'dock/building-hero | !\n'),
+                           ('A building view has its box to change', 'dock/building-hero | =yard/desk\n'), ('Type console-desk needs one original; the others say same or variant: dock/desk', 'yard/desk | -Stock placeable.\n'),
                            ('A rename is', '* console-desk\n'), ('No such action as `bx 1 2 3 4`', 'dock/desk | bx 1 2 3 4\n'), ('starts with set/asset', 'desk | !\n'), ('Crop box is outside', 'dock/desk | box 76 516 204 900\n')):
             with self.assertRaisesRegex(ValueError, said):
                 onboard.revise(self.decide('yard/gate | box 290 510 470 650\n' + text), self.sets)  # the good decision beside it is not written either
@@ -116,6 +117,42 @@ class OnboardTests(unittest.TestCase):
         self.assertNotIn('unbranded', reference.load_set(self.sets / 'dock.json')['assets']['desk'])
         self.assertEqual(onboard.revise(self.decide('dock/gate | ^ | type dock-gate\n'), self.sets), ['dock'])  # the original of a type of its own
         self.assertEqual(reference.load_set(self.sets / 'dock.json')['assets']['gate'], {'kind': 'prop', 'type': 'dock-gate', 'subject': 'dock gate', 'box': [296, 516, 464, 644]})
+
+    def test_a_review_marks_what_is_not_made(self):
+        """`-why` skips a prop or a building view (`reference.SKIP`); `^` and the other relations take the mark off."""
+        onboard.write_sets(self.spec, self.sheets, self.sets)
+        self.spec.write_text('@ dock 08\nbuilding-hero | B | -Repeats the yard\'s warehouse. | dock shed | 96 56 524 364\ndesk | console-desk | -Stock placeable: an office desk. | dock desk | 76 516 204 644\n'
+                             'gate | vehicle-gate | ~!Dock gate. | dock gate | 296 516 464 644\n', encoding='utf-8')
+        self.assertEqual(onboard.write_sets(self.spec, self.sheets, self.sets), {'dock': 3}); dock = reference.load_set(self.sets / 'dock.json')['assets']
+        self.assertEqual(dock['building-hero'], {'kind': 'building', 'skip': 'Repeats the yard\'s warehouse.', 'subject': 'dock shed', 'box': [96, 56, 524, 364]})
+        self.assertEqual(dock['desk'], {'kind': 'prop', 'type': 'console-desk', 'skip': 'Stock placeable: an office desk.', 'subject': 'dock desk', 'box': [76, 516, 204, 644]})
+        self.assertEqual(list(json.loads((self.sets / 'dock.json').read_text(encoding='utf-8'))['assets']['desk']), ['kind', 'type', 'skip', 'subject', 'box'])  # in the layout's order
+        found = reference.register(self.sets); self.assertEqual((found['make'], found['reuse'], found['skip']), (3, 0, 1))
+        self.assertEqual(onboard.revise(self.decide('dock/gate | -Stock placeable: a gate.\n'), self.sets), ['dock'])  # a variant drawn unbranded, now not made at all
+        self.assertEqual(reference.load_set(self.sets / 'dock.json')['assets']['gate'], {'kind': 'prop', 'type': 'vehicle-gate', 'skip': 'Stock placeable: a gate.', 'subject': 'dock gate', 'box': [296, 516, 464, 644]})
+        self.assertEqual(onboard.revise(self.decide('dock/gate | =yard/gate\ndock/building-hero | ^\nyard/building-hero | -Not wanted.\n'), self.sets), ['dock', 'yard'])
+        dock, yard = (reference.load_set(self.sets / f'{name}.json')['assets'] for name in ('dock', 'yard'))
+        self.assertEqual((dock['gate'].get('same'), 'skip' in dock['gate'], 'skip' in dock['building-hero'], yard['building-hero']['skip']), ('yard/gate', False, False, 'Not wanted.'))
+        self.assertEqual(onboard.revise(self.decide('dock/desk | ^\nyard/desk | =dock/desk\n'), self.sets), ['dock', 'yard'])  # made after all, and the original
+        self.assertEqual(reference.register(self.sets)['types']['console-desk'], {'original': ['dock/desk'], 'variant': [], 'same': ['yard/desk'], 'skip': []})
+        with self.assertRaisesRegex(ValueError, 'A relation is'):
+            onboard.revise(self.decide('dock/desk | -\n'), self.sets)
+
+    def test_the_audit_reads_what_is_skipped(self):
+        onboard.write_sets(self.spec, self.sheets, self.sets)
+        onboard.revise(self.decide('yard/desk | -Stock placeable: an Ares desk\n+ yard/building-rear | console-desk | | rear | 600 60 700 300\n'), self.sets)
+        path = self.sets / 'yard.json'; data = json.loads(path.read_text(encoding='utf-8'))
+        data['assets']['building-rear'] = {'kind': 'building', 'skip': 'Not wanted.', 'subject': 'rear', 'box': [600, 60, 700, 300]}; path.write_text(onboard.layout(data['sheet'], data['assets']), encoding='utf-8')
+        found = onboard.audit(self.sets, self.sheets)['findings']
+        self.assertEqual(found['no full stop'], ['yard/desk skip: Stock placeable: an Ares desk'])  # a reason is a sentence, as a variant's line is
+        self.assertNotIn('brand word in an unbranded prop', found)  # what is not made carries no mark
+        self.assertEqual(found['building views skipped in part'], ['yard'])  # a building is made from its views together
+        pages = onboard.overlay(self.sets, self.sheets, self.root / 'out' / 'overlay')
+        with Image.open(pages[0]) as page:
+            self.assertIn(onboard.SKIPPED, {colour for _, colour in page.convert('RGB').getcolors(1 << 20)})
+        self.assertEqual(onboard.type_page(self.sets, self.sheets, self.root / 'out' / 'types.png', ['vehicle-gate']), 1)
+        with self.assertRaisesRegex(ValueError, 'No made prop is of type console-desk'):  # the skipped desk is not drawn
+            onboard.type_page(self.sets, self.sheets, self.root / 'out' / 'types.png', ['console-desk'])
 
     def test_the_shipped_sets_are_in_the_layout_a_revision_writes(self):
         """`revise` writes a set only where its text changes: a set out of the layout would be rewritten by any review."""

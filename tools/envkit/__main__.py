@@ -51,16 +51,16 @@ def command_crops(args):
     # A cut is shown as it will be redrawn where the chosen references are given, else by its box on the sheet.
     rows = {name: str(reference.source(data, name, sheet, args.selected, Path(args.output) / f'{name}.png') if args.selected
                       else reference.crop(sheet, asset['box'], Path(args.output) / f'{name}.png'))
-            for name, asset in data['assets'].items() if (name in args.asset if args.asset else 'same' not in asset)}
+            for name, asset in data['assets'].items() if (name in args.asset if args.asset else 'same' not in asset and reference.SKIP not in asset)}
     print(json.dumps(rows, indent=1))
 
 
 def command_props(args):
-    """The props of every onboarded sheet by type; fails when a type is shared without saying same or variant."""
+    """The props of every onboarded sheet by type; fails when a type is shared without saying same, variant or skip."""
     found = reference.register(args.sets)
     for kind, rows in found['types'].items():
-        print(kind + ': ' + ' '.join(rows['original'] + ['variant ' + key for key in rows['variant']] + ['same ' + key for key in rows['same']]))
-    print(f"{found['make']} to make, {found['reuse']} reused")
+        print(kind + ': ' + ' '.join(rows['original'] + ['variant ' + key for key in rows['variant']] + ['same ' + key for key in rows['same']] + ['skip ' + key for key in rows[reference.SKIP]]))
+    print(f"{found['make']} to make, {found['reuse']} reused, {found[reference.SKIP]} not made")
 
 
 def command_reference(args):
