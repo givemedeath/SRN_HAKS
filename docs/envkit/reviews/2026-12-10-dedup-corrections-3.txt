@@ -1,0 +1,38 @@
+# envkit sheet review, third corrections of 2026-12-10. Applied with `envkit onboard revise` after
+# 2026-12-10-dedup-corrections-2.txt. The Shiawase Barrens sheet was not at hand, so props pointed at its
+# props could not be looked at; those that differ by description keep a prop of their own.
+
+# power-cabinet: the Barrens switchgear is rusted and tagged; the clean multi-bay cabinets share one of their own
+neonet-hub/battery-cabinet | ~!Three-bay UPS cabinet with status screens.
+shiawase-substation/breaker-cabinet | =neonet-hub/battery-cabinet
+
+# tool-chest: the red drawer chest is the original again; the Barrens cart serves the Smuggling Tunnel hand cart only
+street-doc/tool-cabinet | ^
+shiawase-barrens/tool-cart | ~!Red rolling cart with bolt cutters, cable coils and a hard hat.
+chop-shop/tool-chest | =street-doc/tool-cabinet
+mesametric-facility/tool-cabinet | =street-doc/tool-cabinet
+mitsuhama-lab/tool-chest | =street-doc/tool-cabinet
+
+# props of another shape or regional style
+hub-access/wedge-barrier | ~Low concrete wedge block.
+koshari-trading-house/trade-terminal | ~Dark console terminal with a tilted trade screen.
+koshari-trading-house/bollard-light | ~Stone bollard with a lantern top.
+
+# hard-case: a stack of three is the stack, not the single case
+water-reclamation/service-crate | =pulse-tech/case-stack
+
+# door: the clean corporate service doors are the clean framed door, not the rusted leaf
+focused-consulting/service-door | =evo-clinic/security-door
+horizon-studio/service-door | =evo-clinic/security-door
+
+# By hand, since a decision has no action for it: the drawing notes of nine props that are now `same` were
+# removed (`envkit onboard audit` reports a same with notes) and the three sets laid out again:
+#   council-hall/access-control-pedestal
+#   council-hall/concrete-planter-barrier
+#   council-hall/information-kiosk
+#   council-hall/public-address-speaker
+#   council-hall/public-bench
+#   council-hall/rooftop-antenna-cluster
+#   council-hall/roped-queue-stanchions
+#   happenstance/trideo-kiosk
+#   water-reclamation/service-crate

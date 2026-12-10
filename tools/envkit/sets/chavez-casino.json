@@ -16,12 +16,12 @@
     "entry-turnstile": {"kind": "prop", "type": "turnstile", "same": "rtg-station/turnstile-bank", "subject": "row of waist-high turnstiles", "box": [1102, 629, 1312, 743]},
     "amusement-arch": {"kind": "prop", "type": "entry-arch", "subject": "weathered amusement park entry arch with marquee bulbs and a star", "box": [1328, 581, 1519, 758]},
     "security-desk": {"kind": "prop", "type": "console-desk", "variant": "Curved gilded security desk under a wall of camera screens.", "subject": "curved gilded security desk under a wall of camera screens", "box": [4, 808, 269, 966]},
-    "velvet-stanchions": {"kind": "prop", "type": "stanchions", "variant": "Brass posts with a red velvet rope.", "subject": "pair of brass stanchions with a red velvet rope", "box": [277, 839, 429, 960]},
+    "velvet-stanchions": {"kind": "prop", "type": "stanchions", "subject": "pair of brass stanchions with a red velvet rope", "box": [277, 839, 429, 960]},
     "money-counter": {"kind": "prop", "type": "money-counter", "subject": "banknote counting machine with stacks of notes", "box": [439, 838, 574, 959]},
     "casino-sign": {"kind": "prop", "type": "storefront-sign", "variant": "Branding: gilded neon Chavez Family Casino sign with card suits.", "subject": "wall-mounted neon sign reading Chavez Family Casino", "box": [581, 809, 827, 960]},
-    "service-door": {"kind": "prop", "type": "door", "variant": "Steel door with a mesh window, a keypad and hazard stripes in a concrete wall section.", "subject": "guarded steel service door in a concrete wall section", "box": [837, 809, 1008, 962]},
+    "service-door": {"kind": "prop", "type": "door", "same": "happenstance/service-door", "subject": "guarded steel service door in a concrete wall section", "box": [837, 809, 1008, 962]},
     "neon-pylon": {"kind": "prop", "type": "neon-sign", "variant": "Art-deco neon spade pylon in a planter.", "subject": "art-deco neon pylon with a spade in a planter", "box": [1031, 796, 1188, 962]},
     "surveillance-camera": {"kind": "prop", "type": "security-camera", "same": "stuffer-shack/security-camera", "subject": "wall-mounted security camera", "box": [1198, 821, 1326, 930]},
-    "supply-crate": {"kind": "prop", "type": "hard-case", "variant": "Branding: wheeled black road case lettered Casino Supplies.", "subject": "wheeled black road case", "box": [1346, 826, 1521, 963]}
+    "supply-crate": {"kind": "prop", "type": "hard-case", "same": "horizon-studio/road-case", "subject": "wheeled black road case", "box": [1346, 826, 1521, 963]}
   }
 }

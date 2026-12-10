@@ -1,0 +1,381 @@
+# envkit sheet review, 2026-12-09: props to stop making because a made prop (or one kept to make) serves.
+# 197 props become `same`; 57 more that were already `same` follow their target. Applied 2026-12-09 with
+# `envkit onboard revise`; corrected by 2026-12-10-dedup-corrections.txt,
+# -corrections-2.txt, -corrections-3.txt, -corrections-4.txt, -corrections-5.txt, -corrections-6.txt and -corrections-7.txt, applied after it
+# in that order.
+# Targets were chosen from the sheet drawings by family and from the set subjects per prop; check any pairing
+# with `envkit onboard same`. `^` moves a type's original to a made prop where the old original is dropped.
+# Not here, because a set can only name another set's prop of the same type: props covered only by stock
+# placeables (chairs, exam tables, sinks, fridges, most floodlights, display cases), buildings, and anything
+# for code (signs, desks, booths, turnstiles, roller doors, bookcases).
+
+# hard-case: same case, different mark; kept: draco-foundation/artifact-trunk, horizon-studio/road-case (the one wheeled road case)
+ares-depot/gear-crate | ^
+aztechnology-compound/biohazard-crate | =ares-depot/gear-crate
+coffin-hotel/stash-crate              | =ares-depot/gear-crate
+docwagon-station/supply-crate         | =ares-depot/gear-crate
+evo-clinic/supply-crate               | =ares-depot/gear-crate
+knight-errant-post/armored-crate      | =ares-depot/gear-crate
+lone-star-precinct/supply-crate       | =ares-depot/gear-crate
+neonet-hub/secure-crate               | =ares-depot/gear-crate
+renraku-node/delivery-crate           | =ares-depot/gear-crate
+shiawase-substation/service-crate     | =ares-depot/gear-crate
+spiritech-facility/service-crate      | =ares-depot/gear-crate
+street-doc/medical-crate              | =ares-depot/gear-crate
+utility-hub/service-crate             | =ares-depot/gear-crate
+warpdrive-campus/data-crate           | =ares-depot/gear-crate
+water-reclamation/service-crate       | =ares-depot/gear-crate
+eagle-security/weapons-case           | =happenstance/gear-case
+denver-nexus/crates                   | =pulse-tech/case-stack
+koshari-trading-house/cargo-crates    | =pulse-tech/case-stack
+pcc-customs/crate-stack               | =pulse-tech/case-stack
+sioux-checkpoint/crate-stack          | =pulse-tech/case-stack
+ucas-checkpoint/crate-stack           | =pulse-tech/case-stack
+smuggling-tunnel/cache-crates         | =pulse-tech/case-stack
+stuffer-shack/delivery-crates         | =pulse-tech/case-stack
+mitsuhama-lab/crate-set               | =saeder-krupp-yard/crate-set
+zdf-command/crate-set                 | =saeder-krupp-yard/crate-set
+chavez-casino/supply-crate            | =horizon-studio/road-case
+nabs-studio/road-case                 | =horizon-studio/road-case
+olympics-complex/production-cases     | =horizon-studio/road-case
+wuxing-terminal/rolling-crates        | =horizon-studio/road-case
+
+# access-terminal: same wedge kiosk, different logo; kept: denver-nexus/terminal-kiosk (CRT). The wall keypad is made as happenstance/access-panel, so it becomes the variant and mitsuhama-lab/keypad-terminal the same
+happenstance/access-panel | ~wall-mounted keypad access panel, the made one
+apex-plasmids/data-terminal          | =ares-depot/checkpoint-terminal
+council-hall/access-control-pedestal | =ares-depot/checkpoint-terminal
+council-hall/information-kiosk       | =ares-depot/checkpoint-terminal
+happenstance/trideo-kiosk            | =ares-depot/checkpoint-terminal
+hargreaves-clinic/records-terminal   | =ares-depot/checkpoint-terminal
+horizon-studio/access-kiosk          | =ares-depot/checkpoint-terminal
+hub-access/id-kiosk                  | =ares-depot/checkpoint-terminal
+hub-access/terminal-kiosk            | =ares-depot/checkpoint-terminal
+pcc-customs/permit-kiosk             | =ares-depot/checkpoint-terminal
+renraku-node/matrix-kiosk            | =ares-depot/checkpoint-terminal
+rtg-station/fare-terminal            | =ares-depot/checkpoint-terminal
+union-station/id-terminal            | =ares-depot/checkpoint-terminal
+koshari-trading-house/trade-terminal | =saeder-krupp-yard/loading-console
+pcc-customs/checkpoint-terminal      | =saeder-krupp-yard/loading-console
+mitsuhama-lab/keypad-terminal        | =happenstance/access-panel
+draco-foundation/keypad-panel        | =happenstance/access-panel
+penrose-library/card-reader          | =happenstance/access-panel
+hub-access/reader-panels             | =happenstance/access-panel
+# already the same as one of those: pointed at what replaces it
+council-hall/credential-scanner-podium | =ares-depot/checkpoint-terminal
+council-hall/lobby-id-scanner        | =ares-depot/checkpoint-terminal
+neonet-hub/matrix-kiosk              | =ares-depot/checkpoint-terminal
+sioux-checkpoint/checkpoint-terminal | =saeder-krupp-yard/loading-console
+sioux-checkpoint/permit-kiosk        | =ares-depot/checkpoint-terminal
+sports-medical/records-terminal      | =ares-depot/checkpoint-terminal
+warpdrive-campus/terminal-kiosk      | =ares-depot/checkpoint-terminal
+
+# comms-array: generate two rooftop clusters (renraku-node/comms-array mast and dishes; gridguide-center/sensor-cluster with the radome); kept too: olympics-complex/satellite-uplink (trailer), warpdrive-campus/comms-mast (lattice tower)
+nabs-studio/dish-cluster             | =renraku-node/comms-array
+neonet-hub/comms-unit                | =renraku-node/comms-array
+tbird-hangar/comms-mast              | =renraku-node/comms-array
+zdf-command/comms-mast               | =renraku-node/comms-array
+council-hall/rooftop-antenna-cluster | =gridguide-center/sensor-cluster
+zdf-command/sensor-unit              | =gridguide-center/sensor-cluster
+pcc-customs/comms-mast               | =warpdrive-campus/comms-mast
+hub-access/antenna                   | =happenstance/antenna-mast
+warpdrive-campus/uplink-dish         | =happenstance/satellite-dish
+# already the same as one of those: pointed at what replaces it
+sioux-checkpoint/comms-mast          | =warpdrive-campus/comms-mast
+
+# vehicle-gate: the seven post-and-sliding gates; left: centennial-airport/segment-gate, hub-access/fence-gate (chain link, for the fence builder)
+docwagon-station/security-gate   | =ares-depot/vehicle-gate
+lone-star-precinct/vehicle-gate  | =ares-depot/vehicle-gate
+wuxing-terminal/security-gate    | =ares-depot/vehicle-gate
+zdf-command/vehicle-gate         | =ares-depot/vehicle-gate
+knight-errant-post/security-gate | =saeder-krupp-yard/yard-gate
+shiawase-substation/gate-module  | =saeder-krupp-yard/yard-gate
+water-reclamation/utility-gate   | =saeder-krupp-yard/yard-gate
+
+# power-cabinet: same grey cabinets as the made ones
+happenstance/utility-cabinet | ^
+renraku-node/power-cabinet          | =happenstance/utility-cabinet
+eagle-security/service-cabinet      | =happenstance/utility-cabinet
+gridguide-center/signal-cabinet     | =happenstance/utility-cabinet
+parking-garage/utility-cabinet      | =happenstance/utility-cabinet
+shiawase-substation/battery-cabinet | =happenstance/utility-cabinet
+neonet-hub/battery-cabinet          | =shiawase-barrens/switchgear-cabinet
+shiawase-substation/breaker-cabinet | =shiawase-barrens/switchgear-cabinet
+shiawase-substation/junction-box    | =happenstance/electrical-box
+# already the same as one of those: pointed at what replaces it
+focused-consulting/utility-cabinet  | =happenstance/utility-cabinet
+rail-freight-yard/utility-cabinet   | =happenstance/utility-cabinet
+
+# console-desk: the six that repeat the made consoles; screen walls and plain desks left
+aztechnology-compound/surveillance-console | =ares-depot/surveillance-console
+hargreaves-clinic/monitoring-station       | =ares-depot/surveillance-console
+nabs-studio/editing-console                | =ares-depot/surveillance-console
+warpdrive-campus/operations-console        | =ares-depot/surveillance-console
+shiawase-substation/control-console        | =saeder-krupp-yard/office-desk
+tbird-hangar/control-desk                  | =saeder-krupp-yard/office-desk
+# already the same as one of those: pointed at what replaces it
+draco-foundation/research-console          | =ares-depot/surveillance-console
+hub-access/operations-console              | =ares-depot/surveillance-console
+penrose-library/librarian-desk             | =ares-depot/surveillance-console
+sports-medical/monitoring-station          | =ares-depot/surveillance-console
+water-reclamation/pump-control-console     | =saeder-krupp-yard/office-desk
+
+# rooftop-unit: left for code: mitsuhama-lab/rooftop-exhaust, renraku-node/cooling-unit, spiritech-facility/rooftop-unit
+centennial-airport/rooftop-unit       | =ares-depot/rooftop-unit
+denver-nexus/condenser                | =happenstance/ac-unit
+aztechnology-compound/rooftop-exhaust | =happenstance/hvac-small
+utility-hub/vent-unit                 | =happenstance/hvac-small
+neonet-hub/cooling-unit               | =happenstance/hvac-large
+shiawase-substation/rooftop-unit      | =happenstance/hvac-large
+evo-clinic/air-scrubber               | =stuffer-shack/rooftop-hvac
+hargreaves-clinic/air-scrubber        | =stuffer-shack/rooftop-hvac
+# already the same as one of those: pointed at what replaces it
+wuxing-terminal/rooftop-unit          | =happenstance/hvac-large
+
+# floodlight: only the three with a made or kept twin; the rest are covered by stock lamps, which a set cannot name
+mesametric-facility/floodlight-mast | =rail-freight-yard/light-tower
+centennial-airport/apron-light      | =parking-garage/light-pole
+utility-hub/floodlight-pole         | =parking-garage/light-pole
+# already the same as one of those: pointed at what replaces it
+chop-shop/floodlight-mast           | =rail-freight-yard/light-tower
+ghost-riders/floodlight-mast        | =rail-freight-yard/light-tower
+olympics-complex/light-tower        | =rail-freight-yard/light-tower
+
+# planter: kept: council-hall/illuminated-frontage-planter, one potted plant, ghostwalker and koshari stone planters
+happenstance/planter-indoor | ^
+hub-access/planter                    | =happenstance/planter-indoor
+union-station/planter                 | =happenstance/planter-indoor
+council-hall/concrete-planter-barrier | =council-hall/illuminated-frontage-planter
+draco-foundation/bamboo-plant         | =council-hall/potted-plant-large
+penrose-library/potted-plant          | =council-hall/potted-plant-large
+# already the same as one of those: pointed at what replaces it
+happenstance/planter-concrete         | =happenstance/planter-indoor
+hub-access/grass-planter              | =happenstance/planter-indoor
+penrose-library/stone-planter         | =council-hall/potted-plant-large
+
+# storage-cabinet: glass-door cabinets match the made reagent cabinet; kept: casquilho-imports/stash-cabinet, draco-foundation/credenza
+spiritech-facility/reagent-cabinet | ^
+street-doc/medical-cabinet             | =spiritech-facility/reagent-cabinet
+apex-plasmids/specimen-cabinet         | =spiritech-facility/reagent-cabinet
+aztechnology-compound/specimen-cabinet | =spiritech-facility/reagent-cabinet
+evo-clinic/med-cabinet                 | =spiritech-facility/reagent-cabinet
+lone-star-precinct/evidence-cabinet    | =spiritech-facility/reagent-cabinet
+mitsuhama-lab/parts-cabinet            | =spiritech-facility/reagent-cabinet
+street-doc/cyberware-storage           | =spiritech-facility/reagent-cabinet
+# already the same as one of those: pointed at what replaces it
+docwagon-station/med-locker            | =spiritech-facility/reagent-cabinet
+hargreaves-clinic/med-cabinet          | =spiritech-facility/reagent-cabinet
+sports-medical/medicine-cabinet        | =spiritech-facility/reagent-cabinet
+
+# shelf-unit: steel racks only; bookcases are left for code
+mesametric-facility/parts-rack     | =ghost-riders/parts-rack
+wuxing-terminal/warehouse-shelving | =ghost-riders/parts-rack
+street-doc/supply-shelving         | =iron-sight-arms/ammo-shelf
+# already the same as one of those: pointed at what replaces it
+street-doc/chem-storage            | =iron-sight-arms/ammo-shelf
+
+# workbench: tool-wall benches; inspection tables are left for code, apex-plasmids/lab-bench kept
+chop-shop/heavy-workbench          | =ghost-riders/repair-bench
+street-doc/workbench               | =ghost-riders/repair-bench
+tbird-hangar/maintenance-workbench | =ghost-riders/repair-bench
+mitsuhama-lab/robotics-workbench   | =pulse-tech/repair-bench
+# already the same as one of those: pointed at what replaces it
+gridguide-center/maintenance-workbench | =ghost-riders/repair-bench
+
+# door: plain service doors; ornate, airlock and strongroom doors left
+aztechnology-compound/service-door | =happenstance/service-door
+chavez-casino/service-door         | =happenstance/service-door
+nabs-studio/service-door           | =happenstance/service-door
+penrose-library/service-door       | =happenstance/service-door
+penrose-library/staff-door         | =happenstance/service-door
+smuggling-tunnel/service-door      | =happenstance/service-door
+talismonger/service-door           | =happenstance/service-door
+apex-plasmids/keypad-door          | =happenstance/service-door
+evo-clinic/security-door           | =happenstance/service-door
+hub-access/security-door           | =shiawase-barrens/bulkhead-door
+# already the same as one of those: pointed at what replaces it
+casquilho-imports/service-door     | =happenstance/service-door
+eagle-security/side-door           | =happenstance/service-door
+focused-consulting/service-door    | =happenstance/service-door
+hargreaves-clinic/security-door    | =happenstance/service-door
+horizon-studio/service-door        | =happenstance/service-door
+weekday-eclipse/service-door       | =happenstance/service-door
+
+# bench: left: hargreaves-clinic/waiting-seats (a sofa group), koshari-trading-house/stone-bench
+council-hall/public-bench    | =night-bazaar/bench
+hub-access/bench             | =night-bazaar/bench
+penrose-library/bench        | =night-bazaar/bench
+sports-medical/waiting-seats | =pulse-tech/bench
+street-doc/waiting-seats     | =pulse-tech/bench
+# already the same as one of those: pointed at what replaces it
+coffin-hotel/bench           | =pulse-tech/bench
+council-hall/visitor-seating-cluster | =night-bazaar/bench
+union-station/station-seating | =night-bazaar/bench
+
+# sofa
+happenstance/lounge-sofa | ^
+draco-foundation/sofa | =happenstance/lounge-sofa
+penrose-library/sofa  | =happenstance/lounge-sofa
+
+# armchair
+happenstance/lounge-chair | ^
+penrose-library/armchairs | =happenstance/lounge-chair
+
+# stool
+happenstance/bar-stool-round | ^
+street-doc/doc-stool | =happenstance/bar-stool-round
+
+# concrete-barrier
+aztechnology-compound/warning-barrier | =ares-depot/concrete-barrier
+evo-clinic/emergency-barrier          | =ares-depot/concrete-barrier
+hargreaves-clinic/emergency-barrier   | =ares-depot/concrete-barrier
+hub-access/wedge-barrier              | =ares-depot/concrete-barrier
+olympics-complex/perimeter-barrier    | =ares-depot/concrete-barrier
+pcc-customs/holding-barrier           | =ares-depot/concrete-barrier
+hub-access/lit-barrier                | =saeder-krupp-yard/utility-barrier
+
+# fence-section: left: mitsuhama-lab/cage-barrier (an indoor cage)
+aztechnology-compound/fence-section | =ares-depot/fence-section
+cas-checkpoint/security-fence       | =ares-depot/fence-section
+pcc-customs/fence-section           | =ares-depot/fence-section
+tbird-hangar/fence-section          | =ares-depot/fence-section
+hub-access/razor-fence              | =night-bazaar/fence-segment
+utility-hub/fence-section           | =saeder-krupp-yard/fence-section
+# already the same as one of those: pointed at what replaces it
+centennial-airport/perimeter-fence  | =night-bazaar/fence-segment
+hub-access/fence-panel              | =ares-depot/fence-section
+hub-access/fence-run                | =ares-depot/fence-section
+mesametric-facility/security-fence  | =night-bazaar/fence-segment
+sioux-checkpoint/fence-section      | =ares-depot/fence-section
+
+# bollard: down to two drawings (yellow pair, lit post); neither is made, and closing the type needs `reference.CLOSED`, not a decision
+cas-checkpoint/vehicle-bollard      | =council-hall/security-bollard
+koshari-trading-house/bollard-light | =council-hall/security-bollard
+lone-star-precinct/bollards         | =council-hall/security-bollard
+pcc-customs/bollards                | =council-hall/security-bollard
+
+# generator: the two Centennial carts drop to one
+aztechnology-compound/generator-unit | =aurora-warrens/utility-generator
+denver-nexus/generator               | =aurora-warrens/utility-generator
+tbird-hangar/generator-unit          | =aurora-warrens/utility-generator
+utility-hub/generator-cabinet        | =aurora-warrens/utility-generator
+centennial-airport/compressor-cart   | =centennial-airport/ground-power-unit
+# already the same as one of those: pointed at what replaces it
+smuggling-tunnel/generator           | =aurora-warrens/utility-generator
+
+# server-rack: kept: renraku-node/server-racks (the one bank), olympics-complex/av-rack
+denver-nexus/server-rack         | =pulse-tech/server-rack
+warpdrive-campus/server-rack     | =pulse-tech/server-rack
+koshari-trading-house/comms-rack | =pulse-tech/server-rack
+nabs-studio/server-rack          | =renraku-node/server-racks
+neonet-hub/server-racks          | =renraku-node/server-racks
+# already the same as one of those: pointed at what replaces it
+denver-nexus/narrow-rack         | =pulse-tech/server-rack
+penrose-library/server-rack      | =pulse-tech/server-rack
+
+# locker: the two mesh cage lockers drop to one
+ares-depot/equipment-lockers | ^
+talismonger/reagent-locker     | =ares-depot/equipment-lockers
+apex-plasmids/biohazard-locker | =ares-depot/equipment-lockers
+eagle-security/evidence-locker | =ares-depot/equipment-lockers
+street-doc/staff-locker        | =ghost-riders/service-locker
+zdf-command/evidence-locker    | =smuggling-tunnel/stash-locker
+# already the same as one of those: pointed at what replaces it
+evo-clinic/lab-locker          | =ghost-riders/service-locker
+utility-hub/maintenance-locker | =ghost-riders/service-locker
+
+# tool-chest
+shiawase-barrens/tool-cart | ^
+street-doc/tool-cabinet           | =shiawase-barrens/tool-cart
+smuggling-tunnel/maintenance-cart | =shiawase-barrens/tool-cart
+parking-garage/maintenance-cart   | =pulse-tech/parts-cart
+# already the same as one of those: pointed at what replaces it
+chop-shop/tool-chest              | =shiawase-barrens/tool-cart
+mesametric-facility/tool-cabinet  | =shiawase-barrens/tool-cart
+mitsuhama-lab/tool-chest          | =shiawase-barrens/tool-cart
+
+# trash-can
+hub-access/trash-bin           | =pulse-tech/trash-can
+penrose-library/trash-bin      | =pulse-tech/trash-can
+union-station/waste-receptacle | =pulse-tech/trash-can
+street-doc/biowaste-bin        | =chop-shop-clinic/biohazard-bin
+
+# street-clutter
+aztechnology-compound/debris | =aurora-warrens/trash-pile
+weekday-eclipse/trash-pile   | =aurora-warrens/trash-pile
+
+# pallet-stack
+casquilho-imports/shipping-crates | =rail-freight-yard/crates-pallets
+chop-shop/crate-pallet            | =rail-freight-yard/crates-pallets
+centennial-airport/cargo-pallet   | =saeder-krupp-yard/pallet-stack
+mesametric-facility/cargo-pallet  | =saeder-krupp-yard/pallet-stack
+tbird-hangar/pallet-stack         | =saeder-krupp-yard/pallet-stack
+
+# fuel-drums
+rail-freight-yard/drums | ^
+chop-shop/fuel-drums           | =rail-freight-yard/drums
+mesametric-facility/fuel-drums | =rail-freight-yard/drums
+
+# shipping-container
+centennial-airport/freight-container | =rail-freight-yard/container-20ft
+
+# cable-reel
+rail-freight-yard/cable-reel | ^
+olympics-complex/cable-reel | =rail-freight-yard/cable-reel
+
+# gurney: kept: evo-clinic/gurney
+docwagon-station/gurney  | =chop-shop-clinic/gurney
+hargreaves-clinic/gurney | =chop-shop-clinic/gurney
+sports-medical/gurney    | =chop-shop-clinic/gurney
+
+# medical-cart: left: docwagon-station/trauma-cart
+chop-shop-clinic/instrument-cart | ^
+apex-plasmids/instrument-cart | =chop-shop-clinic/instrument-cart
+street-doc/surgical-cart      | =chop-shop-clinic/instrument-cart
+
+# vending-machine
+coffin-hotel/vending-machine | =stuffer-shack/vending-machine
+rtg-station/vending-machine  | =stuffer-shack/vending-machine
+
+# stanchions: three rope-and-post drawings drop to one
+chavez-casino/velvet-stanchions | ^
+council-hall/roped-queue-stanchions | =chavez-casino/velvet-stanchions
+horizon-studio/stanchions           | =chavez-casino/velvet-stanchions
+# already the same as one of those: pointed at what replaces it
+olympics-complex/queue-stanchion    | =chavez-casino/velvet-stanchions
+union-station/queue-stanchion       | =chavez-casino/velvet-stanchions
+
+# security-camera: left: gridguide-center/camera-pole (a traffic pole)
+denver-nexus/camera-post     | =stuffer-shack/security-camera
+draco-foundation/dome-camera | =stuffer-shack/security-camera
+# already the same as one of those: pointed at what replaces it
+centennial-airport/camera-pole | =stuffer-shack/security-camera
+eagle-security/camera-mast   | =stuffer-shack/security-camera
+hub-access/dome-camera       | =stuffer-shack/security-camera
+koshari-trading-house/security-camera | =stuffer-shack/security-camera
+union-station/security-camera | =stuffer-shack/security-camera
+
+# wall-speaker
+happenstance/wall-speaker | ^
+council-hall/public-address-speaker | =happenstance/wall-speaker
+hub-access/wall-speaker             | =happenstance/wall-speaker
+
+# weapon-rack
+knight-errant-post/weapons-cabinet | =ares-depot/armory-rack
+zdf-command/armory-rack            | =ares-depot/armory-rack
+# already the same as one of those: pointed at what replaces it
+eagle-security/armory-rack         | =ares-depot/armory-rack
+
+# drone-dock: kept: horizon-studio/drone-dock
+docwagon-station/drone-dock | =ares-depot/drone-dock
+wuxing-terminal/drone-pad   | =pulse-tech/drone-pad
+
+# market-stall: left: olympics-complex/concession-stand
+olympics-complex/vendor-booth | =night-bazaar/vendor-stall
+
+# filing-cabinet
+focused-consulting/records-cabinet | =council-hall/records-cabinet-bank
+
+# vault-cabinet: kept: neonet-hub/data-vault
+council-hall/secure-filing-cabinet | =happenstance/safe
+draco-foundation/vault-cabinet     | =happenstance/safe
+focused-consulting/archive-safe    | =happenstance/safe

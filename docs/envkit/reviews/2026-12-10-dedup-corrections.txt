@@ -1,0 +1,69 @@
+# envkit sheet review, corrections of 2026-12-10 to 2026-12-09-dedup-decisions.txt, from the code review of PR 252.
+# Applied with `envkit onboard revise` after that file. A prop is not the same as one that shows another
+# company's mark, a regional (adobe, scrap-built) piece stays a variant, and contents have to match.
+
+# hard-case: the made Ares, Saeder-Krupp and Horizon cases carry their marks; reuse the unmarked ones
+happenstance/gear-case | ^
+ares-depot/gear-crate | ~Branding: black case with the Ares emblem.
+aztechnology-compound/biohazard-crate | =happenstance/gear-case
+coffin-hotel/stash-crate | =happenstance/gear-case
+docwagon-station/supply-crate | =happenstance/gear-case
+evo-clinic/supply-crate | =happenstance/gear-case
+knight-errant-post/armored-crate | =happenstance/gear-case
+lone-star-precinct/supply-crate | =happenstance/gear-case
+neonet-hub/secure-crate | =happenstance/gear-case
+renraku-node/delivery-crate | =happenstance/gear-case
+shiawase-substation/service-crate | =happenstance/gear-case
+spiritech-facility/service-crate | =happenstance/gear-case
+street-doc/medical-crate | =happenstance/gear-case
+utility-hub/service-crate | =happenstance/gear-case
+warpdrive-campus/data-crate | =happenstance/gear-case
+water-reclamation/service-crate | =happenstance/gear-case
+mitsuhama-lab/crate-set | =pulse-tech/case-stack
+zdf-command/crate-set | =pulse-tech/case-stack
+horizon-studio/road-case | ~!Wheeled black equipment road case.
+
+# vehicle-gate: the made gates carry the Ares and Saeder-Krupp marks, so the seven are branded variants again
+docwagon-station/security-gate | ~Branding: mesh gate between red-lit posts, DocWagon stripes.
+lone-star-precinct/vehicle-gate | ~Branding: plate gate between pillars, Lone Star marks.
+wuxing-terminal/security-gate | ~Branding: barred gate between floodlit posts, Wuxing mark.
+zdf-command/vehicle-gate | ~Unmarked plate gate between floodlit posts.
+knight-errant-post/security-gate | ~Branding: plate gate between beacon posts, Knight Errant chevron.
+shiawase-substation/gate-module | ~Branding: barred gate between beacon posts, Shiawase mark.
+water-reclamation/utility-gate | ~Chain-link double gate between concrete posts with red lamps.
+
+# locker: the Ghost Riders locker has the skull stencil
+street-doc/staff-locker | =ares-depot/equipment-lockers
+evo-clinic/lab-locker | =ares-depot/equipment-lockers
+utility-hub/maintenance-locker | =ares-depot/equipment-lockers
+
+# adobe pieces stay variants of their own; the Sioux ones follow them as before
+pcc-customs/permit-kiosk | ~!Permit kiosk in adobe tones with turquoise steps.
+pcc-customs/checkpoint-terminal | ~!Wide lane control console with a vehicle screen in adobe tones.
+pcc-customs/fence-section | ~Razor-wire panel on adobe footings with turquoise steps.
+pcc-customs/holding-barrier | ~Striped barrier with a turquoise stepped motif.
+sioux-checkpoint/permit-kiosk | =pcc-customs/permit-kiosk
+sioux-checkpoint/checkpoint-terminal | =pcc-customs/checkpoint-terminal
+sioux-checkpoint/fence-section | =pcc-customs/fence-section
+
+# market-stall: the Night Bazaar stall is scrap-built
+olympics-complex/vendor-booth | ~Red canopy vendor booth with a counter.
+
+# storage-cabinet: the reagent cabinet serves only the two specimen-jar cabinets; one medical cabinet is made
+street-doc/medical-cabinet | ^
+spiritech-facility/reagent-cabinet | ~Glass-door cabinet of lit reagent jars with gold trim.
+evo-clinic/med-cabinet | =street-doc/medical-cabinet
+docwagon-station/med-locker | =street-doc/medical-cabinet
+hargreaves-clinic/med-cabinet | =street-doc/medical-cabinet
+sports-medical/medicine-cabinet | =street-doc/medical-cabinet
+lone-star-precinct/evidence-cabinet | ~Glass-door evidence cabinet of bagged items.
+mitsuhama-lab/parts-cabinet | ~Two-door glazed cabinet of parts bins.
+street-doc/cyberware-storage | ~Secure glass-door cabinet of cyberware trays with hazard stripes.
+
+# shelf-unit: contents differ (boxes against engine blocks, medical supplies against ammunition)
+wuxing-terminal/warehouse-shelving | ~Industrial yellow pallet racking loaded with boxes.
+street-doc/supply-shelving | ~Steel rack of medical supply boxes and bottles.
+street-doc/chem-storage | =street-doc/supply-shelving
+
+# access-terminal: the line says what the prop is
+happenstance/access-panel | ~Wall-mounted keypad access panel with lit keys.
