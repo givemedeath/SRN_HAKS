@@ -6093,7 +6093,8 @@
     ],
     "tools/tailorkit/test_design.py": [
       "tools/tailorkit/__init__.py",
-      "tools/tailorkit/design.py"
+      "tools/tailorkit/design.py",
+      "tools/tailorkit/tailor.py"
     ],
     "tools/tailorkit/test_jacket.py": [
       "tools/tailorkit/__init__.py",

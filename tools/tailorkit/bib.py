@@ -47,9 +47,6 @@ CLIP = (0.014, 0.022, 0.005)
 STRIPE = (0.055, 0.024)  # metres: the red stripe's bottom above the hem, and its width
 TEXELS = 1024  # the belt part's texture, the apron and the belt laid out on it together
 # texture, and its inside laid out apart from its outside, the apron was drawn blurred (user, 2026-12-05)
-DIRTY = 1  # the dirty apron's variant: its number follows the outfit's, its texture soiled at full strength
-PLAIN, COATED = 2, 3  # the apron alone, without the utility belt, and the splash-resistant apron, coated, alone (user, 2026-12-07)
-WORKED = 0.45  # how soiled the everyday apron is drawn: the reference's apron is stained (user, 2026-12-05)
 HEM_WAVE = 0.016  # metres its hem hangs lower under a fold than between two
 BONES = ('torso_g', 'pelvis_g', 'lthigh_g', 'rthigh_g')
 LEGS_TAKE = 0.97  # of the skirt's hold the thighs take, `LEGS_FROM` below the hip and on down; the pelvis the rest
@@ -230,6 +227,7 @@ def _cleared(path, outward, worn, rounds=3, reach=0.3):
     """A strap's `path` brought out along `outward` wherever evening it, or the width of the strap, sank it into what is
     worn (a Troll's broad back hid both straps, 2026-12-09); its first point, at the bib, is kept."""
     path = np.array(path, float)
+    outward = _unit(outward)  # averaged along the strap they come out shorter, and `hits` reads true metres: the strap floated
     for _ in range(rounds):
         across = _unit(np.cross(_unit(np.gradient(path, axis=0)), outward))
         sunk = np.zeros(len(path))

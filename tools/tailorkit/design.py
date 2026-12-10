@@ -15,6 +15,7 @@ takes the kind's defaults (`DEFAULTS`), which are the street vendor's as it was 
 `load` reads and checks one and gives it back whole, every default filled in, so the builders read one shape."""
 
 import copy
+import hashlib
 import json
 from pathlib import Path
 
@@ -74,7 +75,17 @@ CHOICES = {
 GARMENTS = tuple(DEFAULTS)
 OPTIONAL = ('apron', 'belt', 'neck')  # may be null: the outfit has none
 KINDS = {garment: tuple(kinds) for garment, kinds in DEFAULTS.items()}
+NULLABLE = ('stripe', 'patch', 'pocket')  # settings that may be null: there is none
 VARIANT_KEYS = {'name', 'number', 'dirt', 'coated', 'belt'}  # a belt-slot variant: the apron soiled, coated, or worn without the belt
+
+
+def _typed(value, default, where):
+    """`value`, refused unless it is of `default`'s kind: a flag, a number, a word, a list or an object."""
+    kinds = {bool: (bool, 'true or false'), int: ((int, float), 'a number'), float: ((int, float), 'a number'), str: (str, 'a word'),
+             list: (list, 'a list'), dict: (dict, 'an object')}
+    kind, said = kinds[type(default)]
+    require(isinstance(value, kind) and (isinstance(default, bool) or not isinstance(value, bool)), f'{where}: {value!r} is not {said}')
+    return value
 
 
 def _merged(given, defaults, where):
@@ -84,7 +95,9 @@ def _merged(given, defaults, where):
     require(not unknown, f'{where}: no such setting {", ".join(unknown)}; the settings are {", ".join(sorted(defaults)) or "none"}')
     out = copy.deepcopy(defaults)
     for key, value in given.items():
-        if isinstance(defaults[key], dict) and value is not None:
+        if value is None and key in NULLABLE:
+            out[key] = None
+        elif isinstance(_typed(value, defaults[key], f'{where}.{key}'), dict):
             out[key] = _merged(value, defaults[key], f'{where}.{key}')
         else:
             out[key] = value
@@ -152,12 +165,23 @@ def validate(document):
         unknown = sorted(set(variant) - VARIANT_KEYS)
         require(not unknown, f'{model}.variants[{k}]: no such setting {", ".join(unknown)}')
         require(garments['apron'] is not None, f'{model}.variants[{k}]: a variant is of the apron, and the outfit has none')
-        variants.append({'dirt': garments['apron']['dirt'], 'coated': False, 'belt': True, **variant})
+        settings = {'dirt': garments['apron']['dirt'], 'coated': False, 'belt': True}
+        for key in set(variant) & set(settings):
+            _typed(variant[key], settings[key], f'{model}.variants[{k}].{key}')
+        require(1000 <= variant['number'] <= 9999, f'{model}.variants[{k}]: its number is a part number 1000-9999')
+        variants.append({**settings, **variant})
+    names = [variant['name'] for variant in variants]
+    require(len(set(names)) == len(names), f'{model}: two of its variants share a name')
     numbers = [number] + [variant['number'] for variant in variants]
     require(len(set(numbers)) == len(numbers), f'{model}: two of its belt parts share a number')
     robes = [robe['number'] for robe in garments['robe']]
     require(len(set(robes)) == len(robes), f'{model}: two robes share a number')
     return {**document, 'wear': float(wear), 'garments': garments, 'variants': variants}
+
+
+def digest(designed):
+    """The sha256 of a design as it is built, for the build's record (`tailor.run`)."""
+    return hashlib.sha256(json.dumps(designed, sort_keys=True, ensure_ascii=False).encode('utf-8')).hexdigest()
 
 
 def load(path):

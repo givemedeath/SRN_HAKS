@@ -30,6 +30,14 @@ class ApronPiecesTest(unittest.TestCase):
         self.assertTrue(edges_shared_twice(one[1]))
         self.assertLess(len(one[1]), len(two[1]) / 2)
 
+    def test_a_strap_lying_clear_of_what_is_worn_is_not_pushed_off_it(self):
+        wall = (np.array([[-1.0, 0, -1], [1, 0, -1], [1, 0, 1], [-1, 0, 1]]), np.array([[0, 1, 2], [0, 2, 3]]))
+        path = np.stack([np.zeros(10), np.full(10, bib.STRAP[2]), np.linspace(-0.3, 0.3, 10)], axis=1)
+        outward = np.tile([0.0, 0.87, 0.0], (10, 1))  # as averaging leaves them, shorter than one
+        np.testing.assert_allclose(bib._cleared(path, outward, wall), path, atol=1e-9)
+        sunk = path - np.array([0.0, 0.02, 0.0])
+        np.testing.assert_allclose(bib._cleared(sunk, outward, wall)[1:], path[1:], atol=1e-9)
+
 
 class SkinEndTest(unittest.TestCase):
     def test_an_end_of_the_bodys_own_skin_is_not_held_to_the_contract(self):

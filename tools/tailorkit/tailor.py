@@ -735,7 +735,6 @@ RELIEF = 1.0  # how steeply the drawn relief tilts the normal map: 1 is as the h
 RELIEF_SIDE = 512
 ROUGH = 0.85  # the cloth's roughness
 STITCH = 0.004  # metres from one stitch to the next
-STRIPE = (0.215, 0.026, 0.035)  # metres: the red stripe's top below the neck's plane, its width, and its start down each sleeve from the shoulder
 SHIRT = design.DEFAULTS['shirt']['work shirt']  # a shirt's settings where no design gives them (`paint`'s `marks['shirt']`)
 PATCH = (0.07, 0.05, 0.035)  # metres: the right sleeve's patch, its top down from the shoulder, its height and half width
 PLACKET = 0.017  # metres either side of the front's middle the button strip spans
@@ -2182,6 +2181,8 @@ def run(output, body_pack, body_textures, number, xatlas, *, body='pmh0', game=N
     designed = design.load('street-vendor') if designed is None else designed
     garments = designed['garments']
     number = designed['number'] if number is None else number
+    taken = [one['name'] for one in designed['variants'] if one['number'] == number]
+    require(not taken, f'{number} is the number of the design\'s variant {", ".join(taken)}: its belt would be written over the outfit\'s')
     model = designed['model'] if model is None else model
     wear = designed['wear'] if wear is None else wear
     unbuilt = unbuilt_settings(designed)
@@ -2279,7 +2280,7 @@ def run(output, body_pack, body_textures, number, xatlas, *, body='pmh0', game=N
         record['ascii'] = [token for token in ('belt', 'neck') if token in names]  # skins, which the command-line compiler refuses (`lanyard`)
         for variant in variants.values():
             variant['ascii'] = True
-    record['build'] = built(body_pack, body, {'wear': wear, 'draped': blender is not None, 'compiled': game is not None})
+    record['build'] = built(body_pack, body, {'wear': wear, 'draped': blender is not None, 'compiled': game is not None, 'design': design.digest(designed)})
     (Path(output) / 'bake.json').write_text(json.dumps(record, indent=1) + '\n', encoding='utf-8', newline='\n')
     for variant in variants:
         write_variant(output, record, variant)
@@ -2308,6 +2309,14 @@ def unbuilt_settings(designed):
     belt = garments['belt']
     if belt is not None and 'bottles' in belt['pieces'] and 'holder' not in belt['pieces']:
         out.append('bottles without their holder')
+    apron = garments['apron']
+    if apron is not None and apron['material'] == 'leather':  # `bib.LEATHER_CHANNELS` leaves no channel for these
+        if belt is not None and 'bottles' in belt['pieces']:
+            out.append('sauce bottles over a leather apron: both would take one colour')
+        if apron['badge']:
+            out.append('a badge on a leather apron: it would take the belt\'s colour')
+    if apron is not None and not apron['bow']:  # the bow's knot is the belt part's one rigid piece without the belt
+        out += [f'the variant {one["name"]!r}, without the belt, of an apron without its bow' for one in designed['variants'] if not one['belt']]
     return out
 
 
@@ -2469,7 +2478,7 @@ def _box_edge(local, size):
 def soiled(points, apron, leather, side, down, hem):
     """How much darker each texel of a worked-in apron is drawn: grease stains with darker rims, splashes, the
     smears either side where hands are wiped, grime gathering toward the hem and round the pocket mouths, and the
-    leather scuffed and darkened (`bib.DIRTY`, the dirty apron's variant)."""
+    leather scuffed and darkened (a design's `dirt`)."""
     dark = np.zeros(len(points))
     stain = texture.grain(points, 0.035, seed=51)
     blot = _smooth(0.68, 0.75, stain)

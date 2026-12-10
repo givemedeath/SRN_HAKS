@@ -5,7 +5,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from tools.tailorkit import design
+from tools.tailorkit import design, tailor
 
 
 def vendor():
@@ -42,6 +42,15 @@ class DesignTest(unittest.TestCase):
                        lambda d: d['garments'].pop('trousers'),
                        lambda d: d['garments'].update(trousers=None),
                        lambda d: d['variants'].append({'name': 'twin', 'number': 4021}),
+                       lambda d: d['garments']['belt'].update(pieces='towel'),
+                       lambda d: d['garments']['apron'].update(material=['leather']),
+                       lambda d: d['garments']['apron'].update(bow='no'),
+                       lambda d: d['garments']['shirt'].update(sleeve=None),
+                       lambda d: d['garments']['shirt']['sleeve'].update(to='long'),
+                       lambda d: d['garments']['shirt']['sleeve'].update(to=True),
+                       lambda d: d['variants'].append({'name': 'apron', 'number': 4024}),
+                       lambda d: d['variants'].append({'name': 'low', 'number': 12}),
+                       lambda d: d['variants'][0].update(belt='no'),
                        lambda d: d.update(number=12)):
             document = vendor()
             change(document)
@@ -51,6 +60,28 @@ class DesignTest(unittest.TestCase):
     def test_the_bartenders_design_is_read(self):
         loaded = design.load('bartender')
         self.assertEqual((loaded['number'], loaded['garments']['apron']['straps'], loaded['garments']['forearms']['kind']), (4010, 'crossback', 'bare'))
+
+    def test_what_tailorkit_does_not_build_yet_is_named(self):
+        self.assertEqual(tailor.unbuilt_settings(design.load('street-vendor')), [])
+        self.assertEqual(tailor.unbuilt_settings(design.load('bartender')), [])
+        document = json.loads((design.DESIGNS / 'bartender.json').read_text(encoding='utf-8'))
+        document['garments']['apron']['badge'] = True
+        document['garments']['belt'] = {'kind': 'utility belt'}
+        document['variants'] = [{'name': 'apron', 'number': 4011, 'belt': False}]
+        unbuilt = tailor.unbuilt_settings(design.validate(document))
+        for said in ('sauce bottles', 'badge', 'without its bow'):
+            self.assertTrue(any(said in reason for reason in unbuilt), (said, unbuilt))
+
+    def test_an_outfit_is_not_built_at_one_of_its_variants_numbers(self):
+        with self.assertRaisesRegex(ValueError, '4021'):
+            tailor.run('unused', 'unused', 'unused', 4021, 'unused', designed=design.load('street-vendor'))
+
+    def test_the_digest_changes_with_the_design(self):
+        document = vendor()
+        before = design.digest(design.validate(document))
+        self.assertEqual(before, design.digest(design.load('street-vendor')))
+        document['garments']['apron']['dirt'] = 0.5
+        self.assertNotEqual(design.digest(design.validate(document)), before)
 
     def test_an_outfit_may_go_without_an_apron_belt_cap_or_robe(self):
         document = vendor()
