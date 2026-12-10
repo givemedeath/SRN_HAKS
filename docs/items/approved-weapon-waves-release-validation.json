@@ -6,10 +6,10 @@
   "updated": "2026-12-10",
   "weaponDesigns": 56,
   "blueprints": 58,
-  "weaponResources": 739,
-  "publicationPins": 500,
+  "weaponResources": 742,
+  "publicationPins": 503,
   "modelsDecoded": 180,
-  "imagesChecked": 236,
+  "imagesChecked": 237,
   "textureDependenciesResolved": true,
   "normalReleasePacks": [
     "srn_weapon",
@@ -18,8 +18,8 @@
   "builtArchives": [
     {
       "archive": "srn_weapon.hak",
-      "resources": 739,
-      "sha256": "e0f82aa777718515efffd022a2b63b32948af9e272393b8f58ead09ffe2b95f2",
+      "resources": 742,
+      "sha256": "224eca8cbd35219d15a8a770868149ff372eaaa5f143a0634e2b8edd8bdc7e69",
       "exactPayload": true
     },
     {
@@ -449,5 +449,5 @@
       "note": "Published with tools.itemkit.publish. The new comparison reviewers were not run in that module's client."
     }
   ],
-  "ddsTwinsChecked": 24
+  "ddsTwinsChecked": 25
 }

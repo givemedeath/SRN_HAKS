@@ -150,7 +150,8 @@
       "status": "items-approved-from-private-itemkit-fixtures",
       "statements": [
         "User, 2026-12-10, on the wave 8 in-game video of the retractable Monofilament Whip and the in-game sheets of the Nunchaku, Kusarigama and Weighted Chain: \"Approve all four\".",
-        "User, 2026-12-10, on the Monofilament Whip: \"would it be possible to have the monofilament whip line retracted into the handle during idle and then it comes out during attacks?\""
+        "User, 2026-12-10, on the Monofilament Whip: \"would it be possible to have the monofilament whip line retracted into the handle during idle and then it comes out during attacks?\"",
+        "User, 2026-12-10, on the in-game video of the Monofilament Whip with its yellow glowing line and the Weighted Chain with its loose end hanging: \"Approve both\"."
       ],
       "moduleSha256": "009de40247217a74b3d90d84abaa4abaa586806588bb84e1acfcc1c2449dcde8",
       "note": "Nunchaku, Monofilament Whip, Kusarigama, Weighted Chain reviewer pairs were added (sw14_). They were not run in this module's client; each item was reviewed in its own itemkit fixture."

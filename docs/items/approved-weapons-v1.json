@@ -5391,9 +5391,9 @@
       "item": "sr4-monofilament-whip-c44bfed9d4",
       "sourceArchive": "sr2cfd9956h.hak",
       "sourceResource": "sr2cfd9956_03.dds",
-      "approvedSourceSha256": "3748da6e459603dc016a84f3ebfa7362c16fefcb4d485139e13ef5205f40c4bb",
+      "approvedSourceSha256": "00c30de713bbe6064920562dac7acbe300aa19dbc824cb3baaa2bc9f1590ec62",
       "path": "srn_weapon/sr2cfd9956_03.dds",
-      "sha256": "3748da6e459603dc016a84f3ebfa7362c16fefcb4d485139e13ef5205f40c4bb",
+      "sha256": "00c30de713bbe6064920562dac7acbe300aa19dbc824cb3baaa2bc9f1590ec62",
       "bytes": 2796236,
       "resourceType": 2033
     },
@@ -5401,11 +5401,41 @@
       "item": "sr4-monofilament-whip-c44bfed9d4",
       "sourceArchive": "sr2cfd9956h.hak",
       "sourceResource": "sr2cfd9956_03.tga",
-      "approvedSourceSha256": "ef5d551fd2fa46601bad0d1dca053a20c36cdc9432c509e13c2641f8b2befe9e",
+      "approvedSourceSha256": "239e99fdabd3579c007c91502878dbab46e35836b9f037998ba2703a743e21ee",
       "path": "srn_weapon/sr2cfd9956_03.tga",
-      "sha256": "ef5d551fd2fa46601bad0d1dca053a20c36cdc9432c509e13c2641f8b2befe9e",
+      "sha256": "239e99fdabd3579c007c91502878dbab46e35836b9f037998ba2703a743e21ee",
       "bytes": 12582956,
       "resourceType": 3
+    },
+    {
+      "item": "sr4-monofilament-whip-c44bfed9d4",
+      "sourceArchive": "sr2cfd9956h.hak",
+      "sourceResource": "sr2cfd9956_03g.dds",
+      "approvedSourceSha256": "b85ae70d52913a9eaace898e40e250589e9459f70a5e3f7227ab85cba75266e0",
+      "path": "srn_weapon/sr2cfd9956_03g.dds",
+      "sha256": "b85ae70d52913a9eaace898e40e250589e9459f70a5e3f7227ab85cba75266e0",
+      "bytes": 10972,
+      "resourceType": 2033
+    },
+    {
+      "item": "sr4-monofilament-whip-c44bfed9d4",
+      "sourceArchive": "sr2cfd9956h.hak",
+      "sourceResource": "sr2cfd9956_03g.tga",
+      "approvedSourceSha256": "ffcf220adbff484ba3eaf6f4807b22e4899fac55bf46a25f5006bf8bd8e504b7",
+      "path": "srn_weapon/sr2cfd9956_03g.tga",
+      "sha256": "ffcf220adbff484ba3eaf6f4807b22e4899fac55bf46a25f5006bf8bd8e504b7",
+      "bytes": 49196,
+      "resourceType": 3
+    },
+    {
+      "item": "sr4-monofilament-whip-c44bfed9d4",
+      "sourceArchive": "sr2cfd9956h.hak",
+      "sourceResource": "sr2cfd9956_03g.txi",
+      "approvedSourceSha256": "e755f7441225b4324e87c5dc56c0efb3bed352aa1ada1e7edceb92a4bc469af2",
+      "path": "srn_weapon/sr2cfd9956_03g.txi",
+      "sha256": "e755f7441225b4324e87c5dc56c0efb3bed352aa1ada1e7edceb92a4bc469af2",
+      "bytes": 18,
+      "resourceType": 2022
     },
     {
       "item": "sr4-monofilament-whip-c44bfed9d4",
@@ -5421,10 +5451,10 @@
       "item": "sr4-monofilament-whip-c44bfed9d4",
       "sourceArchive": "sr2cfd9956h.hak",
       "sourceResource": "wwhip_m_031.mdl",
-      "approvedSourceSha256": "5bb0e3ba27feac9ccd3575caf2a25c7cfe7e76990ac23d9cfd30c1be46eaedc6",
+      "approvedSourceSha256": "3d2593c0d09f523a9f9866bc111a5c00b46380bb40c01a7f546d3c674e2cfa03",
       "path": "srn_weapon/wwhip_m_031.mdl",
-      "sha256": "5bb0e3ba27feac9ccd3575caf2a25c7cfe7e76990ac23d9cfd30c1be46eaedc6",
-      "bytes": 1829940,
+      "sha256": "3d2593c0d09f523a9f9866bc111a5c00b46380bb40c01a7f546d3c674e2cfa03",
+      "bytes": 1919908,
       "resourceType": 2002
     },
     {
@@ -5661,10 +5691,10 @@
       "item": "sr4-weighted-chain-6f538ad7fb",
       "sourceArchive": "srb82b6da2h.hak",
       "sourceResource": "wwhip_m_051.mdl",
-      "approvedSourceSha256": "82af51d22b9d9b8a1e5d11b061c00961b8a7b3ff699768696815f43d208e0475",
+      "approvedSourceSha256": "547530a07de8d18af3f9e573031fd6dc89365e8193d89a30b9a18c4684dc40d3",
       "path": "srn_weapon/wwhip_m_051.mdl",
-      "sha256": "82af51d22b9d9b8a1e5d11b061c00961b8a7b3ff699768696815f43d208e0475",
-      "bytes": 1284756,
+      "sha256": "547530a07de8d18af3f9e573031fd6dc89365e8193d89a30b9a18c4684dc40d3",
+      "bytes": 1583148,
       "resourceType": 2002
     },
     {
@@ -5781,11 +5811,11 @@
     "sr7eed1f39h.hak": "1ad08063a86acb1ea51c6a1099727fc98a0cb48bdb3571ca958ded56bba3b99f",
     "srebeced92h.hak": "9bbbdd9cd8924e9fdfc25cb7b16b79f3d43f0b4c359cb992797247da3dcfd6bf",
     "srebeced92m.mod": "2001e580486eae403497b6a1935b6b47b973e09c54bf752828df118316e5d50e",
-    "sr2cfd9956h.hak": "2f611ff2360ac41cf90220ad5f71ce60d520d6252bf60e5baf117dcf5fdda366",
+    "sr2cfd9956h.hak": "4422d7e286e863b39fdea141f84986350797efce41e6de090c59a098da799fb5",
     "sr2cfd9956m.mod": "647cefae39fa5c80dd61f8e398f0e61bf8e30f73172b87ba6a067598919541d5",
     "sr7bbd1c7dh.hak": "1b55299d3df044ee1069f120f9ea2b6dec1209461eec22b195b16f264a09f66e",
     "sr7bbd1c7dm.mod": "0c0b207447bb1c3e762855d113f8aec863f67a419290c92085855dd549076b4d",
-    "srb82b6da2h.hak": "acbf28177e2cf56cccae1f102f13b775dc23e23732793bd6b10e85b6c37b2c21",
+    "srb82b6da2h.hak": "283c95d263c15dcb396d9e04c993c287a3f96e18498e1b5d1f6d65f29ae4acfd",
     "srb82b6da2m.mod": "8d883ebd9d2c98f3fef3759b91d9c1a78cffa75a7c7580cc09a269158754a840"
   },
   "approvalEvidence": {
@@ -5822,7 +5852,8 @@
       "Colt Manhunter, Steyr TMP, FN HAR and Uzi IV, on the in-game captures: \"Redo some\", then \"Uzi is too small\" (the other three kept as they are)",
       "Uzi IV refitted at 0.45 m (\"0.45 m (Recommended)\"), on its in-game captures: \"Approve (Recommended)\"",
       "User, 2026-12-10, on the wave 8 in-game video of the retractable Monofilament Whip and the in-game sheets of the Nunchaku, Kusarigama and Weighted Chain: \"Approve all four\".",
-      "User, 2026-12-10, on the Monofilament Whip: \"would it be possible to have the monofilament whip line retracted into the handle during idle and then it comes out during attacks?\""
+      "User, 2026-12-10, on the Monofilament Whip: \"would it be possible to have the monofilament whip line retracted into the handle during idle and then it comes out during attacks?\"",
+      "User, 2026-12-10, on the in-game video of the Monofilament Whip with its yellow glowing line and the Weighted Chain with its loose end hanging: \"Approve both\"."
     ]
   },
   "displayTable": {
@@ -5844,7 +5875,7 @@
     "unrelatedBytesPreserved": true,
     "ordinarySlingCompatibility": "Not newly client-qualified; changes the whole Sling family"
   },
-  "clientReview": "User accepted the original weapon appearances and repaired wave fixture. Long-blade F1 routing and expanded Colt test-motion selection have native/package validation; no new client acceptance is claimed. Production motion overlays are excluded. Vibro Blades — Sword (F2/row 1, appearance 121) and Ares Predator IV (F7/row 61, colour 5, bottom 065) were reviewed in the NWN:EE client on both shipped Human bodies from their private itemkit fixtures (screenshots and logs retained locally); the user approved both visually. This is not production animation, ammunition or exhaustive equipment acceptance. Ceramic Knife (F1/row 22, 111), Extendable Baton (F2/row 1, 171), Tomahawk (F2, 181), Baseball Bat (F4/row 13, 091) and Stun Staff (F5/row 50, 081) were reviewed in the NWN:EE client on both shipped Human bodies from their private itemkit fixtures (scripted captures retained locally); the user approved each visually. This is not production acceptance. Melee wave 1: Survival Knife (F1/row 22, 091), Sword (F2/row 1, 131), Club (F2, 141) and Claymore (F4/row 13, 081) were viewed in the NWN:EE client from their private itemkit fixtures; the user kept each (\"Yes, keep it\"; for the Sword this was its 1.10 m size). Not production acceptance. The Claymore and Club grip-depth departures were hand-fit reviewed on both Human bodies from scripted idle captures of rebuilds of the same fits (Claymore run-fixture-v5 refixture-2 captures-2, Club run-fixture-v2 captures-1); user: \"Hand fit is fine\". Melee wave 3 (Vibro Knife, Rapier, Combat Axe) and the Spear were look-approved by the user from unattended in-client captures on both shipped Human bodies (2026-11-13); not production acceptance. The user approved melee wave 4 (Sai, Mace, Macauitl, Nodachi, Pole Arm) after unattended in-client captures on both shipped Human bodies: \"Approve all five\" (2026-11-14), after the Sai was redone on the user's words \"the side blades fan out too wide\". Not a client-stage receipt or production acceptance. The user approved melee wave 5 (Katar, Tonfa, Telescopic Staff) after unattended in-client captures on both shipped Human bodies: \"Looks good\" (2026-11-14), after the Tonfa was redone on the user's words \"Tonfa is too long and not facing the right direction\" (\"Shorten shaft only (Recommended)\"). Not a client-stage receipt or production acceptance. Approved by the user in chat on 2026-11-15 after unattended in-client captures on both Human bodies: Kris, Jupiter Taser Club and Monofilament Sword (\"Approve all three\"), then the Rattan Stick after it was rebuilt (\"rattan is a little too thick and one of the ends has some mesh and texture defects\", \"3.0 cm (Recommended)\", \"Trim and repaint (Recommended)\"): \"Approve the Rattan\". Firearm wave 1 (2026-11-17): Fichetti Security 600, Yamaha Pulsar, HK MP-5 TX, AK-97 and Defiance T-250 were captured in the client on both Human bodies in their first fits (user: \"Looks good, do effects\"); after the sideways-lean refits of the Fichetti, Pulsar, MP-5 TX and Defiance and the firing effects, Claude fired all five in the firing test module on the Human male, and the user accepted them without a further in-game review (\"accepted, finish everything up\"). The Defiance's muzzle flash was not caught on a frame after its refit. All six captured in the NWN:EE client on the Human male and female bodies (32 of 32 shots each); the four guns fired in one review session with muzzle flash on both bodies and ejected casings (output/itemkit/wave7-review-session-1). Look approval only; no production acceptance. Wave 8 flexible weapons (Nunchaku, Monofilament Whip, Kusarigama, Weighted Chain): shown in the client on the Human male and female idle, walking, running and attacking, as weapon models with their own clips; the user approved all four looks on 2026-12-10. Changed after that approval and seen in the client, not shown to the user: the whip tip rests 12 mm deeper, the nunchaku icon is brighter, and the kusarigama casts its shadow from small pieces because one hull drew a dark wedge in its hook.",
+  "clientReview": "User accepted the original weapon appearances and repaired wave fixture. Long-blade F1 routing and expanded Colt test-motion selection have native/package validation; no new client acceptance is claimed. Production motion overlays are excluded. Vibro Blades — Sword (F2/row 1, appearance 121) and Ares Predator IV (F7/row 61, colour 5, bottom 065) were reviewed in the NWN:EE client on both shipped Human bodies from their private itemkit fixtures (screenshots and logs retained locally); the user approved both visually. This is not production animation, ammunition or exhaustive equipment acceptance. Ceramic Knife (F1/row 22, 111), Extendable Baton (F2/row 1, 171), Tomahawk (F2, 181), Baseball Bat (F4/row 13, 091) and Stun Staff (F5/row 50, 081) were reviewed in the NWN:EE client on both shipped Human bodies from their private itemkit fixtures (scripted captures retained locally); the user approved each visually. This is not production acceptance. Melee wave 1: Survival Knife (F1/row 22, 091), Sword (F2/row 1, 131), Club (F2, 141) and Claymore (F4/row 13, 081) were viewed in the NWN:EE client from their private itemkit fixtures; the user kept each (\"Yes, keep it\"; for the Sword this was its 1.10 m size). Not production acceptance. The Claymore and Club grip-depth departures were hand-fit reviewed on both Human bodies from scripted idle captures of rebuilds of the same fits (Claymore run-fixture-v5 refixture-2 captures-2, Club run-fixture-v2 captures-1); user: \"Hand fit is fine\". Melee wave 3 (Vibro Knife, Rapier, Combat Axe) and the Spear were look-approved by the user from unattended in-client captures on both shipped Human bodies (2026-11-13); not production acceptance. The user approved melee wave 4 (Sai, Mace, Macauitl, Nodachi, Pole Arm) after unattended in-client captures on both shipped Human bodies: \"Approve all five\" (2026-11-14), after the Sai was redone on the user's words \"the side blades fan out too wide\". Not a client-stage receipt or production acceptance. The user approved melee wave 5 (Katar, Tonfa, Telescopic Staff) after unattended in-client captures on both shipped Human bodies: \"Looks good\" (2026-11-14), after the Tonfa was redone on the user's words \"Tonfa is too long and not facing the right direction\" (\"Shorten shaft only (Recommended)\"). Not a client-stage receipt or production acceptance. Approved by the user in chat on 2026-11-15 after unattended in-client captures on both Human bodies: Kris, Jupiter Taser Club and Monofilament Sword (\"Approve all three\"), then the Rattan Stick after it was rebuilt (\"rattan is a little too thick and one of the ends has some mesh and texture defects\", \"3.0 cm (Recommended)\", \"Trim and repaint (Recommended)\"): \"Approve the Rattan\". Firearm wave 1 (2026-11-17): Fichetti Security 600, Yamaha Pulsar, HK MP-5 TX, AK-97 and Defiance T-250 were captured in the client on both Human bodies in their first fits (user: \"Looks good, do effects\"); after the sideways-lean refits of the Fichetti, Pulsar, MP-5 TX and Defiance and the firing effects, Claude fired all five in the firing test module on the Human male, and the user accepted them without a further in-game review (\"accepted, finish everything up\"). The Defiance's muzzle flash was not caught on a frame after its refit. All six captured in the NWN:EE client on the Human male and female bodies (32 of 32 shots each); the four guns fired in one review session with muzzle flash on both bodies and ejected casings (output/itemkit/wave7-review-session-1). Look approval only; no production acceptance. Wave 8 flexible weapons (Nunchaku, Monofilament Whip, Kusarigama, Weighted Chain): shown in the client on the Human male and female idle, walking, running and attacking, as weapon models with their own clips; the user approved all four looks on 2026-12-10, and then the whip with a glowing yellow line and the chain with a hanging loose end. After the first approval the kusarigama shadow wedge was fixed and seen gone in the client, the whip tip rests 12 mm deeper and the nunchaku icon is brighter than in the pictures approved.",
   "smgOnHold": false,
   "productionDeploymentPerformed": false,
   "blueprintPublicationPolicy": "Approved wave blueprints unchanged. Cougar long blade: BaseItem 0->22 and three part bytes 71->81 only; equal-length model aliases preserve all corner attributes. Legacy model/icon resources remain. New F1 icons fit the existing silhouette into32x32. The Vibro sword and Ares Predator IV blueprints and resources are byte-identical to their accepted itemkit packages; F2 MaxRange 111->121 and Sling MaxRange 52->65 only extend the appearance picker. The five wave-2 melee blueprints and resources are byte-identical to their reviewed itemkit packages; F1 MaxRange 100->111 and F2 MaxRange 121->181 only extend the appearance picker. The four wave-1 melee blueprints and resources are byte-identical to the native packages and fixture modules of the runs the user approved; no table change. Vibro Blades Knife, Rapier, Combat Axe, Spear: blueprints and resources byte-identical to the approved itemkit packages; row 1 MaxRange 181->191; row 13 MaxRange 100->101; row 22 MaxRange 111->121. Sai, Mace, Macauitl, Nodachi, Pole Arm: blueprints and resources byte-identical to the approved itemkit packages; row 1 MaxRange 191->211; row 13 MaxRange 101->111; row 22 MaxRange 121->131. Katar, Tonfa, Telescopic Staff: blueprints and resources byte-identical to the approved itemkit packages; row 1 MaxRange 211->221; row 22 MaxRange 131->141; row 50 MaxRange 100->101. Kris, Monofilament Sword, Jupiter Taser Club, Rattan Stick: blueprints and resources byte-identical to the approved itemkit packages; row 1 MaxRange 221->231; row 22 MaxRange 141->151. Fichetti Security 600, Yamaha Pulsar, HK MP-5 TX, AK-97, Defiance T-250: blueprints and resources byte-identical to the approved itemkit packages (Fichetti Security 600, Yamaha Pulsar, HK MP-5 TX, AK-97, Defiance T-250: the shown model ships as its firing-effect build, the package model kept as preEffectsSha256); row 61 MaxRange 65->77. Victorinox Memory Blade, AZ-150 Stun Baton, Colt Manhunter, Steyr TMP, Uzi IV, FN HAR: blueprints and resources byte-identical to the approved itemkit packages (Colt Manhunter, Steyr TMP, Uzi IV, FN HAR: the shown model ships as its firing-effect build, the package model kept as preEffectsSha256); row 22 MaxRange 151->161; row 61 MaxRange 77->99; AZ-150 Stun Baton replaces base-game wswls_b_091.mdl, wswls_m_091.mdl, wswls_t_091.mdl; its blueprint's LocalizedName is corrected from the package's slug-made \"Az 150 Stun Baton\" to the catalog's \"AZ-150 Stun Baton\" (same length, the only byte change; user 2026-12-09 \"Rename it in 248\"). Nunchaku, Monofilament Whip, Kusarigama, Weighted Chain: blueprints and resources byte-identical to the approved itemkit packages; row 1 MaxRange 231->241.",

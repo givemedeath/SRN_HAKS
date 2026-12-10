@@ -10,8 +10,8 @@
     "projectileTarget": "sling (SR_NWN decisions D376-D378)"
   },
   "authorities": {
-    "docs/items/approved-weapons-v1.json": "45e8a10d8587a18e0f099e63bf6debc2c4e6f4bd4360862d84346f56352343ed",
-    "docs/items/approved-weapon-waves-release-validation.json": "962872c6251ece60803dc6dbaaf1dcb361ab9d697d551e513a777188eadfe452",
+    "docs/items/approved-weapons-v1.json": "2d83003d0fe8abd9f49e241bce0e62e4eb45f6a370eeecb8243178584d15c514",
+    "docs/items/approved-weapon-waves-release-validation.json": "acc69bbfc5df9b29fe14212ec8d8eaca19ed78497f1378996a5fb59d8047f070",
     "docs/items/firearm-grip-standard-v1.json": "e9fb2841225d3903fa01d4017875d2ddc87bac100a56be67ca54ced37ef79cd2",
     "docs/items/weapon-grip-standard-v1.json": "8d30d19ec7beb24ffc91946f1462148bce729becb391703815dcdc4b6a52f988",
     "PROVENANCE.md#approved-cougar-blades-and-colt-l36": "section record (srn_weapon, 2026-10-24)"
@@ -4910,6 +4910,9 @@
         "sr2cfd9956.uti",
         "sr2cfd9956_03.dds",
         "sr2cfd9956_03.tga",
+        "sr2cfd9956_03g.dds",
+        "sr2cfd9956_03g.tga",
+        "sr2cfd9956_03g.txi",
         "wwhip_b_031.mdl",
         "wwhip_m_031.mdl",
         "wwhip_t_031.mdl"
@@ -8059,7 +8062,7 @@
       "type": "dds",
       "resourceType": 2033,
       "bytes": 2796236,
-      "sha256": "3748da6e459603dc016a84f3ebfa7362c16fefcb4d485139e13ef5205f40c4bb",
+      "sha256": "00c30de713bbe6064920562dac7acbe300aa19dbc824cb3baaa2bc9f1590ec62",
       "pack": "srn_weapon",
       "item": "sr4-monofilament-whip-c44bfed9d4",
       "publicationSha256Match": true,
@@ -8071,7 +8074,43 @@
       "type": "tga",
       "resourceType": 3,
       "bytes": 12582956,
-      "sha256": "ef5d551fd2fa46601bad0d1dca053a20c36cdc9432c509e13c2641f8b2befe9e",
+      "sha256": "239e99fdabd3579c007c91502878dbab46e35836b9f037998ba2703a743e21ee",
+      "pack": "srn_weapon",
+      "item": "sr4-monofilament-whip-c44bfed9d4",
+      "publicationSha256Match": true,
+      "sourceArchive": "sr2cfd9956h.hak"
+    },
+    {
+      "path": "srn_weapon/sr2cfd9956_03g.dds",
+      "resRef": "sr2cfd9956_03g",
+      "type": "dds",
+      "resourceType": 2033,
+      "bytes": 10972,
+      "sha256": "b85ae70d52913a9eaace898e40e250589e9459f70a5e3f7227ab85cba75266e0",
+      "pack": "srn_weapon",
+      "item": "sr4-monofilament-whip-c44bfed9d4",
+      "publicationSha256Match": true,
+      "sourceArchive": "sr2cfd9956h.hak"
+    },
+    {
+      "path": "srn_weapon/sr2cfd9956_03g.tga",
+      "resRef": "sr2cfd9956_03g",
+      "type": "tga",
+      "resourceType": 3,
+      "bytes": 49196,
+      "sha256": "ffcf220adbff484ba3eaf6f4807b22e4899fac55bf46a25f5006bf8bd8e504b7",
+      "pack": "srn_weapon",
+      "item": "sr4-monofilament-whip-c44bfed9d4",
+      "publicationSha256Match": true,
+      "sourceArchive": "sr2cfd9956h.hak"
+    },
+    {
+      "path": "srn_weapon/sr2cfd9956_03g.txi",
+      "resRef": "sr2cfd9956_03g",
+      "type": "txi",
+      "resourceType": null,
+      "bytes": 18,
+      "sha256": "e755f7441225b4324e87c5dc56c0efb3bed352aa1ada1e7edceb92a4bc469af2",
       "pack": "srn_weapon",
       "item": "sr4-monofilament-whip-c44bfed9d4",
       "publicationSha256Match": true,
@@ -14747,14 +14786,15 @@
       "resRef": "wwhip_m_031",
       "type": "mdl",
       "resourceType": 2002,
-      "bytes": 1829940,
-      "sha256": "5bb0e3ba27feac9ccd3575caf2a25c7cfe7e76990ac23d9cfd30c1be46eaedc6",
+      "bytes": 1919908,
+      "sha256": "3d2593c0d09f523a9f9866bc111a5c00b46380bb40c01a7f546d3c674e2cfa03",
       "pack": "srn_weapon",
       "item": "sr4-monofilament-whip-c44bfed9d4",
       "publicationSha256Match": true,
       "sourceArchive": "sr2cfd9956h.hak",
       "textureRefs": [
-        "sr2cfd9956_03"
+        "sr2cfd9956_03",
+        "sr2cfd9956_03g"
       ],
       "invisiblePart": false
     },
@@ -14779,8 +14819,8 @@
       "resRef": "wwhip_m_051",
       "type": "mdl",
       "resourceType": 2002,
-      "bytes": 1284756,
-      "sha256": "82af51d22b9d9b8a1e5d11b061c00961b8a7b3ff699768696815f43d208e0475",
+      "bytes": 1583148,
+      "sha256": "547530a07de8d18af3f9e573031fd6dc89365e8193d89a30b9a18c4684dc40d3",
       "pack": "srn_weapon",
       "item": "sr4-weighted-chain-6f538ad7fb",
       "publicationSha256Match": true,
@@ -15464,7 +15504,8 @@
         "Colt Manhunter, Steyr TMP, FN HAR and Uzi IV, on the in-game captures: \"Redo some\", then \"Uzi is too small\" (the other three kept as they are)",
         "Uzi IV refitted at 0.45 m (\"0.45 m (Recommended)\"), on its in-game captures: \"Approve (Recommended)\"",
         "User, 2026-12-10, on the wave 8 in-game video of the retractable Monofilament Whip and the in-game sheets of the Nunchaku, Kusarigama and Weighted Chain: \"Approve all four\".",
-        "User, 2026-12-10, on the Monofilament Whip: \"would it be possible to have the monofilament whip line retracted into the handle during idle and then it comes out during attacks?\""
+        "User, 2026-12-10, on the Monofilament Whip: \"would it be possible to have the monofilament whip line retracted into the handle during idle and then it comes out during attacks?\"",
+        "User, 2026-12-10, on the in-game video of the Monofilament Whip with its yellow glowing line and the Weighted Chain with its loose end hanging: \"Approve both\"."
       ]
     },
     "productionDeploymentPerformed": false,
@@ -16052,6 +16093,9 @@
       "srn_weapon/sr2cfd9956.uti",
       "srn_weapon/sr2cfd9956_03.dds",
       "srn_weapon/sr2cfd9956_03.tga",
+      "srn_weapon/sr2cfd9956_03g.dds",
+      "srn_weapon/sr2cfd9956_03g.tga",
+      "srn_weapon/sr2cfd9956_03g.txi",
       "srn_weapon/sr2febc2a8.uti",
       "srn_weapon/sr2febc2a8_07.dds",
       "srn_weapon/sr2febc2a8_07.mtr",
