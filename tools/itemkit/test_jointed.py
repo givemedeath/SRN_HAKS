@@ -112,6 +112,12 @@ class JointedTests(unittest.TestCase):
         self.assertEqual(peak['bone0'], 0)
         self.assertAlmostEqual(peak['bone1'], .3, places=5)
 
+    def test_a_blow_first_keyed_after_its_start_is_held_until_then(self):
+        late = STOCK.replace('      0 1 0 0 0.5', '      0.4 1 0 0 0.5')
+        self.assertNotEqual(late, STOCK)
+        text = jt.retract(late, 'whip', [('bone0', .2), ('bone1', .5)], {}, (0, 0), [0, 0], lambda n: 'slash' in n)
+        self.assertNotIn('nan', text)
+
     def test_the_packed_whip_carries_every_body_clip(self):
         models = sorted((REPO/'srn_body').glob('a_*.mdl'))
         self.assertTrue(models)

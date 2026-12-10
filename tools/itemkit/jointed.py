@@ -210,8 +210,8 @@ def retract(clips,old,bones,body,start,back,blow):
                 ts=sorted({round(v,5) for v in [t for t,_ in k]+[u*v for v in np.linspace(0,.28,9)]+[u*v for v in np.linspace(.76,1,9)]})
                 P=[(t,back[i]+f(t)*(full[i]-back[i])) for t in ts];R=[]
                 for t in ts:
-                    j=max(m for m,(a,_) in enumerate(k) if a<=t+1e-6);a=k[j];c=k[min(j+1,len(k)-1)]
-                    w=q(a[1]) if c is a else sl(q(a[1]),q(c[1]),(t-a[0])/(c[0]-a[0]));R.append((t,ax(sl(ONE,w,f(t)))))
+                    j=max((m for m,(a,_) in enumerate(k) if a<=t+1e-6),default=0);a=k[j];c=k[min(j+1,len(k)-1)]
+                    w=q(a[1]) if c is a else sl(q(a[1]),q(c[1]),max(0,t-a[0])/(c[0]-a[0]));R.append((t,ax(sl(ONE,w,f(t)))))
             L+=[f'  node dummy {b}',f'    parent {bones[i-1][0] if i else old}',f'    positionkey {len(P)}']+[f'      {t:.5f} {x[0]:.6f} {y:.6f} {x[1]:.6f}' for t,y in P]+[f'    orientationkey {len(R)}']+[f'      {t:.5f} '+' '.join(f'{v:.6f}' for v in r) for t,r in R]+['  endnode']
         return chr(10).join(L+[f'doneanim {n} {old}',''])
     names='|'.join(re.escape(b) for b,_ in bones)

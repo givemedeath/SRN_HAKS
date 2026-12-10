@@ -17,6 +17,8 @@ Monofilament Whip, Kusarigama and Weighted Chain (whip row, parts 031, 041 and 0
   (`clips_text` takes several).
 - **Geometry.** Links, sticks and line are built in code; sickle, weights and whip handle are cut from the approved
   generated shell (`jointed_cut.py`). `jointed_wave8.py` lists the steps and rebuilds the ASCII models.
+- **Build inputs.** `output/itemkit/wave8-build` in the weapon wave 8 worktree (not tracked): the donors and shells,
+  the Human animation models (`anim`) and the stock Whip as ASCII (`stock`). Keep it when that worktree is retired.
 - **Compiling.** Use `neverblender_mdl.compile_folder`: the command-line compiler rejects the whip's skin node.
 - **Shadows.** Closed hulls, one per piece. A hooked piece needs `jointed.shadow_cells`: a single hull fills the hook in
   and the client draws a dark wedge there.

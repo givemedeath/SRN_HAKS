@@ -56,6 +56,15 @@ class ChainMotionTests(unittest.TestCase):
         self.assertTrue(cm.loops('kdbckps') and cm.loops('kdfntps'))
         self.assertFalse(cm.loops('kdbck') or cm.loops('1hslashl'))
 
+    def test_a_clip_a_hair_shorter_than_its_steps_ends_in_its_own_last_pose(self):
+        reached = []
+        self.chain.hang(np.eye(4))
+        self.chain.step = lambda hand, *_: reached.append(hand[1, 3])
+        track = {'length': 1 / 3 - 3e-7, 'hand': np.array([np.eye(4), np.eye(4)]), 'body': np.zeros((2, 0, 2, 3)), 'radius': np.array([])}
+        track['hand'][1, 1, 3] = 1.
+        cm.play(self.chain, track, track['length'])
+        self.assertAlmostEqual(reached[-1], 1.)
+
     def test_clip_text_names_every_bone(self):
         text = cm.clips_text('w', [(self.chain, ['a', 'b', 'stick'])], body(), {'1hstab': clip(.5, .3)}, clip(1.))
         self.assertEqual(text.count('orientationkey 16'), 3)

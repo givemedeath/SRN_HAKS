@@ -138,7 +138,7 @@ def play(chain, t, seconds, record=None, start=0.0):
     for k in range(1, steps + 1):
         time = start + k * STEP
         length = t['length']
-        chain.step(*at(t, time % length if length and time > length else time), t['radius'])
+        chain.step(*at(t, time % length if length and time > length + STEP / 2 else time), t['radius'])
         if k in marks:
             seen[k] = chain.directions()
     return np.array([seen[int(round(v / STEP))] for v in record]) if record is not None else None

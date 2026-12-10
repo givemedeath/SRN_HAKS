@@ -7,7 +7,7 @@
 
 WORK holds <key>-donor.npz/.png (coloured shell: v, f, per-corner uv) and <key>-shell.npz (approved clay shell).
 ANIM is a folder of the Human animation models (pmh0, a_ba...): pmh0 must be the binary one, as the ASCII reader drops
-a skeleton's bind pose. WHIP the stock Whip as ASCII. Model compiling
+a skeleton's bind pose. WHIP is the stock Whip (wwhip_m_021) as ASCII. Model compiling
 (neverblender_mdl.compile_folder into WORK/nvb; the CLI compiler rejects the whip's skin) comes between model and
 package, and so do the icons (WORK/resources/i<model>.tga). Keys: nun, whp, kus, chn. Grants no approval.
 """
@@ -241,17 +241,16 @@ def package(nwn,keys):
 
 def main(argv):
     global B
-    if len(argv)<3: raise SystemExit(__doc__)
+    if len(argv)<3 or argv[0] not in ('build','model','package'): raise SystemExit(__doc__)
     step,B,rest=argv[0],Path(argv[1]).resolve(),argv[2:]
-    keys=rest[{'build':0,'model':2,'package':1}.get(step,0):]
+    keys=rest[{'build':0,'model':2,'package':1}[step]:]
     if not keys or set(keys)-set(IDS): raise SystemExit(f'Give one or more keys of {", ".join(IDS)}')
     if step=='build':
         for k in keys:
             made=globals()[k]()
             if made: done(k,made)      # whp() saves its own
     elif step=='model': model(rest[0],rest[1],keys)
-    elif step=='package': package(rest[0],keys)
-    else: raise SystemExit(__doc__)
+    else: package(rest[0],keys)
 
 
 if __name__=='__main__':
