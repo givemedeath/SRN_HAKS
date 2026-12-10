@@ -101,7 +101,7 @@ class OnboardTests(unittest.TestCase):
         self.assertEqual(onboard.revise(self.decide('# nothing\n'), self.sets), [])
         for said, text in (('No such asset', 'dock/crane | !\n'), ('Type console-desk needs one original', 'dock/desk | ^\n'), ('decided once', 'dock/desk | !\ndock/desk | ^\n'),
                            ('has it already', '+ dock/desk | console-desk | =yard/desk | dock desk | 76 516 204 644\n'), ('A building view has its box to change', 'dock/building-hero | !\n'),
-                           ('A building view has its box to change', 'dock/building-hero | =yard/desk\n'), ('Type console-desk needs one original; the others say same or variant: dock/desk', 'yard/desk | -Stock placeable.\n'),
+                           ('A building view has its box to change', 'dock/building-hero | =yard/desk\n'), ('Type console-desk needs one original that is made; the others say same, variant or skip: dock/desk', 'yard/desk | -Stock placeable.\n'),
                            ('A rename is', '* console-desk\n'), ('No such action as `bx 1 2 3 4`', 'dock/desk | bx 1 2 3 4\n'), ('starts with set/asset', 'desk | !\n'), ('Crop box is outside', 'dock/desk | box 76 516 204 900\n')):
             with self.assertRaisesRegex(ValueError, said):
                 onboard.revise(self.decide('yard/gate | box 290 510 470 650\n' + text), self.sets)  # the good decision beside it is not written either
@@ -137,6 +137,24 @@ class OnboardTests(unittest.TestCase):
         self.assertEqual(reference.register(self.sets)['types']['console-desk'], {'original': ['dock/desk'], 'variant': [], 'same': ['yard/desk'], 'skip': []})
         with self.assertRaisesRegex(ValueError, 'A relation is'):
             onboard.revise(self.decide('dock/desk | -\n'), self.sets)
+        # A building view keeps `unbranded` under a skip, so taking the skip off leaves it as it was; a prop does not.
+        path = self.sets / 'dock.json'; data = json.loads(path.read_text(encoding='utf-8')); data['assets']['building-hero']['unbranded'] = True
+        path.write_text(onboard.layout(data['sheet'], data['assets']), encoding='utf-8')
+        onboard.revise(self.decide('dock/building-hero | -Not wanted.\ndock/gate | ~!Dock gate.\n'), self.sets)
+        self.assertEqual(reference.load_set(path)['assets']['building-hero'], {'kind': 'building', 'skip': 'Not wanted.', 'unbranded': True, 'subject': 'dock shed', 'box': [96, 56, 524, 364]})
+        onboard.revise(self.decide('dock/building-hero | ^\ndock/gate | -Stock placeable.\n'), self.sets); dock = reference.load_set(path)['assets']
+        self.assertEqual((dock['building-hero'].get('unbranded'), 'skip' in dock['building-hero'], 'unbranded' in dock['gate']), (True, False, False))
+
+    def test_a_review_does_not_unmake_what_a_plan_makes(self):
+        """A Meshy plan names props and views of its set: one skipped or stated the same since would only be found at `sheet status`."""
+        onboard.write_sets(self.spec, self.sheets, self.sets); before = (self.sets / 'yard.json').read_bytes()
+        (self.sets / 'yard-meshy.json').write_text(json.dumps({'set': 'yard', 'prefix': 'yd', 'props': {'gate': {'triangles': 8000}}, 'building': {'views': ['building-hero'], 'triangles': 100000}}), encoding='utf-8')
+        for said, text in (('yard-meshy.json makes what the set would no longer make: gate is not made', 'yard/gate | -Stock placeable.\n'),
+                           ('yard-meshy.json makes what the set would no longer make: building-hero is not made', 'yard/building-hero | -Not wanted.\n')):
+            with self.assertRaisesRegex(ValueError, said):
+                onboard.revise(self.decide(text), self.sets)
+            self.assertEqual((self.sets / 'yard.json').read_bytes(), before)
+        self.assertEqual(onboard.revise(self.decide('yard/desk | -Stock placeable.\n'), self.sets), ['yard'])  # the plan does not make the desk
 
     def test_the_audit_reads_what_is_skipped(self):
         onboard.write_sets(self.spec, self.sheets, self.sets)
@@ -151,8 +169,9 @@ class OnboardTests(unittest.TestCase):
         with Image.open(pages[0]) as page:
             self.assertIn(onboard.SKIPPED, {colour for _, colour in page.convert('RGB').getcolors(1 << 20)})
         self.assertEqual(onboard.type_page(self.sets, self.sheets, self.root / 'out' / 'types.png', ['vehicle-gate']), 1)
-        with self.assertRaisesRegex(ValueError, 'No made prop is of type console-desk'):  # the skipped desk is not drawn
-            onboard.type_page(self.sets, self.sheets, self.root / 'out' / 'types.png', ['console-desk'])
+        self.assertEqual(onboard.type_page(self.sets, self.sheets, self.root / 'out' / 'types.png', ['console-desk', 'vehicle-gate']), 1)  # the skipped desk is not drawn, and the gate still is
+        with self.assertRaisesRegex(ValueError, 'No prop is of type yard-lamp'):
+            onboard.type_page(self.sets, self.sheets, self.root / 'out' / 'types.png', ['yard-lamp'])
 
     def test_the_shipped_sets_are_in_the_layout_a_revision_writes(self):
         """`revise` writes a set only where its text changes: a set out of the layout would be rewritten by any review."""
@@ -203,7 +222,7 @@ class OnboardTests(unittest.TestCase):
         self.assertEqual(onboard.type_page(self.sets, self.sheets, out / 'types.png', ['vehicle-gate', 'console-desk']), 3)  # the reused desk is not drawn
         self.assertEqual(onboard.same_pages(self.sets, self.sheets, str(out / 'same')), {'targets': 1, 'reuses': 1, 'pages': [str(out / 'same') + '-01.png']})
         self.assertEqual(onboard.same_pages(self.sets, self.sheets, str(out / 'dock'), only=['dock'])['reuses'], 1)
-        for said, call in (('No made prop is of type crane', lambda: onboard.type_page(self.sets, self.sheets, out / 'none.png', ['crane'])),
+        for said, call in (('No prop is of type crane', lambda: onboard.type_page(self.sets, self.sheets, out / 'none.png', ['crane'])),
                            ('Name a type', lambda: onboard.type_page(self.sets, self.sheets, out / 'none.png', [])),
                            ('No prop reuses another in harbour', lambda: onboard.same_pages(self.sets, self.sheets, str(out / 'none'), only=['harbour'])),
                            ('No concept sets', lambda: onboard.overlay(self.root / 'sheets', self.sheets, str(out / 'none'))),

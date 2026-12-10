@@ -592,8 +592,9 @@ Denver hall's sheet 17 was replaced whole by a prop kit (`62_denver_civic_admini
 user: "It should fully replace the Council of Denver sheet"): the set keeps its name, `council-hall`, has 76 props and
 no building view (the sheet's own note: the shell comes from a tileset), and `17_council_of_denver_intersector_administration_hall.png`
 is taken out of `<sheets>`, where `audit` would tell it as a sheet without a set. Nothing had been made from sheet 17;
-the props of other sets that were the same as one of its props now name the kit's prop, or for the twin floodlight on
-a pole, which the kit does not draw, `parking-garage/light-pole`, the one of them drawn whole with its base. Sheet 60 is sheet 6's Shiawase substation drawn again for the Barrens (user, 2026-11-17): the same
+the props of other sets that were the same as one of its props now name the kit's prop. Those that were the same as its
+twin floodlight on a pole, which the kit does not draw, named `parking-garage/light-pole` until 2026-12-10; that pole
+and they are now skipped for the stock `[mdrn]Floodlight, 2 Way`. Sheet 60 is sheet 6's Shiawase substation drawn again for the Barrens (user, 2026-11-17): the same
 building worn down, on one fenced slab with an open yard, one door (the way down to the utility tunnels) and one
 roller door. It was drawn with the Codex CLI's image tool from sheet 6 and revised from its own drawing; where
 `boxes` joins a hero to the title block or a row of props to its heading, as it did there, state the boxes by hand
@@ -623,10 +624,13 @@ what `same` cannot say, since `same` names an envkit prop of the same type: a bu
 or is that building with another company's textures (`Reskin of ...`), and a prop a stock placeable covers
 (`Stock placeable: <label>, row <n>.`, the row of `srn_2da/placeables.2da`). A building is skipped view by view,
 all of its views together (`audit` tells a set skipped in part), and a view cut or turned from a skipped one is
-skipped with it. A skipped asset takes no `same`, `variant` or `unbranded`. A skipped prop keeps its type but is not
+skipped with it. A skipped asset takes no `same` or `variant`, and a skipped prop no `unbranded`; a building view keeps
+its `unbranded`, which says how it is drawn, so that `^` leaves it as it was. A skipped prop keeps its type but is not
 its original, nothing is the `same` as it, and a type whose props are all skipped has no original. `envkit crops`,
-`reference` and `local` pass a skipped asset over and refuse one named (there is no `--same` for it: take the mark
-off with `^` first), a Meshy plan that names one is refused, and `sheet status` does not tell it as unplanned.
+`reference` and `local` pass a skipped asset over. `reference` and `local` refuse one that is named (there is no
+`--same` for it: take the mark off with `^` first); `crops` crops what is named, whatever it states. A Meshy plan
+that names a skipped asset is refused, `sheet status` does not tell one as unplanned, and `revise` and `sets` refuse
+to skip, or state `same`, what a plan of the set makes: change the plan first.
 
 A type can be closed (`reference.CLOSED`): it has designs enough, and a set that states another made prop of it is
 refused with the props to choose a `same` from. `dumpster` is closed after the Happenstance nightclub's (user,

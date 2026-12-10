@@ -17,7 +17,8 @@ KIN = {'type', 'same', 'variant', 'unbranded'}
 # An asset the kit does not make, with one line of why: a building that repeats a made one (or is that building with
 # another company's textures), a prop that a stock placeable covers (user, 2026-12-10). `same` cannot say either: it
 # names an envkit prop of the same type, and a building has no type. A skipped asset is neither drawn nor generated,
-# and a skipped prop is not its type's original and is not counted as one to make.
+# and a skipped prop is not its type's original and is not counted as one to make. A skipped building view keeps
+# `unbranded`, which says how it is drawn and no relation: taking the skip off leaves the view as it was.
 SKIP = 'skip'
 BRANDING = 'Branding:'
 CUT_MARGIN = 0.08  # of the longer side: the white set round a piece of a building before it is redrawn
@@ -122,8 +123,8 @@ def load_set(path):
         require(asset['kind'] == 'prop' or not (KIN - {'unbranded'}) & set(asset), 'Only props have a type: ' + name)
         require(SKIP not in asset or isinstance(asset[SKIP], str) and asset[SKIP].strip() and '\n' not in asset[SKIP],
                 'skip says in one line why the asset is not made: ' + name)
-        require(SKIP not in asset or not {'same', 'variant', 'unbranded'} & set(asset),
-                'A skipped asset is not made: it is neither the same as another, a variant nor drawn unbranded: ' + name)
+        require(SKIP not in asset or not ({'same', 'variant'} | ({'unbranded'} if asset['kind'] == 'prop' else set())) & set(asset),
+                'A skipped asset is not made: it is neither the same as another nor a variant, and a skipped prop is not drawn unbranded: ' + name)
         taken = asset.get('cut') or asset.get('turn')  # a view drawn from another is not made where that one is not
         require(SKIP in asset or not isinstance(taken, dict) or not isinstance(taken.get('from'), str) or SKIP not in data['assets'].get(taken['from'], {}),
                 f'{name} is drawn from a view that is skipped: skip it too')
@@ -195,8 +196,8 @@ def register(folder):
         types.setdefault(asset['type'], {'original': [], 'variant': [], 'same': [], SKIP: []})[role].append(key)
     for kind, rows in types.items():
         extra = sorted(set(rows['original'] + rows['variant']) - set(CLOSED.get(kind, rows['original'] + rows['variant'])))
-        require(not extra, f'Type {kind} takes no more made props: state {", ".join(extra)} the same as one of ' + ', '.join(CLOSED.get(kind, ())))
-        require(len(rows['original']) == 1 or not rows['original'] + rows['variant'] + rows['same'], f'Type {kind} needs one original; the others say same or variant: '
+        require(not extra, f'Type {kind} takes no more made props: state {", ".join(extra)} the same as one of ' + ', '.join(CLOSED.get(kind, ())) + ', or skip it with why')
+        require(len(rows['original']) == 1 or not rows['original'] + rows['variant'] + rows['same'], f'Type {kind} needs one original that is made; the others say same, variant or skip: '
                 + ', '.join(rows['original'] or rows['variant'] + rows['same']))
         for key in rows['same']:
             target = props.get(props[key]['same'])

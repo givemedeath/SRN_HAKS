@@ -60,7 +60,9 @@ def concept_sets(sets):
 
 
 def _accepted(sets, texts):
-    """Write set files, but only where the folder with them in it is one `reference.register` accepts."""
+    """Write set files, but only where the folder with them in it is one `reference.register` accepts and every Meshy
+    plan of a set that is written still loads: a plan names props and building views of its set, and one of them
+    stated `same` or skipped since would only be found when the plan is next read, at `sheet status` or `submit`."""
     sets = Path(sets)
     with tempfile.TemporaryDirectory() as scratch:
         trial = Path(scratch)
@@ -69,6 +71,14 @@ def _accepted(sets, texts):
         for name, text in texts.items():
             (trial / f'{name}.json').write_bytes(text.encode('utf-8'))
         reference.register(trial)  # reads every set, and refuses a type shared without saying same or variant
+        from . import sheet
+        for path in sorted(trial.glob('*.json')):
+            plan = json.loads(path.read_text(encoding='utf-8'))
+            if isinstance(plan, dict) and {'set', 'prefix', 'props'} <= set(plan) and plan['set'] in texts:
+                try:
+                    sheet.load_plan(path)
+                except ValueError as error:
+                    require(False, f'The plan {path.name} makes what the set would no longer make: {error}')
     for name, text in texts.items():
         (sets / f'{name}.json').write_bytes(text.encode('utf-8'))
 
@@ -269,10 +279,10 @@ def revise(decisions, sets):
                 else:
                     require(action[:1] in ('=', '~', '-'), f'No such action as `{action}` (=set/asset, ~text, ~!text, -text, ^, !, type name, box x0 y0 x1 y1): {key}')
                     asset.pop('same', None); asset.pop('variant', None); asset.pop(reference.SKIP, None)
-                    if action.startswith(('=', '-')) or action.lstrip('~').startswith(reference.BRANDING):  # neither is drawn unbranded
+                    if action.startswith('=') or action.startswith('-') and asset['kind'] == 'prop' or action.lstrip('~').startswith(reference.BRANDING):  # none is drawn unbranded; a building view keeps how it is drawn
                         asset.pop('unbranded', None)
                     _relation(asset, action, key)
-            if 'same' in asset or reference.SKIP in asset:
+            if 'same' in asset or reference.SKIP in asset and asset['kind'] == 'prop':
                 asset.pop('unbranded', None)
         text = layout(data['sheet'], assets)
         if text.encode('utf-8') != (sets / f'{name}.json').read_bytes():
@@ -400,20 +410,24 @@ def audit(sets, sheets):
 
 def type_page(sets, sheets, output, types):
     """One picture of every made prop of some types, each under set/asset and its state (O original, V variant, B
-    branding variant), to judge which are alike. A prop that is the `same` as another or skipped is not drawn."""
+    branding variant), to judge which are alike. A prop that is the `same` as another or skipped is not drawn; a type
+    whose props are all skipped has its heading alone, saying so."""
     from PIL import Image, ImageDraw
     found = concept_sets(sets); cells, images = [], {}; require(types, 'Name a type at least')
     for kind in types:
-        cells.append((f'## {kind}', None)); before = len(cells)
+        cells.append((f'## {kind}', None)); before = len(cells); stated = 0
         for name, data in found.items():
             for asset_name, asset in data['assets'].items():
+                stated += asset.get('type') == kind
                 if asset.get('type') != kind or 'same' in asset or reference.SKIP in asset:
                     continue
                 if name not in images:
                     images[name] = _open(sheets, data['sheet'])
                 state = 'B' if asset.get('variant', '').startswith(reference.BRANDING) else 'V' if 'variant' in asset else 'O'
                 cells.append((f'{name[:16]}/{asset_name[:16]} {state}', _fitted(images[name].crop(tuple(asset['box'])), 1400, 130, enlarge=True)))  # one height to compare at, but never off the page
-        require(len(cells) > before, 'No made prop is of type ' + kind)
+        require(stated, 'No prop is of type ' + kind)
+        if len(cells) == before:  # every prop of it is skipped: said, and the other types are still drawn
+            cells[-1] = (f'## {kind}: none made, {stated} skipped', None)
     width, x, y, places = 1500, 4, 4, []
     for label, crop in cells:
         if crop is None:

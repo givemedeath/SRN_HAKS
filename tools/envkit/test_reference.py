@@ -168,7 +168,7 @@ class SetTests(unittest.TestCase):
         """The kit has dumpsters enough (user, 2026-11-24): a later sheet's is the same as one of them."""
         self.assertIn('happenstance/dumpster', reference.CLOSED['dumpster'])
         self.sheet('shop', skip={'type': 'dumpster'})
-        with self.assertRaisesRegex(ValueError, 'Type dumpster takes no more made props: state shop/skip the same as one of water-reclamation/sludge-container'):
+        with self.assertRaisesRegex(ValueError, 'Type dumpster takes no more made props: state shop/skip the same as one of water-reclamation/sludge-container.*or skip it with why'):
             reference.register(self.root)
 
     def test_a_skipped_asset_is_not_made_and_says_why(self):
@@ -191,7 +191,6 @@ class SetTests(unittest.TestCase):
                                 (lambda d: d['assets']['trash-can'].update(same='shop/bin'), 'A skipped asset is not made'),
                                 (lambda d: d['assets']['trash-can'].update(variant='Taller.'), 'A skipped asset is not made'),
                                 (lambda d: d['assets']['trash-can'].update(unbranded=True), 'A skipped asset is not made'),
-                                (lambda d: d['assets']['building-hero'].update(unbranded=True), 'A skipped asset is not made'),
                                 (lambda d: d['assets']['trash-can'].pop('type'), 'needs a type')):  # a skipped prop is still of a type
             data = copy.deepcopy(good); change(data)
             with self.assertRaisesRegex(ValueError, message):
@@ -201,6 +200,8 @@ class SetTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'building-back is drawn from a view that is skipped'):
             reference.load_set(self.write(data))
         data['assets']['building-back']['skip'] = 'Repeats the made shop.'; reference.load_set(self.write(data))
+        data['assets']['building-hero']['unbranded'] = True  # how a building is drawn, and no relation: kept under a skip
+        self.assertTrue(reference.load_set(self.write(data))['assets']['building-hero']['unbranded'])
 
     def test_a_skipped_prop_is_no_original_and_is_not_counted_to_make(self):
         self.sheet('shop', bin={'type': 'trash-can'}, chair={'type': 'chair', 'skip': 'Stock placeable.'})
@@ -213,7 +214,7 @@ class SetTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'yard/bin is the same as depot/bin, which is not a made prop of type trash-can'):
             reference.register(self.root)
         self.sheet('yard', chair={'type': 'chair', 'variant': 'Folding.'})  # a made prop of a type whose others are skipped: one is the original
-        with self.assertRaisesRegex(ValueError, 'Type chair needs one original'):
+        with self.assertRaisesRegex(ValueError, 'Type chair needs one original that is made; the others say same, variant or skip: yard/chair'):
             reference.register(self.root)
         self.sheet('yard', chair={'type': 'chair'}); self.assertEqual(reference.register(self.root)['types']['chair']['original'], ['yard/chair'])
         self.sheet('yard', skip={'type': 'dumpster', 'skip': 'Stock placeable.'})  # a closed type takes a skipped prop: nothing is made
