@@ -10,8 +10,8 @@
     "projectileTarget": "sling (SR_NWN decisions D376-D378)"
   },
   "authorities": {
-    "docs/items/approved-weapons-v1.json": "d89845e9d186247a5c5a96639c122ee4a492a31a72c290b23e99dafbbb20503e",
-    "docs/items/approved-weapon-waves-release-validation.json": "dda3726f55732659d8af6b7d9b500e7db5518dcc3a03109c2985b9baa2ac3419",
+    "docs/items/approved-weapons-v1.json": "f6ec53b119d38a4e76b3e8e880bb6de818725f469f7ea536f9724e83d0a9593b",
+    "docs/items/approved-weapon-waves-release-validation.json": "8d8b68a70d61ba66e2e0554ec9613b842137ecc9f5f14e160a6257871de7b565",
     "docs/items/firearm-grip-standard-v1.json": "e9fb2841225d3903fa01d4017875d2ddc87bac100a56be67ca54ced37ef79cd2",
     "docs/items/weapon-grip-standard-v1.json": "8d30d19ec7beb24ffc91946f1462148bce729becb391703815dcdc4b6a52f988",
     "PROVENANCE.md#approved-cougar-blades-and-colt-l36": "section record (srn_weapon, 2026-10-24)"
@@ -146,7 +146,7 @@
           "modelNumbersInRange": true,
           "baseItemRange": [
             10,
-            231
+            241
           ],
           "localizedName": {
             "strRef": null,
@@ -731,7 +731,7 @@
           "modelNumbersInRange": true,
           "baseItemRange": [
             10,
-            231
+            241
           ],
           "localizedName": {
             "strRef": null,
@@ -1401,7 +1401,7 @@
           "modelNumbersInRange": true,
           "baseItemRange": [
             10,
-            231
+            241
           ],
           "localizedName": {
             "strRef": null,
@@ -1674,7 +1674,7 @@
           "modelNumbersInRange": true,
           "baseItemRange": [
             10,
-            231
+            241
           ],
           "localizedName": {
             "strRef": null,
@@ -1762,7 +1762,7 @@
           "modelNumbersInRange": true,
           "baseItemRange": [
             10,
-            231
+            241
           ],
           "localizedName": {
             "strRef": null,
@@ -2114,7 +2114,7 @@
           "modelNumbersInRange": true,
           "baseItemRange": [
             10,
-            231
+            241
           ],
           "localizedName": {
             "strRef": null,
@@ -2290,7 +2290,7 @@
           "modelNumbersInRange": true,
           "baseItemRange": [
             10,
-            231
+            241
           ],
           "localizedName": {
             "strRef": null,
@@ -2466,7 +2466,7 @@
           "modelNumbersInRange": true,
           "baseItemRange": [
             10,
-            231
+            241
           ],
           "localizedName": {
             "strRef": null,
@@ -2818,7 +2818,7 @@
           "modelNumbersInRange": true,
           "baseItemRange": [
             10,
-            231
+            241
           ],
           "localizedName": {
             "strRef": null,
@@ -2906,7 +2906,7 @@
           "modelNumbersInRange": true,
           "baseItemRange": [
             10,
-            231
+            241
           ],
           "localizedName": {
             "strRef": null,
@@ -3258,7 +3258,7 @@
           "modelNumbersInRange": true,
           "baseItemRange": [
             10,
-            231
+            241
           ],
           "localizedName": {
             "strRef": null,
@@ -3522,7 +3522,7 @@
           "modelNumbersInRange": true,
           "baseItemRange": [
             10,
-            231
+            241
           ],
           "localizedName": {
             "strRef": null,
@@ -3610,7 +3610,7 @@
           "modelNumbersInRange": true,
           "baseItemRange": [
             10,
-            231
+            241
           ],
           "localizedName": {
             "strRef": null,
@@ -3698,7 +3698,7 @@
           "modelNumbersInRange": true,
           "baseItemRange": [
             10,
-            231
+            241
           ],
           "localizedName": {
             "strRef": null,
@@ -4345,7 +4345,7 @@
           "modelNumbersInRange": true,
           "baseItemRange": [
             10,
-            231
+            241
           ],
           "localizedName": {
             "strRef": null,
@@ -4756,6 +4756,346 @@
           "pack": "srn_2da",
           "rows": [
             6
+          ]
+        }
+      ],
+      "packs": [
+        "srn_weapon"
+      ],
+      "stockTableDependency": "Uses the shipped baseitems.2da row; srn_2da carries it unchanged"
+    },
+    {
+      "id": "sr4-nunchaku-ad74a361ab",
+      "name": "Nunchaku",
+      "status": "user-approved",
+      "family": "F2",
+      "sourceArchive": "srebeced92h.hak",
+      "slingRelevant": false,
+      "baseItemRows": [
+        1
+      ],
+      "blueprints": [
+        {
+          "path": "srn_weapon/srebeced92.uti",
+          "resRef": "srebeced92",
+          "sha256": "75dec94cc60860509aa39f81e3cee78c48b0be40c269bc88aaff62626b462ae6",
+          "bytes": 693,
+          "pack": "srn_weapon",
+          "tag": "srebeced92",
+          "templateResRef": "srebeced92",
+          "baseItem": 1,
+          "baseItemLabel": "longsword",
+          "modelType": "2",
+          "modelParts": {
+            "ModelPart1": 241,
+            "ModelPart2": 241,
+            "ModelPart3": 241
+          },
+          "modelNumbersInRange": true,
+          "baseItemRange": [
+            10,
+            241
+          ],
+          "localizedName": {
+            "strRef": null,
+            "embedded": {
+              "0": "Nunchaku"
+            }
+          },
+          "description": {
+            "strRef": null,
+            "embedded": {}
+          },
+          "tlkDependency": "none (embedded locstrings)",
+          "cost": 0,
+          "stackSize": 1,
+          "propertyCount": 0,
+          "plot": 0,
+          "cursed": null,
+          "itemClass": "WSwLs"
+        }
+      ],
+      "resourceClosure": [
+        "iwswls_b_241.dds",
+        "iwswls_b_241.tga",
+        "iwswls_m_241.dds",
+        "iwswls_m_241.tga",
+        "iwswls_t_241.dds",
+        "iwswls_t_241.tga",
+        "srebeced92.uti",
+        "srebeced92_24.dds",
+        "srebeced92_24.tga",
+        "wswls_b_241.mdl",
+        "wswls_m_241.mdl",
+        "wswls_t_241.mdl"
+      ],
+      "closureMissing": [],
+      "contractPlaceholders": [],
+      "borrowedPlaceholders": [],
+      "closureMatchesPublicationOwnership": true,
+      "tlkStrings": "none required; names are embedded CExoLocStrings",
+      "tables": [
+        {
+          "resource": "srn_2da/baseitems.2da",
+          "pack": "srn_2da",
+          "rows": [
+            1
+          ]
+        }
+      ],
+      "packs": [
+        "srn_2da",
+        "srn_weapon"
+      ],
+      "stockTableDependency": null
+    },
+    {
+      "id": "sr4-monofilament-whip-c44bfed9d4",
+      "name": "Monofilament Whip",
+      "status": "user-approved",
+      "family": "F6",
+      "sourceArchive": "sr2cfd9956h.hak",
+      "slingRelevant": false,
+      "baseItemRows": [
+        111
+      ],
+      "blueprints": [
+        {
+          "path": "srn_weapon/sr2cfd9956.uti",
+          "resRef": "sr2cfd9956",
+          "sha256": "1ff0c9ed0b0a8a3ab1956e967f720b7b07a5b763dc0b61c0b5b582f7d3a346d4",
+          "bytes": 702,
+          "pack": "srn_weapon",
+          "tag": "sr2cfd9956",
+          "templateResRef": "sr2cfd9956",
+          "baseItem": 111,
+          "baseItemLabel": "Whip",
+          "modelType": "2",
+          "modelParts": {
+            "ModelPart1": 31,
+            "ModelPart2": 31,
+            "ModelPart3": 31
+          },
+          "modelNumbersInRange": true,
+          "baseItemRange": [
+            10,
+            100
+          ],
+          "localizedName": {
+            "strRef": null,
+            "embedded": {
+              "0": "Monofilament Whip"
+            }
+          },
+          "description": {
+            "strRef": null,
+            "embedded": {}
+          },
+          "tlkDependency": "none (embedded locstrings)",
+          "cost": 0,
+          "stackSize": 1,
+          "propertyCount": 0,
+          "plot": 0,
+          "cursed": null,
+          "itemClass": "WWhip"
+        }
+      ],
+      "resourceClosure": [
+        "iwwhip_b_031.dds",
+        "iwwhip_b_031.tga",
+        "iwwhip_m_031.dds",
+        "iwwhip_m_031.tga",
+        "iwwhip_t_031.dds",
+        "iwwhip_t_031.tga",
+        "sr2cfd9956.uti",
+        "sr2cfd9956_03.dds",
+        "sr2cfd9956_03.tga",
+        "sr2cfd9956_03g.dds",
+        "sr2cfd9956_03g.tga",
+        "sr2cfd9956_03g.txi",
+        "wwhip_b_031.mdl",
+        "wwhip_m_031.mdl",
+        "wwhip_t_031.mdl"
+      ],
+      "closureMissing": [],
+      "contractPlaceholders": [],
+      "borrowedPlaceholders": [],
+      "closureMatchesPublicationOwnership": true,
+      "tlkStrings": "none required; names are embedded CExoLocStrings",
+      "tables": [
+        {
+          "resource": "srn_2da/baseitems.2da",
+          "pack": "srn_2da",
+          "rows": [
+            111
+          ]
+        }
+      ],
+      "packs": [
+        "srn_weapon"
+      ],
+      "stockTableDependency": "Uses the shipped baseitems.2da row; srn_2da carries it unchanged"
+    },
+    {
+      "id": "sr4-kusarigama-8f71120a2d",
+      "name": "Kusarigama",
+      "status": "user-approved",
+      "family": "F6",
+      "sourceArchive": "sr7bbd1c7dh.hak",
+      "slingRelevant": false,
+      "baseItemRows": [
+        111
+      ],
+      "blueprints": [
+        {
+          "path": "srn_weapon/sr7bbd1c7d.uti",
+          "resRef": "sr7bbd1c7d",
+          "sha256": "4f8182db8b9bce6e04ed4afc694bdbb75f5249e270f12d693598a9f566fa3bae",
+          "bytes": 695,
+          "pack": "srn_weapon",
+          "tag": "sr7bbd1c7d",
+          "templateResRef": "sr7bbd1c7d",
+          "baseItem": 111,
+          "baseItemLabel": "Whip",
+          "modelType": "2",
+          "modelParts": {
+            "ModelPart1": 41,
+            "ModelPart2": 41,
+            "ModelPart3": 41
+          },
+          "modelNumbersInRange": true,
+          "baseItemRange": [
+            10,
+            100
+          ],
+          "localizedName": {
+            "strRef": null,
+            "embedded": {
+              "0": "Kusarigama"
+            }
+          },
+          "description": {
+            "strRef": null,
+            "embedded": {}
+          },
+          "tlkDependency": "none (embedded locstrings)",
+          "cost": 0,
+          "stackSize": 1,
+          "propertyCount": 0,
+          "plot": 0,
+          "cursed": null,
+          "itemClass": "WWhip"
+        }
+      ],
+      "resourceClosure": [
+        "iwwhip_b_041.dds",
+        "iwwhip_b_041.tga",
+        "iwwhip_m_041.dds",
+        "iwwhip_m_041.tga",
+        "iwwhip_t_041.dds",
+        "iwwhip_t_041.tga",
+        "sr7bbd1c7d.uti",
+        "sr7bbd1c7d_04.dds",
+        "sr7bbd1c7d_04.tga",
+        "wwhip_b_041.mdl",
+        "wwhip_m_041.mdl",
+        "wwhip_t_041.mdl"
+      ],
+      "closureMissing": [],
+      "contractPlaceholders": [],
+      "borrowedPlaceholders": [],
+      "closureMatchesPublicationOwnership": true,
+      "tlkStrings": "none required; names are embedded CExoLocStrings",
+      "tables": [
+        {
+          "resource": "srn_2da/baseitems.2da",
+          "pack": "srn_2da",
+          "rows": [
+            111
+          ]
+        }
+      ],
+      "packs": [
+        "srn_weapon"
+      ],
+      "stockTableDependency": "Uses the shipped baseitems.2da row; srn_2da carries it unchanged"
+    },
+    {
+      "id": "sr4-weighted-chain-6f538ad7fb",
+      "name": "Weighted Chain",
+      "status": "user-approved",
+      "family": "F6",
+      "sourceArchive": "srb82b6da2h.hak",
+      "slingRelevant": false,
+      "baseItemRows": [
+        111
+      ],
+      "blueprints": [
+        {
+          "path": "srn_weapon/srb82b6da2.uti",
+          "resRef": "srb82b6da2",
+          "sha256": "a3d912fdcecb4913905c8fc40c592b7db7db5ead33a69ecfb937680b07d6a137",
+          "bytes": 699,
+          "pack": "srn_weapon",
+          "tag": "srb82b6da2",
+          "templateResRef": "srb82b6da2",
+          "baseItem": 111,
+          "baseItemLabel": "Whip",
+          "modelType": "2",
+          "modelParts": {
+            "ModelPart1": 51,
+            "ModelPart2": 51,
+            "ModelPart3": 51
+          },
+          "modelNumbersInRange": true,
+          "baseItemRange": [
+            10,
+            100
+          ],
+          "localizedName": {
+            "strRef": null,
+            "embedded": {
+              "0": "Weighted Chain"
+            }
+          },
+          "description": {
+            "strRef": null,
+            "embedded": {}
+          },
+          "tlkDependency": "none (embedded locstrings)",
+          "cost": 0,
+          "stackSize": 1,
+          "propertyCount": 0,
+          "plot": 0,
+          "cursed": null,
+          "itemClass": "WWhip"
+        }
+      ],
+      "resourceClosure": [
+        "iwwhip_b_051.dds",
+        "iwwhip_b_051.tga",
+        "iwwhip_m_051.dds",
+        "iwwhip_m_051.tga",
+        "iwwhip_t_051.dds",
+        "iwwhip_t_051.tga",
+        "srb82b6da2.uti",
+        "srb82b6da2_05.dds",
+        "srb82b6da2_05.tga",
+        "wwhip_b_051.mdl",
+        "wwhip_m_051.mdl",
+        "wwhip_t_051.mdl"
+      ],
+      "closureMissing": [],
+      "contractPlaceholders": [],
+      "borrowedPlaceholders": [],
+      "closureMatchesPublicationOwnership": true,
+      "tlkStrings": "none required; names are embedded CExoLocStrings",
+      "tables": [
+        {
+          "resource": "srn_2da/baseitems.2da",
+          "pack": "srn_2da",
+          "rows": [
+            111
           ]
         }
       ],
@@ -6355,6 +6695,30 @@
       "sourceArchive": "sr48d86616h.hak"
     },
     {
+      "path": "srn_weapon/iwswls_b_241.dds",
+      "resRef": "iwswls_b_241",
+      "type": "dds",
+      "resourceType": 2033,
+      "bytes": 5540,
+      "sha256": "28acbdf6426dcb6a5ffa48fb7b606abceb541ecea3ef7ff69565083ce7b388c0",
+      "pack": "srn_weapon",
+      "item": "sr4-nunchaku-ad74a361ab",
+      "publicationSha256Match": true,
+      "sourceArchive": "srebeced92h.hak"
+    },
+    {
+      "path": "srn_weapon/iwswls_b_241.tga",
+      "resRef": "iwswls_b_241",
+      "type": "tga",
+      "resourceType": 3,
+      "bytes": 16428,
+      "sha256": "26bf364a7870dac3963af8e9e2209aab75a97898b0cce474a517c78fe0b1caf1",
+      "pack": "srn_weapon",
+      "item": "sr4-nunchaku-ad74a361ab",
+      "publicationSha256Match": true,
+      "sourceArchive": "srebeced92h.hak"
+    },
+    {
       "path": "srn_weapon/iwswls_m_091.dds",
       "resRef": "iwswls_m_091",
       "type": "dds",
@@ -6545,6 +6909,30 @@
       "item": "sr4-rattan-stick-1f8c423340",
       "publicationSha256Match": true,
       "sourceArchive": "sr48d86616h.hak"
+    },
+    {
+      "path": "srn_weapon/iwswls_m_241.dds",
+      "resRef": "iwswls_m_241",
+      "type": "dds",
+      "resourceType": 2033,
+      "bytes": 5540,
+      "sha256": "9cd22daf07159626d8cf63db2dd6ad55f2fac1df0aa86a70ad66bf15be06b755",
+      "pack": "srn_weapon",
+      "item": "sr4-nunchaku-ad74a361ab",
+      "publicationSha256Match": true,
+      "sourceArchive": "srebeced92h.hak"
+    },
+    {
+      "path": "srn_weapon/iwswls_m_241.tga",
+      "resRef": "iwswls_m_241",
+      "type": "tga",
+      "resourceType": 3,
+      "bytes": 16428,
+      "sha256": "b9c1957c9a4fdfb31672ea05761e884a26b928111e2988a8a8217d8f187909a2",
+      "pack": "srn_weapon",
+      "item": "sr4-nunchaku-ad74a361ab",
+      "publicationSha256Match": true,
+      "sourceArchive": "srebeced92h.hak"
     },
     {
       "path": "srn_weapon/iwswls_t_091.dds",
@@ -6739,6 +7127,30 @@
       "sourceArchive": "sr48d86616h.hak"
     },
     {
+      "path": "srn_weapon/iwswls_t_241.dds",
+      "resRef": "iwswls_t_241",
+      "type": "dds",
+      "resourceType": 2033,
+      "bytes": 5540,
+      "sha256": "28acbdf6426dcb6a5ffa48fb7b606abceb541ecea3ef7ff69565083ce7b388c0",
+      "pack": "srn_weapon",
+      "item": "sr4-nunchaku-ad74a361ab",
+      "publicationSha256Match": true,
+      "sourceArchive": "srebeced92h.hak"
+    },
+    {
+      "path": "srn_weapon/iwswls_t_241.tga",
+      "resRef": "iwswls_t_241",
+      "type": "tga",
+      "resourceType": 3,
+      "bytes": 16428,
+      "sha256": "26bf364a7870dac3963af8e9e2209aab75a97898b0cce474a517c78fe0b1caf1",
+      "pack": "srn_weapon",
+      "item": "sr4-nunchaku-ad74a361ab",
+      "publicationSha256Match": true,
+      "sourceArchive": "srebeced92h.hak"
+    },
+    {
       "path": "srn_weapon/iwswss_b_071.tga",
       "resRef": "iwswss_b_071",
       "type": "tga",
@@ -6823,6 +7235,78 @@
       "sourceArchive": "sreab35fch.hak"
     },
     {
+      "path": "srn_weapon/iwwhip_b_031.dds",
+      "resRef": "iwwhip_b_031",
+      "type": "dds",
+      "resourceType": 2033,
+      "bytes": 5508,
+      "sha256": "61ad3c9d31a815377dbcc5e2a8d26d6d84f7a1135080b8bc97720ef72a8ba82f",
+      "pack": "srn_weapon",
+      "item": "sr4-monofilament-whip-c44bfed9d4",
+      "publicationSha256Match": true,
+      "sourceArchive": "sr2cfd9956h.hak"
+    },
+    {
+      "path": "srn_weapon/iwwhip_b_031.tga",
+      "resRef": "iwwhip_b_031",
+      "type": "tga",
+      "resourceType": 3,
+      "bytes": 16428,
+      "sha256": "55e91947026eef4f17d5d0172638f1cddc9cdb1b7e4b2a806ecc4d1d8a65c178",
+      "pack": "srn_weapon",
+      "item": "sr4-monofilament-whip-c44bfed9d4",
+      "publicationSha256Match": true,
+      "sourceArchive": "sr2cfd9956h.hak"
+    },
+    {
+      "path": "srn_weapon/iwwhip_b_041.dds",
+      "resRef": "iwwhip_b_041",
+      "type": "dds",
+      "resourceType": 2033,
+      "bytes": 5508,
+      "sha256": "61ad3c9d31a815377dbcc5e2a8d26d6d84f7a1135080b8bc97720ef72a8ba82f",
+      "pack": "srn_weapon",
+      "item": "sr4-kusarigama-8f71120a2d",
+      "publicationSha256Match": true,
+      "sourceArchive": "sr7bbd1c7dh.hak"
+    },
+    {
+      "path": "srn_weapon/iwwhip_b_041.tga",
+      "resRef": "iwwhip_b_041",
+      "type": "tga",
+      "resourceType": 3,
+      "bytes": 16428,
+      "sha256": "55e91947026eef4f17d5d0172638f1cddc9cdb1b7e4b2a806ecc4d1d8a65c178",
+      "pack": "srn_weapon",
+      "item": "sr4-kusarigama-8f71120a2d",
+      "publicationSha256Match": true,
+      "sourceArchive": "sr7bbd1c7dh.hak"
+    },
+    {
+      "path": "srn_weapon/iwwhip_b_051.dds",
+      "resRef": "iwwhip_b_051",
+      "type": "dds",
+      "resourceType": 2033,
+      "bytes": 5508,
+      "sha256": "61ad3c9d31a815377dbcc5e2a8d26d6d84f7a1135080b8bc97720ef72a8ba82f",
+      "pack": "srn_weapon",
+      "item": "sr4-weighted-chain-6f538ad7fb",
+      "publicationSha256Match": true,
+      "sourceArchive": "srb82b6da2h.hak"
+    },
+    {
+      "path": "srn_weapon/iwwhip_b_051.tga",
+      "resRef": "iwwhip_b_051",
+      "type": "tga",
+      "resourceType": 3,
+      "bytes": 16428,
+      "sha256": "55e91947026eef4f17d5d0172638f1cddc9cdb1b7e4b2a806ecc4d1d8a65c178",
+      "pack": "srn_weapon",
+      "item": "sr4-weighted-chain-6f538ad7fb",
+      "publicationSha256Match": true,
+      "sourceArchive": "srb82b6da2h.hak"
+    },
+    {
       "path": "srn_weapon/iwwhip_m_021.tga",
       "resRef": "iwwhip_m_021",
       "type": "tga",
@@ -6835,6 +7319,78 @@
       "sourceArchive": "sreab35fch.hak"
     },
     {
+      "path": "srn_weapon/iwwhip_m_031.dds",
+      "resRef": "iwwhip_m_031",
+      "type": "dds",
+      "resourceType": 2033,
+      "bytes": 5508,
+      "sha256": "a5369afb3425e36f70c53cd106fe15eea5aec5641ce884429c63e0246cdc31b4",
+      "pack": "srn_weapon",
+      "item": "sr4-monofilament-whip-c44bfed9d4",
+      "publicationSha256Match": true,
+      "sourceArchive": "sr2cfd9956h.hak"
+    },
+    {
+      "path": "srn_weapon/iwwhip_m_031.tga",
+      "resRef": "iwwhip_m_031",
+      "type": "tga",
+      "resourceType": 3,
+      "bytes": 16428,
+      "sha256": "e50424d40fd6f1733fd5cd11ddcd835ccf1df320e77dbb29eda22c14a344d7f9",
+      "pack": "srn_weapon",
+      "item": "sr4-monofilament-whip-c44bfed9d4",
+      "publicationSha256Match": true,
+      "sourceArchive": "sr2cfd9956h.hak"
+    },
+    {
+      "path": "srn_weapon/iwwhip_m_041.dds",
+      "resRef": "iwwhip_m_041",
+      "type": "dds",
+      "resourceType": 2033,
+      "bytes": 5508,
+      "sha256": "a1563743774a8250ed223622250dd793ea2319682410afdf4e29e4927652e613",
+      "pack": "srn_weapon",
+      "item": "sr4-kusarigama-8f71120a2d",
+      "publicationSha256Match": true,
+      "sourceArchive": "sr7bbd1c7dh.hak"
+    },
+    {
+      "path": "srn_weapon/iwwhip_m_041.tga",
+      "resRef": "iwwhip_m_041",
+      "type": "tga",
+      "resourceType": 3,
+      "bytes": 16428,
+      "sha256": "e3768962ee0cfde7be8035e612379a3db474a76682536a70a1eb48a1504e36dc",
+      "pack": "srn_weapon",
+      "item": "sr4-kusarigama-8f71120a2d",
+      "publicationSha256Match": true,
+      "sourceArchive": "sr7bbd1c7dh.hak"
+    },
+    {
+      "path": "srn_weapon/iwwhip_m_051.dds",
+      "resRef": "iwwhip_m_051",
+      "type": "dds",
+      "resourceType": 2033,
+      "bytes": 5508,
+      "sha256": "57e071fc5e3f4742001647b24799c7f604dc0574ed5d522188d73fd14fe5c594",
+      "pack": "srn_weapon",
+      "item": "sr4-weighted-chain-6f538ad7fb",
+      "publicationSha256Match": true,
+      "sourceArchive": "srb82b6da2h.hak"
+    },
+    {
+      "path": "srn_weapon/iwwhip_m_051.tga",
+      "resRef": "iwwhip_m_051",
+      "type": "tga",
+      "resourceType": 3,
+      "bytes": 16428,
+      "sha256": "6a97815260830ceb61c2500808ec59ce264d5c894723ebec09751ff5c5065cb4",
+      "pack": "srn_weapon",
+      "item": "sr4-weighted-chain-6f538ad7fb",
+      "publicationSha256Match": true,
+      "sourceArchive": "srb82b6da2h.hak"
+    },
+    {
       "path": "srn_weapon/iwwhip_t_021.tga",
       "resRef": "iwwhip_t_021",
       "type": "tga",
@@ -6845,6 +7401,78 @@
       "item": "sr4-whip-eab35fc25c",
       "publicationSha256Match": true,
       "sourceArchive": "sreab35fch.hak"
+    },
+    {
+      "path": "srn_weapon/iwwhip_t_031.dds",
+      "resRef": "iwwhip_t_031",
+      "type": "dds",
+      "resourceType": 2033,
+      "bytes": 5508,
+      "sha256": "61ad3c9d31a815377dbcc5e2a8d26d6d84f7a1135080b8bc97720ef72a8ba82f",
+      "pack": "srn_weapon",
+      "item": "sr4-monofilament-whip-c44bfed9d4",
+      "publicationSha256Match": true,
+      "sourceArchive": "sr2cfd9956h.hak"
+    },
+    {
+      "path": "srn_weapon/iwwhip_t_031.tga",
+      "resRef": "iwwhip_t_031",
+      "type": "tga",
+      "resourceType": 3,
+      "bytes": 16428,
+      "sha256": "55e91947026eef4f17d5d0172638f1cddc9cdb1b7e4b2a806ecc4d1d8a65c178",
+      "pack": "srn_weapon",
+      "item": "sr4-monofilament-whip-c44bfed9d4",
+      "publicationSha256Match": true,
+      "sourceArchive": "sr2cfd9956h.hak"
+    },
+    {
+      "path": "srn_weapon/iwwhip_t_041.dds",
+      "resRef": "iwwhip_t_041",
+      "type": "dds",
+      "resourceType": 2033,
+      "bytes": 5508,
+      "sha256": "61ad3c9d31a815377dbcc5e2a8d26d6d84f7a1135080b8bc97720ef72a8ba82f",
+      "pack": "srn_weapon",
+      "item": "sr4-kusarigama-8f71120a2d",
+      "publicationSha256Match": true,
+      "sourceArchive": "sr7bbd1c7dh.hak"
+    },
+    {
+      "path": "srn_weapon/iwwhip_t_041.tga",
+      "resRef": "iwwhip_t_041",
+      "type": "tga",
+      "resourceType": 3,
+      "bytes": 16428,
+      "sha256": "55e91947026eef4f17d5d0172638f1cddc9cdb1b7e4b2a806ecc4d1d8a65c178",
+      "pack": "srn_weapon",
+      "item": "sr4-kusarigama-8f71120a2d",
+      "publicationSha256Match": true,
+      "sourceArchive": "sr7bbd1c7dh.hak"
+    },
+    {
+      "path": "srn_weapon/iwwhip_t_051.dds",
+      "resRef": "iwwhip_t_051",
+      "type": "dds",
+      "resourceType": 2033,
+      "bytes": 5508,
+      "sha256": "61ad3c9d31a815377dbcc5e2a8d26d6d84f7a1135080b8bc97720ef72a8ba82f",
+      "pack": "srn_weapon",
+      "item": "sr4-weighted-chain-6f538ad7fb",
+      "publicationSha256Match": true,
+      "sourceArchive": "srb82b6da2h.hak"
+    },
+    {
+      "path": "srn_weapon/iwwhip_t_051.tga",
+      "resRef": "iwwhip_t_051",
+      "type": "tga",
+      "resourceType": 3,
+      "bytes": 16428,
+      "sha256": "55e91947026eef4f17d5d0172638f1cddc9cdb1b7e4b2a806ecc4d1d8a65c178",
+      "pack": "srn_weapon",
+      "item": "sr4-weighted-chain-6f538ad7fb",
+      "publicationSha256Match": true,
+      "sourceArchive": "srb82b6da2h.hak"
     },
     {
       "path": "srn_weapon/sr01fdfcd3.uti",
@@ -7415,6 +8043,78 @@
       "publicationSha256Match": false,
       "sourceArchive": null,
       "pbrMaterial": true
+    },
+    {
+      "path": "srn_weapon/sr2cfd9956.uti",
+      "resRef": "sr2cfd9956",
+      "type": "uti",
+      "resourceType": 2025,
+      "bytes": 702,
+      "sha256": "1ff0c9ed0b0a8a3ab1956e967f720b7b07a5b763dc0b61c0b5b582f7d3a346d4",
+      "pack": "srn_weapon",
+      "item": "sr4-monofilament-whip-c44bfed9d4",
+      "publicationSha256Match": true,
+      "sourceArchive": "sr2cfd9956m.mod"
+    },
+    {
+      "path": "srn_weapon/sr2cfd9956_03.dds",
+      "resRef": "sr2cfd9956_03",
+      "type": "dds",
+      "resourceType": 2033,
+      "bytes": 2796236,
+      "sha256": "00c30de713bbe6064920562dac7acbe300aa19dbc824cb3baaa2bc9f1590ec62",
+      "pack": "srn_weapon",
+      "item": "sr4-monofilament-whip-c44bfed9d4",
+      "publicationSha256Match": true,
+      "sourceArchive": "sr2cfd9956h.hak"
+    },
+    {
+      "path": "srn_weapon/sr2cfd9956_03.tga",
+      "resRef": "sr2cfd9956_03",
+      "type": "tga",
+      "resourceType": 3,
+      "bytes": 12582956,
+      "sha256": "239e99fdabd3579c007c91502878dbab46e35836b9f037998ba2703a743e21ee",
+      "pack": "srn_weapon",
+      "item": "sr4-monofilament-whip-c44bfed9d4",
+      "publicationSha256Match": true,
+      "sourceArchive": "sr2cfd9956h.hak"
+    },
+    {
+      "path": "srn_weapon/sr2cfd9956_03g.dds",
+      "resRef": "sr2cfd9956_03g",
+      "type": "dds",
+      "resourceType": 2033,
+      "bytes": 10972,
+      "sha256": "b85ae70d52913a9eaace898e40e250589e9459f70a5e3f7227ab85cba75266e0",
+      "pack": "srn_weapon",
+      "item": "sr4-monofilament-whip-c44bfed9d4",
+      "publicationSha256Match": true,
+      "sourceArchive": "sr2cfd9956h.hak"
+    },
+    {
+      "path": "srn_weapon/sr2cfd9956_03g.tga",
+      "resRef": "sr2cfd9956_03g",
+      "type": "tga",
+      "resourceType": 3,
+      "bytes": 49196,
+      "sha256": "ffcf220adbff484ba3eaf6f4807b22e4899fac55bf46a25f5006bf8bd8e504b7",
+      "pack": "srn_weapon",
+      "item": "sr4-monofilament-whip-c44bfed9d4",
+      "publicationSha256Match": true,
+      "sourceArchive": "sr2cfd9956h.hak"
+    },
+    {
+      "path": "srn_weapon/sr2cfd9956_03g.txi",
+      "resRef": "sr2cfd9956_03g",
+      "type": "txi",
+      "resourceType": null,
+      "bytes": 18,
+      "sha256": "e755f7441225b4324e87c5dc56c0efb3bed352aa1ada1e7edceb92a4bc469af2",
+      "pack": "srn_weapon",
+      "item": "sr4-monofilament-whip-c44bfed9d4",
+      "publicationSha256Match": true,
+      "sourceArchive": "sr2cfd9956h.hak"
     },
     {
       "path": "srn_weapon/sr2febc2a8.uti",
@@ -8697,6 +9397,42 @@
       "publicationSha256Match": false,
       "sourceArchive": null,
       "pbrMaterial": true
+    },
+    {
+      "path": "srn_weapon/sr7bbd1c7d.uti",
+      "resRef": "sr7bbd1c7d",
+      "type": "uti",
+      "resourceType": 2025,
+      "bytes": 695,
+      "sha256": "4f8182db8b9bce6e04ed4afc694bdbb75f5249e270f12d693598a9f566fa3bae",
+      "pack": "srn_weapon",
+      "item": "sr4-kusarigama-8f71120a2d",
+      "publicationSha256Match": true,
+      "sourceArchive": "sr7bbd1c7dm.mod"
+    },
+    {
+      "path": "srn_weapon/sr7bbd1c7d_04.dds",
+      "resRef": "sr7bbd1c7d_04",
+      "type": "dds",
+      "resourceType": 2033,
+      "bytes": 2796236,
+      "sha256": "01f28dfa4ae7f3b2e03de4f894ac186c949157226d3c8ca26feee82088d64e25",
+      "pack": "srn_weapon",
+      "item": "sr4-kusarigama-8f71120a2d",
+      "publicationSha256Match": true,
+      "sourceArchive": "sr7bbd1c7dh.hak"
+    },
+    {
+      "path": "srn_weapon/sr7bbd1c7d_04.tga",
+      "resRef": "sr7bbd1c7d_04",
+      "type": "tga",
+      "resourceType": 3,
+      "bytes": 12582956,
+      "sha256": "ce52b50520ae06efa44356b81d788da30f11329034803d957bff2e76c532c62e",
+      "pack": "srn_weapon",
+      "item": "sr4-kusarigama-8f71120a2d",
+      "publicationSha256Match": true,
+      "sourceArchive": "sr7bbd1c7dh.hak"
     },
     {
       "path": "srn_weapon/sr7eed1f39_029.tga",
@@ -10017,6 +10753,42 @@
       "sourceArchive": "srade01f23h.hak"
     },
     {
+      "path": "srn_weapon/srb82b6da2.uti",
+      "resRef": "srb82b6da2",
+      "type": "uti",
+      "resourceType": 2025,
+      "bytes": 699,
+      "sha256": "a3d912fdcecb4913905c8fc40c592b7db7db5ead33a69ecfb937680b07d6a137",
+      "pack": "srn_weapon",
+      "item": "sr4-weighted-chain-6f538ad7fb",
+      "publicationSha256Match": true,
+      "sourceArchive": "srb82b6da2m.mod"
+    },
+    {
+      "path": "srn_weapon/srb82b6da2_05.dds",
+      "resRef": "srb82b6da2_05",
+      "type": "dds",
+      "resourceType": 2033,
+      "bytes": 2796236,
+      "sha256": "138e823b3aea2ba6ee4d8b69c913e450cdcbd910759dab5c707b6602b0e4b338",
+      "pack": "srn_weapon",
+      "item": "sr4-weighted-chain-6f538ad7fb",
+      "publicationSha256Match": true,
+      "sourceArchive": "srb82b6da2h.hak"
+    },
+    {
+      "path": "srn_weapon/srb82b6da2_05.tga",
+      "resRef": "srb82b6da2_05",
+      "type": "tga",
+      "resourceType": 3,
+      "bytes": 12582956,
+      "sha256": "9fbfd089d41c4b064d7b5806028943b1b14424f20734c5c1bf498cdcd86cef23",
+      "pack": "srn_weapon",
+      "item": "sr4-weighted-chain-6f538ad7fb",
+      "publicationSha256Match": true,
+      "sourceArchive": "srb82b6da2h.hak"
+    },
+    {
       "path": "srn_weapon/srb8bdf709.uti",
       "resRef": "srb8bdf709",
       "type": "uti",
@@ -11042,6 +11814,42 @@
       "publicationSha256Match": false,
       "sourceArchive": null,
       "pbrMaterial": true
+    },
+    {
+      "path": "srn_weapon/srebeced92.uti",
+      "resRef": "srebeced92",
+      "type": "uti",
+      "resourceType": 2025,
+      "bytes": 693,
+      "sha256": "75dec94cc60860509aa39f81e3cee78c48b0be40c269bc88aaff62626b462ae6",
+      "pack": "srn_weapon",
+      "item": "sr4-nunchaku-ad74a361ab",
+      "publicationSha256Match": true,
+      "sourceArchive": "srebeced92m.mod"
+    },
+    {
+      "path": "srn_weapon/srebeced92_24.dds",
+      "resRef": "srebeced92_24",
+      "type": "dds",
+      "resourceType": 2033,
+      "bytes": 2796236,
+      "sha256": "d30413108b191b50298290c497f02c987bc92cf04a313a4d06adf143b6a156e2",
+      "pack": "srn_weapon",
+      "item": "sr4-nunchaku-ad74a361ab",
+      "publicationSha256Match": true,
+      "sourceArchive": "srebeced92h.hak"
+    },
+    {
+      "path": "srn_weapon/srebeced92_24.tga",
+      "resRef": "srebeced92_24",
+      "type": "tga",
+      "resourceType": 3,
+      "bytes": 12582956,
+      "sha256": "3957c8bc9346bf705f2fd8ac46661ddcd6f5ee52a3555ac264999ee12ce56af1",
+      "pack": "srn_weapon",
+      "item": "sr4-nunchaku-ad74a361ab",
+      "publicationSha256Match": true,
+      "sourceArchive": "srebeced92h.hak"
     },
     {
       "path": "srn_weapon/srf7ac8ec.uti",
@@ -13266,6 +14074,20 @@
       "invisiblePart": false
     },
     {
+      "path": "srn_weapon/wswls_b_241.mdl",
+      "resRef": "wswls_b_241",
+      "type": "mdl",
+      "resourceType": 2002,
+      "bytes": 1186,
+      "sha256": "6d0086f719c090e2d78f71c1e2bf1bdb8989d345478a3bb9b787c0a468563cbc",
+      "pack": "srn_weapon",
+      "item": "sr4-nunchaku-ad74a361ab",
+      "publicationSha256Match": true,
+      "sourceArchive": "srebeced92h.hak",
+      "textureRefs": [],
+      "invisiblePart": true
+    },
+    {
       "path": "srn_weapon/wswls_m_091.mdl",
       "resRef": "wswls_m_091",
       "type": "mdl",
@@ -13502,6 +14324,22 @@
       "sourceArchive": "sr48d86616h.hak",
       "textureRefs": [
         "sr48d86616_23"
+      ],
+      "invisiblePart": false
+    },
+    {
+      "path": "srn_weapon/wswls_m_241.mdl",
+      "resRef": "wswls_m_241",
+      "type": "mdl",
+      "resourceType": 2002,
+      "bytes": 410824,
+      "sha256": "ffab502a023c09a1a16369451e11446c566e1cabc94499c08fec5fa1426f2496",
+      "pack": "srn_weapon",
+      "item": "sr4-nunchaku-ad74a361ab",
+      "publicationSha256Match": true,
+      "sourceArchive": "srebeced92h.hak",
+      "textureRefs": [
+        "srebeced92_24"
       ],
       "invisiblePart": false
     },
@@ -13746,6 +14584,20 @@
       "invisiblePart": false
     },
     {
+      "path": "srn_weapon/wswls_t_241.mdl",
+      "resRef": "wswls_t_241",
+      "type": "mdl",
+      "resourceType": 2002,
+      "bytes": 1186,
+      "sha256": "e299dec71845c6e37282c6a1bc810650154dc360a5079f6db26474822c040533",
+      "pack": "srn_weapon",
+      "item": "sr4-nunchaku-ad74a361ab",
+      "publicationSha256Match": true,
+      "sourceArchive": "srebeced92h.hak",
+      "textureRefs": [],
+      "invisiblePart": true
+    },
+    {
       "path": "srn_weapon/wswss_b_071.mdl",
       "resRef": "wswss_b_071",
       "type": "mdl",
@@ -13872,6 +14724,48 @@
       "invisiblePart": true
     },
     {
+      "path": "srn_weapon/wwhip_b_031.mdl",
+      "resRef": "wwhip_b_031",
+      "type": "mdl",
+      "resourceType": 2002,
+      "bytes": 1186,
+      "sha256": "fe018591f9006adab7ec371b76b9d1135c9e4523b824e372386a07b653dd1e05",
+      "pack": "srn_weapon",
+      "item": "sr4-monofilament-whip-c44bfed9d4",
+      "publicationSha256Match": true,
+      "sourceArchive": "sr2cfd9956h.hak",
+      "textureRefs": [],
+      "invisiblePart": true
+    },
+    {
+      "path": "srn_weapon/wwhip_b_041.mdl",
+      "resRef": "wwhip_b_041",
+      "type": "mdl",
+      "resourceType": 2002,
+      "bytes": 1186,
+      "sha256": "f444f44173bec3b49f65acbcbc07dd3a63bb23747b7bc558d6d2bf0cb96ab327",
+      "pack": "srn_weapon",
+      "item": "sr4-kusarigama-8f71120a2d",
+      "publicationSha256Match": true,
+      "sourceArchive": "sr7bbd1c7dh.hak",
+      "textureRefs": [],
+      "invisiblePart": true
+    },
+    {
+      "path": "srn_weapon/wwhip_b_051.mdl",
+      "resRef": "wwhip_b_051",
+      "type": "mdl",
+      "resourceType": 2002,
+      "bytes": 1186,
+      "sha256": "787b49aa29191e47b733dae95d7d999ab33df122bc002db7de68e4463ea21441",
+      "pack": "srn_weapon",
+      "item": "sr4-weighted-chain-6f538ad7fb",
+      "publicationSha256Match": true,
+      "sourceArchive": "srb82b6da2h.hak",
+      "textureRefs": [],
+      "invisiblePart": true
+    },
+    {
       "path": "srn_weapon/wwhip_m_021.mdl",
       "resRef": "wwhip_m_021",
       "type": "mdl",
@@ -13888,6 +14782,55 @@
       "invisiblePart": false
     },
     {
+      "path": "srn_weapon/wwhip_m_031.mdl",
+      "resRef": "wwhip_m_031",
+      "type": "mdl",
+      "resourceType": 2002,
+      "bytes": 1919908,
+      "sha256": "3d2593c0d09f523a9f9866bc111a5c00b46380bb40c01a7f546d3c674e2cfa03",
+      "pack": "srn_weapon",
+      "item": "sr4-monofilament-whip-c44bfed9d4",
+      "publicationSha256Match": true,
+      "sourceArchive": "sr2cfd9956h.hak",
+      "textureRefs": [
+        "sr2cfd9956_03",
+        "sr2cfd9956_03g"
+      ],
+      "invisiblePart": false
+    },
+    {
+      "path": "srn_weapon/wwhip_m_041.mdl",
+      "resRef": "wwhip_m_041",
+      "type": "mdl",
+      "resourceType": 2002,
+      "bytes": 1707132,
+      "sha256": "c3d7a03670355de7eaea2d19a87f573e8d84042096b5c96863b7d8a63cf6e4f3",
+      "pack": "srn_weapon",
+      "item": "sr4-kusarigama-8f71120a2d",
+      "publicationSha256Match": true,
+      "sourceArchive": "sr7bbd1c7dh.hak",
+      "textureRefs": [
+        "sr7bbd1c7d_04"
+      ],
+      "invisiblePart": false
+    },
+    {
+      "path": "srn_weapon/wwhip_m_051.mdl",
+      "resRef": "wwhip_m_051",
+      "type": "mdl",
+      "resourceType": 2002,
+      "bytes": 1583148,
+      "sha256": "d563fca97a3bccfc213eac2cea4779febc4314201cf242e291dde201b7a282a6",
+      "pack": "srn_weapon",
+      "item": "sr4-weighted-chain-6f538ad7fb",
+      "publicationSha256Match": true,
+      "sourceArchive": "srb82b6da2h.hak",
+      "textureRefs": [
+        "srb82b6da2_05"
+      ],
+      "invisiblePart": false
+    },
+    {
       "path": "srn_weapon/wwhip_t_021.mdl",
       "resRef": "wwhip_t_021",
       "type": "mdl",
@@ -13900,13 +14843,55 @@
       "sourceArchive": "sreab35fch.hak",
       "textureRefs": [],
       "invisiblePart": true
+    },
+    {
+      "path": "srn_weapon/wwhip_t_031.mdl",
+      "resRef": "wwhip_t_031",
+      "type": "mdl",
+      "resourceType": 2002,
+      "bytes": 1186,
+      "sha256": "0c151765a0aa89f4abc9ccbd09ebf97d9e7f3872576f7e2cc9a565b4814feab2",
+      "pack": "srn_weapon",
+      "item": "sr4-monofilament-whip-c44bfed9d4",
+      "publicationSha256Match": true,
+      "sourceArchive": "sr2cfd9956h.hak",
+      "textureRefs": [],
+      "invisiblePart": true
+    },
+    {
+      "path": "srn_weapon/wwhip_t_041.mdl",
+      "resRef": "wwhip_t_041",
+      "type": "mdl",
+      "resourceType": 2002,
+      "bytes": 1186,
+      "sha256": "02f63bfe30d26b2df493bae6c4a668e5267e72cb972290d46c20478baffb7ebb",
+      "pack": "srn_weapon",
+      "item": "sr4-kusarigama-8f71120a2d",
+      "publicationSha256Match": true,
+      "sourceArchive": "sr7bbd1c7dh.hak",
+      "textureRefs": [],
+      "invisiblePart": true
+    },
+    {
+      "path": "srn_weapon/wwhip_t_051.mdl",
+      "resRef": "wwhip_t_051",
+      "type": "mdl",
+      "resourceType": 2002,
+      "bytes": 1186,
+      "sha256": "04ba0dfdf0bfaad529a5a94f442b5368ad921c1da2b7c10cb9fe29ea3871aeaa",
+      "pack": "srn_weapon",
+      "item": "sr4-weighted-chain-6f538ad7fb",
+      "publicationSha256Match": true,
+      "sourceArchive": "srb82b6da2h.hak",
+      "textureRefs": [],
+      "invisiblePart": true
     }
   ],
   "tables": [
     {
       "resource": "srn_2da/baseitems.2da",
       "pack": "srn_2da",
-      "sha256": "180553e39ff61d1339150680ab8475b2420f640c58fe195a663a1c111b1c2363",
+      "sha256": "ad9ef8a9890fcc3437d3dea85b0e5a02fac7b30d7247c2bbdb22e351b5b92354",
       "matchesPublicationOverride": true,
       "installedGameOriginalSha256": "3fbdcd012b55f0b869c6324cc7d4ece44ed63a78f00e7889e7acefac28c8fdf4",
       "rows": [
@@ -13916,7 +14901,7 @@
           "ModelType": "2",
           "ItemClass": "WSwLs",
           "MinRange": "10",
-          "MaxRange": "231",
+          "MaxRange": "241",
           "DefaultModel": "it_bag",
           "DefaultIcon": "iwswls",
           "WeaponWield": "****",
@@ -13958,7 +14943,7 @@
           "changes": {
             "MaxRange": {
               "before": "100",
-              "after": "231"
+              "after": "241"
             }
           },
           "role": "weapon family host row"
@@ -14517,7 +15502,11 @@
         "accepted, finish everything up",
         "Victorinox Memory Blade and AZ-150 Stun Baton, on the in-game captures: \"Approve both (Recommended)\"",
         "Colt Manhunter, Steyr TMP, FN HAR and Uzi IV, on the in-game captures: \"Redo some\", then \"Uzi is too small\" (the other three kept as they are)",
-        "Uzi IV refitted at 0.45 m (\"0.45 m (Recommended)\"), on its in-game captures: \"Approve (Recommended)\""
+        "Uzi IV refitted at 0.45 m (\"0.45 m (Recommended)\"), on its in-game captures: \"Approve (Recommended)\"",
+        "User, 2026-12-10, on the wave 8 in-game video of the retractable Monofilament Whip and the in-game sheets of the Nunchaku, Kusarigama and Weighted Chain: \"Approve all four\".",
+        "User, 2026-12-10, on the Monofilament Whip: \"would it be possible to have the monofilament whip line retracted into the handle during idle and then it comes out during attacks?\"",
+        "User, 2026-12-10, on the in-game video of the Monofilament Whip with its yellow glowing line and the Weighted Chain with its loose end hanging: \"Approve both\".",
+        "User, 2026-12-10, on the finding that the chains of the packed Nunchaku, Kusarigama and Weighted Chain jerk while a character is knocked down: \"fix\"."
       ]
     },
     "productionDeploymentPerformed": false,
@@ -14992,6 +15981,8 @@
       "srn_weapon/iwswls_b_211.tga",
       "srn_weapon/iwswls_b_221.tga",
       "srn_weapon/iwswls_b_231.tga",
+      "srn_weapon/iwswls_b_241.dds",
+      "srn_weapon/iwswls_b_241.tga",
       "srn_weapon/iwswls_m_091.dds",
       "srn_weapon/iwswls_m_091.tga",
       "srn_weapon/iwswls_m_101.tga",
@@ -15008,6 +15999,8 @@
       "srn_weapon/iwswls_m_211.tga",
       "srn_weapon/iwswls_m_221.tga",
       "srn_weapon/iwswls_m_231.tga",
+      "srn_weapon/iwswls_m_241.dds",
+      "srn_weapon/iwswls_m_241.tga",
       "srn_weapon/iwswls_t_091.dds",
       "srn_weapon/iwswls_t_091.tga",
       "srn_weapon/iwswls_t_101.tga",
@@ -15024,6 +16017,8 @@
       "srn_weapon/iwswls_t_211.tga",
       "srn_weapon/iwswls_t_221.tga",
       "srn_weapon/iwswls_t_231.tga",
+      "srn_weapon/iwswls_t_241.dds",
+      "srn_weapon/iwswls_t_241.tga",
       "srn_weapon/iwswss_b_071.tga",
       "srn_weapon/iwswss_m_071.tga",
       "srn_weapon/iwswss_t_071.tga",
@@ -15031,8 +16026,26 @@
       "srn_weapon/iwthax_m_061.tga",
       "srn_weapon/iwthax_t_061.tga",
       "srn_weapon/iwwhip_b_021.tga",
+      "srn_weapon/iwwhip_b_031.dds",
+      "srn_weapon/iwwhip_b_031.tga",
+      "srn_weapon/iwwhip_b_041.dds",
+      "srn_weapon/iwwhip_b_041.tga",
+      "srn_weapon/iwwhip_b_051.dds",
+      "srn_weapon/iwwhip_b_051.tga",
       "srn_weapon/iwwhip_m_021.tga",
+      "srn_weapon/iwwhip_m_031.dds",
+      "srn_weapon/iwwhip_m_031.tga",
+      "srn_weapon/iwwhip_m_041.dds",
+      "srn_weapon/iwwhip_m_041.tga",
+      "srn_weapon/iwwhip_m_051.dds",
+      "srn_weapon/iwwhip_m_051.tga",
       "srn_weapon/iwwhip_t_021.tga",
+      "srn_weapon/iwwhip_t_031.dds",
+      "srn_weapon/iwwhip_t_031.tga",
+      "srn_weapon/iwwhip_t_041.dds",
+      "srn_weapon/iwwhip_t_041.tga",
+      "srn_weapon/iwwhip_t_051.dds",
+      "srn_weapon/iwwhip_t_051.tga",
       "srn_weapon/sr01fdfcd3.uti",
       "srn_weapon/sr01fdfcd3_09.dds",
       "srn_weapon/sr01fdfcd3_09.tga",
@@ -15078,6 +16091,12 @@
       "srn_weapon/sr2273b8c_06_n.dds",
       "srn_weapon/sr2273b8c_06_r.dds",
       "srn_weapon/sr2273b8c_06_s.dds",
+      "srn_weapon/sr2cfd9956.uti",
+      "srn_weapon/sr2cfd9956_03.dds",
+      "srn_weapon/sr2cfd9956_03.tga",
+      "srn_weapon/sr2cfd9956_03g.dds",
+      "srn_weapon/sr2cfd9956_03g.tga",
+      "srn_weapon/sr2cfd9956_03g.txi",
       "srn_weapon/sr2febc2a8.uti",
       "srn_weapon/sr2febc2a8_07.dds",
       "srn_weapon/sr2febc2a8_07.mtr",
@@ -15179,6 +16198,9 @@
       "srn_weapon/sr79104ee8_15_n.dds",
       "srn_weapon/sr79104ee8_15_r.dds",
       "srn_weapon/sr79104ee8_15_s.dds",
+      "srn_weapon/sr7bbd1c7d.uti",
+      "srn_weapon/sr7bbd1c7d_04.dds",
+      "srn_weapon/sr7bbd1c7d_04.tga",
       "srn_weapon/sr7eed1f39_029.tga",
       "srn_weapon/sr7eed1f39_9.uti",
       "srn_weapon/sr800e341.dds",
@@ -15283,6 +16305,9 @@
       "srn_weapon/srade01f23_038_r.dds",
       "srn_weapon/srade01f23_038_s.dds",
       "srn_weapon/srade01f23_8.uti",
+      "srn_weapon/srb82b6da2.uti",
+      "srn_weapon/srb82b6da2_05.dds",
+      "srn_weapon/srb82b6da2_05.tga",
       "srn_weapon/srb8bdf709.uti",
       "srn_weapon/srb8bdf709_22.dds",
       "srn_weapon/srb8bdf709_22.mtr",
@@ -15364,6 +16389,9 @@
       "srn_weapon/sreab35fc_02_n.dds",
       "srn_weapon/sreab35fc_02_r.dds",
       "srn_weapon/sreab35fc_02_s.dds",
+      "srn_weapon/srebeced92.uti",
+      "srn_weapon/srebeced92_24.dds",
+      "srn_weapon/srebeced92_24.tga",
       "srn_weapon/srf7ac8ec.uti",
       "srn_weapon/srf7ac8ec_06.dds",
       "srn_weapon/srf7ac8ec_06.mtr",
@@ -15511,6 +16539,7 @@
       "srn_weapon/wswls_b_211.mdl",
       "srn_weapon/wswls_b_221.mdl",
       "srn_weapon/wswls_b_231.mdl",
+      "srn_weapon/wswls_b_241.mdl",
       "srn_weapon/wswls_m_091.mdl",
       "srn_weapon/wswls_m_101.mdl",
       "srn_weapon/wswls_m_111.mdl",
@@ -15526,6 +16555,7 @@
       "srn_weapon/wswls_m_211.mdl",
       "srn_weapon/wswls_m_221.mdl",
       "srn_weapon/wswls_m_231.mdl",
+      "srn_weapon/wswls_m_241.mdl",
       "srn_weapon/wswls_t_091.mdl",
       "srn_weapon/wswls_t_101.mdl",
       "srn_weapon/wswls_t_111.mdl",
@@ -15541,6 +16571,7 @@
       "srn_weapon/wswls_t_211.mdl",
       "srn_weapon/wswls_t_221.mdl",
       "srn_weapon/wswls_t_231.mdl",
+      "srn_weapon/wswls_t_241.mdl",
       "srn_weapon/wswss_b_071.mdl",
       "srn_weapon/wswss_m_071.mdl",
       "srn_weapon/wswss_t_071.mdl",
@@ -15549,8 +16580,17 @@
       "srn_weapon/wthax_m_061.mdl",
       "srn_weapon/wthax_t_061.mdl",
       "srn_weapon/wwhip_b_021.mdl",
+      "srn_weapon/wwhip_b_031.mdl",
+      "srn_weapon/wwhip_b_041.mdl",
+      "srn_weapon/wwhip_b_051.mdl",
       "srn_weapon/wwhip_m_021.mdl",
-      "srn_weapon/wwhip_t_021.mdl"
+      "srn_weapon/wwhip_m_031.mdl",
+      "srn_weapon/wwhip_m_041.mdl",
+      "srn_weapon/wwhip_m_051.mdl",
+      "srn_weapon/wwhip_t_021.mdl",
+      "srn_weapon/wwhip_t_031.mdl",
+      "srn_weapon/wwhip_t_041.mdl",
+      "srn_weapon/wwhip_t_051.mdl"
     ],
     "tlkNextId": 136
   },
