@@ -35,7 +35,7 @@
     "segment-gate": {"kind": "prop", "type": "vehicle-gate", "variant": "Sliding gate segment with a striped panel beside mesh.", "subject": "chain-link vehicle gate", "box": [856, 913, 944, 974]},
     "boom-gate": {"kind": "prop", "type": "gate-arm", "same": "eagle-security/barrier-gate", "subject": "boom gate with a red-striped arm", "box": [948, 930, 1027, 972]},
     "checkpoint-booth": {"kind": "prop", "type": "guard-booth", "variant": "Small tan booth with a lit roof band.", "subject": "small tan checkpoint booth", "box": [1030, 896, 1090, 974]},
-    "apron-light": {"kind": "prop", "type": "floodlight", "same": "parking-garage/light-pole", "subject": "twin-lamp light mast", "box": [1106, 853, 1147, 974]},
+    "apron-light": {"kind": "prop", "type": "floodlight", "variant": "Twin-lantern lamp post.", "subject": "twin-lamp light mast", "box": [1106, 853, 1147, 974]},
     "camera-pole": {"kind": "prop", "type": "security-camera", "same": "denver-nexus/camera-post", "subject": "security camera on a pole", "box": [1166, 878, 1224, 977]},
     "sensor-mast": {"kind": "prop", "type": "comms-array", "same": "warpdrive-campus/comms-mast", "subject": "lattice sensor mast", "box": [1248, 853, 1287, 977]}
   }

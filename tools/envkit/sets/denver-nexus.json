@@ -6,9 +6,9 @@
   },
   "assets": {
     "building-hero": {"kind": "building", "subject": "old stone military academy hall with a central tower and a guard tower by the gate", "box": [330, 0, 1100, 390], "notes": "Remove the trees, the statue, the vehicle, the snow, the sky, the mountains and all text."},
-    "server-rack": {"kind": "prop", "type": "server-rack", "same": "pulse-tech/server-rack", "subject": "single open server rack cabinet", "box": [20, 856, 122, 1004]},
+    "server-rack": {"kind": "prop", "type": "server-rack", "same": "warpdrive-campus/server-rack", "subject": "single open server rack cabinet", "box": [20, 856, 122, 1004]},
     "legacy-console": {"kind": "prop", "type": "console-desk", "variant": "Retro console desk with a green CRT and switch panels.", "subject": "retro console desk with a green CRT monitor", "box": [135, 876, 284, 988]},
-    "narrow-rack": {"kind": "prop", "type": "server-rack", "same": "pulse-tech/server-rack", "subject": "narrow server rack cabinet", "box": [290, 858, 370, 1004]},
+    "narrow-rack": {"kind": "prop", "type": "server-rack", "same": "warpdrive-campus/server-rack", "subject": "narrow server rack cabinet", "box": [290, 858, 370, 1004]},
     "tape-drive": {"kind": "prop", "type": "tape-drive", "subject": "reel-to-reel tape drive cabinet", "box": [386, 856, 474, 1002]},
     "crates": {"kind": "prop", "type": "hard-case", "same": "pulse-tech/case-stack", "subject": "stack of olive and steel hard cases", "box": [490, 878, 630, 992]},
     "terminal-kiosk": {"kind": "prop", "type": "access-terminal", "variant": "Retro CRT terminal kiosk, unmarked.", "subject": "retro standing terminal kiosk with a CRT screen", "box": [640, 854, 714, 998]},

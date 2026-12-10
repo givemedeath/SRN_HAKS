@@ -8,7 +8,7 @@
     "building-hero": {"kind": "building", "subject": "glazed corporate technology campus in grey stone with violet light strips, a rooftop dish and antennas", "box": [5, 55, 1135, 380], "notes": "Remove the guard, the guard booth, the fence, the trees, the monument sign, the sky, the mountains, the skyline and all text outside the building."},
     "building-front": {"kind": "building", "subject": "front elevation of a glazed corporate technology campus", "box": [62, 400, 545, 560]},
     "building-side": {"kind": "building", "subject": "side elevation of a glazed corporate technology campus", "box": [565, 400, 905, 560]},
-    "server-rack": {"kind": "prop", "type": "server-rack", "same": "pulse-tech/server-rack", "subject": "modern black server rack with blue lights", "box": [13, 870, 95, 1013]},
+    "server-rack": {"kind": "prop", "type": "server-rack", "variant": "Modern black glass-door rack with blue lights.", "unbranded": true, "subject": "modern black server rack with blue lights", "box": [13, 870, 95, 1013]},
     "operations-console": {"kind": "prop", "type": "console-desk", "variant": "Flat desk with three monitors and a chair.", "subject": "operations desk of screens with a chair", "box": [97, 898, 240, 1010]},
     "terminal-kiosk": {"kind": "prop", "type": "access-terminal", "same": "ares-depot/checkpoint-terminal", "subject": "secure terminal kiosk", "box": [244, 892, 305, 1008]},
     "turnstiles": {"kind": "prop", "type": "turnstile", "variant": "Pair of glass-flap speed gates with green arrows.", "subject": "pair of glass-flap speed gates", "box": [305, 913, 424, 998]},

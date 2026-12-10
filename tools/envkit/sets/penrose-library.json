@@ -25,7 +25,7 @@
     "sculpture": {"kind": "prop", "type": "statue-pedestal", "variant": "Bronze ringed sphere sculpture on a stone block.", "subject": "bronze ringed sphere sculpture on a stone block", "box": [1078, 766, 1147, 860]},
     "security-camera": {"kind": "prop", "type": "security-camera", "same": "stuffer-shack/security-camera", "subject": "wall-mounted security camera", "box": [1143, 766, 1194, 807]},
     "card-reader": {"kind": "prop", "type": "access-terminal", "same": "happenstance/access-panel", "subject": "wall-mounted card reader", "box": [1198, 766, 1230, 810]},
-    "server-rack": {"kind": "prop", "type": "server-rack", "same": "pulse-tech/server-rack", "subject": "black server rack with blue lights", "box": [1158, 820, 1237, 977]},
+    "server-rack": {"kind": "prop", "type": "server-rack", "same": "warpdrive-campus/server-rack", "subject": "black server rack with blue lights", "box": [1158, 820, 1237, 977]},
     "banners": {"kind": "prop", "type": "banner-set", "variant": "Branding: pair of burgundy UD Penrose Library banners.", "subject": "pair of burgundy hanging banners", "box": [1240, 743, 1394, 957]},
     "directory-board": {"kind": "prop", "type": "directory-sign", "variant": "Branding: dark Penrose Library floor directory board.", "subject": "dark wall directory board", "box": [1403, 750, 1527, 894]},
     "magazine-rack": {"kind": "prop", "type": "shelf-unit", "variant": "Low double rack of magazines.", "subject": "low double magazine rack", "box": [96, 878, 232, 994]},

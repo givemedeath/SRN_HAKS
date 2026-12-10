@@ -42,7 +42,7 @@
     "sector-banners": {"kind": "prop", "type": "banner-set", "variant": "Branding: six separate sector banners without a rail.", "subject": "row of six hanging sector banners", "box": [16, 913, 489, 1019]},
     "planter": {"kind": "prop", "type": "planter", "same": "happenstance/planter-indoor", "subject": "long concrete planter with ferns", "box": [518, 923, 662, 1014]},
     "grass-planter": {"kind": "prop", "type": "planter", "same": "happenstance/planter-indoor", "subject": "square concrete planter with grasses", "box": [680, 923, 787, 1017]},
-    "bench": {"kind": "prop", "type": "bench", "same": "penrose-library/bench", "subject": "dark slatted bench on concrete ends", "box": [810, 936, 974, 1014]},
+    "bench": {"kind": "prop", "type": "bench", "variant": "Dark slatted bench on concrete ends.", "subject": "dark slatted bench on concrete ends", "box": [810, 936, 974, 1014]},
     "trash-bin": {"kind": "prop", "type": "trash-can", "variant": "Grey square litter bin.", "unbranded": true, "subject": "grey square litter bin", "box": [1000, 926, 1060, 1012]},
     "map-console": {"kind": "prop", "type": "map-table", "variant": "Slanted wayfinding map console on a pedestal.", "subject": "slanted wayfinding map console on a pedestal", "box": [1178, 918, 1287, 1014]},
     "operations-console": {"kind": "prop", "type": "console-desk", "same": "warpdrive-campus/operations-console", "subject": "operations desk of screens with a chair", "box": [1318, 918, 1502, 1014]},
