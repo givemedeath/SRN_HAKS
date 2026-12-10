@@ -201,8 +201,9 @@ class WorkflowWiringTests(unittest.TestCase):
         tests=self.helpers.split('  tests:',1)[1].split('  item-import:',1)[0]
         # Windows measured 841 seconds of successful tests before its 15-minute
         # job limit expired during finalization. The packs leg grew past 25 minutes on Windows
-        # once srn_plc_pbr landed (2026-11-30): it has 35, headkit keeps 25, other groups stay at 15.
-        self.assertIn("timeout-minutes: ${{ matrix.group == 'packs' && 35 || (matrix.group == 'headkit' && 25 || 15) }}",tests)
+        # once srn_plc_pbr landed (2026-11-30), and checkouts of 11-13 minutes cut it off at 35 (2026-12-09):
+        # it has 45, headkit keeps 25, other groups stay at 15.
+        self.assertIn("timeout-minutes: ${{ matrix.group == 'packs' && 45 || (matrix.group == 'headkit' && 25 || 15) }}",tests)
 
     def test_single_item_import_owner_and_single_cache_key_format(self):
         self.assertEqual(sum(t.count('./tools/Test-ItemImportTools.ps1') for t in self.all),1)

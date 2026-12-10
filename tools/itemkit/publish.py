@@ -138,7 +138,7 @@ class Package:
     archives: dict = field(default_factory=dict)  # source archive name -> sha256, hashed once by survey
     firearm: bool = False                         # published from a firearm package; its reviewers hold ammunition
     effects: dict = field(default_factory=dict)   # file name -> the firing-effect build that ships in its place
-    shared: list = field(default_factory=list)    # hidden placeholder models another design ships (sharedPlaceholders)
+    shared: list = field(default_factory=list)    # hidden placeholder models another design ships (firearms.plan)
 
 
 def one(paths, what):
@@ -208,7 +208,7 @@ def survey_firearm(item, run):
     parts = [fields.get(f'ModelPart{i}') for i in (1, 2, 3)]
     require(all(type(number) is int for number in parts), f'{item}: blueprint {blueprint} lacks a ModelPart field: {parts}')
     missing = [f'{prefix}_{slot}_{number:03}' for slot, number in zip('bmt', parts) if (f'{prefix}_{slot}_{number:03}', 2002) not in resources]
-    # A package planned with sharedPlaceholders (firearms.plan) writes no placeholders: its hidden parts are another
+    # firearms.plan writes no placeholders once the shared invisible pair ships: the hidden parts are then another
     # design's, which srn_weapon or another package of this run must carry (checked in plan).
     slot = native['allocation'].get('slot')
     hidden = {f'{prefix}_{s}_{number:03}' for s, number in zip('bmt', parts) if s != slot}
@@ -513,7 +513,8 @@ def update_publication(repo, packages, needs, statements, review, policy, overri
                                      **({'preEffectsSha256': sha(body), 'firearmEffects': FIREARM_EFFECTS} if name in p.effects else {})})
         pub['items'].append({'id': p.item, 'name': p.name, 'blueprints': [p.blueprint], 'sourceArchive': p.hak.name,
                              'status': 'user-approved', 'family': families[p.base_item],
-                             **({'replacesStock': p.replaces_stock} if p.replaces_stock else {})})
+                             **({'replacesStock': p.replaces_stock} if p.replaces_stock else {}),
+                             **({'sharedPlaceholders': sorted(f'{m}.mdl' for m in p.shared)} if p.shared else {})})
         pub['sources'].update(p.archives)
     pub['approvalEvidence']['userStatements'] += [s for s in statements if s not in pub['approvalEvidence']['userStatements']]
     pub['clientReview'] += ' ' + review

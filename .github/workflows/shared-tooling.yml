@@ -22,7 +22,7 @@ jobs:
     # Include dependency setup and finalization without relaxing other helper jobs.
     # The packs leg checks out the packs its tests read (3.5 minutes) and then runs 9 to 11 minutes on hosted
     # Windows runners: at 15 minutes it was cancelled on four of eleven runs (2026-11-15).
-    timeout-minutes: ${{ matrix.group == 'packs' && 35 || (matrix.group == 'headkit' && 25 || 15) }}
+    timeout-minutes: ${{ matrix.group == 'packs' && 45 || (matrix.group == 'headkit' && 25 || 15) }}
     env:
       PYTHONUTF8: '1'
       PYTHONIOENCODING: utf-8

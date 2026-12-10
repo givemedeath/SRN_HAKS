@@ -2305,6 +2305,7 @@
       "tools/phenotypes/launch_shared_tool.py"
     ],
     "tools/itemkit/family_contract.py": [
+      "docs/items/sr4-catalog/catalog.json",
       "docs/items/weapon-grip-standard-v1.json",
       "tools/headkit/common.py",
       "tools/itemkit/budget-policy.json",
@@ -2691,6 +2692,7 @@
       "tools/headkit/common.py",
       "tools/itemkit/__init__.py",
       "tools/itemkit/client_capture.py",
+      "tools/itemkit/firearms.py",
       "tools/itemkit/fixture.py"
     ],
     "tools/itemkit/test_greatsword.py": [
