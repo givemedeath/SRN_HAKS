@@ -2692,6 +2692,7 @@
       "tools/headkit/common.py",
       "tools/itemkit/__init__.py",
       "tools/itemkit/client_capture.py",
+      "tools/itemkit/firearms.py",
       "tools/itemkit/fixture.py"
     ],
     "tools/itemkit/test_greatsword.py": [

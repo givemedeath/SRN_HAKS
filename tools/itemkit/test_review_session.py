@@ -85,6 +85,20 @@ class BuildTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, 'is not its resref'): R.carrier(row, {('sr_a', 2025): b'uti'})
             with self.assertRaisesRegex(ValueError, 'No blueprint sr_a'): R.carrier(row, {})
 
+    def test_two_guns_planned_onto_one_part_number_are_refused(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder); items = {}; archives = {}
+            for name in ('a', 'b'):
+                hak = root/f'{name}.hak'; hak.write_bytes(name.encode()); bound = pin(hak)
+                items[name] = {'item': f'sr_{name}', 'slot': 'right', 'carry': 'hip', 'previous': '', 'hak': name, 'haks': {name: bound},
+                               'resources': {}, 'module': bound, 'fixture': bound}
+                archives[bound['path']] = {('wbwsl_b_014', 2002): name.encode(), ('wbwsl_m_011', 2002): b'hidden'}
+            with mock.patch.object(R, 'fixture_item', side_effect=lambda name: dict(items[name])),                  mock.patch.object(R, 'read_erf', side_effect=lambda path: archives[path]), mock.patch.object(R, 'carrier', return_value=61),                  mock.patch.object(R, 'Tools'), mock.patch.object(R, 'assemble', return_value='built'):
+                with self.assertRaisesRegex(ValueError, 'different resources named wbwsl_b_014'): R.build(root/'session', ['a', 'b'], root)
+                self.assertFalse((root/'session').exists())
+                for archive in archives.values(): archive[('wbwsl_b_014', 2002)] = b'same'
+                self.assertEqual(R.build(root/'session', ['a', 'b'], root), 'built')
+
     def test_a_build_that_fails_after_its_checks_leaves_no_session_folder(self):
         with tempfile.TemporaryDirectory() as folder:
             root = Path(folder); hak = root/'own.hak'; hak.write_bytes(b'hak'); bound = pin(hak)
