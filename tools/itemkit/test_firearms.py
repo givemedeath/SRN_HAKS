@@ -39,7 +39,8 @@ class FirearmTests(unittest.TestCase):
             with self.assertRaises(ValueError): f.longarm_plan(n,[],'sr_a','sr_a')
         for suffix in ['wbwxh_t_025.mdl','iwbwxh_t_025.dds','sr_a_025.txi','sr_a_5.uti']:
             with self.assertRaisesRegex(ValueError,'collision'): f.longarm_plan(25,[suffix],'sr_a','sr_a')
-        with self.assertRaisesRegex(ValueError,'collision'): f.longarm_plan(15,[],'sr_a','sr_a')     # the pair's number
+        # only bottom and middle parts hide at 015: the AK-98's own top part can be rebuilt there
+        self.assertEqual(f.longarm_plan(15,[],'sr_a','sr_a')['variants'][0]['models']['t'],'wbwxh_t_015')
         for half in ['wbwxh_b_015.mdl','iwbwxh_m_015.dds']:
             with self.assertRaisesRegex(ValueError,'Placeholder'): f.longarm_plan(25,[half],'sr_a','sr_a')
         # other guns' hidden parts at the number do not matter: only the top part is the gun
@@ -101,6 +102,12 @@ class FirearmTests(unittest.TestCase):
         self.assertEqual(a['resources'], ['iwbwsl_b_015.tga', 'sr_pt_015.tga', 'sr_pt_5.uti', 'wbwsl_b_015.mdl'])
         counts = {'b': {'visible': 100, 'shadow': 50}, 'm': {'visible': 4, 'shadow': 0}, 't': {'visible': 4, 'shadow': 0}}
         self.assertTrue(f.validate_assembly(a, v, counts))
+
+    def test_automatic_number_skips_a_taken_blueprint_name(self):
+        a = self.allocation([*self.SHARED, 'sr_pt_2.uti'], colours=None)
+        self.assertEqual(a['variants'][0]['utiParts']['ModelPart1'], 13)
+        with self.assertRaisesRegex(ValueError, 'No collision-free'):
+            self.allocation([*self.SHARED, *(f'sr_pt_{c}.uti' for c in range(1, 10))], colours=None)
 
     def test_every_colour_of_every_shape_takes_a_gun(self):
         # 11..255 without x0 numbers, less the placeholder number itself

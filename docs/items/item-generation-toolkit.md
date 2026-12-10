@@ -138,7 +138,8 @@ The two hidden parts of every new Sling gun point at one shared invisible pair, 
 011 (`wbwsl_b/m/t_011` and their icons, shipped with the Colt L36). No gun is
 placed at 011. The package writes the pair only when the stack holds none of it,
 and refuses half a pair, so bind the current `srn_weapon` HAK in the stack or as
-a comparison HAK. `publish` then requires the pair in `srn_weapon`, and the
+a comparison HAK. The fixture must load it too: `firearm-fixture` refuses a gun
+whose hidden parts none of its HAKs holds. `publish` then requires the pair in `srn_weapon`, and the
 publication record lists it under `sharedPlaceholders`; it stays owned by the
 Colt. The older specification field `sharedPlaceholders: true` is still accepted
 and only adds a refusal when the pair is not shipped. Guns already published
@@ -146,7 +147,7 @@ keep their numbers and their own placeholders.
 
 F8 longarms and crossbows (`longarm_plan`) work the same way: the gun is the top
 part at one free number, and its bottom and middle point at the invisible pair
-015 (`wbwxh_b/m_015`, shipped with the AK-98), where no new longarm is placed.
+015 (`wbwxh_b/m_015`, shipped with the AK-98).
 Set `carrierAppearance` and the variant's `colour` both to `null` for the lowest
 free number, or give the number and its last digit.
 

@@ -73,7 +73,7 @@ def longarm_plan(appearance, occupied, texture_prefix, blueprint_prefix):
     hidden = {p:resref(f'wbwxh_{p}_{LONGARM_PLACEHOLDER:03d}') for p in ('b','m')}
     pair, shipped = shared_pair(hidden, occupied)
     for value in ([appearance] if appearance is not None else range(11,256)):
-        if value % 10 == 0 or value == LONGARM_PLACEHOLDER: continue
+        if value % 10 == 0: continue        # 015 is no exception: only bottom and middle parts hide there
         models = {**hidden,'t':resref(f'wbwxh_t_{value:03d}')}
         icons = {p:resref('i'+name) for p,name in models.items()}
         texture = resref(f'{texture_prefix}_{value:03d}')
@@ -105,7 +105,8 @@ def plan(subtype, colours, occupied, texture_prefix, blueprint_prefix):
 
     The whole gun is the one model in the shown slot, so every Color of every
     shape is a separate place for one; other guns may hold the other Colors of
-    the same shape. `colours=None` takes the lowest free number. Explicit
+    the same shape. `colours=None` takes the lowest number whose blueprint
+    name is free too, as `longarm_plan` does. Explicit
     Colors take the lowest shape with all of those numbers free; several must
     be contiguous, so the Toolset steps through one design's finishes. A lone
     Color needs no neighbours (the Colt Manhunter ships 089 alone).
@@ -136,6 +137,7 @@ def plan(subtype, colours, occupied, texture_prefix, blueprint_prefix):
                     | {texture + ext for ext in ('.tga', '.dds', '.txi', '.mtr')}) & occupied
     numbers = [n for n in range(11, 256) if n % 10 and n != SHARED_PLACEHOLDER and free(n)]
     if colours is None:
+        numbers = [n for n in numbers if f'{blueprint_prefix}_{n % 10}.uti' not in occupied]
         require(numbers, 'No collision-free firearm part number')
         colours = [numbers[0] % 10]; index = numbers[0] // 10
     else:
