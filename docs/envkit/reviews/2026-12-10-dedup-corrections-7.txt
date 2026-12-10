@@ -1,0 +1,18 @@
+# envkit sheet review, seventh corrections of 2026-12-10, from one more look at every final pairing by the fifth
+# corrections' rule (shape, contents and condition all match).
+# Applied with `envkit onboard revise` after 2026-12-10-dedup-corrections-6.txt.
+
+# server-rack: the Pulse-Tech rack is grimy; the clean single racks share the Warpdrive one, drawn without a mark
+warpdrive-campus/server-rack | ~!Modern black glass-door rack with blue lights.
+denver-nexus/server-rack | =warpdrive-campus/server-rack
+denver-nexus/narrow-rack | =warpdrive-campus/server-rack
+penrose-library/server-rack | =warpdrive-campus/server-rack
+
+# the abandoned Aztechnology compound again: a fixed rusted generator and an overgrown fence are not the clean, boxy ones
+aztechnology-compound/generator-unit | ~Large fixed emergency generator with exhaust pipes.
+aztechnology-compound/fence-section | ~!Weathered barbed-wire panel with weeds and graffiti.
+
+# single props of another shape than what they were pointed at
+hargreaves-clinic/air-scrubber | ~Air-scrubber unit with a lit dome, marked A-2.
+centennial-airport/apron-light | ~Twin-lantern lamp post.
+hub-access/bench | ~Dark slatted bench on concrete ends.

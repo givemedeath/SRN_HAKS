@@ -1,0 +1,19 @@
+# envkit sheet review, fourth corrections of 2026-12-10, from a second look at every final pairing.
+# Applied with `envkit onboard revise` after 2026-12-10-dedup-corrections-3.txt.
+
+# wall-speaker: an intercom grille and a public-address speaker are not the club speaker cabinet
+hub-access/wall-speaker | ^
+happenstance/wall-speaker | ~Black two-driver speaker cabinet.
+council-hall/public-address-speaker | ~Boxed grey speaker cabinet on a wall bracket.
+
+# rooftop-unit: the airport block with its radome is its own prop; exhaust stacks are the exhaust unit kept to make
+centennial-airport/rooftop-unit | ~Rooftop block with a radome, vents and antennas.
+aztechnology-compound/rooftop-exhaust | =mitsuhama-lab/rooftop-exhaust
+utility-hub/vent-unit | =mitsuhama-lab/rooftop-exhaust
+
+# clean props that were pointed at grimy, cluttered ones
+street-doc/workbench | ~Steel repair bench with drawers, tools and parts.
+zdf-command/evidence-locker | ~!Mesh-fronted evidence cage locker.
+
+# By hand: council-hall/public-address-speaker is drawn again, so its note ("Ignore the caption."), removed
+# with the third corrections, is back.

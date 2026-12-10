@@ -18,9 +18,9 @@
     "candle-stand": {"kind": "prop", "type": "candle-stand", "subject": "pair of wrought-iron stands of candles and incense", "box": [25, 965, 175, 1054]},
     "shelf-unit": {"kind": "prop", "type": "shelf-unit", "subject": "wooden shelf unit of books, boxes and a skull, hung with ivy", "box": [208, 945, 391, 1050]},
     "charm-rack": {"kind": "prop", "type": "charm-rack", "subject": "brass rail hung with charms and talismans", "box": [422, 956, 584, 1052]},
-    "reagent-locker": {"kind": "prop", "type": "locker", "subject": "three-door steel locker with hazard stripes", "box": [616, 948, 770, 1055]},
+    "reagent-locker": {"kind": "prop", "type": "locker", "same": "ares-depot/equipment-lockers", "subject": "three-door steel locker with hazard stripes", "box": [616, 948, 770, 1055]},
     "consultation-table": {"kind": "prop", "type": "table-and-chairs", "subject": "round table with a crystal ball and two upholstered chairs on a rug", "box": [803, 957, 1039, 1057]},
-    "service-door": {"kind": "prop", "type": "door", "variant": "Plain metal door in a stone wall section with a lamp above.", "subject": "metal service door in a stone wall section with a lamp above", "box": [1073, 947, 1174, 1054]},
+    "service-door": {"kind": "prop", "type": "door", "same": "happenstance/service-door", "subject": "metal service door in a stone wall section with a lamp above", "box": [1073, 947, 1174, 1054]},
     "sigil-panel": {"kind": "prop", "type": "sigil-panel", "subject": "stone wall panel carved with glowing runes and a sigil", "box": [1214, 953, 1413, 1052]}
   }
 }

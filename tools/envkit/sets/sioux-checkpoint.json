@@ -18,8 +18,8 @@
     "wall-sign": {"kind": "prop", "type": "storefront-sign", "variant": "Branding: stone slab sign reading Sioux Sector Border Checkpoint.", "subject": "stone slab sign reading Sioux Sector Border Checkpoint", "box": [10, 885, 220, 1036]},
     "pylon-sign": {"kind": "prop", "type": "pylon-sign", "variant": "Branding: Sioux Sector wayfinding pylon.", "subject": "freestanding wayfinding pylon sign reading Sioux Sector", "box": [218, 835, 308, 1036]},
     "solar-canopy": {"kind": "prop", "type": "solar-canopy", "variant": "Canopy on two posts painted with stepped patterns.", "subject": "solar panel canopy on two patterned posts", "box": [312, 867, 580, 1038]},
-    "comms-mast": {"kind": "prop", "type": "comms-array", "same": "pcc-customs/comms-mast", "subject": "communications mast with antennas and a dish", "box": [574, 844, 683, 1034]},
-    "crate-stack": {"kind": "prop", "type": "hard-case", "variant": "Branding: olive, grey and tan cases with the Sioux emblem.", "subject": "stack of five cargo cases", "box": [702, 896, 918, 1032]},
+    "comms-mast": {"kind": "prop", "type": "comms-array", "same": "warpdrive-campus/comms-mast", "subject": "communications mast with antennas and a dish", "box": [574, 844, 683, 1034]},
+    "crate-stack": {"kind": "prop", "type": "hard-case", "same": "pulse-tech/case-stack", "subject": "stack of five cargo cases", "box": [702, 896, 918, 1032]},
     "checkpoint-terminal": {"kind": "prop", "type": "access-terminal", "same": "pcc-customs/checkpoint-terminal", "subject": "lane control console with a screen", "box": [930, 884, 1071, 1034]},
     "fence-section": {"kind": "prop", "type": "fence-section", "same": "pcc-customs/fence-section", "subject": "chain-link fence section with razor wire on patterned footings", "box": [1087, 883, 1286, 1036]},
     "bollards": {"kind": "prop", "type": "bollard", "same": "shiawase-substation/bollards", "subject": "set of three yellow bollards", "box": [1295, 910, 1441, 1030]}
