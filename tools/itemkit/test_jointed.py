@@ -1,9 +1,14 @@
 import re
 import unittest
+from pathlib import Path
 
 import numpy as np
 
+from tools.phenomorpher.phenomorpher.engine.anim_library import load_model
+
 from . import jointed as jt
+
+REPO = Path(__file__).resolve().parents[2]
 
 RECT = (0, 0, 100, 100)
 STOCK = '''endmodelgeom whip
@@ -96,6 +101,24 @@ class JointedTests(unittest.TestCase):
             self.assertAlmostEqual(y[-1], back)
             self.assertAlmostEqual(max(y), full if 'slash' in name else back)
         self.assertTrue(text.rstrip().endswith('donemodel whip'))
+
+    def test_a_bone_without_turns_does_not_take_the_next_bones(self):
+        bare = STOCK.replace('    orientationkey 2\n      0 1 0 0 0.5\n      1 1 0 0 0.5\n', '')
+        self.assertNotEqual(bare, STOCK)
+        text = jt.retract(bare, 'whip', [('bone0', .2), ('bone1', .5)], {}, (0, 0), [0, 0], lambda n: 'slash' in n)
+        clip = re.search(r'(?ms)^newanim 1hslashl.*?^doneanim', text)[0]
+        peak = {b: max(float(l.split()[4]) for l in k.splitlines())
+                for b, k in re.findall(r'(?ms)node dummy (bone\d)\n.*?orientationkey \d+\n(.*?)^  endnode', clip)}
+        self.assertEqual(peak['bone0'], 0)
+        self.assertAlmostEqual(peak['bone1'], .3, places=5)
+
+    def test_the_packed_whip_carries_every_body_clip(self):
+        models = sorted((REPO/'srn_body').glob('a_*.mdl'))
+        self.assertTrue(models)
+        whip = set(load_model(REPO/'srn_weapon/wwhip_m_031.mdl')['clips'])
+        for path in models:
+            with self.subTest(model=path.name):
+                self.assertEqual(set(load_model(path)['clips']) - whip, set())
 
 
 if __name__ == '__main__':

@@ -27,7 +27,7 @@ BODY = (('pelvis_g', 'torso_g', .15), ('torso_g', 'neck_g', .16), ('neck_g', 'he
 
 def loops(name):
     """Whether a body clip is held or repeats, so that its chain must end where it began."""
-    return any(part in name for part in ('ready', 'walk', 'run', 'turn', 'pause', 'dead', 'spasm', 'default'))
+    return any(part in name for part in ('ready', 'walk', 'run', 'turn', 'pause', 'dead', 'spasm', 'default', 'kdbckps', 'kdfntps'))
 
 
 def unit(v):

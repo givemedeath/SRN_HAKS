@@ -2744,7 +2744,8 @@
       "tools/itemkit/transfer.py"
     ],
     "tools/itemkit/test_jointed.py": [
-      "tools/itemkit/jointed.py"
+      "tools/itemkit/jointed.py",
+      "tools/phenomorpher/phenomorpher/engine/anim_library.py"
     ],
     "tools/itemkit/test_material_palette.py": [
       "tools/itemkit/textures.py"
@@ -7078,6 +7079,10 @@
       "srn_body"
     ],
     "tools/itemkit/test_firearm_fx_pilot.py": [
+      "srn_body",
+      "srn_weapon"
+    ],
+    "tools/itemkit/test_jointed.py": [
       "srn_body",
       "srn_weapon"
     ],

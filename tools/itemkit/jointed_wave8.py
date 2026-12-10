@@ -1,9 +1,9 @@
 """Weapon wave 8's four jointed weapons: how the published models were built from their approved generated shells.
 
+    blender -b --python tools/itemkit/jointed_cut.py -- WORK         the cut parts, from CUTS
     python -m tools.itemkit.jointed_wave8 build WORK KEY...          pieces and atlas -> WORK/<key>.pkl, .png
     python -m tools.itemkit.jointed_wave8 model WORK ANIM WHIP KEY...  ASCII models and texture -> WORK/ascii, resources
-    python -m tools.itemkit.jointed_wave8 package WORK NWN_ROOT      run folders tools.itemkit.publish reads
-    blender -b --python tools/itemkit/jointed_cut.py -- WORK         the cut parts, from CUTS
+    python -m tools.itemkit.jointed_wave8 package WORK NWN_ROOT KEY...  run folders tools.itemkit.publish reads
 
 WORK holds <key>-donor.npz/.png (coloured shell: v, f, per-corner uv) and <key>-shell.npz (approved clay shell).
 ANIM is a folder of decompiled Human animation models (pmh0, a_ba...), WHIP the stock Whip as ASCII. Model compiling
@@ -180,7 +180,7 @@ def jointed(k,anim,whip):
 
 
 def whip(k,ascii_,body):
-    d=pickle.load(open(B/'whp.pkl','rb'));old='wwhip_m_021';name=f'wwhip_m_{IDS[k][2]:03d}';t=tex(k);parts=d['parts'];bones=d['bones']
+    d=pickle.load(open(B/'whp.pkl','rb'));old=re.search(r'(?m)^newmodel (\S+)',ascii_)[1];name=f'wwhip_m_{IDS[k][2]:03d}';t=tex(k);parts=d['parts'];bones=d['bones']
     pre=ascii_[ascii_.index('newmodel '):ascii_.index('node skin ')];suf=retract(ascii_[ascii_.index('endmodelgeom '):],old,d['bones'],body,WHIP_START,WHIP_BACK,blow)
     x=mesh('v_body',name,*parts['body'],t)+mesh('v_tip','whipbone08',*parts['tip'],t)+shadow('s_body',name,parts['body'][0])
     for q,m in (('line',mesh('v_line',name,*parts['line'],t,glow=(1,.9,.45))),('halo',mesh('v_halo',name,*parts['halo'],t+'g',glow=(1,1,1)))):
@@ -208,15 +208,16 @@ def model(anim,stock,keys):
         print(name,len(x),tex(k))
 
 
-def package(nwn):
+def package(nwn,keys):
     import shutil,tempfile
     from tools.itemkit import native,fixture,review_session as rs
     from tools.itemkit.family_contract import display_name
     from tools.headkit.common import pin,write
     T=rs.Tools(rs.REPO,nwn)
-    for k,(d,cls,num) in IDS.items():
-        run=Path('output/itemkit')/d/'run-jointed-v1'
-        if run.exists(): raise SystemExit(f'{run} is already there')
+    runs={k:Path('output/itemkit')/IDS[k][0]/'run-jointed-v1' for k in keys};there=[str(r) for r in runs.values() if r.exists()]
+    if there: raise SystemExit(f'Already there: {", ".join(there)}')
+    for k,run in runs.items():
+        d,cls,num=IDS[k]
         out=run/'native/attempt-1/native';res=out/'resources';res.mkdir(parents=True);st=stem(d)
         models={p:f'{cls}_{p}_{num:03d}' for p in 'bmt'}
         for p in models.values(): shutil.copyfile(B/'nvb/resources'/f'{p}.mdl',res/f'{p}.mdl')
@@ -238,13 +239,16 @@ def package(nwn):
 
 def main(argv):
     global B
+    if len(argv)<3: raise SystemExit(__doc__)
     step,B,rest=argv[0],Path(argv[1]).resolve(),argv[2:]
+    keys=rest[{'build':0,'model':2,'package':1}.get(step,0):]
+    if not keys or set(keys)-set(IDS): raise SystemExit(f'Give one or more keys of {", ".join(IDS)}')
     if step=='build':
-        for k in rest:
+        for k in keys:
             made=globals()[k]()
             if made: done(k,made)      # whp() saves its own
-    elif step=='model': model(rest[0],rest[1],rest[2:])
-    elif step=='package': package(rest[0])
+    elif step=='model': model(rest[0],rest[1],keys)
+    elif step=='package': package(rest[0],keys)
     else: raise SystemExit(__doc__)
 
 

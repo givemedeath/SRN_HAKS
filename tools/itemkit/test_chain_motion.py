@@ -52,6 +52,10 @@ class ChainMotionTests(unittest.TestCase):
             written = cm.axis_angle(m)
             np.testing.assert_allclose(cm.about(written[:3], written[3]) if written[3] else np.eye(3), m, atol=1e-6)
 
+    def test_a_knockdown_hold_repeats(self):
+        self.assertTrue(cm.loops('kdbckps') and cm.loops('kdfntps'))
+        self.assertFalse(cm.loops('kdbck') or cm.loops('1hslashl'))
+
     def test_clip_text_names_every_bone(self):
         text = cm.clips_text('w', [(self.chain, ['a', 'b', 'stick'])], body(), {'1hstab': clip(.5, .3)}, clip(1.))
         self.assertEqual(text.count('orientationkey 16'), 3)

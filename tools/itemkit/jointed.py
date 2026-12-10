@@ -218,7 +218,7 @@ def retract(clips,old,bones,body,start,back,blow):
     head_,out,seen=clips[:clips.index('newanim')],'',set()
     for m in re.finditer(r'(?ms)^newanim (\S+) .*?^  length (\S+)(.*?)^doneanim.*?$',clips):
         n=m[1];seen.add(n);keys={}
-        for b,kk in re.findall(r'(?ms)node dummy (' + names + r')\n.*?orientationkey \d+\n(.*?)^  endnode',m[3]): keys[b]=[(float(l.split()[0]),tuple(map(float,l.split()[1:5]))) for l in kk.splitlines()]
+        for b,kk in re.findall(r'(?ms)node dummy (' + names + r')\n(?:(?!^  endnode).)*?orientationkey \d+\n(.*?)^  endnode',m[3]): keys[b]=[(float(l.split()[0]),tuple(map(float,l.split()[1:5]))) for l in kk.splitlines()]
         out+=clip(n,float(m[2]),keys if blow(n) else None)
     for n,l in body.items():
         if n not in seen: out+=clip(n,max(l,.1),None)

@@ -5,9 +5,11 @@ Monofilament Whip, Kusarigama and Weighted Chain (whip row, parts 031, 041 and 0
 
 - **Motion.** A weapon model plays its own clips when they are named like the body's, as the stock Whip does.
   `tools/itemkit/chain_motion.py` samples the Human male's hand through each body clip, simulates the chain and writes
-  the joints' turns. Every other body uses the same clips.
+  the joints' turns. Every other body uses the same clips, and so does the left hand: a chain held in the off hand
+  swings with the right hand's motion.
 - **The whip's line** is reeled into the handle except during a blow (`jointed.retract`; user, 2026-12-10). Every body
-  clip needs an entry, or the line shows fully out in it. A new body clip therefore needs a rebuilt whip.
+  clip needs an entry, or the line shows fully out in it. A new body clip therefore needs a rebuilt whip
+  (`test_jointed.py` compares the packed whip with `srn_body`).
 - **The line's glow** (yellow; user, 2026-12-10) is a self-lit core plus crossed additive ribbons, all skinned to the
   line's bones. The ribbons reach 15 mm, so that they fit inside the handle when reeled in. They cannot be faded by an
   alpha key: the compiler check refuses clip keys other than position and orientation.
