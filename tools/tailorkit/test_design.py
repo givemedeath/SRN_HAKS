@@ -129,6 +129,24 @@ class DesignTest(unittest.TestCase):
         eased = tailor.eased_in(np.array([0.4, 0.4, 1.0, 1.0, 1.0]), np.array([[0, 1, 2], [1, 3, 2]]), np.array([2, 3, 4]), points)
         np.testing.assert_allclose(eased, 0.4, atol=1e-3)
 
+    def test_a_sleeve_cut_at_a_point_of_the_body_is_moved_to_a_clean_loop(self):
+        turn = np.arange(6) * np.pi / 3
+        ring = lambda z: [[np.cos(a), np.sin(a), z] for a in turn]
+        tube = np.array(ring(0.0) + ring(0.1) + ring(0.2) + [[0, 0, 0], [0, 0, 0.2]])
+        tube[6, 2] += 0.0000001  # one point a hair past the plane: the cut's points round it fall together
+        faces = np.array([tri for r in (0, 6) for k in range(6) for j in [(k + 1) % 6] for tri in ((r + k, r + j, r + j + 6), (r + k, r + j + 6, r + k + 6))]
+                         + [tri for k in range(6) for j in [(k + 1) % 6] for tri in ((18, j, k), (19, 12 + k, 12 + j))])
+        columns, at, up = np.zeros((20, 1)), np.array([0, 0, 0.1]), np.array([0, 0, 1.0])
+        v, _, near, _ = tailor.clipped(tube, faces, columns, at, up)
+        with self.assertRaises(ValueError):
+            tailor.loops(v, near)
+        for kept in ('near', 'far'):
+            v, _, near, far, rim = tailor.cut_round(tube, faces, columns, at, up, kept, 'a tube')
+            self.assertGreaterEqual(len(rim), 6)
+            self.assertLess(np.ptp(v[rim][:, 2]), 0.0031)
+        with self.assertRaisesRegex(ValueError, 'one clean loop'):
+            tailor.cut_round(tube, faces, columns, np.array([0, 0, 5.0]), up, 'far', 'a tube')
+
     def test_an_outfit_is_not_built_at_one_of_its_variants_numbers(self):
         with self.assertRaisesRegex(ValueError, '4021'):
             tailor.run('unused', 'unused', 'unused', 4021, 'unused', designed=design.load('street-vendor'))

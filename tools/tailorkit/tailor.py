@@ -80,6 +80,7 @@ NECK_ROOM = 0.011  # metres the neckline stands off the neck: room for the neck 
 CAP_DEPTH = 0.5  # an under end's cap runs in this share of its rim's mean radius past its rim, `CAP_MOST` at most
 CAP_MOST = 0.03
 RINGS = 4  # rings of a cap
+NUDGE = (0.0, 0.001, -0.001, 0.002, -0.002, 0.003, -0.003)  # metres a sleeve's cut is moved, in turn, until it is clean (`cut_round`)
 TUCK = 0.004  # metres an under end is drawn back inside the part over it
 TUCK_ROUNDS = 12
 GRAIN = 0.0021  # metres of surface a cloth texel spans at most (`texture.TEXEL` is the generated outfits')
@@ -355,6 +356,22 @@ def clipped(vertices, faces, columns, point, normal, height=None, sources=False)
         vertices, columns = np.concatenate([vertices, new_v]), np.concatenate([columns, new_c])
     out = vertices, columns, np.array(near, int).reshape(-1, 3), np.array(far, int).reshape(-1, 3)
     return out + (np.array(from_near, int), np.array(from_far, int)) if sources else out
+
+
+def cut_round(vertices, faces, columns, point, normal, kept, where):
+    """`clipped` on a plane across a limb, with the one loop its cut leaves open: (vertices, columns, near, far, rim),
+    `kept` ('near' or 'far') the side that is open there alone. A plane passing almost through a point of the body cuts
+    the edges round it all at one place, where the loop touches itself: it is moved `NUDGE` along the limb until its
+    loop is clean."""
+    for by in NUDGE:
+        cut_v, cut_c, near, far = clipped(vertices, faces, columns, point + by * seams.unit(normal), normal)
+        try:
+            rims = loops(cut_v, near if kept == 'near' else far)
+        except ValueError:
+            continue
+        if len(rims) == 1:
+            return cut_v, cut_c, near, far, rims[0]
+    raise ValueError(f'{where}: the limb is not cut in one clean loop there')
 
 
 def shaped(points, point, normal, ring, under, blend=BLEND, margin=MARGIN, keep=None, fade=None):
@@ -682,7 +699,7 @@ def shirt(bones, skin, own, contract, body, sleeve=SLEEVE, tier=TIER, hooded=Tru
         along = seams.unit(end - start)
         hem = start + sleeve * float(np.linalg.norm(end - start)) * along
         columns = np.concatenate([ways, arm['n'], arm['uv']], axis=1)
-        v, columns, near, far = clipped(arm['v'], arm['f'], columns, hem, along)
+        v, columns, near, far, rim = cut_round(arm['v'], arm['f'], columns, hem, along, 'near', f'{body} {token}')
         ways, normals, uv = _unit(columns[:, :3]), _unit(columns[:, 3:6]), columns[:, 6:8]
         height = (v - hem) @ along  # below zero: above the hem, toward the shoulder
         cuff_tall, cuff_out = (CUFF, CUFF_OUT) if sleeve_end == 'cuff' else ROLL
@@ -712,11 +729,9 @@ def shirt(bones, skin, own, contract, body, sleeve=SLEEVE, tier=TIER, hooded=Tru
         build.add_faces(near[~cap & ~cuffed], 'shell')
         build.add_faces(near[~cap & cuffed], 'cuff')
         build.add_faces(near[cap], 'cap')
-        rims = loops(v, near)
-        require(len(rims) == 1, f'{body} {token}: the sleeve opens {len(rims)} times, not at its hem alone')
         arm_v = build.add_points(v)  # the body's arm, as it is, below the hem and turned in under it
         build.add_faces(arm_v[far], 'skin')
-        build.add_faces(chain([build.ring(sleeve_v[rims[0]]), build.ring(v[rims[0]])]), 'hem')  # on copies: the hem creases
+        build.add_faces(chain([build.ring(sleeve_v[rim]), build.ring(v[rim])]), 'hem')  # on copies: the hem creases
         mv, mf, role = build.mesh()
         skin_uv, skin_n = np.zeros((len(mv), 2)), np.zeros((len(mv), 3))
         skin_uv[arm_v], skin_n[arm_v] = uv, normals  # the body's own texture coordinates and authored normals on its skin
@@ -1516,7 +1531,7 @@ def arms(bones, skin, own, contract, body, built, tier=TIER, sleeve_from=FOREARM
         length = float(np.linalg.norm(end - start))
         top = start + sleeve_from * length * along
         columns = np.concatenate([ways, arm['n'], arm['uv']], axis=1)
-        v, columns, bare, covered = clipped(arm['v'], arm['f'], columns, top, along)
+        v, columns, bare, covered, rim = cut_round(arm['v'], arm['f'], columns, top, along, 'far', f'{body} {token}')
         ways, normals, uv = _unit(columns[:, :3]), _unit(columns[:, 3:6]), columns[:, 6:8]
         down = (v - top) @ along  # metres below the sleeve's top
         t = np.clip(1.0 - down / FOREARM_BAND[0], 0.0, 1.0)
@@ -1538,11 +1553,9 @@ def arms(bones, skin, own, contract, body, built, tier=TIER, sleeve_from=FOREARM
         build.add_faces(covered[~dome & ~banded], 'shell')
         build.add_faces(covered[~dome & banded], 'cuff')
         build.add_faces(covered[dome], 'dome')
-        rims = loops(v, covered)
-        require(len(rims) == 1, f'{body} {token}: the sleeve opens {len(rims)} times, not at its top alone')
         arm_v = build.add_points(v)  # the body's forearm above it, as it is
         build.add_faces(arm_v[bare], 'skin')
-        build.add_faces(chain([build.ring(sleeve_v[rims[0]]), build.ring(v[rims[0]])]), 'hem')  # on copies: the top creases
+        build.add_faces(chain([build.ring(sleeve_v[rim]), build.ring(v[rim])]), 'hem')  # on copies: the top creases
         mv, mf, role = build.mesh()
         skin_uv, skin_n = np.zeros((len(mv), 2)), np.zeros((len(mv), 3))
         skin_uv[arm_v], skin_n[arm_v] = uv, normals
