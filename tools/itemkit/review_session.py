@@ -28,6 +28,7 @@ Session captures are review material, never the client stage's evidence: that ev
 module and HAKs (fixture.validate_evidence), and a session runs another module. Nothing here grants an approval.
 """
 import argparse
+import hashlib
 import json
 import re
 import shutil
@@ -254,8 +255,14 @@ def build(session, fixtures, nwn_root, repo=REPO, *, resources=None, fire=None):
             require(bound.setdefault(name, hak)['sha256'] == hak['sha256'], f'The fixtures hold different HAKs named {name}: rebuild the older fixture')
             if name not in order: order.append(name)
     own = [row['hak'] for row in items]; order = [name for name in order if name not in own] + own
+    held = {}
     for row in items:        # each item's own HAK is read once: its blueprint's base item and its private base-item table
-        archive = read_erf(bound[row['hak']]['path']); row['carrier'] = carrier(row, archive)
+        archive = read_erf(bound[row['hak']]['path'])
+        for key, body in archive.items():        # separately planned guns can take the same free part number
+            if key != ('baseitems', TYPES['2da']):
+                digest = hashlib.sha256(body).hexdigest()
+                require(held.setdefault(key, digest) == digest, f'Two items carry different resources named {key[0]}: plan one against the other (comparisonHaks)')
+        row['carrier'] = carrier(row, archive)
         row['baseitems'] = archive.get(('baseitems', TYPES['2da'])); row['fire'] = fire.get(row['item'], FIRE_CLIPS.get(row['carrier'], ''))
     tables = [(row['carrier'], row['baseitems']) for row in items if row['baseitems'] is not None]
     merged = merged_baseitems(tables) if len({body for _, body in tables}) > 1 else None

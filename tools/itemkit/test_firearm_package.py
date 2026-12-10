@@ -26,8 +26,8 @@ class FirearmPackageTests(unittest.TestCase):
         self.table.write_text('2DA V2.0\n\nlabel ItemClass ModelType MinRange MaxRange InvSlotWidth InvSlotHeight\n'
                               '6 heavycrossbow WBwXh 2 10 100 2 4\n')
         table_before=self.table.read_bytes();self.resources={'baseitems.2da':pin(self.table)}
-        self.spec['sourceProfile']=pin(self.profile);self.spec['subtype']='rifle';self.spec['carrierAppearance']=15
-        self.spec['variants']=self.spec['variants'][:1];self.spec['variants'][0]['colour']=5
+        self.spec['sourceProfile']=pin(self.profile);self.spec['subtype']='rifle';self.spec['carrierAppearance']=25
+        self.spec['variants']=self.spec['variants'][:1];self.spec['variants'][0]['colour']=None
         icon=self.root/'longarm-icon.png';Image.new('RGBA',(64,128)).save(icon)
         self.spec['variants'][0]['icon']=pin(icon)
         result=self.prepare()
@@ -36,10 +36,24 @@ class FirearmPackageTests(unittest.TestCase):
         self.assertEqual(self.table.read_bytes(),table_before)
         self.assertEqual(len(list((self.output/'ascii').glob('*.mdl'))),3)
         self.assertEqual(result['iconSize'],[64,128])
-        self.assertEqual(result['allocation']['variants'][0]['utiParts'],dict.fromkeys(['ModelPart1','ModelPart2','ModelPart3'],15))
+        self.assertEqual(result['allocation']['variants'][0]['utiParts'],{'ModelPart1':15,'ModelPart2':15,'ModelPart3':25})
         bp=read(self.output/'sr_p_5.json');self.assertEqual(bp['BaseItem']['value'],6)
         for name in result['allocation']['placeholders']:
             self.assertIn('render 0\n  shadow 0',(self.output/'ascii'/f'{name}.mdl').read_text())
+    def test_f8_longarm_behind_the_shipped_pair_takes_the_lowest_free_number(self):
+        write(self.profile,{'family':'firearm-crossbow'})
+        self.table.write_text('2DA V2.0\n\nlabel ItemClass ModelType MinRange MaxRange InvSlotWidth InvSlotHeight\n'
+                              '6 heavycrossbow WBwXh 2 10 100 2 4\n')
+        self.resources={'baseitems.2da':pin(self.table),'wbwxh_t_011.mdl':None,'wbwxh_t_012.mdl':None,
+                        **{n:None for p in 'bm' for n in (f'wbwxh_{p}_015.mdl',f'iwbwxh_{p}_015.tga')}}
+        icon=self.root/'longarm-icon.png';Image.new('RGBA',(64,128)).save(icon)
+        self.spec.update(sourceProfile=pin(self.profile),subtype='rifle',carrierAppearance=None,sharedPlaceholders=True,
+                         variants=[{**self.spec['variants'][0],'colour':None,'icon':pin(icon)}])
+        self.prepare()
+        self.assertEqual([p.name for p in (self.output/'ascii').glob('*.mdl')],['wbwxh_t_013.mdl'])
+        bp=read(self.output/'sr_p_3.json')
+        self.assertEqual([bp[f'ModelPart{i}']['value'] for i in (1,2,3)],[15,15,13])
+
     def test_offline_compiler_failure_never_falls_back_to_client(self):
         self.prepare()
         executable=self.root/'blender.exe';executable.write_bytes(b'offline compiler')
@@ -100,7 +114,7 @@ class FirearmPackageTests(unittest.TestCase):
                                    'arrays': pin(arrays), 'texture': pin(texture), 'icon': pin(icon)}
                                   for colour in (1, 2)]}
         self.spec_path = self.root/'spec.json'; self.output = self.root/'prepared'
-        self.resources = {'baseitems.2da': pin(self.table), 'iwbwsl_b_024.tga': None}
+        self.resources = {'baseitems.2da': pin(self.table), 'iwbwsl_b_021.tga': None}
 
     def prepare(self):
         write(self.spec_path, self.spec)
@@ -113,16 +127,39 @@ class FirearmPackageTests(unittest.TestCase):
     def test_complete_colours_hidden_resources_and_per_part_bytes(self):
         result = self.prepare()
         self.assertEqual(result['allocation']['modelIndex'], 3)
-        self.assertEqual(len(list((self.output/'ascii').glob('*.mdl'))), 8)
+        self.assertEqual(len(list((self.output/'ascii').glob('*.mdl'))), 4)
         self.assertEqual(result['iconSize'], [32, 64])
         for colour in (1, 2):
             bp = read(self.output/f'sr_p_{colour}.json')
-            self.assertEqual([bp[f'ModelPart{i}']['value'] for i in (1, 2, 3)], [30+colour, 10+colour, 10+colour])
+            self.assertEqual([bp[f'ModelPart{i}']['value'] for i in (1, 2, 3)], [30+colour, 11, 11])
         self.assertIn(str(self.table.resolve()), {row['path'] for row in prepared_inputs(self.output)})
         for name in result['allocation']['placeholders']:
             self.assertIn('render 0\n  shadow 0', (self.output/'ascii'/f'{name}.mdl').read_text())
             with Image.open(self.output/'resources'/f'i{name}.tga') as image:
                 self.assertIsNone(image.getchannel('A').getbbox())
+
+    def test_a_lone_variant_without_a_colour_takes_the_lowest_free_number_behind_the_shipped_pair(self):
+        self.resources.update({f'{n}.{e}': None for p in 'mt' for n, e in ((f'wbwsl_{p}_011', 'mdl'), (f'iwbwsl_{p}_011', 'tga'))})
+        self.resources['wbwsl_b_012.mdl'] = None
+        self.spec['sharedPlaceholders'] = True
+        self.spec['variants'] = [{**self.spec['variants'][0], 'colour': None}]
+        result = self.prepare()
+        self.assertEqual([p.name for p in (self.output/'ascii').glob('*.mdl')], ['wbwsl_b_013.mdl'])
+        self.assertEqual(sorted(p.name for p in (self.output/'resources').iterdir()),
+                         ['baseitems.2da', 'iwbwsl_b_013.tga', 'sr_p_013.tga'])
+        bp = read(self.output/'sr_p_3.json')
+        self.assertEqual([bp[f'ModelPart{i}']['value'] for i in (1, 2, 3)], [13, 11, 11])
+        self.assertEqual(list(result['counts']), ['3'])
+
+    def test_a_null_colour_among_several_variants_is_refused(self):
+        self.spec['variants'][0]['colour'] = None
+        with self.assertRaisesRegex(ValueError, 'needs a lone variant'): self.prepare()
+        self.assertFalse(self.output.exists())
+
+    def test_shared_placeholders_in_the_spec_need_a_shipped_pair(self):
+        self.spec['sharedPlaceholders'] = True
+        with self.assertRaisesRegex(ValueError, 'already be shipped'): self.prepare()
+        self.assertFalse(self.output.exists())
 
     def test_changed_corner_bytes_rejected_before_output(self):
         Path(self.spec['variants'][0]['arrays']['path']).write_bytes(b'stale')

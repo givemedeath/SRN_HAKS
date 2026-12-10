@@ -415,12 +415,14 @@ def build(manifest_path, manifest, native, local, output):
     shutil.copyfile(native['hak']['path'], userdir/'hak'/(hak_name+'.hak'))
     # Existing fixture HAKs must be the bound files, not borrowed from a live userdir. A hard link to the bound file is
     # that file (the shared packs are a gigabyte per fixture as copies); its pin is verified before every use.
+    loaded = set()
     for row in haks[:-1]:
         from .contracts import resref
         name = resref(row['Mod_Hak']['value']); bound = {**local.get('fixtureHaks', {}), **local.get('comparisonHaks', {})}.get(name)
         require(bound is not None, 'Missing bound fixture dependency HAK: '+name); verify([bound]); inputs.append(bound)
-        require_unshadowed(native['hak'], bound, name)
+        loaded |= set(require_unshadowed(native['hak'], bound, name))
         link_or_copy(bound['path'], userdir/'hak'/(name+'.hak'))
+    require_hidden_parts(native, loaded)
     verify(inputs, fresh=True)
     # Tools resolve once; this records every input the build came to consume.
     tool_runtime.tool('nwn_erf', inputs=[row['path'] for row in inputs])
@@ -447,11 +449,22 @@ def link_or_copy(source, target):
 
 
 def require_unshadowed(candidate, other, name):
-    """The candidate HAK is listed last, so any HAK above it wins a shared resource."""
+    """The candidate HAK is listed last, so any HAK above it wins a shared resource. Returns the other's payload."""
     from .native import archive_helpers
-    archive = archive_helpers()
-    shared = sorted(set(archive.payload(candidate['path'])) & set(archive.payload(other['path'])))
+    archive = archive_helpers(); payload = archive.payload(other['path'])
+    shared = sorted(set(archive.payload(candidate['path'])) & set(payload))
     require(not shared, 'Bound HAK '+name+' shadows candidate resources: '+str(shared[:5]))
+    return payload
+
+
+def require_hidden_parts(native, loaded):
+    """A firearm's hidden parts and their icons, when its package left them to a shipped pair, must be in a dependency
+    HAK the fixture loads (`loaded`: its (resref, type) keys). The package planned against a wider namespace."""
+    if native.get('kind') != 'firearm-native-package' or native['allocation'].get('placeholders'): return
+    allocation = native['allocation']; loaded = {(name.lower(), kind) for name, kind in loaded}
+    hidden = {m for v in allocation['variants'] for p, m in v['models'].items() if p != allocation['slot']}
+    missing = sorted(name for m in hidden for name, kind in ((m, 2002), ('i'+m, 3)) if (name, kind) not in loaded)
+    require(not missing, 'No fixture HAK holds the shared hidden parts (list the weapon pack in the template): '+str(missing))
 
 
 def validate_evidence(path, fixture):
