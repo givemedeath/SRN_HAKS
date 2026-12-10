@@ -8,7 +8,7 @@
     "building-hero": {"kind": "building", "subject": "elevated light-rail station with an arched glazed canopy, a glass elevator tower, stairs and a fare concourse", "box": [0, 14, 885, 530], "notes": "Remove the title banner and all text outside the building."},
     "building-front": {"kind": "building", "subject": "front elevation of an elevated light-rail station", "box": [875, 134, 1253, 284]},
     "building-trackside": {"kind": "building", "subject": "trackside elevation of an elevated light-rail platform", "box": [879, 327, 1254, 476]},
-    "fare-terminal": {"kind": "prop", "type": "access-terminal", "same": "ares-depot/checkpoint-terminal", "subject": "fare validator post with a green reader", "box": [20, 631, 115, 805]},
+    "fare-terminal": {"kind": "prop", "type": "access-terminal", "variant": "Slim tap validator post with a green reader.", "unbranded": true, "subject": "fare validator post with a green reader", "box": [20, 631, 115, 805]},
     "platform-bench": {"kind": "prop", "type": "bench", "same": "night-bazaar/bench", "subject": "three-seat steel platform bench", "box": [131, 693, 322, 806]},
     "route-map-sign": {"kind": "prop", "type": "schedule-board", "variant": "Branding: lit RTG network map board on striped feet.", "subject": "lit transit network map board", "box": [324, 628, 536, 806]},
     "turnstile-bank": {"kind": "prop", "type": "turnstile", "variant": "Bank of four tripod-arm turnstiles with green arrows.", "subject": "row of three waist-high turnstiles", "box": [542, 687, 792, 805]},

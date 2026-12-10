@@ -19,6 +19,6 @@
     "biohazard-locker": {"kind": "prop", "type": "locker", "variant": "Yellow single-door biohazard gear locker.", "subject": "yellow biohazard gear locker", "box": [920, 902, 990, 1018]},
     "reception-desk": {"kind": "prop", "type": "reception-desk", "variant": "Branding: grey desk with violet light and the Apex Plasmids mark.", "subject": "grey reception desk with violet lighting", "box": [1000, 911, 1186, 1017]},
     "cleanroom-airlock": {"kind": "prop", "type": "door", "variant": "Glazed walk-through cleanroom airlock booth.", "subject": "glazed walk-through cleanroom airlock booth", "box": [1190, 885, 1323, 1017]},
-    "data-terminal": {"kind": "prop", "type": "access-terminal", "same": "ares-depot/checkpoint-terminal", "subject": "standing data terminal with a screen", "box": [1334, 897, 1427, 1020]}
+    "data-terminal": {"kind": "prop", "type": "access-terminal", "variant": "Standing data terminal with a screen and a keyboard.", "subject": "standing data terminal with a screen", "box": [1334, 897, 1427, 1020]}
   }
 }

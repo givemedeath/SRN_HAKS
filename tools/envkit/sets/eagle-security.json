@@ -11,7 +11,7 @@
     "reception-desk": {"kind": "prop", "type": "reception-desk", "variant": "Branding: grey desk under a canopy with the Eagle Security emblem wall.", "subject": "grey reception desk under a canopy with an emblem wall", "box": [5, 624, 275, 800]},
     "console-wall": {"kind": "prop", "type": "console-desk", "same": "ares-depot/surveillance-console", "subject": "monitoring console of six screens with a desk and a chair", "box": [276, 631, 488, 803]},
     "armory-rack": {"kind": "prop", "type": "weapon-rack", "same": "ares-depot/armory-rack", "subject": "open armoury rack of rifles and ammunition boxes", "box": [492, 620, 677, 802]},
-    "evidence-locker": {"kind": "prop", "type": "locker", "same": "ares-depot/equipment-lockers", "subject": "bank of six secure steel lockers", "box": [686, 631, 854, 800]},
+    "evidence-locker": {"kind": "prop", "type": "locker", "variant": "Bank of six secure compartment lockers.", "unbranded": true, "subject": "bank of six secure steel lockers", "box": [686, 631, 854, 800]},
     "cell-door": {"kind": "prop", "type": "cell-door", "variant": "Solid door with a barred window lettered INT-1 and a keypad.", "subject": "solid holding cell door with a barred window", "box": [868, 628, 1000, 801]},
     "checkpoint-booth": {"kind": "prop", "type": "guard-booth", "variant": "Branding: octagonal booth with a roof floodlight and the Eagle emblem.", "subject": "octagonal checkpoint booth with a roof floodlight", "box": [1014, 616, 1186, 803]},
     "barrier-gate": {"kind": "prop", "type": "gate-arm", "variant": "Arm between two hazard-striped posts with red lamps.", "subject": "barrier arm between two hazard-striped posts", "box": [1187, 684, 1444, 799]},

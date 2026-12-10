@@ -19,7 +19,7 @@
     "access-turnstile": {"kind": "prop", "type": "turnstile", "variant": "Three waist-high turnstiles with green arrows.", "subject": "row of three waist-high turnstiles", "box": [916, 898, 1022, 977]},
     "transit-schedule": {"kind": "prop", "type": "schedule-board", "subject": "freestanding transit schedule display board", "box": [1030, 878, 1112, 977]},
     "station-seating": {"kind": "prop", "type": "bench", "same": "pulse-tech/bench", "subject": "row of metal beam seats", "box": [1122, 906, 1236, 970]},
-    "waste-receptacle": {"kind": "prop", "type": "trash-can", "same": "pulse-tech/trash-can", "subject": "tall blue station waste bin", "box": [1242, 906, 1296, 974]},
+    "waste-receptacle": {"kind": "prop", "type": "trash-can", "same": "hub-access/trash-bin", "subject": "tall blue station waste bin", "box": [1242, 906, 1296, 974]},
     "luggage-cart": {"kind": "prop", "type": "luggage-cart", "subject": "brass luggage cart loaded with cases", "box": [1308, 884, 1402, 977]},
     "planter": {"kind": "prop", "type": "planter", "same": "happenstance/planter-indoor", "subject": "stone planter box with shrubs", "box": [1408, 878, 1526, 974]}
   }

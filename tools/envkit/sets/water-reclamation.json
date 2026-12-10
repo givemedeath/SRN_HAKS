@@ -14,7 +14,7 @@
     "drum-rack": {"kind": "prop", "type": "shelf-unit", "variant": "Steel rack of yellow and blue chemical drums.", "subject": "steel rack of yellow and blue chemical drums", "box": [710, 640, 863, 800]},
     "maintenance-kiosk": {"kind": "prop", "type": "access-terminal", "same": "ares-depot/checkpoint-terminal", "subject": "maintenance kiosk with a screen and a keypad", "box": [874, 630, 977, 802]},
     "catwalk-segment": {"kind": "prop", "type": "catwalk", "subject": "elevated steel catwalk segment with yellow railings", "box": [987, 645, 1216, 802]},
-    "utility-gate": {"kind": "prop", "type": "vehicle-gate", "variant": "Chain-link double gate between concrete posts with red lamps.", "subject": "chain-link double gate between concrete posts with red lamps", "box": [1219, 631, 1445, 798]},
+    "utility-gate": {"kind": "prop", "type": "vehicle-gate", "same": "lone-star-precinct/vehicle-gate", "subject": "chain-link double gate between concrete posts with red lamps", "box": [1219, 631, 1445, 798]},
     "hazard-sign": {"kind": "prop", "type": "hazard-sign", "subject": "yellow wall-mounted hazard sign reading Reclamation Process Area", "box": [10, 875, 225, 1024]},
     "sludge-container": {"kind": "prop", "type": "dumpster", "subject": "green wheeled dumpster lettered Sludge Waste", "box": [238, 876, 459, 1024]},
     "service-crate": {"kind": "prop", "type": "hard-case", "same": "pulse-tech/case-stack", "subject": "stack of three hard service cases", "box": [462, 876, 648, 1022]},

@@ -1,0 +1,54 @@
+# envkit sheet review, fifth corrections of 2026-12-10: the user's decisions of that day and a stricter pass.
+# Applied with `envkit onboard revise` after 2026-12-10-dedup-corrections-4.txt.
+# Stricter rule: a prop reuses another only when shape, contents and condition (clean or grimy) all match.
+
+# user: reuse points away from the Council Hall kit, which is on hold
+draco-foundation/vault-cabinet | ~Dark two-door safe cabinet with gold fittings.
+council-hall/secure-filing-cabinet | =draco-foundation/vault-cabinet
+penrose-library/potted-plant | ~Large leafy plant in a square concrete pot.
+penrose-library/stone-planter | =penrose-library/potted-plant
+draco-foundation/bamboo-plant | ~Tall bamboo in a black pot.
+council-hall/potted-plant-large | =penrose-library/potted-plant
+council-hall/potted-plant-medium | =penrose-library/potted-plant
+council-hall/potted-plant-small | =penrose-library/potted-plant
+focused-consulting/records-cabinet | ^ | !
+council-hall/records-cabinet-bank | =focused-consulting/records-cabinet
+
+# user: one unbranded post-and-sliding gate, which the other six reuse
+lone-star-precinct/vehicle-gate | ~!Plate gate between two pillars, no company mark.
+docwagon-station/security-gate | =lone-star-precinct/vehicle-gate
+wuxing-terminal/security-gate | =lone-star-precinct/vehicle-gate
+zdf-command/vehicle-gate | =lone-star-precinct/vehicle-gate
+knight-errant-post/security-gate | =lone-star-precinct/vehicle-gate
+shiawase-substation/gate-module | =lone-star-precinct/vehicle-gate
+water-reclamation/utility-gate | =lone-star-precinct/vehicle-gate
+
+# stricter pass, access-terminal: a console, slim reader posts and a set of four readers are not the kiosk or keypad
+apex-plasmids/data-terminal | ~Standing data terminal with a screen and a keyboard.
+rtg-station/fare-terminal | ~!Slim tap validator post with a green reader.
+hub-access/reader-panels | ~Set of four wall readers: fingerprint, eye, ID and card.
+council-hall/access-control-pedestal | =rtg-station/fare-terminal
+council-hall/lobby-id-scanner | =rtg-station/fare-terminal
+
+# stricter pass, seating: modern sofas and padded armchairs are not the worn leather club pieces
+draco-foundation/sofa | ^
+happenstance/lounge-sofa | ~Brown leather three-seat chesterfield.
+penrose-library/sofa | =draco-foundation/sofa
+penrose-library/armchairs | ^
+happenstance/lounge-chair | ~Single brown leather club chair.
+
+# stricter pass, single props of another shape or condition
+hub-access/antenna | ~Small pole with a dish and whip antennas.
+centennial-airport/compressor-cart | ~White enclosed compressor cart.
+denver-nexus/generator | ~Yellow skid-mounted generator with pipes.
+eagle-security/evidence-locker | ~!Bank of six secure compartment lockers.
+hub-access/trash-bin | ~!Grey square litter bin.
+union-station/waste-receptacle | =hub-access/trash-bin
+
+# the Mitsuhama exhaust unit is reused by other companies, so it is drawn without the mark
+mitsuhama-lab/rooftop-exhaust | ~!Exhaust unit with twin stacks and a railing.
+
+# By hand, as with the third corrections: drawing notes removed from props that are now `same`
+#   council-hall/potted-plant-large
+#   council-hall/records-cabinet-bank
+#   council-hall/secure-filing-cabinet

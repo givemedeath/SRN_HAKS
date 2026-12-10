@@ -21,7 +21,7 @@
     "crate-set": {"kind": "prop", "type": "hard-case", "same": "pulse-tech/case-stack", "subject": "group of three hard equipment cases", "box": [604, 878, 785, 1032]},
     "wall-sign": {"kind": "prop", "type": "storefront-sign", "variant": "Branding: lit white Mitsuhama panel sign.", "subject": "lit wall-mounted corporate sign reading Mitsuhama", "box": [792, 905, 984, 1000]},
     "pylon-sign": {"kind": "prop", "type": "pylon-sign", "variant": "Branding: Mitsuhama Robotics Fab Lab pylon.", "subject": "freestanding corporate pylon sign reading Mitsuhama Robotics Fab Lab", "box": [981, 871, 1067, 1032]},
-    "rooftop-exhaust": {"kind": "prop", "type": "rooftop-unit", "variant": "Exhaust unit with twin stacks and a railing.", "subject": "rooftop exhaust unit with two stacks", "box": [1067, 864, 1314, 1030]},
+    "rooftop-exhaust": {"kind": "prop", "type": "rooftop-unit", "variant": "Exhaust unit with twin stacks and a railing.", "unbranded": true, "subject": "rooftop exhaust unit with two stacks", "box": [1067, 864, 1314, 1030]},
     "keypad-terminal": {"kind": "prop", "type": "access-terminal", "same": "happenstance/access-panel", "subject": "wall-mounted keypad access panel", "box": [1323, 882, 1410, 1029]}
   }
 }

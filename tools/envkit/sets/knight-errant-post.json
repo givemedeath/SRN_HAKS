@@ -15,7 +15,7 @@
     "drone-dock": {"kind": "prop", "type": "drone-dock", "same": "ares-depot/drone-dock", "subject": "drone docking post of four pillars over a lit landing pad", "box": [855, 616, 1037, 786]},
     "turret": {"kind": "prop", "type": "turret", "same": "ares-depot/turret", "subject": "automated gun turret on a pedestal", "box": [1054, 616, 1214, 789]},
     "barricade": {"kind": "prop", "type": "concrete-barrier", "same": "saeder-krupp-yard/utility-barrier", "subject": "concrete road barrier with yellow hazard stripes", "box": [1223, 665, 1436, 787]},
-    "security-gate": {"kind": "prop", "type": "vehicle-gate", "variant": "Branding: plate gate between beacon posts, Knight Errant chevron.", "subject": "steel security gate between two beacon posts", "box": [11, 852, 275, 1019]},
+    "security-gate": {"kind": "prop", "type": "vehicle-gate", "same": "lone-star-precinct/vehicle-gate", "subject": "steel security gate between two beacon posts", "box": [11, 852, 275, 1019]},
     "checkpoint-terminal": {"kind": "prop", "type": "access-terminal", "same": "ares-depot/checkpoint-terminal", "subject": "freestanding checkpoint terminal with a palm scanner", "box": [287, 848, 384, 1018]},
     "armored-crate": {"kind": "prop", "type": "hard-case", "same": "happenstance/gear-case", "subject": "black armoured hard case", "box": [393, 890, 572, 1015]},
     "shield-rack": {"kind": "prop", "type": "shield-rack", "subject": "rack holding three riot shields", "box": [573, 860, 736, 1017]},
