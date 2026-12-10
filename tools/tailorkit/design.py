@@ -73,6 +73,7 @@ CHOICES = {
     ('apron', 'material'): ('canvas', 'leather'), ('apron', 'straps'): ('neck', 'crossback'), ('apron', 'pockets'): ('chest', 'hip'),
     ('belt', 'pieces'): ('reader', 'holder', 'bottles', 'towel', 'opener'),
 }
+PIECES = {'leather belt': ('towel', 'opener')}  # the pieces of a belt that takes only some of them
 # The least and the most a number may be: a share of a limb, metres, or how soiled.
 RANGES = {
     ('shirt', 'sleeve.to'): (0.2, 1.0), ('shirt', 'stripe.below_neck'): (0.0, 1.0), ('shirt', 'stripe.width'): (0.001, 0.3),
@@ -127,6 +128,9 @@ def _garment(name, given, where):
             values = value if isinstance(value, list) else [value]
             require(all(one in allowed for one in values) and len(set(values)) == len(values),
                     f'{where}.{path}: {value!r} is not of {", ".join(map(str, allowed))}')
+    if name == 'belt':
+        refused = [one for one in settings['pieces'] if one not in PIECES.get(kind, CHOICES['belt', 'pieces'])]
+        require(not refused, f'{where}.pieces: a {kind} takes no {", ".join(refused)}')
     for (garment, path), (least, most) in RANGES.items():
         if garment != name:
             continue

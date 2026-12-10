@@ -22,7 +22,7 @@ prints on chests `3010` and `6020`.)*
   shoulder 1000, on all 20 bodies ([parts-registry.json](parts-registry.json)). It is a guard's outfit at tier 2, not
   a civilian baseline.
 * No civilian, workwear or corporate part existed at drafting time; Street Casual `3010` and lanyard `2000` are now
-  published, and workwear `4010` and `4020` (2026-12-09), while corporate (`5010`), and SR_NWN recipes remain planned.
+  published, as is workwear `4010` and `4020` (2026-12-09), while corporate (`5010`) and SR_NWN recipes remain planned.
 * The starter areas are the three exterior pilots of SRN_SPRAWLER (`docs/PILOT-SELECTION.md`, frozen as
   `checkpoints/pilot-v1`): **Hub** (Council Hall / Café Giovanni, downtown Denver), **Middle** (the Happenstance
   working neighbourhood, South Denver) and **Barrens** (Sable / Alameda mixed-use streets, Aurora). Its ledger is
@@ -183,8 +183,8 @@ implemented):
    review, generation, bake, client pose sheet, user review.
 3. Its female cut, then the 18 other bodies, then publication.
 4. Office 5010 and the lanyard, for the Hub's exterior.
-5. Street vendor 4020, for the Barrens' exterior.
-6. Bar service 4010, when an interior exists to put it in.
+5. Street vendor 4020, for the Barrens' exterior (published 2026-12-09).
+6. Bar service 4010 (published 2026-12-09 as the bartender).
 
 ## Acceptance, as asked
 

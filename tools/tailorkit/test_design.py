@@ -46,6 +46,7 @@ class DesignTest(unittest.TestCase):
                        lambda d: d['garments'].update(trousers=None),
                        lambda d: d['variants'].append({'name': 'twin', 'number': 4021}),
                        lambda d: d['garments']['belt'].update(pieces='towel'),
+                       lambda d: d['garments']['belt'].update(kind='leather belt', pieces=['reader']),
                        lambda d: d['garments']['apron'].update(material=['leather']),
                        lambda d: d['garments']['apron'].update(bow='no'),
                        lambda d: d['garments']['shirt'].update(sleeve=None),
@@ -90,6 +91,31 @@ class DesignTest(unittest.TestCase):
         points, normals = np.tile([0.0, 0.1, 1.42], (2, 1)), np.tile([0.0, 1.0, 0.0], (2, 1))
         _, layer, _ = tailor.paint('chest', points, np.array([tailor.ROLES.index(r) for r in ('shell', 'hood')]), normals, marks)
         self.assertEqual(layer.tolist(), [export.LAYERS['skin'], export.LAYERS['leather2']])
+
+    def test_an_open_necks_lapels_are_not_drawn_on_a_hood(self):
+        marks = {'x': 0.0, 'y': 0.0, 'neck': np.array([0, 0, 1.5]), 'waist': np.array([0, 0, 1.0]), 'tall': 0.5, 'centre': np.array([0, 0, 1.25]),
+                 'arms': [np.array([-0.2, 0, 1.4]), np.array([0.2, 0, 1.4])]}
+        points = np.stack([np.linspace(0.0, 0.08, 17), np.full(17, 0.1), np.full(17, 1.48)], axis=1)
+        roles, normals = np.full(17, tailor.ROLES.index('hood')), np.tile([0.0, 1.0, 0.0], (17, 1))
+        shades = [tailor.paint('chest', points, roles, normals, {**marks, 'shirt': {**design.DEFAULTS['shirt']['work shirt'], 'neck': neck}})[0]
+                  for neck in ('buttoned', 'open')]
+        self.assertEqual(shades[0].tolist(), shades[1].tolist())
+
+    def test_skin_in_an_open_neck_takes_the_bodys_own_shade_under_it(self):
+        grid = np.array([[x, y, 0.0] for y in np.linspace(0, 1, 4) for x in np.linspace(0, 1, 4)])
+        faces = np.array([tri for r in range(3) for c in range(3) for k in [r * 4 + c] for tri in ((k, k + 1, k + 5), (k, k + 5, k + 4))])
+        tint = np.zeros((4, 4, 2), np.uint8)
+        tint[..., 0] = np.arange(16).reshape(4, 4) * 10
+        points = np.array([[0.1, 0.9, 0.02], [0.9, 0.1, 0.02], [0.1, 0.9, 0.02], [0.1, 0.9, 0.02]])
+        skin, cloth = export.LAYERS['skin'], export.LAYERS['cloth1']
+        shades = tailor.skin_shades(points, np.full(4, 7), np.array([skin, skin, cloth, skin]), np.array([True, True, True, False]),
+                                    {'v': grid, 'f': faces, 'uv': grid[:, :2], 'tint': tint})
+        self.assertEqual(shades.tolist(), [120, 30, 7, 7])  # the last row's first texel, the first row's last; cloth and uncovered as they were
+
+    def test_unread_vertices_are_shaded_as_what_is_beside_them(self):
+        points = np.array([[0, 0, 0.0], [1, 0, 0], [0, 1, 0], [1, 1, 0], [0, 0, 0]])  # the last at the first's place, a seam's
+        eased = tailor.eased_in(np.array([0.4, 0.4, 1.0, 1.0, 1.0]), np.array([[0, 1, 2], [1, 3, 2]]), np.array([2, 3, 4]), points)
+        np.testing.assert_allclose(eased, 0.4, atol=1e-3)
 
     def test_an_outfit_is_not_built_at_one_of_its_variants_numbers(self):
         with self.assertRaisesRegex(ValueError, '4021'):

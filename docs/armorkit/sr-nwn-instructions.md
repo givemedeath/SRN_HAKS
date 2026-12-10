@@ -41,7 +41,7 @@ Published parts as of 2026-12-09, each on all 20 SRN bodies:
 The upper-arm parts of 3010, 4010 and 6020, and 4010's chest, show the body's skin (their `coverage.skin` is true), so the bicep slot is
 taken. For slots left bare (such as forearms on 6020, or forearms and hands on 3010 and 4010), use **part 1** (the body's
 own part, e.g., `pmh0_forel001`, `pmh0_handl001`), not 0. The shoulder slot is free on 6020, which is why the
-brassard goes there. First-slice starter outfit recipes (including planned sets 4020 and 5010) are tracked in
+brassard goes there. First-slice starter outfit recipes (including the planned set 5010) are tracked in
 [starter-outfits-plan.md](starter-outfits-plan.md#first-slice-recipes).
 
 ## The handoff file

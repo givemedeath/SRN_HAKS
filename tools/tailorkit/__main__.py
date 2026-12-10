@@ -48,7 +48,7 @@ def command_registry(args):
 def main(argv=None):
     parser = argparse.ArgumentParser(prog='python -m tools.tailorkit', description=__doc__)
     commands = parser.add_subparsers(dest='command', required=True)
-    p = commands.add_parser('build', help="build a procedural outfit on one body, write and gate its parts (the street vendor's)")
+    p = commands.add_parser('build', help="build a design's outfit on one body, write and gate its parts")
     p.add_argument('output', help='a folder for the outfit: its ASCII and compiled parts, textures and bake.json')
     p.add_argument('--design', default='street-vendor', help="the outfit's design: a file, or a model's name in docs/tailorkit/designs (default street-vendor)")
     p.add_argument('--number', type=int, help="the outfit's part number (default the design's); its variants keep the design's numbers")

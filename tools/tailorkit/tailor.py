@@ -1023,7 +1023,7 @@ def paint(token, points, roles, normals, marks, wear=0.5, hem=None, opened=None)
     if token == 'chest' and cut['neck'] == 'open':  # the bare chest in the open neck: the body's own skin (`laid_part` copies its
         # shades in), its edges the shirt's fronts laid open, shaded where they turn, a thin chain hung across it
         edge = OPEN[0] * np.clip(1 - below / OPEN[1], 0, 1) ** 0.8 - np.abs(x)
-        lapel = front & ~bare & (below < OPEN[1] + 0.01) & (edge > -0.012)
+        lapel = front & ~bare & ~hooded & (below < OPEN[1] + 0.01) & (edge > -0.012)
         shade -= 30 * lapel * (1 - _smooth(-0.012, 0.0, edge))
         shade += 14 * lapel * _band(edge + 0.002, 0.0012)
         chain = bare & (np.abs(below - CHAIN[0] * (0.25 + 0.75 * (1 - (x / OPEN[0]) ** 2))) < CHAIN[1])
@@ -2167,10 +2167,10 @@ def joined(meshes):
 
 def run(output, body_pack, body_textures, number, xatlas, *, body='pmh0', game=None, packs=(), resources=(), wear=None,
         model=None, blender=None, designed=None):
-    """Build the street vendor's outfit for `body`, write and gate it: the work shirt (no hood: user, 2026-12-07), trousers and
-    boots, the protective sleeves and gloves (`arms`); on the belt slot the bib apron (`bib`, a skin) with the utility belt
-    (`utility`), and its variants: dirty, the apron alone and the splash-resistant apron alone; on the neck slot the work
-    cap alone (`cap`, a skin on the head bone). Both slots are shipped as ASCII. The record, also written as
+    """Build a design's outfit for `body`, write and gate it: the shirt, trousers and boots, and where the design has them
+    the protective sleeves and gloves (`arms`); on the belt slot the bib apron (`bib`, a skin) with the belt
+    (`utility`), and the design's variants of it (the street vendor's: dirty, the apron alone and the splash-resistant
+    apron alone); on the neck slot the work cap alone, if any (`cap`, a skin on the head bone). Both slots are shipped as ASCII. The record, also written as
     `<output>/bake.json`, each variant also as a bake of its own (`write_variant`). With `game` the models are compiled; with `blender`
     (an installed Blender's path) the shirt, its sleeves, the trouser legs (`DRAPED`) and the apron's skirt (`bib.fallen`)
     are draped as cloth (`drape`).
