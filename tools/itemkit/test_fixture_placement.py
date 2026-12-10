@@ -55,9 +55,22 @@ class PlacementTests(unittest.TestCase):
                 return {'candidate':{('sr_a',2017):'1',('baseitems',2017):'2'},'other':{('baseitems',2017):'3'},
                         'clean':{('sr_b',2017):'4'}}[path]
         with patch('tools.itemkit.native.archive_helpers',return_value=Archive):
-            require_unshadowed({'path':'candidate'},{'path':'clean'},'clean')
+            self.assertEqual(set(require_unshadowed({'path':'candidate'},{'path':'clean'},'clean')),{('sr_b',2017)})
             with self.assertRaisesRegex(ValueError,'shadows candidate'):
                 require_unshadowed({'path':'candidate'},{'path':'other'},'other')
+
+    def test_a_gun_behind_the_shipped_pair_needs_a_loaded_hak_that_holds_it(self):
+        from tools.itemkit.firearms import plan, longarm_plan
+        from tools.itemkit.fixture import require_hidden_parts
+        shipped=[f'{n}' for c,v in (('wbwsl','011'),('wbwxh','015')) for p in 'bm'+'t'*(c=='wbwsl') for n in (f'{c}_{p}_{v}.mdl',f'i{c}_{p}_{v}.tga')]
+        for allocation,first in ((plan('pistol',None,shipped,'sr_a','sr_a'),'wbwsl_m_011'),(longarm_plan(None,shipped,'sr_a','sr_a'),'wbwxh_b_015')):
+            native={'kind':'firearm-native-package','allocation':allocation}
+            loaded={(n[:-4].upper(),2002 if n.endswith('mdl') else 3) for n in shipped}
+            require_hidden_parts(native,loaded)
+            with self.assertRaisesRegex(ValueError,first): require_hidden_parts(native,set())
+            with self.assertRaisesRegex(ValueError,'i'+first): require_hidden_parts(native,loaded-{('I'+first.upper(),3)})
+        require_hidden_parts({'kind':'firearm-native-package','allocation':plan('pistol',None,[],'sr_a','sr_a')},set())   # its own pair
+        require_hidden_parts({'allocation':{}},set())                                                                     # a melee weapon
 
     def test_both_bodies_embedded_without_mutating_donors(self):
         before = copy.deepcopy(self.actors)

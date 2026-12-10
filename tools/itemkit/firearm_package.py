@@ -41,6 +41,7 @@ def prepare(spec_path, output):
         require(set(spec) <= {'schemaVersion', 'sourceProfile', 'comparisonHaks', 'variants',
                              'subtype', 'identity', 'placeholderCenter', 'carrierAppearance', 'sharedPlaceholders'},
                 'Unknown package specification field')
+        # Guns share their hidden parts anyway; a spec that says so also refuses to write them again.
         require(type(spec.get('sharedPlaceholders', False)) is bool, 'sharedPlaceholders is true or false')
         identity = spec['identity']
         require(set(identity) == {'texturePrefix', 'blueprintPrefix', 'hak', 'module', 'displayName'},
@@ -75,18 +76,24 @@ def prepare(spec_path, output):
         if longarm:
             require(spec['subtype']==('crossbow' if skinned else 'rifle') and len(variants)==1 and 'carrierAppearance' in spec,
                     'One explicit raw-byte longarm assembly required')
-            require(not spec.get('sharedPlaceholders'), 'sharedPlaceholders applies only to the Sling route')
             allocation = longarm_plan(spec['carrierAppearance'],occupied,identity['texturePrefix'],identity['blueprintPrefix'])
             if skinned: allocation['subtype'] = 'crossbow'
+            if variants[0]['colour'] is None:        # the number decides it
+                variants = [{**variants[0], 'colour': allocation['colours'][0]}]
             require(variants[0]['colour']==allocation['colours'][0], 'Variant colour differs from its raw appearance byte')
             override_report = {'resource':'baseitems.2da','intentionalOverride':False,
                                'originalSha256':original['sha256'],'changes':{}}
         else:
             require('carrierAppearance' not in spec, 'Raw appearance applies only to the qualified F8 longarm route')
-            allocation = plan(spec['subtype'], [v['colour'] for v in variants], occupied,
-                              identity['texturePrefix'], identity['blueprintPrefix'],
-                              shared_placeholders=spec.get('sharedPlaceholders', False))
+            # A lone variant with colour null takes the lowest free part number, whatever its Color digit.
+            colours = [v['colour'] for v in variants]
+            require(colours == [None] or None not in colours, 'colour null needs a lone variant; give each of several finishes its Color')
+            allocation = plan(spec['subtype'], None if colours == [None] else colours, occupied,
+                              identity['texturePrefix'], identity['blueprintPrefix'])
+            if colours == [None]: variants = [{**variants[0], 'colour': allocation['colours'][0]}]
             override, override_report = private_override(table, allocation)
+        require(not (spec.get('sharedPlaceholders') and allocation['placeholders']),
+                'Shared placeholders (models and icons) must already be shipped by another design')
         placeholder = placeholder_geometry(spec.get('placeholderCenter', (0, 0, 0)))
         # Validate every variant before producing a partial prepared directory.
         selected = {v['colour']: v for v in variants}

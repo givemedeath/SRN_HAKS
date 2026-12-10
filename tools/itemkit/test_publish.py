@@ -272,7 +272,7 @@ class StockReplacementTests(unittest.TestCase):
 
 def make_firearm_run(root, placeholders=(), shown=99, hidden=19):
     """A Sling package (base 61) whose blueprint shows wbwsl_b_<shown> over hidden m/t parts <hidden>; it carries only
-    the hidden models listed in `placeholders` (none: sharedPlaceholders)."""
+    the hidden models listed in `placeholders` (none: the shared pair)."""
     run = root/'firearm-package-fit-v1'; (run/'native').mkdir(parents=True)
     uti = gff(b'UTI ', [('BaseItem', 4, 61), ('ModelPart1', 0, shown), ('ModelPart2', 0, hidden), ('ModelPart3', 0, hidden)])
     hak = erf(b'HAK ', {(f'wbwsl_b_{shown:03}', 2002): b'shown', **{(n, 2002): b'placeholder' for n in placeholders},
