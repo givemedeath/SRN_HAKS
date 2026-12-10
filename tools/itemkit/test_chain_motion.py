@@ -74,6 +74,24 @@ class ChainMotionTests(unittest.TestCase):
         hit = cm.clip_directions(self.chain, body(), low[2], clip(1.), 'kdbckdmg', clips)[1]
         np.testing.assert_allclose(hit[0], hold[-1], atol=.05)
 
+    def test_the_floor_grips_a_chain_in_ground_clips_only(self):
+        slid = []
+        for grip in (0., cm.GRIP):
+            chain = cm.Chain([.1] * 3, [.1] * 3, (0, 0, 0))
+            hand = np.eye(4)
+            hand[2, 3] = cm.FLOOR
+            chain.p = np.array([(0, .1 * i, cm.FLOOR) for i in range(4)])
+            chain.q = chain.p - (.002, 0, 0)
+            chain.grip = grip
+            for _ in range(40):
+                chain.step(hand, np.zeros((0, 2, 3)), np.array([]))
+            slid.append(chain.p[-1, 0])
+        self.assertGreater(slid[0], 2 * slid[1])
+        clips = {name: clip(1., .5) for name in ('kdbck', 'kdbckps', '1hslashl')}
+        for name, grip in (('kdbckps', cm.GRIP), ('1hslashl', 0.), ('kdbck', 0.)):
+            cm.clip_directions(self.chain, body(), clips[name], clip(1.), name, clips)
+            self.assertEqual(self.chain.grip, grip)
+
     def test_clip_text_names_every_bone(self):
         text = cm.clips_text('w', [(self.chain, ['a', 'b', 'stick'])], body(), {'1hstab': clip(.5, .3)}, clip(1.))
         self.assertEqual(text.count('orientationkey 16'), 3)

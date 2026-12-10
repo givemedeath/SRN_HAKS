@@ -119,8 +119,8 @@ class JointedTests(unittest.TestCase):
         self.assertNotIn('nan', text)
 
     def test_the_packed_whip_carries_every_body_clip(self):
-        models = sorted((REPO/'srn_body').glob('a_*.mdl'))
-        self.assertTrue(models)
+        models = sorted([*(REPO/'srn_body').glob('a_*.mdl'), *(REPO/'srn_body').glob('srn_*.mdl')])
+        self.assertGreater(len(models), 20)     # the shared libraries and each race's
         whip = set(load_model(REPO/'srn_weapon/wwhip_m_031.mdl')['clips'])
         for path in models:
             with self.subTest(model=path.name):
