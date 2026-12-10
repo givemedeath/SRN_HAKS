@@ -21,6 +21,10 @@ koshari-trading-house/bollard-light | ~Stone bollard with a lantern top.
 # hard-case: a stack of three is the stack, not the single case
 water-reclamation/service-crate | =pulse-tech/case-stack
 
+# door: the clean corporate service doors are the clean framed door, not the rusted leaf
+focused-consulting/service-door | =evo-clinic/security-door
+horizon-studio/service-door | =evo-clinic/security-door
+
 # By hand, since a decision has no action for it: the drawing notes of nine props that are now `same` were
 # removed (`envkit onboard audit` reports a same with notes) and the three sets laid out again:
 #   council-hall/access-control-pedestal
