@@ -464,7 +464,7 @@ def require_hidden_parts(native, loaded):
     allocation = native['allocation']; loaded = {(name.lower(), kind) for name, kind in loaded}
     hidden = {m for v in allocation['variants'] for p, m in v['models'].items() if p != allocation['slot']}
     missing = sorted(name for m in hidden for name, kind in ((m, 2002), ('i'+m, 3)) if (name, kind) not in loaded)
-    require(not missing, 'No fixture HAK holds the shared hidden parts (list srn_weapon in the template): '+str(missing))
+    require(not missing, 'No fixture HAK holds the shared hidden parts (list the weapon pack in the template): '+str(missing))
 
 
 def validate_evidence(path, fixture):
