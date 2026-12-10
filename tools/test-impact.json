@@ -2404,6 +2404,19 @@
       "tools/itemkit/geometry.py",
       "tools/itemkit/routes.py"
     ],
+    "tools/itemkit/jointed.py": [],
+    "tools/itemkit/jointed_cut.py": [],
+    "tools/itemkit/jointed_wave8.py": [
+      "tools/headkit/common.py",
+      "tools/itemkit/__init__.py",
+      "tools/itemkit/chain_motion.py",
+      "tools/itemkit/family_contract.py",
+      "tools/itemkit/fixture.py",
+      "tools/itemkit/jointed.py",
+      "tools/itemkit/native.py",
+      "tools/itemkit/review_session.py",
+      "tools/phenomorpher/phenomorpher/engine/anim_library.py"
+    ],
     "tools/itemkit/miss_patch.py": [
       "tools/headkit/common.py",
       "tools/headkit/gltf.py",
@@ -2729,6 +2742,9 @@
       "tools/itemkit/runner.py",
       "tools/itemkit/textures.py",
       "tools/itemkit/transfer.py"
+    ],
+    "tools/itemkit/test_jointed.py": [
+      "tools/itemkit/jointed.py"
     ],
     "tools/itemkit/test_material_palette.py": [
       "tools/itemkit/textures.py"
@@ -7606,6 +7622,7 @@
     "tools/itemkit/test_fixture_placement.py",
     "tools/itemkit/test_greatsword.py",
     "tools/itemkit/test_itemkit.py",
+    "tools/itemkit/test_jointed.py",
     "tools/itemkit/test_material_palette.py",
     "tools/itemkit/test_metal_treatment.py",
     "tools/itemkit/test_miss_patch.py",

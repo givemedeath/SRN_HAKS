@@ -78,6 +78,10 @@ CreateItemOnObject("src3eaecaa_9",pc);
 CreateItemOnObject("sr351213c4_9",pc);
 CreateItemOnObject("srbba70b98_9",pc);
 CreateItemOnObject("sr7eed1f39_9",pc);
+CreateItemOnObject("srebeced92",pc);
+CreateItemOnObject("sr2cfd9956",pc);
+CreateItemOnObject("sr7bbd1c7d",pc);
+CreateItemOnObject("srb82b6da2",pc);
 CreateItemOnObject("sr_cl36_1",pc);SetLocalInt(pc,"SW2_ITEMS",1);}
 Equip("sw1_m0","sre9a211be_3",INVENTORY_SLOT_RIGHTHAND,0);
 Equip("sw1_f0","sre9a211be_3",INVENTORY_SLOT_RIGHTHAND,0);
@@ -185,5 +189,13 @@ Equip("sw12_m4","srbba70b98_9",INVENTORY_SLOT_RIGHTHAND,0);
 Equip("sw12_f4","srbba70b98_9",INVENTORY_SLOT_RIGHTHAND,0);
 Equip("sw13_m0","sr7eed1f39_9",INVENTORY_SLOT_RIGHTHAND,0);
 Equip("sw13_f0","sr7eed1f39_9",INVENTORY_SLOT_RIGHTHAND,0);
-SendMessageToPC(pc,"Fifty-three weapon/finish NPC pairs and inventory controls supplied. Cougar/Colt reviewers stand in the southern row; all pairs are in the selector. Bow arrows use native consumption only. Client/gameplay acceptance remains pending.");if(!GetLocalInt(GetModule(),"SW_REVIEW_STARTED")){SetLocalInt(GetModule(),"SW_REVIEW_STARTED",1);DelayCommand(3.0,ExecuteScript("c",GetModule()));}
+Equip("sw14_m0","srebeced92",INVENTORY_SLOT_RIGHTHAND,0);
+Equip("sw14_f0","srebeced92",INVENTORY_SLOT_RIGHTHAND,0);
+Equip("sw14_m1","sr2cfd9956",INVENTORY_SLOT_RIGHTHAND,0);
+Equip("sw14_f1","sr2cfd9956",INVENTORY_SLOT_RIGHTHAND,0);
+Equip("sw14_m2","sr7bbd1c7d",INVENTORY_SLOT_RIGHTHAND,0);
+Equip("sw14_f2","sr7bbd1c7d",INVENTORY_SLOT_RIGHTHAND,0);
+Equip("sw14_m3","srb82b6da2",INVENTORY_SLOT_RIGHTHAND,0);
+Equip("sw14_f3","srb82b6da2",INVENTORY_SLOT_RIGHTHAND,0);
+SendMessageToPC(pc,"Fifty-seven weapon/finish NPC pairs and inventory controls supplied. Cougar/Colt reviewers stand in the southern row; all pairs are in the selector. Bow arrows use native consumption only. Client/gameplay acceptance remains pending.");if(!GetLocalInt(GetModule(),"SW_REVIEW_STARTED")){SetLocalInt(GetModule(),"SW_REVIEW_STARTED",1);DelayCommand(3.0,ExecuteScript("c",GetModule()));}
 }

@@ -3,13 +3,13 @@
   "status": "passed",
   "kind": "normal-weapon-release-validation",
   "date": "2026-11-03",
-  "updated": "2026-12-08",
-  "weaponDesigns": 52,
-  "blueprints": 54,
-  "weaponResources": 691,
-  "publicationPins": 452,
-  "modelsDecoded": 168,
-  "imagesChecked": 220,
+  "updated": "2026-12-10",
+  "weaponDesigns": 56,
+  "blueprints": 58,
+  "weaponResources": 739,
+  "publicationPins": 500,
+  "modelsDecoded": 180,
+  "imagesChecked": 236,
   "textureDependenciesResolved": true,
   "normalReleasePacks": [
     "srn_weapon",
@@ -18,14 +18,14 @@
   "builtArchives": [
     {
       "archive": "srn_weapon.hak",
-      "resources": 691,
-      "sha256": "dd0bb5f6b117002c4b8fa11a38916ecbe15e4e6ac553bff81963af9e73cc72d6",
+      "resources": 739,
+      "sha256": "e0f82aa777718515efffd022a2b63b32948af9e272393b8f58ead09ffe2b95f2",
       "exactPayload": true
     },
     {
       "archive": "srn_2da.hak",
-      "resources": 37,
-      "sha256": "6f0cc80d2c377da5692ae170bdf634f36051d569cc9db833b9a9399317bad331",
+      "resources": 38,
+      "sha256": "c5d2b6a70abe87851a0f6deb687fd933b6a6f30ef7d4fed51356c3a8774281a5",
       "exactPayload": true
     },
     {
@@ -42,8 +42,8 @@
     },
     {
       "archive": "sw_weapon_w2.mod",
-      "resources": 140,
-      "sha256": "15f0d4d877927ec26e516c606f9ca9fb153d69cd71b72ecda5addb6b830b29e2",
+      "resources": 148,
+      "sha256": "009de40247217a74b3d90d84abaa4abaa586806588bb84e1acfcc1c2449dcde8",
       "exactPayload": true
     }
   ],
@@ -87,7 +87,7 @@
     "1": {
       "MaxRange": [
         "100",
-        "231"
+        "241"
       ]
     },
     "22": {
@@ -424,7 +424,30 @@
         "sw13_f0"
       ],
       "note": "Published with tools.itemkit.publish. The new comparison reviewers were not run in that module's client."
+    },
+    {
+      "date": "2026-12-10",
+      "items": [
+        "sr4-nunchaku-ad74a361ab",
+        "sr4-monofilament-whip-c44bfed9d4",
+        "sr4-kusarigama-8f71120a2d",
+        "sr4-weighted-chain-6f538ad7fb"
+      ],
+      "payloadsByteIdenticalToNativePackages": true,
+      "rebuiltArchivesPayloadExact": true,
+      "baseitemTableChanged": true,
+      "comparisonReviewers": [
+        "sw14_m0",
+        "sw14_f0",
+        "sw14_m1",
+        "sw14_f1",
+        "sw14_m2",
+        "sw14_f2",
+        "sw14_m3",
+        "sw14_f3"
+      ],
+      "note": "Published with tools.itemkit.publish. The new comparison reviewers were not run in that module's client."
     }
   ],
-  "ddsTwinsChecked": 8
+  "ddsTwinsChecked": 24
 }
