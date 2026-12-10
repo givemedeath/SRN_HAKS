@@ -20,7 +20,7 @@
     "ruined-sign": {"kind": "prop", "type": "storefront-sign", "variant": "Branding: broken stone slab sign, Aztechnology Research Annex B-12.", "subject": "broken stone slab sign reading Aztechnology Research Annex", "box": [405, 890, 598, 1030]},
     "pylon-sign": {"kind": "prop", "type": "pylon-sign", "variant": "Branding: weathered Aztechnology Research Annex pylon.", "subject": "weathered pylon sign reading Aztechnology Research Annex B-12", "box": [610, 860, 740, 1035]},
     "exterior-camera": {"kind": "prop", "type": "security-camera", "same": "stuffer-shack/security-camera", "subject": "wall-mounted security camera", "box": [751, 883, 861, 1025]},
-    "rooftop-exhaust": {"kind": "prop", "type": "rooftop-unit", "same": "happenstance/hvac-small", "subject": "rusted rooftop exhaust unit", "box": [867, 887, 1071, 1027]},
+    "rooftop-exhaust": {"kind": "prop", "type": "rooftop-unit", "same": "mitsuhama-lab/rooftop-exhaust", "subject": "rusted rooftop exhaust unit", "box": [867, 887, 1071, 1027]},
     "service-door": {"kind": "prop", "type": "door", "same": "happenstance/service-door", "subject": "rusted service door in a concrete wall section", "box": [1073, 871, 1235, 1036]},
     "debris": {"kind": "prop", "type": "street-clutter", "same": "aurora-warrens/trash-pile", "subject": "pile of debris, looted equipment and rubbish bags", "box": [1237, 896, 1443, 1032]}
   }

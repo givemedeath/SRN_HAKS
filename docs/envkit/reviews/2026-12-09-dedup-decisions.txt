@@ -1,7 +1,7 @@
 # envkit sheet review, 2026-12-09: props to stop making because a made prop (or one kept to make) serves.
 # 197 props become `same`; 57 more that were already `same` follow their target. Applied 2026-12-09 with
 # `envkit onboard revise`; corrected by 2026-12-10-dedup-corrections.txt,
-# -corrections-2.txt and -corrections-3.txt, applied after it in that order.
+# -corrections-2.txt, -corrections-3.txt and -corrections-4.txt, applied after it in that order.
 # Targets were chosen from the sheet drawings by family and from the set subjects per prop; check any pairing
 # with `envkit onboard same`. `^` moves a type's original to a made prop where the old original is dropped.
 # Not here, because a set can only name another set's prop of the same type: props covered only by stock

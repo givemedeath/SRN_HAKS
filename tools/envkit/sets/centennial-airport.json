@@ -29,7 +29,7 @@
     "restricted-sign": {"kind": "prop", "type": "hazard-sign", "variant": "Red-striped Restricted Area sign.", "subject": "red-striped sign reading Restricted Area", "box": [1336, 963, 1522, 1010]},
     "hangar-door": {"kind": "prop", "type": "dock-door", "variant": "Wide grey sectional hangar door with hazard stripes.", "subject": "wide grey sectional hangar door", "box": [338, 878, 434, 974]},
     "service-bay-door": {"kind": "prop", "type": "dock-door", "same": "centennial-airport/hangar-door", "subject": "grey sectional service bay door", "box": [506, 886, 564, 967]},
-    "rooftop-unit": {"kind": "prop", "type": "rooftop-unit", "same": "ares-depot/rooftop-unit", "subject": "rooftop block with a radome and antennas", "box": [570, 880, 654, 970]},
+    "rooftop-unit": {"kind": "prop", "type": "rooftop-unit", "variant": "Rooftop block with a radome, vents and antennas.", "subject": "rooftop block with a radome and antennas", "box": [570, 880, 654, 970]},
     "guard-tower": {"kind": "prop", "type": "guard-tower", "same": "cas-checkpoint/guard-tower", "subject": "concrete guard tower with a glazed cabin", "box": [678, 870, 742, 977]},
     "perimeter-fence": {"kind": "prop", "type": "fence-section", "same": "ares-depot/fence-section", "subject": "chain-link fence panel topped with a razor-wire coil", "box": [750, 906, 847, 974]},
     "segment-gate": {"kind": "prop", "type": "vehicle-gate", "variant": "Sliding gate segment with a striped panel beside mesh.", "subject": "chain-link vehicle gate", "box": [856, 913, 944, 974]},

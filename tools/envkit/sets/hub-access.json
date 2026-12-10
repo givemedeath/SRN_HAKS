@@ -38,7 +38,7 @@
     "antenna": {"kind": "prop", "type": "comms-array", "same": "warpdrive-campus/comms-mast", "subject": "small antenna pole with a dish", "box": [1008, 823, 1067, 911]},
     "reader-panels": {"kind": "prop", "type": "access-terminal", "same": "happenstance/access-panel", "subject": "set of four wall-mounted biometric and card readers", "box": [1088, 838, 1366, 898]},
     "beacon": {"kind": "prop", "type": "beacon", "subject": "red rotating warning beacon", "box": [1393, 840, 1440, 897]},
-    "wall-speaker": {"kind": "prop", "type": "wall-speaker", "same": "happenstance/wall-speaker", "subject": "square wall-mounted speaker grille", "box": [1458, 843, 1517, 894]},
+    "wall-speaker": {"kind": "prop", "type": "wall-speaker", "subject": "square wall-mounted speaker grille", "box": [1458, 843, 1517, 894]},
     "sector-banners": {"kind": "prop", "type": "banner-set", "variant": "Branding: six separate sector banners without a rail.", "subject": "row of six hanging sector banners", "box": [16, 913, 489, 1019]},
     "planter": {"kind": "prop", "type": "planter", "same": "happenstance/planter-indoor", "subject": "long concrete planter with ferns", "box": [518, 923, 662, 1014]},
     "grass-planter": {"kind": "prop", "type": "planter", "same": "happenstance/planter-indoor", "subject": "square concrete planter with grasses", "box": [680, 923, 787, 1017]},
