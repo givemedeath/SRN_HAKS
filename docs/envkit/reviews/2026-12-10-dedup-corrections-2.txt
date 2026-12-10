@@ -1,0 +1,63 @@
+# envkit sheet review, second corrections of 2026-12-10, from a pair-by-pair look at every changed prop beside
+# the prop it reuses. Applied with `envkit onboard revise` after 2026-12-10-dedup-corrections.txt.
+
+# the Renraku array and server bank are reused by other companies, so they are drawn without the mark
+renraku-node/comms-array | !
+renraku-node/server-racks | !
+
+# door: the made service door is a rusted bare leaf; clean framed doors keep one of their own
+evo-clinic/security-door | ~!Grey steel door in a frame with a hazard sill and a keypad.
+eagle-security/side-door | =evo-clinic/security-door
+hargreaves-clinic/security-door | =evo-clinic/security-door
+penrose-library/staff-door | ~Plain grey steel door with a slit window and a reader.
+apex-plasmids/keypad-door | =evo-clinic/security-door
+penrose-library/service-door | =evo-clinic/security-door
+
+# fence-section: the Night Bazaar fence carries a tarp and a tag
+hub-access/razor-fence | =ares-depot/fence-section
+centennial-airport/perimeter-fence | =ares-depot/fence-section
+mesametric-facility/security-fence | =ares-depot/fence-section
+
+# security-camera: a post camera and a dome camera are not the wall-bracket camera
+denver-nexus/camera-post | ~Camera on a short pedestal mount with a junction box.
+centennial-airport/camera-pole | =denver-nexus/camera-post
+eagle-security/camera-mast | =denver-nexus/camera-post
+koshari-trading-house/security-camera | =denver-nexus/camera-post
+union-station/security-camera | =denver-nexus/camera-post
+draco-foundation/dome-camera | ~Ceiling dome camera.
+hub-access/dome-camera | =draco-foundation/dome-camera
+
+# console-desk: a plain desk of screens is not the surveillance wall
+warpdrive-campus/operations-console | ~Flat desk with three monitors and a chair.
+draco-foundation/research-console | =warpdrive-campus/operations-console
+hub-access/operations-console | =warpdrive-campus/operations-console
+penrose-library/librarian-desk | =warpdrive-campus/operations-console
+
+# bench: one upholstered row and one slatted bench are kept; the Council beam seats are the steel row
+street-doc/waiting-seats | ~Row of three worn upholstered seats on a steel frame.
+coffin-hotel/bench | =street-doc/waiting-seats
+penrose-library/bench | ~Wooden slat bench on stone ends.
+sports-medical/waiting-seats | =street-doc/waiting-seats
+hub-access/bench | =penrose-library/bench
+council-hall/public-bench | =pulse-tech/bench
+council-hall/visitor-seating-cluster | =pulse-tech/bench
+union-station/station-seating | =pulse-tech/bench
+
+# shelf-unit: pallet racking of bins and boxes is one prop, not the engine-block rack
+mesametric-facility/parts-rack | ~Steel pallet rack of parts bins and boxes.
+wuxing-terminal/warehouse-shelving | =mesametric-facility/parts-rack
+
+# single props that differ in shape or purpose from what they were pointed at
+street-doc/doc-stool | ^
+happenstance/bar-stool-round | ~Round wooden bar stool with a red padded seat.
+wuxing-terminal/drone-pad | ~!Low octagonal landing pad with green lights.
+apex-plasmids/biohazard-locker | ~Yellow single-door biohazard gear locker.
+council-hall/secure-filing-cabinet | ~Two-door locked steel filing safe.
+aztechnology-compound/warning-barrier | ~Barrier carrying a Restricted Area sign.
+penrose-library/trash-bin | ~Plain brushed-steel cylinder bin.
+draco-foundation/vault-cabinet | =council-hall/secure-filing-cabinet
+hub-access/antenna | =warpdrive-campus/comms-mast
+
+# bollard: the striped ones are the yellow and black pair
+pcc-customs/bollards | =shiawase-substation/bollards
+cas-checkpoint/vehicle-bollard | =shiawase-substation/bollards

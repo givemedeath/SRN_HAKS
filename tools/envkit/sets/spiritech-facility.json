@@ -21,7 +21,7 @@
     "wall-sign": {"kind": "prop", "type": "storefront-sign", "variant": "Branding: dark Spiritech panel sign.", "subject": "wall-mounted sign reading Spiritech Arcane Research", "box": [600, 895, 750, 985]},
     "pylon-sign": {"kind": "prop", "type": "pylon-sign", "variant": "Branding: Spiritech directory pylon.", "subject": "freestanding directory pylon sign reading Spiritech", "box": [752, 858, 845, 1029]},
     "rooftop-unit": {"kind": "prop", "type": "rooftop-unit", "variant": "Exhaust unit with an armillary sensor.", "unbranded": true, "subject": "rooftop exhaust unit with an armillary sensor", "box": [851, 854, 1145, 1028]},
-    "service-crate": {"kind": "prop", "type": "hard-case", "variant": "Branding: grey case with gold trim and the Spiritech mark.", "subject": "grey hard service case with gold trim", "box": [1157, 906, 1322, 1022]},
+    "service-crate": {"kind": "prop", "type": "hard-case", "same": "happenstance/gear-case", "subject": "grey hard service case with gold trim", "box": [1157, 906, 1322, 1022]},
     "access-kiosk": {"kind": "prop", "type": "access-terminal", "same": "ares-depot/checkpoint-terminal", "subject": "freestanding access kiosk with a screen", "box": [1335, 873, 1432, 1027]}
   }
 }

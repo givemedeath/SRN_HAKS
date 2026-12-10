@@ -1,0 +1,38 @@
+# envkit sheet review, sixth corrections of 2026-12-10, from another look at every final pairing by the fifth
+# corrections' rule (shape, contents and condition all match).
+# Applied with `envkit onboard revise` after 2026-12-10-dedup-corrections-5.txt.
+
+# power-cabinet: tall backup cabinets with charge lights are the battery cabinet kept to make, not the low street cabinet
+renraku-node/power-cabinet | =neonet-hub/battery-cabinet
+shiawase-substation/battery-cabinet | =neonet-hub/battery-cabinet
+
+# the abandoned Aztechnology compound's broken and rusted props are not the clean, working ones
+aztechnology-compound/surveillance-console | ~Cracked, dead screens on a worn console desk.
+aztechnology-compound/specimen-cabinet | ~Cracked glass cabinet of specimen jars.
+aztechnology-compound/biohazard-crate | ~Rusted red case with a biohazard mark.
+aztechnology-compound/rooftop-exhaust | ~Rusted exhaust unit with a round stack.
+
+# rooftop-unit: a twin-fan module is not the single-fan wall unit or the louvred box
+neonet-hub/cooling-unit | ~!Twin-fan cooling module with pipes inside a railing.
+denver-nexus/condenser | =neonet-hub/cooling-unit
+
+# user: reuse points away from the Council Hall kit, which is on hold. The lit bollard and the walk-through
+# arch were still Council props; the Hub Access ones are kept in their place and everything follows them.
+hub-access/lit-bollard | ~Single steel bollard with an amber light band.
+hub-access/bollards | =hub-access/lit-bollard
+happenstance/bollard | =hub-access/lit-bollard
+warpdrive-campus/bollard | =hub-access/lit-bollard
+lone-star-precinct/bollards | =hub-access/lit-bollard
+council-hall/security-bollard | =hub-access/lit-bollard
+hub-access/scanner-arch | ~Walk-through security arch with a status light bar.
+draco-foundation/scanner-arch | =hub-access/scanner-arch
+olympics-complex/screening-gate | =hub-access/scanner-arch
+union-station/security-scanner | =hub-access/scanner-arch
+warpdrive-campus/scanner-arch | =hub-access/scanner-arch
+council-hall/metal-detector-arch | =hub-access/scanner-arch
+
+# By hand, since a decision has no action for it:
+#   council-hall/security-bollard and council-hall/metal-detector-arch are now `same`, so their drawing notes
+#   ("Ignore the caption.") were removed;
+#   hub-access/trash-bin is drawn unbranded, so "with an emblem" was taken out of its subject, which goes
+#   into the drawing prompt word for word.

@@ -15,7 +15,7 @@
     "ticket-kiosk": {"kind": "prop", "type": "pay-kiosk", "same": "parking-garage/ticket-machine", "subject": "transit ticket machine", "box": [799, 630, 922, 806], "notes": "Keep the Tickets header."},
     "platform-canopy": {"kind": "prop", "type": "platform-canopy", "subject": "arched glazed platform canopy module on two posts", "box": [930, 616, 1211, 806]},
     "elevator-access": {"kind": "prop", "type": "stair-module", "variant": "Glazed elevator tower with a stair flight.", "unbranded": true, "subject": "glazed elevator tower with a stair flight", "box": [1208, 616, 1437, 806]},
-    "vending-machine": {"kind": "prop", "type": "vending-machine", "variant": "Branding: red RTG drinks machine.", "subject": "red drinks vending machine", "box": [18, 857, 161, 1032]},
+    "vending-machine": {"kind": "prop", "type": "vending-machine", "same": "stuffer-shack/vending-machine", "subject": "red drinks vending machine", "box": [18, 857, 161, 1032]},
     "security-booth": {"kind": "prop", "type": "guard-booth", "variant": "Branding: hexagonal booth with two roof cameras and the RTG mark.", "subject": "hexagonal security booth with two roof cameras", "box": [195, 849, 404, 1032]},
     "pylon-sign": {"kind": "prop", "type": "pylon-sign", "variant": "Branding: RTG Light-Rail wayfinding pylon.", "subject": "freestanding wayfinding pylon sign reading RTG Light-Rail", "box": [432, 848, 557, 1032]},
     "track-barrier": {"kind": "prop", "type": "crowd-barrier", "variant": "Glazed platform-edge safety rail with a lit top and hazard stripes.", "subject": "glazed platform-edge safety rail", "box": [573, 902, 853, 1030]},
