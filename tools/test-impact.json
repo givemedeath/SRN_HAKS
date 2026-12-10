@@ -6092,6 +6092,8 @@
       "tools/tailorkit/cap.py"
     ],
     "tools/tailorkit/test_design.py": [
+      "tools/armorkit/__init__.py",
+      "tools/armorkit/export.py",
       "tools/tailorkit/__init__.py",
       "tools/tailorkit/design.py",
       "tools/tailorkit/tailor.py"

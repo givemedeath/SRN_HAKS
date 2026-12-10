@@ -911,7 +911,7 @@ def paint(token, points, roles, normals, marks, wear=0.5, hem=None, opened=None)
         waist = (points - marks['waist']) @ np.array([0.0, 0.0, -1.0])  # past the waist plane, into the trousers
         # the button strip: two layers of cloth, raised, its edges folded and stitched
         open_neck = cut['neck'] == 'open'
-        bare = front & open_neck & (below < OPEN[1]) & (np.abs(x) < OPEN[0] * np.clip(1 - below / OPEN[1], 0, 1) ** 0.8)
+        bare = front & open_neck & ~hooded & (below < OPEN[1]) & (np.abs(x) < OPEN[0] * np.clip(1 - below / OPEN[1], 0, 1) ** 0.8)
         strip = front & (below > (OPEN[1] - 0.005 if open_neck else -0.02)) & bool(cut['placket'])
         trim |= strip & (np.abs(x) < PLACKET + 0.0006)
         height += 0.0011 * _smooth(PLACKET + 0.0012, PLACKET - 0.0008, np.abs(x)) * strip
@@ -2176,7 +2176,8 @@ def run(output, body_pack, body_textures, number, xatlas, *, body='pmh0', game=N
     are draped as cloth (`drape`).
 
     `designed` is the outfit's design (`design.load`; the street vendor's by default): its garments and their settings,
-    its number, model and wear where `number`, `model` and `wear` are None."""
+    its number, model and wear where `number`, `model` and `wear` are None. Its `robe`s are not built here but by the
+    `jacket` command (`jacket.write`)."""
     import functools
     designed = design.load('street-vendor') if designed is None else designed
     garments = designed['garments']
@@ -2293,7 +2294,8 @@ SOURCES = ('tools/tailorkit', 'tools/armorkit')  # the code an outfit is built b
 def unbuilt_settings(designed):
     """What a design asks of `run` that it does not build yet: a list of reasons, empty when it builds it all. The
     design format names features before their builders exist (`design.DEFAULTS`), so a design can be read off a sheet
-    and approved first; this keeps a build from passing over one without a word."""
+    and approved first; this keeps a build from passing over one without a word. A jacket is no reason: the `jacket`
+    command builds a design's `robe`s apart from `run`."""
     garments, out = designed['garments'], []
     shirt_cut = garments['shirt']
     if shirt_cut['sleeve']['to'] > 0.95:
@@ -2309,10 +2311,15 @@ def unbuilt_settings(designed):
     belt = garments['belt']
     if belt is not None and 'bottles' in belt['pieces'] and 'holder' not in belt['pieces']:
         out.append('bottles without their holder')
+    if belt is not None and {'reader', 'opener'} <= set(belt['pieces']):
+        out.append('a bottle opener beside the reader: it would hang inside the reader\'s pouch')
     apron = garments['apron']
     if apron is not None and apron['material'] == 'leather':  # `bib.LEATHER_CHANNELS` leaves no channel for these
         if belt is not None and 'bottles' in belt['pieces']:
             out.append('sauce bottles over a leather apron: both would take one colour')
+        if belt is not None and {'holder', 'towel'} <= set(belt['pieces']):
+            out.append('a holder and a towel over a leather apron: the towel would hang through the holder')
+        out += [f'the variant {one["name"]!r}, a coated leather apron' for one in designed['variants'] if one['coated']]
         if apron['badge']:
             out.append('a badge on a leather apron: it would take the belt\'s colour')
     if apron is not None and not apron['bow']:  # the bow's knot is the belt part's one rigid piece without the belt

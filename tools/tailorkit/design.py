@@ -12,6 +12,7 @@ sheet by Claude and approved by the user before it is built. `docs/tailorkit/des
 Each garment names its `kind` from the kinds TailorKit can build (`KINDS`) and its cut and trim; its colours are the
 look file's (armorkit's `blueprint`), each piece on the channel its kind paints it in. What a garment leaves out
 takes the kind's defaults (`DEFAULTS`), which are the street vendor's as it was built before designs (2026-12-09).
+A `robe` is a jacket, which the kit's `jacket` command builds on its own (`jacket.write`), not `tailor.run`.
 `load` reads and checks one and gives it back whole, every default filled in, so the builders read one shape."""
 
 import copy
@@ -72,6 +73,11 @@ CHOICES = {
     ('apron', 'material'): ('canvas', 'leather'), ('apron', 'straps'): ('neck', 'crossback'), ('apron', 'pockets'): ('chest', 'hip'),
     ('belt', 'pieces'): ('reader', 'holder', 'bottles', 'towel', 'opener'),
 }
+# The least and the most a number may be: a share of a limb, metres, or how soiled.
+RANGES = {
+    ('shirt', 'sleeve.to'): (0.2, 1.0), ('shirt', 'stripe.below_neck'): (0.0, 1.0), ('shirt', 'stripe.width'): (0.001, 0.3),
+    ('shirt', 'stripe.sleeve_from'): (0.0, 0.5), ('forearms', 'from'): (0.05, 0.9), ('apron', 'dirt'): (0.0, 1.0),
+}
 GARMENTS = tuple(DEFAULTS)
 OPTIONAL = ('apron', 'belt', 'neck')  # may be null: the outfit has none
 KINDS = {garment: tuple(kinds) for garment, kinds in DEFAULTS.items()}
@@ -121,6 +127,13 @@ def _garment(name, given, where):
             values = value if isinstance(value, list) else [value]
             require(all(one in allowed for one in values) and len(set(values)) == len(values),
                     f'{where}.{path}: {value!r} is not of {", ".join(map(str, allowed))}')
+    for (garment, path), (least, most) in RANGES.items():
+        if garment != name:
+            continue
+        value = settings
+        for key in path.split('.'):
+            value = value.get(key) if isinstance(value, dict) else None
+        require(value is None or least <= value <= most, f'{where}.{path}: {value!r} is not {least:g}-{most:g}')
     return {'kind': kind, **settings}
 
 
@@ -137,7 +150,7 @@ def validate(document):
     sheet = document.get('sheet')
     require(isinstance(sheet, dict) and isinstance(sheet.get('name'), str) and sheet['name'], f'{model}: it names the sheet it was read from')
     wear = document.get('wear', 0.5)
-    require(isinstance(wear, (int, float)) and 0.0 <= wear <= 1.0, f'{model}: wear is 0-1')
+    require(isinstance(wear, (int, float)) and not isinstance(wear, bool) and 0.0 <= wear <= 1.0, f'{model}: wear is 0-1')
     given = document.get('garments')
     require(isinstance(given, dict), f'{model}: its garments are an object')
     unknown = sorted(set(given) - set(GARMENTS))
@@ -150,6 +163,7 @@ def validate(document):
             garments['robe'] = []
             for k, robe in enumerate(robes):
                 require(isinstance(robe, dict) and type(robe.get('number')) is int, f'{model}.robe[{k}]: a robe has its number')
+                require(1000 <= robe['number'] <= 9999, f'{model}.robe[{k}]: its number is a part number 1000-9999')
                 garments['robe'].append({'number': robe['number'], **_garment('robe', {key: value for key, value in robe.items() if key != 'number'}, f'{model}.robe[{k}]')})
             continue
         require(name in given, f'{model}: it says what is worn as its {name}' + (' (null for none)' if name in OPTIONAL else ''))
@@ -159,6 +173,7 @@ def validate(document):
             continue
         garments[name] = _garment(name, given[name], f'{model}.{name}')
     variants = []
+    require(isinstance(document.get('variants', []), list), f'{model}: its variants are a list, empty for none')
     for k, variant in enumerate(document.get('variants', [])):
         require(isinstance(variant, dict) and isinstance(variant.get('name'), str) and type(variant.get('number')) is int,
                 f'{model}.variants[{k}]: a variant has its name and number')
@@ -168,6 +183,7 @@ def validate(document):
         settings = {'dirt': garments['apron']['dirt'], 'coated': False, 'belt': True}
         for key in set(variant) & set(settings):
             _typed(variant[key], settings[key], f'{model}.variants[{k}].{key}')
+        require(0.0 <= variant.get('dirt', 0.0) <= 1.0, f'{model}.variants[{k}].dirt: {variant.get("dirt")!r} is not 0-1')
         require(1000 <= variant['number'] <= 9999, f'{model}.variants[{k}]: its number is a part number 1000-9999')
         variants.append({**settings, **variant})
     names = [variant['name'] for variant in variants]

@@ -5,6 +5,9 @@ import tempfile
 import unittest
 from pathlib import Path
 
+import numpy as np
+
+from tools.armorkit import export
 from tools.tailorkit import design, tailor
 
 
@@ -51,6 +54,14 @@ class DesignTest(unittest.TestCase):
                        lambda d: d['variants'].append({'name': 'apron', 'number': 4024}),
                        lambda d: d['variants'].append({'name': 'low', 'number': 12}),
                        lambda d: d['variants'][0].update(belt='no'),
+                       lambda d: d['garments']['shirt']['sleeve'].update(to=0),
+                       lambda d: d['garments']['shirt']['stripe'].update(width=-0.1),
+                       lambda d: d['garments']['forearms'].update({'from': 1.5}),
+                       lambda d: d['garments']['apron'].update(dirt=5),
+                       lambda d: d['variants'][0].update(dirt=5),
+                       lambda d: d['garments']['robe'][0].update(number=3),
+                       lambda d: d.update(wear=True),
+                       lambda d: d.update(variants=None),
                        lambda d: d.update(number=12)):
             document = vendor()
             change(document)
@@ -66,11 +77,19 @@ class DesignTest(unittest.TestCase):
         self.assertEqual(tailor.unbuilt_settings(design.load('bartender')), [])
         document = json.loads((design.DESIGNS / 'bartender.json').read_text(encoding='utf-8'))
         document['garments']['apron']['badge'] = True
-        document['garments']['belt'] = {'kind': 'utility belt'}
-        document['variants'] = [{'name': 'apron', 'number': 4011, 'belt': False}]
+        document['garments']['belt'] = {'kind': 'utility belt', 'pieces': ['reader', 'holder', 'bottles', 'towel', 'opener']}
+        document['variants'] = [{'name': 'apron', 'number': 4011, 'belt': False}, {'name': 'splash', 'number': 4012, 'coated': True}]
         unbuilt = tailor.unbuilt_settings(design.validate(document))
-        for said in ('sauce bottles', 'badge', 'without its bow'):
+        for said in ('sauce bottles', 'badge', 'without its bow', 'bottle opener', 'through the holder', 'coated leather'):
             self.assertTrue(any(said in reason for reason in unbuilt), (said, unbuilt))
+
+    def test_an_open_neck_bares_the_chest_but_not_a_hood_over_it(self):
+        cut = {**design.DEFAULTS['shirt']['work shirt'], 'neck': 'open'}
+        marks = {'x': 0.0, 'y': 0.0, 'neck': np.array([0, 0, 1.5]), 'waist': np.array([0, 0, 1.0]), 'tall': 0.5, 'centre': np.array([0, 0, 1.25]),
+                 'arms': [np.array([-0.2, 0, 1.4]), np.array([0.2, 0, 1.4])], 'shirt': cut}
+        points, normals = np.tile([0.0, 0.1, 1.42], (2, 1)), np.tile([0.0, 1.0, 0.0], (2, 1))
+        _, layer, _ = tailor.paint('chest', points, np.array([tailor.ROLES.index(r) for r in ('shell', 'hood')]), normals, marks)
+        self.assertEqual(layer.tolist(), [export.LAYERS['skin'], export.LAYERS['leather2']])
 
     def test_an_outfit_is_not_built_at_one_of_its_variants_numbers(self):
         with self.assertRaisesRegex(ValueError, '4021'):
