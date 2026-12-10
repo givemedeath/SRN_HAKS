@@ -13,10 +13,10 @@
     "containment-pod": {"kind": "prop", "type": "containment-chamber", "variant": "Green-lit life-support pod holding a figure.", "subject": "green-lit life-support containment pod", "box": [268, 887, 363, 1023]},
     "specimen-cabinet": {"kind": "prop", "type": "storage-cabinet", "same": "spiritech-facility/reagent-cabinet", "subject": "glass-door cabinet of specimen jars", "box": [368, 900, 465, 1018]},
     "med-scanner": {"kind": "prop", "type": "med-scanner", "subject": "ring medical scanner with a patient bed and a monitor", "box": [470, 909, 605, 1020]},
-    "keypad-door": {"kind": "prop", "type": "door", "same": "happenstance/service-door", "subject": "grey laboratory door with a keypad", "box": [613, 889, 710, 1016]},
+    "keypad-door": {"kind": "prop", "type": "door", "same": "evo-clinic/security-door", "subject": "grey laboratory door with a keypad", "box": [613, 889, 710, 1016]},
     "instrument-cart": {"kind": "prop", "type": "medical-cart", "same": "chop-shop-clinic/instrument-cart", "subject": "rolling laboratory instrument cart", "box": [724, 904, 825, 1015]},
     "security-camera": {"kind": "prop", "type": "security-camera", "same": "stuffer-shack/security-camera", "subject": "wall-mounted security camera", "box": [837, 912, 907, 991]},
-    "biohazard-locker": {"kind": "prop", "type": "locker", "same": "ares-depot/equipment-lockers", "subject": "yellow biohazard gear locker", "box": [920, 902, 990, 1018]},
+    "biohazard-locker": {"kind": "prop", "type": "locker", "variant": "Yellow single-door biohazard gear locker.", "subject": "yellow biohazard gear locker", "box": [920, 902, 990, 1018]},
     "reception-desk": {"kind": "prop", "type": "reception-desk", "variant": "Branding: grey desk with violet light and the Apex Plasmids mark.", "subject": "grey reception desk with violet lighting", "box": [1000, 911, 1186, 1017]},
     "cleanroom-airlock": {"kind": "prop", "type": "door", "variant": "Glazed walk-through cleanroom airlock booth.", "subject": "glazed walk-through cleanroom airlock booth", "box": [1190, 885, 1323, 1017]},
     "data-terminal": {"kind": "prop", "type": "access-terminal", "same": "ares-depot/checkpoint-terminal", "subject": "standing data terminal with a screen", "box": [1334, 897, 1427, 1020]}

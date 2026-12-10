@@ -24,7 +24,7 @@
     "medical-crate": {"kind": "prop", "type": "hard-case", "same": "happenstance/gear-case", "subject": "hard plastic equipment case with latches", "box": [972, 839, 1063, 904]},
     "cryo-cooler": {"kind": "prop", "type": "cooler", "subject": "insulated organ transport cooler", "box": [1084, 835, 1181, 907]},
     "reception-desk": {"kind": "prop", "type": "reception-desk", "subject": "L-shaped reception desk with terminals and paperwork", "box": [19, 930, 221, 1003]},
-    "waiting-seats": {"kind": "prop", "type": "bench", "same": "pulse-tech/bench", "subject": "row of three worn upholstered waiting seats", "box": [239, 934, 346, 1004]},
+    "waiting-seats": {"kind": "prop", "type": "bench", "variant": "Row of three worn upholstered seats on a steel frame.", "subject": "row of three worn upholstered waiting seats", "box": [239, 934, 346, 1004]},
     "coffee-table": {"kind": "prop", "type": "coffee-table", "subject": "low coffee table with magazines", "box": [364, 957, 445, 1004]},
     "wall-monitor": {"kind": "prop", "type": "wall-monitor", "subject": "wall-mounted patient vitals monitor", "box": [462, 940, 546, 991]},
     "floor-scale": {"kind": "prop", "type": "floor-scale", "subject": "upright medical floor scale", "box": [578, 934, 622, 1002]},
@@ -33,6 +33,6 @@
     "utility-sink": {"kind": "prop", "type": "utility-sink", "subject": "steel utility sink on legs", "box": [812, 936, 868, 998]},
     "workbench": {"kind": "prop", "type": "workbench", "same": "ghost-riders/repair-bench", "subject": "steel repair workbench with drawers and tools", "box": [905, 930, 1020, 992]},
     "tool-cabinet": {"kind": "prop", "type": "tool-chest", "same": "shiawase-barrens/tool-cart", "subject": "red rolling tool chest", "box": [1037, 938, 1112, 1002]},
-    "doc-stool": {"kind": "prop", "type": "stool", "same": "happenstance/bar-stool-round", "subject": "wheeled round stool", "box": [1141, 940, 1190, 1000]}
+    "doc-stool": {"kind": "prop", "type": "stool", "subject": "wheeled round stool", "box": [1141, 940, 1190, 1000]}
   }
 }

@@ -11,7 +11,7 @@
     "inspection-booth": {"kind": "prop", "type": "guard-booth", "variant": "Square lane booth with a beacon between yellow guard posts, unmarked.", "subject": "square lane inspection booth with a beacon", "box": [55, 708, 207, 836]},
     "security-kiosk": {"kind": "prop", "type": "guard-booth", "variant": "Low wide pedestrian kiosk with roof units, unmarked.", "subject": "low wide pedestrian security kiosk", "box": [253, 724, 388, 835]},
     "barrier-arm": {"kind": "prop", "type": "gate-arm", "variant": "Unmarked boom gate on a short post.", "subject": "boom gate arm on a short post", "box": [429, 762, 604, 833]},
-    "vehicle-bollard": {"kind": "prop", "type": "bollard", "same": "council-hall/security-bollard", "subject": "wide retractable steel vehicle bollard", "box": [648, 734, 741, 836]},
+    "vehicle-bollard": {"kind": "prop", "type": "bollard", "same": "shiawase-substation/bollards", "subject": "wide retractable steel vehicle bollard", "box": [648, 734, 741, 836]},
     "turnstiles": {"kind": "prop", "type": "turnstile", "variant": "Full-height barred turnstile bank under a canopy.", "subject": "bank of full-height barred turnstiles under a canopy", "box": [775, 722, 969, 836]},
     "xray-scanner": {"kind": "prop", "type": "scanner-arch", "variant": "Truck-height X-ray arch with a control cabinet, no conveyor.", "subject": "truck-height cargo X-ray scanner arch with a control cabinet", "box": [1008, 705, 1229, 836]},
     "garage-bay": {"kind": "prop", "type": "garage-bay", "subject": "small concrete inspection garage with a roller door", "box": [1263, 706, 1523, 836]},

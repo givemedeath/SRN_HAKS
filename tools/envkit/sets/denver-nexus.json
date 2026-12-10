@@ -15,6 +15,6 @@
     "generator": {"kind": "prop", "type": "generator", "same": "aurora-warrens/utility-generator", "subject": "yellow skid-mounted generator with pipes", "box": [740, 866, 864, 992]},
     "pressure-tank": {"kind": "prop", "type": "pressure-tank", "subject": "riveted steel pressure tank with pipes and gauges", "box": [868, 843, 974, 994]},
     "condenser": {"kind": "prop", "type": "rooftop-unit", "same": "happenstance/ac-unit", "subject": "twin-fan condenser unit", "box": [982, 876, 1110, 982]},
-    "camera-post": {"kind": "prop", "type": "security-camera", "same": "stuffer-shack/security-camera", "subject": "security camera on a short pedestal mount", "box": [1116, 850, 1210, 998]}
+    "camera-post": {"kind": "prop", "type": "security-camera", "variant": "Camera on a short pedestal mount with a junction box.", "subject": "security camera on a short pedestal mount", "box": [1116, 850, 1210, 998]}
   }
 }

@@ -22,6 +22,6 @@
     "crate-stack": {"kind": "prop", "type": "hard-case", "same": "pulse-tech/case-stack", "subject": "stack of four hard cases", "box": [652, 902, 870, 1034]},
     "checkpoint-terminal": {"kind": "prop", "type": "access-terminal", "variant": "Wide lane control console with a vehicle screen in adobe tones.", "unbranded": true, "subject": "lane control console with a screen", "box": [887, 885, 1009, 1034]},
     "fence-section": {"kind": "prop", "type": "fence-section", "variant": "Razor-wire panel on adobe footings with turquoise steps.", "subject": "chain-link fence section with razor wire on adobe footings", "box": [1035, 881, 1241, 1034]},
-    "bollards": {"kind": "prop", "type": "bollard", "same": "council-hall/security-bollard", "subject": "set of three bollards with light bands", "box": [1259, 926, 1447, 1034]}
+    "bollards": {"kind": "prop", "type": "bollard", "same": "shiawase-substation/bollards", "subject": "set of three bollards with light bands", "box": [1259, 926, 1447, 1034]}
   }
 }

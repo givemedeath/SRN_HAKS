@@ -13,7 +13,7 @@
     "airlock-door": {"kind": "prop", "type": "door", "variant": "Sealed double laboratory door with biohazard marks in a red frame.", "subject": "sealed double laboratory door with a biohazard mark", "box": [468, 616, 664, 805]},
     "specimen-cabinet": {"kind": "prop", "type": "storage-cabinet", "same": "spiritech-facility/reagent-cabinet", "subject": "cracked glass cabinet of specimen jars", "box": [673, 612, 849, 805]},
     "biohazard-crate": {"kind": "prop", "type": "hard-case", "same": "happenstance/gear-case", "subject": "rusted red hard case with a biohazard mark", "box": [855, 653, 1038, 804]},
-    "warning-barrier": {"kind": "prop", "type": "concrete-barrier", "same": "ares-depot/concrete-barrier", "subject": "concrete barrier carrying a restricted area sign", "box": [1040, 650, 1232, 808]},
+    "warning-barrier": {"kind": "prop", "type": "concrete-barrier", "variant": "Barrier carrying a Restricted Area sign.", "subject": "concrete barrier carrying a restricted area sign", "box": [1040, 650, 1232, 808]},
     "fence-section": {"kind": "prop", "type": "fence-section", "same": "ares-depot/fence-section", "subject": "weathered chain-link fence section with barbed wire", "box": [1235, 606, 1438, 808]},
     "checkpoint-kiosk": {"kind": "prop", "type": "guard-booth", "variant": "Branding: abandoned booth with broken glass, Aztechnology mark.", "subject": "abandoned security booth with broken glass", "box": [5, 862, 184, 1034]},
     "generator-unit": {"kind": "prop", "type": "generator", "same": "aurora-warrens/utility-generator", "subject": "large rusted emergency generator unit", "box": [190, 870, 392, 1025]},
