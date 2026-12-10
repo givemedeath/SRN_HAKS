@@ -6,7 +6,8 @@
     python -m tools.itemkit.jointed_wave8 package WORK NWN_ROOT KEY...  run folders tools.itemkit.publish reads
 
 WORK holds <key>-donor.npz/.png (coloured shell: v, f, per-corner uv) and <key>-shell.npz (approved clay shell).
-ANIM is a folder of decompiled Human animation models (pmh0, a_ba...), WHIP the stock Whip as ASCII. Model compiling
+ANIM is a folder of the Human animation models (pmh0, a_ba...): pmh0 must be the binary one, as the ASCII reader drops
+a skeleton's bind pose. WHIP the stock Whip as ASCII. Model compiling
 (neverblender_mdl.compile_folder into WORK/nvb; the CLI compiler rejects the whip's skin) comes between model and
 package, and so do the icons (WORK/resources/i<model>.tga). Keys: nun, whp, kus, chn. Grants no approval.
 """
@@ -164,6 +165,7 @@ def jointed(k,anim,whip):
     from tools.itemkit import chain_motion as cm
     d=pickle.load(open(B/f'{k}.pkl','rb'));ch=d['chain'];parts=d['parts'];name=f'{IDS[k][1]}_m_{IDS[k][2]:03d}';t=tex(k)
     root=load_model(anim/'pmh0.mdl');clips={}
+    if root['format']!='binary': raise SystemExit('pmh0.mdl must be binary: the ASCII reader drops its bind pose')
     for n in ('a_ba','a_ba_non_combat','a_ba_med_weap','a_ba_casts'):
         for a,b in load_model(anim/(n+'.mdl'))['clips'].items(): clips.setdefault(a,b)
     wanted=re.findall(r'(?m)^newanim (\S+)',whip)+['walk','run','pause1','pause2','turnl','turnr','hturnl','hturnr','crun']
