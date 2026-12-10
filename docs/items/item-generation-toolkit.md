@@ -149,7 +149,7 @@ F8 longarms and crossbows (`longarm_plan`) work the same way: the gun is the top
 part at one free number, and its bottom and middle point at the invisible pair
 015 (`wbwxh_b/m_015`, shipped with the AK-98).
 Set `carrierAppearance` and the variant's `colour` both to `null` for the lowest
-free number, or give the number and its last digit.
+free number, or give the number; the colour may stay `null` or be its last digit.
 
 A firearm processing profile may enable fitting only after binding its own
 reviewed Sling stack, `whole` model and `icon` donors, native frame and grip.

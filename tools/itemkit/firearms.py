@@ -223,10 +223,13 @@ def validate_assembly(allocation, variant, counts):
                 'Malformed F8 longarm allocation')
     else:
         require(allocation['baseItem']==61 and allocation['itemClass']=='wbwsl', 'Unsupported firearm carrier')
+    shared = LONGARM_PLACEHOLDER if longarm else SHARED_PLACEHOLDER
+    require(allocation.get('placeholderNumber', shared) == shared, 'Hidden parts must point at the shared placeholder pair')
     for p in PART_FIELDS:
         if p == slot: number = allocation['modelIndex']*10+variant['colour']
         # Packages planned before the shared pair hid their parts at the longarm's own byte, or a Sling's shape 1 in its own Color.
-        else: number = integer(allocation.get('placeholderNumber', value if longarm else 10+variant['colour']), 11, 255, 'placeholder number')
+        elif 'placeholderNumber' not in allocation: number = value if longarm else 10+variant['colour']
+        else: number = shared
         expected = f'wbwxh_{p}_{number:03d}' if longarm else part_name(p, *divmod(number, 10))
         require(variant['models'][p] == expected and variant['icons'][p] == 'i'+expected,
                 'Mixed or malformed firearm assembly')

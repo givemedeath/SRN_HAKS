@@ -122,6 +122,16 @@ class FirearmTests(unittest.TestCase):
         for subtype, slot in f.SLOTS.items():
             self.assertEqual(self.allocation(subtype=subtype, colours=None)['variants'][0]['models'][slot], f'wbwsl_{slot}_012')
 
+    def test_hidden_parts_cannot_point_at_another_number(self):
+        for a in (self.allocation(colours=[9]), f.longarm_plan(25, [], 'sr_a', 'sr_a')):
+            v, = a['variants']; counts = {q: {'visible': 4, 'shadow': 0} for q in f.PART_FIELDS}
+            self.assertTrue(f.validate_assembly(a, v, counts))
+            a['placeholderNumber'] = 65
+            for q in f.PART_FIELDS:
+                if q != a['slot']:
+                    v['models'][q] = f"{a['itemClass']}_{q}_065"; v['icons'][q] = 'i' + v['models'][q]; v['utiParts'][f.PART_FIELDS[q]] = 65
+            with self.assertRaisesRegex(ValueError, 'shared placeholder pair'): f.validate_assembly(a, v, counts)
+
     def test_packages_planned_with_their_own_placeholders_still_validate(self):
         a = self.allocation(colours=[9]); del a['placeholderNumber']; v, = a['variants']
         counts = {p: {'visible': 4, 'shadow': 0} for p in f.PART_FIELDS}

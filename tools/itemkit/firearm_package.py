@@ -78,7 +78,7 @@ def prepare(spec_path, output):
                     'One explicit raw-byte longarm assembly required')
             allocation = longarm_plan(spec['carrierAppearance'],occupied,identity['texturePrefix'],identity['blueprintPrefix'])
             if skinned: allocation['subtype'] = 'crossbow'
-            if variants[0]['colour'] is None and spec['carrierAppearance'] is None:
+            if variants[0]['colour'] is None:        # the number decides it
                 variants = [{**variants[0], 'colour': allocation['colours'][0]}]
             require(variants[0]['colour']==allocation['colours'][0], 'Variant colour differs from its raw appearance byte')
             override_report = {'resource':'baseitems.2da','intentionalOverride':False,
@@ -87,6 +87,7 @@ def prepare(spec_path, output):
             require('carrierAppearance' not in spec, 'Raw appearance applies only to the qualified F8 longarm route')
             # A lone variant with colour null takes the lowest free part number, whatever its Color digit.
             colours = [v['colour'] for v in variants]
+            require(colours == [None] or None not in colours, 'colour null needs a lone variant; give each of several finishes its Color')
             allocation = plan(spec['subtype'], None if colours == [None] else colours, occupied,
                               identity['texturePrefix'], identity['blueprintPrefix'])
             if colours == [None]: variants = [{**variants[0], 'colour': allocation['colours'][0]}]
