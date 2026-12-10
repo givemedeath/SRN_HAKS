@@ -10,8 +10,8 @@
     "projectileTarget": "sling (SR_NWN decisions D376-D378)"
   },
   "authorities": {
-    "docs/items/approved-weapons-v1.json": "2d83003d0fe8abd9f49e241bce0e62e4eb45f6a370eeecb8243178584d15c514",
-    "docs/items/approved-weapon-waves-release-validation.json": "acc69bbfc5df9b29fe14212ec8d8eaca19ed78497f1378996a5fb59d8047f070",
+    "docs/items/approved-weapons-v1.json": "f6ec53b119d38a4e76b3e8e880bb6de818725f469f7ea536f9724e83d0a9593b",
+    "docs/items/approved-weapon-waves-release-validation.json": "8d8b68a70d61ba66e2e0554ec9613b842137ecc9f5f14e160a6257871de7b565",
     "docs/items/firearm-grip-standard-v1.json": "e9fb2841225d3903fa01d4017875d2ddc87bac100a56be67ca54ced37ef79cd2",
     "docs/items/weapon-grip-standard-v1.json": "8d30d19ec7beb24ffc91946f1462148bce729becb391703815dcdc4b6a52f988",
     "PROVENANCE.md#approved-cougar-blades-and-colt-l36": "section record (srn_weapon, 2026-10-24)"
@@ -14333,7 +14333,7 @@
       "type": "mdl",
       "resourceType": 2002,
       "bytes": 410824,
-      "sha256": "1ef7c0e468aae3d1fecfb13a152527a1d2c97e40e16783026269a07493f43f1e",
+      "sha256": "ffab502a023c09a1a16369451e11446c566e1cabc94499c08fec5fa1426f2496",
       "pack": "srn_weapon",
       "item": "sr4-nunchaku-ad74a361ab",
       "publicationSha256Match": true,
@@ -14804,7 +14804,7 @@
       "type": "mdl",
       "resourceType": 2002,
       "bytes": 1707132,
-      "sha256": "ac833685a4bc532287e8409fa848deeed1ac4a55174ccd701bb51f8732606f41",
+      "sha256": "c3d7a03670355de7eaea2d19a87f573e8d84042096b5c96863b7d8a63cf6e4f3",
       "pack": "srn_weapon",
       "item": "sr4-kusarigama-8f71120a2d",
       "publicationSha256Match": true,
@@ -14820,7 +14820,7 @@
       "type": "mdl",
       "resourceType": 2002,
       "bytes": 1583148,
-      "sha256": "547530a07de8d18af3f9e573031fd6dc89365e8193d89a30b9a18c4684dc40d3",
+      "sha256": "d563fca97a3bccfc213eac2cea4779febc4314201cf242e291dde201b7a282a6",
       "pack": "srn_weapon",
       "item": "sr4-weighted-chain-6f538ad7fb",
       "publicationSha256Match": true,
@@ -15505,7 +15505,8 @@
         "Uzi IV refitted at 0.45 m (\"0.45 m (Recommended)\"), on its in-game captures: \"Approve (Recommended)\"",
         "User, 2026-12-10, on the wave 8 in-game video of the retractable Monofilament Whip and the in-game sheets of the Nunchaku, Kusarigama and Weighted Chain: \"Approve all four\".",
         "User, 2026-12-10, on the Monofilament Whip: \"would it be possible to have the monofilament whip line retracted into the handle during idle and then it comes out during attacks?\"",
-        "User, 2026-12-10, on the in-game video of the Monofilament Whip with its yellow glowing line and the Weighted Chain with its loose end hanging: \"Approve both\"."
+        "User, 2026-12-10, on the in-game video of the Monofilament Whip with its yellow glowing line and the Weighted Chain with its loose end hanging: \"Approve both\".",
+        "User, 2026-12-10, on the finding that the chains of the packed Nunchaku, Kusarigama and Weighted Chain jerk while a character is knocked down: \"fix\"."
       ]
     },
     "productionDeploymentPerformed": false,

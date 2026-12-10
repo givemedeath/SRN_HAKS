@@ -19,10 +19,14 @@ from tools.phenomorpher.phenomorpher.engine.native_motion import sample
 STEP, GRAVITY, SWEEPS, FLOOR = 1 / 240, 9.81, 12, 0.02
 KEYS = 30                   # orientation keys a second
 DRAG = 1.2                  # of the speed, lost a second: air and joint friction, so a held pose comes to rest
+GRIP = 12.                  # of the sideways speed, lost a second by what lies on the floor; ground clips only
 SETTLE, WARM = 3.0, 0.25    # seconds a chain hangs before a looping clip is recorded; the body's blend into an attack
 # Rough body: (from node, to node, radius in metres) at the Human's size.
 BODY = (('pelvis_g', 'torso_g', .15), ('torso_g', 'neck_g', .16), ('neck_g', 'head_g', .10), ('lthigh_g', 'lshin_g', .09),
         ('rthigh_g', 'rshin_g', .09), ('lshin_g', 'lfoot_g', .07), ('rshin_g', 'rfoot_g', .07))
+# A clip that starts on the ground: the clip whose end its chain starts from. Any other starts from the ready stance.
+BEFORE = {'kdbckps': 'kdbck', 'kdbckdmg': 'kdbckps', 'kdbckdie': 'kdbckps', 'gustandb': 'kdbckps', 'deadbck': 'kdbckdie', 'gutokdb': 'deadbck',
+          'kdfntps': 'kdfnt', 'kdfntdmg': 'kdfntps', 'kdfntdie': 'kdfntps', 'gustandf': 'kdfntps', 'deadfnt': 'kdfntdie', 'gutokdf': 'deadfnt'}
 
 
 def loops(name):
@@ -92,6 +96,7 @@ class Chain:
         self.lengths, self.inverse = np.array(segments, float), 1 / np.array(masses, float)
         self.anchor, self.rest = np.array(anchor, float), unit(np.array(rest, float))
         self.p = self.q = None
+        self.grip = 0.
 
     def hang(self, hand):
         top = hand[:3, :3] @ self.anchor + hand[:3, 3]
@@ -102,6 +107,7 @@ class Chain:
     def step(self, hand, body, radius, dt=STEP):
         p, q = self.p, self.q
         speed = (p - q) * (1 - DRAG * dt)
+        speed[p[:, 2] < FLOOR + .01, :2] *= 1 - self.grip * dt
         speed[:, 2] -= GRAVITY * dt * dt
         self.q, p = p, p + speed
         top = hand[:3, :3] @ self.anchor + hand[:3, 3]
@@ -158,14 +164,36 @@ def blend(a, b):
     return {'length': WARM, 'hand': np.array(hands), 'body': np.array([(1 - f) * ba + f * bb for _, f in rows])}
 
 
-def clip_directions(chain, nodes, clip, ready, name):
+def before(name, clips):
+    """The clips that lead to a ground clip, first to last."""
+    found = []
+    while (name := BEFORE.get(name)) in clips:
+        found.insert(0, name)
+    return found
+
+
+def clip_directions(chain, nodes, clip, ready, name, clips=()):
     """The chain's directions at a clip's key times, (keys, segments, 3), with the hand at each."""
     t = track(nodes, clip)
     count = max(2, int(round(clip['length'] * KEYS)) + 1)
     times = np.linspace(0, clip['length'], count)
+    lead = before(name, clips)
+    chain.grip = 0.
+    if lead or not loops(name):
+        last = track(nodes, ready)
+        chain.hang(at(last, 0)[0])
+        play(chain, last, SETTLE)
+        pose = at(last, 0)
+        for step, following in [(v, track(nodes, clips[v])) for v in lead] + [(name, t)]:
+            chain.grip = GRIP if step in BEFORE else 0.
+            play(chain, {**blend(pose, at(following, 0)), 'radius': t['radius']}, WARM)
+            if step != name:
+                play(chain, following, SETTLE if loops(step) else following['length'])
+                pose = at(following, following['length'])
     if loops(name):
         cycles = max(2, math.ceil(SETTLE / clip['length'])) if clip['length'] else 1
-        chain.hang(at(t, 0)[0])
+        if not lead:
+            chain.hang(at(t, 0)[0])
         length = max(clip['length'], STEP)
         play(chain, t, cycles * length)
         seen = play(chain, t, length, times)
@@ -173,11 +201,6 @@ def clip_directions(chain, nodes, clip, ready, name):
         seen = (1 - f) * seen + f * seen[0]         # the cycle's end is eased onto its own start
         seen /= np.linalg.norm(seen, axis=2)[..., None]
     else:
-        r = track(nodes, ready)
-        chain.hang(at(r, 0)[0])
-        play(chain, r, SETTLE)
-        lead = {**blend(at(r, 0), at(t, 0)), 'radius': t['radius']}
-        play(chain, lead, WARM)
         seen = play(chain, t, clip['length'], times)
     return times, seen, [at(t, v)[0] for v in times]
 
@@ -232,10 +255,10 @@ def clip_text(model, name, clip, moved, times, animroot=None):
 
 
 def one_clip(job):
-    model, chains, nodes, name, clip, ready = job
+    model, chains, nodes, name, clip, ready, clips = job
     moved = []
     for chain, names in chains:
-        times, directions, hands = clip_directions(chain, nodes, clip, ready, name)
+        times, directions, hands = clip_directions(chain, nodes, clip, ready, name, clips)
         require(np.isfinite(directions).all(), f'The chain came apart in {name}')
         moved.append((chain, names, local_turns(times, directions, hands, chain.rest, loops(name))))
     return clip_text(model, name, clip, moved, times)
@@ -244,7 +267,7 @@ def one_clip(job):
 def clips_text(model, chains, nodes, clips, ready, jobs=1):
     """Every clip of `clips` ({name: body clip}) as ASCII for one weapon model; `ready` is the stance attacks start from.
     chains: (chain, bone names) of each chain the hand holds."""
-    work = [(model, chains, nodes, name, clip, ready) for name, clip in clips.items()]
+    work = [(model, chains, nodes, name, clip, ready, {v: clips[v] for v in before(name, clips)}) for name, clip in clips.items()]
     if jobs < 2:
         return ''.join(map(one_clip, work))
     with concurrent.futures.ProcessPoolExecutor(jobs) as pool:

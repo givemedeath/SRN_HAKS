@@ -65,6 +65,15 @@ class ChainMotionTests(unittest.TestCase):
         cm.play(self.chain, track, track['length'])
         self.assertAlmostEqual(reached[-1], 1.)
 
+    def test_a_ground_clip_starts_where_the_clip_before_it_left_the_chain(self):
+        low = [{**clip(1.), 'nodes': {'rhand': {'parent': 'rootdummy', 'controls': {8: {'times': np.array([0.]), 'values': np.array([(0, 2., -.9)])}}}}} for _ in range(3)]
+        clips = dict(zip(('kdbck', 'kdbckps', 'kdbckdmg'), low))
+        self.assertEqual(cm.before('kdbckdmg', clips), ['kdbck', 'kdbckps'])
+        self.assertEqual((cm.before('1hslashl', clips), cm.before('gutokdb', clips)), ([], []))
+        hold = cm.clip_directions(self.chain, body(), low[1], clip(1.), 'kdbckps', clips)[1]
+        hit = cm.clip_directions(self.chain, body(), low[2], clip(1.), 'kdbckdmg', clips)[1]
+        np.testing.assert_allclose(hit[0], hold[-1], atol=.05)
+
     def test_clip_text_names_every_bone(self):
         text = cm.clips_text('w', [(self.chain, ['a', 'b', 'stick'])], body(), {'1hstab': clip(.5, .3)}, clip(1.))
         self.assertEqual(text.count('orientationkey 16'), 3)

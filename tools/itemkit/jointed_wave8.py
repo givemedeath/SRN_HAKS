@@ -7,7 +7,7 @@
 
 WORK holds <key>-donor.npz/.png (coloured shell: v, f, per-corner uv) and <key>-shell.npz (approved clay shell).
 ANIM is a folder of the Human animation models (pmh0, a_ba...): pmh0 must be the binary one, as the ASCII reader drops
-a skeleton's bind pose. WHIP is the stock Whip (wwhip_m_021) as ASCII. Model compiling
+a skeleton's bind pose. WHIP is srn_weapon's wwhip_m_021 as ASCII. Model compiling
 (neverblender_mdl.compile_folder into WORK/nvb; the CLI compiler rejects the whip's skin) comes between model and
 package, and so do the icons (WORK/resources/i<model>.tga). Keys: nun, whp, kus, chn. Grants no approval.
 """
@@ -24,7 +24,7 @@ from tools.itemkit.jointed import *
 from tools.itemkit.jointed import unit
 
 B = Path('.')               # the work folder, set from the command line
-WHIP_START = (0.000394182, 0.000168169)     # the stock whip's first bone: x, z
+WHIP_START = (0.000394182, 0.000168169)     # wwhip_m_021's first bone: x, z
 HALO = .015                 # metres the line's glow reaches each way: reeled in, it must fit inside the handle
 YELLOW = (255, 190, 25)
 WHIP_BACK = [-.04] + [0] * 7 + [.098]       # reeled in: only the weighted tip shows at the handle's mouth

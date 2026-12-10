@@ -6,7 +6,8 @@ Monofilament Whip, Kusarigama and Weighted Chain (whip row, parts 031, 041 and 0
 - **Motion.** A weapon model plays its own clips when they are named like the body's, as the stock Whip does.
   `tools/itemkit/chain_motion.py` samples the Human male's hand through each body clip, simulates the chain and writes
   the joints' turns. Every other body uses the same clips, and so does the left hand: a chain held in the off hand
-  swings with the right hand's motion.
+  swings with the right hand's motion. A clip that starts on the ground starts its chain where the clip before it left
+  it (`chain_motion.BEFORE`).
 - **The whip's line** is reeled into the handle except during a blow (`jointed.retract`; user, 2026-12-10). Every body
   clip needs an entry, or the line shows fully out in it. A new body clip therefore needs a rebuilt whip
   (`test_jointed.py` compares the packed whip with `srn_body`).
@@ -18,7 +19,7 @@ Monofilament Whip, Kusarigama and Weighted Chain (whip row, parts 031, 041 and 0
 - **Geometry.** Links, sticks and line are built in code; sickle, weights and whip handle are cut from the approved
   generated shell (`jointed_cut.py`). `jointed_wave8.py` lists the steps and rebuilds the ASCII models.
 - **Build inputs.** `output/itemkit/wave8-build` in the weapon wave 8 worktree (not tracked): the donors and shells,
-  the Human animation models (`anim`) and the stock Whip as ASCII (`stock`). Keep it when that worktree is retired.
+  the Human animation models (`anim`) and `srn_weapon/wwhip_m_021.mdl` as ASCII (`stock`). Keep it when that worktree is retired.
 - **Compiling.** Use `neverblender_mdl.compile_folder`: the command-line compiler rejects the whip's skin node.
 - **Shadows.** Closed hulls, one per piece. A hooked piece needs `jointed.shadow_cells`: a single hull fills the hook in
   and the client draws a dark wedge there.
