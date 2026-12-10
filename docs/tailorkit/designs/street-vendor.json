@@ -1,0 +1,40 @@
+{
+ "schemaVersion": 1,
+ "kind": "srn-tailorkit-design",
+ "model": "street-vendor",
+ "number": 4020,
+ "sheet": {
+  "name": "FRFZ Street Food Vendor civilian outfit concept sheet",
+  "note": "Sent by the user in chat on 2026-12-05; not in the repository. The design was written after the build, from the code it was built by (2026-12-09)."
+ },
+ "look": "docs/armorkit/looks/street-vendor.json",
+ "wear": 0.5,
+ "garments": {
+  "shirt": {
+   "kind": "work shirt",
+   "sleeve": {"to": 0.45, "end": "cuff"},
+   "collar": true,
+   "placket": true,
+   "pocket": "left",
+   "hood": false,
+   "stripe": {"below_neck": 0.215, "width": 0.026, "sleeve_from": 0.035},
+   "patch": "right"
+  },
+  "forearms": {"kind": "knit sleeves", "from": 0.16, "marks": true},
+  "hands": {"kind": "gloves"},
+  "trousers": {"kind": "work trousers"},
+  "feet": {"kind": "work boots"},
+  "apron": {"kind": "bib apron", "material": "canvas", "stripe": true, "badge": true, "bow": true, "dirt": 0.45},
+  "belt": {"kind": "utility belt", "pieces": ["reader", "holder", "bottles", "towel"]},
+  "neck": {"kind": "work cap"},
+  "robe": [
+   {"number": 4020, "kind": "puffer jacket", "open": false},
+   {"number": 4021, "kind": "puffer jacket", "open": true}
+  ]
+ },
+ "variants": [
+  {"name": "dirty apron", "number": 4021, "dirt": 1.0},
+  {"name": "apron", "number": 4022, "belt": false},
+  {"name": "splash apron", "number": 4023, "belt": false, "coated": true, "dirt": 0.0}
+ ]
+}

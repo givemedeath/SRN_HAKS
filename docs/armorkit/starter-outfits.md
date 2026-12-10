@@ -22,7 +22,7 @@ prints on chests `3010` and `6020`.)*
   shoulder 1000, on all 20 bodies ([parts-registry.json](parts-registry.json)). It is a guard's outfit at tier 2, not
   a civilian baseline.
 * No civilian, workwear or corporate part existed at drafting time; Street Casual `3010` and lanyard `2000` are now
-  published, while workwear (`4010`/`4020`), corporate (`5010`), and SR_NWN recipes remain planned.
+  published, as is workwear `4010` and `4020` (2026-12-09), while corporate (`5010`) and SR_NWN recipes remain planned.
 * The starter areas are the three exterior pilots of SRN_SPRAWLER (`docs/PILOT-SELECTION.md`, frozen as
   `checkpoints/pilot-v1`): **Hub** (Council Hall / Café Giovanni, downtown Denver), **Middle** (the Happenstance
   working neighbourhood, South Denver) and **Barrens** (Sable / Alameda mixed-use streets, Aurora). Its ledger is
@@ -103,8 +103,8 @@ the user's to approve, and so are these.
 |---|---|---|---|---|---|
 | `street-casual` | 3010 | Civilian | chest, bicep, forearm, pelvis, thigh, shin, foot | 1 | cloth1 jacket, cloth2 shirt and trousers, leather1 belt, leather2 shoes |
 | `street-casual` T-shirt | 3011 | Civilian | chest, bicep (skin shows); forearm bare (part 1) | 1 | cloth2 shirt, skin |
-| `bar-service` | 4010 | Workwear | chest, bicep, pelvis, thigh, shin, foot; forearm bare (part 1) | 1 | cloth1 shirt, cloth2 trousers, leather1 bib and straps, leather2 boots |
-| `bar-service` apron | 4010 | Workwear | belt | — | leather1 apron, cloth1 towel, metal2 buckles |
+| `bartender` (published 2026-12-09; planned as `bar-service`) | 4010 | Workwear | chest, bicep, pelvis, thigh, shin, foot; forearm bare (part 1) | 1 | cloth1 shirt, cloth2 trousers, leather1 trim and boots; see the handoff |
+| `bartender` apron, belt and towel | 4010 | Workwear | belt | — | leather1 apron, leather2 belt, cloth1 towel; see the handoff |
 | `street-vendor` | 4020 | Workwear | chest, bicep; forearm bare (part 1) | 1 | cloth1 jacket, cloth2 shirt |
 | `street-vendor` apron and waist pack | 4020 | Workwear | belt | — | cloth1 apron, leather1 pack, metal2 buckles |
 | `office` | 5010 | Corporate | chest, bicep, pelvis, thigh, shin, foot; forearm bare (part 1) | 1 | cloth1 shirt, cloth2 trousers and tie, leather1 belt, leather2 shoes |
@@ -183,8 +183,8 @@ implemented):
    review, generation, bake, client pose sheet, user review.
 3. Its female cut, then the 18 other bodies, then publication.
 4. Office 5010 and the lanyard, for the Hub's exterior.
-5. Street vendor 4020, for the Barrens' exterior.
-6. Bar service 4010, when an interior exists to put it in.
+5. Street vendor 4020, for the Barrens' exterior (published 2026-12-09).
+6. Bar service 4010 (published 2026-12-09 as the bartender).
 
 ## Acceptance, as asked
 

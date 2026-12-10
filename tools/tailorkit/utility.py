@@ -1,4 +1,4 @@
-"""The street vendor's utility belt (2026-12-05), on the belt slot over the bib apron: a leather strap with a metal
+"""The utility belt (2026-12-05), as the street vendor's design has it, on the belt slot over the bib apron: a leather strap with a metal
 buckle, a payment reader's pouch on the right front, a holder on the left front with a red and a yellow sauce bottle
 in it, a towel hung from the strap on the left hip and a pack on the right hip. Rigid on the belt's bone but the
 towel, a danglymesh whose lower three quarters swing (user 2026-12-05, `bib.write_belt`); it hangs over the hip and
@@ -6,7 +6,10 @@ thigh from where it loops over the strap (`hang`).
 
 Channels: the strap and pouches in the first leather, the towel in the second (a spare channel: it is cloth), the red
 bottle and the towel's stripes in the first cloth, the yellow bottle in the second, the reader's face and the pouches'
-snaps in the first metal, the buckle and the pack's clip in the second."""
+snaps in the first metal, the buckle and the pack's clip in the second.
+
+A design (`design`) says which of the pieces hang on it; the bartender's leather belt (2026-12-09) has a bottle opener
+and, over the leather apron, a tucked towel weighted with the apron's skirt instead of swinging (`bib.write_belt`)."""
 
 import numpy as np
 
@@ -15,14 +18,27 @@ from .tailor import (WEATHER, weathered, AO_DARK, FLAP, FLAP_BEVEL, PACK, PACK_A
                      _band, _box_edge, _box_local, _round, _smooth, _stitches, _unit, relief, rounded_box, texels)
 from tools.armorkit.registry import require
 
-ROLES = ('strap', 'reader', 'holder', 'pack', 'red', 'yellow', 'towel')
+ROLES = ('strap', 'reader', 'holder', 'pack', 'red', 'yellow', 'towel', 'opener')  # appended only
+PIECES = ('reader', 'holder', 'bottles', 'towel')  # the street vendor's: the reader's pouch with the pack, the holder, its bottles, the towel
+OPENER = (np.radians(38), (0.028, 0.110, 0.003), 0.004, (0.020, 0.020, 0.004))  # a bottle opener on a ring: round the waist from the
+# front, its plate wide, long and thick, how far it hangs off what is under it, and its ring
 AROUND = 64
 READER = (np.radians(32), (0.085, 0.105, 0.036), (0.089, 0.034, 0.041))  # round the waist from the front (+x is the wearer's right); the pouch and its flap
 HOLDER = (np.radians(-36), (0.082, 0.070, 0.044))  # an open pouch on the left front
 BOTTLE = (0.0155, 0.115, 0.024, 0.006)  # metres: a sauce bottle's radius, its body's height, its nozzle's height and tip radius
 TOWEL = (np.radians(-80), 0.11, 0.30, 0.004)  # where it hangs round the waist, its width, its length below the strap, its thickness
+TOWEL_ON_APRON = (np.radians(-46), 0.14, 0.27)  # over a stiff leather apron: on the front of the hip over the skirt's side,
+# wider, its width and length; weighted with the skirt under it so it swings with the thigh (bartender, 2026-12-09:
+# hung on the belt alone the walking thigh pushed the skirt through it). All of it over the skirt, which wraps
+# `bib.SPAN` (70 degrees) round: at -58 its back corner reached past the skirt onto the trousers and the thigh came
+# through it there
+TOWEL_LEG = 0.643  # metres from the Human male's waist to his knee: on a shorter leg (a Dwarf's) the towel is shorter
+# and narrower by as much, where its hem reached the thighs' swing and kicked out (2026-12-09)
 TOWEL_ROWS, TOWEL_COLUMNS = 20, 9
+TUCK = (0.42, 0.40, 0.012, 0.22, 13)  # a tucked towel (`tucked`): its width under the strap, the share of its length it fans
+# out over, metres its roll over the strap stands out, how much longer its outer corner hangs, its columns
 TOWEL_CLEAR = 0.010  # metres the towel's inside keeps off what is worn under it
+TOWEL_CLEAR_ON_APRON = 0.022  # over a leather apron's side, which the thigh swings out: at 1 cm it came through (2026-12-09)
 TOWEL_SWING = (0.25, 6.0, 4.0, 0.05)  # the fixed top's share of its length, then the danglymesh's period, tightness and
 # displacement (user 2026-12-05: "the towel looks stiff"; the bottom three quarters swing; a stock coat has 6, 5, 0.03)
 
@@ -62,9 +78,11 @@ def _bottle(build, base, role, turns=20):
     _wound(build, faces, role)
 
 
-def made(bones, worn):
+def made(bones, worn, pieces=PIECES, towel=None):
     """(vertices, faces, roles, marks) of the utility belt in body space over `worn` ((vertices, faces) of what is worn
-    at the waist, the apron with it); `marks` where each pouch lies, for painting."""
+    at the waist, the apron with it); `marks` where each pouch lies, for painting. `pieces` is what hangs on the strap
+    (the design's belt, `design`): the reader's pouch with the pack, the holder, its bottles, the towel, a bottle opener;
+    none of them, a plain belt and its buckle. `towel` is (where round the waist, width, length) when not `TOWEL`'s."""
     centre = np.asarray(bones['belt_g'], float)[:3, 3]
     angle = np.arange(AROUND) * 2 * np.pi / AROUND
     ways = np.stack([np.sin(angle), np.cos(angle), np.zeros(AROUND)], axis=1)
@@ -85,7 +103,7 @@ def made(bones, worn):
     at_radius = lambda a: float(np.interp(a % (2 * np.pi), np.append(angle, 2 * np.pi), np.append(radius, radius[0]))) + thick
     marks = {'centre': centre, 'bottom': bottom, 'boxes': {}}
     # the reader's pouch and its flap; the pack on the right hip and its flap
-    for name, at, size, flap, bevel in (('reader', READER[0], READER[1], READER[2], 0.008), ('pack', PACK_AT, PACK, FLAP, PACK_BEVEL)):
+    for name, at, size, flap, bevel in (('reader', READER[0], READER[1], READER[2], 0.008), ('pack', PACK_AT, PACK, FLAP, PACK_BEVEL)) if 'reader' in pieces else ():
         frame = _frame(at)
         corner = centre + at_radius(at) * frame['out'] - frame['right'] * size[0] / 2 + frame['up'] * (top - centre[2] + 0.004)
         _boxed(build, corner, frame, size, bevel, name)
@@ -93,40 +111,109 @@ def made(bones, worn):
         _boxed(build, flap_corner, frame, flap, FLAP_BEVEL, name)
         marks['boxes'][name] = (frame, (corner, np.asarray(size, float)), (flap_corner, np.asarray(flap, float)))
     # the holder, open at its top, with its two bottles standing in it
-    at, size = HOLDER
+    if 'holder' in pieces:
+        at, size = HOLDER
+        frame = _frame(at)
+        corner = centre + at_radius(at) * frame['out'] - frame['right'] * size[0] / 2 + frame['up'] * (bottom - centre[2] + 0.010)
+        _boxed(build, corner, frame, size, 0.008, 'holder')
+        marks['boxes']['holder'] = (frame, (corner, np.asarray(size, float)), None)
+        middle = corner + frame['right'] * size[0] / 2 + frame['out'] * size[2] / 2 - frame['up'] * size[1]
+        for shift, role in ((-0.019, 'red'), (0.019, 'yellow')) if 'bottles' in pieces else ():
+            _bottle(build, middle + frame['right'] * shift + frame['up'] * 0.012, role)
+    if 'opener' in pieces:
+        marks['opener'] = _opener(build, centre, bottom, worn, at_radius)
+    if 'towel' in pieces:
+        _towel(build, centre, top, worn, at_radius, marks, towel)
+    v, f, role = build.mesh()
+    return v, f, role, marks
+
+
+def _opener(build, centre, bottom, worn, at_radius):
+    """A steel bottle opener hanging from a ring under the strap at `OPENER`'s place, its plate standing off what is
+    under it all down its length. Returns (frame, plate's top left corner, plate size) for painting."""
+    at, plate, off, ring = OPENER
     frame = _frame(at)
-    corner = centre + at_radius(at) * frame['out'] - frame['right'] * size[0] / 2 + frame['up'] * (bottom - centre[2] + 0.010)
-    _boxed(build, corner, frame, size, 0.008, 'holder')
-    marks['boxes']['holder'] = (frame, (corner, np.asarray(size, float)), None)
-    middle = corner + frame['right'] * size[0] / 2 + frame['out'] * size[2] / 2 - frame['up'] * size[1]
-    for shift, role in ((-0.019, 'red'), (0.019, 'yellow')):
-        _bottle(build, middle + frame['right'] * shift + frame['up'] * 0.012, role)
-    # the towel: looped over the strap, hanging on the left hip over what is worn (`hang`)
+    ring_top = bottom - 0.002
+    ring_corner = centre + (at_radius(at) - 0.002) * frame['out'] - frame['right'] * ring[0] / 2 + frame['up'] * (ring_top - centre[2])
+    _boxed(build, ring_corner, frame, ring, 0.006, 'opener')
+    plate_top = ring_top - ring[1] + 0.004
+    heights = plate_top - np.linspace(0.0, plate[1], 6)
+    probes = np.array([centre + np.array([0.0, 0.0, h - centre[2]]) for h in heights])
+    found = _round(probes, centre, np.tile(frame['out'], (len(probes), 1)), worn)
+    out = float(np.nanmax(np.append(np.nan_to_num(found, nan=0.0), at_radius(at)))) + off
+    corner = centre + out * frame['out'] - frame['right'] * plate[0] / 2 + frame['up'] * (plate_top - centre[2])
+    _boxed(build, corner, frame, plate, 0.010, 'opener')
+    return frame, corner, np.asarray(plate, float)
+
+
+def towel_on_apron(bones):
+    """`TOWEL_ON_APRON`, its width and length cut down with a body's legs (`TOWEL_LEG`)."""
+    at, width, length = TOWEL_ON_APRON
+    leg = float(np.asarray(bones['belt_g'])[2, 3] - np.asarray(bones['lshin_g'])[2, 3])
+    share = min(leg / TOWEL_LEG, 1.0)
+    return at, width * share ** 0.5, length * share
+
+
+def _towel(build, centre, top, worn, at_radius, marks, placed=None):
+    """The towel: looped over the strap, hanging on the left hip over what is worn (`hang`), or where `placed` says."""
     at, width, length, towel_thick = TOWEL
+    if placed is not None:
+        at, width, length = placed
     frame = _frame(at)
     over = at_radius(at) + 0.004
-    across = np.linspace(-width / 2, width / 2, TOWEL_COLUMNS)
-    down = np.concatenate([[-0.012], np.linspace(0.0, length, TOWEL_ROWS - 1)])
-    lie = np.zeros((TOWEL_ROWS, TOWEL_COLUMNS))
-    lie += 0.006 * np.sin(across / width * 2 * np.pi * 1.5 + 0.7)[None] * (down / length)[:, None].clip(0)
-    z = top + 0.004 - down
-    outer = (centre + over * frame['out'])[None, None] + across[None, :, None] * frame['right'] + lie[..., None] * frame['out'] + (z - centre[2])[:, None, None] * frame['up']
-    outer = hang(outer, centre, worn, towel_thick)
+    rows, columns = TOWEL_ROWS, TOWEL_COLUMNS
+    if placed is None:
+        across = np.linspace(-width / 2, width / 2, TOWEL_COLUMNS)
+        down = np.concatenate([[-0.012], np.linspace(0.0, length, TOWEL_ROWS - 1)])
+        lie = np.zeros((TOWEL_ROWS, TOWEL_COLUMNS))
+        lie += 0.006 * np.sin(across / width * 2 * np.pi * 1.5 + 0.7)[None] * (down / length)[:, None].clip(0)
+        z = top + 0.004 - down
+        outer = (centre + over * frame['out'])[None, None] + across[None, :, None] * frame['right'] + lie[..., None] * frame['out'] + (z - centre[2])[:, None, None] * frame['up']
+        tilt, folds = 0.0, None
+    else:
+        outer, folds, rows, columns, tilt = tucked(centre + over * frame['out'], frame, top, width, length, centre)
+    outer = hang(outer, centre, worn, towel_thick, clear=TOWEL_CLEAR if placed is None else TOWEL_CLEAR_ON_APRON)
+    if folds is not None:  # its folds laid on after it hangs, which would even them out
+        outer = outer + folds[..., None] * frame['out']
     inner = outer - towel_thick * frame['out']
-    o = build.add_points(outer.reshape(-1, 3)).reshape(TOWEL_ROWS, TOWEL_COLUMNS)
-    n = build.add_points(inner.reshape(-1, 3)).reshape(TOWEL_ROWS, TOWEL_COLUMNS)
+    o = build.add_points(outer.reshape(-1, 3)).reshape(rows, columns)
+    n = build.add_points(inner.reshape(-1, 3)).reshape(rows, columns)
     faces = []
     for g, flip in ((o, False), (n, True)):
-        for r in range(TOWEL_ROWS - 1):
-            for c in range(TOWEL_COLUMNS - 1):
+        for r in range(rows - 1):
+            for c in range(columns - 1):
                 quad = [(g[r, c], g[r + 1, c], g[r + 1, c + 1]), (g[r, c], g[r + 1, c + 1], g[r, c + 1])]
                 faces += [q[::-1] if flip else q for q in quad]
     for a, b in ((o[:, 0], n[:, 0]), (n[:, -1], o[:, -1]), (n[-1], o[-1]), (o[0], n[0])):
         faces += [(a[k], b[k], b[k + 1]) for k in range(len(a) - 1)] + [(a[k], b[k + 1], a[k + 1]) for k in range(len(a) - 1)]
     _wound(build, faces, 'towel')
-    marks['towel'] = (frame, centre + over * frame['out'], top + 0.004, width, length)
-    v, f, role = build.mesh()
-    return v, f, role, marks
+    marks['towel'] = (frame, centre + over * frame['out'], top + 0.004, width, length) + ((tilt,) if tilt else ())
+
+
+def tucked(origin, frame, top, width, length, centre):
+    """(points (rows, columns, 3), folds, rows, columns, tilt) of a bar towel tucked under the belt as the bartender's sheet
+    draws it (user 2026-12-09: "a bit bunched up where it hooks around the belt"): gathered to `TUCK[0]` of its width
+    under the strap and fanning out over `TUCK[1]` of its length, rolled over the strap's top, in tight folds where it
+    is gathered easing into two broad ones, its hem slanting (`tilt`, its outer corner lower) and a little uneven.
+    `folds` are metres out from the hung sheet, laid on after `hang`."""
+    rows, columns = TOWEL_ROWS, TUCK[4]
+    tilt = TUCK[3]
+    u = np.linspace(-0.5, 0.5, columns)
+    reach = length * (1 + tilt * u + 0.03 * np.sin(u * 7.0 + 1.3))  # each column's own length: the hem slants and wavers
+    share = np.linspace(0.0, 1.0, rows - 1)
+    down = np.vstack([np.full((1, columns), -0.012), share[:, None] * reach[None, :]])
+    fan = np.clip(down / (TUCK[1] * length), 0.0, 1.0)
+    fan = fan * fan * (3 - 2 * fan)
+    gather = TUCK[0] + (1 - TUCK[0]) * fan  # pinched under the strap, its full width below
+    across = u[None, :] * width * gather
+    roll = TUCK[2] * np.exp(-((down - 0.010) / 0.016) ** 2)  # the cloth rolled over the strap's top
+    tight = 0.005 * (1 - fan) * np.sin(2 * np.pi * u * 4.0)[None, :]  # gathered folds under the strap
+    broad = 0.009 * fan * np.sin(2 * np.pi * u * 1.6 + 0.9)[None, :] * np.clip(down / length, 0, 1) ** 0.5
+    lie = roll + tight + broad
+    lie[0] = TUCK[2] * 0.6  # the loop over the strap's top stands off it
+    z = top + 0.004 - down
+    points = origin[None, None] + across[..., None] * frame['right'] + (z - centre[2])[..., None] * frame['up']
+    return points, lie, rows, columns, tilt
 
 
 def paint(points, roles, normals, marks, wear=0.5, opened=None):
@@ -150,7 +237,7 @@ def paint(points, roles, normals, marks, wear=0.5, opened=None):
     shade = np.where(buckle, np.where(frame_part, 200, 112), shade)
     height += 0.0015 * frame_part
     # each pouch: stitched round its front, its edges rubbed lighter, its flap's shade on its front, a snap
-    for name in ('reader', 'pack', 'holder'):
+    for name in [name for name in ('reader', 'pack', 'holder') if name in marks['boxes']]:
         frame, body, flap = marks['boxes'][name]
         mine = role(name)
         local, _ = _box_local(points, body, frame)
@@ -181,10 +268,22 @@ def paint(points, roles, normals, marks, wear=0.5, opened=None):
         mine = role(name)
         layer = np.where(mine, export.LAYERS['cloth1' if name == 'red' else 'cloth2'], layer)
         shade = np.where(mine, 150 + 30 * np.clip(normals @ _unit(np.array([0.5, 0.6, 0.6])), 0, 1) ** 4, shade)
+    # the bottle opener: brushed steel, its cap-lifting mouth near its end and a hole at its top
+    if 'opener' in marks:
+        frame, corner, size = marks['opener']
+        mine = role('opener')
+        local, _ = _box_local(points, (corner, size), frame)
+        mouth = mine & (np.hypot((local[:, 0] - size[0] / 2) / 0.009, (local[:, 1] - (size[1] - 0.018)) / 0.006) < 1.0)
+        hole = mine & (np.hypot(local[:, 0] - size[0] / 2, local[:, 1] - 0.010) < 0.005)
+        layer = np.where(mine, export.LAYERS['metal1'], layer)
+        shade = np.where(mine, np.where(mouth | hole, 40, 196 + 10 * (np.sin(2 * np.pi * local[:, 1] / 0.0008) > 0)), shade)
     # the towel: a terry weave, two red stripes near its end
-    frame, origin, start, width, length = marks['towel']
+    frame, origin, start, width, length, *tilt = marks.get('towel', (None, None, 0.0, 1.0, 1.0))
     towel = role('towel')
     down = start - points[:, 2]
+    if tilt:  # a tucked towel's slanting hem: its stripes run along it
+        u = np.clip((points - origin) @ frame['right'] / width, -0.5, 0.5)
+        down = down / (1 + tilt[0] * u + 0.03 * np.sin(u * 7.0 + 1.3))
     layer = np.where(towel, export.LAYERS['leather2'], layer)
     shade = np.where(towel, 182 + 14 * (texture.grain(points, 0.0012, seed=165) - 0.5) - 10 * (texture.grain(points, 0.02, seed=167) - 0.5), shade)
     height = np.where(towel, 0.00015 * texture.grain(points, 0.001, seed=169), height)
@@ -216,7 +315,7 @@ def normals_of(v, f, roles):
     return normals
 
 
-def hang(grid, centre, worn, thick, rounds=4):
+def hang(grid, centre, worn, thick, rounds=4, clear=TOWEL_CLEAR):
     """A towel's (rows, columns, 3) outside points as it hangs: each row pushed off what is worn (`worn`) to keep
     `TOWEL_CLEAR` under its inside, never drawn back in below a bulge it hangs over (a cloth does not tuck under the
     hip), its columns evened so it lies as one sheet; the loop over the strap (the first row) is kept."""
@@ -228,7 +327,7 @@ def hang(grid, centre, worn, thick, rounds=4):
     radius = np.linalg.norm(ways, axis=1)
     ways = _unit(ways)
     found = np.nan_to_num(_round(flat, centre, ways, worn), nan=0.0)
-    need = (found + TOWEL_CLEAR + thick).reshape(shape[:2])
+    need = (found + clear + thick).reshape(shape[:2])
     radius = radius.reshape(shape[:2])
     wanted = np.maximum(radius, need)
     wanted[1:] = np.maximum.accumulate(wanted[1:], axis=0)

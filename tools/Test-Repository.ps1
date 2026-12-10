@@ -432,7 +432,7 @@ catch { Add-ValidationError "Additions catalog validation failed: $($_.Exception
 $partsRegistryPath = Join-Path $repoRoot 'docs/armorkit/parts-registry.json'
 $partsPackPath = Join-Path $repoRoot 'srn_parts'
 $robePackPath = Join-Path $repoRoot 'srn_robe'
-$outfitPacks = @{ 4020 = 'srn_vendor'; 4021 = 'srn_vendor'; 4022 = 'srn_vendor'; 4023 = 'srn_vendor' }  # publish.py OUTFIT_PACKS
+$outfitPacks = @{ 4010 = 'srn_vendor'; 4020 = 'srn_vendor'; 4021 = 'srn_vendor'; 4022 = 'srn_vendor'; 4023 = 'srn_vendor' }  # publish.py OUTFIT_PACKS
 $armorPackPaths = @($partsPackPath, $robePackPath) + @($outfitPacks.Values | Sort-Object -Unique | ForEach-Object { Join-Path $repoRoot $_ })
 function Get-ArmorPackName([string]$Name) {
     if ($Name -cmatch '(^|_)robe\d') { return 'srn_robe' }
