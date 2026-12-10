@@ -29,6 +29,8 @@ TOWEL_ON_APRON = (np.radians(-46), 0.14, 0.27)  # over a stiff leather apron: on
 # hung on the belt alone the walking thigh pushed the skirt through it). All of it over the skirt, which wraps
 # `bib.SPAN` (70 degrees) round: at -58 its back corner reached past the skirt onto the trousers and the thigh came
 # through it there
+TOWEL_LEG = 0.643  # metres from the Human male's waist to his knee: on a shorter leg (a Dwarf's) the towel is shorter
+# and narrower by as much, where its hem reached the thighs' swing and kicked out (2026-12-09)
 TOWEL_ROWS, TOWEL_COLUMNS = 20, 9
 TUCK = (0.42, 0.40, 0.012, 0.22, 13)  # a tucked towel (`tucked`): its width under the strap, the share of its length it fans
 # out over, metres its roll over the strap stands out, how much longer its outer corner hangs, its columns
@@ -139,6 +141,14 @@ def _opener(build, centre, bottom, worn, at_radius):
     corner = centre + out * frame['out'] - frame['right'] * plate[0] / 2 + frame['up'] * (plate_top - centre[2])
     _boxed(build, corner, frame, plate, 0.010, 'opener')
     return frame, corner, np.asarray(plate, float)
+
+
+def towel_on_apron(bones):
+    """`TOWEL_ON_APRON`, its width and length cut down with a body's legs (`TOWEL_LEG`)."""
+    at, width, length = TOWEL_ON_APRON
+    leg = float(np.asarray(bones['belt_g'])[2, 3] - np.asarray(bones['lshin_g'])[2, 3])
+    share = min(leg / TOWEL_LEG, 1.0)
+    return at, width * share ** 0.5, length * share
 
 
 def _towel(build, centre, top, worn, at_radius, marks, placed=None):

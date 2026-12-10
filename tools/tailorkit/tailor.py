@@ -2215,7 +2215,7 @@ def run(output, body_pack, body_textures, number, xatlas, *, body='pmh0', game=N
     if blender is not None:
         apron_v, notes['apron draped'] = bib.fallen(blender, apron_v, apron_f, apron_marks, worn)
     belt_v, belt_f, belt_roles, belt_marks = utility.made(bones, joined([worn, (apron_v, apron_f)]), tuple(garments['belt']['pieces']),
-                                                        utility.TOWEL_ON_APRON if garments['apron']['material'] == 'leather' else None)
+                                                        utility.towel_on_apron(bones) if garments['apron']['material'] == 'leather' else None)
     channels = bib.LEATHER_CHANNELS if garments['apron']['material'] == 'leather' else bib.BELT_CHANNELS
     # the shade each piece lies in: the whole outfit and the body's neck, forearms and hands
     scene = joined([(part['v'], part['f']) for part in parts.values()] + [(apron_v, apron_f), (belt_v, belt_f)]

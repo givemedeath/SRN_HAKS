@@ -99,13 +99,14 @@ def made(bones, worn, chest, cut=None):
     the strap goes over); `marks` what painting reads: the waist, the hem round the skirt, the bib's outline. `cut` is
     the design's apron (`design`, the street vendor's by default): its material (leather hangs stiffer, `LEATHER_FOLD`),
     its straps round the neck or crossed behind (`crossback`), its pockets, badge and bow."""
-    from . import design, tailor
+    from . import design, tailor, utility
     cut = design.DEFAULTS['apron']['bib apron'] if cut is None else cut
     fold_depth = FOLD * (LEATHER_FOLD if cut['material'] == 'leather' else 1.0)
     centre = np.asarray(bones['belt_g'], float)[:3, 3]
     pivot = np.asarray(bones['neck_g'], float)[:3, 3]
     hip, knee = float(np.asarray(bones['lthigh_g'])[2, 3]), float(np.asarray(bones['lshin_g'])[2, 3])
     waist = centre[2]
+    room = max((waist - knee) / utility.TOWEL_LEG, 1.0) ** 2 if cut['material'] == 'leather' else 1.0  # a Troll's thighs swing wider
     build = Builder(ROLES)
     # the skirt: columns round the front, each hung from the waist, pushed out by what is worn under it, folds at the hem
     hem = hip - HEM * (hip - knee)
@@ -184,7 +185,7 @@ def made(bones, worn, chest, cut=None):
     v, f, role = build.mesh()
     inside, outside = (np.concatenate(side) for side in zip(*build.twins))
     marks = {'twins': (inside, outside), 'waist': waist, 'centre': centre, 'hem': hem_line, 'top': top, 'bib_top': bib_top, 'bib': (zs, half),
-             'badge': (top_left, BADGE), 'knot': tie_knot, 'cut': cut, 'pockets': pockets(cut, bib_top, waist, half)}
+             'badge': (top_left, BADGE), 'knot': tie_knot, 'cut': cut, 'room': room, 'pockets': pockets(cut, bib_top, waist, half)}
     return v, f, role, marks
 
 
@@ -198,7 +199,7 @@ def crossed(corner, side, bones, worn):
     over_x = pivot[0] + CROSS[0] * (shoulder[0] - pivot[0])
     top = shoulder[2] + 0.15
     waypoints = np.array([corner, [over_x, pivot[1] + 0.05, corner[2] + 0.06], [over_x, pivot[1], top], [over_x, pivot[1] - 0.06, corner[2] + 0.02],
-                          [centre[0] - side * CROSS[1], centre[1] - 0.15, centre[2] + 0.03]])
+                          [centre[0] - side * CROSS[1], centre[1] - 0.15, centre[2] - 0.004]])  # under the belt
     lengths = np.linalg.norm(np.diff(waypoints, axis=0), axis=1)
     at = np.concatenate([[0.0], np.cumsum(lengths)])
     path = np.stack([np.interp(np.linspace(0.0, at[-1], CROSS[2]), at, waypoints[:, k]) for k in range(3)], axis=1)
@@ -207,15 +208,41 @@ def crossed(corner, side, bones, worn):
     axis = np.column_stack([np.full(len(path), pivot[0]), np.full(len(path), pivot[1]), np.minimum(path[:, 2], shoulder[2]) - 0.12])
     axis[:, 0] = path[:, 0] * 0.6 + pivot[0] * 0.4
     ways = _unit(axis - path)
+    # down the back, below the shoulder, straight from behind: aimed at the neck's axis, which lies near a broad back's surface, the strap was
+    # turned on its edge or laid inside the shirt (Trolls, Orcs, Dwarves, 2026-12-09)
+    crest = int(np.argmax(path[:, 2]))
+    behind = np.where(np.arange(len(path)) > crest, np.clip((shoulder[2] - 0.01 - path[:, 2]) / 0.08, 0.0, 1.0), 0.0)[:, None]
+    ways = _unit((1 - behind) * ways + behind * np.array([0.0, 1.0, 0.0]))
     origins = path - 0.5 * ways
     distance, _ = lanyard.hits(origins, ways, *worn)
     laid = origins + (np.where(np.isfinite(distance), distance, 0.5) - STRAP[2] - STRAP[1])[:, None] * ways
     laid[0] = corner
+    met = np.isfinite(distance) | (np.arange(len(path)) == 0)  # a point over nothing is drawn between those that lie on it
+    laid = np.stack([np.interp(np.arange(len(path)), np.flatnonzero(met), laid[met, k]) for k in range(3)], axis=1)
     outward = -ways
     outward[0] = [0.0, 1.0, 0.0]  # at the corner it lies on the bib's face
     for _ in range(6):
         outward[1:-1] = (outward[:-2] + 2 * outward[1:-1] + outward[2:]) / 4
-    return _evened(laid, rounds=6), outward
+    return _cleared(_evened(laid, rounds=6), outward, worn), outward
+
+
+def _cleared(path, outward, worn, rounds=3, reach=0.3):
+    """A strap's `path` brought out along `outward` wherever evening it, or the width of the strap, sank it into what is
+    worn (a Troll's broad back hid both straps, 2026-12-09); its first point, at the bib, is kept."""
+    path = np.array(path, float)
+    for _ in range(rounds):
+        across = _unit(np.cross(_unit(np.gradient(path, axis=0)), outward))
+        sunk = np.zeros(len(path))
+        for share in (-0.5, 0.0, 0.5):
+            origins = path + share * STRAP[0] * across + reach * outward
+            distance, _ = lanyard.hits(origins, -outward, *worn)
+            sunk = np.maximum(sunk, np.where(np.isfinite(distance), reach - distance + STRAP[2], 0.0))
+        sunk[0] = 0.0
+        padded = np.pad(sunk, 1, mode='edge')
+        sunk = np.maximum(sunk, (padded[:-2] + 2 * sunk + padded[2:]) / 4)
+        sunk[0] = 0.0
+        path = path + sunk[:, None] * outward
+    return path
 
 
 def _slider(build, path, outward):
@@ -365,6 +392,12 @@ SIDE_ROOM = 0.025  # metres a skirt kept as made stands further out at its side 
 FRONT_ROOM = 0.008  # and all across: a thigh came through its front (pfh0, 2026-12-08)
 
 
+def _room():
+    """(rows, columns, 1) metres a skirt stands further out, more toward its sides, none at its top under the waistband."""
+    side = FRONT_ROOM + (np.abs(np.linspace(-1.0, 1.0, COLUMNS)) ** 2)[None, :, None] * SIDE_ROOM
+    return side * np.clip(np.arange(ROWS) / 3.0, 0.0, 1.0)[:, None, None]
+
+
 def fallen(blender, v, f, marks, worn):
     """(vertices, moved): the apron with its skirt let fall as canvas in Blender (`drape`) over `worn`, held at the
     waist, its inside laid `THICK` under its outside again and its hem (`marks`) read anew; how far it moved at the
@@ -390,12 +423,14 @@ def fallen(blender, v, f, marks, worn):
     moved = float(np.abs(out - v[o]).max())
     if moved > FALL_LIMIT:  # the cloth blew up (the female hips, 17-49 cm, 2026-12-06): the skirt stays as made,
         # with room at its sides, where the trousers came through it as the hips turned (user, 2026-12-07)
-        side = FRONT_ROOM + (np.abs(np.linspace(-1.0, 1.0, COLUMNS)) ** 2)[None, :, None] * SIDE_ROOM
-        side = side * np.clip(np.arange(ROWS) / 3.0, 0.0, 1.0)[:, None, None]  # none at its top, under the waistband
+        side = marks.get('room', 1.0) * _room()
         out_dir = v[o] - v[i_]
         out_dir /= np.maximum(np.linalg.norm(out_dir, axis=-1, keepdims=True), 1e-12)
         v[o], v[i_] = v[o] + side * out_dir, v[i_] + side * out_dir
         return v, round(-moved, 4)
+    if marks['cut']['material'] == 'leather':  # stiff, it does not close on the hips: draped close, the thighs came
+        # through its sides just below the hip joint, standing (Trolls, Orcs, 2026-12-09)
+        out = out + marks['room'] * _room() * normal
     v[o] = out
     v[i_] = out - THICK * normal
     marks['hem'] = (marks['hem'][0], out[-1, :, 2].copy())
