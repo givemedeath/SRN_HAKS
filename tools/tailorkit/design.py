@@ -77,7 +77,7 @@ CHOICES = {
 PIECES = {'leather belt': ('towel', 'opener')}  # the pieces of a belt that takes only some of them
 # The least and the most a number may be: a share of a limb, metres, or how soiled.
 RANGES = {
-    ('shirt', 'sleeve.to'): (0.2, 1.0), ('shirt', 'stripe.below_neck'): (0.0, 1.0), ('shirt', 'stripe.width'): (0.001, 0.3),
+    ('shirt', 'sleeve.to'): (0.3, 1.0), ('shirt', 'stripe.below_neck'): (0.0, 1.0), ('shirt', 'stripe.width'): (0.001, 0.3),
     ('shirt', 'stripe.sleeve_from'): (0.0, 0.5), ('forearms', 'from'): (0.05, 0.9), ('apron', 'dirt'): (0.0, 1.0),
 }
 GARMENTS = tuple(DEFAULTS)
@@ -155,7 +155,7 @@ def validate(document):
     sheet = document.get('sheet')
     require(isinstance(sheet, dict) and isinstance(sheet.get('name'), str) and sheet['name'], f'{model}: it names the sheet it was read from')
     look = document.get('look')
-    require('look' not in document or isinstance(look, str) and (REPO / look).is_file(), f'{model}: its look {look!r} is no file of the repository')
+    require('look' not in document or isinstance(look, str) and (REPO / look).is_file() and not Path(look).is_absolute() and (REPO / look).resolve().is_relative_to(REPO), f'{model}: its look {look!r} is no file of the repository')
     wear = document.get('wear', 0.5)
     require(isinstance(wear, (int, float)) and not isinstance(wear, bool) and 0.0 <= wear <= 1.0, f'{model}: wear is 0-1')
     given = document.get('garments')

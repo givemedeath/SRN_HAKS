@@ -2232,9 +2232,11 @@ def run(output, body_pack, body_textures, number, xatlas, *, body='pmh0', game=N
     belt_ao = occlusion(belt_v, utility.normals_of(belt_v, belt_f, belt_roles), scene)
     apron_ao = occlusion(apron_v, bib.normals_of(apron_v, apron_f, apron_roles), scene)
     # worn alone the apron lies in no shade of the utility belt: it left a dark band under the waistband (2026-12-08)
-    bare = joined([(part['v'], part['f']) for part in parts.values()] + [(apron_v, apron_f)]
-                  + [tuple(np.asarray(a) for a in skin[t][:2]) for t in ('neck', 'forel', 'forer', 'handl', 'handr') if t not in parts])
-    apron_alone_ao = occlusion(apron_v, bib.normals_of(apron_v, apron_f, apron_roles), bare)
+    apron_alone_ao = None
+    if not all(one['belt'] for one in designed['variants']):
+        bare = joined([(part['v'], part['f']) for part in parts.values()] + [(apron_v, apron_f)]
+                      + [tuple(np.asarray(a) for a in skin[t][:2]) for t in ('neck', 'forel', 'forer', 'handl', 'handr') if t not in parts])
+        apron_alone_ao = occlusion(apron_v, bib.normals_of(apron_v, apron_f, apron_roles), bare)
     laid = {token: laid_part(xatlas, token, part, marks, own, bones, wear, leg_at) for token, part in parts.items()}
     names = {token: write_part(ascii_dir, written, body, token, number, laid[token], bones) for token in laid}
     # the apron and the utility belt together on the belt slot (the apron a skin), the neck slot left to the cap

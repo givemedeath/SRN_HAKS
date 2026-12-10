@@ -64,6 +64,8 @@ class DesignTest(unittest.TestCase):
                        lambda d: d['garments']['robe'][0].update(number=3),
                        lambda d: d.update(look='docs/armorkit/looks/nobody.json'),
                        lambda d: d.update(look=5),
+                       lambda d: d.update(look=str(design.REPO / d['look'])),
+                       lambda d: d['garments']['shirt']['sleeve'].update(to=0.2),
                        lambda d: d.update(wear=True),
                        lambda d: d.update(variants=None),
                        lambda d: d.update(number=12)):
