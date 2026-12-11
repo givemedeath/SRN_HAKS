@@ -113,7 +113,8 @@ class SetTests(unittest.TestCase):
         (self.root / 'yard-meshy.json').write_text(json.dumps({'set': 'yard', 'prefix': 'yd', 'props': {'sign': {'triangles': 2000}}}), encoding='utf-8')  # a plan is no built set
         found = reference.register(self.root); self.assertEqual((found['make'], found['built'], found['reuse']), (1, 2, 1))
         for props, message in (({'set': 'yard', 'props': {'crane': {'shape': 'slab'}}}, 'not a made prop'), ({'props': {'kerb': {'shape': 'slab', 'of': 'dock/kerb'}}}, 'not a made prop'),
-                               ({'props': {'again': {'shape': 'sign', 'of': 'dock/sign'}}}, 'builds too')):
+                               ({'props': {'again': {'shape': 'sign', 'of': 'dock/sign'}}}, 'builds too'),
+                               ({'props': {'lost': {'shape': 'sign'}}}, 'more-built.json: lost says which prop it builds'), ({'props': {'lost': {'shape': 'sign', 'of': ['dock', 'sign']}}}, 'says which prop')):
             built('more', props)
             with self.assertRaisesRegex(ValueError, message):
                 reference.register(self.root)

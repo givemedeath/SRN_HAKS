@@ -198,7 +198,9 @@ def register(folder):
             props.update({f'{path.stem}/{name}': asset for name, asset in load_set(path)['assets'].items() if asset['kind'] == 'prop'})
         elif isinstance(data.get('props'), dict) and data['props'] and all(isinstance(one, dict) and 'shape' in one for one in data['props'].values()):
             for name, one in data['props'].items():
-                key = one.get('of', f"{data.get('set')}/{name}")
+                key = one.get('of', f"{data['set']}/{name}" if isinstance(data.get('set'), str) else None)
+                require(isinstance(key, str) and len(key.split('/')) == 2 and all(key.split('/')),
+                        f'{path.name}: {name} says which prop it builds as "of": "<sheet>/<prop>", where its file names no set')
                 require(key not in coded, f'{path.name}: {name} builds {key}, which {coded.get(key)} builds too')
                 coded[key] = f'{path.name}: {name}'
     for key, where in coded.items():

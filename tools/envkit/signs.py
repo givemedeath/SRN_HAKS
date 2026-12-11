@@ -45,6 +45,8 @@ REACH = 0.25  # between a wall plate and the near end of the panel on its arm
 LAMP_BAR = (0.8, 0.14, 0.05)  # a lamp bar's share of the panel's width, its reach out of the face and its height
 NEON = {'saturation': 0.5, 'value': 0.5}  # what of a neon sign's face is light: its bright, coloured tubes
 FACE = {'gain': 0.4}  # a lit panel's whole face, dimmed: at full strength its picture washes out by night
+SKIN = 0.02  # how far a lit box stands out of the face it lights
+HAIR = 0.002  # how far it reaches into the sign behind that face
 
 
 def bands():
@@ -52,6 +54,7 @@ def bands():
     found, row = {}, 0
     for name, share in BANDS:
         rows = int(SIZE * share); found[name] = (row, row + rows); row += rows
+    found[BANDS[-1][0]] = (found[BANDS[-1][0]][0], SIZE)  # the last band takes the rows the shares leave: none is left black
     return found
 
 
@@ -74,6 +77,9 @@ def check(name, spec):
     post = spec.get('post', POST)
     require(number(post, 0.02, 0.5) and number(spec.get('clear', 0), 0, 12), f'{name}: post is 0.02 to 0.5 metres and clear 0 to 12')
     require(mount != 'posts' and mount != 'feet' or post <= size[0] / 4, f'{name}: its posts are too thick for its width')
+    clear = spec.get('clear', CLEAR.get(mount, 0.0))
+    require(mount != 'pole' or clear > 0, f'{name}: a sign on a pole is clear of the ground')
+    require(mount != 'feet' or clear >= post, f'{name}: a sign on feet is clear of the ground by its feet at least: clear {clear}, post {post}')
     base = spec.get('base')
     require(base is None or isinstance(base, list) and len(base) == 3 and all(number(one, 0.05, 20) for one in base) and base[0] >= size[0] and base[1] >= size[1],
             f'{name}: base is the plinth\'s [width, depth, height], no smaller than the panel that stands on it')
@@ -98,11 +104,9 @@ def layout(spec):
             tubes.append(((middle, 0.0, 0.0), (middle, 0.0, foot + tall + post / 2), post / 2))
             boxes.append(((middle - 1.25 * post, -1.25 * post, 0.0), (middle + 1.25 * post, 1.25 * post, post / 4), 'steel', False))  # its foot plate
     if mount == 'pole':
-        require(clear > 0, 'A sign on a pole is clear of the ground')
         tubes.append(((0.0, 0.0, 0.0), (0.0, 0.0, foot), post / 2))
         boxes.append(((-1.25 * post, -1.25 * post, 0.0), (1.25 * post, 1.25 * post, post / 4), 'steel', False))
     if mount == 'feet':
-        require(clear >= post, 'A sign on feet is clear of the ground by its feet at least')
         reach = max(4 * depth, 0.4)
         for side in (-1, 1):
             middle = side * width * 0.35
@@ -186,16 +190,21 @@ def mesh(spec):
 
 
 def lit(spec):
-    """The lit boxes of the sign as it is built, as a game set states them: its face where the set says it is lit (the
-    whole face of a lit panel, the bright tubes of a neon sign), and the light under its lamp bar."""
-    parts = layout(spec); found = []; skin = 0.02
+    """The lit boxes of the sign as it is built, as a game set states them: each face that shows the picture where the
+    set says it is lit (the whole face of a lit panel, the bright tubes of a neon sign), and the light under its lamp
+    bar. A box holds every texel within it, its bounds too, so each lies on its one face and takes in no more of what
+    meets that face than HAIR: a box through the panel lit its plain edges and the top of its plinth, and a lamp's box
+    that began on the face lit the strip of the picture under the bar."""
+    parts = layout(spec); found = []
     (x0, y0, z0), (x1, y1, z1) = parts['panel']; lift = -parts['low']
     if spec.get('lit'):
-        back = y0 - skin if double(spec) else (y0 + y1) / 2
-        found.append({'part': 'face', 'box': [[x0, back, z0 + lift], [x1, y1 + skin, z1 + lift]], **(NEON if spec['lit'] == 'neon' else FACE)})
+        how = NEON if spec['lit'] == 'neon' else FACE
+        found.append({'part': 'face', 'box': [[x0, y1 - HAIR, z0 + lift], [x1, y1 + SKIN, z1 + lift]], **how})
+        if double(spec):
+            found.append({'part': 'back face', 'box': [[x0, y0 - SKIN, z0 + lift], [x1, y0 + HAIR, z1 + lift]], **how})
     if parts['lamp']:
-        low, high = parts['lamp']
-        found.append({'part': 'lamp bar, the light under it', 'box': [[low[0], low[1], low[2] + lift - skin], [high[0], high[1], low[2] + lift + skin]]})
+        low, high = parts['lamp']; edge = 2 * HAIR  # inside the bar's outline and in front of the face
+        found.append({'part': 'lamp bar, the light under it', 'box': [[low[0] + edge, low[1] + edge, low[2] + lift - SKIN], [high[0] - edge, high[1] - edge, low[2] + lift + HAIR]]})
     return [{**part, 'box': [[round(float(value), 4) for value in corner] for corner in part['box']]} for part in found]
 
 
@@ -212,6 +221,8 @@ def maps(spec, image, name='sign'):
             past = float((built.rectify(ground, spec[face], SIZE, bottom - top)[..., 0] > 0.5).mean())
             require(past <= built.BACKGROUND, f"{name}: the {face} face reaches past the sign into the picture's background ({past:.1%} of it); move its corners in")
     top, bottom = rows['front']; front = colour[top:bottom].copy()
+    if 'foot' not in spec:  # the band under the face is not shown: it repeats the face's last row, so no smaller copy of the maps pulls black into the face's foot
+        colour[rows['foot'][0]:rows['foot'][1]] = front[-1]
     soft = built._blurred(front, SIZE // 8); rng = np.random.default_rng(0)
     rough = float((front.mean(axis=2) - built._blurred(front, 4).mean(axis=2)).std())
     grain = rough * (0.7 * track._noise(len(front), SIZE, rng, 2) + 0.7 * track._noise(len(front), SIZE, rng, 9))

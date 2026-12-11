@@ -61,11 +61,20 @@ class SignsTest(unittest.TestCase):
         self.assertEqual(signs.lit(WALL), [])
         face = signs.lit({**WALL, 'lit': 'face'})
         self.assertEqual(len(face), 1); low, high = face[0]['box']
-        self.assertEqual(low[1], 0.0); self.assertGreater(high[1], 0.06)  # one face: the box stops short of the plain back
-        self.assertNotIn('saturation', face[0])
+        self.assertAlmostEqual(low[1], 0.06 - signs.HAIR); self.assertGreater(high[1], 0.06)  # on the face alone: the plain edges and back are outside it
+        self.assertNotIn('saturation', face[0]); self.assertEqual(face[0]['gain'], signs.FACE['gain'])
         both = signs.lit({**SPECS['posts'], 'lit': 'neon', 'lamp': True})
-        self.assertLess(both[0]['box'][0][1], -0.06); self.assertEqual(both[0]['saturation'], signs.NEON['saturation'])
-        self.assertEqual(both[0]['box'][0][2], 1.0); self.assertAlmostEqual(both[1]['box'][0][2], 2.0 - 0.02)
+        self.assertEqual([part['part'] for part in both], ['face', 'back face', 'lamp bar, the light under it'])  # a second face has a box of its own
+        self.assertLess(both[1]['box'][0][1], -0.06); self.assertAlmostEqual(both[1]['box'][1][1], -0.06 + signs.HAIR)
+        self.assertEqual(both[0]['saturation'], signs.NEON['saturation']); self.assertEqual(both[0]['box'][0][2], 1.0)
+        lamp = both[2]['box']; self.assertAlmostEqual(lamp[0][2], 2.0 - signs.SKIN)
+        self.assertGreater(lamp[0][1], 0.06); self.assertLess(lamp[1][2], 2.0 + 0.01)  # in front of the face, and no higher than the bar's underside
+        # What each box holds of the mesh: a face's box only corners on that face's plane, the lamp's no corner at all.
+        vertices, normals, uvs, faces = signs.mesh({**SPECS['posts'], 'lamp': True}); rows = signs.bands()
+        held = lambda box: (vertices >= np.asarray(box[0]) - 1e-9).all(1) & (vertices <= np.asarray(box[1]) + 1e-9).all(1)
+        for part, plane in zip(both[:2], (0.06, -0.06)):
+            self.assertGreaterEqual(int(held(part['box']).sum()), 4); self.assertTrue(np.allclose(vertices[held(part['box']), 1], plane))
+        self.assertEqual(int(held(lamp).sum()), 0)  # its corners are outside the box, which lies within the underside
         vertices, normals, uvs, faces = signs.mesh({**WALL, 'lamp': True}); rows = signs.bands()
         lamp = uvs[:, 1] * signs.SIZE >= rows['lamp'][0]
         self.assertEqual(int(lamp.sum()), 4); self.assertTrue((normals[lamp, 2] < -0.5).all())  # the light is the bar's underside
@@ -77,6 +86,23 @@ class SignsTest(unittest.TestCase):
         self.assertTrue((face[..., 2].mean() > 0.5) and face[10:-10, 10:200, 0].mean() > 0.6)  # blue, the red mark at its left
         top, bottom = rows['steel']; self.assertTrue((found['metallic'][top:bottom] > 0.5).all()); self.assertTrue((found['metallic'][:top] == 0).all())
         self.assertTrue(np.allclose(found['base_color'][rows['lamp'][0] + 2], np.asarray(signs.LAMP) / 255, atol=0.01))
+        self.assertEqual(rows['lamp'][1], signs.SIZE); self.assertTrue(np.allclose(found['base_color'][-1], np.asarray(signs.LAMP) / 255, atol=0.01))  # no row left black
+        top, bottom = rows['foot']; self.assertTrue(np.allclose(found['base_color'][top:bottom], face[-1]))  # an unused band repeats the face's last row
+
+    def test_a_plinth_shows_the_part_of_the_picture_the_set_states(self):
+        image = picture(); ImageDraw.Draw(image).rectangle([36, 155, 364, 180], fill=(230, 200, 30))  # a yellow plinth under the board
+        spec = {**SPECS['ground'], 'foot': [[0.1, 0.8], [0.9, 0.8], [0.9, 0.88], [0.1, 0.88]]}
+        signs.check('pylon', spec); found = signs.maps(spec, image); rows = signs.bands(); top, bottom = rows['foot']
+        self.assertTrue((found['base_color'][top:bottom, :, 0] > 0.8).all() and (found['base_color'][top:bottom, :, 2] < 0.2).all())
+        vertices, normals, uvs, faces = signs.mesh(spec); band = (uvs[:, 1] * signs.SIZE >= top) & (uvs[:, 1] * signs.SIZE <= bottom)
+        self.assertEqual(int(band.sum()), 8); self.assertTrue((abs(normals[band, 1]) > 0.5).all()); self.assertTrue((vertices[band, 2] <= 0.2 + 1e-9).all())  # its front and back
+        self.assertEqual(sorted(set(uvs[band, 0].round(6))), [0.0, 1.0])  # the picture whole across it
+        self.assertEqual(int(((uvs[:, 1] * signs.SIZE >= top) & (uvs[:, 1] * signs.SIZE <= bottom)).sum()), 8)
+        plain = signs.mesh(SPECS['ground']); self.assertFalse(((plain[2][:, 1] * signs.SIZE >= top) & (plain[2][:, 1] * signs.SIZE < bottom)).any())  # steel where no foot is stated
+        with self.assertRaisesRegex(ValueError, 'background'):
+            signs.maps({**spec, 'foot': [[0.1, 0.8], [0.9, 0.8], [0.9, 0.98], [0.1, 0.98]]}, image)
+        with self.assertRaisesRegex(ValueError, 'needs a base'):
+            signs.check('pylon', {**WALL, 'mount': 'ground', 'foot': spec['foot']})
         with self.assertRaisesRegex(ValueError, 'background'):
             signs.maps({**WALL, 'front': [[0.02, 0.1], [0.98, 0.1], [0.98, 0.9], [0.02, 0.9]]}, picture())
 
@@ -88,6 +114,13 @@ class SignsTest(unittest.TestCase):
             signs.check('sign', {**SPECS['ground'], 'base': [0.5, 0.5, 0.2]})  # a plinth narrower than its panel
         with self.assertRaises(ValueError):
             signs.check('sign', {key: value for key, value in WALL.items() if key != 'front'})
+        signs.check('sign', {**WALL, 'of': 'yard/sign'})
+        for of in ('sign', 'yard/', 'a/b/c', ['yard', 'sign']):
+            with self.assertRaisesRegex(ValueError, 'of is the'):
+                signs.check('sign', {**WALL, 'of': of})
+        for spec, message in (({**SPECS['pole'], 'clear': 0}, 'a pole is clear'), ({**SPECS['feet'], 'post': 0.5, 'size': [3.0, 0.12, 1.0]}, 'feet is clear')):  # refused by name, before anything is built
+            with self.assertRaisesRegex(ValueError, 'sign: a sign on ' + message):
+                signs.check('sign', spec)
 
     def test_build_writes_a_folder_a_game_set_reads(self):
         with tempfile.TemporaryDirectory() as scratch:

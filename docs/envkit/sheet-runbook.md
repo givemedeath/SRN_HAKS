@@ -14,6 +14,7 @@ the game install folder (the one holding `data/`). Everything under `output/` is
 | `tools/envkit/sets/<sheet>.json` | the sheet, and each asset's crop box, kind, type and subject; `same` where another sheet's model serves, `skip` where it is not made at all |
 | `tools/envkit/sets/<sheet>-meshy.json` | the plan: which assets go through Meshy, at what triangle target, under which ledger keys |
 | `tools/envkit/sets/<sheet>-built.json` | the flat props built here instead of generated: each one's shape, size, reference and the corners of the faces its picture shows |
+| `tools/envkit/sets/signs-built.json`, `signs-game.json` | the signs of every sheet, built here: each one's mount, size, reference and face, and the game set of them all (see "Signs, built") |
 | `tools/envkit/sets/<sheet>-game.json` | each generated model's height, name, lit parts, retouching, and the building's tiles and door |
 
 ## 1. References
@@ -187,7 +188,7 @@ That reads as worn concrete on the ground; a face that must be crisp wants a ref
 A sign is built, not generated (user, 2026-12-10: signs are the first prop family built in code): a box whose face is
 its redrawn reference picture, on the mount its sheet draws (`tools/envkit/signs.py`). Nothing is lettered in code. The
 signs of every sheet are one built set, `tools/envkit/sets/signs-built.json`, one output root, `output/envkit/signs`,
-and one game set, `tools/envkit/sets/signs-game.json`:
+and one game set, `tools/envkit/sets/signs-game.json`, which is written when the signs are registered in the pack:
 
 ```
 envkit reference --set tools/envkit/sets/<sheet>.json --sheets <sheets> --output output/envkit/signs/references/<sheet> --bindings <bindings> --asset <sign>
@@ -213,7 +214,8 @@ the face is cut from 2048 pixels or more. A sign of the built set states `"shape
 - `steel`: the colour of posts, arms and a plain plinth, read off the picture.
 
 `built.json` gives the model's `height` and its `lit` boxes, which the game set copies (with `"square": false`, and
-both in `measuredAt`, as a bar piece does). A sign's light is `"light": null`: it glows and does not light the
+both in `measuredAt`, as a bar piece does), each box raised by the sign's `lift`. A lit box lies on one face of the
+panel: a box through the panel lights its plain edges too. A sign's light is `"light": null`: it glows and does not light the
 street; one drawn with floodlights of its own takes a light at the lamp, as any lit prop does. A sign that is no
 box (a cut-out shape, bare neon tubes, a broken slab, a truss) is still generated.
 
@@ -652,7 +654,8 @@ envkit onboard revise  --decisions <scratch>/decisions.txt
 ```
 
 `envkit props` lists the props of every onboarded sheet by type and refuses any shared type without a declared `same`,
-`variant` or `skip` relation. Its last line counts what is to make, what is reused and what is not made.
+`variant` or `skip` relation. Its last line counts what is to make, what is built in code (a prop a built set names:
+a slab, a panel, a sign), what is reused and what is not made.
 
 An asset that is not made at all states `"skip"` with one line of why (`reference.SKIP`; user, 2026-12-10). It is for
 what `same` cannot say, since `same` names an envkit prop of the same type: a building that repeats a made building
