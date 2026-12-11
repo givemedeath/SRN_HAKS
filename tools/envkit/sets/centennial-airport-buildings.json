@@ -1,0 +1,17 @@
+{
+  "sheet": {
+    "file": "49b_centennial_airport_buildings.png",
+    "sha256": "721894991a05b4a4179748f1d0c9bbb647c84fca3a49e4106c1e00baf9796854",
+    "size": [4464, 4472]
+  },
+  "assets": {
+    "executive-terminal-front": {"kind": "building", "drawn": true, "subject": "two-storey grey concrete airport executive terminal with a glazed atrium under an overhanging timber-soffit roof and a chevron logo over CENTENNIAL AIRPORT DENVER", "box": [40, 40, 1814, 927], "slab": false},
+    "executive-terminal-rear": {"kind": "building", "drawn": true, "subject": "the same terminal from its land side: grey concrete panels with a band of windows, a small glazed entrance under a canopy and a service door", "box": [1854, 40, 3628, 927], "slab": false},
+    "hangar-front": {"kind": "building", "drawn": true, "subject": "wide grey panelled aircraft hangar with a shallow pitched roof, a closed sectional door with hazard stripes and the letters H3 on its gable", "box": [40, 967, 1814, 1854], "slab": false},
+    "hangar-rear": {"kind": "building", "drawn": true, "subject": "the same hangar from behind: a plain gable wall with a band of high windows, two roll-up service doors and a man door", "box": [1854, 967, 3628, 1854], "slab": false},
+    "customs-cargo-front": {"kind": "building", "drawn": true, "subject": "long low grey concrete customs and cargo building with five roll-up dock doors, a band of windows above and rooftop units, a radome and antennas", "box": [40, 1894, 2212, 2618], "slab": false},
+    "customs-cargo-rear": {"kind": "building", "drawn": true, "subject": "the same customs and cargo building from behind: three dock doors, the same window band and a staff door", "box": [2252, 1894, 4424, 2618], "slab": false},
+    "control-tower-front": {"kind": "building", "drawn": true, "subject": "tall grey concrete air traffic control tower with a strip of lit windows and an octagonal glazed cab under beacons and antennas", "box": [40, 2658, 1064, 4194], "slab": false},
+    "control-tower-rear": {"kind": "building", "drawn": true, "subject": "the same control tower from behind: plain concrete with a caged service ladder under the glazed cab", "box": [1104, 2658, 1991, 4432], "slab": false}
+  }
+}

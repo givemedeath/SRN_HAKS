@@ -93,6 +93,19 @@ with ChatGPT from one shared design, a warehouse front and rear, a loading platf
 the yard sheet's warehouse. Prompt such a set piece by piece in one conversation, after an overview, with the shared
 dimensions and materials in every prompt and each view's handedness named (which wall is on which side).
 
+A sheet whose building view is one wide scene of several buildings is drawn again as separate buildings the same way
+(user, 2026-12-10: Olympics, Centennial Airport, Union Station, Denver Nexus and Hub Access, each split into two to
+four). Propose the split first, and compare each building with the building views of every other set, so that none
+repeats one made or planned. Each building is drawn alone on white with the Codex CLI's image tool from the concept
+sheet: its front from the front left corner, then its rear from the sheet and that front, without fence, ground,
+vehicles or people. A block that joins another (a hall between wings) is told to end in a plain cut face after one
+bay, or it comes back with whole wings of its own. The pictures go into a companion sheet
+`<sheets>/NNb_<what>_buildings.png` with a set `<sheet>-buildings`: every view `"drawn": true` and `"slab": false`,
+named `<building>-front` and `<building>-rear`. The original set keeps its scene views, all skipped together
+(`Wide scene, replaced by the separate building references of <sheet>-buildings.`), and its props. The tool draws at
+about 1.6 megapixels (1774 by 887, 1536 by 1024), so `enlarge` doubles most of them before they are sent. The record
+is `docs/envkit/reviews/2026-12-11-wide-scene-redraws.txt`; none of the sixteen buildings has a plan yet.
+
 ```
 envkit enlarge --root <root> --bindings <root>/references/bindings.json
 ```
