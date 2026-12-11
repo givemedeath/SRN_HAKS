@@ -1836,8 +1836,8 @@ arrow show one face, so that it points one way.
 
 Checked in the game client from the converted files on 2026-12-11, by day and by night with a figure for scale: the
 GridGuide monument, the Eagle Security wall sign, the NeoNET pylon, the RTG network map and the Coffin Hotel neon
-sign. The NeoNET pylon stood dark by night as a neon sign and was made a lit face afterwards; that change and the
-other fifty-eight signs were not seen in the client, nothing was checked from the pack's files, and the glows were
+sign. The NeoNET pylon stood dark by night as a neon sign and was made a lit face afterwards; it was seen again by
+night that day, and both faces glow. The other fifty-eight signs were not seen in the client, nothing was checked from the pack's files, and the glows were
 not put out by script. The look in the game is not yet approved by the operator.
 
 Not made here: eight signs that are no box (the Aztechnology ruined slab, the Chavez casino sign and neon pylon, the
