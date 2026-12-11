@@ -119,8 +119,8 @@ def gable(wide, high, spec):
 
 def face_picture(name, spec, image):
     """(colour, background) of one face at its size in the maps: the face pulled out of `image` as an array (0-1), and
-    the share of it that is the picture's plain background. A gable wall is filled out past its roof lines with the
-    wall beside them, so that no background lies along the eaves."""
+    the share of it that is the picture's plain background. A gable wall is filled out past its roof lines, and over
+    any background left under them, with the wall beside it, so that no background lies along the eaves."""
     from PIL import Image
     spots, _ = layout(spec); _, _, wide, high = spots[name]; face = spec['faces'][name]; quad = _corners(image, face)
     top = high * (spec['size'][3] - spec['size'][2]) / spec['size'][3] if name in ('front', 'rear') else 0.0
@@ -132,8 +132,11 @@ def face_picture(name, spec, image):
     inside = gable(wide, high, spec) if name in ('front', 'rear') else np.ones((high, wide), bool)
     past = float((ground & inside).sum() / inside.sum())
     if name in ('front', 'rear'):  # each row's wall carried out to the picture's edges
-        columns = np.arange(wide)[None, :].repeat(high, 0); walled = inside.any(axis=1)  # a steep gable's top rows hold no wall: they take the middle column
-        first = np.where(walled, inside.argmax(axis=1), wide // 2); last = np.where(walled, wide - 1 - inside[:, ::-1].argmax(axis=1), wide // 2)
+        # The wall of a row is what lies under the roof lines and is not the picture's background: where the plane sets a
+        # roof line above the drawn one, the background between them is filled over as well (the hangar's rear gable
+        # kept a white line along its rakes, 2026-12-11). A row without wall, at a steep gable's peak, takes the middle column.
+        columns = np.arange(wide)[None, :].repeat(high, 0); wall = inside & ~ground; walled = wall.any(axis=1)
+        first = np.where(walled, wall.argmax(axis=1), wide // 2); last = np.where(walled, wide - 1 - wall[:, ::-1].argmax(axis=1), wide // 2)
         step = max(INSET, wide // 100)  # in from the roof line, past a drawing's soft edge
         columns = np.clip(columns, np.minimum(first + step, wide // 2)[:, None], np.maximum(last - step, wide // 2)[:, None]); colour = np.take_along_axis(colour, columns[..., None].repeat(3, 2), axis=1)
     return colour, past

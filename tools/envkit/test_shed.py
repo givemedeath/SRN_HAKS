@@ -56,6 +56,14 @@ class ShedTests(unittest.TestCase):
         self.assertGreater(colour[row, wide // 2, 0], 0.7); self.assertLess(colour[row, wide // 2, 1], 0.2)  # under the peak is wall
         self.assertGreater(colour[row, 2, 0], 0.6); self.assertLess(colour[row, 2, 1], 0.4)  # and so is what lies past the roof line
 
+    def test_background_under_a_roof_line_is_filled_over(self):
+        with tempfile.TemporaryDirectory() as folder:
+            pictures(folder); low = Image.open(Path(folder) / 'front.png').convert('RGB')
+        ImageDraw.Draw(low).polygon([(40, 160), (200, 40), (360, 160), (200, 52)], fill='white')  # the drawn roof edge lies under the stated one
+        colour, past = shed.face_picture('front', spec(), low); high, wide = colour.shape[:2]
+        self.assertGreater(past, 0.0); inside = shed.gable(wide, high, spec())
+        self.assertFalse(((colour.min(axis=2) > 0.6) & inside)[high // 10:].any())  # no white is left inside the wall
+
     def test_a_steep_gable_has_no_background_at_its_peak(self):
         steep = spec(size=[2.0, 8.0, 3.0, 9.0]); steep['faces']['front']['corners'] = [[0.1, 0.7], [0.9, 0.7], [0.9, 0.95], [0.1, 0.95]]
         across = np.linspace(0, 255, 400).astype(np.uint8)[None, :, None].repeat(400, 0).repeat(3, 2)  # a picture that differs from column to column
