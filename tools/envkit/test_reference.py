@@ -114,6 +114,7 @@ class SetTests(unittest.TestCase):
         found = reference.register(self.root); self.assertEqual((found['make'], found['built'], found['reuse']), (1, 2, 1))
         for props, message in (({'set': 'yard', 'props': {'crane': {'shape': 'slab'}}}, 'not a made prop'), ({'props': {'kerb': {'shape': 'slab', 'of': 'dock/kerb'}}}, 'not a made prop'),
                                ({'props': {'again': {'shape': 'sign', 'of': 'dock/sign'}}}, 'builds too'),
+                               ({'props': {'slip': {'shap': 'sign', 'of': 'dock/sign'}, 'more': {'shape': 'sign', 'of': 'yard/sign'}}}, 'more-built.json: slip states no shape'),
                                ({'props': {'lost': {'shape': 'sign'}}}, 'more-built.json: lost says which prop it builds'), ({'props': {'lost': {'shape': 'sign', 'of': ['dock', 'sign']}}}, 'says which prop')):
             built('more', props)
             with self.assertRaisesRegex(ValueError, message):

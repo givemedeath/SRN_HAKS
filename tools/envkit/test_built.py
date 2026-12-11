@@ -109,6 +109,15 @@ class BuiltTest(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, 'of is the'):
                 built.check('kerb', {**SLAB, 'of': of})
 
+    def test_a_prop_whose_name_is_no_safe_folder_name_is_refused(self):
+        from argparse import Namespace
+        from tools.envkit import __main__ as command
+        with tempfile.TemporaryDirectory() as temp:
+            temp = Path(temp); (temp / 'set.json').write_text(json.dumps({'props': {'kerb': SLAB, '../kerb': SLAB}}), encoding='utf-8')
+            with self.assertRaisesRegex(ValueError, 'safe IDs: ../kerb'):
+                command.command_built(Namespace(set=str(temp / 'set.json'), references=str(temp), output=str(temp / 'out'), prop=['kerb']))
+            self.assertFalse((temp / 'out').exists())  # before anything is built
+
     def test_the_shipped_built_sets_are_buildable(self):
         for path in sorted(Path(local.__file__).with_name('sets').glob('*-built.json')):
             for name, spec in json.loads(path.read_text(encoding='utf-8'))['props'].items():

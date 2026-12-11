@@ -269,6 +269,8 @@ def command_built(args):
     props = json.loads(Path(args.set).read_text(encoding='utf-8'))['props']
     unknown = sorted(set(args.prop) - set(props))
     require(not unknown, 'Not in the set: ' + ', '.join(unknown))
+    unsafe = sorted(name for name in props if reference.NAME.fullmatch(name) is None)  # a prop's name is its folder's
+    require(not unsafe, 'Built prop names must be safe IDs: ' + ', '.join(unsafe))
     for name in args.prop or props:
         sign = isinstance(props[name], dict) and props[name].get('shape') == 'sign'  # a sign says what the game set copies: its height and lit boxes
         record = (signs if sign else built).build(name, props[name], args.references, Path(args.output) / name)

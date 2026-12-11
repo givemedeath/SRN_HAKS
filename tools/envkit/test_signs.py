@@ -91,6 +91,9 @@ class SignsTest(unittest.TestCase):
         self.assertEqual(rows['lamp'][1], signs.SIZE); self.assertTrue(np.allclose(found['base_color'][-1], np.asarray(signs.LAMP) / 255, atol=0.01))  # no row left black
         top, bottom = rows['foot']; self.assertTrue(np.allclose(found['base_color'][top:bottom], face[-1]))  # an unused band repeats the face's last row
         gutter = signs.GUTTER; self.assertTrue(np.allclose(face[:gutter], face[gutter]) and np.allclose(face[-gutter:], face[-gutter - 1]))  # a band's gutters repeat its edge rows
+        self.assertTrue(np.allclose(face[:, :gutter], face[:, gutter:gutter + 1]) and np.allclose(face[:, -gutter:], face[:, -gutter - 1:-gutter]))  # and a picture's its edge columns
+        pictured = signs.mesh(WALL)[2]; shown = pictured[pictured[:, 1] * signs.SIZE < rows['front'][1]]
+        self.assertTrue(np.allclose([shown[:, 0].min(), shown[:, 0].max()], [gutter / signs.SIZE, 1 - gutter / signs.SIZE]))  # the face is drawn from between them
         vertices, normals, uvs, faces = signs.mesh({**SPECS['posts'], 'lamp': True}); rows_of = np.asarray(list(rows.values()), float)
         near = np.abs(uvs[:, 1][:, None, None] * signs.SIZE - rows_of[None]).min(axis=(1, 2))
         self.assertGreaterEqual(float(near.min()), gutter - 1e-6)  # nothing is drawn from within a gutter of a band's edge
@@ -102,7 +105,7 @@ class SignsTest(unittest.TestCase):
         self.assertTrue((found['base_color'][top:bottom, :, 0] > 0.8).all() and (found['base_color'][top:bottom, :, 2] < 0.2).all())
         vertices, normals, uvs, faces = signs.mesh(spec); band = (uvs[:, 1] * signs.SIZE >= top) & (uvs[:, 1] * signs.SIZE <= bottom)
         self.assertEqual(int(band.sum()), 8); self.assertTrue((abs(normals[band, 1]) > 0.5).all()); self.assertTrue((vertices[band, 2] <= 0.2 + 1e-9).all())  # its front and back
-        self.assertEqual(sorted(set(uvs[band, 0].round(6))), [0.0, 1.0])  # the picture whole across it
+        self.assertTrue(np.allclose(sorted(set(uvs[band, 0].round(6))), [signs.GUTTER / signs.SIZE, 1 - signs.GUTTER / signs.SIZE], atol=1e-5))  # the picture whole across it, within its side gutters
         self.assertEqual(int(((uvs[:, 1] * signs.SIZE >= top) & (uvs[:, 1] * signs.SIZE <= bottom)).sum()), 8)
         plain = signs.mesh(SPECS['ground']); self.assertFalse(((plain[2][:, 1] * signs.SIZE >= top) & (plain[2][:, 1] * signs.SIZE < bottom)).any())  # steel where no foot is stated
         with self.assertRaisesRegex(ValueError, 'background'):

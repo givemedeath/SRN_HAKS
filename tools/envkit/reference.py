@@ -186,9 +186,11 @@ def register(folder):
     on it. Adobe-patterned and scrap-built pieces stay variants of their own as a regional style.
 
     A prop built in code and not generated (a slab, a panel, a sign: `built`, `signs`) is told from the built sets
-    beside the concept sets (`<sheet>-built.json`, whose props have a `shape`): each makes the prop of its `set` that
-    it is named after, or the `<sheet>/<prop>` it states as `of`. It is counted as `built`, not as one to make; a
-    built prop that names no made prop of a sheet is refused, and so are two that make the same one.
+    beside the concept sets (`<sheet>-built.json` and, for the signs of every sheet, `signs-built.json`: a file whose
+    props state a `shape`): each makes the prop of its `set` that it is named after, or the `<sheet>/<prop>` it states
+    as `of`. It is counted as `built`, not as one to make; a built prop that names no made prop of a sheet is refused,
+    and so are two that make the same one, and a prop without a `shape` among those of a built set: passed over, it
+    would take the whole file's props back among those to make without a word.
 
     Returns {types: {type: {original, variant, same, skip}}, make, built, reuse, skip}."""
     props, coded = {}, {}
@@ -196,8 +198,9 @@ def register(folder):
         data = json.loads(path.read_text(encoding='utf-8'))
         if 'sheet' in data:  # game sets share the folder
             props.update({f'{path.stem}/{name}': asset for name, asset in load_set(path)['assets'].items() if asset['kind'] == 'prop'})
-        elif isinstance(data.get('props'), dict) and data['props'] and all(isinstance(one, dict) and 'shape' in one for one in data['props'].values()):
+        elif isinstance(data.get('props'), dict) and any(isinstance(one, dict) and 'shape' in one for one in data['props'].values()):
             for name, one in data['props'].items():
+                require(isinstance(one, dict) and 'shape' in one, f'{path.name}: {name} states no shape, as every prop of a built set does')
                 key = one.get('of', f"{data['set']}/{name}" if isinstance(data.get('set'), str) else None)
                 require(isinstance(key, str) and len(key.split('/')) == 2 and all(key.split('/')),
                         f'{path.name}: {name} says which prop it builds as "of": "<sheet>/<prop>", where its file names no set')

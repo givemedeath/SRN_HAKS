@@ -3,8 +3,8 @@ whose face is its reference picture, on the mount its sheet draws. Nothing is le
 out of the sign's chosen reference (`built.rectify`) from the four corners the set states, so the name, the emblem and
 the wear are the redrawn sheet's.
 
-A sign is a prop of a built set (`sets/<sheet>-built.json`) with `"shape": "sign"`, and `envkit built` writes it as it
-writes a slab or a panel: a model folder (model.glb, its four maps and built.json) that a game set reads by
+A sign is a prop of the signs' built set (`sets/signs-built.json`, one file for every sheet, each sign naming the
+sheet's prop it makes as `of`) with `"shape": "sign"`, and `envkit built` writes it as it writes a slab or a panel: a model folder (model.glb, its four maps and built.json) that a game set reads by
 `"source": "built/<name>"`. built.json states what the game set copies: the model's `height` and its `lit` boxes.
 
 Measures are in metres in the game's frame: x along the sign, y from its back (-) to its front (+), z up. The panel is
@@ -18,7 +18,9 @@ centred on x = y = 0. What holds it (`mount`):
 - `feet`: two legs under it, each on a foot that lies across it.
 - `arm`: it hangs under an arm that reaches out from a wall plate at -x, and is read from both sides of the arm.
 
-Every mount but `wall` shows the picture on both faces unless the set says `"double": false`."""
+Every mount but `wall` shows the picture on both faces unless the set says `"double": false`. Each face reads the
+right way round to whoever faces it, so an arrow on the back points the other way in the world than the one on the
+front: a sign that points somewhere has one face."""
 import hashlib
 import json
 from pathlib import Path
@@ -30,6 +32,8 @@ from . import built, fresh, local, require, track
 SIZE = built.SIZE
 # Rows kept off each edge of a band, filled with the band's own edge rows: two pixels hold at full size only, and the
 # third smaller copy of the maps already mixed a plinth's picture into the face's foot and the lamp's light into the steel.
+# A picture keeps as many columns off each side of the maps, filled with its own edge columns: the maps repeat, and its
+# left edge would otherwise take its right edge's colour.
 GUTTER = 8
 MOUNTS = ('wall', 'ground', 'posts', 'pole', 'feet', 'arm')
 LIT = ('face', 'neon')
@@ -146,12 +150,14 @@ def mesh(spec):
     is on the left of someone facing the front (+y), and on a second face it reads the right way round too."""
     rows = bands(); made = built._Mesh(); parts = layout(spec)
     v = lambda band, across: (rows[band][0] + GUTTER + across * (rows[band][1] - rows[band][0] - 2 * GUTTER)) / SIZE
+    left, right = GUTTER / SIZE, 1 - GUTTER / SIZE  # a picture's sides in the maps
 
     def box(low, high, band, floor=True, faces='xyz', lit=None):
         (x0, y0, z0), (x1, y1, z1) = low, high
         span = lambda length: min(length / 2.0, 1.0)  # a plain face takes two metres of its band's length at most
         if 'y' in faces:  # a plinth's front and back show its picture whole; its other faces are steel
-            shown = [(0.0, v(band, 1.0)), (1.0 if band == 'foot' else span(x1 - x0), v(band, 1.0)), (1.0 if band == 'foot' else span(x1 - x0), v(band, 0.0)), (0.0, v(band, 0.0))]
+            start, end = (left, right) if band == 'foot' else (0.0, span(x1 - x0))
+            shown = [(start, v(band, 1.0)), (end, v(band, 1.0)), (end, v(band, 0.0)), (start, v(band, 0.0))]
             made.quad([(x1, y1, z0), (x0, y1, z0), (x0, y1, z1), (x1, y1, z1)], shown, (0, 1, 0))
             made.quad([(x0, y0, z0), (x1, y0, z0), (x1, y0, z1), (x0, y0, z1)], shown, (0, -1, 0))
         band = 'steel' if band == 'foot' else band
@@ -182,7 +188,7 @@ def mesh(spec):
             made.fan([point + radius * out for out in ring[:-1]], [(0.5 * length, v('steel', 0.5))] * SIDES, facing)
 
     (x0, y0, z0), (x1, y1, z1) = parts['panel']
-    picture = [(0.0, v('front', 1.0)), (1.0, v('front', 1.0)), (1.0, v('front', 0.0)), (0.0, v('front', 0.0))]
+    picture = [(left, v('front', 1.0)), (right, v('front', 1.0)), (right, v('front', 0.0)), (left, v('front', 0.0))]
     made.quad([(x1, y1, z0), (x0, y1, z0), (x0, y1, z1), (x1, y1, z1)], picture, (0, 1, 0))
     back = picture if double(spec) else [(0.0, v('plain', 1.0)), (min((x1 - x0) / 2.0, 1.0), v('plain', 1.0)), (min((x1 - x0) / 2.0, 1.0), v('plain', 0.0)), (0.0, v('plain', 0.0))]
     made.quad([(x0, y0, z0), (x1, y0, z0), (x1, y0, z1), (x0, y0, z1)], back, (0, -1, 0))
@@ -222,9 +228,9 @@ def maps(spec, image, name='sign'):
     rows = bands(); colour = np.zeros((SIZE, SIZE, 3)); metallic = np.zeros((SIZE, SIZE)); roughness = np.full((SIZE, SIZE), float(spec.get('roughness', 0.9)))
     ground = Image.fromarray((~local.subject(image)).astype(np.uint8) * 255, 'L')
     for face in ('front', 'foot'):
-        if face in spec:  # the face between its band's gutters, which repeat its first and last rows
-            top, bottom = rows[face]; shown = built.rectify(image, spec[face], SIZE, bottom - top - 2 * GUTTER)
-            colour[top + GUTTER:bottom - GUTTER] = shown; colour[top:top + GUTTER] = shown[0]; colour[bottom - GUTTER:bottom] = shown[-1]
+        if face in spec:  # the face within its gutters, which repeat its edge rows and columns
+            top, bottom = rows[face]; shown = built.rectify(image, spec[face], SIZE - 2 * GUTTER, bottom - top - 2 * GUTTER)
+            colour[top:bottom] = np.pad(shown, ((GUTTER, GUTTER), (GUTTER, GUTTER), (0, 0)), mode='edge')
             past = float((built.rectify(ground, spec[face], SIZE, bottom - top)[..., 0] > 0.5).mean())
             require(past <= built.BACKGROUND, f"{name}: the {face} face reaches past the sign into the picture's background ({past:.1%} of it); move its corners in")
     top, bottom = rows['front']; front = colour[top + GUTTER:bottom - GUTTER].copy()

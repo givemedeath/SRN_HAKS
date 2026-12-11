@@ -6,7 +6,7 @@
    "front": [[0.109, 0.094], [0.947, 0.341], [0.958, 0.865], [0.109, 0.846]]
   },
   "cas-checkpoint-sign": {
-   "shape": "sign", "of": "cas-checkpoint/checkpoint-sign", "mount": "posts", "size": [3.0, 0.05, 1.05], "clear": 0.6, "post": 0.1, "steel": [84, 82, 80],
+   "shape": "sign", "of": "cas-checkpoint/checkpoint-sign", "mount": "posts", "double": false, "size": [3.0, 0.05, 1.05], "clear": 0.6, "post": 0.1, "steel": [84, 82, 80],
    "reference": "cas-checkpoint--checkpoint-sign-s101-b0.png",
    "front": [[0.105, 0.125], [0.932, 0.2], [0.932, 0.585], [0.105, 0.59]]
   },
