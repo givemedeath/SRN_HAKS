@@ -182,6 +182,41 @@ giving the props their entries in the game set.
 A top drawn from a low camera is a thin strip of the picture, so it is soft from front to back once pulled square.
 That reads as worn concrete on the ground; a face that must be crisp wants a reference drawn square on to it.
 
+### Signs, built
+
+A sign is built, not generated (user, 2026-12-10: signs are the first prop family built in code): a box whose face is
+its redrawn reference picture, on the mount its sheet draws (`tools/envkit/signs.py`). Nothing is lettered in code. The
+signs of every sheet are one built set, `tools/envkit/sets/signs-built.json`, one output root, `output/envkit/signs`,
+and one game set, `tools/envkit/sets/signs-game.json`:
+
+```
+envkit reference --set tools/envkit/sets/<sheet>.json --sheets <sheets> --output output/envkit/signs/references/<sheet> --bindings <bindings> --asset <sign>
+envkit enlarge   --root output/envkit/signs --bindings <bindings>
+envkit built     --set tools/envkit/sets/signs-built.json --references output/envkit/signs/references/sent --output output/envkit/signs/built [--prop <name>]
+```
+
+The chosen reference of each sign is copied to `output/envkit/signs/references/selected` as
+`<sheet>--<asset>-s<seed>-b0.png` (the sheets share asset names) and enlarged to `sent` as a Meshy reference is, so
+the face is cut from 2048 pixels or more. A sign of the built set states `"shape": "sign"` and:
+
+- `of`: the `<sheet>/<prop>` it makes. `envkit props` counts it as built in code, not as one to make.
+- `mount`: `wall` (the panel alone; the game set lifts it), `ground` (a pylon or monument, on a `base` plinth
+  `[width, depth, height]` where it has one), `posts` (a round post at each end), `pole` (one pole under its middle),
+  `feet` (two legs, each on a foot across it) or `arm` (hung under an arm from a wall plate at -x).
+- `size`: the panel's `[width, depth, height]` in metres. `clear` is the height of its foot above the ground on
+  posts, a pole or feet, and `post` how thick they are.
+- `reference` and `front`: the picture and the four corners of the face in it, as for a built panel. A plinth's
+  `foot` is the corners of its front, where the picture's stripes or stone are to show on it.
+- `double`: false for one face on a mount that otherwise shows the picture on both (every mount but `wall`).
+- `lit`: `face` for a panel lit from within, `neon` for bright tubes on a dark board; left out for a painted sign.
+  `lamp`: true for a lamp bar over the face, whose underside is light.
+- `steel`: the colour of posts, arms and a plain plinth, read off the picture.
+
+`built.json` gives the model's `height` and its `lit` boxes, which the game set copies (with `"square": false`, and
+both in `measuredAt`, as a bar piece does). A sign's light is `"light": null`: it glows and does not light the
+street; one drawn with floodlights of its own takes a light at the lamp, as any lit prop does. A sign that is no
+box (a cut-out shape, bare neon tubes, a broken slab, a truss) is still generated.
+
 ### Props made locally
 
 A simple prop can be made on the shared ComfyUI instead of through Meshy: no credits, about five minutes each, and

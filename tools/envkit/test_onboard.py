@@ -170,7 +170,7 @@ class OnboardTests(unittest.TestCase):
         onboard.write_sets(self.spec, self.sheets, self.sets); onboard.revise(self.decide('yard/desk | -Stock placeable.\n'), self.sets); said = io.StringIO()
         with contextlib.redirect_stdout(said):
             command.command_props(Namespace(sets=str(self.sets)))
-        self.assertEqual(said.getvalue().splitlines(), ['console-desk: skip yard/desk', 'vehicle-gate: yard/gate', '1 to make, 0 reused, 1 not made'])
+        self.assertEqual(said.getvalue().splitlines(), ['console-desk: skip yard/desk', 'vehicle-gate: yard/gate', '1 to make, 0 built in code, 0 reused, 1 not made'])
         for asked, drawn in (([], ['building-hero', 'gate']), (['desk'], ['desk'])):  # passed over, but cropped where it is named
             said = io.StringIO(); out = self.root / ('crops' + ''.join(asked))
             with contextlib.redirect_stdout(said):

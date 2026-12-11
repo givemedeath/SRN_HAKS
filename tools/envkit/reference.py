@@ -185,11 +185,24 @@ def register(folder):
     (`lone-star-precinct/vehicle-gate`), and a hard case is the `same` as an unmarked case whatever mark its sheet draws
     on it. Adobe-patterned and scrap-built pieces stay variants of their own as a regional style.
 
-    Returns {types: {type: {original, variant, same, skip}}, make, reuse, skip}."""
-    props = {}
+    A prop built in code and not generated (a slab, a panel, a sign: `built`, `signs`) is told from the built sets
+    beside the concept sets (`<sheet>-built.json`, whose props have a `shape`): each makes the prop of its `set` that
+    it is named after, or the `<sheet>/<prop>` it states as `of`. It is counted as `built`, not as one to make; a
+    built prop that names no made prop of a sheet is refused, and so are two that make the same one.
+
+    Returns {types: {type: {original, variant, same, skip}}, make, built, reuse, skip}."""
+    props, coded = {}, {}
     for path in sorted(Path(folder).glob('*.json')):
-        if 'sheet' in json.loads(path.read_text(encoding='utf-8')):  # game sets share the folder
+        data = json.loads(path.read_text(encoding='utf-8'))
+        if 'sheet' in data:  # game sets share the folder
             props.update({f'{path.stem}/{name}': asset for name, asset in load_set(path)['assets'].items() if asset['kind'] == 'prop'})
+        elif isinstance(data.get('props'), dict) and data['props'] and all(isinstance(one, dict) and 'shape' in one for one in data['props'].values()):
+            for name, one in data['props'].items():
+                key = one.get('of', f"{data.get('set')}/{name}")
+                require(key not in coded, f'{path.name}: {name} builds {key}, which {coded.get(key)} builds too')
+                coded[key] = f'{path.name}: {name}'
+    for key, where in coded.items():
+        require(key in props and 'same' not in props[key] and SKIP not in props[key], f'{where} builds {key}, which is not a made prop of a sheet')
     types = {}
     for key, asset in props.items():
         role = SKIP if SKIP in asset else 'same' if 'same' in asset else 'variant' if 'variant' in asset else 'original'
@@ -203,7 +216,7 @@ def register(folder):
             target = props.get(props[key]['same'])
             require(target is not None and target['type'] == kind and 'same' not in target and SKIP not in target,
                     f'{key} is the same as {props[key]["same"]}, which is not a made prop of type {kind}')
-    return {'types': dict(sorted(types.items())), 'make': sum(len(r['original']) + len(r['variant']) for r in types.values()),
+    return {'types': dict(sorted(types.items())), 'make': sum(len(r['original']) + len(r['variant']) for r in types.values()) - len(coded), 'built': len(coded),
             'reuse': sum(len(r['same']) for r in types.values()), SKIP: sum(len(r[SKIP]) for r in types.values())}
 
 

@@ -106,10 +106,22 @@ class SetTests(unittest.TestCase):
         data = {'sheet': {'file': stem + '.png', 'sha256': 'a' * 64, 'size': [4, 4]}, 'assets': assets}
         (self.root / f'{stem}.json').write_text(json.dumps(data), encoding='utf-8')
 
+    def test_a_prop_built_in_code_is_not_one_to_make(self):
+        self.sheet('yard', sign={'type': 'storefront-sign'}, curb={'type': 'curb'}); self.sheet('dock', sign={'type': 'storefront-sign', 'variant': 'Dock sign.'}, kerb={'type': 'curb', 'same': 'yard/curb'})
+        built = lambda name, props: (self.root / f'{name}-built.json').write_text(json.dumps(props), encoding='utf-8')
+        built('yard', {'set': 'yard', 'props': {'curb': {'shape': 'slab'}}}); built('signs', {'props': {'dock-sign': {'shape': 'sign', 'of': 'dock/sign'}}})
+        (self.root / 'yard-meshy.json').write_text(json.dumps({'set': 'yard', 'prefix': 'yd', 'props': {'sign': {'triangles': 2000}}}), encoding='utf-8')  # a plan is no built set
+        found = reference.register(self.root); self.assertEqual((found['make'], found['built'], found['reuse']), (1, 2, 1))
+        for props, message in (({'set': 'yard', 'props': {'crane': {'shape': 'slab'}}}, 'not a made prop'), ({'props': {'kerb': {'shape': 'slab', 'of': 'dock/kerb'}}}, 'not a made prop'),
+                               ({'props': {'again': {'shape': 'sign', 'of': 'dock/sign'}}}, 'builds too')):
+            built('more', props)
+            with self.assertRaisesRegex(ValueError, message):
+                reference.register(self.root)
+
     def test_the_onboarded_sheets_declare_every_repeated_prop(self):
         found = reference.register(SET.parent)  # the game sets in the same folder are not sheets and are passed over
         self.assertEqual(found['types']['trash-can']['original'], ['stuffer-shack/trash-can'])
-        self.assertEqual(found['make'] + found['reuse'] + found['skip'], sum(len(row) for rows in found['types'].values() for row in rows.values()))
+        self.assertEqual(found['make'] + found['built'] + found['reuse'] + found['skip'], sum(len(row) for rows in found['types'].values() for row in rows.values()))
 
     def test_a_crop_that_catches_its_neighbour_says_so(self):
         """On a packed sheet two boxes can share ground; the edit then needs a note on which object is meant."""

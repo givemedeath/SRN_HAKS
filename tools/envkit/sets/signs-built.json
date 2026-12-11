@@ -1,0 +1,20 @@
+{
+ "props": {
+  "docwagon-wall-sign": {
+   "shape": "sign", "of": "docwagon-station/wall-sign", "mount": "wall", "size": [3.0, 0.2, 1.05], "lit": "face",
+   "reference": "docwagon-station--wall-sign-s101-b0.png",
+   "front": [[0.109, 0.094], [0.947, 0.341], [0.958, 0.865], [0.109, 0.846]]
+  },
+  "cas-checkpoint-sign": {
+   "shape": "sign", "of": "cas-checkpoint/checkpoint-sign", "mount": "posts", "size": [3.0, 0.05, 1.05], "clear": 0.6, "post": 0.1, "steel": [84, 82, 80],
+   "reference": "cas-checkpoint--checkpoint-sign-s101-b0.png",
+   "front": [[0.105, 0.125], [0.932, 0.2], [0.932, 0.585], [0.105, 0.59]]
+  },
+  "lone-star-pylon-sign": {
+   "shape": "sign", "of": "lone-star-precinct/pylon-sign", "mount": "ground", "size": [1.3, 0.45, 2.35], "base": [1.7, 0.75, 0.45], "steel": [96, 92, 86],
+   "reference": "lone-star-precinct--pylon-sign-s101-b0.png",
+   "front": [[0.262, 0.058], [0.85, 0.095], [0.856, 0.832], [0.25, 0.836]],
+   "foot": [[0.105, 0.847], [0.888, 0.847], [0.888, 0.914], [0.105, 0.918]]
+  }
+ }
+}

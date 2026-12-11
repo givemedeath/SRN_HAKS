@@ -1,0 +1,249 @@
+"""Signs built here, not generated (user, 2026-12-10: signs are the first prop family built in code): a sign is a box
+whose face is its reference picture, on the mount its sheet draws. Nothing is lettered here: the face is pulled square
+out of the sign's chosen reference (`built.rectify`) from the four corners the set states, so the name, the emblem and
+the wear are the redrawn sheet's.
+
+A sign is a prop of a built set (`sets/<sheet>-built.json`) with `"shape": "sign"`, and `envkit built` writes it as it
+writes a slab or a panel: a model folder (model.glb, its four maps and built.json) that a game set reads by
+`"source": "built/<name>"`. built.json states what the game set copies: the model's `height` and its `lit` boxes.
+
+Measures are in metres in the game's frame: x along the sign, y from its back (-) to its front (+), z up. The panel is
+centred on x = y = 0. What holds it (`mount`):
+
+- `wall`: nothing; the game set lifts it to where it hangs. Its back is plain.
+- `ground`: it stands on the ground, or on a `base` (a plinth, [width, depth, height]), whose front and back show
+  the part of the picture inside `foot` where the set states those corners, and steel where it does not.
+- `posts`: a post at each end, from the ground to its top.
+- `pole`: one pole under its middle.
+- `feet`: two legs under it, each on a foot that lies across it.
+- `arm`: it hangs under an arm that reaches out from a wall plate at -x, and is read from both sides of the arm.
+
+Every mount but `wall` shows the picture on both faces unless the set says `"double": false`."""
+import hashlib
+import json
+from pathlib import Path
+
+import numpy as np
+
+from . import built, fresh, local, require, track
+
+SIZE = built.SIZE
+INSET = built.INSET
+MOUNTS = ('wall', 'ground', 'posts', 'pole', 'feet', 'arm')
+LIT = ('face', 'neon')
+# The maps from the top: the face, the front of the plinth where the set states it (`foot`), the plain band (the
+# panel's edges and a single-faced sign's back), the steel of posts, arms and plinths, and the lamp's light. Shares of
+# the maps' rows.
+BANDS = (('front', 0.68), ('foot', 0.1), ('plain', 0.1), ('steel', 0.09), ('lamp', 0.03))
+STEEL = (52, 54, 58)
+LAMP = (255, 214, 150)
+POST = 0.08  # how thick a post, pole, leg or arm is
+SIDES = 8  # faces round one
+CLEAR = {'posts': 0.6, 'pole': 2.2, 'feet': 0.35, 'arm': 0.0}
+HANG = 0.1  # between an arm and the top of the panel under it
+REACH = 0.25  # between a wall plate and the near end of the panel on its arm
+LAMP_BAR = (0.8, 0.14, 0.05)  # a lamp bar's share of the panel's width, its reach out of the face and its height
+NEON = {'saturation': 0.5, 'value': 0.5}  # what of a neon sign's face is light: its bright, coloured tubes
+FACE = {'gain': 0.4}  # a lit panel's whole face, dimmed: at full strength its picture washes out by night
+
+
+def bands():
+    """{band: (first row, row after its last)} of a sign's maps."""
+    found, row = {}, 0
+    for name, share in BANDS:
+        rows = int(SIZE * share); found[name] = (row, row + rows); row += rows
+    return found
+
+
+def check(name, spec):
+    number = lambda value, low, high: type(value) in (int, float) and low <= value <= high
+    require(isinstance(spec, dict) and spec.get('shape') == 'sign' and spec.get('mount') in MOUNTS, f'{name}: a sign states its mount, one of {MOUNTS}')
+    mount = spec['mount']
+    known = {'shape', 'mount', 'size', 'reference', 'front', 'double', 'lit', 'lamp', 'steel', 'roughness', 'relief', 'of',
+             *({'clear', 'post'} if mount in CLEAR else ()), *(('base', 'foot') if mount == 'ground' else ())}
+    require(not set(spec) - known, f'{name}: unknown keys for a sign on {mount}: {sorted(set(spec) - known)}')
+    size = spec.get('size')
+    require(isinstance(size, list) and len(size) == 3 and number(size[0], 0.1, 20) and number(size[1], 0.01, 2) and number(size[2], 0.1, 20),
+            f'{name}: size is the panel\'s [width, depth, height] in metres')
+    require(isinstance(spec.get('reference'), str) and Path(spec['reference']).name == spec['reference'], f'{name}: reference is the file name of its picture')
+    require('front' in spec, f'{name}: a sign states the corners of its front')
+    require('of' not in spec or isinstance(spec['of'], str) and len(spec['of'].split('/')) == 2 and all(spec['of'].split('/')), f'{name}: of is the <sheet>/<prop> the sign makes')
+    require(type(spec.get('double', True)) is bool and type(spec.get('lamp', False)) is bool, f'{name}: double and lamp are true or false')
+    require(mount != 'wall' or not spec.get('double', False), f'{name}: a sign on a wall has one face')
+    require(spec.get('lit') in (None, *LIT), f'{name}: lit is one of {LIT}, or left out for a sign that is not lit')
+    post = spec.get('post', POST)
+    require(number(post, 0.02, 0.5) and number(spec.get('clear', 0), 0, 12), f'{name}: post is 0.02 to 0.5 metres and clear 0 to 12')
+    require(mount != 'posts' and mount != 'feet' or post <= size[0] / 4, f'{name}: its posts are too thick for its width')
+    base = spec.get('base')
+    require(base is None or isinstance(base, list) and len(base) == 3 and all(number(one, 0.05, 20) for one in base) and base[0] >= size[0] and base[1] >= size[1],
+            f'{name}: base is the plinth\'s [width, depth, height], no smaller than the panel that stands on it')
+    require('foot' not in spec or base is not None, f'{name}: foot is the corners of the plinth's front, and needs a base')
+    steel = spec.get('steel', list(STEEL))
+    require(isinstance(steel, list) and len(steel) == 3 and all(type(one) is int and 0 <= one <= 255 for one in steel), f'{name}: steel is a colour, [red, green, blue] of 0-255')
+    require(number(spec.get('roughness', 0.9), 0, 1) and number(spec.get('relief', 2.0), 0, 20), f'{name}: roughness is 0-1 and relief 0-20')
+
+
+def layout(spec):
+    """Where a sign's parts are: {panel: (low corner, high corner), boxes: [(low, high, band, floor)], lamp: (low, high)
+    or None, height}. A box's `floor` says whether its underside is seen."""
+    width, depth, tall = spec['size']; mount = spec['mount']; post = spec.get('post', POST)
+    clear = spec.get('clear', CLEAR.get(mount, 0.0)); boxes = []
+    foot = clear + (spec['base'][2] if spec.get('base') else 0.0)
+    if mount == 'ground' and spec.get('base'):
+        wide, deep, high = spec['base']; boxes.append(((-wide / 2, -deep / 2, 0.0), (wide / 2, deep / 2, high), 'foot' if 'foot' in spec else 'steel', False))
+    tubes = []  # (from, to, radius): round, as the sheets draw them (user, 2026-11-17, of the fences: "better than a square pole")
+    if mount == 'posts':
+        for side in (-1, 1):
+            middle = side * (width + post) / 2
+            tubes.append(((middle, 0.0, 0.0), (middle, 0.0, foot + tall + post / 2), post / 2))
+            boxes.append(((middle - 1.25 * post, -1.25 * post, 0.0), (middle + 1.25 * post, 1.25 * post, post / 4), 'steel', False))  # its foot plate
+    if mount == 'pole':
+        require(clear > 0, 'A sign on a pole is clear of the ground')
+        tubes.append(((0.0, 0.0, 0.0), (0.0, 0.0, foot), post / 2))
+        boxes.append(((-1.25 * post, -1.25 * post, 0.0), (1.25 * post, 1.25 * post, post / 4), 'steel', False))
+    if mount == 'feet':
+        require(clear >= post, 'A sign on feet is clear of the ground by its feet at least')
+        reach = max(4 * depth, 0.4)
+        for side in (-1, 1):
+            middle = side * width * 0.35
+            tubes.append(((middle, 0.0, post / 2), (middle, 0.0, foot), post / 2))
+            boxes.append(((middle - post / 2, -reach / 2, 0.0), (middle + post / 2, reach / 2, post / 2), 'steel', False))
+    top = foot + tall
+    if mount == 'arm':
+        wall = -width / 2 - REACH; over = top + HANG + post
+        tubes.append(((wall, 0.0, top + HANG + post / 2), (width / 2, 0.0, top + HANG + post / 2), post / 2))  # the arm
+        boxes.append(((wall, -1.5 * post, top + HANG - 2 * post), (wall + post / 3, 1.5 * post, over + 2 * post), 'steel', True))  # the wall plate
+        for side in (-1, 1):  # the two hangers
+            middle = side * width * 0.35
+            tubes.append(((middle, 0.0, foot + tall), (middle, 0.0, top + HANG + post / 2), post / 4))
+    lamp = None
+    if spec.get('lamp'):
+        share, reach, high = LAMP_BAR
+        lamp = ((-width * share / 2, depth / 2, foot + tall), (width * share / 2, depth / 2 + reach, foot + tall + high))
+        boxes.append((lamp[0], lamp[1], 'steel', False))
+    low = min([foot] + [box[0][2] for box in boxes] + [min(start[2], end[2]) - (radius if start[2] == end[2] else 0) for start, end, radius in tubes])
+    top = max([top] + [box[1][2] for box in boxes] + [max(start[2], end[2]) + (radius if start[2] == end[2] else 0) for start, end, radius in tubes])
+    return {'panel': ((-width / 2, -depth / 2, foot), (width / 2, depth / 2, foot + tall)), 'boxes': boxes, 'tubes': tubes, 'lamp': lamp, 'low': low, 'height': top - low}
+
+
+def double(spec):
+    return spec.get('double', spec['mount'] != 'wall')
+
+
+def mesh(spec):
+    """(vertices, normals, uvs, faces) of the sign, the panel centred on x = y = 0 and the whole standing on z = 0 (a
+    wall sign's foot, the lowest part of one on an arm). Each face is flat and its corners its own. The picture's left
+    is on the left of someone facing the front (+y), and on a second face it reads the right way round too."""
+    rows = bands(); made = built._Mesh(); parts = layout(spec)
+    v = lambda band, across: (rows[band][0] + INSET + across * (rows[band][1] - rows[band][0] - 2 * INSET)) / SIZE
+
+    def box(low, high, band, floor=True, faces='xyz', lit=None):
+        (x0, y0, z0), (x1, y1, z1) = low, high
+        span = lambda length: min(length / 2.0, 1.0)  # a plain face takes two metres of its band's length at most
+        if 'y' in faces:  # a plinth's front and back show its picture whole; its other faces are steel
+            shown = [(0.0, v(band, 1.0)), (1.0 if band == 'foot' else span(x1 - x0), v(band, 1.0)), (1.0 if band == 'foot' else span(x1 - x0), v(band, 0.0)), (0.0, v(band, 0.0))]
+            made.quad([(x1, y1, z0), (x0, y1, z0), (x0, y1, z1), (x1, y1, z1)], shown, (0, 1, 0))
+            made.quad([(x0, y0, z0), (x1, y0, z0), (x1, y0, z1), (x0, y0, z1)], shown, (0, -1, 0))
+        band = 'steel' if band == 'foot' else band
+        strip = lambda length: [(0.0, v(band, 1.0)), (span(length), v(band, 1.0)), (span(length), v(band, 0.0)), (0.0, v(band, 0.0))]
+        if 'x' in faces:
+            made.quad([(x1, y0, z0), (x1, y1, z0), (x1, y1, z1), (x1, y0, z1)], strip(y1 - y0), (1, 0, 0))
+            made.quad([(x0, y1, z0), (x0, y0, z0), (x0, y0, z1), (x0, y1, z1)], strip(y1 - y0), (-1, 0, 0))
+        if 'z' in faces:
+            made.quad([(x0, y0, z1), (x1, y0, z1), (x1, y1, z1), (x0, y1, z1)], strip(x1 - x0), (0, 0, 1))
+            if floor:
+                under = lit or band
+                made.quad([(x0, y1, z0), (x1, y1, z0), (x1, y0, z0), (x0, y0, z0)],
+                          [(0.0, v(under, 1.0)), (span(x1 - x0), v(under, 1.0)), (span(x1 - x0), v(under, 0.0)), (0.0, v(under, 0.0))], (0, 0, -1))
+
+    def tube(start, end, radius):
+        """A round bar of SIDES faces from `start` to `end`, smooth round it and capped at both ends."""
+        start, end = np.asarray(start, float), np.asarray(end, float); along = (end - start) / np.linalg.norm(end - start)
+        one = np.cross(along, (0.0, 1.0, 0.0) if abs(along[1]) < 0.9 else (1.0, 0.0, 0.0)); one /= np.linalg.norm(one); two = np.cross(along, one)
+        ring = [np.cos(angle) * one + np.sin(angle) * two for angle in np.linspace(0, 2 * np.pi, SIDES + 1)]
+        length = min(float(np.linalg.norm(end - start)) / 2.0, 1.0); first = len(made.vertices)
+        for index, out in enumerate(ring):  # a seam's two columns share a place and not a place in the maps
+            for point, u in ((start, 0.0), (end, length)):
+                made.vertices.append(point + radius * out); made.normals.append(out); made.uvs.append(np.array([u, v('steel', index / SIDES)]))
+        for index in range(SIDES):
+            a, b, c, d = first + 2 * index, first + 2 * index + 1, first + 2 * index + 3, first + 2 * index + 2
+            made.faces += [[a, d, c], [a, c, b]]
+        for point, facing in ((start, -along), (end, along)):
+            made.fan([point + radius * out for out in ring[:-1]], [(0.5 * length, v('steel', 0.5))] * SIDES, facing)
+
+    (x0, y0, z0), (x1, y1, z1) = parts['panel']
+    picture = [(0.0, v('front', 1.0)), (1.0, v('front', 1.0)), (1.0, v('front', 0.0)), (0.0, v('front', 0.0))]
+    made.quad([(x1, y1, z0), (x0, y1, z0), (x0, y1, z1), (x1, y1, z1)], picture, (0, 1, 0))
+    back = picture if double(spec) else [(0.0, v('plain', 1.0)), (min((x1 - x0) / 2.0, 1.0), v('plain', 1.0)), (min((x1 - x0) / 2.0, 1.0), v('plain', 0.0)), (0.0, v('plain', 0.0))]
+    made.quad([(x0, y0, z0), (x1, y0, z0), (x1, y0, z1), (x0, y0, z1)], back, (0, -1, 0))
+    box((x0, y0, z0), (x1, y1, z1), 'plain', floor=z0 - parts['low'] > 1e-9 or spec['mount'] in ('wall', 'arm'), faces='xz')
+    for low, high, band, floor in parts['boxes']:
+        box(low, high, band, floor=floor or low == (parts['lamp'] or [None])[0], lit='lamp' if low == (parts['lamp'] or [None])[0] else None)
+    for start, end, radius in parts['tubes']:
+        tube(start, end, radius)
+    vertices, normals, uvs, faces = made.arrays()
+    return vertices - [0.0, 0.0, parts['low']], normals, uvs, faces
+
+
+def lit(spec):
+    """The lit boxes of the sign as it is built, as a game set states them: its face where the set says it is lit (the
+    whole face of a lit panel, the bright tubes of a neon sign), and the light under its lamp bar."""
+    parts = layout(spec); found = []; skin = 0.02
+    (x0, y0, z0), (x1, y1, z1) = parts['panel']; lift = -parts['low']
+    if spec.get('lit'):
+        back = y0 - skin if double(spec) else (y0 + y1) / 2
+        found.append({'part': 'face', 'box': [[x0, back, z0 + lift], [x1, y1 + skin, z1 + lift]], **(NEON if spec['lit'] == 'neon' else FACE)})
+    if parts['lamp']:
+        low, high = parts['lamp']
+        found.append({'part': 'lamp bar, the light under it', 'box': [[low[0], low[1], low[2] + lift - skin], [high[0], high[1], low[2] + lift + skin]]})
+    return [{**part, 'box': [[round(float(value), 4) for value in corner] for corner in part['box']]} for part in found]
+
+
+def maps(spec, image, name='sign'):
+    """{base_color, metallic, roughness, normal} of the sign as SIZE-square arrays (0-1; colour and normal RGB): its
+    face pulled out of `image`, the plain band a blurred, greyed face with the face's grain (as `built.maps` paints
+    what a picture hides), the steel band the set's steel with a brushed grain, and the lamp band its light."""
+    from PIL import Image
+    rows = bands(); colour = np.zeros((SIZE, SIZE, 3)); metallic = np.zeros((SIZE, SIZE)); roughness = np.full((SIZE, SIZE), float(spec.get('roughness', 0.9)))
+    ground = Image.fromarray((~local.subject(image)).astype(np.uint8) * 255, 'L')
+    for face in ('front', 'foot'):
+        if face in spec:
+            top, bottom = rows[face]; colour[top:bottom] = built.rectify(image, spec[face], SIZE, bottom - top)
+            past = float((built.rectify(ground, spec[face], SIZE, bottom - top)[..., 0] > 0.5).mean())
+            require(past <= built.BACKGROUND, f"{name}: the {face} face reaches past the sign into the picture's background ({past:.1%} of it); move its corners in")
+    top, bottom = rows['front']; front = colour[top:bottom].copy()
+    soft = built._blurred(front, SIZE // 8); rng = np.random.default_rng(0)
+    rough = float((front.mean(axis=2) - built._blurred(front, 4).mean(axis=2)).std())
+    grain = rough * (0.7 * track._noise(len(front), SIZE, rng, 2) + 0.7 * track._noise(len(front), SIZE, rng, 9))
+    grey = soft.mean(axis=2, keepdims=True); plain = (0.3 * soft + 0.7 * grey) * 0.9 + grain[..., None]
+    top, bottom = rows['plain']; colour[top:bottom] = plain[np.linspace(0, len(plain) - 1, bottom - top).round().astype(int)]
+    top, bottom = rows['steel']; steel = np.asarray(spec.get('steel', STEEL), float) / 255
+    brushed = 0.02 * track._noise(bottom - top, SIZE, rng, 2, 40) + 0.015 * track._noise(bottom - top, SIZE, rng, 12)
+    colour[top:bottom] = steel + brushed[..., None]; metallic[top:bottom] = 0.8; roughness[top:bottom] = 0.55
+    top, bottom = rows['lamp']; colour[top:bottom] = np.asarray(LAMP, float) / 255; roughness[top:bottom] = 0.4
+    colour = colour.clip(0, 1); light = colour.mean(axis=2); height = light - built._blurred(np.repeat(light[..., None], 3, 2), 6).mean(axis=2)
+    height[rows['lamp'][0]:] = 0  # the lamp's light is flat
+    strength = float(spec.get('relief', 2.0))
+    normal = np.stack([-(np.roll(height, -1, 1) - np.roll(height, 1, 1)) * strength, (np.roll(height, -1, 0) - np.roll(height, 1, 0)) * strength, np.ones_like(height)], -1)
+    normal /= np.linalg.norm(normal, axis=-1, keepdims=True)
+    return {'base_color': colour, 'metallic': metallic, 'roughness': roughness, 'normal': normal * 0.5 + 0.5}
+
+
+def build(name, spec, references, output):
+    """Write the sign into the fresh folder `output`: model.glb, its maps as `texture_0_<map>.png` (`local.MAPS`) and
+    built.json, which records its measures, its `height` and `lit` boxes for the game set, its reference's hash and
+    each file's. Returns that record."""
+    from PIL import Image
+    check(name, spec); source = Path(references) / spec['reference']
+    require(source.is_file(), 'Reference missing: ' + str(source))
+    with Image.open(source) as image, fresh(output) as folder:
+        vertices, normals, uvs, faces = mesh(spec)
+        track.write_glb(folder / 'model.glb', vertices, normals, uvs, faces, generator='envkit signs')
+        for kind, picture in maps(spec, image, name).items():
+            require(kind in local.MAPS, 'An unknown map: ' + kind)
+            Image.fromarray((picture * 255).round().astype(np.uint8)).save(folder / f'texture_0_{kind}.png')
+        record = {'schemaVersion': 1, 'kind': 'envkit-built', 'prop': name, **spec, 'height': round(float(vertices[:, 2].max()), 4), 'triangles': len(faces), 'lit': lit(spec),
+                  'referenceSha256': hashlib.sha256(source.read_bytes()).hexdigest(),
+                  'files': {path.name: hashlib.sha256(path.read_bytes()).hexdigest() for path in sorted(folder.iterdir())}}
+        (folder / 'built.json').write_text(json.dumps(record, indent=1) + '\n', encoding='utf-8')
+    return record
