@@ -149,8 +149,8 @@ class OnboardTests(unittest.TestCase):
         """A Meshy plan names props and views of its set: one skipped or stated the same since would only be found at `sheet status`."""
         onboard.write_sets(self.spec, self.sheets, self.sets); before = (self.sets / 'yard.json').read_bytes()
         (self.sets / 'yard-meshy.json').write_text(json.dumps({'set': 'yard', 'prefix': 'yd', 'props': {'gate': {'triangles': 8000}}, 'building': {'views': ['building-hero'], 'triangles': 100000}}), encoding='utf-8')
-        for said, text in (('yard-meshy.json makes what the set would no longer make: gate is not made', 'yard/gate | -Stock placeable.\n'),
-                           ('yard-meshy.json makes what the set would no longer make: building-hero is not made', 'yard/building-hero | -Not wanted.\n')):
+        for said, text in (('A plan makes what the set would no longer make; change the plan first: yard-meshy.json names gate', 'yard/gate | -Stock placeable.\n'),
+                           ('A plan makes what the set would no longer make; change the plan first: yard-meshy.json names building-hero', 'yard/building-hero | -Not wanted.\n')):
             with self.assertRaisesRegex(ValueError, said):
                 onboard.revise(self.decide(text), self.sets)
             self.assertEqual((self.sets / 'yard.json').read_bytes(), before)
@@ -159,8 +159,8 @@ class OnboardTests(unittest.TestCase):
         (self.sets / 'yard-meshy.json').write_text(json.dumps({'set': 'yard', 'prefix': 'yd', 'props': {'crane': {'triangles': 8000}}}), encoding='utf-8')
         (self.sets / 'notes.json').write_text(json.dumps({'set': ['yard'], 'prefix': 'x', 'props': {}}), encoding='utf-8')
         self.assertEqual(onboard.revise(self.decide('yard/gate | box 290 510 470 650\n'), self.sets), ['yard'])
-        (self.sets / 'yard-meshy.json').write_text(json.dumps({'set': 'yard', 'prefix': 'yd', 'props': {'gate': {'triangles': 8000}, 'crane': {'triangles': 8000}}}), encoding='utf-8')
-        with self.assertRaisesRegex(ValueError, 'yard-meshy.json makes what the set would no longer make: gate is not made'):  # refused for the crane before, and for the gate now
+        (self.sets / 'yard-meshy.json').write_text(json.dumps({'set': 'yard', 'prefix': 'yd', 'props': {'crane': {'triangles': 8000}, 'gate': {'triangles': 8000}}}), encoding='utf-8')
+        with self.assertRaisesRegex(ValueError, 'yard-meshy.json names gate'):  # the plan's own fault, the crane before the gate, hides nothing (Codex on PR 254)
             onboard.revise(self.decide('yard/gate | -Stock placeable.\n'), self.sets)
 
     def test_the_commands_read_what_is_skipped(self):

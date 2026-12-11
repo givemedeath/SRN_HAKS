@@ -60,26 +60,31 @@ def concept_sets(sets):
 
 
 def _accepted(sets, texts):
-    """Write set files, but only where the folder with them in it is one `reference.register` accepts and every Meshy
-    plan of a set that is written still loads: a plan names props and building views of its set, and one of them
-    stated `same` or skipped since would only be found when the plan is next read, at `sheet status` or `submit`. A
-    plan that does not load as the folder stands is not this writing's doing and does not hold it back, unless it is
-    then refused for something else: that is the writing's."""
-    from . import sheet
+    """Write set files, but only where the folder with them in it is one `reference.register` accepts and no Meshy plan
+    of a set that is written names what the set would no longer make: a plan names props and building views of its
+    set, and one of them stated `same` or skipped since would only be found when the plan is next read, at `sheet
+    status` or `submit`. What a plan names is read from the plan itself and not by loading it, so that a plan with a
+    fault of its own neither holds a writing back nor hides what the writing unmakes; what a plan named unmade
+    before the writing is not the writing's doing."""
     sets = Path(sets)
 
-    def plans(folder):
-        """{file name: why it does not load, or None} of the plans in a folder that are of a set being written."""
-        told = {}
+    def unmade(folder):
+        """{(plan file, asset)} of what the plans of the sets being written name that their set states `same` or skips."""
+        told = set()
         for path in sorted(Path(folder).glob('*.json')):
             plan = json.loads(path.read_text(encoding='utf-8'))
-            if isinstance(plan, dict) and {'set', 'prefix', 'props'} <= set(plan) and isinstance(plan['set'], str) and plan['set'] in texts:
-                try:
-                    sheet.load_plan(path); told[path.name] = None
-                except (ValueError, KeyError, TypeError, OSError) as error:  # a plan written by hand can be wrong in any way
-                    told[path.name] = str(error) or repr(error)
+            if not (isinstance(plan, dict) and {'set', 'prefix', 'props'} <= set(plan) and isinstance(plan['set'], str) and plan['set'] in texts):
+                continue
+            made = [plan.get('building'), *(plan['pieces'].values() if isinstance(plan.get('pieces'), dict) else [])]
+            names = set(plan['props'] if isinstance(plan['props'], dict) else ())
+            for row in made:  # a plan written by hand can be wrong in any way: what cannot be read names nothing
+                views = row.get('views') if isinstance(row, dict) else None
+                names |= {name for name in (views if isinstance(views, list) else []) if isinstance(name, str)}
+            stated = Path(folder) / (plan['set'] + '.json')
+            assets = json.loads(stated.read_text(encoding='utf-8')).get('assets', {}) if stated.is_file() else {}
+            told |= {(path.name, name) for name in names if isinstance(assets.get(name), dict) and {'same', reference.SKIP} & set(assets[name])}
         return told
-    before = plans(sets)
+    before = unmade(sets)
     with tempfile.TemporaryDirectory() as scratch:
         trial = Path(scratch)
         for path in sets.glob('*.json'):
@@ -87,8 +92,8 @@ def _accepted(sets, texts):
         for name, text in texts.items():
             (trial / f'{name}.json').write_bytes(text.encode('utf-8'))
         reference.register(trial)  # reads every set, and refuses a type shared without saying same or variant
-        for name, why in plans(trial).items():
-            require(why is None or why == before.get(name), f'The plan {name} makes what the set would no longer make: {why}')
+        broken = sorted(unmade(trial) - before)
+        require(not broken, 'A plan makes what the set would no longer make; change the plan first: ' + ', '.join(f'{plan} names {name}' for plan, name in broken))
     for name, text in texts.items():
         (sets / f'{name}.json').write_bytes(text.encode('utf-8'))
 
