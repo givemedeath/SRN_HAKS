@@ -1820,13 +1820,12 @@ with OpenAI's image model through the Codex CLI from the operator's concept shee
 hangar's front and rear references of `centennial-airport-buildings` (`docs/envkit/reviews/2026-12-11-wide-scene-redraws.txt`
 records their hashes) and two flat elevations drawn from those for the purpose, one side wall and one roof slope,
 each used on both sides. Roughness is one value and the relief map is worked out from the colour. Nothing was sent
-to Meshy. The group's maps are 4096 pixels (131 a metre) and the placeable's 2048.
+to Meshy. Both carry maps of 2048 pixels (66 a metre; user, 2026-12-11, of a 4096 group whose relief
+map would have needed a size exception: "Drop").
 
 Checked in the client on 2026-12-11: the placeable by day from the front, the rear and the side, and the group in
 the city tileset with walkers sent to its door and round it. Not checked: the suburb tileset, the night, the door's
 transition and painting in the Toolset.
-
-<!-- srn-size-exception {"path":"srn_t_common/ek_ca_hang_n.dds","reason":"The hangar's relief map at 4096, as its colour is and as the power station's is; not yet confirmed by the user; 22,369,776 bytes, below GitHub's hard limit."} -->
 
 ## Envkit props moved to their own pack (`srn_envprop`, `srn_placeable`; 2026-11-24)
 

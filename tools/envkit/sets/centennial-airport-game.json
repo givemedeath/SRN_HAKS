@@ -4,7 +4,7 @@
    "source": "built/hangar",
    "height": 8.1,
    "measuredAt": 8.1,
-   "colour": 4096,
+   "colour": 2048,
    "tiles": {
     "ground": "pavement",
     "group": "CA_Hangar",

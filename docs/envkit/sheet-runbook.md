@@ -339,7 +339,8 @@ maps, `built.json`), 14 triangles, about 130 pixels a metre for the Centennial h
 building of its size gets. To find the measures, pull the wall square and read the door: its leaf is 2.1 m high.
 
 Made for the Centennial hangar (`centennial-airport-buildings-shed.json`, 17 by 18 m, eave 5.7 m, ridge 8.1 m;
-`centennial-airport-game.json`): the tile group `CA_Hangar` (`ek_ca_hang`, 2 by 2, colour 4096, its door hook at
+`centennial-airport-game.json`): the tile group `CA_Hangar` (`ek_ca_hang`, 2 by 2, colour 2048, since at 4096 its
+relief map is 21 MiB, over the 15 the repository takes without an exception; its door hook at
 the front man door) and the placeable `ek_ca_hangx` at 2048 for hangars that only dress a scene (user, 2026-12-11:
 "build the tile group and add the placeable at 2048"). A shed as deep or as wide as its tiles is refused ("the
 group leaves no ground around it"): the hangar was first measured 20 m deep and built 18, which also suits its
