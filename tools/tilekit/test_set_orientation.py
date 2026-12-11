@@ -1,6 +1,7 @@
 """Every tile of every shipped set file has a whole-number Orientation. The NWN:EE client logs `Error loading
 Orientation for tile N` on every area of a set that lacks one (srx01 317, from dgt04 317, fixed 2026-12-11)."""
 import re
+import subprocess
 import unittest
 from pathlib import Path
 
@@ -14,7 +15,13 @@ PACKS = ('srn_t_dgt04', 'srn_t_fcx01', 'srn_t_fifi', 'srn_t_flow_pa', 'srn_t_nac
 
 class Orientation(unittest.TestCase):
     def test_every_pack_with_a_set_file_is_named(self):
-        self.assertEqual({path.parent.name for path in REPO.glob('srn_t_*/*.set')}, set(PACKS))
+        on_disk = {path.parent.name for path in REPO.glob('srn_t_*/*.set')}
+        committed = set()  # a CI leg checks out only the packs its tests name: an unnamed one is seen in the commit
+        if (REPO / '.git').exists():
+            result = subprocess.run(['git', '-C', str(REPO), 'ls-tree', '-r', '--name-only', 'HEAD'], capture_output=True, text=True)
+            if not result.returncode:
+                committed = {found.group(1) for line in result.stdout.splitlines() if (found := re.fullmatch(r'(srn_t_[^/]+)/[^/]+\.set', line))}
+        self.assertEqual(on_disk | committed, set(PACKS))
 
     def test_every_tile_has_a_whole_number_orientation(self):
         for pack in PACKS:

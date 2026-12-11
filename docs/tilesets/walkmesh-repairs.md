@@ -1,6 +1,7 @@
 # Walkmesh repairs (2026-11-25)
 
-75 tiles have a walkmesh that differs from their tileset's first baseline, on purpose, and 20 have a `.wok` they lacked.
+75 tiles have a walkmesh that differs from their tileset's first baseline, on purpose, and 21 have a `.wok` they lacked (20 on
+2026-11-25, `udp2_x01_01` on 2026-12-11).
 Creatures walked round a floor edge there instead of across it, or through the walls of a tile without a `.wok`. Their
 `walkmesh.json` entries record the repaired walkmeshes; do not bring the older ones back. The packs that `srx01` and
 `srx02` take tiles from are all checked; `tfb01`, `udp2` and `nac01` were originally repaired in the pack on the `srx02`
@@ -54,8 +55,9 @@ to the side by moving its corners 10 to 30 mm; its floor reaches the neighbour's
 ## srx02 tiles without a `.wok` in the packs (2026-12-11)
 
 SRN_SPRAWLER measured every srx02 tile's walkmesh and found none for four models (its catalog, pinned before
-`main`'s srx02 renumbering, called them tiles 9, 311, 554 and 555; on `main` they are srx02 tiles 13, 577, 498 and
-1054, 499 and 1055, with groups 127 Portal and 128 Chessboard on 498 and 499).
+`main`'s srx02 renumbering, called them tiles 9, 311, 554 and 555). On `main` they are srx02 tiles: `udp2_x01_01` 13,
+`tin01_o20_01` 577, `tall_a01_01` 498 and 1054, `tall_b01_01` 499 and 1055; groups 127 Portal and 128 Chessboard
+hold 498 and 499.
 
 - `udp2_x01_01` (udp2 tile 13, srx02 tile 13): a solid filler, all four corners Wall, in no group, so the Toolset lays
   it among the Office wall tiles. Its model has no `aabb` node and the pack had no `.wok`, nor did the imported Modern
