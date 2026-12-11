@@ -459,7 +459,8 @@ company's own sheet (its logo, the hero's sign, its wall sign), and cut out of t
 the shape of the board it goes on (3.8 to 1 and 1.8 to 1 for the depot's two-part roof sign); an emblem plate is cut
 from the sign face, so both show one drawing. Local image models are no substitute (see the references section).
 
-The sheet's building views stay skipped (`Reskin of ...`), and the skip names the model that was made in their
+The sheet's building views stay skipped (`Reskin of ...`), state `"reskin": "<set>"` (the made building's set:
+see "A new sheet, and a review of the sets"), and the skip names the model that was made in their
 place. A sheet whose building has another shape (a glass shopfront where the made block has a wall) is generated,
 not reskinned, and a reskin has the made block's shape, not the shape its own sheet draws: say so when it is shown.
 The Sioux checkpoint is a reskin of the PCC customs station, which is not made yet (2026-12-10); it waits for it.
@@ -690,6 +691,19 @@ its original, nothing is the `same` as it, and a type whose props are all skippe
 `--same` for it: take the mark off with `^` first); `crops` crops what is named, whatever it states. A Meshy plan
 that names a skipped asset is refused, `sheet status` does not tell one as unplanned, and `revise` and `sets` refuse
 to skip, or state `same`, what a plan of the set makes: change the plan first.
+
+A skipped building view that is made after all, as another set's made building in this company's livery, also states
+`"reskin": "<set>"`, the file name of that building's set (`reference.RESKIN`; review, 2026-12-11: with the skip alone
+a reskin dropped out of what is tracked, and nothing said which made building its textures hang on). A decisions line
+writes both: `eagle-security/building-hero | -Reskin of the made Ares Depot building, ... | reskin ares-depot`; `^`
+and any new relation take it off with the skip. `load_set` takes `reskin` only on a skipped building view, by a safe
+name that is not its own set, and refuses a view skipped as `Reskin of ...` that names none. `onboard audit` tells a
+set whose views name two buildings, a reskin of no set, of a building that is itself skipped, and of a building no
+plan makes (no `<plan>-meshy.json` of that set with a building or pieces): that one is owed a building and waits,
+as `sioux-checkpoint: pcc-customs` does until the PCC customs station has a plan. `sheet status` of a plan lists
+under `reskins` the sets that are reskins of its building (the Ares Depot's: Eagle Security, Knight Errant, ZDF), so
+what a change to that building touches is told. The livery itself is a game set's `reskin` entry: see "A building
+in another company's livery".
 
 A type can be closed (`reference.CLOSED`): it has designs enough, and a set that states another made prop of it is
 refused with the props to choose a `same` from. `dumpster` is closed after the Happenstance nightclub's (user,

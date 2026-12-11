@@ -20,6 +20,10 @@ KIN = {'type', 'same', 'variant', 'unbranded'}
 # and a skipped prop is not its type's original and is not counted as one to make. A skipped building view keeps
 # `unbranded`, which says how it is drawn and no relation: taking the skip off leaves the view as it was.
 SKIP = 'skip'
+# A skipped building view that is made after all, as another set's made building in this company's livery (a game set's
+# `reskin`, `convert.reskinned`), names that set by its file name. A skip alone dropped such a building out of what is
+# tracked: nothing said which made building its textures hang on, or that one was owed (review, 2026-12-11).
+RESKIN, RESKINNED = 'reskin', 'Reskin of'
 BRANDING = 'Branding:'
 CUT_MARGIN = 0.08  # of the longer side: the white set round a piece of a building before it is redrawn
 # Type names that turned out to mean a type already in use (review of 2026-11-11). Two names for one kind of prop hide
@@ -118,16 +122,21 @@ def load_set(path):
     require(isinstance(data['assets'], dict) and data['assets'], 'A set needs assets')
     for name, asset in data['assets'].items():
         require(NAME.fullmatch(name) is not None, 'Asset names must be safe IDs: ' + name)
-        require(isinstance(asset, dict) and {'kind', 'subject', 'box'} <= set(asset) <= {'kind', 'subject', 'box', 'notes', 'cut', 'turn', 'drawn', 'slab', SKIP, *KIN},
+        require(isinstance(asset, dict) and {'kind', 'subject', 'box'} <= set(asset) <= {'kind', 'subject', 'box', 'notes', 'cut', 'turn', 'drawn', 'slab', SKIP, RESKIN, *KIN},
                 'Asset needs kind, subject and box: ' + name)
         require(asset['kind'] == 'prop' or not (KIN - {'unbranded'}) & set(asset), 'Only props have a type: ' + name)
         require(SKIP not in asset or isinstance(asset[SKIP], str) and asset[SKIP].strip() and '\n' not in asset[SKIP],
                 'skip says in one line why the asset is not made: ' + name)
         require(SKIP not in asset or not ({'same', 'variant'} | ({'unbranded'} if asset['kind'] == 'prop' else set())) & set(asset),
                 'A skipped asset is not made: it is neither the same as another nor a variant, and a skipped prop is not drawn unbranded: ' + name)
-        taken = asset.get('cut') or asset.get('turn')  # a view drawn from another is not made where that one is not
-        require(SKIP in asset or not isinstance(taken, dict) or not isinstance(taken.get('from'), str) or SKIP not in data['assets'].get(taken['from'], {}),
-                f'{name} is drawn from a view that is skipped: skip it too')
+        require(RESKIN not in asset or asset['kind'] == 'building' and SKIP in asset and isinstance(asset[RESKIN], str) and NAME.fullmatch(asset[RESKIN]) is not None
+                and asset[RESKIN] != Path(path).stem,
+                'reskin names, by its set\'s file name, the made building that a skipped building view is a retexture of (another set\'s): ' + name)
+        require(asset['kind'] != 'building' or RESKIN in asset or not str(asset.get(SKIP, '')).startswith(RESKINNED),
+                f'A building view skipped as a reskin ("{RESKINNED} ...") names the set of the made building: "reskin": "<set>": ' + name)
+        for taken in (asset.get('cut'), asset.get('turn')):  # a view drawn from another is not made where that one is not; each is read, should a view state both
+            require(SKIP in asset or not isinstance(taken, dict) or not isinstance(taken.get('from'), str) or SKIP not in data['assets'].get(taken['from'], {}),
+                    f'{name} is drawn from a view that is skipped: skip it too')
         require('slab' not in asset or asset['kind'] == 'building' and asset['slab'] is False, 'Only a building states "slab": false, to be drawn without its slab: ' + name)
         if asset['kind'] == 'building':  # what a note says to remove or leave out is no request for it
             kept = ' '.join(part for part in re.split(r'(?<=[.:;])\s+', str(asset.get('notes', ''))) if not re.match(r'(remove|leave)\b', part, re.I))

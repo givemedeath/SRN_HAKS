@@ -34,6 +34,15 @@ class SheetTests(unittest.TestCase):
         path = self.sets / 'yard-meshy.json'; path.write_text(json.dumps({**PLAN, **changes}), encoding='utf-8')
         return sheet.load_plan(path)
 
+    def test_a_plan_says_which_sets_are_reskins_of_its_building(self):
+        """Review, 2026-12-11: a reskin was a skip with a line of text, and nothing said what else hung on a made building."""
+        ledger = meshy.Ledger.create(self.root / 'ledger.json', 100); self.assertEqual((self.plan()['reskins'], sheet.status(ledger, self.plan())['reskins']), ([], []))
+        view = {**ASSETS['building-hero'], 'skip': 'Reskin of the made yard building.', 'reskin': 'yard'}
+        for name, held in (('post', view), ('depot', {**view, 'reskin': 'wharf'}), ('booth', ASSETS['building-hero'])):
+            (self.sets / f'{name}.json').write_text(json.dumps({'sheet': SHEET, 'assets': {'building-hero': held}}), encoding='utf-8')
+        (self.sets / 'post-game.json').write_text(json.dumps({'models': {}}), encoding='utf-8'); (self.sets / 'broken.json').write_text('{', encoding='utf-8')
+        self.assertEqual(self.plan()['reskins'], ['post']); self.assertEqual(sheet.status(ledger, self.plan())['reskins'], ['post'])
+
     def test_a_plan_names_every_call_and_is_checked_against_its_set(self):
         plan = self.plan()
         self.assertEqual(plan['props'], {'desk': {'triangles': 9000, 'key': 'yd-desk-a1'}, 'gate': {'triangles': 8000, 'key': 'yd-gate-a2'}})  # a refused call goes again under a new key
@@ -151,7 +160,7 @@ class SheetTests(unittest.TestCase):
         self.assertEqual(sheet.submit(ledger, again, self.selected, self.work, run=fake, say=self.say), ['yd-desk-a2'])
         told = sheet.collect(ledger, again, self.work, self.models, self.masters, run=fake, say=self.say)
         self.assertEqual(told, {'failed': [], 'downloaded': ['yd-desk-a2', 'yd-building-a1-remesh2'], 'unsent': []})  # the generation is not paid for again
-        self.assertEqual(set(sheet.status(ledger, again)), {'calls', 'unplanned', 'unsentCredits', 'cap', 'committed'})
+        self.assertEqual(set(sheet.status(ledger, again)), {'calls', 'unplanned', 'reskins', 'unsentCredits', 'cap', 'committed'})
 
     def test_a_reference_chosen_again_is_not_taken_for_the_one_that_was_sent(self):
         plan = self.plan(); fake = FakeMeshy(); ledger = meshy.Ledger.create(self.root / 'ledger.json', 200)
