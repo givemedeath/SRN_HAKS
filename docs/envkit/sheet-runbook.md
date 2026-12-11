@@ -504,6 +504,18 @@ category's count), and the srx01 set merged again, which records the names file:
 tilekit merge --spec docs/tilesets/srx01/merge.json
 ```
 
+A group new to `srn_t_common` brings a material file, and the compiled tile models are pinned to the materials
+they were compiled with; its tiles also move the unified set's numbers under the ramp catalog. So after `install`
+and the merge (the hangar's install left both stale, found by the helper tests, 2026-12-11):
+
+```
+tilekit compile --blender <blender 5.2> --addon <its neverblender add-on>
+tilekit ramp-catalog --spec docs/tilesets/srx01/ramps.json
+```
+
+The first compiles every source again (2,873 in 2026-12; the binaries came out the same and only
+`sources/compiled.json` changed), the second writes `docs/tilesets/srx01/ramp-catalog.json`.
+
 Afterwards, and before a pull request:
 
 ```
