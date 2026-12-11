@@ -4,6 +4,7 @@ import json
 import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 import numpy as np
 from PIL import Image, ImageDraw
@@ -102,12 +103,18 @@ class ShedTests(unittest.TestCase):
 
     def test_the_command_builds_a_shed_named_twice_once(self):
         with tempfile.TemporaryDirectory() as folder:
-            pictures(folder); (Path(folder) / 'set.json').write_text(json.dumps({'set': 'x', 'sheds': {'hut': spec()}}), encoding='utf-8')
-            with contextlib.redirect_stdout(io.StringIO()) as said:
-                shed.main(['--set', str(Path(folder) / 'set.json'), '--references', folder, '--output', str(Path(folder) / 'out'), '--shed', 'hut', '--shed', 'hut'])
-            self.assertEqual(len(said.getvalue().splitlines()), 1); self.assertTrue((Path(folder) / 'out' / 'hut' / 'built.json').is_file())
+            given = ['--set', str(Path(folder) / 'set.json'), '--references', folder, '--output', str(Path(folder) / 'out')]
+            (Path(folder) / 'set.json').write_text(json.dumps({'set': 'x', 'sheds': {'hut': spec()}}), encoding='utf-8')
+            record = {'size': spec()['size'], 'pixelsPerMetre': 1.0}  # the build itself has its own test: here it is only counted
+            with mock.patch.object(shed, 'build', return_value=record) as build, contextlib.redirect_stdout(io.StringIO()) as said:
+                shed.main(given + ['--shed', 'hut', '--shed', 'hut'])
+            self.assertEqual((build.call_count, len(said.getvalue().splitlines())), (1, 1))
+            self.assertEqual(build.call_args.args, ('hut', spec(), folder, Path(folder) / 'out' / 'hut'))
             with self.assertRaisesRegex(ValueError, 'Not in the set'):
-                shed.main(['--set', str(Path(folder) / 'set.json'), '--references', folder, '--output', str(Path(folder) / 'out'), '--shed', 'barn'])
+                shed.main(given + ['--shed', 'barn'])
+            (Path(folder) / 'set.json').write_text(json.dumps({'models': {}}), encoding='utf-8')  # another kind of set file
+            with self.assertRaisesRegex(ValueError, 'states its set and its sheds'):
+                shed.main(given)
 
     def test_the_shipped_sets_of_sheds_are_buildable(self):
         found = sorted(SETS.glob('*-shed.json')); self.assertTrue(found)

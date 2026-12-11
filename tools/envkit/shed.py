@@ -227,7 +227,9 @@ def main(arguments=None):
     parser = argparse.ArgumentParser(prog='python -m tools.envkit.shed', description='build the sheds of a set of sheds')
     parser.add_argument('--set', required=True, help='sets/<sheet>-shed.json'); parser.add_argument('--references', required=True, help='the folder holding their pictures')
     parser.add_argument('--output', required=True); parser.add_argument('--shed', action='append', default=[], help='only this one (repeatable)')
-    args = parser.parse_args(arguments); sheds = json.loads(Path(args.set).read_text(encoding='utf-8'))['sheds']
+    args = parser.parse_args(arguments); data = json.loads(Path(args.set).read_text(encoding='utf-8'))
+    require(isinstance(data, dict) and set(data) == {'set', 'sheds'} and isinstance(data['sheds'], dict), 'A set of sheds states its set and its sheds: ' + args.set)
+    sheds = data['sheds']
     unknown = sorted(set(args.shed) - set(sheds))
     require(not unknown, 'Not in the set: ' + ', '.join(unknown))
     for name in dict.fromkeys(args.shed) or sheds:  # one named twice is built once

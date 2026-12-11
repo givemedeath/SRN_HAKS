@@ -1812,7 +1812,10 @@ group and add the placeable at 2048"): as the tile group `CA_Hangar` ("Centennia
 `ek_ca_hang`, four tiles in `srn_t_common`, listed in the city and suburb tilesets and the unified set, door type 58
 at its front man door) and as the placeable `ek_ca_hangx` in `srn_envprop`, with one row appended to
 `srn_2da/placeables.2da` (23059, `[envkit]Centennial Airport, Hangar`) and a blueprint offered through
-`srn_placeable`'s `placeablepalstd.itp`. No existing row or tile changes.
+`srn_placeable`'s `placeablepalstd.itp`. No existing row or tile changes. In the unified set the group is number 69,
+so each later group there moves up one: the seven ramp groups are 214 to 220, not 213 to 219, and
+`docs/tilesets/srx01/ramp-catalog.json` is written again with them. Tile numbers stay: the hangar's eight tiles
+follow the ramps'.
 
 Origin: the shape is original work, built in code by `tools/envkit/shed.py` from four measures (17 by 18 m, eave
 5.7 m, ridge 8.1 m; 14 triangles): no generated model goes into it. Its paint is pulled out of four pictures drawn
