@@ -212,13 +212,13 @@
     },
     {
       "path": "test-modules/weapon-waves/module/sw2_enter.ncs",
-      "sha256": "2317185f636174ac9cae8e405d2a652b73e70b5a2d16c20e2846419bd7820a27",
-      "bytes": 12319
+      "sha256": "241b5c650592abb44e74bcfccc1d27b5c5b5d87b601b02a996f8ac199f325b07",
+      "bytes": 12373
     },
     {
       "path": "test-modules/weapon-waves/module/sw2_enter.nss",
-      "sha256": "b45ee04a761314dc4c0b66d46b2eb6af47807fd5a84497bd0aae31179812f198",
-      "bytes": 12498
+      "sha256": "2f5816e7f65ab42fdbb77bf1c60154c214f45581c43797c2c29a57722e64feca",
+      "bytes": 12521
     },
     {
       "path": "test-modules/weapon-waves/module/sw2_f0.utc",

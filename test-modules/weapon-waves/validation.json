@@ -24,7 +24,7 @@
     {
       "archive": "sw_weapon_w2.mod",
       "resources": 160,
-      "sha256": "ffd3d8185f0e3a885f47de3fb629f81ecdf4fe77df5ba7131ce7130c3a78de4a",
+      "sha256": "229eecb43e3f688d7af5709d1bc70ca02c823e15cb8921220f21eb422a3c4248",
       "exactPayload": true
     }
   ],
@@ -164,7 +164,7 @@
       "statements": [
         "Weapon wave 9 in-game captures (Super Warhawk, HK-227X, Ares Alpha, SM-4, Knife, Shuriken), 2026-12-10, asked to approve all six looks with the Alpha and SM-4 levelled, approve them as they are, or change something: \"Approve\""
       ],
-      "moduleSha256": "ffd3d8185f0e3a885f47de3fb629f81ecdf4fe77df5ba7131ce7130c3a78de4a",
+      "moduleSha256": "229eecb43e3f688d7af5709d1bc70ca02c823e15cb8921220f21eb422a3c4248",
       "note": "Ruger Super Warhawk, HK-227X, Ares Alpha, Ranger Arms SM-4, Knife, Shuriken reviewer pairs were added (sw15_, sw16_). They were not run in this module's client; each item was reviewed in its own itemkit fixture."
     }
   }
