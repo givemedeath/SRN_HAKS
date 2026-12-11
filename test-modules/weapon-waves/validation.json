@@ -23,8 +23,8 @@
     },
     {
       "archive": "sw_weapon_w2.mod",
-      "resources": 148,
-      "sha256": "009de40247217a74b3d90d84abaa4abaa586806588bb84e1acfcc1c2449dcde8",
+      "resources": 160,
+      "sha256": "229eecb43e3f688d7af5709d1bc70ca02c823e15cb8921220f21eb422a3c4248",
       "exactPayload": true
     }
   ],
@@ -32,8 +32,8 @@
   "motionOverlaysTestingOnly": true,
   "newClientAcceptanceClaimed": true,
   "reviewers": {
-    "pairs": 57,
-    "NPCs": 114,
+    "pairs": 63,
+    "NPCs": 126,
     "allWeaponFinishesOnBothHumanBodies": true,
     "initialPair": "Cougar Fineblade Knife",
     "clientReviewPending": false
@@ -156,6 +156,16 @@
       ],
       "moduleSha256": "009de40247217a74b3d90d84abaa4abaa586806588bb84e1acfcc1c2449dcde8",
       "note": "Nunchaku, Monofilament Whip, Kusarigama, Weighted Chain reviewer pairs were added (sw14_). They were not run in this module's client; each item was reviewed in its own itemkit fixture."
+    },
+    "extension11": {
+      "date": "2026-12-10",
+      "addedPairs": 6,
+      "status": "items-approved-from-private-itemkit-fixtures",
+      "statements": [
+        "Weapon wave 9 in-game captures (Super Warhawk, HK-227X, Ares Alpha, SM-4, Knife, Shuriken), 2026-12-10, asked to approve all six looks with the Alpha and SM-4 levelled, approve them as they are, or change something: \"Approve\""
+      ],
+      "moduleSha256": "229eecb43e3f688d7af5709d1bc70ca02c823e15cb8921220f21eb422a3c4248",
+      "note": "Ruger Super Warhawk, HK-227X, Ares Alpha, Ranger Arms SM-4, Knife, Shuriken reviewer pairs were added (sw15_, sw16_). They were not run in this module's client; each item was reviewed in its own itemkit fixture."
     }
   }
 }

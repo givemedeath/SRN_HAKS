@@ -31,6 +31,15 @@ class Coverage(unittest.TestCase):
     def rows(self, report, item):
         return {row['clip']: row for row in report['rows'] if row['item'] == item and row['status'] != 'no emitters'}
 
+    def test_published_guns_play_their_class_clips(self):
+        body = coverage.body_clips((coverage.REPO / 'srn_body/a_ba_custom.mdl').read_text(encoding='cp1252'))
+        read = lambda part: (coverage.REPO / 'srn_weapon' / f'{part}.mdl').read_bytes()
+        self.assertEqual(coverage.check_published(read, body), [])
+        rifle = read('wbwxh_t_025')        # a rifle has none of the SMG clips
+        problems = coverage.check_published(lambda part: rifle if part == 'wbwxh_t_027' else read(part), body)
+        self.assertEqual(len(problems), 3)
+        self.assertTrue(all(p.startswith('HK-227X: wbwxh_t_027 fire_smg') for p in problems), problems)
+
     def test_rifle_clips_alone_leave_the_base_6_smgs_red(self):
         self.guns['wbwxh_t_015.mdl'] = gun('wbwxh_t_015', full(coverage.SR_CLASS_CLIPS['rifle']))
         report = coverage.check(self.guns, self.body)
