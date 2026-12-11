@@ -1,0 +1,8 @@
+renderhint NormalAndSpecMapped
+
+texture0 ek_sg_foc_mon
+texture1 ek_sg_foc_mon_n
+texture2 ek_sg_foc_mon_s
+texture3 ek_sg_foc_mon_r
+texture4 null
+texture5 null

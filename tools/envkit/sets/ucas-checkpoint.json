@@ -18,7 +18,7 @@
     "passport-kiosk": {"kind": "prop", "type": "access-terminal", "same": "ares-depot/checkpoint-terminal", "subject": "self-service passport kiosk", "box": [28, 864, 134, 1032]},
     "checkpoint-terminal": {"kind": "prop", "type": "console-desk", "same": "ares-depot/surveillance-console", "subject": "operations console of six screens with a desk and a chair", "box": [160, 876, 371, 1033]},
     "pylon-sign": {"kind": "prop", "type": "pylon-sign", "variant": "Branding: UCAS Border Control directory pylon.", "subject": "freestanding directory pylon sign reading UCAS Border Control", "box": [384, 848, 494, 1034]},
-    "wall-sign": {"kind": "prop", "type": "storefront-sign", "variant": "Branding: navy UCAS Sector Checkpoint panel.", "subject": "wall-mounted sign reading UCAS Denver FRFZ Sector Checkpoint", "box": [493, 913, 651, 1011]},
+    "wall-sign": {"kind": "prop", "type": "storefront-sign", "variant": "Branding: navy UCAS Sector Checkpoint panel.", "subject": "wall-mounted sign reading UCAS Denver FRFZ Sector Checkpoint", "box": [493, 913, 651, 1011], "notes": "The sign reads UCAS, then DENVER FRFZ, then SECTOR CHECKPOINT. FRFZ is spelt F, R, F, Z."},
     "guard-booth": {"kind": "prop", "type": "guard-booth", "variant": "Branding: small square booth with an amber beacon, UCAS mark.", "subject": "small square prefabricated guard booth", "box": [663, 877, 806, 1031]},
     "fence-section": {"kind": "prop", "type": "fence-section", "same": "ares-depot/fence-section", "subject": "chain-link fence section with razor wire on striped footings", "box": [817, 889, 1004, 1030]},
     "lane-gantry": {"kind": "prop", "type": "lane-gantry", "subject": "overhead lane-sign gantry with three lit lane signs", "box": [1004, 879, 1272, 1030]},

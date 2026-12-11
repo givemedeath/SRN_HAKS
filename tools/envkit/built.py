@@ -154,9 +154,11 @@ def check(name, spec):
     size = spec.get('size')
     require(isinstance(size, list) and len(size) == 3 and all(type(one) in (int, float) and 0.01 <= one <= 40 for one in size), f'{name}: size is [length, depth, height] in metres')
     faces = ('top', 'front') if spec['shape'] == 'slab' else ('front',)
-    known = {'shape', 'size', 'reference', 'roughness', 'relief', *faces, *(('round',) if spec['shape'] == 'slab' else ())}
+    known = {'shape', 'size', 'reference', 'roughness', 'relief', 'of', *faces, *(('round',) if spec['shape'] == 'slab' else ())}
     require(not set(spec) - known, f'{name}: unknown keys {sorted(set(spec) - known)}')
     require(isinstance(spec.get('reference'), str) and Path(spec['reference']).name == spec['reference'], f'{name}: reference is the file name of its picture')
+    # In a built set that names no `set` of its own, the sheet's prop this one makes (`reference.register`).
+    require('of' not in spec or isinstance(spec['of'], str) and len(spec['of'].split('/')) == 2 and all(spec['of'].split('/')), f'{name}: of is the <sheet>/<prop> it makes')
     require(all(name_ in spec for name_ in faces), f'{name}: a {spec["shape"]} states the corners of {faces}')
     rounded = spec.get('round', 0.0)
     require(type(rounded) in (int, float) and 0 <= rounded <= min(size[1], size[2]) / 2, f'{name}: the rounded edge is at most half the depth and half the height')
