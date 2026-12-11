@@ -1,0 +1,8 @@
+renderhint NormalAndSpecMapped
+
+texture0 ek_sg_neo_pyl
+texture1 ek_sg_neo_pyl_n
+texture2 ek_sg_neo_pyl_s
+texture3 ek_sg_neo_pyl_r
+texture4 null
+texture5 ek_sg_neo_pyl_i

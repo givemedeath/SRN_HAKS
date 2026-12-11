@@ -1,0 +1,8 @@
+renderhint NormalAndSpecMapped
+
+texture0 ek_sg_oly_dsp
+texture1 ek_sg_oly_dsp_n
+texture2 ek_sg_oly_dsp_s
+texture3 ek_sg_oly_dsp_r
+texture4 null
+texture5 ek_sg_oly_dsp_i

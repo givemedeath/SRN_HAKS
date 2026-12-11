@@ -209,7 +209,7 @@ That reads as worn concrete on the ground; a face that must be crisp wants a ref
 A sign is built, not generated (user, 2026-12-10: signs are the first prop family built in code): a box whose face is
 its redrawn reference picture, on the mount its sheet draws (`tools/envkit/signs.py`). Nothing is lettered in code. The
 signs of every sheet are one built set, `tools/envkit/sets/signs-built.json`, one output root, `output/envkit/signs`,
-and one game set, `tools/envkit/sets/signs-game.json`, which is written when the signs are registered in the pack:
+and one game set, `tools/envkit/sets/signs-game.json` (sixty-three signs, registered 2026-12-11):
 
 ```
 envkit reference --set tools/envkit/sets/<sheet>.json --sheets <sheets> --output output/envkit/signs/references/<sheet> --bindings <bindings> --asset <sign>
@@ -219,7 +219,9 @@ envkit built     --set tools/envkit/sets/signs-built.json --references output/en
 
 The chosen reference of each sign is copied to `output/envkit/signs/references/selected` as
 `<sheet>--<asset>-s<seed>-b0.png` (the sheets share asset names) and enlarged to `sent` as a Meshy reference is, so
-the face is cut from 2048 pixels or more. A sign of the built set states `"shape": "sign"` and:
+the face is cut from 2048 pixels or more. Where a sheet draws small lettering, state it in the asset's `notes` before
+the reference is drawn: ten signs' first drawings guessed at it ("CLIMIC", "CUSTONG"), and other seeds guessed again.
+A word the sheet draws differently needs the note to say it replaces the source's (the Olympics display's WINTER GAMES). A sign of the built set states `"shape": "sign"` and:
 
 - `of`: the `<sheet>/<prop>` it makes. `envkit props` counts it as built in code, not as one to make.
 - `mount`: `wall` (the panel alone; the game set lifts it), `ground` (a pylon or monument, on a `base` plinth

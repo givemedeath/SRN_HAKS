@@ -2110,7 +2110,7 @@
   "categories": [
    {
     "name": "Signs and Screens",
-    "blueprints": 22
+    "blueprints": 85
    },
    {
     "name": "Lights",
@@ -2259,6 +2259,384 @@
    {
     "resref": "ek_ss_board",
     "name": "Stuffer Shack, Sandwich Board",
+    "from": "Modern Exterior > Signs",
+    "to": "Shadowrun City > Signs and Screens"
+   },
+   {
+    "resref": "ek_sg_dw_wall",
+    "name": "DocWagon Station, Wall Sign",
+    "from": "Modern Exterior > Signs",
+    "to": "Shadowrun City > Signs and Screens"
+   },
+   {
+    "resref": "ek_sg_cas_dir",
+    "name": "CAS Checkpoint, Sector Entry Sign",
+    "from": "Modern Exterior > Signs",
+    "to": "Shadowrun City > Signs and Screens"
+   },
+   {
+    "resref": "ek_sg_ls_pylon",
+    "name": "Lone Star Precinct, Pylon Sign",
+    "from": "Modern Exterior > Signs",
+    "to": "Shadowrun City > Signs and Screens"
+   },
+   {
+    "resref": "ek_sg_azt_pyl",
+    "name": "Aztechnology Compound, Pylon Sign",
+    "from": "Modern Exterior > Signs",
+    "to": "Shadowrun City > Signs and Screens"
+   },
+   {
+    "resref": "ek_sg_cq_hang",
+    "name": "Casquilho Imports, Hanging Sign",
+    "from": "Modern Exterior > Signs",
+    "to": "Shadowrun City > Signs and Screens"
+   },
+   {
+    "resref": "ek_sg_ca_name",
+    "name": "Centennial Airport, Name Sign",
+    "from": "Modern Exterior > Signs",
+    "to": "Shadowrun City > Signs and Screens"
+   },
+   {
+    "resref": "ek_sg_ca_rest",
+    "name": "Centennial Airport, Restricted Sign",
+    "from": "Modern Exterior > Signs",
+    "to": "Shadowrun City > Signs and Screens"
+   },
+   {
+    "resref": "ek_sg_ca_way",
+    "name": "Centennial Airport, Wayfinding Panels",
+    "from": "Modern Exterior > Signs",
+    "to": "Shadowrun City > Signs and Screens"
+   },
+   {
+    "resref": "ek_sg_cof_neon",
+    "name": "Coffin Hotel, Neon Sign",
+    "from": "Modern Exterior > Signs",
+    "to": "Shadowrun City > Signs and Screens"
+   },
+   {
+    "resref": "ek_sg_dw_pyl",
+    "name": "DocWagon Station, Pylon Sign",
+    "from": "Modern Exterior > Signs",
+    "to": "Shadowrun City > Signs and Screens"
+   },
+   {
+    "resref": "ek_sg_dra_wal",
+    "name": "Draco Foundation, Wall Sign",
+    "from": "Modern Exterior > Signs",
+    "to": "Shadowrun City > Signs and Screens"
+   },
+   {
+    "resref": "ek_sg_eag_wal",
+    "name": "Eagle Security, Wall Sign",
+    "from": "Modern Exterior > Signs",
+    "to": "Shadowrun City > Signs and Screens"
+   },
+   {
+    "resref": "ek_sg_evo_pyl",
+    "name": "Evo Clinic, Pylon Sign",
+    "from": "Modern Exterior > Signs",
+    "to": "Shadowrun City > Signs and Screens"
+   },
+   {
+    "resref": "ek_sg_evo_wal",
+    "name": "Evo Clinic, Wall Sign",
+    "from": "Modern Exterior > Signs",
+    "to": "Shadowrun City > Signs and Screens"
+   },
+   {
+    "resref": "ek_sg_foc_mon",
+    "name": "Focused Consulting, Monument Sign",
+    "from": "Modern Exterior > Signs",
+    "to": "Shadowrun City > Signs and Screens"
+   },
+   {
+    "resref": "ek_sg_gg_mon",
+    "name": "GridGuide Center, Monument Sign",
+    "from": "Modern Exterior > Signs",
+    "to": "Shadowrun City > Signs and Screens"
+   },
+   {
+    "resref": "ek_sg_har_pyl",
+    "name": "Hargreaves Clinic, Pylon Sign",
+    "from": "Modern Exterior > Signs",
+    "to": "Shadowrun City > Signs and Screens"
+   },
+   {
+    "resref": "ek_sg_har_wal",
+    "name": "Hargreaves Clinic, Wall Sign",
+    "from": "Modern Exterior > Signs",
+    "to": "Shadowrun City > Signs and Screens"
+   },
+   {
+    "resref": "ek_sg_hor_pyl",
+    "name": "Horizon Studio, Pylon Sign",
+    "from": "Modern Exterior > Signs",
+    "to": "Shadowrun City > Signs and Screens"
+   },
+   {
+    "resref": "ek_sg_hor_wal",
+    "name": "Horizon Studio, Wall Sign",
+    "from": "Modern Exterior > Signs",
+    "to": "Shadowrun City > Signs and Screens"
+   },
+   {
+    "resref": "ek_sg_hub_den",
+    "name": "Hub Access, Denver Sign",
+    "from": "Modern Exterior > Signs",
+    "to": "Shadowrun City > Signs and Screens"
+   },
+   {
+    "resref": "ek_sg_hub_dir",
+    "name": "Hub Access, Direction Board",
+    "from": "Modern Exterior > Signs",
+    "to": "Shadowrun City > Signs and Screens"
+   },
+   {
+    "resref": "ek_sg_hub_hub",
+    "name": "Hub Access, Hub Sign",
+    "from": "Modern Exterior > Signs",
+    "to": "Shadowrun City > Signs and Screens"
+   },
+   {
+    "resref": "ek_sg_ke_pyl",
+    "name": "Knight Errant Post, Pylon Sign",
+    "from": "Modern Exterior > Signs",
+    "to": "Shadowrun City > Signs and Screens"
+   },
+   {
+    "resref": "ek_sg_ke_wal",
+    "name": "Knight Errant Post, Wall Sign",
+    "from": "Modern Exterior > Signs",
+    "to": "Shadowrun City > Signs and Screens"
+   },
+   {
+    "resref": "ek_sg_ls_wal",
+    "name": "Lone Star Precinct, Wall Sign",
+    "from": "Modern Exterior > Signs",
+    "to": "Shadowrun City > Signs and Screens"
+   },
+   {
+    "resref": "ek_sg_mit_pyl",
+    "name": "Mitsuhama Lab, Pylon Sign",
+    "from": "Modern Exterior > Signs",
+    "to": "Shadowrun City > Signs and Screens"
+   },
+   {
+    "resref": "ek_sg_mit_wal",
+    "name": "Mitsuhama Lab, Wall Sign",
+    "from": "Modern Exterior > Signs",
+    "to": "Shadowrun City > Signs and Screens"
+   },
+   {
+    "resref": "ek_sg_neo_pyl",
+    "name": "NeoNET Hub, Pylon Sign",
+    "from": "Modern Exterior > Signs",
+    "to": "Shadowrun City > Signs and Screens"
+   },
+   {
+    "resref": "ek_sg_neo_wal",
+    "name": "NeoNET Hub, Wall Sign",
+    "from": "Modern Exterior > Signs",
+    "to": "Shadowrun City > Signs and Screens"
+   },
+   {
+    "resref": "ek_sg_oly_dsp",
+    "name": "Olympics Complex, Event Display",
+    "from": "Modern Exterior > Signs",
+    "to": "Shadowrun City > Signs and Screens"
+   },
+   {
+    "resref": "ek_sg_oly_way",
+    "name": "Olympics Complex, Wayfinding Sign",
+    "from": "Modern Exterior > Signs",
+    "to": "Shadowrun City > Signs and Screens"
+   },
+   {
+    "resref": "ek_sg_pk_wal",
+    "name": "Parking Garage, Wall Sign",
+    "from": "Modern Exterior > Signs",
+    "to": "Shadowrun City > Signs and Screens"
+   },
+   {
+    "resref": "ek_sg_pk_way",
+    "name": "Parking Garage, Wayfinding Sign",
+    "from": "Modern Exterior > Signs",
+    "to": "Shadowrun City > Signs and Screens"
+   },
+   {
+    "resref": "ek_sg_pcc_pyl",
+    "name": "PCC Customs, Pylon Sign",
+    "from": "Modern Exterior > Signs",
+    "to": "Shadowrun City > Signs and Screens"
+   },
+   {
+    "resref": "ek_sg_pcc_wal",
+    "name": "PCC Customs, Wall Sign",
+    "from": "Modern Exterior > Signs",
+    "to": "Shadowrun City > Signs and Screens"
+   },
+   {
+    "resref": "ek_sg_pen_dir",
+    "name": "Penrose Library, Directory Board",
+    "from": "Modern Exterior > Signs",
+    "to": "Shadowrun City > Signs and Screens"
+   },
+   {
+    "resref": "ek_sg_pen_tot",
+    "name": "Penrose Library, Info Totem",
+    "from": "Modern Exterior > Signs",
+    "to": "Shadowrun City > Signs and Screens"
+   },
+   {
+    "resref": "ek_sg_ren_pyl",
+    "name": "Renraku Node, Pylon Sign",
+    "from": "Modern Exterior > Signs",
+    "to": "Shadowrun City > Signs and Screens"
+   },
+   {
+    "resref": "ek_sg_ren_wal",
+    "name": "Renraku Node, Wall Sign",
+    "from": "Modern Exterior > Signs",
+    "to": "Shadowrun City > Signs and Screens"
+   },
+   {
+    "resref": "ek_sg_rtg_pyl",
+    "name": "RTG Station, Pylon Sign",
+    "from": "Modern Exterior > Signs",
+    "to": "Shadowrun City > Signs and Screens"
+   },
+   {
+    "resref": "ek_sg_rtg_map",
+    "name": "RTG Station, Route Map Sign",
+    "from": "Modern Exterior > Signs",
+    "to": "Shadowrun City > Signs and Screens"
+   },
+   {
+    "resref": "ek_sg_shi_wal",
+    "name": "Shiawase Substation, Wall Sign",
+    "from": "Modern Exterior > Signs",
+    "to": "Shadowrun City > Signs and Screens"
+   },
+   {
+    "resref": "ek_sg_sio_pyl",
+    "name": "Sioux Checkpoint, Pylon Sign",
+    "from": "Modern Exterior > Signs",
+    "to": "Shadowrun City > Signs and Screens"
+   },
+   {
+    "resref": "ek_sg_smg_dir",
+    "name": "Smuggling Tunnel, Direction Sign",
+    "from": "Modern Exterior > Signs",
+    "to": "Shadowrun City > Signs and Screens"
+   },
+   {
+    "resref": "ek_sg_spi_pyl",
+    "name": "Spiritech Facility, Pylon Sign",
+    "from": "Modern Exterior > Signs",
+    "to": "Shadowrun City > Signs and Screens"
+   },
+   {
+    "resref": "ek_sg_spi_wal",
+    "name": "Spiritech Facility, Wall Sign",
+    "from": "Modern Exterior > Signs",
+    "to": "Shadowrun City > Signs and Screens"
+   },
+   {
+    "resref": "ek_sg_spm_pyl",
+    "name": "Sports Medical, Pylon Sign",
+    "from": "Modern Exterior > Signs",
+    "to": "Shadowrun City > Signs and Screens"
+   },
+   {
+    "resref": "ek_sg_spm_wal",
+    "name": "Sports Medical, Wall Sign",
+    "from": "Modern Exterior > Signs",
+    "to": "Shadowrun City > Signs and Screens"
+   },
+   {
+    "resref": "ek_sg_ss_fasc",
+    "name": "Stuffer Shack, Fascia Sign",
+    "from": "Modern Exterior > Signs",
+    "to": "Shadowrun City > Signs and Screens"
+   },
+   {
+    "resref": "ek_sg_ss_open",
+    "name": "Stuffer Shack, Open Sign",
+    "from": "Modern Exterior > Signs",
+    "to": "Shadowrun City > Signs and Screens"
+   },
+   {
+    "resref": "ek_sg_ss_pole",
+    "name": "Stuffer Shack, Pole Sign",
+    "from": "Modern Exterior > Signs",
+    "to": "Shadowrun City > Signs and Screens"
+   },
+   {
+    "resref": "ek_sg_tb_pyl",
+    "name": "T-Bird Hangar, Pylon Sign",
+    "from": "Modern Exterior > Signs",
+    "to": "Shadowrun City > Signs and Screens"
+   },
+   {
+    "resref": "ek_sg_tb_wal",
+    "name": "T-Bird Hangar, Wall Sign",
+    "from": "Modern Exterior > Signs",
+    "to": "Shadowrun City > Signs and Screens"
+   },
+   {
+    "resref": "ek_sg_uc_pyl",
+    "name": "UCAS Checkpoint, Pylon Sign",
+    "from": "Modern Exterior > Signs",
+    "to": "Shadowrun City > Signs and Screens"
+   },
+   {
+    "resref": "ek_sg_uc_wal",
+    "name": "UCAS Checkpoint, Wall Sign",
+    "from": "Modern Exterior > Signs",
+    "to": "Shadowrun City > Signs and Screens"
+   },
+   {
+    "resref": "ek_sg_us_sched",
+    "name": "Union Station, Transit Schedule",
+    "from": "Modern Exterior > Signs",
+    "to": "Shadowrun City > Signs and Screens"
+   },
+   {
+    "resref": "ek_sg_uh_wal",
+    "name": "Utility Hub, Wall Sign",
+    "from": "Modern Exterior > Signs",
+    "to": "Shadowrun City > Signs and Screens"
+   },
+   {
+    "resref": "ek_sg_wd_wal",
+    "name": "Warpdrive Campus, Wall Panel",
+    "from": "Modern Exterior > Signs",
+    "to": "Shadowrun City > Signs and Screens"
+   },
+   {
+    "resref": "ek_sg_wr_haz",
+    "name": "Water Reclamation, Hazard Sign",
+    "from": "Modern Exterior > Signs",
+    "to": "Shadowrun City > Signs and Screens"
+   },
+   {
+    "resref": "ek_sg_we_wal",
+    "name": "Weekday Eclipse, Wall Sign",
+    "from": "Modern Exterior > Signs",
+    "to": "Shadowrun City > Signs and Screens"
+   },
+   {
+    "resref": "ek_sg_wux_pyl",
+    "name": "Wuxing Terminal, Pylon Sign",
+    "from": "Modern Exterior > Signs",
+    "to": "Shadowrun City > Signs and Screens"
+   },
+   {
+    "resref": "ek_sg_wux_wal",
+    "name": "Wuxing Terminal, Wall Sign",
     "from": "Modern Exterior > Signs",
     "to": "Shadowrun City > Signs and Screens"
    },
