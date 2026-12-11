@@ -159,6 +159,23 @@ class OnboardTests(unittest.TestCase):
         (self.sets / 'yard-meshy.json').write_text(json.dumps({'set': 'yard', 'prefix': 'yd', 'props': {'crane': {'triangles': 8000}}}), encoding='utf-8')
         (self.sets / 'notes.json').write_text(json.dumps({'set': ['yard'], 'prefix': 'x', 'props': {}}), encoding='utf-8')
         self.assertEqual(onboard.revise(self.decide('yard/gate | box 290 510 470 650\n'), self.sets), ['yard'])
+        (self.sets / 'yard-meshy.json').write_text(json.dumps({'set': 'yard', 'prefix': 'yd', 'props': {'gate': {'triangles': 8000}, 'crane': {'triangles': 8000}}}), encoding='utf-8')
+        with self.assertRaisesRegex(ValueError, 'yard-meshy.json makes what the set would no longer make: gate is not made'):  # refused for the crane before, and for the gate now
+            onboard.revise(self.decide('yard/gate | -Stock placeable.\n'), self.sets)
+
+    def test_the_commands_read_what_is_skipped(self):
+        import contextlib, io
+        from argparse import Namespace
+        from . import __main__ as command
+        onboard.write_sets(self.spec, self.sheets, self.sets); onboard.revise(self.decide('yard/desk | -Stock placeable.\n'), self.sets); said = io.StringIO()
+        with contextlib.redirect_stdout(said):
+            command.command_props(Namespace(sets=str(self.sets)))
+        self.assertEqual(said.getvalue().splitlines(), ['console-desk: skip yard/desk', 'vehicle-gate: yard/gate', '1 to make, 0 reused, 1 not made'])
+        for asked, drawn in (([], ['building-hero', 'gate']), (['desk'], ['desk'])):  # passed over, but cropped where it is named
+            said = io.StringIO(); out = self.root / ('crops' + ''.join(asked))
+            with contextlib.redirect_stdout(said):
+                command.command_crops(Namespace(set=str(self.sets / 'yard.json'), sheets=str(self.sheets), selected=None, output=str(out), asset=asked))
+            self.assertEqual(sorted(json.loads(said.getvalue())), drawn); self.assertEqual(sorted(path.stem for path in out.glob('*.png')), drawn)
 
     def test_the_audit_reads_what_is_skipped(self):
         onboard.write_sets(self.spec, self.sheets, self.sets)

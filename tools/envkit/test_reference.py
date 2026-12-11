@@ -183,7 +183,7 @@ class SetTests(unittest.TestCase):
         self.assertEqual(reference.named(data, []), [name for name, asset in good['assets'].items() if 'skip' not in asset and 'same' not in asset])
         self.assertNotIn('trash-can', reference.named(data, [])); self.assertNotIn('building-hero', reference.named(data, []))
         for wanted in ('trash-can', 'building-hero'):  # no --same for these: the set is revised first
-            with self.assertRaisesRegex(ValueError, f'The set states these are not made: {wanted} \\('):
+            with self.assertRaisesRegex(ValueError, f'The set states these are not made: {wanted} \\(.*\\)\\. To make one after all, take its skip off first: .* \\^'):
                 reference.named(data, [wanted], same=True)
         for change, message in ((lambda d: d['assets']['trash-can'].update(skip=' '), 'skip says in one line why'),
                                 (lambda d: d['assets']['trash-can'].update(skip='Two\nlines.'), 'skip says in one line why'),

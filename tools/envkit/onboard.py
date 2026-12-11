@@ -63,7 +63,8 @@ def _accepted(sets, texts):
     """Write set files, but only where the folder with them in it is one `reference.register` accepts and every Meshy
     plan of a set that is written still loads: a plan names props and building views of its set, and one of them
     stated `same` or skipped since would only be found when the plan is next read, at `sheet status` or `submit`. A
-    plan that does not load as the folder stands is not this writing's doing and does not hold it back."""
+    plan that does not load as the folder stands is not this writing's doing and does not hold it back, unless it is
+    then refused for something else: that is the writing's."""
     from . import sheet
     sets = Path(sets)
 
@@ -87,7 +88,7 @@ def _accepted(sets, texts):
             (trial / f'{name}.json').write_bytes(text.encode('utf-8'))
         reference.register(trial)  # reads every set, and refuses a type shared without saying same or variant
         for name, why in plans(trial).items():
-            require(why is None or before.get(name) is not None, f'The plan {name} makes what the set would no longer make: {why}')
+            require(why is None or why == before.get(name), f'The plan {name} makes what the set would no longer make: {why}')
     for name, text in texts.items():
         (sets / f'{name}.json').write_bytes(text.encode('utf-8'))
 

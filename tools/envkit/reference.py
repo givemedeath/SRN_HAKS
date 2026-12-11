@@ -220,7 +220,7 @@ def named(data, wanted, same=False):
     require(same or not reused, 'The set states these the same as props that exist, so they are not made: ' + ', '.join(reused)
             + '. Use the existing prop; to make a duplicate on purpose, give --same')
     skipped = [f"{name} ({data['assets'][name][SKIP]})" for name in wanted if SKIP in data['assets'][name]]
-    require(not skipped, 'The set states these are not made: ' + '; '.join(skipped) + ' To make one after all, take its skip out of the set (`envkit onboard revise`)')
+    require(not skipped, 'The set states these are not made: ' + '; '.join(skipped) + '. To make one after all, take its skip off first: `<set>/<asset> | ^` in a decisions file for `envkit onboard revise`')
     return list(wanted) or [name for name, asset in data['assets'].items() if 'same' not in asset and SKIP not in asset]
 
 
