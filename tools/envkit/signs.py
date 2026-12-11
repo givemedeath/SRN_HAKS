@@ -20,6 +20,10 @@ holds the panel (`mount`):
 - `feet`: two legs under it, each on a foot that lies across it.
 - `arm`: it hangs under an arm that reaches out from a wall plate at -x, and is read from both sides of the arm.
 
+A face lies within the sign in its picture: one that reaches the picture's background is refused, unless the set
+says `"backing": true` for panels that hang apart on one plate or for a panel with a shaped outline. There the
+background within the face is painted the set's `steel`, the plate they are on.
+
 Every mount but `wall` shows the picture on both faces unless the set says `"double": false`. Each face reads the
 right way round to whoever faces it, so an arrow on the back points the other way in the world than the one on the
 front: a sign that points somewhere has one face."""
@@ -51,6 +55,7 @@ CLEAR = {'posts': 0.6, 'pole': 2.2, 'feet': 0.35}  # the mounts that hold the pa
 HANG = 0.1  # between an arm and the top of the panel under it
 REACH = 0.25  # between a wall plate and the near end of the panel on its arm
 LAMP_BAR = (0.8, 0.14, 0.05)  # a lamp bar's share of the panel's width, its reach out of the face and its height
+BACKING = 0.35  # the most of a face that a backing plate may show, where the picture has none of the sign
 NEON = {'saturation': 0.5, 'value': 0.5}  # what of a neon sign's face is light: its bright, coloured tubes
 FACE = {'gain': 0.4}  # a lit panel's whole face, dimmed: at full strength its picture washes out by night
 SKIN = 0.02  # how far a lit box stands out of the face it lights
@@ -71,7 +76,7 @@ def check(name, spec):
     number = lambda value, low, high: type(value) in (int, float) and low <= value <= high
     require(isinstance(spec, dict) and spec.get('shape') == 'sign' and spec.get('mount') in MOUNTS, f'{name}: a sign states its mount, one of {MOUNTS}')
     mount = spec['mount']
-    known = {'shape', 'mount', 'size', 'reference', 'front', 'double', 'lit', 'lamp', 'steel', 'roughness', 'relief', 'of',
+    known = {'shape', 'mount', 'size', 'reference', 'front', 'double', 'lit', 'lamp', 'steel', 'roughness', 'relief', 'of', 'backing',
              *(('clear',) if mount in CLEAR else ()), *(('post',) if mount in CLEAR or mount == 'arm' else ()), *(('base', 'foot') if mount == 'ground' else ())}
     require(not set(spec) - known, f'{name}: unknown keys for a sign on {mount}: {sorted(set(spec) - known)}')
     size = spec.get('size')
@@ -82,7 +87,7 @@ def check(name, spec):
     require(corners(spec.get('front')), f'{name}: a sign states the four corners of its front, each [x, y] as fractions of the picture')
     require('foot' not in spec or corners(spec['foot']), f'{name}: foot is the four corners of the front of the plinth, each [x, y] as fractions of the picture')
     require('of' not in spec or isinstance(spec['of'], str) and len(spec['of'].split('/')) == 2 and all(spec['of'].split('/')), f'{name}: of is the <sheet>/<prop> the sign makes')
-    require(type(spec.get('double', True)) is bool and type(spec.get('lamp', False)) is bool, f'{name}: double and lamp are true or false')
+    require(all(type(spec.get(key, False)) is bool for key in ('double', 'lamp', 'backing')), f'{name}: double, lamp and backing are true or false')
     require(mount != 'wall' or not spec.get('double', False), f'{name}: a sign on a wall has one face')
     require(spec.get('lit') in (None, *LIT), f'{name}: lit is one of {LIT}, or left out for a sign that is not lit')
     post = spec.get('post', POST)
@@ -249,10 +254,15 @@ def maps(spec, image, name='sign'):
     ground = Image.fromarray((~local.subject(image)).astype(np.uint8) * 255, 'L')
     for face in ('front', 'foot'):
         if face in spec:  # the face within its gutters, which repeat its edge rows and columns
-            top, bottom = rows[face]; shown = built.rectify(image, spec[face], SIZE - 2 * GUTTER, bottom - top - 2 * GUTTER)
+            top, bottom = rows[face]; across, down = SIZE - 2 * GUTTER, bottom - top - 2 * GUTTER
+            shown = built.rectify(image, spec[face], across, down); beyond = built.rectify(ground, spec[face], across, down)[..., 0] > 0.5
+            past = float(beyond.mean())
+            if spec.get('backing', False):  # panels apart on one plate, or a shaped panel: the plate shows where the picture has none
+                require(past <= BACKING, f"{name}: the {face} face is mostly the picture's background ({past:.1%} of it); backing is for the gaps of a sign, not for a face that misses it")
+                shown[beyond] = np.asarray(spec.get('steel', STEEL), float) / 255
+            else:
+                require(past <= built.BACKGROUND, f"{name}: the {face} face reaches past the sign into the picture's background ({past:.1%} of it); move its corners in, or state backing")
             colour[top:bottom] = np.pad(shown, ((GUTTER, GUTTER), (GUTTER, GUTTER), (0, 0)), mode='edge')
-            past = float((built.rectify(ground, spec[face], SIZE, bottom - top)[..., 0] > 0.5).mean())
-            require(past <= built.BACKGROUND, f"{name}: the {face} face reaches past the sign into the picture's background ({past:.1%} of it); move its corners in")
     top, bottom = rows['front']; front = colour[top + GUTTER:bottom - GUTTER].copy()
     if 'foot' not in spec:  # the band under the face is not shown: it repeats the face's last row
         colour[rows['foot'][0]:rows['foot'][1]] = front[-1]

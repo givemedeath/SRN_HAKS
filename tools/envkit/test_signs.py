@@ -117,6 +117,23 @@ class SignsTest(unittest.TestCase):
         near = np.abs(uvs[:, 1][:, None, None] * signs.SIZE - rows_of[None]).min(axis=(1, 2))
         self.assertGreaterEqual(float(near.min()), gutter - 1e-6)  # nothing is drawn from within a gutter of a band's edge
 
+    def test_a_backing_shows_where_the_picture_has_none_of_the_sign(self):
+        """Panels apart on one plate, or a shaped panel: the face takes in some of the picture's background, which is
+        refused without `backing` and painted the plate's steel with it. A face that mostly misses the sign is refused
+        all the same."""
+        gapped = Image.new('RGB', (400, 200), (255, 255, 255)); draw = ImageDraw.Draw(gapped)
+        draw.rectangle([36, 46, 364, 90], fill=(40, 40, 200)); draw.rectangle([36, 110, 364, 154], fill=(40, 40, 200))  # two boards, a gap between
+        with self.assertRaisesRegex(ValueError, 'or state backing'):
+            signs.maps(WALL, gapped)
+        plated = {**WALL, 'backing': True, 'steel': [200, 20, 20]}; signs.check('plated', plated)
+        top, bottom = signs.bands()['front']; face = signs.maps(plated, gapped)['base_color'][top:bottom]; middle = face[len(face) // 2, signs.SIZE // 2]
+        self.assertTrue(np.allclose(middle, [200 / 255, 20 / 255, 20 / 255], atol=0.02))  # the gap is the plate
+        self.assertGreater(face[len(face) // 4, signs.SIZE // 2, 2], 0.7)  # and the boards are the picture's
+        with self.assertRaisesRegex(ValueError, "mostly the picture's background"):
+            signs.maps({**plated, 'front': [[0.0, 0.0], [1.0, 0.0], [1.0, 1.0], [0.0, 1.0]]}, picture())
+        with self.assertRaisesRegex(ValueError, 'backing are true or false'):
+            signs.check('plated', {**WALL, 'backing': 'yes'})
+
     def test_a_plinth_shows_the_part_of_the_picture_the_set_states(self):
         image = picture(); ImageDraw.Draw(image).rectangle([36, 155, 364, 180], fill=(230, 200, 30))  # a yellow plinth under the board
         spec = {**SPECS['ground'], 'foot': [[0.1, 0.8], [0.9, 0.8], [0.9, 0.88], [0.1, 0.88]]}
