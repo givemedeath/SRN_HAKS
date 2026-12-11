@@ -1,0 +1,36 @@
+{
+ "models": {
+  "ek_ca_hang": {
+   "source": "built/hangar",
+   "height": 8.1,
+   "measuredAt": 8.1,
+   "colour": 4096,
+   "tiles": {
+    "ground": "pavement",
+    "group": "CA_Hangar",
+    "label": "Centennial Airport Hangar 2x2",
+    "sets": {
+     "dgt04": "Concrete",
+     "udp1": "Asphalt"
+    },
+    "fade": 4.0,
+    "door": {
+     "at": [7.31, 9.0, 0.0],
+     "facing": 90,
+     "type": 58,
+     "leaf": 2.02
+    }
+   }
+  },
+  "ek_ca_hangx": {
+   "source": "built/hangar",
+   "height": 8.1,
+   "colour": 2048,
+   "placeable": {
+    "label": "Centennial Airport, Hangar",
+    "sound": 28,
+    "category": 217
+   }
+  }
+ }
+}

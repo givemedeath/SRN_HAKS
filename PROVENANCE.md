@@ -1805,6 +1805,29 @@ and the wall television `udp2_p_tv`, drawn switched off until now, shows the `sk
 `docs/placeables/screen-pictures.json` (drawn by the local Qwen model on 2026-11-25) and left `srn_plc_pbr`, whose
 material would have stood before the moving one.
 
+## Centennial Airport hangar, built in code (`srn_t_common`, `srn_t_dgt04`, `srn_t_udp1`, `srn_envprop`, `srn_2da`; 2026-12-11)
+
+One hangar from the Centennial Airport concept sheet (49) joins the packs twice (user, 2026-12-11: "build the tile
+group and add the placeable at 2048"): as the tile group `CA_Hangar` ("Centennial Airport Hangar 2x2", model
+`ek_ca_hang`, four tiles in `srn_t_common`, listed in the city and suburb tilesets and the unified set, door type 58
+at its front man door) and as the placeable `ek_ca_hangx` in `srn_envprop`, with one row appended to
+`srn_2da/placeables.2da` (23059, `[envkit]Centennial Airport, Hangar`) and a blueprint offered through
+`srn_placeable`'s `placeablepalstd.itp`. No existing row or tile changes.
+
+Origin: the shape is original work, built in code by `tools/envkit/shed.py` from four measures (17 by 18 m, eave
+5.7 m, ridge 8.1 m; 14 triangles): no generated model goes into it. Its paint is pulled out of four pictures drawn
+with OpenAI's image model through the Codex CLI from the operator's concept sheet `49_centennial_airport.png`: the
+hangar's front and rear references of `centennial-airport-buildings` (`docs/envkit/reviews/2026-12-11-wide-scene-redraws.txt`
+records their hashes) and two flat elevations drawn from those for the purpose, one side wall and one roof slope,
+each used on both sides. Roughness is one value and the relief map is worked out from the colour. Nothing was sent
+to Meshy. The group's maps are 4096 pixels (131 a metre) and the placeable's 2048.
+
+Checked in the client on 2026-12-11: the placeable by day from the front, the rear and the side, and the group in
+the city tileset with walkers sent to its door and round it. Not checked: the suburb tileset, the night, the door's
+transition and painting in the Toolset.
+
+<!-- srn-size-exception {"path":"srn_t_common/ek_ca_hang_n.dds","reason":"The hangar's relief map at 4096, as its colour is and as the power station's is; not yet confirmed by the user; 22,369,776 bytes, below GitHub's hard limit."} -->
+
 ## Envkit props moved to their own pack (`srn_envprop`, `srn_placeable`; 2026-11-24)
 
 With the Happenstance props `srn_placeable` came to 2,103 MB, and a hak is not built past 2 GiB: the packer

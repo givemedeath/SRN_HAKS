@@ -338,13 +338,17 @@ and one roof picture both slopes. The result is a model folder as `built` writes
 maps, `built.json`), 14 triangles, about 130 pixels a metre for the Centennial hangar against the 47 a generated
 building of its size gets. To find the measures, pull the wall square and read the door: its leaf is 2.1 m high.
 
-Tried on the Centennial hangar alone (`centennial-airport-buildings-shed.json`, 17 by 20 m, eave 5.7 m, ridge
-8.1 m). Converted as a placeable through a scratch game set (`"source": "build/hangar"`, colour 4096: no face
-turned, none repaired) and seen in the client by day from the front, the rear and the side (`check props`,
-2026-12-11): whole, crisp, no seam at a corner or the ridge, its man doors the figure's height. Its painted lamps
-do not light and it was not seen by night. It has not been given tiles, a door hook or a walk. What it leaves out is everything that stands off a wall: the roof vents, the lamps, the door frames and
-the roof's overhang are paint. It is not wired into `envkit built` or the plans, and the building's views in
-`centennial-airport-buildings` stay as they are until the trial is decided.
+Made for the Centennial hangar (`centennial-airport-buildings-shed.json`, 17 by 18 m, eave 5.7 m, ridge 8.1 m;
+`centennial-airport-game.json`): the tile group `CA_Hangar` (`ek_ca_hang`, 2 by 2, colour 4096, its door hook at
+the front man door) and the placeable `ek_ca_hangx` at 2048 for hangars that only dress a scene (user, 2026-12-11:
+"build the tile group and add the placeable at 2048"). A shed as deep or as wide as its tiles is refused ("the
+group leaves no ground around it"): the hangar was first measured 20 m deep and built 18, which also suits its
+side elevation better. Seen in the client on 2026-12-11: the placeable by day from three sides, and the group in
+the city tileset by `check group --mode walk` (five walkers, to the door and to each side, none short): whole,
+crisp, no seam at a corner or the ridge, the man doors the figure's height. Not seen: the suburb tileset, the
+night (its painted lamps do not light), the door's transition, the Toolset. What it leaves out is everything that
+stands off a wall: the roof vents, the lamps, the door frames and the roof's overhang are paint. The builder is not
+wired into `envkit built` or the plans, and the building's views in `centennial-airport-buildings` stay as they are.
 
 ## 3. The game set
 
