@@ -27,6 +27,7 @@ plain ground)."""
 import argparse
 import hashlib
 import json
+import re
 from pathlib import Path
 
 import numpy as np
@@ -83,15 +84,24 @@ def _carry(image, quad, target, wide, high, resample=None):
     return np.asarray(found, float) / 255
 
 
+def _stated(corners, what='A face'):
+    """A face's stated corners as a 4 by 2 array of fractions of its picture; anything else is refused, and so are
+    corners out of order."""
+    try:
+        quad = np.asarray(corners, float)
+    except (TypeError, ValueError):
+        quad = np.zeros((0, 2))
+    require(quad.shape == (4, 2) and (quad >= 0).all() and (quad <= 1).all(), f'{what} is four corners, each a fraction of the picture: {corners}')
+    turn = lambda a, b, c: (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0])
+    require(all(turn(quad[index], quad[(index + 1) % 4], quad[(index + 2) % 4]) > 0 for index in range(4)),
+            f'{what} has its corners in order round it, clockwise from the top left, and none folded in: {corners}')
+    return quad
+
+
 def _corners(image, face):
     """The four corners of a face in pixels of its picture: those stated, or the box round the picture's subject."""
     if 'corners' in face:
-        quad = np.asarray(face['corners'], float)
-        require(quad.shape == (4, 2) and (quad >= 0).all() and (quad <= 1).all(), 'A face is four corners, each a fraction of the picture: ' + str(quad.tolist()))
-        turn = lambda a, b, c: (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0])
-        require(all(turn(quad[index], quad[(index + 1) % 4], quad[(index + 2) % 4]) > 0 for index in range(4)),
-                'A face has its corners in order round it, clockwise from the top left, and none folded in: ' + str(quad.tolist()))
-        return quad * np.array(image.size, float)
+        return _stated(face['corners']) * np.array(image.size, float)
     where = np.argwhere(local.subject(image))
     require(len(where) > 0, 'A picture without a subject has no face')
     (top, left), (bottom, right) = where.min(axis=0), where.max(axis=0) + 1
@@ -122,7 +132,8 @@ def face_picture(name, spec, image):
     inside = gable(wide, high, spec) if name in ('front', 'rear') else np.ones((high, wide), bool)
     past = float((ground & inside).sum() / inside.sum())
     if name in ('front', 'rear'):  # each row's wall carried out to the picture's edges
-        columns = np.arange(wide)[None, :].repeat(high, 0); first = inside.argmax(axis=1); last = wide - 1 - inside[:, ::-1].argmax(axis=1)
+        columns = np.arange(wide)[None, :].repeat(high, 0); walled = inside.any(axis=1)  # a steep gable's top rows hold no wall: they take the middle column
+        first = np.where(walled, inside.argmax(axis=1), wide // 2); last = np.where(walled, wide - 1 - inside[:, ::-1].argmax(axis=1), wide // 2)
         step = max(INSET, wide // 100)  # in from the roof line, past a drawing's soft edge
         columns = np.clip(columns, np.minimum(first + step, wide // 2)[:, None], np.maximum(last - step, wide // 2)[:, None]); colour = np.take_along_axis(colour, columns[..., None].repeat(3, 2), axis=1)
     return colour, past
@@ -171,6 +182,7 @@ def maps(spec, pictures, name='shed'):
 
 
 def check(name, spec):
+    require(isinstance(name, str) and re.fullmatch(r'[a-z0-9][a-z0-9-]*', name) is not None, f'A shed is named as its folder is, in lower-case letters, digits and hyphens: {name!r}')
     require(isinstance(spec, dict) and not set(spec) - {'size', 'faces', 'roughness', 'relief'}, f'{name}: a shed states size and faces, and may state roughness and relief')
     size = spec.get('size')
     require(isinstance(size, list) and len(size) == 4 and all(type(one) in (int, float) and 0.5 <= one <= 120 for one in size), f'{name}: size is [width, depth, eave, ridge] in metres')
@@ -181,6 +193,8 @@ def check(name, spec):
         require(isinstance(face, dict) and {'reference'} <= set(face) <= {'reference', 'corners', 'peak'}, f'{name}: the {key} face states its reference and may state its corners')
         require(isinstance(face['reference'], str) and Path(face['reference']).name == face['reference'], f'{name}: the reference of {key} is the file name of its picture')
         require(key in ('side', 'roof') or 'corners' in face, f'{name}: the {key} wall states the corners of its rectangle, eave to foot')
+        if 'corners' in face:
+            _stated(face['corners'], f'{name}: the {key} face')
         peak = face.get('peak', [0.5, 0.5])
         require(('peak' not in face or key in ('front', 'rear')) and isinstance(peak, list) and len(peak) == 2 and all(type(one) in (int, float) and 0 <= one <= 1 for one in peak),
                 f'{name}: a gable wall may state its peak, a point of its picture')
@@ -216,7 +230,7 @@ def main(arguments=None):
     args = parser.parse_args(arguments); sheds = json.loads(Path(args.set).read_text(encoding='utf-8'))['sheds']
     unknown = sorted(set(args.shed) - set(sheds))
     require(not unknown, 'Not in the set: ' + ', '.join(unknown))
-    for name in args.shed or sheds:
+    for name in dict.fromkeys(args.shed) or sheds:  # one named twice is built once
         record = build(name, sheds[name], args.references, Path(args.output) / name)
         print(json.dumps({'shed': name, 'size': record['size'], 'pixelsPerMetre': record['pixelsPerMetre'], 'folder': str(Path(args.output) / name)}), flush=True)
 

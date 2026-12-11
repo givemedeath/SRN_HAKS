@@ -1823,6 +1823,16 @@ each used on both sides. Roughness is one value and the relief map is worked out
 to Meshy. Both carry maps of 2048 pixels (66 a metre; user, 2026-12-11, of a 4096 group whose relief
 map would have needed a size exception: "Drop").
 
+The four pictures, by sha256: front `d2492cd0d951bb9064cdcf0bac47ef3ed012b97a00dbce1e4c67fa8099455bec` and rear
+`b889643bb4cc757aa5c4d15d8184d716b454c39c75211d49cee2952e3db5bbd8` (the review file's), side `hangar-side.png`
+(2172 x 724) `e2597ebe4a8ce4d776ff3feaa99200faf9ad34ca1a26844c5654b7045ff3908b` and roof `hangar-roof.png`
+(1821 x 864) `7544bb7f600ebb410fc9179bb9299cbee4fb26e73238c1651db2843c74513bd7`. The model folder built from them
+(4096 pixels, 131.2 a metre, before the game step halves its maps): `model.glb`
+`2d6ab1ede438a51394a87b9ece71132ff2e4ce5f50c51d76315990a9f1c75002`, colour
+`80ea06cb333e58568302ff419d8b975325ea5dd6bd9a4cd8dceea50a9ec2578a`, relief
+`5dc6024028c11006d46255d487c1b1f15df2945b2522cb4943e0fefe8d72cd52`; the builder gives the same again from the same
+pictures (checked 2026-12-11).
+
 Checked in the client on 2026-12-11: the placeable by day from the front, the rear and the side, and the group in
 the city tileset with walkers sent to its door and round it. Not checked: the suburb tileset, the night, the door's
 transition and painting in the Toolset.

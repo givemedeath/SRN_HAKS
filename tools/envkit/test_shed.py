@@ -1,3 +1,5 @@
+import contextlib
+import io
 import json
 import tempfile
 import unittest
@@ -53,6 +55,13 @@ class ShedTests(unittest.TestCase):
         self.assertGreater(colour[row, wide // 2, 0], 0.7); self.assertLess(colour[row, wide // 2, 1], 0.2)  # under the peak is wall
         self.assertGreater(colour[row, 2, 0], 0.6); self.assertLess(colour[row, 2, 1], 0.4)  # and so is what lies past the roof line
 
+    def test_a_steep_gable_has_no_background_at_its_peak(self):
+        steep = spec(size=[2.0, 8.0, 3.0, 9.0]); steep['faces']['front']['corners'] = [[0.1, 0.7], [0.9, 0.7], [0.9, 0.95], [0.1, 0.95]]
+        across = np.linspace(0, 255, 400).astype(np.uint8)[None, :, None].repeat(400, 0).repeat(3, 2)  # a picture that differs from column to column
+        colour, _ = shed.face_picture('front', steep, Image.fromarray(across)); high, wide = colour.shape[:2]
+        self.assertFalse(shed.gable(wide, high, steep)[0].any())  # an even number of pixels across, so its top row holds no wall at all
+        self.assertTrue(np.allclose(colour[:shed.INSET + 1], colour[:shed.INSET + 1, wide // 2][:, None]))  # and is the middle column, not the picture as drawn
+
     def test_a_flat_elevation_is_taken_by_its_subject(self):
         with tempfile.TemporaryDirectory() as folder:
             pictures(folder); colour, past = shed.face_picture('side', spec(), Image.open(Path(folder) / 'flat.png'))
@@ -69,9 +78,15 @@ class ShedTests(unittest.TestCase):
         shed.check('good', spec()); peaked = spec(); peaked['faces']['front']['peak'] = [0.5, 0.1]; shed.check('good', peaked)
         low = spec(size=[8.0, 12.0, 5.0, 5.0]); sided = spec(); sided['faces']['side']['peak'] = [0.5, 0.1]
         bare = spec(); del bare['faces']['rear']['corners']; pathed = spec(); pathed['faces']['roof']['reference'] = 'a/b.png'
-        for bad in (low, sided, bare, pathed, spec(shape='shed'), {'size': [8.0, 12.0, 5.0, 8.0], 'faces': {}}):
+        turned = spec(); turned['faces']['front']['corners'] = turned['faces']['front']['corners'][::-1]  # counter-clockwise
+        three = spec(); three['faces']['rear']['corners'] = three['faces']['rear']['corners'][:3]
+        ragged = spec(); ragged['faces']['side']['corners'] = [[0.1, 0.1], [0.9], [0.9, 0.9], [0.1, 0.9]]
+        for bad in (low, sided, bare, pathed, turned, three, ragged, spec(shape='shed'), {'size': [8.0, 12.0, 5.0, 8.0], 'faces': {}}):
             with self.assertRaises(ValueError):
                 shed.check('bad', bad)
+        for name in ('../x', 'a/b', 'Hut', '', None):  # a shed's name is its folder's
+            with self.assertRaisesRegex(ValueError, 'named as its folder'):
+                shed.check(name, spec())
 
     def test_build_writes_a_model_folder_and_its_record(self):
         with tempfile.TemporaryDirectory() as folder:
@@ -84,6 +99,15 @@ class ShedTests(unittest.TestCase):
                 self.assertEqual(colour.size, (shed.SIZE, shed.SIZE))
             with self.assertRaisesRegex(ValueError, 'fresh'):
                 shed.build('hut', spec(), folder, made)
+
+    def test_the_command_builds_a_shed_named_twice_once(self):
+        with tempfile.TemporaryDirectory() as folder:
+            pictures(folder); (Path(folder) / 'set.json').write_text(json.dumps({'set': 'x', 'sheds': {'hut': spec()}}), encoding='utf-8')
+            with contextlib.redirect_stdout(io.StringIO()) as said:
+                shed.main(['--set', str(Path(folder) / 'set.json'), '--references', folder, '--output', str(Path(folder) / 'out'), '--shed', 'hut', '--shed', 'hut'])
+            self.assertEqual(len(said.getvalue().splitlines()), 1); self.assertTrue((Path(folder) / 'out' / 'hut' / 'built.json').is_file())
+            with self.assertRaisesRegex(ValueError, 'Not in the set'):
+                shed.main(['--set', str(Path(folder) / 'set.json'), '--references', folder, '--output', str(Path(folder) / 'out'), '--shed', 'barn'])
 
     def test_the_shipped_sets_of_sheds_are_buildable(self):
         found = sorted(SETS.glob('*-shed.json')); self.assertTrue(found)
