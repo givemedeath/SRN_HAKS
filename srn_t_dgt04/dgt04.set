@@ -9477,6 +9477,7 @@ AnimLoop3=0
 Doors=0
 Sounds=0
 PathNode=A
+Orientation=0
 ImageMap2D=midg05_a03_02
 
 [TILE318]
