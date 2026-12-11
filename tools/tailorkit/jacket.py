@@ -79,6 +79,8 @@ CUFF = (0.15, 0.0)  # metres before the wrist joint the sleeve is squeezed from,
 SLEEVED = (2.0, 0.8, 0.04)  # times a sleeve's overrun past its wrist it is drawn up over, the most of the arm, and metres
 # between its points a gap is: the rig fitted the short sleeves of the Dwarves and the large females but left the donor's
 # cuff ends 25 to 45 cm on, and drawn in over the last 15 cm they crumpled the sleeve in rings (2026-12-11)
+WRIST = (0.3, 0.85, 0.12, 0.02, 0.012)  # (`wristed`): from where along the forearm to where a sleeve is brought onto its line,
+# metres before the wrist its end is levelled from, past the wrist it ends and out of the hand's own wrist it stands
 SLEEVE_EVEN = (25, 0.5, 0.2, 0.75)  # (`elbow_evened`)
 ELBOW = 0.45  # of the shorter arm bone, either side of the elbow, the sleeve bends over (`elbowed`)
 TOGETHER = 0.006  # metres round each point whose points' weights it takes the mean of: at the open front's hem the
@@ -753,6 +755,84 @@ def sleeved(vertices, frames, arms, over=SLEEVED):
     return vertices
 
 
+def wristed(vertices, frames, arms, hands, wrist=WRIST):
+    """Each sleeve set round its wrist: its middle brought onto the forearm's line, from `wrist[0]` of the way down it
+    to wholly at `wrist[1]`, spread there to stand `wrist[4]` out of the wrist of its hand
+    (`hands`: {side: its points}), and its end levelled all round to `wrist[3]` past the joint over the last `wrist[2]`.
+    Kept off the hips (`hung`), a Dwarf's cuffs stood outboard and up to 9 cm short on the inner side: the hands hung
+    out of their inner edge, and parted from them with the arms up (user, 2026-12-11)."""
+    vertices = np.array(vertices, float)
+    for side in 'lr':
+        elbow, hand = (np.asarray(frames[side + name], float)[:3, 3] for name in ('forearm_g', 'hand_g'))
+        axis, whole = seams.unit(hand - elbow), float(np.linalg.norm(hand - elbow))
+        across = seams.unit(np.cross(axis, [0.0, 1.0, 0.0]))
+        ways = np.array([across, np.cross(axis, across)])
+        mine = arms[side] > 0.5
+        along = (vertices - elbow) @ axis
+        low, end = wrist[0] * whole, whole + wrist[3]
+        points = mine & (along > low)
+        if not points.any():
+            continue
+        flat = (vertices - elbow) @ ways.T
+        # the middle of the sleeve's extent each way, in rings down it
+        steps = np.linspace(low, max(float(along[points].max()), low + 0.02), 12)
+        reach, stands = (np.asarray(hands[side], float) - elbow) @ axis, (np.asarray(hands[side], float) - elbow) @ ways.T
+        stub = np.abs(reach - whole) < 0.03
+        need = wrist[4] + (float(np.linalg.norm(stands[stub], axis=1).max()) if stub.any() else 0.0)
+        half, middles = 0.75 * (steps[1] - steps[0]) + 0.01, []
+        for at in steps:
+            ring = flat[points & (np.abs(along - at) < half)]
+            top, low_side = (ring.max(axis=0), ring.min(axis=0)) if len(ring) > 5 else (np.full(2, np.nan),) * 2
+            middles.append(np.concatenate([(top + low_side) / 2, np.maximum(1.0, need / np.maximum((top - low_side) / 2, 1e-3))]))
+        middles = np.array(middles)
+        held = np.isfinite(middles[:, 0])
+        smooth = np.column_stack([np.interp(steps, steps[held], middles[held, k]) for k in range(4)])
+        smooth[1:-1] = (smooth[:-2] + 2 * smooth[1:-1] + smooth[2:]) / 4
+        onto = _smooth(low, wrist[1] * whole, along) * points
+        at = np.column_stack([np.interp(along, steps, smooth[:, k]) for k in range(4)])
+        onto_wrist = (flat - at[:, :2]) * np.minimum(at[:, 2:], 2.5)
+        vertices += (onto[:, None] * (onto_wrist - flat)) @ ways
+        # its end levelled: each direction round the wrist drawn to it, the turned-in cuff's middle as they are together
+        flat = (vertices - elbow) @ ways.T
+        radius, start = np.linalg.norm(flat, axis=1), whole - min(wrist[2], 0.6 * whole)
+        low_end = points & (along > start)
+        if not low_end.any():
+            continue
+        turn = np.arctan2(flat[:, 1], flat[:, 0])
+        looks = np.linspace(-np.pi, np.pi, 24, endpoint=False)
+        shell_points = low_end & (radius > 0.4 * np.median(radius[low_end]))
+        reach = np.array([along[shell_points & (np.abs(np.angle(np.exp(1j * (turn - look)))) < 0.3)].max(initial=-np.inf) for look in looks])
+        seen = np.isfinite(reach)
+        reach = np.interp(looks, looks[seen], reach[seen], period=2 * np.pi)
+        reach = (np.roll(reach, 1) + 2 * reach + np.roll(reach, -1)) / 4
+        edge = np.interp(turn, looks, reach, period=2 * np.pi)
+        inner = _smooth(0.2, 0.6, radius / max(float(np.median(radius[shell_points])), 1e-6))
+        edge = edge * inner + reach.mean() * (1 - inner)
+        edge = np.maximum(edge, start + 0.02)
+        vertices[low_end] += np.outer(((along - start) * ((end - start) / (edge - start) - 1.0))[low_end], axis)
+    return vertices
+
+
+def hand_gap(vertices, frames, arms, hands):
+    """The widest gap, in metres, between a sleeve's end and the hand below it in any direction round the wrist (below 0,
+    they lap): a hand apart from its sleeve floats, its forearm hidden (`HIDE`)."""
+    widest = -np.inf
+    for side in 'lr':
+        elbow, wrist = (np.asarray(frames[side + name], float)[:3, 3] for name in ('forearm_g', 'hand_g'))
+        axis = seams.unit(wrist - elbow)
+        across = seams.unit(np.cross(axis, [0.0, 1.0, 0.0]))
+        ways = np.array([across, np.cross(axis, across)])
+        sleeve, hand = (points - wrist for points in (np.asarray(vertices)[arms[side] > 0.5], np.asarray(hands[side], float)))
+        sleeve = sleeve[(sleeve @ axis > -0.25) & (np.linalg.norm(sleeve @ ways.T, axis=1) > 0.005)]
+        turn = [np.arctan2(*(points @ ways.T).T[::-1]) for points in (sleeve, hand)]
+        for look in np.linspace(-np.pi, np.pi, 12, endpoint=False):
+            near = [np.abs(np.angle(np.exp(1j * (t - look)))) < 0.6 for t in turn]
+            if near[1].any():
+                end = (sleeve[near[0]] @ axis).max() if near[0].any() else -0.25
+                widest = max(widest, float((hand[near[1]] @ axis).min() - end))
+    return widest
+
+
 def elbow_evened(vertices, faces, frames, arms, even=SLEEVE_EVEN):
     """Each sleeve evened, `even[0]` rounds at `even[1]`, from `even[2]` of the arm to `even[3]`: the donor's upper sleeve
     laps over its lower one at the elbow, a ledge round the arm. Its cuff and shoulder are left as they are."""
@@ -1137,6 +1217,9 @@ def made(base_mesh, body_pack, body, outfit=None, open_front=False):
         matrix = matrix[source]
         marks = {key: (value[source] if np.ndim(value) == 1 and len(value) == len(source) - lining.sum() else value) for key, value in marks.items()}
         marks['lining'] = lining
+    hands = {side: under['hand' + side][0] for side in 'lr'}
+    vertices = wristed(vertices, frames, arm_share(bones, matrix), hands)
+    record['handGap'] = round(hand_gap(vertices, frames, arm_share(bones, matrix), hands), 4)
     matrix, record['weightsTogether'] = together(vertices, matrix)
     return vertices, faces, frames, bones, matrix, marks, record
 
@@ -1246,6 +1329,8 @@ def write(xatlas, output, body_pack, body, number, donor_path, outfit=None, wear
     np.savez_compressed(output / 'robe.npz', v=vertices, f=welded, matrix=matrix, bones=np.array(bones),
                         **{'frame__' + key: np.asarray(value, float) for key, value in frames.items()})
     failures = robe.gates(vertices, welded, bones, matrix, nodes) + robe.model_failures(output / 'ascii' / (name + '.mdl'))
+    if fit['handGap'] > 0:
+        failures.append(f'a hand stands {fit["handGap"]} m apart from its sleeve')
     record = {'model': 'street-vendor', 'body': body, 'number': number, 'models': {'robe': name}, 'built': 'tailor', 'drawn': True,
               'donor': {'model': Path(donor_path).name, 'sha256': hashlib.sha256(Path(donor_path).read_bytes()).hexdigest()},
               'over': None if outfit is None else {'pack': Path(outfit[0]).name, 'number': outfit[1]}, 'fit': fit,
