@@ -2,13 +2,21 @@
 # Olympics (50), Centennial Airport (49), Union Station (26), Denver Nexus (21) and Hub Access (47) draw their
 # buildings as one wide scene, which a generator cannot turn into separate buildings. Decided by the user
 # 2026-12-10: each is split into two to four buildings; the split below was approved 2026-12-10.
+# The approved split, with each building's rough footprint in metres (a guide for the tile group, not a measure):
+#   olympics-complex: stadium 80 x 60, athlete-village 40 x 20, aquatics-center 40 x 30, media-center 30 x 20
+#   centennial-airport: executive-terminal 40 x 20, hangar 30 x 30 (placed three times, H1 to H3),
+#     customs-cargo 40 x 20, control-tower 10 x 10
+#   union-station: station-hall 40 x 20, station-wing 20 x 20 (one each side of the hall), platform-canopy 40 x 10
+#   denver-nexus: academy-hall 20 x 20, academy-wing 30 x 20 (one each side of the hall), guard-tower 10 x 10
+#   hub-access: gate-portal 40 x 20, watch-tower 10 x 10
 # Each building was drawn alone on white with the Codex CLI's image tool from its concept sheet: a front, seen from
 # the front left corner, and a rear drawn from the sheet and that front. No fence, wire or gate, no ground
 # ("slab": false), no vehicles, people or text outside the building's own signs. The pictures are composed into a
 # companion sheet NNb_<what>_buildings.png, as the rail freight depot's were, and its set <sheet>-buildings takes
 # each crop as drawn. The original scene views keep their records and are skipped, all of a set's together.
 # Applied with `envkit onboard revise` after 2026-12-10-skips.txt. Nothing was sent to Meshy.
-# Drawn at the tool's size (1774 x 887, 1536 x 1024 or 2172 x 724): `envkit enlarge` doubles what is under 2048.
+# Drawn at the tool's sizes, about 1.6 megapixels (1774 x 887, 1024 x 1536, 887 x 1774, and 2172 x 724 or near
+# it): `envkit enlarge` doubles what is under 2048 on its longer side.
 # Not drawn: the Olympics training centre (a smaller aquatics centre), the Nexus hangar HGR-3 (repeats
 # tbird-hangar), the Hub's booths, wall segment, lane canopy and tunnel portal (props of that sheet already).
 # Compared with every building view of the other sets before drawing: none repeats one made or planned.
@@ -18,6 +26,8 @@
 # without its wall stubs ("no wings on the watch tower"). The academy hall keeps its one-bay stubs and is
 # butted against the academy wing's plain end, the tower block set a little proud of the wing to hide what
 # does not line up (user, 2026-12-11: "Keep stubs, butt-join").
+# The station hall's rear was drawn a third time in review of the pull request: its second had four window bays to
+# the front's five.
 #
 # set / view | drawing | sha256 of the drawing
 # olympics-complex-buildings: 50b_olympics_complex_buildings.png 4456 x 3588 sha256 8cb185ab0d10da4f903ca6e32ae82164179b391ff307ad90605f4875f687d5e6
@@ -38,9 +48,9 @@
 #   customs-cargo-rear | customs-cargo-rear-v1.png 2172 x 724 | f2d27a52a9e599cda8430b2b7eba73ee3e0a6b8ef7de146079fa732f5aaa391e
 #   control-tower-front | control-tower-front-v1.png 1024 x 1536 | effb2076d9354ad2658a731ee1194f49faf3d484dfa5e3036ece139d1e08498f
 #   control-tower-rear | control-tower-rear-v1.png 887 x 1774 | 5982f558a9f3d48d9b449969869ccb2fa4a2e85e905c161de2e8433b3b60cc08
-# union-station-buildings: 26b_union_station_buildings.png 4441 x 2666 sha256 6c7466be634978458137c4e7a63acae906aad8354e3fff54cf9d9f1771b8ffb3
+# union-station-buildings: 26b_union_station_buildings.png 4441 x 2666 sha256 d6472ecf7683929e1815704f9ff03a7093ade135bd23e6cbbc55297f2227895c
 #   station-hall-front | station-hall-front-v1.png 1774 x 887 | 987d32ebfcfa6bfafd6b4b6f71cea7c58e1c090611f12a3b8dc14a07ef1af170
-#   station-hall-rear | station-hall-rear-v2.png 1774 x 887 | 314242780cb77efa28ddddaaf30d7293b48e10db80b2482a02d3585938d97897
+#   station-hall-rear | station-hall-rear-v3.png 1774 x 887 | 0e0ad2ef1fc94bced662fc2590243ea89157574e8b17f6696a155c5efdac51f6
 #   station-wing-front | station-wing-front-v1.png 1774 x 887 | 2f955d08039c28a4204dbe6d0edc63600e028376926ec558bd760a7244c03c52
 #   station-wing-rear | station-wing-rear-v1.png 1774 x 887 | e703cb7b3be92a6e1241b8e3871f43847a378e0328de6d518c821c77c8f6e138
 #   platform-canopy-front | platform-canopy-front-v1.png 2149 x 732 | 5ad93dd64c58a86a99112e6b89278f464d15309d5713415c37d178b14dc135f5
@@ -64,7 +74,7 @@ olympics-complex/building-rear | -Wide scene, replaced by the separate building 
 olympics-complex/building-west | -Wide scene, replaced by the separate building references of olympics-complex-buildings.
 olympics-complex/building-east | -Wide scene, replaced by the separate building references of olympics-complex-buildings.
 olympics-complex/athlete-village | -Wide scene, replaced by the separate building references of olympics-complex-buildings.
-olympics-complex/training-center | -Wide scene, replaced by the separate building references of olympics-complex-buildings.
+olympics-complex/training-center | -Not drawn again: a smaller aquatics centre, which olympics-complex-buildings draws.
 olympics-complex/aquatics-center | -Wide scene, replaced by the separate building references of olympics-complex-buildings.
 olympics-complex/media-center | -Wide scene, replaced by the separate building references of olympics-complex-buildings.
 
@@ -82,4 +92,4 @@ denver-nexus/building-hero | -Wide scene, replaced by the separate building refe
 
 hub-access/building-hero | -Wide scene, replaced by the separate building references of hub-access-buildings.
 hub-access/building-front | -Wide scene, replaced by the separate building references of hub-access-buildings.
-hub-access/building-side | -Wide scene, replaced by the separate building references of hub-access-buildings.
+hub-access/building-side | -Not drawn again: the wall is the wall-segment prop, its towers hub-access-buildings/watch-tower.
