@@ -99,7 +99,10 @@ four). Propose the split first, and compare each building with the building view
 repeats one made or planned. Each building is drawn alone on white with the Codex CLI's image tool from the concept
 sheet: its front from the front left corner, then its rear from the sheet and that front, without fence, ground,
 vehicles or people. A block that joins another (a hall between wings) is told to end in a plain cut face after one
-bay, or it comes back with whole wings of its own. The pictures go into a companion sheet
+bay, or it comes back with whole wings of its own; the two are butted in the game set with the block set a
+little proud of the wing, since separately generated eaves and courses do not line up (the academy hall, user
+2026-12-11). A tower is drawn standing free, without stubs of the wall it stands in. Say what a rear keeps of a
+tall front feature (the station hall's clock pediment was left off its first rear). The pictures go into a companion sheet
 `<sheets>/NNb_<what>_buildings.png` with a set `<sheet>-buildings`: every view `"drawn": true` and `"slab": false`,
 named `<building>-front` and `<building>-rear`. The original set keeps its scene views, all skipped together
 (`Wide scene, replaced by the separate building references of <sheet>-buildings.`), and its props. The tool draws at

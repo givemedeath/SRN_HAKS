@@ -13,6 +13,11 @@
 # tbird-hangar), the Hub's booths, wall segment, lane canopy and tunnel portal (props of that sheet already).
 # Compared with every building view of the other sets before drawing: none repeats one made or planned.
 # The academy hall's first front (two whole gabled wings) was drawn again with one-bay stubs (user, 2026-12-10).
+# Drawn again after the user's look (2026-12-11): the station hall's rear, which had lost the clock pediment (now
+# its plain back with the frame of the neon letters), and the Hub watch tower, front and rear, standing free
+# without its wall stubs ("no wings on the watch tower"). The academy hall keeps its one-bay stubs and is
+# butted against the academy wing's plain end, the tower block set a little proud of the wing to hide what
+# does not line up (user, 2026-12-11: "Keep stubs, butt-join").
 #
 # set / view | drawing | sha256 of the drawing
 # olympics-complex-buildings: 50b_olympics_complex_buildings.png 4456 x 3588 sha256 8cb185ab0d10da4f903ca6e32ae82164179b391ff307ad90605f4875f687d5e6
@@ -33,9 +38,9 @@
 #   customs-cargo-rear | customs-cargo-rear-v1.png 2172 x 724 | f2d27a52a9e599cda8430b2b7eba73ee3e0a6b8ef7de146079fa732f5aaa391e
 #   control-tower-front | control-tower-front-v1.png 1024 x 1536 | effb2076d9354ad2658a731ee1194f49faf3d484dfa5e3036ece139d1e08498f
 #   control-tower-rear | control-tower-rear-v1.png 887 x 1774 | 5982f558a9f3d48d9b449969869ccb2fa4a2e85e905c161de2e8433b3b60cc08
-# union-station-buildings: 26b_union_station_buildings.png 4441 x 2666 sha256 2c6bb0c1eec330458eb6b581ad97a9bc074e533232fdc6dd8725f2c7c45206b6
+# union-station-buildings: 26b_union_station_buildings.png 4441 x 2666 sha256 6c7466be634978458137c4e7a63acae906aad8354e3fff54cf9d9f1771b8ffb3
 #   station-hall-front | station-hall-front-v1.png 1774 x 887 | 987d32ebfcfa6bfafd6b4b6f71cea7c58e1c090611f12a3b8dc14a07ef1af170
-#   station-hall-rear | station-hall-rear-v1.png 1774 x 887 | e9e5245a4535584c50500fc7b0b6631210df4ca55c60c9a169ff55d7c2915df8
+#   station-hall-rear | station-hall-rear-v2.png 1774 x 887 | 314242780cb77efa28ddddaaf30d7293b48e10db80b2482a02d3585938d97897
 #   station-wing-front | station-wing-front-v1.png 1774 x 887 | 2f955d08039c28a4204dbe6d0edc63600e028376926ec558bd760a7244c03c52
 #   station-wing-rear | station-wing-rear-v1.png 1774 x 887 | e703cb7b3be92a6e1241b8e3871f43847a378e0328de6d518c821c77c8f6e138
 #   platform-canopy-front | platform-canopy-front-v1.png 2149 x 732 | 5ad93dd64c58a86a99112e6b89278f464d15309d5713415c37d178b14dc135f5
@@ -47,11 +52,11 @@
 #   academy-wing-rear | academy-wing-rear-v1.png 1774 x 887 | a4fd3682e3963e7bbf42014384dea1a3d9deb47a9a35077798bfc057a55458af
 #   guard-tower-front | guard-tower-front-v1.png 1024 x 1536 | 1b4d76417f833cddee7e1742082ba32391ae8e7b4e20fc8463710fa763ee7e2b
 #   guard-tower-rear | guard-tower-rear-v1.png 1024 x 1536 | 8a68c5e271d9fada48bfdc404df9b2fc0bdb7e78da68fc69bd8587ed60e02a2c
-# hub-access-buildings: 47b_hub_access_buildings.png 3668 x 2543 sha256 70bf033bebe49672c9b593f88580cc4a1a0812c37ae750ead43a41a4d2027ac0
+# hub-access-buildings: 47b_hub_access_buildings.png 3668 x 2543 sha256 7f57ec65c64e2af031a019aa1cfc5318f3bef5a7c24f3d6005226e1cd04640c0
 #   gate-portal-front | gate-portal-front-v1.png 1774 x 887 | 4f7324e287e2b7a2b8856bdaa7c253367530ec6e217e7bbf7e8d0ee14156ed2a
 #   gate-portal-rear | gate-portal-rear-v1.png 1774 x 887 | 4c181c92581d9874206c7b0444eff2072efc1ccc47ed8285561d40998bb2756b
-#   watch-tower-front | watch-tower-front-v1.png 1034 x 1520 | c24cf9000002e0604a9e6bd07921484fcfe509f512e7d16de8e3af7a0e3db3de
-#   watch-tower-rear | watch-tower-rear-v1.png 1024 x 1536 | 0633477024850d2e2727a7fa3f68e53b21480a3e8cb65254a9e384045846a39d
+#   watch-tower-front | watch-tower-front-v2.png 1024 x 1536 | fb36bd42ba14d00ef4d20264d81c5d690d3a041ef0ac9b7a06120454ca354f05
+#   watch-tower-rear | watch-tower-rear-v2.png 1024 x 1536 | 60487491205a7ba3a07f3df79000b6d95489f606dc811ce86f2a9df574b467fe
 
 olympics-complex/building-hero | -Wide scene, replaced by the separate building references of olympics-complex-buildings.
 olympics-complex/building-front | -Wide scene, replaced by the separate building references of olympics-complex-buildings.
