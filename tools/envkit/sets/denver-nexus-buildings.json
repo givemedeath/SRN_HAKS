@@ -1,0 +1,15 @@
+{
+  "sheet": {
+    "file": "21b_denver_nexus_buildings.png",
+    "sha256": "36f398654f024acf4ae594cfb8eb63babbee5ca569600dac38fcc4aa946ab933",
+    "size": [3668, 4119]
+  },
+  "assets": {
+    "academy-hall-front": {"kind": "building", "drawn": true, "subject": "tall crenellated grey-buff stone academy tower with gothic windows, corner turrets, an arched timber doorway at the head of stone steps, two red pennants and a one-bay stub of hall each side", "box": [40, 40, 1064, 1576], "slab": false},
+    "academy-hall-rear": {"kind": "building", "drawn": true, "subject": "the same academy tower from behind: no steps and no pennants, a small plain door, a cable riser and two small dishes", "box": [1104, 40, 2128, 1576], "slab": false},
+    "academy-wing-front": {"kind": "building", "drawn": true, "subject": "long three-storey academy range of rough grey-buff stone with rows of mullioned windows, a steep slate roof with dormers and chimneys, and a gabled end", "box": [40, 1616, 1814, 2503], "slab": false},
+    "academy-wing-rear": {"kind": "building", "drawn": true, "subject": "the same academy range from behind: the same stone, windows and slate roof, a plain back door and a row of condenser units", "box": [1854, 1616, 3628, 2503], "slab": false},
+    "guard-tower-front": {"kind": "building", "drawn": true, "subject": "round weathered stone guard tower with a glazed octagonal watch cabin, a railed walkway, a searchlight, a camera and an antenna mast with small dishes", "box": [40, 2543, 1064, 4079], "slab": false},
+    "guard-tower-rear": {"kind": "building", "drawn": true, "subject": "the same guard tower from behind: a steel ladder up to the walkway and a cable conduit", "box": [1104, 2543, 2128, 4079], "slab": false}
+  }
+}

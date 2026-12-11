@@ -206,6 +206,23 @@ class PlanTests(unittest.TestCase):
             (repo/P.BASEITEMS).write_bytes(TABLE.replace(b'ItemClass\n', b'ItemClass   RangedWeapon\n').replace(b'WSwDg\n', b'WSwDg       20\n'))
             with self.assertRaisesRegex(P.PublishError, 'Ranged weapons'): P.plan(repo, [('knife', make_run(Path(folder)))])
 
+    def test_thrown_weapon_is_its_own_ammunition(self):
+        with tempfile.TemporaryDirectory() as folder:
+            repo = make_repo(Path(folder))
+            (repo/P.BASEITEMS).write_bytes(TABLE.replace(b'ItemClass\n', b'ItemClass   RangedWeapon\n').replace(b'WSwDg\n', b'WSwDg       22\n'))
+            packages, *_ = P.plan(repo, [('knife', make_run(Path(folder)))])
+            self.assertEqual([(p.item, p.thrown) for p in packages], [('knife', True)])
+
+    def test_thrown_weapon_is_handed_out_in_a_stack(self):
+        text = (' int count=1;if(name=="srold")count=20;\nCreateItemOnObject("sr_cl36_1",pc);SetLocalInt(pc,"SW2_ITEMS",1);}\n'
+                'Equip("sw1_m0","srold",INVENTORY_SLOT_RIGHTHAND,0);\nSendMessageToPC(pc,"Seventeen weapon/finish NPC pairs and more");\n}')
+        pairs = [{'package': P.Package('i', Path('.'), 'Item', name, 63, 51, Path('h'), Path('m'), thrown=thrown), 'prefix': 'sw2_', 'index': n, 'x': 1.0}
+                 for n, (name, thrown) in enumerate((('srstar', True), ('srblade', False)))]
+        out = P.enter_script(text, pairs, 19)
+        self.assertIn('if(name=="srold"||name=="srstar")count=20;', out); self.assertNotIn('name=="srblade"', out)
+        self.assertIn('CreateItemOnObject("srstar",pc,20);', out); self.assertIn('CreateItemOnObject("srblade",pc);', out)
+        with self.assertRaisesRegex(P.PublishError, 'hands out a stack'): P.enter_script(text.replace('count=20', 'count=5'), pairs, 19)
+
     def test_items_outside_the_right_hand_or_three_parts_are_refused(self):
         with tempfile.TemporaryDirectory() as folder:
             repo = make_repo(Path(folder))

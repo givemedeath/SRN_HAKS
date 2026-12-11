@@ -88,7 +88,12 @@ class RepositoryManifestTests(unittest.TestCase):
         self.assertEqual(items['sr4-steyr-tmp-351213c494']['borrowedPlaceholders'],
                          ['iwbwsl_m_019.tga', 'iwbwsl_t_019.tga', 'wbwsl_m_019.mdl', 'wbwsl_t_019.mdl'])
         self.assertEqual(items['sr4-colt-manhunter-c3eaecaa8e']['borrowedPlaceholders'], [])
-        self.assertTrue(all(not i['borrowedPlaceholders'] for k, i in items.items() if k != 'sr4-steyr-tmp-351213c494'))
+        # Every gun borrows exactly the parts its publication record declares, with their icons.
+        declared = {i['id']: i.get('sharedPlaceholders', []) for i in crm.load_json(crm.PUBLICATION)['items']}
+        for k, i in items.items():
+            self.assertEqual(i['borrowedPlaceholders'],
+                             sorted([*declared[k], *('i' + n[:-4] + '.tga' for n in declared[k])]), k)
+        self.assertGreater(sum(1 for i in items.values() if i['borrowedPlaceholders']), 1)
 
     def test_an_undeclared_hidden_part_of_another_item_is_not_borrowed(self):
         from unittest.mock import patch
@@ -167,9 +172,9 @@ class RepositoryManifestTests(unittest.TestCase):
 
     def test_sling_is_flagged_and_loads_table_pack(self):
         sling = [i for i in self.manifest['items'] if i['slingRelevant']]
-        self.assertEqual({i['id'] for i in sling}, {'colt-l36-pistol','ingram-smartgun-x','sr4-ares-predator-iv-3ab64906ed',
-                                                    'sr4-fichetti-security-600-186f9abc33','sr4-yamaha-pulsar-4ec98e3ab9','sr4-hk-mp-5-tx-ade01f2396',
-                                                    'sr4-colt-manhunter-c3eaecaa8e','sr4-steyr-tmp-351213c494'})
+        pistols = {i['id'] for i in crm.load_json(crm.PUBLICATION)['items'] if i['family'] == 'F7'}
+        self.assertEqual({i['id'] for i in sling}, pistols)
+        self.assertIn('colt-l36-pistol', pistols)
         self.assertIn('srn_2da', sling[0]['packs'])
         roles = {r['row']: r['role'] for r in self.manifest['tables'][0]['rows']}
         self.assertIn('sling ammunition', roles[27])

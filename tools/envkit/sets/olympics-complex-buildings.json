@@ -1,0 +1,17 @@
+{
+  "sheet": {
+    "file": "50b_olympics_complex_buildings.png",
+    "sha256": "8cb185ab0d10da4f903ca6e32ae82164179b391ff307ad90605f4875f687d5e6",
+    "size": [4456, 3588]
+  },
+  "assets": {
+    "stadium-front": {"kind": "building", "drawn": true, "subject": "large oval cable-stayed stadium with a glazed front, a snowflake emblem, Olympic rings and red and purple sponsor panels", "box": [40, 40, 2212, 764], "slab": false},
+    "stadium-rear": {"kind": "building", "drawn": true, "subject": "the same stadium from behind: its plainer glazed rear wall with service entrances, no emblem and no sponsor panels", "box": [2252, 40, 4416, 767], "slab": false},
+    "athlete-village-front": {"kind": "building", "drawn": true, "subject": "five-storey athlete housing block in grey concrete with orange and blue panels, balconies and a glazed entrance", "box": [40, 807, 1814, 1694], "slab": false},
+    "athlete-village-rear": {"kind": "building", "drawn": true, "subject": "the same housing block from behind: the same panels and windows, fewer balconies and a plain service door", "box": [1854, 807, 3628, 1694], "slab": false},
+    "aquatics-center-front": {"kind": "building", "drawn": true, "subject": "aquatics centre under a sweeping wave roof, its front a curtain wall of blue glass between white steel ribs", "box": [40, 1734, 1814, 2621], "slab": false},
+    "aquatics-center-rear": {"kind": "building", "drawn": true, "subject": "the same aquatics centre from behind: the low side of the wave roof over a grey panelled wall with louvres and service doors", "box": [1854, 1734, 3628, 2621], "slab": false},
+    "media-center-front": {"kind": "building", "drawn": true, "subject": "three-storey grey broadcast centre with stepped wings, a glazed entrance front with Olympic rings, two rooftop dishes and a red and white lattice mast", "box": [40, 2661, 1814, 3548], "slab": false},
+    "media-center-rear": {"kind": "building", "drawn": true, "subject": "the same broadcast centre from behind: plain grey panels with a loading door, cable trays and louvres under the dishes and the mast", "box": [1854, 2661, 3628, 3548], "slab": false}
+  }
+}
