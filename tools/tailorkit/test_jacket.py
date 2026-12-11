@@ -150,6 +150,25 @@ class JacketTest(unittest.TestCase):
         np.testing.assert_allclose(out[:5], vertices[:5])  # its shoulder left as it is
         np.testing.assert_allclose(out[:, 1:], vertices[:, 1:])
 
+    def test_a_sleeve_beside_its_wrist_and_short_of_it_is_set_round_the_hand(self):
+        frame = lambda x, z: np.array([[1, 0, 0, x], [0, 1, 0, 0], [0, 0, 1, z], [0, 0, 0, 1]], float)
+        frames = {side + name: frame(x, z) for side, x in (('l', -0.2), ('r', 0.2)) for name, z in (('forearm_g', 1.0), ('hand_g', 0.7))}
+        ring = lambda x, z, wide, deep: np.array([[x + wide * np.cos(a), deep * np.sin(a), z] for a in np.linspace(0, 2 * np.pi, 24, endpoint=False)])
+        # a sleeve 3 cm outboard, flattened, its inner side ending 8 cm short of the wrist
+        sleeve = lambda x, out: np.concatenate([ring(x + out, z, 0.02, 0.05) for z in np.linspace(0.98, 0.7, 12)])
+        points = np.concatenate([sleeve(-0.2, -0.03), sleeve(0.2, 0.03)])
+        inner, side = np.abs(points[:, 0]) < 0.22, points[:, 0] < 0
+        points[inner, 2] = 1.0 - (1.0 - points[inner, 2]) * 0.22 / 0.3
+        arms = {'l': side.astype(float), 'r': (~side).astype(float)}
+        hands = {s: np.concatenate([ring(x, z, 0.025, 0.025) for z in (0.71, 0.65)]) for s, x in (('l', -0.2), ('r', 0.2))}
+        self.assertGreater(jacket.hand_gap(points, frames, arms, hands), 0.02)  # apart
+        out = jacket.wristed(points, frames, arms, hands)
+        self.assertLess(jacket.hand_gap(out, frames, arms, hands), 0.0)
+        cuff = out[(out[:, 2] < 0.72) & side]
+        np.testing.assert_allclose((cuff[:, :2].max(axis=0) + cuff[:, :2].min(axis=0)) / 2, [-0.2, 0.0], atol=0.004)  # round the wrist
+        self.assertGreater(np.hypot(cuff[:, 0] + 0.2, cuff[:, 1]).min(), 0.03)  # and out of it
+        np.testing.assert_allclose(out[points[:, 2] > 0.92], points[points[:, 2] > 0.92])  # its elbow as it was
+
     def test_an_arms_weight_turns_to_the_forearm_about_the_elbow_and_none_is_lost(self):
         frame = lambda x: np.array([[1, 0, 0, x], [0, 1, 0, 0], [0, 0, 1, 1.0], [0, 0, 0, 1]], float)
         frames = {'lbicep_g': frame(-0.2), 'lforearm_g': frame(-0.5), 'lhand_g': frame(-0.8),
