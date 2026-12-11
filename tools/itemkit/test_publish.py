@@ -206,6 +206,13 @@ class PlanTests(unittest.TestCase):
             (repo/P.BASEITEMS).write_bytes(TABLE.replace(b'ItemClass\n', b'ItemClass   RangedWeapon\n').replace(b'WSwDg\n', b'WSwDg       20\n'))
             with self.assertRaisesRegex(P.PublishError, 'Ranged weapons'): P.plan(repo, [('knife', make_run(Path(folder)))])
 
+    def test_thrown_weapon_is_its_own_ammunition(self):
+        with tempfile.TemporaryDirectory() as folder:
+            repo = make_repo(Path(folder))
+            (repo/P.BASEITEMS).write_bytes(TABLE.replace(b'ItemClass\n', b'ItemClass   RangedWeapon\n').replace(b'WSwDg\n', b'WSwDg       22\n'))
+            packages, *_ = P.plan(repo, [('knife', make_run(Path(folder)))])
+            self.assertEqual([p.item for p in packages], ['knife'])
+
     def test_items_outside_the_right_hand_or_three_parts_are_refused(self):
         with tempfile.TemporaryDirectory() as folder:
             repo = make_repo(Path(folder))
