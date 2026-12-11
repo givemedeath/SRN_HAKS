@@ -339,8 +339,10 @@ maps, `built.json`), 14 triangles, about 130 pixels a metre for the Centennial h
 building of its size gets. To find the measures, pull the wall square and read the door: its leaf is 2.1 m high.
 
 Tried on the Centennial hangar alone (`centennial-airport-buildings-shed.json`, 17 by 20 m, eave 5.7 m, ridge
-8.1 m) and seen only in drawings of the built model: it has not been converted, given tiles or a door, or seen in
-the client. What it leaves out is everything that stands off a wall: the roof vents, the lamps, the door frames and
+8.1 m). Converted as a placeable through a scratch game set (`"source": "build/hangar"`, colour 4096: no face
+turned, none repaired) and seen in the client by day from the front, the rear and the side (`check props`,
+2026-12-11): whole, crisp, no seam at a corner or the ridge, its man doors the figure's height. Its painted lamps
+do not light and it was not seen by night. It has not been given tiles, a door hook or a walk. What it leaves out is everything that stands off a wall: the roof vents, the lamps, the door frames and
 the roof's overhang are paint. It is not wired into `envkit built` or the plans, and the building's views in
 `centennial-airport-buildings` stay as they are until the trial is decided.
 
