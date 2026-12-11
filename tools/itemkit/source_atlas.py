@@ -14,7 +14,9 @@ def repair_uv(vertices,faces,initial,size=4096,diagnostic_path=None):
     require(uv.shape==(len(faces),3,2) and np.isfinite(uv).all()
             and np.all((uv>=0)&(uv<=1)),'Finite source UV triangles inside the atlas required')
     uv[:,:,0]*=.90;uv=uv.astype(np.float32).astype(float)
-    original=uv.copy();regions=chart_ids(original);original_regions=regions.copy()
+    # One xatlas chart can hold pieces that meet only at a UV corner (a 3D vertex shared by two fans); they are packed
+    # touching and are one continuous colour domain, so the gutter gate groups them as xatlas does (Ares Light Fire 70).
+    original=uv.copy();regions=chart_ids(original,shared='vertex');original_regions=regions.copy()
     tri=np.asarray(vertices)[faces];areas=np.linalg.norm(np.cross(tri[:,1]-tri[:,0],tri[:,2]-tri[:,0]),axis=1)*.5
     require(np.isfinite(areas).all() and np.all(areas>0),'Source atlas requires nondegenerate geometry')
     isolated=set();iterations=[]
