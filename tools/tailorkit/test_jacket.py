@@ -122,6 +122,22 @@ class JacketTest(unittest.TestCase):
         np.testing.assert_allclose(out[[0, 1, 3]], vertices[[0, 1, 3]])
         self.assertAlmostEqual(out[4, 0], -0.38 + 0.08 * 0.5)  # half on the arm: half the way
 
+    def test_the_trunk_is_set_out_past_an_apron_strap_and_left_alone_elsewhere(self):
+        vertices, faces = tube(rings=8, around=24, radius=0.15, height=0.6)
+        frames = {name: np.eye(4) for name in ('torso_g', 'lbicep_g', 'rbicep_g')}
+        frames['lbicep_g'][:3, 3], frames['rbicep_g'][:3, 3] = (-0.15, 0.0, 0.5), (0.15, 0.0, 0.5)
+        matrix = np.zeros((len(vertices), 3))
+        matrix[:, 0] = 1.0
+        strap = np.array([[0.0, 0.17, z] for z in np.linspace(0.1, 0.4, 60)])  # in front, 2 cm outside the jacket
+        out, count = jacket.apron_clear(vertices, faces, frames, list(frames), matrix, frames, strap)
+        self.assertGreater(count, 0)
+        before = np.linalg.norm(vertices[:, :2], axis=1)
+        after = np.linalg.norm(out[:, :2], axis=1)
+        close = (np.abs(vertices[:, 0]) < 0.01) & (vertices[:, 1] > 0) & (vertices[:, 2] > 0.1) & (vertices[:, 2] < 0.4)
+        self.assertTrue(close.any())
+        self.assertTrue((after[close] > 0.17).all())
+        np.testing.assert_allclose(after[vertices[:, 1] < -0.1], before[vertices[:, 1] < -0.1])
+
     def test_points_are_laid_on_the_nearest_surface(self):
         square = np.array([[0, 0, 0], [1, 0, 0], [1, 1, 0], [0, 1, 0]], float)
         faces = np.array([[0, 1, 2], [0, 2, 3]])
