@@ -6,7 +6,7 @@
   },
   "assets": {
     "station-hall-front": {"kind": "building", "drawn": true, "subject": "central hall of a historic stone railway station with five tall arched windows, a DENVER frieze, a roof clock under red neon UNION STATION letters and an iron and glass entrance canopy", "box": [40, 40, 1814, 927], "slab": false},
-    "station-hall-rear": {"kind": "building", "drawn": true, "subject": "the same station hall from its track side: the same stone and five arched windows, a wide doorway, and the plain back of the clock pediment with the steel frame of its neon letters", "box": [1854, 40, 3628, 927], "slab": false},
+    "station-hall-rear": {"kind": "building", "drawn": true, "subject": "the same station hall from its track side: the same stone and five arched windows, a double door under a stone lintel, and the plain back of the clock pediment with the steel frame of its neon letters", "box": [1854, 40, 3628, 927], "slab": false},
     "station-wing-front": {"kind": "building", "drawn": true, "subject": "two-storey side wing of a historic stone railway station with a rusticated ground floor of arched openings, upper windows in stone surrounds and a parapet roof", "box": [40, 967, 1814, 1854], "slab": false},
     "station-wing-rear": {"kind": "building", "drawn": true, "subject": "the same station wing from behind: the same stone and windows, two plain service doors and a small iron canopy", "box": [1854, 967, 3628, 1854], "slab": false},
     "platform-canopy-front": {"kind": "building", "drawn": true, "subject": "length of raised concrete railway platform under a pitched iron and glass roof on a row of riveted iron columns, with hanging lamps and a destination display", "box": [40, 1894, 2189, 2626], "slab": false},
