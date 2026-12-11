@@ -210,7 +210,7 @@ the face is cut from 2048 pixels or more. A sign of the built set states `"shape
   `foot` is the corners of its front, where the picture's stripes or stone are to show on it.
 - `double`: false for one face on a mount that otherwise shows the picture on both (every mount but `wall`). A sign
   with an arrow has one face: each face reads the right way round, so the arrow on the back would point the other way.
-- `lit`: `face` for a panel lit from within, `neon` for bright tubes on a dark board; left out for a painted sign.
+- `lit`: `face` for a panel lit from within, `neon` for bright tubes on a dark board (refused where under 2% of the face is bright and coloured: such a sign stands dark by night and is lit as a face); left out for a painted sign.
   `lamp`: true for a lamp bar over the face, whose underside is light.
 - `steel`: the colour of posts, arms and a plain plinth, read off the picture.
 

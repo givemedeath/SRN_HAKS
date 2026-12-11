@@ -144,7 +144,7 @@
    "front": [[0.1, 0.15], [0.955, 0.215], [0.955, 0.815], [0.1, 0.835]]
   },
   "neonet-hub-pylon-sign": {
-   "shape": "sign", "of": "neonet-hub/pylon-sign", "mount": "ground", "size": [1.4, 0.45, 2.4], "lit": "neon", "base": [1.55, 0.6, 0.3],
+   "shape": "sign", "of": "neonet-hub/pylon-sign", "mount": "ground", "size": [1.4, 0.45, 2.4], "lit": "face", "base": [1.55, 0.6, 0.3],
    "reference": "neonet-hub--pylon-sign-s101-b0.png",
    "front": [[0.2, 0.09], [0.92, 0.115], [0.92, 0.855], [0.2, 0.88]],
    "foot": [[0.2, 0.9], [0.95, 0.875], [0.95, 0.955], [0.2, 0.985]]

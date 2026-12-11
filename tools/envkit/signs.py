@@ -57,6 +57,9 @@ REACH = 0.25  # between a wall plate and the near end of the panel on its arm
 LAMP_BAR = (0.8, 0.14, 0.05)  # a lamp bar's share of the panel's width, its reach out of the face and its height
 BACKING = 0.35  # the most of a face that a backing plate may show, where the picture has none of the sign
 NEON = {'saturation': 0.5, 'value': 0.5}  # what of a neon sign's face is light: its bright, coloured tubes
+# The least of a neon sign's face that is such tubes. The NeoNET pylon was stated neon for its pale emblem and white
+# lettering: 0.2% of its face was vivid, and it stood dark in the game by night (2026-12-11). Such a sign is lit as a face.
+NEON_LEAST = 0.02
 FACE = {'gain': 0.4}  # a lit panel's whole face, dimmed: at full strength its picture washes out by night
 SKIN = 0.02  # how far a lit box stands out of the face it lights
 HAIR = 0.002  # how far it reaches into the sign behind that face
@@ -275,6 +278,11 @@ def maps(spec, image, name='sign'):
     brushed = 0.02 * track._noise(bottom - top, SIZE, rng, 2, 40) + 0.015 * track._noise(bottom - top, SIZE, rng, 12)
     colour[top:bottom] = steel + brushed[..., None]; metallic[top:bottom] = 0.8; roughness[top:bottom] = 0.55
     top, bottom = rows['lamp']; colour[top:bottom] = np.asarray(LAMP, float) / 255; roughness[top:bottom] = 0.4
+    if spec.get('lit') == 'neon':
+        top, bottom = rows['front']; face = colour[top:bottom].clip(0, 1); brightest = face.max(-1)
+        tubes = float((((brightest - face.min(-1)) / np.maximum(brightest, 1e-6) >= NEON['saturation']) & (brightest >= NEON['value'])).mean())
+        require(tubes >= NEON_LEAST, f"{name}: lit as neon, but only {tubes:.1%} of its face is bright and coloured, so it would stand dark by night; "
+                                     'a pale or white-lettered sign is lit as a face')
     colour = colour.clip(0, 1); light = colour.mean(axis=2); height = light - built._blurred(np.repeat(light[..., None], 3, 2), 6).mean(axis=2)
     height[rows['lamp'][0]:] = 0  # the lamp's light is flat
     strength = float(spec.get('relief', 2.0))

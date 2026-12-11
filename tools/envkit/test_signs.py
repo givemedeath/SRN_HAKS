@@ -134,6 +134,15 @@ class SignsTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'backing are true or false'):
             signs.check('plated', {**WALL, 'backing': 'yes'})
 
+    def test_a_neon_sign_with_no_bright_tubes_is_refused(self):
+        """A sign lit as neon glows only where its face is bright and coloured. One with pale lettering alone stood
+        dark in the game by night; it is refused when built, and lit as a face instead."""
+        pale = Image.new('RGB', (400, 200), (255, 255, 255)); draw = ImageDraw.Draw(pale)
+        draw.rectangle([36, 46, 364, 154], fill=(30, 34, 48)); draw.rectangle([60, 70, 200, 130], fill=(235, 235, 240))  # white letters on a dark board
+        with self.assertRaisesRegex(ValueError, 'would stand dark by night'):
+            signs.maps({**WALL, 'lit': 'neon'}, pale)
+        signs.maps({**WALL, 'lit': 'face'}, pale); signs.maps({**WALL, 'lit': 'neon'}, picture())  # the blue board with its red mark is vivid
+
     def test_a_plinth_shows_the_part_of_the_picture_the_set_states(self):
         image = picture(); ImageDraw.Draw(image).rectangle([36, 155, 364, 180], fill=(230, 200, 30))  # a yellow plinth under the board
         spec = {**SPECS['ground'], 'foot': [[0.1, 0.8], [0.9, 0.8], [0.9, 0.88], [0.1, 0.88]]}
