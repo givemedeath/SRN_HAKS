@@ -1114,10 +1114,11 @@ def rims(faces):
     return edges[counts[back.ravel()] == 1]
 
 
-def hem_turned(vertices, faces, torso, on_arm, matrix, turned=HEM_TURNED):
-    """(vertices, faces, matrix): an open jacket's fronts turned in at the hem at most `turned[0]` + `turned[1]`, each
-    point moved taking its wall's weights, the faces past `turned[2]` dropped: the donor's hem is shut across with a
-    floor, whose cut ends stood out past the fronts' corners as spikes (pfg2, 2026-12-11)."""
+def hem_turned(vertices, faces, torso, on_arm, matrix, edge, turned=HEM_TURNED):
+    """(vertices, faces, matrix, edge): an open jacket's fronts turned in at the hem at most `turned[0]` + `turned[1]`, each
+    point moved taking its wall's weights, the faces past `turned[2]` dropped and the points turned
+    in no longer on a front's `edge` (kept, one bounded two rims as its lining joined it, pfe2): the donor's hem is shut across with a floor, whose
+    cut ends stood out past the fronts' corners as spikes (pfg2, 2026-12-11)."""
     vertices = np.array(vertices, float)
     low = (vertices[:, 2] < vertices[:, 2].min() + 3 * LINED_ENDS) & (on_arm < 0.3) & (vertices[:, 1] > torso[1])
     here = np.flatnonzero(low)
@@ -1135,7 +1136,8 @@ def hem_turned(vertices, faces, torso, on_arm, matrix, turned=HEM_TURNED):
     matrix = np.array(matrix, float)
     if far.any() and len(wall):
         matrix[far] = matrix[wall[scipy.spatial.cKDTree(vertices[wall]).query(vertices[far])[1]]]
-    return vertices, faces[~deep], matrix
+    edge = np.where(far, 0.0, edge)  # no longer a front's edge: its lining is not joined there
+    return vertices, faces[~deep], matrix, edge
 
 
 def lined_front(vertices, faces, torso, on_arm, marked, gap=shell.GAP):
@@ -1238,7 +1240,7 @@ def made(base_mesh, body_pack, body, outfit=None, open_front=False):
         # raised, less of the sleeves: the shirt's own shoulders under them pushed them up in horns (pmd0, 2026-12-11)
         for turn, sleeves in ((RAISED, (0.1, 0.5)), (np.eye(3), (0.6, 1.0)), (TWISTED, (0.6, 1.0)), (SWUNG, (0.6, 1.0))) * 2:
             vertices = shirt_clear(vertices, faces, frames, bones, matrix, arms_turned(frames, nodes, bind, turn), worn, sleeves)
-        vertices, faces, matrix = hem_turned(vertices, faces, torso, on_arm, matrix)
+        vertices, faces, matrix, edge = hem_turned(vertices, faces, torso, on_arm, matrix, edge)
         used = np.unique(faces)
         index = np.full(len(vertices), -1)
         index[used] = np.arange(len(used))
