@@ -70,6 +70,12 @@ Packs: `srn_weapon`, `srn_2da` (TLK not required). Build only these with `./tool
 | Monofilament Whip | user-approved | `sr2cfd9956` | 111 Whip | 31/31/31 | no | srn_weapon |
 | Kusarigama | user-approved | `sr7bbd1c7d` | 111 Whip | 41/41/41 | no | srn_weapon |
 | Weighted Chain | user-approved | `srb82b6da2` | 111 Whip | 51/51/51 | no | srn_weapon |
+| Ruger Super Warhawk | user-approved | `srcd335c43_1` | 61 sling | 21/11/11 | **yes** | srn_2da, srn_weapon |
+| HK-227X | user-approved | `src4eb1bc3_7` | 6 heavycrossbow | 15/15/27 | no | srn_weapon |
+| Ares Alpha | user-approved | `sr2dc3adcd_5` | 6 heavycrossbow | 15/15/25 | no | srn_weapon |
+| Ranger Arms SM-4 | user-approved | `sred0a5532_6` | 6 heavycrossbow | 15/15/26 | no | srn_weapon |
+| Knife | user-approved | `sr7cdc7982` | 22 dagger | 171/171/171 | no | srn_2da, srn_weapon |
+| Shuriken | user-approved | `sr76c47acf` | 63 throwingaxe | 51/51/51 | no | srn_weapon |
 
 All blueprints carry embedded names (no TLK StrRef), Cost 0 and no item properties. Model numbers outside their base row MinRange/MaxRange: none (see Gaps).
 
@@ -92,6 +98,7 @@ Each item closure (blueprint, part models, icons, diffuse maps) matches the publ
 | `srn_weapon/iwbwsl_b_017.tga` | sr4-yamaha-pulsar-4ec98e3ab9 | 8236 | `737393c43e5100e502950245539b908aa90203b0e123a9a21745aa2f7a6ff783` |  | yes |
 | `srn_weapon/iwbwsl_b_018.tga` | sr4-hk-mp-5-tx-ade01f2396 | 8236 | `737393c43e5100e502950245539b908aa90203b0e123a9a21745aa2f7a6ff783` |  | yes |
 | `srn_weapon/iwbwsl_b_019.tga` | sr4-colt-manhunter-c3eaecaa8e | 8236 | `737393c43e5100e502950245539b908aa90203b0e123a9a21745aa2f7a6ff783` |  | yes |
+| `srn_weapon/iwbwsl_b_021.tga` | sr4-ruger-super-warhawk-cd335c435c | 8236 | `857597c40c5907065d6afbd6b67aa1cbc2345ffbafbdd619a871a7b3245edfc3` |  | yes |
 | `srn_weapon/iwbwsl_b_051.tga` | colt-l36-pistol | 8236 | `afe99a8cfe0c54efbc9aa1647495c5be07117388baedd7fbcceaa14c151fb445` |  | yes |
 | `srn_weapon/iwbwsl_b_052.tga` | colt-l36-pistol | 8236 | `435b6cdb86ccddaefa78ded748ea3f1aac9dece922f1f08fe44d06db6aaf9203` |  | yes |
 | `srn_weapon/iwbwsl_b_065.tga` | sr4-ares-predator-iv-3ab64906ed | 8236 | `197f95c6539a57bbb531a9df689417f09b2ed6c429b88c17bd33f6af5c9b93ea` |  | yes |
@@ -134,6 +141,9 @@ Each item closure (blueprint, part models, icons, diffuse maps) matches the publ
 | `srn_weapon/iwbwxh_t_017.tga` | sr4-ak-97-32dc7d7ec4 | 32812 | `5f823bcd2145fe737fdc507bebf60303f8433a56017660d7264ecfafc871166c` |  | yes |
 | `srn_weapon/iwbwxh_t_018.tga` | sr4-defiance-t-250-65882fcd83 | 32812 | `c3a1179db8e2b62c62d57fc8fa4711d840dad68523b00dddfd9d5d7ba23668eb` |  | yes |
 | `srn_weapon/iwbwxh_t_019.tga` | sr4-uzi-iv-bba70b9875 | 32812 | `c7483cf70015777662d007510cedd6e4219ae02dc31898893fd375aec34c2394` |  | yes |
+| `srn_weapon/iwbwxh_t_025.tga` | sr4-ares-alpha-2dc3adcd7a | 32812 | `e1b54fe29b42d75688965bba8a38d7a6a8ca26a6730ab0319c76f522eef71b17` |  | yes |
+| `srn_weapon/iwbwxh_t_026.tga` | sr4-ranger-arms-sm-4-ed0a553276 | 32812 | `8b9d5b407799403dfdb2921af7c3591e106b68be0ef73d0279f01437a3c2796f` |  | yes |
+| `srn_weapon/iwbwxh_t_027.tga` | sr4-hk-227x-c4eb1bc311 | 32812 | `414789b005dfe488364f4ec8ef1a23241001bd177a070bd56782fb9155826ed4` |  | yes |
 | `srn_weapon/iwbwxh_t_029.tga` | sr4-fn-har-7eed1f3941 | 32812 | `a48ca3f515fc6289b241e7413ab705d79edda0428cbf279772edbfb2a9d76a02` |  | yes |
 | `srn_weapon/iwdbqs_b_061.tga` | sr4-staff-dc4c1668ea | 16428 | `efed297a5a64a38777453ba87b746c204e2bd2ce3ec816f7509f5b43e12ff474` |  | yes |
 | `srn_weapon/iwdbqs_b_071.tga` | sr4-spear-2febc2a88a | 16428 | `cc7ac4b97556187ce06d4fefaf337002200b488935551078a11ab038b75aaa6e` |  | yes |
@@ -160,6 +170,8 @@ Each item closure (blueprint, part models, icons, diffuse maps) matches the publ
 | `srn_weapon/iwswdg_b_151.tga` | sr4-kris-8c429f7ba5 | 4140 | `30cc969940541a97e2ddb2e07b01f79a1c14546c9d3ba28d55b3782f6afc24fc` |  | yes |
 | `srn_weapon/iwswdg_b_161.dds` | sr4-victorinox-memory-blade-92083024bb | 1412 | `6c7f071870b0bd5fd75e7c69ed76fb1ee1d3ac18f5cf0a6e8ef73b7b6fb6884d` |  | yes |
 | `srn_weapon/iwswdg_b_161.tga` | sr4-victorinox-memory-blade-92083024bb | 4140 | `df6844e0a29bd7a5760d6385b6f881258625e57c790a1e0d1a0aa03f025bdf66` |  | yes |
+| `srn_weapon/iwswdg_b_171.dds` | sr4-knife-4951b06237 | 1412 | `7fe07e9a8ca7325fd888b221788cf6039008afc0408246a3e03ecbe9fdd19a63` |  | yes |
+| `srn_weapon/iwswdg_b_171.tga` | sr4-knife-4951b06237 | 4140 | `207801d596909a6d3c0ec7c45c4ffbcc2b96766f75faa1abf2951599ec9a8db1` |  | yes |
 | `srn_weapon/iwswdg_m_071.tga` | cougar-fineblade-knife | 4140 | `0b2ffa9b8cab293774b8d1df098db2023c098e4fc752f2e6ad1e84d6e20bc6ba` |  | yes |
 | `srn_weapon/iwswdg_m_081.tga` | cougar-fineblade-longblade | 4140 | `b8e36a1441e2f042f2a0e288f5c9c2a8cb2fc05aac8c16f1b9b674687f305fc1` |  | yes |
 | `srn_weapon/iwswdg_m_091.tga` | sr4-survival-knife-1243dd1af8 | 4140 | `d24842f915e08a34ba93e2f95121904bb9bd2515cc3b4e34dbb9f5e9d1054ce8` |  | yes |
@@ -170,6 +182,8 @@ Each item closure (blueprint, part models, icons, diffuse maps) matches the publ
 | `srn_weapon/iwswdg_m_151.tga` | sr4-kris-8c429f7ba5 | 4140 | `0257246a9ee346ef0102299a838bedeb27b775d4480bfddcd4c34eef01ec5e7e` |  | yes |
 | `srn_weapon/iwswdg_m_161.dds` | sr4-victorinox-memory-blade-92083024bb | 1412 | `f7cab42537a02c62ffeddcbe170ffd550861f62a83bb76ae81fc4e650433caa2` |  | yes |
 | `srn_weapon/iwswdg_m_161.tga` | sr4-victorinox-memory-blade-92083024bb | 4140 | `e88ed3ebf73b5016f3754666d56746b4a13107626267131b4bf827c31684c60b` |  | yes |
+| `srn_weapon/iwswdg_m_171.dds` | sr4-knife-4951b06237 | 1412 | `74ef1ce13b46a92df00c6c86257abca0f80b21e93b98e085397fa3916b403c4d` |  | yes |
+| `srn_weapon/iwswdg_m_171.tga` | sr4-knife-4951b06237 | 4140 | `221cca80a4a65bd539bcb349dfb6293b6cf21ac65028f5db84953b7589b51b18` |  | yes |
 | `srn_weapon/iwswdg_t_071.tga` | cougar-fineblade-knife | 4140 | `67f72b0ac8441f8f015a89d3e82991489534a29e0216e432dcde853615b4876a` |  | yes |
 | `srn_weapon/iwswdg_t_081.tga` | cougar-fineblade-longblade | 4140 | `743b98b85c7cab84770e5f39fdc7e87ec5d28ef14b3266b628316e7f804d0cbf` |  | yes |
 | `srn_weapon/iwswdg_t_091.tga` | sr4-survival-knife-1243dd1af8 | 4140 | `09df5bc300b00f2c1c27d037b4e0b388a1c2b398e83c8745c9cbf66aba8ceb58` |  | yes |
@@ -180,6 +194,8 @@ Each item closure (blueprint, part models, icons, diffuse maps) matches the publ
 | `srn_weapon/iwswdg_t_151.tga` | sr4-kris-8c429f7ba5 | 4140 | `0a7f86f0f424bd8ad68c207beab91f8478e4f2ca5404b2dc4aa743ba612f3f8c` |  | yes |
 | `srn_weapon/iwswdg_t_161.dds` | sr4-victorinox-memory-blade-92083024bb | 1412 | `ed2abd031183208c7deb7064af7d24389fa4110e19358434fed013b68d125049` |  | yes |
 | `srn_weapon/iwswdg_t_161.tga` | sr4-victorinox-memory-blade-92083024bb | 4140 | `3134265865a58778545bbd35fb715a86bb1fbc7bd033000ef10d93b70589d47d` |  | yes |
+| `srn_weapon/iwswdg_t_171.dds` | sr4-knife-4951b06237 | 1412 | `cd443687713f9089e30165a8a2d2cf6d73a852d38791e8332d94953d34a2358f` |  | yes |
+| `srn_weapon/iwswdg_t_171.tga` | sr4-knife-4951b06237 | 4140 | `39e7d2486f2ef8587ba57b62a9e3a6fb9e89bd8f9def727008c54c275a894a61` |  | yes |
 | `srn_weapon/iwswgs_b_061.tga` | sr4-katana-f7ac8ecfb3 | 65580 | `67167e0a3250af483bd89975119e4026769fd6f773f3d19932fb4b1ec1546458` |  | yes |
 | `srn_weapon/iwswgs_b_081.tga` | sr4-claymore-f91fc563dc | 65580 | `08c12584341faab30687515a9c15789bb5147ece9226162ea24f01b36a169d00` |  | yes |
 | `srn_weapon/iwswgs_b_091.tga` | sr4-baseball-bat-202ef7e755 | 65580 | `c99c298c11c2f28bdccf9a871743670352d8c7ecdf142f3cbf8c1223fcf7e15d` |  | yes |
@@ -252,8 +268,14 @@ Each item closure (blueprint, part models, icons, diffuse maps) matches the publ
 | `srn_weapon/iwswss_b_071.tga` | cougar-fineblade-longblade | 8236 | `72e464906037657d0fa5a6a1a94222f9600a83afc9dc933ed5f79f047458ca86` |  | yes |
 | `srn_weapon/iwswss_m_071.tga` | cougar-fineblade-longblade | 8236 | `ff1b9e342989eb822069d1b1d467b33c8599a3ecac20f31aeef1a8067aeb2ef5` |  | yes |
 | `srn_weapon/iwswss_t_071.tga` | cougar-fineblade-longblade | 8236 | `68d842bf16fc956f65e33c93677fdae7aae8c68562b2ec4b913a9f8d37c325b2` |  | yes |
+| `srn_weapon/iwthax_b_051.dds` | sr4-shuriken-d066df7e74 | 2788 | `607263d4e37280f37fdc3ccba17aa02a4b1f3143cc63b620a45d36bb98de01ad` |  | yes |
+| `srn_weapon/iwthax_b_051.tga` | sr4-shuriken-d066df7e74 | 8236 | `dba82a0e9470ce28b8eca8c647858738a77d1ae62c8472aa67903971532c5265` |  | yes |
 | `srn_weapon/iwthax_b_061.tga` | sr4-throwing-knife-2273b8c3cf | 8236 | `490cdf9647fd4c85a62e212bfeec0ba2876b1ac9c5ecedaefca5ef951a2e4f01` |  | yes |
+| `srn_weapon/iwthax_m_051.dds` | sr4-shuriken-d066df7e74 | 2788 | `7da166b906c47023dadc112300c2036c71cd11d30f93757ce0c2a447a62b546e` |  | yes |
+| `srn_weapon/iwthax_m_051.tga` | sr4-shuriken-d066df7e74 | 8236 | `e4c8bd2cdfba632528372384eaff25dd922ebc885575b586793311d22173f04d` |  | yes |
 | `srn_weapon/iwthax_m_061.tga` | sr4-throwing-knife-2273b8c3cf | 8236 | `4612afc748423ea0993ca045e3dcbdf5214b1ac6a07ac6719ed429944452e5dc` |  | yes |
+| `srn_weapon/iwthax_t_051.dds` | sr4-shuriken-d066df7e74 | 2788 | `1cae965e4ad96e97e191c72cc5c510870dd8922a9ced8cde77406687d1993c65` |  | yes |
+| `srn_weapon/iwthax_t_051.tga` | sr4-shuriken-d066df7e74 | 8236 | `add60934769673e676f7c96a04690be7588898b7d26cb02e14f10a9043322efb` |  | yes |
 | `srn_weapon/iwthax_t_061.tga` | sr4-throwing-knife-2273b8c3cf | 8236 | `405c566e718c4e5fec660ed0cab161dc14edfe2f5f6953031c3a4137e987c0e2` |  | yes |
 | `srn_weapon/iwwhip_b_021.tga` | sr4-whip-eab35fc25c | 16428 | `55e91947026eef4f17d5d0172638f1cddc9cdb1b7e4b2a806ecc4d1d8a65c178` |  | yes |
 | `srn_weapon/iwwhip_b_031.dds` | sr4-monofilament-whip-c44bfed9d4 | 5508 | `61ad3c9d31a815377dbcc5e2a8d26d6d84f7a1135080b8bc97720ef72a8ba82f` |  | yes |
@@ -327,6 +349,8 @@ Each item closure (blueprint, part models, icons, diffuse maps) matches the publ
 | `srn_weapon/sr2cfd9956_03g.dds` | sr4-monofilament-whip-c44bfed9d4 | 10972 | `b85ae70d52913a9eaace898e40e250589e9459f70a5e3f7227ab85cba75266e0` |  | yes |
 | `srn_weapon/sr2cfd9956_03g.tga` | sr4-monofilament-whip-c44bfed9d4 | 49196 | `ffcf220adbff484ba3eaf6f4807b22e4899fac55bf46a25f5006bf8bd8e504b7` |  | yes |
 | `srn_weapon/sr2cfd9956_03g.txi` | sr4-monofilament-whip-c44bfed9d4 | 18 | `e755f7441225b4324e87c5dc56c0efb3bed352aa1ada1e7edceb92a4bc469af2` |  | yes |
+| `srn_weapon/sr2dc3adcd_025.tga` | sr4-ares-alpha-2dc3adcd7a | 12582956 | `a879cc05c8442a579b79cb29c7960409f63bc96cd62de2c27fb351f538aeb168` |  | yes |
+| `srn_weapon/sr2dc3adcd_5.uti` | sr4-ares-alpha-2dc3adcd7a | 740 | `e10037ebbb7bc3f8979b618b046e163088bf4288f51180f6b40c9269f4e09d0b` |  | yes |
 | `srn_weapon/sr2febc2a8.uti` | sr4-spear-2febc2a88a | 731 | `865bf43d61e6dc8982a26b2cb8b3a00d27dd961023809ed66d4d94d06b0a0f06` |  | yes |
 | `srn_weapon/sr2febc2a8_07.dds` | sr4-spear-2febc2a88a | 699192 | `31a6bb17af1e4f1f6033ce9c49cfe306627a61eb957a176465dd24f320cad54d` |  | **NO** |
 | `srn_weapon/sr2febc2a8_07.mtr` | sr4-spear-2febc2a88a | 158 | `70f750ad8dd3b5387c68d010c0e66de55ec83bac0420b1acc71610b8d59af2ba` |  | **NO** |
@@ -421,6 +445,9 @@ Each item closure (blueprint, part models, icons, diffuse maps) matches the publ
 | `srn_weapon/sr6abe18c_06_r.dds` | sr4-crossbows-heavy-6abe18c0e6 | 174904 | `e86cc15120891bc3ec1aa07c26d1eceaca86ee1e690cf513eb3d45edecc29443` |  | **NO** |
 | `srn_weapon/sr6abe18c_06_s.dds` | sr4-crossbows-heavy-6abe18c0e6 | 174904 | `e625432bd3cc5500755f7ff9dca4bcb723130341acaddaa9399f3187f9853025` |  | **NO** |
 | `srn_weapon/sr6abe18c_6.uti` | sr4-crossbows-heavy-6abe18c0e6 | 742 | `5bab67a839d1e104a3dcf37209b5a8915c70a0a84a7cc89f322f5d69f73602fc` |  | yes |
+| `srn_weapon/sr76c47acf.uti` | sr4-shuriken-d066df7e74 | 734 | `f07d4d917cd09d08ee5d6992d263012cd275664d3f2324c05b1e30fffa6dfb0b` |  | yes |
+| `srn_weapon/sr76c47acf_05.dds` | sr4-shuriken-d066df7e74 | 2796236 | `991692bee1fa214b3df4546a4ada367572b5a35aeac72f5666cff79916c857a0` |  | yes |
+| `srn_weapon/sr76c47acf_05.tga` | sr4-shuriken-d066df7e74 | 12582956 | `6aae0037c5389eac5203c3d7c9cb819ee2d10457ae984e3b2fe50034e7a66023` |  | yes |
 | `srn_weapon/sr79104ee8.uti` | sr4-monofilament-sword-463d9cc9c1 | 744 | `8f9be784e96ddedcb5bbfc17096047516475f2166f9156c8eb02700bb54c6733` |  | yes |
 | `srn_weapon/sr79104ee8_15.dds` | sr4-monofilament-sword-463d9cc9c1 | 699192 | `107b17da28eda04be081402535d2cb52a28fcc3376abb600d9fd312f55fcade3` |  | **NO** |
 | `srn_weapon/sr79104ee8_15.mtr` | sr4-monofilament-sword-463d9cc9c1 | 158 | `e85470b8740e0b098aaf1c13d6b89fbf694b6fb2354fd8bbe60fdcccde09df76` |  | **NO** |
@@ -431,6 +458,9 @@ Each item closure (blueprint, part models, icons, diffuse maps) matches the publ
 | `srn_weapon/sr7bbd1c7d.uti` | sr4-kusarigama-8f71120a2d | 695 | `4f8182db8b9bce6e04ed4afc694bdbb75f5249e270f12d693598a9f566fa3bae` |  | yes |
 | `srn_weapon/sr7bbd1c7d_04.dds` | sr4-kusarigama-8f71120a2d | 2796236 | `01f28dfa4ae7f3b2e03de4f894ac186c949157226d3c8ca26feee82088d64e25` |  | yes |
 | `srn_weapon/sr7bbd1c7d_04.tga` | sr4-kusarigama-8f71120a2d | 12582956 | `ce52b50520ae06efa44356b81d788da30f11329034803d957bff2e76c532c62e` |  | yes |
+| `srn_weapon/sr7cdc7982.uti` | sr4-knife-4951b06237 | 731 | `57f05ccc743d2723d93655fa1dd3188a1c8d9b3bcf3c55ce18eb624a355d5110` |  | yes |
+| `srn_weapon/sr7cdc7982_17.dds` | sr4-knife-4951b06237 | 2796236 | `42d82228a1e7c0e61b45c6596fb329313bfd1f8b923b51066abae772ca9cd671` |  | yes |
+| `srn_weapon/sr7cdc7982_17.tga` | sr4-knife-4951b06237 | 12582956 | `2bee886ef223aff40388a400b9ad694a724ab4ba96d408666ebbe3478d791125` |  | yes |
 | `srn_weapon/sr7eed1f39_029.tga` | sr4-fn-har-7eed1f3941 | 12582956 | `5249e4e184612586c85e34c80afb48a97b820650e78ab9a96a22fc8d2da9669c` |  | yes |
 | `srn_weapon/sr7eed1f39_9.uti` | sr4-fn-har-7eed1f3941 | 736 | `b475ea5fdda1fc48cfd27c36ddb56bb7ebd93e2e684815fa1395410fec3cb653` |  | yes |
 | `srn_weapon/sr800e341.dds` | sr4-riot-shield-800e3413e3 | 699192 | `db01cf6e1dac8d51eb4ad3cba4315d07f88bae9a7ed5504fb926b189ea89cbc7` |  | **NO** |
@@ -556,6 +586,10 @@ Each item closure (blueprint, part models, icons, diffuse maps) matches the publ
 | `srn_weapon/src3ccd3b0_09_s.dds` | sr4-pole-arm-68ca996c08 | 174904 | `77279c2562f38df8e49bc88059edb3b37ebc48f298ad4e706f69e1966e34ed6f` |  | **NO** |
 | `srn_weapon/src3eaecaa_089.tga` | sr4-colt-manhunter-c3eaecaa8e | 12582956 | `266135ae54e2a1615ef48c7f910ef65d68a89d74cad93d0621b2d0e221a22200` |  | yes |
 | `srn_weapon/src3eaecaa_9.uti` | sr4-colt-manhunter-c3eaecaa8e | 744 | `4f353d09e3ab0fea9627c53c3c0aae48fed42aa819de46a86fa290c35fb3f88f` |  | yes |
+| `srn_weapon/src4eb1bc3_027.tga` | sr4-hk-227x-c4eb1bc311 | 12582956 | `a29a2d9d0a7d4f102f6309df668d520995711c911139a7906468d7b896557e23` |  | yes |
+| `srn_weapon/src4eb1bc3_7.uti` | sr4-hk-227x-c4eb1bc311 | 737 | `8bba3ab53653612ea717927aadd03dc91f460636c052a44516475f3e2127290c` |  | yes |
+| `srn_weapon/srcd335c43_021.tga` | sr4-ruger-super-warhawk-cd335c435c | 12582956 | `3ce38de169b2d1af715ed8d4805e71f80f2f24817ee39c0b66ecd337c9278db3` |  | yes |
+| `srn_weapon/srcd335c43_1.uti` | sr4-ruger-super-warhawk-cd335c435c | 749 | `742c1187a98d1f870103192182c39c09f03e120e966d0d3282ca6fe01224eb30` |  | yes |
 | `srn_weapon/srd1aaa8cd.uti` | sr4-extendable-baton-aa91d3d2e3 | 742 | `2bf4a7a50af7e6823a32c242ad14ed051c6e00aeeb6ee1485f1b0d3b34fe16e7` |  | yes |
 | `srn_weapon/srd1aaa8cd_17.dds` | sr4-extendable-baton-aa91d3d2e3 | 699192 | `111ced975f75f75f25a467b22dbba826a46a6250af2b459db9396bcf5a7d4acb` |  | **NO** |
 | `srn_weapon/srd1aaa8cd_17.mtr` | sr4-extendable-baton-aa91d3d2e3 | 158 | `6684d5b2e9de835b136bbf04aa3500ec2402a8cc107d43ab5cf8fda1a0cc9254` |  | **NO** |
@@ -622,6 +656,8 @@ Each item closure (blueprint, part models, icons, diffuse maps) matches the publ
 | `srn_weapon/srebeced92.uti` | sr4-nunchaku-ad74a361ab | 693 | `75dec94cc60860509aa39f81e3cee78c48b0be40c269bc88aaff62626b462ae6` |  | yes |
 | `srn_weapon/srebeced92_24.dds` | sr4-nunchaku-ad74a361ab | 2796236 | `d30413108b191b50298290c497f02c987bc92cf04a313a4d06adf143b6a156e2` |  | yes |
 | `srn_weapon/srebeced92_24.tga` | sr4-nunchaku-ad74a361ab | 12582956 | `3957c8bc9346bf705f2fd8ac46661ddcd6f5ee52a3555ac264999ee12ce56af1` |  | yes |
+| `srn_weapon/sred0a5532_026.tga` | sr4-ranger-arms-sm-4-ed0a553276 | 12582956 | `36dde1a6c4b06180b44d463eac82ee864ebd295547f536ea28389fccc1c05082` |  | yes |
+| `srn_weapon/sred0a5532_6.uti` | sr4-ranger-arms-sm-4-ed0a553276 | 746 | `b2948d886814cdfe4e3686911077ff687d335ff0bb2b17b986318d6c5adea776` |  | yes |
 | `srn_weapon/srf7ac8ec.uti` | sr4-katana-f7ac8ecfb3 | 730 | `cf0bcf1715b6ae17f463b2fb1f83b046308add5fa47b641bf59556f5734c7678` |  | yes |
 | `srn_weapon/srf7ac8ec_06.dds` | sr4-katana-f7ac8ecfb3 | 699192 | `0c74449d14fc04117583a031ea518d8f31d913d3b0da3702b5186283665ba860` |  | **NO** |
 | `srn_weapon/srf7ac8ec_06.mtr` | sr4-katana-f7ac8ecfb3 | 154 | `3d70f56118ea811a8963bb64db840b84961700efcdc0f1c8bad61f7fde53f35a` |  | **NO** |
@@ -654,6 +690,7 @@ Each item closure (blueprint, part models, icons, diffuse maps) matches the publ
 | `srn_weapon/wbwsl_b_017.mdl` | sr4-yamaha-pulsar-4ec98e3ab9 | 1588 | `914223d859d7b19f8c778561a568c9bcf80f6b247d05889691be373bf9f55711` | (invisible part) | yes |
 | `srn_weapon/wbwsl_b_018.mdl` | sr4-hk-mp-5-tx-ade01f2396 | 1588 | `901504476e72ee3fb5a19077007cff6519166a76f042eb2e68f45eb32d0d8a80` | (invisible part) | yes |
 | `srn_weapon/wbwsl_b_019.mdl` | sr4-colt-manhunter-c3eaecaa8e | 1588 | `2f9df60f5914f3c5cb41906395a54781d9963a5be94708fdcc4dcbd421edec99` | (invisible part) | yes |
+| `srn_weapon/wbwsl_b_021.mdl` | sr4-ruger-super-warhawk-cd335c435c | 1363312 | `9711f29c7304d035d9295c08a9bd64f51dc9cc8f23e52a7688f9108bab003ccb` | srcd335c43_021 | yes |
 | `srn_weapon/wbwsl_b_051.mdl` | colt-l36-pistol | 1308028 | `359152ff28dbd122ee54a8519d6d9b933249c9695726be36c5cb6980234be49f` | sr_cl36_051, srnfx_casing | yes |
 | `srn_weapon/wbwsl_b_052.mdl` | colt-l36-pistol | 1308028 | `1b67e772f74658220a8af4ce81b6e59286eb7a7a4444165c40a40654166b4f3e` | sr_cl36_052, srnfx_casing | yes |
 | `srn_weapon/wbwsl_b_065.mdl` | sr4-ares-predator-iv-3ab64906ed | 1183740 | `94b306febfc103b2ce095d8fb6deb4d0b2b79a905365efb6190c96db46c17a81` | sr3ab64906_065, srnfx_casing | yes |
@@ -696,6 +733,9 @@ Each item closure (blueprint, part models, icons, diffuse maps) matches the publ
 | `srn_weapon/wbwxh_t_017.mdl` | sr4-ak-97-32dc7d7ec4 | 2665644 | `de0dc722a7907ded9072eb4c796dd8a4d70e9ef6566cf5fef16a9b6f4ce74569` | sr32dc7d7e_017, srnfx_casing | yes |
 | `srn_weapon/wbwxh_t_018.mdl` | sr4-defiance-t-250-65882fcd83 | 1954480 | `e9b908a098eb643529799525b1ccece9c324087d79c5a3428fbac4f489a487ac` | sr65882fcd_018, srnfx_casing | yes |
 | `srn_weapon/wbwxh_t_019.mdl` | sr4-uzi-iv-bba70b9875 | 2289132 | `b7db6e0c669d5307d754fe8414b96fdac9e18fef5ae05b4bb7e2654702425bdb` | srbba70b98_019, srnfx_casing | yes |
+| `srn_weapon/wbwxh_t_025.mdl` | sr4-ares-alpha-2dc3adcd7a | 2757932 | `b62f3b113ffb8e0f72fb9d2ee359f0f4563fb1cd222aaed7b38302c912e3d5dd` | sr2dc3adcd_025, srnfx_casing | yes |
+| `srn_weapon/wbwxh_t_026.mdl` | sr4-ranger-arms-sm-4-ed0a553276 | 2739788 | `2f83b4ce5c371c8b3ef5e4fc63263cace007e932c95bc416afe60c4ddd9cb5d1` | sred0a5532_026, srnfx_casing | yes |
+| `srn_weapon/wbwxh_t_027.mdl` | sr4-hk-227x-c4eb1bc311 | 2251756 | `4c4ed829edfe67c2bb59b1e1a71155ed924859c209ae79cd3f829957a3500f49` | src4eb1bc3_027, srnfx_casing | yes |
 | `srn_weapon/wbwxh_t_029.mdl` | sr4-fn-har-7eed1f3941 | 2904332 | `8860a5915432c2f602f67999f168d5d5194e652d384d7162b81bcf507d250f2c` | sr7eed1f39_029, srnfx_casing | yes |
 | `srn_weapon/wdbqs_b_061.mdl` | sr4-staff-dc4c1668ea | 191108 | `a20fe05a26dc5d318bd6833e371b4ecfa83a726ffbc4786be1ebe1c76b3a3acd` | srdc4c1668_06 | yes |
 | `srn_weapon/wdbqs_b_071.mdl` | sr4-spear-2febc2a88a | 147736 | `2a5d3746c02346940e2323d8c5b0220e22327806225cc88aa5f2e85f370b418f` | sr2febc2a8_07 | yes |
@@ -721,6 +761,7 @@ Each item closure (blueprint, part models, icons, diffuse maps) matches the publ
 | `srn_weapon/wswdg_b_141.mdl` | sr4-katar-6abae69983 | 150460 | `21eaefda019721eab92f726d65ff0dbe8ecf3d510165bc0d53170758af82f468` | srdaa6941e_14 | yes |
 | `srn_weapon/wswdg_b_151.mdl` | sr4-kris-8c429f7ba5 | 76980 | `0110a67f2ead40e7ef98a95a923126a9b59bac8d8204c243d9921300268e2207` | sr8070eecb_15 | yes |
 | `srn_weapon/wswdg_b_161.mdl` | sr4-victorinox-memory-blade-92083024bb | 79956 | `34254fafb693e2fb58546eae0c01467b46fe16e0be2e3ba047cb9fe7c083474b` | sr8be642a3_16 | yes |
+| `srn_weapon/wswdg_b_171.mdl` | sr4-knife-4951b06237 | 146380 | `4e4b4c204518d94b7e767b60a34bcdb015cbd39d8060c9f07985988bba0c8cc8` | sr7cdc7982_17 | yes |
 | `srn_weapon/wswdg_m_071.mdl` | cougar-fineblade-knife | 101572 | `fec4579a4a83ca9a46d66a1cfd9ac7c92fb4cab6d252d0049e7df8b1c7105783` | sr_cfk_07 | yes |
 | `srn_weapon/wswdg_m_081.mdl` | cougar-fineblade-longblade | 111220 | `ecc1b19dccfa68d2b396bcbe5a61bcd73d271ab7394d6dfaf7b3f492ac117478` | sr_cfl_07 | yes |
 | `srn_weapon/wswdg_m_091.mdl` | sr4-survival-knife-1243dd1af8 | 169884 | `8b1b9d41e3f3f632dd329e4840f2d91d00745fae4dd9f87e6ad0e75d13a55b45` | sr1243dd1a_09 | yes |
@@ -730,6 +771,7 @@ Each item closure (blueprint, part models, icons, diffuse maps) matches the publ
 | `srn_weapon/wswdg_m_141.mdl` | sr4-katar-6abae69983 | 409360 | `a3e273d84be2c2abe6db1c7ac9179cd3bc5df8378f5491d3babc36e232dae90d` | srdaa6941e_14 | yes |
 | `srn_weapon/wswdg_m_151.mdl` | sr4-kris-8c429f7ba5 | 129300 | `74e3a1678a967b5aba2da02d39b5c1b4b3e2ddbc34c82871b2b0856574079d0e` | sr8070eecb_15 | yes |
 | `srn_weapon/wswdg_m_161.mdl` | sr4-victorinox-memory-blade-92083024bb | 140692 | `de96df8d557191aa60df275bcd40ae6356cb7f1c6b9a10701cdaba8ad3bea238` | sr8be642a3_16 | yes |
+| `srn_weapon/wswdg_m_171.mdl` | sr4-knife-4951b06237 | 261436 | `e6a8ebf2b691849866be09be7fd8ca37cda26fa355b60a127c97dd619325bdcc` | sr7cdc7982_17 | yes |
 | `srn_weapon/wswdg_t_071.mdl` | cougar-fineblade-knife | 214616 | `c208060ff6a6d75f6e81580780856186ac6e08ea6a06eaab2d5720b1ec2f0096` | sr_cfk_07 | yes |
 | `srn_weapon/wswdg_t_081.mdl` | cougar-fineblade-longblade | 206120 | `4a023a89140abc62a6b69ee1b54bf2d9fc8fd17bfa52c93f30c4415a6314d577` | sr_cfl_07 | yes |
 | `srn_weapon/wswdg_t_091.mdl` | sr4-survival-knife-1243dd1af8 | 200916 | `8f4a67469098cccf1639d5d640d6f70133174712e12999ba9145d25c87586d30` | sr1243dd1a_09 | yes |
@@ -739,6 +781,7 @@ Each item closure (blueprint, part models, icons, diffuse maps) matches the publ
 | `srn_weapon/wswdg_t_141.mdl` | sr4-katar-6abae69983 | 148412 | `77a8cbbcf2996069665b7e9bf705650222ff89649eec20ba06a32ec9ad7dca32` | srdaa6941e_14 | yes |
 | `srn_weapon/wswdg_t_151.mdl` | sr4-kris-8c429f7ba5 | 473100 | `1f7de26e46b3e9a97f2b19479376bcc4b7bd2509e719482243c7d265ac8c8341` | sr8070eecb_15 | yes |
 | `srn_weapon/wswdg_t_161.mdl` | sr4-victorinox-memory-blade-92083024bb | 456620 | `0430ceed7441b78621e105885258e3e7748cc8ea93e63c9890c23215622bffaa` | sr8be642a3_16 | yes |
+| `srn_weapon/wswdg_t_171.mdl` | sr4-knife-4951b06237 | 341368 | `c81715899de2bc8423aac29b31672a795fff1a261e5c9e7271d63c2aba1dea35` | sr7cdc7982_17 | yes |
 | `srn_weapon/wswgs_b_061.mdl` | sr4-katana-f7ac8ecfb3 | 138708 | `9f6ae848e08443ed48e449aef6bfa3b2a6a91f01afe11ebe674cbaa8465cf2e7` | srf7ac8ec_06 | yes |
 | `srn_weapon/wswgs_b_081.mdl` | sr4-claymore-f91fc563dc | 90364 | `5132b294181c3036ca0d9dff515015bd0d4fa2ede5b844a0219ea664e3acc622` | srf91fc563_08 | yes |
 | `srn_weapon/wswgs_b_091.mdl` | sr4-baseball-bat-202ef7e755 | 146872 | `1243043a41a46474fc28f5e0e2691829878d2debc41b2f9a9ff922058580282e` | sr1d8f6e60_09 | yes |
@@ -806,8 +849,11 @@ Each item closure (blueprint, part models, icons, diffuse maps) matches the publ
 | `srn_weapon/wswss_m_071.mdl` | cougar-fineblade-longblade | 111220 | `3b8de2d7212d3d5d1d16640352ffcd536cd14bbdec45e37f5d585dde38b6655e` | sr_cfl_07 | yes |
 | `srn_weapon/wswss_t_071.mdl` | cougar-fineblade-longblade | 206120 | `baae4366988bb9fe35b90be6f2505cc3362ffebd8dcdaaa95ff9dd39f4de7c15` | sr_cfl_07 | yes |
 | `srn_weapon/wthax_001.mdl` | sr4-throwing-knife-2273b8c3cf | 697436 | `88c828027588993c985472d6b3a75f913c12153bd418439145bf104988e2fbf4` | sr2273b8c_06 | yes |
+| `srn_weapon/wthax_b_051.mdl` | sr4-shuriken-d066df7e74 | 122244 | `37081e72a3146e8b8eee4f9a557ca94e051b8a0518c4557f286383139b628ed4` | sr76c47acf_05 | yes |
 | `srn_weapon/wthax_b_061.mdl` | sr4-throwing-knife-2273b8c3cf | 141244 | `a15214d5571d88e1a3b35ccefd6bc52b370c3c5c5cc5554a6f4d2eed3955b14a` | sr2273b8c_06 | yes |
+| `srn_weapon/wthax_m_051.mdl` | sr4-shuriken-d066df7e74 | 383548 | `10de685cd853dd1a1a98168fbaeba0f233173c509ad72b61803b09462eab5c11` | sr76c47acf_05 | yes |
 | `srn_weapon/wthax_m_061.mdl` | sr4-throwing-knife-2273b8c3cf | 240604 | `7c614eba5dfdf4c4e5e41a77a90adbf804e8b7a760391ef5f5d12520568e1076` | sr2273b8c_06 | yes |
+| `srn_weapon/wthax_t_051.mdl` | sr4-shuriken-d066df7e74 | 121028 | `90b362269ffe7e69220fefe33aecdf939d649999faf48c4e9f090f4523815aba` | sr76c47acf_05 | yes |
 | `srn_weapon/wthax_t_061.mdl` | sr4-throwing-knife-2273b8c3cf | 313300 | `2232525fe75b28d3c01364969bad90c7b2496a18ef08b6d64dceea2d36b2d8f9` | sr2273b8c_06 | yes |
 | `srn_weapon/wwhip_b_021.mdl` | sr4-whip-eab35fc25c | 1588 | `2aa122f35c589cd654e5456a48742862c0b519c52163d49b4e71158471286bbb` | (invisible part) | yes |
 | `srn_weapon/wwhip_b_031.mdl` | sr4-monofilament-whip-c44bfed9d4 | 1186 | `fe018591f9006adab7ec371b76b9d1135c9e4523b824e372386a07b653dd1e05` | (invisible part) | yes |
@@ -824,7 +870,7 @@ Each item closure (blueprint, part models, icons, diffuse maps) matches the publ
 
 ## Tables
 
-`srn_2da/baseitems.2da` (srn_2da) SHA-256 `ad9ef8a9890fcc3437d3dea85b0e5a02fac7b30d7247c2bbdb22e351b5b92354`; matches the reviewed override: yes.
+`srn_2da/baseitems.2da` (srn_2da) SHA-256 `efd2b488a7f41dbe954780a289fc68d49ebf142b853581917eb9256582af6913`; matches the reviewed override: yes.
 
 | Row | Label | Role | ModelType | ItemClass | Range | WeaponType | Ranged | Ammo | Dice | Name StrRef | Modified |
 |---:|---|---|---|---|---|---|---|---|---|---|---|
@@ -832,7 +878,7 @@ Each item closure (blueprint, part models, icons, diffuse maps) matches the publ
 | 6 | heavycrossbow | weapon family host row | 2 | WBwXh | 10-100 | 1 | 25 | 2 | 1d10 | 173 (base-game dialog.tlk) | no |
 | 8 | longbow | weapon family host row | 2 | WBwLn | 10-200 | 1 | 20 | 1 | 1d8 | 170 (base-game dialog.tlk) | no |
 | 13 | greatsword | weapon family host row | 2 | WSwGs | 10-111 | 3 | **** | **** | 2d6 | 167 (base-game dialog.tlk) | MaxRange 100->111 |
-| 22 | dagger | weapon family host row | 2 | WSwDg | 10-161 | 1 | **** | **** | 1d4 | 191 (base-game dialog.tlk) | MaxRange 100->161 |
+| 22 | dagger | weapon family host row | 2 | WSwDg | 10-171 | 1 | **** | **** | 1d4 | 191 (base-game dialog.tlk) | MaxRange 100->171 |
 | 27 | bullet | sling ammunition (bullets) | 0 | WAmBu | 0-50 | 0 | **** | **** | ****d**** | 1521 (base-game dialog.tlk) | no |
 | 50 | quarterstaff | weapon family host row | 2 | WDbQs | 10-101 | 2 | **** | **** | 1d6 | 1544 (base-game dialog.tlk) | MaxRange 100->101 |
 | 56 | largeshield | weapon family host row | 0 | AShLw | 10-100 | 0 | **** | **** | ****d**** | 1550 (base-game dialog.tlk) | no |
@@ -846,11 +892,11 @@ Each item closure (blueprint, part models, icons, diffuse maps) matches the publ
 
 ## Pinned commit vs HEAD
 
-At `5394878`: `srn_weapon` registered: False; `srn_2da` registered: True; TLK nextId 136. Present there: `srn_tlk/allocations.json`, `srn_tlk/srn.tlk.json`. Absent there: 744 of the slice's paths (every weapon resource, `baseitems.2da` and the publication manifest). The weapon slice exists only after the pinned commit (added in #57).
+At `5394878`: `srn_weapon` registered: False; `srn_2da` registered: True; TLK nextId 136. Present there: `srn_tlk/allocations.json`, `srn_tlk/srn.tlk.json`. Absent there: 784 of the slice's paths (every weapon resource, `baseitems.2da` and the publication manifest). The weapon slice exists only after the pinned commit (added in #57).
 
 ## Collisions
 
-Across registered packs: 0. Staged MDRNEE item HAK resrefs shared with `srn_weapon`: 43 (`iwbwln_m_091.tga`, `iwbwxh_t_015.tga`, `iwswdg_b_081.tga`, `iwswdg_b_161.tga`, `iwswdg_m_071.tga`, `iwswdg_m_081.tga`, `iwswdg_m_091.tga`, `iwswdg_m_161.tga`, `iwswdg_t_081.tga`, `iwswdg_t_161.tga`, `iwswls_b_091.tga`, `iwswls_m_091.tga`, `iwswls_m_101.tga`, `iwswls_t_091.tga`, `iwswss_b_071.tga`, `iwswss_m_071.tga`, `iwswss_t_071.tga`, `wbwln_b_091.mdl`, `wbwln_m_091.mdl`, `wbwln_t_091.mdl`, `wbwsl_b_011.mdl`, `wbwsl_b_012.mdl`, `wbwsl_b_013.mdl`, `wbwsl_b_051.mdl`, `wbwsl_b_052.mdl`, `wbwsl_m_011.mdl`, `wbwsl_t_011.mdl`, `wbwxh_t_015.mdl`, `wswdg_b_081.mdl`, `wswdg_b_161.mdl`, `wswdg_m_071.mdl`, `wswdg_m_081.mdl`, `wswdg_m_091.mdl`, `wswdg_m_161.mdl`, `wswdg_t_081.mdl`, `wswdg_t_161.mdl`, `wswls_b_091.mdl`, `wswls_m_091.mdl`, `wswls_m_101.mdl`, `wswls_t_091.mdl`, `wswss_b_071.mdl`, `wswss_m_071.mdl`, `wswss_t_071.mdl`); none byte-identical: True. Staged MDRNEE multipart sling resources: 57. Staged MDRNEE blueprints on legacy row 61: 10.
+Across registered packs: 0. Staged MDRNEE item HAK resrefs shared with `srn_weapon`: 50 (`iwbwln_m_091.tga`, `iwbwxh_t_015.tga`, `iwswdg_b_081.tga`, `iwswdg_b_161.tga`, `iwswdg_m_071.tga`, `iwswdg_m_081.tga`, `iwswdg_m_091.tga`, `iwswdg_m_161.tga`, `iwswdg_t_081.tga`, `iwswdg_t_161.tga`, `iwswls_b_091.tga`, `iwswls_m_091.tga`, `iwswls_m_101.tga`, `iwswls_t_091.tga`, `iwswss_b_071.tga`, `iwswss_m_071.tga`, `iwswss_t_071.tga`, `iwthax_b_051.tga`, `iwthax_m_051.tga`, `iwthax_t_051.tga`, `wbwln_b_091.mdl`, `wbwln_m_091.mdl`, `wbwln_t_091.mdl`, `wbwsl_b_011.mdl`, `wbwsl_b_012.mdl`, `wbwsl_b_013.mdl`, `wbwsl_b_021.mdl`, `wbwsl_b_051.mdl`, `wbwsl_b_052.mdl`, `wbwsl_m_011.mdl`, `wbwsl_t_011.mdl`, `wbwxh_t_015.mdl`, `wswdg_b_081.mdl`, `wswdg_b_161.mdl`, `wswdg_m_071.mdl`, `wswdg_m_081.mdl`, `wswdg_m_091.mdl`, `wswdg_m_161.mdl`, `wswdg_t_081.mdl`, `wswdg_t_161.mdl`, `wswls_b_091.mdl`, `wswls_m_091.mdl`, `wswls_m_101.mdl`, `wswls_t_091.mdl`, `wswss_b_071.mdl`, `wswss_m_071.mdl`, `wswss_t_071.mdl`, `wthax_b_051.mdl`, `wthax_m_051.mdl`, `wthax_t_051.mdl`); none byte-identical: True. Staged MDRNEE multipart sling resources: 57. Staged MDRNEE blueprints on legacy row 61: 10.
 
 ## Rights and provenance
 
@@ -871,7 +917,7 @@ Record: PROVENANCE.md "Approved Cougar blades and Colt L36 (srn_weapon, 2026-10-
 | `rights-trademarks` | rights-review | The Colt L36 and Cougar names/branding are third-party marks; PROVENANCE.md explicitly does not assert ownership. GOVERNANCE.md requires trademark review per batch; no recorded clearance. |
 | `client-qualification-scope` | qualification | User acceptance covers the shipped Human fixture only; individual animation, armor, glove and off-hand cases and other bodies (c7 lock) were not separately client-tested. |
 | `base-game-collision-unchecked` | verify | Weapon resrefs were not compared against an installed NWN:EE key/bif set in this run. |
-| `mdrnee-staged-resref-collision` | id-collision | 43 srn_weapon resrefs also exist with different bytes in the staged (quarantined) MDRNEE item HAK; a future MDRNEE promotion must renumber or drop them. |
+| `mdrnee-staged-resref-collision` | id-collision | 50 srn_weapon resrefs also exist with different bytes in the staged (quarantined) MDRNEE item HAK; a future MDRNEE promotion must renumber or drop them. |
 | `mdrnee-legacy-row61` | id-collision | 10 staged MDRNEE blueprints use legacy BaseItem 61 as a dual-wield handgun; in the EE baseline row 61 is the Sling hosting the Colt L36. |
 
 ## Excluded

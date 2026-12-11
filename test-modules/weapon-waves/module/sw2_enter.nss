@@ -2,8 +2,8 @@
 void Equip(string tag,string name,int slot,int bow) {
  object actor=GetObjectByTag(tag);if(!GetIsObjectValid(actor)||GetLocalInt(actor,"SW2_EQUIPPED"))return;
  if(bow) {object ammo=CreateItemOnObject("sw2_arrow",actor,99);AssignCommand(actor,ActionEquipItem(ammo,INVENTORY_SLOT_ARROWS));}
- int count=1;if(name=="sr2273b8c")count=20;if(name=="sre9a211be_3"||name=="sr_cl36_1"||name=="sr_cl36_2"||name=="sr3ab64906_5"||name=="sr186f9abc_6"||name=="sr4ec98e3a_7"||name=="srade01f23_8"||name=="src3eaecaa_9"||name=="sr351213c4_9") {object bullets=CreateItemOnObject("nw_wambu001",actor,99);AssignCommand(actor,ActionEquipItem(bullets,INVENTORY_SLOT_BULLETS));}
- if(name=="sra84e4660_5"||name=="sr6abe18c_6"||name=="sr32dc7d7e_7"||name=="sr65882fcd_8"||name=="srbba70b98_9"||name=="sr7eed1f39_9") {object bolts=CreateItemOnObject("nw_wambo001",actor,99);AssignCommand(actor,ActionEquipItem(bolts,INVENTORY_SLOT_BOLTS));}
+ int count=1;if(name=="sr2273b8c"||name=="sr76c47acf")count=20;if(name=="sre9a211be_3"||name=="sr_cl36_1"||name=="sr_cl36_2"||name=="sr3ab64906_5"||name=="sr186f9abc_6"||name=="sr4ec98e3a_7"||name=="srade01f23_8"||name=="src3eaecaa_9"||name=="sr351213c4_9"||name=="srcd335c43_1") {object bullets=CreateItemOnObject("nw_wambu001",actor,99);AssignCommand(actor,ActionEquipItem(bullets,INVENTORY_SLOT_BULLETS));}
+ if(name=="sra84e4660_5"||name=="sr6abe18c_6"||name=="sr32dc7d7e_7"||name=="sr65882fcd_8"||name=="srbba70b98_9"||name=="sr7eed1f39_9"||name=="src4eb1bc3_7"||name=="sr2dc3adcd_5"||name=="sred0a5532_6") {object bolts=CreateItemOnObject("nw_wambo001",actor,99);AssignCommand(actor,ActionEquipItem(bolts,INVENTORY_SLOT_BOLTS));}
  object item=CreateItemOnObject(name,actor,count);AssignCommand(actor,ActionEquipItem(item,slot));SetLocalInt(actor,"SW2_EQUIPPED",1);DelayCommand(0.5,SyncFirearm(actor));
 }
 void ReviewBody(object pc) {
@@ -82,6 +82,12 @@ CreateItemOnObject("srebeced92",pc);
 CreateItemOnObject("sr2cfd9956",pc);
 CreateItemOnObject("sr7bbd1c7d",pc);
 CreateItemOnObject("srb82b6da2",pc);
+CreateItemOnObject("srcd335c43_1",pc);
+CreateItemOnObject("src4eb1bc3_7",pc);
+CreateItemOnObject("sr2dc3adcd_5",pc);
+CreateItemOnObject("sred0a5532_6",pc);
+CreateItemOnObject("sr7cdc7982",pc);
+CreateItemOnObject("sr76c47acf",pc,20);
 CreateItemOnObject("sr_cl36_1",pc);SetLocalInt(pc,"SW2_ITEMS",1);}
 Equip("sw1_m0","sre9a211be_3",INVENTORY_SLOT_RIGHTHAND,0);
 Equip("sw1_f0","sre9a211be_3",INVENTORY_SLOT_RIGHTHAND,0);
@@ -197,5 +203,17 @@ Equip("sw14_m2","sr7bbd1c7d",INVENTORY_SLOT_RIGHTHAND,0);
 Equip("sw14_f2","sr7bbd1c7d",INVENTORY_SLOT_RIGHTHAND,0);
 Equip("sw14_m3","srb82b6da2",INVENTORY_SLOT_RIGHTHAND,0);
 Equip("sw14_f3","srb82b6da2",INVENTORY_SLOT_RIGHTHAND,0);
-SendMessageToPC(pc,"Fifty-seven weapon/finish NPC pairs and inventory controls supplied. Cougar/Colt reviewers stand in the southern row; all pairs are in the selector. Bow arrows use native consumption only. Client/gameplay acceptance remains pending.");if(!GetLocalInt(GetModule(),"SW_REVIEW_STARTED")){SetLocalInt(GetModule(),"SW_REVIEW_STARTED",1);DelayCommand(3.0,ExecuteScript("c",GetModule()));}
+Equip("sw15_m0","srcd335c43_1",INVENTORY_SLOT_RIGHTHAND,0);
+Equip("sw15_f0","srcd335c43_1",INVENTORY_SLOT_RIGHTHAND,0);
+Equip("sw15_m1","src4eb1bc3_7",INVENTORY_SLOT_RIGHTHAND,0);
+Equip("sw15_f1","src4eb1bc3_7",INVENTORY_SLOT_RIGHTHAND,0);
+Equip("sw15_m2","sr2dc3adcd_5",INVENTORY_SLOT_RIGHTHAND,0);
+Equip("sw15_f2","sr2dc3adcd_5",INVENTORY_SLOT_RIGHTHAND,0);
+Equip("sw15_m3","sred0a5532_6",INVENTORY_SLOT_RIGHTHAND,0);
+Equip("sw15_f3","sred0a5532_6",INVENTORY_SLOT_RIGHTHAND,0);
+Equip("sw15_m4","sr7cdc7982",INVENTORY_SLOT_RIGHTHAND,0);
+Equip("sw15_f4","sr7cdc7982",INVENTORY_SLOT_RIGHTHAND,0);
+Equip("sw16_m0","sr76c47acf",INVENTORY_SLOT_RIGHTHAND,0);
+Equip("sw16_f0","sr76c47acf",INVENTORY_SLOT_RIGHTHAND,0);
+SendMessageToPC(pc,"Sixty-three weapon/finish NPC pairs and inventory controls supplied. Cougar/Colt reviewers stand in the southern row; all pairs are in the selector. Bow arrows use native consumption only. Client/gameplay acceptance remains pending.");if(!GetLocalInt(GetModule(),"SW_REVIEW_STARTED")){SetLocalInt(GetModule(),"SW_REVIEW_STARTED",1);DelayCommand(3.0,ExecuteScript("c",GetModule()));}
 }
