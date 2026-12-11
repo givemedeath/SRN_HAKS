@@ -411,6 +411,50 @@ envkit game  --models ... --root <root> --output <root>/game<n>  [--model <name>
 envkit tiles --models ... --root <root> --output <root>/tiles<n> --model <building>
 ```
 
+### A building in another company's livery
+
+Several sheets draw one building block for different companies. Such a block is made once, and the others are
+reskins of it (user, 2026-12-10: "per-company reskins", chosen over a neutral shell with brand props): the same mesh
+with that company's colours, signs and emblems, built and installed under a name of its own. A reskin is an entry of
+the made model's game set that names it:
+
+```
+"ek_es_post": {"reskin": "ek_ad_depot", "recolour": [...], "paint": [...], "decal": [...],
+               "tiles": {"group": "Eagle_Security", "label": "Eagle Security Precinct 3x3"}}
+```
+
+It states no source, height or measurement: `convert.reskinned` gives it the made model's whole entry, its own
+`recolour`, `paint`, `decal`, `copy` and `smooth` after the made model's, its own `tone`, `lit` and `halo` in place of
+them where it states any, and its own group and label (a placeable: its own label). Every box is read on the made
+model. `envkit view`, `tiles`, `install` and `check group` take it by its own name like any model; `envkit restore`
+copies the made model's source for it.
+
+- `recolour` turns one paint into another and keeps its wear: `{"from": [200, 40, 30], "to": [226, 168, 28]}` made
+  the depot's Ares red Eagle Security's yellow over the whole picture (hazard stripes, lamp lenses and bands with
+  it); with a `box` only there, and a grey `to` takes the colour out (the faint red triangle on a barrier). `reach`
+  is the degrees of hue either side that count as the paint (25), `least` the least saturation (0.3).
+- `decal` lays a picture of `tools/envkit/sets/liveries` on the faces in a box that look a stated way, upright as
+  someone facing the wall sees it: `"fit": "fill"` draws it out to the box's face (a sign board laid over a sign
+  board of nearly its shape), `"contain"` (the default) holds it whole and centred. It levels the relief under it,
+  and a lit box that holds it lights it by night as it lit what was there.
+- Another company's mark is covered or taken out, never left: a decal over it (the sign boards; a plate with the
+  emblem over each Ares triangle), `paint` under a decal that does not cover it all (the board is painted first,
+  then the picture is held in it), or a boxed `recolour` to grey. `smooth` with `tint` does not serve here: a
+  generator gives a marking a texture island of its own, which nothing round it can fill (refused: "lies further
+  from any").
+- Look at every face before asking for approval: front, rear, both sides, two corners and the roof
+  (`envkit view --eye`), and by night what the lit boxes light (`--lit`).
+
+The pictures are drawn flat and front-on, on a plain magenta ground, with the Codex image tool from crops of the
+company's own sheet (its logo, the hero's sign, its wall sign), and cut out of the ground. A sign face is asked for at
+the shape of the board it goes on (3.8 to 1 and 1.8 to 1 for the depot's two-part roof sign); an emblem plate is cut
+from the sign face, so both show one drawing. Local image models are no substitute (see the references section).
+
+The sheet's building views stay skipped (`Reskin of ...`), and the skip names the model that was made in their
+place. A sheet whose building has another shape (a glass shopfront where the made block has a wall) is generated,
+not reskinned, and a reskin has the made block's shape, not the shape its own sheet draws: say so when it is shown.
+The Sioux checkpoint is a reskin of the PCC customs station, which is not made yet (2026-12-10); it waits for it.
+
 ## 4. Props in the client
 
 Each client check builds a throwaway module and user folder under `<root>/fixtures/<name>` (a new name every

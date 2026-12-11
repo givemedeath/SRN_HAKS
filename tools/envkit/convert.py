@@ -37,7 +37,7 @@ FENCE_NEAR = 0.3  # metres: how near each end of a fence some part of the model 
 OVERHEAD = 2.2  # metres: what hangs at least this high is walked under
 DIELECTRIC = 0.04  # share of light a non-metal reflects head on
 DOOR_LEAF = (1.9, 2.5)  # metres: how tall a door a character walks through may be
-MEASURED = ('lit', 'paint', 'copy', 'smooth', 'mesh', 'fence', 'frame', 'close', 'clear', 'wheels', 'fill', 'built', 'move', 'glass', 'embers', 'blocks')  # what a game set states in metres on the finished model, beside a tile group's door and fade height
+MEASURED = ('lit', 'paint', 'recolour', 'decal', 'copy', 'smooth', 'mesh', 'fence', 'frame', 'close', 'clear', 'wheels', 'fill', 'built', 'move', 'glass', 'embers', 'blocks')  # what a game set states in metres on the finished model, beside a tile group's door and fade height
 FILL_NEAR, FILL_WELD, FILL_MOST = 0.1, 0.002, 64  # metres from a stated point to a hole's rim; how near two corners are one place; a hole's most corners
 STEP_RISE, RAIL_HEIGHT, POST_EVERY = 0.19, 0.95, 1.2  # metres: a built stair's most rise a step, its handrail's height over the nosings, posts at most this far apart
 STAIR_STEEPEST = 1.2  # a built stair flight's most rise over its run (about 50 degrees): steeper, it is a ladder
@@ -47,7 +47,7 @@ GLASS_COLOUR, GLASS_STRENGTH, GLASS_FLAT, GLASS_MOST, GLASS_PICTURE = (150, 170,
 LIGHT_NEAR = 0.3  # metres a placeable's cast light may stand from the model: the game draws a flare where it stands
 CLOSE_NEAR = 0.02  # how near one of the model's own vertices a closing face's stated corner lies, metres
 PLACING = ('lift', 'turn', 'signTilt', 'length', 'level', 'square')  # what, with its height, places a model's parts: the boxes of a game set are on the model as lifted, turned, tilted, stretched and levelled, and as squared to the axes or left as it was built
-RETOUCHING = ('turn', 'length', 'level', 'tone', 'paint', 'copy', 'smooth', 'mesh', 'fence', 'frame', 'close', 'clear', 'inside', 'wheels', 'fill', 'built', 'move', 'glass', 'embers', 'square')  # what of a game set `shape` takes to turn, clear, close and retouch a model
+RETOUCHING = ('turn', 'length', 'level', 'tone', 'recolour', 'paint', 'decal', 'copy', 'smooth', 'mesh', 'fence', 'frame', 'close', 'clear', 'inside', 'wheels', 'fill', 'built', 'move', 'glass', 'embers', 'square')  # what of a game set `shape` takes to turn, clear, close and retouch a model
 WHEEL_BACK = 0.68  # metres from a car's middle to the back of each wheel: a wheelset's backs stand 1.360 m apart on standard gauge (track.GAUGE)
 WHEEL_BLEND = 0.15  # metres over which a truck drawn in to gauge eases back to the car round it
 DOOR_TYPE = 58  # the row of doortypes.2da every building's door hook takes: the invisible transition door (user, 2026-11-11, until further notice)
@@ -1771,10 +1771,71 @@ def _copied(colour, where, covered, target, source, part, kept=None):
     return colour
 
 
+LIVERIES = Path(__file__).resolve().parent / 'sets' / 'liveries'  # the pictures a game set's decals show, by file name
+RECOLOUR_REACH, RECOLOUR_LEAST = 25.0, 0.3  # degrees of hue either side of a recoloured colour's, and the least saturation of a texel that is taken for it
 PAINT_FACING = 0.5  # a painted part with `facing` takes the faces that look within 60 degrees of that way
 
 
-def retouch(image, vertices, uvs, faces, *, tone=None, paint=(), copy=(), smooth=(), mesh=(), size=RETOUCH, placed=None):
+def _hsv(colour):
+    """(hue in degrees, saturation, value) of a 0-1 colour array."""
+    high, low = colour.max(-1), colour.min(-1); span = high - low; safe = np.where(span > 0, span, 1)
+    red, green, blue = colour[..., 0], colour[..., 1], colour[..., 2]
+    hue = np.where(high == red, ((green - blue) / safe) % 6, np.where(high == green, (blue - red) / safe + 2, (red - green) / safe + 4)) * 60
+    return np.where(span > 0, hue, 0.0), np.where(high > 0, span / np.where(high > 0, high, 1), 0.0), high
+
+
+def _rgb(hue, saturation, value):
+    """The 0-1 colours of hues in degrees, saturations and values."""
+    sixth = (hue / 60.0) % 6; chroma = value * saturation; other = chroma * (1 - np.abs(sixth % 2 - 1)); nothing = np.zeros_like(chroma)
+    which = np.floor(sixth).astype(int) % 6
+    red = np.choose(which, [chroma, other, nothing, nothing, other, chroma]); green = np.choose(which, [other, chroma, chroma, other, nothing, nothing])
+    blue = np.choose(which, [nothing, nothing, other, chroma, chroma, other])
+    return np.stack([red, green, blue], -1) + (value - chroma)[..., None]
+
+
+def _recoloured(colour, part, chosen=None):
+    """A 0-1 colour picture with one paint turned into another (`retouch`, `recolour`), within `chosen` if given."""
+    hue, saturation, value = _hsv(colour); start = _hsv(np.asarray(part['from'], float) / 255); end = _hsv(np.asarray(part['to'], float) / 255)
+    reach, least = float(part.get('reach', RECOLOUR_REACH)), float(part.get('least', RECOLOUR_LEAST))
+    away = np.abs((hue - float(start[0]) + 180) % 360 - 180)
+    share = np.clip((reach - away) / (reach / 3), 0, 1) * np.clip((saturation - least) / 0.1 + 1, 0, 1)
+    if chosen is not None:
+        share = share * chosen
+    turned = _rgb(np.full_like(hue, float(end[0])), np.clip(saturation * float(end[1]) / max(float(start[1]), 1e-6), 0, 1), np.clip(value * float(end[2]) / max(float(start[2]), 1e-6), 0, 1))
+    return (colour + (turned - colour) * share[..., None]).astype(np.float32)
+
+
+def _decal(colour, where, chosen, part, way):
+    """(colour, laid): a 0-1 colour picture with a livery picture laid on the chosen texels (`retouch`, `decal`), and
+    the texels it covers. `where` is each texel's place at the picture's size, `way` the unit vector the wall looks."""
+    from PIL import Image
+    path = LIVERIES / part['image']
+    require(path.is_file(), f"No livery picture {part['image']} in {LIVERIES.name}")
+    with Image.open(path) as opened:
+        picture = np.asarray(opened.convert('RGBA'), np.float32) / 255
+    if abs(way[2]) > 0.7:  # a face that looks up (or down): north is the picture's top
+        right, top = np.array([1.0, 0.0, 0.0]) * (1 if way[2] > 0 else -1), np.array([0.0, 1.0, 0.0])
+    else:  # as someone facing the wall sees it: their right hand, and up
+        right = np.cross([0.0, 0.0, 1.0], way); right /= np.linalg.norm(right); top = np.array([0.0, 0.0, 1.0])
+    low, high = (np.asarray(corner, float) for corner in part['box'])
+    corners = np.array([[x, y, z] for x in (low[0], high[0]) for y in (low[1], high[1]) for z in (low[2], high[2])])
+    spans = [(float((corners @ axis).min()), float((corners @ axis).max())) for axis in (right, top)]
+    width, height = spans[0][1] - spans[0][0], spans[1][1] - spans[1][0]
+    across, down = (where @ right - spans[0][0]) / width, 1 - (where @ top - spans[1][0]) / height
+    if part.get('fit', 'contain') == 'contain':  # the picture whole, its shape kept, in the middle of the face
+        shape = picture.shape[1] / picture.shape[0]; wide = min(1.0, shape * height / width); tall = min(1.0, width / (shape * height))
+        across, down = (across - 0.5) / wide + 0.5, (down - 0.5) / tall + 0.5
+    laid = chosen & (across >= 0) & (across <= 1) & (down >= 0) & (down <= 1)
+    x, y = across[laid] * (picture.shape[1] - 1), down[laid] * (picture.shape[0] - 1)
+    x0, y0 = np.floor(x).astype(int), np.floor(y).astype(int); x1, y1 = np.minimum(x0 + 1, picture.shape[1] - 1), np.minimum(y0 + 1, picture.shape[0] - 1)
+    fx, fy = (x - x0)[:, None], (y - y0)[:, None]
+    shown = (picture[y0, x0] * (1 - fx) + picture[y0, x1] * fx) * (1 - fy) + (picture[y1, x0] * (1 - fx) + picture[y1, x1] * fx) * fy
+    colour[laid] = colour[laid] * (1 - shown[:, 3:]) + shown[:, :3] * shown[:, 3:]
+    covered = np.zeros(chosen.shape, bool); covered[laid] = shown[:, 3] > 0.5
+    return colour, covered
+
+
+def retouch(image, vertices, uvs, faces, *, tone=None, recolour=(), paint=(), decal=(), copy=(), smooth=(), mesh=(), size=RETOUCH, placed=None):
     """(colour, flat, plain): a model's colour picture as it ships, where its relief is to be flattened, and where its
     other maps are to be smoothed as its colour was: [(texels, reach in texels)] for each smoothed part, with its marked
     texels third for a marking, at the retouching's own grain (the last two, or None). `placed` is the model's position map at that grain
@@ -1805,24 +1866,43 @@ def retouch(image, vertices, uvs, faces, *, tone=None, paint=(), copy=(), smooth
     2026-11-12). With `slats`, metres, the smoothed surface is drawn again as a roller door's slats, a joint every `slats`
     metres up the model, darkened over SLAT_GROOVE of the pitch each side by up to SLAT_SHADE: a generator draws slats
     finer than its texels as a wavy moiré (the Saeder-Krupp yard's dock doors L-01 and L-02, user, 2026-11-12). A pitch is
-    refused under four texels, where the joints would alias again."""
+    refused under four texels, where the joints would alias again.
+
+    `recolour` and `decal` give a made model another company's livery (user, 2026-12-10: a building several sheets
+    draw for different companies is made once and reskinned). `recolour` turns one paint into another and keeps its
+    wear: [{from, to, reach, least, box}], every texel (within `box`, if one is given) whose hue lies within `reach`
+    degrees of that of `from` and whose saturation is at least `least` takes the hue of `to`, its saturation and its
+    brightness scaled as `to`'s are to `from`'s; it fades out over the last third of the reach, so an edge has no
+    fringe. A `to` with no hue of its own (a grey) takes the colour out. It comes after the tone and before the
+    painting. `decal` lays a picture on a wall: [{box, facing, image, fit}], the texels within the box on faces that
+    look within 60 degrees of `facing` showing `image` (a file of `sets/liveries`) as someone facing the wall sees it,
+    upright, held whole within the box's face and centred (`fit` "contain"), or drawn out to all of it ("fill"); on a
+    face that looks up, north is the picture's top. Where the picture is see-through the wall stays. The relief under
+    it is levelled. It comes after the painting and the copying, so what it replaces can be painted out first, and
+    before the smoothing."""
     from PIL import Image
     from . import glow
     colour = np.asarray(image.convert('RGB'), np.float32) / 255; alpha = flat = None; grain = min(size, image.width)
     plain = [] if smooth else None
     if tone is not None:
         colour = np.clip(colour * np.asarray(tone, np.float32), 0, 1)
-    if smooth or mesh:
+    for part in recolour:
+        if 'box' not in part:
+            colour = _recoloured(colour, part)
+    if smooth or mesh or decal:
         flat = np.zeros(colour.shape[:2], bool)
     if mesh:
         alpha = np.ones(colour.shape[:2], bool)
-    if paint or copy or smooth or mesh:
-        faced = any('facing' in part for part in paint)
+    boxed = [part for part in recolour if 'box' in part]
+    if paint or copy or smooth or mesh or decal or boxed:
+        faced = any('facing' in part for part in paint) or bool(decal)
         if placed is None or (faced and len(placed) < 3):
             placed = glow.position_map(vertices, uvs, faces, grain, facing=faced)
         where, covered = placed[:2]
         require(covered.shape == (grain, grain), f'The position map handed to the retouching is {grain} texels across')
         full = lambda mask: np.asarray(Image.fromarray(mask).resize(image.size, Image.NEAREST))
+        for part in boxed:
+            colour = _recoloured(colour, part, full(glow.held(where, covered, part, 'recoloured')))
         for part in paint:
             chosen = glow.held(where, covered, part, 'painted')
             if 'facing' in part:  # only what looks that way: a lamp's lens and not the housing round it
@@ -1833,6 +1913,14 @@ def retouch(image, vertices, uvs, faces, *, tone=None, paint=(), copy=(), smooth
         for part in copy:
             colour = _copied(colour, where, covered, glow.held(where, covered, part, 'copied-over'),
                              glow.held(where, covered, {'box': part['from'], 'part': f"{part.get('part', 'copied part')}, the wall copied from"}, 'copied'), part, places)
+        if decal:  # each texel's place at the picture's own size, read from covered texels only (as the slats' heights are)
+            up = lambda values: np.asarray(Image.fromarray(np.ascontiguousarray(values, np.float32), 'F').resize(image.size, Image.BILINEAR), np.float32)
+            share = np.maximum(up(covered), 1e-6); fine = np.dstack([up(where[..., axis] * covered) / share for axis in range(3)])
+        for part in decal:
+            way = np.asarray(part['facing'], float); way /= np.linalg.norm(way)
+            chosen = glow.held(where, covered, part, 'decal') & (placed[2] @ way >= PAINT_FACING)
+            require(chosen.any(), 'Nothing in the box of a decal faces the way it states: ' + str(part.get('part', part['box'])))
+            colour, laid = _decal(colour, fine, full(chosen), part, way); flat |= laid
         rise = None
         for part in smooth:
             chosen = glow.held(where, covered, part, 'smoothed')
@@ -1934,6 +2022,32 @@ def textures(name, maps, folder, crunch, *, colour=1024, illumination=None, base
     return written
 
 
+RESKIN_ADDS, RESKIN_OWN = ('recolour', 'paint', 'decal', 'copy', 'smooth'), ('tone', 'lit', 'halo')  # what a reskin adds after the model's own, and what it states in its place
+
+
+def reskinned(name, model, models):
+    """The whole entry of a model stated as another's reskin (`load_models`): the other's, with this one's livery."""
+    import copy
+    other = models.get(model['reskin']) if isinstance(model['reskin'], str) else None
+    require(isinstance(other, dict) and model['reskin'] != name and 'reskin' not in other and 'skin' not in other and 'source' in other,
+            f'reskin names another model of the set, one made from its own source: {name}')
+    require(set(model) <= {'reskin', *RESKIN_ADDS, *RESKIN_OWN, 'tiles', 'placeable'}, f'A reskin states its livery ({", ".join(RESKIN_ADDS + RESKIN_OWN)}) and its own tiles group and label '
+            f'or placeable label; its shape and measurements are those of {model["reskin"]}: {name}')
+    require(any(model.get(key) for key in RESKIN_ADDS) or 'tone' in model, f'A reskin has a livery of its own, or it is the same model: {name}')
+    made = copy.deepcopy(other); made['reskin'] = model['reskin']
+    for key in RESKIN_ADDS:
+        if key in model:
+            require(isinstance(model[key], list), f'{key} is a list: {name}'); made[key] = [*made.get(key, []), *model[key]]
+    made.update({key: model[key] for key in RESKIN_OWN if key in model})
+    for key, own in (('tiles', {'group', 'label'}), ('placeable', {'label'})):
+        require((key in model) == bool(other.get(key)) and (key not in model or (isinstance(model[key], dict) and set(model[key]) == own)),
+                f'A reskin of a model with {key} states its own {" and ".join(sorted(own))} there, and nothing else: {name}')
+        if key in model:
+            made[key] = {**made[key], **model[key]}
+    require(not (made.get('tiles') or {}).get('parts'), f'A group with other models placed in it is not reskinned: their pictures would ship again unchanged: {name}')
+    return made
+
+
 def load_models(path):
     """The game models of a set: {name: {source, height, colour, signTilt, lift, turn, tone, paint, smooth, mesh,
     fence, close, clear, lit, halo, tiles, measuredAt}}. `lift` hangs the model that many metres above the ground it is placed on (a camera on a wall). `turn`
@@ -1978,14 +2092,24 @@ def load_models(path):
     pieces built from one picture, whose generated pictures `envkit game` holds to be the same. `blocks` states where
     a placeable blocks the ground, [[[x, y], ...]]: convex polygons on the finished model in place of the one block on
     its footprint (`walk_text`), for a model that bends round ground that is walked on; every corner of the model
-    under head height lies in one (`placeable`)."""
+    under head height lies in one (`placeable`).
+
+    `reskin` names another model of the set that this one is, in another company's livery (user, 2026-12-10: a
+    building several sheets draw for different companies is made once and reskinned, not generated again). Such an
+    entry states no source or height: it is the other model's entry (`reskinned`) with its own `recolour`, `paint`,
+    `decal`, `copy` and `smooth` after the other's, its own `tone`, `lit` and `halo` in place of the other's where it
+    states them, and its own `tiles` group and label or `placeable` label. Its shape, boxes, fences and door are the
+    other's, so both are the same mesh; it is converted, built and installed under its own name like any model."""
     data = json.loads(Path(path).read_text(encoding='utf-8'))
     require(isinstance(data, dict) and set(data) == {'models'} and isinstance(data['models'], dict) and data['models'], 'A game set has exactly models')
+    for name, model in list(data['models'].items()):
+        if isinstance(model, dict) and 'reskin' in model and 'source' not in model:
+            data['models'][name] = reskinned(name, model, data['models'])
     for name, model in data['models'].items():
         require(name == name.lower() and name.isidentifier() and len(name) <= NAME_LENGTH, f'Model names are lowercase, at most {NAME_LENGTH} characters: {name}')
         if isinstance(model, dict) and 'perimeter' in model:  # a fence stated in a few lines, built as the parts it is made of
             made, hung = perimeter(model['perimeter']); model['frame'] = [*model.get('frame', []), *made]; model['fence'] = [*model.get('fence', []), *hung]
-        require(isinstance(model, dict) and {'source', 'height'} <= set(model) <= {'perimeter', 'source', 'height', 'length', 'colour', 'signTilt', 'lift', 'turn', 'tone', 'paint', 'copy', 'smooth', 'mesh', 'fence', 'frame', 'close', 'clear', 'fill', 'built', 'move', 'inside', 'wheels', 'glass', 'embers', 'lit', 'halo', 'tiles', 'placeable', 'measuredAt', 'underfoot', 'level', 'fire', 'walkUnder', 'square', 'skin', 'blocks'},
+        require(isinstance(model, dict) and {'source', 'height'} <= set(model) <= {'reskin', 'perimeter', 'source', 'height', 'length', 'colour', 'signTilt', 'lift', 'turn', 'tone', 'recolour', 'paint', 'decal', 'copy', 'smooth', 'mesh', 'fence', 'frame', 'close', 'clear', 'fill', 'built', 'move', 'inside', 'wheels', 'glass', 'embers', 'lit', 'halo', 'tiles', 'placeable', 'measuredAt', 'underfoot', 'level', 'fire', 'walkUnder', 'square', 'skin', 'blocks'},
                 'Model needs source and height: ' + name)
         number = lambda value: isinstance(value, (int, float)) and not isinstance(value, bool)
         box = lambda part: np.asarray(part.get('box', 0), float).shape == (2, 3)
@@ -2004,6 +2128,17 @@ def load_models(path):
             require(isinstance(part, dict) and {'box', 'colour'} <= set(part) <= {'part', 'box', 'colour', 'facing'} and box(part) and shade(part['colour'])
                     and ('facing' not in part or (isinstance(part['facing'], list) and len(part['facing']) == 3 and all(number(one) for one in part['facing']) and any(part['facing']))),
                     'A painted part needs a box and a colour of three 0-255 values (facing: the way its faces look, [x, y, z]): ' + name)
+        for part in model.get('recolour', []):
+            require(isinstance(part, dict) and {'from', 'to'} <= set(part) <= {'part', 'from', 'to', 'reach', 'least', 'box'} and shade(part['from']) and shade(part['to'])
+                    and max(part['from']) > min(part['from']) and ('box' not in part or box(part))
+                    and number(part.get('reach', 25)) and 1 <= part.get('reach', 25) <= 90 and number(part.get('least', 0.3)) and 0 <= part.get('least', 0.3) <= 1,
+                    'A recoloured paint needs from and to, each three 0-255 values, from a colour with a hue (reach: 1 to 90 degrees of hue; least: 0 to 1 of saturation; box): ' + name)
+        for part in model.get('decal', []):
+            require(isinstance(part, dict) and {'box', 'facing', 'image'} <= set(part) <= {'part', 'box', 'facing', 'image', 'fit'} and box(part)
+                    and isinstance(part['facing'], list) and len(part['facing']) == 3 and all(number(one) for one in part['facing']) and any(part['facing'])
+                    and isinstance(part['image'], str) and re.fullmatch(r'[a-z0-9][a-z0-9-]*\.png', part['image']) and part.get('fit', 'contain') in ('contain', 'fill'),
+                    'A decal needs a box, the way its wall faces ([x, y, z]) and its image, a lowercase .png of sets/liveries (fit: contain or fill): ' + name)
+            require((LIVERIES / part['image']).is_file(), f"{name}: no livery picture {part['image']} in sets/liveries")
         for part in model.get('copy', []):
             require(isinstance(part, dict) and {'box', 'from'} <= set(part) <= {'part', 'box', 'from', 'mirror', 'rise'} and box(part) and box({'box': part['from']})
                     and type(part.get('mirror', False)) is bool and number(part.get('rise', 0.0)),
@@ -2110,7 +2245,8 @@ def load_models(path):
         # A box is on the finished model, which stands from its lift to its lift and its height. The Ares Depot's wall
         # sign, lifted 2.4 metres, had its lit boxes where it stood before the lift and shipped dark (review, 2026-11-12).
         foot, head = model.get('lift', 0), model.get('lift', 0) + model['height']
-        boxed = [*(part for key in ('lit', 'paint', 'copy', 'smooth', 'mesh', 'clear', 'move') for part in model.get(key, [])),
+        boxed = [*(part for key in ('lit', 'paint', 'decal', 'copy', 'smooth', 'mesh', 'clear', 'move') for part in model.get(key, []) if 'box' in part),
+                 *(part for part in model.get('recolour', []) if 'box' in part),
                  *(part for part in (model['inside'] if isinstance(model.get('inside'), list) else []) if isinstance(part, dict) and 'box' in part)]
         spans = [np.asarray(part['box'] if 'box' in part else [part['from'], part['to']], float)[:, 2] for part in boxed]
         spans = [(min(low, high), max(low, high)) for low, high in spans]
@@ -2350,7 +2486,7 @@ def blackout_script(name, player, on, halo=True):
 
 
 def shape(model, maps, *, height, colour=1024, illumination=None, sign_tilt=None, lit=None, halo=None, lift=0.0, turn=0.0, length=None, level=None, tone=None, paint=None,
-          copy=None, smooth=None, mesh=None, fence=None, frame=None, close=None, clear=None, fill=None, inside=False, wheels=None, built=None, move=None, glass=None, embers=None, sight=True, square=True):
+          recolour=None, decal=None, copy=None, smooth=None, mesh=None, fence=None, frame=None, close=None, clear=None, fill=None, inside=False, wheels=None, built=None, move=None, glass=None, embers=None, sight=True, square=True):
     """The finished model in game space and what lights it: {vertices, normals, uvs, faces, scale, angles, repaired,
     illumination, card, colour, flat, plain, turn, wire}. `turn` turns it about the vertical before anything is measured on it; `clear`
     takes away what stands in its boxes (`cleared`) and `close` closes holes in it with faces between its own vertices
@@ -2416,7 +2552,7 @@ def shape(model, maps, *, height, colour=1024, illumination=None, sign_tilt=None
             if tone is not None:  # as the model ships: its picture is toned (`retouch`), and so is what is toned from it
                 tones = {kind: np.clip(value * np.asarray(tone, float), 0, 255) for kind, value in tones.items()}
         wire = sheets(fence, frame=frame, colours=tones)
-    shown = flat = plain = placed = None; retouched = tone is not None or paint or copy or smooth or mesh
+    shown = flat = plain = placed = None; retouched = tone is not None or recolour or paint or decal or copy or smooth or mesh
     if lit or retouched:
         from PIL import Image
         from . import glow
@@ -2425,7 +2561,7 @@ def shape(model, maps, *, height, colour=1024, illumination=None, sign_tilt=None
     if retouched:
         with Image.open(maps['base_color']) as picture:
             same = placed is not None and size == min(RETOUCH, picture.width)  # the glow's map of places serves the retouching where their sizes agree
-            shown, flat, plain = retouch(picture, vertices, uvs, faces, tone=tone, paint=paint or (), copy=copy or (), smooth=smooth or (), mesh=mesh or (),
+            shown, flat, plain = retouch(picture, vertices, uvs, faces, tone=tone, recolour=recolour or (), paint=paint or (), decal=decal or (), copy=copy or (), smooth=smooth or (), mesh=mesh or (),
                                          placed=placed if same else None)
     if lit:  # by the picture as it ships: what was painted over or toned down does not shine through by night as it was
         with Image.open(maps['base_color']) as picture:
@@ -2467,7 +2603,7 @@ def _hung(vertices, faces, fences, frame=None):
                     f'between its heights (the nearest is {away:.2f} away); fences are on the finished model, turned and lifted: ' + str(one.get('part', '')))
 
 
-SKIN_OWN = ('tone', 'paint', 'copy', 'smooth', 'mesh')  # what of a game set changes a model's pictures: a model with one of these has pictures no other shows, and shows no other's
+SKIN_OWN = ('tone', 'recolour', 'paint', 'decal', 'copy', 'smooth', 'mesh')  # what of a game set changes a model's pictures: a model with one of these has pictures no other shows, and shows no other's
 
 
 def same_pictures(maps, other):

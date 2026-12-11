@@ -30,7 +30,7 @@ def sources(archive, output, models, names):
     stated = json.loads(Path(models).read_text(encoding='utf-8'))['models']; told = {}
     for name in names:
         require(name in stated, 'No such model in the game set: ' + name)
-        source = stated[name]['source'].strip('/')
+        source = stated[stated[name].get('reskin', name)]['source'].strip('/')  # a reskin is made from the source of the model it is a livery of
         found = sorted(path for path in files if path.startswith('output/envkit/') and f'/{source}/' in path and '/' not in path.split(f'/{source}/', 1)[1])
         require(found, f'The archive holds no source folder {source} for {name}')
         copied = 0

@@ -186,6 +186,42 @@ class ConvertTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'one flat panel'):  # two panels round a corner are two parts
             convert._run(corner)
 
+    def test_a_livery_is_one_paint_turned_into_another_and_a_picture_laid_on_a_wall(self):
+        from unittest import mock
+        from PIL import Image
+        vertices, normals, uvs, faces = convert.read_glb(glb(self.root / 'wall.glb', **WALL))
+        points, _, texture, _, _ = convert.fit(vertices, normals, uvs, 2.0)  # 1 wide, 2 tall, looking along +Y; the picture's left is the wall's +x
+        # Red paint, worn darker in its lower half, on grey concrete: the red turns yellow and keeps its wear; the grey stays.
+        worn = np.full((64, 64, 3), 120, np.uint8); worn[:32, :32] = (200, 20, 20); worn[32:, :32] = (100, 10, 10)
+        yellow = np.asarray(convert.retouch(Image.fromarray(worn), points, texture, faces, recolour=[{'from': [200, 20, 20], 'to': [220, 180, 20]}])[0]).astype(int)
+        self.assertTrue((np.abs(yellow[4:28, 4:28] - (220, 180, 20)) <= 2).all()); self.assertTrue((np.abs(yellow[36:60, 4:28] - (110, 90, 10)) <= 2).all())
+        self.assertTrue((yellow[:, 32:] == 120).all())
+        # Another hue is no part of it, and neither is the red outside a box that is stated.
+        blue = worn.copy(); blue[:, :32] = (20, 20, 200)
+        self.assertTrue((np.asarray(convert.retouch(Image.fromarray(blue), points, texture, faces, recolour=[{'from': [200, 20, 20], 'to': [220, 180, 20]}])[0]) == blue).all())
+        upper = np.asarray(convert.retouch(Image.fromarray(worn), points, texture, faces, recolour=[{'from': [200, 20, 20], 'to': [220, 180, 20], 'box': [[-0.6, -0.1, 1.0], [0.6, 0.1, 2.1]]}])[0]).astype(int)
+        self.assertTrue((np.abs(upper[4:28, 4:28] - (220, 180, 20)) <= 2).all()); self.assertTrue((upper[36:60, 4:28] == (100, 10, 10)).all())
+        grey = np.asarray(convert.retouch(Image.fromarray(worn), points, texture, faces, recolour=[{'from': [200, 20, 20], 'to': [60, 60, 60]}])[0]).astype(int)
+        self.assertLessEqual(int(np.ptp(grey[4:28, 4:28], axis=-1).max()), 1)  # a grey takes the colour out
+        # A picture laid on the wall is seen the right way round by someone facing it: red on their left (the wall's +x),
+        # green on their right, and see-through texels leave the wall.
+        liveries = self.root / 'liveries'; liveries.mkdir()
+        mark = np.zeros((20, 40, 4), np.uint8); mark[:, :20] = (255, 0, 0, 255); mark[:, 20:] = (0, 255, 0, 255); mark[:5] = 0
+        Image.fromarray(mark, 'RGBA').save(liveries / 'mark.png')
+        plain = Image.new('RGB', (64, 64), (90, 90, 90)); part = {'box': [[-0.6, -0.1, 0.0], [0.6, 0.1, 2.0]], 'facing': [0, 1, 0], 'image': 'mark.png'}
+        with mock.patch.object(convert, 'LIVERIES', liveries):
+            shown, flat, _ = convert.retouch(plain, points, texture, faces, decal=[{**part, 'fit': 'fill'}]); shown = np.asarray(shown).astype(int)
+            self.assertTrue((shown[20:60, 4:28] == (255, 0, 0)).all()); self.assertTrue((shown[20:60, 36:60] == (0, 255, 0)).all())
+            self.assertTrue((shown[:12] == 90).all())  # the picture's see-through top quarter
+            self.assertTrue(np.asarray(flat)[20:60].all()); self.assertFalse(np.asarray(flat)[:12].any())  # the relief is levelled under what was laid
+            # Held whole, the picture (twice as wide as high) lies in the middle of a face twice as high as wide and leaves the rest.
+            held = np.asarray(convert.retouch(plain, points, texture, faces, decal=[{**part, 'box': [[-0.5, -0.1, 0.0], [0.5, 0.1, 2.0]]}])[0]).astype(int)
+            self.assertTrue((held[:22] == 90).all()); self.assertTrue((held[42:] == 90).all()); self.assertTrue((held[30:38, 4:28] == (255, 0, 0)).all())
+            with self.assertRaisesRegex(ValueError, 'faces the way'):
+                convert.retouch(plain, points, texture, faces, decal=[{**part, 'facing': [0, -1, 0]}])
+            with self.assertRaisesRegex(ValueError, 'No livery picture'):
+                convert.retouch(plain, points, texture, faces, decal=[{**part, 'image': 'none.png'}])
+
     def test_a_pattern_is_smoothed_off_a_surface_and_its_tones_are_left(self):
         """The Ares Depot's wall came back with its fence's chain-link painted on it (seen in the client, 2026-11-11)."""
         from PIL import Image
@@ -450,6 +486,37 @@ class ConvertTests(unittest.TestCase):
         self.assertIn('ek_xs', convert.load_models(path))
         models['ek_x_tower'] = models.pop('ek_xs'); path.write_text(json.dumps({'models': models}), encoding='utf-8')
         self.assertIn('ek_x_tower', convert.load_models(path))  # only ek_x_t<row><column> is a tile's name (review, 2026-11-14)
+
+    def test_a_reskin_is_another_models_entry_with_a_livery_of_its_own(self):
+        """The Ares Depot (user, 2026-12-10): the block three sheets draw for other companies is made once and reskinned."""
+        from unittest import mock
+        from PIL import Image
+        liveries = self.root / 'liveries'; liveries.mkdir(); Image.new('RGB', (8, 4)).save(liveries / 'mark.png')
+        group = {'ground': 'pavement', 'group': 'Depot', 'label': 'Depot 3x3', 'sets': {'dgt04': 'Concrete'}, 'door': {'at': [0, 1, 0], 'facing': 90.0, 'type': 58, 'leaf': 2.1}}
+        box = [[-1, -1, 0], [1, 1, 2]]
+        made = {'source': 'meshy/x', 'height': 3.0, 'measuredAt': 3.0, 'colour': 2048, 'paint': [{'box': box, 'colour': [1, 2, 3]}],
+                'lit': [{'part': 'sign', 'box': box}], 'tiles': group}
+        livery = {'reskin': 'ek_x', 'recolour': [{'from': [200, 40, 30], 'to': [220, 180, 20]}], 'paint': [{'box': box, 'colour': [9, 9, 9]}],
+                  'decal': [{'box': box, 'facing': [0, 1, 0], 'image': 'mark.png'}], 'tiles': {'group': 'Other', 'label': 'Other 3x3'}}
+        path = self.root / 'set.json'; write = lambda models: path.write_text(json.dumps({'models': models}), encoding='utf-8')
+        with mock.patch.object(convert, 'LIVERIES', liveries):
+            write({'ek_x': made, 'ek_z': livery}); models = convert.load_models(path); other = models['ek_z']
+            # The same source, height, boxes and door: the same mesh. Its paint comes after the model's own, and its group is its own.
+            self.assertEqual({key: other[key] for key in ('source', 'height', 'measuredAt', 'colour', 'lit')}, {key: made[key] for key in ('source', 'height', 'measuredAt', 'colour', 'lit')})
+            self.assertEqual(other['paint'], [*made['paint'], *livery['paint']]); self.assertEqual(other['decal'], livery['decal'])
+            self.assertEqual(other['tiles'], {**group, 'group': 'Other', 'label': 'Other 3x3'}); self.assertEqual(other['reskin'], 'ek_x')
+            self.assertNotIn('recolour', models['ek_x']); self.assertNotEqual(convert.stated(other), convert.stated(models['ek_x']))
+            for wrong, told in (({**livery, 'height': 4.0}, 'states its livery'), ({**livery, 'reskin': 'ek_none'}, 'names another model'), ({**livery, 'reskin': 'ek_z'}, 'names another model'),
+                                ({'reskin': 'ek_x', 'tiles': livery['tiles']}, 'livery of its own'), ({key: value for key, value in livery.items() if key != 'tiles'}, 'states its own group and label'),
+                                ({**livery, 'tiles': {**livery['tiles'], 'fade': 2.0}}, 'states its own group and label'), ({**livery, 'decal': [{**livery['decal'][0], 'image': 'none.png'}]}, 'no livery picture')):
+                write({'ek_x': made, 'ek_z': wrong})
+                with self.assertRaisesRegex(ValueError, told):
+                    convert.load_models(path)
+            write({'ek_x': made, 'ek_y': livery, 'ek_z': {**livery, 'reskin': 'ek_y', 'tiles': {'group': 'Third', 'label': 'Third 3x3'}}})
+            with self.assertRaisesRegex(ValueError, 'names another model'):  # a reskin of a reskin: name the made model
+                convert.load_models(path)
+            with self.assertRaisesRegex(ValueError, 'A recoloured paint'):  # a grey has no hue to be found by
+                write({'ek_x': made, 'ek_z': {**livery, 'recolour': [{'from': [90, 90, 90], 'to': [1, 2, 3]}]}}); convert.load_models(path)
 
     def test_a_model_laid_underfoot_is_a_part_and_never_a_group(self):
         """The rail freight depot (2026-11-13): its tracks are parts laid underfoot, walked across and run off its edges."""
