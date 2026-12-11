@@ -6,7 +6,7 @@ from pathlib import Path
 import numpy as np
 from PIL import Image, ImageDraw
 
-from tools.envkit import local, signs
+from tools.envkit import convert, glow, local, signs
 
 FRONT = [[0.1, 0.25], [0.9, 0.25], [0.9, 0.75], [0.1, 0.75]]
 WALL = {'shape': 'sign', 'mount': 'wall', 'size': [3.0, 0.12, 1.0], 'reference': 'sign.png', 'front': FRONT}
@@ -36,6 +36,7 @@ class SignsTest(unittest.TestCase):
     def test_the_panel_is_its_size_and_shows_the_picture_the_right_way_round(self):
         vertices, normals, uvs, faces = signs.mesh(WALL); rows = signs.bands()
         self.assertTrue(np.allclose(vertices.min(0), [-1.5, -0.06, 0.0]) and np.allclose(vertices.max(0), [1.5, 0.06, 1.0]))
+        armed = signs.mesh(SPECS['arm'])[0]; self.assertTrue(np.allclose(armed.min(0)[:2], -armed.max(0)[:2]))  # centred by its bounds, the wall plate's reach taken in
         self.assertEqual(len(faces), 12)  # a box, its underside too: a wall sign hangs overhead
         front = normals[:, 1] > 0.5; band = lambda picked, name: ((uvs[picked, 1] * signs.SIZE >= rows[name][0]) & (uvs[picked, 1] * signs.SIZE <= rows[name][1])).all()
         self.assertTrue(band(front, 'front')); self.assertTrue(band(~front, 'plain'))  # one face: its back is plain
@@ -63,23 +64,41 @@ class SignsTest(unittest.TestCase):
         self.assertEqual(len(face), 1); low, high = face[0]['box']
         self.assertAlmostEqual(low[1], 0.06 - signs.HAIR); self.assertGreater(high[1], 0.06)  # on the face alone: the plain edges and back are outside it
         self.assertNotIn('saturation', face[0]); self.assertEqual(face[0]['gain'], signs.FACE['gain'])
-        both = signs.lit({**SPECS['posts'], 'lit': 'neon', 'lamp': True})
-        self.assertEqual([part['part'] for part in both], ['face', 'back face', 'lamp bar, the light under it'])  # a second face has a box of its own
-        self.assertLess(both[1]['box'][0][1], -0.06); self.assertAlmostEqual(both[1]['box'][1][1], -0.06 + signs.HAIR)
+        lamped = {**SPECS['posts'], 'lit': 'neon', 'lamp': True}; both = signs.lit(lamped)
+        back = -0.06 - float(signs.origin(lamped)[1]); self.assertLess(back, -0.06)  # the lamp bar reaches forward, and the model's middle with it
+        self.assertEqual([part['part'] for part in both], ['both faces', 'lamp bar, the light under it'])  # one box through the panel for the two faces of one picture
+        self.assertAlmostEqual(both[0]['box'][0][1], back - signs.SKIN); self.assertAlmostEqual(both[0]['box'][1][1], back + 0.12 + signs.SKIN)
         self.assertEqual(both[0]['saturation'], signs.NEON['saturation'])
         self.assertEqual((both[0]['box'][0][2], both[0]['box'][1][2]), (1.0 + signs.EDGE, 2.0 - signs.EDGE))  # short of the face's foot and top, where a plinth, a cap or a lamp bar meets it
+        self.assertEqual((both[0]['box'][0][0], both[0]['box'][1][0]), (-1.5 + signs.EDGE, 1.5 - signs.EDGE))  # and of its ends: the plain edges lie on those bounds
         pylon = signs.lit({**SPECS['ground'], 'lit': 'face'}); self.assertGreater(pylon[0]['box'][0][2], 0.2)  # the plinth's top, at 0.2, is outside
-        lamp = both[2]['box']; self.assertAlmostEqual(lamp[0][2], 2.0 - signs.SKIN)
-        self.assertGreater(lamp[0][1], 0.06); self.assertLess(lamp[1][2], 2.0 + 0.01)  # in front of the face, and no higher than the bar's underside
+        lamp = both[1]['box']; self.assertAlmostEqual(lamp[0][2], 2.0 - signs.SKIN)
+        self.assertGreater(lamp[0][1], back + 0.12); self.assertLess(lamp[1][2], 2.0 + 0.01)  # in front of the face, and no higher than the bar's underside
         # What each box holds of the mesh: a face's box only corners on that face's plane, the lamp's no corner at all.
         vertices, normals, uvs, faces = signs.mesh({**SPECS['posts'], 'lamp': True}); rows = signs.bands()
         held = lambda box: (vertices >= np.asarray(box[0]) - 1e-9).all(1) & (vertices <= np.asarray(box[1]) + 1e-9).all(1)
-        for part in both[:2]:
-            self.assertEqual(int(held(part['box']).sum()), 0)  # no corner of anything: it lies within the face
+        self.assertEqual(int(held(both[0]['box']).sum()), 0)  # no corner of anything: it lies within the faces
         self.assertEqual(int(held(lamp).sum()), 0)  # its corners are outside the box, which lies within the underside
         vertices, normals, uvs, faces = signs.mesh({**WALL, 'lamp': True}); rows = signs.bands()
         lamp = uvs[:, 1] * signs.SIZE >= rows['lamp'][0]
         self.assertEqual(int(lamp.sum()), 4); self.assertTrue((normals[lamp, 2] < -0.5).all())  # the light is the bar's underside
+
+    def test_a_conversion_leaves_the_model_under_its_lit_boxes(self):
+        """`convert.stand` centres a model on its bounds. A sign built on its panel's middle moved under its boxes where
+        a lamp bar or an arm reached out to one side, and `envkit game` refused the lamp's: 'holds none of the model'."""
+        for mount, spec in SPECS.items():
+            for more in ({}, {'lamp': True}):
+                spec = {**spec, **more, 'lit': 'face'}; vertices, normals, uvs, faces = signs.mesh(spec); rows = signs.bands()
+                stood, scale = convert.stand(vertices, float(vertices[:, 2].max()))
+                self.assertTrue(np.allclose(stood, vertices) and abs(scale - 1) < 1e-9, mount)  # where the builder put it
+                # As a conversion reads the boxes: each holds texels (`glow.held` refuses one that holds none), and only
+                # the picture's or the lamp's. Two faces share the picture's texels, and each texel is one face's.
+                where, covered, _ = glow.position_map(vertices, uvs, faces, 256, facing=True); parts = signs.lit(spec)
+                self.assertEqual([part['part'] for part in parts], ['both faces' if signs.double(spec) else 'face', *(['lamp bar, the light under it'] if more else [])])
+                for part in parts:
+                    row = np.nonzero(glow.held(where, covered, part, 'lit'))[0] / 256 * signs.SIZE; band = rows['lamp' if part['part'].startswith('lamp') else 'front']
+                    self.assertTrue((row >= band[0] - 8).all() and (row <= band[1] + 8).all(), f'{mount}: {part["part"]} lights rows {row.min():.0f}-{row.max():.0f}')
+                    self.assertGreater(len(row), 0.5 * (band[1] - band[0]) / signs.SIZE * 256 * (64 if part['part'].startswith('lamp') else 240), f'{mount}: {part["part"]}')  # most of it
 
     def test_maps_paint_the_face_from_the_picture(self):
         found = signs.maps(WALL, picture()); rows = signs.bands()
@@ -142,7 +161,7 @@ class SignsTest(unittest.TestCase):
             folder = root / 'out' / 'sign'
             self.assertEqual({path.name for path in folder.iterdir()}, {'model.glb', 'built.json', *(f'texture_0_{kind}.png' for kind in local.MAPS)})
             self.assertEqual(json.loads((folder / 'built.json').read_text(encoding='utf-8')), record)
-            self.assertEqual(record['height'], round(signs.layout(SPECS['feet'])['height'], 4)); self.assertEqual(record['lit'][0]['part'], 'face')
+            self.assertEqual(record['height'], round(signs.layout(SPECS['feet'])['height'], 4)); self.assertEqual(record['lit'][0]['part'], 'both faces')
             self.assertEqual(record['litAs'], 'face')  # the set's own word, which the boxes would otherwise write over
             with self.assertRaises(ValueError):
                 signs.build('sign', SPECS['feet'], root, folder)  # a folder that is there is kept

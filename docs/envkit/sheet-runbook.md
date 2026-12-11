@@ -215,8 +215,10 @@ the face is cut from 2048 pixels or more. A sign of the built set states `"shape
 - `steel`: the colour of posts, arms and a plain plinth, read off the picture.
 
 `built.json` gives the model's `height` and its `lit` boxes (the set's own `lit` is kept there as `litAs`), which the game set copies (with `"square": false`, and
-both in `measuredAt`, as a bar piece does), each box raised by the sign's `lift`. A lit box lies on one face of the
-panel: a box through the panel lights its plain edges too. A sign's light is `"light": null`: it glows and does not light the
+both in `measuredAt`, as a bar piece does), each box raised by the sign's `lift`. A lit box stops short of the
+panel's edges, foot and top: a box to its very edges lights its plain edges too, and a plinth's top. Two faces of one
+picture take one box through the panel, since a conversion gives each texel of the picture to one face alone. The model is centred by its bounds, as a conversion stands
+it, so a lamp bar or an arm puts the panel off the origin: take the boxes from `built.json`, not from the panel's size. A sign's light is `"light": null`: it glows and does not light the
 street; one drawn with floodlights of its own takes a light at the lamp, as any lit prop does. A sign that is no
 box (a cut-out shape, bare neon tubes, a broken slab, a truss) is still generated.
 

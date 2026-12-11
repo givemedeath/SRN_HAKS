@@ -7,8 +7,10 @@ A sign is a prop of the signs' built set (`sets/signs-built.json`, one file for 
 sheet's prop it makes as `of`) with `"shape": "sign"`, and `envkit built` writes it as it writes a slab or a panel: a model folder (model.glb, its four maps and built.json) that a game set reads by
 `"source": "built/<name>"`. built.json states what the game set copies: the model's `height` and its `lit` boxes.
 
-Measures are in metres in the game's frame: x along the sign, y from its back (-) to its front (+), z up. The panel is
-centred on x = y = 0. What holds it (`mount`):
+Measures are in metres in the game's frame: x along the sign, y from its back (-) to its front (+), z up. The model
+stands on z = 0, centred over the origin by its bounds, as a conversion stands every model (`convert.stand`): a lamp
+bar or an arm moves the panel off the middle, and the lit boxes are stated from that same origin (`origin`). What
+holds the panel (`mount`):
 
 - `wall`: nothing; the game set lifts it to where it hangs. Its back is plain.
 - `ground`: it stands on the ground, or on a `base` (a plinth, [width, depth, height]), whose front and back show
@@ -144,10 +146,10 @@ def double(spec):
     return spec.get('double', spec['mount'] != 'wall')
 
 
-def mesh(spec):
-    """(vertices, normals, uvs, faces) of the sign, the panel centred on x = y = 0 and the whole standing on z = 0 (a
-    wall sign's foot, the lowest part of one on an arm). Each face is flat and its corners its own. The picture's left
-    is on the left of someone facing the front (+y), and on a second face it reads the right way round too."""
+def _shape(spec):
+    """(vertices, normals, uvs, faces) of the sign as `layout` places it: the panel centred on x = y = 0. Each face is
+    flat and its corners its own, but round a tube. The picture's left is on the left of someone facing the front (+y),
+    and on a second face it reads the right way round too."""
     rows = bands(); made = built._Mesh(); parts = layout(spec)
     v = lambda band, across: (rows[band][0] + GUTTER + across * (rows[band][1] - rows[band][0] - 2 * GUTTER)) / SIZE
     left, right = GUTTER / SIZE, 1 - GUTTER / SIZE  # a picture's sides in the maps
@@ -197,27 +199,45 @@ def mesh(spec):
         box(low, high, band, floor=floor or low == (parts['lamp'] or [None])[0], lit='lamp' if low == (parts['lamp'] or [None])[0] else None)
     for start, end, radius in parts['tubes']:
         tube(start, end, radius)
-    vertices, normals, uvs, faces = made.arrays()
-    return vertices - [0.0, 0.0, parts['low']], normals, uvs, faces
+    return made.arrays()
+
+
+def origin(spec):
+    """Where the finished model's origin lies in `layout`'s frame: under the middle of its bounds, at its lowest part.
+    A conversion stands a model so (`convert.stand`), whatever the builder centred it on; built on its panel, a sign
+    with a lamp bar came out 7 cm behind its lit boxes and was refused, and one on an arm 14 cm beside them."""
+    vertices = _shape(spec)[0]; low, high = vertices.min(0), vertices.max(0)
+    return np.array([(low[0] + high[0]) / 2, (low[1] + high[1]) / 2, low[2]])
+
+
+def mesh(spec):
+    """(vertices, normals, uvs, faces) of the sign, standing on z = 0 and centred over the origin by its bounds."""
+    vertices, normals, uvs, faces = _shape(spec)
+    return vertices - origin(spec), normals, uvs, faces
 
 
 def lit(spec):
-    """The lit boxes of the sign as it is built, as a game set states them: each face that shows the picture where the
-    set says it is lit (the whole face of a lit panel, the bright tubes of a neon sign), and the light under its lamp
-    bar. A box holds every texel within it, its bounds too, so each lies on its one face and takes in no more of what
-    meets that face than HAIR: a box through the panel lit its plain edges and the top of its plinth, and a lamp's box
-    that began on the face lit the strip of the picture under the bar."""
-    parts = layout(spec); found = []
-    (x0, y0, z0), (x1, y1, z1) = parts['panel']; lift = -parts['low']
+    """The lit boxes of the sign as it is built, as a game set states them: the picture where the set says it is lit
+    (the whole face of a lit panel, the bright tubes of a neon sign), and the light under its lamp bar. A box holds
+    every texel within it, its bounds too, so each stops short of what meets the picture: a box to the panel's very
+    edges lit its plain edges and the top of its plinth, and a lamp's box that began on the face lit the strip of the
+    picture under the bar. The boxes are on the model as `mesh` gives it,
+    from `origin`."""
+    parts = layout(spec); found = []; shift = origin(spec)
+    (x0, y0, z0), (x1, y1, z1) = parts['panel']
     if spec.get('lit'):
         how = NEON if spec['lit'] == 'neon' else FACE
-        found.append({'part': 'face', 'box': [[x0, y1 - HAIR, z0 + lift + EDGE], [x1, y1 + SKIN, z1 + lift - EDGE]], **how})
+        # Two faces show one picture, and a conversion gives each texel of it to one of them (`glow.position_map`): a box
+        # on the other face held nothing and was refused. So one box takes in both, through the panel, and stops short
+        # of its ends as of its foot and top: the plain edges between the faces lie on those bounds.
         if double(spec):
-            found.append({'part': 'back face', 'box': [[x0, y0 - SKIN, z0 + lift + EDGE], [x1, y0 + HAIR, z1 + lift - EDGE]], **how})
+            found.append({'part': 'both faces', 'box': [[x0 + EDGE, y0 - SKIN, z0 + EDGE], [x1 - EDGE, y1 + SKIN, z1 - EDGE]], **how})
+        else:
+            found.append({'part': 'face', 'box': [[x0 + EDGE, y1 - HAIR, z0 + EDGE], [x1 - EDGE, y1 + SKIN, z1 - EDGE]], **how})
     if parts['lamp']:
         low, high = parts['lamp']; edge = 2 * HAIR  # inside the bar's outline and in front of the face
-        found.append({'part': 'lamp bar, the light under it', 'box': [[low[0] + edge, low[1] + edge, low[2] + lift - SKIN], [high[0] - edge, high[1] - edge, low[2] + lift + HAIR]]})
-    return [{**part, 'box': [[round(float(value), 4) for value in corner] for corner in part['box']]} for part in found]
+        found.append({'part': 'lamp bar, the light under it', 'box': [[low[0] + edge, low[1] + edge, low[2] - SKIN], [high[0] - edge, high[1] - edge, low[2] + HAIR]]})
+    return [{**part, 'box': [[round(float(value), 4) for value in np.asarray(corner, float) - shift] for corner in part['box']]} for part in found]
 
 
 def maps(spec, image, name='sign'):
