@@ -6,7 +6,7 @@ from pathlib import Path
 import numpy as np
 from PIL import Image, ImageDraw
 
-from tools.envkit import built, local, track
+from tools.envkit import built, local, signs, track
 
 SLAB = {'shape': 'slab', 'size': [2.0, 1.0, 0.2], 'round': 0.05, 'reference': 'slab.png',
         'top': [[0.2, 0.2], [0.8, 0.2], [0.9, 0.5], [0.1, 0.5]], 'front': [[0.1, 0.5], [0.9, 0.5], [0.9, 0.8], [0.1, 0.8]]}
@@ -106,7 +106,8 @@ class BuiltTest(unittest.TestCase):
     def test_the_shipped_built_sets_are_buildable(self):
         for path in sorted(Path(local.__file__).with_name('sets').glob('*-built.json')):
             for name, spec in json.loads(path.read_text(encoding='utf-8'))['props'].items():
-                built.check(name, spec); built.mesh(spec)
+                maker = signs if spec.get('shape') == 'sign' else built  # a sign is built by its own module (`envkit built` tells them apart the same way)
+                maker.check(name, spec); maker.mesh(spec)
         self.assertTrue(hasattr(track, 'write_glb'))
 
 

@@ -77,7 +77,7 @@ def check(name, spec):
     base = spec.get('base')
     require(base is None or isinstance(base, list) and len(base) == 3 and all(number(one, 0.05, 20) for one in base) and base[0] >= size[0] and base[1] >= size[1],
             f'{name}: base is the plinth\'s [width, depth, height], no smaller than the panel that stands on it')
-    require('foot' not in spec or base is not None, f'{name}: foot is the corners of the plinth's front, and needs a base')
+    require('foot' not in spec or base is not None, f'{name}: foot is the corners of the front of the plinth, and needs a base')
     steel = spec.get('steel', list(STEEL))
     require(isinstance(steel, list) and len(steel) == 3 and all(type(one) is int and 0 <= one <= 255 for one in steel), f'{name}: steel is a colour, [red, green, blue] of 0-255')
     require(number(spec.get('roughness', 0.9), 0, 1) and number(spec.get('relief', 2.0), 0, 20), f'{name}: roughness is 0-1 and relief 0-20')
