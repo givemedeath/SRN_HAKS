@@ -20,51 +20,68 @@
     ], "halo": {"reach": 0.52, "strength": 0.5, "least": 0.5},
       "tiles": {"ground": "pavement", "group": "Ares_Depot", "label": "Ares Depot 3x3", "sets": {"dgt04": "Concrete", "udp1": "Asphalt"}, "fade": 5.2, "door": {"at": [6.37, 8.385, 0.325], "facing": 90.0, "type": 58, "leaf": 2.1}}},
     "ek_es_post": {"reskin": "ek_ad_depot", "recolour": [
-      {"part": "Ares red to Eagle Security yellow", "from": [200, 40, 30], "to": [226, 168, 28]},
-      {"part": "south-west barrier, the Ares triangle's red taken out", "from": [200, 40, 30], "to": [150, 148, 144], "least": 0.12, "reach": 40, "box": [[-11.3, -10.6, 0.6], [-9.7, -8.2, 1.8]]}
+      {"part": "Ares red to Eagle Security yellow", "from": [200, 40, 30], "to": [226, 168, 28]}
     ], "paint": [
-      {"part": "west wall panel, the Ares mark painted out", "box": [[-12.3, 2.05, 5.35], [-7.5, 5.15, 7.45]], "colour": [38, 40, 44], "facing": [-1, 0, 0]},
-      {"part": "rear panel of red triangles, painted as a sign board", "box": [[-8.35, -9.6, 5.4], [-5.7, -7.0, 7.7]], "colour": [38, 40, 44], "facing": [0, -1, 0]}
+      {"part": "west wall panel, the Ares mark painted out", "box": [[-12.3, 1.66, 5.16], [-7.5, 5.03, 7.67]], "colour": [38, 40, 44], "facing": [-1, 0, 0]},
+      {"part": "south-west barrier, the Ares triangle painted out in concrete grey", "box": [[-10.08, -10.6, 0.68], [-9.12, -8.2, 1.52]], "colour": [168, 168, 168], "facing": [0, -1, 0]}
+    ], "press": [
+      {"part": "front sign, what the Ares mark stands out of it pressed flat", "box": [[-4.43, 6.0, 5.25], [3.2, 10.6, 7.5]], "facing": [0, 1, 0], "depth": 0.12},
+      {"part": "front sign, second panel, what the Ares mark stands out of it pressed flat", "box": [[-8.1, 6.0, 5.28], [-4.45, 10.6, 7.6]], "facing": [0, 1, 0], "depth": 0.12},
+      {"part": "rear sign, what the Ares mark stands out of it pressed flat", "box": [[-4.62, -9.6, 5.3], [2.85, -7.0, 7.48]], "facing": [0, -1, 0], "depth": 0.12},
+      {"part": "rear plate, over the red triangles, what the Ares mark stands out of it pressed flat", "box": [[-8.2, -9.6, 5.27], [-4.7, -7.0, 7.43]], "facing": [0, -1, 0], "depth": 0.12},
+      {"part": "east gate pillar plate, over the Ares triangle, what the Ares mark stands out of it pressed flat", "box": [[3.9299999999999997, 7.5, 2.6], [5.05, 10.6, 3.64]], "facing": [0, 1, 0], "depth": 0.12},
+      {"part": "west gate pillar plate, over the Ares triangle, what the Ares mark stands out of it pressed flat", "box": [[-4.9, 7.5, 2.63], [-3.81, 10.6, 3.67]], "facing": [0, 1, 0], "depth": 0.12}
     ], "decal": [
-      {"part": "front sign", "box": [[-4.3, 6.0, 5.45], [3.3, 10.6, 7.6]], "facing": [0, 1, 0], "image": "eagle-security-main.png", "fit": "fill"},
-      {"part": "front sign, second panel", "box": [[-8.3, 6.0, 5.35], [-4.33, 10.6, 7.75]], "facing": [0, 1, 0], "image": "eagle-security-second.png", "fit": "fill"},
-      {"part": "rear sign", "box": [[-4.75, -9.6, 5.45], [3.35, -7.0, 7.75]], "facing": [0, -1, 0], "image": "eagle-security-main.png", "fit": "fill"},
-      {"part": "rear sign, second panel", "box": [[-8.25, -9.6, 5.5], [-5.8, -7.0, 7.6]], "facing": [0, -1, 0], "image": "eagle-security-second.png", "fit": "contain"},
-      {"part": "tower plate, over the Ares triangle", "box": [[7.7, 5.0, 4.8], [9.1, 9.5, 6.05]], "facing": [0, 1, 0], "image": "eagle-security-emblem.png", "fit": "fill"},
-      {"part": "east gate pillar plate, over the Ares triangle", "box": [[4.35, 7.5, 2.7], [5.3, 10.6, 3.65]], "facing": [0, 1, 0], "image": "eagle-security-emblem.png", "fit": "fill"},
-      {"part": "west gate pillar plate, over the Ares triangle", "box": [[-4.85, 7.5, 2.7], [-3.9, 10.6, 3.65]], "facing": [0, 1, 0], "image": "eagle-security-emblem.png", "fit": "fill"},
-      {"part": "west wall panel emblem", "box": [[-12.3, 2.5, 5.6], [-7.5, 4.7, 7.2]], "facing": [-1, 0, 0], "image": "eagle-security-emblem.png", "fit": "contain"}
+      {"part": "front sign", "box": [[-4.43, 6.0, 5.25], [3.2, 10.6, 7.5]], "facing": [0, 1, 0], "image": "eagle-security-main.png", "fit": "fill"},
+      {"part": "front sign, second panel", "box": [[-8.1, 6.0, 5.28], [-4.45, 10.6, 7.6]], "facing": [0, 1, 0], "image": "eagle-security-second.png", "fit": "fill"},
+      {"part": "rear sign", "box": [[-4.62, -9.6, 5.3], [2.85, -7.0, 7.48]], "facing": [0, -1, 0], "image": "eagle-security-main.png", "fit": "fill"},
+      {"part": "rear plate, over the red triangles", "box": [[-8.2, -9.6, 5.27], [-4.7, -7.0, 7.43]], "facing": [0, -1, 0], "image": "eagle-security-second.png", "fit": "fill"},
+      {"part": "tower plate, over the Ares triangle", "box": [[7.78, 5.0, 4.72], [9.12, 9.5, 5.95]], "facing": [0, 1, 0], "image": "eagle-security-emblem.png", "fit": "fill"},
+      {"part": "east gate pillar plate, over the Ares triangle", "box": [[4.05, 7.5, 2.72], [4.93, 10.6, 3.52]], "facing": [0, 1, 0], "image": "eagle-security-emblem.png", "fit": "fill"},
+      {"part": "west gate pillar plate, over the Ares triangle", "box": [[-4.78, 7.5, 2.75], [-3.93, 10.6, 3.55]], "facing": [0, 1, 0], "image": "eagle-security-emblem.png", "fit": "fill"},
+      {"part": "west wall panel emblem", "box": [[-12.3, 2.2, 5.45], [-7.5, 4.5, 7.4]], "facing": [-1, 0, 0], "image": "eagle-security-emblem.png", "fit": "contain"}
     ], "tiles": {"group": "Eagle_Security", "label": "Eagle Security Precinct 3x3"}},
     "ek_ke_post": {"reskin": "ek_ad_depot", "tone": [0.62, 0.62, 0.65], "recolour": [
-      {"part": "Ares red to Knight Errant yellow", "from": [200, 40, 30], "to": [244, 196, 6]},
-      {"part": "south-west barrier, the Ares triangle's red taken out", "from": [200, 40, 30], "to": [150, 148, 144], "least": 0.12, "reach": 40, "box": [[-11.3, -10.6, 0.6], [-9.7, -8.2, 1.8]]}
+      {"part": "Ares red to Knight Errant yellow", "from": [200, 40, 30], "to": [244, 196, 6]}
     ], "paint": [
-      {"part": "west wall panel, the Ares mark painted out", "box": [[-12.3, 2.05, 5.35], [-7.5, 5.15, 7.45]], "colour": [16, 16, 18], "facing": [-1, 0, 0]},
-      {"part": "rear panel of red triangles, painted as a sign board", "box": [[-8.35, -9.6, 5.4], [-5.7, -7.0, 7.7]], "colour": [16, 16, 18], "facing": [0, -1, 0]}
+      {"part": "west wall panel, the Ares mark painted out", "box": [[-12.3, 1.66, 5.16], [-7.5, 5.03, 7.67]], "colour": [16, 16, 18], "facing": [-1, 0, 0]},
+      {"part": "south-west barrier, the Ares triangle painted out in concrete grey", "box": [[-10.08, -10.6, 0.68], [-9.12, -8.2, 1.52]], "colour": [104, 104, 109], "facing": [0, -1, 0]}
+    ], "press": [
+      {"part": "front sign, what the Ares mark stands out of it pressed flat", "box": [[-4.43, 6.0, 5.25], [3.2, 10.6, 7.5]], "facing": [0, 1, 0], "depth": 0.12},
+      {"part": "front sign, second panel, what the Ares mark stands out of it pressed flat", "box": [[-8.1, 6.0, 5.28], [-4.45, 10.6, 7.6]], "facing": [0, 1, 0], "depth": 0.12},
+      {"part": "rear sign, what the Ares mark stands out of it pressed flat", "box": [[-4.62, -9.6, 5.3], [2.85, -7.0, 7.48]], "facing": [0, -1, 0], "depth": 0.12},
+      {"part": "rear plate, over the red triangles, what the Ares mark stands out of it pressed flat", "box": [[-8.2, -9.6, 5.27], [-4.7, -7.0, 7.43]], "facing": [0, -1, 0], "depth": 0.12},
+      {"part": "east gate pillar plate, over the Ares triangle, what the Ares mark stands out of it pressed flat", "box": [[3.9299999999999997, 7.5, 2.6], [5.05, 10.6, 3.64]], "facing": [0, 1, 0], "depth": 0.12},
+      {"part": "west gate pillar plate, over the Ares triangle, what the Ares mark stands out of it pressed flat", "box": [[-4.9, 7.5, 2.63], [-3.81, 10.6, 3.67]], "facing": [0, 1, 0], "depth": 0.12}
     ], "decal": [
-      {"part": "front sign", "box": [[-4.3, 6.0, 5.45], [3.3, 10.6, 7.6]], "facing": [0, 1, 0], "image": "knight-errant-main.png", "fit": "fill"},
-      {"part": "front sign, second panel", "box": [[-8.3, 6.0, 5.35], [-4.33, 10.6, 7.75]], "facing": [0, 1, 0], "image": "knight-errant-second.png", "fit": "fill"},
-      {"part": "rear sign", "box": [[-4.75, -9.6, 5.45], [3.35, -7.0, 7.75]], "facing": [0, -1, 0], "image": "knight-errant-main.png", "fit": "fill"},
-      {"part": "rear sign, second panel", "box": [[-8.25, -9.6, 5.5], [-5.8, -7.0, 7.6]], "facing": [0, -1, 0], "image": "knight-errant-second.png", "fit": "contain"},
-      {"part": "tower plate, over the Ares triangle", "box": [[7.7, 5.0, 4.8], [9.1, 9.5, 6.05]], "facing": [0, 1, 0], "image": "knight-errant-emblem.png", "fit": "fill"},
-      {"part": "east gate pillar plate, over the Ares triangle", "box": [[4.35, 7.5, 2.7], [5.3, 10.6, 3.65]], "facing": [0, 1, 0], "image": "knight-errant-emblem.png", "fit": "fill"},
-      {"part": "west gate pillar plate, over the Ares triangle", "box": [[-4.85, 7.5, 2.7], [-3.9, 10.6, 3.65]], "facing": [0, 1, 0], "image": "knight-errant-emblem.png", "fit": "fill"},
-      {"part": "west wall panel emblem", "box": [[-12.3, 2.5, 5.6], [-7.5, 4.7, 7.2]], "facing": [-1, 0, 0], "image": "knight-errant-emblem.png", "fit": "contain"}
+      {"part": "front sign", "box": [[-4.43, 6.0, 5.25], [3.2, 10.6, 7.5]], "facing": [0, 1, 0], "image": "knight-errant-main.png", "fit": "fill"},
+      {"part": "front sign, second panel", "box": [[-8.1, 6.0, 5.28], [-4.45, 10.6, 7.6]], "facing": [0, 1, 0], "image": "knight-errant-second.png", "fit": "fill"},
+      {"part": "rear sign", "box": [[-4.62, -9.6, 5.3], [2.85, -7.0, 7.48]], "facing": [0, -1, 0], "image": "knight-errant-main.png", "fit": "fill"},
+      {"part": "rear plate, over the red triangles", "box": [[-8.2, -9.6, 5.27], [-4.7, -7.0, 7.43]], "facing": [0, -1, 0], "image": "knight-errant-second.png", "fit": "fill"},
+      {"part": "tower plate, over the Ares triangle", "box": [[7.78, 5.0, 4.72], [9.12, 9.5, 5.95]], "facing": [0, 1, 0], "image": "knight-errant-emblem.png", "fit": "fill"},
+      {"part": "east gate pillar plate, over the Ares triangle", "box": [[4.05, 7.5, 2.72], [4.93, 10.6, 3.52]], "facing": [0, 1, 0], "image": "knight-errant-emblem.png", "fit": "fill"},
+      {"part": "west gate pillar plate, over the Ares triangle", "box": [[-4.78, 7.5, 2.75], [-3.93, 10.6, 3.55]], "facing": [0, 1, 0], "image": "knight-errant-emblem.png", "fit": "fill"},
+      {"part": "west wall panel emblem", "box": [[-12.3, 2.2, 5.45], [-7.5, 4.5, 7.4]], "facing": [-1, 0, 0], "image": "knight-errant-emblem.png", "fit": "contain"}
     ], "tiles": {"group": "Knight_Errant", "label": "Knight Errant Post 3x3"}},
-    "ek_zd_post": {"reskin": "ek_ad_depot", "recolour": [
-      {"part": "south-west barrier, the Ares triangle's red taken out", "from": [200, 40, 30], "to": [150, 148, 144], "least": 0.12, "reach": 40, "box": [[-11.3, -10.6, 0.6], [-9.7, -8.2, 1.8]]}
-    ], "paint": [
-      {"part": "west wall panel, the Ares mark painted out", "box": [[-12.3, 2.05, 5.35], [-7.5, 5.15, 7.45]], "colour": [52, 56, 62], "facing": [-1, 0, 0]},
-      {"part": "rear panel of red triangles, painted as a sign board", "box": [[-8.35, -9.6, 5.4], [-5.7, -7.0, 7.7]], "colour": [52, 56, 62], "facing": [0, -1, 0]}
+    "ek_zd_post": {"reskin": "ek_ad_depot", "paint": [
+      {"part": "west wall panel, the Ares mark painted out", "box": [[-12.3, 1.66, 5.16], [-7.5, 5.03, 7.67]], "colour": [52, 56, 62], "facing": [-1, 0, 0]},
+      {"part": "south-west barrier, the Ares triangle painted out in concrete grey", "box": [[-10.08, -10.6, 0.68], [-9.12, -8.2, 1.52]], "colour": [168, 168, 168], "facing": [0, -1, 0]}
+    ], "press": [
+      {"part": "front sign, what the Ares mark stands out of it pressed flat", "box": [[-4.43, 6.0, 5.25], [3.2, 10.6, 7.5]], "facing": [0, 1, 0], "depth": 0.12},
+      {"part": "front sign, second panel, what the Ares mark stands out of it pressed flat", "box": [[-8.1, 6.0, 5.28], [-4.45, 10.6, 7.6]], "facing": [0, 1, 0], "depth": 0.12},
+      {"part": "rear sign, what the Ares mark stands out of it pressed flat", "box": [[-4.62, -9.6, 5.3], [2.85, -7.0, 7.48]], "facing": [0, -1, 0], "depth": 0.12},
+      {"part": "rear plate, over the red triangles, what the Ares mark stands out of it pressed flat", "box": [[-8.2, -9.6, 5.27], [-4.7, -7.0, 7.43]], "facing": [0, -1, 0], "depth": 0.12},
+      {"part": "east gate pillar plate, over the Ares triangle, what the Ares mark stands out of it pressed flat", "box": [[3.9299999999999997, 7.5, 2.6], [5.05, 10.6, 3.64]], "facing": [0, 1, 0], "depth": 0.12},
+      {"part": "west gate pillar plate, over the Ares triangle, what the Ares mark stands out of it pressed flat", "box": [[-4.9, 7.5, 2.63], [-3.81, 10.6, 3.67]], "facing": [0, 1, 0], "depth": 0.12}
     ], "decal": [
-      {"part": "front sign", "box": [[-4.3, 6.0, 5.45], [3.3, 10.6, 7.6]], "facing": [0, 1, 0], "image": "zdf-main.png", "fit": "fill"},
-      {"part": "front sign, second panel", "box": [[-8.3, 6.0, 5.35], [-4.33, 10.6, 7.75]], "facing": [0, 1, 0], "image": "zdf-second.png", "fit": "fill"},
-      {"part": "rear sign", "box": [[-4.75, -9.6, 5.45], [3.35, -7.0, 7.75]], "facing": [0, -1, 0], "image": "zdf-main.png", "fit": "fill"},
-      {"part": "rear sign, second panel", "box": [[-8.25, -9.6, 5.5], [-5.8, -7.0, 7.6]], "facing": [0, -1, 0], "image": "zdf-second.png", "fit": "contain"},
-      {"part": "tower plate, over the Ares triangle", "box": [[7.7, 5.0, 4.8], [9.1, 9.5, 6.05]], "facing": [0, 1, 0], "image": "zdf-emblem.png", "fit": "fill"},
-      {"part": "east gate pillar plate, over the Ares triangle", "box": [[4.35, 7.5, 2.7], [5.3, 10.6, 3.65]], "facing": [0, 1, 0], "image": "zdf-emblem.png", "fit": "fill"},
-      {"part": "west gate pillar plate, over the Ares triangle", "box": [[-4.85, 7.5, 2.7], [-3.9, 10.6, 3.65]], "facing": [0, 1, 0], "image": "zdf-emblem.png", "fit": "fill"},
-      {"part": "west wall panel emblem", "box": [[-12.3, 2.5, 5.6], [-7.5, 4.7, 7.2]], "facing": [-1, 0, 0], "image": "zdf-emblem.png", "fit": "contain"}
+      {"part": "front sign", "box": [[-4.43, 6.0, 5.25], [3.2, 10.6, 7.5]], "facing": [0, 1, 0], "image": "zdf-main.png", "fit": "fill"},
+      {"part": "front sign, second panel", "box": [[-8.1, 6.0, 5.28], [-4.45, 10.6, 7.6]], "facing": [0, 1, 0], "image": "zdf-second.png", "fit": "fill"},
+      {"part": "rear sign", "box": [[-4.62, -9.6, 5.3], [2.85, -7.0, 7.48]], "facing": [0, -1, 0], "image": "zdf-main.png", "fit": "fill"},
+      {"part": "rear plate, over the red triangles", "box": [[-8.2, -9.6, 5.27], [-4.7, -7.0, 7.43]], "facing": [0, -1, 0], "image": "zdf-second.png", "fit": "fill"},
+      {"part": "tower plate, over the Ares triangle", "box": [[7.78, 5.0, 4.72], [9.12, 9.5, 5.95]], "facing": [0, 1, 0], "image": "zdf-emblem.png", "fit": "fill"},
+      {"part": "east gate pillar plate, over the Ares triangle", "box": [[4.05, 7.5, 2.72], [4.93, 10.6, 3.52]], "facing": [0, 1, 0], "image": "zdf-emblem.png", "fit": "fill"},
+      {"part": "west gate pillar plate, over the Ares triangle", "box": [[-4.78, 7.5, 2.75], [-3.93, 10.6, 3.55]], "facing": [0, 1, 0], "image": "zdf-emblem.png", "fit": "fill"},
+      {"part": "west wall panel emblem", "box": [[-12.3, 2.2, 5.45], [-7.5, 4.5, 7.4]], "facing": [-1, 0, 0], "image": "zdf-emblem.png", "fit": "contain"}
     ], "tiles": {"group": "ZDF_Command", "label": "ZDF Command Post 3x3"}},
     "ek_ad_desk": {"source": "meshy/models/ares-reception-desk-a1", "height": 2.6, "measuredAt": 2.6, "colour": 2048, "lit": [
       {"part": "canopy lights", "box": [[-2.1, -1.1, 2.2], [2.1, 1.1, 2.45]], "value": 0.8},

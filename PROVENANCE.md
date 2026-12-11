@@ -597,6 +597,41 @@ pillar lamps only glow. Checked in the game client the same day, by night: from 
 (`phenomorpher-worktree-output-2026-11-14-v1`) and the same byte for byte as the pack's, the ground and the
 figures round each lit; and from the pack's files, where the lights of the ten lit props, these four's cast
 light among them, were put out by script and brought back.
+## Ares Depot reskins: Eagle Security, Knight Errant and ZDF tile groups (`srn_t_common`, `srn_t_dgt04`, `srn_t_udp1`, `srn_t_srx01`; 2026-12-11)
+
+Contributor: SRN project operator with Claude Code (`tools/envkit`). Three security companies' buildings that their
+concept sheets drew as near copies of the Ares Depot are that building in each company's livery instead of three
+more generated models (user decision, 2026-12-10; the three approved beside their references, 2026-12-11): the
+Ares Depot's mesh and maps (the Ares Depot tile group above, Meshy from the project's own reference), with a new
+colour, glow and relief picture each. `ek_es_post` is Eagle Security (group `Eagle_Security`, `Eagle Security
+Precinct 3x3`), `ek_ke_post` Knight Errant (`Knight_Errant`, `Knight Errant Post 3x3`) and `ek_zd_post` the Zone
+Defense Force (`ZDF_Command`, `ZDF Command Post 3x3`); each is a 3 by 3 group with the depot's footprint, walkmesh
+and door hook (type 58), offered in D20 Modern Exterior (`dgt04` tiles 575-601, groups 69-71), D20 Suburbs (`udp1`
+tiles 798-824, groups 117-119) and the merged `srx01` (under Corporate). No existing tile or group number changes.
+Each model's nine compiled tiles, walkmeshes, area-map pictures, material, maps (colour and relief at 4096, shine,
+roughness, glow, halo, fence wire) and lights-out material live in `srn_t_common` (39 files each).
+
+The livery is stated in `tools/envkit/sets/ares-depot-game.json` as a `reskin` of `ek_ad_depot`
+(`docs/envkit/sheet-runbook.md`, "A building in another company's livery"): the Ares red paint turned to the
+company's colour where it has one, the Ares signs, tower mark, gate pillar marks and west wall panel covered by the
+company's sign faces and emblem, and the faint Ares triangle on one barrier painted out. The nine pictures laid on
+(`tools/envkit/sets/liveries/`: a main sign face, a second panel and an emblem per company) are the project's own:
+the sign faces were drawn with Codex CLI's image generation from crops of the project's Eagle Security, Knight
+Errant and ZDF concept sheets, and each emblem is cut from its company's main sign face. No Ares mark is left on
+any of the three: the generator had modelled the Ares lettering 3 to 5 cm proud of the sign boards, which showed
+through the first build's new signs in the client (user, 2026-12-11), so the four sign boards and the two pillar
+plates are pressed flat in the mesh and the roughness and metal are evened out under each picture. That is the
+only difference between these meshes and the depot's. The depot's master model was restored, hash-checked, from
+the project's archive (`envkit-asset-sheets-worktree-ignored-2026-11-17-v1`).
+
+<!-- srn-size-exception {"path":"srn_t_common/ek_es_post_n.dds","reason":"The Eagle Security reskin's relief map at 4096, as its colour is (user, 2026-11-17: \"Yes, full 4K normals\"); 22,369,776 bytes, below GitHub's hard limit."} -->
+<!-- srn-size-exception {"path":"srn_t_common/ek_ke_post_n.dds","reason":"The Knight Errant reskin's relief map at 4096, as its colour is (user, 2026-11-17: \"Yes, full 4K normals\"); 22,369,776 bytes, below GitHub's hard limit."} -->
+<!-- srn-size-exception {"path":"srn_t_common/ek_zd_post_n.dds","reason":"The ZDF reskin's relief map at 4096, as its colour is (user, 2026-11-17: \"Yes, full 4K normals\"); 22,369,776 bytes, below GitHub's hard limit."} -->
+
+Checked: every marked surface measures flat after pressing (`convert.relief_under`: 0.2% or less of each stands
+out of its plane; a decal is refused over 3%), and the signs were looked at square on and from raking angles in
+`envkit view`. In the client the first build (decals only) was walked and captured by day and night; the pressed build is checked there separately.
+
 ## Saeder-Krupp Yard tile group (`srn_t_common`, `srn_t_dgt04`, `srn_t_udp1`; 2026-11-12)
 
 The third envkit building: a grey and yellow logistics and fabrication yard with three roller-shutter loading

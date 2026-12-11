@@ -424,26 +424,35 @@ the made model's game set that names it:
 ```
 
 It states no source, height or measurement: `convert.reskinned` gives it the made model's whole entry, its own
-`recolour`, `paint`, `decal`, `copy` and `smooth` after the made model's, its own `tone`, `lit` and `halo` in place of
+`recolour`, `paint`, `decal`, `press`, `copy` and `smooth` after the made model's, its own `tone`, `lit` and `halo` in place of
 them where it states any, and its own group and label (a placeable: its own label). Every box is read on the made
 model. `envkit view`, `tiles`, `install` and `check group` take it by its own name like any model; `envkit restore`
 copies the made model's source for it.
 
 - `recolour` turns one paint into another and keeps its wear: `{"from": [200, 40, 30], "to": [226, 168, 28]}` made
   the depot's Ares red Eagle Security's yellow over the whole picture (hazard stripes, lamp lenses and bands with
-  it); with a `box` only there, and a grey `to` takes the colour out (the faint red triangle on a barrier). `reach`
+  it); with a `box` only there, and a grey `to` takes the colour out and leaves the shape. `reach`
   is the degrees of hue either side that count as the paint (25), `least` the least saturation (0.3).
 - `decal` lays a picture of `tools/envkit/sets/liveries` on the faces in a box that look a stated way, upright as
   someone facing the wall sees it: `"fit": "fill"` draws it out to the box's face (a sign board laid over a sign
-  board of nearly its shape), `"contain"` (the default) holds it whole and centred. It levels the relief under it,
-  and a lit box that holds it lights it by night as it lit what was there.
+  board of nearly its shape), `"contain"` (the default) holds it whole and centred. It levels the relief under it and
+  evens out the roughness and the metal there, and a lit box that holds it lights it by night as it lit what was there.
+- `press` flattens what stands out of a wall face in a box: `{"box": ..., "facing": [0, 1, 0], "depth": 0.12}`. A
+  generator models a sign's lettering 3 to 5 cm proud of its board, and the old name then shows through any picture
+  laid over it, by its edges in daylight and by its shadows at night (user, 2026-12-11: "I can still see some Ares
+  sign text via the geometry of the sign", on the first build, which had only the decals). Every sign board that
+  takes a decal is pressed. This is the one way a reskin's mesh differs from the made model's.
 - Another company's mark is covered or taken out, never left: a decal over it (the sign boards; a plate with the
   emblem over each Ares triangle), `paint` under a decal that does not cover it all (the board is painted first,
-  then the picture is held in it), or a boxed `recolour` to grey. `smooth` with `tint` does not serve here: a
-  generator gives a marking a texture island of its own, which nothing round it can fill (refused: "lies further
-  from any").
+  then the picture is held in it), or `paint` in the wall's own grey over a small mark (the faint triangle on a
+  barrier). `smooth` with `tint` does not serve here: a generator gives a marking a texture island of its own, which
+  nothing round it can fill (refused: "lies further from any"), and `copy` smeared the barrier beside it.
+- Read every box close up before it is stated: `envkit view --eye` from 60 metres off with a field of view of about
+  11 degrees and `--grid 0.5` is near enough square on to read a panel's edges to 5 cm. Boxes read from one view of
+  the whole front were 20 to 40 cm off, which left strips of the old sign and ragged edges on the first build.
 - Look at every face before asking for approval: front, rear, both sides, two corners and the roof
-  (`envkit view --eye`), and by night what the lit boxes light (`--lit`).
+  (`envkit view --eye`), each sign from a raking angle (an eye a few metres off, level with it and well to one side),
+  where lettering left in the mesh shows, and by night in the client, where its shadows do.
 
 The pictures are drawn flat and front-on, on a plain magenta ground, with the Codex image tool from crops of the
 company's own sheet (its logo, the hero's sign, its wall sign), and cut out of the ground. A sign face is asked for at
@@ -454,6 +463,12 @@ The sheet's building views stay skipped (`Reskin of ...`), and the skip names th
 place. A sheet whose building has another shape (a glass shopfront where the made block has a wall) is generated,
 not reskinned, and a reskin has the made block's shape, not the shape its own sheet draws: say so when it is shown.
 The Sioux checkpoint is a reskin of the PCC customs station, which is not made yet (2026-12-10); it waits for it.
+
+After `envkit install`, a reskin's new materials in the tile pack ask for what any new tile group asks: `tilekit
+compile` again (`test_compiled`: "the materials ... changed since the models were compiled"), `tilekit ramp-catalog
+--spec docs/tilesets/srx01/ramps.json` again (`test_ramps`), the count of the unified set's groups in
+`test_toolset_paint`, and each new group's district in `docs/tilesets/srx01/names.json` (it arrives as Unsorted)
+with `tilekit merge` after it. `tools/test_impact.py --changed tools/envkit/convert.py --run` says all four.
 
 ## 4. Props in the client
 
@@ -721,6 +736,12 @@ spacing alone: `envkit onboard layout --set <set file>` writes it again as the k
 
 ## When something looks wrong
 
+- **The old company's name shows through a reskin's new sign** (Eagle Security, Knight Errant and ZDF, 2026-12-11:
+  installed with decals only, and the user saw ARES in the client). The generator modelled the lettering 3 to 5 cm
+  proud of the sign board, and drew it into the roughness and the metal as well. `press` the board flat under every
+  decal; a decal now refuses a wall of which more than 3% still stands out of its plane (`convert.relief_under`), and
+  evens out the other maps under itself. A straight-on render does not show it: look from a raking angle and by
+  night. See "A building in another company's livery".
 - **The pull request's `packs` tests fail though the repository check passed** (Happenstance, 2026-12-04: 33 new
   blueprints not listed in `docs/tilesets/srx01/names.json`, and then the srx01 merge record stale once they were;
   both failed only in continuous integration). `tools/Test-Repository.ps1` runs no helper tests. List new

@@ -210,7 +210,8 @@ class ConvertTests(unittest.TestCase):
         Image.fromarray(mark, 'RGBA').save(liveries / 'mark.png')
         plain = Image.new('RGB', (64, 64), (90, 90, 90)); part = {'box': [[-0.6, -0.1, 0.0], [0.6, 0.1, 2.0]], 'facing': [0, 1, 0], 'image': 'mark.png'}
         with mock.patch.object(convert, 'LIVERIES', liveries):
-            shown, flat, _ = convert.retouch(plain, points, texture, faces, decal=[{**part, 'fit': 'fill'}]); shown = np.asarray(shown).astype(int)
+            shown, flat, evened = convert.retouch(plain, points, texture, faces, decal=[{**part, 'fit': 'fill'}]); shown = np.asarray(shown).astype(int)
+            self.assertEqual(len(evened), 1); self.assertTrue(evened[0][0][20:60].all()); self.assertFalse(evened[0][0][:12].any())  # the other maps are evened out under it
             self.assertTrue((shown[20:60, 4:28] == (255, 0, 0)).all()); self.assertTrue((shown[20:60, 36:60] == (0, 255, 0)).all())
             self.assertTrue((shown[:12] == 90).all())  # the picture's see-through top quarter
             self.assertTrue(np.asarray(flat)[20:60].all()); self.assertFalse(np.asarray(flat)[:12].any())  # the relief is levelled under what was laid
@@ -221,6 +222,34 @@ class ConvertTests(unittest.TestCase):
                 convert.retouch(plain, points, texture, faces, decal=[{**part, 'facing': [0, -1, 0]}])
             with self.assertRaisesRegex(ValueError, 'No livery picture'):
                 convert.retouch(plain, points, texture, faces, decal=[{**part, 'image': 'none.png'}])
+
+    def test_lettering_modelled_on_a_board_is_pressed_flat_into_it(self):
+        """The Ares Depot's reskins (user, 2026-12-11): the old name stood out of the sign board in the mesh and showed through the new picture."""
+        # A board 4 by 2 looking along +Y at y = 0, a letter standing 5 cm out of it (its face and its four sides), and a frame 30 cm out.
+        board = [[-2, 0, 0], [2, 0, 0], [2, 0, 2], [-2, 0, 2]]; letter = [[-0.5, 0.05, 0.5], [0.5, 0.05, 0.5], [0.5, 0.05, 1.5], [-0.5, 0.05, 1.5]]
+        foot = [[-0.5, 0, 0.5], [0.5, 0, 0.5], [0.5, 0, 1.5], [-0.5, 0, 1.5]]; frame = [[-2, 0.3, 1.9], [2, 0.3, 1.9], [2, 0.3, 2.0], [-2, 0.3, 2.0]]
+        vertices = np.array(board + letter + foot + frame, float); quad = lambda a, b, c, d: [[a, c, b], [a, d, c]]
+        faces = np.array(quad(0, 1, 2, 3) + quad(4, 5, 6, 7) + [face for side in range(4) for face in quad(8 + side, 8 + (side + 1) % 4, 4 + (side + 1) % 4, 4 + side)] + quad(12, 13, 14, 15))
+        normals = np.tile([0.0, 1.0, 0.0], (len(vertices), 1)); uvs = np.zeros((len(vertices), 2))
+        part = {'box': [[-2.1, -0.5, -0.1], [2.1, 0.5, 2.1]], 'facing': [0, 1, 0]}
+        points, turned, _, kept = convert.pressed(vertices, normals, uvs, faces, [part])
+        self.assertEqual(len(kept), 6)  # the board, the letter's face and the frame; the letter's sides are pressed to nothing and gone
+        self.assertEqual(sorted(set(np.round(points[:, 1], 6))), [0.0, 0.3])  # the letter lies in the board; the frame, deeper than the depth, stands
+        np.testing.assert_allclose(turned, np.tile([0.0, 1.0, 0.0], (len(points), 1)), atol=1e-9)
+        self.assertEqual(sorted(set(np.round(convert.pressed(vertices, normals, uvs, faces, [{**part, 'depth': 0.4}])[0][:, 1], 6))), [0.0])
+        with self.assertRaisesRegex(ValueError, 'faces the way'):
+            convert.pressed(vertices, normals, uvs, faces, [{**part, 'facing': [0, -1, 0]}])
+        # A decal is refused on a board whose lettering still stands in the mesh, and taken once it is pressed (or stated as meant).
+        from unittest import mock
+        from PIL import Image
+        liveries = self.root / 'liveries'; liveries.mkdir(); Image.new('RGB', (8, 4), (9, 9, 9)).save(liveries / 'mark.png')
+        self.assertAlmostEqual(convert.relief_under(vertices, faces, part), 1 / 9.4, places=3); self.assertEqual(convert.relief_under(points, kept, part), 0.0)
+        spread = np.array([[0.5 + point[0] / 4.2, 0.5 - (point[2] - 1) / 2.2] for point in vertices]); picture = Image.new('RGB', (64, 64), (90, 90, 90))
+        with mock.patch.object(convert, 'LIVERIES', liveries):
+            with self.assertRaisesRegex(ValueError, 'stands out of its plane'):
+                convert.retouch(picture, vertices, spread, faces, decal=[{**part, 'image': 'mark.png'}])
+            convert.retouch(picture, vertices, spread, faces, decal=[{**part, 'image': 'mark.png', 'relief': True}])
+            flat = convert.pressed(vertices, normals, spread, faces, [part]); convert.retouch(picture, flat[0], flat[2], flat[3], decal=[{**part, 'image': 'mark.png'}])
 
     def test_a_pattern_is_smoothed_off_a_surface_and_its_tones_are_left(self):
         """The Ares Depot's wall came back with its fence's chain-link painted on it (seen in the client, 2026-11-11)."""
