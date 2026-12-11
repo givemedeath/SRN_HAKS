@@ -93,6 +93,27 @@ with ChatGPT from one shared design, a warehouse front and rear, a loading platf
 the yard sheet's warehouse. Prompt such a set piece by piece in one conversation, after an overview, with the shared
 dimensions and materials in every prompt and each view's handedness named (which wall is on which side).
 
+A sheet whose building view is one wide scene of several buildings is drawn again as separate buildings the same way
+(user, 2026-12-10: Olympics, Centennial Airport, Union Station, Denver Nexus and Hub Access, each split into two to
+four). Propose the split first, and compare each building with the building views of every other set and with the
+props of its kind (`envkit props`: a tower with `guard-tower`, a canopy with `platform-canopy` and `lane-gantry`), so
+that none repeats one made or planned. Each building is drawn alone on white with the Codex CLI's image tool from the
+concept sheet: its front from the front left corner, then its rear from the sheet and that front, without fence,
+ground, vehicles or people. A block that joins another (a hall between wings) is told to end in a plain cut face
+after one bay, or it comes back with whole wings of its own; the two are butted in the game set with the block set a
+little proud of the wing, since separately generated eaves and courses do not line up (the academy hall, user
+2026-12-11). A tower is drawn standing free, without stubs of the wall it stands in. Say what a rear keeps of the
+front: a tall feature (the station hall's clock pediment was left off its first rear) and the number of its window
+bays (its second had four to the front's five). The pictures go into a companion sheet
+`<sheets>/NNb_<what>_buildings.png` with a set `<sheet>-buildings`: every view `"drawn": true` and `"slab": false`,
+named `<building>-front` and `<building>-rear`. The original set keeps its props and its scene views, all skipped
+together, each with its why (`Wide scene, replaced by the separate building references of <sheet>-buildings.`, or
+what serves instead of a view that is not drawn again). The tool draws at about 1.6 megapixels (1774 by 887, 1024 by
+1536), so `enlarge` doubles most of them before they are sent. In the plan each building is a piece of its own
+(`"props": {}, "pieces": {"<building>": {"views": ["<building>-front", "<building>-rear"], "triangles": n}}`, no
+`building`), and in the game set a model of its own with its own `tiles`. The record is
+`docs/envkit/reviews/2026-12-11-wide-scene-redraws.txt`; on 2026-12-11 none of the sixteen buildings had a plan.
+
 ```
 envkit enlarge --root <root> --bindings <root>/references/bindings.json
 ```

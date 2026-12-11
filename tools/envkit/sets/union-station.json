@@ -5,7 +5,7 @@
     "size": [1536, 1024]
   },
   "assets": {
-    "building-hero": {"kind": "building", "subject": "historic stone railway station with arched windows, a clock, a neon roof sign and an entrance canopy", "box": [0, 0, 1240, 335], "notes": "Remove the people, the fences, the barriers, the skyline, the sky and all text outside the building."},
+    "building-hero": {"kind": "building", "skip": "Wide scene, replaced by the separate building references of union-station-buildings.", "subject": "historic stone railway station with arched windows, a clock, a neon roof sign and an entrance canopy", "box": [0, 0, 1240, 335], "notes": "Remove the people, the fences, the barriers, the skyline, the sky and all text outside the building."},
     "armored-barrier": {"kind": "prop", "type": "concrete-barrier", "same": "saeder-krupp-yard/utility-barrier", "subject": "concrete road barrier with yellow hazard stripes", "box": [18, 908, 128, 980]},
     "crowd-barrier": {"kind": "prop", "type": "crowd-barrier", "subject": "steel crowd control barrier", "box": [132, 904, 210, 974]},
     "queue-stanchion": {"kind": "prop", "type": "stanchions", "same": "chavez-casino/velvet-stanchions", "subject": "pair of queue stanchions with a red rope", "box": [216, 904, 286, 980]},
