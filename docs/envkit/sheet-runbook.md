@@ -320,6 +320,30 @@ customers see it, and one that faces the other way the other end. A room of seve
 bars clear of the lines between its tiles (the nightclub's long bar is two for that) and out of a door's swing; the
 build refuses both.
 
+### A gabled shed, built (trial)
+
+```
+python -m tools.envkit.shed --set tools/envkit/sets/<sheet>-shed.json --references <pictures> --output <root>/built
+```
+
+A plain gabled building (a hangar, a warehouse) is a box under two roof slopes, and only its paint tells it from
+another. `tools/envkit/shed.py` builds it exact instead of generating it (user, 2026-12-11: "try the hangar as a
+code-built trial"): four measures (`"size": [width, depth, eave, ridge]`, sized by its door) and a picture for each
+of four faces. The front and the rear are pulled square out of the building's two references from the corners of
+each wall's rectangle, eave to foot, clockwise from the top left as fractions of the picture; the gable above is the
+same plane carried up, steadied by its `peak` where the four corners leave it off centre. The side wall and one roof
+slope are flat elevations drawn for the purpose with the Codex CLI from the two references (square on, the face
+filling the picture on white): a reference shows them too slanted to read. One side picture paints both side walls
+and one roof picture both slopes. The result is a model folder as `built` writes one (`model.glb`, four 4096 pixel
+maps, `built.json`), 14 triangles, about 130 pixels a metre for the Centennial hangar against the 47 a generated
+building of its size gets. To find the measures, pull the wall square and read the door: its leaf is 2.1 m high.
+
+Tried on the Centennial hangar alone (`centennial-airport-buildings-shed.json`, 17 by 20 m, eave 5.7 m, ridge
+8.1 m) and seen only in drawings of the built model: it has not been converted, given tiles or a door, or seen in
+the client. What it leaves out is everything that stands off a wall: the roof vents, the lamps, the door frames and
+the roof's overhang are paint. It is not wired into `envkit built` or the plans, and the building's views in
+`centennial-airport-buildings` stay as they are until the trial is decided.
+
 ## 3. The game set
 
 ```

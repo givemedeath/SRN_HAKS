@@ -1,0 +1,14 @@
+{
+ "set": "centennial-airport-buildings",
+ "sheds": {
+  "hangar": {
+   "size": [17.0, 20.0, 5.7, 8.1],
+   "faces": {
+    "front": {"reference": "hangar-front.png", "corners": [[0.2007, 0.3348], [0.9831, 0.3608], [0.982, 0.8343], [0.2012, 0.8647]], "peak": [0.646, 0.1375]},
+    "rear": {"reference": "hangar-rear.png", "corners": [[0.0231, 0.3585], [0.7294, 0.3292], [0.7272, 0.8985], [0.0242, 0.8557]], "peak": [0.3602, 0.1195]},
+    "side": {"reference": "hangar-side.png"},
+    "roof": {"reference": "hangar-roof.png"}
+   }
+  }
+ }
+}

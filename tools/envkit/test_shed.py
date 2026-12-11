@@ -1,0 +1,98 @@
+import json
+import tempfile
+import unittest
+from pathlib import Path
+
+import numpy as np
+from PIL import Image, ImageDraw
+
+from tools.envkit import shed
+
+SETS = Path(__file__).resolve().parent / 'sets'
+
+
+def spec(**changes):
+    faces = {'front': {'reference': 'front.png', 'corners': [[0.1, 0.4], [0.9, 0.4], [0.9, 0.9], [0.1, 0.9]]},
+             'rear': {'reference': 'front.png', 'corners': [[0.1, 0.4], [0.9, 0.4], [0.9, 0.9], [0.1, 0.9]]},
+             'side': {'reference': 'flat.png'}, 'roof': {'reference': 'flat.png'}}
+    return {'size': [8.0, 12.0, 5.0, 8.0], 'faces': faces, **changes}
+
+
+def pictures(folder):
+    """A gable wall drawn square on (red, on white: its rectangle from 0.4 to 0.9 down, its peak at the top middle), and a
+    flat green elevation with a white margin."""
+    front = Image.new('RGB', (400, 400), 'white'); draw = ImageDraw.Draw(front)
+    draw.polygon([(40, 360), (360, 360), (360, 160), (200, 40), (40, 160)], fill=(200, 30, 30)); front.save(Path(folder) / 'front.png')
+    flat = Image.new('RGB', (400, 200), 'white'); ImageDraw.Draw(flat).rectangle([20, 20, 379, 179], fill=(30, 160, 60)); flat.save(Path(folder) / 'flat.png')
+
+
+class ShedTests(unittest.TestCase):
+    def test_the_shed_is_its_size_and_closed_but_for_its_floor(self):
+        vertices, normals, uvs, faces = shed.mesh(spec())
+        self.assertTrue(np.allclose(vertices.min(axis=0), [-4, -6, 0]) and np.allclose(vertices.max(axis=0), [4, 6, 8]))
+        self.assertEqual(len(faces), 2 * 3 + 2 * 2 + 2 * 2)  # two gable walls of three faces, two side walls, two slopes
+        for face in faces:  # each face is wound to its normal, which points out of the shed
+            a, b, c = vertices[face]; normal = np.cross(b - a, c - a)
+            self.assertGreater(normal @ normals[face[0]], 0); self.assertGreater(normal @ (vertices[face].mean(axis=0) - [0, 0, 3]), 0)
+        self.assertTrue((uvs >= 0).all() and (uvs <= 1).all())
+
+    def test_the_faces_share_the_maps_at_one_scale_without_overlap(self):
+        spots, scale = shed.layout(spec()); taken = np.zeros((shed.SIZE, shed.SIZE), int)
+        for name, (across, up) in shed.measures(spec()).items():
+            left, top, wide, high = spots[name]
+            self.assertEqual((wide, high), (int(across * scale), int(up * scale)))
+            taken[top - shed.PAD:top + high + shed.PAD, left - shed.PAD:left + wide + shed.PAD] += 1
+        self.assertEqual(taken.max(), 1); self.assertGreater(taken.mean(), 0.5)  # no two faces on a pixel, most of the map used
+
+    def test_a_gable_wall_is_carried_up_to_its_peak_and_filled_out_past_its_roof_lines(self):
+        with tempfile.TemporaryDirectory() as folder:
+            pictures(folder); colour, past = shed.face_picture('front', spec(), Image.open(Path(folder) / 'front.png'))
+        high, wide = colour.shape[:2]
+        self.assertLess(past, 0.01)
+        row = high // 10  # a little under the peak, clear of the drawing's soft edge
+        self.assertGreater(colour[row, wide // 2, 0], 0.7); self.assertLess(colour[row, wide // 2, 1], 0.2)  # under the peak is wall
+        self.assertGreater(colour[row, 2, 0], 0.6); self.assertLess(colour[row, 2, 1], 0.4)  # and so is what lies past the roof line
+
+    def test_a_flat_elevation_is_taken_by_its_subject(self):
+        with tempfile.TemporaryDirectory() as folder:
+            pictures(folder); colour, past = shed.face_picture('side', spec(), Image.open(Path(folder) / 'flat.png'))
+        self.assertEqual(past, 0.0); self.assertTrue((colour[..., 1] > 0.5).all())
+
+    def test_a_wall_past_the_building_is_refused(self):
+        wide = spec(); wide['faces']['front']['corners'] = [[0.0, 0.4], [1.0, 0.4], [1.0, 0.95], [0.0, 0.95]]
+        with tempfile.TemporaryDirectory() as folder:
+            pictures(folder); images = {face: Image.open(Path(folder) / wide['faces'][face]['reference']).convert('RGB') for face in shed.FACES}
+            with self.assertRaisesRegex(ValueError, 'background'):
+                shed.maps(wide, images)
+
+    def test_check_refuses_what_it_cannot_build(self):
+        shed.check('good', spec()); peaked = spec(); peaked['faces']['front']['peak'] = [0.5, 0.1]; shed.check('good', peaked)
+        low = spec(size=[8.0, 12.0, 5.0, 5.0]); sided = spec(); sided['faces']['side']['peak'] = [0.5, 0.1]
+        bare = spec(); del bare['faces']['rear']['corners']; pathed = spec(); pathed['faces']['roof']['reference'] = 'a/b.png'
+        for bad in (low, sided, bare, pathed, spec(shape='shed'), {'size': [8.0, 12.0, 5.0, 8.0], 'faces': {}}):
+            with self.assertRaises(ValueError):
+                shed.check('bad', bad)
+
+    def test_build_writes_a_model_folder_and_its_record(self):
+        with tempfile.TemporaryDirectory() as folder:
+            pictures(folder); record = shed.build('hut', spec(), folder, Path(folder) / 'out' / 'hut'); made = Path(folder) / 'out' / 'hut'
+            self.assertEqual(sorted(path.name for path in made.iterdir()),
+                             ['built.json', 'model.glb', 'texture_0_base_color.png', 'texture_0_metallic.png', 'texture_0_normal.png', 'texture_0_roughness.png'])
+            self.assertEqual(json.loads((made / 'built.json').read_text(encoding='utf-8')), record)
+            self.assertEqual((record['shape'], record['size'], sorted(record['referenceSha256'])), ('shed', [8.0, 12.0, 5.0, 8.0], sorted(shed.FACES)))
+            with Image.open(made / 'texture_0_base_color.png') as colour:
+                self.assertEqual(colour.size, (shed.SIZE, shed.SIZE))
+            with self.assertRaisesRegex(ValueError, 'fresh'):
+                shed.build('hut', spec(), folder, made)
+
+    def test_the_shipped_sets_of_sheds_are_buildable(self):
+        found = sorted(SETS.glob('*-shed.json')); self.assertTrue(found)
+        for path in found:
+            data = json.loads(path.read_text(encoding='utf-8')); self.assertEqual(set(data), {'set', 'sheds'})
+            self.assertTrue((SETS / f"{data['set']}.json").is_file())
+            for name, one in data['sheds'].items():
+                shed.check(name, one); shed.mesh(one)
+
+
+if __name__ == '__main__':
+    unittest.main()
