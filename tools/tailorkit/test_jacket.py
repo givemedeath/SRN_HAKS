@@ -53,6 +53,12 @@ class JacketTest(unittest.TestCase):
         self.assertAlmostEqual(out[2, 2], 0.7)  # the cuff's end at the wrist
         self.assertAlmostEqual(out[1, 2], 0.9375)  # the forearm's sleeve drawn down evenly, by 0.3 / 0.24
 
+    def test_weights_are_evened_over_neighbours_and_still_sum_to_one(self):
+        faces = np.array([[0, 1, 2], [1, 3, 2]])
+        out = jacket.blended(np.array([[1.0, 0.0], [1.0, 0.0], [0.0, 1.0], [0.0, 1.0]]), faces, 2)
+        np.testing.assert_allclose(out.sum(axis=1), 1.0)
+        self.assertTrue(((out > 0) & (out < 1)).all())
+
     def test_points_together_share_their_weights(self):
         vertices = np.array([[0.0, 0.0, 0.0], [0.0009, 0.0, 0.0], [0.5, 0.0, 0.0]])
         matrix = np.array([[0.85, 0.15], [0.23, 0.77], [1.0, 0.0]])
