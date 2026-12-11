@@ -18,7 +18,8 @@ holds the panel (`mount`):
 - `posts`: a post at each end, from the ground to its top.
 - `pole`: one pole under its middle.
 - `feet`: two legs under it, each on a foot that lies across it.
-- `arm`: it hangs under an arm that reaches out from a wall plate at -x, and is read from both sides of the arm.
+- `arm`: it hangs under an arm that reaches out from a wall plate at -x, and is read from both sides of the arm. It
+  has no lamp bar: its hangers rise from the top of the panel, where the bar would lie.
 
 A face lies within the sign in its picture: one that reaches the picture's background is refused, unless the set
 says `"backing": true` for panels that hang apart on one plate or for a panel with a shaped outline. There the
@@ -92,6 +93,7 @@ def check(name, spec):
     require('of' not in spec or isinstance(spec['of'], str) and len(spec['of'].split('/')) == 2 and all(spec['of'].split('/')), f'{name}: of is the <sheet>/<prop> the sign makes')
     require(all(type(spec.get(key, False)) is bool for key in ('double', 'lamp', 'backing')), f'{name}: double, lamp and backing are true or false')
     require(mount != 'wall' or not spec.get('double', False), f'{name}: a sign on a wall has one face')
+    require(mount != 'arm' or not spec.get('lamp', False), f'{name}: a sign on an arm has no lamp bar: its hangers rise where the bar would lie')
     require(spec.get('lit') in (None, *LIT), f'{name}: lit is one of {LIT}, or left out for a sign that is not lit')
     post = spec.get('post', POST)
     require(number(post, 0.02, 0.5) and number(spec.get('clear', 0), 0, 12), f'{name}: post is 0.02 to 0.5 metres and clear 0 to 12')

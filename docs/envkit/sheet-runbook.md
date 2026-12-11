@@ -217,8 +217,8 @@ envkit enlarge   --root output/envkit/signs --bindings <bindings>
 envkit built     --set tools/envkit/sets/signs-built.json --references output/envkit/signs/references/sent --output output/envkit/signs/built [--prop <name>]
 ```
 
-The chosen reference of each sign is copied to `output/envkit/signs/references/selected` as
-`<sheet>--<asset>-s<seed>-b0.png` (the sheets share asset names) and enlarged to `sent` as a Meshy reference is, so
+The chosen reference of each sign is copied by hand to `output/envkit/signs/references/selected` as
+`<sheet>--<asset>-s<seed>-b0.png` (the sheets share asset names; no command does it) and enlarged to `sent` as a Meshy reference is, so
 the face is cut from 2048 pixels or more. Where a sheet draws small lettering, state it in the asset's `notes` before
 the reference is drawn: ten signs' first drawings guessed at it ("CLIMIC", "CUSTONG"), and other seeds guessed again.
 A word the sheet draws differently needs the note to say it replaces the source's (the Olympics display's WINTER GAMES). A sign of the built set states `"shape": "sign"` and:
@@ -234,11 +234,11 @@ A word the sheet draws differently needs the note to say it replaces the source'
 - `double`: false for one face on a mount that otherwise shows the picture on both (every mount but `wall`). A sign
   with an arrow has one face: each face reads the right way round, so the arrow on the back would point the other way.
 - `lit`: `face` for a panel lit from within, `neon` for bright tubes on a dark board (refused where under 2% of the face is bright and coloured: such a sign stands dark by night and is lit as a face); left out for a painted sign.
-  `lamp`: true for a lamp bar over the face, whose underside is light.
+  `lamp`: true for a lamp bar over the face, whose underside is light; not on an `arm`, whose hangers rise there.
 - `steel`: the colour of posts, arms and a plain plinth, read off the picture.
 
 `built.json` gives the model's `height` and its `lit` boxes (the set's own `lit` is kept there as `litAs`), which the game set copies (with `"square": false`, and
-both in `measuredAt`, as a bar piece does), each box raised by the sign's `lift`. `"backing": true` is for
+both in `measuredAt`, as a bar piece does), each box raised by the sign's `lift`. The game set's entry is written by hand; a test holds it to the built set (`test_signs`), so a sign changed in one is changed in the other. `"backing": true` is for
 panels apart on one plate and for a shaped outline: the picture's background within the face is painted `steel`, where
 a face that reaches the background is otherwise refused. A lit box stops short of the
 panel's edges, foot and top: a box to its very edges lights its plain edges too, and a plinth's top. Two faces of one

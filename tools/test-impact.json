@@ -789,6 +789,8 @@
       "tools/envkit/convert.py",
       "tools/envkit/glow.py",
       "tools/envkit/local.py",
+      "tools/envkit/sets/signs-built.json",
+      "tools/envkit/sets/signs-game.json",
       "tools/envkit/signs.py"
     ],
     "tools/envkit/test_smears.py": [

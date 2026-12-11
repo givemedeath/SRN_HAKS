@@ -176,7 +176,8 @@ class SignsTest(unittest.TestCase):
         for of in ('sign', 'yard/', 'a/b/c', ['yard', 'sign']):
             with self.assertRaisesRegex(ValueError, 'of is the'):
                 signs.check('sign', {**WALL, 'of': of})
-        for spec, message in (({**SPECS['pole'], 'clear': 0}, 'a pole is clear'), ({**SPECS['feet'], 'post': 0.5, 'size': [3.0, 0.12, 1.0]}, 'feet is clear')):  # refused by name, before anything is built
+        for spec, message in (({**SPECS['pole'], 'clear': 0}, 'a pole is clear'), ({**SPECS['feet'], 'post': 0.5, 'size': [3.0, 0.12, 1.0]}, 'feet is clear'),
+                              ({**SPECS['arm'], 'lamp': True}, 'an arm has no lamp bar')):  # refused by name, before anything is built
             with self.assertRaisesRegex(ValueError, 'sign: a sign on ' + message):
                 signs.check('sign', spec)
 
@@ -191,6 +192,22 @@ class SignsTest(unittest.TestCase):
             self.assertEqual(record['litAs'], 'face')  # the set's own word, which the boxes would otherwise write over
             with self.assertRaises(ValueError):
                 signs.build('sign', SPECS['feet'], root, folder)  # a folder that is there is kept
+
+
+    def test_the_game_set_of_the_signs_states_what_their_built_set_builds(self):
+        """The game set copies each sign's height and lit boxes from what the built set builds, the boxes raised by
+        its lift. A sign changed in one and not the other would glow the wrong texels, or be refused when converted."""
+        sets = Path(local.__file__).with_name('sets')
+        props = json.loads((sets / 'signs-built.json').read_text(encoding='utf-8'))['props']
+        models = json.loads((sets / 'signs-game.json').read_text(encoding='utf-8'))['models']
+        self.assertEqual(sorted(model['source'] for model in models.values()), sorted('built/' + name for name in props))  # each sign once
+        for name, model in models.items():
+            spec = props[model['source'].split('/', 1)[1]]; lift = model.get('lift', 0)
+            self.assertEqual(model['height'], round(float(signs.mesh(spec)[0][:, 2].max()), 4), name)
+            raised = [{**part, 'box': [[corner[0], corner[1], round(corner[2] + lift, 4)] for corner in part['box']]} for part in signs.lit(spec)]
+            self.assertEqual(model.get('lit', []), raised, name)
+            self.assertEqual(lift > 0, spec['mount'] in ('wall', 'arm'), name)  # these two alone are lifted to where they hang
+            self.assertEqual(model['placeable'].get('light') is not None, spec.get('lamp', False), name)  # a lamp bar casts a light; a lit face only glows
 
 
 if __name__ == '__main__':
