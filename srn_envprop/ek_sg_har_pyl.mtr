@@ -1,0 +1,8 @@
+renderhint NormalAndSpecMapped
+
+texture0 ek_sg_har_pyl
+texture1 ek_sg_har_pyl_n
+texture2 ek_sg_har_pyl_s
+texture3 ek_sg_har_pyl_r
+texture4 null
+texture5 ek_sg_har_pyl_i

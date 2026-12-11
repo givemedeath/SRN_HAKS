@@ -565,6 +565,7 @@
       "tools/envkit/reference.py",
       "tools/envkit/restore.py",
       "tools/envkit/sheet.py",
+      "tools/envkit/signs.py",
       "tools/envkit/smears.py",
       "tools/envkit/study.py",
       "tools/envkit/tile.py",
@@ -674,6 +675,11 @@
       "tools/envkit/meshy.py",
       "tools/envkit/reference.py"
     ],
+    "tools/envkit/signs.py": [
+      "tools/envkit/built.py",
+      "tools/envkit/local.py",
+      "tools/envkit/track.py"
+    ],
     "tools/envkit/smears.py": [
       "tools/envkit/convert.py"
     ],
@@ -692,8 +698,10 @@
     ],
     "tools/envkit/test_built.py": [
       "tools/envkit/__init__.py",
+      "tools/envkit/__main__.py",
       "tools/envkit/built.py",
       "tools/envkit/local.py",
+      "tools/envkit/signs.py",
       "tools/envkit/track.py"
     ],
     "tools/envkit/test_cache.py": [
@@ -784,6 +792,15 @@
       "tools/envkit/sets/ares-depot-meshy.json",
       "tools/envkit/sheet.py",
       "tools/envkit/test_meshy.py"
+    ],
+    "tools/envkit/test_signs.py": [
+      "tools/envkit/__init__.py",
+      "tools/envkit/convert.py",
+      "tools/envkit/glow.py",
+      "tools/envkit/local.py",
+      "tools/envkit/sets/signs-built.json",
+      "tools/envkit/sets/signs-game.json",
+      "tools/envkit/signs.py"
     ],
     "tools/envkit/test_smears.py": [
       "tools/envkit/__init__.py",
@@ -7583,6 +7600,7 @@
     "tools/envkit/test_restore.py",
     "tools/envkit/test_shed.py",
     "tools/envkit/test_sheet.py",
+    "tools/envkit/test_signs.py",
     "tools/envkit/test_smears.py",
     "tools/envkit/test_study.py",
     "tools/envkit/test_tile.py",

@@ -1,0 +1,8 @@
+renderhint NormalAndSpecMapped
+
+texture0 ek_sg_ss_fasc
+texture1 ek_sg_ss_fasc_n
+texture2 ek_sg_ss_fasc_s
+texture3 ek_sg_ss_fasc_r
+texture4 null
+texture5 null

@@ -1,0 +1,8 @@
+renderhint NormalAndSpecMapped
+
+texture0 ek_sg_rtg_map
+texture1 ek_sg_rtg_map_n
+texture2 ek_sg_rtg_map_s
+texture3 ek_sg_rtg_map_r
+texture4 null
+texture5 ek_sg_rtg_map_i

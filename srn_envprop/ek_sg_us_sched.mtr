@@ -1,0 +1,8 @@
+renderhint NormalAndSpecMapped
+
+texture0 ek_sg_us_sched
+texture1 ek_sg_us_sched_n
+texture2 ek_sg_us_sched_s
+texture3 ek_sg_us_sched_r
+texture4 null
+texture5 ek_sg_us_sched_i

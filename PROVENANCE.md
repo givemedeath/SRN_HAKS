@@ -1811,7 +1811,7 @@ One hangar from the Centennial Airport concept sheet (49) joins the packs twice 
 group and add the placeable at 2048"): as the tile group `CA_Hangar` ("Centennial Airport Hangar 2x2", model
 `ek_ca_hang`, four tiles in `srn_t_common`, listed in the city and suburb tilesets and the unified set, door type 58
 at its front man door) and as the placeable `ek_ca_hangx` in `srn_envprop`, with one row appended to
-`srn_2da/placeables.2da` (23059, `[envkit]Centennial Airport, Hangar`) and a blueprint offered through
+`srn_2da/placeables.2da` (23122, after the signs' 23059 to 23121; `[envkit]Centennial Airport, Hangar`) and a blueprint offered through
 `srn_placeable`'s `placeablepalstd.itp`. No existing row or tile changes. In the unified set the group is number 69,
 so each later group there moves up one: the seven ramp groups are 214 to 220, not 213 to 219, and
 `docs/tilesets/srx01/ramp-catalog.json` is written again with them. Tile numbers stay: the hangar's eight tiles
@@ -1843,6 +1843,45 @@ roof line. The hashes above are the second build's; seen in the client by day fr
 Checked in the client on 2026-12-11: the placeable by day from the front, the rear and the side, and the group in
 the city tileset with walkers sent to its door and round it. Not checked: the suburb tileset, the night, the door's
 transition and painting in the Toolset.
+
+## Envkit signs built in code (`srn_envprop`, `srn_2da`; 2026-12-11)
+
+Sixty-three signs from thirty-eight of the operator's concept sheets join `srn_envprop`, each with a row appended to
+`srn_2da/placeables.2da` (23059-23121, labelled `[envkit]<Sheet>, <Sign>`; models `ek_sg_*`). They are the first prop
+family built in code instead of generated (operator, 2026-12-10: signs first; 2026-12-11, on three examples: "Yes,
+build them"). Each is a box built by `tools/envkit/signs.py` (`envkit built`, `tools/envkit/sets/signs-built.json`):
+a panel on the mount its sheet draws (thirty-four on a wall, twenty-two pylons and monuments on the ground, two on
+posts, three on feet, one on a pole and one hung from a wall arm), with a plinth, posts or a lamp bar where it has
+them. Its face is the sign's reference picture, pulled square from four stated corners; nothing is lettered in code.
+No existing row changes. Each prop is a compiled model, a collision file, a material file and its maps (colour 1024;
+the Olympics Complex event display and the Stuffer Shack fascia 2048), and a blueprint named as its model, offered
+through `srn_placeable`'s `placeablepalstd.itp` under Signs and Screens.
+
+Origin: no paid service and no third-party mesh or texture was used. Each sign was cropped from the operator's
+concept sheet, redrawn locally with Qwen-Image as a plain reference and enlarged to 2048 pixels or more with
+RealESRGAN x2plus, both in the shared ComfyUI. Ten sheets draw small lettering the redraw could only guess at; their
+sets' notes now state it (the DocWagon, Hargreaves, Spiritech, Wuxing and parking garage pylons, the Penrose
+directory, the UCAS wall sign, the Casquilho hanging sign, the Union Station board and the Olympics display). Two of
+those are worded by the operator (2026-12-11): the Union Station board "should just read \"DEPARTURES\"", and the
+event display reads DENVER 2072 over WINTER GAMES ("change to this"), where the sheet has WINTER OLYMPICS.
+
+Modifications, all by `tools/envkit` (SRN project operator with Claude): a face that takes in a shaped outline or
+the gaps between stacked panels shows a plain plate there (five signs); the Casquilho hanging sign is a rectangle
+and loses its carved outline; the Shiawase substation's sheet draws two signs and the larger is made. Posts, arms,
+plinths and backs are plain steel or a greyed blur of the face. Thirty-one glow at night by a glow map and a
+lights-out material (`<name>_o`): panels lit from within, neon tubes, screens and lamp bars. Eight with a lamp bar
+over the face cast a light (`lightcolor.2da` row 1, at the lamp); the rest light nothing round them. Signs with an
+arrow show one face, so that it points one way.
+
+Checked in the game client from the converted files on 2026-12-11, by day and by night with a figure for scale: the
+GridGuide monument, the Eagle Security wall sign, the NeoNET pylon, the RTG network map and the Coffin Hotel neon
+sign. The NeoNET pylon stood dark by night as a neon sign and was made a lit face afterwards; it was seen again by
+night that day, and both faces glow. The other fifty-eight signs were not seen in the client, nothing was checked from the pack's files, and the glows were
+not put out by script. The look in the game is not yet approved by the operator.
+
+Not made here: eight signs that are no box (the Aztechnology ruined slab, the Chavez casino sign and neon pylon, the
+Horizon billboard, the NABS site sign, the Sioux wall-sign slab, the Talismonger storefront sign and the Weekday
+Eclipse neon wall sign) are left to be generated.
 
 ## Envkit props moved to their own pack (`srn_envprop`, `srn_placeable`; 2026-11-24)
 
