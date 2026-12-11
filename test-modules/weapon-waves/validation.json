@@ -23,8 +23,8 @@
     },
     {
       "archive": "sw_weapon_w2.mod",
-      "resources": 140,
-      "sha256": "15f0d4d877927ec26e516c606f9ca9fb153d69cd71b72ecda5addb6b830b29e2",
+      "resources": 148,
+      "sha256": "009de40247217a74b3d90d84abaa4abaa586806588bb84e1acfcc1c2449dcde8",
       "exactPayload": true
     }
   ],
@@ -32,8 +32,8 @@
   "motionOverlaysTestingOnly": true,
   "newClientAcceptanceClaimed": true,
   "reviewers": {
-    "pairs": 53,
-    "NPCs": 106,
+    "pairs": 57,
+    "NPCs": 114,
     "allWeaponFinishesOnBothHumanBodies": true,
     "initialPair": "Cougar Fineblade Knife",
     "clientReviewPending": false
@@ -143,6 +143,19 @@
       ],
       "moduleSha256": "15f0d4d877927ec26e516c606f9ca9fb153d69cd71b72ecda5addb6b830b29e2",
       "note": "Victorinox Memory Blade, AZ-150 Stun Baton, Colt Manhunter, Steyr TMP, Uzi IV, FN HAR reviewer pairs were added (sw12_, sw13_). They were not run in this module's client; each item was reviewed in its own itemkit fixture."
+    },
+    "extension10": {
+      "date": "2026-12-10",
+      "addedPairs": 4,
+      "status": "items-approved-from-private-itemkit-fixtures",
+      "statements": [
+        "User, 2026-12-10, on the wave 8 in-game video of the retractable Monofilament Whip and the in-game sheets of the Nunchaku, Kusarigama and Weighted Chain: \"Approve all four\".",
+        "User, 2026-12-10, on the Monofilament Whip: \"would it be possible to have the monofilament whip line retracted into the handle during idle and then it comes out during attacks?\"",
+        "User, 2026-12-10, on the in-game video of the Monofilament Whip with its yellow glowing line and the Weighted Chain with its loose end hanging: \"Approve both\".",
+        "User, 2026-12-10, on the finding that the chains of the packed Nunchaku, Kusarigama and Weighted Chain jerk while a character is knocked down: \"fix\"."
+      ],
+      "moduleSha256": "009de40247217a74b3d90d84abaa4abaa586806588bb84e1acfcc1c2449dcde8",
+      "note": "Nunchaku, Monofilament Whip, Kusarigama, Weighted Chain reviewer pairs were added (sw14_). They were not run in this module's client; each item was reviewed in its own itemkit fixture."
     }
   }
 }
