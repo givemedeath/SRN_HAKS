@@ -1,6 +1,7 @@
 import unittest
 
 import numpy as np
+import scipy.spatial
 
 from tools.tailorkit import jacket
 
@@ -138,6 +139,57 @@ class JacketTest(unittest.TestCase):
         self.assertTrue((after[close] > 0.17).all())
         np.testing.assert_allclose(after[vertices[:, 1] < -0.1], before[vertices[:, 1] < -0.1])
 
+    def test_a_sleeve_far_past_its_wrist_is_drawn_up_along_the_arm_and_its_stray_end_closed_up(self):
+        frame = lambda x: np.array([[1, 0, 0, x], [0, 1, 0, 0], [0, 0, 1, 1.0], [0, 0, 0, 1]], float)
+        frames = {'lbicep_g': frame(-0.2), 'lhand_g': frame(-0.6), 'rbicep_g': frame(0.2), 'rhand_g': frame(0.6)}
+        along = np.concatenate([np.arange(0.0, 0.5, 0.02), [0.9, 0.92]])  # from the shoulder: 8 cm past the wrist, then strays
+        vertices = np.column_stack([-0.2 - along, np.zeros(len(along)), np.full(len(along), 1.03)])
+        out = jacket.sleeved(vertices, frames, {'l': np.ones(len(along)), 'r': np.zeros(len(along))})
+        self.assertAlmostEqual(out[:, 0].min(), -0.6)  # its end at the wrist
+        self.assertTrue((np.diff(out[:, 0]) <= 1e-9).all())  # in order
+        np.testing.assert_allclose(out[:5], vertices[:5])  # its shoulder left as it is
+        np.testing.assert_allclose(out[:, 1:], vertices[:, 1:])
+
+    def test_an_arms_weight_turns_to_the_forearm_about_the_elbow_and_none_is_lost(self):
+        frame = lambda x: np.array([[1, 0, 0, x], [0, 1, 0, 0], [0, 0, 1, 1.0], [0, 0, 0, 1]], float)
+        frames = {'lbicep_g': frame(-0.2), 'lforearm_g': frame(-0.5), 'lhand_g': frame(-0.8),
+                  'rbicep_g': frame(0.2), 'rforearm_g': frame(0.5), 'rhand_g': frame(0.8)}
+        bones = ['torso_g', 'lbicep_g', 'lforearm_g', 'rbicep_g', 'rforearm_g']
+        vertices = np.array([[-0.25, 0, 1.0], [-0.5, 0, 1.0], [-0.75, 0, 1.0], [-0.21, 0, 1.0]])
+        matrix = np.array([[0, 0, 1, 0, 0], [0, 1, 0, 0, 0], [0, 1, 0, 0, 0], [0.5, 0.5, 0, 0, 0]], float)
+        out = jacket.elbowed(vertices, frames, bones, matrix)
+        np.testing.assert_allclose(out, [[0, 1, 0, 0, 0], [0, 0.5, 0.5, 0, 0], [0, 0, 1, 0, 0], [0.5, 0.5, 0, 0, 0]], atol=1e-6)
+
+    def test_the_collar_is_read_round_the_neck_and_not_on_a_shoulder_as_high(self):
+        ring, _ = tube(rings=2, around=24, radius=0.08, height=0.1)
+        shoulder = np.array([[0.3, 0.0, 0.1]])
+        mark = jacket.collar_mark(np.concatenate([ring, shoulder]), np.r_[np.ones(len(ring), bool), False])
+        np.testing.assert_allclose(mark[24:48], 0.0, atol=1e-9)
+        np.testing.assert_allclose(mark[:24], 0.1)
+        self.assertAlmostEqual(mark[-1], 0.22)
+
+    def test_no_arm_moves_the_chest(self):
+        frame = lambda x: np.array([[1, 0, 0, x], [0, 1, 0, 0], [0, 0, 1, 1.0], [0, 0, 0, 1]], float)
+        frames = {'torso_g': frame(0), 'lbicep_g': frame(-0.2), 'rbicep_g': frame(0.2)}
+        out = jacket.chested(np.array([[-0.05, 0, 1.0], [-0.2, 0, 1.0]]), frames, ['torso_g', 'lbicep_g', 'rbicep_g'], np.array([[0.6, 0.4, 0]] * 2))
+        np.testing.assert_allclose(out, [[1, 0, 0], [0.6, 0.4, 0]])
+
+    def test_a_jackets_texture_reads_every_baffle_of_a_tall_body(self):
+        marks = {'body': np.array([8.5, 9.5, 10.5]), 'cuff': np.array([0.1, np.inf, np.inf])}
+        np.testing.assert_allclose(jacket.finite(marks['body']), marks['body'])  # held at 9 m, all above were one stitch line
+        np.testing.assert_allclose(jacket.finite(marks['cuff']), [0.1, jacket.FAR, jacket.FAR])
+
+    def test_an_open_jacket_is_set_out_of_the_shirt_in_it(self):
+        shirt = tube(rings=13, around=48, radius=0.15, height=0.6)
+        vertices, faces = tube(rings=13, around=24, radius=0.145, height=0.6)
+        frames = {name: np.eye(4) for name in ('torso_g', 'lbicep_g', 'rbicep_g')}
+        frames['lbicep_g'][:3, 3], frames['rbicep_g'][:3, 3] = (-0.15, 0.0, 0.5), (0.15, 0.0, 0.5)
+        matrix = np.zeros((len(vertices), 3))
+        matrix[:, 0] = 1.0
+        out = jacket.shirt_clear(vertices, faces, frames, list(frames), matrix, frames, {'chest': shirt})
+        low = vertices[:, 2] < 0.5  # below its collar
+        self.assertTrue((np.hypot(out[low, 0], out[low, 1]) > 0.15).all())
+
     def test_points_are_laid_on_the_nearest_surface(self):
         square = np.array([[0, 0, 0], [1, 0, 0], [1, 1, 0], [0, 1, 0]], float)
         faces = np.array([[0, 1, 2], [0, 2, 3]])
@@ -197,6 +249,11 @@ class JacketTest(unittest.TestCase):
         fronts = fronts[np.isin(fronts, edge).all(axis=1)]
         still = {tuple(sorted(e)) for e in jacket.rims(lined_faces).tolist()}
         self.assertFalse(any(tuple(sorted(e)) in still for e in fronts.tolist()))  # each front's edge is joined to its lining
+        away = scipy.spatial.cKDTree(opened[edge]).query(opened)[0]
+        line = jacket.zip_line(lined, lined_faces, {'lining': lining, 'edge': away[source]})
+        share = (opened[:, 2].max() - line[:, 2]) / np.ptp(opened[:, 2])
+        np.testing.assert_allclose(np.abs(line[:, 0]), jacket.OPEN[0] + (jacket.OPEN[1] - jacket.OPEN[0]) * share, atol=1e-9)  # down the edges alone
+        self.assertLess(scipy.spatial.cKDTree(line).query(opened[edge])[0].max(), 1e-9)
 
 
 if __name__ == '__main__':
