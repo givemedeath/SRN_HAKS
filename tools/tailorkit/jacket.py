@@ -19,6 +19,7 @@ first metal; an open jacket's lining in the second cloth."""
 
 import hashlib
 import json
+import re
 import shutil
 from pathlib import Path
 
@@ -26,7 +27,7 @@ import numpy as np
 
 import scipy.spatial
 
-from tools.armorkit import export, registry, robe, seams, shell, texture
+from tools.armorkit import export, publish, registry, robe, seams, shell, texture
 from tools.armorkit.registry import require
 from .tailor import AO_DARK, STITCHED, WEATHER, _smooth, _stitches, _unit, bridged, built, occlusion, relief, texels, weathered
 
@@ -91,6 +92,10 @@ SLEEVE_ROOM = (0.5, 0.025, 0.04, 0.03, 0.08)  # the share of a sleeve's way into
 # is drawn in by (the sleeve stands out by the rest); metres the trunk and the sleeve are moved at most; metres below
 # the armpit it is eased in over; and metres above the waist the trunk is drawn in no more from: the hips fill it there,
 # as the shirt does under an open jacket, and the sleeve alone moves (`hung`)
+APRON_CLEAR = (0.012, 0.035, 0.04, 4)  # metres the jacket's trunk stands outside the apron, how near one the apron must pass
+# to count, the most a point is moved a pass, and passes (`apron_clear`): the armhole evened drew the
+# chest in through the straps on the Dwarves, and the permit stood through the male Dwarf's (2026-12-10)
+SHIRT_OUT = 1.2  # of the way out to the shoulder joints the shirt under an open jacket is kept clear of too (`shirt_of`)
 SLEEVE_STEP = (0.03, 0.04)  # metres up and front to back of the places a sleeve's inside is read at
 
 
@@ -416,6 +421,79 @@ def hung(vertices, faces, frames, bones, matrix, bind, filled=False):
     now = evened(now, faces, 3, 0.4, keep=~moved)
     now = evened(now, faces, ARMHOLE[0], ARMHOLE[1], keep=~blend)
     return vertices + np.einsum('nij,nj->ni', np.linalg.pinv(turn, rcond=0.2), now - before)
+
+
+def apron_of(pack, body, number, bind):
+    """The points of the outfit's apron (the skin of its belt part) above the waist, in the body's `bind`
+    frames, its faces' middles among them; None without one."""
+    path = Path(pack) / (registry.model_name(body, 'belt', number) + '.mdl')
+    if not path.is_file() or not publish.is_ascii_model(path.read_bytes()):
+        return None
+    skins = re.findall(r'^node skin .*?^endnode', path.read_text(encoding='cp1252'), flags=re.M | re.S)
+    meshes = [mesh for text in skins for mesh in publish.ascii_meshes(text)]
+    if not meshes:
+        return None
+    belt = np.asarray(bind['belt_g'], float)
+    points = np.concatenate([np.concatenate([mesh['position'], mesh['position'][mesh['faces']].mean(axis=1)]) for mesh in meshes])
+    points = points @ belt[:3, :3].T + belt[:3, 3]
+    points = np.unique(np.round(points, 4), axis=0)
+    return points[points[:, 2] > float(np.asarray(bind['torso_g'], float)[2, 3])]
+
+
+def shirt_of(worn, bind):
+    """The points of the shirt (`worn`'s chest) above the waist and as far out as `SHIRT_OUT`, its faces' middles among
+    them: the female Dwarf's bust came through the fronts of her open jacket, the male's back by its armholes."""
+    v, f = (np.asarray(item) for item in worn['chest'])
+    points = np.concatenate([v, v[f].mean(axis=1)]).astype(float)
+    middle = np.asarray(bind['torso_g'], float)[:3, 3]
+    joint = min(abs(float(np.asarray(bind[side + 'bicep_g'], float)[0, 3]) - middle[0]) for side in 'lr')
+    return points[(points[:, 2] > middle[2]) & (np.abs(points[:, 0] - middle[0]) < SHIRT_OUT * joint)]
+
+
+def _outward(points, bind):
+    """(from, way, far): each point's place on the trunk's upright middle between the waist and the armpits, the
+    direction from there to it and how far it lies."""
+    low = float(np.asarray(bind['torso_g'], float)[2, 3])
+    top = max(low, min(float(np.asarray(bind[side + 'bicep_g'], float)[2, 3]) for side in 'lr') - robe.ARMPIT)
+    start = np.array(points, float)
+    start[:, :2] = np.asarray(bind['torso_g'], float)[:2, 3]
+    start[:, 2] = np.clip(start[:, 2], low, top)
+    way = points - start
+    far = np.linalg.norm(way, axis=1)
+    return start, way / np.maximum(far, 1e-9)[:, None], far
+
+
+def apron_clear(vertices, faces, frames, bones, matrix, bind, apron, clear=APRON_CLEAR):
+    """(vertices, count): the jacket's trunk above the waist, its arms hung down (the body's `bind` frames), set
+    out from the trunk's middle past the `apron` (`apron_of`) wherever it passes near; carried back to rest through each
+    point's blended bones."""
+    vertices = np.array(vertices, float)
+    posed = {**frames, **{name: bind[name] for name in frames if name in bind}}
+    turn = np.zeros((len(vertices), 3, 3))
+    for column, bone in enumerate(bones):
+        turn += matrix[:, column, None, None] * (np.asarray(posed[bone], float) @ np.linalg.inv(np.asarray(frames[bone], float)))[:3, :3]
+    back = np.linalg.pinv(turn, rcond=0.2)
+    arms = arm_share(bones, matrix)
+    trunk = np.maximum(arms['l'], arms['r']) < 0.9
+    gap, near, most, passes = clear
+    start, way, reach = _outward(apron, bind)
+    ball = 0.15  # metres: how near two directions lie is read on a tube of this radius round the trunk's middle
+    tree = scipy.spatial.cKDTree(start + ball * way)
+    count = 0
+    for _ in range(passes):
+        now = robe.deform(vertices, bones, matrix, frames, posed)
+        start, way, far = _outward(now, bind)
+        mine = np.flatnonzero(trunk & (now[:, 2] > np.asarray(bind['torso_g'], float)[2, 3]))
+        # on the tube things lie nearer than they do: `near` shrinks with the point's distance
+        found = tree.query_ball_point(start[mine] + ball * way[mine], near * np.minimum(1.0, ball / np.maximum(far[mine], 1e-9)))
+        short = np.zeros(len(now))
+        short[mine] = [max(0.0, reach[k].max() + gap - far[i]) if k else 0.0 for i, k in zip(mine, found)]
+        if not (short > 1e-4).any():
+            break
+        count += int((short > 1e-4).sum())
+        move = robe.spread(way * np.minimum(short, most)[:, None], faces)
+        vertices = vertices + np.einsum('nij,nj->ni', back, move)
+    return vertices, count
 
 
 def sides_in(vertices, faces, frames, parts, on_arm, room=SIDE_ROOM):
@@ -814,6 +892,11 @@ def made(base_mesh, body_pack, body, outfit=None, open_front=False):
     vertices = hung(vertices, faces, frames, bones, matrix, bind, filled=open_front)
     vertices, record['shoulderClear'] = shoulders_clear(vertices, faces, frames, bones, matrix, bind, worn,
                                                          ('neck', 'chest') if open_front else ('neck',))
+    apron = None if outfit is None else apron_of(outfit[0], body, outfit[1], bind)
+    kept_under = [points for points in (apron, shirt_of(worn, bind) if open_front else None) if points is not None and len(points)]
+    if kept_under:
+        apron = np.concatenate(kept_under)
+        vertices, record['apronClear'] = apron_clear(vertices, faces, frames, bones, matrix, bind, apron)
     if open_front:
         vertices, faces, lining, source = lined_front(vertices, faces, torso, on_arm, edge)
         matrix = matrix[source]

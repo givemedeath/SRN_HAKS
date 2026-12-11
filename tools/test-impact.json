@@ -6064,6 +6064,7 @@
     "tools/tailorkit/jacket.py": [
       "tools/armorkit/__init__.py",
       "tools/armorkit/export.py",
+      "tools/armorkit/publish.py",
       "tools/armorkit/registry.py",
       "tools/armorkit/robe.py",
       "tools/armorkit/seams.py",

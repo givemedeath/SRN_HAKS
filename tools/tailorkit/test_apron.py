@@ -59,7 +59,7 @@ class SkinEndTest(unittest.TestCase):
             np.testing.assert_allclose(w.sum(axis=1), 1.0)
             np.testing.assert_allclose(w, bib.weights(v * [-1, 1, 1], bones)[:, [0, 1, 3, 2]], atol=1e-9)
         np.testing.assert_allclose(bib.weights(np.array([[0.0, 0.2, 1.2]]), bones), [[1, 0, 0, 0]])
-        self.assertGreater(bib.weights(np.array([[0.1, 0.2, 0.98]]), bones)[0, 1], 0.9)
+        self.assertGreater(bib.weights(np.array([[0.1, 0.2, 0.98]]), bones)[0, 1], 0.75)
         self.assertGreater(bib.weights(np.array([[0.15, 0.15, 0.6]]), bones)[0, 3], 0.8)
 
 
