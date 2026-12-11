@@ -2102,6 +2102,54 @@
    "was": "[Dark city] Ramp",
    "category": "Arcology",
    "display": "Arcology: Ramp, Dark Deck"
+  },
+  {
+   "set": "dgt04",
+   "name": "Eagle_Security",
+   "was": "Eagle Security Precinct 3x3",
+   "category": "Corporate",
+   "display": "Corporate: Eagle Security Precinct 3x3",
+   "envkit": true
+  },
+  {
+   "set": "udp1",
+   "name": "Eagle_Security",
+   "was": "Eagle Security Precinct 3x3",
+   "category": "Corporate",
+   "display": "Corporate: Eagle Security Precinct 3x3 (suburb)",
+   "envkit": true
+  },
+  {
+   "set": "dgt04",
+   "name": "Knight_Errant",
+   "was": "Knight Errant Post 3x3",
+   "category": "Corporate",
+   "display": "Corporate: Knight Errant Post 3x3",
+   "envkit": true
+  },
+  {
+   "set": "udp1",
+   "name": "Knight_Errant",
+   "was": "Knight Errant Post 3x3",
+   "category": "Corporate",
+   "display": "Corporate: Knight Errant Post 3x3 (suburb)",
+   "envkit": true
+  },
+  {
+   "set": "dgt04",
+   "name": "ZDF_Command",
+   "was": "ZDF Command Post 3x3",
+   "category": "Corporate",
+   "display": "Corporate: ZDF Command Post 3x3",
+   "envkit": true
+  },
+  {
+   "set": "udp1",
+   "name": "ZDF_Command",
+   "was": "ZDF Command Post 3x3",
+   "category": "Corporate",
+   "display": "Corporate: ZDF Command Post 3x3 (suburb)",
+   "envkit": true
   }
  ],
  "placeables": {

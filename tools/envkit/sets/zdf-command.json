@@ -5,9 +5,9 @@
     "size": [1448, 1086]
   },
   "assets": {
-    "building-hero": {"kind": "building", "skip": "Reskin of the made Ares Depot building: same mesh, this company's textures.", "subject": "fortified concrete military command post with a radome, a control tower and an armoured gatehouse", "box": [0, 14, 900, 560], "notes": "Remove the title banner and all text outside the building."},
-    "building-front": {"kind": "building", "skip": "Reskin of the made Ares Depot building: same mesh, this company's textures.", "subject": "front elevation of a fortified concrete military command post", "box": [861, 124, 1251, 297]},
-    "building-rear": {"kind": "building", "skip": "Reskin of the made Ares Depot building: same mesh, this company's textures.", "subject": "rear service elevation of a fortified concrete military command post", "box": [905, 330, 1255, 512]},
+    "building-hero": {"kind": "building", "skip": "Reskin of the made Ares Depot building, made as ek_zd_post (ares-depot game set): same mesh, the ZDF's livery.", "subject": "fortified concrete military command post with a radome, a control tower and an armoured gatehouse", "box": [0, 14, 900, 560], "notes": "Remove the title banner and all text outside the building."},
+    "building-front": {"kind": "building", "skip": "Reskin of the made Ares Depot building, made as ek_zd_post (ares-depot game set): same mesh, the ZDF's livery.", "subject": "front elevation of a fortified concrete military command post", "box": [861, 124, 1251, 297]},
+    "building-rear": {"kind": "building", "skip": "Reskin of the made Ares Depot building, made as ek_zd_post (ares-depot game set): same mesh, the ZDF's livery.", "subject": "rear service elevation of a fortified concrete military command post", "box": [905, 330, 1255, 512]},
     "command-console": {"kind": "prop", "type": "console-desk", "variant": "Command console with a world-map wall under a hood.", "subject": "command operations console with a world-map display wall", "box": [8, 625, 298, 795]},
     "map-table": {"kind": "prop", "type": "map-table", "subject": "hexagonal tactical map table with a lit display top", "box": [302, 672, 505, 792]},
     "armory-rack": {"kind": "prop", "type": "weapon-rack", "same": "ares-depot/armory-rack", "subject": "open armoury rack of rifles and ammunition boxes", "box": [509, 620, 674, 793]},

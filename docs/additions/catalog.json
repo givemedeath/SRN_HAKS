@@ -4986,6 +4986,132 @@
    ]
   },
   {
+   "tileset": "dgt04",
+   "group": 69,
+   "name": "Eagle_Security",
+   "label": "Eagle Security Precinct 3x3",
+   "rows": 3,
+   "columns": 3,
+   "tiles": [
+    575,
+    576,
+    577,
+    578,
+    579,
+    580,
+    581,
+    582,
+    583
+   ],
+   "models": [
+    "ek_es_post_t00",
+    "ek_es_post_t01",
+    "ek_es_post_t02",
+    "ek_es_post_t10",
+    "ek_es_post_t11",
+    "ek_es_post_t12",
+    "ek_es_post_t20",
+    "ek_es_post_t21",
+    "ek_es_post_t22"
+   ],
+   "pack": "srn_t_common",
+   "lights": {
+    "lit": "ek_es_post",
+    "out": "ek_es_post_o",
+    "glow": "ek_es_post_i",
+    "halo": "ek_es_post_h",
+    "dark": "ek_off"
+   },
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/ares-depot-game.json",
+   "provenance": "Ares Depot reskins: Eagle Security, Knight Errant and ZDF tile groups",
+   "added": "2026-12-11"
+  },
+  {
+   "tileset": "dgt04",
+   "group": 70,
+   "name": "Knight_Errant",
+   "label": "Knight Errant Post 3x3",
+   "rows": 3,
+   "columns": 3,
+   "tiles": [
+    584,
+    585,
+    586,
+    587,
+    588,
+    589,
+    590,
+    591,
+    592
+   ],
+   "models": [
+    "ek_ke_post_t00",
+    "ek_ke_post_t01",
+    "ek_ke_post_t02",
+    "ek_ke_post_t10",
+    "ek_ke_post_t11",
+    "ek_ke_post_t12",
+    "ek_ke_post_t20",
+    "ek_ke_post_t21",
+    "ek_ke_post_t22"
+   ],
+   "pack": "srn_t_common",
+   "lights": {
+    "lit": "ek_ke_post",
+    "out": "ek_ke_post_o",
+    "glow": "ek_ke_post_i",
+    "halo": "ek_ke_post_h",
+    "dark": "ek_off"
+   },
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/ares-depot-game.json",
+   "provenance": "Ares Depot reskins: Eagle Security, Knight Errant and ZDF tile groups",
+   "added": "2026-12-11"
+  },
+  {
+   "tileset": "dgt04",
+   "group": 71,
+   "name": "ZDF_Command",
+   "label": "ZDF Command Post 3x3",
+   "rows": 3,
+   "columns": 3,
+   "tiles": [
+    593,
+    594,
+    595,
+    596,
+    597,
+    598,
+    599,
+    600,
+    601
+   ],
+   "models": [
+    "ek_zd_post_t00",
+    "ek_zd_post_t01",
+    "ek_zd_post_t02",
+    "ek_zd_post_t10",
+    "ek_zd_post_t11",
+    "ek_zd_post_t12",
+    "ek_zd_post_t20",
+    "ek_zd_post_t21",
+    "ek_zd_post_t22"
+   ],
+   "pack": "srn_t_common",
+   "lights": {
+    "lit": "ek_zd_post",
+    "out": "ek_zd_post_o",
+    "glow": "ek_zd_post_i",
+    "halo": "ek_zd_post_h",
+    "dark": "ek_off"
+   },
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/ares-depot-game.json",
+   "provenance": "Ares Depot reskins: Eagle Security, Knight Errant and ZDF tile groups",
+   "added": "2026-12-11"
+  },
+  {
    "tileset": "udp1",
    "group": 106,
    "name": "Stuffer_Shack",
@@ -5515,6 +5641,132 @@
    "source": "tools/envkit/sets/shiawase-barrens-game.json",
    "provenance": "Shiawase Barrens Power Station tile group (`srn_t_common`, `srn_t_dgt04`, `srn_t_udp1`; 2026-11-17)",
    "added": "2026-11-17"
+  },
+  {
+   "tileset": "udp1",
+   "group": 117,
+   "name": "Eagle_Security",
+   "label": "Eagle Security Precinct 3x3",
+   "rows": 3,
+   "columns": 3,
+   "tiles": [
+    798,
+    799,
+    800,
+    801,
+    802,
+    803,
+    804,
+    805,
+    806
+   ],
+   "models": [
+    "ek_es_post_t00",
+    "ek_es_post_t01",
+    "ek_es_post_t02",
+    "ek_es_post_t10",
+    "ek_es_post_t11",
+    "ek_es_post_t12",
+    "ek_es_post_t20",
+    "ek_es_post_t21",
+    "ek_es_post_t22"
+   ],
+   "pack": "srn_t_common",
+   "lights": {
+    "lit": "ek_es_post",
+    "out": "ek_es_post_o",
+    "glow": "ek_es_post_i",
+    "halo": "ek_es_post_h",
+    "dark": "ek_off"
+   },
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/ares-depot-game.json",
+   "provenance": "Ares Depot reskins: Eagle Security, Knight Errant and ZDF tile groups",
+   "added": "2026-12-11"
+  },
+  {
+   "tileset": "udp1",
+   "group": 118,
+   "name": "Knight_Errant",
+   "label": "Knight Errant Post 3x3",
+   "rows": 3,
+   "columns": 3,
+   "tiles": [
+    807,
+    808,
+    809,
+    810,
+    811,
+    812,
+    813,
+    814,
+    815
+   ],
+   "models": [
+    "ek_ke_post_t00",
+    "ek_ke_post_t01",
+    "ek_ke_post_t02",
+    "ek_ke_post_t10",
+    "ek_ke_post_t11",
+    "ek_ke_post_t12",
+    "ek_ke_post_t20",
+    "ek_ke_post_t21",
+    "ek_ke_post_t22"
+   ],
+   "pack": "srn_t_common",
+   "lights": {
+    "lit": "ek_ke_post",
+    "out": "ek_ke_post_o",
+    "glow": "ek_ke_post_i",
+    "halo": "ek_ke_post_h",
+    "dark": "ek_off"
+   },
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/ares-depot-game.json",
+   "provenance": "Ares Depot reskins: Eagle Security, Knight Errant and ZDF tile groups",
+   "added": "2026-12-11"
+  },
+  {
+   "tileset": "udp1",
+   "group": 119,
+   "name": "ZDF_Command",
+   "label": "ZDF Command Post 3x3",
+   "rows": 3,
+   "columns": 3,
+   "tiles": [
+    816,
+    817,
+    818,
+    819,
+    820,
+    821,
+    822,
+    823,
+    824
+   ],
+   "models": [
+    "ek_zd_post_t00",
+    "ek_zd_post_t01",
+    "ek_zd_post_t02",
+    "ek_zd_post_t10",
+    "ek_zd_post_t11",
+    "ek_zd_post_t12",
+    "ek_zd_post_t20",
+    "ek_zd_post_t21",
+    "ek_zd_post_t22"
+   ],
+   "pack": "srn_t_common",
+   "lights": {
+    "lit": "ek_zd_post",
+    "out": "ek_zd_post_o",
+    "glow": "ek_zd_post_i",
+    "halo": "ek_zd_post_h",
+    "dark": "ek_off"
+   },
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/ares-depot-game.json",
+   "provenance": "Ares Depot reskins: Eagle Security, Knight Errant and ZDF tile groups",
+   "added": "2026-12-11"
   }
  ],
  "terrainTiles": [
