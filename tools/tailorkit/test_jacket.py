@@ -290,12 +290,13 @@ class JacketTest(unittest.TestCase):
         matrix = np.zeros((len(vertices), 2))
         matrix[:, 0] = 1.0
         matrix[9:] = (0.0, 1.0)
-        turned, kept, weights = jacket.hem_turned(vertices, faces, np.zeros(3), np.zeros(len(vertices)), matrix)
+        turned, kept, weights, edge = jacket.hem_turned(vertices, faces, np.zeros(3), np.zeros(len(vertices)), matrix, np.zeros(len(vertices)))
         np.testing.assert_allclose(turned[:9], vertices[:9])
         self.assertGreater(turned[9:12, 1].min(), 0.2 - jacket.HEM_TURNED[0] - jacket.HEM_TURNED[1])
         self.assertLess(len(kept), len(faces))
         self.assertGreaterEqual(len(kept), 8)
         np.testing.assert_allclose(weights[9:12], matrix[:3])
+        self.assertFalse(edge.any())
 
 
 if __name__ == '__main__':
