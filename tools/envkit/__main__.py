@@ -60,7 +60,7 @@ def command_props(args):
     found = reference.register(args.sets)
     for kind, rows in found['types'].items():
         print(kind + ': ' + ' '.join(rows['original'] + ['variant ' + key for key in rows['variant']] + ['same ' + key for key in rows['same']] + ['skip ' + key for key in rows[reference.SKIP]]))
-    print(f"{found['make']} to make, {found['reuse']} reused, {found[reference.SKIP]} not made")
+    print(f"{found['make']} to make, {found['built']} built in code, {found['reuse']} reused, {found[reference.SKIP]} not made")
 
 
 def command_reference(args):
@@ -265,13 +265,17 @@ def command_fittings(args):
 
 
 def command_built(args):
-    from . import built
+    from . import built, signs
     props = json.loads(Path(args.set).read_text(encoding='utf-8'))['props']
     unknown = sorted(set(args.prop) - set(props))
     require(not unknown, 'Not in the set: ' + ', '.join(unknown))
+    unsafe = sorted(name for name in props if reference.NAME.fullmatch(name) is None)  # a prop's name is its folder's
+    require(not unsafe, 'Built prop names must be safe IDs: ' + ', '.join(unsafe))
     for name in args.prop or props:
-        record = built.build(name, props[name], args.references, Path(args.output) / name)
-        print(json.dumps({'prop': name, 'shape': record['shape'], 'size': record['size'], 'folder': str(Path(args.output) / name)}), flush=True)
+        sign = isinstance(props[name], dict) and props[name].get('shape') == 'sign'  # a sign says what the game set copies: its height and lit boxes
+        record = (signs if sign else built).build(name, props[name], args.references, Path(args.output) / name)
+        print(json.dumps({'prop': name, 'shape': record['shape'], 'size': record['size'], **({'height': record['height'], 'lit': record['lit']} if sign else {}),
+                          'folder': str(Path(args.output) / name)}), flush=True)
 
 
 def ledger_path(args):

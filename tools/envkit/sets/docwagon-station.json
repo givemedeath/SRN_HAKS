@@ -17,7 +17,7 @@
     "bay-door": {"kind": "prop", "type": "dock-door", "variant": "Roller door lettered Ambulance Bay 01 with red beacons.", "subject": "ambulance bay roller door in a wall section", "box": [1206, 637, 1442, 825]},
     "bollards": {"kind": "prop", "type": "bollard", "same": "shiawase-substation/bollards", "subject": "pair of yellow and black safety bollards", "box": [15, 892, 159, 1030]},
     "drone-dock": {"kind": "prop", "type": "drone-dock", "same": "ares-depot/drone-dock", "subject": "drone docking post with two arms over a lit pad", "box": [165, 879, 357, 1032]},
-    "pylon-sign": {"kind": "prop", "type": "pylon-sign", "variant": "Branding: DocWagon wayfinding pylon.", "subject": "freestanding wayfinding pylon sign reading DocWagon", "box": [363, 873, 468, 1038]},
+    "pylon-sign": {"kind": "prop", "type": "pylon-sign", "variant": "Branding: DocWagon wayfinding pylon.", "subject": "freestanding wayfinding pylon sign reading DocWagon", "box": [363, 873, 468, 1038], "notes": "The sign reads DocWagon under its star-of-life emblem, then four lines, each with an arrow: CLINIC / TRIAGE, AMBULANCE BAY, HELIPAD and SERVICES."},
     "wall-sign": {"kind": "prop", "type": "storefront-sign", "variant": "Branding: lit DocWagon panel sign.", "subject": "wall-mounted lit sign reading DocWagon", "box": [468, 902, 628, 992]},
     "rooftop-unit": {"kind": "prop", "type": "rooftop-unit", "same": "ares-depot/rooftop-unit", "subject": "rooftop air-conditioning and communications unit with a dish", "box": [628, 878, 853, 1035]},
     "security-gate": {"kind": "prop", "type": "vehicle-gate", "same": "lone-star-precinct/vehicle-gate", "subject": "mesh security gate between two posts", "box": [853, 902, 1093, 1037]},
