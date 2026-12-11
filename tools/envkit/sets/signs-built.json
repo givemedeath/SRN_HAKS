@@ -21,6 +21,11 @@
    "reference": "aztechnology-compound--pylon-sign-s101-b0.png",
    "front": [[0.245, 0.06], [0.775, 0.115], [0.775, 0.8], [0.245, 0.8]]
   },
+  "casquilho-imports-storefront-sign": {
+   "shape": "sign", "of": "casquilho-imports/storefront-sign", "mount": "arm", "size": [1.3, 0.08, 0.75], "backing": true, "steel": [48, 44, 40],
+   "reference": "casquilho-imports--storefront-sign-s101-b0.png",
+   "front": [[0.17, 0.42], [0.94, 0.3], [0.95, 0.83], [0.18, 0.95]]
+  },
   "centennial-airport-airport-sign": {
    "shape": "sign", "of": "centennial-airport/airport-sign", "mount": "wall", "size": [3.5, 0.06, 1.0],
    "reference": "centennial-airport--airport-sign-s101-b0.png",
@@ -40,6 +45,11 @@
    "shape": "sign", "of": "coffin-hotel/neon-sign", "mount": "wall", "size": [2.0, 0.15, 2.0], "lit": "neon",
    "reference": "coffin-hotel--neon-sign-s101-b0.png",
    "front": [[0.08, 0.16], [0.895, 0.055], [0.895, 0.905], [0.08, 0.895]]
+  },
+  "docwagon-station-pylon-sign": {
+   "shape": "sign", "of": "docwagon-station/pylon-sign", "mount": "ground", "size": [1.3, 0.4, 2.6], "double": false, "lit": "face", "backing": true, "steel": [50, 52, 56],
+   "reference": "docwagon-station--pylon-sign-s101-b0.png",
+   "front": [[0.215, 0.09], [0.925, 0.13], [0.925, 0.945], [0.215, 0.97]]
   },
   "draco-foundation-wall-sign": {
    "shape": "sign", "of": "draco-foundation/wall-sign", "mount": "wall", "size": [2.6, 0.08, 0.9],
@@ -72,6 +82,11 @@
    "reference": "gridguide-center--monument-sign-s101-b0.png",
    "front": [[0.1, 0.13], [0.92, 0.24], [0.925, 0.615], [0.1, 0.595]],
    "foot": [[0.09, 0.7], [0.84, 0.705], [0.85, 0.93], [0.08, 0.93]]
+  },
+  "hargreaves-clinic-pylon-sign": {
+   "shape": "sign", "of": "hargreaves-clinic/pylon-sign", "mount": "ground", "size": [1.3, 0.35, 2.6], "double": false, "lit": "face", "backing": true, "steel": [70, 40, 52],
+   "reference": "hargreaves-clinic--pylon-sign-s101-b0.png",
+   "front": [[0.165, 0.045], [0.795, 0.045], [0.795, 0.9], [0.165, 0.925]]
   },
   "hargreaves-clinic-wall-sign": {
    "shape": "sign", "of": "hargreaves-clinic/wall-sign", "mount": "wall", "size": [3.0, 0.2, 1.2], "lit": "face",
@@ -139,6 +154,11 @@
    "reference": "neonet-hub--wall-sign-s101-b0.png",
    "front": [[0.085, 0.15], [0.955, 0.15], [0.955, 0.79], [0.085, 0.92]]
   },
+  "olympics-complex-event-display": {
+   "shape": "sign", "of": "olympics-complex/event-display", "mount": "feet", "size": [5.0, 0.3, 2.0], "double": false, "lit": "face", "clear": 0.5, "post": 0.25,
+   "reference": "olympics-complex--event-display-s101-b0.png",
+   "front": [[0.1, 0.08], [0.95, 0.2], [0.95, 0.745], [0.1, 0.715]]
+  },
   "olympics-complex-wayfinding-sign": {
    "shape": "sign", "of": "olympics-complex/wayfinding-sign", "mount": "posts", "size": [2.4, 0.06, 1.8], "double": false, "clear": 0.7,
    "reference": "olympics-complex--wayfinding-sign-s101-b0.png",
@@ -149,6 +169,11 @@
    "reference": "parking-garage--wall-sign-s101-b0.png",
    "front": [[0.09, 0.21], [0.95, 0.19], [0.95, 0.83], [0.09, 0.86]]
   },
+  "parking-garage-wayfinding-sign": {
+   "shape": "sign", "of": "parking-garage/wayfinding-sign", "mount": "ground", "size": [1.5, 0.5, 2.4], "double": false, "backing": true, "steel": [44, 44, 46],
+   "reference": "parking-garage--wayfinding-sign-s101-b0.png",
+   "front": [[0.19, 0.075], [0.935, 0.095], [0.935, 0.965], [0.19, 0.985]]
+  },
   "pcc-customs-pylon-sign": {
    "shape": "sign", "of": "pcc-customs/pylon-sign", "mount": "ground", "size": [1.4, 0.5, 2.2], "steel": [176, 150, 124],
    "reference": "pcc-customs--pylon-sign-s101-b0.png",
@@ -158,6 +183,11 @@
    "shape": "sign", "of": "pcc-customs/wall-sign", "mount": "wall", "size": [2.6, 0.2, 1.6], "lamp": true,
    "reference": "pcc-customs--wall-sign-s101-b0.png",
    "front": [[0.1, 0.13], [0.95, 0.19], [0.95, 0.82], [0.1, 0.88]]
+  },
+  "penrose-library-directory-board": {
+   "shape": "sign", "of": "penrose-library/directory-board", "mount": "wall", "size": [1.5, 0.06, 1.7],
+   "reference": "penrose-library--directory-board-s101-b0.png",
+   "front": [[0.045, 0.035], [0.955, 0.035], [0.955, 0.96], [0.045, 0.96]]
   },
   "penrose-library-info-totem": {
    "shape": "sign", "of": "penrose-library/info-totem", "mount": "ground", "size": [0.8, 0.3, 2.2],
@@ -198,6 +228,11 @@
    "shape": "sign", "of": "smuggling-tunnel/direction-sign", "mount": "wall", "size": [1.4, 0.04, 1.1],
    "reference": "smuggling-tunnel--direction-sign-s101-b0.png",
    "front": [[0.065, 0.095], [0.935, 0.095], [0.935, 0.89], [0.065, 0.89]]
+  },
+  "spiritech-facility-pylon-sign": {
+   "shape": "sign", "of": "spiritech-facility/pylon-sign", "mount": "ground", "size": [1.2, 0.35, 2.4], "double": false, "base": [1.4, 0.5, 0.15],
+   "reference": "spiritech-facility--pylon-sign-s101-b0.png",
+   "front": [[0.09, 0.11], [0.83, 0.07], [0.83, 0.855], [0.09, 0.885]]
   },
   "spiritech-facility-wall-sign": {
    "shape": "sign", "of": "spiritech-facility/wall-sign", "mount": "wall", "size": [3.0, 0.25, 1.4],
@@ -246,6 +281,16 @@
    "front": [[0.2, 0.1], [0.895, 0.06], [0.895, 0.865], [0.2, 0.865]],
    "foot": [[0.2, 0.88], [0.92, 0.875], [0.92, 0.93], [0.2, 0.935]]
   },
+  "ucas-checkpoint-wall-sign": {
+   "shape": "sign", "of": "ucas-checkpoint/wall-sign", "mount": "wall", "size": [2.8, 0.15, 1.5],
+   "reference": "ucas-checkpoint--wall-sign-s101-b0.png",
+   "front": [[0.05, 0.09], [0.955, 0.18], [0.955, 0.85], [0.05, 0.865]]
+  },
+  "union-station-transit-schedule": {
+   "shape": "sign", "of": "union-station/transit-schedule", "mount": "feet", "size": [2.4, 0.2, 2.0], "double": false, "lit": "face", "clear": 0.5, "post": 0.15,
+   "reference": "union-station--transit-schedule-s101-b0.png",
+   "front": [[0.18, 0.07], [0.955, 0.165], [0.955, 0.73], [0.18, 0.85]]
+  },
   "utility-hub-wall-sign": {
    "shape": "sign", "of": "utility-hub/wall-sign", "mount": "wall", "size": [2.6, 0.08, 1.4],
    "reference": "utility-hub--wall-sign-s101-b0.png",
@@ -265,6 +310,11 @@
    "shape": "sign", "of": "weekday-eclipse/branded-wall-sign", "mount": "wall", "size": [2.6, 0.3, 1.7], "lamp": true,
    "reference": "weekday-eclipse--branded-wall-sign-s101-b0.png",
    "front": [[0.09, 0.12], [0.97, 0.155], [0.97, 0.9], [0.09, 0.945]]
+  },
+  "wuxing-terminal-pylon-sign": {
+   "shape": "sign", "of": "wuxing-terminal/pylon-sign", "mount": "ground", "size": [0.9, 0.3, 3.0], "double": false, "base": [1.1, 0.5, 0.1],
+   "reference": "wuxing-terminal--pylon-sign-s101-b0.png",
+   "front": [[0.265, 0.05], [0.7, 0.05], [0.7, 0.895], [0.265, 0.88]]
   },
   "wuxing-terminal-wall-sign": {
    "shape": "sign", "of": "wuxing-terminal/wall-sign", "mount": "wall", "size": [3.2, 0.25, 1.1], "lit": "face",
