@@ -66,8 +66,9 @@ AUTO_STEMS = {stem: tuple([*(pilot.AUTO if stem == 'fire_rfl' else ()),
               for stem in {'fire_rfl', *(pilot.CLIPS[spec['source']] for spec in SINGLE_BURSTS.values())}}
 # Clips a gun part plays beyond its own stem's, by model name. SR_NWN's stocked SMGs (Uzi IV, HK-227X) are base 6 on
 # the AK-98's parts 15/15/15, so the AK top part also carries the SMG single, burst and ten-round clips SR maps for
-# them (EA23 sitting r1, 2026-12-03). Checked by `firearm_clip_coverage.py`.
-EXTRA_CLIPS = {'wbwxh_t_015': ('fire_smgs', 'fire_smgb', 'fire_smgt')}
+# them (EA23 sitting r1, 2026-12-03). Checked by `firearm_clip_coverage.py`. Their own published parts, the Uzi IV's
+# 019 (wave 7) and the HK-227X's 027 (wave 9), carry the same clips.
+EXTRA_CLIPS = dict.fromkeys(('wbwxh_t_015', 'wbwxh_t_019', 'wbwxh_t_027'), ('fire_smgs', 'fire_smgb', 'fire_smgt'))
 # Dual fire: (clip stem, right-hand kicks, left-hand kicks) per dual clip. Each gun is its own model, so each fires on
 # its own hand's kicks. Dual clips are shared by Fit and Large, so they have no `l` slots.
 DUAL = {'fire_pst': (('fire_dpst', (.5,), (.73,)), ('fire_dpstb', *pilot.BURSTS['fire_dpstb']['kicks'])),

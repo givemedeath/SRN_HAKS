@@ -88,13 +88,12 @@ class RepositoryManifestTests(unittest.TestCase):
         self.assertEqual(items['sr4-steyr-tmp-351213c494']['borrowedPlaceholders'],
                          ['iwbwsl_m_019.tga', 'iwbwsl_t_019.tga', 'wbwsl_m_019.mdl', 'wbwsl_t_019.mdl'])
         self.assertEqual(items['sr4-colt-manhunter-c3eaecaa8e']['borrowedPlaceholders'], [])
-        # Every later gun hides behind the one shared pair of its carrier (itemkit firearms.SHARED_PLACEHOLDER, LONGARM_PLACEHOLDER).
-        sling = ['iwbwsl_m_011.tga', 'iwbwsl_t_011.tga', 'wbwsl_m_011.mdl', 'wbwsl_t_011.mdl']
-        longarm = ['iwbwxh_b_015.tga', 'iwbwxh_m_015.tga', 'wbwxh_b_015.mdl', 'wbwxh_m_015.mdl']
-        self.assertEqual({k: i['borrowedPlaceholders'] for k, i in items.items()
-                          if i['borrowedPlaceholders'] and k != 'sr4-steyr-tmp-351213c494'},
-                         {'sr4-ruger-super-warhawk-cd335c435c': sling, 'sr4-hk-227x-c4eb1bc311': longarm,
-                          'sr4-ares-alpha-2dc3adcd7a': longarm, 'sr4-ranger-arms-sm-4-ed0a553276': longarm})
+        # Every gun borrows exactly the parts its publication record declares, with their icons.
+        declared = {i['id']: i.get('sharedPlaceholders', []) for i in crm.load_json(crm.PUBLICATION)['items']}
+        for k, i in items.items():
+            self.assertEqual(i['borrowedPlaceholders'],
+                             sorted([*declared[k], *('i' + n[:-4] + '.tga' for n in declared[k])]), k)
+        self.assertGreater(sum(1 for i in items.values() if i['borrowedPlaceholders']), 1)
 
     def test_an_undeclared_hidden_part_of_another_item_is_not_borrowed(self):
         from unittest.mock import patch
@@ -173,10 +172,9 @@ class RepositoryManifestTests(unittest.TestCase):
 
     def test_sling_is_flagged_and_loads_table_pack(self):
         sling = [i for i in self.manifest['items'] if i['slingRelevant']]
-        self.assertEqual({i['id'] for i in sling}, {'colt-l36-pistol','ingram-smartgun-x','sr4-ares-predator-iv-3ab64906ed',
-                                                    'sr4-fichetti-security-600-186f9abc33','sr4-yamaha-pulsar-4ec98e3ab9','sr4-hk-mp-5-tx-ade01f2396',
-                                                    'sr4-colt-manhunter-c3eaecaa8e','sr4-steyr-tmp-351213c494',
-                                                    'sr4-ruger-super-warhawk-cd335c435c'})
+        pistols = {i['id'] for i in crm.load_json(crm.PUBLICATION)['items'] if i['family'] == 'F7'}
+        self.assertEqual({i['id'] for i in sling}, pistols)
+        self.assertIn('colt-l36-pistol', pistols)
         self.assertIn('srn_2da', sling[0]['packs'])
         roles = {r['row']: r['role'] for r in self.manifest['tables'][0]['rows']}
         self.assertIn('sling ammunition', roles[27])
