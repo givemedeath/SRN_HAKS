@@ -132,7 +132,7 @@ def load_set(path):
         require(RESKIN not in asset or asset['kind'] == 'building' and SKIP in asset and isinstance(asset[RESKIN], str) and NAME.fullmatch(asset[RESKIN]) is not None
                 and asset[RESKIN] != Path(path).stem,
                 'reskin names, by its set\'s file name, the made building that a skipped building view is a retexture of (another set\'s): ' + name)
-        require(asset['kind'] != 'building' or RESKIN in asset or not str(asset.get(SKIP, '')).startswith(RESKINNED),
+        require(asset['kind'] != 'building' or RESKIN in asset or not str(asset.get(SKIP, '')).lower().startswith(RESKINNED.lower()),
                 f'A building view skipped as a reskin ("{RESKINNED} ...") names the set of the made building: "reskin": "<set>": ' + name)
         for taken in (asset.get('cut'), asset.get('turn')):  # a view drawn from another is not made where that one is not; each is read, should a view state both
             require(SKIP in asset or not isinstance(taken, dict) or not isinstance(taken.get('from'), str) or SKIP not in data['assets'].get(taken['from'], {}),

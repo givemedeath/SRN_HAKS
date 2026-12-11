@@ -441,7 +441,19 @@ copies the made model's source for it.
   generator models a sign's lettering 3 to 5 cm proud of its board, and the old name then shows through any picture
   laid over it, by its edges in daylight and by its shadows at night (user, 2026-12-11: "I can still see some Ares
   sign text via the geometry of the sign", on the first build, which had only the decals). Every sign board that
-  takes a decal is pressed. This is the one way a reskin's mesh differs from the made model's.
+  takes a decal is pressed. A face pressed whole into the board is wound to look as the board does: the letters'
+  sides and undercuts came to lie in it turned over, and the game draws no face from behind, so each was a hole in
+  the new sign (47 on one board).
+- `board` makes a sign board one clean panel: `{"box": ..., "facing": [0, 1, 0]}`, with the box and facing of a decal
+  that fills it. A generator cuts its picture into pieces along the edges of what it modelled and packs them with
+  nothing between, so a board that had a name on it is hundreds of pieces cut along the letters (1,128 faces for the
+  depot's front sign). Whatever is drawn over them, the game blends each piece's edge with its neighbour once the
+  wall is far enough off to be drawn from the picture at half size, and the old name's outline is back, faintly
+  (user, 2026-12-11, of a build whose mesh was flat and whose picture was clean at full size: "still barely
+  visible"). The board's faces are taken away and a grid of flat pieces laid over its rectangle, each with a block
+  of the picture to itself, at 64 texels a metre or the wall's own if that is more. Every sign board that had
+  lettering modelled on it takes one; a small plate (the pillar and tower emblems) does without. With `press`, this
+  is how a reskin's mesh differs from the made model's.
 - Another company's mark is covered or taken out, never left: a decal over it (the sign boards; a plate with the
   emblem over each Ares triangle), `paint` under a decal that does not cover it all (the board is painted first,
   then the picture is held in it), or `paint` in the wall's own grey over a small mark (the faint triangle on a
@@ -756,6 +768,11 @@ spacing alone: `envkit onboard layout --set <set file>` writes it again as the k
   decal; a decal now refuses a wall of which more than 3% still stands out of its plane (`convert.relief_under`), and
   evens out the other maps under itself. A straight-on render does not show it: look from a raking angle and by
   night. See "A building in another company's livery".
+- **The old name is still faintly there, flat mesh and clean picture notwithstanding** (the same three, 2026-12-11:
+  user, "still barely visible", twice). Two causes, neither seen in a render: faces the press left turned over, which
+  the game does not draw (fixed in `pressed`), and the board's texture cut into pieces along the old letters, whose
+  edges blend with their neighbours at a distance. Give the sign a `board`. Judge it in the client, from the
+  distance a player stands at, with the captures' contrast raised.
 - **Streaks tear through a reskin's new lettering** (the same three, 2026-12-11: user, "still some defects with the
   signs"). The sides of the pressed letters are left as strips thinner than a texel of the retouching's map, which
   kept the old sign's colours. A decal is now also laid face by face at the picture's own size on whatever lies in

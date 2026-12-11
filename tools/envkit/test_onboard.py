@@ -203,6 +203,9 @@ class OnboardTests(unittest.TestCase):
         found = lambda: {title: rows for title, rows in onboard.audit(self.sets, self.sheets)['findings'].items() if 'reskin' in title}
         self.assertEqual(onboard.revise(self.decide('yard/building-hero | -Reskin of the made dock building. | reskin dock\n'), self.sets), ['yard'])
         self.assertIn('"skip": "Reskin of the made dock building.", "reskin": "dock", ', yard.read_text(encoding='utf-8'))  # in the layout's order
+        onboard.revise(self.decide('yard/building-hero | reskin dock | -The dock building in this yard\'s livery.\n'), self.sets)  # whichever is written first (review, 2026-12-11)
+        self.assertEqual(json.loads(yard.read_text(encoding='utf-8'))['assets']['building-hero']['reskin'], 'dock')
+        onboard.revise(self.decide('yard/building-hero | -Reskin of the made dock building. | reskin dock\n'), self.sets)
         self.assertEqual(found(), {'reskin of a building no plan makes': ['yard: dock']})  # it is owed a building, and waits
         plan = self.sets / 'dock-meshy.json'; plan.write_text(json.dumps({'set': 'dock', 'prefix': 'dk', 'props': {}}), encoding='utf-8')
         self.assertEqual(found(), {'reskin of a building no plan makes': ['yard: dock']})  # a plan of props makes none

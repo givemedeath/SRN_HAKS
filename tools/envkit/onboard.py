@@ -282,7 +282,7 @@ def revise(decisions, sets):
             key = f'{name}/{asset_name}'
             if asset.get('type') in renames:
                 asset['type'] = renames[asset['type']]
-            for action in todo.get(key, []):
+            for action in sorted(todo.get(key, []), key=lambda action: action.startswith('reskin ')):  # a reskin last: the reason a view is not made takes an earlier one off
                 done.add(key); require(asset['kind'] == 'prop' or action.startswith(('box ', '-', 'reskin ')) or action == '^', 'A building view has its box to change, whether it is made (-why, ^) and what it is a reskin of (reskin set): ' + key)
                 if action.startswith('box '):
                     asset['box'] = _box(action[4:], key)

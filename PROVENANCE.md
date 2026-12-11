@@ -620,8 +620,10 @@ the sign faces were drawn with Codex CLI's image generation from crops of the pr
 Errant and ZDF concept sheets, and each emblem is cut from its company's main sign face. No Ares mark is left on
 any of the three: the generator had modelled the Ares lettering 3 to 5 cm proud of the sign boards, which showed
 through the first build's new signs in the client (user, 2026-12-11), so the four sign boards and the two pillar
-plates are pressed flat in the mesh and the roughness and metal are evened out under each picture. That is the
-only difference between these meshes and the depot's. The depot's master model was restored, hash-checked, from
+plates are pressed flat in the mesh and the roughness and metal are evened out under each picture. The four sign
+boards are each one clean panel besides (`board`): the generator had cut their texture into hundreds of pieces along
+the Ares letters, whose outlines came back faintly at a distance under any picture (user, 2026-12-11). Those are the
+only differences between these meshes and the depot's. The depot's master model was restored, hash-checked, from
 the project's archive (`envkit-asset-sheets-worktree-ignored-2026-11-17-v1`).
 
 <!-- srn-size-exception {"path":"srn_t_common/ek_es_post_n.dds","reason":"The Eagle Security reskin's relief map at 4096, as its colour is (user, 2026-11-17: \"Yes, full 4K normals\"); 22,369,776 bytes, below GitHub's hard limit."} -->

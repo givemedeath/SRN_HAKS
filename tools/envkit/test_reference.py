@@ -217,6 +217,7 @@ class SetTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, pattern):
                 reference.load_set(self.write(bad))
         refused('names the set of the made building', views[0], reskin=None)  # "Reskin of ..." says it is one
+        refused('names the set of the made building', views[0], reskin=None, skip='reskin of the made depot.')  # however it is written
         refused('reskin names', views[0], reskin='Ares Depot'); refused('reskin names', views[0], reskin='set')  # a safe name, and not its own set (set.json)
         refused('reskin names', 'trash-can', skip='Stock placeable.', reskin='ares-depot')  # a building view's alone
         plain = json.loads(json.dumps(good))

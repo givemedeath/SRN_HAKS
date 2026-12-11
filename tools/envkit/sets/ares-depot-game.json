@@ -31,6 +31,11 @@
       {"part": "rear plate, over the red triangles, what the Ares mark stands out of it pressed flat", "box": [[-8.2, -9.6, 5.27], [-4.7, -7.0, 7.43]], "facing": [0, -1, 0], "depth": 0.12},
       {"part": "east gate pillar plate, over the Ares triangle, what the Ares mark stands out of it pressed flat", "box": [[3.9299999999999997, 7.5, 2.6], [5.05, 10.6, 3.64]], "facing": [0, 1, 0], "depth": 0.12},
       {"part": "west gate pillar plate, over the Ares triangle, what the Ares mark stands out of it pressed flat", "box": [[-4.9, 7.5, 2.63], [-3.81, 10.6, 3.67]], "facing": [0, 1, 0], "depth": 0.12}
+    ], "board": [
+      {"part": "front sign, one clean panel in place of the pieces cut along the Ares lettering", "box": [[-4.43, 6.0, 5.25], [3.2, 10.6, 7.5]], "facing": [0, 1, 0]},
+      {"part": "front sign, second panel, one clean panel in place of the pieces cut along the Ares lettering", "box": [[-8.1, 6.0, 5.28], [-4.45, 10.6, 7.6]], "facing": [0, 1, 0]},
+      {"part": "rear sign, one clean panel in place of the pieces cut along the Ares lettering", "box": [[-4.62, -9.6, 5.3], [2.85, -7.0, 7.48]], "facing": [0, -1, 0]},
+      {"part": "rear plate, over the red triangles, one clean panel in place of the pieces cut along the Ares lettering", "box": [[-8.2, -9.6, 5.27], [-4.7, -7.0, 7.43]], "facing": [0, -1, 0]}
     ], "decal": [
       {"part": "front sign", "box": [[-4.43, 6.0, 5.25], [3.2, 10.6, 7.5]], "facing": [0, 1, 0], "image": "eagle-security-main.png", "fit": "fill"},
       {"part": "front sign, second panel", "box": [[-8.1, 6.0, 5.28], [-4.45, 10.6, 7.6]], "facing": [0, 1, 0], "image": "eagle-security-second.png", "fit": "fill"},
@@ -53,6 +58,11 @@
       {"part": "rear plate, over the red triangles, what the Ares mark stands out of it pressed flat", "box": [[-8.2, -9.6, 5.27], [-4.7, -7.0, 7.43]], "facing": [0, -1, 0], "depth": 0.12},
       {"part": "east gate pillar plate, over the Ares triangle, what the Ares mark stands out of it pressed flat", "box": [[3.9299999999999997, 7.5, 2.6], [5.05, 10.6, 3.64]], "facing": [0, 1, 0], "depth": 0.12},
       {"part": "west gate pillar plate, over the Ares triangle, what the Ares mark stands out of it pressed flat", "box": [[-4.9, 7.5, 2.63], [-3.81, 10.6, 3.67]], "facing": [0, 1, 0], "depth": 0.12}
+    ], "board": [
+      {"part": "front sign, one clean panel in place of the pieces cut along the Ares lettering", "box": [[-4.43, 6.0, 5.25], [3.2, 10.6, 7.5]], "facing": [0, 1, 0]},
+      {"part": "front sign, second panel, one clean panel in place of the pieces cut along the Ares lettering", "box": [[-8.1, 6.0, 5.28], [-4.45, 10.6, 7.6]], "facing": [0, 1, 0]},
+      {"part": "rear sign, one clean panel in place of the pieces cut along the Ares lettering", "box": [[-4.62, -9.6, 5.3], [2.85, -7.0, 7.48]], "facing": [0, -1, 0]},
+      {"part": "rear plate, over the red triangles, one clean panel in place of the pieces cut along the Ares lettering", "box": [[-8.2, -9.6, 5.27], [-4.7, -7.0, 7.43]], "facing": [0, -1, 0]}
     ], "decal": [
       {"part": "front sign", "box": [[-4.43, 6.0, 5.25], [3.2, 10.6, 7.5]], "facing": [0, 1, 0], "image": "knight-errant-main.png", "fit": "fill"},
       {"part": "front sign, second panel", "box": [[-8.1, 6.0, 5.28], [-4.45, 10.6, 7.6]], "facing": [0, 1, 0], "image": "knight-errant-second.png", "fit": "fill"},
@@ -73,6 +83,11 @@
       {"part": "rear plate, over the red triangles, what the Ares mark stands out of it pressed flat", "box": [[-8.2, -9.6, 5.27], [-4.7, -7.0, 7.43]], "facing": [0, -1, 0], "depth": 0.12},
       {"part": "east gate pillar plate, over the Ares triangle, what the Ares mark stands out of it pressed flat", "box": [[3.9299999999999997, 7.5, 2.6], [5.05, 10.6, 3.64]], "facing": [0, 1, 0], "depth": 0.12},
       {"part": "west gate pillar plate, over the Ares triangle, what the Ares mark stands out of it pressed flat", "box": [[-4.9, 7.5, 2.63], [-3.81, 10.6, 3.67]], "facing": [0, 1, 0], "depth": 0.12}
+    ], "board": [
+      {"part": "front sign, one clean panel in place of the pieces cut along the Ares lettering", "box": [[-4.43, 6.0, 5.25], [3.2, 10.6, 7.5]], "facing": [0, 1, 0]},
+      {"part": "front sign, second panel, one clean panel in place of the pieces cut along the Ares lettering", "box": [[-8.1, 6.0, 5.28], [-4.45, 10.6, 7.6]], "facing": [0, 1, 0]},
+      {"part": "rear sign, one clean panel in place of the pieces cut along the Ares lettering", "box": [[-4.62, -9.6, 5.3], [2.85, -7.0, 7.48]], "facing": [0, -1, 0]},
+      {"part": "rear plate, over the red triangles, one clean panel in place of the pieces cut along the Ares lettering", "box": [[-8.2, -9.6, 5.27], [-4.7, -7.0, 7.43]], "facing": [0, -1, 0]}
     ], "decal": [
       {"part": "front sign", "box": [[-4.43, 6.0, 5.25], [3.2, 10.6, 7.5]], "facing": [0, 1, 0], "image": "zdf-main.png", "fit": "fill"},
       {"part": "front sign, second panel", "box": [[-8.1, 6.0, 5.28], [-4.45, 10.6, 7.6]], "facing": [0, 1, 0], "image": "zdf-second.png", "fit": "fill"},

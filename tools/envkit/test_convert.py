@@ -239,6 +239,18 @@ class ConvertTests(unittest.TestCase):
         self.assertEqual(sorted(set(np.round(convert.pressed(vertices, normals, uvs, faces, [{**part, 'depth': 0.4}])[0][:, 1], 6))), [0.0])
         with self.assertRaisesRegex(ValueError, 'faces the way'):
             convert.pressed(vertices, normals, uvs, faces, [{**part, 'facing': [0, -1, 0]}])
+        # The underside of a letter, looking back at the board, comes to lie in it turned over: the game would draw a hole
+        # there, the old name's outline (user, 2026-12-11: "ares is still barely visible"). It is wound to look as the board does.
+        under = np.vstack([faces, [[4, 5, 6]]]); points, _, _, kept = convert.pressed(vertices, normals, uvs, under, [part])
+        corners = points[kept]; looks = np.cross(corners[:, 1] - corners[:, 0], corners[:, 2] - corners[:, 0])[:, 1]
+        self.assertEqual(len(kept), 7); self.assertTrue((looks > 0).all())
+        # A face of no area outside the boxes is none of the press's to take away.
+        self.assertEqual(len(convert.pressed(np.vstack([vertices, [[9, 9, 9]]]), np.vstack([normals, [[0, 1, 0]]]), np.vstack([uvs, [[0, 0]]]), np.vstack([faces, [[16, 16, 16]]]), [part])[3]), 7)
+        # A wall is measured along its own normal: one that leans 14 degrees from the way stated lies wholly in its plane (review, 2026-12-11).
+        lean = np.radians(14); tilt = np.array([[1, 0, 0], [0, np.cos(lean), np.sin(lean)], [0, -np.sin(lean), np.cos(lean)]])
+        normal, level = convert.wall(points @ tilt.T, kept, {'box': [[-2.1, -1.0, -0.6], [2.1, 1.0, 2.1]], 'facing': [0, 1, 0]})
+        np.testing.assert_allclose(normal, tilt @ [0, 1, 0], atol=1e-9); self.assertAlmostEqual(level, 0.0, places=9)
+        self.assertIsNone(convert.wall(points, kept, {**part, 'facing': [0, -1, 0]}))
         # A decal is refused on a board whose lettering still stands in the mesh, and taken once it is pressed (or stated as meant).
         from unittest import mock
         from PIL import Image
@@ -250,6 +262,26 @@ class ConvertTests(unittest.TestCase):
                 convert.retouch(picture, vertices, spread, faces, decal=[{**part, 'image': 'mark.png'}])
             convert.retouch(picture, vertices, spread, faces, decal=[{**part, 'image': 'mark.png', 'relief': True}])
             flat = convert.pressed(vertices, normals, spread, faces, [part]); convert.retouch(picture, flat[0], flat[2], flat[3], decal=[{**part, 'image': 'mark.png'}])
+
+    def test_a_sign_board_is_made_one_clean_panel_with_a_block_of_the_picture_to_itself(self):
+        """The Ares Depot's reskins (user, 2026-12-11, "still barely visible"): the board's picture was cut into pieces along the old letters, and each piece's edge blends with its neighbour's at a distance."""
+        # A board 4 by 2 looking along +Y, cut into four faces whose picture is the top left of a 1024 picture at 64 texels a metre; a face that reaches past the box is left.
+        vertices = np.array([[-2, 0, 0], [0, 0, 0], [2, 0, 0], [-2, 0, 2], [0, 0, 2], [2, 0, 2], [3, 0, 0], [3, 0, 2]], float); quad = lambda a, b, c, d: [[a, c, b], [a, d, c]]
+        faces = np.array(quad(0, 1, 4, 3) + quad(1, 2, 5, 4) + quad(2, 6, 7, 5)); normals = np.tile([0.0, 1.0, 0.0], (len(vertices), 1))
+        uvs = np.array([[(2 - point[0]) / 16, (2 - point[2]) / 16] for point in vertices]); part = {'box': [[-2.0, -0.5, 0.0], [2.0, 0.5, 2.0]], 'facing': [0, 1, 0]}
+        points, turned, spots, kept = convert.boarded(vertices, normals, uvs, faces, [part], 1024)
+        self.assertEqual(len(kept), 4)  # the face past the box, and the panel in one piece
+        panel = kept[(np.abs(points[kept][:, :, 1] - convert.BOARD_PROUD) < 1e-9).all(1)]; self.assertEqual(len(panel), 2)
+        corners = points[panel]; self.assertTrue((np.cross(corners[:, 1] - corners[:, 0], corners[:, 2] - corners[:, 0])[:, 1] > 0).all())  # it looks as the board did
+        np.testing.assert_allclose([points[panel][..., 0].min(), points[panel][..., 0].max(), points[panel][..., 2].min(), points[panel][..., 2].max()], [-2, 2, 0, 2], atol=1e-9)
+        block = spots[panel].reshape(-1, 2) * 1024; low, high = block.min(0), block.max(0); np.testing.assert_allclose(high - low, [256, 128], atol=1e-6)  # 64 texels a metre
+        rest = spots[np.setdiff1d(kept.reshape(-1), panel.reshape(-1))] * 1024  # what the face left shows: none of it within the block or the texels kept clear round it
+        self.assertFalse(((rest > low - convert.BOARD_PAD + 1) & (rest < high + convert.BOARD_PAD - 1)).all(1).any())
+        self.assertTrue((low >= convert.BOARD_PAD - 1e-6).all() and (high <= 1024 - convert.BOARD_PAD + 1e-6).all())
+        with self.assertRaisesRegex(ValueError, 'faces the way'):
+            convert.boarded(vertices, normals, uvs, faces, [{**part, 'facing': [0, -1, 0]}], 1024)
+        with self.assertRaisesRegex(ValueError, 'no room'):  # a picture all of which is shown already
+            convert.boarded(vertices, normals, np.array([[(3 - point[0]) / 5, (2 - point[2]) / 2] for point in vertices]), faces, [part], 64)
 
     def test_a_pattern_is_smoothed_off_a_surface_and_its_tones_are_left(self):
         """The Ares Depot's wall came back with its fence's chain-link painted on it (seen in the client, 2026-11-11)."""
@@ -535,7 +567,7 @@ class ConvertTests(unittest.TestCase):
             self.assertEqual(other['paint'], [*made['paint'], *livery['paint']]); self.assertEqual(other['decal'], livery['decal'])
             self.assertEqual(other['tiles'], {**group, 'group': 'Other', 'label': 'Other 3x3'}); self.assertEqual(other['reskin'], 'ek_x')
             self.assertNotIn('recolour', models['ek_x']); self.assertNotEqual(convert.stated(other), convert.stated(models['ek_x']))
-            for wrong, told in (({**livery, 'height': 4.0}, 'states its livery'), ({**livery, 'reskin': 'ek_none'}, 'names another model'), ({**livery, 'reskin': 'ek_z'}, 'names another model'),
+            for wrong, told in (({**livery, 'height': 4.0}, 'states its livery'), ({**livery, 'source': 'x', 'height': 4.0}, 'states its livery'), ({**livery, 'board': [{'box': box, 'facing': [0, 1, 0]}]}, 'a wall that a decal fills'), ({**livery, 'reskin': 'ek_none'}, 'names another model'), ({**livery, 'reskin': 'ek_z'}, 'names another model'),
                                 ({'reskin': 'ek_x', 'tiles': livery['tiles']}, 'livery of its own'), ({key: value for key, value in livery.items() if key != 'tiles'}, 'states its own group and label'),
                                 ({**livery, 'tiles': {**livery['tiles'], 'fade': 2.0}}, 'states its own group and label'), ({**livery, 'decal': [{**livery['decal'][0], 'image': 'none.png'}]}, 'no livery picture')):
                 write({'ek_x': made, 'ek_z': wrong})
