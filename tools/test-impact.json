@@ -7094,6 +7094,10 @@
     "tools/itemkit/test_combat_clip_pilot.py": [
       "srn_body"
     ],
+    "tools/itemkit/test_firearm_clip_coverage.py": [
+      "srn_body",
+      "srn_weapon"
+    ],
     "tools/itemkit/test_firearm_fx_pilot.py": [
       "srn_body",
       "srn_weapon"
