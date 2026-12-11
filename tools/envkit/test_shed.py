@@ -83,6 +83,16 @@ class ShedTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, 'background'):
                 shed.maps(wide, images)
 
+    def test_a_wall_carried_past_its_picture_is_refused(self):
+        tall = spec(); tall['faces']['front']['corners'] = [[0.1, 0.1], [0.9, 0.1], [0.9, 0.9], [0.1, 0.9]]  # its peak lies above the picture
+        with tempfile.TemporaryDirectory() as folder:
+            pictures(folder); red = Image.new('RGB', (400, 400), (200, 30, 30)); ImageDraw.Draw(red).rectangle([0, 0, 399, 5], fill='white')
+            colour, past = shed.face_picture('front', tall, red)
+            self.assertGreater(past, shed.BACKGROUND)  # what the picture does not hold counts as background, not as wall
+            images = {face: Image.open(Path(folder) / tall['faces'][face]['reference']).convert('RGB') for face in shed.FACES}
+            with self.assertRaisesRegex(ValueError, 'background'):
+                shed.maps(tall, {**images, 'front': red})
+
     def test_check_refuses_what_it_cannot_build(self):
         shed.check('good', spec()); peaked = spec(); peaked['faces']['front']['peak'] = [0.5, 0.1]; shed.check('good', peaked)
         low = spec(size=[8.0, 12.0, 5.0, 5.0]); sided = spec(); sided['faces']['side']['peak'] = [0.5, 0.1]

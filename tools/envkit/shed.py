@@ -71,16 +71,17 @@ def layout(spec, size=SIZE):
     return packed(low), low
 
 
-def _carry(image, quad, target, wide, high, resample=None):
+def _carry(image, quad, target, wide, high, resample=None, fill=None):
     """`image` pulled square as a `high` by `wide` array (0-1), such that the points `quad` (pixels of the image) land
     on the points `target` (pixels of the result): four of them exactly, more as nearly as one plane can. The rest of
-    the result is the same plane carried on."""
+    the result is the same plane carried on, and what it carries in from past the picture's edge is `fill` (black, unless
+    stated)."""
     from PIL import Image
     rows, values = [], []
     for (x, y), (u, v) in zip(target, quad):
         rows += [[x, y, 1, 0, 0, 0, -u * x, -u * y], [0, 0, 0, x, y, 1, -v * x, -v * y]]; values += [u, v]
     coefficients = np.linalg.lstsq(np.array(rows, float), np.array(values, float), rcond=None)[0].tolist()  # exact for four points
-    found = image.transform((wide, high), Image.Transform.PERSPECTIVE, coefficients, Image.Resampling.BICUBIC if resample is None else resample)
+    found = image.transform((wide, high), Image.Transform.PERSPECTIVE, coefficients, Image.Resampling.BICUBIC if resample is None else resample, fillcolor=fill)
     return np.asarray(found, float) / 255
 
 
@@ -128,7 +129,7 @@ def face_picture(name, spec, image):
     if 'peak' in face:  # a fifth point steadies the plane where the four corners alone set the gable's peak off centre
         quad = np.vstack([quad, np.asarray(face['peak'], float) * np.array(image.size, float)]); target.append((wide / 2, 0))
     colour = _carry(image.convert('RGB'), quad, target, wide, high)
-    ground = _carry(Image.fromarray((~local.subject(image)).astype(np.uint8) * 255, 'L'), quad, target, wide, high, Image.Resampling.BILINEAR) > 0.5
+    ground = _carry(Image.fromarray((~local.subject(image)).astype(np.uint8) * 255, 'L'), quad, target, wide, high, Image.Resampling.BILINEAR, fill=255) > 0.5  # past the picture's edge there is no wall either
     inside = gable(wide, high, spec) if name in ('front', 'rear') else np.ones((high, wide), bool)
     past = float((ground & inside).sum() / inside.sum())
     if name in ('front', 'rear'):  # each row's wall carried out to the picture's edges
