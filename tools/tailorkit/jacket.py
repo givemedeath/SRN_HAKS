@@ -54,11 +54,14 @@ SNUG = ((0.05, 0.05, 0.25), (0.02, 0.04, 0.35), (0.03, 0.05, 0.3), (0.012, 0.03,
 RAISED = np.array([[0.58, -0.24, 0.78], [0.28, -0.84, -0.47], [0.77, 0.49, -0.41]])
 TWISTED = np.array([[0.839, -0.545, 0.0], [0.545, 0.839, 0.0], [0.0, 0.0, 1.0]])  # twisted in as the women stand
 # (pause1's left arm, 33 degrees), where the back of the shoulder stood out, a torn fold (pfd0, pfg2, 2026-12-11)
+# swung back as a walk's back stroke, where the shirt came through the front of the shoulder (pfg2, 2026-12-11)
+SWUNG = np.array([[0.941, 0.287, 0.181], [-0.331, 0.896, 0.297], [-0.077, -0.339, 0.937]])
 # the turns of an arm the armholes are evened in (`armholes_evened`) before hanging, and rounds
 ARMHOLE_POSES = ((RAISED, 10), (TWISTED, 18))
 RIM_EVEN = 12  # rounds (`rim_evened`)
 DRAPED = (0.03, (0.5, 1.05))  # (`draped`): off a deep bust the fronts stood up clear of the collarbones (pfd0, 2026-12-11)
 LINED_ENDS = 0.04  # metres from an open jacket's hem where its level faces, turned in, are not lined
+HEM_TURNED = (0.015, 0.02, 0.09)  # metres in from an open jacket's fronts at the hem (`hem_turned`)
 YOKE = 0.12  # metres round its collar it is lined behind too
 CHESTED = (0.45, 0.95)  # (`chested`): eased as far as the collar, the jacket's shoulders sank into the shirt with the arms up
 COLLAR_HELD = 0.06  # metres round the collar what eases the shoulders leaves alone (`collared`): it sank into its own neck
@@ -1111,6 +1114,30 @@ def rims(faces):
     return edges[counts[back.ravel()] == 1]
 
 
+def hem_turned(vertices, faces, torso, on_arm, matrix, turned=HEM_TURNED):
+    """(vertices, faces, matrix): an open jacket's fronts turned in at the hem at most `turned[0]` + `turned[1]`, each
+    point moved taking its wall's weights, the faces past `turned[2]` dropped: the donor's hem is shut across with a
+    floor, whose cut ends stood out past the fronts' corners as spikes (pfg2, 2026-12-11)."""
+    vertices = np.array(vertices, float)
+    low = (vertices[:, 2] < vertices[:, 2].min() + 3 * LINED_ENDS) & (on_arm < 0.3) & (vertices[:, 1] > torso[1])
+    here = np.flatnonzero(low)
+    around = scipy.spatial.cKDTree(vertices[here][:, :1]).query_ball_point(vertices[here][:, :1], 0.02)
+    inset = np.zeros(len(vertices))
+    walls = [vertices[here[k]] for k in around]
+    inset[here] = [near[near[:, 2] < near[:, 2].min() + LINED_ENDS, 1].max() for near in walls] - vertices[here, 1]
+    down = _unit(np.cross(vertices[faces[:, 1]] - vertices[faces[:, 0]], vertices[faces[:, 2]] - vertices[faces[:, 0]]))[:, 2] < -0.7
+    floor = low & np.isin(np.arange(len(vertices)), faces[down]) & (vertices[:, 2] < vertices[:, 2].min() + 2 * LINED_ENDS)
+    deep = low[faces].any(axis=1) & down & ((inset[faces].max(axis=1) > turned[2]) | ~low[faces].all(axis=1)) \
+        & (vertices[faces].mean(axis=1)[:, 2] < vertices[:, 2].min() + LINED_ENDS)
+    far = floor & (inset > turned[0])
+    vertices[far, 1] += (inset[far] - turned[0]) - turned[1] * (1.0 - np.exp(-(inset[far] - turned[0]) / turned[1]))
+    wall = np.flatnonzero(low & ~far & (inset < turned[0]))
+    matrix = np.array(matrix, float)
+    if far.any() and len(wall):
+        matrix[far] = matrix[wall[scipy.spatial.cKDTree(vertices[wall]).query(vertices[far])[1]]]
+    return vertices, faces[~deep], matrix
+
+
 def lined_front(vertices, faces, torso, on_arm, marked, gap=shell.GAP):
     """(vertices, faces, lining, source): an open jacket with its front panels lined `gap` inside, as `shell.lined`
     lines a whole robe, and the lining joined to the shell along each front's edge; the back and sleeves, unseen
@@ -1209,9 +1236,14 @@ def made(base_mesh, body_pack, body, outfit=None, open_front=False):
         vertices, record['apronClear'] = apron_clear(vertices, faces, frames, bones, matrix, bind, apron)
     if open_front:  # off the shirt, with the arms raised too, when the shoulders sink
         # raised, less of the sleeves: the shirt's own shoulders under them pushed them up in horns (pmd0, 2026-12-11)
-        for turn, sleeves in ((RAISED, (0.1, 0.5)), (np.eye(3), (0.6, 1.0)), (TWISTED, (0.6, 1.0))) * 2:
+        for turn, sleeves in ((RAISED, (0.1, 0.5)), (np.eye(3), (0.6, 1.0)), (TWISTED, (0.6, 1.0)), (SWUNG, (0.6, 1.0))) * 2:
             vertices = shirt_clear(vertices, faces, frames, bones, matrix, arms_turned(frames, nodes, bind, turn), worn, sleeves)
-    if open_front:
+        vertices, faces, matrix = hem_turned(vertices, faces, torso, on_arm, matrix)
+        used = np.unique(faces)
+        index = np.full(len(vertices), -1)
+        index[used] = np.arange(len(used))
+        marks = {key: (value[used] if np.ndim(value) == 1 and len(value) == len(vertices) else value) for key, value in marks.items()}
+        vertices, faces, matrix, on_arm, edge = vertices[used], index[faces], matrix[used], on_arm[used], edge[used]
         vertices = rim_evened(vertices, faces, edge)
         vertices, faces, lining, source = lined_front(vertices, faces, torso, on_arm, edge)
         matrix = matrix[source]

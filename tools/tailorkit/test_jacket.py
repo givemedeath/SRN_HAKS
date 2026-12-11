@@ -274,6 +274,29 @@ class JacketTest(unittest.TestCase):
         np.testing.assert_allclose(np.abs(line[:, 0]), jacket.OPEN[0] + (jacket.OPEN[1] - jacket.OPEN[0]) * share, atol=1e-9)  # down the edges alone
         self.assertLess(scipy.spatial.cKDTree(line).query(opened[edge])[0].max(), 1e-9)
 
+    def test_an_open_jackets_hem_is_turned_in_no_deeper_than_its_edge(self):
+        xs = np.linspace(0.1, 0.2, 3)
+        rows = [(0.2, 0.2), (0.2, 0.1), (0.2, 0.0), (0.14, 0.0), (0.06, 0.0)]  # (y, z) down the wall, then in along the floor
+        vertices = np.array([(x, y, z) for y, z in rows for x in xs])
+        faces = []
+        for r in range(len(rows) - 1):
+            for c in range(2):
+                a, b, d, e = 3 * r + c, 3 * r + c + 1, 3 * r + c + 3, 3 * r + c + 4
+                faces += [(a, d, b), (b, d, e)]
+        faces = np.array(faces)
+        normal = np.cross(vertices[faces[:, 1]] - vertices[faces[:, 0]], vertices[faces[:, 2]] - vertices[faces[:, 0]])
+        if normal[-1, 2] > 0:
+            faces = faces[:, ::-1]
+        matrix = np.zeros((len(vertices), 2))
+        matrix[:, 0] = 1.0
+        matrix[9:] = (0.0, 1.0)
+        turned, kept, weights = jacket.hem_turned(vertices, faces, np.zeros(3), np.zeros(len(vertices)), matrix)
+        np.testing.assert_allclose(turned[:9], vertices[:9])
+        self.assertGreater(turned[9:12, 1].min(), 0.2 - jacket.HEM_TURNED[0] - jacket.HEM_TURNED[1])
+        self.assertLess(len(kept), len(faces))
+        self.assertGreaterEqual(len(kept), 8)
+        np.testing.assert_allclose(weights[9:12], matrix[:3])
+
 
 if __name__ == '__main__':
     unittest.main()
