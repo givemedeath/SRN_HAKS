@@ -1823,6 +1823,7 @@ def _copied(colour, where, covered, target, source, part, kept=None):
 
 
 LIVERIES = Path(__file__).resolve().parent / 'sets' / 'liveries'  # the pictures a game set's decals show, by file name
+DECAL_PLANE = 0.015  # metres from a decal's wall within which a texel takes the picture whichever way its face looks
 DECAL_LEVEL = 96  # texels of the retouching's grain over which the roughness and the metal under a decal are evened out: wider than a letter of the name it covers
 RECOLOUR_REACH, RECOLOUR_LEAST = 25.0, 0.3  # degrees of hue either side of a recoloured colour's, and the least saturation of a texel that is taken for it
 PAINT_FACING = 0.5  # a painted part with `facing` takes the faces that look within 60 degrees of that way
@@ -1973,13 +1974,26 @@ def retouch(image, vertices, uvs, faces, *, tone=None, recolour=(), paint=(), de
         under = []
         for part in decal:
             way = np.asarray(part['facing'], float); way /= np.linalg.norm(way)
-            chosen = glow.held(where, covered, part, 'decal') & (placed[2] @ way >= PAINT_FACING)
+            boxed = glow.held(where, covered, part, 'decal'); chosen = boxed & (placed[2] @ way >= PAINT_FACING)
             require(chosen.any(), 'Nothing in the box of a decal faces the way it states: ' + str(part.get('part', part['box'])))
+            # What lies in the wall's own plane takes the picture whichever way it looks: the sides of lettering pressed
+            # flat into a board lie in it as thin strips, some turned over, and kept scraps of the old sign that tore
+            # through the new one (the Ares Depot's reskins: user, 2026-12-11, "still some defects with the signs").
+            out = where @ way; chosen |= boxed & (np.abs(out - np.median(out[chosen])) <= DECAL_PLANE)
             stands = relief_under(vertices, faces, part)
             require(part.get('relief', False) or stands <= RELIEF_SHARE, f"{stands:.0%} of the wall under a decal stands out of its plane, as lettering modelled on a board does, and will "
                     f"show through the picture: press it flat first (press, with the decal's box and facing), or state \"relief\": true if the wall is meant to be uneven: "
                     + str(part.get('part', part['box'])))
-            colour, laid = _decal(colour, fine, full(chosen), part, way); flat |= laid
+            colour, laid = _decal(colour, fine, full(chosen), part, way)
+            # Then face by face at the picture's own size: a face thinner than a texel of the retouching's grain (the
+            # strips that pressed lettering leaves) is hardly on that map, kept the old sign's colours and showed as
+            # streaks through the new one. A texel of another surface's is left alone.
+            low, high = np.sort(np.asarray(part['box'], float), axis=0); corners = np.asarray(vertices, float)[np.asarray(faces)]; middle = corners.mean(1)
+            level = float(np.median(out[chosen])); thin = np.all((middle >= low) & (middle <= high), axis=1) & (np.abs(corners @ way - level) <= DECAL_PLANE).all(1)
+            if thin.any():
+                close, drawn = glow.position_map(vertices, uvs, np.asarray(faces)[thin], image.width)[:2]
+                colour, more = _decal(colour, close, drawn & (~full(covered) | full(chosen)), part, way); laid = laid | more
+            flat |= laid
             step = image.width // grain  # what it covers, at the grain: the other maps are levelled there as the relief is (`_levelled`)
             under.append((np.ascontiguousarray(laid[::step, ::step][:grain, :grain]) & covered, DECAL_LEVEL))
         rise = None

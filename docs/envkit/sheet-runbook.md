@@ -756,6 +756,11 @@ spacing alone: `envkit onboard layout --set <set file>` writes it again as the k
   decal; a decal now refuses a wall of which more than 3% still stands out of its plane (`convert.relief_under`), and
   evens out the other maps under itself. A straight-on render does not show it: look from a raking angle and by
   night. See "A building in another company's livery".
+- **Streaks tear through a reskin's new lettering** (the same three, 2026-12-11: user, "still some defects with the
+  signs"). The sides of the pressed letters are left as strips thinner than a texel of the retouching's map, which
+  kept the old sign's colours. A decal is now also laid face by face at the picture's own size on whatever lies in
+  its wall's plane. Look at each sign from 40 metres with a field of view of 7 degrees (`envkit view --eye`) before
+  showing it: a view of the whole front is too coarse to show them.
 - **The pull request's `packs` tests fail though the repository check passed** (Happenstance, 2026-12-04: 33 new
   blueprints not listed in `docs/tilesets/srx01/names.json`, and then the srx01 merge record stale once they were;
   both failed only in continuous integration). `tools/Test-Repository.ps1` runs no helper tests. List new

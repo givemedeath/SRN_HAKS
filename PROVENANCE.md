@@ -630,7 +630,7 @@ the project's archive (`envkit-asset-sheets-worktree-ignored-2026-11-17-v1`).
 
 Checked: every marked surface measures flat after pressing (`convert.relief_under`: 0.2% or less of each stands
 out of its plane; a decal is refused over 3%), and the signs were looked at square on and from raking angles in
-`envkit view`. In the client the first build (decals only) was walked and captured by day and night; the pressed build is checked there separately.
+`envkit view`. In the client the first build (decals only) was walked, and the pressed build captured by day and night in both tilesets (signs lit and whole by night). The last build, which lays each picture face by face to take streaks out of the lettering, was looked at in close renders only.
 
 ## Saeder-Krupp Yard tile group (`srn_t_common`, `srn_t_dgt04`, `srn_t_udp1`; 2026-11-12)
 
