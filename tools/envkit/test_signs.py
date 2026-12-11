@@ -66,14 +66,16 @@ class SignsTest(unittest.TestCase):
         both = signs.lit({**SPECS['posts'], 'lit': 'neon', 'lamp': True})
         self.assertEqual([part['part'] for part in both], ['face', 'back face', 'lamp bar, the light under it'])  # a second face has a box of its own
         self.assertLess(both[1]['box'][0][1], -0.06); self.assertAlmostEqual(both[1]['box'][1][1], -0.06 + signs.HAIR)
-        self.assertEqual(both[0]['saturation'], signs.NEON['saturation']); self.assertEqual(both[0]['box'][0][2], 1.0)
+        self.assertEqual(both[0]['saturation'], signs.NEON['saturation'])
+        self.assertEqual((both[0]['box'][0][2], both[0]['box'][1][2]), (1.0 + signs.EDGE, 2.0 - signs.EDGE))  # short of the face's foot and top, where a plinth, a cap or a lamp bar meets it
+        pylon = signs.lit({**SPECS['ground'], 'lit': 'face'}); self.assertGreater(pylon[0]['box'][0][2], 0.2)  # the plinth's top, at 0.2, is outside
         lamp = both[2]['box']; self.assertAlmostEqual(lamp[0][2], 2.0 - signs.SKIN)
         self.assertGreater(lamp[0][1], 0.06); self.assertLess(lamp[1][2], 2.0 + 0.01)  # in front of the face, and no higher than the bar's underside
         # What each box holds of the mesh: a face's box only corners on that face's plane, the lamp's no corner at all.
         vertices, normals, uvs, faces = signs.mesh({**SPECS['posts'], 'lamp': True}); rows = signs.bands()
         held = lambda box: (vertices >= np.asarray(box[0]) - 1e-9).all(1) & (vertices <= np.asarray(box[1]) + 1e-9).all(1)
-        for part, plane in zip(both[:2], (0.06, -0.06)):
-            self.assertGreaterEqual(int(held(part['box']).sum()), 4); self.assertTrue(np.allclose(vertices[held(part['box']), 1], plane))
+        for part in both[:2]:
+            self.assertEqual(int(held(part['box']).sum()), 0)  # no corner of anything: it lies within the face
         self.assertEqual(int(held(lamp).sum()), 0)  # its corners are outside the box, which lies within the underside
         vertices, normals, uvs, faces = signs.mesh({**WALL, 'lamp': True}); rows = signs.bands()
         lamp = uvs[:, 1] * signs.SIZE >= rows['lamp'][0]
@@ -88,6 +90,10 @@ class SignsTest(unittest.TestCase):
         self.assertTrue(np.allclose(found['base_color'][rows['lamp'][0] + 2], np.asarray(signs.LAMP) / 255, atol=0.01))
         self.assertEqual(rows['lamp'][1], signs.SIZE); self.assertTrue(np.allclose(found['base_color'][-1], np.asarray(signs.LAMP) / 255, atol=0.01))  # no row left black
         top, bottom = rows['foot']; self.assertTrue(np.allclose(found['base_color'][top:bottom], face[-1]))  # an unused band repeats the face's last row
+        gutter = signs.GUTTER; self.assertTrue(np.allclose(face[:gutter], face[gutter]) and np.allclose(face[-gutter:], face[-gutter - 1]))  # a band's gutters repeat its edge rows
+        vertices, normals, uvs, faces = signs.mesh({**SPECS['posts'], 'lamp': True}); rows_of = np.asarray(list(rows.values()), float)
+        near = np.abs(uvs[:, 1][:, None, None] * signs.SIZE - rows_of[None]).min(axis=(1, 2))
+        self.assertGreaterEqual(float(near.min()), gutter - 1e-6)  # nothing is drawn from within a gutter of a band's edge
 
     def test_a_plinth_shows_the_part_of_the_picture_the_set_states(self):
         image = picture(); ImageDraw.Draw(image).rectangle([36, 155, 364, 180], fill=(230, 200, 30))  # a yellow plinth under the board
@@ -107,7 +113,11 @@ class SignsTest(unittest.TestCase):
             signs.maps({**WALL, 'front': [[0.02, 0.1], [0.98, 0.1], [0.98, 0.9], [0.02, 0.9]]}, picture())
 
     def test_check_refuses_what_a_sign_is_not(self):
-        for change in ({'mount': 'ceiling'}, {'size': [3.0, 0.12]}, {'double': True}, {'lit': 'yes'}, {'clear': 1.0}, {'base': [4, 1, 0.2]}, {'steel': [1, 2]}, {'colour': 1}):
+        signs.check('sign', {**SPECS['arm'], 'post': 0.1})
+        with self.assertRaisesRegex(ValueError, "unknown keys for a sign on arm: \\['clear'\\]"):
+            signs.check('sign', {**SPECS['arm'], 'clear': 2.5})  # the game set lifts it, as it lifts a wall sign
+        for change in ({'mount': 'ceiling'}, {'size': [3.0, 0.12]}, {'double': True}, {'lit': 'yes'}, {'clear': 1.0}, {'base': [4, 1, 0.2]}, {'steel': [1, 2]}, {'colour': 1},
+                       {'front': FRONT[:3]}, {'front': [[0.1, 0.25], [0.9, 0.25], [0.9, 0.75], [0.1]]}, {'front': [[0.1, 0.25], [1.2, 0.25], [0.9, 0.75], [0.1, 0.75]]}, {'front': 'all'}):
             with self.assertRaises(ValueError, msg=str(change)):
                 signs.check('sign', {**WALL, **change})
         with self.assertRaises(ValueError):
@@ -130,6 +140,7 @@ class SignsTest(unittest.TestCase):
             self.assertEqual({path.name for path in folder.iterdir()}, {'model.glb', 'built.json', *(f'texture_0_{kind}.png' for kind in local.MAPS)})
             self.assertEqual(json.loads((folder / 'built.json').read_text(encoding='utf-8')), record)
             self.assertEqual(record['height'], round(signs.layout(SPECS['feet'])['height'], 4)); self.assertEqual(record['lit'][0]['part'], 'face')
+            self.assertEqual(record['litAs'], 'face')  # the set's own word, which the boxes would otherwise write over
             with self.assertRaises(ValueError):
                 signs.build('sign', SPECS['feet'], root, folder)  # a folder that is there is kept
 

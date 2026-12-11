@@ -205,7 +205,7 @@ the face is cut from 2048 pixels or more. A sign of the built set states `"shape
   `[width, depth, height]` where it has one), `posts` (a round post at each end), `pole` (one pole under its middle),
   `feet` (two legs, each on a foot across it) or `arm` (hung under an arm from a wall plate at -x).
 - `size`: the panel's `[width, depth, height]` in metres. `clear` is the height of its foot above the ground on
-  posts, a pole or feet, and `post` how thick they are.
+  posts, a pole or feet, and `post` how thick they, or an arm, are. A sign on a wall or an arm is lifted by the game set.
 - `reference` and `front`: the picture and the four corners of the face in it, as for a built panel. A plinth's
   `foot` is the corners of its front, where the picture's stripes or stone are to show on it.
 - `double`: false for one face on a mount that otherwise shows the picture on both (every mount but `wall`).
@@ -213,7 +213,7 @@ the face is cut from 2048 pixels or more. A sign of the built set states `"shape
   `lamp`: true for a lamp bar over the face, whose underside is light.
 - `steel`: the colour of posts, arms and a plain plinth, read off the picture.
 
-`built.json` gives the model's `height` and its `lit` boxes, which the game set copies (with `"square": false`, and
+`built.json` gives the model's `height` and its `lit` boxes (the set's own `lit` is kept there as `litAs`), which the game set copies (with `"square": false`, and
 both in `measuredAt`, as a bar piece does), each box raised by the sign's `lift`. A lit box lies on one face of the
 panel: a box through the panel lights its plain edges too. A sign's light is `"light": null`: it glows and does not light the
 street; one drawn with floodlights of its own takes a light at the lamp, as any lit prop does. A sign that is no

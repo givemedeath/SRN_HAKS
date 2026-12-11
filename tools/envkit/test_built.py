@@ -103,6 +103,12 @@ class BuiltTest(unittest.TestCase):
                 built.build('gone', dict(SLAB, reference='gone.png'), temp, temp / 'out' / 'gone')
             self.assertFalse((temp / 'out' / 'gone').exists())
 
+    def test_a_built_prop_may_say_which_prop_of_a_sheet_it_makes(self):
+        built.check('kerb', {**SLAB, 'of': 'yard/kerb'})
+        for of in ('kerb', 'yard/', ['yard', 'kerb']):
+            with self.assertRaisesRegex(ValueError, 'of is the'):
+                built.check('kerb', {**SLAB, 'of': of})
+
     def test_the_shipped_built_sets_are_buildable(self):
         for path in sorted(Path(local.__file__).with_name('sets').glob('*-built.json')):
             for name, spec in json.loads(path.read_text(encoding='utf-8'))['props'].items():
