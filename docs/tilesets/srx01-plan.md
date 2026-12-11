@@ -415,8 +415,8 @@ every srx01 area (seen in SRN_SPRAWLER's client walks). `[TILE317]` (`dgt05_a03_
 `Orientation` key. The merge copies dgt04's sections, and `dgt04.set`'s own `[TILE317]` had lacked it since the
 import (`1a44d8639`, 2026-09-12), so Modern Exterior areas hit the same error. `dgt04.set` now has `Orientation=0`
 (as its sibling `dgt05_a03_01`, tile 316), and srx01 was merged again (`tilekit merge`): one line added, no tile
-renumbered. `merge` now refuses a source tile without a whole-number `Orientation`, and
-`tools/tilekit/test_set_orientation.py` checks every tile of every shipped set file.
+renumbered; the ramp catalog was written again from it. `tools/tilekit/test_set_orientation.py` now checks that
+every tile of every shipped set file, the merges' sources and results alike, has a whole-number `Orientation`.
 
 ## Proposed name
 

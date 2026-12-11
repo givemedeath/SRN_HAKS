@@ -215,8 +215,6 @@ def merged_set(sets, names, spec, joined=(), numbers=(), roomed=(), ramped=(), r
                 if found.group(2):  # a door type keyed to a source set is one the Toolset does not know in the merged set: its copy, keyed to this set
                     raw = re.sub(r'(?m)^Type=(\d+)', lambda said: f'Type={doors.get(said.group(1), said.group(1))}', raw)
                 at = number[(name, int(found.group(1)))]
-                # the client fails a tile with no whole-number Orientation and logs it on every area of the set (dgt04 317, 2026-12-11)
-                require(found.group(2) or re.search(r'(?m)^Orientation=-?\d+\s*$', raw), f'{name} tile {found.group(1)} has no Orientation')
                 if at in rebuilt and not found.group(2):  # a raise rebuilt for the merged set's lower raise: its own model
                     had = re.search(r'(?m)^Model=([^\r\n]*)', raw).group(1).strip()
                     require(had.lower() == rebuilt_from[at].lower(), f'Tile {at} is {had}, not the raise {rebuilt_from[at]} that {rebuilt[at]} is rebuilt from')
