@@ -5,9 +5,9 @@
     "size": [1448, 1086]
   },
   "assets": {
-    "building-hero": {"kind": "building", "subject": "two-storey white utility control substation with a transformer yard", "box": [0, 88, 840, 560]},
-    "building-front": {"kind": "building", "subject": "front elevation of a two-storey white utility control substation", "box": [844, 120, 1252, 312]},
-    "building-rear": {"kind": "building", "subject": "rear service elevation of a two-storey white utility control substation", "box": [851, 349, 1256, 530]},
+    "building-hero": {"kind": "building", "skip": "Repeats the made Shiawase Barrens power station (shiawase-barrens).", "subject": "two-storey white utility control substation with a transformer yard", "box": [0, 88, 840, 560]},
+    "building-front": {"kind": "building", "skip": "Repeats the made Shiawase Barrens power station (shiawase-barrens).", "subject": "front elevation of a two-storey white utility control substation", "box": [844, 120, 1252, 312]},
+    "building-rear": {"kind": "building", "skip": "Repeats the made Shiawase Barrens power station (shiawase-barrens).", "subject": "rear service elevation of a two-storey white utility control substation", "box": [851, 349, 1256, 530]},
     "control-console": {"kind": "prop", "type": "console-desk", "same": "saeder-krupp-yard/office-desk", "subject": "hooded utility control console with screens and a chair", "box": [12, 657, 246, 810]},
     "breaker-cabinet": {"kind": "prop", "type": "power-cabinet", "same": "neonet-hub/battery-cabinet", "subject": "four-bay electrical breaker cabinet", "box": [260, 661, 426, 810]},
     "transformer-bank": {"kind": "prop", "type": "transformer", "subject": "power transformer with four insulators and cooling fins", "box": [443, 642, 674, 810]},

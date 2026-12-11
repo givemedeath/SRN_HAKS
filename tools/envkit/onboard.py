@@ -19,14 +19,14 @@ from pathlib import Path
 
 from . import reference, require
 
-ORDER = ('kind', 'type', 'same', 'variant', 'unbranded', 'drawn', 'subject', 'box', 'cut', 'turn', 'notes')
+ORDER = ('kind', 'type', 'same', 'variant', 'skip', 'unbranded', 'drawn', 'subject', 'box', 'cut', 'turn', 'notes')
 # The names a sheet's own lettering uses: outside a sign, a prop that needs one is a branding variant (`reference.register`).
 BRANDS = ('Ares|Mitsuhama|Renraku|Saeder|Shiawase|Evo|Wuxing|Horizon|NeoNET|DocWagon|Aztechnology|Lone Star|Knight Errant|PCC|ZDF|'
           'Council|UCAS|CAS|Sioux|Spiritech|Apex|Hargreaves|NABS|Ghostwalker|GridGuide|Denver Water|RTG|Chavez|Eagle|Mesametric|'
           'Warpdrive|Eclipse|Focused|Aurora Village|Ghost Riders|Koshari|Draco|The Hub|Penrose|UD|Centennial|2072|Chop Shop|'
           'Coffin Hotel|Stuffer|Casquilho|Denver FRFZ|T-Bird|DW|GG|Pulse Tech|Iron Sight|Happenstance')
 SIGNS = {'storefront-sign', 'pylon-sign', 'banner-set', 'neon-sign', 'billboard', 'schedule-board', 'graffiti-wall'}
-MADE, REUSED, BUILDING = (255, 0, 255), (0, 170, 0), (0, 200, 255)
+MADE, REUSED, BUILDING, SKIPPED = (255, 0, 255), (0, 170, 0), (0, 200, 255), (150, 150, 150)
 
 
 def layout(sheet, assets):
@@ -60,8 +60,31 @@ def concept_sets(sets):
 
 
 def _accepted(sets, texts):
-    """Write set files, but only where the folder with them in it is one `reference.register` accepts."""
+    """Write set files, but only where the folder with them in it is one `reference.register` accepts and no Meshy plan
+    of a set that is written names what the set would no longer make: a plan names props and building views of its
+    set, and one of them stated `same` or skipped since would only be found when the plan is next read, at `sheet
+    status` or `submit`. What a plan names is read from the plan itself and not by loading it, so that a plan with a
+    fault of its own neither holds a writing back nor hides what the writing unmakes; what a plan named unmade
+    before the writing is not the writing's doing."""
     sets = Path(sets)
+
+    def unmade(folder):
+        """{(plan file, asset)} of what the plans of the sets being written name that their set states `same` or skips."""
+        told = set()
+        for path in sorted(Path(folder).glob('*.json')):
+            plan = json.loads(path.read_text(encoding='utf-8'))
+            if not (isinstance(plan, dict) and {'set', 'prefix', 'props'} <= set(plan) and isinstance(plan['set'], str) and plan['set'] in texts):
+                continue
+            made = [plan.get('building'), *(plan['pieces'].values() if isinstance(plan.get('pieces'), dict) else [])]
+            names = set(plan['props'] if isinstance(plan['props'], dict) else ())
+            for row in made:  # a plan written by hand can be wrong in any way: what cannot be read names nothing
+                views = row.get('views') if isinstance(row, dict) else None
+                names |= {name for name in (views if isinstance(views, list) else []) if isinstance(name, str)}
+            stated = Path(folder) / (plan['set'] + '.json')
+            assets = json.loads(stated.read_text(encoding='utf-8')).get('assets', {}) if stated.is_file() else {}
+            told |= {(path.name, name) for name in names if isinstance(assets.get(name), dict) and {'same', reference.SKIP} & set(assets[name])}
+        return told
+    before = unmade(sets)
     with tempfile.TemporaryDirectory() as scratch:
         trial = Path(scratch)
         for path in sets.glob('*.json'):
@@ -69,6 +92,8 @@ def _accepted(sets, texts):
         for name, text in texts.items():
             (trial / f'{name}.json').write_bytes(text.encode('utf-8'))
         reference.register(trial)  # reads every set, and refuses a type shared without saying same or variant
+        broken = sorted(unmade(trial) - before)
+        require(not broken, 'A plan makes what the set would no longer make; change the plan first: ' + ', '.join(f'{plan} names {name}' for plan, name in broken))
     for name, text in texts.items():
         (sets / f'{name}.json').write_bytes(text.encode('utf-8'))
 
@@ -143,9 +168,12 @@ def propose(sheet, output, split=None):
 
 
 def _relation(row, text, where):
-    """`=set/asset` (the same as that prop), `~what differs` (a variant) or `~!what differs` (a variant drawn unbranded)."""
-    require(text[:1] in ('=', '~') and text.lstrip('=~!').strip(), 'A relation is =set/asset or ~what differs: ' + where)
-    if text.startswith('='):
+    """`=set/asset` (the same as that prop), `~what differs` (a variant), `~!what differs` (a variant drawn unbranded)
+    or `-why` (not made: `reference.SKIP`)."""
+    require(text[:1] in ('=', '~', '-') and text.lstrip('=~!-').strip(), 'A relation is =set/asset, ~what differs or -why it is not made: ' + where)
+    if text.startswith('-'):
+        row[reference.SKIP] = text[1:].strip()
+    elif text.startswith('='):
         row['same'] = text[1:].strip()
     else:
         row['variant'] = text.lstrip('~!').strip()
@@ -163,7 +191,8 @@ def write_sets(spec, sheets, sets):
 
     A block starts `@ set-name NN`, NN being the number the sheet's file name starts with (`NN_*.png`). Each further
     line is `name | type | relation | subject | x0 y0 x1 y1 [| notes]`: type is B for a building view; relation is
-    empty for the original of its type, or `=set/asset`, `~what differs` or `~!what differs` (`_relation`). A set that
+    empty for the original of its type, or `=set/asset`, `~what differs`, `~!what differs` or `-why it is not made`
+    (`_relation`); a building view takes the last alone. A set that
     is there already is not written over: it is changed with `revise`. Returns {set: assets}."""
     from PIL import Image
     spec, sheets, sets = Path(spec), Path(sheets), Path(sets); blocks, current = {}, None
@@ -195,7 +224,9 @@ def write_sets(spec, sheets, sets):
                 if relation:
                     _relation(row, relation, where)
             else:
-                require(not relation, 'A building view has no relation: ' + where)
+                require(not relation or relation.startswith('-'), 'A building view has no relation but -why it is not made: ' + where)
+                if relation:
+                    _relation(row, relation, where)
             row['subject'] = subject; row['box'] = _box(box, where)
             if len(parts) == 6:
                 row['notes'] = parts[5]
@@ -212,7 +243,8 @@ def revise(decisions, sets):
             =set/asset           the same as that prop
             ~text                a variant, with this line of what differs
             ~!text               a variant drawn unbranded
-            ^                    the original of its type
+            -text                not made, with this line of why (a building view too)
+            ^                    the original of its type (and made after all, where it was skipped)
             !                    drawn unbranded
             type name            another type
             box x0 y0 x1 y1      another crop box
@@ -250,22 +282,22 @@ def revise(decisions, sets):
             if asset.get('type') in renames:
                 asset['type'] = renames[asset['type']]
             for action in todo.get(key, []):
-                done.add(key); require(asset['kind'] == 'prop' or action.startswith('box '), 'A building view has its box alone to change: ' + key)
+                done.add(key); require(asset['kind'] == 'prop' or action.startswith(('box ', '-')) or action == '^', 'A building view has its box to change, and whether it is made (-why, ^): ' + key)
                 if action.startswith('box '):
                     asset['box'] = _box(action[4:], key)
                 elif action.startswith('type '):
                     require(len(action.split()) == 2, 'A type is one word: ' + key); asset['type'] = action.split()[1]
                 elif action == '^':
-                    asset.pop('same', None); asset.pop('variant', None)
+                    asset.pop('same', None); asset.pop('variant', None); asset.pop(reference.SKIP, None)
                 elif action == '!':
                     asset['unbranded'] = True
                 else:
-                    require(action[:1] in ('=', '~'), f'No such action as `{action}` (=set/asset, ~text, ~!text, ^, !, type name, box x0 y0 x1 y1): {key}')
-                    asset.pop('same', None); asset.pop('variant', None)
-                    if action.startswith('=') or action.lstrip('~').startswith(reference.BRANDING):  # neither is drawn unbranded
+                    require(action[:1] in ('=', '~', '-'), f'No such action as `{action}` (=set/asset, ~text, ~!text, -text, ^, !, type name, box x0 y0 x1 y1): {key}')
+                    asset.pop('same', None); asset.pop('variant', None); asset.pop(reference.SKIP, None)
+                    if action.startswith('=') or action.startswith('-') and asset['kind'] == 'prop' or action.lstrip('~').startswith(reference.BRANDING):  # none is drawn unbranded; a building view keeps how it is drawn
                         asset.pop('unbranded', None)
                     _relation(asset, action, key)
-            if 'same' in asset:
+            if 'same' in asset or reference.SKIP in asset and asset['kind'] == 'prop':
                 asset.pop('unbranded', None)
         text = layout(data['sheet'], assets)
         if text.encode('utf-8') != (sets / f'{name}.json').read_bytes():
@@ -296,13 +328,14 @@ def crops_page(set_path, sheets, output):
 
 def overlay(sets, sheets, prefix):
     """Every sheet with its boxes drawn on it, four sheets to a page `<prefix>-NN.png`, to spot a prop without a box.
-    Magenta: a prop that is made. Green: a prop that reuses another. Cyan: a building view. Returns the pages."""
+    Magenta: a prop that is made. Green: a prop that reuses another. Cyan: a building view. Grey: an asset that is
+    skipped. Returns the pages."""
     from PIL import Image, ImageDraw
     cells, pages = [], []
     for name, data in concept_sets(sets).items():
         image = _open(sheets, data['sheet']); scale = 760 / image.width; image = image.resize((760, int(image.height * scale))); draw = ImageDraw.Draw(image)
         for asset in data['assets'].values():
-            colour = BUILDING if asset['kind'] == 'building' else REUSED if 'same' in asset else MADE
+            colour = SKIPPED if reference.SKIP in asset else BUILDING if asset['kind'] == 'building' else REUSED if 'same' in asset else MADE
             draw.rectangle([int(value * scale) for value in asset['box']], outline=colour, width=2)
         title = f'{data["sheet"]["file"][:2]} {name}'; draw.rectangle([0, 0, 7 * len(title) + 8, 14], fill=(255, 255, 0)); draw.text((3, 2), title, fill=(0, 0, 0))
         cells.append((data['sheet']['file'], image))
@@ -320,8 +353,8 @@ def audit(sets, sheets):
     """What a reading of the sets would not catch, as {finding: [rows]}: a set the kit would refuse (told, and not
     audited further), a sheet that is missing, changed or in two sets, a sheet without a set, a key stated twice, a
     tiny box, prop boxes that overlap by more than a tenth of the smaller (told `noted` where either says so in its
-    notes), text that is untidy or not in the form of the rest, a brand word in a prop that is neither a sign nor a
-    branding variant, and the types only one prop has."""
+    notes), text that is untidy or not in the form of the rest, a brand word in a prop that is made and is neither a
+    sign nor a branding variant, a set whose building views are skipped in part, and the types only one prop has."""
     from PIL import Image
     sets, sheets = Path(sets), Path(sheets); out = collections.defaultdict(list); seen, props, refused = collections.defaultdict(list), {}, set()
     brand = re.compile(r'\b(' + BRANDS + r')\b')
@@ -360,7 +393,7 @@ def audit(sets, sheets):
                 out['tiny box'].append(f'{name}/{key} {x1 - x0}x{y1 - y0}')
             if asset['kind'] == 'prop':
                 boxes.append((key, asset['box'])); props[f'{name}/{key}'] = asset
-            text = [('subject', asset['subject'])] + [(field, asset[field]) for field in ('variant', 'notes') if field in asset]
+            text = [('subject', asset['subject'])] + [(field, asset[field]) for field in ('variant', reference.SKIP, 'notes') if field in asset]
             for field, value in text:
                 if value != value.strip() or '  ' in value or not value.isascii():
                     out['untidy text'].append(f'{name}/{key} {field}: {value!r}')
@@ -368,12 +401,15 @@ def audit(sets, sheets):
                     out['no full stop'].append(f'{name}/{key} {field}: {value}')
                 if field == 'subject' and value and (value.endswith('.') or value[0].isupper() and not brand.match(value)):
                     out['subject form'].append(f'{name}/{key}: {value}')
-            if asset['kind'] == 'prop' and asset['type'] not in SIGNS and not asset.get('variant', '').startswith(reference.BRANDING):
+            if asset['kind'] == 'prop' and reference.SKIP not in asset and asset['type'] not in SIGNS and not asset.get('variant', '').startswith(reference.BRANDING):
                 out['brand word in an unbranded prop'] += [f'{name}/{key} [{asset["type"]}] {field}: {value}' for field, value in text if field != 'notes' and brand.search(value)]
             if 'same' in asset and 'notes' in asset:
                 out['same with notes'].append(f'{name}/{key}: {asset["notes"]}')
             if key == 'building-hero' and 'notes' not in asset:
                 out['hero without notes'].append(name)
+        views = [reference.SKIP in asset for asset in assets.values() if asset['kind'] == 'building']
+        if any(views) and not all(views):  # a building is made from its views together
+            out['building views skipped in part'].append(name)
         for index, (first, a) in enumerate(boxes):
             for second, b in boxes[index + 1:]:
                 wide, high = min(a[2], b[2]) - max(a[0], b[0]), min(a[3], b[3]) - max(a[1], b[1])
@@ -389,20 +425,24 @@ def audit(sets, sheets):
 
 def type_page(sets, sheets, output, types):
     """One picture of every made prop of some types, each under set/asset and its state (O original, V variant, B
-    branding variant), to judge which are alike. A prop that is the `same` as another is not drawn."""
+    branding variant), to judge which are alike. A prop that is the `same` as another or skipped is not drawn; a type
+    whose props are all skipped has its heading alone, saying so."""
     from PIL import Image, ImageDraw
     found = concept_sets(sets); cells, images = [], {}; require(types, 'Name a type at least')
     for kind in types:
-        cells.append((f'## {kind}', None)); before = len(cells)
+        cells.append((f'## {kind}', None)); before = len(cells); stated = 0
         for name, data in found.items():
             for asset_name, asset in data['assets'].items():
-                if asset.get('type') != kind or 'same' in asset:
+                stated += asset.get('type') == kind
+                if asset.get('type') != kind or 'same' in asset or reference.SKIP in asset:
                     continue
                 if name not in images:
                     images[name] = _open(sheets, data['sheet'])
                 state = 'B' if asset.get('variant', '').startswith(reference.BRANDING) else 'V' if 'variant' in asset else 'O'
                 cells.append((f'{name[:16]}/{asset_name[:16]} {state}', _fitted(images[name].crop(tuple(asset['box'])), 1400, 130, enlarge=True)))  # one height to compare at, but never off the page
-        require(len(cells) > before, 'No made prop is of type ' + kind)
+        require(stated, 'No prop is of type ' + kind)
+        if len(cells) == before:  # every prop of it is skipped: said, and the other types are still drawn
+            cells[-1] = (f'## {kind}: none made, {stated} skipped', None)
     width, x, y, places = 1500, 4, 4, []
     for label, crop in cells:
         if crop is None:

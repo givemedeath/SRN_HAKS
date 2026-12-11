@@ -36,7 +36,7 @@ def load_plan(path):
     {set, prefix, props: {asset: {triangles, key}}, building: {views, triangles, key, remesh} or None,
     pieces: {piece: {views, triangles, key, remesh}}, unplanned}. `unplanned` names what the set holds that the plan
     makes nothing of: props that no other sheet's model serves, and building views that neither the building nor a
-    piece is made from. Leaving one out is allowed, and `status` says so."""
+    piece is made from; what the set skips (`reference.SKIP`) is not among them. Leaving one out is allowed, and `status` says so."""
     path = Path(path); plan = json.loads(path.read_text(encoding='utf-8'))
     require(isinstance(plan, dict) and {'set', 'prefix', 'props'} <= set(plan) <= {'set', 'prefix', 'props', 'building', 'pieces'}, 'A plan names its set, a prefix and its props')
     require(isinstance(plan['prefix'], str) and PREFIX.fullmatch(plan['prefix']) is not None, 'A plan\'s prefix is 2 to 12 lowercase letters and digits')
@@ -47,6 +47,7 @@ def load_plan(path):
         asset = assets.get(name)
         require(asset is not None and asset['kind'] == 'prop', f'{name} is not a prop of {plan["set"]}')
         require('same' not in asset, f'{name} is the same as {asset.get("same")}: that one serves, and nothing is made')
+        require(reference.SKIP not in asset, f'{name} is not made, the set says: {asset.get(reference.SKIP)}')
         require(isinstance(stated, dict) and {'triangles'} <= set(stated) <= {'triangles', 'key'} and type(stated['triangles']) is int
                 and meshy.PROP_TRIANGLES[0] <= stated['triangles'] <= meshy.PROP_TRIANGLES[1],
                 f'A prop states a triangle target of {meshy.PROP_TRIANGLES[0]} to {meshy.PROP_TRIANGLES[1]}: {name}')
@@ -57,6 +58,7 @@ def load_plan(path):
                 and len(set(stated['views'])) == len(stated['views']), f'A {what} states one to four views, each once, and the triangles it is remeshed to')
         for name in stated['views']:
             require(name in assets and assets[name]['kind'] == 'building', f'{name} is not a building view of {plan["set"]}')
+            require(reference.SKIP not in assets[name], f'{name} is not made, the set says: {assets[name].get(reference.SKIP)}')
         require(type(stated['triangles']) is int and 1000 <= stated['triangles'] <= meshy.BUILDING_TRIANGLES,
                 f'A {what} is remeshed to at most {meshy.BUILDING_TRIANGLES} triangles')
         key = stated.get('key', key)
@@ -76,8 +78,8 @@ def load_plan(path):
     require(all(isinstance(key, str) and meshy.KEY.fullmatch(key) is not None for key in keys), 'Ledger keys are lowercase letters, digits and hyphens')
     require(len(set(keys)) == len(keys), 'Each call of a plan has its own ledger key')
     viewed = {name for row in buildings({'building': building, 'pieces': pieces}) for name in row['views']}
-    unplanned = sorted(name for name, asset in assets.items() if (asset['kind'] == 'prop' and 'same' not in asset and name not in props)
-                       or (asset['kind'] == 'building' and name not in viewed))
+    unplanned = sorted(name for name, asset in assets.items() if reference.SKIP not in asset and (
+        (asset['kind'] == 'prop' and 'same' not in asset and name not in props) or (asset['kind'] == 'building' and name not in viewed)))
     return {'set': plan['set'], 'prefix': prefix, 'props': props, 'building': building, 'pieces': pieces, 'unplanned': unplanned}
 
 

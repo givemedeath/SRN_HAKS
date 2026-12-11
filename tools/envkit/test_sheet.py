@@ -42,6 +42,13 @@ class SheetTests(unittest.TestCase):
         # What the set holds and the plan makes nothing of is told: a prop forgotten in the plan is never made otherwise.
         self.assertEqual(plan['unplanned'], []); self.assertEqual(self.plan(props={'desk': {'triangles': 9000}})['unplanned'], ['gate'])  # the rooftop unit is another sheet's
         self.assertEqual(self.plan(building=None)['unplanned'], ['building-hero', 'building-rear'])
+        skipped = {**ASSETS, 'gate': {**ASSETS['gate'], 'skip': 'Stock placeable.'}, 'building-rear': {**ASSETS['building-rear'], 'skip': 'Not wanted.'}}
+        (self.sets / 'yard.json').write_text(json.dumps({'sheet': SHEET, 'assets': skipped}), encoding='utf-8')  # what the set skips is neither planned nor missed
+        for changes, said in (({}, 'gate is not made, the set says: Stock placeable.'), ({'props': {'desk': {'triangles': 9000}}}, 'building-rear is not made, the set says: Not wanted.')):
+            with self.assertRaisesRegex(ValueError, said):
+                self.plan(**changes)
+        self.assertEqual(self.plan(props={'desk': {'triangles': 9000}}, building=None)['unplanned'], ['building-hero'])
+        (self.sets / 'yard.json').write_text(json.dumps({'sheet': SHEET, 'assets': ASSETS}), encoding='utf-8')
         for changes, said in (({'props': {'unit': {'triangles': 9000}}}, 'that one serves'), ({'props': {'building-hero': {'triangles': 9000}}}, 'not a prop'),
                               ({'props': {'desk': {'triangles': 90000}}}, 'triangle target'), ({'props': {'desk': {'triangles': 9000, 'key': 'yd-gate-a2'}, 'gate': PLAN['props']['gate']}}, 'its own ledger key'),
                               ({'building': {'views': ['desk'], 'triangles': 100000}}, 'not a building view'),

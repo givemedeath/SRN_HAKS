@@ -14,6 +14,12 @@ from . import require
 PROFILE = 'qwen21-int8-v1'
 NAME = re.compile(r'[a-z0-9][a-z0-9-]{0,63}')
 KIN = {'type', 'same', 'variant', 'unbranded'}
+# An asset the kit does not make, with one line of why: a building that repeats a made one (or is that building with
+# another company's textures), a prop that a stock placeable covers (user, 2026-12-10). `same` cannot say either: it
+# names an envkit prop of the same type, and a building has no type. A skipped asset is neither drawn nor generated,
+# and a skipped prop is not its type's original and is not counted as one to make. A skipped building view keeps
+# `unbranded`, which says how it is drawn and no relation: taking the skip off leaves the view as it was.
+SKIP = 'skip'
 BRANDING = 'Branding:'
 CUT_MARGIN = 0.08  # of the longer side: the white set round a piece of a building before it is redrawn
 # Type names that turned out to mean a type already in use (review of 2026-11-11). Two names for one kind of prop hide
@@ -26,7 +32,9 @@ RETIRED = {'atm': 'pay-kiosk', 'crate-stack': 'pallet-stack', 'cyberware-cabinet
 # it is the `same` as (user, 2026-11-24, of the Happenstance nightclub's: "I'm pretty sure we have enough dumpsters now,
 # make sure we don't do anymore after this one").
 CLOSED = {'dumpster': ('water-reclamation/sludge-container', 'chop-shop/scrap-bin', 'chop-shop-clinic/dumpster', 'rail-freight-yard/dumpster',
-                       'happenstance/dumpster')}
+                       'happenstance/dumpster'),
+          # The packs hold about ten bollards (user, 2026-12-04; closed 2026-12-10): a sheet that draws one says which.
+          'bollard': ('shiawase-substation/bollards', 'happenstance/chain-bollards', 'hub-access/lit-bollard', 'koshari-trading-house/bollard-light')}
 # The props drawn against the walls and the pavement slab under them stay on the building (user, 2026-11-10: the props
 # make dressing areas faster; "we should keep the slab").
 SLAB = ('Keep the pavement slab the building stands on, and the fixtures and street furniture on it, such as bollards, bins '
@@ -110,9 +118,16 @@ def load_set(path):
     require(isinstance(data['assets'], dict) and data['assets'], 'A set needs assets')
     for name, asset in data['assets'].items():
         require(NAME.fullmatch(name) is not None, 'Asset names must be safe IDs: ' + name)
-        require(isinstance(asset, dict) and {'kind', 'subject', 'box'} <= set(asset) <= {'kind', 'subject', 'box', 'notes', 'cut', 'turn', 'drawn', 'slab', *KIN},
+        require(isinstance(asset, dict) and {'kind', 'subject', 'box'} <= set(asset) <= {'kind', 'subject', 'box', 'notes', 'cut', 'turn', 'drawn', 'slab', SKIP, *KIN},
                 'Asset needs kind, subject and box: ' + name)
         require(asset['kind'] == 'prop' or not (KIN - {'unbranded'}) & set(asset), 'Only props have a type: ' + name)
+        require(SKIP not in asset or isinstance(asset[SKIP], str) and asset[SKIP].strip() and '\n' not in asset[SKIP],
+                'skip says in one line why the asset is not made: ' + name)
+        require(SKIP not in asset or not ({'same', 'variant'} | ({'unbranded'} if asset['kind'] == 'prop' else set())) & set(asset),
+                'A skipped asset is not made: it is neither the same as another nor a variant, and a skipped prop is not drawn unbranded: ' + name)
+        taken = asset.get('cut') or asset.get('turn')  # a view drawn from another is not made where that one is not
+        require(SKIP in asset or not isinstance(taken, dict) or not isinstance(taken.get('from'), str) or SKIP not in data['assets'].get(taken['from'], {}),
+                f'{name} is drawn from a view that is skipped: skip it too')
         require('slab' not in asset or asset['kind'] == 'building' and asset['slab'] is False, 'Only a building states "slab": false, to be drawn without its slab: ' + name)
         if asset['kind'] == 'building':  # what a note says to remove or leave out is no request for it
             kept = ' '.join(part for part in re.split(r'(?<=[.:;])\s+', str(asset.get('notes', ''))) if not re.match(r'(remove|leave)\b', part, re.I))
@@ -157,37 +172,44 @@ def load_set(path):
 def register(folder):
     """Every prop of every concept set in a folder, by type, so that a sheet's props are checked against the sheets before
     it. The sheets repeat themselves (most draw a camera, a fence, crates, a rooftop unit), so one prop of a type is its
-    original and every other one says which it is: `same` (the named prop serves and nothing is made) or `variant` (a
-    design of its own, with what differs). A type shared without saying so is refused.
+    original and every other one says which it is: `same` (the named prop serves and nothing is made), `variant` (a
+    design of its own, with what differs) or `skip` (not made at all, with why: `SKIP`). A type shared without saying
+    so is refused. A skipped prop is no original and nothing is the `same` as it; a type whose props are all skipped
+    has no original.
 
     Branding (user, 2026-11-11): a prop that needs its location's name, emblem or livery is a variant even where the object
-    is otherwise the same, and its line starts `Branding:`. That is for signs, banners, reception desks, guard booths,
-    vehicle gates and cases, "not every possible logo or text that showed up": kiosks, lockers, fences, rooftop units,
-    barriers and other utility gear are one prop for every location, drawn `unbranded` where the sheet shows a mark.
-    Adobe-patterned and scrap-built pieces stay variants of their own as a regional style."""
+    is otherwise the same, and its line starts `Branding:`. That is for signs, banners, reception desks and guard
+    booths, "not every possible logo or text that showed up": kiosks, lockers, fences, rooftop units, barriers and other
+    utility gear are one prop for every location, drawn `unbranded` where the sheet shows a mark. So are vehicle gates
+    and cases (user, 2026-12-10): the post-and-sliding vehicle gates are one unbranded gate
+    (`lone-star-precinct/vehicle-gate`), and a hard case is the `same` as an unmarked case whatever mark its sheet draws
+    on it. Adobe-patterned and scrap-built pieces stay variants of their own as a regional style.
+
+    Returns {types: {type: {original, variant, same, skip}}, make, reuse, skip}."""
     props = {}
     for path in sorted(Path(folder).glob('*.json')):
         if 'sheet' in json.loads(path.read_text(encoding='utf-8')):  # game sets share the folder
             props.update({f'{path.stem}/{name}': asset for name, asset in load_set(path)['assets'].items() if asset['kind'] == 'prop'})
     types = {}
     for key, asset in props.items():
-        role = 'same' if 'same' in asset else 'variant' if 'variant' in asset else 'original'
-        types.setdefault(asset['type'], {'original': [], 'variant': [], 'same': []})[role].append(key)
+        role = SKIP if SKIP in asset else 'same' if 'same' in asset else 'variant' if 'variant' in asset else 'original'
+        types.setdefault(asset['type'], {'original': [], 'variant': [], 'same': [], SKIP: []})[role].append(key)
     for kind, rows in types.items():
         extra = sorted(set(rows['original'] + rows['variant']) - set(CLOSED.get(kind, rows['original'] + rows['variant'])))
-        require(not extra, f'Type {kind} takes no more made props: state {", ".join(extra)} the same as one of ' + ', '.join(CLOSED.get(kind, ())))
-        require(len(rows['original']) == 1, f'Type {kind} needs one original; the others say same or variant: '
+        require(not extra, f'Type {kind} takes no more made props: state {", ".join(extra)} the same as one of ' + ', '.join(CLOSED.get(kind, ())) + ', or skip it with why')
+        require(len(rows['original']) == 1 or not rows['original'] + rows['variant'] + rows['same'], f'Type {kind} needs one original that is made; the others say same, variant or skip: '
                 + ', '.join(rows['original'] or rows['variant'] + rows['same']))
         for key in rows['same']:
             target = props.get(props[key]['same'])
-            require(target is not None and target['type'] == kind and 'same' not in target,
+            require(target is not None and target['type'] == kind and 'same' not in target and SKIP not in target,
                     f'{key} is the same as {props[key]["same"]}, which is not a made prop of type {kind}')
     return {'types': dict(sorted(types.items())), 'make': sum(len(r['original']) + len(r['variant']) for r in types.values()),
-            'reuse': sum(len(r['same']) for r in types.values())}
+            'reuse': sum(len(r['same']) for r in types.values()), SKIP: sum(len(r[SKIP]) for r in types.values())}
 
 
 def named(data, wanted, same=False):
-    """The assets a run draws: those `wanted`, or every asset the set does not state the `same` as another's. A wanted
+    """The assets a run draws: those `wanted`, or every asset the set neither states the `same` as another's nor
+    skips (`SKIP`). A wanted asset that is skipped is refused: the set says it is not made, and is revised first. A wanted
     asset that is a `same` is refused unless `same` says the duplicate is meant: named one by one, Happenstance's
     camera, crate, rope barrier, concrete barrier, concrete planter and bar end were all drawn, generated and packed
     though the set said another sheet's prop serves (2026-12-04; user: "don't we have enough security cameras
@@ -197,7 +219,9 @@ def named(data, wanted, same=False):
     reused = [f"{name} (same as {data['assets'][name]['same']})" for name in wanted if 'same' in data['assets'][name]]
     require(same or not reused, 'The set states these the same as props that exist, so they are not made: ' + ', '.join(reused)
             + '. Use the existing prop; to make a duplicate on purpose, give --same')
-    return list(wanted) or [name for name, asset in data['assets'].items() if 'same' not in asset]
+    skipped = [f"{name} ({data['assets'][name][SKIP]})" for name in wanted if SKIP in data['assets'][name]]
+    require(not skipped, 'The set states these are not made: ' + '; '.join(skipped) + '. To make one after all, take its skip off first: `<set>/<asset> | ^` in a decisions file for `envkit onboard revise`')
+    return list(wanted) or [name for name, asset in data['assets'].items() if 'same' not in asset and SKIP not in asset]
 
 
 def resolve_sheet(sheets, sheet):

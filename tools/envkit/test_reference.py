@@ -109,7 +109,7 @@ class SetTests(unittest.TestCase):
     def test_the_onboarded_sheets_declare_every_repeated_prop(self):
         found = reference.register(SET.parent)  # the game sets in the same folder are not sheets and are passed over
         self.assertEqual(found['types']['trash-can']['original'], ['stuffer-shack/trash-can'])
-        self.assertEqual(found['make'] + found['reuse'], sum(len(row) for rows in found['types'].values() for row in rows.values()))
+        self.assertEqual(found['make'] + found['reuse'] + found['skip'], sum(len(row) for rows in found['types'].values() for row in rows.values()))
 
     def test_a_crop_that_catches_its_neighbour_says_so(self):
         """On a packed sheet two boxes can share ground; the edit then needs a note on which object is meant."""
@@ -161,14 +161,69 @@ class SetTests(unittest.TestCase):
             reference.register(self.root)
         self.sheet('depot', bin={'type': 'trash-can', 'same': 'shop/bin'}, skip={'type': 'trash-can', 'variant': 'A wheeled skip.'})
         found = reference.register(self.root)
-        self.assertEqual(found['types']['trash-can'], {'original': ['shop/bin'], 'variant': ['depot/skip'], 'same': ['depot/bin']})
+        self.assertEqual(found['types']['trash-can'], {'original': ['shop/bin'], 'variant': ['depot/skip'], 'same': ['depot/bin'], 'skip': []})
         self.assertEqual((found['make'], found['reuse']), (3, 1))
 
     def test_a_closed_type_takes_no_more_made_props(self):
         """The kit has dumpsters enough (user, 2026-11-24): a later sheet's is the same as one of them."""
         self.assertIn('happenstance/dumpster', reference.CLOSED['dumpster'])
         self.sheet('shop', skip={'type': 'dumpster'})
-        with self.assertRaisesRegex(ValueError, 'Type dumpster takes no more made props: state shop/skip the same as one of water-reclamation/sludge-container'):
+        with self.assertRaisesRegex(ValueError, 'Type dumpster takes no more made props: state shop/skip the same as one of water-reclamation/sludge-container.*or skip it with why'):
+            reference.register(self.root)
+
+    def test_a_skipped_asset_is_not_made_and_says_why(self):
+        """User, 2026-12-10: a building that repeats a made one, and a prop a stock placeable covers, are recorded as
+        not made. `same` cannot say either: it names an envkit prop of the same type."""
+        good = json.loads(SET.read_text(encoding='utf-8'))
+        good['assets']['trash-can']['skip'] = 'Stock placeable: the base game\'s bin serves.'
+        for name, asset in good['assets'].items():
+            if asset['kind'] == 'building':
+                asset['skip'] = 'Repeats the made shop.'  # a building has no type, and is skipped all the same
+        data = reference.load_set(self.write(good))
+        self.assertEqual(reference.named(data, []), [name for name, asset in good['assets'].items() if 'skip' not in asset and 'same' not in asset])
+        self.assertNotIn('trash-can', reference.named(data, [])); self.assertNotIn('building-hero', reference.named(data, []))
+        for wanted in ('trash-can', 'building-hero'):  # no --same for these: the set is revised first
+            with self.assertRaisesRegex(ValueError, f'The set states these are not made: {wanted} \\(.*\\)\\. To make one after all, take its skip off first: .* \\^'):
+                reference.named(data, [wanted], same=True)
+        for change, message in ((lambda d: d['assets']['trash-can'].update(skip=' '), 'skip says in one line why'),
+                                (lambda d: d['assets']['trash-can'].update(skip='Two\nlines.'), 'skip says in one line why'),
+                                (lambda d: d['assets']['trash-can'].update(skip=True), 'skip says in one line why'),
+                                (lambda d: d['assets']['trash-can'].update(same='shop/bin'), 'A skipped asset is not made'),
+                                (lambda d: d['assets']['trash-can'].update(variant='Taller.'), 'A skipped asset is not made'),
+                                (lambda d: d['assets']['trash-can'].update(unbranded=True), 'A skipped asset is not made'),
+                                (lambda d: d['assets']['trash-can'].pop('type'), 'needs a type')):  # a skipped prop is still of a type
+            data = copy.deepcopy(good); change(data)
+            with self.assertRaisesRegex(ValueError, message):
+                reference.load_set(self.write(data))
+        whole = next(name for name, asset in good['assets'].items() if asset['kind'] == 'building')
+        data = copy.deepcopy(good); data['assets']['building-back'] = {'kind': 'building', 'subject': 'shop', 'box': [0, 0, 10, 10], 'turn': {'from': whole, 'to': 'the back'}}
+        with self.assertRaisesRegex(ValueError, 'building-back is drawn from a view that is skipped'):
+            reference.load_set(self.write(data))
+        data['assets']['building-back']['skip'] = 'Repeats the made shop.'; reference.load_set(self.write(data))
+        data['assets']['building-hero']['unbranded'] = True  # how a building is drawn, and no relation: kept under a skip
+        self.assertTrue(reference.load_set(self.write(data))['assets']['building-hero']['unbranded'])
+
+    def test_a_skipped_prop_is_no_original_and_is_not_counted_to_make(self):
+        self.sheet('shop', bin={'type': 'trash-can'}, chair={'type': 'chair', 'skip': 'Stock placeable.'})
+        self.sheet('depot', bin={'type': 'trash-can', 'skip': 'Stock placeable.'}, chair={'type': 'chair', 'skip': 'Stock placeable.'})
+        found = reference.register(self.root)
+        self.assertEqual(found['types']['trash-can'], {'original': ['shop/bin'], 'variant': [], 'same': [], 'skip': ['depot/bin']})  # no second original
+        self.assertEqual(found['types']['chair'], {'original': [], 'variant': [], 'same': [], 'skip': ['depot/chair', 'shop/chair']})  # a type nobody makes has none
+        self.assertEqual((found['make'], found['reuse'], found['skip']), (1, 0, 3))
+        self.sheet('yard', bin={'type': 'trash-can', 'same': 'depot/bin'})  # what is not made serves nothing
+        with self.assertRaisesRegex(ValueError, 'yard/bin is the same as depot/bin, which is not a made prop of type trash-can'):
+            reference.register(self.root)
+        self.sheet('yard', chair={'type': 'chair', 'variant': 'Folding.'})  # a made prop of a type whose others are skipped: one is the original
+        with self.assertRaisesRegex(ValueError, 'Type chair needs one original that is made; the others say same, variant or skip: yard/chair'):
+            reference.register(self.root)
+        self.sheet('yard', chair={'type': 'chair'}); self.assertEqual(reference.register(self.root)['types']['chair']['original'], ['yard/chair'])
+        self.sheet('yard', skip={'type': 'dumpster', 'skip': 'Stock placeable.'})  # a closed type takes a skipped prop: nothing is made
+        self.assertEqual(reference.register(self.root)['types']['dumpster']['skip'], ['yard/skip'])
+
+    def test_bollards_are_closed(self):
+        """User, 2026-12-04: the packs hold about ten bollards; a sheet that draws one reuses one of them."""
+        self.sheet('shop', post={'type': 'bollard'})
+        with self.assertRaisesRegex(ValueError, 'Type bollard takes no more made props: state shop/post the same as one of shiawase-substation/bollards'):
             reference.register(self.root)
 
     def test_same_names_a_made_prop_of_its_own_type(self):

@@ -2,10 +2,12 @@
 # 197 props become `same`; 57 more that were already `same` follow their target. Applied 2026-12-09 with
 # `envkit onboard revise`; corrected by 2026-12-10-dedup-corrections.txt,
 # -corrections-2.txt, -corrections-3.txt, -corrections-4.txt, -corrections-5.txt, -corrections-6.txt and -corrections-7.txt, applied after it
-# in that order.
+# in that order; 2026-12-10-skips.txt follows them. These files were applied while the bollard type was open
+# (`reference.CLOSED`): with it closed, the states between them are refused, and only the last is replayed.
 # Targets were chosen from the sheet drawings by family and from the set subjects per prop; check any pairing
 # with `envkit onboard same`. `^` moves a type's original to a made prop where the old original is dropped.
-# Not here, because a set can only name another set's prop of the same type: props covered only by stock
+# Not here, because a set could then only name another set's prop of the same type (the skip mark of
+# 2026-12-10-skips.txt records those that were decided since): props covered only by stock
 # placeables (chairs, exam tables, sinks, fridges, most floodlights, display cases), buildings, and anything
 # for code (signs, desks, booths, turnstiles, roller doors, bookcases).
 

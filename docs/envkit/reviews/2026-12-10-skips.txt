@@ -1,0 +1,53 @@
+# envkit sheet review, 2026-12-10: what is not made at all (the skip mark, `-why`). The reviews before this one could
+# only state a prop the same as another envkit prop of its type: a building has no type, and a stock placeable is no
+# envkit prop. Buildings compared on the sheets; each prop compared with the stock models in the Toolset, at an
+# angle (rows of srn_2da/placeables.2da). Decided by the user 2026-12-10.
+# Applied with `envkit onboard revise` after 2026-12-10-dedup-corrections-7.txt.
+# Not here: Lone Star, Focused Consulting and Sports Medical (glass shopfronts, another shape than the depot) and
+# Chop Shop and Wuxing Terminal are kept and generated. Kept to make, because no stock model looks like them: the
+# exam table and treatment bed, the sinks and wash stations, the six-lamp floodlight panel, the lattice and tripod
+# masts, the glass cases on plinths, the armchairs, the doctor's stool, the steel sample freezer, the figurine cabinet.
+
+# the fortified blocks of the Ares Depot family: the made depot (ares-depot) with each company's textures
+eagle-security/building-hero      | -Reskin of the made Ares Depot building: same mesh, this company's textures.
+eagle-security/building-front     | -Reskin of the made Ares Depot building: same mesh, this company's textures.
+eagle-security/building-rear      | -Reskin of the made Ares Depot building: same mesh, this company's textures.
+knight-errant-post/building-hero  | -Reskin of the made Ares Depot building: same mesh, this company's textures.
+knight-errant-post/building-front | -Reskin of the made Ares Depot building: same mesh, this company's textures.
+knight-errant-post/building-rear  | -Reskin of the made Ares Depot building: same mesh, this company's textures.
+zdf-command/building-hero         | -Reskin of the made Ares Depot building: same mesh, this company's textures.
+zdf-command/building-front        | -Reskin of the made Ares Depot building: same mesh, this company's textures.
+zdf-command/building-rear         | -Reskin of the made Ares Depot building: same mesh, this company's textures.
+
+# the Sioux checkpoint is the PCC customs station in its own colours
+sioux-checkpoint/building-hero  | -Reskin of the PCC Customs building (pcc-customs): same mesh, Sioux textures.
+sioux-checkpoint/building-front | -Reskin of the PCC Customs building (pcc-customs): same mesh, Sioux textures.
+sioux-checkpoint/building-rear  | -Reskin of the PCC Customs building (pcc-customs): same mesh, Sioux textures.
+
+# sheet 6 was drawn again for the Barrens as sheet 60, and that station is made
+shiawase-substation/building-hero  | -Repeats the made Shiawase Barrens power station (shiawase-barrens).
+shiawase-substation/building-front | -Repeats the made Shiawase Barrens power station (shiawase-barrens).
+shiawase-substation/building-rear  | -Repeats the made Shiawase Barrens power station (shiawase-barrens).
+
+# office chairs: the stock black desk chair is the same chair
+draco-foundation/office-chair           | -Stock placeable: [mdrn]Chair, Desk (Black/Dark Gray), row 1416.
+council-hall/executive-conference-chair | -Stock placeable: [mdrn]Chair, Desk (Black/Dark Gray), row 1416.
+
+# the glass-door specimen fridge: the stock medical fridge has the same two glass doors over shelves
+evo-clinic/specimen-fridge        | -Stock placeable: N! M3 Med, Fridge 01, row 16870.
+hargreaves-clinic/specimen-fridge | -Stock placeable: N! M3 Med, Fridge 01, row 16870.
+
+# the twin-arm light pole and the props that reused it; the made rail yard light tower becomes the original of its type
+rail-freight-yard/light-tower | ^
+parking-garage/light-pole           | -Stock placeable: [mdrn]Floodlight, 2 Way, row 7093.
+aurora-warrens/light-pole           | -Stock placeable: [mdrn]Floodlight, 2 Way, row 7093.
+cas-checkpoint/floodlight           | -Stock placeable: [mdrn]Floodlight, 2 Way, row 7093.
+chop-shop/floodlight-mast           | -Stock placeable: [mdrn]Floodlight, 2 Way, row 7093.
+ghost-riders/floodlight-mast        | -Stock placeable: [mdrn]Floodlight, 2 Way, row 7093.
+mesametric-facility/floodlight-mast | -Stock placeable: [mdrn]Floodlight, 2 Way, row 7093.
+olympics-complex/light-tower        | -Stock placeable: [mdrn]Floodlight, 2 Way, row 7093.
+rtg-station/light-pole              | -Stock placeable: [mdrn]Floodlight, 2 Way, row 7093.
+utility-hub/floodlight-pole         | -Stock placeable: [mdrn]Floodlight, 2 Way, row 7093.
+
+# twin work lights on a tripod
+smuggling-tunnel/floodlight | -Stock placeable: [mdrn]Flood Light, Portable, row 7593.

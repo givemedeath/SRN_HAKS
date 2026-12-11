@@ -18,7 +18,7 @@
     "stash-locker": {"kind": "prop", "type": "locker", "variant": "Mesh-fronted contraband cage locker with hazard labels.", "subject": "mesh-fronted cage locker", "box": [657, 888, 752, 1016]},
     "generator": {"kind": "prop", "type": "generator", "same": "aurora-warrens/utility-generator", "subject": "yellow enclosed generator", "box": [752, 916, 866, 1015]},
     "cable-trunk": {"kind": "prop", "type": "conduit", "variant": "Cable tray rack with junction boxes.", "subject": "cable tray rack with junction boxes", "box": [866, 907, 966, 1015]},
-    "floodlight": {"kind": "prop", "type": "floodlight", "variant": "Twin work lights on a yellow tripod.", "subject": "twin work lights on a yellow tripod", "box": [965, 883, 1044, 1016]},
+    "floodlight": {"kind": "prop", "type": "floodlight", "skip": "Stock placeable: [mdrn]Flood Light, Portable, row 7593.", "subject": "twin work lights on a yellow tripod", "box": [965, 883, 1044, 1016]},
     "maintenance-cart": {"kind": "prop", "type": "tool-chest", "same": "shiawase-barrens/tool-cart", "subject": "hand cart with a red tool box", "box": [1040, 925, 1145, 1014]},
     "drain-grate": {"kind": "prop", "type": "trench-cover", "variant": "Square rusted drain grate.", "subject": "square rusted drain grate", "box": [1145, 950, 1238, 1014]},
     "security-camera": {"kind": "prop", "type": "security-camera", "same": "stuffer-shack/security-camera", "subject": "wall-mounted security camera", "box": [1228, 893, 1320, 1012], "notes": "Ignore the grate edge at the lower left."},
