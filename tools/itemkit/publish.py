@@ -611,9 +611,10 @@ def plan(repo, items, stock=None):
     _, rows = crm.parse_2da((repo/BASEITEMS).read_text(encoding='latin-1'))
     missing = [p.item for p in packages if p.base_item not in rows]
     require(not missing, f'Base items not in {BASEITEMS.as_posix()}: {missing}')
-    ranged = [p.item for p in packages if rows[p.base_item].get('RangedWeapon', '****') != '****' and not p.firearm]
+    # A thrown weapon names its own row: it is its own ammunition and goes in the right hand like a blade.
+    ranged = [p.item for p in packages if rows[p.base_item].get('RangedWeapon', '****') not in ('****', str(p.base_item)) and not p.firearm]
     # The reviewer equip lines are right-hand lines; a firearm package adds its carrier's ammunition, a bow is written by hand.
-    require(not ranged, f'Ranged weapons other than firearm packages are not published by this command: {ranged}')
+    require(not ranged, f'Ranged weapons other than firearm packages and thrown weapons are not published by this command: {ranged}')
     slots = {p.item: rows[p.base_item].get('EquipableSlots', '****') for p in packages}
     left = [item for item, value in slots.items() if value != '****' and not int(value, 16) & 0x10]
     require(not left, f'Items that cannot go in the right hand are not published by this command: {left}')   # 0x10: right hand
