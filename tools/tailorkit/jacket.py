@@ -81,6 +81,18 @@ STRAY = 0.9  # upper arms' lengths off its arm's line past which a point weighte
 ELBOW_PAST = 1.15  # upper arms' lengths from the shoulder past which a point mostly on the trunk keeps no arm weight:
 # by the armholes they lie within 0.93 on every body; the Dwarves' strays at 1.2 to 2.3 (2026-12-08)
 
+BLENDED = 8  # rounds each point's weights are evened over its neighbours (`blended`): the rig's turn from trunk to arm
+# across one or two edges creased the armhole as the arm hung, folded over on the Dwarves and Trolls (2026-12-10)
+ARMHOLE = (24, 0.5, 4, 0.6)  # (rounds, rate, edges, out) the jacket is evened with its arms hung down, round the armhole that many edges
+# past where it blends, no nearer the middle than that share of the shoulder joint's distance: the chest's baffles (`hung`)
+HUNG_ROOM = 0.03  # metres inside its sleeve's outer side a trunk point is brought before the armhole is evened (`hung`): a
+# corner of the trunk stood out behind the shoulder as a wing (Dwarves, the female Elf and Troll, 2026-12-10)
+SLEEVE_ROOM = (0.5, 0.025, 0.04, 0.03, 0.08)  # the share of a sleeve's way into the trunk, its arms hung down, the trunk
+# is drawn in by (the sleeve stands out by the rest); metres the trunk and the sleeve are moved at most; metres below
+# the armpit it is eased in over; and metres above the waist the trunk is drawn in no more from: the hips fill it there,
+# as the shirt does under an open jacket, and the sleeve alone moves (`hung`)
+SLEEVE_STEP = (0.03, 0.04)  # metres up and front to back of the places a sleeve's inside is read at
+
 
 def donor(path):
     """(vertices, faces, weights, joints) of a robe's ASCII model: its skin node's points in body space, its faces, each
@@ -330,6 +342,80 @@ def shoulders_clear(vertices, faces, frames, bones, matrix, bind, worn, names, c
         vertices = vertices + moves
         count += pushed
     return vertices, count
+
+
+def _pairs(faces):
+    edges = np.concatenate([faces[:, [0, 1]], faces[:, [1, 2]], faces[:, [2, 0]]])
+    return np.unique(np.sort(edges, axis=1), axis=0)
+
+
+def blended(matrix, faces, rounds=BLENDED):
+    """Each point's weights evened over its neighbours across `faces`, halfway a round."""
+    pairs, matrix = _pairs(np.asarray(faces, int)), np.array(matrix, float)
+    degree = np.maximum(np.bincount(pairs.ravel(), minlength=len(matrix)), 1)[:, None]
+    for _ in range(rounds):
+        total = np.zeros_like(matrix)
+        np.add.at(total, pairs[:, 0], matrix[pairs[:, 1]])
+        np.add.at(total, pairs[:, 1], matrix[pairs[:, 0]])
+        matrix = 0.5 * matrix + 0.5 * total / degree
+    return robe.limited(matrix)
+
+
+def hung(vertices, faces, frames, bones, matrix, bind, filled=False):
+    """The jacket as its arms hang (the body's `bind` frames), where it is mostly seen: round the armholes evened
+    (`ARMHOLE`), and below the armpits the trunk drawn in and the sleeve out where the two lie in each other
+    (`SLEEVE_ROOM`), the cuffs with them; carried back to rest through each point's blended bones.
+    `filled`: the trunk is over something seen (an open jacket's shirt) and is left where it is."""
+    from scipy.ndimage import maximum_filter, minimum_filter
+    vertices, faces = np.array(vertices, float), np.asarray(faces, int)
+    posed = {**frames, **{name: bind[name] for name in frames if name in bind}}
+    turn = np.zeros((len(vertices), 3, 3))
+    for column, bone in enumerate(bones):
+        turn += matrix[:, column, None, None] * (np.asarray(posed[bone], float) @ np.linalg.inv(np.asarray(frames[bone], float)))[:3, :3]
+    arms = arm_share(bones, matrix)
+    on_arm = np.maximum(arms['l'], arms['r'])
+    before = robe.deform(vertices, bones, matrix, frames, posed)
+    now = before.copy()
+    middle = float(np.asarray(posed['torso_g'], float)[0, 3])
+    armpit = min(float(np.asarray(posed[side + 'bicep_g'], float)[2, 3]) for side in 'lr') - robe.ARMPIT
+    share, most_in, most_out, over, above = SLEEVE_ROOM
+    waist = float(np.asarray(posed['torso_g'], float)[2, 3])
+    share = share * (0.0 if filled else 1.0) * np.clip((now[:, 2] - waist) / above, 0.0, 1.0)
+    low, depth = now[:, 2].min(), now[:, 1].min()
+    size = tuple(int(np.ptp(now[:, k]) / step) + 1 for k, step in ((2, SLEEVE_STEP[0]), (1, SLEEVE_STEP[1])))
+    at = tuple(((now[:, k] - start) / step).astype(int) for k, start, step in ((2, low, SLEEVE_STEP[0]), (1, depth, SLEEVE_STEP[1])))
+    moved = np.zeros(len(now), bool)
+    for side, sign in (('l', -1.0), ('r', 1.0)):
+        out = (now[:, 0] - middle) * sign
+        sleeve, trunk = arms[side] > 0.9, (on_arm < 0.1) & (out > 0)
+        inner, outer = np.full(size, np.inf), np.full(size, -np.inf)
+        np.minimum.at(inner, (at[0][sleeve], at[1][sleeve]), out[sleeve])
+        np.maximum.at(outer, (at[0][trunk], at[1][trunk]), out[trunk])
+        inner, outer = minimum_filter(inner, 3), maximum_filter(outer, 3)
+        deep = np.where(np.isfinite(inner) & np.isfinite(outer), np.clip(outer - inner, 0.0, None), 0.0)
+        mine = deep[at]
+        ease = np.clip((armpit - now[:, 2]) / over, 0.0, 1.0)
+        face = inner[at] + np.where(sleeve, 0.0, (1 - share) * mine)  # where the trunk's side is brought to
+        back = trunk & (mine > 0) & (out > face)
+        step = np.where(back, np.minimum(out - np.where(back, face, 0.0), most_in), 0.0)
+        outside = np.full(size, -np.inf)
+        np.maximum.at(outside, (at[0][sleeve], at[1][sleeve]), out[sleeve])
+        thick = np.clip(maximum_filter(outside, 3) - inner, 0.0, None)  # a sleeve keeps three quarters of its thickness (a Dwarf's cuff)
+        wide = sleeve & (mine > 0) & (out < outer[at] - share * mine)  # its inner side only
+        step = np.where(wide, -np.minimum(np.where(wide, outer[at], 0.0) - share * mine - out, np.minimum(most_out, np.where(wide, thick[at], 0.0) / 4)), step)
+        now[:, 0] -= sign * ease * step
+        moved |= ease * np.abs(step) > 1e-4
+    blend = (on_arm > 0.03) & (on_arm < 0.97)
+    pairs = _pairs(faces)
+    for _ in range(ARMHOLE[2]):
+        near = blend.copy()
+        near[pairs[blend[pairs].any(axis=1)]] = True
+        blend = near
+    joint = min(abs(float(np.asarray(posed[side + 'bicep_g'], float)[0, 3]) - middle) for side in 'lr')
+    blend &= np.abs(now[:, 0] - middle) > ARMHOLE[3] * joint
+    now = evened(now, faces, 3, 0.4, keep=~moved)
+    now = evened(now, faces, ARMHOLE[0], ARMHOLE[1], keep=~blend)
+    return vertices + np.einsum('nij,nj->ni', np.linalg.pinv(turn, rcond=0.2), now - before)
 
 
 def sides_in(vertices, faces, frames, parts, on_arm, room=SIDE_ROOM):
@@ -689,6 +775,7 @@ def made(base_mesh, body_pack, body, outfit=None, open_front=False):
     # strays read first: a sleeve end the rig gave the trunk (the Dwarves') is drawn in to the cuff only once it is
     # the arm's, else it stays where the fit left it, past the hand
     matrix, record['strayWeights'] = unstrayed(fitted, frames, bones, matrix)
+    matrix = blended(matrix, faces)
     arms = arm_share(bones, matrix)
     drawn = cuffed(fitted, frames, arms)
     surface = boxed(drawn, faces, frames, np.maximum(arms['l'], arms['r']))
@@ -723,6 +810,8 @@ def made(base_mesh, body_pack, body, outfit=None, open_front=False):
         marks['edge'] = scipy.spatial.cKDTree(vertices[_front_rim(faces, edge)]).query(vertices)[0]
     vertices = puffed(vertices, faces, marks)
     vertices = shoulders_in(vertices, frames, bones, matrix, bind)  # the rows and the puff stood them out again
+    vertices = shoulders_in(vertices, frames, bones, matrix, bind, HUNG_ROOM)
+    vertices = hung(vertices, faces, frames, bones, matrix, bind, filled=open_front)
     vertices, record['shoulderClear'] = shoulders_clear(vertices, faces, frames, bones, matrix, bind, worn,
                                                          ('neck', 'chest') if open_front else ('neck',))
     if open_front:
