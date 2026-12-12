@@ -135,11 +135,13 @@ ARMHOLE_RISE = (2.0, 0.08, 0.15)  # (`apart`) a trunk point's share on its shoul
 # second. On the torso alone, raised arms left the armholes open beside the sleeves' tops, and those tops showed in flaps
 # (pfd0 client, 2026-12-11); unfaded, the whole upper chest rode the helpers and the side walls swung out at the armpits
 PANEL = (6, 0.006, 8)  # (`apart`) rings an armhole's panel is laid in, metres it lies off the shirt, rounds it is evened
-TUBE = (0.5, 0.01, 0.015, 0.005, 0.004, 1.3, 3)  # (`apart`) each sleeve rebuilt above the first baffle ring that
+TUBE = (0.5, 0.01, 0.015, 0.005, 0.004, 1.3, 3, 0.04)  # (`apart`) each sleeve rebuilt above the first baffle ring that
 # many rows past the lowest point it parts from the trunk at, where it is whole round the arm: a tube run on to metres
 # past the top of where it parts, its rings that many metres apart, kept metres off the arm and, where it fills what
 # the old sleeve lacked, metres inside the trunk; the old sleeve taken no wider than that many times the rim, and each
-# ring rounded to that many waves about the arm (pfg2's open jacket grew spikes and folds there, 2026-12-12). The donor's sleeve runs into the trunk down the inside of the upper arm (half
+# ring rounded to that many waves about the arm (pfg2's open jacket grew spikes and folds there, 2026-12-12); from
+# metres short of the joint on it turns to the shoulder's helper, wholly at its top, so raised its top stays in the
+# shoulder (on the arm alone it stood out of the shoulder in flaps, pfg2 client, 2026-12-12). The donor's sleeve runs into the trunk down the inside of the upper arm (half
 # way on the Dwarves): parted there and raised, the arms showed half a sleeve at the shoulder, thin, creased and
 # jagged under the arm (pfd0, pmd0, pmh0 client, 2026-12-11)
 SEAM_EVENED = (0.04, 12)  # (`apart`) metres either side of where it parts smoothed, and rounds, once rested standing:
@@ -1423,6 +1425,12 @@ def apart(vertices, faces, frames, bones, matrix, marks, under, rest, panel=PANE
         arm_part = under.get('bicep' + side)
         arm_row = np.zeros(len(bones))
         arm_row[mine[0]] = 1.0
+        held_row = np.zeros(len(bones))
+        held_row[bones.index(next(helper for helper, (_, arm) in robe.HELPERS.items() if arm == side + 'bicep_g'))] = 1.0
+
+        def row(here):  # the arm's, turning to the helper's from short of the joint to the tube's top
+            share = _smooth(0.0, 1.0, (tube[7] - here) / (tube[7] - top))
+            return arm_row * (1.0 - share) + held_row * share
         heres = [rim_along + (top - rim_along) * k / count for k in range(count + 1)]
         reached = np.array([_reach(joint + here[:, None] * axis, way, vertices, old) for here in heres])
         reached[0] = rim_wide
@@ -1445,18 +1453,20 @@ def apart(vertices, faces, frames, bones, matrix, marks, under, rest, panel=PANE
             if arm_part is not None:
                 skin = _reach(origins, way, *arm_part)
                 ring_wide = np.maximum(ring_wide, np.nan_to_num(skin, nan=0.0) + tube[3])
-            # inside the trunk where the old sleeve had no surface and wholly past the joint, drawn straight in toward
-            # the middle: pushed to the trunk's nearest point, they slid sideways and the tube twisted (pfd0, 2026-12-12)
-            inside = filled[k] | (heres[k] < 0.0)
+            # past the joint kept inside the trunk, drawn straight in toward the middle: pushed to the trunk's nearest
+            # point, they slid sideways and the tube twisted (pfd0, 2026-12-12). Below it the tube stays round, its
+            # inner side in the trunk: drawn in against the trunk's side, it swung out as a flat flap once the arm was
+            # raised (pfg2, 2026-12-12)
+            inside = heres[k] < 0.0
             if inside.any():
                 wall = _reach(origins[inside], way[inside], vertices, trunk_faces, nearest=True)
                 ring_wide[inside] = np.where(np.isnan(wall), ring_wide[inside],
                                              np.clip(wall - tube[4], 0.2 * rim_wide[inside], ring_wide[inside]))
             ring_points = origins + ring_wide[:, None] * way
-            ring_ids = put(ring_points, arm_row, source_of[loop])
+            ring_ids = put(ring_points, row(float(heres[k].mean())), source_of[loop])
             pieces.append(np.array(_band(previous, ring_ids)))
             previous = ring_ids
-        pole = put((joint + float(heres[-1].mean()) * axis)[None], arm_row, source_of[loop[0]])[0]
+        pole = put((joint + float(heres[-1].mean()) * axis)[None], held_row, source_of[loop[0]])[0]
         pieces.append(np.array([(previous[(k + 1) % len(previous)], previous[k], pole) for k in range(len(previous))]))
     vertices, matrix, source, hidden = (np.concatenate(a) for a in (points, rows, sources, flags))
     panel_faces = np.array(panel_faces, int)
