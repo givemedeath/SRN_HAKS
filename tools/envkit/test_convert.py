@@ -262,6 +262,10 @@ class ConvertTests(unittest.TestCase):
                 convert.retouch(picture, vertices, spread, faces, decal=[{**part, 'image': 'mark.png'}])
             convert.retouch(picture, vertices, spread, faces, decal=[{**part, 'image': 'mark.png', 'relief': True}])
             flat = convert.pressed(vertices, normals, spread, faces, [part]); convert.retouch(picture, flat[0], flat[2], flat[3], decal=[{**part, 'image': 'mark.png'}])
+            # A see-through picture is laid once: its two passes (at the grain, then face by face) do not lay it on itself (review, 2026-12-11).
+            Image.new('RGBA', (8, 4), (255, 255, 255, 128)).save(liveries / 'veil.png')
+            veiled = np.asarray(convert.retouch(picture, flat[0], flat[2], flat[3], decal=[{**part, 'image': 'veil.png', 'fit': 'fill'}])[0].convert('RGB'))
+            self.assertEqual(int(veiled.max()), 173)  # 90 under half of 255, not under three quarters of it (214)
 
     def test_a_sign_board_is_made_one_clean_panel_with_a_block_of_the_picture_to_itself(self):
         """The Ares Depot's reskins (user, 2026-12-11, "still barely visible"): the board's picture was cut into pieces along the old letters, and each piece's edge blends with its neighbour's at a distance."""

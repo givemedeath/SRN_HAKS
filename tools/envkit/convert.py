@@ -2094,6 +2094,7 @@ def retouch(image, vertices, uvs, faces, *, tone=None, recolour=(), paint=(), de
             require(part.get('relief', False) or stands <= RELIEF_SHARE, f"{stands:.0%} of the wall under a decal stands out of its plane, as lettering modelled on a board does, and will "
                     f"show through the picture: press it flat first (press, with the decal's box and facing), or state \"relief\": true if the wall is meant to be uneven: "
                     + str(part.get('part', part['box'])))
+            under_it = colour.copy()  # the picture before this decal: each pass lays it on that, so a see-through texel is laid once (review, 2026-12-11)
             colour, laid = _decal(colour, fine, full(chosen), part, way)
             # Then face by face at the picture's own size: a face thinner than a texel of the retouching's grain (the
             # strips that pressed lettering leaves) is hardly on that map, kept the old sign's colours and showed as
@@ -2102,7 +2103,9 @@ def retouch(image, vertices, uvs, faces, *, tone=None, recolour=(), paint=(), de
             thin = np.all((middle >= low) & (middle <= high), axis=1) & (np.abs(corners @ normal - level) <= DECAL_PLANE).all(1)
             if thin.any():
                 close, drawn = glow.position_map(vertices, uvs, np.asarray(faces)[thin], image.width)[:2]
-                colour, more = _decal(colour, close, drawn & (~full(covered) | full(chosen)), part, way); laid = laid | more
+                again = drawn & (~full(covered) | full(chosen)); under_it, more = _decal(under_it, close, again, part, way)
+                colour[again] = under_it[again]; laid = (laid & ~again) | more
+            del under_it
             flat |= laid; every |= laid
             # What it covers, at the grain: the other maps are levelled there as the relief is (`_levelled`). A texel of the grain any of whose own is covered counts.
             small = np.asarray(Image.fromarray(laid.astype(np.uint8) * 255).resize((grain, grain), Image.BOX)) > 0
