@@ -37,7 +37,7 @@ FENCE_NEAR = 0.3  # metres: how near each end of a fence some part of the model 
 OVERHEAD = 2.2  # metres: what hangs at least this high is walked under
 DIELECTRIC = 0.04  # share of light a non-metal reflects head on
 DOOR_LEAF = (1.9, 2.5)  # metres: how tall a door a character walks through may be
-MEASURED = ('lit', 'paint', 'copy', 'smooth', 'mesh', 'fence', 'frame', 'close', 'clear', 'wheels', 'fill', 'built', 'move', 'glass', 'embers', 'blocks')  # what a game set states in metres on the finished model, beside a tile group's door and fade height
+MEASURED = ('lit', 'paint', 'recolour', 'decal', 'press', 'board', 'copy', 'smooth', 'mesh', 'fence', 'frame', 'close', 'clear', 'wheels', 'fill', 'built', 'move', 'glass', 'embers', 'blocks')  # what a game set states in metres on the finished model, beside a tile group's door and fade height
 FILL_NEAR, FILL_WELD, FILL_MOST = 0.1, 0.002, 64  # metres from a stated point to a hole's rim; how near two corners are one place; a hole's most corners
 STEP_RISE, RAIL_HEIGHT, POST_EVERY = 0.19, 0.95, 1.2  # metres: a built stair's most rise a step, its handrail's height over the nosings, posts at most this far apart
 STAIR_STEEPEST = 1.2  # a built stair flight's most rise over its run (about 50 degrees): steeper, it is a ladder
@@ -47,7 +47,7 @@ GLASS_COLOUR, GLASS_STRENGTH, GLASS_FLAT, GLASS_MOST, GLASS_PICTURE = (150, 170,
 LIGHT_NEAR = 0.3  # metres a placeable's cast light may stand from the model: the game draws a flare where it stands
 CLOSE_NEAR = 0.02  # how near one of the model's own vertices a closing face's stated corner lies, metres
 PLACING = ('lift', 'turn', 'signTilt', 'length', 'level', 'square')  # what, with its height, places a model's parts: the boxes of a game set are on the model as lifted, turned, tilted, stretched and levelled, and as squared to the axes or left as it was built
-RETOUCHING = ('turn', 'length', 'level', 'tone', 'paint', 'copy', 'smooth', 'mesh', 'fence', 'frame', 'close', 'clear', 'inside', 'wheels', 'fill', 'built', 'move', 'glass', 'embers', 'square')  # what of a game set `shape` takes to turn, clear, close and retouch a model
+RETOUCHING = ('turn', 'length', 'level', 'tone', 'recolour', 'paint', 'decal', 'press', 'board', 'copy', 'smooth', 'mesh', 'fence', 'frame', 'close', 'clear', 'inside', 'wheels', 'fill', 'built', 'move', 'glass', 'embers', 'square')  # what of a game set `shape` takes to turn, clear, close and retouch a model
 WHEEL_BACK = 0.68  # metres from a car's middle to the back of each wheel: a wheelset's backs stand 1.360 m apart on standard gauge (track.GAUGE)
 WHEEL_BLEND = 0.15  # metres over which a truck drawn in to gauge eases back to the car round it
 DOOR_TYPE = 58  # the row of doortypes.2da every building's door hook takes: the invisible transition door (user, 2026-11-11, until further notice)
@@ -893,6 +893,164 @@ def moved(vertices, normals, uvs, faces, parts):
         faces = np.vstack([faces[~whole & ~torn], local.reshape(-1, 3) + count])
     used, local = np.unique(faces, return_inverse=True)
     return vertices[used], normals[used], uvs[used], local.reshape(-1, 3)
+
+
+PRESS_DEPTH = 0.1  # metres either side of a wall face within which what stands out of it is pressed flat
+
+
+def pressed(vertices, normals, uvs, faces, parts):
+    """The model with what stands out of a wall face pressed flat into it: lettering a generator modelled on a sign
+    board, which shows through whatever picture is laid over it (the Ares Depot's reskins: user, 2026-12-11, "I can
+    still see some Ares sign text via the geometry of the sign"). Each of `parts` ([{box, facing, depth}]) takes the
+    faces whose middle lies in its box, finds the plane of those that look within 60 degrees of `facing` (the way
+    they look by their areas, at their middle distance by area: the board is most of them), and moves every vertex of the
+    box's faces that lies in the box and within `depth` metres of that plane (`PRESS_DEPTH`) on to it, its normal the plane's. A
+    frame or a recess deeper than that is left. Faces pressed to nothing (the sides of the letters) are taken away
+    with the vertices no face uses any more. A box that holds no face looking that way is refused. Returns
+    (vertices, normals, uvs, faces)."""
+    vertices, normals, faces = np.array(vertices, float), np.array(normals, float), np.asarray(faces); touched = np.zeros(len(faces), bool)
+    for part in parts:
+        low, high = np.sort(np.asarray(part['box'], float), axis=0); way = np.asarray(part['facing'], float); way /= np.linalg.norm(way)
+        corners = vertices[faces]; middle = corners.mean(1); held = np.all((middle >= low) & (middle <= high), axis=1); touched |= held
+        across = np.cross(corners[:, 1] - corners[:, 0], corners[:, 2] - corners[:, 0]); area = np.linalg.norm(across, axis=1) / 2
+        looks = held & (area > 0) & ((across @ way) >= PAINT_FACING * 2 * np.maximum(area, 1e-12))
+        require(bool(looks.any()), f"Nothing in the box of a pressed part faces the way it states: {part.get('part', part['box'])}")
+        points, weight = middle[looks], area[looks]; centre = np.average(points, axis=0, weights=weight)
+        normal = across[looks].sum(0); normal /= np.linalg.norm(normal)  # the way those faces look, by their areas: a frame standing further out tilts no fitted plane
+        away = (points - centre) @ normal; order = np.argsort(away); half = np.searchsorted(np.cumsum(weight[order]), weight.sum() / 2)
+        centre = centre + normal * away[order][min(half, len(order) - 1)]  # the plane at the middle distance, by area: the board, not its letters
+        mine = np.unique(faces[held]); mine = mine[np.all((vertices[mine] >= low) & (vertices[mine] <= high), axis=1)]  # a vertex outside the box is the frame's: moving some of them left its edge a sawtooth
+        off = (vertices[mine] - centre) @ normal; near = np.abs(off) <= float(part.get('depth', PRESS_DEPTH))
+        vertices[mine[near]] -= off[near, None] * normal; normals[mine[near]] = normal
+        # A face pressed whole into the plane looks the way the board does. The sides and undercuts of the letters come
+        # to lie in it turned over, and the game draws no face from behind: each was a hole in the new sign, the old
+        # name's outline (the Ares Depot's reskins: user, 2026-12-11, "ares is still barely visible").
+        on = np.zeros(len(vertices), bool); on[mine[near]] = True; whole = held & on[faces].all(1); corners = vertices[faces[whole]]
+        over = np.cross(corners[:, 1] - corners[:, 0], corners[:, 2] - corners[:, 0]) @ normal < 0
+        faces = faces.copy(); turned = np.nonzero(whole)[0][over]; faces[turned] = faces[turned][:, ::-1]
+    corners = vertices[faces]; kept = ~touched | (np.linalg.norm(np.cross(corners[:, 1] - corners[:, 0], corners[:, 2] - corners[:, 0]), axis=1) > 1e-10)  # of the boxes' faces only: the rest of the model is as it was
+    used, local = np.unique(faces[kept], return_inverse=True)
+    return vertices[used], normals[used], uvs[used], local.reshape(-1, 3)
+
+
+def wall(vertices, faces, part):
+    """(normal, level) of the wall a part ({box, facing}) lies on, or None where no face in its box looks that way: the
+    way its faces look by their areas, and how far along that the middle of them lies, by area (as `pressed` finds its
+    plane). A wall is measured along its own normal: the Ares Depot's tower plate leans 9 degrees from the way stated
+    for it and its gate pillars' plates 14, and measured along the stated way next to none of either lay in its plane
+    (review, 2026-12-11)."""
+    low, high = np.sort(np.asarray(part['box'], float), axis=0); way = np.asarray(part['facing'], float); way /= np.linalg.norm(way)
+    corners = np.asarray(vertices, float)[np.asarray(faces)]; middle = corners.mean(1); across = np.cross(corners[:, 1] - corners[:, 0], corners[:, 2] - corners[:, 0])
+    area = np.linalg.norm(across, axis=1) / 2
+    looks = np.all((middle >= low) & (middle <= high), axis=1) & (area > 0) & ((across @ way) >= PAINT_FACING * 2 * np.maximum(area, 1e-12))
+    if not looks.any():
+        return None
+    normal = across[looks].sum(0); normal /= np.linalg.norm(normal); away = middle[looks] @ normal; weight = area[looks]; order = np.argsort(away)
+    return normal, float(away[order][min(np.searchsorted(np.cumsum(weight[order]), weight.sum() / 2), len(order) - 1)])
+
+
+BOARD_PAD, BOARD_CELL, BOARD_SCALES, BOARD_MOST = 4, 4, (1.0, 0.85, 0.7, 0.6), 24  # texels of the picture kept round a panel's piece; texels to a cell of the grid its room is looked for on; the shares of the panel's texels a metre that are tried in turn; the most pieces to a panel
+BOARD_DENSE, BOARD_PROUD = 64.0, 0.003  # texels a metre a panel is given at least (lettering is read: the Ares Depot's signs came at 38 to 55); metres it stands out of its wall, over the faces that reach past its box
+DECAL_PLANE = 0.015  # metres from a decal's wall within which a texel takes the picture whichever way its face looks
+
+
+def boarded(vertices, normals, uvs, faces, parts, size):
+    """The model with a sign board made one clean panel: (vertices, normals, uvs, faces). A generator cuts its picture
+    into pieces along the edges of what it modelled, packed with nothing between them. A board it modelled a name on
+    is some hundreds of such pieces, cut along the letters (1,128 faces for the Ares Depot's front sign), and whatever
+    is drawn over them, the game blends each piece's edge with the piece packed beside it once the wall is far enough
+    off to be drawn from the picture at half size: 5 in 100 of the new sign's texels at half size and 12 at a quarter
+    took other colours, along the old letters' outlines (user, 2026-12-11, of a build whose mesh was flat and whose
+    full-size picture was clean: "still barely visible"). Each of `parts` ([{box, facing}]) takes away the faces that
+    lie whole in its box and in the wall's plane (`wall`, within `DECAL_PLANE`), and lays over the box's rectangle on
+    that wall a grid of flat pieces, each shown by a block of the picture no other face shows, `BOARD_PAD` texels clear
+    all round. The panel stands `BOARD_PROUD` metres out of the wall: a face that reaches past the box is left, and
+    lies under it there. `size` is the picture's, in texels. The panel has the wall's own texels a metre, or
+    `BOARD_DENSE` if that is more, in as few pieces as the picture has room for (at most `BOARD_MOST`); failing that
+    the shares of it in `BOARD_SCALES` are tried in turn, and a board there is room for at none is refused. The blocks
+    hold whatever the generator left there: a board is for a wall a decal then fills (`load_models`). An upright wall only."""
+    from . import glow
+    vertices, normals, uvs, faces = np.array(vertices, float), np.array(normals, float), np.array(uvs, float), np.asarray(faces)
+    corners = vertices[faces]; middle = corners.mean(1); gone = np.zeros(len(faces), bool); boards = []
+    for part in parts:
+        label = str(part.get('part', part['box'])); found = wall(vertices, faces, part)
+        require(found is not None, 'Nothing in the box of a board faces the way it states: ' + label); normal, level = found
+        way = np.asarray(part['facing'], float); way /= np.linalg.norm(way)
+        require(abs(normal[2]) < 0.7 and abs(way[2]) < 0.7, 'A board is an upright wall: ' + label)
+        low, high = np.sort(np.asarray(part['box'], float), axis=0)
+        lies = np.all((middle >= low) & (middle <= high), axis=1) & (np.abs(corners @ normal - level) <= DECAL_PLANE).all(1)
+        require(bool(lies.any()), "No face in a board's box lies in its wall's plane: " + label)
+        on = lies & ((corners >= low - 0.01) & (corners <= high + 0.01)).all((1, 2)) & ~gone
+        # The box's rectangle as someone facing the wall the way stated sees it, which is the rectangle its decal is
+        # drawn out to (`_decal`), dropped along that way on to the wall's own plane. Measured on the wall's own axes
+        # the box's depth came into its width: 1.4 cm on the Ares Depot's signs, and 0.8 m for a box 4.6 m deep on a
+        # wall turned 10 degrees (review, 2026-12-11).
+        right = np.cross([0.0, 0.0, 1.0], way); right /= np.linalg.norm(right); top = np.array([0.0, 0.0, 1.0])
+        ends = np.array([[x, y, z] for x in (low[0], high[0]) for y in (low[1], high[1]) for z in (low[2], high[2])])
+        spans = [(float((ends @ axis).min()), float((ends @ axis).max())) for axis in (right, top)]
+        dense = max(float(np.median(picture_grain(vertices, uvs, faces[lies])[0])) * size, BOARD_DENSE)
+        boards.append((label, normal, level + BOARD_PROUD, right, top, spans, dense, way)); gone |= on
+    owned = glow.position_map(vertices, uvs, faces[~gone], size)[1]; cells = size // BOARD_CELL
+    free = ~owned[:cells * BOARD_CELL, :cells * BOARD_CELL].reshape(cells, BOARD_CELL, cells, BOARD_CELL).any((1, 3))
+
+    def room(high, wide, count):
+        """The top left cells of `count` blocks of high by wide free cells, none on another, or None."""
+        taken = np.zeros((cells + 1, cells + 1), np.int64); taken[1:, 1:] = (~free).cumsum(0).cumsum(1)
+        clear = (taken[high:, wide:] - taken[:-high, wide:] - taken[high:, :-wide] + taken[:-high, :-wide]) == 0
+        used = np.zeros_like(free); places = []
+        for row, column in zip(*np.nonzero(clear)):
+            if not used[row:row + high, column:column + wide].any():
+                used[row:row + high, column:column + wide] = True; places.append((int(row), int(column)))
+                if len(places) == count:
+                    return places
+        return None
+
+    added = {'vertices': [], 'normals': [], 'uvs': [], 'faces': []}; count = len(vertices)
+    for label, normal, level, right, top, spans, dense, way in boards:
+        width, height = spans[0][1] - spans[0][0], spans[1][1] - spans[1][0]; laid = None
+        for scale in BOARD_SCALES:
+            grids = sorted(((rows * columns, rows, columns) for rows in range(1, BOARD_MOST + 1) for columns in range(1, BOARD_MOST + 1) if rows * columns <= BOARD_MOST))
+            for _, rows, columns in grids:
+                across, up = width / columns * dense * scale, height / rows * dense * scale  # texels a piece shows
+                wide, tall = (int(np.ceil((extent + 2 * BOARD_PAD) / BOARD_CELL)) for extent in (across, up))
+                if wide > cells or tall > cells:
+                    continue
+                places = room(tall, wide, rows * columns)
+                if places:
+                    laid = (rows, columns, across, up, wide, tall, places); break
+            if laid:
+                break
+        require(laid is not None, f'The picture has no room for a board at {BOARD_SCALES[-1]:.0%} of its texels a metre in {BOARD_MOST} pieces: {label}')
+        rows, columns, across, up, wide, tall, places = laid
+        for index, (row, column) in enumerate(places):
+            free[row:row + tall, column:column + wide] = False; i, j = divmod(index, columns)  # the piece in row i from the top, column j from the left
+            a = spans[0][0] + width * np.array([j, j + 1, j + 1, j]) / columns; b = spans[1][1] - height * np.array([i + 1, i + 1, i, i]) / rows
+            x = column * BOARD_CELL + BOARD_PAD + across * np.array([0, 1, 1, 0]); y = row * BOARD_CELL + BOARD_PAD + up * np.array([1, 1, 0, 0])
+            flat = np.outer(a, right) + np.outer(b, top)  # at no depth: each corner is then moved along the way stated until it lies in the plane
+            added['vertices'].append(flat + np.outer((level - flat @ normal) / (way @ normal), way)); added['normals'].append(np.tile(normal, (4, 1)))
+            added['uvs'].append(np.stack([x, y], 1) / size); added['faces'].append(np.array([[0, 1, 2], [0, 2, 3]]) + count); count += 4
+    vertices = np.vstack([vertices, *added['vertices']]); normals = np.vstack([normals, *added['normals']]); uvs = np.vstack([uvs, *added['uvs']])
+    faces = np.vstack([faces[~gone], *added['faces']]); used, local = np.unique(faces, return_inverse=True)
+    return vertices[used], normals[used], uvs[used], local.reshape(-1, 3)
+
+
+RELIEF_LEAST, RELIEF_SHARE = 0.02, 0.03  # metres out of its wall's plane that a face under a decal counts as relief from, and the share of the decal's wall that may be
+
+
+def relief_under(vertices, faces, part):
+    """The share (0-1, by area) of the wall a decal lies on that stands between `RELIEF_LEAST` and `PRESS_DEPTH`
+    metres out of its plane (found as `pressed` finds it): lettering modelled on a board, which shows through the
+    picture. The Ares Depot's first reskins were installed with the old name still in the mesh, and it was the user
+    who saw it in the client (2026-12-11)."""
+    low, high = np.sort(np.asarray(part['box'], float), axis=0); way = np.asarray(part['facing'], float); way /= np.linalg.norm(way)
+    corners = vertices[np.asarray(faces)]; middle = corners.mean(1); across = np.cross(corners[:, 1] - corners[:, 0], corners[:, 2] - corners[:, 0])
+    area = np.linalg.norm(across, axis=1) / 2
+    looks = np.all((middle >= low) & (middle <= high), axis=1) & (area > 0) & ((across @ way) >= PAINT_FACING * 2 * np.maximum(area, 1e-12))
+    if not looks.any():
+        return 0.0
+    normal = across[looks].sum(0); normal /= np.linalg.norm(normal); away = middle[looks] @ normal; weight = area[looks]; order = np.argsort(away)
+    off = np.abs(away - away[order][min(np.searchsorted(np.cumsum(weight[order]), weight.sum() / 2), len(order) - 1)])
+    return float(weight[(off >= RELIEF_LEAST) & (off <= PRESS_DEPTH)].sum() / weight.sum())
 
 
 def cleared(vertices, normals, uvs, faces, parts):
@@ -1771,10 +1929,74 @@ def _copied(colour, where, covered, target, source, part, kept=None):
     return colour
 
 
+LIVERIES = Path(__file__).resolve().parent / 'sets' / 'liveries'  # the pictures a game set's decals show, by file name
+DECAL_GUTTER = 8  # texels of the picture a decal is spread past its faces, over texels no face shows: what the smaller sizes of the picture blend into its edges
+DECAL_LEVEL = 96  # texels of the retouching's grain over which the roughness and the metal under a decal are evened out: wider than a letter of the name it covers
+RECOLOUR_REACH, RECOLOUR_LEAST = 25.0, 0.3  # degrees of hue either side of a recoloured colour's, and the least saturation of a texel that is taken for it
 PAINT_FACING = 0.5  # a painted part with `facing` takes the faces that look within 60 degrees of that way
 
 
-def retouch(image, vertices, uvs, faces, *, tone=None, paint=(), copy=(), smooth=(), mesh=(), size=RETOUCH, placed=None):
+def _hsv(colour):
+    """(hue in degrees, saturation, value) of a 0-1 colour array."""
+    high, low = colour.max(-1), colour.min(-1); span = high - low; safe = np.where(span > 0, span, 1)
+    red, green, blue = colour[..., 0], colour[..., 1], colour[..., 2]
+    hue = np.where(high == red, ((green - blue) / safe) % 6, np.where(high == green, (blue - red) / safe + 2, (red - green) / safe + 4)) * 60
+    return np.where(span > 0, hue, 0.0), np.where(high > 0, span / np.where(high > 0, high, 1), 0.0), high
+
+
+def _rgb(hue, saturation, value):
+    """The 0-1 colours of hues in degrees, saturations and values."""
+    sixth = (hue / 60.0) % 6; chroma = value * saturation; other = chroma * (1 - np.abs(sixth % 2 - 1)); nothing = np.zeros_like(chroma)
+    which = np.floor(sixth).astype(int) % 6
+    red = np.choose(which, [chroma, other, nothing, nothing, other, chroma]); green = np.choose(which, [other, chroma, chroma, other, nothing, nothing])
+    blue = np.choose(which, [nothing, nothing, other, chroma, chroma, other])
+    return np.stack([red, green, blue], -1) + (value - chroma)[..., None]
+
+
+def _recoloured(colour, part, chosen=None):
+    """A 0-1 colour picture with one paint turned into another (`retouch`, `recolour`), within `chosen` if given."""
+    hue, saturation, value = _hsv(colour); start = _hsv(np.asarray(part['from'], float) / 255); end = _hsv(np.asarray(part['to'], float) / 255)
+    reach, least = float(part.get('reach', RECOLOUR_REACH)), float(part.get('least', RECOLOUR_LEAST))
+    away = np.abs((hue - float(start[0]) + 180) % 360 - 180)
+    share = np.clip((reach - away) / (reach / 3), 0, 1) * np.clip((saturation - least) / 0.1 + 1, 0, 1)
+    if chosen is not None:
+        share = share * chosen
+    turned = _rgb(np.full_like(hue, float(end[0])), np.clip(saturation * float(end[1]) / max(float(start[1]), 1e-6), 0, 1), np.clip(value * float(end[2]) / max(float(start[2]), 1e-6), 0, 1))
+    return (colour + (turned - colour) * share[..., None]).astype(np.float32)
+
+
+def _decal(colour, where, chosen, part, way):
+    """(colour, laid): a 0-1 colour picture with a livery picture laid on the chosen texels (`retouch`, `decal`), and
+    the texels it covers. `where` is each texel's place at the picture's size, `way` the unit vector the wall looks."""
+    from PIL import Image
+    path = LIVERIES / part['image']
+    require(path.is_file(), f"No livery picture {part['image']} in {LIVERIES.name}")
+    with Image.open(path) as opened:
+        picture = np.asarray(opened.convert('RGBA'), np.float32) / 255
+    if abs(way[2]) > 0.7:  # a face that looks up (or down): north is the picture's top
+        right, top = np.array([1.0, 0.0, 0.0]) * (1 if way[2] > 0 else -1), np.array([0.0, 1.0, 0.0])
+    else:  # as someone facing the wall sees it: their right hand, and up
+        right = np.cross([0.0, 0.0, 1.0], way); right /= np.linalg.norm(right); top = np.array([0.0, 0.0, 1.0])
+    low, high = (np.asarray(corner, float) for corner in part['box'])
+    corners = np.array([[x, y, z] for x in (low[0], high[0]) for y in (low[1], high[1]) for z in (low[2], high[2])])
+    spans = [(float((corners @ axis).min()), float((corners @ axis).max())) for axis in (right, top)]
+    width, height = spans[0][1] - spans[0][0], spans[1][1] - spans[1][0]
+    require(width > 1e-9 and height > 1e-9, f"A decal's box has a width and a height across its wall: {part.get('part', part['box'])}")
+    across, down = (where @ right - spans[0][0]) / width, 1 - (where @ top - spans[1][0]) / height
+    if part.get('fit', 'contain') == 'contain':  # the picture whole, its shape kept, in the middle of the face
+        shape = picture.shape[1] / picture.shape[0]; wide = min(1.0, shape * height / width); tall = min(1.0, width / (shape * height))
+        across, down = (across - 0.5) / wide + 0.5, (down - 0.5) / tall + 0.5
+    laid = chosen & (across >= 0) & (across <= 1) & (down >= 0) & (down <= 1)
+    x, y = across[laid] * (picture.shape[1] - 1), down[laid] * (picture.shape[0] - 1)
+    x0, y0 = np.floor(x).astype(int), np.floor(y).astype(int); x1, y1 = np.minimum(x0 + 1, picture.shape[1] - 1), np.minimum(y0 + 1, picture.shape[0] - 1)
+    fx, fy = (x - x0)[:, None], (y - y0)[:, None]
+    shown = (picture[y0, x0] * (1 - fx) + picture[y0, x1] * fx) * (1 - fy) + (picture[y1, x0] * (1 - fx) + picture[y1, x1] * fx) * fy
+    colour[laid] = colour[laid] * (1 - shown[:, 3:]) + shown[:, :3] * shown[:, 3:]
+    covered = np.zeros(chosen.shape, bool); covered[laid] = shown[:, 3] > 0.5
+    return colour, covered
+
+
+def retouch(image, vertices, uvs, faces, *, tone=None, recolour=(), paint=(), decal=(), copy=(), smooth=(), mesh=(), size=RETOUCH, placed=None):
     """(colour, flat, plain): a model's colour picture as it ships, where its relief is to be flattened, and where its
     other maps are to be smoothed as its colour was: [(texels, reach in texels)] for each smoothed part, with its marked
     texels third for a marking, at the retouching's own grain (the last two, or None). `placed` is the model's position map at that grain
@@ -1805,24 +2027,45 @@ def retouch(image, vertices, uvs, faces, *, tone=None, paint=(), copy=(), smooth
     2026-11-12). With `slats`, metres, the smoothed surface is drawn again as a roller door's slats, a joint every `slats`
     metres up the model, darkened over SLAT_GROOVE of the pitch each side by up to SLAT_SHADE: a generator draws slats
     finer than its texels as a wavy moiré (the Saeder-Krupp yard's dock doors L-01 and L-02, user, 2026-11-12). A pitch is
-    refused under four texels, where the joints would alias again."""
+    refused under four texels, where the joints would alias again.
+
+    `recolour` and `decal` give a made model another company's livery (user, 2026-12-10: a building several sheets
+    draw for different companies is made once and reskinned). `recolour` turns one paint into another and keeps its
+    wear: [{from, to, reach, least, box}], every texel (within `box`, if one is given) whose hue lies within `reach`
+    degrees of that of `from` and whose saturation is at least `least` takes the hue of `to`, its saturation and its
+    brightness scaled as `to`'s are to `from`'s; it fades out over the last third of the reach and over the 0.1 of
+    saturation under `least`, so an edge has no fringe. A `to` with no hue of its own (a grey) takes the colour out. It comes after the tone and before the
+    painting. `decal` lays a picture on a wall: [{box, facing, image, fit}], the texels within the box on faces that
+    look within 60 degrees of `facing` showing `image` (a file of `sets/liveries`) as someone facing the wall sees it,
+    upright, held whole within the box's face and centred (`fit` "contain"), or drawn out to all of it ("fill"); on a
+    face that looks up, north is the picture's top. Where the picture is see-through the wall stays. The relief under
+    it is levelled, and its roughness and metal are evened out over `DECAL_LEVEL` texels (`plain`), since a generator
+    draws a name into those maps too. It comes after the painting and the copying, so what it replaces can be painted out first, and
+    before the smoothing. What the other company's name stands out of its board in the mesh is pressed flat first
+    (`pressed`, a game set's `press`), or it shows through the picture."""
     from PIL import Image
     from . import glow
     colour = np.asarray(image.convert('RGB'), np.float32) / 255; alpha = flat = None; grain = min(size, image.width)
     plain = [] if smooth else None
     if tone is not None:
         colour = np.clip(colour * np.asarray(tone, np.float32), 0, 1)
-    if smooth or mesh:
+    for part in recolour:
+        if 'box' not in part:
+            colour = _recoloured(colour, part)
+    if smooth or mesh or decal:
         flat = np.zeros(colour.shape[:2], bool)
     if mesh:
         alpha = np.ones(colour.shape[:2], bool)
-    if paint or copy or smooth or mesh:
-        faced = any('facing' in part for part in paint)
+    boxed = [part for part in recolour if 'box' in part]
+    if paint or copy or smooth or mesh or decal or boxed:
+        faced = any('facing' in part for part in paint) or bool(decal)
         if placed is None or (faced and len(placed) < 3):
             placed = glow.position_map(vertices, uvs, faces, grain, facing=faced)
         where, covered = placed[:2]
         require(covered.shape == (grain, grain), f'The position map handed to the retouching is {grain} texels across')
         full = lambda mask: np.asarray(Image.fromarray(mask).resize(image.size, Image.NEAREST))
+        for part in boxed:
+            colour = _recoloured(colour, part, full(glow.held(where, covered, part, 'recoloured')))
         for part in paint:
             chosen = glow.held(where, covered, part, 'painted')
             if 'facing' in part:  # only what looks that way: a lamp's lens and not the housing round it
@@ -1833,6 +2076,51 @@ def retouch(image, vertices, uvs, faces, *, tone=None, paint=(), copy=(), smooth
         for part in copy:
             colour = _copied(colour, where, covered, glow.held(where, covered, part, 'copied-over'),
                              glow.held(where, covered, {'box': part['from'], 'part': f"{part.get('part', 'copied part')}, the wall copied from"}, 'copied'), part, places)
+        if decal:  # each texel's place at the picture's own size, read from covered texels only (as the slats' heights are)
+            up = lambda values: np.asarray(Image.fromarray(np.ascontiguousarray(values, np.float32), 'F').resize(image.size, Image.BILINEAR), np.float32)
+            share = np.maximum(up(covered), 1e-6); fine = np.dstack([up(where[..., axis] * covered) / share for axis in range(3)])
+        under = []; every = np.zeros(colour.shape[:2], bool)
+        for part in decal:
+            way = np.asarray(part['facing'], float); way /= np.linalg.norm(way)
+            boxed = glow.held(where, covered, part, 'decal'); chosen = boxed & (placed[2] @ way >= PAINT_FACING)
+            require(chosen.any(), 'Nothing in the box of a decal faces the way it states: ' + str(part.get('part', part['box'])))
+            # What lies in the wall's own plane takes the picture whichever way it looks: the sides of lettering pressed
+            # flat into a board lie in it as thin strips, some turned over, and kept scraps of the old sign that tore
+            # through the new one (the Ares Depot's reskins: user, 2026-12-11, "still some defects with the signs").
+            # The plane is the wall's own, which may lean from the way stated for it (`wall`).
+            normal, level = wall(vertices, faces, part) or (way, None); out = where @ normal
+            level = float(np.median(out[chosen])) if level is None else level; chosen |= boxed & (np.abs(out - level) <= DECAL_PLANE)
+            stands = relief_under(vertices, faces, part)
+            require(part.get('relief', False) or stands <= RELIEF_SHARE, f"{stands:.0%} of the wall under a decal stands out of its plane, as lettering modelled on a board does, and will "
+                    f"show through the picture: press it flat first (press, with the decal's box and facing), or state \"relief\": true if the wall is meant to be uneven: "
+                    + str(part.get('part', part['box'])))
+            under_it = colour.copy()  # the picture before this decal: each pass lays it on that, so a see-through texel is laid once (review, 2026-12-11)
+            colour, laid = _decal(colour, fine, full(chosen), part, way)
+            # Then face by face at the picture's own size: a face thinner than a texel of the retouching's grain (the
+            # strips that pressed lettering leaves) is hardly on that map, kept the old sign's colours and showed as
+            # streaks through the new one. A texel of another surface's is left alone.
+            low, high = np.sort(np.asarray(part['box'], float), axis=0); corners = np.asarray(vertices, float)[np.asarray(faces)]; middle = corners.mean(1)
+            thin = np.all((middle >= low) & (middle <= high), axis=1) & (np.abs(corners @ normal - level) <= DECAL_PLANE).all(1)
+            if thin.any():
+                close, drawn = glow.position_map(vertices, uvs, np.asarray(faces)[thin], image.width)[:2]
+                again = drawn & (~full(covered) | full(chosen)); under_it, more = _decal(under_it, close, again, part, way)
+                colour[again] = under_it[again]; laid = (laid & ~again) | more
+            del under_it
+            flat |= laid; every |= laid
+            # What it covers, at the grain: the other maps are levelled there as the relief is (`_levelled`). A texel of the grain any of whose own is covered counts.
+            small = np.asarray(Image.fromarray(laid.astype(np.uint8) * 255).resize((grain, grain), Image.BOX)) > 0
+            under.append((small & covered, DECAL_LEVEL))
+        if every.any():
+            # A decal is spread into the gutter round its faces. A generator's picture is cut into pieces along the
+            # edges of what it modelled, the old name's letters among them, and the texels between the pieces still held
+            # the old sign: the game draws a wall some way off from the picture at half and quarter size, where 5 and
+            # 12 in 100 of the Eagle Security signs' texels then took the old colours, along the old letters' outlines
+            # (user, 2026-12-11, of the build whose mesh and full-size picture were clean: "still barely visible").
+            from scipy import ndimage
+            owned = glow.position_map(vertices, uvs, faces, image.width)[1]  # at the picture's own size: what any face shows is that face's
+            away, (rows, columns) = ndimage.distance_transform_edt(~every, return_indices=True)
+            gutter = ~owned & ~every & (away <= DECAL_GUTTER)
+            colour[gutter] = colour[rows[gutter], columns[gutter]]; flat |= gutter
         rise = None
         for part in smooth:
             chosen = glow.held(where, covered, part, 'smoothed')
@@ -1882,6 +2170,8 @@ def retouch(image, vertices, uvs, faces, *, tone=None, paint=(), copy=(), smooth
             wire = full(panel & glow.wires(where[..., :2] @ ahead, where[..., 2], part['pitch'], part['wire'])); panel = full(panel)
             colour[panel] = np.asarray(part.get('colour', WIRE), float) / 255  # under the gaps too: a filtered edge then blends wire with wire
             alpha &= ~panel | wire; flat |= panel
+    if decal and any(chosen.any() for chosen, _ in under):  # after the smoothed parts, which `plain` lists in their own order
+        plain = [*(plain or []), *[one for one in under if one[0].any()]]
     picture = (colour * 255).round().astype(np.uint8)
     level = Image.fromarray(flat) if flat is not None else None
     if alpha is None:
@@ -1934,6 +2224,32 @@ def textures(name, maps, folder, crunch, *, colour=1024, illumination=None, base
     return written
 
 
+RESKIN_ADDS, RESKIN_OWN = ('recolour', 'paint', 'decal', 'copy', 'smooth', 'press', 'board'), ('tone', 'lit', 'halo')  # what a reskin adds after the model's own, and what it states in its place
+
+
+def reskinned(name, model, models):
+    """The whole entry of a model stated as another's reskin (`load_models`): the other's, with this one's livery."""
+    import copy
+    other = models.get(model['reskin']) if isinstance(model['reskin'], str) else None
+    require(isinstance(other, dict) and model['reskin'] != name and 'reskin' not in other and 'skin' not in other and 'source' in other,
+            f'reskin names another model of the set, one made from its own source: {name}')
+    require(set(model) <= {'reskin', *RESKIN_ADDS, *RESKIN_OWN, 'tiles', 'placeable'}, f'A reskin states its livery ({", ".join(RESKIN_ADDS + RESKIN_OWN)}) and its own tiles group and label '
+            f'or placeable label; its shape and measurements are those of {model["reskin"]}: {name}')
+    require(any(model.get(key) for key in RESKIN_ADDS) or 'tone' in model, f'A reskin has a livery of its own, or it is the same model: {name}')
+    made = copy.deepcopy(other); made['reskin'] = model['reskin']
+    for key in RESKIN_ADDS:
+        if key in model:
+            require(isinstance(model[key], list), f'{key} is a list: {name}'); made[key] = [*made.get(key, []), *model[key]]
+    made.update({key: model[key] for key in RESKIN_OWN if key in model})
+    for key, own in (('tiles', {'group', 'label'}), ('placeable', {'label'})):
+        require((key in model) == bool(other.get(key)) and (key not in model or (isinstance(model[key], dict) and set(model[key]) == own)),
+                f'A reskin of a model with {key} states its own {" and ".join(sorted(own))} there, and nothing else: {name}')
+        if key in model:
+            made[key] = {**made[key], **model[key]}
+    require(not (made.get('tiles') or {}).get('parts'), f'A group with other models placed in it is not reskinned: their pictures would ship again unchanged: {name}')
+    return made
+
+
 def load_models(path):
     """The game models of a set: {name: {source, height, colour, signTilt, lift, turn, tone, paint, smooth, mesh,
     fence, close, clear, lit, halo, tiles, measuredAt}}. `lift` hangs the model that many metres above the ground it is placed on (a camera on a wall). `turn`
@@ -1978,14 +2294,26 @@ def load_models(path):
     pieces built from one picture, whose generated pictures `envkit game` holds to be the same. `blocks` states where
     a placeable blocks the ground, [[[x, y], ...]]: convex polygons on the finished model in place of the one block on
     its footprint (`walk_text`), for a model that bends round ground that is walked on; every corner of the model
-    under head height lies in one (`placeable`)."""
+    under head height lies in one (`placeable`).
+
+    `reskin` names another model of the set that this one is, in another company's livery (user, 2026-12-10: a
+    building several sheets draw for different companies is made once and reskinned, not generated again). Such an
+    entry states no source or height: it is the other model's entry (`reskinned`) with its own `recolour`, `paint`,
+    `decal`, `copy`, `smooth`, `press` and `board` after the other's, its own `tone`, `lit` and `halo` in place of the other's where it
+    states them, and its own `tiles` group and label or `placeable` label. Its shape, boxes, fences and door are the
+    other's, so both are the same mesh but for what `press` flattens (the other company's name modelled on a sign
+    board) and what `board` lays in a sign board's place (`boarded`); it is converted, built and installed under its
+    own name like any model. The other's lit boxes fit the other's signs: a reskin whose sign faces differ states its own."""
     data = json.loads(Path(path).read_text(encoding='utf-8'))
     require(isinstance(data, dict) and set(data) == {'models'} and isinstance(data['models'], dict) and data['models'], 'A game set has exactly models')
+    for name, model in list(data['models'].items()):
+        if isinstance(model, dict) and 'reskin' in model:  # with a source too it is refused there: a reskin has none of its own
+            data['models'][name] = reskinned(name, model, data['models'])
     for name, model in data['models'].items():
         require(name == name.lower() and name.isidentifier() and len(name) <= NAME_LENGTH, f'Model names are lowercase, at most {NAME_LENGTH} characters: {name}')
         if isinstance(model, dict) and 'perimeter' in model:  # a fence stated in a few lines, built as the parts it is made of
             made, hung = perimeter(model['perimeter']); model['frame'] = [*model.get('frame', []), *made]; model['fence'] = [*model.get('fence', []), *hung]
-        require(isinstance(model, dict) and {'source', 'height'} <= set(model) <= {'perimeter', 'source', 'height', 'length', 'colour', 'signTilt', 'lift', 'turn', 'tone', 'paint', 'copy', 'smooth', 'mesh', 'fence', 'frame', 'close', 'clear', 'fill', 'built', 'move', 'inside', 'wheels', 'glass', 'embers', 'lit', 'halo', 'tiles', 'placeable', 'measuredAt', 'underfoot', 'level', 'fire', 'walkUnder', 'square', 'skin', 'blocks'},
+        require(isinstance(model, dict) and {'source', 'height'} <= set(model) <= {'reskin', 'perimeter', 'source', 'height', 'length', 'colour', 'signTilt', 'lift', 'turn', 'tone', 'recolour', 'paint', 'decal', 'press', 'board', 'copy', 'smooth', 'mesh', 'fence', 'frame', 'close', 'clear', 'fill', 'built', 'move', 'inside', 'wheels', 'glass', 'embers', 'lit', 'halo', 'tiles', 'placeable', 'measuredAt', 'underfoot', 'level', 'fire', 'walkUnder', 'square', 'skin', 'blocks'},
                 'Model needs source and height: ' + name)
         number = lambda value: isinstance(value, (int, float)) and not isinstance(value, bool)
         box = lambda part: np.asarray(part.get('box', 0), float).shape == (2, 3)
@@ -2004,6 +2332,28 @@ def load_models(path):
             require(isinstance(part, dict) and {'box', 'colour'} <= set(part) <= {'part', 'box', 'colour', 'facing'} and box(part) and shade(part['colour'])
                     and ('facing' not in part or (isinstance(part['facing'], list) and len(part['facing']) == 3 and all(number(one) for one in part['facing']) and any(part['facing']))),
                     'A painted part needs a box and a colour of three 0-255 values (facing: the way its faces look, [x, y, z]): ' + name)
+        for part in model.get('recolour', []):
+            require(isinstance(part, dict) and {'from', 'to'} <= set(part) <= {'part', 'from', 'to', 'reach', 'least', 'box'} and shade(part['from']) and shade(part['to'])
+                    and max(part['from']) > min(part['from']) and ('box' not in part or box(part))
+                    and number(part.get('reach', 25)) and 1 <= part.get('reach', 25) <= 90 and number(part.get('least', 0.3)) and 0 <= part.get('least', 0.3) <= 1,
+                    'A recoloured paint needs from and to, each three 0-255 values, from a colour with a hue (reach: 1 to 90 degrees of hue; least: 0 to 1 of saturation; box): ' + name)
+        for part in model.get('decal', []):
+            require(isinstance(part, dict) and {'box', 'facing', 'image'} <= set(part) <= {'part', 'box', 'facing', 'image', 'fit', 'relief'} and box(part) and type(part.get('relief', False)) is bool
+                    and isinstance(part['facing'], list) and len(part['facing']) == 3 and all(number(one) for one in part['facing']) and any(part['facing'])
+                    and isinstance(part['image'], str) and re.fullmatch(r'[a-z0-9][a-z0-9-]*\.png', part['image']) and part.get('fit', 'contain') in ('contain', 'fill'),
+                    'A decal needs a box, the way its wall faces ([x, y, z]) and its image, a lowercase .png of sets/liveries (fit: contain or fill; relief: true for a wall that is meant to be uneven): ' + name)
+            require((LIVERIES / part['image']).is_file(), f"{name}: no livery picture {part['image']} in sets/liveries")
+        for part in model.get('press', []):
+            require(isinstance(part, dict) and {'box', 'facing'} <= set(part) <= {'part', 'box', 'facing', 'depth'} and box(part)
+                    and isinstance(part['facing'], list) and len(part['facing']) == 3 and all(number(one) for one in part['facing']) and any(part['facing'])
+                    and number(part.get('depth', 0.1)) and 0.01 <= part.get('depth', 0.1) <= 0.5,
+                    'A pressed part needs a box and the way its wall faces ([x, y, z]) (depth: 0.01 to 0.5 metres): ' + name)
+        for part in model.get('board', []):
+            require(isinstance(part, dict) and {'box', 'facing'} <= set(part) <= {'part', 'box', 'facing'} and box(part)
+                    and isinstance(part['facing'], list) and len(part['facing']) == 3 and all(number(one) for one in part['facing']) and any(part['facing']),
+                    'A board needs a box and the way its wall faces ([x, y, z]): ' + name)
+            require(any(one.get('fit') == 'fill' and one.get('box') == part['box'] and one.get('facing') == part['facing'] for one in model.get('decal', []) if isinstance(one, dict)),
+                    f"A board is a wall that a decal fills: state a decal with its box and facing, and \"fit\": \"fill\": {name}")
         for part in model.get('copy', []):
             require(isinstance(part, dict) and {'box', 'from'} <= set(part) <= {'part', 'box', 'from', 'mirror', 'rise'} and box(part) and box({'box': part['from']})
                     and type(part.get('mirror', False)) is bool and number(part.get('rise', 0.0)),
@@ -2110,7 +2460,8 @@ def load_models(path):
         # A box is on the finished model, which stands from its lift to its lift and its height. The Ares Depot's wall
         # sign, lifted 2.4 metres, had its lit boxes where it stood before the lift and shipped dark (review, 2026-11-12).
         foot, head = model.get('lift', 0), model.get('lift', 0) + model['height']
-        boxed = [*(part for key in ('lit', 'paint', 'copy', 'smooth', 'mesh', 'clear', 'move') for part in model.get(key, [])),
+        boxed = [*(part for key in ('lit', 'paint', 'decal', 'press', 'board', 'copy', 'smooth', 'mesh', 'clear', 'move') for part in model.get(key, []) if 'box' in part),
+                 *(part for part in model.get('recolour', []) if 'box' in part),
                  *(part for part in (model['inside'] if isinstance(model.get('inside'), list) else []) if isinstance(part, dict) and 'box' in part)]
         spans = [np.asarray(part['box'] if 'box' in part else [part['from'], part['to']], float)[:, 2] for part in boxed]
         spans = [(min(low, high), max(low, high)) for low, high in spans]
@@ -2350,7 +2701,7 @@ def blackout_script(name, player, on, halo=True):
 
 
 def shape(model, maps, *, height, colour=1024, illumination=None, sign_tilt=None, lit=None, halo=None, lift=0.0, turn=0.0, length=None, level=None, tone=None, paint=None,
-          copy=None, smooth=None, mesh=None, fence=None, frame=None, close=None, clear=None, fill=None, inside=False, wheels=None, built=None, move=None, glass=None, embers=None, sight=True, square=True):
+          recolour=None, decal=None, press=None, board=None, copy=None, smooth=None, mesh=None, fence=None, frame=None, close=None, clear=None, fill=None, inside=False, wheels=None, built=None, move=None, glass=None, embers=None, sight=True, square=True):
     """The finished model in game space and what lights it: {vertices, normals, uvs, faces, scale, angles, repaired,
     illumination, card, colour, flat, plain, turn, wire}. `turn` turns it about the vertical before anything is measured on it; `clear`
     takes away what stands in its boxes (`cleared`) and `close` closes holes in it with faces between its own vertices
@@ -2388,6 +2739,12 @@ def shape(model, maps, *, height, colour=1024, illumination=None, sign_tilt=None
         faces = closed(vertices, normals, uvs, faces, close)
     if fill:
         vertices, normals, uvs, faces = filled(vertices, normals, uvs, faces, fill)
+    if press:  # before any picture is worked on: a decal is laid by where the pressed faces now lie
+        vertices, normals, uvs, faces = pressed(vertices, normals, uvs, faces, press)
+    if board:  # after the press, which settles the wall's plane
+        from PIL import Image
+        with Image.open(maps['base_color']) as picture:
+            vertices, normals, uvs, faces = boarded(vertices, normals, uvs, faces, board, picture.width)
     # The largest patch of the finished model seen from behind, from any way it is looked at, of the faces given no
     # back: the game draws nothing there, so it is a hole onto what stands past the model. The Chop Shop clinic's
     # biohazard bin had gaps under its rear rim, its dumpster a slot between its lids and its lamp a length of pole
@@ -2416,7 +2773,7 @@ def shape(model, maps, *, height, colour=1024, illumination=None, sign_tilt=None
             if tone is not None:  # as the model ships: its picture is toned (`retouch`), and so is what is toned from it
                 tones = {kind: np.clip(value * np.asarray(tone, float), 0, 255) for kind, value in tones.items()}
         wire = sheets(fence, frame=frame, colours=tones)
-    shown = flat = plain = placed = None; retouched = tone is not None or paint or copy or smooth or mesh
+    shown = flat = plain = placed = None; retouched = tone is not None or recolour or paint or decal or copy or smooth or mesh
     if lit or retouched:
         from PIL import Image
         from . import glow
@@ -2425,7 +2782,7 @@ def shape(model, maps, *, height, colour=1024, illumination=None, sign_tilt=None
     if retouched:
         with Image.open(maps['base_color']) as picture:
             same = placed is not None and size == min(RETOUCH, picture.width)  # the glow's map of places serves the retouching where their sizes agree
-            shown, flat, plain = retouch(picture, vertices, uvs, faces, tone=tone, paint=paint or (), copy=copy or (), smooth=smooth or (), mesh=mesh or (),
+            shown, flat, plain = retouch(picture, vertices, uvs, faces, tone=tone, recolour=recolour or (), paint=paint or (), decal=decal or (), copy=copy or (), smooth=smooth or (), mesh=mesh or (),
                                          placed=placed if same else None)
     if lit:  # by the picture as it ships: what was painted over or toned down does not shine through by night as it was
         with Image.open(maps['base_color']) as picture:
@@ -2467,7 +2824,7 @@ def _hung(vertices, faces, fences, frame=None):
                     f'between its heights (the nearest is {away:.2f} away); fences are on the finished model, turned and lifted: ' + str(one.get('part', '')))
 
 
-SKIN_OWN = ('tone', 'paint', 'copy', 'smooth', 'mesh')  # what of a game set changes a model's pictures: a model with one of these has pictures no other shows, and shows no other's
+SKIN_OWN = ('tone', 'recolour', 'paint', 'decal', 'copy', 'smooth', 'mesh')  # what of a game set changes a model's pictures: a model with one of these has pictures no other shows, and shows no other's
 
 
 def same_pictures(maps, other):

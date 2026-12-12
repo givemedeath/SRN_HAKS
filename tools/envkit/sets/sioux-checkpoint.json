@@ -5,9 +5,9 @@
     "size": [1448, 1086]
   },
   "assets": {
-    "building-hero": {"kind": "building", "skip": "Reskin of the PCC Customs building (pcc-customs): same mesh, Sioux textures.", "subject": "adobe-toned border checkpoint with stepped patterns, two watch posts and inspection lanes", "box": [0, 14, 880, 535], "notes": "Remove the title banner and all text outside the building."},
-    "building-front": {"kind": "building", "skip": "Reskin of the PCC Customs building (pcc-customs): same mesh, Sioux textures.", "subject": "front elevation of an adobe-toned border checkpoint with two watch posts", "box": [836, 127, 1254, 290]},
-    "building-rear": {"kind": "building", "skip": "Reskin of the PCC Customs building (pcc-customs): same mesh, Sioux textures.", "subject": "rear service elevation of an adobe-toned border checkpoint", "box": [872, 315, 1250, 485]},
+    "building-hero": {"kind": "building", "skip": "Reskin of the PCC Customs building (pcc-customs): same mesh, Sioux textures.", "reskin": "pcc-customs", "subject": "adobe-toned border checkpoint with stepped patterns, two watch posts and inspection lanes", "box": [0, 14, 880, 535], "notes": "Remove the title banner and all text outside the building."},
+    "building-front": {"kind": "building", "skip": "Reskin of the PCC Customs building (pcc-customs): same mesh, Sioux textures.", "reskin": "pcc-customs", "subject": "front elevation of an adobe-toned border checkpoint with two watch posts", "box": [836, 127, 1254, 290]},
+    "building-rear": {"kind": "building", "skip": "Reskin of the PCC Customs building (pcc-customs): same mesh, Sioux textures.", "reskin": "pcc-customs", "subject": "rear service elevation of an adobe-toned border checkpoint", "box": [872, 315, 1250, 485]},
     "permit-desk": {"kind": "prop", "type": "reception-desk", "variant": "Branding: adobe desk with patterned bands under a canopy, Sioux emblem.", "subject": "adobe customs permit desk under a canopy", "box": [14, 623, 261, 792]},
     "scanner-arch": {"kind": "prop", "type": "scanner-arch", "same": "wuxing-terminal/scanner-arch", "subject": "cargo scanner arch over a conveyor", "box": [270, 627, 474, 792]},
     "inspection-table": {"kind": "prop", "type": "workbench", "same": "pcc-customs/inspection-table", "subject": "steel inspection table with a monitor and cases", "box": [484, 647, 691, 793]},
