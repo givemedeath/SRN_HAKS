@@ -2102,6 +2102,22 @@
    "was": "[Dark city] Ramp",
    "category": "Arcology",
    "display": "Arcology: Ramp, Dark Deck"
+  },
+  {
+   "set": "dgt04",
+   "name": "CA_Hangar",
+   "was": "Centennial Airport Hangar 2x2",
+   "category": "Industrial",
+   "display": "Industrial: Centennial Airport Hangar 2x2",
+   "envkit": true
+  },
+  {
+   "set": "udp1",
+   "name": "CA_Hangar",
+   "was": "Centennial Airport Hangar 2x2",
+   "category": "Industrial",
+   "display": "Industrial: Centennial Airport Hangar 2x2 (suburb)",
+   "envkit": true
   }
  ],
  "placeables": {
@@ -2146,7 +2162,7 @@
    },
    {
     "name": "Building Parts",
-    "blueprints": 28
+    "blueprints": 29
    },
    {
     "name": "Shop and Workshop Fittings",
@@ -3975,6 +3991,11 @@
     "resref": "ek_hs_ventc",
     "name": "Happenstance, Vent Grille, Ceiling",
     "to": "Shadowrun City > Utilities and Power"
+   },
+   {
+    "resref": "ek_ca_hangx",
+    "name": "Centennial Airport, Hangar",
+    "to": "Shadowrun City > Building Parts"
    }
   ]
  },

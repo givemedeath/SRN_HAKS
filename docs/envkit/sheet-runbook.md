@@ -367,6 +367,41 @@ customers see it, and one that faces the other way the other end. A room of seve
 bars clear of the lines between its tiles (the nightclub's long bar is two for that) and out of a door's swing; the
 build refuses both.
 
+### A gabled shed, built (trial)
+
+```
+python -m tools.envkit.shed --set tools/envkit/sets/<sheet>-shed.json --references <pictures> --output <root>/built
+```
+
+A plain gabled building (a hangar, a warehouse) is a box under two roof slopes, and only its paint tells it from
+another. `tools/envkit/shed.py` builds it exact instead of generating it (user, 2026-12-11: "try the hangar as a
+code-built trial"): four measures (`"size": [width, depth, eave, ridge]`, sized by its door) and a picture for each
+of four faces. The front and the rear are pulled square out of the building's two references from the corners of
+each wall's rectangle, eave to foot, clockwise from the top left as fractions of the picture; the gable above is the
+same plane carried up, steadied by its `peak` where the four corners leave it off centre. Corners are never quite on
+the drawn edges, so the builder fills over the background the plane takes in along a roof line, at the peak and along
+the foot with the wall next to it (the hangar's first builds kept a white line along the rear rakes and a white band
+along the front wall's foot, 2026-12-11); a face more than 1% background is refused ("move its corners in"), and
+what the plane carries in from past the picture's edge counts as background. The side wall and one roof
+slope are flat elevations drawn for the purpose with the Codex CLI from the two references (square on, the face
+filling the picture on white): a reference shows them too slanted to read. One side picture paints both side walls
+and one roof picture both slopes. The result is a model folder as `built` writes one (`model.glb`, four 4096 pixel
+maps, `built.json`), 14 triangles, about 130 pixels a metre for the Centennial hangar against the 47 a generated
+building of its size gets. To find the measures, pull the wall square and read the door: its leaf is 2.1 m high.
+
+Made for the Centennial hangar (`centennial-airport-buildings-shed.json`, 17 by 18 m, eave 5.7 m, ridge 8.1 m;
+`centennial-airport-game.json`): the tile group `CA_Hangar` (`ek_ca_hang`, 2 by 2, colour 2048, since at 4096 its
+relief map is 21 MiB, over the 15 the repository takes without an exception; its door hook at
+the front man door) and the placeable `ek_ca_hangx` at 2048 for hangars that only dress a scene (user, 2026-12-11:
+"build the tile group and add the placeable at 2048"). A shed as deep or as wide as its tiles is refused ("the
+group leaves no ground around it"): the hangar was first measured 20 m deep and built 18, which also suits its
+side elevation better. Seen in the client on 2026-12-11: the placeable by day from three sides, and the group in
+the city tileset by `check group --mode walk` (five walkers, to the door and to each side, none short): whole,
+crisp, no seam at a corner or the ridge, the man doors the figure's height. Not seen: the suburb tileset, the
+night (its painted lamps do not light), the door's transition, the Toolset. What it leaves out is everything that
+stands off a wall: the roof vents, the lamps, the door frames and the roof's overhang are paint. The builder is not
+wired into `envkit built` or the plans, and the building's views in `centennial-airport-buildings` stay as they are.
+
 ## 3. The game set
 
 ```
@@ -520,6 +555,18 @@ category's count), and the srx01 set merged again, which records the names file:
 ```
 tilekit merge --spec docs/tilesets/srx01/merge.json
 ```
+
+A group new to `srn_t_common` brings a material file, and the compiled tile models are pinned to the materials
+they were compiled with; its tiles also move the unified set's numbers under the ramp catalog. So after `install`
+and the merge (the hangar's install left both stale, found by the helper tests, 2026-12-11):
+
+```
+tilekit compile --blender <blender 5.2> --addon <its neverblender add-on>
+tilekit ramp-catalog --spec docs/tilesets/srx01/ramps.json
+```
+
+The first compiles every source again (2,873 in 2026-12; the binaries came out the same and only
+`sources/compiled.json` changed), the second writes `docs/tilesets/srx01/ramp-catalog.json`.
 
 Afterwards, and before a pull request:
 

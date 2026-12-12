@@ -666,6 +666,11 @@
       "tools/headkit/design.py"
     ],
     "tools/envkit/restore.py": [],
+    "tools/envkit/shed.py": [
+      "tools/envkit/built.py",
+      "tools/envkit/local.py",
+      "tools/envkit/track.py"
+    ],
     "tools/envkit/sheet.py": [
       "tools/envkit/meshy.py",
       "tools/envkit/reference.py"
@@ -775,6 +780,10 @@
     "tools/envkit/test_restore.py": [
       "tools/envkit/__init__.py",
       "tools/envkit/restore.py"
+    ],
+    "tools/envkit/test_shed.py": [
+      "tools/envkit/__init__.py",
+      "tools/envkit/shed.py"
     ],
     "tools/envkit/test_sheet.py": [
       "tools/envkit/__main__.py",
@@ -7616,6 +7625,7 @@
     "tools/envkit/test_placeables.py",
     "tools/envkit/test_reference.py",
     "tools/envkit/test_restore.py",
+    "tools/envkit/test_shed.py",
     "tools/envkit/test_sheet.py",
     "tools/envkit/test_signs.py",
     "tools/envkit/test_smears.py",

@@ -1,0 +1,8 @@
+renderhint NormalAndSpecMapped
+
+texture0 ek_ca_hang
+texture1 ek_ca_hang_n
+texture2 ek_ca_hang_s
+texture3 ek_ca_hang_r
+texture4 null
+texture5 null
