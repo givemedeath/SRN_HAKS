@@ -135,10 +135,11 @@ ARMHOLE_RISE = (2.0, 0.08, 0.15)  # (`apart`) a trunk point's share on its shoul
 # second. On the torso alone, raised arms left the armholes open beside the sleeves' tops, and those tops showed in flaps
 # (pfd0 client, 2026-12-11); unfaded, the whole upper chest rode the helpers and the side walls swung out at the armpits
 PANEL = (6, 0.006, 8)  # (`apart`) rings an armhole's panel is laid in, metres it lies off the shirt, rounds it is evened
-TUBE = (0.5, 0.03, 0.015, 0.005, 0.004)  # (`apart`) each sleeve rebuilt above the first baffle ring that many rows
-# past the lowest point it parts from the trunk at, where it is whole round the arm: a tube run on to metres past the
-# top of where it parts, its rings that many metres apart, kept metres off the arm and, where it fills what the old
-# sleeve lacked, metres inside the trunk. The donor's sleeve runs into the trunk down the inside of the upper arm (half
+TUBE = (0.5, 0.01, 0.015, 0.005, 0.004, 1.3, 3)  # (`apart`) each sleeve rebuilt above the first baffle ring that
+# many rows past the lowest point it parts from the trunk at, where it is whole round the arm: a tube run on to metres
+# past the top of where it parts, its rings that many metres apart, kept metres off the arm and, where it fills what
+# the old sleeve lacked, metres inside the trunk; the old sleeve taken no wider than that many times the rim, and each
+# ring rounded to that many waves about the arm (pfg2's open jacket grew spikes and folds there, 2026-12-12). The donor's sleeve runs into the trunk down the inside of the upper arm (half
 # way on the Dwarves): parted there and raised, the arms showed half a sleeve at the shoulder, thin, creased and
 # jagged under the arm (pfd0, pmd0, pmh0 client, 2026-12-11)
 SEAM_EVENED = (0.04, 12)  # (`apart`) metres either side of where it parts smoothed, and rounds, once rested standing:
@@ -1261,9 +1262,9 @@ def _pieces(faces, count):
     return scipy.sparse.csgraph.connected_components(graph @ graph.T, directed=False)[1]
 
 
-def _reach(origins, directions, vertices, faces):
-    """Per ray (`origins`, unit `directions`), how far along it the farthest face of (`vertices`, `faces`) it meets
-    lies; nan where it meets none."""
+def _reach(origins, directions, vertices, faces, nearest=False):
+    """Per ray (`origins`, unit `directions`), how far along it the farthest (or `nearest`) face of (`vertices`,
+    `faces`) it meets lies; nan where it meets none."""
     origins, directions = np.asarray(origins, float), np.asarray(directions, float)
     vertices, faces = np.asarray(vertices, float), np.asarray(faces, int)
     out = np.full(len(origins), np.nan)
@@ -1281,7 +1282,7 @@ def _reach(origins, directions, vertices, faces):
     v = np.einsum('ri,rfi->rf', directions, q) * inverse
     t = np.einsum('fi,rfi->rf', ac, q) * inverse
     hit = ok & (u >= 0) & (v >= 0) & (u + v <= 1) & (t > 0)
-    far = np.where(hit, t, -np.inf).max(axis=1)
+    far = np.where(hit, t, np.inf).min(axis=1) if nearest else np.where(hit, t, -np.inf).max(axis=1)
     return np.where(np.isfinite(far), far, np.nan)
 
 
@@ -1408,6 +1409,10 @@ def apart(vertices, faces, frames, bones, matrix, marks, under, rest, panel=PANE
         rim = np.concatenate(points)[loop]
         joint, elbow = (np.asarray(rest[side + name], float)[:3, 3] for name in ('bicep_g', 'forearm_g'))
         axis = _unit(elbow - joint)
+        # centred on the sleeve, not its bone: the sleeve sits 5 to 7 cm outside it, and round the bone the tube came
+        # out thin under the arm and folded (pfd0, pfg2, 2026-12-12)
+        aside = rim.mean(axis=0) - joint
+        joint = joint + aside - (aside @ axis) * axis
         off = rim - joint
         rim_along = off @ axis
         way = off - rim_along[:, None] * axis
@@ -1416,15 +1421,17 @@ def apart(vertices, faces, frames, bones, matrix, marks, under, rest, panel=PANE
         top = min(float(((vertices[ring] - joint) @ axis).min()), 0.0) - tube[1]
         count = max(2, int(np.ceil((float(rim_along.mean()) - top) / tube[2])))
         arm_part = under.get('bicep' + side)
-        trunk_normals = export.vertex_normals(vertices, trunk_faces)
-        trunk_near = scipy.spatial.cKDTree(vertices)
         arm_row = np.zeros(len(bones))
         arm_row[mine[0]] = 1.0
         heres = [rim_along + (top - rim_along) * k / count for k in range(count + 1)]
         reached = np.array([_reach(joint + here[:, None] * axis, way, vertices, old) for here in heres])
         reached[0] = rim_wide
+        reached[~(reached < tube[5] * rim_wide[None, :])] = np.nan
         filled = np.isnan(reached)
         wide = np.where(filled, rim_wide[None, :], reached)
+        waves = np.fft.rfft(wide[1:], axis=1)
+        waves[:, tube[6] + 1:] = 0.0
+        wide[1:] = np.fft.irfft(waves, n=wide.shape[1], axis=1)
         # evened round each ring and along the tube, its rim held: stepped where the old sleeve ended, its top showed
         # in front of the shoulder as the arm swung (pmh0, 2026-12-11)
         for _ in range(4):
@@ -1438,16 +1445,18 @@ def apart(vertices, faces, frames, bones, matrix, marks, under, rest, panel=PANE
             if arm_part is not None:
                 skin = _reach(origins, way, *arm_part)
                 ring_wide = np.maximum(ring_wide, np.nan_to_num(skin, nan=0.0) + tube[3])
+            # inside the trunk where the old sleeve had no surface and wholly past the joint, drawn straight in toward
+            # the middle: pushed to the trunk's nearest point, they slid sideways and the tube twisted (pfd0, 2026-12-12)
+            inside = filled[k] | (heres[k] < 0.0)
+            if inside.any():
+                wall = _reach(origins[inside], way[inside], vertices, trunk_faces, nearest=True)
+                ring_wide[inside] = np.where(np.isnan(wall), ring_wide[inside],
+                                             np.clip(wall - tube[4], 0.2 * rim_wide[inside], ring_wide[inside]))
             ring_points = origins + ring_wide[:, None] * way
-            if filled[k].any():
-                onto = on_surface(ring_points[filled[k]], vertices, trunk_faces)
-                normal = trunk_normals[trunk_near.query(onto)[1]]
-                outside = np.einsum('ij,ij->i', ring_points[filled[k]] - onto, normal) > -tube[4]
-                ring_points[np.flatnonzero(filled[k])[outside]] = onto[outside] - tube[4] * normal[outside]
             ring_ids = put(ring_points, arm_row, source_of[loop])
             pieces.append(np.array(_band(previous, ring_ids)))
             previous = ring_ids
-        pole = put((joint + (top - 0.3 * float(np.median(rim_wide))) * axis)[None], arm_row, source_of[loop[0]])[0]
+        pole = put((joint + float(heres[-1].mean()) * axis)[None], arm_row, source_of[loop[0]])[0]
         pieces.append(np.array([(previous[(k + 1) % len(previous)], previous[k], pole) for k in range(len(previous))]))
     vertices, matrix, source, hidden = (np.concatenate(a) for a in (points, rows, sources, flags))
     panel_faces = np.array(panel_faces, int)
