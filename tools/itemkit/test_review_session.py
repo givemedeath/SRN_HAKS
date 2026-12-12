@@ -31,6 +31,10 @@ class ScriptTests(unittest.TestCase):
         self.assertLess(text.index('void ItkStart(int index)'), text.index('void ItkDone()'))     # declared before its first use
         self.assertIn('INVENTORY_SLOT_LEFTHAND));', R.session_script('left'))
 
+    def test_each_actor_is_given_a_stack_so_a_thrown_weapon_lasts_through_its_attacks(self):
+        self.assertIn('item=CreateItemOnObject(r,actor,99);', R.ENTRY)
+        self.assertNotIn('CreateItemOnObject(r,actor);', R.session_script('right', 'sr_it_prior'))
+
     def test_the_heartbeat_follows_the_current_item(self):
         script = 'void main(){ object blade=GetItemPossessedBy(OBJECT_SELF,"sr_cougar"); }'
         self.assertEqual(R.session_heartbeat(script), 'void main(){ object blade=GetItemPossessedBy(OBJECT_SELF,GetLocalString(GetModule(),"ITK_ITEM")); }')
@@ -157,6 +161,20 @@ class FlashTests(unittest.TestCase):
         self.assertEqual(shot['captures'], ['human-male-firing-04-0.png', 'human-male-firing-04-1.png', 'human-male-firing-04-2.png'])
         self.assertIs(saved['human-male-firing-04-1.png'], lit); self.assertIs(saved['human-male-firing-04-0.png'], faint)
         self.assertEqual((shot['flash'], shot['longestGap']), (300, .1))
+
+    def test_a_burst_without_flash_keeps_the_pictures_that_moved_most(self):
+        from PIL import Image
+        still = Image.new('RGB', (640, 360), (40, 40, 40)); thrown = still.copy(); thrown.paste((200, 120, 60), (200, 100, 360, 220))
+        half = still.copy(); half.paste((200, 120, 60), (200, 100, 260, 140)); pictures = iter([still, still, half, thrown, still] + [still] * 500)
+        client = mock.Mock(); client.grab.side_effect = lambda pid: next(pictures); saved = {}
+        client.save.side_effect = lambda image, path: saved.__setitem__(Path(path).name, image)
+        client.log_lines.return_value = ['ITEMKIT_SHOT shot=4 target=sr_it_male check=firing step=12 valid=1']
+        row = {'shot': 4, 'target': 'sr_it_male', 'check': 'firing', 'step': 12, 'valid': True}
+        clock = iter(range(10 ** 6))
+        with mock.patch.object(R.time, 'monotonic', side_effect=lambda: next(clock) * .1):
+            shot = R.fire_burst(client, mock.Mock(pid=1), 'user', 'folder', row, previous_read=0.0)
+        self.assertLess(shot['flash'], R.FLASH_MIN); self.assertGreater(shot['motion'], 0)
+        self.assertIs(saved['human-male-firing-04-1.png'], thrown); self.assertIs(saved['human-male-firing-04-0.png'], half)
 
     def test_a_flash_in_the_first_picture_counts_and_a_stalled_burst_is_rejected(self):
         from PIL import Image

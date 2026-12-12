@@ -67,6 +67,7 @@ FIRE_CODE = re.compile(r'fire_[a-z0-9]{1,8}')
 RESOURCE_NAME = re.compile(r'[a-z0-9_]{1,16}\.[a-z0-9]{3}')     # a longer name is cut short in the archive and overrides nothing
 KEEP, BRIGHT = 3, 215                            # flash frames kept of a firing burst; the grey level that counts as flash
 STALL = 0.5                                      # a burst that took no picture for this long may have missed the flash
+FLASH_MIN = 50                                   # bright pixels under which a burst had no flash (a thrown weapon): keep the most motion
 CURRENT = 'GetLocalString(GetModule(),"ITK_ITEM")'
 PLAN_LINE = re.compile(r'(?m)^  if\(n==\d+\) DelayCommand\([0-9.]+,ItkTry\(.*\n?')
 TYPES = {'uti': 2025, 'nss': 2009, '2da': 2017}
@@ -124,7 +125,9 @@ void ItkDone() { WriteTimestampedLogEntry("@ITEM_DONE@"); ItkStart(GetLocalInt(G
 
 ENTRY = '''void ItkGive(object actor) {
   string r=GetLocalString(GetModule(),"ITK_ITEM"); object item=GetItemPossessedBy(actor,r);
-  if(!GetIsObjectValid(item)) item=CreateItemOnObject(r,actor);
+  // A stack: a thrown weapon is used up by its throw, and an actor given one punched through its attack shots (Boomerang,
+  // Shuriken). The engine caps the stack at the base item's own size, so any other item is still one.
+  if(!GetIsObjectValid(item)) item=CreateItemOnObject(r,actor,99);
   if(!GetIsObjectValid(item)) { WriteTimestampedLogEntry("ITEMKIT_ITEM_FAILED actor="+GetTag(actor)+" item="+r); return; }
   AssignCommand(actor,ClearAllActions(TRUE)); AssignCommand(actor,ActionEquipItem(item,INVENTORY_SLOT_@SLOT@));
 }
@@ -334,14 +337,23 @@ def bright(image):
     return image.convert('L').resize((640, 360)).point(lambda value: 255 if value >= BRIGHT else 0).histogram()[255]
 
 
+def motion(image, first):
+    """How much of a picture changed since the burst's first one, in pixels of a 160 x 90 grey copy."""
+    from PIL import ImageChops
+    small = image.convert('L').resize((160, 90))
+    return 0 if first is None else ImageChops.difference(small, first).point(lambda value: 255 if value > 24 else 0).histogram()[255]
+
+
 def fire_burst(client, process, user, folder, row, previous_read, hold=FIRE_HOLD, log=None, save=None):
     """Watch one firing shot for its whole hold and keep the pictures with the most flash: the brightest is frame 1,
     the one the contact sheet shows. A flash lasts a tenth of a second, so the pictures are scored as they are taken
     and only the kept ones are written. `flash` is the brightest picture's bright area over the burst's dimmest: no
     one picture is the baseline, so a flash in the first picture counts. A burst that stopped taking pictures for
-    `STALL` seconds may have missed the flash and is rejected, never filed as a gun without one."""
+    `STALL` seconds may have missed the flash and is rejected, never filed as a gun without one. A burst with no flash
+    at all (`FLASH_MIN`: a thrown weapon has none) keeps the pictures that changed most from its first instead, so the
+    throw is on the sheet rather than three still frames of the actor before it (wave 10's Boomerang)."""
     body = cc.BODIES.get(row['target']); require(body and row['valid'], f"Shot {row['shot']} has no actor to look at")
-    ends = previous_read + hold - .4; kept = []; taken = 0; least = None; gap = 0.0; last = time.monotonic(); refused = 0
+    ends = previous_read + hold - .4; kept = []; moved = []; first = None; taken = 0; least = None; gap = 0.0; last = time.monotonic(); refused = 0
     while last < ends:
         try: image = client.grab(process.pid)
         except OSError:       # the system refuses a grab now and then: one picture fewer, and a gap if it goes on
@@ -351,15 +363,20 @@ def fire_burst(client, process, user, folder, row, previous_read, hold=FIRE_HOLD
         now = time.monotonic(); gap = max(gap, now - last); last = now
         score = bright(image); least = score if least is None else min(least, score); taken += 1
         kept = sorted(kept + [(score, -taken, image)], key=lambda entry: entry[:2], reverse=True)[:KEEP]
+        change = motion(image, first); first = image.convert('L').resize((160, 90)) if first is None else first
+        moved = sorted(moved + [(change, -taken, image)], key=lambda entry: entry[:2], reverse=True)[:KEEP]
     late = time.monotonic() > previous_read + hold
     newest = cc.shot_rows(log() if log else client.log_lines(user, cc.PREFIX))[-1]['shot']      # before the pictures are written, as file_shots does
-    order = [kept[at] for at in (1, 0, 2) if at < len(kept)] if len(kept) > 1 else kept      # the best is frame 1
+    still = bool(kept) and kept[0][0] - least < FLASH_MIN
+    best = moved if still else kept
+    order = [best[at] for at in (1, 0, 2) if at < len(best)] if len(best) > 1 else best      # the best is frame 1
     names = []
     for frame, (_, _, image) in enumerate(order):
         name = f"{body}-{row['check']}-{row['shot']:02d}-{frame}.png"; (save or client.save)(image, Path(folder)/name); names.append(name)
     rejected = ('next shot began' if newest != row['shot'] else 'burst overran the shot hold' if late else
                 'burst stalled' if gap > STALL or not kept else None)
     return {**row, 'body': body, 'captures': names, 'pictures': taken, 'longestGap': round(gap, 2), 'flash': kept[0][0] - least if kept else 0,
+            **({'motion': moved[0][0]} if still else {}),
             **({'refused': refused} if refused else {}), **({'rejected': rejected} if rejected else {})}
 
 

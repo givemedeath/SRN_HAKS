@@ -379,9 +379,22 @@ class ReviewerTests(unittest.TestCase):
         many = [creature(f'sw{n}_{s}0', 1.0, P.ROW_Y[s]) for n in range(1, 100) for s in 'mf']
         with self.assertRaisesRegex(P.PublishError, 'sw1_ to sw99_'): P.plan_pairs(many, packages[:1], 80.0)
 
+    def test_a_group_goes_to_a_new_northern_row_once_the_first_three_are_full(self):
+        placed = [creature(f'sw{n + 1}_{s}0', 75.0, row[0 if s == 'm' else 1]) for n, row in enumerate(P.ROWS[:3]) for s in 'mf']
+        packages = [P.Package(f'i{n}', Path('.'), f'Item {n}', f'bp{n}', 1, 111, Path('h'), Path('m')) for n in range(5)]
+        _, pairs = P.plan_pairs(placed, packages, 80.0, 80.0)
+        self.assertEqual({(p['x'], p['y']['m'], p['y']['f']) for p in pairs}, {(P.ROW_START + 3.5 * i, 47.0, 51.0) for i in range(5)})
+        self.assertTrue(all(f <= 80.0 - P.ROW_STEP for _, f in P.ROWS))
+        # a reviewer walks up to 4 m south of its spot (c.nss): the added rows keep a step clear of the inspection spot even then
+        self.assertTrue(all(min(row) - 4.0 - iy >= P.ROW_STEP for row in P.ROWS[3:] for _, iy in P.INSPECTION))
+
+    def test_the_inspection_spot_is_where_the_module_script_puts_a_selected_pair(self):
+        script = (Path(__file__).resolve().parents[2]/P.MODULE/'c.nss').read_text(encoding='utf8')
+        for x, y in P.INSPECTION: self.assertIn(f'Vector({x},{y},0.0)', script)
+
     def test_a_group_goes_whole_into_the_first_row_with_room(self):
         # The module as of 2026-11-13: the southern row has sw3_..sw7_ (20 pairs to x 71.5), sw1_ and sw2_ rows five each.
-        (sm, sf), (am, af), (bm, bf) = P.ROWS; placed = []
+        (sm, sf), (am, af), (bm, bf) = P.ROWS[:3]; placed = []
         for g in range(3, 8):
             placed += [creature(f'sw{g}_{s}{i}', 5.0 + 3.5 * (4 * (g - 3) + i), sm if s == 'm' else sf) for s in 'mf' for i in range(4)]
         placed += [creature(f'sw1_{s}{i}', 5.0 + 3.5 * i, am if s == 'm' else af) for s in 'mf' for i in range(5)]
