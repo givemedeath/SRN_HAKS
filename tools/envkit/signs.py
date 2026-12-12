@@ -23,7 +23,9 @@ holds the panel (`mount`):
 
 A face lies within the sign in its picture: one that reaches the picture's background is refused, unless the set
 says `"backing": true` for panels that hang apart on one plate or for a panel with a shaped outline. There the
-background within the face is painted the set's `steel`, the plate they are on.
+background within the face is painted the set's `steel`, the plate they are on. The corners are those of the flat
+face as the picture draws it, at whatever angle: a face whose lines lean is refused (`lean`), unless the set says
+`"slant": true` for a design that is itself diagonal.
 
 Every mount but `wall` shows the picture on both faces unless the set says `"double": false`. Each face reads the
 right way round to whoever faces it, so an arrow on the back points the other way in the world than the one on the
@@ -43,7 +45,7 @@ SIZE = built.SIZE
 # left edge would otherwise take its right edge's colour.
 GUTTER = 8
 MOUNTS = ('wall', 'ground', 'posts', 'pole', 'feet', 'arm')
-LIT = ('face', 'neon')
+LIT = ('face', 'screen', 'neon')
 # The maps from the top: the face, the front of the plinth where the set states it (`foot`), the plain band (the
 # panel's edges and a single-faced sign's back), the steel of posts, arms and plinths, and the lamp's light. Shares of
 # the maps' rows.
@@ -61,7 +63,17 @@ NEON = {'saturation': 0.5, 'value': 0.5}  # what of a neon sign's face is light:
 # The least of a neon sign's face that is such tubes. The NeoNET pylon was stated neon for its pale emblem and white
 # lettering: 0.2% of its face was vivid, and it stood dark in the game by night (2026-12-11). Such a sign is lit as a face.
 NEON_LEAST = 0.02
+# A face is level where its corners are the true corners of the sign's flat face. Most references are drawn at an angle,
+# and corners stated as a rough rectangle left the lettering of some forty signs sloping in the game (user, 2026-12-11:
+# "as if the texture from the angled reference image was applied directly to a flat face"). A face whose lines lean
+# LEAN degrees or more, and read LEAN_GAIN times sharper once levelled, is refused; `slant` says the lean is the design's.
+LEAN, LEAN_GAIN = 1.0, 1.08
+LEAN_MOST = 10.0  # the steepest lean looked for, in degrees: a lean past 5, the first limit, sharpened too little there to be told
+LEAN_SHORT, LEAN_LONG, LEAN_LEAST = 160, 1600, 24  # pixels a face is read at: its short side, the most of its long side, and the least short side read
 FACE = {'gain': 0.4}  # a lit panel's whole face, dimmed: at full strength its picture washes out by night
+# A screen's whole face at full strength: a dark screen of small type (the Union Station departures board) lit as a
+# face was all but dark in the game by night (2026-12-11), and a device's screen glows (user, 2026-11-10).
+SCREEN = {}
 SKIN = 0.02  # how far a lit box stands out of the face it lights
 HAIR = 0.002  # how far it reaches into the sign behind that face
 EDGE = 0.0005  # how far it stops short of the face's foot and top, under a texel: what meets the face there (a plinth's top, a leg's cap, a lamp bar) lies on the bound itself
@@ -80,7 +92,7 @@ def check(name, spec):
     number = lambda value, low, high: type(value) in (int, float) and low <= value <= high
     require(isinstance(spec, dict) and spec.get('shape') == 'sign' and spec.get('mount') in MOUNTS, f'{name}: a sign states its mount, one of {MOUNTS}')
     mount = spec['mount']
-    known = {'shape', 'mount', 'size', 'reference', 'front', 'double', 'lit', 'lamp', 'steel', 'roughness', 'relief', 'of', 'backing',
+    known = {'shape', 'mount', 'size', 'reference', 'front', 'double', 'lit', 'lamp', 'steel', 'roughness', 'relief', 'of', 'backing', 'slant',
              *(('clear',) if mount in CLEAR else ()), *(('post',) if mount in CLEAR or mount == 'arm' else ()), *(('base', 'foot') if mount == 'ground' else ())}
     require(not set(spec) - known, f'{name}: unknown keys for a sign on {mount}: {sorted(set(spec) - known)}')
     size = spec.get('size')
@@ -91,7 +103,7 @@ def check(name, spec):
     require(corners(spec.get('front')), f'{name}: a sign states the four corners of its front, each [x, y] as fractions of the picture')
     require('foot' not in spec or corners(spec['foot']), f'{name}: foot is the four corners of the front of the plinth, each [x, y] as fractions of the picture')
     require('of' not in spec or isinstance(spec['of'], str) and len(spec['of'].split('/')) == 2 and all(spec['of'].split('/')), f'{name}: of is the <sheet>/<prop> the sign makes')
-    require(all(type(spec.get(key, False)) is bool for key in ('double', 'lamp', 'backing')), f'{name}: double, lamp and backing are true or false')
+    require(all(type(spec.get(key, False)) is bool for key in ('double', 'lamp', 'backing', 'slant')), f'{name}: double, lamp, backing and slant are true or false')
     require(mount != 'wall' or not spec.get('double', False), f'{name}: a sign on a wall has one face')
     require(mount != 'arm' or not spec.get('lamp', False), f'{name}: a sign on an arm has no lamp bar: its hangers rise where the bar would lie')
     require(spec.get('lit') in (None, *LIT), f'{name}: lit is one of {LIT}, or left out for a sign that is not lit')
@@ -228,7 +240,7 @@ def mesh(spec):
 
 def lit(spec):
     """The lit boxes of the sign as it is built, as a game set states them: the picture where the set says it is lit
-    (the whole face of a lit panel, the bright tubes of a neon sign), and the light under its lamp bar. A box holds
+    (the whole face of a lit panel or a screen, the bright tubes of a neon sign), and the light under its lamp bar. A box holds
     every texel within it, its bounds too, so each stops short of what meets the picture: a box to the panel's very
     edges lit its plain edges and the top of its plinth, and a lamp's box that began on the face lit the strip of the
     picture under the bar. The boxes are on the model as `mesh` gives it,
@@ -236,7 +248,7 @@ def lit(spec):
     parts = layout(spec); found = []; shift = origin(spec)
     (x0, y0, z0), (x1, y1, z1) = parts['panel']
     if spec.get('lit'):
-        how = NEON if spec['lit'] == 'neon' else FACE
+        how = {'neon': NEON, 'screen': SCREEN}.get(spec['lit'], FACE)
         # Two faces show one picture, and a conversion gives each texel of it to one of them (`glow.position_map`): a box
         # on the other face held nothing and was refused. So one box takes in both, through the panel, and stops short
         # of its ends as of its foot and top: the plain edges between the faces lie on those bounds.
@@ -248,6 +260,50 @@ def lit(spec):
         low, high = parts['lamp']; edge = 2 * HAIR  # inside the bar's outline and in front of the face
         found.append({'part': 'lamp bar, the light under it', 'box': [[low[0] + edge, low[1] + edge, low[2] - SKIN], [high[0] - edge, high[1] - edge, low[2] + HAIR]]})
     return [{**part, 'box': [[round(float(value), 4) for value in np.asarray(corner, float) - shift] for corner in part['box']]} for part in found]
+
+
+def lean(face, shape=None):
+    """(degrees, gain): how far the lines across a face pulled square (an (h, w, 3) array, 0-1) lean off level, and how
+    many times sharper its rows read once that lean is taken out. `shape` is the face's width over its height on the
+    sign: the maps hold every face in one band, and a lean read in that band is not the lean on a tall or a wide
+    sign. The middle of the face is read, where its lettering is: a slanted letter shape does not lean a line of
+    text, so italics read level. Its upper and lower halves are read as well, and the worst of the three is given: a
+    picture drawn at an angle and cut as a rectangle leans one way at its top and the other at its foot, and the two
+    cancel across the whole. A part with no lines across it (a plain board)
+    leans nothing, and so does a face too thin to read."""
+    from PIL import Image
+    grey = Image.fromarray((np.asarray(face, float).mean(axis=2).clip(0, 1) * 255).astype(np.uint8))
+    shape = grey.width / grey.height if shape is None else float(shape)
+    # Its short side at LEAN_SHORT pixels, where a line of lettering is a few rows: at 320 on the long side a wide wall
+    # sign was 55 rows tall. The long side stops at LEAN_LONG, and a strip then under LEAN_LEAST on its short side is not read.
+    wide = shape >= 1; long = min(LEAN_LONG, round(LEAN_SHORT * (shape if wide else 1 / shape))); short = round(long / (shape if wide else 1 / shape))
+    if short < LEAN_LEAST:
+        return 0.0, 1.0
+    width, height = (long, short) if wide else (short, long)
+    # A shear moves the ends of the face up and down, by more rows than a wide face keeps clear above and below what
+    # is read: the black a shear brings in from outside the picture then blurred every angle but none. So the picture
+    # is first padded above and below with its own edge rows, which a shear moves without making a line of them.
+    pad = int(np.ceil(width / 2 * np.tan(np.radians(LEAN_MOST)))) + 1
+    tall = Image.fromarray(np.pad(np.asarray(grey.resize((width, height), Image.Resampling.BILINEAR)), ((pad, pad), (0, 0)), mode='edge'))
+    parts = ((0.15, 0.85), (0.1, 0.55), (0.45, 0.9))
+
+    def sharp(angle):
+        """[(how sharply the rows read, how much runs across them)] of the three parts, with the face sheared by `angle`."""
+        slope = np.tan(np.radians(angle))
+        turned = np.asarray(tall.transform(tall.size, Image.Transform.AFFINE, (1, 0, 0, slope, 1, -slope * width / 2), Image.Resampling.BILINEAR), float)
+        found = []
+        for low, high in parts:
+            part = turned[pad + int(height * low):pad + int(height * high), int(width * 0.1):int(width * 0.9)]; rows = np.abs(np.diff(part, axis=0)).sum(axis=1)
+            found.append((float((rows ** 2).sum() * len(rows) / max(rows.sum() ** 2, 1e-9)), float(rows.sum() / max(part.size, 1))))
+        return found
+    level = sharp(0.0); angles = np.arange(-LEAN_MOST, LEAN_MOST + 0.01, 0.5); found = [sharp(angle) for angle in angles]; worst = (0.0, 1.0)
+    for index in range(len(parts)):
+        if level[index][1] < 1.0:  # under one grey level a pixel: nothing runs across it
+            continue
+        best = max(range(len(angles)), key=lambda one: found[one][index][0]); gain = found[best][index][0] / level[index][0]
+        if gain >= LEAN_GAIN and abs(angles[best]) > abs(worst[0]):
+            worst = (float(angles[best]), gain)
+    return worst
 
 
 def maps(spec, image, name='sign'):
@@ -267,6 +323,10 @@ def maps(spec, image, name='sign'):
                 shown[beyond] = np.asarray(spec.get('steel', STEEL), float) / 255
             else:
                 require(past <= built.BACKGROUND, f"{name}: the {face} face reaches past the sign into the picture's background ({past:.1%} of it); move its corners in, or state backing")
+            if face == 'front' and not spec.get('slant', False):
+                degrees, gain = lean(shown, spec['size'][0] / spec['size'][2])
+                require(abs(degrees) < LEAN, f"{name}: the lines of its face lean {degrees:+.1f} degrees: its corners are not the corners of the sign's "
+                        'flat face in a picture drawn at an angle. State the true corners, or slant where the design itself is diagonal')
             colour[top:bottom] = np.pad(shown, ((GUTTER, GUTTER), (GUTTER, GUTTER), (0, 0)), mode='edge')
     top, bottom = rows['front']; front = colour[top + GUTTER:bottom - GUTTER].copy()
     if 'foot' not in spec:  # the band under the face is not shown: it repeats the face's last row
@@ -295,8 +355,8 @@ def maps(spec, image, name='sign'):
 
 def build(name, spec, references, output):
     """Write the sign into the fresh folder `output`: model.glb, its maps as `texture_0_<map>.png` (`local.MAPS`) and
-    built.json, which records its measures, its `height` and `lit` boxes for the game set (the set's own `lit`, face
-    or neon, is kept as `litAs`), its reference's hash and each file's. Returns that record."""
+    built.json, which records its measures, its `height` and `lit` boxes for the game set (the set's own `lit`, face,
+    screen or neon, is kept as `litAs`), its reference's hash and each file's. Returns that record."""
     from PIL import Image
     check(name, spec); source = Path(references) / spec['reference']
     require(source.is_file(), 'Reference missing: ' + str(source))
