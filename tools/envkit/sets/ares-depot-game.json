@@ -22,8 +22,7 @@
     "ek_es_post": {"reskin": "ek_ad_depot", "recolour": [
       {"part": "Ares red to Eagle Security yellow", "from": [200, 40, 30], "to": [226, 168, 28]}
     ], "paint": [
-      {"part": "west wall panel, the Ares mark painted out", "box": [[-12.3, 1.66, 5.16], [-7.5, 5.03, 7.67]], "colour": [38, 40, 44], "facing": [-1, 0, 0]},
-      {"part": "south-west barrier, the Ares triangle painted out in concrete grey", "box": [[-10.08, -10.6, 0.68], [-9.12, -8.2, 1.52]], "colour": [168, 168, 168], "facing": [0, -1, 0]}
+      {"part": "west wall panel, the Ares mark painted out", "box": [[-12.3, 1.66, 5.16], [-7.5, 5.03, 7.67]], "colour": [38, 40, 44], "facing": [-1, 0, 0]}
     ], "press": [
       {"part": "front sign, what the Ares mark stands out of it pressed flat", "box": [[-4.43, 6.0, 5.25], [3.2, 10.6, 7.5]], "facing": [0, 1, 0], "depth": 0.12},
       {"part": "front sign, second panel, what the Ares mark stands out of it pressed flat", "box": [[-8.1, 6.0, 5.28], [-4.45, 10.6, 7.6]], "facing": [0, 1, 0], "depth": 0.12},
@@ -45,6 +44,8 @@
       {"part": "east gate pillar plate, over the Ares triangle", "box": [[4.05, 7.5, 2.72], [4.93, 10.6, 3.52]], "facing": [0, 1, 0], "image": "eagle-security-emblem.png", "fit": "fill"},
       {"part": "west gate pillar plate, over the Ares triangle", "box": [[-4.78, 7.5, 2.75], [-3.93, 10.6, 3.55]], "facing": [0, 1, 0], "image": "eagle-security-emblem.png", "fit": "fill"},
       {"part": "west wall panel emblem", "box": [[-12.3, 2.2, 5.45], [-7.5, 4.5, 7.4]], "facing": [-1, 0, 0], "image": "eagle-security-emblem.png", "fit": "contain"}
+    ], "copy": [
+      {"part": "south-west barrier, the Ares triangle covered with the clean concrete of the barrier beside it", "box": [[-10.26, -10.6, 0.68], [-9.12, -8.2, 1.52]], "from": [[-7.72, -10.6, 0.68], [-6.76, -8.2, 1.52]]}
     ], "lit": [
       {"part": "roof sign, the board the sign face is laid on", "box": [[-4.43, 7.42, 5.25], [3.2, 7.6, 7.5]], "gain": 0.8},
       {"part": "roof sign, second panel", "box": [[-8.1, 7.42, 5.28], [-4.45, 7.6, 7.6]], "gain": 0.8},
@@ -53,8 +54,7 @@
     "ek_ke_post": {"reskin": "ek_ad_depot", "tone": [0.62, 0.62, 0.65], "recolour": [
       {"part": "Ares red to Knight Errant yellow", "from": [200, 40, 30], "to": [244, 196, 6]}
     ], "paint": [
-      {"part": "west wall panel, the Ares mark painted out", "box": [[-12.3, 1.66, 5.16], [-7.5, 5.03, 7.67]], "colour": [16, 16, 18], "facing": [-1, 0, 0]},
-      {"part": "south-west barrier, the Ares triangle painted out in concrete grey", "box": [[-10.08, -10.6, 0.68], [-9.12, -8.2, 1.52]], "colour": [104, 104, 109], "facing": [0, -1, 0]}
+      {"part": "west wall panel, the Ares mark painted out", "box": [[-12.3, 1.66, 5.16], [-7.5, 5.03, 7.67]], "colour": [16, 16, 18], "facing": [-1, 0, 0]}
     ], "press": [
       {"part": "front sign, what the Ares mark stands out of it pressed flat", "box": [[-4.43, 6.0, 5.25], [3.2, 10.6, 7.5]], "facing": [0, 1, 0], "depth": 0.12},
       {"part": "front sign, second panel, what the Ares mark stands out of it pressed flat", "box": [[-8.1, 6.0, 5.28], [-4.45, 10.6, 7.6]], "facing": [0, 1, 0], "depth": 0.12},
@@ -76,14 +76,15 @@
       {"part": "east gate pillar plate, over the Ares triangle", "box": [[4.05, 7.5, 2.72], [4.93, 10.6, 3.52]], "facing": [0, 1, 0], "image": "knight-errant-emblem.png", "fit": "fill"},
       {"part": "west gate pillar plate, over the Ares triangle", "box": [[-4.78, 7.5, 2.75], [-3.93, 10.6, 3.55]], "facing": [0, 1, 0], "image": "knight-errant-emblem.png", "fit": "fill"},
       {"part": "west wall panel emblem", "box": [[-12.3, 2.2, 5.45], [-7.5, 4.5, 7.4]], "facing": [-1, 0, 0], "image": "knight-errant-emblem.png", "fit": "contain"}
+    ], "copy": [
+      {"part": "south-west barrier, the Ares triangle covered with the clean concrete of the barrier beside it", "box": [[-10.26, -10.6, 0.68], [-9.12, -8.2, 1.52]], "from": [[-7.72, -10.6, 0.68], [-6.76, -8.2, 1.52]]}
     ], "lit": [
       {"part": "roof sign, the board the sign face is laid on", "box": [[-4.43, 7.42, 5.25], [3.2, 7.6, 7.5]], "gain": 0.8},
       {"part": "roof sign, second panel", "box": [[-8.1, 7.42, 5.28], [-4.45, 7.6, 7.6]], "gain": 0.8},
       {"part": "tower windows", "box": [[5.72, -1.3, 7.085], [11.7, 10.53, 8.255]], "gain": 2.0, "saturation": 0.3}
     ], "tiles": {"group": "Knight_Errant", "label": "Knight Errant Post 3x3"}},
     "ek_zd_post": {"reskin": "ek_ad_depot", "paint": [
-      {"part": "west wall panel, the Ares mark painted out", "box": [[-12.3, 1.66, 5.16], [-7.5, 5.03, 7.67]], "colour": [52, 56, 62], "facing": [-1, 0, 0]},
-      {"part": "south-west barrier, the Ares triangle painted out in concrete grey", "box": [[-10.08, -10.6, 0.68], [-9.12, -8.2, 1.52]], "colour": [168, 168, 168], "facing": [0, -1, 0]}
+      {"part": "west wall panel, the Ares mark painted out", "box": [[-12.3, 1.66, 5.16], [-7.5, 5.03, 7.67]], "colour": [52, 56, 62], "facing": [-1, 0, 0]}
     ], "press": [
       {"part": "front sign, what the Ares mark stands out of it pressed flat", "box": [[-4.43, 6.0, 5.25], [3.2, 10.6, 7.5]], "facing": [0, 1, 0], "depth": 0.12},
       {"part": "front sign, second panel, what the Ares mark stands out of it pressed flat", "box": [[-8.1, 6.0, 5.28], [-4.45, 10.6, 7.6]], "facing": [0, 1, 0], "depth": 0.12},
@@ -105,6 +106,8 @@
       {"part": "east gate pillar plate, over the Ares triangle", "box": [[4.05, 7.5, 2.72], [4.93, 10.6, 3.52]], "facing": [0, 1, 0], "image": "zdf-emblem.png", "fit": "fill"},
       {"part": "west gate pillar plate, over the Ares triangle", "box": [[-4.78, 7.5, 2.75], [-3.93, 10.6, 3.55]], "facing": [0, 1, 0], "image": "zdf-emblem.png", "fit": "fill"},
       {"part": "west wall panel emblem", "box": [[-12.3, 2.2, 5.45], [-7.5, 4.5, 7.4]], "facing": [-1, 0, 0], "image": "zdf-emblem.png", "fit": "contain"}
+    ], "copy": [
+      {"part": "south-west barrier, the Ares triangle covered with the clean concrete of the barrier beside it", "box": [[-10.26, -10.6, 0.68], [-9.12, -8.2, 1.52]], "from": [[-7.72, -10.6, 0.68], [-6.76, -8.2, 1.52]]}
     ], "lit": [
       {"part": "roof sign, the board the sign face is laid on", "box": [[-4.43, 7.42, 5.25], [3.2, 7.6, 7.5]], "gain": 0.8},
       {"part": "roof sign, second panel", "box": [[-8.1, 7.42, 5.28], [-4.45, 7.6, 7.6]], "gain": 0.8},
