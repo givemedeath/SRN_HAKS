@@ -71,8 +71,9 @@ FIREARM_EFFECTS = 'docs/items/firearm-fx-pilot.md (muzzle flash and casing emitt
 GROUP_SIZE = 5                 # reviewer tags end in one digit 0-4 (sw<N>_m<i>)
 # Reviewer rows of the comparison area, (male y, female y): the southern row (sw3_ to sw7_), then the sw1_ and sw2_
 # rows, which hold five pairs each and have room for more. New groups fill them in this order (user, 2026-11-13:
-# "Fill sw1_/sw2_ rows" once the southern row was full).
-ROWS = ((5.0, 9.0), (15.0, 19.0), (27.0, 31.0))
+# "Fill sw1_/sw2_ rows" once the southern row was full). With all three full at 21 pairs (wave 10, 2026-12-11) new rows
+# continue north at the same 12 m spacing, inside the 80 m area and clear of its walls.
+ROWS = ((5.0, 9.0), (15.0, 19.0), (27.0, 31.0), (39.0, 43.0), (51.0, 55.0), (63.0, 67.0))
 ROW_Y = {'m': ROWS[0][0], 'f': ROWS[0][1]}   # the southern row
 ROW_START = 5.0
 ROW_STEP = 3.5
