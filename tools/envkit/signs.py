@@ -260,25 +260,37 @@ def lit(spec):
     return [{**part, 'box': [[round(float(value), 4) for value in np.asarray(corner, float) - shift] for corner in part['box']]} for part in found]
 
 
-def lean(face):
+def lean(face, shape=None):
     """(degrees, gain): how far the lines across a face pulled square (an (h, w, 3) array, 0-1) lean off level, and how
-    many times sharper its rows read once that lean is taken out. The middle of the face is read, where its lettering
-    is: a slanted letter shape does not lean a line of text, so italics read level. A face with no lines across its
-    middle (a plain board) leans nothing."""
+    many times sharper its rows read once that lean is taken out. `shape` is the face's width over its height on the
+    sign: the maps hold every face in one band, and a lean read in that band is not the lean on a tall or a wide
+    sign. The middle of the face is read, where its lettering is: a slanted letter shape does not lean a line of
+    text, so italics read level. Its upper and lower halves are read as well, and the worst of the three is given: a
+    picture drawn at an angle and cut as a rectangle leans one way at its top and the other at its foot, and the two
+    cancel across the whole. A part with no lines across it (a plain board)
+    leans nothing, and so does a face too thin to read."""
     from PIL import Image
-    grey = Image.fromarray((np.asarray(face, float).mean(axis=2).clip(0, 1) * 255).astype(np.uint8)); grey.thumbnail((320, 320)); width, height = grey.size
+    grey = Image.fromarray((np.asarray(face, float).mean(axis=2).clip(0, 1) * 255).astype(np.uint8))
+    shape = grey.width / grey.height if shape is None else float(shape)
+    grey = grey.resize((320, max(1, round(320 / shape))) if shape >= 1 else (max(1, round(320 * shape)), 320), Image.Resampling.BILINEAR); width, height = grey.size
+    if min(width, height) < 24:
+        return 0.0, 1.0
 
-    def sharp(angle):
+    def sharp(angle, low, high):
         slope = np.tan(np.radians(angle))
         turned = grey.transform((width, height), Image.Transform.AFFINE, (1, 0, 0, slope, 1, -slope * width / 2), Image.Resampling.BILINEAR)
-        middle = np.asarray(turned, float)[int(height * 0.15):int(height * 0.85), int(width * 0.1):int(width * 0.9)]
-        rows = np.abs(np.diff(middle, axis=0)).sum(axis=1)
-        return float((rows ** 2).sum() * len(rows) / max(rows.sum() ** 2, 1e-9)), float(rows.sum() / middle.size)
-    level, lines = sharp(0.0)
-    if lines < 1.0:  # under one grey level a pixel: nothing runs across it
-        return 0.0, 1.0
-    angles = np.arange(-5, 5.01, 0.5); found = [sharp(angle)[0] for angle in angles]; best = int(np.argmax(found))
-    return (0.0, 1.0) if found[best] <= level else (float(angles[best]), found[best] / level)
+        part = np.asarray(turned, float)[int(height * low):int(height * high), int(width * 0.1):int(width * 0.9)]
+        rows = np.abs(np.diff(part, axis=0)).sum(axis=1)
+        return float((rows ** 2).sum() * len(rows) / max(rows.sum() ** 2, 1e-9)), float(rows.sum() / max(part.size, 1))
+    worst = (0.0, 1.0); angles = np.arange(-5, 5.01, 0.5)
+    for low, high in ((0.15, 0.85), (0.1, 0.55), (0.45, 0.9)):
+        level, lines = sharp(0.0, low, high)
+        if lines < 1.0:  # under one grey level a pixel: nothing runs across it
+            continue
+        found = [sharp(angle, low, high)[0] for angle in angles]; best = int(np.argmax(found))
+        if found[best] > level and found[best] / level >= LEAN_GAIN and abs(angles[best]) > abs(worst[0]):
+            worst = (float(angles[best]), found[best] / level)
+    return worst
 
 
 def maps(spec, image, name='sign'):
@@ -299,8 +311,8 @@ def maps(spec, image, name='sign'):
             else:
                 require(past <= built.BACKGROUND, f"{name}: the {face} face reaches past the sign into the picture's background ({past:.1%} of it); move its corners in, or state backing")
             if face == 'front' and not spec.get('slant', False):
-                degrees, gain = lean(shown)
-                require(abs(degrees) < LEAN or gain < LEAN_GAIN, f"{name}: the lines of its face lean {degrees:+.1f} degrees: its corners are not the corners of the sign's "
+                degrees, gain = lean(shown, spec['size'][0] / spec['size'][2])
+                require(abs(degrees) < LEAN, f"{name}: the lines of its face lean {degrees:+.1f} degrees: its corners are not the corners of the sign's "
                         'flat face in a picture drawn at an angle. State the true corners, or slant where the design itself is diagonal')
             colour[top:bottom] = np.pad(shown, ((GUTTER, GUTTER), (GUTTER, GUTTER), (0, 0)), mode='edge')
     top, bottom = rows['front']; front = colour[top + GUTTER:bottom - GUTTER].copy()

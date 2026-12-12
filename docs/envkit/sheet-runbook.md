@@ -231,8 +231,12 @@ A word the sheet draws differently needs the note to say it replaces the source'
   posts, a pole or feet, and `post` how thick they, or an arm, are. A sign on a wall or an arm is lifted by the game set.
 - `reference` and `front`: the picture and the four corners of the face in it, as for a built panel. Most references
   are drawn at an angle: the corners are the true corners of the flat face, not a rectangle round it, or the lettering
-  slopes on the sign in the game (some forty signs did, 2026-12-11). A face whose lines lean a degree or more is
-  refused when built; `"slant": true` is for a design that is itself diagonal (the Horizon pylon, the Penrose totem). A plinth's
+  slopes on the sign in the game (some forty signs did, 2026-12-11). A face whose lines lean a degree or more on the sign,
+  across its middle or across either half, is refused when built; `"slant": true` is for a design that is itself
+  diagonal (the Horizon pylon, the Penrose totem, the T-Bird pylon's rising wordmark). The corners are read off the
+  picture by hand and moved until the build passes and the lettering reads level in `envkit view`; the scratch solver
+  that settled the first sixty-two (`square/solve.py`, `solve2.py`) is in the archive
+  `envkit-signs-worktree-ignored-2026-12-11-v1`, not in the repository. A plinth's
   `foot` is the corners of its front, where the picture's stripes or stone are to show on it.
 - `double`: false for one face on a mount that otherwise shows the picture on both (every mount but `wall`). A sign
   with an arrow has one face: each face reads the right way round, so the arrow on the back would point the other way.

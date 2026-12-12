@@ -268,7 +268,7 @@
   "tbird-hangar-pylon-sign": {
    "shape": "sign", "of": "tbird-hangar/pylon-sign", "mount": "ground", "size": [1.0, 0.4, 2.6], "base": [1.2, 0.6, 0.1],
    "reference": "tbird-hangar--pylon-sign-s101-b0.png",
-   "front": [[0.084, 0.112], [0.798, 0.055], [0.79, 0.94], [0.084, 0.95]]
+   "front": [[0.084, 0.112], [0.798, 0.055], [0.79, 0.94], [0.084, 0.95]], "slant": true
   },
   "tbird-hangar-wall-sign": {
    "shape": "sign", "of": "tbird-hangar/wall-sign", "mount": "wall", "size": [3.0, 0.2, 1.8], "lamp": true,

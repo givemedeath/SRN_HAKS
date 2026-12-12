@@ -152,6 +152,17 @@ class SignsTest(unittest.TestCase):
         self.assertEqual(signs.lean(signs.maps(WALL, picture())['base_color'][top:bottom]), (0.0, 1.0))  # a plain board leans nothing
         with self.assertRaisesRegex(ValueError, 'slant are true or false'):
             signs.check('sign', {**WALL, 'slant': 'yes'})
+        # The lean is that on the sign, not in the band the maps hold every face in: the same picture is a wide sign's
+        # face, where its lines lean a third as far, and a tall sign's, where they lean three times as far.
+        square = np.asarray(lined(3).crop((40, 50, 360, 150)).resize((300, 300)), float) / 255
+        self.assertLess(abs(signs.lean(square, 3.0)[0]), abs(signs.lean(square, 1 / 3)[0]))
+        self.assertLess(abs(signs.lean(square, 3.0)[0]), signs.LEAN); self.assertGreaterEqual(abs(signs.lean(square, 1 / 3)[0]), signs.LEAN)
+        # A picture drawn at an angle and cut as a rectangle rises at its top and falls at its foot: the halves are read too.
+        keystone = Image.new('RGB', (400, 400), (30, 34, 48)); draw = ImageDraw.Draw(keystone)
+        for row, rise in ((80, 14), (130, 14), (270, -14), (320, -14)):
+            draw.line([(20, row + rise / 2), (380, row - rise / 2)], fill=(235, 235, 240), width=6)
+        self.assertGreaterEqual(abs(signs.lean(np.asarray(keystone, float) / 255)[0]), signs.LEAN)
+        self.assertEqual(signs.lean(np.ones((4, 400, 3)), 100.0), (0.0, 1.0))  # too thin to read
 
     def test_a_neon_sign_with_no_bright_tubes_is_refused(self):
         """A sign lit as neon glows only where its face is bright and coloured. One with pale lettering alone stood
