@@ -399,6 +399,29 @@ night (its painted lamps do not light), the door's transition, the Toolset. What
 stands off a wall: the roof vents, the lamps, the door frames and the roof's overhang are paint. The building's
 views in `centennial-airport-buildings` stay as they are.
 
+A ridge level with the eave is a flat roof: the shed is a box of ten triangles, and its roof picture is the whole
+roof seen from above with the front at its foot. Three were made on 2026-12-12 (`envkit built --set
+<sheet>-shed.json`): the Centennial customs and cargo building (`CA_Customs`, `ek_ca_cust`, 29 by 14.5 m: drawn
+30 m wide, which is exactly three tiles and "leaves no ground around it"), a wing of Union Station (`US_Wing`,
+`ek_us_wing`) and the Olympic athlete village block as plain apartments (`OC_Apartments`, `ek_oc_apts`), each also
+a placeable (`…x`). What they taught:
+
+- **Every wall is painted from a flat elevation, the long ones too.** The first builds pulled the fronts and rears
+  out of the three-quarter references, as the hangar's were. A hangar's wall is flat and survives that; a wall
+  with depth does not: balcony recesses, window reveals and canopies keep the sides the angled view showed, and
+  the storeys drift (user, 2026-12-12: "there is a ton of skewing due to the angles of the reference images").
+  Draw the front and the rear square on with the Codex CLI from the two references, as the end wall is drawn, and
+  state the corners of the drawn rectangle (`"front": {"reference": "<name>-wallfront.png", "corners": ...}`).
+  Count the doors and windows of the drawing against the reference.
+- **Branding that ties a building to one place comes off the wall and becomes a prop**, so that the building
+  serves elsewhere: the athlete village lost its snowflake (now the wall plaque `ek_oc_snow`, a `panel` of
+  `olympics-complex-built.json`, hung 2.6 m up by its game set's `lift`) and the wing its CAS plaque (user,
+  2026-12-12). Ask the image tool for the same drawing with the one thing removed.
+- A wall that reaches its face's ends keeps them: the sideways fill once drew every row in a hundredth from both
+  ends, which smeared the ends of the wing's walls.
+- `check props` takes one building at a time ("do not fit one row"), and `check group` asks for the group to be
+  installed first.
+
 ## 3. The game set
 
 ```

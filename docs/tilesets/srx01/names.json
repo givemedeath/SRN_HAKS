@@ -2166,6 +2166,54 @@
    "category": "Unsorted",
    "display": "Unsorted: ZDF Command Post 3x3 (suburb)",
    "envkit": true
+  },
+  {
+   "set": "dgt04",
+   "name": "CA_Customs",
+   "was": "Centennial Airport Customs and Cargo 3x2",
+   "category": "Industrial",
+   "display": "Industrial: Centennial Airport Customs and Cargo 3x2",
+   "envkit": true
+  },
+  {
+   "set": "udp1",
+   "name": "CA_Customs",
+   "was": "Centennial Airport Customs and Cargo 3x2",
+   "category": "Industrial",
+   "display": "Industrial: Centennial Airport Customs and Cargo 3x2 (suburb)",
+   "envkit": true
+  },
+  {
+   "set": "dgt04",
+   "name": "US_Wing",
+   "was": "Union Station Wing 3x2",
+   "category": "Civic",
+   "display": "Civic: Union Station Wing 3x2",
+   "envkit": true
+  },
+  {
+   "set": "udp1",
+   "name": "US_Wing",
+   "was": "Union Station Wing 3x2",
+   "category": "Civic",
+   "display": "Civic: Union Station Wing 3x2 (suburb)",
+   "envkit": true
+  },
+  {
+   "set": "dgt04",
+   "name": "OC_Apartments",
+   "was": "Apartment Block 3x2",
+   "category": "Residential",
+   "display": "Residential: Apartment Block 3x2",
+   "envkit": true
+  },
+  {
+   "set": "udp1",
+   "name": "OC_Apartments",
+   "was": "Apartment Block 3x2",
+   "category": "Residential",
+   "display": "Residential: Apartment Block 3x2 (suburb)",
+   "envkit": true
   }
  ],
  "placeables": {
