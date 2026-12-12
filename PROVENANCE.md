@@ -606,8 +606,8 @@ Ares Depot's mesh and maps (the Ares Depot tile group above, Meshy from the proj
 colour, glow and relief picture each. `ek_es_post` is Eagle Security (group `Eagle_Security`, `Eagle Security
 Precinct 3x3`), `ek_ke_post` Knight Errant (`Knight_Errant`, `Knight Errant Post 3x3`) and `ek_zd_post` the Zone
 Defense Force (`ZDF_Command`, `ZDF Command Post 3x3`); each is a 3 by 3 group with the depot's footprint, walkmesh
-and door hook (type 58), offered in D20 Modern Exterior (`dgt04` tiles 575-601, groups 69-71), D20 Suburbs (`udp1`
-tiles 798-824, groups 117-119) and the merged `srx01` (under Corporate). No existing tile or group number changes.
+and door hook (type 58), offered in D20 Modern Exterior (`dgt04` tiles 579-605, groups 70-72), D20 Suburbs (`udp1`
+tiles 802-828, groups 118-120) and the merged `srx01` (under Corporate). No existing tile or group number changes.
 Each model's nine compiled tiles, walkmeshes, area-map pictures, material, maps (colour and relief at 4096, shine,
 roughness, glow, halo, fence wire) and lights-out material live in `srn_t_common` (39 files each).
 
@@ -1841,6 +1841,48 @@ booth, whose waveform and strips are pink, the same shader moving all of its lig
 and the wall television `udp2_p_tv`, drawn switched off until now, shows the `skyline-a` broadcast of
 `docs/placeables/screen-pictures.json` (drawn by the local Qwen model on 2026-11-25) and left `srn_plc_pbr`, whose
 material would have stood before the moving one.
+
+## Centennial Airport hangar, built in code (`srn_t_common`, `srn_t_dgt04`, `srn_t_udp1`, `srn_envprop`, `srn_2da`; 2026-12-11)
+
+One hangar from the Centennial Airport concept sheet (49) joins the packs twice (user, 2026-12-11: "build the tile
+group and add the placeable at 2048"): as the tile group `CA_Hangar` ("Centennial Airport Hangar 2x2", model
+`ek_ca_hang`, four tiles in `srn_t_common`, listed in the city and suburb tilesets and the unified set, door type 58
+at its front man door) and as the placeable `ek_ca_hangx` in `srn_envprop`, with one row appended to
+`srn_2da/placeables.2da` (23122, after the signs' 23059 to 23121; `[envkit]Centennial Airport, Hangar`) and a blueprint offered through
+`srn_placeable`'s `placeablepalstd.itp`. No existing row or tile changes. In the unified set the group is number 69,
+so each later group there moves up one: the seven ramp groups are 214 to 220, not 213 to 219, and
+`docs/tilesets/srx01/ramp-catalog.json` is written again with them. Tile numbers stay: the hangar's eight tiles
+follow the ramps'.
+
+Origin: the shape is original work, built in code by `tools/envkit/shed.py` from four measures (17 by 18 m, eave
+5.7 m, ridge 8.1 m; 14 triangles): no generated model goes into it. Its paint is pulled out of four pictures drawn
+with OpenAI's image model through the Codex CLI from the operator's concept sheet `49_centennial_airport.png`: the
+hangar's front and rear references of `centennial-airport-buildings` (`docs/envkit/reviews/2026-12-11-wide-scene-redraws.txt`
+records their hashes) and two flat elevations drawn from those for the purpose, one side wall and one roof slope,
+each used on both sides. Roughness is one value and the relief map is worked out from the colour. Nothing was sent
+to Meshy. Both carry maps of 2048 pixels (66 a metre; user, 2026-12-11, of a 4096 group whose relief
+map would have needed a size exception: "Drop").
+
+The four pictures, by sha256: front `d2492cd0d951bb9064cdcf0bac47ef3ed012b97a00dbce1e4c67fa8099455bec` and rear
+`b889643bb4cc757aa5c4d15d8184d716b454c39c75211d49cee2952e3db5bbd8` (the review file's), side `hangar-side.png`
+(2172 x 724) `e2597ebe4a8ce4d776ff3feaa99200faf9ad34ca1a26844c5654b7045ff3908b` and roof `hangar-roof.png`
+(1821 x 864) `7544bb7f600ebb410fc9179bb9299cbee4fb26e73238c1651db2843c74513bd7`. The model folder built from them
+(4096 pixels, 131.2 a metre, before the game step halves its maps): `model.glb`
+`2d6ab1ede438a51394a87b9ece71132ff2e4ce5f50c51d76315990a9f1c75002`, colour
+`61875856497b26b96053dbf4b7ddcae7b5779bd038a609658d811b3f9395b55e`, relief
+`1a71acaf43cb1fe2754d874df51ad7ffe75cdb3fb85d586450bd382f97907de6`; the builder gives the same again from the same
+pictures (checked 2026-12-11).
+
+The maps were made again the same day after a review: the first build left a white line of the rear picture's
+background, about 4 cm wide, along the rear gable's rakes, and the builder now fills over background left under a
+roof line. A third build followed for the same reason: a white band along the front wall's foot and a white fleck at
+the rear peak, filled over as well. The hashes above are the third build's. Seen in the client with the third build's maps:
+the placeable by day from the front, the rear and the side, beside the DocWagon wall sign of row 23059 (two
+distinct models from the one table), and the group in the city tileset with five walkers, none short.
+
+Checked in the client on 2026-12-11: the placeable by day from the front, the rear and the side, and the group in
+the city tileset with walkers sent to its door and round it. Not checked: the suburb tileset, the night, the door's
+transition and painting in the Toolset.
 
 ## Envkit signs built in code (`srn_envprop`, `srn_2da`; 2026-12-11)
 

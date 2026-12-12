@@ -5254,6 +5254,18 @@
    "added": "2026-12-11",
    "blueprint": "ek_sg_wux_wal",
    "category": 208
+  },
+  {
+   "row": 23122,
+   "model": "ek_ca_hangx",
+   "label": "[envkit]Centennial Airport, Hangar",
+   "pack": "srn_envprop",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/centennial-airport-game.json",
+   "provenance": "Centennial Airport hangar, built in code (`srn_t_common`, `srn_t_dgt04`, `srn_t_udp1`, `srn_envprop`, `srn_2da`; 2026-12-11)",
+   "added": "2026-12-11",
+   "blueprint": "ek_ca_hangx",
+   "category": 217
   }
  ],
  "tileGroups": [
@@ -5899,20 +5911,45 @@
   {
    "tileset": "dgt04",
    "group": 69,
+   "name": "CA_Hangar",
+   "label": "Centennial Airport Hangar 2x2",
+   "rows": 2,
+   "columns": 2,
+   "tiles": [
+    575,
+    576,
+    577,
+    578
+   ],
+   "models": [
+    "ek_ca_hang_t00",
+    "ek_ca_hang_t01",
+    "ek_ca_hang_t10",
+    "ek_ca_hang_t11"
+   ],
+   "pack": "srn_t_common",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/centennial-airport-game.json",
+   "provenance": "Centennial Airport hangar, built in code (`srn_t_common`, `srn_t_dgt04`, `srn_t_udp1`, `srn_envprop`, `srn_2da`; 2026-12-11)",
+   "added": "2026-12-11"
+  },
+  {
+   "tileset": "dgt04",
+   "group": 70,
    "name": "Eagle_Security",
    "label": "Eagle Security Precinct 3x3",
    "rows": 3,
    "columns": 3,
    "tiles": [
-    575,
-    576,
-    577,
-    578,
     579,
     580,
     581,
     582,
-    583
+    583,
+    584,
+    585,
+    586,
+    587
    ],
    "models": [
     "ek_es_post_t00",
@@ -5940,21 +5977,21 @@
   },
   {
    "tileset": "dgt04",
-   "group": 70,
+   "group": 71,
    "name": "Knight_Errant",
    "label": "Knight Errant Post 3x3",
    "rows": 3,
    "columns": 3,
    "tiles": [
-    584,
-    585,
-    586,
-    587,
     588,
     589,
     590,
     591,
-    592
+    592,
+    593,
+    594,
+    595,
+    596
    ],
    "models": [
     "ek_ke_post_t00",
@@ -5982,21 +6019,21 @@
   },
   {
    "tileset": "dgt04",
-   "group": 71,
+   "group": 72,
    "name": "ZDF_Command",
    "label": "ZDF Command Post 3x3",
    "rows": 3,
    "columns": 3,
    "tiles": [
-    593,
-    594,
-    595,
-    596,
     597,
     598,
     599,
     600,
-    601
+    601,
+    602,
+    603,
+    604,
+    605
    ],
    "models": [
     "ek_zd_post_t00",
@@ -6556,20 +6593,45 @@
   {
    "tileset": "udp1",
    "group": 117,
+   "name": "CA_Hangar",
+   "label": "Centennial Airport Hangar 2x2",
+   "rows": 2,
+   "columns": 2,
+   "tiles": [
+    798,
+    799,
+    800,
+    801
+   ],
+   "models": [
+    "ek_ca_hang_t00",
+    "ek_ca_hang_t01",
+    "ek_ca_hang_t10",
+    "ek_ca_hang_t11"
+   ],
+   "pack": "srn_t_common",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/centennial-airport-game.json",
+   "provenance": "Centennial Airport hangar, built in code (`srn_t_common`, `srn_t_dgt04`, `srn_t_udp1`, `srn_envprop`, `srn_2da`; 2026-12-11)",
+   "added": "2026-12-11"
+  },
+  {
+   "tileset": "udp1",
+   "group": 118,
    "name": "Eagle_Security",
    "label": "Eagle Security Precinct 3x3",
    "rows": 3,
    "columns": 3,
    "tiles": [
-    798,
-    799,
-    800,
-    801,
     802,
     803,
     804,
     805,
-    806
+    806,
+    807,
+    808,
+    809,
+    810
    ],
    "models": [
     "ek_es_post_t00",
@@ -6597,21 +6659,21 @@
   },
   {
    "tileset": "udp1",
-   "group": 118,
+   "group": 119,
    "name": "Knight_Errant",
    "label": "Knight Errant Post 3x3",
    "rows": 3,
    "columns": 3,
    "tiles": [
-    807,
-    808,
-    809,
-    810,
     811,
     812,
     813,
     814,
-    815
+    815,
+    816,
+    817,
+    818,
+    819
    ],
    "models": [
     "ek_ke_post_t00",
@@ -6639,21 +6701,21 @@
   },
   {
    "tileset": "udp1",
-   "group": 119,
+   "group": 120,
    "name": "ZDF_Command",
    "label": "ZDF Command Post 3x3",
    "rows": 3,
    "columns": 3,
    "tiles": [
-    816,
-    817,
-    818,
-    819,
     820,
     821,
     822,
     823,
-    824
+    824,
+    825,
+    826,
+    827,
+    828
    ],
    "models": [
     "ek_zd_post_t00",

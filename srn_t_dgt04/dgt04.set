@@ -179,7 +179,7 @@ ChangedHeight=0
 Count=0
 
 [TILES]
-Count=602
+Count=606
 
 [TILE0]
 Model=dgt04_c01_01
@@ -17227,6 +17227,133 @@ Orientation=0
 ImageMap2D=midg04_e12_09
 
 [TILE575]
+Model=ek_ca_hang_t00
+WalkMesh=msb01
+TopLeft=Concrete
+TopLeftHeight=0
+TopRight=Concrete
+TopRightHeight=0
+BottomLeft=Concrete
+BottomLeftHeight=0
+BottomRight=Concrete
+BottomRightHeight=0
+Top=
+Right=
+Bottom=
+Left=
+MainLight1=1
+MainLight2=1
+SourceLight1=0
+SourceLight2=0
+AnimLoop1=0
+AnimLoop2=0
+AnimLoop3=0
+Doors=0
+Sounds=0
+PathNode=X
+Orientation=90
+VisibilityNode=X
+VisibilityOrientation=90
+ImageMap2D=ek_ca_hang_m00
+
+[TILE576]
+Model=ek_ca_hang_t01
+WalkMesh=msb01
+TopLeft=Concrete
+TopLeftHeight=0
+TopRight=Concrete
+TopRightHeight=0
+BottomLeft=Concrete
+BottomLeftHeight=0
+BottomRight=Concrete
+BottomRightHeight=0
+Top=
+Right=
+Bottom=
+Left=
+MainLight1=1
+MainLight2=1
+SourceLight1=0
+SourceLight2=0
+AnimLoop1=0
+AnimLoop2=0
+AnimLoop3=0
+Doors=0
+Sounds=0
+PathNode=X
+Orientation=180
+VisibilityNode=X
+VisibilityOrientation=180
+ImageMap2D=ek_ca_hang_m01
+
+[TILE577]
+Model=ek_ca_hang_t10
+WalkMesh=msb01
+TopLeft=Concrete
+TopLeftHeight=0
+TopRight=Concrete
+TopRightHeight=0
+BottomLeft=Concrete
+BottomLeftHeight=0
+BottomRight=Concrete
+BottomRightHeight=0
+Top=
+Right=
+Bottom=
+Left=
+MainLight1=1
+MainLight2=1
+SourceLight1=0
+SourceLight2=0
+AnimLoop1=0
+AnimLoop2=0
+AnimLoop3=0
+Doors=0
+Sounds=0
+PathNode=X
+Orientation=0
+VisibilityNode=X
+VisibilityOrientation=0
+ImageMap2D=ek_ca_hang_m10
+
+[TILE578]
+Model=ek_ca_hang_t11
+WalkMesh=msb01
+TopLeft=Concrete
+TopLeftHeight=0
+TopRight=Concrete
+TopRightHeight=0
+BottomLeft=Concrete
+BottomLeftHeight=0
+BottomRight=Concrete
+BottomRightHeight=0
+Top=
+Right=
+Bottom=
+Left=
+MainLight1=1
+MainLight2=1
+SourceLight1=0
+SourceLight2=0
+AnimLoop1=0
+AnimLoop2=0
+AnimLoop3=0
+Doors=1
+Sounds=0
+PathNode=H
+Orientation=180
+VisibilityNode=H
+VisibilityOrientation=180
+ImageMap2D=ek_ca_hang_m11
+
+[TILE578DOOR0]
+Type=58
+X=2.31
+Y=4.5
+Z=0.0
+Orientation=180.0
+
+[TILE579]
 Model=ek_es_post_t00
 WalkMesh=msb01
 TopLeft=Concrete
@@ -17256,7 +17383,7 @@ VisibilityNode=U
 VisibilityOrientation=180
 ImageMap2D=ek_es_post_m00
 
-[TILE576]
+[TILE580]
 Model=ek_es_post_t01
 WalkMesh=msb01
 TopLeft=Concrete
@@ -17286,7 +17413,7 @@ VisibilityNode=I
 VisibilityOrientation=90
 ImageMap2D=ek_es_post_m01
 
-[TILE577]
+[TILE581]
 Model=ek_es_post_t02
 WalkMesh=msb01
 TopLeft=Concrete
@@ -17316,7 +17443,7 @@ VisibilityNode=U
 VisibilityOrientation=0
 ImageMap2D=ek_es_post_m02
 
-[TILE578]
+[TILE582]
 Model=ek_es_post_t10
 WalkMesh=msb01
 TopLeft=Concrete
@@ -17346,7 +17473,7 @@ VisibilityNode=I
 VisibilityOrientation=0
 ImageMap2D=ek_es_post_m10
 
-[TILE579]
+[TILE583]
 Model=ek_es_post_t11
 WalkMesh=msb01
 TopLeft=Concrete
@@ -17376,7 +17503,7 @@ VisibilityNode=T
 VisibilityOrientation=0
 ImageMap2D=ek_es_post_m11
 
-[TILE580]
+[TILE584]
 Model=ek_es_post_t12
 WalkMesh=msb01
 TopLeft=Concrete
@@ -17406,7 +17533,7 @@ VisibilityNode=I
 VisibilityOrientation=180
 ImageMap2D=ek_es_post_m12
 
-[TILE581]
+[TILE585]
 Model=ek_es_post_t20
 WalkMesh=msb01
 TopLeft=Concrete
@@ -17436,7 +17563,7 @@ VisibilityNode=U
 VisibilityOrientation=90
 ImageMap2D=ek_es_post_m20
 
-[TILE582]
+[TILE586]
 Model=ek_es_post_t21
 WalkMesh=msb01
 TopLeft=Concrete
@@ -17466,7 +17593,7 @@ VisibilityNode=I
 VisibilityOrientation=270
 ImageMap2D=ek_es_post_m21
 
-[TILE583]
+[TILE587]
 Model=ek_es_post_t22
 WalkMesh=msb01
 TopLeft=Concrete
@@ -17496,14 +17623,14 @@ VisibilityNode=U
 VisibilityOrientation=0
 ImageMap2D=ek_es_post_m22
 
-[TILE583DOOR0]
+[TILE587DOOR0]
 Type=58
 X=-3.63
 Y=-0.99
 Z=0.32
 Orientation=180.0
 
-[TILE584]
+[TILE588]
 Model=ek_ke_post_t00
 WalkMesh=msb01
 TopLeft=Concrete
@@ -17533,7 +17660,7 @@ VisibilityNode=U
 VisibilityOrientation=180
 ImageMap2D=ek_ke_post_m00
 
-[TILE585]
+[TILE589]
 Model=ek_ke_post_t01
 WalkMesh=msb01
 TopLeft=Concrete
@@ -17563,7 +17690,7 @@ VisibilityNode=I
 VisibilityOrientation=90
 ImageMap2D=ek_ke_post_m01
 
-[TILE586]
+[TILE590]
 Model=ek_ke_post_t02
 WalkMesh=msb01
 TopLeft=Concrete
@@ -17593,7 +17720,7 @@ VisibilityNode=U
 VisibilityOrientation=0
 ImageMap2D=ek_ke_post_m02
 
-[TILE587]
+[TILE591]
 Model=ek_ke_post_t10
 WalkMesh=msb01
 TopLeft=Concrete
@@ -17623,7 +17750,7 @@ VisibilityNode=I
 VisibilityOrientation=0
 ImageMap2D=ek_ke_post_m10
 
-[TILE588]
+[TILE592]
 Model=ek_ke_post_t11
 WalkMesh=msb01
 TopLeft=Concrete
@@ -17653,7 +17780,7 @@ VisibilityNode=T
 VisibilityOrientation=0
 ImageMap2D=ek_ke_post_m11
 
-[TILE589]
+[TILE593]
 Model=ek_ke_post_t12
 WalkMesh=msb01
 TopLeft=Concrete
@@ -17683,7 +17810,7 @@ VisibilityNode=I
 VisibilityOrientation=180
 ImageMap2D=ek_ke_post_m12
 
-[TILE590]
+[TILE594]
 Model=ek_ke_post_t20
 WalkMesh=msb01
 TopLeft=Concrete
@@ -17713,7 +17840,7 @@ VisibilityNode=U
 VisibilityOrientation=90
 ImageMap2D=ek_ke_post_m20
 
-[TILE591]
+[TILE595]
 Model=ek_ke_post_t21
 WalkMesh=msb01
 TopLeft=Concrete
@@ -17743,7 +17870,7 @@ VisibilityNode=I
 VisibilityOrientation=270
 ImageMap2D=ek_ke_post_m21
 
-[TILE592]
+[TILE596]
 Model=ek_ke_post_t22
 WalkMesh=msb01
 TopLeft=Concrete
@@ -17773,14 +17900,14 @@ VisibilityNode=U
 VisibilityOrientation=0
 ImageMap2D=ek_ke_post_m22
 
-[TILE592DOOR0]
+[TILE596DOOR0]
 Type=58
 X=-3.63
 Y=-0.99
 Z=0.32
 Orientation=180.0
 
-[TILE593]
+[TILE597]
 Model=ek_zd_post_t00
 WalkMesh=msb01
 TopLeft=Concrete
@@ -17810,7 +17937,7 @@ VisibilityNode=U
 VisibilityOrientation=180
 ImageMap2D=ek_zd_post_m00
 
-[TILE594]
+[TILE598]
 Model=ek_zd_post_t01
 WalkMesh=msb01
 TopLeft=Concrete
@@ -17840,7 +17967,7 @@ VisibilityNode=I
 VisibilityOrientation=90
 ImageMap2D=ek_zd_post_m01
 
-[TILE595]
+[TILE599]
 Model=ek_zd_post_t02
 WalkMesh=msb01
 TopLeft=Concrete
@@ -17870,7 +17997,7 @@ VisibilityNode=U
 VisibilityOrientation=0
 ImageMap2D=ek_zd_post_m02
 
-[TILE596]
+[TILE600]
 Model=ek_zd_post_t10
 WalkMesh=msb01
 TopLeft=Concrete
@@ -17900,7 +18027,7 @@ VisibilityNode=I
 VisibilityOrientation=0
 ImageMap2D=ek_zd_post_m10
 
-[TILE597]
+[TILE601]
 Model=ek_zd_post_t11
 WalkMesh=msb01
 TopLeft=Concrete
@@ -17930,7 +18057,7 @@ VisibilityNode=T
 VisibilityOrientation=0
 ImageMap2D=ek_zd_post_m11
 
-[TILE598]
+[TILE602]
 Model=ek_zd_post_t12
 WalkMesh=msb01
 TopLeft=Concrete
@@ -17960,7 +18087,7 @@ VisibilityNode=I
 VisibilityOrientation=180
 ImageMap2D=ek_zd_post_m12
 
-[TILE599]
+[TILE603]
 Model=ek_zd_post_t20
 WalkMesh=msb01
 TopLeft=Concrete
@@ -17990,7 +18117,7 @@ VisibilityNode=U
 VisibilityOrientation=90
 ImageMap2D=ek_zd_post_m20
 
-[TILE600]
+[TILE604]
 Model=ek_zd_post_t21
 WalkMesh=msb01
 TopLeft=Concrete
@@ -18020,7 +18147,7 @@ VisibilityNode=I
 VisibilityOrientation=270
 ImageMap2D=ek_zd_post_m21
 
-[TILE601]
+[TILE605]
 Model=ek_zd_post_t22
 WalkMesh=msb01
 TopLeft=Concrete
@@ -18050,7 +18177,7 @@ VisibilityNode=U
 VisibilityOrientation=0
 ImageMap2D=ek_zd_post_m22
 
-[TILE601DOOR0]
+[TILE605DOOR0]
 Type=58
 X=-3.63
 Y=-0.99
@@ -18058,7 +18185,7 @@ Z=0.32
 Orientation=180.0
 
 [GROUPS]
-Count=72
+Count=73
 
 [GROUP0]
 Name=Stairway
@@ -18668,43 +18795,52 @@ Columns=1
 Tile0=561
 
 [GROUP69]
-Name=Eagle_Security
-Rows=3
-Columns=3
+Name=CA_Hangar
+Rows=2
+Columns=2
 Tile0=575
 Tile1=576
 Tile2=577
 Tile3=578
-Tile4=579
-Tile5=580
-Tile6=581
-Tile7=582
-Tile8=583
 
 [GROUP70]
+Name=Eagle_Security
+Rows=3
+Columns=3
+Tile0=579
+Tile1=580
+Tile2=581
+Tile3=582
+Tile4=583
+Tile5=584
+Tile6=585
+Tile7=586
+Tile8=587
+
+[GROUP71]
 Name=Knight_Errant
 Rows=3
 Columns=3
-Tile0=584
-Tile1=585
-Tile2=586
-Tile3=587
-Tile4=588
-Tile5=589
-Tile6=590
-Tile7=591
-Tile8=592
+Tile0=588
+Tile1=589
+Tile2=590
+Tile3=591
+Tile4=592
+Tile5=593
+Tile6=594
+Tile7=595
+Tile8=596
 
-[GROUP71]
+[GROUP72]
 Name=ZDF_Command
 Rows=3
 Columns=3
-Tile0=593
-Tile1=594
-Tile2=595
-Tile3=596
-Tile4=597
-Tile5=598
-Tile6=599
-Tile7=600
-Tile8=601
+Tile0=597
+Tile1=598
+Tile2=599
+Tile3=600
+Tile4=601
+Tile5=602
+Tile6=603
+Tile7=604
+Tile8=605
