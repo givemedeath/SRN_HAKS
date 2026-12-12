@@ -23,7 +23,9 @@ holds the panel (`mount`):
 
 A face lies within the sign in its picture: one that reaches the picture's background is refused, unless the set
 says `"backing": true` for panels that hang apart on one plate or for a panel with a shaped outline. There the
-background within the face is painted the set's `steel`, the plate they are on.
+background within the face is painted the set's `steel`, the plate they are on. The corners are those of the flat
+face as the picture draws it, at whatever angle: a face whose lines lean is refused (`lean`), unless the set says
+`"slant": true` for a design that is itself diagonal.
 
 Every mount but `wall` shows the picture on both faces unless the set says `"double": false`. Each face reads the
 right way round to whoever faces it, so an arrow on the back points the other way in the world than the one on the
@@ -43,7 +45,7 @@ SIZE = built.SIZE
 # left edge would otherwise take its right edge's colour.
 GUTTER = 8
 MOUNTS = ('wall', 'ground', 'posts', 'pole', 'feet', 'arm')
-LIT = ('face', 'neon')
+LIT = ('face', 'screen', 'neon')
 # The maps from the top: the face, the front of the plinth where the set states it (`foot`), the plain band (the
 # panel's edges and a single-faced sign's back), the steel of posts, arms and plinths, and the lamp's light. Shares of
 # the maps' rows.
@@ -61,7 +63,15 @@ NEON = {'saturation': 0.5, 'value': 0.5}  # what of a neon sign's face is light:
 # The least of a neon sign's face that is such tubes. The NeoNET pylon was stated neon for its pale emblem and white
 # lettering: 0.2% of its face was vivid, and it stood dark in the game by night (2026-12-11). Such a sign is lit as a face.
 NEON_LEAST = 0.02
+# A face is level where its corners are the true corners of the sign's flat face. Most references are drawn at an angle,
+# and corners stated as a rough rectangle left the lettering of some forty signs sloping in the game (user, 2026-12-11:
+# "as if the texture from the angled reference image was applied directly to a flat face"). A face whose lines lean
+# LEAN degrees or more, and read LEAN_GAIN times sharper once levelled, is refused; `slant` says the lean is the design's.
+LEAN, LEAN_GAIN = 1.0, 1.08
 FACE = {'gain': 0.4}  # a lit panel's whole face, dimmed: at full strength its picture washes out by night
+# A screen's whole face at full strength: a dark screen of small type (the Union Station departures board) lit as a
+# face was all but dark in the game by night (2026-12-11), and a device's screen glows (user, 2026-11-10).
+SCREEN = {}
 SKIN = 0.02  # how far a lit box stands out of the face it lights
 HAIR = 0.002  # how far it reaches into the sign behind that face
 EDGE = 0.0005  # how far it stops short of the face's foot and top, under a texel: what meets the face there (a plinth's top, a leg's cap, a lamp bar) lies on the bound itself
@@ -80,7 +90,7 @@ def check(name, spec):
     number = lambda value, low, high: type(value) in (int, float) and low <= value <= high
     require(isinstance(spec, dict) and spec.get('shape') == 'sign' and spec.get('mount') in MOUNTS, f'{name}: a sign states its mount, one of {MOUNTS}')
     mount = spec['mount']
-    known = {'shape', 'mount', 'size', 'reference', 'front', 'double', 'lit', 'lamp', 'steel', 'roughness', 'relief', 'of', 'backing',
+    known = {'shape', 'mount', 'size', 'reference', 'front', 'double', 'lit', 'lamp', 'steel', 'roughness', 'relief', 'of', 'backing', 'slant',
              *(('clear',) if mount in CLEAR else ()), *(('post',) if mount in CLEAR or mount == 'arm' else ()), *(('base', 'foot') if mount == 'ground' else ())}
     require(not set(spec) - known, f'{name}: unknown keys for a sign on {mount}: {sorted(set(spec) - known)}')
     size = spec.get('size')
@@ -91,7 +101,7 @@ def check(name, spec):
     require(corners(spec.get('front')), f'{name}: a sign states the four corners of its front, each [x, y] as fractions of the picture')
     require('foot' not in spec or corners(spec['foot']), f'{name}: foot is the four corners of the front of the plinth, each [x, y] as fractions of the picture')
     require('of' not in spec or isinstance(spec['of'], str) and len(spec['of'].split('/')) == 2 and all(spec['of'].split('/')), f'{name}: of is the <sheet>/<prop> the sign makes')
-    require(all(type(spec.get(key, False)) is bool for key in ('double', 'lamp', 'backing')), f'{name}: double, lamp and backing are true or false')
+    require(all(type(spec.get(key, False)) is bool for key in ('double', 'lamp', 'backing', 'slant')), f'{name}: double, lamp, backing and slant are true or false')
     require(mount != 'wall' or not spec.get('double', False), f'{name}: a sign on a wall has one face')
     require(mount != 'arm' or not spec.get('lamp', False), f'{name}: a sign on an arm has no lamp bar: its hangers rise where the bar would lie')
     require(spec.get('lit') in (None, *LIT), f'{name}: lit is one of {LIT}, or left out for a sign that is not lit')
@@ -236,7 +246,7 @@ def lit(spec):
     parts = layout(spec); found = []; shift = origin(spec)
     (x0, y0, z0), (x1, y1, z1) = parts['panel']
     if spec.get('lit'):
-        how = NEON if spec['lit'] == 'neon' else FACE
+        how = {'neon': NEON, 'screen': SCREEN}.get(spec['lit'], FACE)
         # Two faces show one picture, and a conversion gives each texel of it to one of them (`glow.position_map`): a box
         # on the other face held nothing and was refused. So one box takes in both, through the panel, and stops short
         # of its ends as of its foot and top: the plain edges between the faces lie on those bounds.
@@ -248,6 +258,27 @@ def lit(spec):
         low, high = parts['lamp']; edge = 2 * HAIR  # inside the bar's outline and in front of the face
         found.append({'part': 'lamp bar, the light under it', 'box': [[low[0] + edge, low[1] + edge, low[2] - SKIN], [high[0] - edge, high[1] - edge, low[2] + HAIR]]})
     return [{**part, 'box': [[round(float(value), 4) for value in np.asarray(corner, float) - shift] for corner in part['box']]} for part in found]
+
+
+def lean(face):
+    """(degrees, gain): how far the lines across a face pulled square (an (h, w, 3) array, 0-1) lean off level, and how
+    many times sharper its rows read once that lean is taken out. The middle of the face is read, where its lettering
+    is: a slanted letter shape does not lean a line of text, so italics read level. A face with no lines across its
+    middle (a plain board) leans nothing."""
+    from PIL import Image
+    grey = Image.fromarray((np.asarray(face, float).mean(axis=2).clip(0, 1) * 255).astype(np.uint8)); grey.thumbnail((320, 320)); width, height = grey.size
+
+    def sharp(angle):
+        slope = np.tan(np.radians(angle))
+        turned = grey.transform((width, height), Image.Transform.AFFINE, (1, 0, 0, slope, 1, -slope * width / 2), Image.Resampling.BILINEAR)
+        middle = np.asarray(turned, float)[int(height * 0.15):int(height * 0.85), int(width * 0.1):int(width * 0.9)]
+        rows = np.abs(np.diff(middle, axis=0)).sum(axis=1)
+        return float((rows ** 2).sum() * len(rows) / max(rows.sum() ** 2, 1e-9)), float(rows.sum() / middle.size)
+    level, lines = sharp(0.0)
+    if lines < 1.0:  # under one grey level a pixel: nothing runs across it
+        return 0.0, 1.0
+    angles = np.arange(-5, 5.01, 0.5); found = [sharp(angle)[0] for angle in angles]; best = int(np.argmax(found))
+    return (0.0, 1.0) if found[best] <= level else (float(angles[best]), found[best] / level)
 
 
 def maps(spec, image, name='sign'):
@@ -267,6 +298,10 @@ def maps(spec, image, name='sign'):
                 shown[beyond] = np.asarray(spec.get('steel', STEEL), float) / 255
             else:
                 require(past <= built.BACKGROUND, f"{name}: the {face} face reaches past the sign into the picture's background ({past:.1%} of it); move its corners in, or state backing")
+            if face == 'front' and not spec.get('slant', False):
+                degrees, gain = lean(shown)
+                require(abs(degrees) < LEAN or gain < LEAN_GAIN, f"{name}: the lines of its face lean {degrees:+.1f} degrees: its corners are not the corners of the sign's "
+                        'flat face in a picture drawn at an angle. State the true corners, or slant where the design itself is diagonal')
             colour[top:bottom] = np.pad(shown, ((GUTTER, GUTTER), (GUTTER, GUTTER), (0, 0)), mode='edge')
     top, bottom = rows['front']; front = colour[top + GUTTER:bottom - GUTTER].copy()
     if 'foot' not in spec:  # the band under the face is not shown: it repeats the face's last row

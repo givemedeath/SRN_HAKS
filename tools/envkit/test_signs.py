@@ -60,6 +60,7 @@ class SignsTest(unittest.TestCase):
 
     def test_lit_boxes_are_the_face_and_the_lamp(self):
         self.assertEqual(signs.lit(WALL), [])
+        self.assertNotIn('gain', signs.lit({**WALL, 'lit': 'screen'})[0])  # a screen glows at full strength; a lit panel is dimmed
         face = signs.lit({**WALL, 'lit': 'face'})
         self.assertEqual(len(face), 1); low, high = face[0]['box']
         self.assertAlmostEqual(low[1], 0.06 - signs.HAIR); self.assertGreater(high[1], 0.06)  # on the face alone: the plain edges and back are outside it
@@ -131,8 +132,26 @@ class SignsTest(unittest.TestCase):
         self.assertGreater(face[len(face) // 4, signs.SIZE // 2, 2], 0.7)  # and the boards are the picture's
         with self.assertRaisesRegex(ValueError, "mostly the picture's background"):
             signs.maps({**plated, 'front': [[0.0, 0.0], [1.0, 0.0], [1.0, 1.0], [0.0, 1.0]]}, picture())
-        with self.assertRaisesRegex(ValueError, 'backing are true or false'):
+        with self.assertRaisesRegex(ValueError, 'backing and slant are true or false'):
             signs.check('plated', {**WALL, 'backing': 'yes'})
+
+    def test_a_face_whose_lines_lean_is_refused(self):
+        """Most references are drawn at an angle. Corners that are not the true corners of the flat face leave its
+        lettering sloping on the sign in the game; such a face is refused, unless the set says the design slants."""
+        def lined(rise):  # a dark board with four pale lines across it, each rising `rise` pixels from left to right
+            image = Image.new('RGB', (400, 200), (255, 255, 255)); draw = ImageDraw.Draw(image); draw.rectangle([36, 46, 364, 154], fill=(30, 34, 48))
+            for row in (70, 90, 110, 130):
+                draw.line([(60, row + rise / 2), (340, row - rise / 2)], fill=(235, 235, 240), width=5)
+            return image
+        level = signs.maps(WALL, lined(0))['base_color']; top, bottom = signs.bands()['front']
+        degrees, gain = signs.lean(level[top:bottom]); self.assertEqual(degrees, 0.0)
+        with self.assertRaisesRegex(ValueError, 'the lines of its face lean'):
+            signs.maps(WALL, lined(10))  # the same corners on a picture whose lines rise two degrees
+        signs.maps({**WALL, 'slant': True}, lined(10))
+        signs.maps({**WALL, 'front': [[0.1, 0.3086], [0.9, 0.2514], [0.9, 0.6914], [0.1, 0.7486]]}, lined(10))  # corners that follow the lines
+        self.assertEqual(signs.lean(signs.maps(WALL, picture())['base_color'][top:bottom]), (0.0, 1.0))  # a plain board leans nothing
+        with self.assertRaisesRegex(ValueError, 'slant are true or false'):
+            signs.check('sign', {**WALL, 'slant': 'yes'})
 
     def test_a_neon_sign_with_no_bright_tubes_is_refused(self):
         """A sign lit as neon glows only where its face is bright and coloured. One with pale lettering alone stood

@@ -229,11 +229,14 @@ A word the sheet draws differently needs the note to say it replaces the source'
   `feet` (two legs, each on a foot across it) or `arm` (hung under an arm from a wall plate at -x).
 - `size`: the panel's `[width, depth, height]` in metres. `clear` is the height of its foot above the ground on
   posts, a pole or feet, and `post` how thick they, or an arm, are. A sign on a wall or an arm is lifted by the game set.
-- `reference` and `front`: the picture and the four corners of the face in it, as for a built panel. A plinth's
+- `reference` and `front`: the picture and the four corners of the face in it, as for a built panel. Most references
+  are drawn at an angle: the corners are the true corners of the flat face, not a rectangle round it, or the lettering
+  slopes on the sign in the game (some forty signs did, 2026-12-11). A face whose lines lean a degree or more is
+  refused when built; `"slant": true` is for a design that is itself diagonal (the Horizon pylon, the Penrose totem). A plinth's
   `foot` is the corners of its front, where the picture's stripes or stone are to show on it.
 - `double`: false for one face on a mount that otherwise shows the picture on both (every mount but `wall`). A sign
   with an arrow has one face: each face reads the right way round, so the arrow on the back would point the other way.
-- `lit`: `face` for a panel lit from within, `neon` for bright tubes on a dark board (refused where under 2% of the face is bright and coloured: such a sign stands dark by night and is lit as a face); left out for a painted sign.
+- `lit`: `face` for a panel lit from within (dimmed, so its picture does not wash out), `screen` for a dark display at full strength (the departures board was all but dark by night as a face), `neon` for bright tubes on a dark board (refused where under 2% of the face is bright and coloured: such a sign stands dark by night and is lit as a face); left out for a painted sign.
   `lamp`: true for a lamp bar over the face, whose underside is light; not on an `arm`, whose hangers rise there.
 - `steel`: the colour of posts, arms and a plain plinth, read off the picture.
 

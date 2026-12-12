@@ -1840,6 +1840,15 @@ sign. The NeoNET pylon stood dark by night as a neon sign and was made a lit fac
 night that day, and both faces glow. The other fifty-eight signs were not seen in the client, nothing was checked from the pack's files, and the glows were
 not put out by script. The look in the game is not yet approved by the operator.
 
+Faces set level the same day (operator: "a lot of the sign textures look skewed as if the texture from the angled
+reference image was applied directly to a flat face"): most references are drawn at an angle, and some forty faces had
+been cut from a rough rectangle instead of the true corners of the flat face, which left their lettering sloping.
+The corners of sixty-two faces were settled until their lines run level, every sign was built and converted again,
+and its maps replaced in the pack; models, rows and blueprints are as they were. A face whose lines lean is now
+refused when built. The Union Station departures board, all but dark by night as a dimmed face, glows at full
+strength as a screen. All sixty-three were then seen in the client from the converted files by day, and the
+thirty-one lit ones by night; nothing was checked from the pack's files, and the look is the operator's to approve.
+
 Not made here: eight signs that are no box (the Aztechnology ruined slab, the Chavez casino sign and neon pylon, the
 Horizon billboard, the NABS site sign, the Sioux wall-sign slab, the Talismonger storefront sign and the Weekday
 Eclipse neon wall sign) are left to be generated.

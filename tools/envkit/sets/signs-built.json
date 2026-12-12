@@ -3,145 +3,145 @@
   "docwagon-wall-sign": {
    "shape": "sign", "of": "docwagon-station/wall-sign", "mount": "wall", "size": [3.0, 0.2, 1.05], "lit": "face",
    "reference": "docwagon-station--wall-sign-s101-b0.png",
-   "front": [[0.109, 0.094], [0.947, 0.341], [0.958, 0.865], [0.109, 0.846]]
+   "front": [[0.116, 0.094], [0.947, 0.342], [0.95, 0.879], [0.117, 0.84]]
   },
   "cas-checkpoint-sign": {
    "shape": "sign", "of": "cas-checkpoint/checkpoint-sign", "mount": "posts", "double": false, "size": [3.0, 0.05, 1.05], "clear": 0.6, "post": 0.1, "steel": [84, 82, 80],
    "reference": "cas-checkpoint--checkpoint-sign-s101-b0.png",
-   "front": [[0.105, 0.125], [0.932, 0.2], [0.932, 0.585], [0.105, 0.59]]
+   "front": [[0.121, 0.129], [0.952, 0.204], [0.948, 0.597], [0.121, 0.574]]
   },
   "lone-star-pylon-sign": {
    "shape": "sign", "of": "lone-star-precinct/pylon-sign", "mount": "ground", "size": [1.3, 0.45, 2.35], "base": [1.7, 0.75, 0.45], "steel": [96, 92, 86],
    "reference": "lone-star-precinct--pylon-sign-s101-b0.png",
-   "front": [[0.262, 0.058], [0.85, 0.095], [0.856, 0.832], [0.25, 0.836]],
+   "front": [[0.286, 0.076], [0.84, 0.104], [0.84, 0.816], [0.292, 0.826]],
    "foot": [[0.105, 0.847], [0.888, 0.847], [0.888, 0.914], [0.105, 0.918]]
   },
   "aztechnology-compound-pylon-sign": {
    "shape": "sign", "of": "aztechnology-compound/pylon-sign", "mount": "ground", "size": [1.4, 0.4, 2.4], "steel": [120, 112, 104],
    "reference": "aztechnology-compound--pylon-sign-s101-b0.png",
-   "front": [[0.245, 0.06], [0.775, 0.115], [0.775, 0.8], [0.245, 0.8]]
+   "front": [[0.239, 0.06], [0.775, 0.117], [0.775, 0.792], [0.233, 0.8]]
   },
   "casquilho-imports-storefront-sign": {
    "shape": "sign", "of": "casquilho-imports/storefront-sign", "mount": "arm", "size": [1.3, 0.08, 0.75], "backing": true, "steel": [48, 44, 40],
    "reference": "casquilho-imports--storefront-sign-s101-b0.png",
-   "front": [[0.17, 0.42], [0.94, 0.3], [0.95, 0.83], [0.18, 0.95]]
+   "front": [[0.21, 0.42], [0.94, 0.3], [0.95, 0.83], [0.164, 0.95]]
   },
   "centennial-airport-airport-sign": {
    "shape": "sign", "of": "centennial-airport/airport-sign", "mount": "wall", "size": [3.5, 0.06, 1.0],
    "reference": "centennial-airport--airport-sign-s101-b0.png",
-   "front": [[0.03, 0.06], [0.97, 0.06], [0.97, 0.9], [0.03, 0.9]]
+   "front": [[0.038, 0.06], [0.978, 0.062], [0.972, 0.908], [0.038, 0.89]]
   },
   "centennial-airport-restricted-sign": {
    "shape": "sign", "of": "centennial-airport/restricted-sign", "mount": "wall", "size": [2.4, 0.04, 0.6],
    "reference": "centennial-airport--restricted-sign-s101-b0.png",
-   "front": [[0.03, 0.09], [0.97, 0.09], [0.97, 0.89], [0.03, 0.89]]
+   "front": [[0.064, 0.094], [0.986, 0.094], [0.986, 0.88], [0.056, 0.888]]
   },
   "centennial-airport-wayfinding-panels": {
    "shape": "sign", "of": "centennial-airport/wayfinding-panels", "mount": "wall", "size": [2.2, 0.08, 2.0], "backing": true, "steel": [44, 48, 56],
    "reference": "centennial-airport--wayfinding-panels-s101-b0.png",
-   "front": [[0.085, 0.055], [0.915, 0.055], [0.915, 0.905], [0.085, 0.905]]
+   "front": [[0.103, 0.055], [0.915, 0.057], [0.917, 0.905], [0.085, 0.906]]
   },
   "coffin-hotel-neon-sign": {
    "shape": "sign", "of": "coffin-hotel/neon-sign", "mount": "wall", "size": [2.0, 0.15, 2.0], "lit": "neon",
    "reference": "coffin-hotel--neon-sign-s101-b0.png",
-   "front": [[0.08, 0.16], [0.895, 0.055], [0.895, 0.905], [0.08, 0.895]]
+   "front": [[0.08, 0.16], [0.89, 0.051], [0.895, 0.897], [0.072, 0.887]]
   },
   "docwagon-station-pylon-sign": {
    "shape": "sign", "of": "docwagon-station/pylon-sign", "mount": "ground", "size": [1.3, 0.4, 2.6], "double": false, "lit": "face", "backing": true, "steel": [50, 52, 56],
    "reference": "docwagon-station--pylon-sign-s101-b0.png",
-   "front": [[0.215, 0.09], [0.925, 0.13], [0.925, 0.945], [0.215, 0.97]]
+   "front": [[0.198, 0.104], [0.916, 0.13], [0.925, 0.953], [0.199, 0.968]]
   },
   "draco-foundation-wall-sign": {
    "shape": "sign", "of": "draco-foundation/wall-sign", "mount": "wall", "size": [2.6, 0.08, 0.9],
    "reference": "draco-foundation--wall-sign-s101-b0.png",
-   "front": [[0.035, 0.07], [0.97, 0.07], [0.97, 0.9], [0.035, 0.9]]
+   "front": [[0.033, 0.092], [0.978, 0.078], [0.978, 0.916], [0.035, 0.892]]
   },
   "eagle-security-wall-sign": {
    "shape": "sign", "of": "eagle-security/wall-sign", "mount": "wall", "size": [2.8, 0.25, 1.4], "lamp": true,
    "reference": "eagle-security--wall-sign-s101-b0.png",
-   "front": [[0.075, 0.205], [0.975, 0.245], [0.975, 0.835], [0.075, 0.855]]
+   "front": [[0.068, 0.19], [0.958, 0.277], [0.983, 0.835], [0.067, 0.863]]
   },
   "evo-clinic-pylon-sign": {
    "shape": "sign", "of": "evo-clinic/pylon-sign", "mount": "ground", "size": [1.2, 0.35, 2.5], "lit": "face", "base": [1.4, 0.55, 0.12],
    "reference": "evo-clinic--pylon-sign-s101-b0.png",
-   "front": [[0.16, 0.115], [0.81, 0.065], [0.81, 0.905], [0.16, 0.905]]
+   "front": [[0.16, 0.107], [0.81, 0.105], [0.81, 0.873], [0.16, 0.897]]
   },
   "evo-clinic-wall-sign": {
    "shape": "sign", "of": "evo-clinic/wall-sign", "mount": "wall", "size": [3.0, 0.25, 1.3], "lit": "face",
    "reference": "evo-clinic--wall-sign-s101-b0.png",
-   "front": [[0.1, 0.14], [0.93, 0.1], [0.93, 0.76], [0.1, 0.82]]
+   "front": [[0.1, 0.1655], [0.93, 0.0655], [0.93, 0.736], [0.1, 0.832]]
   },
   "focused-consulting-monument-sign": {
    "shape": "sign", "of": "focused-consulting/monument-sign", "mount": "ground", "size": [2.8, 0.35, 1.3], "base": [3.1, 0.8, 0.45],
    "reference": "focused-consulting--monument-sign-s101-b0.png",
-   "front": [[0.17, 0.135], [0.895, 0.23], [0.89, 0.635], [0.17, 0.615]],
+   "front": [[0.174, 0.119], [0.895, 0.246], [0.866, 0.635], [0.164, 0.615]],
    "foot": [[0.16, 0.76], [0.92, 0.755], [0.92, 0.875], [0.16, 0.915]]
   },
   "gridguide-center-monument-sign": {
    "shape": "sign", "of": "gridguide-center/monument-sign", "mount": "ground", "size": [3.2, 0.35, 1.3], "lamp": true, "base": [3.4, 0.7, 0.75],
    "reference": "gridguide-center--monument-sign-s101-b0.png",
-   "front": [[0.1, 0.13], [0.92, 0.24], [0.925, 0.615], [0.1, 0.595]],
+   "front": [[0.1, 0.118], [0.928, 0.24], [0.892, 0.615], [0.1, 0.595]],
    "foot": [[0.09, 0.7], [0.84, 0.705], [0.85, 0.93], [0.08, 0.93]]
   },
   "hargreaves-clinic-pylon-sign": {
    "shape": "sign", "of": "hargreaves-clinic/pylon-sign", "mount": "ground", "size": [1.3, 0.35, 2.6], "double": false, "lit": "face", "backing": true, "steel": [70, 40, 52],
    "reference": "hargreaves-clinic--pylon-sign-s101-b0.png",
-   "front": [[0.165, 0.045], [0.795, 0.045], [0.795, 0.9], [0.165, 0.925]]
+   "front": [[0.165, 0.033], [0.795, 0.077], [0.795, 0.899], [0.165, 0.925]]
   },
   "hargreaves-clinic-wall-sign": {
    "shape": "sign", "of": "hargreaves-clinic/wall-sign", "mount": "wall", "size": [3.0, 0.2, 1.2], "lit": "face",
    "reference": "hargreaves-clinic--wall-sign-s101-b0.png",
-   "front": [[0.1, 0.075], [0.955, 0.115], [0.955, 0.88], [0.1, 0.9]]
+   "front": [[0.12, 0.091], [0.939, 0.123], [0.939, 0.88], [0.117, 0.9]]
   },
   "horizon-studio-pylon-sign": {
    "shape": "sign", "of": "horizon-studio/pylon-sign", "mount": "ground", "size": [1.3, 0.45, 2.6], "base": [1.5, 0.6, 0.15],
    "reference": "horizon-studio--pylon-sign-s101-b0.png",
-   "front": [[0.125, 0.2], [0.83, 0.08], [0.83, 0.9], [0.125, 0.9]]
+   "front": [[0.137, 0.224], [0.83, 0.072], [0.83, 0.896], [0.145, 0.892]], "slant": true
   },
   "horizon-studio-wall-sign": {
    "shape": "sign", "of": "horizon-studio/wall-sign", "mount": "wall", "size": [3.2, 0.25, 1.4], "lit": "face",
    "reference": "horizon-studio--wall-sign-s101-b0.png",
-   "front": [[0.09, 0.14], [0.965, 0.29], [0.965, 0.865], [0.09, 0.8]]
+   "front": [[0.106, 0.14], [0.963, 0.29], [0.917, 0.865], [0.098, 0.784]]
   },
   "hub-access-denver-sign": {
    "shape": "sign", "of": "hub-access/denver-sign", "mount": "wall", "size": [2.4, 0.08, 1.05],
    "reference": "hub-access--denver-sign-s101-b0.png",
-   "front": [[0.045, 0.07], [0.955, 0.07], [0.955, 0.9], [0.045, 0.9]]
+   "front": [[0.053, 0.065], [0.952, 0.067], [0.959, 0.899], [0.053, 0.9]]
   },
   "hub-access-direction-board": {
    "shape": "sign", "of": "hub-access/direction-board", "mount": "wall", "size": [3.0, 0.08, 1.7],
    "reference": "hub-access--direction-board-s101-b0.png",
-   "front": [[0.02, 0.03], [0.98, 0.03], [0.98, 0.96], [0.02, 0.96]]
+   "front": [[0.038, 0.03], [0.983, 0.03], [0.983, 0.96], [0.025, 0.96]]
   },
   "hub-access-hub-sign": {
    "shape": "sign", "of": "hub-access/hub-sign", "mount": "wall", "size": [3.0, 0.08, 0.95],
    "reference": "hub-access--hub-sign-s101-b0.png",
-   "front": [[0.02, 0.07], [0.98, 0.07], [0.98, 0.92], [0.02, 0.92]]
+   "front": [[0.025, 0.09], [0.98, 0.103], [0.98, 0.905], [0.024, 0.915]]
   },
   "knight-errant-post-pylon-sign": {
    "shape": "sign", "of": "knight-errant-post/pylon-sign", "mount": "ground", "size": [1.1, 0.5, 2.6], "base": [1.3, 0.7, 0.12],
    "reference": "knight-errant-post--pylon-sign-s101-b0.png",
-   "front": [[0.29, 0.105], [0.9, 0.105], [0.9, 0.925], [0.29, 0.925]]
+   "front": [[0.29, 0.089], [0.852, 0.105], [0.868, 0.925], [0.29, 0.925]]
   },
   "knight-errant-post-wall-sign": {
    "shape": "sign", "of": "knight-errant-post/wall-sign", "mount": "wall", "size": [3.0, 0.2, 1.3], "lit": "face",
    "reference": "knight-errant-post--wall-sign-s101-b0.png",
-   "front": [[0.06, 0.24], [0.975, 0.07], [0.975, 0.77], [0.06, 0.91]]
+   "front": [[0.057, 0.224], [0.955, 0.09], [0.963, 0.787], [0.057, 0.909]]
   },
   "lone-star-precinct-wall-sign": {
    "shape": "sign", "of": "lone-star-precinct/wall-sign", "mount": "wall", "size": [3.0, 0.25, 1.3], "lamp": true,
    "reference": "lone-star-precinct--wall-sign-s101-b0.png",
-   "front": [[0.1, 0.2], [0.96, 0.09], [0.96, 0.73], [0.1, 0.91]]
+   "front": [[0.1, 0.188], [0.96, 0.102], [0.96, 0.742], [0.1, 0.91]]
   },
   "mitsuhama-lab-pylon-sign": {
    "shape": "sign", "of": "mitsuhama-lab/pylon-sign", "mount": "ground", "size": [1.1, 0.45, 2.5], "lit": "face", "base": [1.3, 0.65, 0.12],
    "reference": "mitsuhama-lab--pylon-sign-s101-b0.png",
-   "front": [[0.225, 0.1], [0.83, 0.1], [0.83, 0.915], [0.225, 0.915]]
+   "front": [[0.225, 0.088], [0.83, 0.1], [0.83, 0.915], [0.225, 0.915]]
   },
   "mitsuhama-lab-wall-sign": {
    "shape": "sign", "of": "mitsuhama-lab/wall-sign", "mount": "wall", "size": [3.2, 0.2, 1.2], "lit": "face",
    "reference": "mitsuhama-lab--wall-sign-s101-b0.png",
-   "front": [[0.1, 0.15], [0.955, 0.215], [0.955, 0.815], [0.1, 0.835]]
+   "front": [[0.104, 0.15], [0.972, 0.223], [0.971, 0.815], [0.108, 0.819]]
   },
   "neonet-hub-pylon-sign": {
    "shape": "sign", "of": "neonet-hub/pylon-sign", "mount": "ground", "size": [1.4, 0.45, 2.4], "lit": "face", "base": [1.55, 0.6, 0.3],
@@ -152,174 +152,174 @@
   "neonet-hub-wall-sign": {
    "shape": "sign", "of": "neonet-hub/wall-sign", "mount": "wall", "size": [3.0, 0.25, 1.3], "lit": "neon",
    "reference": "neonet-hub--wall-sign-s101-b0.png",
-   "front": [[0.085, 0.15], [0.955, 0.15], [0.955, 0.79], [0.085, 0.92]]
+   "front": [[0.085, 0.156], [0.955, 0.18], [0.955, 0.814], [0.085, 0.896]]
   },
   "olympics-complex-event-display": {
    "shape": "sign", "of": "olympics-complex/event-display", "mount": "feet", "size": [5.0, 0.3, 2.0], "double": false, "lit": "face", "clear": 0.5, "post": 0.25,
    "reference": "olympics-complex--event-display-s102-b0.png",
-   "front": [[0.125, 0.1], [0.945, 0.2], [0.945, 0.715], [0.125, 0.705]]
+   "front": [[0.141, 0.088], [0.945, 0.2], [0.945, 0.702], [0.125, 0.693]]
   },
   "olympics-complex-wayfinding-sign": {
    "shape": "sign", "of": "olympics-complex/wayfinding-sign", "mount": "posts", "size": [2.4, 0.06, 1.8], "double": false, "clear": 0.7,
    "reference": "olympics-complex--wayfinding-sign-s101-b0.png",
-   "front": [[0.06, 0.06], [0.945, 0.06], [0.945, 0.915], [0.06, 0.915]]
+   "front": [[0.06, 0.06], [0.945, 0.06], [0.945, 0.911], [0.065, 0.915]]
   },
   "parking-garage-wall-sign": {
    "shape": "sign", "of": "parking-garage/wall-sign", "mount": "wall", "size": [2.6, 0.25, 1.2], "lamp": true, "lit": "neon",
    "reference": "parking-garage--wall-sign-s101-b0.png",
-   "front": [[0.09, 0.21], [0.95, 0.19], [0.95, 0.83], [0.09, 0.86]]
+   "front": [[0.09, 0.213], [0.95, 0.19], [0.95, 0.83], [0.09, 0.86]]
   },
   "parking-garage-wayfinding-sign": {
    "shape": "sign", "of": "parking-garage/wayfinding-sign", "mount": "ground", "size": [1.5, 0.5, 2.4], "double": false, "backing": true, "steel": [44, 44, 46],
    "reference": "parking-garage--wayfinding-sign-s101-b0.png",
-   "front": [[0.19, 0.075], [0.935, 0.095], [0.935, 0.965], [0.19, 0.985]]
+   "front": [[0.206, 0.067], [0.891, 0.092], [0.955, 0.965], [0.182, 0.985]]
   },
   "pcc-customs-pylon-sign": {
    "shape": "sign", "of": "pcc-customs/pylon-sign", "mount": "ground", "size": [1.4, 0.5, 2.2], "steel": [176, 150, 124],
    "reference": "pcc-customs--pylon-sign-s101-b0.png",
-   "front": [[0.29, 0.08], [0.82, 0.115], [0.88, 0.95], [0.25, 0.955]]
+   "front": [[0.29, 0.073], [0.812, 0.116], [0.88, 0.938], [0.241, 0.955]]
   },
   "pcc-customs-wall-sign": {
    "shape": "sign", "of": "pcc-customs/wall-sign", "mount": "wall", "size": [2.6, 0.2, 1.6], "lamp": true,
    "reference": "pcc-customs--wall-sign-s101-b0.png",
-   "front": [[0.1, 0.13], [0.95, 0.19], [0.95, 0.82], [0.1, 0.88]]
+   "front": [[0.1, 0.138], [0.928, 0.19], [0.934, 0.852], [0.1, 0.864]]
   },
   "penrose-library-directory-board": {
    "shape": "sign", "of": "penrose-library/directory-board", "mount": "wall", "size": [1.5, 0.06, 1.7],
    "reference": "penrose-library--directory-board-s101-b0.png",
-   "front": [[0.045, 0.035], [0.955, 0.035], [0.955, 0.96], [0.045, 0.96]]
+   "front": [[0.045, 0.035], [0.952, 0.035], [0.954, 0.959], [0.044, 0.959]]
   },
   "penrose-library-info-totem": {
    "shape": "sign", "of": "penrose-library/info-totem", "mount": "ground", "size": [0.8, 0.3, 2.2],
    "reference": "penrose-library--info-totem-s101-b0.png",
-   "front": [[0.215, 0.035], [0.9, 0.04], [0.915, 0.905], [0.215, 0.955]]
+   "front": [[0.231, 0.023], [0.852, 0.088], [0.899, 0.857], [0.231, 0.907]], "slant": true
   },
   "renraku-node-pylon-sign": {
    "shape": "sign", "of": "renraku-node/pylon-sign", "mount": "ground", "size": [1.0, 0.35, 2.5], "lit": "neon", "base": [1.15, 0.5, 0.1],
    "reference": "renraku-node--pylon-sign-s101-b0.png",
-   "front": [[0.09, 0.1], [0.83, 0.06], [0.83, 0.925], [0.09, 0.925]]
+   "front": [[0.138, 0.132], [0.838, 0.052], [0.846, 0.917], [0.138, 0.925]]
   },
   "renraku-node-wall-sign": {
    "shape": "sign", "of": "renraku-node/wall-sign", "mount": "wall", "size": [3.0, 0.25, 1.5], "lit": "neon",
    "reference": "renraku-node--wall-sign-s101-b0.png",
-   "front": [[0.05, 0.1], [0.955, 0.265], [0.955, 0.835], [0.05, 0.83]]
+   "front": [[0.044, 0.068], [0.943, 0.281], [0.939, 0.847], [0.042, 0.792]]
   },
   "rtg-station-pylon-sign": {
    "shape": "sign", "of": "rtg-station/pylon-sign", "mount": "ground", "size": [1.3, 0.5, 2.4], "double": false,
    "reference": "rtg-station--pylon-sign-s101-b0.png",
-   "front": [[0.25, 0.045], [0.95, 0.08], [0.95, 0.95], [0.25, 0.985]]
+   "front": [[0.282, 0.029], [0.95, 0.08], [0.95, 0.938], [0.282, 0.969]]
   },
   "rtg-station-route-map-sign": {
    "shape": "sign", "of": "rtg-station/route-map-sign", "mount": "feet", "size": [3.0, 0.2, 2.0], "double": false, "lit": "face", "clear": 0.45, "post": 0.15,
    "reference": "rtg-station--route-map-sign-s101-b0.png",
-   "front": [[0.05, 0.06], [0.95, 0.085], [0.95, 0.755], [0.05, 0.815]]
+   "front": [[0.05, 0.036], [0.95, 0.097], [0.95, 0.7565], [0.05, 0.827]]
   },
   "shiawase-substation-wall-signs": {
    "shape": "sign", "of": "shiawase-substation/wall-signs", "mount": "wall", "size": [1.4, 0.04, 1.3],
    "reference": "shiawase-substation--wall-signs-s101-b0.png",
-   "front": [[0.46, 0.05], [0.97, 0.05], [0.97, 0.94], [0.46, 0.94]]
+   "front": [[0.452, 0.05], [0.97, 0.05], [0.97, 0.94], [0.46, 0.94]]
   },
   "sioux-checkpoint-pylon-sign": {
    "shape": "sign", "of": "sioux-checkpoint/pylon-sign", "mount": "ground", "size": [1.0, 0.35, 2.5], "double": false, "base": [1.1, 0.5, 0.15], "steel": [150, 120, 96],
    "reference": "sioux-checkpoint--pylon-sign-s101-b0.png",
-   "front": [[0.12, 0.06], [0.93, 0.06], [0.93, 0.92], [0.12, 0.92]]
+   "front": [[0.104, 0.065], [0.93, 0.061], [0.931, 0.92], [0.12, 0.92]]
   },
   "smuggling-tunnel-direction-sign": {
    "shape": "sign", "of": "smuggling-tunnel/direction-sign", "mount": "wall", "size": [1.4, 0.04, 1.1],
    "reference": "smuggling-tunnel--direction-sign-s101-b0.png",
-   "front": [[0.065, 0.095], [0.935, 0.095], [0.935, 0.89], [0.065, 0.89]]
+   "front": [[0.065, 0.095], [0.935, 0.107], [0.935, 0.914], [0.065, 0.902]]
   },
   "spiritech-facility-pylon-sign": {
    "shape": "sign", "of": "spiritech-facility/pylon-sign", "mount": "ground", "size": [1.2, 0.35, 2.4], "double": false, "base": [1.4, 0.5, 0.15],
    "reference": "spiritech-facility--pylon-sign-s101-b0.png",
-   "front": [[0.09, 0.11], [0.83, 0.07], [0.83, 0.855], [0.09, 0.885]]
+   "front": [[0.114, 0.118], [0.83, 0.09], [0.83, 0.8775], [0.103, 0.871]]
   },
   "spiritech-facility-wall-sign": {
    "shape": "sign", "of": "spiritech-facility/wall-sign", "mount": "wall", "size": [3.0, 0.25, 1.4],
    "reference": "spiritech-facility--wall-sign-s101-b0.png",
-   "front": [[0.135, 0.075], [0.95, 0.19], [0.95, 0.87], [0.135, 0.8]]
+   "front": [[0.151, 0.043], [0.948, 0.207], [0.95, 0.87], [0.135, 0.8]]
   },
   "sports-medical-pylon-sign": {
    "shape": "sign", "of": "sports-medical/pylon-sign", "mount": "ground", "size": [1.4, 0.5, 2.2], "lit": "face", "base": [1.6, 0.7, 0.25], "steel": [170, 168, 166],
    "reference": "sports-medical--pylon-sign-s101-b0.png",
-   "front": [[0.25, 0.07], [0.87, 0.13], [0.875, 0.875], [0.25, 0.89]],
+   "front": [[0.234, 0.083], [0.854, 0.13], [0.859, 0.875], [0.233, 0.891]],
    "foot": [[0.24, 0.9], [0.95, 0.89], [0.95, 0.96], [0.24, 0.985]]
   },
   "sports-medical-wall-sign": {
    "shape": "sign", "of": "sports-medical/wall-sign", "mount": "wall", "size": [3.2, 0.25, 1.4], "lamp": true,
    "reference": "sports-medical--wall-sign-s101-b0.png",
-   "front": [[0.1, 0.16], [0.97, 0.17], [0.97, 0.89], [0.1, 0.93]]
+   "front": [[0.1, 0.134], [0.96, 0.172], [0.966, 0.89], [0.097, 0.929]]
   },
   "stuffer-shack-fascia-sign": {
    "shape": "sign", "of": "stuffer-shack/fascia-sign", "mount": "wall", "size": [4.0, 0.25, 1.1], "lit": "face",
    "reference": "stuffer-shack--fascia-sign-s101-b0.png",
-   "front": [[0.035, 0.3], [0.93, 0.075], [0.935, 0.68], [0.04, 0.92]]
+   "front": [[0.041, 0.277], [0.946, 0.074], [0.947, 0.694], [0.041, 0.904]]
   },
   "stuffer-shack-open-sign": {
    "shape": "sign", "of": "stuffer-shack/open-sign", "mount": "wall", "size": [1.1, 0.1, 0.75], "lit": "neon",
    "reference": "stuffer-shack--open-sign-s101-b0.png",
-   "front": [[0.105, 0.14], [0.945, 0.085], [0.945, 0.8], [0.105, 0.915]]
+   "front": [[0.106, 0.124], [0.937, 0.069], [0.949, 0.824], [0.105, 0.915]]
   },
   "stuffer-shack-pole-sign": {
    "shape": "sign", "of": "stuffer-shack/pole-sign", "mount": "pole", "size": [1.6, 0.3, 1.6], "lit": "face", "clear": 2.6, "post": 0.14,
    "reference": "stuffer-shack--pole-sign-s101-b0.png",
-   "front": [[0.22, 0.09], [0.9, 0.07], [0.91, 0.595], [0.22, 0.65]]
+   "front": [[0.221, 0.084], [0.89, 0.07], [0.894, 0.611], [0.22, 0.65]]
   },
   "tbird-hangar-pylon-sign": {
    "shape": "sign", "of": "tbird-hangar/pylon-sign", "mount": "ground", "size": [1.0, 0.4, 2.6], "base": [1.2, 0.6, 0.1],
    "reference": "tbird-hangar--pylon-sign-s101-b0.png",
-   "front": [[0.1, 0.11], [0.79, 0.055], [0.79, 0.94], [0.1, 0.95]]
+   "front": [[0.084, 0.112], [0.798, 0.055], [0.79, 0.94], [0.084, 0.95]]
   },
   "tbird-hangar-wall-sign": {
    "shape": "sign", "of": "tbird-hangar/wall-sign", "mount": "wall", "size": [3.0, 0.2, 1.8], "lamp": true,
    "reference": "tbird-hangar--wall-sign-s101-b0.png",
-   "front": [[0.1, 0.1], [0.955, 0.215], [0.955, 0.925], [0.1, 0.915]]
+   "front": [[0.084, 0.08], [0.962, 0.212], [0.963, 0.925], [0.084, 0.927]]
   },
   "ucas-checkpoint-pylon-sign": {
    "shape": "sign", "of": "ucas-checkpoint/pylon-sign", "mount": "ground", "size": [1.4, 0.45, 2.5], "double": false, "base": [1.6, 0.65, 0.25],
    "reference": "ucas-checkpoint--pylon-sign-s101-b0.png",
-   "front": [[0.2, 0.1], [0.895, 0.06], [0.895, 0.865], [0.2, 0.865]],
+   "front": [[0.218, 0.09], [0.883, 0.108], [0.879, 0.881], [0.216, 0.881]],
    "foot": [[0.2, 0.88], [0.92, 0.875], [0.92, 0.93], [0.2, 0.935]]
   },
   "ucas-checkpoint-wall-sign": {
    "shape": "sign", "of": "ucas-checkpoint/wall-sign", "mount": "wall", "size": [2.8, 0.15, 1.5],
    "reference": "ucas-checkpoint--wall-sign-s101-b0.png",
-   "front": [[0.05, 0.09], [0.955, 0.18], [0.955, 0.85], [0.05, 0.865]]
+   "front": [[0.05, 0.1], [0.955, 0.191], [0.949, 0.86], [0.05, 0.861]]
   },
   "union-station-transit-schedule": {
-   "shape": "sign", "of": "union-station/transit-schedule", "mount": "feet", "size": [2.4, 0.2, 2.0], "double": false, "lit": "face", "clear": 0.5, "post": 0.15,
+   "shape": "sign", "of": "union-station/transit-schedule", "mount": "feet", "size": [2.4, 0.2, 2.0], "double": false, "lit": "screen", "clear": 0.5, "post": 0.15,
    "reference": "union-station--transit-schedule-s101-b0.png",
-   "front": [[0.18, 0.06], [0.955, 0.15], [0.955, 0.71], [0.18, 0.765]]
+   "front": [[0.18, 0.054], [0.955, 0.171], [0.956, 0.695], [0.18, 0.749]]
   },
   "utility-hub-wall-sign": {
    "shape": "sign", "of": "utility-hub/wall-sign", "mount": "wall", "size": [2.6, 0.08, 1.4],
    "reference": "utility-hub--wall-sign-s101-b0.png",
-   "front": [[0.075, 0.085], [0.955, 0.18], [0.955, 0.86], [0.075, 0.94]]
+   "front": [[0.075, 0.073], [0.955, 0.192], [0.955, 0.876], [0.075, 0.924]]
   },
   "warpdrive-campus-wall-panel": {
    "shape": "sign", "of": "warpdrive-campus/wall-panel", "mount": "wall", "size": [3.0, 0.15, 2.6], "steel": [150, 150, 148],
    "reference": "warpdrive-campus--wall-panel-s101-b0.png",
-   "front": [[0.055, 0.06], [0.945, 0.1], [0.945, 0.84], [0.055, 0.92]]
+   "front": [[0.055, 0.06], [0.93, 0.104], [0.947, 0.84], [0.053, 0.92]]
   },
   "water-reclamation-hazard-sign": {
    "shape": "sign", "of": "water-reclamation/hazard-sign", "mount": "wall", "size": [1.4, 0.03, 1.0],
    "reference": "water-reclamation--hazard-sign-s101-b0.png",
-   "front": [[0.055, 0.075], [0.95, 0.075], [0.95, 0.92], [0.055, 0.92]]
+   "front": [[0.054, 0.075], [0.948, 0.071], [0.934, 0.92], [0.071, 0.92]]
   },
   "weekday-eclipse-branded-wall-sign": {
    "shape": "sign", "of": "weekday-eclipse/branded-wall-sign", "mount": "wall", "size": [2.6, 0.3, 1.7], "lamp": true,
    "reference": "weekday-eclipse--branded-wall-sign-s101-b0.png",
-   "front": [[0.09, 0.12], [0.97, 0.155], [0.97, 0.9], [0.09, 0.945]]
+   "front": [[0.07, 0.104], [0.966, 0.146], [0.953, 0.868], [0.074, 0.961]]
   },
   "wuxing-terminal-pylon-sign": {
    "shape": "sign", "of": "wuxing-terminal/pylon-sign", "mount": "ground", "size": [0.9, 0.3, 3.0], "double": false, "base": [1.1, 0.5, 0.1],
    "reference": "wuxing-terminal--pylon-sign-s101-b0.png",
-   "front": [[0.265, 0.05], [0.7, 0.05], [0.7, 0.895], [0.265, 0.88]]
+   "front": [[0.265, 0.074], [0.676, 0.05], [0.68, 0.901], [0.265, 0.875]]
   },
   "wuxing-terminal-wall-sign": {
    "shape": "sign", "of": "wuxing-terminal/wall-sign", "mount": "wall", "size": [3.2, 0.25, 1.1], "lit": "face",
    "reference": "wuxing-terminal--wall-sign-s101-b0.png",
-   "front": [[0.1, 0.06], [0.975, 0.25], [0.975, 0.855], [0.1, 0.81]]
+   "front": [[0.09, 0.044], [0.969, 0.248], [0.975, 0.855], [0.086, 0.802]]
   }
  }
 }
