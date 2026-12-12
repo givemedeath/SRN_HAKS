@@ -138,6 +138,10 @@ class ShedTests(unittest.TestCase):
             self.assertEqual(build.call_args.args, ('hut', spec(), folder, Path(folder) / 'out' / 'hut'))
             with self.assertRaisesRegex(ValueError, 'Not in the set'):
                 shed.main(given + ['--shed', 'barn'])
+            from tools.envkit import __main__ as command  # `envkit built` takes a set of sheds as it takes a set of props
+            with mock.patch.object(shed, 'build', return_value=record) as build, contextlib.redirect_stdout(io.StringIO()):
+                command.main(['built'] + given + ['--prop', 'hut'])
+            self.assertEqual(build.call_args.args, ('hut', spec(), folder, Path(folder) / 'out' / 'hut'))
             (Path(folder) / 'set.json').write_text(json.dumps({'models': {}}), encoding='utf-8')  # another kind of set file
             with self.assertRaisesRegex(ValueError, 'states its set and its sheds'):
                 shed.main(given)

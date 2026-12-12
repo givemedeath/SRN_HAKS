@@ -1,6 +1,6 @@
 """A gabled shed built here, not generated: a box under a pitched roof (a hangar, a warehouse), written as a model
-folder (model.glb and its four maps) that a game set reads as it reads a Meshy download. A trial (user, 2026-12-11:
-"try the hangar as a code-built trial").
+folder (model.glb and its four maps) that a game set reads as it reads a Meshy download. First a trial (user,
+2026-12-11: "try the hangar as a code-built trial"), accepted 2026-12-12 and run by `envkit built`.
 
 Such a building is four flat walls and two flat roof slopes, and all that tells it from another is its paint. So the
 shape is built exact from four measures and each face is pulled square out of a picture (`built.rectify`'s way): the
@@ -242,18 +242,24 @@ def build(name, spec, references, output):
     return record
 
 
+def run(path, references, output, wanted=()):
+    """Build the sheds of the set file `path` (those `wanted`, or all) into one fresh folder each under `output`, and
+    print a line for each: `envkit built --set <sheet>-shed.json`."""
+    data = json.loads(Path(path).read_text(encoding='utf-8'))
+    require(isinstance(data, dict) and set(data) == {'set', 'sheds'} and isinstance(data['sheds'], dict), 'A set of sheds states its set and its sheds: ' + str(path))
+    sheds = data['sheds']
+    unknown = sorted(set(wanted) - set(sheds))
+    require(not unknown, 'Not in the set: ' + ', '.join(unknown))
+    for name in dict.fromkeys(wanted) or sheds:  # one named twice is built once
+        record = build(name, sheds[name], references, Path(output) / name)
+        print(json.dumps({'shed': name, 'size': record['size'], 'pixelsPerMetre': record['pixelsPerMetre'], 'folder': str(Path(output) / name)}), flush=True)
+
+
 def main(arguments=None):
     parser = argparse.ArgumentParser(prog='python -m tools.envkit.shed', description='build the sheds of a set of sheds')
     parser.add_argument('--set', required=True, help='sets/<sheet>-shed.json'); parser.add_argument('--references', required=True, help='the folder holding their pictures')
     parser.add_argument('--output', required=True); parser.add_argument('--shed', action='append', default=[], help='only this one (repeatable)')
-    args = parser.parse_args(arguments); data = json.loads(Path(args.set).read_text(encoding='utf-8'))
-    require(isinstance(data, dict) and set(data) == {'set', 'sheds'} and isinstance(data['sheds'], dict), 'A set of sheds states its set and its sheds: ' + args.set)
-    sheds = data['sheds']
-    unknown = sorted(set(args.shed) - set(sheds))
-    require(not unknown, 'Not in the set: ' + ', '.join(unknown))
-    for name in dict.fromkeys(args.shed) or sheds:  # one named twice is built once
-        record = build(name, sheds[name], args.references, Path(args.output) / name)
-        print(json.dumps({'shed': name, 'size': record['size'], 'pixelsPerMetre': record['pixelsPerMetre'], 'folder': str(Path(args.output) / name)}), flush=True)
+    args = parser.parse_args(arguments); run(args.set, args.references, args.output, args.shed)
 
 
 if __name__ == '__main__':

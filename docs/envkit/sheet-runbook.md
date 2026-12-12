@@ -364,15 +364,15 @@ customers see it, and one that faces the other way the other end. A room of seve
 bars clear of the lines between its tiles (the nightclub's long bar is two for that) and out of a door's swing; the
 build refuses both.
 
-### A gabled shed, built (trial)
+### A gabled shed, built
 
 ```
-python -m tools.envkit.shed --set tools/envkit/sets/<sheet>-shed.json --references <pictures> --output <root>/built
+envkit built --set tools/envkit/sets/<sheet>-shed.json --references <pictures> --output <root>/built [--prop <name>]
 ```
 
 A plain gabled building (a hangar, a warehouse) is a box under two roof slopes, and only its paint tells it from
 another. `tools/envkit/shed.py` builds it exact instead of generating it (user, 2026-12-11: "try the hangar as a
-code-built trial"): four measures (`"size": [width, depth, eave, ridge]`, sized by its door) and a picture for each
+code-built trial"; accepted 2026-12-12 after the hangar, and run by `built` since): four measures (`"size": [width, depth, eave, ridge]`, sized by its door) and a picture for each
 of four faces. The front and the rear are pulled square out of the building's two references from the corners of
 each wall's rectangle, eave to foot, clockwise from the top left as fractions of the picture; the gable above is the
 same plane carried up, steadied by its `peak` where the four corners leave it off centre. Corners are never quite on
@@ -396,8 +396,8 @@ side elevation better. Seen in the client on 2026-12-11: the placeable by day fr
 the city tileset by `check group --mode walk` (five walkers, to the door and to each side, none short): whole,
 crisp, no seam at a corner or the ridge, the man doors the figure's height. Not seen: the suburb tileset, the
 night (its painted lamps do not light), the door's transition, the Toolset. What it leaves out is everything that
-stands off a wall: the roof vents, the lamps, the door frames and the roof's overhang are paint. The builder is not
-wired into `envkit built` or the plans, and the building's views in `centennial-airport-buildings` stay as they are.
+stands off a wall: the roof vents, the lamps, the door frames and the roof's overhang are paint. The building's
+views in `centennial-airport-buildings` stay as they are.
 
 ## 3. The game set
 
