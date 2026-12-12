@@ -157,7 +157,10 @@ def face_picture(name, spec, image):
         columns = np.arange(wide)[None, :].repeat(high, 0); wall = inside & ~ground; walled = wall.any(axis=1)
         first = np.where(walled, wall.argmax(axis=1), wide // 2); last = np.where(walled, wide - 1 - wall[:, ::-1].argmax(axis=1), wide // 2)
         step = max(INSET, wide // 100)  # in from the roof line, past a drawing's soft edge
-        columns = np.clip(columns, np.minimum(first + step, wide // 2)[:, None], np.maximum(last - step, wide // 2)[:, None]); colour = np.take_along_axis(colour, columns[..., None].repeat(3, 2), axis=1)
+        # A row whose wall reaches the face's edge has nothing to fill and keeps its own ends (the station wing's walls
+        # were smeared a hundredth in at both ends, 2026-12-12).
+        first = np.where(first > 0, first + step, 0); last = np.where(last < wide - 1, last - step, wide - 1)
+        columns = np.clip(columns, np.minimum(first, wide // 2)[:, None], np.maximum(last, wide // 2)[:, None]); colour = np.take_along_axis(colour, columns[..., None].repeat(3, 2), axis=1)
     return colour, past
 
 

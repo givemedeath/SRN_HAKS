@@ -13,8 +13,8 @@
   "customs-cargo": {
    "size": [30.0, 15.0, 6.4, 6.4],
    "faces": {
-    "front": {"reference": "customs-cargo-front.png", "corners": [[0.1125, 0.366], [0.967, 0.4], [0.967, 0.9], [0.1125, 0.915]]},
-    "rear": {"reference": "customs-cargo-rear.png", "corners": [[0.115, 0.375], [0.972, 0.405], [0.972, 0.905], [0.115, 0.915]]},
+    "front": {"reference": "customs-cargo-front.png", "corners": [[0.1125, 0.366], [0.965, 0.4], [0.965, 0.894], [0.1125, 0.908]]},
+    "rear": {"reference": "customs-cargo-rear.png", "corners": [[0.115, 0.375], [0.967, 0.405], [0.967, 0.898], [0.115, 0.908]]},
     "side": {"reference": "customs-cargo-side.png"},
     "roof": {"reference": "customs-cargo-roof.png"}
    }

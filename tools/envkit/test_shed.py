@@ -56,7 +56,14 @@ class ShedTests(unittest.TestCase):
             shed.check('box', peaked)
         with tempfile.TemporaryDirectory() as folder:
             pictures(folder); colour, past = shed.face_picture('front', flat, Image.open(Path(folder) / 'front.png'))
+            striped = Image.new('RGB', (400, 200), (255, 255, 255)); pixels = striped.load()
+            for across in range(40, 360):
+                for down in range(20, 180):
+                    pixels[across, down] = (200, 30, 30) if across < 42 or across >= 358 else (30, 30, 200)
+            striped.save(Path(folder) / 'front.png'); ends, _ = shed.face_picture('front', flat, Image.open(Path(folder) / 'front.png'))
         self.assertTrue((colour[..., 0] > 0.6).all())  # the wall's rectangle alone, no gable over it
+        middle = ends[ends.shape[0] // 2]  # a wall that reaches the face's ends keeps them: nothing is carried out over them
+        self.assertTrue(middle[2, 0] > 0.6 and middle[-3, 0] > 0.6 and middle[len(middle) // 2, 2] > 0.6)
 
     def test_the_faces_share_the_maps_at_one_scale_without_overlap(self):
         spots, scale = shed.layout(spec()); taken = np.zeros((shed.SIZE, shed.SIZE), int)

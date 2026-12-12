@@ -4,8 +4,8 @@
   "athlete-village": {
    "size": [27.0, 13.0, 16.4, 16.4],
    "faces": {
-    "front": {"reference": "athlete-village-front.png", "corners": [[0.222, 0.035], [0.931, 0.23], [0.931, 0.965], [0.224, 0.969]]},
-    "rear": {"reference": "athlete-village-rear.png", "corners": [[0.065, 0.235], [0.769, 0.03], [0.769, 0.975], [0.065, 0.96]]},
+    "front": {"reference": "athlete-village-front.png", "corners": [[0.222, 0.037], [0.927, 0.231], [0.927, 0.96], [0.224, 0.963]]},
+    "rear": {"reference": "athlete-village-rear.png", "corners": [[0.067, 0.236], [0.767, 0.032], [0.767, 0.97], [0.067, 0.956]]},
     "side": {"reference": "athlete-village-side.png"},
     "roof": {"reference": "athlete-village-roof.png"}
    }
