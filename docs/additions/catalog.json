@@ -5274,7 +5274,7 @@
    "pack": "srn_envprop",
    "madeBy": "envkit",
    "source": "tools/envkit/sets/centennial-airport-game.json",
-   "provenance": "Three flat-roofed buildings and a snowflake plaque, built in code (`srn_t_common`, `srn_t_dgt04`, `srn_t_udp1`, `srn_envprop`, `srn_2da`; 2026-12-12)",
+   "provenance": "Three flat-roofed buildings and a snowflake plaque, built in code (`srn_t_common`, `srn_t_dgt04`, `srn_t_udp1`, `srn_envprop`, `srn_2da`; 2026-12-11)",
    "added": "2026-12-11",
    "blueprint": "ek_ca_custx",
    "category": 217
@@ -5286,7 +5286,7 @@
    "pack": "srn_envprop",
    "madeBy": "envkit",
    "source": "tools/envkit/sets/union-station-game.json",
-   "provenance": "Three flat-roofed buildings and a snowflake plaque, built in code (`srn_t_common`, `srn_t_dgt04`, `srn_t_udp1`, `srn_envprop`, `srn_2da`; 2026-12-12)",
+   "provenance": "Three flat-roofed buildings and a snowflake plaque, built in code (`srn_t_common`, `srn_t_dgt04`, `srn_t_udp1`, `srn_envprop`, `srn_2da`; 2026-12-11)",
    "added": "2026-12-11",
    "blueprint": "ek_us_wingx",
    "category": 217
@@ -5298,7 +5298,7 @@
    "pack": "srn_envprop",
    "madeBy": "envkit",
    "source": "tools/envkit/sets/olympics-complex-game.json",
-   "provenance": "Three flat-roofed buildings and a snowflake plaque, built in code (`srn_t_common`, `srn_t_dgt04`, `srn_t_udp1`, `srn_envprop`, `srn_2da`; 2026-12-12)",
+   "provenance": "Three flat-roofed buildings and a snowflake plaque, built in code (`srn_t_common`, `srn_t_dgt04`, `srn_t_udp1`, `srn_envprop`, `srn_2da`; 2026-12-11)",
    "added": "2026-12-11",
    "blueprint": "ek_oc_aptsx",
    "category": 217
@@ -5310,7 +5310,7 @@
    "pack": "srn_envprop",
    "madeBy": "envkit",
    "source": "tools/envkit/sets/olympics-complex-game.json",
-   "provenance": "Three flat-roofed buildings and a snowflake plaque, built in code (`srn_t_common`, `srn_t_dgt04`, `srn_t_udp1`, `srn_envprop`, `srn_2da`; 2026-12-12)",
+   "provenance": "Three flat-roofed buildings and a snowflake plaque, built in code (`srn_t_common`, `srn_t_dgt04`, `srn_t_udp1`, `srn_envprop`, `srn_2da`; 2026-12-11)",
    "added": "2026-12-11",
    "blueprint": "ek_oc_snow",
    "category": 208
@@ -6133,7 +6133,7 @@
    "pack": "srn_t_common",
    "madeBy": "envkit",
    "source": "tools/envkit/sets/centennial-airport-game.json",
-   "provenance": "Three flat-roofed buildings and a snowflake plaque, built in code (`srn_t_common`, `srn_t_dgt04`, `srn_t_udp1`, `srn_envprop`, `srn_2da`; 2026-12-12)",
+   "provenance": "Three flat-roofed buildings and a snowflake plaque, built in code (`srn_t_common`, `srn_t_dgt04`, `srn_t_udp1`, `srn_envprop`, `srn_2da`; 2026-12-11)",
    "added": "2026-12-11"
   },
   {
@@ -6162,7 +6162,7 @@
    "pack": "srn_t_common",
    "madeBy": "envkit",
    "source": "tools/envkit/sets/union-station-game.json",
-   "provenance": "Three flat-roofed buildings and a snowflake plaque, built in code (`srn_t_common`, `srn_t_dgt04`, `srn_t_udp1`, `srn_envprop`, `srn_2da`; 2026-12-12)",
+   "provenance": "Three flat-roofed buildings and a snowflake plaque, built in code (`srn_t_common`, `srn_t_dgt04`, `srn_t_udp1`, `srn_envprop`, `srn_2da`; 2026-12-11)",
    "added": "2026-12-11"
   },
   {
@@ -6191,7 +6191,7 @@
    "pack": "srn_t_common",
    "madeBy": "envkit",
    "source": "tools/envkit/sets/olympics-complex-game.json",
-   "provenance": "Three flat-roofed buildings and a snowflake plaque, built in code (`srn_t_common`, `srn_t_dgt04`, `srn_t_udp1`, `srn_envprop`, `srn_2da`; 2026-12-12)",
+   "provenance": "Three flat-roofed buildings and a snowflake plaque, built in code (`srn_t_common`, `srn_t_dgt04`, `srn_t_udp1`, `srn_envprop`, `srn_2da`; 2026-12-11)",
    "added": "2026-12-11"
   },
   {
@@ -6902,7 +6902,7 @@
    "pack": "srn_t_common",
    "madeBy": "envkit",
    "source": "tools/envkit/sets/centennial-airport-game.json",
-   "provenance": "Three flat-roofed buildings and a snowflake plaque, built in code (`srn_t_common`, `srn_t_dgt04`, `srn_t_udp1`, `srn_envprop`, `srn_2da`; 2026-12-12)",
+   "provenance": "Three flat-roofed buildings and a snowflake plaque, built in code (`srn_t_common`, `srn_t_dgt04`, `srn_t_udp1`, `srn_envprop`, `srn_2da`; 2026-12-11)",
    "added": "2026-12-11"
   },
   {
@@ -6931,7 +6931,7 @@
    "pack": "srn_t_common",
    "madeBy": "envkit",
    "source": "tools/envkit/sets/union-station-game.json",
-   "provenance": "Three flat-roofed buildings and a snowflake plaque, built in code (`srn_t_common`, `srn_t_dgt04`, `srn_t_udp1`, `srn_envprop`, `srn_2da`; 2026-12-12)",
+   "provenance": "Three flat-roofed buildings and a snowflake plaque, built in code (`srn_t_common`, `srn_t_dgt04`, `srn_t_udp1`, `srn_envprop`, `srn_2da`; 2026-12-11)",
    "added": "2026-12-11"
   },
   {
@@ -6960,7 +6960,7 @@
    "pack": "srn_t_common",
    "madeBy": "envkit",
    "source": "tools/envkit/sets/olympics-complex-game.json",
-   "provenance": "Three flat-roofed buildings and a snowflake plaque, built in code (`srn_t_common`, `srn_t_dgt04`, `srn_t_udp1`, `srn_envprop`, `srn_2da`; 2026-12-12)",
+   "provenance": "Three flat-roofed buildings and a snowflake plaque, built in code (`srn_t_common`, `srn_t_dgt04`, `srn_t_udp1`, `srn_envprop`, `srn_2da`; 2026-12-11)",
    "added": "2026-12-11"
   }
  ],

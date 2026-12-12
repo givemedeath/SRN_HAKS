@@ -1,11 +1,13 @@
 """A gabled shed built here, not generated: a box under a pitched roof (a hangar, a warehouse), written as a model
 folder (model.glb and its four maps) that a game set reads as it reads a Meshy download. First a trial (user,
-2026-12-11: "try the hangar as a code-built trial"), accepted 2026-12-12 and run by `envkit built`.
+2026-12-11: "try the hangar as a code-built trial"), accepted 2026-12-11 and run by `envkit built`.
 
 Such a building is four flat walls and two flat roof slopes, and all that tells it from another is its paint. So the
-shape is built exact from four measures and each face is pulled square out of a picture (`built.rectify`'s way): the
-front and the rear from the building's two references, which show them at an angle, and the side wall and the roof
-from flat elevations drawn for the purpose, since a reference shows those too slanted to read. One side picture
+shape is built exact from four measures and each face is pulled square out of a picture (`built.rectify`'s way), a
+flat elevation drawn for the purpose from the building's two references: the front wall, the rear wall, one side
+wall and the roof. A reference shows the side and the roof too slanted to read, and a front or rear pulled straight
+out of one keeps the perspective of all that has depth (balconies, reveals, canopies); only a wall as flat as the
+hangar's, whose two were made that way, survives it. One side picture
 paints both side walls and one roof picture both slopes, each mirrored on the far side so that its front end stays at
 the front.
 
@@ -158,7 +160,7 @@ def face_picture(name, spec, image):
         first = np.where(walled, wall.argmax(axis=1), wide // 2); last = np.where(walled, wide - 1 - wall[:, ::-1].argmax(axis=1), wide // 2)
         step = max(INSET, wide // 100)  # in from the roof line, past a drawing's soft edge
         # A row whose wall reaches the face's edge has nothing to fill and keeps its own ends (the station wing's walls
-        # were smeared a hundredth in at both ends, 2026-12-12).
+        # were smeared a hundredth in at both ends, 2026-12-11).
         first = np.where(first > 0, first + step, 0); last = np.where(last < wide - 1, last - step, wide - 1)
         columns = np.clip(columns, np.minimum(first, wide // 2)[:, None], np.maximum(last, wide // 2)[:, None]); colour = np.take_along_axis(colour, columns[..., None].repeat(3, 2), axis=1)
     return colour, past

@@ -41,6 +41,6 @@
     "surveillance-mast": {"kind": "prop", "type": "security-camera", "same": "gridguide-center/camera-pole", "subject": "pole carrying cameras and sensors", "box": [1463, 756, 1527, 870]},
     "entry-checkpoint": {"kind": "prop", "type": "event-tent", "variant": "Open-sided walk-through checkpoint tent.", "subject": "open-sided checkpoint tent", "box": [1256, 898, 1397, 984]},
     "security-drone": {"kind": "prop", "type": "security-drone", "subject": "quad-rotor security drone with a camera", "box": [1418, 903, 1527, 987]},
-    "snowflake-plaque": {"kind": "prop", "type": "storefront-sign", "variant": "Snowflake emblem on a square blue plate.", "subject": "wall plaque with a white snowflake emblem", "box": [505, 472, 795, 552], "notes": "The emblem over the athlete village's entrance, made a prop of its own so that the block serves as plain apartments (user, 2026-12-12). Built in code as a panel."}
+    "snowflake-plaque": {"kind": "prop", "type": "storefront-sign", "variant": "Snowflake emblem on a square blue plate.", "subject": "wall plaque with a white snowflake emblem", "box": [696, 490, 726, 532], "notes": "The emblem over the athlete village's entrance, made a prop of its own so that the block serves as plain apartments (user, 2026-12-11). Built in code as a panel."}
   }
 }

@@ -372,9 +372,10 @@ envkit built --set tools/envkit/sets/<sheet>-shed.json --references <pictures> -
 
 A plain gabled building (a hangar, a warehouse) is a box under two roof slopes, and only its paint tells it from
 another. `tools/envkit/shed.py` builds it exact instead of generating it (user, 2026-12-11: "try the hangar as a
-code-built trial"; accepted 2026-12-12 after the hangar, and run by `built` since): four measures (`"size": [width, depth, eave, ridge]`, sized by its door) and a picture for each
-of four faces. The front and the rear are pulled square out of the building's two references from the corners of
-each wall's rectangle, eave to foot, clockwise from the top left as fractions of the picture; the gable above is the
+code-built trial"; accepted 2026-12-11 after the hangar, and run by `built` since): four measures (`"size": [width, depth, eave, ridge]`, sized by its door) and a picture for each
+of four faces. The front and the rear are pulled square out of a picture from the corners of
+each wall's rectangle, eave to foot, clockwise from the top left as fractions of the picture (the hangar's out of
+its two three-quarter references, which only a wall that flat survives: draw a flat elevation instead, see below); the gable above is the
 same plane carried up, steadied by its `peak` where the four corners leave it off centre. Corners are never quite on
 the drawn edges, so the builder fills over the background the plane takes in along a roof line, at the peak and along
 the foot with the wall next to it (the hangar's first builds kept a white line along the rear rakes and a white band
@@ -396,11 +397,12 @@ side elevation better. Seen in the client on 2026-12-11: the placeable by day fr
 the city tileset by `check group --mode walk` (five walkers, to the door and to each side, none short): whole,
 crisp, no seam at a corner or the ridge, the man doors the figure's height. Not seen: the suburb tileset, the
 night (its painted lamps do not light), the door's transition, the Toolset. What it leaves out is everything that
-stands off a wall: the roof vents, the lamps, the door frames and the roof's overhang are paint. The building's
-views in `centennial-airport-buildings` stay as they are.
+stands off a wall: the roof vents, the lamps, the door frames and the roof's overhang are paint. A building made
+this way is not generated as well: both its views in the sheet's `-buildings` set say so (`"skip": "Built in
+code, not generated: a shed of <sheet>-shed.json."`), which keeps them out of the reference and Meshy steps.
 
 A ridge level with the eave is a flat roof: the shed is a box of ten triangles, and its roof picture is the whole
-roof seen from above with the front at its foot. Three were made on 2026-12-12 (`envkit built --set
+roof seen from above with the front at its foot. Three were made on 2026-12-11 (`envkit built --set
 <sheet>-shed.json`): the Centennial customs and cargo building (`CA_Customs`, `ek_ca_cust`, 29 by 14.5 m: drawn
 30 m wide, which is exactly three tiles and "leaves no ground around it"), a wing of Union Station (`US_Wing`,
 `ek_us_wing`) and the Olympic athlete village block as plain apartments (`OC_Apartments`, `ek_oc_apts`), each also
@@ -409,18 +411,21 @@ a placeable (`…x`). What they taught:
 - **Every wall is painted from a flat elevation, the long ones too.** The first builds pulled the fronts and rears
   out of the three-quarter references, as the hangar's were. A hangar's wall is flat and survives that; a wall
   with depth does not: balcony recesses, window reveals and canopies keep the sides the angled view showed, and
-  the storeys drift (user, 2026-12-12: "there is a ton of skewing due to the angles of the reference images").
+  the storeys drift (user, 2026-12-11: "there is a ton of skewing due to the angles of the reference images").
   Draw the front and the rear square on with the Codex CLI from the two references, as the end wall is drawn, and
   state the corners of the drawn rectangle (`"front": {"reference": "<name>-wallfront.png", "corners": ...}`).
   Count the doors and windows of the drawing against the reference.
 - **Branding that ties a building to one place comes off the wall and becomes a prop**, so that the building
   serves elsewhere: the athlete village lost its snowflake (now the wall plaque `ek_oc_snow`, a `panel` of
   `olympics-complex-built.json`, hung 2.6 m up by its game set's `lift`) and the wing its CAS plaque (user,
-  2026-12-12). Ask the image tool for the same drawing with the one thing removed.
+  2026-12-11). Ask the image tool for the same drawing with the one thing removed.
 - A wall that reaches its face's ends keeps them: the sideways fill once drew every row in a hundredth from both
   ends, which smeared the ends of the wing's walls.
 - `check props` takes one building at a time ("do not fit one row"), and `check group` asks for the group to be
   installed first.
+
+Seen in the client on 2026-12-11: each placeable by day from three sides, and each group in the city tileset by
+`check group --mode walk`, none short. Not seen: the suburb tileset, the night, the doors' transitions, the Toolset.
 
 ## 3. The game set
 
