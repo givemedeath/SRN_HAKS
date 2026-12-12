@@ -1839,7 +1839,9 @@ pictures (checked 2026-12-11).
 The maps were made again the same day after a review: the first build left a white line of the rear picture's
 background, about 4 cm wide, along the rear gable's rakes, and the builder now fills over background left under a
 roof line. A third build followed for the same reason: a white band along the front wall's foot and a white fleck at
-the rear peak, filled over as well. The hashes above are the third build's.
+the rear peak, filled over as well. The hashes above are the third build's. Seen in the client with the third build's maps:
+the placeable by day from the front, the rear and the side, beside the DocWagon wall sign of row 23059 (two
+distinct models from the one table), and the group in the city tileset with five walkers, none short.
 
 Checked in the client on 2026-12-11: the placeable by day from the front, the rear and the side, and the group in
 the city tileset with walkers sent to its door and round it. Not checked: the suburb tileset, the night, the door's
