@@ -127,7 +127,12 @@ SHIRT_CLEAR = (0.012, 0.08, 4)  # (`shirt_clear`) metres: pushed straight out fr
 SLEEVE_STEP = (0.03, 0.04)  # metres up and front to back of the places a sleeve's inside is read at
 STOOD = ('pause1', 0.5)  # the clip and the share of it the jacket is finally rested in (`apart`), standing: its trunk
 # and sleeves part at the armhole there, so it is whole as it is most seen. The female Dwarf's idle holds her arms 34
-# degrees out from hanging, and rested hanging her sleeves stood off her shoulders standing (pfd0, 2026-12-11)
+# degrees out from hanging, and rested hanging her sleeves stood off her shoulders standing (pfd0, 2026-12-11); rested
+# in armorkit's standard 19 degrees the male Dwarf's sleeves stood turned in their armholes, a ring round each (pmd0)
+ARMHOLE_RISE = 2.0  # (`apart`) a trunk point's share on its shoulder's helper, its share on that arm times this, to
+# the whole: where it parts from the sleeve wholly on the helper, so the armhole rises half as far as the arm swings
+# and never rolls with it (`robe.HELPERS`). On the torso alone, raised arms left the armholes open beside the sleeves'
+# tops, and those tops showed in flaps (pfd0 client, 2026-12-11)
 PANEL = (6, 0.006, 8)  # (`apart`) rings an armhole's panel is laid in, metres it lies off the shirt, rounds it is evened
 DOME = (0.25, 0.025)  # (`apart`) how deep a sleeve's top is domed in: that share of its width across, at most metres;
 # deeper, it came out through the Troll's shoulder standing (pfg2, 2026-12-11)
@@ -1207,33 +1212,59 @@ def _band(inner, outer):
 
 
 def stood(frames, body, body_pack, folders, at=STOOD):
-    """`frames` with the arms as the body holds them `at` (clip, share of it) against its trunk at rest; the clips read
-    from `folders` (the base game's animations)."""
-    from tools.armorkit import measure
-    from tools.phenomorpher.phenomorpher.engine import anim_library, native_motion
+    """(rest, posed): `frames` with the arms as a robe on `body` holds them `at` (clip, share of it) against its trunk,
+    the shoulder helpers at the joints unturned, as the game draws a worn robe's nodes under the torso; and the same
+    with the helpers as the robe overlays of its animation chain (`robe.animated`, the base game's animations in
+    `folders`) turn them then, half their arms' swing (`robe.helper_rows`), for `unposed`."""
+    from tools.phenomorpher.phenomorpher.engine import native_motion
     nodes, bind, _ = robe.body_rig(body_pack, body)
-    models, _, chain = measure.animation_models(body, (Path(body_pack) / (body + '.mdl')).read_bytes(), [body_pack, *folders])
-    owners = anim_library.effective(chain, models)
-    require(at[0] in owners, f'{body} plays no {at[0]}: the jacket is rested in it (--animations)')
-    owner = owners[at[0]]['owner']
-    data = models[owner]['clips'][at[0]]
-    posed = native_motion.sample(nodes, robe.robe_keys(at[0], owner, data, body), at[1] * float(data['length']))
+    plays = robe.animated(body, body_pack, list(folders))
+    models, owners = plays['body']
+    require(at[0] in owners and at[0] in plays['clips'], f'{body} plays no {at[0]}: the jacket is rested in it (--animations)')
+    data = models[owners[at[0]]['owner']]['clips'][at[0]]
+    skeleton = robe.robe_nodes({**nodes, **robe.helper_nodes()}, {**frames, **robe.helper_rest(frames)}, body)
+    posed = native_motion.sample(skeleton, robe.robe_keys(at[0], *plays['clips'][at[0]], body), at[1] * float(data['length']))
     back = np.asarray(bind['torso_g'], float) @ np.linalg.inv(np.asarray(posed['torso_g'], float))
     out = dict(frames)
     for side in 'lr':
         for name in ('bicep_g', 'forearm_g', 'hand_g'):
             if side + name in frames:
                 out[side + name] = back @ np.asarray(posed[side + name], float)
-    return out
+    rest = {**out, **robe.helper_rest(out)}
+    return rest, {**rest, **{helper: back @ np.asarray(posed[helper], float) for helper in robe.HELPERS}}
 
 
-def apart(vertices, faces, frames, bones, matrix, marks, under, rest, panel=PANEL, dome=DOME, lined=RIM_LINED, seam_evened=SEAM_EVENED):
-    """(vertices, faces, matrix, marks): the jacket parted at its armholes (user, 2026-12-11: "Separate sleeves").
+def unposed(vertices, bones, matrix, frames, posed):
+    """`vertices` carried back through their blended bones from the `posed` frames to the rest `frames`: the shape that
+    skinned into `posed` is `vertices` again."""
+    vertices = np.asarray(vertices, float)
+    carry = np.zeros((len(vertices), 4, 4))
+    for column, bone in enumerate(bones):
+        carry += matrix[:, column, None, None] * (np.asarray(posed[bone], float) @ np.linalg.inv(np.asarray(frames[bone], float)))
+    return np.linalg.solve(carry[:, :3, :3], (vertices - carry[:, :3, 3])[..., None])[..., 0]
+
+
+def _pieces(faces, count):
+    """Per face of `faces`, the number of the piece it is in (joined through shared points), `count` points."""
+    import scipy.sparse
+    import scipy.sparse.csgraph
+    faces = np.asarray(faces, int)
+    if not len(faces):
+        return np.zeros(0, int)
+    rows = np.repeat(np.arange(len(faces)), 3)
+    graph = scipy.sparse.coo_matrix((np.ones(len(rows)), (rows, faces.ravel())), shape=(len(faces), count)).tocsr()
+    return scipy.sparse.csgraph.connected_components(graph @ graph.T, directed=False)[1]
+
+
+def apart(vertices, faces, frames, bones, matrix, marks, under, rest, panel=PANEL, dome=DOME, lined=RIM_LINED,
+          seam_evened=SEAM_EVENED, rise=ARMHOLE_RISE):
+    """(vertices, faces, bones, matrix, marks): the jacket parted at its armholes (user, 2026-12-11: "Separate sleeves").
     The arms raised (conjure2), each upper arm rolls 144 degrees about its own line, and a point weighted part to the
     trunk and part to the arm falls in to a third of its distance off that line: blended over the top third of the
     upper arm, the sleeves came out thin and twisted at the shoulder on every body (pmh0, pfd0, pfg2). Here the jacket
-    is skinned into its `rest` frames (`stood`) through its blended bones, then parted along the seam `rowed` cut
-    (`marks['seam']`): the trunk follows the torso alone and each sleeve its arm alone, as the body's own parts do.
+    is skinned into its `rest` frames (`stood`) through its blended bones, then parted along the seam `rowed`
+    cut (`marks['seam']`): each sleeve follows its arm alone, as the body's own parts do, and the trunk the torso
+    and, near each armhole, that shoulder's helper (`rise`), which swings half as far as the arm and does not roll.
     Each armhole the trunk leaves is closed by a panel lying `panel[1]` off the shirt's shoulder (`under['chest']`,
     the body's parts in `rest`) and each sleeve's top by a shallow dome (`dome`), and both are lined inside along
     where they part (`lined`), so what a moving arm opens shows cloth. New points take their marks from the seam's points; `marks['hidden']` flags them, painted as open."""
@@ -1243,15 +1274,40 @@ def apart(vertices, faces, frames, bones, matrix, marks, under, rest, panel=PANE
     armed, seam = np.asarray(marks['arm']) > 0.5, np.asarray(marks['seam'], bool)
     if seam.any() and seam_evened[1]:
         near = scipy.spatial.cKDTree(vertices[seam]).query(vertices)[0] < seam_evened[0]
-        vertices = evened(vertices, faces, seam_evened[1], 0.5, keep=~near)
+        # evened along the surface only, laid back on it: evened free, the shoulders shrank in a ring round each
+        # armhole (pmd0, 2026-12-11)
+        smoothed = evened(vertices, faces, seam_evened[1], 0.5, keep=~near)
+        vertices = np.where(near[:, None], on_surface(smoothed, vertices, faces), vertices)
     sleeve = (armed | seam)[faces].all(axis=1) & armed[faces].any(axis=1)
     left = arms['l'][faces].mean(axis=1) > arms['r'][faces].mean(axis=1)
+    # only each sleeve's largest piece is sleeve and the trunk's largest trunk: a stray island of either left more
+    # than one rim round an armhole
+    for _ in range(2):
+        for side in (True, False):
+            chosen = np.flatnonzero(sleeve & (left == side))
+            piece = _pieces(faces[chosen], len(vertices))
+            if len(chosen):
+                sleeve[chosen[piece != np.bincount(piece).argmax()]] = False
+        others = np.flatnonzero(~sleeve)
+        piece = _pieces(faces[others], len(vertices))
+        if len(others):
+            sleeve[others[piece != np.bincount(piece).argmax()]] = True
+    helpers = [helper for helper, (_, arm) in robe.HELPERS.items() if arm in bones]
+    bones = list(bones) + helpers
+    matrix = np.hstack([matrix, np.zeros((len(matrix), len(helpers)))])
     trunk_row = np.zeros(len(bones))
     trunk_row[bones.index('torso_g')] = 1.0
     trunk_faces = faces[~sleeve]
     trunk = np.unique(trunk_faces)
     weights = matrix.copy()
     weights[trunk] = trunk_row
+    for helper in helpers:
+        side = robe.HELPERS[helper][1][0]
+        other = 'r' if side == 'l' else 'l'
+        mine = trunk[arms[side][trunk] >= arms[other][trunk]]
+        held = np.clip(rise * arms[side][mine], 0.0, 1.0)
+        weights[mine, bones.index('torso_g')] = 1.0 - held
+        weights[mine, bones.index(helper)] = held
     chest = np.asarray(under['chest'][0], float), np.asarray(under['chest'][1], int)
     chest_normals = export.vertex_normals(*chest)
     if (np.einsum('ij,ij->i', chest_normals, chest[0] - chest[0].mean(axis=0)) < 0).mean() > 0.5:
@@ -1292,7 +1348,8 @@ def apart(vertices, faces, frames, bones, matrix, marks, under, rest, panel=PANE
             drawn = middle + (rim - middle) * (1.0 - k / (panel[0] + 1))
             onto = on_surface(drawn, *chest) + chest_normals[nearest.query(drawn)[1]] * panel[1]
             mix = _smooth(0.0, 0.5, k / (panel[0] + 1))
-            ring_ids = put(drawn * (1.0 - mix) + onto * mix, trunk_row, loop)
+            # its weights the rim's, turning to the torso's toward its middle
+            ring_ids = put(drawn * (1.0 - mix) + onto * mix, weights[loop] * (1.0 - k / (panel[0] + 1)) + trunk_row * k / (panel[0] + 1), loop)
             panel_faces += _band(previous, ring_ids)
             previous = ring_ids
         centre = put(on_surface(middle[None], *chest) + chest_normals[nearest.query(middle)[1]] * panel[1], trunk_row, loop[0])[0]
@@ -1344,14 +1401,14 @@ def apart(vertices, faces, frames, bones, matrix, marks, under, rest, panel=PANE
     hidden = np.concatenate([hidden, np.ones(len(inner), bool)])
     marks = {key: (np.asarray(value)[source] if np.ndim(value) == 1 and len(value) == count else value) for key, value in marks.items()}
     marks['hidden'] = hidden
-    return vertices, faces, robe.limited(matrix), marks
+    return vertices, faces, bones, robe.limited(matrix), marks
 
 
 def made(base_mesh, body_pack, body, outfit=None, open_front=False, *, folders):
     """(vertices, faces, frames, bones, matrix, marks, record) of the jacket on `body`: the base rigged (`robe.rig`,
     over `outfit` = (pack folder, number), the vendor's own parts), boxed and puffed, with `open_front` cut open and
-    lined behind its fronts, and finally rested standing and parted at its armholes (`stood`, `apart`: the clips read
-    from `folders`); `marks` per vertex."""
+    lined behind its fronts, and finally rested standing and parted at its armholes (`stood`, `apart`: the clips
+    read from `folders`); `marks` per vertex."""
     fitted, faces, frames, bones, matrix, record = robe.rig(*base_mesh[:2], body_pack, body, outfit, held=True)
     require('coat' not in record, 'A hip-length jacket rides no coat bones')
     arms = arm_share(bones, matrix)
@@ -1434,8 +1491,10 @@ def made(base_mesh, body_pack, body, outfit=None, open_front=False, *, folders):
     vertices = wristed(vertices, frames, arm_share(bones, matrix), hands)
     record['handGap'] = round(hand_gap(vertices, frames, arm_share(bones, matrix), hands), 4)
     matrix, record['weightsTogether'] = together(vertices, matrix)
-    rest = stood(frames, body, body_pack, folders)
-    vertices, faces, matrix, marks = apart(vertices, faces, frames, bones, matrix, marks, robe.moved_parts(worn, bind, rest), rest)
+    rest, posed = stood(frames, body, body_pack, folders)
+    vertices, faces, bones, matrix, marks = apart(vertices, faces, frames, bones, matrix, marks, robe.moved_parts(worn, bind, rest), rest)
+    # parted standing: the helpers turned as the overlays turn them then, carried back to their unturned rest
+    vertices = unposed(vertices, bones, matrix, rest, posed)
     return vertices, faces, rest, bones, matrix, marks, record
 
 
@@ -1509,7 +1568,8 @@ def zip_line(vertices, faces, marks, step=0.002):
 def write(xatlas, output, body_pack, body, number, donor_path, outfit=None, wear=0.5, open_front=False, folders=()):
     """Build the jacket on `body` as robe `number` into `output` (`ascii`, `resources`, `robe.npz`, `robe.json` and
     `bake.json` as `robe.fixture_record` writes them, hiding the parts of `HIDE`), worn
-    open with `open_front`, rested in the clips of `folders` (`made`). The record."""
+    open with `open_front`; animated by the robe overlays of the base game's animations in `folders` (`robe.animated`),
+    which turn its shoulder helpers. The record."""
     output = Path(output)
     for folder in (output / 'ascii', output / 'resources'):
         folder.mkdir(parents=True, exist_ok=True)
@@ -1532,9 +1592,12 @@ def write(xatlas, output, body_pack, body, number, donor_path, outfit=None, wear
     shade, layer, height, rough = (a.reshape(side, side) for a in (shade, layer, height, rough))
     _, shade, layer = texture.spread(covered, shade, layer, passes=None)
     name = registry.model_name(body, 'robe', number)
-    nodes = robe.body_rig(body_pack, body)[0]
+    # the shoulder helpers are keyed by the robe overlays of the body's chain, published in the body pack
+    nodes = {**robe.body_rig(body_pack, body)[0], **robe.helper_nodes()}
     welded = mapping[laid]
-    text = robe.model_text(name, body, nodes, body, frames, vertices, welded, uvs[laid], bones, matrix)
+    require(len(folders) > 0, "The jacket's shoulder helpers need the base game's animations (--animations)")
+    supermodel = robe.animated(body, body_pack, list(folders))['supermodel']
+    text = robe.model_text(name, supermodel, nodes, body, frames, vertices, welded, uvs[laid], bones, matrix)
     (output / 'ascii' / (name + '.mdl')).write_text(text, encoding='cp1252', newline='\n')
     for folder in ('ascii', 'resources'):
         (output / folder / (name + '.plt')).write_bytes(export.tint(shade.astype(int), layer.astype(int)))
