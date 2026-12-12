@@ -48,6 +48,20 @@ class SkinEndTest(unittest.TestCase):
         self.assertFalse(tailor.skin_end(part, np.array([0, 0, 0.5]), np.array([0, 0, 1.0])))  # the cloth at this one
         self.assertFalse(tailor.skin_end({k: part[k] for k in ('v', 'f', 'role')}, np.zeros(3), np.array([0, 0, 1.0])))
 
+    def test_the_skirt_is_held_alike_on_both_sides_and_by_the_pelvis_at_the_waist(self):
+        bones = {name: np.eye(4) for name in ('belt_g', 'lthigh_g', 'rthigh_g', 'lshin_g')}
+        for name, at in (('belt_g', (0, 0, 1.0)), ('lthigh_g', (-0.1, 0, 0.9)), ('rthigh_g', (0.1, 0, 0.9)), ('lshin_g', (-0.1, 0, 0.5))):
+            bones[name][:3, 3] = at
+        turn = np.linspace(-np.pi, np.pi, 41)
+        for z in (1.2, 0.98, 0.85, 0.6, 0.3):
+            v = np.stack([0.2 * np.sin(turn), 0.2 * np.cos(turn), np.full(41, z)], axis=1)
+            w = bib.weights(v, bones)
+            np.testing.assert_allclose(w.sum(axis=1), 1.0)
+            np.testing.assert_allclose(w, bib.weights(v * [-1, 1, 1], bones)[:, [0, 1, 3, 2]], atol=1e-9)
+        np.testing.assert_allclose(bib.weights(np.array([[0.0, 0.2, 1.2]]), bones), [[1, 0, 0, 0]])
+        self.assertGreater(bib.weights(np.array([[0.1, 0.2, 0.98]]), bones)[0, 1], 0.75)
+        self.assertGreater(bib.weights(np.array([[0.15, 0.15, 0.6]]), bones)[0, 3], 0.8)
+
 
 if __name__ == '__main__':
     unittest.main()

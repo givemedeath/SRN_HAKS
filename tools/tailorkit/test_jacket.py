@@ -1,6 +1,7 @@
 import unittest
 
 import numpy as np
+import scipy.spatial
 
 from tools.tailorkit import jacket
 
@@ -52,6 +53,12 @@ class JacketTest(unittest.TestCase):
         np.testing.assert_allclose(out[0], vertices[0])  # above the elbow: unmoved
         self.assertAlmostEqual(out[2, 2], 0.7)  # the cuff's end at the wrist
         self.assertAlmostEqual(out[1, 2], 0.9375)  # the forearm's sleeve drawn down evenly, by 0.3 / 0.24
+
+    def test_weights_are_evened_over_neighbours_and_still_sum_to_one(self):
+        faces = np.array([[0, 1, 2], [1, 3, 2]])
+        out = jacket.blended(np.array([[1.0, 0.0], [1.0, 0.0], [0.0, 1.0], [0.0, 1.0]]), faces, 2)
+        np.testing.assert_allclose(out.sum(axis=1), 1.0)
+        self.assertTrue(((out > 0) & (out < 1)).all())
 
     def test_points_together_share_their_weights(self):
         vertices = np.array([[0.0, 0.0, 0.0], [0.0009, 0.0, 0.0], [0.5, 0.0, 0.0]])
@@ -116,6 +123,92 @@ class JacketTest(unittest.TestCase):
         np.testing.assert_allclose(out[[0, 1, 3]], vertices[[0, 1, 3]])
         self.assertAlmostEqual(out[4, 0], -0.38 + 0.08 * 0.5)  # half on the arm: half the way
 
+    def test_the_trunk_is_set_out_past_an_apron_strap_and_left_alone_elsewhere(self):
+        vertices, faces = tube(rings=8, around=24, radius=0.15, height=0.6)
+        frames = {name: np.eye(4) for name in ('torso_g', 'lbicep_g', 'rbicep_g')}
+        frames['lbicep_g'][:3, 3], frames['rbicep_g'][:3, 3] = (-0.15, 0.0, 0.5), (0.15, 0.0, 0.5)
+        matrix = np.zeros((len(vertices), 3))
+        matrix[:, 0] = 1.0
+        strap = np.array([[0.0, 0.17, z] for z in np.linspace(0.1, 0.4, 60)])  # in front, 2 cm outside the jacket
+        out, count = jacket.apron_clear(vertices, faces, frames, list(frames), matrix, frames, strap)
+        self.assertGreater(count, 0)
+        before = np.linalg.norm(vertices[:, :2], axis=1)
+        after = np.linalg.norm(out[:, :2], axis=1)
+        close = (np.abs(vertices[:, 0]) < 0.01) & (vertices[:, 1] > 0) & (vertices[:, 2] > 0.1) & (vertices[:, 2] < 0.4)
+        self.assertTrue(close.any())
+        self.assertTrue((after[close] > 0.17).all())
+        np.testing.assert_allclose(after[vertices[:, 1] < -0.1], before[vertices[:, 1] < -0.1])
+
+    def test_a_sleeve_far_past_its_wrist_is_drawn_up_along_the_arm_and_its_stray_end_closed_up(self):
+        frame = lambda x: np.array([[1, 0, 0, x], [0, 1, 0, 0], [0, 0, 1, 1.0], [0, 0, 0, 1]], float)
+        frames = {'lbicep_g': frame(-0.2), 'lhand_g': frame(-0.6), 'rbicep_g': frame(0.2), 'rhand_g': frame(0.6)}
+        along = np.concatenate([np.arange(0.0, 0.5, 0.02), [0.9, 0.92]])  # from the shoulder: 8 cm past the wrist, then strays
+        vertices = np.column_stack([-0.2 - along, np.zeros(len(along)), np.full(len(along), 1.03)])
+        out = jacket.sleeved(vertices, frames, {'l': np.ones(len(along)), 'r': np.zeros(len(along))})
+        self.assertAlmostEqual(out[:, 0].min(), -0.6)  # its end at the wrist
+        self.assertTrue((np.diff(out[:, 0]) <= 1e-9).all())  # in order
+        np.testing.assert_allclose(out[:5], vertices[:5])  # its shoulder left as it is
+        np.testing.assert_allclose(out[:, 1:], vertices[:, 1:])
+
+    def test_a_sleeve_beside_its_wrist_and_short_of_it_is_set_round_the_hand(self):
+        frame = lambda x, z: np.array([[1, 0, 0, x], [0, 1, 0, 0], [0, 0, 1, z], [0, 0, 0, 1]], float)
+        frames = {side + name: frame(x, z) for side, x in (('l', -0.2), ('r', 0.2)) for name, z in (('forearm_g', 1.0), ('hand_g', 0.7))}
+        ring = lambda x, z, wide, deep: np.array([[x + wide * np.cos(a), deep * np.sin(a), z] for a in np.linspace(0, 2 * np.pi, 24, endpoint=False)])
+        # a sleeve 3 cm outboard, flattened, its inner side ending 8 cm short of the wrist
+        sleeve = lambda x, out: np.concatenate([ring(x + out, z, 0.02, 0.05) for z in np.linspace(0.98, 0.7, 12)])
+        points = np.concatenate([sleeve(-0.2, -0.03), sleeve(0.2, 0.03)])
+        inner, side = np.abs(points[:, 0]) < 0.22, points[:, 0] < 0
+        points[inner, 2] = 1.0 - (1.0 - points[inner, 2]) * 0.22 / 0.3
+        arms = {'l': side.astype(float), 'r': (~side).astype(float)}
+        hands = {s: np.concatenate([ring(x, z, 0.025, 0.025) for z in (0.71, 0.65)]) for s, x in (('l', -0.2), ('r', 0.2))}
+        self.assertGreater(jacket.hand_gap(points, frames, arms, hands), 0.02)  # apart
+        out = jacket.wristed(points, frames, arms, hands)
+        self.assertLess(jacket.hand_gap(out, frames, arms, hands), 0.0)
+        cuff = out[(out[:, 2] < 0.72) & side]
+        np.testing.assert_allclose((cuff[:, :2].max(axis=0) + cuff[:, :2].min(axis=0)) / 2, [-0.2, 0.0], atol=0.004)  # round the wrist
+        self.assertGreater(np.hypot(cuff[:, 0] + 0.2, cuff[:, 1]).min(), 0.03)  # and out of it
+        np.testing.assert_allclose(out[points[:, 2] > 0.92], points[points[:, 2] > 0.92])  # its elbow as it was
+
+    def test_an_arms_weight_turns_to_the_forearm_about_the_elbow_and_none_is_lost(self):
+        frame = lambda x: np.array([[1, 0, 0, x], [0, 1, 0, 0], [0, 0, 1, 1.0], [0, 0, 0, 1]], float)
+        frames = {'lbicep_g': frame(-0.2), 'lforearm_g': frame(-0.5), 'lhand_g': frame(-0.8),
+                  'rbicep_g': frame(0.2), 'rforearm_g': frame(0.5), 'rhand_g': frame(0.8)}
+        bones = ['torso_g', 'lbicep_g', 'lforearm_g', 'rbicep_g', 'rforearm_g']
+        vertices = np.array([[-0.25, 0, 1.0], [-0.5, 0, 1.0], [-0.75, 0, 1.0], [-0.21, 0, 1.0]])
+        matrix = np.array([[0, 0, 1, 0, 0], [0, 1, 0, 0, 0], [0, 1, 0, 0, 0], [0.5, 0.5, 0, 0, 0]], float)
+        out = jacket.elbowed(vertices, frames, bones, matrix)
+        np.testing.assert_allclose(out, [[0, 1, 0, 0, 0], [0, 0.5, 0.5, 0, 0], [0, 0, 1, 0, 0], [0.5, 0.5, 0, 0, 0]], atol=1e-6)
+
+    def test_the_collar_is_read_round_the_neck_and_not_on_a_shoulder_as_high(self):
+        ring, _ = tube(rings=2, around=24, radius=0.08, height=0.1)
+        shoulder = np.array([[0.3, 0.0, 0.1]])
+        mark = jacket.collar_mark(np.concatenate([ring, shoulder]), np.r_[np.ones(len(ring), bool), False])
+        np.testing.assert_allclose(mark[24:48], 0.0, atol=1e-9)
+        np.testing.assert_allclose(mark[:24], 0.1)
+        self.assertAlmostEqual(mark[-1], 0.22)
+
+    def test_no_arm_moves_the_chest(self):
+        frame = lambda x: np.array([[1, 0, 0, x], [0, 1, 0, 0], [0, 0, 1, 1.0], [0, 0, 0, 1]], float)
+        frames = {'torso_g': frame(0), 'lbicep_g': frame(-0.2), 'rbicep_g': frame(0.2)}
+        out = jacket.chested(np.array([[-0.05, 0, 1.0], [-0.2, 0, 1.0]]), frames, ['torso_g', 'lbicep_g', 'rbicep_g'], np.array([[0.6, 0.4, 0]] * 2))
+        np.testing.assert_allclose(out, [[1, 0, 0], [0.6, 0.4, 0]])
+
+    def test_a_jackets_texture_reads_every_baffle_of_a_tall_body(self):
+        marks = {'body': np.array([8.5, 9.5, 10.5]), 'cuff': np.array([0.1, np.inf, np.inf])}
+        np.testing.assert_allclose(jacket.finite(marks['body']), marks['body'])  # held at 9 m, all above were one stitch line
+        np.testing.assert_allclose(jacket.finite(marks['cuff']), [0.1, jacket.FAR, jacket.FAR])
+
+    def test_an_open_jacket_is_set_out_of_the_shirt_in_it(self):
+        shirt = tube(rings=13, around=48, radius=0.15, height=0.6)
+        vertices, faces = tube(rings=13, around=24, radius=0.145, height=0.6)
+        frames = {name: np.eye(4) for name in ('torso_g', 'lbicep_g', 'rbicep_g')}
+        frames['lbicep_g'][:3, 3], frames['rbicep_g'][:3, 3] = (-0.15, 0.0, 0.5), (0.15, 0.0, 0.5)
+        matrix = np.zeros((len(vertices), 3))
+        matrix[:, 0] = 1.0
+        out = jacket.shirt_clear(vertices, faces, frames, list(frames), matrix, frames, {'chest': shirt})
+        low = vertices[:, 2] < 0.5  # below its collar
+        self.assertTrue((np.hypot(out[low, 0], out[low, 1]) > 0.15).all())
+
     def test_points_are_laid_on_the_nearest_surface(self):
         square = np.array([[0, 0, 0], [1, 0, 0], [1, 1, 0], [0, 1, 0]], float)
         faces = np.array([[0, 1, 2], [0, 2, 3]])
@@ -175,6 +268,35 @@ class JacketTest(unittest.TestCase):
         fronts = fronts[np.isin(fronts, edge).all(axis=1)]
         still = {tuple(sorted(e)) for e in jacket.rims(lined_faces).tolist()}
         self.assertFalse(any(tuple(sorted(e)) in still for e in fronts.tolist()))  # each front's edge is joined to its lining
+        away = scipy.spatial.cKDTree(opened[edge]).query(opened)[0]
+        line = jacket.zip_line(lined, lined_faces, {'lining': lining, 'edge': away[source]})
+        share = (opened[:, 2].max() - line[:, 2]) / np.ptp(opened[:, 2])
+        np.testing.assert_allclose(np.abs(line[:, 0]), jacket.OPEN[0] + (jacket.OPEN[1] - jacket.OPEN[0]) * share, atol=1e-9)  # down the edges alone
+        self.assertLess(scipy.spatial.cKDTree(line).query(opened[edge])[0].max(), 1e-9)
+
+    def test_an_open_jackets_hem_is_turned_in_no_deeper_than_its_edge(self):
+        xs = np.linspace(0.1, 0.2, 3)
+        rows = [(0.2, 0.2), (0.2, 0.1), (0.2, 0.0), (0.14, 0.0), (0.06, 0.0)]  # (y, z) down the wall, then in along the floor
+        vertices = np.array([(x, y, z) for y, z in rows for x in xs])
+        faces = []
+        for r in range(len(rows) - 1):
+            for c in range(2):
+                a, b, d, e = 3 * r + c, 3 * r + c + 1, 3 * r + c + 3, 3 * r + c + 4
+                faces += [(a, d, b), (b, d, e)]
+        faces = np.array(faces)
+        normal = np.cross(vertices[faces[:, 1]] - vertices[faces[:, 0]], vertices[faces[:, 2]] - vertices[faces[:, 0]])
+        if normal[-1, 2] > 0:
+            faces = faces[:, ::-1]
+        matrix = np.zeros((len(vertices), 2))
+        matrix[:, 0] = 1.0
+        matrix[9:] = (0.0, 1.0)
+        turned, kept, weights, edge = jacket.hem_turned(vertices, faces, np.zeros(3), np.zeros(len(vertices)), matrix, np.zeros(len(vertices)))
+        np.testing.assert_allclose(turned[:9], vertices[:9])
+        self.assertGreater(turned[9:12, 1].min(), 0.2 - jacket.HEM_TURNED[0] - jacket.HEM_TURNED[1])
+        self.assertLess(len(kept), len(faces))
+        self.assertGreaterEqual(len(kept), 8)
+        np.testing.assert_allclose(weights[9:12], matrix[:3])
+        self.assertFalse(edge.any())
 
 
 if __name__ == '__main__':
