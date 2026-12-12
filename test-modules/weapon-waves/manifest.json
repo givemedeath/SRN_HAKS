@@ -92,7 +92,7 @@
     },
     {
       "path": "test-modules/weapon-waves/module/sr_it_floor.git",
-      "sha256": "11c97a155d0a5d19d3e0e06f666f89b7a3d867c301e719b29fd4fe59bfd7e4ae",
+      "sha256": "e11acc3ee09f2f671cabe9dda357c5faedf598d859fe8136fdf011235d7164c8",
       "bytes": 353544
     },
     {
@@ -862,62 +862,62 @@
     },
     {
       "path": "test-modules/weapon-waves/module/sw17_f0.utc",
-      "sha256": "c7faa515c2c8310f788b33df07aaeb57174d652fcd66e5509d7c22a4aed2383c",
+      "sha256": "a9ea505cb3b95100adf41cc009f77cb1d633c30aa92cd627f0fe26a78f3f4954",
       "bytes": 4145
     },
     {
       "path": "test-modules/weapon-waves/module/sw17_f1.utc",
-      "sha256": "d3d4d3e185c769674ce2ab66b73c4b9e6d776ae553a2e48098663f50ee02eb7a",
+      "sha256": "5c628abece390ee741bcef6cd5ad5e44b2fe1ec5c3c9d6628c1f04841f07dfac",
       "bytes": 4145
     },
     {
       "path": "test-modules/weapon-waves/module/sw17_f2.utc",
-      "sha256": "44583f9a7adbed0faafd8552167bf3c91762cc7c8364bfc5b017bc59fe2d4231",
+      "sha256": "cdf34dfdb33e97cb74e6f40fa3ff6163844e493f5f9e0917c3e7359ee473efe5",
       "bytes": 4146
     },
     {
       "path": "test-modules/weapon-waves/module/sw17_f3.utc",
-      "sha256": "12a4de0c949ee409bb98d444296d12170304536bb89b9d4008b040c497f118ce",
+      "sha256": "b06348d23f7524883b90b1e589452d0709ca9a802d6289997d1e8f5093bcffc3",
       "bytes": 4140
     },
     {
       "path": "test-modules/weapon-waves/module/sw17_f4.utc",
-      "sha256": "7e9d2973fd5bfa9723da9bbdacbe379413537659bf9f8318144676809344827d",
+      "sha256": "78133a2067f06becff9b0521af27a5cda1f06ad70a3f41a2178c754e85e8e734",
       "bytes": 4146
     },
     {
       "path": "test-modules/weapon-waves/module/sw17_m0.utc",
-      "sha256": "b108c0431e789e49bca3d93aaf1179598002c2c71bcb82a115daedc2d9f5f0ea",
+      "sha256": "2c8b7f047f5c0c4a1b08a0ca09b05c11d6be5b5dd88fec6663993ce26894876f",
       "bytes": 4143
     },
     {
       "path": "test-modules/weapon-waves/module/sw17_m1.utc",
-      "sha256": "be385f58db2030cdbdc6995551ef34d285a30de5d062858880f596e5511f2ca3",
+      "sha256": "80f94454b429970adaa979082e203f0d2f459276de3a2fecf6be1181323d6f8c",
       "bytes": 4143
     },
     {
       "path": "test-modules/weapon-waves/module/sw17_m2.utc",
-      "sha256": "c63c3aa57e7f09dd5331355708e1f655acf801a20d58a5f759c9af3c8267ec4c",
+      "sha256": "6f8454f5702b95a5af1423979d8c59f02ce1bc8676f83eb9184ce59f6ff29712",
       "bytes": 4144
     },
     {
       "path": "test-modules/weapon-waves/module/sw17_m3.utc",
-      "sha256": "3f89987ef3dc37a2ee4f671944a0d41b6bce8636f89d017c870fcdb1bfe232fd",
+      "sha256": "159205830332c9afe011802bcefc623a994ede1e9b4a913e39ebf00c4610f7e0",
       "bytes": 4138
     },
     {
       "path": "test-modules/weapon-waves/module/sw17_m4.utc",
-      "sha256": "5bafdd759c0e387e58d7e3ee3e96a3bd234a83d0f2e12e93ab624317636da833",
+      "sha256": "50155d4437a10b05234e714ac63faf27fb68aeeafd4c1a3d1ed324ea57554256",
       "bytes": 4144
     },
     {
       "path": "test-modules/weapon-waves/module/sw18_f0.utc",
-      "sha256": "47fc8b7b62df2099e9810c31138f9de65e6518b36d07632914ccca3550f6d516",
+      "sha256": "f925d0be05c7c5f3edf9c8ddca8d3c219c93bde6f1ada6aefa0cba65fb6c5d79",
       "bytes": 4136
     },
     {
       "path": "test-modules/weapon-waves/module/sw18_m0.utc",
-      "sha256": "c16b7ba7d3d862c2c75f6d4b6908709755e1ebc03549b30fff00a2794f3df01d",
+      "sha256": "eefa6715fb8c3e5804510859d5a467facc4967333ca427485553ec155a323a62",
       "bytes": 4134
     }
   ],

@@ -24,7 +24,7 @@
     {
       "archive": "sw_weapon_w2.mod",
       "resources": 172,
-      "sha256": "b59ac9395da1f2b640ecf4f68d2b7c7b4083d2fd34cf4930f5927e6edcbb0a4b",
+      "sha256": "42c6c236be81ecb27544bb399c43d2fca2a36309de7aab09e23b335e49a34c5d",
       "exactPayload": true
     }
   ],
@@ -174,7 +174,7 @@
       "statements": [
         "Weapon wave 10 in-game captures (Streetline Special, Light Fire 70, EX Shocker, Remington 990, White Knight, Boomerang), 2026-12-11, after \"make sure the barrels are all leveled, and no attacks were observable for the boomerang\", asked to approve all six looks or change something: \"Approve all six\""
       ],
-      "moduleSha256": "b59ac9395da1f2b640ecf4f68d2b7c7b4083d2fd34cf4930f5927e6edcbb0a4b",
+      "moduleSha256": "42c6c236be81ecb27544bb399c43d2fca2a36309de7aab09e23b335e49a34c5d",
       "note": "Streetline Special, Ares Light Fire 70, Defiance EX Shocker, Remington 990, Ingram White Knight, Boomerang reviewer pairs were added (sw17_, sw18_). They were not run in this module's client; each item was reviewed in its own itemkit fixture."
     }
   }

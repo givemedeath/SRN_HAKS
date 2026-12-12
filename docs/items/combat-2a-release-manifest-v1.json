@@ -11,7 +11,7 @@
   },
   "authorities": {
     "docs/items/approved-weapons-v1.json": "f70bbb6ebb3cb15f3677c3784713d7e093eaad983dc44daf74f482c9202d4e50",
-    "docs/items/approved-weapon-waves-release-validation.json": "f9b5d596fa08e56f14d1914e76a746d6156f5f3d030645870b97ba444231d50d",
+    "docs/items/approved-weapon-waves-release-validation.json": "3821a3bec01bf973ae886ee42ab16d09821509025759557c27631eae3c60f8a3",
     "docs/items/firearm-grip-standard-v1.json": "e9fb2841225d3903fa01d4017875d2ddc87bac100a56be67ca54ced37ef79cd2",
     "docs/items/weapon-grip-standard-v1.json": "8d30d19ec7beb24ffc91946f1462148bce729becb391703815dcdc4b6a52f988",
     "PROVENANCE.md#approved-cougar-blades-and-colt-l36": "section record (srn_weapon, 2026-10-24)"
