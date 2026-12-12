@@ -5254,6 +5254,18 @@
    "added": "2026-12-11",
    "blueprint": "ek_sg_wux_wal",
    "category": 208
+  },
+  {
+   "row": 23122,
+   "model": "ek_ca_hangx",
+   "label": "[envkit]Centennial Airport, Hangar",
+   "pack": "srn_envprop",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/centennial-airport-game.json",
+   "provenance": "Centennial Airport hangar, built in code (`srn_t_common`, `srn_t_dgt04`, `srn_t_udp1`, `srn_envprop`, `srn_2da`; 2026-12-11)",
+   "added": "2026-12-11",
+   "blueprint": "ek_ca_hangx",
+   "category": 217
   }
  ],
  "tileGroups": [
@@ -5897,6 +5909,31 @@
    ]
   },
   {
+   "tileset": "dgt04",
+   "group": 69,
+   "name": "CA_Hangar",
+   "label": "Centennial Airport Hangar 2x2",
+   "rows": 2,
+   "columns": 2,
+   "tiles": [
+    575,
+    576,
+    577,
+    578
+   ],
+   "models": [
+    "ek_ca_hang_t00",
+    "ek_ca_hang_t01",
+    "ek_ca_hang_t10",
+    "ek_ca_hang_t11"
+   ],
+   "pack": "srn_t_common",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/centennial-airport-game.json",
+   "provenance": "Centennial Airport hangar, built in code (`srn_t_common`, `srn_t_dgt04`, `srn_t_udp1`, `srn_envprop`, `srn_2da`; 2026-12-11)",
+   "added": "2026-12-11"
+  },
+  {
    "tileset": "udp1",
    "group": 106,
    "name": "Stuffer_Shack",
@@ -6426,6 +6463,31 @@
    "source": "tools/envkit/sets/shiawase-barrens-game.json",
    "provenance": "Shiawase Barrens Power Station tile group (`srn_t_common`, `srn_t_dgt04`, `srn_t_udp1`; 2026-11-17)",
    "added": "2026-11-17"
+  },
+  {
+   "tileset": "udp1",
+   "group": 117,
+   "name": "CA_Hangar",
+   "label": "Centennial Airport Hangar 2x2",
+   "rows": 2,
+   "columns": 2,
+   "tiles": [
+    798,
+    799,
+    800,
+    801
+   ],
+   "models": [
+    "ek_ca_hang_t00",
+    "ek_ca_hang_t01",
+    "ek_ca_hang_t10",
+    "ek_ca_hang_t11"
+   ],
+   "pack": "srn_t_common",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/centennial-airport-game.json",
+   "provenance": "Centennial Airport hangar, built in code (`srn_t_common`, `srn_t_dgt04`, `srn_t_udp1`, `srn_envprop`, `srn_2da`; 2026-12-11)",
+   "added": "2026-12-11"
   }
  ],
  "terrainTiles": [
