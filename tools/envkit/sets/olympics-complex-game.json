@@ -35,6 +35,22 @@
     "sound": 28,
     "category": 217
    }
+  },
+  "ek_oc_snow": {
+   "source": "built/snowflake-plaque",
+   "height": 1.6,
+   "lift": 2.6,
+   "colour": 1024,
+   "measuredAt": {
+    "height": 1.6,
+    "lift": 2.6
+   },
+   "placeable": {
+    "label": "Snowflake Wall Plaque",
+    "sound": 28,
+    "category": 208,
+    "light": null
+   }
   }
  }
 }
