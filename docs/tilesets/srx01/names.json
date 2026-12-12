@@ -2222,7 +2222,7 @@
   "categories": [
    {
     "name": "Signs and Screens",
-    "blueprints": 85
+    "blueprints": 86
    },
    {
     "name": "Lights",
@@ -2258,7 +2258,7 @@
    },
    {
     "name": "Building Parts",
-    "blueprints": 29
+    "blueprints": 32
    },
    {
     "name": "Shop and Workshop Fittings",
@@ -4092,6 +4092,26 @@
     "resref": "ek_ca_hangx",
     "name": "Centennial Airport, Hangar",
     "to": "Shadowrun City > Building Parts"
+   },
+   {
+    "resref": "ek_ca_custx",
+    "name": "Centennial Airport, Customs and Cargo",
+    "to": "Shadowrun City > Building Parts"
+   },
+   {
+    "resref": "ek_us_wingx",
+    "name": "Union Station, Wing",
+    "to": "Shadowrun City > Building Parts"
+   },
+   {
+    "resref": "ek_oc_aptsx",
+    "name": "Apartment Block, Five Storeys",
+    "to": "Shadowrun City > Building Parts"
+   },
+   {
+    "resref": "ek_oc_snow",
+    "name": "Snowflake Wall Plaque",
+    "to": "Shadowrun City > Signs and Screens"
    }
   ]
  },
