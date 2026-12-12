@@ -64,7 +64,7 @@
   "evo-clinic-pylon-sign": {
    "shape": "sign", "of": "evo-clinic/pylon-sign", "mount": "ground", "size": [1.2, 0.35, 2.5], "lit": "face", "base": [1.4, 0.55, 0.12],
    "reference": "evo-clinic--pylon-sign-s101-b0.png",
-   "front": [[0.16, 0.107], [0.81, 0.105], [0.81, 0.873], [0.16, 0.897]]
+   "front": [[0.16, 0.107], [0.81, 0.105], [0.81, 0.873], [0.16, 0.897]], "slant": true
   },
   "evo-clinic-wall-sign": {
    "shape": "sign", "of": "evo-clinic/wall-sign", "mount": "wall", "size": [3.0, 0.25, 1.3], "lit": "face",

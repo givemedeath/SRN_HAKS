@@ -163,6 +163,17 @@ class SignsTest(unittest.TestCase):
             draw.line([(20, row + rise / 2), (380, row - rise / 2)], fill=(235, 235, 240), width=6)
         self.assertGreaterEqual(abs(signs.lean(np.asarray(keystone, float) / 255)[0]), signs.LEAN)
         self.assertEqual(signs.lean(np.ones((4, 400, 3)), 100.0), (0.0, 1.0))  # too thin to read
+        # A steep lean is found (the search stopped at five degrees, where an eight-degree lean sharpened too little), and
+        # a wide face is read by its short side with nothing brought in from outside it by the shear.
+        steep = Image.new('RGB', (600, 300), (30, 34, 48)); draw = ImageDraw.Draw(steep)
+        for row in (90, 150, 210):
+            draw.line([(30, row + 40), (570, row - 40)], fill=(235, 235, 240), width=6)  # 8.4 degrees
+        self.assertGreater(abs(signs.lean(np.asarray(steep, float) / 255)[0]), 7.0)
+        wide = Image.new('RGB', (1160, 200), (30, 34, 48)); draw = ImageDraw.Draw(wide)
+        for row in (70, 130):
+            draw.line([(40, row + 40), (1120, row - 40)], fill=(235, 235, 240), width=8)  # 4.2 degrees on a 5.8:1 face
+        self.assertGreaterEqual(abs(signs.lean(np.asarray(wide, float) / 255)[0]), 3.5)
+        self.assertGreaterEqual(abs(signs.lean(np.asarray(wide.resize((1500, 100)), float) / 255)[0]), signs.LEAN)  # 15:1, still read
 
     def test_a_neon_sign_with_no_bright_tubes_is_refused(self):
         """A sign lit as neon glows only where its face is bright and coloured. One with pale lettering alone stood

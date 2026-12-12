@@ -68,6 +68,8 @@ NEON_LEAST = 0.02
 # "as if the texture from the angled reference image was applied directly to a flat face"). A face whose lines lean
 # LEAN degrees or more, and read LEAN_GAIN times sharper once levelled, is refused; `slant` says the lean is the design's.
 LEAN, LEAN_GAIN = 1.0, 1.08
+LEAN_MOST = 10.0  # the steepest lean looked for, in degrees: a lean past 5, the first limit, sharpened too little there to be told
+LEAN_SHORT, LEAN_LONG, LEAN_LEAST = 160, 1600, 24  # pixels a face is read at: its short side, the most of its long side, and the least short side read
 FACE = {'gain': 0.4}  # a lit panel's whole face, dimmed: at full strength its picture washes out by night
 # A screen's whole face at full strength: a dark screen of small type (the Union Station departures board) lit as a
 # face was all but dark in the game by night (2026-12-11), and a device's screen glows (user, 2026-11-10).
@@ -272,24 +274,35 @@ def lean(face, shape=None):
     from PIL import Image
     grey = Image.fromarray((np.asarray(face, float).mean(axis=2).clip(0, 1) * 255).astype(np.uint8))
     shape = grey.width / grey.height if shape is None else float(shape)
-    grey = grey.resize((320, max(1, round(320 / shape))) if shape >= 1 else (max(1, round(320 * shape)), 320), Image.Resampling.BILINEAR); width, height = grey.size
-    if min(width, height) < 24:
+    # Its short side at LEAN_SHORT pixels, where a line of lettering is a few rows: at 320 on the long side a wide wall
+    # sign was 55 rows tall. The long side stops at LEAN_LONG, and a strip then under LEAN_LEAST on its short side is not read.
+    wide = shape >= 1; long = min(LEAN_LONG, round(LEAN_SHORT * (shape if wide else 1 / shape))); short = round(long / (shape if wide else 1 / shape))
+    if short < LEAN_LEAST:
         return 0.0, 1.0
+    width, height = (long, short) if wide else (short, long)
+    # A shear moves the ends of the face up and down, by more rows than a wide face keeps clear above and below what
+    # is read: the black a shear brings in from outside the picture then blurred every angle but none. So the picture
+    # is first padded above and below with its own edge rows, which a shear moves without making a line of them.
+    pad = int(np.ceil(width / 2 * np.tan(np.radians(LEAN_MOST)))) + 1
+    tall = Image.fromarray(np.pad(np.asarray(grey.resize((width, height), Image.Resampling.BILINEAR)), ((pad, pad), (0, 0)), mode='edge'))
+    parts = ((0.15, 0.85), (0.1, 0.55), (0.45, 0.9))
 
-    def sharp(angle, low, high):
+    def sharp(angle):
+        """[(how sharply the rows read, how much runs across them)] of the three parts, with the face sheared by `angle`."""
         slope = np.tan(np.radians(angle))
-        turned = grey.transform((width, height), Image.Transform.AFFINE, (1, 0, 0, slope, 1, -slope * width / 2), Image.Resampling.BILINEAR)
-        part = np.asarray(turned, float)[int(height * low):int(height * high), int(width * 0.1):int(width * 0.9)]
-        rows = np.abs(np.diff(part, axis=0)).sum(axis=1)
-        return float((rows ** 2).sum() * len(rows) / max(rows.sum() ** 2, 1e-9)), float(rows.sum() / max(part.size, 1))
-    worst = (0.0, 1.0); angles = np.arange(-5, 5.01, 0.5)
-    for low, high in ((0.15, 0.85), (0.1, 0.55), (0.45, 0.9)):
-        level, lines = sharp(0.0, low, high)
-        if lines < 1.0:  # under one grey level a pixel: nothing runs across it
+        turned = np.asarray(tall.transform(tall.size, Image.Transform.AFFINE, (1, 0, 0, slope, 1, -slope * width / 2), Image.Resampling.BILINEAR), float)
+        found = []
+        for low, high in parts:
+            part = turned[pad + int(height * low):pad + int(height * high), int(width * 0.1):int(width * 0.9)]; rows = np.abs(np.diff(part, axis=0)).sum(axis=1)
+            found.append((float((rows ** 2).sum() * len(rows) / max(rows.sum() ** 2, 1e-9)), float(rows.sum() / max(part.size, 1))))
+        return found
+    level = sharp(0.0); angles = np.arange(-LEAN_MOST, LEAN_MOST + 0.01, 0.5); found = [sharp(angle) for angle in angles]; worst = (0.0, 1.0)
+    for index in range(len(parts)):
+        if level[index][1] < 1.0:  # under one grey level a pixel: nothing runs across it
             continue
-        found = [sharp(angle, low, high)[0] for angle in angles]; best = int(np.argmax(found))
-        if found[best] > level and found[best] / level >= LEAN_GAIN and abs(angles[best]) > abs(worst[0]):
-            worst = (float(angles[best]), found[best] / level)
+        best = max(range(len(angles)), key=lambda one: found[one][index][0]); gain = found[best][index][0] / level[index][0]
+        if gain >= LEAN_GAIN and abs(angles[best]) > abs(worst[0]):
+            worst = (float(angles[best]), gain)
     return worst
 
 

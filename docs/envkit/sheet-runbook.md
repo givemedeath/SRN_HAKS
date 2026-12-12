@@ -233,7 +233,8 @@ A word the sheet draws differently needs the note to say it replaces the source'
   are drawn at an angle: the corners are the true corners of the flat face, not a rectangle round it, or the lettering
   slopes on the sign in the game (some forty signs did, 2026-12-11). A face whose lines lean a degree or more on the sign,
   across its middle or across either half, is refused when built; `"slant": true` is for a design that is itself
-  diagonal (the Horizon pylon, the Penrose totem, the T-Bird pylon's rising wordmark). The corners are read off the
+  diagonal (the Horizon pylon, the Penrose totem, the T-Bird pylon's rising wordmark, the Evo pylon's slanting band);
+  it turns the check off for the whole face, so look at such a sign's other lines yourself. Leans up to ten degrees are looked for. The corners are read off the
   picture by hand and moved until the build passes and the lettering reads level in `envkit view`; the scratch solver
   that settled the first sixty-two (`square/solve.py`, `solve2.py`) is in the archive
   `envkit-signs-worktree-ignored-2026-12-11-v1`, not in the repository. A plinth's
