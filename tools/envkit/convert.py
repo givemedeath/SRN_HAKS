@@ -975,16 +975,21 @@ def boarded(vertices, normals, uvs, faces, parts, size):
     for part in parts:
         label = str(part.get('part', part['box'])); found = wall(vertices, faces, part)
         require(found is not None, 'Nothing in the box of a board faces the way it states: ' + label); normal, level = found
-        require(abs(normal[2]) < 0.7, 'A board is an upright wall: ' + label)
+        way = np.asarray(part['facing'], float); way /= np.linalg.norm(way)
+        require(abs(normal[2]) < 0.7 and abs(way[2]) < 0.7, 'A board is an upright wall: ' + label)
         low, high = np.sort(np.asarray(part['box'], float), axis=0)
         lies = np.all((middle >= low) & (middle <= high), axis=1) & (np.abs(corners @ normal - level) <= DECAL_PLANE).all(1)
         require(bool(lies.any()), "No face in a board's box lies in its wall's plane: " + label)
         on = lies & ((corners >= low - 0.01) & (corners <= high + 0.01)).all((1, 2)) & ~gone
-        right = np.cross([0.0, 0.0, 1.0], normal); right /= np.linalg.norm(right); top = np.cross(normal, right)
+        # The box's rectangle as someone facing the wall the way stated sees it, which is the rectangle its decal is
+        # drawn out to (`_decal`), dropped along that way on to the wall's own plane. Measured on the wall's own axes
+        # the box's depth came into its width: 1.4 cm on the Ares Depot's signs, and 0.8 m for a box 4.6 m deep on a
+        # wall turned 10 degrees (review, 2026-12-11).
+        right = np.cross([0.0, 0.0, 1.0], way); right /= np.linalg.norm(right); top = np.array([0.0, 0.0, 1.0])
         ends = np.array([[x, y, z] for x in (low[0], high[0]) for y in (low[1], high[1]) for z in (low[2], high[2])])
-        spans = [(float((ends @ axis).min()), float((ends @ axis).max())) for axis in (right, top)]  # the box's rectangle, as a decal's is (`_decal`)
+        spans = [(float((ends @ axis).min()), float((ends @ axis).max())) for axis in (right, top)]
         dense = max(float(np.median(picture_grain(vertices, uvs, faces[lies])[0])) * size, BOARD_DENSE)
-        boards.append((label, normal, level + BOARD_PROUD, right, top, spans, dense)); gone |= on
+        boards.append((label, normal, level + BOARD_PROUD, right, top, spans, dense, way)); gone |= on
     owned = glow.position_map(vertices, uvs, faces[~gone], size)[1]; cells = size // BOARD_CELL
     free = ~owned[:cells * BOARD_CELL, :cells * BOARD_CELL].reshape(cells, BOARD_CELL, cells, BOARD_CELL).any((1, 3))
 
@@ -1001,7 +1006,7 @@ def boarded(vertices, normals, uvs, faces, parts, size):
         return None
 
     added = {'vertices': [], 'normals': [], 'uvs': [], 'faces': []}; count = len(vertices)
-    for label, normal, level, right, top, spans, dense in boards:
+    for label, normal, level, right, top, spans, dense, way in boards:
         width, height = spans[0][1] - spans[0][0], spans[1][1] - spans[1][0]; laid = None
         for scale in BOARD_SCALES:
             grids = sorted(((rows * columns, rows, columns) for rows in range(1, BOARD_MOST + 1) for columns in range(1, BOARD_MOST + 1) if rows * columns <= BOARD_MOST))
@@ -1021,7 +1026,8 @@ def boarded(vertices, normals, uvs, faces, parts, size):
             free[row:row + tall, column:column + wide] = False; i, j = divmod(index, columns)  # the piece in row i from the top, column j from the left
             a = spans[0][0] + width * np.array([j, j + 1, j + 1, j]) / columns; b = spans[1][1] - height * np.array([i + 1, i + 1, i, i]) / rows
             x = column * BOARD_CELL + BOARD_PAD + across * np.array([0, 1, 1, 0]); y = row * BOARD_CELL + BOARD_PAD + up * np.array([1, 1, 0, 0])
-            added['vertices'].append(np.outer(a, right) + np.outer(b, top) + level * normal); added['normals'].append(np.tile(normal, (4, 1)))
+            flat = np.outer(a, right) + np.outer(b, top)  # at no depth: each corner is then moved along the way stated until it lies in the plane
+            added['vertices'].append(flat + np.outer((level - flat @ normal) / (way @ normal), way)); added['normals'].append(np.tile(normal, (4, 1)))
             added['uvs'].append(np.stack([x, y], 1) / size); added['faces'].append(np.array([[0, 1, 2], [0, 2, 3]]) + count); count += 4
     vertices = np.vstack([vertices, *added['vertices']]); normals = np.vstack([normals, *added['normals']]); uvs = np.vstack([uvs, *added['uvs']])
     faces = np.vstack([faces[~gone], *added['faces']]); used, local = np.unique(faces, return_inverse=True)
@@ -2027,8 +2033,8 @@ def retouch(image, vertices, uvs, faces, *, tone=None, recolour=(), paint=(), de
     draw for different companies is made once and reskinned). `recolour` turns one paint into another and keeps its
     wear: [{from, to, reach, least, box}], every texel (within `box`, if one is given) whose hue lies within `reach`
     degrees of that of `from` and whose saturation is at least `least` takes the hue of `to`, its saturation and its
-    brightness scaled as `to`'s are to `from`'s; it fades out over the last third of the reach, so an edge has no
-    fringe. A `to` with no hue of its own (a grey) takes the colour out. It comes after the tone and before the
+    brightness scaled as `to`'s are to `from`'s; it fades out over the last third of the reach and over the 0.1 of
+    saturation under `least`, so an edge has no fringe. A `to` with no hue of its own (a grey) takes the colour out. It comes after the tone and before the
     painting. `decal` lays a picture on a wall: [{box, facing, image, fit}], the texels within the box on faces that
     look within 60 degrees of `facing` showing `image` (a file of `sets/liveries`) as someone facing the wall sees it,
     upright, held whole within the box's face and centred (`fit` "contain"), or drawn out to all of it ("fill"); on a
@@ -2290,10 +2296,11 @@ def load_models(path):
     `reskin` names another model of the set that this one is, in another company's livery (user, 2026-12-10: a
     building several sheets draw for different companies is made once and reskinned, not generated again). Such an
     entry states no source or height: it is the other model's entry (`reskinned`) with its own `recolour`, `paint`,
-    `decal`, `copy`, `smooth` and `press` after the other's, its own `tone`, `lit` and `halo` in place of the other's where it
+    `decal`, `copy`, `smooth`, `press` and `board` after the other's, its own `tone`, `lit` and `halo` in place of the other's where it
     states them, and its own `tiles` group and label or `placeable` label. Its shape, boxes, fences and door are the
     other's, so both are the same mesh but for what `press` flattens (the other company's name modelled on a sign
-    board); it is converted, built and installed under its own name like any model."""
+    board) and what `board` lays in a sign board's place (`boarded`); it is converted, built and installed under its
+    own name like any model. The other's lit boxes fit the other's signs: a reskin whose sign faces differ states its own."""
     data = json.loads(Path(path).read_text(encoding='utf-8'))
     require(isinstance(data, dict) and set(data) == {'models'} and isinstance(data['models'], dict) and data['models'], 'A game set has exactly models')
     for name, model in list(data['models'].items()):

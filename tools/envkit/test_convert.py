@@ -280,6 +280,11 @@ class ConvertTests(unittest.TestCase):
         self.assertTrue((low >= convert.BOARD_PAD - 1e-6).all() and (high <= 1024 - convert.BOARD_PAD + 1e-6).all())
         with self.assertRaisesRegex(ValueError, 'faces the way'):
             convert.boarded(vertices, normals, uvs, faces, [{**part, 'facing': [0, -1, 0]}], 1024)
+        # On a wall turned 10 degrees from the way stated the panel is still the box's rectangle as its decal is drawn, dropped on to the wall (review, 2026-12-11).
+        yaw = np.radians(10); spin = np.array([[np.cos(yaw), -np.sin(yaw), 0], [np.sin(yaw), np.cos(yaw), 0], [0, 0, 1]])
+        points, _, _, kept = convert.boarded(vertices @ spin.T, normals @ spin.T, uvs, faces, [{'box': [[-1.5, -1.0, 0.0], [1.5, 1.0, 2.0]], 'facing': [0, 1, 0]}], 1024)
+        panel = points[kept[-2:]].reshape(-1, 3); np.testing.assert_allclose([panel[:, 0].min(), panel[:, 0].max()], [-1.5, 1.5], atol=1e-9)
+        np.testing.assert_allclose(panel @ (spin @ [0, 1, 0]), convert.BOARD_PROUD, atol=1e-9)  # in the wall's plane, proud of it
         with self.assertRaisesRegex(ValueError, 'no room'):  # a picture all of which is shown already
             convert.boarded(vertices, normals, np.array([[(3 - point[0]) / 5, (2 - point[2]) / 2] for point in vertices]), faces, [part], 64)
 

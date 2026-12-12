@@ -519,6 +519,11 @@ copies the made model's source for it.
   of the picture to itself, at 64 texels a metre or the wall's own if that is more. Every sign board that had
   lettering modelled on it takes one; a small plate (the pillar and tower emblems) does without. With `press`, this
   is how a reskin's mesh differs from the made model's.
+- `lit` is the reskin's own where its sign faces are not the made model's: a reskin that states none keeps the made
+  model's lit boxes, which fit the old sign (the three reskins lit the Ares sign's box, 40 cm short of the foot of
+  the new sign faces and 60 cm on to the frame beside them: user, 2026-12-11, "the lit portion of the sign is not
+  quite aligned"). State a box for each lit sign face, a few centimetres either side of its board, and every other
+  lit part of the made model again. `envkit view --lit` shows what they light.
 - Another company's mark is covered or taken out, never left: a decal over it (the sign boards; a plate with the
   emblem over each Ares triangle), `paint` under a decal that does not cover it all (the board is painted first,
   then the picture is held in it), or `paint` in the wall's own grey over a small mark (the faint triangle on a

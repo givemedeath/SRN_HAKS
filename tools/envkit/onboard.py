@@ -433,8 +433,8 @@ def audit(sets, sheets):
             plan = json.loads(path.read_text(encoding='utf-8'))
         except ValueError:
             continue
-        if isinstance(plan, dict) and (plan.get('building') or plan.get('pieces')):
-            planned.add(plan.get('set'))
+        if isinstance(plan, dict) and isinstance(plan.get('set'), str) and (plan.get('building') or plan.get('pieces')):
+            planned.add(plan['set'])
     for name, made in reskins.items():
         if len(made) > 1:
             out['reskin names two buildings'].append(f'{name}: {", ".join(made)}')

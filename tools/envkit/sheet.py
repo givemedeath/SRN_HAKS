@@ -84,6 +84,8 @@ def load_plan(path):
         (asset['kind'] == 'prop' and 'same' not in asset and name not in props) or (asset['kind'] == 'building' and name not in viewed)))
     reskins = []
     for other in sorted(path.parent.glob('*.json')):
+        if other.name.endswith(('-game.json', '-meshy.json')):  # a game set and a plan hold no views
+            continue
         try:
             held = json.loads(other.read_text(encoding='utf-8'))
         except ValueError:
