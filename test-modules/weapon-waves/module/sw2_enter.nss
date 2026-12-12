@@ -2,8 +2,8 @@
 void Equip(string tag,string name,int slot,int bow) {
  object actor=GetObjectByTag(tag);if(!GetIsObjectValid(actor)||GetLocalInt(actor,"SW2_EQUIPPED"))return;
  if(bow) {object ammo=CreateItemOnObject("sw2_arrow",actor,99);AssignCommand(actor,ActionEquipItem(ammo,INVENTORY_SLOT_ARROWS));}
- int count=1;if(name=="sr2273b8c"||name=="sr76c47acf")count=20;if(name=="sre9a211be_3"||name=="sr_cl36_1"||name=="sr_cl36_2"||name=="sr3ab64906_5"||name=="sr186f9abc_6"||name=="sr4ec98e3a_7"||name=="srade01f23_8"||name=="src3eaecaa_9"||name=="sr351213c4_9"||name=="srcd335c43_1") {object bullets=CreateItemOnObject("nw_wambu001",actor,99);AssignCommand(actor,ActionEquipItem(bullets,INVENTORY_SLOT_BULLETS));}
- if(name=="sra84e4660_5"||name=="sr6abe18c_6"||name=="sr32dc7d7e_7"||name=="sr65882fcd_8"||name=="srbba70b98_9"||name=="sr7eed1f39_9"||name=="src4eb1bc3_7"||name=="sr2dc3adcd_5"||name=="sred0a5532_6") {object bolts=CreateItemOnObject("nw_wambo001",actor,99);AssignCommand(actor,ActionEquipItem(bolts,INVENTORY_SLOT_BOLTS));}
+ int count=1;if(name=="sr2273b8c"||name=="sr76c47acf"||name=="srecbfcf53")count=20;if(name=="sre9a211be_3"||name=="sr_cl36_1"||name=="sr_cl36_2"||name=="sr3ab64906_5"||name=="sr186f9abc_6"||name=="sr4ec98e3a_7"||name=="srade01f23_8"||name=="src3eaecaa_9"||name=="sr351213c4_9"||name=="srcd335c43_1"||name=="sr69890a17_2"||name=="sr3aa24bdc_4"||name=="sr8ba6673d_3") {object bullets=CreateItemOnObject("nw_wambu001",actor,99);AssignCommand(actor,ActionEquipItem(bullets,INVENTORY_SLOT_BULLETS));}
+ if(name=="sra84e4660_5"||name=="sr6abe18c_6"||name=="sr32dc7d7e_7"||name=="sr65882fcd_8"||name=="srbba70b98_9"||name=="sr7eed1f39_9"||name=="src4eb1bc3_7"||name=="sr2dc3adcd_5"||name=="sred0a5532_6"||name=="srbe1ef226_8"||name=="srf18f52b3_5") {object bolts=CreateItemOnObject("nw_wambo001",actor,99);AssignCommand(actor,ActionEquipItem(bolts,INVENTORY_SLOT_BOLTS));}
  object item=CreateItemOnObject(name,actor,count);AssignCommand(actor,ActionEquipItem(item,slot));SetLocalInt(actor,"SW2_EQUIPPED",1);DelayCommand(0.5,SyncFirearm(actor));
 }
 void ReviewBody(object pc) {
@@ -88,6 +88,12 @@ CreateItemOnObject("sr2dc3adcd_5",pc);
 CreateItemOnObject("sred0a5532_6",pc);
 CreateItemOnObject("sr7cdc7982",pc);
 CreateItemOnObject("sr76c47acf",pc,20);
+CreateItemOnObject("sr69890a17_2",pc);
+CreateItemOnObject("sr3aa24bdc_4",pc);
+CreateItemOnObject("sr8ba6673d_3",pc);
+CreateItemOnObject("srbe1ef226_8",pc);
+CreateItemOnObject("srf18f52b3_5",pc);
+CreateItemOnObject("srecbfcf53",pc,20);
 CreateItemOnObject("sr_cl36_1",pc);SetLocalInt(pc,"SW2_ITEMS",1);}
 Equip("sw1_m0","sre9a211be_3",INVENTORY_SLOT_RIGHTHAND,0);
 Equip("sw1_f0","sre9a211be_3",INVENTORY_SLOT_RIGHTHAND,0);
@@ -215,5 +221,17 @@ Equip("sw15_m4","sr7cdc7982",INVENTORY_SLOT_RIGHTHAND,0);
 Equip("sw15_f4","sr7cdc7982",INVENTORY_SLOT_RIGHTHAND,0);
 Equip("sw16_m0","sr76c47acf",INVENTORY_SLOT_RIGHTHAND,0);
 Equip("sw16_f0","sr76c47acf",INVENTORY_SLOT_RIGHTHAND,0);
-SendMessageToPC(pc,"Sixty-three weapon/finish NPC pairs and inventory controls supplied. Cougar/Colt reviewers stand in the southern row; all pairs are in the selector. Bow arrows use native consumption only. Client/gameplay acceptance remains pending.");if(!GetLocalInt(GetModule(),"SW_REVIEW_STARTED")){SetLocalInt(GetModule(),"SW_REVIEW_STARTED",1);DelayCommand(3.0,ExecuteScript("c",GetModule()));}
+Equip("sw17_m0","sr69890a17_2",INVENTORY_SLOT_RIGHTHAND,0);
+Equip("sw17_f0","sr69890a17_2",INVENTORY_SLOT_RIGHTHAND,0);
+Equip("sw17_m1","sr3aa24bdc_4",INVENTORY_SLOT_RIGHTHAND,0);
+Equip("sw17_f1","sr3aa24bdc_4",INVENTORY_SLOT_RIGHTHAND,0);
+Equip("sw17_m2","sr8ba6673d_3",INVENTORY_SLOT_RIGHTHAND,0);
+Equip("sw17_f2","sr8ba6673d_3",INVENTORY_SLOT_RIGHTHAND,0);
+Equip("sw17_m3","srbe1ef226_8",INVENTORY_SLOT_RIGHTHAND,0);
+Equip("sw17_f3","srbe1ef226_8",INVENTORY_SLOT_RIGHTHAND,0);
+Equip("sw17_m4","srf18f52b3_5",INVENTORY_SLOT_RIGHTHAND,0);
+Equip("sw17_f4","srf18f52b3_5",INVENTORY_SLOT_RIGHTHAND,0);
+Equip("sw18_m0","srecbfcf53",INVENTORY_SLOT_RIGHTHAND,0);
+Equip("sw18_f0","srecbfcf53",INVENTORY_SLOT_RIGHTHAND,0);
+SendMessageToPC(pc,"Sixty-nine weapon/finish NPC pairs and inventory controls supplied. Cougar/Colt reviewers stand in the southern row; all pairs are in the selector. Bow arrows use native consumption only. Client/gameplay acceptance remains pending.");if(!GetLocalInt(GetModule(),"SW_REVIEW_STARTED")){SetLocalInt(GetModule(),"SW_REVIEW_STARTED",1);DelayCommand(3.0,ExecuteScript("c",GetModule()));}
 }

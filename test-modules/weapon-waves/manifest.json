@@ -22,13 +22,13 @@
   "weaponBlueprintCopies": 0,
   "releasePublication": {
     "path": "docs/items/approved-weapons-v1.json",
-    "sha256": "76a28faf05ccea182dbc511957d0b335433dfef3453684f38f3f61b7f15262ec"
+    "sha256": "f70bbb6ebb3cb15f3677c3784713d7e093eaad983dc44daf74f482c9202d4e50"
   },
   "resources": [
     {
       "path": "test-modules/weapon-waves/module/c.ncs",
-      "sha256": "306bbee429255f284908f09d4adbb115115336203b863387ea02f50a90770741",
-      "bytes": 11443
+      "sha256": "626971a4f5b3e2cbdf4b78c525e3190ceefc1d54d309e5bd457246a03e10781f",
+      "bytes": 11695
     },
     {
       "path": "test-modules/weapon-waves/module/c.nss",
@@ -92,8 +92,8 @@
     },
     {
       "path": "test-modules/weapon-waves/module/sr_it_floor.git",
-      "sha256": "b46f046b2cf35f8f78a0f3e3a733515cb0c012cd7b85eec579d082cc8a1e196c",
-      "bytes": 322896
+      "sha256": "e11acc3ee09f2f671cabe9dda357c5faedf598d859fe8136fdf011235d7164c8",
+      "bytes": 353544
     },
     {
       "path": "test-modules/weapon-waves/module/sr_it_hb.ncs",
@@ -212,13 +212,13 @@
     },
     {
       "path": "test-modules/weapon-waves/module/sw2_enter.ncs",
-      "sha256": "241b5c650592abb44e74bcfccc1d27b5c5b5d87b601b02a996f8ac199f325b07",
-      "bytes": 12373
+      "sha256": "552b31dc4da13e610bca2b26cee956b4b46cd1ee85b11fe581a068225c29297d",
+      "bytes": 13510
     },
     {
       "path": "test-modules/weapon-waves/module/sw2_enter.nss",
-      "sha256": "2f5816e7f65ab42fdbb77bf1c60154c214f45581c43797c2c29a57722e64feca",
-      "bytes": 12521
+      "sha256": "35c9d00b8403e80c0d97b012226f4e297c2b787f1d7e4583e682e5dde1720248",
+      "bytes": 13619
     },
     {
       "path": "test-modules/weapon-waves/module/sw2_f0.utc",
@@ -332,8 +332,8 @@
     },
     {
       "path": "test-modules/weapon-waves/module/sw_review.ncs",
-      "sha256": "e27d54042b698123aa3b67601369ada5b5b038629f34a332abe68a17b9b173f6",
-      "bytes": 1734
+      "sha256": "75e3e5d7ab8c3c123b190ba5372c03015af7339258c301ac0a5637f9e161663e",
+      "bytes": 1860
     },
     {
       "path": "test-modules/weapon-waves/module/sw_review.nss",
@@ -487,8 +487,8 @@
     },
     {
       "path": "test-modules/weapon-waves/module/sw_pairs.nss",
-      "sha256": "b4a5faf37a19fc524394cd002fa4517d24bc372fc6a7011022b4713af6bb4a75",
-      "bytes": 1079
+      "sha256": "b3feb36ed67d3134045d806f629672085feb3cdd629cfa82e1483d6d4f2bed6e",
+      "bytes": 1189
     },
     {
       "path": "test-modules/weapon-waves/module/sw7_f0.utc",
@@ -859,10 +859,70 @@
       "path": "test-modules/weapon-waves/module/sw16_m0.utc",
       "sha256": "aa67d1c6f3123deba284284147c866ba9b3805400ed7818875049746654394dd",
       "bytes": 4133
+    },
+    {
+      "path": "test-modules/weapon-waves/module/sw17_f0.utc",
+      "sha256": "a9ea505cb3b95100adf41cc009f77cb1d633c30aa92cd627f0fe26a78f3f4954",
+      "bytes": 4145
+    },
+    {
+      "path": "test-modules/weapon-waves/module/sw17_f1.utc",
+      "sha256": "5c628abece390ee741bcef6cd5ad5e44b2fe1ec5c3c9d6628c1f04841f07dfac",
+      "bytes": 4145
+    },
+    {
+      "path": "test-modules/weapon-waves/module/sw17_f2.utc",
+      "sha256": "cdf34dfdb33e97cb74e6f40fa3ff6163844e493f5f9e0917c3e7359ee473efe5",
+      "bytes": 4146
+    },
+    {
+      "path": "test-modules/weapon-waves/module/sw17_f3.utc",
+      "sha256": "b06348d23f7524883b90b1e589452d0709ca9a802d6289997d1e8f5093bcffc3",
+      "bytes": 4140
+    },
+    {
+      "path": "test-modules/weapon-waves/module/sw17_f4.utc",
+      "sha256": "78133a2067f06becff9b0521af27a5cda1f06ad70a3f41a2178c754e85e8e734",
+      "bytes": 4146
+    },
+    {
+      "path": "test-modules/weapon-waves/module/sw17_m0.utc",
+      "sha256": "2c8b7f047f5c0c4a1b08a0ca09b05c11d6be5b5dd88fec6663993ce26894876f",
+      "bytes": 4143
+    },
+    {
+      "path": "test-modules/weapon-waves/module/sw17_m1.utc",
+      "sha256": "80f94454b429970adaa979082e203f0d2f459276de3a2fecf6be1181323d6f8c",
+      "bytes": 4143
+    },
+    {
+      "path": "test-modules/weapon-waves/module/sw17_m2.utc",
+      "sha256": "6f8454f5702b95a5af1423979d8c59f02ce1bc8676f83eb9184ce59f6ff29712",
+      "bytes": 4144
+    },
+    {
+      "path": "test-modules/weapon-waves/module/sw17_m3.utc",
+      "sha256": "159205830332c9afe011802bcefc623a994ede1e9b4a913e39ebf00c4610f7e0",
+      "bytes": 4138
+    },
+    {
+      "path": "test-modules/weapon-waves/module/sw17_m4.utc",
+      "sha256": "50155d4437a10b05234e714ac63faf27fb68aeeafd4c1a3d1ed324ea57554256",
+      "bytes": 4144
+    },
+    {
+      "path": "test-modules/weapon-waves/module/sw18_f0.utc",
+      "sha256": "f925d0be05c7c5f3edf9c8ddca8d3c219c93bde6f1ada6aefa0cba65fb6c5d79",
+      "bytes": 4136
+    },
+    {
+      "path": "test-modules/weapon-waves/module/sw18_m0.utc",
+      "sha256": "eefa6715fb8c3e5804510859d5a467facc4967333ca427485553ec155a323a62",
+      "bytes": 4134
     }
   ],
   "originalApprovalCommit": "5b105893bf187529c84bd0a81ebca9fe0d5e4447",
-  "reviewerPairs": 63,
-  "reviewerNPCs": 126,
+  "reviewerPairs": 69,
+  "reviewerNPCs": 138,
   "initialPair": "Cougar Fineblade Knife"
 }
