@@ -240,7 +240,7 @@ def mesh(spec):
 
 def lit(spec):
     """The lit boxes of the sign as it is built, as a game set states them: the picture where the set says it is lit
-    (the whole face of a lit panel, the bright tubes of a neon sign), and the light under its lamp bar. A box holds
+    (the whole face of a lit panel or a screen, the bright tubes of a neon sign), and the light under its lamp bar. A box holds
     every texel within it, its bounds too, so each stops short of what meets the picture: a box to the panel's very
     edges lit its plain edges and the top of its plinth, and a lamp's box that began on the face lit the strip of the
     picture under the bar. The boxes are on the model as `mesh` gives it,
@@ -355,8 +355,8 @@ def maps(spec, image, name='sign'):
 
 def build(name, spec, references, output):
     """Write the sign into the fresh folder `output`: model.glb, its maps as `texture_0_<map>.png` (`local.MAPS`) and
-    built.json, which records its measures, its `height` and `lit` boxes for the game set (the set's own `lit`, face
-    or neon, is kept as `litAs`), its reference's hash and each file's. Returns that record."""
+    built.json, which records its measures, its `height` and `lit` boxes for the game set (the set's own `lit`, face,
+    screen or neon, is kept as `litAs`), its reference's hash and each file's. Returns that record."""
     from PIL import Image
     check(name, spec); source = Path(references) / spec['reference']
     require(source.is_file(), 'Reference missing: ' + str(source))

@@ -1924,7 +1924,8 @@ reference image was applied directly to a flat face"): most references are drawn
 been cut from a rough rectangle instead of the true corners of the flat face, which left their lettering sloping.
 The corners of sixty-two faces were settled until their lines run level, every sign was built and converted again,
 and its maps replaced in the pack; models, rows and blueprints are as they were. A face whose lines lean is now
-refused when built. The Union Station departures board, all but dark by night as a dimmed face, glows at full
+refused when built; the check is off for four whose lean is their design (the Evo pylon's slanting band, the Horizon
+pylon, the Penrose totem and the T-Bird pylon's rising wordmark). The Union Station departures board, all but dark by night as a dimmed face, glows at full
 strength as a screen. All sixty-three were then seen in the client from the converted files by day, and the
 thirty-one lit ones by night; nothing was checked from the pack's files, and the look is the operator's to approve.
 
