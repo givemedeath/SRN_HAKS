@@ -64,12 +64,20 @@ class ShedTests(unittest.TestCase):
         self.assertGreater(past, 0.0); inside = shed.gable(wide, high, spec())
         self.assertFalse(((colour.min(axis=2) > 0.6) & inside)[high // 10:].any())  # no white is left inside the wall
 
+    def test_background_along_the_foot_and_at_the_peak_is_filled_over(self):
+        deep = spec(); deep['faces']['front']['corners'] = [[0.1, 0.4], [0.9, 0.4], [0.9, 0.92], [0.1, 0.92]]; deep['faces']['front']['peak'] = [0.5, 0.08]
+        with tempfile.TemporaryDirectory() as folder:  # the foot and the peak are stated a little past the drawn ones
+            pictures(folder); colour, past = shed.face_picture('front', deep, Image.open(Path(folder) / 'front.png'))
+        high, wide = colour.shape[:2]; inside = shed.gable(wide, high, deep)
+        self.assertGreater(past, 0.0); self.assertFalse(((colour.min(axis=2) > 0.6) & inside).any())  # white at neither
+
     def test_a_steep_gable_has_no_background_at_its_peak(self):
-        steep = spec(size=[2.0, 8.0, 3.0, 9.0]); steep['faces']['front']['corners'] = [[0.1, 0.7], [0.9, 0.7], [0.9, 0.95], [0.1, 0.95]]
-        across = np.linspace(0, 255, 400).astype(np.uint8)[None, :, None].repeat(400, 0).repeat(3, 2)  # a picture that differs from column to column
-        colour, _ = shed.face_picture('front', steep, Image.fromarray(across)); high, wide = colour.shape[:2]
+        steep = spec(size=[2.0, 8.0, 3.0, 9.0])  # its peak lies far above the drawn one, and above the picture
+        with tempfile.TemporaryDirectory() as folder:
+            pictures(folder); colour, _ = shed.face_picture('front', steep, Image.open(Path(folder) / 'front.png'))
+        high, wide = colour.shape[:2]
         self.assertFalse(shed.gable(wide, high, steep)[0].any())  # an even number of pixels across, so its top row holds no wall at all
-        self.assertTrue(np.allclose(colour[:shed.INSET + 1], colour[:shed.INSET + 1, wide // 2][:, None]))  # and is the middle column, not the picture as drawn
+        top = colour[:shed.INSET + 1]; self.assertTrue((top[..., 0] > 0.6).all() and (top[..., 1] < 0.4).all())  # and is wall all the same
 
     def test_a_flat_elevation_is_taken_by_its_subject(self):
         with tempfile.TemporaryDirectory() as folder:

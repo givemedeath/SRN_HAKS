@@ -39,6 +39,7 @@ PAD = 8  # pixels of a face's own edge repeated round it, so that a filtered sam
 INSET = 2  # pixels kept off a face's edge
 FACES = ('front', 'rear', 'side', 'roof')
 BACKGROUND = 0.01  # the most of a face that may be its picture's background
+RIM = 3  # pixels of a face next to background that count as background when it is filled over
 
 
 def measures(spec):
@@ -121,7 +122,8 @@ def gable(wide, high, spec):
 def face_picture(name, spec, image):
     """(colour, background) of one face at its size in the maps: the face pulled out of `image` as an array (0-1), and
     the share of it that is the picture's plain background. A gable wall is filled out past its roof lines, and over
-    any background left under them, with the wall beside it, so that no background lies along the eaves."""
+    any background left under them, with the wall beside it, and background along the top or the foot of any face with
+    the wall over or under it, so that none lies along an edge."""
     from PIL import Image
     spots, _ = layout(spec); _, _, wide, high = spots[name]; face = spec['faces'][name]; quad = _corners(image, face)
     top = high * (spec['size'][3] - spec['size'][2]) / spec['size'][3] if name in ('front', 'rear') else 0.0
@@ -132,6 +134,19 @@ def face_picture(name, spec, image):
     ground = _carry(Image.fromarray((~local.subject(image)).astype(np.uint8) * 255, 'L'), quad, target, wide, high, Image.Resampling.BILINEAR, fill=255) > 0.5  # past the picture's edge there is no wall either
     inside = gable(wide, high, spec) if name in ('front', 'rear') else np.ones((high, wide), bool)
     past = float((ground & inside).sum() / inside.sum())
+    # Specks the background's fill did not reach are background too, not wall to fill from, and so is the soft rim of
+    # a drawing's edge, a few pixels of the background's colour.
+    from scipy import ndimage
+    ground = ndimage.binary_dilation(~local.islands(~ground), iterations=RIM)
+    # Background that reaches in from the top or the foot of the face, where the plane sets an edge past the drawn
+    # one, is filled over from the wall next to it, column by column, before a gable's rows are filled out sideways (the
+    # hangar's front wall kept a white band along its foot and its rear gable a white peak, 2026-12-11).
+    above = np.cumprod(ground, axis=0).sum(axis=0); below = np.cumprod(ground[::-1], axis=0).sum(axis=0); step = max(INSET, high // 100)
+    held = above + below < high  # a column that is background from end to end has no wall to fill it from
+    upper = np.where(held & (above > 0), above + step, 0); lower = np.where(held & (below > 0), high - 1 - below - step, high - 1)
+    upper, lower = np.minimum(upper, np.maximum(lower, above)), np.maximum(lower, np.minimum(upper, high - 1 - below))
+    rows = np.clip(np.arange(high)[:, None].repeat(wide, 1), upper[None, :], lower[None, :]); colour = np.take_along_axis(colour, rows[..., None].repeat(3, 2), axis=0)
+    ground = np.take_along_axis(ground, rows, axis=0)
     if name in ('front', 'rear'):  # each row's wall carried out to the picture's edges
         # The wall of a row is what lies under the roof lines and is not the picture's background: where the plane sets a
         # roof line above the drawn one, the background between them is filled over as well (the hangar's rear gable

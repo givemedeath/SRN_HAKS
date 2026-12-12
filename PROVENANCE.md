@@ -1832,13 +1832,14 @@ The four pictures, by sha256: front `d2492cd0d951bb9064cdcf0bac47ef3ed012b97a00d
 (1821 x 864) `7544bb7f600ebb410fc9179bb9299cbee4fb26e73238c1651db2843c74513bd7`. The model folder built from them
 (4096 pixels, 131.2 a metre, before the game step halves its maps): `model.glb`
 `2d6ab1ede438a51394a87b9ece71132ff2e4ce5f50c51d76315990a9f1c75002`, colour
-`a43f04e0c66fd92f6d8a4949f5bc22fc8b81650f9fff4343b8f96519f06c0de4`, relief
-`0899893c782033a421801886b6d210dc1d1bf122265a5fb7d9a443b4f516f306`; the builder gives the same again from the same
+`61875856497b26b96053dbf4b7ddcae7b5779bd038a609658d811b3f9395b55e`, relief
+`1a71acaf43cb1fe2754d874df51ad7ffe75cdb3fb85d586450bd382f97907de6`; the builder gives the same again from the same
 pictures (checked 2026-12-11).
 
 The maps were made again the same day after a review: the first build left a white line of the rear picture's
 background, about 4 cm wide, along the rear gable's rakes, and the builder now fills over background left under a
-roof line. The hashes above are the second build's; seen in the client by day from the front, the rear and the side.
+roof line. A third build followed for the same reason: a white band along the front wall's foot and a white fleck at
+the rear peak, filled over as well. The hashes above are the third build's.
 
 Checked in the client on 2026-12-11: the placeable by day from the front, the rear and the side, and the group in
 the city tileset with walkers sent to its door and round it. Not checked: the suburb tileset, the night, the door's

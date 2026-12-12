@@ -375,7 +375,11 @@ another. `tools/envkit/shed.py` builds it exact instead of generating it (user, 
 code-built trial"): four measures (`"size": [width, depth, eave, ridge]`, sized by its door) and a picture for each
 of four faces. The front and the rear are pulled square out of the building's two references from the corners of
 each wall's rectangle, eave to foot, clockwise from the top left as fractions of the picture; the gable above is the
-same plane carried up, steadied by its `peak` where the four corners leave it off centre. The side wall and one roof
+same plane carried up, steadied by its `peak` where the four corners leave it off centre. Corners are never quite on
+the drawn edges, so the builder fills over the background the plane takes in along a roof line, at the peak and along
+the foot with the wall next to it (the hangar's first builds kept a white line along the rear rakes and a white band
+along the front wall's foot, 2026-12-11); a face more than 1% background is refused ("move its corners in"), and
+what the plane carries in from past the picture's edge counts as background. The side wall and one roof
 slope are flat elevations drawn for the purpose with the Codex CLI from the two references (square on, the face
 filling the picture on white): a reference shows them too slanted to read. One side picture paints both side walls
 and one roof picture both slopes. The result is a model folder as `built` writes one (`model.glb`, four 4096 pixel
