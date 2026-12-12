@@ -1370,6 +1370,9 @@ def apart(vertices, faces, frames, bones, matrix, marks, under, rest, panel=PANE
         level = np.ceil(along[ring].max() * ROWS + tube[0]) / ROWS
         kept = along[whole].min(axis=1) >= level - 0.25 / ROWS
         require(kept.any(), f'{side} sleeve: no ring past where it parts')
+        # its largest piece alone: a stray strip past the ring left a second rim there (pfd2's open jacket, 2026-12-12)
+        piece = _pieces(whole[kept], len(vertices))
+        kept[np.flatnonzero(kept)[piece != np.bincount(piece).argmax()]] = False
         own, old = whole[kept], whole[~kept]
         used = np.unique(own)
         share = matrix[used].copy()
@@ -1400,8 +1403,8 @@ def apart(vertices, faces, frames, bones, matrix, marks, under, rest, panel=PANE
         # had any surface (so standing it looks the same) and as the rim where it had none, kept inside the trunk there
         source_of = np.concatenate(sources)
         found = [loop for loop in loops(moved[own]) if abs(float(along[source_of[loop]].mean()) - level) < 0.5 / ROWS]
-        require(len(found) == 1, f'{side} sleeve: {len(found)} rims at its kept ring')
-        loop = found[0]
+        require(len(found) > 0, f'{side} sleeve: no rim at its kept ring')
+        loop = max(found, key=len)
         rim = np.concatenate(points)[loop]
         joint, elbow = (np.asarray(rest[side + name], float)[:3, 3] for name in ('bicep_g', 'forearm_g'))
         axis = _unit(elbow - joint)
