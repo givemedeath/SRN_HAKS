@@ -31,6 +31,10 @@ class ScriptTests(unittest.TestCase):
         self.assertLess(text.index('void ItkStart(int index)'), text.index('void ItkDone()'))     # declared before its first use
         self.assertIn('INVENTORY_SLOT_LEFTHAND));', R.session_script('left'))
 
+    def test_each_actor_is_given_a_stack_so_a_thrown_weapon_lasts_through_its_attacks(self):
+        self.assertIn('item=CreateItemOnObject(r,actor,99);', R.ENTRY)
+        self.assertNotIn('CreateItemOnObject(r,actor);', R.session_script('right', 'sr_it_prior'))
+
     def test_the_heartbeat_follows_the_current_item(self):
         script = 'void main(){ object blade=GetItemPossessedBy(OBJECT_SELF,"sr_cougar"); }'
         self.assertEqual(R.session_heartbeat(script), 'void main(){ object blade=GetItemPossessedBy(OBJECT_SELF,GetLocalString(GetModule(),"ITK_ITEM")); }')

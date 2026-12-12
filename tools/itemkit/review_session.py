@@ -124,7 +124,9 @@ void ItkDone() { WriteTimestampedLogEntry("@ITEM_DONE@"); ItkStart(GetLocalInt(G
 
 ENTRY = '''void ItkGive(object actor) {
   string r=GetLocalString(GetModule(),"ITK_ITEM"); object item=GetItemPossessedBy(actor,r);
-  if(!GetIsObjectValid(item)) item=CreateItemOnObject(r,actor);
+  // A stack: a thrown weapon is used up by its throw, and an actor given one punched through its attack shots (Boomerang,
+  // Shuriken). The engine caps the stack at the base item's own size, so any other item is still one.
+  if(!GetIsObjectValid(item)) item=CreateItemOnObject(r,actor,99);
   if(!GetIsObjectValid(item)) { WriteTimestampedLogEntry("ITEMKIT_ITEM_FAILED actor="+GetTag(actor)+" item="+r); return; }
   AssignCommand(actor,ClearAllActions(TRUE)); AssignCommand(actor,ActionEquipItem(item,INVENTORY_SLOT_@SLOT@));
 }
