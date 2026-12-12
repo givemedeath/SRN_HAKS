@@ -1,6 +1,7 @@
 # Walkmesh repairs (2026-11-25)
 
-75 tiles have a walkmesh that differs from their tileset's first baseline, on purpose, and 20 have a `.wok` they lacked.
+75 tiles have a walkmesh that differs from their tileset's first baseline, on purpose, and 21 have a `.wok` they lacked (20 on
+2026-11-25, `udp2_x01_01` on 2026-12-11).
 Creatures walked round a floor edge there instead of across it, or through the walls of a tile without a `.wok`. Their
 `walkmesh.json` entries record the repaired walkmeshes; do not bring the older ones back. The packs that `srx01` and
 `srx02` take tiles from are all checked; `tfb01`, `udp2` and `nac01` were originally repaired in the pack on the `srx02`
@@ -50,6 +51,25 @@ overlaps the welds close, and so do the tile's sides (`udp1_a03_16` loses a 10 m
 `udp1_a08_07` also loses the floor hidden under its two boards, and its two slopes reach the floor (33 mm gaps closed).
 `udp1_a12_13` and `udp1_c07_04` were repaired without a walk: they leave no room beside the edge. A short side is taken
 to the side by moving its corners 10 to 30 mm; its floor reaches the neighbour's and the rest is as it was.
+
+## srx02 tiles without a `.wok` in the packs (2026-12-11)
+
+SRN_SPRAWLER measured every srx02 tile's walkmesh and found none for four models (its catalog, pinned before
+`main`'s srx02 renumbering, called them tiles 9, 311, 554 and 555). On `main` they are srx02 tiles: `udp2_x01_01` 13,
+`tin01_o20_01` 577, `tall_a01_01` 498 and 1054, `tall_b01_01` 499 and 1055; groups 127 Portal and 128 Chessboard
+hold 498 and 499.
+
+- `udp2_x01_01` (udp2 tile 13, srx02 tile 13): a solid filler, all four corners Wall, in no group, so the Toolset lays
+  it among the Office wall tiles. Its model has no `aabb` node and the pack had no `.wok`, nor did the imported Modern
+  Exterior hak (`docs/imports/mdrnee_tile-manifest.json` lists only its `.mdl` and `.tga`); the base game has no such
+  model. New `srn_t_udp2/udp2_x01_01.wok`: one 10 x 10 m square of two non-walkable faces (material 7), as
+  `nac01_x01_01.wok` and the base game's solid filler `tin01_o20_01.wok`. Nothing walks there; a tile without a `.wok`
+  lets creatures through its walls (above).
+- `tall_a01_01`, `tall_b01_01` (Legacy Portal and Chessboard, from tfb01 and sxs01) and `tin01_o20_01` (from tbx78):
+  base-game tiles, read from the game's own data as the client reads them. Their `.wok` files are in the base game
+  (`nwn_resman_cat --no-ovr`, NWN:EE 2026-12: `tall_a01_01.wok` 19,203 bytes, `tall_b01_01.wok` 528 bytes,
+  `tin01_o20_01.wok` 517 bytes). They stay out of the packs, as `docs/tilesets/srx02/merge.json` `absent` records:
+  a tool that measures walkmeshes reads those from the game install. No tile or group is removed.
 
 ## Left
 
