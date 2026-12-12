@@ -298,6 +298,40 @@ class JacketTest(unittest.TestCase):
         np.testing.assert_allclose(weights[9:12], matrix[:3])
         self.assertFalse(edge.any())
 
+    def test_a_jacket_parted_at_its_armholes_follows_its_trunk_or_an_arm_alone_and_stays_closed(self):
+        def along_x(mesh, start):  # a `tube` laid along x from `start`
+            vertices, faces = mesh
+            return np.column_stack([vertices[:, 2] + start, vertices[:, 0], vertices[:, 1]]), faces
+        vertices, faces = along_x(tube(rings=17, around=12, radius=0.05, height=0.8), -0.4)  # rings every 5 cm
+        chest = along_x(tube(rings=5, around=12, radius=0.03, height=0.2), -0.1)
+        bones = ['torso_g', 'lbicep_g', 'lforearm_g', 'rbicep_g', 'rforearm_g']
+        frames = {name: np.eye(4) for name in bones}
+        for name, x in (('lbicep_g', 0.1), ('lforearm_g', 0.3), ('rbicep_g', -0.1), ('rforearm_g', -0.3)):
+            frames[name][0, 3] = x
+        x = vertices[:, 0]
+        matrix = np.zeros((len(vertices), len(bones)))
+        matrix[:, 0] = np.where(np.abs(x) < 0.1 - 1e-9, 1.0, np.where(np.abs(x) < 0.1 + 1e-9, 0.5, 0.0))
+        matrix[:, 1] = np.where(x > 0.1 - 1e-9, 1.0 - matrix[:, 0], 0.0)
+        matrix[:, 3] = np.where(x < -0.1 + 1e-9, 1.0 - matrix[:, 0], 0.0)
+        marks = {'arm': (np.abs(x) > 0.1 + 1e-9).astype(float), 'seam': np.abs(np.abs(x) - 0.1) < 1e-9, 'torso': np.zeros(3)}
+        parted, parted_faces, weights, parted_marks = jacket.apart(vertices, faces, frames, bones, matrix, marks, {'chest': chest}, frames, lined=(0.0, 0.003))
+        edges = np.sort(np.concatenate([parted_faces[:, [0, 1]], parted_faces[:, [1, 2]], parted_faces[:, [2, 0]]]), axis=1)
+        self.assertLessEqual(np.unique(edges, axis=0, return_counts=True)[1].max(), 2)
+        self.assertEqual(len(jacket.loops(parted_faces)), 2)  # its two ends alone: the armholes and the sleeves' tops closed
+        rows = weights[parted_faces]
+        trunk, arm = rows[:, :, 0].sum(axis=1), rows[:, :, 1:].sum(axis=(1, 2))
+        self.assertTrue(((trunk < 1e-9) | (arm < 1e-9)).all())  # no face follows both
+        self.assertGreater((trunk > 0).sum(), 0)
+        self.assertGreater((arm > 0).sum(), 0)
+        self.assertEqual(len(parted_marks['hidden']), len(parted))
+        self.assertTrue(parted_marks['hidden'].any())
+        np.testing.assert_allclose(parted_marks['seam'][~parted_marks['hidden']].sum(), 4 * 12)  # each seam point twice
+        lined, lined_faces, _, lined_marks = jacket.apart(vertices, faces, frames, bones, matrix, marks, {'chest': chest}, frames, lined=(0.06, 0.003))
+        self.assertEqual(len(lined_faces) - len(parted_faces), 4 * 2 * 12)  # a ring of faces each side of each seam, inside
+        self.assertEqual(len(lined) - len(parted), 4 * 2 * 12)
+        inside = lined[len(parted):]
+        self.assertTrue((np.hypot(inside[:, 1], inside[:, 2]) < 0.05 - 0.002).all())
+
 
 if __name__ == '__main__':
     unittest.main()
