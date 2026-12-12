@@ -19,7 +19,7 @@ from pathlib import Path
 
 from . import reference, require
 
-ORDER = ('kind', 'type', 'same', 'variant', 'skip', 'unbranded', 'drawn', 'subject', 'box', 'cut', 'turn', 'notes')
+ORDER = ('kind', 'type', 'same', 'variant', 'skip', 'reskin', 'unbranded', 'drawn', 'subject', 'box', 'cut', 'turn', 'notes')
 # The names a sheet's own lettering uses: outside a sign, a prop that needs one is a branding variant (`reference.register`).
 BRANDS = ('Ares|Mitsuhama|Renraku|Saeder|Shiawase|Evo|Wuxing|Horizon|NeoNET|DocWagon|Aztechnology|Lone Star|Knight Errant|PCC|ZDF|'
           'Council|UCAS|CAS|Sioux|Spiritech|Apex|Hargreaves|NABS|Ghostwalker|GridGuide|Denver Water|RTG|Chavez|Eagle|Mesametric|'
@@ -244,6 +244,7 @@ def revise(decisions, sets):
             ~text                a variant, with this line of what differs
             ~!text               a variant drawn unbranded
             -text                not made, with this line of why (a building view too)
+            reskin set           a skipped building view is that set's made building in this company's livery
             ^                    the original of its type (and made after all, where it was skipped)
             !                    drawn unbranded
             type name            another type
@@ -281,19 +282,22 @@ def revise(decisions, sets):
             key = f'{name}/{asset_name}'
             if asset.get('type') in renames:
                 asset['type'] = renames[asset['type']]
-            for action in todo.get(key, []):
-                done.add(key); require(asset['kind'] == 'prop' or action.startswith(('box ', '-')) or action == '^', 'A building view has its box to change, and whether it is made (-why, ^): ' + key)
+            for action in sorted(todo.get(key, []), key=lambda action: action.startswith('reskin ')):  # a reskin last: the reason a view is not made takes an earlier one off
+                done.add(key); require(asset['kind'] == 'prop' or action.startswith(('box ', '-', 'reskin ')) or action == '^', 'A building view has its box to change, whether it is made (-why, ^) and what it is a reskin of (reskin set): ' + key)
                 if action.startswith('box '):
                     asset['box'] = _box(action[4:], key)
                 elif action.startswith('type '):
                     require(len(action.split()) == 2, 'A type is one word: ' + key); asset['type'] = action.split()[1]
+                elif action.startswith('reskin '):
+                    require(asset['kind'] == 'building' and len(action.split()) == 2, 'A building view is a reskin of one set (reskin set): ' + key)
+                    asset[reference.RESKIN] = action.split()[1]
                 elif action == '^':
-                    asset.pop('same', None); asset.pop('variant', None); asset.pop(reference.SKIP, None)
+                    asset.pop('same', None); asset.pop('variant', None); asset.pop(reference.SKIP, None); asset.pop(reference.RESKIN, None)
                 elif action == '!':
                     asset['unbranded'] = True
                 else:
-                    require(action[:1] in ('=', '~', '-'), f'No such action as `{action}` (=set/asset, ~text, ~!text, -text, ^, !, type name, box x0 y0 x1 y1): {key}')
-                    asset.pop('same', None); asset.pop('variant', None); asset.pop(reference.SKIP, None)
+                    require(action[:1] in ('=', '~', '-'), f'No such action as `{action}` (=set/asset, ~text, ~!text, -text, reskin set, ^, !, type name, box x0 y0 x1 y1): {key}')
+                    asset.pop('same', None); asset.pop('variant', None); asset.pop(reference.SKIP, None); asset.pop(reference.RESKIN, None)  # a new reason is no reskin until it says so again
                     if action.startswith('=') or action.startswith('-') and asset['kind'] == 'prop' or action.lstrip('~').startswith(reference.BRANDING):  # none is drawn unbranded; a building view keeps how it is drawn
                         asset.pop('unbranded', None)
                     _relation(asset, action, key)
@@ -354,9 +358,13 @@ def audit(sets, sheets):
     audited further), a sheet that is missing, changed or in two sets, a sheet without a set, a key stated twice, a
     tiny box, prop boxes that overlap by more than a tenth of the smaller (told `noted` where either says so in its
     notes), text that is untidy or not in the form of the rest, a brand word in a prop that is made and is neither a
-    sign nor a branding variant, a set whose building views are skipped in part, and the types only one prop has."""
+    sign nor a branding variant, a set whose building views are skipped in part, the types only one prop has, and
+    what is wrong with a reskin (`reference.RESKIN`): a set whose views name two buildings, a reskin of no set, of a
+    building that is itself skipped, or of a building no plan makes (no `<plan>-meshy.json` of that set with a building
+    or pieces): until one does, the reskin is owed a building and waits."""
     from PIL import Image
     sets, sheets = Path(sets), Path(sheets); out = collections.defaultdict(list); seen, props, refused = collections.defaultdict(list), {}, set()
+    reskins, views_of = {}, {}
     brand = re.compile(r'\b(' + BRANDS + r')\b')
 
     def pairs(items):
@@ -407,7 +415,9 @@ def audit(sets, sheets):
                 out['same with notes'].append(f'{name}/{key}: {asset["notes"]}')
             if key == 'building-hero' and 'notes' not in asset:
                 out['hero without notes'].append(name)
-        views = [reference.SKIP in asset for asset in assets.values() if asset['kind'] == 'building']
+        views = [reference.SKIP in asset for asset in assets.values() if asset['kind'] == 'building']; views_of[name] = views
+        if any(reference.RESKIN in asset for asset in assets.values()):
+            reskins[name] = sorted({asset[reference.RESKIN] for asset in assets.values() if reference.RESKIN in asset})
         if any(views) and not all(views):  # a building is made from its views together
             out['building views skipped in part'].append(name)
         for index, (first, a) in enumerate(boxes):
@@ -417,6 +427,24 @@ def audit(sets, sheets):
                 if wide > 0 and high > 0 and wide * high / small > 0.10:
                     noted = 'noted' if 'notes' in assets[first] or 'notes' in assets[second] else 'NO NOTE'
                     out['prop boxes overlap'].append(f'{name}: {first} / {second} {round(100 * wide * high / small)}% {noted}')
+    planned = set()  # the sets a Meshy plan makes a building of
+    for path in sorted(sets.glob('*-meshy.json')):
+        try:
+            plan = json.loads(path.read_text(encoding='utf-8'))
+        except ValueError:
+            continue
+        if isinstance(plan, dict) and isinstance(plan.get('set'), str) and (plan.get('building') or plan.get('pieces')):
+            planned.add(plan['set'])
+    for name, made in reskins.items():
+        if len(made) > 1:
+            out['reskin names two buildings'].append(f'{name}: {", ".join(made)}')
+        for other in made:
+            if not (sets / f'{other}.json').is_file():
+                out['reskin of no set'].append(f'{name}: {other}')
+            elif other in views_of and views_of[other] and all(views_of[other]):
+                out['reskin of a skipped building'].append(f'{name}: {other}')
+            elif other not in planned:
+                out['reskin of a building no plan makes'].append(f'{name}: {other}')
     out['sheet in two sets'] += [f'{file}: {", ".join(names)}' for file, names in seen.items() if len(names) > 1]
     out['sheets without a set'] += sorted(path.name for path in sheets.glob('*.png') if path.name not in seen and path.name not in refused)
     types = collections.Counter(asset['type'] for asset in props.values()); out['types of one prop'] += sorted(kind for kind, count in types.items() if count == 1)

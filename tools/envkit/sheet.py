@@ -36,7 +36,9 @@ def load_plan(path):
     {set, prefix, props: {asset: {triangles, key}}, building: {views, triangles, key, remesh} or None,
     pieces: {piece: {views, triangles, key, remesh}}, unplanned}. `unplanned` names what the set holds that the plan
     makes nothing of: props that no other sheet's model serves, and building views that neither the building nor a
-    piece is made from; what the set skips (`reference.SKIP`) is not among them. Leaving one out is allowed, and `status` says so."""
+    piece is made from; what the set skips (`reference.SKIP`) is not among them. Leaving one out is allowed, and `status` says so.
+    `reskins` names the concept sets beside it whose skipped building views are this set's building in another company's
+    livery (`reference.RESKIN`): what else hangs on this plan's building, which a skip alone did not say."""
     path = Path(path); plan = json.loads(path.read_text(encoding='utf-8'))
     require(isinstance(plan, dict) and {'set', 'prefix', 'props'} <= set(plan) <= {'set', 'prefix', 'props', 'building', 'pieces'}, 'A plan names its set, a prefix and its props')
     require(isinstance(plan['prefix'], str) and PREFIX.fullmatch(plan['prefix']) is not None, 'A plan\'s prefix is 2 to 12 lowercase letters and digits')
@@ -80,7 +82,17 @@ def load_plan(path):
     viewed = {name for row in buildings({'building': building, 'pieces': pieces}) for name in row['views']}
     unplanned = sorted(name for name, asset in assets.items() if reference.SKIP not in asset and (
         (asset['kind'] == 'prop' and 'same' not in asset and name not in props) or (asset['kind'] == 'building' and name not in viewed)))
-    return {'set': plan['set'], 'prefix': prefix, 'props': props, 'building': building, 'pieces': pieces, 'unplanned': unplanned}
+    reskins = []
+    for other in sorted(path.parent.glob('*.json')):
+        if other.name.endswith(('-game.json', '-meshy.json')):  # a game set and a plan hold no views
+            continue
+        try:
+            held = json.loads(other.read_text(encoding='utf-8'))
+        except ValueError:
+            continue
+        if isinstance(held, dict) and isinstance(held.get('assets'), dict) and any(isinstance(asset, dict) and asset.get(reference.RESKIN) == plan['set'] for asset in held['assets'].values()):
+            reskins.append(other.stem)
+    return {'set': plan['set'], 'prefix': prefix, 'props': props, 'building': building, 'pieces': pieces, 'unplanned': unplanned, 'reskins': reskins}
 
 
 def buildings(plan):
@@ -235,5 +247,5 @@ def status(ledger, plan):
     """Each call of the plan with the ledger's word on it, and the credits the plan and the ledger stand at."""
     ledger.load(); held = {row['key']: row['state'] for row in ledger.data['entries']}  # read once: nothing here waits
     keys = [row['key'] for row in plan['props'].values()] + [key for row in buildings(plan) for key in (row['key'], row['remesh'])]
-    return {'calls': {key: held.get(key) for key in keys}, 'unplanned': plan['unplanned'], 'unsentCredits': cost(ledger, plan), 'cap': ledger.data['cap'],
+    return {'calls': {key: held.get(key) for key in keys}, 'unplanned': plan['unplanned'], 'reskins': plan.get('reskins', []), 'unsentCredits': cost(ledger, plan), 'cap': ledger.data['cap'],
             'committed': ledger.committed()}

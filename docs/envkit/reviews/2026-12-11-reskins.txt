@@ -1,0 +1,23 @@
+# envkit reskins, 2026-12-11: the three company variants of the Ares Depot block are made, as reskins of the made depot
+# (`ek_ad_depot`): the same mesh in each company's livery, entries of tools/envkit/sets/ares-depot-game.json that state
+# `reskin` (docs/envkit/sheet-runbook.md, "A building in another company's livery"). Approved by the user from rendered
+# views beside each sheet's drawings on 2026-12-11, the depot's shape accepted in place of the shapes the sheets draw.
+# Their building views stay skipped, since nothing is generated for them; each skip now names the model made in its place.
+# Applied with `envkit onboard revise` after 2026-12-10-skips.txt.
+# Not here: the Sioux checkpoint. It is a reskin of the PCC customs station, which is not made (no game set, no pack
+# files, no Meshy call); its skip and the PCC set stay as they were until the user decides on the PCC building.
+
+# eagle-security: made as ek_es_post
+eagle-security/building-hero | -Reskin of the made Ares Depot building, made as ek_es_post (ares-depot game set): same mesh, Eagle Security's livery.
+eagle-security/building-front | -Reskin of the made Ares Depot building, made as ek_es_post (ares-depot game set): same mesh, Eagle Security's livery.
+eagle-security/building-rear | -Reskin of the made Ares Depot building, made as ek_es_post (ares-depot game set): same mesh, Eagle Security's livery.
+
+# knight-errant-post: made as ek_ke_post
+knight-errant-post/building-hero | -Reskin of the made Ares Depot building, made as ek_ke_post (ares-depot game set): same mesh, Knight Errant's livery.
+knight-errant-post/building-front | -Reskin of the made Ares Depot building, made as ek_ke_post (ares-depot game set): same mesh, Knight Errant's livery.
+knight-errant-post/building-rear | -Reskin of the made Ares Depot building, made as ek_ke_post (ares-depot game set): same mesh, Knight Errant's livery.
+
+# zdf-command: made as ek_zd_post
+zdf-command/building-hero | -Reskin of the made Ares Depot building, made as ek_zd_post (ares-depot game set): same mesh, the ZDF's livery.
+zdf-command/building-front | -Reskin of the made Ares Depot building, made as ek_zd_post (ares-depot game set): same mesh, the ZDF's livery.
+zdf-command/building-rear | -Reskin of the made Ares Depot building, made as ek_zd_post (ares-depot game set): same mesh, the ZDF's livery.

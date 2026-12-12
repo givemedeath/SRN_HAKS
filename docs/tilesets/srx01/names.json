@@ -2118,6 +2118,54 @@
    "category": "Industrial",
    "display": "Industrial: Centennial Airport Hangar 2x2 (suburb)",
    "envkit": true
+  },
+  {
+   "set": "dgt04",
+   "name": "Eagle_Security",
+   "was": "Eagle Security Precinct 3x3",
+   "category": "Unsorted",
+   "display": "Unsorted: Eagle Security Precinct 3x3",
+   "envkit": true
+  },
+  {
+   "set": "udp1",
+   "name": "Eagle_Security",
+   "was": "Eagle Security Precinct 3x3",
+   "category": "Unsorted",
+   "display": "Unsorted: Eagle Security Precinct 3x3 (suburb)",
+   "envkit": true
+  },
+  {
+   "set": "dgt04",
+   "name": "Knight_Errant",
+   "was": "Knight Errant Post 3x3",
+   "category": "Unsorted",
+   "display": "Unsorted: Knight Errant Post 3x3",
+   "envkit": true
+  },
+  {
+   "set": "udp1",
+   "name": "Knight_Errant",
+   "was": "Knight Errant Post 3x3",
+   "category": "Unsorted",
+   "display": "Unsorted: Knight Errant Post 3x3 (suburb)",
+   "envkit": true
+  },
+  {
+   "set": "dgt04",
+   "name": "ZDF_Command",
+   "was": "ZDF Command Post 3x3",
+   "category": "Unsorted",
+   "display": "Unsorted: ZDF Command Post 3x3",
+   "envkit": true
+  },
+  {
+   "set": "udp1",
+   "name": "ZDF_Command",
+   "was": "ZDF Command Post 3x3",
+   "category": "Unsorted",
+   "display": "Unsorted: ZDF Command Post 3x3 (suburb)",
+   "envkit": true
   }
  ],
  "placeables": {

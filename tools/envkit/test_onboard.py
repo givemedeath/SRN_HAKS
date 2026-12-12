@@ -194,6 +194,37 @@ class OnboardTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'No prop is of type yard-lamp'):
             onboard.type_page(self.sets, self.sheets, self.root / 'out' / 'types.png', ['yard-lamp'])
 
+    def test_a_reskin_is_revised_and_audited(self):
+        """Review, 2026-12-11: skipped reskins dropped out of texture tracking; the view names the made building's set and the audit says what it is owed."""
+        import hashlib
+        onboard.write_sets(self.spec, self.sheets, self.sets); yard = self.sets / 'yard.json'; data = json.loads(yard.read_text(encoding='utf-8'))
+        dock = {'file': '08_the_dock.png', 'sha256': hashlib.sha256((self.sheets / '08_the_dock.png').read_bytes()).hexdigest(), 'size': [800, 700]}
+        (self.sets / 'dock.json').write_bytes(onboard.layout(dock, {'building-hero': data['assets']['building-hero']}).encode('utf-8'))
+        found = lambda: {title: rows for title, rows in onboard.audit(self.sets, self.sheets)['findings'].items() if 'reskin' in title}
+        self.assertEqual(onboard.revise(self.decide('yard/building-hero | -Reskin of the made dock building. | reskin dock\n'), self.sets), ['yard'])
+        self.assertIn('"skip": "Reskin of the made dock building.", "reskin": "dock", ', yard.read_text(encoding='utf-8'))  # in the layout's order
+        onboard.revise(self.decide('yard/building-hero | reskin dock | -The dock building in this yard\'s livery.\n'), self.sets)  # whichever is written first (review, 2026-12-11)
+        self.assertEqual(json.loads(yard.read_text(encoding='utf-8'))['assets']['building-hero']['reskin'], 'dock')
+        onboard.revise(self.decide('yard/building-hero | -Reskin of the made dock building. | reskin dock\n'), self.sets)
+        self.assertEqual(found(), {'reskin of a building no plan makes': ['yard: dock']})  # it is owed a building, and waits
+        plan = self.sets / 'dock-meshy.json'; plan.write_text(json.dumps({'set': 'dock', 'prefix': 'dk', 'props': {}}), encoding='utf-8')
+        self.assertEqual(found(), {'reskin of a building no plan makes': ['yard: dock']})  # a plan of props makes none
+        plan.write_text(json.dumps({'set': 'dock', 'prefix': 'dk', 'props': {}, 'building': {'views': ['building-hero'], 'triangles': 200000}}), encoding='utf-8')
+        self.assertEqual(found(), {})
+        held = json.loads((self.sets / 'dock.json').read_text(encoding='utf-8')); held['assets']['building-hero']['skip'] = 'Not wanted.'
+        (self.sets / 'dock.json').write_bytes(onboard.layout(held['sheet'], held['assets']).encode('utf-8')); plan.unlink()
+        self.assertEqual(found(), {'reskin of a skipped building': ['yard: dock']})
+        onboard.revise(self.decide('yard/building-hero | reskin wharf\n'), self.sets); self.assertEqual(found(), {'reskin of no set': ['yard: wharf']})
+        data = json.loads(yard.read_text(encoding='utf-8'))
+        data['assets']['building-rear'] = {**data['assets']['building-hero'], 'reskin': 'dock', 'box': [600, 60, 700, 300]}; yard.write_bytes(onboard.layout(data['sheet'], data['assets']).encode('utf-8'))
+        self.assertEqual(found()['reskin names two buildings'], ['yard: dock, wharf'])
+        # Made after all, or not made for another reason: neither is a reskin any more.
+        onboard.revise(self.decide('yard/building-hero | ^\nyard/building-rear | -Not wanted.\n'), self.sets); data = json.loads(yard.read_text(encoding='utf-8'))['assets']
+        self.assertEqual(({'skip', 'reskin'} & set(data['building-hero']), data['building-rear'].get('skip'), 'reskin' in data['building-rear']), (set(), 'Not wanted.', False))
+        for decision, pattern in (('yard/desk | reskin dock', 'A building view is a reskin'), ('yard/building-hero | reskin dock', 'reskin names'), ('yard/building-rear | reskin yard', 'reskin names')):
+            with self.assertRaisesRegex(ValueError, pattern):  # a prop is none, a view that is made is none, and no set is a reskin of itself
+                onboard.revise(self.decide(decision + '\n'), self.sets)
+
     def test_the_shipped_sets_are_in_the_layout_a_revision_writes(self):
         """`revise` writes a set only where its text changes: a set out of the layout would be rewritten by any review."""
         shipped = onboard.concept_sets(Path(__file__).with_name('sets')); self.assertGreaterEqual(len(shipped), 55)
