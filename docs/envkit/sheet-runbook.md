@@ -14,6 +14,7 @@ the game install folder (the one holding `data/`). Everything under `output/` is
 | `tools/envkit/sets/<sheet>.json` | the sheet, and each asset's crop box, kind, type and subject; `same` where another sheet's model serves, `skip` where it is not made at all |
 | `tools/envkit/sets/<sheet>-meshy.json` | the plan: which assets go through Meshy, at what triangle target, under which ledger keys |
 | `tools/envkit/sets/<sheet>-built.json` | the flat props built here instead of generated: each one's shape, size, reference and the corners of the faces its picture shows |
+| `tools/envkit/sets/signs-built.json`, `signs-game.json` | the signs of every sheet, built here: each one's mount, size, reference and face, and the game set of them all (see "Signs, built") |
 | `tools/envkit/sets/<sheet>-game.json` | each generated model's height, name, lit parts, retouching, and the building's tiles and door |
 
 ## 1. References
@@ -92,6 +93,27 @@ The rail freight depot (`56b_rail_freight_depot.png`, 2026-11-13) is the first: 
 with ChatGPT from one shared design, a warehouse front and rear, a loading platform and a gantry crane, which replaced
 the yard sheet's warehouse. Prompt such a set piece by piece in one conversation, after an overview, with the shared
 dimensions and materials in every prompt and each view's handedness named (which wall is on which side).
+
+A sheet whose building view is one wide scene of several buildings is drawn again as separate buildings the same way
+(user, 2026-12-10: Olympics, Centennial Airport, Union Station, Denver Nexus and Hub Access, each split into two to
+four). Propose the split first, and compare each building with the building views of every other set and with the
+props of its kind (`envkit props`: a tower with `guard-tower`, a canopy with `platform-canopy` and `lane-gantry`), so
+that none repeats one made or planned. Each building is drawn alone on white with the Codex CLI's image tool from the
+concept sheet: its front from the front left corner, then its rear from the sheet and that front, without fence,
+ground, vehicles or people. A block that joins another (a hall between wings) is told to end in a plain cut face
+after one bay, or it comes back with whole wings of its own; the two are butted in the game set with the block set a
+little proud of the wing, since separately generated eaves and courses do not line up (the academy hall, user
+2026-12-11). A tower is drawn standing free, without stubs of the wall it stands in. Say what a rear keeps of the
+front: a tall feature (the station hall's clock pediment was left off its first rear) and the number of its window
+bays (its second had four to the front's five). The pictures go into a companion sheet
+`<sheets>/NNb_<what>_buildings.png` with a set `<sheet>-buildings`: every view `"drawn": true` and `"slab": false`,
+named `<building>-front` and `<building>-rear`. The original set keeps its props and its scene views, all skipped
+together, each with its why (`Wide scene, replaced by the separate building references of <sheet>-buildings.`, or
+what serves instead of a view that is not drawn again). The tool draws at about 1.6 megapixels (1774 by 887, 1024 by
+1536), so `enlarge` doubles most of them before they are sent. In the plan each building is a piece of its own
+(`"props": {}, "pieces": {"<building>": {"views": ["<building>-front", "<building>-rear"], "triangles": n}}`, no
+`building`), and in the game set a model of its own with its own `tiles`. The record is
+`docs/envkit/reviews/2026-12-11-wide-scene-redraws.txt`; on 2026-12-11 none of the sixteen buildings had a plan.
 
 ```
 envkit enlarge --root <root> --bindings <root>/references/bindings.json
@@ -181,6 +203,49 @@ giving the props their entries in the game set.
 
 A top drawn from a low camera is a thin strip of the picture, so it is soft from front to back once pulled square.
 That reads as worn concrete on the ground; a face that must be crisp wants a reference drawn square on to it.
+
+### Signs, built
+
+A sign is built, not generated (user, 2026-12-10: signs are the first prop family built in code): a box whose face is
+its redrawn reference picture, on the mount its sheet draws (`tools/envkit/signs.py`). Nothing is lettered in code. The
+signs of every sheet are one built set, `tools/envkit/sets/signs-built.json`, one output root, `output/envkit/signs`,
+and one game set, `tools/envkit/sets/signs-game.json` (sixty-three signs, registered 2026-12-11):
+
+```
+envkit reference --set tools/envkit/sets/<sheet>.json --sheets <sheets> --output output/envkit/signs/references/<sheet> --bindings <bindings> --asset <sign>
+envkit enlarge   --root output/envkit/signs --bindings <bindings>
+envkit built     --set tools/envkit/sets/signs-built.json --references output/envkit/signs/references/sent --output output/envkit/signs/built [--prop <name>]
+```
+
+The chosen reference of each sign is copied by hand to `output/envkit/signs/references/selected` as
+`<sheet>--<asset>-s<seed>-b0.png` (the sheets share asset names; no command does it) and enlarged to `sent` as a Meshy reference is, so
+the face is cut from 2048 pixels or more. Where a sheet draws small lettering, state it in the asset's `notes` before
+the reference is drawn: ten signs' first drawings guessed at it ("CLIMIC", "CUSTONG"), and other seeds guessed again.
+A word the sheet draws differently needs the note to say it replaces the source's (the Olympics display's WINTER GAMES). A sign of the built set states `"shape": "sign"` and:
+
+- `of`: the `<sheet>/<prop>` it makes. `envkit props` counts it as built in code, not as one to make.
+- `mount`: `wall` (the panel alone; the game set lifts it), `ground` (a pylon or monument, on a `base` plinth
+  `[width, depth, height]` where it has one), `posts` (a round post at each end), `pole` (one pole under its middle),
+  `feet` (two legs, each on a foot across it) or `arm` (hung under an arm from a wall plate at -x).
+- `size`: the panel's `[width, depth, height]` in metres. `clear` is the height of its foot above the ground on
+  posts, a pole or feet, and `post` how thick they, or an arm, are. A sign on a wall or an arm is lifted by the game set.
+- `reference` and `front`: the picture and the four corners of the face in it, as for a built panel. A plinth's
+  `foot` is the corners of its front, where the picture's stripes or stone are to show on it.
+- `double`: false for one face on a mount that otherwise shows the picture on both (every mount but `wall`). A sign
+  with an arrow has one face: each face reads the right way round, so the arrow on the back would point the other way.
+- `lit`: `face` for a panel lit from within, `neon` for bright tubes on a dark board (refused where under 2% of the face is bright and coloured: such a sign stands dark by night and is lit as a face); left out for a painted sign.
+  `lamp`: true for a lamp bar over the face, whose underside is light; not on an `arm`, whose hangers rise there.
+- `steel`: the colour of posts, arms and a plain plinth, read off the picture.
+
+`built.json` gives the model's `height` and its `lit` boxes (the set's own `lit` is kept there as `litAs`), which the game set copies (with `"square": false`, and
+both in `measuredAt`, as a bar piece does), each box raised by the sign's `lift`. The game set's entry is written by hand; a test holds it to the built set (`test_signs`), so a sign changed in one is changed in the other. `"backing": true` is for
+panels apart on one plate and for a shaped outline: the picture's background within the face is painted `steel`, where
+a face that reaches the background is otherwise refused. A lit box stops short of the
+panel's edges, foot and top: a box to its very edges lights its plain edges too, and a plinth's top. Two faces of one
+picture take one box through the panel, since a conversion gives each texel of the picture to one face alone. The model is centred by its bounds, as a conversion stands
+it, so a lamp bar or an arm puts the panel off the origin: take the boxes from `built.json`, not from the panel's size. A sign's light is `"light": null`: it glows and does not light the
+street; one drawn with floodlights of its own takes a light at the lamp, as any lit prop does. A sign that is no
+box (a cut-out shape, bare neon tubes, a broken slab, a truss) is still generated.
 
 ### Props made locally
 
@@ -689,7 +754,8 @@ envkit onboard revise  --decisions <scratch>/decisions.txt
 ```
 
 `envkit props` lists the props of every onboarded sheet by type and refuses any shared type without a declared `same`,
-`variant` or `skip` relation. Its last line counts what is to make, what is reused and what is not made.
+`variant` or `skip` relation. Its last line counts what is to make, what is built in code (a prop a built set names:
+a slab, a panel, a sign), what is reused and what is not made.
 
 An asset that is not made at all states `"skip"` with one line of why (`reference.SKIP`; user, 2026-12-10). It is for
 what `same` cannot say, since `same` names an envkit prop of the same type: a building that repeats a made building

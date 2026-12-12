@@ -10,8 +10,8 @@
     "projectileTarget": "sling (SR_NWN decisions D376-D378)"
   },
   "authorities": {
-    "docs/items/approved-weapons-v1.json": "f6ec53b119d38a4e76b3e8e880bb6de818725f469f7ea536f9724e83d0a9593b",
-    "docs/items/approved-weapon-waves-release-validation.json": "8d8b68a70d61ba66e2e0554ec9613b842137ecc9f5f14e160a6257871de7b565",
+    "docs/items/approved-weapons-v1.json": "76a28faf05ccea182dbc511957d0b335433dfef3453684f38f3f61b7f15262ec",
+    "docs/items/approved-weapon-waves-release-validation.json": "d0b7d6f5af60ede90f631f079f55cdd4f3abc97807fc6a4836e93532d438f656",
     "docs/items/firearm-grip-standard-v1.json": "e9fb2841225d3903fa01d4017875d2ddc87bac100a56be67ca54ced37ef79cd2",
     "docs/items/weapon-grip-standard-v1.json": "8d30d19ec7beb24ffc91946f1462148bce729becb391703815dcdc4b6a52f988",
     "PROVENANCE.md#approved-cougar-blades-and-colt-l36": "section record (srn_weapon, 2026-10-24)"
@@ -60,7 +60,7 @@
           "modelNumbersInRange": true,
           "baseItemRange": [
             10,
-            161
+            171
           ],
           "localizedName": {
             "strRef": null,
@@ -232,7 +232,7 @@
           "modelNumbersInRange": true,
           "baseItemRange": [
             10,
-            161
+            171
           ],
           "localizedName": {
             "strRef": null,
@@ -1586,7 +1586,7 @@
           "modelNumbersInRange": true,
           "baseItemRange": [
             10,
-            161
+            171
           ],
           "localizedName": {
             "strRef": null,
@@ -2026,7 +2026,7 @@
           "modelNumbersInRange": true,
           "baseItemRange": [
             10,
-            161
+            171
           ],
           "localizedName": {
             "strRef": null,
@@ -2378,7 +2378,7 @@
           "modelNumbersInRange": true,
           "baseItemRange": [
             10,
-            161
+            171
           ],
           "localizedName": {
             "strRef": null,
@@ -2730,7 +2730,7 @@
           "modelNumbersInRange": true,
           "baseItemRange": [
             10,
-            161
+            171
           ],
           "localizedName": {
             "strRef": null,
@@ -3170,7 +3170,7 @@
           "modelNumbersInRange": true,
           "baseItemRange": [
             10,
-            161
+            171
           ],
           "localizedName": {
             "strRef": null,
@@ -3434,7 +3434,7 @@
           "modelNumbersInRange": true,
           "baseItemRange": [
             10,
-            161
+            171
           ],
           "localizedName": {
             "strRef": null,
@@ -4258,7 +4258,7 @@
           "modelNumbersInRange": true,
           "baseItemRange": [
             10,
-            161
+            171
           ],
           "localizedName": {
             "strRef": null,
@@ -5103,6 +5103,546 @@
         "srn_weapon"
       ],
       "stockTableDependency": "Uses the shipped baseitems.2da row; srn_2da carries it unchanged"
+    },
+    {
+      "id": "sr4-ruger-super-warhawk-cd335c435c",
+      "name": "Ruger Super Warhawk",
+      "status": "user-approved",
+      "family": "F7",
+      "sourceArchive": "srcd335c43h.hak",
+      "slingRelevant": true,
+      "baseItemRows": [
+        61
+      ],
+      "blueprints": [
+        {
+          "path": "srn_weapon/srcd335c43_1.uti",
+          "resRef": "srcd335c43_1",
+          "sha256": "742c1187a98d1f870103192182c39c09f03e120e966d0d3282ca6fe01224eb30",
+          "bytes": 749,
+          "pack": "srn_weapon",
+          "tag": "srcd335c43_1",
+          "templateResRef": "srcd335c43_1",
+          "baseItem": 61,
+          "baseItemLabel": "sling",
+          "modelType": "2",
+          "modelParts": {
+            "ModelPart1": 21,
+            "ModelPart2": 11,
+            "ModelPart3": 11
+          },
+          "modelNumbersInRange": true,
+          "baseItemRange": [
+            0,
+            99
+          ],
+          "localizedName": {
+            "strRef": null,
+            "embedded": {
+              "0": "Ruger Super Warhawk"
+            }
+          },
+          "description": {
+            "strRef": null,
+            "embedded": {
+              "0": "Private itemkit review candidate."
+            }
+          },
+          "tlkDependency": "none (embedded locstrings)",
+          "cost": 0,
+          "stackSize": 1,
+          "propertyCount": 0,
+          "plot": 0,
+          "cursed": null,
+          "itemClass": "WBwSl"
+        }
+      ],
+      "resourceClosure": [
+        "iwbwsl_b_021.tga",
+        "iwbwsl_m_011.tga",
+        "iwbwsl_t_011.tga",
+        "srcd335c43_021.tga",
+        "srcd335c43_1.uti",
+        "wbwsl_b_021.mdl",
+        "wbwsl_m_011.mdl",
+        "wbwsl_t_011.mdl"
+      ],
+      "closureMissing": [],
+      "contractPlaceholders": [],
+      "borrowedPlaceholders": [
+        "iwbwsl_m_011.tga",
+        "iwbwsl_t_011.tga",
+        "wbwsl_m_011.mdl",
+        "wbwsl_t_011.mdl"
+      ],
+      "closureMatchesPublicationOwnership": true,
+      "tlkStrings": "none required; names are embedded CExoLocStrings",
+      "tables": [
+        {
+          "resource": "srn_2da/baseitems.2da",
+          "pack": "srn_2da",
+          "rows": [
+            61
+          ]
+        }
+      ],
+      "packs": [
+        "srn_2da",
+        "srn_weapon"
+      ],
+      "stockTableDependency": null
+    },
+    {
+      "id": "sr4-hk-227x-c4eb1bc311",
+      "name": "HK-227X",
+      "status": "user-approved",
+      "family": "F8",
+      "sourceArchive": "src4eb1bc3h.hak",
+      "slingRelevant": false,
+      "baseItemRows": [
+        6
+      ],
+      "blueprints": [
+        {
+          "path": "srn_weapon/src4eb1bc3_7.uti",
+          "resRef": "src4eb1bc3_7",
+          "sha256": "8bba3ab53653612ea717927aadd03dc91f460636c052a44516475f3e2127290c",
+          "bytes": 737,
+          "pack": "srn_weapon",
+          "tag": "src4eb1bc3_7",
+          "templateResRef": "src4eb1bc3_7",
+          "baseItem": 6,
+          "baseItemLabel": "heavycrossbow",
+          "modelType": "2",
+          "modelParts": {
+            "ModelPart1": 15,
+            "ModelPart2": 15,
+            "ModelPart3": 27
+          },
+          "modelNumbersInRange": true,
+          "baseItemRange": [
+            10,
+            100
+          ],
+          "localizedName": {
+            "strRef": null,
+            "embedded": {
+              "0": "HK-227X"
+            }
+          },
+          "description": {
+            "strRef": null,
+            "embedded": {
+              "0": "Private itemkit review candidate."
+            }
+          },
+          "tlkDependency": "none (embedded locstrings)",
+          "cost": 0,
+          "stackSize": 1,
+          "propertyCount": 0,
+          "plot": 0,
+          "cursed": null,
+          "itemClass": "WBwXh"
+        }
+      ],
+      "resourceClosure": [
+        "iwbwxh_b_015.tga",
+        "iwbwxh_m_015.tga",
+        "iwbwxh_t_027.tga",
+        "src4eb1bc3_027.tga",
+        "src4eb1bc3_7.uti",
+        "srnfx_casing.dds",
+        "srnfx_casing.mtr",
+        "srnfx_casing.tga",
+        "srnfx_casing_n.dds",
+        "srnfx_casing_r.dds",
+        "srnfx_casing_s.dds",
+        "wbwxh_b_015.mdl",
+        "wbwxh_m_015.mdl",
+        "wbwxh_t_027.mdl"
+      ],
+      "closureMissing": [],
+      "contractPlaceholders": [],
+      "borrowedPlaceholders": [
+        "iwbwxh_b_015.tga",
+        "iwbwxh_m_015.tga",
+        "wbwxh_b_015.mdl",
+        "wbwxh_m_015.mdl"
+      ],
+      "closureMatchesPublicationOwnership": true,
+      "tlkStrings": "none required; names are embedded CExoLocStrings",
+      "tables": [
+        {
+          "resource": "srn_2da/baseitems.2da",
+          "pack": "srn_2da",
+          "rows": [
+            6
+          ]
+        }
+      ],
+      "packs": [
+        "srn_weapon"
+      ],
+      "stockTableDependency": "Uses the shipped baseitems.2da row; srn_2da carries it unchanged"
+    },
+    {
+      "id": "sr4-ares-alpha-2dc3adcd7a",
+      "name": "Ares Alpha",
+      "status": "user-approved",
+      "family": "F8",
+      "sourceArchive": "sr2dc3adcdh.hak",
+      "slingRelevant": false,
+      "baseItemRows": [
+        6
+      ],
+      "blueprints": [
+        {
+          "path": "srn_weapon/sr2dc3adcd_5.uti",
+          "resRef": "sr2dc3adcd_5",
+          "sha256": "e10037ebbb7bc3f8979b618b046e163088bf4288f51180f6b40c9269f4e09d0b",
+          "bytes": 740,
+          "pack": "srn_weapon",
+          "tag": "sr2dc3adcd_5",
+          "templateResRef": "sr2dc3adcd_5",
+          "baseItem": 6,
+          "baseItemLabel": "heavycrossbow",
+          "modelType": "2",
+          "modelParts": {
+            "ModelPart1": 15,
+            "ModelPart2": 15,
+            "ModelPart3": 25
+          },
+          "modelNumbersInRange": true,
+          "baseItemRange": [
+            10,
+            100
+          ],
+          "localizedName": {
+            "strRef": null,
+            "embedded": {
+              "0": "Ares Alpha"
+            }
+          },
+          "description": {
+            "strRef": null,
+            "embedded": {
+              "0": "Private itemkit review candidate."
+            }
+          },
+          "tlkDependency": "none (embedded locstrings)",
+          "cost": 0,
+          "stackSize": 1,
+          "propertyCount": 0,
+          "plot": 0,
+          "cursed": null,
+          "itemClass": "WBwXh"
+        }
+      ],
+      "resourceClosure": [
+        "iwbwxh_b_015.tga",
+        "iwbwxh_m_015.tga",
+        "iwbwxh_t_025.tga",
+        "sr2dc3adcd_025.tga",
+        "sr2dc3adcd_5.uti",
+        "srnfx_casing.dds",
+        "srnfx_casing.mtr",
+        "srnfx_casing.tga",
+        "srnfx_casing_n.dds",
+        "srnfx_casing_r.dds",
+        "srnfx_casing_s.dds",
+        "wbwxh_b_015.mdl",
+        "wbwxh_m_015.mdl",
+        "wbwxh_t_025.mdl"
+      ],
+      "closureMissing": [],
+      "contractPlaceholders": [],
+      "borrowedPlaceholders": [
+        "iwbwxh_b_015.tga",
+        "iwbwxh_m_015.tga",
+        "wbwxh_b_015.mdl",
+        "wbwxh_m_015.mdl"
+      ],
+      "closureMatchesPublicationOwnership": true,
+      "tlkStrings": "none required; names are embedded CExoLocStrings",
+      "tables": [
+        {
+          "resource": "srn_2da/baseitems.2da",
+          "pack": "srn_2da",
+          "rows": [
+            6
+          ]
+        }
+      ],
+      "packs": [
+        "srn_weapon"
+      ],
+      "stockTableDependency": "Uses the shipped baseitems.2da row; srn_2da carries it unchanged"
+    },
+    {
+      "id": "sr4-ranger-arms-sm-4-ed0a553276",
+      "name": "Ranger Arms SM-4",
+      "status": "user-approved",
+      "family": "F8",
+      "sourceArchive": "sred0a5532h.hak",
+      "slingRelevant": false,
+      "baseItemRows": [
+        6
+      ],
+      "blueprints": [
+        {
+          "path": "srn_weapon/sred0a5532_6.uti",
+          "resRef": "sred0a5532_6",
+          "sha256": "b2948d886814cdfe4e3686911077ff687d335ff0bb2b17b986318d6c5adea776",
+          "bytes": 746,
+          "pack": "srn_weapon",
+          "tag": "sred0a5532_6",
+          "templateResRef": "sred0a5532_6",
+          "baseItem": 6,
+          "baseItemLabel": "heavycrossbow",
+          "modelType": "2",
+          "modelParts": {
+            "ModelPart1": 15,
+            "ModelPart2": 15,
+            "ModelPart3": 26
+          },
+          "modelNumbersInRange": true,
+          "baseItemRange": [
+            10,
+            100
+          ],
+          "localizedName": {
+            "strRef": null,
+            "embedded": {
+              "0": "Ranger Arms SM-4"
+            }
+          },
+          "description": {
+            "strRef": null,
+            "embedded": {
+              "0": "Private itemkit review candidate."
+            }
+          },
+          "tlkDependency": "none (embedded locstrings)",
+          "cost": 0,
+          "stackSize": 1,
+          "propertyCount": 0,
+          "plot": 0,
+          "cursed": null,
+          "itemClass": "WBwXh"
+        }
+      ],
+      "resourceClosure": [
+        "iwbwxh_b_015.tga",
+        "iwbwxh_m_015.tga",
+        "iwbwxh_t_026.tga",
+        "sred0a5532_026.tga",
+        "sred0a5532_6.uti",
+        "srnfx_casing.dds",
+        "srnfx_casing.mtr",
+        "srnfx_casing.tga",
+        "srnfx_casing_n.dds",
+        "srnfx_casing_r.dds",
+        "srnfx_casing_s.dds",
+        "wbwxh_b_015.mdl",
+        "wbwxh_m_015.mdl",
+        "wbwxh_t_026.mdl"
+      ],
+      "closureMissing": [],
+      "contractPlaceholders": [],
+      "borrowedPlaceholders": [
+        "iwbwxh_b_015.tga",
+        "iwbwxh_m_015.tga",
+        "wbwxh_b_015.mdl",
+        "wbwxh_m_015.mdl"
+      ],
+      "closureMatchesPublicationOwnership": true,
+      "tlkStrings": "none required; names are embedded CExoLocStrings",
+      "tables": [
+        {
+          "resource": "srn_2da/baseitems.2da",
+          "pack": "srn_2da",
+          "rows": [
+            6
+          ]
+        }
+      ],
+      "packs": [
+        "srn_weapon"
+      ],
+      "stockTableDependency": "Uses the shipped baseitems.2da row; srn_2da carries it unchanged"
+    },
+    {
+      "id": "sr4-knife-4951b06237",
+      "name": "Knife",
+      "status": "user-approved",
+      "family": "F1",
+      "sourceArchive": "sr7cdc7982h.hak",
+      "slingRelevant": false,
+      "baseItemRows": [
+        22
+      ],
+      "blueprints": [
+        {
+          "path": "srn_weapon/sr7cdc7982.uti",
+          "resRef": "sr7cdc7982",
+          "sha256": "57f05ccc743d2723d93655fa1dd3188a1c8d9b3bcf3c55ce18eb624a355d5110",
+          "bytes": 731,
+          "pack": "srn_weapon",
+          "tag": "sr7cdc7982",
+          "templateResRef": "sr7cdc7982",
+          "baseItem": 22,
+          "baseItemLabel": "dagger",
+          "modelType": "2",
+          "modelParts": {
+            "ModelPart1": 171,
+            "ModelPart2": 171,
+            "ModelPart3": 171
+          },
+          "modelNumbersInRange": true,
+          "baseItemRange": [
+            10,
+            171
+          ],
+          "localizedName": {
+            "strRef": null,
+            "embedded": {
+              "0": "Knife"
+            }
+          },
+          "description": {
+            "strRef": null,
+            "embedded": {
+              "0": "Private itemkit review candidate."
+            }
+          },
+          "tlkDependency": "none (embedded locstrings)",
+          "cost": 0,
+          "stackSize": 1,
+          "propertyCount": 0,
+          "plot": 0,
+          "cursed": null,
+          "itemClass": "WSwDg"
+        }
+      ],
+      "resourceClosure": [
+        "iwswdg_b_171.dds",
+        "iwswdg_b_171.tga",
+        "iwswdg_m_171.dds",
+        "iwswdg_m_171.tga",
+        "iwswdg_t_171.dds",
+        "iwswdg_t_171.tga",
+        "sr7cdc7982.uti",
+        "sr7cdc7982_17.dds",
+        "sr7cdc7982_17.tga",
+        "wswdg_b_171.mdl",
+        "wswdg_m_171.mdl",
+        "wswdg_t_171.mdl"
+      ],
+      "closureMissing": [],
+      "contractPlaceholders": [],
+      "borrowedPlaceholders": [],
+      "closureMatchesPublicationOwnership": true,
+      "tlkStrings": "none required; names are embedded CExoLocStrings",
+      "tables": [
+        {
+          "resource": "srn_2da/baseitems.2da",
+          "pack": "srn_2da",
+          "rows": [
+            22
+          ]
+        }
+      ],
+      "packs": [
+        "srn_2da",
+        "srn_weapon"
+      ],
+      "stockTableDependency": null
+    },
+    {
+      "id": "sr4-shuriken-d066df7e74",
+      "name": "Shuriken",
+      "status": "user-approved",
+      "family": "F11",
+      "sourceArchive": "sr76c47acfh.hak",
+      "slingRelevant": false,
+      "baseItemRows": [
+        63
+      ],
+      "blueprints": [
+        {
+          "path": "srn_weapon/sr76c47acf.uti",
+          "resRef": "sr76c47acf",
+          "sha256": "f07d4d917cd09d08ee5d6992d263012cd275664d3f2324c05b1e30fffa6dfb0b",
+          "bytes": 734,
+          "pack": "srn_weapon",
+          "tag": "sr76c47acf",
+          "templateResRef": "sr76c47acf",
+          "baseItem": 63,
+          "baseItemLabel": "throwingaxe",
+          "modelType": "2",
+          "modelParts": {
+            "ModelPart1": 51,
+            "ModelPart2": 51,
+            "ModelPart3": 51
+          },
+          "modelNumbersInRange": true,
+          "baseItemRange": [
+            10,
+            100
+          ],
+          "localizedName": {
+            "strRef": null,
+            "embedded": {
+              "0": "Shuriken"
+            }
+          },
+          "description": {
+            "strRef": null,
+            "embedded": {
+              "0": "Private itemkit review candidate."
+            }
+          },
+          "tlkDependency": "none (embedded locstrings)",
+          "cost": 0,
+          "stackSize": 1,
+          "propertyCount": 0,
+          "plot": 0,
+          "cursed": null,
+          "itemClass": "WThAx"
+        }
+      ],
+      "resourceClosure": [
+        "iwthax_b_051.dds",
+        "iwthax_b_051.tga",
+        "iwthax_m_051.dds",
+        "iwthax_m_051.tga",
+        "iwthax_t_051.dds",
+        "iwthax_t_051.tga",
+        "sr76c47acf.uti",
+        "sr76c47acf_05.dds",
+        "sr76c47acf_05.tga",
+        "wthax_b_051.mdl",
+        "wthax_m_051.mdl",
+        "wthax_t_051.mdl"
+      ],
+      "closureMissing": [],
+      "contractPlaceholders": [],
+      "borrowedPlaceholders": [],
+      "closureMatchesPublicationOwnership": true,
+      "tlkStrings": "none required; names are embedded CExoLocStrings",
+      "tables": [
+        {
+          "resource": "srn_2da/baseitems.2da",
+          "pack": "srn_2da",
+          "rows": [
+            63
+          ]
+        }
+      ],
+      "packs": [
+        "srn_weapon"
+      ],
+      "stockTableDependency": "Uses the shipped baseitems.2da row; srn_2da carries it unchanged"
     }
   ],
   "resources": [
@@ -5265,6 +5805,18 @@
       "item": "sr4-colt-manhunter-c3eaecaa8e",
       "publicationSha256Match": true,
       "sourceArchive": "src3eaecaah.hak"
+    },
+    {
+      "path": "srn_weapon/iwbwsl_b_021.tga",
+      "resRef": "iwbwsl_b_021",
+      "type": "tga",
+      "resourceType": 3,
+      "bytes": 8236,
+      "sha256": "857597c40c5907065d6afbd6b67aa1cbc2345ffbafbdd619a871a7b3245edfc3",
+      "pack": "srn_weapon",
+      "item": "sr4-ruger-super-warhawk-cd335c435c",
+      "publicationSha256Match": true,
+      "sourceArchive": "srcd335c43h.hak"
     },
     {
       "path": "srn_weapon/iwbwsl_b_051.tga",
@@ -5771,6 +6323,42 @@
       "sourceArchive": "srbba70b98h.hak"
     },
     {
+      "path": "srn_weapon/iwbwxh_t_025.tga",
+      "resRef": "iwbwxh_t_025",
+      "type": "tga",
+      "resourceType": 3,
+      "bytes": 32812,
+      "sha256": "e1b54fe29b42d75688965bba8a38d7a6a8ca26a6730ab0319c76f522eef71b17",
+      "pack": "srn_weapon",
+      "item": "sr4-ares-alpha-2dc3adcd7a",
+      "publicationSha256Match": true,
+      "sourceArchive": "sr2dc3adcdh.hak"
+    },
+    {
+      "path": "srn_weapon/iwbwxh_t_026.tga",
+      "resRef": "iwbwxh_t_026",
+      "type": "tga",
+      "resourceType": 3,
+      "bytes": 32812,
+      "sha256": "8b9d5b407799403dfdb2921af7c3591e106b68be0ef73d0279f01437a3c2796f",
+      "pack": "srn_weapon",
+      "item": "sr4-ranger-arms-sm-4-ed0a553276",
+      "publicationSha256Match": true,
+      "sourceArchive": "sred0a5532h.hak"
+    },
+    {
+      "path": "srn_weapon/iwbwxh_t_027.tga",
+      "resRef": "iwbwxh_t_027",
+      "type": "tga",
+      "resourceType": 3,
+      "bytes": 32812,
+      "sha256": "414789b005dfe488364f4ec8ef1a23241001bd177a070bd56782fb9155826ed4",
+      "pack": "srn_weapon",
+      "item": "sr4-hk-227x-c4eb1bc311",
+      "publicationSha256Match": true,
+      "sourceArchive": "src4eb1bc3h.hak"
+    },
+    {
       "path": "srn_weapon/iwbwxh_t_029.tga",
       "resRef": "iwbwxh_t_029",
       "type": "tga",
@@ -6083,6 +6671,30 @@
       "sourceArchive": "sr8be642a3h.hak"
     },
     {
+      "path": "srn_weapon/iwswdg_b_171.dds",
+      "resRef": "iwswdg_b_171",
+      "type": "dds",
+      "resourceType": 2033,
+      "bytes": 1412,
+      "sha256": "7fe07e9a8ca7325fd888b221788cf6039008afc0408246a3e03ecbe9fdd19a63",
+      "pack": "srn_weapon",
+      "item": "sr4-knife-4951b06237",
+      "publicationSha256Match": true,
+      "sourceArchive": "sr7cdc7982h.hak"
+    },
+    {
+      "path": "srn_weapon/iwswdg_b_171.tga",
+      "resRef": "iwswdg_b_171",
+      "type": "tga",
+      "resourceType": 3,
+      "bytes": 4140,
+      "sha256": "207801d596909a6d3c0ec7c45c4ffbcc2b96766f75faa1abf2951599ec9a8db1",
+      "pack": "srn_weapon",
+      "item": "sr4-knife-4951b06237",
+      "publicationSha256Match": true,
+      "sourceArchive": "sr7cdc7982h.hak"
+    },
+    {
       "path": "srn_weapon/iwswdg_m_071.tga",
       "resRef": "iwswdg_m_071",
       "type": "tga",
@@ -6203,6 +6815,30 @@
       "sourceArchive": "sr8be642a3h.hak"
     },
     {
+      "path": "srn_weapon/iwswdg_m_171.dds",
+      "resRef": "iwswdg_m_171",
+      "type": "dds",
+      "resourceType": 2033,
+      "bytes": 1412,
+      "sha256": "74ef1ce13b46a92df00c6c86257abca0f80b21e93b98e085397fa3916b403c4d",
+      "pack": "srn_weapon",
+      "item": "sr4-knife-4951b06237",
+      "publicationSha256Match": true,
+      "sourceArchive": "sr7cdc7982h.hak"
+    },
+    {
+      "path": "srn_weapon/iwswdg_m_171.tga",
+      "resRef": "iwswdg_m_171",
+      "type": "tga",
+      "resourceType": 3,
+      "bytes": 4140,
+      "sha256": "221cca80a4a65bd539bcb349dfb6293b6cf21ac65028f5db84953b7589b51b18",
+      "pack": "srn_weapon",
+      "item": "sr4-knife-4951b06237",
+      "publicationSha256Match": true,
+      "sourceArchive": "sr7cdc7982h.hak"
+    },
+    {
       "path": "srn_weapon/iwswdg_t_071.tga",
       "resRef": "iwswdg_t_071",
       "type": "tga",
@@ -6321,6 +6957,30 @@
       "item": "sr4-victorinox-memory-blade-92083024bb",
       "publicationSha256Match": true,
       "sourceArchive": "sr8be642a3h.hak"
+    },
+    {
+      "path": "srn_weapon/iwswdg_t_171.dds",
+      "resRef": "iwswdg_t_171",
+      "type": "dds",
+      "resourceType": 2033,
+      "bytes": 1412,
+      "sha256": "cd443687713f9089e30165a8a2d2cf6d73a852d38791e8332d94953d34a2358f",
+      "pack": "srn_weapon",
+      "item": "sr4-knife-4951b06237",
+      "publicationSha256Match": true,
+      "sourceArchive": "sr7cdc7982h.hak"
+    },
+    {
+      "path": "srn_weapon/iwswdg_t_171.tga",
+      "resRef": "iwswdg_t_171",
+      "type": "tga",
+      "resourceType": 3,
+      "bytes": 4140,
+      "sha256": "39e7d2486f2ef8587ba57b62a9e3a6fb9e89bd8f9def727008c54c275a894a61",
+      "pack": "srn_weapon",
+      "item": "sr4-knife-4951b06237",
+      "publicationSha256Match": true,
+      "sourceArchive": "sr7cdc7982h.hak"
     },
     {
       "path": "srn_weapon/iwswgs_b_061.tga",
@@ -7187,6 +7847,30 @@
       "sourceArchive": "srn_cougar_test.hak"
     },
     {
+      "path": "srn_weapon/iwthax_b_051.dds",
+      "resRef": "iwthax_b_051",
+      "type": "dds",
+      "resourceType": 2033,
+      "bytes": 2788,
+      "sha256": "607263d4e37280f37fdc3ccba17aa02a4b1f3143cc63b620a45d36bb98de01ad",
+      "pack": "srn_weapon",
+      "item": "sr4-shuriken-d066df7e74",
+      "publicationSha256Match": true,
+      "sourceArchive": "sr76c47acfh.hak"
+    },
+    {
+      "path": "srn_weapon/iwthax_b_051.tga",
+      "resRef": "iwthax_b_051",
+      "type": "tga",
+      "resourceType": 3,
+      "bytes": 8236,
+      "sha256": "dba82a0e9470ce28b8eca8c647858738a77d1ae62c8472aa67903971532c5265",
+      "pack": "srn_weapon",
+      "item": "sr4-shuriken-d066df7e74",
+      "publicationSha256Match": true,
+      "sourceArchive": "sr76c47acfh.hak"
+    },
+    {
       "path": "srn_weapon/iwthax_b_061.tga",
       "resRef": "iwthax_b_061",
       "type": "tga",
@@ -7199,6 +7883,30 @@
       "sourceArchive": "sr2273b8ch.hak"
     },
     {
+      "path": "srn_weapon/iwthax_m_051.dds",
+      "resRef": "iwthax_m_051",
+      "type": "dds",
+      "resourceType": 2033,
+      "bytes": 2788,
+      "sha256": "7da166b906c47023dadc112300c2036c71cd11d30f93757ce0c2a447a62b546e",
+      "pack": "srn_weapon",
+      "item": "sr4-shuriken-d066df7e74",
+      "publicationSha256Match": true,
+      "sourceArchive": "sr76c47acfh.hak"
+    },
+    {
+      "path": "srn_weapon/iwthax_m_051.tga",
+      "resRef": "iwthax_m_051",
+      "type": "tga",
+      "resourceType": 3,
+      "bytes": 8236,
+      "sha256": "e4c8bd2cdfba632528372384eaff25dd922ebc885575b586793311d22173f04d",
+      "pack": "srn_weapon",
+      "item": "sr4-shuriken-d066df7e74",
+      "publicationSha256Match": true,
+      "sourceArchive": "sr76c47acfh.hak"
+    },
+    {
       "path": "srn_weapon/iwthax_m_061.tga",
       "resRef": "iwthax_m_061",
       "type": "tga",
@@ -7209,6 +7917,30 @@
       "item": "sr4-throwing-knife-2273b8c3cf",
       "publicationSha256Match": true,
       "sourceArchive": "sr2273b8ch.hak"
+    },
+    {
+      "path": "srn_weapon/iwthax_t_051.dds",
+      "resRef": "iwthax_t_051",
+      "type": "dds",
+      "resourceType": 2033,
+      "bytes": 2788,
+      "sha256": "1cae965e4ad96e97e191c72cc5c510870dd8922a9ced8cde77406687d1993c65",
+      "pack": "srn_weapon",
+      "item": "sr4-shuriken-d066df7e74",
+      "publicationSha256Match": true,
+      "sourceArchive": "sr76c47acfh.hak"
+    },
+    {
+      "path": "srn_weapon/iwthax_t_051.tga",
+      "resRef": "iwthax_t_051",
+      "type": "tga",
+      "resourceType": 3,
+      "bytes": 8236,
+      "sha256": "add60934769673e676f7c96a04690be7588898b7d26cb02e14f10a9043322efb",
+      "pack": "srn_weapon",
+      "item": "sr4-shuriken-d066df7e74",
+      "publicationSha256Match": true,
+      "sourceArchive": "sr76c47acfh.hak"
     },
     {
       "path": "srn_weapon/iwthax_t_061.tga",
@@ -8115,6 +8847,30 @@
       "item": "sr4-monofilament-whip-c44bfed9d4",
       "publicationSha256Match": true,
       "sourceArchive": "sr2cfd9956h.hak"
+    },
+    {
+      "path": "srn_weapon/sr2dc3adcd_025.tga",
+      "resRef": "sr2dc3adcd_025",
+      "type": "tga",
+      "resourceType": 3,
+      "bytes": 12582956,
+      "sha256": "a879cc05c8442a579b79cb29c7960409f63bc96cd62de2c27fb351f538aeb168",
+      "pack": "srn_weapon",
+      "item": "sr4-ares-alpha-2dc3adcd7a",
+      "publicationSha256Match": true,
+      "sourceArchive": "sr2dc3adcdh.hak"
+    },
+    {
+      "path": "srn_weapon/sr2dc3adcd_5.uti",
+      "resRef": "sr2dc3adcd_5",
+      "type": "uti",
+      "resourceType": 2025,
+      "bytes": 740,
+      "sha256": "e10037ebbb7bc3f8979b618b046e163088bf4288f51180f6b40c9269f4e09d0b",
+      "pack": "srn_weapon",
+      "item": "sr4-ares-alpha-2dc3adcd7a",
+      "publicationSha256Match": true,
+      "sourceArchive": "sr2dc3adcdh.hak"
     },
     {
       "path": "srn_weapon/sr2febc2a8.uti",
@@ -9310,6 +10066,42 @@
       "sourceArchive": "sr6abe18ch.hak"
     },
     {
+      "path": "srn_weapon/sr76c47acf.uti",
+      "resRef": "sr76c47acf",
+      "type": "uti",
+      "resourceType": 2025,
+      "bytes": 734,
+      "sha256": "f07d4d917cd09d08ee5d6992d263012cd275664d3f2324c05b1e30fffa6dfb0b",
+      "pack": "srn_weapon",
+      "item": "sr4-shuriken-d066df7e74",
+      "publicationSha256Match": true,
+      "sourceArchive": "sr76c47acfm.mod"
+    },
+    {
+      "path": "srn_weapon/sr76c47acf_05.dds",
+      "resRef": "sr76c47acf_05",
+      "type": "dds",
+      "resourceType": 2033,
+      "bytes": 2796236,
+      "sha256": "991692bee1fa214b3df4546a4ada367572b5a35aeac72f5666cff79916c857a0",
+      "pack": "srn_weapon",
+      "item": "sr4-shuriken-d066df7e74",
+      "publicationSha256Match": true,
+      "sourceArchive": "sr76c47acfh.hak"
+    },
+    {
+      "path": "srn_weapon/sr76c47acf_05.tga",
+      "resRef": "sr76c47acf_05",
+      "type": "tga",
+      "resourceType": 3,
+      "bytes": 12582956,
+      "sha256": "6aae0037c5389eac5203c3d7c9cb819ee2d10457ae984e3b2fe50034e7a66023",
+      "pack": "srn_weapon",
+      "item": "sr4-shuriken-d066df7e74",
+      "publicationSha256Match": true,
+      "sourceArchive": "sr76c47acfh.hak"
+    },
+    {
       "path": "srn_weapon/sr79104ee8.uti",
       "resRef": "sr79104ee8",
       "type": "uti",
@@ -9433,6 +10225,42 @@
       "item": "sr4-kusarigama-8f71120a2d",
       "publicationSha256Match": true,
       "sourceArchive": "sr7bbd1c7dh.hak"
+    },
+    {
+      "path": "srn_weapon/sr7cdc7982.uti",
+      "resRef": "sr7cdc7982",
+      "type": "uti",
+      "resourceType": 2025,
+      "bytes": 731,
+      "sha256": "57f05ccc743d2723d93655fa1dd3188a1c8d9b3bcf3c55ce18eb624a355d5110",
+      "pack": "srn_weapon",
+      "item": "sr4-knife-4951b06237",
+      "publicationSha256Match": true,
+      "sourceArchive": "sr7cdc7982m.mod"
+    },
+    {
+      "path": "srn_weapon/sr7cdc7982_17.dds",
+      "resRef": "sr7cdc7982_17",
+      "type": "dds",
+      "resourceType": 2033,
+      "bytes": 2796236,
+      "sha256": "42d82228a1e7c0e61b45c6596fb329313bfd1f8b923b51066abae772ca9cd671",
+      "pack": "srn_weapon",
+      "item": "sr4-knife-4951b06237",
+      "publicationSha256Match": true,
+      "sourceArchive": "sr7cdc7982h.hak"
+    },
+    {
+      "path": "srn_weapon/sr7cdc7982_17.tga",
+      "resRef": "sr7cdc7982_17",
+      "type": "tga",
+      "resourceType": 3,
+      "bytes": 12582956,
+      "sha256": "2bee886ef223aff40388a400b9ad694a724ab4ba96d408666ebbe3478d791125",
+      "pack": "srn_weapon",
+      "item": "sr4-knife-4951b06237",
+      "publicationSha256Match": true,
+      "sourceArchive": "sr7cdc7982h.hak"
     },
     {
       "path": "srn_weapon/sr7eed1f39_029.tga",
@@ -11015,6 +11843,54 @@
       "sourceArchive": "src3eaecaah.hak"
     },
     {
+      "path": "srn_weapon/src4eb1bc3_027.tga",
+      "resRef": "src4eb1bc3_027",
+      "type": "tga",
+      "resourceType": 3,
+      "bytes": 12582956,
+      "sha256": "a29a2d9d0a7d4f102f6309df668d520995711c911139a7906468d7b896557e23",
+      "pack": "srn_weapon",
+      "item": "sr4-hk-227x-c4eb1bc311",
+      "publicationSha256Match": true,
+      "sourceArchive": "src4eb1bc3h.hak"
+    },
+    {
+      "path": "srn_weapon/src4eb1bc3_7.uti",
+      "resRef": "src4eb1bc3_7",
+      "type": "uti",
+      "resourceType": 2025,
+      "bytes": 737,
+      "sha256": "8bba3ab53653612ea717927aadd03dc91f460636c052a44516475f3e2127290c",
+      "pack": "srn_weapon",
+      "item": "sr4-hk-227x-c4eb1bc311",
+      "publicationSha256Match": true,
+      "sourceArchive": "src4eb1bc3h.hak"
+    },
+    {
+      "path": "srn_weapon/srcd335c43_021.tga",
+      "resRef": "srcd335c43_021",
+      "type": "tga",
+      "resourceType": 3,
+      "bytes": 12582956,
+      "sha256": "3ce38de169b2d1af715ed8d4805e71f80f2f24817ee39c0b66ecd337c9278db3",
+      "pack": "srn_weapon",
+      "item": "sr4-ruger-super-warhawk-cd335c435c",
+      "publicationSha256Match": true,
+      "sourceArchive": "srcd335c43h.hak"
+    },
+    {
+      "path": "srn_weapon/srcd335c43_1.uti",
+      "resRef": "srcd335c43_1",
+      "type": "uti",
+      "resourceType": 2025,
+      "bytes": 749,
+      "sha256": "742c1187a98d1f870103192182c39c09f03e120e966d0d3282ca6fe01224eb30",
+      "pack": "srn_weapon",
+      "item": "sr4-ruger-super-warhawk-cd335c435c",
+      "publicationSha256Match": true,
+      "sourceArchive": "srcd335c43h.hak"
+    },
+    {
       "path": "srn_weapon/srd1aaa8cd.uti",
       "resRef": "srd1aaa8cd",
       "type": "uti",
@@ -11852,6 +12728,30 @@
       "sourceArchive": "srebeced92h.hak"
     },
     {
+      "path": "srn_weapon/sred0a5532_026.tga",
+      "resRef": "sred0a5532_026",
+      "type": "tga",
+      "resourceType": 3,
+      "bytes": 12582956,
+      "sha256": "36dde1a6c4b06180b44d463eac82ee864ebd295547f536ea28389fccc1c05082",
+      "pack": "srn_weapon",
+      "item": "sr4-ranger-arms-sm-4-ed0a553276",
+      "publicationSha256Match": true,
+      "sourceArchive": "sred0a5532h.hak"
+    },
+    {
+      "path": "srn_weapon/sred0a5532_6.uti",
+      "resRef": "sred0a5532_6",
+      "type": "uti",
+      "resourceType": 2025,
+      "bytes": 746,
+      "sha256": "b2948d886814cdfe4e3686911077ff687d335ff0bb2b17b986318d6c5adea776",
+      "pack": "srn_weapon",
+      "item": "sr4-ranger-arms-sm-4-ed0a553276",
+      "publicationSha256Match": true,
+      "sourceArchive": "sred0a5532h.hak"
+    },
+    {
       "path": "srn_weapon/srf7ac8ec.uti",
       "resRef": "srf7ac8ec",
       "type": "uti",
@@ -12275,6 +13175,22 @@
       "sourceArchive": "src3eaecaah.hak",
       "textureRefs": [],
       "invisiblePart": true
+    },
+    {
+      "path": "srn_weapon/wbwsl_b_021.mdl",
+      "resRef": "wbwsl_b_021",
+      "type": "mdl",
+      "resourceType": 2002,
+      "bytes": 1363312,
+      "sha256": "9711f29c7304d035d9295c08a9bd64f51dc9cc8f23e52a7688f9108bab003ccb",
+      "pack": "srn_weapon",
+      "item": "sr4-ruger-super-warhawk-cd335c435c",
+      "publicationSha256Match": true,
+      "sourceArchive": "srcd335c43h.hak",
+      "textureRefs": [
+        "srcd335c43_021"
+      ],
+      "invisiblePart": false
     },
     {
       "path": "srn_weapon/wbwsl_b_051.mdl",
@@ -12905,6 +13821,57 @@
       "invisiblePart": false
     },
     {
+      "path": "srn_weapon/wbwxh_t_025.mdl",
+      "resRef": "wbwxh_t_025",
+      "type": "mdl",
+      "resourceType": 2002,
+      "bytes": 2757932,
+      "sha256": "b62f3b113ffb8e0f72fb9d2ee359f0f4563fb1cd222aaed7b38302c912e3d5dd",
+      "pack": "srn_weapon",
+      "item": "sr4-ares-alpha-2dc3adcd7a",
+      "publicationSha256Match": true,
+      "sourceArchive": "sr2dc3adcdh.hak",
+      "textureRefs": [
+        "sr2dc3adcd_025",
+        "srnfx_casing"
+      ],
+      "invisiblePart": false
+    },
+    {
+      "path": "srn_weapon/wbwxh_t_026.mdl",
+      "resRef": "wbwxh_t_026",
+      "type": "mdl",
+      "resourceType": 2002,
+      "bytes": 2739788,
+      "sha256": "2f83b4ce5c371c8b3ef5e4fc63263cace007e932c95bc416afe60c4ddd9cb5d1",
+      "pack": "srn_weapon",
+      "item": "sr4-ranger-arms-sm-4-ed0a553276",
+      "publicationSha256Match": true,
+      "sourceArchive": "sred0a5532h.hak",
+      "textureRefs": [
+        "sred0a5532_026",
+        "srnfx_casing"
+      ],
+      "invisiblePart": false
+    },
+    {
+      "path": "srn_weapon/wbwxh_t_027.mdl",
+      "resRef": "wbwxh_t_027",
+      "type": "mdl",
+      "resourceType": 2002,
+      "bytes": 2251756,
+      "sha256": "4c4ed829edfe67c2bb59b1e1a71155ed924859c209ae79cd3f829957a3500f49",
+      "pack": "srn_weapon",
+      "item": "sr4-hk-227x-c4eb1bc311",
+      "publicationSha256Match": true,
+      "sourceArchive": "src4eb1bc3h.hak",
+      "textureRefs": [
+        "src4eb1bc3_027",
+        "srnfx_casing"
+      ],
+      "invisiblePart": false
+    },
+    {
       "path": "srn_weapon/wbwxh_t_029.mdl",
       "resRef": "wbwxh_t_029",
       "type": "mdl",
@@ -13306,6 +14273,22 @@
       "invisiblePart": false
     },
     {
+      "path": "srn_weapon/wswdg_b_171.mdl",
+      "resRef": "wswdg_b_171",
+      "type": "mdl",
+      "resourceType": 2002,
+      "bytes": 146380,
+      "sha256": "4e4b4c204518d94b7e767b60a34bcdb015cbd39d8060c9f07985988bba0c8cc8",
+      "pack": "srn_weapon",
+      "item": "sr4-knife-4951b06237",
+      "publicationSha256Match": true,
+      "sourceArchive": "sr7cdc7982h.hak",
+      "textureRefs": [
+        "sr7cdc7982_17"
+      ],
+      "invisiblePart": false
+    },
+    {
       "path": "srn_weapon/wswdg_m_071.mdl",
       "resRef": "wswdg_m_071",
       "type": "mdl",
@@ -13450,6 +14433,22 @@
       "invisiblePart": false
     },
     {
+      "path": "srn_weapon/wswdg_m_171.mdl",
+      "resRef": "wswdg_m_171",
+      "type": "mdl",
+      "resourceType": 2002,
+      "bytes": 261436,
+      "sha256": "e6a8ebf2b691849866be09be7fd8ca37cda26fa355b60a127c97dd619325bdcc",
+      "pack": "srn_weapon",
+      "item": "sr4-knife-4951b06237",
+      "publicationSha256Match": true,
+      "sourceArchive": "sr7cdc7982h.hak",
+      "textureRefs": [
+        "sr7cdc7982_17"
+      ],
+      "invisiblePart": false
+    },
+    {
       "path": "srn_weapon/wswdg_t_071.mdl",
       "resRef": "wswdg_t_071",
       "type": "mdl",
@@ -13590,6 +14589,22 @@
       "sourceArchive": "sr8be642a3h.hak",
       "textureRefs": [
         "sr8be642a3_16"
+      ],
+      "invisiblePart": false
+    },
+    {
+      "path": "srn_weapon/wswdg_t_171.mdl",
+      "resRef": "wswdg_t_171",
+      "type": "mdl",
+      "resourceType": 2002,
+      "bytes": 341368,
+      "sha256": "c81715899de2bc8423aac29b31672a795fff1a261e5c9e7271d63c2aba1dea35",
+      "pack": "srn_weapon",
+      "item": "sr4-knife-4951b06237",
+      "publicationSha256Match": true,
+      "sourceArchive": "sr7cdc7982h.hak",
+      "textureRefs": [
+        "sr7cdc7982_17"
       ],
       "invisiblePart": false
     },
@@ -14662,6 +15677,22 @@
       "invisiblePart": false
     },
     {
+      "path": "srn_weapon/wthax_b_051.mdl",
+      "resRef": "wthax_b_051",
+      "type": "mdl",
+      "resourceType": 2002,
+      "bytes": 122244,
+      "sha256": "37081e72a3146e8b8eee4f9a557ca94e051b8a0518c4557f286383139b628ed4",
+      "pack": "srn_weapon",
+      "item": "sr4-shuriken-d066df7e74",
+      "publicationSha256Match": true,
+      "sourceArchive": "sr76c47acfh.hak",
+      "textureRefs": [
+        "sr76c47acf_05"
+      ],
+      "invisiblePart": false
+    },
+    {
       "path": "srn_weapon/wthax_b_061.mdl",
       "resRef": "wthax_b_061",
       "type": "mdl",
@@ -14678,6 +15709,22 @@
       "invisiblePart": false
     },
     {
+      "path": "srn_weapon/wthax_m_051.mdl",
+      "resRef": "wthax_m_051",
+      "type": "mdl",
+      "resourceType": 2002,
+      "bytes": 383548,
+      "sha256": "10de685cd853dd1a1a98168fbaeba0f233173c509ad72b61803b09462eab5c11",
+      "pack": "srn_weapon",
+      "item": "sr4-shuriken-d066df7e74",
+      "publicationSha256Match": true,
+      "sourceArchive": "sr76c47acfh.hak",
+      "textureRefs": [
+        "sr76c47acf_05"
+      ],
+      "invisiblePart": false
+    },
+    {
       "path": "srn_weapon/wthax_m_061.mdl",
       "resRef": "wthax_m_061",
       "type": "mdl",
@@ -14690,6 +15737,22 @@
       "sourceArchive": "sr2273b8ch.hak",
       "textureRefs": [
         "sr2273b8c_06"
+      ],
+      "invisiblePart": false
+    },
+    {
+      "path": "srn_weapon/wthax_t_051.mdl",
+      "resRef": "wthax_t_051",
+      "type": "mdl",
+      "resourceType": 2002,
+      "bytes": 121028,
+      "sha256": "90b362269ffe7e69220fefe33aecdf939d649999faf48c4e9f090f4523815aba",
+      "pack": "srn_weapon",
+      "item": "sr4-shuriken-d066df7e74",
+      "publicationSha256Match": true,
+      "sourceArchive": "sr76c47acfh.hak",
+      "textureRefs": [
+        "sr76c47acf_05"
       ],
       "invisiblePart": false
     },
@@ -14891,7 +15954,7 @@
     {
       "resource": "srn_2da/baseitems.2da",
       "pack": "srn_2da",
-      "sha256": "ad9ef8a9890fcc3437d3dea85b0e5a02fac7b30d7247c2bbdb22e351b5b92354",
+      "sha256": "efd2b488a7f41dbe954780a289fc68d49ebf142b853581917eb9256582af6913",
       "matchesPublicationOverride": true,
       "installedGameOriginalSha256": "3fbdcd012b55f0b869c6324cc7d4ece44ed63a78f00e7889e7acefac28c8fdf4",
       "rows": [
@@ -15101,7 +16164,7 @@
           "ModelType": "2",
           "ItemClass": "WSwDg",
           "MinRange": "10",
-          "MaxRange": "161",
+          "MaxRange": "171",
           "DefaultModel": "it_bag",
           "DefaultIcon": "iwswdg",
           "WeaponWield": "****",
@@ -15143,7 +16206,7 @@
           "changes": {
             "MaxRange": {
               "before": "100",
-              "after": "161"
+              "after": "171"
             }
           },
           "role": "weapon family host row"
@@ -15506,7 +16569,8 @@
         "User, 2026-12-10, on the wave 8 in-game video of the retractable Monofilament Whip and the in-game sheets of the Nunchaku, Kusarigama and Weighted Chain: \"Approve all four\".",
         "User, 2026-12-10, on the Monofilament Whip: \"would it be possible to have the monofilament whip line retracted into the handle during idle and then it comes out during attacks?\"",
         "User, 2026-12-10, on the in-game video of the Monofilament Whip with its yellow glowing line and the Weighted Chain with its loose end hanging: \"Approve both\".",
-        "User, 2026-12-10, on the finding that the chains of the packed Nunchaku, Kusarigama and Weighted Chain jerk while a character is knocked down: \"fix\"."
+        "User, 2026-12-10, on the finding that the chains of the packed Nunchaku, Kusarigama and Weighted Chain jerk while a character is knocked down: \"fix\".",
+        "Weapon wave 9 in-game captures (Super Warhawk, HK-227X, Ares Alpha, SM-4, Knife, Shuriken), 2026-12-10, asked to approve all six looks with the Alpha and SM-4 levelled, approve them as they are, or change something: \"Approve\""
       ]
     },
     "productionDeploymentPerformed": false,
@@ -15638,6 +16702,27 @@
         "identicalBytes": false
       },
       {
+        "resource": "iwthax_b_051.tga",
+        "mdrneeSha256": "4ccb11412b93563b8502041b0703bca5f7806fc67bc6a276ee7b0e1727061294",
+        "mdrneeDisposition": "quarantine",
+        "mdrneeRecommendedPack": "srn_item",
+        "identicalBytes": false
+      },
+      {
+        "resource": "iwthax_m_051.tga",
+        "mdrneeSha256": "4ccb11412b93563b8502041b0703bca5f7806fc67bc6a276ee7b0e1727061294",
+        "mdrneeDisposition": "quarantine",
+        "mdrneeRecommendedPack": "srn_item",
+        "identicalBytes": false
+      },
+      {
+        "resource": "iwthax_t_051.tga",
+        "mdrneeSha256": "bbc7f678bf9b6b0e19d7dc87580019835cef8a861a83237ae0e38befac6b6600",
+        "mdrneeDisposition": "quarantine",
+        "mdrneeRecommendedPack": "srn_item",
+        "identicalBytes": false
+      },
+      {
         "resource": "wbwln_b_091.mdl",
         "mdrneeSha256": "9774405d14216e1bb4f91fb6b23eed58b1a30c3de4d7b82635e2ef5c0a080403",
         "mdrneeDisposition": "quarantine",
@@ -15675,6 +16760,13 @@
       {
         "resource": "wbwsl_b_013.mdl",
         "mdrneeSha256": "b7e985db9d29a21d5aca815e6b1293ead766e5b912c0d4237608f6abfc1381b6",
+        "mdrneeDisposition": "quarantine",
+        "mdrneeRecommendedPack": "srn_item",
+        "identicalBytes": false
+      },
+      {
+        "resource": "wbwsl_b_021.mdl",
+        "mdrneeSha256": "53a340a339521486585a968f3ef48361d08941a51f81c86b1d554e5d20adb2dd",
         "mdrneeDisposition": "quarantine",
         "mdrneeRecommendedPack": "srn_item",
         "identicalBytes": false
@@ -15818,6 +16910,27 @@
         "mdrneeDisposition": "quarantine",
         "mdrneeRecommendedPack": "srn_item",
         "identicalBytes": false
+      },
+      {
+        "resource": "wthax_b_051.mdl",
+        "mdrneeSha256": "18a7b67667b358266601b716cde75cd7ce21087cabcffb40fd0248ab17faac40",
+        "mdrneeDisposition": "quarantine",
+        "mdrneeRecommendedPack": "srn_item",
+        "identicalBytes": false
+      },
+      {
+        "resource": "wthax_m_051.mdl",
+        "mdrneeSha256": "2784cb6578c789de7574576f9d9fd5de4f8f7179d4041b0b670dcd776f109611",
+        "mdrneeDisposition": "quarantine",
+        "mdrneeRecommendedPack": "srn_item",
+        "identicalBytes": false
+      },
+      {
+        "resource": "wthax_t_051.mdl",
+        "mdrneeSha256": "76758778c757988ff0ae98d8673cd9f6327412844920290ff9292c91646bd390",
+        "mdrneeDisposition": "quarantine",
+        "mdrneeRecommendedPack": "srn_item",
+        "identicalBytes": false
       }
     ],
     "stagedMdrneeSlingFamilyResources": 57,
@@ -15862,6 +16975,7 @@
       "srn_weapon/iwbwsl_b_017.tga",
       "srn_weapon/iwbwsl_b_018.tga",
       "srn_weapon/iwbwsl_b_019.tga",
+      "srn_weapon/iwbwsl_b_021.tga",
       "srn_weapon/iwbwsl_b_051.tga",
       "srn_weapon/iwbwsl_b_052.tga",
       "srn_weapon/iwbwsl_b_065.tga",
@@ -15904,6 +17018,9 @@
       "srn_weapon/iwbwxh_t_017.tga",
       "srn_weapon/iwbwxh_t_018.tga",
       "srn_weapon/iwbwxh_t_019.tga",
+      "srn_weapon/iwbwxh_t_025.tga",
+      "srn_weapon/iwbwxh_t_026.tga",
+      "srn_weapon/iwbwxh_t_027.tga",
       "srn_weapon/iwbwxh_t_029.tga",
       "srn_weapon/iwdbqs_b_061.tga",
       "srn_weapon/iwdbqs_b_071.tga",
@@ -15930,6 +17047,8 @@
       "srn_weapon/iwswdg_b_151.tga",
       "srn_weapon/iwswdg_b_161.dds",
       "srn_weapon/iwswdg_b_161.tga",
+      "srn_weapon/iwswdg_b_171.dds",
+      "srn_weapon/iwswdg_b_171.tga",
       "srn_weapon/iwswdg_m_071.tga",
       "srn_weapon/iwswdg_m_081.tga",
       "srn_weapon/iwswdg_m_091.tga",
@@ -15940,6 +17059,8 @@
       "srn_weapon/iwswdg_m_151.tga",
       "srn_weapon/iwswdg_m_161.dds",
       "srn_weapon/iwswdg_m_161.tga",
+      "srn_weapon/iwswdg_m_171.dds",
+      "srn_weapon/iwswdg_m_171.tga",
       "srn_weapon/iwswdg_t_071.tga",
       "srn_weapon/iwswdg_t_081.tga",
       "srn_weapon/iwswdg_t_091.tga",
@@ -15950,6 +17071,8 @@
       "srn_weapon/iwswdg_t_151.tga",
       "srn_weapon/iwswdg_t_161.dds",
       "srn_weapon/iwswdg_t_161.tga",
+      "srn_weapon/iwswdg_t_171.dds",
+      "srn_weapon/iwswdg_t_171.tga",
       "srn_weapon/iwswgs_b_061.tga",
       "srn_weapon/iwswgs_b_081.tga",
       "srn_weapon/iwswgs_b_091.tga",
@@ -16022,8 +17145,14 @@
       "srn_weapon/iwswss_b_071.tga",
       "srn_weapon/iwswss_m_071.tga",
       "srn_weapon/iwswss_t_071.tga",
+      "srn_weapon/iwthax_b_051.dds",
+      "srn_weapon/iwthax_b_051.tga",
       "srn_weapon/iwthax_b_061.tga",
+      "srn_weapon/iwthax_m_051.dds",
+      "srn_weapon/iwthax_m_051.tga",
       "srn_weapon/iwthax_m_061.tga",
+      "srn_weapon/iwthax_t_051.dds",
+      "srn_weapon/iwthax_t_051.tga",
       "srn_weapon/iwthax_t_061.tga",
       "srn_weapon/iwwhip_b_021.tga",
       "srn_weapon/iwwhip_b_031.dds",
@@ -16097,6 +17226,8 @@
       "srn_weapon/sr2cfd9956_03g.dds",
       "srn_weapon/sr2cfd9956_03g.tga",
       "srn_weapon/sr2cfd9956_03g.txi",
+      "srn_weapon/sr2dc3adcd_025.tga",
+      "srn_weapon/sr2dc3adcd_5.uti",
       "srn_weapon/sr2febc2a8.uti",
       "srn_weapon/sr2febc2a8_07.dds",
       "srn_weapon/sr2febc2a8_07.mtr",
@@ -16191,6 +17322,9 @@
       "srn_weapon/sr6abe18c_06_r.dds",
       "srn_weapon/sr6abe18c_06_s.dds",
       "srn_weapon/sr6abe18c_6.uti",
+      "srn_weapon/sr76c47acf.uti",
+      "srn_weapon/sr76c47acf_05.dds",
+      "srn_weapon/sr76c47acf_05.tga",
       "srn_weapon/sr79104ee8.uti",
       "srn_weapon/sr79104ee8_15.dds",
       "srn_weapon/sr79104ee8_15.mtr",
@@ -16201,6 +17335,9 @@
       "srn_weapon/sr7bbd1c7d.uti",
       "srn_weapon/sr7bbd1c7d_04.dds",
       "srn_weapon/sr7bbd1c7d_04.tga",
+      "srn_weapon/sr7cdc7982.uti",
+      "srn_weapon/sr7cdc7982_17.dds",
+      "srn_weapon/sr7cdc7982_17.tga",
       "srn_weapon/sr7eed1f39_029.tga",
       "srn_weapon/sr7eed1f39_9.uti",
       "srn_weapon/sr800e341.dds",
@@ -16326,6 +17463,10 @@
       "srn_weapon/src3ccd3b0_09_s.dds",
       "srn_weapon/src3eaecaa_089.tga",
       "srn_weapon/src3eaecaa_9.uti",
+      "srn_weapon/src4eb1bc3_027.tga",
+      "srn_weapon/src4eb1bc3_7.uti",
+      "srn_weapon/srcd335c43_021.tga",
+      "srn_weapon/srcd335c43_1.uti",
       "srn_weapon/srd1aaa8cd.uti",
       "srn_weapon/srd1aaa8cd_17.dds",
       "srn_weapon/srd1aaa8cd_17.mtr",
@@ -16392,6 +17533,8 @@
       "srn_weapon/srebeced92.uti",
       "srn_weapon/srebeced92_24.dds",
       "srn_weapon/srebeced92_24.tga",
+      "srn_weapon/sred0a5532_026.tga",
+      "srn_weapon/sred0a5532_6.uti",
       "srn_weapon/srf7ac8ec.uti",
       "srn_weapon/srf7ac8ec_06.dds",
       "srn_weapon/srf7ac8ec_06.mtr",
@@ -16424,6 +17567,7 @@
       "srn_weapon/wbwsl_b_017.mdl",
       "srn_weapon/wbwsl_b_018.mdl",
       "srn_weapon/wbwsl_b_019.mdl",
+      "srn_weapon/wbwsl_b_021.mdl",
       "srn_weapon/wbwsl_b_051.mdl",
       "srn_weapon/wbwsl_b_052.mdl",
       "srn_weapon/wbwsl_b_065.mdl",
@@ -16466,6 +17610,9 @@
       "srn_weapon/wbwxh_t_017.mdl",
       "srn_weapon/wbwxh_t_018.mdl",
       "srn_weapon/wbwxh_t_019.mdl",
+      "srn_weapon/wbwxh_t_025.mdl",
+      "srn_weapon/wbwxh_t_026.mdl",
+      "srn_weapon/wbwxh_t_027.mdl",
       "srn_weapon/wbwxh_t_029.mdl",
       "srn_weapon/wdbqs_b_061.mdl",
       "srn_weapon/wdbqs_b_071.mdl",
@@ -16491,6 +17638,7 @@
       "srn_weapon/wswdg_b_141.mdl",
       "srn_weapon/wswdg_b_151.mdl",
       "srn_weapon/wswdg_b_161.mdl",
+      "srn_weapon/wswdg_b_171.mdl",
       "srn_weapon/wswdg_m_071.mdl",
       "srn_weapon/wswdg_m_081.mdl",
       "srn_weapon/wswdg_m_091.mdl",
@@ -16500,6 +17648,7 @@
       "srn_weapon/wswdg_m_141.mdl",
       "srn_weapon/wswdg_m_151.mdl",
       "srn_weapon/wswdg_m_161.mdl",
+      "srn_weapon/wswdg_m_171.mdl",
       "srn_weapon/wswdg_t_071.mdl",
       "srn_weapon/wswdg_t_081.mdl",
       "srn_weapon/wswdg_t_091.mdl",
@@ -16509,6 +17658,7 @@
       "srn_weapon/wswdg_t_141.mdl",
       "srn_weapon/wswdg_t_151.mdl",
       "srn_weapon/wswdg_t_161.mdl",
+      "srn_weapon/wswdg_t_171.mdl",
       "srn_weapon/wswgs_b_061.mdl",
       "srn_weapon/wswgs_b_081.mdl",
       "srn_weapon/wswgs_b_091.mdl",
@@ -16576,8 +17726,11 @@
       "srn_weapon/wswss_m_071.mdl",
       "srn_weapon/wswss_t_071.mdl",
       "srn_weapon/wthax_001.mdl",
+      "srn_weapon/wthax_b_051.mdl",
       "srn_weapon/wthax_b_061.mdl",
+      "srn_weapon/wthax_m_051.mdl",
       "srn_weapon/wthax_m_061.mdl",
+      "srn_weapon/wthax_t_051.mdl",
       "srn_weapon/wthax_t_061.mdl",
       "srn_weapon/wwhip_b_021.mdl",
       "srn_weapon/wwhip_b_031.mdl",
@@ -16653,7 +17806,7 @@
     {
       "id": "mdrnee-staged-resref-collision",
       "severity": "id-collision",
-      "text": "43 srn_weapon resrefs also exist with different bytes in the staged (quarantined) MDRNEE item HAK; a future MDRNEE promotion must renumber or drop them."
+      "text": "50 srn_weapon resrefs also exist with different bytes in the staged (quarantined) MDRNEE item HAK; a future MDRNEE promotion must renumber or drop them."
     },
     {
       "id": "mdrnee-legacy-row61",

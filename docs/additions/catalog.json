@@ -4343,6 +4343,917 @@
    "added": "2026-12-08",
    "blueprint": "ek_hs_boothtbl",
    "category": 218
+  },
+  {
+   "row": 23059,
+   "model": "ek_sg_dw_wall",
+   "label": "[envkit]DocWagon Station, Wall Sign",
+   "pack": "srn_envprop",
+   "lights": {
+    "lit": "ek_sg_dw_wall",
+    "out": "ek_sg_dw_wall_o",
+    "glow": "ek_sg_dw_wall_i"
+   },
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/signs-game.json",
+   "provenance": "Envkit signs built in code (`srn_envprop`, `srn_2da`; 2026-12-11)",
+   "added": "2026-12-11",
+   "blueprint": "ek_sg_dw_wall",
+   "category": 208
+  },
+  {
+   "row": 23060,
+   "model": "ek_sg_cas_dir",
+   "label": "[envkit]CAS Checkpoint, Sector Entry Sign",
+   "pack": "srn_envprop",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/signs-game.json",
+   "provenance": "Envkit signs built in code (`srn_envprop`, `srn_2da`; 2026-12-11)",
+   "added": "2026-12-11",
+   "blueprint": "ek_sg_cas_dir",
+   "category": 208
+  },
+  {
+   "row": 23061,
+   "model": "ek_sg_ls_pylon",
+   "label": "[envkit]Lone Star Precinct, Pylon Sign",
+   "pack": "srn_envprop",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/signs-game.json",
+   "provenance": "Envkit signs built in code (`srn_envprop`, `srn_2da`; 2026-12-11)",
+   "added": "2026-12-11",
+   "blueprint": "ek_sg_ls_pylon",
+   "category": 208
+  },
+  {
+   "row": 23062,
+   "model": "ek_sg_azt_pyl",
+   "label": "[envkit]Aztechnology Compound, Pylon Sign",
+   "pack": "srn_envprop",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/signs-game.json",
+   "provenance": "Envkit signs built in code (`srn_envprop`, `srn_2da`; 2026-12-11)",
+   "added": "2026-12-11",
+   "blueprint": "ek_sg_azt_pyl",
+   "category": 208
+  },
+  {
+   "row": 23063,
+   "model": "ek_sg_cq_hang",
+   "label": "[envkit]Casquilho Imports, Hanging Sign",
+   "pack": "srn_envprop",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/signs-game.json",
+   "provenance": "Envkit signs built in code (`srn_envprop`, `srn_2da`; 2026-12-11)",
+   "added": "2026-12-11",
+   "blueprint": "ek_sg_cq_hang",
+   "category": 208
+  },
+  {
+   "row": 23064,
+   "model": "ek_sg_ca_name",
+   "label": "[envkit]Centennial Airport, Name Sign",
+   "pack": "srn_envprop",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/signs-game.json",
+   "provenance": "Envkit signs built in code (`srn_envprop`, `srn_2da`; 2026-12-11)",
+   "added": "2026-12-11",
+   "blueprint": "ek_sg_ca_name",
+   "category": 208
+  },
+  {
+   "row": 23065,
+   "model": "ek_sg_ca_rest",
+   "label": "[envkit]Centennial Airport, Restricted Sign",
+   "pack": "srn_envprop",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/signs-game.json",
+   "provenance": "Envkit signs built in code (`srn_envprop`, `srn_2da`; 2026-12-11)",
+   "added": "2026-12-11",
+   "blueprint": "ek_sg_ca_rest",
+   "category": 208
+  },
+  {
+   "row": 23066,
+   "model": "ek_sg_ca_way",
+   "label": "[envkit]Centennial Airport, Wayfinding Panels",
+   "pack": "srn_envprop",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/signs-game.json",
+   "provenance": "Envkit signs built in code (`srn_envprop`, `srn_2da`; 2026-12-11)",
+   "added": "2026-12-11",
+   "blueprint": "ek_sg_ca_way",
+   "category": 208
+  },
+  {
+   "row": 23067,
+   "model": "ek_sg_cof_neon",
+   "label": "[envkit]Coffin Hotel, Neon Sign",
+   "pack": "srn_envprop",
+   "lights": {
+    "lit": "ek_sg_cof_neon",
+    "out": "ek_sg_cof_neon_o",
+    "glow": "ek_sg_cof_neon_i"
+   },
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/signs-game.json",
+   "provenance": "Envkit signs built in code (`srn_envprop`, `srn_2da`; 2026-12-11)",
+   "added": "2026-12-11",
+   "blueprint": "ek_sg_cof_neon",
+   "category": 208
+  },
+  {
+   "row": 23068,
+   "model": "ek_sg_dw_pyl",
+   "label": "[envkit]DocWagon Station, Pylon Sign",
+   "pack": "srn_envprop",
+   "lights": {
+    "lit": "ek_sg_dw_pyl",
+    "out": "ek_sg_dw_pyl_o",
+    "glow": "ek_sg_dw_pyl_i"
+   },
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/signs-game.json",
+   "provenance": "Envkit signs built in code (`srn_envprop`, `srn_2da`; 2026-12-11)",
+   "added": "2026-12-11",
+   "blueprint": "ek_sg_dw_pyl",
+   "category": 208
+  },
+  {
+   "row": 23069,
+   "model": "ek_sg_dra_wal",
+   "label": "[envkit]Draco Foundation, Wall Sign",
+   "pack": "srn_envprop",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/signs-game.json",
+   "provenance": "Envkit signs built in code (`srn_envprop`, `srn_2da`; 2026-12-11)",
+   "added": "2026-12-11",
+   "blueprint": "ek_sg_dra_wal",
+   "category": 208
+  },
+  {
+   "row": 23070,
+   "model": "ek_sg_eag_wal",
+   "label": "[envkit]Eagle Security, Wall Sign",
+   "pack": "srn_envprop",
+   "lights": {
+    "lit": "ek_sg_eag_wal",
+    "out": "ek_sg_eag_wal_o",
+    "glow": "ek_sg_eag_wal_i"
+   },
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/signs-game.json",
+   "provenance": "Envkit signs built in code (`srn_envprop`, `srn_2da`; 2026-12-11)",
+   "added": "2026-12-11",
+   "blueprint": "ek_sg_eag_wal",
+   "category": 208
+  },
+  {
+   "row": 23071,
+   "model": "ek_sg_evo_pyl",
+   "label": "[envkit]Evo Clinic, Pylon Sign",
+   "pack": "srn_envprop",
+   "lights": {
+    "lit": "ek_sg_evo_pyl",
+    "out": "ek_sg_evo_pyl_o",
+    "glow": "ek_sg_evo_pyl_i"
+   },
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/signs-game.json",
+   "provenance": "Envkit signs built in code (`srn_envprop`, `srn_2da`; 2026-12-11)",
+   "added": "2026-12-11",
+   "blueprint": "ek_sg_evo_pyl",
+   "category": 208
+  },
+  {
+   "row": 23072,
+   "model": "ek_sg_evo_wal",
+   "label": "[envkit]Evo Clinic, Wall Sign",
+   "pack": "srn_envprop",
+   "lights": {
+    "lit": "ek_sg_evo_wal",
+    "out": "ek_sg_evo_wal_o",
+    "glow": "ek_sg_evo_wal_i"
+   },
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/signs-game.json",
+   "provenance": "Envkit signs built in code (`srn_envprop`, `srn_2da`; 2026-12-11)",
+   "added": "2026-12-11",
+   "blueprint": "ek_sg_evo_wal",
+   "category": 208
+  },
+  {
+   "row": 23073,
+   "model": "ek_sg_foc_mon",
+   "label": "[envkit]Focused Consulting, Monument Sign",
+   "pack": "srn_envprop",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/signs-game.json",
+   "provenance": "Envkit signs built in code (`srn_envprop`, `srn_2da`; 2026-12-11)",
+   "added": "2026-12-11",
+   "blueprint": "ek_sg_foc_mon",
+   "category": 208
+  },
+  {
+   "row": 23074,
+   "model": "ek_sg_gg_mon",
+   "label": "[envkit]GridGuide Center, Monument Sign",
+   "pack": "srn_envprop",
+   "lights": {
+    "lit": "ek_sg_gg_mon",
+    "out": "ek_sg_gg_mon_o",
+    "glow": "ek_sg_gg_mon_i"
+   },
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/signs-game.json",
+   "provenance": "Envkit signs built in code (`srn_envprop`, `srn_2da`; 2026-12-11)",
+   "added": "2026-12-11",
+   "blueprint": "ek_sg_gg_mon",
+   "category": 208
+  },
+  {
+   "row": 23075,
+   "model": "ek_sg_har_pyl",
+   "label": "[envkit]Hargreaves Clinic, Pylon Sign",
+   "pack": "srn_envprop",
+   "lights": {
+    "lit": "ek_sg_har_pyl",
+    "out": "ek_sg_har_pyl_o",
+    "glow": "ek_sg_har_pyl_i"
+   },
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/signs-game.json",
+   "provenance": "Envkit signs built in code (`srn_envprop`, `srn_2da`; 2026-12-11)",
+   "added": "2026-12-11",
+   "blueprint": "ek_sg_har_pyl",
+   "category": 208
+  },
+  {
+   "row": 23076,
+   "model": "ek_sg_har_wal",
+   "label": "[envkit]Hargreaves Clinic, Wall Sign",
+   "pack": "srn_envprop",
+   "lights": {
+    "lit": "ek_sg_har_wal",
+    "out": "ek_sg_har_wal_o",
+    "glow": "ek_sg_har_wal_i"
+   },
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/signs-game.json",
+   "provenance": "Envkit signs built in code (`srn_envprop`, `srn_2da`; 2026-12-11)",
+   "added": "2026-12-11",
+   "blueprint": "ek_sg_har_wal",
+   "category": 208
+  },
+  {
+   "row": 23077,
+   "model": "ek_sg_hor_pyl",
+   "label": "[envkit]Horizon Studio, Pylon Sign",
+   "pack": "srn_envprop",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/signs-game.json",
+   "provenance": "Envkit signs built in code (`srn_envprop`, `srn_2da`; 2026-12-11)",
+   "added": "2026-12-11",
+   "blueprint": "ek_sg_hor_pyl",
+   "category": 208
+  },
+  {
+   "row": 23078,
+   "model": "ek_sg_hor_wal",
+   "label": "[envkit]Horizon Studio, Wall Sign",
+   "pack": "srn_envprop",
+   "lights": {
+    "lit": "ek_sg_hor_wal",
+    "out": "ek_sg_hor_wal_o",
+    "glow": "ek_sg_hor_wal_i"
+   },
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/signs-game.json",
+   "provenance": "Envkit signs built in code (`srn_envprop`, `srn_2da`; 2026-12-11)",
+   "added": "2026-12-11",
+   "blueprint": "ek_sg_hor_wal",
+   "category": 208
+  },
+  {
+   "row": 23079,
+   "model": "ek_sg_hub_den",
+   "label": "[envkit]Hub Access, Denver Sign",
+   "pack": "srn_envprop",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/signs-game.json",
+   "provenance": "Envkit signs built in code (`srn_envprop`, `srn_2da`; 2026-12-11)",
+   "added": "2026-12-11",
+   "blueprint": "ek_sg_hub_den",
+   "category": 208
+  },
+  {
+   "row": 23080,
+   "model": "ek_sg_hub_dir",
+   "label": "[envkit]Hub Access, Direction Board",
+   "pack": "srn_envprop",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/signs-game.json",
+   "provenance": "Envkit signs built in code (`srn_envprop`, `srn_2da`; 2026-12-11)",
+   "added": "2026-12-11",
+   "blueprint": "ek_sg_hub_dir",
+   "category": 208
+  },
+  {
+   "row": 23081,
+   "model": "ek_sg_hub_hub",
+   "label": "[envkit]Hub Access, Hub Sign",
+   "pack": "srn_envprop",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/signs-game.json",
+   "provenance": "Envkit signs built in code (`srn_envprop`, `srn_2da`; 2026-12-11)",
+   "added": "2026-12-11",
+   "blueprint": "ek_sg_hub_hub",
+   "category": 208
+  },
+  {
+   "row": 23082,
+   "model": "ek_sg_ke_pyl",
+   "label": "[envkit]Knight Errant Post, Pylon Sign",
+   "pack": "srn_envprop",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/signs-game.json",
+   "provenance": "Envkit signs built in code (`srn_envprop`, `srn_2da`; 2026-12-11)",
+   "added": "2026-12-11",
+   "blueprint": "ek_sg_ke_pyl",
+   "category": 208
+  },
+  {
+   "row": 23083,
+   "model": "ek_sg_ke_wal",
+   "label": "[envkit]Knight Errant Post, Wall Sign",
+   "pack": "srn_envprop",
+   "lights": {
+    "lit": "ek_sg_ke_wal",
+    "out": "ek_sg_ke_wal_o",
+    "glow": "ek_sg_ke_wal_i"
+   },
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/signs-game.json",
+   "provenance": "Envkit signs built in code (`srn_envprop`, `srn_2da`; 2026-12-11)",
+   "added": "2026-12-11",
+   "blueprint": "ek_sg_ke_wal",
+   "category": 208
+  },
+  {
+   "row": 23084,
+   "model": "ek_sg_ls_wal",
+   "label": "[envkit]Lone Star Precinct, Wall Sign",
+   "pack": "srn_envprop",
+   "lights": {
+    "lit": "ek_sg_ls_wal",
+    "out": "ek_sg_ls_wal_o",
+    "glow": "ek_sg_ls_wal_i"
+   },
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/signs-game.json",
+   "provenance": "Envkit signs built in code (`srn_envprop`, `srn_2da`; 2026-12-11)",
+   "added": "2026-12-11",
+   "blueprint": "ek_sg_ls_wal",
+   "category": 208
+  },
+  {
+   "row": 23085,
+   "model": "ek_sg_mit_pyl",
+   "label": "[envkit]Mitsuhama Lab, Pylon Sign",
+   "pack": "srn_envprop",
+   "lights": {
+    "lit": "ek_sg_mit_pyl",
+    "out": "ek_sg_mit_pyl_o",
+    "glow": "ek_sg_mit_pyl_i"
+   },
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/signs-game.json",
+   "provenance": "Envkit signs built in code (`srn_envprop`, `srn_2da`; 2026-12-11)",
+   "added": "2026-12-11",
+   "blueprint": "ek_sg_mit_pyl",
+   "category": 208
+  },
+  {
+   "row": 23086,
+   "model": "ek_sg_mit_wal",
+   "label": "[envkit]Mitsuhama Lab, Wall Sign",
+   "pack": "srn_envprop",
+   "lights": {
+    "lit": "ek_sg_mit_wal",
+    "out": "ek_sg_mit_wal_o",
+    "glow": "ek_sg_mit_wal_i"
+   },
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/signs-game.json",
+   "provenance": "Envkit signs built in code (`srn_envprop`, `srn_2da`; 2026-12-11)",
+   "added": "2026-12-11",
+   "blueprint": "ek_sg_mit_wal",
+   "category": 208
+  },
+  {
+   "row": 23087,
+   "model": "ek_sg_neo_pyl",
+   "label": "[envkit]NeoNET Hub, Pylon Sign",
+   "pack": "srn_envprop",
+   "lights": {
+    "lit": "ek_sg_neo_pyl",
+    "out": "ek_sg_neo_pyl_o",
+    "glow": "ek_sg_neo_pyl_i"
+   },
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/signs-game.json",
+   "provenance": "Envkit signs built in code (`srn_envprop`, `srn_2da`; 2026-12-11)",
+   "added": "2026-12-11",
+   "blueprint": "ek_sg_neo_pyl",
+   "category": 208
+  },
+  {
+   "row": 23088,
+   "model": "ek_sg_neo_wal",
+   "label": "[envkit]NeoNET Hub, Wall Sign",
+   "pack": "srn_envprop",
+   "lights": {
+    "lit": "ek_sg_neo_wal",
+    "out": "ek_sg_neo_wal_o",
+    "glow": "ek_sg_neo_wal_i"
+   },
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/signs-game.json",
+   "provenance": "Envkit signs built in code (`srn_envprop`, `srn_2da`; 2026-12-11)",
+   "added": "2026-12-11",
+   "blueprint": "ek_sg_neo_wal",
+   "category": 208
+  },
+  {
+   "row": 23089,
+   "model": "ek_sg_oly_dsp",
+   "label": "[envkit]Olympics Complex, Event Display",
+   "pack": "srn_envprop",
+   "lights": {
+    "lit": "ek_sg_oly_dsp",
+    "out": "ek_sg_oly_dsp_o",
+    "glow": "ek_sg_oly_dsp_i"
+   },
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/signs-game.json",
+   "provenance": "Envkit signs built in code (`srn_envprop`, `srn_2da`; 2026-12-11)",
+   "added": "2026-12-11",
+   "blueprint": "ek_sg_oly_dsp",
+   "category": 208
+  },
+  {
+   "row": 23090,
+   "model": "ek_sg_oly_way",
+   "label": "[envkit]Olympics Complex, Wayfinding Sign",
+   "pack": "srn_envprop",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/signs-game.json",
+   "provenance": "Envkit signs built in code (`srn_envprop`, `srn_2da`; 2026-12-11)",
+   "added": "2026-12-11",
+   "blueprint": "ek_sg_oly_way",
+   "category": 208
+  },
+  {
+   "row": 23091,
+   "model": "ek_sg_pk_wal",
+   "label": "[envkit]Parking Garage, Wall Sign",
+   "pack": "srn_envprop",
+   "lights": {
+    "lit": "ek_sg_pk_wal",
+    "out": "ek_sg_pk_wal_o",
+    "glow": "ek_sg_pk_wal_i"
+   },
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/signs-game.json",
+   "provenance": "Envkit signs built in code (`srn_envprop`, `srn_2da`; 2026-12-11)",
+   "added": "2026-12-11",
+   "blueprint": "ek_sg_pk_wal",
+   "category": 208
+  },
+  {
+   "row": 23092,
+   "model": "ek_sg_pk_way",
+   "label": "[envkit]Parking Garage, Wayfinding Sign",
+   "pack": "srn_envprop",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/signs-game.json",
+   "provenance": "Envkit signs built in code (`srn_envprop`, `srn_2da`; 2026-12-11)",
+   "added": "2026-12-11",
+   "blueprint": "ek_sg_pk_way",
+   "category": 208
+  },
+  {
+   "row": 23093,
+   "model": "ek_sg_pcc_pyl",
+   "label": "[envkit]PCC Customs, Pylon Sign",
+   "pack": "srn_envprop",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/signs-game.json",
+   "provenance": "Envkit signs built in code (`srn_envprop`, `srn_2da`; 2026-12-11)",
+   "added": "2026-12-11",
+   "blueprint": "ek_sg_pcc_pyl",
+   "category": 208
+  },
+  {
+   "row": 23094,
+   "model": "ek_sg_pcc_wal",
+   "label": "[envkit]PCC Customs, Wall Sign",
+   "pack": "srn_envprop",
+   "lights": {
+    "lit": "ek_sg_pcc_wal",
+    "out": "ek_sg_pcc_wal_o",
+    "glow": "ek_sg_pcc_wal_i"
+   },
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/signs-game.json",
+   "provenance": "Envkit signs built in code (`srn_envprop`, `srn_2da`; 2026-12-11)",
+   "added": "2026-12-11",
+   "blueprint": "ek_sg_pcc_wal",
+   "category": 208
+  },
+  {
+   "row": 23095,
+   "model": "ek_sg_pen_dir",
+   "label": "[envkit]Penrose Library, Directory Board",
+   "pack": "srn_envprop",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/signs-game.json",
+   "provenance": "Envkit signs built in code (`srn_envprop`, `srn_2da`; 2026-12-11)",
+   "added": "2026-12-11",
+   "blueprint": "ek_sg_pen_dir",
+   "category": 208
+  },
+  {
+   "row": 23096,
+   "model": "ek_sg_pen_tot",
+   "label": "[envkit]Penrose Library, Info Totem",
+   "pack": "srn_envprop",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/signs-game.json",
+   "provenance": "Envkit signs built in code (`srn_envprop`, `srn_2da`; 2026-12-11)",
+   "added": "2026-12-11",
+   "blueprint": "ek_sg_pen_tot",
+   "category": 208
+  },
+  {
+   "row": 23097,
+   "model": "ek_sg_ren_pyl",
+   "label": "[envkit]Renraku Node, Pylon Sign",
+   "pack": "srn_envprop",
+   "lights": {
+    "lit": "ek_sg_ren_pyl",
+    "out": "ek_sg_ren_pyl_o",
+    "glow": "ek_sg_ren_pyl_i"
+   },
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/signs-game.json",
+   "provenance": "Envkit signs built in code (`srn_envprop`, `srn_2da`; 2026-12-11)",
+   "added": "2026-12-11",
+   "blueprint": "ek_sg_ren_pyl",
+   "category": 208
+  },
+  {
+   "row": 23098,
+   "model": "ek_sg_ren_wal",
+   "label": "[envkit]Renraku Node, Wall Sign",
+   "pack": "srn_envprop",
+   "lights": {
+    "lit": "ek_sg_ren_wal",
+    "out": "ek_sg_ren_wal_o",
+    "glow": "ek_sg_ren_wal_i"
+   },
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/signs-game.json",
+   "provenance": "Envkit signs built in code (`srn_envprop`, `srn_2da`; 2026-12-11)",
+   "added": "2026-12-11",
+   "blueprint": "ek_sg_ren_wal",
+   "category": 208
+  },
+  {
+   "row": 23099,
+   "model": "ek_sg_rtg_pyl",
+   "label": "[envkit]RTG Station, Pylon Sign",
+   "pack": "srn_envprop",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/signs-game.json",
+   "provenance": "Envkit signs built in code (`srn_envprop`, `srn_2da`; 2026-12-11)",
+   "added": "2026-12-11",
+   "blueprint": "ek_sg_rtg_pyl",
+   "category": 208
+  },
+  {
+   "row": 23100,
+   "model": "ek_sg_rtg_map",
+   "label": "[envkit]RTG Station, Route Map Sign",
+   "pack": "srn_envprop",
+   "lights": {
+    "lit": "ek_sg_rtg_map",
+    "out": "ek_sg_rtg_map_o",
+    "glow": "ek_sg_rtg_map_i"
+   },
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/signs-game.json",
+   "provenance": "Envkit signs built in code (`srn_envprop`, `srn_2da`; 2026-12-11)",
+   "added": "2026-12-11",
+   "blueprint": "ek_sg_rtg_map",
+   "category": 208
+  },
+  {
+   "row": 23101,
+   "model": "ek_sg_shi_wal",
+   "label": "[envkit]Shiawase Substation, Wall Sign",
+   "pack": "srn_envprop",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/signs-game.json",
+   "provenance": "Envkit signs built in code (`srn_envprop`, `srn_2da`; 2026-12-11)",
+   "added": "2026-12-11",
+   "blueprint": "ek_sg_shi_wal",
+   "category": 208
+  },
+  {
+   "row": 23102,
+   "model": "ek_sg_sio_pyl",
+   "label": "[envkit]Sioux Checkpoint, Pylon Sign",
+   "pack": "srn_envprop",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/signs-game.json",
+   "provenance": "Envkit signs built in code (`srn_envprop`, `srn_2da`; 2026-12-11)",
+   "added": "2026-12-11",
+   "blueprint": "ek_sg_sio_pyl",
+   "category": 208
+  },
+  {
+   "row": 23103,
+   "model": "ek_sg_smg_dir",
+   "label": "[envkit]Smuggling Tunnel, Direction Sign",
+   "pack": "srn_envprop",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/signs-game.json",
+   "provenance": "Envkit signs built in code (`srn_envprop`, `srn_2da`; 2026-12-11)",
+   "added": "2026-12-11",
+   "blueprint": "ek_sg_smg_dir",
+   "category": 208
+  },
+  {
+   "row": 23104,
+   "model": "ek_sg_spi_pyl",
+   "label": "[envkit]Spiritech Facility, Pylon Sign",
+   "pack": "srn_envprop",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/signs-game.json",
+   "provenance": "Envkit signs built in code (`srn_envprop`, `srn_2da`; 2026-12-11)",
+   "added": "2026-12-11",
+   "blueprint": "ek_sg_spi_pyl",
+   "category": 208
+  },
+  {
+   "row": 23105,
+   "model": "ek_sg_spi_wal",
+   "label": "[envkit]Spiritech Facility, Wall Sign",
+   "pack": "srn_envprop",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/signs-game.json",
+   "provenance": "Envkit signs built in code (`srn_envprop`, `srn_2da`; 2026-12-11)",
+   "added": "2026-12-11",
+   "blueprint": "ek_sg_spi_wal",
+   "category": 208
+  },
+  {
+   "row": 23106,
+   "model": "ek_sg_spm_pyl",
+   "label": "[envkit]Sports Medical, Pylon Sign",
+   "pack": "srn_envprop",
+   "lights": {
+    "lit": "ek_sg_spm_pyl",
+    "out": "ek_sg_spm_pyl_o",
+    "glow": "ek_sg_spm_pyl_i"
+   },
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/signs-game.json",
+   "provenance": "Envkit signs built in code (`srn_envprop`, `srn_2da`; 2026-12-11)",
+   "added": "2026-12-11",
+   "blueprint": "ek_sg_spm_pyl",
+   "category": 208
+  },
+  {
+   "row": 23107,
+   "model": "ek_sg_spm_wal",
+   "label": "[envkit]Sports Medical, Wall Sign",
+   "pack": "srn_envprop",
+   "lights": {
+    "lit": "ek_sg_spm_wal",
+    "out": "ek_sg_spm_wal_o",
+    "glow": "ek_sg_spm_wal_i"
+   },
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/signs-game.json",
+   "provenance": "Envkit signs built in code (`srn_envprop`, `srn_2da`; 2026-12-11)",
+   "added": "2026-12-11",
+   "blueprint": "ek_sg_spm_wal",
+   "category": 208
+  },
+  {
+   "row": 23108,
+   "model": "ek_sg_ss_fasc",
+   "label": "[envkit]Stuffer Shack, Fascia Sign",
+   "pack": "srn_envprop",
+   "lights": {
+    "lit": "ek_sg_ss_fasc",
+    "out": "ek_sg_ss_fasc_o",
+    "glow": "ek_sg_ss_fasc_i"
+   },
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/signs-game.json",
+   "provenance": "Envkit signs built in code (`srn_envprop`, `srn_2da`; 2026-12-11)",
+   "added": "2026-12-11",
+   "blueprint": "ek_sg_ss_fasc",
+   "category": 208
+  },
+  {
+   "row": 23109,
+   "model": "ek_sg_ss_open",
+   "label": "[envkit]Stuffer Shack, Open Sign",
+   "pack": "srn_envprop",
+   "lights": {
+    "lit": "ek_sg_ss_open",
+    "out": "ek_sg_ss_open_o",
+    "glow": "ek_sg_ss_open_i"
+   },
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/signs-game.json",
+   "provenance": "Envkit signs built in code (`srn_envprop`, `srn_2da`; 2026-12-11)",
+   "added": "2026-12-11",
+   "blueprint": "ek_sg_ss_open",
+   "category": 208
+  },
+  {
+   "row": 23110,
+   "model": "ek_sg_ss_pole",
+   "label": "[envkit]Stuffer Shack, Pole Sign",
+   "pack": "srn_envprop",
+   "lights": {
+    "lit": "ek_sg_ss_pole",
+    "out": "ek_sg_ss_pole_o",
+    "glow": "ek_sg_ss_pole_i"
+   },
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/signs-game.json",
+   "provenance": "Envkit signs built in code (`srn_envprop`, `srn_2da`; 2026-12-11)",
+   "added": "2026-12-11",
+   "blueprint": "ek_sg_ss_pole",
+   "category": 208
+  },
+  {
+   "row": 23111,
+   "model": "ek_sg_tb_pyl",
+   "label": "[envkit]T-Bird Hangar, Pylon Sign",
+   "pack": "srn_envprop",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/signs-game.json",
+   "provenance": "Envkit signs built in code (`srn_envprop`, `srn_2da`; 2026-12-11)",
+   "added": "2026-12-11",
+   "blueprint": "ek_sg_tb_pyl",
+   "category": 208
+  },
+  {
+   "row": 23112,
+   "model": "ek_sg_tb_wal",
+   "label": "[envkit]T-Bird Hangar, Wall Sign",
+   "pack": "srn_envprop",
+   "lights": {
+    "lit": "ek_sg_tb_wal",
+    "out": "ek_sg_tb_wal_o",
+    "glow": "ek_sg_tb_wal_i"
+   },
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/signs-game.json",
+   "provenance": "Envkit signs built in code (`srn_envprop`, `srn_2da`; 2026-12-11)",
+   "added": "2026-12-11",
+   "blueprint": "ek_sg_tb_wal",
+   "category": 208
+  },
+  {
+   "row": 23113,
+   "model": "ek_sg_uc_pyl",
+   "label": "[envkit]UCAS Checkpoint, Pylon Sign",
+   "pack": "srn_envprop",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/signs-game.json",
+   "provenance": "Envkit signs built in code (`srn_envprop`, `srn_2da`; 2026-12-11)",
+   "added": "2026-12-11",
+   "blueprint": "ek_sg_uc_pyl",
+   "category": 208
+  },
+  {
+   "row": 23114,
+   "model": "ek_sg_uc_wal",
+   "label": "[envkit]UCAS Checkpoint, Wall Sign",
+   "pack": "srn_envprop",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/signs-game.json",
+   "provenance": "Envkit signs built in code (`srn_envprop`, `srn_2da`; 2026-12-11)",
+   "added": "2026-12-11",
+   "blueprint": "ek_sg_uc_wal",
+   "category": 208
+  },
+  {
+   "row": 23115,
+   "model": "ek_sg_us_sched",
+   "label": "[envkit]Union Station, Transit Schedule",
+   "pack": "srn_envprop",
+   "lights": {
+    "lit": "ek_sg_us_sched",
+    "out": "ek_sg_us_sched_o",
+    "glow": "ek_sg_us_sched_i"
+   },
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/signs-game.json",
+   "provenance": "Envkit signs built in code (`srn_envprop`, `srn_2da`; 2026-12-11)",
+   "added": "2026-12-11",
+   "blueprint": "ek_sg_us_sched",
+   "category": 208
+  },
+  {
+   "row": 23116,
+   "model": "ek_sg_uh_wal",
+   "label": "[envkit]Utility Hub, Wall Sign",
+   "pack": "srn_envprop",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/signs-game.json",
+   "provenance": "Envkit signs built in code (`srn_envprop`, `srn_2da`; 2026-12-11)",
+   "added": "2026-12-11",
+   "blueprint": "ek_sg_uh_wal",
+   "category": 208
+  },
+  {
+   "row": 23117,
+   "model": "ek_sg_wd_wal",
+   "label": "[envkit]Warpdrive Campus, Wall Panel",
+   "pack": "srn_envprop",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/signs-game.json",
+   "provenance": "Envkit signs built in code (`srn_envprop`, `srn_2da`; 2026-12-11)",
+   "added": "2026-12-11",
+   "blueprint": "ek_sg_wd_wal",
+   "category": 208
+  },
+  {
+   "row": 23118,
+   "model": "ek_sg_wr_haz",
+   "label": "[envkit]Water Reclamation, Hazard Sign",
+   "pack": "srn_envprop",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/signs-game.json",
+   "provenance": "Envkit signs built in code (`srn_envprop`, `srn_2da`; 2026-12-11)",
+   "added": "2026-12-11",
+   "blueprint": "ek_sg_wr_haz",
+   "category": 208
+  },
+  {
+   "row": 23119,
+   "model": "ek_sg_we_wal",
+   "label": "[envkit]Weekday Eclipse, Wall Sign",
+   "pack": "srn_envprop",
+   "lights": {
+    "lit": "ek_sg_we_wal",
+    "out": "ek_sg_we_wal_o",
+    "glow": "ek_sg_we_wal_i"
+   },
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/signs-game.json",
+   "provenance": "Envkit signs built in code (`srn_envprop`, `srn_2da`; 2026-12-11)",
+   "added": "2026-12-11",
+   "blueprint": "ek_sg_we_wal",
+   "category": 208
+  },
+  {
+   "row": 23120,
+   "model": "ek_sg_wux_pyl",
+   "label": "[envkit]Wuxing Terminal, Pylon Sign",
+   "pack": "srn_envprop",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/signs-game.json",
+   "provenance": "Envkit signs built in code (`srn_envprop`, `srn_2da`; 2026-12-11)",
+   "added": "2026-12-11",
+   "blueprint": "ek_sg_wux_pyl",
+   "category": 208
+  },
+  {
+   "row": 23121,
+   "model": "ek_sg_wux_wal",
+   "label": "[envkit]Wuxing Terminal, Wall Sign",
+   "pack": "srn_envprop",
+   "lights": {
+    "lit": "ek_sg_wux_wal",
+    "out": "ek_sg_wux_wal_o",
+    "glow": "ek_sg_wux_wal_i"
+   },
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/signs-game.json",
+   "provenance": "Envkit signs built in code (`srn_envprop`, `srn_2da`; 2026-12-11)",
+   "added": "2026-12-11",
+   "blueprint": "ek_sg_wux_wal",
+   "category": 208
   }
  ],
  "tileGroups": [

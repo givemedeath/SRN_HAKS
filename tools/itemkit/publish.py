@@ -16,6 +16,9 @@ generated sw_pairs.nss selector table), recompiles the module scripts, rebuilds 
 checks every built payload against its source file, refreshes the validation records and regenerates the combat
 release manifest. --dry-run surveys and prints the plan without writing anything.
 
+A thrown weapon (its base item names its own row as RangedWeapon) is published like a blade, and the player and its
+reviewers get a stack of it. Other ranged weapons are refused.
+
 A firearm is published from its package folder (firearm-package-*: native/native.json, its HAK and
 fixture/userdir/modules/*.mod). Its reviewers are given the carrier's ammunition (FIREARM_AMMO). --effects ITEM=DIR
 replaces the package's models that DIR holds under the same names with their firing-effect builds (binary, the package
@@ -63,6 +66,7 @@ TYPE = {v: k for k, v in EXT.items()}
 # The ammunition a firearm reviewer holds, by carrier base item: the variable sw2_enter.nss's Equip() creates it in.
 # The script owns the ammunition blueprint and slot; publishing only adds the new blueprint to that line's condition.
 FIREARM_AMMO = {61: 'bullets', 6: 'bolts'}
+THROWN_STACK = 20                                 # copies of a thrown weapon the player and each reviewer get: a throw uses one up
 FIREARM_EFFECTS = 'docs/items/firearm-fx-pilot.md (muzzle flash and casing emitters with their detonate clips)'
 GROUP_SIZE = 5                 # reviewer tags end in one digit 0-4 (sw<N>_m<i>)
 # Reviewer rows of the comparison area, (male y, female y): the southern row (sw3_ to sw7_), then the sw1_ and sw2_
@@ -137,6 +141,7 @@ class Package:
     replaces_stock: list = field(default_factory=list)   # base-game names the contract's stock slot overrides
     archives: dict = field(default_factory=dict)  # source archive name -> sha256, hashed once by survey
     firearm: bool = False                         # published from a firearm package; its reviewers hold ammunition
+    thrown: bool = False                          # its base item is its own ammunition (set by plan); handed out in a stack
     effects: dict = field(default_factory=dict)   # file name -> the firing-effect build that ships in its place
     shared: list = field(default_factory=list)    # hidden placeholder models another design ships (firearms.plan)
 
@@ -415,12 +420,16 @@ def enter_script(text, pairs, total):
     lines = text.split(eol)
     give = next((i for i, l in enumerate(lines) if re.match(r'CreateItemOnObject\("[^"]+",pc\);SetLocalInt\(pc,"SW2_ITEMS"', l)), None)
     require(give is not None, 'sw2_enter.nss: the line that gives the player the last item and sets SW2_ITEMS was not found')
-    lines[give:give] = [f'CreateItemOnObject("{p["package"].blueprint}",pc);' for p in pairs]
+    lines[give:give] = [f'CreateItemOnObject("{p["package"].blueprint}",pc{f",{THROWN_STACK}" if p["package"].thrown else ""});' for p in pairs]
     equips = [i for i, l in enumerate(lines) if l.startswith('Equip("')]
     require(equips, 'sw2_enter.nss: no reviewer Equip lines were found'); tell = equips[-1] + 1
     lines[tell:tell] = [f'Equip("{p["prefix"]}{s}{p["index"]}","{p["package"].blueprint}",INVENTORY_SLOT_RIGHTHAND,0);' for p in pairs for s in 'mf']
     text = eol.join(lines)
     for p in pairs:
+        if p['package'].thrown:
+            # Equip() hands out one of each item except the names on this line.
+            text, count = re.subn(rf'(int count=1;if\(name=="[^)]+")(\)count={THROWN_STACK};)', lambda m: f'{m[1]}||name=="{p["package"].blueprint}"{m[2]}', text)
+            require(count == 1, 'sw2_enter.nss: the line that hands out a stack of a thrown weapon was not found once')
         if not p['package'].firearm: continue
         # Equip() hands out ammunition by blueprint name: add this one to its carrier's condition.
         kind = FIREARM_AMMO[p['package'].base_item]
@@ -612,7 +621,8 @@ def plan(repo, items, stock=None):
     missing = [p.item for p in packages if p.base_item not in rows]
     require(not missing, f'Base items not in {BASEITEMS.as_posix()}: {missing}')
     # A thrown weapon names its own row: it is its own ammunition and goes in the right hand like a blade.
-    ranged = [p.item for p in packages if rows[p.base_item].get('RangedWeapon', '****') not in ('****', str(p.base_item)) and not p.firearm]
+    for p in packages: p.thrown = rows[p.base_item].get('RangedWeapon', '****') == str(p.base_item)
+    ranged = [p.item for p in packages if rows[p.base_item].get('RangedWeapon', '****') != '****' and not p.firearm and not p.thrown]
     # The reviewer equip lines are right-hand lines; a firearm package adds its carrier's ammunition, a bow is written by hand.
     require(not ranged, f'Ranged weapons other than firearm packages and thrown weapons are not published by this command: {ranged}')
     slots = {p.item: rows[p.base_item].get('EquipableSlots', '****') for p in packages}

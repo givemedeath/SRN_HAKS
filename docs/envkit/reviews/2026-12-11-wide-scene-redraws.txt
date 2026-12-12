@@ -1,0 +1,105 @@
+# envkit sheet review, 2026-12-11: the wide scenes of five sheets drawn again as separate building references.
+# Olympics (50), Centennial Airport (49), Union Station (26), Denver Nexus (21) and Hub Access (47) draw their
+# buildings as one wide scene, which a generator cannot turn into separate buildings. Decided by the user
+# 2026-12-10: each is split into two to four buildings; the split below was approved 2026-12-10.
+# The approved split, with each building's rough footprint in metres (a guide for the tile group, not a measure):
+#   olympics-complex: stadium 80 x 60, athlete-village 40 x 20, aquatics-center 40 x 30, media-center 30 x 20
+#   centennial-airport: executive-terminal 40 x 20, hangar 30 x 30 (placed three times, H1 to H3: it is drawn
+#     lettered H3, so H1 and H2 need the lettering changed in a copy of its picture, or all three read H3),
+#     customs-cargo 40 x 20, control-tower 10 x 10
+#   union-station: station-hall 40 x 20, station-wing 20 x 20 (one each side of the hall), platform-canopy 40 x 10
+#   denver-nexus: academy-hall 20 x 20, academy-wing 30 x 20 (one each side of the hall), guard-tower 10 x 10
+#   hub-access: gate-portal 40 x 20, watch-tower 10 x 10
+# Each building was drawn alone on white with the Codex CLI's image tool from its concept sheet: a front, seen from
+# the front left corner, and a rear drawn from the sheet and that front. No fence, wire or gate, no ground
+# ("slab": false), no vehicles, people or text outside the building's own signs. The pictures are composed into a
+# companion sheet NNb_<what>_buildings.png, as the rail freight depot's were, and its set <sheet>-buildings takes
+# each crop as drawn. The original scene views keep their records and are skipped, all of a set's together.
+# Applied with `envkit onboard revise` after 2026-12-10-skips.txt. Nothing was sent to Meshy.
+# Drawn at the tool's sizes, about 1.6 megapixels (1774 x 887, 1024 x 1536, 887 x 1774, and 2172 x 724 or near
+# it): `envkit enlarge` doubles what is under 2048 on its longer side.
+# Not drawn: the Olympics training centre (a smaller aquatics centre), the Nexus hangar HGR-3 (repeats
+# tbird-hangar), the Hub's booths, wall segment, lane canopy and tunnel portal (props of that sheet already). The
+# gate portal carries its own canopy and lane signals over four lanes: the sheet's lane-canopy and lane-signals
+# props are for lanes that stand apart from it, not for under it.
+# Compared with every building view of the other sets before drawing: none repeats one made or planned. The props
+# of the same kinds were compared only in review of the pull request: the platform canopy is no repeat of
+# rtg-station/platform-canopy (an arched module on two posts) or rail-freight-depot/loading-platform (plain
+# steel), and the Nexus guard tower (round, stone) of none; the Hub watch tower is near
+# cas-checkpoint/guard-tower, the concrete tower with a glazed cabin that already serves Centennial's, and is
+# made beside it all the same: a square battered shaft with the Hub's emblem and no walkway (user, 2026-12-11:
+# "keep the watch tower").
+# The academy hall's first front (two whole gabled wings) was drawn again with one-bay stubs (user, 2026-12-10).
+# Drawn again after the user's look (2026-12-11): the station hall's rear, which had lost the clock pediment (now
+# its plain back with the frame of the neon letters), and the Hub watch tower, front and rear, standing free
+# without its wall stubs ("no wings on the watch tower"). The academy hall keeps its one-bay stubs and is
+# butted against the end of the academy wing that has no gable (drawn as a square stone pier, not a cut face),
+# the tower block set a little proud of the wing to hide what does not line up (user, 2026-12-11: "Keep stubs,
+# butt-join").
+# The station hall's rear was drawn a third time in review of the pull request: its second had four window bays to
+# the front's five.
+#
+# set / view | drawing | sha256 of the drawing
+# olympics-complex-buildings: 50b_olympics_complex_buildings.png 4456 x 3588 sha256 8cb185ab0d10da4f903ca6e32ae82164179b391ff307ad90605f4875f687d5e6
+#   stadium-front | stadium-front-v1.png 2172 x 724 | 2c173a2a8c52219143090d138224ea08f5120afc9c6b74e3c0c77d35db728fe1
+#   stadium-rear | stadium-rear-v1.png 2164 x 727 | 6f7edc667b2a7a08530a11b1863dfd692146cdb1ad897696d2b8960967337765
+#   athlete-village-front | athlete-village-front-v1.png 1774 x 887 | dde9abcb4d37e11c782458165e6ff74eb15b1661b461026253df7d15f53364a7
+#   athlete-village-rear | athlete-village-rear-v1.png 1774 x 887 | 83beca623ce0773e2bfa968c3d2d50a133df0790ba8acac72267604b13fe55f4
+#   aquatics-center-front | aquatics-center-front-v1.png 1774 x 887 | c96fee84dbcc12be5a0fba6d44d9b3d043b13992913d3d739ab756fe0dfdd331
+#   aquatics-center-rear | aquatics-center-rear-v1.png 1774 x 887 | 85220dcc6338260bb4199721b4dee8df4748a90baa3ec6545cbffd467be0ef70
+#   media-center-front | media-center-front-v1.png 1774 x 887 | 10f291c6314cd7b662589a56643b7947352d7282128bb2dd69244df2611f1f59
+#   media-center-rear | media-center-rear-v1.png 1774 x 887 | 3d9ff3855ca797cd2aaa052153bdb1e204e53fb91a6019c55ae6341471c6a7f2
+# centennial-airport-buildings: 49b_centennial_airport_buildings.png 4464 x 4472 sha256 721894991a05b4a4179748f1d0c9bbb647c84fca3a49e4106c1e00baf9796854
+#   executive-terminal-front | executive-terminal-front-v1.png 1774 x 887 | af4b7bd3e203df58f6276fd49b7d467bbc124894eef4425cd99e3341f60b1825
+#   executive-terminal-rear | executive-terminal-rear-v1.png 1774 x 887 | a84a4360b897367d07ea8a95735a74758760068b01365e959e25fbac0391cbda
+#   hangar-front | hangar-front-v1.png 1774 x 887 | d2492cd0d951bb9064cdcf0bac47ef3ed012b97a00dbce1e4c67fa8099455bec
+#   hangar-rear | hangar-rear-v1.png 1774 x 887 | b889643bb4cc757aa5c4d15d8184d716b454c39c75211d49cee2952e3db5bbd8
+#   customs-cargo-front | customs-cargo-front-v1.png 2172 x 724 | 75594817dd65f43ef0cacaf06653115324dbdfa38d887745abba77f5bc8dff90
+#   customs-cargo-rear | customs-cargo-rear-v1.png 2172 x 724 | f2d27a52a9e599cda8430b2b7eba73ee3e0a6b8ef7de146079fa732f5aaa391e
+#   control-tower-front | control-tower-front-v1.png 1024 x 1536 | effb2076d9354ad2658a731ee1194f49faf3d484dfa5e3036ece139d1e08498f
+#   control-tower-rear | control-tower-rear-v1.png 887 x 1774 | 5982f558a9f3d48d9b449969869ccb2fa4a2e85e905c161de2e8433b3b60cc08
+# union-station-buildings: 26b_union_station_buildings.png 4441 x 2666 sha256 d6472ecf7683929e1815704f9ff03a7093ade135bd23e6cbbc55297f2227895c
+#   station-hall-front | station-hall-front-v1.png 1774 x 887 | 987d32ebfcfa6bfafd6b4b6f71cea7c58e1c090611f12a3b8dc14a07ef1af170
+#   station-hall-rear | station-hall-rear-v3.png 1774 x 887 | 0e0ad2ef1fc94bced662fc2590243ea89157574e8b17f6696a155c5efdac51f6
+#   station-wing-front | station-wing-front-v1.png 1774 x 887 | 2f955d08039c28a4204dbe6d0edc63600e028376926ec558bd760a7244c03c52
+#   station-wing-rear | station-wing-rear-v1.png 1774 x 887 | e703cb7b3be92a6e1241b8e3871f43847a378e0328de6d518c821c77c8f6e138
+#   platform-canopy-front | platform-canopy-front-v1.png 2149 x 732 | 5ad93dd64c58a86a99112e6b89278f464d15309d5713415c37d178b14dc135f5
+#   platform-canopy-rear | platform-canopy-rear-v1.png 2172 x 724 | eb1222c07256cc2d95495de2779c6550ddaf69c76016cf40a5d2ab6c1a3609ae
+# denver-nexus-buildings: 21b_denver_nexus_buildings.png 3668 x 4119 sha256 36f398654f024acf4ae594cfb8eb63babbee5ca569600dac38fcc4aa946ab933
+#   academy-hall-front | academy-hall-front-v2.png 1024 x 1536 | 693ef0771524b798ca39cbb18eee7bfcaea99386c9c0e2e18732ccd080ebef70
+#   academy-hall-rear | academy-hall-rear-v2.png 1024 x 1536 | 0e1e9a5890a0d086f094dc7de3aa96b919239f24b5a61ab007fbb9859e54efb6
+#   academy-wing-front | academy-wing-front-v1.png 1774 x 887 | ba5ed2099c4e502490f91620f4f35084960b1a5a62fc0881a7ca8d0de070ad1b
+#   academy-wing-rear | academy-wing-rear-v1.png 1774 x 887 | a4fd3682e3963e7bbf42014384dea1a3d9deb47a9a35077798bfc057a55458af
+#   guard-tower-front | guard-tower-front-v1.png 1024 x 1536 | 1b4d76417f833cddee7e1742082ba32391ae8e7b4e20fc8463710fa763ee7e2b
+#   guard-tower-rear | guard-tower-rear-v1.png 1024 x 1536 | 8a68c5e271d9fada48bfdc404df9b2fc0bdb7e78da68fc69bd8587ed60e02a2c
+# hub-access-buildings: 47b_hub_access_buildings.png 3668 x 2543 sha256 7f57ec65c64e2af031a019aa1cfc5318f3bef5a7c24f3d6005226e1cd04640c0
+#   gate-portal-front | gate-portal-front-v1.png 1774 x 887 | 4f7324e287e2b7a2b8856bdaa7c253367530ec6e217e7bbf7e8d0ee14156ed2a
+#   gate-portal-rear | gate-portal-rear-v1.png 1774 x 887 | 4c181c92581d9874206c7b0444eff2072efc1ccc47ed8285561d40998bb2756b
+#   watch-tower-front | watch-tower-front-v2.png 1024 x 1536 | fb36bd42ba14d00ef4d20264d81c5d690d3a041ef0ac9b7a06120454ca354f05
+#   watch-tower-rear | watch-tower-rear-v2.png 1024 x 1536 | 60487491205a7ba3a07f3df79000b6d95489f606dc811ce86f2a9df574b467fe
+
+olympics-complex/building-hero | -Wide scene, replaced by the separate building references of olympics-complex-buildings.
+olympics-complex/building-front | -Wide scene, replaced by the separate building references of olympics-complex-buildings.
+olympics-complex/building-rear | -Wide scene, replaced by the separate building references of olympics-complex-buildings.
+olympics-complex/building-west | -Wide scene, replaced by the separate building references of olympics-complex-buildings.
+olympics-complex/building-east | -Wide scene, replaced by the separate building references of olympics-complex-buildings.
+olympics-complex/athlete-village | -Wide scene, replaced by the separate building references of olympics-complex-buildings.
+olympics-complex/training-center | -Not drawn again: a smaller aquatics centre, which olympics-complex-buildings draws.
+olympics-complex/aquatics-center | -Wide scene, replaced by the separate building references of olympics-complex-buildings.
+olympics-complex/media-center | -Wide scene, replaced by the separate building references of olympics-complex-buildings.
+
+centennial-airport/building-hero | -Wide scene, replaced by the separate building references of centennial-airport-buildings.
+centennial-airport/terminal-front | -Wide scene, replaced by the separate building references of centennial-airport-buildings.
+centennial-airport/terminal-side | -Wide scene, replaced by the separate building references of centennial-airport-buildings.
+centennial-airport/hangar-front | -Wide scene, replaced by the separate building references of centennial-airport-buildings.
+centennial-airport/hangar-side | -Wide scene, replaced by the separate building references of centennial-airport-buildings.
+centennial-airport/customs-front | -Wide scene, replaced by the separate building references of centennial-airport-buildings.
+centennial-airport/control-tower | -Wide scene, replaced by the separate building references of centennial-airport-buildings.
+
+union-station/building-hero | -Wide scene, replaced by the separate building references of union-station-buildings.
+
+denver-nexus/building-hero | -Wide scene, replaced by the separate building references of denver-nexus-buildings.
+
+hub-access/building-hero | -Wide scene, replaced by the separate building references of hub-access-buildings.
+hub-access/building-front | -Wide scene, replaced by the separate building references of hub-access-buildings.
+hub-access/building-side | -Not drawn again: the wall is the wall-segment prop, its towers the watch tower of hub-access-buildings.

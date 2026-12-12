@@ -1,0 +1,8 @@
+renderhint NormalAndSpecMapped
+
+texture0 ek_sg_ren_wal
+texture1 ek_sg_ren_wal_n
+texture2 ek_sg_ren_wal_s
+texture3 ek_sg_ren_wal_r
+texture4 null
+texture5 ek_sg_ren_wal_i

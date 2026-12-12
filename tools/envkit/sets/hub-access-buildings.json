@@ -1,0 +1,13 @@
+{
+  "sheet": {
+    "file": "47b_hub_access_buildings.png",
+    "sha256": "7f57ec65c64e2af031a019aa1cfc5318f3bef5a7c24f3d6005226e1cd04640c0",
+    "size": [3668, 2543]
+  },
+  "assets": {
+    "gate-portal-front": {"kind": "building", "drawn": true, "subject": "wide fortified grey concrete border portal with amber strip lights, a fascia lettered THE HUB over SECTOR ACCESS COMPLEX under a mountain-peak logo, and a lane canopy on thick piers with lane signals", "box": [40, 40, 1814, 927], "slab": false},
+    "gate-portal-rear": {"kind": "building", "drawn": true, "subject": "the same border portal from behind: the same piers and canopy, its fascia plain concrete with the mountain-peak logo alone", "box": [1854, 40, 3628, 927], "slab": false},
+    "watch-tower-front": {"kind": "building", "drawn": true, "subject": "square battered grey concrete watch tower with a dark glazed cabin under an overhanging roof, floodlights, antennas, a red beacon and a mountain-peak emblem, standing free", "box": [40, 967, 1064, 2503], "slab": false},
+    "watch-tower-rear": {"kind": "building", "drawn": true, "subject": "the same watch tower from behind: a steel door at its foot and a cable conduit, no emblem", "box": [1104, 967, 2128, 2503], "slab": false}
+  }
+}

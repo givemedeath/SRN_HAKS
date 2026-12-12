@@ -17,6 +17,7 @@ import argparse
 import json
 from pathlib import Path
 import re
+import struct
 import subprocess
 import sys
 import tempfile
@@ -35,6 +36,13 @@ SR_FIREARMS = {
     'HK-227X': ('stockedSmg', 6, (15, 15, 15)),
     'AK-97': ('rifle', 6, (15, 15, 15)),
     'FN HAR': ('rifle', 6, (15, 15, 15)),
+}
+# The shown part each gun has of its own in srn_weapon (waves 7 and 9), checked whether or not SR_NWN points at it yet.
+PUBLISHED = {
+    'Colt Manhunter': ('pistol', 'wbwsl_b_089'), 'Steyr TMP': ('pistol', 'wbwsl_b_099'),
+    'Uzi IV': ('stockedSmg', 'wbwxh_t_019'), 'FN HAR': ('rifle', 'wbwxh_t_029'),
+    'Ruger Super Warhawk': ('pistol', 'wbwsl_b_021'), 'HK-227X': ('stockedSmg', 'wbwxh_t_027'),
+    'Ares Alpha': ('rifle', 'wbwxh_t_025'), 'Ranger Arms SM-4': ('rifle', 'wbwxh_t_026'),
 }
 # The fire names SR maps for each class: single shot, burst, full auto. Pistol full auto played fire_pst until
 # fire_pstt shipped (2026-12-04, EA23 sitting r2).
@@ -55,6 +63,42 @@ def gun_clips(text):
     """{clip name: [detonate times]} for one decompiled gun."""
     return {m[1]: [float(t) for t in re.findall(r'(?m)^\s*event (\S+) detonate\s*$', m[2])]
             for m in CLIP.finditer(text)}
+
+
+def binary_clips(data):
+    """`gun_clips` read straight from a compiled model: the decompiler takes minutes on these guns. Offsets are in the
+    model data, after the 12-byte file header: a clip's name at 8, animation root at 120, events (pointer, count) at
+    184; an event is its time and a 32-byte name."""
+    clips = {}
+    for match in re.finditer(rb'fire_[a-z0-9_]+\0', data):
+        start = match.start() - 8
+        if start < 12 or start + 196 > len(data) or data[start + 8 + len(match[0]):start + 72].strip(b'\0'):
+            continue
+        root = data[start + 120:start + 184].split(b'\0')[0]
+        pointer, count = struct.unpack_from('<2I', data, start + 184)
+        if not re.fullmatch(rb'[a-z0-9_]+', root) or 12 + pointer + 36 * count > len(data):
+            continue
+        events = [data[12 + pointer + 36 * i:12 + pointer + 36 * (i + 1)] for i in range(count)]
+        clips[match[0][:-1].decode('ascii')] = [struct.unpack_from('<f', e)[0] for e in events
+                                                if e[4:].split(b'\0')[0] == b'detonate']
+    return clips
+
+
+def check_published(read, body):
+    """read: part name -> its compiled bytes. Returns the problems, one line each."""
+    problems = []
+    for item, (kind, part) in PUBLISHED.items():
+        data = read(part)
+        if b'srn_flash' not in data:
+            problems.append(f'{item}: {part} has no flash emitters')
+        clips = binary_clips(data)
+        for code in SR_CLASS_CLIPS[kind]:
+            slots = [slot for slot in fx.slots() if f'{code}_{slot}' in body]
+            want = [round(t, 4) for t in expected_times(code)]
+            bad = [slot for slot in slots if [round(t, 4) for t in clips.get(f'{code}_{slot}', ())] != want]
+            if bad or not slots:
+                problems.append(f'{item}: {part} {code} missing or mistimed on {len(bad)} of {len(slots)} slots')
+    return problems
 
 
 def has_emitters(text):
@@ -129,14 +173,19 @@ def main(argv=None):
     needed = sorted({name for _, base, numbers in SR_FIREARMS.values() for name in part_names(base, numbers)})
     with tempfile.TemporaryDirectory() as work:
         guns = {name: decompiled(Path(options.weapon_dir) / name, Path(work)) for name in needed}
-    report = check(guns, body_clips(Path(options.body).read_text(encoding='cp1252')))
+    body = body_clips(Path(options.body).read_text(encoding='cp1252'))
+    report = check(guns, body)
+    report['published'] = check_published(lambda part: (Path(options.weapon_dir) / f'{part}.mdl').read_bytes(), body)
+    report['ok'] = report['ok'] and not report['published']
     for row in report['rows']:
         if row['status'] != 'no emitters':
             print(f"{'OK ' if row['ok'] else 'RED'} {row['item']:15} {row['class']:10} {row['part'] or '-':16} "
                   f"{row['clip'] or '-':10} {row['status']}")
+    for problem in report['published']:
+        print('RED', problem)
     quiet = sorted({row['part'] for row in report['rows'] if row['status'] == 'no emitters'})
     print('no emitters, play nothing:', ', '.join(quiet))
-    print('scope: the parts in SR_FIREARMS (SR_NWN catalog, 2026-12-03); other srn_weapon parts are not checked')
+    print('scope: the parts in SR_FIREARMS (SR_NWN catalog, 2026-12-03) and PUBLISHED; other srn_weapon parts are not checked')
     print('GREEN' if report['ok'] else 'RED')
     if options.json:
         Path(options.json).write_text(json.dumps(report, indent=1), encoding='utf-8')

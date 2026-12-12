@@ -27,7 +27,7 @@
     "card-reader": {"kind": "prop", "type": "access-terminal", "same": "happenstance/access-panel", "subject": "wall-mounted card reader", "box": [1198, 766, 1230, 810]},
     "server-rack": {"kind": "prop", "type": "server-rack", "same": "warpdrive-campus/server-rack", "subject": "black server rack with blue lights", "box": [1158, 820, 1237, 977]},
     "banners": {"kind": "prop", "type": "banner-set", "variant": "Branding: pair of burgundy UD Penrose Library banners.", "subject": "pair of burgundy hanging banners", "box": [1240, 743, 1394, 957]},
-    "directory-board": {"kind": "prop", "type": "directory-sign", "variant": "Branding: dark Penrose Library floor directory board.", "subject": "dark wall directory board", "box": [1403, 750, 1527, 894]},
+    "directory-board": {"kind": "prop", "type": "directory-sign", "variant": "Branding: dark Penrose Library floor directory board.", "subject": "dark wall directory board", "box": [1403, 750, 1527, 894], "notes": "The board reads PENROSE LIBRARY at the top, then five rows: L4 Research Labs, L3 Special Collections, L2 Stacks A-D, L1 Reading / Atrium and B1 Archives (Secured)."},
     "magazine-rack": {"kind": "prop", "type": "shelf-unit", "variant": "Low double rack of magazines.", "subject": "low double magazine rack", "box": [96, 878, 232, 994]},
     "armchairs": {"kind": "prop", "type": "armchair", "subject": "pair of padded armchairs, one red and one black", "box": [256, 880, 394, 950]},
     "drum-table": {"kind": "prop", "type": "coffee-table", "variant": "Round bronze drum table.", "subject": "round bronze drum table", "box": [310, 946, 398, 996]},

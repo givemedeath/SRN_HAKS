@@ -6,7 +6,7 @@ from pathlib import Path
 import numpy as np
 from PIL import Image, ImageDraw
 
-from tools.envkit import built, local, track
+from tools.envkit import built, local, signs, track
 
 SLAB = {'shape': 'slab', 'size': [2.0, 1.0, 0.2], 'round': 0.05, 'reference': 'slab.png',
         'top': [[0.2, 0.2], [0.8, 0.2], [0.9, 0.5], [0.1, 0.5]], 'front': [[0.1, 0.5], [0.9, 0.5], [0.9, 0.8], [0.1, 0.8]]}
@@ -103,10 +103,26 @@ class BuiltTest(unittest.TestCase):
                 built.build('gone', dict(SLAB, reference='gone.png'), temp, temp / 'out' / 'gone')
             self.assertFalse((temp / 'out' / 'gone').exists())
 
+    def test_a_built_prop_may_say_which_prop_of_a_sheet_it_makes(self):
+        built.check('kerb', {**SLAB, 'of': 'yard/kerb'})
+        for of in ('kerb', 'yard/', ['yard', 'kerb']):
+            with self.assertRaisesRegex(ValueError, 'of is the'):
+                built.check('kerb', {**SLAB, 'of': of})
+
+    def test_a_prop_whose_name_is_no_safe_folder_name_is_refused(self):
+        from argparse import Namespace
+        from tools.envkit import __main__ as command
+        with tempfile.TemporaryDirectory() as temp:
+            temp = Path(temp); (temp / 'set.json').write_text(json.dumps({'props': {'kerb': SLAB, '../kerb': SLAB}}), encoding='utf-8')
+            with self.assertRaisesRegex(ValueError, 'safe IDs: ../kerb'):
+                command.command_built(Namespace(set=str(temp / 'set.json'), references=str(temp), output=str(temp / 'out'), prop=['kerb']))
+            self.assertFalse((temp / 'out').exists())  # before anything is built
+
     def test_the_shipped_built_sets_are_buildable(self):
         for path in sorted(Path(local.__file__).with_name('sets').glob('*-built.json')):
             for name, spec in json.loads(path.read_text(encoding='utf-8'))['props'].items():
-                built.check(name, spec); built.mesh(spec)
+                maker = signs if spec.get('shape') == 'sign' else built  # a sign is built by its own module (`envkit built` tells them apart the same way)
+                maker.check(name, spec); maker.mesh(spec)
         self.assertTrue(hasattr(track, 'write_glb'))
 
 
