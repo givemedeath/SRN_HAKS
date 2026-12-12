@@ -5266,6 +5266,54 @@
    "added": "2026-12-11",
    "blueprint": "ek_ca_hangx",
    "category": 217
+  },
+  {
+   "row": 23123,
+   "model": "ek_ca_custx",
+   "label": "[envkit]Centennial Airport, Customs and Cargo",
+   "pack": "srn_envprop",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/centennial-airport-game.json",
+   "provenance": "Three flat-roofed buildings and a snowflake plaque, built in code (`srn_t_common`, `srn_t_dgt04`, `srn_t_udp1`, `srn_envprop`, `srn_2da`; 2026-12-11)",
+   "added": "2026-12-11",
+   "blueprint": "ek_ca_custx",
+   "category": 217
+  },
+  {
+   "row": 23124,
+   "model": "ek_us_wingx",
+   "label": "[envkit]Union Station, Wing",
+   "pack": "srn_envprop",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/union-station-game.json",
+   "provenance": "Three flat-roofed buildings and a snowflake plaque, built in code (`srn_t_common`, `srn_t_dgt04`, `srn_t_udp1`, `srn_envprop`, `srn_2da`; 2026-12-11)",
+   "added": "2026-12-11",
+   "blueprint": "ek_us_wingx",
+   "category": 217
+  },
+  {
+   "row": 23125,
+   "model": "ek_oc_aptsx",
+   "label": "[envkit]Apartment Block, Five Storeys",
+   "pack": "srn_envprop",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/olympics-complex-game.json",
+   "provenance": "Three flat-roofed buildings and a snowflake plaque, built in code (`srn_t_common`, `srn_t_dgt04`, `srn_t_udp1`, `srn_envprop`, `srn_2da`; 2026-12-11)",
+   "added": "2026-12-11",
+   "blueprint": "ek_oc_aptsx",
+   "category": 217
+  },
+  {
+   "row": 23126,
+   "model": "ek_oc_snow",
+   "label": "[envkit]Snowflake Wall Plaque",
+   "pack": "srn_envprop",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/olympics-complex-game.json",
+   "provenance": "Three flat-roofed buildings and a snowflake plaque, built in code (`srn_t_common`, `srn_t_dgt04`, `srn_t_udp1`, `srn_envprop`, `srn_2da`; 2026-12-11)",
+   "added": "2026-12-11",
+   "blueprint": "ek_oc_snow",
+   "category": 208
   }
  ],
  "tileGroups": [
@@ -6060,6 +6108,93 @@
    "added": "2026-12-11"
   },
   {
+   "tileset": "dgt04",
+   "group": 73,
+   "name": "CA_Customs",
+   "label": "Centennial Airport Customs and Cargo 3x2",
+   "rows": 2,
+   "columns": 3,
+   "tiles": [
+    606,
+    607,
+    608,
+    609,
+    610,
+    611
+   ],
+   "models": [
+    "ek_ca_cust_t00",
+    "ek_ca_cust_t01",
+    "ek_ca_cust_t02",
+    "ek_ca_cust_t10",
+    "ek_ca_cust_t11",
+    "ek_ca_cust_t12"
+   ],
+   "pack": "srn_t_common",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/centennial-airport-game.json",
+   "provenance": "Three flat-roofed buildings and a snowflake plaque, built in code (`srn_t_common`, `srn_t_dgt04`, `srn_t_udp1`, `srn_envprop`, `srn_2da`; 2026-12-11)",
+   "added": "2026-12-11"
+  },
+  {
+   "tileset": "dgt04",
+   "group": 74,
+   "name": "US_Wing",
+   "label": "Union Station Wing 3x2",
+   "rows": 2,
+   "columns": 3,
+   "tiles": [
+    612,
+    613,
+    614,
+    615,
+    616,
+    617
+   ],
+   "models": [
+    "ek_us_wing_t00",
+    "ek_us_wing_t01",
+    "ek_us_wing_t02",
+    "ek_us_wing_t10",
+    "ek_us_wing_t11",
+    "ek_us_wing_t12"
+   ],
+   "pack": "srn_t_common",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/union-station-game.json",
+   "provenance": "Three flat-roofed buildings and a snowflake plaque, built in code (`srn_t_common`, `srn_t_dgt04`, `srn_t_udp1`, `srn_envprop`, `srn_2da`; 2026-12-11)",
+   "added": "2026-12-11"
+  },
+  {
+   "tileset": "dgt04",
+   "group": 75,
+   "name": "OC_Apartments",
+   "label": "Apartment Block 3x2",
+   "rows": 2,
+   "columns": 3,
+   "tiles": [
+    618,
+    619,
+    620,
+    621,
+    622,
+    623
+   ],
+   "models": [
+    "ek_oc_apts_t00",
+    "ek_oc_apts_t01",
+    "ek_oc_apts_t02",
+    "ek_oc_apts_t10",
+    "ek_oc_apts_t11",
+    "ek_oc_apts_t12"
+   ],
+   "pack": "srn_t_common",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/olympics-complex-game.json",
+   "provenance": "Three flat-roofed buildings and a snowflake plaque, built in code (`srn_t_common`, `srn_t_dgt04`, `srn_t_udp1`, `srn_envprop`, `srn_2da`; 2026-12-11)",
+   "added": "2026-12-11"
+  },
+  {
    "tileset": "udp1",
    "group": 106,
    "name": "Stuffer_Shack",
@@ -6739,6 +6874,93 @@
    "madeBy": "envkit",
    "source": "tools/envkit/sets/ares-depot-game.json",
    "provenance": "Ares Depot reskins: Eagle Security, Knight Errant and ZDF tile groups",
+   "added": "2026-12-11"
+  },
+  {
+   "tileset": "udp1",
+   "group": 121,
+   "name": "CA_Customs",
+   "label": "Centennial Airport Customs and Cargo 3x2",
+   "rows": 2,
+   "columns": 3,
+   "tiles": [
+    829,
+    830,
+    831,
+    832,
+    833,
+    834
+   ],
+   "models": [
+    "ek_ca_cust_t00",
+    "ek_ca_cust_t01",
+    "ek_ca_cust_t02",
+    "ek_ca_cust_t10",
+    "ek_ca_cust_t11",
+    "ek_ca_cust_t12"
+   ],
+   "pack": "srn_t_common",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/centennial-airport-game.json",
+   "provenance": "Three flat-roofed buildings and a snowflake plaque, built in code (`srn_t_common`, `srn_t_dgt04`, `srn_t_udp1`, `srn_envprop`, `srn_2da`; 2026-12-11)",
+   "added": "2026-12-11"
+  },
+  {
+   "tileset": "udp1",
+   "group": 122,
+   "name": "US_Wing",
+   "label": "Union Station Wing 3x2",
+   "rows": 2,
+   "columns": 3,
+   "tiles": [
+    835,
+    836,
+    837,
+    838,
+    839,
+    840
+   ],
+   "models": [
+    "ek_us_wing_t00",
+    "ek_us_wing_t01",
+    "ek_us_wing_t02",
+    "ek_us_wing_t10",
+    "ek_us_wing_t11",
+    "ek_us_wing_t12"
+   ],
+   "pack": "srn_t_common",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/union-station-game.json",
+   "provenance": "Three flat-roofed buildings and a snowflake plaque, built in code (`srn_t_common`, `srn_t_dgt04`, `srn_t_udp1`, `srn_envprop`, `srn_2da`; 2026-12-11)",
+   "added": "2026-12-11"
+  },
+  {
+   "tileset": "udp1",
+   "group": 123,
+   "name": "OC_Apartments",
+   "label": "Apartment Block 3x2",
+   "rows": 2,
+   "columns": 3,
+   "tiles": [
+    841,
+    842,
+    843,
+    844,
+    845,
+    846
+   ],
+   "models": [
+    "ek_oc_apts_t00",
+    "ek_oc_apts_t01",
+    "ek_oc_apts_t02",
+    "ek_oc_apts_t10",
+    "ek_oc_apts_t11",
+    "ek_oc_apts_t12"
+   ],
+   "pack": "srn_t_common",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/olympics-complex-game.json",
+   "provenance": "Three flat-roofed buildings and a snowflake plaque, built in code (`srn_t_common`, `srn_t_dgt04`, `srn_t_udp1`, `srn_envprop`, `srn_2da`; 2026-12-11)",
    "added": "2026-12-11"
   }
  ],

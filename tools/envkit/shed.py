@@ -1,16 +1,19 @@
 """A gabled shed built here, not generated: a box under a pitched roof (a hangar, a warehouse), written as a model
-folder (model.glb and its four maps) that a game set reads as it reads a Meshy download. A trial (user, 2026-12-11:
-"try the hangar as a code-built trial").
+folder (model.glb and its four maps) that a game set reads as it reads a Meshy download. First a trial (user,
+2026-12-11: "try the hangar as a code-built trial"), accepted 2026-12-11 and run by `envkit built`.
 
 Such a building is four flat walls and two flat roof slopes, and all that tells it from another is its paint. So the
-shape is built exact from four measures and each face is pulled square out of a picture (`built.rectify`'s way): the
-front and the rear from the building's two references, which show them at an angle, and the side wall and the roof
-from flat elevations drawn for the purpose, since a reference shows those too slanted to read. One side picture
+shape is built exact from four measures and each face is pulled square out of a picture (`built.rectify`'s way), a
+flat elevation drawn for the purpose from the building's two references: the front wall, the rear wall, one side
+wall and the roof. A reference shows the side and the roof too slanted to read, and a front or rear pulled straight
+out of one keeps the perspective of all that has depth (balconies, reveals, canopies); only a wall as flat as the
+hangar's, whose two were made that way, survives it. One side picture
 paints both side walls and one roof picture both slopes, each mirrored on the far side so that its front end stays at
 the front.
 
 Measures are in metres in the game's frame: x across the gable, y from the rear (-) to the front (+), z up. The ridge
-runs from front to rear. Looking at the front from outside, the building's left is +x.
+runs from front to rear. Looking at the front from outside, the building's left is +x. A ridge level with the eave
+is a flat roof: a box, whose roof picture is the whole roof seen from above with the front at its foot.
 
 A set of sheds (`sets/<sheet>-shed.json`) is {"set": <the set whose views they are>, "sheds": {name: spec}}, a spec:
 
@@ -45,6 +48,8 @@ RIM = 3  # pixels of a face next to background that count as background when it 
 def measures(spec):
     """{face: (metres across, metres up)} of the four painted faces; a roof slope is measured up its slope."""
     width, depth, eave, ridge = spec['size']
+    if ridge == eave:  # a flat roof is one face, seen from above
+        return {'front': (width, ridge), 'rear': (width, ridge), 'side': (depth, eave), 'roof': (width, depth)}
     return {'front': (width, ridge), 'rear': (width, ridge), 'side': (depth, eave), 'roof': (depth, float(np.hypot(width / 2, ridge - eave)))}
 
 
@@ -154,7 +159,10 @@ def face_picture(name, spec, image):
         columns = np.arange(wide)[None, :].repeat(high, 0); wall = inside & ~ground; walled = wall.any(axis=1)
         first = np.where(walled, wall.argmax(axis=1), wide // 2); last = np.where(walled, wide - 1 - wall[:, ::-1].argmax(axis=1), wide // 2)
         step = max(INSET, wide // 100)  # in from the roof line, past a drawing's soft edge
-        columns = np.clip(columns, np.minimum(first + step, wide // 2)[:, None], np.maximum(last - step, wide // 2)[:, None]); colour = np.take_along_axis(colour, columns[..., None].repeat(3, 2), axis=1)
+        # A row whose wall reaches the face's edge has nothing to fill and keeps its own ends (the station wing's walls
+        # were smeared a hundredth in at both ends, 2026-12-11).
+        first = np.where(first > 0, first + step, 0); last = np.where(last < wide - 1, last - step, wide - 1)
+        columns = np.clip(columns, np.minimum(first, wide // 2)[:, None], np.maximum(last, wide // 2)[:, None]); colour = np.take_along_axis(colour, columns[..., None].repeat(3, 2), axis=1)
     return colour, past
 
 
@@ -171,14 +179,21 @@ def mesh(spec):
     # The gable walls, each from its viewer's left: the front is seen from +y, its left +x; the rear from -y, its left -x.
     for name, side in (('front', 1), ('rear', -1)):
         corners = [(side * x, side * y, 0.0), (-side * x, side * y, 0.0), (-side * x, side * y, eave), (0.0, side * y, ridge), (side * x, side * y, eave)]
-        made.fan(corners, [uv(name, 0, 1), uv(name, 1, 1), uv(name, 1, rise), uv(name, 0.5, 0), uv(name, 0, rise)], (0, side, 0))
+        points = [uv(name, 0, 1), uv(name, 1, 1), uv(name, 1, rise), uv(name, 0.5, 0), uv(name, 0, rise)]
+        if ridge == eave:  # under a flat roof the wall is its rectangle
+            del corners[3], points[3]
+        made.fan(corners, points, (0, side, 0))
     # The side walls and the slopes over them: the picture's left end is the rear on the left side (+x), and mirrored on
     # the right side its left end is the rear there too.
     for side in (1, -1):
         wall = [(side * x, -y, 0.0), (side * x, y, 0.0), (side * x, y, eave), (side * x, -y, eave)]
         made.quad(wall, [uv('side', 0, 1), uv('side', 1, 1), uv('side', 1, 0), uv('side', 0, 0)], (side, 0, 0))
+        if ridge == eave:
+            continue
         slope = [(side * x, -y, eave), (side * x, y, eave), (0.0, y, ridge), (0.0, -y, ridge)]
         made.quad(slope, [uv('roof', 0, 1), uv('roof', 1, 1), uv('roof', 1, 0), uv('roof', 0, 0)], (side * (ridge - eave), 0, x))
+    if ridge == eave:  # the flat roof as it is seen from above with the front at the foot of its picture: the picture's left is +x
+        made.quad([(x, -y, eave), (-x, -y, eave), (-x, y, eave), (x, y, eave)], [uv('roof', 0, 0), uv('roof', 1, 0), uv('roof', 1, 1), uv('roof', 0, 1)], (0, 0, 1))
     return made.arrays()
 
 
@@ -205,7 +220,7 @@ def check(name, spec):
     require(isinstance(spec, dict) and not set(spec) - {'size', 'faces', 'roughness', 'relief'}, f'{name}: a shed states size and faces, and may state roughness and relief')
     size = spec.get('size')
     require(isinstance(size, list) and len(size) == 4 and all(type(one) in (int, float) and 0.5 <= one <= 120 for one in size), f'{name}: size is [width, depth, eave, ridge] in metres')
-    require(size[3] > size[2], f'{name}: the ridge is above the eave')
+    require(size[3] >= size[2], f'{name}: the ridge is above the eave, or level with it under a flat roof')
     faces = spec.get('faces')
     require(isinstance(faces, dict) and set(faces) == set(FACES), f'{name}: a shed states its faces {FACES}')
     for key, face in faces.items():
@@ -215,7 +230,7 @@ def check(name, spec):
         if 'corners' in face:
             _stated(face['corners'], f'{name}: the {key} face')
         peak = face.get('peak', [0.5, 0.5])
-        require(('peak' not in face or key in ('front', 'rear')) and isinstance(peak, list) and len(peak) == 2 and all(type(one) in (int, float) and 0 <= one <= 1 for one in peak),
+        require(('peak' not in face or (key in ('front', 'rear') and size[3] > size[2])) and isinstance(peak, list) and len(peak) == 2 and all(type(one) in (int, float) and 0 <= one <= 1 for one in peak),
                 f'{name}: a gable wall may state its peak, a point of its picture')
     roughness, relief = spec.get('roughness', 0.9), spec.get('relief', 2.0)
     require(type(roughness) in (int, float) and type(relief) in (int, float) and 0 <= roughness <= 1 and 0 <= relief <= 20, f'{name}: roughness is 0-1 and relief 0-20')
@@ -242,18 +257,24 @@ def build(name, spec, references, output):
     return record
 
 
+def run(path, references, output, wanted=()):
+    """Build the sheds of the set file `path` (those `wanted`, or all) into one fresh folder each under `output`, and
+    print a line for each: `envkit built --set <sheet>-shed.json`."""
+    data = json.loads(Path(path).read_text(encoding='utf-8'))
+    require(isinstance(data, dict) and set(data) == {'set', 'sheds'} and isinstance(data['sheds'], dict), 'A set of sheds states its set and its sheds: ' + str(path))
+    sheds = data['sheds']
+    unknown = sorted(set(wanted) - set(sheds))
+    require(not unknown, 'Not in the set: ' + ', '.join(unknown))
+    for name in dict.fromkeys(wanted) or sheds:  # one named twice is built once
+        record = build(name, sheds[name], references, Path(output) / name)
+        print(json.dumps({'shed': name, 'size': record['size'], 'pixelsPerMetre': record['pixelsPerMetre'], 'folder': str(Path(output) / name)}), flush=True)
+
+
 def main(arguments=None):
     parser = argparse.ArgumentParser(prog='python -m tools.envkit.shed', description='build the sheds of a set of sheds')
     parser.add_argument('--set', required=True, help='sets/<sheet>-shed.json'); parser.add_argument('--references', required=True, help='the folder holding their pictures')
     parser.add_argument('--output', required=True); parser.add_argument('--shed', action='append', default=[], help='only this one (repeatable)')
-    args = parser.parse_args(arguments); data = json.loads(Path(args.set).read_text(encoding='utf-8'))
-    require(isinstance(data, dict) and set(data) == {'set', 'sheds'} and isinstance(data['sheds'], dict), 'A set of sheds states its set and its sheds: ' + args.set)
-    sheds = data['sheds']
-    unknown = sorted(set(args.shed) - set(sheds))
-    require(not unknown, 'Not in the set: ' + ', '.join(unknown))
-    for name in dict.fromkeys(args.shed) or sheds:  # one named twice is built once
-        record = build(name, sheds[name], args.references, Path(args.output) / name)
-        print(json.dumps({'shed': name, 'size': record['size'], 'pixelsPerMetre': record['pixelsPerMetre'], 'folder': str(Path(args.output) / name)}), flush=True)
+    args = parser.parse_args(arguments); run(args.set, args.references, args.output, args.shed)
 
 
 if __name__ == '__main__':

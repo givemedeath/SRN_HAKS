@@ -1,0 +1,12 @@
+{
+ "set": "olympics-complex",
+ "props": {
+  "snowflake-plaque": {
+   "shape": "panel",
+   "size": [1.6, 0.08, 1.6],
+   "reference": "snowflake-plaque.png",
+   "roughness": 0.5,
+   "front": [[0.0056, 0.0056], [0.9936, 0.0056], [0.9936, 0.9952], [0.0056, 0.9952]]
+  }
+ }
+}

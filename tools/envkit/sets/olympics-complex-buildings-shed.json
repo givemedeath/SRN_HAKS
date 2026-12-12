@@ -1,0 +1,14 @@
+{
+ "set": "olympics-complex-buildings",
+ "sheds": {
+  "athlete-village": {
+   "size": [27.0, 13.0, 16.4, 16.4],
+   "faces": {
+    "front": {"reference": "athlete-village-wallfront.png", "corners": [[0.0126, 0.0242], [0.9880, 0.0242], [0.9880, 0.9778], [0.0126, 0.9778]]},
+    "rear": {"reference": "athlete-village-wallrear.png", "corners": [[0.0155, 0.0287], [0.9845, 0.0287], [0.9845, 0.9703], [0.0155, 0.9703]]},
+    "side": {"reference": "athlete-village-side.png"},
+    "roof": {"reference": "athlete-village-roof.png"}
+   }
+  }
+ }
+}

@@ -1884,6 +1884,39 @@ Checked in the client on 2026-12-11: the placeable by day from the front, the re
 the city tileset with walkers sent to its door and round it. Not checked: the suburb tileset, the night, the door's
 transition and painting in the Toolset.
 
+## Three flat-roofed buildings and a snowflake plaque, built in code (`srn_t_common`, `srn_t_dgt04`, `srn_t_udp1`, `srn_envprop`, `srn_2da`; 2026-12-11)
+
+Three buildings of the redrawn wide scenes join the packs twice each, as the Centennial hangar did: as a tile group
+in `srn_t_common`, listed in the city and suburb tilesets and the unified set, with door type 58 at the front
+entrance, and as a placeable in `srn_envprop` with a row appended to `srn_2da/placeables.2da` and a blueprint offered
+through `srn_placeable`'s `placeablepalstd.itp`. They are the Centennial Airport customs and cargo building
+(`CA_Customs`, `ek_ca_cust`, 3 by 2 tiles, 29 by 14.5 m, 6.2 m high; placeable `ek_ca_custx`), one wing of Union
+Station (`US_Wing`, `ek_us_wing`, 3 by 2, 29 by 12 m, 9 m; `ek_us_wingx`) and the Olympic complex's athlete village
+block (`OC_Apartments`, `ek_oc_apts`, 3 by 2, 27 by 13 m, 16.4 m; `ek_oc_aptsx`), which is labelled as a plain
+apartment block and carries no emblem so that it serves other districts (user, 2026-12-11: "remove the snowflake
+from the building and do that as a prop instead. That building looks reusable as high econ area apartments"). The
+emblem is the placeable `ek_oc_snow`, a 1.6 m wall plaque hung 2.6 m up. The wing carries no CAS plaque (user,
+2026-12-11: "remove the CAS logo from the building"). No existing row or tile changes.
+
+Origin: the shapes are original work, built in code by `tools/envkit/shed.py` (a ridge level with the eave: a box of
+ten triangles) and, for the plaque, `tools/envkit/built.py` (a panel): no generated model goes into them. Their paint
+is pulled out of pictures drawn with OpenAI's image model through the Codex CLI from the operator's concept sheets
+(`49_centennial_airport.png`, `26_denver_union_station_cas_hub_border_and_transit_facility.png`, `50_denver_2072_winter_olympics_sports_complex.png`) by way
+of each building's front and rear references (`docs/envkit/reviews/2026-12-11-wide-scene-redraws.txt` records their
+hashes): for each building a flat square-on elevation of its front wall, its rear wall, one end wall (used on both
+ends) and its roof from above, and for the plaque one square-on drawing. The first builds pulled the fronts and
+rears straight out of the three-quarter references and were dropped: what has depth kept its perspective (user,
+2026-12-11: "there is a ton of skewing due to the angles of the reference images"). Roughness is one value and the
+relief map is worked out from the colour. Nothing was sent to Meshy. The buildings carry maps of 2048 pixels, the
+plaque 1024.
+
+The pictures, by sha256. Customs and cargo: `customs-cargo-wallfront.png` (2172 x 724) `04c03469c898b1ad9d22208f36e2d81a68545efecfac8273d0d78328632ff15d`, `customs-cargo-wallrear.png` (2172 x 724) `896030c8331bf82c551ab498dacb37bc9e51ffe57bf062e706bba6b04a4ea60b`, `customs-cargo-side.png` (1942 x 809) `5919a752c9f360d8d1d9c5af301528bdd95f132ed0bd757ff7af969a3a176b78`, `customs-cargo-roof.png` (1774 x 887) `d0f31dc54b053716056f9b5800936ba7f7d48716bf2388cd7529d2cb9f7d2937`. Station wing: `station-wing-wallfront-v2.png` (2172 x 724) `2667b456d66ae33df9bb5407909034e488a332be95ef4296c5578d60b514d135`, `station-wing-wallrear-v2.png` (2172 x 724) `960036acebda06884aa609f381d811b18b89655e039d9a5b7c73de3b76e43671`, `station-wing-side.png` (1448 x 1086) `a3e44e3385938d1bbfbd110c0d0955073c4ec1aa10e78eb7c730987a1abfae08`, `station-wing-roof.png` (1717 x 916) `be5c601550498627e265df58b2b775c018fa139f9ff668b37e0c155ba1973dcd`. Apartment block: `athlete-village-wallfront.png` (1586 x 992) `19cf69ff44a698363fa1497a5ed7f4669fb50f8cd44045dfd00ffd4496b0487e`, `athlete-village-wallrear.png` (1610 x 977) `8a89230ab69881c960b5357e1110b75addc0e86d715eb9b9067992722e9cc2b4`, `athlete-village-side.png` (1254 x 1254) `b4e2af6b0a87e501e8c53bf01993c2c7f4726dce5e40fd0128a1126c20760577`, `athlete-village-roof.png` (1729 x 910) `f57f90702b3ccdd653aa8249e2c1fb67dd3f7cd2ed4f4c0c7df69732121780e8`. Plaque: `snowflake-plaque.png` (1254 x 1254) `2bb6578430f0f87474aa9a71f1522aa7eb2920448e83288ec096b7fe2ab80a26`.
+
+Checked in the client on 2026-12-11: each placeable by day from the front, the rear and the side (the plaque hung
+over two figures), and each group in the city tileset with walkers sent to its door and round it, none short. Not
+checked: the suburb tileset, the night (painted lamps and windows do not light), the doors' transitions and
+painting in the Toolset.
+
 ## Envkit signs built in code (`srn_envprop`, `srn_2da`; 2026-12-11)
 
 Sixty-three signs from thirty-eight of the operator's concept sheets join `srn_envprop`, each with a row appended to

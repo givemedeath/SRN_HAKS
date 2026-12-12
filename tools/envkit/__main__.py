@@ -265,8 +265,11 @@ def command_fittings(args):
 
 
 def command_built(args):
-    from . import built, signs
-    props = json.loads(Path(args.set).read_text(encoding='utf-8'))['props']
+    from . import built, shed, signs
+    data = json.loads(Path(args.set).read_text(encoding='utf-8'))
+    if isinstance(data, dict) and 'sheds' in data:  # a set of sheds (`<sheet>-shed.json`): gabled buildings, each a model folder too
+        shed.run(args.set, args.references, args.output, args.prop); return
+    props = data['props']
     unknown = sorted(set(args.prop) - set(props))
     require(not unknown, 'Not in the set: ' + ', '.join(unknown))
     unsafe = sorted(name for name in props if reference.NAME.fullmatch(name) is None)  # a prop's name is its folder's
@@ -606,8 +609,8 @@ def main(argv=None):
     sub.add_argument('--seed', type=int, default=101); sub.add_argument('--url', default='http://127.0.0.1:8188'); sub.add_argument('--deadline', type=int, default=3600)
     sub.add_argument('--keep-going', action='store_true', help='pass over a prop that fails and make the rest; the run fails at the end')
     sub.set_defaults(run=command_local)
-    sub = commands.add_parser('built', help='flat props built as boxes and painted with their reference pictures, as model folders a game set reads')
-    sub.add_argument('--set', required=True, help="built set file: each prop's shape, size, reference and the corners of the faces its picture shows")
+    sub = commands.add_parser('built', help='flat props built as boxes, and gabled sheds, painted with their reference pictures, as model folders a game set reads')
+    sub.add_argument('--set', required=True, help="built set file: each prop's shape, size, reference and the corners of the faces its picture shows; or a set of sheds (<sheet>-shed.json)")
     sub.add_argument('--references', required=True, help='folder holding the reference pictures'); sub.add_argument('--output', required=True, help='folder that takes one fresh folder per prop')
     sub.add_argument('--prop', action='append', default=[], help='limit to these props (repeatable)')
     sub.set_defaults(run=command_built)
