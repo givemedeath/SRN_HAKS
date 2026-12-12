@@ -1,0 +1,40 @@
+{
+ "models": {
+  "ek_oc_apts": {
+   "source": "built/athlete-village",
+   "height": 16.4,
+   "measuredAt": 16.4,
+   "colour": 2048,
+   "tiles": {
+    "ground": "pavement",
+    "group": "OC_Apartments",
+    "label": "Apartment Block 3x2",
+    "sets": {
+     "dgt04": "Concrete",
+     "udp1": "Asphalt"
+    },
+    "fade": 4.0,
+    "door": {
+     "at": [
+      1.78,
+      6.5,
+      0.0
+     ],
+     "facing": 90,
+     "type": 58,
+     "leaf": 2.1
+    }
+   }
+  },
+  "ek_oc_aptsx": {
+   "source": "built/athlete-village",
+   "height": 16.4,
+   "colour": 2048,
+   "placeable": {
+    "label": "Apartment Block, Five Storeys",
+    "sound": 28,
+    "category": 217
+   }
+  }
+ }
+}
