@@ -72,8 +72,10 @@ GROUP_SIZE = 5                 # reviewer tags end in one digit 0-4 (sw<N>_m<i>)
 # Reviewer rows of the comparison area, (male y, female y): the southern row (sw3_ to sw7_), then the sw1_ and sw2_
 # rows, which hold five pairs each and have room for more. New groups fill them in this order (user, 2026-11-13:
 # "Fill sw1_/sw2_ rows" once the southern row was full). With all three full at 21 pairs (wave 10, 2026-12-11) new rows
-# continue north at the same 12 m spacing, inside the 80 m area and clear of its walls.
-ROWS = ((5.0, 9.0), (15.0, 19.0), (27.0, 31.0), (39.0, 43.0), (51.0, 55.0), (63.0, 67.0))
+# continue north at the same 12 m spacing, inside the 80 m area, past the inspection spot c.nss's Arrange() jumps a
+# selected pair to (INSPECTION, with the player behind them): a reviewer parked beside it would stand in its views.
+ROWS = ((5.0, 9.0), (15.0, 19.0), (27.0, 31.0), (47.0, 51.0), (59.0, 63.0), (71.0, 75.0))
+INSPECTION = ((10.8, 39.0), (13.2, 39.0), (12.0, 37.0))   # c.nss: the male, the female and the player
 ROW_Y = {'m': ROWS[0][0], 'f': ROWS[0][1]}   # the southern row
 ROW_START = 5.0
 ROW_STEP = 3.5
