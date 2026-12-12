@@ -39,6 +39,25 @@ class ShedTests(unittest.TestCase):
             self.assertGreater(normal @ normals[face[0]], 0); self.assertGreater(normal @ (vertices[face].mean(axis=0) - [0, 0, 3]), 0)
         self.assertTrue((uvs >= 0).all() and (uvs <= 1).all())
 
+    def test_a_flat_roof_makes_a_box(self):
+        flat = spec(size=[8.0, 12.0, 5.0, 5.0]); shed.check('box', flat); vertices, normals, uvs, faces = shed.mesh(flat)
+        self.assertTrue(np.allclose(vertices.min(axis=0), [-4, -6, 0]) and np.allclose(vertices.max(axis=0), [4, 6, 5]))
+        self.assertEqual(len(faces), 5 * 2)  # four walls and the roof
+        for face in faces:
+            a, b, c = vertices[face]; normal = np.cross(b - a, c - a)
+            self.assertGreater(normal @ normals[face[0]], 0); self.assertGreater(normal @ (vertices[face].mean(axis=0) - [0, 0, 2]), 0)
+        self.assertEqual(shed.measures(flat)['roof'], (8.0, 12.0))
+        top = [index for index in range(len(vertices)) if normals[index][2] == 1]; spots, _ = shed.layout(flat); left, upper, wide, high = spots['roof']
+        for index in top:  # seen from above with the front at the foot: +x is the picture's left, the front its foot
+            across = (uvs[index][0] * shed.SIZE - left) / wide; down = (uvs[index][1] * shed.SIZE - upper) / high
+            self.assertEqual((across < 0.5, down > 0.5), (vertices[index][0] > 0, vertices[index][1] > 0))
+        peaked = spec(size=[8.0, 12.0, 5.0, 5.0]); peaked['faces']['front']['peak'] = [0.5, 0.1]
+        with self.assertRaises(ValueError):
+            shed.check('box', peaked)
+        with tempfile.TemporaryDirectory() as folder:
+            pictures(folder); colour, past = shed.face_picture('front', flat, Image.open(Path(folder) / 'front.png'))
+        self.assertTrue((colour[..., 0] > 0.6).all())  # the wall's rectangle alone, no gable over it
+
     def test_the_faces_share_the_maps_at_one_scale_without_overlap(self):
         spots, scale = shed.layout(spec()); taken = np.zeros((shed.SIZE, shed.SIZE), int)
         for name, (across, up) in shed.measures(spec()).items():
@@ -103,7 +122,7 @@ class ShedTests(unittest.TestCase):
 
     def test_check_refuses_what_it_cannot_build(self):
         shed.check('good', spec()); peaked = spec(); peaked['faces']['front']['peak'] = [0.5, 0.1]; shed.check('good', peaked)
-        low = spec(size=[8.0, 12.0, 5.0, 5.0]); sided = spec(); sided['faces']['side']['peak'] = [0.5, 0.1]
+        low = spec(size=[8.0, 12.0, 5.0, 4.0]); sided = spec(); sided['faces']['side']['peak'] = [0.5, 0.1]
         bare = spec(); del bare['faces']['rear']['corners']; pathed = spec(); pathed['faces']['roof']['reference'] = 'a/b.png'
         turned = spec(); turned['faces']['front']['corners'] = turned['faces']['front']['corners'][::-1]  # counter-clockwise
         three = spec(); three['faces']['rear']['corners'] = three['faces']['rear']['corners'][:3]

@@ -10,7 +10,8 @@ paints both side walls and one roof picture both slopes, each mirrored on the fa
 the front.
 
 Measures are in metres in the game's frame: x across the gable, y from the rear (-) to the front (+), z up. The ridge
-runs from front to rear. Looking at the front from outside, the building's left is +x.
+runs from front to rear. Looking at the front from outside, the building's left is +x. A ridge level with the eave
+is a flat roof: a box, whose roof picture is the whole roof seen from above with the front at its foot.
 
 A set of sheds (`sets/<sheet>-shed.json`) is {"set": <the set whose views they are>, "sheds": {name: spec}}, a spec:
 
@@ -45,6 +46,8 @@ RIM = 3  # pixels of a face next to background that count as background when it 
 def measures(spec):
     """{face: (metres across, metres up)} of the four painted faces; a roof slope is measured up its slope."""
     width, depth, eave, ridge = spec['size']
+    if ridge == eave:  # a flat roof is one face, seen from above
+        return {'front': (width, ridge), 'rear': (width, ridge), 'side': (depth, eave), 'roof': (width, depth)}
     return {'front': (width, ridge), 'rear': (width, ridge), 'side': (depth, eave), 'roof': (depth, float(np.hypot(width / 2, ridge - eave)))}
 
 
@@ -171,14 +174,21 @@ def mesh(spec):
     # The gable walls, each from its viewer's left: the front is seen from +y, its left +x; the rear from -y, its left -x.
     for name, side in (('front', 1), ('rear', -1)):
         corners = [(side * x, side * y, 0.0), (-side * x, side * y, 0.0), (-side * x, side * y, eave), (0.0, side * y, ridge), (side * x, side * y, eave)]
-        made.fan(corners, [uv(name, 0, 1), uv(name, 1, 1), uv(name, 1, rise), uv(name, 0.5, 0), uv(name, 0, rise)], (0, side, 0))
+        points = [uv(name, 0, 1), uv(name, 1, 1), uv(name, 1, rise), uv(name, 0.5, 0), uv(name, 0, rise)]
+        if ridge == eave:  # under a flat roof the wall is its rectangle
+            del corners[3], points[3]
+        made.fan(corners, points, (0, side, 0))
     # The side walls and the slopes over them: the picture's left end is the rear on the left side (+x), and mirrored on
     # the right side its left end is the rear there too.
     for side in (1, -1):
         wall = [(side * x, -y, 0.0), (side * x, y, 0.0), (side * x, y, eave), (side * x, -y, eave)]
         made.quad(wall, [uv('side', 0, 1), uv('side', 1, 1), uv('side', 1, 0), uv('side', 0, 0)], (side, 0, 0))
+        if ridge == eave:
+            continue
         slope = [(side * x, -y, eave), (side * x, y, eave), (0.0, y, ridge), (0.0, -y, ridge)]
         made.quad(slope, [uv('roof', 0, 1), uv('roof', 1, 1), uv('roof', 1, 0), uv('roof', 0, 0)], (side * (ridge - eave), 0, x))
+    if ridge == eave:  # the flat roof as it is seen from above with the front at the foot of its picture: the picture's left is +x
+        made.quad([(x, -y, eave), (-x, -y, eave), (-x, y, eave), (x, y, eave)], [uv('roof', 0, 0), uv('roof', 1, 0), uv('roof', 1, 1), uv('roof', 0, 1)], (0, 0, 1))
     return made.arrays()
 
 
@@ -205,7 +215,7 @@ def check(name, spec):
     require(isinstance(spec, dict) and not set(spec) - {'size', 'faces', 'roughness', 'relief'}, f'{name}: a shed states size and faces, and may state roughness and relief')
     size = spec.get('size')
     require(isinstance(size, list) and len(size) == 4 and all(type(one) in (int, float) and 0.5 <= one <= 120 for one in size), f'{name}: size is [width, depth, eave, ridge] in metres')
-    require(size[3] > size[2], f'{name}: the ridge is above the eave')
+    require(size[3] >= size[2], f'{name}: the ridge is above the eave, or level with it under a flat roof')
     faces = spec.get('faces')
     require(isinstance(faces, dict) and set(faces) == set(FACES), f'{name}: a shed states its faces {FACES}')
     for key, face in faces.items():
@@ -215,7 +225,7 @@ def check(name, spec):
         if 'corners' in face:
             _stated(face['corners'], f'{name}: the {key} face')
         peak = face.get('peak', [0.5, 0.5])
-        require(('peak' not in face or key in ('front', 'rear')) and isinstance(peak, list) and len(peak) == 2 and all(type(one) in (int, float) and 0 <= one <= 1 for one in peak),
+        require(('peak' not in face or (key in ('front', 'rear') and size[3] > size[2])) and isinstance(peak, list) and len(peak) == 2 and all(type(one) in (int, float) and 0 <= one <= 1 for one in peak),
                 f'{name}: a gable wall may state its peak, a point of its picture')
     roughness, relief = spec.get('roughness', 0.9), spec.get('relief', 2.0)
     require(type(roughness) in (int, float) and type(relief) in (int, float) and 0 <= roughness <= 1 and 0 <= relief <= 20, f'{name}: roughness is 0-1 and relief 0-20')
