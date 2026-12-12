@@ -519,6 +519,83 @@ envkit game  --models ... --root <root> --output <root>/game<n>  [--model <name>
 envkit tiles --models ... --root <root> --output <root>/tiles<n> --model <building>
 ```
 
+### A building in another company's livery
+
+Several sheets draw one building block for different companies. Such a block is made once, and the others are
+reskins of it (user, 2026-12-10: "per-company reskins", chosen over a neutral shell with brand props): the same mesh
+with that company's colours, signs and emblems, built and installed under a name of its own. A reskin is an entry of
+the made model's game set that names it:
+
+```
+"ek_es_post": {"reskin": "ek_ad_depot", "recolour": [...], "paint": [...], "decal": [...],
+               "tiles": {"group": "Eagle_Security", "label": "Eagle Security Precinct 3x3"}}
+```
+
+It states no source, height or measurement: `convert.reskinned` gives it the made model's whole entry, its own
+`recolour`, `paint`, `decal`, `press`, `copy` and `smooth` after the made model's, its own `tone`, `lit` and `halo` in place of
+them where it states any, and its own group and label (a placeable: its own label). Every box is read on the made
+model. `envkit view`, `tiles`, `install` and `check group` take it by its own name like any model; `envkit restore`
+copies the made model's source for it.
+
+- `recolour` turns one paint into another and keeps its wear: `{"from": [200, 40, 30], "to": [226, 168, 28]}` made
+  the depot's Ares red Eagle Security's yellow over the whole picture (hazard stripes, lamp lenses and bands with
+  it); with a `box` only there, and a grey `to` takes the colour out and leaves the shape. `reach`
+  is the degrees of hue either side that count as the paint (25), `least` the least saturation (0.3).
+- `decal` lays a picture of `tools/envkit/sets/liveries` on the faces in a box that look a stated way, upright as
+  someone facing the wall sees it: `"fit": "fill"` draws it out to the box's face (a sign board laid over a sign
+  board of nearly its shape), `"contain"` (the default) holds it whole and centred. It levels the relief under it and
+  evens out the roughness and the metal there, and a lit box that holds it lights it by night as it lit what was there.
+- `press` flattens what stands out of a wall face in a box: `{"box": ..., "facing": [0, 1, 0], "depth": 0.12}`. A
+  generator models a sign's lettering 3 to 5 cm proud of its board, and the old name then shows through any picture
+  laid over it, by its edges in daylight and by its shadows at night (user, 2026-12-11: "I can still see some Ares
+  sign text via the geometry of the sign", on the first build, which had only the decals). Every sign board that
+  takes a decal is pressed. A face pressed whole into the board is wound to look as the board does: the letters'
+  sides and undercuts came to lie in it turned over, and the game draws no face from behind, so each was a hole in
+  the new sign (47 on one board).
+- `board` makes a sign board one clean panel: `{"box": ..., "facing": [0, 1, 0]}`, with the box and facing of a decal
+  that fills it. A generator cuts its picture into pieces along the edges of what it modelled and packs them with
+  nothing between, so a board that had a name on it is hundreds of pieces cut along the letters (1,128 faces for the
+  depot's front sign). Whatever is drawn over them, the game blends each piece's edge with its neighbour once the
+  wall is far enough off to be drawn from the picture at half size, and the old name's outline is back, faintly
+  (user, 2026-12-11, of a build whose mesh was flat and whose picture was clean at full size: "still barely
+  visible"). The board's faces are taken away and a grid of flat pieces laid over its rectangle, each with a block
+  of the picture to itself, at 64 texels a metre or the wall's own if that is more. Every sign board that had
+  lettering modelled on it takes one; a small plate (the pillar and tower emblems) does without. With `press`, this
+  is how a reskin's mesh differs from the made model's.
+- `lit` is the reskin's own where its sign faces are not the made model's: a reskin that states none keeps the made
+  model's lit boxes, which fit the old sign (the three reskins lit the Ares sign's box, 40 cm short of the foot of
+  the new sign faces and 60 cm on to the frame beside them: user, 2026-12-11, "the lit portion of the sign is not
+  quite aligned"). State a box for each lit sign face, a few centimetres either side of its board, and every other
+  lit part of the made model again. `envkit view --lit` shows what they light.
+- Another company's mark is covered or taken out, never left: a decal over it (the sign boards; a plate with the
+  emblem over each Ares triangle), `paint` under a decal that does not cover it all (the board is painted first,
+  then the picture is held in it), or `paint` in the wall's own grey over a small mark (the faint triangle on a
+  barrier). `smooth` with `tint` does not serve here: a generator gives a marking a texture island of its own, which
+  nothing round it can fill (refused: "lies further from any"), and `copy` smeared the barrier beside it.
+- Read every box close up before it is stated: `envkit view --eye` from 60 metres off with a field of view of about
+  11 degrees and `--grid 0.5` is near enough square on to read a panel's edges to 5 cm. Boxes read from one view of
+  the whole front were 20 to 40 cm off, which left strips of the old sign and ragged edges on the first build.
+- Look at every face before asking for approval: front, rear, both sides, two corners and the roof
+  (`envkit view --eye`), each sign from a raking angle (an eye a few metres off, level with it and well to one side),
+  where lettering left in the mesh shows, and by night in the client, where its shadows do.
+
+The pictures are drawn flat and front-on, on a plain magenta ground, with the Codex image tool from crops of the
+company's own sheet (its logo, the hero's sign, its wall sign), and cut out of the ground. A sign face is asked for at
+the shape of the board it goes on (3.8 to 1 and 1.8 to 1 for the depot's two-part roof sign); an emblem plate is cut
+from the sign face, so both show one drawing. Local image models are no substitute (see the references section).
+
+The sheet's building views stay skipped (`Reskin of ...`), state `"reskin": "<set>"` (the made building's set:
+see "A new sheet, and a review of the sets"), and the skip names the model that was made in their
+place. A sheet whose building has another shape (a glass shopfront where the made block has a wall) is generated,
+not reskinned, and a reskin has the made block's shape, not the shape its own sheet draws: say so when it is shown.
+The Sioux checkpoint is a reskin of the PCC customs station, which is not made yet (2026-12-10); it waits for it.
+
+After `envkit install`, a reskin's new materials in the tile pack ask for what any new tile group asks: `tilekit
+compile` again (`test_compiled`: "the materials ... changed since the models were compiled"), `tilekit ramp-catalog
+--spec docs/tilesets/srx01/ramps.json` again (`test_ramps`), the count of the unified set's groups in
+`test_toolset_paint`, and each new group's district in `docs/tilesets/srx01/names.json` (it arrives as Unsorted)
+with `tilekit merge` after it. `tools/test_impact.py --changed tools/envkit/convert.py --run` says all four.
+
 ## 4. Props in the client
 
 Each client check builds a throwaway module and user folder under `<root>/fixtures/<name>` (a new name every
@@ -753,6 +830,19 @@ its original, nothing is the `same` as it, and a type whose props are all skippe
 that names a skipped asset is refused, `sheet status` does not tell one as unplanned, and `revise` and `sets` refuse
 to skip, or state `same`, what a plan of the set makes: change the plan first.
 
+A skipped building view that is made after all, as another set's made building in this company's livery, also states
+`"reskin": "<set>"`, the file name of that building's set (`reference.RESKIN`; review, 2026-12-11: with the skip alone
+a reskin dropped out of what is tracked, and nothing said which made building its textures hang on). A decisions line
+writes both: `eagle-security/building-hero | -Reskin of the made Ares Depot building, ... | reskin ares-depot`; `^`
+and any new relation take it off with the skip. `load_set` takes `reskin` only on a skipped building view, by a safe
+name that is not its own set, and refuses a view skipped as `Reskin of ...` that names none. `onboard audit` tells a
+set whose views name two buildings, a reskin of no set, of a building that is itself skipped, and of a building no
+plan makes (no `<plan>-meshy.json` of that set with a building or pieces): that one is owed a building and waits,
+as `sioux-checkpoint: pcc-customs` does until the PCC customs station has a plan. `sheet status` of a plan lists
+under `reskins` the sets that are reskins of its building (the Ares Depot's: Eagle Security, Knight Errant, ZDF), so
+what a change to that building touches is told. The livery itself is a game set's `reskin` entry: see "A building
+in another company's livery".
+
 A type can be closed (`reference.CLOSED`): it has designs enough, and a set that states another made prop of it is
 refused with the props to choose a `same` from. `dumpster` is closed after the Happenstance nightclub's (user,
 2026-11-24: "I'm pretty sure we have enough dumpsters now, make sure we don't do anymore after this one"), and
@@ -798,6 +888,22 @@ spacing alone: `envkit onboard layout --set <set file>` writes it again as the k
 
 ## When something looks wrong
 
+- **The old company's name shows through a reskin's new sign** (Eagle Security, Knight Errant and ZDF, 2026-12-11:
+  installed with decals only, and the user saw ARES in the client). The generator modelled the lettering 3 to 5 cm
+  proud of the sign board, and drew it into the roughness and the metal as well. `press` the board flat under every
+  decal; a decal now refuses a wall of which more than 3% still stands out of its plane (`convert.relief_under`), and
+  evens out the other maps under itself. A straight-on render does not show it: look from a raking angle and by
+  night. See "A building in another company's livery".
+- **The old name is still faintly there, flat mesh and clean picture notwithstanding** (the same three, 2026-12-11:
+  user, "still barely visible", twice). Two causes, neither seen in a render: faces the press left turned over, which
+  the game does not draw (fixed in `pressed`), and the board's texture cut into pieces along the old letters, whose
+  edges blend with their neighbours at a distance. Give the sign a `board`. Judge it in the client, from the
+  distance a player stands at, with the captures' contrast raised.
+- **Streaks tear through a reskin's new lettering** (the same three, 2026-12-11: user, "still some defects with the
+  signs"). The sides of the pressed letters are left as strips thinner than a texel of the retouching's map, which
+  kept the old sign's colours. A decal is now also laid face by face at the picture's own size on whatever lies in
+  its wall's plane. Look at each sign from 40 metres with a field of view of 7 degrees (`envkit view --eye`) before
+  showing it: a view of the whole front is too coarse to show them.
 - **The pull request's `packs` tests fail though the repository check passed** (Happenstance, 2026-12-04: 33 new
   blueprints not listed in `docs/tilesets/srx01/names.json`, and then the srx01 merge record stale once they were;
   both failed only in continuous integration). `tools/Test-Repository.ps1` runs no helper tests. List new

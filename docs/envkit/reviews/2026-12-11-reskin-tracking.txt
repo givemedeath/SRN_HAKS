@@ -1,0 +1,20 @@
+# envkit reskin tracking, 2026-12-11 (user): each building view skipped as a reskin names, by `reskin`, the set of the
+# made building it is a retexture of, so that `onboard audit` and `sheet status` track it (docs/envkit/sheet-runbook.md,
+# "A new sheet, and a review of the sets"). Applied after 2026-12-11-reskins.txt; the skips' own lines are unchanged.
+# The Sioux checkpoint waits: the audit tells `sioux-checkpoint: pcc-customs` until the PCC customs station has a Meshy plan.
+
+eagle-security/building-hero | reskin ares-depot
+eagle-security/building-front | reskin ares-depot
+eagle-security/building-rear | reskin ares-depot
+
+knight-errant-post/building-hero | reskin ares-depot
+knight-errant-post/building-front | reskin ares-depot
+knight-errant-post/building-rear | reskin ares-depot
+
+zdf-command/building-hero | reskin ares-depot
+zdf-command/building-front | reskin ares-depot
+zdf-command/building-rear | reskin ares-depot
+
+sioux-checkpoint/building-hero | reskin pcc-customs
+sioux-checkpoint/building-front | reskin pcc-customs
+sioux-checkpoint/building-rear | reskin pcc-customs

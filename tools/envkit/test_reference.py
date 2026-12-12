@@ -217,6 +217,38 @@ class SetTests(unittest.TestCase):
         data['assets']['building-hero']['unbranded'] = True  # how a building is drawn, and no relation: kept under a skip
         self.assertTrue(reference.load_set(self.write(data))['assets']['building-hero']['unbranded'])
 
+    def test_a_skipped_building_view_names_the_building_it_is_a_reskin_of(self):
+        """Review, 2026-12-11: a reskin skipped with a line of text dropped out of what is tracked; the view names the made building's set."""
+        good = json.loads(SET.read_text(encoding='utf-8')); views = [name for name, asset in good['assets'].items() if asset['kind'] == 'building']
+        for name in views:
+            good['assets'][name].update(skip='Reskin of the made depot: same mesh, this shop\'s livery.', reskin='ares-depot')
+        self.assertEqual(reference.load_set(self.write(good))['assets'][views[0]]['reskin'], 'ares-depot')
+
+        def refused(pattern, name, **changes):
+            bad = json.loads(json.dumps(good)); asset = bad['assets'][name]
+            for key, value in changes.items():
+                asset.pop(key, None) if value is None else asset.__setitem__(key, value)
+            with self.assertRaisesRegex(ValueError, pattern):
+                reference.load_set(self.write(bad))
+        refused('names the set of the made building', views[0], reskin=None)  # "Reskin of ..." says it is one
+        refused('names the set of the made building', views[0], reskin=None, skip='reskin of the made depot.')  # however it is written
+        refused('reskin names', views[0], reskin='Ares Depot'); refused('reskin names', views[0], reskin='set')  # a safe name, and not its own set (set.json)
+        refused('reskin names', 'trash-can', skip='Stock placeable.', reskin='ares-depot')  # a building view's alone
+        plain = json.loads(json.dumps(good))
+        for name in views:
+            del plain['assets'][name]['skip']
+        with self.assertRaisesRegex(ValueError, 'reskin names'):  # only a skipped view: a made one is its own building
+            reference.load_set(self.write(plain))
+
+    def test_a_view_drawn_from_a_skipped_view_is_refused_by_its_cut_and_by_its_turn(self):
+        """`cut or turn` read one of them: a view stating both was checked against its cut alone (review, 2026-12-11)."""
+        good = json.loads(SET.read_text(encoding='utf-8')); whole, other = [name for name, asset in good['assets'].items() if asset['kind'] == 'building' and not {'cut', 'turn'} & set(asset)][:2]
+        good['assets'][whole]['skip'] = 'Not wanted.'
+        for drawn in ({'turn': {'from': whole, 'to': 'the rear'}}, {'cut': {'from': other, 'box': [0, 0, 10, 10]}, 'turn': {'from': whole, 'to': 'the rear'}}):
+            bad = json.loads(json.dumps(good)); bad['assets']['building-extra'] = {'kind': 'building', 'subject': 'rear of a shop', 'box': [0, 0, 40, 40], **drawn}
+            with self.assertRaisesRegex(ValueError, 'building-extra is drawn from a view that is skipped'):
+                reference.load_set(self.write(bad))
+
     def test_a_skipped_prop_is_no_original_and_is_not_counted_to_make(self):
         self.sheet('shop', bin={'type': 'trash-can'}, chair={'type': 'chair', 'skip': 'Stock placeable.'})
         self.sheet('depot', bin={'type': 'trash-can', 'skip': 'Stock placeable.'}, chair={'type': 'chair', 'skip': 'Stock placeable.'})
