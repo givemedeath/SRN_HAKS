@@ -175,7 +175,7 @@ def command_install(args):
     for name, (first, number) in numbers.items():  # refused here too, before anything is copied, if the catalog says otherwise
         old = [entry for entry in data['tileGroups'] if (entry['tileset'], entry['group']) == (name, number)]
         for entry in old:
-            entry.update(by)  # in its place, as its lights are
+            entry.pop('built', None)  # put back last below, after lights the entry may gain
             if (repo / origin['source']).is_file():  # the set it was built from, which `stale` reads: one outside the repository has only its name, and the entry keeps the set it had
                 entry['source'] = origin['source']
         core = {'tileset': name, 'group': number, 'name': tiles['group'], 'label': tiles['label'], 'rows': made['rows'], 'columns': made['columns'],
@@ -234,7 +234,8 @@ def stale(repo, base='origin/main', catalog_path='docs/additions/catalog.json'):
 
     def git(*words):  # (whether it failed, what it said)
         ran = _run(['git', '-C', repo, *words]); return ran.returncode != 0, ran.stdout
-    if git('rev-parse', '--verify', '--quiet', base + '^{commit}')[0]:
+    import shutil
+    if not shutil.which('git') or git('rev-parse', '--verify', '--quiet', base + '^{commit}')[0]:
         return found
     parents = git('rev-list', '--parents', '-1', 'HEAD')[1].decode().split()[1:]
     merged = len(parents) == 2 and not git('merge-base', '--is-ancestor', parents[0], base)[0]  # a pull request's merge commit
