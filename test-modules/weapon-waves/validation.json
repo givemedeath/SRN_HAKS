@@ -24,7 +24,7 @@
     {
       "archive": "sw_weapon_w2.mod",
       "resources": 172,
-      "sha256": "42c6c236be81ecb27544bb399c43d2fca2a36309de7aab09e23b335e49a34c5d",
+      "sha256": "d8242d7703d219f360a0e4b8f74d87720348d272d29aa8adb9acbc71f03d035b",
       "exactPayload": true
     }
   ],
@@ -168,13 +168,13 @@
       "note": "Ruger Super Warhawk, HK-227X, Ares Alpha, Ranger Arms SM-4, Knife, Shuriken reviewer pairs were added (sw15_, sw16_). They were not run in this module's client; each item was reviewed in its own itemkit fixture."
     },
     "extension12": {
-      "date": "2026-12-12",
+      "date": "2026-12-14",
       "addedPairs": 6,
       "status": "items-approved-from-private-itemkit-fixtures",
       "statements": [
         "Weapon wave 10 in-game captures (Streetline Special, Light Fire 70, EX Shocker, Remington 990, White Knight, Boomerang), 2026-12-11, after \"make sure the barrels are all leveled, and no attacks were observable for the boomerang\", asked to approve all six looks or change something: \"Approve all six\""
       ],
-      "moduleSha256": "42c6c236be81ecb27544bb399c43d2fca2a36309de7aab09e23b335e49a34c5d",
+      "moduleSha256": "d8242d7703d219f360a0e4b8f74d87720348d272d29aa8adb9acbc71f03d035b",
       "note": "Streetline Special, Ares Light Fire 70, Defiance EX Shocker, Remington 990, Ingram White Knight, Boomerang reviewer pairs were added (sw17_, sw18_). They were not run in this module's client; each item was reviewed in its own itemkit fixture."
     }
   }

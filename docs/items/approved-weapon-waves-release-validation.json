@@ -3,7 +3,7 @@
   "status": "passed",
   "kind": "normal-weapon-release-validation",
   "date": "2026-11-03",
-  "updated": "2026-12-12",
+  "updated": "2026-12-14",
   "weaponDesigns": 68,
   "blueprints": 70,
   "weaponResources": 814,
@@ -19,13 +19,13 @@
     {
       "archive": "srn_weapon.hak",
       "resources": 814,
-      "sha256": "cf8206a23dd471ab4c4dd353f8ce4bb76de978f28a138be0bd7c5e45266102d1",
+      "sha256": "3691c7e3ba3e86f43283247fd51cbe7a25484f192666a9934b040a075f26d51e",
       "exactPayload": true
     },
     {
       "archive": "srn_2da.hak",
       "resources": 38,
-      "sha256": "fbe481b541035c9332ec0c214b41b84239b74e0198e50d7fc4a5e6ea7503d7c8",
+      "sha256": "b553cd0d197e9fb5fbf49482fe7bbce6399e3a251d682f5953eb10a2454afe0a",
       "exactPayload": true
     },
     {
@@ -43,7 +43,7 @@
     {
       "archive": "sw_weapon_w2.mod",
       "resources": 172,
-      "sha256": "42c6c236be81ecb27544bb399c43d2fca2a36309de7aab09e23b335e49a34c5d",
+      "sha256": "d8242d7703d219f360a0e4b8f74d87720348d272d29aa8adb9acbc71f03d035b",
       "exactPayload": true
     }
   ],
@@ -484,7 +484,7 @@
       "note": "Published with tools.itemkit.publish. The new comparison reviewers were not run in that module's client."
     },
     {
-      "date": "2026-12-12",
+      "date": "2026-12-14",
       "items": [
         "sr4-streetline-special-69890a170c",
         "sr4-ares-light-fire-70-3aa24bdc54",
