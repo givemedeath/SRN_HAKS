@@ -1756,7 +1756,9 @@ night by the colour of their own pictures (the door's sigil, the counter's cryst
 sigil panel, the dais, the pylons, the desk's logo and floor strip, the chamber's crystals, the bench's crystal and
 vials, the console's screens) and none casts a light; the console's screens move
 (`docs/placeables/screen-motion.json`). The sizes are read from the sheets' proportions, not measured against a
-character; the Talismonger counter, sign and reagent cabinet sound as large wood (18), the sigil panel, dais and
+character. The warded door came set in a block of stone 1.7 m deep and is drawn in to 0.6 m (`depth`); the
+storefront sign hangs at 2.6 m and the sigil panel at 0.9 m (`lift`), where a wall would carry them. The
+Talismonger counter, sign and reagent cabinet sound as large wood (18), the sigil panel, dais and
 pylons as stone (26), the rest as large metal (28).
 
 ## Talismonger and Spiritech magic props made locally (`srn_envprop`, `srn_2da`; 2026-12-04)

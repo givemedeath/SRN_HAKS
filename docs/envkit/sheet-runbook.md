@@ -426,7 +426,9 @@ only from its front: a hole there is a hole in the game.
 
 A model scaled to its height can still come out the wrong length (the rail yard's 20 ft container came out 3.5 m long
 at its 2.6 m height): `length` draws it out along the longer side of its footprint to that many metres, its height and
-width kept. Every model is looked at from all round and above as it is converted, and a face seen mostly from behind
+width kept. `depth` does the same to the shorter side: a generated door came set in a block of stone 1.7 m deep
+and was drawn in to 0.6 m (Talismonger, 2026-12-15); look at a wall piece from the side before registering it, and
+give a wall piece its `lift`. Every model is looked at from all round and above as it is converted, and a face seen mostly from behind
 is turned round (`turnedFaces` in the report): from 2% to a quarter of each of the rail yard's 25 Meshy models was
 wound inside out, a hole in the game. A hole with nothing in it at all is closed with `close`, three of the model's own
 vertices a face, read from `envkit view --eye`.

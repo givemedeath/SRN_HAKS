@@ -213,11 +213,11 @@
       ],
       "measuredAt": 1.05
     },
-    "ek_tm_door": {"source": "meshy/models/tm-warded-door-a2", "height": 2.5, "colour": 1024, "placeable": {"label": "Talismonger, Warded Door", "sound": 28, "category": 217, "light": null}, "lit": [{"part": "ward sigil", "box": [[-0.2, -0.84, 1.35], [0.45, 0.84, 2.0]], "saturation": 0.15, "value": 0.2, "gain": 1.6}], "measuredAt": 2.5},
-    "ek_tm_counter": {"source": "meshy/models/tm-shop-counter-a1", "height": 1.45, "colour": 1024, "placeable": {"label": "Talismonger, Shop Counter", "sound": 18, "category": 218, "light": null}, "lit": [{"part": "crystal ball", "box": [[0.7, -0.6, 1.0], [1.13, 0.6, 1.45]], "saturation": 0.1, "value": 0.5}], "measuredAt": 1.45},
+    "ek_tm_door": {"source": "meshy/models/tm-warded-door-a2", "height": 2.5, "colour": 1024, "placeable": {"label": "Talismonger, Warded Door", "sound": 28, "category": 217, "light": null}, "lit": [{"part": "ward sigil", "box": [[-0.2, -0.3, 1.35], [0.45, 0.3, 2.0]], "saturation": 0.15, "value": 0.2, "gain": 1.6}], "measuredAt": {"height": 2.5, "depth": 0.6}, "depth": 0.6},
+    "ek_tm_counter": {"source": "meshy/models/tm-shop-counter-a1", "height": 1.45, "colour": 1024, "placeable": {"label": "Talismonger, Shop Counter", "sound": 18, "category": 218, "light": null}, "lit": [{"part": "crystal ball", "box": [[-1.23, -0.6, 1.12], [1.23, 0.6, 1.45]], "saturation": 0.0, "value": 0.45, "gain": 1.6}], "measuredAt": 1.45},
     "ek_tm_case": {"source": "meshy/models/tm-display-case-a1", "height": 1.1, "colour": 1024, "placeable": {"label": "Talismonger, Display Case", "sound": 28, "category": 218, "light": null}, "lit": [{"part": "crystals", "box": [[-1.0, -0.37, 0.45], [1.0, 0.37, 1.02]], "saturation": 0.5, "value": 0.4}], "measuredAt": 1.1},
-    "ek_tm_sigil": {"source": "meshy/models/tm-sigil-panel-a1", "height": 1.2, "colour": 1024, "placeable": {"label": "Talismonger, Sigil Panel", "sound": 26, "category": 218, "light": null}, "lit": [{"part": "sigil and runes", "box": [[-1.28, -0.08, 0.0], [1.28, 0.08, 1.2]], "saturation": 0.25, "value": 0.55}], "measuredAt": 1.2},
-    "ek_tm_sign": {"source": "meshy/models/tm-storefront-sign-a1", "height": 0.9, "colour": 1024, "placeable": {"label": "Talismonger, Storefront Sign", "sound": 18, "category": 208}},
+    "ek_tm_sigil": {"source": "meshy/models/tm-sigil-panel-a1", "height": 1.2, "colour": 1024, "placeable": {"label": "Talismonger, Sigil Panel", "sound": 26, "category": 218, "light": null}, "lit": [{"part": "sigil and runes", "box": [[-1.28, -0.08, 0.9], [1.28, 0.08, 2.1]], "saturation": 0.25, "value": 0.55}], "measuredAt": {"height": 1.2, "lift": 0.9}, "lift": 0.9},
+    "ek_tm_sign": {"source": "meshy/models/tm-storefront-sign-a1", "height": 0.9, "colour": 1024, "placeable": {"label": "Talismonger, Storefront Sign", "sound": 18, "category": 208}, "lift": 2.6},
     "ek_tm_reagent": {"source": "meshy/models/tm-reagent-cabinet-a1", "height": 2.0, "colour": 1024, "placeable": {"label": "Talismonger, Reagent Cabinet", "sound": 18, "category": 218}}
   }
 }

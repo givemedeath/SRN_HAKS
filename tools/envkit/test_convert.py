@@ -1112,6 +1112,8 @@ class ConvertTests(unittest.TestCase):
         np.testing.assert_allclose(np.ptp(points, axis=0), [2.4, 6.06, 2.6])
         with self.assertRaisesRegex(ValueError, 'A length is a number of metres'):
             convert.stretched(box, slant, 0)
+        points, _ = convert.stretched(box, slant, 0.6, shorter=True)  # a depth: the shorter side, drawn in (the Talismonger door's block of stone, 2026-12-15)
+        np.testing.assert_allclose(np.ptp(points, axis=0), [3.5, 0.6, 2.6]); self.assertIn('depth', convert.PLACING); self.assertIn('depth', convert.RETOUCHING)
 
     def test_a_mesh_too_big_for_one_node_is_cut_into_nodes_that_keep_every_face(self):
         faces = np.arange(300).reshape(-1, 3)  # 100 triangles sharing no vertex
