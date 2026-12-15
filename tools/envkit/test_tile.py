@@ -766,6 +766,13 @@ class TileTests(unittest.TestCase):
                     additions.command_install(argparse.Namespace(models=str(Path(elsewhere) / 'copy.json'), built=str(repo / 'built'), model='ek_test', repo=str(repo), pack='tiles',
                                                                  dark_pack='shared', catalog='docs/catalog.json', provenance=None))
             self.assertEqual(catalog.load(listed)['tileGroups'][0]['source'], 'sets/store.json'); self.assertEqual(additions.stale(repo, 'no-such-branch', 'docs/catalog.json'), [])
+            import shutil
+            import subprocess
+            if shutil.which('git'):  # nor does a scratch copy inside the repository that git ignores give the entry its name: no other checkout has it
+                subprocess.run(['git', '-C', str(repo), 'init', '-q'], check=True, capture_output=True)
+                (repo / '.gitignore').write_text('scratch/\n', encoding='utf-8'); (repo / 'scratch').mkdir()
+                (repo / 'scratch' / 'store.json').write_bytes((repo / 'sets' / 'store.json').read_bytes()); run(models=str(repo / 'scratch' / 'store.json'))
+                self.assertEqual(catalog.load(listed)['tileGroups'][0]['source'], 'sets/store.json')
 
     def test_the_palette_offers_the_group_among_the_groups_once(self):
         document = {'MAIN': {'value': [{'ID': {'value': 0}, 'LIST': {'value': []}}, {'ID': {'value': 1}, 'LIST': {'value': []}}]}}

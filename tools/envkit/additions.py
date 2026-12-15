@@ -147,6 +147,16 @@ def _entry(old, core, origin, what):
     return {**core, **origin}
 
 
+def _kept(repo, source):
+    """Whether a game set is one the repository keeps: a file under it that git does not ignore. An entry naming a
+    scratch copy under `output/` would name a file no other checkout has. Where there is no git, or `repo` is no
+    repository of its, being there is enough."""
+    import shutil
+    if not (Path(repo) / source).is_file():
+        return False
+    return not shutil.which('git') or _run(['git', '-C', repo, 'check-ignore', '-q', '--', source]).returncode != 0
+
+
 def command_install(args):
     """Put a built tile group into the packs: its files into the shared pack, its records into each tileset named."""
     import shutil
@@ -174,14 +184,16 @@ def command_install(args):
     merge.named(repo, joined, district=tiles.get('district'))  # refused here, before anything is copied, if a merged set has no such district
     data, record, origin = _catalogued(args)
     numbers = {name: (one['firstTile'], one['group']) for name, one in prepared.items()}
+    kept = _kept(repo, origin['source'])
     for name, (first, number) in numbers.items():  # refused here too, before anything is copied, if the catalog says otherwise
         old = [entry for entry in data['tileGroups'] if (entry['tileset'], entry['group']) == (name, number)]
         # A new entry names its set by its place in the repository, and `stale` reads the set there ever after: a set
-        # outside it has only a file name to give, and the group would be told as built from a set that is gone.
-        require(old or (repo / origin['source']).is_file(), f'{tiles["group"]} in {name} is new to the catalog: install it from a game set in the repository')
+        # outside it has only a file name to give, and one git ignores is in no other checkout: the group would be told
+        # as built from a set that is gone.
+        require(old or kept, f'{tiles["group"]} in {name} is new to the catalog: install it from a game set in the repository (and not one git ignores)')
         for entry in old:
             entry.pop('built', None)  # put back last below, after lights the entry may gain
-            if (repo / origin['source']).is_file():  # the set it was built from, which `stale` reads: one outside the repository has only its name, and the entry keeps the set it had
+            if kept:  # the set it was built from, which `stale` reads: one outside the repository has only its name, one git ignores is a scratch copy, and the entry keeps the set it had
                 entry['source'] = origin['source']
         core = {'tileset': name, 'group': number, 'name': tiles['group'], 'label': tiles['label'], 'rows': made['rows'], 'columns': made['columns'],
                 'tiles': [first + index for index in range(len(made['tiles']))], 'models': [one['model'] for one in made['tiles']], 'pack': args.pack}
@@ -208,7 +220,9 @@ def stale(repo, base='origin/main', catalog_path='docs/additions/catalog.json'):
     """The tile groups whose files in the packs are not what the repository now makes: [what is wrong].
 
     Every group whose catalog entry says what built it (`built`) is held to its game set as it stands: what the set
-    makes it from (`built_from`) is what its build was made from. That needs no history.
+    makes it from (`built_from`) is what its build was made from. That needs no history. The set and its livery
+    pictures are read in `repo`, not in the checkout this runs from, and a set that cannot be read there (a picture
+    gone, say) is listed with what the reader said of it.
 
     A group this branch installs is held to the converter too: it was built by the checkout's, or by that of any
     commit of the branch from its last own change to the converter on; a change to it in the working tree, not yet

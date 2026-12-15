@@ -92,6 +92,9 @@ class StaleTests(unittest.TestCase):
     @unittest.skipUnless(shutil.which('git'), 'the history half is told by git')
     def test_a_group_built_before_its_branch_last_changed_the_converter_is_found(self):
         """The Ares Depot's reskins (2026-12-12): merged as built before the last fix to their decals, and nothing said so."""
+        import argparse
+        import contextlib
+        import io
         import os
         import subprocess
         from unittest import mock
@@ -154,9 +157,19 @@ class StaleTests(unittest.TestCase):
             self.assertEqual(additions.stale(repo, 'main', catalog.PATH), []); self.assertEqual(additions.stale(repo, 'main', str(listed)), [])
             # What the set makes the group from is held to its build with no history at all: its entry changed and not built again.
             git('checkout', '-q', 'work'); install(now()); self.assertEqual(stale(), [])
+
+            def command():  # `envkit stale` itself: what it prints, and it fails if anything is found
+                with contextlib.redirect_stdout(io.StringIO()) as said:
+                    try:
+                        additions.command_stale(argparse.Namespace(repo=str(repo), base='main', catalog=catalog.PATH)); failed = None
+                    except ValueError as refused:
+                        failed = str(refused)
+                return json.loads(said.getvalue()), failed
+            self.assertEqual(command(), ({'base': 'main', 'converter': now(), 'stale': []}, None))
             entry = json.loads((repo / GROUP['source']).read_text(encoding='utf-8')); entry['models']['ek_shop']['height'] = 5.0
             (repo / GROUP['source']).write_text(json.dumps(entry), encoding='utf-8')
             found, = stale(); self.assertIn('has changed since it was built', found); self.assertEqual(additions.stale(repo, 'no-such-branch', catalog.PATH), [found])
+            self.assertEqual(command(), ({'base': 'main', 'converter': now(), 'stale': [found]}, found))
             (repo / GROUP['source']).unlink(); found, = stale(); self.assertIn('no longer there', found)
 
     def test_what_a_group_is_built_from_is_its_entry_the_models_placed_in_it_and_its_livery_pictures(self):
