@@ -45,7 +45,7 @@ def contact(run, output, columns=3):
 
 
 def _stood(where, toward, shining):
-    """Where a lit part's light stands: {side, planes}. `side` is the side most of it faces (`glow.SIDES`) and `planes`
+    """Where a lit part's light stands: {side, planes, behind}. `side` is the side most of it faces (`glow.SIDES`) and `planes`
     the depths out along that side, to 5 cm, at which a tenth or more of that light stands, each with its share. A
     window's glass stands at one depth; a box that also lights the wall round the window shows the wall's depth as a
     second plane (the Iron Sight Arms range windows, 2026-11-14: glass at 1.6, wall at 1.75 and 1.85). `behind` is the
@@ -136,8 +136,8 @@ def elevations(models, root, name, output, *, sides=(0,), scale=None, grid=None,
     """Pictures `<name>-side<n>.png` of a game set's model as it will ship, with a grid. `models` is the loaded game
     set and `root` its output root. `lit` shows what its lit boxes light. Returns {bounds, pictures, litShare,
     litParts, mirrors}, the last three with `lit`: the share of the model's texels that are lit, for each lit part the
-    texels its box holds, the texels it lights, the side most of its light faces and the depths it stands at
-    (`_stood`) and, where the model has a halo, how far in front of it the card that spreads it stands (`_stand_off`), and the places across the model from a lit part that are left dark (`_mirrors`)."""
+    texels its box holds, the texels it lights, the side most of its light faces, the depths it stands at and the
+    share of it that faces the other way (`_stood`: side, planes, behind) and, where the model has a halo, how far in front of it the card that spreads it stands (`_stand_off`), and the places across the model from a lit part that are left dark (`_mirrors`)."""
     from PIL import Image
     require(name in models, 'No such model in the game set: ' + name); model = models[name]; source = Path(root) / model['source']
     require(not lit or model.get('lit'), name + ' states no lit parts')

@@ -1200,15 +1200,16 @@ def stand(points, height):
     return (points - np.array([(low[0] + high[0]) / 2, (low[1] + high[1]) / 2, low[2]])) * scale, scale
 
 
-def stretched(points, normals, length, shorter=False):
+def stretched(points, normals, length, axis=None):
     """(points, normals): the model, centred over the origin, drawn out or drawn in along the longer side of its footprint
     to `length` metres, its height and width kept, its normals following (by the inverse of the stretch, then made
     whole again). Generated shipping containers came out a third to a half short of their 20 and 40 feet at their
     true height (rail freight yard, 2026-11-13), and scaling by height alone cannot mend a thing's proportions.
-    `shorter` draws the other side of the footprint instead, its `depth`: a generated door came set in a block of
-    stone 1.7 m deep (Talismonger warded door, 2026-12-15)."""
-    span = np.ptp(points[:, :2], axis=0); axis = int(span.argmin() if shorter else span.argmax())
-    require(length > 0 and span[axis] > 0, 'A length is a number of metres along a model that has one')
+    `axis` (0 for x, 1 for y) names the side instead: a model's `depth` is along the other side of its footprint, and
+    `shape` chooses the two sides once, before either is drawn (a generated door came set in a block of stone 1.7 m
+    deep: Talismonger warded door, 2026-12-15)."""
+    span = np.ptp(points[:, :2], axis=0); axis = int(span.argmax()) if axis is None else axis
+    require(axis in (0, 1) and length > 0 and span[axis] > 0, 'A length or a depth is a number of metres along a side of a model that has one')
     factor = np.ones(3); factor[axis] = length / span[axis]
     normals = np.asarray(normals, float) / factor
     return points * factor, normals / np.maximum(np.linalg.norm(normals, axis=1, keepdims=True), 1e-12)
@@ -1940,10 +1941,9 @@ PAINT_FACING = 0.5  # a painted part with `facing` takes the faces that look wit
 
 def _hsv(colour):
     """(hue in degrees, saturation, value) of a 0-1 colour array."""
-    high, low = colour.max(-1), colour.min(-1); span = high - low; safe = np.where(span > 0, span, 1)
-    red, green, blue = colour[..., 0], colour[..., 1], colour[..., 2]
-    hue = np.where(high == red, ((green - blue) / safe) % 6, np.where(high == green, (blue - red) / safe + 2, (red - green) / safe + 4)) * 60
-    return np.where(span > 0, hue, 0.0), np.where(high > 0, span / np.where(high > 0, high, 1), 0.0), high
+    from . import glow
+    high, low = colour.max(-1), colour.min(-1); span = high - low
+    return glow.hue_of(colour), np.where(high > 0, span / np.where(high > 0, high, 1), 0.0), high
 
 
 def _rgb(hue, saturation, value):
@@ -2728,10 +2728,12 @@ def shape(model, maps, *, height, colour=1024, illumination=None, sign_tilt=None
     if turn:
         spin = _turn(float(turn), 0.0, 0.0); vertices, normals = vertices @ spin.T, normals @ spin.T
         vertices, _ = stand(vertices, height)
-    if length is not None:  # after the turn, so the side drawn out is the one that runs longest as the model stands
-        vertices, normals = stretched(vertices, normals, float(length))
-    if depth is not None:  # the shorter side of the footprint, as it is after any length
-        vertices, normals = stretched(vertices, normals, float(depth), shorter=True)
+    if length is not None or depth is not None:  # after the turn, so the side drawn out is the one that runs longest as the model stands
+        longer = int(np.ptp(vertices[:, :2], axis=0).argmax())  # chosen once: a length that left its side the shorter had the depth draw that side again
+        if length is not None:
+            vertices, normals = stretched(vertices, normals, float(length), longer)
+        if depth is not None:
+            vertices, normals = stretched(vertices, normals, float(depth), 1 - longer)
     faces, faces_turned = turn_faces(vertices, faces)
     normals, repaired = repair_normals(vertices, normals, faces); normals, turned = turn_normals(vertices, normals, faces)
     if level is not None:  # a floor marking that came back a wedge, laid flat (`levelled`): after its faces are wound right, before anything is measured on it

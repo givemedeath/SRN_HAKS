@@ -55,8 +55,14 @@ class GlowTests(unittest.TestCase):
         gilt = base.copy(); gilt[:, 16:] = [0.9, 0.7, 0.1]  # violet runes beside gilt trim as vivid and as bright: only the hue tells them apart
         gilt[:, :16] = [0.6, 0.2, 0.9]; runes = glow.glow(gilt, where, covered, [{**sign, 'hue': [150, 50, 230]}])
         np.testing.assert_allclose(runes[0, 0], [0.6, 0.2, 0.9]); self.assertEqual(float(runes[:, 16:].max()), 0.0)
-        with self.assertRaisesRegex(ValueError, 'lights nothing'):
+        with self.assertRaisesRegex(ValueError, 'lights nothing.*or of its hue'):
             glow.glow(gilt, where, covered, [{**sign, 'hue': [40, 220, 60], 'reach': 20}])
+        pale = np.full((32, 32, 3), [0.80, 0.78, 0.86]); pale[::2, ::2] = [0.86, 0.84, 0.80]  # pale lilac with one texel in four a pale straw: noise
+        foci = glow.glow(pale, where, covered, [{**sign, 'hue': [150, 50, 230], 'reach': 50}])
+        self.assertTrue((foci[:16][covered[:16]].max(-1) > 0.7).all())  # the neighbourhood is lilac, so all of it glows: no speckles
+        vivid = pale.copy(); vivid[::2, ::2] = [0.9, 0.7, 0.1]  # but a vivid texel is judged by its own hue: gilt among the lilac stays dark
+        among = glow.glow(vivid, where, covered, [{**sign, 'hue': [150, 50, 230], 'reach': 50}])
+        self.assertEqual(float(among[:16:2, ::2].max()), 0.0); self.assertTrue((among[1:16:2][covered[1:16:2]].max(-1) > 0.7).all())  # and takes no lilac beside it down with it
         with self.assertRaisesRegex(ValueError, 'lights nothing.*dim lamp'):  # nor does a part none of whose texels pass its own tests
             glow.glow(base, where, covered, [{**sign, 'part': 'dim lamp', 'value': 0.99, 'saturation': 0.99}])
         with self.assertRaisesRegex(ValueError, 'holds none of the model.*high sign'):  # a box off the model lights nothing, and says so

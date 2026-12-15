@@ -1033,7 +1033,9 @@ spacing alone: `envkit onboard layout --set <set file>` writes it again as the k
   part's `behind`, the share of its light on the side facing the other way; over a few hundredths, end the box
   at the model's middle. Where trim is as vivid and as bright as the light beside it (gilt beside violet runes:
   the Spiritech dais and pylons), give the lit part a `hue`, a colour of three 0-255 values, and only what is
-  within `reach` degrees of that hue (30) glows. A lit part on a counter or shelf is boxed to the lamp itself,
+  within `reach` degrees of that hue (30) glows. A pale texel is judged by the pale texels round it, its own hue
+  being noise; a light that is nearly white takes a wide `reach` (the focus case's foci, 85: blue through pink,
+  and still no gilt). A lit part on a counter or shelf is boxed to the lamp itself,
   not to its height across the piece (the Talismonger counter's book edges glowed with its crystal ball).
 - **A square-on view does not show it** (inside a hole, under an overhang, through a fence).
   `envkit view --models ... --root <root> --model <name> --eye <label>=ex,ey,ez,tx,ty,tz[,fov[,reach]] --output <scratch>`
