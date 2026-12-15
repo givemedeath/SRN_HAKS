@@ -655,10 +655,15 @@ report says what it was built from (the model's set entry, those of the models p
 pictures) and which converter built it (`tools/envkit/convert.py`, `glow.py`, `tile.py`). `envkit install` refuses a
 build of another set or converter than the checkout's, or one that does not say, and enters both in the group's
 catalog entry (`built`). After that every such group is held to its set as it stands, in the helper tests too. A
-group this branch installs is also held to the converter: built after the branch's last own change to it. That
+group this branch installs is also held to the converter: built after the branch's last own change to it, one
+still uncommitted in the working tree included. That
 half needs `origin/main`, which the continuous integration's checkouts lack, so run it here before the pull
 request. A merge of main that moves the converter asks no rebuild; a change to the converter made by hand inside a
 merge commit is not seen.
+A build says both as they were when it started, so do not expect an edit made while it ran to be in it. A new set
+whose group says what built it is named in `BUILT_SETS` of `tools/envkit/test_catalog.py` (the test asks for it),
+so that a change to the set alone runs the check online; then write the test-impact catalog again
+(`python tools/test_impact.py --write-catalog tools/test-impact.json`).
 
 The second runs the helper tests the continuous integration will select for the change. `tools/Test-Repository.ps1`
 builds and verifies the packs and runs none of them.
@@ -912,7 +917,8 @@ spacing alone: `envkit onboard layout --set <set file>` writes it again as the k
   changed the lit sign faces, because the pack merged the day before was built ahead of the converter's last fix).
   Build and install again after the last change to the converter, before the client checks and the pull request:
   `envkit install` now refuses a build made by another converter or from another set entry, and `envkit stale`
-  finds a group left behind (run it before the pull request: the converter half is not run by the checks online). When a rebuild's pictures differ, find where (`glow.position_map` gives each texel's place).
+  finds a group left behind (run it before the pull request: the converter half is not run by the checks online).
+  When a rebuild's pictures differ, find where (`glow.position_map` gives each texel's place).
 - **Streaks tear through a reskin's new lettering** (the same three, 2026-12-11: user, "still some defects with the
   signs"). The sides of the pressed letters are left as strips thinner than a texel of the retouching's map, which
   kept the old sign's colours. A decal is now also laid face by face at the picture's own size on whatever lies in

@@ -84,6 +84,9 @@ class CatalogTests(unittest.TestCase):
                 catalog.load(path)
 
 
+BUILT_SETS = ('tools/envkit/sets/ares-depot-game.json',)  # the game sets with a tile group that says what built it
+
+
 class StaleTests(unittest.TestCase):
     def test_a_group_built_before_its_branch_last_changed_the_converter_is_found(self):
         """The Ares Depot's reskins (2026-12-12): merged as built before the last fix to their decals, and nothing said so."""
@@ -120,12 +123,15 @@ class StaleTests(unittest.TestCase):
             git('checkout', '-q', 'main'); write(additions.CONVERTER[1], 'two\n', 'another branch, merged'); git('checkout', '-q', 'work'); git('merge', '-q', '--no-edit', 'main')
             self.assertNotEqual(now(), first); self.assertEqual(stale(), [])
             # The branch changes it itself, after the group was built: the group is found, and by name.
+            (repo / additions.CONVERTER[0]).write_text('three\n', encoding='utf-8'); found, = stale(); self.assertIn('uncommitted', found)  # before it is committed, too
             write(additions.CONVERTER[0], 'three\n', 'a fix to the converter')
             found, = stale(); self.assertIn(GROUP['name'] + ' in dgt04', found); self.assertIn('build it again', found)
             (repo / additions.CONVERTER[0]).write_bytes(b'three\r\n'); self.assertEqual(len(stale()), 1)  # line endings are no change, and no rebuild
             git('checkout', '-q', '--', additions.CONVERTER[0])
             install(now()); self.assertEqual(stale(), [])  # built again and installed, committed or not
             install(now(), 'the group built again'); fixed = now()
+            # Changed again in the working tree: the build by the last commit's converter is no longer the branch's last.
+            (repo / additions.CONVERTER[0]).write_text('three and a half\n', encoding='utf-8'); self.assertEqual(len(stale()), 1); git('checkout', '-q', '--', additions.CONVERTER[0])
             # Built since the branch's last change, then the base moves the converter again: still good.
             git('checkout', '-q', 'main'); write(additions.CONVERTER[2], 'four\n', 'yet another branch'); git('checkout', '-q', 'work'); git('merge', '-q', '--no-edit', 'main')
             self.assertNotEqual(now(), fixed); self.assertEqual(stale(), [])
@@ -163,7 +169,11 @@ class StaleTests(unittest.TestCase):
         """The repository itself: each such group against its game set, and this branch's own against the converter
         where the checkout has origin/main (the continuous integration's sparse checkouts have not)."""
         from . import additions
-        self.assertEqual(additions.stale(Path(__file__).resolve().parents[2]), [])
+        repo = Path(__file__).resolve().parents[2]
+        self.assertEqual(additions.stale(repo), [])
+        # Each set such a group is built from is named here, which is what has a change to the set alone select this
+        # test (`tools/test_impact.py` reads the path): one the catalog has and this does not is a set no check holds.
+        self.assertEqual(sorted({entry['source'] for entry in catalog.load(repo / catalog.PATH)['tileGroups'] if 'built' in entry}), sorted(BUILT_SETS))
 
 
 class BlueprintTests(unittest.TestCase):

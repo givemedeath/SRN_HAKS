@@ -175,7 +175,7 @@ def command_install(args):
     for name, (first, number) in numbers.items():  # refused here too, before anything is copied, if the catalog says otherwise
         old = [entry for entry in data['tileGroups'] if (entry['tileset'], entry['group']) == (name, number)]
         for entry in old:
-            entry.update(by)  # in its place, as its lights are
+            entry.update({**by, 'source': origin['source']})  # in its place, as its lights are; the set is the one it was built from, which `stale` reads
         core = {'tileset': name, 'group': number, 'name': tiles['group'], 'label': tiles['label'], 'rows': made['rows'], 'columns': made['columns'],
                 'tiles': [first + index for index in range(len(made['tiles']))], 'models': [one['model'] for one in made['tiles']], 'pack': args.pack}
         require(name in data['baseline']['tilesets'], f'The catalog has no baseline for {name}: add its imported tile and group counts first')
@@ -204,7 +204,8 @@ def stale(repo, base='origin/main', catalog_path='docs/additions/catalog.json'):
     makes it from (`built_from`) is what its build was made from. That needs no history.
 
     A group this branch installs is held to the converter too: it was built by the checkout's, or by that of any
-    commit of the branch from its last own change to the converter on. A merge of the base moves the converter and
+    commit of the branch from its last own change to the converter on; a change to it in the working tree, not yet
+    committed, is the last, and only the checkout's will do. A merge of the base moves the converter and
     asks no rebuild; only the branch's own changes do. A group is the branch's when its entry differs from the one at
     the branch's merge base with `base` and from the one `base` has now (on a pull request's merge commit, where the
     branch is the second parent, the groups the base gained since the branch left it are the base's). A change to
@@ -248,13 +249,17 @@ def stale(repo, base='origin/main', catalog_path='docs/additions/catalog.json'):
     current = converter(lambda name: (repo / name).read_bytes())
     if all(entry['built']['converter'] == current for entry in mine):
         return found
-    own = git('log', '--no-merges', '--first-parent', '--format=%H', f'{start}..{head}', '--', *CONVERTER)[1].decode().split()
-    if not own:
-        return found  # only the base moved the converter
-    since = [own[0], *git('rev-list', '--first-parent', f'{own[0]}..{head}')[1].decode().split()]
-    good = {current, *(converter(lambda name: git('show', f'{commit}:{name}')[1]) for commit in since)}
+    at = lambda commit: converter(lambda name: git('show', f'{commit}:{name}')[1])
+    if current != at('HEAD'):  # changed here and not yet committed: that is the branch's last change, and only a build since is by it
+        good, last = {current}, 'in the working tree, uncommitted'
+    else:
+        own = git('log', '--no-merges', '--first-parent', '--format=%H', f'{start}..{head}', '--', *CONVERTER)[1].decode().split()
+        if not own:
+            return found  # only the base moved the converter
+        since = [own[0], *git('rev-list', '--first-parent', f'{own[0]}..{head}')[1].decode().split()]
+        good, last = {current, *(at(commit) for commit in since)}, own[0][:9]
     return found + [f"{entry['name']} in {entry['tileset']} was built by converter {entry['built']['converter']}, before this branch last changed the converter "
-                    f"({own[0][:9]}): build it again (envkit tiles) and install it" for entry in mine if entry['built']['converter'] not in good]
+                    f"({last}): build it again (envkit tiles) and install it" for entry in mine if entry['built']['converter'] not in good]
 
 
 def command_stale(args):

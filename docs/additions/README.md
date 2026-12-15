@@ -117,6 +117,12 @@ is the standard for those files and shows how a script uses them.
    `srn_t_common`, appends its tiles and group to each tileset's set file, lists it in each palette and writes its
    catalog entries, one per tileset.
 
+Each entry says what built its files under `built`: `set`, a digest of what the game set makes the group from, and
+`converter`, a digest of the code that made them, both read from the build's report. Step 3 refuses a build of
+another set entry or converter than the checkout's, or one that does not say: build it again. `envkit stale` and the
+helper tests find a group whose set has changed since
+([docs/envkit/sheet-runbook.md](../envkit/sheet-runbook.md), "Afterwards, and before a pull request").
+
 A tileset's first addition needs a baseline first: add `"<name>": {"set": ..., "importedTiles": ..., "importedGroups": ...}`
 under `baseline.tilesets`, with the counts the set file has before anything is added. Running step 3 again for a
 group already installed rebuilds it under the tile numbers it has (recording entries under `tileGroups`), removing

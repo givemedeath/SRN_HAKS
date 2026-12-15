@@ -714,7 +714,8 @@
       "tools/envkit/additions.py",
       "tools/envkit/blueprints.py",
       "tools/envkit/catalog.py",
-      "tools/envkit/convert.py"
+      "tools/envkit/convert.py",
+      "tools/envkit/sets/ares-depot-game.json"
     ],
     "tools/envkit/test_checks.py": [
       "tools/armorkit/client_fixture.py",

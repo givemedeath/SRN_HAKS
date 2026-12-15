@@ -710,9 +710,9 @@ class TileTests(unittest.TestCase):
             catalog.save(listed, {'schemaVersion': 1, 'kind': catalog.KIND, 'placeables': [], 'tileGroups': [], 'baseline': {
                 'placeables': {'table': 'tables/placeables.2da', 'lastImportedRow': 7}, 'tilesets': {'x': {'set': 'x.set', 'importedTiles': 2, 'importedGroups': 1}}}})
 
-            def run(provenance=None):
+            def run(provenance=None, models='shop.json'):
                 with contextlib.redirect_stdout(io.StringIO()) as said:
-                    additions.command_install(argparse.Namespace(models=str(repo / 'sets' / 'shop.json'), built=str(repo / 'built'), model='ek_test', repo=str(repo), pack='tiles',
+                    additions.command_install(argparse.Namespace(models=str(repo / 'sets' / models), built=str(repo / 'built'), model='ek_test', repo=str(repo), pack='tiles',
                                                                  dark_pack='shared', catalog='docs/catalog.json', provenance=provenance))
                 return json.loads(said.getvalue())
             with self.assertRaisesRegex(ValueError, 'name its PROVENANCE.md section'):
@@ -751,6 +751,11 @@ class TileTests(unittest.TestCase):
             self.assertEqual(catalog.load(listed)['tileGroups'][0]['built'], said)
             self.assertEqual(additions.stale(repo, 'no-such-branch', 'docs/catalog.json'), [])
             self.assertTrue(all((pack / name).exists() for name in others))
+            # Installed again from its set under another name, the entry names that set: `stale` reads the set a group
+            # was built from, and one left naming a file that is gone would be found for ever.
+            (built / 'report.json').write_text(json.dumps(made), encoding='utf-8'); (repo / 'sets' / 'shop.json').rename(repo / 'sets' / 'store.json'); run(models='store.json')
+            self.assertEqual(catalog.load(listed)['tileGroups'][0]['source'], 'sets/store.json'); self.assertEqual(catalog.load(listed)['tileGroups'][0]['built'], said)
+            self.assertEqual(additions.stale(repo, 'no-such-branch', 'docs/catalog.json'), [])
 
     def test_the_palette_offers_the_group_among_the_groups_once(self):
         document = {'MAIN': {'value': [{'ID': {'value': 0}, 'LIST': {'value': []}}, {'ID': {'value': 1}, 'LIST': {'value': []}}]}}
