@@ -350,8 +350,9 @@ def fire_burst(client, process, user, folder, row, previous_read, hold=FIRE_HOLD
     and only the kept ones are written. `flash` is the brightest picture's bright area over the burst's dimmest: no
     one picture is the baseline, so a flash in the first picture counts. A burst that stopped taking pictures for
     `STALL` seconds may have missed the flash and is rejected, never filed as a gun without one. An item with no fire
-    clip (`fires` false: a thrown weapon) whose burst has no flash (`FLASH_MIN`) keeps the pictures that changed most from its first instead, so the
-    throw is on the sheet rather than three still frames of the actor before it (wave 10's Boomerang)."""
+    clip (`fires` false: a thrown weapon) whose burst has no flash (`FLASH_MIN`) keeps the pictures that changed most
+    from its first instead, so the throw is on the sheet rather than three still frames of the actor before it (wave
+    10's Boomerang)."""
     body = cc.BODIES.get(row['target']); require(body and row['valid'], f"Shot {row['shot']} has no actor to look at")
     ends = previous_read + hold - .4; kept = []; moved = []; first = None; taken = 0; least = None; gap = 0.0; last = time.monotonic(); refused = 0
     while last < ends:
@@ -363,8 +364,9 @@ def fire_burst(client, process, user, folder, row, previous_read, hold=FIRE_HOLD
         now = time.monotonic(); gap = max(gap, now - last); last = now
         score = bright(image); least = score if least is None else min(least, score); taken += 1
         kept = sorted(kept + [(score, -taken, image)], key=lambda entry: entry[:2], reverse=True)[:KEEP]
-        change = motion(image, first); first = image.convert('L').resize((160, 90)) if first is None else first
-        moved = sorted(moved + [(change, -taken, image)], key=lambda entry: entry[:2], reverse=True)[:KEEP]
+        if not fires:         # only a burst that may be filed by motion pays for scoring it: a gun's flash needs every picture
+            change = motion(image, first); first = image.convert('L').resize((160, 90)) if first is None else first
+            moved = sorted(moved + [(change, -taken, image)], key=lambda entry: entry[:2], reverse=True)[:KEEP]
     late = time.monotonic() > previous_read + hold
     newest = cc.shot_rows(log() if log else client.log_lines(user, cc.PREFIX))[-1]['shot']      # before the pictures are written, as file_shots does
     still = not fires and bool(kept) and kept[0][0] - least < FLASH_MIN     # a gun keeps its flash frames, small or missed

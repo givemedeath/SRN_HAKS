@@ -176,10 +176,12 @@ class FlashTests(unittest.TestCase):
         self.assertLess(shot['flash'], R.FLASH_MIN); self.assertGreater(shot['motion'], 0)
         self.assertIs(saved['human-male-firing-04-1.png'], thrown); self.assertIs(saved['human-male-firing-04-0.png'], half)
         # a gun keeps its brightest frames however small its flash: the burst is never refiled by motion
-        pictures = iter([still, still, half, thrown, still] + [still] * 500); clock = iter(range(10 ** 6))
+        pictures = iter([still, still, half, thrown, still] + [still] * 500); clock = iter(range(10 ** 6)); saved.clear()
         with mock.patch.object(R.time, 'monotonic', side_effect=lambda: next(clock) * .1):
             gun = R.fire_burst(client, mock.Mock(pid=1), 'user', 'folder', row, previous_read=0.0)
         self.assertNotIn('motion', gun)
+        self.assertIs(saved['human-male-firing-04-1.png'], still)    # all equally dark: the earliest picture, not the throw
+        self.assertNotIn(thrown, saved.values())                       # the most-moved picture is not chosen for a gun
 
     def test_a_flash_in_the_first_picture_counts_and_a_stalled_burst_is_rejected(self):
         from PIL import Image
