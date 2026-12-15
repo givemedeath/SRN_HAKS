@@ -5973,7 +5973,11 @@
    "madeBy": "envkit",
    "source": "tools/envkit/sets/ares-depot-game.json",
    "provenance": "Ares Depot reskins: Eagle Security, Knight Errant and ZDF tile groups",
-   "added": "2026-12-11"
+   "added": "2026-12-11",
+   "built": {
+    "set": "75ac6f004c0691a7",
+    "converter": "2c2a558e21d6defb"
+   }
   },
   {
    "tileset": "dgt04",
@@ -6015,7 +6019,11 @@
    "madeBy": "envkit",
    "source": "tools/envkit/sets/ares-depot-game.json",
    "provenance": "Ares Depot reskins: Eagle Security, Knight Errant and ZDF tile groups",
-   "added": "2026-12-11"
+   "added": "2026-12-11",
+   "built": {
+    "set": "75727afbaf1c202d",
+    "converter": "2c2a558e21d6defb"
+   }
   },
   {
    "tileset": "dgt04",
@@ -6057,7 +6065,11 @@
    "madeBy": "envkit",
    "source": "tools/envkit/sets/ares-depot-game.json",
    "provenance": "Ares Depot reskins: Eagle Security, Knight Errant and ZDF tile groups",
-   "added": "2026-12-11"
+   "added": "2026-12-11",
+   "built": {
+    "set": "a9462cc549a4739c",
+    "converter": "2c2a558e21d6defb"
+   }
   },
   {
    "tileset": "udp1",
@@ -6655,7 +6667,11 @@
    "madeBy": "envkit",
    "source": "tools/envkit/sets/ares-depot-game.json",
    "provenance": "Ares Depot reskins: Eagle Security, Knight Errant and ZDF tile groups",
-   "added": "2026-12-11"
+   "added": "2026-12-11",
+   "built": {
+    "set": "75ac6f004c0691a7",
+    "converter": "2c2a558e21d6defb"
+   }
   },
   {
    "tileset": "udp1",
@@ -6697,7 +6713,11 @@
    "madeBy": "envkit",
    "source": "tools/envkit/sets/ares-depot-game.json",
    "provenance": "Ares Depot reskins: Eagle Security, Knight Errant and ZDF tile groups",
-   "added": "2026-12-11"
+   "added": "2026-12-11",
+   "built": {
+    "set": "75727afbaf1c202d",
+    "converter": "2c2a558e21d6defb"
+   }
   },
   {
    "tileset": "udp1",
@@ -6739,7 +6759,11 @@
    "madeBy": "envkit",
    "source": "tools/envkit/sets/ares-depot-game.json",
    "provenance": "Ares Depot reskins: Eagle Security, Knight Errant and ZDF tile groups",
-   "added": "2026-12-11"
+   "added": "2026-12-11",
+   "built": {
+    "set": "a9462cc549a4739c",
+    "converter": "2c2a558e21d6defb"
+   }
   }
  ],
  "terrainTiles": [

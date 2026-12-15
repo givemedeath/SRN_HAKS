@@ -698,7 +698,8 @@ class TileTests(unittest.TestCase):
             (tileset / 'x.set').write_bytes(text.encode('cp1252'))
             group = {'ground': 'pavement', 'group': 'New_Group', 'label': 'New Group', 'sets': {'x': 'Concrete'}}
             (repo / 'sets' / 'shop.json').write_text(json.dumps({'models': {'ek_test': {'source': 'models/a', 'height': 4.0, 'tiles': group}}}), encoding='utf-8')
-            (built / 'report.json').write_text(json.dumps(made), encoding='utf-8')
+            said = {'set': additions.built_from(convert.load_models(repo / 'sets' / 'shop.json'), 'ek_test'), 'converter': additions.converter()}
+            made = {**made, **said}; (built / 'report.json').write_text(json.dumps(made), encoding='utf-8')
             for one in made['tiles']:
                 (built / 'compiled' / f'{one["model"]}.mdl').write_bytes(b'compiled'); (built / 'source' / f'{one["model"]}.wok').write_bytes(b'walk')
             (built / 'source' / 'ek_test_m00.tga').write_bytes(b'map')
@@ -738,6 +739,17 @@ class TileTests(unittest.TestCase):
             (built / 'report.json').write_text(json.dumps({**made, 'parts': {'ek_crate': 'ek_testp1'}}), encoding='utf-8'); (built / 'shared' / 'ek_testp1.dds').write_bytes(b'new')
             self.assertEqual(sorted(run()['removed']), sorted(dropped))
             self.assertEqual((pack / 'ek_testp1.dds').read_bytes(), b'new'); self.assertFalse(any((pack / name).exists() for name in dropped))
+            # A build says what it was built from and what built it, and the catalog keeps that: a build of another set
+            # or by another converter than the checkout's is refused, and so is one that does not say (the Ares
+            # Depot's reskins, merged as built before the converter's last fix: 2026-12-12).
+            self.assertEqual(catalog.load(listed)['tileGroups'][0]['built'], said); self.assertEqual(list(catalog.load(listed)['tileGroups'][0])[-1], 'built')
+            for wrong, told in (({**made, 'converter': '0' * 16}, 'converter has changed'), ({**made, 'set': '0' * 16}, 'has changed since this was built'),
+                                ({key: value for key, value in made.items() if key != 'converter'}, 'does not say what built it')):
+                (built / 'report.json').write_text(json.dumps(wrong), encoding='utf-8')
+                with self.assertRaisesRegex(ValueError, told):
+                    run()
+            self.assertEqual(catalog.load(listed)['tileGroups'][0]['built'], said)
+            self.assertEqual(additions.stale(repo, 'no-such-branch', 'docs/catalog.json'), [])
             self.assertTrue(all((pack / name).exists() for name in others))
 
     def test_the_palette_offers_the_group_among_the_groups_once(self):

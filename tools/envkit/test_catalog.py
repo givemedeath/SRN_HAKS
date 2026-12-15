@@ -84,6 +84,88 @@ class CatalogTests(unittest.TestCase):
                 catalog.load(path)
 
 
+class StaleTests(unittest.TestCase):
+    def test_a_group_built_before_its_branch_last_changed_the_converter_is_found(self):
+        """The Ares Depot's reskins (2026-12-12): merged as built before the last fix to their decals, and nothing said so."""
+        import os
+        import subprocess
+        from . import additions, convert
+        with tempfile.TemporaryDirectory() as scratch:
+            repo = Path(scratch); listed = repo / catalog.PATH; listed.parent.mkdir(parents=True); (repo / 'tools' / 'envkit' / 'sets').mkdir(parents=True)
+            who = {**os.environ, 'GIT_AUTHOR_NAME': 't', 'GIT_AUTHOR_EMAIL': 't@example.invalid', 'GIT_COMMITTER_NAME': 't', 'GIT_COMMITTER_EMAIL': 't@example.invalid'}
+
+            def git(*words):
+                done = subprocess.run(['git', '-C', str(repo), '-c', 'core.autocrlf=false', '-c', 'commit.gpgsign=false', *words], capture_output=True, text=True, env=who)
+                self.assertEqual(done.returncode, 0, done.stderr); return done.stdout.strip()
+            now = lambda: additions.converter(lambda name: (repo / name).read_bytes())
+            stale = lambda: additions.stale(repo, 'main', catalog.PATH)
+
+            def write(name, text, say):
+                (repo / name).write_text(text, encoding='utf-8'); git('add', '-A'); git('commit', '-q', '-m', say)
+
+            def install(by, say=None, entry='tiles'):
+                (repo / GROUP['source']).write_text(json.dumps({'models': {'ek_shop': {'source': 'models/a', 'height': 4.0, 'tiles': {
+                    'ground': 'pavement', 'group': 'Shop', 'label': entry, 'sets': {'dgt04': 'Concrete'}}}}}), encoding='utf-8')
+                made = additions.built_from(convert.load_models(repo / GROUP['source']), 'ek_shop')
+                catalog.save(listed, {**empty(), 'tileGroups': [{**GROUP, 'built': {'set': made, 'converter': by}}]})
+                if say:
+                    git('add', '-A'); git('commit', '-q', '-m', say)
+            git('init', '-q', '-b', 'main')
+            for name in additions.CONVERTER:
+                (repo / name).write_text('one\n', encoding='utf-8')
+            catalog.save(listed, empty()); git('add', '-A'); git('commit', '-q', '-m', 'base')
+            self.assertEqual(additions.stale(repo, 'no-such-branch', catalog.PATH), [])  # no base to tell the branch by: nothing is checked
+            git('checkout', '-q', '-b', 'work'); first = now(); install(first, 'a group'); self.assertEqual(stale(), [])
+            # The base changes the converter and is merged in: that asks no rebuild of this branch's groups.
+            git('checkout', '-q', 'main'); write(additions.CONVERTER[1], 'two\n', 'another branch, merged'); git('checkout', '-q', 'work'); git('merge', '-q', '--no-edit', 'main')
+            self.assertNotEqual(now(), first); self.assertEqual(stale(), [])
+            # The branch changes it itself, after the group was built: the group is found, and by name.
+            write(additions.CONVERTER[0], 'three\n', 'a fix to the converter')
+            found, = stale(); self.assertIn(GROUP['name'] + ' in dgt04', found); self.assertIn('build it again', found)
+            (repo / additions.CONVERTER[0]).write_bytes(b'three\r\n'); self.assertEqual(len(stale()), 1)  # line endings are no change, and no rebuild
+            git('checkout', '-q', '--', additions.CONVERTER[0])
+            install(now()); self.assertEqual(stale(), [])  # built again and installed, committed or not
+            install(now(), 'the group built again'); fixed = now()
+            # Built since the branch's last change, then the base moves the converter again: still good.
+            git('checkout', '-q', 'main'); write(additions.CONVERTER[2], 'four\n', 'yet another branch'); git('checkout', '-q', 'work'); git('merge', '-q', '--no-edit', 'main')
+            self.assertNotEqual(now(), fixed); self.assertEqual(stale(), [])
+            # A pull request is checked at its merge commit, whose first parent is the base: the branch is its second.
+            install(first, 'the old build put back'); git('checkout', '-q', 'main'); git('merge', '-q', '--no-ff', '--no-edit', 'work'); git('branch', '-f', 'base', 'HEAD~1')
+            self.assertEqual(len(additions.stale(repo, 'base', catalog.PATH)), 1)
+            # A group the base gained after another branch left it is the base's, not that branch's: a branch that
+            # changes the converter and installs nothing has nothing to build again, at its merge commit either.
+            git('checkout', '-q', '-b', 'other', 'base~1'); write(additions.CONVERTER[0], 'five\n', 'another fix, no group installed')
+            git('checkout', '-q', '-b', 'trial', 'main'); git('merge', '-q', '--no-ff', '--no-edit', '-X', 'theirs', 'other')
+            self.assertEqual(additions.stale(repo, 'main', catalog.PATH), [])
+            # What the set makes the group from is held to its build with no history at all: its entry changed and not built again.
+            git('checkout', '-q', 'work'); install(now()); self.assertEqual(stale(), [])
+            entry = json.loads((repo / GROUP['source']).read_text(encoding='utf-8')); entry['models']['ek_shop']['height'] = 5.0
+            (repo / GROUP['source']).write_text(json.dumps(entry), encoding='utf-8')
+            found, = stale(); self.assertIn('has changed since it was built', found); self.assertEqual(additions.stale(repo, 'no-such-branch', catalog.PATH), [found])
+            (repo / GROUP['source']).unlink(); found, = stale(); self.assertIn('no longer there', found)
+
+    def test_what_a_group_is_built_from_is_its_entry_the_models_placed_in_it_and_its_livery_pictures(self):
+        from unittest import mock
+        from . import additions, convert
+        with tempfile.TemporaryDirectory() as scratch:
+            liveries = Path(scratch); (liveries / 'mark.png').write_bytes(b'one')
+            tiles = {'ground': 'pavement', 'group': 'Shop', 'label': 'Shop', 'sets': {'dgt04': 'Concrete'}, 'parts': [{'model': 'ek_bin', 'at': [0, 0, 0]}]}
+            models = {'ek_shop': {'source': 'a', 'height': 4.0, 'tiles': tiles, 'decal': [{'box': [[0, 0, 0], [1, 1, 1]], 'facing': [0, 1, 0], 'image': 'mark.png'}]},
+                      'ek_bin': {'source': 'b', 'height': 1.0}, 'ek_far': {'source': 'c', 'height': 1.0}}
+            with mock.patch.object(convert, 'LIVERIES', liveries):
+                first = additions.built_from(models, 'ek_shop')
+                self.assertEqual(additions.built_from({**models, 'ek_far': {'source': 'c', 'height': 2.0}}, 'ek_shop'), first)  # a model it does not place
+                self.assertNotEqual(additions.built_from({**models, 'ek_bin': {'source': 'b', 'height': 2.0}}, 'ek_shop'), first)
+                self.assertNotEqual(additions.built_from({**models, 'ek_shop': {**models['ek_shop'], 'height': 5.0}}, 'ek_shop'), first)
+                (liveries / 'mark.png').write_bytes(b'two'); self.assertNotEqual(additions.built_from(models, 'ek_shop'), first)
+
+    def test_every_group_that_says_what_built_it_is_what_the_repository_now_makes(self):
+        """The repository itself: each such group against its game set, and this branch's own against the converter
+        where the checkout has origin/main (the continuous integration's sparse checkouts have not)."""
+        from . import additions
+        self.assertEqual(additions.stale(Path(__file__).resolve().parents[2]), [])
+
+
 class BlueprintTests(unittest.TestCase):
     def test_a_blueprint_is_scenery_of_its_row_that_a_script_can_reach_only_if_asked(self):
         made = blueprints.blueprint('ek_a', 22740, 'Shop, Bin', 158, comment='envkit: sets/shop.json')

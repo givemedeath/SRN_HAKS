@@ -646,8 +646,19 @@ Afterwards, and before a pull request:
 
 ```
 envkit packed --models ... [--built <root>/game<n> ...]
+envkit stale
 python tools/test_impact.py --changed <each changed file> ... --run
 ```
+
+`envkit stale` finds a tile group whose files in the packs are not what the repository now makes. A build's
+report says what it was built from (the model's set entry, those of the models placed in it and its livery
+pictures) and which converter built it (`tools/envkit/convert.py`, `glow.py`, `tile.py`). `envkit install` refuses a
+build of another set or converter than the checkout's, or one that does not say, and enters both in the group's
+catalog entry (`built`). After that every such group is held to its set as it stands, in the helper tests too. A
+group this branch installs is also held to the converter: built after the branch's last own change to it. That
+half needs `origin/main`, which the continuous integration's checkouts lack, so run it here before the pull
+request. A merge of main that moves the converter asks no rebuild; a change to the converter made by hand inside a
+merge commit is not seen.
 
 The second runs the helper tests the continuous integration will select for the change. `tools/Test-Repository.ps1`
 builds and verifies the packs and runs none of them.
@@ -897,6 +908,11 @@ spacing alone: `envkit onboard layout --set <set file>` writes it again as the k
   the clean stretch of the same surface beside the mark over it: the grain and the wear carry across. `smooth` with
   `tint` does not take off a mark as faint as that one, darker than the concrete and hardly more tinted. Keep the
   copied box on the one face and as long as the stretch copied from, or the stretch starts again inside it.
+- **A rebuild changes pictures its change never touched** (the same three, 2026-12-12: the barrier's rebuild also
+  changed the lit sign faces, because the pack merged the day before was built ahead of the converter's last fix).
+  Build and install again after the last change to the converter, before the client checks and the pull request:
+  `envkit install` now refuses a build made by another converter or from another set entry, and `envkit stale`
+  finds a group left behind (run it before the pull request: the converter half is not run by the checks online). When a rebuild's pictures differ, find where (`glow.position_map` gives each texel's place).
 - **Streaks tear through a reskin's new lettering** (the same three, 2026-12-11: user, "still some defects with the
   signs"). The sides of the pressed letters are left as strips thinner than a texel of the retouching's map, which
   kept the old sign's colours. A decal is now also laid face by face at the picture's own size on whatever lies in
