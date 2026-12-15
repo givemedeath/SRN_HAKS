@@ -409,7 +409,7 @@ For each item, the command:
    `sw_pairs.nss`, the pair table `c.nss` and `sw_review.nss` include. Then it recompiles the module scripts. Before
    anything is written (and in `--dry-run`, as `plannedReviewers` and `plannedReviewerPositions`) it refuses if no
    row has room for a group (a row past the area's edge, or with any other object within half a step of a spot, is
-   skipped), or past group `sw99_`. The selector reads a group up to the tag's first underscore (it read only the
+   skipped, and so is any spot in the inspection camera's view), or past group `sw99_`. The selector reads a group up to the tag's first underscore (it read only the
    first four characters, `sw1_` to `sw9_`, until wave 6 needed `sw10_`). A firearm package (`firearm-package-*`) is published with its carrier's ammunition for the reviewers and, with `--effects ITEM=DIR`, its firing-effect models. A thrown weapon (its base item names its own row as `RangedWeapon`) is published like a blade, with a stack of 20 for the player and each reviewer. Other ranged weapons are refused: a bow's equip lines are written by hand.
    So are items that are not three-part (b/m/t) models or cannot go in the right hand, such as shields.
 6. **Rebuilds and verifies.** It rebuilds `srn_weapon`, `srn_2da` and the comparison module. It checks that each
