@@ -714,7 +714,7 @@ def belt_meshes(laid_roles, skinned):
     is_belt = worn_belt | (laid_roles == ROLES.index('knot'))
     apron = (laid_roles < BELT_ROLES) & ~is_belt
     if not (skinned and worn_belt.any()):
-        return is_belt, apron | is_towel & skinned, is_towel & ~skinned, False
+        return is_belt, apron | is_towel & bool(skinned), is_towel & (not skinned), False  # `~` on a bool is -1, no mask
     stand_in = np.arange(len(laid_roles)) == np.flatnonzero(worn_belt)[0]
     return stand_in, apron | is_belt | is_towel, np.zeros(len(laid_roles), bool), True
 

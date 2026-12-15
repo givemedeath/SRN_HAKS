@@ -69,6 +69,8 @@ class SkinEndTest(unittest.TestCase):
         roles = np.array([skirt, skirt, knot, strap, strap, towel])
         for skinned in (False, True):
             rigid, skin, dangly, hidden = bib.belt_meshes(roles, skinned)
+            for chosen in (rigid, skin, dangly):  # masks, not indices: `laid[chosen]` picks faces by them
+                self.assertEqual(chosen.dtype, bool)
             if hidden:  # the stand-in rigid face is a copy of one of the belt's
                 np.testing.assert_array_equal(skin.astype(int) + dangly, np.ones(len(roles)))
             else:
@@ -76,6 +78,7 @@ class SkinEndTest(unittest.TestCase):
             self.assertEqual(hidden, skinned)
         self.assertTrue(bib.belt_meshes(roles, True)[1][2])  # the knot in the skin
         self.assertTrue(bib.belt_meshes(roles, False)[0][2])  # or rigid on the belt bone
+        np.testing.assert_array_equal(bib.belt_meshes(roles, False)[2], roles == towel)  # the towel alone swings
         alone = roles[[0, 1, 2]]  # the apron alone: its knot rigid, skinned or not
         for skinned in (False, True):
             rigid, skin, dangly, hidden = bib.belt_meshes(alone, skinned)
