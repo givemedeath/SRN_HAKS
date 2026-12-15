@@ -191,6 +191,8 @@ class StaleTests(unittest.TestCase):
             catalog.save(repo / catalog.PATH, {**empty(), 'tileGroups': [{**GROUP, 'built': {'set': made, 'converter': 'x'}}]})
             self.assertEqual(additions.stale(repo, 'no-such-branch', catalog.PATH), []); self.assertEqual(convert.LIVERIES, kept)
             Image.new('RGB', (8, 4), (9, 9, 9)).save(liveries / 'only-there.png'); self.assertEqual(len(additions.stale(repo, 'no-such-branch', catalog.PATH)), 1)
+            (liveries / 'only-there.png').unlink(); found, = additions.stale(repo, 'no-such-branch', catalog.PATH)  # a set that cannot be read is told, not raised
+            self.assertIn('cannot be read', found); self.assertIn('only-there.png', found)
 
     def test_every_group_that_says_what_built_it_is_what_the_repository_now_makes(self):
         """The repository itself: each such group against its game set, and this branch's own against the converter

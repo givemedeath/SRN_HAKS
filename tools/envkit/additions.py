@@ -237,11 +237,17 @@ def stale(repo, base='origin/main', catalog_path='docs/additions/catalog.json'):
         for entry in now:
             name = re.sub(r'_t\d\d$', '', entry['models'][0]); what = f"{entry['name']} in {entry['tileset']}"
             if entry['source'] not in sets:
-                path = repo / entry['source']; sets[entry['source']] = convert.load_models(path) if path.is_file() else None
+                path = repo / entry['source']
+                try:
+                    sets[entry['source']] = convert.load_models(path) if path.is_file() else None
+                except ValueError as refused:  # a set that cannot be read (a livery picture gone, say) is told with the rest, not instead of them
+                    sets[entry['source']] = str(refused)
             models = sets[entry['source']]
-            if models is None or name not in models:
+            if isinstance(models, str):
+                found.append(f"{what}: {entry['source']} cannot be read, so what it makes the group from cannot be told: {models}")
+            elif models is None or name not in models:
                 found.append(f"{what} was built from {name} of {entry['source']}, which is no longer there")
-            elif _built_from(models, name, convert.LIVERIES) != entry['built']['set']:
+            elif built_from(models, name, convert.LIVERIES) != entry['built']['set']:
                 found.append(f"what {entry['source']} makes {what} from has changed since it was built (the entry of {name}, a model placed in it or a livery picture): "
                              'build it again (envkit tiles) and install it')
     finally:
@@ -278,14 +284,6 @@ def stale(repo, base='origin/main', catalog_path='docs/additions/catalog.json'):
         good, last = {current, *(at(commit) for commit in since)}, own[0][:9]
     return found + [f"{entry['name']} in {entry['tileset']} was built by converter {entry['built']['converter']}, before this branch last changed the converter "
                     f"({last}): build it again (envkit tiles) and install it" for entry in mine if entry['built']['converter'] not in good]
-
-
-def _built_from(models, name, liveries):
-    """`built_from`, or nothing where a livery picture the set names is not in the repository."""
-    try:
-        return built_from(models, name, liveries)
-    except OSError:
-        return None
 
 
 def command_stale(args):
