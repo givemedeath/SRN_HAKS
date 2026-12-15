@@ -433,7 +433,12 @@ a placeable (`…x`). What they taught:
   it. State the face's width and height in the prompt (the building's `size`, not a guess), give the end wall's
   drawing the front elevation so that its storey bands meet the front's at the corner, and ask for round things to
   stay round. `built` now refuses a square-on picture whose proportions are more than 8% off its face's ("too
-  wide/tall for the face"); a face seen at an angle is not judged.
+  wide/tall for the face"); a face seen at an angle is not judged. Measure with the builder (`shed.stretch`), not
+  by the picture's size: its margins hid 13% on the customs building's end wall, which is painted from its drawing
+  without the narrow end panels (stated corners). A drawing a little too long can lose its ends that way; one too
+  short is drawn again or the building's measure fitted to it (the apartment block is 12.2 m deep for that). A
+  stretch that was seen in the game and kept is stated on the face (`"stretch": 0.13`, the hangar's side wall,
+  shipped before the rule), so the set still builds.
 - A wall that reaches its face's ends keeps them: the sideways fill once drew every row in a hundredth from both
   ends, which smeared the ends of the wing's walls.
 - `check props` takes one building at a time ("do not fit one row"), and `check group` asks for the group to be

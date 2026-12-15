@@ -127,7 +127,17 @@ class ShedTests(unittest.TestCase):
             self.assertLess(shed.stretch('side', spec(), square), -0.5)
             with self.assertRaisesRegex(ValueError, 'side face.*too tall'):
                 shed.maps(spec(), {**images, 'side': square})
-            shed.maps(spec(), images)
+            kept = spec(); kept['faces']['side']['stretch'] = 0.2; shed.check('kept', kept)
+            with self.assertRaisesRegex(ValueError, 'too tall'):  # a stretch seen and accepted is stated, and still bounds the face
+                shed.proportioned('kept', 'side', kept, square)
+            for share in (0.05, 0.3, True):
+                kept['faces']['side']['stretch'] = share
+                with self.assertRaises(ValueError):
+                    shed.check('kept', kept)
+            wide = Image.new('RGB', (400, 200), 'white'); ImageDraw.Draw(wide).rectangle([20, 35, 379, 164], fill=(30, 160, 60)); kept['faces']['side']['stretch'] = 0.2
+            with self.assertRaisesRegex(ValueError, 'too wide'):
+                shed.proportioned('shed', 'side', spec(), wide)
+            shed.proportioned('kept', 'side', kept, wide)
 
     def test_a_wall_carried_past_its_picture_is_refused(self):
         tall = spec(); tall['faces']['front']['corners'] = [[0.1, 0.1], [0.9, 0.1], [0.9, 0.9], [0.1, 0.9]]  # its peak lies above the picture

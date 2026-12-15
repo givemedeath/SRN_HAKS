@@ -26,7 +26,8 @@ Corners are fractions of the picture, (0, 0) its top left, clockwise from the to
 outside. A gable wall states the corners of its rectangle alone, eave to foot: the gable above is found by carrying
 the same plane on up to the ridge, and may state its `peak`, the point of the picture where the roof lines meet, to
 steady that. A face without corners is the whole subject of its picture (a flat elevation on a
-plain ground)."""
+plain ground). A square-on picture is drawn at its face's measures: one more than `STRETCH` off its proportions is
+refused, unless the face states the `stretch` it was seen and accepted with (the hangar's side wall, 0.13)."""
 import argparse
 import hashlib
 import json
@@ -133,6 +134,13 @@ def stretch(name, spec, image):
     return float((wide / high) / (across / up) - 1)
 
 
+def proportioned(name, face, spec, picture):
+    """Refuse a square-on picture more than `STRETCH`, or the `stretch` its face states, off the face's proportions."""
+    off = stretch(face, spec, picture)
+    require(off is None or abs(off) <= spec['faces'][face].get('stretch', STRETCH),
+            f"{name}: the {face} face's picture is {abs(off or 0):.0%} too {'wide' if (off or 0) > 0 else 'tall'} for the face and would be stretched onto it; draw it at the face's measures")
+
+
 def gable(wide, high, spec):
     """A boolean `high` by `wide` array: where a gable wall's picture is wall, under its two roof lines."""
     width, _, eave, ridge = spec['size']
@@ -222,8 +230,7 @@ def maps(spec, pictures, name='shed'):
     for face in FACES:
         left, top, wide, high = spots[face]; picture, background[face] = face_picture(face, spec, pictures[face])
         require(background[face] <= BACKGROUND, f"{name}: the {face} face reaches past the building into its picture's background ({background[face]:.1%} of it); move its corners in")
-        off = stretch(face, spec, pictures[face])
-        require(off is None or abs(off) <= STRETCH, f"{name}: the {face} face's picture is {abs(off or 0):.0%} too {'wide' if (off or 0) > 0 else 'tall'} for the face and would be stretched onto it; draw it at the face's measures")
+        proportioned(name, face, spec, pictures[face])
         colour[top - PAD:top + high + PAD, left - PAD:left + wide + PAD] = np.pad(picture, ((PAD, PAD), (PAD, PAD), (0, 0)), mode='edge')
         filled[top - PAD:top + high + PAD, left - PAD:left + wide + PAD] = True
     colour[~filled] = colour[filled].mean(axis=0)
@@ -243,7 +250,8 @@ def check(name, spec):
     faces = spec.get('faces')
     require(isinstance(faces, dict) and set(faces) == set(FACES), f'{name}: a shed states its faces {FACES}')
     for key, face in faces.items():
-        require(isinstance(face, dict) and {'reference'} <= set(face) <= {'reference', 'corners', 'peak'}, f'{name}: the {key} face states its reference and may state its corners')
+        require(isinstance(face, dict) and {'reference'} <= set(face) <= {'reference', 'corners', 'peak', 'stretch'}, f'{name}: the {key} face states its reference and may state its corners')
+        require('stretch' not in face or type(face['stretch']) in (int, float) and STRETCH < face['stretch'] <= 0.25, f'{name}: a stretch the {key} face was accepted with is a share over {STRETCH}, to a quarter')
         require(isinstance(face['reference'], str) and Path(face['reference']).name == face['reference'], f'{name}: the reference of {key} is the file name of its picture')
         require(key in ('side', 'roof') or 'corners' in face, f'{name}: the {key} wall states the corners of its rectangle, eave to foot')
         if 'corners' in face:

@@ -1917,7 +1917,10 @@ square for a wall of 13 by 16.4 m and the wing's roof 1.9 to 1 for 29 by 12 m, s
 by about a quarter, and the block's roof was 8% off. The hashes above are the new drawings'; the block is built
 12.2 m deep, not 13, which fits its end wall and its roof to within 7%, and the builder now refuses a square-on
 picture more than 8% off its face's proportions. The wing and the block were built and installed again from them
-and seen again in the client (placeable by day, group walked in the city tileset).
+and seen again in the client (placeable by day, group walked in the city tileset). Measured with the builder's own
+rule the same day, the customs building's end wall was 13% too wide for its face: it is painted from the same drawing
+without its narrow end panels (4%), and that building built, installed and seen again too. The hangar's side wall
+is 12.5% too wide for its 18 by 5.7 m face; its shipped maps stay, and its set states that stretch.
 
 Checked in the client on 2026-12-11: each placeable by day from the front, the rear and the side (the plaque hung
 over two figures), and each group in the city tileset with walkers sent to its door and round it, none short. Not
