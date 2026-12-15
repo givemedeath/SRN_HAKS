@@ -6096,6 +6096,8 @@
       "tools/armorkit/seams.py",
       "tools/armorkit/shell.py",
       "tools/armorkit/texture.py",
+      "tools/phenomorpher/phenomorpher/engine/__init__.py",
+      "tools/phenomorpher/phenomorpher/engine/native_motion.py",
       "tools/tailorkit/tailor.py"
     ],
     "tools/tailorkit/register.py": [
