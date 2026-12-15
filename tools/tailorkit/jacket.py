@@ -132,6 +132,10 @@ STOOD = ('pause1', 0.5)  # the clip and the share of it the jacket is finally re
 # The trunk follows the torso alone, outside the sleeves' tops (user, 2026-12-15: "keep the jacket outside the sleeve
 # tops"): its armholes rode the shoulders' helpers, half the arm's swing, from 2026-12-11, and raised they stood up
 # beside the head as flat flaps (pfg2, pfd0 client, 2026-12-15, the sleeves painted apart to tell them from the trunk)
+ARMHOLE_IN = (0.0, 0.12)  # (`apart`) metres out past its shoulder joint the trunk may reach, from metres below the joint
+# up: the rest goes to the sleeve, so the armhole lies at the shoulder (user, 2026-12-15: "pull the armholes in to the
+# shoulder"). Cut where the donor's sleeve parts, the trunk reached 7 to 11 cm out over the upper arm, and raised the
+# arm left it standing as a flat flap (pfg2, pfd0 client, 2026-12-15)
 PANEL = (6, 0.006, 8)  # (`apart`) rings an armhole's panel is laid in, metres it lies off the shirt, rounds it is evened
 TUBE = (0.5, 0.01, 0.015, 0.005, 0.004, 1.3, 3)  # (`apart`) each sleeve rebuilt above the first baffle ring that
 # many rows past the lowest point it parts from the trunk at, where it is whole round the arm: a tube run on to metres
@@ -1379,7 +1383,7 @@ def _reach(origins, directions, vertices, faces, nearest=False):
 
 
 def apart(vertices, faces, frames, bones, matrix, marks, under, rest, panel=PANEL, tube=TUBE, lined=RIM_LINED,
-          seam_evened=SEAM_EVENED):
+          seam_evened=SEAM_EVENED, armhole_in=ARMHOLE_IN):
     """(vertices, faces, bones, matrix, marks): the jacket parted at its armholes (user, 2026-12-11: "Separate sleeves").
     The arms raised (conjure2), each upper arm rolls 144 degrees about its own line, and a point weighted part to the
     trunk and part to the arm falls in to a third of its distance off that line: blended over the top third of the
@@ -1406,6 +1410,18 @@ def apart(vertices, faces, frames, bones, matrix, marks, under, rest, panel=PANE
         vertices = np.where(near[:, None], on_surface(smoothed, vertices, faces), vertices)
     sleeve = (armed | seam)[faces].all(axis=1) & armed[faces].any(axis=1)
     left = arms['l'][faces].mean(axis=1) > arms['r'][faces].mean(axis=1)
+    # the trunk out past each shoulder joint is that sleeve's (`armhole_in`)
+    middle = np.asarray(rest['torso_g'], float)[:3, 3]
+    centres = vertices[faces].mean(axis=1)
+    for side in 'lr':
+        if side + 'bicep_g' not in rest:
+            continue
+        joint = np.asarray(rest[side + 'bicep_g'], float)[:3, 3]
+        out = (joint - middle) * [1.0, 1.0, 0.0]
+        out /= max(float(np.linalg.norm(out)), 1e-9)
+        past = ((centres - joint) @ out > armhole_in[0]) & (centres[:, 2] > joint[2] - armhole_in[1]) & ~sleeve
+        sleeve |= past
+        left = np.where(past, side == 'l', left)
     # only each sleeve's largest piece is sleeve and the trunk's largest trunk: a stray island of either left more
     # than one rim round an armhole
     for _ in range(2):
