@@ -614,7 +614,8 @@ roughness, glow, halo, fence wire) and lights-out material live in `srn_t_common
 The livery is stated in `tools/envkit/sets/ares-depot-game.json` as a `reskin` of `ek_ad_depot`
 (`docs/envkit/sheet-runbook.md`, "A building in another company's livery"): the Ares red paint turned to the
 company's colour where it has one, the Ares signs, tower mark, gate pillar marks and west wall panel covered by the
-company's sign faces and emblem, and the faint Ares triangle on one barrier painted out. The nine pictures laid on
+company's sign faces and emblem, and the faint Ares triangle on one barrier covered with the concrete of the barrier
+beside it (`copy`). The nine pictures laid on
 (`tools/envkit/sets/liveries/`: a main sign face, a second panel and an emblem per company) are the project's own:
 the sign faces were drawn with Codex CLI's image generation from crops of the project's Eagle Security, Knight
 Errant and ZDF concept sheets, and each emblem is cut from its company's main sign face. No Ares mark is left on

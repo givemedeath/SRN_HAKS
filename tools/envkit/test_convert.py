@@ -565,15 +565,18 @@ class ConvertTests(unittest.TestCase):
         group = {'ground': 'pavement', 'group': 'Depot', 'label': 'Depot 3x3', 'sets': {'dgt04': 'Concrete'}, 'door': {'at': [0, 1, 0], 'facing': 90.0, 'type': 58, 'leaf': 2.1}}
         box = [[-1, -1, 0], [1, 1, 2]]
         made = {'source': 'meshy/x', 'height': 3.0, 'measuredAt': 3.0, 'colour': 2048, 'paint': [{'box': box, 'colour': [1, 2, 3]}],
+                'copy': [{'box': box, 'from': [[1, -1, 0], [3, 1, 2]]}],
                 'lit': [{'part': 'sign', 'box': box}], 'tiles': group}
         livery = {'reskin': 'ek_x', 'recolour': [{'from': [200, 40, 30], 'to': [220, 180, 20]}], 'paint': [{'box': box, 'colour': [9, 9, 9]}],
-                  'decal': [{'box': box, 'facing': [0, 1, 0], 'image': 'mark.png'}], 'tiles': {'group': 'Other', 'label': 'Other 3x3'}}
+                  'decal': [{'box': box, 'facing': [0, 1, 0], 'image': 'mark.png'}], 'copy': [{'box': box, 'from': [[-3, -1, 0], [-1, 1, 2]], 'mirror': True}],
+                  'tiles': {'group': 'Other', 'label': 'Other 3x3'}}
         path = self.root / 'set.json'; write = lambda models: path.write_text(json.dumps({'models': models}), encoding='utf-8')
         with mock.patch.object(convert, 'LIVERIES', liveries):
             write({'ek_x': made, 'ek_z': livery}); models = convert.load_models(path); other = models['ek_z']
             # The same source, height, boxes and door: the same mesh. Its paint comes after the model's own, and its group is its own.
             self.assertEqual({key: other[key] for key in ('source', 'height', 'measuredAt', 'colour', 'lit')}, {key: made[key] for key in ('source', 'height', 'measuredAt', 'colour', 'lit')})
             self.assertEqual(other['paint'], [*made['paint'], *livery['paint']]); self.assertEqual(other['decal'], livery['decal'])
+            self.assertEqual(other['copy'], [*made['copy'], *livery['copy']])  # a mark copied over on the reskin alone (the Ares triangle on a barrier, 2026-12-12)
             self.assertEqual(other['tiles'], {**group, 'group': 'Other', 'label': 'Other 3x3'}); self.assertEqual(other['reskin'], 'ek_x')
             self.assertNotIn('recolour', models['ek_x']); self.assertNotEqual(convert.stated(other), convert.stated(models['ek_x']))
             for wrong, told in (({**livery, 'height': 4.0}, 'states its livery'), ({**livery, 'source': 'x', 'height': 4.0}, 'states its livery'), ({**livery, 'board': [{'box': box, 'facing': [0, 1, 0]}]}, 'a wall that a decal fills'), ({**livery, 'reskin': 'ek_none'}, 'names another model'), ({**livery, 'reskin': 'ek_z'}, 'names another model'),

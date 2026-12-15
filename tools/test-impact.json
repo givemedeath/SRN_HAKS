@@ -577,9 +577,11 @@
       "tools/shared_tools.py"
     ],
     "tools/envkit/additions.py": [
+      "docs/additions/catalog.json",
       "tools/envkit/blueprints.py",
       "tools/envkit/catalog.py",
       "tools/envkit/convert.py",
+      "tools/envkit/glow.py",
       "tools/envkit/library.py",
       "tools/envkit/placeables.py",
       "tools/envkit/tile.py",
@@ -710,8 +712,11 @@
       "tools/envkit/cache.py"
     ],
     "tools/envkit/test_catalog.py": [
+      "tools/envkit/additions.py",
       "tools/envkit/blueprints.py",
-      "tools/envkit/catalog.py"
+      "tools/envkit/catalog.py",
+      "tools/envkit/convert.py",
+      "tools/envkit/sets/ares-depot-game.json"
     ],
     "tools/envkit/test_checks.py": [
       "tools/armorkit/client_fixture.py",

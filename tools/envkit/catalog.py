@@ -52,8 +52,12 @@ def checked(data):
     for entry in data['placeables']:
         require(PLACEABLE_KEYS <= set(entry) <= PLACEABLE_KEYS | {'blueprint', 'category', 'lights'} and type(entry['row']) is int, 'A placeable entry is incomplete: ' + str(entry.get('model')))
     for entry in data['tileGroups']:
-        require(set(entry) >= GROUP_KEYS and set(entry) <= GROUP_KEYS | {'label', 'door', 'lights'} and len(entry['tiles']) == len(entry['models']) == entry['rows'] * entry['columns'],
+        require(set(entry) >= GROUP_KEYS and set(entry) <= GROUP_KEYS | {'label', 'door', 'lights', 'built'} and len(entry['tiles']) == len(entry['models']) == entry['rows'] * entry['columns'],
                 'A tile group entry is incomplete: ' + str(entry.get('name')))
+        # What built its files, as `envkit install` read it from the build's report: the digest of its set entry and of the converter.
+        built = entry.get('built')
+        require(built is None or (isinstance(built, dict) and set(built) == {'set', 'converter'} and all(isinstance(value, str) and value for value in built.values())),
+                'What built a tile group is the digest of its set entry and of the converter: ' + str(entry.get('name')))
     for entry in data.get('terrainTiles', []):
         require(set(entry) == TERRAIN_KEYS and entry['tiles'] and len(entry['tiles']) == len(entry['models']) and all(type(tile) is int for tile in entry['tiles']),
                 'A terrain tiles entry is incomplete: ' + str(entry.get('terrain')))
