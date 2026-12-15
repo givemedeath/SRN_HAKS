@@ -91,6 +91,16 @@ class ViewTests(unittest.TestCase):
         self.assertEqual((part['part'], part['lit']), ('sign', 0)); self.assertGreater(part['held'], 0)  # a box on a part with nothing to light is told
         self.assertEqual((part['side'], part['planes']), (None, []))
         self.assertEqual(lit['mirrors'], [])  # a wall of one face has nothing across from its lit half
+
+    def test_light_behind_is_on_a_back_that_stands_behind_and_not_on_the_back_of_the_same_face(self):
+        """The Talismonger door (2026-12-15): its sigil's box ran through to the stone behind; mended, its two-sided leaf still read as lit behind."""
+        spots = lambda y, way, count: (np.column_stack([np.linspace(-0.3, 0.3, count), np.full(count, y), np.full(count, 1.5)]), np.tile(way, (count, 1)))
+        leaf = [spots(0.14, [0.0, 1.0, 0.0], 100), spots(0.14, [0.0, -1.0, 0.0], 110)]  # a leaf with a back to each face, at one depth
+        stood = lambda parts: view._stood(np.vstack([where for where, _ in parts]), np.vstack([toward for _, toward in parts]).astype(float), np.ones(sum(len(where) for where, _ in parts), bool))
+        self.assertEqual(stood(leaf)['behind'], 0.0)
+        self.assertGreater(stood([*leaf, spots(-0.3, [0.0, -1.0, 0.0], 50)])['behind'], 0.3)  # and the stone behind it, lit by a box that runs through
+        self.assertEqual(stood([spots(0.14, [0.0, 1.0, 0.0], 100), spots(-0.3, [0.0, -1.0, 0.0], 25)])['behind'], 0.2)  # a one-sided front and its back wall
+        self.assertEqual(stood([spots(0.0, [0.0, 0.0, 1.0], 100)])['behind'], 0.0)  # a circle on a floor faces no side
         with self.assertRaisesRegex(ValueError, 'states no lit parts'):
             view.elevations(self.models, self.root, 'ek_plain', self.root / 'lit', lit=True)
         with self.assertRaisesRegex(ValueError, 'No such model'):

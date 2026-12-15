@@ -44,20 +44,29 @@ def contact(run, output, columns=3):
     return len(cells)
 
 
+BEHIND_GAP = 0.05  # metres behind the foremost light of a lit part's side at which light facing the other way is on a back, not the back of the same face
+
+
 def _stood(where, toward, shining):
     """Where a lit part's light stands: {side, planes, behind}. `side` is the side most of it faces (`glow.SIDES`) and `planes`
     the depths out along that side, to 5 cm, at which a tenth or more of that light stands, each with its share. A
     window's glass stands at one depth; a box that also lights the wall round the window shows the wall's depth as a
     second plane (the Iron Sight Arms range windows, 2026-11-14: glass at 1.6, wall at 1.75 and 1.85). `behind` is the
-    share of its light on the side facing the other way: a box drawn on the front that runs through a thin model lights
-    its back too (the Talismonger door's ward sigil lit a pale patch of the stone behind it, client review, 2026-12-15)."""
+    share of its light that faces the other way and stands `BEHIND_GAP` or more behind the foremost of what faces that
+    side: a box drawn on the front that runs through a thin model lights its back too (the Talismonger door's ward
+    sigil lit a pale patch of the stone behind it, client review, 2026-12-15). A face with a back of its own at the
+    same depth is no light behind, nor is what faces up or down: the mended door's leaf, two-sided, read 0.47 when
+    every texel facing the other way was counted (review, 2026-12-15). A lamp lit all round has a far side and reads high."""
     if not shining.any():
         return {'side': None, 'planes': [], 'behind': 0.0}
     along = toward[shining] @ np.array([[x, y, 0.0] for x, y in glow.SIDES]).T; faced = np.bincount(along.argmax(-1), minlength=len(glow.SIDES)); side = int(faced.argmax())
     depth = where[shining][along.argmax(-1) == side] @ np.array([*glow.SIDES[side], 0.0])
     steps, counts = np.unique(np.round(depth / 0.05).astype(int), return_counts=True)
+    out = where[shining] @ np.array([*glow.SIDES[side], 0.0]); leans = along.max(-1) > 0.5; way = along.argmax(-1)
+    fore, back = leans & (way == side), leans & (way == (side + 2) % len(glow.SIDES))
+    behind = int((back & (out < np.percentile(out[fore], 95) - BEHIND_GAP)).sum()) if fore.any() else 0
     return {'side': side, 'planes': [[round(float(step) * 0.05, 2), round(float(count) / len(depth), 2)] for step, count in zip(steps, counts) if count >= len(depth) / 10],
-            'behind': round(float(faced[(side + 2) % len(glow.SIDES)]) / len(along), 2)}
+            'behind': round(behind / len(along), 2)}
 
 
 def _stand_off(cards, where, toward, shining):

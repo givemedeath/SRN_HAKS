@@ -418,8 +418,8 @@ The first draws generated models square on from each side with a metre grid, bef
 at a first guess of its height (`--source` and `--height` repeat in pairs); `--page` also puts every model drawn on
 one page, to compare the props of a sheet at a glance. The second draws a model as its game set makes it. Read the boxes of lit parts, paint, smoothing, mesh panels,
 fences and the door from the grid, in metres on the finished model, and state `measuredAt`: the height they
-were read at, or `{"height": ..., "lift": ...}` with each of `lift`, `turn`, `signTilt` and `length` the model states,
-since the boxes are on the model as lifted, turned, tilted and drawn out. Change any of them and the set is refused until
+were read at, or `{"height": ..., "lift": ...}` with each of `lift`, `turn`, `signTilt`, `length` and `depth` the model states,
+since the boxes are on the model as lifted, turned, tilted and drawn out or in. Change any of them and the set is refused until
 the boxes are read again. `--lit` shows what the lit boxes light. The drawing lets deeper faces show through nearer ones:
 what a surface looks like is settled in the client, not here. `--eye` draws it in perspective as the game does, a face
 only from its front: a hole there is a hole in the game.
@@ -1030,8 +1030,8 @@ spacing alone: `envkit onboard layout --set <set file>` writes it again as the k
 - **A pale patch on the back of a thin prop, or its trim glowing with its lights.** A lit box drawn on the front
   and left the model's full depth lights whatever the back holds within it: the Talismonger door's ward sigil lit
   a patch of the stone behind it, which read as a smeared texture by day (2026-12-15). `view --lit` gives each
-  part's `behind`, the share of its light on the side facing the other way; over a few hundredths, end the box
-  at the model's middle. Where trim is as vivid and as bright as the light beside it (gilt beside violet runes:
+  part's `behind`, the share of its light that faces the other way and stands behind its front; over a few
+  hundredths on a flat part, end the box at the model's middle (a lamp lit all round has a far side and reads high). Where trim is as vivid and as bright as the light beside it (gilt beside violet runes:
   the Spiritech dais and pylons), give the lit part a `hue`, a colour of three 0-255 values, and only what is
   within `reach` degrees of that hue (30) glows. A pale texel is judged by the pale texels round it, its own hue
   being noise; a light that is nearly white takes a wide `reach` (the focus case's foci, 85: blue through pink,
