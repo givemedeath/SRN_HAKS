@@ -30,6 +30,14 @@ class SourceAtlasTests(unittest.TestCase):
         self.assertEqual(report['gutters']['nearbyChartPixelsByRadius']['2'],0)
         self.assertEqual(len(set(proof['finalRegions'][[0,99]])),2)
 
+    def test_chart_pieces_meeting_at_a_uv_corner_are_one_gutter_region(self):
+        p,f,uv=self.fixture();x,y=uv[5][1]
+        uv[6]=((x,y),(x+.09,y),(x+.045,y+.08))        # touches face 5 only at its corner, as an xatlas chart can
+        result,proof,report=repair_uv(p,f,uv)
+        self.assertEqual(report['isolatedFaces'],[])
+        self.assertEqual(proof['finalRegions'][5],proof['finalRegions'][6])
+        self.assertEqual(report['gutters']['nearbyChartPixelsByRadius']['2'],0)
+
     def test_excessive_repair_nonfinite_or_wrong_resolution_stops(self):
         p,f,uv=self.fixture();uv[-2:]=uv[0]
         with self.assertRaisesRegex(ValueError,'bounded local'):repair_uv(p,f,uv)

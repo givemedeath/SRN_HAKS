@@ -379,9 +379,27 @@ class ReviewerTests(unittest.TestCase):
         many = [creature(f'sw{n}_{s}0', 1.0, P.ROW_Y[s]) for n in range(1, 100) for s in 'mf']
         with self.assertRaisesRegex(P.PublishError, 'sw1_ to sw99_'): P.plan_pairs(many, packages[:1], 80.0)
 
+    def test_a_group_goes_to_a_new_northern_row_once_the_first_three_are_full(self):
+        placed = [creature(f'sw{n + 1}_{s}0', 75.0, row[0 if s == 'm' else 1]) for n, row in enumerate(P.ROWS[:3]) for s in 'mf']
+        packages = [P.Package(f'i{n}', Path('.'), f'Item {n}', f'bp{n}', 1, 111, Path('h'), Path('m')) for n in range(5)]
+        _, pairs = P.plan_pairs(placed, packages, 80.0, 80.0)
+        self.assertEqual({(p['y']['m'], p['y']['f']) for p in pairs}, {(47.0, 51.0)})
+        # the inspection camera looks north from behind the player: the row starts east of its view, the five side by side
+        first = min(p['x'] for p in pairs); self.assertEqual(sorted(p['x'] for p in pairs), [first + 3.5 * i for i in range(5)])
+        self.assertGreater(first - P.CAMERA[0], (51.0 - P.CAMERA[1]) * P.CAMERA_SPREAD)
+        self.assertLess(first - P.ROW_STEP - P.CAMERA[0], (51.0 - P.CAMERA[1]) * P.CAMERA_SPREAD + P.ROW_STEP / 2)   # no further than needed
+        self.assertTrue(all(f <= 80.0 - P.ROW_STEP for _, f in P.ROWS))
+        # the added rows stand two steps clear of the inspection spot
+        self.assertTrue(all(min(row) - iy >= 2 * P.ROW_STEP for row in P.ROWS[3:] for _, iy in P.INSPECTION))
+
+    def test_the_inspection_spot_is_where_the_module_script_puts_a_selected_pair(self):
+        script = (Path(__file__).resolve().parents[2]/P.MODULE/'c.nss').read_text(encoding='utf8')
+        for x, y in P.INSPECTION: self.assertIn(f'Vector({x},{y},0.0)', script)
+        self.assertIn('SetCameraFacing(90.0,5.5,65.0)', script)          # CAMERA is derived from this
+
     def test_a_group_goes_whole_into_the_first_row_with_room(self):
         # The module as of 2026-11-13: the southern row has sw3_..sw7_ (20 pairs to x 71.5), sw1_ and sw2_ rows five each.
-        (sm, sf), (am, af), (bm, bf) = P.ROWS; placed = []
+        (sm, sf), (am, af), (bm, bf) = P.ROWS[:3]; placed = []
         for g in range(3, 8):
             placed += [creature(f'sw{g}_{s}{i}', 5.0 + 3.5 * (4 * (g - 3) + i), sm if s == 'm' else sf) for s in 'mf' for i in range(4)]
         placed += [creature(f'sw1_{s}{i}', 5.0 + 3.5 * i, am if s == 'm' else af) for s in 'mf' for i in range(5)]
