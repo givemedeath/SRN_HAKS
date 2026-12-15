@@ -299,31 +299,6 @@ class JacketTest(unittest.TestCase):
         np.testing.assert_allclose(weights[9:12], matrix[:3])
         self.assertFalse(edge.any())
 
-    def test_a_sleeve_top_a_pose_carries_out_of_the_trunk_is_drawn_in_toward_its_arm(self):
-        trunk, trunk_faces = tube(rings=12, around=48, radius=0.25, height=0.6)
-        trunk = trunk - [0.0, 0.0, 0.3]
-        tops = np.array([[0.18, 0.0, -0.12], [0.18, 0.0, 0.12], [0.4, 0.0, -0.12]])  # out, in, past the reach
-        vertices = np.vstack([trunk, tops])
-        bones = ['torso_g', 'lbicep_g', 'lforearm_g']
-        matrix = np.zeros((len(vertices), 3))
-        matrix[:len(trunk), 0] = 1.0
-        matrix[len(trunk):, 1] = 1.0
-        rest = {name: np.eye(4) for name in bones}
-        rest['lbicep_g'][0, 3], rest['lforearm_g'][0, 3] = 0.2, 0.5
-        raised = {name: frame.copy() for name, frame in rest.items()}
-        turn = np.array([[0.0, 0.0, -1.0], [0.0, 1.0, 0.0], [1.0, 0.0, 0.0]])  # the arm's line turned from x to z
-        for name in ('lbicep_g', 'lforearm_g'):
-            raised[name][:3, :3] = turn
-            raised[name][:3, 3] = rest['lbicep_g'][:3, 3] + turn @ (rest[name][:3, 3] - rest['lbicep_g'][:3, 3])
-        marks = {'hidden': np.r_[np.zeros(len(trunk)), np.ones(3)]}
-        moved, count = jacket.tops_in(vertices, trunk_faces, bones, matrix, marks, rest, [rest, raised])
-        self.assertEqual(count, 1)
-        np.testing.assert_allclose(moved[:-3], vertices[:-3])
-        np.testing.assert_allclose(moved[-2:], vertices[-2:])  # one stays in, one lies past the reach
-        self.assertAlmostEqual(moved[-3, 0], 0.18)  # drawn straight in toward the arm's line
-        now = robe.deform(moved, bones, matrix, rest, raised)
-        self.assertLess(np.hypot(now[-3, 0], now[-3, 1]), 0.25 - jacket.TOPS_IN[0])  # raised, inside the trunk
-
     def test_a_jacket_parted_at_its_armholes_follows_its_trunk_or_an_arm_alone_and_stays_closed(self):
         def along_x(mesh, start):  # a `tube` laid along x from `start`
             vertices, faces = mesh
@@ -365,6 +340,14 @@ class JacketTest(unittest.TestCase):
         self.assertLess(parted[(weights[:, 1] > 0.5) & parted_marks['hidden'], 0].min(), seam - jacket.TUBE[1] + 1e-6)
         tube_points = on_left & parted_marks['hidden'] & (parted[:, 0] > seam + 1e-6)
         np.testing.assert_allclose(np.hypot(parted[tube_points, 1], parted[tube_points, 2]), 0.05, atol=0.003)  # on its faceted surface
+        # each sleeve ends in a ball centred on its shoulder joint: past the joint its points lie on it, so they stay
+        # where they are however the arm turns
+        radius = parted_marks['ball']['l']
+        self.assertAlmostEqual(radius, 0.05, delta=0.002)  # as wide as the sleeve
+        past = on_left & parted_marks['hidden'] & (parted[:, 0] < seam - 1e-6)
+        self.assertGreater(past.sum(), 12)
+        np.testing.assert_allclose(np.linalg.norm(parted[past] - [seam, 0.0, 0.0], axis=1), radius, atol=1e-4)
+        self.assertEqual(parted_marks['ball'].keys(), {'l', 'r'})
         lined, lined_faces, _, _, lined_marks = jacket.apart(vertices, faces, frames, bones, matrix, marks, {'chest': chest}, frames, lined=(1.5 * step, 0.003))
         self.assertEqual(len(lined_faces) - len(parted_faces), 2 * 2 * 12)  # a ring of faces on the trunk's side of each seam, inside
         self.assertEqual(len(lined) - len(parted), 2 * 2 * 12)
