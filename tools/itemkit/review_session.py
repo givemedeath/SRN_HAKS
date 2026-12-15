@@ -344,13 +344,13 @@ def motion(image, first):
     return 0 if first is None else ImageChops.difference(small, first).point(lambda value: 255 if value > 24 else 0).histogram()[255]
 
 
-def fire_burst(client, process, user, folder, row, previous_read, hold=FIRE_HOLD, log=None, save=None):
+def fire_burst(client, process, user, folder, row, previous_read, hold=FIRE_HOLD, log=None, save=None, fires=True):
     """Watch one firing shot for its whole hold and keep the pictures with the most flash: the brightest is frame 1,
     the one the contact sheet shows. A flash lasts a tenth of a second, so the pictures are scored as they are taken
     and only the kept ones are written. `flash` is the brightest picture's bright area over the burst's dimmest: no
     one picture is the baseline, so a flash in the first picture counts. A burst that stopped taking pictures for
-    `STALL` seconds may have missed the flash and is rejected, never filed as a gun without one. A burst with no flash
-    at all (`FLASH_MIN`: a thrown weapon has none) keeps the pictures that changed most from its first instead, so the
+    `STALL` seconds may have missed the flash and is rejected, never filed as a gun without one. An item with no fire
+    clip (`fires` false: a thrown weapon) whose burst has no flash (`FLASH_MIN`) keeps the pictures that changed most from its first instead, so the
     throw is on the sheet rather than three still frames of the actor before it (wave 10's Boomerang)."""
     body = cc.BODIES.get(row['target']); require(body and row['valid'], f"Shot {row['shot']} has no actor to look at")
     ends = previous_read + hold - .4; kept = []; moved = []; first = None; taken = 0; least = None; gap = 0.0; last = time.monotonic(); refused = 0
@@ -367,7 +367,7 @@ def fire_burst(client, process, user, folder, row, previous_read, hold=FIRE_HOLD
         moved = sorted(moved + [(change, -taken, image)], key=lambda entry: entry[:2], reverse=True)[:KEEP]
     late = time.monotonic() > previous_read + hold
     newest = cc.shot_rows(log() if log else client.log_lines(user, cc.PREFIX))[-1]['shot']      # before the pictures are written, as file_shots does
-    still = bool(kept) and kept[0][0] - least < FLASH_MIN
+    still = not fires and bool(kept) and kept[0][0] - least < FLASH_MIN     # a gun keeps its flash frames, small or missed
     best = moved if still else kept
     order = [best[at] for at in (1, 0, 2) if at < len(best)] if len(best) > 1 else best      # the best is frame 1
     names = []
@@ -447,7 +447,8 @@ def capture(session, captures, nwn_root, *, wait=0, only=None, again=False, time
                     fired[-1].update(waited=round(idle, 2), readSeconds=round(tail.slowest, 2)); idle = tail.slowest = 0.0
                 if current and fired and fired[-1]['check'] == FIRE_CHECK:
                     shots += cc.passed(fired[:-1])
-                    shots.append(fire_burst(client, process, user, captures/current, fired[-1], previous_read, log=tail.lines, save=writer))
+                    shots.append(fire_burst(client, process, user, captures/current, fired[-1], previous_read, log=tail.lines, save=writer,
+                                              fires=bool(known[current].get('fire'))))
                 elif current and fired:
                     shots += cc.file_shots(client, process, user, captures/current, fired, previous_read, frames, gap, settle, HOLD, log=tail.lines, save=writer)
                 seen = len(lines); previous_read = read_at; looped = time.monotonic()
