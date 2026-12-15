@@ -232,7 +232,7 @@ def stale(repo, base='origin/main', catalog_path='docs/additions/catalog.json'):
     found, sets = [], {}
     # The set is read against the pictures of the repository asked about (`load_models` looks for each decal's in
     # `convert.LIVERIES`): one that has a livery picture this checkout lacks would be refused as a set.
-    kept = convert.LIVERIES; convert.LIVERIES = liveries if liveries.is_dir() else kept
+    kept = convert.LIVERIES; convert.LIVERIES = liveries  # with no such folder there, a set that names a picture is told as one that cannot be read
     try:
         for entry in now:
             name = re.sub(r'_t\d\d$', '', entry['models'][0]); what = f"{entry['name']} in {entry['tileset']}"
