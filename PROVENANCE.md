@@ -1757,7 +1757,10 @@ sigil panel, the dais, the pylons, the desk's logo and floor strip, the chamber'
 vials, the console's screens) and none casts a light; the console's screens move
 (`docs/placeables/screen-motion.json`). The sizes are read from the sheets' proportions, not measured against a
 character. The warded door came set in a block of stone 1.7 m deep and is drawn in to 0.6 m (`depth`); the
-storefront sign hangs at 2.6 m and the sigil panel at 0.9 m (`lift`), where a wall would carry them. The
+storefront sign hangs at 2.6 m and the sigil panel at 0.9 m (`lift`), where a wall would carry them. Review of
+2026-12-15: the dais, pylons and door glow by `hue`, the violet alone and not the gilt; the door's lit box ends at
+its middle, having lit a patch of its back; the counter's lit box holds the crystal ball alone; the focus case's
+foci glow; the sign's back, which showed its lettering mirrored, is smoothed to its plain ground. The
 Talismonger counter, sign and reagent cabinet sound as large wood (18), the sigil panel, dais and
 pylons as stone (26), the rest as large metal (28).
 

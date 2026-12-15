@@ -52,6 +52,11 @@ class GlowTests(unittest.TestCase):
         np.testing.assert_allclose(both[0, 0], [0.9, 0.1, 0.1]); np.testing.assert_allclose(both[0, 31], [0.15, 0.15, 0.15])
         with self.assertRaisesRegex(ValueError, 'low corner'):
             glow.glow(base, where, covered, [{'box': [[1, 0, 0], [0, 1, 1]]}])
+        gilt = base.copy(); gilt[:, 16:] = [0.9, 0.7, 0.1]  # violet runes beside gilt trim as vivid and as bright: only the hue tells them apart
+        gilt[:, :16] = [0.6, 0.2, 0.9]; runes = glow.glow(gilt, where, covered, [{**sign, 'hue': [150, 50, 230]}])
+        np.testing.assert_allclose(runes[0, 0], [0.6, 0.2, 0.9]); self.assertEqual(float(runes[:, 16:].max()), 0.0)
+        with self.assertRaisesRegex(ValueError, 'lights nothing'):
+            glow.glow(gilt, where, covered, [{**sign, 'hue': [40, 220, 60], 'reach': 20}])
         with self.assertRaisesRegex(ValueError, 'lights nothing.*dim lamp'):  # nor does a part none of whose texels pass its own tests
             glow.glow(base, where, covered, [{**sign, 'part': 'dim lamp', 'value': 0.99, 'saturation': 0.99}])
         with self.assertRaisesRegex(ValueError, 'holds none of the model.*high sign'):  # a box off the model lights nothing, and says so

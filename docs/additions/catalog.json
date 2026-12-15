@@ -5386,7 +5386,12 @@
    "provenance": "Talismonger and Spiritech magic props through Meshy (`srn_envprop`, `srn_2da`; 2026-12-14)",
    "added": "2026-12-14",
    "blueprint": "ek_st_focus",
-   "category": 218
+   "category": 218,
+   "lights": {
+    "lit": "ek_st_focus",
+    "out": "ek_st_focus_o",
+    "glow": "ek_st_focus_i"
+   }
   },
   {
    "row": 23131,

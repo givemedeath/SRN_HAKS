@@ -2458,8 +2458,12 @@ def load_models(path):
         require(not source.is_absolute() and '..' not in source.parts and ':' not in model['source'], 'Model source is a folder under the output root: ' + name)
         require(model['height'] > 0 and model.get('colour', 1024) in (512, 1024, 2048, 4096), 'Model height or colour size is out of range: ' + name)
         for region in model.get('lit', []):
-            require(isinstance(region, dict) and 'box' in region and set(region) <= {'part', 'box', 'gain', 'saturation', 'value'}
+            require(isinstance(region, dict) and 'box' in region and set(region) <= {'part', 'box', 'gain', 'saturation', 'value', 'hue', 'reach'}
                     and np.asarray(region['box'], float).shape == (2, 3), 'A lit part needs a box of two corners: ' + name)
+            require(('hue' in region or 'reach' not in region) and ('hue' not in region or (isinstance(region['hue'], list) and len(region['hue']) == 3
+                    and all(type(part) is int and 0 <= part <= 255 for part in region['hue']) and max(region['hue']) > min(region['hue'])
+                    and number(region.get('reach', 30)) and 1 <= region.get('reach', 30) <= 90)),
+                    'A lit part of one hue needs hue, three 0-255 values of a colour that has one (reach: 1 to 90 degrees of hue either side): ' + name)
         # A box is on the finished model, which stands from its lift to its lift and its height. The Ares Depot's wall
         # sign, lifted 2.4 metres, had its lit boxes where it stood before the lift and shipped dark (review, 2026-11-12).
         foot, head = model.get('lift', 0), model.get('lift', 0) + model['height']

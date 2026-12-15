@@ -134,19 +134,32 @@ def wires(along, up, pitch, wire):
     return (np.mod((along + up) / np.sqrt(2), pitch) < wire) | (np.mod((along - up) / np.sqrt(2), pitch) < wire)
 
 
+def hue_of(colour):
+    """The hue in degrees of a 0-1 colour array; 0 for a grey, which has none."""
+    high, low = colour.max(-1), colour.min(-1); span = high - low; safe = np.where(span > 0, span, 1)
+    red, green, blue = colour[..., 0], colour[..., 1], colour[..., 2]
+    hue = np.where(high == red, ((green - blue) / safe) % 6, np.where(high == green, (blue - red) / safe + 2, (red - green) / safe + 4)) * 60
+    return np.where(span > 0, hue, 0.0)
+
+
 def glow(base, where, covered, regions):
     """The glow map, 0-1, the shape of `base` (0-1 colour at the position map's size).
 
     regions: [{box: [[x, y, z], [x, y, z]], gain, saturation, value}]. A texel inside a box, at least as vivid as
     `saturation` and as bright as `value` (both 0-1, default 0), glows with its own colour times `gain` (default 1).
     The two tests fade in over a band around their thresholds: a hard cut left ragged, blocky patches in the shop
-    windows seen close (client check, 2026-11-10)."""
+    windows seen close (client check, 2026-11-10). With `hue`, a colour of three 0-255 values, only what is within
+    `reach` degrees of its hue (default 30) glows, fading out over the last third: violet runes and not the gilt trim
+    beside them, which is as vivid and as bright (the Spiritech dais and pylons, user, 2026-12-15)."""
     require(base.shape[:2] == covered.shape, 'The colour and the position map must be the same size')
     brightest, dullest = base.max(-1), base.min(-1)
     vivid = (brightest - dullest) / np.maximum(brightest, 1e-6); lit = np.zeros_like(base)
     passing = lambda values, floor: 1.0 if floor <= 0 else np.clip((values - floor + 0.05) / 0.15, 0, 1)
     for region in regions:
         share = held(where, covered, region, 'lit') * passing(vivid, region.get('saturation', 0.0)) * passing(brightest, region.get('value', 0.0)) * region.get('gain', 1.0)
+        if 'hue' in region:
+            away = np.abs((hue_of(base) - hue_of(np.asarray(region['hue'], float) / 255) + 180) % 360 - 180); reach = float(region.get('reach', 30.0))
+            share = share * np.clip((reach - away) / (reach / 3), 0, 1) * (brightest > dullest)
         require(share.any(), 'A lit part lights nothing: none of what its box holds is as vivid or as bright as it asks: ' + str(region.get('part', region['box'])))
         lit = np.maximum(lit, base * share[..., None])
     return np.clip(lit, 0, 1)

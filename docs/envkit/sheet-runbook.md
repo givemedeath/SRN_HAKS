@@ -1027,6 +1027,14 @@ spacing alone: `envkit onboard layout --set <set file>` writes it again as the k
   back wall and is left. A half the generator drew dark takes the lit half's picture with `copy` and a lit part
   of its own, its `value` set lower, the copy being a little duller. In the night check, look at the far side
   too.
+- **A pale patch on the back of a thin prop, or its trim glowing with its lights.** A lit box drawn on the front
+  and left the model's full depth lights whatever the back holds within it: the Talismonger door's ward sigil lit
+  a patch of the stone behind it, which read as a smeared texture by day (2026-12-15). `view --lit` gives each
+  part's `behind`, the share of its light on the side facing the other way; over a few hundredths, end the box
+  at the model's middle. Where trim is as vivid and as bright as the light beside it (gilt beside violet runes:
+  the Spiritech dais and pylons), give the lit part a `hue`, a colour of three 0-255 values, and only what is
+  within `reach` degrees of that hue (30) glows. A lit part on a counter or shelf is boxed to the lamp itself,
+  not to its height across the piece (the Talismonger counter's book edges glowed with its crystal ball).
 - **A square-on view does not show it** (inside a hole, under an overhang, through a fence).
   `envkit view --models ... --root <root> --model <name> --eye <label>=ex,ey,ez,tx,ty,tz[,fov[,reach]] --output <scratch>`
   draws the model as it will ship, fence sheets and all, from an eye at `ex,ey,ez` looking at `tx,ty,tz`, in
