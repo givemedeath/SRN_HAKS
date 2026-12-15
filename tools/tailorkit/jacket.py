@@ -132,21 +132,24 @@ STOOD = ('pause1', 0.5)  # the clip and the share of it the jacket is finally re
 # The trunk follows the torso alone, outside the sleeves' tops (user, 2026-12-15: "keep the jacket outside the sleeve
 # tops"): its armholes rode the shoulders' helpers, half the arm's swing, from 2026-12-11, and raised they stood up
 # beside the head as flat flaps (pfg2, pfd0 client, 2026-12-15, the sleeves painted apart to tell them from the trunk)
-ARMHOLE_IN = (0.0, 0.12)  # (`apart`) metres out past its shoulder joint the trunk may reach, from metres below the joint
-# up: the rest goes to the sleeve, so the armhole lies at the shoulder (user, 2026-12-15: "pull the armholes in to the
-# shoulder"). Cut where the donor's sleeve parts, the trunk reached 7 to 11 cm out over the upper arm, and raised the
-# arm left it standing as a flat flap (pfg2, pfd0 client, 2026-12-15)
+ARMHOLE_IN = (0.0, 0.45)  # (`apart`) metres out past its shoulder joint the trunk may reach, from that share of the upper
+# arm's length below the joint up: the rest goes to the sleeve, so the armhole lies at the shoulder (user, 2026-12-15:
+# "pull the armholes in to the shoulder"). Cut where the donor's sleeve parts, the trunk reached 7 to 11 cm out over the
+# upper arm, and raised the arm left it standing as a flat flap; cut only 12 cm down, a sliver under the Troll's
+# armpit stood out as a wing (pfg2, pfd0 client, 2026-12-15)
 PANEL = (6, 0.006, 8)  # (`apart`) rings an armhole's panel is laid in, metres it lies off the shirt, rounds it is evened
 TUBE = (0.5, 0.015, 0.005)  # (`apart`) each sleeve rebuilt above the first baffle ring that many rows past the lowest
 # point it parts from the trunk at, where it is whole round the arm, in rings that many metres apart, kept metres off
 # the arm under it. The donor's sleeve runs into the trunk down the inside of the upper arm (half way on the Dwarves):
 # parted there and raised, the arms showed half a sleeve at the shoulder, thin, creased and jagged under the arm
 # (pfd0, pmd0, pmh0 client, 2026-12-11)
-BALL = (0.9, 0.004, 0.08, 0.10)  # (`apart`) the shoulder built as the body's own is (user, 2026-12-15: "rebuild the
+BALL = (0.98, 0.004, 0.08, 1.0, 6, 0.12)  # (`apart`) the shoulder built as the body's own is (user, 2026-12-15: "rebuild the
 # shoulders from the body's parts"): each sleeve ends in a ball centred on its shoulder joint, as the body's upper arm
 # does, the ball as wide as the sleeve and no less than what of the body's chest and upper arm, read to that share of
 # their points out past the joint, lies under it; the trunk's armhole is drawn in to metres inside the ball, over
-# metres from its rim, wherever it stood no more than metres outside it. However the arm turns the ball stays where
+# metres from its rim or that many times what its rim stood outside the ball if that is more (the Dwarf's stood 10 cm
+# off a 5 cm ball, and the arm raised showed into the armhole, pfd0 client, 2026-12-15) but no more than the last
+# metres (over 23 cm the Troll's chest creased), its rim first evened that many rounds. However the arm turns the ball stays where
 # it is. Before, the sleeve's top was a tube centred on the sleeve, 5 to 7 cm off the joint: raised, it swung out of
 # the shoulder, on the arm alone, on the shoulder's helper and drawn in toward the arm's line alike, and the trunk's
 # shoulder, cut where the donor's sleeve parts, stood over it as a flat flap (pfg2, pfd0 client, 2026-12-12 to 15)
@@ -1334,7 +1337,8 @@ def apart(vertices, faces, frames, bones, matrix, marks, under, rest, panel=PANE
         joint = np.asarray(rest[side + 'bicep_g'], float)[:3, 3]
         out = (joint - middle) * [1.0, 1.0, 0.0]
         out /= max(float(np.linalg.norm(out)), 1e-9)
-        past = ((centres - joint) @ out > armhole_in[0]) & (centres[:, 2] > joint[2] - armhole_in[1]) & ~sleeve
+        deep = armhole_in[1] * float(np.linalg.norm(np.asarray(rest[side + 'forearm_g'], float)[:3, 3] - joint))
+        past = ((centres - joint) @ out > armhole_in[0]) & (centres[:, 2] > joint[2] - deep) & ~sleeve
         sleeve |= past
         left = np.where(past, side == 'l', left)
     # only each sleeve's largest piece is sleeve and the trunk's largest trunk: a stray island of either left more
@@ -1364,7 +1368,7 @@ def apart(vertices, faces, frames, bones, matrix, marks, under, rest, panel=PANE
         chest_normals = -chest_normals
     nearest = scipy.spatial.cKDTree(chest[0])
     points, rows, sources, flags, pieces = [vertices], [weights], [np.arange(len(vertices))], [np.zeros(len(vertices), bool)], [trunk_faces]
-    panel_faces, parted, balls = [], [], {}
+    panel_faces, parted, balls, armholes, shifts = [], [], {}, {}, []
 
     def put(new, row, source, hidden=True):
         start = sum(len(p) for p in points)
@@ -1373,6 +1377,22 @@ def apart(vertices, faces, frames, bones, matrix, marks, under, rest, panel=PANE
         sources.append(np.broadcast_to(source, (len(points[-1]),)).copy())
         flags.append(np.full(len(points[-1]), hidden))
         return list(range(start, start + len(points[-1])))
+    # the body's own shoulder under each ball: its upper arm's top and its chest's cap, out past the joint and above it;
+    # the wider side's for both, so a pocket on one side leaves the shoulders alike
+    shoulder = 0.0
+    for side in 'lr':
+        joint, elbow = (np.asarray(rest[side + name], float)[:3, 3] for name in ('bicep_g', 'forearm_g'))
+        axis = _unit(elbow - joint)
+        out = (joint - middle) * [1.0, 1.0, 0.0]
+        out /= max(float(np.linalg.norm(out)), 1e-9)
+        below = [chest[0][((chest[0] - joint) @ out > 0.0) & ((chest[0] - joint) @ axis < 0.0)]]
+        if under.get('bicep' + side) is not None:
+            body_points = np.asarray(under['bicep' + side][0], float)
+            below.append(body_points[(body_points - joint) @ axis < 0.0])
+        below = np.linalg.norm(np.concatenate(below) - joint, axis=1)
+        below = below[below < 0.5 * float(np.linalg.norm(elbow - joint))]
+        if len(below):
+            shoulder = max(shoulder, float(np.quantile(below, ball[0])))
     for side in 'lr':
         mine = [bones.index(side + name) for name in ('bicep_g', 'forearm_g', 'hand_g') if side + name in bones]
         others = [column for column in range(len(bones)) if column not in mine]
@@ -1418,15 +1438,7 @@ def apart(vertices, faces, frames, bones, matrix, marks, under, rest, panel=PANE
         out = (joint - middle) * [1.0, 1.0, 0.0]
         out /= max(float(np.linalg.norm(out)), 1e-9)
         arm_part = under.get('bicep' + side)
-        below = []
-        if arm_part is not None:
-            body_points = np.asarray(arm_part[0], float)
-            below.append(body_points[(body_points - joint) @ axis < 0.0])
-        below.append(chest[0][((chest[0] - joint) @ out > 0.0) & ((chest[0] - joint) @ axis < 0.0)])  # its shoulder's cap
-        below = np.linalg.norm(np.concatenate(below) - joint, axis=1)
-        below = below[below < 2.0 * radius]
-        if len(below):
-            radius = max(radius, float(np.quantile(below, ball[0])) + tube[2])
+        radius = max(radius, shoulder + tube[2])
         balls[side] = round(radius, 4)
         # the trunk's armhole drawn in onto the ball, then closed: rings drawn in toward its middle and down onto the
         # shirt's shoulder
@@ -1434,12 +1446,17 @@ def apart(vertices, faces, frames, bones, matrix, marks, under, rest, panel=PANE
         require(len(found) == 1, f'{side} armhole: {len(found)} rims along the seam')
         loop = np.array(found[0])
         parted.append((loop, trunk_faces))
+        for _ in range(ball[4]):  # the rim evened along itself: cut face by face it ran jagged
+            vertices[loop] = 0.5 * vertices[loop] + 0.25 * (np.roll(vertices[loop], 1, axis=0) + np.roll(vertices[loop], -1, axis=0))
+        before = np.linalg.norm(vertices[loop] - joint, axis=1)
         far = np.linalg.norm(vertices[trunk] - joint, axis=1)
-        pull = (1.0 - _smooth(0.0, ball[2], scipy.spatial.cKDTree(vertices[loop]).query(vertices[trunk])[0])) \
-            * (1.0 - _smooth(0.0, ball[3], far - radius))
+        reach = min(max(ball[2], ball[3] * float(np.median(before) - radius)), ball[5])
+        pull = 1.0 - _smooth(0.0, reach, scipy.spatial.cKDTree(vertices[loop]).query(vertices[trunk])[0])
         drawn = np.where(far > radius - ball[1], far + pull * (radius - ball[1] - far), far)
         vertices[trunk] = joint + (vertices[trunk] - joint) * (drawn / np.maximum(far, 1e-9))[:, None]
         rim = vertices[loop]
+        after = np.linalg.norm(rim - joint, axis=1)
+        armholes[side] = [round(float(value), 3) for value in (np.median(before), before.max(), np.median(after), after.max())]
         centre = rim.mean(axis=0)
         previous = list(loop)
         for k in range(1, panel[0] + 1):
@@ -1465,15 +1482,18 @@ def apart(vertices, faces, frames, bones, matrix, marks, under, rest, panel=PANE
                 skin = _reach(origins, way, *arm_part)
                 ring_wide = np.maximum(ring_wide, np.nan_to_num(skin, nan=0.0) + tube[2])
             ring_ids = put(origins + ring_wide[:, None] * way, arm_row, source_of[sleeve_loop])
+            shifts.append((ring_ids, rim_along * k / count))
             pieces.append(np.array(_band(previous, ring_ids)))
             previous = ring_ids
         domed = max(2, int(np.ceil(0.5 * np.pi * radius / tube[1])))
         for k in range(1, domed):
             angle = 0.5 * np.pi * k / domed
             ring_ids = put(joint - radius * np.sin(angle) * axis + radius * np.cos(angle) * way, arm_row, source_of[sleeve_loop])
+            shifts.append((ring_ids, rim_along + radius * angle))
             pieces.append(np.array(_band(previous, ring_ids)))
             previous = ring_ids
         pole = put((joint - radius * axis)[None], arm_row, source_of[sleeve_loop[0]])[0]
+        shifts.append(([pole], rim_along[:1] + 0.5 * np.pi * radius))
         pieces.append(np.array([(previous[(k + 1) % len(previous)], previous[k], pole) for k in range(len(previous))]))
     vertices, matrix, source, hidden = (np.concatenate(a) for a in (points, rows, sources, flags))
     panel_faces = np.array(panel_faces, int)
@@ -1503,7 +1523,13 @@ def apart(vertices, faces, frames, bones, matrix, marks, under, rest, panel=PANE
     hidden = np.concatenate([hidden, np.ones(len(inner), bool)])
     marks = {key: (np.asarray(value)[source] if np.ndim(value) == 1 and len(value) == count else value) for key, value in marks.items()}
     marks['hidden'] = hidden
+    if 'sleeve' in marks:  # the baffles' stitch lines carried on up each sleeve's top: left the rim's, it read as a plate
+        along_sleeve = np.array(marks['sleeve'], float)
+        for ids, metres in shifts:
+            along_sleeve[index[np.asarray(ids)]] -= np.asarray(metres, float) / BAFFLE[1]
+        marks['sleeve'] = along_sleeve
     marks['ball'] = balls
+    marks['armhole'] = armholes  # its rim's distance off the joint: median and most, before and after it is drawn in
     return vertices, faces, bones, robe.limited(matrix), marks
 
 
@@ -1596,7 +1622,7 @@ def made(base_mesh, body_pack, body, outfit=None, open_front=False, *, folders):
     matrix, record['weightsTogether'] = together(vertices, matrix)
     rest, posed = stood(frames, body, body_pack, folders)
     vertices, faces, bones, matrix, marks = apart(vertices, faces, frames, bones, matrix, marks, robe.moved_parts(worn, bind, rest), rest)
-    record['ball'] = marks.pop('ball')  # metres, each shoulder's
+    record['ball'], record['armhole'] = marks.pop('ball'), marks.pop('armhole')  # metres, each shoulder's
     # parted standing: the helpers turned as the overlays turn them then, carried back to their unturned rest
     vertices = unposed(vertices, bones, matrix, rest, posed)
     return vertices, faces, rest, bones, matrix, marks, record
