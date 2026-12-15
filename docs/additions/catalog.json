@@ -5266,6 +5266,212 @@
    "added": "2026-12-11",
    "blueprint": "ek_ca_hangx",
    "category": 217
+  },
+  {
+   "row": 23123,
+   "model": "ek_tm_door",
+   "label": "[envkit]Talismonger, Warded Door",
+   "pack": "srn_envprop",
+   "lights": {
+    "lit": "ek_tm_door",
+    "out": "ek_tm_door_o",
+    "glow": "ek_tm_door_i"
+   },
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/talismonger-game.json",
+   "provenance": "Talismonger and Spiritech magic props through Meshy (`srn_envprop`, `srn_2da`; 2026-12-14)",
+   "added": "2026-12-14",
+   "blueprint": "ek_tm_door",
+   "category": 217
+  },
+  {
+   "row": 23124,
+   "model": "ek_tm_counter",
+   "label": "[envkit]Talismonger, Shop Counter",
+   "pack": "srn_envprop",
+   "lights": {
+    "lit": "ek_tm_counter",
+    "out": "ek_tm_counter_o",
+    "glow": "ek_tm_counter_i"
+   },
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/talismonger-game.json",
+   "provenance": "Talismonger and Spiritech magic props through Meshy (`srn_envprop`, `srn_2da`; 2026-12-14)",
+   "added": "2026-12-14",
+   "blueprint": "ek_tm_counter",
+   "category": 218
+  },
+  {
+   "row": 23125,
+   "model": "ek_tm_case",
+   "label": "[envkit]Talismonger, Display Case",
+   "pack": "srn_envprop",
+   "lights": {
+    "lit": "ek_tm_case",
+    "out": "ek_tm_case_o",
+    "glow": "ek_tm_case_i"
+   },
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/talismonger-game.json",
+   "provenance": "Talismonger and Spiritech magic props through Meshy (`srn_envprop`, `srn_2da`; 2026-12-14)",
+   "added": "2026-12-14",
+   "blueprint": "ek_tm_case",
+   "category": 218
+  },
+  {
+   "row": 23126,
+   "model": "ek_tm_sigil",
+   "label": "[envkit]Talismonger, Sigil Panel",
+   "pack": "srn_envprop",
+   "lights": {
+    "lit": "ek_tm_sigil",
+    "out": "ek_tm_sigil_o",
+    "glow": "ek_tm_sigil_i"
+   },
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/talismonger-game.json",
+   "provenance": "Talismonger and Spiritech magic props through Meshy (`srn_envprop`, `srn_2da`; 2026-12-14)",
+   "added": "2026-12-14",
+   "blueprint": "ek_tm_sigil",
+   "category": 218
+  },
+  {
+   "row": 23127,
+   "model": "ek_tm_sign",
+   "label": "[envkit]Talismonger, Storefront Sign",
+   "pack": "srn_envprop",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/talismonger-game.json",
+   "provenance": "Talismonger and Spiritech magic props through Meshy (`srn_envprop`, `srn_2da`; 2026-12-14)",
+   "added": "2026-12-14",
+   "blueprint": "ek_tm_sign",
+   "category": 208
+  },
+  {
+   "row": 23128,
+   "model": "ek_tm_reagent",
+   "label": "[envkit]Talismonger, Reagent Cabinet",
+   "pack": "srn_envprop",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/talismonger-game.json",
+   "provenance": "Talismonger and Spiritech magic props through Meshy (`srn_envprop`, `srn_2da`; 2026-12-14)",
+   "added": "2026-12-14",
+   "blueprint": "ek_tm_reagent",
+   "category": 218
+  },
+  {
+   "row": 23129,
+   "model": "ek_st_dais",
+   "label": "[envkit]Spiritech, Ritual Dais",
+   "pack": "srn_envprop",
+   "lights": {
+    "lit": "ek_st_dais",
+    "out": "ek_st_dais_o",
+    "glow": "ek_st_dais_i"
+   },
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/spiritech-facility-game.json",
+   "provenance": "Talismonger and Spiritech magic props through Meshy (`srn_envprop`, `srn_2da`; 2026-12-14)",
+   "added": "2026-12-14",
+   "blueprint": "ek_st_dais",
+   "category": 218
+  },
+  {
+   "row": 23130,
+   "model": "ek_st_focus",
+   "label": "[envkit]Spiritech, Focus Case",
+   "pack": "srn_envprop",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/spiritech-facility-game.json",
+   "provenance": "Talismonger and Spiritech magic props through Meshy (`srn_envprop`, `srn_2da`; 2026-12-14)",
+   "added": "2026-12-14",
+   "blueprint": "ek_st_focus",
+   "category": 218
+  },
+  {
+   "row": 23131,
+   "model": "ek_st_pylons",
+   "label": "[envkit]Spiritech, Ward Pylons",
+   "pack": "srn_envprop",
+   "lights": {
+    "lit": "ek_st_pylons",
+    "out": "ek_st_pylons_o",
+    "glow": "ek_st_pylons_i"
+   },
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/spiritech-facility-game.json",
+   "provenance": "Talismonger and Spiritech magic props through Meshy (`srn_envprop`, `srn_2da`; 2026-12-14)",
+   "added": "2026-12-14",
+   "blueprint": "ek_st_pylons",
+   "category": 218
+  },
+  {
+   "row": 23132,
+   "model": "ek_st_desk",
+   "label": "[envkit]Spiritech, Reception Desk",
+   "pack": "srn_envprop",
+   "lights": {
+    "lit": "ek_st_desk",
+    "out": "ek_st_desk_o",
+    "glow": "ek_st_desk_i"
+   },
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/spiritech-facility-game.json",
+   "provenance": "Talismonger and Spiritech magic props through Meshy (`srn_envprop`, `srn_2da`; 2026-12-14)",
+   "added": "2026-12-14",
+   "blueprint": "ek_st_desk",
+   "category": 218
+  },
+  {
+   "row": 23133,
+   "model": "ek_st_chamber",
+   "label": "[envkit]Spiritech, Containment Chamber",
+   "pack": "srn_envprop",
+   "lights": {
+    "lit": "ek_st_chamber",
+    "out": "ek_st_chamber_o",
+    "glow": "ek_st_chamber_i"
+   },
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/spiritech-facility-game.json",
+   "provenance": "Talismonger and Spiritech magic props through Meshy (`srn_envprop`, `srn_2da`; 2026-12-14)",
+   "added": "2026-12-14",
+   "blueprint": "ek_st_chamber",
+   "category": 218
+  },
+  {
+   "row": 23134,
+   "model": "ek_st_bench",
+   "label": "[envkit]Spiritech, Enchanting Workbench",
+   "pack": "srn_envprop",
+   "lights": {
+    "lit": "ek_st_bench",
+    "out": "ek_st_bench_o",
+    "glow": "ek_st_bench_i"
+   },
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/spiritech-facility-game.json",
+   "provenance": "Talismonger and Spiritech magic props through Meshy (`srn_envprop`, `srn_2da`; 2026-12-14)",
+   "added": "2026-12-14",
+   "blueprint": "ek_st_bench",
+   "category": 218
+  },
+  {
+   "row": 23135,
+   "model": "ek_st_console",
+   "label": "[envkit]Spiritech, Hermetic Console",
+   "pack": "srn_envprop",
+   "lights": {
+    "lit": "ek_st_console",
+    "out": "ek_st_console_o",
+    "glow": "ek_st_console_i"
+   },
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/spiritech-facility-game.json",
+   "provenance": "Talismonger and Spiritech magic props through Meshy (`srn_envprop`, `srn_2da`; 2026-12-14)",
+   "added": "2026-12-14",
+   "blueprint": "ek_st_console",
+   "category": 218
   }
  ],
  "tileGroups": [
