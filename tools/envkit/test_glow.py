@@ -60,6 +60,9 @@ class GlowTests(unittest.TestCase):
         pale = np.full((32, 32, 3), [0.80, 0.78, 0.86]); pale[::2, ::2] = [0.86, 0.84, 0.80]  # pale lilac with one texel in four a pale straw: noise
         foci = glow.glow(pale, where, covered, [{**sign, 'hue': [150, 50, 230], 'reach': 50}])
         self.assertTrue((foci[:16][covered[:16]].max(-1) > 0.7).all())  # the neighbourhood is lilac, so all of it glows: no speckles
+        beside = np.full((32, 32, 3), [0.80, 0.78, 0.86]); beside[16:] = [1.0, 0.95, 0.72]  # a pale straw island under the part's box: beside it in the picture, no part of it
+        edge = glow.glow(beside, where, covered, [{**sign, 'hue': [150, 50, 230], 'reach': 50}])
+        self.assertTrue((edge[15].max(-1) > 0.7).all()); self.assertEqual(float(edge[16:].max()), 0.0)  # what lies off the part is no neighbour: the part's last row glows whole
         vivid = pale.copy(); vivid[::2, ::2] = [0.9, 0.7, 0.1]  # but a vivid texel is judged by its own hue: gilt among the lilac stays dark
         among = glow.glow(vivid, where, covered, [{**sign, 'hue': [150, 50, 230], 'reach': 50}])
         self.assertEqual(float(among[:16:2, ::2].max()), 0.0); self.assertTrue((among[1:16:2][covered[1:16:2]].max(-1) > 0.7).all())  # and takes no lilac beside it down with it

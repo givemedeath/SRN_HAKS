@@ -44,7 +44,7 @@ def contact(run, output, columns=3):
     return len(cells)
 
 
-BEHIND_GAP = 0.05  # metres behind the foremost light of a lit part's side at which light facing the other way is on a back, not the back of the same face
+BEHIND_GAP, BEHIND_ALL = 0.05, 5  # metres behind all the light of a lit part's side (all but that many in a hundred of its texels) at which light facing the other way is on a back, not the back of the same face
 
 
 def _stood(where, toward, shining):
@@ -52,11 +52,16 @@ def _stood(where, toward, shining):
     the depths out along that side, to 5 cm, at which a tenth or more of that light stands, each with its share. A
     window's glass stands at one depth; a box that also lights the wall round the window shows the wall's depth as a
     second plane (the Iron Sight Arms range windows, 2026-11-14: glass at 1.6, wall at 1.75 and 1.85). `behind` is the
-    share of its light that faces the other way and stands `BEHIND_GAP` or more behind the foremost of what faces that
+    share of its light that faces the other way and stands `BEHIND_GAP` or more behind all of what faces that
     side: a box drawn on the front that runs through a thin model lights its back too (the Talismonger door's ward
     sigil lit a pale patch of the stone behind it, client review, 2026-12-15). A face with a back of its own at the
     same depth is no light behind, nor is what faces up or down: the mended door's leaf, two-sided, read 0.47 when
-    every texel facing the other way was counted (review, 2026-12-15). A lamp lit all round has a far side and reads high."""
+    every texel facing the other way was counted, and measured from its foremost light a leaf with relief deeper than
+    the gap, two-sided as well, would have read so again (reviews, 2026-12-15). Where most of the light faces the back,
+    as that leaf's did, the same is found from there: the light that stands ahead of all that faces the other way; of
+    two skins that each stand clear of the other, the one with less light is the back. A lamp lit all round has a
+    far side and reads high. A sheet thinner than the gap reads nothing with its back lit, and relief of one face
+    that stands the gap proud of a two-sided leaf reads as a back: neither is told from the other by where it stands."""
     if not shining.any():
         return {'side': None, 'planes': [], 'behind': 0.0}
     along = toward[shining] @ np.array([[x, y, 0.0] for x, y in glow.SIDES]).T; faced = np.bincount(along.argmax(-1), minlength=len(glow.SIDES)); side = int(faced.argmax())
@@ -64,7 +69,10 @@ def _stood(where, toward, shining):
     steps, counts = np.unique(np.round(depth / 0.05).astype(int), return_counts=True)
     out = where[shining] @ np.array([*glow.SIDES[side], 0.0]); leans = along.max(-1) > 0.5; way = along.argmax(-1)
     fore, back = leans & (way == side), leans & (way == (side + 2) % len(glow.SIDES))
-    behind = int((back & (out < np.percentile(out[fore], 95) - BEHIND_GAP)).sum()) if fore.any() else 0
+    behind = 0
+    if fore.any() and back.any():
+        far = int((back & (out < np.percentile(out[fore], BEHIND_ALL) - BEHIND_GAP)).sum()); near = int((fore & (out > np.percentile(out[back], 100 - BEHIND_ALL) + BEHIND_GAP)).sum())
+        behind = min(far, near) if far and near else max(far, near)
     return {'side': side, 'planes': [[round(float(step) * 0.05, 2), round(float(count) / len(depth), 2)] for step, count in zip(steps, counts) if count >= len(depth) / 10],
             'behind': round(behind / len(along), 2)}
 

@@ -1031,7 +1031,7 @@ spacing alone: `envkit onboard layout --set <set file>` writes it again as the k
   and left the model's full depth lights whatever the back holds within it: the Talismonger door's ward sigil lit
   a patch of the stone behind it, which read as a smeared texture by day (2026-12-15). `view --lit` gives each
   part's `behind`, the share of its light that faces the other way and stands behind its front; over a few
-  hundredths on a flat part, end the box at the model's middle (a lamp lit all round has a far side and reads high). Where trim is as vivid and as bright as the light beside it (gilt beside violet runes:
+  hundredths on a flat part, end the box at the model's middle (a lamp lit all round has a far side and reads high; a sheet under 5 cm thick reads nothing, so look at its back in the night check). Where trim is as vivid and as bright as the light beside it (gilt beside violet runes:
   the Spiritech dais and pylons), give the lit part a `hue`, a colour of three 0-255 values, and only what is
   within `reach` degrees of that hue (30) glows. A pale texel is judged by the pale texels round it, its own hue
   being noise; a light that is nearly white takes a wide `reach` (the focus case's foci, 85: blue through pink,
