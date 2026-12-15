@@ -143,13 +143,14 @@ TUBE = (0.5, 0.015, 0.005)  # (`apart`) each sleeve rebuilt above the first baff
 # the arm under it. The donor's sleeve runs into the trunk down the inside of the upper arm (half way on the Dwarves):
 # parted there and raised, the arms showed half a sleeve at the shoulder, thin, creased and jagged under the arm
 # (pfd0, pmd0, pmh0 client, 2026-12-11)
-BALL = (0.98, 0.004, 0.08, 1.0, 6, 0.12)  # (`apart`) the shoulder built as the body's own is (user, 2026-12-15: "rebuild the
+BALL = (0.98, 0.004, 0.08, 1.0, 6, 0.12, 0.012)  # (`apart`) the shoulder built as the body's own is (user, 2026-12-15: "rebuild the
 # shoulders from the body's parts"): each sleeve ends in a ball centred on its shoulder joint, as the body's upper arm
 # does, the ball as wide as the sleeve and no less than what of the body's chest and upper arm, read to that share of
 # their points out past the joint, lies under it; the trunk's armhole is drawn in to metres inside the ball, over
 # metres from its rim or that many times what its rim stood outside the ball if that is more (the Dwarf's stood 10 cm
-# off a 5 cm ball, and the arm raised showed into the armhole, pfd0 client, 2026-12-15) but no more than the last
-# metres (over 23 cm the Troll's chest creased), its rim first evened that many rounds. However the arm turns the ball stays where
+# off a 5 cm ball, and the arm raised showed into the armhole, pfd0 client, 2026-12-15) but no more than the next
+# metres (over 23 cm the Troll's chest creased), its rim first evened that many rounds, and nowhere to less than
+# the last metres outside the shirt. However the arm turns the ball stays where
 # it is. Before, the sleeve's top was a tube centred on the sleeve, 5 to 7 cm off the joint: raised, it swung out of
 # the shoulder, on the arm alone, on the shoulder's helper and drawn in toward the arm's line alike, and the trunk's
 # shoulder, cut where the donor's sleeve parts, stood over it as a flat flap (pfg2, pfd0 client, 2026-12-12 to 15)
@@ -1453,6 +1454,14 @@ def apart(vertices, faces, frames, bones, matrix, marks, under, rest, panel=PANE
         reach = min(max(ball[2], ball[3] * float(np.median(before) - radius)), ball[5])
         pull = 1.0 - _smooth(0.0, reach, scipy.spatial.cKDTree(vertices[loop]).query(vertices[trunk])[0])
         drawn = np.where(far > radius - ball[1], far + pull * (radius - ball[1] - far), far)
+        # never in under the shirt: its shoulder blade and collarbone lie farther off the joint than the ball, and
+        # drawn in past them the trunk let the shirt through in patches (pfg2, pfd0 client, 2026-12-15)
+        moved_in = np.flatnonzero(drawn < far - 1e-6)
+        ways = (vertices[trunk][moved_in] - joint) / np.maximum(far[moved_in], 1e-9)[:, None]
+        for first in range(0, len(moved_in), 128):
+            some = moved_in[first:first + 128]
+            shirt = _reach(np.broadcast_to(joint, (len(some), 3)), ways[first:first + 128], *chest)
+            drawn[some] = np.minimum(far[some], np.maximum(drawn[some], np.nan_to_num(shirt, nan=0.0) + ball[6]))
         vertices[trunk] = joint + (vertices[trunk] - joint) * (drawn / np.maximum(far, 1e-9))[:, None]
         rim = vertices[loop]
         after = np.linalg.norm(rim - joint, axis=1)
