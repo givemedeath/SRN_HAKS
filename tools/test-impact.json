@@ -6153,6 +6153,8 @@
       "tools/tailorkit/tailor.py"
     ],
     "tools/tailorkit/test_jacket.py": [
+      "tools/armorkit/__init__.py",
+      "tools/armorkit/robe.py",
       "tools/tailorkit/__init__.py",
       "tools/tailorkit/jacket.py"
     ],
