@@ -389,8 +389,8 @@ class ReviewerTests(unittest.TestCase):
         self.assertGreater(first - P.CAMERA[0], (51.0 - P.CAMERA[1]) * P.CAMERA_SPREAD)
         self.assertLess(first - P.ROW_STEP - P.CAMERA[0], (51.0 - P.CAMERA[1]) * P.CAMERA_SPREAD + P.ROW_STEP / 2)   # no further than needed
         self.assertTrue(all(f <= 80.0 - P.ROW_STEP for _, f in P.ROWS))
-        # a reviewer walks up to 4 m south of its spot (c.nss): the added rows keep a step clear of the inspection spot even then
-        self.assertTrue(all(min(row) - 4.0 - iy >= P.ROW_STEP for row in P.ROWS[3:] for _, iy in P.INSPECTION))
+        # the added rows stand two steps clear of the inspection spot
+        self.assertTrue(all(min(row) - iy >= 2 * P.ROW_STEP for row in P.ROWS[3:] for _, iy in P.INSPECTION))
 
     def test_the_inspection_spot_is_where_the_module_script_puts_a_selected_pair(self):
         script = (Path(__file__).resolve().parents[2]/P.MODULE/'c.nss').read_text(encoding='utf8')
