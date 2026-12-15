@@ -43,6 +43,7 @@ INSET = 2  # pixels kept off a face's edge
 FACES = ('front', 'rear', 'side', 'roof')
 BACKGROUND = 0.01  # the most of a face that may be its picture's background
 RIM = 3  # pixels of a face next to background that count as background when it is filled over
+STRETCH = 0.08  # the most a square-on picture's proportions may differ from its face's
 
 
 def measures(spec):
@@ -114,6 +115,22 @@ def _corners(image, face):
     (top, left), (bottom, right) = where.min(axis=0), where.max(axis=0) + 1
     trim = 0.01 * max(right - left, bottom - top)  # off the subject's soft edge
     return np.array([[left + trim, top + trim], [right - trim, top + trim], [right - trim, bottom - trim], [left + trim, bottom - trim]], float)
+
+
+def stretch(name, spec, image):
+    """How much wider (+) or taller (-) a face's picture is than the face, as a share of the face's proportions, where
+    the picture is square on (its corners an upright rectangle); None for a face seen at an angle, whose corners say
+    nothing of its proportions. A drawing made at other measures than its face's is stretched onto it without a
+    word otherwise (an end wall drawn square for a 13 by 16.4 m wall, a roof drawn 1.9 to 1 for 29 by 12 m,
+    2026-12-11)."""
+    quad = _corners(image, spec['faces'][name]); wide = quad[1][0] - quad[0][0]; high = quad[3][1] - quad[0][1]
+    level = max(abs(quad[0][1] - quad[1][1]), abs(quad[3][1] - quad[2][1])) <= 0.01 * high
+    plumb = max(abs(quad[0][0] - quad[3][0]), abs(quad[1][0] - quad[2][0])) <= 0.01 * wide
+    if not (level and plumb):
+        return None
+    width, depth, eave, _ = spec['size']
+    across, up = {'front': (width, eave), 'rear': (width, eave)}.get(name) or measures(spec)[name]  # a gable wall's corners are its rectangle, eave to foot
+    return float((wide / high) / (across / up) - 1)
 
 
 def gable(wide, high, spec):
@@ -205,6 +222,8 @@ def maps(spec, pictures, name='shed'):
     for face in FACES:
         left, top, wide, high = spots[face]; picture, background[face] = face_picture(face, spec, pictures[face])
         require(background[face] <= BACKGROUND, f"{name}: the {face} face reaches past the building into its picture's background ({background[face]:.1%} of it); move its corners in")
+        off = stretch(face, spec, pictures[face])
+        require(off is None or abs(off) <= STRETCH, f"{name}: the {face} face's picture is {abs(off or 0):.0%} too {'wide' if (off or 0) > 0 else 'tall'} for the face and would be stretched onto it; draw it at the face's measures")
         colour[top - PAD:top + high + PAD, left - PAD:left + wide + PAD] = np.pad(picture, ((PAD, PAD), (PAD, PAD), (0, 0)), mode='edge')
         filled[top - PAD:top + high + PAD, left - PAD:left + wide + PAD] = True
     colour[~filled] = colour[filled].mean(axis=0)

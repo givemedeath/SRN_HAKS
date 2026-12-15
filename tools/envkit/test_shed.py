@@ -117,6 +117,18 @@ class ShedTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, 'background'):
                 shed.maps(wide, images)
 
+    def test_a_square_on_picture_of_other_proportions_is_refused(self):
+        with tempfile.TemporaryDirectory() as folder:
+            pictures(folder); images = {face: Image.open(Path(folder) / spec()['faces'][face]['reference']).convert('RGB') for face in shed.FACES}
+            self.assertLess(abs(shed.stretch('side', spec(), images['side'])), shed.STRETCH); self.assertEqual(round(shed.stretch('front', spec(), images['front']), 6), 0)
+            angled = spec(); angled['faces']['front']['corners'] = [[0.1, 0.4], [0.9, 0.45], [0.9, 0.9], [0.1, 0.95]]
+            self.assertIsNone(shed.stretch('front', angled, images['front']))  # seen at an angle: its corners say nothing of its proportions
+            square = Image.new('RGB', (400, 400), 'white'); ImageDraw.Draw(square).rectangle([20, 20, 379, 379], fill=(30, 160, 60))  # 1 to 1, for a wall of 12 by 5 m
+            self.assertLess(shed.stretch('side', spec(), square), -0.5)
+            with self.assertRaisesRegex(ValueError, 'side face.*too tall'):
+                shed.maps(spec(), {**images, 'side': square})
+            shed.maps(spec(), images)
+
     def test_a_wall_carried_past_its_picture_is_refused(self):
         tall = spec(); tall['faces']['front']['corners'] = [[0.1, 0.1], [0.9, 0.1], [0.9, 0.9], [0.1, 0.9]]  # its peak lies above the picture
         with tempfile.TemporaryDirectory() as folder:

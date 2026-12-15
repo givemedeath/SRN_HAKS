@@ -427,6 +427,13 @@ a placeable (`…x`). What they taught:
   serves elsewhere: the athlete village lost its snowflake (now the wall plaque `ek_oc_snow`, a `panel` of
   `olympics-complex-built.json`, hung 2.6 m up by its game set's `lift`) and the wing its CAS plaque (user,
   2026-12-11). Ask the image tool for the same drawing with the one thing removed.
+- **A drawing is made at its face's measures.** The first end wall of the apartment block was drawn square for a
+  wall of 13 by 16.4 m, and the wing's roof 1.9 to 1 for 29 by 12 m: each was stretched onto its face by a
+  quarter, its windows too tall and its round vents oval, and the checks' front, rear and side views did not show
+  it. State the face's width and height in the prompt (the building's `size`, not a guess), give the end wall's
+  drawing the front elevation so that its storey bands meet the front's at the corner, and ask for round things to
+  stay round. `built` now refuses a square-on picture whose proportions are more than 8% off its face's ("too
+  wide/tall for the face"); a face seen at an angle is not judged.
 - A wall that reaches its face's ends keeps them: the sideways fill once drew every row in a hundredth from both
   ends, which smeared the ends of the wing's walls.
 - `check props` takes one building at a time ("do not fit one row"), and `check group` asks for the group to be
