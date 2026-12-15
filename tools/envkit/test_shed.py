@@ -134,7 +134,11 @@ class ShedTests(unittest.TestCase):
                 kept['faces']['side']['stretch'] = share
                 with self.assertRaises(ValueError):
                     shed.check('kept', kept)
-            wide = Image.new('RGB', (400, 200), 'white'); ImageDraw.Draw(wide).rectangle([20, 35, 379, 164], fill=(30, 160, 60)); kept['faces']['side']['stretch'] = 0.2
+            wide = Image.new('RGB', (400, 200), 'white'); ImageDraw.Draw(wide).rectangle([20, 35, 379, 164], fill=(30, 160, 60)); kept['faces']['side']['stretch'] = -0.2
+            shed.check('kept', kept)
+            with self.assertRaisesRegex(ValueError, 'too wide'):  # accepted too tall is not accepted too wide
+                shed.proportioned('kept', 'side', kept, wide)
+            kept['faces']['side']['stretch'] = 0.2
             with self.assertRaisesRegex(ValueError, 'too wide'):
                 shed.proportioned('shed', 'side', spec(), wide)
             shed.proportioned('kept', 'side', kept, wide)

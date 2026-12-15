@@ -27,7 +27,9 @@ outside. A gable wall states the corners of its rectangle alone, eave to foot: t
 the same plane on up to the ridge, and may state its `peak`, the point of the picture where the roof lines meet, to
 steady that. A face without corners is the whole subject of its picture (a flat elevation on a
 plain ground). A square-on picture is drawn at its face's measures: one more than `STRETCH` off its proportions is
-refused, unless the face states the `stretch` it was seen and accepted with (`"stretch": 0.13`; no shipped face states one)."""
+refused, unless the face
+states the `stretch` it was seen and accepted with (`"stretch": 0.13`, too wide; negative, too tall; no shipped face
+states one)."""
 import argparse
 import hashlib
 import json
@@ -135,9 +137,10 @@ def stretch(name, spec, image):
 
 
 def proportioned(name, face, spec, picture):
-    """Refuse a square-on picture more than `STRETCH`, or the `stretch` its face states, off the face's proportions."""
-    off = stretch(face, spec, picture)
-    require(off is None or abs(off) <= spec['faces'][face].get('stretch', STRETCH),
+    """Refuse a square-on picture more than `STRETCH` off the face's proportions, or further off than the `stretch` its
+    face states and the same way: a wall accepted too wide is not thereby accepted too tall."""
+    off = stretch(face, spec, picture); kept = spec['faces'][face].get('stretch', 0)
+    require(off is None or abs(off) <= STRETCH or bool(kept) and 0 < off / kept <= 1,
             f"{name}: the {face} face's picture is {abs(off or 0):.0%} too {'wide' if (off or 0) > 0 else 'tall'} for the face and would be stretched onto it; draw it at the face's measures")
 
 
@@ -251,7 +254,7 @@ def check(name, spec):
     require(isinstance(faces, dict) and set(faces) == set(FACES), f'{name}: a shed states its faces {FACES}')
     for key, face in faces.items():
         require(isinstance(face, dict) and {'reference'} <= set(face) <= {'reference', 'corners', 'peak', 'stretch'}, f'{name}: the {key} face states its reference and may state its corners')
-        require('stretch' not in face or type(face['stretch']) in (int, float) and STRETCH < face['stretch'] <= 0.25, f'{name}: a stretch the {key} face was accepted with is a share over {STRETCH}, to a quarter')
+        require('stretch' not in face or type(face['stretch']) in (int, float) and STRETCH < abs(face['stretch']) <= 0.25, f'{name}: a stretch the {key} face was accepted with is a share over {STRETCH}, to a quarter: too wide (+) or too tall (-)')
         require(isinstance(face['reference'], str) and Path(face['reference']).name == face['reference'], f'{name}: the reference of {key} is the file name of its picture')
         require(key in ('side', 'roof') or 'corners' in face, f'{name}: the {key} wall states the corners of its rectangle, eave to foot')
         if 'corners' in face:
