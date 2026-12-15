@@ -1262,8 +1262,9 @@ def unposed(vertices, bones, matrix, frames, posed):
     return np.linalg.solve(carry[:, :3, :3], (vertices - carry[:, :3, 3])[..., None])[..., 0]
 
 
-def _pieces(faces, count):
-    """Per face of `faces`, the number of the piece it is in (joined through shared points), `count` points."""
+def _pieces(faces, count, edged=False):
+    """Per face of `faces`, the number of the piece it is in (joined through shared points, or through shared edges
+    alone if `edged`), `count` points."""
     import scipy.sparse
     import scipy.sparse.csgraph
     faces = np.asarray(faces, int)
@@ -1271,7 +1272,11 @@ def _pieces(faces, count):
         return np.zeros(0, int)
     rows = np.repeat(np.arange(len(faces)), 3)
     graph = scipy.sparse.coo_matrix((np.ones(len(rows)), (rows, faces.ravel())), shape=(len(faces), count)).tocsr()
-    return scipy.sparse.csgraph.connected_components(graph @ graph.T, directed=False)[1]
+    joined = (graph @ graph.T).tocsr()
+    if edged:
+        joined.data = (joined.data >= 2.0).astype(float)
+        joined.eliminate_zeros()
+    return scipy.sparse.csgraph.connected_components(joined, directed=False)[1]
 
 
 def _reach(origins, directions, vertices, faces, nearest=False):
@@ -1343,15 +1348,15 @@ def apart(vertices, faces, frames, bones, matrix, marks, under, rest, panel=PANE
         sleeve |= past
         left = np.where(past, side == 'l', left)
     # only each sleeve's largest piece is sleeve and the trunk's largest trunk: a stray island of either left more
-    # than one rim round an armhole
+    # than one rim round an armhole, and so did one held on by a single point (pfh2, 2026-12-15)
     for _ in range(2):
         for side in (True, False):
             chosen = np.flatnonzero(sleeve & (left == side))
-            piece = _pieces(faces[chosen], len(vertices))
+            piece = _pieces(faces[chosen], len(vertices), edged=True)
             if len(chosen):
                 sleeve[chosen[piece != np.bincount(piece).argmax()]] = False
         others = np.flatnonzero(~sleeve)
-        piece = _pieces(faces[others], len(vertices))
+        piece = _pieces(faces[others], len(vertices), edged=True)
         if len(others):
             sleeve[others[piece != np.bincount(piece).argmax()]] = True
     helpers = [helper for helper, (_, arm) in robe.HELPERS.items() if arm in bones]

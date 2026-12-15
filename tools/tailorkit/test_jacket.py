@@ -354,5 +354,12 @@ class JacketTest(unittest.TestCase):
         inside = lined[len(parted):]
         self.assertTrue((np.hypot(inside[:, 1], inside[:, 2]) < 0.05 - 0.002).all())
 
+    def test_pieces_held_by_one_point_are_apart_when_joined_by_edges_alone(self):
+        faces = [[0, 1, 2], [1, 3, 2], [2, 4, 5]]  # two sharing an edge, a third on one point of theirs
+        self.assertEqual(len(set(jacket._pieces(faces, 6))), 1)
+        edged = jacket._pieces(faces, 6, edged=True)
+        self.assertEqual(edged[0], edged[1])
+        self.assertNotEqual(edged[0], edged[2])
+
 if __name__ == '__main__':
     unittest.main()
