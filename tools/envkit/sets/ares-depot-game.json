@@ -45,7 +45,7 @@
       {"part": "west gate pillar plate, over the Ares triangle", "box": [[-4.78, 7.5, 2.75], [-3.93, 10.6, 3.55]], "facing": [0, 1, 0], "image": "eagle-security-emblem.png", "fit": "fill"},
       {"part": "west wall panel emblem", "box": [[-12.3, 2.2, 5.45], [-7.5, 4.5, 7.4]], "facing": [-1, 0, 0], "image": "eagle-security-emblem.png", "fit": "contain"}
     ], "copy": [
-      {"part": "south-west barrier, the Ares triangle covered with the clean concrete of the barrier beside it", "box": [[-10.26, -10.6, 0.68], [-9.12, -8.2, 1.52]], "from": [[-7.72, -10.6, 0.68], [-6.76, -8.2, 1.52]]}
+      {"part": "south-west barrier, the Ares triangle covered with the clean concrete of the barrier beside it", "box": [[-10.26, -10.6, 0.68], [-9.12, -8.2, 1.52]], "from": [[-7.72, -10.6, 0.68], [-6.56, -8.2, 1.52]]}
     ], "lit": [
       {"part": "roof sign, the board the sign face is laid on", "box": [[-4.43, 7.42, 5.25], [3.2, 7.6, 7.5]], "gain": 0.8},
       {"part": "roof sign, second panel", "box": [[-8.1, 7.42, 5.28], [-4.45, 7.6, 7.6]], "gain": 0.8},
@@ -77,7 +77,7 @@
       {"part": "west gate pillar plate, over the Ares triangle", "box": [[-4.78, 7.5, 2.75], [-3.93, 10.6, 3.55]], "facing": [0, 1, 0], "image": "knight-errant-emblem.png", "fit": "fill"},
       {"part": "west wall panel emblem", "box": [[-12.3, 2.2, 5.45], [-7.5, 4.5, 7.4]], "facing": [-1, 0, 0], "image": "knight-errant-emblem.png", "fit": "contain"}
     ], "copy": [
-      {"part": "south-west barrier, the Ares triangle covered with the clean concrete of the barrier beside it", "box": [[-10.26, -10.6, 0.68], [-9.12, -8.2, 1.52]], "from": [[-7.72, -10.6, 0.68], [-6.76, -8.2, 1.52]]}
+      {"part": "south-west barrier, the Ares triangle covered with the clean concrete of the barrier beside it", "box": [[-10.26, -10.6, 0.68], [-9.12, -8.2, 1.52]], "from": [[-7.72, -10.6, 0.68], [-6.56, -8.2, 1.52]]}
     ], "lit": [
       {"part": "roof sign, the board the sign face is laid on", "box": [[-4.43, 7.42, 5.25], [3.2, 7.6, 7.5]], "gain": 0.8},
       {"part": "roof sign, second panel", "box": [[-8.1, 7.42, 5.28], [-4.45, 7.6, 7.6]], "gain": 0.8},
@@ -107,7 +107,7 @@
       {"part": "west gate pillar plate, over the Ares triangle", "box": [[-4.78, 7.5, 2.75], [-3.93, 10.6, 3.55]], "facing": [0, 1, 0], "image": "zdf-emblem.png", "fit": "fill"},
       {"part": "west wall panel emblem", "box": [[-12.3, 2.2, 5.45], [-7.5, 4.5, 7.4]], "facing": [-1, 0, 0], "image": "zdf-emblem.png", "fit": "contain"}
     ], "copy": [
-      {"part": "south-west barrier, the Ares triangle covered with the clean concrete of the barrier beside it", "box": [[-10.26, -10.6, 0.68], [-9.12, -8.2, 1.52]], "from": [[-7.72, -10.6, 0.68], [-6.76, -8.2, 1.52]]}
+      {"part": "south-west barrier, the Ares triangle covered with the clean concrete of the barrier beside it", "box": [[-10.26, -10.6, 0.68], [-9.12, -8.2, 1.52]], "from": [[-7.72, -10.6, 0.68], [-6.56, -8.2, 1.52]]}
     ], "lit": [
       {"part": "roof sign, the board the sign face is laid on", "box": [[-4.43, 7.42, 5.25], [3.2, 7.6, 7.5]], "gain": 0.8},
       {"part": "roof sign, second panel", "box": [[-8.1, 7.42, 5.28], [-4.45, 7.6, 7.6]], "gain": 0.8},
