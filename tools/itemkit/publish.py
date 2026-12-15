@@ -73,8 +73,8 @@ GROUP_SIZE = 5                 # reviewer tags end in one digit 0-4 (sw<N>_m<i>)
 # rows, which hold five pairs each and have room for more. New groups fill them in this order (user, 2026-11-13:
 # "Fill sw1_/sw2_ rows" once the southern row was full). With all three full at 21 pairs (wave 10, 2026-12-11) new rows
 # go north of the inspection spot c.nss's Arrange() jumps a selected pair to (INSPECTION, the player behind them): 16 m
-# past the third row so a reviewer's 4 m walk south stays a step clear of it, then 12 m apart as before, inside the 80 m
-# area. The inspection camera looks north over them (CAMERA), so a northern row starts outside its view.
+# past the third row, two steps clear of the spot (parked reviewers stand still; only the selected pair walks, south
+# from the spot), then 12 m apart as before, inside the 80 m area. The inspection camera looks north over them (CAMERA), so a northern row starts outside its view.
 ROWS = ((5.0, 9.0), (15.0, 19.0), (27.0, 31.0), (47.0, 51.0), (59.0, 63.0), (71.0, 75.0))
 INSPECTION = ((10.8, 39.0), (13.2, 39.0), (12.0, 37.0))   # c.nss: the male, the female and the player
 # c.nss SetCameraFacing(90.0,5.5,65.0) from the player: 5.5 m back at 65 degrees, facing north; a spot is in view when it
