@@ -60,6 +60,7 @@ class SignsTest(unittest.TestCase):
 
     def test_lit_boxes_are_the_face_and_the_lamp(self):
         self.assertEqual(signs.lit(WALL), [])
+        self.assertNotIn('gain', signs.lit({**WALL, 'lit': 'screen'})[0])  # a screen glows at full strength; a lit panel is dimmed
         face = signs.lit({**WALL, 'lit': 'face'})
         self.assertEqual(len(face), 1); low, high = face[0]['box']
         self.assertAlmostEqual(low[1], 0.06 - signs.HAIR); self.assertGreater(high[1], 0.06)  # on the face alone: the plain edges and back are outside it
@@ -131,8 +132,48 @@ class SignsTest(unittest.TestCase):
         self.assertGreater(face[len(face) // 4, signs.SIZE // 2, 2], 0.7)  # and the boards are the picture's
         with self.assertRaisesRegex(ValueError, "mostly the picture's background"):
             signs.maps({**plated, 'front': [[0.0, 0.0], [1.0, 0.0], [1.0, 1.0], [0.0, 1.0]]}, picture())
-        with self.assertRaisesRegex(ValueError, 'backing are true or false'):
+        with self.assertRaisesRegex(ValueError, 'backing and slant are true or false'):
             signs.check('plated', {**WALL, 'backing': 'yes'})
+
+    def test_a_face_whose_lines_lean_is_refused(self):
+        """Most references are drawn at an angle. Corners that are not the true corners of the flat face leave its
+        lettering sloping on the sign in the game; such a face is refused, unless the set says the design slants."""
+        def lined(rise):  # a dark board with four pale lines across it, each rising `rise` pixels from left to right
+            image = Image.new('RGB', (400, 200), (255, 255, 255)); draw = ImageDraw.Draw(image); draw.rectangle([36, 46, 364, 154], fill=(30, 34, 48))
+            for row in (70, 90, 110, 130):
+                draw.line([(60, row + rise / 2), (340, row - rise / 2)], fill=(235, 235, 240), width=5)
+            return image
+        level = signs.maps(WALL, lined(0))['base_color']; top, bottom = signs.bands()['front']
+        degrees, gain = signs.lean(level[top:bottom]); self.assertEqual(degrees, 0.0)
+        with self.assertRaisesRegex(ValueError, 'the lines of its face lean'):
+            signs.maps(WALL, lined(10))  # the same corners on a picture whose lines rise two degrees
+        signs.maps({**WALL, 'slant': True}, lined(10))
+        signs.maps({**WALL, 'front': [[0.1, 0.3086], [0.9, 0.2514], [0.9, 0.6914], [0.1, 0.7486]]}, lined(10))  # corners that follow the lines
+        self.assertEqual(signs.lean(signs.maps(WALL, picture())['base_color'][top:bottom]), (0.0, 1.0))  # a plain board leans nothing
+        with self.assertRaisesRegex(ValueError, 'slant are true or false'):
+            signs.check('sign', {**WALL, 'slant': 'yes'})
+        # The lean is that on the sign, not in the band the maps hold every face in: the same picture is a wide sign's
+        # face, where its lines lean a third as far, and a tall sign's, where they lean three times as far.
+        square = np.asarray(lined(3).crop((40, 50, 360, 150)).resize((300, 300)), float) / 255
+        self.assertLess(abs(signs.lean(square, 3.0)[0]), abs(signs.lean(square, 1 / 3)[0]))
+        self.assertLess(abs(signs.lean(square, 3.0)[0]), signs.LEAN); self.assertGreaterEqual(abs(signs.lean(square, 1 / 3)[0]), signs.LEAN)
+        # A picture drawn at an angle and cut as a rectangle rises at its top and falls at its foot: the halves are read too.
+        keystone = Image.new('RGB', (400, 400), (30, 34, 48)); draw = ImageDraw.Draw(keystone)
+        for row, rise in ((80, 14), (130, 14), (270, -14), (320, -14)):
+            draw.line([(20, row + rise / 2), (380, row - rise / 2)], fill=(235, 235, 240), width=6)
+        self.assertGreaterEqual(abs(signs.lean(np.asarray(keystone, float) / 255)[0]), signs.LEAN)
+        self.assertEqual(signs.lean(np.ones((4, 400, 3)), 100.0), (0.0, 1.0))  # too thin to read
+        # A steep lean is found (the search stopped at five degrees, where an eight-degree lean sharpened too little), and
+        # a wide face is read by its short side with nothing brought in from outside it by the shear.
+        steep = Image.new('RGB', (600, 300), (30, 34, 48)); draw = ImageDraw.Draw(steep)
+        for row in (90, 150, 210):
+            draw.line([(30, row + 40), (570, row - 40)], fill=(235, 235, 240), width=6)  # 8.4 degrees
+        self.assertGreater(abs(signs.lean(np.asarray(steep, float) / 255)[0]), 7.0)
+        wide = Image.new('RGB', (1160, 200), (30, 34, 48)); draw = ImageDraw.Draw(wide)
+        for row in (70, 130):
+            draw.line([(40, row + 40), (1120, row - 40)], fill=(235, 235, 240), width=8)  # 4.2 degrees on a 5.8:1 face
+        self.assertGreaterEqual(abs(signs.lean(np.asarray(wide, float) / 255)[0]), 3.5)
+        self.assertGreaterEqual(abs(signs.lean(np.asarray(wide.resize((1500, 100)), float) / 255)[0]), signs.LEAN)  # 15:1, still read
 
     def test_a_neon_sign_with_no_bright_tubes_is_refused(self):
         """A sign lit as neon glows only where its face is bright and coloured. One with pale lettering alone stood

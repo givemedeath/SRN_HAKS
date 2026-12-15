@@ -71,8 +71,16 @@ FIREARM_EFFECTS = 'docs/items/firearm-fx-pilot.md (muzzle flash and casing emitt
 GROUP_SIZE = 5                 # reviewer tags end in one digit 0-4 (sw<N>_m<i>)
 # Reviewer rows of the comparison area, (male y, female y): the southern row (sw3_ to sw7_), then the sw1_ and sw2_
 # rows, which hold five pairs each and have room for more. New groups fill them in this order (user, 2026-11-13:
-# "Fill sw1_/sw2_ rows" once the southern row was full).
-ROWS = ((5.0, 9.0), (15.0, 19.0), (27.0, 31.0))
+# "Fill sw1_/sw2_ rows" once the southern row was full). With all three full at 21 pairs (wave 10, 2026-12-11) new rows
+# go north of the inspection spot c.nss's Arrange() jumps a selected pair to (INSPECTION, the player behind them): 16 m
+# past the third row, two steps clear of the spot (parked reviewers stand still; only the selected pair walks, south
+# from the spot), then 12 m apart as before, inside the 80 m area. The inspection camera looks north over them (CAMERA), so a northern row starts outside its view.
+ROWS = ((5.0, 9.0), (15.0, 19.0), (27.0, 31.0), (47.0, 51.0), (59.0, 63.0), (71.0, 75.0))
+INSPECTION = ((10.8, 39.0), (13.2, 39.0), (12.0, 37.0))   # c.nss: the male, the female and the player
+# c.nss SetCameraFacing(90.0,5.5,65.0) from the player: 5.5 m back at 65 degrees, facing north; a spot is in view when it
+# lies north of the camera within CAMERA_SPREAD (tan of the half view angle, 45 degrees) of its line, plus half a step.
+CAMERA = (12.0, round(37.0 - 5.5 * math.sin(math.radians(65.0)), 2))
+CAMERA_SPREAD = 1.0
 ROW_Y = {'m': ROWS[0][0], 'f': ROWS[0][1]}   # the southern row
 ROW_START = 5.0
 ROW_STEP = 3.5
@@ -361,15 +369,21 @@ def plan_pairs(creatures, packages, area_width, area_height=None, obstacles=()):
     """New reviewer tags and positions: groups of up to five after the last group. Each group stands together in the
     first row (ROWS order) with room for all of it, after that row's last reviewer. A row is skipped when it lies
     past the area's far edge, or when any of the group's spots is within half a step of another object
-    (`obstacles`: (x, y) of the area's placeables, doors, triggers, waypoints, stores and other creatures)."""
+    (`obstacles`: (x, y) of the area's placeables, doors, triggers, waypoints, stores and other creatures), or when it
+    is in the inspection camera's view (CAMERA): an empty northern row starts past it."""
     groups = groups_of(c['Tag']['value'] for c in creatures)
     placed = [c for c in creatures if REVIEWER.match(c['Tag']['value'])]
     require(placed, 'No reviewers are placed in the comparison area to continue from')
+    seen = lambda x, y: y > CAMERA[1] and abs(x - CAMERA[0]) < (y - CAMERA[1]) * CAMERA_SPREAD + ROW_STEP / 2
+    def first_clear(row):                            # an empty row's first spot: the first one out of the camera's view
+        x = ROW_START
+        while any(seen(x, y) for y in row): x += ROW_STEP
+        return x
     free = {}
     for male, female in ROWS:
         xs = [c['XPosition']['value'] for c in placed if c['YPosition']['value'] in (male, female)]   # either line
-        free[male, female] = max(xs) + ROW_STEP if xs else ROW_START
-    clear = lambda x, y: all(math.hypot(x - ox, y - oy) >= ROW_STEP / 2 for ox, oy in obstacles)
+        free[male, female] = max(xs) + ROW_STEP if xs else first_clear((male, female))
+    clear = lambda x, y: not seen(x, y) and all(math.hypot(x - ox, y - oy) >= ROW_STEP / 2 for ox, oy in obstacles)
     def fits(row, size):
         xs = [free[row] + ROW_STEP * i for i in range(size)]
         return (xs[-1] <= area_width - ROW_STEP and (area_height is None or max(row) <= area_height - ROW_STEP)

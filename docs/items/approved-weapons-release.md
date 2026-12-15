@@ -399,15 +399,17 @@ For each item, the command:
 4. **Extends the table only when needed.** If an appearance number is above its row's `MaxRange`, only that token in
    `srn_2da/baseitems.2da` changes. A longer number takes the padding after it, and no other byte of the table moves.
 5. **Adds reviewers.** It adds a male and a female reviewer per item to `test-modules/weapon-waves` in groups of five
-   (`sw8_`, `sw9_`). Each group stands together, 3.5 m apart, after the last reviewer of the first row with room for
-   all of it: the southern row (`sw3_` to `sw7_`, y 5/9, one more pair fits), then the `sw1_` row (y 15/19) and the
-   `sw2_` row (y 27/31), with room for ten more pairs each after their five (user, 2026-11-13: "Fill sw1_/sw2_
-   rows"). Reviewers are copied from the last group's first pair with only tag, name and position changed. The command
+   (`sw17_`, `sw18_`). Each group stands together, 3.5 m apart, after the last reviewer of the first row with room for
+   all of it: the southern row (`sw3_` to `sw7_`, y 5/9), then the `sw1_` row (y 15/19) and the `sw2_` row
+   (y 27/31) (user, 2026-11-13: "Fill sw1_/sw2_ rows"). Those three were full at 21 pairs in wave 10, so new rows
+   go north of the inspection spot (y 39, where `c.nss` brings the selected pair): y 47/51, then 59/63 and 71/75.
+   The inspection camera looks north over them, so an empty northern row starts east of its view (`sw17_` begins at
+   x 33). Reviewers are copied from the last group's first pair with only tag, name and position changed. The command
    also adds the equip lines to `sw2_enter.nss` and regenerates
    `sw_pairs.nss`, the pair table `c.nss` and `sw_review.nss` include. Then it recompiles the module scripts. Before
    anything is written (and in `--dry-run`, as `plannedReviewers` and `plannedReviewerPositions`) it refuses if no
    row has room for a group (a row past the area's edge, or with any other object within half a step of a spot, is
-   skipped), or past group `sw99_`. The selector reads a group up to the tag's first underscore (it read only the
+   skipped, and so is any spot in the inspection camera's view), or past group `sw99_`. The selector reads a group up to the tag's first underscore (it read only the
    first four characters, `sw1_` to `sw9_`, until wave 6 needed `sw10_`). A firearm package (`firearm-package-*`) is published with its carrier's ammunition for the reviewers and, with `--effects ITEM=DIR`, its firing-effect models. A thrown weapon (its base item names its own row as `RangedWeapon`) is published like a blade, with a stack of 20 for the player and each reviewer. Other ranged weapons are refused: a bow's equip lines are written by hand.
    So are items that are not three-part (b/m/t) models or cannot go in the right hand, such as shields.
 6. **Rebuilds and verifies.** It rebuilds `srn_weapon`, `srn_2da` and the comparison module. It checks that each
