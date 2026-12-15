@@ -5328,7 +5328,7 @@
    "madeBy": "envkit",
    "source": "tools/envkit/sets/talismonger-game.json",
    "provenance": "Talismonger and Spiritech magic props through Meshy (`srn_envprop`, `srn_2da`; 2026-12-14)",
-   "added": "2026-12-15",
+   "added": "2026-12-14",
    "blueprint": "ek_tm_door",
    "category": 217
   },
@@ -5345,7 +5345,7 @@
    "madeBy": "envkit",
    "source": "tools/envkit/sets/talismonger-game.json",
    "provenance": "Talismonger and Spiritech magic props through Meshy (`srn_envprop`, `srn_2da`; 2026-12-14)",
-   "added": "2026-12-15",
+   "added": "2026-12-14",
    "blueprint": "ek_tm_counter",
    "category": 218
   },
@@ -5362,7 +5362,7 @@
    "madeBy": "envkit",
    "source": "tools/envkit/sets/talismonger-game.json",
    "provenance": "Talismonger and Spiritech magic props through Meshy (`srn_envprop`, `srn_2da`; 2026-12-14)",
-   "added": "2026-12-15",
+   "added": "2026-12-14",
    "blueprint": "ek_tm_case",
    "category": 218
   },
@@ -5379,7 +5379,7 @@
    "madeBy": "envkit",
    "source": "tools/envkit/sets/talismonger-game.json",
    "provenance": "Talismonger and Spiritech magic props through Meshy (`srn_envprop`, `srn_2da`; 2026-12-14)",
-   "added": "2026-12-15",
+   "added": "2026-12-14",
    "blueprint": "ek_tm_sigil",
    "category": 218
   },
@@ -5391,7 +5391,7 @@
    "madeBy": "envkit",
    "source": "tools/envkit/sets/talismonger-game.json",
    "provenance": "Talismonger and Spiritech magic props through Meshy (`srn_envprop`, `srn_2da`; 2026-12-14)",
-   "added": "2026-12-15",
+   "added": "2026-12-14",
    "blueprint": "ek_tm_sign",
    "category": 208
   },
@@ -5403,7 +5403,7 @@
    "madeBy": "envkit",
    "source": "tools/envkit/sets/talismonger-game.json",
    "provenance": "Talismonger and Spiritech magic props through Meshy (`srn_envprop`, `srn_2da`; 2026-12-14)",
-   "added": "2026-12-15",
+   "added": "2026-12-14",
    "blueprint": "ek_tm_reagent",
    "category": 218
   },
@@ -5420,7 +5420,7 @@
    "madeBy": "envkit",
    "source": "tools/envkit/sets/spiritech-facility-game.json",
    "provenance": "Talismonger and Spiritech magic props through Meshy (`srn_envprop`, `srn_2da`; 2026-12-14)",
-   "added": "2026-12-15",
+   "added": "2026-12-14",
    "blueprint": "ek_st_dais",
    "category": 218
   },
@@ -5437,7 +5437,7 @@
    "madeBy": "envkit",
    "source": "tools/envkit/sets/spiritech-facility-game.json",
    "provenance": "Talismonger and Spiritech magic props through Meshy (`srn_envprop`, `srn_2da`; 2026-12-14)",
-   "added": "2026-12-15",
+   "added": "2026-12-14",
    "blueprint": "ek_st_focus",
    "category": 218
   },
@@ -5454,7 +5454,7 @@
    "madeBy": "envkit",
    "source": "tools/envkit/sets/spiritech-facility-game.json",
    "provenance": "Talismonger and Spiritech magic props through Meshy (`srn_envprop`, `srn_2da`; 2026-12-14)",
-   "added": "2026-12-15",
+   "added": "2026-12-14",
    "blueprint": "ek_st_pylons",
    "category": 218
   },
@@ -5471,7 +5471,7 @@
    "madeBy": "envkit",
    "source": "tools/envkit/sets/spiritech-facility-game.json",
    "provenance": "Talismonger and Spiritech magic props through Meshy (`srn_envprop`, `srn_2da`; 2026-12-14)",
-   "added": "2026-12-15",
+   "added": "2026-12-14",
    "blueprint": "ek_st_desk",
    "category": 218
   },
@@ -5488,7 +5488,7 @@
    "madeBy": "envkit",
    "source": "tools/envkit/sets/spiritech-facility-game.json",
    "provenance": "Talismonger and Spiritech magic props through Meshy (`srn_envprop`, `srn_2da`; 2026-12-14)",
-   "added": "2026-12-15",
+   "added": "2026-12-14",
    "blueprint": "ek_st_chamber",
    "category": 218
   },
@@ -5505,7 +5505,7 @@
    "madeBy": "envkit",
    "source": "tools/envkit/sets/spiritech-facility-game.json",
    "provenance": "Talismonger and Spiritech magic props through Meshy (`srn_envprop`, `srn_2da`; 2026-12-14)",
-   "added": "2026-12-15",
+   "added": "2026-12-14",
    "blueprint": "ek_st_bench",
    "category": 218
   },
@@ -5522,7 +5522,7 @@
    "madeBy": "envkit",
    "source": "tools/envkit/sets/spiritech-facility-game.json",
    "provenance": "Talismonger and Spiritech magic props through Meshy (`srn_envprop`, `srn_2da`; 2026-12-14)",
-   "added": "2026-12-15",
+   "added": "2026-12-14",
    "blueprint": "ek_st_console",
    "category": 218
   }
