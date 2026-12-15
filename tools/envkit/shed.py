@@ -27,7 +27,7 @@ outside. A gable wall states the corners of its rectangle alone, eave to foot: t
 the same plane on up to the ridge, and may state its `peak`, the point of the picture where the roof lines meet, to
 steady that. A face without corners is the whole subject of its picture (a flat elevation on a
 plain ground). A square-on picture is drawn at its face's measures: one more than `STRETCH` off its proportions is
-refused, unless the face states the `stretch` it was seen and accepted with (the hangar's side wall, 0.13)."""
+refused, unless the face states the `stretch` it was seen and accepted with (`"stretch": 0.13`; no shipped face states one)."""
 import argparse
 import hashlib
 import json

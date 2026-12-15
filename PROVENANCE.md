@@ -1864,14 +1864,20 @@ to Meshy. Both carry maps of 2048 pixels (66 a metre; user, 2026-12-11, of a 409
 map would have needed a size exception: "Drop").
 
 The four pictures, by sha256: front `d2492cd0d951bb9064cdcf0bac47ef3ed012b97a00dbce1e4c67fa8099455bec` and rear
-`b889643bb4cc757aa5c4d15d8184d716b454c39c75211d49cee2952e3db5bbd8` (the review file's), side `hangar-side.png`
-(2172 x 724) `e2597ebe4a8ce4d776ff3feaa99200faf9ad34ca1a26844c5654b7045ff3908b` and roof `hangar-roof.png`
+`b889643bb4cc757aa5c4d15d8184d716b454c39c75211d49cee2952e3db5bbd8` (the review file's), side `hangar-side-v2.png`
+(2172 x 724) `4e283b0dccb4d81313434bd1c079f6869b4042716bdfa03542b12041f791c2a6` and roof `hangar-roof.png`
 (1821 x 864) `7544bb7f600ebb410fc9179bb9299cbee4fb26e73238c1651db2843c74513bd7`. The model folder built from them
 (4096 pixels, 131.2 a metre, before the game step halves its maps): `model.glb`
 `2d6ab1ede438a51394a87b9ece71132ff2e4ce5f50c51d76315990a9f1c75002`, colour
-`61875856497b26b96053dbf4b7ddcae7b5779bd038a609658d811b3f9395b55e`, relief
-`1a71acaf43cb1fe2754d874df51ad7ffe75cdb3fb85d586450bd382f97907de6`; the builder gives the same again from the same
+`88dc853df60f4895a597a08eef327e17cb6fcb7228f64e388b599737a1618f21`, relief
+`2a965bd62c08d11d78ed6e426af881b7d188b433aa1a15a768db0082cc7ac45e`; the builder gives the same again from the same
 pictures (checked 2026-12-11).
+
+The side wall was drawn again on 2026-12-15 (user: "Yes, fix hangar"): the first drawing was 12.5% too wide for its
+18 by 5.7 m face and was squeezed onto it; `hangar-side-v2.png` is 5% off, inside the builder's limit of 8%. The
+hashes here are the new drawing's and the fourth build's. The hangar was built and installed again from it and seen
+again in the client that day: the placeable by day from the front, the rear and the side, and the group walked in
+the city tileset with five walkers, none short.
 
 The maps were made again the same day after a review: the first build left a white line of the rear picture's
 background, about 4 cm wide, along the rear gable's rakes, and the builder now fills over background left under a
@@ -1919,8 +1925,8 @@ by about a quarter, and the block's roof was 8% off. The hashes above are the ne
 picture more than 8% off its face's proportions. The wing and the block were built and installed again from them
 and seen again in the client (placeable by day, group walked in the city tileset). Measured with the builder's own
 rule the same day, the customs building's end wall was 13% too wide for its face: it is painted from the same drawing
-without its narrow end panels (4%), and that building built, installed and seen again too. The hangar's side wall
-is 12.5% too wide for its 18 by 5.7 m face; its shipped maps stay, and its set states that stretch.
+without its narrow end panels (4%), and that building built, installed and seen again too. The hangar's side wall,
+12.5% too wide for its 18 by 5.7 m face, was drawn again on 2026-12-15 (its own section above).
 
 Checked in the client on 2026-12-11: each placeable by day from the front, the rear and the side (the plaque hung
 over two figures), and each group in the city tileset with walkers sent to its door and round it, none short. Not

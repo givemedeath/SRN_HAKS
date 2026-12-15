@@ -437,8 +437,8 @@ a placeable (`…x`). What they taught:
   by the picture's size: its margins hid 13% on the customs building's end wall, which is painted from its drawing
   without the narrow end panels (stated corners). A drawing a little too long can lose its ends that way; one too
   short is drawn again or the building's measure fitted to it (the apartment block is 12.2 m deep for that). A
-  stretch that was seen in the game and kept is stated on the face (`"stretch": 0.13`, the hangar's side wall,
-  shipped before the rule), so the set still builds.
+  stretch that was seen in the game and kept is stated on the face (`"stretch": 0.13`), so the set still builds; no
+  shipped face states one (the hangar's side wall, 12.5% too wide, was drawn again on 2026-12-15 instead).
 - A wall that reaches its face's ends keeps them: the sideways fill once drew every row in a hundredth from both
   ends, which smeared the ends of the wing's walls.
 - `check props` takes one building at a time ("do not fit one row"), and `check group` asks for the group to be
