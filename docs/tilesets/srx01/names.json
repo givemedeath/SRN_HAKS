@@ -2222,7 +2222,7 @@
   "categories": [
    {
     "name": "Signs and Screens",
-    "blueprints": 86
+    "blueprints": 87
    },
    {
     "name": "Lights",
@@ -2258,11 +2258,11 @@
    },
    {
     "name": "Building Parts",
-    "blueprints": 32
+    "blueprints": 33
    },
    {
     "name": "Shop and Workshop Fittings",
-    "blueprints": 85
+    "blueprints": 96
    }
   ],
   "blueprints": [
@@ -3851,6 +3851,71 @@
    {
     "resref": "ek_tm_circle",
     "name": "Talismonger, Ritual Circle",
+    "to": "Shadowrun City > Shop and Workshop Fittings"
+   },
+   {
+    "resref": "ek_tm_door",
+    "name": "Talismonger, Warded Door",
+    "to": "Shadowrun City > Building Parts"
+   },
+   {
+    "resref": "ek_tm_counter",
+    "name": "Talismonger, Shop Counter",
+    "to": "Shadowrun City > Shop and Workshop Fittings"
+   },
+   {
+    "resref": "ek_tm_case",
+    "name": "Talismonger, Display Case",
+    "to": "Shadowrun City > Shop and Workshop Fittings"
+   },
+   {
+    "resref": "ek_tm_sigil",
+    "name": "Talismonger, Sigil Panel",
+    "to": "Shadowrun City > Shop and Workshop Fittings"
+   },
+   {
+    "resref": "ek_tm_sign",
+    "name": "Talismonger, Storefront Sign",
+    "to": "Shadowrun City > Signs and Screens"
+   },
+   {
+    "resref": "ek_tm_reagent",
+    "name": "Talismonger, Reagent Cabinet",
+    "to": "Shadowrun City > Shop and Workshop Fittings"
+   },
+   {
+    "resref": "ek_st_dais",
+    "name": "Spiritech, Ritual Dais",
+    "to": "Shadowrun City > Shop and Workshop Fittings"
+   },
+   {
+    "resref": "ek_st_focus",
+    "name": "Spiritech, Focus Case",
+    "to": "Shadowrun City > Shop and Workshop Fittings"
+   },
+   {
+    "resref": "ek_st_pylons",
+    "name": "Spiritech, Ward Pylons",
+    "to": "Shadowrun City > Shop and Workshop Fittings"
+   },
+   {
+    "resref": "ek_st_desk",
+    "name": "Spiritech, Reception Desk",
+    "to": "Shadowrun City > Shop and Workshop Fittings"
+   },
+   {
+    "resref": "ek_st_chamber",
+    "name": "Spiritech, Containment Chamber",
+    "to": "Shadowrun City > Shop and Workshop Fittings"
+   },
+   {
+    "resref": "ek_st_bench",
+    "name": "Spiritech, Enchanting Workbench",
+    "to": "Shadowrun City > Shop and Workshop Fittings"
+   },
+   {
+    "resref": "ek_st_console",
+    "name": "Spiritech, Hermetic Console",
     "to": "Shadowrun City > Shop and Workshop Fittings"
    },
    {
