@@ -3,6 +3,7 @@
   "prefix": "tm",
   "props": {
     "warded-door": {
+      "key": "tm-warded-door-a2",
       "triangles": 3000
     },
     "shop-counter": {
