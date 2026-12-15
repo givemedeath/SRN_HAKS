@@ -89,7 +89,7 @@ def unwrap(mesh,local,output):
                     'preserveAuthoredSeams':False,'samplingResolution':4096,
                     'elapsedSeconds':time.monotonic()-begun,'visualReview':'required'}
             write(output/'atlas.json',result,fresh=True)
-            return dict(mesh,uv=uv,chart_ids=chart_ids(uv),uv_pending_unwrap=False),result
+            return dict(mesh,uv=uv,chart_ids=chart_ids(uv,shared='vertex'),uv_pending_unwrap=False),result
         except Exception as exc:
             row.update(state='failed',error=str(exc));raise
         finally:write(output/'attempts.json',{'attempts':attempts,'elapsedSeconds':time.monotonic()-begun})

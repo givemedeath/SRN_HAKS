@@ -375,14 +375,14 @@ def plan_pairs(creatures, packages, area_width, area_height=None, obstacles=()):
     placed = [c for c in creatures if REVIEWER.match(c['Tag']['value'])]
     require(placed, 'No reviewers are placed in the comparison area to continue from')
     seen = lambda x, y: y > CAMERA[1] and abs(x - CAMERA[0]) < (y - CAMERA[1]) * CAMERA_SPREAD + ROW_STEP / 2
-    def start(row):                                  # an empty row's first spot: the first one out of the camera's view
+    def first_clear(row):                            # an empty row's first spot: the first one out of the camera's view
         x = ROW_START
         while any(seen(x, y) for y in row): x += ROW_STEP
         return x
     free = {}
     for male, female in ROWS:
         xs = [c['XPosition']['value'] for c in placed if c['YPosition']['value'] in (male, female)]   # either line
-        free[male, female] = max(xs) + ROW_STEP if xs else start((male, female))
+        free[male, female] = max(xs) + ROW_STEP if xs else first_clear((male, female))
     clear = lambda x, y: not seen(x, y) and all(math.hypot(x - ox, y - oy) >= ROW_STEP / 2 for ox, oy in obstacles)
     def fits(row, size):
         xs = [free[row] + ROW_STEP * i for i in range(size)]
