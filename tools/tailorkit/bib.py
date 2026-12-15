@@ -56,9 +56,45 @@ LEGS_TAKE = 0.97  # of the skirt's hold the thighs take, `LEGS_FROM` below the h
 LEGS_FROM = 0.30  # of the thigh, from the hip joint toward the knee: within it the thighs take over from the pelvis (sitting, at half
 # the thighs came through the skirt, 2026-12-05)
 LEGS_APART = 0.12  # of the distance between the hips: how soft the change from one thigh to the other across the middle
-LEATHER_APART = None  # over a stiff leather skirt, eased from one hip joint to the other instead, each thigh taking all of
-# its own side: softer in the middle, where wide legs (arms up) creased it. A logistic as soft (0.40) let the thighs
-# come through: inside them running, 6% of the Human male's skirt became 19% (bartender, 2026-12-09)
+HOLD_ROWS = (-0.45, 0.95)  # of the thigh, from the hip joint (0) to the knee (1): the heights of `HOLD`'s first and last rows
+HOLD_ROUND = np.radians(75)  # either side of the front: its last column
+HOLD_BACK = (np.radians(85), np.radians(110))  # round from the front, past the skirt's sides, it gives way to `LEGS_TAKE` (the ties)
+# How the skirt is held, rows down it and columns from the front round to the wearer's right: the pelvis's share, the
+# right thigh's and the left's (mirrored on the left). Found by descent over the 4 bones (2026-12-10): the skirt posed
+# standing, walking, running, arms up, sitting, crouching and fighting on six bodies, kept outside the trousers, near
+# the lap and little stretched. Each thigh taking its whole side from `LEGS_FROM` below the hip, the hem stood 10 cm
+# off the lap sitting and the sides came out behind crouching; it lies on the lap with the thighs taking over at the hip.
+HOLD = tuple(np.array(rows) for rows in ((  # the pelvis
+    (1.00, 1.00, 1.00, 1.00, 1.00, 1.00, 1.00),
+    (1.00, 1.00, 1.00, 1.00, 1.00, 1.00, 1.00),
+    (0.89, 0.88, 0.74, 0.50, 0.22, 0.28, 0.42),
+    (0.69, 0.44, 0.17, 0.01, 0.00, 0.00, 0.00),
+    (0.07, 0.00, 0.00, 0.00, 0.00, 0.03, 0.07),
+    (0.00, 0.00, 0.00, 0.00, 0.01, 0.07, 0.09),
+    (0.03, 0.00, 0.00, 0.00, 0.05, 0.08, 0.10),
+    (0.11, 0.04, 0.02, 0.05, 0.06, 0.09, 0.10),
+    (0.13, 0.07, 0.05, 0.05, 0.06, 0.09, 0.12),
+    (0.15, 0.15, 0.10, 0.09, 0.10, 0.12, 0.14)), (  # the right thigh
+    (0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00),
+    (0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00),
+    (0.06, 0.12, 0.24, 0.34, 0.37, 0.37, 0.33),
+    (0.15, 0.45, 0.67, 0.81, 0.82, 0.84, 0.88),
+    (0.47, 0.73, 0.83, 0.87, 0.88, 0.86, 0.85),
+    (0.50, 0.81, 0.91, 0.93, 0.93, 0.88, 0.87),
+    (0.48, 0.82, 0.90, 0.93, 0.91, 0.89, 0.87),
+    (0.44, 0.78, 0.87, 0.89, 0.91, 0.88, 0.88),
+    (0.43, 0.73, 0.85, 0.89, 0.90, 0.87, 0.86),
+    (0.42, 0.62, 0.76, 0.82, 0.85, 0.84, 0.83)), (  # the left thigh
+    (0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00),
+    (0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00),
+    (0.06, 0.00, 0.02, 0.16, 0.41, 0.35, 0.25),
+    (0.15, 0.11, 0.16, 0.19, 0.18, 0.16, 0.12),
+    (0.47, 0.27, 0.17, 0.13, 0.12, 0.10, 0.08),
+    (0.50, 0.19, 0.09, 0.07, 0.06, 0.05, 0.05),
+    (0.48, 0.18, 0.10, 0.07, 0.04, 0.03, 0.03),
+    (0.44, 0.18, 0.10, 0.06, 0.04, 0.03, 0.02),
+    (0.43, 0.19, 0.10, 0.06, 0.04, 0.03, 0.03),
+    (0.42, 0.24, 0.13, 0.09, 0.05, 0.04, 0.03))))
 
 
 def _sheet(build, outer, ways, role, edge='edge'):
@@ -438,22 +474,30 @@ def fallen(blender, v, f, marks, worn):
     return v, round(moved, 4)
 
 
-def weights(v, bones, apart=LEGS_APART):
+def weights(v, bones):
     """(vertices, `BONES`) the weight of each bone on each point: the chest above the waist, the pelvis at it, and below
-    it more and more the thighs toward the hem, each thigh the side it is on, both alike down the middle."""
+    it the pelvis and thighs as `HOLD` has them; behind, where no skirt hangs, more and more the thigh on its side."""
     v = np.asarray(v, float)
-    waist = float(np.asarray(bones['belt_g'])[2, 3])
+    centre = np.asarray(bones['belt_g'], float)[:3, 3]
+    waist = float(centre[2])
     hip, knee = float(np.asarray(bones['lthigh_g'])[2, 3]), float(np.asarray(bones['lshin_g'])[2, 3])
     left, right = float(np.asarray(bones['lthigh_g'])[0, 3]), float(np.asarray(bones['rthigh_g'])[0, 3])
-    torso = _smooth(waist - 0.01, waist + 0.04, v[:, 2])
+    torso = _smooth(waist - 0.01, waist + 0.04, v[:, 2])[:, None]
     down = np.clip((hip - v[:, 2]) / (LEGS_FROM * (hip - knee)), 0.0, 1.0)
-    legs = (1 - torso) * LEGS_TAKE * down * down * (3 - 2 * down)
-    across = (v[:, 0] - (left + right) / 2) / (right - left)
-    if apart is None:
-        to_right = _smooth(-0.5, 0.5, across)
-    else:
-        to_right = 1 / (1 + np.exp(-(v[:, 0] - (left + right) / 2) / (apart * (right - left))))
-    w = np.stack([torso, (1 - torso) - legs, legs * (1 - to_right), legs * to_right], axis=1)
+    legs = LEGS_TAKE * down * down * (3 - 2 * down)
+    to_right = 1 / (1 + np.exp(-(v[:, 0] - (left + right) / 2) / (LEGS_APART * (right - left))))
+    behind = np.stack([1 - legs, legs * to_right, legs * (1 - to_right)], axis=1)
+    around = np.arctan2(v[:, 0] - centre[0], v[:, 1] - centre[1])
+    rows, columns = HOLD[0].shape
+    at = ((hip - v[:, 2]) / (hip - knee) - HOLD_ROWS[0]) / (HOLD_ROWS[1] - HOLD_ROWS[0]) * (rows - 1)
+    row, column = np.clip(at, 0.0, rows - 1), np.clip(np.abs(around) / HOLD_ROUND * (columns - 1), 0.0, columns - 1)
+    r, c = np.minimum(row.astype(int), rows - 2), np.minimum(column.astype(int), columns - 2)
+    fr, fc = row - r, column - c
+    pelvis, near, far = ((1 - fr) * ((1 - fc) * t[r, c] + fc * t[r, c + 1]) + fr * ((1 - fc) * t[r + 1, c] + fc * t[r + 1, c + 1]) for t in HOLD)
+    before = np.stack([pelvis, np.where(around >= 0, near, far), np.where(around >= 0, far, near)], axis=1)
+    back = _smooth(*HOLD_BACK, np.abs(around))[:, None]
+    below = (1 - back) * before + back * behind
+    w = np.concatenate([torso, (1 - torso) * below[:, [0, 2, 1]]], axis=1)
     w = np.where(w < 0.01, 0.0, w)
     return w / w.sum(axis=1, keepdims=True)
 
@@ -656,13 +700,13 @@ COATED_DARK = 0.6  # its coated face's shade against the canvas's: drawn darker 
 
 
 def write_belt(xatlas, ascii_dir, resources, body, number, apron, belt, bones, wear=0.5, apron_ao=None, belt_ao=None, dirt=0.0, coated=False,
-               channels=BELT_CHANNELS, towel_skinned=False, apart=LEGS_APART):
+               channels=BELT_CHANNELS, skinned=False):
     """Lay out, paint and write the belt part (`number`) that carries the apron and the utility belt together (user,
     2026-12-05: so the neck slot is free for headgear): the belt's pieces rigid on the belt bone, the apron a skin
     weighted to `BONES` (it follows the chest, pelvis and thighs), both on one texture laid out together, each sheet's
     inside sharing its outside's (`laid_out`). `apron` and `belt` are (vertices, faces, roles, marks) as `made` and
     `utility.made` give them; `belt` None writes the apron alone (its own variant, user 2026-12-07), its knot behind the
-    rigid mesh then. `coated` paints it as the splash-resistant apron (`paint`). Returns (name, triangles)."""
+    rigid mesh then. `skinned` weights the whole belt as the apron under it, its towel too. `coated` paints it as the splash-resistant apron (`paint`). Returns (name, triangles)."""
     from . import utility
     from tools.armorkit import seams
     av, af, ar, am = apron
@@ -701,7 +745,8 @@ def write_belt(xatlas, ascii_dir, resources, body, number, apron, belt, bones, w
     # the three meshes: the belt's pieces rigid, the apron a skin, the towel a danglymesh; each its own points
     laid_roles = roles_of(f, roles, mapping, laid)
     is_towel = laid_roles == BELT_ROLES + utility.ROLES.index('towel')
-    is_belt = (laid_roles >= BELT_ROLES) & ~is_towel | (laid_roles == ROLES.index('knot'))  # the knot behind rides the belt bone
+    worn_belt = (laid_roles >= BELT_ROLES) & ~is_towel
+    is_belt = worn_belt | (laid_roles == ROLES.index('knot'))  # the knot behind rides the belt bone
 
     def mesh(chosen):
         faces = laid[chosen]
@@ -710,14 +755,19 @@ def write_belt(xatlas, ascii_dir, resources, body, number, apron, belt, bones, w
         index[used] = np.arange(len(used))
         p, n = to_part(v[mapping][used], normals[mapping][used])
         return (p, index[faces], uvs[used], n), used
+    # `skinned`: the belt and its towel weighted as the apron under them. Rigid, the strap tilted off the apron's waistband
+    # standing, dark between the two behind (the stance turns the belt's bone 10 degrees off the pelvis, 2026-12-10), and
+    # the walking thigh pushed the skirt through the towel (the bartender, 2026-12-09)
     rigid, _ = mesh(is_belt)
-    skin, used = mesh((laid_roles < BELT_ROLES) & ~is_belt | is_towel & towel_skinned)  # `towel_skinned`: weighted as the skirt
-    # under it, so the thigh that moves the skirt moves it too (over a leather apron, the bartender 2026-12-09)
+    if skinned and worn_belt.any():
+        (p, faces, uv, n), _ = mesh(worn_belt & (np.arange(len(laid)) == np.flatnonzero(worn_belt)[0]))
+        rigid = (p * 1e-3, faces, uv, n)  # the part's rigid mesh kept, out of sight at the middle of the waist
+    skin, used = mesh((laid_roles < BELT_ROLES) & ~is_belt | (worn_belt | is_towel) & skinned)
     dangly = None
-    if is_towel.any() and not towel_skinned:
+    if is_towel.any() and not skinned:
         towel, towel_used = mesh(is_towel)
         dangly = (towel + (towel_held(v[mapping][towel_used], bm['towel']),), utility.TOWEL_SWING[1:])
-    text = model_text(name, rigid, skin, weights(v[mapping][used], bones, apart), dangly=dangly)
+    text = model_text(name, rigid, skin, weights(v[mapping][used], bones), dangly=dangly)
     (Path(ascii_dir) / (name + '.mdl')).write_text(text, encoding='cp1252', newline='\n')
     (Path(ascii_dir) / (name + '.plt')).write_bytes(export.tint(np.round(shade).astype(int), layer))
     shutil.copyfile(Path(ascii_dir) / (name + '.plt'), Path(resources) / (name + '.plt'))
