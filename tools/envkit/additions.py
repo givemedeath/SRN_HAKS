@@ -175,7 +175,9 @@ def command_install(args):
     for name, (first, number) in numbers.items():  # refused here too, before anything is copied, if the catalog says otherwise
         old = [entry for entry in data['tileGroups'] if (entry['tileset'], entry['group']) == (name, number)]
         for entry in old:
-            entry.update({**by, 'source': origin['source']})  # in its place, as its lights are; the set is the one it was built from, which `stale` reads
+            entry.update(by)  # in its place, as its lights are
+            if (repo / origin['source']).is_file():  # the set it was built from, which `stale` reads: one outside the repository has only its name, and the entry keeps the set it had
+                entry['source'] = origin['source']
         core = {'tileset': name, 'group': number, 'name': tiles['group'], 'label': tiles['label'], 'rows': made['rows'], 'columns': made['columns'],
                 'tiles': [first + index for index in range(len(made['tiles']))], 'models': [one['model'] for one in made['tiles']], 'pack': args.pack}
         require(name in data['baseline']['tilesets'], f'The catalog has no baseline for {name}: add its imported tile and group counts first')

@@ -756,6 +756,12 @@ class TileTests(unittest.TestCase):
             (built / 'report.json').write_text(json.dumps(made), encoding='utf-8'); (repo / 'sets' / 'shop.json').rename(repo / 'sets' / 'store.json'); run(models='store.json')
             self.assertEqual(catalog.load(listed)['tileGroups'][0]['source'], 'sets/store.json'); self.assertEqual(catalog.load(listed)['tileGroups'][0]['built'], said)
             self.assertEqual(additions.stale(repo, 'no-such-branch', 'docs/catalog.json'), [])
+            with tempfile.TemporaryDirectory() as elsewhere:  # from a copy of the set outside the repository, which has only a name to give: the entry keeps its set
+                (Path(elsewhere) / 'copy.json').write_bytes((repo / 'sets' / 'store.json').read_bytes())
+                with contextlib.redirect_stdout(io.StringIO()):
+                    additions.command_install(argparse.Namespace(models=str(Path(elsewhere) / 'copy.json'), built=str(repo / 'built'), model='ek_test', repo=str(repo), pack='tiles',
+                                                                 dark_pack='shared', catalog='docs/catalog.json', provenance=None))
+            self.assertEqual(catalog.load(listed)['tileGroups'][0]['source'], 'sets/store.json'); self.assertEqual(additions.stale(repo, 'no-such-branch', 'docs/catalog.json'), [])
 
     def test_the_palette_offers_the_group_among_the_groups_once(self):
         document = {'MAIN': {'value': [{'ID': {'value': 0}, 'LIST': {'value': []}}, {'ID': {'value': 1}, 'LIST': {'value': []}}]}}

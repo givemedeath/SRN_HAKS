@@ -656,10 +656,9 @@ pictures) and which converter built it (`tools/envkit/convert.py`, `glow.py`, `t
 build of another set or converter than the checkout's, or one that does not say, and enters both in the group's
 catalog entry (`built`). After that every such group is held to its set as it stands, in the helper tests too. A
 group this branch installs is also held to the converter: built after the branch's last own change to it, one
-still uncommitted in the working tree included. That
-half needs `origin/main`, which the continuous integration's checkouts lack, so run it here before the pull
-request. A merge of main that moves the converter asks no rebuild; a change to the converter made by hand inside a
-merge commit is not seen.
+still uncommitted in the working tree included. That half needs `origin/main`, which the continuous integration's
+checkouts lack, so run it here before the pull request. A merge of main that moves the converter asks no rebuild; a
+change to the converter made by hand inside a merge commit is not seen.
 A build says both as they were when it started, so do not expect an edit made while it ran to be in it. A new set
 whose group says what built it is named in `BUILT_SETS` of `tools/envkit/test_catalog.py` (the test asks for it),
 so that a change to the set alone runs the check online; then write the test-impact catalog again
