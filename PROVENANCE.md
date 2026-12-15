@@ -1739,7 +1739,7 @@ were not put out by script.
 ## Talismonger and Spiritech magic props through Meshy (`srn_envprop`, `srn_2da`; 2026-12-14)
 
 The thirteen props of the two magic sheets that waited for Meshy (section below) join `srn_envprop`, each with a row
-appended to `srn_2da/placeables.2da` (23123-23135); no existing row moves or is relabelled. Six are from the
+appended to `srn_2da/placeables.2da` (23127-23139); no existing row moves or is relabelled. Six are from the
 Talismonger sheet (52): warded door `ek_tm_door`, shop counter `ek_tm_counter`, display case `ek_tm_case`, sigil
 panel `ek_tm_sigil`, storefront sign `ek_tm_sign` and reagent cabinet `ek_tm_reagent`. Seven are from the Spiritech
 sheet (22): ritual dais `ek_st_dais`, focus case `ek_st_focus`, ward pylons `ek_st_pylons`, reception desk
@@ -1892,25 +1892,75 @@ to Meshy. Both carry maps of 2048 pixels (66 a metre; user, 2026-12-11, of a 409
 map would have needed a size exception: "Drop").
 
 The four pictures, by sha256: front `d2492cd0d951bb9064cdcf0bac47ef3ed012b97a00dbce1e4c67fa8099455bec` and rear
-`b889643bb4cc757aa5c4d15d8184d716b454c39c75211d49cee2952e3db5bbd8` (the review file's), side `hangar-side.png`
-(2172 x 724) `e2597ebe4a8ce4d776ff3feaa99200faf9ad34ca1a26844c5654b7045ff3908b` and roof `hangar-roof.png`
+`b889643bb4cc757aa5c4d15d8184d716b454c39c75211d49cee2952e3db5bbd8` (the review file's), side `hangar-side-v2.png`
+(2172 x 724) `4e283b0dccb4d81313434bd1c079f6869b4042716bdfa03542b12041f791c2a6` and roof `hangar-roof.png`
 (1821 x 864) `7544bb7f600ebb410fc9179bb9299cbee4fb26e73238c1651db2843c74513bd7`. The model folder built from them
 (4096 pixels, 131.2 a metre, before the game step halves its maps): `model.glb`
 `2d6ab1ede438a51394a87b9ece71132ff2e4ce5f50c51d76315990a9f1c75002`, colour
-`61875856497b26b96053dbf4b7ddcae7b5779bd038a609658d811b3f9395b55e`, relief
-`1a71acaf43cb1fe2754d874df51ad7ffe75cdb3fb85d586450bd382f97907de6`; the builder gives the same again from the same
-pictures (checked 2026-12-11).
+`88dc853df60f4895a597a08eef327e17cb6fcb7228f64e388b599737a1618f21`, relief
+`2a965bd62c08d11d78ed6e426af881b7d188b433aa1a15a768db0082cc7ac45e`; the builder gives the same again from the same
+pictures (checked 2026-12-11, and for the fourth build on 2026-12-15).
+
+The side wall was drawn again on 2026-12-15 (user: "Yes, fix hangar"): the first drawing was 12.5% too wide for its
+18 by 5.7 m face and was squeezed onto it; `hangar-side-v2.png` is 5% off, inside the builder's limit of 8%. The
+hashes here are the new drawing's and the fourth build's. The hangar was built and installed again from it and seen
+again in the client that day: the placeable by day from the front, the rear and the side, and the group walked in
+the city tileset with five walkers, none short.
 
 The maps were made again the same day after a review: the first build left a white line of the rear picture's
 background, about 4 cm wide, along the rear gable's rakes, and the builder now fills over background left under a
 roof line. A third build followed for the same reason: a white band along the front wall's foot and a white fleck at
-the rear peak, filled over as well. The hashes above are the third build's. Seen in the client with the third build's maps:
+the rear peak, filled over as well. The hashes listed then were the third build's (the fourth's replace them above). Seen in the client with the third build's maps:
 the placeable by day from the front, the rear and the side, beside the DocWagon wall sign of row 23059 (two
 distinct models from the one table), and the group in the city tileset with five walkers, none short.
 
 Checked in the client on 2026-12-11: the placeable by day from the front, the rear and the side, and the group in
 the city tileset with walkers sent to its door and round it. Not checked: the suburb tileset, the night, the door's
 transition and painting in the Toolset.
+
+## Three flat-roofed buildings and a snowflake plaque, built in code (`srn_t_common`, `srn_t_dgt04`, `srn_t_udp1`, `srn_envprop`, `srn_2da`; 2026-12-11)
+
+Three buildings of the redrawn wide scenes join the packs twice each, as the Centennial hangar did: as a tile group
+in `srn_t_common`, listed in the city and suburb tilesets and the unified set, with door type 58 at the front
+entrance, and as a placeable in `srn_envprop` with a row appended to `srn_2da/placeables.2da` and a blueprint offered
+through `srn_placeable`'s `placeablepalstd.itp`. They are the Centennial Airport customs and cargo building
+(`CA_Customs`, `ek_ca_cust`, 3 by 2 tiles, 29 by 14.5 m, 6.2 m high; placeable `ek_ca_custx`), one wing of Union
+Station (`US_Wing`, `ek_us_wing`, 3 by 2, 29 by 12 m, 9 m; `ek_us_wingx`) and the Olympic complex's athlete village
+block (`OC_Apartments`, `ek_oc_apts`, 3 by 2, 27 by 12.2 m, 16.4 m; `ek_oc_aptsx`), which is labelled as a plain
+apartment block and carries no emblem so that it serves other districts (user, 2026-12-11: "remove the snowflake
+from the building and do that as a prop instead. That building looks reusable as high econ area apartments"). The
+emblem is the placeable `ek_oc_snow`, a 1.6 m wall plaque hung 2.6 m up. The wing carries no CAS plaque (user,
+2026-12-11: "remove the CAS logo from the building"). No existing row or tile changes.
+
+Origin: the shapes are original work, built in code by `tools/envkit/shed.py` (a ridge level with the eave: a box of
+ten triangles) and, for the plaque, `tools/envkit/built.py` (a panel): no generated model goes into them. Their paint
+is pulled out of pictures drawn with OpenAI's image model through the Codex CLI from the operator's concept sheets
+(`49_centennial_airport.png`, `26_denver_union_station_cas_hub_border_and_transit_facility.png`, `50_denver_2072_winter_olympics_sports_complex.png`) by way
+of each building's front and rear references (`docs/envkit/reviews/2026-12-11-wide-scene-redraws.txt` records their
+hashes): for each building a flat square-on elevation of its front wall, its rear wall, one end wall (used on both
+ends) and its roof from above, and for the plaque one square-on drawing. The first builds pulled the fronts and
+rears straight out of the three-quarter references and were dropped: what has depth kept its perspective (user,
+2026-12-11: "there is a ton of skewing due to the angles of the reference images"). Roughness is one value and the
+relief map is worked out from the colour. Nothing was sent to Meshy. The buildings carry maps of 2048 pixels, the
+plaque 1024.
+
+The pictures, by sha256. Customs and cargo: `customs-cargo-wallfront.png` (2172 x 724) `04c03469c898b1ad9d22208f36e2d81a68545efecfac8273d0d78328632ff15d`, `customs-cargo-wallrear.png` (2172 x 724) `896030c8331bf82c551ab498dacb37bc9e51ffe57bf062e706bba6b04a4ea60b`, `customs-cargo-side.png` (1942 x 809) `5919a752c9f360d8d1d9c5af301528bdd95f132ed0bd757ff7af969a3a176b78`, `customs-cargo-roof.png` (1774 x 887) `d0f31dc54b053716056f9b5800936ba7f7d48716bf2388cd7529d2cb9f7d2937`. Station wing: `station-wing-wallfront-v2.png` (2172 x 724) `2667b456d66ae33df9bb5407909034e488a332be95ef4296c5578d60b514d135`, `station-wing-wallrear-v2.png` (2172 x 724) `960036acebda06884aa609f381d811b18b89655e039d9a5b7c73de3b76e43671`, `station-wing-side.png` (1448 x 1086) `a3e44e3385938d1bbfbd110c0d0955073c4ec1aa10e78eb7c730987a1abfae08`, `station-wing-roof-v2.png` (1949 x 807) `b6a26b352872befb0743ffd4c5f42ad0794310ae9e7e674a59fb292d3bee82f2`. Apartment block: `athlete-village-wallfront.png` (1586 x 992) `19cf69ff44a698363fa1497a5ed7f4669fb50f8cd44045dfd00ffd4496b0487e`, `athlete-village-wallrear.png` (1610 x 977) `8a89230ab69881c960b5357e1110b75addc0e86d715eb9b9067992722e9cc2b4`, `athlete-village-side-v3.png` (1254 x 1254) `4fb6e16a029c06242cbdc22843286179027df9cd97ab4bb07103e6ec621a3b7e`, `athlete-village-roof-v2.png` (1808 x 870) `d225e72661942d5c86f66d23ed0bc2c0bf972f229fc272405037d10da4a7c5e3`. Plaque: `snowflake-plaque.png` (1254 x 1254) `2bb6578430f0f87474aa9a71f1522aa7eb2920448e83288ec096b7fe2ab80a26`.
+
+Three of the pictures were drawn again on 2026-12-14 after a review: the apartment block's end wall had been drawn
+square for a wall of 13 by 16.4 m and the wing's roof 1.9 to 1 for 29 by 12 m, so each was stretched onto its face
+by about a quarter, and the block's roof was 8% off. The hashes above are the new drawings'; the block is built
+12.2 m deep, not 13, which fits its end wall and its roof to within 7%, and the builder now refuses a square-on
+picture more than 8% off its face's proportions. The wing and the block were built and installed again from them
+and seen again in the client (placeable by day, group walked in the city tileset). Measured with the builder's own
+rule the same day, the customs building's end wall was 13% too wide for its face: it is painted from the same drawing
+without its narrow end panels (4%), and that building built, installed and seen again too. The hangar's side wall,
+12.5% too wide for its 18 by 5.7 m face, was drawn again on 2026-12-15 (its own section above).
+
+Checked in the client on 2026-12-11: each placeable by day from the front, the rear and the side (the plaque hung
+over two figures), and each group in the city tileset with walkers sent to its door and round it, none short. Not
+checked: the suburb tileset, the night (painted lamps and windows do not light), the doors' transitions,
+painting in the Toolset, and the apartment block's roof, which at 16.4 m is above every view of those checks (the
+customs and wing roofs show in theirs); its mapping and proportions are checked by the builder alone.
 
 ## Envkit signs built in code (`srn_envprop`, `srn_2da`; 2026-12-11)
 
