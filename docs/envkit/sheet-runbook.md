@@ -697,8 +697,23 @@ Afterwards, and before a pull request:
 
 ```
 envkit packed --models ... [--built <root>/game<n> ...]
+envkit stale
 python tools/test_impact.py --changed <each changed file> ... --run
 ```
+
+`envkit stale` finds a tile group whose files in the packs are not what the repository now makes. A build's
+report says what it was built from (the model's set entry, those of the models placed in it and its livery
+pictures) and which converter built it (`tools/envkit/convert.py`, `glow.py`, `tile.py`). `envkit install` refuses a
+build of another set or converter than the checkout's, or one that does not say, and enters both in the group's
+catalog entry (`built`). After that every such group is held to its set as it stands, in the helper tests too. A
+group this branch installs is also held to the converter: built after the branch's last own change to it, one
+still uncommitted in the working tree included. That half needs `origin/main`, which the continuous integration's
+checkouts lack, so run it here before the pull request. A merge of main that moves the converter asks no rebuild; a
+change to the converter made by hand inside a merge commit is not seen.
+A build says both as they were when it started, so do not expect an edit made while it ran to be in it. A new set
+whose group says what built it is named in `BUILT_SETS` of `tools/envkit/test_catalog.py` (the test asks for it),
+so that a change to the set alone runs the check online; then write the test-impact catalog again
+(`python tools/test_impact.py --write-catalog tools/test-impact.json`).
 
 The second runs the helper tests the continuous integration will select for the change. `tools/Test-Repository.ps1`
 builds and verifies the packs and runs none of them.
@@ -942,6 +957,18 @@ spacing alone: `envkit onboard layout --set <set file>` writes it again as the k
   the game does not draw (fixed in `pressed`), and the board's texture cut into pieces along the old letters, whose
   edges blend with their neighbours at a distance. Give the sign a `board`. Judge it in the client, from the
   distance a player stands at, with the captures' contrast raised.
+- **A mark painted out on concrete shows as a lighter square by day** (the Ares triangle on the south-west barrier of
+  the same three, 2026-12-12: one flat grey on a weathered barrier, plain in the client and hardly seen in a render).
+  `paint` is for what has one colour of its own, a plate under an emblem or a lamp's lens. On a worn surface `copy`
+  the clean stretch of the same surface beside the mark over it: the grain and the wear carry across. `smooth` with
+  `tint` does not take off a mark as faint as that one, darker than the concrete and hardly more tinted. Keep the
+  copied box on the one face and no longer than the stretch copied from, or the stretch starts again inside it.
+- **A rebuild changes pictures its change never touched** (the same three, 2026-12-12: the barrier's rebuild also
+  changed the lit sign faces, because the pack merged the day before was built ahead of the converter's last fix).
+  Build and install again after the last change to the converter, before the client checks and the pull request:
+  `envkit install` now refuses a build made by another converter or from another set entry, and `envkit stale`
+  finds a group left behind (run it before the pull request: the converter half is not run by the checks online).
+  When a rebuild's pictures differ, find where (`glow.position_map` gives each texel's place).
 - **Streaks tear through a reskin's new lettering** (the same three, 2026-12-11: user, "still some defects with the
   signs"). The sides of the pressed letters are left as strips thinner than a texel of the retouching's map, which
   kept the old sign's colours. A decal is now also laid face by face at the picture's own size on whatever lies in

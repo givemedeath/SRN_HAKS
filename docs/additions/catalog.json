@@ -6232,7 +6232,11 @@
    "madeBy": "envkit",
    "source": "tools/envkit/sets/ares-depot-game.json",
    "provenance": "Ares Depot reskins: Eagle Security, Knight Errant and ZDF tile groups",
-   "added": "2026-12-11"
+   "added": "2026-12-11",
+   "built": {
+    "set": "ca521eaf0e75d31e",
+    "converter": "2c2a558e21d6defb"
+   }
   },
   {
    "tileset": "dgt04",
@@ -6274,7 +6278,11 @@
    "madeBy": "envkit",
    "source": "tools/envkit/sets/ares-depot-game.json",
    "provenance": "Ares Depot reskins: Eagle Security, Knight Errant and ZDF tile groups",
-   "added": "2026-12-11"
+   "added": "2026-12-11",
+   "built": {
+    "set": "122acad037f7d039",
+    "converter": "2c2a558e21d6defb"
+   }
   },
   {
    "tileset": "dgt04",
@@ -6316,7 +6324,11 @@
    "madeBy": "envkit",
    "source": "tools/envkit/sets/ares-depot-game.json",
    "provenance": "Ares Depot reskins: Eagle Security, Knight Errant and ZDF tile groups",
-   "added": "2026-12-11"
+   "added": "2026-12-11",
+   "built": {
+    "set": "fbf4325a5eee86a3",
+    "converter": "2c2a558e21d6defb"
+   }
   },
   {
    "tileset": "dgt04",
@@ -7001,7 +7013,11 @@
    "madeBy": "envkit",
    "source": "tools/envkit/sets/ares-depot-game.json",
    "provenance": "Ares Depot reskins: Eagle Security, Knight Errant and ZDF tile groups",
-   "added": "2026-12-11"
+   "added": "2026-12-11",
+   "built": {
+    "set": "ca521eaf0e75d31e",
+    "converter": "2c2a558e21d6defb"
+   }
   },
   {
    "tileset": "udp1",
@@ -7043,7 +7059,11 @@
    "madeBy": "envkit",
    "source": "tools/envkit/sets/ares-depot-game.json",
    "provenance": "Ares Depot reskins: Eagle Security, Knight Errant and ZDF tile groups",
-   "added": "2026-12-11"
+   "added": "2026-12-11",
+   "built": {
+    "set": "122acad037f7d039",
+    "converter": "2c2a558e21d6defb"
+   }
   },
   {
    "tileset": "udp1",
@@ -7085,7 +7105,11 @@
    "madeBy": "envkit",
    "source": "tools/envkit/sets/ares-depot-game.json",
    "provenance": "Ares Depot reskins: Eagle Security, Knight Errant and ZDF tile groups",
-   "added": "2026-12-11"
+   "added": "2026-12-11",
+   "built": {
+    "set": "fbf4325a5eee86a3",
+    "converter": "2c2a558e21d6defb"
+   }
   },
   {
    "tileset": "udp1",
