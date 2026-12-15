@@ -174,6 +174,24 @@ class StaleTests(unittest.TestCase):
                 self.assertNotEqual(additions.built_from({**models, 'ek_shop': {**models['ek_shop'], 'height': 5.0}}, 'ek_shop'), first)
                 (liveries / 'mark.png').write_bytes(b'two'); self.assertNotEqual(additions.built_from(models, 'ek_shop'), first)
 
+    def test_a_repository_is_held_to_its_own_livery_pictures(self):
+        """Another checkout than the one this runs from: its set is read against its pictures (review, 2026-12-15)."""
+        from unittest import mock
+        from . import additions, convert
+        with tempfile.TemporaryDirectory() as scratch:
+            repo = Path(scratch); liveries = repo / 'tools' / 'envkit' / 'sets' / 'liveries'; liveries.mkdir(parents=True); (repo / catalog.PATH).parent.mkdir(parents=True)
+            from PIL import Image
+            Image.new('RGB', (8, 4)).save(liveries / 'only-there.png'); self.assertFalse((convert.LIVERIES / 'only-there.png').exists())
+            box = [[0, 0, 0], [1, 1, 1]]
+            models = {'ek_shop': {'source': 'models/a', 'height': 4.0, 'measuredAt': 4.0, 'decal': [{'box': box, 'facing': [0, 1, 0], 'image': 'only-there.png'}],
+                                  'tiles': {'ground': 'pavement', 'group': 'Shop', 'label': 'Shop', 'sets': {'dgt04': 'Concrete'}}}}
+            (repo / GROUP['source']).write_text(json.dumps({'models': models}), encoding='utf-8'); kept = convert.LIVERIES
+            with mock.patch.object(convert, 'LIVERIES', liveries):
+                made = additions.built_from(convert.load_models(repo / GROUP['source']), 'ek_shop')
+            catalog.save(repo / catalog.PATH, {**empty(), 'tileGroups': [{**GROUP, 'built': {'set': made, 'converter': 'x'}}]})
+            self.assertEqual(additions.stale(repo, 'no-such-branch', catalog.PATH), []); self.assertEqual(convert.LIVERIES, kept)
+            Image.new('RGB', (8, 4), (9, 9, 9)).save(liveries / 'only-there.png'); self.assertEqual(len(additions.stale(repo, 'no-such-branch', catalog.PATH)), 1)
+
     def test_every_group_that_says_what_built_it_is_what_the_repository_now_makes(self):
         """The repository itself: each such group against its game set, and this branch's own against the converter
         where the checkout has origin/main (the continuous integration's sparse checkouts have not)."""

@@ -230,16 +230,22 @@ def stale(repo, base='origin/main', catalog_path='docs/additions/catalog.json'):
     liveries = repo / 'tools' / 'envkit' / 'sets' / 'liveries'  # the repository's own pictures, not those of the checkout this runs from
     now = [entry for entry in json.loads((repo / catalog_path).read_text(encoding='utf-8'))['tileGroups'] if 'built' in entry]
     found, sets = [], {}
-    for entry in now:
-        name = re.sub(r'_t\d\d$', '', entry['models'][0]); what = f"{entry['name']} in {entry['tileset']}"
-        if entry['source'] not in sets:
-            path = repo / entry['source']; sets[entry['source']] = convert.load_models(path) if path.is_file() else None
-        models = sets[entry['source']]
-        if models is None or name not in models:
-            found.append(f"{what} was built from {name} of {entry['source']}, which is no longer there")
-        elif _built_from(models, name, liveries) != entry['built']['set']:
-            found.append(f"what {entry['source']} makes {what} from has changed since it was built (the entry of {name}, a model placed in it or a livery picture): "
-                         'build it again (envkit tiles) and install it')
+    # The set is read against the pictures of the repository asked about (`load_models` looks for each decal's in
+    # `convert.LIVERIES`): one that has a livery picture this checkout lacks would be refused as a set.
+    kept = convert.LIVERIES; convert.LIVERIES = liveries if liveries.is_dir() else kept
+    try:
+        for entry in now:
+            name = re.sub(r'_t\d\d$', '', entry['models'][0]); what = f"{entry['name']} in {entry['tileset']}"
+            if entry['source'] not in sets:
+                path = repo / entry['source']; sets[entry['source']] = convert.load_models(path) if path.is_file() else None
+            models = sets[entry['source']]
+            if models is None or name not in models:
+                found.append(f"{what} was built from {name} of {entry['source']}, which is no longer there")
+            elif _built_from(models, name, convert.LIVERIES) != entry['built']['set']:
+                found.append(f"what {entry['source']} makes {what} from has changed since it was built (the entry of {name}, a model placed in it or a livery picture): "
+                             'build it again (envkit tiles) and install it')
+    finally:
+        convert.LIVERIES = kept
 
     def git(*words):  # (whether it failed, what it said)
         ran = _run(['git', '-C', repo, *words]); return ran.returncode != 0, ran.stdout
