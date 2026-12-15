@@ -143,7 +143,7 @@ TUBE = (0.5, 0.015, 0.005)  # (`apart`) each sleeve rebuilt above the first baff
 # the arm under it. The donor's sleeve runs into the trunk down the inside of the upper arm (half way on the Dwarves):
 # parted there and raised, the arms showed half a sleeve at the shoulder, thin, creased and jagged under the arm
 # (pfd0, pmd0, pmh0 client, 2026-12-11)
-BALL = (0.98, 0.004, 0.08, 1.0, 6, 0.12, 0.012)  # (`apart`) the shoulder built as the body's own is (user, 2026-12-15: "rebuild the
+BALL = (0.98, 0.004, 0.08, 1.0, 6, 0.12, 0.02)  # (`apart`) the shoulder built as the body's own is (user, 2026-12-15: "rebuild the
 # shoulders from the body's parts"): each sleeve ends in a ball centred on its shoulder joint, as the body's upper arm
 # does, the ball as wide as the sleeve and no less than what of the body's chest and upper arm, read to that share of
 # their points out past the joint, lies under it; the trunk's armhole is drawn in to metres inside the ball, over
@@ -1463,6 +1463,14 @@ def apart(vertices, faces, frames, bones, matrix, marks, under, rest, panel=PANE
             shirt = _reach(np.broadcast_to(joint, (len(some), 3)), ways[first:first + 128], *chest)
             drawn[some] = np.minimum(far[some], np.maximum(drawn[some], np.nan_to_num(shirt, nan=0.0) + ball[6]))
         vertices[trunk] = joint + (vertices[trunk] - joint) * (drawn / np.maximum(far, 1e-9))[:, None]
+        # and off the shirt's nearest side too, straight out from it: clear along the joint's ray alone, a face still
+        # cut across the bust beside the armhole (pfd0 client, 2026-12-15)
+        some = trunk[moved_in]
+        for _ in range(2):
+            onto = on_surface(vertices[some], *chest)
+            straight = chest_normals[nearest.query(onto)[1]]
+            short = np.clip(ball[6] - np.einsum('ij,ij->i', vertices[some] - onto, straight), 0.0, None)
+            vertices[some] += short[:, None] * straight
         rim = vertices[loop]
         after = np.linalg.norm(rim - joint, axis=1)
         armholes[side] = [round(float(value), 3) for value in (np.median(before), before.max(), np.median(after), after.max())]
