@@ -891,6 +891,12 @@ spacing alone: `envkit onboard layout --set <set file>` writes it again as the k
   the game does not draw (fixed in `pressed`), and the board's texture cut into pieces along the old letters, whose
   edges blend with their neighbours at a distance. Give the sign a `board`. Judge it in the client, from the
   distance a player stands at, with the captures' contrast raised.
+- **A mark painted out on concrete shows as a lighter square by day** (the Ares triangle on the south-west barrier of
+  the same three, 2026-12-12: one flat grey on a weathered barrier, plain in the client and hardly seen in a render).
+  `paint` is for what has one colour of its own, a plate under an emblem or a lamp's lens. On a worn surface `copy`
+  the clean stretch of the same surface beside the mark over it: the grain and the wear carry across. `smooth` with
+  `tint` does not take off a mark as faint as that one, darker than the concrete and hardly more tinted. Keep the
+  copied box on the one face and as long as the stretch copied from, or the stretch starts again inside it.
 - **Streaks tear through a reskin's new lettering** (the same three, 2026-12-11: user, "still some defects with the
   signs"). The sides of the pressed letters are left as strips thinner than a texel of the retouching's map, which
   kept the old sign's colours. A decal is now also laid face by face at the picture's own size on whatever lies in
