@@ -444,6 +444,13 @@ a placeable (`…x`). What they taught:
   ends, which smeared the ends of the wing's walls.
 - `check props` takes one building at a time ("do not fit one row"), and `check group` asks for the group to be
   installed first.
+- **A prop that is a few boxes is built, not generated.** Before a batch goes to Meshy, look at each reference: a
+  barrier arm, a plain scanner frame, a curtain on a rail, a flat hanging, a pod, a block bench or a ladder is
+  `"shape": "blocks"` in `tools/envkit/sets/blocks-built.json` (`tools/envkit/blocks.py`, 2026-12-15). Draw a flat
+  square-on front elevation from the prop's sheet crop (a side elevation only where the side tells something), state
+  each box as its rectangle on that elevation and its depth, and take the prop's length from the drawing's
+  proportions. Enclosed white (lattice gaps, the space between rungs) counts as the prop: give each rung its own box,
+  and paint lattice gaps before building. A rear face mirrors the front. `envkit check props` takes four props a run.
 - **A building with its ridge along its length is a shed lying sideways.** The builder's ridge runs from front to
   rear, so a long range under a pitched roof (the Nexus academy wing, 2026-12-15) states its gable ends as `front` and
   `rear` and its long wall as `side`: one drawing paints both long walls, mirrored on the far one, so the entrance

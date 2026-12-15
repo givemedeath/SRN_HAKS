@@ -2254,7 +2254,7 @@
   "categories": [
    {
     "name": "Signs and Screens",
-    "blueprints": 86
+    "blueprints": 88
    },
    {
     "name": "Lights",
@@ -2266,7 +2266,7 @@
    },
    {
     "name": "Barriers, Fences and Gates",
-    "blueprints": 16
+    "blueprints": 24
    },
    {
     "name": "Vehicles and Rail",
@@ -2290,11 +2290,11 @@
    },
    {
     "name": "Building Parts",
-    "blueprints": 34
+    "blueprints": 36
    },
    {
     "name": "Shop and Workshop Fittings",
-    "blueprints": 85
+    "blueprints": 93
    }
   ],
   "blueprints": [
@@ -4143,6 +4143,106 @@
    {
     "resref": "ek_dn_wingx",
     "name": "Denver Nexus, Academy Wing",
+    "to": "Shadowrun City > Building Parts"
+   },
+   {
+    "resref": "ek_bk_cas_arm",
+    "name": "CAS Checkpoint, Barrier Arm",
+    "to": "Shadowrun City > Barriers, Fences and Gates"
+   },
+   {
+    "resref": "ek_bk_es_gate",
+    "name": "Eagle Security, Barrier Gate",
+    "to": "Shadowrun City > Barriers, Fences and Gates"
+   },
+   {
+    "resref": "ek_bk_gg_arm",
+    "name": "GridGuide Center, Barrier Arm",
+    "to": "Shadowrun City > Barriers, Fences and Gates"
+   },
+   {
+    "resref": "ek_bk_pcc_arm",
+    "name": "PCC Customs, Gate Arm",
+    "to": "Shadowrun City > Barriers, Fences and Gates"
+   },
+   {
+    "resref": "ek_bk_hub_arch",
+    "name": "Hub Access, Scanner Arch",
+    "to": "Shadowrun City > Barriers, Fences and Gates"
+   },
+   {
+    "resref": "ek_bk_we_wand",
+    "name": "Weekday Eclipse, Wand Checkpoint",
+    "to": "Shadowrun City > Barriers, Fences and Gates"
+   },
+   {
+    "resref": "ek_bk_df_beam",
+    "name": "Draco Foundation, Beam Gate",
+    "to": "Shadowrun City > Barriers, Fences and Gates"
+   },
+   {
+    "resref": "ek_bk_ci_textl",
+    "name": "Casquilho Imports, Hanging Textile",
+    "to": "Shadowrun City > Signs and Screens"
+   },
+   {
+    "resref": "ek_bk_df_paint",
+    "name": "Draco Foundation, Framed Painting",
+    "to": "Shadowrun City > Signs and Screens"
+   },
+   {
+    "resref": "ek_bk_kt_textl",
+    "name": "Koshari Trading House, Woven Textiles",
+    "to": "Shadowrun City > Shop and Workshop Fittings"
+   },
+   {
+    "resref": "ek_bk_ch_divid",
+    "name": "Coffin Hotel, Privacy Divider",
+    "to": "Shadowrun City > Shop and Workshop Fittings"
+   },
+   {
+    "resref": "ek_bk_sd_curt",
+    "name": "Street Doc, Curtain",
+    "to": "Shadowrun City > Shop and Workshop Fittings"
+   },
+   {
+    "resref": "ek_bk_sd_curtc",
+    "name": "Street Doc, Corner Curtain",
+    "to": "Shadowrun City > Shop and Workshop Fittings"
+   },
+   {
+    "resref": "ek_bk_ch_pod",
+    "name": "Coffin Hotel, Coffin Pod",
+    "to": "Shadowrun City > Shop and Workshop Fittings"
+   },
+   {
+    "resref": "ek_bk_ch_bank",
+    "name": "Coffin Hotel, Pod Bank",
+    "to": "Shadowrun City > Shop and Workshop Fittings"
+   },
+   {
+    "resref": "ek_bk_df_colmn",
+    "name": "Draco Foundation, Stone Column",
+    "to": "Shadowrun City > Building Parts"
+   },
+   {
+    "resref": "ek_bk_kt_bench",
+    "name": "Koshari Trading House, Stone Bench",
+    "to": "Shadowrun City > Shop and Workshop Fittings"
+   },
+   {
+    "resref": "ek_bk_sd_exam",
+    "name": "Street Doc, Exam Table",
+    "to": "Shadowrun City > Shop and Workshop Fittings"
+   },
+   {
+    "resref": "ek_bk_cas_lane",
+    "name": "CAS Checkpoint, Lane Sign",
+    "to": "Shadowrun City > Barriers, Fences and Gates"
+   },
+   {
+    "resref": "ek_bk_st_ladr",
+    "name": "Smuggling Tunnel, Ladder",
     "to": "Shadowrun City > Building Parts"
    },
    {

@@ -1,0 +1,225 @@
+{
+ "props": {
+  "cas-barrier-arm": {
+   "shape": "blocks",
+   "of": "cas-checkpoint/barrier-arm",
+   "size": [3.96, 0.4, 1.15],
+   "front": {"reference": "cas-barrier-arm.png"},
+   "blocks": [
+    {"front": [0.01, 0.0016, 0.1717, 1.0], "depth": [0.0, 0.4]},
+    {"front": [0.1898, 0.2299, 0.9986, 0.3629], "depth": [0.14, 0.26]}
+   ]
+  },
+  "eagle-barrier-gate": {
+   "shape": "blocks",
+   "of": "eagle-security/barrier-gate",
+   "size": [4.2, 0.5, 1.2],
+   "front": {"reference": "eagle-barrier-gate.png"},
+   "blocks": [
+    {"front": [0.0085, 0.0182, 0.1701, 1.0], "depth": [0.0, 0.5]},
+    {"front": [0.8617, 0.005, 0.9938, 0.9983], "depth": [0.0, 0.5]},
+    {"front": [0.1701, 0.2007, 0.8498, 0.3748], "depth": [0.18, 0.32]}
+   ]
+  },
+  "gridguide-barrier-arm": {
+   "shape": "blocks",
+   "of": "gridguide-center/barrier-arm",
+   "size": [3.68, 0.45, 1.2],
+   "front": {"reference": "gridguide-barrier-arm.png"},
+   "blocks": [
+    {"front": [0.0181, 0.0015, 0.1765, 0.9985], "depth": [0.0, 0.45]},
+    {"front": [0.1999, 0.2003, 1.0, 0.345], "depth": [0.16, 0.29]}
+   ]
+  },
+  "pcc-gate-arm": {
+   "shape": "blocks",
+   "of": "pcc-customs/gate-arm",
+   "size": [3.77, 0.45, 1.25],
+   "front": {"reference": "pcc-gate-arm.png"},
+   "blocks": [
+    {"front": [0.003, 0.0, 0.1771, 0.997], "depth": [0.0, 0.45]},
+    {"front": [0.1899, 0.1801, 0.9965, 0.3006], "depth": [0.16, 0.29]}
+   ]
+  },
+  "hub-scanner-arch": {
+   "shape": "blocks",
+   "of": "hub-access/scanner-arch",
+   "size": [1.36, 0.6, 2.4],
+   "front": {"reference": "hub-scanner-arch.png"},
+   "blocks": [
+    {"front": [0.0012, 0.0, 0.1503, 1.0], "depth": [0.0, 0.6]},
+    {"front": [0.8497, 0.0, 0.9988, 1.0], "depth": [0.0, 0.6]},
+    {"front": [0.16, 0.0048, 0.84, 0.13], "depth": [0.0, 0.6]}
+   ]
+  },
+  "weekday-wand-checkpoint": {
+   "shape": "blocks",
+   "of": "weekday-eclipse/wand-checkpoint",
+   "size": [1.71, 0.6, 2.6],
+   "front": {"reference": "weekday-wand-checkpoint.png"},
+   "blocks": [
+    {"front": [0.0182, 0.0901, 0.1862, 0.998], "depth": [0.0, 0.6]},
+    {"front": [0.8158, 0.0901, 0.9787, 0.9987], "depth": [0.0, 0.6]},
+    {"front": [0.2004, 0.0901, 0.7996, 0.1701], "depth": [0.0, 0.6]},
+    {"front": [0.3097, 0.0007, 0.6903, 0.1701], "depth": [0.0, 0.6]}
+   ]
+  },
+  "draco-beam-gate": {
+   "shape": "blocks",
+   "of": "draco-foundation/beam-gate",
+   "size": [2.53, 0.3, 1.1],
+   "front": {"reference": "draco-beam-gate.png"},
+   "blocks": [
+    {"front": [0.0012, 0.0797, 0.1202, 0.9973], "depth": [0.0, 0.3]},
+    {"front": [0.4399, 0.0, 0.5601, 1.0], "depth": [0.0, 0.3]},
+    {"front": [0.8798, 0.0797, 1.0, 0.9973], "depth": [0.0, 0.3]}
+   ]
+  },
+  "casquilho-hanging-textile": {
+   "shape": "blocks",
+   "of": "casquilho-imports/hanging-textile",
+   "size": [1.07, 0.04, 1.6],
+   "front": {"reference": "casquilho-hanging-textile.png"},
+   "blocks": [
+    {"front": [0.0647, 0.0069, 0.9353, 0.989], "depth": [0.0, 0.04]}
+   ]
+  },
+  "draco-framed-painting": {
+   "shape": "blocks",
+   "of": "draco-foundation/framed-painting",
+   "size": [1.29, 0.05, 0.8],
+   "front": {"reference": "draco-framed-painting.png"},
+   "blocks": [
+    {"front": [0.0014, 0.0022, 1.0, 0.9989], "depth": [0.0, 0.05]}
+   ]
+  },
+  "koshari-woven-textiles": {
+   "shape": "blocks",
+   "of": "koshari-trading-house/woven-textiles",
+   "size": [1.17, 0.08, 1.7],
+   "front": {"reference": "koshari-woven-textiles.png"},
+   "blocks": [
+    {"front": [0.0435, 0.0027, 0.0702, 1.0], "depth": [0.0, 0.08]},
+    {"front": [0.9298, 0.0027, 0.9575, 0.9973], "depth": [0.0, 0.08]},
+    {"front": [0.0702, 0.0478, 0.9298, 0.0799], "depth": [0.02, 0.06]},
+    {"front": [0.1197, 0.0799, 0.8803, 0.9037], "depth": [0.03, 0.05]}
+   ]
+  },
+  "coffin-privacy-divider": {
+   "shape": "blocks",
+   "of": "coffin-hotel/privacy-divider",
+   "size": [1.39, 0.06, 1.8],
+   "front": {"reference": "coffin-privacy-divider.png"},
+   "blocks": [
+    {"front": [0.0209, 0.0108, 0.0697, 1.0], "depth": [0.0, 0.06]},
+    {"front": [0.9303, 0.01, 0.9791, 1.0], "depth": [0.0, 0.06]},
+    {"front": [0.0697, 0.0116, 0.9303, 0.0602], "depth": [0.0, 0.06]},
+    {"front": [0.0697, 0.0602, 0.9303, 0.9498], "depth": [0.02, 0.04]}
+   ]
+  },
+  "street-doc-curtain": {
+   "shape": "blocks",
+   "of": "street-doc/curtain-straight",
+   "size": [1.85, 0.06, 1.9],
+   "front": {"reference": "street-doc-curtain.png"},
+   "blocks": [
+    {"front": [0.0143, 0.0262, 0.9849, 0.9542], "depth": [0.0, 0.06]}
+   ]
+  },
+  "street-doc-curtain-corner": {
+   "shape": "blocks",
+   "of": "street-doc/curtain-corner",
+   "size": [1.92, 1.23, 1.9],
+   "front": {"reference": "street-doc-curtain-corner.png"},
+   "side": {"reference": "street-doc-curtain-corner-side.png"},
+   "blocks": [
+    {"front": [0.0059, 0.0043, 0.9958, 0.9872], "depth": [0.0, 0.05]},
+    {"front": [0.0059, 0.0, 0.0297, 1.0], "depth": [0.0, 1.23]}
+   ]
+  },
+  "coffin-pod": {
+   "shape": "blocks",
+   "of": "coffin-hotel/coffin-pod",
+   "size": [2.29, 0.99, 1.2],
+   "front": {"reference": "coffin-pod.png"},
+   "side": {"reference": "coffin-pod-side.png"},
+   "blocks": [
+    {"front": [0.0036, 0.0, 0.9982, 1.0], "depth": [0.0, 0.99]}
+   ]
+  },
+  "coffin-pod-bank": {
+   "shape": "blocks",
+   "of": "coffin-hotel/pod-bank",
+   "size": [2.34, 1.07, 2.4],
+   "front": {"reference": "coffin-pod-bank.png"},
+   "side": {"reference": "coffin-pod-bank-side.png"},
+   "blocks": [
+    {"front": [0.0072, 0.0096, 0.9919, 0.9939], "depth": [0.0, 1.07]}
+   ]
+  },
+  "draco-stone-column": {
+   "shape": "blocks",
+   "of": "draco-foundation/stone-column",
+   "size": [0.81, 0.81, 2.8],
+   "front": {"reference": "draco-stone-column.png"},
+   "side": {"reference": "draco-stone-column.png"},
+   "blocks": [
+    {"front": [0.0017, 0.0, 0.9983, 0.0698], "depth": [0.0, 0.81]},
+    {"front": [0.1182, 0.0698, 0.8818, 0.9302], "depth": [0.08, 0.73]},
+    {"front": [0.0394, 0.9302, 0.9606, 0.9975], "depth": [0.0, 0.81]}
+   ]
+  },
+  "koshari-stone-bench": {
+   "shape": "blocks",
+   "of": "koshari-trading-house/stone-bench",
+   "size": [2.43, 0.6, 0.85],
+   "front": {"reference": "koshari-stone-bench.png"},
+   "blocks": [
+    {"front": [0.0702, 0.0085, 0.9298, 0.4202], "depth": [0.4, 0.6]},
+    {"front": [0.0, 0.4202, 0.998, 0.6296], "depth": [0.0, 0.6]},
+    {"front": [0.0598, 0.6595, 0.1638, 0.9972], "depth": [0.05, 0.55]},
+    {"front": [0.8352, 0.6595, 0.9402, 0.9972], "depth": [0.05, 0.55]}
+   ]
+  },
+  "street-doc-exam-table": {
+   "shape": "blocks",
+   "of": "street-doc/exam-table",
+   "size": [2.23, 0.7, 0.75],
+   "front": {"reference": "street-doc-exam-table.png"},
+   "blocks": [
+    {"front": [0.0021, 0.0032, 0.9979, 0.3002], "depth": [0.0, 0.7]},
+    {"front": [0.3603, 0.3002, 0.6419, 0.7994], "depth": [0.15, 0.55]},
+    {"front": [0.204, 0.7994, 0.7933, 0.9605], "depth": [0.1, 0.6]}
+   ]
+  },
+  "cas-lane-sign": {
+   "shape": "blocks",
+   "of": "cas-checkpoint/lane-sign",
+   "size": [5.27, 0.3, 5.5],
+   "front": {"reference": "cas-lane-sign-filled.png"},
+   "blocks": [
+    {"front": [0.0, 0.0, 0.0997, 1.0], "depth": [0.0, 0.3]},
+    {"front": [0.9003, 0.0, 1.0, 1.0], "depth": [0.0, 0.3]},
+    {"front": [0.0997, 0.0188, 0.9003, 0.2204], "depth": [0.05, 0.25]}
+   ]
+  },
+  "tunnel-ladder": {
+   "shape": "blocks",
+   "of": "smuggling-tunnel/ladder",
+   "size": [0.68, 0.06, 2.6],
+   "front": {"reference": "tunnel-ladder.png"},
+   "blocks": [
+    {"front": [0.0596, 0.0038, 0.1895, 0.9991], "depth": [0.0, 0.06]},
+    {"front": [0.8105, 0.0038, 0.9404, 0.9991], "depth": [0.0, 0.06]},
+    {"front": [0.2004, 0.0544, 0.7996, 0.0736], "depth": [0.01, 0.05]},
+    {"front": [0.2004, 0.1881, 0.7996, 0.2073], "depth": [0.01, 0.05]},
+    {"front": [0.2004, 0.3171, 0.7996, 0.3358], "depth": [0.01, 0.05]},
+    {"front": [0.2004, 0.4442, 0.7996, 0.4629], "depth": [0.01, 0.05]},
+    {"front": [0.2004, 0.5713, 0.7996, 0.5901], "depth": [0.01, 0.05]},
+    {"front": [0.2004, 0.6984, 0.7996, 0.7172], "depth": [0.01, 0.05]},
+    {"front": [0.2004, 0.8246, 0.7996, 0.8433], "depth": [0.01, 0.05]},
+    {"front": [0.2004, 0.9432, 0.7996, 0.9625], "depth": [0.01, 0.05]}
+   ]
+  }
+ }
+}

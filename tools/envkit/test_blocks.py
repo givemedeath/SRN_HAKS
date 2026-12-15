@@ -1,0 +1,72 @@
+import json
+import tempfile
+import unittest
+from pathlib import Path
+
+import numpy as np
+from PIL import Image, ImageDraw
+
+from tools.envkit import blocks
+
+
+def frame(path, size=(700, 1100), box=(50, 50, 650, 1050), posts=120, lintel=150):
+    """A red frame on white: two posts and a lintel, a blue band down the left post."""
+    image = Image.new('RGB', size, 'white'); draw = ImageDraw.Draw(image); left, top, right, bottom = box
+    draw.rectangle([left, top, right - 1, top + lintel - 1], fill=(200, 40, 40))
+    draw.rectangle([left, top, left + posts - 1, bottom - 1], fill=(40, 40, 200)); draw.rectangle([right - posts, top, right - 1, bottom - 1], fill=(200, 40, 40))
+    image.save(path)
+
+
+SPEC = {'shape': 'blocks', 'of': 'sheet/arch', 'size': [1.2, 0.4, 2.0], 'front': {'reference': 'arch.png'},
+        'blocks': [{'front': [0.0, 0.0, 0.2, 1.0], 'depth': [0.0, 0.4]}, {'front': [0.8, 0.0, 1.0, 1.0], 'depth': [0.0, 0.4]}, {'front': [0.2, 0.0, 0.8, 0.15], 'depth': [0.05, 0.35]}]}
+
+
+class BlocksTests(unittest.TestCase):
+    def test_a_frame_is_three_boxes_painted_from_its_front_elevation(self):
+        with tempfile.TemporaryDirectory() as scratch:
+            scratch = Path(scratch); frame(scratch / 'arch.png')
+            record = blocks.build('arch', SPEC, scratch, scratch / 'out')
+            self.assertEqual(record['kind'], 'envkit-blocks'); self.assertEqual(set(record['referenceSha256']), {'front'})
+            self.assertEqual(json.loads((scratch / 'out' / 'built.json').read_text())['files'], record['files'])
+            vertices, normals, uvs, faces = blocks.mesh(SPEC)
+            self.assertEqual(len(faces), 2 * (5 + 5 + 6))  # the lintel is off the ground and has an underside
+            self.assertTrue(np.allclose(vertices.min(0), [-0.6, -0.2, 0.0]) and np.allclose(vertices.max(0), [0.6, 0.2, 2.0]))
+            for a, b, c in faces:  # every face is wound to look the way its normal does
+                self.assertGreater(np.cross(vertices[b] - vertices[a], vertices[c] - vertices[a]) @ normals[a], 0)
+            self.assertTrue((uvs >= 0).all() and (uvs <= 1).all())
+            # The viewer's left is +x: the blue post is the one there, on its front and, mirrored, on its rear.
+            colour = np.asarray(Image.open(scratch / 'out' / 'texture_0_base_color.png').convert('RGB'), float) / 255
+            spots, _ = blocks.layout(SPEC)
+            middle = lambda key: colour[spots[key][1] + spots[key][3] // 2, spots[key][0] + spots[key][2] // 2]
+            self.assertGreater(middle((0, 'front'))[2], 0.6); self.assertGreater(middle((0, 'rear'))[2], 0.6); self.assertGreater(middle((1, 'front'))[0], 0.6)
+            front = [index for index in range(len(vertices)) if normals[index][1] > 0.5 and vertices[index][0] > 0.3]
+            self.assertTrue(front)  # the first block's front face stands at +x, looking +y
+
+    def test_a_block_off_the_prop_or_an_elevation_off_its_measures_is_refused(self):
+        with tempfile.TemporaryDirectory() as scratch:
+            scratch = Path(scratch); frame(scratch / 'arch.png')
+            hole = {**SPEC, 'blocks': SPEC['blocks'] + [{'front': [0.3, 0.4, 0.7, 0.9], 'depth': [0.0, 0.4]}]}  # in the opening
+            with self.assertRaisesRegex(ValueError, 'block 3 lies'):
+                blocks.build('arch', hole, scratch, scratch / 'hole')
+            with self.assertRaisesRegex(ValueError, 'too tall'):
+                blocks.build('arch', {**SPEC, 'size': [1.6, 0.4, 2.0]}, scratch, scratch / 'wide')
+            self.assertAlmostEqual(blocks.stretch('front', SPEC, Image.open(scratch / 'arch.png')), 0.0, places=2)
+            for wrong, told in (({'blocks': []}, 'one to'), ({'blocks': [{'front': [0.5, 0, 0.2, 1], 'depth': [0, 0.4]}]}, 'left of its right'),
+                                ({'blocks': [{'front': [0, 0, 1, 1], 'depth': [0, 0.9]}]}, 'inside the depth'), ({'top': {}}, 'unknown keys'), ({'front': {'reference': '../x.png'}}, 'file name')):
+                with self.assertRaisesRegex(ValueError, told):
+                    blocks.check('arch', {**SPEC, **wrong})
+
+    def test_a_side_elevation_paints_the_ends_mirrored_on_the_far_one(self):
+        with tempfile.TemporaryDirectory() as scratch:
+            scratch = Path(scratch); frame(scratch / 'arch.png')
+            side = Image.new('RGB', (300, 1100), 'white'); draw = ImageDraw.Draw(side)
+            draw.rectangle([50, 50, 149, 1049], fill=(40, 200, 40)); draw.rectangle([150, 50, 249, 1049], fill=(200, 200, 40)); side.save(scratch / 'side.png')  # green at the front, yellow behind
+            spec = {**SPEC, 'side': {'reference': 'side.png'}}
+            blocks.build('arch', spec, scratch, scratch / 'out')
+            colour = np.asarray(Image.open(scratch / 'out' / 'texture_0_base_color.png').convert('RGB'), float) / 255; spots, _ = blocks.layout(spec)
+            x, y, wide, high = spots[(0, 'right')]; self.assertGreater(colour[y + high // 2, x + wide // 5][1], 0.6); self.assertLess(colour[y + high // 2, x + wide // 5][0], 0.4)  # its left is the front: green
+            x, y, wide, high = spots[(0, 'left')]; self.assertGreater(colour[y + high // 2, x + wide // 5][0], 0.6)  # mirrored: its left is the back, yellow
+
+
+if __name__ == '__main__':
+    unittest.main()

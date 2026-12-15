@@ -1,0 +1,8 @@
+renderhint NormalAndSpecMapped
+
+texture0 ek_bk_we_wand
+texture1 ek_bk_we_wand_n
+texture2 ek_bk_we_wand_s
+texture3 ek_bk_we_wand_r
+texture4 null
+texture5 ek_bk_we_wand_i

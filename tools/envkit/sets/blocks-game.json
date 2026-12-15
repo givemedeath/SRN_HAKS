@@ -1,0 +1,288 @@
+{
+ "models": {
+  "ek_bk_cas_arm": {
+   "source": "built/cas-barrier-arm",
+   "height": 1.15,
+   "colour": 1024,
+   "measuredAt": 1.15,
+   "placeable": {
+    "label": "CAS Checkpoint, Barrier Arm",
+    "sound": 28,
+    "category": 211,
+    "light": null
+   }
+  },
+  "ek_bk_es_gate": {
+   "source": "built/eagle-barrier-gate",
+   "height": 1.2,
+   "colour": 1024,
+   "measuredAt": 1.2,
+   "placeable": {
+    "label": "Eagle Security, Barrier Gate",
+    "sound": 28,
+    "category": 211,
+    "light": null
+   }
+  },
+  "ek_bk_gg_arm": {
+   "source": "built/gridguide-barrier-arm",
+   "height": 1.2,
+   "colour": 1024,
+   "measuredAt": 1.2,
+   "placeable": {
+    "label": "GridGuide Center, Barrier Arm",
+    "sound": 28,
+    "category": 211,
+    "light": null
+   }
+  },
+  "ek_bk_pcc_arm": {
+   "source": "built/pcc-gate-arm",
+   "height": 1.25,
+   "colour": 1024,
+   "measuredAt": 1.25,
+   "placeable": {
+    "label": "PCC Customs, Gate Arm",
+    "sound": 28,
+    "category": 211,
+    "light": null
+   }
+  },
+  "ek_bk_hub_arch": {
+   "source": "built/hub-scanner-arch",
+   "height": 2.4,
+   "colour": 1024,
+   "measuredAt": 2.4,
+   "placeable": {
+    "label": "Hub Access, Scanner Arch",
+    "sound": 28,
+    "category": 211,
+    "light": null
+   }
+  },
+  "ek_bk_we_wand": {
+   "source": "built/weekday-wand-checkpoint",
+   "height": 2.6,
+   "colour": 1024,
+   "lit": [
+    {
+     "part": "face",
+     "box": [
+      [
+       -0.325,
+       0.28,
+       2.158
+      ],
+      [
+       0.325,
+       0.32,
+       2.598
+      ]
+     ],
+     "gain": 0.4
+    }
+   ],
+   "measuredAt": 2.6,
+   "placeable": {
+    "label": "Weekday Eclipse, Wand Checkpoint",
+    "sound": 28,
+    "category": 211,
+    "light": null
+   }
+  },
+  "ek_bk_df_beam": {
+   "source": "built/draco-beam-gate",
+   "height": 1.1,
+   "colour": 1024,
+   "measuredAt": 1.1,
+   "placeable": {
+    "label": "Draco Foundation, Beam Gate",
+    "sound": 28,
+    "category": 211,
+    "light": null
+   }
+  },
+  "ek_bk_ci_textl": {
+   "source": "built/casquilho-hanging-textile",
+   "height": 1.6,
+   "colour": 1024,
+   "lift": 0.9,
+   "measuredAt": {
+    "height": 1.6,
+    "lift": 0.9
+   },
+   "placeable": {
+    "label": "Casquilho Imports, Hanging Textile",
+    "sound": 28,
+    "category": 208,
+    "light": null
+   }
+  },
+  "ek_bk_df_paint": {
+   "source": "built/draco-framed-painting",
+   "height": 0.8,
+   "colour": 1024,
+   "lift": 1.2,
+   "measuredAt": {
+    "height": 0.8,
+    "lift": 1.2
+   },
+   "placeable": {
+    "label": "Draco Foundation, Framed Painting",
+    "sound": 28,
+    "category": 208,
+    "light": null
+   }
+  },
+  "ek_bk_kt_textl": {
+   "source": "built/koshari-woven-textiles",
+   "height": 1.7,
+   "colour": 1024,
+   "measuredAt": 1.7,
+   "placeable": {
+    "label": "Koshari Trading House, Woven Textiles",
+    "sound": 28,
+    "category": 218,
+    "light": null
+   }
+  },
+  "ek_bk_ch_divid": {
+   "source": "built/coffin-privacy-divider",
+   "height": 1.8,
+   "colour": 1024,
+   "measuredAt": 1.8,
+   "placeable": {
+    "label": "Coffin Hotel, Privacy Divider",
+    "sound": 28,
+    "category": 218,
+    "light": null
+   }
+  },
+  "ek_bk_sd_curt": {
+   "source": "built/street-doc-curtain",
+   "height": 1.9,
+   "colour": 1024,
+   "measuredAt": 1.9,
+   "placeable": {
+    "label": "Street Doc, Curtain",
+    "sound": 28,
+    "category": 218,
+    "light": null
+   }
+  },
+  "ek_bk_sd_curtc": {
+   "source": "built/street-doc-curtain-corner",
+   "height": 1.9,
+   "colour": 1024,
+   "measuredAt": 1.9,
+   "placeable": {
+    "label": "Street Doc, Corner Curtain",
+    "sound": 28,
+    "category": 218,
+    "light": null
+   }
+  },
+  "ek_bk_ch_pod": {
+   "source": "built/coffin-pod",
+   "height": 1.2,
+   "colour": 1024,
+   "measuredAt": 1.2,
+   "placeable": {
+    "label": "Coffin Hotel, Coffin Pod",
+    "sound": 28,
+    "category": 218,
+    "light": null
+   }
+  },
+  "ek_bk_ch_bank": {
+   "source": "built/coffin-pod-bank",
+   "height": 2.4,
+   "colour": 1024,
+   "measuredAt": 2.4,
+   "placeable": {
+    "label": "Coffin Hotel, Pod Bank",
+    "sound": 28,
+    "category": 218,
+    "light": null
+   }
+  },
+  "ek_bk_df_colmn": {
+   "source": "built/draco-stone-column",
+   "height": 2.8,
+   "colour": 1024,
+   "measuredAt": 2.8,
+   "placeable": {
+    "label": "Draco Foundation, Stone Column",
+    "sound": 28,
+    "category": 217,
+    "light": null
+   }
+  },
+  "ek_bk_kt_bench": {
+   "source": "built/koshari-stone-bench",
+   "height": 0.85,
+   "colour": 1024,
+   "measuredAt": 0.85,
+   "placeable": {
+    "label": "Koshari Trading House, Stone Bench",
+    "sound": 28,
+    "category": 218,
+    "light": null
+   }
+  },
+  "ek_bk_sd_exam": {
+   "source": "built/street-doc-exam-table",
+   "height": 0.75,
+   "colour": 1024,
+   "measuredAt": 0.75,
+   "placeable": {
+    "label": "Street Doc, Exam Table",
+    "sound": 28,
+    "category": 218,
+    "light": null
+   }
+  },
+  "ek_bk_cas_lane": {
+   "source": "built/cas-lane-sign",
+   "height": 5.5,
+   "colour": 1024,
+   "lit": [
+    {
+     "part": "face",
+     "box": [
+      [
+       -2.11,
+       0.08,
+       4.288
+      ],
+      [
+       2.11,
+       0.12,
+       5.397
+      ]
+     ],
+     "gain": 0.4
+    }
+   ],
+   "measuredAt": 5.5,
+   "placeable": {
+    "label": "CAS Checkpoint, Lane Sign",
+    "sound": 28,
+    "category": 211,
+    "light": null
+   }
+  },
+  "ek_bk_st_ladr": {
+   "source": "built/tunnel-ladder",
+   "height": 2.6,
+   "colour": 1024,
+   "measuredAt": 2.6,
+   "placeable": {
+    "label": "Smuggling Tunnel, Ladder",
+    "sound": 28,
+    "category": 217,
+    "light": null
+   }
+  }
+ }
+}

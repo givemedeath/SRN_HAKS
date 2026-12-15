@@ -265,7 +265,7 @@ def command_fittings(args):
 
 
 def command_built(args):
-    from . import built, shed, signs
+    from . import blocks, built, shed, signs
     data = json.loads(Path(args.set).read_text(encoding='utf-8'))
     if isinstance(data, dict) and 'sheds' in data:  # a set of sheds (`<sheet>-shed.json`): gabled buildings, each a model folder too
         shed.run(args.set, args.references, args.output, args.prop); return
@@ -276,7 +276,8 @@ def command_built(args):
     require(not unsafe, 'Built prop names must be safe IDs: ' + ', '.join(unsafe))
     for name in args.prop or props:
         sign = isinstance(props[name], dict) and props[name].get('shape') == 'sign'  # a sign says what the game set copies: its height and lit boxes
-        record = (signs if sign else built).build(name, props[name], args.references, Path(args.output) / name)
+        boxes = isinstance(props[name], dict) and props[name].get('shape') == 'blocks'  # a prop of a few boxes, painted from flat elevations
+        record = (signs if sign else blocks if boxes else built).build(name, props[name], args.references, Path(args.output) / name)
         print(json.dumps({'prop': name, 'shape': record['shape'], 'size': record['size'], **({'height': record['height'], 'lit': record['lit']} if sign else {}),
                           'folder': str(Path(args.output) / name)}), flush=True)
 

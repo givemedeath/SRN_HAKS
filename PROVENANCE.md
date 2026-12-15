@@ -1974,6 +1974,59 @@ first run stalled and was run again. Not checked: the suburb tileset, the night 
 light), the doors' transitions, painting in the Toolset, and the hall's roof, which at 13.4 m is above every view of
 those checks; its mapping and proportions are checked by the builder alone.
 
+## Twenty props built of boxes in code (`srn_envprop`, `srn_2da`; 2026-12-15)
+
+Twenty props of the operator's concept sheets join `srn_envprop` as placeables, each with a row appended to
+`srn_2da/placeables.2da` and a blueprint offered through `srn_placeable`'s `placeablepalstd.itp` (models `ek_bk_*`).
+They were sorted out of the props listed for Meshy after each reference was looked at (operator, 2026-12-15: "double
+check that none of them are procgen candidates first"; "do the procedural ones first"): four road barrier arms, two
+scanner frames, a beam gate, three wall and rack hangings, three curtains, two sleeping pods, a stone column, a stone
+bench, an exam table, an overhead lane sign and a ladder. No existing row changes.
+
+Origin: the shapes are original work, built in code by `tools/envkit/blocks.py` (`envkit built`,
+`tools/envkit/sets/blocks-built.json`): each prop is a few boxes, stated on its front elevation as the rectangles they
+cover and how deep they reach. No generated model goes into them. Their paint is pulled out of pictures drawn on
+2026-12-15 with OpenAI's image model through the Codex CLI, each from the prop's crop of its concept sheet: a flat
+square-on front elevation of every prop, and a side elevation of the two pods and of the corner curtain's short run
+(the column's front serves as its side). A face that looks forward takes its part of the front elevation, one that
+looks back the same mirrored, one that looks sideways its part of the side elevation where there is one; every other
+face is a plain blurred version of its box's front. Roughness is one value and the relief map is worked out from the
+colour. Nothing was sent to Meshy. Maps are 1024 pixels.
+
+What the builds leave out or change: every edge is square (chamfers, rounded caps and pipe rounds are paint only); the
+beam gate is its three pedestals without the glass panes and beam between them; the lane sign's lattice posts are
+solid, the white between their bars painted steel grey (`cas-lane-sign-filled.png`, made from `cas-lane-sign.png`
+`64c501520053d17179219571f02a503a1a07a2756800b00cf28090a32c9b6850`); a rear face mirrors the front, so the lane sign's symbols and the pods' numbers read
+mirrored from behind; each prop takes the proportions of its drawing, so its measures differ a little from its
+sheet's.
+
+The pictures, by sha256:
+
+- `ek_bk_cas_arm` (CAS Checkpoint, Barrier Arm; `cas-checkpoint/barrier-arm`; 3.96 by 0.4 by 1.15 m, 2 boxes): `cas-barrier-arm.png` `85c11842688b622be98842b15b4db0463a8e1efa95a6de660c7294649f3dc217`
+- `ek_bk_es_gate` (Eagle Security, Barrier Gate; `eagle-security/barrier-gate`; 4.2 by 0.5 by 1.2 m, 3 boxes): `eagle-barrier-gate.png` `0b23b0e2ede4cf31ae80d2bc48c4a13f5483cc3804182b7dbf19fb4d95ae42d3`
+- `ek_bk_gg_arm` (GridGuide Center, Barrier Arm; `gridguide-center/barrier-arm`; 3.68 by 0.45 by 1.2 m, 2 boxes): `gridguide-barrier-arm.png` `9817a412277b826645eebf4fec7f4e44726b2d8c9335aff78204f08dd56e2425`
+- `ek_bk_pcc_arm` (PCC Customs, Gate Arm; `pcc-customs/gate-arm`; 3.77 by 0.45 by 1.25 m, 2 boxes): `pcc-gate-arm.png` `2d3a9b56d6ea5130042a067090e23b277425259f5aeed377bd877281db6dcbe7`
+- `ek_bk_hub_arch` (Hub Access, Scanner Arch; `hub-access/scanner-arch`; 1.36 by 0.6 by 2.4 m, 3 boxes): `hub-scanner-arch.png` `379a016ff1161af07802482ad580dc4007b4949435535f08938e5127d01267fd`
+- `ek_bk_we_wand` (Weekday Eclipse, Wand Checkpoint; `weekday-eclipse/wand-checkpoint`; 1.71 by 0.6 by 2.6 m, 4 boxes): `weekday-wand-checkpoint.png` `1320a1b0b2a513fe53bed624ce35c256bc9c6a76f9c2a4a93f59113cba1aa491`
+- `ek_bk_df_beam` (Draco Foundation, Beam Gate; `draco-foundation/beam-gate`; 2.53 by 0.3 by 1.1 m, 3 boxes): `draco-beam-gate.png` `a5515ca3e4e4ebeda7ea0e6da56ad1e717d8b6c9dc8eafbcc45c6fd88767c981`
+- `ek_bk_ci_textl` (Casquilho Imports, Hanging Textile; `casquilho-imports/hanging-textile`; 1.07 by 0.04 by 1.6 m, 1 box): `casquilho-hanging-textile.png` `37de2225308ab6a339b740fd46dc51ab89921b04f0d14057b578fefbab4ea680`
+- `ek_bk_df_paint` (Draco Foundation, Framed Painting; `draco-foundation/framed-painting`; 1.29 by 0.05 by 0.8 m, 1 box): `draco-framed-painting.png` `af74a58d5db240e2928ad446a48848001e4ab2f83311d84b8b81cfba05d78923`
+- `ek_bk_kt_textl` (Koshari Trading House, Woven Textiles; `koshari-trading-house/woven-textiles`; 1.17 by 0.08 by 1.7 m, 4 boxes): `koshari-woven-textiles.png` `561863a9630aa4cccce1f89f2d3676f1bc0470086dd86eaffd061c1185f5ad36`
+- `ek_bk_ch_divid` (Coffin Hotel, Privacy Divider; `coffin-hotel/privacy-divider`; 1.39 by 0.06 by 1.8 m, 4 boxes): `coffin-privacy-divider.png` `b6816295ea1876d607b6e77fd4bd0fb0d0865421febe2e320518fc0e87791cae`
+- `ek_bk_sd_curt` (Street Doc, Curtain; `street-doc/curtain-straight`; 1.85 by 0.06 by 1.9 m, 1 box): `street-doc-curtain.png` `99a5a2edb9fc45bc300b9a4202120b2cf333d0d5705d0adf18adf9573d5b9e60`
+- `ek_bk_sd_curtc` (Street Doc, Corner Curtain; `street-doc/curtain-corner`; 1.92 by 1.23 by 1.9 m, 2 boxes): `street-doc-curtain-corner.png` `24e59ebb74a66f9675d7045622f2dd065a7f9fc99f24d793873d7d1200333cba`, `street-doc-curtain-corner-side.png` `0d0582670236241554408c340e998d38224ff94df94be70013bfa542825d5647`
+- `ek_bk_ch_pod` (Coffin Hotel, Coffin Pod; `coffin-hotel/coffin-pod`; 2.29 by 0.99 by 1.2 m, 1 box): `coffin-pod.png` `14ed8dbc4b3c953ccd1c05c64c56abea4c9ec891d1b9217520a1af6791ed7cf5`, `coffin-pod-side.png` `812bde0a75a5e86fbd89a896fddeeff789cdaee59d147bc8487801f5198979ee`
+- `ek_bk_ch_bank` (Coffin Hotel, Pod Bank; `coffin-hotel/pod-bank`; 2.34 by 1.07 by 2.4 m, 1 box): `coffin-pod-bank.png` `a35605bb12a9ea2e0c32b6d788f8fffaf2310daad19bb7c9964ef1d7982c931e`, `coffin-pod-bank-side.png` `ba067bffb88f22559f4a5ba8b956b14a3e9dde057ea66619184dd786ed80c67f`
+- `ek_bk_df_colmn` (Draco Foundation, Stone Column; `draco-foundation/stone-column`; 0.81 by 0.81 by 2.8 m, 3 boxes): `draco-stone-column.png` `eb23ee162dfbe4cf013913d4a6b46e11dcd82a1b38e93671cd6d3e939252da69`
+- `ek_bk_kt_bench` (Koshari Trading House, Stone Bench; `koshari-trading-house/stone-bench`; 2.43 by 0.6 by 0.85 m, 4 boxes): `koshari-stone-bench.png` `8c5020d594dcda10237fad14066c16cf82bff0f522ad8a38dffbe0add2c4de48`
+- `ek_bk_sd_exam` (Street Doc, Exam Table; `street-doc/exam-table`; 2.23 by 0.7 by 0.75 m, 3 boxes): `street-doc-exam-table.png` `912137ca04a028e184734412d16333e173368e784b81dbb8873eff7759b18764`
+- `ek_bk_cas_lane` (CAS Checkpoint, Lane Sign; `cas-checkpoint/lane-sign`; 5.27 by 0.3 by 5.5 m, 3 boxes): `cas-lane-sign-filled.png` `9b9a4f9032a4f96d2ba85e6bff11728ab8c6b0e6e0713ff21e9fcba4801a2e66`
+- `ek_bk_st_ladr` (Smuggling Tunnel, Ladder; `smuggling-tunnel/ladder`; 0.68 by 0.06 by 2.6 m, 10 boxes): `tunnel-ladder.png` `df6219f7839f8be94f3b2e72c4cd8d90611f7a55910b827bf6b13b1a544e789e`
+
+Checked in the client on 2026-12-15: each placeable by day from the front, the rear and the side beside a figure, in
+five runs of four; the second run's captures came late and were looked at as kept. Not checked: the night (the lane
+sign's board and the wand checkpoint's screen are stated as lit), collision, and use in an area.
+
 ## Envkit signs built in code (`srn_envprop`, `srn_2da`; 2026-12-11)
 
 Sixty-three signs from thirty-eight of the operator's concept sheets join `srn_envprop`, each with a row appended to

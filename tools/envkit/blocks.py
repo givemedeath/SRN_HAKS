@@ -1,0 +1,233 @@
+"""A prop of a few boxes built here, not generated: a barrier arm (a cabinet and a boom), a scanner frame (two posts
+and a lintel), a bench (two blocks and a seat), a curtain on its rail, a ladder. Written as a model folder (model.glb
+and its four maps) that a game set reads as it reads a Meshy download (user, 2026-12-15, of the props sorted for
+Meshy: "double check that none of them are procgen candidates first"; "do the procedural ones first").
+
+Such a prop is flat faces square to each other, and all that tells it from another is its paint. So it is drawn flat:
+a front elevation, square on, of the whole prop on a plain ground, and where its side tells something a side
+elevation, and each box is stated on the front elevation as the rectangle it covers there and how deep it reaches.
+Every face of every box is then painted by looking straight at it: a face that looks forward takes the part of the
+front elevation it covers, one that looks back the same mirrored (or the `rear` elevation's), one that looks sideways
+the part of the side elevation it covers, mirrored on the far side, and one that looks up or down, or sideways where
+no side is drawn, a plain blurred version of the box's front.
+
+Measures are in metres. A spec:
+
+    {"shape": "blocks", "of": "<sheet>/<prop>", "size": [length, depth, height],
+     "front": {"reference": "<file>", "corners": [[x, y] * 4]}, "side": {...}, "rear": {...},
+     "blocks": [{"front": [left, top, right, bottom], "depth": [near, far]}, ...],
+     "roughness": 0.9, "relief": 2.0}
+
+`size` is the box round the whole prop, and each elevation is that box seen from one side: the front elevation is
+`length` by `height`, the side elevation `depth` by `height` seen from the prop's right end as one faces it (its front
+at the picture's left), the rear elevation `length` by `height` seen from behind. An elevation without corners is the
+whole subject of its picture. A block's `front` is in fractions of the front elevation, (0, 0) its top left; its
+`depth` in metres back from the prop's front. A square-on elevation is drawn at its measures: one more than
+`shed.STRETCH` off them is refused."""
+import hashlib
+import json
+from pathlib import Path
+
+import numpy as np
+
+from . import built, fresh, local, require, track
+from .shed import STRETCH
+
+SIZE = 2048
+PAD = 6  # pixels of a face's own edge repeated round it
+BACKGROUND = 0.12  # the most of a face that may be its elevation's background: a box is laid on what it holds
+ELEVATIONS = ('front', 'side', 'rear')
+MOST = 40  # boxes in one prop
+
+
+def _quad(image, face):
+    """The corners of an elevation in pixels of its picture: those stated, or the box round the picture's subject."""
+    if 'corners' in face:
+        quad = np.asarray(face['corners'], float)
+        return quad * np.array(image.size, float)
+    found = local.subject(image); columns = np.flatnonzero(found.any(axis=0)); rows = np.flatnonzero(found.any(axis=1))
+    require(len(columns) and len(rows), 'An elevation shows nothing on its ground')
+    return np.array([(columns[0], rows[0]), (columns[-1] + 1, rows[0]), (columns[-1] + 1, rows[-1] + 1), (columns[0], rows[-1] + 1)], float)
+
+
+def measures(spec):
+    """{elevation: (metres across, metres up)}."""
+    length, depth, height = spec['size']
+    return {'front': (length, height), 'rear': (length, height), 'side': (depth, height)}
+
+
+def stretch(name, spec, image):
+    """How far an elevation's proportions are off its measures: positive too wide, negative too tall."""
+    quad = _quad(image, spec[name]); wide = quad[1][0] - quad[0][0]; high = quad[3][1] - quad[0][1]
+    across, up = measures(spec)[name]
+    return float((wide / high) / (across / up) - 1)
+
+
+def faces(spec):
+    """[(block index, way, (across, up) in metres)] of every face drawn: 'front', 'rear', 'left', 'right', 'top' and,
+    off the ground, 'under'. Left and right are the prop's as one faces it."""
+    length, depth, height = spec['size']; found = []
+    for index, block in enumerate(spec['blocks']):
+        left, top, right, bottom = block['front']; near, far = block['depth']
+        wide, high, deep = (right - left) * length, (bottom - top) * height, far - near
+        found += [(index, 'front', (wide, high)), (index, 'rear', (wide, high)), (index, 'left', (deep, high)), (index, 'right', (deep, high)), (index, 'top', (wide, deep))]
+        if bottom < 1 - 1e-6:
+            found.append((index, 'under', (wide, deep)))
+    return found
+
+
+def layout(spec, size=SIZE):
+    """({(block, way): (x, y, wide, high)} in pixels of the maps, pixels per metre): every face at one scale, the
+    largest at which they all pack into shelves."""
+    wanted = faces(spec)
+
+    def packed(scale):
+        spots, x, y, shelf = {}, 0, 0, 0
+        for index, way, (across, up) in sorted(wanted, key=lambda one: -one[2][1]):
+            wide, high = max(2, int(across * scale)), max(2, int(up * scale))
+            if x + wide + 2 * PAD > size:
+                x, y, shelf = 0, y + shelf, 0
+            if wide + 2 * PAD > size or y + high + 2 * PAD > size:
+                return None
+            spots[(index, way)] = (x + PAD, y + PAD, wide, high); x += wide + 2 * PAD; shelf = max(shelf, high + 2 * PAD)
+        return spots
+    low, high = 1.0, 4000.0
+    for _ in range(40):
+        middle = (low + high) / 2
+        low, high = (middle, high) if packed(middle) else (low, middle)
+    spots = packed(low)
+    require(spots is not None, 'The faces do not fit the maps')
+    return spots, low
+
+
+def mesh(spec):
+    """(vertices, normals, uvs, faces) of the prop in the game's frame, centred on x = y = 0 and standing on z = 0, its
+    front at +y and, as one faces it, its left at +x."""
+    length, depth, height = spec['size']; spots, _ = layout(spec); made = track._Mesh()
+
+    def uv(key, across, down):
+        x, y, wide, high = spots[key]
+        return ((x + across * wide) / SIZE, (y + down * high) / SIZE)
+    corners = lambda key: [uv(key, 0, 1), uv(key, 1, 1), uv(key, 1, 0), uv(key, 0, 0)]  # bottom left, bottom right, top right, top left of the face as it is seen
+    for index, block in enumerate(spec['blocks']):
+        left, top, right, bottom = block['front']; near, far = block['depth']
+        x0, x1 = length / 2 - left * length, length / 2 - right * length  # the viewer's left is +x
+        y0, y1 = depth / 2 - near, depth / 2 - far; z0, z1 = (1 - bottom) * height, (1 - top) * height
+        made.quad([(x0, y0, z0), (x1, y0, z0), (x1, y0, z1), (x0, y0, z1)], corners((index, 'front')), (0, 1, 0))
+        made.quad([(x1, y1, z0), (x0, y1, z0), (x0, y1, z1), (x1, y1, z1)], corners((index, 'rear')), (0, -1, 0))
+        made.quad([(x1, y0, z0), (x1, y1, z0), (x1, y1, z1), (x1, y0, z1)], corners((index, 'right')), (-1, 0, 0))  # seen from the right end: the front at its left
+        made.quad([(x0, y1, z0), (x0, y0, z0), (x0, y0, z1), (x0, y1, z1)], corners((index, 'left')), (1, 0, 0))
+        made.quad([(x0, y0, z1), (x1, y0, z1), (x1, y1, z1), (x0, y1, z1)], corners((index, 'top')), (0, 0, 1))
+        if (index, 'under') in spots:
+            made.quad([(x0, y1, z0), (x1, y1, z0), (x1, y0, z0), (x0, y0, z0)], corners((index, 'under')), (0, 0, -1))
+    return made.arrays()
+
+
+def _plain(picture, wide, high):
+    """A face no elevation shows: the block's front blurred until nothing on it can be read, most of its colour taken
+    out, with grain as strong as the front's."""
+    from PIL import Image
+    small = np.asarray(Image.fromarray((picture * 255).round().astype(np.uint8)).resize((max(2, wide), max(2, high)), Image.Resampling.BICUBIC), float) / 255
+    soft = built._blurred(small, max(2, min(wide, high) // 3)); rng = np.random.default_rng(0)
+    rough = float((picture.mean(axis=2) - built._blurred(picture, 3).mean(axis=2)).std())
+    grey = soft.mean(axis=2, keepdims=True)
+    return ((0.35 * soft + 0.65 * grey) * 0.9 + rough * rng.standard_normal((small.shape[0], small.shape[1], 1)) * 0.6).clip(0, 1)
+
+
+def maps(spec, pictures, name='prop'):
+    """{base_color, metallic, roughness, normal} as SIZE-square arrays (0-1). pictures: {elevation: PIL image}."""
+    from PIL import Image
+    spots, _ = layout(spec); length, depth, height = spec['size']; colour = np.zeros((SIZE, SIZE, 3)); colour[:] = 0.3
+    quads = {key: _quad(pictures[key], spec[key]) for key in pictures}
+    grounds = {key: Image.fromarray((~local.subject(pictures[key])).astype(np.uint8) * 255, 'L') for key in pictures}
+    for key in pictures:
+        quad = quads[key]
+        if abs(quad[0][1] - quad[1][1]) < 1 and abs(quad[0][0] - quad[3][0]) < 1:
+            off = stretch(key, spec, pictures[key])
+            require(abs(off) <= STRETCH, f"{name}: the {key} elevation is {abs(off):.0%} too {'wide' if off > 0 else 'tall'} for its measures; draw it at them, or fit the measures to it")
+
+    def part(key, a, t, b, u, wide, high, mirror=False):
+        """The part of an elevation between fractions (a, t) and (b, u) of it, `wide` by `high`, and how much of it is ground."""
+        (x0, y0), (x1, _), (_, y2), _ = quads[key][0], quads[key][1], quads[key][2], quads[key][3]
+        w, h = pictures[key].size; box = [(x0 + a * (x1 - x0)) / w, (y0 + t * (y2 - y0)) / h, (x0 + b * (x1 - x0)) / w, (y0 + u * (y2 - y0)) / h]
+        box = [min(max(one, 0.0), 1.0) for one in box]
+        corners = [[box[0], box[1]], [box[2], box[1]], [box[2], box[3]], [box[0], box[3]]]
+        found = built.rectify(pictures[key], corners, wide, high); ground = built.rectify(grounds[key], corners, wide, high)[..., 0] > 0.5
+        if ground.any() and not ground.all():  # what is left of the ground inside a box takes the box's own middle colour
+            found[ground] = np.median(found[~ground], axis=0)
+        return (found[:, ::-1] if mirror else found), float(ground.mean())
+    for index, block in enumerate(spec['blocks']):
+        left, top, right, bottom = block['front']; near, far = block['depth']
+        _, _, wide, high = spots[(index, 'front')]
+        front, past = part('front', left, top, right, bottom, wide, high)
+        require(past <= BACKGROUND, f"{name}: block {index} lies {past:.0%} on the front elevation's ground; move it onto the prop")
+        painted = {'front': front}
+        painted['rear'] = part('rear', 1 - right, top, 1 - left, bottom, wide, high)[0] if 'rear' in pictures else front[:, ::-1]
+        for way in ('right', 'left'):
+            _, _, wide, high = spots[(index, way)]
+            if 'side' in pictures:
+                seen, past = part('side', near / depth, top, far / depth, bottom, wide, high, mirror=way == 'left')
+                painted[way] = seen if past <= 0.5 else _plain(front, wide, high)  # a box set back behind what the side elevation shows
+            else:
+                painted[way] = _plain(front, wide, high)
+        for way in ('top', 'under'):
+            if (index, way) in spots:
+                _, _, wide, high = spots[(index, way)]; painted[way] = _plain(front, wide, high)
+        for way, picture in painted.items():
+            x, y, wide, high = spots[(index, way)]
+            colour[y - PAD:y + high + PAD, x - PAD:x + wide + PAD] = np.pad(picture, ((PAD, PAD), (PAD, PAD), (0, 0)), mode='edge')
+    light = colour.mean(axis=2); relief = light - built._blurred(np.repeat(light[..., None], 3, 2), 6).mean(axis=2)
+    strength = float(spec.get('relief', 2.0))
+    normal = np.stack([-(np.roll(relief, -1, 1) - np.roll(relief, 1, 1)) * strength, (np.roll(relief, -1, 0) - np.roll(relief, 1, 0)) * strength, np.ones_like(relief)], -1)
+    normal /= np.linalg.norm(normal, axis=-1, keepdims=True)
+    return {'base_color': colour.clip(0, 1), 'metallic': np.zeros((SIZE, SIZE)), 'roughness': np.full((SIZE, SIZE), float(spec.get('roughness', 0.9))), 'normal': normal * 0.5 + 0.5}
+
+
+def check(name, spec):
+    require(isinstance(spec, dict) and spec.get('shape') == 'blocks', f'{name}: a prop of boxes states "shape": "blocks"')
+    known = {'shape', 'of', 'size', 'blocks', 'roughness', 'relief', *ELEVATIONS}
+    require(not set(spec) - known, f'{name}: unknown keys {sorted(set(spec) - known)}')
+    size = spec.get('size')
+    require(isinstance(size, list) and len(size) == 3 and all(type(one) in (int, float) and 0.01 <= one <= 40 for one in size), f'{name}: size is [length, depth, height] in metres')
+    require('of' not in spec or isinstance(spec['of'], str) and len(spec['of'].split('/')) == 2 and all(spec['of'].split('/')), f'{name}: of is the <sheet>/<prop> it makes')
+    require('front' in spec, f'{name}: a prop of boxes has a front elevation')
+    for key in ELEVATIONS:
+        if key in spec:
+            face = spec[key]
+            require(isinstance(face, dict) and {'reference'} <= set(face) <= {'reference', 'corners'} and isinstance(face['reference'], str) and Path(face['reference']).name == face['reference'],
+                    f'{name}: the {key} elevation states its reference, a file name, and may state its corners')
+            if 'corners' in face:
+                quad = np.asarray(face['corners'], float) if isinstance(face['corners'], list) else np.zeros(0)
+                require(quad.shape == (4, 2) and (quad >= 0).all() and (quad <= 1).all() and quad[0][0] < quad[1][0] and quad[0][1] < quad[3][1],
+                        f'{name}: the {key} elevation is four corners, fractions of its picture, clockwise from the top left')
+    blocks = spec.get('blocks')
+    require(isinstance(blocks, list) and 1 <= len(blocks) <= MOST, f'{name}: blocks is a list of one to {MOST} boxes')
+    number = lambda one: type(one) in (int, float)
+    for index, block in enumerate(blocks):
+        require(isinstance(block, dict) and set(block) == {'front', 'depth'} and isinstance(block['front'], list) and len(block['front']) == 4 and all(map(number, block['front']))
+                and isinstance(block['depth'], list) and len(block['depth']) == 2 and all(map(number, block['depth'])), f'{name}: block {index} states its front [left, top, right, bottom] and its depth [near, far]')
+        left, top, right, bottom = block['front']; near, far = block['depth']
+        require(0 <= left < right <= 1 and 0 <= top < bottom <= 1, f'{name}: block {index} lies inside the front elevation, left of its right and above its bottom')
+        require(0 <= near < far <= size[1] + 1e-9, f'{name}: block {index} reaches from near to far inside the depth of {size[1]} m')
+    roughness, relief = spec.get('roughness', 0.9), spec.get('relief', 2.0)
+    require(number(roughness) and number(relief) and 0 <= roughness <= 1 and 0 <= relief <= 20, f'{name}: roughness is 0-1 and relief 0-20')
+
+
+def build(name, spec, references, output):
+    """Write the prop into the fresh folder `output`: model.glb, its maps and built.json, which records its measures,
+    its references' hashes and each file's. Returns that record."""
+    from PIL import Image
+    check(name, spec); sources = {key: Path(references) / spec[key]['reference'] for key in ELEVATIONS if key in spec}
+    missing = [str(path) for path in sources.values() if not path.is_file()]
+    require(not missing, 'Reference missing: ' + ', '.join(missing))
+    pictures = {key: Image.open(path).convert('RGB') for key, path in sources.items()}
+    with fresh(output) as folder:
+        track.write_glb(folder / 'model.glb', *mesh(spec))
+        for kind, picture in maps(spec, pictures, name).items():
+            require(kind in local.MAPS, 'An unknown map: ' + kind)
+            Image.fromarray((picture * 255).round().astype(np.uint8)).save(folder / f'texture_0_{kind}.png')
+        record = {'schemaVersion': 1, 'kind': 'envkit-blocks', 'prop': name, **spec,
+                  'referenceSha256': {key: hashlib.sha256(path.read_bytes()).hexdigest() for key, path in sources.items()},
+                  'files': {path.name: hashlib.sha256(path.read_bytes()).hexdigest() for path in sorted(folder.iterdir())}}
+        (folder / 'built.json').write_text(json.dumps(record, indent=1) + '\n', encoding='utf-8')
+    return record
