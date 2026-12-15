@@ -222,18 +222,21 @@ state validation; unresolved predicates remain errors. Source scope matches the 
 inventory: nested environment files have their own runtime inventory, while explicitly
 declared implementation dependency roots remain covered by source verification.
 
-The current user-approved limit is **five geometry generation attempts per model**
-(2026-10-23), including attempts already used. Historical two-attempt ledgers remain
-valid until explicitly upgraded. Initialize a new bound durable ledger
+The current user-approved limit is **ten geometry generation attempts per model**
+(2026-12-15, "Double the limits"; five from 2026-10-23), including attempts already
+used, within the shared ledger's ceiling of 200 geometry attempts (100 before
+2026-12-15). Historical two- and five-attempt ledgers remain valid until explicitly
+upgraded, one step at a time (2 to 5, then 5 to 10). Initialize a new bound durable ledger
 once with `init-trial --bindings BINDINGS --evidence AUTHORIZATION` through the shared
 launcher. This command refuses to overwrite an existing ledger. All item jobs use
 that ledger; input revisions and resumed runs never reset the allowance. Attempts
 are reserved under its submission lock. Uncertain POSTs and server rejections count;
 local preflight failures before POST do not. Appearance and export reuse a generated
 shape and do not consume another geometry attempt. To upgrade the existing trial,
-use `set-trial-limit --bindings BINDINGS --maximum 5 --evidence AUTHORIZATION_JSON
---output FRESH_DIRECTORY` through the verified launcher. The authorization declares
-`scope: all-items`, `maximumGeometryAttempts: 5`, and the user's authorization text.
+use `set-trial-limit --bindings BINDINGS --maximum 10 --evidence AUTHORIZATION_JSON
+--output FRESH_DIRECTORY` through the verified launcher (`--maximum 5` for a
+two-attempt ledger). The authorization declares `scope: all-items`,
+`maximumGeometryAttempts` equal to the new limit, and the user's authorization text.
 It is a consumed, hash-bound input. The command holds the shared submission lock,
 rejects outstanding jobs, preserves all job history, and retains before/after
 snapshots plus an authorization receipt. Never reset the ledger to gain attempts.

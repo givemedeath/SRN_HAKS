@@ -237,7 +237,7 @@ def main():
     c.add_argument('--output', type=Path, required=True)
     c = commands.add_parser('init-trial'); c.add_argument('--bindings', type=Path, required=True); c.add_argument('--evidence', required=True)
     c = commands.add_parser('set-trial-limit'); c.add_argument('--bindings', type=Path, required=True)
-    c.add_argument('--maximum', type=int, choices=[5], required=True)
+    c.add_argument('--maximum', type=int, choices=[5, 10], required=True)
     c.add_argument('--evidence', type=Path, required=True); c.add_argument('--output', type=Path, required=True)
     c = commands.add_parser('resize-corners'); c.add_argument('--bindings',type=Path,required=True)
     c.add_argument('--arrays',type=Path,required=True);c.add_argument('--matrix',type=Path,required=True);c.add_argument('--output',type=Path,required=True)
@@ -339,7 +339,7 @@ def main():
         local=bindings(a.bindings)
         require(local.get('submissionLedger') and local.get('itemTrialId'), 'Bind trial ID and shared ledger first')
         initialize_trial(local['submissionLedger'], local['itemTrialId'], a.evidence)
-        result={'ledger': local['submissionLedger'], 'trial': local['itemTrialId'], 'maximumGeometryAttemptsPerModel': 5}
+        result={'ledger': local['submissionLedger'], 'trial': local['itemTrialId'], 'maximumGeometryAttemptsPerModel': 10}
     elif a.command == 'set-trial-limit':
         local=bindings(a.bindings)
         result=set_trial_limit(shared_ledger(local), local['itemTrialId'], a.maximum, a.evidence, a.output)

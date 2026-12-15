@@ -95,13 +95,16 @@ def request_stage(manifest_path, bindings_path, stage, output, *, runtime, comfy
 def initialize_trial(path, trial_id, evidence):
     require(isinstance(trial_id,str) and bool(trial_id.strip()) and bool(evidence.strip()), 'Trial identity and user authorization required')
     write(path, {'schemaVersion': 1, 'priorGenerationAttempts': 0, 'reconciliation': evidence,
-                 'itemTrial': {'id': trial_id, 'maximumGeometryAttempts': 5}, 'jobs': []}, fresh=True)
+                 'itemTrial': {'id': trial_id, 'maximumGeometryAttempts': 10}, 'jobs': []}, fresh=True)
 
 
 def set_trial_limit(path, trial_id, maximum, evidence, output):
     """Upgrade the existing trial under its submission lock, retaining all history."""
     from tools.headkit.comfy import locked
-    require(type(maximum) is int and maximum == 5, 'Only the authorized five-attempt limit is supported')
+    # Each authorized step doubles from the one before it: 2 -> 5 (2026-10-23), 5 -> 10 (2026-12-15).
+    upgrades = {5: 2, 10: 5}
+    require(type(maximum) is int and maximum in upgrades, 'Only the authorized five- or ten-attempt limits are supported')
+    previous = upgrades[maximum]
     evidence_pin = pin(evidence); authorization = read(evidence)
     require(authorization.get('maximumGeometryAttempts') == maximum
             and authorization.get('scope') == 'all-items'
@@ -111,15 +114,15 @@ def set_trial_limit(path, trial_id, maximum, evidence, output):
     require(not output.exists(), 'Use a fresh limit-change receipt directory')
     with locked(path):
         state = read(path); policy = state.get('itemTrial', {})
-        require(policy.get('id') == trial_id and policy.get('maximumGeometryAttempts') == 2,
-                'Only an existing two-attempt trial can be upgraded; never reset or repeat a migration')
+        require(policy.get('id') == trial_id and policy.get('maximumGeometryAttempts') == previous,
+                f'Only an existing {previous}-attempt trial can be upgraded to {maximum}; never reset or repeat a migration')
         require(not any(j['state'] in ('intent', 'submitted', 'timed-out') for j in state['jobs']),
                 'Reconcile the outstanding job before changing the limit')
         before = pin(path); jobs_hash = digest(state['jobs'])
         verify([evidence_pin])
         output.mkdir(parents=True, exist_ok=False)
         write(output/'before.json', state, fresh=True)
-        policy.setdefault('limitChanges', []).append({'previousMaximum': 2, 'maximumGeometryAttempts': maximum,
+        policy.setdefault('limitChanges', []).append({'previousMaximum': previous, 'maximumGeometryAttempts': maximum,
                                                      'authorization': evidence_pin})
         policy['maximumGeometryAttempts'] = maximum
         write(output/'after.json', state, fresh=True)
