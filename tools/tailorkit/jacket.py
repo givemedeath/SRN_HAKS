@@ -129,11 +129,9 @@ STOOD = ('pause1', 0.5)  # the clip and the share of it the jacket is finally re
 # and sleeves part at the armhole there, so it is whole as it is most seen. The female Dwarf's idle holds her arms 34
 # degrees out from hanging, and rested hanging her sleeves stood off her shoulders standing (pfd0, 2026-12-11); rested
 # in armorkit's standard 19 degrees the male Dwarf's sleeves stood turned in their armholes, a ring round each (pmd0)
-ARMHOLE_RISE = (2.0, 0.08, 0.15)  # (`apart`) a trunk point's share on its shoulder's helper: its share on that arm times
-# the first, to the whole, where it parts from the sleeve wholly on the helper, so the armhole rises half as far as the
-# arm swings and never rolls with it (`robe.HELPERS`); fading to none from the first metres off the shoulder joint to the
-# second. On the torso alone, raised arms left the armholes open beside the sleeves' tops, and those tops showed in flaps
-# (pfd0 client, 2026-12-11); unfaded, the whole upper chest rode the helpers and the side walls swung out at the armpits
+# The trunk follows the torso alone, outside the sleeves' tops (user, 2026-12-15: "keep the jacket outside the sleeve
+# tops"): its armholes rode the shoulders' helpers, half the arm's swing, from 2026-12-11, and raised they stood up
+# beside the head as flat flaps (pfg2, pfd0 client, 2026-12-15, the sleeves painted apart to tell them from the trunk)
 PANEL = (6, 0.006, 8)  # (`apart`) rings an armhole's panel is laid in, metres it lies off the shirt, rounds it is evened
 TUBE = (0.5, 0.01, 0.015, 0.005, 0.004, 1.3, 3)  # (`apart`) each sleeve rebuilt above the first baffle ring that
 # many rows past the lowest point it parts from the trunk at, where it is whole round the arm: a tube run on to metres
@@ -144,6 +142,13 @@ TUBE = (0.5, 0.01, 0.015, 0.005, 0.004, 1.3, 3)  # (`apart`) each sleeve rebuilt
 # parts"; turned to the shoulder's helper at its top, never built). The donor's sleeve runs into the trunk down the inside of the upper arm (half
 # way on the Dwarves): parted there and raised, the arms showed half a sleeve at the shoulder, thin, creased and
 # jagged under the arm (pfd0, pmd0, pmh0 client, 2026-12-11)
+TOPS_IN = (0.006, 0.0, 0.03, (1.0, 0.85, 0.7, 0.55, 0.4, 0.3, 0.2), 4)  # (`tops_in`) metres each sleeve's top is kept
+# inside the trunk, in every pose of `TOPS_POSES`; from where along the arm, metres from its shoulder joint, wholly to
+# where not at all; the shares of its way off the arm's line it may keep; rounds the shares are evened down over.
+# Raised, the tube past the joint (inside the trunk standing) swung out above the shoulders as flat flaps, on the arm
+# alone and on the shoulder's helper (pfg2, pfd0 client, 2026-12-15; user: "keep the jacket outside the sleeve tops")
+TOPS_POSES = (('pause1', (0.5,)), ('conjure2', (0.2, 0.4, 0.6, 0.8, 1.0)), ('conjure1', (0.5, 1.0)),
+              ('walk', (0.0, 0.25, 0.5, 0.75)), ('run', (0.0, 0.25, 0.5, 0.75)))  # (clip, shares of it) `tops_in` reads
 SEAM_EVENED = (0.04, 12)  # (`apart`) metres either side of where it parts smoothed, and rounds, once rested standing:
 # turned there through its blended weights, the armpit folded and the parting zigzagged 30 cm down the Troll's arm
 RIM_LINED = (0.04, 0.003)  # (`apart`) metres of the trunk and each sleeve lined inside from where they part, and how far
@@ -1252,6 +1257,91 @@ def unposed(vertices, bones, matrix, frames, posed):
     return np.linalg.solve(carry[:, :3, :3], (vertices - carry[:, :3, 3])[..., None])[..., 0]
 
 
+def clip_frames(frames, rest, bones, body, body_pack, folders, poses=TOPS_POSES):
+    """[{bone: 4x4}]: the jacket's `bones` as a robe on `body` holds them at each of `poses` (clip, shares), its
+    shoulder helpers turned as the robe overlays turn them (`robe.helper_rows`), the torso held where `rest` holds it.
+    Clips the body does not play are skipped."""
+    from tools.phenomorpher.phenomorpher.engine import native_motion
+    nodes, bind, _ = robe.body_rig(body_pack, body)
+    plays = robe.animated(body, body_pack, list(folders))
+    models, owners = plays['body']
+    skeleton = robe.robe_nodes({**nodes, **robe.helper_nodes()}, {**frames, **robe.helper_rest(frames)}, body)
+    out = []
+    for clip, shares in poses:
+        if clip not in owners or clip not in plays['clips']:
+            continue
+        length = float(models[owners[clip]['owner']]['clips'][clip]['length'])
+        for share in shares:
+            posed = native_motion.sample(skeleton, robe.robe_keys(clip, *plays['clips'][clip], body), share * length)
+            back = np.asarray(rest['torso_g'], float) @ np.linalg.inv(np.asarray(posed['torso_g'], float))
+            out.append({bone: back @ np.asarray(posed[bone], float) if bone in posed else np.asarray(rest[bone], float) for bone in bones})
+    return out
+
+
+def tops_in(vertices, faces, bones, matrix, marks, rest, poses, keep=TOPS_IN):
+    """(vertices, moved): each sleeve's top drawn in toward its arm's line wherever, in any of `poses` (`clip_frames`),
+    it stands less than `keep[0]` inside the trunk, so the jacket stays outside it (user, 2026-12-15): the points
+    `apart` added on an arm (`marks['hidden']`), wholly from `keep[1]` metres along the arm from its shoulder joint and
+    not at all from `keep[2]`, each to the largest share of `keep[3]` that stays in, else the least; the shares evened
+    down over `keep[4]` rounds. The trunk is every face with no point on an arm; points the trunk does not reach are
+    left."""
+    vertices, faces, matrix = np.array(vertices, float), np.asarray(faces, int), np.asarray(matrix, float)
+    arms = arm_share(bones, matrix)
+    on_arm = np.maximum(arms['l'], arms['r'])
+    trunk_faces = faces[(on_arm[faces] < 1e-9).all(axis=1)]
+    hidden = np.asarray(marks['hidden'], bool) & (on_arm > 0.5)
+    shares = np.ones(len(vertices))
+    tops, lines = [], {}
+    for side in 'lr':
+        if side + 'bicep_g' not in bones:
+            continue
+        joint = np.asarray(rest[side + 'bicep_g'], float)[:3, 3]
+        axis = _unit(np.asarray(rest[side + 'forearm_g'], float)[:3, 3] - joint)
+        mine = np.flatnonzero(hidden & (arms[side] > arms['r' if side == 'l' else 'l']))
+        along = (vertices[mine] - joint) @ axis
+        mine = mine[along < keep[2]]
+        if len(mine):
+            tops.append(mine)
+            lines[side] = (mine, joint, axis)
+    if not tops or not len(trunk_faces):
+        return vertices, 0
+    tops = np.concatenate(tops)
+    centre = np.zeros_like(vertices)
+    for mine, joint, axis in lines.values():
+        centre[mine] = joint + ((vertices[mine] - joint) @ axis)[:, None] * axis
+    best = np.full(len(vertices), np.nan)
+    passed = np.zeros((len(keep[3]), len(vertices)), bool)
+    for k, share in enumerate(keep[3]):
+        tried = vertices.copy()
+        tried[tops] = centre[tops] + share * (vertices[tops] - centre[tops])
+        inside = np.ones(len(tops), bool)
+        trunk_points = np.unique(trunk_faces)
+        for posed in poses:
+            now = robe.deform(tried, bones, matrix, rest, posed)
+            normals = export.vertex_normals(now, trunk_faces)
+            middle = now[trunk_points].mean(axis=0)
+            if (np.einsum('ij,ij->i', normals[trunk_points], now[trunk_points] - middle) < 0).mean() > 0.5:
+                normals = -normals
+            nearest = on_surface(now[tops], now, trunk_faces)
+            way = normals[trunk_points[scipy.spatial.cKDTree(now[trunk_points]).query(nearest)[1]]]
+            inside &= np.einsum('ij,ij->i', now[tops] - nearest, way) < -keep[0]
+        passed[k, tops] = inside
+    for k in range(len(keep[3]) - 1, -1, -1):  # the largest share that stays in
+        best[tops] = np.where(passed[k, tops], keep[3][k], best[tops])
+    chosen = np.ones(len(vertices))  # the rest kept whole: evened down, they drew the tops' edges in
+    chosen[tops] = np.where(np.isnan(best[tops]), keep[3][-1], best[tops])
+    joined = np.bincount(_pairs(faces).ravel(), minlength=len(vertices)) > 0  # a lone point evened to nothing
+    for _ in range(keep[4]):
+        chosen = np.minimum(chosen, np.where(joined, _shared(chosen[:, None], faces, 1)[:, 0], chosen))
+    for mine, joint, axis in lines.values():
+        along = (vertices[mine] - joint) @ axis
+        whole = 1.0 - _smooth(keep[1], keep[2], along)
+        shares[mine] = 1.0 - whole * (1.0 - chosen[mine])
+    out = vertices.copy()
+    out[tops] = centre[tops] + shares[tops, None] * (vertices[tops] - centre[tops])
+    return out, int((shares[tops] < 1.0 - 1e-6).sum())
+
+
 def _pieces(faces, count):
     """Per face of `faces`, the number of the piece it is in (joined through shared points), `count` points."""
     import scipy.sparse
@@ -1289,14 +1379,14 @@ def _reach(origins, directions, vertices, faces, nearest=False):
 
 
 def apart(vertices, faces, frames, bones, matrix, marks, under, rest, panel=PANEL, tube=TUBE, lined=RIM_LINED,
-          seam_evened=SEAM_EVENED, rise=ARMHOLE_RISE):
+          seam_evened=SEAM_EVENED):
     """(vertices, faces, bones, matrix, marks): the jacket parted at its armholes (user, 2026-12-11: "Separate sleeves").
     The arms raised (conjure2), each upper arm rolls 144 degrees about its own line, and a point weighted part to the
     trunk and part to the arm falls in to a third of its distance off that line: blended over the top third of the
     upper arm, the sleeves came out thin and twisted at the shoulder on every body (pmh0, pfd0, pfg2). Here the jacket
     is skinned into its `rest` frames (`stood`) through its blended bones, then parted along the seam `rowed`
     cut (`marks['seam']`): each sleeve follows its arm alone, as the body's own parts do, and the trunk the torso
-    and, near each armhole, that shoulder's helper (`rise`), which swings half as far as the arm and does not roll.
+    alone; the shoulders' helpers are carried, unweighted.
     Each armhole the trunk leaves is closed by a panel lying `panel[1]` off the shirt's shoulder (`under['chest']`,
     the body's parts in `rest`), and the trunk is lined inside along where it parts (`lined`). Each sleeve is kept
     only from its first baffle ring past where it parts and rebuilt above that as a whole tube into the shoulder
@@ -1337,15 +1427,6 @@ def apart(vertices, faces, frames, bones, matrix, marks, under, rest, panel=PANE
     trunk = np.unique(trunk_faces)
     weights = matrix.copy()
     weights[trunk] = trunk_row
-    for helper in helpers:
-        side = robe.HELPERS[helper][1][0]
-        other = 'r' if side == 'l' else 'l'
-        mine = trunk[arms[side][trunk] >= arms[other][trunk]]
-        joint = np.asarray(rest[robe.HELPERS[helper][1]], float)[:3, 3]
-        fade = np.clip((rise[2] - np.linalg.norm(vertices[mine] - joint, axis=1)) / (rise[2] - rise[1]), 0.0, 1.0)
-        held = np.clip(rise[0] * arms[side][mine], 0.0, 1.0) * fade
-        weights[mine, bones.index('torso_g')] = 1.0 - held
-        weights[mine, bones.index(helper)] = held
     chest = np.asarray(under['chest'][0], float), np.asarray(under['chest'][1], int)
     chest_normals = export.vertex_normals(*chest)
     if (np.einsum('ij,ij->i', chest_normals, chest[0] - chest[0].mean(axis=0)) < 0).mean() > 0.5:
@@ -1585,6 +1666,7 @@ def made(base_mesh, body_pack, body, outfit=None, open_front=False, *, folders):
     vertices, faces, bones, matrix, marks = apart(vertices, faces, frames, bones, matrix, marks, robe.moved_parts(worn, bind, rest), rest)
     # parted standing: the helpers turned as the overlays turn them then, carried back to their unturned rest
     vertices = unposed(vertices, bones, matrix, rest, posed)
+    vertices, record['topsIn'] = tops_in(vertices, faces, bones, matrix, marks, rest, clip_frames(frames, rest, bones, body, body_pack, folders))
     return vertices, faces, rest, bones, matrix, marks, record
 
 

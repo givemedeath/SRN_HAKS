@@ -3,6 +3,7 @@ import unittest
 import numpy as np
 import scipy.spatial
 
+from tools.armorkit import robe
 from tools.tailorkit import jacket
 
 
@@ -298,6 +299,31 @@ class JacketTest(unittest.TestCase):
         np.testing.assert_allclose(weights[9:12], matrix[:3])
         self.assertFalse(edge.any())
 
+    def test_a_sleeve_top_a_pose_carries_out_of_the_trunk_is_drawn_in_toward_its_arm(self):
+        trunk, trunk_faces = tube(rings=12, around=48, radius=0.25, height=0.6)
+        trunk = trunk - [0.0, 0.0, 0.3]
+        tops = np.array([[0.18, 0.0, -0.12], [0.18, 0.0, 0.12], [0.4, 0.0, -0.12]])  # out, in, past the reach
+        vertices = np.vstack([trunk, tops])
+        bones = ['torso_g', 'lbicep_g', 'lforearm_g']
+        matrix = np.zeros((len(vertices), 3))
+        matrix[:len(trunk), 0] = 1.0
+        matrix[len(trunk):, 1] = 1.0
+        rest = {name: np.eye(4) for name in bones}
+        rest['lbicep_g'][0, 3], rest['lforearm_g'][0, 3] = 0.2, 0.5
+        raised = {name: frame.copy() for name, frame in rest.items()}
+        turn = np.array([[0.0, 0.0, -1.0], [0.0, 1.0, 0.0], [1.0, 0.0, 0.0]])  # the arm's line turned from x to z
+        for name in ('lbicep_g', 'lforearm_g'):
+            raised[name][:3, :3] = turn
+            raised[name][:3, 3] = rest['lbicep_g'][:3, 3] + turn @ (rest[name][:3, 3] - rest['lbicep_g'][:3, 3])
+        marks = {'hidden': np.r_[np.zeros(len(trunk)), np.ones(3)]}
+        moved, count = jacket.tops_in(vertices, trunk_faces, bones, matrix, marks, rest, [rest, raised])
+        self.assertEqual(count, 1)
+        np.testing.assert_allclose(moved[:-3], vertices[:-3])
+        np.testing.assert_allclose(moved[-2:], vertices[-2:])  # one stays in, one lies past the reach
+        self.assertAlmostEqual(moved[-3, 0], 0.18)  # drawn straight in toward the arm's line
+        now = robe.deform(moved, bones, matrix, rest, raised)
+        self.assertLess(np.hypot(now[-3, 0], now[-3, 1]), 0.25 - jacket.TOPS_IN[0])  # raised, inside the trunk
+
     def test_a_jacket_parted_at_its_armholes_follows_its_trunk_or_an_arm_alone_and_stays_closed(self):
         def along_x(mesh, start):  # a `tube` laid along x from `start`
             vertices, faces = mesh
@@ -329,7 +355,8 @@ class JacketTest(unittest.TestCase):
         np.testing.assert_allclose(weights[on_arms][:, 1:5].sum(axis=1), 1.0)  # a sleeve's points on its arm alone, its tube's too
         at_seam = (np.abs(np.abs(parted[:, 0]) - seam) < 1e-9) & (weights[:, 1:5].sum(axis=1) < 1e-9) & ~parted_marks['hidden']
         self.assertEqual(at_seam.sum(), 2 * 12)
-        np.testing.assert_allclose(weights[at_seam][:, 5:].sum(axis=1), 1.0)  # the armhole wholly on its helper
+        np.testing.assert_allclose(weights[at_seam][:, 0], 1.0)  # the armhole on the torso alone
+        self.assertFalse(weights[:, 5:].any())  # nothing on the shoulders' helpers
         np.testing.assert_allclose(weights[np.abs(parted[:, 0]) < step - 1e-9, 0][:24], 1.0)  # the middle on the torso
         self.assertTrue(parted_marks['hidden'].any())
         self.assertEqual(len(parted_marks['hidden']), len(parted))
