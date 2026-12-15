@@ -119,8 +119,9 @@ is the standard for those files and shows how a script uses them.
 
 Each entry says what built its files under `built`: `set`, a digest of what the game set makes the group from, and
 `converter`, a digest of the code that made them, both read from the build's report. Step 3 refuses a build of
-another set entry or converter than the checkout's, or one that does not say: build it again. `envkit stale` and the
-helper tests find a group whose set has changed since
+another set entry or converter than the checkout's, or one that does not say: build it again. It also refuses a group
+new to the catalog from a set outside the repository, which the entry could not name. `envkit stale` and the helper
+tests find a group whose set has changed since
 ([docs/envkit/sheet-runbook.md](../envkit/sheet-runbook.md), "Afterwards, and before a pull request").
 
 A tileset's first addition needs a baseline first: add `"<name>": {"set": ..., "importedTiles": ..., "importedGroups": ...}`

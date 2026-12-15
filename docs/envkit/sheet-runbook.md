@@ -911,7 +911,7 @@ spacing alone: `envkit onboard layout --set <set file>` writes it again as the k
   `paint` is for what has one colour of its own, a plate under an emblem or a lamp's lens. On a worn surface `copy`
   the clean stretch of the same surface beside the mark over it: the grain and the wear carry across. `smooth` with
   `tint` does not take off a mark as faint as that one, darker than the concrete and hardly more tinted. Keep the
-  copied box on the one face and as long as the stretch copied from, or the stretch starts again inside it.
+  copied box on the one face and no longer than the stretch copied from, or the stretch starts again inside it.
 - **A rebuild changes pictures its change never touched** (the same three, 2026-12-12: the barrier's rebuild also
   changed the lit sign faces, because the pack merged the day before was built ahead of the converter's last fix).
   Build and install again after the last change to the converter, before the client checks and the pull request:

@@ -25,16 +25,18 @@ def converter(read=None):
     return digest.hexdigest()[:16]
 
 
-def built_from(models, name):
+def built_from(models, name, liveries=None):
     """A digest of what a game set makes a tile group from: its model's entry (`convert.stated`), the entries of the
     models placed in it (`tiles.parts`) and the bytes of the livery pictures their decals lay on. A build's report
-    states it as `set`, and it is compared with the set as it stands when the build is installed and after (`stale`)."""
+    states it as `set`, and it is compared with the set as it stands when the build is installed and after (`stale`).
+    `liveries` is the folder of those pictures: the checkout's own by default, another repository's for `stale` of it."""
     import hashlib
     from . import convert
+    liveries = Path(liveries) if liveries else convert.LIVERIES
     names = [name, *dict.fromkeys(part['model'] for part in models[name].get('tiles', {}).get('parts', []))]
     pictures = sorted({part['image'] for each in names for part in models[each].get('decal', [])})
     said = {'models': {each: convert.stated(models[each]) for each in names},
-            'pictures': {picture: hashlib.sha256((convert.LIVERIES / picture).read_bytes()).hexdigest() for picture in pictures}}
+            'pictures': {picture: hashlib.sha256((liveries / picture).read_bytes()).hexdigest() for picture in pictures}}
     return hashlib.sha256(json.dumps(said, sort_keys=True).encode('utf-8')).hexdigest()[:16]
 
 
@@ -174,6 +176,9 @@ def command_install(args):
     numbers = {name: (one['firstTile'], one['group']) for name, one in prepared.items()}
     for name, (first, number) in numbers.items():  # refused here too, before anything is copied, if the catalog says otherwise
         old = [entry for entry in data['tileGroups'] if (entry['tileset'], entry['group']) == (name, number)]
+        # A new entry names its set by its place in the repository, and `stale` reads the set there ever after: a set
+        # outside it has only a file name to give, and the group would be told as built from a set that is gone.
+        require(old or (repo / origin['source']).is_file(), f'{tiles["group"]} in {name} is new to the catalog: install it from a game set in the repository')
         for entry in old:
             entry.pop('built', None)  # put back last below, after lights the entry may gain
             if (repo / origin['source']).is_file():  # the set it was built from, which `stale` reads: one outside the repository has only its name, and the entry keeps the set it had
@@ -219,6 +224,10 @@ def stale(repo, base='origin/main', catalog_path='docs/additions/catalog.json'):
     repo = Path(repo)
     if not (repo / catalog_path).is_file():
         return []
+    named = Path(catalog_path)  # as git names it: an absolute path shows nothing at a commit, and every group would count as the branch's own
+    if named.is_absolute() and named.resolve().is_relative_to(repo.resolve()):
+        named = named.resolve().relative_to(repo.resolve())
+    liveries = repo / 'tools' / 'envkit' / 'sets' / 'liveries'  # the repository's own pictures, not those of the checkout this runs from
     now = [entry for entry in json.loads((repo / catalog_path).read_text(encoding='utf-8'))['tileGroups'] if 'built' in entry]
     found, sets = [], {}
     for entry in now:
@@ -228,7 +237,7 @@ def stale(repo, base='origin/main', catalog_path='docs/additions/catalog.json'):
         models = sets[entry['source']]
         if models is None or name not in models:
             found.append(f"{what} was built from {name} of {entry['source']}, which is no longer there")
-        elif built_from(models, name) != entry['built']['set']:
+        elif _built_from(models, name, liveries) != entry['built']['set']:
             found.append(f"what {entry['source']} makes {what} from has changed since it was built (the entry of {name}, a model placed in it or a livery picture): "
                          'build it again (envkit tiles) and install it')
 
@@ -245,7 +254,7 @@ def stale(repo, base='origin/main', catalog_path='docs/additions/catalog.json'):
         return found
 
     def listed(commit):  # the groups of the catalog at a commit, by tileset and number
-        failed, shown = git('show', f'{commit}:{Path(catalog_path).as_posix()}')
+        failed, shown = git('show', f'{commit}:{named.as_posix()}')
         return {(entry['tileset'], entry['group']): entry for entry in ([] if failed else json.loads(shown.decode('utf-8'))['tileGroups'])}
     before, theirs = listed(start), listed(base)
     mine = [entry for entry in now if entry not in (before.get((entry['tileset'], entry['group'])), theirs.get((entry['tileset'], entry['group'])))]
@@ -263,6 +272,14 @@ def stale(repo, base='origin/main', catalog_path='docs/additions/catalog.json'):
         good, last = {current, *(at(commit) for commit in since)}, own[0][:9]
     return found + [f"{entry['name']} in {entry['tileset']} was built by converter {entry['built']['converter']}, before this branch last changed the converter "
                     f"({last}): build it again (envkit tiles) and install it" for entry in mine if entry['built']['converter'] not in good]
+
+
+def _built_from(models, name, liveries):
+    """`built_from`, or nothing where a livery picture the set names is not in the repository."""
+    try:
+        return built_from(models, name, liveries)
+    except OSError:
+        return None
 
 
 def command_stale(args):

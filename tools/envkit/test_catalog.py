@@ -1,6 +1,7 @@
 """The additions catalog keeps one entry per row and per group, and a blueprint and its palette entry are what the
 Toolset reads."""
 import json
+import shutil
 import tempfile
 import unittest
 from pathlib import Path
@@ -88,10 +89,12 @@ BUILT_SETS = ('tools/envkit/sets/ares-depot-game.json',)  # the game sets with a
 
 
 class StaleTests(unittest.TestCase):
+    @unittest.skipUnless(shutil.which('git'), 'the history half is told by git')
     def test_a_group_built_before_its_branch_last_changed_the_converter_is_found(self):
         """The Ares Depot's reskins (2026-12-12): merged as built before the last fix to their decals, and nothing said so."""
         import os
         import subprocess
+        from unittest import mock
         from . import additions, convert
         with tempfile.TemporaryDirectory() as scratch:
             repo = Path(scratch); listed = repo / catalog.PATH; listed.parent.mkdir(parents=True); (repo / 'tools' / 'envkit' / 'sets').mkdir(parents=True)
@@ -126,6 +129,8 @@ class StaleTests(unittest.TestCase):
             (repo / additions.CONVERTER[0]).write_text('three\n', encoding='utf-8'); found, = stale(); self.assertIn('uncommitted', found)  # before it is committed, too
             write(additions.CONVERTER[0], 'three\n', 'a fix to the converter')
             found, = stale(); self.assertIn(GROUP['name'] + ' in dgt04', found); self.assertIn('build it again', found)
+            with mock.patch('shutil.which', return_value=None):  # without git the converter half is left out, and nothing fails
+                self.assertEqual(stale(), [])
             (repo / additions.CONVERTER[0]).write_bytes(b'three\r\n'); self.assertEqual(len(stale()), 1)  # line endings are no change, and no rebuild
             git('checkout', '-q', '--', additions.CONVERTER[0])
             install(now()); self.assertEqual(stale(), [])  # built again and installed, committed or not
@@ -143,6 +148,10 @@ class StaleTests(unittest.TestCase):
             git('checkout', '-q', '-b', 'other', 'base~1'); write(additions.CONVERTER[0], 'five\n', 'another fix, no group installed')
             git('checkout', '-q', '-b', 'trial', 'main'); git('merge', '-q', '--no-ff', '--no-edit', '-X', 'theirs', 'other')
             self.assertEqual(additions.stale(repo, 'main', catalog.PATH), [])
+            # The catalog named by its whole path is the same file at each commit: a branch that changes the converter
+            # after the group reached the base has nothing of its own to build again, however the catalog is named.
+            git('checkout', '-q', '-b', 'late', 'main'); write(additions.CONVERTER[0], 'six\n', 'a later fix, no group installed')
+            self.assertEqual(additions.stale(repo, 'main', catalog.PATH), []); self.assertEqual(additions.stale(repo, 'main', str(listed)), [])
             # What the set makes the group from is held to its build with no history at all: its entry changed and not built again.
             git('checkout', '-q', 'work'); install(now()); self.assertEqual(stale(), [])
             entry = json.loads((repo / GROUP['source']).read_text(encoding='utf-8')); entry['models']['ek_shop']['height'] = 5.0

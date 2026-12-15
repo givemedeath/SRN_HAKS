@@ -717,6 +717,10 @@ class TileTests(unittest.TestCase):
                 return json.loads(said.getvalue())
             with self.assertRaisesRegex(ValueError, 'name its PROVENANCE.md section'):
                 run()
+            with tempfile.TemporaryDirectory() as elsewhere:  # new to the catalog from a set outside the repository: `stale` could never read the set it names
+                (Path(elsewhere) / 'copy.json').write_bytes((repo / 'sets' / 'shop.json').read_bytes())
+                with self.assertRaisesRegex(ValueError, 'from a game set in the repository'):
+                    run('Shop tiles', models=str(Path(elsewhere) / 'copy.json'))
             self.assertEqual(list(pack.iterdir()), [])  # refused before anything was copied
             self.assertEqual(run('Shop tiles')['sets'], {'x': {'firstTile': 2, 'group': 1}}); run()  # and again: the group stands
             entry, = catalog.load(listed)['tileGroups']
