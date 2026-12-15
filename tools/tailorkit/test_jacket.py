@@ -323,11 +323,10 @@ class JacketTest(unittest.TestCase):
         self.assertEqual(parted_bones, bones + ['srn_lshoulder', 'srn_rshoulder'])
         rows = weights[parted_faces]
         trunk, arm = rows[:, :, [0, 5, 6]].sum(axis=(1, 2)), rows[:, :, 1:5].sum(axis=(1, 2))
-        shown = ~parted_marks['hidden'][parted_faces].any(axis=1)
-        self.assertTrue(((trunk < 1e-9) | (arm < 1e-9))[shown].all())  # no face seen follows both the trunk and an arm
+        self.assertTrue(((trunk < 1e-9) | (arm < 1e-9)).all())  # no face follows both the trunk and an arm
         self.assertTrue((rows[:, :, 0].sum(axis=1)[arm > 1e-9] < 1e-9).all())  # nor any sleeve the torso
-        top = parted_marks['hidden'] & (weights[:, 1] > 1e-9)
-        self.assertTrue((weights[top, 5] > 0).any())  # its tube's top turning to the shoulder's helper
+        on_arms = weights[:, 1:5].sum(axis=1) > 1e-9
+        np.testing.assert_allclose(weights[on_arms][:, 1:5].sum(axis=1), 1.0)  # a sleeve's points on its arm alone, its tube's too
         at_seam = (np.abs(np.abs(parted[:, 0]) - seam) < 1e-9) & (weights[:, 1:5].sum(axis=1) < 1e-9) & ~parted_marks['hidden']
         self.assertEqual(at_seam.sum(), 2 * 12)
         np.testing.assert_allclose(weights[at_seam][:, 5:].sum(axis=1), 1.0)  # the armhole wholly on its helper
@@ -336,7 +335,7 @@ class JacketTest(unittest.TestCase):
         self.assertEqual(len(parted_marks['hidden']), len(parted))
         # each sleeve kept from the ring past its seam and a whole tube from there on into the shoulder, as wide
         on_left = weights[:, 1] > 0.5
-        self.assertLess(parted[weights[:, [1, 5]].sum(axis=1) * parted_marks['hidden'] > 0.5, 0].min(), seam - jacket.TUBE[1] + 1e-6)
+        self.assertLess(parted[(weights[:, 1] > 0.5) & parted_marks['hidden'], 0].min(), seam - jacket.TUBE[1] + 1e-6)
         tube_points = on_left & parted_marks['hidden'] & (parted[:, 0] > seam + 1e-6)
         np.testing.assert_allclose(np.hypot(parted[tube_points, 1], parted[tube_points, 2]), 0.05, atol=0.003)  # on its faceted surface
         lined, lined_faces, _, _, lined_marks = jacket.apart(vertices, faces, frames, bones, matrix, marks, {'chest': chest}, frames, lined=(1.5 * step, 0.003))
