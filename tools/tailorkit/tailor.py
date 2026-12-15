@@ -782,7 +782,7 @@ AO_REACH = 0.10  # metres: what is farther from a point than this does not shade
 AO_RAYS = 16
 AO_LEAST = 0.65  # how open a point is taken to be at the least: shut in standing, it is seen as the body moves, and what lay
 # under the belt, the seat or the waistband came out black there (Dwarf and Troll females, 2026-12-10)
-AO_DARK = 0.85  # how much of its shade a point closed in all round loses
+AO_DARK = 0.85  # how much of its shade a point closed in all round would lose (never met: no point is less open than `AO_LEAST`)
 
 
 def occlusion(points, normals, scene, reach=AO_REACH, rays=AO_RAYS, cell=0.025, seed=5, wanted=None):
@@ -790,8 +790,8 @@ def occlusion(points, normals, scene, reach=AO_REACH, rays=AO_RAYS, cell=0.025, 
     stopped by `scene` (vertices, faces) within `reach` shutting out light the more the nearer it is met. The armpit,
     the collar's fold, the hem over the trousers and the apron's top come out darker, as cloth is in the shade of
     what is beside it. Each place is read once, however many vertices lie there; with `wanted` (flags), only those
-    vertices are read and the rest are open (what is hidden: a dome, a cap, the body's skin). Rays are tested only
-    against the faces near their place, `cell` metres of places at a time."""
+    vertices are read and the rest are open (what is hidden: a dome, a cap, the body's skin). No point comes out less
+    open than `AO_LEAST`. Rays are tested only against the faces near their place, `cell` metres of places at a time."""
     points, normals = np.asarray(points, float), _unit(normals)
     wanted = np.ones(len(points), bool) if wanted is None else np.asarray(wanted, bool)
     result = np.ones(len(points))

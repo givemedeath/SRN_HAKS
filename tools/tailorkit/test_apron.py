@@ -62,6 +62,26 @@ class SkinEndTest(unittest.TestCase):
         self.assertGreater(bib.weights(np.array([[0.1, 0.2, 0.98]]), bones)[0, 1], 0.75)
         self.assertGreater(bib.weights(np.array([[0.15, 0.15, 0.6]]), bones)[0, 3], 0.8)
 
+    def test_every_belt_part_face_is_written_once_and_a_skinned_belt_keeps_its_knot(self):
+        from tools.tailorkit import utility
+        knot, skirt = bib.ROLES.index('knot'), bib.ROLES.index('skirt')
+        towel, strap = bib.BELT_ROLES + utility.ROLES.index('towel'), bib.BELT_ROLES + utility.ROLES.index('strap')
+        roles = np.array([skirt, skirt, knot, strap, strap, towel])
+        for skinned in (False, True):
+            rigid, skin, dangly, hidden = bib.belt_meshes(roles, skinned)
+            if hidden:  # the stand-in rigid face is a copy of one of the belt's
+                np.testing.assert_array_equal(skin.astype(int) + dangly, np.ones(len(roles)))
+            else:
+                np.testing.assert_array_equal(rigid.astype(int) + skin + dangly, np.ones(len(roles)))
+            self.assertEqual(hidden, skinned)
+        self.assertTrue(bib.belt_meshes(roles, True)[1][2])  # the knot in the skin
+        self.assertTrue(bib.belt_meshes(roles, False)[0][2])  # or rigid on the belt bone
+        alone = roles[[0, 1, 2]]  # the apron alone: its knot rigid, skinned or not
+        for skinned in (False, True):
+            rigid, skin, dangly, hidden = bib.belt_meshes(alone, skinned)
+            self.assertFalse(hidden)
+            np.testing.assert_array_equal(rigid, [False, False, True])
+
 
 if __name__ == '__main__':
     unittest.main()

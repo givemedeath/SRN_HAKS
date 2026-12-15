@@ -699,6 +699,26 @@ COATED_ROUGH = 0.32  # the splash-resistant apron's coated face: it carries a sh
 COATED_DARK = 0.6  # its coated face's shade against the canvas's: drawn darker so its row reads black under the sheen
 
 
+def belt_meshes(laid_roles, skinned):
+    """(each face's role in `write_belt`'s joined roles, `skinned`) which faces go in the belt part's rigid mesh, its skin
+    and its towel's danglymesh, and whether the rigid mesh is only kept out of sight: the belt's pieces and the apron's
+    knot behind rigid on the belt bone, the apron a skin, the towel a danglymesh. `skinned`: the belt, its knot and its
+    towel weighted as the apron under them, the rigid mesh one of the belt's faces. Rigid, the strap tilted off the
+    apron's waistband standing, dark between the two behind (the stance turns the belt's bone 10 degrees off the pelvis,
+    2026-12-10), and the walking thigh pushed the skirt through the towel (the bartender, 2026-12-09); the knot left in
+    neither mesh, the bow hung from a gap (review of PR 260, 2026-12-14)."""
+    from . import utility
+    laid_roles = np.asarray(laid_roles)
+    is_towel = laid_roles == BELT_ROLES + utility.ROLES.index('towel')
+    worn_belt = (laid_roles >= BELT_ROLES) & ~is_towel
+    is_belt = worn_belt | (laid_roles == ROLES.index('knot'))
+    apron = (laid_roles < BELT_ROLES) & ~is_belt
+    if not (skinned and worn_belt.any()):
+        return is_belt, apron | is_towel & skinned, is_towel & ~skinned, False
+    stand_in = np.arange(len(laid_roles)) == np.flatnonzero(worn_belt)[0]
+    return stand_in, apron | is_belt | is_towel, np.zeros(len(laid_roles), bool), True
+
+
 def write_belt(xatlas, ascii_dir, resources, body, number, apron, belt, bones, wear=0.5, apron_ao=None, belt_ao=None, dirt=0.0, coated=False,
                channels=BELT_CHANNELS, skinned=False):
     """Lay out, paint and write the belt part (`number`) that carries the apron and the utility belt together (user,
@@ -744,9 +764,7 @@ def write_belt(xatlas, ascii_dir, resources, body, number, apron, belt, bones, w
     to_part = lambda p, ways: (export.to_bone(p, bone), _unit(export.to_bone(ways, bone, direction=True)))
     # the three meshes: the belt's pieces rigid, the apron a skin, the towel a danglymesh; each its own points
     laid_roles = roles_of(f, roles, mapping, laid)
-    is_towel = laid_roles == BELT_ROLES + utility.ROLES.index('towel')
-    worn_belt = (laid_roles >= BELT_ROLES) & ~is_towel
-    is_belt = worn_belt | (laid_roles == ROLES.index('knot'))  # the knot behind rides the belt bone
+    rigid_faces, skin_faces, towel_faces, hidden = belt_meshes(laid_roles, skinned)
 
     def mesh(chosen):
         faces = laid[chosen]
@@ -755,17 +773,13 @@ def write_belt(xatlas, ascii_dir, resources, body, number, apron, belt, bones, w
         index[used] = np.arange(len(used))
         p, n = to_part(v[mapping][used], normals[mapping][used])
         return (p, index[faces], uvs[used], n), used
-    # `skinned`: the belt and its towel weighted as the apron under them. Rigid, the strap tilted off the apron's waistband
-    # standing, dark between the two behind (the stance turns the belt's bone 10 degrees off the pelvis, 2026-12-10), and
-    # the walking thigh pushed the skirt through the towel (the bartender, 2026-12-09)
-    rigid, _ = mesh(is_belt)
-    if skinned and worn_belt.any():
-        (p, faces, uv, n), _ = mesh(worn_belt & (np.arange(len(laid)) == np.flatnonzero(worn_belt)[0]))
-        rigid = (p * 1e-3, faces, uv, n)  # the part's rigid mesh kept, out of sight at the middle of the waist
-    skin, used = mesh((laid_roles < BELT_ROLES) & ~is_belt | (worn_belt | is_towel) & skinned)
+    rigid, _ = mesh(rigid_faces)
+    if hidden:
+        rigid = (rigid[0] * 1e-3,) + rigid[1:]  # the part's rigid mesh kept, out of sight at the middle of the waist
+    skin, used = mesh(skin_faces)
     dangly = None
-    if is_towel.any() and not skinned:
-        towel, towel_used = mesh(is_towel)
+    if towel_faces.any():
+        towel, towel_used = mesh(towel_faces)
         dangly = (towel + (towel_held(v[mapping][towel_used], bm['towel']),), utility.TOWEL_SWING[1:])
     text = model_text(name, rigid, skin, weights(v[mapping][used], bones), dangly=dangly)
     (Path(ascii_dir) / (name + '.mdl')).write_text(text, encoding='cp1252', newline='\n')
