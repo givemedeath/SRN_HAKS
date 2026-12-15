@@ -1,0 +1,44 @@
+{
+ "models": {
+  "ek_dn_wing": {
+   "source": "built/academy-wing",
+   "height": 13.52,
+   "measuredAt": 13.52,
+   "colour": 2048,
+   "tiles": {
+    "ground": "pavement",
+    "group": "DN_Wing",
+    "label": "Stone Academy Wing 2x3",
+    "sets": {
+     "dgt04": "Concrete",
+     "udp1": "Asphalt"
+    },
+    "fade": 4.0,
+    "door": {
+     "at": [
+      4.475,
+      4.44,
+      0.0
+     ],
+     "facing": 0,
+     "type": 58,
+     "leaf": 2.25
+    },
+    "least": [
+     2,
+     3
+    ]
+   }
+  },
+  "ek_dn_wingx": {
+   "source": "built/academy-wing",
+   "height": 13.52,
+   "colour": 2048,
+   "placeable": {
+    "label": "Denver Nexus, Academy Wing",
+    "sound": 28,
+    "category": 217
+   }
+  }
+ }
+}

@@ -2214,6 +2214,38 @@
    "category": "Residential",
    "display": "Residential: Apartment Block 3x2 (suburb)",
    "envkit": true
+  },
+  {
+   "set": "dgt04",
+   "name": "US_Hall",
+   "was": "Union Station Hall 3x2",
+   "category": "Civic",
+   "display": "Civic: Union Station Hall 3x2",
+   "envkit": true
+  },
+  {
+   "set": "udp1",
+   "name": "US_Hall",
+   "was": "Union Station Hall 3x2",
+   "category": "Civic",
+   "display": "Civic: Union Station Hall 3x2 (suburb)",
+   "envkit": true
+  },
+  {
+   "set": "dgt04",
+   "name": "DN_Wing",
+   "was": "Stone Academy Wing 2x3",
+   "category": "Civic",
+   "display": "Civic: Stone Academy Wing 2x3",
+   "envkit": true
+  },
+  {
+   "set": "udp1",
+   "name": "DN_Wing",
+   "was": "Stone Academy Wing 2x3",
+   "category": "Civic",
+   "display": "Civic: Stone Academy Wing 2x3 (suburb)",
+   "envkit": true
   }
  ],
  "placeables": {
@@ -2258,7 +2290,7 @@
    },
    {
     "name": "Building Parts",
-    "blueprints": 32
+    "blueprints": 34
    },
    {
     "name": "Shop and Workshop Fittings",
@@ -4101,6 +4133,16 @@
    {
     "resref": "ek_us_wingx",
     "name": "Union Station, Wing",
+    "to": "Shadowrun City > Building Parts"
+   },
+   {
+    "resref": "ek_us_hallx",
+    "name": "Union Station, Hall",
+    "to": "Shadowrun City > Building Parts"
+   },
+   {
+    "resref": "ek_dn_wingx",
+    "name": "Denver Nexus, Academy Wing",
     "to": "Shadowrun City > Building Parts"
    },
    {

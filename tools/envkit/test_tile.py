@@ -331,6 +331,10 @@ class TileTests(unittest.TestCase):
             geometry = text.split('endmodelgeom')[0]; self.assertEqual(geometry.count('node trimesh ek_shop_t00_halo'), 2); self.assertIn('    2.00000 -2.04000 2.00000', geometry)
             with self.assertRaisesRegex(ValueError, 'between the slab and the roof'):
                 tile.group('ek_shop', made, Path(scratch) / 'again', ground='pavement', fade=9.0)
+            # A group may be given more tiles than its model fills: a narrow building with a side door needs the ground beside it.
+            wide = tile.group('ek_shop', made, Path(scratch) / 'wide', ground='pavement', least=(2, 1))
+            self.assertEqual((wide['rows'], wide['columns'], len(wide['tiles'])), (report['rows'], 2, 2 * report['rows']))
+            self.assertEqual(tile.layout(made['vertices'], (1, 1))[:2], (report['rows'], report['columns']))
             # A lamp is a light of the tile it stands in, at the model: one stated in the air is refused, as a placeable's light is.
             lamp = {'part': 'door lamp', 'at': [0.0, -2.0, 2.5], 'colour': [255, 236, 196], 'radius': 10}
             lamped = tile.group('ek_shop', made, Path(scratch) / 'lamped', ground='pavement', lamps=[lamp])

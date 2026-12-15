@@ -444,6 +444,14 @@ a placeable (`…x`). What they taught:
   ends, which smeared the ends of the wing's walls.
 - `check props` takes one building at a time ("do not fit one row"), and `check group` asks for the group to be
   installed first.
+- **A building with its ridge along its length is a shed lying sideways.** The builder's ridge runs from front to
+  rear, so a long range under a pitched roof (the Nexus academy wing, 2026-12-15) states its gable ends as `front` and
+  `rear` and its long wall as `side`: one drawing paints both long walls, mirrored on the far one, so the entrance
+  shows on both and a rear door is left out. A gable drawn square on states the corners of its rectangle and its
+  `peak` as an angled one does; where shoulders at the eave leave white inside the gable, move the corners in. A roof
+  slope wider than the tool's 3 to 1 is cropped by its corners, not stretched. A building one tile wide with a door in
+  that side asks its group for a second column (`"least": [2, 3]` in its `tiles`, the fewest columns and rows):
+  without it the door has no ground and the group is refused.
 
 Seen in the client on 2026-12-11: each placeable by day from three sides, and each group in the city tileset by
 `check group --mode walk`, none short. Not seen: the suburb tileset, the night, the doors' transitions, the Toolset.

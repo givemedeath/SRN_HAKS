@@ -2513,9 +2513,11 @@ def load_models(path):
                 'its whole footprint; it is neither a group, laid underfoot nor walked under: ' + name)
         require(model.get('walkUnder', True) is True and not ('walkUnder' in model and (tiles or not placed or model.get('underfoot'))),
                 'walkUnder is true, for a placeable on legs that is walked under between them, and that is neither a group nor laid underfoot: ' + name)
-        require(tiles is None or ({'ground', 'group', 'label', 'sets'} <= set(tiles) <= {'ground', 'group', 'label', 'sets', 'fade', 'door', 'parts', 'nodes', 'lamps'} and isinstance(tiles['sets'], dict) and tiles['sets']
+        require(tiles is None or ({'ground', 'group', 'label', 'sets'} <= set(tiles) <= {'ground', 'group', 'label', 'sets', 'fade', 'door', 'parts', 'nodes', 'lamps', 'least'} and isinstance(tiles['sets'], dict) and tiles['sets']
                                   and all(isinstance(value, str) and value for value in (tiles['ground'], tiles['group'], tiles['label'], *tiles['sets'], *tiles['sets'].values()))),
                 'Tiles need a ground texture, a group name, a palette label and the terrain in each tileset: ' + name)
+        least = (tiles or {}).get('least', [1, 1])
+        require(isinstance(least, list) and len(least) == 2 and all(type(one) is int and 1 <= one <= 8 for one in least), 'least is the fewest [columns, rows] of the tile group: ' + name)
         require(tiles is None or len(name) <= TILE_NAME_LENGTH, f'A tile group model is named in at most {TILE_NAME_LENGTH} characters: {name}')
         # A tile group stands on the ground: `tiles` builds it there, and a lift would only move its boxes off it.
         require(tiles is None or not model.get('lift'), 'A tile group stands on the ground and takes no lift: ' + name)

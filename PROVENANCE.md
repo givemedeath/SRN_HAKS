@@ -1934,6 +1934,46 @@ checked: the suburb tileset, the night (painted lamps and windows do not light),
 painting in the Toolset, and the apartment block's roof, which at 16.4 m is above every view of those checks (the
 customs and wing roofs show in theirs); its mapping and proportions are checked by the builder alone.
 
+## Union Station hall and Nexus academy wing, built in code (`srn_t_common`, `srn_t_dgt04`, `srn_t_udp1`, `srn_envprop`, `srn_2da`; 2026-12-15)
+
+Two more buildings of the redrawn wide scenes join the packs twice each, as the hangar and the three flat-roofed
+buildings did: as a tile group in `srn_t_common`, listed in the city and suburb tilesets and the unified set, with
+door type 58 at the entrance, and as a placeable in `srn_envprop` with a row appended to
+`srn_2da/placeables.2da` and a blueprint offered through `srn_placeable`'s `placeablepalstd.itp`. They are Union
+Station's central hall (`US_Hall`, `ek_us_hall`, 3 by 2 tiles, 27.8 by 16.4 m, 13.4 m high; placeable `ek_us_hallx`),
+a flat-roofed box, and one wing of the Denver Nexus academy (`DN_Wing`, `ek_dn_wing`, 2 by 3 tiles, 8.95 by 29 m,
+9.5 m to the eave and 13.52 m to the ridge; placeable `ek_dn_wingx`), a gabled range with its door in a long wall.
+No existing row or tile changes.
+
+Origin: the shapes are original work, built in code by `tools/envkit/shed.py`: no generated model goes into them.
+Their paint is pulled out of pictures drawn on 2026-12-15 with OpenAI's image model through the Codex CLI from the
+operator's concept sheets (`26_denver_union_station_cas_hub_border_and_transit_facility.png`,
+`21_denver_nexus_clandestine_data_haven.png`) by way of each building's front and rear references
+(`docs/envkit/reviews/2026-12-11-wide-scene-redraws.txt` records their hashes), each a flat square-on elevation drawn
+at its face's measures: for the hall its front wall, rear wall, one end wall (used on both ends) and its roof from
+above; for the wing one long wall (used on both sides, mirrored on the far one), its windowed gable end, a blank
+gable end and one roof slope (used on both). Roughness is one value and the relief map is worked out from the
+colour. Nothing was sent to Meshy. Both carry maps of 2048 pixels.
+
+What the builds leave out of their references: the hall's iron and glass entrance canopy, its clock pediment and the
+neon UNION STATION letters over it, which stand proud of a box or rise above it (the front is drawn without them);
+the wing's rear door and condenser units (both long walls show the front's entrance), and its dormers and chimneys,
+which are painted flat on the slates. The roof slope's drawing came 3 to 1 for a slope of 29 by 6.1 m: its upper
+part is used, ridge to below the dormers, and the gutter at its foot is not. The blank gable end is used between
+its corner stones, which brings it to the windowed end's width. The wing was drawn for 9.14 by 29.6 m and is built
+2% smaller, with the same proportions, to leave ground round it in three tiles; its group is given a second column
+(`"least": [2, 3]`) so that the side door has ground to stand on.
+
+The pictures, by sha256. Hall: `station-hall-wallfront.png` (1774 x 887) `677a11cf85761b146dd76b819b342aa2b14f29eed358ffbd7d21cf8f5f48cec1`, `station-hall-wallrear.png` (1774 x 887) `212f40aa1c1c2908f760a826dc68f18771fca51e07df5e8e213072b076b3d881`, `station-hall-side.png` (1374 x 1145) `0e264b4cd72a509f2a4f95f1de1e382a28e25a53ffce25b025c1a88416a7ca37`, `station-hall-roof.png` (1629 x 965) `b8ed28bced0ca41356b9ddf16e19c2dda3ea2a3a455edbb47e848ffaea3fc9d2`. Wing: `academy-wing-long.png` (2172 x 724) `d5d16f529a63bebdb9e90ce55ca0d713532d5af7946b52dfbf7873b1a302de20`, `academy-wing-gable.png` (1060 x 1484) `6ca548fd49763a44e334667ccb0f18bf63ace67f8b27cb49f3d24768cfc4e3f9`, `academy-wing-plain.png` (1055 x 1491) `b437f82cc8f24c88b3ef9aa536b5fd43d743793c815f890562742b81dd529afd`, `academy-wing-roof.png` (2172 x 724) `8525a976469da1cefc4e12437f07a317246e0615c0bbee25e7efc3c44dbedfd4`.
+
+The builds, by sha256 of the colour map, the relief map and the model. Hall: `3b2de110e181efdf42798483b0460cae621e41ad4b863b40a7e7fdad072b8cc9`, `584af3145023ba3495144104368169f8d469702b5851d9dcc448d2e21541d876`, `12781e2b6b2f7da10d5e38b5af471b6d51d85eeeac25595b7116141f09b16ded`. Wing: `285eea06f72286d4afb613d2e038f20075b4fcc4c130a31a4bf32b68376d5151`, `813fa2c5d051f792126f60aed4b660e5e41ec2f2c166533380cad1882aec3210`, `40dd6b5864407a2ba854462a0006a48c682397ee4fbae7223f646e055c9ed480`.
+
+Checked in the client on 2026-12-15: each placeable by day from the front, the rear and the side, a figure beside
+it, and each group in the city tileset with walkers sent to its door and round it, none short. The hall placeable's
+first run stalled and was run again. Not checked: the suburb tileset, the night (painted lamps and windows do not
+light), the doors' transitions, painting in the Toolset, and the hall's roof, which at 13.4 m is above every view of
+those checks; its mapping and proportions are checked by the builder alone.
+
 ## Envkit signs built in code (`srn_envprop`, `srn_2da`; 2026-12-11)
 
 Sixty-three signs from thirty-eight of the operator's concept sheets join `srn_envprop`, each with a row appended to

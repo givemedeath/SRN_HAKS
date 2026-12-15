@@ -5314,6 +5314,30 @@
    "added": "2026-12-11",
    "blueprint": "ek_oc_snow",
    "category": 208
+  },
+  {
+   "row": 23127,
+   "model": "ek_us_hallx",
+   "label": "[envkit]Union Station, Hall",
+   "pack": "srn_envprop",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/union-station-game.json",
+   "provenance": "Union Station hall and Nexus academy wing, built in code (`srn_t_common`, `srn_t_dgt04`, `srn_t_udp1`, `srn_envprop`, `srn_2da`; 2026-12-15)",
+   "added": "2026-12-15",
+   "blueprint": "ek_us_hallx",
+   "category": 217
+  },
+  {
+   "row": 23128,
+   "model": "ek_dn_wingx",
+   "label": "[envkit]Denver Nexus, Academy Wing",
+   "pack": "srn_envprop",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/denver-nexus-game.json",
+   "provenance": "Union Station hall and Nexus academy wing, built in code (`srn_t_common`, `srn_t_dgt04`, `srn_t_udp1`, `srn_envprop`, `srn_2da`; 2026-12-15)",
+   "added": "2026-12-15",
+   "blueprint": "ek_dn_wingx",
+   "category": 217
   }
  ],
  "tileGroups": [
@@ -6195,6 +6219,64 @@
    "added": "2026-12-11"
   },
   {
+   "tileset": "dgt04",
+   "group": 76,
+   "name": "US_Hall",
+   "label": "Union Station Hall 3x2",
+   "rows": 2,
+   "columns": 3,
+   "tiles": [
+    624,
+    625,
+    626,
+    627,
+    628,
+    629
+   ],
+   "models": [
+    "ek_us_hall_t00",
+    "ek_us_hall_t01",
+    "ek_us_hall_t02",
+    "ek_us_hall_t10",
+    "ek_us_hall_t11",
+    "ek_us_hall_t12"
+   ],
+   "pack": "srn_t_common",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/union-station-game.json",
+   "provenance": "Union Station hall and Nexus academy wing, built in code (`srn_t_common`, `srn_t_dgt04`, `srn_t_udp1`, `srn_envprop`, `srn_2da`; 2026-12-15)",
+   "added": "2026-12-15"
+  },
+  {
+   "tileset": "dgt04",
+   "group": 77,
+   "name": "DN_Wing",
+   "label": "Stone Academy Wing 2x3",
+   "rows": 3,
+   "columns": 2,
+   "tiles": [
+    630,
+    631,
+    632,
+    633,
+    634,
+    635
+   ],
+   "models": [
+    "ek_dn_wing_t00",
+    "ek_dn_wing_t01",
+    "ek_dn_wing_t10",
+    "ek_dn_wing_t11",
+    "ek_dn_wing_t20",
+    "ek_dn_wing_t21"
+   ],
+   "pack": "srn_t_common",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/denver-nexus-game.json",
+   "provenance": "Union Station hall and Nexus academy wing, built in code (`srn_t_common`, `srn_t_dgt04`, `srn_t_udp1`, `srn_envprop`, `srn_2da`; 2026-12-15)",
+   "added": "2026-12-15"
+  },
+  {
    "tileset": "udp1",
    "group": 106,
    "name": "Stuffer_Shack",
@@ -6962,6 +7044,64 @@
    "source": "tools/envkit/sets/olympics-complex-game.json",
    "provenance": "Three flat-roofed buildings and a snowflake plaque, built in code (`srn_t_common`, `srn_t_dgt04`, `srn_t_udp1`, `srn_envprop`, `srn_2da`; 2026-12-11)",
    "added": "2026-12-11"
+  },
+  {
+   "tileset": "udp1",
+   "group": 124,
+   "name": "US_Hall",
+   "label": "Union Station Hall 3x2",
+   "rows": 2,
+   "columns": 3,
+   "tiles": [
+    847,
+    848,
+    849,
+    850,
+    851,
+    852
+   ],
+   "models": [
+    "ek_us_hall_t00",
+    "ek_us_hall_t01",
+    "ek_us_hall_t02",
+    "ek_us_hall_t10",
+    "ek_us_hall_t11",
+    "ek_us_hall_t12"
+   ],
+   "pack": "srn_t_common",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/union-station-game.json",
+   "provenance": "Union Station hall and Nexus academy wing, built in code (`srn_t_common`, `srn_t_dgt04`, `srn_t_udp1`, `srn_envprop`, `srn_2da`; 2026-12-15)",
+   "added": "2026-12-15"
+  },
+  {
+   "tileset": "udp1",
+   "group": 125,
+   "name": "DN_Wing",
+   "label": "Stone Academy Wing 2x3",
+   "rows": 3,
+   "columns": 2,
+   "tiles": [
+    853,
+    854,
+    855,
+    856,
+    857,
+    858
+   ],
+   "models": [
+    "ek_dn_wing_t00",
+    "ek_dn_wing_t01",
+    "ek_dn_wing_t10",
+    "ek_dn_wing_t11",
+    "ek_dn_wing_t20",
+    "ek_dn_wing_t21"
+   ],
+   "pack": "srn_t_common",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/denver-nexus-game.json",
+   "provenance": "Union Station hall and Nexus academy wing, built in code (`srn_t_common`, `srn_t_dgt04`, `srn_t_udp1`, `srn_envprop`, `srn_2da`; 2026-12-15)",
+   "added": "2026-12-15"
   }
  ],
  "terrainTiles": [

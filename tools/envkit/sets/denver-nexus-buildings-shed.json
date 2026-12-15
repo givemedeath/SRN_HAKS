@@ -1,0 +1,14 @@
+{
+ "set": "denver-nexus-buildings",
+ "sheds": {
+  "academy-wing": {
+   "size": [8.95, 29.0, 9.5, 13.52],
+   "faces": {
+    "front": {"reference": "academy-wing-gable.png", "corners": [[0.0604, 0.3066], [0.9396, 0.3066], [0.9396, 0.983], [0.0604, 0.983]], "peak": [0.4995, 0.021]},
+    "rear": {"reference": "academy-wing-plain.png", "corners": [[0.108, 0.3709], [0.891, 0.3709], [0.891, 0.9598], [0.108, 0.9598]], "peak": [0.4995, 0.1207]},
+    "side": {"reference": "academy-wing-long.png"},
+    "roof": {"reference": "academy-wing-roof.png", "corners": [[0.0041, 0.0138], [0.9959, 0.0138], [0.9959, 0.6326], [0.0041, 0.6326]]}
+   }
+  }
+ }
+}
