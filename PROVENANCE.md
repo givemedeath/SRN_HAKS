@@ -1871,7 +1871,7 @@ The four pictures, by sha256: front `d2492cd0d951bb9064cdcf0bac47ef3ed012b97a00d
 `2d6ab1ede438a51394a87b9ece71132ff2e4ce5f50c51d76315990a9f1c75002`, colour
 `88dc853df60f4895a597a08eef327e17cb6fcb7228f64e388b599737a1618f21`, relief
 `2a965bd62c08d11d78ed6e426af881b7d188b433aa1a15a768db0082cc7ac45e`; the builder gives the same again from the same
-pictures (checked 2026-12-11).
+pictures (checked 2026-12-11, and for the fourth build on 2026-12-15).
 
 The side wall was drawn again on 2026-12-15 (user: "Yes, fix hangar"): the first drawing was 12.5% too wide for its
 18 by 5.7 m face and was squeezed onto it; `hangar-side-v2.png` is 5% off, inside the builder's limit of 8%. The
@@ -1882,7 +1882,7 @@ the city tileset with five walkers, none short.
 The maps were made again the same day after a review: the first build left a white line of the rear picture's
 background, about 4 cm wide, along the rear gable's rakes, and the builder now fills over background left under a
 roof line. A third build followed for the same reason: a white band along the front wall's foot and a white fleck at
-the rear peak, filled over as well. The hashes above are the third build's. Seen in the client with the third build's maps:
+the rear peak, filled over as well. The hashes listed then were the third build's (the fourth's replace them above). Seen in the client with the third build's maps:
 the placeable by day from the front, the rear and the side, beside the DocWagon wall sign of row 23059 (two
 distinct models from the one table), and the group in the city tileset with five walkers, none short.
 
@@ -1930,8 +1930,9 @@ without its narrow end panels (4%), and that building built, installed and seen 
 
 Checked in the client on 2026-12-11: each placeable by day from the front, the rear and the side (the plaque hung
 over two figures), and each group in the city tileset with walkers sent to its door and round it, none short. Not
-checked: the suburb tileset, the night (painted lamps and windows do not light), the doors' transitions and
-painting in the Toolset.
+checked: the suburb tileset, the night (painted lamps and windows do not light), the doors' transitions,
+painting in the Toolset, and the apartment block's roof, which at 16.4 m is above every view of those checks (the
+customs and wing roofs show in theirs); its mapping and proportions are checked by the builder alone.
 
 ## Envkit signs built in code (`srn_envprop`, `srn_2da`; 2026-12-11)
 
