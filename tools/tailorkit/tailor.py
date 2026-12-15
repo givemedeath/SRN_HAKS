@@ -780,7 +780,9 @@ def texels(vertices, faces, uvs, size, values=None):
 
 AO_REACH = 0.10  # metres: what is farther from a point than this does not shade it
 AO_RAYS = 16
-AO_DARK = 0.85  # how much of its shade a point closed in all round loses
+AO_LEAST = 0.65  # how open a point is taken to be at the least: shut in standing, it is seen as the body moves, and what lay
+# under the belt, the seat or the waistband came out black there (Dwarf and Troll females, 2026-12-10)
+AO_DARK = 0.85  # how much of its shade a point closed in all round would lose (never met: no point is less open than `AO_LEAST`)
 
 
 def occlusion(points, normals, scene, reach=AO_REACH, rays=AO_RAYS, cell=0.025, seed=5, wanted=None):
@@ -788,8 +790,8 @@ def occlusion(points, normals, scene, reach=AO_REACH, rays=AO_RAYS, cell=0.025, 
     stopped by `scene` (vertices, faces) within `reach` shutting out light the more the nearer it is met. The armpit,
     the collar's fold, the hem over the trousers and the apron's top come out darker, as cloth is in the shade of
     what is beside it. Each place is read once, however many vertices lie there; with `wanted` (flags), only those
-    vertices are read and the rest are open (what is hidden: a dome, a cap, the body's skin). Rays are tested only
-    against the faces near their place, `cell` metres of places at a time."""
+    vertices are read and the rest are open (what is hidden: a dome, a cap, the body's skin). No point comes out less
+    open than `AO_LEAST`. Rays are tested only against the faces near their place, `cell` metres of places at a time."""
     points, normals = np.asarray(points, float), _unit(normals)
     wanted = np.ones(len(points), bool) if wanted is None else np.asarray(wanted, bool)
     result = np.ones(len(points))
@@ -831,7 +833,7 @@ def occlusion(points, normals, scene, reach=AO_REACH, rays=AO_RAYS, cell=0.025, 
     lookup = np.ones(int(place.max()) + 1)
     lookup[chosen] = opened
     result[wanted] = lookup[place[wanted]]
-    return result
+    return np.maximum(result, AO_LEAST)
 
 
 def _band(distance, width):
@@ -2256,8 +2258,7 @@ def run(output, body_pack, body_textures, number, xatlas, *, body='pmh0', game=N
     apron, belt = (apron_v, apron_f, apron_roles, apron_marks), (belt_v, belt_f, belt_roles, belt_marks)
     names['belt'], belt_triangles = bib.write_belt(xatlas, ascii_dir, written, body, number, apron, belt, bones, wear, apron_ao, belt_ao,
                                                    dirt=garments['apron']['dirt'], channels=channels,
-                                                   towel_skinned=garments['apron']['material'] == 'leather',
-                                                   apart=bib.LEATHER_APART if garments['apron']['material'] == 'leather' else bib.LEGS_APART)
+                                                   skinned=garments['apron']['material'] == 'leather')
     # the variants, each the belt part in its own number: the dirty apron, its texture soiled; the apron alone, without
     # the utility belt; the splash-resistant apron, coated, alone (user, 2026-12-07)
     variants = {}
@@ -2266,8 +2267,7 @@ def run(output, body_pack, body_textures, number, xatlas, *, body='pmh0', game=N
         variant_name, variant_triangles = bib.write_belt(xatlas, ascii_dir, written, body, one['number'], apron, worn_belt, bones, wear,
                                                          apron_ao if worn_belt is not None else apron_alone_ao,
                                                          belt_ao if worn_belt is not None else None, dirt=one['dirt'], coated=one['coated'], channels=channels,
-                                                         towel_skinned=garments['apron']['material'] == 'leather',
-                                                   apart=bib.LEATHER_APART if garments['apron']['material'] == 'leather' else bib.LEGS_APART)
+                                                         skinned=garments['apron']['material'] == 'leather')
         variants[one['name']] = {'slot': 'belt', 'number': one['number'], 'model': variant_name, 'triangles': variant_triangles}
     cap_triangles, cap_failures = 0, []
     if garments['neck'] is not None:
