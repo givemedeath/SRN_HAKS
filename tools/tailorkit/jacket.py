@@ -1337,6 +1337,27 @@ def apart(vertices, faces, frames, bones, matrix, marks, under, rest, panel=PANE
     # the trunk out past each shoulder joint is that sleeve's (`armhole_in`)
     middle = np.asarray(rest['torso_g'], float)[:3, 3]
     centres = vertices[faces].mean(axis=1)
+    chest = np.asarray(under['chest'][0], float), np.asarray(under['chest'][1], int)
+    chest_normals = export.vertex_normals(*chest)
+    if (np.einsum('ij,ij->i', chest_normals, chest[0] - chest[0].mean(axis=0)) < 0).mean() > 0.5:
+        chest_normals = -chest_normals
+    nearest = scipy.spatial.cKDTree(chest[0])
+    # the body's own shoulder under each ball: its upper arm's top and its chest's cap, out past the joint and above it;
+    # the wider side's for both, so a pocket on one side leaves the shoulders alike
+    shoulder = 0.0
+    for side in 'lr':
+        joint, elbow = (np.asarray(rest[side + name], float)[:3, 3] for name in ('bicep_g', 'forearm_g'))
+        axis = _unit(elbow - joint)
+        out = (joint - middle) * [1.0, 1.0, 0.0]
+        out /= max(float(np.linalg.norm(out)), 1e-9)
+        below = [chest[0][((chest[0] - joint) @ out > 0.0) & ((chest[0] - joint) @ axis < 0.0)]]
+        if under.get('bicep' + side) is not None:
+            body_points = np.asarray(under['bicep' + side][0], float)
+            below.append(body_points[(body_points - joint) @ axis < 0.0])
+        below = np.linalg.norm(np.concatenate(below) - joint, axis=1)
+        below = below[below < 0.5 * float(np.linalg.norm(elbow - joint))]
+        if len(below):
+            shoulder = max(shoulder, float(np.quantile(below, ball[0])))
     for side in 'lr':
         if side + 'bicep_g' not in rest:
             continue
@@ -1345,6 +1366,10 @@ def apart(vertices, faces, frames, bones, matrix, marks, under, rest, panel=PANE
         out /= max(float(np.linalg.norm(out)), 1e-9)
         deep = armhole_in[1] * float(np.linalg.norm(np.asarray(rest[side + 'forearm_g'], float)[:3, 3] - joint))
         past = ((centres - joint) @ out > armhole_in[0]) & (centres[:, 2] > joint[2] - deep) & ~sleeve
+        # but not what lies on the shirt outside the ball: the Dwarf's back runs on out past the joint under the arm,
+        # and cut there the trunk left it bare beside the sleeve (pmd0 client, 2026-12-15)
+        held = np.flatnonzero(past)
+        past[held[np.linalg.norm(on_surface(centres[held], *chest) - joint, axis=1) > shoulder + tube[2]]] = False
         sleeve |= past
         left = np.where(past, side == 'l', left)
     # only each sleeve's largest piece is sleeve and the trunk's largest trunk: a stray island of either left more
@@ -1368,11 +1393,6 @@ def apart(vertices, faces, frames, bones, matrix, marks, under, rest, panel=PANE
     trunk = np.unique(trunk_faces)
     weights = matrix.copy()
     weights[trunk] = trunk_row
-    chest = np.asarray(under['chest'][0], float), np.asarray(under['chest'][1], int)
-    chest_normals = export.vertex_normals(*chest)
-    if (np.einsum('ij,ij->i', chest_normals, chest[0] - chest[0].mean(axis=0)) < 0).mean() > 0.5:
-        chest_normals = -chest_normals
-    nearest = scipy.spatial.cKDTree(chest[0])
     points, rows, sources, flags, pieces = [vertices], [weights], [np.arange(len(vertices))], [np.zeros(len(vertices), bool)], [trunk_faces]
     panel_faces, parted, balls, armholes, shifts = [], [], {}, {}, []
 
@@ -1383,22 +1403,6 @@ def apart(vertices, faces, frames, bones, matrix, marks, under, rest, panel=PANE
         sources.append(np.broadcast_to(source, (len(points[-1]),)).copy())
         flags.append(np.full(len(points[-1]), hidden))
         return list(range(start, start + len(points[-1])))
-    # the body's own shoulder under each ball: its upper arm's top and its chest's cap, out past the joint and above it;
-    # the wider side's for both, so a pocket on one side leaves the shoulders alike
-    shoulder = 0.0
-    for side in 'lr':
-        joint, elbow = (np.asarray(rest[side + name], float)[:3, 3] for name in ('bicep_g', 'forearm_g'))
-        axis = _unit(elbow - joint)
-        out = (joint - middle) * [1.0, 1.0, 0.0]
-        out /= max(float(np.linalg.norm(out)), 1e-9)
-        below = [chest[0][((chest[0] - joint) @ out > 0.0) & ((chest[0] - joint) @ axis < 0.0)]]
-        if under.get('bicep' + side) is not None:
-            body_points = np.asarray(under['bicep' + side][0], float)
-            below.append(body_points[(body_points - joint) @ axis < 0.0])
-        below = np.linalg.norm(np.concatenate(below) - joint, axis=1)
-        below = below[below < 0.5 * float(np.linalg.norm(elbow - joint))]
-        if len(below):
-            shoulder = max(shoulder, float(np.quantile(below, ball[0])))
     for side in 'lr':
         mine = [bones.index(side + name) for name in ('bicep_g', 'forearm_g', 'hand_g') if side + name in bones]
         others = [column for column in range(len(bones)) if column not in mine]
