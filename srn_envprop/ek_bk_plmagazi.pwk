@@ -3,14 +3,14 @@ node trimesh ek_bk_plmagazi_wg
   position 0 0 0
   orientation 0 1 0 0
   verts 8
-    1.14470 0.22640 0.00000
-    -1.14470 0.22640 0.00000
-    -1.14470 -0.22640 0.00000
-    1.14470 -0.22640 0.00000
-    1.14470 0.22640 1.50000
-    -1.14470 0.22640 1.50000
-    -1.14470 -0.22640 1.50000
-    1.14470 -0.22640 1.50000
+    1.14470 0.21131 0.00000
+    -1.14470 0.21131 0.00000
+    -1.14470 -0.21131 0.00000
+    1.14470 -0.21131 0.00000
+    1.14470 0.21131 1.50000
+    -1.14470 0.21131 1.50000
+    -1.14470 -0.21131 1.50000
+    1.14470 -0.21131 1.50000
   faces 10
     0 1 5 1 0 0 0 7
     0 5 4 1 0 0 0 7
@@ -25,11 +25,11 @@ node trimesh ek_bk_plmagazi_wg
 endnode
 node dummy ek_bk_plmagazi_pwk_use01
   parent ek_bk_plmagazi_pwk
-  position 0 0.72640 0
+  position 0 0.71131 0
   orientation 0 1 0 0
 endnode
 node dummy ek_bk_plmagazi_pwk_use02
   parent ek_bk_plmagazi_pwk
-  position 0 -0.72640 0
+  position 0 -0.71131 0
   orientation 0 1 0 0
 endnode

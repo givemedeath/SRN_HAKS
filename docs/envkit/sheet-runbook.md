@@ -447,7 +447,10 @@ a placeable (`…x`). What they taught:
 - **A prop that is a few boxes is built, not generated.** Before a batch goes to Meshy, look at each reference: a
   barrier arm, a plain scanner frame, a curtain on a rail, a flat hanging, a pod, a block bench or a ladder is
   `"shape": "blocks"` in `tools/envkit/sets/blocks-built.json` (`tools/envkit/blocks.py`, 2026-12-15). Draw a flat
-  square-on front elevation from the prop's sheet crop (a side elevation only where the side tells something), state
+  square-on front elevation from the prop's sheet crop, and for anything seen from all round (a cabinet, a kiosk, a
+  locker, a case) a side elevation and a view from straight above as well (`side`, `top`: front at the picture's
+  bottom), its depth read off the side drawing: with the front alone its ends and top are a blur of the front, and
+  fifty-one cabinets read as painted from one direction (user, 2026-12-16). What is flat needs the front alone. State
   each box as its rectangle on that elevation and its depth, and take the prop's length from the drawing's
   proportions. Enclosed white (lattice gaps, the space between rungs) counts as the prop: give each rung its own box,
   and paint lattice gaps before building. A rear face mirrors the front. `envkit check props` takes four props a run.
