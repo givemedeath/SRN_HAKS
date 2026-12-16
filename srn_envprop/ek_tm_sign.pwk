@@ -1,0 +1,10 @@
+node dummy ek_tm_sign_pwk_use01
+  parent ek_tm_sign_pwk
+  position 0 0.60762 0
+  orientation 0 1 0 0
+endnode
+node dummy ek_tm_sign_pwk_use02
+  parent ek_tm_sign_pwk
+  position 0 -0.60762 0
+  orientation 0 1 0 0
+endnode

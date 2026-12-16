@@ -33,7 +33,8 @@
   "ek_hs_register",
   "ek_hs_trideo",
   "ek_sk_console",
-  "ek_sk_desk"
+  "ek_sk_desk",
+  "ek_st_console"
  ],
  "pulsing": [
   "ek_hs_djbooth"

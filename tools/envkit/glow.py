@@ -134,20 +134,56 @@ def wires(along, up, pitch, wire):
     return (np.mod((along + up) / np.sqrt(2), pitch) < wire) | (np.mod((along - up) / np.sqrt(2), pitch) < wire)
 
 
+def hue_of(colour):
+    """The hue in degrees of a 0-1 colour array; 0 for a grey, which has none."""
+    high, low = colour.max(-1), colour.min(-1); span = high - low; safe = np.where(span > 0, span, 1)
+    red, green, blue = colour[..., 0], colour[..., 1], colour[..., 2]
+    hue = np.where(high == red, ((green - blue) / safe) % 6, np.where(high == green, (blue - red) / safe + 2, (red - green) / safe + 4)) * 60
+    return np.where(span > 0, hue, 0.0)
+
+
+HUE_PALE = (0.15, 0.3)  # how vivid a texel is before its own hue is believed at all, and wholly: a paler one takes its neighbourhood's
+HUE_GRAIN = 256  # a pale texel's neighbourhood reaches a 256th of the picture's width each way, one texel at least
+
+
+def _evened(colour, covered, reach):
+    """`colour` averaged over the covered texels within `reach` texels each way, a square about each texel; a texel
+    with no covered neighbour keeps its own."""
+    def summed(values):
+        for axis in (0, 1):
+            pad = [(reach + 1, reach) if at == axis else (0, 0) for at in range(values.ndim)]
+            total = np.cumsum(np.pad(values, pad), axis); count = values.shape[axis]
+            values = np.take(total, np.arange(2 * reach + 1, 2 * reach + 1 + count), axis) - np.take(total, np.arange(count), axis)
+        return values
+    counted = summed(covered.astype(float))
+    return np.where(counted[..., None] > 0, summed(colour * covered[..., None]) / np.maximum(counted, 1)[..., None], colour)
+
+
 def glow(base, where, covered, regions):
     """The glow map, 0-1, the shape of `base` (0-1 colour at the position map's size).
 
-    regions: [{box: [[x, y, z], [x, y, z]], gain, saturation, value}]. A texel inside a box, at least as vivid as
+    regions: [{box: [[x, y, z], [x, y, z]], gain, saturation, value, hue, reach}]. A texel inside a box, at least as vivid as
     `saturation` and as bright as `value` (both 0-1, default 0), glows with its own colour times `gain` (default 1).
     The two tests fade in over a band around their thresholds: a hard cut left ragged, blocky patches in the shop
-    windows seen close (client check, 2026-11-10)."""
+    windows seen close (client check, 2026-11-10). With `hue`, a colour of three 0-255 values, only what is within
+    `reach` degrees of its hue (default 30) glows, fading out over the last third: violet runes and not the gilt trim
+    beside them, which is as vivid and as bright (the Spiritech dais and pylons, user, 2026-12-15). A pale texel's hue
+    is noise, so under `HUE_PALE` it is judged by the hue of the pale texels round it within the part's box (`_evened`) instead, wholly at the
+    lower mark; a vivid neighbour has no say, nor has an island of the picture that lies off the part: the focus case's pale lilac foci glowed in speckles, a quarter of each dark (review, 2026-12-15)."""
     require(base.shape[:2] == covered.shape, 'The colour and the position map must be the same size')
     brightest, dullest = base.max(-1), base.min(-1)
     vivid = (brightest - dullest) / np.maximum(brightest, 1e-6); lit = np.zeros_like(base)
     passing = lambda values, floor: 1.0 if floor <= 0 else np.clip((values - floor + 0.05) / 0.15, 0, 1)
+    own = np.clip((vivid - HUE_PALE[0]) / (HUE_PALE[1] - HUE_PALE[0]), 0, 1)
     for region in regions:
-        share = held(where, covered, region, 'lit') * passing(vivid, region.get('saturation', 0.0)) * passing(brightest, region.get('value', 0.0)) * region.get('gain', 1.0)
-        require(share.any(), 'A lit part lights nothing: none of what its box holds is as vivid or as bright as it asks: ' + str(region.get('part', region['box'])))
+        found = held(where, covered, region, 'lit'); share = found * passing(vivid, region.get('saturation', 0.0)) * passing(brightest, region.get('value', 0.0)) * region.get('gain', 1.0)
+        if 'hue' in region:
+            near = _evened(base, found & (vivid < HUE_PALE[1]), max(base.shape[1] // HUE_GRAIN, 1))  # what lies beside it in the picture but off the part is no neighbour
+            wanted = hue_of(np.asarray(region['hue'], float) / 255); reach = float(region.get('reach', 30.0))
+            within = lambda colour: np.clip((reach - np.abs((hue_of(colour) - wanted + 180) % 360 - 180)) / (reach / 3), 0, 1) * (colour.max(-1) > colour.min(-1))
+            share = share * (within(base) * own + within(near) * (1 - own))
+        require(share.any(), 'A lit part lights nothing: none of what its box holds is as vivid or as bright as it asks' + (', or of its hue' if 'hue' in region else '') + ': '
+                + str(region.get('part', region['box'])))
         lit = np.maximum(lit, base * share[..., None])
     return np.clip(lit, 0, 1)
 

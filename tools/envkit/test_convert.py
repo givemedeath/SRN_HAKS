@@ -565,15 +565,18 @@ class ConvertTests(unittest.TestCase):
         group = {'ground': 'pavement', 'group': 'Depot', 'label': 'Depot 3x3', 'sets': {'dgt04': 'Concrete'}, 'door': {'at': [0, 1, 0], 'facing': 90.0, 'type': 58, 'leaf': 2.1}}
         box = [[-1, -1, 0], [1, 1, 2]]
         made = {'source': 'meshy/x', 'height': 3.0, 'measuredAt': 3.0, 'colour': 2048, 'paint': [{'box': box, 'colour': [1, 2, 3]}],
+                'copy': [{'box': box, 'from': [[1, -1, 0], [3, 1, 2]]}],
                 'lit': [{'part': 'sign', 'box': box}], 'tiles': group}
         livery = {'reskin': 'ek_x', 'recolour': [{'from': [200, 40, 30], 'to': [220, 180, 20]}], 'paint': [{'box': box, 'colour': [9, 9, 9]}],
-                  'decal': [{'box': box, 'facing': [0, 1, 0], 'image': 'mark.png'}], 'tiles': {'group': 'Other', 'label': 'Other 3x3'}}
+                  'decal': [{'box': box, 'facing': [0, 1, 0], 'image': 'mark.png'}], 'copy': [{'box': box, 'from': [[-3, -1, 0], [-1, 1, 2]], 'mirror': True}],
+                  'tiles': {'group': 'Other', 'label': 'Other 3x3'}}
         path = self.root / 'set.json'; write = lambda models: path.write_text(json.dumps({'models': models}), encoding='utf-8')
         with mock.patch.object(convert, 'LIVERIES', liveries):
             write({'ek_x': made, 'ek_z': livery}); models = convert.load_models(path); other = models['ek_z']
             # The same source, height, boxes and door: the same mesh. Its paint comes after the model's own, and its group is its own.
             self.assertEqual({key: other[key] for key in ('source', 'height', 'measuredAt', 'colour', 'lit')}, {key: made[key] for key in ('source', 'height', 'measuredAt', 'colour', 'lit')})
             self.assertEqual(other['paint'], [*made['paint'], *livery['paint']]); self.assertEqual(other['decal'], livery['decal'])
+            self.assertEqual(other['copy'], [*made['copy'], *livery['copy']])  # a mark copied over on the reskin alone (the Ares triangle on a barrier, 2026-12-12)
             self.assertEqual(other['tiles'], {**group, 'group': 'Other', 'label': 'Other 3x3'}); self.assertEqual(other['reskin'], 'ek_x')
             self.assertNotIn('recolour', models['ek_x']); self.assertNotEqual(convert.stated(other), convert.stated(models['ek_x']))
             for wrong, told in (({**livery, 'height': 4.0}, 'states its livery'), ({**livery, 'source': 'x', 'height': 4.0}, 'states its livery'), ({**livery, 'board': [{'box': box, 'facing': [0, 1, 0]}]}, 'a wall that a decal fills'), ({**livery, 'reskin': 'ek_none'}, 'names another model'), ({**livery, 'reskin': 'ek_z'}, 'names another model'),
@@ -1110,8 +1113,42 @@ class ConvertTests(unittest.TestCase):
         self.assertLess(normals[0, 0], normals[0, 2])  # a surface drawn out leans less along the stretch: its normal turns away from it
         points, _ = convert.stretched(box[:, [1, 0, 2]], slant, 6.06)  # the longer side along the other axis is the one drawn out
         np.testing.assert_allclose(np.ptp(points, axis=0), [2.4, 6.06, 2.6])
-        with self.assertRaisesRegex(ValueError, 'A length is a number of metres'):
+        with self.assertRaisesRegex(ValueError, 'A length or a depth is a number of metres'):
             convert.stretched(box, slant, 0)
+        points, _ = convert.stretched(box, slant, 0.6, 1)  # a depth: the other side, drawn in (the Talismonger door's block of stone, 2026-12-15)
+        np.testing.assert_allclose(np.ptp(points, axis=0), [3.5, 0.6, 2.6]); self.assertIn('depth', convert.PLACING); self.assertIn('depth', convert.RETOUCHING)
+
+    def test_a_models_length_and_depth_are_its_two_sides_chosen_before_either_is_drawn(self):
+        from PIL import Image
+        Image.new('RGB', (8, 8), (200, 100, 50)).save(self.root / 'colour.png')
+        slab = dict(vertices=[[x, y, z + depth] for depth in (0.0, 0.8) for x, y, z in WALL['vertices']], normals=WALL['normals'] * 2, uvs=WALL['uvs'] * 2,
+                    faces=[*WALL['faces'], *[[a + 4, b + 4, c + 4] for a, b, c in WALL['faces']]])  # the wall twice, 0.8 apart: a footprint of two sides
+        model = glb(self.root / 'slab.glb', **slab); maps = {'base_color': self.root / 'colour.png'}
+        plain = np.ptp(convert.shape(model, maps, height=2.0)['vertices'], axis=0); longer = int(plain[:2].argmax())
+        self.assertGreater(plain[:2].min(), 0)  # a slab: both sides of its footprint have a span
+        drawn = np.ptp(convert.shape(model, maps, height=2.0, depth=0.3)['vertices'], axis=0)
+        np.testing.assert_allclose([drawn[longer], drawn[1 - longer], drawn[2]], [plain[longer], 0.3, 2.0], atol=1e-9)  # the shorter side alone
+        both = np.ptp(convert.shape(model, maps, height=2.0, length=0.2, depth=0.3)['vertices'], axis=0)  # a length that leaves its side the shorter of the two
+        np.testing.assert_allclose([both[longer], both[1 - longer]], [0.2, 0.3], atol=1e-9)  # the depth still draws the other side, not the same one again
+
+    def test_a_set_states_a_depth_and_a_lit_parts_hue_or_is_told_what_is_wrong(self):
+        lit = {'part': 'runes', 'box': [[-1, -1, 0], [1, 1, 2]]}; placed = {'label': 'X', 'sound': 28, 'light': None}
+        base = {'source': 'meshy/x', 'height': 2.0, 'measuredAt': 2.0, 'placeable': placed}; path = self.root / 'set.json'
+
+        def load(**stated):
+            model = {**base, **stated}
+            if 'depth' in model:
+                model['measuredAt'] = {'height': 2.0, 'depth': model['depth']}
+            path.write_text(json.dumps({'models': {'ek_x': model}}), encoding='utf-8'); return convert.load_models(path)['ek_x']
+        self.assertEqual(load(depth=0.6, lit=[{**lit, 'hue': [150, 70, 230], 'reach': 45}])['depth'], 0.6)
+        self.assertEqual(load(lit=[{**lit, 'hue': [150, 70, 230]}])['lit'][0]['hue'], [150, 70, 230])  # the reach has a default
+        for stated, told in (({'depth': 0}, 'A depth is 0 to 100 metres'), ({'depth': '0.6'}, 'A depth is 0 to 100 metres'),
+                             ({'lit': [{**lit, 'hue': [120, 120, 120]}]}, 'A lit part of one hue'),  # a grey has no hue
+                             ({'lit': [{**lit, 'hue': [150, 70]}]}, 'A lit part of one hue'), ({'lit': [{**lit, 'hue': [150.0, 70, 230]}]}, 'A lit part of one hue'),
+                             ({'lit': [{**lit, 'reach': 45}]}, 'A lit part of one hue'),  # a reach of no hue
+                             ({'lit': [{**lit, 'hue': [150, 70, 230], 'reach': 120}]}, 'A lit part of one hue')):
+            with self.assertRaisesRegex(ValueError, told):
+                load(**stated)
 
     def test_a_mesh_too_big_for_one_node_is_cut_into_nodes_that_keep_every_face(self):
         faces = np.arange(300).reshape(-1, 3)  # 100 triangles sharing no vertex

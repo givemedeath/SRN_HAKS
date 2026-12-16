@@ -6,8 +6,17 @@
    "faces": {
     "front": {"reference": "hangar-front.png", "corners": [[0.2007, 0.3348], [0.9831, 0.3608], [0.982, 0.8343], [0.2012, 0.8647]], "peak": [0.646, 0.1375]},
     "rear": {"reference": "hangar-rear.png", "corners": [[0.0231, 0.3585], [0.7294, 0.3292], [0.7272, 0.8985], [0.0242, 0.8557]], "peak": [0.3602, 0.1195]},
-    "side": {"reference": "hangar-side.png"},
+    "side": {"reference": "hangar-side-v2.png"},
     "roof": {"reference": "hangar-roof.png"}
+   }
+  },
+  "customs-cargo": {
+   "size": [29.0, 14.5, 6.2, 6.2],
+   "faces": {
+    "front": {"reference": "customs-cargo-wallfront.png", "corners": [[0.0078, 0.2044], [0.9922, 0.2044], [0.9922, 0.8453], [0.0078, 0.8453]]},
+    "rear": {"reference": "customs-cargo-wallrear.png", "corners": [[0.0087, 0.2030], [0.9936, 0.2030], [0.9936, 0.8039], [0.0087, 0.8039]]},
+    "side": {"reference": "customs-cargo-side.png", "corners": [[0.0448, 0.0475], [0.9537, 0.0475], [0.9537, 0.9463], [0.0448, 0.9463]]},
+    "roof": {"reference": "customs-cargo-roof.png"}
    }
   }
  }
