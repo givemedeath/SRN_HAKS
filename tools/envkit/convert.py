@@ -46,8 +46,8 @@ TREAD, STRINGER, RAIL, POST = (0.04,), (0.05, 0.22), (0.045, 0.045), (0.045, 0.0
 GLASS_COLOUR, GLASS_STRENGTH, GLASS_FLAT, GLASS_MOST, GLASS_PICTURE = (150, 170, 185), 0.25, 0.02, 8, 64  # a pane's colour and how much of it is added to what stands behind; metres its corners may stand off its plane; its most corners; its picture's width
 LIGHT_NEAR = 0.3  # metres a placeable's cast light may stand from the model: the game draws a flare where it stands
 CLOSE_NEAR = 0.02  # how near one of the model's own vertices a closing face's stated corner lies, metres
-PLACING = ('lift', 'turn', 'signTilt', 'length', 'level', 'square')  # what, with its height, places a model's parts: the boxes of a game set are on the model as lifted, turned, tilted, stretched and levelled, and as squared to the axes or left as it was built
-RETOUCHING = ('turn', 'length', 'level', 'tone', 'recolour', 'paint', 'decal', 'press', 'board', 'copy', 'smooth', 'mesh', 'fence', 'frame', 'close', 'clear', 'inside', 'wheels', 'fill', 'built', 'move', 'glass', 'embers', 'square')  # what of a game set `shape` takes to turn, clear, close and retouch a model
+PLACING = ('lift', 'turn', 'signTilt', 'length', 'depth', 'level', 'square')  # what, with its height, places a model's parts: the boxes of a game set are on the model as lifted, turned, tilted, stretched and levelled, and as squared to the axes or left as it was built
+RETOUCHING = ('turn', 'length', 'depth', 'level', 'tone', 'recolour', 'paint', 'decal', 'press', 'board', 'copy', 'smooth', 'mesh', 'fence', 'frame', 'close', 'clear', 'inside', 'wheels', 'fill', 'built', 'move', 'glass', 'embers', 'square')  # what of a game set `shape` takes to turn, clear, close and retouch a model
 WHEEL_BACK = 0.68  # metres from a car's middle to the back of each wheel: a wheelset's backs stand 1.360 m apart on standard gauge (track.GAUGE)
 WHEEL_BLEND = 0.15  # metres over which a truck drawn in to gauge eases back to the car round it
 DOOR_TYPE = 58  # the row of doortypes.2da every building's door hook takes: the invisible transition door (user, 2026-11-11, until further notice)
@@ -1200,13 +1200,16 @@ def stand(points, height):
     return (points - np.array([(low[0] + high[0]) / 2, (low[1] + high[1]) / 2, low[2]])) * scale, scale
 
 
-def stretched(points, normals, length):
+def stretched(points, normals, length, axis=None):
     """(points, normals): the model, centred over the origin, drawn out or drawn in along the longer side of its footprint
     to `length` metres, its height and width kept, its normals following (by the inverse of the stretch, then made
     whole again). Generated shipping containers came out a third to a half short of their 20 and 40 feet at their
-    true height (rail freight yard, 2026-11-13), and scaling by height alone cannot mend a thing's proportions."""
-    span = np.ptp(points[:, :2], axis=0); axis = int(span.argmax())
-    require(length > 0 and span[axis] > 0, 'A length is a number of metres along a model that has one')
+    true height (rail freight yard, 2026-11-13), and scaling by height alone cannot mend a thing's proportions.
+    `axis` (0 for x, 1 for y) names the side instead: a model's `depth` is along the other side of its footprint, and
+    `shape` chooses the two sides once, before either is drawn (a generated door came set in a block of stone 1.7 m
+    deep: Talismonger warded door, 2026-12-15)."""
+    span = np.ptp(points[:, :2], axis=0); axis = int(span.argmax()) if axis is None else axis
+    require(axis in (0, 1) and length > 0 and span[axis] > 0, 'A length or a depth is a number of metres along a side of a model that has one')
     factor = np.ones(3); factor[axis] = length / span[axis]
     normals = np.asarray(normals, float) / factor
     return points * factor, normals / np.maximum(np.linalg.norm(normals, axis=1, keepdims=True), 1e-12)
@@ -1938,10 +1941,9 @@ PAINT_FACING = 0.5  # a painted part with `facing` takes the faces that look wit
 
 def _hsv(colour):
     """(hue in degrees, saturation, value) of a 0-1 colour array."""
-    high, low = colour.max(-1), colour.min(-1); span = high - low; safe = np.where(span > 0, span, 1)
-    red, green, blue = colour[..., 0], colour[..., 1], colour[..., 2]
-    hue = np.where(high == red, ((green - blue) / safe) % 6, np.where(high == green, (blue - red) / safe + 2, (red - green) / safe + 4)) * 60
-    return np.where(span > 0, hue, 0.0), np.where(high > 0, span / np.where(high > 0, high, 1), 0.0), high
+    from . import glow
+    high, low = colour.max(-1), colour.min(-1); span = high - low
+    return glow.hue_of(colour), np.where(high > 0, span / np.where(high > 0, high, 1), 0.0), high
 
 
 def _rgb(hue, saturation, value):
@@ -2275,9 +2277,9 @@ def load_models(path):
     mean we have to generate it as one single mesh"): `parts` places other models of the set in it, each
     {model, at: [x, y, z], turn} in metres on this one and turned a quarter at a time, with a texture of its own (`part_textures`).
     `measuredAt` is how the model stood when its boxes, fences, door and fade height were measured: its height, or
-    {height, lift, turn, signTilt, length, level, square} with each of the six the model states. `square` false keeps a model built square to the
+    {height, lift, turn, signTilt, length, depth, level, square} with each of the seven the model states. `square` false keeps a model built square to the
     axes as it was built, where any other is turned to its smallest box (`fit`). `length` draws the model out (or in)
-    along the longer side of its footprint to that many metres, its height and width kept (`stretched`). A model that states any measurement states
+    along the longer side of its footprint to that many metres, its height and width kept (`stretched`); `depth` does the same to the shorter side. A model that states any measurement states
     it, and it must be how the model stands still. `placeable` gives it a row in the placeables table: its label
     and the row of placeableobjsnds.2da it sounds like, and optionally the palette `category` its blueprint is offered
     under and whether the blueprint is `static` (by default a model with lit parts is not, so a script can reach it),
@@ -2313,12 +2315,13 @@ def load_models(path):
         require(name == name.lower() and name.isidentifier() and len(name) <= NAME_LENGTH, f'Model names are lowercase, at most {NAME_LENGTH} characters: {name}')
         if isinstance(model, dict) and 'perimeter' in model:  # a fence stated in a few lines, built as the parts it is made of
             made, hung = perimeter(model['perimeter']); model['frame'] = [*model.get('frame', []), *made]; model['fence'] = [*model.get('fence', []), *hung]
-        require(isinstance(model, dict) and {'source', 'height'} <= set(model) <= {'reskin', 'perimeter', 'source', 'height', 'length', 'colour', 'signTilt', 'lift', 'turn', 'tone', 'recolour', 'paint', 'decal', 'press', 'board', 'copy', 'smooth', 'mesh', 'fence', 'frame', 'close', 'clear', 'fill', 'built', 'move', 'inside', 'wheels', 'glass', 'embers', 'lit', 'halo', 'tiles', 'placeable', 'measuredAt', 'underfoot', 'level', 'fire', 'walkUnder', 'square', 'skin', 'blocks'},
+        require(isinstance(model, dict) and {'source', 'height'} <= set(model) <= {'reskin', 'perimeter', 'source', 'height', 'length', 'depth', 'colour', 'signTilt', 'lift', 'turn', 'tone', 'recolour', 'paint', 'decal', 'press', 'board', 'copy', 'smooth', 'mesh', 'fence', 'frame', 'close', 'clear', 'fill', 'built', 'move', 'inside', 'wheels', 'glass', 'embers', 'lit', 'halo', 'tiles', 'placeable', 'measuredAt', 'underfoot', 'level', 'fire', 'walkUnder', 'square', 'skin', 'blocks'},
                 'Model needs source and height: ' + name)
         number = lambda value: isinstance(value, (int, float)) and not isinstance(value, bool)
         box = lambda part: np.asarray(part.get('box', 0), float).shape == (2, 3)
         require(number(model.get('turn', 0)) and -180 <= model.get('turn', 0) <= 180, 'A model is turned by -180 to 180 degrees: ' + name)
         require('length' not in model or (number(model['length']) and 0 < model['length'] <= 100), 'A length is 0 to 100 metres along the model: ' + name)
+        require('depth' not in model or (number(model['depth']) and 0 < model['depth'] <= 100), 'A depth is 0 to 100 metres through the model: ' + name)
         require('level' not in model or (number(model['level']) and 0 < model['level'] <= LEVEL_MOST and not model.get('lift') and not model.get('tiles')),
                 f'level is the thickness a floor marking is laid flat at, over 0 and at most {LEVEL_MOST} metres, on a model that is neither lifted nor a tile group: ' + name)
         require('fire' not in model or (isinstance(model['fire'], list) and model['fire'] and model.get('placeable') and not model.get('tiles')),
@@ -2455,8 +2458,12 @@ def load_models(path):
         require(not source.is_absolute() and '..' not in source.parts and ':' not in model['source'], 'Model source is a folder under the output root: ' + name)
         require(model['height'] > 0 and model.get('colour', 1024) in (512, 1024, 2048, 4096), 'Model height or colour size is out of range: ' + name)
         for region in model.get('lit', []):
-            require(isinstance(region, dict) and 'box' in region and set(region) <= {'part', 'box', 'gain', 'saturation', 'value'}
+            require(isinstance(region, dict) and 'box' in region and set(region) <= {'part', 'box', 'gain', 'saturation', 'value', 'hue', 'reach'}
                     and np.asarray(region['box'], float).shape == (2, 3), 'A lit part needs a box of two corners: ' + name)
+            require(('hue' in region or 'reach' not in region) and ('hue' not in region or (isinstance(region['hue'], list) and len(region['hue']) == 3
+                    and all(type(part) is int and 0 <= part <= 255 for part in region['hue']) and max(region['hue']) > min(region['hue'])
+                    and number(region.get('reach', 30)) and 1 <= region.get('reach', 30) <= 90)),
+                    'A lit part of one hue needs hue, three 0-255 values of a colour that has one (reach: 1 to 90 degrees of hue either side): ' + name)
         # A box is on the finished model, which stands from its lift to its lift and its height. The Ares Depot's wall
         # sign, lifted 2.4 metres, had its lit boxes where it stood before the lift and shipped dark (review, 2026-11-12).
         foot, head = model.get('lift', 0), model.get('lift', 0) + model['height']
@@ -2702,7 +2709,7 @@ def blackout_script(name, player, on, halo=True):
     return ''.join(f'SetTextureOverride("{old}","{"" if on else new}",{player});' for old, new in swaps)
 
 
-def shape(model, maps, *, height, colour=1024, illumination=None, sign_tilt=None, lit=None, halo=None, lift=0.0, turn=0.0, length=None, level=None, tone=None, paint=None,
+def shape(model, maps, *, height, colour=1024, illumination=None, sign_tilt=None, lit=None, halo=None, lift=0.0, turn=0.0, length=None, depth=None, level=None, tone=None, paint=None,
           recolour=None, decal=None, press=None, board=None, copy=None, smooth=None, mesh=None, fence=None, frame=None, close=None, clear=None, fill=None, inside=False, wheels=None, built=None, move=None, glass=None, embers=None, sight=True, square=True):
     """The finished model in game space and what lights it: {vertices, normals, uvs, faces, scale, angles, repaired,
     illumination, card, colour, flat, plain, turn, wire}. `turn` turns it about the vertical before anything is measured on it; `clear`
@@ -2723,8 +2730,12 @@ def shape(model, maps, *, height, colour=1024, illumination=None, sign_tilt=None
     if turn:
         spin = _turn(float(turn), 0.0, 0.0); vertices, normals = vertices @ spin.T, normals @ spin.T
         vertices, _ = stand(vertices, height)
-    if length is not None:  # after the turn, so the side drawn out is the one that runs longest as the model stands
-        vertices, normals = stretched(vertices, normals, float(length))
+    if length is not None or depth is not None:  # after the turn, so the side drawn out is the one that runs longest as the model stands
+        longer = int(np.ptp(vertices[:, :2], axis=0).argmax())  # chosen once: a length that left its side the shorter had the depth draw that side again
+        if length is not None:
+            vertices, normals = stretched(vertices, normals, float(length), longer)
+        if depth is not None:
+            vertices, normals = stretched(vertices, normals, float(depth), 1 - longer)
     faces, faces_turned = turn_faces(vertices, faces)
     normals, repaired = repair_normals(vertices, normals, faces); normals, turned = turn_normals(vertices, normals, faces)
     if level is not None:  # a floor marking that came back a wedge, laid flat (`levelled`): after its faces are wound right, before anything is measured on it

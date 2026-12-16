@@ -2254,7 +2254,7 @@
   "categories": [
    {
     "name": "Signs and Screens",
-    "blueprints": 99
+    "blueprints": 100
    },
    {
     "name": "Lights",
@@ -2290,11 +2290,11 @@
    },
    {
     "name": "Building Parts",
-    "blueprints": 68
+    "blueprints": 69
    },
    {
     "name": "Shop and Workshop Fittings",
-    "blueprints": 157
+    "blueprints": 168
    }
   ],
   "blueprints": [
@@ -3886,6 +3886,71 @@
     "to": "Shadowrun City > Shop and Workshop Fittings"
    },
    {
+    "resref": "ek_tm_door",
+    "name": "Talismonger, Warded Door",
+    "to": "Shadowrun City > Building Parts"
+   },
+   {
+    "resref": "ek_tm_counter",
+    "name": "Talismonger, Shop Counter",
+    "to": "Shadowrun City > Shop and Workshop Fittings"
+   },
+   {
+    "resref": "ek_tm_case",
+    "name": "Talismonger, Display Case",
+    "to": "Shadowrun City > Shop and Workshop Fittings"
+   },
+   {
+    "resref": "ek_tm_sigil",
+    "name": "Talismonger, Sigil Panel",
+    "to": "Shadowrun City > Shop and Workshop Fittings"
+   },
+   {
+    "resref": "ek_tm_sign",
+    "name": "Talismonger, Storefront Sign",
+    "to": "Shadowrun City > Signs and Screens"
+   },
+   {
+    "resref": "ek_tm_reagent",
+    "name": "Talismonger, Reagent Cabinet",
+    "to": "Shadowrun City > Shop and Workshop Fittings"
+   },
+   {
+    "resref": "ek_st_dais",
+    "name": "Spiritech, Ritual Dais",
+    "to": "Shadowrun City > Shop and Workshop Fittings"
+   },
+   {
+    "resref": "ek_st_focus",
+    "name": "Spiritech, Focus Case",
+    "to": "Shadowrun City > Shop and Workshop Fittings"
+   },
+   {
+    "resref": "ek_st_pylons",
+    "name": "Spiritech, Ward Pylons",
+    "to": "Shadowrun City > Shop and Workshop Fittings"
+   },
+   {
+    "resref": "ek_st_desk",
+    "name": "Spiritech, Reception Desk",
+    "to": "Shadowrun City > Shop and Workshop Fittings"
+   },
+   {
+    "resref": "ek_st_chamber",
+    "name": "Spiritech, Containment Chamber",
+    "to": "Shadowrun City > Shop and Workshop Fittings"
+   },
+   {
+    "resref": "ek_st_bench",
+    "name": "Spiritech, Enchanting Workbench",
+    "to": "Shadowrun City > Shop and Workshop Fittings"
+   },
+   {
+    "resref": "ek_st_console",
+    "name": "Spiritech, Hermetic Console",
+    "to": "Shadowrun City > Shop and Workshop Fittings"
+   },
+   {
     "resref": "ek_tm_bench",
     "name": "Talismonger, Enchanting Workbench",
     "to": "Shadowrun City > Shop and Workshop Fittings"
@@ -4134,6 +4199,16 @@
     "resref": "ek_us_wingx",
     "name": "Union Station, Wing",
     "to": "Shadowrun City > Building Parts"
+   },
+   {
+    "resref": "ek_oc_aptsx",
+    "name": "Apartment Block, Five Storeys",
+    "to": "Shadowrun City > Building Parts"
+   },
+   {
+    "resref": "ek_oc_snow",
+    "name": "Snowflake Wall Plaque",
+    "to": "Shadowrun City > Signs and Screens"
    },
    {
     "resref": "ek_us_hallx",
@@ -4969,16 +5044,6 @@
     "resref": "ek_bk_sdutilit",
     "name": "Street Doc, Utility Sink",
     "to": "Shadowrun City > Shop and Workshop Fittings"
-   },
-   {
-    "resref": "ek_oc_aptsx",
-    "name": "Apartment Block, Five Storeys",
-    "to": "Shadowrun City > Building Parts"
-   },
-   {
-    "resref": "ek_oc_snow",
-    "name": "Snowflake Wall Plaque",
-    "to": "Shadowrun City > Signs and Screens"
    }
   ]
  },

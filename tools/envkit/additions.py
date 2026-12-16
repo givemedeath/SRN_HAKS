@@ -8,6 +8,37 @@ from pathlib import Path
 
 from . import game_bytes, require
 
+CONVERTER = ('tools/envkit/convert.py', 'tools/envkit/glow.py', 'tools/envkit/tile.py')  # the code that makes a tile group's models and pictures
+
+
+def converter(read=None):
+    """A digest of the converter: the code that makes a tile group's models and pictures (CONVERTER), line endings
+    aside. `envkit tiles` leaves it in a build's report, `envkit install` refuses a build made by another converter
+    than the checkout's and enters it in the catalog, and `stale` finds a group built before its branch last changed
+    the converter (the Ares Depot's reskins were merged as built before the last fix to their decals, and nothing
+    said so: 2026-12-12). `read` gives a file's bytes by its path in the repository; the checkout's own by default."""
+    import hashlib
+    root = Path(__file__).resolve().parents[2]; read = read or (lambda name: (root / name).read_bytes())
+    digest = hashlib.sha256()
+    for name in CONVERTER:
+        digest.update(name.encode('utf-8') + b'\0' + read(name).replace(b'\r\n', b'\n') + b'\0')
+    return digest.hexdigest()[:16]
+
+
+def built_from(models, name, liveries=None):
+    """A digest of what a game set makes a tile group from: its model's entry (`convert.stated`), the entries of the
+    models placed in it (`tiles.parts`) and the bytes of the livery pictures their decals lay on. A build's report
+    states it as `set`, and it is compared with the set as it stands when the build is installed and after (`stale`).
+    `liveries` is the folder of those pictures: the checkout's own by default, another repository's for `stale` of it."""
+    import hashlib
+    from . import convert
+    liveries = Path(liveries) if liveries else convert.LIVERIES
+    names = [name, *dict.fromkeys(part['model'] for part in models[name].get('tiles', {}).get('parts', []))]
+    pictures = sorted({part['image'] for each in names for part in models[each].get('decal', [])})
+    said = {'models': {each: convert.stated(models[each]) for each in names},
+            'pictures': {picture: hashlib.sha256((liveries / picture).read_bytes()).hexdigest() for picture in pictures}}
+    return hashlib.sha256(json.dumps(said, sort_keys=True).encode('utf-8')).hexdigest()[:16]
+
 
 def _catalogued(args):
     """(catalog, its path, what a new entry says of itself): the additions catalog a command enters its work in."""
@@ -116,6 +147,16 @@ def _entry(old, core, origin, what):
     return {**core, **origin}
 
 
+def _kept(repo, source):
+    """Whether a game set is one the repository keeps: a file under it that git does not ignore. An entry naming a
+    scratch copy under `output/` would name a file no other checkout has. Where there is no git, or `repo` is no
+    repository of its, being there is enough."""
+    import shutil
+    if not (Path(repo) / source).is_file():
+        return False
+    return not shutil.which('git') or _run(['git', '-C', repo, 'check-ignore', '-q', '--', source]).returncode != 0
+
+
 def command_install(args):
     """Put a built tile group into the packs: its files into the shared pack, its records into each tileset named."""
     import shutil
@@ -123,6 +164,15 @@ def command_install(args):
     models = convert.load_models(args.models); built = Path(args.built) / args.model; repo = Path(args.repo)
     require(args.model in models and models[args.model].get('tiles'), 'The game set gives this model no tiles: ' + args.model)
     made = json.loads((built / 'report.json').read_text(encoding='utf-8')); tiles = models[args.model]['tiles']; shared = repo / args.pack
+    # What was built is what the set and the converter make now, or the pack would hold another conversion's files than
+    # the repository describes. A build from before builds said what made them is refused with the rest: putting an
+    # earlier build back is how a pack came to lag behind its converter (the Ares Depot's reskins, 2026-12-12).
+    require(isinstance(made.get('set'), str) and isinstance(made.get('converter'), str),
+            f'The build of {args.model} does not say what built it (it is from before builds did): build it again (envkit tiles)')
+    require(made['set'] == built_from(models, args.model), f'What the game set makes {args.model} from has changed since this was built (its entry, a model placed in it '
+            'or a livery picture): build it again (envkit tiles)')
+    require(made['converter'] == converter(), f'The converter has changed since {args.model} was built ({", ".join(CONVERTER)}): build it again (envkit tiles)')
+    by = {'built': {'set': made['set'], 'converter': made['converter']}}
     require(shared.is_dir() and (repo / args.dark_pack).is_dir() and all((repo / f'srn_t_{name}' / f'{name}.set').is_file() for name in tiles['sets']),
             'A pack or set file named is missing')
     # Every tileset is worked out before anything is copied or written, so a refusal on one leaves none half done.
@@ -134,14 +184,23 @@ def command_install(args):
     merge.named(repo, joined, district=tiles.get('district'))  # refused here, before anything is copied, if a merged set has no such district
     data, record, origin = _catalogued(args)
     numbers = {name: (one['firstTile'], one['group']) for name, one in prepared.items()}
+    kept = _kept(repo, origin['source'])
     for name, (first, number) in numbers.items():  # refused here too, before anything is copied, if the catalog says otherwise
         old = [entry for entry in data['tileGroups'] if (entry['tileset'], entry['group']) == (name, number)]
+        # A new entry names its set by its place in the repository, and `stale` reads the set there ever after: a set
+        # outside it has only a file name to give, and one git ignores is in no other checkout: the group would be told
+        # as built from a set that is gone.
+        require(old or kept, f'{tiles["group"]} in {name} is new to the catalog: install it from a game set in the repository (and not one git ignores)')
+        for entry in old:
+            entry.pop('built', None)  # put back last below, after lights the entry may gain
+            if kept:  # the set it was built from, which `stale` reads: one outside the repository has only its name, one git ignores is a scratch copy, and the entry keeps the set it had
+                entry['source'] = origin['source']
         core = {'tileset': name, 'group': number, 'name': tiles['group'], 'label': tiles['label'], 'rows': made['rows'], 'columns': made['columns'],
                 'tiles': [first + index for index in range(len(made['tiles']))], 'models': [one['model'] for one in made['tiles']], 'pack': args.pack}
         require(name in data['baseline']['tilesets'], f'The catalog has no baseline for {name}: add its imported tile and group counts first')
         # Each lit material the tiles show: the group's own and each placed model's; one is stated alone, as before parts were.
         lit = [found for texture in [args.model, *made.get('parts', {}).values()] if (found := convert.lights(texture, built / 'shared'))]
-        catalog.put_group(data, _entry(old, _lit(old, core, lit[0] if len(lit) == 1 else lit), origin, f'{tiles["group"]} in {name}'))
+        catalog.put_group(data, {**_entry(old, _lit(old, core, lit[0] if len(lit) == 1 else lit), origin, f'{tiles["group"]} in {name}'), **by})  # what built it, last
     copied = []
     for one in made['tiles']:
         copied += [shutil.copyfile(built / 'compiled' / f'{one["model"]}.mdl', shared / f'{one["model"]}.mdl'),
@@ -155,6 +214,97 @@ def command_install(args):
     catalog.save(record, data)
     merged = merge.refresh(repo, joined, district=tiles.get('district'))
     print(json.dumps({'files': len(copied), 'removed': removed, 'sets': placed, 'merged': merged}), flush=True)
+
+
+def stale(repo, base='origin/main', catalog_path='docs/additions/catalog.json'):
+    """The tile groups whose files in the packs are not what the repository now makes: [what is wrong].
+
+    Every group whose catalog entry says what built it (`built`) is held to its game set as it stands: what the set
+    makes it from (`built_from`) is what its build was made from. That needs no history. The set and its livery
+    pictures are read in `repo`, not in the checkout this runs from, and a set that cannot be read there (a picture
+    gone, say) is listed with what the reader said of it.
+
+    A group this branch installs is held to the converter too: it was built by the checkout's, or by that of any
+    commit of the branch from its last own change to the converter on; a change to it in the working tree, not yet
+    committed, is the last, and only the checkout's will do. A merge of the base moves the converter and
+    asks no rebuild; only the branch's own changes do. A group is the branch's when its entry differs from the one at
+    the branch's merge base with `base` and from the one `base` has now (on a pull request's merge commit, where the
+    branch is the second parent, the groups the base gained since the branch left it are the base's). A change to
+    the converter made by hand inside a merge commit is not seen as the branch's own. A repository without `base`
+    is not held to the converter at all: the continuous integration's sparse checkouts have none, so this half is a
+    step before the pull request (`envkit stale`)."""
+    import re
+    from . import convert
+    repo = Path(repo)
+    if not (repo / catalog_path).is_file():
+        return []
+    named = Path(catalog_path)  # as git names it: an absolute path shows nothing at a commit, and every group would count as the branch's own
+    if named.is_absolute() and named.resolve().is_relative_to(repo.resolve()):
+        named = named.resolve().relative_to(repo.resolve())
+    liveries = repo / 'tools' / 'envkit' / 'sets' / 'liveries'  # the repository's own pictures, not those of the checkout this runs from
+    now = [entry for entry in json.loads((repo / catalog_path).read_text(encoding='utf-8'))['tileGroups'] if 'built' in entry]
+    found, sets = [], {}
+    # The set is read against the pictures of the repository asked about (`load_models` looks for each decal's in
+    # `convert.LIVERIES`): one that has a livery picture this checkout lacks would be refused as a set.
+    kept = convert.LIVERIES; convert.LIVERIES = liveries  # with no such folder there, a set that names a picture is told as one that cannot be read
+    try:
+        for entry in now:
+            name = re.sub(r'_t\d\d$', '', entry['models'][0]); what = f"{entry['name']} in {entry['tileset']}"
+            if entry['source'] not in sets:
+                path = repo / entry['source']
+                try:
+                    sets[entry['source']] = convert.load_models(path) if path.is_file() else None
+                except ValueError as refused:  # a set that cannot be read (a livery picture gone, say) is told with the rest, not instead of them
+                    sets[entry['source']] = str(refused)
+            models = sets[entry['source']]
+            if isinstance(models, str):
+                found.append(f"{what}: {entry['source']} cannot be read, so what it makes the group from cannot be told: {models}")
+            elif models is None or name not in models:
+                found.append(f"{what} was built from {name} of {entry['source']}, which is no longer there")
+            elif built_from(models, name, convert.LIVERIES) != entry['built']['set']:
+                found.append(f"what {entry['source']} makes {what} from has changed since it was built (the entry of {name}, a model placed in it or a livery picture): "
+                             'build it again (envkit tiles) and install it')
+    finally:
+        convert.LIVERIES = kept
+
+    def git(*words):  # (whether it failed, what it said)
+        ran = _run(['git', '-C', repo, *words]); return ran.returncode != 0, ran.stdout
+    import shutil
+    if not shutil.which('git') or git('rev-parse', '--verify', '--quiet', base + '^{commit}')[0]:
+        return found
+    parents = git('rev-list', '--parents', '-1', 'HEAD')[1].decode().split()[1:]
+    merged = len(parents) == 2 and not git('merge-base', '--is-ancestor', parents[0], base)[0]  # a pull request's merge commit
+    head = parents[1] if merged else 'HEAD'
+    start = git('merge-base', base, head)[1].decode().strip()
+    if not start:
+        return found
+
+    def listed(commit):  # the groups of the catalog at a commit, by tileset and number
+        failed, shown = git('show', f'{commit}:{named.as_posix()}')
+        return {(entry['tileset'], entry['group']): entry for entry in ([] if failed else json.loads(shown.decode('utf-8'))['tileGroups'])}
+    before, theirs = listed(start), listed(base)
+    mine = [entry for entry in now if entry not in (before.get((entry['tileset'], entry['group'])), theirs.get((entry['tileset'], entry['group'])))]
+    current = converter(lambda name: (repo / name).read_bytes())
+    if all(entry['built']['converter'] == current for entry in mine):
+        return found
+    at = lambda commit: converter(lambda name: git('show', f'{commit}:{name}')[1])
+    if current != at('HEAD'):  # changed here and not yet committed: that is the branch's last change, and only a build since is by it
+        good, last = {current}, 'in the working tree, uncommitted'
+    else:
+        own = git('log', '--no-merges', '--first-parent', '--format=%H', f'{start}..{head}', '--', *CONVERTER)[1].decode().split()
+        if not own:
+            return found  # only the base moved the converter
+        since = [own[0], *git('rev-list', '--first-parent', f'{own[0]}..{head}')[1].decode().split()]
+        good, last = {current, *(at(commit) for commit in since)}, own[0][:9]
+    return found + [f"{entry['name']} in {entry['tileset']} was built by converter {entry['built']['converter']}, before this branch last changed the converter "
+                    f"({last}): build it again (envkit tiles) and install it" for entry in mine if entry['built']['converter'] not in good]
+
+
+def command_stale(args):
+    """Tell of the tile groups whose files are not what the set and, for this branch's own, the converter now make; fails if there are any."""
+    found = stale(args.repo, args.base, args.catalog)
+    print(json.dumps({'base': args.base, 'converter': converter(lambda name: (Path(args.repo) / name).read_bytes()), 'stale': found}), flush=True)
+    require(not found, '; '.join(found))
 
 
 def command_placeables(args):

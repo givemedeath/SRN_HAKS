@@ -474,15 +474,17 @@ The first draws generated models square on from each side with a metre grid, bef
 at a first guess of its height (`--source` and `--height` repeat in pairs); `--page` also puts every model drawn on
 one page, to compare the props of a sheet at a glance. The second draws a model as its game set makes it. Read the boxes of lit parts, paint, smoothing, mesh panels,
 fences and the door from the grid, in metres on the finished model, and state `measuredAt`: the height they
-were read at, or `{"height": ..., "lift": ...}` with each of `lift`, `turn`, `signTilt` and `length` the model states,
-since the boxes are on the model as lifted, turned, tilted and drawn out. Change any of them and the set is refused until
+were read at, or `{"height": ..., "lift": ...}` with each of `lift`, `turn`, `signTilt`, `length` and `depth` the model states,
+since the boxes are on the model as lifted, turned, tilted and drawn out or in. Change any of them and the set is refused until
 the boxes are read again. `--lit` shows what the lit boxes light. The drawing lets deeper faces show through nearer ones:
 what a surface looks like is settled in the client, not here. `--eye` draws it in perspective as the game does, a face
 only from its front: a hole there is a hole in the game.
 
 A model scaled to its height can still come out the wrong length (the rail yard's 20 ft container came out 3.5 m long
 at its 2.6 m height): `length` draws it out along the longer side of its footprint to that many metres, its height and
-width kept. Every model is looked at from all round and above as it is converted, and a face seen mostly from behind
+width kept. `depth` does the same to the shorter side: a generated door came set in a block of stone 1.7 m deep
+and was drawn in to 0.6 m (Talismonger, 2026-12-15); look at a wall piece from the side before registering it, and
+give a wall piece its `lift`. Every model is looked at from all round and above as it is converted, and a face seen mostly from behind
 is turned round (`turnedFaces` in the report): from 2% to a quarter of each of the rail yard's 25 Meshy models was
 wound inside out, a hole in the game. A hole with nothing in it at all is closed with `close`, three of the model's own
 vertices a face, read from `envkit view --eye`.
@@ -710,8 +712,23 @@ Afterwards, and before a pull request:
 
 ```
 envkit packed --models ... [--built <root>/game<n> ...]
+envkit stale
 python tools/test_impact.py --changed <each changed file> ... --run
 ```
+
+`envkit stale` finds a tile group whose files in the packs are not what the repository now makes. A build's
+report says what it was built from (the model's set entry, those of the models placed in it and its livery
+pictures) and which converter built it (`tools/envkit/convert.py`, `glow.py`, `tile.py`). `envkit install` refuses a
+build of another set or converter than the checkout's, or one that does not say, and enters both in the group's
+catalog entry (`built`). After that every such group is held to its set as it stands, in the helper tests too. A
+group this branch installs is also held to the converter: built after the branch's last own change to it, one
+still uncommitted in the working tree included. That half needs `origin/main`, which the continuous integration's
+checkouts lack, so run it here before the pull request. A merge of main that moves the converter asks no rebuild; a
+change to the converter made by hand inside a merge commit is not seen.
+A build says both as they were when it started, so do not expect an edit made while it ran to be in it. A new set
+whose group says what built it is named in `BUILT_SETS` of `tools/envkit/test_catalog.py` (the test asks for it),
+so that a change to the set alone runs the check online; then write the test-impact catalog again
+(`python tools/test_impact.py --write-catalog tools/test-impact.json`).
 
 The second runs the helper tests the continuous integration will select for the change. `tools/Test-Repository.ps1`
 builds and verifies the packs and runs none of them.
@@ -955,6 +972,18 @@ spacing alone: `envkit onboard layout --set <set file>` writes it again as the k
   the game does not draw (fixed in `pressed`), and the board's texture cut into pieces along the old letters, whose
   edges blend with their neighbours at a distance. Give the sign a `board`. Judge it in the client, from the
   distance a player stands at, with the captures' contrast raised.
+- **A mark painted out on concrete shows as a lighter square by day** (the Ares triangle on the south-west barrier of
+  the same three, 2026-12-12: one flat grey on a weathered barrier, plain in the client and hardly seen in a render).
+  `paint` is for what has one colour of its own, a plate under an emblem or a lamp's lens. On a worn surface `copy`
+  the clean stretch of the same surface beside the mark over it: the grain and the wear carry across. `smooth` with
+  `tint` does not take off a mark as faint as that one, darker than the concrete and hardly more tinted. Keep the
+  copied box on the one face and no longer than the stretch copied from, or the stretch starts again inside it.
+- **A rebuild changes pictures its change never touched** (the same three, 2026-12-12: the barrier's rebuild also
+  changed the lit sign faces, because the pack merged the day before was built ahead of the converter's last fix).
+  Build and install again after the last change to the converter, before the client checks and the pull request:
+  `envkit install` now refuses a build made by another converter or from another set entry, and `envkit stale`
+  finds a group left behind (run it before the pull request: the converter half is not run by the checks online).
+  When a rebuild's pictures differ, find where (`glow.position_map` gives each texel's place).
 - **Streaks tear through a reskin's new lettering** (the same three, 2026-12-11: user, "still some defects with the
   signs"). The sides of the pressed letters are left as strips thinner than a texel of the retouching's map, which
   kept the old sign's colours. A decal is now also laid face by face at the picture's own size on whatever lies in
@@ -1081,6 +1110,16 @@ spacing alone: `envkit onboard layout --set <set file>` writes it again as the k
   back wall and is left. A half the generator drew dark takes the lit half's picture with `copy` and a lit part
   of its own, its `value` set lower, the copy being a little duller. In the night check, look at the far side
   too.
+- **A pale patch on the back of a thin prop, or its trim glowing with its lights.** A lit box drawn on the front
+  and left the model's full depth lights whatever the back holds within it: the Talismonger door's ward sigil lit
+  a patch of the stone behind it, which read as a smeared texture by day (2026-12-15). `view --lit` gives each
+  part's `behind`, the share of its light that faces the other way and stands behind its front; over a few
+  hundredths on a flat part, end the box at the model's middle (a lamp lit all round has a far side and reads high; a sheet under 5 cm thick reads nothing, so look at its back in the night check). Where trim is as vivid and as bright as the light beside it (gilt beside violet runes:
+  the Spiritech dais and pylons), give the lit part a `hue`, a colour of three 0-255 values, and only what is
+  within `reach` degrees of that hue (30) glows. A pale texel is judged by the pale texels round it, its own hue
+  being noise; a light that is nearly white takes a wide `reach` (the focus case's foci, 85: blue through pink,
+  and still no gilt). A lit part on a counter or shelf is boxed to the lamp itself,
+  not to its height across the piece (the Talismonger counter's book edges glowed with its crystal ball).
 - **A square-on view does not show it** (inside a hole, under an overhang, through a fence).
   `envkit view --models ... --root <root> --model <name> --eye <label>=ex,ey,ez,tx,ty,tz[,fov[,reach]] --output <scratch>`
   draws the model as it will ship, fence sheets and all, from an eye at `ex,ey,ez` looking at `tx,ty,tz`, in

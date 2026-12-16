@@ -3,6 +3,7 @@
   "prefix": "st",
   "props": {
     "ritual-dais": {
+      "key": "st-ritual-dais-a2",
       "triangles": 8000
     },
     "focus-case": {

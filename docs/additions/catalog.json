@@ -5317,6 +5317,217 @@
   },
   {
    "row": 23127,
+   "model": "ek_tm_door",
+   "label": "[envkit]Talismonger, Warded Door",
+   "pack": "srn_envprop",
+   "lights": {
+    "lit": "ek_tm_door",
+    "out": "ek_tm_door_o",
+    "glow": "ek_tm_door_i"
+   },
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/talismonger-game.json",
+   "provenance": "Talismonger and Spiritech magic props through Meshy (`srn_envprop`, `srn_2da`; 2026-12-14)",
+   "added": "2026-12-14",
+   "blueprint": "ek_tm_door",
+   "category": 217
+  },
+  {
+   "row": 23128,
+   "model": "ek_tm_counter",
+   "label": "[envkit]Talismonger, Shop Counter",
+   "pack": "srn_envprop",
+   "lights": {
+    "lit": "ek_tm_counter",
+    "out": "ek_tm_counter_o",
+    "glow": "ek_tm_counter_i"
+   },
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/talismonger-game.json",
+   "provenance": "Talismonger and Spiritech magic props through Meshy (`srn_envprop`, `srn_2da`; 2026-12-14)",
+   "added": "2026-12-14",
+   "blueprint": "ek_tm_counter",
+   "category": 218
+  },
+  {
+   "row": 23129,
+   "model": "ek_tm_case",
+   "label": "[envkit]Talismonger, Display Case",
+   "pack": "srn_envprop",
+   "lights": {
+    "lit": "ek_tm_case",
+    "out": "ek_tm_case_o",
+    "glow": "ek_tm_case_i"
+   },
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/talismonger-game.json",
+   "provenance": "Talismonger and Spiritech magic props through Meshy (`srn_envprop`, `srn_2da`; 2026-12-14)",
+   "added": "2026-12-14",
+   "blueprint": "ek_tm_case",
+   "category": 218
+  },
+  {
+   "row": 23130,
+   "model": "ek_tm_sigil",
+   "label": "[envkit]Talismonger, Sigil Panel",
+   "pack": "srn_envprop",
+   "lights": {
+    "lit": "ek_tm_sigil",
+    "out": "ek_tm_sigil_o",
+    "glow": "ek_tm_sigil_i"
+   },
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/talismonger-game.json",
+   "provenance": "Talismonger and Spiritech magic props through Meshy (`srn_envprop`, `srn_2da`; 2026-12-14)",
+   "added": "2026-12-14",
+   "blueprint": "ek_tm_sigil",
+   "category": 218
+  },
+  {
+   "row": 23131,
+   "model": "ek_tm_sign",
+   "label": "[envkit]Talismonger, Storefront Sign",
+   "pack": "srn_envprop",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/talismonger-game.json",
+   "provenance": "Talismonger and Spiritech magic props through Meshy (`srn_envprop`, `srn_2da`; 2026-12-14)",
+   "added": "2026-12-14",
+   "blueprint": "ek_tm_sign",
+   "category": 208
+  },
+  {
+   "row": 23132,
+   "model": "ek_tm_reagent",
+   "label": "[envkit]Talismonger, Reagent Cabinet",
+   "pack": "srn_envprop",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/talismonger-game.json",
+   "provenance": "Talismonger and Spiritech magic props through Meshy (`srn_envprop`, `srn_2da`; 2026-12-14)",
+   "added": "2026-12-14",
+   "blueprint": "ek_tm_reagent",
+   "category": 218
+  },
+  {
+   "row": 23133,
+   "model": "ek_st_dais",
+   "label": "[envkit]Spiritech, Ritual Dais",
+   "pack": "srn_envprop",
+   "lights": {
+    "lit": "ek_st_dais",
+    "out": "ek_st_dais_o",
+    "glow": "ek_st_dais_i"
+   },
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/spiritech-facility-game.json",
+   "provenance": "Talismonger and Spiritech magic props through Meshy (`srn_envprop`, `srn_2da`; 2026-12-14)",
+   "added": "2026-12-14",
+   "blueprint": "ek_st_dais",
+   "category": 218
+  },
+  {
+   "row": 23134,
+   "model": "ek_st_focus",
+   "label": "[envkit]Spiritech, Focus Case",
+   "pack": "srn_envprop",
+   "lights": {
+    "lit": "ek_st_focus",
+    "out": "ek_st_focus_o",
+    "glow": "ek_st_focus_i"
+   },
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/spiritech-facility-game.json",
+   "provenance": "Talismonger and Spiritech magic props through Meshy (`srn_envprop`, `srn_2da`; 2026-12-14)",
+   "added": "2026-12-14",
+   "blueprint": "ek_st_focus",
+   "category": 218
+  },
+  {
+   "row": 23135,
+   "model": "ek_st_pylons",
+   "label": "[envkit]Spiritech, Ward Pylons",
+   "pack": "srn_envprop",
+   "lights": {
+    "lit": "ek_st_pylons",
+    "out": "ek_st_pylons_o",
+    "glow": "ek_st_pylons_i"
+   },
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/spiritech-facility-game.json",
+   "provenance": "Talismonger and Spiritech magic props through Meshy (`srn_envprop`, `srn_2da`; 2026-12-14)",
+   "added": "2026-12-14",
+   "blueprint": "ek_st_pylons",
+   "category": 218
+  },
+  {
+   "row": 23136,
+   "model": "ek_st_desk",
+   "label": "[envkit]Spiritech, Reception Desk",
+   "pack": "srn_envprop",
+   "lights": {
+    "lit": "ek_st_desk",
+    "out": "ek_st_desk_o",
+    "glow": "ek_st_desk_i"
+   },
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/spiritech-facility-game.json",
+   "provenance": "Talismonger and Spiritech magic props through Meshy (`srn_envprop`, `srn_2da`; 2026-12-14)",
+   "added": "2026-12-14",
+   "blueprint": "ek_st_desk",
+   "category": 218
+  },
+  {
+   "row": 23137,
+   "model": "ek_st_chamber",
+   "label": "[envkit]Spiritech, Containment Chamber",
+   "pack": "srn_envprop",
+   "lights": {
+    "lit": "ek_st_chamber",
+    "out": "ek_st_chamber_o",
+    "glow": "ek_st_chamber_i"
+   },
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/spiritech-facility-game.json",
+   "provenance": "Talismonger and Spiritech magic props through Meshy (`srn_envprop`, `srn_2da`; 2026-12-14)",
+   "added": "2026-12-14",
+   "blueprint": "ek_st_chamber",
+   "category": 218
+  },
+  {
+   "row": 23138,
+   "model": "ek_st_bench",
+   "label": "[envkit]Spiritech, Enchanting Workbench",
+   "pack": "srn_envprop",
+   "lights": {
+    "lit": "ek_st_bench",
+    "out": "ek_st_bench_o",
+    "glow": "ek_st_bench_i"
+   },
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/spiritech-facility-game.json",
+   "provenance": "Talismonger and Spiritech magic props through Meshy (`srn_envprop`, `srn_2da`; 2026-12-14)",
+   "added": "2026-12-14",
+   "blueprint": "ek_st_bench",
+   "category": 218
+  },
+  {
+   "row": 23139,
+   "model": "ek_st_console",
+   "label": "[envkit]Spiritech, Hermetic Console",
+   "pack": "srn_envprop",
+   "lights": {
+    "lit": "ek_st_console",
+    "out": "ek_st_console_o",
+    "glow": "ek_st_console_i"
+   },
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/spiritech-facility-game.json",
+   "provenance": "Talismonger and Spiritech magic props through Meshy (`srn_envprop`, `srn_2da`; 2026-12-14)",
+   "added": "2026-12-14",
+   "blueprint": "ek_st_console",
+   "category": 218
+  },
+  {
+   "row": 23140,
    "model": "ek_us_hallx",
    "label": "[envkit]Union Station, Hall",
    "pack": "srn_envprop",
@@ -5328,7 +5539,7 @@
    "category": 217
   },
   {
-   "row": 23128,
+   "row": 23141,
    "model": "ek_dn_wingx",
    "label": "[envkit]Denver Nexus, Academy Wing",
    "pack": "srn_envprop",
@@ -5340,7 +5551,7 @@
    "category": 217
   },
   {
-   "row": 23129,
+   "row": 23142,
    "model": "ek_bk_cas_arm",
    "label": "[envkit]CAS Checkpoint, Barrier Arm",
    "pack": "srn_envprop",
@@ -5352,7 +5563,7 @@
    "category": 211
   },
   {
-   "row": 23130,
+   "row": 23143,
    "model": "ek_bk_es_gate",
    "label": "[envkit]Eagle Security, Barrier Gate",
    "pack": "srn_envprop",
@@ -5364,7 +5575,7 @@
    "category": 211
   },
   {
-   "row": 23131,
+   "row": 23144,
    "model": "ek_bk_gg_arm",
    "label": "[envkit]GridGuide Center, Barrier Arm",
    "pack": "srn_envprop",
@@ -5376,7 +5587,7 @@
    "category": 211
   },
   {
-   "row": 23132,
+   "row": 23145,
    "model": "ek_bk_pcc_arm",
    "label": "[envkit]PCC Customs, Gate Arm",
    "pack": "srn_envprop",
@@ -5388,7 +5599,7 @@
    "category": 211
   },
   {
-   "row": 23133,
+   "row": 23146,
    "model": "ek_bk_hub_arch",
    "label": "[envkit]Hub Access, Scanner Arch",
    "pack": "srn_envprop",
@@ -5400,7 +5611,7 @@
    "category": 211
   },
   {
-   "row": 23134,
+   "row": 23147,
    "model": "ek_bk_we_wand",
    "label": "[envkit]Weekday Eclipse, Wand Checkpoint",
    "pack": "srn_envprop",
@@ -5417,7 +5628,7 @@
    "category": 211
   },
   {
-   "row": 23135,
+   "row": 23148,
    "model": "ek_bk_df_beam",
    "label": "[envkit]Draco Foundation, Beam Gate",
    "pack": "srn_envprop",
@@ -5434,7 +5645,7 @@
    }
   },
   {
-   "row": 23136,
+   "row": 23149,
    "model": "ek_bk_ci_textl",
    "label": "[envkit]Casquilho Imports, Hanging Textile",
    "pack": "srn_envprop",
@@ -5446,7 +5657,7 @@
    "category": 208
   },
   {
-   "row": 23137,
+   "row": 23150,
    "model": "ek_bk_df_paint",
    "label": "[envkit]Draco Foundation, Framed Painting",
    "pack": "srn_envprop",
@@ -5458,7 +5669,7 @@
    "category": 208
   },
   {
-   "row": 23138,
+   "row": 23151,
    "model": "ek_bk_kt_textl",
    "label": "[envkit]Koshari Trading House, Woven Textiles",
    "pack": "srn_envprop",
@@ -5470,7 +5681,7 @@
    "category": 218
   },
   {
-   "row": 23139,
+   "row": 23152,
    "model": "ek_bk_ch_divid",
    "label": "[envkit]Coffin Hotel, Privacy Divider",
    "pack": "srn_envprop",
@@ -5482,7 +5693,7 @@
    "category": 218
   },
   {
-   "row": 23140,
+   "row": 23153,
    "model": "ek_bk_sd_curt",
    "label": "[envkit]Street Doc, Curtain",
    "pack": "srn_envprop",
@@ -5494,7 +5705,7 @@
    "category": 218
   },
   {
-   "row": 23141,
+   "row": 23154,
    "model": "ek_bk_sd_curtc",
    "label": "[envkit]Street Doc, Corner Curtain",
    "pack": "srn_envprop",
@@ -5506,7 +5717,7 @@
    "category": 218
   },
   {
-   "row": 23142,
+   "row": 23155,
    "model": "ek_bk_ch_pod",
    "label": "[envkit]Coffin Hotel, Coffin Pod",
    "pack": "srn_envprop",
@@ -5518,7 +5729,7 @@
    "category": 218
   },
   {
-   "row": 23143,
+   "row": 23156,
    "model": "ek_bk_ch_bank",
    "label": "[envkit]Coffin Hotel, Pod Bank",
    "pack": "srn_envprop",
@@ -5530,7 +5741,7 @@
    "category": 218
   },
   {
-   "row": 23144,
+   "row": 23157,
    "model": "ek_bk_df_colmn",
    "label": "[envkit]Draco Foundation, Stone Column",
    "pack": "srn_envprop",
@@ -5542,7 +5753,7 @@
    "category": 217
   },
   {
-   "row": 23145,
+   "row": 23158,
    "model": "ek_bk_kt_bench",
    "label": "[envkit]Koshari Trading House, Stone Bench",
    "pack": "srn_envprop",
@@ -5554,7 +5765,7 @@
    "category": 218
   },
   {
-   "row": 23146,
+   "row": 23159,
    "model": "ek_bk_sd_exam",
    "label": "[envkit]Street Doc, Exam Table",
    "pack": "srn_envprop",
@@ -5566,7 +5777,7 @@
    "category": 218
   },
   {
-   "row": 23147,
+   "row": 23160,
    "model": "ek_bk_cas_lane",
    "label": "[envkit]CAS Checkpoint, Lane Sign",
    "pack": "srn_envprop",
@@ -5583,7 +5794,7 @@
    "category": 211
   },
   {
-   "row": 23148,
+   "row": 23161,
    "model": "ek_bk_st_ladr",
    "label": "[envkit]Smuggling Tunnel, Ladder",
    "pack": "srn_envprop",
@@ -5595,7 +5806,7 @@
    "category": 217
   },
   {
-   "row": 23149,
+   "row": 23162,
    "model": "ek_bk_apdatate",
    "label": "[envkit]Apex Plasmids, Data Terminal",
    "pack": "srn_envprop",
@@ -5612,7 +5823,7 @@
    }
   },
   {
-   "row": 23150,
+   "row": 23163,
    "model": "ek_bk_hareader",
    "label": "[envkit]Hub Access, Reader Panels",
    "pack": "srn_envprop",
@@ -5629,7 +5840,7 @@
    }
   },
   {
-   "row": 23151,
+   "row": 23164,
    "model": "ek_bk_kttradet",
    "label": "[envkit]Koshari Trading House, Trade Terminal",
    "pack": "srn_envprop",
@@ -5646,7 +5857,7 @@
    }
   },
   {
-   "row": 23152,
+   "row": 23165,
    "model": "ek_bk_pccheckp",
    "label": "[envkit]PCC Customs, Checkpoint Terminal",
    "pack": "srn_envprop",
@@ -5663,7 +5874,7 @@
    }
   },
   {
-   "row": 23153,
+   "row": 23166,
    "model": "ek_bk_pcpermit",
    "label": "[envkit]PCC Customs, Permit Kiosk",
    "pack": "srn_envprop",
@@ -5680,7 +5891,7 @@
    }
   },
   {
-   "row": 23154,
+   "row": 23167,
    "model": "ek_bk_rsfarete",
    "label": "[envkit]RTG Station, Fare Terminal",
    "pack": "srn_envprop",
@@ -5697,7 +5908,7 @@
    }
   },
   {
-   "row": 23155,
+   "row": 23168,
    "model": "ek_bk_nsaudiob",
    "label": "[envkit]NABS Studio, Audio Booth",
    "pack": "srn_envprop",
@@ -5714,7 +5925,7 @@
    }
   },
   {
-   "row": 23156,
+   "row": 23169,
    "model": "ek_bk_dfbanner",
    "label": "[envkit]Draco Foundation, Banner",
    "pack": "srn_envprop",
@@ -5726,7 +5937,7 @@
    "category": 208
   },
   {
-   "row": 23157,
+   "row": 23170,
    "model": "ek_bk_gcbanner",
    "label": "[envkit]Ghostwalker Compound, Banner Plinth",
    "pack": "srn_envprop",
@@ -5738,7 +5949,7 @@
    "category": 208
   },
   {
-   "row": 23158,
+   "row": 23171,
    "model": "ek_bk_hasector",
    "label": "[envkit]Hub Access, Sector Banners",
    "pack": "srn_envprop",
@@ -5750,7 +5961,7 @@
    "category": 208
   },
   {
-   "row": 23159,
+   "row": 23172,
    "model": "ek_bk_kthangin",
    "label": "[envkit]Koshari Trading House, Hanging Banner",
    "pack": "srn_envprop",
@@ -5762,7 +5973,7 @@
    "category": 208
   },
   {
-   "row": 23160,
+   "row": 23173,
    "model": "ek_bk_plbanner",
    "label": "[envkit]Penrose Library, Banners",
    "pack": "srn_envprop",
@@ -5774,7 +5985,7 @@
    "category": 208
   },
   {
-   "row": 23161,
+   "row": 23174,
    "model": "ek_bk_hsbillbo",
    "label": "[envkit]Horizon Studio, Billboard",
    "pack": "srn_envprop",
@@ -5791,7 +6002,7 @@
    }
   },
   {
-   "row": 23162,
+   "row": 23175,
    "model": "ek_bk_ktbollar",
    "label": "[envkit]Koshari Trading House, Bollard Light",
    "pack": "srn_envprop",
@@ -5808,7 +6019,7 @@
    }
   },
   {
-   "row": 23163,
+   "row": 23176,
    "model": "ek_bk_escelldo",
    "label": "[envkit]Eagle Security, Cell Door",
    "pack": "srn_envprop",
@@ -5825,7 +6036,7 @@
    }
   },
   {
-   "row": 23164,
+   "row": 23177,
    "model": "ek_bk_lscelldo",
    "label": "[envkit]Lone Star Precinct, Cell Door",
    "pack": "srn_envprop",
@@ -5842,7 +6053,7 @@
    }
   },
   {
-   "row": 23165,
+   "row": 23178,
    "model": "ek_bk_sdcoffee",
    "label": "[envkit]Street Doc, Coffee Table",
    "pack": "srn_envprop",
@@ -5854,7 +6065,7 @@
    "category": 218
   },
   {
-   "row": 23166,
+   "row": 23179,
    "model": "ek_bk_acwarnin",
    "label": "[envkit]Aztechnology Compound, Warning Barrier",
    "pack": "srn_envprop",
@@ -5866,7 +6077,7 @@
    "category": 211
   },
   {
-   "row": 23167,
+   "row": 23180,
    "model": "ek_bk_cideskte",
    "label": "[envkit]Casquilho Imports, Desk Terminal",
    "pack": "srn_envprop",
@@ -5883,7 +6094,7 @@
    }
   },
   {
-   "row": 23168,
+   "row": 23181,
    "model": "ek_bk_dfresear",
    "label": "[envkit]Draco Foundation, Research Desk",
    "pack": "srn_envprop",
@@ -5895,7 +6106,7 @@
    "category": 218
   },
   {
-   "row": 23169,
+   "row": 23182,
    "model": "ek_bk_mfcontro",
    "label": "[envkit]Mesametric Facility, Control Console",
    "pack": "srn_envprop",
@@ -5912,7 +6123,7 @@
    }
   },
   {
-   "row": 23170,
+   "row": 23183,
    "model": "ek_bk_sdmedica",
    "label": "[envkit]Street Doc, Medical Console",
    "pack": "srn_envprop",
@@ -5929,7 +6140,7 @@
    }
   },
   {
-   "row": 23171,
+   "row": 23184,
    "model": "ek_bk_sdcryoco",
    "label": "[envkit]Street Doc, Cryo Cooler",
    "pack": "srn_envprop",
@@ -5941,7 +6152,7 @@
    "category": 216
   },
   {
-   "row": 23172,
+   "row": 23185,
    "model": "ek_bk_rstrackb",
    "label": "[envkit]RTG Station, Track Barrier",
    "pack": "srn_envprop",
@@ -5958,7 +6169,7 @@
    }
   },
   {
-   "row": 23173,
+   "row": 23186,
    "model": "ek_bk_cidispla",
    "label": "[envkit]Casquilho Imports, Display Cabinet",
    "pack": "srn_envprop",
@@ -5975,7 +6186,7 @@
    }
   },
   {
-   "row": 23174,
+   "row": 23187,
    "model": "ek_bk_dfartifa",
    "label": "[envkit]Draco Foundation, Artifact Case",
    "pack": "srn_envprop",
@@ -5987,7 +6198,7 @@
    "category": 218
   },
   {
-   "row": 23175,
+   "row": 23188,
    "model": "ek_bk_dfsmallc",
    "label": "[envkit]Draco Foundation, Small Cases",
    "pack": "srn_envprop",
@@ -5999,7 +6210,7 @@
    "category": 218
   },
   {
-   "row": 23176,
+   "row": 23189,
    "model": "ek_bk_hsdispla",
    "label": "[envkit]Horizon Studio, Display Plinth",
    "pack": "srn_envprop",
@@ -6016,7 +6227,7 @@
    }
   },
   {
-   "row": 23177,
+   "row": 23190,
    "model": "ek_bk_pldispla",
    "label": "[envkit]Penrose Library, Display Case",
    "pack": "srn_envprop",
@@ -6028,7 +6239,7 @@
    "category": 218
   },
   {
-   "row": 23178,
+   "row": 23191,
    "model": "ek_bk_csgarage",
    "label": "[envkit]Chop Shop, Garage Door",
    "pack": "srn_envprop",
@@ -6045,7 +6256,7 @@
    }
   },
   {
-   "row": 23179,
+   "row": 23192,
    "model": "ek_bk_cssecuri",
    "label": "[envkit]Chop Shop, Security Shutter",
    "pack": "srn_envprop",
@@ -6062,7 +6273,7 @@
    }
   },
   {
-   "row": 23180,
+   "row": 23193,
    "model": "ek_bk_dsbaydoo",
    "label": "[envkit]DocWagon Station, Bay Door",
    "pack": "srn_envprop",
@@ -6079,7 +6290,7 @@
    }
   },
   {
-   "row": 23181,
+   "row": 23194,
    "model": "ek_bk_gcservic",
    "label": "[envkit]GridGuide Center, Service Bay Door",
    "pack": "srn_envprop",
@@ -6096,7 +6307,7 @@
    }
   },
   {
-   "row": 23182,
+   "row": 23195,
    "model": "ek_bk_hablastg",
    "label": "[envkit]Hub Access, Blast Gate",
    "pack": "srn_envprop",
@@ -6113,7 +6324,7 @@
    }
   },
   {
-   "row": 23183,
+   "row": 23196,
    "model": "ek_bk_mfshutte",
    "label": "[envkit]Mesametric Facility, Shutter Door",
    "pack": "srn_envprop",
@@ -6130,7 +6341,7 @@
    }
   },
   {
-   "row": 23184,
+   "row": 23197,
    "model": "ek_bk_stsealed",
    "label": "[envkit]Smuggling Tunnel, Sealed Gate",
    "pack": "srn_envprop",
@@ -6147,7 +6358,7 @@
    }
   },
   {
-   "row": 23185,
+   "row": 23198,
    "model": "ek_bk_thhangar",
    "label": "[envkit]T-Bird Hangar, Hangar Door",
    "pack": "srn_envprop",
@@ -6164,7 +6375,7 @@
    }
   },
   {
-   "row": 23186,
+   "row": 23199,
    "model": "ek_bk_uhbulkhe",
    "label": "[envkit]Utility Hub, Bulkhead Door",
    "pack": "srn_envprop",
@@ -6181,7 +6392,7 @@
    }
   },
   {
-   "row": 23187,
+   "row": 23200,
    "model": "ek_bk_wtdockdo",
    "label": "[envkit]Wuxing Terminal, Dock Door",
    "pack": "srn_envprop",
@@ -6198,7 +6409,7 @@
    }
   },
   {
-   "row": 23188,
+   "row": 23201,
    "model": "ek_bk_apcleanr",
    "label": "[envkit]Apex Plasmids, Cleanroom Airlock",
    "pack": "srn_envprop",
@@ -6210,7 +6421,7 @@
    "category": 217
   },
   {
-   "row": 23189,
+   "row": 23202,
    "model": "ek_bk_acairloc",
    "label": "[envkit]Aztechnology Compound, Airlock Door",
    "pack": "srn_envprop",
@@ -6227,7 +6438,7 @@
    }
   },
   {
-   "row": 23190,
+   "row": 23203,
    "model": "ek_bk_cisecure",
    "label": "[envkit]Casquilho Imports, Secure Door",
    "pack": "srn_envprop",
@@ -6239,7 +6450,7 @@
    "category": 217
   },
   {
-   "row": 23191,
+   "row": 23204,
    "model": "ek_bk_chhallwa",
    "label": "[envkit]Coffin Hotel, Hallway Door",
    "pack": "srn_envprop",
@@ -6256,7 +6467,7 @@
    }
   },
   {
-   "row": 23192,
+   "row": 23205,
    "model": "ek_bk_chsafero",
    "label": "[envkit]Coffin Hotel, Safe Room Door",
    "pack": "srn_envprop",
@@ -6273,7 +6484,7 @@
    }
   },
   {
-   "row": 23193,
+   "row": 23206,
    "model": "ek_bk_dfdragon",
    "label": "[envkit]Draco Foundation, Dragon Door",
    "pack": "srn_envprop",
@@ -6290,7 +6501,7 @@
    }
   },
   {
-   "row": 23194,
+   "row": 23207,
    "model": "ek_bk_dfsteeld",
    "label": "[envkit]Draco Foundation, Steel Door",
    "pack": "srn_envprop",
@@ -6307,7 +6518,7 @@
    }
   },
   {
-   "row": 23195,
+   "row": 23208,
    "model": "ek_bk_ecsecuri",
    "label": "[envkit]Evo Clinic, Security Door",
    "pack": "srn_envprop",
@@ -6324,7 +6535,7 @@
    }
   },
   {
-   "row": 23196,
+   "row": 23209,
    "model": "ek_bk_gcceremo",
    "label": "[envkit]Ghostwalker Compound, Ceremonial Door",
    "pack": "srn_envprop",
@@ -6341,7 +6552,7 @@
    }
   },
   {
-   "row": 23197,
+   "row": 23210,
    "model": "ek_bk_ktsecure",
    "label": "[envkit]Koshari Trading House, Secure Door",
    "pack": "srn_envprop",
@@ -6353,7 +6564,7 @@
    "category": 217
   },
   {
-   "row": 23198,
+   "row": 23211,
    "model": "ek_bk_mlairloc",
    "label": "[envkit]Mitsuhama Lab, Airlock Door",
    "pack": "srn_envprop",
@@ -6370,7 +6581,7 @@
    }
   },
   {
-   "row": 23199,
+   "row": 23212,
    "model": "ek_bk_plstaffd",
    "label": "[envkit]Penrose Library, Staff Door",
    "pack": "srn_envprop",
@@ -6382,7 +6593,7 @@
    "category": 217
   },
   {
-   "row": 23200,
+   "row": 23213,
    "model": "ek_bk_mldroner",
    "label": "[envkit]Mitsuhama Lab, Drone Rack",
    "pack": "srn_envprop",
@@ -6399,7 +6610,7 @@
    }
   },
   {
-   "row": 23201,
+   "row": 23214,
    "model": "ek_bk_pgelevat",
    "label": "[envkit]Parking Garage, Elevator Door",
    "pack": "srn_envprop",
@@ -6416,7 +6627,7 @@
    }
   },
   {
-   "row": 23202,
+   "row": 23215,
    "model": "ek_bk_dfexecut",
    "label": "[envkit]Draco Foundation, Executive Desk",
    "pack": "srn_envprop",
@@ -6433,7 +6644,7 @@
    }
   },
   {
-   "row": 23203,
+   "row": 23216,
    "model": "ek_bk_fcrecord",
    "label": "[envkit]Focused Consulting, Records Cabinet",
    "pack": "srn_envprop",
@@ -6445,7 +6656,7 @@
    "category": 218
   },
   {
-   "row": 23204,
+   "row": 23217,
    "model": "ek_bk_sdfloors",
    "label": "[envkit]Street Doc, Floor Scale",
    "pack": "srn_envprop",
@@ -6462,7 +6673,7 @@
    }
   },
   {
-   "row": 23205,
+   "row": 23218,
    "model": "ek_bk_apsample",
    "label": "[envkit]Apex Plasmids, Sample Freezer",
    "pack": "srn_envprop",
@@ -6479,7 +6690,7 @@
    }
   },
   {
-   "row": 23206,
+   "row": 23219,
    "model": "ek_bk_ccgarage",
    "label": "[envkit]CAS Checkpoint, Garage Bay",
    "pack": "srn_envprop",
@@ -6496,7 +6707,7 @@
    }
   },
   {
-   "row": 23207,
+   "row": 23220,
    "model": "ek_bk_esgearbe",
    "label": "[envkit]Eagle Security, Gear Bench",
    "pack": "srn_envprop",
@@ -6513,7 +6724,7 @@
    }
   },
   {
-   "row": 23208,
+   "row": 23221,
    "model": "ek_bk_fcglassd",
    "label": "[envkit]Focused Consulting, Glass Door",
    "pack": "srn_envprop",
@@ -6525,7 +6736,7 @@
    "category": 217
   },
   {
-   "row": 23209,
+   "row": 23222,
    "model": "ek_bk_plentran",
    "label": "[envkit]Penrose Library, Entrance Doors",
    "pack": "srn_envprop",
@@ -6542,7 +6753,7 @@
    }
   },
   {
-   "row": 23210,
+   "row": 23223,
    "model": "ek_bk_hsgreens",
    "label": "[envkit]Horizon Studio, Green Screen",
    "pack": "srn_envprop",
@@ -6559,7 +6770,7 @@
    }
   },
   {
-   "row": 23211,
+   "row": 23224,
    "model": "ek_bk_nsgreens",
    "label": "[envkit]NABS Studio, Green Screen",
    "pack": "srn_envprop",
@@ -6571,7 +6782,7 @@
    "category": 218
   },
   {
-   "row": 23212,
+   "row": 23225,
    "model": "ek_bk_ccinspec",
    "label": "[envkit]CAS Checkpoint, Inspection Booth",
    "pack": "srn_envprop",
@@ -6588,7 +6799,7 @@
    }
   },
   {
-   "row": 23213,
+   "row": 23226,
    "model": "ek_bk_ccsecuri",
    "label": "[envkit]CAS Checkpoint, Security Kiosk",
    "pack": "srn_envprop",
@@ -6605,7 +6816,7 @@
    }
   },
   {
-   "row": 23214,
+   "row": 23227,
    "model": "ek_bk_haguardb",
    "label": "[envkit]Hub Access, Guard Booth",
    "pack": "srn_envprop",
@@ -6622,7 +6833,7 @@
    }
   },
   {
-   "row": 23215,
+   "row": 23228,
    "model": "ek_bk_haproces",
    "label": "[envkit]Hub Access, Processing Booth",
    "pack": "srn_envprop",
@@ -6639,7 +6850,7 @@
    }
   },
   {
-   "row": 23216,
+   "row": 23229,
    "model": "ek_bk_pgcashie",
    "label": "[envkit]Parking Garage, Cashier Booth",
    "pack": "srn_envprop",
@@ -6656,7 +6867,7 @@
    }
   },
   {
-   "row": 23217,
+   "row": 23230,
    "model": "ek_bk_ssmainte",
    "label": "[envkit]Shiawase Substation, Maintenance Kiosk",
    "pack": "srn_envprop",
@@ -6673,7 +6884,7 @@
    }
   },
   {
-   "row": 23218,
+   "row": 23231,
    "model": "ek_bk_ucguardb",
    "label": "[envkit]UCAS Checkpoint, Guard Booth",
    "pack": "srn_envprop",
@@ -6690,7 +6901,7 @@
    }
   },
   {
-   "row": 23219,
+   "row": 23232,
    "model": "ek_bk_acbiohaz",
    "label": "[envkit]Aztechnology Compound, Biohazard Crate",
    "pack": "srn_envprop",
@@ -6702,7 +6913,7 @@
    "category": 216
   },
   {
-   "row": 23220,
+   "row": 23233,
    "model": "ek_bk_dfartif2",
    "label": "[envkit]Draco Foundation, Artifact Trunk",
    "pack": "srn_envprop",
@@ -6714,7 +6925,7 @@
    "category": 216
   },
   {
-   "row": 23221,
+   "row": 23234,
    "model": "ek_bk_hsroadca",
    "label": "[envkit]Horizon Studio, Road Case",
    "pack": "srn_envprop",
@@ -6726,7 +6937,7 @@
    "category": 216
   },
   {
-   "row": 23222,
+   "row": 23235,
    "model": "ek_bk_apbiohaz",
    "label": "[envkit]Apex Plasmids, Biohazard Locker",
    "pack": "srn_envprop",
@@ -6738,7 +6949,7 @@
    "category": 218
   },
   {
-   "row": 23223,
+   "row": 23236,
    "model": "ek_bk_eseviden",
    "label": "[envkit]Eagle Security, Evidence Locker",
    "pack": "srn_envprop",
@@ -6750,7 +6961,7 @@
    "category": 218
   },
   {
-   "row": 23224,
+   "row": 23237,
    "model": "ek_bk_ststashl",
    "label": "[envkit]Smuggling Tunnel, Stash Locker",
    "pack": "srn_envprop",
@@ -6762,7 +6973,7 @@
    "category": 218
   },
   {
-   "row": 23225,
+   "row": 23238,
    "model": "ek_bk_zceviden",
    "label": "[envkit]ZDF Command, Evidence Locker",
    "pack": "srn_envprop",
@@ -6779,7 +6990,7 @@
    "category": 218
   },
   {
-   "row": 23226,
+   "row": 23239,
    "model": "ek_bk_hamapcon",
    "label": "[envkit]Hub Access, Map Console",
    "pack": "srn_envprop",
@@ -6796,7 +7007,7 @@
    "category": 210
   },
   {
-   "row": 23227,
+   "row": 23240,
    "model": "ek_bk_ccticket",
    "label": "[envkit]Chavez Casino, Ticket Kiosk",
    "pack": "srn_envprop",
@@ -6813,7 +7024,7 @@
    "category": 214
   },
   {
-   "row": 23228,
+   "row": 23241,
    "model": "ek_bk_pgpaykio",
    "label": "[envkit]Parking Garage, Pay Kiosk",
    "pack": "srn_envprop",
@@ -6830,7 +7041,7 @@
    "category": 214
   },
   {
-   "row": 23229,
+   "row": 23242,
    "model": "ek_bk_pgticket",
    "label": "[envkit]Parking Garage, Ticket Machine",
    "pack": "srn_envprop",
@@ -6847,7 +7058,7 @@
    "category": 214
   },
   {
-   "row": 23230,
+   "row": 23243,
    "model": "ek_bk_nhbatter",
    "label": "[envkit]NeoNET Hub, Battery Cabinet",
    "pack": "srn_envprop",
@@ -6864,7 +7075,7 @@
    "category": 215
   },
   {
-   "row": 23231,
+   "row": 23244,
    "model": "ek_bk_nssitesi",
    "label": "[envkit]NABS Studio, Site Sign",
    "pack": "srn_envprop",
@@ -6881,7 +7092,7 @@
    "category": 208
   },
   {
-   "row": 23232,
+   "row": 23245,
    "model": "ek_bk_aprecept",
    "label": "[envkit]Apex Plasmids, Reception Desk",
    "pack": "srn_envprop",
@@ -6893,7 +7104,7 @@
    "category": 218
   },
   {
-   "row": 23233,
+   "row": 23246,
    "model": "ek_bk_acrecept",
    "label": "[envkit]Aztechnology Compound, Reception Desk",
    "pack": "srn_envprop",
@@ -6905,7 +7116,7 @@
    "category": 218
   },
   {
-   "row": 23234,
+   "row": 23247,
    "model": "ek_bk_chchecki",
    "label": "[envkit]Coffin Hotel, Check In Desk",
    "pack": "srn_envprop",
@@ -6917,7 +7128,7 @@
    "category": 218
   },
   {
-   "row": 23235,
+   "row": 23248,
    "model": "ek_bk_esrecept",
    "label": "[envkit]Eagle Security, Reception Desk",
    "pack": "srn_envprop",
@@ -6929,7 +7140,7 @@
    "category": 218
   },
   {
-   "row": 23236,
+   "row": 23249,
    "model": "ek_bk_fcrecept",
    "label": "[envkit]Focused Consulting, Reception Desk",
    "pack": "srn_envprop",
@@ -6946,7 +7157,7 @@
    "category": 218
   },
   {
-   "row": 23237,
+   "row": 23250,
    "model": "ek_bk_kerecept",
    "label": "[envkit]Knight Errant Post, Reception Desk",
    "pack": "srn_envprop",
@@ -6963,7 +7174,7 @@
    "category": 218
   },
   {
-   "row": 23238,
+   "row": 23251,
    "model": "ek_bk_lsrecept",
    "label": "[envkit]Lone Star Precinct, Reception Desk",
    "pack": "srn_envprop",
@@ -6980,7 +7191,7 @@
    "category": 218
   },
   {
-   "row": 23239,
+   "row": 23252,
    "model": "ek_bk_nsrecept",
    "label": "[envkit]NABS Studio, Reception Desk",
    "pack": "srn_envprop",
@@ -6997,7 +7208,7 @@
    "category": 218
   },
   {
-   "row": 23240,
+   "row": 23253,
    "model": "ek_bk_pcpermi2",
    "label": "[envkit]PCC Customs, Permit Desk",
    "pack": "srn_envprop",
@@ -7014,7 +7225,7 @@
    "category": 218
   },
   {
-   "row": 23241,
+   "row": 23254,
    "model": "ek_bk_rnrecept",
    "label": "[envkit]Renraku Node, Reception Desk",
    "pack": "srn_envprop",
@@ -7031,7 +7242,7 @@
    "category": 218
   },
   {
-   "row": 23242,
+   "row": 23255,
    "model": "ek_bk_scpermit",
    "label": "[envkit]Sioux Checkpoint, Permit Desk",
    "pack": "srn_envprop",
@@ -7043,7 +7254,7 @@
    "category": 218
   },
   {
-   "row": 23243,
+   "row": 23256,
    "model": "ek_bk_sdrecept",
    "label": "[envkit]Street Doc, Reception Desk",
    "pack": "srn_envprop",
@@ -7060,7 +7271,7 @@
    "category": 218
   },
   {
-   "row": 23244,
+   "row": 23257,
    "model": "ek_bk_uccustom",
    "label": "[envkit]UCAS Checkpoint, Customs Desk",
    "pack": "srn_envprop",
@@ -7077,7 +7288,7 @@
    "category": 218
   },
   {
-   "row": 23245,
+   "row": 23258,
    "model": "ek_bk_wcrecept",
    "label": "[envkit]Warpdrive Campus, Reception Desk",
    "pack": "srn_envprop",
@@ -7089,7 +7300,7 @@
    "category": 218
   },
   {
-   "row": 23246,
+   "row": 23259,
    "model": "ek_bk_wehostes",
    "label": "[envkit]Weekday Eclipse, Hostess Podium",
    "pack": "srn_envprop",
@@ -7101,7 +7312,7 @@
    "category": 218
   },
   {
-   "row": 23247,
+   "row": 23260,
    "model": "ek_bk_wtcustom",
    "label": "[envkit]Wuxing Terminal, Customs Desk",
    "pack": "srn_envprop",
@@ -7118,7 +7329,7 @@
    "category": 218
   },
   {
-   "row": 23248,
+   "row": 23261,
    "model": "ek_bk_werestro",
    "label": "[envkit]Weekday Eclipse, Restroom Doors",
    "pack": "srn_envprop",
@@ -7135,7 +7346,7 @@
    "category": 217
   },
   {
-   "row": 23249,
+   "row": 23262,
    "model": "ek_bk_smsaniti",
    "label": "[envkit]Sports Medical, Sanitizer Stand",
    "pack": "srn_envprop",
@@ -7152,7 +7363,7 @@
    "category": 218
   },
   {
-   "row": 23250,
+   "row": 23263,
    "model": "ek_bk_rnserver",
    "label": "[envkit]Renraku Node, Server Racks",
    "pack": "srn_envprop",
@@ -7169,7 +7380,7 @@
    "category": 214
   },
   {
-   "row": 23251,
+   "row": 23264,
    "model": "ek_bk_wcserver",
    "label": "[envkit]Warpdrive Campus, Server Rack",
    "pack": "srn_envprop",
@@ -7186,7 +7397,7 @@
    "category": 214
   },
   {
-   "row": 23252,
+   "row": 23265,
    "model": "ek_bk_cishelfu",
    "label": "[envkit]Casquilho Imports, Shelf Unit",
    "pack": "srn_envprop",
@@ -7198,7 +7409,7 @@
    "category": 218
   },
   {
-   "row": 23253,
+   "row": 23266,
    "model": "ek_bk_dfarchiv",
    "label": "[envkit]Draco Foundation, Archive Bookcase",
    "pack": "srn_envprop",
@@ -7210,7 +7421,7 @@
    "category": 218
   },
   {
-   "row": 23254,
+   "row": 23267,
    "model": "ek_bk_gcarchiv",
    "label": "[envkit]Ghostwalker Compound, Archive Shelf",
    "pack": "srn_envprop",
@@ -7222,7 +7433,7 @@
    "category": 218
   },
   {
-   "row": 23255,
+   "row": 23268,
    "model": "ek_bk_mfpartsr",
    "label": "[envkit]Mesametric Facility, Parts Rack",
    "pack": "srn_envprop",
@@ -7234,7 +7445,7 @@
    "category": 218
   },
   {
-   "row": 23256,
+   "row": 23269,
    "model": "ek_bk_plmagazi",
    "label": "[envkit]Penrose Library, Magazine Rack",
    "pack": "srn_envprop",
@@ -7246,7 +7457,7 @@
    "category": 218
   },
   {
-   "row": 23257,
+   "row": 23270,
    "model": "ek_bk_pltallbo",
    "label": "[envkit]Penrose Library, Tall Bookcase",
    "pack": "srn_envprop",
@@ -7258,7 +7469,7 @@
    "category": 218
   },
   {
-   "row": 23258,
+   "row": 23271,
    "model": "ek_bk_plwidebo",
    "label": "[envkit]Penrose Library, Wide Bookcase",
    "pack": "srn_envprop",
@@ -7270,7 +7481,7 @@
    "category": 218
   },
   {
-   "row": 23259,
+   "row": 23272,
    "model": "ek_bk_sdsupply",
    "label": "[envkit]Street Doc, Supply Shelving",
    "pack": "srn_envprop",
@@ -7282,7 +7493,7 @@
    "category": 218
   },
   {
-   "row": 23260,
+   "row": 23273,
    "model": "ek_bk_wrdrumra",
    "label": "[envkit]Water Reclamation, Drum Rack",
    "pack": "srn_envprop",
@@ -7294,7 +7505,7 @@
    "category": 218
   },
   {
-   "row": 23261,
+   "row": 23274,
    "model": "ek_bk_keshield",
    "label": "[envkit]Knight Errant Post, Shield Rack",
    "pack": "srn_envprop",
@@ -7306,7 +7517,7 @@
    "category": 210
   },
   {
-   "row": 23262,
+   "row": 23275,
    "model": "ek_bk_cishopco",
    "label": "[envkit]Casquilho Imports, Shop Counter",
    "pack": "srn_envprop",
@@ -7323,7 +7534,7 @@
    "category": 218
   },
   {
-   "row": 23263,
+   "row": 23276,
    "model": "ek_bk_wecoatch",
    "label": "[envkit]Weekday Eclipse, Coat Check",
    "pack": "srn_envprop",
@@ -7340,7 +7551,7 @@
    "category": 218
   },
   {
-   "row": 23264,
+   "row": 23277,
    "model": "ek_bk_pgskybri",
    "label": "[envkit]Parking Garage, Skybridge Segment",
    "pack": "srn_envprop",
@@ -7357,7 +7568,7 @@
    "category": 217
   },
   {
-   "row": 23265,
+   "row": 23278,
    "model": "ek_bk_haspikes",
    "label": "[envkit]Hub Access, Spike Strip",
    "pack": "srn_envprop",
@@ -7369,7 +7580,7 @@
    "category": 211
   },
   {
-   "row": 23266,
+   "row": 23279,
    "model": "ek_bk_acspecim",
    "label": "[envkit]Aztechnology Compound, Specimen Cabinet",
    "pack": "srn_envprop",
@@ -7381,7 +7592,7 @@
    "category": 218
   },
   {
-   "row": 23267,
+   "row": 23280,
    "model": "ek_bk_cistashc",
    "label": "[envkit]Casquilho Imports, Stash Cabinet",
    "pack": "srn_envprop",
@@ -7393,7 +7604,7 @@
    "category": 218
   },
   {
-   "row": 23268,
+   "row": 23281,
    "model": "ek_bk_dfcreden",
    "label": "[envkit]Draco Foundation, Credenza",
    "pack": "srn_envprop",
@@ -7405,7 +7616,7 @@
    "category": 218
   },
   {
-   "row": 23269,
+   "row": 23282,
    "model": "ek_bk_lseviden",
    "label": "[envkit]Lone Star Precinct, Evidence Cabinet",
    "pack": "srn_envprop",
@@ -7417,7 +7628,7 @@
    "category": 218
   },
   {
-   "row": 23270,
+   "row": 23283,
    "model": "ek_bk_mlpartsc",
    "label": "[envkit]Mitsuhama Lab, Parts Cabinet",
    "pack": "srn_envprop",
@@ -7434,7 +7645,7 @@
    "category": 218
   },
   {
-   "row": 23271,
+   "row": 23284,
    "model": "ek_bk_sdcyberw",
    "label": "[envkit]Street Doc, Cyberware Storage",
    "pack": "srn_envprop",
@@ -7446,7 +7657,7 @@
    "category": 218
   },
   {
-   "row": 23272,
+   "row": 23285,
    "model": "ek_bk_sdmedic2",
    "label": "[envkit]Street Doc, Medical Cabinet",
    "pack": "srn_envprop",
@@ -7458,7 +7669,7 @@
    "category": 218
   },
   {
-   "row": 23273,
+   "row": 23286,
    "model": "ek_bk_scwallsi",
    "label": "[envkit]Sioux Checkpoint, Wall Sign",
    "pack": "srn_envprop",
@@ -7470,7 +7681,7 @@
    "category": 208
   },
   {
-   "row": 23274,
+   "row": 23287,
    "model": "ek_bk_sdtoolca",
    "label": "[envkit]Street Doc, Tool Cabinet",
    "pack": "srn_envprop",
@@ -7482,7 +7693,7 @@
    "category": 218
   },
   {
-   "row": 23275,
+   "row": 23288,
    "model": "ek_bk_hatrashb",
    "label": "[envkit]Hub Access, Trash Bin",
    "pack": "srn_envprop",
@@ -7494,7 +7705,7 @@
    "category": 213
   },
   {
-   "row": 23276,
+   "row": 23289,
    "model": "ek_bk_sstrench",
    "label": "[envkit]Shiawase Substation, Trench Cover",
    "pack": "srn_envprop",
@@ -7506,7 +7717,7 @@
    "category": 215
   },
   {
-   "row": 23277,
+   "row": 23290,
    "model": "ek_bk_stdraing",
    "label": "[envkit]Smuggling Tunnel, Drain Grate",
    "pack": "srn_envprop",
@@ -7518,7 +7729,7 @@
    "category": 215
   },
   {
-   "row": 23278,
+   "row": 23291,
    "model": "ek_bk_hatunnel",
    "label": "[envkit]Hub Access, Tunnel Portal",
    "pack": "srn_envprop",
@@ -7535,7 +7746,7 @@
    "category": 217
   },
   {
-   "row": 23279,
+   "row": 23292,
    "model": "ek_bk_chsinkst",
    "label": "[envkit]Coffin Hotel, Sink Station",
    "pack": "srn_envprop",
@@ -7552,7 +7763,7 @@
    "category": 218
   },
   {
-   "row": 23280,
+   "row": 23293,
    "model": "ek_bk_ecsanita",
    "label": "[envkit]Evo Clinic, Sanitation Station",
    "pack": "srn_envprop",
@@ -7569,7 +7780,7 @@
    "category": 218
   },
   {
-   "row": 23281,
+   "row": 23294,
    "model": "ek_bk_dfvaultc",
    "label": "[envkit]Draco Foundation, Vault Cabinet",
    "pack": "srn_envprop",
@@ -7581,7 +7792,7 @@
    "category": 216
   },
   {
-   "row": 23282,
+   "row": 23295,
    "model": "ek_bk_nhdatava",
    "label": "[envkit]NeoNET Hub, Data Vault",
    "pack": "srn_envprop",
@@ -7598,7 +7809,7 @@
    "category": 216
   },
   {
-   "row": 23283,
+   "row": 23296,
    "model": "ek_bk_lsvehicl",
    "label": "[envkit]Lone Star Precinct, Vehicle Gate",
    "pack": "srn_envprop",
@@ -7615,7 +7826,7 @@
    "category": 211
   },
   {
-   "row": 23284,
+   "row": 23297,
    "model": "ek_bk_sdwallmo",
    "label": "[envkit]Street Doc, Wall Monitor",
    "pack": "srn_envprop",
@@ -7632,7 +7843,7 @@
    "category": 208
   },
   {
-   "row": 23285,
+   "row": 23298,
    "model": "ek_bk_ciwallni",
    "label": "[envkit]Casquilho Imports, Wall Niche",
    "pack": "srn_envprop",
@@ -7649,7 +7860,7 @@
    "category": 208
   },
   {
-   "row": 23286,
+   "row": 23299,
    "model": "ek_bk_hawallse",
    "label": "[envkit]Hub Access, Wall Segment",
    "pack": "srn_envprop",
@@ -7661,7 +7872,7 @@
    "category": 211
   },
   {
-   "row": 23287,
+   "row": 23300,
    "model": "ek_bk_hawallsp",
    "label": "[envkit]Hub Access, Wall Speaker",
    "pack": "srn_envprop",
@@ -7673,7 +7884,7 @@
    "category": 208
   },
   {
-   "row": 23288,
+   "row": 23301,
    "model": "ek_bk_gcwardpa",
    "label": "[envkit]Ghostwalker Compound, Ward Panel",
    "pack": "srn_envprop",
@@ -7690,7 +7901,7 @@
    "category": 211
   },
   {
-   "row": 23289,
+   "row": 23302,
    "model": "ek_bk_aplabben",
    "label": "[envkit]Apex Plasmids, Lab Bench",
    "pack": "srn_envprop",
@@ -7707,7 +7918,7 @@
    "category": 218
   },
   {
-   "row": 23290,
+   "row": 23303,
    "model": "ek_bk_pcinspec",
    "label": "[envkit]PCC Customs, Inspection Table",
    "pack": "srn_envprop",
@@ -7724,7 +7935,7 @@
    "category": 218
   },
   {
-   "row": 23291,
+   "row": 23304,
    "model": "ek_bk_sdworkbe",
    "label": "[envkit]Street Doc, Workbench",
    "pack": "srn_envprop",
@@ -7736,7 +7947,7 @@
    "category": 218
   },
   {
-   "row": 23292,
+   "row": 23305,
    "model": "ek_bk_ucinspec",
    "label": "[envkit]UCAS Checkpoint, Inspection Table",
    "pack": "srn_envprop",
@@ -7748,7 +7959,7 @@
    "category": 218
   },
   {
-   "row": 23293,
+   "row": 23306,
    "model": "ek_bk_sdutilit",
    "label": "[envkit]Street Doc, Utility Sink",
    "pack": "srn_envprop",
@@ -8465,7 +8676,11 @@
    "madeBy": "envkit",
    "source": "tools/envkit/sets/ares-depot-game.json",
    "provenance": "Ares Depot reskins: Eagle Security, Knight Errant and ZDF tile groups",
-   "added": "2026-12-11"
+   "added": "2026-12-11",
+   "built": {
+    "set": "ca521eaf0e75d31e",
+    "converter": "2c2a558e21d6defb"
+   }
   },
   {
    "tileset": "dgt04",
@@ -8507,7 +8722,11 @@
    "madeBy": "envkit",
    "source": "tools/envkit/sets/ares-depot-game.json",
    "provenance": "Ares Depot reskins: Eagle Security, Knight Errant and ZDF tile groups",
-   "added": "2026-12-11"
+   "added": "2026-12-11",
+   "built": {
+    "set": "122acad037f7d039",
+    "converter": "2c2a558e21d6defb"
+   }
   },
   {
    "tileset": "dgt04",
@@ -8549,7 +8768,11 @@
    "madeBy": "envkit",
    "source": "tools/envkit/sets/ares-depot-game.json",
    "provenance": "Ares Depot reskins: Eagle Security, Knight Errant and ZDF tile groups",
-   "added": "2026-12-11"
+   "added": "2026-12-11",
+   "built": {
+    "set": "fbf4325a5eee86a3",
+    "converter": "2c2a558e21d6defb"
+   }
   },
   {
    "tileset": "dgt04",
@@ -9292,7 +9515,11 @@
    "madeBy": "envkit",
    "source": "tools/envkit/sets/ares-depot-game.json",
    "provenance": "Ares Depot reskins: Eagle Security, Knight Errant and ZDF tile groups",
-   "added": "2026-12-11"
+   "added": "2026-12-11",
+   "built": {
+    "set": "ca521eaf0e75d31e",
+    "converter": "2c2a558e21d6defb"
+   }
   },
   {
    "tileset": "udp1",
@@ -9334,7 +9561,11 @@
    "madeBy": "envkit",
    "source": "tools/envkit/sets/ares-depot-game.json",
    "provenance": "Ares Depot reskins: Eagle Security, Knight Errant and ZDF tile groups",
-   "added": "2026-12-11"
+   "added": "2026-12-11",
+   "built": {
+    "set": "122acad037f7d039",
+    "converter": "2c2a558e21d6defb"
+   }
   },
   {
    "tileset": "udp1",
@@ -9376,7 +9607,11 @@
    "madeBy": "envkit",
    "source": "tools/envkit/sets/ares-depot-game.json",
    "provenance": "Ares Depot reskins: Eagle Security, Knight Errant and ZDF tile groups",
-   "added": "2026-12-11"
+   "added": "2026-12-11",
+   "built": {
+    "set": "fbf4325a5eee86a3",
+    "converter": "2c2a558e21d6defb"
+   }
   },
   {
    "tileset": "udp1",
