@@ -27,7 +27,8 @@ TailorKit turns a concept sheet into a finished, procedurally built outfit regis
    registered part lists, since the game hides what the part lists), then publish with armorkit: `python -m tools.armorkit publish
    REGISTRY --bake OUTPUT --bake OUTPUT/4021 ... --stock FOLDER --record street-vendor=LEDGER --look
    docs/armorkit/looks/street-vendor.json`, `--trial ROOT --build` first for the client check, and a `PROVENANCE.md`
-   entry before the real one. A variant (the dirty apron, the apron alone, the splash apron) is a bake of its own at its number, `OUTPUT/<number>/`
+   entry before the real one; a republish brings that entry up to date too, the commit its builds record (`bake.json`,
+   `build.commit`) named in it. A variant (the dirty apron, the apron alone, the splash apron) is a bake of its own at its number, `OUTPUT/<number>/`
    (`[tailor.py:write_variant]`). Before a build is written, every end is held to the seam contract as armorkit's gate
    reads it (`[tailor.py:held_to_contract]`, `[tailor.py:reached]`), and faces the compiler would drop are left out
    (`[tailor.py:collapsed]`). *The street vendor (4020-4023) and its puffer jacket (robe 4020, 4021) are published on all twenty bodies

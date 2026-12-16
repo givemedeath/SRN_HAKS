@@ -885,6 +885,14 @@ def hand_gap(vertices, frames, arms, hands):
     return widest
 
 
+def hand_failures(gap):
+    """Why a jacket whose sleeves' ends stand `gap` metres off its hands (`hand_gap`, rounded; None where no hand was
+    found below a sleeve) fails its gates: nothing measured is no pass."""
+    if gap is None:
+        return ['no hand was found below a sleeve to measure its gap from']
+    return [f'a hand stands {gap} m apart from its sleeve'] if gap > 0 else []
+
+
 def elbow_evened(vertices, faces, frames, arms, even=SLEEVE_EVEN):
     """Each sleeve evened, `even[0]` rounds at `even[1]`, from `even[2]` of the arm to `even[3]`: the donor's upper sleeve
     laps over its lower one at the elbow, a ledge round the arm. Its cuff and shoulder are left as they are."""
@@ -1220,6 +1228,27 @@ def lined_front(vertices, faces, torso, on_arm, marked, gap=shell.GAP):
     return np.concatenate([vertices, inside]), np.concatenate([faces, lining, band]), flags, source
 
 
+def front_finished(vertices, faces, torso, on_arm, matrix, edge, marks):
+    """(vertices, faces, matrix, marks): an open jacket's fronts finished: the hem turned in (`hem_turned`), the fronts'
+    edges evened (`rim_evened`), `marks['edge']` read again from those edges, and the fronts lined (`lined_front`,
+    `marks['lining']`); `edge` flags the fronts' edges, `marks` per point."""
+    vertices, faces, matrix, edge = hem_turned(vertices, faces, torso, on_arm, matrix, edge)
+    used = np.unique(faces)
+    index = np.full(len(vertices), -1)
+    index[used] = np.arange(len(used))
+    marks = {key: (value[used] if np.ndim(value) == 1 and len(value) == len(vertices) else value) for key, value in marks.items()}
+    vertices, faces, matrix, on_arm, edge = vertices[used], index[faces], matrix[used], on_arm[used], edge[used]
+    vertices = rim_evened(vertices, faces, edge)
+    # read again from the fronts' edges as they are now: read before the hem was turned in, its floor's cut ends
+    # still counted as edge, and the zip (`zip_line`) ran on along the hem's underside at each front's corner
+    marks['edge'] = scipy.spatial.cKDTree(vertices[_front_rim(faces, edge)]).query(vertices)[0]
+    vertices, faces, lining, source = lined_front(vertices, faces, torso, on_arm, edge)
+    matrix = matrix[source]
+    marks = {key: (value[source] if np.ndim(value) == 1 and len(value) == len(source) - lining.sum() else value) for key, value in marks.items()}
+    marks['lining'] = lining
+    return vertices, faces, matrix, marks
+
+
 def loops(faces):
     """The open rims of `faces` as loops, each its points in order, each edge as its one face holds it. Rims that meet
     at a point each come out a loop of their own, the point in both: walked by each point's one next point, the
@@ -1487,8 +1516,6 @@ def apart(vertices, faces, frames, bones, matrix, marks, under, rest, panel=PANE
         if len(below):
             shoulder = max(shoulder, float(np.quantile(below, ball[0])))
     for side in 'lr':
-        if side + 'bicep_g' not in rest:
-            continue
         joint = np.asarray(rest[side + 'bicep_g'], float)[:3, 3]
         out = (joint - middle) * [1.0, 1.0, 0.0]
         out /= max(float(np.linalg.norm(out)), 1e-9)
@@ -1776,24 +1803,11 @@ def made(base_mesh, body_pack, body, outfit=None, open_front=False, *, folders):
     for turn, sleeves in ((RAISED, (0.1, 0.5)), (np.eye(3), (0.6, 1.0)), (TWISTED, (0.6, 1.0)), (SWUNG, (0.6, 1.0))) * 2:
         vertices = shirt_clear(vertices, faces, frames, bones, matrix, arms_turned(frames, nodes, bind, turn), worn, sleeves)
     if open_front:
-        vertices, faces, matrix, edge = hem_turned(vertices, faces, torso, on_arm, matrix, edge)
-        used = np.unique(faces)
-        index = np.full(len(vertices), -1)
-        index[used] = np.arange(len(used))
-        marks = {key: (value[used] if np.ndim(value) == 1 and len(value) == len(vertices) else value) for key, value in marks.items()}
-        vertices, faces, matrix, on_arm, edge = vertices[used], index[faces], matrix[used], on_arm[used], edge[used]
-        vertices = rim_evened(vertices, faces, edge)
-        # read again from the fronts' edges as they are now: read before the hem was turned in, its floor's cut ends
-        # still counted as edge, and the zip (`zip_line`) ran on along the hem's underside at each front's corner
-        marks['edge'] = scipy.spatial.cKDTree(vertices[_front_rim(faces, edge)]).query(vertices)[0]
-        vertices, faces, lining, source = lined_front(vertices, faces, torso, on_arm, edge)
-        matrix = matrix[source]
-        marks = {key: (value[source] if np.ndim(value) == 1 and len(value) == len(source) - lining.sum() else value) for key, value in marks.items()}
-        marks['lining'] = lining
+        vertices, faces, matrix, marks = front_finished(vertices, faces, torso, on_arm, matrix, edge, marks)
     hands = {side: under['hand' + side][0] for side in 'lr'}
     vertices = wristed(vertices, frames, arm_share(bones, matrix), hands)
     gap = hand_gap(vertices, frames, arm_share(bones, matrix), hands)
-    record['handGap'] = round(gap, 4) if np.isfinite(gap) else None  # None: no hand found below a sleeve (`write` refuses it)
+    record['handGap'] = round(gap, 4) if np.isfinite(gap) else None  # None: no hand found below a sleeve (`hand_failures`)
     matrix, record['weightsTogether'] = together(vertices, matrix)
     rest, posed = stood(frames, body, body_pack, folders)
     vertices, faces, bones, matrix, marks = apart(vertices, faces, frames, bones, matrix, marks, robe.moved_parts(worn, bind, rest), rest)
@@ -1913,10 +1927,7 @@ def write(xatlas, output, body_pack, body, number, donor_path, outfit=None, wear
     np.savez_compressed(output / 'robe.npz', v=vertices, f=welded, matrix=matrix, bones=np.array(bones),
                         **{'frame__' + key: np.asarray(value, float) for key, value in frames.items()})
     failures = robe.gates(vertices, welded, bones, matrix, nodes) + robe.model_failures(output / 'ascii' / (name + '.mdl'))
-    if fit['handGap'] is None:  # nothing measured is no pass
-        failures.append('no hand was found below a sleeve to measure its gap from')
-    elif fit['handGap'] > 0:
-        failures.append(f'a hand stands {fit["handGap"]} m apart from its sleeve')
+    failures += hand_failures(fit['handGap'])
     record = {'model': 'street-vendor', 'body': body, 'number': number, 'models': {'robe': name}, 'built': 'tailor', 'drawn': True,
               'donor': {'model': Path(donor_path).name, 'sha256': hashlib.sha256(Path(donor_path).read_bytes()).hexdigest()},
               'over': None if outfit is None else {'pack': Path(outfit[0]).name, 'number': outfit[1]}, 'fit': fit,

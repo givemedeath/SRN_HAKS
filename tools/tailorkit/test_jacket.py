@@ -218,6 +218,37 @@ class JacketTest(unittest.TestCase):
         sleeve = np.array([[-0.3 + 0.04 * np.cos(a), 0.04 * np.sin(a), 1.05] for a in np.linspace(0, 2 * np.pi, 12, endpoint=False)])
         arms = {'l': np.ones(len(sleeve)), 'r': np.zeros(len(sleeve))}
         self.assertEqual(jacket.hand_gap(sleeve, frames, arms, {'l': np.zeros((0, 3)), 'r': np.zeros((0, 3))}), -np.inf)
+        self.assertEqual(len(jacket.hand_failures(None)), 1)  # nothing measured is no pass
+        self.assertEqual(len(jacket.hand_failures(0.012)), 1)
+        self.assertEqual(jacket.hand_failures(-0.02), [])
+        self.assertEqual(jacket.hand_failures(0.0), [])
+
+    def test_an_open_jackets_zip_does_not_follow_its_hem_turned_in(self):
+        # a front's wall down to the hem and its floor in from there, the front's edge down the side x = 0.1 and on in
+        # along the floor's cut end: the floor is turned in, and the zip stops at the hem (it ran 2 to 6 cm on along the
+        # underside at each front's corner, its edge read before the hem was turned in, 2026-12-16)
+        xs = np.linspace(0.1, 0.2, 3)
+        rows = [(0.2, 0.3), (0.2, 0.2), (0.2, 0.1), (0.2, 0.0), (0.14, 0.0), (0.06, 0.0)]  # (y, z) down the wall, then in along the floor
+        vertices = np.array([(x, y, z) for y, z in rows for x in xs])
+        faces = []
+        for r in range(len(rows) - 1):
+            for c in range(2):
+                a, b, d, e = 3 * r + c, 3 * r + c + 1, 3 * r + c + 3, 3 * r + c + 4
+                faces += [(a, d, b), (b, d, e)]
+        faces = np.array(faces)
+        normal = np.cross(vertices[faces[:, 1]] - vertices[faces[:, 0]], vertices[faces[:, 2]] - vertices[faces[:, 0]])
+        if normal[-1, 2] > 0:
+            faces = faces[:, ::-1]
+        edge = (np.arange(len(vertices)) % 3 == 0).astype(float)
+        stale = scipy.spatial.cKDTree(vertices[edge > 0]).query(vertices)[0]  # as read before the hem is turned in
+        matrix = np.ones((len(vertices), 1))
+        marks = {'edge': stale, 'lining': np.zeros(len(vertices), bool), 'open': True}
+        out, out_faces, weights, out_marks = jacket.front_finished(vertices, faces, np.zeros(3), np.zeros(len(vertices)), matrix, edge, marks)
+        self.assertEqual((len(weights), len(out_marks['edge']), len(out_marks['lining'])), (len(out),) * 3)
+        line = jacket.zip_line(out, out_faces, out_marks)
+        np.testing.assert_allclose(line[:, :2], np.tile([0.1, 0.2], (len(line), 1)), atol=1e-9)  # down the wall's edge alone
+        self.assertAlmostEqual(float(line[:, 2].min()), 0.0)
+        self.assertAlmostEqual(float(line[:, 2].max()), 0.3)
 
     def test_strays_past_a_sleeve_that_ends_short_of_its_wrist_are_closed_up_and_the_sleeve_left(self):
         frame = lambda x: np.array([[1, 0, 0, x], [0, 1, 0, 0], [0, 0, 1, 1.0], [0, 0, 0, 1]], float)
