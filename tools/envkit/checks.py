@@ -84,21 +84,24 @@ def from_pack(pack, model, resources):
 
 
 def _shaders(resources, model, packs):
-    """Copy into a fixture's resources the shaders a model's materials name and the files those include, from whichever
-    pack under `packs` holds them: a moving screen's material (`tilekit motion`) names a shader of `srn_placeable`, and
-    without it the client draws the whole model magenta. One the packs do not hold is the game's own, unless its name
-    is ours (`srn_`), which is refused."""
-    wanted = [name for material in sorted(Path(resources).glob(model + '*.mtr'))
+    """Copy into a fixture's resources the shaders its materials name (those of `model`, or all of them for '') and the
+    files those include, from whichever pack (`srn_*`) under `packs` holds them: a moving screen's material (`tilekit
+    motion`) names a shader of `srn_placeable`, and without it the client draws the whole model magenta. One the packs do
+    not hold is the game's own, unless its name is ours (`srn_`), which is refused; so are copies that differ between packs."""
+    resources = Path(resources)
+    wanted = [(name, material.name) for material in sorted(resources.glob(model + '*.mtr'))
               for name in re.findall(r'(?im)^\s*customshader[A-Z]{2}\s+(\S+)', material.read_text(encoding='cp1252'))]
     while wanted:
-        name = wanted.pop().lower()
-        if (Path(resources) / f'{name}.shd').is_file():
+        name, by = wanted.pop(); name = name.lower()
+        if (resources / f'{name}.shd').is_file():
             continue
-        found = sorted(Path(packs).glob(f'*/{name}.shd'))
-        require(found or not name.startswith('srn_'), f'{model} is drawn with the shader {name}, and no pack holds {name}.shd')
+        found = sorted(Path(packs).glob(f'srn_*/{name}.shd'))
+        require(found or not name.startswith('srn_'), f'{by} names the shader {name}, and no pack holds {name}.shd')
         if found:
-            shutil.copyfile(found[0], Path(resources) / found[0].name)
-            wanted += re.findall(r'(?m)^\s*#include\s+"([^"]+)"', found[0].read_text(encoding='cp1252'))
+            require(all(one.read_bytes() == found[0].read_bytes() for one in found[1:]),
+                    f'{by} names the shader {name}, and the packs hold copies that differ: ' + ', '.join(one.parent.name for one in found))
+            shutil.copyfile(found[0], resources / found[0].name.lower())
+            wanted += [(include, found[0].name) for include in re.findall(r'(?m)^\s*#include\s+"([^"]+)"', found[0].read_text(encoding='cp1252', errors='replace'))]
 
 
 def row_of_props(models, sizes, wanted, *, x=12.0, y=40.0):
@@ -460,6 +463,7 @@ def group(game, repo, base, name, models_path, built, model, tileset, mode='day'
     for path in [*(folder / 'shared').iterdir(), *(folder / 'source').glob('*.tga')]:
         shutil.copyfile(path, resources / path.name)
     from_pack(repo / 'srn_envprop', scale_prop, resources)  # something of a known size in the corner of the area
+    _shaders(resources, '', repo)  # the ground's and the shared tile pack's materials are the packs' too
     door, night = laid_door(made), mode == 'night'; facing = float((models[model]['tiles'].get('door') or {}).get('facing', 90.0)); people, walkers = [], []
     if mode == 'walk':
         roomy = tile.read_walk(walk_picture); chosen = tile.walk_targets(roomy, tile.read_walk(walk_picture, planned=True))

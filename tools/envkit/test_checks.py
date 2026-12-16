@@ -362,20 +362,31 @@ class CheckTests(unittest.TestCase):
 
     def test_a_model_from_the_pack_brings_the_shaders_its_materials_name(self):
         """The Spiritech console's moving screen (2026-12-15) names a shader of another pack: without it the client drew the
-        console solid magenta. The shader's own includes come too; the game's shaders are left to the game."""
+        console solid magenta. The shader's own includes come too, once each though they include one another; the game's
+        shaders are left to the game, and a folder that is no pack is not read."""
         import tempfile
         from pathlib import Path
         with tempfile.TemporaryDirectory() as scratch:
-            pack, other, out = Path(scratch) / 'repo/srn_envprop', Path(scratch) / 'repo/srn_placeable', Path(scratch) / 'out'; pack.mkdir(parents=True); other.mkdir()
+            repo, out = Path(scratch) / 'repo', Path(scratch) / 'out'; pack, other, stray = repo / 'srn_envprop', repo / 'srn_placeable', repo / 'output'
+            for folder in (pack, other, stray):
+                folder.mkdir(parents=True)
             (pack / 'ek_c.mdl').write_text('model', encoding='cp1252'); (pack / 'ek_c.dds').write_text('picture', encoding='cp1252')
             (pack / 'ek_c.mtr').write_text('texture0 ek_c\ncustomshaderVS vslit_sm_nm\ncustomshaderFS srn_screenp_fs\n', encoding='cp1252')
-            (other / 'srn_screenp_fs.shd').write_text('#include "inc_standard"\n#include "srn_screen"\nvoid main() {}\n', encoding='cp1252')
-            (other / 'srn_screen.shd').write_text('float moved;\n', encoding='cp1252')
+            (other / 'srn_screenp_fs.shd').write_bytes('// moved \u00c1 little\n#include "inc_standard"\n#include "srn_screen"\nvoid main() {}\n'.encode('utf-8'))  # no cp1252 text
+            (other / 'srn_screen.shd').write_text('#include "srn_screenp_fs"\nfloat moved;\n', encoding='cp1252')
+            (stray / 'srn_screen.shd').write_text('float left_behind;\n', encoding='cp1252')
             checks.from_pack(pack, 'ek_c', out / 'one')
             self.assertEqual(sorted(path.name for path in (out / 'one').iterdir()), ['ek_c.dds', 'ek_c.mdl', 'ek_c.mtr', 'srn_screen.shd', 'srn_screenp_fs.shd'])
-            (other / 'srn_screen.shd').unlink()
-            with self.assertRaisesRegex(ValueError, 'no pack holds srn_screen.shd'):
+            self.assertIn('float moved', (out / 'one' / 'srn_screen.shd').read_text(encoding='cp1252'))
+            (out / 'all').mkdir(); (out / 'all' / 'pavement.mtr').write_text('customshaderFS srn_screen\n', encoding='cp1252')
+            checks._shaders(out / 'all', '', repo)  # a group check's ground: every material staged
+            self.assertEqual(sorted(path.name for path in (out / 'all').iterdir()), ['pavement.mtr', 'srn_screen.shd', 'srn_screenp_fs.shd'])
+            (pack / 'srn_screen.shd').write_text('float another;\n', encoding='cp1252')
+            with self.assertRaisesRegex(ValueError, 'srn_screenp_fs.shd names the shader srn_screen, and the packs hold copies that differ: srn_envprop, srn_placeable'):
                 checks.from_pack(pack, 'ek_c', out / 'two')
+            (pack / 'srn_screen.shd').unlink(); (other / 'srn_screen.shd').unlink()
+            with self.assertRaisesRegex(ValueError, 'srn_screenp_fs.shd names the shader srn_screen, and no pack holds srn_screen.shd'):
+                checks.from_pack(pack, 'ek_c', out / 'three')
 
     def test_the_watch_logs_where_the_player_is_and_the_stages_are_read_back(self):
         script = checks.watch_script(3, 270.0, 20, 8.0)
