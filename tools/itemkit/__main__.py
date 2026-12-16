@@ -339,7 +339,7 @@ def main():
         local=bindings(a.bindings)
         require(local.get('submissionLedger') and local.get('itemTrialId'), 'Bind trial ID and shared ledger first')
         initialize_trial(local['submissionLedger'], local['itemTrialId'], a.evidence)
-        result={'ledger': local['submissionLedger'], 'trial': local['itemTrialId'], 'maximumGeometryAttemptsPerModel': 10}
+        result={'ledger': local['submissionLedger'], 'trial': local['itemTrialId'], 'maximumGeometryAttemptsPerModel': read(local['submissionLedger'])['itemTrial']['maximumGeometryAttempts']}
     elif a.command == 'set-trial-limit':
         local=bindings(a.bindings)
         result=set_trial_limit(shared_ledger(local), local['itemTrialId'], a.maximum, a.evidence, a.output)
