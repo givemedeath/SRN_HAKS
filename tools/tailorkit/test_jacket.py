@@ -360,6 +360,46 @@ class JacketTest(unittest.TestCase):
         edged = jacket._pieces(faces, 6, edged=True)
         self.assertEqual(edged[0], edged[1])
         self.assertNotEqual(edged[0], edged[2])
+
+    def test_a_sleeves_top_bends_on_with_a_rim_inside_the_elbows_bend(self):
+        def along_x(mesh, start):  # a `tube` laid along x from `start`
+            vertices, faces = mesh
+            return np.column_stack([vertices[:, 2] + start, vertices[:, 0], vertices[:, 1]]), faces
+        step = jacket.BAFFLE[1] / jacket.ROWS
+        seam, upper, lower = 3 * step, 0.03, 0.2  # the elbow 3 cm from the shoulder: the kept rim, a ring on, is past it
+        vertices, faces = along_x(tube(rings=25, around=12, radius=0.05, height=24 * step), -12 * step)
+        chest = along_x(tube(rings=5, around=12, radius=0.03, height=2 * seam), -seam)
+        bones = ['torso_g', 'lbicep_g', 'lforearm_g', 'rbicep_g', 'rforearm_g']
+        frames = {name: np.eye(4) for name in bones + ['lhand_g', 'rhand_g']}
+        for side, sign in (('l', 1.0), ('r', -1.0)):
+            for name, x in (('bicep_g', seam), ('forearm_g', seam + upper), ('hand_g', seam + upper + lower)):
+                frames[side + name][0, 3] = sign * x
+        x = vertices[:, 0]
+        on_torso = np.where(np.abs(x) < seam - 1e-9, 1.0, np.where(np.abs(x) < seam + 1e-9, 0.5, 0.0))
+        fore = np.clip((np.abs(x) - seam - 0.01) / 0.05, 0.0, 1.0)  # 0.48 on the forearm at the kept rim
+        matrix = np.zeros((len(vertices), len(bones)))
+        matrix[:, 0] = on_torso
+        for upper_column, sign in ((1, 1.0), (3, -1.0)):
+            mine = x * sign > seam - 1e-9
+            matrix[mine, upper_column], matrix[mine, upper_column + 1] = ((1.0 - on_torso) * (1.0 - fore))[mine], ((1.0 - on_torso) * fore)[mine]
+        marks = {'arm': (np.abs(x) > seam + 1e-9).astype(float), 'seam': np.abs(np.abs(x) - seam) < 1e-9, 'torso': np.zeros(3)}
+        parted, _, _, weights, parted_marks = jacket.apart(vertices, faces, frames, bones, matrix, marks, {'chest': chest}, frames, lined=(0.0, 0.003))
+        np.testing.assert_allclose(weights.sum(axis=1), 1.0)
+        left, hidden = weights[:, 1] + weights[:, 2] > 0.5, parted_marks['hidden']
+        rim = left & ~hidden & (np.abs(parted[:, 0] - seam - step) < 1e-6)
+        self.assertEqual(rim.sum(), 12)
+        np.testing.assert_allclose(weights[rim, 2], 0.48, atol=1e-6)
+        # three rings from the rim to the joint: the bend ends `ELBOW` of the upper arm above the elbow, 1.75 cm above
+        # the rim, and the first ring, a third of the way up, keeps the rim's forearm share eased by how far it is there
+        above = jacket.ELBOW * upper - upper + step
+        first = left & hidden & (np.abs(parted[:, 0] - seam - step * 2 / 3) < 1e-6)
+        self.assertEqual(first.sum(), 12)
+        np.testing.assert_allclose(weights[first, 2], 0.48 * (1.0 - jacket._smooth(0.0, 1.0, (step / 3) / above)), atol=1e-4)  # weights are kept to four places
+        self.assertTrue(((weights[first, 2] > 0.05) & (weights[first, 2] < 0.43)).all())
+        past = left & hidden & (parted[:, 0] < seam + step / 2)  # the rings past the bend's end, and the ball
+        self.assertGreater(past.sum(), 24)
+        np.testing.assert_allclose(weights[past, 1], 1.0)
+
     def test_a_sleeve_off_its_arms_line_and_oval_is_set_round_its_bones_down_to_the_forearm(self):
         shoulder, elbow, wrist = np.array([0.0, 0.0, 0.6]), np.array([0.0, 0.0, 0.3]), np.zeros(3)
         sleeve = tube(rings=41, around=16, radius=0.07, height=0.6)[0] * [1.3, 0.8, 1.0] + [0.05, 0.0, 0.0]

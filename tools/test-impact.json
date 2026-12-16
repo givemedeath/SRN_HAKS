@@ -6133,6 +6133,7 @@
       "tools/tailorkit/cap.py",
       "tools/tailorkit/design.py",
       "tools/tailorkit/drape.py",
+      "tools/tailorkit/register.py",
       "tools/tailorkit/utility.py"
     ],
     "tools/tailorkit/test_apron.py": [
@@ -6170,6 +6171,7 @@
       "tools/armorkit/examples/registry.json",
       "tools/armorkit/publish.py",
       "tools/tailorkit/__init__.py",
+      "tools/tailorkit/jacket.py",
       "tools/tailorkit/register.py",
       "tools/tailorkit/tailor.py"
     ],

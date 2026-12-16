@@ -426,6 +426,11 @@ class CoatTest(unittest.TestCase):
             self.assertEqual(robe.coat_model(['pfh0', 'srn_fa_h0', 'a_fa', 'a_ba'], [folder]), 'a_fa_coat')
             with self.assertRaises(ValueError):
                 robe.coat_model(['pmd0', 'a_da'], [folder])
+            # our own models' coats are our published overlays, never the base game's (srn_srn_an_df_coat, 2026-12-11)
+            (Path(folder) / 'srn_an_df_coat.mdl').write_bytes(b'')
+            self.assertEqual(robe.coat_model(['pfd0', 'srn_an_df', 'a_fa', 'a_ba'], [folder]), 'a_fa_coat')
+            with self.assertRaises(ValueError):
+                robe.coat_model(['pmd0', 'SRN_an_df', 'a_da'], [folder])
 
     def test_our_own_animation_models_each_get_a_coat_overlay_chained_onto_the_stock_coat(self):
         self.assertEqual(robe.coat_supermodels(['pmh0', 'a_ba', 'a_ba_casts'], 'a_ba_coat'),

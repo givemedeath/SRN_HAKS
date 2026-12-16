@@ -2390,17 +2390,28 @@ def write_variant(output, record, name):
     return folder
 
 
-def ledger(path, folders, model='street-vendor'):
+def ledger(path, folders, model='street-vendor', parts=None):
     """The generation record of an outfit's builds, for armorkit's `publish --record MODEL=FILE`: per bake folder (the
     outfit's own and its variants'), its body, number, the hash of its `bake.json` and how it was built (`built`).
-    Every folder must be a bake of `model` that passed its gates."""
-    builds = []
+    Every folder must be a bake of `model` that passed its gates, and a robe's bake must hide the body parts its
+    registered part does (`parts`, the model's own by default, `register.parts_of`): the game hides what the part
+    lists, and the zipped jacket's bake stopped hiding the chest while its part went on hiding it (robe 4020,
+    2026-12-16)."""
+    builds, listed = [], None
     for folder in folders:
         found = Path(folder) / 'bake.json'
         require(found.is_file(), f'{folder} holds no bake.json')
         record = json.loads(found.read_text(encoding='utf-8'))
         require(record.get('model') == model, f'{found} is a bake of {record.get("model")}, not {model}')
         require(record.get('gates', {}).get('passed') is True, f'{found} did not pass its gates')
+        if 'hide' in record:
+            if listed is None:
+                from . import register
+                listed = {part['number']: part.get('hide', []) for part in (register.parts_of(model) if parts is None else parts)
+                          if part['slot'] == 'robe'}
+            require(record['number'] in listed and sorted(listed[record['number']]) == sorted(record['hide']),
+                    f'{found} hides {record["hide"]}, but the registered robe {record["number"]} of {model} hides '
+                    f'{listed.get(record["number"])}: the game hides what the part lists (outfits/{model}.parts.json)')
         builds.append({'folder': Path(folder).name, 'body': record['body'], 'number': record['number'], 'models': record['models'],
                        'bake': hashlib.sha256(found.read_bytes()).hexdigest(), 'build': record.get('build')})
     builds.sort(key=lambda b: (b['number'], b['body']))

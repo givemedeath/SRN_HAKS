@@ -166,7 +166,7 @@ CENTRED = (0.04, 0.034, 0.01, 12, (0.3, 0.6), (0.6, 1.6), 0.008)  # (`sleeve_cen
 # "the elbows look a bit odd"; pmh0, pfg2, pmd0 client)
 SEAM_EVENED = (0.04, 12)  # (`apart`) metres either side of where it parts smoothed, and rounds, once rested standing:
 # turned there through its blended weights, the armpit folded and the parting zigzagged 30 cm down the Troll's arm
-RIM_LINED = (0.04, 0.003)  # (`apart`) metres of the trunk and each sleeve lined inside from where they part, and how far
+RIM_LINED = (0.04, 0.003)  # (`apart`) metres of the trunk lined inside from where each sleeve parts from it, and how far
 # in: a moving arm opens a sliver between them, and through it the cloth's inside showed as a hole (pfd0, 2026-12-11)
 
 
@@ -1778,7 +1778,8 @@ def made(base_mesh, body_pack, body, outfit=None, open_front=False, *, folders):
     rest, posed = stood(frames, body, body_pack, folders)
     vertices, faces, bones, matrix, marks = apart(vertices, faces, frames, bones, matrix, marks, robe.moved_parts(worn, bind, rest), rest)
     record['ball'], record['armhole'] = marks.pop('ball'), marks.pop('armhole')  # metres, each shoulder's
-    # parted standing: the helpers turned as the overlays turn them then, carried back to their unturned rest
+    # carried back from the helpers as the overlays turn them standing to their unturned rest: since `apart` weights
+    # no point to a helper (the trunk on the torso alone, 2026-12-15) this moves none, and is kept for one that does
     vertices = unposed(vertices, bones, matrix, rest, posed)
     return vertices, faces, rest, bones, matrix, marks, record
 
@@ -1854,7 +1855,8 @@ def write(xatlas, output, body_pack, body, number, donor_path, outfit=None, wear
     """Build the jacket on `body` as robe `number` into `output` (`ascii`, `resources`, `robe.npz`, `robe.json` and
     `bake.json` as `robe.fixture_record` writes them, hiding the parts of `HIDE`), worn
     open with `open_front`; animated by the robe overlays of the base game's animations in `folders` (`robe.animated`),
-    which turn its shoulder helpers. The record."""
+    which key its shoulder helpers; the jacket carries those unweighted (`apart`). The record."""
+    require(len(folders) > 0, "The jacket is rested standing and animated by the base game's animations (--animations)")
     output = Path(output)
     for folder in (output / 'ascii', output / 'resources'):
         folder.mkdir(parents=True, exist_ok=True)
@@ -1880,7 +1882,6 @@ def write(xatlas, output, body_pack, body, number, donor_path, outfit=None, wear
     # the shoulder helpers are keyed by the robe overlays of the body's chain, published in the body pack
     nodes = {**robe.body_rig(body_pack, body)[0], **robe.helper_nodes()}
     welded = mapping[laid]
-    require(len(folders) > 0, "The jacket's shoulder helpers need the base game's animations (--animations)")
     supermodel = robe.animated(body, body_pack, list(folders))['supermodel']
     text = robe.model_text(name, supermodel, nodes, body, frames, vertices, welded, uvs[laid], bones, matrix)
     (output / 'ascii' / (name + '.mdl')).write_text(text, encoding='cp1252', newline='\n')

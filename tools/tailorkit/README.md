@@ -23,7 +23,8 @@ TailorKit turns a concept sheet into a finished, procedurally built outfit regis
    is `drawn` and suggests none). `registry REGISTRY` writes the repository's registry with them added
    (`[register.py:registered]`): armorkit's `publish` reads the repository's own registry as what is already published
    and writes the new one in its place, so they never go into `docs/armorkit/parts-registry.json` by hand. Build every
-   body, write the ledger of the builds (`ledger`), then publish with armorkit: `python -m tools.armorkit publish
+   body, write the ledger of the builds (`ledger`; it refuses a robe's bake that hides other body parts than its
+   registered part lists, since the game hides what the part lists), then publish with armorkit: `python -m tools.armorkit publish
    REGISTRY --bake OUTPUT --bake OUTPUT/4021 ... --stock FOLDER --record street-vendor=LEDGER --look
    docs/armorkit/looks/street-vendor.json`, `--trial ROOT --build` first for the client check, and a `PROVENANCE.md`
    entry before the real one. A variant (the dirty apron, the apron alone, the splash apron) is a bake of its own at its number, `OUTPUT/<number>/`
