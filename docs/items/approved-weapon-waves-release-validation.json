@@ -3,13 +3,13 @@
   "status": "passed",
   "kind": "normal-weapon-release-validation",
   "date": "2026-11-03",
-  "updated": "2026-12-14",
-  "weaponDesigns": 68,
-  "blueprints": 70,
-  "weaponResources": 814,
-  "publicationPins": 575,
-  "modelsDecoded": 198,
-  "imagesChecked": 267,
+  "updated": "2026-12-16",
+  "weaponDesigns": 74,
+  "blueprints": 76,
+  "weaponResources": 838,
+  "publicationPins": 599,
+  "modelsDecoded": 204,
+  "imagesChecked": 279,
   "textureDependenciesResolved": true,
   "normalReleasePacks": [
     "srn_weapon",
@@ -18,14 +18,14 @@
   "builtArchives": [
     {
       "archive": "srn_weapon.hak",
-      "resources": 814,
-      "sha256": "3691c7e3ba3e86f43283247fd51cbe7a25484f192666a9934b040a075f26d51e",
+      "resources": 838,
+      "sha256": "677c89f0295c6f19e9c44335affb5c758c724043df4ad52cc1548d90d6154e49",
       "exactPayload": true
     },
     {
       "archive": "srn_2da.hak",
       "resources": 38,
-      "sha256": "b553cd0d197e9fb5fbf49482fe7bbce6399e3a251d682f5953eb10a2454afe0a",
+      "sha256": "d4d0c6354604e3356036403fc167d20664f36ed58af18b36b4a8c919f9aa71b7",
       "exactPayload": true
     },
     {
@@ -42,8 +42,8 @@
     },
     {
       "archive": "sw_weapon_w2.mod",
-      "resources": 172,
-      "sha256": "d8242d7703d219f360a0e4b8f74d87720348d272d29aa8adb9acbc71f03d035b",
+      "resources": 184,
+      "sha256": "87f4bcb162599ac57657a7dd09a87869704486b5d453907b5e29a8faad3e3ed8",
       "exactPayload": true
     }
   ],
@@ -516,6 +516,53 @@
         "sw17_f4",
         "sw18_m0",
         "sw18_f0"
+      ],
+      "note": "Published with tools.itemkit.publish. The new comparison reviewers were not run in that module's client."
+    },
+    {
+      "date": "2026-12-16",
+      "items": [
+        "sr4-ares-viper-slivergun-2e8f57ae67",
+        "sr4-ceska-black-scorpion-9249190447",
+        "sr4-panther-xxl-ef531fa20a",
+        "sr4-enfield-as-7-8ce70b3acc",
+        "sr4-armtech-mgl-12-157fd9e2f8"
+      ],
+      "payloadsByteIdenticalToNativePackages": false,
+      "firingEffectModels": [
+        "wbwsl_b_025.mdl",
+        "wbwsl_b_026.mdl",
+        "wbwxh_t_036.mdl",
+        "wbwxh_t_037.mdl",
+        "wbwxh_t_038.mdl"
+      ],
+      "rebuiltArchivesPayloadExact": true,
+      "baseitemTableChanged": false,
+      "comparisonReviewers": [
+        "sw19_m0",
+        "sw19_f0",
+        "sw19_m1",
+        "sw19_f1",
+        "sw19_m2",
+        "sw19_f2",
+        "sw19_m3",
+        "sw19_f3",
+        "sw19_m4",
+        "sw19_f4"
+      ],
+      "note": "Published with tools.itemkit.publish. The new comparison reviewers were not run in that module's client."
+    },
+    {
+      "date": "2026-12-16",
+      "items": [
+        "sr4-crossbows-light-22034bf2f3"
+      ],
+      "payloadsByteIdenticalToNativePackages": true,
+      "rebuiltArchivesPayloadExact": true,
+      "baseitemTableChanged": false,
+      "comparisonReviewers": [
+        "sw20_m0",
+        "sw20_f0"
       ],
       "note": "Published with tools.itemkit.publish. The new comparison reviewers were not run in that module's client."
     }

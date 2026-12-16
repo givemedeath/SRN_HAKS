@@ -840,6 +840,90 @@
       "sourceArchive": "srecbfcf53h.hak",
       "status": "user-approved",
       "family": "F11"
+    },
+    {
+      "id": "sr4-ares-viper-slivergun-2e8f57ae67",
+      "name": "Ares Viper Slivergun",
+      "blueprints": [
+        "sr2e8f57ae_5"
+      ],
+      "sourceArchive": "sr2e8f57aeh.hak",
+      "status": "user-approved",
+      "family": "F7",
+      "sharedPlaceholders": [
+        "wbwsl_m_011.mdl",
+        "wbwsl_t_011.mdl"
+      ]
+    },
+    {
+      "id": "sr4-ceska-black-scorpion-9249190447",
+      "name": "Ceska Black Scorpion",
+      "blueprints": [
+        "sr92491904_6"
+      ],
+      "sourceArchive": "sr92491904h.hak",
+      "status": "user-approved",
+      "family": "F7",
+      "sharedPlaceholders": [
+        "wbwsl_m_011.mdl",
+        "wbwsl_t_011.mdl"
+      ]
+    },
+    {
+      "id": "sr4-panther-xxl-ef531fa20a",
+      "name": "Panther XXL",
+      "blueprints": [
+        "sref531fa2_6"
+      ],
+      "sourceArchive": "sref531fa2h.hak",
+      "status": "user-approved",
+      "family": "F8",
+      "sharedPlaceholders": [
+        "wbwxh_b_015.mdl",
+        "wbwxh_m_015.mdl"
+      ]
+    },
+    {
+      "id": "sr4-enfield-as-7-8ce70b3acc",
+      "name": "Enfield AS-7",
+      "blueprints": [
+        "sr8ce70b3a_7"
+      ],
+      "sourceArchive": "sr8ce70b3ah.hak",
+      "status": "user-approved",
+      "family": "F8",
+      "sharedPlaceholders": [
+        "wbwxh_b_015.mdl",
+        "wbwxh_m_015.mdl"
+      ]
+    },
+    {
+      "id": "sr4-armtech-mgl-12-157fd9e2f8",
+      "name": "ArmTech MGL-12",
+      "blueprints": [
+        "sr157fd9e2_8"
+      ],
+      "sourceArchive": "sr157fd9e2h.hak",
+      "status": "user-approved",
+      "family": "F8",
+      "sharedPlaceholders": [
+        "wbwxh_b_015.mdl",
+        "wbwxh_m_015.mdl"
+      ]
+    },
+    {
+      "id": "sr4-crossbows-light-22034bf2f3",
+      "name": "Light Crossbow",
+      "blueprints": [
+        "sr22034bf2_9"
+      ],
+      "sourceArchive": "sr22034bf2h.hak",
+      "status": "user-approved",
+      "family": "F8",
+      "sharedPlaceholders": [
+        "wbwxh_b_015.mdl",
+        "wbwxh_m_015.mdl"
+      ]
     }
   ],
   "resources": [
@@ -6610,6 +6694,256 @@
       "sha256": "6d7fae10d5ab28ffdbf2dc090c67e656851014a9716c85392eb9df3df7768bd7",
       "bytes": 735,
       "resourceType": 2025
+    },
+    {
+      "item": "sr4-ares-viper-slivergun-2e8f57ae67",
+      "sourceArchive": "sr2e8f57aeh.hak",
+      "sourceResource": "iwbwsl_b_025.tga",
+      "approvedSourceSha256": "fc0de4a129319129a200521a7c9c408aaefa3754180f2544ff8d31f7448fe826",
+      "path": "srn_weapon/iwbwsl_b_025.tga",
+      "sha256": "fc0de4a129319129a200521a7c9c408aaefa3754180f2544ff8d31f7448fe826",
+      "bytes": 8236,
+      "resourceType": 3
+    },
+    {
+      "item": "sr4-ares-viper-slivergun-2e8f57ae67",
+      "sourceArchive": "sr2e8f57aeh.hak",
+      "sourceResource": "sr2e8f57ae_025.tga",
+      "approvedSourceSha256": "a835eddcbcd2d383d1f056c5430422b4da5077070c15f152636cd987acffc7e2",
+      "path": "srn_weapon/sr2e8f57ae_025.tga",
+      "sha256": "a835eddcbcd2d383d1f056c5430422b4da5077070c15f152636cd987acffc7e2",
+      "bytes": 12582956,
+      "resourceType": 3
+    },
+    {
+      "item": "sr4-ares-viper-slivergun-2e8f57ae67",
+      "sourceArchive": "sr2e8f57aeh.hak",
+      "sourceResource": "wbwsl_b_025.mdl",
+      "approvedSourceSha256": "beb80c4dae18397df30e2eedcee3f203dfc769e6e010da98338cde40effd4c9f",
+      "path": "srn_weapon/wbwsl_b_025.mdl",
+      "sha256": "cfdccc460cf149faf88dc9f2d65273232d229cce5b022cb92d7f3ea45595c749",
+      "bytes": 1377356,
+      "resourceType": 2002,
+      "preEffectsSha256": "beb80c4dae18397df30e2eedcee3f203dfc769e6e010da98338cde40effd4c9f",
+      "firearmEffects": "docs/items/firearm-fx-pilot.md (muzzle flash and casing emitters with their detonate clips)"
+    },
+    {
+      "item": "sr4-ares-viper-slivergun-2e8f57ae67",
+      "sourceArchive": "sr2e8f57aeh.hak",
+      "sourceResource": "sr2e8f57ae_5.uti",
+      "approvedSourceSha256": "5dde0818b85cfbb46ce4c0ef95726dcb3d17116e61e614bcaad19bb6c0c8f7a5",
+      "path": "srn_weapon/sr2e8f57ae_5.uti",
+      "sha256": "5dde0818b85cfbb46ce4c0ef95726dcb3d17116e61e614bcaad19bb6c0c8f7a5",
+      "bytes": 750,
+      "resourceType": 2025
+    },
+    {
+      "item": "sr4-ceska-black-scorpion-9249190447",
+      "sourceArchive": "sr92491904h.hak",
+      "sourceResource": "iwbwsl_b_026.tga",
+      "approvedSourceSha256": "a6154bec872f78eea3bb7c7ac7add73ebfaf2c8d5cebcc0d3d1d9fa6d8a80eb7",
+      "path": "srn_weapon/iwbwsl_b_026.tga",
+      "sha256": "a6154bec872f78eea3bb7c7ac7add73ebfaf2c8d5cebcc0d3d1d9fa6d8a80eb7",
+      "bytes": 8236,
+      "resourceType": 3
+    },
+    {
+      "item": "sr4-ceska-black-scorpion-9249190447",
+      "sourceArchive": "sr92491904h.hak",
+      "sourceResource": "sr92491904_026.tga",
+      "approvedSourceSha256": "197c07b581842ff1d8ca2040d81cf4fa748346db45a1864067960db4de83f8e9",
+      "path": "srn_weapon/sr92491904_026.tga",
+      "sha256": "197c07b581842ff1d8ca2040d81cf4fa748346db45a1864067960db4de83f8e9",
+      "bytes": 12582956,
+      "resourceType": 3
+    },
+    {
+      "item": "sr4-ceska-black-scorpion-9249190447",
+      "sourceArchive": "sr92491904h.hak",
+      "sourceResource": "wbwsl_b_026.mdl",
+      "approvedSourceSha256": "ed49cfb985291b3170aeea8d5d596c1113066956e898af0095057bc5706a77de",
+      "path": "srn_weapon/wbwsl_b_026.mdl",
+      "sha256": "eb7a2cf4ba36ca61b297437ffd063b38e630eaea312466d75f7c2d506db3342e",
+      "bytes": 1501772,
+      "resourceType": 2002,
+      "preEffectsSha256": "ed49cfb985291b3170aeea8d5d596c1113066956e898af0095057bc5706a77de",
+      "firearmEffects": "docs/items/firearm-fx-pilot.md (muzzle flash and casing emitters with their detonate clips)"
+    },
+    {
+      "item": "sr4-ceska-black-scorpion-9249190447",
+      "sourceArchive": "sr92491904h.hak",
+      "sourceResource": "sr92491904_6.uti",
+      "approvedSourceSha256": "958f812c43a6ca8e876ecc4d31ff50af49cbdc2207ee12c0b486497d0249f8f2",
+      "path": "srn_weapon/sr92491904_6.uti",
+      "sha256": "958f812c43a6ca8e876ecc4d31ff50af49cbdc2207ee12c0b486497d0249f8f2",
+      "bytes": 750,
+      "resourceType": 2025
+    },
+    {
+      "item": "sr4-panther-xxl-ef531fa20a",
+      "sourceArchive": "sref531fa2h.hak",
+      "sourceResource": "iwbwxh_t_036.tga",
+      "approvedSourceSha256": "dd06583ab62d439d3f3c6643e63f3af4defb8b2eada1c44b928646a597804160",
+      "path": "srn_weapon/iwbwxh_t_036.tga",
+      "sha256": "dd06583ab62d439d3f3c6643e63f3af4defb8b2eada1c44b928646a597804160",
+      "bytes": 32812,
+      "resourceType": 3
+    },
+    {
+      "item": "sr4-panther-xxl-ef531fa20a",
+      "sourceArchive": "sref531fa2h.hak",
+      "sourceResource": "sref531fa2_036.tga",
+      "approvedSourceSha256": "a11392e1ef20032c78c06b767429ee2b09f5ddbed14e02196b1bc5fe8cbdd04c",
+      "path": "srn_weapon/sref531fa2_036.tga",
+      "sha256": "a11392e1ef20032c78c06b767429ee2b09f5ddbed14e02196b1bc5fe8cbdd04c",
+      "bytes": 12582956,
+      "resourceType": 3
+    },
+    {
+      "item": "sr4-panther-xxl-ef531fa20a",
+      "sourceArchive": "sref531fa2h.hak",
+      "sourceResource": "wbwxh_t_036.mdl",
+      "approvedSourceSha256": "5ddf9d238fbc3dd04fd4292148db363f28222466267740e4a8e779db0028f423",
+      "path": "srn_weapon/wbwxh_t_036.mdl",
+      "sha256": "73fc8a9a72ebb1423b926ad8b946a2a94c652a06a4a2b446a01279ebc615aee6",
+      "bytes": 2603148,
+      "resourceType": 2002,
+      "preEffectsSha256": "5ddf9d238fbc3dd04fd4292148db363f28222466267740e4a8e779db0028f423",
+      "firearmEffects": "docs/items/firearm-fx-pilot.md (muzzle flash and casing emitters with their detonate clips)"
+    },
+    {
+      "item": "sr4-panther-xxl-ef531fa20a",
+      "sourceArchive": "sref531fa2h.hak",
+      "sourceResource": "sref531fa2_6.uti",
+      "approvedSourceSha256": "f57075bf250a60d14b5cf69abe3bd80f63e874705b3619eb98b2ee647b46b4a6",
+      "path": "srn_weapon/sref531fa2_6.uti",
+      "sha256": "f57075bf250a60d14b5cf69abe3bd80f63e874705b3619eb98b2ee647b46b4a6",
+      "bytes": 741,
+      "resourceType": 2025
+    },
+    {
+      "item": "sr4-enfield-as-7-8ce70b3acc",
+      "sourceArchive": "sr8ce70b3ah.hak",
+      "sourceResource": "iwbwxh_t_037.tga",
+      "approvedSourceSha256": "7ec37d0495fba4078617136bf393ba2bd47cad1adc04a8a5471f65b9bbbaf380",
+      "path": "srn_weapon/iwbwxh_t_037.tga",
+      "sha256": "7ec37d0495fba4078617136bf393ba2bd47cad1adc04a8a5471f65b9bbbaf380",
+      "bytes": 32812,
+      "resourceType": 3
+    },
+    {
+      "item": "sr4-enfield-as-7-8ce70b3acc",
+      "sourceArchive": "sr8ce70b3ah.hak",
+      "sourceResource": "sr8ce70b3a_037.tga",
+      "approvedSourceSha256": "78582e78d599b910acee73a66568a26e9ad817a11a6aaf73b8c65e204d459eef",
+      "path": "srn_weapon/sr8ce70b3a_037.tga",
+      "sha256": "78582e78d599b910acee73a66568a26e9ad817a11a6aaf73b8c65e204d459eef",
+      "bytes": 12582956,
+      "resourceType": 3
+    },
+    {
+      "item": "sr4-enfield-as-7-8ce70b3acc",
+      "sourceArchive": "sr8ce70b3ah.hak",
+      "sourceResource": "wbwxh_t_037.mdl",
+      "approvedSourceSha256": "d33b5d8022d6a4bca976cc7af1e712664255ff3b4d7572e6a9de03c5df41b47f",
+      "path": "srn_weapon/wbwxh_t_037.mdl",
+      "sha256": "a237099bf8bc4319815deaced1069de6c35259349f0c212a372bd6701a9890d6",
+      "bytes": 2158708,
+      "resourceType": 2002,
+      "preEffectsSha256": "d33b5d8022d6a4bca976cc7af1e712664255ff3b4d7572e6a9de03c5df41b47f",
+      "firearmEffects": "docs/items/firearm-fx-pilot.md (muzzle flash and casing emitters with their detonate clips)"
+    },
+    {
+      "item": "sr4-enfield-as-7-8ce70b3acc",
+      "sourceArchive": "sr8ce70b3ah.hak",
+      "sourceResource": "sr8ce70b3a_7.uti",
+      "approvedSourceSha256": "07b9aaa976158bbb1e423435dd87430d4ee6c48cc927a5317a947d9499e31fa3",
+      "path": "srn_weapon/sr8ce70b3a_7.uti",
+      "sha256": "07b9aaa976158bbb1e423435dd87430d4ee6c48cc927a5317a947d9499e31fa3",
+      "bytes": 742,
+      "resourceType": 2025
+    },
+    {
+      "item": "sr4-armtech-mgl-12-157fd9e2f8",
+      "sourceArchive": "sr157fd9e2h.hak",
+      "sourceResource": "iwbwxh_t_038.tga",
+      "approvedSourceSha256": "e2b566d659046db18d944cee968dd1cc7b931d1c06effe322c729568748cb282",
+      "path": "srn_weapon/iwbwxh_t_038.tga",
+      "sha256": "e2b566d659046db18d944cee968dd1cc7b931d1c06effe322c729568748cb282",
+      "bytes": 32812,
+      "resourceType": 3
+    },
+    {
+      "item": "sr4-armtech-mgl-12-157fd9e2f8",
+      "sourceArchive": "sr157fd9e2h.hak",
+      "sourceResource": "sr157fd9e2_038.tga",
+      "approvedSourceSha256": "136bd8f93c519b81f68b9421399ed215a077e03119daa085535a356241a6049b",
+      "path": "srn_weapon/sr157fd9e2_038.tga",
+      "sha256": "136bd8f93c519b81f68b9421399ed215a077e03119daa085535a356241a6049b",
+      "bytes": 12582956,
+      "resourceType": 3
+    },
+    {
+      "item": "sr4-armtech-mgl-12-157fd9e2f8",
+      "sourceArchive": "sr157fd9e2h.hak",
+      "sourceResource": "wbwxh_t_038.mdl",
+      "approvedSourceSha256": "65291f7d37003126e5530c215634106b260af47b4f76e00a07a576ccbf18b056",
+      "path": "srn_weapon/wbwxh_t_038.mdl",
+      "sha256": "b2cd3db923704490d7cbef77737068ac49ed901331e5dc4f33fd7e31ce5bef1f",
+      "bytes": 1882880,
+      "resourceType": 2002,
+      "preEffectsSha256": "65291f7d37003126e5530c215634106b260af47b4f76e00a07a576ccbf18b056",
+      "firearmEffects": "docs/items/firearm-fx-pilot.md (muzzle flash and casing emitters with their detonate clips)"
+    },
+    {
+      "item": "sr4-armtech-mgl-12-157fd9e2f8",
+      "sourceArchive": "sr157fd9e2h.hak",
+      "sourceResource": "sr157fd9e2_8.uti",
+      "approvedSourceSha256": "bc5b06ed4022af7b65dfdad7a2bfa79237e46a36b4c288e75e080ef66338c6c9",
+      "path": "srn_weapon/sr157fd9e2_8.uti",
+      "sha256": "bc5b06ed4022af7b65dfdad7a2bfa79237e46a36b4c288e75e080ef66338c6c9",
+      "bytes": 744,
+      "resourceType": 2025
+    },
+    {
+      "item": "sr4-crossbows-light-22034bf2f3",
+      "sourceArchive": "sr22034bf2h.hak",
+      "sourceResource": "iwbwxh_t_039.tga",
+      "approvedSourceSha256": "62328c9614c8e860946486f83fb9d48cd36dce2b4718199b231624e88150e3d9",
+      "path": "srn_weapon/iwbwxh_t_039.tga",
+      "sha256": "62328c9614c8e860946486f83fb9d48cd36dce2b4718199b231624e88150e3d9",
+      "bytes": 32812,
+      "resourceType": 3
+    },
+    {
+      "item": "sr4-crossbows-light-22034bf2f3",
+      "sourceArchive": "sr22034bf2h.hak",
+      "sourceResource": "sr22034bf2_039.tga",
+      "approvedSourceSha256": "3789f398031ccd15a4ef53c457145df5b91d4695ff69ef0818a78d52ab71ccba",
+      "path": "srn_weapon/sr22034bf2_039.tga",
+      "sha256": "3789f398031ccd15a4ef53c457145df5b91d4695ff69ef0818a78d52ab71ccba",
+      "bytes": 12582956,
+      "resourceType": 3
+    },
+    {
+      "item": "sr4-crossbows-light-22034bf2f3",
+      "sourceArchive": "sr22034bf2h.hak",
+      "sourceResource": "wbwxh_t_039.mdl",
+      "approvedSourceSha256": "4a7d1a942e718ba7279a653524bc5a52c5ff084bc8a82d25c99965719182b50b",
+      "path": "srn_weapon/wbwxh_t_039.mdl",
+      "sha256": "4a7d1a942e718ba7279a653524bc5a52c5ff084bc8a82d25c99965719182b50b",
+      "bytes": 2666680,
+      "resourceType": 2002
+    },
+    {
+      "item": "sr4-crossbows-light-22034bf2f3",
+      "sourceArchive": "sr22034bf2h.hak",
+      "sourceResource": "sr22034bf2_9.uti",
+      "approvedSourceSha256": "80afe39850844020370f7751981bf4f6c3ca06f7857bd97d1d6de828061d8bea",
+      "path": "srn_weapon/sr22034bf2_9.uti",
+      "sha256": "80afe39850844020370f7751981bf4f6c3ca06f7857bd97d1d6de828061d8bea",
+      "bytes": 744,
+      "resourceType": 2025
     }
   ],
   "sharedResourceItems": [
@@ -6725,7 +7059,13 @@
     "srbe1ef226h.hak": "64486ff8db8ae79da8bcf127d3827963768fbc7682d090d09969dd458bab351a",
     "srf18f52b3h.hak": "27708a9451368fd17f0887adb0260979736105bbc252e64be7e0fac231e97ea3",
     "srecbfcf53h.hak": "c357ef5092aa6928b4f6f5514310c926413778c06033aba8616960cd86fa30ee",
-    "srecbfcf53m.mod": "13f59df911a531f3e6e9bb6aa61dc8a0feb1f58d41fafb59b8d90708350dd35f"
+    "srecbfcf53m.mod": "13f59df911a531f3e6e9bb6aa61dc8a0feb1f58d41fafb59b8d90708350dd35f",
+    "sr2e8f57aeh.hak": "b82b47948d507763bd771d50b8b8ad8cdc9d35c5d97c5ef8a9d0bdab71bbd752",
+    "sr92491904h.hak": "48fe9190616ce2f5999d43e1b0a0a99a028d814046c10ac5a8ce942d51fe1ab5",
+    "sref531fa2h.hak": "d06f651a815464dec47bd87bd84e14f872a97934097932eb3d95588fc14c8c77",
+    "sr8ce70b3ah.hak": "71c1505843ba1bf7835de12fa5b9b3c89ea32c463246ac2da0fab2b01951abba",
+    "sr157fd9e2h.hak": "9fe15d161d96762738e9db4ed22b494a5bd6add2b3a0beb77a1d4b2e3dbec078",
+    "sr22034bf2h.hak": "042c0e1a116af30c560b30c494543fc402ad8a7ef56f4be5d5bca6eb22688ea2"
   },
   "approvalEvidence": {
     "completedWeaponsSha256": "28da1b6dbcde332078ec2468f5a292d2c89f13735c7a1a2ff7ef1b0d803d8e38",
@@ -6765,7 +7105,9 @@
       "User, 2026-12-10, on the in-game video of the Monofilament Whip with its yellow glowing line and the Weighted Chain with its loose end hanging: \"Approve both\".",
       "User, 2026-12-10, on the finding that the chains of the packed Nunchaku, Kusarigama and Weighted Chain jerk while a character is knocked down: \"fix\".",
       "Weapon wave 9 in-game captures (Super Warhawk, HK-227X, Ares Alpha, SM-4, Knife, Shuriken), 2026-12-10, asked to approve all six looks with the Alpha and SM-4 levelled, approve them as they are, or change something: \"Approve\"",
-      "Weapon wave 10 in-game captures (Streetline Special, Light Fire 70, EX Shocker, Remington 990, White Knight, Boomerang), 2026-12-11, after \"make sure the barrels are all leveled, and no attacks were observable for the boomerang\", asked to approve all six looks or change something: \"Approve all six\""
+      "Weapon wave 10 in-game captures (Streetline Special, Light Fire 70, EX Shocker, Remington 990, White Knight, Boomerang), 2026-12-11, after \"make sure the barrels are all leveled, and no attacks were observable for the boomerang\", asked to approve all six looks or change something: \"Approve all six\"",
+      "Weapon wave 11 in-game captures (Viper Slivergun, Black Scorpion, Panther XXL, Enfield AS-7, MGL-12), 2026-12-16, each gun turned level by its measured firing angle and captured with firing effects on Human male and female, asked to approve the five guns in-game look or say what to change: \"Approve all five\"",
+      "Weapon wave 11 Light Crossbow in-game captures, 2026-12-16 (skinned, string moves; levelled 34 degrees about its grip), Human male and female front, side, idle and firing, asked to approve the in-game look or say what to change: \"Approve the look\""
     ]
   },
   "displayTable": {
@@ -6787,10 +7129,10 @@
     "unrelatedBytesPreserved": true,
     "ordinarySlingCompatibility": "Not newly client-qualified; changes the whole Sling family"
   },
-  "clientReview": "User accepted the original weapon appearances and repaired wave fixture. Long-blade F1 routing and expanded Colt test-motion selection have native/package validation; no new client acceptance is claimed. Production motion overlays are excluded. Vibro Blades — Sword (F2/row 1, appearance 121) and Ares Predator IV (F7/row 61, colour 5, bottom 065) were reviewed in the NWN:EE client on both shipped Human bodies from their private itemkit fixtures (screenshots and logs retained locally); the user approved both visually. This is not production animation, ammunition or exhaustive equipment acceptance. Ceramic Knife (F1/row 22, 111), Extendable Baton (F2/row 1, 171), Tomahawk (F2, 181), Baseball Bat (F4/row 13, 091) and Stun Staff (F5/row 50, 081) were reviewed in the NWN:EE client on both shipped Human bodies from their private itemkit fixtures (scripted captures retained locally); the user approved each visually. This is not production acceptance. Melee wave 1: Survival Knife (F1/row 22, 091), Sword (F2/row 1, 131), Club (F2, 141) and Claymore (F4/row 13, 081) were viewed in the NWN:EE client from their private itemkit fixtures; the user kept each (\"Yes, keep it\"; for the Sword this was its 1.10 m size). Not production acceptance. The Claymore and Club grip-depth departures were hand-fit reviewed on both Human bodies from scripted idle captures of rebuilds of the same fits (Claymore run-fixture-v5 refixture-2 captures-2, Club run-fixture-v2 captures-1); user: \"Hand fit is fine\". Melee wave 3 (Vibro Knife, Rapier, Combat Axe) and the Spear were look-approved by the user from unattended in-client captures on both shipped Human bodies (2026-11-13); not production acceptance. The user approved melee wave 4 (Sai, Mace, Macauitl, Nodachi, Pole Arm) after unattended in-client captures on both shipped Human bodies: \"Approve all five\" (2026-11-14), after the Sai was redone on the user's words \"the side blades fan out too wide\". Not a client-stage receipt or production acceptance. The user approved melee wave 5 (Katar, Tonfa, Telescopic Staff) after unattended in-client captures on both shipped Human bodies: \"Looks good\" (2026-11-14), after the Tonfa was redone on the user's words \"Tonfa is too long and not facing the right direction\" (\"Shorten shaft only (Recommended)\"). Not a client-stage receipt or production acceptance. Approved by the user in chat on 2026-11-15 after unattended in-client captures on both Human bodies: Kris, Jupiter Taser Club and Monofilament Sword (\"Approve all three\"), then the Rattan Stick after it was rebuilt (\"rattan is a little too thick and one of the ends has some mesh and texture defects\", \"3.0 cm (Recommended)\", \"Trim and repaint (Recommended)\"): \"Approve the Rattan\". Firearm wave 1 (2026-11-17): Fichetti Security 600, Yamaha Pulsar, HK MP-5 TX, AK-97 and Defiance T-250 were captured in the client on both Human bodies in their first fits (user: \"Looks good, do effects\"); after the sideways-lean refits of the Fichetti, Pulsar, MP-5 TX and Defiance and the firing effects, Claude fired all five in the firing test module on the Human male, and the user accepted them without a further in-game review (\"accepted, finish everything up\"). The Defiance's muzzle flash was not caught on a frame after its refit. All six captured in the NWN:EE client on the Human male and female bodies (32 of 32 shots each); the four guns fired in one review session with muzzle flash on both bodies and ejected casings (output/itemkit/wave7-review-session-1). Look approval only; no production acceptance. Wave 8 flexible weapons (Nunchaku, Monofilament Whip, Kusarigama, Weighted Chain): shown in the client on the Human male and female idle, walking, running and attacking, as weapon models with their own clips; the user approved all four looks on 2026-12-10, and then the whip with a glowing yellow line and the chain with a hanging loose end. After the first approval the kusarigama shadow wedge was fixed and seen gone in the client, the whip tip rests 12 mm deeper and the nunchaku icon is brighter than in the pictures approved. After the second the knockdown, get-up and dead clips of the three chain weapons were simulated again; the knockdown was seen holding still in the client. Client captures 2026-12-10 on Human male and female: ten shots per weapon, the four guns firing with muzzle flash (casings on the three long guns); the Ares Alpha and SM-4 were then turned level in the hand and captured again. The Shuriken throw itself was not captured. Client captures 2026-12-11 on Human male and female: each weapon at rest, idle and attacking; the five guns firing with muzzle flash (casings on all but the EX Shocker, which shows an electric discharge), each gun turned level in the hand about its grip by its measured firing angle and captured again; the Boomerang captured mid-throw on both bodies.",
+  "clientReview": "User accepted the original weapon appearances and repaired wave fixture. Long-blade F1 routing and expanded Colt test-motion selection have native/package validation; no new client acceptance is claimed. Production motion overlays are excluded. Vibro Blades — Sword (F2/row 1, appearance 121) and Ares Predator IV (F7/row 61, colour 5, bottom 065) were reviewed in the NWN:EE client on both shipped Human bodies from their private itemkit fixtures (screenshots and logs retained locally); the user approved both visually. This is not production animation, ammunition or exhaustive equipment acceptance. Ceramic Knife (F1/row 22, 111), Extendable Baton (F2/row 1, 171), Tomahawk (F2, 181), Baseball Bat (F4/row 13, 091) and Stun Staff (F5/row 50, 081) were reviewed in the NWN:EE client on both shipped Human bodies from their private itemkit fixtures (scripted captures retained locally); the user approved each visually. This is not production acceptance. Melee wave 1: Survival Knife (F1/row 22, 091), Sword (F2/row 1, 131), Club (F2, 141) and Claymore (F4/row 13, 081) were viewed in the NWN:EE client from their private itemkit fixtures; the user kept each (\"Yes, keep it\"; for the Sword this was its 1.10 m size). Not production acceptance. The Claymore and Club grip-depth departures were hand-fit reviewed on both Human bodies from scripted idle captures of rebuilds of the same fits (Claymore run-fixture-v5 refixture-2 captures-2, Club run-fixture-v2 captures-1); user: \"Hand fit is fine\". Melee wave 3 (Vibro Knife, Rapier, Combat Axe) and the Spear were look-approved by the user from unattended in-client captures on both shipped Human bodies (2026-11-13); not production acceptance. The user approved melee wave 4 (Sai, Mace, Macauitl, Nodachi, Pole Arm) after unattended in-client captures on both shipped Human bodies: \"Approve all five\" (2026-11-14), after the Sai was redone on the user's words \"the side blades fan out too wide\". Not a client-stage receipt or production acceptance. The user approved melee wave 5 (Katar, Tonfa, Telescopic Staff) after unattended in-client captures on both shipped Human bodies: \"Looks good\" (2026-11-14), after the Tonfa was redone on the user's words \"Tonfa is too long and not facing the right direction\" (\"Shorten shaft only (Recommended)\"). Not a client-stage receipt or production acceptance. Approved by the user in chat on 2026-11-15 after unattended in-client captures on both Human bodies: Kris, Jupiter Taser Club and Monofilament Sword (\"Approve all three\"), then the Rattan Stick after it was rebuilt (\"rattan is a little too thick and one of the ends has some mesh and texture defects\", \"3.0 cm (Recommended)\", \"Trim and repaint (Recommended)\"): \"Approve the Rattan\". Firearm wave 1 (2026-11-17): Fichetti Security 600, Yamaha Pulsar, HK MP-5 TX, AK-97 and Defiance T-250 were captured in the client on both Human bodies in their first fits (user: \"Looks good, do effects\"); after the sideways-lean refits of the Fichetti, Pulsar, MP-5 TX and Defiance and the firing effects, Claude fired all five in the firing test module on the Human male, and the user accepted them without a further in-game review (\"accepted, finish everything up\"). The Defiance's muzzle flash was not caught on a frame after its refit. All six captured in the NWN:EE client on the Human male and female bodies (32 of 32 shots each); the four guns fired in one review session with muzzle flash on both bodies and ejected casings (output/itemkit/wave7-review-session-1). Look approval only; no production acceptance. Wave 8 flexible weapons (Nunchaku, Monofilament Whip, Kusarigama, Weighted Chain): shown in the client on the Human male and female idle, walking, running and attacking, as weapon models with their own clips; the user approved all four looks on 2026-12-10, and then the whip with a glowing yellow line and the chain with a hanging loose end. After the first approval the kusarigama shadow wedge was fixed and seen gone in the client, the whip tip rests 12 mm deeper and the nunchaku icon is brighter than in the pictures approved. After the second the knockdown, get-up and dead clips of the three chain weapons were simulated again; the knockdown was seen holding still in the client. Client captures 2026-12-10 on Human male and female: ten shots per weapon, the four guns firing with muzzle flash (casings on the three long guns); the Ares Alpha and SM-4 were then turned level in the hand and captured again. The Shuriken throw itself was not captured. Client captures 2026-12-11 on Human male and female: each weapon at rest, idle and attacking; the five guns firing with muzzle flash (casings on all but the EX Shocker, which shows an electric discharge), each gun turned level in the hand about its grip by its measured firing angle and captured again; the Boomerang captured mid-throw on both bodies. Client captures 2026-12-16 on Human male and female (frame limiter 200, keyholing off, fog clip 9999): each gun standing, idle and firing with muzzle flash (casings on all but the MGL-12, a revolving grenade launcher), each gun turned level in the hand about its grip by its measured firing angle and captured again. Client captures 2026-12-16 on Human male and female (frame limiter 200, keyholing off, fog clip 9999), wave11-review-session-8: standing, idle, attacks and firing with the stock xbowshot (limbs flex, string released and re-cocked by the approved skinned motion, \"Yes\" 2026-12-16); barrel turned 34 degrees down about the rifle grip after session 7 showed it pointing up, level on both bodies; bolt leaves along the barrel.",
   "smgOnHold": false,
   "productionDeploymentPerformed": false,
-  "blueprintPublicationPolicy": "Approved wave blueprints unchanged. Cougar long blade: BaseItem 0->22 and three part bytes 71->81 only; equal-length model aliases preserve all corner attributes. Legacy model/icon resources remain. New F1 icons fit the existing silhouette into32x32. The Vibro sword and Ares Predator IV blueprints and resources are byte-identical to their accepted itemkit packages; F2 MaxRange 111->121 and Sling MaxRange 52->65 only extend the appearance picker. The five wave-2 melee blueprints and resources are byte-identical to their reviewed itemkit packages; F1 MaxRange 100->111 and F2 MaxRange 121->181 only extend the appearance picker. The four wave-1 melee blueprints and resources are byte-identical to the native packages and fixture modules of the runs the user approved; no table change. Vibro Blades Knife, Rapier, Combat Axe, Spear: blueprints and resources byte-identical to the approved itemkit packages; row 1 MaxRange 181->191; row 13 MaxRange 100->101; row 22 MaxRange 111->121. Sai, Mace, Macauitl, Nodachi, Pole Arm: blueprints and resources byte-identical to the approved itemkit packages; row 1 MaxRange 191->211; row 13 MaxRange 101->111; row 22 MaxRange 121->131. Katar, Tonfa, Telescopic Staff: blueprints and resources byte-identical to the approved itemkit packages; row 1 MaxRange 211->221; row 22 MaxRange 131->141; row 50 MaxRange 100->101. Kris, Monofilament Sword, Jupiter Taser Club, Rattan Stick: blueprints and resources byte-identical to the approved itemkit packages; row 1 MaxRange 221->231; row 22 MaxRange 141->151. Fichetti Security 600, Yamaha Pulsar, HK MP-5 TX, AK-97, Defiance T-250: blueprints and resources byte-identical to the approved itemkit packages (Fichetti Security 600, Yamaha Pulsar, HK MP-5 TX, AK-97, Defiance T-250: the shown model ships as its firing-effect build, the package model kept as preEffectsSha256); row 61 MaxRange 65->77. Victorinox Memory Blade, AZ-150 Stun Baton, Colt Manhunter, Steyr TMP, Uzi IV, FN HAR: blueprints and resources byte-identical to the approved itemkit packages (Colt Manhunter, Steyr TMP, Uzi IV, FN HAR: the shown model ships as its firing-effect build, the package model kept as preEffectsSha256); row 22 MaxRange 151->161; row 61 MaxRange 77->99; AZ-150 Stun Baton replaces base-game wswls_b_091.mdl, wswls_m_091.mdl, wswls_t_091.mdl; its blueprint's LocalizedName is corrected from the package's slug-made \"Az 150 Stun Baton\" to the catalog's \"AZ-150 Stun Baton\" (same length, the only byte change; user 2026-12-09 \"Rename it in 248\"). Nunchaku, Monofilament Whip, Kusarigama, Weighted Chain: blueprints and resources byte-identical to the approved itemkit packages; row 1 MaxRange 231->241. Ruger Super Warhawk, HK-227X, Ares Alpha, Ranger Arms SM-4, Knife, Shuriken: blueprints and resources byte-identical to the approved itemkit packages (Ruger Super Warhawk, HK-227X, Ares Alpha, Ranger Arms SM-4: the shown model ships as its firing-effect build, the package model kept as preEffectsSha256); row 22 MaxRange 161->171. Streetline Special, Ares Light Fire 70, Defiance EX Shocker, Remington 990, Ingram White Knight, Boomerang: blueprints and resources byte-identical to the approved itemkit packages (Streetline Special, Ares Light Fire 70, Defiance EX Shocker, Remington 990, Ingram White Knight: the shown model ships as its firing-effect build, the package model kept as preEffectsSha256); no table change.",
+  "blueprintPublicationPolicy": "Approved wave blueprints unchanged. Cougar long blade: BaseItem 0->22 and three part bytes 71->81 only; equal-length model aliases preserve all corner attributes. Legacy model/icon resources remain. New F1 icons fit the existing silhouette into32x32. The Vibro sword and Ares Predator IV blueprints and resources are byte-identical to their accepted itemkit packages; F2 MaxRange 111->121 and Sling MaxRange 52->65 only extend the appearance picker. The five wave-2 melee blueprints and resources are byte-identical to their reviewed itemkit packages; F1 MaxRange 100->111 and F2 MaxRange 121->181 only extend the appearance picker. The four wave-1 melee blueprints and resources are byte-identical to the native packages and fixture modules of the runs the user approved; no table change. Vibro Blades Knife, Rapier, Combat Axe, Spear: blueprints and resources byte-identical to the approved itemkit packages; row 1 MaxRange 181->191; row 13 MaxRange 100->101; row 22 MaxRange 111->121. Sai, Mace, Macauitl, Nodachi, Pole Arm: blueprints and resources byte-identical to the approved itemkit packages; row 1 MaxRange 191->211; row 13 MaxRange 101->111; row 22 MaxRange 121->131. Katar, Tonfa, Telescopic Staff: blueprints and resources byte-identical to the approved itemkit packages; row 1 MaxRange 211->221; row 22 MaxRange 131->141; row 50 MaxRange 100->101. Kris, Monofilament Sword, Jupiter Taser Club, Rattan Stick: blueprints and resources byte-identical to the approved itemkit packages; row 1 MaxRange 221->231; row 22 MaxRange 141->151. Fichetti Security 600, Yamaha Pulsar, HK MP-5 TX, AK-97, Defiance T-250: blueprints and resources byte-identical to the approved itemkit packages (Fichetti Security 600, Yamaha Pulsar, HK MP-5 TX, AK-97, Defiance T-250: the shown model ships as its firing-effect build, the package model kept as preEffectsSha256); row 61 MaxRange 65->77. Victorinox Memory Blade, AZ-150 Stun Baton, Colt Manhunter, Steyr TMP, Uzi IV, FN HAR: blueprints and resources byte-identical to the approved itemkit packages (Colt Manhunter, Steyr TMP, Uzi IV, FN HAR: the shown model ships as its firing-effect build, the package model kept as preEffectsSha256); row 22 MaxRange 151->161; row 61 MaxRange 77->99; AZ-150 Stun Baton replaces base-game wswls_b_091.mdl, wswls_m_091.mdl, wswls_t_091.mdl; its blueprint's LocalizedName is corrected from the package's slug-made \"Az 150 Stun Baton\" to the catalog's \"AZ-150 Stun Baton\" (same length, the only byte change; user 2026-12-09 \"Rename it in 248\"). Nunchaku, Monofilament Whip, Kusarigama, Weighted Chain: blueprints and resources byte-identical to the approved itemkit packages; row 1 MaxRange 231->241. Ruger Super Warhawk, HK-227X, Ares Alpha, Ranger Arms SM-4, Knife, Shuriken: blueprints and resources byte-identical to the approved itemkit packages (Ruger Super Warhawk, HK-227X, Ares Alpha, Ranger Arms SM-4: the shown model ships as its firing-effect build, the package model kept as preEffectsSha256); row 22 MaxRange 161->171. Streetline Special, Ares Light Fire 70, Defiance EX Shocker, Remington 990, Ingram White Knight, Boomerang: blueprints and resources byte-identical to the approved itemkit packages (Streetline Special, Ares Light Fire 70, Defiance EX Shocker, Remington 990, Ingram White Knight: the shown model ships as its firing-effect build, the package model kept as preEffectsSha256); no table change. Ares Viper Slivergun, Ceska Black Scorpion, Panther XXL, Enfield AS-7, ArmTech MGL-12: blueprints and resources byte-identical to the approved itemkit packages (Ares Viper Slivergun, Ceska Black Scorpion, Panther XXL, Enfield AS-7, ArmTech MGL-12: the shown model ships as its firing-effect build, the package model kept as preEffectsSha256); no table change. Light Crossbow: blueprints and resources byte-identical to the approved itemkit packages; no table change.",
   "additionalDisplayRows": [
     {
       "baseItem": 1,

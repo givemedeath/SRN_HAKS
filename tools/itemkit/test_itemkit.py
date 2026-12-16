@@ -183,8 +183,8 @@ class ContractTests(Fixture):
         self.assertNotIn(str(background.resolve()),paths)
         self.assertNotIn(str(unet.resolve()),paths)
     def test_trial_initialization_never_overwrites_history(self):
-        path=self.root/'trial.json';initialize_trial(path,'trial','User authorized five attempts per model')
-        self.assertEqual(read(path)['itemTrial']['maximumGeometryAttempts'],5)
+        path=self.root/'trial.json';initialize_trial(path,'trial','User authorized ten attempts per model')
+        self.assertEqual(read(path)['itemTrial']['maximumGeometryAttempts'],10)
         with self.assertRaises(FileExistsError):initialize_trial(path,'replacement','Do not reset')
     def test_review_requires_measured_reference_landmarks(self):
         self.data['approval']['inputReviewComplete'] = True; write(self.path, self.data)

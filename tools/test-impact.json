@@ -7011,6 +7011,7 @@
     "tools/envkit/checks.py": [
       "srn_2da",
       "srn_envprop",
+      "srn_placeable",
       "srn_t_common"
     ],
     "tools/envkit/library.py": [
@@ -7023,6 +7024,7 @@
     ],
     "tools/envkit/test_checks.py": [
       "srn_envprop",
+      "srn_placeable",
       "srn_t_common",
       "srn_t_dgt04"
     ],

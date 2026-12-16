@@ -147,8 +147,14 @@ def preparation_runtime(client, local):
 
 
 
+# Shared ledger ceiling across every model (user 2026-12-15: "Double the limits", 100 -> 200).
+GENERATION_CEILING = 200
+# Per-model item trial limits a ledger may carry; each upgrade is an audited set-trial-limit migration.
+ITEM_TRIAL_LIMITS = {2: 'Two', 5: 'Five', 10: 'Ten'}
+
+
 def initialize_ledger(path, count, evidence):
-    require(type(count) is int and 0 <= count <= 100 and evidence.strip(), 'Reconciled generation count and evidence required')
+    require(type(count) is int and 0 <= count <= GENERATION_CEILING and evidence.strip(), 'Reconciled generation count and evidence required')
     write(path, {'schemaVersion':1,'priorGenerationAttempts':count,'reconciliation':evidence,'jobs':[]}, fresh=True)
 
 
@@ -161,8 +167,8 @@ def trial_subject(state, prepared, local, ledger):
     if not (policy or subject or item_graph or local.get('itemTrialId')): return None
     require(isinstance(policy,dict) and policy.get('id')==local.get('itemTrialId')
             and type(policy.get('maximumGeometryAttempts')) is int
-            and policy['maximumGeometryAttempts'] in (2,5),
-            'Bind the authorized two-attempt or five-attempt item trial ledger')
+            and policy['maximumGeometryAttempts'] in ITEM_TRIAL_LIMITS,
+            'Bind an authorized two-, five- or ten-attempt item trial ledger')
     require(Path(local.get('submissionLedger','')).resolve()==Path(ledger).resolve(), 'Use the bound item trial ledger')
     require(isinstance(subject,dict) and set(subject)=={'id','referenceSha256'}
             and isinstance(subject['id'],str) and bool(subject['id'])
@@ -181,7 +187,7 @@ def trial_subject(state, prepared, local, ledger):
         if ids==aliases and hashes==references: break
         aliases,references=ids,hashes
     maximum=policy['maximumGeometryAttempts']
-    label='Two' if maximum==2 else 'Five'
+    label=ITEM_TRIAL_LIMITS[maximum]
     require(prepared['stage']!='geometry' or len(matched)<maximum,
             label+' generation attempts reached for this model in the item trial')
     return dict(subject)
@@ -290,7 +296,7 @@ def submit(client, ledger, prepared, output, *, runtime_identity=None, bindings_
         require(not any(j['state'] in ('intent','submitted','timed-out') for j in state['jobs']), 'Reconcile the outstanding job first')
         require(client.idle(), 'Shared queue is busy; leave its jobs untouched')
         count = state['priorGenerationAttempts'] + sum(j['stage']=='geometry' and j['state']!='preflight-rejected' for j in state['jobs'])
-        require(prepared['stage'] != 'geometry' or count < 100, '100 generation attempts reached')
+        require(prepared['stage'] != 'geometry' or count < GENERATION_CEILING, f'{GENERATION_CEILING} generation attempts reached')
         subject=trial_subject(state,prepared,read(bindings_path),ledger)
         token = prepared['token']
         require(not any(j['token']==token for j in state['jobs']), 'This prepared request was already submitted')

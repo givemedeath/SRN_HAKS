@@ -50,8 +50,8 @@ Single-finish `render` and existing CLI defaults remain compatible.
    effective contract with a small native fixture before expensive generation.
 2. Review smooth clay and detailed colour images together: framing, alpha edges,
    tip/muzzle, structural members and intentional openings. Do not infer quality
-   from source pixel dimensions alone. Keep the frozen sampler and five-attempt
-   ledger; reconcile uncertain jobs before a retry.
+   from source pixel dimensions alone. Keep the frozen sampler and the per-model
+   attempt limit in the trial ledger (ten since 2026-12-15); reconcile uncertain jobs before a retry.
 3. Review geometry before saved-shape appearance. Then inspect the actual
    per-pixel original-frame donor bake; a vertex preview is not a texture gate.
 4. Fit early to the correct grip authority: Cougar for melee, approved Colt for
@@ -145,7 +145,7 @@ item's reported elapsed time. Reuse its qualified adapter on subsequent items.
 - Limit working repair to one bounded method and ten minutes of recovery per
   item. A failed construction gate triggers the next permitted geometry attempt
   or an explicit resumable failure; do not chain whole-mesh wrap/voxel experiments.
-  Preserve the five-attempt ceiling and reconcile uncertain submissions first.
+  Preserve the per-model attempt ceiling (ten since 2026-12-15) and reconcile uncertain submissions first.
 - During GPU execution prepare the next independent CPU operation. Reuse exact
   accepted source, fit, donor and carrier evidence with fresh byte checks. Run one
   complete stage review and only affected tests, then finish the item.
