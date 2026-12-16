@@ -1,0 +1,9 @@
+{
+  "set": "warpdrive-campus",
+  "prefix": "warpdrive",
+  "props": {
+    "reception-desk": {
+      "triangles": 8000
+    }
+  }
+}

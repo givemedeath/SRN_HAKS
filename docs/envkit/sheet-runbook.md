@@ -458,6 +458,20 @@ a placeable (`…x`). What they taught:
   model to its stated height, and a desk drawn with monitors on it came out half as large again (PR 270, 2026-12-16;
   `test_blocks` holds the set to it). A frame, gantry or portal states `"walkUnder": true`, or its posts as `blocks`
   where its lintel is under head height, or it shuts the way through it; a prop with `lift` states `"hung": true`.
+  A side or top that is no plain rectangle (a counter before a wall, legs, a post on a base) is drawn over an outline
+  made from the boxes, attached as a third image, so each box finds its own paint; a drawing is of the boxes and its
+  `corners` are the whole elevation's, worked out from where the boxes lie in it.
+- **Before a batch goes to Meshy, audit it** (user, 2026-12-16: "I don't want to waste meshy credits on things we
+  don't actually need or that have already been completed"). Map every catalogued prop back to its sheet asset, put
+  the batch's drawings side by side, and sort them: what is flat stays as built, what is a box or a few (a cabinet, an
+  enclosed booth, a table of a top and four legs) is built with side and top drawings, and only what has open
+  shelves, curves or things standing on it is generated. Forty props listed for Meshy came to eighteen sent.
+- **An enclosed reception desk is an alcove, not a counter against a wall** (user, 2026-12-16: "enclosed alcoves with
+  room for chairs and npc's inside"). Build it 3 m deep: a 0.7 m counter, 2 m of clear floor, end walls, the logo wall
+  at the back and the roof over all, and state the counter and the walls as its `blocks`, or the whole footprint is
+  shut and nothing can be placed inside. Give it a plain `rear`, or the logo reads mirrored on its back. A lit box of
+  such a prop lies on the face that carries the paint (the roof's and counter's fronts, the back wall's face), not
+  through the whole depth.
 - **A building with its ridge along its length is a shed lying sideways.** The builder's ridge runs from front to
   rear, so a long range under a pitched roof (the Nexus academy wing, 2026-12-15) states its gable ends as `front` and
   `rear` and its long wall as `side`: one drawing paints both long walls, mirrored on the far one, so the entrance

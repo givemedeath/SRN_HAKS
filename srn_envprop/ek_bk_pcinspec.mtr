@@ -6,3 +6,7 @@ texture2 ek_bk_pcinspec_s
 texture3 ek_bk_pcinspec_r
 texture4 null
 texture5 ek_bk_pcinspec_i
+// screens move: tools/tilekit/motion.py
+customshaderVS vslit_sm_nm
+customshaderFS srn_screenp_fs
+parameter float ScreenHow0 1.0 1.19 30.0 1.0

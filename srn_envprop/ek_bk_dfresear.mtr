@@ -5,4 +5,8 @@ texture1 ek_bk_dfresear_n
 texture2 ek_bk_dfresear_s
 texture3 ek_bk_dfresear_r
 texture4 null
-texture5 null
+texture5 ek_bk_dfresear_i
+// screens move: tools/tilekit/motion.py
+customshaderVS vslit_sm_nm
+customshaderFS srn_screenp_fs
+parameter float ScreenHow0 1.0 1.19 30.0 1.0

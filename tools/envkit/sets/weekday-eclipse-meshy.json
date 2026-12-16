@@ -1,0 +1,9 @@
+{
+  "set": "weekday-eclipse",
+  "prefix": "weekday",
+  "props": {
+    "hostess-podium": {
+      "triangles": 8000
+    }
+  }
+}

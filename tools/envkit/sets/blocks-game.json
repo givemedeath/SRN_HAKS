@@ -339,18 +339,6 @@
     "light": null
    }
   },
-  "ek_bk_sd_exam": {
-   "source": "built/street-doc-exam-table",
-   "height": 0.718,
-   "colour": 1024,
-   "measuredAt": 0.718,
-   "placeable": {
-    "label": "Street Doc, Exam Table",
-    "sound": 28,
-    "category": 218,
-    "light": null
-   }
-  },
   "ek_bk_cas_lane": {
    "source": "built/cas-lane-sign",
    "height": 5.5,
@@ -1214,9 +1202,9 @@
   },
   "ek_bk_sdcoffee": {
    "source": "built/street-doc--coffee-table",
-   "height": 0.3799,
+   "height": 0.4347,
    "colour": 1024,
-   "measuredAt": 0.3799,
+   "measuredAt": 0.4347,
    "placeable": {
     "label": "Street Doc, Coffee Table",
     "sound": 28,
@@ -1233,196 +1221,6 @@
     "label": "Aztechnology Compound, Warning Barrier",
     "sound": 28,
     "category": 211,
-    "light": null
-   }
-  },
-  "ek_bk_cideskte": {
-   "source": "built/casquilho-imports--desk-terminal",
-   "height": 1.25,
-   "colour": 1024,
-   "lit": [
-    {
-     "part": "screen",
-     "box": [
-      [
-       -0.494,
-       -0.462,
-       0.691
-      ],
-      [
-       0.5,
-       0.462,
-       1.23
-      ]
-     ],
-     "value": 0.5,
-     "saturation": 0.4
-    }
-   ],
-   "measuredAt": 1.25,
-   "placeable": {
-    "label": "Casquilho Imports, Desk Terminal",
-    "sound": 28,
-    "category": 218,
-    "light": null
-   }
-  },
-  "ek_bk_dfresear": {
-   "source": "built/draco-foundation--research-desk",
-   "height": 0.8765,
-   "colour": 1024,
-   "measuredAt": 0.8765,
-   "placeable": {
-    "label": "Draco Foundation, Research Desk",
-    "sound": 28,
-    "category": 218,
-    "light": null
-   }
-  },
-  "ek_bk_mfcontro": {
-   "source": "built/mesametric-facility--control-console",
-   "height": 1.3,
-   "colour": 1024,
-   "lit": [
-    {
-     "part": "screen",
-     "box": [
-      [
-       0.121,
-       -0.461,
-       0.831
-      ],
-      [
-       0.628,
-       0.461,
-       1.216
-      ]
-     ],
-     "value": 0.5,
-     "saturation": 0.4
-    },
-    {
-     "part": "screen",
-     "box": [
-      [
-       -0.441,
-       -0.461,
-       0.965
-      ],
-      [
-       0.008,
-       0.461,
-       1.254
-      ]
-     ],
-     "value": 0.5,
-     "saturation": 0.4
-    },
-    {
-     "part": "screen",
-     "box": [
-      [
-       0.105,
-       -0.461,
-       0.831
-      ],
-      [
-       0.414,
-       0.461,
-       1.007
-      ]
-     ],
-     "value": 0.5,
-     "saturation": 0.4
-    },
-    {
-     "part": "screen",
-     "box": [
-      [
-       0.239,
-       -0.461,
-       1.131
-      ],
-      [
-       0.628,
-       0.461,
-       1.286
-      ]
-     ],
-     "value": 0.5,
-     "saturation": 0.4
-    },
-    {
-     "part": "screen",
-     "box": [
-      [
-       0.019,
-       -0.461,
-       0.949
-      ],
-      [
-       0.222,
-       0.461,
-       1.162
-      ]
-     ],
-     "value": 0.5,
-     "saturation": 0.4
-    }
-   ],
-   "measuredAt": 1.3,
-   "placeable": {
-    "label": "Mesametric Facility, Control Console",
-    "sound": 28,
-    "category": 218,
-    "light": null
-   }
-  },
-  "ek_bk_sdmedica": {
-   "source": "built/street-doc--medical-console",
-   "height": 1.3,
-   "colour": 1024,
-   "lit": [
-    {
-     "part": "screen",
-     "box": [
-      [
-       -0.018,
-       -0.462,
-       0.841
-      ],
-      [
-       0.674,
-       0.462,
-       1.302
-      ]
-     ],
-     "value": 0.5,
-     "saturation": 0.4
-    },
-    {
-     "part": "screen",
-     "box": [
-      [
-       -0.668,
-       -0.462,
-       0.841
-      ],
-      [
-       0.002,
-       0.462,
-       1.302
-      ]
-     ],
-     "value": 0.5,
-     "saturation": 0.4
-    }
-   ],
-   "measuredAt": 1.3,
-   "placeable": {
-    "label": "Street Doc, Medical Console",
-    "sound": 28,
-    "category": 218,
     "light": null
    }
   },
@@ -2842,36 +2640,6 @@
     }
    }
   },
-  "ek_bk_dfexecut": {
-   "source": "built/draco-foundation--executive-desk",
-   "height": 1.05,
-   "colour": 1024,
-   "lit": [
-    {
-     "part": "lamp",
-     "box": [
-      [
-       0.388,
-       -0.546,
-       0.459
-      ],
-      [
-       1.292,
-       0.546,
-       0.7
-      ]
-     ],
-     "value": 0.5
-    }
-   ],
-   "measuredAt": 1.05,
-   "placeable": {
-    "label": "Draco Foundation, Executive Desk",
-    "sound": 28,
-    "category": 218,
-    "light": null
-   }
-  },
   "ek_bk_fcrecord": {
    "source": "built/focused-consulting--records-cabinet",
    "height": 1.6,
@@ -2997,52 +2765,6 @@
       2.56
      ]
     }
-   }
-  },
-  "ek_bk_esgearbe": {
-   "source": "built/eagle-security--gear-bench",
-   "height": 2.3,
-   "colour": 1024,
-   "lit": [
-    {
-     "part": "lamp",
-     "box": [
-      [
-       -1.391,
-       -0.456,
-       0.586
-      ],
-      [
-       1.391,
-       0.456,
-       0.887
-      ]
-     ],
-     "value": 0.5
-    },
-    {
-     "part": "lamp",
-     "box": [
-      [
-       -0.731,
-       -0.456,
-       1.96
-      ],
-      [
-       0.754,
-       0.456,
-       2.316
-      ]
-     ],
-     "value": 0.5
-    }
-   ],
-   "measuredAt": 2.3,
-   "placeable": {
-    "label": "Eagle Security, Gear Bench",
-    "sound": 28,
-    "category": 218,
-    "light": null
    }
   },
   "ek_bk_fcglassd": {
@@ -4188,18 +3910,6 @@
     "light": null
    }
   },
-  "ek_bk_aprecept": {
-   "source": "built/apex-plasmids--reception-desk",
-   "height": 1.15,
-   "colour": 1024,
-   "measuredAt": 1.15,
-   "placeable": {
-    "label": "Apex Plasmids, Reception Desk",
-    "sound": 28,
-    "category": 218,
-    "light": null
-   }
-  },
   "ek_bk_acrecept": {
    "source": "built/aztechnology-compound--reception-desk",
    "height": 2.8,
@@ -4210,18 +3920,81 @@
     "sound": 28,
     "category": 218,
     "light": null
-   }
-  },
-  "ek_bk_chchecki": {
-   "source": "built/coffin-hotel--check-in-desk",
-   "height": 0.7805,
-   "colour": 1024,
-   "measuredAt": 0.7805,
-   "placeable": {
-    "label": "Coffin Hotel, Check In Desk",
-    "sound": 28,
-    "category": 218
-   }
+   },
+   "blocks": [
+    [
+     [
+      -1.67,
+      0.8
+     ],
+     [
+      1.67,
+      0.8
+     ],
+     [
+      1.67,
+      1.5
+     ],
+     [
+      -1.67,
+      1.5
+     ]
+    ],
+    [
+     [
+      -1.647,
+      -1.5
+     ],
+     [
+      1.647,
+      -1.5
+     ],
+     [
+      1.647,
+      -1.2
+     ],
+     [
+      -1.647,
+      -1.2
+     ]
+    ],
+    [
+     [
+      1.397,
+      -1.2
+     ],
+     [
+      1.647,
+      -1.2
+     ],
+     [
+      1.647,
+      0.8
+     ],
+     [
+      1.397,
+      0.8
+     ]
+    ],
+    [
+     [
+      -1.647,
+      -1.2
+     ],
+     [
+      -1.397,
+      -1.2
+     ],
+     [
+      -1.397,
+      0.8
+     ],
+     [
+      -1.647,
+      0.8
+     ]
+    ]
+   ]
   },
   "ek_bk_esrecept": {
    "source": "built/eagle-security--reception-desk",
@@ -4233,7 +4006,81 @@
     "sound": 28,
     "category": 218,
     "light": null
-   }
+   },
+   "blocks": [
+    [
+     [
+      -2.835,
+      0.8
+     ],
+     [
+      2.835,
+      0.8
+     ],
+     [
+      2.835,
+      1.5
+     ],
+     [
+      -2.835,
+      1.5
+     ]
+    ],
+    [
+     [
+      -2.667,
+      -1.5
+     ],
+     [
+      2.669,
+      -1.5
+     ],
+     [
+      2.669,
+      -1.2
+     ],
+     [
+      -2.667,
+      -1.2
+     ]
+    ],
+    [
+     [
+      2.419,
+      -1.2
+     ],
+     [
+      2.669,
+      -1.2
+     ],
+     [
+      2.669,
+      0.8
+     ],
+     [
+      2.419,
+      0.8
+     ]
+    ],
+    [
+     [
+      -2.667,
+      -1.2
+     ],
+     [
+      -2.417,
+      -1.2
+     ],
+     [
+      -2.417,
+      0.8
+     ],
+     [
+      -2.667,
+      0.8
+     ]
+    ]
+   ]
   },
   "ek_bk_fcrecept": {
    "source": "built/focused-consulting--reception-desk",
@@ -4241,97 +4088,145 @@
    "colour": 1024,
    "lit": [
     {
-     "part": "lamp",
+     "part": "lamp 0 at wall",
      "box": [
       [
        -1.61,
-       -0.99,
+       -1.3,
        1.298
       ],
       [
        0.346,
-       0.99,
+       -1.1,
        2.346
       ]
      ],
      "value": 0.5
     },
     {
-     "part": "lamp",
+     "part": "lamp 1 at wall",
      "box": [
       [
        0.12,
-       -0.99,
+       -1.3,
        1.321
       ],
       [
        1.588,
-       0.99,
+       -1.1,
        2.346
       ]
      ],
      "value": 0.5
     },
     {
-     "part": "lamp",
+     "part": "lamp 2 at counter",
      "box": [
       [
        -0.568,
-       -0.99,
+       1.4,
        0.032
       ],
       [
        0.612,
-       0.99,
+       1.6,
        0.902
       ]
      ],
      "value": 0.5
     },
     {
-     "part": "lamp",
+     "part": "lamp 3 at roof",
      "box": [
       [
        -0.745,
-       -0.99,
+       1.4,
+       2.521
+      ],
+      [
+       0.789,
+       1.6,
+       2.724
+      ]
+     ],
+     "value": 0.5
+    },
+    {
+     "part": "lamp 3 at wall",
+     "box": [
+      [
+       -0.745,
+       -1.3,
        2.254
       ],
       [
        0.789,
-       0.99,
+       -1.1,
+       2.521
+      ]
+     ],
+     "value": 0.5
+    },
+    {
+     "part": "lamp 4 at roof",
+     "box": [
+      [
+       1.252,
+       1.4,
+       2.521
+      ],
+      [
+       2.454,
+       1.6,
        2.724
       ]
      ],
      "value": 0.5
     },
     {
-     "part": "lamp",
+     "part": "lamp 4 at wall",
      "box": [
       [
        1.252,
-       -0.99,
+       -1.3,
        2.254
       ],
       [
        2.454,
-       0.99,
+       -1.1,
+       2.521
+      ]
+     ],
+     "value": 0.5
+    },
+    {
+     "part": "lamp 5 at roof",
+     "box": [
+      [
+       -2.431,
+       1.4,
+       2.521
+      ],
+      [
+       -1.23,
+       1.6,
        2.724
       ]
      ],
      "value": 0.5
     },
     {
-     "part": "lamp",
+     "part": "lamp 5 at wall",
      "box": [
       [
        -2.431,
-       -0.99,
+       -1.3,
        2.254
       ],
       [
        -1.23,
-       0.99,
-       2.724
+       -1.1,
+       2.521
       ]
      ],
      "value": 0.5
@@ -4343,7 +4238,81 @@
     "sound": 28,
     "category": 218,
     "light": null
-   }
+   },
+   "blocks": [
+    [
+     [
+      -2.84,
+      0.8
+     ],
+     [
+      2.84,
+      0.8
+     ],
+     [
+      2.84,
+      1.5
+     ],
+     [
+      -2.84,
+      1.5
+     ]
+    ],
+    [
+     [
+      -2.805,
+      -1.5
+     ],
+     [
+      2.815,
+      -1.5
+     ],
+     [
+      2.815,
+      -1.2
+     ],
+     [
+      -2.805,
+      -1.2
+     ]
+    ],
+    [
+     [
+      2.565,
+      -1.2
+     ],
+     [
+      2.815,
+      -1.2
+     ],
+     [
+      2.815,
+      0.8
+     ],
+     [
+      2.565,
+      0.8
+     ]
+    ],
+    [
+     [
+      -2.805,
+      -1.2
+     ],
+     [
+      -2.555,
+      -1.2
+     ],
+     [
+      -2.555,
+      0.8
+     ],
+     [
+      -2.805,
+      0.8
+     ]
+    ]
+   ]
   },
   "ek_bk_kerecept": {
    "source": "built/knight-errant-post--reception-desk",
@@ -4351,32 +4320,32 @@
    "colour": 1024,
    "lit": [
     {
-     "part": "lamp",
+     "part": "lamp 0 at counter",
      "box": [
       [
        1.367,
-       -0.994,
+       1.4,
        0.416
       ],
       [
        2.998,
-       0.994,
+       1.6,
        0.916
       ]
      ],
      "value": 0.5
     },
     {
-     "part": "lamp",
+     "part": "lamp 1 at counter",
      "box": [
       [
        -2.998,
-       -0.994,
+       1.4,
        0.416
       ],
       [
        -1.367,
-       0.994,
+       1.6,
        0.916
       ]
      ],
@@ -4389,7 +4358,81 @@
     "sound": 28,
     "category": 218,
     "light": null
-   }
+   },
+   "blocks": [
+    [
+     [
+      -2.895,
+      0.8
+     ],
+     [
+      2.895,
+      0.8
+     ],
+     [
+      2.895,
+      1.5
+     ],
+     [
+      -2.895,
+      1.5
+     ]
+    ],
+    [
+     [
+      -2.765,
+      -1.5
+     ],
+     [
+      2.772,
+      -1.5
+     ],
+     [
+      2.772,
+      -1.2
+     ],
+     [
+      -2.765,
+      -1.2
+     ]
+    ],
+    [
+     [
+      2.522,
+      -1.2
+     ],
+     [
+      2.772,
+      -1.2
+     ],
+     [
+      2.772,
+      0.8
+     ],
+     [
+      2.522,
+      0.8
+     ]
+    ],
+    [
+     [
+      -2.765,
+      -1.2
+     ],
+     [
+      -2.515,
+      -1.2
+     ],
+     [
+      -2.515,
+      0.8
+     ],
+     [
+      -2.765,
+      0.8
+     ]
+    ]
+   ]
   },
   "ek_bk_lsrecept": {
    "source": "built/lone-star-precinct--reception-desk",
@@ -4397,33 +4440,50 @@
    "colour": 1024,
    "lit": [
     {
-     "part": "screen",
+     "part": "screen 0 at wall",
      "box": [
       [
        -0.689,
-       -0.993,
+       -1.3,
        1.297
       ],
       [
        0.689,
-       0.993,
-       2.564
+       -1.1,
+       2.52
       ]
      ],
      "value": 0.5,
      "saturation": 0.4
     },
     {
-     "part": "screen",
+     "part": "screen 1 at counter",
      "box": [
       [
        -3.01,
-       -0.993,
+       1.4,
        0.688
       ],
       [
        3.078,
-       0.993,
+       1.6,
+       1.065
+      ]
+     ],
+     "value": 0.5,
+     "saturation": 0.4
+    },
+    {
+     "part": "screen 1 at wall",
+     "box": [
+      [
+       -3.01,
+       -1.3,
+       1.065
+      ],
+      [
+       3.078,
+       -1.1,
        1.164
       ]
      ],
@@ -4431,33 +4491,65 @@
      "saturation": 0.4
     },
     {
-     "part": "lamp",
+     "part": "lamp 2 at roof",
      "box": [
       [
        -2.627,
-       -0.993,
-       2.2
+       1.4,
+       2.52
       ],
       [
        -0.889,
-       0.993,
+       1.6,
        2.677
       ]
      ],
      "value": 0.5
     },
     {
-     "part": "lamp",
+     "part": "lamp 2 at wall",
+     "box": [
+      [
+       -2.627,
+       -1.3,
+       2.2
+      ],
+      [
+       -0.889,
+       -1.1,
+       2.52
+      ]
+     ],
+     "value": 0.5
+    },
+    {
+     "part": "lamp 3 at roof",
      "box": [
       [
        1.272,
-       -0.993,
+       1.4,
+       2.52
+      ],
+      [
+       2.627,
+       1.6,
+       2.677
+      ]
+     ],
+     "value": 0.5
+    },
+    {
+     "part": "lamp 3 at wall",
+     "box": [
+      [
+       1.272,
+       -1.3,
        2.2
       ],
       [
        2.627,
-       0.993,
-       2.677
+       -1.1,
+       2.52
       ]
      ],
      "value": 0.5
@@ -4469,7 +4561,81 @@
     "sound": 28,
     "category": 218,
     "light": null
-   }
+   },
+   "blocks": [
+    [
+     [
+      -2.885,
+      0.8
+     ],
+     [
+      2.885,
+      0.8
+     ],
+     [
+      2.885,
+      1.5
+     ],
+     [
+      -2.885,
+      1.5
+     ]
+    ],
+    [
+     [
+      -2.79,
+      -1.5
+     ],
+     [
+      2.8,
+      -1.5
+     ],
+     [
+      2.8,
+      -1.2
+     ],
+     [
+      -2.79,
+      -1.2
+     ]
+    ],
+    [
+     [
+      2.55,
+      -1.2
+     ],
+     [
+      2.8,
+      -1.2
+     ],
+     [
+      2.8,
+      0.8
+     ],
+     [
+      2.55,
+      0.8
+     ]
+    ],
+    [
+     [
+      -2.79,
+      -1.2
+     ],
+     [
+      -2.541,
+      -1.2
+     ],
+     [
+      -2.541,
+      0.8
+     ],
+     [
+      -2.79,
+      0.8
+     ]
+    ]
+   ]
   },
   "ek_bk_nsrecept": {
    "source": "built/nabs-studio--reception-desk",
@@ -4477,160 +4643,224 @@
    "colour": 1024,
    "lit": [
     {
-     "part": "lamp",
+     "part": "lamp 0 at wall",
      "box": [
       [
        -1.544,
-       -0.986,
+       -1.3,
        1.344
       ],
       [
        0.358,
-       0.986,
-       2.555
+       -1.1,
+       2.519
       ]
      ],
      "value": 0.5
     },
     {
-     "part": "lamp",
+     "part": "lamp 1 at counter",
      "box": [
       [
        -2.795,
-       -0.986,
+       1.4,
        0.374
       ],
       [
        2.795,
-       0.986,
+       1.6,
        0.983
       ]
      ],
      "value": 0.5
     },
     {
-     "part": "lamp",
+     "part": "lamp 2 at roof",
      "box": [
       [
        0.095,
-       -0.986,
-       1.279
+       1.4,
+       2.519
       ],
       [
        1.156,
-       0.986,
+       1.6,
        2.706
       ]
      ],
      "value": 0.5
     },
     {
-     "part": "lamp",
+     "part": "lamp 2 at wall",
+     "box": [
+      [
+       0.095,
+       -1.3,
+       1.279
+      ],
+      [
+       1.156,
+       -1.1,
+       2.519
+      ]
+     ],
+     "value": 0.5
+    },
+    {
+     "part": "lamp 3 at wall",
      "box": [
       [
        -2.105,
-       -0.986,
-       1.021
+       -1.3,
+       1.064
       ],
       [
        2.04,
-       0.986,
+       -1.1,
        1.543
       ]
      ],
      "value": 0.5
     },
     {
-     "part": "lamp",
+     "part": "lamp 4 at wall",
      "box": [
       [
        -2.644,
-       -0.986,
+       -1.3,
        1.322
       ],
       [
        -1.949,
-       0.986,
-       2.533
+       -1.1,
+       2.519
       ]
      ],
      "value": 0.5
     },
     {
-     "part": "lamp",
+     "part": "lamp 5 at wall",
      "box": [
       [
        1.949,
-       -0.986,
+       -1.3,
        1.322
       ],
       [
        2.622,
-       0.986,
-       2.533
+       -1.1,
+       2.519
       ]
      ],
      "value": 0.5
     },
     {
-     "part": "lamp",
+     "part": "lamp 6 at roof",
      "box": [
       [
        -0.94,
-       -0.986,
+       1.4,
+       2.519
+      ],
+      [
+       0.897,
+       1.6,
+       2.8
+      ]
+     ],
+     "value": 0.5
+    },
+    {
+     "part": "lamp 6 at wall",
+     "box": [
+      [
+       -0.94,
+       -1.3,
        2.442
       ],
       [
        0.897,
-       0.986,
-       2.986
+       -1.1,
+       2.519
       ]
      ],
      "value": 0.5
     },
     {
-     "part": "lamp",
+     "part": "lamp 7 at roof",
      "box": [
       [
        0.871,
-       -0.986,
+       1.4,
+       2.519
+      ],
+      [
+       2.234,
+       1.6,
+       2.8
+      ]
+     ],
+     "value": 0.5
+    },
+    {
+     "part": "lamp 7 at wall",
+     "box": [
+      [
+       0.871,
+       -1.3,
        2.464
       ],
       [
        2.234,
-       0.986,
-       2.986
+       -1.1,
+       2.519
       ]
      ],
      "value": 0.5
     },
     {
-     "part": "lamp",
+     "part": "lamp 8 at roof",
      "box": [
       [
        -2.212,
-       -0.986,
+       1.4,
+       2.519
+      ],
+      [
+       -0.849,
+       1.6,
+       2.8
+      ]
+     ],
+     "value": 0.5
+    },
+    {
+     "part": "lamp 8 at wall",
+     "box": [
+      [
+       -2.212,
+       -1.3,
        2.464
       ],
       [
        -0.849,
-       0.986,
-       2.986
+       -1.1,
+       2.519
       ]
      ],
      "value": 0.5
     },
     {
-     "part": "lamp",
+     "part": "lamp 9 at wall",
      "box": [
       [
        0.893,
-       -0.986,
+       -1.3,
        1.688
       ],
       [
        1.609,
-       0.986,
+       -1.1,
        2.339
       ]
      ],
@@ -4643,7 +4873,81 @@
     "sound": 28,
     "category": 218,
     "light": null
-   }
+   },
+   "blocks": [
+    [
+     [
+      -2.76,
+      0.8
+     ],
+     [
+      2.76,
+      0.8
+     ],
+     [
+      2.76,
+      1.5
+     ],
+     [
+      -2.76,
+      1.5
+     ]
+    ],
+    [
+     [
+      -2.555,
+      -1.5
+     ],
+     [
+      2.555,
+      -1.5
+     ],
+     [
+      2.555,
+      -1.2
+     ],
+     [
+      -2.555,
+      -1.2
+     ]
+    ],
+    [
+     [
+      2.305,
+      -1.2
+     ],
+     [
+      2.555,
+      -1.2
+     ],
+     [
+      2.555,
+      0.8
+     ],
+     [
+      2.305,
+      0.8
+     ]
+    ],
+    [
+     [
+      -2.555,
+      -1.2
+     ],
+     [
+      -2.305,
+      -1.2
+     ],
+     [
+      -2.305,
+      0.8
+     ],
+     [
+      -2.555,
+      0.8
+     ]
+    ]
+   ]
   },
   "ek_bk_pcpermi2": {
    "source": "built/pcc-customs--permit-desk",
@@ -4651,65 +4955,129 @@
    "colour": 1024,
    "lit": [
     {
-     "part": "lamp",
+     "part": "lamp 0 at counter",
      "box": [
       [
        -2.352,
-       -0.99,
+       1.4,
        0.604
       ],
       [
        2.352,
-       0.99,
+       1.6,
+       1.064
+      ]
+     ],
+     "value": 0.5
+    },
+    {
+     "part": "lamp 0 at wall",
+     "box": [
+      [
+       -2.352,
+       -1.3,
+       1.064
+      ],
+      [
+       2.352,
+       -1.1,
        1.16
       ]
      ],
      "value": 0.5
     },
     {
-     "part": "lamp",
+     "part": "lamp 1 at roof",
      "box": [
       [
        -0.719,
-       -0.99,
+       1.4,
+       2.52
+      ],
+      [
+       0.741,
+       1.6,
+       2.637
+      ]
+     ],
+     "value": 0.5
+    },
+    {
+     "part": "lamp 1 at wall",
+     "box": [
+      [
+       -0.719,
+       -1.3,
        1.618
       ],
       [
        0.741,
-       0.99,
+       -1.1,
+       2.52
+      ]
+     ],
+     "value": 0.5
+    },
+    {
+     "part": "lamp 2 at roof",
+     "box": [
+      [
+       -2.352,
+       1.4,
+       2.52
+      ],
+      [
+       -1.091,
+       1.6,
        2.637
       ]
      ],
      "value": 0.5
     },
     {
-     "part": "lamp",
+     "part": "lamp 2 at wall",
      "box": [
       [
        -2.352,
-       -0.99,
+       -1.3,
        1.685
       ],
       [
        -1.091,
-       0.99,
+       -1.1,
+       2.52
+      ]
+     ],
+     "value": 0.5
+    },
+    {
+     "part": "lamp 3 at roof",
+     "box": [
+      [
+       1.091,
+       1.4,
+       2.52
+      ],
+      [
+       2.352,
+       1.6,
        2.637
       ]
      ],
      "value": 0.5
     },
     {
-     "part": "lamp",
+     "part": "lamp 3 at wall",
      "box": [
       [
        1.091,
-       -0.99,
+       -1.3,
        2.17
       ],
       [
        2.352,
-       0.99,
-       2.637
+       -1.1,
+       2.52
       ]
      ],
      "value": 0.5
@@ -4721,7 +5089,81 @@
     "sound": 28,
     "category": 218,
     "light": null
-   }
+   },
+   "blocks": [
+    [
+     [
+      -2.825,
+      0.8
+     ],
+     [
+      2.825,
+      0.8
+     ],
+     [
+      2.825,
+      1.5
+     ],
+     [
+      -2.825,
+      1.5
+     ]
+    ],
+    [
+     [
+      -2.695,
+      -1.5
+     ],
+     [
+      2.692,
+      -1.5
+     ],
+     [
+      2.692,
+      -1.2
+     ],
+     [
+      -2.695,
+      -1.2
+     ]
+    ],
+    [
+     [
+      2.442,
+      -1.2
+     ],
+     [
+      2.692,
+      -1.2
+     ],
+     [
+      2.692,
+      0.8
+     ],
+     [
+      2.442,
+      0.8
+     ]
+    ],
+    [
+     [
+      -2.695,
+      -1.2
+     ],
+     [
+      -2.445,
+      -1.2
+     ],
+     [
+      -2.445,
+      0.8
+     ],
+     [
+      -2.695,
+      0.8
+     ]
+    ]
+   ]
   },
   "ek_bk_rnrecept": {
    "source": "built/renraku-node--reception-desk",
@@ -4729,16 +5171,16 @@
    "colour": 1024,
    "lit": [
     {
-     "part": "indicator",
+     "part": "indicator 0 at counter",
      "box": [
       [
        -0.618,
-       -0.992,
+       1.4,
        0.054
       ],
       [
        0.618,
-       0.992,
+       1.6,
        1.043
       ]
      ],
@@ -4746,16 +5188,16 @@
      "saturation": 0.4
     },
     {
-     "part": "indicator",
+     "part": "indicator 1 at counter",
      "box": [
       [
        0.593,
-       -0.992,
+       1.4,
        0.435
       ],
       [
        2.905,
-       0.992,
+       1.6,
        0.931
       ]
      ],
@@ -4763,16 +5205,16 @@
      "saturation": 0.4
     },
     {
-     "part": "indicator",
+     "part": "indicator 2 at counter",
      "box": [
       [
        -2.905,
-       -0.992,
+       1.4,
        0.435
       ],
       [
        -0.615,
-       0.992,
+       1.6,
        0.931
       ]
      ],
@@ -4780,33 +5222,65 @@
      "saturation": 0.4
     },
     {
-     "part": "lamp",
+     "part": "lamp 3 at roof",
      "box": [
       [
        -2.21,
-       -0.992,
-       2.205
+       1.4,
+       2.521
       ],
       [
        -0.525,
-       0.992,
+       1.6,
        2.701
       ]
      ],
      "value": 0.5
     },
     {
-     "part": "lamp",
+     "part": "lamp 3 at wall",
+     "box": [
+      [
+       -2.21,
+       -1.3,
+       2.205
+      ],
+      [
+       -0.525,
+       -1.1,
+       2.521
+      ]
+     ],
+     "value": 0.5
+    },
+    {
+     "part": "lamp 4 at roof",
      "box": [
       [
        0.525,
-       -0.992,
+       1.4,
+       2.521
+      ],
+      [
+       2.21,
+       1.6,
+       2.701
+      ]
+     ],
+     "value": 0.5
+    },
+    {
+     "part": "lamp 4 at wall",
+     "box": [
+      [
+       0.525,
+       -1.3,
        2.227
       ],
       [
        2.21,
-       0.992,
-       2.701
+       -1.1,
+       2.521
       ]
      ],
      "value": 0.5
@@ -4821,11 +5295,85 @@
      "colour": 1,
      "at": [
       -1.37,
-      0.95,
+      1.55,
       2.4
      ]
     }
-   }
+   },
+   "blocks": [
+    [
+     [
+      -2.87,
+      0.8
+     ],
+     [
+      2.87,
+      0.8
+     ],
+     [
+      2.87,
+      1.5
+     ],
+     [
+      -2.87,
+      1.5
+     ]
+    ],
+    [
+     [
+      -2.77,
+      -1.5
+     ],
+     [
+      2.78,
+      -1.5
+     ],
+     [
+      2.78,
+      -1.2
+     ],
+     [
+      -2.77,
+      -1.2
+     ]
+    ],
+    [
+     [
+      2.53,
+      -1.2
+     ],
+     [
+      2.78,
+      -1.2
+     ],
+     [
+      2.78,
+      0.8
+     ],
+     [
+      2.53,
+      0.8
+     ]
+    ],
+    [
+     [
+      -2.77,
+      -1.2
+     ],
+     [
+      -2.52,
+      -1.2
+     ],
+     [
+      -2.52,
+      0.8
+     ],
+     [
+      -2.77,
+      0.8
+     ]
+    ]
+   ]
   },
   "ek_bk_scpermit": {
    "source": "built/sioux-checkpoint--permit-desk",
@@ -4837,55 +5385,81 @@
     "sound": 28,
     "category": 218,
     "light": null
-   }
-  },
-  "ek_bk_sdrecept": {
-   "source": "built/street-doc--reception-desk",
-   "height": 0.9537,
-   "colour": 1024,
-   "lit": [
-    {
-     "part": "screen",
-     "box": [
-      [
-       -1.406,
-       -0.549,
-       0.744
-      ],
-      [
-       -0.488,
-       0.549,
-       1.375
-      ]
+   },
+   "blocks": [
+    [
+     [
+      -2.73,
+      0.8
      ],
-     "value": 0.5,
-     "saturation": 0.4
-    },
-    {
-     "part": "screen",
-     "box": [
-      [
-       0.186,
-       -0.549,
-       0.644
-      ],
-      [
-       0.584,
-       0.549,
-       1.191
-      ]
+     [
+      2.73,
+      0.8
      ],
-     "value": 0.5,
-     "saturation": 0.4
-    }
-   ],
-   "measuredAt": 0.9537,
-   "placeable": {
-    "label": "Street Doc, Reception Desk",
-    "sound": 28,
-    "category": 218,
-    "light": null
-   }
+     [
+      2.73,
+      1.5
+     ],
+     [
+      -2.73,
+      1.5
+     ]
+    ],
+    [
+     [
+      -2.669,
+      -1.5
+     ],
+     [
+      2.669,
+      -1.5
+     ],
+     [
+      2.669,
+      -1.2
+     ],
+     [
+      -2.669,
+      -1.2
+     ]
+    ],
+    [
+     [
+      2.419,
+      -1.2
+     ],
+     [
+      2.669,
+      -1.2
+     ],
+     [
+      2.669,
+      0.8
+     ],
+     [
+      2.419,
+      0.8
+     ]
+    ],
+    [
+     [
+      -2.669,
+      -1.2
+     ],
+     [
+      -2.419,
+      -1.2
+     ],
+     [
+      -2.419,
+      0.8
+     ],
+     [
+      -2.669,
+      0.8
+     ]
+    ]
+   ]
   },
   "ek_bk_uccustom": {
    "source": "built/ucas-checkpoint--customs-desk",
@@ -4893,49 +5467,97 @@
    "colour": 1024,
    "lit": [
     {
-     "part": "lamp",
+     "part": "lamp 0 at roof",
      "box": [
       [
        0.952,
-       -0.985,
+       1.4,
+       2.519
+      ],
+      [
+       2.286,
+       1.6,
+       2.664
+      ]
+     ],
+     "value": 0.5
+    },
+    {
+     "part": "lamp 0 at wall",
+     "box": [
+      [
+       0.952,
+       -1.3,
        2.188
       ],
       [
        2.286,
-       0.985,
+       -1.1,
+       2.519
+      ]
+     ],
+     "value": 0.5
+    },
+    {
+     "part": "lamp 1 at roof",
+     "box": [
+      [
+       -0.699,
+       1.4,
+       2.519
+      ],
+      [
+       0.635,
+       1.6,
        2.664
       ]
      ],
      "value": 0.5
     },
     {
-     "part": "lamp",
+     "part": "lamp 1 at wall",
      "box": [
       [
        -0.699,
-       -0.985,
+       -1.3,
        2.188
       ],
       [
        0.635,
-       0.985,
+       -1.1,
+       2.519
+      ]
+     ],
+     "value": 0.5
+    },
+    {
+     "part": "lamp 2 at roof",
+     "box": [
+      [
+       -2.308,
+       1.4,
+       2.519
+      ],
+      [
+       -0.973,
+       1.6,
        2.664
       ]
      ],
      "value": 0.5
     },
     {
-     "part": "lamp",
+     "part": "lamp 2 at wall",
      "box": [
       [
        -2.308,
-       -0.985,
+       -1.3,
        2.188
       ],
       [
        -0.973,
-       0.985,
-       2.664
+       -1.1,
+       2.519
       ]
      ],
      "value": 0.5
@@ -4950,33 +5572,85 @@
      "colour": 1,
      "at": [
       1.62,
-      0.95,
+      1.55,
       2.37
      ]
     }
-   }
-  },
-  "ek_bk_wcrecept": {
-   "source": "built/warpdrive-campus--reception-desk",
-   "height": 0.8535,
-   "colour": 1024,
-   "measuredAt": 0.8535,
-   "placeable": {
-    "label": "Warpdrive Campus, Reception Desk",
-    "sound": 28,
-    "category": 218
-   }
-  },
-  "ek_bk_wehostes": {
-   "source": "built/weekday-eclipse--hostess-podium",
-   "height": 1.1498,
-   "colour": 1024,
-   "measuredAt": 1.1498,
-   "placeable": {
-    "label": "Weekday Eclipse, Hostess Podium",
-    "sound": 28,
-    "category": 218
-   }
+   },
+   "blocks": [
+    [
+     [
+      -2.745,
+      0.8
+     ],
+     [
+      2.745,
+      0.8
+     ],
+     [
+      2.745,
+      1.5
+     ],
+     [
+      -2.745,
+      1.5
+     ]
+    ],
+    [
+     [
+      -2.669,
+      -1.5
+     ],
+     [
+      2.662,
+      -1.5
+     ],
+     [
+      2.662,
+      -1.2
+     ],
+     [
+      -2.669,
+      -1.2
+     ]
+    ],
+    [
+     [
+      2.412,
+      -1.2
+     ],
+     [
+      2.662,
+      -1.2
+     ],
+     [
+      2.662,
+      0.8
+     ],
+     [
+      2.412,
+      0.8
+     ]
+    ],
+    [
+     [
+      -2.669,
+      -1.2
+     ],
+     [
+      -2.419,
+      -1.2
+     ],
+     [
+      -2.419,
+      0.8
+     ],
+     [
+      -2.669,
+      0.8
+     ]
+    ]
+   ]
   },
   "ek_bk_wtcustom": {
    "source": "built/wuxing-terminal--customs-desk",
@@ -4984,49 +5658,81 @@
    "colour": 1024,
    "lit": [
     {
-     "part": "lamp",
+     "part": "lamp 0 at counter",
      "box": [
       [
        -2.41,
-       -0.972,
+       1.4,
        0.583
       ],
       [
        2.311,
-       0.972,
+       1.6,
        0.986
       ]
      ],
      "value": 0.5
     },
     {
-     "part": "lamp",
+     "part": "lamp 1 at roof",
      "box": [
       [
        -1.955,
-       -0.972,
-       2.191
+       1.4,
+       2.519
       ],
       [
        -0.165,
-       0.972,
+       1.6,
        2.635
       ]
      ],
      "value": 0.5
     },
     {
-     "part": "lamp",
+     "part": "lamp 1 at wall",
+     "box": [
+      [
+       -1.955,
+       -1.3,
+       2.191
+      ],
+      [
+       -0.165,
+       -1.1,
+       2.519
+      ]
+     ],
+     "value": 0.5
+    },
+    {
+     "part": "lamp 2 at roof",
      "box": [
       [
        0.561,
-       -0.972,
+       1.4,
+       2.519
+      ],
+      [
+       1.955,
+       1.6,
+       2.635
+      ]
+     ],
+     "value": 0.5
+    },
+    {
+     "part": "lamp 2 at wall",
+     "box": [
+      [
+       0.561,
+       -1.3,
        2.191
       ],
       [
        1.955,
-       0.972,
-       2.635
+       -1.1,
+       2.519
       ]
      ],
      "value": 0.5
@@ -5038,7 +5744,81 @@
     "sound": 28,
     "category": 218,
     "light": null
-   }
+   },
+   "blocks": [
+    [
+     [
+      -2.535,
+      0.8
+     ],
+     [
+      2.535,
+      0.8
+     ],
+     [
+      2.535,
+      1.5
+     ],
+     [
+      -2.535,
+      1.5
+     ]
+    ],
+    [
+     [
+      -2.475,
+      -1.5
+     ],
+     [
+      2.475,
+      -1.5
+     ],
+     [
+      2.475,
+      -1.2
+     ],
+     [
+      -2.475,
+      -1.2
+     ]
+    ],
+    [
+     [
+      2.225,
+      -1.2
+     ],
+     [
+      2.475,
+      -1.2
+     ],
+     [
+      2.475,
+      0.8
+     ],
+     [
+      2.225,
+      0.8
+     ]
+    ],
+    [
+     [
+      -2.475,
+      -1.2
+     ],
+     [
+      -2.225,
+      -1.2
+     ],
+     [
+      -2.225,
+      0.8
+     ],
+     [
+      -2.475,
+      0.8
+     ]
+    ]
+   ]
   },
   "ek_bk_werestro": {
    "source": "built/weekday-eclipse--restroom-doors",
@@ -5161,7 +5941,7 @@
   },
   "ek_bk_smsaniti": {
    "source": "built/sports-medical--sanitizer-stand",
-   "height": 1.3,
+   "height": 1.2966,
    "colour": 1024,
    "lit": [
     {
@@ -5182,7 +5962,7 @@
      "saturation": 0.4
     }
    ],
-   "measuredAt": 1.3,
+   "measuredAt": 1.2966,
    "placeable": {
     "label": "Sports Medical, Sanitizer Stand",
     "sound": 28,
@@ -5644,37 +6424,6 @@
     "light": null
    }
   },
-  "ek_bk_cishopco": {
-   "source": "built/casquilho-imports--shop-counter",
-   "height": 1.1,
-   "colour": 1024,
-   "lit": [
-    {
-     "part": "screen",
-     "box": [
-      [
-       -0.76,
-       -0.436,
-       0.814
-      ],
-      [
-       -0.242,
-       0.436,
-       1.152
-      ]
-     ],
-     "value": 0.5,
-     "saturation": 0.4
-    }
-   ],
-   "measuredAt": 1.1,
-   "placeable": {
-    "label": "Casquilho Imports, Shop Counter",
-    "sound": 28,
-    "category": 218,
-    "light": null
-   }
-  },
   "ek_bk_wecoatch": {
    "source": "built/weekday-eclipse--coat-check",
    "height": 2.6,
@@ -6114,106 +6863,6 @@
     }
    }
   },
-  "ek_bk_chsinkst": {
-   "source": "built/coffin-hotel--sink-station",
-   "height": 1.9,
-   "colour": 1024,
-   "lit": [
-    {
-     "part": "lamp",
-     "box": [
-      [
-       0.237,
-       -0.333,
-       1.588
-      ],
-      [
-       0.862,
-       0.333,
-       1.917
-      ]
-     ],
-     "value": 0.5
-    },
-    {
-     "part": "lamp",
-     "box": [
-      [
-       -0.862,
-       -0.333,
-       1.588
-      ],
-      [
-       -0.237,
-       0.333,
-       1.917
-      ]
-     ],
-     "value": 0.5
-    },
-    {
-     "part": "lamp",
-     "box": [
-      [
-       -0.313,
-       -0.333,
-       1.629
-      ],
-      [
-       0.329,
-       0.333,
-       1.917
-      ]
-     ],
-     "value": 0.5
-    }
-   ],
-   "measuredAt": 1.9,
-   "placeable": {
-    "label": "Coffin Hotel, Sink Station",
-    "sound": 28,
-    "category": 218,
-    "light": {
-     "colour": 1,
-     "at": [
-      0.55,
-      0.4,
-      1.67
-     ]
-    }
-   }
-  },
-  "ek_bk_ecsanita": {
-   "source": "built/evo-clinic--sanitation-station",
-   "height": 2.0,
-   "colour": 1024,
-   "lit": [
-    {
-     "part": "screen",
-     "box": [
-      [
-       0.256,
-       -0.33,
-       1.131
-      ],
-      [
-       0.564,
-       0.33,
-       1.447
-      ]
-     ],
-     "value": 0.5,
-     "saturation": 0.4
-    }
-   ],
-   "measuredAt": 2.0,
-   "placeable": {
-    "label": "Evo Clinic, Sanitation Station",
-    "sound": 28,
-    "category": 218,
-    "light": null
-   }
-  },
   "ek_bk_dfvaultc": {
    "source": "built/draco-foundation--vault-cabinet",
    "height": 1.0,
@@ -6540,108 +7189,11 @@
     "light": null
    }
   },
-  "ek_bk_aplabben": {
-   "source": "built/apex-plasmids--lab-bench",
-   "height": 1.8,
-   "colour": 1024,
-   "lit": [
-    {
-     "part": "screen",
-     "box": [
-      [
-       -0.996,
-       -0.435,
-       0.794
-      ],
-      [
-       -0.497,
-       0.435,
-       1.243
-      ]
-     ],
-     "value": 0.5,
-     "saturation": 0.4
-    },
-    {
-     "part": "screen",
-     "box": [
-      [
-       -0.667,
-       -0.435,
-       1.445
-      ],
-      [
-       -0.168,
-       0.435,
-       1.792
-      ]
-     ],
-     "value": 0.5,
-     "saturation": 0.4
-    }
-   ],
-   "measuredAt": 1.8,
-   "placeable": {
-    "label": "Apex Plasmids, Lab Bench",
-    "sound": 28,
-    "category": 218,
-    "light": null
-   }
-  },
-  "ek_bk_pcinspec": {
-   "source": "built/pcc-customs--inspection-table",
-   "height": 0.9764,
-   "colour": 1024,
-   "lit": [
-    {
-     "part": "lamp",
-     "box": [
-      [
-       -0.014,
-       -0.451,
-       0.968
-      ],
-      [
-       0.436,
-       0.451,
-       1.178
-      ]
-     ],
-     "value": 0.5
-    }
-   ],
-   "measuredAt": 0.9764,
-   "placeable": {
-    "label": "PCC Customs, Inspection Table",
-    "sound": 28,
-    "category": 218,
-    "light": {
-     "colour": 1,
-     "at": [
-      0.21,
-      0.53,
-      1.05
-     ]
-    }
-   }
-  },
-  "ek_bk_sdworkbe": {
-   "source": "built/street-doc--workbench",
-   "height": 0.8113,
-   "colour": 1024,
-   "measuredAt": 0.8113,
-   "placeable": {
-    "label": "Street Doc, Workbench",
-    "sound": 28,
-    "category": 218,
-    "light": null
-   }
-  },
   "ek_bk_ucinspec": {
    "source": "built/ucas-checkpoint--inspection-table",
-   "height": 0.7039,
+   "height": 0.8892,
    "colour": 1024,
-   "measuredAt": 0.7039,
+   "measuredAt": 0.8892,
    "placeable": {
     "label": "UCAS Checkpoint, Inspection Table",
     "sound": 28,
@@ -6651,9 +7203,9 @@
   },
   "ek_bk_sdutilit": {
    "source": "built/street-doc--utility-sink",
-   "height": 0.5424,
+   "height": 0.9386,
    "colour": 1024,
-   "measuredAt": 0.5424,
+   "measuredAt": 0.9386,
    "placeable": {
     "label": "Street Doc, Utility Sink",
     "sound": 28,

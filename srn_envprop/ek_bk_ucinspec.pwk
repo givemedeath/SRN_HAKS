@@ -3,14 +3,14 @@ node trimesh ek_bk_ucinspec_wg
   position 0 0 0
   orientation 0 1 0 0
   verts 8
-    0.82286 0.40001 0.00000
-    -0.82286 0.40001 0.00000
-    -0.82286 -0.40001 0.00000
-    0.82286 -0.40001 0.00000
-    0.82286 0.40001 0.70390
-    -0.82286 0.40001 0.70390
-    -0.82286 -0.40001 0.70390
-    0.82286 -0.40001 0.70390
+    0.84968 0.40000 0.00000
+    -0.84968 0.40000 0.00000
+    -0.84968 -0.40000 0.00000
+    0.84968 -0.40000 0.00000
+    0.84968 0.40000 0.88920
+    -0.84968 0.40000 0.88920
+    -0.84968 -0.40000 0.88920
+    0.84968 -0.40000 0.88920
   faces 10
     0 1 5 1 0 0 0 7
     0 5 4 1 0 0 0 7
@@ -25,11 +25,11 @@ node trimesh ek_bk_ucinspec_wg
 endnode
 node dummy ek_bk_ucinspec_pwk_use01
   parent ek_bk_ucinspec_pwk
-  position 0 0.90001 0
+  position 0 0.90000 0
   orientation 0 1 0 0
 endnode
 node dummy ek_bk_ucinspec_pwk_use02
   parent ek_bk_ucinspec_pwk
-  position 0 -0.90001 0
+  position 0 -0.90000 0
   orientation 0 1 0 0
 endnode

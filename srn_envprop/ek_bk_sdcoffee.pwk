@@ -3,14 +3,14 @@ node trimesh ek_bk_sdcoffee_wg
   position 0 0 0
   orientation 0 1 0 0
   verts 8
-    0.59255 0.30001 0.00000
-    -0.59255 0.30001 0.00000
-    -0.59255 -0.30001 0.00000
-    0.59255 -0.30001 0.00000
-    0.59255 0.30001 0.37990
-    -0.59255 0.30001 0.37990
-    -0.59255 -0.30001 0.37990
-    0.59255 -0.30001 0.37990
+    0.61070 0.30000 0.00000
+    -0.61070 0.30000 0.00000
+    -0.61070 -0.30000 0.00000
+    0.61070 -0.30000 0.00000
+    0.61070 0.30000 0.43470
+    -0.61070 0.30000 0.43470
+    -0.61070 -0.30000 0.43470
+    0.61070 -0.30000 0.43470
   faces 10
     0 1 5 1 0 0 0 7
     0 5 4 1 0 0 0 7
@@ -25,11 +25,11 @@ node trimesh ek_bk_sdcoffee_wg
 endnode
 node dummy ek_bk_sdcoffee_pwk_use01
   parent ek_bk_sdcoffee_pwk
-  position 0 0.80001 0
+  position 0 0.80000 0
   orientation 0 1 0 0
 endnode
 node dummy ek_bk_sdcoffee_pwk_use02
   parent ek_bk_sdcoffee_pwk
-  position 0 -0.80001 0
+  position 0 -0.80000 0
   orientation 0 1 0 0
 endnode

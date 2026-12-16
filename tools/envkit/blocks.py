@@ -18,7 +18,7 @@ Measures are in metres. A spec:
 
     {"shape": "blocks", "of": "<sheet>/<prop>", "size": [length, depth, height],
      "front": {"reference": "<file>", "corners": [[x, y] * 4]}, "side": {...}, "rear": {...}, "top": {...},
-     "blocks": [{"front": [left, top, right, bottom], "depth": [near, far]}, ...],
+     "blocks": [{"front": [left, top, right, bottom], "depth": [near, far], "plain": false}, ...],
      "hung": false, "roughness": 0.9, "relief": 2.0}
 
 `size` is the box round the whole prop, and each elevation is that box seen from one side: the front elevation is
@@ -26,7 +26,9 @@ Measures are in metres. A spec:
 at the picture's left), the rear elevation `length` by `height` seen from behind, the top view `length` by `depth`
 seen from straight above with the prop's front at the picture's bottom. An elevation without corners is the
 whole subject of its picture. A block's `front` is in fractions of the front elevation, (0, 0) its top left; its
-`depth` in metres back from the prop's front. A square-on elevation is drawn at its measures: one more than
+`depth` in metres back from the prop's front. A block that stands behind another (an alcove's back wall below the
+counter before it) states `plain`: its front and rear are painted plain, not with the other's picture, which is what its
+part of the elevation shows (the alcoves' back walls repeated their counters' logos, 2026-12-16). A square-on elevation is drawn at its measures: one more than
 `shed.STRETCH` off them is refused, and so are corners that are no upright rectangle.
 
 The boxes need not fill the elevation: what stands on a desk may be left as paint, or left out. The prop is then as
@@ -178,6 +180,8 @@ def maps(spec, pictures, name='prop'):
         require(past <= BACKGROUND, f"{name}: block {index} lies {past:.0%} on the front elevation's ground; move it onto the prop")
         painted = {'front': front}
         painted['rear'] = part('rear', 1 - right, top, 1 - left, bottom, wide, high)[0] if 'rear' in pictures else front[:, ::-1]
+        if block.get('plain'):  # a box behind another (an alcove's back wall below its counter): its part of the elevation is the other's picture
+            painted['front'] = painted['rear'] = _plain(front, wide, high)
         for way in ('right', 'left'):
             _, _, wide, high = spots[(index, way)]
             if 'side' in pictures:
@@ -226,8 +230,8 @@ def check(name, spec):
     require(isinstance(blocks, list) and 1 <= len(blocks) <= MOST, f'{name}: blocks is a list of one to {MOST} boxes')
     number = lambda one: type(one) in (int, float)
     for index, block in enumerate(blocks):
-        require(isinstance(block, dict) and set(block) == {'front', 'depth'} and isinstance(block['front'], list) and len(block['front']) == 4 and all(map(number, block['front']))
-                and isinstance(block['depth'], list) and len(block['depth']) == 2 and all(map(number, block['depth'])), f'{name}: block {index} states its front [left, top, right, bottom] and its depth [near, far]')
+        require(isinstance(block, dict) and {'front', 'depth'} <= set(block) <= {'front', 'depth', 'plain'} and type(block.get('plain', False)) is bool and isinstance(block['front'], list) and len(block['front']) == 4 and all(map(number, block['front']))
+                and isinstance(block['depth'], list) and len(block['depth']) == 2 and all(map(number, block['depth'])), f'{name}: block {index} states its front [left, top, right, bottom] and its depth [near, far] (plain: true for one that stands behind another)')
         left, top, right, bottom = block['front']; near, far = block['depth']
         require(0 <= left < right <= 1 and 0 <= top < bottom <= 1, f'{name}: block {index} lies inside the front elevation, left of its right and above its bottom')
         require(0 <= near < far <= size[1] + 1e-9, f'{name}: block {index} reaches from near to far inside the depth of {size[1]} m')

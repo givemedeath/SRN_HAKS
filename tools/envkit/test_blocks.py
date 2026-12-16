@@ -82,6 +82,20 @@ class BlocksTests(unittest.TestCase):
                 blocks.build('arch', {**spec, 'size': [1.2, 1.2, 2.0], 'blocks': [{'front': [0, 0, 1, 1], 'depth': [0, 1.2]}]}, scratch, scratch / 'deep')
 
 
+    def test_a_box_behind_another_is_painted_plain_not_with_the_others_picture(self):
+        """The reception alcoves (user, 2026-12-16): the back wall below the counter showed the counter's logo again."""
+        with tempfile.TemporaryDirectory() as scratch:
+            scratch = Path(scratch); frame(scratch / 'arch.png')
+            spec = {**SPEC, 'blocks': [{**SPEC['blocks'][0], 'plain': True}, *SPEC['blocks'][1:]]}
+            blocks.build('arch', spec, scratch, scratch / 'out')
+            colour = np.asarray(Image.open(scratch / 'out' / 'texture_0_base_color.png').convert('RGB'), float) / 255; spots, _ = blocks.layout(spec)
+            middle = lambda key: colour[spots[key][1] + spots[key][3] // 2, spots[key][0] + spots[key][2] // 2]
+            for way in ('front', 'rear'):
+                self.assertLess(np.ptp(middle((0, way))), 0.45)  # the blue post, greyed
+            self.assertGreater(np.ptp(middle((1, 'front'))), 0.5)  # the other post keeps its picture
+            with self.assertRaisesRegex(ValueError, 'block 0 states'):
+                blocks.build('arch', {**SPEC, 'blocks': [{**SPEC['blocks'][0], 'plain': 1}, *SPEC['blocks'][1:]]}, scratch, scratch / 'bad')
+
     def test_a_prop_is_as_high_as_its_boxes_and_a_hung_one_has_an_underside(self):
         self.assertEqual(blocks.stands(SPEC), (2.0, 0.0))
         desk = {**SPEC, 'blocks': [{'front': [0.0, 0.25, 1.0, 0.9], 'depth': [0.0, 0.4]}]}  # what stands on it, and its feet, are left out
