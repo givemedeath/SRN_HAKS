@@ -27,8 +27,8 @@ at the picture's left), the rear elevation `length` by `height` seen from behind
 seen from straight above with the prop's front at the picture's bottom. An elevation without corners is the
 whole subject of its picture. A block's `front` is in fractions of the front elevation, (0, 0) its top left; its
 `depth` in metres back from the prop's front. A block that stands behind another (an alcove's back wall below the
-counter before it) states `plain`: its front and rear are painted plain, not with the other's picture, which is what its
-part of the elevation shows (the alcoves' back walls repeated their counters' logos, 2026-12-16). A square-on elevation is drawn at its measures: one more than
+counter before it) states `plain`: its front is painted plain, and its rear too where no rear elevation is drawn, not
+with the other's picture, which is what its part of the elevation shows (the alcoves' back walls repeated their counters' logos, 2026-12-16). A square-on elevation is drawn at its measures: one more than
 `shed.STRETCH` off them is refused, and so are corners that are no upright rectangle.
 
 The boxes need not fill the elevation: what stands on a desk may be left as paint, or left out. The prop is then as
@@ -181,7 +181,9 @@ def maps(spec, pictures, name='prop'):
         painted = {'front': front}
         painted['rear'] = part('rear', 1 - right, top, 1 - left, bottom, wide, high)[0] if 'rear' in pictures else front[:, ::-1]
         if block.get('plain'):  # a box behind another (an alcove's back wall below its counter): its part of the elevation is the other's picture
-            painted['front'] = painted['rear'] = _plain(front, wide, high)
+            painted['front'] = _plain(front, wide, high)
+            if 'rear' not in pictures:  # a rear elevation is of the prop's back, which such a box may well show
+                painted['rear'] = painted['front']
         for way in ('right', 'left'):
             _, _, wide, high = spots[(index, way)]
             if 'side' in pictures:

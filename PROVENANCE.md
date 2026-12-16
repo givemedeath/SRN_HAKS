@@ -2101,7 +2101,9 @@ procedural generation"; "many of these should be enclosed alcoves with room for 
 The eleven enclosed reception desks are alcoves 3 m deep: a counter 0.7 m deep in front, 2 m of clear floor, two end
 walls, a back wall that carries the logo, and the roof over all (six boxes; the end walls stand where the drawing's
 upper wall ends, and the back wall below counter height is painted plain: its part of the drawing is the counter). Only the counter and the walls block (`blocks` in the game set), so chairs and characters can be
-placed inside; nothing lets a walker in. Each took a side elevation and a view of its roof, drawn as the cabinets'
+placed inside, and the right-hand end wall (as one faces the alcove) starts a metre behind the counter: a slot open
+to the roof that lets a walker in (operator, 2026-12-16: "there needs to be a slot on the side of each to allow
+entrance"). Each took a side elevation and a view of its roof, drawn as the cabinets'
 were over an outline made from its boxes, and laid out again in code to the 3 m depth (the end wall's panel repeated;
 `-alcove`); the plain rear is that panel repeated along the length, so no logo reads mirrored from behind. Their lamps
 and screens glow on the faces that carry the front elevation. The coffee table, the utility sink and the UCAS
@@ -2280,15 +2282,16 @@ and doubled by `envkit enlarge`. 270 credits; the shared ledger's cap was raised
 word and stands at 4,005 spent. The game set is `tools/envkit/sets/furnishings-game.json`. Sizes are the heights the
 box versions' drawings gave, read from the sheets' proportions and not measured against a character.
 
-By night twelve glow by the colour of their own pictures (screens in cyan, the coffin sign in pink, the Warpdrive
-desk's strip in violet, the hostess podium's crescent in magenta) and none casts a light; the six without a screen or
-sign are dark (exam table, executive desk, gear bench, Apex desk, sink station, workbench). The lamps on the check-in
-desk, the podium, the inspection table and the sink station do not glow: their boxes are not stated yet. The screens
-of nine move (`docs/placeables/screen-motion.json`).
+By night thirteen glow: twelve by the colour of their own pictures (screens in cyan, the coffin sign in pink, the
+Warpdrive desk's strip in violet, the hostess podium's crescent in magenta), and four by their lamps, which also cast
+a light where the lamp is (the check-in desk's and the podium's desk lamps, the inspection table's arm lamp, the sink
+station's two tubes; operator, 2026-12-16: "make the lamps on those four Meshy props glow"; boxes read off measured
+views, `envkit view`). The five without a screen, sign or lamp are dark (exam table, executive desk, gear bench, Apex
+desk, workbench). The screens of nine move (`docs/placeables/screen-motion.json`).
 
 Checked in the client on 2026-12-16 by day from the front, the rear and the side beside a figure (`envkit check
-props`, four a run, all exit 0), and the twelve lit ones by night from the front: screens and signs glow, nothing
-else. Not checked: a screen seen moving, and use in an area.
+props`, four a run, all exit 0), and the thirteen lit ones by night from the front: screens, signs and lamps glow, nothing
+else (the sink station's last view of its lamp run came late). Not checked: a screen seen moving, and use in an area.
 
 The models, by the sha256 of their references:
 

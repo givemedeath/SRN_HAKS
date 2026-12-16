@@ -204,7 +204,14 @@
     "label": "Coffin Hotel, Check In Desk",
     "sound": 28,
     "category": 218,
-    "light": null
+    "light": {
+     "colour": 1,
+     "at": [
+      0.56,
+      0.1,
+      1.15
+     ]
+    }
    },
    "lit": [
     {
@@ -229,6 +236,22 @@
      "reach": 25,
      "saturation": 0.45,
      "value": 0.55
+    },
+    {
+     "part": "lamp",
+     "box": [
+      [
+       0.4,
+       0.0,
+       1.12
+      ],
+      [
+       0.72,
+       0.32,
+       1.3
+      ]
+     ],
+     "value": 0.8
     }
    ],
    "measuredAt": 1.3
@@ -315,7 +338,14 @@
     "label": "Weekday Eclipse, Hostess Podium",
     "sound": 28,
     "category": 218,
-    "light": null
+    "light": {
+     "colour": 1,
+     "at": [
+      0.42,
+      0.0,
+      1.47
+     ]
+    }
    },
    "lit": [
     {
@@ -340,6 +370,22 @@
      "reach": 35,
      "saturation": 0.4,
      "value": 0.5
+    },
+    {
+     "part": "lamp",
+     "box": [
+      [
+       0.28,
+       -0.4,
+       1.45
+      ],
+      [
+       0.58,
+       0.4,
+       1.6
+      ]
+     ],
+     "value": 0.75
     }
    ],
    "measuredAt": 1.6
@@ -389,8 +435,33 @@
     "label": "Coffin Hotel, Sink Station",
     "sound": 28,
     "category": 218,
-    "light": null
+    "light": {
+     "colour": 1,
+     "at": [
+      0.0,
+      0.0,
+      1.8
+     ]
+    }
    },
+   "lit": [
+    {
+     "part": "lamp",
+     "box": [
+      [
+       -1.1,
+       -0.3,
+       1.79
+      ],
+      [
+       0.85,
+       0.3,
+       1.87
+      ]
+     ],
+     "value": 0.8
+    }
+   ],
    "measuredAt": 1.9
   },
   "ek_bk_ecsanita": {
@@ -475,7 +546,14 @@
     "label": "PCC Customs, Inspection Table",
     "sound": 28,
     "category": 218,
-    "light": null
+    "light": {
+     "colour": 1,
+     "at": [
+      0.22,
+      0.0,
+      1.17
+     ]
+    }
    },
    "lit": [
     {
@@ -500,6 +578,22 @@
      "reach": 35,
      "saturation": 0.35,
      "value": 0.45
+    },
+    {
+     "part": "lamp",
+     "box": [
+      [
+       0.0,
+       -0.32,
+       1.15
+      ],
+      [
+       0.42,
+       0.32,
+       1.26
+      ]
+     ],
+     "value": 0.75
     }
    ],
    "measuredAt": 1.3

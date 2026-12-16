@@ -95,6 +95,26 @@ class BlocksTests(unittest.TestCase):
             self.assertGreater(np.ptp(middle((1, 'front'))), 0.5)  # the other post keeps its picture
             with self.assertRaisesRegex(ValueError, 'block 0 states'):
                 blocks.build('arch', {**SPEC, 'blocks': [{**SPEC['blocks'][0], 'plain': 1}, *SPEC['blocks'][1:]]}, scratch, scratch / 'bad')
+            # Its rear keeps a rear elevation's picture: the alcoves' back walls lost their panelling below the counter's height.
+            blocks.build('arch', {**spec, 'rear': {'reference': 'arch.png'}}, scratch, scratch / 'drawn')
+            colour = np.asarray(Image.open(scratch / 'drawn' / 'texture_0_base_color.png').convert('RGB'), float) / 255
+            spots, _ = blocks.layout({**spec, 'rear': {'reference': 'arch.png'}})
+            self.assertLess(np.ptp(middle((0, 'front'))), 0.45); self.assertGreater(np.ptp(middle((0, 'rear'))), 0.5)
+
+    def test_the_shipped_alcoves_leave_a_way_in_behind_the_counter(self):
+        # The reception alcoves (user, 2026-12-16: "there needs to be a slot on the side of each to allow entrance"): an
+        # end wall starts a metre behind the counter, in the boxes and in what blocks a walker.
+        sets = Path(blocks.__file__).with_name('sets'); props = json.loads((sets / 'blocks-built.json').read_text(encoding='utf-8'))['props']
+        models = {model['source'].split('/', 1)[1]: model for model in json.loads((sets / 'blocks-game.json').read_text(encoding='utf-8'))['models'].values()}
+        alcoves = [key for key, spec in props.items() if spec['shape'] == 'blocks' and any(block.get('plain') for block in spec['blocks'])]
+        self.assertGreaterEqual(len(alcoves), 11)
+        for key in alcoves:
+            counter = min(block['depth'][1] for block in props[key]['blocks'] if block['depth'][0] == 0 and block['front'][3] == 1)
+            ends = [block for block in props[key]['blocks'] if block['front'][2] - block['front'][0] < 0.5]  # not the back wall
+            self.assertEqual(len(ends), 2, key); self.assertTrue(any(block['depth'][0] - counter >= 0.9 for block in ends), key)
+            spans = [(min(y for _, y in shape), max(y for _, y in shape), max(x for x, _ in shape) - min(x for x, _ in shape)) for shape in models[key]['blocks']]
+            front = max(low for low, _, _ in spans)  # the counter's inner edge
+            self.assertTrue(any(front - high >= 0.9 for _, high, wide in spans if wide < 0.5), key)
 
     def test_a_prop_is_as_high_as_its_boxes_and_a_hung_one_has_an_underside(self):
         self.assertEqual(blocks.stands(SPEC), (2.0, 0.0))

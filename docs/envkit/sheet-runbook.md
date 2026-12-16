@@ -469,7 +469,9 @@ a placeable (`…x`). What they taught:
 - **An enclosed reception desk is an alcove, not a counter against a wall** (user, 2026-12-16: "enclosed alcoves with
   room for chairs and npc's inside"). Build it 3 m deep: a 0.7 m counter, 2 m of clear floor, end walls, the logo wall
   at the back and the roof over all, and state the counter and the walls as its `blocks`, or the whole footprint is
-  shut and nothing can be placed inside. Give it a plain `rear`, or the logo reads mirrored on its back. A lit box of
+  shut and nothing can be placed inside. Leave a slot a metre wide in one end wall, behind the counter and open to
+  the roof, in the boxes and in the `blocks`, or no walker gets in (user, 2026-12-16). Give it a plain `rear`, or the
+  logo reads mirrored on its back. A lit box of
   such a prop lies on the face that carries the paint (the roof's and counter's fronts, the back wall's face), not
   through the whole depth.
 - **A building with its ridge along its length is a shed lying sideways.** The builder's ridge runs from front to

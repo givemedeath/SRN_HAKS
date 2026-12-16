@@ -7765,7 +7765,12 @@
    "provenance": "Furnishings through Meshy (`srn_envprop`, `srn_2da`; 2026-12-16)",
    "added": "2026-12-16",
    "blueprint": "ek_bk_chsinkst",
-   "category": 218
+   "category": 218,
+   "lights": {
+    "lit": "ek_bk_chsinkst",
+    "out": "ek_bk_chsinkst_o",
+    "glow": "ek_bk_chsinkst_i"
+   }
   },
   {
    "row": 23293,
