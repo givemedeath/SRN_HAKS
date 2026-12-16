@@ -3,14 +3,14 @@ node trimesh ek_bk_sdutilit_wg
   position 0 0 0
   orientation 0 1 0 0
   verts 8
-    0.63586 0.43790 0.00000
-    -0.63586 0.43790 0.00000
-    -0.63586 -0.43790 0.00000
-    0.63586 -0.43790 0.00000
-    0.63586 0.43790 0.95000
-    -0.63586 0.43790 0.95000
-    -0.63586 -0.43790 0.95000
-    0.63586 -0.43790 0.95000
+    0.36304 0.25002 0.00000
+    -0.36304 0.25002 0.00000
+    -0.36304 -0.25002 0.00000
+    0.36304 -0.25002 0.00000
+    0.36304 0.25002 0.54240
+    -0.36304 0.25002 0.54240
+    -0.36304 -0.25002 0.54240
+    0.36304 -0.25002 0.54240
   faces 10
     0 1 5 1 0 0 0 7
     0 5 4 1 0 0 0 7
@@ -25,11 +25,11 @@ node trimesh ek_bk_sdutilit_wg
 endnode
 node dummy ek_bk_sdutilit_pwk_use01
   parent ek_bk_sdutilit_pwk
-  position 0 0.93791 0
+  position 0 0.75002 0
   orientation 0 1 0 0
 endnode
 node dummy ek_bk_sdutilit_pwk_use02
   parent ek_bk_sdutilit_pwk
-  position 0 -0.93791 0
+  position 0 -0.75002 0
   orientation 0 1 0 0
 endnode

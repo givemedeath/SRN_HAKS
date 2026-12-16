@@ -282,7 +282,7 @@ def command_built(args):
         sign = isinstance(props[name], dict) and props[name].get('shape') == 'sign'  # a sign says what the game set copies: its height and lit boxes
         boxes = isinstance(props[name], dict) and props[name].get('shape') == 'blocks'  # a prop of a few boxes, painted from flat elevations
         record = (signs if sign else blocks if boxes else built).build(name, props[name], args.references, Path(args.output) / name)
-        print(json.dumps({'prop': name, 'shape': record['shape'], 'size': record['size'], **({'height': record['height'], 'lit': record['lit']} if sign else {}),
+        print(json.dumps({'prop': name, 'shape': record['shape'], 'size': record['size'], **({'height': record['height'], 'lit': record['lit']} if sign else {'height': record['height']} if boxes else {}),
                           'folder': str(Path(args.output) / name)}), flush=True)
 
 

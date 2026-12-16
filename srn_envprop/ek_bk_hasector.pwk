@@ -3,14 +3,14 @@ node trimesh ek_bk_hasector_wg
   position 0 0 0
   orientation 0 1 0 0
   verts 8
-    3.44333 0.02606 0.00000
-    -3.44333 0.02606 0.00000
-    -3.44333 -0.02606 0.00000
-    3.44333 -0.02606 0.00000
-    3.44333 0.02606 1.60000
-    -3.44333 0.02606 1.60000
-    -3.44333 -0.02606 1.60000
-    3.44333 -0.02606 1.60000
+    3.30323 0.02500 0.00000
+    -3.30323 0.02500 0.00000
+    -3.30323 -0.02500 0.00000
+    3.30323 -0.02500 0.00000
+    3.30323 0.02500 1.53490
+    -3.30323 0.02500 1.53490
+    -3.30323 -0.02500 1.53490
+    3.30323 -0.02500 1.53490
   faces 10
     0 1 5 1 0 0 0 7
     0 5 4 1 0 0 0 7
@@ -25,11 +25,11 @@ node trimesh ek_bk_hasector_wg
 endnode
 node dummy ek_bk_hasector_pwk_use01
   parent ek_bk_hasector_pwk
-  position 0 0.52606 0
+  position 0 0.52500 0
   orientation 0 1 0 0
 endnode
 node dummy ek_bk_hasector_pwk_use02
   parent ek_bk_hasector_pwk
-  position 0 -0.52606 0
+  position 0 -0.52500 0
   orientation 0 1 0 0
 endnode

@@ -51,6 +51,44 @@
   "ek_bk_hub_arch": {
    "source": "built/hub-scanner-arch",
    "height": 2.4,
+   "blocks": [
+    [
+     [
+      0.476,
+      -0.3
+     ],
+     [
+      0.678,
+      -0.3
+     ],
+     [
+      0.678,
+      0.3
+     ],
+     [
+      0.476,
+      0.3
+     ]
+    ],
+    [
+     [
+      -0.678,
+      -0.3
+     ],
+     [
+      -0.476,
+      -0.3
+     ],
+     [
+      -0.476,
+      0.3
+     ],
+     [
+      -0.678,
+      0.3
+     ]
+    ]
+   ],
    "colour": 1024,
    "measuredAt": 2.4,
    "placeable": {
@@ -174,11 +212,11 @@
   },
   "ek_bk_ci_textl": {
    "source": "built/casquilho-hanging-textile",
-   "height": 1.6,
+   "height": 1.5714,
    "colour": 1024,
    "lift": 0.9,
    "measuredAt": {
-    "height": 1.6,
+    "height": 1.5714,
     "lift": 0.9
    },
    "placeable": {
@@ -218,9 +256,9 @@
   },
   "ek_bk_ch_divid": {
    "source": "built/coffin-privacy-divider",
-   "height": 1.8,
+   "height": 1.782,
    "colour": 1024,
-   "measuredAt": 1.8,
+   "measuredAt": 1.782,
    "placeable": {
     "label": "Coffin Hotel, Privacy Divider",
     "sound": 28,
@@ -230,9 +268,9 @@
   },
   "ek_bk_sd_curt": {
    "source": "built/street-doc-curtain",
-   "height": 1.9,
+   "height": 1.7632,
    "colour": 1024,
-   "measuredAt": 1.9,
+   "measuredAt": 1.7632,
    "placeable": {
     "label": "Street Doc, Curtain",
     "sound": 28,
@@ -266,9 +304,9 @@
   },
   "ek_bk_ch_bank": {
    "source": "built/coffin-pod-bank",
-   "height": 2.4,
+   "height": 2.3623,
    "colour": 1024,
-   "measuredAt": 2.4,
+   "measuredAt": 2.3623,
    "placeable": {
     "label": "Coffin Hotel, Pod Bank",
     "sound": 28,
@@ -290,9 +328,9 @@
   },
   "ek_bk_kt_bench": {
    "source": "built/koshari-stone-bench",
-   "height": 0.85,
+   "height": 0.8404,
    "colour": 1024,
-   "measuredAt": 0.85,
+   "measuredAt": 0.8404,
    "placeable": {
     "label": "Koshari Trading House, Stone Bench",
     "sound": 28,
@@ -302,9 +340,9 @@
   },
   "ek_bk_sd_exam": {
    "source": "built/street-doc-exam-table",
-   "height": 0.75,
+   "height": 0.718,
    "colour": 1024,
-   "measuredAt": 0.75,
+   "measuredAt": 0.718,
    "placeable": {
     "label": "Street Doc, Exam Table",
     "sound": 28,
@@ -315,6 +353,7 @@
   "ek_bk_cas_lane": {
    "source": "built/cas-lane-sign",
    "height": 5.5,
+   "walkUnder": true,
    "colour": 1024,
    "lit": [
     {
@@ -961,9 +1000,9 @@
   },
   "ek_bk_dfbanner": {
    "source": "built/draco-foundation--banner",
-   "height": 2.6,
+   "height": 2.282,
    "colour": 1024,
-   "measuredAt": 2.6,
+   "measuredAt": 2.282,
    "placeable": {
     "label": "Draco Foundation, Banner",
     "sound": 28,
@@ -973,9 +1012,9 @@
   },
   "ek_bk_gcbanner": {
    "source": "built/ghostwalker-compound--banner-plinth",
-   "height": 2.4,
+   "height": 2.2841,
    "colour": 1024,
-   "measuredAt": 2.4,
+   "measuredAt": 2.2841,
    "placeable": {
     "label": "Ghostwalker Compound, Banner Plinth",
     "sound": 28,
@@ -985,9 +1024,9 @@
   },
   "ek_bk_hasector": {
    "source": "built/hub-access--sector-banners",
-   "height": 1.6,
+   "height": 1.5349,
    "colour": 1024,
-   "measuredAt": 1.6,
+   "measuredAt": 1.5349,
    "placeable": {
     "label": "Hub Access, Sector Banners",
     "sound": 28,
@@ -997,9 +1036,9 @@
   },
   "ek_bk_kthangin": {
    "source": "built/koshari-trading-house--hanging-banner",
-   "height": 2.2,
+   "height": 1.9859,
    "colour": 1024,
-   "measuredAt": 2.2,
+   "measuredAt": 1.9859,
    "placeable": {
     "label": "Koshari Trading House, Hanging Banner",
     "sound": 28,
@@ -1009,9 +1048,9 @@
   },
   "ek_bk_plbanner": {
    "source": "built/penrose-library--banners",
-   "height": 2.6,
+   "height": 2.5236,
    "colour": 1024,
-   "measuredAt": 2.6,
+   "measuredAt": 2.5236,
    "placeable": {
     "label": "Penrose Library, Banners",
     "sound": 28,
@@ -1174,9 +1213,9 @@
   },
   "ek_bk_sdcoffee": {
    "source": "built/street-doc--coffee-table",
-   "height": 0.45,
+   "height": 0.3799,
    "colour": 1024,
-   "measuredAt": 0.45,
+   "measuredAt": 0.3799,
    "placeable": {
     "label": "Street Doc, Coffee Table",
     "sound": 28,
@@ -1186,9 +1225,9 @@
   },
   "ek_bk_acwarnin": {
    "source": "built/aztechnology-compound--warning-barrier",
-   "height": 1.3,
+   "height": 1.2852,
    "colour": 1024,
-   "measuredAt": 1.3,
+   "measuredAt": 1.2852,
    "placeable": {
     "label": "Aztechnology Compound, Warning Barrier",
     "sound": 28,
@@ -1229,9 +1268,9 @@
   },
   "ek_bk_dfresear": {
    "source": "built/draco-foundation--research-desk",
-   "height": 1.3,
+   "height": 0.8765,
    "colour": 1024,
-   "measuredAt": 1.3,
+   "measuredAt": 0.8765,
    "placeable": {
     "label": "Draco Foundation, Research Desk",
     "sound": 28,
@@ -1400,19 +1439,19 @@
   },
   "ek_bk_rstrackb": {
    "source": "built/rtg-station--track-barrier",
-   "height": 1.3,
+   "height": 1.2839,
    "colour": 1024,
    "lit": [
     {
      "part": "lamp",
      "box": [
       [
-       -0.237,
+       -0.24,
        -0.239,
        1.026
       ],
       [
-       0.899,
+       0.896,
        0.239,
        1.304
       ]
@@ -1423,12 +1462,12 @@
      "part": "lamp",
      "box": [
       [
-       -0.948,
+       -0.951,
        -0.239,
        1.026
       ],
       [
-       -0.192,
+       -0.195,
        0.239,
        1.304
       ]
@@ -1439,12 +1478,12 @@
      "part": "lamp",
      "box": [
       [
-       0.867,
+       0.864,
        -0.239,
        1.026
       ],
       [
-       1.463,
+       1.46,
        0.239,
        1.304
       ]
@@ -1452,7 +1491,7 @@
      "value": 0.5
     }
    ],
-   "measuredAt": 1.3,
+   "measuredAt": 1.2839,
    "placeable": {
     "label": "RTG Station, Track Barrier",
     "sound": 28,
@@ -1951,19 +1990,19 @@
   },
   "ek_bk_stsealed": {
    "source": "built/smuggling-tunnel--sealed-gate",
-   "height": 3.2,
+   "height": 3.0586,
    "colour": 1024,
    "lit": [
     {
      "part": "indicator",
      "box": [
       [
-       1.478,
+       1.481,
        -0.346,
        2.135
       ],
       [
-       2.016,
+       2.019,
        0.346,
        2.706
       ]
@@ -1975,12 +2014,12 @@
      "part": "indicator",
      "box": [
       [
-       -2.033,
+       -2.03,
        -0.346,
        2.135
       ],
       [
-       -1.495,
+       -1.492,
        0.346,
        2.706
       ]
@@ -1989,7 +2028,7 @@
      "saturation": 0.4
     }
    ],
-   "measuredAt": 3.2,
+   "measuredAt": 3.0586,
    "placeable": {
     "label": "Smuggling Tunnel, Sealed Gate",
     "sound": 28,
@@ -3056,21 +3095,21 @@
   },
   "ek_bk_hsgreens": {
    "source": "built/horizon-studio--green-screen",
-   "height": 3.2,
+   "height": 3.0944,
    "colour": 1024,
    "lit": [
     {
      "part": "lamp",
      "box": [
       [
-       -0.461,
+       -0.459,
        -0.342,
-       2.56
+       2.552
       ],
       [
-       0.484,
+       0.486,
        0.342,
-       3.101
+       3.093
       ]
      ],
      "value": 0.5
@@ -3079,14 +3118,14 @@
      "part": "lamp",
      "box": [
       [
-       0.839,
+       0.841,
        -0.342,
-       2.56
+       2.552
       ],
       [
-       1.762,
+       1.764,
        0.342,
-       3.101
+       3.093
       ]
      ],
      "value": 0.5
@@ -3095,20 +3134,20 @@
      "part": "lamp",
      "box": [
       [
-       -1.739,
+       -1.737,
        -0.342,
-       2.56
+       2.552
       ],
       [
-       -0.839,
+       -0.837,
        0.342,
-       3.101
+       3.093
       ]
      ],
      "value": 0.5
     }
    ],
-   "measuredAt": 3.2,
+   "measuredAt": 3.0944,
    "placeable": {
     "label": "Horizon Studio, Green Screen",
     "sound": 28,
@@ -3118,7 +3157,7 @@
      "at": [
       0.01,
       0.3,
-      2.75
+      2.74
      ]
     }
    }
@@ -3678,9 +3717,9 @@
   },
   "ek_bk_acbiohaz": {
    "source": "built/aztechnology-compound--biohazard-crate",
-   "height": 0.9,
+   "height": 0.872,
    "colour": 1024,
-   "measuredAt": 0.9,
+   "measuredAt": 0.872,
    "placeable": {
     "label": "Aztechnology Compound, Biohazard Crate",
     "sound": 28,
@@ -3690,9 +3729,9 @@
   },
   "ek_bk_dfartif2": {
    "source": "built/draco-foundation--artifact-trunk",
-   "height": 0.45,
+   "height": 0.4439,
    "colour": 1024,
-   "measuredAt": 0.45,
+   "measuredAt": 0.4439,
    "placeable": {
     "label": "Draco Foundation, Artifact Trunk",
     "sound": 28,
@@ -3702,9 +3741,9 @@
   },
   "ek_bk_hsroadca": {
    "source": "built/horizon-studio--road-case",
-   "height": 0.9,
+   "height": 0.8638,
    "colour": 1024,
-   "measuredAt": 0.9,
+   "measuredAt": 0.8638,
    "placeable": {
     "label": "Horizon Studio, Road Case",
     "sound": 28,
@@ -3738,9 +3777,9 @@
   },
   "ek_bk_ststashl": {
    "source": "built/smuggling-tunnel--stash-locker",
-   "height": 1.9,
+   "height": 1.8498,
    "colour": 1024,
-   "measuredAt": 1.9,
+   "measuredAt": 1.8498,
    "placeable": {
     "label": "Smuggling Tunnel, Stash Locker",
     "sound": 28,
@@ -4174,9 +4213,9 @@
   },
   "ek_bk_chchecki": {
    "source": "built/coffin-hotel--check-in-desk",
-   "height": 1.3,
+   "height": 0.7805,
    "colour": 1024,
-   "measuredAt": 1.3,
+   "measuredAt": 0.7805,
    "placeable": {
     "label": "Coffin Hotel, Check In Desk",
     "sound": 28,
@@ -4801,7 +4840,7 @@
   },
   "ek_bk_sdrecept": {
    "source": "built/street-doc--reception-desk",
-   "height": 1.3,
+   "height": 0.9537,
    "colour": 1024,
    "lit": [
     {
@@ -4810,12 +4849,12 @@
       [
        -1.406,
        -0.549,
-       0.768
+       0.744
       ],
       [
        -0.488,
        0.549,
-       1.399
+       1.375
       ]
      ],
      "value": 0.5,
@@ -4827,19 +4866,19 @@
       [
        0.186,
        -0.549,
-       0.668
+       0.644
       ],
       [
        0.584,
        0.549,
-       1.215
+       1.191
       ]
      ],
      "value": 0.5,
      "saturation": 0.4
     }
    ],
-   "measuredAt": 1.3,
+   "measuredAt": 0.9537,
    "placeable": {
     "label": "Street Doc, Reception Desk",
     "sound": 28,
@@ -4918,9 +4957,9 @@
   },
   "ek_bk_wcrecept": {
    "source": "built/warpdrive-campus--reception-desk",
-   "height": 1.3,
+   "height": 0.8535,
    "colour": 1024,
-   "measuredAt": 1.3,
+   "measuredAt": 0.8535,
    "placeable": {
     "label": "Warpdrive Campus, Reception Desk",
     "sound": 28,
@@ -4929,9 +4968,9 @@
   },
   "ek_bk_wehostes": {
    "source": "built/weekday-eclipse--hostess-podium",
-   "height": 1.6,
+   "height": 1.1498,
    "colour": 1024,
-   "measuredAt": 1.6,
+   "measuredAt": 1.1498,
    "placeable": {
     "label": "Weekday Eclipse, Hostess Podium",
     "sound": 28,
@@ -5486,9 +5525,9 @@
   },
   "ek_bk_cishelfu": {
    "source": "built/casquilho-imports--shelf-unit",
-   "height": 1.8,
+   "height": 1.6146,
    "colour": 1024,
-   "measuredAt": 1.8,
+   "measuredAt": 1.6146,
    "placeable": {
     "label": "Casquilho Imports, Shelf Unit",
     "sound": 28,
@@ -5510,9 +5549,9 @@
   },
   "ek_bk_gcarchiv": {
    "source": "built/ghostwalker-compound--archive-shelf",
-   "height": 2.0,
+   "height": 1.9724,
    "colour": 1024,
-   "measuredAt": 2.0,
+   "measuredAt": 1.9724,
    "placeable": {
     "label": "Ghostwalker Compound, Archive Shelf",
     "sound": 28,
@@ -5522,9 +5561,9 @@
   },
   "ek_bk_mfpartsr": {
    "source": "built/mesametric-facility--parts-rack",
-   "height": 2.0,
+   "height": 1.9162,
    "colour": 1024,
-   "measuredAt": 2.0,
+   "measuredAt": 1.9162,
    "placeable": {
     "label": "Mesametric Facility, Parts Rack",
     "sound": 28,
@@ -5558,9 +5597,9 @@
   },
   "ek_bk_plwidebo": {
    "source": "built/penrose-library--wide-bookcase",
-   "height": 2.0,
+   "height": 1.97,
    "colour": 1024,
-   "measuredAt": 2.0,
+   "measuredAt": 1.97,
    "placeable": {
     "label": "Penrose Library, Wide Bookcase",
     "sound": 28,
@@ -5570,9 +5609,9 @@
   },
   "ek_bk_sdsupply": {
    "source": "built/street-doc--supply-shelving",
-   "height": 1.8,
+   "height": 1.7462,
    "colour": 1024,
-   "measuredAt": 1.8,
+   "measuredAt": 1.7462,
    "placeable": {
     "label": "Street Doc, Supply Shelving",
     "sound": 28,
@@ -5582,9 +5621,9 @@
   },
   "ek_bk_wrdrumra": {
    "source": "built/water-reclamation--drum-rack",
-   "height": 2.4,
+   "height": 2.3299,
    "colour": 1024,
-   "measuredAt": 2.4,
+   "measuredAt": 2.3299,
    "placeable": {
     "label": "Water Reclamation, Drum Rack",
     "sound": 28,
@@ -5765,21 +5804,21 @@
   },
   "ek_bk_pgskybri": {
    "source": "built/parking-garage--skybridge-segment",
-   "height": 3.2,
+   "height": 3.1213,
    "colour": 1024,
    "lit": [
     {
      "part": "screen",
      "box": [
       [
-       -1.53,
+       -1.536,
        -1.62,
-       0.709
+       0.701
       ],
       [
-       2.995,
+       2.989,
        1.62,
-       2.411
+       2.403
       ]
      ],
      "value": 0.5,
@@ -5789,14 +5828,14 @@
      "part": "screen",
      "box": [
       [
-       -2.942,
+       -2.948,
        -1.62,
-       0.709
+       0.701
       ],
       [
-       -1.214,
+       -1.22,
        1.62,
-       2.411
+       2.403
       ]
      ],
      "value": 0.5,
@@ -5806,14 +5845,14 @@
      "part": "lamp",
      "box": [
       [
-       -2.036,
+       -2.042,
        -1.62,
-       0.175
+       0.167
       ],
       [
-       -0.681,
+       -0.687,
        1.62,
-       0.758
+       0.75
       ]
      ],
      "value": 0.5
@@ -5822,20 +5861,20 @@
      "part": "lamp",
      "box": [
       [
-       0.681,
+       0.675,
        -1.62,
-       0.175
+       0.167
       ],
       [
-       2.036,
+       2.03,
        1.62,
-       0.731
+       0.723
       ]
      ],
      "value": 0.5
     }
    ],
-   "measuredAt": 3.2,
+   "measuredAt": 3.1213,
    "placeable": {
     "label": "Parking Garage, Skybridge Segment",
     "sound": 28,
@@ -6023,6 +6062,7 @@
   "ek_bk_hatunnel": {
    "source": "built/hub-access--tunnel-portal",
    "height": 5.0,
+   "walkUnder": true,
    "colour": 1024,
    "lit": [
     {
@@ -6441,9 +6481,9 @@
   },
   "ek_bk_hawallse": {
    "source": "built/hub-access--wall-segment",
-   "height": 3.0,
+   "height": 2.9217,
    "colour": 1024,
-   "measuredAt": 3.0,
+   "measuredAt": 2.9217,
    "placeable": {
     "label": "Hub Access, Wall Segment",
     "sound": 28,
@@ -6549,27 +6589,27 @@
   },
   "ek_bk_pcinspec": {
    "source": "built/pcc-customs--inspection-table",
-   "height": 1.3,
+   "height": 0.9764,
    "colour": 1024,
    "lit": [
     {
      "part": "lamp",
      "box": [
       [
-       0.004,
+       -0.014,
        -0.451,
-       1.1
+       0.968
       ],
       [
-       0.454,
+       0.436,
        0.451,
-       1.31
+       1.178
       ]
      ],
      "value": 0.5
     }
    ],
-   "measuredAt": 1.3,
+   "measuredAt": 0.9764,
    "placeable": {
     "label": "PCC Customs, Inspection Table",
     "sound": 28,
@@ -6577,18 +6617,18 @@
     "light": {
      "colour": 1,
      "at": [
-      0.23,
+      0.21,
       0.53,
-      1.18
+      1.05
      ]
     }
    }
   },
   "ek_bk_sdworkbe": {
    "source": "built/street-doc--workbench",
-   "height": 1.0,
+   "height": 0.8113,
    "colour": 1024,
-   "measuredAt": 1.0,
+   "measuredAt": 0.8113,
    "placeable": {
     "label": "Street Doc, Workbench",
     "sound": 28,
@@ -6598,9 +6638,9 @@
   },
   "ek_bk_ucinspec": {
    "source": "built/ucas-checkpoint--inspection-table",
-   "height": 0.9,
+   "height": 0.7039,
    "colour": 1024,
-   "measuredAt": 0.9,
+   "measuredAt": 0.7039,
    "placeable": {
     "label": "UCAS Checkpoint, Inspection Table",
     "sound": 28,
@@ -6610,9 +6650,9 @@
   },
   "ek_bk_sdutilit": {
    "source": "built/street-doc--utility-sink",
-   "height": 0.95,
+   "height": 0.5424,
    "colour": 1024,
-   "measuredAt": 0.95,
+   "measuredAt": 0.5424,
    "placeable": {
     "label": "Street Doc, Utility Sink",
     "sound": 28,

@@ -16,14 +16,20 @@ Measures are in metres. A spec:
     {"shape": "blocks", "of": "<sheet>/<prop>", "size": [length, depth, height],
      "front": {"reference": "<file>", "corners": [[x, y] * 4]}, "side": {...}, "rear": {...},
      "blocks": [{"front": [left, top, right, bottom], "depth": [near, far]}, ...],
-     "roughness": 0.9, "relief": 2.0}
+     "hung": false, "roughness": 0.9, "relief": 2.0}
 
 `size` is the box round the whole prop, and each elevation is that box seen from one side: the front elevation is
 `length` by `height`, the side elevation `depth` by `height` seen from the prop's right end as one faces it (its front
 at the picture's left), the rear elevation `length` by `height` seen from behind. An elevation without corners is the
 whole subject of its picture. A block's `front` is in fractions of the front elevation, (0, 0) its top left; its
 `depth` in metres back from the prop's front. A square-on elevation is drawn at its measures: one more than
-`shed.STRETCH` off them is refused."""
+`shed.STRETCH` off them is refused, and so are corners that are no upright rectangle.
+
+The boxes need not fill the elevation: what stands on a desk may be left as paint, or left out. The prop is then as
+high as its boxes (`stands`), not as its elevation, and that is the height its game set states: the converter scales
+a model to its stated height, so one given the elevation's came out larger than drawn (a sink 1.75 times, found in
+review, 2026-12-16). `hung` (true) is a prop that hangs on a wall, lifted in its game set: its boxes get an underside,
+which one that stands on the ground has no use for."""
 import hashlib
 import json
 from pathlib import Path
@@ -63,15 +69,22 @@ def stretch(name, spec, image):
     return float((wide / high) / (across / up) - 1)
 
 
+def stands(spec):
+    """(height, foot): how high the boxes stand from their lowest face to their highest, in metres, and how far that
+    lowest face lies above the foot of the front elevation. The height is what a game set states for the prop."""
+    height = spec['size'][2]; top = min(block['front'][1] for block in spec['blocks']); bottom = max(block['front'][3] for block in spec['blocks'])
+    return round((bottom - top) * height, 4), round((1 - bottom) * height, 4)
+
+
 def faces(spec):
     """[(block index, way, (across, up) in metres)] of every face drawn: 'front', 'rear', 'left', 'right', 'top' and,
-    off the ground, 'under'. Left and right are the prop's as one faces it."""
+    off the ground or on a prop that is hung, 'under'. Left and right are the prop's as one faces it."""
     length, depth, height = spec['size']; found = []
     for index, block in enumerate(spec['blocks']):
         left, top, right, bottom = block['front']; near, far = block['depth']
         wide, high, deep = (right - left) * length, (bottom - top) * height, far - near
         found += [(index, 'front', (wide, high)), (index, 'rear', (wide, high)), (index, 'left', (deep, high)), (index, 'right', (deep, high)), (index, 'top', (wide, deep))]
-        if bottom < 1 - 1e-6:
+        if bottom < 1 - 1e-6 or spec.get('hung'):
             found.append((index, 'under', (wide, deep)))
     return found
 
@@ -141,10 +154,8 @@ def maps(spec, pictures, name='prop'):
     quads = {key: _quad(pictures[key], spec[key]) for key in pictures}
     grounds = {key: Image.fromarray((~local.subject(pictures[key])).astype(np.uint8) * 255, 'L') for key in pictures}
     for key in pictures:
-        quad = quads[key]
-        if abs(quad[0][1] - quad[1][1]) < 1 and abs(quad[0][0] - quad[3][0]) < 1:
-            off = stretch(key, spec, pictures[key])
-            require(abs(off) <= STRETCH, f"{name}: the {key} elevation is {abs(off):.0%} too {'wide' if off > 0 else 'tall'} for its measures; draw it at them, or fit the measures to it")
+        off = stretch(key, spec, pictures[key])
+        require(abs(off) <= STRETCH, f"{name}: the {key} elevation is {abs(off):.0%} too {'wide' if off > 0 else 'tall'} for its measures; draw it at them, or fit the measures to it")
 
     def part(key, a, t, b, u, wide, high, mirror=False):
         """The part of an elevation between fractions (a, t) and (b, u) of it, `wide` by `high`, and how much of it is ground."""
@@ -185,11 +196,12 @@ def maps(spec, pictures, name='prop'):
 
 def check(name, spec):
     require(isinstance(spec, dict) and spec.get('shape') == 'blocks', f'{name}: a prop of boxes states "shape": "blocks"')
-    known = {'shape', 'of', 'size', 'blocks', 'roughness', 'relief', *ELEVATIONS}
+    known = {'shape', 'of', 'size', 'blocks', 'hung', 'roughness', 'relief', *ELEVATIONS}
     require(not set(spec) - known, f'{name}: unknown keys {sorted(set(spec) - known)}')
     size = spec.get('size')
     require(isinstance(size, list) and len(size) == 3 and all(type(one) in (int, float) and 0.01 <= one <= 40 for one in size), f'{name}: size is [length, depth, height] in metres')
     require('of' not in spec or isinstance(spec['of'], str) and len(spec['of'].split('/')) == 2 and all(spec['of'].split('/')), f'{name}: of is the <sheet>/<prop> it makes')
+    require(type(spec.get('hung', False)) is bool, f'{name}: hung is true for a prop that hangs on a wall and shows its underside')
     require('front' in spec, f'{name}: a prop of boxes has a front elevation')
     for key in ELEVATIONS:
         if key in spec:
@@ -200,6 +212,9 @@ def check(name, spec):
                 quad = np.asarray(face['corners'], float) if isinstance(face['corners'], list) else np.zeros(0)
                 require(quad.shape == (4, 2) and (quad >= 0).all() and (quad <= 1).all() and quad[0][0] < quad[1][0] and quad[0][1] < quad[3][1],
                         f'{name}: the {key} elevation is four corners, fractions of its picture, clockwise from the top left')
+                # A face is cut out of the elevation as an upright rectangle (`maps`): a skewed quad was sampled as its first corners' box, unsaid (review, 2026-12-16).
+                require(max(abs(quad[0][1] - quad[1][1]), abs(quad[3][1] - quad[2][1]), abs(quad[0][0] - quad[3][0]), abs(quad[1][0] - quad[2][0])) < 1e-6,
+                        f'{name}: the {key} elevation is drawn square on, so its corners are an upright rectangle')
     blocks = spec.get('blocks')
     require(isinstance(blocks, list) and 1 <= len(blocks) <= MOST, f'{name}: blocks is a list of one to {MOST} boxes')
     number = lambda one: type(one) in (int, float)
@@ -226,7 +241,7 @@ def build(name, spec, references, output):
         for kind, picture in maps(spec, pictures, name).items():
             require(kind in local.MAPS, 'An unknown map: ' + kind)
             Image.fromarray((picture * 255).round().astype(np.uint8)).save(folder / f'texture_0_{kind}.png')
-        record = {'schemaVersion': 1, 'kind': 'envkit-blocks', 'prop': name, **spec,
+        record = {'schemaVersion': 1, 'kind': 'envkit-blocks', 'prop': name, **spec, 'height': stands(spec)[0],
                   'referenceSha256': {key: hashlib.sha256(path.read_bytes()).hexdigest() for key, path in sources.items()},
                   'files': {path.name: hashlib.sha256(path.read_bytes()).hexdigest() for path in sorted(folder.iterdir())}}
         (folder / 'built.json').write_text(json.dumps(record, indent=1) + '\n', encoding='utf-8')

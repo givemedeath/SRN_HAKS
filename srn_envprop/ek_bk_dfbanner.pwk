@@ -3,14 +3,14 @@ node trimesh ek_bk_dfbanner_wg
   position 0 0 0
   orientation 0 1 0 0
   verts 8
-    0.38123 0.02848 0.00000
-    -0.38123 0.02848 0.00000
-    -0.38123 -0.02848 0.00000
-    0.38123 -0.02848 0.00000
-    0.38123 0.02848 2.60000
-    -0.38123 0.02848 2.60000
-    -0.38123 -0.02848 2.60000
-    0.38123 -0.02848 2.60000
+    0.33460 0.02500 0.00000
+    -0.33460 0.02500 0.00000
+    -0.33460 -0.02500 0.00000
+    0.33460 -0.02500 0.00000
+    0.33460 0.02500 2.28200
+    -0.33460 0.02500 2.28200
+    -0.33460 -0.02500 2.28200
+    0.33460 -0.02500 2.28200
   faces 10
     0 1 5 1 0 0 0 7
     0 5 4 1 0 0 0 7
@@ -25,11 +25,11 @@ node trimesh ek_bk_dfbanner_wg
 endnode
 node dummy ek_bk_dfbanner_pwk_use01
   parent ek_bk_dfbanner_pwk
-  position 0 0.52848 0
+  position 0 0.52500 0
   orientation 0 1 0 0
 endnode
 node dummy ek_bk_dfbanner_pwk_use02
   parent ek_bk_dfbanner_pwk
-  position 0 -0.52848 0
+  position 0 -0.52500 0
   orientation 0 1 0 0
 endnode

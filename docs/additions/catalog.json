@@ -8888,7 +8888,11 @@
    "madeBy": "envkit",
    "source": "tools/envkit/sets/union-station-game.json",
    "provenance": "Union Station hall and Nexus academy wing, built in code (`srn_t_common`, `srn_t_dgt04`, `srn_t_udp1`, `srn_envprop`, `srn_2da`; 2026-12-15)",
-   "added": "2026-12-15"
+   "added": "2026-12-15",
+   "built": {
+    "set": "27a57f8ddbbeb5be",
+    "converter": "90ab4cce684a5e63"
+   }
   },
   {
    "tileset": "dgt04",
@@ -8917,7 +8921,11 @@
    "madeBy": "envkit",
    "source": "tools/envkit/sets/denver-nexus-game.json",
    "provenance": "Union Station hall and Nexus academy wing, built in code (`srn_t_common`, `srn_t_dgt04`, `srn_t_udp1`, `srn_envprop`, `srn_2da`; 2026-12-15)",
-   "added": "2026-12-15"
+   "added": "2026-12-15",
+   "built": {
+    "set": "de6d72054438385a",
+    "converter": "90ab4cce684a5e63"
+   }
   },
   {
    "tileset": "udp1",
@@ -9727,7 +9735,11 @@
    "madeBy": "envkit",
    "source": "tools/envkit/sets/union-station-game.json",
    "provenance": "Union Station hall and Nexus academy wing, built in code (`srn_t_common`, `srn_t_dgt04`, `srn_t_udp1`, `srn_envprop`, `srn_2da`; 2026-12-15)",
-   "added": "2026-12-15"
+   "added": "2026-12-15",
+   "built": {
+    "set": "27a57f8ddbbeb5be",
+    "converter": "90ab4cce684a5e63"
+   }
   },
   {
    "tileset": "udp1",
@@ -9756,7 +9768,11 @@
    "madeBy": "envkit",
    "source": "tools/envkit/sets/denver-nexus-game.json",
    "provenance": "Union Station hall and Nexus academy wing, built in code (`srn_t_common`, `srn_t_dgt04`, `srn_t_udp1`, `srn_envprop`, `srn_2da`; 2026-12-15)",
-   "added": "2026-12-15"
+   "added": "2026-12-15",
+   "built": {
+    "set": "de6d72054438385a",
+    "converter": "90ab4cce684a5e63"
+   }
   }
  ],
  "terrainTiles": [

@@ -3,14 +3,14 @@ node trimesh ek_bk_wcrecept_wg
   position 0 0 0
   orientation 0 1 0 0
   verts 8
-    1.95208 0.60929 0.00000
-    -1.95208 0.60929 0.00000
-    -1.95208 -0.60929 0.00000
-    1.95208 -0.60929 0.00000
-    1.95208 0.60929 1.30000
-    -1.95208 0.60929 1.30000
-    -1.95208 -0.60929 1.30000
-    1.95208 -0.60929 1.30000
+    1.28161 0.40002 0.00000
+    -1.28161 0.40002 0.00000
+    -1.28161 -0.40002 0.00000
+    1.28161 -0.40002 0.00000
+    1.28161 0.40002 0.85350
+    -1.28161 0.40002 0.85350
+    -1.28161 -0.40002 0.85350
+    1.28161 -0.40002 0.85350
   faces 10
     0 1 5 1 0 0 0 7
     0 5 4 1 0 0 0 7
@@ -25,11 +25,11 @@ node trimesh ek_bk_wcrecept_wg
 endnode
 node dummy ek_bk_wcrecept_pwk_use01
   parent ek_bk_wcrecept_pwk
-  position 0 1.10929 0
+  position 0 0.90002 0
   orientation 0 1 0 0
 endnode
 node dummy ek_bk_wcrecept_pwk_use02
   parent ek_bk_wcrecept_pwk
-  position 0 -1.10929 0
+  position 0 -0.90002 0
   orientation 0 1 0 0
 endnode

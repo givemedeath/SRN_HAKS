@@ -78,7 +78,7 @@
   "casquilho-hanging-textile": {
    "shape": "blocks",
    "of": "casquilho-imports/hanging-textile",
-   "size": [1.07, 0.04, 1.6],
+   "size": [1.07, 0.04, 1.6], "hung": true,
    "front": {"reference": "casquilho-hanging-textile.png"},
    "blocks": [
     {"front": [0.0647, 0.0069, 0.9353, 0.989], "depth": [0.0, 0.04]}
@@ -87,7 +87,7 @@
   "draco-framed-painting": {
    "shape": "blocks",
    "of": "draco-foundation/framed-painting",
-   "size": [1.29, 0.05, 0.8],
+   "size": [1.29, 0.05, 0.8], "hung": true,
    "front": {"reference": "draco-framed-painting.png"},
    "blocks": [
     {"front": [0.0014, 0.0022, 1.0, 0.9989], "depth": [0.0, 0.05]}
@@ -233,7 +233,7 @@
   "hub-access--reader-panels": {
    "shape": "blocks",
    "of": "hub-access/reader-panels",
-   "size": [1.39, 0.05, 0.3],
+   "size": [1.39, 0.05, 0.3], "hung": true,
    "front": {"reference": "hub-access--reader-panels.png"},
    "blocks": [
     {"front": [0.0, 0.0, 0.1881, 1.0], "depth": [0.0, 0.05]},
@@ -1582,7 +1582,7 @@
   "street-doc--wall-monitor": {
    "shape": "blocks",
    "of": "street-doc/wall-monitor",
-   "size": [1.38, 0.06, 0.6],
+   "size": [1.38, 0.06, 0.6], "hung": true,
    "front": {"reference": "street-doc--wall-monitor.png"},
    "blocks": [
     {"front": [0.0006, 0.0, 1.0, 1.0], "depth": [0.0, 0.06]}
@@ -1591,7 +1591,7 @@
   "casquilho-imports--wall-niche": {
    "shape": "blocks",
    "of": "casquilho-imports/wall-niche",
-   "size": [0.93, 0.2, 1.2],
+   "size": [0.93, 0.2, 1.2], "hung": true,
    "front": {"reference": "casquilho-imports--wall-niche.png"},
    "blocks": [
     {"front": [0.029, 0.0017, 0.9721, 0.9992], "depth": [0.0, 0.2]}
@@ -1610,7 +1610,7 @@
   "hub-access--wall-speaker": {
    "shape": "blocks",
    "of": "hub-access/wall-speaker",
-   "size": [0.3, 0.1, 0.3],
+   "size": [0.3, 0.1, 0.3], "hung": true,
    "front": {"reference": "hub-access--wall-speaker.png"},
    "blocks": [
     {"front": [0.0008, 0.0008, 0.9984, 1.0], "depth": [0.0, 0.1]}

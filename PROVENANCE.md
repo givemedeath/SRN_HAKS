@@ -2053,8 +2053,10 @@ The pictures, by sha256:
 - `ek_bk_st_ladr` (Smuggling Tunnel, Ladder; `smuggling-tunnel/ladder`; 0.68 by 0.06 by 2.6 m, 10 boxes): `tunnel-ladder.png` `df6219f7839f8be94f3b2e72c4cd8d90611f7a55910b827bf6b13b1a544e789e`
 
 Checked in the client on 2026-12-15: each placeable by day from the front, the rear and the side beside a figure, in
-five runs of four; the second run's captures came late and were looked at as kept. Not checked: the night (the lane
-sign's board and the wand checkpoint's screen are stated as lit), collision, and use in an area.
+five runs of four; the second run's captures came late and were looked at as kept; and on 2026-12-16 the lit ones by
+night from the front, with the props of the section below. The lane sign is walked under between its posts and the
+scanner arch between its own (review of PR 270, 2026-12-16: each had shut its whole footprint); neither was walked
+through in the client. Not checked: use in an area.
 
 ## More props built of boxes in code (`srn_envprop`, `srn_2da`; 2026-12-15)
 
@@ -2087,6 +2089,19 @@ boxes in `tools/envkit/sets/blocks-game.json`, each looked at over its drawing b
 lamp lights the ground round it (a door's or booth's lamp, the bollard light, the studio lights) states a cast light
 there, and a screen, a sign or an indicator only glows. The props with a screen are listed in
 `docs/placeables/screen-motion.json`, so the screen shader moves their light (`tilekit motion`).
+
+Size and ground: a prop is as high as its boxes, which is less than its drawing where the drawing shows more than was
+built (what stands on a desk, a faucet over a sink); the measures listed below are the drawing's. Thirty-seven props
+first stood scaled up to their drawing's height, the utility sink 1.75 times, and were converted again at their
+boxes' height (review of PR 270, 2026-12-16). The tunnel portal is walked under between its piers; the spike strip,
+the trench cover and the drain grate are laid underfoot and walked across; the six wall-hung props (two hangings, the
+reader panels, the wall monitor, the wall niche and the wall speaker) have an underside.
+
+Checked in the client: each placeable by day from the front, the rear and the side beside a figure (2026-12-15 and
+2026-12-16, four props a run), and each lit one by night from the front; some runs' first captures came late and
+were looked at as kept. Not checked: a screen seen moving, the walk under the portal, the sign and the arch, the
+Ambulance Bay door since its cast light was taken off, the props converted again after the review at night, and use
+in an area.
 
 The pictures, by sha256:
 

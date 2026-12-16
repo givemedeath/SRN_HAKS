@@ -3,14 +3,14 @@ node trimesh ek_bk_rstrackb_wg
   position 0 0 0
   orientation 0 1 0 0
   verts 8
-    1.58701 0.12657 0.00000
-    -1.58701 0.12657 0.00000
-    -1.58701 -0.12657 0.00000
-    1.58701 -0.12657 0.00000
-    1.58701 0.12657 1.30000
-    -1.58701 0.12657 1.30000
-    -1.58701 -0.12657 1.30000
-    1.58701 -0.12657 1.30000
+    1.56736 0.12500 0.00000
+    -1.56736 0.12500 0.00000
+    -1.56736 -0.12500 0.00000
+    1.56736 -0.12500 0.00000
+    1.56736 0.12500 1.28390
+    -1.56736 0.12500 1.28390
+    -1.56736 -0.12500 1.28390
+    1.56736 -0.12500 1.28390
   faces 10
     0 1 5 1 0 0 0 7
     0 5 4 1 0 0 0 7
@@ -25,11 +25,11 @@ node trimesh ek_bk_rstrackb_wg
 endnode
 node dummy ek_bk_rstrackb_pwk_use01
   parent ek_bk_rstrackb_pwk
-  position 0 0.62657 0
+  position 0 0.62500 0
   orientation 0 1 0 0
 endnode
 node dummy ek_bk_rstrackb_pwk_use02
   parent ek_bk_rstrackb_pwk
-  position 0 -0.62657 0
+  position 0 -0.62500 0
   orientation 0 1 0 0
 endnode

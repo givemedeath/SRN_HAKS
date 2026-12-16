@@ -3,14 +3,14 @@ node trimesh ek_bk_acbiohaz_wg
   position 0 0 0
   orientation 0 1 0 0
   verts 8
-    0.53640 0.46444 0.00000
-    -0.53640 0.46444 0.00000
-    -0.53640 -0.46444 0.00000
-    0.53640 -0.46444 0.00000
-    0.53640 0.46444 0.90000
-    -0.53640 0.46444 0.90000
-    -0.53640 -0.46444 0.90000
-    0.53640 -0.46444 0.90000
+    0.51971 0.44999 0.00000
+    -0.51971 0.44999 0.00000
+    -0.51971 -0.44999 0.00000
+    0.51971 -0.44999 0.00000
+    0.51971 0.44999 0.87200
+    -0.51971 0.44999 0.87200
+    -0.51971 -0.44999 0.87200
+    0.51971 -0.44999 0.87200
   faces 10
     0 1 5 1 0 0 0 7
     0 5 4 1 0 0 0 7
@@ -25,11 +25,11 @@ node trimesh ek_bk_acbiohaz_wg
 endnode
 node dummy ek_bk_acbiohaz_pwk_use01
   parent ek_bk_acbiohaz_pwk
-  position 0 0.96444 0
+  position 0 0.94999 0
   orientation 0 1 0 0
 endnode
 node dummy ek_bk_acbiohaz_pwk_use02
   parent ek_bk_acbiohaz_pwk
-  position 0 -0.96444 0
+  position 0 -0.94999 0
   orientation 0 1 0 0
 endnode

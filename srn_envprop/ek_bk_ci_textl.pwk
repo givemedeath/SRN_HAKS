@@ -3,14 +3,14 @@ node trimesh ek_bk_ci_textl_wg
   position 0 0 0
   orientation 0 1 0 0
   verts 8
-    0.47426 0.02037 0.00000
-    -0.47426 0.02037 0.00000
-    -0.47426 -0.02037 0.00000
-    0.47426 -0.02037 0.00000
-    0.47426 0.02037 2.50000
-    -0.47426 0.02037 2.50000
-    -0.47426 -0.02037 2.50000
-    0.47426 -0.02037 2.50000
+    0.46578 0.02000 0.00000
+    -0.46578 0.02000 0.00000
+    -0.46578 -0.02000 0.00000
+    0.46578 -0.02000 0.00000
+    0.46578 0.02000 2.47140
+    -0.46578 0.02000 2.47140
+    -0.46578 -0.02000 2.47140
+    0.46578 -0.02000 2.47140
   faces 10
     0 1 5 1 0 0 0 7
     0 5 4 1 0 0 0 7
@@ -25,11 +25,11 @@ node trimesh ek_bk_ci_textl_wg
 endnode
 node dummy ek_bk_ci_textl_pwk_use01
   parent ek_bk_ci_textl_pwk
-  position 0 0.52036 0
+  position 0 0.52000 0
   orientation 0 1 0 0
 endnode
 node dummy ek_bk_ci_textl_pwk_use02
   parent ek_bk_ci_textl_pwk
-  position 0 -0.52036 0
+  position 0 -0.52000 0
   orientation 0 1 0 0
 endnode

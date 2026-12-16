@@ -3,14 +3,14 @@ node trimesh ek_bk_sdrecept_wg
   position 0 0 0
   orientation 0 1 0 0
   verts 8
-    2.88242 0.54526 0.00000
-    -2.88242 0.54526 0.00000
-    -2.88242 -0.54526 0.00000
-    2.88242 -0.54526 0.00000
-    2.88242 0.54526 1.30000
-    -2.88242 0.54526 1.30000
-    -2.88242 -0.54526 1.30000
-    2.88242 -0.54526 1.30000
+    2.11458 0.40001 0.00000
+    -2.11458 0.40001 0.00000
+    -2.11458 -0.40001 0.00000
+    2.11458 -0.40001 0.00000
+    2.11458 0.40001 0.95370
+    -2.11458 0.40001 0.95370
+    -2.11458 -0.40001 0.95370
+    2.11458 -0.40001 0.95370
   faces 10
     0 1 5 1 0 0 0 7
     0 5 4 1 0 0 0 7
@@ -25,11 +25,11 @@ node trimesh ek_bk_sdrecept_wg
 endnode
 node dummy ek_bk_sdrecept_pwk_use01
   parent ek_bk_sdrecept_pwk
-  position 0 1.04526 0
+  position 0 0.90001 0
   orientation 0 1 0 0
 endnode
 node dummy ek_bk_sdrecept_pwk_use02
   parent ek_bk_sdrecept_pwk
-  position 0 -1.04526 0
+  position 0 -0.90001 0
   orientation 0 1 0 0
 endnode

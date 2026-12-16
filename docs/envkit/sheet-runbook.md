@@ -451,6 +451,10 @@ a placeable (`…x`). What they taught:
   each box as its rectangle on that elevation and its depth, and take the prop's length from the drawing's
   proportions. Enclosed white (lattice gaps, the space between rungs) counts as the prop: give each rung its own box,
   and paint lattice gaps before building. A rear face mirrors the front. `envkit check props` takes four props a run.
+  The game set states the height of the boxes (`envkit built` prints it), not the drawing's: the converter scales a
+  model to its stated height, and a desk drawn with monitors on it came out half as large again (PR 270, 2026-12-16;
+  `test_blocks` holds the set to it). A frame, gantry or portal states `"walkUnder": true`, or its posts as `blocks`
+  where its lintel is under head height, or it shuts the way through it; a prop with `lift` states `"hung": true`.
 - **A building with its ridge along its length is a shed lying sideways.** The builder's ridge runs from front to
   rear, so a long range under a pitched roof (the Nexus academy wing, 2026-12-15) states its gable ends as `front` and
   `rear` and its long wall as `side`: one drawing paints both long walls, mirrored on the far one, so the entrance

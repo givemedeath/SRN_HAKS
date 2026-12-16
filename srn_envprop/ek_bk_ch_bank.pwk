@@ -3,14 +3,14 @@ node trimesh ek_bk_ch_bank_wg
   position 0 0 0
   orientation 0 1 0 0
   verts 8
-    1.17047 0.54353 0.00000
-    -1.17047 0.54353 0.00000
-    -1.17047 -0.54353 0.00000
-    1.17047 -0.54353 0.00000
-    1.17047 0.54353 2.40000
-    -1.17047 0.54353 2.40000
-    -1.17047 -0.54353 2.40000
-    1.17047 -0.54353 2.40000
+    1.15209 0.53499 0.00000
+    -1.15209 0.53499 0.00000
+    -1.15209 -0.53499 0.00000
+    1.15209 -0.53499 0.00000
+    1.15209 0.53499 2.36230
+    -1.15209 0.53499 2.36230
+    -1.15209 -0.53499 2.36230
+    1.15209 -0.53499 2.36230
   faces 10
     0 1 5 1 0 0 0 7
     0 5 4 1 0 0 0 7
@@ -25,11 +25,11 @@ node trimesh ek_bk_ch_bank_wg
 endnode
 node dummy ek_bk_ch_bank_pwk_use01
   parent ek_bk_ch_bank_pwk
-  position 0 1.04353 0
+  position 0 1.03500 0
   orientation 0 1 0 0
 endnode
 node dummy ek_bk_ch_bank_pwk_use02
   parent ek_bk_ch_bank_pwk
-  position 0 -1.04353 0
+  position 0 -1.03500 0
   orientation 0 1 0 0
 endnode
