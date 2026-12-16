@@ -404,7 +404,7 @@ class CheckTests(unittest.TestCase):
             for name, text in (('srn_dark_fs', 'void main() {}\n'), ('srn_ground_fs', 'void main() {}\n'), ('srn_screen', 'float moved;\n')):
                 (other / f'{name}.shd').write_text(text, encoding='cp1252')
             (built / 'ek_yard' / 'report.json').write_text(json.dumps({'columns': 1, 'rows': 1, 'tiles': []}), encoding='utf-8')
-            (built / 'ek_yard' / 'shared' / 'ek_yard.mtr').write_text('customshaderFS srn_own_fs\n', encoding='cp1252')
+            (built / 'ek_yard' / 'shared' / 'ek_yard.mtr').write_bytes('// the y\u00c1rd\ncustomshaderFS srn_own_fs\n'.encode('utf-8'))  # no cp1252 text
             (built / 'ek_yard' / 'shared' / 'srn_own_fs.shd').write_text('#include "srn_screen"\nvoid main() {}\n', encoding='cp1252')
             (built / 'ek_c' / 'report.json').write_text(json.dumps({'size': [1.0, 1.0, 1.0]}), encoding='utf-8')
 

@@ -73,7 +73,8 @@ def _named(resources, model, find):
 
 
 def from_pack(pack, model, resources):
-    """Copy a model as the pack holds it into a fixture's resources."""
+    """Copy a model as the pack holds it into a fixture's resources, with the pictures of another model its materials name
+    and the shaders they name, which may be another pack's beside it (`_shaders`)."""
     found = [path for path in Path(pack).glob(model + '*') if path.suffix in ('.mdl', *MAPS)]
     require(any(path.name == model + '.mdl' for path in found), f'{model} is not in {Path(pack).name}')
     Path(resources).mkdir(parents=True, exist_ok=True)
@@ -90,7 +91,7 @@ def _shaders(resources, model, packs):
     not hold is the game's own, unless its name is ours (`srn_`), which is refused; so are copies that differ between packs."""
     resources = Path(resources)
     wanted = [(name, material.name) for material in sorted(resources.glob(model + '*.mtr'))
-              for name in re.findall(r'(?im)^\s*customshader[A-Z]{2}\s+(\S+)', material.read_text(encoding='cp1252'))]
+              for name in re.findall(r'(?im)^\s*customshader[A-Z]{2}\s+(\S+)', material.read_text(encoding='cp1252', errors='replace'))]
     seen = set()
     while wanted:
         name, by = wanted.pop(); name = name.lower(); staged = resources / f'{name}.shd'
