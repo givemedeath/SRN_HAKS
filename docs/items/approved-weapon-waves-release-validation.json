@@ -4,12 +4,12 @@
   "kind": "normal-weapon-release-validation",
   "date": "2026-11-03",
   "updated": "2026-12-16",
-  "weaponDesigns": 73,
-  "blueprints": 75,
-  "weaponResources": 834,
-  "publicationPins": 595,
-  "modelsDecoded": 203,
-  "imagesChecked": 277,
+  "weaponDesigns": 74,
+  "blueprints": 76,
+  "weaponResources": 838,
+  "publicationPins": 599,
+  "modelsDecoded": 204,
+  "imagesChecked": 279,
   "textureDependenciesResolved": true,
   "normalReleasePacks": [
     "srn_weapon",
@@ -18,8 +18,8 @@
   "builtArchives": [
     {
       "archive": "srn_weapon.hak",
-      "resources": 834,
-      "sha256": "1f0779f01d40fce8ac0438a1e779790b297a92eb2d16326a26c212b9f67746c7",
+      "resources": 838,
+      "sha256": "677c89f0295c6f19e9c44335affb5c758c724043df4ad52cc1548d90d6154e49",
       "exactPayload": true
     },
     {
@@ -42,8 +42,8 @@
     },
     {
       "archive": "sw_weapon_w2.mod",
-      "resources": 182,
-      "sha256": "3e3e89eb460382e5f1325197d3d0b7d18b46d4c788d91114a582f49fe3135786",
+      "resources": 184,
+      "sha256": "87f4bcb162599ac57657a7dd09a87869704486b5d453907b5e29a8faad3e3ed8",
       "exactPayload": true
     }
   ],
@@ -549,6 +549,20 @@
         "sw19_f3",
         "sw19_m4",
         "sw19_f4"
+      ],
+      "note": "Published with tools.itemkit.publish. The new comparison reviewers were not run in that module's client."
+    },
+    {
+      "date": "2026-12-16",
+      "items": [
+        "sr4-crossbows-light-22034bf2f3"
+      ],
+      "payloadsByteIdenticalToNativePackages": true,
+      "rebuiltArchivesPayloadExact": true,
+      "baseitemTableChanged": false,
+      "comparisonReviewers": [
+        "sw20_m0",
+        "sw20_f0"
       ],
       "note": "Published with tools.itemkit.publish. The new comparison reviewers were not run in that module's client."
     }

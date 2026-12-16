@@ -10,8 +10,8 @@
     "projectileTarget": "sling (SR_NWN decisions D376-D378)"
   },
   "authorities": {
-    "docs/items/approved-weapons-v1.json": "c1375e6e98cdc5fd6f9b2f0df88f9f779797201443da1ae00ec5790fe59fe2f1",
-    "docs/items/approved-weapon-waves-release-validation.json": "ce7f80d7638da548ef10de1f9e15a63395bfb121714e84d40f8591c9684272ef",
+    "docs/items/approved-weapons-v1.json": "b6733975d0b72b068d4bc22833539f31e3e21f3fff9214c448219c49ed4eda05",
+    "docs/items/approved-weapon-waves-release-validation.json": "42af8b2ba84f1ae5dde2a91edbc8ce5061959befdc6b64b6f7f2862e6209f333",
     "docs/items/firearm-grip-standard-v1.json": "e9fb2841225d3903fa01d4017875d2ddc87bac100a56be67ca54ced37ef79cd2",
     "docs/items/weapon-grip-standard-v1.json": "8d30d19ec7beb24ffc91946f1462148bce729becb391703815dcdc4b6a52f988",
     "PROVENANCE.md#approved-cougar-blades-and-colt-l36": "section record (srn_weapon, 2026-10-24)"
@@ -6652,6 +6652,93 @@
         "srn_weapon"
       ],
       "stockTableDependency": "Uses the shipped baseitems.2da row; srn_2da carries it unchanged"
+    },
+    {
+      "id": "sr4-crossbows-light-22034bf2f3",
+      "name": "Light Crossbow",
+      "status": "user-approved",
+      "family": "F8",
+      "sourceArchive": "sr22034bf2h.hak",
+      "slingRelevant": false,
+      "baseItemRows": [
+        6
+      ],
+      "blueprints": [
+        {
+          "path": "srn_weapon/sr22034bf2_9.uti",
+          "resRef": "sr22034bf2_9",
+          "sha256": "80afe39850844020370f7751981bf4f6c3ca06f7857bd97d1d6de828061d8bea",
+          "bytes": 744,
+          "pack": "srn_weapon",
+          "tag": "sr22034bf2_9",
+          "templateResRef": "sr22034bf2_9",
+          "baseItem": 6,
+          "baseItemLabel": "heavycrossbow",
+          "modelType": "2",
+          "modelParts": {
+            "ModelPart1": 15,
+            "ModelPart2": 15,
+            "ModelPart3": 39
+          },
+          "modelNumbersInRange": true,
+          "baseItemRange": [
+            10,
+            100
+          ],
+          "localizedName": {
+            "strRef": null,
+            "embedded": {
+              "0": "Light Crossbow"
+            }
+          },
+          "description": {
+            "strRef": null,
+            "embedded": {
+              "0": "Private itemkit review candidate."
+            }
+          },
+          "tlkDependency": "none (embedded locstrings)",
+          "cost": 0,
+          "stackSize": 1,
+          "propertyCount": 0,
+          "plot": 0,
+          "cursed": null,
+          "itemClass": "WBwXh"
+        }
+      ],
+      "resourceClosure": [
+        "iwbwxh_b_015.tga",
+        "iwbwxh_m_015.tga",
+        "iwbwxh_t_039.tga",
+        "sr22034bf2_039.tga",
+        "sr22034bf2_9.uti",
+        "wbwxh_b_015.mdl",
+        "wbwxh_m_015.mdl",
+        "wbwxh_t_039.mdl"
+      ],
+      "closureMissing": [],
+      "contractPlaceholders": [],
+      "borrowedPlaceholders": [
+        "iwbwxh_b_015.tga",
+        "iwbwxh_m_015.tga",
+        "wbwxh_b_015.mdl",
+        "wbwxh_m_015.mdl"
+      ],
+      "closureMatchesPublicationOwnership": true,
+      "tlkStrings": "none required; names are embedded CExoLocStrings",
+      "tables": [
+        {
+          "resource": "srn_2da/baseitems.2da",
+          "pack": "srn_2da",
+          "rows": [
+            6
+          ]
+        }
+      ],
+      "packs": [
+        "srn_weapon"
+      ],
+      "stockTableDependency": "Uses the shipped baseitems.2da row; srn_2da carries it unchanged"
     }
   ],
   "resources": [
@@ -7498,6 +7585,18 @@
       "item": "sr4-armtech-mgl-12-157fd9e2f8",
       "publicationSha256Match": true,
       "sourceArchive": "sr157fd9e2h.hak"
+    },
+    {
+      "path": "srn_weapon/iwbwxh_t_039.tga",
+      "resRef": "iwbwxh_t_039",
+      "type": "tga",
+      "resourceType": 3,
+      "bytes": 32812,
+      "sha256": "62328c9614c8e860946486f83fb9d48cd36dce2b4718199b231624e88150e3d9",
+      "pack": "srn_weapon",
+      "item": "sr4-crossbows-light-22034bf2f3",
+      "publicationSha256Match": true,
+      "sourceArchive": "sr22034bf2h.hak"
     },
     {
       "path": "srn_weapon/iwdbqs_b_061.tga",
@@ -9911,6 +10010,30 @@
       "publicationSha256Match": false,
       "sourceArchive": null,
       "pbrMaterial": true
+    },
+    {
+      "path": "srn_weapon/sr22034bf2_039.tga",
+      "resRef": "sr22034bf2_039",
+      "type": "tga",
+      "resourceType": 3,
+      "bytes": 12582956,
+      "sha256": "3789f398031ccd15a4ef53c457145df5b91d4695ff69ef0818a78d52ab71ccba",
+      "pack": "srn_weapon",
+      "item": "sr4-crossbows-light-22034bf2f3",
+      "publicationSha256Match": true,
+      "sourceArchive": "sr22034bf2h.hak"
+    },
+    {
+      "path": "srn_weapon/sr22034bf2_9.uti",
+      "resRef": "sr22034bf2_9",
+      "type": "uti",
+      "resourceType": 2025,
+      "bytes": 744,
+      "sha256": "80afe39850844020370f7751981bf4f6c3ca06f7857bd97d1d6de828061d8bea",
+      "pack": "srn_weapon",
+      "item": "sr4-crossbows-light-22034bf2f3",
+      "publicationSha256Match": true,
+      "sourceArchive": "sr22034bf2h.hak"
     },
     {
       "path": "srn_weapon/sr2273b8c.uti",
@@ -15534,6 +15657,22 @@
       "invisiblePart": false
     },
     {
+      "path": "srn_weapon/wbwxh_t_039.mdl",
+      "resRef": "wbwxh_t_039",
+      "type": "mdl",
+      "resourceType": 2002,
+      "bytes": 2666680,
+      "sha256": "4a7d1a942e718ba7279a653524bc5a52c5ff084bc8a82d25c99965719182b50b",
+      "pack": "srn_weapon",
+      "item": "sr4-crossbows-light-22034bf2f3",
+      "publicationSha256Match": true,
+      "sourceArchive": "sr22034bf2h.hak",
+      "textureRefs": [
+        "sr22034bf2_039"
+      ],
+      "invisiblePart": false
+    },
+    {
       "path": "srn_weapon/wdbqs_b_061.mdl",
       "resRef": "wdbqs_b_061",
       "type": "mdl",
@@ -18265,7 +18404,8 @@
         "User, 2026-12-10, on the finding that the chains of the packed Nunchaku, Kusarigama and Weighted Chain jerk while a character is knocked down: \"fix\".",
         "Weapon wave 9 in-game captures (Super Warhawk, HK-227X, Ares Alpha, SM-4, Knife, Shuriken), 2026-12-10, asked to approve all six looks with the Alpha and SM-4 levelled, approve them as they are, or change something: \"Approve\"",
         "Weapon wave 10 in-game captures (Streetline Special, Light Fire 70, EX Shocker, Remington 990, White Knight, Boomerang), 2026-12-11, after \"make sure the barrels are all leveled, and no attacks were observable for the boomerang\", asked to approve all six looks or change something: \"Approve all six\"",
-        "Weapon wave 11 in-game captures (Viper Slivergun, Black Scorpion, Panther XXL, Enfield AS-7, MGL-12), 2026-12-16, each gun turned level by its measured firing angle and captured with firing effects on Human male and female, asked to approve the five guns in-game look or say what to change: \"Approve all five\""
+        "Weapon wave 11 in-game captures (Viper Slivergun, Black Scorpion, Panther XXL, Enfield AS-7, MGL-12), 2026-12-16, each gun turned level by its measured firing angle and captured with firing effects on Human male and female, asked to approve the five guns in-game look or say what to change: \"Approve all five\"",
+        "Weapon wave 11 Light Crossbow in-game captures, 2026-12-16 (skinned, string moves; levelled 34 degrees about its grip), Human male and female front, side, idle and firing, asked to approve the in-game look or say what to change: \"Approve the look\""
       ]
     },
     "productionDeploymentPerformed": false,
@@ -18741,6 +18881,7 @@
       "srn_weapon/iwbwxh_t_036.tga",
       "srn_weapon/iwbwxh_t_037.tga",
       "srn_weapon/iwbwxh_t_038.tga",
+      "srn_weapon/iwbwxh_t_039.tga",
       "srn_weapon/iwdbqs_b_061.tga",
       "srn_weapon/iwdbqs_b_071.tga",
       "srn_weapon/iwdbqs_b_081.tga",
@@ -18940,6 +19081,8 @@
       "srn_weapon/sr1d8f6e60_09_n.dds",
       "srn_weapon/sr1d8f6e60_09_r.dds",
       "srn_weapon/sr1d8f6e60_09_s.dds",
+      "srn_weapon/sr22034bf2_039.tga",
+      "srn_weapon/sr22034bf2_9.uti",
       "srn_weapon/sr2273b8c.uti",
       "srn_weapon/sr2273b8c_06.dds",
       "srn_weapon/sr2273b8c_06.mtr",
@@ -19372,6 +19515,7 @@
       "srn_weapon/wbwxh_t_036.mdl",
       "srn_weapon/wbwxh_t_037.mdl",
       "srn_weapon/wbwxh_t_038.mdl",
+      "srn_weapon/wbwxh_t_039.mdl",
       "srn_weapon/wdbqs_b_061.mdl",
       "srn_weapon/wdbqs_b_071.mdl",
       "srn_weapon/wdbqs_b_081.mdl",

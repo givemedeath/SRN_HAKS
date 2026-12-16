@@ -87,6 +87,7 @@ Packs: `srn_weapon`, `srn_2da` (TLK not required). Build only these with `./tool
 | Panther XXL | user-approved | `sref531fa2_6` | 6 heavycrossbow | 15/15/36 | no | srn_weapon |
 | Enfield AS-7 | user-approved | `sr8ce70b3a_7` | 6 heavycrossbow | 15/15/37 | no | srn_weapon |
 | ArmTech MGL-12 | user-approved | `sr157fd9e2_8` | 6 heavycrossbow | 15/15/38 | no | srn_weapon |
+| Light Crossbow | user-approved | `sr22034bf2_9` | 6 heavycrossbow | 15/15/39 | no | srn_weapon |
 
 All blueprints carry embedded names (no TLK StrRef), Cost 0 and no item properties. Model numbers outside their base row MinRange/MaxRange: none (see Gaps).
 
@@ -166,6 +167,7 @@ Each item closure (blueprint, part models, icons, diffuse maps) matches the publ
 | `srn_weapon/iwbwxh_t_036.tga` | sr4-panther-xxl-ef531fa20a | 32812 | `dd06583ab62d439d3f3c6643e63f3af4defb8b2eada1c44b928646a597804160` |  | yes |
 | `srn_weapon/iwbwxh_t_037.tga` | sr4-enfield-as-7-8ce70b3acc | 32812 | `7ec37d0495fba4078617136bf393ba2bd47cad1adc04a8a5471f65b9bbbaf380` |  | yes |
 | `srn_weapon/iwbwxh_t_038.tga` | sr4-armtech-mgl-12-157fd9e2f8 | 32812 | `e2b566d659046db18d944cee968dd1cc7b931d1c06effe322c729568748cb282` |  | yes |
+| `srn_weapon/iwbwxh_t_039.tga` | sr4-crossbows-light-22034bf2f3 | 32812 | `62328c9614c8e860946486f83fb9d48cd36dce2b4718199b231624e88150e3d9` |  | yes |
 | `srn_weapon/iwdbqs_b_061.tga` | sr4-staff-dc4c1668ea | 16428 | `efed297a5a64a38777453ba87b746c204e2bd2ce3ec816f7509f5b43e12ff474` |  | yes |
 | `srn_weapon/iwdbqs_b_071.tga` | sr4-spear-2febc2a88a | 16428 | `cc7ac4b97556187ce06d4fefaf337002200b488935551078a11ab038b75aaa6e` |  | yes |
 | `srn_weapon/iwdbqs_b_081.tga` | sr4-stun-staff-00af501c83 | 16428 | `d809c315e5b27807b329aae63960c3dffde6fa01e50f6e39ba931435879be35d` |  | yes |
@@ -365,6 +367,8 @@ Each item closure (blueprint, part models, icons, diffuse maps) matches the publ
 | `srn_weapon/sr1d8f6e60_09_n.dds` | sr4-baseball-bat-202ef7e755 | 349680 | `08e9e351f02ecb6b59bd6f9c9d2cd4dd0496226dc4e8c0ad642b79c0b9b2e9b0` |  | **NO** |
 | `srn_weapon/sr1d8f6e60_09_r.dds` | sr4-baseball-bat-202ef7e755 | 174904 | `b19bba0b3931c6ca7119ab1640d5e90abf6703f2cce72b186ca4e616d09f3b35` |  | **NO** |
 | `srn_weapon/sr1d8f6e60_09_s.dds` | sr4-baseball-bat-202ef7e755 | 174904 | `54495a360210460af78fd20440a84464df1e3902388332a30296bdf09b4e3e0b` |  | **NO** |
+| `srn_weapon/sr22034bf2_039.tga` | sr4-crossbows-light-22034bf2f3 | 12582956 | `3789f398031ccd15a4ef53c457145df5b91d4695ff69ef0818a78d52ab71ccba` |  | yes |
+| `srn_weapon/sr22034bf2_9.uti` | sr4-crossbows-light-22034bf2f3 | 744 | `80afe39850844020370f7751981bf4f6c3ca06f7857bd97d1d6de828061d8bea` |  | yes |
 | `srn_weapon/sr2273b8c.uti` | sr4-throwing-knife-2273b8c3cf | 738 | `480c6783e092fb182901ef5d8fcef1954ba935a1eb50e58d6addc6f0ab88ff7b` |  | yes |
 | `srn_weapon/sr2273b8c_06.dds` | sr4-throwing-knife-2273b8c3cf | 699192 | `97432d35824158a28ea43e9ad058bd72ea09c3577066965ef073101cb4feabb2` |  | **NO** |
 | `srn_weapon/sr2273b8c_06.mtr` | sr4-throwing-knife-2273b8c3cf | 154 | `2f53dec41adc4468442f6d3b8c86a7a0976d5efdf625f895dcf1317eee8e115f` |  | **NO** |
@@ -797,6 +801,7 @@ Each item closure (blueprint, part models, icons, diffuse maps) matches the publ
 | `srn_weapon/wbwxh_t_036.mdl` | sr4-panther-xxl-ef531fa20a | 2603148 | `73fc8a9a72ebb1423b926ad8b946a2a94c652a06a4a2b446a01279ebc615aee6` | sref531fa2_036, srnfx_casing | yes |
 | `srn_weapon/wbwxh_t_037.mdl` | sr4-enfield-as-7-8ce70b3acc | 2158708 | `a237099bf8bc4319815deaced1069de6c35259349f0c212a372bd6701a9890d6` | sr8ce70b3a_037, srnfx_casing | yes |
 | `srn_weapon/wbwxh_t_038.mdl` | sr4-armtech-mgl-12-157fd9e2f8 | 1882880 | `b2cd3db923704490d7cbef77737068ac49ed901331e5dc4f33fd7e31ce5bef1f` | sr157fd9e2_038 | yes |
+| `srn_weapon/wbwxh_t_039.mdl` | sr4-crossbows-light-22034bf2f3 | 2666680 | `4a7d1a942e718ba7279a653524bc5a52c5ff084bc8a82d25c99965719182b50b` | sr22034bf2_039 | yes |
 | `srn_weapon/wdbqs_b_061.mdl` | sr4-staff-dc4c1668ea | 191108 | `a20fe05a26dc5d318bd6833e371b4ecfa83a726ffbc4786be1ebe1c76b3a3acd` | srdc4c1668_06 | yes |
 | `srn_weapon/wdbqs_b_071.mdl` | sr4-spear-2febc2a88a | 147736 | `2a5d3746c02346940e2323d8c5b0220e22327806225cc88aa5f2e85f370b418f` | sr2febc2a8_07 | yes |
 | `srn_weapon/wdbqs_b_081.mdl` | sr4-stun-staff-00af501c83 | 321240 | `6ba491cfce7d5c185b863245d463fa04c2a576a6e5a0a07eaa5cccd6bc83f2e5` | sr05afd23e_08 | yes |
@@ -955,7 +960,7 @@ Each item closure (blueprint, part models, icons, diffuse maps) matches the publ
 
 ## Pinned commit vs HEAD
 
-At `5394878`: `srn_weapon` registered: False; `srn_2da` registered: True; TLK nextId 136. Present there: `srn_tlk/allocations.json`, `srn_tlk/srn.tlk.json`. Absent there: 836 of the slice's paths (every weapon resource, `baseitems.2da` and the publication manifest). The weapon slice exists only after the pinned commit (added in #57).
+At `5394878`: `srn_weapon` registered: False; `srn_2da` registered: True; TLK nextId 136. Present there: `srn_tlk/allocations.json`, `srn_tlk/srn.tlk.json`. Absent there: 840 of the slice's paths (every weapon resource, `baseitems.2da` and the publication manifest). The weapon slice exists only after the pinned commit (added in #57).
 
 ## Collisions
 
