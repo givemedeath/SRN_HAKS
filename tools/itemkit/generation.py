@@ -101,7 +101,7 @@ def initialize_trial(path, trial_id, evidence):
 def set_trial_limit(path, trial_id, maximum, evidence, output):
     """Upgrade the existing trial under its submission lock, retaining all history."""
     from tools.headkit.comfy import locked
-    # Each authorized step doubles from the one before it: 2 -> 5 (2026-10-23), 5 -> 10 (2026-12-15).
+    # Each authorized step lifts the limit before it: 2 -> 5 (2026-10-23), then 5 -> 10 (2026-12-15).
     upgrades = {5: 2, 10: 5}
     require(type(maximum) is int and maximum in upgrades, 'Only the authorized five- or ten-attempt limits are supported')
     previous = upgrades[maximum]
