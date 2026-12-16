@@ -1,0 +1,8 @@
+renderhint NormalAndSpecMapped
+
+texture0 ek_oc_apts
+texture1 ek_oc_apts_n
+texture2 ek_oc_apts_s
+texture3 ek_oc_apts_r
+texture4 null
+texture5 null

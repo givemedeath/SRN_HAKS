@@ -39,6 +39,32 @@ class ShedTests(unittest.TestCase):
             self.assertGreater(normal @ normals[face[0]], 0); self.assertGreater(normal @ (vertices[face].mean(axis=0) - [0, 0, 3]), 0)
         self.assertTrue((uvs >= 0).all() and (uvs <= 1).all())
 
+    def test_a_flat_roof_makes_a_box(self):
+        flat = spec(size=[8.0, 12.0, 5.0, 5.0]); shed.check('box', flat); vertices, normals, uvs, faces = shed.mesh(flat)
+        self.assertTrue(np.allclose(vertices.min(axis=0), [-4, -6, 0]) and np.allclose(vertices.max(axis=0), [4, 6, 5]))
+        self.assertEqual(len(faces), 5 * 2)  # four walls and the roof
+        for face in faces:
+            a, b, c = vertices[face]; normal = np.cross(b - a, c - a)
+            self.assertGreater(normal @ normals[face[0]], 0); self.assertGreater(normal @ (vertices[face].mean(axis=0) - [0, 0, 2]), 0)
+        self.assertEqual(shed.measures(flat)['roof'], (8.0, 12.0))
+        top = [index for index in range(len(vertices)) if normals[index][2] == 1]; spots, _ = shed.layout(flat); left, upper, wide, high = spots['roof']
+        for index in top:  # seen from above with the front at the foot: +x is the picture's left, the front its foot
+            across = (uvs[index][0] * shed.SIZE - left) / wide; down = (uvs[index][1] * shed.SIZE - upper) / high
+            self.assertEqual((across < 0.5, down > 0.5), (vertices[index][0] > 0, vertices[index][1] > 0))
+        peaked = spec(size=[8.0, 12.0, 5.0, 5.0]); peaked['faces']['front']['peak'] = [0.5, 0.1]
+        with self.assertRaises(ValueError):
+            shed.check('box', peaked)
+        with tempfile.TemporaryDirectory() as folder:
+            pictures(folder); colour, past = shed.face_picture('front', flat, Image.open(Path(folder) / 'front.png'))
+            striped = Image.new('RGB', (400, 200), (255, 255, 255)); pixels = striped.load()
+            for across in range(40, 360):
+                for down in range(20, 180):
+                    pixels[across, down] = (200, 30, 30) if across < 42 or across >= 358 else (30, 30, 200)
+            striped.save(Path(folder) / 'front.png'); ends, _ = shed.face_picture('front', flat, Image.open(Path(folder) / 'front.png'))
+        self.assertTrue((colour[..., 0] > 0.6).all())  # the wall's rectangle alone, no gable over it
+        middle = ends[ends.shape[0] // 2]  # a wall that reaches the face's ends keeps them: nothing is carried out over them
+        self.assertTrue(middle[2, 0] > 0.6 and middle[-3, 0] > 0.6 and middle[len(middle) // 2, 2] > 0.6)
+
     def test_the_faces_share_the_maps_at_one_scale_without_overlap(self):
         spots, scale = shed.layout(spec()); taken = np.zeros((shed.SIZE, shed.SIZE), int)
         for name, (across, up) in shed.measures(spec()).items():
@@ -91,6 +117,32 @@ class ShedTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, 'background'):
                 shed.maps(wide, images)
 
+    def test_a_square_on_picture_of_other_proportions_is_refused(self):
+        with tempfile.TemporaryDirectory() as folder:
+            pictures(folder); images = {face: Image.open(Path(folder) / spec()['faces'][face]['reference']).convert('RGB') for face in shed.FACES}
+            self.assertLess(abs(shed.stretch('side', spec(), images['side'])), shed.STRETCH); self.assertEqual(round(shed.stretch('front', spec(), images['front']), 6), 0)
+            angled = spec(); angled['faces']['front']['corners'] = [[0.1, 0.4], [0.9, 0.45], [0.9, 0.9], [0.1, 0.95]]
+            self.assertIsNone(shed.stretch('front', angled, images['front']))  # seen at an angle: its corners say nothing of its proportions
+            square = Image.new('RGB', (400, 400), 'white'); ImageDraw.Draw(square).rectangle([20, 20, 379, 379], fill=(30, 160, 60))  # 1 to 1, for a wall of 12 by 5 m
+            self.assertLess(shed.stretch('side', spec(), square), -0.5)
+            with self.assertRaisesRegex(ValueError, 'side face.*too tall'):
+                shed.maps(spec(), {**images, 'side': square})
+            kept = spec(); kept['faces']['side']['stretch'] = 0.2; shed.check('kept', kept)
+            with self.assertRaisesRegex(ValueError, 'too tall'):  # a stretch seen and accepted is stated, and still bounds the face
+                shed.proportioned('kept', 'side', kept, square)
+            for share in (0.05, 0.3, True):
+                kept['faces']['side']['stretch'] = share
+                with self.assertRaises(ValueError):
+                    shed.check('kept', kept)
+            wide = Image.new('RGB', (400, 200), 'white'); ImageDraw.Draw(wide).rectangle([20, 35, 379, 164], fill=(30, 160, 60)); kept['faces']['side']['stretch'] = -0.2
+            shed.check('kept', kept)
+            with self.assertRaisesRegex(ValueError, 'too wide'):  # accepted too tall is not accepted too wide
+                shed.proportioned('kept', 'side', kept, wide)
+            kept['faces']['side']['stretch'] = 0.2
+            with self.assertRaisesRegex(ValueError, 'too wide'):
+                shed.proportioned('shed', 'side', spec(), wide)
+            shed.proportioned('kept', 'side', kept, wide)
+
     def test_a_wall_carried_past_its_picture_is_refused(self):
         tall = spec(); tall['faces']['front']['corners'] = [[0.1, 0.1], [0.9, 0.1], [0.9, 0.9], [0.1, 0.9]]  # its peak lies above the picture
         with tempfile.TemporaryDirectory() as folder:
@@ -103,7 +155,7 @@ class ShedTests(unittest.TestCase):
 
     def test_check_refuses_what_it_cannot_build(self):
         shed.check('good', spec()); peaked = spec(); peaked['faces']['front']['peak'] = [0.5, 0.1]; shed.check('good', peaked)
-        low = spec(size=[8.0, 12.0, 5.0, 5.0]); sided = spec(); sided['faces']['side']['peak'] = [0.5, 0.1]
+        low = spec(size=[8.0, 12.0, 5.0, 4.0]); sided = spec(); sided['faces']['side']['peak'] = [0.5, 0.1]
         bare = spec(); del bare['faces']['rear']['corners']; pathed = spec(); pathed['faces']['roof']['reference'] = 'a/b.png'
         turned = spec(); turned['faces']['front']['corners'] = turned['faces']['front']['corners'][::-1]  # counter-clockwise
         three = spec(); three['faces']['rear']['corners'] = three['faces']['rear']['corners'][:3]
@@ -138,6 +190,10 @@ class ShedTests(unittest.TestCase):
             self.assertEqual(build.call_args.args, ('hut', spec(), folder, Path(folder) / 'out' / 'hut'))
             with self.assertRaisesRegex(ValueError, 'Not in the set'):
                 shed.main(given + ['--shed', 'barn'])
+            from tools.envkit import __main__ as command  # `envkit built` takes a set of sheds as it takes a set of props
+            with mock.patch.object(shed, 'build', return_value=record) as build, contextlib.redirect_stdout(io.StringIO()):
+                command.main(['built'] + given + ['--prop', 'hut'])
+            self.assertEqual(build.call_args.args, ('hut', spec(), folder, Path(folder) / 'out' / 'hut'))
             (Path(folder) / 'set.json').write_text(json.dumps({'models': {}}), encoding='utf-8')  # another kind of set file
             with self.assertRaisesRegex(ValueError, 'states its set and its sheds'):
                 shed.main(given)

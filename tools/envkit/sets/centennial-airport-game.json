@@ -31,6 +31,38 @@
     "sound": 28,
     "category": 217
    }
+  },
+  "ek_ca_cust": {
+   "source": "built/customs-cargo",
+   "height": 6.2,
+   "measuredAt": 6.2,
+   "colour": 2048,
+   "tiles": {
+    "ground": "pavement",
+    "group": "CA_Customs",
+    "label": "Centennial Airport Customs and Cargo 3x2",
+    "sets": {
+     "dgt04": "Concrete",
+     "udp1": "Asphalt"
+    },
+    "fade": 4.0,
+    "door": {
+     "at": [12.47, 7.25, 0.0],
+     "facing": 90,
+     "type": 58,
+     "leaf": 2.1
+    }
+   }
+  },
+  "ek_ca_custx": {
+   "source": "built/customs-cargo",
+   "height": 6.2,
+   "colour": 2048,
+   "placeable": {
+    "label": "Centennial Airport, Customs and Cargo",
+    "sound": 28,
+    "category": 217
+   }
   }
  }
 }

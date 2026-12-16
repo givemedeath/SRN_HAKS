@@ -698,7 +698,8 @@ class TileTests(unittest.TestCase):
             (tileset / 'x.set').write_bytes(text.encode('cp1252'))
             group = {'ground': 'pavement', 'group': 'New_Group', 'label': 'New Group', 'sets': {'x': 'Concrete'}}
             (repo / 'sets' / 'shop.json').write_text(json.dumps({'models': {'ek_test': {'source': 'models/a', 'height': 4.0, 'tiles': group}}}), encoding='utf-8')
-            (built / 'report.json').write_text(json.dumps(made), encoding='utf-8')
+            said = {'set': additions.built_from(convert.load_models(repo / 'sets' / 'shop.json'), 'ek_test'), 'converter': additions.converter()}
+            made = {**made, **said}; (built / 'report.json').write_text(json.dumps(made), encoding='utf-8')
             for one in made['tiles']:
                 (built / 'compiled' / f'{one["model"]}.mdl').write_bytes(b'compiled'); (built / 'source' / f'{one["model"]}.wok').write_bytes(b'walk')
             (built / 'source' / 'ek_test_m00.tga').write_bytes(b'map')
@@ -709,13 +710,17 @@ class TileTests(unittest.TestCase):
             catalog.save(listed, {'schemaVersion': 1, 'kind': catalog.KIND, 'placeables': [], 'tileGroups': [], 'baseline': {
                 'placeables': {'table': 'tables/placeables.2da', 'lastImportedRow': 7}, 'tilesets': {'x': {'set': 'x.set', 'importedTiles': 2, 'importedGroups': 1}}}})
 
-            def run(provenance=None):
+            def run(provenance=None, models='shop.json'):
                 with contextlib.redirect_stdout(io.StringIO()) as said:
-                    additions.command_install(argparse.Namespace(models=str(repo / 'sets' / 'shop.json'), built=str(repo / 'built'), model='ek_test', repo=str(repo), pack='tiles',
+                    additions.command_install(argparse.Namespace(models=str(repo / 'sets' / models), built=str(repo / 'built'), model='ek_test', repo=str(repo), pack='tiles',
                                                                  dark_pack='shared', catalog='docs/catalog.json', provenance=provenance))
                 return json.loads(said.getvalue())
             with self.assertRaisesRegex(ValueError, 'name its PROVENANCE.md section'):
                 run()
+            with tempfile.TemporaryDirectory() as elsewhere:  # new to the catalog from a set outside the repository: `stale` could never read the set it names
+                (Path(elsewhere) / 'copy.json').write_bytes((repo / 'sets' / 'shop.json').read_bytes())
+                with self.assertRaisesRegex(ValueError, 'from a game set in the repository'):
+                    run('Shop tiles', models=str(Path(elsewhere) / 'copy.json'))
             self.assertEqual(list(pack.iterdir()), [])  # refused before anything was copied
             self.assertEqual(run('Shop tiles')['sets'], {'x': {'firstTile': 2, 'group': 1}}); run()  # and again: the group stands
             entry, = catalog.load(listed)['tileGroups']
@@ -738,7 +743,36 @@ class TileTests(unittest.TestCase):
             (built / 'report.json').write_text(json.dumps({**made, 'parts': {'ek_crate': 'ek_testp1'}}), encoding='utf-8'); (built / 'shared' / 'ek_testp1.dds').write_bytes(b'new')
             self.assertEqual(sorted(run()['removed']), sorted(dropped))
             self.assertEqual((pack / 'ek_testp1.dds').read_bytes(), b'new'); self.assertFalse(any((pack / name).exists() for name in dropped))
+            # A build says what it was built from and what built it, and the catalog keeps that: a build of another set
+            # or by another converter than the checkout's is refused, and so is one that does not say (the Ares
+            # Depot's reskins, merged as built before the converter's last fix: 2026-12-12).
+            self.assertEqual(catalog.load(listed)['tileGroups'][0]['built'], said); self.assertEqual(list(catalog.load(listed)['tileGroups'][0])[-1], 'built')
+            for wrong, told in (({**made, 'converter': '0' * 16}, 'converter has changed'), ({**made, 'set': '0' * 16}, 'has changed since this was built'),
+                                ({key: value for key, value in made.items() if key != 'converter'}, 'does not say what built it')):
+                (built / 'report.json').write_text(json.dumps(wrong), encoding='utf-8')
+                with self.assertRaisesRegex(ValueError, told):
+                    run()
+            self.assertEqual(catalog.load(listed)['tileGroups'][0]['built'], said)
+            self.assertEqual(additions.stale(repo, 'no-such-branch', 'docs/catalog.json'), [])
             self.assertTrue(all((pack / name).exists() for name in others))
+            # Installed again from its set under another name, the entry names that set: `stale` reads the set a group
+            # was built from, and one left naming a file that is gone would be found for ever.
+            (built / 'report.json').write_text(json.dumps(made), encoding='utf-8'); (repo / 'sets' / 'shop.json').rename(repo / 'sets' / 'store.json'); run(models='store.json')
+            self.assertEqual(catalog.load(listed)['tileGroups'][0]['source'], 'sets/store.json'); self.assertEqual(catalog.load(listed)['tileGroups'][0]['built'], said)
+            self.assertEqual(additions.stale(repo, 'no-such-branch', 'docs/catalog.json'), [])
+            with tempfile.TemporaryDirectory() as elsewhere:  # from a copy of the set outside the repository, which has only a name to give: the entry keeps its set
+                (Path(elsewhere) / 'copy.json').write_bytes((repo / 'sets' / 'store.json').read_bytes())
+                with contextlib.redirect_stdout(io.StringIO()):
+                    additions.command_install(argparse.Namespace(models=str(Path(elsewhere) / 'copy.json'), built=str(repo / 'built'), model='ek_test', repo=str(repo), pack='tiles',
+                                                                 dark_pack='shared', catalog='docs/catalog.json', provenance=None))
+            self.assertEqual(catalog.load(listed)['tileGroups'][0]['source'], 'sets/store.json'); self.assertEqual(additions.stale(repo, 'no-such-branch', 'docs/catalog.json'), [])
+            import shutil
+            import subprocess
+            if shutil.which('git'):  # nor does a scratch copy inside the repository that git ignores give the entry its name: no other checkout has it
+                subprocess.run(['git', '-C', str(repo), 'init', '-q'], check=True, capture_output=True)
+                (repo / '.gitignore').write_text('scratch/\n', encoding='utf-8'); (repo / 'scratch').mkdir()
+                (repo / 'scratch' / 'store.json').write_bytes((repo / 'sets' / 'store.json').read_bytes()); run(models=str(repo / 'scratch' / 'store.json'))
+                self.assertEqual(catalog.load(listed)['tileGroups'][0]['source'], 'sets/store.json')
 
     def test_the_palette_offers_the_group_among_the_groups_once(self):
         document = {'MAIN': {'value': [{'ID': {'value': 0}, 'LIST': {'value': []}}, {'ID': {'value': 1}, 'LIST': {'value': []}}]}}
