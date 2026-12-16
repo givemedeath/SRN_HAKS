@@ -2027,6 +2027,106 @@ Checked in the client on 2026-12-15: each placeable by day from the front, the r
 five runs of four; the second run's captures came late and were looked at as kept. Not checked: the night (the lane
 sign's board and the wand checkpoint's screen are stated as lit), collision, and use in an area.
 
+## More props built of boxes in code (`srn_envprop`, `srn_2da`; 2026-12-15)
+
+72 more props of the operator's concept sheets join `srn_envprop` as placeables, each with a row appended to
+`srn_2da/placeables.2da` and a blueprint offered through `srn_placeable`'s `placeablepalstd.itp` (models `ek_bk_*`).
+They are the flat and boxy ones among the props no sheet had made yet (operator, 2026-12-15: "Yes, build the 150"),
+sorted by looking at each prop's crop of its sheet: doors and dock doors, terminals and kiosks, banners, display
+cases, lockers, cabinets, shelf units, booths, cases and the like. No existing row changes.
+
+Origin: the shapes are original work, built in code by `tools/envkit/blocks.py` (`envkit built`,
+`tools/envkit/sets/blocks-built.json`), as the twenty before them: each prop is a few boxes, stated on its front
+elevation as the rectangles they cover and how deep they reach. No generated model goes into them. Their paint is
+pulled out of pictures drawn on 2026-12-15 with OpenAI's image model through the Codex CLI, each a flat square-on
+front elevation drawn from the prop's crop of its concept sheet. A face that looks forward takes its part of the front
+elevation, one that looks back the same mirrored, one that looks sideways its part of the side elevation where there
+is one; every other face is a plain blurred version of its box's front. Roughness is one value and the relief map is
+worked out from the colour. Nothing was sent to Meshy. Maps are 1024 pixels.
+
+What the builds leave out or change: every edge is square, and what stands out of a face (handles, lamps, keypads,
+monitors on a desk, frames) is paint on a flat box unless it has a box of its own; glass is painted, not see-through,
+so a display case, a booth window or a glass door shows its drawn inside from the front and a mirrored one from
+behind; a `-filled` picture is its drawing with the white inside the prop's outline (white paint, glass, the gaps
+between bars) made off-white so it counts as the prop, so a barred door or mesh shutter is solid; a rear face mirrors
+the front, so lettering reads mirrored from behind; depths are set by the kind of prop, not measured from its sheet,
+and each prop takes the proportions of its drawing; no screen or lamp on them glows at night yet.
+
+The pictures, by sha256:
+
+- `ek_bk_apdatate` (Apex Plasmids, Data Terminal; `apex-plasmids/data-terminal`; 0.86 by 0.5 by 1.5 m, 1 box): `apex-plasmids--data-terminal-filled.png` `3a6531bd71c2e32df6972eb637adbe656d7d244c0aa7078acdeaa5bc930151de`, made from `apex-plasmids--data-terminal.png` `604a090c91cebe2e58dca928c68783addf91d57bea9cdb635af26abccb5f17ff`
+- `ek_bk_hareader` (Hub Access, Reader Panels; `hub-access/reader-panels`; 1.39 by 0.05 by 0.3 m, 4 boxes): `hub-access--reader-panels.png` `04c28bfdffe91370e8a33e08a488d0595b314412363ab557d6935d682ef9e40b`
+- `ek_bk_kttradet` (Koshari Trading House, Trade Terminal; `koshari-trading-house/trade-terminal`; 0.81 by 0.5 by 1.4 m, 1 box): `koshari-trading-house--trade-terminal.png` `25af87cd2e655936de2e1a774536b4c896063b637bbcf423ad26bca2e0fe8275`
+- `ek_bk_pccheckp` (PCC Customs, Checkpoint Terminal; `pcc-customs/checkpoint-terminal`; 0.85 by 0.5 by 1.4 m, 1 box): `pcc-customs--checkpoint-terminal.png` `c93ab86f81a4e8fbe406332541e08ca9d1cf8fa5cc12ba0682214c79b6bcab72`
+- `ek_bk_pcpermit` (PCC Customs, Permit Kiosk; `pcc-customs/permit-kiosk`; 0.61 by 0.5 by 1.4 m, 2 boxes): `pcc-customs--permit-kiosk.png` `688a1aafc01ee0fef8f10bf5b6dd12f6bfca0e3fc2e07ee26e36cee601c66ddc`
+- `ek_bk_rsfarete` (RTG Station, Fare Terminal; `rtg-station/fare-terminal`; 0.39 by 0.5 by 1.4 m, 1 box): `rtg-station--fare-terminal.png` `276418009e88a635d6254c7063c317962a4450e05f1069f2dd55eb26e6def519`
+- `ek_bk_nsaudiob` (NABS Studio, Audio Booth; `nabs-studio/audio-booth`; 4.13 by 2.4 by 2.6 m, 1 box): `nabs-studio--audio-booth.png` `129f046d972a7c9e2bba22fc9d76fea0b3847596a0c54f4efa1b4e8f846cd359`
+- `ek_bk_dfbanner` (Draco Foundation, Banner; `draco-foundation/banner`; 0.85 by 0.05 by 2.6 m, 1 box): `draco-foundation--banner.png` `f2c63998d6504f80f1420f8103fcca92785ceb60cf35080b9371bbbc02833b7a`
+- `ek_bk_gcbanner` (Ghostwalker Compound, Banner Plinth; `ghostwalker-compound/banner-plinth`; 1.47 by 0.5 by 2.4 m, 1 box): `ghostwalker-compound--banner-plinth.png` `2dae38c9ec4fc4cc37b6b94288b9c98383d63b88cda9a6a4b69757ff3e3358f8`
+- `ek_bk_hasector` (Hub Access, Sector Banners; `hub-access/sector-banners`; 6.69 by 0.05 by 1.6 m, 6 boxes): `hub-access--sector-banners.png` `2714ad00f59d97597c92555cca44408363d3559b8695f592e8651f84cd723882`
+- `ek_bk_kthangin` (Koshari Trading House, Hanging Banner; `koshari-trading-house/hanging-banner`; 1.14 by 0.4 by 2.2 m, 1 box): `koshari-trading-house--hanging-banner.png` `7bdde71ffe4cf9ff15911da4db6d621927e399fbc0d1f2a775b939cd51087d15`
+- `ek_bk_plbanner` (Penrose Library, Banners; `penrose-library/banners`; 1.87 by 0.05 by 2.6 m, 4 boxes): `penrose-library--banners.png` `d35c519db2121089a83daf701f2497f230996bd1ede02584f02c324b4e8f36c5`
+- `ek_bk_hsbillbo` (Horizon Studio, Billboard; `horizon-studio/billboard`; 10.12 by 1.5 by 5.0 m, 6 boxes): `horizon-studio--billboard.png` `7bc7c97c2110eb84f3f6eea9b26340a8e6824d4dbaed4006693ac4679ffc2c83`
+- `ek_bk_ktbollar` (Koshari Trading House, Bollard Light; `koshari-trading-house/bollard-light`; 0.25 by 0.3 by 1.1 m, 1 box): `koshari-trading-house--bollard-light.png` `986981d01713830d91d7c66c4b9add63a1ea9ea7046cc18bac621cd7d4ed4cd9`
+- `ek_bk_escelldo` (Eagle Security, Cell Door; `eagle-security/cell-door`; 1.52 by 0.25 by 2.4 m, 1 box): `eagle-security--cell-door.png` `42a7fba44d7df1872b5b906c6555e8f84096f3b4ea8b91b27275a675afdcb8fc`
+- `ek_bk_lscelldo` (Lone Star Precinct, Cell Door; `lone-star-precinct/cell-door`; 1.95 by 0.25 by 2.4 m, 1 box): `lone-star-precinct--cell-door-filled.png` `2f9e488715cb1e19ec001c5faa2f3128a981679299770c3a32bd605a6508809c`, made from `lone-star-precinct--cell-door.png` `d90ba9522d46bd40ed1d41864efc697983b07cfa179a03f1b1d3134731022241`
+- `ek_bk_sdcoffee` (Street Doc, Coffee Table; `street-doc/coffee-table`; 1.24 by 0.6 by 0.45 m, 1 box): `street-doc--coffee-table.png` `2653e591964b50964d5570165585ab5bdaec78614b3ce07c6aa0db6b54471391`
+- `ek_bk_acwarnin` (Aztechnology Compound, Warning Barrier; `aztechnology-compound/warning-barrier`; 1.37 by 0.6 by 1.3 m, 1 box): `aztechnology-compound--warning-barrier.png` `0f4f650cc17728d9038e44805dc5bfcc5f493ff1bd6069d7edb807c72affa2ff`
+- `ek_bk_cideskte` (Casquilho Imports, Desk Terminal; `casquilho-imports/desk-terminal`; 1.4 by 0.8 by 1.25 m, 2 boxes): `casquilho-imports--desk-terminal.png` `8baae0d3af5acd7edd7d052a9e117befc053013962cd6f3ca1f40a1f4381da24`
+- `ek_bk_dfresear` (Draco Foundation, Research Desk; `draco-foundation/research-desk`; 2.01 by 0.8 by 1.3 m, 1 box): `draco-foundation--research-desk.png` `5e071bbdcb148b6f079c79dac28c24cf8fcc09efd47c134b2048733023101cd1`
+- `ek_bk_mfcontro` (Mesametric Facility, Control Console; `mesametric-facility/control-console`; 1.37 by 0.8 by 1.3 m, 1 box): `mesametric-facility--control-console.png` `590f3e07e8e3694e97570f5f1d09eb9b9fdb188bc5d44d2fa2b3d3d869fa1929`
+- `ek_bk_sdmedica` (Street Doc, Medical Console; `street-doc/medical-console`; 1.41 by 0.8 by 1.3 m, 1 box): `street-doc--medical-console.png` `d2ca9321143827d804c6206e77dad4e3769efd2bcf5e322233d85d04c2ab22a9`
+- `ek_bk_sdcryoco` (Street Doc, Cryo Cooler; `street-doc/cryo-cooler`; 0.74 by 0.45 by 0.45 m, 1 box): `street-doc--cryo-cooler.png` `fa0d82fe653b9865f4181b924f1e465d4fff5e9434c57452a98a5d673f41d155`
+- `ek_bk_rstrackb` (RTG Station, Track Barrier; `rtg-station/track-barrier`; 3.14 by 0.25 by 1.3 m, 4 boxes): `rtg-station--track-barrier.png` `34a8ca5f2457c7ac55ab7d5b0e564a67a2076d6940c040d507485b9f935fedc8`
+- `ek_bk_cidispla` (Casquilho Imports, Display Cabinet; `casquilho-imports/display-cabinet`; 1.34 by 0.6 by 2.0 m, 1 box): `casquilho-imports--display-cabinet-filled.png` `fe84752877deb0cbede5a7a1a967f9ef54adcf7410785e61656c4bf85fd78a77`, made from `casquilho-imports--display-cabinet.png` `e2289b1c8564b754e27184e810ff0f9acb6a811bcbea1968fb3c0364c9e655b4`
+- `ek_bk_dfartifa` (Draco Foundation, Artifact Case; `draco-foundation/artifact-case`; 0.97 by 0.6 by 1.5 m, 1 box): `draco-foundation--artifact-case.png` `9e9fbb7dadcaedc1397ed1690d41f7e0fdc98f17f79fc16887a36081e3dc32f9`
+- `ek_bk_dfsmallc` (Draco Foundation, Small Cases; `draco-foundation/small-cases`; 1.53 by 0.6 by 1.5 m, 2 boxes): `draco-foundation--small-cases.png` `3d7fe7ca9f49a4f91160e27ba23d348cc77764f5f8901a2b66258dee0b7c8eae`
+- `ek_bk_hsdispla` (Horizon Studio, Display Plinth; `horizon-studio/display-plinth`; 1.31 by 0.6 by 1.5 m, 5 boxes): `horizon-studio--display-plinth.png` `da8ad9c150709b30b4889c8f28193e23df7734aa9994b11f9c5b67fc6815299c`
+- `ek_bk_pldispla` (Penrose Library, Display Case; `penrose-library/display-case`; 1.1 by 0.6 by 1.4 m, 1 box): `penrose-library--display-case.png` `b93b7492f6c8b4b647a5016156365049c25bc0fb2c06e274fe4eee81c8b22ada`
+- `ek_bk_csgarage` (Chop Shop, Garage Door; `chop-shop/garage-door`; 5.09 by 0.4 by 3.2 m, 1 box): `chop-shop--garage-door.png` `1b13d6936747744fb76fd9946a732b9fb4d983654cc97adfcf33eefb91b78326`
+- `ek_bk_cssecuri` (Chop Shop, Security Shutter; `chop-shop/security-shutter`; 3.87 by 0.4 by 2.6 m, 1 box): `chop-shop--security-shutter-filled.png` `99a5034cccabc8d746197397c06a24ab0eb150383606f04c95aae932562d0429`, made from `chop-shop--security-shutter.png` `fb21817f4b218c99e211708bf399ee2b7573ac21504402955e14764782b77639`
+- `ek_bk_dsbaydoo` (DocWagon Station, Bay Door; `docwagon-station/bay-door`; 4.21 by 0.4 by 4.2 m, 1 box): `docwagon-station--bay-door.png` `cfc70f2aa6928de908d9eae071cab0494703e607e1588d99e785e0e53c4ac1a9`
+- `ek_bk_gcservic` (GridGuide Center, Service Bay Door; `gridguide-center/service-bay-door`; 3.85 by 0.4 by 3.6 m, 2 boxes): `gridguide-center--service-bay-door.png` `1c98abad408bb35b03d1cad66edf39be542ab56322b1c79f8655dc57f1e456a6`
+- `ek_bk_hablastg` (Hub Access, Blast Gate; `hub-access/blast-gate`; 5.62 by 0.4 by 4.5 m, 2 boxes): `hub-access--blast-gate.png` `1be1a93b5b7d6b6949f272acc0bc790bc320d612e6507e97285079a77c1d1836`
+- `ek_bk_mfshutte` (Mesametric Facility, Shutter Door; `mesametric-facility/shutter-door`; 3.14 by 0.4 by 3.0 m, 2 boxes): `mesametric-facility--shutter-door.png` `d3735df71a370525bcedfb6872e51ea30d69fa92dc281810ba0fcecaa23943f4`
+- `ek_bk_stsealed` (Smuggling Tunnel, Sealed Gate; `smuggling-tunnel/sealed-gate`; 4.2 by 0.4 by 3.2 m, 2 boxes): `smuggling-tunnel--sealed-gate.png` `5aab7eac514378980e06fbc47812c05b0283406205a3ca6b8d5be7d7add5ea81`
+- `ek_bk_thhangar` (T-Bird Hangar, Hangar Door; `tbird-hangar/hangar-door`; 7.11 by 0.5 by 6.0 m, 1 box): `tbird-hangar--hangar-door-filled.png` `76d40242335a98f78b9841922e87fa82653b649b86bd1fa15a86c2f8c39ef52c`, made from `tbird-hangar--hangar-door.png` `e20d13edb668af7137714e669f813028ffbfaf8c25f0d347a20c2f0826cf1d0f`
+- `ek_bk_uhbulkhe` (Utility Hub, Bulkhead Door; `utility-hub/bulkhead-door`; 7.0 by 0.5 by 4.2 m, 2 boxes): `utility-hub--bulkhead-door-filled.png` `efb3ffac1ef74c8a9c48832b6b34fefc03575abf22dba61d743abbd1be3818d3`, made from `utility-hub--bulkhead-door.png` `2ad9905cfd91cad60005e0992919d5be6edc4c437da919b2b2846574bca81fb9`
+- `ek_bk_wtdockdo` (Wuxing Terminal, Dock Door; `wuxing-terminal/dock-door`; 4.48 by 0.4 by 4.2 m, 1 box): `wuxing-terminal--dock-door.png` `3f7e96acacff1857e4008692aa057d67253ca3b5b1bf59a6d0094f1f8fd901c5`
+- `ek_bk_apcleanr` (Apex Plasmids, Cleanroom Airlock; `apex-plasmids/cleanroom-airlock`; 2.13 by 1.8 by 2.7 m, 3 boxes): `apex-plasmids--cleanroom-airlock.png` `234867dcd682d172e5236f59792d03455de75362cf2901d79b53c588f728ab12`
+- `ek_bk_acairloc` (Aztechnology Compound, Airlock Door; `aztechnology-compound/airlock-door`; 2.93 by 0.4 by 2.9 m, 1 box): `aztechnology-compound--airlock-door.png` `42f1898b8c5ce4b2abd04a90d93efe8af2f17b23e568dd310aa32fc420baa999`
+- `ek_bk_cisecure` (Casquilho Imports, Secure Door; `casquilho-imports/secure-door`; 1.42 by 0.25 by 2.5 m, 1 box): `casquilho-imports--secure-door.png` `13fcf0f4171aadddb31507779fa5bfad1121fc95dec0150a8a9870df3aa81a6a`
+- `ek_bk_chhallwa` (Coffin Hotel, Hallway Door; `coffin-hotel/hallway-door`; 1.39 by 0.25 by 2.5 m, 1 box): `coffin-hotel--hallway-door.png` `36ce5036ce4553b4b30222ae92390faf04f6bbd93056f2ba9d151183ea48af9f`
+- `ek_bk_chsafero` (Coffin Hotel, Safe Room Door; `coffin-hotel/safe-room-door`; 1.69 by 0.25 by 2.5 m, 1 box): `coffin-hotel--safe-room-door.png` `b2f456f24dcdedd873887cfc8c880591d8defb373e5638539d0e67774bb36bd9`
+- `ek_bk_dfdragon` (Draco Foundation, Dragon Door; `draco-foundation/dragon-door`; 2.37 by 0.25 by 2.5 m, 1 box): `draco-foundation--dragon-door-filled.png` `ed0e766372eb6cacd368309d9e6dfee8c6076425704eb2e1841ba2f31473c12d`, made from `draco-foundation--dragon-door.png` `e25bbc5a9c85254168e319cfce49ca4b9bac5b4301d536022622b0cef1a5c195`
+- `ek_bk_dfsteeld` (Draco Foundation, Steel Door; `draco-foundation/steel-door`; 1.73 by 0.25 by 2.5 m, 1 box): `draco-foundation--steel-door.png` `a53c3619d2eab9e386589d044d896331998363a047d4d94b44bac310e70705fb`
+- `ek_bk_ecsecuri` (Evo Clinic, Security Door; `evo-clinic/security-door`; 2.12 by 0.25 by 2.5 m, 1 box): `evo-clinic--security-door.png` `6d5b7fe6bc01da89521ac29085491774cdbb6c8fe68cc7e78d46249eaa4ff098`
+- `ek_bk_gcceremo` (Ghostwalker Compound, Ceremonial Door; `ghostwalker-compound/ceremonial-door`; 2.81 by 0.4 by 3.0 m, 1 box): `ghostwalker-compound--ceremonial-door.png` `45f904d09633409e81dc1f3c7f214ef30b35c544ad2afd0c778b5dce0feafb44`
+- `ek_bk_ktsecure` (Koshari Trading House, Secure Door; `koshari-trading-house/secure-door`; 2.48 by 0.25 by 2.6 m, 1 box): `koshari-trading-house--secure-door.png` `cb890506f7fc15b8dea0edd6ff23b9fa459b18c6e140d60443f38b8271416d23`
+- `ek_bk_mlairloc` (Mitsuhama Lab, Airlock Door; `mitsuhama-lab/airlock-door`; 2.84 by 0.4 by 2.8 m, 4 boxes): `mitsuhama-lab--airlock-door.png` `40a58f45f8891da61e034ad0c217cd514c1c621e7992003ff00a63dcdc216cf1`
+- `ek_bk_plstaffd` (Penrose Library, Staff Door; `penrose-library/staff-door`; 1.2 by 0.25 by 2.5 m, 1 box): `penrose-library--staff-door-filled.png` `c5f3330a135f40f9d78dc5a1f749461b77578d8c5a4c033067a18127c8245dda`, made from `penrose-library--staff-door.png` `7f43b948d7b408038e31578721e7aebfceb75f8c14c05ce9967c0302be22e577`
+- `ek_bk_mldroner` (Mitsuhama Lab, Drone Rack; `mitsuhama-lab/drone-rack`; 1.87 by 0.8 by 2.2 m, 3 boxes): `mitsuhama-lab--drone-rack.png` `beec10e426529b277ceed48b704e28423e099f0adebbd8bc379688adb20166e5`
+- `ek_bk_pgelevat` (Parking Garage, Elevator Door; `parking-garage/elevator-door`; 3.46 by 0.4 by 2.9 m, 1 box): `parking-garage--elevator-door-filled.png` `7602824df08eaf3bc6898df08eb0dd2d320b8be3c9708cc850b00796f2eb2280`, made from `parking-garage--elevator-door.png` `914101caca43aa16ab01f2061fb81e0a061a4f62470ba5ff61d92ecd5a4c88e8`
+- `ek_bk_dfexecut` (Draco Foundation, Executive Desk; `draco-foundation/executive-desk`; 2.53 by 0.9 by 1.05 m, 3 boxes): `draco-foundation--executive-desk.png` `00cafac00cc6d80f0d01cfaa42d116a72636671c78d3319990a21dac8e33f2df`
+- `ek_bk_fcrecord` (Focused Consulting, Records Cabinet; `focused-consulting/records-cabinet`; 1.36 by 0.6 by 1.6 m, 1 box): `focused-consulting--records-cabinet.png` `97047f385946538a94d2d977510fef628df750179178254b29c334ba404587f4`
+- `ek_bk_sdfloors` (Street Doc, Floor Scale; `street-doc/floor-scale`; 0.58 by 0.4 by 1.2 m, 4 boxes): `street-doc--floor-scale.png` `dd624a66845406b9a41cd0bc17f352c3717ef128f25daec1d689ff12fe807934`
+- `ek_bk_apsample` (Apex Plasmids, Sample Freezer; `apex-plasmids/sample-freezer`; 1.27 by 0.7 by 1.9 m, 1 box): `apex-plasmids--sample-freezer-filled.png` `d63d9221c671ddeade4937c7fce7059429ab0f00035e948a6a139819ba5f485d`, made from `apex-plasmids--sample-freezer.png` `eee06e9f75c7faf4dde59f419089a8e1a6fa3654404fa344316687b38f5fc4ac`
+- `ek_bk_ccgarage` (CAS Checkpoint, Garage Bay; `cas-checkpoint/garage-bay`; 7.54 by 6.0 by 4.0 m, 3 boxes): `cas-checkpoint--garage-bay.png` `b1c12e35ddd1f4555075da9f454370de64e61865ed42068607903046c26b565d`
+- `ek_bk_esgearbe` (Eagle Security, Gear Bench; `eagle-security/gear-bench`; 2.86 by 0.7 by 2.3 m, 1 box): `eagle-security--gear-bench.png` `a9061a8ff9231b5930b18f2fb589d5f1ee36f5a59fc9cd3336cadb29fc568e22`
+- `ek_bk_fcglassd` (Focused Consulting, Glass Door; `focused-consulting/glass-door`; 2.5 by 0.15 by 2.6 m, 1 box): `focused-consulting--glass-door.png` `2c812149269987c62a11a4cd5d0f9c84fc420fa99af9ec51d9fd81d396a17033`
+- `ek_bk_plentran` (Penrose Library, Entrance Doors; `penrose-library/entrance-doors`; 2.49 by 0.15 by 2.6 m, 1 box): `penrose-library--entrance-doors-filled.png` `5e7bb2a98bda5edef77c70c9dd90224d2f79136caa6ef5f4ea28ff329a382693`, made from `penrose-library--entrance-doors.png` `55201574f3428b1c145630d09209ea637f2dd9e3368b82a81a535b92605ce2c1`
+- `ek_bk_hsgreens` (Horizon Studio, Green Screen; `horizon-studio/green-screen`; 5.74 by 0.3 by 3.2 m, 1 box): `horizon-studio--green-screen.png` `ce97829383d5040ebc46fa5e83671a30e95f388d7e31f2940ae2b187f6692649`
+- `ek_bk_nsgreens` (NABS Studio, Green Screen; `nabs-studio/green-screen`; 3.0 by 0.3 by 2.8 m, 3 boxes): `nabs-studio--green-screen.png` `bab1a152de9d72ac1e8859e881417840c94cfcbd2a5522a9d4a3f8333506b1f6`
+- `ek_bk_ccinspec` (CAS Checkpoint, Inspection Booth; `cas-checkpoint/inspection-booth`; 2.9 by 2.2 by 2.9 m, 4 boxes): `cas-checkpoint--inspection-booth.png` `de8ca61d84cd3f07c5406bfa74c4e011d59b15dd773f8133ba1cb468d27bd155`
+- `ek_bk_ccsecuri` (CAS Checkpoint, Security Kiosk; `cas-checkpoint/security-kiosk`; 3.45 by 2.2 by 2.9 m, 2 boxes): `cas-checkpoint--security-kiosk.png` `6b9ce0c195724aeb1665d6f6907fd030be9a24a5b303a7064fd29b2e4d7741bd`
+- `ek_bk_haguardb` (Hub Access, Guard Booth; `hub-access/guard-booth`; 2.37 by 2.2 by 2.9 m, 2 boxes): `hub-access--guard-booth.png` `d3a6261c504c151561fc906e0863b32e2be7c819b931e1897053ea35dfbe90da`
+- `ek_bk_haproces` (Hub Access, Processing Booth; `hub-access/processing-booth`; 5.12 by 2.6 by 2.9 m, 1 box): `hub-access--processing-booth.png` `d22d0a4b1c69f291aadf7e2d2ae576ee431860054129cccef8ded408a66dbf97`
+- `ek_bk_pgcashie` (Parking Garage, Cashier Booth; `parking-garage/cashier-booth`; 3.32 by 2.6 by 2.9 m, 4 boxes): `parking-garage--cashier-booth.png` `8b8571df4b563b765326d3176f9f0c50e768dc998392f79c5d2a734aa0d44bca`
+- `ek_bk_ssmainte` (Shiawase Substation, Maintenance Kiosk; `shiawase-substation/maintenance-kiosk`; 3.12 by 2.2 by 2.9 m, 3 boxes): `shiawase-substation--maintenance-kiosk.png` `b351f51c5489edd5ff1aab02088d9d7203b8b983a245fade8e47b9d9bfbf7e1b`
+- `ek_bk_ucguardb` (UCAS Checkpoint, Guard Booth; `ucas-checkpoint/guard-booth`; 2.38 by 2.2 by 2.9 m, 3 boxes): `ucas-checkpoint--guard-booth.png` `1890b5ad7306c4b28c1149e10eb333e121f2b6ba68ec2a81a558a00690eaa52d`
+- `ek_bk_acbiohaz` (Aztechnology Compound, Biohazard Crate; `aztechnology-compound/biohazard-crate`; 1.06 by 0.9 by 0.9 m, 1 box): `aztechnology-compound--biohazard-crate.png` `943472d61d013af1d2cd513bc94cd24659ab9e117bc59a9a90765a90c10e44ee`
+- `ek_bk_dfartif2` (Draco Foundation, Artifact Trunk; `draco-foundation/artifact-trunk`; 1.18 by 0.5 by 0.45 m, 1 box): `draco-foundation--artifact-trunk.png` `5dd0ba8ab827c3b888c6f9448528e0122e9032cca170fd86ba082737f0d3a9a5`
+
 ## Envkit signs built in code (`srn_envprop`, `srn_2da`; 2026-12-11)
 
 Sixty-three signs from thirty-eight of the operator's concept sheets join `srn_envprop`, each with a row appended to

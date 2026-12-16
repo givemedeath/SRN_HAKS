@@ -2254,19 +2254,19 @@
   "categories": [
    {
     "name": "Signs and Screens",
-    "blueprints": 88
+    "blueprints": 94
    },
    {
     "name": "Lights",
-    "blueprints": 7
+    "blueprints": 8
    },
    {
     "name": "Security",
-    "blueprints": 12
+    "blueprints": 25
    },
    {
     "name": "Barriers, Fences and Gates",
-    "blueprints": 24
+    "blueprints": 26
    },
    {
     "name": "Vehicles and Rail",
@@ -2278,7 +2278,7 @@
    },
    {
     "name": "Machines and Vending",
-    "blueprints": 14
+    "blueprints": 15
    },
    {
     "name": "Utilities and Power",
@@ -2286,15 +2286,15 @@
    },
    {
     "name": "Storage and Cargo",
-    "blueprints": 29
+    "blueprints": 32
    },
    {
     "name": "Building Parts",
-    "blueprints": 36
+    "blueprints": 65
    },
    {
     "name": "Shop and Workshop Fittings",
-    "blueprints": 93
+    "blueprints": 110
    }
   ],
   "blueprints": [
@@ -4244,6 +4244,366 @@
     "resref": "ek_bk_st_ladr",
     "name": "Smuggling Tunnel, Ladder",
     "to": "Shadowrun City > Building Parts"
+   },
+   {
+    "resref": "ek_bk_apdatate",
+    "name": "Apex Plasmids, Data Terminal",
+    "to": "Shadowrun City > Security"
+   },
+   {
+    "resref": "ek_bk_hareader",
+    "name": "Hub Access, Reader Panels",
+    "to": "Shadowrun City > Security"
+   },
+   {
+    "resref": "ek_bk_kttradet",
+    "name": "Koshari Trading House, Trade Terminal",
+    "to": "Shadowrun City > Security"
+   },
+   {
+    "resref": "ek_bk_pccheckp",
+    "name": "PCC Customs, Checkpoint Terminal",
+    "to": "Shadowrun City > Security"
+   },
+   {
+    "resref": "ek_bk_pcpermit",
+    "name": "PCC Customs, Permit Kiosk",
+    "to": "Shadowrun City > Security"
+   },
+   {
+    "resref": "ek_bk_rsfarete",
+    "name": "RTG Station, Fare Terminal",
+    "to": "Shadowrun City > Security"
+   },
+   {
+    "resref": "ek_bk_nsaudiob",
+    "name": "NABS Studio, Audio Booth",
+    "to": "Shadowrun City > Building Parts"
+   },
+   {
+    "resref": "ek_bk_dfbanner",
+    "name": "Draco Foundation, Banner",
+    "to": "Shadowrun City > Signs and Screens"
+   },
+   {
+    "resref": "ek_bk_gcbanner",
+    "name": "Ghostwalker Compound, Banner Plinth",
+    "to": "Shadowrun City > Signs and Screens"
+   },
+   {
+    "resref": "ek_bk_hasector",
+    "name": "Hub Access, Sector Banners",
+    "to": "Shadowrun City > Signs and Screens"
+   },
+   {
+    "resref": "ek_bk_kthangin",
+    "name": "Koshari Trading House, Hanging Banner",
+    "to": "Shadowrun City > Signs and Screens"
+   },
+   {
+    "resref": "ek_bk_plbanner",
+    "name": "Penrose Library, Banners",
+    "to": "Shadowrun City > Signs and Screens"
+   },
+   {
+    "resref": "ek_bk_hsbillbo",
+    "name": "Horizon Studio, Billboard",
+    "to": "Shadowrun City > Signs and Screens"
+   },
+   {
+    "resref": "ek_bk_ktbollar",
+    "name": "Koshari Trading House, Bollard Light",
+    "to": "Shadowrun City > Lights"
+   },
+   {
+    "resref": "ek_bk_escelldo",
+    "name": "Eagle Security, Cell Door",
+    "to": "Shadowrun City > Building Parts"
+   },
+   {
+    "resref": "ek_bk_lscelldo",
+    "name": "Lone Star Precinct, Cell Door",
+    "to": "Shadowrun City > Building Parts"
+   },
+   {
+    "resref": "ek_bk_sdcoffee",
+    "name": "Street Doc, Coffee Table",
+    "to": "Shadowrun City > Shop and Workshop Fittings"
+   },
+   {
+    "resref": "ek_bk_acwarnin",
+    "name": "Aztechnology Compound, Warning Barrier",
+    "to": "Shadowrun City > Barriers, Fences and Gates"
+   },
+   {
+    "resref": "ek_bk_cideskte",
+    "name": "Casquilho Imports, Desk Terminal",
+    "to": "Shadowrun City > Shop and Workshop Fittings"
+   },
+   {
+    "resref": "ek_bk_dfresear",
+    "name": "Draco Foundation, Research Desk",
+    "to": "Shadowrun City > Shop and Workshop Fittings"
+   },
+   {
+    "resref": "ek_bk_mfcontro",
+    "name": "Mesametric Facility, Control Console",
+    "to": "Shadowrun City > Shop and Workshop Fittings"
+   },
+   {
+    "resref": "ek_bk_sdmedica",
+    "name": "Street Doc, Medical Console",
+    "to": "Shadowrun City > Shop and Workshop Fittings"
+   },
+   {
+    "resref": "ek_bk_sdcryoco",
+    "name": "Street Doc, Cryo Cooler",
+    "to": "Shadowrun City > Storage and Cargo"
+   },
+   {
+    "resref": "ek_bk_rstrackb",
+    "name": "RTG Station, Track Barrier",
+    "to": "Shadowrun City > Barriers, Fences and Gates"
+   },
+   {
+    "resref": "ek_bk_cidispla",
+    "name": "Casquilho Imports, Display Cabinet",
+    "to": "Shadowrun City > Shop and Workshop Fittings"
+   },
+   {
+    "resref": "ek_bk_dfartifa",
+    "name": "Draco Foundation, Artifact Case",
+    "to": "Shadowrun City > Shop and Workshop Fittings"
+   },
+   {
+    "resref": "ek_bk_dfsmallc",
+    "name": "Draco Foundation, Small Cases",
+    "to": "Shadowrun City > Shop and Workshop Fittings"
+   },
+   {
+    "resref": "ek_bk_hsdispla",
+    "name": "Horizon Studio, Display Plinth",
+    "to": "Shadowrun City > Shop and Workshop Fittings"
+   },
+   {
+    "resref": "ek_bk_pldispla",
+    "name": "Penrose Library, Display Case",
+    "to": "Shadowrun City > Shop and Workshop Fittings"
+   },
+   {
+    "resref": "ek_bk_csgarage",
+    "name": "Chop Shop, Garage Door",
+    "to": "Shadowrun City > Building Parts"
+   },
+   {
+    "resref": "ek_bk_cssecuri",
+    "name": "Chop Shop, Security Shutter",
+    "to": "Shadowrun City > Building Parts"
+   },
+   {
+    "resref": "ek_bk_dsbaydoo",
+    "name": "DocWagon Station, Bay Door",
+    "to": "Shadowrun City > Building Parts"
+   },
+   {
+    "resref": "ek_bk_gcservic",
+    "name": "GridGuide Center, Service Bay Door",
+    "to": "Shadowrun City > Building Parts"
+   },
+   {
+    "resref": "ek_bk_hablastg",
+    "name": "Hub Access, Blast Gate",
+    "to": "Shadowrun City > Building Parts"
+   },
+   {
+    "resref": "ek_bk_mfshutte",
+    "name": "Mesametric Facility, Shutter Door",
+    "to": "Shadowrun City > Building Parts"
+   },
+   {
+    "resref": "ek_bk_stsealed",
+    "name": "Smuggling Tunnel, Sealed Gate",
+    "to": "Shadowrun City > Building Parts"
+   },
+   {
+    "resref": "ek_bk_thhangar",
+    "name": "T-Bird Hangar, Hangar Door",
+    "to": "Shadowrun City > Building Parts"
+   },
+   {
+    "resref": "ek_bk_uhbulkhe",
+    "name": "Utility Hub, Bulkhead Door",
+    "to": "Shadowrun City > Building Parts"
+   },
+   {
+    "resref": "ek_bk_wtdockdo",
+    "name": "Wuxing Terminal, Dock Door",
+    "to": "Shadowrun City > Building Parts"
+   },
+   {
+    "resref": "ek_bk_apcleanr",
+    "name": "Apex Plasmids, Cleanroom Airlock",
+    "to": "Shadowrun City > Building Parts"
+   },
+   {
+    "resref": "ek_bk_acairloc",
+    "name": "Aztechnology Compound, Airlock Door",
+    "to": "Shadowrun City > Building Parts"
+   },
+   {
+    "resref": "ek_bk_cisecure",
+    "name": "Casquilho Imports, Secure Door",
+    "to": "Shadowrun City > Building Parts"
+   },
+   {
+    "resref": "ek_bk_chhallwa",
+    "name": "Coffin Hotel, Hallway Door",
+    "to": "Shadowrun City > Building Parts"
+   },
+   {
+    "resref": "ek_bk_chsafero",
+    "name": "Coffin Hotel, Safe Room Door",
+    "to": "Shadowrun City > Building Parts"
+   },
+   {
+    "resref": "ek_bk_dfdragon",
+    "name": "Draco Foundation, Dragon Door",
+    "to": "Shadowrun City > Building Parts"
+   },
+   {
+    "resref": "ek_bk_dfsteeld",
+    "name": "Draco Foundation, Steel Door",
+    "to": "Shadowrun City > Building Parts"
+   },
+   {
+    "resref": "ek_bk_ecsecuri",
+    "name": "Evo Clinic, Security Door",
+    "to": "Shadowrun City > Building Parts"
+   },
+   {
+    "resref": "ek_bk_gcceremo",
+    "name": "Ghostwalker Compound, Ceremonial Door",
+    "to": "Shadowrun City > Building Parts"
+   },
+   {
+    "resref": "ek_bk_ktsecure",
+    "name": "Koshari Trading House, Secure Door",
+    "to": "Shadowrun City > Building Parts"
+   },
+   {
+    "resref": "ek_bk_mlairloc",
+    "name": "Mitsuhama Lab, Airlock Door",
+    "to": "Shadowrun City > Building Parts"
+   },
+   {
+    "resref": "ek_bk_plstaffd",
+    "name": "Penrose Library, Staff Door",
+    "to": "Shadowrun City > Building Parts"
+   },
+   {
+    "resref": "ek_bk_mldroner",
+    "name": "Mitsuhama Lab, Drone Rack",
+    "to": "Shadowrun City > Machines and Vending"
+   },
+   {
+    "resref": "ek_bk_pgelevat",
+    "name": "Parking Garage, Elevator Door",
+    "to": "Shadowrun City > Building Parts"
+   },
+   {
+    "resref": "ek_bk_dfexecut",
+    "name": "Draco Foundation, Executive Desk",
+    "to": "Shadowrun City > Shop and Workshop Fittings"
+   },
+   {
+    "resref": "ek_bk_fcrecord",
+    "name": "Focused Consulting, Records Cabinet",
+    "to": "Shadowrun City > Shop and Workshop Fittings"
+   },
+   {
+    "resref": "ek_bk_sdfloors",
+    "name": "Street Doc, Floor Scale",
+    "to": "Shadowrun City > Shop and Workshop Fittings"
+   },
+   {
+    "resref": "ek_bk_apsample",
+    "name": "Apex Plasmids, Sample Freezer",
+    "to": "Shadowrun City > Shop and Workshop Fittings"
+   },
+   {
+    "resref": "ek_bk_ccgarage",
+    "name": "CAS Checkpoint, Garage Bay",
+    "to": "Shadowrun City > Building Parts"
+   },
+   {
+    "resref": "ek_bk_esgearbe",
+    "name": "Eagle Security, Gear Bench",
+    "to": "Shadowrun City > Shop and Workshop Fittings"
+   },
+   {
+    "resref": "ek_bk_fcglassd",
+    "name": "Focused Consulting, Glass Door",
+    "to": "Shadowrun City > Building Parts"
+   },
+   {
+    "resref": "ek_bk_plentran",
+    "name": "Penrose Library, Entrance Doors",
+    "to": "Shadowrun City > Building Parts"
+   },
+   {
+    "resref": "ek_bk_hsgreens",
+    "name": "Horizon Studio, Green Screen",
+    "to": "Shadowrun City > Shop and Workshop Fittings"
+   },
+   {
+    "resref": "ek_bk_nsgreens",
+    "name": "NABS Studio, Green Screen",
+    "to": "Shadowrun City > Shop and Workshop Fittings"
+   },
+   {
+    "resref": "ek_bk_ccinspec",
+    "name": "CAS Checkpoint, Inspection Booth",
+    "to": "Shadowrun City > Security"
+   },
+   {
+    "resref": "ek_bk_ccsecuri",
+    "name": "CAS Checkpoint, Security Kiosk",
+    "to": "Shadowrun City > Security"
+   },
+   {
+    "resref": "ek_bk_haguardb",
+    "name": "Hub Access, Guard Booth",
+    "to": "Shadowrun City > Security"
+   },
+   {
+    "resref": "ek_bk_haproces",
+    "name": "Hub Access, Processing Booth",
+    "to": "Shadowrun City > Security"
+   },
+   {
+    "resref": "ek_bk_pgcashie",
+    "name": "Parking Garage, Cashier Booth",
+    "to": "Shadowrun City > Security"
+   },
+   {
+    "resref": "ek_bk_ssmainte",
+    "name": "Shiawase Substation, Maintenance Kiosk",
+    "to": "Shadowrun City > Security"
+   },
+   {
+    "resref": "ek_bk_ucguardb",
+    "name": "UCAS Checkpoint, Guard Booth",
+    "to": "Shadowrun City > Security"
+   },
+   {
+    "resref": "ek_bk_acbiohaz",
+    "name": "Aztechnology Compound, Biohazard Crate",
+    "to": "Shadowrun City > Storage and Cargo"
+   },
+   {
+    "resref": "ek_bk_dfartif2",
+    "name": "Draco Foundation, Artifact Trunk",
+    "to": "Shadowrun City > Storage and Cargo"
    },
    {
     "resref": "ek_oc_aptsx",

@@ -283,6 +283,874 @@
     "category": 217,
     "light": null
    }
+  },
+  "ek_bk_apdatate": {
+   "source": "built/apex-plasmids--data-terminal",
+   "height": 1.5,
+   "colour": 1024,
+   "measuredAt": 1.5,
+   "placeable": {
+    "label": "Apex Plasmids, Data Terminal",
+    "sound": 28,
+    "category": 210,
+    "light": null
+   }
+  },
+  "ek_bk_hareader": {
+   "source": "built/hub-access--reader-panels",
+   "height": 0.3,
+   "colour": 1024,
+   "lift": 1.2,
+   "measuredAt": {
+    "height": 0.3,
+    "lift": 1.2
+   },
+   "placeable": {
+    "label": "Hub Access, Reader Panels",
+    "sound": 28,
+    "category": 210,
+    "light": null
+   }
+  },
+  "ek_bk_kttradet": {
+   "source": "built/koshari-trading-house--trade-terminal",
+   "height": 1.4,
+   "colour": 1024,
+   "measuredAt": 1.4,
+   "placeable": {
+    "label": "Koshari Trading House, Trade Terminal",
+    "sound": 28,
+    "category": 210,
+    "light": null
+   }
+  },
+  "ek_bk_pccheckp": {
+   "source": "built/pcc-customs--checkpoint-terminal",
+   "height": 1.4,
+   "colour": 1024,
+   "measuredAt": 1.4,
+   "placeable": {
+    "label": "PCC Customs, Checkpoint Terminal",
+    "sound": 28,
+    "category": 210,
+    "light": null
+   }
+  },
+  "ek_bk_pcpermit": {
+   "source": "built/pcc-customs--permit-kiosk",
+   "height": 1.4,
+   "colour": 1024,
+   "measuredAt": 1.4,
+   "placeable": {
+    "label": "PCC Customs, Permit Kiosk",
+    "sound": 28,
+    "category": 210,
+    "light": null
+   }
+  },
+  "ek_bk_rsfarete": {
+   "source": "built/rtg-station--fare-terminal",
+   "height": 1.4,
+   "colour": 1024,
+   "measuredAt": 1.4,
+   "placeable": {
+    "label": "RTG Station, Fare Terminal",
+    "sound": 28,
+    "category": 210,
+    "light": null
+   }
+  },
+  "ek_bk_nsaudiob": {
+   "source": "built/nabs-studio--audio-booth",
+   "height": 2.6,
+   "colour": 1024,
+   "measuredAt": 2.6,
+   "placeable": {
+    "label": "NABS Studio, Audio Booth",
+    "sound": 28,
+    "category": 217,
+    "light": null
+   }
+  },
+  "ek_bk_dfbanner": {
+   "source": "built/draco-foundation--banner",
+   "height": 2.6,
+   "colour": 1024,
+   "measuredAt": 2.6,
+   "placeable": {
+    "label": "Draco Foundation, Banner",
+    "sound": 28,
+    "category": 208,
+    "light": null
+   }
+  },
+  "ek_bk_gcbanner": {
+   "source": "built/ghostwalker-compound--banner-plinth",
+   "height": 2.4,
+   "colour": 1024,
+   "measuredAt": 2.4,
+   "placeable": {
+    "label": "Ghostwalker Compound, Banner Plinth",
+    "sound": 28,
+    "category": 208,
+    "light": null
+   }
+  },
+  "ek_bk_hasector": {
+   "source": "built/hub-access--sector-banners",
+   "height": 1.6,
+   "colour": 1024,
+   "measuredAt": 1.6,
+   "placeable": {
+    "label": "Hub Access, Sector Banners",
+    "sound": 28,
+    "category": 208,
+    "light": null
+   }
+  },
+  "ek_bk_kthangin": {
+   "source": "built/koshari-trading-house--hanging-banner",
+   "height": 2.2,
+   "colour": 1024,
+   "measuredAt": 2.2,
+   "placeable": {
+    "label": "Koshari Trading House, Hanging Banner",
+    "sound": 28,
+    "category": 208,
+    "light": null
+   }
+  },
+  "ek_bk_plbanner": {
+   "source": "built/penrose-library--banners",
+   "height": 2.6,
+   "colour": 1024,
+   "measuredAt": 2.6,
+   "placeable": {
+    "label": "Penrose Library, Banners",
+    "sound": 28,
+    "category": 208,
+    "light": null
+   }
+  },
+  "ek_bk_hsbillbo": {
+   "source": "built/horizon-studio--billboard",
+   "height": 5.0,
+   "colour": 1024,
+   "measuredAt": 5.0,
+   "placeable": {
+    "label": "Horizon Studio, Billboard",
+    "sound": 28,
+    "category": 208,
+    "light": null
+   }
+  },
+  "ek_bk_ktbollar": {
+   "source": "built/koshari-trading-house--bollard-light",
+   "height": 1.1,
+   "colour": 1024,
+   "measuredAt": 1.1,
+   "placeable": {
+    "label": "Koshari Trading House, Bollard Light",
+    "sound": 28,
+    "category": 209,
+    "light": null
+   }
+  },
+  "ek_bk_escelldo": {
+   "source": "built/eagle-security--cell-door",
+   "height": 2.4,
+   "colour": 1024,
+   "measuredAt": 2.4,
+   "placeable": {
+    "label": "Eagle Security, Cell Door",
+    "sound": 28,
+    "category": 217,
+    "light": null
+   }
+  },
+  "ek_bk_lscelldo": {
+   "source": "built/lone-star-precinct--cell-door",
+   "height": 2.4,
+   "colour": 1024,
+   "measuredAt": 2.4,
+   "placeable": {
+    "label": "Lone Star Precinct, Cell Door",
+    "sound": 28,
+    "category": 217,
+    "light": null
+   }
+  },
+  "ek_bk_sdcoffee": {
+   "source": "built/street-doc--coffee-table",
+   "height": 0.45,
+   "colour": 1024,
+   "measuredAt": 0.45,
+   "placeable": {
+    "label": "Street Doc, Coffee Table",
+    "sound": 28,
+    "category": 218,
+    "light": null
+   }
+  },
+  "ek_bk_acwarnin": {
+   "source": "built/aztechnology-compound--warning-barrier",
+   "height": 1.3,
+   "colour": 1024,
+   "measuredAt": 1.3,
+   "placeable": {
+    "label": "Aztechnology Compound, Warning Barrier",
+    "sound": 28,
+    "category": 211,
+    "light": null
+   }
+  },
+  "ek_bk_cideskte": {
+   "source": "built/casquilho-imports--desk-terminal",
+   "height": 1.25,
+   "colour": 1024,
+   "measuredAt": 1.25,
+   "placeable": {
+    "label": "Casquilho Imports, Desk Terminal",
+    "sound": 28,
+    "category": 218,
+    "light": null
+   }
+  },
+  "ek_bk_dfresear": {
+   "source": "built/draco-foundation--research-desk",
+   "height": 1.3,
+   "colour": 1024,
+   "measuredAt": 1.3,
+   "placeable": {
+    "label": "Draco Foundation, Research Desk",
+    "sound": 28,
+    "category": 218,
+    "light": null
+   }
+  },
+  "ek_bk_mfcontro": {
+   "source": "built/mesametric-facility--control-console",
+   "height": 1.3,
+   "colour": 1024,
+   "measuredAt": 1.3,
+   "placeable": {
+    "label": "Mesametric Facility, Control Console",
+    "sound": 28,
+    "category": 218,
+    "light": null
+   }
+  },
+  "ek_bk_sdmedica": {
+   "source": "built/street-doc--medical-console",
+   "height": 1.3,
+   "colour": 1024,
+   "measuredAt": 1.3,
+   "placeable": {
+    "label": "Street Doc, Medical Console",
+    "sound": 28,
+    "category": 218,
+    "light": null
+   }
+  },
+  "ek_bk_sdcryoco": {
+   "source": "built/street-doc--cryo-cooler",
+   "height": 0.45,
+   "colour": 1024,
+   "measuredAt": 0.45,
+   "placeable": {
+    "label": "Street Doc, Cryo Cooler",
+    "sound": 28,
+    "category": 216,
+    "light": null
+   }
+  },
+  "ek_bk_rstrackb": {
+   "source": "built/rtg-station--track-barrier",
+   "height": 1.3,
+   "colour": 1024,
+   "measuredAt": 1.3,
+   "placeable": {
+    "label": "RTG Station, Track Barrier",
+    "sound": 28,
+    "category": 211,
+    "light": null
+   }
+  },
+  "ek_bk_cidispla": {
+   "source": "built/casquilho-imports--display-cabinet",
+   "height": 2.0,
+   "colour": 1024,
+   "measuredAt": 2.0,
+   "placeable": {
+    "label": "Casquilho Imports, Display Cabinet",
+    "sound": 28,
+    "category": 218,
+    "light": null
+   }
+  },
+  "ek_bk_dfartifa": {
+   "source": "built/draco-foundation--artifact-case",
+   "height": 1.5,
+   "colour": 1024,
+   "measuredAt": 1.5,
+   "placeable": {
+    "label": "Draco Foundation, Artifact Case",
+    "sound": 28,
+    "category": 218,
+    "light": null
+   }
+  },
+  "ek_bk_dfsmallc": {
+   "source": "built/draco-foundation--small-cases",
+   "height": 1.5,
+   "colour": 1024,
+   "measuredAt": 1.5,
+   "placeable": {
+    "label": "Draco Foundation, Small Cases",
+    "sound": 28,
+    "category": 218,
+    "light": null
+   }
+  },
+  "ek_bk_hsdispla": {
+   "source": "built/horizon-studio--display-plinth",
+   "height": 1.5,
+   "colour": 1024,
+   "measuredAt": 1.5,
+   "placeable": {
+    "label": "Horizon Studio, Display Plinth",
+    "sound": 28,
+    "category": 218,
+    "light": null
+   }
+  },
+  "ek_bk_pldispla": {
+   "source": "built/penrose-library--display-case",
+   "height": 1.4,
+   "colour": 1024,
+   "measuredAt": 1.4,
+   "placeable": {
+    "label": "Penrose Library, Display Case",
+    "sound": 28,
+    "category": 218,
+    "light": null
+   }
+  },
+  "ek_bk_csgarage": {
+   "source": "built/chop-shop--garage-door",
+   "height": 3.2,
+   "colour": 1024,
+   "measuredAt": 3.2,
+   "placeable": {
+    "label": "Chop Shop, Garage Door",
+    "sound": 28,
+    "category": 217,
+    "light": null
+   }
+  },
+  "ek_bk_cssecuri": {
+   "source": "built/chop-shop--security-shutter",
+   "height": 2.6,
+   "colour": 1024,
+   "measuredAt": 2.6,
+   "placeable": {
+    "label": "Chop Shop, Security Shutter",
+    "sound": 28,
+    "category": 217,
+    "light": null
+   }
+  },
+  "ek_bk_dsbaydoo": {
+   "source": "built/docwagon-station--bay-door",
+   "height": 4.2,
+   "colour": 1024,
+   "measuredAt": 4.2,
+   "placeable": {
+    "label": "DocWagon Station, Bay Door",
+    "sound": 28,
+    "category": 217,
+    "light": null
+   }
+  },
+  "ek_bk_gcservic": {
+   "source": "built/gridguide-center--service-bay-door",
+   "height": 3.6,
+   "colour": 1024,
+   "measuredAt": 3.6,
+   "placeable": {
+    "label": "GridGuide Center, Service Bay Door",
+    "sound": 28,
+    "category": 217,
+    "light": null
+   }
+  },
+  "ek_bk_hablastg": {
+   "source": "built/hub-access--blast-gate",
+   "height": 4.5,
+   "colour": 1024,
+   "measuredAt": 4.5,
+   "placeable": {
+    "label": "Hub Access, Blast Gate",
+    "sound": 28,
+    "category": 217,
+    "light": null
+   }
+  },
+  "ek_bk_mfshutte": {
+   "source": "built/mesametric-facility--shutter-door",
+   "height": 3.0,
+   "colour": 1024,
+   "measuredAt": 3.0,
+   "placeable": {
+    "label": "Mesametric Facility, Shutter Door",
+    "sound": 28,
+    "category": 217,
+    "light": null
+   }
+  },
+  "ek_bk_stsealed": {
+   "source": "built/smuggling-tunnel--sealed-gate",
+   "height": 3.2,
+   "colour": 1024,
+   "measuredAt": 3.2,
+   "placeable": {
+    "label": "Smuggling Tunnel, Sealed Gate",
+    "sound": 28,
+    "category": 217,
+    "light": null
+   }
+  },
+  "ek_bk_thhangar": {
+   "source": "built/tbird-hangar--hangar-door",
+   "height": 6.0,
+   "colour": 1024,
+   "measuredAt": 6.0,
+   "placeable": {
+    "label": "T-Bird Hangar, Hangar Door",
+    "sound": 28,
+    "category": 217,
+    "light": null
+   }
+  },
+  "ek_bk_uhbulkhe": {
+   "source": "built/utility-hub--bulkhead-door",
+   "height": 4.2,
+   "colour": 1024,
+   "measuredAt": 4.2,
+   "placeable": {
+    "label": "Utility Hub, Bulkhead Door",
+    "sound": 28,
+    "category": 217,
+    "light": null
+   }
+  },
+  "ek_bk_wtdockdo": {
+   "source": "built/wuxing-terminal--dock-door",
+   "height": 4.2,
+   "colour": 1024,
+   "measuredAt": 4.2,
+   "placeable": {
+    "label": "Wuxing Terminal, Dock Door",
+    "sound": 28,
+    "category": 217,
+    "light": null
+   }
+  },
+  "ek_bk_apcleanr": {
+   "source": "built/apex-plasmids--cleanroom-airlock",
+   "height": 2.7,
+   "colour": 1024,
+   "measuredAt": 2.7,
+   "placeable": {
+    "label": "Apex Plasmids, Cleanroom Airlock",
+    "sound": 28,
+    "category": 217,
+    "light": null
+   }
+  },
+  "ek_bk_acairloc": {
+   "source": "built/aztechnology-compound--airlock-door",
+   "height": 2.9,
+   "colour": 1024,
+   "measuredAt": 2.9,
+   "placeable": {
+    "label": "Aztechnology Compound, Airlock Door",
+    "sound": 28,
+    "category": 217,
+    "light": null
+   }
+  },
+  "ek_bk_cisecure": {
+   "source": "built/casquilho-imports--secure-door",
+   "height": 2.5,
+   "colour": 1024,
+   "measuredAt": 2.5,
+   "placeable": {
+    "label": "Casquilho Imports, Secure Door",
+    "sound": 28,
+    "category": 217,
+    "light": null
+   }
+  },
+  "ek_bk_chhallwa": {
+   "source": "built/coffin-hotel--hallway-door",
+   "height": 2.5,
+   "colour": 1024,
+   "measuredAt": 2.5,
+   "placeable": {
+    "label": "Coffin Hotel, Hallway Door",
+    "sound": 28,
+    "category": 217,
+    "light": null
+   }
+  },
+  "ek_bk_chsafero": {
+   "source": "built/coffin-hotel--safe-room-door",
+   "height": 2.5,
+   "colour": 1024,
+   "measuredAt": 2.5,
+   "placeable": {
+    "label": "Coffin Hotel, Safe Room Door",
+    "sound": 28,
+    "category": 217,
+    "light": null
+   }
+  },
+  "ek_bk_dfdragon": {
+   "source": "built/draco-foundation--dragon-door",
+   "height": 2.5,
+   "colour": 1024,
+   "measuredAt": 2.5,
+   "placeable": {
+    "label": "Draco Foundation, Dragon Door",
+    "sound": 28,
+    "category": 217,
+    "light": null
+   }
+  },
+  "ek_bk_dfsteeld": {
+   "source": "built/draco-foundation--steel-door",
+   "height": 2.5,
+   "colour": 1024,
+   "measuredAt": 2.5,
+   "placeable": {
+    "label": "Draco Foundation, Steel Door",
+    "sound": 28,
+    "category": 217,
+    "light": null
+   }
+  },
+  "ek_bk_ecsecuri": {
+   "source": "built/evo-clinic--security-door",
+   "height": 2.5,
+   "colour": 1024,
+   "measuredAt": 2.5,
+   "placeable": {
+    "label": "Evo Clinic, Security Door",
+    "sound": 28,
+    "category": 217,
+    "light": null
+   }
+  },
+  "ek_bk_gcceremo": {
+   "source": "built/ghostwalker-compound--ceremonial-door",
+   "height": 3.0,
+   "colour": 1024,
+   "measuredAt": 3.0,
+   "placeable": {
+    "label": "Ghostwalker Compound, Ceremonial Door",
+    "sound": 28,
+    "category": 217,
+    "light": null
+   }
+  },
+  "ek_bk_ktsecure": {
+   "source": "built/koshari-trading-house--secure-door",
+   "height": 2.6,
+   "colour": 1024,
+   "measuredAt": 2.6,
+   "placeable": {
+    "label": "Koshari Trading House, Secure Door",
+    "sound": 28,
+    "category": 217,
+    "light": null
+   }
+  },
+  "ek_bk_mlairloc": {
+   "source": "built/mitsuhama-lab--airlock-door",
+   "height": 2.8,
+   "colour": 1024,
+   "measuredAt": 2.8,
+   "placeable": {
+    "label": "Mitsuhama Lab, Airlock Door",
+    "sound": 28,
+    "category": 217,
+    "light": null
+   }
+  },
+  "ek_bk_plstaffd": {
+   "source": "built/penrose-library--staff-door",
+   "height": 2.5,
+   "colour": 1024,
+   "measuredAt": 2.5,
+   "placeable": {
+    "label": "Penrose Library, Staff Door",
+    "sound": 28,
+    "category": 217,
+    "light": null
+   }
+  },
+  "ek_bk_mldroner": {
+   "source": "built/mitsuhama-lab--drone-rack",
+   "height": 2.2,
+   "colour": 1024,
+   "measuredAt": 2.2,
+   "placeable": {
+    "label": "Mitsuhama Lab, Drone Rack",
+    "sound": 28,
+    "category": 214,
+    "light": null
+   }
+  },
+  "ek_bk_pgelevat": {
+   "source": "built/parking-garage--elevator-door",
+   "height": 2.9,
+   "colour": 1024,
+   "measuredAt": 2.9,
+   "placeable": {
+    "label": "Parking Garage, Elevator Door",
+    "sound": 28,
+    "category": 217,
+    "light": null
+   }
+  },
+  "ek_bk_dfexecut": {
+   "source": "built/draco-foundation--executive-desk",
+   "height": 1.05,
+   "colour": 1024,
+   "measuredAt": 1.05,
+   "placeable": {
+    "label": "Draco Foundation, Executive Desk",
+    "sound": 28,
+    "category": 218,
+    "light": null
+   }
+  },
+  "ek_bk_fcrecord": {
+   "source": "built/focused-consulting--records-cabinet",
+   "height": 1.6,
+   "colour": 1024,
+   "measuredAt": 1.6,
+   "placeable": {
+    "label": "Focused Consulting, Records Cabinet",
+    "sound": 28,
+    "category": 218,
+    "light": null
+   }
+  },
+  "ek_bk_sdfloors": {
+   "source": "built/street-doc--floor-scale",
+   "height": 1.2,
+   "colour": 1024,
+   "measuredAt": 1.2,
+   "placeable": {
+    "label": "Street Doc, Floor Scale",
+    "sound": 28,
+    "category": 218,
+    "light": null
+   }
+  },
+  "ek_bk_apsample": {
+   "source": "built/apex-plasmids--sample-freezer",
+   "height": 1.9,
+   "colour": 1024,
+   "measuredAt": 1.9,
+   "placeable": {
+    "label": "Apex Plasmids, Sample Freezer",
+    "sound": 28,
+    "category": 218,
+    "light": null
+   }
+  },
+  "ek_bk_ccgarage": {
+   "source": "built/cas-checkpoint--garage-bay",
+   "height": 4.0,
+   "colour": 1024,
+   "measuredAt": 4.0,
+   "placeable": {
+    "label": "CAS Checkpoint, Garage Bay",
+    "sound": 28,
+    "category": 217,
+    "light": null
+   }
+  },
+  "ek_bk_esgearbe": {
+   "source": "built/eagle-security--gear-bench",
+   "height": 2.3,
+   "colour": 1024,
+   "measuredAt": 2.3,
+   "placeable": {
+    "label": "Eagle Security, Gear Bench",
+    "sound": 28,
+    "category": 218,
+    "light": null
+   }
+  },
+  "ek_bk_fcglassd": {
+   "source": "built/focused-consulting--glass-door",
+   "height": 2.6,
+   "colour": 1024,
+   "measuredAt": 2.6,
+   "placeable": {
+    "label": "Focused Consulting, Glass Door",
+    "sound": 28,
+    "category": 217,
+    "light": null
+   }
+  },
+  "ek_bk_plentran": {
+   "source": "built/penrose-library--entrance-doors",
+   "height": 2.6,
+   "colour": 1024,
+   "measuredAt": 2.6,
+   "placeable": {
+    "label": "Penrose Library, Entrance Doors",
+    "sound": 28,
+    "category": 217,
+    "light": null
+   }
+  },
+  "ek_bk_hsgreens": {
+   "source": "built/horizon-studio--green-screen",
+   "height": 3.2,
+   "colour": 1024,
+   "measuredAt": 3.2,
+   "placeable": {
+    "label": "Horizon Studio, Green Screen",
+    "sound": 28,
+    "category": 218,
+    "light": null
+   }
+  },
+  "ek_bk_nsgreens": {
+   "source": "built/nabs-studio--green-screen",
+   "height": 2.8,
+   "colour": 1024,
+   "measuredAt": 2.8,
+   "placeable": {
+    "label": "NABS Studio, Green Screen",
+    "sound": 28,
+    "category": 218,
+    "light": null
+   }
+  },
+  "ek_bk_ccinspec": {
+   "source": "built/cas-checkpoint--inspection-booth",
+   "height": 2.9,
+   "colour": 1024,
+   "measuredAt": 2.9,
+   "placeable": {
+    "label": "CAS Checkpoint, Inspection Booth",
+    "sound": 28,
+    "category": 210,
+    "light": null
+   }
+  },
+  "ek_bk_ccsecuri": {
+   "source": "built/cas-checkpoint--security-kiosk",
+   "height": 2.9,
+   "colour": 1024,
+   "measuredAt": 2.9,
+   "placeable": {
+    "label": "CAS Checkpoint, Security Kiosk",
+    "sound": 28,
+    "category": 210,
+    "light": null
+   }
+  },
+  "ek_bk_haguardb": {
+   "source": "built/hub-access--guard-booth",
+   "height": 2.9,
+   "colour": 1024,
+   "measuredAt": 2.9,
+   "placeable": {
+    "label": "Hub Access, Guard Booth",
+    "sound": 28,
+    "category": 210,
+    "light": null
+   }
+  },
+  "ek_bk_haproces": {
+   "source": "built/hub-access--processing-booth",
+   "height": 2.9,
+   "colour": 1024,
+   "measuredAt": 2.9,
+   "placeable": {
+    "label": "Hub Access, Processing Booth",
+    "sound": 28,
+    "category": 210,
+    "light": null
+   }
+  },
+  "ek_bk_pgcashie": {
+   "source": "built/parking-garage--cashier-booth",
+   "height": 2.9,
+   "colour": 1024,
+   "measuredAt": 2.9,
+   "placeable": {
+    "label": "Parking Garage, Cashier Booth",
+    "sound": 28,
+    "category": 210,
+    "light": null
+   }
+  },
+  "ek_bk_ssmainte": {
+   "source": "built/shiawase-substation--maintenance-kiosk",
+   "height": 2.9,
+   "colour": 1024,
+   "measuredAt": 2.9,
+   "placeable": {
+    "label": "Shiawase Substation, Maintenance Kiosk",
+    "sound": 28,
+    "category": 210,
+    "light": null
+   }
+  },
+  "ek_bk_ucguardb": {
+   "source": "built/ucas-checkpoint--guard-booth",
+   "height": 2.9,
+   "colour": 1024,
+   "measuredAt": 2.9,
+   "placeable": {
+    "label": "UCAS Checkpoint, Guard Booth",
+    "sound": 28,
+    "category": 210,
+    "light": null
+   }
+  },
+  "ek_bk_acbiohaz": {
+   "source": "built/aztechnology-compound--biohazard-crate",
+   "height": 0.9,
+   "colour": 1024,
+   "measuredAt": 0.9,
+   "placeable": {
+    "label": "Aztechnology Compound, Biohazard Crate",
+    "sound": 28,
+    "category": 216,
+    "light": null
+   }
+  },
+  "ek_bk_dfartif2": {
+   "source": "built/draco-foundation--artifact-trunk",
+   "height": 0.45,
+   "colour": 1024,
+   "measuredAt": 0.45,
+   "placeable": {
+    "label": "Draco Foundation, Artifact Trunk",
+    "sound": 28,
+    "category": 216,
+    "light": null
+   }
   }
  }
 }
