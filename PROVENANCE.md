@@ -2900,7 +2900,7 @@ and `srn_vendorjkt.uti` and `srn_vendorjko.uti`, the jacket zipped and open over
 row 4020 in the chest, bicep, pelvis, legs, shin, foot, belt and neck tables and 4021 in
 the belt table (and 4022, 4023), 4020 and 4021 in the robe table, installed-game derivatives as before. Hashes and the history record (the
 TailorKit build ledger: each body's bake record and the commit and code digest it was built
-with; the jackets as republished on 2026-12-16 were built with the jacket code of commit 4c96c1102, the first
+with; the jackets as republished on 2026-12-16 were built with the jacket code of commit 572ea6906, the first
 publication's with that of commit aec347f06, which recorded their bake alone) are in `docs/armorkit/parts-handoff.json`.
 
 ## Bartender (`srn_vendor`, `srn_parts`, `srn_2da`; 2026-12-09)
