@@ -23,8 +23,8 @@
     },
     {
       "archive": "sw_weapon_w2.mod",
-      "resources": 172,
-      "sha256": "d8242d7703d219f360a0e4b8f74d87720348d272d29aa8adb9acbc71f03d035b",
+      "resources": 182,
+      "sha256": "3e3e89eb460382e5f1325197d3d0b7d18b46d4c788d91114a582f49fe3135786",
       "exactPayload": true
     }
   ],
@@ -32,8 +32,8 @@
   "motionOverlaysTestingOnly": true,
   "newClientAcceptanceClaimed": true,
   "reviewers": {
-    "pairs": 69,
-    "NPCs": 138,
+    "pairs": 74,
+    "NPCs": 148,
     "allWeaponFinishesOnBothHumanBodies": true,
     "initialPair": "Cougar Fineblade Knife",
     "clientReviewPending": false
@@ -176,6 +176,16 @@
       ],
       "moduleSha256": "d8242d7703d219f360a0e4b8f74d87720348d272d29aa8adb9acbc71f03d035b",
       "note": "Streetline Special, Ares Light Fire 70, Defiance EX Shocker, Remington 990, Ingram White Knight, Boomerang reviewer pairs were added (sw17_, sw18_). They were not run in this module's client; each item was reviewed in its own itemkit fixture."
+    },
+    "extension13": {
+      "date": "2026-12-16",
+      "addedPairs": 5,
+      "status": "items-approved-from-private-itemkit-fixtures",
+      "statements": [
+        "Weapon wave 11 in-game captures (Viper Slivergun, Black Scorpion, Panther XXL, Enfield AS-7, MGL-12), 2026-12-16, each gun turned level by its measured firing angle and captured with firing effects on Human male and female, asked to approve the five guns in-game look or say what to change: \"Approve all five\""
+      ],
+      "moduleSha256": "3e3e89eb460382e5f1325197d3d0b7d18b46d4c788d91114a582f49fe3135786",
+      "note": "Ares Viper Slivergun, Ceska Black Scorpion, Panther XXL, Enfield AS-7, ArmTech MGL-12 reviewer pairs were added (sw19_). They were not run in this module's client; each item was reviewed in its own itemkit fixture."
     }
   }
 }
