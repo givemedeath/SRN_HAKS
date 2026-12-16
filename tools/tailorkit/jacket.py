@@ -6,13 +6,16 @@ robe rig sizes and seats it on a body over the vendor's own shirt and trousers a
 (`robe.rig`); here its trunk is wrapped round its hollows and its hem hung straight (`boxed`), its sleeves drawn up to
 end at the wrists (`cuffed`), it is rebuilt in rows that follow its baffles (`rowed`) and puffed out in those
 baffles, horizontal round the body and in rings down the sleeves, held close at the collar, cuffs and hem (`puffed`).
-The donor is closed, its hem, cuffs and collar turned in, so it needs no lining. It is laid out and painted
-procedurally (`paint`) and written as armorkit writes a robe (`robe.model_text`), shipped as ASCII.
+The donor is closed, its hem, cuffs and collar turned in, so it needs no lining. Last it is rested standing as the
+body's idle holds its arms (`stood`) and parted at its armholes (`apart`): the trunk on the torso alone, each sleeve on
+its own arm's bones, its top a ball on the shoulder joint. It is laid out and painted procedurally (`paint`) and
+written as armorkit writes a robe (`robe.model_text`), shipped as ASCII. It hides the arms (`HIDE`); the shirt is
+drawn under it, zipped too.
 
 Worn open (`made(open_front=True)`, robe 4021 beside the zipped 4020; user, 2026-12-08: "both zipped and unzipped
 versions"), its front is cut away in a narrow V that widens to the hem (`OPEN`), as the sheet's cold-weather layer
-hangs, its front panels lined behind (`lined_front`) and a half zip down each edge; the shirt shows, only the arms
-are hidden.
+hangs, its front panels lined behind (`lined_front`) and a half zip down each edge; the shirt shows between its
+fronts.
 
 Channels: the shell's nylon in the first cloth, the knit collar, cuffs and hem band in the second, the zip in the
 first metal; an open jacket's lining in the second cloth."""
@@ -1191,7 +1194,8 @@ def lined_front(vertices, faces, torso, on_arm, marked, gap=shell.GAP):
     (its weights); `marked` flags the fronts' edges (`_front_rim`)."""
     centre = vertices[faces].mean(axis=1)
     up = np.abs(_unit(np.cross(vertices[faces[:, 1]] - vertices[faces[:, 0]], vertices[faces[:, 2]] - vertices[faces[:, 0]]))[:, 2])
-    # the fronts' walls only: lined too, the hem's underside and the collar's top folded out at the corners (2026-12-08)
+    # the fronts, but for the level faces by the hem, its turned-in underside (`ends`, `LINED_ENDS`): lined, it folded
+    # out at the corners (2026-12-08). The collar's top, left unlined with it then, is lined again
     z = vertices[:, 2]
     ends = centre[:, 2] < z.min() + LINED_ENDS
     # and the yoke behind, seen inside over the shirt's collar
@@ -1773,7 +1777,8 @@ def made(base_mesh, body_pack, body, outfit=None, open_front=False, *, folders):
         marks['lining'] = lining
     hands = {side: under['hand' + side][0] for side in 'lr'}
     vertices = wristed(vertices, frames, arm_share(bones, matrix), hands)
-    record['handGap'] = round(hand_gap(vertices, frames, arm_share(bones, matrix), hands), 4)
+    gap = hand_gap(vertices, frames, arm_share(bones, matrix), hands)
+    record['handGap'] = round(gap, 4) if np.isfinite(gap) else None  # None: no hand found below a sleeve (`write` refuses it)
     matrix, record['weightsTogether'] = together(vertices, matrix)
     rest, posed = stood(frames, body, body_pack, folders)
     vertices, faces, bones, matrix, marks = apart(vertices, faces, frames, bones, matrix, marks, robe.moved_parts(worn, bind, rest), rest)
@@ -1893,7 +1898,9 @@ def write(xatlas, output, body_pack, body, number, donor_path, outfit=None, wear
     np.savez_compressed(output / 'robe.npz', v=vertices, f=welded, matrix=matrix, bones=np.array(bones),
                         **{'frame__' + key: np.asarray(value, float) for key, value in frames.items()})
     failures = robe.gates(vertices, welded, bones, matrix, nodes) + robe.model_failures(output / 'ascii' / (name + '.mdl'))
-    if fit['handGap'] > 0:
+    if fit['handGap'] is None:  # nothing measured is no pass
+        failures.append('no hand was found below a sleeve to measure its gap from')
+    elif fit['handGap'] > 0:
         failures.append(f'a hand stands {fit["handGap"]} m apart from its sleeve')
     record = {'model': 'street-vendor', 'body': body, 'number': number, 'models': {'robe': name}, 'built': 'tailor', 'drawn': True,
               'donor': {'model': Path(donor_path).name, 'sha256': hashlib.sha256(Path(donor_path).read_bytes()).hexdigest()},

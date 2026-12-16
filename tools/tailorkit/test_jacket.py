@@ -188,6 +188,37 @@ class JacketTest(unittest.TestCase):
         np.testing.assert_allclose(mark[:24], 0.1)
         self.assertAlmostEqual(mark[-1], 0.22)
 
+    def test_a_shape_carried_back_from_a_pose_skins_into_it_again(self):
+        rng = np.random.default_rng(5)
+        points = rng.normal(size=(40, 3)) * 0.2
+        share = rng.uniform(size=(40, 1))
+        matrix = np.hstack([share, 1.0 - share])
+        turn = np.array([[0.8, -0.6, 0.0, 0.1], [0.6, 0.8, 0.0, -0.2], [0.0, 0.0, 1.0, 0.3], [0.0, 0.0, 0.0, 1.0]])
+        frames = {'a': np.eye(4), 'b': np.array([[1.0, 0, 0, 0.2], [0, 1.0, 0, 0], [0, 0, 1.0, 1.0], [0, 0, 0, 1.0]])}
+        posed = {'a': frames['a'], 'b': turn @ frames['b']}
+        back = jacket.unposed(points, ['a', 'b'], matrix, frames, posed)
+        np.testing.assert_allclose(robe.deform(back, ['a', 'b'], matrix, frames, posed), points, atol=1e-9)
+        self.assertGreater(np.abs(back - points).max(), 0.05)  # and it was moved
+
+    def test_an_open_jackets_zip_is_measured_from_its_front_edges_alone(self):
+        # a front panel, its edge at x = 0, and its lining joined along that edge: the zip runs down the edge only, not
+        # along the hem, the far side or the lining's join (a triangle with all three corners on the edge was teeth all over)
+        vertices = np.array([[0, 0, 0], [0, 0, 1.0], [1.0, 0, 0], [1.0, 0, 1.0], [0.2, -0.01, 0], [0.2, -0.01, 1.0]])
+        faces = np.array([[0, 2, 3], [0, 3, 1], [0, 1, 5], [0, 5, 4]])
+        marks = {'lining': np.array([0, 0, 0, 0, 1, 1], bool), 'edge': np.array([0.0, 0.0, 1.0, 1.0, 0.0, 0.0])}
+        line = jacket.zip_line(vertices, faces, marks)
+        np.testing.assert_allclose(line[:, :2], 0.0, atol=1e-12)
+        self.assertAlmostEqual(float(line[:, 2].min()), 0.0)
+        self.assertAlmostEqual(float(line[:, 2].max()), 1.0)
+        self.assertLessEqual(float(np.diff(np.sort(line[:, 2])).max()), 0.002 + 1e-9)
+
+    def test_a_jacket_with_no_hand_found_below_its_sleeves_has_no_gap_to_pass(self):
+        frame = lambda x, z: np.array([[1, 0, 0, x], [0, 1, 0, 0], [0, 0, 1, z], [0, 0, 0, 1]], float)
+        frames = {'lforearm_g': frame(-0.3, 1.3), 'lhand_g': frame(-0.3, 1.0), 'rforearm_g': frame(0.3, 1.3), 'rhand_g': frame(0.3, 1.0)}
+        sleeve = np.array([[-0.3 + 0.04 * np.cos(a), 0.04 * np.sin(a), 1.05] for a in np.linspace(0, 2 * np.pi, 12, endpoint=False)])
+        arms = {'l': np.ones(len(sleeve)), 'r': np.zeros(len(sleeve))}
+        self.assertEqual(jacket.hand_gap(sleeve, frames, arms, {'l': np.zeros((0, 3)), 'r': np.zeros((0, 3))}), -np.inf)
+
     def test_no_arm_moves_the_chest(self):
         frame = lambda x: np.array([[1, 0, 0, x], [0, 1, 0, 0], [0, 0, 1, 1.0], [0, 0, 0, 1]], float)
         frames = {'torso_g': frame(0), 'lbicep_g': frame(-0.2), 'rbicep_g': frame(0.2)}
