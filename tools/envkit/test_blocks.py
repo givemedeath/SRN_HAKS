@@ -52,7 +52,7 @@ class BlocksTests(unittest.TestCase):
                 blocks.build('arch', {**SPEC, 'size': [1.6, 0.4, 2.0]}, scratch, scratch / 'wide')
             self.assertAlmostEqual(blocks.stretch('front', SPEC, Image.open(scratch / 'arch.png')), 0.0, places=2)
             for wrong, told in (({'blocks': []}, 'one to'), ({'blocks': [{'front': [0.5, 0, 0.2, 1], 'depth': [0, 0.4]}]}, 'left of its right'),
-                                ({'blocks': [{'front': [0, 0, 1, 1], 'depth': [0, 0.9]}]}, 'inside the depth'), ({'top': {}}, 'unknown keys'), ({'front': {'reference': '../x.png'}}, 'file name'),
+                                ({'blocks': [{'front': [0, 0, 1, 1], 'depth': [0, 0.9]}]}, 'inside the depth'), ({'lid': {}}, 'unknown keys'), ({'front': {'reference': '../x.png'}}, 'file name'),
                                 ({'hung': 1}, 'hung is true'), ({'front': {'reference': 'arch.png', 'corners': [[0.1, 0.1], [0.9, 0.2], [0.9, 0.9], [0.1, 0.8]]}}, 'upright rectangle')):
                 with self.assertRaisesRegex(ValueError, told):
                     blocks.check('arch', {**SPEC, **wrong})
@@ -67,6 +67,19 @@ class BlocksTests(unittest.TestCase):
             colour = np.asarray(Image.open(scratch / 'out' / 'texture_0_base_color.png').convert('RGB'), float) / 255; spots, _ = blocks.layout(spec)
             x, y, wide, high = spots[(0, 'right')]; self.assertGreater(colour[y + high // 2, x + wide // 5][1], 0.6); self.assertLess(colour[y + high // 2, x + wide // 5][0], 0.4)  # its left is the front: green
             x, y, wide, high = spots[(0, 'left')]; self.assertGreater(colour[y + high // 2, x + wide // 5][0], 0.6)  # mirrored: its left is the back, yellow
+
+    def test_a_top_view_paints_what_looks_up_with_the_front_at_its_bottom(self):
+        with tempfile.TemporaryDirectory() as scratch:
+            scratch = Path(scratch); frame(scratch / 'arch.png')
+            top = Image.new('RGB', (700, 300), 'white'); draw = ImageDraw.Draw(top)
+            draw.rectangle([50, 50, 649, 149], fill=(200, 200, 40)); draw.rectangle([50, 150, 649, 249], fill=(40, 200, 40)); top.save(scratch / 'top.png')  # yellow at the back, green at the front
+            spec = {**SPEC, 'top': {'reference': 'top.png'}}
+            blocks.build('arch', spec, scratch, scratch / 'out')
+            colour = np.asarray(Image.open(scratch / 'out' / 'texture_0_base_color.png').convert('RGB'), float) / 255; spots, _ = blocks.layout(spec)
+            x, y, wide, high = spots[(0, 'top')]; near, far = colour[y + high - 3, x + wide // 2], colour[y + 2, x + wide // 2]  # the face's bottom edge is the prop's front
+            self.assertLess(near[0], 0.4); self.assertGreater(near[1], 0.6); self.assertGreater(far[0], 0.6)
+            with self.assertRaisesRegex(ValueError, 'the top elevation is'):
+                blocks.build('arch', {**spec, 'size': [1.2, 1.2, 2.0], 'blocks': [{'front': [0, 0, 1, 1], 'depth': [0, 1.2]}]}, scratch, scratch / 'deep')
 
 
     def test_a_prop_is_as_high_as_its_boxes_and_a_hung_one_has_an_underside(self):

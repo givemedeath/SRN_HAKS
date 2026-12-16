@@ -101,6 +101,7 @@
   "ek_bk_we_wand": {
    "source": "built/weekday-wand-checkpoint",
    "height": 2.6,
+   "walkUnder": true,
    "colour": 1024,
    "lit": [
     {

@@ -8,19 +8,23 @@ a front elevation, square on, of the whole prop on a plain ground, and where its
 elevation, and each box is stated on the front elevation as the rectangle it covers there and how deep it reaches.
 Every face of every box is then painted by looking straight at it: a face that looks forward takes the part of the
 front elevation it covers, one that looks back the same mirrored (or the `rear` elevation's), one that looks sideways
-the part of the side elevation it covers, mirrored on the far side, and one that looks up or down, or sideways where
-no side is drawn, a plain blurred version of the box's front.
+the part of the side elevation it covers, mirrored on the far side, one that looks up the part of the top view it
+covers, and one that looks down, or any way no elevation is drawn for, a plain blurred version of the box's front.
+A cabinet painted from its front alone was a grey slab from every other side (operator, 2026-12-16: "significant
+parts of the geometry are only painted on from one direction"): one that is seen from all round states its side and
+its top.
 
 Measures are in metres. A spec:
 
     {"shape": "blocks", "of": "<sheet>/<prop>", "size": [length, depth, height],
-     "front": {"reference": "<file>", "corners": [[x, y] * 4]}, "side": {...}, "rear": {...},
+     "front": {"reference": "<file>", "corners": [[x, y] * 4]}, "side": {...}, "rear": {...}, "top": {...},
      "blocks": [{"front": [left, top, right, bottom], "depth": [near, far]}, ...],
      "hung": false, "roughness": 0.9, "relief": 2.0}
 
 `size` is the box round the whole prop, and each elevation is that box seen from one side: the front elevation is
 `length` by `height`, the side elevation `depth` by `height` seen from the prop's right end as one faces it (its front
-at the picture's left), the rear elevation `length` by `height` seen from behind. An elevation without corners is the
+at the picture's left), the rear elevation `length` by `height` seen from behind, the top view `length` by `depth`
+seen from straight above with the prop's front at the picture's bottom. An elevation without corners is the
 whole subject of its picture. A block's `front` is in fractions of the front elevation, (0, 0) its top left; its
 `depth` in metres back from the prop's front. A square-on elevation is drawn at its measures: one more than
 `shed.STRETCH` off them is refused, and so are corners that are no upright rectangle.
@@ -42,7 +46,7 @@ from .shed import STRETCH
 SIZE = 2048
 PAD = 6  # pixels of a face's own edge repeated round it
 BACKGROUND = 0.12  # the most of a face that may be its elevation's background: a box is laid on what it holds
-ELEVATIONS = ('front', 'side', 'rear')
+ELEVATIONS = ('front', 'side', 'rear', 'top')
 MOST = 40  # boxes in one prop
 
 
@@ -59,7 +63,7 @@ def _quad(image, face):
 def measures(spec):
     """{elevation: (metres across, metres up)}."""
     length, depth, height = spec['size']
-    return {'front': (length, height), 'rear': (length, height), 'side': (depth, height)}
+    return {'front': (length, height), 'rear': (length, height), 'side': (depth, height), 'top': (length, depth)}
 
 
 def stretch(name, spec, image):
@@ -184,6 +188,9 @@ def maps(spec, pictures, name='prop'):
         for way in ('top', 'under'):
             if (index, way) in spots:
                 _, _, wide, high = spots[(index, way)]; painted[way] = _plain(front, wide, high)
+                if way == 'top' and 'top' in pictures:  # the front is at the top view's bottom: the far edge of the box is the upper one
+                    seen, past = part('top', left, 1 - far / depth, right, 1 - near / depth, wide, high)
+                    painted[way] = seen if past <= 0.5 else painted[way]  # a box the top view does not show (one under another's overhang) stays plain
         for way, picture in painted.items():
             x, y, wide, high = spots[(index, way)]
             colour[y - PAD:y + high + PAD, x - PAD:x + wide + PAD] = np.pad(picture, ((PAD, PAD), (PAD, PAD), (0, 0)), mode='edge')
