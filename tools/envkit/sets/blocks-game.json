@@ -789,12 +789,12 @@
      "box": [
       [
        -0.563,
-       -1.344,
+       -0.894,
        2.036
       ],
       [
        0.563,
-       1.344,
+       0.894,
        2.582
       ]
      ],
@@ -806,12 +806,12 @@
      "box": [
       [
        1.05,
-       -1.344,
+       -0.894,
        1.1
       ],
       [
        1.644,
-       1.344,
+       0.894,
        1.936
       ]
      ],
@@ -823,12 +823,12 @@
      "box": [
       [
        -0.515,
-       -1.344,
+       -0.894,
        2.069
       ],
       [
        0.515,
-       1.344,
+       0.894,
        2.55
       ]
      ],
@@ -839,12 +839,12 @@
      "box": [
       [
        -1.354,
-       -1.344,
+       -0.894,
        1.148
       ],
       [
        -0.679,
-       1.344,
+       0.894,
        1.759
       ]
      ],
@@ -856,12 +856,12 @@
      "box": [
       [
        0.259,
-       -1.344,
+       -0.894,
        1.729
       ],
       [
        1.596,
-       1.344,
+       0.894,
        2.098
       ]
      ],
@@ -872,12 +872,12 @@
      "box": [
       [
        -1.58,
-       -1.344,
+       -0.894,
        1.729
       ],
       [
        -0.276,
-       1.344,
+       0.894,
        2.098
       ]
      ],
@@ -888,12 +888,12 @@
      "box": [
       [
        -2.209,
-       -1.344,
+       -0.894,
        0.373
       ],
       [
        -0.711,
-       1.344,
+       0.894,
        0.709
       ]
      ],
@@ -904,12 +904,12 @@
      "box": [
       [
        0.05,
-       -1.344,
+       -0.894,
        0.906
       ],
       [
        0.709,
-       1.344,
+       0.894,
        1.339
       ]
      ],
@@ -921,12 +921,12 @@
      "box": [
       [
        0.034,
-       -1.344,
+       -0.894,
        1.132
       ],
       [
        0.563,
-       1.344,
+       0.894,
        1.613
       ]
      ],
@@ -938,12 +938,12 @@
      "box": [
       [
        0.13,
-       -1.344,
+       -0.894,
        0.615
       ],
       [
        0.612,
-       1.344,
+       0.894,
        0.968
       ]
      ],
@@ -2916,12 +2916,12 @@
      "box": [
       [
        -0.953,
-       -3.246,
+       -3.451,
        2.313
       ],
       [
        0.953,
-       3.246,
+       3.451,
        2.952
       ]
      ],
@@ -2932,12 +2932,12 @@
      "box": [
       [
        -3.515,
-       -3.246,
+       -3.451,
        1.136
       ],
       [
        -2.611,
-       3.246,
+       3.451,
        2.04
       ]
      ],
@@ -2953,7 +2953,7 @@
      "colour": 1,
      "at": [
       0.0,
-      3.15,
+      3.35,
       2.56
      ]
     }
@@ -3145,12 +3145,12 @@
      "box": [
       [
        -0.402,
-       -1.207,
+       -1.252,
        1.751
       ],
       [
        0.379,
-       1.207,
+       1.252,
        2.112
       ]
      ],
@@ -3166,7 +3166,7 @@
      "colour": 1,
      "at": [
       -0.01,
-      1.25,
+      1.29,
       1.86
      ]
     }
@@ -3182,12 +3182,12 @@
      "box": [
       [
        -0.77,
-       -1.224,
+       -1.293,
        1.778
       ],
       [
        -0.052,
-       1.224,
+       1.293,
        2.214
       ]
      ],
@@ -3203,7 +3203,7 @@
      "colour": 1,
      "at": [
       -0.41,
-      1.25,
+      1.32,
       1.9
      ]
     }
@@ -3219,12 +3219,12 @@
      "box": [
       [
        -0.555,
-       -1.207,
+       -1.152,
        2.159
       ],
       [
        0.544,
-       1.207,
+       1.152,
        2.52
       ]
      ],
@@ -3240,7 +3240,7 @@
      "colour": 1,
      "at": [
       -0.01,
-      1.25,
+      1.19,
       2.27
      ]
     }
@@ -3256,12 +3256,12 @@
      "box": [
       [
        -2.014,
-       -1.474,
+       -1.549,
        1.006
       ],
       [
        -1.066,
-       1.474,
+       1.549,
        1.734
       ]
      ],
@@ -3273,12 +3273,12 @@
      "box": [
       [
        0.906,
-       -1.474,
+       -1.549,
        1.006
       ],
       [
        1.834,
-       1.474,
+       1.549,
        1.714
       ]
      ],
@@ -3290,12 +3290,12 @@
      "box": [
       [
        -0.514,
-       -1.474,
+       -1.549,
        1.006
       ],
       [
        0.394,
-       1.474,
+       1.549,
        1.714
       ]
      ],
@@ -3307,12 +3307,12 @@
      "box": [
       [
        0.686,
-       -1.474,
+       -1.549,
        2.106
       ],
       [
        1.954,
-       1.474,
+       1.549,
        2.654
       ]
      ],
@@ -3323,12 +3323,12 @@
      "box": [
       [
        -2.214,
-       -1.474,
+       -1.549,
        1.806
       ],
       [
        -0.866,
-       1.474,
+       1.549,
        2.234
       ]
      ],
@@ -3339,12 +3339,12 @@
      "box": [
       [
        -0.674,
-       -1.474,
+       -1.549,
        1.806
       ],
       [
        0.654,
-       1.474,
+       1.549,
        2.234
       ]
      ],
@@ -3360,7 +3360,7 @@
      "colour": 1,
      "at": [
       1.32,
-      1.45,
+      1.52,
       2.28
      ]
     }
@@ -3376,12 +3376,12 @@
      "box": [
       [
        -1.274,
-       -1.42,
+       -1.235,
        1.649
       ],
       [
        -0.399,
-       1.42,
+       1.235,
        2.044
       ]
      ],
@@ -3392,12 +3392,12 @@
      "box": [
       [
        0.386,
-       -1.42,
+       -1.235,
        1.142
       ],
       [
        0.963,
-       1.42,
+       1.235,
        1.615
       ]
      ],
@@ -3409,12 +3409,12 @@
      "box": [
       [
        1.19,
-       -1.42,
+       -1.235,
        1.233
       ],
       [
        1.559,
-       1.42,
+       1.235,
        2.057
       ]
      ],
@@ -3426,12 +3426,12 @@
      "box": [
       [
        0.386,
-       -1.42,
+       -1.235,
        1.948
       ],
       [
        1.274,
-       1.42,
+       1.235,
        2.291
       ]
      ],
@@ -3442,12 +3442,12 @@
      "box": [
       [
        -0.522,
-       -1.42,
+       -1.235,
        1.948
       ],
       [
        0.366,
-       1.42,
+       1.235,
        2.291
       ]
      ],
@@ -3458,12 +3458,12 @@
      "box": [
       [
        -1.391,
-       -1.42,
+       -1.235,
        1.948
       ],
       [
        -0.529,
-       1.42,
+       1.235,
        2.291
       ]
      ],
@@ -3474,12 +3474,12 @@
      "box": [
       [
        -0.366,
-       -1.42,
+       -1.235,
        2.624
       ],
       [
        0.197,
-       1.42,
+       1.235,
        3.02
       ]
      ],
@@ -3491,12 +3491,12 @@
      "box": [
       [
        -1.533,
-       -1.42,
+       -1.235,
        1.259
       ],
       [
        -1.203,
-       1.42,
+       1.235,
        2.018
       ]
      ],
@@ -3508,12 +3508,12 @@
      "box": [
       [
        0.853,
-       -1.42,
+       -1.235,
        0.999
       ],
       [
        1.196,
-       1.42,
+       1.235,
        1.316
       ]
      ],
@@ -3530,7 +3530,7 @@
      "colour": 1,
      "at": [
       -0.84,
-      1.45,
+      1.26,
       1.77
      ]
     }
@@ -3546,12 +3546,12 @@
      "box": [
       [
        -0.918,
-       -1.214,
+       -1.574,
        1.958
       ],
       [
        0.357,
-       1.214,
+       1.574,
        2.551
       ]
      ],
@@ -3562,12 +3562,12 @@
      "box": [
       [
        -0.248,
-       -1.214,
+       -1.574,
        1.044
       ],
       [
        0.284,
-       1.214,
+       1.574,
        1.466
       ]
      ],
@@ -3579,12 +3579,12 @@
      "box": [
       [
        0.508,
-       -1.214,
+       -1.574,
        1.641
       ],
       [
        1.101,
-       1.214,
+       1.574,
        2.027
       ]
      ],
@@ -3600,7 +3600,7 @@
      "colour": 1,
      "at": [
       -0.28,
-      1.25,
+      1.61,
       2.07
      ]
     }
@@ -3616,12 +3616,12 @@
      "box": [
       [
        -0.912,
-       -1.207,
+       -1.282,
        1.875
       ],
       [
        -0.097,
-       1.207,
+       1.282,
        2.248
       ]
      ],
@@ -3632,12 +3632,12 @@
      "box": [
       [
        -0.073,
-       -1.207,
+       -1.282,
        1.082
       ],
       [
        0.345,
-       1.207,
+       1.282,
        1.557
       ]
      ],
@@ -3649,12 +3649,12 @@
      "box": [
       [
        -0.039,
-       -1.207,
+       -1.282,
        1.717
       ],
       [
        0.776,
-       1.207,
+       1.282,
        1.999
       ]
      ],
@@ -3670,7 +3670,7 @@
      "colour": 1,
      "at": [
       -0.5,
-      1.25,
+      1.32,
       1.98
      ]
     }
@@ -3697,6 +3697,2926 @@
     "label": "Draco Foundation, Artifact Trunk",
     "sound": 28,
     "category": 216,
+    "light": null
+   }
+  },
+  "ek_bk_hsroadca": {
+   "source": "built/horizon-studio--road-case",
+   "height": 0.9,
+   "colour": 1024,
+   "measuredAt": 0.9,
+   "placeable": {
+    "label": "Horizon Studio, Road Case",
+    "sound": 28,
+    "category": 216,
+    "light": null
+   }
+  },
+  "ek_bk_apbiohaz": {
+   "source": "built/apex-plasmids--biohazard-locker",
+   "height": 1.9,
+   "colour": 1024,
+   "measuredAt": 1.9,
+   "placeable": {
+    "label": "Apex Plasmids, Biohazard Locker",
+    "sound": 28,
+    "category": 218,
+    "light": null
+   }
+  },
+  "ek_bk_eseviden": {
+   "source": "built/eagle-security--evidence-locker",
+   "height": 2.0,
+   "colour": 1024,
+   "measuredAt": 2.0,
+   "placeable": {
+    "label": "Eagle Security, Evidence Locker",
+    "sound": 28,
+    "category": 218,
+    "light": null
+   }
+  },
+  "ek_bk_ststashl": {
+   "source": "built/smuggling-tunnel--stash-locker",
+   "height": 1.9,
+   "colour": 1024,
+   "measuredAt": 1.9,
+   "placeable": {
+    "label": "Smuggling Tunnel, Stash Locker",
+    "sound": 28,
+    "category": 218,
+    "light": null
+   }
+  },
+  "ek_bk_zceviden": {
+   "source": "built/zdf-command--evidence-locker",
+   "height": 2.0,
+   "colour": 1024,
+   "lit": [
+    {
+     "part": "indicator",
+     "box": [
+      [
+       -0.77,
+       -0.431,
+       0.818
+      ],
+      [
+       -0.511,
+       0.431,
+       1.086
+      ]
+     ],
+     "value": 0.5,
+     "saturation": 0.4
+    }
+   ],
+   "measuredAt": 2.0,
+   "placeable": {
+    "label": "ZDF Command, Evidence Locker",
+    "sound": 28,
+    "category": 218,
+    "light": null
+   }
+  },
+  "ek_bk_hamapcon": {
+   "source": "built/hub-access--map-console",
+   "height": 1.1,
+   "colour": 1024,
+   "lit": [
+    {
+     "part": "screen",
+     "box": [
+      [
+       -0.519,
+       -0.353,
+       0.484
+      ],
+      [
+       0.519,
+       0.353,
+       1.084
+      ]
+     ],
+     "value": 0.5,
+     "gain": 0.5,
+     "saturation": 0.4
+    }
+   ],
+   "measuredAt": 1.1,
+   "placeable": {
+    "label": "Hub Access, Map Console",
+    "sound": 28,
+    "category": 210,
+    "light": null
+   }
+  },
+  "ek_bk_ccticket": {
+   "source": "built/chavez-casino--ticket-kiosk",
+   "height": 1.7,
+   "colour": 1024,
+   "lit": [
+    {
+     "part": "lamp",
+     "box": [
+      [
+       -0.468,
+       -0.371,
+       1.197
+      ],
+      [
+       0.441,
+       0.371,
+       1.771
+      ]
+     ],
+     "value": 0.5
+    },
+    {
+     "part": "screen",
+     "box": [
+      [
+       -0.274,
+       -0.371,
+       0.799
+      ],
+      [
+       0.274,
+       0.371,
+       1.213
+      ]
+     ],
+     "value": 0.5,
+     "saturation": 0.4
+    },
+    {
+     "part": "lamp",
+     "box": [
+      [
+       -0.301,
+       -0.371,
+       1.084
+      ],
+      [
+       0.308,
+       0.371,
+       1.286
+      ]
+     ],
+     "value": 0.5
+    },
+    {
+     "part": "lamp",
+     "box": [
+      [
+       -0.154,
+       -0.371,
+       0.733
+      ],
+      [
+       0.154,
+       0.371,
+       0.928
+      ]
+     ],
+     "value": 0.5
+    },
+    {
+     "part": "lamp",
+     "box": [
+      [
+       -0.341,
+       -0.371,
+       0.865
+      ],
+      [
+       -0.146,
+       0.371,
+       1.173
+      ]
+     ],
+     "value": 0.5
+    }
+   ],
+   "measuredAt": 1.7,
+   "placeable": {
+    "label": "Chavez Casino, Ticket Kiosk",
+    "sound": 28,
+    "category": 214,
+    "light": null
+   }
+  },
+  "ek_bk_pgpaykio": {
+   "source": "built/parking-garage--pay-kiosk",
+   "height": 1.7,
+   "colour": 1024,
+   "lit": [
+    {
+     "part": "screen",
+     "box": [
+      [
+       -0.253,
+       -0.371,
+       0.892
+      ],
+      [
+       0.253,
+       0.371,
+       1.313
+      ]
+     ],
+     "value": 0.5,
+     "saturation": 0.4
+    },
+    {
+     "part": "screen",
+     "box": [
+      [
+       -0.234,
+       -0.371,
+       1.304
+      ],
+      [
+       0.227,
+       0.371,
+       1.718
+      ]
+     ],
+     "value": 0.5,
+     "saturation": 0.4
+    }
+   ],
+   "measuredAt": 1.7,
+   "placeable": {
+    "label": "Parking Garage, Pay Kiosk",
+    "sound": 28,
+    "category": 214,
+    "light": null
+   }
+  },
+  "ek_bk_pgticket": {
+   "source": "built/parking-garage--ticket-machine",
+   "height": 1.7,
+   "colour": 1024,
+   "lit": [
+    {
+     "part": "screen",
+     "box": [
+      [
+       -0.341,
+       -0.371,
+       1.383
+      ],
+      [
+       0.348,
+       0.371,
+       1.731
+      ]
+     ],
+     "value": 0.5,
+     "saturation": 0.4
+    },
+    {
+     "part": "screen",
+     "box": [
+      [
+       -0.161,
+       -0.371,
+       0.839
+      ],
+      [
+       0.321,
+       0.371,
+       1.22
+      ]
+     ],
+     "value": 0.5,
+     "saturation": 0.4
+    },
+    {
+     "part": "lamp",
+     "box": [
+      [
+       0.326,
+       -0.371,
+       0.825
+      ],
+      [
+       0.501,
+       0.371,
+       1.147
+      ]
+     ],
+     "value": 0.5
+    },
+    {
+     "part": "indicator",
+     "box": [
+      [
+       -0.394,
+       -0.371,
+       0.952
+      ],
+      [
+       -0.152,
+       0.371,
+       1.147
+      ]
+     ],
+     "value": 0.5,
+     "saturation": 0.4
+    }
+   ],
+   "measuredAt": 1.7,
+   "placeable": {
+    "label": "Parking Garage, Ticket Machine",
+    "sound": 28,
+    "category": 214,
+    "light": null
+   }
+  },
+  "ek_bk_nhbatter": {
+   "source": "built/neonet-hub--battery-cabinet",
+   "height": 2.0,
+   "colour": 1024,
+   "lit": [
+    {
+     "part": "screen",
+     "box": [
+      [
+       0.509,
+       -0.48,
+       1.326
+      ],
+      [
+       0.849,
+       0.48,
+       1.689
+      ]
+     ],
+     "value": 0.5,
+     "saturation": 0.4
+    },
+    {
+     "part": "screen",
+     "box": [
+      [
+       -0.896,
+       -0.48,
+       1.037
+      ],
+      [
+       -0.525,
+       0.48,
+       1.299
+      ]
+     ],
+     "value": 0.5,
+     "saturation": 0.4
+    },
+    {
+     "part": "screen",
+     "box": [
+      [
+       -0.326,
+       -0.48,
+       1.045
+      ],
+      [
+       0.045,
+       0.48,
+       1.299
+      ]
+     ],
+     "value": 0.5,
+     "saturation": 0.4
+    }
+   ],
+   "measuredAt": 2.0,
+   "placeable": {
+    "label": "NeoNET Hub, Battery Cabinet",
+    "sound": 28,
+    "category": 215,
+    "light": null
+   }
+  },
+  "ek_bk_nssitesi": {
+   "source": "built/nabs-studio--site-sign",
+   "height": 2.4,
+   "colour": 1024,
+   "lit": [
+    {
+     "part": "screen",
+     "box": [
+      [
+       -2.058,
+       -0.501,
+       0.768
+      ],
+      [
+       0.543,
+       0.501,
+       1.155
+      ]
+     ],
+     "value": 0.5,
+     "saturation": 0.4
+    },
+    {
+     "part": "indicator",
+     "box": [
+      [
+       0.701,
+       -0.501,
+       1.739
+      ],
+      [
+       1.207,
+       0.501,
+       2.261
+      ]
+     ],
+     "value": 0.5,
+     "saturation": 0.4
+    }
+   ],
+   "measuredAt": 2.4,
+   "placeable": {
+    "label": "NABS Studio, Site Sign",
+    "sound": 28,
+    "category": 208,
+    "light": null
+   }
+  },
+  "ek_bk_aprecept": {
+   "source": "built/apex-plasmids--reception-desk",
+   "height": 1.15,
+   "colour": 1024,
+   "measuredAt": 1.15,
+   "placeable": {
+    "label": "Apex Plasmids, Reception Desk",
+    "sound": 28,
+    "category": 218,
+    "light": null
+   }
+  },
+  "ek_bk_acrecept": {
+   "source": "built/aztechnology-compound--reception-desk",
+   "height": 2.8,
+   "colour": 1024,
+   "measuredAt": 2.8,
+   "placeable": {
+    "label": "Aztechnology Compound, Reception Desk",
+    "sound": 28,
+    "category": 218,
+    "light": null
+   }
+  },
+  "ek_bk_chchecki": {
+   "source": "built/coffin-hotel--check-in-desk",
+   "height": 1.3,
+   "colour": 1024,
+   "measuredAt": 1.3,
+   "placeable": {
+    "label": "Coffin Hotel, Check In Desk",
+    "sound": 28,
+    "category": 218
+   }
+  },
+  "ek_bk_esrecept": {
+   "source": "built/eagle-security--reception-desk",
+   "height": 2.8,
+   "colour": 1024,
+   "measuredAt": 2.8,
+   "placeable": {
+    "label": "Eagle Security, Reception Desk",
+    "sound": 28,
+    "category": 218,
+    "light": null
+   }
+  },
+  "ek_bk_fcrecept": {
+   "source": "built/focused-consulting--reception-desk",
+   "height": 2.8,
+   "colour": 1024,
+   "lit": [
+    {
+     "part": "lamp",
+     "box": [
+      [
+       -1.61,
+       -0.99,
+       1.298
+      ],
+      [
+       0.346,
+       0.99,
+       2.346
+      ]
+     ],
+     "value": 0.5
+    },
+    {
+     "part": "lamp",
+     "box": [
+      [
+       0.12,
+       -0.99,
+       1.321
+      ],
+      [
+       1.588,
+       0.99,
+       2.346
+      ]
+     ],
+     "value": 0.5
+    },
+    {
+     "part": "lamp",
+     "box": [
+      [
+       -0.568,
+       -0.99,
+       0.032
+      ],
+      [
+       0.612,
+       0.99,
+       0.902
+      ]
+     ],
+     "value": 0.5
+    },
+    {
+     "part": "lamp",
+     "box": [
+      [
+       -0.745,
+       -0.99,
+       2.254
+      ],
+      [
+       0.789,
+       0.99,
+       2.724
+      ]
+     ],
+     "value": 0.5
+    },
+    {
+     "part": "lamp",
+     "box": [
+      [
+       1.252,
+       -0.99,
+       2.254
+      ],
+      [
+       2.454,
+       0.99,
+       2.724
+      ]
+     ],
+     "value": 0.5
+    },
+    {
+     "part": "lamp",
+     "box": [
+      [
+       -2.431,
+       -0.99,
+       2.254
+      ],
+      [
+       -1.23,
+       0.99,
+       2.724
+      ]
+     ],
+     "value": 0.5
+    }
+   ],
+   "measuredAt": 2.8,
+   "placeable": {
+    "label": "Focused Consulting, Reception Desk",
+    "sound": 28,
+    "category": 218,
+    "light": null
+   }
+  },
+  "ek_bk_kerecept": {
+   "source": "built/knight-errant-post--reception-desk",
+   "height": 2.8,
+   "colour": 1024,
+   "lit": [
+    {
+     "part": "lamp",
+     "box": [
+      [
+       1.367,
+       -0.994,
+       0.416
+      ],
+      [
+       2.998,
+       0.994,
+       0.916
+      ]
+     ],
+     "value": 0.5
+    },
+    {
+     "part": "lamp",
+     "box": [
+      [
+       -2.998,
+       -0.994,
+       0.416
+      ],
+      [
+       -1.367,
+       0.994,
+       0.916
+      ]
+     ],
+     "value": 0.5
+    }
+   ],
+   "measuredAt": 2.8,
+   "placeable": {
+    "label": "Knight Errant Post, Reception Desk",
+    "sound": 28,
+    "category": 218,
+    "light": null
+   }
+  },
+  "ek_bk_lsrecept": {
+   "source": "built/lone-star-precinct--reception-desk",
+   "height": 2.8,
+   "colour": 1024,
+   "lit": [
+    {
+     "part": "screen",
+     "box": [
+      [
+       -0.689,
+       -0.993,
+       1.297
+      ],
+      [
+       0.689,
+       0.993,
+       2.564
+      ]
+     ],
+     "value": 0.5,
+     "saturation": 0.4
+    },
+    {
+     "part": "screen",
+     "box": [
+      [
+       -3.01,
+       -0.993,
+       0.688
+      ],
+      [
+       3.078,
+       0.993,
+       1.164
+      ]
+     ],
+     "value": 0.5,
+     "saturation": 0.4
+    },
+    {
+     "part": "lamp",
+     "box": [
+      [
+       -2.627,
+       -0.993,
+       2.2
+      ],
+      [
+       -0.889,
+       0.993,
+       2.677
+      ]
+     ],
+     "value": 0.5
+    },
+    {
+     "part": "lamp",
+     "box": [
+      [
+       1.272,
+       -0.993,
+       2.2
+      ],
+      [
+       2.627,
+       0.993,
+       2.677
+      ]
+     ],
+     "value": 0.5
+    }
+   ],
+   "measuredAt": 2.8,
+   "placeable": {
+    "label": "Lone Star Precinct, Reception Desk",
+    "sound": 28,
+    "category": 218,
+    "light": null
+   }
+  },
+  "ek_bk_nsrecept": {
+   "source": "built/nabs-studio--reception-desk",
+   "height": 2.8,
+   "colour": 1024,
+   "lit": [
+    {
+     "part": "lamp",
+     "box": [
+      [
+       -1.544,
+       -0.986,
+       1.344
+      ],
+      [
+       0.358,
+       0.986,
+       2.555
+      ]
+     ],
+     "value": 0.5
+    },
+    {
+     "part": "lamp",
+     "box": [
+      [
+       -2.795,
+       -0.986,
+       0.374
+      ],
+      [
+       2.795,
+       0.986,
+       0.983
+      ]
+     ],
+     "value": 0.5
+    },
+    {
+     "part": "lamp",
+     "box": [
+      [
+       0.095,
+       -0.986,
+       1.279
+      ],
+      [
+       1.156,
+       0.986,
+       2.706
+      ]
+     ],
+     "value": 0.5
+    },
+    {
+     "part": "lamp",
+     "box": [
+      [
+       -2.105,
+       -0.986,
+       1.021
+      ],
+      [
+       2.04,
+       0.986,
+       1.543
+      ]
+     ],
+     "value": 0.5
+    },
+    {
+     "part": "lamp",
+     "box": [
+      [
+       -2.644,
+       -0.986,
+       1.322
+      ],
+      [
+       -1.949,
+       0.986,
+       2.533
+      ]
+     ],
+     "value": 0.5
+    },
+    {
+     "part": "lamp",
+     "box": [
+      [
+       1.949,
+       -0.986,
+       1.322
+      ],
+      [
+       2.622,
+       0.986,
+       2.533
+      ]
+     ],
+     "value": 0.5
+    },
+    {
+     "part": "lamp",
+     "box": [
+      [
+       -0.94,
+       -0.986,
+       2.442
+      ],
+      [
+       0.897,
+       0.986,
+       2.986
+      ]
+     ],
+     "value": 0.5
+    },
+    {
+     "part": "lamp",
+     "box": [
+      [
+       0.871,
+       -0.986,
+       2.464
+      ],
+      [
+       2.234,
+       0.986,
+       2.986
+      ]
+     ],
+     "value": 0.5
+    },
+    {
+     "part": "lamp",
+     "box": [
+      [
+       -2.212,
+       -0.986,
+       2.464
+      ],
+      [
+       -0.849,
+       0.986,
+       2.986
+      ]
+     ],
+     "value": 0.5
+    },
+    {
+     "part": "lamp",
+     "box": [
+      [
+       0.893,
+       -0.986,
+       1.688
+      ],
+      [
+       1.609,
+       0.986,
+       2.339
+      ]
+     ],
+     "value": 0.5
+    }
+   ],
+   "measuredAt": 2.8,
+   "placeable": {
+    "label": "NABS Studio, Reception Desk",
+    "sound": 28,
+    "category": 218,
+    "light": null
+   }
+  },
+  "ek_bk_pcpermi2": {
+   "source": "built/pcc-customs--permit-desk",
+   "height": 2.8,
+   "colour": 1024,
+   "lit": [
+    {
+     "part": "lamp",
+     "box": [
+      [
+       -2.352,
+       -0.99,
+       0.604
+      ],
+      [
+       2.352,
+       0.99,
+       1.16
+      ]
+     ],
+     "value": 0.5
+    },
+    {
+     "part": "lamp",
+     "box": [
+      [
+       -0.719,
+       -0.99,
+       1.618
+      ],
+      [
+       0.741,
+       0.99,
+       2.637
+      ]
+     ],
+     "value": 0.5
+    },
+    {
+     "part": "lamp",
+     "box": [
+      [
+       -2.352,
+       -0.99,
+       1.685
+      ],
+      [
+       -1.091,
+       0.99,
+       2.637
+      ]
+     ],
+     "value": 0.5
+    },
+    {
+     "part": "lamp",
+     "box": [
+      [
+       1.091,
+       -0.99,
+       2.17
+      ],
+      [
+       2.352,
+       0.99,
+       2.637
+      ]
+     ],
+     "value": 0.5
+    }
+   ],
+   "measuredAt": 2.8,
+   "placeable": {
+    "label": "PCC Customs, Permit Desk",
+    "sound": 28,
+    "category": 218,
+    "light": null
+   }
+  },
+  "ek_bk_rnrecept": {
+   "source": "built/renraku-node--reception-desk",
+   "height": 2.8,
+   "colour": 1024,
+   "lit": [
+    {
+     "part": "indicator",
+     "box": [
+      [
+       -0.618,
+       -0.992,
+       0.054
+      ],
+      [
+       0.618,
+       0.992,
+       1.043
+      ]
+     ],
+     "value": 0.5,
+     "saturation": 0.4
+    },
+    {
+     "part": "indicator",
+     "box": [
+      [
+       0.593,
+       -0.992,
+       0.435
+      ],
+      [
+       2.905,
+       0.992,
+       0.931
+      ]
+     ],
+     "value": 0.5,
+     "saturation": 0.4
+    },
+    {
+     "part": "indicator",
+     "box": [
+      [
+       -2.905,
+       -0.992,
+       0.435
+      ],
+      [
+       -0.615,
+       0.992,
+       0.931
+      ]
+     ],
+     "value": 0.5,
+     "saturation": 0.4
+    },
+    {
+     "part": "lamp",
+     "box": [
+      [
+       -2.21,
+       -0.992,
+       2.205
+      ],
+      [
+       -0.525,
+       0.992,
+       2.701
+      ]
+     ],
+     "value": 0.5
+    },
+    {
+     "part": "lamp",
+     "box": [
+      [
+       0.525,
+       -0.992,
+       2.227
+      ],
+      [
+       2.21,
+       0.992,
+       2.701
+      ]
+     ],
+     "value": 0.5
+    }
+   ],
+   "measuredAt": 2.8,
+   "placeable": {
+    "label": "Renraku Node, Reception Desk",
+    "sound": 28,
+    "category": 218,
+    "light": {
+     "colour": 1,
+     "at": [
+      -1.37,
+      0.95,
+      2.4
+     ]
+    }
+   }
+  },
+  "ek_bk_scpermit": {
+   "source": "built/sioux-checkpoint--permit-desk",
+   "height": 2.8,
+   "colour": 1024,
+   "measuredAt": 2.8,
+   "placeable": {
+    "label": "Sioux Checkpoint, Permit Desk",
+    "sound": 28,
+    "category": 218,
+    "light": null
+   }
+  },
+  "ek_bk_sdrecept": {
+   "source": "built/street-doc--reception-desk",
+   "height": 1.3,
+   "colour": 1024,
+   "lit": [
+    {
+     "part": "screen",
+     "box": [
+      [
+       -1.406,
+       -0.549,
+       0.768
+      ],
+      [
+       -0.488,
+       0.549,
+       1.399
+      ]
+     ],
+     "value": 0.5,
+     "saturation": 0.4
+    },
+    {
+     "part": "screen",
+     "box": [
+      [
+       0.186,
+       -0.549,
+       0.668
+      ],
+      [
+       0.584,
+       0.549,
+       1.215
+      ]
+     ],
+     "value": 0.5,
+     "saturation": 0.4
+    }
+   ],
+   "measuredAt": 1.3,
+   "placeable": {
+    "label": "Street Doc, Reception Desk",
+    "sound": 28,
+    "category": 218,
+    "light": null
+   }
+  },
+  "ek_bk_uccustom": {
+   "source": "built/ucas-checkpoint--customs-desk",
+   "height": 2.8,
+   "colour": 1024,
+   "lit": [
+    {
+     "part": "lamp",
+     "box": [
+      [
+       0.952,
+       -0.985,
+       2.188
+      ],
+      [
+       2.286,
+       0.985,
+       2.664
+      ]
+     ],
+     "value": 0.5
+    },
+    {
+     "part": "lamp",
+     "box": [
+      [
+       -0.699,
+       -0.985,
+       2.188
+      ],
+      [
+       0.635,
+       0.985,
+       2.664
+      ]
+     ],
+     "value": 0.5
+    },
+    {
+     "part": "lamp",
+     "box": [
+      [
+       -2.308,
+       -0.985,
+       2.188
+      ],
+      [
+       -0.973,
+       0.985,
+       2.664
+      ]
+     ],
+     "value": 0.5
+    }
+   ],
+   "measuredAt": 2.8,
+   "placeable": {
+    "label": "UCAS Checkpoint, Customs Desk",
+    "sound": 28,
+    "category": 218,
+    "light": {
+     "colour": 1,
+     "at": [
+      1.62,
+      0.95,
+      2.37
+     ]
+    }
+   }
+  },
+  "ek_bk_wcrecept": {
+   "source": "built/warpdrive-campus--reception-desk",
+   "height": 1.3,
+   "colour": 1024,
+   "measuredAt": 1.3,
+   "placeable": {
+    "label": "Warpdrive Campus, Reception Desk",
+    "sound": 28,
+    "category": 218
+   }
+  },
+  "ek_bk_wehostes": {
+   "source": "built/weekday-eclipse--hostess-podium",
+   "height": 1.6,
+   "colour": 1024,
+   "measuredAt": 1.6,
+   "placeable": {
+    "label": "Weekday Eclipse, Hostess Podium",
+    "sound": 28,
+    "category": 218
+   }
+  },
+  "ek_bk_wtcustom": {
+   "source": "built/wuxing-terminal--customs-desk",
+   "height": 2.8,
+   "colour": 1024,
+   "lit": [
+    {
+     "part": "lamp",
+     "box": [
+      [
+       -2.41,
+       -0.972,
+       0.583
+      ],
+      [
+       2.311,
+       0.972,
+       0.986
+      ]
+     ],
+     "value": 0.5
+    },
+    {
+     "part": "lamp",
+     "box": [
+      [
+       -1.955,
+       -0.972,
+       2.191
+      ],
+      [
+       -0.165,
+       0.972,
+       2.635
+      ]
+     ],
+     "value": 0.5
+    },
+    {
+     "part": "lamp",
+     "box": [
+      [
+       0.561,
+       -0.972,
+       2.191
+      ],
+      [
+       1.955,
+       0.972,
+       2.635
+      ]
+     ],
+     "value": 0.5
+    }
+   ],
+   "measuredAt": 2.8,
+   "placeable": {
+    "label": "Wuxing Terminal, Customs Desk",
+    "sound": 28,
+    "category": 218,
+    "light": null
+   }
+  },
+  "ek_bk_werestro": {
+   "source": "built/weekday-eclipse--restroom-doors",
+   "height": 2.6,
+   "colour": 1024,
+   "lit": [
+    {
+     "part": "screen",
+     "box": [
+      [
+       -0.967,
+       -0.237,
+       1.103
+      ],
+      [
+       -0.417,
+       0.237,
+       1.93
+      ]
+     ],
+     "value": 0.5,
+     "saturation": 0.4
+    },
+    {
+     "part": "screen",
+     "box": [
+      [
+       0.417,
+       -0.237,
+       1.164
+      ],
+      [
+       0.906,
+       0.237,
+       1.93
+      ]
+     ],
+     "value": 0.5,
+     "saturation": 0.4
+    },
+    {
+     "part": "lamp",
+     "box": [
+      [
+       0.309,
+       -0.237,
+       2.211
+      ],
+      [
+       1.051,
+       0.237,
+       2.604
+      ]
+     ],
+     "value": 0.5
+    },
+    {
+     "part": "lamp",
+     "box": [
+      [
+       -1.051,
+       -0.237,
+       2.211
+      ],
+      [
+       -0.321,
+       0.237,
+       2.592
+      ]
+     ],
+     "value": 0.5
+    },
+    {
+     "part": "lamp",
+     "box": [
+      [
+       0.381,
+       -0.237,
+       1.922
+      ],
+      [
+       1.075,
+       0.237,
+       2.243
+      ]
+     ],
+     "value": 0.5
+    },
+    {
+     "part": "lamp",
+     "box": [
+      [
+       -0.979,
+       -0.237,
+       1.934
+      ],
+      [
+       -0.333,
+       0.237,
+       2.243
+      ]
+     ],
+     "value": 0.5
+    }
+   ],
+   "measuredAt": 2.6,
+   "placeable": {
+    "label": "Weekday Eclipse, Restroom Doors",
+    "sound": 28,
+    "category": 217,
+    "light": {
+     "colour": 1,
+     "at": [
+      0.68,
+      0.28,
+      2.32
+     ]
+    }
+   }
+  },
+  "ek_bk_smsaniti": {
+   "source": "built/sports-medical--sanitizer-stand",
+   "height": 1.3,
+   "colour": 1024,
+   "lit": [
+    {
+     "part": "screen",
+     "box": [
+      [
+       -0.168,
+       -0.209,
+       0.957
+      ],
+      [
+       0.158,
+       0.209,
+       1.313
+      ]
+     ],
+     "value": 0.5,
+     "saturation": 0.4
+    }
+   ],
+   "measuredAt": 1.3,
+   "placeable": {
+    "label": "Sports Medical, Sanitizer Stand",
+    "sound": 28,
+    "category": 218,
+    "light": null
+   }
+  },
+  "ek_bk_rnserver": {
+   "source": "built/renraku-node--server-racks",
+   "height": 2.1,
+   "colour": 1024,
+   "lit": [
+    {
+     "part": "screen",
+     "box": [
+      [
+       1.244,
+       -0.591,
+       1.028
+      ],
+      [
+       1.904,
+       0.591,
+       1.72
+      ]
+     ],
+     "value": 0.5,
+     "saturation": 0.4
+    },
+    {
+     "part": "screen",
+     "box": [
+      [
+       -1.825,
+       -0.591,
+       1.043
+      ],
+      [
+       -1.213,
+       0.591,
+       1.704
+      ]
+     ],
+     "value": 0.5,
+     "saturation": 0.4
+    },
+    {
+     "part": "screen",
+     "box": [
+      [
+       0.442,
+       -0.591,
+       1.043
+      ],
+      [
+       1.07,
+       0.591,
+       1.594
+      ]
+     ],
+     "value": 0.5,
+     "saturation": 0.4
+    },
+    {
+     "part": "screen",
+     "box": [
+      [
+       -0.314,
+       -0.591,
+       1.043
+      ],
+      [
+       0.283,
+       0.591,
+       1.594
+      ]
+     ],
+     "value": 0.5,
+     "saturation": 0.4
+    },
+    {
+     "part": "indicator",
+     "box": [
+      [
+       -1.873,
+       -0.591,
+       0.38
+      ],
+      [
+       -1.244,
+       0.591,
+       0.851
+      ]
+     ],
+     "value": 0.5,
+     "saturation": 0.4
+    },
+    {
+     "part": "indicator",
+     "box": [
+      [
+       -1.07,
+       -0.591,
+       1.501
+      ],
+      [
+       -0.473,
+       0.591,
+       1.846
+      ]
+     ],
+     "value": 0.5,
+     "saturation": 0.4
+    },
+    {
+     "part": "indicator",
+     "box": [
+      [
+       0.442,
+       -0.591,
+       0.822
+      ],
+      [
+       0.975,
+       0.591,
+       1.167
+      ]
+     ],
+     "value": 0.5,
+     "saturation": 0.4
+    },
+    {
+     "part": "indicator",
+     "box": [
+      [
+       0.489,
+       -0.591,
+       1.706
+      ],
+      [
+       0.991,
+       0.591,
+       2.051
+      ]
+     ],
+     "value": 0.5,
+     "saturation": 0.4
+    },
+    {
+     "part": "indicator",
+     "box": [
+      [
+       -0.267,
+       -0.591,
+       1.706
+      ],
+      [
+       0.235,
+       0.591,
+       2.051
+      ]
+     ],
+     "value": 0.5,
+     "saturation": 0.4
+    },
+    {
+     "part": "indicator",
+     "box": [
+      [
+       -1.81,
+       -0.591,
+       1.706
+      ],
+      [
+       -1.307,
+       0.591,
+       2.051
+      ]
+     ],
+     "value": 0.5,
+     "saturation": 0.4
+    }
+   ],
+   "measuredAt": 2.1,
+   "placeable": {
+    "label": "Renraku Node, Server Racks",
+    "sound": 28,
+    "category": 214,
+    "light": null
+   }
+  },
+  "ek_bk_wcserver": {
+   "source": "built/warpdrive-campus--server-rack",
+   "height": 2.0,
+   "colour": 1024,
+   "lit": [
+    {
+     "part": "screen",
+     "box": [
+      [
+       -0.198,
+       -0.53,
+       1.576
+      ],
+      [
+       0.222,
+       0.53,
+       1.9
+      ]
+     ],
+     "value": 0.5,
+     "saturation": 0.4
+    },
+    {
+     "part": "screen",
+     "box": [
+      [
+       -0.198,
+       -0.53,
+       1.373
+      ],
+      [
+       0.151,
+       0.53,
+       1.697
+      ]
+     ],
+     "value": 0.5,
+     "saturation": 0.4
+    },
+    {
+     "part": "screen",
+     "box": [
+      [
+       -0.19,
+       -0.53,
+       0.529
+      ],
+      [
+       0.119,
+       0.53,
+       0.861
+      ]
+     ],
+     "value": 0.5,
+     "saturation": 0.4
+    },
+    {
+     "part": "screen",
+     "box": [
+      [
+       -0.127,
+       -0.53,
+       0.904
+      ],
+      [
+       0.324,
+       0.53,
+       1.135
+      ]
+     ],
+     "value": 0.5,
+     "saturation": 0.4
+    },
+    {
+     "part": "screen",
+     "box": [
+      [
+       -0.159,
+       -0.53,
+       0.147
+      ],
+      [
+       0.127,
+       0.53,
+       0.463
+      ]
+     ],
+     "value": 0.5,
+     "saturation": 0.4
+    },
+    {
+     "part": "screen",
+     "box": [
+      [
+       -0.159,
+       -0.53,
+       1.029
+      ],
+      [
+       0.214,
+       0.53,
+       1.275
+      ]
+     ],
+     "value": 0.5,
+     "saturation": 0.4
+    },
+    {
+     "part": "screen",
+     "box": [
+      [
+       -0.19,
+       -0.53,
+       0.74
+      ],
+      [
+       0.096,
+       0.53,
+       1.025
+      ]
+     ],
+     "value": 0.5,
+     "saturation": 0.4
+    },
+    {
+     "part": "screen",
+     "box": [
+      [
+       -0.159,
+       -0.53,
+       0.342
+      ],
+      [
+       0.096,
+       0.53,
+       0.65
+      ]
+     ],
+     "value": 0.5,
+     "saturation": 0.4
+    }
+   ],
+   "measuredAt": 2.0,
+   "placeable": {
+    "label": "Warpdrive Campus, Server Rack",
+    "sound": 28,
+    "category": 214,
+    "light": null
+   }
+  },
+  "ek_bk_cishelfu": {
+   "source": "built/casquilho-imports--shelf-unit",
+   "height": 1.8,
+   "colour": 1024,
+   "measuredAt": 1.8,
+   "placeable": {
+    "label": "Casquilho Imports, Shelf Unit",
+    "sound": 28,
+    "category": 218,
+    "light": null
+   }
+  },
+  "ek_bk_dfarchiv": {
+   "source": "built/draco-foundation--archive-bookcase",
+   "height": 2.2,
+   "colour": 1024,
+   "measuredAt": 2.2,
+   "placeable": {
+    "label": "Draco Foundation, Archive Bookcase",
+    "sound": 28,
+    "category": 218,
+    "light": null
+   }
+  },
+  "ek_bk_gcarchiv": {
+   "source": "built/ghostwalker-compound--archive-shelf",
+   "height": 2.0,
+   "colour": 1024,
+   "measuredAt": 2.0,
+   "placeable": {
+    "label": "Ghostwalker Compound, Archive Shelf",
+    "sound": 28,
+    "category": 218,
+    "light": null
+   }
+  },
+  "ek_bk_mfpartsr": {
+   "source": "built/mesametric-facility--parts-rack",
+   "height": 2.0,
+   "colour": 1024,
+   "measuredAt": 2.0,
+   "placeable": {
+    "label": "Mesametric Facility, Parts Rack",
+    "sound": 28,
+    "category": 218,
+    "light": null
+   }
+  },
+  "ek_bk_plmagazi": {
+   "source": "built/penrose-library--magazine-rack",
+   "height": 1.5,
+   "colour": 1024,
+   "measuredAt": 1.5,
+   "placeable": {
+    "label": "Penrose Library, Magazine Rack",
+    "sound": 28,
+    "category": 218,
+    "light": null
+   }
+  },
+  "ek_bk_pltallbo": {
+   "source": "built/penrose-library--tall-bookcase",
+   "height": 2.6,
+   "colour": 1024,
+   "measuredAt": 2.6,
+   "placeable": {
+    "label": "Penrose Library, Tall Bookcase",
+    "sound": 28,
+    "category": 218,
+    "light": null
+   }
+  },
+  "ek_bk_plwidebo": {
+   "source": "built/penrose-library--wide-bookcase",
+   "height": 2.0,
+   "colour": 1024,
+   "measuredAt": 2.0,
+   "placeable": {
+    "label": "Penrose Library, Wide Bookcase",
+    "sound": 28,
+    "category": 218,
+    "light": null
+   }
+  },
+  "ek_bk_sdsupply": {
+   "source": "built/street-doc--supply-shelving",
+   "height": 1.8,
+   "colour": 1024,
+   "measuredAt": 1.8,
+   "placeable": {
+    "label": "Street Doc, Supply Shelving",
+    "sound": 28,
+    "category": 218,
+    "light": null
+   }
+  },
+  "ek_bk_wrdrumra": {
+   "source": "built/water-reclamation--drum-rack",
+   "height": 2.4,
+   "colour": 1024,
+   "measuredAt": 2.4,
+   "placeable": {
+    "label": "Water Reclamation, Drum Rack",
+    "sound": 28,
+    "category": 218,
+    "light": null
+   }
+  },
+  "ek_bk_keshield": {
+   "source": "built/knight-errant-post--shield-rack",
+   "height": 1.6,
+   "colour": 1024,
+   "measuredAt": 1.6,
+   "placeable": {
+    "label": "Knight Errant Post, Shield Rack",
+    "sound": 28,
+    "category": 210,
+    "light": null
+   }
+  },
+  "ek_bk_cishopco": {
+   "source": "built/casquilho-imports--shop-counter",
+   "height": 1.1,
+   "colour": 1024,
+   "lit": [
+    {
+     "part": "screen",
+     "box": [
+      [
+       -0.76,
+       -0.436,
+       0.814
+      ],
+      [
+       -0.242,
+       0.436,
+       1.152
+      ]
+     ],
+     "value": 0.5,
+     "saturation": 0.4
+    }
+   ],
+   "measuredAt": 1.1,
+   "placeable": {
+    "label": "Casquilho Imports, Shop Counter",
+    "sound": 28,
+    "category": 218,
+    "light": null
+   }
+  },
+  "ek_bk_wecoatch": {
+   "source": "built/weekday-eclipse--coat-check",
+   "height": 2.6,
+   "colour": 1024,
+   "lit": [
+    {
+     "part": "screen",
+     "box": [
+      [
+       -1.564,
+       -0.702,
+       0.462
+      ],
+      [
+       1.564,
+       0.702,
+       0.953
+      ]
+     ],
+     "value": 0.5,
+     "saturation": 0.4
+    },
+    {
+     "part": "lamp",
+     "box": [
+      [
+       -1.828,
+       -0.702,
+       0.643
+      ],
+      [
+       1.844,
+       0.702,
+       1.068
+      ]
+     ],
+     "value": 0.5
+    },
+    {
+     "part": "screen",
+     "box": [
+      [
+       0.529,
+       -0.702,
+       2.026
+      ],
+      [
+       1.399,
+       0.702,
+       2.615
+      ]
+     ],
+     "value": 0.5,
+     "saturation": 0.4
+    },
+    {
+     "part": "lamp",
+     "box": [
+      [
+       -0.806,
+       -0.702,
+       2.371
+      ],
+      [
+       0.691,
+       0.702,
+       2.747
+      ]
+     ],
+     "value": 0.5
+    },
+    {
+     "part": "lamp",
+     "box": [
+      [
+       0.809,
+       -0.702,
+       1.762
+      ],
+      [
+       1.581,
+       0.702,
+       2.253
+      ]
+     ],
+     "value": 0.5
+    },
+    {
+     "part": "lamp",
+     "box": [
+      [
+       -0.114,
+       -0.702,
+       1.762
+      ],
+      [
+       0.658,
+       0.702,
+       2.253
+      ]
+     ],
+     "value": 0.5
+    },
+    {
+     "part": "lamp",
+     "box": [
+      [
+       -1.647,
+       -0.702,
+       2.371
+      ],
+      [
+       -0.694,
+       0.702,
+       2.747
+      ]
+     ],
+     "value": 0.5
+    }
+   ],
+   "measuredAt": 2.6,
+   "placeable": {
+    "label": "Weekday Eclipse, Coat Check",
+    "sound": 28,
+    "category": 218,
+    "light": null
+   }
+  },
+  "ek_bk_pgskybri": {
+   "source": "built/parking-garage--skybridge-segment",
+   "height": 3.2,
+   "colour": 1024,
+   "lit": [
+    {
+     "part": "screen",
+     "box": [
+      [
+       -1.53,
+       -1.62,
+       0.709
+      ],
+      [
+       2.995,
+       1.62,
+       2.411
+      ]
+     ],
+     "value": 0.5,
+     "saturation": 0.4
+    },
+    {
+     "part": "screen",
+     "box": [
+      [
+       -2.942,
+       -1.62,
+       0.709
+      ],
+      [
+       -1.214,
+       1.62,
+       2.411
+      ]
+     ],
+     "value": 0.5,
+     "saturation": 0.4
+    },
+    {
+     "part": "lamp",
+     "box": [
+      [
+       -2.036,
+       -1.62,
+       0.175
+      ],
+      [
+       -0.681,
+       1.62,
+       0.758
+      ]
+     ],
+     "value": 0.5
+    },
+    {
+     "part": "lamp",
+     "box": [
+      [
+       0.681,
+       -1.62,
+       0.175
+      ],
+      [
+       2.036,
+       1.62,
+       0.731
+      ]
+     ],
+     "value": 0.5
+    }
+   ],
+   "measuredAt": 3.2,
+   "placeable": {
+    "label": "Parking Garage, Skybridge Segment",
+    "sound": 28,
+    "category": 217,
+    "light": null
+   }
+  },
+  "ek_bk_haspikes": {
+   "source": "built/hub-access--spike-strip",
+   "height": 0.08,
+   "underfoot": true,
+   "colour": 1024,
+   "measuredAt": 0.08,
+   "placeable": {
+    "label": "Hub Access, Spike Strip",
+    "sound": 28,
+    "category": 211,
+    "light": null
+   }
+  },
+  "ek_bk_acspecim": {
+   "source": "built/aztechnology-compound--specimen-cabinet",
+   "height": 1.9,
+   "colour": 1024,
+   "measuredAt": 1.9,
+   "placeable": {
+    "label": "Aztechnology Compound, Specimen Cabinet",
+    "sound": 28,
+    "category": 218,
+    "light": null
+   }
+  },
+  "ek_bk_cistashc": {
+   "source": "built/casquilho-imports--stash-cabinet",
+   "height": 1.9,
+   "colour": 1024,
+   "measuredAt": 1.9,
+   "placeable": {
+    "label": "Casquilho Imports, Stash Cabinet",
+    "sound": 28,
+    "category": 218,
+    "light": null
+   }
+  },
+  "ek_bk_dfcreden": {
+   "source": "built/draco-foundation--credenza",
+   "height": 0.7,
+   "colour": 1024,
+   "measuredAt": 0.7,
+   "placeable": {
+    "label": "Draco Foundation, Credenza",
+    "sound": 28,
+    "category": 218,
+    "light": null
+   }
+  },
+  "ek_bk_lseviden": {
+   "source": "built/lone-star-precinct--evidence-cabinet",
+   "height": 2.0,
+   "colour": 1024,
+   "measuredAt": 2.0,
+   "placeable": {
+    "label": "Lone Star Precinct, Evidence Cabinet",
+    "sound": 28,
+    "category": 218,
+    "light": null
+   }
+  },
+  "ek_bk_mlpartsc": {
+   "source": "built/mitsuhama-lab--parts-cabinet",
+   "height": 1.9,
+   "colour": 1024,
+   "lit": [
+    {
+     "part": "lamp",
+     "box": [
+      [
+       0.072,
+       -0.327,
+       1.615
+      ],
+      [
+       0.508,
+       0.327,
+       1.858
+      ]
+     ],
+     "value": 0.5
+    }
+   ],
+   "measuredAt": 1.9,
+   "placeable": {
+    "label": "Mitsuhama Lab, Parts Cabinet",
+    "sound": 28,
+    "category": 218,
+    "light": null
+   }
+  },
+  "ek_bk_sdcyberw": {
+   "source": "built/street-doc--cyberware-storage",
+   "height": 1.9,
+   "colour": 1024,
+   "measuredAt": 1.9,
+   "placeable": {
+    "label": "Street Doc, Cyberware Storage",
+    "sound": 28,
+    "category": 218,
+    "light": null
+   }
+  },
+  "ek_bk_sdmedic2": {
+   "source": "built/street-doc--medical-cabinet",
+   "height": 1.3,
+   "colour": 1024,
+   "measuredAt": 1.3,
+   "placeable": {
+    "label": "Street Doc, Medical Cabinet",
+    "sound": 28,
+    "category": 218,
+    "light": null
+   }
+  },
+  "ek_bk_scwallsi": {
+   "source": "built/sioux-checkpoint--wall-sign",
+   "height": 1.8,
+   "colour": 1024,
+   "measuredAt": 1.8,
+   "placeable": {
+    "label": "Sioux Checkpoint, Wall Sign",
+    "sound": 28,
+    "category": 208,
+    "light": null
+   }
+  },
+  "ek_bk_sdtoolca": {
+   "source": "built/street-doc--tool-cabinet",
+   "height": 1.0,
+   "colour": 1024,
+   "measuredAt": 1.0,
+   "placeable": {
+    "label": "Street Doc, Tool Cabinet",
+    "sound": 28,
+    "category": 218,
+    "light": null
+   }
+  },
+  "ek_bk_hatrashb": {
+   "source": "built/hub-access--trash-bin",
+   "height": 1.0,
+   "colour": 1024,
+   "measuredAt": 1.0,
+   "placeable": {
+    "label": "Hub Access, Trash Bin",
+    "sound": 28,
+    "category": 213,
+    "light": null
+   }
+  },
+  "ek_bk_sstrench": {
+   "source": "built/shiawase-substation--trench-cover",
+   "height": 0.06,
+   "underfoot": true,
+   "colour": 1024,
+   "measuredAt": 0.06,
+   "placeable": {
+    "label": "Shiawase Substation, Trench Cover",
+    "sound": 28,
+    "category": 215,
+    "light": null
+   }
+  },
+  "ek_bk_stdraing": {
+   "source": "built/smuggling-tunnel--drain-grate",
+   "height": 0.06,
+   "underfoot": true,
+   "colour": 1024,
+   "measuredAt": 0.06,
+   "placeable": {
+    "label": "Smuggling Tunnel, Drain Grate",
+    "sound": 28,
+    "category": 215,
+    "light": null
+   }
+  },
+  "ek_bk_hatunnel": {
+   "source": "built/hub-access--tunnel-portal",
+   "height": 5.0,
+   "colour": 1024,
+   "lit": [
+    {
+     "part": "lamp",
+     "box": [
+      [
+       4.189,
+       -0.633,
+       1.944
+      ],
+      [
+       5.059,
+       0.633,
+       3.951
+      ]
+     ],
+     "value": 0.5
+    },
+    {
+     "part": "lamp",
+     "box": [
+      [
+       -5.059,
+       -0.633,
+       1.944
+      ],
+      [
+       -4.23,
+       0.633,
+       3.91
+      ]
+     ],
+     "value": 0.5
+    }
+   ],
+   "measuredAt": 5.0,
+   "placeable": {
+    "label": "Hub Access, Tunnel Portal",
+    "sound": 28,
+    "category": 217,
+    "light": {
+     "colour": 1,
+     "at": [
+      4.62,
+      0.45,
+      2.28
+     ]
+    }
+   }
+  },
+  "ek_bk_chsinkst": {
+   "source": "built/coffin-hotel--sink-station",
+   "height": 1.9,
+   "colour": 1024,
+   "lit": [
+    {
+     "part": "lamp",
+     "box": [
+      [
+       0.237,
+       -0.333,
+       1.588
+      ],
+      [
+       0.862,
+       0.333,
+       1.917
+      ]
+     ],
+     "value": 0.5
+    },
+    {
+     "part": "lamp",
+     "box": [
+      [
+       -0.862,
+       -0.333,
+       1.588
+      ],
+      [
+       -0.237,
+       0.333,
+       1.917
+      ]
+     ],
+     "value": 0.5
+    },
+    {
+     "part": "lamp",
+     "box": [
+      [
+       -0.313,
+       -0.333,
+       1.629
+      ],
+      [
+       0.329,
+       0.333,
+       1.917
+      ]
+     ],
+     "value": 0.5
+    }
+   ],
+   "measuredAt": 1.9,
+   "placeable": {
+    "label": "Coffin Hotel, Sink Station",
+    "sound": 28,
+    "category": 218,
+    "light": {
+     "colour": 1,
+     "at": [
+      0.55,
+      0.4,
+      1.67
+     ]
+    }
+   }
+  },
+  "ek_bk_ecsanita": {
+   "source": "built/evo-clinic--sanitation-station",
+   "height": 2.0,
+   "colour": 1024,
+   "lit": [
+    {
+     "part": "screen",
+     "box": [
+      [
+       0.256,
+       -0.33,
+       1.131
+      ],
+      [
+       0.564,
+       0.33,
+       1.447
+      ]
+     ],
+     "value": 0.5,
+     "saturation": 0.4
+    }
+   ],
+   "measuredAt": 2.0,
+   "placeable": {
+    "label": "Evo Clinic, Sanitation Station",
+    "sound": 28,
+    "category": 218,
+    "light": null
+   }
+  },
+  "ek_bk_dfvaultc": {
+   "source": "built/draco-foundation--vault-cabinet",
+   "height": 1.0,
+   "colour": 1024,
+   "measuredAt": 1.0,
+   "placeable": {
+    "label": "Draco Foundation, Vault Cabinet",
+    "sound": 28,
+    "category": 216,
+    "light": null
+   }
+  },
+  "ek_bk_nhdatava": {
+   "source": "built/neonet-hub--data-vault",
+   "height": 2.0,
+   "colour": 1024,
+   "lit": [
+    {
+     "part": "screen",
+     "box": [
+      [
+       -0.369,
+       -0.48,
+       1.342
+      ],
+      [
+       0.252,
+       0.48,
+       1.775
+      ]
+     ],
+     "value": 0.5,
+     "saturation": 0.4
+    },
+    {
+     "part": "screen",
+     "box": [
+      [
+       -0.486,
+       -0.48,
+       0.045
+      ],
+      [
+       0.064,
+       0.48,
+       0.518
+      ]
+     ],
+     "value": 0.5,
+     "saturation": 0.4
+    },
+    {
+     "part": "screen",
+     "box": [
+      [
+       -0.252,
+       -0.48,
+       0.045
+      ],
+      [
+       0.268,
+       0.48,
+       0.518
+      ]
+     ],
+     "value": 0.5,
+     "saturation": 0.4
+    },
+    {
+     "part": "screen",
+     "box": [
+      [
+       -0.017,
+       -0.48,
+       0.045
+      ],
+      [
+       0.486,
+       0.48,
+       0.518
+      ]
+     ],
+     "value": 0.5,
+     "saturation": 0.4
+    },
+    {
+     "part": "screen",
+     "box": [
+      [
+       -0.322,
+       -0.48,
+       0.818
+      ],
+      [
+       0.057,
+       0.48,
+       1.291
+      ]
+     ],
+     "value": 0.5,
+     "saturation": 0.4
+    }
+   ],
+   "measuredAt": 2.0,
+   "placeable": {
+    "label": "NeoNET Hub, Data Vault",
+    "sound": 28,
+    "category": 216,
+    "light": null
+   }
+  },
+  "ek_bk_lsvehicl": {
+   "source": "built/lone-star-precinct--vehicle-gate",
+   "height": 2.8,
+   "colour": 1024,
+   "lit": [
+    {
+     "part": "lamp",
+     "box": [
+      [
+       1.489,
+       -0.462,
+       2.378
+      ],
+      [
+       2.389,
+       0.462,
+       2.87
+      ]
+     ],
+     "value": 0.5
+    },
+    {
+     "part": "lamp",
+     "box": [
+      [
+       -2.389,
+       -0.462,
+       2.378
+      ],
+      [
+       -1.563,
+       0.462,
+       2.888
+      ]
+     ],
+     "value": 0.5
+    },
+    {
+     "part": "lamp",
+     "box": [
+      [
+       1.563,
+       -0.462,
+       1.914
+      ],
+      [
+       2.315,
+       0.462,
+       2.406
+      ]
+     ],
+     "value": 0.5
+    }
+   ],
+   "measuredAt": 2.8,
+   "placeable": {
+    "label": "Lone Star Precinct, Vehicle Gate",
+    "sound": 28,
+    "category": 211,
+    "light": {
+     "colour": 1,
+     "at": [
+      1.94,
+      0.45,
+      2.54
+     ]
+    }
+   }
+  },
+  "ek_bk_sdwallmo": {
+   "source": "built/street-doc--wall-monitor",
+   "height": 0.6,
+   "colour": 1024,
+   "lift": 1.5,
+   "lit": [
+    {
+     "part": "screen",
+     "box": [
+      [
+       -0.665,
+       -0.091,
+       1.509
+      ],
+      [
+       0.676,
+       0.091,
+       2.102
+      ]
+     ],
+     "value": 0.5,
+     "gain": 0.5,
+     "saturation": 0.4
+    }
+   ],
+   "measuredAt": {
+    "height": 0.6,
+    "lift": 1.5
+   },
+   "placeable": {
+    "label": "Street Doc, Wall Monitor",
+    "sound": 28,
+    "category": 208,
+    "light": null
+   }
+  },
+  "ek_bk_ciwallni": {
+   "source": "built/casquilho-imports--wall-niche",
+   "height": 1.2,
+   "colour": 1024,
+   "lift": 1.2,
+   "lit": [
+    {
+     "part": "lamp",
+     "box": [
+      [
+       -0.304,
+       -0.156,
+       1.439
+      ],
+      [
+       -0.083,
+       0.156,
+       1.837
+      ]
+     ],
+     "value": 0.5
+    },
+    {
+     "part": "lamp",
+     "box": [
+      [
+       -0.417,
+       -0.156,
+       2.189
+      ],
+      [
+       0.016,
+       0.156,
+       2.32
+      ]
+     ],
+     "value": 0.5
+    }
+   ],
+   "measuredAt": {
+    "height": 1.2,
+    "lift": 1.2
+   },
+   "placeable": {
+    "label": "Casquilho Imports, Wall Niche",
+    "sound": 28,
+    "category": 208,
+    "light": null
+   }
+  },
+  "ek_bk_hawallse": {
+   "source": "built/hub-access--wall-segment",
+   "height": 3.0,
+   "colour": 1024,
+   "measuredAt": 3.0,
+   "placeable": {
+    "label": "Hub Access, Wall Segment",
+    "sound": 28,
+    "category": 211,
+    "light": null
+   }
+  },
+  "ek_bk_hawallsp": {
+   "source": "built/hub-access--wall-speaker",
+   "height": 0.3,
+   "colour": 1024,
+   "lift": 2.0,
+   "measuredAt": {
+    "height": 0.3,
+    "lift": 2.0
+   },
+   "placeable": {
+    "label": "Hub Access, Wall Speaker",
+    "sound": 28,
+    "category": 208,
+    "light": null
+   }
+  },
+  "ek_bk_gcwardpa": {
+   "source": "built/ghostwalker-compound--ward-panel",
+   "height": 2.4,
+   "colour": 1024,
+   "lit": [
+    {
+     "part": "screen",
+     "box": [
+      [
+       -0.883,
+       -0.348,
+       0.136
+      ],
+      [
+       0.894,
+       0.348,
+       2.234
+      ]
+     ],
+     "value": 0.5,
+     "gain": 0.5,
+     "saturation": 0.4
+    }
+   ],
+   "measuredAt": 2.4,
+   "placeable": {
+    "label": "Ghostwalker Compound, Ward Panel",
+    "sound": 28,
+    "category": 211,
+    "light": null
+   }
+  },
+  "ek_bk_aplabben": {
+   "source": "built/apex-plasmids--lab-bench",
+   "height": 1.8,
+   "colour": 1024,
+   "lit": [
+    {
+     "part": "screen",
+     "box": [
+      [
+       -0.996,
+       -0.435,
+       0.794
+      ],
+      [
+       -0.497,
+       0.435,
+       1.243
+      ]
+     ],
+     "value": 0.5,
+     "saturation": 0.4
+    },
+    {
+     "part": "screen",
+     "box": [
+      [
+       -0.667,
+       -0.435,
+       1.445
+      ],
+      [
+       -0.168,
+       0.435,
+       1.792
+      ]
+     ],
+     "value": 0.5,
+     "saturation": 0.4
+    }
+   ],
+   "measuredAt": 1.8,
+   "placeable": {
+    "label": "Apex Plasmids, Lab Bench",
+    "sound": 28,
+    "category": 218,
+    "light": null
+   }
+  },
+  "ek_bk_pcinspec": {
+   "source": "built/pcc-customs--inspection-table",
+   "height": 1.3,
+   "colour": 1024,
+   "lit": [
+    {
+     "part": "lamp",
+     "box": [
+      [
+       0.004,
+       -0.451,
+       1.1
+      ],
+      [
+       0.454,
+       0.451,
+       1.31
+      ]
+     ],
+     "value": 0.5
+    }
+   ],
+   "measuredAt": 1.3,
+   "placeable": {
+    "label": "PCC Customs, Inspection Table",
+    "sound": 28,
+    "category": 218,
+    "light": {
+     "colour": 1,
+     "at": [
+      0.23,
+      0.53,
+      1.18
+     ]
+    }
+   }
+  },
+  "ek_bk_sdworkbe": {
+   "source": "built/street-doc--workbench",
+   "height": 1.0,
+   "colour": 1024,
+   "measuredAt": 1.0,
+   "placeable": {
+    "label": "Street Doc, Workbench",
+    "sound": 28,
+    "category": 218,
+    "light": null
+   }
+  },
+  "ek_bk_ucinspec": {
+   "source": "built/ucas-checkpoint--inspection-table",
+   "height": 0.9,
+   "colour": 1024,
+   "measuredAt": 0.9,
+   "placeable": {
+    "label": "UCAS Checkpoint, Inspection Table",
+    "sound": 28,
+    "category": 218,
+    "light": null
+   }
+  },
+  "ek_bk_sdutilit": {
+   "source": "built/street-doc--utility-sink",
+   "height": 0.95,
+   "colour": 1024,
+   "measuredAt": 0.95,
+   "placeable": {
+    "label": "Street Doc, Utility Sink",
+    "sound": 28,
+    "category": 218,
     "light": null
    }
   }

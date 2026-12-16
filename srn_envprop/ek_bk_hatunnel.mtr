@@ -1,0 +1,8 @@
+renderhint NormalAndSpecMapped
+
+texture0 ek_bk_hatunnel
+texture1 ek_bk_hatunnel_n
+texture2 ek_bk_hatunnel_s
+texture3 ek_bk_hatunnel_r
+texture4 null
+texture5 ek_bk_hatunnel_i

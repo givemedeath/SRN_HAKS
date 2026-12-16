@@ -3,14 +3,14 @@ node trimesh ek_bk_ucguardb_wg
   position 0 0 0
   orientation 0 1 0 0
   verts 8
-    1.09604 1.10364 0.00000
-    -1.09604 1.10364 0.00000
-    -1.09604 -1.10364 0.00000
-    1.09604 -1.10364 0.00000
-    1.09604 1.10364 2.90000
-    -1.09604 1.10364 2.90000
-    -1.09604 -1.10364 2.90000
-    1.09604 -1.10364 2.90000
+    1.09604 1.17889 0.00000
+    -1.09604 1.17889 0.00000
+    -1.09604 -1.17889 0.00000
+    1.09604 -1.17889 0.00000
+    1.09604 1.17889 2.90000
+    -1.09604 1.17889 2.90000
+    -1.09604 -1.17889 2.90000
+    1.09604 -1.17889 2.90000
   faces 10
     0 1 5 1 0 0 0 7
     0 5 4 1 0 0 0 7
@@ -25,11 +25,11 @@ node trimesh ek_bk_ucguardb_wg
 endnode
 node dummy ek_bk_ucguardb_pwk_use01
   parent ek_bk_ucguardb_pwk
-  position 0 1.60364 0
+  position 0 1.67889 0
   orientation 0 1 0 0
 endnode
 node dummy ek_bk_ucguardb_pwk_use02
   parent ek_bk_ucguardb_pwk
-  position 0 -1.60364 0
+  position 0 -1.67889 0
   orientation 0 1 0 0
 endnode
