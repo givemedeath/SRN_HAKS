@@ -784,14 +784,16 @@ def cuffed(vertices, frames, arms, from_wrist=CUFF[0], end=CUFF[1]):
 def sleeved(vertices, frames, arms, over=SLEEVED):
     """Each sleeve that runs past its wrist drawn up to it along the arm, shoulder to wrist, the draw spread over
     `over[0]` times what it ran past by, at most `over[1]` of the arm; the points at its end a gap of `over[2]` from
-    the rest closed up to them first."""
+    the rest closed up to them first, the rest read from its last point short of the wrist: read past the wrist
+    alone, strays beyond a sleeve that ended short of it were taken for the sleeve, and all of it was drawn up to them."""
     vertices = np.array(vertices, float)
     for side in 'lr':
         shoulder, wrist = (np.asarray(frames[side + name], float)[:3, 3] for name in ('bicep_g', 'hand_g'))
         axis, whole = seams.unit(wrist - shoulder), float(np.linalg.norm(wrist - shoulder))
         along = (vertices - wrist) @ axis
         mine = arms[side] > 0.5
-        ends = np.sort(along[mine & (along > 0)])
+        short = along[mine & (along <= 0)]
+        ends = np.sort(np.concatenate([short[short == short.max()][:1] if len(short) else short, along[mine & (along > 0)]]))
         for k in np.flatnonzero(np.diff(ends) > over[2])[::-1]:  # its end left where it was as the sleeve was drawn up
             lost = mine & (along >= ends[k + 1])
             vertices[lost] -= (ends[k + 1] - ends[k]) * axis
@@ -1219,18 +1221,28 @@ def lined_front(vertices, faces, torso, on_arm, marked, gap=shell.GAP):
 
 
 def loops(faces):
-    """The open rims of `faces` as loops, each its points in order, each edge as its one face holds it."""
-    following = {int(a): int(b) for a, b in rims(np.asarray(faces, int))}
-    seen, out = set(), []
-    for start in following:
-        if start in seen:
-            continue
-        loop, point = [], start
-        while point not in seen and point in following:
-            seen.add(point)
-            loop.append(point)
-            point = following[point]
-        out.append(loop)
+    """The open rims of `faces` as loops, each its points in order, each edge as its one face holds it. Rims that meet
+    at a point each come out a loop of their own, the point in both: walked by each point's one next point, the
+    second rim there was lost and the first cut short."""
+    following = {}
+    for a, b in rims(np.asarray(faces, int)):
+        following.setdefault(int(a), []).append(int(b))
+    out = []
+    for start in list(following):
+        while following[start]:
+            path, place = [start], {start: 0}
+            while following.get(path[-1]):
+                point = following[path[-1]].pop(0)
+                if point in place:  # round to a point it passed: that loop is whole, and the walk goes on from there
+                    out.append(path[place[point]:])
+                    for passed in path[place[point] + 1:]:
+                        del place[passed]
+                    del path[place[point] + 1:]
+                else:
+                    place[point] = len(path)
+                    path.append(point)
+            if len(path) > 1:  # a rim that does not close (an edge two faces hold the same way round)
+                out.append(path)
     return out
 
 
@@ -1771,6 +1783,9 @@ def made(base_mesh, body_pack, body, outfit=None, open_front=False, *, folders):
         marks = {key: (value[used] if np.ndim(value) == 1 and len(value) == len(vertices) else value) for key, value in marks.items()}
         vertices, faces, matrix, on_arm, edge = vertices[used], index[faces], matrix[used], on_arm[used], edge[used]
         vertices = rim_evened(vertices, faces, edge)
+        # read again from the fronts' edges as they are now: read before the hem was turned in, its floor's cut ends
+        # still counted as edge, and the zip (`zip_line`) ran on along the hem's underside at each front's corner
+        marks['edge'] = scipy.spatial.cKDTree(vertices[_front_rim(faces, edge)]).query(vertices)[0]
         vertices, faces, lining, source = lined_front(vertices, faces, torso, on_arm, edge)
         matrix = matrix[source]
         marks = {key: (value[source] if np.ndim(value) == 1 and len(value) == len(source) - lining.sum() else value) for key, value in marks.items()}

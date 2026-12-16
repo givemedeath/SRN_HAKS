@@ -219,6 +219,29 @@ class JacketTest(unittest.TestCase):
         arms = {'l': np.ones(len(sleeve)), 'r': np.zeros(len(sleeve))}
         self.assertEqual(jacket.hand_gap(sleeve, frames, arms, {'l': np.zeros((0, 3)), 'r': np.zeros((0, 3))}), -np.inf)
 
+    def test_strays_past_a_sleeve_that_ends_short_of_its_wrist_are_closed_up_and_the_sleeve_left(self):
+        frame = lambda x: np.array([[1, 0, 0, x], [0, 1, 0, 0], [0, 0, 1, 1.0], [0, 0, 0, 1]], float)
+        frames = {'lbicep_g': frame(-0.2), 'lhand_g': frame(-0.6), 'rbicep_g': frame(0.2), 'rhand_g': frame(0.6)}
+        along = np.concatenate([np.arange(0.0, 0.38, 0.02), [0.7, 0.72]])  # from the shoulder: 4 cm short of the wrist, then strays
+        vertices = np.column_stack([-0.2 - along, np.zeros(len(along)), np.full(len(along), 1.03)])
+        out = jacket.sleeved(vertices, frames, {'l': np.ones(len(along)), 'r': np.zeros(len(along))})
+        np.testing.assert_allclose(out[:-2], vertices[:-2])  # the sleeve itself is not drawn up to its strays
+        self.assertLess(np.abs(out[-2:, 0] - vertices[-3, 0]).max(), 0.03)  # which lie at its end
+
+    def test_rims_that_meet_at_a_point_are_each_a_whole_loop(self):
+        # two squares that touch at one corner, point 2: a rim round each, the corner in both
+        faces = np.array([[0, 1, 2], [0, 2, 3], [2, 4, 5], [2, 5, 6]])
+        found = jacket.loops(faces)
+        self.assertEqual(sorted(len(loop) for loop in found), [4, 4])
+        self.assertEqual(sorted(sorted(loop) for loop in found), [[0, 1, 2, 3], [2, 4, 5, 6]])
+        held = {tuple(edge) for edge in jacket.rims(faces).tolist()}
+        for loop in found:
+            self.assertTrue(all((a, b) in held for a, b in zip(loop, loop[1:] + loop[:1])))
+        # and a rim alone comes out as before, from its first edge's first point
+        alone = jacket.loops(faces[:2])
+        self.assertEqual(len(alone), 1)
+        self.assertEqual(alone[0][0], int(jacket.rims(faces[:2])[0][0]))
+
     def test_no_arm_moves_the_chest(self):
         frame = lambda x: np.array([[1, 0, 0, x], [0, 1, 0, 0], [0, 0, 1, 1.0], [0, 0, 0, 1]], float)
         frames = {'torso_g': frame(0), 'lbicep_g': frame(-0.2), 'rbicep_g': frame(0.2)}
