@@ -388,6 +388,37 @@ class CheckTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, 'srn_screenp_fs.shd names the shader srn_screen, and no pack holds srn_screen.shd'):
                 checks.from_pack(pack, 'ek_c', out / 'three')
 
+    def test_the_group_and_lights_checks_bring_the_shaders_of_everything_they_stage(self):
+        """Not the scale prop's or the lit props' alone: the ground's, the build's shared files' and the dark halo's
+        materials too, and what a shader the build holds itself includes."""
+        import json
+        import tempfile
+        from pathlib import Path
+        with tempfile.TemporaryDirectory() as scratch:
+            repo, base, built = Path(scratch) / 'repo', Path(scratch) / 'base', Path(scratch) / 'tiles1'; pack, other = repo / 'srn_envprop', repo / 'srn_placeable'
+            for folder in (pack, other, built / 'ek_yard' / 'shared', built / 'ek_yard' / 'source', built / 'ek_c'):
+                folder.mkdir(parents=True)
+            for model in ('ek_ss_vending', 'ek_c'):
+                (pack / f'{model}.mdl').write_text('model', encoding='cp1252')
+            (pack / 'ek_off.mtr').write_text('customshaderFS srn_dark_fs\n', encoding='cp1252')
+            for name, text in (('srn_dark_fs', 'void main() {}\n'), ('srn_ground_fs', 'void main() {}\n'), ('srn_screen', 'float moved;\n')):
+                (other / f'{name}.shd').write_text(text, encoding='cp1252')
+            (built / 'ek_yard' / 'report.json').write_text(json.dumps({'columns': 1, 'rows': 1, 'tiles': []}), encoding='utf-8')
+            (built / 'ek_yard' / 'shared' / 'ek_yard.mtr').write_text('customshaderFS srn_own_fs\n', encoding='cp1252')
+            (built / 'ek_yard' / 'shared' / 'srn_own_fs.shd').write_text('#include "srn_screen"\nvoid main() {}\n', encoding='cp1252')
+            (built / 'ek_c' / 'report.json').write_text(json.dumps({'size': [1.0, 1.0, 1.0]}), encoding='utf-8')
+
+            def ground(repo, tileset, resources):
+                (resources / 'pavement.mtr').write_text('customshaderFS srn_ground_fs\n', encoding='cp1252'); return ''
+            staged = lambda name: sorted(path.name for path in (base / 'fixtures' / f'{name}-resources').glob('*.shd'))
+            with mock.patch.object(checks.convert, 'load_models', return_value={'ek_yard': {'tiles': {'ground': 'pavement'}}, 'ek_c': {}}), mock.patch.object(checks.fixture, 'build'), \
+                    mock.patch.object(checks, '_run', return_value={'captures': [], 'late': []}), mock.patch.object(checks, '_ground', ground), \
+                    mock.patch.object(checks, 'laid_tiles', return_value={}), mock.patch.object(checks, 'lit_props', return_value=['ek_c']):
+                checks.group('game', repo, base, 'ekgrp1', 'set.json', built, 'ek_yard', 'dgt04')
+                self.assertEqual(staged('ekgrp1'), ['srn_ground_fs.shd', 'srn_own_fs.shd', 'srn_screen.shd'])
+                checks.lights('game', repo, base, 'eklit1', 'set.json', [built])
+                self.assertEqual(staged('eklit1'), ['srn_dark_fs.shd'])
+
     def test_the_watch_logs_where_the_player_is_and_the_stages_are_read_back(self):
         script = checks.watch_script(3, 270.0, 20, 8.0)
         self.assertIn('Probe("ek_d1"); Probe("ek_d2"); Probe("ek_d3");', script); self.assertIn('if(n>=20)', script)

@@ -1024,9 +1024,9 @@ spacing alone: `envkit onboard layout --set <set file>` writes it again as the k
   before reading its report, and run client checks when nobody is working at the machine.
 - **A prop from the pack is drawn solid magenta in a client check** (the Spiritech console at its published row,
   2026-12-15). Its moving screen's material names the shader `srn_screenp_fs`, which is in `srn_placeable`, and the
-  check's hak held the console's own files only. A check that reads files from the packs (`check lights`, and a group
+  check's hak held the console's own files only. A check that reads files from the packs (`check lights` with its dark halo, and a group
   check's ground, shared tile files and scale prop) now copies the shaders their materials name, and what those
-  include, from whichever pack holds them, and refuses one of ours (`srn_`) that no pack holds, or that two packs hold
+  include (those of a shader the build holds itself too), from whichever pack holds them, and refuses one of ours (`srn_`) that no pack holds, or that two packs hold
   in copies that differ. Magenta over a whole model is a shader the client could not build; a missing picture is the
   16-pixel stand-in instead.
 - **A cut meant for a stray part takes a piece of the prop** (the same sheet's slot machine and sconce: three tries

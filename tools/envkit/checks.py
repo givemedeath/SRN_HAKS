@@ -91,17 +91,22 @@ def _shaders(resources, model, packs):
     resources = Path(resources)
     wanted = [(name, material.name) for material in sorted(resources.glob(model + '*.mtr'))
               for name in re.findall(r'(?im)^\s*customshader[A-Z]{2}\s+(\S+)', material.read_text(encoding='cp1252'))]
+    seen = set()
     while wanted:
-        name, by = wanted.pop(); name = name.lower()
-        if (resources / f'{name}.shd').is_file():
+        name, by = wanted.pop(); name = name.lower(); staged = resources / f'{name}.shd'
+        if name in seen:
             continue
-        found = sorted(Path(packs).glob(f'srn_*/{name}.shd'))
-        require(found or not name.startswith('srn_'), f'{by} names the shader {name}, and no pack holds {name}.shd')
-        if found:
+        seen.add(name)
+        if not staged.is_file():
+            found = sorted(Path(packs).glob(f'srn_*/{name}.shd'))
+            require(found or not name.startswith('srn_'), f'{by} names the shader {name}, and no pack holds {name}.shd')
+            if not found:
+                continue
             require(all(one.read_bytes() == found[0].read_bytes() for one in found[1:]),
                     f'{by} names the shader {name}, and the packs hold copies that differ: ' + ', '.join(one.parent.name for one in found))
-            shutil.copyfile(found[0], resources / found[0].name.lower())
-            wanted += [(include, found[0].name) for include in re.findall(r'(?m)^\s*#include\s+"([^"]+)"', found[0].read_text(encoding='cp1252', errors='replace'))]
+            shutil.copyfile(found[0], staged)
+        # One staged already (a build's own) is read for what it includes too.
+        wanted += [(include, staged.name) for include in re.findall(r'(?m)^\s*#include\s+"([^"]+)"', staged.read_text(encoding='cp1252', errors='replace'))]
 
 
 def row_of_props(models, sizes, wanted, *, x=12.0, y=40.0):
@@ -201,6 +206,7 @@ def lights(game, repo, base, name, models_path, built, *, pack='srn_envprop'):
         reports = [Path(folder) / model / 'report.json' for folder in built if (Path(folder) / model / 'report.json').is_file()]
         require(reports, f'No converted {model} in ' + ', '.join(map(str, built)))
         sizes[model] = json.loads(reports[0].read_text(encoding='utf-8'))['size']
+    _shaders(resources, '', repo)  # the dark halo's material is the pack's too
     tags = {model: f'GetObjectByTag("{name}_p{index}")' for index, model in enumerate(lit)}  # as `prop_fixture.build` tags them
     placed, shots, people = rows_of_lights(models, sizes, tags, {model for model in lit if (pack / f'{model}_h.mtr').is_file()})
     record = fixture.build(name, resources, placed, shots, base / 'fixtures' / name, game, repo / 'srn_2da/placeables.2da', people=people, night=True)
