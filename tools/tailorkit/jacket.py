@@ -154,6 +154,16 @@ BALL = (0.98, 0.004, 0.08, 1.0, 6, 0.12, 0.02)  # (`apart`) the shoulder built a
 # it is. Before, the sleeve's top was a tube centred on the sleeve, 5 to 7 cm off the joint: raised, it swung out of
 # the shoulder, on the arm alone, on the shoulder's helper and drawn in toward the arm's line alike, and the trunk's
 # shoulder, cut where the donor's sleeve parts, stood over it as a flat flap (pfg2, pfd0 client, 2026-12-12 to 15)
+CENTRED = (0.04, 0.034, 0.01, 12, (0.3, 0.6), (0.6, 1.6), 0.008)  # (`sleeve_centred`) each sleeve below its ball set round its own arm's
+# bones, as the body's upper arm and forearm are: metres either side of the elbow its line turns over from the upper
+# arm's to the forearm's, metres either side of a place along it its rings are read over (a baffle), metres from one
+# such place to the next, ways round the arm they are read in, the shares of the forearm it is let go over (the cuff
+# is set round the wrist already, `wristed`), the least and most a ring's width one way is of its mean, and metres
+# a point is left in or out of its ring's width evened along the arm, a baffle's own rise: drawn up a short arm the
+# sleeve's rings lay crumpled at the elbow, a ruff 2 cm high where the sleeve's top joins (pmd0). The donor's
+# sleeve stood 4 to 7 cm out of its arm's line from the shoulder to the elbow, oval, the arm's inner side through it:
+# under a ball on the shoulder joint the raised arm ran out and back in a wave, thin at the elbow (user, 2026-12-15:
+# "the elbows look a bit odd"; pmh0, pfg2, pmd0 client)
 SEAM_EVENED = (0.04, 12)  # (`apart`) metres either side of where it parts smoothed, and rounds, once rested standing:
 # turned there through its blended weights, the armpit folded and the parting zigzagged 30 cm down the Troll's arm
 RIM_LINED = (0.04, 0.003)  # (`apart`) metres of the trunk and each sleeve lined inside from where they part, and how far
@@ -1303,6 +1313,108 @@ def _reach(origins, directions, vertices, faces, nearest=False):
     return np.where(np.isfinite(far), far, np.nan)
 
 
+def sleeve_centred(points, shoulder, elbow, wrist, parts=(), centred=CENTRED, room=TUBE[2]):
+    """`points` of a sleeve set round its arm's bones (`shoulder` to `elbow` to `wrist`): each ring along it brought
+    onto the arm's line, made as wide every way round as it is in the mean, evened along the arm but for a baffle's rise,
+    and stood `room` or more off the arm's own `parts` ((vertices, faces) each) under it; all read over a baffle's
+    length (`centred`). Past the middle of the forearm it is left as it is."""
+    points = np.asarray(points, float)
+    shoulder, elbow, wrist = (np.asarray(joint, float) for joint in (shoulder, elbow, wrist))
+    upper, lower = _unit(elbow - shoulder), _unit(wrist - elbow)
+    along_upper, along_lower = (points - elbow) @ upper, (points - elbow) @ lower
+    turn = _smooth(-centred[0], centred[0], 0.5 * (along_upper + along_lower))
+    along = (1.0 - turn) * along_upper + turn * along_lower
+    line = elbow + ((1.0 - turn) * along_upper)[:, None] * upper + (turn * along_lower)[:, None] * lower
+    way = (1.0 - turn)[:, None] * upper + turn[:, None] * lower
+    way /= np.linalg.norm(way, axis=1, keepdims=True)
+    across = np.cross(upper, lower)  # the elbow's own axis, square to the arm all along it
+    for other in ([0.0, 0.0, 1.0], [1.0, 0.0, 0.0]):
+        if np.linalg.norm(across) > 1e-6:
+            break
+        across = np.cross(upper, other)
+    across = _unit(across)
+    beside = np.cross(way, across)
+    off = points - line
+    flat = np.stack([off @ across, np.einsum('ij,ij->i', off, beside)], axis=1)
+    kept_along = off - flat[:, :1] * across - flat[:, 1:] * beside
+    hold = 1.0 - _smooth(centred[4][0], centred[4][1], along / max(float(np.linalg.norm(wrist - elbow)), 1e-9))
+    count = int(centred[3])
+    stations = np.arange(float(along.min()), float(along.max()) + centred[2], centred[2])
+    spokes = 2.0 * np.pi * np.arange(count) / count
+    spokes = np.stack([np.cos(spokes), np.sin(spokes)], axis=1)
+    windows = [np.abs(along - station) < centred[1] for station in stations]
+    read = np.array([window.sum() >= 2 * count for window in windows])
+    if not read.any():
+        return points
+
+    def filled(values):  # places with too few points to read take the nearest read ones'
+        values = np.array(values, float)
+        for column in range(values.shape[1]):
+            values[:, column] = np.interp(stations, stations[read], values[read, column])
+        return values
+
+    def at(grid, angle):  # a value read per place along the arm and way round it, at each point
+        place = np.clip((along - stations[0]) / centred[2], 0.0, len(stations) - 1.0)
+        first = np.minimum(place.astype(int), max(len(stations) - 2, 0))
+        second = np.minimum(first + 1, len(stations) - 1)
+        share = place - first
+        round_ = (angle % (2.0 * np.pi)) / (2.0 * np.pi / count) - 0.5
+        low = np.floor(round_).astype(int)
+        part = round_ - low
+        low, high = low % count, (low + 1) % count
+        return ((1.0 - share) * ((1.0 - part) * grid[first, low] + part * grid[first, high])
+                + share * ((1.0 - part) * grid[second, low] + part * grid[second, high]))
+
+    # each ring's middle: half way between its two sides every way across it, so points crowded on one side do not draw it
+    middles = np.zeros((len(stations), 2))
+    for index, window in enumerate(windows):
+        if read[index]:
+            reach = (flat[window] @ spokes.T).max(axis=0)
+            middles[index] = np.linalg.lstsq(spokes, 0.5 * (reach - np.roll(reach, count // 2)), rcond=None)[0]
+    middles = filled(middles)
+    for _ in range(2):
+        middles[1:-1] = 0.25 * middles[:-2] + 0.5 * middles[1:-1] + 0.25 * middles[2:]
+    place = np.clip((along - stations[0]) / centred[2], 0.0, len(stations) - 1.0)
+    full = flat - np.stack([np.interp(place, np.arange(len(stations)), middles[:, k]) for k in range(2)], axis=1)
+    wide, angle = np.linalg.norm(full, axis=1), np.arctan2(full[:, 1], full[:, 0])
+    sector = np.floor((angle % (2.0 * np.pi)) / (2.0 * np.pi / count)).astype(int) % count
+    # round: each way round it as wide as the ring's mean
+    shape = np.ones((len(stations), count))
+    for index, window in enumerate(windows):
+        if read[index]:
+            sums = np.bincount(sector[window], wide[window], count)
+            some = np.bincount(sector[window], minlength=count)
+            if (some > 0).sum() >= 3:  # a way round with no point takes its neighbours'
+                found = np.flatnonzero(some > 0)
+                mean = np.interp(np.arange(count), found, (sums[found] / some[found]), period=count)
+                shape[index] = mean / float(mean.mean())
+    shape = np.clip(filled(shape), centred[5][0], centred[5][1])
+    wide = wide / at(shape, angle)
+    # even along the arm, but for each baffle's own rise
+    level = filled(np.array([[wide[window].mean() if read[index] else 0.0] for index, window in enumerate(windows)]))[:, 0]
+    for _ in range(2):
+        level[1:-1] = 0.25 * level[:-2] + 0.5 * level[1:-1] + 0.25 * level[2:]
+    level = np.interp(place, np.arange(len(stations)), level)
+    wide = level + np.clip(wide - level, -centred[6], centred[6])
+    # and off the arm under it, a whole baffle lifted alike where any of it lay too near
+    if len(parts):
+        out = np.cos(angle)[:, None] * across + np.sin(angle)[:, None] * beside
+        skin = np.full(len(points), -np.inf)
+        for first in range(0, len(points), 128):
+            some = slice(first, first + 128)
+            for part in parts:
+                skin[some] = np.fmax(skin[some], _reach((line + kept_along)[some], out[some], *part))
+        short = np.clip(np.nan_to_num(skin, nan=-np.inf, neginf=-np.inf) + room - wide, 0.0, None)
+        lift = np.zeros((len(stations), count))
+        for index, window in enumerate(windows):
+            np.maximum.at(lift[index], sector[window], short[window])
+        lift = np.maximum(lift, np.maximum(np.roll(lift, 1, axis=1), np.roll(lift, -1, axis=1)))  # read between ways round
+        wide = wide + at(lift, angle)
+    full = wide[:, None] * np.stack([np.cos(angle), np.sin(angle)], axis=1)
+    flat = flat + hold[:, None] * (full - flat)
+    return line + flat[:, :1] * across + flat[:, 1:] * beside + kept_along
+
+
 def apart(vertices, faces, frames, bones, matrix, marks, under, rest, panel=PANEL, tube=TUBE, lined=RIM_LINED,
           seam_evened=SEAM_EVENED, armhole_in=ARMHOLE_IN, ball=BALL):
     """(vertices, faces, bones, matrix, marks): the jacket parted at its armholes (user, 2026-12-11: "Separate sleeves").
@@ -1313,8 +1425,8 @@ def apart(vertices, faces, frames, bones, matrix, marks, under, rest, panel=PANE
     cut (`marks['seam']`): each sleeve follows its arm alone, as the body's own parts do, and the trunk the torso
     alone; the shoulders' helpers are carried, unweighted.
     The trunk out past each shoulder joint goes to that sleeve (`armhole_in`), so the armhole lies at the shoulder.
-    Each sleeve is kept only from its first baffle ring past where it parts and rebuilt above that (`tube`) as the
-    body's own upper arm is built: rings turning from the sleeve's line to its bone's, ending in a ball centred on
+    Each sleeve is kept only from its first baffle ring past where it parts, set round its arm's bones from there
+    down (`sleeve_centred`), and rebuilt above that (`tube`) as the body's own upper arm is built: rings turning from the sleeve's line to its bone's, ending in a ball centred on
     the shoulder joint (`ball`), which stays where it is however the arm turns. The trunk's armhole is drawn in onto
     that ball and closed behind it by a panel lying `panel[1]` off the shirt's shoulder (`under['chest']`, the body's
     parts in `rest`), and the trunk is lined inside along where it parts (`lined`). New points take their marks from
@@ -1425,7 +1537,13 @@ def apart(vertices, faces, frames, bones, matrix, marks, under, rest, panel=PANE
         share[:, mine[0]] += share[:, others].sum(axis=1)
         share[:, others] = 0.0
         moved = np.full(len(vertices), -1)
-        moved[used] = put(vertices[used], share / share.sum(axis=1, keepdims=True), used, hidden=False)
+        # set round its arm's own bones from there down, as its ball is on the shoulder joint (`sleeve_centred`)
+        joints = [np.asarray(rest[side + name], float)[:3, 3] for name in ('bicep_g', 'forearm_g', 'hand_g') if side + name in rest]
+        set_round = vertices[used]
+        if len(joints) == 3:
+            arm_parts = [(np.asarray(under[name][0], float), np.asarray(under[name][1], int)) for name in ('bicep' + side, 'fore' + side) if name in under]
+            set_round = sleeve_centred(vertices[used], *joints, arm_parts, room=tube[2])
+        moved[used] = put(set_round, share / share.sum(axis=1, keepdims=True), used, hidden=False)
         pieces.append(moved[own])
         # the sleeve's kept rim, and the ball its top ends in: centred on the shoulder joint, as wide as the sleeve and
         # no less than the body's own shoulder under it (`ball`)
@@ -1436,7 +1554,7 @@ def apart(vertices, faces, frames, bones, matrix, marks, under, rest, panel=PANE
         rim = np.concatenate(points)[sleeve_loop]
         joint, elbow = (np.asarray(rest[side + name], float)[:3, 3] for name in ('bicep_g', 'forearm_g'))
         axis = _unit(elbow - joint)
-        # the rim is centred on the sleeve, which sits 5 to 7 cm off its bone; the rings turn to the bone's line by the joint
+        # a rim not set round its bone (no hand bone to read the arm by) sits 5 to 7 cm off it; the rings turn to the bone's line by the joint
         aside = rim.mean(axis=0) - joint
         aside = aside - (aside @ axis) * axis
         off = rim - joint - aside
@@ -1499,6 +1617,17 @@ def apart(vertices, faces, frames, bones, matrix, marks, under, rest, panel=PANE
         arm_row = np.zeros(len(bones))
         arm_row[mine[0]] = 1.0
         count = max(2, int(np.ceil(float(rim_along.mean()) / tube[1])))
+        # where the kept sleeve begins inside the elbow's bend (the Dwarves', the Trolls': by the elbow itself) the
+        # rings above it bend on with its rim, easing to the upper arm alone where the bend ends: left on the upper
+        # arm alone they creased against the rim as the elbow bent
+        bent = np.zeros((len(sleeve_loop), len(bones)))
+        bends = 1.0
+        if len(mine) > 1 and len(joints) == 3:
+            lower_share = np.concatenate(rows)[sleeve_loop][:, mine[1]]
+            bent[:, mine[1]], bent[:, mine[0]] = lower_share, -lower_share
+            over = ELBOW * min(float(np.linalg.norm(joints[1] - joints[0])), float(np.linalg.norm(joints[2] - joints[1])))
+            above = over - float(np.linalg.norm(joints[1] - joints[0])) + float(rim_along.mean())  # from the rim up to the bend's end
+            bends = max(1.0, count * above / max(float(rim_along.mean()), 1e-9))
         previous = list(sleeve_loop)
         for k in range(1, count + 1):
             share = _smooth(0.0, 1.0, k / count)
@@ -1507,7 +1636,7 @@ def apart(vertices, faces, frames, bones, matrix, marks, under, rest, panel=PANE
             if arm_part is not None:
                 skin = _reach(origins, way, *arm_part)
                 ring_wide = np.maximum(ring_wide, np.nan_to_num(skin, nan=0.0) + tube[2])
-            ring_ids = put(origins + ring_wide[:, None] * way, arm_row, source_of[sleeve_loop])
+            ring_ids = put(origins + ring_wide[:, None] * way, arm_row + (1.0 - _smooth(0.0, 1.0, k / bends)) * bent, source_of[sleeve_loop])
             shifts.append((ring_ids, rim_along * k / count))
             pieces.append(np.array(_band(previous, ring_ids)))
             previous = ring_ids

@@ -360,6 +360,39 @@ class JacketTest(unittest.TestCase):
         edged = jacket._pieces(faces, 6, edged=True)
         self.assertEqual(edged[0], edged[1])
         self.assertNotEqual(edged[0], edged[2])
+    def test_a_sleeve_off_its_arms_line_and_oval_is_set_round_its_bones_down_to_the_forearm(self):
+        shoulder, elbow, wrist = np.array([0.0, 0.0, 0.6]), np.array([0.0, 0.0, 0.3]), np.zeros(3)
+        sleeve = tube(rings=41, around=16, radius=0.07, height=0.6)[0] * [1.3, 0.8, 1.0] + [0.05, 0.0, 0.0]
+        centred = jacket.sleeve_centred(sleeve, shoulder, elbow, wrist)
+        np.testing.assert_allclose(centred[:, 2], sleeve[:, 2], atol=1e-9)
+        wide = np.hypot(centred[:, 0], centred[:, 1])[centred[:, 2] > 0.3]
+        self.assertLess(wide.max() - wide.min(), 0.01)  # round, about the arm's line
+        self.assertTrue(0.065 < wide.mean() < 0.08)  # and as wide as it was in the mean
+        cuff = sleeve[:, 2] < 0.3 * (1.0 - jacket.CENTRED[4][1]) - 1e-9
+        np.testing.assert_allclose(centred[cuff], sleeve[cuff], atol=1e-9)  # past the forearm's middle it is left
+        self.assertTrue(cuff.any())
+
+    def test_a_sleeve_set_round_its_arm_stands_off_the_arm_under_it(self):
+        shoulder, elbow, wrist = np.array([0.0, 0.0, 0.6]), np.array([0.0, 0.0, 0.3]), np.zeros(3)
+        sleeve = tube(rings=41, around=16, radius=0.07, height=0.6)[0]
+        arm = tube(rings=3, around=24, radius=0.09, height=0.3)
+        arm = arm[0] + [0.0, 0.0, 0.3], arm[1]  # a thick upper arm
+        centred = jacket.sleeve_centred(sleeve, shoulder, elbow, wrist, [arm], room=0.005)
+        wide = np.hypot(centred[:, 0], centred[:, 1])
+        upper = (sleeve[:, 2] > 0.32) & (sleeve[:, 2] < 0.58)
+        self.assertGreater(wide[upper].min(), 0.09 * np.cos(np.pi / 24) + 0.005 - 1e-6)
+        np.testing.assert_allclose(wide[sleeve[:, 2] < 0.1], 0.07, atol=1e-9)
+
+    def test_a_ruff_round_a_sleeve_is_evened_to_a_baffles_rise(self):
+        shoulder, elbow, wrist = np.array([0.0, 0.0, 0.6]), np.array([0.0, 0.0, 0.3]), np.zeros(3)
+        sleeve = tube(rings=61, around=16, radius=0.07, height=0.6)[0]
+        ruff = np.abs(sleeve[:, 2] - 0.4) < 1e-9
+        sleeve[ruff, :2] *= 0.1 / 0.07  # one ring stood 3 cm out of its sleeve
+        centred = jacket.sleeve_centred(sleeve, shoulder, elbow, wrist)
+        wide = np.hypot(centred[:, 0], centred[:, 1])
+        self.assertLess(wide[ruff].max(), 0.07 + jacket.CENTRED[6] + 0.006)  # its own share of its place's mean with it
+        self.assertGreater(wide[sleeve[:, 2] > 0.3].min(), 0.07 - 0.002)
+
 
 if __name__ == '__main__':
     unittest.main()
