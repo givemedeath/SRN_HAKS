@@ -158,6 +158,32 @@ class DesignTest(unittest.TestCase):
         document['garments']['apron']['dirt'] = 0.5
         self.assertNotEqual(design.digest(design.validate(document)), before)
 
+    def test_the_office_workers_design_is_read_and_its_new_kinds_are_not_built_yet(self):
+        # the design format names a kind before its builder exists; a build refuses it by name until then
+        loaded = design.load('office')
+        garments = loaded['garments']
+        self.assertEqual((loaded['number'], loaded['wear'], garments['shirt']['kind'], garments['shirt']['tie'], garments['trousers'], garments['feet']['kind']),
+                         (5010, 0.3, 'dress shirt', 'loose', {'kind': 'dress trousers', 'crease': True}, 'derby shoes'))
+        self.assertIsNone(garments['apron'])
+        self.assertEqual(garments['belt'], {'kind': 'leather belt', 'pieces': []})
+        unbuilt = tailor.unbuilt_settings(loaded)
+        for said in ('dress shirt', 'dress trousers', 'derby shoes', 'without its apron'):
+            self.assertTrue(any(said in reason for reason in unbuilt), (said, unbuilt))
+
+    def test_a_dress_shirt_takes_a_tie_or_none_and_no_work_shirts_trim(self):
+        document = json.loads((design.DESIGNS / 'office.json').read_text(encoding='utf-8'))
+        document['garments']['shirt']['tie'] = None
+        self.assertIsNone(design.validate(document)['garments']['shirt']['tie'])
+        for change in ({'tie': 'bow'}, {'hood': True}, {'stripe': None}):
+            broken = copy.deepcopy(document)
+            broken['garments']['shirt'].update(change)
+            with self.assertRaises(ValueError, msg=change):
+                design.validate(broken)
+        with self.assertRaises(ValueError):  # a work shirt has no tie
+            worn = vendor()
+            worn['garments']['shirt']['tie'] = 'neat'
+            design.validate(worn)
+
     def test_an_outfit_may_go_without_an_apron_belt_cap_or_robe(self):
         document = vendor()
         document['garments'].update(apron=None, belt=None, neck=None, robe=[])

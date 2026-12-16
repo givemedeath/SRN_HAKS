@@ -2314,6 +2314,8 @@ def unbuilt_settings(designed):
     command builds a design's `robe`s apart from `run`."""
     garments, out = designed['garments'], []
     shirt_cut = garments['shirt']
+    out += [f'{garments[name]["kind"]}: no builder yet' for name, built_kinds in (('shirt', ('work shirt',)), ('trousers', ('work trousers',)), ('feet', ('work boots',)))
+            if garments[name]['kind'] not in built_kinds]
     if shirt_cut['sleeve']['to'] > 0.95:
         out.append('a sleeve past 0.95 of the upper arm: its hem would lie on the elbow, the join to the forearm')
     if not shirt_cut['collar']:

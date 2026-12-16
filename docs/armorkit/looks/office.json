@@ -1,0 +1,67 @@
+{
+ "kind": "srn-armorkit-look",
+ "model": "office",
+ "reference": "FRFZ corporate outfits concept sheet, panel 01 Wage Slave (SRN_Concept_Art/Metahumans/Clothing/10_outfits_corporate_01.png). Draft of 2026-12-16, written with the design before any build: the rows are first picks by eye (the shirt a light warm grey read at about (150, 140, 132), the tie near black, the trousers charcoal at about (62, 60, 62), the belt and shoes a worn brown at about (84, 62, 46), the buckle brass), to be replaced by the palette row nearest (CIE Lab) each colour over the shades the part's own tint texture draws its channel in, once the Human male is built, and revised after the client check. On the chest the shirt is the first cloth, the tie the second, the collar, button strip and pocket's edge the first leather (a spare channel, cloth) and the buttons the first metal; on the upper arms the sleeve the first cloth and its rolled end the first leather; the trousers the second cloth with their pocket bags in the first and the waistband's button in the first metal; on the shoes the upper the first leather, the sole the second, the laces the first cloth, the lining the second and the eyelets the first metal; on the belt part the strap the first leather and the buckle the first metal. Worn with the published badge lanyard, neck 2000.",
+ "colours": {
+  "cloth1": 21,
+  "cloth2": 22,
+  "leather1": 131,
+  "leather2": 23,
+  "metal1": 5,
+  "metal2": 5
+ },
+ "partColours": {
+  "chest": {
+   "cloth1": 21,
+   "cloth2": 23,
+   "leather1": 21,
+   "metal1": 5
+  },
+  "bicep": {
+   "cloth1": 21,
+   "leather1": 21
+  },
+  "pelvis": {
+   "cloth2": 22,
+   "cloth1": 23,
+   "metal1": 5
+  },
+  "thigh": {
+   "cloth2": 22
+  },
+  "shin": {
+   "cloth2": 22
+  },
+  "foot": {
+   "leather1": 131,
+   "leather2": 23,
+   "cloth1": 23,
+   "cloth2": 23,
+   "metal1": 54
+  },
+  "belt": {
+   "leather1": 173,
+   "metal1": 54
+  }
+ },
+ "blueprints": [
+  {
+   "resref": "srn_office",
+   "name": "Office Worker's Outfit",
+   "parts": {
+    "neck": 2000,
+    "chest": 5010,
+    "belt": 5010,
+    "pelvis": 5010,
+    "robe": 0,
+    "shoulder": 0,
+    "bicep": 5010,
+    "forearm": 1,
+    "hand": 1,
+    "thigh": 5010,
+    "shin": 5010,
+    "foot": 5010
+   }
+  }
+ ]
+}

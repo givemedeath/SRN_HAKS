@@ -1,0 +1,44 @@
+{
+ "schemaVersion": 1,
+ "kind": "srn-tailorkit-design",
+ "model": "office",
+ "number": 5010,
+ "sheet": {
+  "name": "FRFZ corporate outfits concept sheet",
+  "panel": "01 Wage Slave (Cubicle / Entry Level)",
+  "file": "SRN_Concept_Art/Metahumans/Clothing/10_outfits_corporate_01.png",
+  "sha256": "f33af60589cc82da69e6273240d5efd72f541d6f43e013f478e0c3738e066f46",
+  "note": "Read by Claude on 2026-12-16; set office 5010 of docs/armorkit/starter-outfits.md. Approved by the user as drafted on 2026-12-16, with the belt a piece of its own on the belt slot and the outfit in a pack of its own, srn_office (srn_vendor stood at 1.59 GB)."
+ },
+ "look": "docs/armorkit/looks/office.json",
+ "wear": 0.3,
+ "notes": [
+  "Shirt: a light warm grey office shirt, tucked in, long sleeves rolled up to just above the elbows, a pointed collar, a buttoned front and a plain patch pocket on the wearer's left chest. The sheet's pens in the pocket, the corporate mark above it and the stains are left out (a mark is a chest print of armorkit's, applied to any published chest).",
+  "Tie: near black, plain, worn loose: the top button open and the knot drawn down a little. Its blade ends at the waistband; the sheet's hangs a few centimetres past the belt, which a rigid chest part cannot do without cutting into the trousers when the body bends.",
+  "Forearms and hands bare. The sheet's wristwatch is left out (the forearm is the body's own part).",
+  "Trousers: charcoal wool dress trousers, straight legs with a pressed crease, slant front pockets, welt pockets behind; no rivets or patch pockets.",
+  "Belt: a brown leather belt with a brass frame buckle, a piece of its own on the belt slot at the outfit's number (user, 2026-11-24: the belt is a separate part); the trousers carry its loops.",
+  "Shoes: worn brown leather derby shoes, laced, on a thin sole with a low heel.",
+  "The lanyard and badge are the published neck 2000, worn by the blueprint. The shoulder bag is left out. No cap, no jacket."
+ ],
+ "garments": {
+  "shirt": {
+   "kind": "dress shirt",
+   "sleeve": {"to": 0.92, "end": "rolled"},
+   "collar": true,
+   "placket": true,
+   "pocket": "left",
+   "neck": "buttoned",
+   "tie": "loose"
+  },
+  "forearms": {"kind": "bare"},
+  "hands": {"kind": "bare"},
+  "trousers": {"kind": "dress trousers", "crease": true},
+  "feet": {"kind": "derby shoes"},
+  "apron": null,
+  "belt": {"kind": "leather belt", "pieces": []},
+  "neck": null,
+  "robe": []
+ },
+ "variants": []
+}
