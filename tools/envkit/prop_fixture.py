@@ -45,14 +45,21 @@ def placed(tag, appearance, position, bearing, static=True, state=0):
     return {'__struct_id': 9, **values}
 
 
+LEFT_HAND = 0x20  # the equipment slot a creature's shield is held in
+
+
 def person(template, tag, position, facing=270.0, height=0.0):
-    """A stock human standing still, for scale: the template's own clothes and build, no scripts, no conversation.
+    """A stock human standing still, for scale: the template's own clothes and build less its shield, no scripts, no
+    conversation.
     Facing 270 looks south, at a camera that looks north. `height` lifts them onto a slab the walkmesh does not know."""
     import copy
     c = copy.deepcopy(template); c.pop('__data_type', None); c['__struct_id'] = 4
     for key in list(c):
         if key.startswith('Script'):
             c[key] = field('resref', '')
+    worn = c.get('Equip_ItemList')
+    if worn:  # nothing in the left hand: a shield hides the prop beside them (user, 2026-12-16)
+        worn['value'] = [one for one in worn['value'] if one.get('__struct_id') != LEFT_HAND]
     turn = math.radians(facing)
     c.update({'Tag': field('cexostring', tag), 'TemplateResRef': field('resref', tag), 'FactionID': field('word', 2), 'Plot': field('byte', 1),
               'Conversation': field('resref', ''), 'XPosition': gff_float(position[0]), 'YPosition': gff_float(position[1]),

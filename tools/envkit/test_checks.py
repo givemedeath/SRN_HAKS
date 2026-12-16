@@ -204,6 +204,16 @@ class CheckTests(unittest.TestCase):
         self.assertEqual((shots[0]['stand'], shots[0]['facing'], shots[1]['stand'], shots[1]['facing']), ([45.0, 37.5], 90, [45.0, 55.5], 270))
         self.assertEqual(checks.blackout_shots(3, 3, []), [])
 
+    def test_the_figure_for_scale_holds_no_shield(self):
+        """The cabinets' side views (user, 2026-12-16): the stock mercenary's tower shield hid the prop beside them."""
+        worn = [{'__struct_id': 16, 'EquippedRes': {'type': 'resref', 'value': 'nw_wblml001'}},
+                {'__struct_id': 32, 'EquippedRes': {'type': 'resref', 'value': 'nw_ashto001'}}]
+        template = {'__data_type': 'UTC ', 'ScriptSpawn': {'type': 'resref', 'value': 'x'}, 'Equip_ItemList': {'type': 'list', 'value': worn}}
+        made = prop_fixture.person(template, 'a_h0', [1.0, 2.0])
+        self.assertEqual([one['__struct_id'] for one in made['Equip_ItemList']['value']], [16])
+        self.assertEqual(len(template['Equip_ItemList']['value']), 2)  # the template is left as read
+        prop_fixture.person({'__data_type': 'UTC '}, 'a_h1', [1.0, 2.0])  # one that wears nothing
+
     def test_a_capture_made_after_its_shot_has_passed_is_refused_not_mislabelled(self):
         """The rail freight depot (2026-11-13): the client stalled for twenty seconds on the sixth shot, and the last view
         was captured five times under five names."""
