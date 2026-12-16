@@ -2886,7 +2886,11 @@ male Human cut of SWLOR's robe 221 (`pmh0_robe221.mdl` in SWLOR_Haks `sw_pt_robe
 ASCII with its own skin weights; its file hash is in each jacket build's `robe.json`), its
 arms turned out by those weights, subdivided, fitted to each body by armorkit's robe rig,
 squared off, its sleeves drawn up to end at the wrists, rebuilt in rows along its baffles, puffed in code and painted procedurally; none of the donor's
-texture is used. The jacket is a skin and ships as ASCII in `srn_robe`; every other part of the outfit, its
+texture is used. As republished on 2026-12-16 it is rested as each body's idle holds its arms (the base game's
+`pause1` clip, read from the installed game's animation models and not shipped) and parted at its armholes: the
+trunk follows the torso alone and each sleeve its own arm's bones, each sleeve's top rebuilt in code as a ball on
+the shoulder joint and the sleeve below it set round the arm's bones; its supermodel is the body's robe overlay in
+`srn_body`. Zipped and open alike it hides the arms only, the shirt drawn under it. The jacket is a skin and ships as ASCII in `srn_robe`; every other part of the outfit, its
 maps, tint textures and its blueprints `srn_vendor4020.uti` to `srn_vendor4023.uti` are in a hak of their own,
 `srn_vendor`; the jacket's two blueprints are in `srn_parts`. Files: the part models, their material files, normal and
 roughness maps, tint textures (each kept under its own name: `srn_vendor` and `srn_robe` have no copies list),
@@ -2895,9 +2899,9 @@ and toolset blueprints in the sheet's colours (`srn_vendor4020.uti` to `srn_vend
 and `srn_vendorjkt.uti` and `srn_vendorjko.uti`, the jacket zipped and open over the apron alone, from `docs/armorkit/looks/street-vendor.json`). `srn_2da` gains live
 row 4020 in the chest, bicep, pelvis, legs, shin, foot, belt and neck tables and 4021 in
 the belt table (and 4022, 4023), 4020 and 4021 in the robe table, installed-game derivatives as before. Hashes and the history record (the
-TailorKit build ledger: each body's bake record and, for the outfit's builds, the commit
-and code digest it was built with; the jackets' builds of this publication record their bake alone, built
-with the jacket code of commit aec347f06) are in `docs/armorkit/parts-handoff.json`.
+TailorKit build ledger: each body's bake record and the commit and code digest it was built
+with; the jackets as republished on 2026-12-16 were built with the jacket code of commit 572ea6906, the first
+publication's with that of commit aec347f06, which recorded their bake alone) are in `docs/armorkit/parts-handoff.json`.
 
 ## Bartender (`srn_vendor`, `srn_parts`, `srn_2da`; 2026-12-09)
 
