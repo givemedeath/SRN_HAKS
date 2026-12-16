@@ -4656,7 +4656,7 @@
        2.519
       ]
      ],
-     "value": 0.5
+     "value": 0.8
     },
     {
      "part": "lamp 1 at counter",
@@ -4672,7 +4672,7 @@
        0.983
       ]
      ],
-     "value": 0.5
+     "value": 0.8
     },
     {
      "part": "lamp 2 at roof",
@@ -4704,7 +4704,7 @@
        2.519
       ]
      ],
-     "value": 0.5
+     "value": 0.8
     },
     {
      "part": "lamp 3 at wall",
@@ -4720,7 +4720,7 @@
        1.543
       ]
      ],
-     "value": 0.5
+     "value": 0.8
     },
     {
      "part": "lamp 4 at wall",
@@ -4736,7 +4736,7 @@
        2.519
       ]
      ],
-     "value": 0.5
+     "value": 0.8
     },
     {
      "part": "lamp 5 at wall",
@@ -4752,7 +4752,7 @@
        2.519
       ]
      ],
-     "value": 0.5
+     "value": 0.8
     },
     {
      "part": "lamp 6 at roof",
@@ -4784,7 +4784,7 @@
        2.519
       ]
      ],
-     "value": 0.5
+     "value": 0.8
     },
     {
      "part": "lamp 7 at roof",
@@ -4816,7 +4816,7 @@
        2.519
       ]
      ],
-     "value": 0.5
+     "value": 0.8
     },
     {
      "part": "lamp 8 at roof",
@@ -4848,7 +4848,7 @@
        2.519
       ]
      ],
-     "value": 0.5
+     "value": 0.8
     },
     {
      "part": "lamp 9 at wall",
@@ -4864,7 +4864,7 @@
        2.339
       ]
      ],
-     "value": 0.5
+     "value": 0.8
     }
    ],
    "measuredAt": 2.8,
@@ -4984,7 +4984,7 @@
        1.16
       ]
      ],
-     "value": 0.5
+     "value": 0.8
     },
     {
      "part": "lamp 1 at roof",
@@ -5016,7 +5016,7 @@
        2.52
       ]
      ],
-     "value": 0.5
+     "value": 0.8
     },
     {
      "part": "lamp 2 at roof",
@@ -5048,7 +5048,7 @@
        2.52
       ]
      ],
-     "value": 0.5
+     "value": 0.8
     },
     {
      "part": "lamp 3 at roof",
@@ -5080,7 +5080,7 @@
        2.52
       ]
      ],
-     "value": 0.5
+     "value": 0.8
     }
    ],
    "measuredAt": 2.8,
