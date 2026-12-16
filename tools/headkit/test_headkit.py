@@ -2454,8 +2454,8 @@ class LedgerTests(Temporary):
         with self.assertRaisesRegex(ValueError,'Reconcile'):self.submit(client,ledger,request,self.root/'another')
         self.assertEqual(client.posts,1)
     def test_generation_ceiling_and_queue_ownership(self):
-        ledger=self.root/'ledger.json';comfy.initialize_ledger(ledger,100,'Existing global count');client=FakeClient()
-        with self.assertRaisesRegex(ValueError,'100'):self.submit(client,ledger,self.prepared(),self.root/'job')
+        ledger=self.root/'ledger.json';comfy.initialize_ledger(ledger,comfy.GENERATION_CEILING,'Existing global count');client=FakeClient()
+        with self.assertRaisesRegex(ValueError,'200'):self.submit(client,ledger,self.prepared(),self.root/'job')
         self.assertEqual(client.posts,0)
     def test_request_is_frozen_before_submission(self):
         ledger=self.root/'ledger.json';comfy.initialize_ledger(ledger,0,'New environment');request=self.prepared();Path(request['inputs'][0]['path']).write_text('changed')
@@ -2664,6 +2664,18 @@ class ItemTrialTests(Temporary):
         self.assertEqual(len(read(self.ledger)['jobs']),5)
         self.submit(client,self.ledger,self.request('appearance',stage='appearance'),self.root/'appearance')
         self.assertEqual(client.posts,1)
+    def test_ten_attempt_policy_blocks_eleventh(self):
+        state=read(self.ledger);state['itemTrial']['maximumGeometryAttempts']=10;write(self.ledger,state)
+        for n in range(10):
+            self.submit(FakeClient(),self.ledger,self.request(str(n)),self.root/str(n));self.terminal('complete')
+        client=FakeClient()
+        with self.assertRaisesRegex(ValueError,'Ten generation attempts'):
+            self.submit(client,self.ledger,self.request('eleventh'),self.root/'eleventh')
+        self.assertEqual(client.posts,0)
+    def test_unlisted_trial_limit_is_refused(self):
+        state=read(self.ledger);state['itemTrial']['maximumGeometryAttempts']=20;write(self.ledger,state)
+        with self.assertRaisesRegex(ValueError,'ten-attempt item trial'):
+            self.submit(FakeClient(),self.ledger,self.request('one'),self.root/'one')
     def test_two_attempts_survive_reference_changes_and_allow_another_model(self):
         for n,ref in enumerate(('a','b')):
             self.submit(FakeClient(),self.ledger,self.request(str(n),reference=ref),self.root/str(n));self.terminal()
@@ -2702,7 +2714,7 @@ class ItemTrialTests(Temporary):
         with self.assertRaisesRegex(ValueError,'stable model'):
             self.submit(FakeClient(),self.ledger,request,self.root/'missing')
         other=self.root/'replacement.json';comfy.initialize_ledger(other,0,'Unrelated ledger')
-        with self.assertRaisesRegex(ValueError,'two-attempt'):
+        with self.assertRaisesRegex(ValueError,'item trial ledger'):
             self.submit(FakeClient(),other,self.request('replacement'),self.root/'replacement')
     def test_item_collection_accepts_only_owned_item_namespace(self):
         token='collected';request=self.request(token);client=FakeClient();job=self.root/'job'

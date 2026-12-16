@@ -62,12 +62,27 @@ class TrialPolicyTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'fresh'): self.change()
         self.assertEqual(self.ledger.read_bytes(), before)
 
-    def test_upgrade_cannot_be_repeated_and_new_trials_default_to_five(self):
+    def test_five_attempt_trial_upgrades_to_ten_with_history(self):
+        self.change(); self.output = self.root/'second-change'
+        write(self.evidence, {'scope': 'all-items', 'maximumGeometryAttempts': 10, 'authorization': 'Double the limits and continue'})
+        jobs = read(self.ledger)['jobs']; result = self.change(maximum=10); current = read(self.ledger)
+        self.assertEqual(current['itemTrial']['maximumGeometryAttempts'], 10)
+        self.assertEqual(current['jobs'], jobs)
+        self.assertEqual([c['previousMaximum'] for c in current['itemTrial']['limitChanges']], [2, 5])
+        self.assertEqual(result['maximumGeometryAttemptsPerModel'], 10)
+
+    def test_two_attempt_trial_cannot_jump_to_ten(self):
+        write(self.evidence, {'scope': 'all-items', 'maximumGeometryAttempts': 10, 'authorization': 'Double the limits'})
+        before = self.ledger.read_bytes()
+        with self.assertRaisesRegex(ValueError, 'never reset'): self.change(maximum=10)
+        self.assertEqual(self.ledger.read_bytes(), before)
+
+    def test_upgrade_cannot_be_repeated_and_new_trials_default_to_ten(self):
         self.change(); after = self.ledger.read_bytes(); self.output = self.root/'second-change'
         with self.assertRaisesRegex(ValueError, 'never reset'): self.change()
         self.assertEqual(self.ledger.read_bytes(), after)
-        new = self.root/'new.json'; initialize_trial(new, 'new', 'Five attempts approved')
-        self.assertEqual(read(new)['itemTrial']['maximumGeometryAttempts'], 5)
+        new = self.root/'new.json'; initialize_trial(new, 'new', 'Ten attempts approved')
+        self.assertEqual(read(new)['itemTrial']['maximumGeometryAttempts'], 10)
         with self.assertRaises(FileExistsError): initialize_trial(new, 'replacement', 'Cannot reset')
 
     def test_appearance_seed_offset_moves_the_one_texture_seed(self):
