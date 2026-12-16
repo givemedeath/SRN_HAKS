@@ -33,10 +33,27 @@
   "ek_hs_register",
   "ek_hs_trideo",
   "ek_sk_console",
-  "ek_sk_desk"
+  "ek_sk_desk",
+  "ek_bk_apdatate",
+  "ek_bk_cideskte",
+  "ek_bk_hareader",
+  "ek_bk_haproces",
+  "ek_bk_hsdispla",
+  "ek_bk_kttradet",
+  "ek_bk_mfcontro",
+  "ek_bk_nsaudiob",
+  "ek_bk_pccheckp",
+  "ek_bk_pcpermit",
+  "ek_bk_pgcashie",
+  "ek_bk_sdfloors",
+  "ek_bk_sdmedica",
+  "ek_bk_ssmainte",
+  "ek_bk_ucguardb",
+  "ek_bk_we_wand"
  ],
  "pulsing": [
-  "ek_hs_djbooth"
+  "ek_hs_djbooth",
+  "ek_bk_hsbillbo"
  ],
  "textures": {
   "compbank": [{"box": [0, 0, 1, 1], "kind": "lit"}],

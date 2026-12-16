@@ -2050,7 +2050,14 @@ so a display case, a booth window or a glass door shows its drawn inside from th
 behind; a `-filled` picture is its drawing with the white inside the prop's outline (white paint, glass, the gaps
 between bars) made off-white so it counts as the prop, so a barred door or mesh shutter is solid; a rear face mirrors
 the front, so lettering reads mirrored from behind; depths are set by the kind of prop, not measured from its sheet,
-and each prop takes the proportions of its drawing; no screen or lamp on them glows at night yet.
+and each prop takes the proportions of its drawing.
+
+By night (operator, 2026-12-15: "make the screens and lamps glow at night and the screens should be animated"): the
+screens, lamps and indicator lights found on a prop's front elevation by their colour and brightness are its lit
+boxes in `tools/envkit/sets/blocks-game.json`, each looked at over its drawing before it was written; a prop whose
+lamp lights the ground round it (a door's or booth's lamp, the bollard light, the studio lights) states a cast light
+there, and a screen, a sign or an indicator only glows. The props with a screen are listed in
+`docs/placeables/screen-motion.json`, so the screen shader moves their light (`tilekit motion`).
 
 The pictures, by sha256:
 

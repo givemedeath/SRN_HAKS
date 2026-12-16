@@ -5426,7 +5426,12 @@
    "provenance": "Twenty props built of boxes in code (`srn_envprop`, `srn_2da`; 2026-12-15)",
    "added": "2026-12-15",
    "blueprint": "ek_bk_df_beam",
-   "category": 211
+   "category": 211,
+   "lights": {
+    "lit": "ek_bk_df_beam",
+    "out": "ek_bk_df_beam_o",
+    "glow": "ek_bk_df_beam_i"
+   }
   },
   {
    "row": 23136,
@@ -5599,7 +5604,12 @@
    "provenance": "More props built of boxes in code (`srn_envprop`, `srn_2da`; 2026-12-15)",
    "added": "2026-12-15",
    "blueprint": "ek_bk_apdatate",
-   "category": 210
+   "category": 210,
+   "lights": {
+    "lit": "ek_bk_apdatate",
+    "out": "ek_bk_apdatate_o",
+    "glow": "ek_bk_apdatate_i"
+   }
   },
   {
    "row": 23150,
@@ -5611,7 +5621,12 @@
    "provenance": "More props built of boxes in code (`srn_envprop`, `srn_2da`; 2026-12-15)",
    "added": "2026-12-15",
    "blueprint": "ek_bk_hareader",
-   "category": 210
+   "category": 210,
+   "lights": {
+    "lit": "ek_bk_hareader",
+    "out": "ek_bk_hareader_o",
+    "glow": "ek_bk_hareader_i"
+   }
   },
   {
    "row": 23151,
@@ -5623,7 +5638,12 @@
    "provenance": "More props built of boxes in code (`srn_envprop`, `srn_2da`; 2026-12-15)",
    "added": "2026-12-15",
    "blueprint": "ek_bk_kttradet",
-   "category": 210
+   "category": 210,
+   "lights": {
+    "lit": "ek_bk_kttradet",
+    "out": "ek_bk_kttradet_o",
+    "glow": "ek_bk_kttradet_i"
+   }
   },
   {
    "row": 23152,
@@ -5635,7 +5655,12 @@
    "provenance": "More props built of boxes in code (`srn_envprop`, `srn_2da`; 2026-12-15)",
    "added": "2026-12-15",
    "blueprint": "ek_bk_pccheckp",
-   "category": 210
+   "category": 210,
+   "lights": {
+    "lit": "ek_bk_pccheckp",
+    "out": "ek_bk_pccheckp_o",
+    "glow": "ek_bk_pccheckp_i"
+   }
   },
   {
    "row": 23153,
@@ -5647,7 +5672,12 @@
    "provenance": "More props built of boxes in code (`srn_envprop`, `srn_2da`; 2026-12-15)",
    "added": "2026-12-15",
    "blueprint": "ek_bk_pcpermit",
-   "category": 210
+   "category": 210,
+   "lights": {
+    "lit": "ek_bk_pcpermit",
+    "out": "ek_bk_pcpermit_o",
+    "glow": "ek_bk_pcpermit_i"
+   }
   },
   {
    "row": 23154,
@@ -5659,7 +5689,12 @@
    "provenance": "More props built of boxes in code (`srn_envprop`, `srn_2da`; 2026-12-15)",
    "added": "2026-12-15",
    "blueprint": "ek_bk_rsfarete",
-   "category": 210
+   "category": 210,
+   "lights": {
+    "lit": "ek_bk_rsfarete",
+    "out": "ek_bk_rsfarete_o",
+    "glow": "ek_bk_rsfarete_i"
+   }
   },
   {
    "row": 23155,
@@ -5671,7 +5706,12 @@
    "provenance": "More props built of boxes in code (`srn_envprop`, `srn_2da`; 2026-12-15)",
    "added": "2026-12-15",
    "blueprint": "ek_bk_nsaudiob",
-   "category": 217
+   "category": 217,
+   "lights": {
+    "lit": "ek_bk_nsaudiob",
+    "out": "ek_bk_nsaudiob_o",
+    "glow": "ek_bk_nsaudiob_i"
+   }
   },
   {
    "row": 23156,
@@ -5743,7 +5783,12 @@
    "provenance": "More props built of boxes in code (`srn_envprop`, `srn_2da`; 2026-12-15)",
    "added": "2026-12-15",
    "blueprint": "ek_bk_hsbillbo",
-   "category": 208
+   "category": 208,
+   "lights": {
+    "lit": "ek_bk_hsbillbo",
+    "out": "ek_bk_hsbillbo_o",
+    "glow": "ek_bk_hsbillbo_i"
+   }
   },
   {
    "row": 23162,
@@ -5755,7 +5800,12 @@
    "provenance": "More props built of boxes in code (`srn_envprop`, `srn_2da`; 2026-12-15)",
    "added": "2026-12-15",
    "blueprint": "ek_bk_ktbollar",
-   "category": 209
+   "category": 209,
+   "lights": {
+    "lit": "ek_bk_ktbollar",
+    "out": "ek_bk_ktbollar_o",
+    "glow": "ek_bk_ktbollar_i"
+   }
   },
   {
    "row": 23163,
@@ -5767,7 +5817,12 @@
    "provenance": "More props built of boxes in code (`srn_envprop`, `srn_2da`; 2026-12-15)",
    "added": "2026-12-15",
    "blueprint": "ek_bk_escelldo",
-   "category": 217
+   "category": 217,
+   "lights": {
+    "lit": "ek_bk_escelldo",
+    "out": "ek_bk_escelldo_o",
+    "glow": "ek_bk_escelldo_i"
+   }
   },
   {
    "row": 23164,
@@ -5779,7 +5834,12 @@
    "provenance": "More props built of boxes in code (`srn_envprop`, `srn_2da`; 2026-12-15)",
    "added": "2026-12-15",
    "blueprint": "ek_bk_lscelldo",
-   "category": 217
+   "category": 217,
+   "lights": {
+    "lit": "ek_bk_lscelldo",
+    "out": "ek_bk_lscelldo_o",
+    "glow": "ek_bk_lscelldo_i"
+   }
   },
   {
    "row": 23165,
@@ -5815,7 +5875,12 @@
    "provenance": "More props built of boxes in code (`srn_envprop`, `srn_2da`; 2026-12-15)",
    "added": "2026-12-15",
    "blueprint": "ek_bk_cideskte",
-   "category": 218
+   "category": 218,
+   "lights": {
+    "lit": "ek_bk_cideskte",
+    "out": "ek_bk_cideskte_o",
+    "glow": "ek_bk_cideskte_i"
+   }
   },
   {
    "row": 23168,
@@ -5839,7 +5904,12 @@
    "provenance": "More props built of boxes in code (`srn_envprop`, `srn_2da`; 2026-12-15)",
    "added": "2026-12-15",
    "blueprint": "ek_bk_mfcontro",
-   "category": 218
+   "category": 218,
+   "lights": {
+    "lit": "ek_bk_mfcontro",
+    "out": "ek_bk_mfcontro_o",
+    "glow": "ek_bk_mfcontro_i"
+   }
   },
   {
    "row": 23170,
@@ -5851,7 +5921,12 @@
    "provenance": "More props built of boxes in code (`srn_envprop`, `srn_2da`; 2026-12-15)",
    "added": "2026-12-15",
    "blueprint": "ek_bk_sdmedica",
-   "category": 218
+   "category": 218,
+   "lights": {
+    "lit": "ek_bk_sdmedica",
+    "out": "ek_bk_sdmedica_o",
+    "glow": "ek_bk_sdmedica_i"
+   }
   },
   {
    "row": 23171,
@@ -5875,7 +5950,12 @@
    "provenance": "More props built of boxes in code (`srn_envprop`, `srn_2da`; 2026-12-15)",
    "added": "2026-12-15",
    "blueprint": "ek_bk_rstrackb",
-   "category": 211
+   "category": 211,
+   "lights": {
+    "lit": "ek_bk_rstrackb",
+    "out": "ek_bk_rstrackb_o",
+    "glow": "ek_bk_rstrackb_i"
+   }
   },
   {
    "row": 23173,
@@ -5887,7 +5967,12 @@
    "provenance": "More props built of boxes in code (`srn_envprop`, `srn_2da`; 2026-12-15)",
    "added": "2026-12-15",
    "blueprint": "ek_bk_cidispla",
-   "category": 218
+   "category": 218,
+   "lights": {
+    "lit": "ek_bk_cidispla",
+    "out": "ek_bk_cidispla_o",
+    "glow": "ek_bk_cidispla_i"
+   }
   },
   {
    "row": 23174,
@@ -5923,7 +6008,12 @@
    "provenance": "More props built of boxes in code (`srn_envprop`, `srn_2da`; 2026-12-15)",
    "added": "2026-12-15",
    "blueprint": "ek_bk_hsdispla",
-   "category": 218
+   "category": 218,
+   "lights": {
+    "lit": "ek_bk_hsdispla",
+    "out": "ek_bk_hsdispla_o",
+    "glow": "ek_bk_hsdispla_i"
+   }
   },
   {
    "row": 23177,
@@ -5947,7 +6037,12 @@
    "provenance": "More props built of boxes in code (`srn_envprop`, `srn_2da`; 2026-12-15)",
    "added": "2026-12-15",
    "blueprint": "ek_bk_csgarage",
-   "category": 217
+   "category": 217,
+   "lights": {
+    "lit": "ek_bk_csgarage",
+    "out": "ek_bk_csgarage_o",
+    "glow": "ek_bk_csgarage_i"
+   }
   },
   {
    "row": 23179,
@@ -5959,7 +6054,12 @@
    "provenance": "More props built of boxes in code (`srn_envprop`, `srn_2da`; 2026-12-15)",
    "added": "2026-12-15",
    "blueprint": "ek_bk_cssecuri",
-   "category": 217
+   "category": 217,
+   "lights": {
+    "lit": "ek_bk_cssecuri",
+    "out": "ek_bk_cssecuri_o",
+    "glow": "ek_bk_cssecuri_i"
+   }
   },
   {
    "row": 23180,
@@ -5971,7 +6071,12 @@
    "provenance": "More props built of boxes in code (`srn_envprop`, `srn_2da`; 2026-12-15)",
    "added": "2026-12-15",
    "blueprint": "ek_bk_dsbaydoo",
-   "category": 217
+   "category": 217,
+   "lights": {
+    "lit": "ek_bk_dsbaydoo",
+    "out": "ek_bk_dsbaydoo_o",
+    "glow": "ek_bk_dsbaydoo_i"
+   }
   },
   {
    "row": 23181,
@@ -5983,7 +6088,12 @@
    "provenance": "More props built of boxes in code (`srn_envprop`, `srn_2da`; 2026-12-15)",
    "added": "2026-12-15",
    "blueprint": "ek_bk_gcservic",
-   "category": 217
+   "category": 217,
+   "lights": {
+    "lit": "ek_bk_gcservic",
+    "out": "ek_bk_gcservic_o",
+    "glow": "ek_bk_gcservic_i"
+   }
   },
   {
    "row": 23182,
@@ -5995,7 +6105,12 @@
    "provenance": "More props built of boxes in code (`srn_envprop`, `srn_2da`; 2026-12-15)",
    "added": "2026-12-15",
    "blueprint": "ek_bk_hablastg",
-   "category": 217
+   "category": 217,
+   "lights": {
+    "lit": "ek_bk_hablastg",
+    "out": "ek_bk_hablastg_o",
+    "glow": "ek_bk_hablastg_i"
+   }
   },
   {
    "row": 23183,
@@ -6007,7 +6122,12 @@
    "provenance": "More props built of boxes in code (`srn_envprop`, `srn_2da`; 2026-12-15)",
    "added": "2026-12-15",
    "blueprint": "ek_bk_mfshutte",
-   "category": 217
+   "category": 217,
+   "lights": {
+    "lit": "ek_bk_mfshutte",
+    "out": "ek_bk_mfshutte_o",
+    "glow": "ek_bk_mfshutte_i"
+   }
   },
   {
    "row": 23184,
@@ -6019,7 +6139,12 @@
    "provenance": "More props built of boxes in code (`srn_envprop`, `srn_2da`; 2026-12-15)",
    "added": "2026-12-15",
    "blueprint": "ek_bk_stsealed",
-   "category": 217
+   "category": 217,
+   "lights": {
+    "lit": "ek_bk_stsealed",
+    "out": "ek_bk_stsealed_o",
+    "glow": "ek_bk_stsealed_i"
+   }
   },
   {
    "row": 23185,
@@ -6031,7 +6156,12 @@
    "provenance": "More props built of boxes in code (`srn_envprop`, `srn_2da`; 2026-12-15)",
    "added": "2026-12-15",
    "blueprint": "ek_bk_thhangar",
-   "category": 217
+   "category": 217,
+   "lights": {
+    "lit": "ek_bk_thhangar",
+    "out": "ek_bk_thhangar_o",
+    "glow": "ek_bk_thhangar_i"
+   }
   },
   {
    "row": 23186,
@@ -6043,7 +6173,12 @@
    "provenance": "More props built of boxes in code (`srn_envprop`, `srn_2da`; 2026-12-15)",
    "added": "2026-12-15",
    "blueprint": "ek_bk_uhbulkhe",
-   "category": 217
+   "category": 217,
+   "lights": {
+    "lit": "ek_bk_uhbulkhe",
+    "out": "ek_bk_uhbulkhe_o",
+    "glow": "ek_bk_uhbulkhe_i"
+   }
   },
   {
    "row": 23187,
@@ -6055,7 +6190,12 @@
    "provenance": "More props built of boxes in code (`srn_envprop`, `srn_2da`; 2026-12-15)",
    "added": "2026-12-15",
    "blueprint": "ek_bk_wtdockdo",
-   "category": 217
+   "category": 217,
+   "lights": {
+    "lit": "ek_bk_wtdockdo",
+    "out": "ek_bk_wtdockdo_o",
+    "glow": "ek_bk_wtdockdo_i"
+   }
   },
   {
    "row": 23188,
@@ -6079,7 +6219,12 @@
    "provenance": "More props built of boxes in code (`srn_envprop`, `srn_2da`; 2026-12-15)",
    "added": "2026-12-15",
    "blueprint": "ek_bk_acairloc",
-   "category": 217
+   "category": 217,
+   "lights": {
+    "lit": "ek_bk_acairloc",
+    "out": "ek_bk_acairloc_o",
+    "glow": "ek_bk_acairloc_i"
+   }
   },
   {
    "row": 23190,
@@ -6103,7 +6248,12 @@
    "provenance": "More props built of boxes in code (`srn_envprop`, `srn_2da`; 2026-12-15)",
    "added": "2026-12-15",
    "blueprint": "ek_bk_chhallwa",
-   "category": 217
+   "category": 217,
+   "lights": {
+    "lit": "ek_bk_chhallwa",
+    "out": "ek_bk_chhallwa_o",
+    "glow": "ek_bk_chhallwa_i"
+   }
   },
   {
    "row": 23192,
@@ -6115,7 +6265,12 @@
    "provenance": "More props built of boxes in code (`srn_envprop`, `srn_2da`; 2026-12-15)",
    "added": "2026-12-15",
    "blueprint": "ek_bk_chsafero",
-   "category": 217
+   "category": 217,
+   "lights": {
+    "lit": "ek_bk_chsafero",
+    "out": "ek_bk_chsafero_o",
+    "glow": "ek_bk_chsafero_i"
+   }
   },
   {
    "row": 23193,
@@ -6127,7 +6282,12 @@
    "provenance": "More props built of boxes in code (`srn_envprop`, `srn_2da`; 2026-12-15)",
    "added": "2026-12-15",
    "blueprint": "ek_bk_dfdragon",
-   "category": 217
+   "category": 217,
+   "lights": {
+    "lit": "ek_bk_dfdragon",
+    "out": "ek_bk_dfdragon_o",
+    "glow": "ek_bk_dfdragon_i"
+   }
   },
   {
    "row": 23194,
@@ -6139,7 +6299,12 @@
    "provenance": "More props built of boxes in code (`srn_envprop`, `srn_2da`; 2026-12-15)",
    "added": "2026-12-15",
    "blueprint": "ek_bk_dfsteeld",
-   "category": 217
+   "category": 217,
+   "lights": {
+    "lit": "ek_bk_dfsteeld",
+    "out": "ek_bk_dfsteeld_o",
+    "glow": "ek_bk_dfsteeld_i"
+   }
   },
   {
    "row": 23195,
@@ -6151,7 +6316,12 @@
    "provenance": "More props built of boxes in code (`srn_envprop`, `srn_2da`; 2026-12-15)",
    "added": "2026-12-15",
    "blueprint": "ek_bk_ecsecuri",
-   "category": 217
+   "category": 217,
+   "lights": {
+    "lit": "ek_bk_ecsecuri",
+    "out": "ek_bk_ecsecuri_o",
+    "glow": "ek_bk_ecsecuri_i"
+   }
   },
   {
    "row": 23196,
@@ -6163,7 +6333,12 @@
    "provenance": "More props built of boxes in code (`srn_envprop`, `srn_2da`; 2026-12-15)",
    "added": "2026-12-15",
    "blueprint": "ek_bk_gcceremo",
-   "category": 217
+   "category": 217,
+   "lights": {
+    "lit": "ek_bk_gcceremo",
+    "out": "ek_bk_gcceremo_o",
+    "glow": "ek_bk_gcceremo_i"
+   }
   },
   {
    "row": 23197,
@@ -6187,7 +6362,12 @@
    "provenance": "More props built of boxes in code (`srn_envprop`, `srn_2da`; 2026-12-15)",
    "added": "2026-12-15",
    "blueprint": "ek_bk_mlairloc",
-   "category": 217
+   "category": 217,
+   "lights": {
+    "lit": "ek_bk_mlairloc",
+    "out": "ek_bk_mlairloc_o",
+    "glow": "ek_bk_mlairloc_i"
+   }
   },
   {
    "row": 23199,
@@ -6211,7 +6391,12 @@
    "provenance": "More props built of boxes in code (`srn_envprop`, `srn_2da`; 2026-12-15)",
    "added": "2026-12-15",
    "blueprint": "ek_bk_mldroner",
-   "category": 214
+   "category": 214,
+   "lights": {
+    "lit": "ek_bk_mldroner",
+    "out": "ek_bk_mldroner_o",
+    "glow": "ek_bk_mldroner_i"
+   }
   },
   {
    "row": 23201,
@@ -6223,7 +6408,12 @@
    "provenance": "More props built of boxes in code (`srn_envprop`, `srn_2da`; 2026-12-15)",
    "added": "2026-12-15",
    "blueprint": "ek_bk_pgelevat",
-   "category": 217
+   "category": 217,
+   "lights": {
+    "lit": "ek_bk_pgelevat",
+    "out": "ek_bk_pgelevat_o",
+    "glow": "ek_bk_pgelevat_i"
+   }
   },
   {
    "row": 23202,
@@ -6235,7 +6425,12 @@
    "provenance": "More props built of boxes in code (`srn_envprop`, `srn_2da`; 2026-12-15)",
    "added": "2026-12-15",
    "blueprint": "ek_bk_dfexecut",
-   "category": 218
+   "category": 218,
+   "lights": {
+    "lit": "ek_bk_dfexecut",
+    "out": "ek_bk_dfexecut_o",
+    "glow": "ek_bk_dfexecut_i"
+   }
   },
   {
    "row": 23203,
@@ -6259,7 +6454,12 @@
    "provenance": "More props built of boxes in code (`srn_envprop`, `srn_2da`; 2026-12-15)",
    "added": "2026-12-15",
    "blueprint": "ek_bk_sdfloors",
-   "category": 218
+   "category": 218,
+   "lights": {
+    "lit": "ek_bk_sdfloors",
+    "out": "ek_bk_sdfloors_o",
+    "glow": "ek_bk_sdfloors_i"
+   }
   },
   {
    "row": 23205,
@@ -6271,7 +6471,12 @@
    "provenance": "More props built of boxes in code (`srn_envprop`, `srn_2da`; 2026-12-15)",
    "added": "2026-12-15",
    "blueprint": "ek_bk_apsample",
-   "category": 218
+   "category": 218,
+   "lights": {
+    "lit": "ek_bk_apsample",
+    "out": "ek_bk_apsample_o",
+    "glow": "ek_bk_apsample_i"
+   }
   },
   {
    "row": 23206,
@@ -6283,7 +6488,12 @@
    "provenance": "More props built of boxes in code (`srn_envprop`, `srn_2da`; 2026-12-15)",
    "added": "2026-12-15",
    "blueprint": "ek_bk_ccgarage",
-   "category": 217
+   "category": 217,
+   "lights": {
+    "lit": "ek_bk_ccgarage",
+    "out": "ek_bk_ccgarage_o",
+    "glow": "ek_bk_ccgarage_i"
+   }
   },
   {
    "row": 23207,
@@ -6295,7 +6505,12 @@
    "provenance": "More props built of boxes in code (`srn_envprop`, `srn_2da`; 2026-12-15)",
    "added": "2026-12-15",
    "blueprint": "ek_bk_esgearbe",
-   "category": 218
+   "category": 218,
+   "lights": {
+    "lit": "ek_bk_esgearbe",
+    "out": "ek_bk_esgearbe_o",
+    "glow": "ek_bk_esgearbe_i"
+   }
   },
   {
    "row": 23208,
@@ -6319,7 +6534,12 @@
    "provenance": "More props built of boxes in code (`srn_envprop`, `srn_2da`; 2026-12-15)",
    "added": "2026-12-15",
    "blueprint": "ek_bk_plentran",
-   "category": 217
+   "category": 217,
+   "lights": {
+    "lit": "ek_bk_plentran",
+    "out": "ek_bk_plentran_o",
+    "glow": "ek_bk_plentran_i"
+   }
   },
   {
    "row": 23210,
@@ -6331,7 +6551,12 @@
    "provenance": "More props built of boxes in code (`srn_envprop`, `srn_2da`; 2026-12-15)",
    "added": "2026-12-15",
    "blueprint": "ek_bk_hsgreens",
-   "category": 218
+   "category": 218,
+   "lights": {
+    "lit": "ek_bk_hsgreens",
+    "out": "ek_bk_hsgreens_o",
+    "glow": "ek_bk_hsgreens_i"
+   }
   },
   {
    "row": 23211,
@@ -6355,7 +6580,12 @@
    "provenance": "More props built of boxes in code (`srn_envprop`, `srn_2da`; 2026-12-15)",
    "added": "2026-12-15",
    "blueprint": "ek_bk_ccinspec",
-   "category": 210
+   "category": 210,
+   "lights": {
+    "lit": "ek_bk_ccinspec",
+    "out": "ek_bk_ccinspec_o",
+    "glow": "ek_bk_ccinspec_i"
+   }
   },
   {
    "row": 23213,
@@ -6367,7 +6597,12 @@
    "provenance": "More props built of boxes in code (`srn_envprop`, `srn_2da`; 2026-12-15)",
    "added": "2026-12-15",
    "blueprint": "ek_bk_ccsecuri",
-   "category": 210
+   "category": 210,
+   "lights": {
+    "lit": "ek_bk_ccsecuri",
+    "out": "ek_bk_ccsecuri_o",
+    "glow": "ek_bk_ccsecuri_i"
+   }
   },
   {
    "row": 23214,
@@ -6379,7 +6614,12 @@
    "provenance": "More props built of boxes in code (`srn_envprop`, `srn_2da`; 2026-12-15)",
    "added": "2026-12-15",
    "blueprint": "ek_bk_haguardb",
-   "category": 210
+   "category": 210,
+   "lights": {
+    "lit": "ek_bk_haguardb",
+    "out": "ek_bk_haguardb_o",
+    "glow": "ek_bk_haguardb_i"
+   }
   },
   {
    "row": 23215,
@@ -6391,7 +6631,12 @@
    "provenance": "More props built of boxes in code (`srn_envprop`, `srn_2da`; 2026-12-15)",
    "added": "2026-12-15",
    "blueprint": "ek_bk_haproces",
-   "category": 210
+   "category": 210,
+   "lights": {
+    "lit": "ek_bk_haproces",
+    "out": "ek_bk_haproces_o",
+    "glow": "ek_bk_haproces_i"
+   }
   },
   {
    "row": 23216,
@@ -6403,7 +6648,12 @@
    "provenance": "More props built of boxes in code (`srn_envprop`, `srn_2da`; 2026-12-15)",
    "added": "2026-12-15",
    "blueprint": "ek_bk_pgcashie",
-   "category": 210
+   "category": 210,
+   "lights": {
+    "lit": "ek_bk_pgcashie",
+    "out": "ek_bk_pgcashie_o",
+    "glow": "ek_bk_pgcashie_i"
+   }
   },
   {
    "row": 23217,
@@ -6415,7 +6665,12 @@
    "provenance": "More props built of boxes in code (`srn_envprop`, `srn_2da`; 2026-12-15)",
    "added": "2026-12-15",
    "blueprint": "ek_bk_ssmainte",
-   "category": 210
+   "category": 210,
+   "lights": {
+    "lit": "ek_bk_ssmainte",
+    "out": "ek_bk_ssmainte_o",
+    "glow": "ek_bk_ssmainte_i"
+   }
   },
   {
    "row": 23218,
@@ -6427,7 +6682,12 @@
    "provenance": "More props built of boxes in code (`srn_envprop`, `srn_2da`; 2026-12-15)",
    "added": "2026-12-15",
    "blueprint": "ek_bk_ucguardb",
-   "category": 210
+   "category": 210,
+   "lights": {
+    "lit": "ek_bk_ucguardb",
+    "out": "ek_bk_ucguardb_o",
+    "glow": "ek_bk_ucguardb_i"
+   }
   },
   {
    "row": 23219,

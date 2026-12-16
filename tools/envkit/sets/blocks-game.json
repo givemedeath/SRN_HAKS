@@ -94,6 +94,76 @@
    "source": "built/draco-beam-gate",
    "height": 1.1,
    "colour": 1024,
+   "lit": [
+    {
+     "part": "indicator",
+     "box": [
+      [
+       -1.094,
+       -0.246,
+       0.756
+      ],
+      [
+       -0.458,
+       0.246,
+       0.988
+      ]
+     ],
+     "value": 0.5,
+     "saturation": 0.4
+    },
+    {
+     "part": "indicator",
+     "box": [
+      [
+       0.705,
+       -0.246,
+       0.766
+      ],
+      [
+       1.094,
+       0.246,
+       0.988
+      ]
+     ],
+     "value": 0.5,
+     "saturation": 0.4
+    },
+    {
+     "part": "indicator",
+     "box": [
+      [
+       0.962,
+       -0.246,
+       0.737
+      ],
+      [
+       1.242,
+       0.246,
+       0.978
+      ]
+     ],
+     "value": 0.5,
+     "saturation": 0.4
+    },
+    {
+     "part": "indicator",
+     "box": [
+      [
+       -1.242,
+       -0.246,
+       0.737
+      ],
+      [
+       -0.962,
+       0.246,
+       0.978
+      ]
+     ],
+     "value": 0.5,
+     "saturation": 0.4
+    }
+   ],
    "measuredAt": 1.1,
    "placeable": {
     "label": "Draco Foundation, Beam Gate",
@@ -288,6 +358,42 @@
    "source": "built/apex-plasmids--data-terminal",
    "height": 1.5,
    "colour": 1024,
+   "lit": [
+    {
+     "part": "screen",
+     "box": [
+      [
+       -0.425,
+       -0.315,
+       0.96
+      ],
+      [
+       0.425,
+       0.315,
+       1.501
+      ]
+     ],
+     "value": 0.5,
+     "saturation": 0.4
+    },
+    {
+     "part": "screen",
+     "box": [
+      [
+       -0.22,
+       -0.315,
+       0.831
+      ],
+      [
+       0.027,
+       0.315,
+       1.008
+      ]
+     ],
+     "value": 0.5,
+     "saturation": 0.4
+    }
+   ],
    "measuredAt": 1.5,
    "placeable": {
     "label": "Apex Plasmids, Data Terminal",
@@ -301,6 +407,127 @@
    "height": 0.3,
    "colour": 1024,
    "lift": 1.2,
+   "lit": [
+    {
+     "part": "screen",
+     "box": [
+      [
+       -0.393,
+       -0.087,
+       1.226
+      ],
+      [
+       -0.047,
+       0.087,
+       1.485
+      ]
+     ],
+     "value": 0.5,
+     "saturation": 0.4
+    },
+    {
+     "part": "screen",
+     "box": [
+      [
+       0.427,
+       -0.087,
+       1.187
+      ],
+      [
+       0.702,
+       0.087,
+       1.507
+      ]
+     ],
+     "value": 0.5,
+     "saturation": 0.4
+    },
+    {
+     "part": "screen",
+     "box": [
+      [
+       0.036,
+       -0.087,
+       1.247
+      ],
+      [
+       0.344,
+       0.087,
+       1.464
+      ]
+     ],
+     "value": 0.5,
+     "saturation": 0.4
+    },
+    {
+     "part": "screen",
+     "box": [
+      [
+       0.188,
+       -0.087,
+       1.209
+      ],
+      [
+       0.36,
+       0.087,
+       1.376
+      ]
+     ],
+     "value": 0.5,
+     "saturation": 0.4
+    },
+    {
+     "part": "screen",
+     "box": [
+      [
+       0.02,
+       -0.087,
+       1.209
+      ],
+      [
+       0.192,
+       0.087,
+       1.376
+      ]
+     ],
+     "value": 0.5,
+     "saturation": 0.4
+    },
+    {
+     "part": "screen",
+     "box": [
+      [
+       0.188,
+       -0.087,
+       1.329
+      ],
+      [
+       0.36,
+       0.087,
+       1.496
+      ]
+     ],
+     "value": 0.5,
+     "saturation": 0.4
+    },
+    {
+     "part": "screen",
+     "box": [
+      [
+       0.02,
+       -0.087,
+       1.329
+      ],
+      [
+       0.192,
+       0.087,
+       1.496
+      ]
+     ],
+     "value": 0.5,
+     "saturation": 0.4
+    }
+   ],
    "measuredAt": {
     "height": 0.3,
     "lift": 1.2
@@ -316,6 +543,25 @@
    "source": "built/koshari-trading-house--trade-terminal",
    "height": 1.4,
    "colour": 1024,
+   "lit": [
+    {
+     "part": "screen",
+     "box": [
+      [
+       -0.396,
+       -0.312,
+       0.977
+      ],
+      [
+       0.396,
+       0.312,
+       1.407
+      ]
+     ],
+     "value": 0.5,
+     "saturation": 0.4
+    }
+   ],
    "measuredAt": 1.4,
    "placeable": {
     "label": "Koshari Trading House, Trade Terminal",
@@ -328,6 +574,92 @@
    "source": "built/pcc-customs--checkpoint-terminal",
    "height": 1.4,
    "colour": 1024,
+   "lit": [
+    {
+     "part": "screen",
+     "box": [
+      [
+       -0.35,
+       -0.312,
+       0.879
+      ],
+      [
+       0.35,
+       0.312,
+       1.216
+      ]
+     ],
+     "value": 0.5,
+     "saturation": 0.4
+    },
+    {
+     "part": "screen",
+     "box": [
+      [
+       -0.35,
+       -0.312,
+       1.119
+      ],
+      [
+       0.35,
+       0.312,
+       1.303
+      ]
+     ],
+     "value": 0.5,
+     "saturation": 0.4
+    },
+    {
+     "part": "lamp",
+     "box": [
+      [
+       -0.339,
+       -0.312,
+       0.698
+      ],
+      [
+       -0.061,
+       0.312,
+       0.915
+      ]
+     ],
+     "value": 0.5
+    },
+    {
+     "part": "indicator",
+     "box": [
+      [
+       -0.361,
+       -0.312,
+       0.747
+      ],
+      [
+       -0.166,
+       0.312,
+       0.915
+      ]
+     ],
+     "value": 0.5,
+     "saturation": 0.4
+    },
+    {
+     "part": "indicator",
+     "box": [
+      [
+       0.166,
+       -0.312,
+       0.747
+      ],
+      [
+       0.355,
+       0.312,
+       0.904
+      ]
+     ],
+     "value": 0.5,
+     "saturation": 0.4
+    }
+   ],
    "measuredAt": 1.4,
    "placeable": {
     "label": "PCC Customs, Checkpoint Terminal",
@@ -340,6 +672,59 @@
    "source": "built/pcc-customs--permit-kiosk",
    "height": 1.4,
    "colour": 1024,
+   "lit": [
+    {
+     "part": "screen",
+     "box": [
+      [
+       -0.215,
+       -0.312,
+       0.808
+      ],
+      [
+       0.247,
+       0.312,
+       1.161
+      ]
+     ],
+     "value": 0.5,
+     "saturation": 0.4
+    },
+    {
+     "part": "screen",
+     "box": [
+      [
+       -0.051,
+       -0.312,
+       0.649
+      ],
+      [
+       0.231,
+       0.312,
+       0.817
+      ]
+     ],
+     "value": 0.5,
+     "saturation": 0.4
+    },
+    {
+     "part": "indicator",
+     "box": [
+      [
+       -0.247,
+       -0.312,
+       0.654
+      ],
+      [
+       -0.08,
+       0.312,
+       0.806
+      ]
+     ],
+     "value": 0.5,
+     "saturation": 0.4
+    }
+   ],
    "measuredAt": 1.4,
    "placeable": {
     "label": "PCC Customs, Permit Kiosk",
@@ -352,6 +737,40 @@
    "source": "built/rtg-station--fare-terminal",
    "height": 1.4,
    "colour": 1024,
+   "lit": [
+    {
+     "part": "lamp",
+     "box": [
+      [
+       -0.164,
+       -0.312,
+       1.24
+      ],
+      [
+       0.164,
+       0.312,
+       1.462
+      ]
+     ],
+     "value": 0.5
+    },
+    {
+     "part": "lamp",
+     "box": [
+      [
+       -0.18,
+       -0.312,
+       1.174
+      ],
+      [
+       0.175,
+       0.312,
+       1.331
+      ]
+     ],
+     "value": 0.5
+    }
+   ],
    "measuredAt": 1.4,
    "placeable": {
     "label": "RTG Station, Fare Terminal",
@@ -364,6 +783,174 @@
    "source": "built/nabs-studio--audio-booth",
    "height": 2.6,
    "colour": 1024,
+   "lit": [
+    {
+     "part": "indicator",
+     "box": [
+      [
+       -0.563,
+       -1.344,
+       2.036
+      ],
+      [
+       0.563,
+       1.344,
+       2.582
+      ]
+     ],
+     "value": 0.5,
+     "saturation": 0.4
+    },
+    {
+     "part": "screen",
+     "box": [
+      [
+       1.05,
+       -1.344,
+       1.1
+      ],
+      [
+       1.644,
+       1.344,
+       1.936
+      ]
+     ],
+     "value": 0.5,
+     "saturation": 0.4
+    },
+    {
+     "part": "lamp",
+     "box": [
+      [
+       -0.515,
+       -1.344,
+       2.069
+      ],
+      [
+       0.515,
+       1.344,
+       2.55
+      ]
+     ],
+     "value": 0.5
+    },
+    {
+     "part": "screen",
+     "box": [
+      [
+       -1.354,
+       -1.344,
+       1.148
+      ],
+      [
+       -0.679,
+       1.344,
+       1.759
+      ]
+     ],
+     "value": 0.5,
+     "saturation": 0.4
+    },
+    {
+     "part": "lamp",
+     "box": [
+      [
+       0.259,
+       -1.344,
+       1.729
+      ],
+      [
+       1.596,
+       1.344,
+       2.098
+      ]
+     ],
+     "value": 0.5
+    },
+    {
+     "part": "lamp",
+     "box": [
+      [
+       -1.58,
+       -1.344,
+       1.729
+      ],
+      [
+       -0.276,
+       1.344,
+       2.098
+      ]
+     ],
+     "value": 0.5
+    },
+    {
+     "part": "lamp",
+     "box": [
+      [
+       -2.209,
+       -1.344,
+       0.373
+      ],
+      [
+       -0.711,
+       1.344,
+       0.709
+      ]
+     ],
+     "value": 0.5
+    },
+    {
+     "part": "screen",
+     "box": [
+      [
+       0.05,
+       -1.344,
+       0.906
+      ],
+      [
+       0.709,
+       1.344,
+       1.339
+      ]
+     ],
+     "value": 0.5,
+     "saturation": 0.4
+    },
+    {
+     "part": "screen",
+     "box": [
+      [
+       0.034,
+       -1.344,
+       1.132
+      ],
+      [
+       0.563,
+       1.344,
+       1.613
+      ]
+     ],
+     "value": 0.5,
+     "saturation": 0.4
+    },
+    {
+     "part": "indicator",
+     "box": [
+      [
+       0.13,
+       -1.344,
+       0.615
+      ],
+      [
+       0.612,
+       1.344,
+       0.968
+      ]
+     ],
+     "value": 0.5,
+     "saturation": 0.4
+    }
+   ],
    "measuredAt": 2.6,
    "placeable": {
     "label": "NABS Studio, Audio Booth",
@@ -436,6 +1023,26 @@
    "source": "built/horizon-studio--billboard",
    "height": 5.0,
    "colour": 1024,
+   "lit": [
+    {
+     "part": "screen",
+     "box": [
+      [
+       -4.909,
+       -1.074,
+       1.462
+      ],
+      [
+       4.87,
+       1.074,
+       4.53
+      ]
+     ],
+     "value": 0.5,
+     "gain": 0.5,
+     "saturation": 0.4
+    }
+   ],
    "measuredAt": 5.0,
    "placeable": {
     "label": "Horizon Studio, Billboard",
@@ -448,18 +1055,61 @@
    "source": "built/koshari-trading-house--bollard-light",
    "height": 1.1,
    "colour": 1024,
+   "lit": [
+    {
+     "part": "lamp",
+     "box": [
+      [
+       -0.131,
+       -0.203,
+       0.768
+      ],
+      [
+       0.131,
+       0.203,
+       1.067
+      ]
+     ],
+     "value": 0.5
+    }
+   ],
    "measuredAt": 1.1,
    "placeable": {
     "label": "Koshari Trading House, Bollard Light",
     "sound": 28,
     "category": 209,
-    "light": null
+    "light": {
+     "colour": 1,
+     "at": [
+      0.0,
+      0.3,
+      0.82
+     ]
+    }
    }
   },
   "ek_bk_escelldo": {
    "source": "built/eagle-security--cell-door",
    "height": 2.4,
    "colour": 1024,
+   "lit": [
+    {
+     "part": "lamp",
+     "box": [
+      [
+       -0.252,
+       -0.217,
+       1.614
+      ],
+      [
+       0.336,
+       0.217,
+       1.901
+      ]
+     ],
+     "value": 0.5
+    }
+   ],
    "measuredAt": 2.4,
    "placeable": {
     "label": "Eagle Security, Cell Door",
@@ -472,12 +1122,54 @@
    "source": "built/lone-star-precinct--cell-door",
    "height": 2.4,
    "colour": 1024,
+   "lit": [
+    {
+     "part": "lamp",
+     "box": [
+      [
+       -0.401,
+       -0.217,
+       1.961
+      ],
+      [
+       0.401,
+       0.217,
+       2.267
+      ]
+     ],
+     "value": 0.5
+    },
+    {
+     "part": "indicator",
+     "box": [
+      [
+       -0.945,
+       -0.217,
+       1.23
+      ],
+      [
+       -0.649,
+       0.217,
+       1.554
+      ]
+     ],
+     "value": 0.5,
+     "saturation": 0.4
+    }
+   ],
    "measuredAt": 2.4,
    "placeable": {
     "label": "Lone Star Precinct, Cell Door",
     "sound": 28,
     "category": 217,
-    "light": null
+    "light": {
+     "colour": 1,
+     "at": [
+      0.0,
+      0.28,
+      2.05
+     ]
+    }
    }
   },
   "ek_bk_sdcoffee": {
@@ -508,6 +1200,25 @@
    "source": "built/casquilho-imports--desk-terminal",
    "height": 1.25,
    "colour": 1024,
+   "lit": [
+    {
+     "part": "screen",
+     "box": [
+      [
+       -0.494,
+       -0.462,
+       0.691
+      ],
+      [
+       0.5,
+       0.462,
+       1.23
+      ]
+     ],
+     "value": 0.5,
+     "saturation": 0.4
+    }
+   ],
    "measuredAt": 1.25,
    "placeable": {
     "label": "Casquilho Imports, Desk Terminal",
@@ -532,6 +1243,93 @@
    "source": "built/mesametric-facility--control-console",
    "height": 1.3,
    "colour": 1024,
+   "lit": [
+    {
+     "part": "screen",
+     "box": [
+      [
+       0.121,
+       -0.461,
+       0.831
+      ],
+      [
+       0.628,
+       0.461,
+       1.216
+      ]
+     ],
+     "value": 0.5,
+     "saturation": 0.4
+    },
+    {
+     "part": "screen",
+     "box": [
+      [
+       -0.441,
+       -0.461,
+       0.965
+      ],
+      [
+       0.008,
+       0.461,
+       1.254
+      ]
+     ],
+     "value": 0.5,
+     "saturation": 0.4
+    },
+    {
+     "part": "screen",
+     "box": [
+      [
+       0.105,
+       -0.461,
+       0.831
+      ],
+      [
+       0.414,
+       0.461,
+       1.007
+      ]
+     ],
+     "value": 0.5,
+     "saturation": 0.4
+    },
+    {
+     "part": "screen",
+     "box": [
+      [
+       0.239,
+       -0.461,
+       1.131
+      ],
+      [
+       0.628,
+       0.461,
+       1.286
+      ]
+     ],
+     "value": 0.5,
+     "saturation": 0.4
+    },
+    {
+     "part": "screen",
+     "box": [
+      [
+       0.019,
+       -0.461,
+       0.949
+      ],
+      [
+       0.222,
+       0.461,
+       1.162
+      ]
+     ],
+     "value": 0.5,
+     "saturation": 0.4
+    }
+   ],
    "measuredAt": 1.3,
    "placeable": {
     "label": "Mesametric Facility, Control Console",
@@ -544,6 +1342,42 @@
    "source": "built/street-doc--medical-console",
    "height": 1.3,
    "colour": 1024,
+   "lit": [
+    {
+     "part": "screen",
+     "box": [
+      [
+       -0.018,
+       -0.462,
+       0.841
+      ],
+      [
+       0.674,
+       0.462,
+       1.302
+      ]
+     ],
+     "value": 0.5,
+     "saturation": 0.4
+    },
+    {
+     "part": "screen",
+     "box": [
+      [
+       -0.668,
+       -0.462,
+       0.841
+      ],
+      [
+       0.002,
+       0.462,
+       1.302
+      ]
+     ],
+     "value": 0.5,
+     "saturation": 0.4
+    }
+   ],
    "measuredAt": 1.3,
    "placeable": {
     "label": "Street Doc, Medical Console",
@@ -568,6 +1402,56 @@
    "source": "built/rtg-station--track-barrier",
    "height": 1.3,
    "colour": 1024,
+   "lit": [
+    {
+     "part": "lamp",
+     "box": [
+      [
+       -0.237,
+       -0.239,
+       1.026
+      ],
+      [
+       0.899,
+       0.239,
+       1.304
+      ]
+     ],
+     "value": 0.5
+    },
+    {
+     "part": "lamp",
+     "box": [
+      [
+       -0.948,
+       -0.239,
+       1.026
+      ],
+      [
+       -0.192,
+       0.239,
+       1.304
+      ]
+     ],
+     "value": 0.5
+    },
+    {
+     "part": "lamp",
+     "box": [
+      [
+       0.867,
+       -0.239,
+       1.026
+      ],
+      [
+       1.463,
+       0.239,
+       1.304
+      ]
+     ],
+     "value": 0.5
+    }
+   ],
    "measuredAt": 1.3,
    "placeable": {
     "label": "RTG Station, Track Barrier",
@@ -580,6 +1464,88 @@
    "source": "built/casquilho-imports--display-cabinet",
    "height": 2.0,
    "colour": 1024,
+   "lit": [
+    {
+     "part": "lamp",
+     "box": [
+      [
+       -0.147,
+       -0.38,
+       1.068
+      ],
+      [
+       0.186,
+       0.38,
+       1.455
+      ]
+     ],
+     "value": 0.5
+    },
+    {
+     "part": "lamp",
+     "box": [
+      [
+       -0.484,
+       -0.38,
+       1.17
+      ],
+      [
+       -0.159,
+       0.38,
+       1.51
+      ]
+     ],
+     "value": 0.5
+    },
+    {
+     "part": "lamp",
+     "box": [
+      [
+       -0.147,
+       -0.38,
+       1.451
+      ],
+      [
+       0.139,
+       0.38,
+       1.752
+      ]
+     ],
+     "value": 0.5
+    },
+    {
+     "part": "lamp",
+     "box": [
+      [
+       0.214,
+       -0.38,
+       1.459
+      ],
+      [
+       0.499,
+       0.38,
+       1.752
+      ]
+     ],
+     "value": 0.5
+    },
+    {
+     "part": "lamp",
+     "box": [
+      [
+       -0.507,
+       -0.38,
+       1.459
+      ],
+      [
+       -0.23,
+       0.38,
+       1.752
+      ]
+     ],
+     "value": 0.5
+    }
+   ],
    "measuredAt": 2.0,
    "placeable": {
     "label": "Casquilho Imports, Display Cabinet",
@@ -616,6 +1582,42 @@
    "source": "built/horizon-studio--display-plinth",
    "height": 1.5,
    "colour": 1024,
+   "lit": [
+    {
+     "part": "screen",
+     "box": [
+      [
+       -0.287,
+       -0.365,
+       0.07
+      ],
+      [
+       0.252,
+       0.365,
+       0.469
+      ]
+     ],
+     "value": 0.5,
+     "saturation": 0.4
+    },
+    {
+     "part": "screen",
+     "box": [
+      [
+       -0.276,
+       -0.365,
+       0.931
+      ],
+      [
+       0.147,
+       0.365,
+       1.249
+      ]
+     ],
+     "value": 0.5,
+     "saturation": 0.4
+    }
+   ],
    "measuredAt": 1.5,
    "placeable": {
     "label": "Horizon Studio, Display Plinth",
@@ -640,6 +1642,25 @@
    "source": "built/chop-shop--garage-door",
    "height": 3.2,
    "colour": 1024,
+   "lit": [
+    {
+     "part": "indicator",
+     "box": [
+      [
+       -2.658,
+       -0.373,
+       1.576
+      ],
+      [
+       -2.014,
+       0.373,
+       2.22
+      ]
+     ],
+     "value": 0.5,
+     "saturation": 0.4
+    }
+   ],
    "measuredAt": 3.2,
    "placeable": {
     "label": "Chop Shop, Garage Door",
@@ -652,18 +1673,130 @@
    "source": "built/chop-shop--security-shutter",
    "height": 2.6,
    "colour": 1024,
+   "lit": [
+    {
+     "part": "lamp",
+     "box": [
+      [
+       -0.59,
+       -0.336,
+       1.92
+      ],
+      [
+       0.59,
+       0.336,
+       2.267
+      ]
+     ],
+     "value": 0.5
+    }
+   ],
    "measuredAt": 2.6,
    "placeable": {
     "label": "Chop Shop, Security Shutter",
     "sound": 28,
     "category": 217,
-    "light": null
+    "light": {
+     "colour": 1,
+     "at": [
+      0.0,
+      0.35,
+      2.06
+     ]
+    }
    }
   },
   "ek_bk_dsbaydoo": {
    "source": "built/docwagon-station--bay-door",
    "height": 4.2,
    "colour": 1024,
+   "lit": [
+    {
+     "part": "indicator",
+     "box": [
+      [
+       -0.919,
+       -0.346,
+       3.51
+      ],
+      [
+       0.919,
+       0.346,
+       3.984
+      ]
+     ],
+     "value": 0.5,
+     "saturation": 0.4
+    },
+    {
+     "part": "indicator",
+     "box": [
+      [
+       1.58,
+       -0.346,
+       2.72
+      ],
+      [
+       2.021,
+       0.346,
+       3.457
+      ]
+     ],
+     "value": 0.5,
+     "saturation": 0.4
+    },
+    {
+     "part": "indicator",
+     "box": [
+      [
+       -2.038,
+       -0.346,
+       2.72
+      ],
+      [
+       -1.613,
+       0.346,
+       3.457
+      ]
+     ],
+     "value": 0.5,
+     "saturation": 0.4
+    },
+    {
+     "part": "indicator",
+     "box": [
+      [
+       1.58,
+       -0.346,
+       1.534
+      ],
+      [
+       2.021,
+       0.346,
+       1.958
+      ]
+     ],
+     "value": 0.5,
+     "saturation": 0.4
+    },
+    {
+     "part": "indicator",
+     "box": [
+      [
+       -2.038,
+       -0.346,
+       1.534
+      ],
+      [
+       -1.613,
+       0.346,
+       1.958
+      ]
+     ],
+     "value": 0.5,
+     "saturation": 0.4
+    }
+   ],
    "measuredAt": 4.2,
    "placeable": {
     "label": "DocWagon Station, Bay Door",
@@ -676,42 +1809,186 @@
    "source": "built/gridguide-center--service-bay-door",
    "height": 3.6,
    "colour": 1024,
+   "lit": [
+    {
+     "part": "lamp",
+     "box": [
+      [
+       -0.587,
+       -0.336,
+       2.772
+      ],
+      [
+       0.587,
+       0.336,
+       3.193
+      ]
+     ],
+     "value": 0.5
+    },
+    {
+     "part": "indicator",
+     "box": [
+      [
+       1.489,
+       -0.336,
+       1.371
+      ],
+      [
+       1.865,
+       0.336,
+       1.747
+      ]
+     ],
+     "value": 0.5,
+     "saturation": 0.4
+    }
+   ],
    "measuredAt": 3.6,
    "placeable": {
     "label": "GridGuide Center, Service Bay Door",
     "sound": 28,
     "category": 217,
-    "light": null
+    "light": {
+     "colour": 1,
+     "at": [
+      0.0,
+      0.35,
+      2.91
+     ]
+    }
    }
   },
   "ek_bk_hablastg": {
    "source": "built/hub-access--blast-gate",
    "height": 4.5,
    "colour": 1024,
+   "lit": [
+    {
+     "part": "lamp",
+     "box": [
+      [
+       -1.176,
+       -0.389,
+       3.631
+      ],
+      [
+       1.176,
+       0.389,
+       4.315
+      ]
+     ],
+     "value": 0.5
+    }
+   ],
    "measuredAt": 4.5,
    "placeable": {
     "label": "Hub Access, Blast Gate",
     "sound": 28,
     "category": 217,
-    "light": null
+    "light": {
+     "colour": 1,
+     "at": [
+      0.0,
+      0.35,
+      3.82
+     ]
+    }
    }
   },
   "ek_bk_mfshutte": {
    "source": "built/mesametric-facility--shutter-door",
    "height": 3.0,
    "colour": 1024,
+   "lit": [
+    {
+     "part": "lamp",
+     "box": [
+      [
+       -0.421,
+       -0.314,
+       1.951
+      ],
+      [
+       0.421,
+       0.314,
+       2.524
+      ]
+     ],
+     "value": 0.5
+    },
+    {
+     "part": "lamp",
+     "box": [
+      [
+       -0.458,
+       -0.314,
+       2.443
+      ],
+      [
+       0.458,
+       0.314,
+       2.856
+      ]
+     ],
+     "value": 0.5
+    }
+   ],
    "measuredAt": 3.0,
    "placeable": {
     "label": "Mesametric Facility, Shutter Door",
     "sound": 28,
     "category": 217,
-    "light": null
+    "light": {
+     "colour": 1,
+     "at": [
+      0.0,
+      0.35,
+      2.07
+     ]
+    }
    }
   },
   "ek_bk_stsealed": {
    "source": "built/smuggling-tunnel--sealed-gate",
    "height": 3.2,
    "colour": 1024,
+   "lit": [
+    {
+     "part": "indicator",
+     "box": [
+      [
+       1.478,
+       -0.346,
+       2.135
+      ],
+      [
+       2.016,
+       0.346,
+       2.706
+      ]
+     ],
+     "value": 0.5,
+     "saturation": 0.4
+    },
+    {
+     "part": "indicator",
+     "box": [
+      [
+       -2.033,
+       -0.346,
+       2.135
+      ],
+      [
+       -1.495,
+       0.346,
+       2.706
+      ]
+     ],
+     "value": 0.5,
+     "saturation": 0.4
+    }
+   ],
    "measuredAt": 3.2,
    "placeable": {
     "label": "Smuggling Tunnel, Sealed Gate",
@@ -724,36 +2001,242 @@
    "source": "built/tbird-hangar--hangar-door",
    "height": 6.0,
    "colour": 1024,
+   "lit": [
+    {
+     "part": "lamp",
+     "box": [
+      [
+       -0.733,
+       -0.483,
+       2.156
+      ],
+      [
+       0.761,
+       0.483,
+       3.039
+      ]
+     ],
+     "value": 0.5
+    },
+    {
+     "part": "lamp",
+     "box": [
+      [
+       -2.344,
+       -0.483,
+       2.156
+      ],
+      [
+       -0.878,
+       0.483,
+       3.039
+      ]
+     ],
+     "value": 0.5
+    },
+    {
+     "part": "lamp",
+     "box": [
+      [
+       -1.15,
+       -0.483,
+       4.294
+      ],
+      [
+       1.178,
+       0.483,
+       4.983
+      ]
+     ],
+     "value": 0.5
+    },
+    {
+     "part": "lamp",
+     "box": [
+      [
+       0.905,
+       -0.483,
+       2.156
+      ],
+      [
+       2.372,
+       0.483,
+       3.011
+      ]
+     ],
+     "value": 0.5
+    },
+    {
+     "part": "lamp",
+     "box": [
+      [
+       2.572,
+       -0.483,
+       2.656
+      ],
+      [
+       3.483,
+       0.483,
+       3.678
+      ]
+     ],
+     "value": 0.5
+    },
+    {
+     "part": "lamp",
+     "box": [
+      [
+       -3.622,
+       -0.483,
+       2.656
+      ],
+      [
+       -2.794,
+       0.483,
+       3.678
+      ]
+     ],
+     "value": 0.5
+    }
+   ],
    "measuredAt": 6.0,
    "placeable": {
     "label": "T-Bird Hangar, Hangar Door",
     "sound": 28,
     "category": 217,
-    "light": null
+    "light": {
+     "colour": 1,
+     "at": [
+      0.01,
+      0.4,
+      2.39
+     ]
+    }
    }
   },
   "ek_bk_uhbulkhe": {
    "source": "built/utility-hub--bulkhead-door",
    "height": 4.2,
    "colour": 1024,
+   "lit": [
+    {
+     "part": "indicator",
+     "box": [
+      [
+       -1.078,
+       -0.48,
+       3.343
+      ],
+      [
+       1.078,
+       0.48,
+       3.994
+      ]
+     ],
+     "value": 0.5,
+     "saturation": 0.4
+    },
+    {
+     "part": "indicator",
+     "box": [
+      [
+       -3.429,
+       -0.48,
+       2.634
+      ],
+      [
+       -2.559,
+       0.48,
+       3.748
+      ]
+     ],
+     "value": 0.5,
+     "saturation": 0.4
+    },
+    {
+     "part": "indicator",
+     "box": [
+      [
+       2.559,
+       -0.48,
+       2.634
+      ],
+      [
+       3.32,
+       0.48,
+       3.748
+      ]
+     ],
+     "value": 0.5,
+     "saturation": 0.4
+    },
+    {
+     "part": "lamp",
+     "box": [
+      [
+       -0.968,
+       -0.48,
+       3.397
+      ],
+      [
+       1.023,
+       0.48,
+       3.966
+      ]
+     ],
+     "value": 0.5
+    }
+   ],
    "measuredAt": 4.2,
    "placeable": {
     "label": "Utility Hub, Bulkhead Door",
     "sound": 28,
     "category": 217,
-    "light": null
+    "light": {
+     "colour": 1,
+     "at": [
+      0.03,
+      0.4,
+      3.63
+     ]
+    }
    }
   },
   "ek_bk_wtdockdo": {
    "source": "built/wuxing-terminal--dock-door",
    "height": 4.2,
    "colour": 1024,
+   "lit": [
+    {
+     "part": "lamp",
+     "box": [
+      [
+       -0.714,
+       -0.354,
+       2.646
+      ],
+      [
+       0.732,
+       0.354,
+       3.514
+      ]
+     ],
+     "value": 0.5
+    }
+   ],
    "measuredAt": 4.2,
    "placeable": {
     "label": "Wuxing Terminal, Dock Door",
     "sound": 28,
     "category": 217,
-    "light": null
+    "light": {
+     "colour": 1,
+     "at": [
+      0.01,
+      0.35,
+      2.8
+     ]
+    }
    }
   },
   "ek_bk_apcleanr": {
@@ -772,6 +2255,25 @@
    "source": "built/aztechnology-compound--airlock-door",
    "height": 2.9,
    "colour": 1024,
+   "lit": [
+    {
+     "part": "indicator",
+     "box": [
+      [
+       -1.39,
+       -0.308,
+       1.228
+      ],
+      [
+       -1.002,
+       0.308,
+       1.558
+      ]
+     ],
+     "value": 0.5,
+     "saturation": 0.4
+    }
+   ],
    "measuredAt": 2.9,
    "placeable": {
     "label": "Aztechnology Compound, Airlock Door",
@@ -796,30 +2298,99 @@
    "source": "built/coffin-hotel--hallway-door",
    "height": 2.5,
    "colour": 1024,
+   "lit": [
+    {
+     "part": "lamp",
+     "box": [
+      [
+       -0.408,
+       -0.22,
+       2.063
+      ],
+      [
+       0.408,
+       0.22,
+       2.38
+      ]
+     ],
+     "value": 0.5
+    }
+   ],
    "measuredAt": 2.5,
    "placeable": {
     "label": "Coffin Hotel, Hallway Door",
     "sound": 28,
     "category": 217,
-    "light": null
+    "light": {
+     "colour": 1,
+     "at": [
+      0.0,
+      0.28,
+      2.16
+     ]
+    }
    }
   },
   "ek_bk_chsafero": {
    "source": "built/coffin-hotel--safe-room-door",
    "height": 2.5,
    "colour": 1024,
+   "lit": [
+    {
+     "part": "lamp",
+     "box": [
+      [
+       -0.406,
+       -0.22,
+       2.073
+      ],
+      [
+       0.396,
+       0.22,
+       2.322
+      ]
+     ],
+     "value": 0.5
+    }
+   ],
    "measuredAt": 2.5,
    "placeable": {
     "label": "Coffin Hotel, Safe Room Door",
     "sound": 28,
     "category": 217,
-    "light": null
+    "light": {
+     "colour": 1,
+     "at": [
+      -0.0,
+      0.28,
+      2.17
+     ]
+    }
    }
   },
   "ek_bk_dfdragon": {
    "source": "built/draco-foundation--dragon-door",
    "height": 2.5,
    "colour": 1024,
+   "lit": [
+    {
+     "part": "screen",
+     "box": [
+      [
+       -0.295,
+       -0.22,
+       2.18
+      ],
+      [
+       0.295,
+       0.22,
+       2.478
+      ]
+     ],
+     "value": 0.5,
+     "saturation": 0.4
+    }
+   ],
    "measuredAt": 2.5,
    "placeable": {
     "label": "Draco Foundation, Dragon Door",
@@ -832,6 +2403,25 @@
    "source": "built/draco-foundation--steel-door",
    "height": 2.5,
    "colour": 1024,
+   "lit": [
+    {
+     "part": "screen",
+     "box": [
+      [
+       -0.295,
+       -0.22,
+       2.2
+      ],
+      [
+       0.295,
+       0.22,
+       2.488
+      ]
+     ],
+     "value": 0.5,
+     "saturation": 0.4
+    }
+   ],
    "measuredAt": 2.5,
    "placeable": {
     "label": "Draco Foundation, Steel Door",
@@ -844,18 +2434,110 @@
    "source": "built/evo-clinic--security-door",
    "height": 2.5,
    "colour": 1024,
+   "lit": [
+    {
+     "part": "lamp",
+     "box": [
+      [
+       -0.403,
+       -0.22,
+       2.122
+      ],
+      [
+       0.403,
+       0.22,
+       2.429
+      ]
+     ],
+     "value": 0.5
+    },
+    {
+     "part": "indicator",
+     "box": [
+      [
+       -0.979,
+       -0.22,
+       1.165
+      ],
+      [
+       -0.643,
+       0.22,
+       1.511
+      ]
+     ],
+     "value": 0.5,
+     "saturation": 0.4
+    }
+   ],
    "measuredAt": 2.5,
    "placeable": {
     "label": "Evo Clinic, Security Door",
     "sound": 28,
     "category": 217,
-    "light": null
+    "light": {
+     "colour": 1,
+     "at": [
+      0.0,
+      0.28,
+      2.22
+     ]
+    }
    }
   },
   "ek_bk_gcceremo": {
    "source": "built/ghostwalker-compound--ceremonial-door",
    "height": 3.0,
    "colour": 1024,
+   "lit": [
+    {
+     "part": "lamp",
+     "box": [
+      [
+       -1.257,
+       -0.31,
+       0.535
+      ],
+      [
+       -0.768,
+       0.31,
+       1.071
+      ]
+     ],
+     "value": 0.5
+    },
+    {
+     "part": "lamp",
+     "box": [
+      [
+       0.768,
+       -0.31,
+       0.523
+      ],
+      [
+       1.222,
+       0.31,
+       1.071
+      ]
+     ],
+     "value": 0.5
+    },
+    {
+     "part": "lamp",
+     "box": [
+      [
+       -0.613,
+       -0.31,
+       -0.11
+      ],
+      [
+       0.028,
+       0.31,
+       0.251
+      ]
+     ],
+     "value": 0.5
+    }
+   ],
    "measuredAt": 3.0,
    "placeable": {
     "label": "Ghostwalker Compound, Ceremonial Door",
@@ -880,6 +2562,76 @@
    "source": "built/mitsuhama-lab--airlock-door",
    "height": 2.8,
    "colour": 1024,
+   "lit": [
+    {
+     "part": "screen",
+     "box": [
+      [
+       0.028,
+       -0.305,
+       0.658
+      ],
+      [
+       0.804,
+       0.305,
+       2.119
+      ]
+     ],
+     "value": 0.5,
+     "saturation": 0.4
+    },
+    {
+     "part": "screen",
+     "box": [
+      [
+       -0.804,
+       -0.305,
+       0.658
+      ],
+      [
+       -0.039,
+       0.305,
+       2.119
+      ]
+     ],
+     "value": 0.5,
+     "saturation": 0.4
+    },
+    {
+     "part": "indicator",
+     "box": [
+      [
+       -0.371,
+       -0.305,
+       2.33
+      ],
+      [
+       0.294,
+       0.305,
+       2.772
+      ]
+     ],
+     "value": 0.5,
+     "saturation": 0.4
+    },
+    {
+     "part": "indicator",
+     "box": [
+      [
+       -1.37,
+       -0.305,
+       1.345
+      ],
+      [
+       -1.026,
+       0.305,
+       1.621
+      ]
+     ],
+     "value": 0.5,
+     "saturation": 0.4
+    }
+   ],
    "measuredAt": 2.8,
    "placeable": {
     "label": "Mitsuhama Lab, Airlock Door",
@@ -904,6 +2656,42 @@
    "source": "built/mitsuhama-lab--drone-rack",
    "height": 2.2,
    "colour": 1024,
+   "lit": [
+    {
+     "part": "screen",
+     "box": [
+      [
+       -0.59,
+       -0.486,
+       0.859
+      ],
+      [
+       -0.246,
+       0.486,
+       1.134
+      ]
+     ],
+     "value": 0.5,
+     "saturation": 0.4
+    },
+    {
+     "part": "screen",
+     "box": [
+      [
+       0.237,
+       -0.486,
+       0.859
+      ],
+      [
+       0.582,
+       0.486,
+       1.134
+      ]
+     ],
+     "value": 0.5,
+     "saturation": 0.4
+    }
+   ],
    "measuredAt": 2.2,
    "placeable": {
     "label": "Mitsuhama Lab, Drone Rack",
@@ -916,18 +2704,126 @@
    "source": "built/parking-garage--elevator-door",
    "height": 2.9,
    "colour": 1024,
+   "lit": [
+    {
+     "part": "lamp",
+     "box": [
+      [
+       -0.786,
+       -0.324,
+       1.495
+      ],
+      [
+       0.84,
+       0.324,
+       1.918
+      ]
+     ],
+     "value": 0.5
+    },
+    {
+     "part": "lamp",
+     "box": [
+      [
+       -1.786,
+       -0.324,
+       1.252
+      ],
+      [
+       -1.106,
+       0.324,
+       2.053
+      ]
+     ],
+     "value": 0.5
+    },
+    {
+     "part": "lamp",
+     "box": [
+      [
+       1.106,
+       -0.324,
+       1.266
+      ],
+      [
+       1.786,
+       0.324,
+       2.053
+      ]
+     ],
+     "value": 0.5
+    },
+    {
+     "part": "lamp",
+     "box": [
+      [
+       -0.637,
+       -0.324,
+       1.738
+      ],
+      [
+       0.637,
+       0.324,
+       2.147
+      ]
+     ],
+     "value": 0.5
+    },
+    {
+     "part": "indicator",
+     "box": [
+      [
+       -1.165,
+       -0.324,
+       1.063
+      ],
+      [
+       -0.809,
+       0.324,
+       1.432
+      ]
+     ],
+     "value": 0.5,
+     "saturation": 0.4
+    }
+   ],
    "measuredAt": 2.9,
    "placeable": {
     "label": "Parking Garage, Elevator Door",
     "sound": 28,
     "category": 217,
-    "light": null
+    "light": {
+     "colour": 1,
+     "at": [
+      0.03,
+      0.35,
+      1.62
+     ]
+    }
    }
   },
   "ek_bk_dfexecut": {
    "source": "built/draco-foundation--executive-desk",
    "height": 1.05,
    "colour": 1024,
+   "lit": [
+    {
+     "part": "lamp",
+     "box": [
+      [
+       0.388,
+       -0.546,
+       0.459
+      ],
+      [
+       1.292,
+       0.546,
+       0.7
+      ]
+     ],
+     "value": 0.5
+    }
+   ],
    "measuredAt": 1.05,
    "placeable": {
     "label": "Draco Foundation, Executive Desk",
@@ -952,6 +2848,25 @@
    "source": "built/street-doc--floor-scale",
    "height": 1.2,
    "colour": 1024,
+   "lit": [
+    {
+     "part": "screen",
+     "box": [
+      [
+       -0.11,
+       -0.256,
+       1.041
+      ],
+      [
+       0.2,
+       0.256,
+       1.209
+      ]
+     ],
+     "value": 0.5,
+     "saturation": 0.4
+    }
+   ],
    "measuredAt": 1.2,
    "placeable": {
     "label": "Street Doc, Floor Scale",
@@ -964,6 +2879,25 @@
    "source": "built/apex-plasmids--sample-freezer",
    "height": 1.9,
    "colour": 1024,
+   "lit": [
+    {
+     "part": "screen",
+     "box": [
+      [
+       -0.534,
+       -0.427,
+       1.341
+      ],
+      [
+       -0.112,
+       0.427,
+       1.747
+      ]
+     ],
+     "value": 0.5,
+     "saturation": 0.4
+    }
+   ],
    "measuredAt": 1.9,
    "placeable": {
     "label": "Apex Plasmids, Sample Freezer",
@@ -976,18 +2910,93 @@
    "source": "built/cas-checkpoint--garage-bay",
    "height": 4.0,
    "colour": 1024,
+   "lit": [
+    {
+     "part": "lamp",
+     "box": [
+      [
+       -0.953,
+       -3.246,
+       2.313
+      ],
+      [
+       0.953,
+       3.246,
+       2.952
+      ]
+     ],
+     "value": 0.5
+    },
+    {
+     "part": "lamp",
+     "box": [
+      [
+       -3.515,
+       -3.246,
+       1.136
+      ],
+      [
+       -2.611,
+       3.246,
+       2.04
+      ]
+     ],
+     "value": 0.5
+    }
+   ],
    "measuredAt": 4.0,
    "placeable": {
     "label": "CAS Checkpoint, Garage Bay",
     "sound": 28,
     "category": 217,
-    "light": null
+    "light": {
+     "colour": 1,
+     "at": [
+      0.0,
+      3.15,
+      2.56
+     ]
+    }
    }
   },
   "ek_bk_esgearbe": {
    "source": "built/eagle-security--gear-bench",
    "height": 2.3,
    "colour": 1024,
+   "lit": [
+    {
+     "part": "lamp",
+     "box": [
+      [
+       -1.391,
+       -0.456,
+       0.586
+      ],
+      [
+       1.391,
+       0.456,
+       0.887
+      ]
+     ],
+     "value": 0.5
+    },
+    {
+     "part": "lamp",
+     "box": [
+      [
+       -0.731,
+       -0.456,
+       1.96
+      ],
+      [
+       0.754,
+       0.456,
+       2.316
+      ]
+     ],
+     "value": 0.5
+    }
+   ],
    "measuredAt": 2.3,
    "placeable": {
     "label": "Eagle Security, Gear Bench",
@@ -1012,24 +3021,106 @@
    "source": "built/penrose-library--entrance-doors",
    "height": 2.6,
    "colour": 1024,
+   "lit": [
+    {
+     "part": "lamp",
+     "box": [
+      [
+       -0.276,
+       -0.173,
+       2.187
+      ],
+      [
+       0.276,
+       0.173,
+       2.475
+      ]
+     ],
+     "value": 0.5
+    }
+   ],
    "measuredAt": 2.6,
    "placeable": {
     "label": "Penrose Library, Entrance Doors",
     "sound": 28,
     "category": 217,
-    "light": null
+    "light": {
+     "colour": 1,
+     "at": [
+      0.0,
+      0.22,
+      2.29
+     ]
+    }
    }
   },
   "ek_bk_hsgreens": {
    "source": "built/horizon-studio--green-screen",
    "height": 3.2,
    "colour": 1024,
+   "lit": [
+    {
+     "part": "lamp",
+     "box": [
+      [
+       -0.461,
+       -0.342,
+       2.56
+      ],
+      [
+       0.484,
+       0.342,
+       3.101
+      ]
+     ],
+     "value": 0.5
+    },
+    {
+     "part": "lamp",
+     "box": [
+      [
+       0.839,
+       -0.342,
+       2.56
+      ],
+      [
+       1.762,
+       0.342,
+       3.101
+      ]
+     ],
+     "value": 0.5
+    },
+    {
+     "part": "lamp",
+     "box": [
+      [
+       -1.739,
+       -0.342,
+       2.56
+      ],
+      [
+       -0.839,
+       0.342,
+       3.101
+      ]
+     ],
+     "value": 0.5
+    }
+   ],
    "measuredAt": 3.2,
    "placeable": {
     "label": "Horizon Studio, Green Screen",
     "sound": 28,
     "category": 218,
-    "light": null
+    "light": {
+     "colour": 1,
+     "at": [
+      0.01,
+      0.3,
+      2.75
+     ]
+    }
    }
   },
   "ek_bk_nsgreens": {
@@ -1048,84 +3139,541 @@
    "source": "built/cas-checkpoint--inspection-booth",
    "height": 2.9,
    "colour": 1024,
+   "lit": [
+    {
+     "part": "lamp",
+     "box": [
+      [
+       -0.402,
+       -1.207,
+       1.751
+      ],
+      [
+       0.379,
+       1.207,
+       2.112
+      ]
+     ],
+     "value": 0.5
+    }
+   ],
    "measuredAt": 2.9,
    "placeable": {
     "label": "CAS Checkpoint, Inspection Booth",
     "sound": 28,
     "category": 210,
-    "light": null
+    "light": {
+     "colour": 1,
+     "at": [
+      -0.01,
+      1.25,
+      1.86
+     ]
+    }
    }
   },
   "ek_bk_ccsecuri": {
    "source": "built/cas-checkpoint--security-kiosk",
    "height": 2.9,
    "colour": 1024,
+   "lit": [
+    {
+     "part": "lamp",
+     "box": [
+      [
+       -0.77,
+       -1.224,
+       1.778
+      ],
+      [
+       -0.052,
+       1.224,
+       2.214
+      ]
+     ],
+     "value": 0.5
+    }
+   ],
    "measuredAt": 2.9,
    "placeable": {
     "label": "CAS Checkpoint, Security Kiosk",
     "sound": 28,
     "category": 210,
-    "light": null
+    "light": {
+     "colour": 1,
+     "at": [
+      -0.41,
+      1.25,
+      1.9
+     ]
+    }
    }
   },
   "ek_bk_haguardb": {
    "source": "built/hub-access--guard-booth",
    "height": 2.9,
    "colour": 1024,
+   "lit": [
+    {
+     "part": "lamp",
+     "box": [
+      [
+       -0.555,
+       -1.207,
+       2.159
+      ],
+      [
+       0.544,
+       1.207,
+       2.52
+      ]
+     ],
+     "value": 0.5
+    }
+   ],
    "measuredAt": 2.9,
    "placeable": {
     "label": "Hub Access, Guard Booth",
     "sound": 28,
     "category": 210,
-    "light": null
+    "light": {
+     "colour": 1,
+     "at": [
+      -0.01,
+      1.25,
+      2.27
+     ]
+    }
    }
   },
   "ek_bk_haproces": {
    "source": "built/hub-access--processing-booth",
    "height": 2.9,
    "colour": 1024,
+   "lit": [
+    {
+     "part": "screen",
+     "box": [
+      [
+       -2.014,
+       -1.474,
+       1.006
+      ],
+      [
+       -1.066,
+       1.474,
+       1.734
+      ]
+     ],
+     "value": 0.5,
+     "saturation": 0.4
+    },
+    {
+     "part": "screen",
+     "box": [
+      [
+       0.906,
+       -1.474,
+       1.006
+      ],
+      [
+       1.834,
+       1.474,
+       1.714
+      ]
+     ],
+     "value": 0.5,
+     "saturation": 0.4
+    },
+    {
+     "part": "screen",
+     "box": [
+      [
+       -0.514,
+       -1.474,
+       1.006
+      ],
+      [
+       0.394,
+       1.474,
+       1.714
+      ]
+     ],
+     "value": 0.5,
+     "saturation": 0.4
+    },
+    {
+     "part": "lamp",
+     "box": [
+      [
+       0.686,
+       -1.474,
+       2.106
+      ],
+      [
+       1.954,
+       1.474,
+       2.654
+      ]
+     ],
+     "value": 0.5
+    },
+    {
+     "part": "lamp",
+     "box": [
+      [
+       -2.214,
+       -1.474,
+       1.806
+      ],
+      [
+       -0.866,
+       1.474,
+       2.234
+      ]
+     ],
+     "value": 0.5
+    },
+    {
+     "part": "lamp",
+     "box": [
+      [
+       -0.674,
+       -1.474,
+       1.806
+      ],
+      [
+       0.654,
+       1.474,
+       2.234
+      ]
+     ],
+     "value": 0.5
+    }
+   ],
    "measuredAt": 2.9,
    "placeable": {
     "label": "Hub Access, Processing Booth",
     "sound": 28,
     "category": 210,
-    "light": null
+    "light": {
+     "colour": 1,
+     "at": [
+      1.32,
+      1.45,
+      2.28
+     ]
+    }
    }
   },
   "ek_bk_pgcashie": {
    "source": "built/parking-garage--cashier-booth",
    "height": 2.9,
    "colour": 1024,
+   "lit": [
+    {
+     "part": "lamp",
+     "box": [
+      [
+       -1.274,
+       -1.42,
+       1.649
+      ],
+      [
+       -0.399,
+       1.42,
+       2.044
+      ]
+     ],
+     "value": 0.5
+    },
+    {
+     "part": "screen",
+     "box": [
+      [
+       0.386,
+       -1.42,
+       1.142
+      ],
+      [
+       0.963,
+       1.42,
+       1.615
+      ]
+     ],
+     "value": 0.5,
+     "saturation": 0.4
+    },
+    {
+     "part": "screen",
+     "box": [
+      [
+       1.19,
+       -1.42,
+       1.233
+      ],
+      [
+       1.559,
+       1.42,
+       2.057
+      ]
+     ],
+     "value": 0.5,
+     "saturation": 0.4
+    },
+    {
+     "part": "lamp",
+     "box": [
+      [
+       0.386,
+       -1.42,
+       1.948
+      ],
+      [
+       1.274,
+       1.42,
+       2.291
+      ]
+     ],
+     "value": 0.5
+    },
+    {
+     "part": "lamp",
+     "box": [
+      [
+       -0.522,
+       -1.42,
+       1.948
+      ],
+      [
+       0.366,
+       1.42,
+       2.291
+      ]
+     ],
+     "value": 0.5
+    },
+    {
+     "part": "lamp",
+     "box": [
+      [
+       -1.391,
+       -1.42,
+       1.948
+      ],
+      [
+       -0.529,
+       1.42,
+       2.291
+      ]
+     ],
+     "value": 0.5
+    },
+    {
+     "part": "indicator",
+     "box": [
+      [
+       -0.366,
+       -1.42,
+       2.624
+      ],
+      [
+       0.197,
+       1.42,
+       3.02
+      ]
+     ],
+     "value": 0.5,
+     "saturation": 0.4
+    },
+    {
+     "part": "screen",
+     "box": [
+      [
+       -1.533,
+       -1.42,
+       1.259
+      ],
+      [
+       -1.203,
+       1.42,
+       2.018
+      ]
+     ],
+     "value": 0.5,
+     "saturation": 0.4
+    },
+    {
+     "part": "indicator",
+     "box": [
+      [
+       0.853,
+       -1.42,
+       0.999
+      ],
+      [
+       1.196,
+       1.42,
+       1.316
+      ]
+     ],
+     "value": 0.5,
+     "saturation": 0.4
+    }
+   ],
    "measuredAt": 2.9,
    "placeable": {
     "label": "Parking Garage, Cashier Booth",
     "sound": 28,
     "category": 210,
-    "light": null
+    "light": {
+     "colour": 1,
+     "at": [
+      -0.84,
+      1.45,
+      1.77
+     ]
+    }
    }
   },
   "ek_bk_ssmainte": {
    "source": "built/shiawase-substation--maintenance-kiosk",
    "height": 2.9,
    "colour": 1024,
+   "lit": [
+    {
+     "part": "lamp",
+     "box": [
+      [
+       -0.918,
+       -1.214,
+       1.958
+      ],
+      [
+       0.357,
+       1.214,
+       2.551
+      ]
+     ],
+     "value": 0.5
+    },
+    {
+     "part": "screen",
+     "box": [
+      [
+       -0.248,
+       -1.214,
+       1.044
+      ],
+      [
+       0.284,
+       1.214,
+       1.466
+      ]
+     ],
+     "value": 0.5,
+     "saturation": 0.4
+    },
+    {
+     "part": "lamp",
+     "box": [
+      [
+       0.508,
+       -1.214,
+       1.641
+      ],
+      [
+       1.101,
+       1.214,
+       2.027
+      ]
+     ],
+     "value": 0.5
+    }
+   ],
    "measuredAt": 2.9,
    "placeable": {
     "label": "Shiawase Substation, Maintenance Kiosk",
     "sound": 28,
     "category": 210,
-    "light": null
+    "light": {
+     "colour": 1,
+     "at": [
+      -0.28,
+      1.25,
+      2.07
+     ]
+    }
    }
   },
   "ek_bk_ucguardb": {
    "source": "built/ucas-checkpoint--guard-booth",
    "height": 2.9,
    "colour": 1024,
+   "lit": [
+    {
+     "part": "lamp",
+     "box": [
+      [
+       -0.912,
+       -1.207,
+       1.875
+      ],
+      [
+       -0.097,
+       1.207,
+       2.248
+      ]
+     ],
+     "value": 0.5
+    },
+    {
+     "part": "screen",
+     "box": [
+      [
+       -0.073,
+       -1.207,
+       1.082
+      ],
+      [
+       0.345,
+       1.207,
+       1.557
+      ]
+     ],
+     "value": 0.5,
+     "saturation": 0.4
+    },
+    {
+     "part": "lamp",
+     "box": [
+      [
+       -0.039,
+       -1.207,
+       1.717
+      ],
+      [
+       0.776,
+       1.207,
+       1.999
+      ]
+     ],
+     "value": 0.5
+    }
+   ],
    "measuredAt": 2.9,
    "placeable": {
     "label": "UCAS Checkpoint, Guard Booth",
     "sound": 28,
     "category": 210,
-    "light": null
+    "light": {
+     "colour": 1,
+     "at": [
+      -0.5,
+      1.25,
+      1.98
+     ]
+    }
    }
   },
   "ek_bk_acbiohaz": {
