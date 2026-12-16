@@ -1022,6 +1022,13 @@ spacing alone: `envkit onboard layout --set <set file>` writes it again as the k
   counted the shots. A capture of one flat colour is refused too (`blank`: 99.9% of its pixels within 6 levels of its median colour, which the
   white windows met and no dark room or night view comes near), and a refused capture is moved aside as `<shot>-refused.png`. Open the first capture of every check
   before reading its report, and run client checks when nobody is working at the machine.
+- **A prop from the pack is drawn solid magenta in a client check** (the Spiritech console at its published row,
+  2026-12-15). Its moving screen's material names the shader `srn_screenp_fs`, which is in `srn_placeable`, and the
+  check's hak held the console's own files only. A check that reads files from the packs (`check lights` with its dark halo, and a group
+  check's ground, shared tile files and scale prop) now copies the shaders their materials name, and what those
+  include (those of a shader the build holds itself too), from whichever pack holds them, and refuses one of ours (`srn_`) that no pack holds, or that two packs hold
+  in copies that differ. Magenta over a whole model is a shader the client could not build; a missing picture is the
+  16-pixel stand-in instead.
 - **A cut meant for a stray part takes a piece of the prop** (the same sheet's slot machine and sconce: three tries
   each by eye). Measure the stray part first, square-on from two sides at 700 pixels a metre with `:0.1` grid, on a
   scratch set without the cut, then state the `clear` box. A part fused to the prop (a booth's table on its seat) has
