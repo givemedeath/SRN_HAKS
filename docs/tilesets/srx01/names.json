@@ -2166,6 +2166,54 @@
    "category": "Unsorted",
    "display": "Unsorted: ZDF Command Post 3x3 (suburb)",
    "envkit": true
+  },
+  {
+   "set": "dgt04",
+   "name": "CA_Customs",
+   "was": "Centennial Airport Customs and Cargo 3x2",
+   "category": "Industrial",
+   "display": "Industrial: Centennial Airport Customs and Cargo 3x2",
+   "envkit": true
+  },
+  {
+   "set": "udp1",
+   "name": "CA_Customs",
+   "was": "Centennial Airport Customs and Cargo 3x2",
+   "category": "Industrial",
+   "display": "Industrial: Centennial Airport Customs and Cargo 3x2 (suburb)",
+   "envkit": true
+  },
+  {
+   "set": "dgt04",
+   "name": "US_Wing",
+   "was": "Union Station Wing 3x2",
+   "category": "Civic",
+   "display": "Civic: Union Station Wing 3x2",
+   "envkit": true
+  },
+  {
+   "set": "udp1",
+   "name": "US_Wing",
+   "was": "Union Station Wing 3x2",
+   "category": "Civic",
+   "display": "Civic: Union Station Wing 3x2 (suburb)",
+   "envkit": true
+  },
+  {
+   "set": "dgt04",
+   "name": "OC_Apartments",
+   "was": "Apartment Block 3x2",
+   "category": "Residential",
+   "display": "Residential: Apartment Block 3x2",
+   "envkit": true
+  },
+  {
+   "set": "udp1",
+   "name": "OC_Apartments",
+   "was": "Apartment Block 3x2",
+   "category": "Residential",
+   "display": "Residential: Apartment Block 3x2 (suburb)",
+   "envkit": true
   }
  ],
  "placeables": {
@@ -2174,7 +2222,7 @@
   "categories": [
    {
     "name": "Signs and Screens",
-    "blueprints": 85
+    "blueprints": 87
    },
    {
     "name": "Lights",
@@ -2210,11 +2258,11 @@
    },
    {
     "name": "Building Parts",
-    "blueprints": 29
+    "blueprints": 33
    },
    {
     "name": "Shop and Workshop Fittings",
-    "blueprints": 85
+    "blueprints": 96
    }
   ],
   "blueprints": [
@@ -3806,6 +3854,71 @@
     "to": "Shadowrun City > Shop and Workshop Fittings"
    },
    {
+    "resref": "ek_tm_door",
+    "name": "Talismonger, Warded Door",
+    "to": "Shadowrun City > Building Parts"
+   },
+   {
+    "resref": "ek_tm_counter",
+    "name": "Talismonger, Shop Counter",
+    "to": "Shadowrun City > Shop and Workshop Fittings"
+   },
+   {
+    "resref": "ek_tm_case",
+    "name": "Talismonger, Display Case",
+    "to": "Shadowrun City > Shop and Workshop Fittings"
+   },
+   {
+    "resref": "ek_tm_sigil",
+    "name": "Talismonger, Sigil Panel",
+    "to": "Shadowrun City > Shop and Workshop Fittings"
+   },
+   {
+    "resref": "ek_tm_sign",
+    "name": "Talismonger, Storefront Sign",
+    "to": "Shadowrun City > Signs and Screens"
+   },
+   {
+    "resref": "ek_tm_reagent",
+    "name": "Talismonger, Reagent Cabinet",
+    "to": "Shadowrun City > Shop and Workshop Fittings"
+   },
+   {
+    "resref": "ek_st_dais",
+    "name": "Spiritech, Ritual Dais",
+    "to": "Shadowrun City > Shop and Workshop Fittings"
+   },
+   {
+    "resref": "ek_st_focus",
+    "name": "Spiritech, Focus Case",
+    "to": "Shadowrun City > Shop and Workshop Fittings"
+   },
+   {
+    "resref": "ek_st_pylons",
+    "name": "Spiritech, Ward Pylons",
+    "to": "Shadowrun City > Shop and Workshop Fittings"
+   },
+   {
+    "resref": "ek_st_desk",
+    "name": "Spiritech, Reception Desk",
+    "to": "Shadowrun City > Shop and Workshop Fittings"
+   },
+   {
+    "resref": "ek_st_chamber",
+    "name": "Spiritech, Containment Chamber",
+    "to": "Shadowrun City > Shop and Workshop Fittings"
+   },
+   {
+    "resref": "ek_st_bench",
+    "name": "Spiritech, Enchanting Workbench",
+    "to": "Shadowrun City > Shop and Workshop Fittings"
+   },
+   {
+    "resref": "ek_st_console",
+    "name": "Spiritech, Hermetic Console",
+    "to": "Shadowrun City > Shop and Workshop Fittings"
+   },
+   {
     "resref": "ek_tm_bench",
     "name": "Talismonger, Enchanting Workbench",
     "to": "Shadowrun City > Shop and Workshop Fittings"
@@ -4044,6 +4157,26 @@
     "resref": "ek_ca_hangx",
     "name": "Centennial Airport, Hangar",
     "to": "Shadowrun City > Building Parts"
+   },
+   {
+    "resref": "ek_ca_custx",
+    "name": "Centennial Airport, Customs and Cargo",
+    "to": "Shadowrun City > Building Parts"
+   },
+   {
+    "resref": "ek_us_wingx",
+    "name": "Union Station, Wing",
+    "to": "Shadowrun City > Building Parts"
+   },
+   {
+    "resref": "ek_oc_aptsx",
+    "name": "Apartment Block, Five Storeys",
+    "to": "Shadowrun City > Building Parts"
+   },
+   {
+    "resref": "ek_oc_snow",
+    "name": "Snowflake Wall Plaque",
+    "to": "Shadowrun City > Signs and Screens"
    }
   ]
  },
