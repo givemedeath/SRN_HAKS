@@ -360,6 +360,23 @@ class CheckTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, 'ek_b.mtr names ek_a_n'):
                 checks.from_pack(pack, 'ek_b', Path(scratch) / 'three')
 
+    def test_a_model_from_the_pack_brings_the_shaders_its_materials_name(self):
+        """The Spiritech console's moving screen (2026-12-15) names a shader of another pack: without it the client drew the
+        console solid magenta. The shader's own includes come too; the game's shaders are left to the game."""
+        import tempfile
+        from pathlib import Path
+        with tempfile.TemporaryDirectory() as scratch:
+            pack, other, out = Path(scratch) / 'repo/srn_envprop', Path(scratch) / 'repo/srn_placeable', Path(scratch) / 'out'; pack.mkdir(parents=True); other.mkdir()
+            (pack / 'ek_c.mdl').write_text('model', encoding='cp1252'); (pack / 'ek_c.dds').write_text('picture', encoding='cp1252')
+            (pack / 'ek_c.mtr').write_text('texture0 ek_c\ncustomshaderVS vslit_sm_nm\ncustomshaderFS srn_screenp_fs\n', encoding='cp1252')
+            (other / 'srn_screenp_fs.shd').write_text('#include "inc_standard"\n#include "srn_screen"\nvoid main() {}\n', encoding='cp1252')
+            (other / 'srn_screen.shd').write_text('float moved;\n', encoding='cp1252')
+            checks.from_pack(pack, 'ek_c', out / 'one')
+            self.assertEqual(sorted(path.name for path in (out / 'one').iterdir()), ['ek_c.dds', 'ek_c.mdl', 'ek_c.mtr', 'srn_screen.shd', 'srn_screenp_fs.shd'])
+            (other / 'srn_screen.shd').unlink()
+            with self.assertRaisesRegex(ValueError, 'no pack holds srn_screen.shd'):
+                checks.from_pack(pack, 'ek_c', out / 'two')
+
     def test_the_watch_logs_where_the_player_is_and_the_stages_are_read_back(self):
         script = checks.watch_script(3, 270.0, 20, 8.0)
         self.assertIn('Probe("ek_d1"); Probe("ek_d2"); Probe("ek_d3");', script); self.assertIn('if(n>=20)', script)

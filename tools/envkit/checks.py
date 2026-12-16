@@ -80,6 +80,25 @@ def from_pack(pack, model, resources):
     for path in found:
         shutil.copyfile(path, Path(resources) / path.name)
     _named(resources, model, lambda stem: Path(pack).glob(stem + '.dds'))
+    _shaders(resources, model, Path(pack).parent)
+
+
+def _shaders(resources, model, packs):
+    """Copy into a fixture's resources the shaders a model's materials name and the files those include, from whichever
+    pack under `packs` holds them: a moving screen's material (`tilekit motion`) names a shader of `srn_placeable`, and
+    without it the client draws the whole model magenta. One the packs do not hold is the game's own, unless its name
+    is ours (`srn_`), which is refused."""
+    wanted = [name for material in sorted(Path(resources).glob(model + '*.mtr'))
+              for name in re.findall(r'(?im)^\s*customshader[A-Z]{2}\s+(\S+)', material.read_text(encoding='cp1252'))]
+    while wanted:
+        name = wanted.pop().lower()
+        if (Path(resources) / f'{name}.shd').is_file():
+            continue
+        found = sorted(Path(packs).glob(f'*/{name}.shd'))
+        require(found or not name.startswith('srn_'), f'{model} is drawn with the shader {name}, and no pack holds {name}.shd')
+        if found:
+            shutil.copyfile(found[0], Path(resources) / found[0].name)
+            wanted += re.findall(r'(?m)^\s*#include\s+"([^"]+)"', found[0].read_text(encoding='cp1252'))
 
 
 def row_of_props(models, sizes, wanted, *, x=12.0, y=40.0):
