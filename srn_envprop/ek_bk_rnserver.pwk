@@ -3,14 +3,14 @@ node trimesh ek_bk_rnserver_wg
   position 0 0 0
   orientation 0 1 0 0
   verts 8
-    2.01137 0.45054 0.00000
-    -2.01137 0.45054 0.00000
-    -2.01137 -0.45054 0.00000
-    2.01137 -0.45054 0.00000
-    2.01137 0.45054 2.10000
-    -2.01137 0.45054 2.10000
-    -2.01137 -0.45054 2.10000
-    2.01137 -0.45054 2.10000
+    2.01137 0.44554 0.00000
+    -2.01137 0.44554 0.00000
+    -2.01137 -0.44554 0.00000
+    2.01137 -0.44554 0.00000
+    2.01137 0.44554 2.10000
+    -2.01137 0.44554 2.10000
+    -2.01137 -0.44554 2.10000
+    2.01137 -0.44554 2.10000
   faces 10
     0 1 5 1 0 0 0 7
     0 5 4 1 0 0 0 7
@@ -25,11 +25,11 @@ node trimesh ek_bk_rnserver_wg
 endnode
 node dummy ek_bk_rnserver_pwk_use01
   parent ek_bk_rnserver_pwk
-  position 0 0.95054 0
+  position 0 0.94553 0
   orientation 0 1 0 0
 endnode
 node dummy ek_bk_rnserver_pwk_use02
   parent ek_bk_rnserver_pwk
-  position 0 -0.95054 0
+  position 0 -0.94553 0
   orientation 0 1 0 0
 endnode

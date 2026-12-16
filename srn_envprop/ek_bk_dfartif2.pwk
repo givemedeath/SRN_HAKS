@@ -3,14 +3,14 @@ node trimesh ek_bk_dfartif2_wg
   position 0 0 0
   orientation 0 1 0 0
   verts 8
-    0.58253 0.24999 0.00000
-    -0.58253 0.24999 0.00000
-    -0.58253 -0.24999 0.00000
-    0.58253 -0.24999 0.00000
-    0.58253 0.24999 0.44390
-    -0.58253 0.24999 0.44390
-    -0.58253 -0.24999 0.44390
-    0.58253 -0.24999 0.44390
+    0.58253 0.24499 0.00000
+    -0.58253 0.24499 0.00000
+    -0.58253 -0.24499 0.00000
+    0.58253 -0.24499 0.00000
+    0.58253 0.24499 0.44390
+    -0.58253 0.24499 0.44390
+    -0.58253 -0.24499 0.44390
+    0.58253 -0.24499 0.44390
   faces 10
     0 1 5 1 0 0 0 7
     0 5 4 1 0 0 0 7
@@ -25,11 +25,11 @@ node trimesh ek_bk_dfartif2_wg
 endnode
 node dummy ek_bk_dfartif2_pwk_use01
   parent ek_bk_dfartif2_pwk
-  position 0 0.74999 0
+  position 0 0.74499 0
   orientation 0 1 0 0
 endnode
 node dummy ek_bk_dfartif2_pwk_use02
   parent ek_bk_dfartif2_pwk
-  position 0 -0.74999 0
+  position 0 -0.74499 0
   orientation 0 1 0 0
 endnode

@@ -3,14 +3,14 @@ node trimesh ek_bk_zceviden_wg
   position 0 0 0
   orientation 0 1 0 0
   verts 8
-    1.03120 0.35268 0.00000
-    -1.03120 0.35268 0.00000
-    -1.03120 -0.35268 0.00000
-    1.03120 -0.35268 0.00000
-    1.03120 0.35268 2.00000
-    -1.03120 0.35268 2.00000
-    -1.03120 -0.35268 2.00000
-    1.03120 -0.35268 2.00000
+    1.03120 0.30734 0.00000
+    -1.03120 0.30734 0.00000
+    -1.03120 -0.30734 0.00000
+    1.03120 -0.30734 0.00000
+    1.03120 0.30734 2.00000
+    -1.03120 0.30734 2.00000
+    -1.03120 -0.30734 2.00000
+    1.03120 -0.30734 2.00000
   faces 10
     0 1 5 1 0 0 0 7
     0 5 4 1 0 0 0 7
@@ -25,11 +25,11 @@ node trimesh ek_bk_zceviden_wg
 endnode
 node dummy ek_bk_zceviden_pwk_use01
   parent ek_bk_zceviden_pwk
-  position 0 0.85268 0
+  position 0 0.80734 0
   orientation 0 1 0 0
 endnode
 node dummy ek_bk_zceviden_pwk_use02
   parent ek_bk_zceviden_pwk
-  position 0 -0.85268 0
+  position 0 -0.80734 0
   orientation 0 1 0 0
 endnode

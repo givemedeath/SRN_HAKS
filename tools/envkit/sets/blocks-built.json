@@ -224,10 +224,12 @@
   "apex-plasmids--data-terminal": {
    "shape": "blocks",
    "of": "apex-plasmids/data-terminal",
-   "size": [0.86, 0.5, 1.5],
+   "size": [0.86, 0.43, 1.5],
    "front": {"reference": "apex-plasmids--data-terminal-filled.png"},
+   "side": {"reference": "apex-plasmids--data-terminal-side.png"},
+   "top": {"reference": "apex-plasmids--data-terminal-top.png", "corners": [[0.0849, 0.0252], [0.9172, 0.0252], [0.9172, 0.9712], [0.0849, 0.9712]]},
    "blocks": [
-    {"front": [0.0158, 0.0016, 0.9828, 0.9992], "depth": [0.0, 0.5]}
+    {"front": [0.0158, 0.0016, 0.9828, 0.9992], "depth": [0.0, 0.43]}
    ]
   },
   "hub-access--reader-panels": {
@@ -245,38 +247,46 @@
   "koshari-trading-house--trade-terminal": {
    "shape": "blocks",
    "of": "koshari-trading-house/trade-terminal",
-   "size": [0.81, 0.5, 1.4],
+   "size": [0.81, 0.41, 1.4],
    "front": {"reference": "koshari-trading-house--trade-terminal.png"},
+   "side": {"reference": "koshari-trading-house--trade-terminal-side.png"},
+   "top": {"reference": "koshari-trading-house--trade-terminal-top.png", "corners": [[0.0855, 0.0621], [0.9161, 0.0621], [0.9161, 0.9379], [0.0855, 0.9379]]},
    "blocks": [
-    {"front": [0.0185, 0.0007, 0.9802, 1.0], "depth": [0.0, 0.5]}
+    {"front": [0.0185, 0.0007, 0.9802, 1.0], "depth": [0.0, 0.41]}
    ]
   },
   "pcc-customs--checkpoint-terminal": {
    "shape": "blocks",
    "of": "pcc-customs/checkpoint-terminal",
-   "size": [0.85, 0.5, 1.4],
+   "size": [0.85, 0.36, 1.4],
    "front": {"reference": "pcc-customs--checkpoint-terminal.png"},
+   "side": {"reference": "pcc-customs--checkpoint-terminal-side.png"},
+   "top": {"reference": "pcc-customs--checkpoint-terminal-top.png", "corners": [[0.0582, 0.1263], [0.9406, 0.1263], [0.9406, 0.8737], [0.0582, 0.8737]]},
    "blocks": [
-    {"front": [0.0376, 0.0, 0.961, 1.0], "depth": [0.0, 0.5]}
+    {"front": [0.0376, 0.0, 0.961, 1.0], "depth": [0.0, 0.36]}
    ]
   },
   "pcc-customs--permit-kiosk": {
    "shape": "blocks",
    "of": "pcc-customs/permit-kiosk",
-   "size": [0.61, 0.5, 1.4],
+   "size": [0.61, 0.43, 1.4],
    "front": {"reference": "pcc-customs--permit-kiosk.png"},
+   "side": {"reference": "pcc-customs--permit-kiosk-side.png"},
+   "top": {"reference": "pcc-customs--permit-kiosk-top.png", "corners": [[0.1236, 0.0245], [0.877, 0.0245], [0.877, 0.9733], [0.1236, 0.9733]]},
    "blocks": [
-    {"front": [0.0429, 0.0, 0.9601, 0.9369], "depth": [0.0, 0.5]},
-    {"front": [0.0031, 0.9369, 1.0, 0.9987], "depth": [0.0, 0.5]}
+    {"front": [0.0429, 0.0, 0.9601, 0.9369], "depth": [0.0, 0.43]},
+    {"front": [0.0031, 0.9369, 1.0, 0.9987], "depth": [0.0, 0.43]}
    ]
   },
   "rtg-station--fare-terminal": {
    "shape": "blocks",
    "of": "rtg-station/fare-terminal",
-   "size": [0.39, 0.5, 1.4],
+   "size": [0.39, 0.38, 1.4],
    "front": {"reference": "rtg-station--fare-terminal.png"},
+   "side": {"reference": "rtg-station--fare-terminal-side.png"},
+   "top": {"reference": "rtg-station--fare-terminal-top.png", "corners": [[0.1887, 0.0317], [0.8126, 0.0317], [0.8126, 0.9674], [0.1887, 0.9674]]},
    "blocks": [
-    {"front": [0.019, 0.0092, 0.9857, 1.0], "depth": [0.0, 0.5]}
+    {"front": [0.019, 0.0092, 0.9857, 1.0], "depth": [0.0, 0.38]}
    ]
   },
   "nabs-studio--audio-booth": {
@@ -359,10 +369,12 @@
   "koshari-trading-house--bollard-light": {
    "shape": "blocks",
    "of": "koshari-trading-house/bollard-light",
-   "size": [0.25, 0.3, 1.1],
+   "size": [0.25, 0.25, 1.1],
    "front": {"reference": "koshari-trading-house--bollard-light.png"},
+   "side": {"reference": "koshari-trading-house--bollard-light-side.png"},
+   "top": {"reference": "koshari-trading-house--bollard-light-top.png", "corners": [[0.1859, 0.047], [0.8135, 0.047], [0.8135, 0.9559], [0.1859, 0.9559]]},
    "blocks": [
-    {"front": [0.1291, 0.0005, 0.8685, 0.9984], "depth": [0.0, 0.3]}
+    {"front": [0.1291, 0.0005, 0.8685, 0.9984], "depth": [0.0, 0.25]}
    ]
   },
   "eagle-security--cell-door": {
@@ -395,10 +407,12 @@
   "aztechnology-compound--warning-barrier": {
    "shape": "blocks",
    "of": "aztechnology-compound/warning-barrier",
-   "size": [1.37, 0.6, 1.3],
+   "size": [1.37, 0.56, 1.3],
    "front": {"reference": "aztechnology-compound--warning-barrier.png"},
+   "side": {"reference": "aztechnology-compound--warning-barrier-side.png"},
+   "top": {"reference": "aztechnology-compound--warning-barrier-top.png", "corners": [[0.1657, 0.1384], [0.8333, 0.1384], [0.8333, 0.8564], [0.1657, 0.8564]]},
    "blocks": [
-    {"front": [0.0008, 0.0114, 0.9983, 1.0], "depth": [0.0, 0.6]}
+    {"front": [0.0008, 0.0114, 0.9983, 1.0], "depth": [0.0, 0.56]}
    ]
   },
   "casquilho-imports--desk-terminal": {
@@ -443,6 +457,8 @@
    "of": "street-doc/cryo-cooler",
    "size": [0.74, 0.45, 0.45],
    "front": {"reference": "street-doc--cryo-cooler.png"},
+   "side": {"reference": "street-doc--cryo-cooler-side.png"},
+   "top": {"reference": "street-doc--cryo-cooler-top.png"},
    "blocks": [
     {"front": [0.0029, 0.0, 0.9985, 1.0], "depth": [0.0, 0.45]}
    ]
@@ -462,51 +478,61 @@
   "casquilho-imports--display-cabinet": {
    "shape": "blocks",
    "of": "casquilho-imports/display-cabinet",
-   "size": [1.34, 0.6, 2.0],
+   "size": [1.34, 0.46, 2.0],
    "front": {"reference": "casquilho-imports--display-cabinet-filled.png"},
+   "side": {"reference": "casquilho-imports--display-cabinet-side.png"},
+   "top": {"reference": "casquilho-imports--display-cabinet-top.png", "corners": [[0.0624, 0.1048], [0.9332, 0.1048], [0.9332, 0.8913], [0.0624, 0.8913]]},
    "blocks": [
-    {"front": [0.0159, 0.0008, 0.9854, 1.0], "depth": [0.0, 0.6]}
+    {"front": [0.0159, 0.0008, 0.9854, 1.0], "depth": [0.0, 0.46]}
    ]
   },
   "draco-foundation--artifact-case": {
    "shape": "blocks",
    "of": "draco-foundation/artifact-case",
-   "size": [0.97, 0.6, 1.5],
+   "size": [0.97, 0.45, 1.5],
    "front": {"reference": "draco-foundation--artifact-case.png"},
+   "side": {"reference": "draco-foundation--artifact-case-side.png"},
+   "top": {"reference": "draco-foundation--artifact-case-top.png"},
    "blocks": [
-    {"front": [0.0, 0.0, 1.0, 1.0], "depth": [0.0, 0.6]}
+    {"front": [0.0, 0.0, 1.0, 1.0], "depth": [0.0, 0.45]}
    ]
   },
   "draco-foundation--small-cases": {
    "shape": "blocks",
    "of": "draco-foundation/small-cases",
-   "size": [1.53, 0.6, 1.5],
+   "size": [1.53, 0.45, 1.5],
    "front": {"reference": "draco-foundation--small-cases.png"},
+   "side": {"reference": "draco-foundation--small-cases-side.png"},
+   "top": {"reference": "draco-foundation--small-cases-top.png", "corners": [[0.1047, 0.1585], [0.8953, 0.1585], [0.8953, 0.8402], [0.1047, 0.8402]]},
    "blocks": [
-    {"front": [0.007, 0.0, 0.4731, 0.0811], "depth": [0.0, 0.6]},
-    {"front": [0.007, 0.0811, 0.9921, 1.0], "depth": [0.0, 0.6]}
+    {"front": [0.007, 0.0, 0.4731, 0.0811], "depth": [0.0, 0.45]},
+    {"front": [0.007, 0.0811, 0.9921, 1.0], "depth": [0.0, 0.45]}
    ]
   },
   "horizon-studio--display-plinth": {
    "shape": "blocks",
    "of": "horizon-studio/display-plinth",
-   "size": [1.31, 0.6, 1.5],
+   "size": [1.31, 0.51, 1.5],
    "front": {"reference": "horizon-studio--display-plinth.png"},
+   "side": {"reference": "horizon-studio--display-plinth-side.png"},
+   "top": {"reference": "horizon-studio--display-plinth-top.png", "corners": [[0.0345, 0.0664], [0.965, 0.0664], [0.965, 0.9287], [0.0345, 0.9287]]},
    "blocks": [
-    {"front": [0.02, 0.0008, 0.9828, 0.0992], "depth": [0.0, 0.6]},
-    {"front": [0.02, 0.0992, 0.9828, 0.4754], "depth": [0.0, 0.6]},
-    {"front": [0.02, 0.4754, 0.9809, 0.5696], "depth": [0.0, 0.6]},
-    {"front": [0.02, 0.5696, 0.98, 0.7031], "depth": [0.0, 0.6]},
-    {"front": [0.0019, 0.7031, 1.0, 1.0], "depth": [0.0, 0.6]}
+    {"front": [0.02, 0.0008, 0.9828, 0.0992], "depth": [0.0, 0.51]},
+    {"front": [0.02, 0.0992, 0.9828, 0.4754], "depth": [0.0, 0.51]},
+    {"front": [0.02, 0.4754, 0.9809, 0.5696], "depth": [0.0, 0.51]},
+    {"front": [0.02, 0.5696, 0.98, 0.7031], "depth": [0.0, 0.51]},
+    {"front": [0.0019, 0.7031, 1.0, 1.0], "depth": [0.0, 0.51]}
    ]
   },
   "penrose-library--display-case": {
    "shape": "blocks",
    "of": "penrose-library/display-case",
-   "size": [1.1, 0.6, 1.4],
+   "size": [1.1, 0.5, 1.4],
    "front": {"reference": "penrose-library--display-case.png"},
+   "side": {"reference": "penrose-library--display-case-side.png"},
+   "top": {"reference": "penrose-library--display-case-top.png", "corners": [[0.0461, 0.0529], [0.9528, 0.0529], [0.9528, 0.9483], [0.0461, 0.9483]]},
    "blocks": [
-    {"front": [0.0053, 0.0, 0.9937, 1.0], "depth": [0.0, 0.6]}
+    {"front": [0.0053, 0.0, 0.9937, 1.0], "depth": [0.0, 0.5]}
    ]
   },
   "chop-shop--garage-door": {
@@ -721,12 +747,14 @@
   "mitsuhama-lab--drone-rack": {
    "shape": "blocks",
    "of": "mitsuhama-lab/drone-rack",
-   "size": [1.87, 0.8, 2.2],
+   "size": [1.87, 0.7, 2.2],
    "front": {"reference": "mitsuhama-lab--drone-rack.png"},
+   "side": {"reference": "mitsuhama-lab--drone-rack-side.png"},
+   "top": {"reference": "mitsuhama-lab--drone-rack-top.png", "corners": [[0.0718, 0.0996], [0.9272, 0.0996], [0.9272, 0.9004], [0.0718, 0.9004]]},
    "blocks": [
-    {"front": [0.0, 0.0, 1.0, 0.0752], "depth": [0.0, 0.8]},
-    {"front": [0.0, 0.0752, 1.0, 0.7675], "depth": [0.0, 0.8]},
-    {"front": [0.0021, 0.7675, 1.0, 0.9991], "depth": [0.0, 0.8]}
+    {"front": [0.0, 0.0, 1.0, 0.0752], "depth": [0.0, 0.7]},
+    {"front": [0.0, 0.0752, 1.0, 0.7675], "depth": [0.0, 0.7]},
+    {"front": [0.0021, 0.7675, 1.0, 0.9991], "depth": [0.0, 0.7]}
    ]
   },
   "parking-garage--elevator-door": {
@@ -752,10 +780,12 @@
   "focused-consulting--records-cabinet": {
    "shape": "blocks",
    "of": "focused-consulting/records-cabinet",
-   "size": [1.36, 0.6, 1.6],
+   "size": [1.36, 0.52, 1.6],
    "front": {"reference": "focused-consulting--records-cabinet.png"},
+   "side": {"reference": "focused-consulting--records-cabinet-side.png"},
+   "top": {"reference": "focused-consulting--records-cabinet-top.png", "corners": [[0.0712, 0.0779], [0.9283, 0.0779], [0.9283, 0.9183], [0.0712, 0.9183]]},
    "blocks": [
-    {"front": [0.0018, 0.0076, 0.9964, 0.9985], "depth": [0.0, 0.6]}
+    {"front": [0.0018, 0.0076, 0.9964, 0.9985], "depth": [0.0, 0.52]}
    ]
   },
   "street-doc--floor-scale": {
@@ -773,10 +803,12 @@
   "apex-plasmids--sample-freezer": {
    "shape": "blocks",
    "of": "apex-plasmids/sample-freezer",
-   "size": [1.27, 0.7, 1.9],
+   "size": [1.27, 0.6, 1.9],
    "front": {"reference": "apex-plasmids--sample-freezer-filled.png"},
+   "side": {"reference": "apex-plasmids--sample-freezer-side.png"},
+   "top": {"reference": "apex-plasmids--sample-freezer-top.png", "corners": [[0.0639, 0.0857], [0.9361, 0.0857], [0.9361, 0.9098], [0.0639, 0.9098]]},
    "blocks": [
-    {"front": [0.0012, 0.0016, 0.9976, 1.0], "depth": [0.0, 0.7]}
+    {"front": [0.0012, 0.0016, 0.9976, 1.0], "depth": [0.0, 0.6]}
    ]
   },
   "cas-checkpoint--garage-bay": {
@@ -925,6 +957,8 @@
    "of": "aztechnology-compound/biohazard-crate",
    "size": [1.06, 0.9, 0.9],
    "front": {"reference": "aztechnology-compound--biohazard-crate.png"},
+   "side": {"reference": "aztechnology-compound--biohazard-crate-side.png"},
+   "top": {"reference": "aztechnology-compound--biohazard-crate-top.png", "corners": [[0.136, 0.1275], [0.8655, 0.1275], [0.8655, 0.8707], [0.136, 0.8707]]},
    "blocks": [
     {"front": [0.0113, 0.0302, 0.9919, 0.9991], "depth": [0.0, 0.9]}
    ]
@@ -932,42 +966,50 @@
   "draco-foundation--artifact-trunk": {
    "shape": "blocks",
    "of": "draco-foundation/artifact-trunk",
-   "size": [1.18, 0.5, 0.45],
+   "size": [1.18, 0.49, 0.45],
    "front": {"reference": "draco-foundation--artifact-trunk.png"},
+   "side": {"reference": "draco-foundation--artifact-trunk-side.png"},
+   "top": {"reference": "draco-foundation--artifact-trunk-top.png", "corners": [[0.0606, 0.1353], [0.9389, 0.1353], [0.9389, 0.8647], [0.0606, 0.8647]]},
    "blocks": [
-    {"front": [0.0063, 0.012, 0.9937, 0.9985], "depth": [0.0, 0.5]}
+    {"front": [0.0063, 0.012, 0.9937, 0.9985], "depth": [0.0, 0.49]}
    ]
   },
   "horizon-studio--road-case": {
    "shape": "blocks",
    "of": "horizon-studio/road-case",
-   "size": [0.92, 0.7, 0.9],
+   "size": [0.92, 0.71, 0.9],
    "front": {"reference": "horizon-studio--road-case.png"},
+   "side": {"reference": "horizon-studio--road-case-side.png"},
+   "top": {"reference": "horizon-studio--road-case-top.png", "corners": [[0.1952, 0.0293], [0.8059, 0.0293], [0.8059, 0.9718], [0.1952, 0.9718]]},
    "blocks": [
-    {"front": [0.0082, 0.0293, 0.9918, 0.7617], "depth": [0.0, 0.7]},
-    {"front": [0.0033, 0.7617, 0.9975, 0.8236], "depth": [0.0, 0.7]},
-    {"front": [0.0542, 0.8236, 0.1972, 0.9891], "depth": [0.0, 0.135]},
-    {"front": [0.0542, 0.8236, 0.1972, 0.9891], "depth": [0.565, 0.7]},
-    {"front": [0.8061, 0.8236, 0.9499, 0.9891], "depth": [0.0, 0.136]},
-    {"front": [0.8061, 0.8236, 0.9499, 0.9891], "depth": [0.564, 0.7]}
+    {"front": [0.0082, 0.0293, 0.9918, 0.7617], "depth": [0.0, 0.71]},
+    {"front": [0.0033, 0.7617, 0.9975, 0.8236], "depth": [0.0, 0.71]},
+    {"front": [0.0542, 0.8236, 0.1972, 0.9891], "depth": [0.0, 0.137]},
+    {"front": [0.0542, 0.8236, 0.1972, 0.9891], "depth": [0.573, 0.71]},
+    {"front": [0.8061, 0.8236, 0.9499, 0.9891], "depth": [0.0, 0.138]},
+    {"front": [0.8061, 0.8236, 0.9499, 0.9891], "depth": [0.572, 0.71]}
    ]
   },
   "apex-plasmids--biohazard-locker": {
    "shape": "blocks",
    "of": "apex-plasmids/biohazard-locker",
-   "size": [0.84, 0.5, 1.9],
+   "size": [0.84, 0.64, 1.9],
    "front": {"reference": "apex-plasmids--biohazard-locker.png"},
+   "side": {"reference": "apex-plasmids--biohazard-locker-side.png"},
+   "top": {"reference": "apex-plasmids--biohazard-locker-top.png", "corners": [[0.2265, 0.0276], [0.773, 0.0276], [0.773, 0.9736], [0.2265, 0.9736]]},
    "blocks": [
-    {"front": [0.003, 0.0, 1.0, 0.9987], "depth": [0.0, 0.5]}
+    {"front": [0.003, 0.0, 1.0, 0.9987], "depth": [0.0, 0.64]}
    ]
   },
   "eagle-security--evidence-locker": {
    "shape": "blocks",
    "of": "eagle-security/evidence-locker",
-   "size": [1.55, 0.6, 2.0],
+   "size": [1.55, 0.59, 2.0],
    "front": {"reference": "eagle-security--evidence-locker.png"},
+   "side": {"reference": "eagle-security--evidence-locker-side.png"},
+   "top": {"reference": "eagle-security--evidence-locker-top.png", "corners": [[0.1586, 0.1091], [0.8432, 0.1091], [0.8432, 0.8909], [0.1586, 0.8909]]},
    "blocks": [
-    {"front": [0.0, 0.0, 0.9991, 1.0], "depth": [0.0, 0.6]}
+    {"front": [0.0, 0.0, 0.9991, 1.0], "depth": [0.0, 0.59]}
    ]
   },
   "smuggling-tunnel--stash-locker": {
@@ -975,6 +1017,8 @@
    "of": "smuggling-tunnel/stash-locker",
    "size": [1.22, 0.5, 1.9],
    "front": {"reference": "smuggling-tunnel--stash-locker.png"},
+   "side": {"reference": "smuggling-tunnel--stash-locker-side.png"},
+   "top": {"reference": "smuggling-tunnel--stash-locker-top.png", "corners": [[0.1579, 0.0997], [0.8416, 0.0997], [0.8416, 0.9003], [0.1579, 0.9003]]},
    "blocks": [
     {"front": [0.0032, 0.0257, 0.9968, 0.9993], "depth": [0.0, 0.5]}
    ]
@@ -982,10 +1026,12 @@
   "zdf-command--evidence-locker": {
    "shape": "blocks",
    "of": "zdf-command/evidence-locker",
-   "size": [2.05, 0.7, 2.0],
+   "size": [2.05, 0.61, 2.0],
    "front": {"reference": "zdf-command--evidence-locker.png"},
+   "side": {"reference": "zdf-command--evidence-locker-side.png"},
+   "top": {"reference": "zdf-command--evidence-locker-top.png", "corners": [[0.1588, 0.195], [0.8402, 0.195], [0.8402, 0.805], [0.1588, 0.805]]},
    "blocks": [
-    {"front": [0.0016, 0.0076, 1.0, 1.0], "depth": [0.0, 0.7]}
+    {"front": [0.0016, 0.0076, 1.0, 1.0], "depth": [0.0, 0.61]}
    ]
   },
   "hub-access--map-console": {
@@ -1001,50 +1047,60 @@
   "chavez-casino--ticket-kiosk": {
    "shape": "blocks",
    "of": "chavez-casino/ticket-kiosk",
-   "size": [0.94, 0.6, 1.7],
+   "size": [0.94, 0.45, 1.7],
    "front": {"reference": "chavez-casino--ticket-kiosk.png"},
+   "side": {"reference": "chavez-casino--ticket-kiosk-side.png"},
+   "top": {"reference": "chavez-casino--ticket-kiosk-top.png"},
    "blocks": [
-    {"front": [0.1739, 0.0086, 0.8297, 0.0694], "depth": [0.0, 0.6]},
-    {"front": [0.0168, 0.0694, 0.9844, 1.0], "depth": [0.0, 0.6]}
+    {"front": [0.1739, 0.0086, 0.8297, 0.0694], "depth": [0.0, 0.45]},
+    {"front": [0.0168, 0.0694, 0.9844, 1.0], "depth": [0.0, 0.45]}
    ]
   },
   "parking-garage--pay-kiosk": {
    "shape": "blocks",
    "of": "parking-garage/pay-kiosk",
-   "size": [0.71, 0.6, 1.7],
+   "size": [0.71, 0.66, 1.7],
    "front": {"reference": "parking-garage--pay-kiosk.png"},
+   "side": {"reference": "parking-garage--pay-kiosk-side.png"},
+   "top": {"reference": "parking-garage--pay-kiosk-top.png", "corners": [[0.2083, 0.0415], [0.7917, 0.0415], [0.7917, 0.9595], [0.2083, 0.9595]]},
    "blocks": [
-    {"front": [0.0, 0.0, 0.9984, 1.0], "depth": [0.0, 0.6]}
+    {"front": [0.0, 0.0, 0.9984, 1.0], "depth": [0.0, 0.66]}
    ]
   },
   "parking-garage--ticket-machine": {
    "shape": "blocks",
    "of": "parking-garage/ticket-machine",
-   "size": [0.86, 0.6, 1.7],
+   "size": [0.86, 0.5, 1.7],
    "front": {"reference": "parking-garage--ticket-machine.png"},
+   "side": {"reference": "parking-garage--ticket-machine-side.png"},
+   "top": {"reference": "parking-garage--ticket-machine-top.png", "corners": [[0.106, 0.0406], [0.8962, 0.0406], [0.8962, 0.9594], [0.106, 0.9594]]},
    "blocks": [
-    {"front": [0.0027, 0.0, 0.9987, 0.0671], "depth": [0.0, 0.6]},
-    {"front": [0.0027, 0.0671, 0.9987, 0.2401], "depth": [0.0, 0.6]},
-    {"front": [0.0027, 0.2401, 0.9987, 1.0], "depth": [0.0, 0.6]}
+    {"front": [0.0027, 0.0, 0.9987, 0.0671], "depth": [0.0, 0.5]},
+    {"front": [0.0027, 0.0671, 0.9987, 0.2401], "depth": [0.0, 0.5]},
+    {"front": [0.0027, 0.2401, 0.9987, 1.0], "depth": [0.0, 0.5]}
    ]
   },
   "neonet-hub--battery-cabinet": {
    "shape": "blocks",
    "of": "neonet-hub/battery-cabinet",
-   "size": [1.99, 0.8, 2.0],
+   "size": [1.99, 0.66, 2.0],
    "front": {"reference": "neonet-hub--battery-cabinet.png"},
+   "side": {"reference": "neonet-hub--battery-cabinet-side.png"},
+   "top": {"reference": "neonet-hub--battery-cabinet-top.png"},
    "blocks": [
-    {"front": [0.0033, 0.0008, 0.9967, 1.0], "depth": [0.0, 0.8]}
+    {"front": [0.0033, 0.0008, 0.9967, 1.0], "depth": [0.0, 0.66]}
    ]
   },
   "nabs-studio--site-sign": {
    "shape": "blocks",
    "of": "nabs-studio/site-sign",
-   "size": [4.36, 0.7, 2.4],
+   "size": [4.36, 0.56, 2.4],
    "front": {"reference": "nabs-studio--site-sign.png"},
+   "side": {"reference": "nabs-studio--site-sign-side.png"},
+   "top": {"reference": "nabs-studio--site-sign-top.png", "corners": [[0.0198, 0.3137], [0.9797, 0.3137], [0.9797, 0.6836], [0.0198, 0.6836]]},
    "blocks": [
-    {"front": [0.0569, 0.0023, 0.9859, 0.1696], "depth": [0.0, 0.7]},
-    {"front": [0.0141, 0.1696, 0.9885, 0.9988], "depth": [0.0, 0.7]}
+    {"front": [0.0569, 0.0023, 0.9859, 0.1696], "depth": [0.0, 0.56]},
+    {"front": [0.0141, 0.1696, 0.9885, 0.9988], "depth": [0.0, 0.56]}
    ]
   },
   "apex-plasmids--reception-desk": {
@@ -1236,37 +1292,45 @@
   "renraku-node--server-racks": {
    "shape": "blocks",
    "of": "renraku-node/server-racks",
-   "size": [4.03, 0.9, 2.1],
+   "size": [4.03, 0.89, 2.1],
    "front": {"reference": "renraku-node--server-racks.png"},
+   "side": {"reference": "renraku-node--server-racks-side.png"},
+   "top": {"reference": "renraku-node--server-racks-top.png", "corners": [[0.0657, 0.2461], [0.9324, 0.2461], [0.9324, 0.7565], [0.0657, 0.7565]]},
    "blocks": [
-    {"front": [0.0018, 0.0012, 0.9988, 1.0], "depth": [0.0, 0.9]}
+    {"front": [0.0018, 0.0012, 0.9988, 1.0], "depth": [0.0, 0.89]}
    ]
   },
   "warpdrive-campus--server-rack": {
    "shape": "blocks",
    "of": "warpdrive-campus/server-rack",
-   "size": [0.74, 0.9, 2.0],
+   "size": [0.74, 0.75, 2.0],
    "front": {"reference": "warpdrive-campus--server-rack.png"},
+   "side": {"reference": "warpdrive-campus--server-rack-side.png"},
+   "top": {"reference": "warpdrive-campus--server-rack-top.png", "corners": [[0.1353, 0.1308], [0.8639, 0.1308], [0.8639, 0.8692], [0.1353, 0.8692]]},
    "blocks": [
-    {"front": [0.0037, 0.0014, 0.9982, 1.0], "depth": [0.0, 0.9]}
+    {"front": [0.0037, 0.0014, 0.9982, 1.0], "depth": [0.0, 0.75]}
    ]
   },
   "casquilho-imports--shelf-unit": {
    "shape": "blocks",
    "of": "casquilho-imports/shelf-unit",
-   "size": [1.26, 0.45, 1.8],
+   "size": [1.26, 0.42, 1.8],
    "front": {"reference": "casquilho-imports--shelf-unit.png"},
+   "side": {"reference": "casquilho-imports--shelf-unit-side.png"},
+   "top": {"reference": "casquilho-imports--shelf-unit-top.png", "corners": [[0.1222, 0.1047], [0.876, 0.1047], [0.876, 0.8953], [0.1222, 0.8953]]},
    "blocks": [
-    {"front": [0.0092, 0.0386, 0.9908, 0.9356], "depth": [0.0, 0.45]}
+    {"front": [0.0092, 0.0386, 0.9908, 0.9356], "depth": [0.0, 0.42]}
    ]
   },
   "draco-foundation--archive-bookcase": {
    "shape": "blocks",
    "of": "draco-foundation/archive-bookcase",
-   "size": [2.94, 0.45, 2.2],
+   "size": [2.94, 0.5, 2.2],
    "front": {"reference": "draco-foundation--archive-bookcase.png"},
+   "side": {"reference": "draco-foundation--archive-bookcase-side.png"},
+   "top": {"reference": "draco-foundation--archive-bookcase-top.png", "corners": [[0.2428, 0.3688], [0.7572, 0.3688], [0.7572, 0.6312], [0.2428, 0.6312]]},
    "blocks": [
-    {"front": [0.0035, 0.0012, 0.9991, 1.0], "depth": [0.0, 0.45]}
+    {"front": [0.0035, 0.0012, 0.9991, 1.0], "depth": [0.0, 0.5]}
    ]
   },
   "ghostwalker-compound--archive-shelf": {

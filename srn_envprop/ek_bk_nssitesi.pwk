@@ -3,14 +3,14 @@ node trimesh ek_bk_nssitesi_wg
   position 0 0 0
   orientation 0 1 0 0
   verts 8
-    2.13165 0.35123 0.00000
-    -2.13165 0.35123 0.00000
-    -2.13165 -0.35123 0.00000
-    2.13165 -0.35123 0.00000
-    2.13165 0.35123 2.40000
-    -2.13165 0.35123 2.40000
-    -2.13165 -0.35123 2.40000
-    2.13165 -0.35123 2.40000
+    2.13165 0.28098 0.00000
+    -2.13165 0.28098 0.00000
+    -2.13165 -0.28098 0.00000
+    2.13165 -0.28098 0.00000
+    2.13165 0.28098 2.40000
+    -2.13165 0.28098 2.40000
+    -2.13165 -0.28098 2.40000
+    2.13165 -0.28098 2.40000
   faces 10
     0 1 5 1 0 0 0 7
     0 5 4 1 0 0 0 7
@@ -25,11 +25,11 @@ node trimesh ek_bk_nssitesi_wg
 endnode
 node dummy ek_bk_nssitesi_pwk_use01
   parent ek_bk_nssitesi_pwk
-  position 0 0.85123 0
+  position 0 0.78098 0
   orientation 0 1 0 0
 endnode
 node dummy ek_bk_nssitesi_pwk_use02
   parent ek_bk_nssitesi_pwk
-  position 0 -0.85123 0
+  position 0 -0.78098 0
   orientation 0 1 0 0
 endnode

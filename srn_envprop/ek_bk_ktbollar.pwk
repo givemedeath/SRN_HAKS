@@ -3,14 +3,14 @@ node trimesh ek_bk_ktbollar_wg
   position 0 0 0
   orientation 0 1 0 0
   verts 8
-    0.09262 0.15032 0.00000
-    -0.09262 0.15032 0.00000
-    -0.09262 -0.15032 0.00000
-    0.09262 -0.15032 0.00000
-    0.09262 0.15032 1.10000
-    -0.09262 0.15032 1.10000
-    -0.09262 -0.15032 1.10000
-    0.09262 -0.15032 1.10000
+    0.09262 0.12526 0.00000
+    -0.09262 0.12526 0.00000
+    -0.09262 -0.12526 0.00000
+    0.09262 -0.12526 0.00000
+    0.09262 0.12526 1.10000
+    -0.09262 0.12526 1.10000
+    -0.09262 -0.12526 1.10000
+    0.09262 -0.12526 1.10000
   faces 10
     0 1 5 1 0 0 0 7
     0 5 4 1 0 0 0 7
@@ -25,11 +25,11 @@ node trimesh ek_bk_ktbollar_wg
 endnode
 node dummy ek_bk_ktbollar_pwk_use01
   parent ek_bk_ktbollar_pwk
-  position 0 0.65032 0
+  position 0 0.62526 0
   orientation 0 1 0 0
 endnode
 node dummy ek_bk_ktbollar_pwk_use02
   parent ek_bk_ktbollar_pwk
-  position 0 -0.65032 0
+  position 0 -0.62526 0
   orientation 0 1 0 0
 endnode
