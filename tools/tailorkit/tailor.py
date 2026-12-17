@@ -433,13 +433,13 @@ def tucked(points, ways, mask, over, depth=TUCK, rounds=TUCK_ROUNDS):
     step = 0.003
     for _ in range(rounds):
         probe = points[mask] + depth * _unit(ways[mask])  # a point inside by `depth` stays inside with this much room
-        out = measure.winding(probe, *over) < 0.5
+        out = wound(probe, *over) < 0.5
         if not out.any():
             break
         index = np.flatnonzero(mask)[out]
         points[index] -= step * _unit(ways[index])
     probe = points[mask] + depth * _unit(ways[mask])
-    return points, int((measure.winding(probe, *over) < 0.5).sum())
+    return points, int((wound(probe, *over) < 0.5).sum())
 
 
 class Builder:
@@ -619,13 +619,40 @@ def collar(build, rim, reach, pivot, opened=False):
     return {'top': [round(float(tall.min()), 4), round(float(tall.max()), 4)], 'least off the neck': round(float((top_r - COLLAR_THICK - reach(angle, top)).min()), 4)}
 
 
+def wound(points, vertices, faces):
+    """The winding number of a body's part about each point (`measure.winding`: 1 inside, 0 outside), read of the whole
+    surface and of each of its pieces alone, the greatest of them. A part is a closed solid, and of one piece the two
+    are the same; the Human female's pelvis is two, its skin and a lining inside it turned inside out (2,538 of its
+    8,132 faces, body c8), and inside it the two cancel: nothing was read as inside her pelvis, so her shirt's waist
+    was never an end and her thighs' tops lay bare (the office worker, 2026-12-16; under an apron it was not seen)."""
+    vertices, faces = np.asarray(vertices, float), np.asarray(faces, int)
+    whole = measure.winding(points, vertices, faces)
+    labels, _ = mesh_ops.islands(vertices, faces, split.WELD)
+    if labels.max() == 0:
+        return whole
+    for label in range(labels.max() + 1):
+        whole = np.maximum(whole, measure.winding(points, vertices, faces[labels == label]))
+    return whole
+
+
+def unlined(vertices, faces):
+    """Per face of a body's part, whether it is of the part's skin: not of a piece turned inside out (one whose volume,
+    read by its faces' winding, is negative), the lining `wound` tells of. A garment cut from the lining too stood it
+    off inward as cloth: a third of the Human female's trousers' seat was lining, its edge a second, ragged hem."""
+    vertices, faces = np.asarray(vertices, float), np.asarray(faces, int)
+    labels, _ = mesh_ops.islands(vertices, faces, split.WELD)
+    a, b, c = (vertices[faces[:, k]] for k in range(3))
+    volume = np.bincount(labels, weights=np.einsum('ij,ij->i', a, np.cross(b, c)))
+    return volume[labels] > 0 if (volume > 0).any() else np.ones(len(faces), bool)
+
+
 def inside(part, neighbours):
     """Per face of a body part (a closed solid), whether its middle lies inside one of `neighbours`, the body's parts
     beside it: the part's cap at a joint, or its skin under a neighbour's overlap. The rest is what is seen."""
     middles = np.asarray(part['v'], float)[np.asarray(part['f'], int)].mean(axis=1)
     hidden = np.zeros(len(middles), bool)
     for vertices, faces in neighbours:
-        hidden |= measure.winding(middles, np.asarray(vertices, float), np.asarray(faces, int)) > 0.5
+        hidden |= wound(middles, np.asarray(vertices, float), np.asarray(faces, int)) > 0.5
     return hidden
 
 
@@ -648,7 +675,7 @@ def shirt(bones, skin, own, contract, body, sleeve=SLEEVE, tier=TIER, hooded=Tru
     ways = smooth_ways(chest['v'], chest['f'], chest['n'])
     arms = np.zeros(len(chest['v']))  # how far into an upper arm each point lies: the chest is drawn in there
     for token in ('bicepl', 'bicepr'):
-        arms = np.maximum(arms, measure.winding(chest['v'], *part(token)))
+        arms = np.maximum(arms, wound(chest['v'], *part(token)))
     loose = LOOSE['chest'] + (SHOULDER_LOOSE - LOOSE['chest']) * np.clip(arms, 0.0, 1.0)
     shell = draped(chest['v'] + loose[:, None] * ways, chest['v'], ways, chest['f'], GAP['chest'])
     shell = untangled(shell, chest['v'], ways, chest['f'], GAP['chest'])
@@ -720,7 +747,7 @@ def shirt(bones, skin, own, contract, body, sleeve=SLEEVE, tier=TIER, hooded=Tru
             stretch = np.where(height_at < 0, height_at * (wanted / deepest - 1.0), 0.0)
             sleeve_v = sleeve_v + stretch[:, None] * normal
         sleeve_v = shaped(sleeve_v, point, normal, np.asarray(seams.envelope(contract, 'shoulder', body, tier, side)), under=True)
-        hidden = measure.winding(v, *part('chest')) > 0.5  # under the body's chest: under the shirt's chest too
+        hidden = wound(v, *part('chest')) > 0.5  # under the body's chest: under the shirt's chest too
         sleeve_v, out = tucked(sleeve_v, ways, np.isin(np.arange(len(v)), np.unique(near)) & hidden, over)
         cap = inside({'v': v, 'f': near}, [part('chest')])
         build = Builder()
@@ -1414,6 +1441,14 @@ def fitted(token, slot, side, bones, skin, own, contract, body, built, loose, ga
     tier = TIER if tier is None else tier
     part = own(token)
     v, f, n = np.asarray(part['v'], float), np.asarray(part['f'], int), np.asarray(part['n'], float)
+    skin_only = unlined(v, f)
+    if not skin_only.all():  # a garment is cut from the part's skin, not from a lining inside it as well
+        used, f = np.unique(f[skin_only], return_inverse=True)
+        v, n, f = v[used], n[used], f.reshape(-1, 3)
+        for loop in loops(v, f):  # and where the lining met the skin, the skin is closed: each hole fanned from its middle
+            loop = np.asarray(loop, int)
+            f = np.concatenate([f, np.stack([np.roll(loop, -1), loop, np.full(len(loop), len(v))], axis=1)])
+            v, n = np.concatenate([v, v[loop].mean(axis=0)[None]]), np.concatenate([n, _unit(n[loop].mean(axis=0))[None]])
     budget = bake.BUDGET['chest' if slot == 'chest' else 'slot'] - ROOM
     if len(f) > budget:  # a dense body part thinned first, its ends as they are
         kept, f, _ = reduce.reduce(v, f, budget)
@@ -1460,7 +1495,7 @@ def fitted(token, slot, side, bones, skin, own, contract, body, built, loose, ga
             shell = shaped(shell, point, normal, ring, under=True, fade=BOOT_FADE if slot == 'foot' else None)
             if joint == 'knee':  # its top drawn out to the envelope, so no lip is seen under the thigh's hem (2026-12-05)
                 shell = flared(shell, point, normal, ring - KNEE_FLARE[0], KNEE_FLARE[1])
-            hidden = measure.winding(v, *body_part(other)) > 0.5
+            hidden = wound(v, *body_part(other)) > 0.5
             role[cap] = ROLES.index('cap')
             if other in built:
                 shell, out = tucked(shell, ways, hidden, (built[other]['v'], built[other]['f']))
@@ -2296,20 +2331,6 @@ UNDER = (0.03, 10, 0.15)  # metres past a joint's plane, inside the part over it
 # halvings their way is found in; and how much further than found they go
 
 
-SIGHTS = _unit(np.array([(x, y, z) for x in (-1, 0, 1) for y in (-1, 0, 1) for z in (-1, 0, 1) if (x, y, z) != (0, 0, 0)], float))
-
-
-def shut_in(points, vertices, faces, most_open=2):
-    """Per point, whether a surface shuts it in: looked out from along `SIGHTS` (26 ways), no more than `most_open` of
-    them see past it. The winding number tells this of a closed solid only; the Human female's pelvis is a hollow
-    shell with open edges (its winding number is 0 inside it), and a garment cut from it is one too."""
-    points = np.asarray(points, float)
-    origins = np.repeat(points, len(SIGHTS), axis=0)
-    distance, _ = lanyard.hits(origins, np.tile(SIGHTS, (len(points), 1)), np.asarray(vertices, float), np.asarray(faces, int))
-    seen = np.isfinite(distance).reshape(len(points), len(SIGHTS))
-    return (~seen).sum(axis=1) <= most_open
-
-
 def drawn_under(part, over, point, normal):
     """`part` (changed in place) with every point of its cap that lies outside the garment part `over` ((vertices,
     faces), a closed solid) drawn in under it: how many were. A cap is the under end's closing, hidden inside the part
@@ -2320,15 +2341,16 @@ def drawn_under(part, over, point, normal):
     cap = np.unique(np.asarray(part['f'], int)[np.asarray(part['role']) == ROLES.index('cap')])
     if not len(cap):
         return 0
+    # `wound`, not the plain winding number: a garment cut from a part with a lining has the lining too
     over_v, over_f = np.asarray(over[0], float), np.asarray(over[1], int)
-    stray = cap[~shut_in(v[cap], over_v, over_f)]
+    stray = cap[wound(v[cap], over_v, over_f) < 0.5]
     if not len(stray):
         return 0
     way = (np.asarray(point, float) - UNDER[0] * seams.unit(normal)) - v[stray]
     low, high = np.zeros(len(stray)), np.ones(len(stray))
     for _ in range(UNDER[1]):
         middle = (low + high) / 2
-        inside = shut_in(v[stray] + middle[:, None] * way, over_v, over_f)
+        inside = wound(v[stray] + middle[:, None] * way, over_v, over_f) > 0.5
         low, high = np.where(inside, low, middle), np.where(inside, middle, high)
     v[stray] += np.minimum(high + UNDER[2], 1.0)[:, None] * way
     part['v'] = v
