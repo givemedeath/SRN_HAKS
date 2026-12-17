@@ -23,8 +23,8 @@
     },
     {
       "archive": "sw_weapon_w2.mod",
-      "resources": 184,
-      "sha256": "87f4bcb162599ac57657a7dd09a87869704486b5d453907b5e29a8faad3e3ed8",
+      "resources": 196,
+      "sha256": "da3a4ac5d07ed10368863ba4c5448c68c4b60b432504b78d407f369a3f4a1633",
       "exactPayload": true
     }
   ],
@@ -32,8 +32,8 @@
   "motionOverlaysTestingOnly": true,
   "newClientAcceptanceClaimed": true,
   "reviewers": {
-    "pairs": 75,
-    "NPCs": 150,
+    "pairs": 81,
+    "NPCs": 162,
     "allWeaponFinishesOnBothHumanBodies": true,
     "initialPair": "Cougar Fineblade Knife",
     "clientReviewPending": false
@@ -196,6 +196,16 @@
       ],
       "moduleSha256": "87f4bcb162599ac57657a7dd09a87869704486b5d453907b5e29a8faad3e3ed8",
       "note": "Light Crossbow reviewer pairs were added (sw20_). They were not run in this module's client; each item was reviewed in its own itemkit fixture."
+    },
+    "extension15": {
+      "date": "2026-12-17",
+      "addedPairs": 6,
+      "status": "items-approved-from-private-itemkit-fixtures",
+      "statements": [
+        "Weapon wave 12 in-game captures (Retiarius, Super Squirt, Ruger 100, MP-LMG, Striker, Harpoon/Javelin), 2026-12-17, after the Super Squirt stream was reworked (\"improve the supersquirt stream\", \"don't follow the recoil if that's possible\", \"the liquid spray needs to reach further and spread more slowly\", \"further\", \"it doesn't look very much like a liquid jet spray\"), asked to approve the in-game look of all six wave 12 weapons or say what to change: \"Approve all six\""
+      ],
+      "moduleSha256": "da3a4ac5d07ed10368863ba4c5448c68c4b60b432504b78d407f369a3f4a1633",
+      "note": "SA Retiarius, Ares S-III Super Squirt, Ruger 100, Ares MP-LMG, Aztechnology Striker, Harpoon/Javelin reviewer pairs were added (sw21_, sw22_). They were not run in this module's client; each item was reviewed in its own itemkit fixture."
     }
   }
 }
