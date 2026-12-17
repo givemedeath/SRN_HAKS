@@ -6119,6 +6119,7 @@
       "tools/armorkit/export.py",
       "tools/armorkit/headgear.py",
       "tools/armorkit/lanyard.py",
+      "tools/armorkit/logo.py",
       "tools/armorkit/measure.py",
       "tools/armorkit/publish.py",
       "tools/armorkit/reduce.py",
@@ -6174,6 +6175,14 @@
       "tools/tailorkit/jacket.py",
       "tools/tailorkit/register.py",
       "tools/tailorkit/tailor.py"
+    ],
+    "tools/tailorkit/test_shirt.py": [
+      "tools/armorkit/__init__.py",
+      "tools/armorkit/measure.py",
+      "tools/tailorkit/__init__.py",
+      "tools/tailorkit/boot.py",
+      "tools/tailorkit/tailor.py",
+      "tools/tailorkit/utility.py"
     ],
     "tools/tailorkit/utility.py": [
       "tools/armorkit/__init__.py",
@@ -7935,6 +7944,7 @@
     "tools/tailorkit/test_design.py",
     "tools/tailorkit/test_jacket.py",
     "tools/tailorkit/test_record.py",
+    "tools/tailorkit/test_shirt.py",
     "tools/test_ci_result.py",
     "tools/test_ci_scope.py",
     "tools/test_clean_checkout.py",

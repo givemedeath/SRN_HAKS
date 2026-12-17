@@ -239,9 +239,11 @@ def folded(points, centre, waist, folds=FOLDS, seed=3):
     return points
 
 
-def loops(vertices, faces):
+def loops(vertices, faces, touching=False):
     """The open edges of a surface as closed loops of vertex numbers, the points at one place being one, each running
-    the way its faces run it (the surface on its left seen from outside)."""
+    the way its faces run it (the surface on its left seen from outside). With `touching`, two loops may meet in a
+    point (two holes of a body's part that touch: the Elf female's pelvis without its lining, 2026-12-17), and each is
+    given alone, passing no point twice; without it such a point is refused."""
     faces = np.asarray(faces, int)
     place = mesh_ops.weld_ids(vertices, split.WELD)
     edges = np.concatenate([faces[:, [0, 1]], faces[:, [1, 2]], faces[:, [2, 0]]])
@@ -250,19 +252,24 @@ def loops(vertices, faces):
     single = counts[inverse.reshape(-1)] == 1
     onward = {}
     for (a, b), (raw, _) in zip(welded[single].tolist(), edges[single].tolist()):
-        require(a not in onward, 'A point of the surface has two open edges leaving it: it is no single sheet there')
-        onward[a] = (b, raw)
-    found, seen = [], set()
+        require(touching or a not in onward, 'A point of the surface has two open edges leaving it: it is no single sheet there')
+        onward.setdefault(a, []).append((b, raw))
+    found = []
     for start in list(onward):
-        if start in seen:
-            continue
-        loop, at = [], start
-        while at not in seen and at in onward:
-            seen.add(at)
-            at, raw = onward[at]
-            loop.append(raw)
-        require(at == start, 'An open edge of the surface does not come round to where it began')
-        found.append(np.array(loop))
+        while onward[start]:
+            path, loop, at = [start], [], start  # the places passed, and the vertex each edge taken leaves
+            while True:
+                require(onward.get(at), 'An open edge of the surface does not come round to where it began')
+                at, raw = onward[at].pop(0)
+                loop.append(raw)
+                if at not in path:
+                    path.append(at)
+                    continue
+                back = path.index(at)  # round to a place already passed: that much is a loop of its own
+                found.append(np.array(loop[back:]))
+                del path[back + 1:], loop[back:]
+                if not loop:
+                    break
     return found
 
 
@@ -1601,7 +1608,7 @@ def fitted(token, slot, side, bones, skin, own, contract, body, built, loose, ga
     if not skin_only.all():  # a garment is cut from the part's skin, not from a lining inside it as well
         used, f = np.unique(f[skin_only], return_inverse=True)
         v, n, f = v[used], n[used], f.reshape(-1, 3)
-        for loop in loops(v, f):  # and where the lining met the skin, the skin is closed: each hole fanned from its middle
+        for loop in loops(v, f, touching=True):  # and where the lining met the skin, the skin is closed: each hole fanned from its middle
             loop = np.asarray(loop, int)
             f = np.concatenate([f, np.stack([np.roll(loop, -1), loop, np.full(len(loop), len(v))], axis=1)])
             v, n = np.concatenate([v, v[loop].mean(axis=0)[None]]), np.concatenate([n, _unit(n[loop].mean(axis=0))[None]])
@@ -2464,13 +2471,13 @@ def worn_parts(parts):
                     **({'skin': part['role'] == ROLES.index('skin')} if 'skin_uv' in part else {})} for token, part in parts.items()}
 
 
-def held_to_contract(parts, bones, body, contract, tier=None):
+def held_to_contract(parts, bones, body, contract, tier=None, joints=None):
     """`parts` with every end the seam gate measures (`bake.ends`) brought to it as the gate reads it: an over end's
     section `bake.INSIDE` short of its plane out to the envelope, an under end's at the plane in to it, by what it falls
     short in each direction and `HELD[0]` more, its points moved about the joint's axis over `HELD[1]` either side of the
     plane, and read again (`HELD[2]` rounds). The shaping before holds every point to the envelope; on a coarse body (a
     Troll's waist) the section between two points still dipped 0.5 cm inside it (2026-12-05). How far each end moved, in
-    metres at the most, by part and joint."""
+    metres at the most, by part and joint. `joints`: only the ends at these."""
     tier = TIER if tier is None else tier
     moved = {}
     offsets = {t: contract['tierOffsets'][str(t)] for t in registry.TIERS}
@@ -2478,6 +2485,8 @@ def held_to_contract(parts, bones, body, contract, tier=None):
         changed = False
         worn = worn_parts(parts)
         for joint, spec in seams.JOINTS.items():
+            if joints is not None and joint not in joints:
+                continue
             for side in seams.sides(joint):
                 letter, paired = ('l', None) if side == 'c' else (side, side)
                 point, normal = seams.plane(bones, joint, letter)
@@ -2512,7 +2521,8 @@ def held_to_contract(parts, bones, body, contract, tier=None):
                     if not need.any():
                         continue
                     part = parts[token]
-                    own = np.unique(np.asarray(part['f'])[~worn[token]['added']])
+                    mine = np.asarray(part['f'])[~worn[token]['added']]
+                    own = np.unique(mine)
                     v = np.array(part['v'], float)
                     u, w = seams.frame(normal)
                     rel = v[own] - point
@@ -2522,6 +2532,13 @@ def held_to_contract(parts, bones, body, contract, tier=None):
                     delta = seams.around(need, np.arctan2(flat[:, 1], flat[:, 0]) % (2 * np.pi))
                     t = np.clip(1.0 - (np.abs(height) - PLATEAU) / HELD[1], 0.0, 1.0)
                     weight = t * t * (3 - 2 * t)
+                    if role == 'over':  # and a point past that band of a face the section is read through: left where
+                        # it was, a tall face's section hardly moved, and its points in the band were moved on round
+                        # after round (a Troll's flank, its hem evened across 5 cm faces: 22 cm out and still 0.6 cm
+                        # inside the envelope, pmg2, 2026-12-17)
+                        side_of = ((v - at) @ normal)[mine] > 0
+                        through = np.isin(own, mine[side_of.any(axis=1) & ~side_of.all(axis=1)])
+                        weight[through & (np.abs(height) > PLATEAU + HELD[1])] = 1.0
                     scale = np.where(radius > 1e-6, np.maximum(radius + weight * delta, 0.0) / np.maximum(radius, 1e-6), 1.0)
                     v[own] = point + height[:, None] * normal + (flat * scale[:, None]) @ np.stack([u, w])
                     part['v'] = v
@@ -2784,6 +2801,10 @@ def run(output, body_pack, body_textures, number, xatlas, *, body='pmh0', game=N
              'trousers': garments['trousers'], 'feet': garments['feet']}
     if shirt_cut['kind'] == 'dress shirt':  # its shoulders run out onto its sleeves (`yoked`)
         notes['yoke'] = yoked(parts['chest'], {side: parts['bicep' + side] for side in 'lr'}, bones)
+        # and the shoulders' ends are held again: a yoke gives a sleeve's head more room in the chest, and the
+        # contract's overlap is capped by that room, so a sleeve held before it was then short of it (pfg2 by 0.5 cm,
+        # 2026-12-17)
+        notes['held after the yoke'] = held_to_contract(parts, bones, body, contract, joints=('shoulder',))
     if shirt_cut['kind'] == 'dress shirt':  # its collar's leaves are drawn from the neckline's front; its tie hangs from it,
         # hung last, on the shirt as it fell and was held: it is no cloth of the shirt's and no end of the part
         marks['throat'] = throat_of(parts['chest'], marks)
