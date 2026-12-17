@@ -223,6 +223,23 @@ class BlocksTests(unittest.TestCase):
         box = {**SPEC, 'blocks': [{'front': [0.0, 0.0, 1.0, 1.0], 'depth': [0.0, 0.4]}]}
         self.assertEqual(len(blocks.mesh(box)[3]), 2 * 5); self.assertEqual(len(blocks.mesh({**box, 'hung': True})[3]), 2 * 6)
 
+    def test_the_shipped_curtains_are_walked_through_and_stand_over_a_troll(self):
+        # User, 2026-12-17: "curtain props need to be able to be walked through" and "the curtains aren't tall enough
+        # either, they should be at least 0.9 x troll height". Cloth blocks nobody: only the posts at its ends do,
+        # stated as `blocks`, and the Troll male stands 2.7627 m (docs/phenomorpher/race-sizing/plan.md).
+        sets = Path(blocks.__file__).with_name('sets'); models = json.loads((sets / 'blocks-game.json').read_text(encoding='utf-8'))['models']
+        curtains = {name: model for name, model in models.items() if any(word in model['placeable']['label'] for word in ('Curtain', 'Privacy Divider'))}
+        self.assertGreaterEqual(len(curtains), 3)
+        props = json.loads((sets / 'blocks-built.json').read_text(encoding='utf-8'))['props']
+        for name, model in curtains.items():
+            self.assertGreaterEqual(model['height'], 0.9 * 2.7627, name)
+            length, depth, _ = props[model['source'].split('/', 1)[1]]['size']
+            self.assertTrue(model.get('blocks'), name)
+            for corners in model['blocks']:  # a post: no block is wider than a hand's breadth either way
+                xs, ys = [x for x, _ in corners], [y for _, y in corners]
+                self.assertLessEqual(max(max(xs) - min(xs), max(ys) - min(ys)), 0.1, name)
+            self.assertLess(sum((max(x for x, _ in one) - min(x for x, _ in one)) * (max(y for _, y in one) - min(y for _, y in one)) for one in model['blocks']), 0.02, name)
+
     def test_the_shipped_game_set_states_each_prop_as_high_as_its_boxes(self):
         # The converter scales a model to its stated height: a desk given its elevation's, which also shows what stands
         # on it, came out half as large again (38 props, found in review, 2026-12-16). One lifted hangs, and shows its underside.

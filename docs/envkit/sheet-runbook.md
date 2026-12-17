@@ -468,6 +468,12 @@ a placeable (`…x`). What they taught:
   model to its stated height, and a desk drawn with monitors on it came out half as large again (PR 270, 2026-12-16;
   `test_blocks` holds the set to it). A frame, gantry or portal states `"walkUnder": true`, or its posts as `blocks`
   where its lintel is under head height, or it shuts the way through it; a prop with `lift` states `"hung": true`.
+  A curtain is walked through and stands over a Troll (user, 2026-12-17: "curtain props need to be able to be walked
+  through", "at least 0.9 x troll height"): state its posts alone as `blocks`, each no wider than 0.1 m, and build it
+  at least 2.5 m high (0.9 of the Troll male's 2.7627 m). The Street Doc curtains and the Coffin Hotel divider were
+  drawn 1.8 to 1.9 m and blocked their whole length; their drawings were lengthened between rail and hem, not
+  scaled, so rings, fittings and footprint kept their size. Send a walker through with `envkit check props --mode
+  walk` and a target behind the cloth: its record says whether it went round (`test_blocks` holds the set to both).
   A side or top that is no plain rectangle (a counter before a wall, legs, a post on a base) is drawn over an outline
   made from the boxes, attached as a third image, so each box finds its own paint; a drawing is of the boxes and its
   `corners` are the whole elevation's, worked out from where the boxes lie in it.

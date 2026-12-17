@@ -257,9 +257,47 @@
   },
   "ek_bk_ch_divid": {
    "source": "built/coffin-privacy-divider",
-   "height": 1.782,
+   "height": 2.5,
    "colour": 1024,
-   "measuredAt": 1.782,
+   "measuredAt": 2.5,
+   "blocks": [
+    [
+     [
+      -0.666,
+      -0.03
+     ],
+     [
+      -0.598,
+      -0.03
+     ],
+     [
+      -0.598,
+      0.03
+     ],
+     [
+      -0.666,
+      0.03
+     ]
+    ],
+    [
+     [
+      0.598,
+      -0.03
+     ],
+     [
+      0.666,
+      -0.03
+     ],
+     [
+      0.666,
+      0.03
+     ],
+     [
+      0.598,
+      0.03
+     ]
+    ]
+   ],
    "placeable": {
     "label": "Coffin Hotel, Privacy Divider",
     "sound": 28,
@@ -269,9 +307,47 @@
   },
   "ek_bk_sd_curt": {
    "source": "built/street-doc-curtain",
-   "height": 1.7632,
+   "height": 2.5,
    "colour": 1024,
-   "measuredAt": 1.7632,
+   "measuredAt": 2.5,
+   "blocks": [
+    [
+     [
+      -0.898,
+      -0.03
+     ],
+     [
+      -0.838,
+      -0.03
+     ],
+     [
+      -0.838,
+      0.03
+     ],
+     [
+      -0.898,
+      0.03
+     ]
+    ],
+    [
+     [
+      0.838,
+      -0.03
+     ],
+     [
+      0.898,
+      -0.03
+     ],
+     [
+      0.898,
+      0.03
+     ],
+     [
+      0.838,
+      0.03
+     ]
+    ]
+   ],
    "placeable": {
     "label": "Street Doc, Curtain",
     "sound": 28,
@@ -281,9 +357,65 @@
   },
   "ek_bk_sd_curtc": {
    "source": "built/street-doc-curtain-corner",
-   "height": 1.9,
+   "height": 2.5,
    "colour": 1024,
-   "measuredAt": 1.9,
+   "measuredAt": 2.5,
+   "blocks": [
+    [
+     [
+      -0.95,
+      0.565
+     ],
+     [
+      -0.89,
+      0.565
+     ],
+     [
+      -0.89,
+      0.615
+     ],
+     [
+      -0.95,
+      0.615
+     ]
+    ],
+    [
+     [
+      0.905,
+      0.565
+     ],
+     [
+      0.95,
+      0.565
+     ],
+     [
+      0.95,
+      0.615
+     ],
+     [
+      0.905,
+      0.615
+     ]
+    ],
+    [
+     [
+      0.905,
+      -0.615
+     ],
+     [
+      0.95,
+      -0.615
+     ],
+     [
+      0.95,
+      -0.555
+     ],
+     [
+      0.905,
+      -0.555
+     ]
+    ]
+   ],
    "placeable": {
     "label": "Street Doc, Corner Curtain",
     "sound": 28,
