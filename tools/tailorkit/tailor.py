@@ -2169,7 +2169,7 @@ def _axis_at(points, top, bottom):
 RIVET = 0.0028  # metres: a copper rivet's radius
 WOOL = 0.5  # dress trousers' weave against work trousers' twill
 WAISTBAND = 0.038  # metres below the waist's joint dress trousers' waistband ends: its seam shows under the belt
-POCKET_IN = (0.008, (0.0, 1 / 3, 2 / 3), 0.5)  # dress trousers' front pockets: metres their opening keeps inside what faces forward, at which parts of its length; the least it is drawn in by
+POCKET_IN = (0.008, (0.0, 1 / 3, 2 / 3), 0.5, 0.6)  # dress trousers' front pockets: metres their opening keeps inside what faces forward, at which parts of its length; the least it is drawn in by; the normal's forward part that counts as facing forward
 WELT_POCKET = (0.085, 0.085, 0.058)  # metres: a welt pocket behind, its middle out from the seat's seam, below the waist, and its half width
 CARGO = (0.13, 0.31, 0.065, 0.055)  # metres: a cargo pocket's bottom and top above the knee, its half width and its flap's depth
 def creases(points, along, seed, spacing=0.024):
@@ -2220,9 +2220,9 @@ def paint_trousers(token, points, roles, normals, marks, legs, wear=0.5, opened=
                 fits = 1.0
                 for part in POCKET_IN[1]:
                     here = a + part * (b - a)
-                    faced = mine & (np.abs(z - here[1]) < 0.008)
-                    if faced.any():
-                        fits = min(fits, (float((x[faced] * out).max()) - POCKET_IN[0]) / abs(here[0]))
+                    faced = mine & (normals[:, 1] > POCKET_IN[3]) & (np.abs(z - here[1]) < 0.008)
+                    if faced.any():  # squarely forward, and most of it: one facet out on the side is not the hip's front
+                        fits = min(fits, (float(np.percentile(x[faced] * out, 90)) - POCKET_IN[0]) / abs(here[0]))
                 a[0], b[0] = a[0] * max(fits, POCKET_IN[2]), b[0] * max(fits, POCKET_IN[2])
             rel = np.stack([x, z], axis=1) - a
             t = np.clip(rel @ (b - a) / ((b - a) @ (b - a)), 0.0, 1.0)
