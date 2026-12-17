@@ -2982,7 +2982,10 @@ def write_variant(output, record, name):
     """A variant (`record['variants'][name]`) as a bake of its own, `<output>/<number>/`: its record names its one
     part model, as armorkit's `publish` reads a bake at its registry number, and its resources are copies of the
     variant's files: its model, tint texture, material file and the maps that names. The outfit's own folder keeps them
-    too, for armorkit's `poses`. Returns the folder."""
+    too, for armorkit's `poses`. The outfit's logo (`record['logo']`, its lanyard's badge) is not the variant's: a
+    record that says `logo` is held to bring the logo's files (`publish.survey`), and the office worker's belt with a
+    bag, the first variant of an outfit with a lanyard, was refused on all twenty bodies for bringing none
+    (2026-12-17). Returns the folder."""
     variant = record['variants'][name]
     folder = Path(output) / str(variant['number'])
     resources = folder / 'resources'
@@ -2998,7 +3001,7 @@ def write_variant(output, record, name):
         if (held / file).is_file():
             shutil.copyfile(held / file, resources / file)
     token = registry.SLOTS[variant['slot']]['tokens'][0]
-    own = {key: value for key, value in record.items() if key not in ('models', 'variants', 'number', 'compiled', 'ascii')}
+    own = {key: value for key, value in record.items() if key not in ('models', 'variants', 'number', 'compiled', 'ascii', 'logo')}
     own.update({'number': variant['number'], 'models': {token: variant['model']}, 'variantOf': {'number': record['number'], 'variant': name}})
     if variant.get('ascii'):
         own.update({'compiled': 0, 'ascii': [token]})
