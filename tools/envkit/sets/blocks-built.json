@@ -741,6 +741,8 @@
    "of": "street-doc/floor-scale",
    "size": [0.58, 0.4, 1.2],
    "front": {"reference": "street-doc--floor-scale.png"},
+   "side": {"reference": "street-doc--floor-scale-side.png", "corners": [[0.1622, 0.0678], [0.8329, 0.0678], [0.8329, 0.9307], [0.1622, 0.9307]]},
+   "top": {"reference": "street-doc--floor-scale-top-fitted.png", "corners": [[0.0062, 0.0169], [0.9931, 0.0169], [0.9931, 0.9876], [0.0062, 0.9876]]},
    "blocks": [
     {"front": [0.154, 0.0, 0.846, 0.1323], "depth": [0.14, 0.26]},
     {"front": [0.4405, 0.1323, 0.5595, 0.9118], "depth": [0.165, 0.235]},
@@ -977,6 +979,8 @@
    "of": "hub-access/map-console",
    "size": [1.07, 0.6, 1.1],
    "front": {"reference": "hub-access--map-console.png"},
+   "side": {"reference": "hub-access--map-console-side-fitted.png", "corners": [[0.1093, 0.0666], [0.8918, 0.0666], [0.8918, 0.9072], [0.1093, 0.9072]]},
+   "top": {"reference": "hub-access--map-console-top.png", "corners": [[0.0651, 0.1081], [0.932, 0.1081], [0.932, 0.8899], [0.0651, 0.8899]]},
    "blocks": [
     {"front": [0.0018, 0.0, 1.0, 0.6346], "depth": [0.0, 0.6]},
     {"front": [0.1071, 0.6346, 0.8929, 1.0], "depth": [0.1, 0.5]}
@@ -1243,6 +1247,8 @@
    "of": "sports-medical/sanitizer-stand",
    "size": [0.42, 0.3, 1.3],
    "front": {"reference": "sports-medical--sanitizer-stand.png"},
+   "side": {"reference": "sports-medical--sanitizer-stand-side.png", "corners": [[0.2082, 0.069], [0.7932, 0.069], [0.7932, 0.931], [0.2082, 0.931]]},
+   "top": {"reference": "sports-medical--sanitizer-stand-top-fitted.png", "corners": [[0.0547, 0.0947], [0.944, 0.0947], [0.944, 0.9076], [0.0547, 0.9076]]},
    "blocks": [
     {"front": [0.1564, 0.0013, 0.8436, 0.5618], "depth": [0.06, 0.24]},
     {"front": [0.3683, 0.5618, 0.6255, 0.963], "depth": [0.1, 0.2]},

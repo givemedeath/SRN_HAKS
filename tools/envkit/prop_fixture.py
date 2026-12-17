@@ -70,13 +70,14 @@ def person(template, tag, position, facing=270.0, height=0.0):
 LINE_DELAY = 1.0  # seconds after a shot starts that its log line is written
 
 
-def enter_script(shots, start=START, hold=HOLD):
+def enter_script(shots, start=START, hold=HOLD, functions=''):
     """Hide the player, then for each shot stand them at a spot and set the camera: {label, stand: [x, y], facing,
-    distance, pitch, height, run}. Facing 90 looks north. `run` is script the shot runs first, to change the scene."""
+    distance, pitch, height, run}. Facing 90 looks north. `run` is script the shot runs first, to change the scene;
+    `functions` is script before it all, for what a `run` calls (a function that calls itself again later, say)."""
     require(all(NL not in shot.get('run', '') for shot in shots), 'A shot runs one line of script')
     # The label goes into the script, the log line and the capture's file name.
     require(all(LABEL.fullmatch(str(shot['label'])) for shot in shots), 'A shot label is letters, digits, - and _')
-    lines = ['void Shot(object pc,int n) {', f'  if(n>={len(shots)}) {{ WriteTimestampedLogEntry("{LOG_PREFIX} done"); return; }}',
+    lines = [*([functions.rstrip(NL)] if functions else []), 'void Shot(object pc,int n) {', f'  if(n>={len(shots)}) {{ WriteTimestampedLogEntry("{LOG_PREFIX} done"); return; }}',
              '  float x; float y; float facing; float distance; float pitch; float height; string label;']
     for index, shot in enumerate(shots):
         lines.append(f'  if(n=={index}) {{ x={shot["stand"][0]:.3f}; y={shot["stand"][1]:.3f}; facing={float(shot.get("facing", 90)):.3f}; '
@@ -93,7 +94,7 @@ def enter_script(shots, start=START, hold=HOLD):
     return '\n'.join(lines) + '\n'
 
 
-def build(name, resources, props, shots, output, nwn_root, stock_table, *, people=(), night=False, size=8, start=START, hold=HOLD, ground=None):
+def build(name, resources, props, shots, output, nwn_root, stock_table, *, people=(), night=False, size=8, start=START, hold=HOLD, ground=None, functions=''):
     """props: [{model, position: [x, y], bearing, static, appearance, light}] (bearing in radians; light as `placeables.light_values`; tagged `name`_p<index>). people: [{position, facing, height}], stock
     humans for scale. ground: {tileset, fill, tiles: {(column, row): tile}} lays the area with a tileset whose set file is
     among the resources, instead of the flat stock one: `fill` everywhere but the tiles named, counted from the south-west;
@@ -131,7 +132,7 @@ def build(name, resources, props, shots, output, nwn_root, stock_table, *, peopl
         require((staged / (ground['tileset'] + '.set')).is_file(), 'The tileset laid must be among the resources')
     hak = user / 'hak' / (name + '.hak')
     run('nwn_erf', ['-c', '-f', hak, '-e', 'HAK', staged])
-    script = binary / (name + '_en.nss'); script.write_text(enter_script(shots, start, hold), encoding='ascii', newline='\n')
+    script = binary / (name + '_en.nss'); script.write_text(enter_script(shots, start, hold, functions), encoding='ascii', newline='\n')
     run('nwn_script_comp', [*common, script])
     require(script.with_suffix('.ncs').is_file(), 'The entry script did not compile')
     creatures = []

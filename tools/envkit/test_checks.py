@@ -204,6 +204,41 @@ class CheckTests(unittest.TestCase):
         self.assertEqual((shots[0]['stand'], shots[0]['facing'], shots[1]['stand'], shots[1]['facing']), ([45.0, 37.5], 90, [45.0, 55.5], 270))
         self.assertEqual(checks.blackout_shots(3, 3, []), [])
 
+    def test_a_walker_is_sent_into_a_prop_round_what_blocks(self):
+        # The reception alcoves (user, 2026-12-16: "send a walker through a slot in the client to test it"): the
+        # Aztechnology alcove's counter, back wall and end walls as its game set states them, the right-hand end wall
+        # starting a metre behind the counter. As stood in the check, the prop's front is to the south.
+        shapes = [[[-1.67, 0.8], [1.67, 0.8], [1.67, 1.5], [-1.67, 1.5]], [[-1.647, -1.5], [1.647, -1.5], [1.647, -1.2], [-1.647, -1.2]],
+                  [[1.397, -1.2], [1.647, -1.2], [1.647, 0.8], [1.397, 0.8]], [[-1.647, -1.2], [-1.397, -1.2], [-1.397, -0.2], [-1.647, -0.2]]]
+        walkers, laid = checks.prop_walkers([40.0, 40.0], [3.34, 3.0, 2.8], shapes, {'in': (0.0, 0.0)})
+        self.assertEqual(walkers, [{'label': 'in', 'start': [38.33, 35.5], 'target': [40.0, 40.0]}])  # before the left end of its front
+        self.assertEqual(laid[3], [[41.647, 41.2], [41.397, 41.2], [41.397, 40.2], [41.647, 40.2]])  # the short end wall is on the right
+        with self.assertRaisesRegex(ValueError, 'lies in what blocks'):
+            checks.prop_walkers([40.0, 40.0], [3.34, 3.0, 2.8], shapes, {'counter': (0.0, -1.0)})
+        with self.assertRaisesRegex(ValueError, 'needs a place to send a walker'):
+            checks.prop_walkers([40.0, 40.0], [3.34, 3.0, 2.8], shapes, {})
+        shots = checks.prop_walk_shots([40.0, 40.0], [3.34, 3.0, 2.8], walkers, 'ekwalk')
+        self.assertEqual([shot['label'] for shot in shots], ['go', 'w1', 'w2', 'w3', 'w4', 'at-in-right', 'at-in-left'])
+        self.assertIn('Vector(40.000,40.000,0.0),0.0),FALSE)', shots[0]['run']); self.assertIn('Trail("ekwalk_h0",0,0);', shots[0]['run'])
+        self.assertGreaterEqual((len(shots) - 3) * prop_fixture.HOLD, checks.PROP_STEP * checks.PROP_STEPS)  # the views of the target come when the log has ended
+        script = prop_fixture.enter_script(shots, functions=checks.TRAIL)
+        self.assertTrue(script.startswith('void Trail(string tag,int walker,int step) {')); self.assertIn('ENVKIT walker=', script)
+        self.assertTrue(prop_fixture.enter_script(shots).startswith('void Shot('))
+        # In by the slot: round the right end of the counter, as the client's walker went (b3w00, 2026-12-16, by the back).
+        way = [(38.33, 35.5), (42.4, 37.0), (42.4, 39.7), (41.0, 39.7), (40.0, 40.0)]
+        lines = ['ENVKIT enter shots=7', *(f'ENVKIT walker=0 stage={index} x={x:7.3f} y={y:7.3f}' for index, (x, y) in enumerate(way)), 'ENVKIT shot=1 target=w1 valid=1']
+        self.assertEqual(checks.trails(lines, 1), [way])
+        walks, problems = checks.prop_walked(walkers, [way], laid)
+        self.assertEqual(problems, []); self.assertEqual((walks[0]['short'], walks[0]['round']), (0.0, True)); self.assertGreater(walks[0]['walked'], 8.0)
+        # Stopped against the counter, the target a step beyond it: near, and not arrived.
+        _, problems = checks.prop_walked([{**walkers[0], 'target': [40.0, 39.4]}], [[(38.33, 35.5), (40.0, 38.3)]], laid)
+        self.assertEqual(problems, ['in stopped 1.1 m short of [40.0, 39.4] with something in the way between'])
+        # Straight through the counter: the prop does not block as its set says.
+        _, problems = checks.prop_walked(walkers, [[(38.33, 35.5), (39.2, 38.0), (40.0, 40.0)]], laid)
+        self.assertEqual(problems, ['in walked through what the game set says blocks'])
+        with self.assertRaisesRegex(ValueError, 'never placed walker in'):
+            checks.prop_walked(walkers, checks.trails(lines[:1], 1), laid)
+
     def test_the_figure_for_scale_holds_no_shield(self):
         """The cabinets' side views (user, 2026-12-16): the stock mercenary's tower shield hid the prop beside them."""
         worn = [{'__struct_id': 16, 'EquippedRes': {'type': 'resref', 'value': 'nw_wblml001'}},

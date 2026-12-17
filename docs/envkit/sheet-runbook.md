@@ -470,7 +470,10 @@ a placeable (`…x`). What they taught:
   room for chairs and npc's inside"). Build it 3 m deep: a 0.7 m counter, 2 m of clear floor, end walls, the logo wall
   at the back and the roof over all, and state the counter and the walls as its `blocks`, or the whole footprint is
   shut and nothing can be placed inside. Leave a slot a metre wide in one end wall, behind the counter and open to
-  the roof, in the boxes and in the `blocks`, or no walker gets in (user, 2026-12-16). Give it a plain `rear`, or the
+  the roof, in the boxes and in the `blocks`, or no walker gets in (user, 2026-12-16), and send a walker in: `envkit
+  check props --mode walk --model <name> --target in=0,0` (metres from the prop's middle as one stands before its front,
+  x to the right, y away) logs its path every quarter second and refuses one that stops short or passes through what
+  the set says blocks; `walks.json` beside the captures holds the path. Give it a plain `rear`, or the
   logo reads mirrored on its back. A lit box of
   such a prop lies on the face that carries the paint (the roof's and counter's fronts, the back wall's face), not
   through the whole depth.
@@ -685,15 +688,17 @@ the views. It waits while another game client runs and never closes it.
 
 ```
 envkit check props --game <game> --models ... --root <root> --name <name> --built <root>/game<n> --model <a> --model <b> [--mode night]
+envkit check props --game <game> --models ... --root <root> --name <name> --built <root>/game<n> --model <a> --mode walk --target in=<x>,<y>
 ```
 
-Each prop is shown from the front, the back and the side with a figure for scale and one behind it, straight
-from the converted folder: nothing is in the packs yet. Look for scale against the figure, holes and see-through
-faces, smeared markings, wires and thin members, and what glows by night, from the back as well as the front: a
-lit box that spans the prop's depth lights bright paint on its far side (see the row on lit strips below). A prop
-whose conversion notes `blocksLow` is a slab on the ground no higher than the knee and a block all the same: state
-`"underfoot": true` for a floor marking or a slab that is walked across. Correct the game set and convert
-again until they hold.
+Each prop is shown from the front, the back and the side with a figure for scale and one behind it, straight from
+the converted folder: nothing is in the packs yet. `--mode walk` takes one prop whose set states `blocks` and sends
+a walker to each target inside it (an alcove behind its counter): it must arrive, and round what blocks. Look for
+scale against the figure, holes and see-through faces, smeared markings, wires and thin members, and what glows by
+night, from the back as well as the front: a lit box that spans the prop's depth lights bright paint on its far side
+(see the row on lit strips below). A prop whose conversion notes `blocksLow` is a slab on the ground no higher than
+the knee and a block all the same: state `"underfoot": true` for a floor marking or a slab that is walked across.
+Correct the game set and convert again until they hold.
 
 ## 5. Into the packs
 

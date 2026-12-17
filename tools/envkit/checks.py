@@ -129,6 +129,107 @@ def props(game, repo, base, name, models_path, built, wanted, *, night=False):
     return _run(game, record, base / 'fixtures' / name)
 
 
+PROP_REACHED = 0.5  # metres from its target a walker sent into a prop may stop and still have arrived
+PROP_OUT = 3.0  # metres before a prop's front that its walkers set out from
+PROP_STEP, PROP_STEPS = 0.25, 72  # seconds between the places a prop's walker is logged at, and how many: eighteen seconds' walk
+
+
+def _within(shape, point):
+    """Whether a point lies in a convex polygon [[x, y], ...], wound either way."""
+    turns = [(bx - ax) * (point[1] - ay) - (by - ay) * (point[0] - ax) for (ax, ay), (bx, by) in zip(shape, [*shape[1:], shape[0]])]
+    return all(turn >= 0 for turn in turns) or all(turn <= 0 for turn in turns)
+
+
+def barred(shapes, a, b, step=0.02):
+    """Whether the straight line from a to b passes through one of the convex polygons."""
+    count = max(math.ceil(math.dist(a, b) / step), 1)
+    return any(_within(shape, (a[0] + (b[0] - a[0]) * index / count, a[1] + (b[1] - a[1]) * index / count)) for index in range(count + 1) for shape in shapes)
+
+
+def prop_walkers(place, size, shapes, targets):
+    """(walkers, laid) of a prop's walk check. The prop stands at `place` in the check area, turned as `row_of_props`
+    stands it (its front to the south), `size` its [x, y, z] metres, `shapes` what blocks a walker (the game set's
+    `blocks`, about its middle as the model lies). `targets`: {label: (x, y)} metres from its middle as one stands
+    before its front, x to the right and y away. Each gets a walker [{label, start, target}] that sets out PROP_OUT
+    before the left end of its front; `laid` is the shapes in the check area. A target in something that blocks is
+    refused: nobody could arrive there."""
+    x, y = place; laid = [[[round(x - px, 3), round(y - py, 3)] for px, py in shape] for shape in shapes]
+    require(targets, 'A walk check of a prop needs a place to send a walker: --target label=x,y, in metres from its middle as one stands before its front, x to the right and y away')
+    walkers = []
+    for index, (label, (right, away)) in enumerate(targets.items()):
+        target = [round(x + right, 3), round(y + away, 3)]
+        require(not any(_within(shape, target) for shape in laid), f'The target {label} ({right}, {away}) lies in what blocks a walker: nobody could arrive there')
+        walkers.append({'label': label, 'start': [round(x - size[0] / 2 + 0.8 * index, 3), round(y - size[1] / 2 - PROP_OUT, 3)], 'target': target})
+    return walkers, laid
+
+
+TRAIL = ('void Trail(string tag,int walker,int step) { vector at=GetPosition(GetObjectByTag(tag)); '
+         'WriteTimestampedLogEntry("%s walker="+IntToString(walker)+" stage="+IntToString(step)+" x="+FloatToString(at.x,7,3)+" y="+FloatToString(at.y,7,3)); '
+         'if(step<%d) DelayCommand(%.2f,Trail(tag,walker,step+1)); }' % (fixture.LOG_PREFIX, PROP_STEPS, PROP_STEP))
+
+
+def prop_walk_shots(place, size, walkers, name):
+    """The shots of a prop's walk check: one from before its front that sends every walker (the fixture's people,
+    `name`_h<index>) walking to its target and starts the log of where each is, every PROP_STEP seconds (`TRAIL`); as
+    many more of the same view as the walk lasts; and each target seen level from the right and from the left."""
+    x, y = place; front = {'stand': [x, y], 'facing': 90, 'distance': round(max(9.0, size[0] * 2.2), 1), 'pitch': 48, 'height': 1.0}
+    go = ''.join(f'AssignCommand(GetObjectByTag("{name}_h{index}"),ActionMoveToLocation(Location(GetArea(pc),Vector({one["target"][0]:.3f},{one["target"][1]:.3f},0.0),0.0),FALSE));'
+                 f'Trail("{name}_h{index}",{index},0);' for index, one in enumerate(walkers))
+    waits = math.ceil(PROP_STEP * PROP_STEPS / fixture.HOLD)
+    return [{**front, 'label': 'go', 'run': go}, *({**front, 'label': f'w{stage}'} for stage in range(1, waits + 1)),
+            *({'label': f'at-{one["label"]}-{side}', 'stand': one['target'], 'facing': facing, 'distance': 6.0, 'pitch': 80, 'height': 1.0}
+              for one in walkers for side, facing in (('right', 180), ('left', 0)))]
+
+
+def trails(lines, count):
+    """Where each walker of a prop's walk check was logged, in order: [[(x, y), ...], ...]."""
+    found = [{} for _ in range(count)]
+    for values in map(client.parse_line, lines):
+        if 'walker' in values and 'stage' in values and int(values['walker']) < count:
+            found[int(values['walker'])][int(values['stage'])] = (float(values['x']), float(values['y']))
+    return [[one[stage] for stage in sorted(one)] for one in found]
+
+
+def prop_walked(walkers, found, laid):
+    """(walks, problems) of a prop's walk check: each walker with where it ended (`at`), how far short of its target
+    (`short`), the metres it walked (`walked`) and whether the straight way from its start was barred (`round`: it had
+    to go round something). A walker has not arrived that the log never placed, that stopped more than PROP_REACHED
+    short or with something that blocks between it and its target; and one whose logged places lie in what blocks, or
+    with it between two of them, walked through it: the prop does not block as its game set says."""
+    walks, problems = [], []
+    for one, trail in zip(walkers, found):
+        require(trail, f'The log never placed walker {one["label"]}: did the walk shots run?')
+        at = trail[-1]; short = round(math.dist(at, one['target']), 2)
+        walks.append({**one, 'at': [round(at[0], 3), round(at[1], 3)], 'short': short, 'walked': round(sum(math.dist(a, b) for a, b in zip(trail, trail[1:])), 2),
+                      'round': barred(laid, one['start'], one['target']), 'trail': [[round(x, 3), round(y, 3)] for x, y in trail]})
+        if short > PROP_REACHED or barred(laid, at, one['target']):
+            problems.append(f'{one["label"]} stopped {short} m short of {one["target"]}' + (' with something in the way between' if barred(laid, at, one['target']) else ''))
+        if any(barred(laid, a, b) for a, b in zip(trail, trail[1:])):
+            problems.append(f'{one["label"]} walked through what the game set says blocks')
+    return walks, problems
+
+
+def prop_walk(game, repo, base, name, models_path, built, model, targets):
+    """One converted prop in the client with walkers sent into it (`prop_walkers`), to show that a place meant to be
+    entered (an alcove behind its counter, by the slot in its end wall) is reached on foot, round what blocks. The
+    walk is judged from the log (`prop_walked`) and written to the captures' walks.json; a view that came late is
+    named in `late`, not refused, as the walk is what is checked."""
+    repo, base = Path(repo).resolve(), Path(base).resolve(); models = convert.load_models(models_path)
+    require(model in models, 'No such model in the game set: ' + model)
+    require(models[model].get('blocks'), f'{model} states no blocks in its game set: a walk check goes round what a prop says blocks')
+    resources = _fresh(base, name); size = stage(built, model, resources)
+    placed, _, _ = row_of_props(models, {model: size}, [model], x=40.0 - size[0] / 2)
+    place = placed[0]['position']; walkers, laid = prop_walkers(place, size, models[model]['blocks'], targets)
+    shots = prop_walk_shots(place, size, walkers, name)
+    record = fixture.build(name, resources, placed, shots, base / 'fixtures' / name, game, repo / 'srn_2da/placeables.2da',
+                           people=[{'position': one['start'], 'facing': 90.0} for one in walkers], functions=TRAIL)
+    result = _run(game, record, base / 'fixtures' / name, late_ok=True); captures = base / 'fixtures' / name / 'captures'
+    walks, problems = prop_walked(walkers, trails(json.loads((captures / 'run.json').read_text(encoding='utf-8'))['lines'], len(walkers)), laid)
+    (captures / 'walks.json').write_text(json.dumps({'blocks': laid, 'walkers': walks}, indent=1), encoding='utf-8')
+    require(not problems, 'Walkers did not arrive: ' + '; '.join(problems) + f'. See {captures}')
+    return {**result, 'walkers': [{key: value for key, value in one.items() if key != 'trail'} for one in walks]}
+
+
 def lit_props(models):
     """The lit props of a game set, in the order the lights check stands and tags them: those with lit parts, and those
     with a fire, which a script puts out as it does a lamp."""

@@ -457,10 +457,22 @@ def command_check(args):
     missing = ['--' + name for name in needs if not getattr(args, name)]
     require(not missing, f'envkit check {args.kind} needs ' + ', '.join(missing))
     require(args.kind == 'lights' or len(args.built) == 1, 'One built folder is checked at a time')
-    modes = {'props': ('day', 'night'), 'lights': ('night',), 'group': ('day', 'night', 'near', 'walk')}[args.kind]; mode = args.mode or modes[0]
+    modes = {'props': ('day', 'night', 'walk'), 'lights': ('night',), 'group': ('day', 'night', 'near', 'walk')}[args.kind]; mode = args.mode or modes[0]
     require(mode in modes, f'envkit check {args.kind} has no --mode {mode}: ' + ' or '.join(modes))
-    require(not getattr(args, 'target', None) or args.kind == 'group', 'A --target is a place a group walk check sends a walker: check group --mode walk')
-    if args.kind == 'props':
+    require(not getattr(args, 'target', None) or args.kind == 'group' or mode == 'walk', 'A --target is a place a group walk check sends a walker: check group --mode walk')
+    if args.kind == 'props' and mode == 'walk':
+        require(len(args.model) == 1, 'One prop is walked into at a time')
+        targets = {}
+        for text in args.target:
+            label, _, place = text.partition('=')
+            try:
+                x, y = (float(value) for value in place.split(','))
+            except ValueError:
+                x = y = None
+            require(re.fullmatch('[a-z][a-z0-9-]*', label) and x is not None and math.isfinite(x) and math.isfinite(y) and label not in targets, "A target is label=x,y, in metres from the prop's middle as one stands before its front, x to the right and y away, each label its own: " + text)
+            targets[label] = (x, y)
+        made = checks.prop_walk(args.game, args.repo, args.root, args.name, args.models, args.built[0], args.model[0], targets)
+    elif args.kind == 'props':
         made = checks.props(args.game, args.repo, args.root, args.name, args.models, args.built[0], args.model, night=mode == 'night')
     elif args.kind == 'lights':
         made = checks.lights(args.game, args.repo, args.root, args.name, args.models, args.built)
@@ -646,8 +658,8 @@ def main(argv=None):
     sub.add_argument('--models', help='game set file'); sub.add_argument('--root', help="the set's output root: fixtures/<name> is written")
     sub.add_argument('--name', help='a new fixture name, a lowercase resref of at most 11 characters'); sub.add_argument('--built', action='append', default=[], help='the folder `game` or `tiles` built into (lights: repeatable, the first that holds a model serves)')
     sub.add_argument('--model', action='append', default=[]); sub.add_argument('--tileset', choices=['dgt04', 'udp1'])
-    sub.add_argument('--mode', choices=['day', 'night', 'near', 'walk'], help='props: day (default) or night; group: day (default), night (lights put out and on again), near or walk (walkers sent across the area; refused if one stops short); lights are seen by night'); sub.add_argument('--second-storey', default='0', help='near: the client\'s second-storey setting')
-    sub.add_argument('--target', action='append', default=[], help="group --mode walk: label=x,y, another place to send a walker, in metres from the group's south-west corner as walk.png shows it (repeatable)")
+    sub.add_argument('--mode', choices=['day', 'night', 'near', 'walk'], help='props: day (default), night or walk (one prop, walkers sent to each --target inside it; refused if one stops short or walks through what blocks); group: day (default), night (lights put out and on again), near or walk (walkers sent across the area; refused if one stops short); lights are seen by night'); sub.add_argument('--second-storey', default='0', help='near: the client\'s second-storey setting')
+    sub.add_argument('--target', action='append', default=[], help="group --mode walk: label=x,y, another place to send a walker, in metres from the group's south-west corner as walk.png shows it (repeatable); props --mode walk: label=x,y, where a walker is sent, in metres from the prop's middle as one stands before its front, x to the right and y away")
     sub.add_argument('--user', help='doors: the Toolset user folder'); sub.add_argument('--output', help='doors: a fresh folder for captures')
     sub.add_argument('--ticks', type=int, default=150, help='doors: how long the player is watched, two seconds a tick')
     sub.set_defaults(run=command_check)
