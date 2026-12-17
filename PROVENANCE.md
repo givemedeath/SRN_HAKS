@@ -2919,24 +2919,32 @@ material files, maps, tint textures and inventory icons are in `srn_vendor`; the
 live row 4010 in the chest, bicep, pelvis, legs, shin, foot and belt tables. Hashes and the history record (the
 TailorKit build ledger) are in `docs/armorkit/parts-handoff.json`.
 
-## Office worker (`srn_office`, `srn_parts`, `srn_2da`; 2026-12-17)
+## Office worker (`srn_office`, `srn_robe`, `srn_parts`, `srn_2da`; 2026-12-17)
 
 The office worker's outfit (set `office`, model `office`, number 5010) on all 20 SRN bodies: a light dress shirt
 with its sleeves rolled up above the elbows, a collar, a button strip, a patch pocket and a loose dark necktie (chest
 and bicep), charcoal dress trousers with a pressed crease (pelvis, thigh and shin), brown derby shoes (foot), a brown
 leather belt with a brass frame buckle on the belt slot and, on the neck slot, a badge lanyard of its own laid over the
-shirt and tie (neck 5010; its badge shows the logo cells of `srn_logo`, as the published lanyard 2000 does). It follows
-look 01, "Wage Slave", of the project operator's "FRFZ corporate outfits" concept sheet, which is not in the
-repository, by way of the design document `docs/tailorkit/designs/office.json`. Nothing was generated for it: every
-piece is built in code by TailorKit (`tools/tailorkit`, the lanyard by `tools/armorkit/lanyard.py`) from the body's own
-parts in `srn_body`, stood off the skin, held to the seam contract, let fall as cloth in a local Blender where it
-drapes, and painted procedurally. The skin below the sleeves carries the body's own tint. The belt and neck parts are
-skins and ship as ASCII models, which the client compiles. The part models, material files, maps, tint textures and
-inventory icons are in a hak of their own, `srn_office`; the toolset blueprints `srn_office.uti` and
-`srn_office_plain.uti` (the outfit without the lanyard), in the sheet's colours (`docs/armorkit/looks/office.json`),
-are in `srn_parts`. `srn_2da` gains live row 5010 in the chest, bicep, pelvis, legs, shin, foot, belt and neck tables.
-The builds are of commit `71a600225`. Hashes and the history record (the TailorKit build ledger) are in
-`docs/armorkit/parts-handoff.json`.
+shirt and tie (neck 5010; its badge shows the logo cells of `srn_logo`, as the published lanyard 2000 does). With it
+come a charcoal blazer on the robe slot, worn open (robe 5010), and the same belt with a brown canvas messenger bag on
+a webbing strap from the right shoulder to the right hip (belt 5011). It follows look 01, "Wage Slave", of the project
+operator's "FRFZ corporate outfits" concept sheet, which is not in the repository, by way of the design document
+`docs/tailorkit/designs/office.json`; the bag's logo patch on the sheet is left out. Nothing was generated for it:
+every piece is built in code by TailorKit (`tools/tailorkit`, the lanyard by `tools/armorkit/lanyard.py`) from the
+body's own parts in `srn_body`, stood off the skin, held to the seam contract, let fall as cloth in a local Blender
+where it drapes, and painted procedurally. The skin below the sleeves carries the body's own tint. The belt and neck
+parts are skins and ship as ASCII models, which the client compiles. The blazer's shape starts from the same published
+coat as the street vendor's puffer jacket above, the male Human cut of SWLOR's robe 221 (`pmh0_robe221.mdl` in
+SWLOR_Haks `sw_pt_robe`, read as ASCII with its own skin weights; its file hash is in each blazer build's
+`robe.json`), fitted, rested and parted at its armholes as that jacket is, then left unpuffed, its collar laid down,
+its trunk pressed smooth, its hem weighted to the hips and painted procedurally with lapels, buttons and pockets; none
+of the donor's texture is used. It hides the arms only, the shirt drawn under it, and ships as an ASCII skin in
+`srn_robe`. The other part models, material files, maps, tint textures and inventory icons are in a hak of their own,
+`srn_office`; the toolset blueprints `srn_office.uti`, `srn_office_plain.uti` (the outfit without the lanyard),
+`srn_office_suit.uti` (with the blazer) and `srn_office_bag.uti` (with the bag), in the sheet's colours
+(`docs/armorkit/looks/office.json`), are in `srn_parts`. `srn_2da` gains live row 5010 in the chest, bicep, pelvis,
+legs, shin, foot, belt, neck and robe tables and 5011 in the belt table. The builds are of commit `2557dc73b`. Hashes
+and the history record (the TailorKit build ledger) are in `docs/armorkit/parts-handoff.json`.
 
 ## Firearm wave 1: Fichetti Security 600, Yamaha Pulsar, HK MP-5 TX, AK-97, Defiance T-250 (srn_weapon, srn_2da; 2026-11-17)
 
