@@ -2286,6 +2286,72 @@ def held_to_contract(parts, bones, body, contract, tier=None):
     return moved
 
 
+TIDY = (12, 0.5, 0.014)  # rounds a hem line is evened along itself, how much of its move the faces beside it follow, and
+# metres the dome under it is drawn in from the line toward its own middle: the part under it then comes out at the line
+
+
+def tidied(part, rounds=TIDY[0], follow=TIDY[1]):
+    """`part` (changed in place) with each line where its shell turns under into a dome evened along itself: how far
+    it moved, in metres at the most. An over end's cap is the body part's own, told from its shell face by face, so
+    the line between them runs in teeth along the body's triangles (1.5 cm at the Human male's waist, more round his
+    hips); under an apron and a belt that was never seen, and without them the shirt's hem and the trousers' seat
+    ended in a torn edge (the office worker, 2026-12-16). The line's points are evened between their two neighbours
+    along it, a point where lines meet kept, and the points one edge away follow by `follow`, so no face folds. Each
+    dome's other points are then drawn in toward its middle by `TIDY[2]` (half their way at the most): the part under
+    it passed through the dome's shallow rise in a second ragged line beside the first."""
+    v = np.array(part['v'], float)
+    f, role = np.asarray(part['f'], int), np.asarray(part['role'])
+    place = mesh_ops.weld_ids(v, split.WELD)
+    edges = lambda faces: {tuple(pair) for pair in np.sort(place[faces][:, [0, 1, 1, 2, 2, 0]].reshape(-1, 2), axis=1).tolist() if pair[0] != pair[1]}
+    line = edges(f[role == ROLES.index('shell')]) & edges(f[role == ROLES.index('dome')])
+    if not line:
+        return 0.0
+    beside = {}
+    for a, b in line:
+        beside.setdefault(a, []).append(b)
+        beside.setdefault(b, []).append(a)
+    count = int(place.max()) + 1
+    first = np.zeros(count, int)
+    first[place[::-1]] = np.arange(len(place))[::-1]
+    at = v[first].copy()
+    before = at.copy()
+    chosen = np.array([p for p, others in beside.items() if len(others) == 2], int)
+    pair = np.array([beside[p] for p in chosen], int).reshape(-1, 2)
+    for _ in range(rounds):
+        at[chosen] = (at[pair[:, 0]] + 2 * at[chosen] + at[pair[:, 1]]) / 4
+    moved = at - before
+    on_line = np.zeros(count, bool)
+    on_line[list(beside)] = True
+    welded = place[f]
+    total, shares = np.zeros((count, 3)), np.zeros(count)
+    for a, b in ((0, 1), (1, 2), (2, 0), (1, 0), (2, 1), (0, 2)):  # each point beside the line follows the line's points it shares an edge with
+        mine = on_line[welded[:, b]] & ~on_line[welded[:, a]]
+        np.add.at(total, welded[mine, a], moved[welded[mine, b]])
+        np.add.at(shares, welded[mine, a], 1.0)
+    moved = np.where(on_line[:, None], moved, follow * total / np.maximum(shares, 1.0)[:, None])
+    at = before + moved
+    dome = welded[role == ROLES.index('dome')]
+    group = np.arange(count)  # each dome's places, joined across its faces
+    for _ in range(64):
+        low = group[dome].min(axis=1)
+        was = group.copy()
+        np.minimum.at(group, dome.ravel(), np.repeat(low, 3))
+        group = group[group]
+        if (group == was).all():
+            break
+    inner = np.zeros(count, bool)
+    inner[np.unique(dome)] = True
+    inner &= ~on_line
+    for label in np.unique(group[inner]):
+        mine = inner & (group == label)
+        way = at[np.unique(dome[group[dome[:, 0]] == label])].mean(axis=0) - at[mine]
+        far = np.linalg.norm(way, axis=1, keepdims=True)
+        at[mine] += way / np.maximum(far, 1e-9) * np.minimum(TIDY[2], 0.5 * far)
+    moved = at - before
+    part['v'] = v + moved[place]
+    return round(float(np.linalg.norm(moved[on_line], axis=1).max()), 4)
+
+
 def skin_end(part, point, normal, near=0.02):
     """Whether a part's end at a joint plane is the body's own skin (role 'skin' within `near` metres of the plane):
     a sleeve cut short of the joint, the arm past it bare."""
@@ -2384,6 +2450,9 @@ def run(output, body_pack, body_textures, number, xatlas, *, body='pmh0', game=N
     if blender is not None:  # the shirt, its sleeves and the trouser legs fall as cloth, before what is worn over them is made
         leg_notes['draped'] = draped_parts(blender, parts, bones, skin, rolled=shirt_cut['sleeve']['end'] == 'rolled')
     notes.update(leg_notes)
+    aproned = garments['apron'] is not None  # without one (the office worker), the belt slot holds a dress belt alone, or nothing
+    if not aproned:  # the shirt's hem and the trousers' seat are seen: their lines evened (`tidied`)
+        notes['tidied'] = {token: tidied(parts[token]) for token in ('chest', 'pelvis')}
     notes['held'] = held_to_contract(parts, bones, body, contract)  # every end as the seam gate reads it, last
     marks = {**landmarks(bones), 'shirt': shirt_cut, 'forearms': garments['forearms'] if garments['forearms']['kind'] != 'bare' else None,
              'trousers': garments['trousers'], 'feet': garments['feet']}
@@ -2400,7 +2469,6 @@ def run(output, body_pack, body_textures, number, xatlas, *, body='pmh0', game=N
     from tools.armorkit import headgear
     # the bib apron, on the belt slot: a skin over the shirt and trousers; the utility belt over it, in the same part
     worn = joined([(parts[t]['v'], parts[t]['f']) for t in ('chest', 'pelvis', 'legl', 'legr')])
-    aproned = garments['apron'] is not None  # without one (the office worker), the belt slot holds a dress belt alone, or nothing
     apron_v, apron_f, belt_v, belt_f = (np.zeros((0, 3)), np.zeros((0, 3), int)) * 2
     if aproned:
         apron_v, apron_f, apron_roles, apron_marks = bib.made(bones, worn, parts['chest'], garments['apron'])
