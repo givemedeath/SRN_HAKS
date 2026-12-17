@@ -21,6 +21,9 @@ Measures are in metres. A spec:
      "blocks": [{"front": [left, top, right, bottom], "depth": [near, far], "plain": false, "rear": "same"}, ...],
      "hung": false, "roughness": 0.9, "relief": 2.0}
 
+(Every key a box may state is shown; it states `plain` or `rear`, not both, and under a `rear` elevation neither
+`"plain": "rear"` nor `rear`: `check` refuses them.)
+
 `size` is the box round the whole prop, and each elevation is that box seen from one side: the front elevation is
 `length` by `height`, the side elevation `depth` by `height` seen from the prop's right end as one faces it (its front
 at the picture's left), the rear elevation `length` by `height` seen from behind, the top view `length` by `depth`

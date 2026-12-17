@@ -475,7 +475,10 @@ a placeable (`…x`). What they taught:
   (a kiosk, a terminal, a cabinet) states `"plain": "rear"` on its boxes, whose backs are then panels in the casing's
   colour, and its lit boxes start at the middle (`y` from 0), so the back does not glow. On a two-faced prop a lit box
   off the middle is stated twice: on the front (`y` from 0) and mirrored across the middle behind (`y` to 0); one box
-  through both faces lights the wrong place on the back. `envkit built` prints a note for each prop it leaves
+  through both faces lights the wrong place on the back. The middle is the prop's under a `rear` elevation, and the
+  box's own where the box states `"rear": "same"`, whose back is its own front: the cashier booth's beacon, off the
+  middle of its roof, was dark along one end from behind with its fellow mirrored about the booth's (review,
+  2026-12-17; `test_blocks` holds the set to it). `envkit built` prints a note for each prop it leaves
   mirrored; look at the back in `check props`, by night too, before registering.
 - **A lit box is drawn in to the lamp.** A box with room about the lamp lights whatever pale or bright paint lies in
   it as a hard rectangle by night: the wall about a lamp, a yellow counter edge, rust flakes (seven props, review of
@@ -699,7 +702,8 @@ with `tilekit merge` after it. `tools/test_impact.py --changed tools/envkit/conv
 
 Each client check builds a throwaway module and user folder under `<root>/fixtures/<name>` (a new name every
 run: a lowercase resref of at most 11 characters, so `tmday1` and not `tm-day-1`, which is refused) and captures
-the views. It waits while another game client runs and never closes it.
+the views. It waits while another game client runs and never closes it. A check refused before its fixture is built
+(a model mistyped, a row too wide, a target in a wall) gives its name back; one whose fixture was built has spent it.
 
 ```
 envkit check props --game <game> --models ... --root <root> --name <name> --built <root>/game<n> --model <a> --model <b> [--mode night]

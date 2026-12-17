@@ -257,6 +257,30 @@ class CheckTests(unittest.TestCase):
                     checks.prop_walk(None, scratch, scratch, 'ekwalk', 'set.json', scratch / 'none', 'ek_desk', {'in': (0.0, 0.0)})
             self.assertFalse((scratch / 'fixtures').exists())
 
+    def test_a_check_refused_before_its_fixture_is_built_gives_its_name_back(self):
+        # Review, 2026-12-17: a model mistyped left `<name>-resources` behind, and the next try under the same name
+        # was refused as used before.
+        import tempfile
+        from pathlib import Path
+        with tempfile.TemporaryDirectory() as scratch:
+            scratch = Path(scratch); fixtures = scratch / 'fixtures'
+            with mock.patch.object(checks.convert, 'load_models', return_value=MODELS):
+                with self.assertRaisesRegex(ValueError, 'No converted model'):
+                    checks.props(None, scratch, scratch, 'ekrow', 'set.json', scratch / 'none', ['ek_desk'])
+                self.assertFalse((fixtures / 'ekrow-resources').exists())
+                # A name used before keeps what it holds: the folder was not this try's.
+                (fixtures / 'ekold-resources').mkdir(parents=True)
+                with self.assertRaisesRegex(ValueError, 'ekold was used before'):
+                    checks.props(None, scratch, scratch, 'ekold', 'set.json', scratch / 'none', ['ek_desk'])
+                self.assertTrue((fixtures / 'ekold-resources').is_dir())
+
+                # Once the fixture's own folder is there the name is spent, refused or not.
+                def built(*_):
+                    (fixtures / 'ekrun').mkdir(); raise ValueError('refused late')
+                with mock.patch.object(checks, 'stage', side_effect=built), self.assertRaisesRegex(ValueError, 'refused late'):
+                    checks.props(None, scratch, scratch, 'ekrun', 'set.json', scratch / 'none', ['ek_desk'])
+                self.assertTrue((fixtures / 'ekrun-resources').is_dir())
+
     def test_the_figure_for_scale_holds_no_shield(self):
         """The cabinets' side views (user, 2026-12-16): the stock mercenary's tower shield hid the prop beside them."""
         worn = [{'__struct_id': 16, 'EquippedRes': {'type': 'resref', 'value': 'nw_wblml001'}},

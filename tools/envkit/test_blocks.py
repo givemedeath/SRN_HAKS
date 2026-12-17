@@ -152,6 +152,19 @@ class BlocksTests(unittest.TestCase):
                 self.assertTrue(all(min(one['box'][0][1], one['box'][1][1]) >= 0 for one in models[key].get('lit') or []), key)
         # A two-faced prop's back is its front again, so what glows off its middle glows mirrored behind: a lit box off
         # the middle that reached through both faces lit the wrong place on the back (the guard booth's screen, 2026-12-16).
+        # Mirrored about what: under a rear elevation the prop's middle; where a box states "rear": "same" its back is
+        # its own front, so about that box's middle. The cashier booth's beacon, a box off the middle of its roof, was
+        # dark along one end from behind with its fellow mirrored about the booth's (review, 2026-12-17).
+        def middle(spec, box):
+            if 'rear' in spec:
+                return 0.0
+            length, _, height = spec['size']; foot = blocks.stands(spec)[1]
+            spans = [(length / 2 - block['front'][2] * length, length / 2 - block['front'][0] * length, (1 - block['front'][3]) * height - foot, (1 - block['front'][1]) * height - foot)
+                     for block in spec['blocks']]
+            shift = (min(one[0] for one in spans) + max(one[1] for one in spans)) / 2; (x0, _, z0), (x1, _, z1) = box  # the model is centred on its boxes
+            over = lambda one: max(0.0, min(max(x0, x1), one[1] - shift) - max(min(x0, x1), one[0] - shift)) * max(0.0, min(max(z0, z1), one[3]) - max(min(z0, z1), one[2]))
+            most = max(spans, key=over)  # the box the lit part lies on
+            return (most[0] + most[1]) / 2 - shift
         for key, spec in props.items():
             if spec['shape'] == 'blocks' and (spec.get('rear') == spec['front'] or any(block.get('rear') for block in spec['blocks'])):
                 lit = models[key].get('lit') or []
@@ -160,8 +173,8 @@ class BlocksTests(unittest.TestCase):
                     self.assertTrue(abs(x0 + x1) <= 0.02 or min(y0, y1) >= 0 or max(y0, y1) <= 0, (key, one))
                     if abs(x0 + x1) > 0.02 and min(y0, y1) >= 0:  # and one on the front has its fellow behind, or the back's lamp stays dark
                         span = lambda box: (min(box[0][0], box[1][0]), max(box[0][0], box[1][0]), min(box[0][2], box[1][2]), max(box[0][2], box[1][2]))
-                        want = (-max(x0, x1), -min(x0, x1), min(z0, z1), max(z0, z1))
-                        self.assertTrue(any(max(other['box'][0][1], other['box'][1][1]) <= 0 and np.allclose(span(other['box']), want, atol=0.03) for other in lit), (key, one))
+                        about = 2 * middle(spec, one['box']); want = (about - max(x0, x1), about - min(x0, x1), min(z0, z1), max(z0, z1))
+                        self.assertTrue(any(max(other['box'][0][1], other['box'][1][1]) <= 0 and np.allclose(span(other['box']), want, atol=0.015) for other in lit), (key, one))
         self.assertEqual([block.get('rear') for block in props['hub-access--sector-banners']['blocks']], ['same'] * 6)  # each banner its own front behind, not its fellow's
 
     def test_the_shipped_alcoves_leave_a_way_in_behind_the_counter(self):

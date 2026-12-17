@@ -1,7 +1,9 @@
 """Checks of a sheet's work in the game client, each in a throwaway module and user folder (`prop_fixture`).
 
 `props` stands converted props in a row and looks at each from the front, the back and the side, by day or by night,
-with a figure beside it for scale and one behind it to be seen through anything see-through. `lights` stands the lit
+with a figure beside it for scale and one behind it to be seen through anything see-through; its `walk` mode
+(`prop_walk`) stands one prop alone and sends a walker to each place named inside it, judged from the log of where
+it went. `lights` stands the lit
 props of a game set as the pack holds them, by night, and puts their lights out and on again by script. `group` lays
 a built tile group in an area of one of its tilesets and looks at it from the front, at its door, and along and over
 its sides; its `near` mode frees the player with the client hiding upper storeys near the character, its `night` mode
@@ -12,6 +14,7 @@ transition to a waypoint in front of the next, and logs where the player is whil
 
 Every check waits while another game client runs and never closes it. These were one-off scripts for the Ares Depot
 (2026-11-11, 2026-11-12); the layouts are worked out from each model's size, so they serve any sheet."""
+import functools
 import json
 import math
 import re
@@ -111,6 +114,23 @@ def _fresh(base, name):
     return resources
 
 
+def _frees_its_name(check):
+    """A check refused before its fixture is built gives its name back: the resources folder this call made is taken
+    away again, so the next try may use the same name. A model mistyped, a row too wide for the area or a target in a
+    wall used the name up, and names are eleven characters (review, 2026-12-17). Once `fixtures/<name>` is there the
+    name is spent: what it holds is the check's evidence."""
+    @functools.wraps(check)
+    def checked(game, repo, base, name, *args, **kwargs):
+        fixtures = Path(base).resolve() / 'fixtures'; resources = fixtures / f'{name}-resources'; there = resources.exists()
+        try:
+            return check(game, repo, base, name, *args, **kwargs)
+        except Exception:
+            if not there and resources.is_dir() and not (fixtures / name).exists():
+                shutil.rmtree(resources)
+            raise
+    return checked
+
+
 def _run(game, record, folder, **more):
     wait_for_clients(); captures = Path(folder) / 'captures'
     result = fixture.run(game, record, captures, **more)
@@ -118,6 +138,7 @@ def _run(game, record, folder, **more):
     return {'captures': result['captures'], 'lines': len(result['lines']), **({'late': result['late']} if more.get('late_ok') else {})}
 
 
+@_frees_its_name
 def props(game, repo, base, name, models_path, built, wanted, *, night=False):
     """Converted props from `built` (the folder `game` converted into) in the client. The fixture and its captures go to
     `base/fixtures/<name>`."""
@@ -211,6 +232,7 @@ def prop_walked(walkers, found, laid):
     return walks, problems
 
 
+@_frees_its_name
 def prop_walk(game, repo, base, name, models_path, built, model, targets):
     """One converted prop in the client with walkers sent into it (`prop_walkers`), to show that a place meant to be
     entered (an alcove behind its counter, by the slot in its end wall) is reached on foot, round what blocks. The
@@ -272,6 +294,7 @@ def rows_of_lights(models, sizes, tags, halos):
     return props, shots, people
 
 
+@_frees_its_name
 def lights(game, repo, base, name, models_path, built, *, pack='srn_envprop'):
     """The lit props of a game set as the pack holds them, by night: lit, put out by script, and on again. `built` (the
     folders `game` converted into, the first that holds a model serving) is read for their sizes only."""
@@ -515,6 +538,7 @@ def retaken(views, late, tail=()):
     return again + (list(tail) if any(shot['label'] in late for shot in tail) else [])
 
 
+@_frees_its_name
 def group(game, repo, base, name, models_path, built, model, tileset, mode='day', *, second_storey='0', size=None, scale_prop='ek_ss_vending', targets=None):
     """A built tile group (`tiles`' folder) laid in an area of `tileset`, which must hold it already (`install`): the
     tile numbers are the pack's, the models and walkmeshes the built ones. mode: day, night (with its lights put out
