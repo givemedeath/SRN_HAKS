@@ -1,0 +1,8 @@
+renderhint NormalAndSpecMapped
+
+texture0 ek_bk_dsbaydoo
+texture1 ek_bk_dsbaydoo_n
+texture2 ek_bk_dsbaydoo_s
+texture3 ek_bk_dsbaydoo_r
+texture4 null
+texture5 ek_bk_dsbaydoo_i

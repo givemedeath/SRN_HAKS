@@ -1,0 +1,12 @@
+{
+  "set": "casquilho-imports",
+  "prefix": "casquilho",
+  "props": {
+    "desk-terminal": {
+      "triangles": 6000
+    },
+    "shop-counter": {
+      "triangles": 6000
+    }
+  }
+}

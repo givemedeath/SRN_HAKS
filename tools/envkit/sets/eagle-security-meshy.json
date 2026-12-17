@@ -1,0 +1,9 @@
+{
+  "set": "eagle-security",
+  "prefix": "eagle",
+  "props": {
+    "gear-bench": {
+      "triangles": 6000
+    }
+  }
+}

@@ -1,0 +1,8 @@
+renderhint NormalAndSpecMapped
+
+texture0 ek_bk_kerecept
+texture1 ek_bk_kerecept_n
+texture2 ek_bk_kerecept_s
+texture3 ek_bk_kerecept_r
+texture4 null
+texture5 ek_bk_kerecept_i

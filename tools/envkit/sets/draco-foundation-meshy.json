@@ -1,0 +1,12 @@
+{
+  "set": "draco-foundation",
+  "prefix": "draco",
+  "props": {
+    "research-desk": {
+      "triangles": 6000
+    },
+    "executive-desk": {
+      "triangles": 6000
+    }
+  }
+}

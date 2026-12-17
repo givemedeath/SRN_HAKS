@@ -41,6 +41,28 @@ def _generated(root, model):
     return source, {key: source / f'texture_0_{key}.png' for key in local.MAPS}
 
 
+def _cut_as_built(name, source, maps):
+    """Refuse a generated model whose colour picture is see-through in places unless its build says it was cut so.
+
+    The converter keeps a picture's own see-through texels (`convert.open_texels`): a prop of boxes brings the gaps
+    between its bars that way and its record states it (`built.json`, `open`). A generator's picture with an alpha
+    channel states nothing, and would ship with holes where before its alpha was dropped (review, 2026-12-17)."""
+    from PIL import Image
+    from . import convert
+    picture = maps.get('base_color')
+    if picture is None or not Path(picture).is_file():
+        return
+    try:
+        with Image.open(picture) as image:
+            cut = convert.open_texels(image) is not None
+    except OSError:  # no picture a reader knows: the converter says so itself
+        return
+    record = Path(source) / 'built.json'
+    said = record.is_file() and bool(json.loads(record.read_text(encoding='utf-8')).get('open'))
+    require(not cut or said, f'{name}: its colour picture ({picture}) is see-through in places and its build record does not say it was cut (built.json `open`, '
+            'as `envkit built` leaves it for a prop of boxes with gaps cut out of its drawing). Flatten the picture, or build the prop with its gaps cut')
+
+
 def _crunch():
     from tools import shared_tools
     return shared_tools.resolve_tool('crunch', Path(__file__).resolve().parents[2])['path']
@@ -122,7 +144,7 @@ def command_game(args):
     require(not unknown, 'Unknown models: ' + ', '.join(unknown))
     crunch = _crunch()
     for name in args.model or list(models):
-        model = models[name]; source, maps = _generated(args.root, model)
+        model = models[name]; source, maps = _generated(args.root, model); _cut_as_built(name, source, maps)
         # A model that shows another's pictures (`skin`) is held to it here, and so is one whose pictures others show:
         # pictures that differ would ship as the other's, whichever of the two is converted (review, 2026-12-08).
         for partner in [model['skin']] if 'skin' in model else [one for one, said in models.items() if said.get('skin') == name]:
@@ -171,7 +193,7 @@ def command_tiles(args):
 
     def shaped(name):
         """A model of the set as finished, its maps and its picture for the area map (as retouched, which `skin` still has to write)."""
-        one = models[name]; source, maps = _generated(args.root, one)
+        one = models[name]; source, maps = _generated(args.root, one); _cut_as_built(name, source, maps)
         made = convert.shape(source / 'model.glb', maps, height=one['height'], colour=one.get('colour', 1024), sign_tilt=one.get('signTilt'),
                              lit=one.get('lit'), halo=one.get('halo'), lift=one.get('lift', 0.0), sight=False, **_retouching(one))
         if made['colour'] is not None:
@@ -194,7 +216,7 @@ def command_tiles(args):
             part, part_maps, part_colour = shapes[name]
             files += convert.skin(texture, part_maps, folder / 'shared', crunch, part, colour=models[name].get('colour', 1024))
             placed += [(texture, convert.place(part, stand['at'], stand.get('turn', 0)), part_colour) for stand in tiles['parts'] if stand['model'] == name]
-        report = tile.group(args.model, made, folder / 'source', ground=tiles['ground'], colour=colour, fade=tiles.get('fade'), door=tiles.get('door'), nodes=tiles.get('nodes'), lamps=tiles.get('lamps', ()),
+        report = tile.group(args.model, made, folder / 'source', ground=tiles['ground'], colour=colour, fade=tiles.get('fade'), door=tiles.get('door'), nodes=tiles.get('nodes'), lamps=tiles.get('lamps', ()), least=tiles.get('least', (1, 1)),
                             ground_colour=_ground_colour(Path(args.repo) / args.pack, tiles['ground']),
                             parts=placed)  # a model placed twice is joined there into one model of the group
         compiled = tile.compile_tiles([folder / 'source' / f'{one["model"]}.mdl' for one in report['tiles']], folder / 'compiled')
@@ -269,7 +291,7 @@ def command_fittings(args):
 
 
 def command_built(args):
-    from . import built, shed, signs
+    from . import blocks, built, shed, signs
     data = json.loads(Path(args.set).read_text(encoding='utf-8'))
     if isinstance(data, dict) and 'sheds' in data:  # a set of sheds (`<sheet>-shed.json`): gabled buildings, each a model folder too
         shed.run(args.set, args.references, args.output, args.prop); return
@@ -280,9 +302,19 @@ def command_built(args):
     require(not unsafe, 'Built prop names must be safe IDs: ' + ', '.join(unsafe))
     for name in args.prop or props:
         sign = isinstance(props[name], dict) and props[name].get('shape') == 'sign'  # a sign says what the game set copies: its height and lit boxes
-        record = (signs if sign else built).build(name, props[name], args.references, Path(args.output) / name)
-        print(json.dumps({'prop': name, 'shape': record['shape'], 'size': record['size'], **({'height': record['height'], 'lit': record['lit']} if sign else {}),
+        boxes = isinstance(props[name], dict) and props[name].get('shape') == 'blocks'  # a prop of a few boxes, painted from flat elevations
+        record = (signs if sign else blocks if boxes else built).build(name, props[name], args.references, Path(args.output) / name)
+        print(json.dumps({'prop': name, 'shape': record['shape'], 'size': record['size'], **({'height': record['height'], 'lit': record['lit']} if sign else {'height': record['height']} if boxes else {}),
                           'folder': str(Path(args.output) / name)}), flush=True)
+        if boxes and blocks.mirrored(props[name]):
+            print(f'note: {name} states no rear: its back is its front mirrored. Where the front bears lettering, a logo or a screen, state the front as its "rear" '
+                  'too (a door, a banner), or "plain": "rear" on the box that bears it (a kiosk, a cabinet)', file=sys.stderr, flush=True)
+        if boxes and record.get('white'):
+            print(f'note: {name} is plain white over much of the front of ' + ', '.join(f'box {index} ({share:.0%})' for index, share in record['white'].items()) + ': white inside a prop is painted as drawn. '
+                  'Where it is the gap between bars, braces or mesh, cut it out of the drawing (an alpha channel) with dark colour under it', file=sys.stderr, flush=True)
+        if boxes and 'front' in record.get('open', []) and 'rear' in props[name] and 'rear' not in record['open']:
+            print(f'note: {name} is cut open in its front drawing and not in its rear one: it is seen through from the front and shows a panel from behind. '
+                  'Cut the same gaps out of the rear drawing', file=sys.stderr, flush=True)
 
 
 def ledger_path(args):
@@ -456,10 +488,22 @@ def command_check(args):
     missing = ['--' + name for name in needs if not getattr(args, name)]
     require(not missing, f'envkit check {args.kind} needs ' + ', '.join(missing))
     require(args.kind == 'lights' or len(args.built) == 1, 'One built folder is checked at a time')
-    modes = {'props': ('day', 'night'), 'lights': ('night',), 'group': ('day', 'night', 'near', 'walk')}[args.kind]; mode = args.mode or modes[0]
+    modes = {'props': ('day', 'night', 'walk'), 'lights': ('night',), 'group': ('day', 'night', 'near', 'walk')}[args.kind]; mode = args.mode or modes[0]
     require(mode in modes, f'envkit check {args.kind} has no --mode {mode}: ' + ' or '.join(modes))
-    require(not getattr(args, 'target', None) or args.kind == 'group', 'A --target is a place a group walk check sends a walker: check group --mode walk')
-    if args.kind == 'props':
+    require(not getattr(args, 'target', None) or args.kind == 'group' or mode == 'walk', 'A --target is a place a walk check sends a walker: check group or props --mode walk')
+    if args.kind == 'props' and mode == 'walk':
+        require(len(args.model) == 1, 'One prop is walked into at a time')
+        targets = {}
+        for text in args.target:
+            label, _, place = text.partition('=')
+            try:
+                x, y = (float(value) for value in place.split(','))
+            except ValueError:
+                x = y = None
+            require(re.fullmatch('[a-z][a-z0-9-]*', label) and x is not None and math.isfinite(x) and math.isfinite(y) and label not in targets, "A target is label=x,y, in metres from the prop's middle as one stands before its front, x to the right and y away, each label its own: " + text)
+            targets[label] = (x, y)
+        made = checks.prop_walk(args.game, args.repo, args.root, args.name, args.models, args.built[0], args.model[0], targets)
+    elif args.kind == 'props':
         made = checks.props(args.game, args.repo, args.root, args.name, args.models, args.built[0], args.model, night=mode == 'night')
     elif args.kind == 'lights':
         made = checks.lights(args.game, args.repo, args.root, args.name, args.models, args.built)
@@ -645,8 +689,8 @@ def main(argv=None):
     sub.add_argument('--models', help='game set file'); sub.add_argument('--root', help="the set's output root: fixtures/<name> is written")
     sub.add_argument('--name', help='a new fixture name, a lowercase resref of at most 11 characters'); sub.add_argument('--built', action='append', default=[], help='the folder `game` or `tiles` built into (lights: repeatable, the first that holds a model serves)')
     sub.add_argument('--model', action='append', default=[]); sub.add_argument('--tileset', choices=['dgt04', 'udp1'])
-    sub.add_argument('--mode', choices=['day', 'night', 'near', 'walk'], help='props: day (default) or night; group: day (default), night (lights put out and on again), near or walk (walkers sent across the area; refused if one stops short); lights are seen by night'); sub.add_argument('--second-storey', default='0', help='near: the client\'s second-storey setting')
-    sub.add_argument('--target', action='append', default=[], help="group --mode walk: label=x,y, another place to send a walker, in metres from the group's south-west corner as walk.png shows it (repeatable)")
+    sub.add_argument('--mode', choices=['day', 'night', 'near', 'walk'], help='props: day (default), night or walk (one prop, walkers sent to each --target inside it; refused if one stops short or walks through what blocks); group: day (default), night (lights put out and on again), near or walk (walkers sent across the area; refused if one stops short); lights are seen by night'); sub.add_argument('--second-storey', default='0', help='near: the client\'s second-storey setting')
+    sub.add_argument('--target', action='append', default=[], help="group --mode walk: label=x,y, another place to send a walker, in metres from the group's south-west corner as walk.png shows it (repeatable); props --mode walk: label=x,y, where a walker is sent, in metres from the prop's middle as one stands before its front, x to the right and y away")
     sub.add_argument('--user', help='doors: the Toolset user folder'); sub.add_argument('--output', help='doors: a fresh folder for captures')
     sub.add_argument('--ticks', type=int, default=150, help='doors: how long the player is watched, two seconds a tick')
     sub.set_defaults(run=command_check)

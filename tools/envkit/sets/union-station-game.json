@@ -15,7 +15,11 @@
     },
     "fade": 4.0,
     "door": {
-     "at": [1.48, 6.0, 0.0],
+     "at": [
+      1.48,
+      6.0,
+      0.0
+     ],
      "facing": 90,
      "type": 58,
      "leaf": 2.1
@@ -28,6 +32,42 @@
    "colour": 2048,
    "placeable": {
     "label": "Union Station, Wing",
+    "sound": 28,
+    "category": 217
+   }
+  },
+  "ek_us_hall": {
+   "source": "built/station-hall",
+   "height": 13.4,
+   "measuredAt": 13.4,
+   "colour": 2048,
+   "tiles": {
+    "ground": "pavement",
+    "group": "US_Hall",
+    "label": "Union Station Hall 3x2",
+    "sets": {
+     "dgt04": "Concrete",
+     "udp1": "Asphalt"
+    },
+    "fade": 4.0,
+    "door": {
+     "at": [
+      0.0,
+      8.2,
+      0.0
+     ],
+     "facing": 90,
+     "type": 58,
+     "leaf": 2.24
+    }
+   }
+  },
+  "ek_us_hallx": {
+   "source": "built/station-hall",
+   "height": 13.4,
+   "colour": 2048,
+   "placeable": {
+    "label": "Union Station, Hall",
     "sound": 28,
     "category": 217
    }

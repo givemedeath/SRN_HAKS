@@ -1,0 +1,8 @@
+renderhint NormalAndSpecMapped
+
+texture0 ek_bk_gcwardpa
+texture1 ek_bk_gcwardpa_n
+texture2 ek_bk_gcwardpa_s
+texture3 ek_bk_gcwardpa_r
+texture4 null
+texture5 null

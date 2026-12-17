@@ -106,10 +106,11 @@ TILE_KEYS = ('Model', 'WalkMesh', 'TopLeft', 'TopLeftHeight', 'TopRight', 'TopRi
              'AnimLoop2', 'AnimLoop3', 'Doors', 'Sounds', 'PathNode', 'Orientation', 'VisibilityNode', 'VisibilityOrientation', 'ImageMap2D')
 
 
-def layout(vertices):
-    """(rows, columns, south-west corner) of the group that holds the model centred."""
+def layout(vertices, least=(1, 1)):
+    """(rows, columns, south-west corner) of the group that holds the model centred. least: the fewest (columns, rows)
+    it is given, for a building that fills its tiles from edge to edge and has a door on that side."""
     low, high = vertices.min(0), vertices.max(0)
-    columns, rows = (max(1, int(np.ceil((high[axis] - low[axis]) / SIZE - 1e-6))) for axis in (0, 1))
+    columns, rows = (max(least[axis], int(np.ceil((high[axis] - low[axis]) / SIZE - 1e-6))) for axis in (0, 1))
     middle = (low[:2] + high[:2]) / 2
     return rows, columns, middle - np.array([columns, rows]) * SIZE / 2
 
@@ -916,7 +917,7 @@ def walk_targets(roomy, planned=None):
     return targets
 
 
-def group(name, made, folder, *, ground, colour=None, ground_colour=(0.4, 0.4, 0.4), fade=None, door=None, parts=(), nodes=None, lamps=()):
+def group(name, made, folder, *, ground, colour=None, ground_colour=(0.4, 0.4, 0.4), fade=None, door=None, parts=(), nodes=None, lamps=(), least=(1, 1)):
     """Write the tile models and walkmeshes of a finished model (`convert.shape`) into `folder`; returns
     {rows, columns, tiles: [{model, row, column, faces, walkFaces, path, image, lights, doors}], notes} with the tiles
     in the set file's order. notes: what to look at before the group is installed, in words: ground no exit of its tile
@@ -931,7 +932,8 @@ def group(name, made, folder, *, ground, colour=None, ground_colour=(0.4, 0.4, 0
     track) is drawn but not surveyed: the ground is walked flat across it, and it may run off the group's edges, where
     a raised slab may not. It stands no higher than the knee. The group is as many tiles as hold the models, and their
     fences where those reach past them (a perimeter round a building drawn without its slab). lamps: [{at: [x, y, z], colour: [r, g, b] (0-255), radius}]
-    on the finished model, each a light of its own colour in the tile it stands in, lit without a builder's doing."""
+    on the finished model, each a light of its own colour in the tile it stands in, lit without a builder's doing.
+    least: the fewest (columns, rows) of the group (`layout`)."""
     require(len(name) <= convert.TILE_NAME_LENGTH, 'A tile group name leaves four characters for the tile: ' + name)
     folder = Path(folder); folder.mkdir(parents=True, exist_ok=True)
     parts = merge_parts(parts); meshes = [(name, made, colour), *parts]
@@ -942,11 +944,11 @@ def group(name, made, folder, *, ground, colour=None, ground_colour=(0.4, 0.4, 0
     walked = join([one for one in shaped if not one.get('underfoot')], ('vertices', 'faces'))
     wires = [(texture, one['wire']) for texture, one, _ in meshes if one.get('wire') is not None]
     barrier = tuple(join([wire for _, wire in wires], ('vertices', 'faces')).values()) if wires else None
-    rows, columns, corner = layout(vertices)
+    rows, columns, corner = layout(vertices, least)
     if wires:  # a fence built round a building with no slab reaches past its walls: the group holds the fence too
         every = np.vstack([vertices, *[wire['vertices'] for _, wire in wires]])
         if (every[:, :2].min(0) < corner).any() or (every[:, :2].max(0) > corner + np.array([columns, rows]) * SIZE).any():
-            rows, columns, corner = layout(every)
+            rows, columns, corner = layout(every, least)
     found = survey(walked['vertices'], walked['faces'], rows, columns, corner, barrier=barrier)
     require(fade is None or found['slab'] < fade < found['roof'], 'The fade height lies between the slab and the roof')
     if lamps:  # each at its lamp head, as a placeable's light is (`convert.light_gap`): one mistyped, or left from before a turn, lit the ground from the air

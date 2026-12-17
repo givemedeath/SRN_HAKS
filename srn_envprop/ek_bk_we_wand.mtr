@@ -1,0 +1,12 @@
+renderhint NormalAndSpecMapped
+
+texture0 ek_bk_we_wand
+texture1 ek_bk_we_wand_n
+texture2 ek_bk_we_wand_s
+texture3 ek_bk_we_wand_r
+texture4 null
+texture5 ek_bk_we_wand_i
+// screens move: tools/tilekit/motion.py
+customshaderVS vslit_sm_nm
+customshaderFS srn_screenp_fs
+parameter float ScreenHow0 1.0 0.83 19.0 1.0

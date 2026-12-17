@@ -1,0 +1,18 @@
+{
+  "set": "street-doc",
+  "prefix": "streetdoc",
+  "props": {
+    "exam-table": {
+      "triangles": 5000
+    },
+    "medical-console": {
+      "triangles": 6000
+    },
+    "reception-desk": {
+      "triangles": 8000
+    },
+    "workbench": {
+      "triangles": 6000
+    }
+  }
+}

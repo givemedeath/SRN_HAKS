@@ -1998,6 +1998,15 @@ def _decal(colour, where, chosen, part, way):
     return colour, covered
 
 
+def open_texels(image):
+    """Where a colour picture is see-through by its own alpha channel (a boolean array, True where it is solid), or
+    None for one that is solid all over. A model built of boxes brings the gaps between its bars so (`blocks`)."""
+    if image.mode not in ('RGBA', 'LA') and 'transparency' not in image.info:
+        return None
+    solid = np.asarray(image.convert('RGBA').getchannel('A')) >= 128
+    return None if solid.all() else solid
+
+
 def retouch(image, vertices, uvs, faces, *, tone=None, recolour=(), paint=(), decal=(), copy=(), smooth=(), mesh=(), size=RETOUCH, placed=None):
     """(colour, flat, plain): a model's colour picture as it ships, where its relief is to be flattened, and where its
     other maps are to be smoothed as its colour was: [(texels, reach in texels)] for each smoothed part, with its marked
@@ -2047,7 +2056,8 @@ def retouch(image, vertices, uvs, faces, *, tone=None, recolour=(), paint=(), de
     (`pressed`, a game set's `press`), or it shows through the picture."""
     from PIL import Image
     from . import glow
-    colour = np.asarray(image.convert('RGB'), np.float32) / 255; alpha = flat = None; grain = min(size, image.width)
+    colour = np.asarray(image.convert('RGB'), np.float32) / 255; flat = None; grain = min(size, image.width)
+    alpha = open_texels(image)  # what the picture brings see-through stays so, whatever is retouched
     plain = [] if smooth else None
     if tone is not None:
         colour = np.clip(colour * np.asarray(tone, np.float32), 0, 1)
@@ -2056,7 +2066,7 @@ def retouch(image, vertices, uvs, faces, *, tone=None, recolour=(), paint=(), de
             colour = _recoloured(colour, part)
     if smooth or mesh or decal:
         flat = np.zeros(colour.shape[:2], bool)
-    if mesh:
+    if mesh and alpha is None:
         alpha = np.ones(colour.shape[:2], bool)
     boxed = [part for part in recolour if 'box' in part]
     if paint or copy or smooth or mesh or decal or boxed:
@@ -2201,11 +2211,15 @@ def oversize_notes(sizes):
 
 def textures(name, maps, folder, crunch, *, colour=1024, illumination=None, base=None, flat=None, plain=None):
     """`maps` holds base_color, normal, metallic and roughness image paths. Colour at `colour` pixels, the rest at half; the relief of a 4096 picture at 4096 too (`relief_size`).
-    `base` is the colour picture retouched (`retouch`); with an alpha channel it is stored with one. `flat` marks where
+    `base` is the colour picture retouched (`retouch`); with an alpha channel it is stored with one, and so is the
+    model's own where that is see-through somewhere (`open_texels`). `flat` marks where
     the relief map is levelled, `plain` the parts whose roughness and metal are smoothed as the colour was (`_levelled`)."""
     from PIL import Image
     folder = Path(folder); folder.mkdir(parents=True, exist_ok=True); half = max(colour // 2, 256)
-    shown = base if base is not None else Image.open(maps['base_color']).convert('RGB')
+    if base is None:
+        with Image.open(maps['base_color']) as own:
+            base = own.convert('RGB' if open_texels(own) is None else 'RGBA')
+    shown = base
     base = shown.convert('RGB'); relief = Image.open(maps['normal']).convert('RGB')
     if flat is not None:
         relief.paste((128, 128, 255), mask=flat.resize(relief.size, Image.NEAREST))
@@ -2520,9 +2534,11 @@ def load_models(path):
                 'its whole footprint; it is neither a group, laid underfoot nor walked under: ' + name)
         require(model.get('walkUnder', True) is True and not ('walkUnder' in model and (tiles or not placed or model.get('underfoot'))),
                 'walkUnder is true, for a placeable on legs that is walked under between them, and that is neither a group nor laid underfoot: ' + name)
-        require(tiles is None or ({'ground', 'group', 'label', 'sets'} <= set(tiles) <= {'ground', 'group', 'label', 'sets', 'fade', 'door', 'parts', 'nodes', 'lamps'} and isinstance(tiles['sets'], dict) and tiles['sets']
+        require(tiles is None or ({'ground', 'group', 'label', 'sets'} <= set(tiles) <= {'ground', 'group', 'label', 'sets', 'fade', 'door', 'parts', 'nodes', 'lamps', 'least'} and isinstance(tiles['sets'], dict) and tiles['sets']
                                   and all(isinstance(value, str) and value for value in (tiles['ground'], tiles['group'], tiles['label'], *tiles['sets'], *tiles['sets'].values()))),
                 'Tiles need a ground texture, a group name, a palette label and the terrain in each tileset: ' + name)
+        least = (tiles or {}).get('least', [1, 1])
+        require(isinstance(least, list) and len(least) == 2 and all(type(one) is int and 1 <= one <= 8 for one in least), 'least is the fewest [columns, rows] of the tile group: ' + name)
         require(tiles is None or len(name) <= TILE_NAME_LENGTH, f'A tile group model is named in at most {TILE_NAME_LENGTH} characters: {name}')
         # A tile group stands on the ground: `tiles` builds it there, and a lift would only move its boxes off it.
         require(tiles is None or not model.get('lift'), 'A tile group stands on the ground and takes no lift: ' + name)
@@ -2804,10 +2820,13 @@ def shape(model, maps, *, height, colour=1024, illumination=None, sign_tilt=None
     if built:  # after the pictures: a built member takes one place of the picture, which no retouching or glow should read as its
         vertices, normals, uvs, faces = with_built(vertices, normals, uvs, faces, built)
     panes = glazed(glass) if glass else None
+    from PIL import Image
+    with Image.open(maps['base_color']) as picture:  # see-through of its own making: the gaps between a built prop's bars
+        seen_through = open_texels(picture) is not None
     return {'embers': ember_beds(embers) if embers else None, 'emberBeds': len(embers or []), 'glass': panes, 'vertices': vertices, 'normals': normals, 'uvs': uvs, 'faces': faces, 'scale': scale, 'angles': angles, 'repaired': repaired, 'turned': turned, 'facesTurned': faces_turned,
             'illumination': illumination, 'card': card, 'colour': shown, 'flat': flat, 'plain': plain, 'turn': float(turn), 'wire': wire, 'behind': behind,
             'relaid': mended, 'drawnOut': drawn_out,  # the faces whose picture was drawn out, relaid and left (`relaid`)
-            'placed': placed}  # the map of the model's places its lit parts were found by, None where it has none: `shipped_blank_panels` reads by it
+            'open': seen_through, 'placed': placed}  # the map of the model's places its lit parts were found by, None where it has none: `shipped_blank_panels` reads by it
 
 
 def _hung(vertices, faces, fences, frame=None):
@@ -2887,7 +2906,7 @@ def measured(name, made, files, sign_tilt=None):
     vertices, faces, card, angles = made['vertices'], made['faces'], made['card'], made['angles']
     return {'name': name, 'triangles': len(faces), 'vertices': len(vertices), 'nodes': len(split(faces)), 'scale': round(float(made['scale']), 5),
             'repairedNormals': made['repaired'], 'turnedNormals': made['turned'], 'turnedFaces': made['facesTurned'], 'signTilt': sign_tilt, 'lit': made['illumination'] is not None, 'haloCards': len(card.cards) if card else 0, 'glassPanes': len(made.get('glass') or []), 'emberBeds': made.get('emberBeds', 0),
-            'turnedByDegrees': {'yaw': angles[0], 'pitch': angles[1], 'roll': angles[2]}, 'turn': made.get('turn', 0.0), 'seeThrough': made.get('colour') is not None and made['colour'].mode == 'RGBA', 'fenceFaces': len(made['wire']['faces']) if made.get('wire') else 0,
+            'turnedByDegrees': {'yaw': angles[0], 'pitch': angles[1], 'roll': angles[2]}, 'turn': made.get('turn', 0.0), 'seeThrough': bool(made.get('open')) or (made.get('colour') is not None and made['colour'].mode == 'RGBA'), 'fenceFaces': len(made['wire']['faces']) if made.get('wire') else 0,
             # the largest patch seen from behind, and from which way: a hole, or glass wound inward (`inside` gives backs); None where every face has a back
             'seenFromBehind': {'cm2': round(made['behind'][0] * 1e4), 'from': made['behind'][1]} if made.get('behind') else None,
             'size': [round(float(v), 3) for v in vertices.max(0) - vertices.min(0)], 'textures': {f.name: f.stat().st_size for f in files}}
