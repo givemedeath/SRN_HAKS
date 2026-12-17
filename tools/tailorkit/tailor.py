@@ -785,18 +785,15 @@ YOKE = (0.10, 0.06, 0.12, 0.03, 4)  # metres below a shoulder's joint its shape 
 
 
 YOKE_DOME = 12  # rounds a dome's points follow the yoke over them, and a turned face's points are eased at the most
+YOKE_ARM = (0.02, 0.02)  # metres under and over a shoulder joint's height between which a sleeve's head comes to be carried in full
 
 
-def yoked(chest, sleeves, bones, yoke=YOKE):
-    """`chest` (changed in place) with a dress shirt's shoulders carried out over its sleeves' heads: {side: (points
-    carried, the most in metres)}. The body's chest and upper arm meet in a notch, the arm's top a ball beside it, and
-    a shirt cut from them part by part keeps the notch: the sleeve's head then reads as a puffed sleeve (user,
-    2026-12-16: "fix the puffed shoulders too"). Round each shoulder the chest's cloth is carried out along its own
-    normals to the surface stretched over the chest and the sleeve's head together (their convex hull, above `yoke[0]`
-    under the joint), in full within `yoke[1]` of the joint and easing off to `yoke[2]`: the shoulder's line then runs
-    from the collar onto the sleeve, as a yoke's does. `sleeves` is {side: the sleeve's part}."""
-    below, full, ease, most, rounds = yoke
-    v, f, role = np.array(chest['v'], float), np.asarray(chest['f'], int), np.asarray(chest['role'])
+def _carried(part, lift, rounds):
+    """`part`'s shell carried out along its own normals, and what is carried laid even: (its points before, its faces,
+    their roles, each point's welded place, a point of each place, the places' points after, which places were
+    carried, each place's neighbours over the shell as pairs, how many each has). `lift(points, shell, normals)`
+    gives the shell's points to carry and the metres for each; the metres are evened over `rounds` first."""
+    v, f, role = np.array(part['v'], float), np.asarray(part['f'], int), np.asarray(part['role'])
     shell_f = f[role == ROLES.index('shell')]
     shell = np.unique(shell_f)
     place = mesh_ops.weld_ids(v, split.WELD)
@@ -806,64 +803,121 @@ def yoked(chest, sleeves, bones, yoke=YOKE):
     for corner in range(3):
         np.add.at(normals, place[shell_f[:, corner]], across)
     normals = _unit(normals)[place]
-    need, notes = np.zeros(count), {}
-    for side, sleeve in sleeves.items():
-        pivot = np.asarray(seams.plane(bones, 'shoulder', side)[0], float)
-        head = np.asarray(sleeve['v'], float)[np.unique(np.asarray(sleeve['f'], int)[np.asarray(sleeve['role']) == ROLES.index('shell')])]
-        head = head[head[:, 2] > pivot[2] - below]
-        mine = shell[(np.linalg.norm(v[shell] - pivot, axis=1) < ease) & (v[shell][:, 2] > pivot[2] - below)]
-        if len(mine) < 4 or len(head) < 4:
-            continue
-        hull = scipy.spatial.ConvexHull(np.concatenate([v[mine], head]))
-        planes, offsets = hull.equations[:, :3], -hull.equations[:, 3]  # planes @ x <= offsets inside it
-        along = normals[mine] @ planes.T
-        room = np.where(along > 1e-6, (offsets[None, :] - v[mine] @ planes.T) / np.where(along > 1e-6, along, 1.0), np.inf).min(axis=1)
-        t = np.clip((np.linalg.norm(v[mine] - pivot, axis=1) - full) / (ease - full), 0.0, 1.0)
-        carried = np.clip(np.where(np.isfinite(room), room, 0.0), 0.0, most) * (1.0 - t * t * (3 - 2 * t))
-        np.maximum.at(need, place[mine], carried)
-        notes[side] = (int((carried > 0.001).sum()), round(float(carried.max()), 4))
+    need = np.zeros(count)
+    for ids, metres in lift(v, shell, normals):
+        np.maximum.at(need, place[ids], metres)
     ends = np.unique(np.concatenate([place[shell_f[:, [0, 1]]], place[shell_f[:, [1, 2]]], place[shell_f[:, [2, 0]]]]), axis=0)
     ends = np.concatenate([ends, ends[:, ::-1]])
     shares = np.maximum(np.bincount(ends[:, 0], minlength=count), 1)
     field, on = need.copy(), need > 0
     for _ in range(rounds):
         field[on] = ((field + np.bincount(ends[:, 0], weights=field[ends[:, 1]], minlength=count) / shares) / 2)[on]
-    v[shell] += (field[place][:, None] * normals)[shell]
     first = np.zeros(count, int)
     first[place[::-1]] = np.arange(len(place))[::-1]
-    at = v[first]
-    for _ in range(rounds):  # and what was carried lies even: each point half way to the middle of its neighbours on the chest
+    at = (v + field[place][:, None] * normals * np.isin(np.arange(len(v)), shell)[:, None])[first]
+    for _ in range(rounds):  # each point half way to the middle of its neighbours on the shell
         middle = np.stack([np.bincount(ends[:, 0], weights=at[ends[:, 1], k], minlength=count) for k in range(3)], axis=1) / shares[:, None]
         at[on] = ((at + middle) / 2)[on]
-    # the domes under what was carried go with it, each point as its neighbours went: left behind, a dome's faces under
-    # the yoke's edge turned to face down, and from above the client drew through them (pmh0 walking, 2026-12-16)
-    closing = f[np.isin(role, (ROLES.index('shell'), ROLES.index('dome')))]
-    links = np.unique(np.concatenate([place[closing[:, [0, 1]]], place[closing[:, [1, 2]]], place[closing[:, [2, 0]]]]), axis=0)
+    return v, f, role, place, first, at, on
+
+
+def _unturned(v, faces, place, at, free):
+    """How many welded points are still of a face turned over, after the points of each such face (those `free` to go)
+    went half way to their neighbours' middle, `YOKE_DOME` times at the most; `at` is changed in place."""
+    count = len(at)
+    links = np.unique(np.concatenate([place[faces[:, [0, 1]]], place[faces[:, [1, 2]]], place[faces[:, [2, 0]]]]), axis=0)
     links = np.concatenate([links, links[:, ::-1]])
     beside = np.maximum(np.bincount(links[:, 0], minlength=count), 1)[:, None]
-    went = at - v[first]
-    under = np.zeros(count, bool)
-    under[place[f[role == ROLES.index('dome')]]] = True
-    under[place[shell]] = False
+    was = _unit(np.cross(v[faces[:, 1]] - v[faces[:, 0]], v[faces[:, 2]] - v[faces[:, 0]]))
+    turned = np.zeros(count, bool)
     for _ in range(YOKE_DOME):
-        went[under] = (np.stack([np.bincount(links[:, 0], weights=went[links[:, 1], k], minlength=count) for k in range(3)], axis=1) / beside)[under]
-    at[under] += went[under]
-    # and no face of it is left turned over: the points of one that is go half way to their neighbours' middle again
-    was = _unit(np.cross(v[closing[:, 1]] - v[closing[:, 0]], v[closing[:, 2]] - v[closing[:, 0]]))
-    free = on | under
-    for _ in range(YOKE_DOME):
-        now = np.cross(at[place[closing[:, 1]]] - at[place[closing[:, 0]]], at[place[closing[:, 2]]] - at[place[closing[:, 0]]])
+        now = np.cross(at[place[faces[:, 1]]] - at[place[faces[:, 0]]], at[place[faces[:, 2]]] - at[place[faces[:, 0]]])
         turned = np.zeros(count, bool)
-        turned[place[closing[(_unit(now) * was).sum(axis=1) < 0.2]]] = True
+        turned[place[faces[(_unit(now) * was).sum(axis=1) < 0.2]]] = True
         turned &= free
         if not turned.any():
             break
         middle = np.stack([np.bincount(links[:, 0], weights=at[links[:, 1], k], minlength=count) for k in range(3)], axis=1) / beside
         at[turned] = ((at + middle) / 2)[turned]
-    notes['turned'] = int(turned.sum())
+    return int(turned.sum())
+
+
+def _short_of(points, normals, planes, offsets):
+    """Metres from each of `points` along its normal to the hull `planes @ x <= offsets`; 0 where it never meets it."""
+    along = normals @ planes.T
+    room = np.where(along > 1e-6, (offsets[None, :] - points @ planes.T) / np.where(along > 1e-6, along, 1.0), np.inf).min(axis=1)
+    return np.clip(np.where(np.isfinite(room), room, 0.0), 0.0, None)
+
+
+def yoked(chest, sleeves, bones, yoke=YOKE):
+    """`chest` and `sleeves` ({side: the sleeve's part}; all changed in place) with a dress shirt's shoulders carried
+    out over its sleeves' heads: {side: (the chest's points carried, the most in metres, the sleeve's points carried,
+    the most), 'turned': the points left of a face turned over}. The body's chest and upper arm meet in a notch, the
+    arm's top a ball beside it, and a shirt cut from them part by part keeps the notch: the sleeve's head then reads
+    as a puffed sleeve (user, 2026-12-16: "fix the puffed shoulders too"). Round each shoulder the chest's cloth is
+    carried out along its own normals to the surface stretched over the chest and the sleeve's head together (their
+    convex hull, above `yoke[0]` under the joint), in full within `yoke[1]` of the joint and easing off to `yoke[2]`;
+    then the sleeve's head, where the chest does not hide it and above `YOKE_ARM` round the joint's height (its
+    underarm stays the arm's), is carried out to the same surface: the shoulder's line then runs from the collar onto
+    the sleeve, as a yoke's does. Carrying the chest alone filled the Human female's notch and left most of the
+    male's, his arm's ball standing 7 cm over the joint (client, 2026-12-16)."""
+    below, full, ease, most, rounds = yoke
+    notes, hulls = {}, {}
+
+    def chest_lift(v, shell, normals):
+        for side, sleeve in sleeves.items():
+            pivot = np.asarray(seams.plane(bones, 'shoulder', side)[0], float)
+            head = np.asarray(sleeve['v'], float)[np.unique(np.asarray(sleeve['f'], int)[np.asarray(sleeve['role']) == ROLES.index('shell')])]
+            head = head[head[:, 2] > pivot[2] - below]
+            mine = shell[(np.linalg.norm(v[shell] - pivot, axis=1) < ease) & (v[shell][:, 2] > pivot[2] - below)]
+            if len(mine) < 4 or len(head) < 4:
+                continue
+            hull = scipy.spatial.ConvexHull(np.concatenate([v[mine], head]))
+            hulls[side] = (pivot, hull.equations[:, :3], -hull.equations[:, 3])  # planes @ x <= offsets inside it
+            t = np.clip((np.linalg.norm(v[mine] - pivot, axis=1) - full) / (ease - full), 0.0, 1.0)
+            carried = np.clip(_short_of(v[mine], normals[mine], *hulls[side][1:]), 0.0, most) * (1.0 - t * t * (3 - 2 * t))
+            notes[side] = (int((carried > 0.001).sum()), round(float(carried.max()), 4))
+            yield mine, carried
+
+    v, f, role, place, first, at, on = _carried(chest, chest_lift, rounds)
+    # the domes under what was carried go with it, each point as its neighbours went: left behind, a dome's faces under
+    # the yoke's edge turned to face down, and from above the client drew through them (pmh0 walking, 2026-12-16)
+    closing = f[np.isin(role, (ROLES.index('shell'), ROLES.index('dome')))]
+    links = np.unique(np.concatenate([place[closing[:, [0, 1]]], place[closing[:, [1, 2]]], place[closing[:, [2, 0]]]]), axis=0)
+    links = np.concatenate([links, links[:, ::-1]])
+    beside = np.maximum(np.bincount(links[:, 0], minlength=len(at)), 1)[:, None]
+    went = at - v[first]
+    under = np.zeros(len(at), bool)
+    under[place[f[role == ROLES.index('dome')]]] = True
+    under[place[f[role == ROLES.index('shell')]]] = False
+    for _ in range(YOKE_DOME):
+        went[under] = (np.stack([np.bincount(links[:, 0], weights=went[links[:, 1], k], minlength=len(at)) for k in range(3)], axis=1) / beside)[under]
+    at[under] += went[under]
+    notes['turned'] = _unturned(v, closing, place, at, on | under)  # and no face of it is left turned over
     moved = np.unique(closing)
     v[moved] = at[place][moved]
     chest['v'] = v
+    chest_f = np.asarray(chest['f'], int)
+    for side, sleeve in sleeves.items():
+        if side not in hulls:
+            continue
+        pivot, planes, offsets = hulls[side]
+
+        def sleeve_lift(points, shell, normals):
+            head = shell[points[shell][:, 2] > pivot[2] - YOKE_ARM[0]]
+            head = head[wound(points[head], v, chest_f) < 0.5]
+            t = np.clip((points[head][:, 2] - pivot[2] + YOKE_ARM[0]) / (YOKE_ARM[0] + YOKE_ARM[1]), 0.0, 1.0)
+            carried = np.clip(_short_of(points[head], normals[head], planes, offsets), 0.0, most) * t * t * (3 - 2 * t)
+            notes[side] = notes[side] + (int((carried > 0.001).sum()), round(float(carried.max()), 4) if len(carried) else 0.0)
+            yield head, carried
+
+        sv, sf, srole, splace, _, sat, son = _carried(sleeve, sleeve_lift, rounds)
+        shell_f = sf[srole == ROLES.index('shell')]
+        notes['turned'] += _unturned(sv, shell_f, splace, sat, son)
+        moved = np.unique(shell_f)
+        moved = moved[son[splace[moved]]]
+        sv[moved] = sat[splace][moved]
+        sleeve['v'] = sv
     return notes
 
 
@@ -2115,6 +2169,7 @@ def _axis_at(points, top, bottom):
 RIVET = 0.0028  # metres: a copper rivet's radius
 WOOL = 0.5  # dress trousers' weave against work trousers' twill
 WAISTBAND = 0.038  # metres below the waist's joint dress trousers' waistband ends: its seam shows under the belt
+POCKET_IN = (0.02, 0.004, -0.2)  # dress trousers' front pockets: metres their top and their foot keep inside the hips' width there; how far round the side (the normal's forward part) they are drawn
 WELT_POCKET = (0.085, 0.085, 0.058)  # metres: a welt pocket behind, its middle out from the seat's seam, below the waist, and its half width
 CARGO = (0.13, 0.31, 0.065, 0.055)  # metres: a cargo pocket's bottom and top above the knee, its half width and its flap's depth
 def creases(points, along, seed, spacing=0.024):
@@ -2159,10 +2214,15 @@ def paint_trousers(token, points, roles, normals, marks, legs, wear=0.5, opened=
         # slant front pockets: their openings run from the waist down to the side seam, the shade inside them
         for out in (-1.0, 1.0):
             a, b = np.array([0.10 * out, waist - 0.005]), np.array([0.165 * out, waist - 0.11])
+            mine = front & (x * out > 0.05)
+            if dress:  # drawn inside this body's own hips and round onto their sides: past the Human female's waist,
+                # 2 cm narrower than where the opening began, only ragged scraps of it were drawn (client, 2026-12-16)
+                wide = [np.abs(x[np.abs(z - end[1]) < 0.01]).max(initial=abs(end[0]) + inset) - inset for end, inset in ((a, POCKET_IN[0]), (b, POCKET_IN[1]))]
+                a[0], b[0] = min(abs(a[0]), wide[0]) * out, min(abs(b[0]), wide[1]) * out
+                mine = (normals[:, 1] > POCKET_IN[2]) & (x * out > 0.05)
             rel = np.stack([x, z], axis=1) - a
             t = np.clip(rel @ (b - a) / ((b - a) @ (b - a)), 0.0, 1.0)
             gap = np.linalg.norm(rel - t[:, None] * (b - a), axis=1)
-            mine = front & (x * out > 0.05)
             shade -= SEAM_LINE * mine * _band(gap, 0.0005)
             shade -= STITCHED * mine * _stitches(gap - 0.005, z)
             inner = mine & (((b - a)[0] * rel[:, 1] - (b - a)[1] * rel[:, 0]) * out > 0) & (gap < 0.012)
