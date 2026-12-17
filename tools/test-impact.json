@@ -6996,6 +6996,7 @@
       "srn_2da",
       "srn_armor",
       "srn_body",
+      "srn_office",
       "srn_parts",
       "srn_robe",
       "srn_vendor"
@@ -7020,6 +7021,7 @@
       "srn_armor",
       "srn_body",
       "srn_head",
+      "srn_office",
       "srn_parts",
       "srn_robe",
       "srn_vendor"
