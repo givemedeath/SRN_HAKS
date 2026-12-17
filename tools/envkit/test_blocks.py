@@ -263,14 +263,15 @@ class BlocksTests(unittest.TestCase):
 
     def test_the_shipped_curtains_are_walked_through_and_stand_over_a_troll(self):
         # User, 2026-12-17: "curtain props need to be able to be walked through" and "the curtains aren't tall enough
-        # either, they should be at least 0.9 x troll height", then "go ahead and make them 1.1 x male troll height".
-        # Cloth blocks nobody: only the posts at its ends do, stated as `blocks`, and the Troll male stands 2.7627 m
-        # (docs/phenomorpher/race-sizing/plan.md).
+        # either, they should be at least 0.9 x troll height", then "go ahead and make them 1.1 x male troll height"
+        # (3.04 m), then, those standing through the 2.8 m ceilings of the interiors (docs/tilesets/srx02-plan.md;
+        # review of PR 270), "drop them down to 2.7". Cloth blocks nobody: only the posts at its ends do, stated as
+        # `blocks`, and the Troll male stands 2.7627 m (docs/phenomorpher/race-sizing/plan.md).
         sets = Path(blocks.__file__).with_name('sets'); models = json.loads((sets / 'blocks-game.json').read_text(encoding='utf-8'))['models']
         curtains = {name: model for name, model in models.items() if any(word in model['placeable']['label'] for word in ('Curtain', 'Privacy Divider'))}
         self.assertGreaterEqual(len(curtains), 3)
         for name, model in curtains.items():
-            self.assertGreaterEqual(model['height'], 1.1 * 2.7627, name)
+            self.assertGreaterEqual(model['height'], 2.7, name); self.assertLess(model['height'], 2.8, name)  # over 0.9 of a Troll, under the ceiling
             self.assertTrue(model.get('blocks'), name)
             for corners in model['blocks']:  # a post: no block is wider than a hand's breadth either way
                 xs, ys = [x for x, _ in corners], [y for _, y in corners]
