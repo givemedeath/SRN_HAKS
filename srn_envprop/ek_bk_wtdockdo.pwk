@@ -3,14 +3,14 @@ node trimesh ek_bk_wtdockdo_wg
   position 0 0 0
   orientation 0 1 0 0
   verts 8
-    2.23843 0.20018 0.00000
-    -2.23843 0.20018 0.00000
-    -2.23843 -0.20018 0.00000
-    2.23843 -0.20018 0.00000
-    2.23843 0.20018 4.20000
-    -2.23843 0.20018 4.20000
-    -2.23843 -0.20018 4.20000
-    2.23843 -0.20018 4.20000
+    2.23640 0.20000 0.00000
+    -2.23640 0.20000 0.00000
+    -2.23640 -0.20000 0.00000
+    2.23640 -0.20000 0.00000
+    2.23640 0.20000 4.19620
+    -2.23640 0.20000 4.19620
+    -2.23640 -0.20000 4.19620
+    2.23640 -0.20000 4.19620
   faces 10
     0 1 5 1 0 0 0 7
     0 5 4 1 0 0 0 7
@@ -25,11 +25,11 @@ node trimesh ek_bk_wtdockdo_wg
 endnode
 node dummy ek_bk_wtdockdo_pwk_use01
   parent ek_bk_wtdockdo_pwk
-  position 0 0.70018 0
+  position 0 0.70000 0
   orientation 0 1 0 0
 endnode
 node dummy ek_bk_wtdockdo_pwk_use02
   parent ek_bk_wtdockdo_pwk
-  position 0 -0.70018 0
+  position 0 -0.70000 0
   orientation 0 1 0 0
 endnode

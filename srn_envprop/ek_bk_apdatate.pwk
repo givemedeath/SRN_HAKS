@@ -3,14 +3,14 @@ node trimesh ek_bk_apdatate_wg
   position 0 0 0
   orientation 0 1 0 0
   verts 8
-    0.41681 0.21552 0.00000
-    -0.41681 0.21552 0.00000
-    -0.41681 -0.21552 0.00000
-    0.41681 -0.21552 0.00000
-    0.41681 0.21552 1.50000
-    -0.41681 0.21552 1.50000
-    -0.41681 -0.21552 1.50000
-    0.41681 -0.21552 1.50000
+    0.41581 0.21500 0.00000
+    -0.41581 0.21500 0.00000
+    -0.41581 -0.21500 0.00000
+    0.41581 -0.21500 0.00000
+    0.41581 0.21500 1.49640
+    -0.41581 0.21500 1.49640
+    -0.41581 -0.21500 1.49640
+    0.41581 -0.21500 1.49640
   faces 10
     0 1 5 1 0 0 0 7
     0 5 4 1 0 0 0 7
@@ -25,11 +25,11 @@ node trimesh ek_bk_apdatate_wg
 endnode
 node dummy ek_bk_apdatate_pwk_use01
   parent ek_bk_apdatate_pwk
-  position 0 0.71552 0
+  position 0 0.71500 0
   orientation 0 1 0 0
 endnode
 node dummy ek_bk_apdatate_pwk_use02
   parent ek_bk_apdatate_pwk
-  position 0 -0.71552 0
+  position 0 -0.71500 0
   orientation 0 1 0 0
 endnode

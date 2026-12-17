@@ -180,8 +180,65 @@
     "label": "Eagle Security, Gear Bench",
     "sound": 28,
     "category": 218,
-    "light": null
+    "light": {
+     "colour": 1,
+     "at": [
+      0.0,
+      0.2,
+      2.05
+     ]
+    }
    },
+   "smooth": [
+    {
+     "box": [
+      [
+       1.55,
+       -0.6,
+       0.7
+      ],
+      [
+       1.75,
+       0.25,
+       1.8
+      ]
+     ],
+     "radius": 0.15
+    },
+    {
+     "box": [
+      [
+       -1.75,
+       -0.6,
+       0.7
+      ],
+      [
+       -1.55,
+       0.25,
+       1.8
+      ]
+     ],
+     "radius": 0.15
+    }
+   ],
+   "lit": [
+    {
+     "part": "lamp",
+     "box": [
+      [
+       -0.85,
+       -0.7,
+       2.05
+      ],
+      [
+       0.8,
+       0.7,
+       2.19
+      ]
+     ],
+     "value": 0.8
+    }
+   ],
    "measuredAt": 2.3
   },
   "ek_bk_aprecept": {
@@ -194,6 +251,23 @@
     "category": 218,
     "light": null
    },
+   "smooth": [
+    {
+     "box": [
+      [
+       -0.95,
+       -0.36,
+       0.1
+      ],
+      [
+       0.35,
+       -0.24,
+       0.58
+      ]
+     ],
+     "radius": 0.3
+    }
+   ],
    "measuredAt": 1.15
   },
   "ek_bk_chchecki": {
@@ -326,6 +400,40 @@
      "reach": 25,
      "saturation": 0.4,
      "value": 0.5
+    },
+    {
+     "part": "strip",
+     "box": [
+      [
+       -1.2,
+       -0.4,
+       0.5
+      ],
+      [
+       1.2,
+       0.4,
+       0.57
+      ]
+     ],
+     "saturation": 0.12,
+     "value": 0.55
+    },
+    {
+     "part": "strip",
+     "box": [
+      [
+       -1.2,
+       -0.4,
+       0.03
+      ],
+      [
+       1.2,
+       0.4,
+       0.11
+      ]
+     ],
+     "saturation": 0.12,
+     "value": 0.55
     }
    ],
    "measuredAt": 1.3

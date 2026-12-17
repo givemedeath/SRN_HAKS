@@ -173,7 +173,9 @@ def prop_walk_shots(place, size, walkers, name):
     `name`_h<index>) walking to its target and starts the log of where each is, every PROP_STEP seconds (`TRAIL`); as
     many more of the same view as the walk lasts; and each target seen level from the right and from the left."""
     x, y = place; front = {'stand': [x, y], 'facing': 90, 'distance': round(max(9.0, size[0] * 2.2), 1), 'pitch': 48, 'height': 1.0}
-    go = ''.join(f'AssignCommand(GetObjectByTag("{name}_h{index}"),ActionMoveToLocation(Location(GetArea(pc),Vector({one["target"][0]:.3f},{one["target"][1]:.3f},0.0),0.0),FALSE));'
+    # Walkers are ghosts to one another, as a group's are (`walk_shots`): one that bumps another gives up.
+    go = ''.join(f'ApplyEffectToObject(DURATION_TYPE_PERMANENT,EffectCutsceneGhost(),GetObjectByTag("{name}_h{index}"));'
+                 f'AssignCommand(GetObjectByTag("{name}_h{index}"),ActionMoveToLocation(Location(GetArea(pc),Vector({one["target"][0]:.3f},{one["target"][1]:.3f},0.0),0.0),FALSE));'
                  f'Trail("{name}_h{index}",{index},0);' for index, one in enumerate(walkers))
     waits = math.ceil(PROP_STEP * PROP_STEPS / fixture.HOLD)
     return [{**front, 'label': 'go', 'run': go}, *({**front, 'label': f'w{stage}'} for stage in range(1, waits + 1)),

@@ -466,6 +466,21 @@ a placeable (`…x`). What they taught:
   the batch's drawings side by side, and sort them: what is flat stays as built, what is a box or a few (a cabinet, an
   enclosed booth, a table of a top and four legs) is built with side and top drawings, and only what has open
   shelves, curves or things standing on it is generated. Forty props listed for Meshy came to eighteen sent.
+- **A prop of boxes with no rear elevation shows its front mirrored behind.** Lettering then reads backwards and a
+  screen shows, and glows, on the back (HORIZON behind its billboard, BAY 2 behind its dock door, a console's map on its
+  back; 41 of 123 props, review of 2026-12-16). Decide the back of every prop whose front bears lettering, a logo or a
+  screen: a thing with two faces (a door, a banner, a sign on posts, a booth) states the front's picture as its `rear`
+  too, or `"rear": "same"` on each box where its boxes do not lie the same mirrored or are things of their own (a row
+  of banners: with the whole picture as the rear each banner showed its fellow's design behind); equipment with a back
+  (a kiosk, a terminal, a cabinet) states `"plain": "rear"` on its boxes, whose backs are then panels in the casing's
+  colour, and its lit boxes start at the middle (`y` from 0), so the back does not glow. On a two-faced prop a lit box
+  off the middle is stated twice: on the front (`y` from 0) and mirrored across the middle behind (`y` to 0); one box
+  through both faces lights the wrong place on the back. `envkit built` prints a note for each prop it leaves
+  mirrored; look at the back in `check props`, by night too, before registering.
+- **A lit box is drawn in to the lamp.** A box with room about the lamp lights whatever pale or bright paint lies in
+  it as a hard rectangle by night: the wall about a lamp, a yellow counter edge, rust flakes (seven props, review of
+  2026-12-16). Read the lamp's own bounds off `envkit view --model <name>:0 --lit`, which draws what each box lights
+  on a measured grid, and look again after converting.
 - **An enclosed reception desk is an alcove, not a counter against a wall** (user, 2026-12-16: "enclosed alcoves with
   room for chairs and npc's inside"). Build it 3 m deep: a 0.7 m counter, 2 m of clear floor, end walls, the logo wall
   at the back and the roof over all, and state the counter and the walls as its `blocks`, or the whole footprint is

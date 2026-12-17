@@ -3,14 +3,14 @@ node trimesh ek_bk_chhallwa_wg
   position 0 0 0
   orientation 0 1 0 0
   verts 8
-    0.69374 0.12568 0.00000
-    -0.69374 0.12568 0.00000
-    -0.69374 -0.12568 0.00000
-    0.69374 -0.12568 0.00000
-    0.69374 0.12568 2.50000
-    -0.69374 0.12568 2.50000
-    -0.69374 -0.12568 2.50000
-    0.69374 -0.12568 2.50000
+    0.69000 0.12500 0.00000
+    -0.69000 0.12500 0.00000
+    -0.69000 -0.12500 0.00000
+    0.69000 -0.12500 0.00000
+    0.69000 0.12500 2.48650
+    -0.69000 0.12500 2.48650
+    -0.69000 -0.12500 2.48650
+    0.69000 -0.12500 2.48650
   faces 10
     0 1 5 1 0 0 0 7
     0 5 4 1 0 0 0 7
@@ -25,11 +25,11 @@ node trimesh ek_bk_chhallwa_wg
 endnode
 node dummy ek_bk_chhallwa_pwk_use01
   parent ek_bk_chhallwa_pwk
-  position 0 0.62568 0
+  position 0 0.62500 0
   orientation 0 1 0 0
 endnode
 node dummy ek_bk_chhallwa_pwk_use02
   parent ek_bk_chhallwa_pwk
-  position 0 -0.62568 0
+  position 0 -0.62500 0
   orientation 0 1 0 0
 endnode

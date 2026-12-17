@@ -77,6 +77,13 @@ RecomputeStaticLighting(GetArea(oThing));
 The same object rules hold: not static. Checked in the client on 2026-11-13 by night: the ground round the light
 tower lit, dark when put out with the call above and `EkLights`, and lit again.
 
+A static placeable casts its light too, and glows, but its light does not turn with it: the check-in desk placed
+static and turned half round had its flare and its pool of light over the far end of the desk from its lamp, where
+the offset lies unturned, while the copy beside it placed not static had them at the lamp. The gear bench, whose
+light is near its middle, showed no difference. So a prop whose light is off its middle is placed not static even
+where no script will ever switch it. Checked in the client on 2026-12-16 by night, a static and a not static copy
+of each side by side, both turned half round (bearing π); no other bearing was tried.
+
 ## A fire
 
 A placeable whose game set states a `fire` (the Ghost Riders burn barrel `ek_gr_fire`) has flames the game draws,

@@ -101,12 +101,65 @@ class BlocksTests(unittest.TestCase):
             spots, _ = blocks.layout({**spec, 'rear': {'reference': 'arch.png'}})
             self.assertLess(np.ptp(middle((0, 'front'))), 0.45); self.assertGreater(np.ptp(middle((0, 'rear'))), 0.5)
 
+    def test_a_lettered_box_is_plain_behind_not_its_front_mirrored(self):
+        # Review, 2026-12-16: HORIZON read backwards behind the billboard, and the map console showed its map on its back.
+        with tempfile.TemporaryDirectory() as scratch:
+            scratch = Path(scratch); frame(scratch / 'arch.png')
+            image = Image.open(scratch / 'arch.png'); ImageDraw.Draw(image).rectangle([80, 450, 140, 650], fill='white'); image.save(scratch / 'arch.png')  # a screen on the blue post
+            spec = {**SPEC, 'blocks': [{**SPEC['blocks'][0], 'plain': 'rear'}, *SPEC['blocks'][1:]]}
+            blocks.build('arch', spec, scratch, scratch / 'out')
+            colour = np.asarray(Image.open(scratch / 'out' / 'texture_0_base_color.png').convert('RGB'), float) / 255; spots, _ = blocks.layout(spec)
+            middle = lambda key: colour[spots[key][1] + spots[key][3] // 2, spots[key][0] + spots[key][2] // 2]
+            self.assertLess(np.ptp(middle((0, 'front'))), 0.1)  # the screen, before
+            self.assertGreater(middle((0, 'rear'))[2] - middle((0, 'rear'))[0], 0.4)  # behind, a panel in the casing's blue, not the screen and not grey
+            self.assertGreater(np.ptp(middle((1, 'rear'))), 0.5)  # the other post is mirrored as ever
+            with self.assertRaisesRegex(ValueError, 'block 0 states'):
+                blocks.build('arch', {**SPEC, 'blocks': [{**SPEC['blocks'][0], 'plain': 'front'}, *SPEC['blocks'][1:]]}, scratch, scratch / 'bad')
+
+    def test_a_banner_shows_its_front_again_behind(self):
+        with tempfile.TemporaryDirectory() as scratch:
+            scratch = Path(scratch); frame(scratch / 'arch.png')
+            spec = {**SPEC, 'blocks': [{**SPEC['blocks'][0], 'rear': 'same'}, *SPEC['blocks'][1:]]}
+            self.assertTrue(blocks.mirrored(SPEC)); self.assertFalse(blocks.mirrored(spec)); self.assertFalse(blocks.mirrored({**SPEC, 'hung': True}))
+            self.assertFalse(blocks.mirrored({**SPEC, 'rear': SPEC['front']}))
+            blocks.build('arch', spec, scratch, scratch / 'out')
+            colour = np.asarray(Image.open(scratch / 'out' / 'texture_0_base_color.png').convert('RGB'), float) / 255; spots, _ = blocks.layout(spec)
+            x, y, wide, high = spots[(0, 'front')]; front = colour[y:y + high, x:x + wide]; x, y, wide, high = spots[(0, 'rear')]
+            self.assertLess(np.abs(colour[y:y + high, x:x + wide] - front).max(), 1e-6)  # not mirrored
+            for bad in ({'rear': 'mirrored'}, {'rear': 'same', 'plain': 'rear'}):
+                with self.assertRaisesRegex(ValueError, 'block 0 states'):
+                    blocks.build('arch', {**SPEC, 'blocks': [{**SPEC['blocks'][0], **bad}, *SPEC['blocks'][1:]]}, scratch, scratch / 'bad')
+
+    def test_the_shipped_props_show_no_lettering_or_screen_mirrored_behind(self):
+        # A lit part of a prop built of boxes with no rear elevation is a screen, a sign or a lamp: what glows lies on
+        # the front (its box does not reach behind the middle), unless the prop is one seen from both sides.
+        sets = Path(blocks.__file__).with_name('sets'); props = json.loads((sets / 'blocks-built.json').read_text(encoding='utf-8'))['props']
+        models = {model['source'].split('/', 1)[1]: model for model in json.loads((sets / 'blocks-game.json').read_text(encoding='utf-8'))['models'].values()}
+        for key in ('horizon-studio--billboard', 'street-doc--floor-scale', 'sports-medical--sanitizer-stand', 'hub-access--map-console'):
+            self.assertTrue(any(block.get('plain') == 'rear' for block in props[key]['blocks']), key)
+            self.assertTrue(all(min(one['box'][0][1], one['box'][1][1]) >= 0 for one in models[key]['lit']), key)
+        # The props found with lettering, a logo or a screen on their fronts (41 of the 123 that stood free with no
+        # rear, each front looked at): none is left with its front mirrored behind, and a plain back does not glow.
+        for key in ('wuxing-terminal--dock-door', 'pcc-gate-arm', 'penrose-library--banners', 'parking-garage--ticket-machine', 'coffin-pod-bank'):
+            self.assertIn(key, props); self.assertFalse(blocks.mirrored(props[key]), key)
+        for key, spec in props.items():
+            if spec['shape'] == 'blocks' and 'rear' not in spec and all(block.get('plain') == 'rear' for block in spec['blocks']):
+                self.assertTrue(all(min(one['box'][0][1], one['box'][1][1]) >= 0 for one in models[key].get('lit') or []), key)
+        # A two-faced prop's back is its front again, so what glows off its middle glows mirrored behind: a lit box off
+        # the middle that reached through both faces lit the wrong place on the back (the guard booth's screen, 2026-12-16).
+        for key, spec in props.items():
+            if spec['shape'] == 'blocks' and (spec.get('rear') == spec['front'] or any(block.get('rear') for block in spec['blocks'])):
+                for one in models[key].get('lit') or []:
+                    (x0, y0, _), (x1, y1, _) = one['box']
+                    self.assertTrue(abs(x0 + x1) <= 0.02 or min(y0, y1) >= 0 or max(y0, y1) <= 0, (key, one))
+        self.assertEqual([block.get('rear') for block in props['hub-access--sector-banners']['blocks']], ['same'] * 6)  # each banner its own front behind, not its fellow's
+
     def test_the_shipped_alcoves_leave_a_way_in_behind_the_counter(self):
         # The reception alcoves (user, 2026-12-16: "there needs to be a slot on the side of each to allow entrance"): an
         # end wall starts a metre behind the counter, in the boxes and in what blocks a walker.
         sets = Path(blocks.__file__).with_name('sets'); props = json.loads((sets / 'blocks-built.json').read_text(encoding='utf-8'))['props']
         models = {model['source'].split('/', 1)[1]: model for model in json.loads((sets / 'blocks-game.json').read_text(encoding='utf-8'))['models'].values()}
-        alcoves = [key for key, spec in props.items() if spec['shape'] == 'blocks' and any(block.get('plain') for block in spec['blocks'])]
+        alcoves = [key for key, spec in props.items() if spec['shape'] == 'blocks' and any(block.get('plain') is True for block in spec['blocks'])]
         self.assertGreaterEqual(len(alcoves), 11)
         for key in alcoves:
             counter = min(block['depth'][1] for block in props[key]['blocks'] if block['depth'][0] == 0 and block['front'][3] == 1)

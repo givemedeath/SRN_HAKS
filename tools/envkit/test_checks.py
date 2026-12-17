@@ -353,7 +353,7 @@ class CheckTests(unittest.TestCase):
         for label, chosen in (('north', {'north': (1.0, 1.0)}), ('door', {}), ('pocket', {}), ('pocket-near', {})):
             with self.assertRaisesRegex(ValueError, 'takes a label of its own: ' + label):
                 checks.own_targets(roomy, {label: (4.9, 9.9)}, chosen)
-        with self.assertRaisesRegex(ValueError, 'A --target is a place a group walk check sends a walker'):  # not dropped from another check
+        with self.assertRaisesRegex(ValueError, 'A --target is a place a walk check sends a walker'):  # not dropped from another check
             command.command_check(Namespace(kind='props', mode='day', target=['bay=1,2'], **asked))
         for wrong in (['bay=22'], ['Bay=1,2'], ['bay=1,2', 'bay=3,4'], ['bay=x,2'], ['bay=inf,2'], ['bay=1,nan']):
             with self.assertRaisesRegex(ValueError, 'A target is label=x,y'):

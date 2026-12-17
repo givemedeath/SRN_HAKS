@@ -3,14 +3,14 @@ node trimesh ek_bk_apsample_wg
   position 0 0 0
   orientation 0 1 0 0
   verts 8
-    0.63373 0.30048 0.00000
-    -0.63373 0.30048 0.00000
-    -0.63373 -0.30048 0.00000
-    0.63373 -0.30048 0.00000
-    0.63373 0.30048 1.90000
-    -0.63373 0.30048 1.90000
-    -0.63373 -0.30048 1.90000
-    0.63373 -0.30048 1.90000
+    0.63273 0.30001 0.00000
+    -0.63273 0.30001 0.00000
+    -0.63273 -0.30001 0.00000
+    0.63273 -0.30001 0.00000
+    0.63273 0.30001 1.89700
+    -0.63273 0.30001 1.89700
+    -0.63273 -0.30001 1.89700
+    0.63273 -0.30001 1.89700
   faces 10
     0 1 5 1 0 0 0 7
     0 5 4 1 0 0 0 7
@@ -25,11 +25,11 @@ node trimesh ek_bk_apsample_wg
 endnode
 node dummy ek_bk_apsample_pwk_use01
   parent ek_bk_apsample_pwk
-  position 0 0.80048 0
+  position 0 0.80001 0
   orientation 0 1 0 0
 endnode
 node dummy ek_bk_apsample_pwk_use02
   parent ek_bk_apsample_pwk
-  position 0 -0.80048 0
+  position 0 -0.80001 0
   orientation 0 1 0 0
 endnode

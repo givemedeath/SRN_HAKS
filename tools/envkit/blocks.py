@@ -18,7 +18,7 @@ Measures are in metres. A spec:
 
     {"shape": "blocks", "of": "<sheet>/<prop>", "size": [length, depth, height],
      "front": {"reference": "<file>", "corners": [[x, y] * 4]}, "side": {...}, "rear": {...}, "top": {...},
-     "blocks": [{"front": [left, top, right, bottom], "depth": [near, far], "plain": false}, ...],
+     "blocks": [{"front": [left, top, right, bottom], "depth": [near, far], "plain": false, "rear": "same"}, ...],
      "hung": false, "roughness": 0.9, "relief": 2.0}
 
 `size` is the box round the whole prop, and each elevation is that box seen from one side: the front elevation is
@@ -28,8 +28,14 @@ seen from straight above with the prop's front at the picture's bottom. An eleva
 whole subject of its picture. A block's `front` is in fractions of the front elevation, (0, 0) its top left; its
 `depth` in metres back from the prop's front. A block that stands behind another (an alcove's back wall below the
 counter before it) states `plain`: its front is painted plain, and its rear too where no rear elevation is drawn, not
-with the other's picture, which is what its part of the elevation shows (the alcoves' back walls repeated their counters' logos, 2026-12-16). A square-on elevation is drawn at its measures: one more than
-`shed.STRETCH` off them is refused, and so are corners that are no upright rectangle.
+with the other's picture, which is what its part of the elevation shows (the alcoves' back walls repeated their
+counters' logos, 2026-12-16). One whose front bears lettering or a screen states `"plain": "rear"`: without a rear
+elevation a rear is the front mirrored, and it read HORIZON backwards behind a billboard and showed a console's map
+on its back (review, 2026-12-16); its rear is then a plain panel in the colour of its casing (`_back`). A thing with two faces (a door, a banner, a sign
+on posts) shows its front again from behind: the prop states the front's picture as its `rear` elevation too where
+its boxes lie the same mirrored, or a block states `"rear": "same"` where they do not (two banners of different
+widths). A square-on elevation is drawn at its measures: one
+more than `shed.STRETCH` off them is refused, and so are corners that are no upright rectangle.
 
 The boxes need not fill the elevation: what stands on a desk may be left as paint, or left out. The prop is then as
 high as its boxes (`stands`), not as its elevation, and that is the height its game set states: the converter scales
@@ -153,6 +159,19 @@ def _plain(picture, wide, high):
     return ((0.35 * soft + 0.65 * grey) * 0.9 + rough * rng.standard_normal((small.shape[0], small.shape[1], 1)) * 0.6).clip(0, 1)
 
 
+def _back(front, sides, wide, high):
+    """The back of a box whose front must not show behind it (a kiosk, a cabinet): a panel in the colour of its casing,
+    which is its drawn sides' middle colour, or its front's rim's where no side is drawn, with the front's grain and a
+    darker edge. The front blurred and greyed (`_plain`) left a red cabinet a grey back and a lit sign a smudge
+    (the ticket redemption kiosk, the ticket machine; review, 2026-12-16)."""
+    rim = max(1, round(min(front.shape[:2]) * 0.08)); edge = np.ones(front.shape[:2], bool); edge[rim:-rim, rim:-rim] = False
+    casing = np.median(np.concatenate([side.reshape(-1, 3) for side in sides]) if sides else front[edge], axis=0)
+    rough = float((front.mean(axis=2) - built._blurred(front, 3).mean(axis=2)).std()); rng = np.random.default_rng(0)
+    shade = np.ones((max(2, high), max(2, wide), 1)); band = max(1, round(min(wide, high) * 0.03))
+    shade[:band] = shade[-band:] = 0.85; shade[:, :band] = shade[:, -band:] = 0.85
+    return (casing * 0.92 * shade + rough * rng.standard_normal(shade.shape) * 0.6).clip(0, 1)
+
+
 def maps(spec, pictures, name='prop'):
     """{base_color, metallic, roughness, normal} as SIZE-square arrays (0-1). pictures: {elevation: PIL image}."""
     from PIL import Image
@@ -180,17 +199,23 @@ def maps(spec, pictures, name='prop'):
         require(past <= BACKGROUND, f"{name}: block {index} lies {past:.0%} on the front elevation's ground; move it onto the prop")
         painted = {'front': front}
         painted['rear'] = part('rear', 1 - right, top, 1 - left, bottom, wide, high)[0] if 'rear' in pictures else front[:, ::-1]
-        if block.get('plain'):  # a box behind another (an alcove's back wall below its counter): its part of the elevation is the other's picture
+        if block.get('plain') is True:  # a box behind another (an alcove's back wall below its counter): its part of the elevation is the other's picture
             painted['front'] = _plain(front, wide, high)
             if 'rear' not in pictures:  # a rear elevation is of the prop's back, which such a box may well show
                 painted['rear'] = painted['front']
+        if block.get('rear') == 'same' and 'rear' not in pictures:  # a banner reads the same from both sides
+            painted['rear'] = front
+        drawn = []
         for way in ('right', 'left'):
             _, _, wide, high = spots[(index, way)]
             if 'side' in pictures:
                 seen, past = part('side', near / depth, top, far / depth, bottom, wide, high, mirror=way == 'left')
                 painted[way] = seen if past <= 0.5 else _plain(front, wide, high)  # a box set back behind what the side elevation shows
+                drawn += [seen] if past <= 0.5 else []
             else:
                 painted[way] = _plain(front, wide, high)
+        if block.get('plain') == 'rear' and 'rear' not in pictures:  # lettering or a screen is not seen through from behind
+            _, _, wide, high = spots[(index, 'rear')]; painted['rear'] = _back(front, drawn, wide, high)
         for way in ('top', 'under'):
             if (index, way) in spots:
                 _, _, wide, high = spots[(index, way)]; painted[way] = _plain(front, wide, high)
@@ -205,6 +230,13 @@ def maps(spec, pictures, name='prop'):
     normal = np.stack([-(np.roll(relief, -1, 1) - np.roll(relief, 1, 1)) * strength, (np.roll(relief, -1, 0) - np.roll(relief, 1, 0)) * strength, np.ones_like(relief)], -1)
     normal /= np.linalg.norm(normal, axis=-1, keepdims=True)
     return {'base_color': colour.clip(0, 1), 'metallic': np.zeros((SIZE, SIZE)), 'roughness': np.full((SIZE, SIZE), float(spec.get('roughness', 0.9))), 'normal': normal * 0.5 + 0.5}
+
+
+def mirrored(spec):
+    """Whether a prop's back is its front mirrored: it stands free and states neither a rear elevation nor a block's
+    own rear. Lettering then reads backwards from behind and a screen shows on the back (HORIZON behind its billboard,
+    BAY 2 behind its dock door; review, 2026-12-16), so `built` names such a prop when it builds one."""
+    return 'rear' not in spec and not spec.get('hung') and not any(block.get('plain') or block.get('rear') for block in spec['blocks'])
 
 
 def check(name, spec):
@@ -232,8 +264,8 @@ def check(name, spec):
     require(isinstance(blocks, list) and 1 <= len(blocks) <= MOST, f'{name}: blocks is a list of one to {MOST} boxes')
     number = lambda one: type(one) in (int, float)
     for index, block in enumerate(blocks):
-        require(isinstance(block, dict) and {'front', 'depth'} <= set(block) <= {'front', 'depth', 'plain'} and type(block.get('plain', False)) is bool and isinstance(block['front'], list) and len(block['front']) == 4 and all(map(number, block['front']))
-                and isinstance(block['depth'], list) and len(block['depth']) == 2 and all(map(number, block['depth'])), f'{name}: block {index} states its front [left, top, right, bottom] and its depth [near, far] (plain: true for one that stands behind another)')
+        require(isinstance(block, dict) and {'front', 'depth'} <= set(block) <= {'front', 'depth', 'plain', 'rear'} and block.get('rear', 'same') == 'same' and not ('rear' in block and 'plain' in block) and (type(block.get('plain', False)) is bool or block['plain'] == 'rear') and isinstance(block['front'], list) and len(block['front']) == 4 and all(map(number, block['front']))
+                and isinstance(block['depth'], list) and len(block['depth']) == 2 and all(map(number, block['depth'])), f'{name}: block {index} states its front [left, top, right, bottom] and its depth [near, far] (plain: true for one that stands behind another, "rear" for one whose front must not show mirrored on its back; rear: "same" for one that shows its front again behind)')
         left, top, right, bottom = block['front']; near, far = block['depth']
         require(0 <= left < right <= 1 and 0 <= top < bottom <= 1, f'{name}: block {index} lies inside the front elevation, left of its right and above its bottom')
         require(0 <= near < far <= size[1] + 1e-9, f'{name}: block {index} reaches from near to far inside the depth of {size[1]} m')

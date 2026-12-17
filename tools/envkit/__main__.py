@@ -284,6 +284,9 @@ def command_built(args):
         record = (signs if sign else blocks if boxes else built).build(name, props[name], args.references, Path(args.output) / name)
         print(json.dumps({'prop': name, 'shape': record['shape'], 'size': record['size'], **({'height': record['height'], 'lit': record['lit']} if sign else {'height': record['height']} if boxes else {}),
                           'folder': str(Path(args.output) / name)}), flush=True)
+        if boxes and blocks.mirrored(props[name]):
+            print(f'note: {name} states no rear: its back is its front mirrored. Where the front bears lettering, a logo or a screen, state the front as its "rear" '
+                  'too (a door, a banner), or "plain": "rear" on the box that bears it (a kiosk, a cabinet)', file=sys.stderr, flush=True)
 
 
 def ledger_path(args):
@@ -459,7 +462,7 @@ def command_check(args):
     require(args.kind == 'lights' or len(args.built) == 1, 'One built folder is checked at a time')
     modes = {'props': ('day', 'night', 'walk'), 'lights': ('night',), 'group': ('day', 'night', 'near', 'walk')}[args.kind]; mode = args.mode or modes[0]
     require(mode in modes, f'envkit check {args.kind} has no --mode {mode}: ' + ' or '.join(modes))
-    require(not getattr(args, 'target', None) or args.kind == 'group' or mode == 'walk', 'A --target is a place a group walk check sends a walker: check group --mode walk')
+    require(not getattr(args, 'target', None) or args.kind == 'group' or mode == 'walk', 'A --target is a place a walk check sends a walker: check group or props --mode walk')
     if args.kind == 'props' and mode == 'walk':
         require(len(args.model) == 1, 'One prop is walked into at a time')
         targets = {}

@@ -2116,7 +2116,30 @@ top, four legs, a shelf, what stands on them), and the floor scale and the sanit
 a side drawing more than 3% off its prop's measures is resized across to them (`-fitted`). The map console, the floor
 scale and the sanitizer stand got theirs later the same day (the Codex app's limit had run out) and were seen in the
 client again (b3k00). The seventeen were seen by day in the client on 2026-12-16 (front, rear and side; all runs exit
-0); the alcoves' sides are partly hidden in those captures by the next alcove's roof.
+0); the alcoves' sides are partly hidden in those captures by the next alcove's roof. A review of the batch on
+2026-12-16 (operator: "Review all for defects and fix them"; every prop of the forty seen afresh in the client from the
+front, the back and the side, by day and, the lit ones, by night) found that a prop of boxes with no rear elevation
+shows its front mirrored behind: HORIZON read backwards behind its billboard, and the floor scale, the sanitizer stand
+and the map console showed their screens on their backs, glowing. The front drawing of each of the 123 props that stood
+free with no rear elevation was then looked at, and 41 bear lettering, a logo or a screen. Things with two faces show
+their front again from behind, the front's picture stated as the rear elevation too (the doors and gates INT-1,
+AMBULANCE BAY 01, S-1, CHK-03, U-01, BAY 2, LAB A-3, 3K-12 and ELEVATORS, the sector banners, the RESTRICTED AREA
+barrier, the NABS site sign, the KE shield rack, the maintenance booth, the Horizon road case and display, the coat
+check and the ON AIR window), or block by block where the boxes do not lie the same mirrored or are things of their own
+(`"rear": "same"`: the Penrose banners, the six sector banners, which first showed each other's designs behind, the
+cashier's and the UCAS guard booths). Equipment with a back has it painted as a plain panel in its casing's colour,
+taken from its drawn sides or its front's rim (`"plain": "rear"`: the data, trade, lane-control, permit, fare, ticket
+and pay terminals, the UPS, the data vault, the sample fridge, the pod bank, the magazine shelf, the evidence cabinet,
+the Sioux wall sign, the PCC arm's cabinet, and the billboard's picture, the scale's head, the stand's head and the
+console's top), and what glows on them is kept to the front. The billboard's lettering now glows with its picture and
+its three floodlights glow and cast a light. `envkit built` names a prop it builds whose back is still its front
+mirrored. On the two-faced props what glows off the middle of the front glows mirrored behind (fourteen props' lit boxes
+stated for each face). Seen close by night, seven props lit painted trim, pale wall or rust about their lamps as hard
+rectangles, and their lit boxes were drawn in to the lamps off measured views (`envkit view --lit`): the maintenance
+booth (the pale panel under its tube; its light moved up to the tube), the audio booth (the pale panel at the foot of
+its window, the rusty top of its window frame), the elevator doors (the wall about their side lamps, the lintel; their
+light moved to the tube), the coat check (the yellow frame of its sign and its counter's yellow edge), the service
+bulkhead and the sealed checkpoint door (rust about their red lamps) and the service door (rust under its lamp).
 
 By night (operator, 2026-12-15: "make the screens and lamps glow at night and the screens should be animated"): the
 screens, lamps and indicator lights found on a prop's front elevation by their colour and brightness are its lit
@@ -2287,12 +2310,15 @@ and doubled by `envkit enlarge`. 270 credits; the shared ledger's cap was raised
 word and stands at 4,005 spent. The game set is `tools/envkit/sets/furnishings-game.json`. Sizes are the heights the
 box versions' drawings gave, read from the sheets' proportions and not measured against a character.
 
-By night thirteen glow: twelve by the colour of their own pictures (screens in cyan, the coffin sign in pink, the
-Warpdrive desk's strip in violet, the hostess podium's crescent in magenta), and four by their lamps, which also cast
+By night fourteen glow: twelve by the colour of their own pictures (screens in cyan, the coffin sign in pink, the
+Warpdrive desk's strips in violet, the hostess podium's crescent in magenta), and five by their lamps, which also cast
 a light where the lamp is (the check-in desk's and the podium's desk lamps, the inspection table's arm lamp, the sink
 station's two tubes; operator, 2026-12-16: "make the lamps on those four Meshy props glow"; boxes read off measured
-views, `envkit view`). The five without a screen, sign or lamp are dark (exam table, executive desk, gear bench, Apex
-desk, workbench). The screens of nine move (`docs/placeables/screen-motion.json`).
+views, `envkit view`; and the gear bench's tube, found dark in the review of the same day). The four without a screen,
+sign or lamp are dark (exam table, executive desk, Apex desk, workbench). The same review took the garbled lettering
+the generator drew on the back of the Apex desk off it and the scribbled pattern off the gear bench's end panels
+(`smooth`), and stated the Warpdrive desk's two pale strips by their own boxes: they were too pale to pass as neon and
+hardly glowed. The screens of nine move (`docs/placeables/screen-motion.json`).
 
 Checked in the client on 2026-12-16 by day from the front, the rear and the side beside a figure (`envkit check
 props`, four a run, all exit 0), and the thirteen lit ones by night from the front: screens, signs and lamps glow, nothing
