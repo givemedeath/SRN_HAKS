@@ -24,6 +24,7 @@ LOOPS = (np.radians(28), np.radians(82), np.radians(150), np.radians(180))  # ro
 # the trousers' belt loops cross a dress belt (the last, behind, once); `LOOP` their half width
 LOOP = 0.006
 DRESS_DARK = 35  # shades a dress belt's leather is drawn below the utility belt's: a brown row then reads chocolate, not khaki (`bib.LEATHER_DARK`)
+LOOP_SHADE = 84  # the trousers' loops over a dress belt, as the dress trousers are drawn (`tailor.DRESS_SHADE`)
 DRESS_DROP = 0.024  # metres a dress belt's middle lies below the waist's joint: on the trousers' waistband, the tucked shirt bloused over its top
 PIECES = ('reader', 'holder', 'bottles', 'towel')  # the street vendor's: the reader's pouch with the pack, the holder, its bottles, the towel
 OPENER = (np.radians(38), (0.028, 0.110, 0.003), 0.004, (0.020, 0.020, 0.004))  # a bottle opener on a ring: round the waist from the
@@ -280,7 +281,7 @@ def paint(points, roles, normals, marks, wear=0.5, opened=None):
         for at in LOOPS:
             loop = strap & (np.abs((turn - at) * np.hypot(points[:, 0] - centre[0], points[:, 1] - centre[1])) < LOOP)
             layer = np.where(loop, export.LAYERS['cloth2'], layer)
-            shade = np.where(loop, 150 + 8 * (texture.grain(points, 0.0012, seed=177) - 0.5), shade)
+            shade = np.where(loop, LOOP_SHADE + 8 * (texture.grain(points, 0.0012, seed=177) - 0.5), shade)
             height += 0.0011 * loop
     # each pouch: stitched round its front, its edges rubbed lighter, its flap's shade on its front, a snap
     for name in [name for name in ('reader', 'pack', 'holder') if name in marks['boxes']]:

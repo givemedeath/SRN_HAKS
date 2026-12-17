@@ -4,7 +4,7 @@
  "reference": "FRFZ corporate outfits concept sheet, panel 01 Wage Slave (SRN_Concept_Art/Metahumans/Clothing/10_outfits_corporate_01.png). Draft of 2026-12-16, written with the design before any build: the rows are first picks by eye (the shirt a light warm grey read at about (150, 140, 132), the tie near black, the trousers charcoal at about (62, 60, 62), the belt and shoes a worn brown at about (84, 62, 46), the buckle brass), to be replaced by the palette row nearest (CIE Lab) each colour over the shades the part's own tint texture draws its channel in, once the Human male is built, and revised after the client check. On the chest the shirt is the first cloth, the tie the second, the collar, button strip and pocket's edge the first leather (a spare channel, cloth) and the buttons the first metal; on the upper arms the sleeve the first cloth and its rolled end the first leather; the trousers the second cloth with their pocket bags in the first and the waistband's button in the first metal; on the shoes the upper the first leather, the sole the second, the laces the first cloth, the lining the second and the eyelets the first metal; on the belt part the strap the first leather and the buckle the first metal. Worn with the published badge lanyard, neck 2000.",
  "colours": {
   "cloth1": 124,
-  "cloth2": 23,
+  "cloth2": 60,
   "leather1": 131,
   "leather2": 65,
   "metal1": 75,
@@ -13,7 +13,7 @@
  "partColours": {
   "chest": {
    "cloth1": 124,
-   "cloth2": 23,
+   "cloth2": 60,
    "leather1": 124,
    "metal1": 75
   },
@@ -22,15 +22,15 @@
    "leather1": 124
   },
   "pelvis": {
-   "cloth2": 23,
+   "cloth2": 60,
    "cloth1": 23,
    "metal1": 75
   },
   "thigh": {
-   "cloth2": 23
+   "cloth2": 60
   },
   "shin": {
-   "cloth2": 23
+   "cloth2": 60
   },
   "foot": {
    "leather1": 131,
@@ -41,8 +41,13 @@
   },
   "belt": {
    "leather1": 131,
-   "cloth2": 23,
+   "cloth2": 60,
    "metal1": 21
+  },
+  "neck": {
+   "cloth1": 135,
+   "leather1": 131,
+   "metal2": 21
   }
  },
  "blueprints": [
@@ -50,7 +55,7 @@
    "resref": "srn_office",
    "name": "Office Worker's Outfit",
    "parts": {
-    "neck": 2000,
+    "neck": 5010,
     "chest": 5010,
     "belt": 5010,
     "pelvis": 5010,

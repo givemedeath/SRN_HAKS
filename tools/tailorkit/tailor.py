@@ -33,7 +33,7 @@ import numpy as np
 
 from tools.robes import mesh_ops
 
-from tools.armorkit import bake, bodyskin, export, lanyard, measure, reduce, registry, seams, split, texture
+from tools.armorkit import bake, bodyskin, export, lanyard, logo, measure, reduce, registry, seams, split, texture
 from tools.armorkit import ends as shaping  # armorkit's end shaping; `bake.ends` is the seam gate
 from tools.armorkit.registry import require
 
@@ -867,7 +867,7 @@ POCKET_HEM = 0.014  # metres a dress shirt's pocket is turned down at its top
 LEAF = (0.005, 0.046, 0.060, 0.092, 0.035)  # a pointed collar's leaf on the chest: metres out from the front's middle its
 # inner edge starts at the neckline, its point lies (out, and down from the neckline's front), and its outer edge ends
 # (out, and up from the neckline's front, where the neckline has risen round the neck)
-TIE_SHADE = 112  # a necktie's even shade, in the second cloth: low, so the darkest cloth row reads near black on it
+TIE_SHADE = 52  # a necktie's even shade, in the second cloth: low, so a grey row (cloth 60, the one neutral ramp) reads near black on it
 TIE = {'narrow': 0.034, 'wide': 0.074, 'point': 0.042, 'above': 0.024, 'off': 0.0035, 'thick': 0.003, 'ridge': 0.0015,
        'knot': (0.044, 0.030, 0.036, 0.010), 'neat': 0.004, 'loose': 0.030, 'hang': (0.5, 0.012), 'rows': 13}
 # metres: the blade's width under the knot and at its widest, its point's length, how far above the waist's joint its
@@ -1985,6 +1985,7 @@ def draped_parts(blender, made, bones, skin, rolled=False):
 
 
 TROUSER_SHADE = 160  # the trousers' even shade, in the second cloth
+DRESS_SHADE = 84  # dress trousers': low, so a neutral grey row reads charcoal (cloth 23, the darkest row, is blue: it read navy in the client, 2026-12-16)
 DERBY_SHADE = 78  # a derby shoe's leather, as the work boots': at 104 the brown rows read tan in the client (2026-12-16)
 SHOE_SHADE, SOLE_SHADE = 78, 60  # the boots' leather (dark: the reference's work boots, 2026-12-05) and their rubber soles
 
@@ -2029,12 +2030,12 @@ def paint_trousers(token, points, roles, normals, marks, legs, wear=0.5, opened=
     the back pockets in the first leather (a spare channel), no patches over the knees (user, 2026-12-06), copper
     rivets in the first metal, the folds at the crotch, behind the knee and stacked over the shoe, the hem, wear at the
     knees, the grime of a working day."""
-    shade = np.full(len(points), float(TROUSER_SHADE))
+    cut = marks.get('trousers') or {}
+    dress = cut.get('kind') == 'dress trousers'  # a fine wool: welt pockets behind, no rivets or cargo pockets, a pressed crease
+    shade = np.full(len(points), float(DRESS_SHADE if dress else TROUSER_SHADE))
     height = np.zeros(len(points))
     x, y, z = points[:, 0] - marks['x'], points[:, 1] - marks['y'], points[:, 2]
     front, back = normals[:, 1] > 0.3, normals[:, 1] < -0.3
-    cut = marks.get('trousers') or {}
-    dress = cut.get('kind') == 'dress trousers'  # a fine wool: welt pockets behind, no rivets or cargo pockets, a pressed crease
     weave = WOOL if dress else 1.0
     height += weave * 0.00014 * np.sin(2 * np.pi * (points @ np.array([0.6, 0.0, 0.8])) / 0.0017)
     shade += weave * (8 * (texture.grain(points, 0.0012, seed=63) - 0.5) + 6 * (texture.grain(points * np.array([1.0, 1.0, 0.15]), 0.0014, seed=65) - 0.5))
@@ -2675,7 +2676,12 @@ def run(output, body_pack, body_textures, number, xatlas, *, body='pmh0', game=N
                                                          skinned=garments['apron']['material'] == 'leather')
         variants[one['name']] = {'slot': 'belt', 'number': one['number'], 'model': variant_name, 'triangles': variant_triangles}
     cap_triangles, cap_failures = 0, []
-    if garments['neck'] is not None:
+    badged = garments['neck'] is not None and garments['neck']['kind'] == 'badge lanyard'
+    if badged:  # the outfit's own lanyard, laid on its own shirt and tie: the published one (neck 2000) lies on another
+        # chest, and lay hidden under the Human female's shirt (the office worker, client, 2026-12-16)
+        worn_chest = (np.asarray(parts['chest']['v'], float), np.asarray(parts['chest']['f'], int))
+        names['neck'], cap_triangles, cap_failures, notes['lanyard'], _ = lanyard.write(ascii_dir, written, body_pack, body_textures, body, number, bones, worn_chest, skin['neck'])
+    elif garments['neck'] is not None:
         names['neck'], cap_triangles, cap_failures = cap.write(xatlas, ascii_dir, written, body, number, headgear.envelope(body), bones, own('neck'), wear)
     failures, measures = gates(parts, laid, bones, body, contract, {token: name for token, name in names.items() if token in laid}, packs)
     measures['triangles'].update({**({'belt': belt_triangles} if 'belt' in names else {}), **({'neck': cap_triangles} if 'neck' in names else {})})
@@ -2687,9 +2693,10 @@ def run(output, body_pack, body_textures, number, xatlas, *, body='pmh0', game=N
     failures += [f'{name}: {pack} holds a model of that name' for name in skins for pack in packs if (Path(pack) / (name + '.mdl')).exists()]
     from tools.armorkit import robe
     for name in skins:  # the model tool's own check: a skin's bones and weights the game cannot bind
-        failures += [f'{name}: {reason}' for reason in robe.model_failures(ascii_dir / (name + '.mdl'), supermodels=Path(body_pack))]
+        found = lanyard.model_failures(ascii_dir / (name + '.mdl'), body_pack) if badged and name == names['neck'] else robe.model_failures(ascii_dir / (name + '.mdl'), supermodels=Path(body_pack))
+        failures += [f'{name}: {reason}' for reason in found]
     record = {'model': model, 'body': body, 'tier': TIER, 'number': number, 'models': names, 'built': 'tailor', 'drawn': True,
-              'variants': variants,
+              'variants': variants, **({'logo': logo.record()} if badged else {}),
               'gates': {'passed': not failures, 'failures': failures, **measures, 'made': notes,
                         'texels': {token: int(len(part['tint'][0])) for token, part in laid.items()}}}
     if game is not None:

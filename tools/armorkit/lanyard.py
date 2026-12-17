@@ -383,19 +383,11 @@ def joined(*meshes):
             np.concatenate([m[2] for m in meshes]), np.concatenate([m[3] for m in meshes]))
 
 
-def run(output, body_pack, body_textures, number, *, body='pmh0', outfit=None, packs=()):
-    """Build the lanyard for `body` over `outfit` = (pack folder, number), write and gate it: the record, also written
-    as `<output>/bake.json`. Without `outfit` it lies on the body's own chest. The model ships as the ASCII it is
-    written as (a skin the command-line compiler refuses), checked by the pinned model tool against the body pack."""
-    require(outfit is None or Path(outfit[0]).is_dir(), f'{outfit and outfit[0]} is no pack folder to fit over')
-    bones, skin = measure.body(body_pack, body)
-    require('neck' in skin and 'chest' in skin, f'{body_pack} holds no neck or chest part of {body}')
-    chest = skin['chest']
-    if outfit is not None:
-        path = Path(outfit[0]) / (registry.model_name(body, 'chest', outfit[1]) + '.mdl')
-        require(path.is_file(), f'{path} is no chest to fit over')
-        chest = measure.mesh(path.read_bytes(), path.stem, bones[seams.BONES['chest']])
-    made, (out, up), measures = build(bones, chest, skin['neck'])
+def write(ascii_dir, written, body_pack, body_textures, body, number, bones, chest, neck):
+    """The lanyard of `body` laid on `chest` ((vertices, faces), body space: the body's own, or what is worn) round
+    `neck`, written as the neck part `number` into `ascii_dir` (model and tint) and `written` (tint, maps, the logo's
+    material): (name, triangles, failures, measures, texels a side). The model is not yet in `written`."""
+    made, (out, up), measures = build(bones, chest, neck)
     piece = joined(made['strap'], made['clip'], made['card'])
     neck_skin = bodyskin.body_part(body_pack, body_textures, body, 'neck', bones)
     shades, layers = tint()
@@ -405,9 +397,6 @@ def run(output, body_pack, body_textures, number, *, body='pmh0', outfit=None, p
     neck_bone = np.asarray(bones['neck_g'], float)
     require(np.linalg.det(neck_bone[:3, :3]) > 0, name + ': a mirrored bone would turn the part inside out')
     to_part = lambda v, n: (export.to_bone(v, neck_bone), export.to_bone(n, neck_bone, direction=True))
-    ascii_dir, written = Path(output) / 'ascii', Path(output) / 'resources'
-    for folder in (ascii_dir, written):
-        folder.mkdir(parents=True, exist_ok=True)
     logo.write(written)
     neck_v, neck_n = to_part(neck_skin['v'], neck_skin['n'])
     piece_v, piece_n = to_part(piece[0], piece[3])
@@ -426,22 +415,44 @@ def run(output, body_pack, body_textures, number, *, body='pmh0', outfit=None, p
     failures += logo.node_failures(text, name + 'b', logo.MATERIAL, logo.STRIP)
     if triangles > BUDGET:
         failures.append(f'{triangles} triangles, over the budget of {BUDGET}')
+    return name, triangles, failures, measures, int(len(tinted[0]))
+
+
+def model_failures(path, body_pack):
+    """The model tool's own check of a written lanyard: a skin's bones and weights the game cannot bind. Every badge
+    names its material with no render hint, as the brassard's and the prints' do, which the client draws."""
+    from . import robe
+    name = Path(path).stem
+    return [reason for reason in robe.model_failures(path, supermodels=Path(body_pack)) if not reason.startswith(f'renderhint_consistency ({name}b)')]
+
+
+def run(output, body_pack, body_textures, number, *, body='pmh0', outfit=None, packs=()):
+    """Build the lanyard for `body` over `outfit` = (pack folder, number), write and gate it: the record, also written
+    as `<output>/bake.json`. Without `outfit` it lies on the body's own chest. The model ships as the ASCII it is
+    written as (a skin the command-line compiler refuses), checked by the pinned model tool against the body pack."""
+    require(outfit is None or Path(outfit[0]).is_dir(), f'{outfit and outfit[0]} is no pack folder to fit over')
+    bones, skin = measure.body(body_pack, body)
+    require('neck' in skin and 'chest' in skin, f'{body_pack} holds no neck or chest part of {body}')
+    chest = skin['chest']
+    if outfit is not None:
+        path = Path(outfit[0]) / (registry.model_name(body, 'chest', outfit[1]) + '.mdl')
+        require(path.is_file(), f'{path} is no chest to fit over')
+        chest = measure.mesh(path.read_bytes(), path.stem, bones[seams.BONES['chest']])
+    ascii_dir, written = Path(output) / 'ascii', Path(output) / 'resources'
+    for folder in (ascii_dir, written):
+        folder.mkdir(parents=True, exist_ok=True)
+    name, triangles, failures, measures, texels = write(ascii_dir, written, body_pack, body_textures, body, number, bones, chest, skin['neck'])
     failures += [f'{pack} holds a model of that name' for pack in packs if (Path(pack) / (name + '.mdl')).exists()]
     record = {'model': 'badge-lanyard', 'body': body, 'tier': 1, 'number': number, 'models': {'neck': name},
               'drawn': True,  # from no brief: a publication asks for none (`publish.survey`)
               'logo': logo.record(),
               'over': None if outfit is None else {'pack': Path(outfit[0]).name, 'number': outfit[1]},
               'gates': {'passed': not failures, 'failures': [f'{name}: {reason}' for reason in failures], 'triangles': triangles,
-                        'texels': int(len(tinted[0])), 'fit': measures}}
+                        'texels': texels, 'fit': measures}}
     # shipped as the ASCII model it was built as: the command-line compiler refuses a skin mesh (`robe.fixture_record`)
     shutil.copyfile(ascii_dir / (name + '.mdl'), written / (name + '.mdl'))
     record.update({'compiled': 0, 'ascii': ['neck']})
-    # the model tool's own check of the written model: a skin's bones and weights the game cannot bind
-    from . import robe
-    found = robe.model_failures(ascii_dir / (name + '.mdl'), supermodels=Path(body_pack))
-    # every badge names its material with no render hint, as the brassard's and the prints' do, which the client draws
-    found = [reason for reason in found if not reason.startswith(f'renderhint_consistency ({name}b)')]
-    record['gates']['failures'] += [f'{name}: {reason}' for reason in found]
+    record['gates']['failures'] += [f'{name}: {reason}' for reason in model_failures(ascii_dir / (name + '.mdl'), body_pack)]
     record['gates']['passed'] = not record['gates']['failures']
     (Path(output) / 'bake.json').write_text(json.dumps(record, indent=1) + '\n', encoding='utf-8', newline='\n')
     return record

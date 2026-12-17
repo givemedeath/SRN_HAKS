@@ -37,7 +37,7 @@
   "feet": {"kind": "derby shoes"},
   "apron": null,
   "belt": {"kind": "leather belt", "pieces": []},
-  "neck": null,
+  "neck": {"kind": "badge lanyard"},
   "robe": []
  },
  "variants": []

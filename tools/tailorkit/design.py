@@ -73,6 +73,7 @@ DEFAULTS = {
     },
     'neck': {
         'work cap': {},
+        'badge lanyard': {},  # the outfit's own badge lanyard (`armorkit.lanyard`), laid on its own shirt: the neck part of the outfit's number
     },
     'robe': {
         'puffer jacket': {'open': False},
