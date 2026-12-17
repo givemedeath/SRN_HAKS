@@ -10,8 +10,8 @@
     "projectileTarget": "sling (SR_NWN decisions D376-D378)"
   },
   "authorities": {
-    "docs/items/approved-weapons-v1.json": "51301a86776d858745609033aa6b0ad6e3a6102334d8adda52c204c427669008",
-    "docs/items/approved-weapon-waves-release-validation.json": "0bf43e08b5baf871dcb523267e15ff85edf9b978c427d785dec3fd7e45c2c546",
+    "docs/items/approved-weapons-v1.json": "faea0068191143ff9acf5724218115809a79a3bca469c98c48ba1f943d937354",
+    "docs/items/approved-weapon-waves-release-validation.json": "0fed99cb87854bc876523b63b68a9bb24737e8773e086bbbf5809992760f2c2a",
     "docs/items/firearm-grip-standard-v1.json": "e9fb2841225d3903fa01d4017875d2ddc87bac100a56be67ca54ced37ef79cd2",
     "docs/items/weapon-grip-standard-v1.json": "8d30d19ec7beb24ffc91946f1462148bce729becb391703815dcdc4b6a52f988",
     "PROVENANCE.md#approved-cougar-blades-and-colt-l36": "section record (srn_weapon, 2026-10-24)"
@@ -15704,7 +15704,7 @@
       "type": "mdl",
       "resourceType": 2002,
       "bytes": 1527320,
-      "sha256": "173f861125cdad7ff5cfc1f28dcdaf223d07a01afaf091386bc4c3126c1d74dc",
+      "sha256": "f1312e9ba5a39394f730bba1c6569447adc497e19a5fc3df81e97170a79b4b42",
       "pack": "srn_weapon",
       "item": "sr4-ares-s-iii-super-squirt-47faa946f6",
       "publicationSha256Match": true,
