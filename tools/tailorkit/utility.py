@@ -24,7 +24,7 @@ LOOPS = (np.radians(28), np.radians(82), np.radians(150), np.radians(180))  # ro
 # the trousers' belt loops cross a dress belt (the last, behind, once); `LOOP` their half width
 LOOP = 0.006
 DRESS_DARK = 35  # shades a dress belt's leather is drawn below the utility belt's: a brown row then reads chocolate, not khaki (`bib.LEATHER_DARK`)
-DRESS_DROP = 0.018  # metres a dress belt's middle lies below the waist's joint: on the trousers' waistband, the tucked shirt bloused over its top
+DRESS_DROP = 0.024  # metres a dress belt's middle lies below the waist's joint: on the trousers' waistband, the tucked shirt bloused over its top
 PIECES = ('reader', 'holder', 'bottles', 'towel')  # the street vendor's: the reader's pouch with the pack, the holder, its bottles, the towel
 OPENER = (np.radians(38), (0.028, 0.110, 0.003), 0.004, (0.020, 0.020, 0.004))  # a bottle opener on a ring: round the waist from the
 # front, its plate wide, long and thick, how far it hangs off what is under it, and its ring

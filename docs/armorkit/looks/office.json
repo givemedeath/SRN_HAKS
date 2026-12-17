@@ -63,6 +63,24 @@
     "shin": 5010,
     "foot": 5010
    }
+  },
+  {
+   "resref": "srn_office_plain",
+   "name": "Office Worker's Outfit, No Badge",
+   "parts": {
+    "neck": 1,
+    "chest": 5010,
+    "belt": 5010,
+    "pelvis": 5010,
+    "robe": 0,
+    "shoulder": 0,
+    "bicep": 5010,
+    "forearm": 1,
+    "hand": 1,
+    "thigh": 5010,
+    "shin": 5010,
+    "foot": 5010
+   }
   }
  ]
 }

@@ -2287,8 +2287,94 @@ def held_to_contract(parts, bones, body, contract, tier=None):
     return moved
 
 
+ISLAND = 12  # faces: fewer than this of one kind, cut off from the rest of their kind, are a hem line's stray patch
 TIDY = (12, 0.5, 0.014)  # rounds a hem line is evened along itself, how much of its move the faces beside it follow, and
 # metres the dome under it is drawn in from the line toward its own middle: the part under it then comes out at the line
+
+
+UNDER = (0.03, 10, 0.15)  # metres past a joint's plane, inside the part over it, a cap's stray points are drawn toward; the
+# halvings their way is found in; and how much further than found they go
+
+
+SIGHTS = _unit(np.array([(x, y, z) for x in (-1, 0, 1) for y in (-1, 0, 1) for z in (-1, 0, 1) if (x, y, z) != (0, 0, 0)], float))
+
+
+def shut_in(points, vertices, faces, most_open=2):
+    """Per point, whether a surface shuts it in: looked out from along `SIGHTS` (26 ways), no more than `most_open` of
+    them see past it. The winding number tells this of a closed solid only; the Human female's pelvis is a hollow
+    shell with open edges (its winding number is 0 inside it), and a garment cut from it is one too."""
+    points = np.asarray(points, float)
+    origins = np.repeat(points, len(SIGHTS), axis=0)
+    distance, _ = lanyard.hits(origins, np.tile(SIGHTS, (len(points), 1)), np.asarray(vertices, float), np.asarray(faces, int))
+    seen = np.isfinite(distance).reshape(len(points), len(SIGHTS))
+    return (~seen).sum(axis=1) <= most_open
+
+
+def drawn_under(part, over, point, normal):
+    """`part` (changed in place) with every point of its cap that lies outside the garment part `over` ((vertices,
+    faces), a closed solid) drawn in under it: how many were. A cap is the under end's closing, hidden inside the part
+    over it; the Human female's thighs' caps lay half outside her trousers' seat, facets of them showing along its hem
+    (the office worker, 2026-12-16; under an apron they were never seen). Each stray point goes toward a point
+    `UNDER[0]` past the joint's plane inside `over`, only as far as it takes to be inside."""
+    v = np.array(part['v'], float)
+    cap = np.unique(np.asarray(part['f'], int)[np.asarray(part['role']) == ROLES.index('cap')])
+    if not len(cap):
+        return 0
+    over_v, over_f = np.asarray(over[0], float), np.asarray(over[1], int)
+    stray = cap[~shut_in(v[cap], over_v, over_f)]
+    if not len(stray):
+        return 0
+    way = (np.asarray(point, float) - UNDER[0] * seams.unit(normal)) - v[stray]
+    low, high = np.zeros(len(stray)), np.ones(len(stray))
+    for _ in range(UNDER[1]):
+        middle = (low + high) / 2
+        inside = shut_in(v[stray] + middle[:, None] * way, over_v, over_f)
+        low, high = np.where(inside, low, middle), np.where(inside, middle, high)
+    v[stray] += np.minimum(high + UNDER[2], 1.0)[:, None] * way
+    part['v'] = v
+    return int(len(stray))
+
+
+def one_line(welded, role):
+    """`role` (per face) with a part's shell and domes told apart along one line each: a patch of fewer than `ISLAND`
+    faces of the one kind that no edge joins to the rest of its kind is given to the other (the Human female's seat had
+    patches of dome above her hips' line: drawn in, they were windows onto the thigh under them), and a face with two
+    of its three neighbours of the other kind, a tooth of the line, likewise. `welded` is each face's corners' places."""
+    role = np.array(role)
+    shell, dome = ROLES.index('shell'), ROLES.index('dome')
+    both = np.flatnonzero(np.isin(role, (shell, dome)))
+    by_edge = {}
+    for k in both:
+        a, b, c = welded[k]
+        for edge in ((a, b), (b, c), (c, a)):
+            by_edge.setdefault((min(edge), max(edge)), []).append(k)
+    pairs = np.array([faces for faces in by_edge.values() if len(faces) == 2], int).reshape(-1, 2)
+
+    def patches(kind):  # (label per face, size per label) of the faces of `kind`, joined across shared edges
+        label = np.arange(len(role))
+        joined = pairs[(role[pairs] == kind).all(axis=1)]
+        for _ in range(4096):
+            was = label.copy()
+            low = np.minimum(label[joined[:, 0]], label[joined[:, 1]])
+            np.minimum.at(label, joined[:, 0], low)
+            np.minimum.at(label, joined[:, 1], low)
+            label = label[label]
+            if (label == was).all():
+                break
+        return label, np.bincount(label, minlength=len(role))
+    for _ in range(3):
+        for kind, other in ((dome, shell), (shell, dome)):
+            label, size = patches(kind)
+            role[(role == kind) & (size[label] < ISLAND)] = other
+        across = np.zeros(len(role), int)  # per face, its neighbours of the other kind
+        differ = role[pairs[:, 0]] != role[pairs[:, 1]]
+        np.add.at(across, pairs[differ, 0], 1)
+        np.add.at(across, pairs[differ, 1], 1)
+        teeth = np.isin(role, (shell, dome)) & (across >= 2)
+        if not teeth.any():
+            break
+        role[teeth] = np.where(role[teeth] == shell, dome, shell)
+    return role
 
 
 def tidied(part, rounds=TIDY[0], follow=TIDY[1]):
@@ -2301,8 +2387,9 @@ def tidied(part, rounds=TIDY[0], follow=TIDY[1]):
     dome's other points are then drawn in toward its middle by `TIDY[2]` (half their way at the most): the part under
     it passed through the dome's shallow rise in a second ragged line beside the first."""
     v = np.array(part['v'], float)
-    f, role = np.asarray(part['f'], int), np.asarray(part['role'])
+    f = np.asarray(part['f'], int)
     place = mesh_ops.weld_ids(v, split.WELD)
+    part['role'] = role = one_line(place[f], np.array(part['role']))
     edges = lambda faces: {tuple(pair) for pair in np.sort(place[faces][:, [0, 1, 1, 2, 2, 0]].reshape(-1, 2), axis=1).tolist() if pair[0] != pair[1]}
     line = edges(f[role == ROLES.index('shell')]) & edges(f[role == ROLES.index('dome')])
     if not line:
@@ -2316,10 +2403,13 @@ def tidied(part, rounds=TIDY[0], follow=TIDY[1]):
     first[place[::-1]] = np.arange(len(place))[::-1]
     at = v[first].copy()
     before = at.copy()
-    chosen = np.array([p for p, others in beside.items() if len(others) == 2], int)
-    pair = np.array([beside[p] for p in chosen], int).reshape(-1, 2)
-    for _ in range(rounds):
-        at[chosen] = (at[pair[:, 0]] + 2 * at[chosen] + at[pair[:, 1]]) / 4
+    ends = np.array([(p, other) for p, others in beside.items() for other in others], int)
+    shares = np.bincount(ends[:, 0], minlength=count).astype(float)
+    on = shares > 0
+    for _ in range(rounds):  # each point of the line between its neighbours along it, however many meet there
+        total = np.zeros((count, 3))
+        np.add.at(total, ends[:, 0], at[ends[:, 1]])
+        at[on] = (at[on] + total[on] / shares[on, None]) / 2
     moved = at - before
     on_line = np.zeros(count, bool)
     on_line[list(beside)] = True
@@ -2454,6 +2544,8 @@ def run(output, body_pack, body_textures, number, xatlas, *, body='pmh0', game=N
     aproned = garments['apron'] is not None  # without one (the office worker), the belt slot holds a dress belt alone, or nothing
     if not aproned:  # the shirt's hem and the trousers' seat are seen: their lines evened (`tidied`)
         notes['tidied'] = {token: tidied(parts[token]) for token in ('chest', 'pelvis')}
+        seat = (parts['pelvis']['v'], parts['pelvis']['f'])  # and each thigh's top is under the seat (`drawn_under`)
+        notes['drawn under'] = {token: drawn_under(parts[token], seat, *seams.plane(bones, 'hip', token[-1])) for token in ('legl', 'legr')}
     notes['held'] = held_to_contract(parts, bones, body, contract)  # every end as the seam gate reads it, last
     marks = {**landmarks(bones), 'shirt': shirt_cut, 'forearms': garments['forearms'] if garments['forearms']['kind'] != 'bare' else None,
              'trousers': garments['trousers'], 'feet': garments['feet']}
