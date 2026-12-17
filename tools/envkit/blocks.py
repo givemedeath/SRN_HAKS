@@ -45,7 +45,9 @@ drawing: an elevation with an alpha channel is seen through where its picture is
 the colour map is then written with one, which the converter keeps (user, 2026-12-17, of the white first left
 between a cell door's bars and then painted dark: "shouldn't in between the bars be transparent?"). The colour under
 a gap is still drawn dark, as a filtered edge blends towards it. White that a drawing leaves inside the prop is
-painted as it is drawn, white: `built` names a box whose front is more than `WHITE` plain white.
+painted as it is drawn, white: `built` names a box whose front is more than `WHITE` plain white (`PALE` and up, so the
+off-white of a `-filled` drawing too). Only what is see-through inside the prop's outline is a gap: the ground of a
+drawing on no ground at all is filled as any ground under a box is.
 
 The boxes need not fill the elevation: what stands on a desk may be left as paint, or left out. The prop is then as
 high as its boxes (`stands`), not as its elevation, and that is the height its game set states: the converter scales
@@ -67,6 +69,7 @@ BACKGROUND = 0.12  # the most of a face that may be its elevation's background: 
 ELEVATIONS = ('front', 'side', 'rear', 'top')
 MOST = 40  # boxes in one prop
 WHITE = 0.05  # the share of a box's front that may be plain white before `built` names the box: white between bars, rails and rings came out as white panels on fourteen props
+PALE = 0.86  # how light a plain texel counts as white: a `-filled` drawing has its white at 226 of 255, and its bars stood on that (review, 2026-12-17)
 
 
 def _quad(image, face):
@@ -185,7 +188,7 @@ def _back(front, sides, wide, high):
 
 def maps(spec, pictures, name='prop', holes=None, white=None):
     """{base_color, metallic, roughness, normal} as SIZE-square arrays (0-1). pictures: {elevation: PIL image}.
-    holes: {elevation: its alpha channel, an L image}; where one is see-through so is every face painted from it, and
+    holes: {elevation: its alpha channel, an L image, solid over the drawing's ground}; where one is see-through so is every face painted from it, and
     the colour map then has a fourth channel. white: a list that takes (box, share) of each box whose front is more
     than WHITE plain white."""
     from PIL import Image
@@ -221,8 +224,8 @@ def maps(spec, pictures, name='prop', holes=None, white=None):
         _, _, wide, high = spots[(index, 'front')]
         front, past = part('front', left, top, right, bottom, wide, high)
         require(past <= BACKGROUND, f"{name}: block {index} lies {past:.0%} on the front elevation's ground; move it onto the prop")
-        plain = float(((front.min(axis=2) >= 0.955) & (front.max(axis=2) - front.min(axis=2) <= 0.055)).mean())
-        if white is not None and plain > WHITE:
+        plain = float(((front.min(axis=2) >= PALE) & (front.max(axis=2) - front.min(axis=2) <= 0.063)).mean())
+        if white is not None and plain > WHITE and block.get('plain') is not True:  # a box painted plain shows none of its part of the elevation
             white.append((index, round(plain, 2)))
         painted = {'front': front}; ahead = gap('front', left, top, right, bottom, wide, high); opened = {'front': ahead}
         painted['rear'] = part('rear', 1 - right, top, 1 - left, bottom, wide, high)[0] if 'rear' in pictures else front[:, ::-1]
@@ -318,6 +321,8 @@ def build(name, spec, references, output):
     read = {key: Image.open(path) for key, path in sources.items()}; pictures = {key: one.convert('RGB') for key, one in read.items()}
     # A drawing that is see-through somewhere: its alpha channel says where (palette pictures are read as RGBA).
     alphas = {key: one.convert('RGBA').getchannel('A') for key, one in read.items() if one.mode in ('RGBA', 'LA') or 'transparency' in one.info}
+    # Within the prop's outline only: a cut-out picture's own ground under a box's edge is no gap, and is filled as `maps` fills any ground (review, 2026-12-17).
+    alphas = {key: Image.fromarray(np.where(local.subject(pictures[key]), np.asarray(alpha), 255).astype(np.uint8), 'L') for key, alpha in alphas.items() if alpha.getextrema()[0] < 128}
     holes = {key: alpha for key, alpha in alphas.items() if alpha.getextrema()[0] < 128}; pale = []
     with fresh(output) as folder:
         track.write_glb(folder / 'model.glb', *mesh(spec))

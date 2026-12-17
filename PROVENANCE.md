@@ -2092,7 +2092,7 @@ they had stood on white panels, review of PR 270; and, of a look through all 144
 same day, the banner plinth, the shield rack, the track barrier, the privacy divider, the two green screens, the two
 curtains and the sealed gate); a `-dark` picture has them painted dark instead (the drum rack, 0.8 m deep, and the
 supply shelving, where a gap is shadow); the fourteen were seen in the client from the front and behind, the lit
-ones by night too (fixtures r4d01, r4n00, r6a00, r6a01, r6b00, r6n01, r7a01, r7n00), and glass was left painted; the
+ones by night too (fixtures r4d01, r4n00, r6a00, r6a01, r6b00, r6n01, r7a01, r7n00; the drum rack as it ships, dark, in r3d02: r4d01 shows a see-through trial of it that was dropped), and glass was left painted; the
 two Street Doc curtains and the Coffin Hotel privacy divider are walked through and stand 3.04 m (user, 2026-12-17:
 "curtain props need to be able to be walked through", "they should be at least 0.9 x troll height", for which they
 were first made 2.5 m, then "go ahead and make them 1.1 x male troll height", the Troll male standing 2.7627 m): a

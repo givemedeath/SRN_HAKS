@@ -41,6 +41,28 @@ def _generated(root, model):
     return source, {key: source / f'texture_0_{key}.png' for key in local.MAPS}
 
 
+def _cut_as_built(name, source, maps):
+    """Refuse a generated model whose colour picture is see-through in places unless its build says it was cut so.
+
+    The converter keeps a picture's own see-through texels (`convert.open_texels`): a prop of boxes brings the gaps
+    between its bars that way and its record states it (`built.json`, `open`). A generator's picture with an alpha
+    channel states nothing, and would ship with holes where before its alpha was dropped (review, 2026-12-17)."""
+    from PIL import Image
+    from . import convert
+    picture = maps.get('base_color')
+    if picture is None or not Path(picture).is_file():
+        return
+    try:
+        with Image.open(picture) as image:
+            cut = convert.open_texels(image) is not None
+    except OSError:  # no picture a reader knows: the converter says so itself
+        return
+    record = Path(source) / 'built.json'
+    said = record.is_file() and bool(json.loads(record.read_text(encoding='utf-8')).get('open'))
+    require(not cut or said, f'{name}: its colour picture ({picture}) is see-through in places and its build record does not say it was cut (built.json `open`, '
+            'as `envkit built` leaves it for a prop of boxes with gaps cut out of its drawing). Flatten the picture, or build the prop with its gaps cut')
+
+
 def _crunch():
     from tools import shared_tools
     return shared_tools.resolve_tool('crunch', Path(__file__).resolve().parents[2])['path']
@@ -122,7 +144,7 @@ def command_game(args):
     require(not unknown, 'Unknown models: ' + ', '.join(unknown))
     crunch = _crunch()
     for name in args.model or list(models):
-        model = models[name]; source, maps = _generated(args.root, model)
+        model = models[name]; source, maps = _generated(args.root, model); _cut_as_built(name, source, maps)
         # A model that shows another's pictures (`skin`) is held to it here, and so is one whose pictures others show:
         # pictures that differ would ship as the other's, whichever of the two is converted (review, 2026-12-08).
         for partner in [model['skin']] if 'skin' in model else [one for one, said in models.items() if said.get('skin') == name]:
@@ -171,7 +193,7 @@ def command_tiles(args):
 
     def shaped(name):
         """A model of the set as finished, its maps and its picture for the area map (as retouched, which `skin` still has to write)."""
-        one = models[name]; source, maps = _generated(args.root, one)
+        one = models[name]; source, maps = _generated(args.root, one); _cut_as_built(name, source, maps)
         made = convert.shape(source / 'model.glb', maps, height=one['height'], colour=one.get('colour', 1024), sign_tilt=one.get('signTilt'),
                              lit=one.get('lit'), halo=one.get('halo'), lift=one.get('lift', 0.0), sight=False, **_retouching(one))
         if made['colour'] is not None:
@@ -290,6 +312,9 @@ def command_built(args):
         if boxes and record.get('white'):
             print(f'note: {name} is plain white over much of the front of ' + ', '.join(f'box {index} ({share:.0%})' for index, share in record['white'].items()) + ': white inside a prop is painted as drawn. '
                   'Where it is the gap between bars, braces or mesh, cut it out of the drawing (an alpha channel) with dark colour under it', file=sys.stderr, flush=True)
+        if boxes and 'front' in record.get('open', []) and 'rear' in props[name] and 'rear' not in record['open']:
+            print(f'note: {name} is cut open in its front drawing and not in its rear one: it is seen through from the front and shows a panel from behind. '
+                  'Cut the same gaps out of the rear drawing', file=sys.stderr, flush=True)
 
 
 def ledger_path(args):

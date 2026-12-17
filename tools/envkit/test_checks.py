@@ -112,6 +112,27 @@ class CheckTests(unittest.TestCase):
             paint('b', 2); run('ek_a', 'four'); run('ek_b', 'four')
             (Path(folder) / 'bar' / 'b' / 'texture_0_normal.png').unlink(); run('ek_a', 'five')  # one not built yet is held to it when it is converted
 
+    def test_a_see_through_picture_is_converted_only_where_its_build_says_it_was_cut(self):
+        """The converter keeps a picture's own see-through texels, for the gaps cut between a built prop's bars; a
+        generator's picture with an alpha channel would ship with holes unasked (review, 2026-12-17)."""
+        import json, tempfile
+        from pathlib import Path
+        from PIL import Image
+        from . import __main__ as command
+        with tempfile.TemporaryDirectory() as folder:
+            folder = Path(folder); maps = {'base_color': folder / 'texture_0_base_color.png'}
+            command._cut_as_built('ek_a', folder, {}); command._cut_as_built('ek_a', folder, maps)  # no picture yet: the converter says so itself
+            maps['base_color'].write_bytes(b'no picture'); command._cut_as_built('ek_a', folder, maps)  # nor one a reader knows
+            Image.new('RGB', (8, 8), (90, 90, 90)).save(maps['base_color']); command._cut_as_built('ek_a', folder, maps)
+            Image.new('RGBA', (8, 8), (90, 90, 90, 255)).save(maps['base_color']); command._cut_as_built('ek_a', folder, maps)  # an alpha channel that hides nothing
+            holed = Image.new('RGBA', (8, 8), (90, 90, 90, 255)); holed.putpixel((3, 3), (0, 0, 0, 0)); holed.save(maps['base_color'])
+            with self.assertRaisesRegex(ValueError, 'see-through in places'):
+                command._cut_as_built('ek_a', folder, maps)
+            (folder / 'built.json').write_text(json.dumps({'kind': 'envkit-blocks'}), encoding='utf-8')
+            with self.assertRaisesRegex(ValueError, 'see-through in places'):
+                command._cut_as_built('ek_a', folder, maps)
+            (folder / 'built.json').write_text(json.dumps({'kind': 'envkit-blocks', 'open': ['front']}), encoding='utf-8'); command._cut_as_built('ek_a', folder, maps)
+
     def test_a_slab_left_a_block_is_noted_until_its_set_says_which_it_is(self):
         """The Talismonger ritual circle (2026-12-04) was packed as a block: `envkit game` says so beside its report."""
         import contextlib, io, json, tempfile

@@ -142,10 +142,17 @@ class BlocksTests(unittest.TestCase):
             scratch = Path(scratch); frame(scratch / 'arch.png')
             record = blocks.build('arch', SPEC, scratch, scratch / 'solid')
             self.assertNotIn('open', record); self.assertNotIn('white', record)
-            self.assertEqual(Image.open(scratch / 'solid' / 'texture_0_base_color.png').mode, 'RGB')
-            image = Image.open(scratch / 'arch.png').convert('RGBA'); ImageDraw.Draw(image).rectangle([60, 300, 159, 699], fill=(20, 20, 24, 0)); image.save(scratch / 'arch.png')  # a gap in the blue post
+            def mode(folder):
+                with Image.open(scratch / folder / 'texture_0_base_color.png') as picture:
+                    return picture.mode
+            self.assertEqual(mode('solid'), 'RGB')
+            with Image.open(scratch / 'arch.png') as first:
+                drawn = first.convert('RGB')
+            image = drawn.convert('RGBA'); ImageDraw.Draw(image).rectangle([60, 300, 159, 699], fill=(20, 20, 24, 0)); image.save(scratch / 'arch.png')  # a gap in the blue post
             record = blocks.build('arch', SPEC, scratch, scratch / 'out'); self.assertEqual(record['open'], ['front'])
-            shown = Image.open(scratch / 'out' / 'texture_0_base_color.png'); self.assertEqual(shown.mode, 'RGBA'); alpha = np.asarray(shown)[..., 3]; spots, _ = blocks.layout(SPEC)
+            with Image.open(scratch / 'out' / 'texture_0_base_color.png') as picture:
+                self.assertEqual(picture.mode, 'RGBA'); shown = picture.copy()
+            alpha = np.asarray(shown)[..., 3]; spots, _ = blocks.layout(SPEC)
             at = lambda key, across, down: alpha[spots[key][1] + int(spots[key][3] * down), spots[key][0] + int(spots[key][2] * across)]
             self.assertEqual((at((0, 'front'), 0.5, 0.45), at((0, 'front'), 0.5, 0.1), at((0, 'front'), 0.95, 0.45)), (0, 255, 255))  # the gap, the post above it and beside it
             self.assertEqual((at((0, 'rear'), 0.5, 0.45), at((0, 'rear'), 0.05, 0.45)), (0, 255))  # mirrored behind
@@ -153,11 +160,20 @@ class BlocksTests(unittest.TestCase):
             x, y, wide, high = spots[(0, 'front')]; self.assertLess(np.asarray(shown)[y + int(high * 0.45), x + wide // 2, :3].max(), 40)  # dark under the gap
             # One with a rear of its own, or a plain box, is cut only where its own picture is.
             plain = blocks.build('arch', {**SPEC, 'blocks': [{**SPEC['blocks'][0], 'plain': True}, *SPEC['blocks'][1:]]}, scratch, scratch / 'plain')
-            self.assertEqual(Image.open(scratch / 'plain' / 'texture_0_base_color.png').mode, 'RGB'); self.assertEqual(plain['open'], ['front'])
-            # White left inside the prop is painted white, and the build says which box.
-            image = Image.open(scratch / 'arch.png').convert('RGB'); ImageDraw.Draw(image).rectangle([60, 300, 159, 699], fill='white'); image.save(scratch / 'arch.png')
-            record = blocks.build('arch', SPEC, scratch, scratch / 'white')
-            self.assertEqual(list(record['white']), [0]); self.assertGreater(record['white'][0], blocks.WHITE)
+            self.assertEqual(mode('plain'), 'RGB'); self.assertEqual(plain['open'], ['front'])
+            # A drawing on no ground at all (a cut-out picture) is not seen through where a box lies on its ground:
+            # that is filled, as it is on a white ground (review, 2026-12-17).
+            ground = np.asarray(blocks.local.subject(drawn)); cut = np.dstack([np.asarray(drawn), np.where(ground, 255, 0).astype(np.uint8)])
+            Image.fromarray(cut, 'RGBA').save(scratch / 'arch.png')
+            self.assertNotIn('open', blocks.build('arch', SPEC, scratch, scratch / 'cutout')); self.assertEqual(mode('cutout'), 'RGB')
+            # White left inside the prop is painted white, and the build says which box: the off-white of a `-filled`
+            # drawing too (226 of 255, which a first threshold of 243 did not see; review, 2026-12-17), and not a box
+            # whose front is painted plain.
+            for name, fill in (('white', 'white'), ('filled', (226, 226, 226))):
+                image = drawn.copy(); ImageDraw.Draw(image).rectangle([60, 300, 159, 699], fill=fill); image.save(scratch / 'arch.png')
+                record = blocks.build('arch', SPEC, scratch, scratch / name)
+                self.assertEqual(list(record['white']), [0], name); self.assertGreater(record['white'][0], blocks.WHITE)
+            self.assertNotIn('white', blocks.build('arch', {**SPEC, 'blocks': [{**SPEC['blocks'][0], 'plain': True}, *SPEC['blocks'][1:]]}, scratch, scratch / 'plainwhite'))
 
     def test_the_shipped_props_show_no_lettering_or_screen_mirrored_behind(self):
         # A lit part of a prop built of boxes with no rear elevation is a screen, a sign or a lamp: what glows lies on
@@ -231,10 +247,8 @@ class BlocksTests(unittest.TestCase):
         sets = Path(blocks.__file__).with_name('sets'); models = json.loads((sets / 'blocks-game.json').read_text(encoding='utf-8'))['models']
         curtains = {name: model for name, model in models.items() if any(word in model['placeable']['label'] for word in ('Curtain', 'Privacy Divider'))}
         self.assertGreaterEqual(len(curtains), 3)
-        props = json.loads((sets / 'blocks-built.json').read_text(encoding='utf-8'))['props']
         for name, model in curtains.items():
             self.assertGreaterEqual(model['height'], 1.1 * 2.7627, name)
-            length, depth, _ = props[model['source'].split('/', 1)[1]]['size']
             self.assertTrue(model.get('blocks'), name)
             for corners in model['blocks']:  # a post: no block is wider than a hand's breadth either way
                 xs, ys = [x for x, _ in corners], [y for _, y in corners]
