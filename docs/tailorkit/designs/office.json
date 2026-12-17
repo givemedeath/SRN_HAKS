@@ -8,7 +8,7 @@
   "panel": "01 Wage Slave (Cubicle / Entry Level)",
   "file": "SRN_Concept_Art/Metahumans/Clothing/10_outfits_corporate_01.png",
   "sha256": "f33af60589cc82da69e6273240d5efd72f541d6f43e013f478e0c3738e066f46",
-  "note": "Read by Claude on 2026-12-16; set office 5010 of docs/armorkit/starter-outfits.md. Approved by the user as drafted on 2026-12-16, with the belt a piece of its own on the belt slot and the outfit in a pack of its own, srn_office (srn_vendor stood at 1.59 GB)."
+  "note": "Read by Claude on 2026-12-16; set office 5010 of docs/armorkit/starter-outfits.md. Approved by the user as drafted on 2026-12-16, with the belt a piece of its own on the belt slot and the outfit in a pack of its own, srn_office (srn_vendor stood at 1.59 GB). Its look on the two Human bodies approved by the user on 2026-12-17."
  },
  "look": "docs/armorkit/looks/office.json",
  "wear": 0.3,
@@ -19,7 +19,7 @@
   "Trousers: charcoal wool dress trousers, straight legs with a pressed crease, slant front pockets, welt pockets behind; no rivets or patch pockets.",
   "Belt: a brown leather belt with a brass frame buckle, a piece of its own on the belt slot at the outfit's number (user, 2026-11-24: the belt is a separate part); the trousers carry its loops.",
   "Shoes: worn brown leather derby shoes, laced, on a thin sole with a low heel.",
-  "The lanyard and badge are the published neck 2000, worn by the blueprint. The shoulder bag is left out. No cap, no jacket."
+  "The lanyard and badge are a neck part of the outfit's own, 5010 (2026-12-16, after the client check, when the user asked for the defects fixed: the published neck 2000 lay under the shirt and tie on the Human female); the blueprint `srn_office_plain` wears the outfit without it. The shoulder bag is left out. No cap, no jacket."
  ],
  "garments": {
   "shirt": {
