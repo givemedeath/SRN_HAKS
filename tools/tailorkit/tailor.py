@@ -1904,6 +1904,45 @@ def bridged(points, faces, chosen, low, high):
     return shell[place]
 
 
+THROWN = ((-0.04, 0.015), (-0.10, 0.03), 2, 12)  # (metres from the shoulders' height, the most a shirt's point falls there),
+# at the yoke and at the chest, between them in between; the rings round a thrown point evened with it, and the rounds
+
+
+def unthrown(cut, fallen, faces, shoulder, limits=THROWN):
+    """(points, how many were thrown): a shirt as it fell, with every point that moved further than cloth falls there
+    (`THROWN`: on the shoulders it lies on the body and hardly moves; the Human male's moves 1.2 cm at the most, 2.5 cm
+    below them) back where it was cut, and the points round it eased between it and the rest. The Human female's shirt
+    starts in and on her shoulders' tops (the c8 trapezius slope) and the fall threw it up to 6 cm, into spikes beside
+    the collar (the office worker, client, 2026-12-16); lifting it clear first, or holding it there, moved the spikes."""
+    cut, fallen, faces = np.asarray(cut, float), np.array(fallen, float), np.asarray(faces, int)
+    (high, least), (low, most), rings, rounds = limits
+    limit = np.interp(cut[:, 2] - shoulder, [low, high], [most, least])
+    place = mesh_ops.weld_ids(cut, split.WELD)
+    count = int(place.max()) + 1
+    thrown = np.zeros(count, bool)
+    thrown[place[(np.linalg.norm(fallen - cut, axis=1) > limit) & (cut[:, 2] - shoulder > low)]] = True
+    if not thrown.any():
+        return fallen, 0
+    first = np.zeros(count, int)
+    first[place[::-1]] = np.arange(len(place))[::-1]
+    ends = np.unique(np.concatenate([place[faces[:, [0, 1]]], place[faces[:, [1, 2]]], place[faces[:, [2, 0]]]]), axis=0)
+    ends = np.concatenate([ends, ends[:, ::-1]])
+    eased = thrown.copy()
+    for _ in range(rings):
+        eased[ends[eased[ends[:, 0]], 1]] = True
+    way = (fallen - cut)[first]
+    way[thrown] = 0.0
+    free = eased & ~thrown
+    shares = np.maximum(np.bincount(ends[:, 0], minlength=count), 1)[:, None]
+    for _ in range(rounds):  # the ring between: each point's move the mean of its neighbours'
+        total = np.zeros((count, 3))
+        np.add.at(total, ends[:, 0], way[ends[:, 1]])
+        way[free] = (total / shares)[free]
+    out = fallen.copy()
+    out[eased[place]] = (cut + way[place])[eased[place]]
+    return out, int(thrown.sum())
+
+
 def draped_parts(blender, made, bones, skin, rolled=False):
     """The garment parts of `made` named in `DRAPED` let fall as cloth in Blender (`drape`), each over the body's own
     part under it, in place: what moved, in metres at the most, by part. `rolled`: a sleeve's roll and hem are held as
@@ -1918,6 +1957,7 @@ def draped_parts(blender, made, bones, skin, rolled=False):
         slot, grow, kept, rest = DRAPED[stem]
         part = made[token]
         v = part['v']
+        collider = (np.asarray(skin[token][0], float), np.asarray(skin[token][1], int))
         if stem == 'chest':  # the shirt wrapped round the trunk's hollows first: no muscle shows through cloth
             waist = float(np.asarray(bones['belt_g'])[2, 3])
             shoulder = min(float(np.asarray(bones[k])[2, 3]) for k in ('lbicep_g', 'rbicep_g'))
@@ -1932,10 +1972,12 @@ def draped_parts(blender, made, bones, skin, rolled=False):
             if len(ends):
                 t = np.clip((down[ends].min() - down) / ROLL_HOLD, 0.0, 1.0)
                 pins = np.maximum(pins, 1.0 - t * t * (3 - 2 * t))
-        parts[token] = {'v': v, 'f': part['f'], 'grow': grow, 'pins': pins, 'rest': rest,
-                        'colliders': [(np.asarray(skin[token][0], float), np.asarray(skin[token][1], int))]}
+        parts[token] = {'v': v, 'f': part['f'], 'grow': grow, 'pins': pins, 'rest': rest, 'colliders': [collider]}
     fallen = drape.drape(blender, parts)
-    moved = {}
+    if 'chest' in fallen:  # cloth lying on the shoulders has nowhere to fall: what moved far there was thrown (`unthrown`)
+        shoulder = min(float(np.asarray(bones[k])[2, 3]) for k in ('lbicep_g', 'rbicep_g'))
+        fallen['chest'], thrown = unthrown(made['chest']['v'], fallen['chest'], made['chest']['f'], shoulder)
+    moved = {'chest thrown': thrown} if 'chest' in fallen and thrown else {}
     for token, points in fallen.items():
         moved[token] = round(float(np.abs(points - made[token]['v']).max()), 4)
         made[token]['v'] = points
