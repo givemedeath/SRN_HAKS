@@ -185,6 +185,11 @@
       "CompileModels": false
     },
     {
+      "Name": "srn_office",
+      "Path": "./srn_office/",
+      "CompileModels": false
+    },
+    {
       "Name": "srn_head",
       "Path": "./srn_head/",
       "CompileModels": false

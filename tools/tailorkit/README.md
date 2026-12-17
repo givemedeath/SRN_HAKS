@@ -34,7 +34,7 @@ TailorKit turns a concept sheet into a finished, procedurally built outfit regis
    (`[tailor.py:collapsed]`). *The street vendor (4020-4023) and its puffer jacket (robe 4020, 4021) are published on all twenty bodies
    (2026-12-09): the outfit in `srn_vendor`, the jacket in `srn_robe`; so is the bartender (4010, `srn_vendor`), built from its design
    document, with `--model bartender` to `ledger` and `registry`. The office worker (5010, `--design office`, `--model office`; its
-   own pack `srn_office`) is built on all twenty bodies the same way: a dress shirt and tie, dress trousers, derby shoes, a
+   own pack `srn_office`) is published on all twenty bodies the same way (2026-12-17): a dress shirt and tie, dress trousers, derby shoes, a
    dress belt alone on the belt slot and its own badge lanyard on the neck slot; with them a blazer on the robe slot (robe 5010,
    `jacket --kind blazer --model office --open`, in `srn_robe`) and the belt with a shoulder bag (belt 5011, the design's
    variant `shoulder bag`).*

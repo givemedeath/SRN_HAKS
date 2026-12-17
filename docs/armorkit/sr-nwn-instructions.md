@@ -12,16 +12,18 @@ engine behaviour is in [the spike record](spikes.md), and what was not checked i
 | `srn_parts.hak` | Part models, tint textures, material files, maps, inventory icons, the logo's three files (`srn_logo.mtr`, `srn_vslogo.shd`, `srn_logos.tga`), and the chest print's three files (`srn_print.mtr`, `srn_vsprint.shd`, `srn_prints.tga`) |
 | `srn_robe.hak` | Robes (jackets and coats on the robe slot): their skinned models, textures, maps and icons (the handoff's `robePack`) |
 | `srn_vendor.hak` | The street vendor's outfit (4020 to 4023) and the bartender's (4010): their models, tint textures, material files and maps, and the vendor's blueprints `srn_vendor4020.uti` to `srn_vendor4023.uti` (the handoff's `outfitPacks`) |
+| `srn_office.hak` | The office worker's outfit (5010, and its belt with a shoulder bag 5011): its models, tint textures, material files, maps and icons (the handoff's `outfitPacks`); its blueprints `srn_office.uti`, `srn_office_plain.uti`, `srn_office_suit.uti` and `srn_office_bag.uti` are in `srn_parts` |
 | `srn_2da.hak` | `parts_*.2da` with the game's rows unchanged and a live row per published part |
 
-All four are in `hakbuilder.json`; the module lists them as it lists the other SRN packs. **`srn_robe` is new
+All five are in `hakbuilder.json`; the module lists them as it lists the other SRN packs. **`srn_robe` is new
 (2026-12-04): add it to the module's hak list beside `srn_parts`.** A robe plays its clips from coat overlays in
 `srn_body.hak` (body contract 1.10.0), which the module already lists. **`srn_vendor` is new (2026-12-09): add it to the module's hak list beside
 `srn_parts`.** The handoff's `outfitPacks` lists the outfits' own packs; a file is in the one its name's outfit number
-belongs to (4010 and 4020 to 4023: `srn_vendor`). The new rows carry no
+belongs to (4010 and 4020 to 4023: `srn_vendor`; 5010 and 5011: `srn_office`). **`srn_office` is new (2026-12-17): add it to the
+module's hak list beside `srn_parts`.** The new rows carry no
 armor value (`ACBONUS 0.00`): mechanics are SR_NWN's.
 
-Published parts as of 2026-12-09, each on all 20 SRN bodies:
+Published parts as of 2026-12-17, each on all 20 SRN bodies:
 
 | Piece | Slot | Number | Item fields | Colour channels |
 |---|---|---|---|---|
@@ -37,6 +39,10 @@ Published parts as of 2026-12-09, each on all 20 SRN bodies:
 | Street vendor outfit (`srn_vendor`) | chest, bicep, forearm, hand, pelvis, thigh, shin, foot, neck (cap) | 4020 | see handoff | see handoff |
 | Street vendor apron and utility belt (`srn_vendor`) | belt | 4020; 4021 soiled, 4022 apron alone, 4023 coated apron alone | `xArmorPart_Belt` | see handoff |
 | Puffer jacket (`srn_robe`) | robe | 4020 zipped, 4021 open | `xArmorPart_Robe` | see handoff |
+| Office worker outfit (`srn_office`; blueprints `srn_office.uti`, `srn_office_plain.uti` in `srn_parts`) | chest, bicep, pelvis, thigh, shin, foot | 5010 | see handoff | see handoff |
+| Office worker dress belt (`srn_office`) | belt | 5010; 5011 with a shoulder bag (`srn_office_bag.uti`) | `xArmorPart_Belt` | see handoff |
+| Office worker badge lanyard (`srn_office`) | neck | 5010 | see handoff | see handoff |
+| Blazer, worn open (`srn_robe`; `srn_office_suit.uti`) | robe | 5010 | `xArmorPart_Robe` | see handoff |
 
 The upper-arm parts of 3010, 4010 and 6020, and 4010's chest, show the body's skin (their `coverage.skin` is true), so the bicep slot is
 taken. For slots left bare (such as forearms on 6020, or forearms and hands on 3010 and 4010), use **part 1** (the body's
