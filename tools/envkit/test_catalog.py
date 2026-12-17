@@ -85,7 +85,7 @@ class CatalogTests(unittest.TestCase):
                 catalog.load(path)
 
 
-BUILT_SETS = ('tools/envkit/sets/ares-depot-game.json',)  # the game sets with a tile group that says what built it
+BUILT_SETS = ('tools/envkit/sets/ares-depot-game.json', 'tools/envkit/sets/denver-nexus-game.json', 'tools/envkit/sets/union-station-game.json')  # the game sets with a tile group that says what built it
 
 
 class StaleTests(unittest.TestCase):

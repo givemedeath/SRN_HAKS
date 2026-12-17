@@ -1,0 +1,8 @@
+renderhint NormalAndSpecMapped
+
+texture0 ek_bk_ciwallni
+texture1 ek_bk_ciwallni_n
+texture2 ek_bk_ciwallni_s
+texture3 ek_bk_ciwallni_r
+texture4 null
+texture5 ek_bk_ciwallni_i

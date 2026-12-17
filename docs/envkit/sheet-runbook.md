@@ -444,6 +444,87 @@ a placeable (`…x`). What they taught:
   ends, which smeared the ends of the wing's walls.
 - `check props` takes one building at a time ("do not fit one row"), and `check group` asks for the group to be
   installed first.
+- **A prop that is a few boxes is built, not generated.** Before a batch goes to Meshy, look at each reference: a
+  barrier arm, a plain scanner frame, a curtain on a rail, a flat hanging, a pod, a block bench or a ladder is
+  `"shape": "blocks"` in `tools/envkit/sets/blocks-built.json` (`tools/envkit/blocks.py`, 2026-12-15). Draw a flat
+  square-on front elevation from the prop's sheet crop, and for anything seen from all round (a cabinet, a kiosk, a
+  locker, a case) a side elevation and a view from straight above as well (`side`, `top`: front at the picture's
+  bottom), its depth read off the side drawing: with the front alone its ends and top are a blur of the front, and
+  fifty-one cabinets read as painted from one direction (user, 2026-12-16). What is flat needs the front alone. State
+  each box as its rectangle on that elevation and its depth, and take the prop's length from the drawing's
+  proportions. Enclosed white (lattice gaps, the space between rungs) counts as the prop and is painted white: give
+  each rung its own box, and where bars, mesh or braces share one box cut the gaps out of the drawing before
+  building (an alpha channel, dark colour under the gaps): the prop is then seen through there on every face painted
+  from that drawing, and the converter keeps it (`seeThrough` in its report). A cell door, a mesh shutter and a
+  billboard's truss stood on white panels, then on dark paint, before they were cut (user, 2026-12-17: "shouldn't in
+  between the bars be transparent?"), and a look through all 144 found ten more: the strip over a rack of shields,
+  the rings of three curtains, the rails over a gate, the gaps round a banner and two green screens, the strip under
+  a barrier's rail. Keep dark paint for a deep prop whose gaps are shadow (a rack of drums, shelving). A prop with a
+  `rear` elevation is cut in that drawing too, and one with a `side` in its side. Glass is not cut: a pane cut out
+  is a pane gone. `envkit built` names a box whose front is more than 5% plain white, the off-white of a `-filled`
+  drawing too; a lamp, a white sign or white paint is named too, and is left. It also names a prop cut in its front
+  drawing and not in its rear one. Only what is see-through inside the prop's outline is a gap, so a cut-out
+  picture's own ground is filled as a white one is; and `envkit game` and `envkit tiles` refuse a colour picture
+  that is see-through in places unless its build record says it was cut (`built.json`, `open`), since the converter
+  keeps such texels and a generator's picture with an alpha channel would ship with holes (review, 2026-12-17). Look at the fronts as they are painted before the client does, each box's front
+  face of the colour map laid back at its place: the drawing alone does not show which white lies on a box. A rear face mirrors the front. `envkit check props` takes four props a run.
+  The game set states the height of the boxes (`envkit built` prints it), not the drawing's: the converter scales a
+  model to its stated height, and a desk drawn with monitors on it came out half as large again (PR 270, 2026-12-16;
+  `test_blocks` holds the set to it). A frame, gantry or portal states `"walkUnder": true`, or its posts as `blocks`
+  where its lintel is under head height, or it shuts the way through it; a prop with `lift` states `"hung": true`.
+  A curtain is walked through and stands over a Troll (user, 2026-12-17: "curtain props need to be able to be walked
+  through", "at least 0.9 x troll height", then "make them 1.1 x male troll height", then "drop them down to
+  2.7"): state its posts alone as `blocks`, each no wider than 0.1 m, and build it 2.7 m high: over 0.9 of the
+  Troll male's 2.7627 m and under the 2.8 m of the lowest interior ceilings (`docs/tilesets/srx02-plan.md`), which
+  3.04 m stood through (review, 2026-12-17). Hold an indoor prop's height to that ceiling before making it taller. The Street Doc curtains and the Coffin Hotel divider were
+  drawn 1.8 to 1.9 m and blocked their whole length; their drawings were lengthened between rail and hem, not
+  scaled, so rings, fittings and footprint kept their size. Send a walker through with `envkit check props --mode
+  walk` and a target behind the cloth: its record says whether it went round (`test_blocks` holds the set to both).
+  A side or top that is no plain rectangle (a counter before a wall, legs, a post on a base) is drawn over an outline
+  made from the boxes, attached as a third image, so each box finds its own paint; a drawing is of the boxes and its
+  `corners` are the whole elevation's, worked out from where the boxes lie in it.
+- **Before a batch goes to Meshy, audit it** (user, 2026-12-16: "I don't want to waste meshy credits on things we
+  don't actually need or that have already been completed"). Map every catalogued prop back to its sheet asset, put
+  the batch's drawings side by side, and sort them: what is flat stays as built, what is a box or a few (a cabinet, an
+  enclosed booth, a table of a top and four legs) is built with side and top drawings, and only what has open
+  shelves, curves or things standing on it is generated. Forty props listed for Meshy came to eighteen sent.
+- **A prop of boxes with no rear elevation shows its front mirrored behind.** Lettering then reads backwards and a
+  screen shows, and glows, on the back (HORIZON behind its billboard, BAY 2 behind its dock door, a console's map on its
+  back; 41 of 123 props, review of 2026-12-16). Decide the back of every prop whose front bears lettering, a logo or a
+  screen: a thing with two faces (a door, a banner, a sign on posts, a booth) states the front's picture as its `rear`
+  too, or `"rear": "same"` on each box where its boxes do not lie the same mirrored or are things of their own (a row
+  of banners: with the whole picture as the rear each banner showed its fellow's design behind); equipment with a back
+  (a kiosk, a terminal, a cabinet) states `"plain": "rear"` on its boxes, whose backs are then panels in the casing's
+  colour, and its lit boxes start at the middle (`y` from 0), so the back does not glow. On a two-faced prop a lit box
+  off the middle is stated twice: on the front (`y` from 0) and mirrored across the middle behind (`y` to 0); one box
+  through both faces lights the wrong place on the back. The middle is the prop's under a `rear` elevation, and the
+  box's own where the box states `"rear": "same"`, whose back is its own front: the cashier booth's beacon, off the
+  middle of its roof, was dark along one end from behind with its fellow mirrored about the booth's (review,
+  2026-12-17; `test_blocks` holds the set to it). `envkit built` prints a note for each prop it leaves
+  mirrored; look at the back in `check props`, by night too, before registering.
+- **A lit box is drawn in to the lamp.** A box with room about the lamp lights whatever pale or bright paint lies in
+  it as a hard rectangle by night: the wall about a lamp, a yellow counter edge, rust flakes (seven props, review of
+  2026-12-16). Read the lamp's own bounds off `envkit view --model <name>:0 --lit`, which draws what each box lights
+  on a measured grid, and look again after converting.
+- **An enclosed reception desk is an alcove, not a counter against a wall** (user, 2026-12-16: "enclosed alcoves with
+  room for chairs and npc's inside"). Build it 3 m deep: a 0.7 m counter, 2 m of clear floor, end walls, the logo wall
+  at the back and the roof over all, and state the counter and the walls as its `blocks`, or the whole footprint is
+  shut and nothing can be placed inside. Leave a slot a metre wide in one end wall, behind the counter and open to
+  the roof, in the boxes and in the `blocks`, or no walker gets in (user, 2026-12-16), and send a walker in: `envkit
+  check props --mode walk --model <name> --target in=0,0` (metres from the prop's middle as one stands before its front,
+  x to the right, y away) logs its path every quarter second and refuses one that stops short or passes through what
+  the set says blocks; `walks.json` beside the captures holds the path. Give it a plain `rear`, or the
+  logo reads mirrored on its back. A lit box of
+  such a prop lies on the face that carries the paint (the roof's and counter's fronts, the back wall's face), not
+  through the whole depth.
+- **A building with its ridge along its length is a shed lying sideways.** The builder's ridge runs from front to
+  rear, so a long range under a pitched roof (the Nexus academy wing, 2026-12-15) states its gable ends as `front` and
+  `rear` and its long wall as `side`: one drawing paints both long walls, mirrored on the far one, so the entrance
+  shows on both and a rear door is left out. A gable drawn square on states the corners of its rectangle and its
+  `peak` as an angled one does; where shoulders at the eave leave white inside the gable, move the corners in. A roof
+  slope wider than the tool's 3 to 1 is cropped by its corners, not stretched. A building one tile wide with a door in
+  that side asks its group for a second column (`"least": [2, 3]` in its `tiles`, the fewest columns and rows):
+  without it the door has no ground and the group is refused.
 
 Seen in the client on 2026-12-11: each placeable by day from three sides, and each group in the city tileset by
 `check group --mode walk`, none short. Not seen: the suburb tileset, the night, the doors' transitions, the Toolset.
@@ -643,19 +724,22 @@ with `tilekit merge` after it. `tools/test_impact.py --changed tools/envkit/conv
 
 Each client check builds a throwaway module and user folder under `<root>/fixtures/<name>` (a new name every
 run: a lowercase resref of at most 11 characters, so `tmday1` and not `tm-day-1`, which is refused) and captures
-the views. It waits while another game client runs and never closes it.
+the views. It waits while another game client runs and never closes it. A check refused before its fixture is built
+(a model mistyped, a row too wide, a target in a wall) gives its name back; one whose fixture was built has spent it.
 
 ```
 envkit check props --game <game> --models ... --root <root> --name <name> --built <root>/game<n> --model <a> --model <b> [--mode night]
+envkit check props --game <game> --models ... --root <root> --name <name> --built <root>/game<n> --model <a> --mode walk --target in=<x>,<y>
 ```
 
-Each prop is shown from the front, the back and the side with a figure for scale and one behind it, straight
-from the converted folder: nothing is in the packs yet. Look for scale against the figure, holes and see-through
-faces, smeared markings, wires and thin members, and what glows by night, from the back as well as the front: a
-lit box that spans the prop's depth lights bright paint on its far side (see the row on lit strips below). A prop
-whose conversion notes `blocksLow` is a slab on the ground no higher than the knee and a block all the same: state
-`"underfoot": true` for a floor marking or a slab that is walked across. Correct the game set and convert
-again until they hold.
+Each prop is shown from the front, the back and the side with a figure for scale and one behind it, straight from
+the converted folder: nothing is in the packs yet. `--mode walk` takes one prop whose set states `blocks` and sends
+a walker to each target inside it (an alcove behind its counter): it must arrive, and round what blocks. Look for
+scale against the figure, holes and see-through faces, smeared markings, wires and thin members, and what glows by
+night, from the back as well as the front: a lit box that spans the prop's depth lights bright paint on its far side
+(see the row on lit strips below). A prop whose conversion notes `blocksLow` is a slab on the ground no higher than
+the knee and a block all the same: state `"underfoot": true` for a floor marking or a slab that is walked across.
+Correct the game set and convert again until they hold.
 
 ## 5. Into the packs
 

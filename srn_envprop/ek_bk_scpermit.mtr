@@ -1,0 +1,8 @@
+renderhint NormalAndSpecMapped
+
+texture0 ek_bk_scpermit
+texture1 ek_bk_scpermit_n
+texture2 ek_bk_scpermit_s
+texture3 ek_bk_scpermit_r
+texture4 null
+texture5 null

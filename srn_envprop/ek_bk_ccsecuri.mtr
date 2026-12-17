@@ -1,0 +1,8 @@
+renderhint NormalAndSpecMapped
+
+texture0 ek_bk_ccsecuri
+texture1 ek_bk_ccsecuri_n
+texture2 ek_bk_ccsecuri_s
+texture3 ek_bk_ccsecuri_r
+texture4 null
+texture5 ek_bk_ccsecuri_i

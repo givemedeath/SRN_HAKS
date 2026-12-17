@@ -1,0 +1,9 @@
+{
+  "set": "evo-clinic",
+  "prefix": "evo",
+  "props": {
+    "sanitation-station": {
+      "triangles": 5000
+    }
+  }
+}

@@ -1,0 +1,8 @@
+renderhint NormalAndSpecMapped
+
+texture0 ek_bk_ktbollar
+texture1 ek_bk_ktbollar_n
+texture2 ek_bk_ktbollar_s
+texture3 ek_bk_ktbollar_r
+texture4 null
+texture5 ek_bk_ktbollar_i

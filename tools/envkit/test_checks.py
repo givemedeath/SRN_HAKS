@@ -112,6 +112,27 @@ class CheckTests(unittest.TestCase):
             paint('b', 2); run('ek_a', 'four'); run('ek_b', 'four')
             (Path(folder) / 'bar' / 'b' / 'texture_0_normal.png').unlink(); run('ek_a', 'five')  # one not built yet is held to it when it is converted
 
+    def test_a_see_through_picture_is_converted_only_where_its_build_says_it_was_cut(self):
+        """The converter keeps a picture's own see-through texels, for the gaps cut between a built prop's bars; a
+        generator's picture with an alpha channel would ship with holes unasked (review, 2026-12-17)."""
+        import json, tempfile
+        from pathlib import Path
+        from PIL import Image
+        from . import __main__ as command
+        with tempfile.TemporaryDirectory() as folder:
+            folder = Path(folder); maps = {'base_color': folder / 'texture_0_base_color.png'}
+            command._cut_as_built('ek_a', folder, {}); command._cut_as_built('ek_a', folder, maps)  # no picture yet: the converter says so itself
+            maps['base_color'].write_bytes(b'no picture'); command._cut_as_built('ek_a', folder, maps)  # nor one a reader knows
+            Image.new('RGB', (8, 8), (90, 90, 90)).save(maps['base_color']); command._cut_as_built('ek_a', folder, maps)
+            Image.new('RGBA', (8, 8), (90, 90, 90, 255)).save(maps['base_color']); command._cut_as_built('ek_a', folder, maps)  # an alpha channel that hides nothing
+            holed = Image.new('RGBA', (8, 8), (90, 90, 90, 255)); holed.putpixel((3, 3), (0, 0, 0, 0)); holed.save(maps['base_color'])
+            with self.assertRaisesRegex(ValueError, 'see-through in places'):
+                command._cut_as_built('ek_a', folder, maps)
+            (folder / 'built.json').write_text(json.dumps({'kind': 'envkit-blocks'}), encoding='utf-8')
+            with self.assertRaisesRegex(ValueError, 'see-through in places'):
+                command._cut_as_built('ek_a', folder, maps)
+            (folder / 'built.json').write_text(json.dumps({'kind': 'envkit-blocks', 'open': ['front']}), encoding='utf-8'); command._cut_as_built('ek_a', folder, maps)
+
     def test_a_slab_left_a_block_is_noted_until_its_set_says_which_it_is(self):
         """The Talismonger ritual circle (2026-12-04) was packed as a block: `envkit game` says so beside its report."""
         import contextlib, io, json, tempfile
@@ -203,6 +224,93 @@ class CheckTests(unittest.TestCase):
         self.assertIn('SetTextureOverride("ek_sk_yard_i","",pc);', shots[2]['run']); self.assertNotIn('run', shots[1])
         self.assertEqual((shots[0]['stand'], shots[0]['facing'], shots[1]['stand'], shots[1]['facing']), ([45.0, 37.5], 90, [45.0, 55.5], 270))
         self.assertEqual(checks.blackout_shots(3, 3, []), [])
+
+    def test_a_walker_is_sent_into_a_prop_round_what_blocks(self):
+        # The reception alcoves (user, 2026-12-16: "send a walker through a slot in the client to test it"): the
+        # Aztechnology alcove's counter, back wall and end walls as its game set states them, the right-hand end wall
+        # starting a metre behind the counter. As stood in the check, the prop's front is to the south.
+        shapes = [[[-1.67, 0.8], [1.67, 0.8], [1.67, 1.5], [-1.67, 1.5]], [[-1.647, -1.5], [1.647, -1.5], [1.647, -1.2], [-1.647, -1.2]],
+                  [[1.397, -1.2], [1.647, -1.2], [1.647, 0.8], [1.397, 0.8]], [[-1.647, -1.2], [-1.397, -1.2], [-1.397, -0.2], [-1.647, -0.2]]]
+        walkers, laid = checks.prop_walkers([40.0, 40.0], [3.34, 3.0, 2.8], shapes, {'in': (0.0, 0.0)})
+        self.assertEqual(walkers, [{'label': 'in', 'start': [38.33, 35.5], 'target': [40.0, 40.0]}])  # before the left end of its front
+        self.assertEqual(laid[3], [[41.647, 41.2], [41.397, 41.2], [41.397, 40.2], [41.647, 40.2]])  # the short end wall is on the right
+        with self.assertRaisesRegex(ValueError, 'lies in what blocks'):
+            checks.prop_walkers([40.0, 40.0], [3.34, 3.0, 2.8], shapes, {'counter': (0.0, -1.0)})
+        with self.assertRaisesRegex(ValueError, 'needs a place to send a walker'):
+            checks.prop_walkers([40.0, 40.0], [3.34, 3.0, 2.8], shapes, {})
+        shots = checks.prop_walk_shots([40.0, 40.0], [3.34, 3.0, 2.8], walkers, 'ekwalk')
+        self.assertEqual([shot['label'] for shot in shots], ['go', 'w1', 'w2', 'w3', 'w4', 'at-in-right', 'at-in-left'])
+        self.assertIn('Vector(40.000,40.000,0.0),0.0),FALSE)', shots[0]['run']); self.assertIn('Trail("ekwalk_h0",0,0);', shots[0]['run'])
+        self.assertGreaterEqual((len(shots) - 3) * prop_fixture.HOLD, checks.PROP_STEP * checks.PROP_STEPS)  # the views of the target come when the log has ended
+        script = prop_fixture.enter_script(shots, functions=checks.TRAIL)
+        self.assertTrue(script.startswith('void Trail(string tag,int walker,int step) {')); self.assertIn('ENVKIT walker=', script)
+        self.assertTrue(prop_fixture.enter_script(shots).startswith('void Shot('))
+        # In by the slot: round the right end of the counter, as the client's walker went (b3w00, 2026-12-16, by the back).
+        way = [(38.33, 35.5), (42.4, 37.0), (42.4, 39.7), (41.0, 39.7), (40.0, 40.0)]
+        lines = ['ENVKIT enter shots=7', *(f'ENVKIT walker=0 stage={index} x={x:7.3f} y={y:7.3f}' for index, (x, y) in enumerate(way)), 'ENVKIT shot=1 target=w1 valid=1']
+        self.assertEqual(checks.trails(lines, 1), [way])
+        walks, problems = checks.prop_walked(walkers, [way], laid)
+        self.assertEqual(problems, []); self.assertEqual((walks[0]['short'], walks[0]['round']), (0.0, True)); self.assertGreater(walks[0]['walked'], 8.0)
+        # Stopped against the counter, the target a step beyond it: near, and not arrived.
+        _, problems = checks.prop_walked([{**walkers[0], 'target': [40.0, 39.4]}], [[(38.33, 35.5), (40.0, 38.3)]], laid)
+        self.assertEqual(problems, ['in stopped 1.1 m short of [40.0, 39.4] with something in the way between'])
+        # Straight through the counter: the prop does not block as its set says.
+        _, problems = checks.prop_walked(walkers, [[(38.33, 35.5), (39.2, 38.0), (40.0, 40.0)]], laid)
+        self.assertEqual(problems, ['in walked through what the game set says blocks'])
+        with self.assertRaisesRegex(ValueError, 'never placed walker in'):
+            checks.prop_walked(walkers, checks.trails(lines[:1], 1), laid)
+
+    def test_a_walk_check_refused_for_its_targets_leaves_its_name_free(self):
+        # Review, 2026-12-17: the targets were looked at after the check's folders were made, so the next try under the
+        # same name was refused as used before.
+        import json
+        import tempfile
+        from pathlib import Path
+        with tempfile.TemporaryDirectory() as scratch:
+            scratch = Path(scratch); (scratch / 'game' / 'ek_desk').mkdir(parents=True)
+            (scratch / 'game' / 'ek_desk' / 'report.json').write_text(json.dumps({'size': [3.34, 3.0, 2.8]}), encoding='utf-8')
+            models = {'ek_desk': {**MODELS['ek_desk'], 'blocks': [[[-1.67, 0.8], [1.67, 0.8], [1.67, 1.5], [-1.67, 1.5]]]}}
+            with mock.patch.object(checks.convert, 'load_models', return_value=models):
+                for targets, told in (({}, 'needs a place to send a walker'), ({'counter': (0.0, -1.0)}, 'lies in what blocks')):
+                    with self.assertRaisesRegex(ValueError, told):
+                        checks.prop_walk(None, scratch, scratch, 'ekwalk', 'set.json', scratch / 'game', 'ek_desk', targets)
+                with self.assertRaisesRegex(ValueError, 'No converted model'):
+                    checks.prop_walk(None, scratch, scratch, 'ekwalk', 'set.json', scratch / 'none', 'ek_desk', {'in': (0.0, 0.0)})
+            self.assertFalse((scratch / 'fixtures').exists())
+
+    def test_a_check_refused_before_its_fixture_is_built_gives_its_name_back(self):
+        # Review, 2026-12-17: a model mistyped left `<name>-resources` behind, and the next try under the same name
+        # was refused as used before.
+        import tempfile
+        from pathlib import Path
+        with tempfile.TemporaryDirectory() as scratch:
+            scratch = Path(scratch); fixtures = scratch / 'fixtures'
+            with mock.patch.object(checks.convert, 'load_models', return_value=MODELS):
+                with self.assertRaisesRegex(ValueError, 'No converted model'):
+                    checks.props(None, scratch, scratch, 'ekrow', 'set.json', scratch / 'none', ['ek_desk'])
+                self.assertFalse((fixtures / 'ekrow-resources').exists())
+                # A name used before keeps what it holds: the folder was not this try's.
+                (fixtures / 'ekold-resources').mkdir(parents=True)
+                with self.assertRaisesRegex(ValueError, 'ekold was used before'):
+                    checks.props(None, scratch, scratch, 'ekold', 'set.json', scratch / 'none', ['ek_desk'])
+                self.assertTrue((fixtures / 'ekold-resources').is_dir())
+
+                # Once the fixture's own folder is there the name is spent, refused or not.
+                def built(*_):
+                    (fixtures / 'ekrun').mkdir(); raise ValueError('refused late')
+                with mock.patch.object(checks, 'stage', side_effect=built), self.assertRaisesRegex(ValueError, 'refused late'):
+                    checks.props(None, scratch, scratch, 'ekrun', 'set.json', scratch / 'none', ['ek_desk'])
+                self.assertTrue((fixtures / 'ekrun-resources').is_dir())
+
+    def test_the_figure_for_scale_holds_no_shield(self):
+        """The cabinets' side views (user, 2026-12-16): the stock mercenary's tower shield hid the prop beside them."""
+        worn = [{'__struct_id': 16, 'EquippedRes': {'type': 'resref', 'value': 'nw_wblml001'}},
+                {'__struct_id': 32, 'EquippedRes': {'type': 'resref', 'value': 'nw_ashto001'}}]
+        template = {'__data_type': 'UTC ', 'ScriptSpawn': {'type': 'resref', 'value': 'x'}, 'Equip_ItemList': {'type': 'list', 'value': worn}}
+        made = prop_fixture.person(template, 'a_h0', [1.0, 2.0])
+        self.assertEqual([one['__struct_id'] for one in made['Equip_ItemList']['value']], [16])
+        self.assertEqual(len(template['Equip_ItemList']['value']), 2)  # the template is left as read
+        prop_fixture.person({'__data_type': 'UTC '}, 'a_h1', [1.0, 2.0])  # one that wears nothing
 
     def test_a_capture_made_after_its_shot_has_passed_is_refused_not_mislabelled(self):
         """The rail freight depot (2026-11-13): the client stalled for twenty seconds on the sixth shot, and the last view
@@ -308,7 +416,7 @@ class CheckTests(unittest.TestCase):
         for label, chosen in (('north', {'north': (1.0, 1.0)}), ('door', {}), ('pocket', {}), ('pocket-near', {})):
             with self.assertRaisesRegex(ValueError, 'takes a label of its own: ' + label):
                 checks.own_targets(roomy, {label: (4.9, 9.9)}, chosen)
-        with self.assertRaisesRegex(ValueError, 'A --target is a place a group walk check sends a walker'):  # not dropped from another check
+        with self.assertRaisesRegex(ValueError, 'A --target is a place a walk check sends a walker'):  # not dropped from another check
             command.command_check(Namespace(kind='props', mode='day', target=['bay=1,2'], **asked))
         for wrong in (['bay=22'], ['Bay=1,2'], ['bay=1,2', 'bay=3,4'], ['bay=x,2'], ['bay=inf,2'], ['bay=1,nan']):
             with self.assertRaisesRegex(ValueError, 'A target is label=x,y'):

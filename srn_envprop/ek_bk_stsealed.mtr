@@ -1,0 +1,8 @@
+renderhint NormalAndSpecMapped
+
+texture0 ek_bk_stsealed
+texture1 ek_bk_stsealed_n
+texture2 ek_bk_stsealed_s
+texture3 ek_bk_stsealed_r
+texture4 null
+texture5 ek_bk_stsealed_i

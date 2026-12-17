@@ -156,7 +156,7 @@ class Paint(unittest.TestCase):
         text = (REPO / 'srn_t_srx01' / 'srx01.set').read_bytes().decode('cp1252')
         read = inventory.read_set(text)
         planned = toolset_paint.plan(text, {one['model'].lower(): one['model'] for one in read['tiles']})
-        self.assertEqual(len(planned['groups']), 227)  # 214, the seven ramp groups (docs/tilesets/srx01/ramps.json), the Ares Depot's three reskins and three code-built boxes
+        self.assertEqual(len(planned['groups']), 229)  # 214, the seven ramp groups (docs/tilesets/srx01/ramps.json), the Ares Depot's three reskins, three code-built boxes, the station hall and the academy wing
         own = {number for held in read['groups'] for number in held['tiles']}
         self.assertFalse(own & {fill for _, fill in planned['grounds']})
 

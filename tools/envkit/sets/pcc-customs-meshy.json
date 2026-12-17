@@ -1,0 +1,9 @@
+{
+  "set": "pcc-customs",
+  "prefix": "pcc",
+  "props": {
+    "inspection-table": {
+      "triangles": 6000
+    }
+  }
+}

@@ -1,0 +1,8 @@
+renderhint NormalAndSpecMapped
+
+texture0 ek_bk_rstrackb
+texture1 ek_bk_rstrackb_n
+texture2 ek_bk_rstrackb_s
+texture3 ek_bk_rstrackb_r
+texture4 null
+texture5 ek_bk_rstrackb_i

@@ -1,0 +1,8 @@
+renderhint NormalAndSpecMapped
+
+texture0 ek_bk_df_colmn
+texture1 ek_bk_df_colmn_n
+texture2 ek_bk_df_colmn_s
+texture3 ek_bk_df_colmn_r
+texture4 null
+texture5 null

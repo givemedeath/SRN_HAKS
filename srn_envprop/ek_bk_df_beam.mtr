@@ -1,0 +1,8 @@
+renderhint NormalAndSpecMapped
+
+texture0 ek_bk_df_beam
+texture1 ek_bk_df_beam_n
+texture2 ek_bk_df_beam_s
+texture3 ek_bk_df_beam_r
+texture4 null
+texture5 ek_bk_df_beam_i

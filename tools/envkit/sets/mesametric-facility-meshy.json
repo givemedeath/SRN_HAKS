@@ -1,0 +1,9 @@
+{
+  "set": "mesametric-facility",
+  "prefix": "mesametric",
+  "props": {
+    "control-console": {
+      "triangles": 6000
+    }
+  }
+}

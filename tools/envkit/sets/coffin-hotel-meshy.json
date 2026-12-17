@@ -1,0 +1,12 @@
+{
+  "set": "coffin-hotel",
+  "prefix": "coffin",
+  "props": {
+    "check-in-desk": {
+      "triangles": 8000
+    },
+    "sink-station": {
+      "triangles": 5000
+    }
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "set": "apex-plasmids",
+  "prefix": "apex",
+  "props": {
+    "reception-desk": {
+      "triangles": 8000
+    },
+    "lab-bench": {
+      "triangles": 6000
+    }
+  }
+}

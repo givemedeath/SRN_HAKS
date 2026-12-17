@@ -1,0 +1,722 @@
+{
+ "models": {
+  "ek_bk_sd_exam": {
+   "source": "street-doc/meshy/models/streetdoc-exam-table-a1",
+   "height": 0.75,
+   "colour": 1024,
+   "placeable": {
+    "label": "Street Doc, Exam Table",
+    "sound": 28,
+    "category": 218,
+    "light": null
+   },
+   "measuredAt": 0.75
+  },
+  "ek_bk_cideskte": {
+   "source": "casquilho-imports/meshy/models/casquilho-desk-terminal-a1",
+   "height": 1.25,
+   "colour": 1024,
+   "placeable": {
+    "label": "Casquilho Imports, Desk Terminal",
+    "sound": 28,
+    "category": 218,
+    "light": null
+   },
+   "lit": [
+    {
+     "part": "screens and neon",
+     "box": [
+      [
+       -6,
+       -6,
+       0
+      ],
+      [
+       6,
+       6,
+       1.25
+      ]
+     ],
+     "hue": [
+      40,
+      200,
+      230
+     ],
+     "reach": 35,
+     "saturation": 0.35,
+     "value": 0.45
+    }
+   ],
+   "measuredAt": 1.25
+  },
+  "ek_bk_dfresear": {
+   "source": "draco-foundation/meshy/models/draco-research-desk-a1",
+   "height": 1.3,
+   "colour": 1024,
+   "placeable": {
+    "label": "Draco Foundation, Research Desk",
+    "sound": 28,
+    "category": 218,
+    "light": null
+   },
+   "lit": [
+    {
+     "part": "screens and neon",
+     "box": [
+      [
+       -6,
+       -6,
+       0
+      ],
+      [
+       6,
+       6,
+       1.3
+      ]
+     ],
+     "hue": [
+      40,
+      200,
+      230
+     ],
+     "reach": 35,
+     "saturation": 0.35,
+     "value": 0.45
+    }
+   ],
+   "measuredAt": 1.3
+  },
+  "ek_bk_mfcontro": {
+   "source": "mesametric-facility/meshy/models/mesametric-control-console-a1",
+   "height": 1.3,
+   "colour": 1024,
+   "placeable": {
+    "label": "Mesametric Facility, Control Console",
+    "sound": 28,
+    "category": 218,
+    "light": null
+   },
+   "lit": [
+    {
+     "part": "screens and neon",
+     "box": [
+      [
+       -6,
+       -6,
+       0
+      ],
+      [
+       6,
+       6,
+       1.3
+      ]
+     ],
+     "hue": [
+      40,
+      200,
+      230
+     ],
+     "reach": 40,
+     "saturation": 0.2,
+     "value": 0.25
+    }
+   ],
+   "measuredAt": 1.3
+  },
+  "ek_bk_sdmedica": {
+   "source": "street-doc/meshy/models/streetdoc-medical-console-a1",
+   "height": 1.3,
+   "colour": 1024,
+   "placeable": {
+    "label": "Street Doc, Medical Console",
+    "sound": 28,
+    "category": 218,
+    "light": null
+   },
+   "lit": [
+    {
+     "part": "screens and neon",
+     "box": [
+      [
+       -6,
+       -6,
+       0
+      ],
+      [
+       6,
+       6,
+       1.3
+      ]
+     ],
+     "hue": [
+      40,
+      200,
+      230
+     ],
+     "reach": 35,
+     "saturation": 0.35,
+     "value": 0.45
+    }
+   ],
+   "measuredAt": 1.3
+  },
+  "ek_bk_dfexecut": {
+   "source": "draco-foundation/meshy/models/draco-executive-desk-a1",
+   "height": 1.05,
+   "colour": 1024,
+   "placeable": {
+    "label": "Draco Foundation, Executive Desk",
+    "sound": 28,
+    "category": 218,
+    "light": null
+   },
+   "measuredAt": 1.05
+  },
+  "ek_bk_esgearbe": {
+   "source": "eagle-security/meshy/models/eagle-gear-bench-a1",
+   "height": 2.3,
+   "colour": 1024,
+   "placeable": {
+    "label": "Eagle Security, Gear Bench",
+    "sound": 28,
+    "category": 218,
+    "light": {
+     "colour": 1,
+     "at": [
+      0.0,
+      0.2,
+      2.05
+     ]
+    }
+   },
+   "smooth": [
+    {
+     "box": [
+      [
+       1.55,
+       -0.6,
+       0.7
+      ],
+      [
+       1.75,
+       0.25,
+       1.8
+      ]
+     ],
+     "radius": 0.15
+    },
+    {
+     "box": [
+      [
+       -1.75,
+       -0.6,
+       0.7
+      ],
+      [
+       -1.55,
+       0.25,
+       1.8
+      ]
+     ],
+     "radius": 0.15
+    }
+   ],
+   "lit": [
+    {
+     "part": "lamp",
+     "box": [
+      [
+       -0.85,
+       -0.7,
+       2.05
+      ],
+      [
+       0.8,
+       0.7,
+       2.19
+      ]
+     ],
+     "value": 0.8
+    }
+   ],
+   "measuredAt": 2.3
+  },
+  "ek_bk_aprecept": {
+   "source": "apex-plasmids/meshy/models/apex-reception-desk-a1",
+   "height": 1.15,
+   "colour": 1024,
+   "placeable": {
+    "label": "Apex Plasmids, Reception Desk",
+    "sound": 28,
+    "category": 218,
+    "light": null
+   },
+   "smooth": [
+    {
+     "box": [
+      [
+       -0.95,
+       -0.36,
+       0.1
+      ],
+      [
+       0.35,
+       -0.24,
+       0.58
+      ]
+     ],
+     "radius": 0.3
+    }
+   ],
+   "measuredAt": 1.15
+  },
+  "ek_bk_chchecki": {
+   "source": "coffin-hotel/meshy/models/coffin-check-in-desk-a1",
+   "height": 1.3,
+   "colour": 1024,
+   "placeable": {
+    "label": "Coffin Hotel, Check In Desk",
+    "sound": 28,
+    "category": 218,
+    "light": {
+     "colour": 1,
+     "at": [
+      0.56,
+      0.1,
+      1.15
+     ]
+    }
+   },
+   "lit": [
+    {
+     "part": "screens and neon",
+     "box": [
+      [
+       -6,
+       -6,
+       0
+      ],
+      [
+       6,
+       6,
+       1.3
+      ]
+     ],
+     "hue": [
+      255,
+      50,
+      100
+     ],
+     "reach": 25,
+     "saturation": 0.45,
+     "value": 0.55
+    },
+    {
+     "part": "lamp",
+     "box": [
+      [
+       0.4,
+       0.0,
+       1.12
+      ],
+      [
+       0.72,
+       0.32,
+       1.3
+      ]
+     ],
+     "value": 0.8
+    }
+   ],
+   "measuredAt": 1.3
+  },
+  "ek_bk_sdrecept": {
+   "source": "street-doc/meshy/models/streetdoc-reception-desk-a1",
+   "height": 1.3,
+   "colour": 1024,
+   "placeable": {
+    "label": "Street Doc, Reception Desk",
+    "sound": 28,
+    "category": 218,
+    "light": null
+   },
+   "lit": [
+    {
+     "part": "screens and neon",
+     "box": [
+      [
+       -6,
+       -6,
+       0
+      ],
+      [
+       6,
+       6,
+       1.3
+      ]
+     ],
+     "hue": [
+      40,
+      200,
+      230
+     ],
+     "reach": 35,
+     "saturation": 0.35,
+     "value": 0.45
+    }
+   ],
+   "measuredAt": 1.3
+  },
+  "ek_bk_wcrecept": {
+   "source": "warpdrive-campus/meshy/models/warpdrive-reception-desk-a1",
+   "height": 1.3,
+   "colour": 1024,
+   "placeable": {
+    "label": "Warpdrive Campus, Reception Desk",
+    "sound": 28,
+    "category": 218,
+    "light": null
+   },
+   "lit": [
+    {
+     "part": "screens and neon",
+     "box": [
+      [
+       -6,
+       -6,
+       0
+      ],
+      [
+       6,
+       6,
+       1.3
+      ]
+     ],
+     "hue": [
+      90,
+      50,
+      255
+     ],
+     "reach": 25,
+     "saturation": 0.4,
+     "value": 0.5
+    },
+    {
+     "part": "strip",
+     "box": [
+      [
+       -1.2,
+       -0.4,
+       0.5
+      ],
+      [
+       1.2,
+       0.4,
+       0.57
+      ]
+     ],
+     "saturation": 0.12,
+     "value": 0.55
+    },
+    {
+     "part": "strip",
+     "box": [
+      [
+       -1.2,
+       -0.4,
+       0.03
+      ],
+      [
+       1.2,
+       0.4,
+       0.11
+      ]
+     ],
+     "saturation": 0.12,
+     "value": 0.55
+    }
+   ],
+   "measuredAt": 1.3
+  },
+  "ek_bk_wehostes": {
+   "source": "weekday-eclipse/meshy/models/weekday-hostess-podium-a1",
+   "height": 1.6,
+   "colour": 1024,
+   "placeable": {
+    "label": "Weekday Eclipse, Hostess Podium",
+    "sound": 28,
+    "category": 218,
+    "light": {
+     "colour": 1,
+     "at": [
+      0.42,
+      0.0,
+      1.47
+     ]
+    }
+   },
+   "lit": [
+    {
+     "part": "screens and neon",
+     "box": [
+      [
+       -6,
+       -6,
+       0
+      ],
+      [
+       6,
+       6,
+       1.6
+      ]
+     ],
+     "hue": [
+      255,
+      50,
+      190
+     ],
+     "reach": 35,
+     "saturation": 0.4,
+     "value": 0.5
+    },
+    {
+     "part": "lamp",
+     "box": [
+      [
+       0.28,
+       -0.4,
+       1.45
+      ],
+      [
+       0.58,
+       0.4,
+       1.6
+      ]
+     ],
+     "value": 0.75
+    }
+   ],
+   "measuredAt": 1.6
+  },
+  "ek_bk_cishopco": {
+   "source": "casquilho-imports/meshy/models/casquilho-shop-counter-a1",
+   "height": 1.1,
+   "colour": 1024,
+   "placeable": {
+    "label": "Casquilho Imports, Shop Counter",
+    "sound": 28,
+    "category": 218,
+    "light": null
+   },
+   "lit": [
+    {
+     "part": "screens and neon",
+     "box": [
+      [
+       -6,
+       -6,
+       0
+      ],
+      [
+       6,
+       6,
+       1.1
+      ]
+     ],
+     "hue": [
+      40,
+      200,
+      230
+     ],
+     "reach": 35,
+     "saturation": 0.35,
+     "value": 0.45
+    }
+   ],
+   "measuredAt": 1.1
+  },
+  "ek_bk_chsinkst": {
+   "source": "coffin-hotel/meshy/models/coffin-sink-station-a1",
+   "height": 1.9,
+   "colour": 1024,
+   "placeable": {
+    "label": "Coffin Hotel, Sink Station",
+    "sound": 28,
+    "category": 218,
+    "light": {
+     "colour": 1,
+     "at": [
+      0.0,
+      0.0,
+      1.8
+     ]
+    }
+   },
+   "lit": [
+    {
+     "part": "lamp",
+     "box": [
+      [
+       -1.1,
+       -0.3,
+       1.79
+      ],
+      [
+       0.85,
+       0.3,
+       1.87
+      ]
+     ],
+     "value": 0.8
+    }
+   ],
+   "measuredAt": 1.9
+  },
+  "ek_bk_ecsanita": {
+   "source": "evo-clinic/meshy/models/evo-sanitation-station-a1",
+   "height": 2.0,
+   "colour": 1024,
+   "placeable": {
+    "label": "Evo Clinic, Sanitation Station",
+    "sound": 28,
+    "category": 218,
+    "light": null
+   },
+   "lit": [
+    {
+     "part": "screens and neon",
+     "box": [
+      [
+       -6,
+       -6,
+       0
+      ],
+      [
+       6,
+       6,
+       2.0
+      ]
+     ],
+     "hue": [
+      40,
+      200,
+      230
+     ],
+     "reach": 35,
+     "saturation": 0.35,
+     "value": 0.45
+    }
+   ],
+   "measuredAt": 2.0
+  },
+  "ek_bk_aplabben": {
+   "source": "apex-plasmids/meshy/models/apex-lab-bench-a1",
+   "height": 1.8,
+   "colour": 1024,
+   "placeable": {
+    "label": "Apex Plasmids, Lab Bench",
+    "sound": 28,
+    "category": 218,
+    "light": null
+   },
+   "lit": [
+    {
+     "part": "screens and neon",
+     "box": [
+      [
+       -6,
+       -6,
+       0
+      ],
+      [
+       6,
+       6,
+       1.8
+      ]
+     ],
+     "hue": [
+      40,
+      200,
+      230
+     ],
+     "reach": 22,
+     "saturation": 0.4,
+     "value": 0.5
+    }
+   ],
+   "measuredAt": 1.8
+  },
+  "ek_bk_pcinspec": {
+   "source": "pcc-customs/meshy/models/pcc-inspection-table-a1",
+   "height": 1.3,
+   "colour": 1024,
+   "placeable": {
+    "label": "PCC Customs, Inspection Table",
+    "sound": 28,
+    "category": 218,
+    "light": {
+     "colour": 1,
+     "at": [
+      0.22,
+      0.0,
+      1.17
+     ]
+    }
+   },
+   "lit": [
+    {
+     "part": "screens and neon",
+     "box": [
+      [
+       -6,
+       -6,
+       0
+      ],
+      [
+       6,
+       6,
+       1.3
+      ]
+     ],
+     "hue": [
+      40,
+      200,
+      230
+     ],
+     "reach": 35,
+     "saturation": 0.35,
+     "value": 0.45
+    },
+    {
+     "part": "lamp",
+     "box": [
+      [
+       0.0,
+       -0.32,
+       1.15
+      ],
+      [
+       0.42,
+       0.32,
+       1.26
+      ]
+     ],
+     "value": 0.75
+    }
+   ],
+   "measuredAt": 1.3
+  },
+  "ek_bk_sdworkbe": {
+   "source": "street-doc/meshy/models/streetdoc-workbench-a1",
+   "height": 1.0,
+   "colour": 1024,
+   "placeable": {
+    "label": "Street Doc, Workbench",
+    "sound": 28,
+    "category": 218,
+    "light": null
+   },
+   "measuredAt": 1.0
+  }
+ }
+}

@@ -1,0 +1,12 @@
+renderhint NormalAndSpecMapped
+
+texture0 ek_bk_hamapcon
+texture1 ek_bk_hamapcon_n
+texture2 ek_bk_hamapcon_s
+texture3 ek_bk_hamapcon_r
+texture4 null
+texture5 ek_bk_hamapcon_i
+// screens move: tools/tilekit/motion.py
+customshaderVS vslit_sm_nm
+customshaderFS srn_screenp_fs
+parameter float ScreenHow0 1.0 1.19 53.0 1.0

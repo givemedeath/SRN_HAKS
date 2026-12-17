@@ -5525,6 +5525,2465 @@
    "added": "2026-12-14",
    "blueprint": "ek_st_console",
    "category": 218
+  },
+  {
+   "row": 23140,
+   "model": "ek_us_hallx",
+   "label": "[envkit]Union Station, Hall",
+   "pack": "srn_envprop",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/union-station-game.json",
+   "provenance": "Union Station hall and Nexus academy wing, built in code (`srn_t_common`, `srn_t_dgt04`, `srn_t_udp1`, `srn_envprop`, `srn_2da`; 2026-12-15)",
+   "added": "2026-12-15",
+   "blueprint": "ek_us_hallx",
+   "category": 217
+  },
+  {
+   "row": 23141,
+   "model": "ek_dn_wingx",
+   "label": "[envkit]Denver Nexus, Academy Wing",
+   "pack": "srn_envprop",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/denver-nexus-game.json",
+   "provenance": "Union Station hall and Nexus academy wing, built in code (`srn_t_common`, `srn_t_dgt04`, `srn_t_udp1`, `srn_envprop`, `srn_2da`; 2026-12-15)",
+   "added": "2026-12-15",
+   "blueprint": "ek_dn_wingx",
+   "category": 217
+  },
+  {
+   "row": 23142,
+   "model": "ek_bk_cas_arm",
+   "label": "[envkit]CAS Checkpoint, Barrier Arm",
+   "pack": "srn_envprop",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/blocks-game.json",
+   "provenance": "Twenty props built of boxes in code (`srn_envprop`, `srn_2da`; 2026-12-15)",
+   "added": "2026-12-15",
+   "blueprint": "ek_bk_cas_arm",
+   "category": 211
+  },
+  {
+   "row": 23143,
+   "model": "ek_bk_es_gate",
+   "label": "[envkit]Eagle Security, Barrier Gate",
+   "pack": "srn_envprop",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/blocks-game.json",
+   "provenance": "Twenty props built of boxes in code (`srn_envprop`, `srn_2da`; 2026-12-15)",
+   "added": "2026-12-15",
+   "blueprint": "ek_bk_es_gate",
+   "category": 211
+  },
+  {
+   "row": 23144,
+   "model": "ek_bk_gg_arm",
+   "label": "[envkit]GridGuide Center, Barrier Arm",
+   "pack": "srn_envprop",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/blocks-game.json",
+   "provenance": "Twenty props built of boxes in code (`srn_envprop`, `srn_2da`; 2026-12-15)",
+   "added": "2026-12-15",
+   "blueprint": "ek_bk_gg_arm",
+   "category": 211
+  },
+  {
+   "row": 23145,
+   "model": "ek_bk_pcc_arm",
+   "label": "[envkit]PCC Customs, Gate Arm",
+   "pack": "srn_envprop",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/blocks-game.json",
+   "provenance": "Twenty props built of boxes in code (`srn_envprop`, `srn_2da`; 2026-12-15)",
+   "added": "2026-12-15",
+   "blueprint": "ek_bk_pcc_arm",
+   "category": 211
+  },
+  {
+   "row": 23146,
+   "model": "ek_bk_hub_arch",
+   "label": "[envkit]Hub Access, Scanner Arch",
+   "pack": "srn_envprop",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/blocks-game.json",
+   "provenance": "Twenty props built of boxes in code (`srn_envprop`, `srn_2da`; 2026-12-15)",
+   "added": "2026-12-15",
+   "blueprint": "ek_bk_hub_arch",
+   "category": 211
+  },
+  {
+   "row": 23147,
+   "model": "ek_bk_we_wand",
+   "label": "[envkit]Weekday Eclipse, Wand Checkpoint",
+   "pack": "srn_envprop",
+   "lights": {
+    "lit": "ek_bk_we_wand",
+    "out": "ek_bk_we_wand_o",
+    "glow": "ek_bk_we_wand_i"
+   },
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/blocks-game.json",
+   "provenance": "Twenty props built of boxes in code (`srn_envprop`, `srn_2da`; 2026-12-15)",
+   "added": "2026-12-15",
+   "blueprint": "ek_bk_we_wand",
+   "category": 211
+  },
+  {
+   "row": 23148,
+   "model": "ek_bk_df_beam",
+   "label": "[envkit]Draco Foundation, Beam Gate",
+   "pack": "srn_envprop",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/blocks-game.json",
+   "provenance": "Twenty props built of boxes in code (`srn_envprop`, `srn_2da`; 2026-12-15)",
+   "added": "2026-12-15",
+   "blueprint": "ek_bk_df_beam",
+   "category": 211,
+   "lights": {
+    "lit": "ek_bk_df_beam",
+    "out": "ek_bk_df_beam_o",
+    "glow": "ek_bk_df_beam_i"
+   }
+  },
+  {
+   "row": 23149,
+   "model": "ek_bk_ci_textl",
+   "label": "[envkit]Casquilho Imports, Hanging Textile",
+   "pack": "srn_envprop",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/blocks-game.json",
+   "provenance": "Twenty props built of boxes in code (`srn_envprop`, `srn_2da`; 2026-12-15)",
+   "added": "2026-12-15",
+   "blueprint": "ek_bk_ci_textl",
+   "category": 208
+  },
+  {
+   "row": 23150,
+   "model": "ek_bk_df_paint",
+   "label": "[envkit]Draco Foundation, Framed Painting",
+   "pack": "srn_envprop",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/blocks-game.json",
+   "provenance": "Twenty props built of boxes in code (`srn_envprop`, `srn_2da`; 2026-12-15)",
+   "added": "2026-12-15",
+   "blueprint": "ek_bk_df_paint",
+   "category": 208
+  },
+  {
+   "row": 23151,
+   "model": "ek_bk_kt_textl",
+   "label": "[envkit]Koshari Trading House, Woven Textiles",
+   "pack": "srn_envprop",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/blocks-game.json",
+   "provenance": "Twenty props built of boxes in code (`srn_envprop`, `srn_2da`; 2026-12-15)",
+   "added": "2026-12-15",
+   "blueprint": "ek_bk_kt_textl",
+   "category": 218
+  },
+  {
+   "row": 23152,
+   "model": "ek_bk_ch_divid",
+   "label": "[envkit]Coffin Hotel, Privacy Divider",
+   "pack": "srn_envprop",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/blocks-game.json",
+   "provenance": "Twenty props built of boxes in code (`srn_envprop`, `srn_2da`; 2026-12-15)",
+   "added": "2026-12-15",
+   "blueprint": "ek_bk_ch_divid",
+   "category": 218
+  },
+  {
+   "row": 23153,
+   "model": "ek_bk_sd_curt",
+   "label": "[envkit]Street Doc, Curtain",
+   "pack": "srn_envprop",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/blocks-game.json",
+   "provenance": "Twenty props built of boxes in code (`srn_envprop`, `srn_2da`; 2026-12-15)",
+   "added": "2026-12-15",
+   "blueprint": "ek_bk_sd_curt",
+   "category": 218
+  },
+  {
+   "row": 23154,
+   "model": "ek_bk_sd_curtc",
+   "label": "[envkit]Street Doc, Corner Curtain",
+   "pack": "srn_envprop",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/blocks-game.json",
+   "provenance": "Twenty props built of boxes in code (`srn_envprop`, `srn_2da`; 2026-12-15)",
+   "added": "2026-12-15",
+   "blueprint": "ek_bk_sd_curtc",
+   "category": 218
+  },
+  {
+   "row": 23155,
+   "model": "ek_bk_ch_pod",
+   "label": "[envkit]Coffin Hotel, Coffin Pod",
+   "pack": "srn_envprop",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/blocks-game.json",
+   "provenance": "Twenty props built of boxes in code (`srn_envprop`, `srn_2da`; 2026-12-15)",
+   "added": "2026-12-15",
+   "blueprint": "ek_bk_ch_pod",
+   "category": 218
+  },
+  {
+   "row": 23156,
+   "model": "ek_bk_ch_bank",
+   "label": "[envkit]Coffin Hotel, Pod Bank",
+   "pack": "srn_envprop",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/blocks-game.json",
+   "provenance": "Twenty props built of boxes in code (`srn_envprop`, `srn_2da`; 2026-12-15)",
+   "added": "2026-12-15",
+   "blueprint": "ek_bk_ch_bank",
+   "category": 218
+  },
+  {
+   "row": 23157,
+   "model": "ek_bk_df_colmn",
+   "label": "[envkit]Draco Foundation, Stone Column",
+   "pack": "srn_envprop",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/blocks-game.json",
+   "provenance": "Twenty props built of boxes in code (`srn_envprop`, `srn_2da`; 2026-12-15)",
+   "added": "2026-12-15",
+   "blueprint": "ek_bk_df_colmn",
+   "category": 217
+  },
+  {
+   "row": 23158,
+   "model": "ek_bk_kt_bench",
+   "label": "[envkit]Koshari Trading House, Stone Bench",
+   "pack": "srn_envprop",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/blocks-game.json",
+   "provenance": "Twenty props built of boxes in code (`srn_envprop`, `srn_2da`; 2026-12-15)",
+   "added": "2026-12-15",
+   "blueprint": "ek_bk_kt_bench",
+   "category": 218
+  },
+  {
+   "row": 23159,
+   "model": "ek_bk_sd_exam",
+   "label": "[envkit]Street Doc, Exam Table",
+   "pack": "srn_envprop",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/furnishings-game.json",
+   "provenance": "Furnishings through Meshy (`srn_envprop`, `srn_2da`; 2026-12-16)",
+   "added": "2026-12-15",
+   "blueprint": "ek_bk_sd_exam",
+   "category": 218
+  },
+  {
+   "row": 23160,
+   "model": "ek_bk_cas_lane",
+   "label": "[envkit]CAS Checkpoint, Lane Sign",
+   "pack": "srn_envprop",
+   "lights": {
+    "lit": "ek_bk_cas_lane",
+    "out": "ek_bk_cas_lane_o",
+    "glow": "ek_bk_cas_lane_i"
+   },
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/blocks-game.json",
+   "provenance": "Twenty props built of boxes in code (`srn_envprop`, `srn_2da`; 2026-12-15)",
+   "added": "2026-12-15",
+   "blueprint": "ek_bk_cas_lane",
+   "category": 211
+  },
+  {
+   "row": 23161,
+   "model": "ek_bk_st_ladr",
+   "label": "[envkit]Smuggling Tunnel, Ladder",
+   "pack": "srn_envprop",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/blocks-game.json",
+   "provenance": "Twenty props built of boxes in code (`srn_envprop`, `srn_2da`; 2026-12-15)",
+   "added": "2026-12-15",
+   "blueprint": "ek_bk_st_ladr",
+   "category": 217
+  },
+  {
+   "row": 23162,
+   "model": "ek_bk_apdatate",
+   "label": "[envkit]Apex Plasmids, Data Terminal",
+   "pack": "srn_envprop",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/blocks-game.json",
+   "provenance": "More props built of boxes in code (`srn_envprop`, `srn_2da`; 2026-12-15)",
+   "added": "2026-12-15",
+   "blueprint": "ek_bk_apdatate",
+   "category": 210,
+   "lights": {
+    "lit": "ek_bk_apdatate",
+    "out": "ek_bk_apdatate_o",
+    "glow": "ek_bk_apdatate_i"
+   }
+  },
+  {
+   "row": 23163,
+   "model": "ek_bk_hareader",
+   "label": "[envkit]Hub Access, Reader Panels",
+   "pack": "srn_envprop",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/blocks-game.json",
+   "provenance": "More props built of boxes in code (`srn_envprop`, `srn_2da`; 2026-12-15)",
+   "added": "2026-12-15",
+   "blueprint": "ek_bk_hareader",
+   "category": 210,
+   "lights": {
+    "lit": "ek_bk_hareader",
+    "out": "ek_bk_hareader_o",
+    "glow": "ek_bk_hareader_i"
+   }
+  },
+  {
+   "row": 23164,
+   "model": "ek_bk_kttradet",
+   "label": "[envkit]Koshari Trading House, Trade Terminal",
+   "pack": "srn_envprop",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/blocks-game.json",
+   "provenance": "More props built of boxes in code (`srn_envprop`, `srn_2da`; 2026-12-15)",
+   "added": "2026-12-15",
+   "blueprint": "ek_bk_kttradet",
+   "category": 210,
+   "lights": {
+    "lit": "ek_bk_kttradet",
+    "out": "ek_bk_kttradet_o",
+    "glow": "ek_bk_kttradet_i"
+   }
+  },
+  {
+   "row": 23165,
+   "model": "ek_bk_pccheckp",
+   "label": "[envkit]PCC Customs, Checkpoint Terminal",
+   "pack": "srn_envprop",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/blocks-game.json",
+   "provenance": "More props built of boxes in code (`srn_envprop`, `srn_2da`; 2026-12-15)",
+   "added": "2026-12-15",
+   "blueprint": "ek_bk_pccheckp",
+   "category": 210,
+   "lights": {
+    "lit": "ek_bk_pccheckp",
+    "out": "ek_bk_pccheckp_o",
+    "glow": "ek_bk_pccheckp_i"
+   }
+  },
+  {
+   "row": 23166,
+   "model": "ek_bk_pcpermit",
+   "label": "[envkit]PCC Customs, Permit Kiosk",
+   "pack": "srn_envprop",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/blocks-game.json",
+   "provenance": "More props built of boxes in code (`srn_envprop`, `srn_2da`; 2026-12-15)",
+   "added": "2026-12-15",
+   "blueprint": "ek_bk_pcpermit",
+   "category": 210,
+   "lights": {
+    "lit": "ek_bk_pcpermit",
+    "out": "ek_bk_pcpermit_o",
+    "glow": "ek_bk_pcpermit_i"
+   }
+  },
+  {
+   "row": 23167,
+   "model": "ek_bk_rsfarete",
+   "label": "[envkit]RTG Station, Fare Terminal",
+   "pack": "srn_envprop",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/blocks-game.json",
+   "provenance": "More props built of boxes in code (`srn_envprop`, `srn_2da`; 2026-12-15)",
+   "added": "2026-12-15",
+   "blueprint": "ek_bk_rsfarete",
+   "category": 210,
+   "lights": {
+    "lit": "ek_bk_rsfarete",
+    "out": "ek_bk_rsfarete_o",
+    "glow": "ek_bk_rsfarete_i"
+   }
+  },
+  {
+   "row": 23168,
+   "model": "ek_bk_nsaudiob",
+   "label": "[envkit]NABS Studio, Audio Booth",
+   "pack": "srn_envprop",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/blocks-game.json",
+   "provenance": "More props built of boxes in code (`srn_envprop`, `srn_2da`; 2026-12-15)",
+   "added": "2026-12-15",
+   "blueprint": "ek_bk_nsaudiob",
+   "category": 217,
+   "lights": {
+    "lit": "ek_bk_nsaudiob",
+    "out": "ek_bk_nsaudiob_o",
+    "glow": "ek_bk_nsaudiob_i"
+   }
+  },
+  {
+   "row": 23169,
+   "model": "ek_bk_dfbanner",
+   "label": "[envkit]Draco Foundation, Banner",
+   "pack": "srn_envprop",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/blocks-game.json",
+   "provenance": "More props built of boxes in code (`srn_envprop`, `srn_2da`; 2026-12-15)",
+   "added": "2026-12-15",
+   "blueprint": "ek_bk_dfbanner",
+   "category": 208
+  },
+  {
+   "row": 23170,
+   "model": "ek_bk_gcbanner",
+   "label": "[envkit]Ghostwalker Compound, Banner Plinth",
+   "pack": "srn_envprop",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/blocks-game.json",
+   "provenance": "More props built of boxes in code (`srn_envprop`, `srn_2da`; 2026-12-15)",
+   "added": "2026-12-15",
+   "blueprint": "ek_bk_gcbanner",
+   "category": 208
+  },
+  {
+   "row": 23171,
+   "model": "ek_bk_hasector",
+   "label": "[envkit]Hub Access, Sector Banners",
+   "pack": "srn_envprop",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/blocks-game.json",
+   "provenance": "More props built of boxes in code (`srn_envprop`, `srn_2da`; 2026-12-15)",
+   "added": "2026-12-15",
+   "blueprint": "ek_bk_hasector",
+   "category": 208
+  },
+  {
+   "row": 23172,
+   "model": "ek_bk_kthangin",
+   "label": "[envkit]Koshari Trading House, Hanging Banner",
+   "pack": "srn_envprop",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/blocks-game.json",
+   "provenance": "More props built of boxes in code (`srn_envprop`, `srn_2da`; 2026-12-15)",
+   "added": "2026-12-15",
+   "blueprint": "ek_bk_kthangin",
+   "category": 208
+  },
+  {
+   "row": 23173,
+   "model": "ek_bk_plbanner",
+   "label": "[envkit]Penrose Library, Banners",
+   "pack": "srn_envprop",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/blocks-game.json",
+   "provenance": "More props built of boxes in code (`srn_envprop`, `srn_2da`; 2026-12-15)",
+   "added": "2026-12-15",
+   "blueprint": "ek_bk_plbanner",
+   "category": 208
+  },
+  {
+   "row": 23174,
+   "model": "ek_bk_hsbillbo",
+   "label": "[envkit]Horizon Studio, Billboard",
+   "pack": "srn_envprop",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/blocks-game.json",
+   "provenance": "More props built of boxes in code (`srn_envprop`, `srn_2da`; 2026-12-15)",
+   "added": "2026-12-15",
+   "blueprint": "ek_bk_hsbillbo",
+   "category": 208,
+   "lights": {
+    "lit": "ek_bk_hsbillbo",
+    "out": "ek_bk_hsbillbo_o",
+    "glow": "ek_bk_hsbillbo_i"
+   }
+  },
+  {
+   "row": 23175,
+   "model": "ek_bk_ktbollar",
+   "label": "[envkit]Koshari Trading House, Bollard Light",
+   "pack": "srn_envprop",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/blocks-game.json",
+   "provenance": "More props built of boxes in code (`srn_envprop`, `srn_2da`; 2026-12-15)",
+   "added": "2026-12-15",
+   "blueprint": "ek_bk_ktbollar",
+   "category": 209,
+   "lights": {
+    "lit": "ek_bk_ktbollar",
+    "out": "ek_bk_ktbollar_o",
+    "glow": "ek_bk_ktbollar_i"
+   }
+  },
+  {
+   "row": 23176,
+   "model": "ek_bk_escelldo",
+   "label": "[envkit]Eagle Security, Cell Door",
+   "pack": "srn_envprop",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/blocks-game.json",
+   "provenance": "More props built of boxes in code (`srn_envprop`, `srn_2da`; 2026-12-15)",
+   "added": "2026-12-15",
+   "blueprint": "ek_bk_escelldo",
+   "category": 217,
+   "lights": {
+    "lit": "ek_bk_escelldo",
+    "out": "ek_bk_escelldo_o",
+    "glow": "ek_bk_escelldo_i"
+   }
+  },
+  {
+   "row": 23177,
+   "model": "ek_bk_lscelldo",
+   "label": "[envkit]Lone Star Precinct, Cell Door",
+   "pack": "srn_envprop",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/blocks-game.json",
+   "provenance": "More props built of boxes in code (`srn_envprop`, `srn_2da`; 2026-12-15)",
+   "added": "2026-12-15",
+   "blueprint": "ek_bk_lscelldo",
+   "category": 217,
+   "lights": {
+    "lit": "ek_bk_lscelldo",
+    "out": "ek_bk_lscelldo_o",
+    "glow": "ek_bk_lscelldo_i"
+   }
+  },
+  {
+   "row": 23178,
+   "model": "ek_bk_sdcoffee",
+   "label": "[envkit]Street Doc, Coffee Table",
+   "pack": "srn_envprop",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/blocks-game.json",
+   "provenance": "More props built of boxes in code (`srn_envprop`, `srn_2da`; 2026-12-15)",
+   "added": "2026-12-15",
+   "blueprint": "ek_bk_sdcoffee",
+   "category": 218
+  },
+  {
+   "row": 23179,
+   "model": "ek_bk_acwarnin",
+   "label": "[envkit]Aztechnology Compound, Warning Barrier",
+   "pack": "srn_envprop",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/blocks-game.json",
+   "provenance": "More props built of boxes in code (`srn_envprop`, `srn_2da`; 2026-12-15)",
+   "added": "2026-12-15",
+   "blueprint": "ek_bk_acwarnin",
+   "category": 211
+  },
+  {
+   "row": 23180,
+   "model": "ek_bk_cideskte",
+   "label": "[envkit]Casquilho Imports, Desk Terminal",
+   "pack": "srn_envprop",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/furnishings-game.json",
+   "provenance": "Furnishings through Meshy (`srn_envprop`, `srn_2da`; 2026-12-16)",
+   "added": "2026-12-15",
+   "blueprint": "ek_bk_cideskte",
+   "category": 218,
+   "lights": {
+    "lit": "ek_bk_cideskte",
+    "out": "ek_bk_cideskte_o",
+    "glow": "ek_bk_cideskte_i"
+   }
+  },
+  {
+   "row": 23181,
+   "model": "ek_bk_dfresear",
+   "label": "[envkit]Draco Foundation, Research Desk",
+   "pack": "srn_envprop",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/furnishings-game.json",
+   "provenance": "Furnishings through Meshy (`srn_envprop`, `srn_2da`; 2026-12-16)",
+   "added": "2026-12-15",
+   "blueprint": "ek_bk_dfresear",
+   "category": 218,
+   "lights": {
+    "lit": "ek_bk_dfresear",
+    "out": "ek_bk_dfresear_o",
+    "glow": "ek_bk_dfresear_i"
+   }
+  },
+  {
+   "row": 23182,
+   "model": "ek_bk_mfcontro",
+   "label": "[envkit]Mesametric Facility, Control Console",
+   "pack": "srn_envprop",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/furnishings-game.json",
+   "provenance": "Furnishings through Meshy (`srn_envprop`, `srn_2da`; 2026-12-16)",
+   "added": "2026-12-15",
+   "blueprint": "ek_bk_mfcontro",
+   "category": 218,
+   "lights": {
+    "lit": "ek_bk_mfcontro",
+    "out": "ek_bk_mfcontro_o",
+    "glow": "ek_bk_mfcontro_i"
+   }
+  },
+  {
+   "row": 23183,
+   "model": "ek_bk_sdmedica",
+   "label": "[envkit]Street Doc, Medical Console",
+   "pack": "srn_envprop",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/furnishings-game.json",
+   "provenance": "Furnishings through Meshy (`srn_envprop`, `srn_2da`; 2026-12-16)",
+   "added": "2026-12-15",
+   "blueprint": "ek_bk_sdmedica",
+   "category": 218,
+   "lights": {
+    "lit": "ek_bk_sdmedica",
+    "out": "ek_bk_sdmedica_o",
+    "glow": "ek_bk_sdmedica_i"
+   }
+  },
+  {
+   "row": 23184,
+   "model": "ek_bk_sdcryoco",
+   "label": "[envkit]Street Doc, Cryo Cooler",
+   "pack": "srn_envprop",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/blocks-game.json",
+   "provenance": "More props built of boxes in code (`srn_envprop`, `srn_2da`; 2026-12-15)",
+   "added": "2026-12-15",
+   "blueprint": "ek_bk_sdcryoco",
+   "category": 216
+  },
+  {
+   "row": 23185,
+   "model": "ek_bk_rstrackb",
+   "label": "[envkit]RTG Station, Track Barrier",
+   "pack": "srn_envprop",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/blocks-game.json",
+   "provenance": "More props built of boxes in code (`srn_envprop`, `srn_2da`; 2026-12-15)",
+   "added": "2026-12-15",
+   "blueprint": "ek_bk_rstrackb",
+   "category": 211,
+   "lights": {
+    "lit": "ek_bk_rstrackb",
+    "out": "ek_bk_rstrackb_o",
+    "glow": "ek_bk_rstrackb_i"
+   }
+  },
+  {
+   "row": 23186,
+   "model": "ek_bk_cidispla",
+   "label": "[envkit]Casquilho Imports, Display Cabinet",
+   "pack": "srn_envprop",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/blocks-game.json",
+   "provenance": "More props built of boxes in code (`srn_envprop`, `srn_2da`; 2026-12-15)",
+   "added": "2026-12-15",
+   "blueprint": "ek_bk_cidispla",
+   "category": 218,
+   "lights": {
+    "lit": "ek_bk_cidispla",
+    "out": "ek_bk_cidispla_o",
+    "glow": "ek_bk_cidispla_i"
+   }
+  },
+  {
+   "row": 23187,
+   "model": "ek_bk_dfartifa",
+   "label": "[envkit]Draco Foundation, Artifact Case",
+   "pack": "srn_envprop",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/blocks-game.json",
+   "provenance": "More props built of boxes in code (`srn_envprop`, `srn_2da`; 2026-12-15)",
+   "added": "2026-12-15",
+   "blueprint": "ek_bk_dfartifa",
+   "category": 218
+  },
+  {
+   "row": 23188,
+   "model": "ek_bk_dfsmallc",
+   "label": "[envkit]Draco Foundation, Small Cases",
+   "pack": "srn_envprop",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/blocks-game.json",
+   "provenance": "More props built of boxes in code (`srn_envprop`, `srn_2da`; 2026-12-15)",
+   "added": "2026-12-15",
+   "blueprint": "ek_bk_dfsmallc",
+   "category": 218
+  },
+  {
+   "row": 23189,
+   "model": "ek_bk_hsdispla",
+   "label": "[envkit]Horizon Studio, Display Plinth",
+   "pack": "srn_envprop",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/blocks-game.json",
+   "provenance": "More props built of boxes in code (`srn_envprop`, `srn_2da`; 2026-12-15)",
+   "added": "2026-12-15",
+   "blueprint": "ek_bk_hsdispla",
+   "category": 218,
+   "lights": {
+    "lit": "ek_bk_hsdispla",
+    "out": "ek_bk_hsdispla_o",
+    "glow": "ek_bk_hsdispla_i"
+   }
+  },
+  {
+   "row": 23190,
+   "model": "ek_bk_pldispla",
+   "label": "[envkit]Penrose Library, Display Case",
+   "pack": "srn_envprop",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/blocks-game.json",
+   "provenance": "More props built of boxes in code (`srn_envprop`, `srn_2da`; 2026-12-15)",
+   "added": "2026-12-15",
+   "blueprint": "ek_bk_pldispla",
+   "category": 218
+  },
+  {
+   "row": 23191,
+   "model": "ek_bk_csgarage",
+   "label": "[envkit]Chop Shop, Garage Door",
+   "pack": "srn_envprop",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/blocks-game.json",
+   "provenance": "More props built of boxes in code (`srn_envprop`, `srn_2da`; 2026-12-15)",
+   "added": "2026-12-15",
+   "blueprint": "ek_bk_csgarage",
+   "category": 217,
+   "lights": {
+    "lit": "ek_bk_csgarage",
+    "out": "ek_bk_csgarage_o",
+    "glow": "ek_bk_csgarage_i"
+   }
+  },
+  {
+   "row": 23192,
+   "model": "ek_bk_cssecuri",
+   "label": "[envkit]Chop Shop, Security Shutter",
+   "pack": "srn_envprop",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/blocks-game.json",
+   "provenance": "More props built of boxes in code (`srn_envprop`, `srn_2da`; 2026-12-15)",
+   "added": "2026-12-15",
+   "blueprint": "ek_bk_cssecuri",
+   "category": 217,
+   "lights": {
+    "lit": "ek_bk_cssecuri",
+    "out": "ek_bk_cssecuri_o",
+    "glow": "ek_bk_cssecuri_i"
+   }
+  },
+  {
+   "row": 23193,
+   "model": "ek_bk_dsbaydoo",
+   "label": "[envkit]DocWagon Station, Bay Door",
+   "pack": "srn_envprop",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/blocks-game.json",
+   "provenance": "More props built of boxes in code (`srn_envprop`, `srn_2da`; 2026-12-15)",
+   "added": "2026-12-15",
+   "blueprint": "ek_bk_dsbaydoo",
+   "category": 217,
+   "lights": {
+    "lit": "ek_bk_dsbaydoo",
+    "out": "ek_bk_dsbaydoo_o",
+    "glow": "ek_bk_dsbaydoo_i"
+   }
+  },
+  {
+   "row": 23194,
+   "model": "ek_bk_gcservic",
+   "label": "[envkit]GridGuide Center, Service Bay Door",
+   "pack": "srn_envprop",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/blocks-game.json",
+   "provenance": "More props built of boxes in code (`srn_envprop`, `srn_2da`; 2026-12-15)",
+   "added": "2026-12-15",
+   "blueprint": "ek_bk_gcservic",
+   "category": 217,
+   "lights": {
+    "lit": "ek_bk_gcservic",
+    "out": "ek_bk_gcservic_o",
+    "glow": "ek_bk_gcservic_i"
+   }
+  },
+  {
+   "row": 23195,
+   "model": "ek_bk_hablastg",
+   "label": "[envkit]Hub Access, Blast Gate",
+   "pack": "srn_envprop",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/blocks-game.json",
+   "provenance": "More props built of boxes in code (`srn_envprop`, `srn_2da`; 2026-12-15)",
+   "added": "2026-12-15",
+   "blueprint": "ek_bk_hablastg",
+   "category": 217,
+   "lights": {
+    "lit": "ek_bk_hablastg",
+    "out": "ek_bk_hablastg_o",
+    "glow": "ek_bk_hablastg_i"
+   }
+  },
+  {
+   "row": 23196,
+   "model": "ek_bk_mfshutte",
+   "label": "[envkit]Mesametric Facility, Shutter Door",
+   "pack": "srn_envprop",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/blocks-game.json",
+   "provenance": "More props built of boxes in code (`srn_envprop`, `srn_2da`; 2026-12-15)",
+   "added": "2026-12-15",
+   "blueprint": "ek_bk_mfshutte",
+   "category": 217,
+   "lights": {
+    "lit": "ek_bk_mfshutte",
+    "out": "ek_bk_mfshutte_o",
+    "glow": "ek_bk_mfshutte_i"
+   }
+  },
+  {
+   "row": 23197,
+   "model": "ek_bk_stsealed",
+   "label": "[envkit]Smuggling Tunnel, Sealed Gate",
+   "pack": "srn_envprop",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/blocks-game.json",
+   "provenance": "More props built of boxes in code (`srn_envprop`, `srn_2da`; 2026-12-15)",
+   "added": "2026-12-15",
+   "blueprint": "ek_bk_stsealed",
+   "category": 217,
+   "lights": {
+    "lit": "ek_bk_stsealed",
+    "out": "ek_bk_stsealed_o",
+    "glow": "ek_bk_stsealed_i"
+   }
+  },
+  {
+   "row": 23198,
+   "model": "ek_bk_thhangar",
+   "label": "[envkit]T-Bird Hangar, Hangar Door",
+   "pack": "srn_envprop",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/blocks-game.json",
+   "provenance": "More props built of boxes in code (`srn_envprop`, `srn_2da`; 2026-12-15)",
+   "added": "2026-12-15",
+   "blueprint": "ek_bk_thhangar",
+   "category": 217,
+   "lights": {
+    "lit": "ek_bk_thhangar",
+    "out": "ek_bk_thhangar_o",
+    "glow": "ek_bk_thhangar_i"
+   }
+  },
+  {
+   "row": 23199,
+   "model": "ek_bk_uhbulkhe",
+   "label": "[envkit]Utility Hub, Bulkhead Door",
+   "pack": "srn_envprop",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/blocks-game.json",
+   "provenance": "More props built of boxes in code (`srn_envprop`, `srn_2da`; 2026-12-15)",
+   "added": "2026-12-15",
+   "blueprint": "ek_bk_uhbulkhe",
+   "category": 217,
+   "lights": {
+    "lit": "ek_bk_uhbulkhe",
+    "out": "ek_bk_uhbulkhe_o",
+    "glow": "ek_bk_uhbulkhe_i"
+   }
+  },
+  {
+   "row": 23200,
+   "model": "ek_bk_wtdockdo",
+   "label": "[envkit]Wuxing Terminal, Dock Door",
+   "pack": "srn_envprop",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/blocks-game.json",
+   "provenance": "More props built of boxes in code (`srn_envprop`, `srn_2da`; 2026-12-15)",
+   "added": "2026-12-15",
+   "blueprint": "ek_bk_wtdockdo",
+   "category": 217,
+   "lights": {
+    "lit": "ek_bk_wtdockdo",
+    "out": "ek_bk_wtdockdo_o",
+    "glow": "ek_bk_wtdockdo_i"
+   }
+  },
+  {
+   "row": 23201,
+   "model": "ek_bk_apcleanr",
+   "label": "[envkit]Apex Plasmids, Cleanroom Airlock",
+   "pack": "srn_envprop",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/blocks-game.json",
+   "provenance": "More props built of boxes in code (`srn_envprop`, `srn_2da`; 2026-12-15)",
+   "added": "2026-12-15",
+   "blueprint": "ek_bk_apcleanr",
+   "category": 217
+  },
+  {
+   "row": 23202,
+   "model": "ek_bk_acairloc",
+   "label": "[envkit]Aztechnology Compound, Airlock Door",
+   "pack": "srn_envprop",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/blocks-game.json",
+   "provenance": "More props built of boxes in code (`srn_envprop`, `srn_2da`; 2026-12-15)",
+   "added": "2026-12-15",
+   "blueprint": "ek_bk_acairloc",
+   "category": 217,
+   "lights": {
+    "lit": "ek_bk_acairloc",
+    "out": "ek_bk_acairloc_o",
+    "glow": "ek_bk_acairloc_i"
+   }
+  },
+  {
+   "row": 23203,
+   "model": "ek_bk_cisecure",
+   "label": "[envkit]Casquilho Imports, Secure Door",
+   "pack": "srn_envprop",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/blocks-game.json",
+   "provenance": "More props built of boxes in code (`srn_envprop`, `srn_2da`; 2026-12-15)",
+   "added": "2026-12-15",
+   "blueprint": "ek_bk_cisecure",
+   "category": 217
+  },
+  {
+   "row": 23204,
+   "model": "ek_bk_chhallwa",
+   "label": "[envkit]Coffin Hotel, Hallway Door",
+   "pack": "srn_envprop",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/blocks-game.json",
+   "provenance": "More props built of boxes in code (`srn_envprop`, `srn_2da`; 2026-12-15)",
+   "added": "2026-12-15",
+   "blueprint": "ek_bk_chhallwa",
+   "category": 217,
+   "lights": {
+    "lit": "ek_bk_chhallwa",
+    "out": "ek_bk_chhallwa_o",
+    "glow": "ek_bk_chhallwa_i"
+   }
+  },
+  {
+   "row": 23205,
+   "model": "ek_bk_chsafero",
+   "label": "[envkit]Coffin Hotel, Safe Room Door",
+   "pack": "srn_envprop",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/blocks-game.json",
+   "provenance": "More props built of boxes in code (`srn_envprop`, `srn_2da`; 2026-12-15)",
+   "added": "2026-12-15",
+   "blueprint": "ek_bk_chsafero",
+   "category": 217,
+   "lights": {
+    "lit": "ek_bk_chsafero",
+    "out": "ek_bk_chsafero_o",
+    "glow": "ek_bk_chsafero_i"
+   }
+  },
+  {
+   "row": 23206,
+   "model": "ek_bk_dfdragon",
+   "label": "[envkit]Draco Foundation, Dragon Door",
+   "pack": "srn_envprop",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/blocks-game.json",
+   "provenance": "More props built of boxes in code (`srn_envprop`, `srn_2da`; 2026-12-15)",
+   "added": "2026-12-15",
+   "blueprint": "ek_bk_dfdragon",
+   "category": 217,
+   "lights": {
+    "lit": "ek_bk_dfdragon",
+    "out": "ek_bk_dfdragon_o",
+    "glow": "ek_bk_dfdragon_i"
+   }
+  },
+  {
+   "row": 23207,
+   "model": "ek_bk_dfsteeld",
+   "label": "[envkit]Draco Foundation, Steel Door",
+   "pack": "srn_envprop",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/blocks-game.json",
+   "provenance": "More props built of boxes in code (`srn_envprop`, `srn_2da`; 2026-12-15)",
+   "added": "2026-12-15",
+   "blueprint": "ek_bk_dfsteeld",
+   "category": 217,
+   "lights": {
+    "lit": "ek_bk_dfsteeld",
+    "out": "ek_bk_dfsteeld_o",
+    "glow": "ek_bk_dfsteeld_i"
+   }
+  },
+  {
+   "row": 23208,
+   "model": "ek_bk_ecsecuri",
+   "label": "[envkit]Evo Clinic, Security Door",
+   "pack": "srn_envprop",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/blocks-game.json",
+   "provenance": "More props built of boxes in code (`srn_envprop`, `srn_2da`; 2026-12-15)",
+   "added": "2026-12-15",
+   "blueprint": "ek_bk_ecsecuri",
+   "category": 217,
+   "lights": {
+    "lit": "ek_bk_ecsecuri",
+    "out": "ek_bk_ecsecuri_o",
+    "glow": "ek_bk_ecsecuri_i"
+   }
+  },
+  {
+   "row": 23209,
+   "model": "ek_bk_gcceremo",
+   "label": "[envkit]Ghostwalker Compound, Ceremonial Door",
+   "pack": "srn_envprop",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/blocks-game.json",
+   "provenance": "More props built of boxes in code (`srn_envprop`, `srn_2da`; 2026-12-15)",
+   "added": "2026-12-15",
+   "blueprint": "ek_bk_gcceremo",
+   "category": 217,
+   "lights": {
+    "lit": "ek_bk_gcceremo",
+    "out": "ek_bk_gcceremo_o",
+    "glow": "ek_bk_gcceremo_i"
+   }
+  },
+  {
+   "row": 23210,
+   "model": "ek_bk_ktsecure",
+   "label": "[envkit]Koshari Trading House, Secure Door",
+   "pack": "srn_envprop",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/blocks-game.json",
+   "provenance": "More props built of boxes in code (`srn_envprop`, `srn_2da`; 2026-12-15)",
+   "added": "2026-12-15",
+   "blueprint": "ek_bk_ktsecure",
+   "category": 217
+  },
+  {
+   "row": 23211,
+   "model": "ek_bk_mlairloc",
+   "label": "[envkit]Mitsuhama Lab, Airlock Door",
+   "pack": "srn_envprop",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/blocks-game.json",
+   "provenance": "More props built of boxes in code (`srn_envprop`, `srn_2da`; 2026-12-15)",
+   "added": "2026-12-15",
+   "blueprint": "ek_bk_mlairloc",
+   "category": 217,
+   "lights": {
+    "lit": "ek_bk_mlairloc",
+    "out": "ek_bk_mlairloc_o",
+    "glow": "ek_bk_mlairloc_i"
+   }
+  },
+  {
+   "row": 23212,
+   "model": "ek_bk_plstaffd",
+   "label": "[envkit]Penrose Library, Staff Door",
+   "pack": "srn_envprop",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/blocks-game.json",
+   "provenance": "More props built of boxes in code (`srn_envprop`, `srn_2da`; 2026-12-15)",
+   "added": "2026-12-15",
+   "blueprint": "ek_bk_plstaffd",
+   "category": 217
+  },
+  {
+   "row": 23213,
+   "model": "ek_bk_mldroner",
+   "label": "[envkit]Mitsuhama Lab, Drone Rack",
+   "pack": "srn_envprop",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/blocks-game.json",
+   "provenance": "More props built of boxes in code (`srn_envprop`, `srn_2da`; 2026-12-15)",
+   "added": "2026-12-15",
+   "blueprint": "ek_bk_mldroner",
+   "category": 214,
+   "lights": {
+    "lit": "ek_bk_mldroner",
+    "out": "ek_bk_mldroner_o",
+    "glow": "ek_bk_mldroner_i"
+   }
+  },
+  {
+   "row": 23214,
+   "model": "ek_bk_pgelevat",
+   "label": "[envkit]Parking Garage, Elevator Door",
+   "pack": "srn_envprop",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/blocks-game.json",
+   "provenance": "More props built of boxes in code (`srn_envprop`, `srn_2da`; 2026-12-15)",
+   "added": "2026-12-15",
+   "blueprint": "ek_bk_pgelevat",
+   "category": 217,
+   "lights": {
+    "lit": "ek_bk_pgelevat",
+    "out": "ek_bk_pgelevat_o",
+    "glow": "ek_bk_pgelevat_i"
+   }
+  },
+  {
+   "row": 23215,
+   "model": "ek_bk_dfexecut",
+   "label": "[envkit]Draco Foundation, Executive Desk",
+   "pack": "srn_envprop",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/furnishings-game.json",
+   "provenance": "Furnishings through Meshy (`srn_envprop`, `srn_2da`; 2026-12-16)",
+   "added": "2026-12-15",
+   "blueprint": "ek_bk_dfexecut",
+   "category": 218
+  },
+  {
+   "row": 23216,
+   "model": "ek_bk_fcrecord",
+   "label": "[envkit]Focused Consulting, Records Cabinet",
+   "pack": "srn_envprop",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/blocks-game.json",
+   "provenance": "More props built of boxes in code (`srn_envprop`, `srn_2da`; 2026-12-15)",
+   "added": "2026-12-15",
+   "blueprint": "ek_bk_fcrecord",
+   "category": 218
+  },
+  {
+   "row": 23217,
+   "model": "ek_bk_sdfloors",
+   "label": "[envkit]Street Doc, Floor Scale",
+   "pack": "srn_envprop",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/blocks-game.json",
+   "provenance": "More props built of boxes in code (`srn_envprop`, `srn_2da`; 2026-12-15)",
+   "added": "2026-12-15",
+   "blueprint": "ek_bk_sdfloors",
+   "category": 218,
+   "lights": {
+    "lit": "ek_bk_sdfloors",
+    "out": "ek_bk_sdfloors_o",
+    "glow": "ek_bk_sdfloors_i"
+   }
+  },
+  {
+   "row": 23218,
+   "model": "ek_bk_apsample",
+   "label": "[envkit]Apex Plasmids, Sample Freezer",
+   "pack": "srn_envprop",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/blocks-game.json",
+   "provenance": "More props built of boxes in code (`srn_envprop`, `srn_2da`; 2026-12-15)",
+   "added": "2026-12-15",
+   "blueprint": "ek_bk_apsample",
+   "category": 218,
+   "lights": {
+    "lit": "ek_bk_apsample",
+    "out": "ek_bk_apsample_o",
+    "glow": "ek_bk_apsample_i"
+   }
+  },
+  {
+   "row": 23219,
+   "model": "ek_bk_ccgarage",
+   "label": "[envkit]CAS Checkpoint, Garage Bay",
+   "pack": "srn_envprop",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/blocks-game.json",
+   "provenance": "More props built of boxes in code (`srn_envprop`, `srn_2da`; 2026-12-15)",
+   "added": "2026-12-15",
+   "blueprint": "ek_bk_ccgarage",
+   "category": 217,
+   "lights": {
+    "lit": "ek_bk_ccgarage",
+    "out": "ek_bk_ccgarage_o",
+    "glow": "ek_bk_ccgarage_i"
+   }
+  },
+  {
+   "row": 23220,
+   "model": "ek_bk_esgearbe",
+   "label": "[envkit]Eagle Security, Gear Bench",
+   "pack": "srn_envprop",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/furnishings-game.json",
+   "provenance": "Furnishings through Meshy (`srn_envprop`, `srn_2da`; 2026-12-16)",
+   "added": "2026-12-15",
+   "blueprint": "ek_bk_esgearbe",
+   "category": 218,
+   "lights": {
+    "lit": "ek_bk_esgearbe",
+    "out": "ek_bk_esgearbe_o",
+    "glow": "ek_bk_esgearbe_i"
+   }
+  },
+  {
+   "row": 23221,
+   "model": "ek_bk_fcglassd",
+   "label": "[envkit]Focused Consulting, Glass Door",
+   "pack": "srn_envprop",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/blocks-game.json",
+   "provenance": "More props built of boxes in code (`srn_envprop`, `srn_2da`; 2026-12-15)",
+   "added": "2026-12-15",
+   "blueprint": "ek_bk_fcglassd",
+   "category": 217
+  },
+  {
+   "row": 23222,
+   "model": "ek_bk_plentran",
+   "label": "[envkit]Penrose Library, Entrance Doors",
+   "pack": "srn_envprop",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/blocks-game.json",
+   "provenance": "More props built of boxes in code (`srn_envprop`, `srn_2da`; 2026-12-15)",
+   "added": "2026-12-15",
+   "blueprint": "ek_bk_plentran",
+   "category": 217,
+   "lights": {
+    "lit": "ek_bk_plentran",
+    "out": "ek_bk_plentran_o",
+    "glow": "ek_bk_plentran_i"
+   }
+  },
+  {
+   "row": 23223,
+   "model": "ek_bk_hsgreens",
+   "label": "[envkit]Horizon Studio, Green Screen",
+   "pack": "srn_envprop",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/blocks-game.json",
+   "provenance": "More props built of boxes in code (`srn_envprop`, `srn_2da`; 2026-12-15)",
+   "added": "2026-12-15",
+   "blueprint": "ek_bk_hsgreens",
+   "category": 218,
+   "lights": {
+    "lit": "ek_bk_hsgreens",
+    "out": "ek_bk_hsgreens_o",
+    "glow": "ek_bk_hsgreens_i"
+   }
+  },
+  {
+   "row": 23224,
+   "model": "ek_bk_nsgreens",
+   "label": "[envkit]NABS Studio, Green Screen",
+   "pack": "srn_envprop",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/blocks-game.json",
+   "provenance": "More props built of boxes in code (`srn_envprop`, `srn_2da`; 2026-12-15)",
+   "added": "2026-12-15",
+   "blueprint": "ek_bk_nsgreens",
+   "category": 218
+  },
+  {
+   "row": 23225,
+   "model": "ek_bk_ccinspec",
+   "label": "[envkit]CAS Checkpoint, Inspection Booth",
+   "pack": "srn_envprop",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/blocks-game.json",
+   "provenance": "More props built of boxes in code (`srn_envprop`, `srn_2da`; 2026-12-15)",
+   "added": "2026-12-15",
+   "blueprint": "ek_bk_ccinspec",
+   "category": 210,
+   "lights": {
+    "lit": "ek_bk_ccinspec",
+    "out": "ek_bk_ccinspec_o",
+    "glow": "ek_bk_ccinspec_i"
+   }
+  },
+  {
+   "row": 23226,
+   "model": "ek_bk_ccsecuri",
+   "label": "[envkit]CAS Checkpoint, Security Kiosk",
+   "pack": "srn_envprop",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/blocks-game.json",
+   "provenance": "More props built of boxes in code (`srn_envprop`, `srn_2da`; 2026-12-15)",
+   "added": "2026-12-15",
+   "blueprint": "ek_bk_ccsecuri",
+   "category": 210,
+   "lights": {
+    "lit": "ek_bk_ccsecuri",
+    "out": "ek_bk_ccsecuri_o",
+    "glow": "ek_bk_ccsecuri_i"
+   }
+  },
+  {
+   "row": 23227,
+   "model": "ek_bk_haguardb",
+   "label": "[envkit]Hub Access, Guard Booth",
+   "pack": "srn_envprop",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/blocks-game.json",
+   "provenance": "More props built of boxes in code (`srn_envprop`, `srn_2da`; 2026-12-15)",
+   "added": "2026-12-15",
+   "blueprint": "ek_bk_haguardb",
+   "category": 210,
+   "lights": {
+    "lit": "ek_bk_haguardb",
+    "out": "ek_bk_haguardb_o",
+    "glow": "ek_bk_haguardb_i"
+   }
+  },
+  {
+   "row": 23228,
+   "model": "ek_bk_haproces",
+   "label": "[envkit]Hub Access, Processing Booth",
+   "pack": "srn_envprop",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/blocks-game.json",
+   "provenance": "More props built of boxes in code (`srn_envprop`, `srn_2da`; 2026-12-15)",
+   "added": "2026-12-15",
+   "blueprint": "ek_bk_haproces",
+   "category": 210,
+   "lights": {
+    "lit": "ek_bk_haproces",
+    "out": "ek_bk_haproces_o",
+    "glow": "ek_bk_haproces_i"
+   }
+  },
+  {
+   "row": 23229,
+   "model": "ek_bk_pgcashie",
+   "label": "[envkit]Parking Garage, Cashier Booth",
+   "pack": "srn_envprop",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/blocks-game.json",
+   "provenance": "More props built of boxes in code (`srn_envprop`, `srn_2da`; 2026-12-15)",
+   "added": "2026-12-15",
+   "blueprint": "ek_bk_pgcashie",
+   "category": 210,
+   "lights": {
+    "lit": "ek_bk_pgcashie",
+    "out": "ek_bk_pgcashie_o",
+    "glow": "ek_bk_pgcashie_i"
+   }
+  },
+  {
+   "row": 23230,
+   "model": "ek_bk_ssmainte",
+   "label": "[envkit]Shiawase Substation, Maintenance Kiosk",
+   "pack": "srn_envprop",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/blocks-game.json",
+   "provenance": "More props built of boxes in code (`srn_envprop`, `srn_2da`; 2026-12-15)",
+   "added": "2026-12-15",
+   "blueprint": "ek_bk_ssmainte",
+   "category": 210,
+   "lights": {
+    "lit": "ek_bk_ssmainte",
+    "out": "ek_bk_ssmainte_o",
+    "glow": "ek_bk_ssmainte_i"
+   }
+  },
+  {
+   "row": 23231,
+   "model": "ek_bk_ucguardb",
+   "label": "[envkit]UCAS Checkpoint, Guard Booth",
+   "pack": "srn_envprop",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/blocks-game.json",
+   "provenance": "More props built of boxes in code (`srn_envprop`, `srn_2da`; 2026-12-15)",
+   "added": "2026-12-15",
+   "blueprint": "ek_bk_ucguardb",
+   "category": 210,
+   "lights": {
+    "lit": "ek_bk_ucguardb",
+    "out": "ek_bk_ucguardb_o",
+    "glow": "ek_bk_ucguardb_i"
+   }
+  },
+  {
+   "row": 23232,
+   "model": "ek_bk_acbiohaz",
+   "label": "[envkit]Aztechnology Compound, Biohazard Crate",
+   "pack": "srn_envprop",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/blocks-game.json",
+   "provenance": "More props built of boxes in code (`srn_envprop`, `srn_2da`; 2026-12-15)",
+   "added": "2026-12-15",
+   "blueprint": "ek_bk_acbiohaz",
+   "category": 216
+  },
+  {
+   "row": 23233,
+   "model": "ek_bk_dfartif2",
+   "label": "[envkit]Draco Foundation, Artifact Trunk",
+   "pack": "srn_envprop",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/blocks-game.json",
+   "provenance": "More props built of boxes in code (`srn_envprop`, `srn_2da`; 2026-12-15)",
+   "added": "2026-12-15",
+   "blueprint": "ek_bk_dfartif2",
+   "category": 216
+  },
+  {
+   "row": 23234,
+   "model": "ek_bk_hsroadca",
+   "label": "[envkit]Horizon Studio, Road Case",
+   "pack": "srn_envprop",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/blocks-game.json",
+   "provenance": "More props built of boxes in code (`srn_envprop`, `srn_2da`; 2026-12-15)",
+   "added": "2026-12-16",
+   "blueprint": "ek_bk_hsroadca",
+   "category": 216
+  },
+  {
+   "row": 23235,
+   "model": "ek_bk_apbiohaz",
+   "label": "[envkit]Apex Plasmids, Biohazard Locker",
+   "pack": "srn_envprop",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/blocks-game.json",
+   "provenance": "More props built of boxes in code (`srn_envprop`, `srn_2da`; 2026-12-15)",
+   "added": "2026-12-16",
+   "blueprint": "ek_bk_apbiohaz",
+   "category": 218
+  },
+  {
+   "row": 23236,
+   "model": "ek_bk_eseviden",
+   "label": "[envkit]Eagle Security, Evidence Locker",
+   "pack": "srn_envprop",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/blocks-game.json",
+   "provenance": "More props built of boxes in code (`srn_envprop`, `srn_2da`; 2026-12-15)",
+   "added": "2026-12-16",
+   "blueprint": "ek_bk_eseviden",
+   "category": 218
+  },
+  {
+   "row": 23237,
+   "model": "ek_bk_ststashl",
+   "label": "[envkit]Smuggling Tunnel, Stash Locker",
+   "pack": "srn_envprop",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/blocks-game.json",
+   "provenance": "More props built of boxes in code (`srn_envprop`, `srn_2da`; 2026-12-15)",
+   "added": "2026-12-16",
+   "blueprint": "ek_bk_ststashl",
+   "category": 218
+  },
+  {
+   "row": 23238,
+   "model": "ek_bk_zceviden",
+   "label": "[envkit]ZDF Command, Evidence Locker",
+   "pack": "srn_envprop",
+   "lights": {
+    "lit": "ek_bk_zceviden",
+    "out": "ek_bk_zceviden_o",
+    "glow": "ek_bk_zceviden_i"
+   },
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/blocks-game.json",
+   "provenance": "More props built of boxes in code (`srn_envprop`, `srn_2da`; 2026-12-15)",
+   "added": "2026-12-16",
+   "blueprint": "ek_bk_zceviden",
+   "category": 218
+  },
+  {
+   "row": 23239,
+   "model": "ek_bk_hamapcon",
+   "label": "[envkit]Hub Access, Map Console",
+   "pack": "srn_envprop",
+   "lights": {
+    "lit": "ek_bk_hamapcon",
+    "out": "ek_bk_hamapcon_o",
+    "glow": "ek_bk_hamapcon_i"
+   },
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/blocks-game.json",
+   "provenance": "More props built of boxes in code (`srn_envprop`, `srn_2da`; 2026-12-15)",
+   "added": "2026-12-16",
+   "blueprint": "ek_bk_hamapcon",
+   "category": 210
+  },
+  {
+   "row": 23240,
+   "model": "ek_bk_ccticket",
+   "label": "[envkit]Chavez Casino, Ticket Kiosk",
+   "pack": "srn_envprop",
+   "lights": {
+    "lit": "ek_bk_ccticket",
+    "out": "ek_bk_ccticket_o",
+    "glow": "ek_bk_ccticket_i"
+   },
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/blocks-game.json",
+   "provenance": "More props built of boxes in code (`srn_envprop`, `srn_2da`; 2026-12-15)",
+   "added": "2026-12-16",
+   "blueprint": "ek_bk_ccticket",
+   "category": 214
+  },
+  {
+   "row": 23241,
+   "model": "ek_bk_pgpaykio",
+   "label": "[envkit]Parking Garage, Pay Kiosk",
+   "pack": "srn_envprop",
+   "lights": {
+    "lit": "ek_bk_pgpaykio",
+    "out": "ek_bk_pgpaykio_o",
+    "glow": "ek_bk_pgpaykio_i"
+   },
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/blocks-game.json",
+   "provenance": "More props built of boxes in code (`srn_envprop`, `srn_2da`; 2026-12-15)",
+   "added": "2026-12-16",
+   "blueprint": "ek_bk_pgpaykio",
+   "category": 214
+  },
+  {
+   "row": 23242,
+   "model": "ek_bk_pgticket",
+   "label": "[envkit]Parking Garage, Ticket Machine",
+   "pack": "srn_envprop",
+   "lights": {
+    "lit": "ek_bk_pgticket",
+    "out": "ek_bk_pgticket_o",
+    "glow": "ek_bk_pgticket_i"
+   },
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/blocks-game.json",
+   "provenance": "More props built of boxes in code (`srn_envprop`, `srn_2da`; 2026-12-15)",
+   "added": "2026-12-16",
+   "blueprint": "ek_bk_pgticket",
+   "category": 214
+  },
+  {
+   "row": 23243,
+   "model": "ek_bk_nhbatter",
+   "label": "[envkit]NeoNET Hub, Battery Cabinet",
+   "pack": "srn_envprop",
+   "lights": {
+    "lit": "ek_bk_nhbatter",
+    "out": "ek_bk_nhbatter_o",
+    "glow": "ek_bk_nhbatter_i"
+   },
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/blocks-game.json",
+   "provenance": "More props built of boxes in code (`srn_envprop`, `srn_2da`; 2026-12-15)",
+   "added": "2026-12-16",
+   "blueprint": "ek_bk_nhbatter",
+   "category": 215
+  },
+  {
+   "row": 23244,
+   "model": "ek_bk_nssitesi",
+   "label": "[envkit]NABS Studio, Site Sign",
+   "pack": "srn_envprop",
+   "lights": {
+    "lit": "ek_bk_nssitesi",
+    "out": "ek_bk_nssitesi_o",
+    "glow": "ek_bk_nssitesi_i"
+   },
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/blocks-game.json",
+   "provenance": "More props built of boxes in code (`srn_envprop`, `srn_2da`; 2026-12-15)",
+   "added": "2026-12-16",
+   "blueprint": "ek_bk_nssitesi",
+   "category": 208
+  },
+  {
+   "row": 23245,
+   "model": "ek_bk_aprecept",
+   "label": "[envkit]Apex Plasmids, Reception Desk",
+   "pack": "srn_envprop",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/furnishings-game.json",
+   "provenance": "Furnishings through Meshy (`srn_envprop`, `srn_2da`; 2026-12-16)",
+   "added": "2026-12-16",
+   "blueprint": "ek_bk_aprecept",
+   "category": 218
+  },
+  {
+   "row": 23246,
+   "model": "ek_bk_acrecept",
+   "label": "[envkit]Aztechnology Compound, Reception Desk",
+   "pack": "srn_envprop",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/blocks-game.json",
+   "provenance": "More props built of boxes in code (`srn_envprop`, `srn_2da`; 2026-12-15)",
+   "added": "2026-12-16",
+   "blueprint": "ek_bk_acrecept",
+   "category": 218
+  },
+  {
+   "row": 23247,
+   "model": "ek_bk_chchecki",
+   "label": "[envkit]Coffin Hotel, Check In Desk",
+   "pack": "srn_envprop",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/furnishings-game.json",
+   "provenance": "Furnishings through Meshy (`srn_envprop`, `srn_2da`; 2026-12-16)",
+   "added": "2026-12-16",
+   "blueprint": "ek_bk_chchecki",
+   "category": 218,
+   "lights": {
+    "lit": "ek_bk_chchecki",
+    "out": "ek_bk_chchecki_o",
+    "glow": "ek_bk_chchecki_i"
+   }
+  },
+  {
+   "row": 23248,
+   "model": "ek_bk_esrecept",
+   "label": "[envkit]Eagle Security, Reception Desk",
+   "pack": "srn_envprop",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/blocks-game.json",
+   "provenance": "More props built of boxes in code (`srn_envprop`, `srn_2da`; 2026-12-15)",
+   "added": "2026-12-16",
+   "blueprint": "ek_bk_esrecept",
+   "category": 218
+  },
+  {
+   "row": 23249,
+   "model": "ek_bk_fcrecept",
+   "label": "[envkit]Focused Consulting, Reception Desk",
+   "pack": "srn_envprop",
+   "lights": {
+    "lit": "ek_bk_fcrecept",
+    "out": "ek_bk_fcrecept_o",
+    "glow": "ek_bk_fcrecept_i"
+   },
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/blocks-game.json",
+   "provenance": "More props built of boxes in code (`srn_envprop`, `srn_2da`; 2026-12-15)",
+   "added": "2026-12-16",
+   "blueprint": "ek_bk_fcrecept",
+   "category": 218
+  },
+  {
+   "row": 23250,
+   "model": "ek_bk_kerecept",
+   "label": "[envkit]Knight Errant Post, Reception Desk",
+   "pack": "srn_envprop",
+   "lights": {
+    "lit": "ek_bk_kerecept",
+    "out": "ek_bk_kerecept_o",
+    "glow": "ek_bk_kerecept_i"
+   },
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/blocks-game.json",
+   "provenance": "More props built of boxes in code (`srn_envprop`, `srn_2da`; 2026-12-15)",
+   "added": "2026-12-16",
+   "blueprint": "ek_bk_kerecept",
+   "category": 218
+  },
+  {
+   "row": 23251,
+   "model": "ek_bk_lsrecept",
+   "label": "[envkit]Lone Star Precinct, Reception Desk",
+   "pack": "srn_envprop",
+   "lights": {
+    "lit": "ek_bk_lsrecept",
+    "out": "ek_bk_lsrecept_o",
+    "glow": "ek_bk_lsrecept_i"
+   },
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/blocks-game.json",
+   "provenance": "More props built of boxes in code (`srn_envprop`, `srn_2da`; 2026-12-15)",
+   "added": "2026-12-16",
+   "blueprint": "ek_bk_lsrecept",
+   "category": 218
+  },
+  {
+   "row": 23252,
+   "model": "ek_bk_nsrecept",
+   "label": "[envkit]NABS Studio, Reception Desk",
+   "pack": "srn_envprop",
+   "lights": {
+    "lit": "ek_bk_nsrecept",
+    "out": "ek_bk_nsrecept_o",
+    "glow": "ek_bk_nsrecept_i"
+   },
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/blocks-game.json",
+   "provenance": "More props built of boxes in code (`srn_envprop`, `srn_2da`; 2026-12-15)",
+   "added": "2026-12-16",
+   "blueprint": "ek_bk_nsrecept",
+   "category": 218
+  },
+  {
+   "row": 23253,
+   "model": "ek_bk_pcpermi2",
+   "label": "[envkit]PCC Customs, Permit Desk",
+   "pack": "srn_envprop",
+   "lights": {
+    "lit": "ek_bk_pcpermi2",
+    "out": "ek_bk_pcpermi2_o",
+    "glow": "ek_bk_pcpermi2_i"
+   },
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/blocks-game.json",
+   "provenance": "More props built of boxes in code (`srn_envprop`, `srn_2da`; 2026-12-15)",
+   "added": "2026-12-16",
+   "blueprint": "ek_bk_pcpermi2",
+   "category": 218
+  },
+  {
+   "row": 23254,
+   "model": "ek_bk_rnrecept",
+   "label": "[envkit]Renraku Node, Reception Desk",
+   "pack": "srn_envprop",
+   "lights": {
+    "lit": "ek_bk_rnrecept",
+    "out": "ek_bk_rnrecept_o",
+    "glow": "ek_bk_rnrecept_i"
+   },
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/blocks-game.json",
+   "provenance": "More props built of boxes in code (`srn_envprop`, `srn_2da`; 2026-12-15)",
+   "added": "2026-12-16",
+   "blueprint": "ek_bk_rnrecept",
+   "category": 218
+  },
+  {
+   "row": 23255,
+   "model": "ek_bk_scpermit",
+   "label": "[envkit]Sioux Checkpoint, Permit Desk",
+   "pack": "srn_envprop",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/blocks-game.json",
+   "provenance": "More props built of boxes in code (`srn_envprop`, `srn_2da`; 2026-12-15)",
+   "added": "2026-12-16",
+   "blueprint": "ek_bk_scpermit",
+   "category": 218
+  },
+  {
+   "row": 23256,
+   "model": "ek_bk_sdrecept",
+   "label": "[envkit]Street Doc, Reception Desk",
+   "pack": "srn_envprop",
+   "lights": {
+    "lit": "ek_bk_sdrecept",
+    "out": "ek_bk_sdrecept_o",
+    "glow": "ek_bk_sdrecept_i"
+   },
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/furnishings-game.json",
+   "provenance": "Furnishings through Meshy (`srn_envprop`, `srn_2da`; 2026-12-16)",
+   "added": "2026-12-16",
+   "blueprint": "ek_bk_sdrecept",
+   "category": 218
+  },
+  {
+   "row": 23257,
+   "model": "ek_bk_uccustom",
+   "label": "[envkit]UCAS Checkpoint, Customs Desk",
+   "pack": "srn_envprop",
+   "lights": {
+    "lit": "ek_bk_uccustom",
+    "out": "ek_bk_uccustom_o",
+    "glow": "ek_bk_uccustom_i"
+   },
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/blocks-game.json",
+   "provenance": "More props built of boxes in code (`srn_envprop`, `srn_2da`; 2026-12-15)",
+   "added": "2026-12-16",
+   "blueprint": "ek_bk_uccustom",
+   "category": 218
+  },
+  {
+   "row": 23258,
+   "model": "ek_bk_wcrecept",
+   "label": "[envkit]Warpdrive Campus, Reception Desk",
+   "pack": "srn_envprop",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/furnishings-game.json",
+   "provenance": "Furnishings through Meshy (`srn_envprop`, `srn_2da`; 2026-12-16)",
+   "added": "2026-12-16",
+   "blueprint": "ek_bk_wcrecept",
+   "category": 218,
+   "lights": {
+    "lit": "ek_bk_wcrecept",
+    "out": "ek_bk_wcrecept_o",
+    "glow": "ek_bk_wcrecept_i"
+   }
+  },
+  {
+   "row": 23259,
+   "model": "ek_bk_wehostes",
+   "label": "[envkit]Weekday Eclipse, Hostess Podium",
+   "pack": "srn_envprop",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/furnishings-game.json",
+   "provenance": "Furnishings through Meshy (`srn_envprop`, `srn_2da`; 2026-12-16)",
+   "added": "2026-12-16",
+   "blueprint": "ek_bk_wehostes",
+   "category": 218,
+   "lights": {
+    "lit": "ek_bk_wehostes",
+    "out": "ek_bk_wehostes_o",
+    "glow": "ek_bk_wehostes_i"
+   }
+  },
+  {
+   "row": 23260,
+   "model": "ek_bk_wtcustom",
+   "label": "[envkit]Wuxing Terminal, Customs Desk",
+   "pack": "srn_envprop",
+   "lights": {
+    "lit": "ek_bk_wtcustom",
+    "out": "ek_bk_wtcustom_o",
+    "glow": "ek_bk_wtcustom_i"
+   },
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/blocks-game.json",
+   "provenance": "More props built of boxes in code (`srn_envprop`, `srn_2da`; 2026-12-15)",
+   "added": "2026-12-16",
+   "blueprint": "ek_bk_wtcustom",
+   "category": 218
+  },
+  {
+   "row": 23261,
+   "model": "ek_bk_werestro",
+   "label": "[envkit]Weekday Eclipse, Restroom Doors",
+   "pack": "srn_envprop",
+   "lights": {
+    "lit": "ek_bk_werestro",
+    "out": "ek_bk_werestro_o",
+    "glow": "ek_bk_werestro_i"
+   },
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/blocks-game.json",
+   "provenance": "More props built of boxes in code (`srn_envprop`, `srn_2da`; 2026-12-15)",
+   "added": "2026-12-16",
+   "blueprint": "ek_bk_werestro",
+   "category": 217
+  },
+  {
+   "row": 23262,
+   "model": "ek_bk_smsaniti",
+   "label": "[envkit]Sports Medical, Sanitizer Stand",
+   "pack": "srn_envprop",
+   "lights": {
+    "lit": "ek_bk_smsaniti",
+    "out": "ek_bk_smsaniti_o",
+    "glow": "ek_bk_smsaniti_i"
+   },
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/blocks-game.json",
+   "provenance": "More props built of boxes in code (`srn_envprop`, `srn_2da`; 2026-12-15)",
+   "added": "2026-12-16",
+   "blueprint": "ek_bk_smsaniti",
+   "category": 218
+  },
+  {
+   "row": 23263,
+   "model": "ek_bk_rnserver",
+   "label": "[envkit]Renraku Node, Server Racks",
+   "pack": "srn_envprop",
+   "lights": {
+    "lit": "ek_bk_rnserver",
+    "out": "ek_bk_rnserver_o",
+    "glow": "ek_bk_rnserver_i"
+   },
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/blocks-game.json",
+   "provenance": "More props built of boxes in code (`srn_envprop`, `srn_2da`; 2026-12-15)",
+   "added": "2026-12-16",
+   "blueprint": "ek_bk_rnserver",
+   "category": 214
+  },
+  {
+   "row": 23264,
+   "model": "ek_bk_wcserver",
+   "label": "[envkit]Warpdrive Campus, Server Rack",
+   "pack": "srn_envprop",
+   "lights": {
+    "lit": "ek_bk_wcserver",
+    "out": "ek_bk_wcserver_o",
+    "glow": "ek_bk_wcserver_i"
+   },
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/blocks-game.json",
+   "provenance": "More props built of boxes in code (`srn_envprop`, `srn_2da`; 2026-12-15)",
+   "added": "2026-12-16",
+   "blueprint": "ek_bk_wcserver",
+   "category": 214
+  },
+  {
+   "row": 23265,
+   "model": "ek_bk_cishelfu",
+   "label": "[envkit]Casquilho Imports, Shelf Unit",
+   "pack": "srn_envprop",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/blocks-game.json",
+   "provenance": "More props built of boxes in code (`srn_envprop`, `srn_2da`; 2026-12-15)",
+   "added": "2026-12-16",
+   "blueprint": "ek_bk_cishelfu",
+   "category": 218
+  },
+  {
+   "row": 23266,
+   "model": "ek_bk_dfarchiv",
+   "label": "[envkit]Draco Foundation, Archive Bookcase",
+   "pack": "srn_envprop",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/blocks-game.json",
+   "provenance": "More props built of boxes in code (`srn_envprop`, `srn_2da`; 2026-12-15)",
+   "added": "2026-12-16",
+   "blueprint": "ek_bk_dfarchiv",
+   "category": 218
+  },
+  {
+   "row": 23267,
+   "model": "ek_bk_gcarchiv",
+   "label": "[envkit]Ghostwalker Compound, Archive Shelf",
+   "pack": "srn_envprop",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/blocks-game.json",
+   "provenance": "More props built of boxes in code (`srn_envprop`, `srn_2da`; 2026-12-15)",
+   "added": "2026-12-16",
+   "blueprint": "ek_bk_gcarchiv",
+   "category": 218
+  },
+  {
+   "row": 23268,
+   "model": "ek_bk_mfpartsr",
+   "label": "[envkit]Mesametric Facility, Parts Rack",
+   "pack": "srn_envprop",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/blocks-game.json",
+   "provenance": "More props built of boxes in code (`srn_envprop`, `srn_2da`; 2026-12-15)",
+   "added": "2026-12-16",
+   "blueprint": "ek_bk_mfpartsr",
+   "category": 218
+  },
+  {
+   "row": 23269,
+   "model": "ek_bk_plmagazi",
+   "label": "[envkit]Penrose Library, Magazine Rack",
+   "pack": "srn_envprop",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/blocks-game.json",
+   "provenance": "More props built of boxes in code (`srn_envprop`, `srn_2da`; 2026-12-15)",
+   "added": "2026-12-16",
+   "blueprint": "ek_bk_plmagazi",
+   "category": 218
+  },
+  {
+   "row": 23270,
+   "model": "ek_bk_pltallbo",
+   "label": "[envkit]Penrose Library, Tall Bookcase",
+   "pack": "srn_envprop",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/blocks-game.json",
+   "provenance": "More props built of boxes in code (`srn_envprop`, `srn_2da`; 2026-12-15)",
+   "added": "2026-12-16",
+   "blueprint": "ek_bk_pltallbo",
+   "category": 218
+  },
+  {
+   "row": 23271,
+   "model": "ek_bk_plwidebo",
+   "label": "[envkit]Penrose Library, Wide Bookcase",
+   "pack": "srn_envprop",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/blocks-game.json",
+   "provenance": "More props built of boxes in code (`srn_envprop`, `srn_2da`; 2026-12-15)",
+   "added": "2026-12-16",
+   "blueprint": "ek_bk_plwidebo",
+   "category": 218
+  },
+  {
+   "row": 23272,
+   "model": "ek_bk_sdsupply",
+   "label": "[envkit]Street Doc, Supply Shelving",
+   "pack": "srn_envprop",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/blocks-game.json",
+   "provenance": "More props built of boxes in code (`srn_envprop`, `srn_2da`; 2026-12-15)",
+   "added": "2026-12-16",
+   "blueprint": "ek_bk_sdsupply",
+   "category": 218
+  },
+  {
+   "row": 23273,
+   "model": "ek_bk_wrdrumra",
+   "label": "[envkit]Water Reclamation, Drum Rack",
+   "pack": "srn_envprop",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/blocks-game.json",
+   "provenance": "More props built of boxes in code (`srn_envprop`, `srn_2da`; 2026-12-15)",
+   "added": "2026-12-16",
+   "blueprint": "ek_bk_wrdrumra",
+   "category": 218
+  },
+  {
+   "row": 23274,
+   "model": "ek_bk_keshield",
+   "label": "[envkit]Knight Errant Post, Shield Rack",
+   "pack": "srn_envprop",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/blocks-game.json",
+   "provenance": "More props built of boxes in code (`srn_envprop`, `srn_2da`; 2026-12-15)",
+   "added": "2026-12-16",
+   "blueprint": "ek_bk_keshield",
+   "category": 210
+  },
+  {
+   "row": 23275,
+   "model": "ek_bk_cishopco",
+   "label": "[envkit]Casquilho Imports, Shop Counter",
+   "pack": "srn_envprop",
+   "lights": {
+    "lit": "ek_bk_cishopco",
+    "out": "ek_bk_cishopco_o",
+    "glow": "ek_bk_cishopco_i"
+   },
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/furnishings-game.json",
+   "provenance": "Furnishings through Meshy (`srn_envprop`, `srn_2da`; 2026-12-16)",
+   "added": "2026-12-16",
+   "blueprint": "ek_bk_cishopco",
+   "category": 218
+  },
+  {
+   "row": 23276,
+   "model": "ek_bk_wecoatch",
+   "label": "[envkit]Weekday Eclipse, Coat Check",
+   "pack": "srn_envprop",
+   "lights": {
+    "lit": "ek_bk_wecoatch",
+    "out": "ek_bk_wecoatch_o",
+    "glow": "ek_bk_wecoatch_i"
+   },
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/blocks-game.json",
+   "provenance": "More props built of boxes in code (`srn_envprop`, `srn_2da`; 2026-12-15)",
+   "added": "2026-12-16",
+   "blueprint": "ek_bk_wecoatch",
+   "category": 218
+  },
+  {
+   "row": 23277,
+   "model": "ek_bk_pgskybri",
+   "label": "[envkit]Parking Garage, Skybridge Segment",
+   "pack": "srn_envprop",
+   "lights": {
+    "lit": "ek_bk_pgskybri",
+    "out": "ek_bk_pgskybri_o",
+    "glow": "ek_bk_pgskybri_i"
+   },
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/blocks-game.json",
+   "provenance": "More props built of boxes in code (`srn_envprop`, `srn_2da`; 2026-12-15)",
+   "added": "2026-12-16",
+   "blueprint": "ek_bk_pgskybri",
+   "category": 217
+  },
+  {
+   "row": 23278,
+   "model": "ek_bk_haspikes",
+   "label": "[envkit]Hub Access, Spike Strip",
+   "pack": "srn_envprop",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/blocks-game.json",
+   "provenance": "More props built of boxes in code (`srn_envprop`, `srn_2da`; 2026-12-15)",
+   "added": "2026-12-16",
+   "blueprint": "ek_bk_haspikes",
+   "category": 211
+  },
+  {
+   "row": 23279,
+   "model": "ek_bk_acspecim",
+   "label": "[envkit]Aztechnology Compound, Specimen Cabinet",
+   "pack": "srn_envprop",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/blocks-game.json",
+   "provenance": "More props built of boxes in code (`srn_envprop`, `srn_2da`; 2026-12-15)",
+   "added": "2026-12-16",
+   "blueprint": "ek_bk_acspecim",
+   "category": 218
+  },
+  {
+   "row": 23280,
+   "model": "ek_bk_cistashc",
+   "label": "[envkit]Casquilho Imports, Stash Cabinet",
+   "pack": "srn_envprop",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/blocks-game.json",
+   "provenance": "More props built of boxes in code (`srn_envprop`, `srn_2da`; 2026-12-15)",
+   "added": "2026-12-16",
+   "blueprint": "ek_bk_cistashc",
+   "category": 218
+  },
+  {
+   "row": 23281,
+   "model": "ek_bk_dfcreden",
+   "label": "[envkit]Draco Foundation, Credenza",
+   "pack": "srn_envprop",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/blocks-game.json",
+   "provenance": "More props built of boxes in code (`srn_envprop`, `srn_2da`; 2026-12-15)",
+   "added": "2026-12-16",
+   "blueprint": "ek_bk_dfcreden",
+   "category": 218
+  },
+  {
+   "row": 23282,
+   "model": "ek_bk_lseviden",
+   "label": "[envkit]Lone Star Precinct, Evidence Cabinet",
+   "pack": "srn_envprop",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/blocks-game.json",
+   "provenance": "More props built of boxes in code (`srn_envprop`, `srn_2da`; 2026-12-15)",
+   "added": "2026-12-16",
+   "blueprint": "ek_bk_lseviden",
+   "category": 218
+  },
+  {
+   "row": 23283,
+   "model": "ek_bk_mlpartsc",
+   "label": "[envkit]Mitsuhama Lab, Parts Cabinet",
+   "pack": "srn_envprop",
+   "lights": {
+    "lit": "ek_bk_mlpartsc",
+    "out": "ek_bk_mlpartsc_o",
+    "glow": "ek_bk_mlpartsc_i"
+   },
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/blocks-game.json",
+   "provenance": "More props built of boxes in code (`srn_envprop`, `srn_2da`; 2026-12-15)",
+   "added": "2026-12-16",
+   "blueprint": "ek_bk_mlpartsc",
+   "category": 218
+  },
+  {
+   "row": 23284,
+   "model": "ek_bk_sdcyberw",
+   "label": "[envkit]Street Doc, Cyberware Storage",
+   "pack": "srn_envprop",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/blocks-game.json",
+   "provenance": "More props built of boxes in code (`srn_envprop`, `srn_2da`; 2026-12-15)",
+   "added": "2026-12-16",
+   "blueprint": "ek_bk_sdcyberw",
+   "category": 218
+  },
+  {
+   "row": 23285,
+   "model": "ek_bk_sdmedic2",
+   "label": "[envkit]Street Doc, Medical Cabinet",
+   "pack": "srn_envprop",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/blocks-game.json",
+   "provenance": "More props built of boxes in code (`srn_envprop`, `srn_2da`; 2026-12-15)",
+   "added": "2026-12-16",
+   "blueprint": "ek_bk_sdmedic2",
+   "category": 218
+  },
+  {
+   "row": 23286,
+   "model": "ek_bk_scwallsi",
+   "label": "[envkit]Sioux Checkpoint, Wall Sign",
+   "pack": "srn_envprop",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/blocks-game.json",
+   "provenance": "More props built of boxes in code (`srn_envprop`, `srn_2da`; 2026-12-15)",
+   "added": "2026-12-16",
+   "blueprint": "ek_bk_scwallsi",
+   "category": 208
+  },
+  {
+   "row": 23287,
+   "model": "ek_bk_sdtoolca",
+   "label": "[envkit]Street Doc, Tool Cabinet",
+   "pack": "srn_envprop",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/blocks-game.json",
+   "provenance": "More props built of boxes in code (`srn_envprop`, `srn_2da`; 2026-12-15)",
+   "added": "2026-12-16",
+   "blueprint": "ek_bk_sdtoolca",
+   "category": 218
+  },
+  {
+   "row": 23288,
+   "model": "ek_bk_hatrashb",
+   "label": "[envkit]Hub Access, Trash Bin",
+   "pack": "srn_envprop",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/blocks-game.json",
+   "provenance": "More props built of boxes in code (`srn_envprop`, `srn_2da`; 2026-12-15)",
+   "added": "2026-12-16",
+   "blueprint": "ek_bk_hatrashb",
+   "category": 213
+  },
+  {
+   "row": 23289,
+   "model": "ek_bk_sstrench",
+   "label": "[envkit]Shiawase Substation, Trench Cover",
+   "pack": "srn_envprop",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/blocks-game.json",
+   "provenance": "More props built of boxes in code (`srn_envprop`, `srn_2da`; 2026-12-15)",
+   "added": "2026-12-16",
+   "blueprint": "ek_bk_sstrench",
+   "category": 215
+  },
+  {
+   "row": 23290,
+   "model": "ek_bk_stdraing",
+   "label": "[envkit]Smuggling Tunnel, Drain Grate",
+   "pack": "srn_envprop",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/blocks-game.json",
+   "provenance": "More props built of boxes in code (`srn_envprop`, `srn_2da`; 2026-12-15)",
+   "added": "2026-12-16",
+   "blueprint": "ek_bk_stdraing",
+   "category": 215
+  },
+  {
+   "row": 23291,
+   "model": "ek_bk_hatunnel",
+   "label": "[envkit]Hub Access, Tunnel Portal",
+   "pack": "srn_envprop",
+   "lights": {
+    "lit": "ek_bk_hatunnel",
+    "out": "ek_bk_hatunnel_o",
+    "glow": "ek_bk_hatunnel_i"
+   },
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/blocks-game.json",
+   "provenance": "More props built of boxes in code (`srn_envprop`, `srn_2da`; 2026-12-15)",
+   "added": "2026-12-16",
+   "blueprint": "ek_bk_hatunnel",
+   "category": 217
+  },
+  {
+   "row": 23292,
+   "model": "ek_bk_chsinkst",
+   "label": "[envkit]Coffin Hotel, Sink Station",
+   "pack": "srn_envprop",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/furnishings-game.json",
+   "provenance": "Furnishings through Meshy (`srn_envprop`, `srn_2da`; 2026-12-16)",
+   "added": "2026-12-16",
+   "blueprint": "ek_bk_chsinkst",
+   "category": 218,
+   "lights": {
+    "lit": "ek_bk_chsinkst",
+    "out": "ek_bk_chsinkst_o",
+    "glow": "ek_bk_chsinkst_i"
+   }
+  },
+  {
+   "row": 23293,
+   "model": "ek_bk_ecsanita",
+   "label": "[envkit]Evo Clinic, Sanitation Station",
+   "pack": "srn_envprop",
+   "lights": {
+    "lit": "ek_bk_ecsanita",
+    "out": "ek_bk_ecsanita_o",
+    "glow": "ek_bk_ecsanita_i"
+   },
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/furnishings-game.json",
+   "provenance": "Furnishings through Meshy (`srn_envprop`, `srn_2da`; 2026-12-16)",
+   "added": "2026-12-16",
+   "blueprint": "ek_bk_ecsanita",
+   "category": 218
+  },
+  {
+   "row": 23294,
+   "model": "ek_bk_dfvaultc",
+   "label": "[envkit]Draco Foundation, Vault Cabinet",
+   "pack": "srn_envprop",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/blocks-game.json",
+   "provenance": "More props built of boxes in code (`srn_envprop`, `srn_2da`; 2026-12-15)",
+   "added": "2026-12-16",
+   "blueprint": "ek_bk_dfvaultc",
+   "category": 216
+  },
+  {
+   "row": 23295,
+   "model": "ek_bk_nhdatava",
+   "label": "[envkit]NeoNET Hub, Data Vault",
+   "pack": "srn_envprop",
+   "lights": {
+    "lit": "ek_bk_nhdatava",
+    "out": "ek_bk_nhdatava_o",
+    "glow": "ek_bk_nhdatava_i"
+   },
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/blocks-game.json",
+   "provenance": "More props built of boxes in code (`srn_envprop`, `srn_2da`; 2026-12-15)",
+   "added": "2026-12-16",
+   "blueprint": "ek_bk_nhdatava",
+   "category": 216
+  },
+  {
+   "row": 23296,
+   "model": "ek_bk_lsvehicl",
+   "label": "[envkit]Lone Star Precinct, Vehicle Gate",
+   "pack": "srn_envprop",
+   "lights": {
+    "lit": "ek_bk_lsvehicl",
+    "out": "ek_bk_lsvehicl_o",
+    "glow": "ek_bk_lsvehicl_i"
+   },
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/blocks-game.json",
+   "provenance": "More props built of boxes in code (`srn_envprop`, `srn_2da`; 2026-12-15)",
+   "added": "2026-12-16",
+   "blueprint": "ek_bk_lsvehicl",
+   "category": 211
+  },
+  {
+   "row": 23297,
+   "model": "ek_bk_sdwallmo",
+   "label": "[envkit]Street Doc, Wall Monitor",
+   "pack": "srn_envprop",
+   "lights": {
+    "lit": "ek_bk_sdwallmo",
+    "out": "ek_bk_sdwallmo_o",
+    "glow": "ek_bk_sdwallmo_i"
+   },
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/blocks-game.json",
+   "provenance": "More props built of boxes in code (`srn_envprop`, `srn_2da`; 2026-12-15)",
+   "added": "2026-12-16",
+   "blueprint": "ek_bk_sdwallmo",
+   "category": 208
+  },
+  {
+   "row": 23298,
+   "model": "ek_bk_ciwallni",
+   "label": "[envkit]Casquilho Imports, Wall Niche",
+   "pack": "srn_envprop",
+   "lights": {
+    "lit": "ek_bk_ciwallni",
+    "out": "ek_bk_ciwallni_o",
+    "glow": "ek_bk_ciwallni_i"
+   },
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/blocks-game.json",
+   "provenance": "More props built of boxes in code (`srn_envprop`, `srn_2da`; 2026-12-15)",
+   "added": "2026-12-16",
+   "blueprint": "ek_bk_ciwallni",
+   "category": 208
+  },
+  {
+   "row": 23299,
+   "model": "ek_bk_hawallse",
+   "label": "[envkit]Hub Access, Wall Segment",
+   "pack": "srn_envprop",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/blocks-game.json",
+   "provenance": "More props built of boxes in code (`srn_envprop`, `srn_2da`; 2026-12-15)",
+   "added": "2026-12-16",
+   "blueprint": "ek_bk_hawallse",
+   "category": 211
+  },
+  {
+   "row": 23300,
+   "model": "ek_bk_hawallsp",
+   "label": "[envkit]Hub Access, Wall Speaker",
+   "pack": "srn_envprop",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/blocks-game.json",
+   "provenance": "More props built of boxes in code (`srn_envprop`, `srn_2da`; 2026-12-15)",
+   "added": "2026-12-16",
+   "blueprint": "ek_bk_hawallsp",
+   "category": 208
+  },
+  {
+   "row": 23301,
+   "model": "ek_bk_gcwardpa",
+   "label": "[envkit]Ghostwalker Compound, Ward Panel",
+   "pack": "srn_envprop",
+   "lights": {
+    "lit": "ek_bk_gcwardpa",
+    "out": "ek_bk_gcwardpa_o",
+    "glow": "ek_bk_gcwardpa_i"
+   },
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/blocks-game.json",
+   "provenance": "More props built of boxes in code (`srn_envprop`, `srn_2da`; 2026-12-15)",
+   "added": "2026-12-16",
+   "blueprint": "ek_bk_gcwardpa",
+   "category": 211
+  },
+  {
+   "row": 23302,
+   "model": "ek_bk_aplabben",
+   "label": "[envkit]Apex Plasmids, Lab Bench",
+   "pack": "srn_envprop",
+   "lights": {
+    "lit": "ek_bk_aplabben",
+    "out": "ek_bk_aplabben_o",
+    "glow": "ek_bk_aplabben_i"
+   },
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/furnishings-game.json",
+   "provenance": "Furnishings through Meshy (`srn_envprop`, `srn_2da`; 2026-12-16)",
+   "added": "2026-12-16",
+   "blueprint": "ek_bk_aplabben",
+   "category": 218
+  },
+  {
+   "row": 23303,
+   "model": "ek_bk_pcinspec",
+   "label": "[envkit]PCC Customs, Inspection Table",
+   "pack": "srn_envprop",
+   "lights": {
+    "lit": "ek_bk_pcinspec",
+    "out": "ek_bk_pcinspec_o",
+    "glow": "ek_bk_pcinspec_i"
+   },
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/furnishings-game.json",
+   "provenance": "Furnishings through Meshy (`srn_envprop`, `srn_2da`; 2026-12-16)",
+   "added": "2026-12-16",
+   "blueprint": "ek_bk_pcinspec",
+   "category": 218
+  },
+  {
+   "row": 23304,
+   "model": "ek_bk_sdworkbe",
+   "label": "[envkit]Street Doc, Workbench",
+   "pack": "srn_envprop",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/furnishings-game.json",
+   "provenance": "Furnishings through Meshy (`srn_envprop`, `srn_2da`; 2026-12-16)",
+   "added": "2026-12-16",
+   "blueprint": "ek_bk_sdworkbe",
+   "category": 218
+  },
+  {
+   "row": 23305,
+   "model": "ek_bk_ucinspec",
+   "label": "[envkit]UCAS Checkpoint, Inspection Table",
+   "pack": "srn_envprop",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/blocks-game.json",
+   "provenance": "More props built of boxes in code (`srn_envprop`, `srn_2da`; 2026-12-15)",
+   "added": "2026-12-16",
+   "blueprint": "ek_bk_ucinspec",
+   "category": 218
+  },
+  {
+   "row": 23306,
+   "model": "ek_bk_sdutilit",
+   "label": "[envkit]Street Doc, Utility Sink",
+   "pack": "srn_envprop",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/blocks-game.json",
+   "provenance": "More props built of boxes in code (`srn_envprop`, `srn_2da`; 2026-12-15)",
+   "added": "2026-12-16",
+   "blueprint": "ek_bk_sdutilit",
+   "category": 218
   }
  ],
  "tileGroups": [
@@ -6418,6 +8877,72 @@
    "added": "2026-12-11"
   },
   {
+   "tileset": "dgt04",
+   "group": 76,
+   "name": "US_Hall",
+   "label": "Union Station Hall 3x2",
+   "rows": 2,
+   "columns": 3,
+   "tiles": [
+    624,
+    625,
+    626,
+    627,
+    628,
+    629
+   ],
+   "models": [
+    "ek_us_hall_t00",
+    "ek_us_hall_t01",
+    "ek_us_hall_t02",
+    "ek_us_hall_t10",
+    "ek_us_hall_t11",
+    "ek_us_hall_t12"
+   ],
+   "pack": "srn_t_common",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/union-station-game.json",
+   "provenance": "Union Station hall and Nexus academy wing, built in code (`srn_t_common`, `srn_t_dgt04`, `srn_t_udp1`, `srn_envprop`, `srn_2da`; 2026-12-15)",
+   "added": "2026-12-15",
+   "built": {
+    "set": "27a57f8ddbbeb5be",
+    "converter": "2f292d232669e3a3"
+   }
+  },
+  {
+   "tileset": "dgt04",
+   "group": 77,
+   "name": "DN_Wing",
+   "label": "Stone Academy Wing 2x3",
+   "rows": 3,
+   "columns": 2,
+   "tiles": [
+    630,
+    631,
+    632,
+    633,
+    634,
+    635
+   ],
+   "models": [
+    "ek_dn_wing_t00",
+    "ek_dn_wing_t01",
+    "ek_dn_wing_t10",
+    "ek_dn_wing_t11",
+    "ek_dn_wing_t20",
+    "ek_dn_wing_t21"
+   ],
+   "pack": "srn_t_common",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/denver-nexus-game.json",
+   "provenance": "Union Station hall and Nexus academy wing, built in code (`srn_t_common`, `srn_t_dgt04`, `srn_t_udp1`, `srn_envprop`, `srn_2da`; 2026-12-15)",
+   "added": "2026-12-15",
+   "built": {
+    "set": "de6d72054438385a",
+    "converter": "2f292d232669e3a3"
+   }
+  },
+  {
    "tileset": "udp1",
    "group": 106,
    "name": "Stuffer_Shack",
@@ -7197,6 +9722,72 @@
    "source": "tools/envkit/sets/olympics-complex-game.json",
    "provenance": "Three flat-roofed buildings and a snowflake plaque, built in code (`srn_t_common`, `srn_t_dgt04`, `srn_t_udp1`, `srn_envprop`, `srn_2da`; 2026-12-11)",
    "added": "2026-12-11"
+  },
+  {
+   "tileset": "udp1",
+   "group": 124,
+   "name": "US_Hall",
+   "label": "Union Station Hall 3x2",
+   "rows": 2,
+   "columns": 3,
+   "tiles": [
+    847,
+    848,
+    849,
+    850,
+    851,
+    852
+   ],
+   "models": [
+    "ek_us_hall_t00",
+    "ek_us_hall_t01",
+    "ek_us_hall_t02",
+    "ek_us_hall_t10",
+    "ek_us_hall_t11",
+    "ek_us_hall_t12"
+   ],
+   "pack": "srn_t_common",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/union-station-game.json",
+   "provenance": "Union Station hall and Nexus academy wing, built in code (`srn_t_common`, `srn_t_dgt04`, `srn_t_udp1`, `srn_envprop`, `srn_2da`; 2026-12-15)",
+   "added": "2026-12-15",
+   "built": {
+    "set": "27a57f8ddbbeb5be",
+    "converter": "2f292d232669e3a3"
+   }
+  },
+  {
+   "tileset": "udp1",
+   "group": 125,
+   "name": "DN_Wing",
+   "label": "Stone Academy Wing 2x3",
+   "rows": 3,
+   "columns": 2,
+   "tiles": [
+    853,
+    854,
+    855,
+    856,
+    857,
+    858
+   ],
+   "models": [
+    "ek_dn_wing_t00",
+    "ek_dn_wing_t01",
+    "ek_dn_wing_t10",
+    "ek_dn_wing_t11",
+    "ek_dn_wing_t20",
+    "ek_dn_wing_t21"
+   ],
+   "pack": "srn_t_common",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/denver-nexus-game.json",
+   "provenance": "Union Station hall and Nexus academy wing, built in code (`srn_t_common`, `srn_t_dgt04`, `srn_t_udp1`, `srn_envprop`, `srn_2da`; 2026-12-15)",
+   "added": "2026-12-15",
+   "built": {
+    "set": "de6d72054438385a",
+    "converter": "2f292d232669e3a3"
+   }
   }
  ],
  "terrainTiles": [

@@ -77,6 +77,29 @@ RecomputeStaticLighting(GetArea(oThing));
 The same object rules hold: not static. Checked in the client on 2026-11-13 by night: the ground round the light
 tower lit, dark when put out with the call above and `EkLights`, and lit again.
 
+A static placeable casts its light too, and glows, but its light does not turn with it: the check-in desk placed
+static and turned half round had its flare and its pool of light over the far end of the desk from its lamp, where
+the offset lies unturned, while the copy beside it placed not static had them at the lamp. The gear bench, whose
+light is near its middle, showed no difference. So a prop whose light is off its middle is placed not static even
+where no script will ever switch it. Checked in the client on 2026-12-16 by night, a static and a not static copy
+of each side by side, both turned half round (bearing π); a static copy turned a quarter round, in the trial
+below, had its light at the unturned offset as well.
+
+### A light as a node of the model (tried, not in use)
+
+The same desk was tried with its lamp as a light node in the model (`node light`, as a tile's lamps are written) and
+no light in its table row, in the client on 2026-12-16 by night, from an uncompiled model:
+
+- It lights the ground and characters, on a static copy and on one that is not, and it turns with the prop on both
+  (tried turned half and a quarter round, with the node 2.5 m off the middle to tell).
+- The game draws no flare at it.
+- `SetPlaceableIllumination` does not put it out. With `on`, `off`, `on2off` and `off2on` animations that key the
+  node's `multiplier` and `radius`, `PlayAnimation(ANIMATION_PLACEABLE_DEACTIVATE)` put it out and `..._ACTIVATE`
+  brought it back, on the copy that was not static.
+- Not tried: a model compiled by NeverBlender, more than one node on a prop, and what a player who enters later sees.
+
+No prop ships this way: the calls above are the standard until one does.
+
 ## A fire
 
 A placeable whose game set states a `fire` (the Ghost Riders burn barrel `ek_gr_fire`) has flames the game draws,

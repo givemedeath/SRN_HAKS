@@ -168,6 +168,15 @@ class ConvertTests(unittest.TestCase):
         gaps = float((lower[..., 3] == 0).mean()); self.assertGreater(gaps, 0.4); self.assertLess(gaps, 0.8)  # wires a fifth of the pitch, crossing
         self.assertTrue((lower[..., :3] == convert.WIRE).all())  # the wire's colour under the gaps too, so a filtered edge has no fringe
         self.assertTrue(np.asarray(flat)[40:].all()); self.assertFalse(np.asarray(flat)[:28].any())  # the panel's relief is levelled
+        # What a picture brings see-through of its own stays so through a retouch (a built prop's gaps between its bars;
+        # user, 2026-12-17: "shouldn't in between the bars be transparent?"), and a solid alpha channel is no gap.
+        cut = np.dstack([np.asarray(picture.convert('RGB')), np.full((64, 64), 255, np.uint8)]); cut[8:16, 8:16, 3] = 0
+        self.assertIsNone(convert.open_texels(picture)); self.assertIsNone(convert.open_texels(Image.fromarray(np.dstack([cut[..., :3], np.full((64, 64), 255, np.uint8)]), 'RGBA')))
+        self.assertEqual(int((~convert.open_texels(Image.fromarray(cut, 'RGBA'))).sum()), 64)
+        kept = convert.retouch(Image.fromarray(cut, 'RGBA'), points, texture, faces, tone=0.5)[0]
+        self.assertEqual(kept.mode, 'RGBA'); self.assertEqual((kept.getpixel((10, 10))[3], kept.getpixel((30, 30))), (0, (100, 50, 25, 255)))
+        both_ = np.asarray(convert.retouch(Image.fromarray(cut, 'RGBA'), points, texture, faces, mesh=[{'box': [[-0.6, -0.1, -0.1], [0.6, 0.1, 1.0]], 'pitch': 0.25, 'wire': 0.05}])[0])
+        self.assertTrue((both_[8:16, 8:16, 3] == 0).all()); self.assertGreater(float((both_[36:, :, 3] == 0).mean()), 0.4)  # its own gap and the mesh's
         self.assertIsNone(plain)  # a wire mesh smooths nothing: the other maps of its panel stay as they are
         row = np.asarray(meshed)[60, :, 3]; self.assertGreaterEqual(int((np.diff(row.astype(int)) != 0).sum()), 6)  # wires and gaps alternate along it
         with self.assertRaisesRegex(ValueError, 'thinner'):
