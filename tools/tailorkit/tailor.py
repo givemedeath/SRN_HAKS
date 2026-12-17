@@ -2169,7 +2169,7 @@ def _axis_at(points, top, bottom):
 RIVET = 0.0028  # metres: a copper rivet's radius
 WOOL = 0.5  # dress trousers' weave against work trousers' twill
 WAISTBAND = 0.038  # metres below the waist's joint dress trousers' waistband ends: its seam shows under the belt
-POCKET_IN = (0.02, 0.004, -0.2)  # dress trousers' front pockets: metres their top and their foot keep inside the hips' width there; how far round the side (the normal's forward part) they are drawn
+POCKET_IN = (0.008, (0.0, 1 / 3, 2 / 3), 0.5)  # dress trousers' front pockets: metres their opening keeps inside what faces forward, at which parts of its length; the least it is drawn in by
 WELT_POCKET = (0.085, 0.085, 0.058)  # metres: a welt pocket behind, its middle out from the seat's seam, below the waist, and its half width
 CARGO = (0.13, 0.31, 0.065, 0.055)  # metres: a cargo pocket's bottom and top above the knee, its half width and its flap's depth
 def creases(points, along, seed, spacing=0.024):
@@ -2215,11 +2215,15 @@ def paint_trousers(token, points, roles, normals, marks, legs, wear=0.5, opened=
         for out in (-1.0, 1.0):
             a, b = np.array([0.10 * out, waist - 0.005]), np.array([0.165 * out, waist - 0.11])
             mine = front & (x * out > 0.05)
-            if dress:  # drawn inside this body's own hips and round onto their sides: past the Human female's waist,
-                # 2 cm narrower than where the opening began, only ragged scraps of it were drawn (client, 2026-12-16)
-                wide = [np.abs(x[np.abs(z - end[1]) < 0.01]).max(initial=abs(end[0]) + inset) - inset for end, inset in ((a, POCKET_IN[0]), (b, POCKET_IN[1]))]
-                a[0], b[0] = min(abs(a[0]), wide[0]) * out, min(abs(b[0]), wide[1]) * out
-                mine = (normals[:, 1] > POCKET_IN[2]) & (x * out > 0.05)
+            if dress:  # drawn on what of this body's hips faces forward: the Human female's waist is 2 cm narrower than
+                # where the opening began, and only ragged scraps of it were drawn on her side (client, 2026-12-16)
+                fits = 1.0
+                for part in POCKET_IN[1]:
+                    here = a + part * (b - a)
+                    faced = mine & (np.abs(z - here[1]) < 0.008)
+                    if faced.any():
+                        fits = min(fits, (float((x[faced] * out).max()) - POCKET_IN[0]) / abs(here[0]))
+                a[0], b[0] = a[0] * max(fits, POCKET_IN[2]), b[0] * max(fits, POCKET_IN[2])
             rel = np.stack([x, z], axis=1) - a
             t = np.clip(rel @ (b - a) / ((b - a) @ (b - a)), 0.0, 1.0)
             gap = np.linalg.norm(rel - t[:, None] * (b - a), axis=1)
