@@ -39,6 +39,8 @@ SHOULDER = 0.75  # of the way from the neck to the shoulder joint: where the str
 # sheet's (at half it lay against the neck's side, pmh0 client, 2026-12-17; further out it is on the sleeve's head)
 FLAT = (0.012, np.radians(55), 6)  # (`strap_path`) metres off its outline within which the strap lies on what is worn, the most
 # it is turned from the plane's own way out to lie flat on it, and rounds that turn is evened along it
+BEND = (0.08, 0.09, 0.006)  # (`strap_path`) metres: a free run of the strap at least this long leaves what is worn round an
+# arc of this radius, not at one point, and stands this far off its taut line there at the most
 RING = (0.044, 0.016, 0.008)  # metres: the fitting each end of the strap is sewn to, on the bag's top
 STEP = 0.015  # metres from one point of the strap's path to the next
 TEXELS = 1024  # the belt part's texture, the belt and the bag laid out on it together
@@ -103,14 +105,37 @@ def strap_path(worn, front, rear, top, width=STRAP[0], off=STRAP[2], step=STEP):
     span = float(np.linalg.norm(rear - front))
     flat = flat[flat[:, 1] > 0.02]  # what lies over the bag's top
     require(len(flat) >= 3, 'Nothing is worn between the bag and the shoulder for its strap to lie on')
+    def outline(points):
+        hull = points[ConvexHull(points).vertices]  # counter-clockwise
+        first = int(np.argmin(np.linalg.norm(hull, axis=1)))
+        hull = np.roll(hull, -first, axis=0)  # from the front end
+        last = int(np.argmin(np.linalg.norm(hull - [span, 0.0], axis=1)))
+        chain = hull[:last + 1] if last != 1 or len(hull) == 2 else np.concatenate([hull[:1], hull[:0:-1]])[:len(hull)]
+        if chain[:, 1].max() < 0.05:  # the direct way, along the bag's top: the other way round goes over the shoulder
+            chain = np.concatenate([hull[:1], hull[:last - 1:-1]])
+        return chain
+
     points = np.concatenate([[[0.0, 0.0], [span, 0.0]], flat])
-    hull = points[ConvexHull(points).vertices]  # counter-clockwise
-    first = int(np.argmin(np.linalg.norm(hull, axis=1)))
-    hull = np.roll(hull, -first, axis=0)  # from the front end
-    last = int(np.argmin(np.linalg.norm(hull - [span, 0.0], axis=1)))
-    chain = hull[:last + 1] if last != 1 or len(hull) == 2 else np.concatenate([hull[:1], hull[:0:-1]])[:len(hull)]
-    if chain[:, 1].max() < 0.05:  # the direct way, along the bag's top: the other way round goes over the shoulder
-        chain = np.concatenate([hull[:1], hull[:last - 1:-1]])
+    chain = outline(points)
+    # webbing bends, it does not fold: where it leaves what is worn for a free run (`BEND[0]` or longer) and turns
+    # there at one point, over the edge of a low-polygon breast, it follows an arc of `BEND[1]` laid in that corner,
+    # leaving the cloth a little sooner, by `BEND[2]` at the most: a sharper turn takes a tighter arc, so over the
+    # shoulder's top it still lies on the shoulder (user, 2026-12-17: "the strap has a sharp angle on the chest")
+    free, bend, lift = BEND
+    legs = np.diff(chain, axis=0)
+    long = np.linalg.norm(legs, axis=1)
+    ways = legs / np.maximum(long, 1e-9)[:, None]
+    arcs = []
+    for k in range(1, len(chain) - 1):
+        turn = float(np.arccos(np.clip(ways[k - 1] @ ways[k], -1.0, 1.0)))
+        if max(long[k - 1], long[k]) >= free and turn > np.radians(4):
+            inward = _unit(ways[k] - ways[k - 1])  # the corner's bisector, into the outline
+            radius = min(bend, lift / (1.0 - np.cos(turn / 2)))
+            around = np.linspace(0.0, 2 * np.pi, 48, endpoint=False)
+            arcs.append(chain[k] + radius * inward + radius * np.column_stack([np.cos(around), np.sin(around)]))
+    if arcs:
+        ring = np.concatenate(arcs)
+        chain = outline(np.concatenate([points, ring[ring[:, 1] > 0.02]]))
     lengths = np.concatenate([[0.0], np.cumsum(np.linalg.norm(np.diff(chain, axis=0), axis=1))])
     count = max(int(np.ceil(lengths[-1] / step)) + 1, 8)
     at = np.linspace(0.0, lengths[-1], count)
@@ -137,7 +162,9 @@ def strap_path(worn, front, rear, top, width=STRAP[0], off=STRAP[2], step=STEP):
     across = _unit(np.cross(way, turned))
     if np.einsum('ij,j->i', across, side).sum() < 0:
         across = -across
-    # and clear of it: its middle and both edges
+    # and clear of it: stood `off` its outline all along, so an arc it bends round keeps its shape, then its middle
+    # and both edges lifted wherever they are still nearer
+    path = path + off * ease[:, None] * turned
     for _ in range(3):
         sunk = np.zeros(count)
         for share in (-0.5, 0.0, 0.5):

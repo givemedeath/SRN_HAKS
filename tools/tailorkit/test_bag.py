@@ -1,5 +1,6 @@
 """The shoulder bag (`bag`): the bag on the hip, its strap's path over the shoulder, its weights and its painting."""
 import unittest
+from unittest import mock
 
 import numpy as np
 
@@ -71,6 +72,30 @@ class BagTest(unittest.TestCase):
             over = (point[2] - (1.6 - 0.5 * point[0])) * slope[2]
             self.assertGreater(over, bag.STRAP[2] - 0.002)
             self.assertLess(over, bag.STRAP[2] + 0.006)
+
+    def test_the_strap_bends_round_an_edge_and_does_not_fold_at_it(self):
+        # a post with a pitched top: the strap rises straight from the bag and turns 37 degrees onto its slope at an edge
+        outline = [(0.15, 0.8), (0.15, 1.3), (0.0, 1.5), (-0.15, 1.3), (-0.15, 0.8)]
+        count = len(outline)
+        vertices = np.array([[x, y, z] for x in (-0.2, 0.2) for y, z in outline])
+        faces = np.array([(i, (i + 1) % count, count + i) for i in range(count)] + [((i + 1) % count, count + (i + 1) % count, count + i) for i in range(count)])
+        front, rear, top = np.array([0.0, 0.16, 0.9]), np.array([0.0, -0.16, 0.9]), np.array([0.0, 0.0, 1.5])
+
+        def sharpest(path):
+            way = np.diff(path, axis=0)
+            way /= np.linalg.norm(way, axis=1)[:, None]
+            turn = np.degrees(np.arccos(np.clip(np.einsum('ij,ij->i', way[:-1], way[1:]), -1.0, 1.0)))
+            at = path[1:-1]
+            return turn[(at[:, 2] > 1.2) & (at[:, 2] < 1.4) & (at[:, 1] > 0)].max()
+
+        path, _, _ = bag.strap_path((vertices, faces), front, rear, top)
+        with mock.patch.object(bag, 'BEND', (9.0, *bag.BEND[1:])):  # no run long enough to round
+            folded, _, _ = bag.strap_path((vertices, faces), front, rear, top)
+        self.assertGreater(sharpest(folded), 25.0)
+        self.assertLess(sharpest(path), 13.0)
+        low = (path[:, 2] > 1.0) & (path[:, 2] < 1.3)
+        self.assertGreater(np.abs(path[low, 1]).min(), 0.15)  # and nowhere in the post
+        self.assertLess(np.abs(path[low, 1]).max(), 0.15 + bag.STRAP[2] + bag.BEND[2] + 0.004)  # nor far off it
 
     def test_the_strap_lies_over_a_sleeve_given_and_not_through_it(self):
         worn = trunk()
