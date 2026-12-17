@@ -2123,7 +2123,7 @@ shows its front mirrored behind: HORIZON read backwards behind its billboard, an
 and the map console showed their screens on their backs, glowing. The front drawing of each of the 123 props that stood
 free with no rear elevation was then looked at, and 41 bear lettering, a logo or a screen. Things with two faces show
 their front again from behind, the front's picture stated as the rear elevation too (the doors and gates INT-1,
-AMBULANCE BAY 01, S-1, CHK-03, U-01, BAY 2, LAB A-3, 3K-12 and ELEVATORS, the sector banners, the RESTRICTED AREA
+AMBULANCE BAY 01, S-1, CHK-03, U-01, BAY 2, LAB A-3, 3K-12 and ELEVATORS, the RESTRICTED AREA
 barrier, the NABS site sign, the KE shield rack, the maintenance booth, the Horizon road case and display, the coat
 check and the ON AIR window), or block by block where the boxes do not lie the same mirrored or are things of their own
 (`"rear": "same"`: the Penrose banners, the six sector banners, which first showed each other's designs behind, the
@@ -2134,7 +2134,10 @@ the Sioux wall sign, the PCC arm's cabinet, and the billboard's picture, the sca
 console's top), and what glows on them is kept to the front. The billboard's lettering now glows with its picture and
 its three floodlights glow and cast a light. `envkit built` names a prop it builds whose back is still its front
 mirrored. On the two-faced props what glows off the middle of the front glows mirrored behind (fourteen props' lit boxes
-stated for each face). Seen close by night, seven props lit painted trim, pale wall or rust about their lamps as hard
+stated for each face): about the prop's middle under a rear elevation, and about a box's own where it states
+`"rear": "same"`. The cashier's booth had the second done as the first, so its roof beacon was dark along one end from
+behind and its rear glow lay 5 cm off its lamps; its rear lit boxes were restated and its glow map made again on
+2026-12-17 (review of PR 270), and it was seen by night from the front, the rear and the side (fixture r2n00). Seen close by night, seven props lit painted trim, pale wall or rust about their lamps as hard
 rectangles, and their lit boxes were drawn in to the lamps off measured views (`envkit view --lit`): the maintenance
 booth (the pale panel under its tube; its light moved up to the tube), the audio booth (the pale panel at the foot of
 its window, the rusty top of its window frame), the elevator doors (the wall about their side lamps, the lintel; their
