@@ -27,7 +27,7 @@ def bones():
         frame = np.eye(4)
         frame[:3, 3] = (x, y, z)
         return frame
-    return {'belt_g': at(0, 0, 1.2), 'rthigh_g': at(0.1, 0, 1.0), 'rshin_g': at(0.1, 0, 0.54), 'neck_g': at(0, 0, 1.65), 'rbicep_g': at(0.2, 0, 1.55)}
+    return {'belt_g': at(0, 0, 1.2), 'rthigh_g': at(0.1, 0, 1.0), 'rshin_g': at(0.1, 0, 0.54), 'neck_g': at(0, 0, 1.65), 'rbicep_g': at(0.18, 0, 1.55)}
 
 
 class BagTest(unittest.TestCase):
@@ -71,6 +71,23 @@ class BagTest(unittest.TestCase):
             over = (point[2] - (1.6 - 0.5 * point[0])) * slope[2]
             self.assertGreater(over, bag.STRAP[2] - 0.002)
             self.assertLess(over, bag.STRAP[2] + 0.006)
+
+    def test_the_strap_lies_over_a_sleeve_given_and_not_through_it(self):
+        worn = trunk()
+        around = np.linspace(0, 2 * np.pi, 16, endpoint=False)
+        rings = [np.column_stack([0.22 + 0.08 * np.cos(around), 0.08 * np.sin(around), np.full(16, z)]) for z in np.linspace(1.25, 1.63, 8)]
+        v = np.concatenate(rings + [[[0.22, 0.0, 1.66]]])  # the right upper arm, its head a cap
+        f = [(k * 16 + i, k * 16 + (i + 1) % 16, (k + 1) * 16 + i) for k in range(7) for i in range(16)]
+        f += [(k * 16 + (i + 1) % 16, (k + 1) * 16 + (i + 1) % 16, (k + 1) * 16 + i) for k in range(7) for i in range(16)]
+        f += [(7 * 16 + i, 7 * 16 + (i + 1) % 16, 8 * 16) for i in range(16)]
+        sleeve = (v, np.array(f))
+        bare = bag.made(bones(), worn)[3]['path']
+        over = bag.made(bones(), worn, sleeve=sleeve)[3]['path']
+        def inside(path):
+            high = (path[:, 2] > 1.25) & (path[:, 2] < 1.63)
+            return int((np.hypot(path[high, 0] - 0.22, path[high, 1]) < 0.08 * np.cos(np.pi / 16) - 1e-6).sum())
+        self.assertGreater(inside(bare), 0)  # the shirt alone: the strap hangs through where the arm is
+        self.assertEqual(inside(over), 0)
 
     def test_no_strap_without_something_worn_under_it(self):
         worn = trunk(high=1.0)  # nothing over the bag's top

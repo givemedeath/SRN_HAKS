@@ -21,7 +21,9 @@ from tools.armorkit.registry import require
 from .tailor import AO_DARK, ROUGH, SEAM_LINE, STITCHED, WEATHER, Builder, _band, _smooth, _stitches, _unit, relief, rounded_box, texels, weathered, write_relief
 
 ROLES = ('canvas', 'flap', 'webbing', 'fitting')  # appended only
-AT = np.radians(85)  # round the waist from the front (a quarter turn is the wearer's right side): on the right hip, a little forward
+AT = np.radians(85)  # round the waist from the front (a quarter turn is the wearer's right side): on the right hip, a little forward,
+# so its strap lies down the chest to it and the arm hangs behind its middle (plumb under the shoulder, 97 to 103
+# degrees, the strap folds back off the chest to reach it: tried 2026-12-17)
 SIZE = (0.22, 0.24, 0.075)  # metres: the bag, wide (front to back along the hip), tall and deep: taller than wide, as the sheet's
 BEVEL = 0.016
 TOP = 0.045  # metres its top lies over the hip joints
@@ -33,8 +35,8 @@ FLAP = (0.62, 0.006, 0.003)  # the flap: the share of the bag's front it covers,
 TAB = (0.27, 0.028, 0.030, 0.022, 0.006)  # the flap's two straps: each one's middle from the bag's side as a share of its width, its
 # width; its buckle, wide, tall and thick
 STRAP = (0.045, 0.003, 0.004)  # metres: the shoulder strap's width, its thickness, how far it lies off what it crosses
-SHOULDER = 0.6  # of the way from the neck to the shoulder joint: where the strap crosses the shoulder's top (at half it lay
-# against the neck's side, pmh0 client, 2026-12-17)
+SHOULDER = 0.75  # of the way from the neck to the shoulder joint: where the strap crosses the shoulder's top, as the
+# sheet's (at half it lay against the neck's side, pmh0 client, 2026-12-17; further out it is on the sleeve's head)
 FLAT = (0.012, np.radians(55), 6)  # (`strap_path`) metres off its outline within which the strap lies on what is worn, the most
 # it is turned from the plane's own way out to lie flat on it, and rounds that turn is evened along it
 RING = (0.044, 0.016, 0.008)  # metres: the fitting each end of the strap is sewn to, on the bag's top
@@ -172,16 +174,18 @@ def stood_off(worn, centre, frame, top, size=SIZE, off=OFF):
     return float(np.nanmax(0.8 - distance)) + off
 
 
-def made(bones, worn):
+def made(bones, worn, sleeve=None):
     """(vertices, faces, roles, marks) of the shoulder bag in body space over `worn` ((vertices, faces) of the shirt
-    and trousers): the bag and its flap on the right hip, its strap over the right shoulder. `marks`: its frame and
-    boxes for painting, each point's weights on `BONES` (`weights`) and the strap's path."""
+    and trousers): the bag and its flap on the right hip, its strap over the right shoulder. `sleeve` is the right
+    upper arm's part, if the outfit has one: the strap lies over its head as over the shirt, and hangs in front of and
+    behind the arm, never through it at rest. `marks`: its frame and boxes for painting, each point's weights on
+    `BONES` (`weights`) and the strap's path."""
     centre = np.asarray(bones['belt_g'], float)[:3, 3]
     hip, knee = float(np.asarray(bones['rthigh_g'])[2, 3]), float(np.asarray(bones['rshin_g'])[2, 3])
     neck, shoulder = (np.asarray(bones[name], float)[:3, 3] for name in ('neck_g', 'rbicep_g'))
     wide, tall, deep = SIZE
-    frame = frame_at(AT)
     top = min(hip + TOP + max(0.0, tall - TOP - FOOT * (hip - knee)), float(centre[2]) - BELOW_WAIST)  # on a short leg, higher on the hip
+    frame = frame_at(AT)
     radius = stood_off(worn, centre, frame, top)
     corner = centre + radius * frame['out'] - frame['right'] * wide / 2 + frame['up'] * (top - centre[2])
     build = Builder(ROLES)
@@ -207,10 +211,12 @@ def made(bones, worn):
         ends.append(middle)
     over_x = neck[0] + SHOULDER * (shoulder[0] - neck[0])
     above = np.array([over_x, neck[1], shoulder[2] + 0.4])
-    distance, _ = lanyard.hits(above[None], np.array([[0.0, 0.0, -1.0]]), *worn)
+    lain = worn if sleeve is None else (np.concatenate([np.asarray(worn[0], float), np.asarray(sleeve[0], float)]),
+                                        np.concatenate([np.asarray(worn[1], int), np.asarray(sleeve[1], int) + len(worn[0])]))
+    distance, _ = lanyard.hits(above[None], np.array([[0.0, 0.0, -1.0]]), *lain)
     require(np.isfinite(distance[0]), 'Nothing is worn on the shoulder for the strap to lie on')
     crest = above - np.array([0.0, 0.0, float(distance[0])])
-    path, outward, across = strap_path(worn, ends[0], ends[1], crest)
+    path, outward, across = strap_path(lain, ends[0], ends[1], crest)
     _strap(build, path, outward, across)
     v, f, roles = build.mesh()
     marks = {'frame': frame, 'body': (corner, np.asarray(SIZE, float)), 'flap': share * tall + thick, 'buckles': buckles, 'path': path,

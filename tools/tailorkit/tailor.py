@@ -2862,7 +2862,7 @@ def run(output, body_pack, body_textures, number, xatlas, *, body='pmh0', game=N
     for one in designed['variants']:
         if one['bag']:  # the dress belt with a shoulder bag: a belt part of its own (the office worker's, `bag`)
             from . import bag
-            carried = bag.made(bones, worn)
+            carried = bag.made(bones, worn, sleeve=(parts['bicepr']['v'], parts['bicepr']['f']) if 'bicepr' in parts else None)
             notes['bag'] = {'strap': len(carried[3]['path']), 'top': round(carried[3]['top'], 4)}
             bag_ao = occlusion(carried[0], bag.normals_of(*carried[:3]), scene)
             variant_name, variant_triangles = bag.write(xatlas, ascii_dir, written, body, one['number'], (belt_v, belt_f, belt_roles, belt_marks), carried,
