@@ -584,7 +584,7 @@ class JacketTest(unittest.TestCase):
         held = jacket.pressed(rough, faces, vertices[:, 0] > 0)
         np.testing.assert_allclose(held[vertices[:, 0] > 0], rough[vertices[:, 0] > 0])
 
-    def test_only_the_trunks_outside_is_pressed_and_its_lining_goes_with_it(self):
+    def test_the_trunk_is_pressed_with_what_is_closed_in_and_its_lining_goes_with_it(self):
         vertices, faces = tube(rings=13, around=24, radius=0.2, height=0.6)
         rough = vertices.copy()
         bump = 0.006 * np.where((np.arange(len(vertices)) * 7) % 3 == 0, 1.0, -1.0)
@@ -593,19 +593,17 @@ class JacketTest(unittest.TestCase):
         inner = rough * [0.97, 0.97, 1.0]  # a lining just inside it, and a sleeve's point off to one side
         points = np.concatenate([rough, inner, [[0.5, 0.0, 0.3]]])
         both = np.concatenate([faces, faces + count])
-        matrix = np.zeros((len(points), 2))
-        matrix[:-1, 0], matrix[-1, 1] = 1.0, 1.0
+        trunk = np.arange(len(points)) < 2 * count
         marks = {'lining': np.concatenate([np.zeros(count), np.ones(count), [0.0]]), 'hidden': np.zeros(len(points), bool)}
-        marks['hidden'][:24] = True  # an armhole's closed-in ring
-        out = jacket.trunk_pressed(points, both, matrix[:, 0] > 0.5, marks)
+        closed = (vertices[:, 2] > 0.2) & (vertices[:, 2] < 0.4) & (vertices[:, 0] > 0)  # what is closed in at an armhole
+        marks['hidden'][:count] = closed
+        out = jacket.trunk_pressed(points, both, trunk, marks)
         np.testing.assert_allclose(out[-1], points[-1])  # the sleeve as it was
-        np.testing.assert_allclose(out[:24], points[:24])  # and what is closed in at the armhole
-        moved = np.linalg.norm(out[:count] - rough, axis=1)
-        beside = (vertices[:, 2] > 0.0) & (vertices[:, 2] < jacket.PRESSED[3] / 2)
-        self.assertLess(moved[np.isclose(vertices[:, 2], 0.05)].mean(), moved[np.isclose(vertices[:, 2], 0.3)].mean() + 1e-9)  # fading in from it
         middle = (vertices[:, 2] > 0.1) & (vertices[:, 2] < 0.5)
-        self.assertLess(np.hypot(*out[:count][middle, :2].T).std(), 0.25 * np.hypot(*rough[middle, :2].T).std())
-        gap = np.hypot(*out[:count][middle, :2].T) - np.hypot(*out[count:2 * count][middle, :2].T)
+        radius = np.hypot(*out[:count][:, :2].T)
+        self.assertLess(radius[middle].std(), 0.25 * np.hypot(*rough[middle, :2].T).std())
+        self.assertLess(radius[closed].std(), 0.25 * np.hypot(*rough[closed, :2].T).std())  # pressed along, not held: no comb beside it
+        gap = radius[middle] - np.hypot(*out[count:2 * count][middle, :2].T)
         self.assertGreater(gap.min(), 0.003)  # the lining still inside the wool everywhere
 
     def test_a_smooth_cuts_hem_follows_the_hips_and_its_sleeves_their_arms(self):
