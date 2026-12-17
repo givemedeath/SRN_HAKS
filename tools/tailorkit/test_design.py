@@ -158,16 +158,24 @@ class DesignTest(unittest.TestCase):
         document['garments']['apron']['dirt'] = 0.5
         self.assertNotEqual(design.digest(design.validate(document)), before)
 
-    def test_the_office_workers_design_is_read_and_its_new_kinds_are_not_built_yet(self):
-        # the design format names a kind before its builder exists; a build refuses it by name until then
+    def test_the_office_workers_design_is_read_and_built_whole(self):
         loaded = design.load('office')
         garments = loaded['garments']
         self.assertEqual((loaded['number'], loaded['wear'], garments['shirt']['kind'], garments['shirt']['tie'], garments['trousers'], garments['feet']['kind']),
                          (5010, 0.3, 'dress shirt', 'loose', {'kind': 'dress trousers', 'crease': True}, 'derby shoes'))
         self.assertIsNone(garments['apron'])
         self.assertEqual(garments['belt'], {'kind': 'leather belt', 'pieces': []})
-        unbuilt = tailor.unbuilt_settings(loaded)
-        for said in ('dress shirt', 'dress trousers', 'derby shoes', 'without its apron'):
+        self.assertEqual(tailor.unbuilt_settings(loaded), [])
+
+    def test_only_a_plain_leather_belt_is_worn_without_an_apron_and_no_tie_under_one(self):
+        document = json.loads((design.DESIGNS / 'office.json').read_text(encoding='utf-8'))
+        document['garments']['belt'] = {'kind': 'leather belt', 'pieces': ['towel']}
+        self.assertTrue(any('no apron under it' in reason for reason in tailor.unbuilt_settings(design.validate(document))))
+        document['garments']['belt'] = None  # no belt part at all
+        self.assertEqual(tailor.unbuilt_settings(design.validate(document)), [])
+        document['garments'].update(apron={'kind': 'bib apron'}, belt=None)
+        unbuilt = tailor.unbuilt_settings(design.validate(document))
+        for said in ('an apron without its belt', 'a tie under an apron'):
             self.assertTrue(any(said in reason for reason in unbuilt), (said, unbuilt))
 
     def test_a_dress_shirt_takes_a_tie_or_none_and_no_work_shirts_trim(self):
