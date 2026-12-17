@@ -469,8 +469,8 @@ a placeable (`…x`). What they taught:
   `test_blocks` holds the set to it). A frame, gantry or portal states `"walkUnder": true`, or its posts as `blocks`
   where its lintel is under head height, or it shuts the way through it; a prop with `lift` states `"hung": true`.
   A curtain is walked through and stands over a Troll (user, 2026-12-17: "curtain props need to be able to be walked
-  through", "at least 0.9 x troll height"): state its posts alone as `blocks`, each no wider than 0.1 m, and build it
-  at least 2.5 m high (0.9 of the Troll male's 2.7627 m). The Street Doc curtains and the Coffin Hotel divider were
+  through", "at least 0.9 x troll height", then "make them 1.1 x male troll height"): state its posts alone as
+  `blocks`, each no wider than 0.1 m, and build it 3.04 m high or more (1.1 of the Troll male's 2.7627 m). The Street Doc curtains and the Coffin Hotel divider were
   drawn 1.8 to 1.9 m and blocked their whole length; their drawings were lengthened between rail and hem, not
   scaled, so rings, fittings and footprint kept their size. Send a walker through with `envkit check props --mode
   walk` and a target behind the cloth: its record says whether it went round (`test_blocks` holds the set to both).

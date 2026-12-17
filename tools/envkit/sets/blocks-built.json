@@ -108,32 +108,32 @@
   "coffin-privacy-divider": {
    "shape": "blocks",
    "of": "coffin-hotel/privacy-divider",
-   "size": [1.39, 0.06, 2.518],
-   "front": {"reference": "coffin-privacy-divider-tall.png"},
+   "size": [1.39, 0.06, 3.058],
+   "front": {"reference": "coffin-privacy-divider-tall3m.png"},
    "blocks": [
-    {"front": [0.0209, 0.0077, 0.0697, 1.0], "depth": [0.0, 0.06]},
-    {"front": [0.9303, 0.0071, 0.9791, 1.0], "depth": [0.0, 0.06]},
-    {"front": [0.0697, 0.0083, 0.9303, 0.043], "depth": [0.0, 0.06]},
-    {"front": [0.0697, 0.043, 0.9303, 0.9641], "depth": [0.02, 0.04]}
+    {"front": [0.0209, 0.0064, 0.0697, 1.0], "depth": [0.0, 0.06]},
+    {"front": [0.9303, 0.0059, 0.9791, 1.0], "depth": [0.0, 0.06]},
+    {"front": [0.0697, 0.0068, 0.9303, 0.0354], "depth": [0.0, 0.06]},
+    {"front": [0.0697, 0.0354, 0.9303, 0.9705], "depth": [0.02, 0.04]}
    ]
   },
   "street-doc-curtain": {
    "shape": "blocks",
    "of": "street-doc/curtain-straight",
-   "size": [1.85, 0.06, 2.6368],
-   "front": {"reference": "street-doc-curtain-tall.png"},
+   "size": [1.85, 0.06, 3.1768],
+   "front": {"reference": "street-doc-curtain-tall3m.png"},
    "blocks": [
-    {"front": [0.0143, 0.0189, 0.9849, 0.967], "depth": [0.0, 0.06]}
+    {"front": [0.0143, 0.0157, 0.9849, 0.9726], "depth": [0.0, 0.06]}
    ]
   },
   "street-doc-curtain-corner": {
    "shape": "blocks",
    "of": "street-doc/curtain-corner",
-   "size": [1.92, 1.23, 2.5],
-   "front": {"reference": "street-doc-curtain-corner-tall.png"},
-   "side": {"reference": "street-doc-curtain-corner-side-tall.png"},
+   "size": [1.92, 1.23, 3.04],
+   "front": {"reference": "street-doc-curtain-corner-tall3m.png"},
+   "side": {"reference": "street-doc-curtain-corner-side-tall3m.png"},
    "blocks": [
-    {"front": [0.0059, 0.0033, 0.9958, 0.9903], "depth": [0.0, 0.05]},
+    {"front": [0.0059, 0.0027, 0.9958, 0.992], "depth": [0.0, 0.05]},
     {"front": [0.0059, 0.0, 0.0297, 1.0], "depth": [0.0, 1.23]}
    ]
   },

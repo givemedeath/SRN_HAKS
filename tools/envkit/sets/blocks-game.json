@@ -257,9 +257,9 @@
   },
   "ek_bk_ch_divid": {
    "source": "built/coffin-privacy-divider",
-   "height": 2.5,
+   "height": 3.04,
    "colour": 1024,
-   "measuredAt": 2.5,
+   "measuredAt": 3.04,
    "blocks": [
     [
      [
@@ -307,9 +307,9 @@
   },
   "ek_bk_sd_curt": {
    "source": "built/street-doc-curtain",
-   "height": 2.5,
+   "height": 3.04,
    "colour": 1024,
-   "measuredAt": 2.5,
+   "measuredAt": 3.04,
    "blocks": [
     [
      [
@@ -357,9 +357,9 @@
   },
   "ek_bk_sd_curtc": {
    "source": "built/street-doc-curtain-corner",
-   "height": 2.5,
+   "height": 3.04,
    "colour": 1024,
-   "measuredAt": 2.5,
+   "measuredAt": 3.04,
    "blocks": [
     [
      [
