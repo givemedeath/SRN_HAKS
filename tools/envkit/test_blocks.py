@@ -175,6 +175,28 @@ class BlocksTests(unittest.TestCase):
                 self.assertEqual(list(record['white']), [0], name); self.assertGreater(record['white'][0], blocks.WHITE)
             self.assertNotIn('white', blocks.build('arch', {**SPEC, 'blocks': [{**SPEC['blocks'][0], 'plain': True}, *SPEC['blocks'][1:]]}, scratch, scratch / 'plainwhite'))
 
+    def test_the_build_names_white_left_on_a_box_and_a_front_cut_where_the_rear_is_not(self):
+        # What `envkit built` says beside its record (review, 2026-12-17): fourteen props stood on white panels unseen,
+        # and a door cut in one of its two drawings is open from one side only.
+        import contextlib, io
+        from argparse import Namespace
+        from tools.envkit import __main__ as command
+        with tempfile.TemporaryDirectory() as scratch:
+            scratch = Path(scratch); frame(scratch / 'arch.png'); frame(scratch / 'archrear.png')
+            with Image.open(scratch / 'arch.png') as first:
+                image = first.convert('RGBA')
+            draw = ImageDraw.Draw(image); draw.rectangle([60, 300, 159, 699], fill=(20, 20, 24, 0)); draw.rectangle([540, 300, 639, 699], fill=(255, 255, 255, 255)); image.save(scratch / 'arch.png')
+            props = {'arch': {**SPEC, 'rear': {'reference': 'archrear.png'}}, 'plain': {**SPEC, 'front': {'reference': 'archrear.png'}}}
+            (scratch / 'set.json').write_text(json.dumps({'props': props}), encoding='utf-8')
+            said = {}
+            for name in props:
+                with contextlib.redirect_stderr(io.StringIO()) as noted, contextlib.redirect_stdout(io.StringIO()):
+                    command.command_built(Namespace(set=str(scratch / 'set.json'), references=str(scratch), output=str(scratch / 'out'), prop=[name]))
+                said[name] = noted.getvalue()
+            self.assertRegex(said['arch'], r'note: arch is plain white over much of the front of box 1 \(\d+%\)')
+            self.assertIn('note: arch is cut open in its front drawing and not in its rear one', said['arch'])
+            self.assertNotIn('plain white', said['plain']); self.assertNotIn('cut open', said['plain'])
+
     def test_the_shipped_props_show_no_lettering_or_screen_mirrored_behind(self):
         # A lit part of a prop built of boxes with no rear elevation is a screen, a sign or a lamp: what glows lies on
         # the front (its box does not reach behind the middle), unless the prop is one seen from both sides.
