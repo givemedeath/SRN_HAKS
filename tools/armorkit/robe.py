@@ -1706,9 +1706,13 @@ def swing(turns, axis):
 
 def coat_model(chain, folders):
     """The base game's coat animations for the body with the animation `chain`: `<model>_coat` of the first model
-    in it that has one (a_ba_coat, a_fa_coat, a_ba2_coat, a_da_coat, ...), read from `folders`."""
+    in it that has one (a_ba_coat, a_fa_coat, a_ba2_coat, a_da_coat, ...), read from `folders`. Our own models'
+    (`srn_an_df`) are our published overlays (`coat_supermodels`), not the base game's: taken for its coat, every
+    body but the Human's failed once they were in the body pack (srn_srn_an_df_coat, 2026-12-11)."""
     from pathlib import Path
     for model in chain[1:]:
+        if model.lower().startswith('srn_'):
+            continue
         if any((Path(folder) / (model + '_coat.mdl')).is_file() for folder in folders):
             return model + '_coat'
     raise ValueError(f'No coat animations for the chain {chain} in {list(map(str, folders))}: '

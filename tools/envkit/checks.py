@@ -76,13 +76,41 @@ def _named(resources, model, find):
 
 
 def from_pack(pack, model, resources):
-    """Copy a model as the pack holds it into a fixture's resources."""
+    """Copy a model as the pack holds it into a fixture's resources, with the pictures of another model its materials name
+    and the shaders they name, which may be another pack's beside it (`_shaders`)."""
     found = [path for path in Path(pack).glob(model + '*') if path.suffix in ('.mdl', *MAPS)]
     require(any(path.name == model + '.mdl' for path in found), f'{model} is not in {Path(pack).name}')
     Path(resources).mkdir(parents=True, exist_ok=True)
     for path in found:
         shutil.copyfile(path, Path(resources) / path.name)
     _named(resources, model, lambda stem: Path(pack).glob(stem + '.dds'))
+    _shaders(resources, model, Path(pack).parent)
+
+
+def _shaders(resources, model, packs):
+    """Copy into a fixture's resources the shaders its materials name (those of `model`, or all of them for '') and the
+    files those include, from whichever pack (`srn_*`) under `packs` holds them: a moving screen's material (`tilekit
+    motion`) names a shader of `srn_placeable`, and without it the client draws the whole model magenta. One the packs do
+    not hold is the game's own, unless its name is ours (`srn_`), which is refused; so are copies that differ between packs."""
+    resources = Path(resources)
+    wanted = [(name, material.name) for material in sorted(resources.glob(model + '*.mtr'))
+              for name in re.findall(r'(?im)^\s*customshader[A-Z]{2}\s+(\S+)', material.read_text(encoding='cp1252', errors='replace'))]
+    seen = set()
+    while wanted:
+        name, by = wanted.pop(); name = name.lower(); staged = resources / f'{name}.shd'
+        if name in seen:
+            continue
+        seen.add(name)
+        if not staged.is_file():
+            found = sorted(Path(packs).glob(f'srn_*/{name}.shd'))
+            require(found or not name.startswith('srn_'), f'{by} names the shader {name}, and no pack holds {name}.shd')
+            if not found:
+                continue
+            require(all(one.read_bytes() == found[0].read_bytes() for one in found[1:]),
+                    f'{by} names the shader {name}, and the packs hold copies that differ: ' + ', '.join(one.parent.name for one in found))
+            shutil.copyfile(found[0], staged)
+        # One staged already (a build's own) is read for what it includes too.
+        wanted += [(include, staged.name) for include in re.findall(r'(?m)^\s*#include\s+"([^"]+)"', staged.read_text(encoding='cp1252', errors='replace'))]
 
 
 def row_of_props(models, sizes, wanted, *, x=12.0, y=40.0):
@@ -309,6 +337,7 @@ def lights(game, repo, base, name, models_path, built, *, pack='srn_envprop'):
         reports = [Path(folder) / model / 'report.json' for folder in built if (Path(folder) / model / 'report.json').is_file()]
         require(reports, f'No converted {model} in ' + ', '.join(map(str, built)))
         sizes[model] = json.loads(reports[0].read_text(encoding='utf-8'))['size']
+    _shaders(resources, '', repo)  # the dark halo's material is the pack's too
     tags = {model: f'GetObjectByTag("{name}_p{index}")' for index, model in enumerate(lit)}  # as `prop_fixture.build` tags them
     placed, shots, people = rows_of_lights(models, sizes, tags, {model for model in lit if (pack / f'{model}_h.mtr').is_file()})
     record = fixture.build(name, resources, placed, shots, base / 'fixtures' / name, game, repo / 'srn_2da/placeables.2da', people=people, night=True)
@@ -572,6 +601,7 @@ def group(game, repo, base, name, models_path, built, model, tileset, mode='day'
     for path in [*(folder / 'shared').iterdir(), *(folder / 'source').glob('*.tga')]:
         shutil.copyfile(path, resources / path.name)
     from_pack(repo / 'srn_envprop', scale_prop, resources)  # something of a known size in the corner of the area
+    _shaders(resources, '', repo)  # the ground's and the shared tile pack's materials are the packs' too
     door, night = laid_door(made), mode == 'night'; facing = float((models[model]['tiles'].get('door') or {}).get('facing', 90.0)); people, walkers = [], []
     if mode == 'walk':
         roomy = tile.read_walk(walk_picture); chosen = tile.walk_targets(roomy, tile.read_walk(walk_picture, planned=True))

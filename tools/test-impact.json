@@ -6114,11 +6114,14 @@
     "tools/tailorkit/jacket.py": [
       "tools/armorkit/__init__.py",
       "tools/armorkit/export.py",
+      "tools/armorkit/publish.py",
       "tools/armorkit/registry.py",
       "tools/armorkit/robe.py",
       "tools/armorkit/seams.py",
       "tools/armorkit/shell.py",
       "tools/armorkit/texture.py",
+      "tools/phenomorpher/phenomorpher/engine/__init__.py",
+      "tools/phenomorpher/phenomorpher/engine/native_motion.py",
       "tools/tailorkit/tailor.py"
     ],
     "tools/tailorkit/register.py": [
@@ -6147,6 +6150,7 @@
       "tools/tailorkit/cap.py",
       "tools/tailorkit/design.py",
       "tools/tailorkit/drape.py",
+      "tools/tailorkit/register.py",
       "tools/tailorkit/utility.py"
     ],
     "tools/tailorkit/test_apron.py": [
@@ -6174,6 +6178,8 @@
       "tools/tailorkit/tailor.py"
     ],
     "tools/tailorkit/test_jacket.py": [
+      "tools/armorkit/__init__.py",
+      "tools/armorkit/robe.py",
       "tools/tailorkit/__init__.py",
       "tools/tailorkit/jacket.py"
     ],
@@ -6182,6 +6188,7 @@
       "tools/armorkit/examples/registry.json",
       "tools/armorkit/publish.py",
       "tools/tailorkit/__init__.py",
+      "tools/tailorkit/jacket.py",
       "tools/tailorkit/register.py",
       "tools/tailorkit/tailor.py"
     ],
@@ -7021,6 +7028,7 @@
     "tools/envkit/checks.py": [
       "srn_2da",
       "srn_envprop",
+      "srn_placeable",
       "srn_t_common"
     ],
     "tools/envkit/library.py": [
@@ -7033,6 +7041,7 @@
     ],
     "tools/envkit/test_checks.py": [
       "srn_envprop",
+      "srn_placeable",
       "srn_t_common",
       "srn_t_dgt04"
     ],

@@ -32,10 +32,12 @@ prior clay versions and reviews immutable; a revised clay invalidates dependent
 conditioning reviews. This is the authoring default for new work, not permission
 to rewrite accepted assets or bypass the existing generation/review gates.
 
-Item generation permits at most five geometry submissions per model, including
-prior attempts (user update 2026-10-23). Preserve the shared trial ledger and
-uncertain-job reconciliation. Use the audited itemkit limit migration for older
-two-attempt ledgers; never reset model identity or history to gain attempts.
+Item generation permits at most ten geometry submissions per model, including
+prior attempts, and 200 geometry submissions in the shared ledger (user update
+2026-12-15, "Double the limits", from five and 100). Preserve the shared trial
+ledger and uncertain-job reconciliation. Use the audited itemkit limit migration
+for older two- or five-attempt ledgers; never reset model identity or history to
+gain attempts. Head slots and armorkit models keep their own caps.
 
 For future weapons, use the user-approved `cougar-approved-grip-v1` measurements in
 `docs/items/weapon-grip-standard-v1.json` and follow `docs/items/weapon-grip-sizing.md`.

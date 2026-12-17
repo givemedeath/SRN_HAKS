@@ -66,6 +66,25 @@ class LedgerTest(unittest.TestCase):
                 tailor.ledger(Path(work) / 'ledger.json', [Path(work) / 'b'], model='street-casual')
 
 
+    def test_a_robes_bake_must_hide_what_its_registered_part_hides(self):
+        with tempfile.TemporaryDirectory() as work:
+            folder = Path(work) / 'robe'
+            folder.mkdir()
+            bake = {'model': 'street-vendor', 'body': 'pmh0', 'number': 4020, 'models': {'robe': 'pmh0_robe4020'},
+                    'hide': ['BICEPR', 'BICEPL'], 'gates': {'passed': True}, 'build': {'source': 'abc'}}
+            (folder / 'bake.json').write_text(json.dumps(bake), encoding='utf-8')
+            part = {'slot': 'robe', 'number': 4020, 'hide': ['BICEPL', 'BICEPR']}
+            self.assertEqual(len(tailor.ledger(Path(work) / 'ledger.json', [folder], parts=[part])['builds']), 1)
+            for other in ({**part, 'hide': ['CHEST', 'BICEPR', 'BICEPL']}, {**part, 'number': 4021}, {**part, 'slot': 'chest'}):
+                with self.assertRaises(ValueError):
+                    tailor.ledger(Path(work) / 'ledger.json', [folder], parts=[other])
+
+    def test_the_kits_own_jacket_parts_hide_what_the_jacket_bakes_hide(self):
+        from tools.tailorkit import jacket, register
+        robes = {part['number']: part['hide'] for part in register.parts_of('street-vendor') if part['slot'] == 'robe'}
+        self.assertEqual({number: sorted(hide) for number, hide in robes.items()}, {4020: sorted(jacket.HIDE), 4021: sorted(jacket.HIDE)})
+
+
 class SourceTest(unittest.TestCase):
     def test_the_digest_changes_with_any_kit_file(self):
         with tempfile.TemporaryDirectory() as work:
