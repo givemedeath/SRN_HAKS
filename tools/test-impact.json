@@ -6190,6 +6190,7 @@
     "tools/tailorkit/test_record.py": [
       "tools/armorkit/__init__.py",
       "tools/armorkit/examples/registry.json",
+      "tools/armorkit/logo.py",
       "tools/armorkit/publish.py",
       "tools/tailorkit/__init__.py",
       "tools/tailorkit/jacket.py",
