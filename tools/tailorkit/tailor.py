@@ -784,6 +784,9 @@ YOKE = (0.10, 0.06, 0.12, 0.03, 4)  # metres below a shoulder's joint its shape 
 # out in full, and to where that eases off; the most a point is carried; the rounds what is carried is evened over
 
 
+YOKE_DOME = 12  # rounds a dome's points follow the yoke over them, and a turned face's points are eased at the most
+
+
 def yoked(chest, sleeves, bones, yoke=YOKE):
     """`chest` (changed in place) with a dress shirt's shoulders carried out over its sleeves' heads: {side: (points
     carried, the most in metres)}. The body's chest and upper arm meet in a notch, the arm's top a ball beside it, and
@@ -832,7 +835,34 @@ def yoked(chest, sleeves, bones, yoke=YOKE):
     for _ in range(rounds):  # and what was carried lies even: each point half way to the middle of its neighbours on the chest
         middle = np.stack([np.bincount(ends[:, 0], weights=at[ends[:, 1], k], minlength=count) for k in range(3)], axis=1) / shares[:, None]
         at[on] = ((at + middle) / 2)[on]
-    v[shell] = at[place][shell]
+    # the domes under what was carried go with it, each point as its neighbours went: left behind, a dome's faces under
+    # the yoke's edge turned to face down, and from above the client drew through them (pmh0 walking, 2026-12-16)
+    closing = f[np.isin(role, (ROLES.index('shell'), ROLES.index('dome')))]
+    links = np.unique(np.concatenate([place[closing[:, [0, 1]]], place[closing[:, [1, 2]]], place[closing[:, [2, 0]]]]), axis=0)
+    links = np.concatenate([links, links[:, ::-1]])
+    beside = np.maximum(np.bincount(links[:, 0], minlength=count), 1)[:, None]
+    went = at - v[first]
+    under = np.zeros(count, bool)
+    under[place[f[role == ROLES.index('dome')]]] = True
+    under[place[shell]] = False
+    for _ in range(YOKE_DOME):
+        went[under] = (np.stack([np.bincount(links[:, 0], weights=went[links[:, 1], k], minlength=count) for k in range(3)], axis=1) / beside)[under]
+    at[under] += went[under]
+    # and no face of it is left turned over: the points of one that is go half way to their neighbours' middle again
+    was = _unit(np.cross(v[closing[:, 1]] - v[closing[:, 0]], v[closing[:, 2]] - v[closing[:, 0]]))
+    free = on | under
+    for _ in range(YOKE_DOME):
+        now = np.cross(at[place[closing[:, 1]]] - at[place[closing[:, 0]]], at[place[closing[:, 2]]] - at[place[closing[:, 0]]])
+        turned = np.zeros(count, bool)
+        turned[place[closing[(_unit(now) * was).sum(axis=1) < 0.2]]] = True
+        turned &= free
+        if not turned.any():
+            break
+        middle = np.stack([np.bincount(links[:, 0], weights=at[links[:, 1], k], minlength=count) for k in range(3)], axis=1) / beside
+        at[turned] = ((at + middle) / 2)[turned]
+    notes['turned'] = int(turned.sum())
+    moved = np.unique(closing)
+    v[moved] = at[place][moved]
     chest['v'] = v
     return notes
 
