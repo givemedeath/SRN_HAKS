@@ -82,7 +82,8 @@ static and turned half round had its flare and its pool of light over the far en
 the offset lies unturned, while the copy beside it placed not static had them at the lamp. The gear bench, whose
 light is near its middle, showed no difference. So a prop whose light is off its middle is placed not static even
 where no script will ever switch it. Checked in the client on 2026-12-16 by night, a static and a not static copy
-of each side by side, both turned half round (bearing π); no other bearing was tried.
+of each side by side, both turned half round (bearing π); a static copy turned a quarter round, in the trial
+below, had its light at the unturned offset as well.
 
 ### A light as a node of the model (tried, not in use)
 

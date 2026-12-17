@@ -239,6 +239,24 @@ class CheckTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'never placed walker in'):
             checks.prop_walked(walkers, checks.trails(lines[:1], 1), laid)
 
+    def test_a_walk_check_refused_for_its_targets_leaves_its_name_free(self):
+        # Review, 2026-12-17: the targets were looked at after the check's folders were made, so the next try under the
+        # same name was refused as used before.
+        import json
+        import tempfile
+        from pathlib import Path
+        with tempfile.TemporaryDirectory() as scratch:
+            scratch = Path(scratch); (scratch / 'game' / 'ek_desk').mkdir(parents=True)
+            (scratch / 'game' / 'ek_desk' / 'report.json').write_text(json.dumps({'size': [3.34, 3.0, 2.8]}), encoding='utf-8')
+            models = {'ek_desk': {**MODELS['ek_desk'], 'blocks': [[[-1.67, 0.8], [1.67, 0.8], [1.67, 1.5], [-1.67, 1.5]]]}}
+            with mock.patch.object(checks.convert, 'load_models', return_value=models):
+                for targets, told in (({}, 'needs a place to send a walker'), ({'counter': (0.0, -1.0)}, 'lies in what blocks')):
+                    with self.assertRaisesRegex(ValueError, told):
+                        checks.prop_walk(None, scratch, scratch, 'ekwalk', 'set.json', scratch / 'game', 'ek_desk', targets)
+                with self.assertRaisesRegex(ValueError, 'No converted model'):
+                    checks.prop_walk(None, scratch, scratch, 'ekwalk', 'set.json', scratch / 'none', 'ek_desk', {'in': (0.0, 0.0)})
+            self.assertFalse((scratch / 'fixtures').exists())
+
     def test_the_figure_for_scale_holds_no_shield(self):
         """The cabinets' side views (user, 2026-12-16): the stock mercenary's tower shield hid the prop beside them."""
         worn = [{'__struct_id': 16, 'EquippedRes': {'type': 'resref', 'value': 'nw_wblml001'}},

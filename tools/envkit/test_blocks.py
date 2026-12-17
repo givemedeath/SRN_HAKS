@@ -129,6 +129,11 @@ class BlocksTests(unittest.TestCase):
             for bad in ({'rear': 'mirrored'}, {'rear': 'same', 'plain': 'rear'}):
                 with self.assertRaisesRegex(ValueError, 'block 0 states'):
                     blocks.build('arch', {**SPEC, 'blocks': [{**SPEC['blocks'][0], **bad}, *SPEC['blocks'][1:]]}, scratch, scratch / 'bad')
+            # Under a rear elevation a box's own word on its back would do nothing, unsaid: refused.
+            for mark in ({'rear': 'same'}, {'plain': 'rear'}):
+                with self.assertRaisesRegex(ValueError, 'block 0 states its own rear'):
+                    blocks.check('arch', {**SPEC, 'rear': SPEC['front'], 'blocks': [{**SPEC['blocks'][0], **mark}, *SPEC['blocks'][1:]]})
+            blocks.check('arch', {**SPEC, 'rear': SPEC['front'], 'blocks': [{**SPEC['blocks'][0], 'plain': True}, *SPEC['blocks'][1:]]})  # an alcove's wall keeps its rear elevation
 
     def test_the_shipped_props_show_no_lettering_or_screen_mirrored_behind(self):
         # A lit part of a prop built of boxes with no rear elevation is a screen, a sign or a lamp: what glows lies on
@@ -149,9 +154,14 @@ class BlocksTests(unittest.TestCase):
         # the middle that reached through both faces lit the wrong place on the back (the guard booth's screen, 2026-12-16).
         for key, spec in props.items():
             if spec['shape'] == 'blocks' and (spec.get('rear') == spec['front'] or any(block.get('rear') for block in spec['blocks'])):
-                for one in models[key].get('lit') or []:
-                    (x0, y0, _), (x1, y1, _) = one['box']
+                lit = models[key].get('lit') or []
+                for one in lit:
+                    (x0, y0, z0), (x1, y1, z1) = one['box']
                     self.assertTrue(abs(x0 + x1) <= 0.02 or min(y0, y1) >= 0 or max(y0, y1) <= 0, (key, one))
+                    if abs(x0 + x1) > 0.02 and min(y0, y1) >= 0:  # and one on the front has its fellow behind, or the back's lamp stays dark
+                        span = lambda box: (min(box[0][0], box[1][0]), max(box[0][0], box[1][0]), min(box[0][2], box[1][2]), max(box[0][2], box[1][2]))
+                        want = (-max(x0, x1), -min(x0, x1), min(z0, z1), max(z0, z1))
+                        self.assertTrue(any(max(other['box'][0][1], other['box'][1][1]) <= 0 and np.allclose(span(other['box']), want, atol=0.03) for other in lit), (key, one))
         self.assertEqual([block.get('rear') for block in props['hub-access--sector-banners']['blocks']], ['same'] * 6)  # each banner its own front behind, not its fellow's
 
     def test_the_shipped_alcoves_leave_a_way_in_behind_the_counter(self):

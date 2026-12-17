@@ -219,10 +219,14 @@ def prop_walk(game, repo, base, name, models_path, built, model, targets):
     repo, base = Path(repo).resolve(), Path(base).resolve(); models = convert.load_models(models_path)
     require(model in models, 'No such model in the game set: ' + model)
     require(models[model].get('blocks'), f'{model} states no blocks in its game set: a walk check goes round what a prop says blocks')
-    resources = _fresh(base, name); size = stage(built, model, resources)
+    # The targets are looked at before the check's folders are made: one refused after them took the check's name with it.
+    report = Path(built) / model / 'report.json'
+    require(report.is_file(), 'No converted model at ' + str(report.parent))
+    size = json.loads(report.read_text(encoding='utf-8'))['size']
     placed, _, _ = row_of_props(models, {model: size}, [model], x=40.0 - size[0] / 2)
     place = placed[0]['position']; walkers, laid = prop_walkers(place, size, models[model]['blocks'], targets)
     shots = prop_walk_shots(place, size, walkers, name)
+    resources = _fresh(base, name); stage(built, model, resources)
     record = fixture.build(name, resources, placed, shots, base / 'fixtures' / name, game, repo / 'srn_2da/placeables.2da',
                            people=[{'position': one['start'], 'facing': 90.0} for one in walkers], functions=TRAIL)
     result = _run(game, record, base / 'fixtures' / name, late_ok=True); captures = base / 'fixtures' / name / 'captures'

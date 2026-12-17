@@ -266,6 +266,8 @@ def check(name, spec):
     for index, block in enumerate(blocks):
         require(isinstance(block, dict) and {'front', 'depth'} <= set(block) <= {'front', 'depth', 'plain', 'rear'} and block.get('rear', 'same') == 'same' and not ('rear' in block and 'plain' in block) and (type(block.get('plain', False)) is bool or block['plain'] == 'rear') and isinstance(block['front'], list) and len(block['front']) == 4 and all(map(number, block['front']))
                 and isinstance(block['depth'], list) and len(block['depth']) == 2 and all(map(number, block['depth'])), f'{name}: block {index} states its front [left, top, right, bottom] and its depth [near, far] (plain: true for one that stands behind another, "rear" for one whose front must not show mirrored on its back; rear: "same" for one that shows its front again behind)')
+        # A rear elevation paints every back: a box's own word on its back would be passed over without one (`maps`).
+        require('rear' not in spec or not ('rear' in block or block.get('plain') == 'rear'), f'{name}: block {index} states its own rear, and the prop a rear elevation, which paints it: state one')
         left, top, right, bottom = block['front']; near, far = block['depth']
         require(0 <= left < right <= 1 and 0 <= top < bottom <= 1, f'{name}: block {index} lies inside the front elevation, left of its right and above its bottom')
         require(0 <= near < far <= size[1] + 1e-9, f'{name}: block {index} reaches from near to far inside the depth of {size[1]} m')
