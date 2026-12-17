@@ -186,8 +186,13 @@ FLAP = (0.075, 0.05, 0.035, 0.14)  # metres: a pocket flap's top below the waist
 WELT = (0.19, 0.022, 0.07, 0.095)  # the chest pocket's welt, on the wearer's left: below the collar's top, tall, in from the edge, wide
 VENT = 0.17  # metres up from the hem the back's middle seam is a vent
 CUFF_BUTTONS = (0.028, 0.018, 3, 0.0055)  # metres from a cuff's end to its first button, between them, how many, a button's radius
-KINDS = {'puffer jacket': {'puff': PUFF, 'open': OPEN, 'collar': None, 'channels': ('cloth1', 'cloth2', 'metal1')},
-         'blazer': {'puff': (0.004, 0.0), 'open': (0.075, 0.10), 'collar': COLLAR_FLAT, 'channels': ('cloth1', 'cloth2', 'leather1')}}
+PRESSED = (16, 0.5, -0.53)  # (`pressed`) rounds a smooth cut's trunk is evened, each a step in and a step out again, so it keeps
+# its size: without a puffer's rows the fit's facets showed as a crumpled lapel by the shoulder (pfh0 client, 2026-12-17)
+SKIRT = (0.03, 0.09)  # (`skirted`) metres above and below the waist over which a smooth cut's trunk passes from the chest to the
+# hips: the whole trunk on the chest, its hem stood a hand off the seat sitting (the chest leans back, the hips forward)
+KINDS = {'puffer jacket': {'puff': PUFF, 'open': OPEN, 'collar': None, 'press': None, 'skirt': None, 'channels': ('cloth1', 'cloth2', 'metal1')},
+         'blazer': {'puff': (0.004, 0.0), 'open': (0.075, 0.10), 'collar': COLLAR_FLAT, 'press': PRESSED, 'skirt': SKIRT,
+                    'channels': ('cloth1', 'cloth2', 'leather1')}}
 
 
 def donor(path):
@@ -282,6 +287,51 @@ def evened(vertices, faces, rounds, rate, keep=None):
         np.add.at(total, pairs[:, 1], vertices[pairs[:, 0]])
         vertices = np.where(held[:, None], vertices, vertices + rate * (total / degree[:, None] - vertices))
     return vertices
+
+
+def pressed(vertices, faces, keep, press=PRESSED):
+    """`vertices` with the fit's facets pressed out: evened over their neighbours `press[0]` rounds, each a step in
+    (`press[1]`) and a step out (`press[2]`), which smooths without shrinking; the open rims and `keep` held."""
+    vertices = np.array(vertices, float)
+    for _ in range(press[0]):
+        vertices = evened(vertices, faces, 1, press[1], keep)
+        vertices = evened(vertices, faces, 1, press[2], keep)
+    return vertices
+
+
+def trunk_pressed(vertices, faces, bones, matrix, marks, press=PRESSED):
+    """The parted jacket's trunk pressed (`pressed`): its outside alone, the armholes' seams, the fronts' edges and
+    every other rim held, and what lies inside it (its lining, what `apart` closed in) carried with the nearest of the
+    outside, so neither comes through the other. The sleeves are left."""
+    vertices, faces = np.array(vertices, float), np.asarray(faces, int)
+    trunk = np.asarray(matrix)[:, list(bones).index('torso_g')] > 0.999
+    inside = np.asarray(marks['lining'], float) > 0.5
+    if 'hidden' in marks:
+        inside = inside | np.asarray(marks['hidden'], bool)
+    free = trunk & ~inside & ~np.asarray(marks['seam'], bool)
+    outside = faces[free[faces].any(axis=1) & ~inside[faces].any(axis=1)]
+    out = pressed(vertices, outside, ~free, press)
+    carried = trunk & inside
+    if carried.any() and free.any():
+        near = scipy.spatial.cKDTree(vertices[free]).query(vertices[carried])[1]
+        out[carried] += (out[free] - vertices[free])[near]
+    return out
+
+
+def skirted(vertices, bones, matrix, frames, skirt=SKIRT):
+    """(bones, matrix): the trunk's weight on the chest passed to the hips below the waist, shared over `skirt` (metres
+    above and below it), as the body's own chest and hips part there; the sleeves are left as they are."""
+    bones, matrix = list(bones), np.array(matrix, float)
+    require('torso_g' in bones, 'The jacket follows no chest')
+    if 'pelvis_g' not in bones:
+        bones, matrix = bones + ['pelvis_g'], np.column_stack([matrix, np.zeros(len(matrix))])
+    chest, hips = bones.index('torso_g'), bones.index('pelvis_g')
+    waist = float(np.asarray(frames['torso_g'], float)[2, 3])
+    low = 1.0 - _smooth(waist - skirt[1], waist + skirt[0], np.asarray(vertices, float)[:, 2])
+    moved = low * matrix[:, chest]
+    matrix[:, chest] -= moved
+    matrix[:, hips] += moved
+    return bones, matrix
 
 
 def refined(points, faces, chosen):
@@ -1870,6 +1920,14 @@ def made(base_mesh, body_pack, body, outfit=None, open_front=False, *, folders, 
     rest, posed = stood(frames, body, body_pack, folders)
     vertices, faces, bones, matrix, marks = apart(vertices, faces, frames, bones, matrix, marks, robe.moved_parts(worn, bind, rest), rest)
     record['ball'], record['armhole'] = marks.pop('ball'), marks.pop('armhole')  # metres, each shoulder's
+    if cut_as['press'] is not None:
+        # a smooth cut: pressed last, as it stands. Rested from the fit's pose to hanging, the points the arms shared
+        # were drawn into creases over the breast and by the shoulders; rows hide them, plain wool does not. Then set
+        # off the shirt once more where pressing laid it in
+        vertices = trunk_pressed(vertices, faces, bones, matrix, marks, cut_as['press'])
+        vertices = shirt_clear(vertices, faces, rest, bones, matrix, arms_turned(rest, nodes, bind, np.eye(3)), worn, (0.6, 1.0))
+    if cut_as['skirt'] is not None:
+        bones, matrix = skirted(vertices, bones, matrix, rest, cut_as['skirt'])
     # carried back from the helpers as the overlays turn them standing to their unturned rest: since `apart` weights
     # no point to a helper (the trunk on the torso alone, 2026-12-15) this moves none, and is kept for one that does
     vertices = unposed(vertices, bones, matrix, rest, posed)

@@ -571,6 +571,55 @@ class JacketTest(unittest.TestCase):
         puffer = np.hypot(*jacket.puffed(vertices, faces, marks)[:, :2].T) - np.hypot(vertices[:, 0], vertices[:, 1])
         self.assertLess(np.ptp(rise[middle]), 0.3 * np.ptp(puffer[middle]))  # no rows of baffles: the puffer's rise 16 mm between their stitch lines
 
+    def test_a_smooth_cut_is_pressed_flat_without_shrinking(self):
+        vertices, faces = tube(rings=13, around=24, radius=0.2, height=0.6)
+        rough = vertices.copy()
+        bump = 0.006 * np.where((np.arange(len(vertices)) * 7) % 3 == 0, 1.0, -1.0)
+        rough[:, :2] *= (1.0 + bump / 0.2)[:, None]
+        out = jacket.pressed(rough, faces, np.zeros(len(vertices), bool))
+        inner = (vertices[:, 2] > 0.1) & (vertices[:, 2] < 0.5)
+        radius = np.hypot(out[inner, 0], out[inner, 1])
+        self.assertLess(radius.std(), 0.25 * np.hypot(rough[inner, 0], rough[inner, 1]).std())  # the facets gone
+        self.assertAlmostEqual(radius.mean(), np.hypot(rough[inner, 0], rough[inner, 1]).mean(), delta=0.002)  # its size kept
+        held = jacket.pressed(rough, faces, vertices[:, 0] > 0)
+        np.testing.assert_allclose(held[vertices[:, 0] > 0], rough[vertices[:, 0] > 0])
+
+    def test_only_the_trunks_outside_is_pressed_and_its_lining_goes_with_it(self):
+        vertices, faces = tube(rings=13, around=24, radius=0.2, height=0.6)
+        rough = vertices.copy()
+        bump = 0.006 * np.where((np.arange(len(vertices)) * 7) % 3 == 0, 1.0, -1.0)
+        rough[:, :2] *= (1.0 + bump / 0.2)[:, None]
+        count = len(rough)
+        inner = rough * [0.97, 0.97, 1.0]  # a lining just inside it, and a sleeve's point off to one side
+        points = np.concatenate([rough, inner, [[0.5, 0.0, 0.3]]])
+        both = np.concatenate([faces, faces + count])
+        matrix = np.zeros((len(points), 2))
+        matrix[:-1, 0], matrix[-1, 1] = 1.0, 1.0
+        marks = {'lining': np.concatenate([np.zeros(count), np.ones(count), [0.0]]), 'seam': np.zeros(len(points), bool)}
+        marks['seam'][:24] = True
+        out = jacket.trunk_pressed(points, both, ['torso_g', 'rbicep_g'], matrix, marks)
+        np.testing.assert_allclose(out[-1], points[-1])  # the sleeve as it was
+        np.testing.assert_allclose(out[:24], points[:24])  # and the seam
+        middle = (vertices[:, 2] > 0.1) & (vertices[:, 2] < 0.5)
+        self.assertLess(np.hypot(*out[:count][middle, :2].T).std(), 0.25 * np.hypot(*rough[middle, :2].T).std())
+        gap = np.hypot(*out[:count][middle, :2].T) - np.hypot(*out[count:2 * count][middle, :2].T)
+        self.assertGreater(gap.min(), 0.003)  # the lining still inside the wool everywhere
+
+    def test_a_smooth_cuts_hem_follows_the_hips_and_its_sleeves_their_arms(self):
+        vertices = np.array([[0.0, 0.1, z] for z in (1.5, 1.24, 1.2, 1.1, 1.0)] + [[0.4, 0.0, 1.0]])
+        frames = {'torso_g': np.eye(4)}
+        frames['torso_g'][:3, 3] = (0.0, 0.0, 1.2)
+        matrix = np.array([[1.0, 0.0]] * 5 + [[0.0, 1.0]])  # the trunk on the chest, a cuff on its forearm
+        bones, out = jacket.skirted(vertices, ['torso_g', 'rforearm_g'], matrix, frames)
+        chest, hips, arm = (out[:, bones.index(name)] for name in ('torso_g', 'pelvis_g', 'rforearm_g'))
+        np.testing.assert_allclose(out.sum(axis=1), 1.0)
+        np.testing.assert_allclose(chest[[0, 1]], 1.0)  # above the waist: the chest alone
+        self.assertTrue(0.0 < hips[2] < 1.0)  # at it: shared
+        np.testing.assert_allclose(hips[[3, 4]], 1.0)  # below: the hips alone
+        self.assertEqual((arm[5], hips[5]), (1.0, 0.0))  # hanging by the hip, the cuff is still its arm's
+        self.assertIsNone(jacket.KINDS['puffer jacket']['skirt'])  # the puffer as it was published: on the chest alone
+        self.assertIsNone(jacket.KINDS['puffer jacket']['press'])
+
     def test_a_blazers_fronts_hang_apart_by_its_own_measure(self):
         vertices, faces = jacket.subdivided(*jacket.subdivided(*tube(rings=10, around=24, radius=0.15, height=0.7)))
         opening = jacket.KINDS['blazer']['open']
