@@ -708,6 +708,7 @@
     ],
     "tools/envkit/test_blocks.py": [
       "tools/envkit/__init__.py",
+      "tools/envkit/__main__.py",
       "tools/envkit/blocks.py",
       "tools/envkit/sets/blocks-built.json",
       "tools/envkit/sets/blocks-game.json"
