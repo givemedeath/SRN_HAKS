@@ -840,7 +840,7 @@ POCKET_HEM = 0.014  # metres a dress shirt's pocket is turned down at its top
 LEAF = (0.005, 0.046, 0.060, 0.092, 0.035)  # a pointed collar's leaf on the chest: metres out from the front's middle its
 # inner edge starts at the neckline, its point lies (out, and down from the neckline's front), and its outer edge ends
 # (out, and up from the neckline's front, where the neckline has risen round the neck)
-TIE_SHADE = 150  # a necktie's even shade, in the second cloth
+TIE_SHADE = 112  # a necktie's even shade, in the second cloth: low, so the darkest cloth row reads near black on it
 TIE = {'narrow': 0.034, 'wide': 0.074, 'point': 0.042, 'above': 0.024, 'off': 0.0035, 'thick': 0.003, 'ridge': 0.0015,
        'knot': (0.044, 0.030, 0.036, 0.010), 'neat': 0.004, 'loose': 0.030, 'hang': (0.5, 0.012), 'rows': 13}
 # metres: the blade's width under the knot and at its widest, its point's length, how far above the waist's joint its
@@ -1100,11 +1100,12 @@ def paint(token, points, roles, normals, marks, wear=0.5, hem=None, opened=None)
             into = low - down  # above zero: on the leaf
             leaf = throat & role('shell') & (away > LEAF[0]) & (away < LEAF[3]) & (into > 0)
             trim |= leaf
-            height += 0.0012 * leaf * _smooth(0.0, 0.002, into)
+            height += 0.0014 * leaf * _smooth(0.0, 0.002, into)
             shade -= STITCHED * leaf * _stitches(into - 0.005, x + z)
-            shade += 4 * leaf
-            beside = throat & role('shell') & ~leaf & (away > LEAF[0] - 0.01) & (away < LEAF[3]) & (into > -0.010)
-            shade -= 30 * beside * (1 - _smooth(0.0, 0.010, -into))  # the leaf's shade on the shirt under its edge
+            shade += 9 * leaf
+            shade -= SEAM_LINE * 1.5 * leaf * _band(into, 0.0006)
+            beside = throat & role('shell') & ~leaf & (away > LEAF[0] - 0.01) & (away < LEAF[3]) & (into > -0.014)
+            shade -= 46 * beside * (1 - _smooth(0.0, 0.014, -into))  # the leaf's shade on the shirt under its edge
         grime += 0.35 * (1 - _smooth(-0.02, 0.05, -waist))  # the waistband (more read as a dark band over the belt, 2026-12-05)
         for arm in marks['arms']:
             grime += 0.7 * (1 - _smooth(0.02, 0.09, np.linalg.norm((points - (arm - np.array([0, 0, 0.05]))) * np.array([1.6, 1.0, 1.0]), axis=1)))
@@ -1907,7 +1908,7 @@ def draped_parts(blender, made, bones, skin, rolled=False):
 
 
 TROUSER_SHADE = 160  # the trousers' even shade, in the second cloth
-DERBY_SHADE = 104  # a derby shoe's leather: lighter than the work boots', so a brown row reads brown (`bib.LEATHER_DARK`)
+DERBY_SHADE = 78  # a derby shoe's leather, as the work boots': at 104 the brown rows read tan in the client (2026-12-16)
 SHOE_SHADE, SOLE_SHADE = 78, 60  # the boots' leather (dark: the reference's work boots, 2026-12-05) and their rubber soles
 
 

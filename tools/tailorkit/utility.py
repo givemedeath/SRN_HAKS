@@ -23,6 +23,7 @@ BUCKLE = (0.046, 0.038, 0.006, 0.0045)  # metres: a dress belt's frame buckle, w
 LOOPS = (np.radians(28), np.radians(82), np.radians(150), np.radians(180))  # round the waist from the front, either side: where
 # the trousers' belt loops cross a dress belt (the last, behind, once); `LOOP` their half width
 LOOP = 0.006
+DRESS_DARK = 35  # shades a dress belt's leather is drawn below the utility belt's: a brown row then reads chocolate, not khaki (`bib.LEATHER_DARK`)
 DRESS_DROP = 0.018  # metres a dress belt's middle lies below the waist's joint: on the trousers' waistband, the tucked shirt bloused over its top
 PIECES = ('reader', 'holder', 'bottles', 'towel')  # the street vendor's: the reader's pouch with the pack, the holder, its bottles, the towel
 OPENER = (np.radians(38), (0.028, 0.110, 0.003), 0.004, (0.020, 0.020, 0.004))  # a bottle opener on a ring: round the waist from the
@@ -113,7 +114,7 @@ def made(bones, worn, pieces=PIECES, towel=None, dress=False):
     if dress:
         wide, tall, thick, _ = BUCKLE
         frame = _frame(0.0)
-        corner = centre + (at_radius(0.0) - 0.001) * frame['out'] - frame['right'] * wide / 2 - frame['up'] * tall / 2
+        corner = centre + (at_radius(0.0) - 0.001) * frame['out'] - frame['right'] * wide / 2 + frame['up'] * tall / 2  # a box hangs down from its corner
         _boxed(build, corner, frame, (wide, tall, thick), 0.002, 'buckle')
         marks['buckle'] = (frame, corner, np.array([wide, tall, thick]))
     # the reader's pouch and its flap; the pack on the right hip and its flap
@@ -233,7 +234,7 @@ def tucked(origin, frame, top, width, length, centre):
 def paint(points, roles, normals, marks, wear=0.5, opened=None):
     """(shade, layer, height) per texel of the utility belt."""
     role = lambda name: roles == ROLES.index(name)
-    shade = np.full(len(points), 138.0)
+    shade = np.full(len(points), 138.0 - (DRESS_DARK if 'buckle' in marks else 0.0))
     height = 0.00009 * texture.grain(points, 0.0011, seed=161)
     layer = np.full(len(points), export.LAYERS['leather1'])
     shade += 8 * (texture.grain(points, 0.006, seed=163) - 0.5)
@@ -262,7 +263,7 @@ def paint(points, roles, normals, marks, wear=0.5, opened=None):
         layer = np.where(mine, export.LAYERS['metal2'], layer)
         shade = np.where(mine, 190 + 14 * (texture.grain(points, 0.004, seed=175) - 0.5), shade)
         layer = np.where(bar & ~prong, export.LAYERS['leather1'], layer)
-        shade = np.where(bar & ~prong, 118 + 8 * (texture.grain(points, 0.006, seed=163) - 0.5), shade)
+        shade = np.where(bar & ~prong, 138.0 - DRESS_DARK + 8 * (texture.grain(points, 0.006, seed=163) - 0.5), shade)
         height += 0.0012 * (mine & ~bar) + 0.0008 * prong
         shade -= 30 * bar * ~prong * (1 - _smooth(0.0, 0.004, rim - BUCKLE[3]))
         # the strap's free end, to the wearer's left of the buckle (+x is the wearer's right): its edge, holes, a keeper
