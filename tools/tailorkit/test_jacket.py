@@ -595,11 +595,14 @@ class JacketTest(unittest.TestCase):
         both = np.concatenate([faces, faces + count])
         matrix = np.zeros((len(points), 2))
         matrix[:-1, 0], matrix[-1, 1] = 1.0, 1.0
-        marks = {'lining': np.concatenate([np.zeros(count), np.ones(count), [0.0]]), 'seam': np.zeros(len(points), bool)}
-        marks['seam'][:24] = True
-        out = jacket.trunk_pressed(points, both, ['torso_g', 'rbicep_g'], matrix, marks)
+        marks = {'lining': np.concatenate([np.zeros(count), np.ones(count), [0.0]]), 'hidden': np.zeros(len(points), bool)}
+        marks['hidden'][:24] = True  # an armhole's closed-in ring
+        out = jacket.trunk_pressed(points, both, matrix[:, 0] > 0.5, marks)
         np.testing.assert_allclose(out[-1], points[-1])  # the sleeve as it was
-        np.testing.assert_allclose(out[:24], points[:24])  # and the seam
+        np.testing.assert_allclose(out[:24], points[:24])  # and what is closed in at the armhole
+        moved = np.linalg.norm(out[:count] - rough, axis=1)
+        beside = (vertices[:, 2] > 0.0) & (vertices[:, 2] < jacket.PRESSED[3] / 2)
+        self.assertLess(moved[np.isclose(vertices[:, 2], 0.05)].mean(), moved[np.isclose(vertices[:, 2], 0.3)].mean() + 1e-9)  # fading in from it
         middle = (vertices[:, 2] > 0.1) & (vertices[:, 2] < 0.5)
         self.assertLess(np.hypot(*out[:count][middle, :2].T).std(), 0.25 * np.hypot(*rough[middle, :2].T).std())
         gap = np.hypot(*out[:count][middle, :2].T) - np.hypot(*out[count:2 * count][middle, :2].T)

@@ -186,8 +186,8 @@ FLAP = (0.075, 0.05, 0.035, 0.14)  # metres: a pocket flap's top below the waist
 WELT = (0.19, 0.022, 0.07, 0.095)  # the chest pocket's welt, on the wearer's left: below the collar's top, tall, in from the edge, wide
 VENT = 0.17  # metres up from the hem the back's middle seam is a vent
 CUFF_BUTTONS = (0.028, 0.018, 3, 0.0055)  # metres from a cuff's end to its first button, between them, how many, a button's radius
-PRESSED = (16, 0.5, -0.53)  # (`pressed`) rounds a smooth cut's trunk is evened, each a step in and a step out again, so it keeps
-# its size: without a puffer's rows the fit's facets showed as a crumpled lapel by the shoulder (pfh0 client, 2026-12-17)
+PRESSED = (16, 0.5, -0.53, 0.03)  # (`pressed`) rounds a smooth cut's trunk is evened, each a step in and a step out again, so it
+# keeps its size, and (`trunk_pressed`) metres from an armhole over which that fades in: without a puffer's rows the fit's facets showed as a crumpled lapel by the shoulder (pfh0 client, 2026-12-17)
 SKIRT = (0.03, 0.09)  # (`skirted`) metres above and below the waist over which a smooth cut's trunk passes from the chest to the
 # hips: the whole trunk on the chest, its hem stood a hand off the seat sitting (the chest leans back, the hips forward)
 KINDS = {'puffer jacket': {'puff': PUFF, 'open': OPEN, 'collar': None, 'press': None, 'skirt': None, 'channels': ('cloth1', 'cloth2', 'metal1')},
@@ -299,22 +299,28 @@ def pressed(vertices, faces, keep, press=PRESSED):
     return vertices
 
 
-def trunk_pressed(vertices, faces, bones, matrix, marks, press=PRESSED):
-    """The parted jacket's trunk pressed (`pressed`): its outside alone, the armholes' seams, the fronts' edges and
-    every other rim held, and what lies inside it (its lining, what `apart` closed in) carried with the nearest of the
-    outside, so neither comes through the other. The sleeves are left."""
-    vertices, faces = np.array(vertices, float), np.asarray(faces, int)
-    trunk = np.asarray(matrix)[:, list(bones).index('torso_g')] > 0.999
+def trunk_pressed(vertices, faces, trunk, marks, press=PRESSED):
+    """The parted jacket's `trunk` (a flag per point) pressed (`pressed`): its outside alone, its rims held, and what
+    lies inside it (its lining, what `apart` closed in) carried with the nearest of the outside, so neither comes
+    through the other. The sleeves are left. Toward each armhole it fades out (`press[3]` metres): what is held there
+    stands among the trunk's own points, and pressed in full right up to it the trunk was left a comb of ridges down
+    the chest beside the armhole, worse than the creases (pfh0 client, user 2026-12-17: "female jacket chest looks
+    worse near the shoulder area now")."""
+    vertices, faces, trunk = np.array(vertices, float), np.asarray(faces, int), np.asarray(trunk, bool)
     inside = np.asarray(marks['lining'], float) > 0.5
-    if 'hidden' in marks:
-        inside = inside | np.asarray(marks['hidden'], bool)
-    free = trunk & ~inside & ~np.asarray(marks['seam'], bool)
+    closed = np.asarray(marks['hidden'], bool) if 'hidden' in marks else np.zeros(len(vertices), bool)
+    inside = inside | closed
+    free = trunk & ~inside
     outside = faces[free[faces].any(axis=1) & ~inside[faces].any(axis=1)]
-    out = pressed(vertices, outside, ~free, press)
+    moved = pressed(vertices, outside, ~free, press[:3]) - vertices
+    fixed = ~trunk | closed
+    if fixed.any():
+        moved *= _smooth(0.0, press[3], scipy.spatial.cKDTree(vertices[fixed]).query(vertices)[0])[:, None]
+    out = vertices + np.where(free[:, None], moved, 0.0)
     carried = trunk & inside
     if carried.any() and free.any():
         near = scipy.spatial.cKDTree(vertices[free]).query(vertices[carried])[1]
-        out[carried] += (out[free] - vertices[free])[near]
+        out[carried] += moved[free][near]
     return out
 
 
@@ -1921,10 +1927,11 @@ def made(base_mesh, body_pack, body, outfit=None, open_front=False, *, folders, 
     vertices, faces, bones, matrix, marks = apart(vertices, faces, frames, bones, matrix, marks, robe.moved_parts(worn, bind, rest), rest)
     record['ball'], record['armhole'] = marks.pop('ball'), marks.pop('armhole')  # metres, each shoulder's
     if cut_as['press'] is not None:
-        # a smooth cut: pressed last, as it stands. Rested from the fit's pose to hanging, the points the arms shared
-        # were drawn into creases over the breast and by the shoulders; rows hide them, plain wool does not. Then set
-        # off the shirt once more where pressing laid it in
-        vertices = trunk_pressed(vertices, faces, bones, matrix, marks, cut_as['press'])
+        # a smooth cut: pressed last, as it stands. Rested from the fit's pose to hanging and its armholes drawn in
+        # onto their balls, the trunk is left creased over the breast and by the shoulders; rows hide that, plain
+        # wool does not (pressed before `apart`, or in it once rested, the creases came back). Then set off the shirt
+        # once more where pressing laid it in
+        vertices = trunk_pressed(vertices, faces, np.asarray(matrix)[:, list(bones).index('torso_g')] > 0.999, marks, cut_as['press'])
         vertices = shirt_clear(vertices, faces, rest, bones, matrix, arms_turned(rest, nodes, bind, np.eye(3)), worn, (0.6, 1.0))
     if cut_as['skirt'] is not None:
         bones, matrix = skirted(vertices, bones, matrix, rest, cut_as['skirt'])
