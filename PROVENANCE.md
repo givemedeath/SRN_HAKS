@@ -2919,6 +2919,25 @@ material files, maps, tint textures and inventory icons are in `srn_vendor`; the
 live row 4010 in the chest, bicep, pelvis, legs, shin, foot and belt tables. Hashes and the history record (the
 TailorKit build ledger) are in `docs/armorkit/parts-handoff.json`.
 
+## Office worker (`srn_office`, `srn_parts`, `srn_2da`; 2026-12-17)
+
+The office worker's outfit (set `office`, model `office`, number 5010) on all 20 SRN bodies: a light dress shirt
+with its sleeves rolled up above the elbows, a collar, a button strip, a patch pocket and a loose dark necktie (chest
+and bicep), charcoal dress trousers with a pressed crease (pelvis, thigh and shin), brown derby shoes (foot), a brown
+leather belt with a brass frame buckle on the belt slot and, on the neck slot, a badge lanyard of its own laid over the
+shirt and tie (neck 5010; its badge shows the logo cells of `srn_logo`, as the published lanyard 2000 does). It follows
+look 01, "Wage Slave", of the project operator's "FRFZ corporate outfits" concept sheet, which is not in the
+repository, by way of the design document `docs/tailorkit/designs/office.json`. Nothing was generated for it: every
+piece is built in code by TailorKit (`tools/tailorkit`, the lanyard by `tools/armorkit/lanyard.py`) from the body's own
+parts in `srn_body`, stood off the skin, held to the seam contract, let fall as cloth in a local Blender where it
+drapes, and painted procedurally. The skin below the sleeves carries the body's own tint. The belt and neck parts are
+skins and ship as ASCII models, which the client compiles. The part models, material files, maps, tint textures and
+inventory icons are in a hak of their own, `srn_office`; the toolset blueprints `srn_office.uti` and
+`srn_office_plain.uti` (the outfit without the lanyard), in the sheet's colours (`docs/armorkit/looks/office.json`),
+are in `srn_parts`. `srn_2da` gains live row 5010 in the chest, bicep, pelvis, legs, shin, foot, belt and neck tables.
+The builds are of commit `71a600225`. Hashes and the history record (the TailorKit build ledger) are in
+`docs/armorkit/parts-handoff.json`.
+
 ## Firearm wave 1: Fichetti Security 600, Yamaha Pulsar, HK MP-5 TX, AK-97, Defiance T-250 (srn_weapon, srn_2da; 2026-11-17)
 
 Same origin and pipeline as the Ares Predator IV above: SR4 catalog references, then
