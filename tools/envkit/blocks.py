@@ -40,6 +40,13 @@ its boxes lie the same mirrored, or a block states `"rear": "same"` where they d
 widths). A square-on elevation is drawn at its measures: one
 more than `shed.STRETCH` off them is refused, and so are corners that are no upright rectangle.
 
+What is open in a prop (the gaps between a cell door's bars, a shutter's mesh, the braces of a truss) is open in its
+drawing: an elevation with an alpha channel is seen through where its picture is, on every face painted from it, and
+the colour map is then written with one, which the converter keeps (user, 2026-12-17, of the white first left
+between a cell door's bars and then painted dark: "shouldn't in between the bars be transparent?"). The colour under
+a gap is still drawn dark, as a filtered edge blends towards it. White that a drawing leaves inside the prop is
+painted as it is drawn, white: `built` names a box whose front is more than `WHITE` plain white.
+
 The boxes need not fill the elevation: what stands on a desk may be left as paint, or left out. The prop is then as
 high as its boxes (`stands`), not as its elevation, and that is the height its game set states: the converter scales
 a model to its stated height, so one given the elevation's came out larger than drawn (a sink 1.75 times, found in
@@ -59,6 +66,7 @@ PAD = 6  # pixels of a face's own edge repeated round it
 BACKGROUND = 0.12  # the most of a face that may be its elevation's background: a box is laid on what it holds
 ELEVATIONS = ('front', 'side', 'rear', 'top')
 MOST = 40  # boxes in one prop
+WHITE = 0.05  # the share of a box's front that may be plain white before `built` names the box: white between bars, rails and rings came out as white panels on fourteen props
 
 
 def _quad(image, face):
@@ -175,10 +183,14 @@ def _back(front, sides, wide, high):
     return (casing * 0.92 * shade + rough * rng.standard_normal(shade.shape) * 0.6).clip(0, 1)
 
 
-def maps(spec, pictures, name='prop'):
-    """{base_color, metallic, roughness, normal} as SIZE-square arrays (0-1). pictures: {elevation: PIL image}."""
+def maps(spec, pictures, name='prop', holes=None, white=None):
+    """{base_color, metallic, roughness, normal} as SIZE-square arrays (0-1). pictures: {elevation: PIL image}.
+    holes: {elevation: its alpha channel, an L image}; where one is see-through so is every face painted from it, and
+    the colour map then has a fourth channel. white: a list that takes (box, share) of each box whose front is more
+    than WHITE plain white."""
     from PIL import Image
     spots, _ = layout(spec); length, depth, height = spec['size']; colour = np.zeros((SIZE, SIZE, 3)); colour[:] = 0.3
+    holes = holes or {}; solid = np.ones((SIZE, SIZE))
     quads = {key: _quad(pictures[key], spec[key]) for key in pictures}
     grounds = {key: Image.fromarray((~local.subject(pictures[key])).astype(np.uint8) * 255, 'L') for key in pictures}
     for key in pictures:
@@ -195,44 +207,62 @@ def maps(spec, pictures, name='prop'):
         if ground.any() and not ground.all():  # what is left of the ground inside a box takes the box's own middle colour
             found[ground] = np.median(found[~ground], axis=0)
         return (found[:, ::-1] if mirror else found), float(ground.mean())
+
+    def gap(key, a, t, b, u, wide, high, mirror=False):
+        """Where the same part of an elevation is see-through (a `high` by `wide` mask), or None where none of it is."""
+        if key not in holes:
+            return None
+        (x0, y0), (x1, _), (_, y2), _ = quads[key][0], quads[key][1], quads[key][2], quads[key][3]
+        w, h = pictures[key].size; box = [min(max(one, 0.0), 1.0) for one in ((x0 + a * (x1 - x0)) / w, (y0 + t * (y2 - y0)) / h, (x0 + b * (x1 - x0)) / w, (y0 + u * (y2 - y0)) / h)]
+        found = built.rectify(holes[key], [[box[0], box[1]], [box[2], box[1]], [box[2], box[3]], [box[0], box[3]]], wide, high)[..., 0] < 0.5
+        return (found[:, ::-1] if mirror else found) if found.any() else None
     for index, block in enumerate(spec['blocks']):
         left, top, right, bottom = block['front']; near, far = block['depth']
         _, _, wide, high = spots[(index, 'front')]
         front, past = part('front', left, top, right, bottom, wide, high)
         require(past <= BACKGROUND, f"{name}: block {index} lies {past:.0%} on the front elevation's ground; move it onto the prop")
-        painted = {'front': front}
+        plain = float(((front.min(axis=2) >= 0.955) & (front.max(axis=2) - front.min(axis=2) <= 0.055)).mean())
+        if white is not None and plain > WHITE:
+            white.append((index, round(plain, 2)))
+        painted = {'front': front}; ahead = gap('front', left, top, right, bottom, wide, high); opened = {'front': ahead}
         painted['rear'] = part('rear', 1 - right, top, 1 - left, bottom, wide, high)[0] if 'rear' in pictures else front[:, ::-1]
+        opened['rear'] = gap('rear', 1 - right, top, 1 - left, bottom, wide, high) if 'rear' in pictures else None if ahead is None else ahead[:, ::-1]
         if block.get('plain') is True:  # a box behind another (an alcove's back wall below its counter): its part of the elevation is the other's picture
-            painted['front'] = _plain(front, wide, high)
+            painted['front'] = _plain(front, wide, high); opened['front'] = None
             if 'rear' not in pictures:  # a rear elevation is of the prop's back, which such a box may well show
-                painted['rear'] = painted['front']
+                painted['rear'] = painted['front']; opened['rear'] = None
         if block.get('rear') == 'same' and 'rear' not in pictures:  # a banner reads the same from both sides
-            painted['rear'] = front
+            painted['rear'] = front; opened['rear'] = ahead
         drawn = []
         for way in ('right', 'left'):
             _, _, wide, high = spots[(index, way)]
             if 'side' in pictures:
                 seen, past = part('side', near / depth, top, far / depth, bottom, wide, high, mirror=way == 'left')
                 painted[way] = seen if past <= 0.5 else _plain(front, wide, high)  # a box set back behind what the side elevation shows
+                opened[way] = gap('side', near / depth, top, far / depth, bottom, wide, high, mirror=way == 'left') if past <= 0.5 else None
                 drawn += [seen] if past <= 0.5 else []
             else:
                 painted[way] = _plain(front, wide, high)
         if block.get('plain') == 'rear' and 'rear' not in pictures:  # lettering or a screen is not seen through from behind
-            _, _, wide, high = spots[(index, 'rear')]; painted['rear'] = _back(front, drawn, wide, high)
+            _, _, wide, high = spots[(index, 'rear')]; painted['rear'] = _back(front, drawn, wide, high); opened['rear'] = None
         for way in ('top', 'under'):
             if (index, way) in spots:
                 _, _, wide, high = spots[(index, way)]; painted[way] = _plain(front, wide, high)
                 if way == 'top' and 'top' in pictures:  # the front is at the top view's bottom: the far edge of the box is the upper one
                     seen, past = part('top', left, 1 - far / depth, right, 1 - near / depth, wide, high)
                     painted[way] = seen if past <= 0.5 else painted[way]  # a box the top view does not show (one under another's overhang) stays plain
+                    opened[way] = gap('top', left, 1 - far / depth, right, 1 - near / depth, wide, high) if past <= 0.5 else None
         for way, picture in painted.items():
             x, y, wide, high = spots[(index, way)]
             colour[y - PAD:y + high + PAD, x - PAD:x + wide + PAD] = np.pad(picture, ((PAD, PAD), (PAD, PAD), (0, 0)), mode='edge')
+            if opened.get(way) is not None:
+                solid[y - PAD:y + high + PAD, x - PAD:x + wide + PAD] = np.pad(~opened[way], PAD, mode='edge')
     light = colour.mean(axis=2); relief = light - built._blurred(np.repeat(light[..., None], 3, 2), 6).mean(axis=2)
     strength = float(spec.get('relief', 2.0))
     normal = np.stack([-(np.roll(relief, -1, 1) - np.roll(relief, 1, 1)) * strength, (np.roll(relief, -1, 0) - np.roll(relief, 1, 0)) * strength, np.ones_like(relief)], -1)
     normal /= np.linalg.norm(normal, axis=-1, keepdims=True)
-    return {'base_color': colour.clip(0, 1), 'metallic': np.zeros((SIZE, SIZE)), 'roughness': np.full((SIZE, SIZE), float(spec.get('roughness', 0.9))), 'normal': normal * 0.5 + 0.5}
+    shown = colour.clip(0, 1) if solid.all() else np.dstack([colour.clip(0, 1), solid])
+    return {'base_color': shown, 'metallic': np.zeros((SIZE, SIZE)), 'roughness': np.full((SIZE, SIZE), float(spec.get('roughness', 0.9))), 'normal': normal * 0.5 + 0.5}
 
 
 def mirrored(spec):
@@ -285,13 +315,16 @@ def build(name, spec, references, output):
     check(name, spec); sources = {key: Path(references) / spec[key]['reference'] for key in ELEVATIONS if key in spec}
     missing = [str(path) for path in sources.values() if not path.is_file()]
     require(not missing, 'Reference missing: ' + ', '.join(missing))
-    pictures = {key: Image.open(path).convert('RGB') for key, path in sources.items()}
+    read = {key: Image.open(path) for key, path in sources.items()}; pictures = {key: one.convert('RGB') for key, one in read.items()}
+    # A drawing that is see-through somewhere: its alpha channel says where (palette pictures are read as RGBA).
+    alphas = {key: one.convert('RGBA').getchannel('A') for key, one in read.items() if one.mode in ('RGBA', 'LA') or 'transparency' in one.info}
+    holes = {key: alpha for key, alpha in alphas.items() if alpha.getextrema()[0] < 128}; pale = []
     with fresh(output) as folder:
         track.write_glb(folder / 'model.glb', *mesh(spec))
-        for kind, picture in maps(spec, pictures, name).items():
+        for kind, picture in maps(spec, pictures, name, holes, pale).items():
             require(kind in local.MAPS, 'An unknown map: ' + kind)
             Image.fromarray((picture * 255).round().astype(np.uint8)).save(folder / f'texture_0_{kind}.png')
-        record = {'schemaVersion': 1, 'kind': 'envkit-blocks', 'prop': name, **spec, 'height': stands(spec)[0],
+        record = {'schemaVersion': 1, 'kind': 'envkit-blocks', 'prop': name, **spec, 'height': stands(spec)[0], **({'open': sorted(holes)} if holes else {}), **({'white': dict(pale)} if pale else {}),
                   'referenceSha256': {key: hashlib.sha256(path.read_bytes()).hexdigest() for key, path in sources.items()},
                   'files': {path.name: hashlib.sha256(path.read_bytes()).hexdigest() for path in sorted(folder.iterdir())}}
         (folder / 'built.json').write_text(json.dumps(record, indent=1) + '\n', encoding='utf-8')

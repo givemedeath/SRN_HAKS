@@ -287,6 +287,9 @@ def command_built(args):
         if boxes and blocks.mirrored(props[name]):
             print(f'note: {name} states no rear: its back is its front mirrored. Where the front bears lettering, a logo or a screen, state the front as its "rear" '
                   'too (a door, a banner), or "plain": "rear" on the box that bears it (a kiosk, a cabinet)', file=sys.stderr, flush=True)
+        if boxes and record.get('white'):
+            print(f'note: {name} is plain white over much of the front of ' + ', '.join(f'box {index} ({share:.0%})' for index, share in record['white'].items()) + ': white inside a prop is painted as drawn. '
+                  'Where it is the gap between bars, braces or mesh, cut it out of the drawing (an alpha channel) with dark colour under it', file=sys.stderr, flush=True)
 
 
 def ledger_path(args):

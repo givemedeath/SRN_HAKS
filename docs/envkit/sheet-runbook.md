@@ -452,8 +452,18 @@ a placeable (`…x`). What they taught:
   bottom), its depth read off the side drawing: with the front alone its ends and top are a blur of the front, and
   fifty-one cabinets read as painted from one direction (user, 2026-12-16). What is flat needs the front alone. State
   each box as its rectangle on that elevation and its depth, and take the prop's length from the drawing's
-  proportions. Enclosed white (lattice gaps, the space between rungs) counts as the prop: give each rung its own box,
-  and paint lattice gaps before building. A rear face mirrors the front. `envkit check props` takes four props a run.
+  proportions. Enclosed white (lattice gaps, the space between rungs) counts as the prop and is painted white: give
+  each rung its own box, and where bars, mesh or braces share one box cut the gaps out of the drawing before
+  building (an alpha channel, dark colour under the gaps): the prop is then seen through there on every face painted
+  from that drawing, and the converter keeps it (`seeThrough` in its report). A cell door, a mesh shutter and a
+  billboard's truss stood on white panels, then on dark paint, before they were cut (user, 2026-12-17: "shouldn't in
+  between the bars be transparent?"), and a look through all 144 found ten more: the strip over a rack of shields,
+  the rings of three curtains, the rails over a gate, the gaps round a banner and two green screens, the strip under
+  a barrier's rail. Keep dark paint for a deep prop whose gaps are shadow (a rack of drums, shelving). A prop with a
+  `rear` elevation is cut in that drawing too, and one with a `side` in its side. Glass is not cut: a pane cut out
+  is a pane gone. `envkit built` names a box whose front is more than 5% plain white; a lamp, a white sign or white
+  paint is named too, and is left. Look at the fronts as they are painted before the client does, each box's front
+  face of the colour map laid back at its place: the drawing alone does not show which white lies on a box. A rear face mirrors the front. `envkit check props` takes four props a run.
   The game set states the height of the boxes (`envkit built` prints it), not the drawing's: the converter scales a
   model to its stated height, and a desk drawn with monitors on it came out half as large again (PR 270, 2026-12-16;
   `test_blocks` holds the set to it). A frame, gantry or portal states `"walkUnder": true`, or its posts as `blocks`

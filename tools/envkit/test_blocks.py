@@ -135,6 +135,30 @@ class BlocksTests(unittest.TestCase):
                     blocks.check('arch', {**SPEC, 'rear': SPEC['front'], 'blocks': [{**SPEC['blocks'][0], **mark}, *SPEC['blocks'][1:]]})
             blocks.check('arch', {**SPEC, 'rear': SPEC['front'], 'blocks': [{**SPEC['blocks'][0], 'plain': True}, *SPEC['blocks'][1:]]})  # an alcove's wall keeps its rear elevation
 
+    def test_a_gap_cut_out_of_the_drawing_is_seen_through_on_the_faces_painted_from_it(self):
+        # User, 2026-12-17, of a cell door whose bars stood on white, then on dark paint: "shouldn't in between the bars
+        # be transparent?" The drawing's alpha channel says where; white left inside a prop is named by the build.
+        with tempfile.TemporaryDirectory() as scratch:
+            scratch = Path(scratch); frame(scratch / 'arch.png')
+            record = blocks.build('arch', SPEC, scratch, scratch / 'solid')
+            self.assertNotIn('open', record); self.assertNotIn('white', record)
+            self.assertEqual(Image.open(scratch / 'solid' / 'texture_0_base_color.png').mode, 'RGB')
+            image = Image.open(scratch / 'arch.png').convert('RGBA'); ImageDraw.Draw(image).rectangle([60, 300, 159, 699], fill=(20, 20, 24, 0)); image.save(scratch / 'arch.png')  # a gap in the blue post
+            record = blocks.build('arch', SPEC, scratch, scratch / 'out'); self.assertEqual(record['open'], ['front'])
+            shown = Image.open(scratch / 'out' / 'texture_0_base_color.png'); self.assertEqual(shown.mode, 'RGBA'); alpha = np.asarray(shown)[..., 3]; spots, _ = blocks.layout(SPEC)
+            at = lambda key, across, down: alpha[spots[key][1] + int(spots[key][3] * down), spots[key][0] + int(spots[key][2] * across)]
+            self.assertEqual((at((0, 'front'), 0.5, 0.45), at((0, 'front'), 0.5, 0.1), at((0, 'front'), 0.95, 0.45)), (0, 255, 255))  # the gap, the post above it and beside it
+            self.assertEqual((at((0, 'rear'), 0.5, 0.45), at((0, 'rear'), 0.05, 0.45)), (0, 255))  # mirrored behind
+            self.assertEqual({int(at((0, way), 0.5, 0.45)) for way in ('left', 'right', 'top')} | {int(at((1, 'front'), 0.5, 0.45))}, {255})  # nothing else is cut
+            x, y, wide, high = spots[(0, 'front')]; self.assertLess(np.asarray(shown)[y + int(high * 0.45), x + wide // 2, :3].max(), 40)  # dark under the gap
+            # One with a rear of its own, or a plain box, is cut only where its own picture is.
+            plain = blocks.build('arch', {**SPEC, 'blocks': [{**SPEC['blocks'][0], 'plain': True}, *SPEC['blocks'][1:]]}, scratch, scratch / 'plain')
+            self.assertEqual(Image.open(scratch / 'plain' / 'texture_0_base_color.png').mode, 'RGB'); self.assertEqual(plain['open'], ['front'])
+            # White left inside the prop is painted white, and the build says which box.
+            image = Image.open(scratch / 'arch.png').convert('RGB'); ImageDraw.Draw(image).rectangle([60, 300, 159, 699], fill='white'); image.save(scratch / 'arch.png')
+            record = blocks.build('arch', SPEC, scratch, scratch / 'white')
+            self.assertEqual(list(record['white']), [0]); self.assertGreater(record['white'][0], blocks.WHITE)
+
     def test_the_shipped_props_show_no_lettering_or_screen_mirrored_behind(self):
         # A lit part of a prop built of boxes with no rear elevation is a screen, a sign or a lamp: what glows lies on
         # the front (its box does not reach behind the middle), unless the prop is one seen from both sides.
