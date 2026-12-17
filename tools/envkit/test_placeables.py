@@ -128,16 +128,17 @@ class CommandTests(unittest.TestCase):
             self.assertNotIn('lights', catalog.load(listed)['placeables'][0])
             # Its light files leave the pack with its lights, and its wire picture with its fence: a glow map left behind would read as a lit model.
             self.assertFalse(any((pack / name).exists() for name in lit)); self.assertTrue((pack / 'ek_a_s.dds').is_file())
-            # A light goes into the table only as the conversion measured it from the model (`convert.placeable`).
+            # A light is a node of the model, where the conversion measured it (`convert.placeable`), and the row names none.
             lamp = {'label': 'Shop, Bin', 'sound': 28, 'light': {'colour': 3, 'at': [0, 0.5, 2]}}
             (repo / 'sets' / 'shop.json').write_text(json.dumps({'models': {'ek_a': {'source': 'models/a', 'height': 1.0, 'placeable': lamp}}}), encoding='utf-8')
-            for told in ({}, {'lightAt': [0.0, 0.5, 1.0]}):  # converted before it had a light, and with its light elsewhere
+            for told in ({}, {'lightAt': [0.0, 0.5, 1.0]}, {'lightAt': [0.0, 0.5, 2.0]}):  # converted before it had a light, with its light elsewhere, and before lights were nodes
                 (built / 'report.json').write_text(json.dumps(told), encoding='utf-8')
                 with self.assertRaisesRegex(ValueError, r'Convert these again \(envkit game\).*ek_a'):
                     run()
             self.assertNotIn(b'0.5000', (repo / 'tables' / 'placeables.2da').read_bytes())
-            (built / 'report.json').write_text(json.dumps({'lightAt': [0.0, 0.5, 2.0]}), encoding='utf-8'); run()
-            self.assertIn(b'0.5000', (repo / 'tables' / 'placeables.2da').read_bytes())
+            (built / 'report.json').write_text(json.dumps({'lightAt': [0.0, 0.5, 2.0], 'lightNode': 'ek_a_l0'}), encoding='utf-8'); run()
+            self.assertNotIn(b'0.5000', (repo / 'tables' / 'placeables.2da').read_bytes()); self.assertEqual(placeables.lit((repo / 'tables' / 'placeables.2da').read_bytes().decode('cp1252')), {})
+            self.assertEqual(catalog.load(listed)['placeables'][0]['cast'], 'ek_a_l0')  # what a script switches by the model's animations
             # A sound follows the game set as a light does: a row once kept the sound it was registered with (the magic props, 2026-12-04).
             table = lambda: (repo / 'tables' / 'placeables.2da').read_bytes().decode('cp1252')
             self.assertEqual(placeables.sounds(table())['ek_a'], 28)
@@ -145,22 +146,22 @@ class CommandTests(unittest.TestCase):
             set_as(); before = table(); run()
             self.assertEqual(placeables.sounds(table())['ek_a'], 18); self.assertEqual(len(table()), len(before))  # in its column, nothing else moved
             # A slab left a block is decided before it is registered: its note alone let the ritual circle through (2026-12-04).
-            (built / 'report.json').write_text(json.dumps({'lightAt': [0.0, 0.5, 2.0], 'blocksLow': 0.11}), encoding='utf-8')
+            (built / 'report.json').write_text(json.dumps({'lightAt': [0.0, 0.5, 2.0], 'lightNode': 'ek_a_l0', 'blocksLow': 0.11}), encoding='utf-8')
             with self.assertRaisesRegex(ValueError, 'slabs on the ground.*ek_a'):
                 run()
             set_as(underfoot=False); run()  # stated a block
             set_as(underfoot=True)  # stated walked across after converting: the collision file built is still the block
             with self.assertRaisesRegex(ValueError, r'Convert these again \(envkit game\).*differ on whether they are laid underfoot: ek_a'):
                 run()
-            (built / 'report.json').write_text(json.dumps({'lightAt': [0.0, 0.5, 2.0], 'underfoot': True}), encoding='utf-8'); run()
+            (built / 'report.json').write_text(json.dumps({'lightAt': [0.0, 0.5, 2.0], 'lightNode': 'ek_a_l0', 'underfoot': True}), encoding='utf-8'); run()
             # All a set says of converting a model is held so, where the conversion recorded it (`convert.stated`).
             laid = {'source': 'models/a', 'height': 1.0, 'underfoot': True}
-            (built / 'report.json').write_text(json.dumps({'lightAt': [0.0, 0.5, 2.0], 'underfoot': True, 'set': convert.stated({**laid, 'placeable': lamp})}), encoding='utf-8'); run()
+            (built / 'report.json').write_text(json.dumps({'lightAt': [0.0, 0.5, 2.0], 'lightNode': 'ek_a_l0', 'underfoot': True, 'set': convert.stated({**laid, 'placeable': lamp})}), encoding='utf-8'); run()
             self.assertEqual(convert.stated(laid), convert.stated({**laid, 'placeable': {'label': 'Other', 'sound': 17}}))  # its row's label and sound are no part of it
-            (built / 'report.json').write_text(json.dumps({'lightAt': [0.0, 0.5, 2.0], 'underfoot': True, 'set': convert.stated({**laid, 'height': 1.2})}), encoding='utf-8')
+            (built / 'report.json').write_text(json.dumps({'lightAt': [0.0, 0.5, 2.0], 'lightNode': 'ek_a_l0', 'underfoot': True, 'set': convert.stated({**laid, 'height': 1.2})}), encoding='utf-8')
             with self.assertRaisesRegex(ValueError, 'their game set entry has changed since they were converted: ek_a'):
                 run()
-            (built / 'report.json').write_text(json.dumps({'lightAt': [0.0, 0.5, 2.0], 'underfoot': True}), encoding='utf-8')
+            (built / 'report.json').write_text(json.dumps({'lightAt': [0.0, 0.5, 2.0], 'lightNode': 'ek_a_l0', 'underfoot': True}), encoding='utf-8')
             set_as()  # and the other way: built to be walked across, its set no longer saying so
             with self.assertRaisesRegex(ValueError, 'differ on whether they are laid underfoot: ek_a'):
                 run()
@@ -201,8 +202,7 @@ class CommandTests(unittest.TestCase):
 class WithdrawTests(unittest.TestCase):
     """A prop that was never published leaves the table, the catalog and the pack, and the rows after it move down."""
     def setUp(self):
-        self.text, _ = placeables.register(TABLE, [{'model': f'ek_{letter}', 'label': f'Shop, {letter.upper()}', 'sound': 28, **({'light': {'colour': 3, 'at': [0, 0, 1]}} if letter == 'c' else {})}
-                                                    for letter in 'abc'])  # rows 8, 9, 10; TABLE is what others have
+        self.text, _ = placeables.register(TABLE, [{'model': f'ek_{letter}', 'label': f'Shop, {letter.upper()}', 'sound': 28} for letter in 'abc'])  # rows 8, 9, 10; TABLE is what others have
 
     def test_a_row_goes_and_the_rows_after_it_move_down_in_their_columns(self):
         text, row, moved = placeables.withdraw(self.text, 'ek_b', TABLE)
@@ -346,6 +346,18 @@ class WithdrawTests(unittest.TestCase):
                 (pack / stray).unlink()
             check = lambda **said: additions.packed(models, 'sets/shop.json', self.text, data, pack, read=read, palette=listing, own='ek_', **said)
             self.assertEqual(check(), [])
+            # A cast light is a node of the model: a row that still names one, a model without its node and a catalog that does not say so are each told.
+            lamp = placeables.lights(self.text, {'ek_c': {'colour': 3, 'at': [0, 0, 1]}}); self.assertEqual(placeables.lit(lamp), {'ek_c': '3'})
+            self.assertEqual(additions.packed(models, 'sets/shop.json', lamp, data, pack, read=read, palette=listing, own='ek_'),
+                             ['ek_c: row 10 names a light (3): a light is a node of the model, and its row names none (envkit relight)'])
+            models['ek_c']['placeable']['light'] = {'colour': 3, 'at': [0, 0, 1]}; entry = next(one for one in data['placeables'] if one['model'] == 'ek_c'); bare = (pack / 'ek_c.mdl').read_bytes()
+            self.assertEqual(check(), ['ek_c: its model in props has no light node and the game set states a light (envkit relight, or convert it again)', 'ek_c: the catalog says it casts None, not ek_c_l0'])
+            (pack / 'ek_c.mdl').write_bytes(bare + b'ek_c_l0'); entry['cast'] = 'ek_c_l0'; self.assertEqual(check(), [])
+            del models['ek_c']['placeable']['light']
+            self.assertEqual(check(), ['ek_c: its model in props has a light node and the game set states no light (convert it again)', 'ek_c: the catalog says it casts ek_c_l0, not None'])
+            (pack / 'ek_c.mdl').write_bytes(bare); del entry['cast']; self.assertEqual(check(), [])
+            with self.assertRaisesRegex(ValueError, 'cast light is a node of its model'):
+                catalog.checked({**data, 'placeables': [{**entry, 'cast': 'other_l0'}]})
             models['ek_b']['skin'] = 'ek_a'; self.assertEqual(check(), ['ek_b: shows the pictures of ek_a (skin), which props does not hold'])
             for suffix in ('', '_n', '_s', '_r'):
                 (pack / f'ek_a{suffix}.dds').write_bytes(b'')

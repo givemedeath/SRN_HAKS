@@ -27,7 +27,7 @@ if __package__ in (None, ''):
     sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
     __package__ = 'tools.envkit'
 
-from . import additions, fresh, local, reference, require
+from . import additions, fresh, local, reference, relight, require
 
 CATALOG = 'docs/additions/catalog.json'  # catalog.PATH, said here so that asking for help imports nothing
 MESHY_NEEDS = {'init': ('cap',), 'cap': ('cap', 'reason'), 'prop': ('key', 'image', 'triangles', 'work'), 'building': ('key', 'image', 'work'),
@@ -288,6 +288,44 @@ def command_fittings(args):
     for piece, folder in folders.items():
         record = fittings.build(folder, piece, args.seed)
         print(json.dumps({key: record[key] for key in ('piece', 'seed', 'box', 'triangles', 'lit', 'blocks')}), flush=True)
+
+
+def _version(target):
+    require(not target.exists(), f'{target} is there already. A version of a drawing is never written over: give it another name')
+    return target
+
+
+def command_cut(args):
+    """Cut the white gaps out of a drawing, into a new picture beside it (`drawing.cut`)."""
+    import hashlib
+    from PIL import Image
+    from . import drawing
+    source = Path(args.picture); require(source.is_file(), f'No picture at {source}'); kind = 'dark' if args.dark else 'open'
+    target = _version(source.with_name(args.name or drawing.new_name(source.name, kind)))
+    regions = [[float(value) for value in region.split(',')] for region in args.region]
+    with Image.open(source) as image:
+        made, told = drawing.cut(image, kind, regions or None, args.least)
+    require(told['pieces'], f'{source.name} has no gap of {args.least} texels or more where it was looked at ({told["dropped"]} smaller): nothing is written')
+    made.save(target)
+    print(json.dumps({'from': source.name, 'made': target.name, 'kind': kind, **told, 'sha256': hashlib.sha256(target.read_bytes()).hexdigest()}))
+
+
+def command_lengthen(args):
+    """Draw a prop of boxes out downwards between bands of its outline, into new pictures beside its drawings, and tell
+    the built set's new size and box fronts (`drawing.lengthen`, `drawing.lengthened`). The set is not written."""
+    import hashlib
+    from PIL import Image
+    from . import drawing
+    props = json.loads(Path(args.set).read_text(encoding='utf-8'))['props']; require(args.prop in props, f'Not in the set: {args.prop}'); spec = props[args.prop]
+    require(isinstance(spec, dict) and spec.get('shape') == 'blocks', f'{args.prop} is no prop of boxes')
+    bands = [[float(value) for value in band.split(',')] for band in args.band]; told = drawing.lengthened(spec, bands, args.height)
+    names = list(dict.fromkeys(spec[key]['reference'] for key in ('front', 'side', 'rear') if isinstance(spec.get(key), dict)))  # the top is seen from above
+    folder = Path(args.references); targets = {name: _version(folder / drawing.new_name(name, args.suffix)) for name in names}
+    missing = [name for name in names if not (folder / name).is_file()]; require(not missing, 'No picture: ' + ', '.join(missing))
+    for name, target in targets.items():
+        with Image.open(folder / name) as image:
+            drawing.lengthen(image, bands, told['grow']).save(target)
+    print(json.dumps({'prop': args.prop, **told, 'pictures': {name: {'made': target.name, 'sha256': hashlib.sha256(target.read_bytes()).hexdigest()} for name, target in targets.items()}}, indent=1))
 
 
 def command_built(args):
@@ -591,6 +629,11 @@ def main(argv=None):
     sub.add_argument('--models', required=True); sub.add_argument('--model', action='append', default=[], help='a prop to set (repeatable; default: every prop of the set that has a row)')
     sub.add_argument('--repo', default='.'); sub.add_argument('--table', default='srn_2da/placeables.2da')
     sub.set_defaults(run=additions.command_sounds)
+    sub = commands.add_parser('relight', help="give the pack's light-casting props their light as a node of the model, in place of the light their rows name")
+    sub.add_argument('--models', action='append', default=[], help='game set file (repeatable; default every game set of the kit)')
+    sub.add_argument('--model', action='append', default=[], help='limit to these models (repeatable)'); sub.add_argument('--work', required=True, help='a fresh folder for the decompiled and compiled models')
+    sub.add_argument('--repo', default='.'); sub.add_argument('--pack', default='srn_envprop'); sub.add_argument('--table', default='srn_2da/placeables.2da'); sub.add_argument('--catalog', default=CATALOG)
+    sub.set_defaults(run=relight.command)
     sub = commands.add_parser('packed', help="check a game set's props as the repository holds them: table, catalog, files, blueprints and palette")
     sub.add_argument('--models', required=True); sub.add_argument('--built', action='append', default=[], help='also compare every shipped file with the folder `game` converted it into (repeatable: the last that holds a model is its latest)')
     sub.add_argument('--repo', default='.'); sub.add_argument('--pack', default='srn_envprop'); sub.add_argument('--table', default='srn_2da/placeables.2da')
@@ -665,6 +708,20 @@ def main(argv=None):
     sub.add_argument('--references', required=True, help='folder holding the reference pictures'); sub.add_argument('--output', required=True, help='folder that takes one fresh folder per prop')
     sub.add_argument('--prop', action='append', default=[], help='limit to these props (repeatable)')
     sub.set_defaults(run=command_built)
+    sub = commands.add_parser('cut', help="cut the white gaps between a drawing's bars out of it, into a new picture beside it")
+    sub.add_argument('--picture', required=True, help='the drawing; it is left as it is')
+    sub.add_argument('--region', action='append', default=[], help='look only here: left,top,right,bottom as shares of the picture (repeatable; default all of it)')
+    sub.add_argument('--least', type=int, default=150, help='texels the smallest gap has: a smaller piece of white is left (a highlight, a speck of a label)')
+    sub.add_argument('--dark', action='store_true', help='paint the gaps dark instead of see-through: the depth of a rack or a shelf')
+    sub.add_argument('--name', help='file name of the new picture (default: <drawing>-open.png, or -dark.png)')
+    sub.set_defaults(run=command_cut)
+    sub = commands.add_parser('lengthen', help='draw a prop of boxes out downwards between bands of its outline, into new pictures, and tell its new size and boxes')
+    sub.add_argument('--set', required=True, help='built set file'); sub.add_argument('--prop', required=True, help='the prop of boxes')
+    sub.add_argument('--references', required=True, help='folder holding its drawings; the new ones are written beside them')
+    sub.add_argument('--height', type=float, required=True, help='metres the prop is to stand, over its boxes')
+    sub.add_argument('--band', action='append', required=True, help='top,bottom of a part drawn out, as shares of the outline from its top (repeatable, top to bottom)')
+    sub.add_argument('--suffix', required=True, help='what the new pictures are named by: <drawing>-<suffix>.png')
+    sub.set_defaults(run=command_lengthen)
     sets = str(Path(__file__).with_name('sets'))
     sub = commands.add_parser('onboard', help='bring a concept sheet into the kit and review the sets against each other')
     sub.add_argument('action', choices=['boxes', 'sets', 'crops', 'overlay', 'audit', 'types', 'same', 'revise', 'layout'])

@@ -14,6 +14,13 @@ RESREF = re.compile(r'[a-z0-9_]{1,16}')  # a model or blueprint name: the game r
 # Rows of the game's lightcolor.2da, which no pack here overrides: 0 Black (no light) to 31 Orange (the NWN:EE
 # stock table, kept as SR_NWN content/reference/nwn-ee/r1284/2da/effective/default/lightcolor.2da; review, 2026-11-14).
 LIGHT_COLOURS = range(1, 32)
+# What each of those rows casts, its RED, GREEN and BLUE (read from the game's table, 2026-12-17): a prop's light is a
+# node of its model in that colour (`convert.light_lines`), and its row of this table names none.
+LIGHT_RGB = {1: (0.6, 0.6, 0.6), 2: (1.2, 1.2, 1.2), 3: (2, 2, 2), 4: (0.94, 0.94, 0.5), 5: (0.96, 0.87, 0.03), 6: (1.9, 1.9, 1), 7: (1.9, 1.7, 0.06), 8: (0.72, 0.87, 0.56),
+             9: (0.06, 0.93, 0.21), 10: (1.4, 1.8, 1.4), 11: (0.12, 1.85, 0.42), 12: (0.65, 0.96, 0.91), 13: (0.18, 0.84, 0.94), 14: (1.3, 1.92, 1.82), 15: (0.36, 1.68, 1.9),
+             16: (0.7, 0.7, 1.2), 17: (0.4, 0.4, 0.95), 18: (1.4, 1.4, 2.4), 19: (0.8, 0.8, 1.9), 20: (0.92, 0.65, 0.92), 21: (0.76, 0.25, 0.95), 22: (1.84, 1.3, 1.84),
+             23: (1.5, 0.5, 1.9), 24: (1, 0.5, 0.5), 25: (1, 0.15, 0.1), 26: (2, 1.2, 1.2), 27: (2, 0.5, 0.2), 28: (1, 0.75, 0.3), 29: (1, 0.5, 0), 30: (1.85, 1.2, 0.6),
+             31: (1.9, 0.7, 0)}
 LIGHT = slice(4, 8)  # a row's LightColor and LightOffsetX, Y and Z, counting its number as the first value
 SOUND = slice(8, 9)  # a row's SoundAppType, counted likewise
 
@@ -104,6 +111,11 @@ def _laid(spans, values, width):
     for start, value in zip(spans, values):
         line = (line.ljust(start) if len(line) < start else line + ' ') + value
     return line.ljust(width)
+
+
+def lit(text):
+    """{model: its row's LightColor} of every row in the table that names a light."""
+    return {tokens[3].lower(): tokens[4] for tokens in _read(text) if len(tokens) > 4 and tokens[4] != '****'}
 
 
 def sounds(text):

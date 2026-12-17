@@ -1,0 +1,177 @@
+import contextlib
+import io
+import json
+import tempfile
+import unittest
+from argparse import Namespace
+from pathlib import Path
+from unittest import mock
+
+from tools.envkit import catalog, convert, placeables, relight
+
+LAMP = {'colour': 1, 'at': [0.0, 0.0, 1.0]}
+MODEL = '''newmodel ek_x
+beginmodelgeom ek_x
+node dummy ek_x
+  parent NULL
+endnode
+node trimesh ek_x_m0
+  parent ek_x
+  bitmap ek_x
+  shadow 0
+  verts 4
+    0 0 0
+    1 0 0
+    1 0 1
+    0 0 1
+  tverts 4
+    0 0 0
+    1 0 0
+    1 1 0
+    0 1 0
+  normals 4
+    0 -1 0
+    0 -1 0
+    0 -1 0
+    0 -1 0
+  faces 2
+    0 1 2 1 0 1 2 1
+    0 2 3 1 0 2 3 1
+endnode
+endmodelgeom ek_x
+donemodel ek_x
+'''
+# The same mesh as the compiler writes it back: its lines indented, its vertices in another order, each face begun at another corner.
+BACK = '''# Rewritten by cleanmodels
+newmodel ek_x
+beginmodelgeom ek_x
+    node dummy ek_x
+        parent NULL
+    endnode
+    node trimesh ek_x_m0
+        parent ek_x
+        #part-number 1
+        bitmap ek_x
+        shadow 0
+        verts 4
+            0 0 1
+            1 0 1
+            1 0 0
+            0 0 0
+        faces 2
+            2 1 3 1 2 1 3 1
+            0 3 1 1 0 3 1 1
+        tverts 4
+            0 1 0
+            1 1 0
+            1 0 0
+            0 0 0
+        normals 4
+            -0 -1 0
+            0 -1 0
+            0 -1 0
+            0 -1 0
+    endnode
+endmodelgeom ek_x
+donemodel ek_x
+'''
+TABLE = ('2DA V2.0\n\n      Label                    StrRef ModelName     LightColor LightOffsetX LightOffsetY LightOffsetZ SoundAppType ShadowSize BodyBag LowGore Reflection  Static \n'
+         '0     Armoire                  5645   PLC_A01       ****       ****         ****         ****         13           1          0       ****    ****        1      \n')
+
+
+class RelightTests(unittest.TestCase):
+    def test_a_model_is_the_same_whatever_order_its_vertices_are_listed_in(self):
+        before, after = relight.meshes(MODEL), relight.meshes(BACK)
+        self.assertEqual(sum(before['ek_x_m0']['triangles'].values()), 2); self.assertEqual(relight.differences(before, after), [])
+        self.assertEqual(relight.differences(before, relight.meshes(BACK.replace('2 1 3 1 2 1 3 1', '2 3 1 1 2 3 1 1'))), ['ek_x_m0 has 1 triangles it lost and 1 it gained, of 2'])  # a face turned over
+        self.assertEqual(relight.differences(before, relight.meshes(BACK.replace('            1 1 0\n', '            1 0.9 0\n'))), ['ek_x_m0 has 2 triangles it lost and 2 it gained, of 2'])  # a picture moved
+        self.assertEqual(relight.differences(before, relight.meshes(BACK.replace('shadow 0', 'shadow 1'))), ['ek_x_m0 says otherwise of shadow'])
+        self.assertEqual(relight.differences(before, relight.meshes(BACK.replace('bitmap ek_x', 'bitmap ek_y'))), ['ek_x_m0 says otherwise of bitmap'])
+        lit = relight.meshes(convert.relit(BACK, 'ek_x', LAMP)); self.assertEqual(lit['ek_x_l0']['kind'], 'light')
+        self.assertEqual(relight.differences(before, lit), ['ek_x_l0 is new']); self.assertEqual(relight.differences(before, lit, added=['ek_x_l0']), [])
+        self.assertEqual(relight.differences(lit, before), ['ek_x_l0 is gone'])
+        with self.assertRaisesRegex(ValueError, 'named twice'):
+            relight.meshes(MODEL.replace('node dummy ek_x', 'node dummy ek_x_m0'))
+
+    def scratch(self, folder, light=LAMP):
+        repo = Path(folder); (repo / 'pack').mkdir(); (repo / 'tables').mkdir(); (repo / 'docs').mkdir(); (repo / 'sets').mkdir()
+        (repo / 'pack' / 'ek_x.mdl').write_bytes(b'\0\0\0\0old'); text, rows = placeables.register(TABLE, [{'model': 'ek_x', 'label': 'Shop, Lamp', 'sound': 28, 'light': {'colour': 1, 'at': [0, 0, 1]}}])
+        (repo / 'tables' / 'placeables.2da').write_bytes(text.encode('cp1252'))
+        entry = {'row': rows['ek_x'], 'model': 'ek_x', 'label': '[envkit]Shop, Lamp', 'pack': 'pack', 'madeBy': 'envkit', 'source': 'sets/shop-game.json', 'provenance': 'Shop', 'added': '2026-12-17'}
+        data = {'schemaVersion': 1, 'kind': catalog.KIND, 'baseline': {'placeables': {'table': 'tables/placeables.2da', 'lastImportedRow': 0}, 'tilesets': {}}, 'placeables': [entry], 'tileGroups': []}
+        catalog.save(repo / 'docs' / 'catalog.json', data)
+        placed = {'label': 'Shop, Lamp', 'sound': 28, **({'light': light} if light else {})}
+        (repo / 'sets' / 'shop-game.json').write_text(json.dumps({'models': {'ek_x': {'source': 'models/x', 'height': 1.0, 'placeable': placed}}}), encoding='utf-8')
+        return repo, Namespace(models=[str(repo / 'sets' / 'shop-game.json')], model=[], work=str(repo / 'work'), repo=str(repo), pack='pack', table='tables/placeables.2da', catalog='docs/catalog.json')
+
+    def tools(self, back):
+        """The compiler and the decompiler stood in for: a compile leaves a binary, a decompile of the pack's model gives
+        BACK and one of the new model gives `back(source text)`."""
+        state = {}
+
+        def compiled(source, output):
+            state['source'] = Path(source).read_text(encoding='cp1252'); Path(output).mkdir(parents=True, exist_ok=True)
+            (Path(output) / Path(source).name).write_bytes(b'\0\0\0\0new'); return [Path(output) / Path(source).name]
+
+        def decompiled(model, target, tool=None):
+            return BACK if Path(model).read_bytes().endswith(b'old') else back(state['source'])
+        return mock.patch.object(convert, 'compile_placeable', side_effect=compiled), mock.patch.object(relight, 'decompiled', side_effect=decompiled), mock.patch.object(relight, '_tool', return_value='cleanmodels')
+
+    def test_a_light_named_in_a_row_becomes_a_node_of_the_model_and_the_row_and_catalog_say_so(self):
+        with tempfile.TemporaryDirectory() as folder:
+            repo, args = self.scratch(folder); one, two, three = self.tools(lambda source: source)
+            self.assertEqual(placeables.lit((repo / 'tables' / 'placeables.2da').read_bytes().decode('cp1252')), {'ek_x': '1'})
+            with one, two, three, contextlib.redirect_stdout(io.StringIO()) as said:
+                relight.command(args)
+            told = [json.loads(line) for line in said.getvalue().splitlines()]
+            self.assertEqual(told[0], {'model': 'ek_x', 'node': 'ek_x_l0', 'meshes': 1, 'triangles': 2, 'had': False}); self.assertEqual(told[-1], {'models': 1, 'triangles': 2, 'hadNode': []})
+            self.assertEqual((repo / 'pack' / 'ek_x.mdl').read_bytes(), b'\0\0\0\0new')
+            text = (repo / 'tables' / 'placeables.2da').read_bytes().decode('cp1252'); self.assertEqual(placeables.lit(text), {}); self.assertEqual(placeables.sounds(text)['ek_x'], 28)
+            self.assertEqual(catalog.load(repo / 'docs' / 'catalog.json')['placeables'][0]['cast'], 'ek_x_l0')
+            source = (repo / 'work' / 'ek_x' / 'source' / 'ek_x.mdl').read_text(encoding='cp1252')
+            self.assertEqual(source.count('node light ek_x_l0'), 5); self.assertIn('position 0.00000 0.00000 1.00000', source)
+            with self.assertRaisesRegex(ValueError, 'holds files already'):  # the work is kept, and not written over
+                relight.command(args)
+
+    def test_nothing_is_written_when_a_model_comes_out_changed_by_more_than_its_light(self):
+        for back, why in ((lambda source: source.replace('2 1 3 1 2 1 3 1', '2 3 1 1 2 3 1 1'), 'came out changed by more than its light'),
+                          (lambda source: BACK, 'compiled without its light node')):
+            with tempfile.TemporaryDirectory() as folder:
+                repo, args = self.scratch(folder); one, two, three = self.tools(back); table = (repo / 'tables' / 'placeables.2da').read_bytes(); listed = (repo / 'docs' / 'catalog.json').read_bytes()
+                with one, two, three, contextlib.redirect_stdout(io.StringIO()), self.assertRaisesRegex(ValueError, why):
+                    relight.command(args)
+                self.assertEqual((repo / 'pack' / 'ek_x.mdl').read_bytes(), b'\0\0\0\0old'); self.assertEqual((repo / 'tables' / 'placeables.2da').read_bytes(), table)
+                self.assertEqual((repo / 'docs' / 'catalog.json').read_bytes(), listed)
+
+    def test_only_models_that_cast_a_light_and_are_the_packs_are_taken(self):
+        with tempfile.TemporaryDirectory() as folder:
+            repo, args = self.scratch(folder, light=None)
+            with self.assertRaisesRegex(ValueError, 'No model that casts a light'):
+                relight.command(args)
+        with tempfile.TemporaryDirectory() as folder:
+            repo, args = self.scratch(folder)
+            with self.assertRaisesRegex(ValueError, 'cast no light in the game sets given: ek_y'):
+                relight.command(Namespace(**{**vars(args), 'model': ['ek_y']}))
+            (repo / 'pack' / 'ek_x.mdl').unlink()
+            with self.assertRaisesRegex(ValueError, 'Not models of pack with a row and a catalog entry: ek_x'):
+                relight.command(args)
+
+    def test_the_shipped_light_casting_props_cast_their_light_from_a_node(self):
+        # User, 2026-12-17: the 63 light-casting props move to light nodes. A row that names a light draws a flare and,
+        # on a static prop, lights from where its offset lies unturned (docs/envkit/lights.md).
+        repo = Path(convert.__file__).resolve().parents[2]; table = (repo / 'srn_2da' / 'placeables.2da').read_bytes().decode('cp1252')
+        entries = {entry['model']: entry for entry in catalog.load(repo / 'docs' / 'additions' / 'catalog.json')['placeables']}
+        self.assertEqual({model: colour for model, colour in placeables.lit(table).items() if model in entries}, {})  # no row of the kit names a light
+        cast = {}
+        for path in sorted((repo / 'tools' / 'envkit' / 'sets').glob('*-game.json')):
+            for name, model in convert.load_models(path).items():
+                if (model.get('placeable') or {}).get('light') and name in entries:
+                    cast[name] = entries[name]['pack']
+        self.assertGreaterEqual(len(cast), 63)
+        for name, pack in cast.items():
+            self.assertEqual(entries[name].get('cast'), f'{name}_l0', name); self.assertIn(f'{name}_l0'.encode('ascii'), (repo / pack / f'{name}.mdl').read_bytes(), name)
+        self.assertEqual(sorted(name for name, entry in entries.items() if 'cast' in entry and name not in cast), [])
+
+
+if __name__ == '__main__':
+    unittest.main()

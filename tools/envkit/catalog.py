@@ -50,7 +50,8 @@ def checked(data):
         require(isinstance(tileset, dict) and set(tileset) == {'set', 'importedTiles', 'importedGroups'} and type(tileset['importedTiles']) is int and type(tileset['importedGroups']) is int,
                 'A tileset baseline names its set file and counts its imported tiles and groups: ' + name)
     for entry in data['placeables']:
-        require(PLACEABLE_KEYS <= set(entry) <= PLACEABLE_KEYS | {'blueprint', 'category', 'lights'} and type(entry['row']) is int, 'A placeable entry is incomplete: ' + str(entry.get('model')))
+        require(PLACEABLE_KEYS <= set(entry) <= PLACEABLE_KEYS | {'blueprint', 'category', 'lights', 'cast'} and type(entry['row']) is int, 'A placeable entry is incomplete: ' + str(entry.get('model')))
+        require('cast' not in entry or (isinstance(entry['cast'], str) and entry['cast'].startswith(entry['model'])), 'An entry\'s cast light is a node of its model: ' + str(entry.get('model')))
     for entry in data['tileGroups']:
         require(set(entry) >= GROUP_KEYS and set(entry) <= GROUP_KEYS | {'label', 'door', 'lights', 'built'} and len(entry['tiles']) == len(entry['models']) == entry['rows'] * entry['columns'],
                 'A tile group entry is incomplete: ' + str(entry.get('name')))
