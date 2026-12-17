@@ -271,13 +271,16 @@ def subdivided(vertices, faces):
     return np.array(points), np.array(out)
 
 
-def evened(vertices, faces, rounds, rate, keep=None):
-    """`vertices` evened over their neighbours, their open rims and `keep` held."""
+def evened(vertices, faces, rounds, rate, keep=None, loose=None):
+    """`vertices` evened over their neighbours, their open rims and `keep` held; a rim's points flagged in `loose` are
+    not held for being on a rim."""
     vertices, faces = np.array(vertices, float), np.asarray(faces, int)
     edges = np.sort(np.concatenate([faces[:, [0, 1]], faces[:, [1, 2]], faces[:, [2, 0]]]), axis=1)
     pairs, counts = np.unique(edges, axis=0, return_counts=True)
     held = np.zeros(len(vertices), bool)
     held[pairs[counts == 1].ravel()] = True
+    if loose is not None:
+        held &= ~np.asarray(loose, bool)
     if keep is not None:
         held |= keep
     degree = np.maximum(np.bincount(pairs.ravel(), minlength=len(vertices)), 1).astype(float)
@@ -289,28 +292,34 @@ def evened(vertices, faces, rounds, rate, keep=None):
     return vertices
 
 
-def pressed(vertices, faces, keep, press=PRESSED):
+def pressed(vertices, faces, keep, press=PRESSED, loose=None):
     """`vertices` with the fit's facets pressed out: evened over their neighbours `press[0]` rounds, each a step in
-    (`press[1]`) and a step out (`press[2]`), which smooths without shrinking; the open rims and `keep` held."""
+    (`press[1]`) and a step out (`press[2]`), which smooths without shrinking; `keep` held, and the open rims but
+    for those of `loose`."""
     vertices = np.array(vertices, float)
     for _ in range(press[0]):
-        vertices = evened(vertices, faces, 1, press[1], keep)
-        vertices = evened(vertices, faces, 1, press[2], keep)
+        vertices = evened(vertices, faces, 1, press[1], keep, loose)
+        vertices = evened(vertices, faces, 1, press[2], keep, loose)
     return vertices
 
 
 def trunk_pressed(vertices, faces, trunk, marks, press=PRESSED):
-    """The parted jacket's `trunk` (a flag per point) pressed (`pressed`), its rims held: its outside together with
-    what `apart` closed in behind each armhole, and its lining carried with the nearest of the outside, so neither
-    comes through the other. The sleeves are left. What is closed in is pressed along, not held: held, it stood among
-    the trunk's own points round each armhole, and pressed up to it the trunk was left a comb of ridges down the chest
-    beside the armhole, worse than the creases (pfh0 client, user 2026-12-17: "female jacket chest looks worse near
-    the shoulder area now"; faded out toward the armhole instead, the creases there stayed as they were)."""
+    """The parted jacket's `trunk` (a flag per point) pressed (`pressed`): its outside together with what `apart`
+    closed in behind each armhole, and its lining carried with the nearest of the outside, so neither comes through
+    the other. Its fronts' edges, hem and neck are held; the sleeves are left. Nothing round an armhole is held, not
+    what is closed in there nor the armhole's own rim (`marks['seam']`, `marks['hidden']`): held, those stood among
+    the trunk's own points, and pressed up to them the trunk was left a comb of ridges down the chest beside the
+    armhole and a saw-toothed rim that showed as the arm came forward, worse than the creases (pfh0 client, user
+    2026-12-17: "female jacket chest looks worse near the shoulder area now"; faded out toward the armhole instead,
+    the creases there stayed as they were)."""
     vertices, faces, trunk = np.array(vertices, float), np.asarray(faces, int), np.asarray(trunk, bool)
     lining = np.asarray(marks['lining'], float) > 0.5
+    armhole = np.asarray(marks['seam'], bool) if 'seam' in marks else np.zeros(len(vertices), bool)
+    if 'hidden' in marks:
+        armhole = armhole | np.asarray(marks['hidden'], bool)
     free = trunk & ~lining
     outside = faces[free[faces].any(axis=1) & ~lining[faces].any(axis=1)]
-    out = pressed(vertices, outside, ~free, press)
+    out = pressed(vertices, outside, ~free, press, armhole)
     carried = trunk & lining
     if carried.any() and free.any():
         near = scipy.spatial.cKDTree(vertices[free]).query(vertices[carried])[1]

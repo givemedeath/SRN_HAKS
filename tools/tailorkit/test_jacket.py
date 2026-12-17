@@ -597,12 +597,17 @@ class JacketTest(unittest.TestCase):
         marks = {'lining': np.concatenate([np.zeros(count), np.ones(count), [0.0]]), 'hidden': np.zeros(len(points), bool)}
         closed = (vertices[:, 2] > 0.2) & (vertices[:, 2] < 0.4) & (vertices[:, 0] > 0)  # what is closed in at an armhole
         marks['hidden'][:count] = closed
+        marks['seam'] = np.zeros(len(points), bool)
+        marks['seam'][:count] = np.isclose(vertices[:, 2], 0.0)  # an armhole's own rim; the tube's other rim is a hem
         out = jacket.trunk_pressed(points, both, trunk, marks)
         np.testing.assert_allclose(out[-1], points[-1])  # the sleeve as it was
         middle = (vertices[:, 2] > 0.1) & (vertices[:, 2] < 0.5)
         radius = np.hypot(*out[:count][:, :2].T)
         self.assertLess(radius[middle].std(), 0.25 * np.hypot(*rough[middle, :2].T).std())
         self.assertLess(radius[closed].std(), 0.25 * np.hypot(*rough[closed, :2].T).std())  # pressed along, not held: no comb beside it
+        rim, hem = np.isclose(vertices[:, 2], 0.0), np.isclose(vertices[:, 2], 0.6)
+        self.assertLess(radius[rim].std(), 0.5 * np.hypot(*rough[rim, :2].T).std())  # nor the armhole's rim: no saw-teeth as the arm moves
+        np.testing.assert_allclose(out[:count][hem], rough[hem])  # the hem as fitted
         gap = radius[middle] - np.hypot(*out[count:2 * count][middle, :2].T)
         self.assertGreater(gap.min(), 0.003)  # the lining still inside the wool everywhere
 
