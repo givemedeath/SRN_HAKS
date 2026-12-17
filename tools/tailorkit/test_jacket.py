@@ -295,6 +295,32 @@ class JacketTest(unittest.TestCase):
         low = vertices[:, 2] < 0.5  # below its collar
         self.assertTrue((np.hypot(out[low, 0], out[low, 1]) > 0.15).all())
 
+    def test_a_jacket_is_never_set_in_off_a_shirts_end_turned_in_at_the_waist(self):
+        # a tucked shirt: its side, and under it an end rising in toward the middle, which faces down and in
+        side, side_faces = tube(rings=6, around=24, radius=0.15, height=0.5)
+        side = side + np.array([0.0, 0.0, 0.3])
+        around = 48
+        angle = np.linspace(0, 2 * np.pi, around, endpoint=False)
+        rings = [np.column_stack([r * np.cos(angle), r * np.sin(angle), np.full(around, 0.3 + (0.15 - r) * 0.7)]) for r in (0.15, 0.13, 0.11, 0.09)]
+        end = np.concatenate(rings)
+        end_faces = []
+        for k in range(len(rings) - 1):
+            for i in range(around):
+                a, b, c, d = k * around + i, k * around + (i + 1) % around, (k + 1) * around + i, (k + 1) * around + (i + 1) % around
+                end_faces += [(a, d, b), (a, c, d)]  # wound to face down and in
+        shirt = (np.concatenate([side, end]), np.concatenate([side_faces, np.array(end_faces) + len(side)]))
+        vertices, faces = tube(rings=13, around=24, radius=0.18, height=0.6)
+        vertices = vertices + np.array([0.0, 0.0, 0.2])
+        frames = {name: np.eye(4) for name in ('torso_g', 'lbicep_g', 'rbicep_g')}
+        frames['torso_g'][:3, 3] = (0.0, 0.0, 0.3)
+        frames['lbicep_g'][:3, 3], frames['rbicep_g'][:3, 3] = (-0.15, 0.0, 0.75), (0.15, 0.0, 0.75)
+        matrix = np.zeros((len(vertices), 3))
+        matrix[:, 0] = 1.0
+        out = vertices
+        for _ in range(4):
+            out = jacket.shirt_clear(out, faces, frames, list(frames), matrix, frames, {'chest': shirt})
+        self.assertGreater((np.hypot(out[:, 0], out[:, 1]) - 0.18).min(), -1e-6)  # the jacket stood 3 cm off it: nowhere drawn in
+
     def test_points_are_laid_on_the_nearest_surface(self):
         square = np.array([[0, 0, 0], [1, 0, 0], [1, 1, 0], [0, 1, 0]], float)
         faces = np.array([[0, 1, 2], [0, 2, 3]])

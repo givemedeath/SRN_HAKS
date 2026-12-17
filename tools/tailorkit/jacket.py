@@ -634,7 +634,8 @@ def apron_of(pack, body, number, bind):
 def shirt_clear(vertices, faces, frames, bones, matrix, posed, worn, sleeves=(0.6, 1.0), clear=SHIRT_CLEAR):
     """The jacket's trunk set `clear[0]` out of the shirt (`worn`'s chest) in the `posed` frames, wherever it lies in
     it or nearer, along the shirt's own normals and evened over `clear[2]` rounds, no point within `clear[1]` of it left
-    out, but for its collar and, over the share on an arm `sleeves` gives, its sleeves. Carried back to rest through each point's blended bones."""
+    out, but for its collar and, over the share on an arm `sleeves` gives, its sleeves; and only off what of the shirt
+    faces out of the trunk (from its middle line, below the shoulders), never its ends turned in. Carried back to rest through each point's blended bones."""
     vertices, faces = np.array(vertices, float), np.asarray(faces, int)
     posed = {**frames, **posed}
     now, back = _carry(vertices, frames, bones, matrix, posed)
@@ -649,6 +650,13 @@ def shirt_clear(vertices, faces, frames, bones, matrix, posed, worn, sleeves=(0.
     arms = arm_share(bones, matrix)
     on_arm = np.maximum(arms['l'], arms['r'])
     mine = (np.linalg.norm(now - nearest, axis=1) < clear[1]) & ~collared(now, on_arm < 0.5, COLLAR_HELD / 2)
+    # only off what of the shirt faces out of the trunk: a tucked shirt ends at the waist in a face turned down and
+    # in, hidden in the trousers, and a point of the jacket's back nearest that was set "out" of it 4 cm into the
+    # small of the back, a ledge across a smooth jacket (the blazer over the dress shirt, pfh0, 2026-12-17)
+    middle = np.asarray(posed['torso_g'], float)[:3, 3]
+    shoulders = min(float(np.asarray(posed[side + 'bicep_g'], float)[2, 3]) for side in 'lr' if side + 'bicep_g' in posed) if 'lbicep_g' in posed or 'rbicep_g' in posed else np.inf
+    axis = np.column_stack([np.full(len(now), middle[0]), np.full(len(now), middle[1]), np.minimum(now[:, 2], shoulders - 0.10)])
+    mine &= np.einsum('ij,ij->i', way, _unit(now - axis)) > 0.0
     short = np.where(mine, np.clip(clear[0] - out, 0.0, 0.04), 0.0) * (1.0 - _smooth(*sleeves, on_arm))
     first = short[:, None] * way
     move = first
