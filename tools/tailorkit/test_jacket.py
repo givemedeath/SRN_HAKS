@@ -3,8 +3,8 @@ import unittest
 import numpy as np
 import scipy.spatial
 
-from tools.armorkit import robe
-from tools.tailorkit import jacket
+from tools.armorkit import export, robe
+from tools.tailorkit import design, jacket
 
 
 def tube(rings=8, around=12, radius=0.15, height=0.6):
@@ -517,6 +517,71 @@ class JacketTest(unittest.TestCase):
         wide = np.hypot(centred[:, 0], centred[:, 1])
         self.assertLess(wide[ruff].max(), 0.07 + jacket.CENTRED[6] + 0.006)  # its own share of its place's mean with it
         self.assertGreater(wide[sleeve[:, 2] > 0.3].min(), 0.07 - 0.002)
+
+    def test_a_blazers_stand_collar_is_laid_down_and_its_shoulders_left(self):
+        shoulders, faces = tube(rings=3, around=24, radius=0.2, height=0.1)  # the trunk's top, wide
+        stand, _ = tube(rings=5, around=24, radius=0.07, height=0.06)  # the collar standing on it, round the neck
+        stand = stand + np.array([0.0, 0.0, 0.1])
+        vertices = np.concatenate([shoulders, stand])
+        trunk = np.ones(len(vertices), bool)
+        laid, down = jacket.collar_flat(vertices, trunk)
+        np.testing.assert_allclose(laid[:len(shoulders)], shoulders)  # out past the collar's reach nothing moves
+        np.testing.assert_allclose(laid[:, :2], vertices[:, :2])  # and nothing sideways
+        self.assertAlmostEqual(down, 0.06 * (1 - jacket.COLLAR_FLAT[1]), places=6)
+        np.testing.assert_allclose(laid[len(shoulders):, 2] - 0.1, (stand[:, 2] - 0.1) * jacket.COLLAR_FLAT[1], atol=1e-9)
+        sleeve = np.r_[np.zeros(len(shoulders), bool), np.ones(len(stand), bool)]  # what is not the trunk's is left
+        np.testing.assert_allclose(jacket.collar_flat(vertices, ~sleeve)[0][len(shoulders):], stand)
+
+    def test_a_blazer_stands_off_evenly_without_baffles(self):
+        vertices, faces = jacket.subdivided(*tube())
+        z = vertices[:, 2]
+        marks = {'arm': np.zeros(len(z)), 'body': (z - z.min()) / jacket.BAFFLE[0], 'sleeve': np.zeros(len(z)),
+                 'collar': z.max() - z, 'hem': z - z.min(), 'cuff': np.full(len(z), np.inf)}
+        by = jacket.KINDS['blazer']['puff']
+        out = jacket.puffed(vertices, faces, marks, by)
+        rise = np.hypot(out[:, 0], out[:, 1]) - np.hypot(vertices[:, 0], vertices[:, 1])
+        middle = (z > 0.2) & (z < 0.4)
+        self.assertLessEqual(rise.max(), by[0] + 1e-9)
+        puffer = np.hypot(*jacket.puffed(vertices, faces, marks)[:, :2].T) - np.hypot(vertices[:, 0], vertices[:, 1])
+        self.assertLess(np.ptp(rise[middle]), 0.3 * np.ptp(puffer[middle]))  # no rows of baffles: the puffer's rise 16 mm between their stitch lines
+
+    def test_a_blazers_fronts_hang_apart_by_its_own_measure(self):
+        vertices, faces = jacket.subdivided(*jacket.subdivided(*tube(rings=10, around=24, radius=0.15, height=0.7)))
+        opening = jacket.KINDS['blazer']['open']
+        opened, cut, kept, flag = jacket.opened_front(vertices, faces, np.array([0.0, 0.0, 0.35]), np.zeros(len(vertices)), opening)
+        edge = jacket._front_rim(cut, flag)
+        share = (opened[:, 2].max() - opened[edge, 2]) / np.ptp(opened[:, 2])
+        np.testing.assert_allclose(np.abs(opened[edge, 0]), opening[0] + (opening[1] - opening[0]) * share, atol=1e-9)
+        self.assertNotEqual(opening, jacket.OPEN)
+
+    def test_a_blazer_is_painted_with_lapels_buttons_and_a_lining_behind_its_fronts_alone(self):
+        torso = np.array([0.0, 0.0, 1.2])
+        top = 1.7
+        low = torso[2] + jacket.LAPEL[2]
+        # (x, y, z, edge, lining): the collar's top behind; on a lapel; the plain front; the top button, right and left;
+        # the lining behind a front; the lining of the yoke behind
+        rows = [(0.0, -0.1, top, 0.3, 0), (0.1, 0.1, 1.5, 0.02, 0), (0.2, 0.1, 1.5, 0.15, 0), (0.1, 0.1, low, jacket.BUTTONS[0], 0),
+                (-0.1, 0.1, low, jacket.BUTTONS[0], 0), (0.1, 0.1, 1.4, 0.05, 1), (0.0, -0.1, 1.6, 0.3, 1)]
+        points = np.array([row[:3] for row in rows], float)
+        normals = np.tile([0.0, 1.0, 0.0], (len(rows), 1))
+        normals[5] = [0.0, -1.0, 0.0]  # a front's lining faces the body
+        marks = {'arm': np.zeros(len(rows)), 'torso': torso, 'open': True, 'edge': np.array([row[3] for row in rows]),
+                 'collar': top - points[:, 2], 'hem': points[:, 2] - 0.98, 'cuff': np.full(len(rows), 9.0),
+                 'lining': np.array([float(row[4]) for row in rows])}
+        shade, layer, height, rough = jacket.paint_blazer(points, normals, marks, wear=0.0)
+        cloth1, cloth2, leather1 = (export.LAYERS[name] for name in ('cloth1', 'cloth2', 'leather1'))
+        self.assertEqual(layer.tolist(), [cloth1, cloth1, cloth1, leather1, cloth1, cloth2, cloth1])
+        self.assertGreater(height[1], height[2] + 0.001)  # a lapel is raised off the front
+        self.assertLess(abs(int(shade[2]) - jacket.BLAZER_SHADE[0]), 8)  # the wool as the dress trousers are drawn
+        self.assertLess(shade[3], shade[2])  # a dark button
+        self.assertLess(shade[4], shade[2] + 1)  # its hole on the other front: no lighter than the wool
+        self.assertGreater(shade[5], shade[2])  # the lining lighter
+        self.assertLess(rough[3], rough[2])
+
+    def test_a_jacket_is_of_a_kind_the_kit_builds(self):
+        self.assertEqual(set(jacket.KINDS), set(design.DEFAULTS['robe']))
+        with self.assertRaises(ValueError):
+            jacket.write(None, 'nowhere', 'srn_body', 'pmh0', 5010, 'none.mdl', folders=('stock',), kind='duster')
 
 
 if __name__ == '__main__':

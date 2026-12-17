@@ -74,8 +74,8 @@ ROBE_PACK = 'srn_robe'  # a robe's files: its model, tint texture, maps and icon
 ROBE_FILE = re.compile(r'(?:^|_)robe\d')  # pmh0_robe3010.mdl, robe3010r_7bb8.tga, ipm_robe3010.plt
 # Outfits with a pack of their own (`pack_of`), by number: the street vendor's 20 bodies of rigid parts came to
 # 1.54 GB and took srn_parts past the archive format's 2 GB (user, 2026-12-08: "New hak for it"). The bartender's (4010) lie with them; the
-# office worker's (5010) have srn_office (user, 2026-12-16: srn_vendor stood at 1.59 GB). Mirrored in tools/Test-Repository.ps1 (Get-ArmorPackName).
-OUTFIT_PACKS = {4010: 'srn_vendor', 4020: 'srn_vendor', 4021: 'srn_vendor', 4022: 'srn_vendor', 4023: 'srn_vendor', 5010: 'srn_office'}
+# office worker's (5010, and 5011, its belt with the shoulder bag) have srn_office (user, 2026-12-16: srn_vendor stood at 1.59 GB). Mirrored in tools/Test-Repository.ps1 (Get-ArmorPackName).
+OUTFIT_PACKS = {4010: 'srn_vendor', 4020: 'srn_vendor', 4021: 'srn_vendor', 4022: 'srn_vendor', 4023: 'srn_vendor', 5010: 'srn_office', 5011: 'srn_office'}
 OUTFIT_NUMBER = re.compile(r'[a-z](\d{3,4})(?=[a-z_.])')  # the first: pmh0_chest4020.mdl, belt4020n_a123.tga, ipm_belt007.plt
 PACK_LIMIT = 2_000_000_000  # bytes a pack may hold built (gate `size`): the archive format stops short of 2 GiB
 TABLE_PACK = 'srn_2da'

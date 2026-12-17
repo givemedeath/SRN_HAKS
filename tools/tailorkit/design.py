@@ -77,6 +77,9 @@ DEFAULTS = {
     },
     'robe': {
         'puffer jacket': {'open': False},
+        # a suit jacket (the office worker 5010): single-breasted, notched lapels, two buttons, flap pockets, its collar
+        # laid flat under the shirt's; `open`: worn unbuttoned, the shirt and tie showing between its fronts
+        'blazer': {'open': True},
     },
 }
 # The settings that take one of a few values (a list setting: any of them, each once); the rest are numbers or flags.
@@ -95,7 +98,8 @@ GARMENTS = tuple(DEFAULTS)
 OPTIONAL = ('apron', 'belt', 'neck')  # may be null: the outfit has none
 KINDS = {garment: tuple(kinds) for garment, kinds in DEFAULTS.items()}
 NULLABLE = ('stripe', 'patch', 'pocket', 'tie')  # settings that may be null: there is none
-VARIANT_KEYS = {'name', 'number', 'dirt', 'coated', 'belt'}  # a belt-slot variant: the apron soiled, coated, or worn without the belt
+VARIANT_KEYS = {'name', 'number', 'dirt', 'coated', 'belt', 'bag'}  # a belt-slot variant: the apron soiled, coated, or worn without the
+# belt; or, of an outfit without an apron, its belt with a shoulder bag (`bag`: the strap over the right shoulder, the bag on the right hip)
 
 
 def _typed(value, default, where):
@@ -197,8 +201,12 @@ def validate(document):
                 f'{model}.variants[{k}]: a variant has its name and number')
         unknown = sorted(set(variant) - VARIANT_KEYS)
         require(not unknown, f'{model}.variants[{k}]: no such setting {", ".join(unknown)}')
-        require(garments['apron'] is not None, f'{model}.variants[{k}]: a variant is of the apron, and the outfit has none')
-        settings = {'dirt': garments['apron']['dirt'], 'coated': False, 'belt': True}
+        bagged = variant.get('bag') is True
+        require(garments['apron'] is not None or bagged, f'{model}.variants[{k}]: a variant is of the apron or a shoulder bag\'s, and the outfit has no apron')
+        require(garments['apron'] is None or 'bag' not in variant, f'{model}.variants[{k}]: a shoulder bag is not worn over an apron')
+        require(not bagged or (garments['belt'] is not None and not set(variant) & {'dirt', 'coated', 'belt'}),
+                f'{model}.variants[{k}]: a shoulder bag is worn with the outfit\'s belt, and has no dirt, coating or belt setting')
+        settings = {'dirt': 0.0 if garments['apron'] is None else garments['apron']['dirt'], 'coated': False, 'belt': True, 'bag': False}
         for key in set(variant) & set(settings):
             _typed(variant[key], settings[key], f'{model}.variants[{k}].{key}')
         require(0.0 <= variant.get('dirt', 0.0) <= 1.0, f'{model}.variants[{k}].dirt: {variant.get("dirt")!r} is not 0-1')

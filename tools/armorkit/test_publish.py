@@ -1100,6 +1100,8 @@ class RobeTests(Workspace):
         self.assertEqual([publish.pack_of(name) for name in names], ['srn_vendor'] * 3 + ['srn_parts', 'srn_robe', 'srn_parts', 'srn_parts'])
         self.assertEqual([publish.pack_of(name) for name in ('pfh0_chest5010.mdl', 'pmh0_neck5010.plt', 'ipm_belt5010.plt', 'srn_office.uti')],
                          ['srn_office'] * 3 + ['srn_parts'])  # the office worker's, in a pack of its own; a blueprint is named without its number
+        # its belt with the shoulder bag lies with it, its blazer with the robes
+        self.assertEqual([publish.pack_of(name) for name in ('pfg2_belt5011.mdl', 'pfg2_belt5011.plt', 'pmh0_robe5010.mdl')], ['srn_office'] * 2 + ['srn_robe'])
         text = publish.registered(publish.registered((self.repo / 'hakbuilder.json').read_text(encoding='utf-8'), True, True), True, True, ['srn_vendor'])
         names = [pack['Name'] for pack in json.loads(text)['HakList']]
         self.assertEqual(names[names.index('srn_parts'):names.index('srn_parts') + 3], ['srn_parts', 'srn_robe', 'srn_vendor'])

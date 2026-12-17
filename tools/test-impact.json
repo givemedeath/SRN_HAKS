@@ -6058,6 +6058,17 @@
       "tools/tailorkit/register.py",
       "tools/tailorkit/tailor.py"
     ],
+    "tools/tailorkit/bag.py": [
+      "tools/armorkit/__init__.py",
+      "tools/armorkit/export.py",
+      "tools/armorkit/lanyard.py",
+      "tools/armorkit/registry.py",
+      "tools/armorkit/seams.py",
+      "tools/armorkit/texture.py",
+      "tools/tailorkit/bib.py",
+      "tools/tailorkit/tailor.py",
+      "tools/tailorkit/utility.py"
+    ],
     "tools/tailorkit/bib.py": [
       "tools/armorkit/__init__.py",
       "tools/armorkit/export.py",
@@ -6129,6 +6140,7 @@
       "tools/armorkit/split.py",
       "tools/armorkit/texture.py",
       "tools/robes/mesh_ops.py",
+      "tools/tailorkit/bag.py",
       "tools/tailorkit/bib.py",
       "tools/tailorkit/boot.py",
       "tools/tailorkit/cap.py",
@@ -6142,6 +6154,12 @@
       "tools/tailorkit/bib.py",
       "tools/tailorkit/tailor.py",
       "tools/tailorkit/utility.py"
+    ],
+    "tools/tailorkit/test_bag.py": [
+      "tools/armorkit/__init__.py",
+      "tools/armorkit/export.py",
+      "tools/tailorkit/__init__.py",
+      "tools/tailorkit/bag.py"
     ],
     "tools/tailorkit/test_boot_drape.py": [
       "tools/tailorkit/__init__.py",
@@ -6163,8 +6181,10 @@
     ],
     "tools/tailorkit/test_jacket.py": [
       "tools/armorkit/__init__.py",
+      "tools/armorkit/export.py",
       "tools/armorkit/robe.py",
       "tools/tailorkit/__init__.py",
+      "tools/tailorkit/design.py",
       "tools/tailorkit/jacket.py"
     ],
     "tools/tailorkit/test_record.py": [
@@ -7278,6 +7298,9 @@
       "srn_robe",
       "srn_vendor"
     ],
+    "tools/tailorkit/test_jacket.py": [
+      "srn_body"
+    ],
     "tools/test_combat_release_manifest.py": [
       "srn_2da",
       "srn_body",
@@ -7939,6 +7962,7 @@
     "tools/robes/test_robe_pipeline.py",
     "tools/skykit/test_skykit.py",
     "tools/tailorkit/test_apron.py",
+    "tools/tailorkit/test_bag.py",
     "tools/tailorkit/test_boot_drape.py",
     "tools/tailorkit/test_cap.py",
     "tools/tailorkit/test_design.py",

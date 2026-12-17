@@ -1,7 +1,7 @@
 {
  "kind": "srn-armorkit-look",
  "model": "office",
- "reference": "FRFZ corporate outfits concept sheet, panel 01 Wage Slave (SRN_Concept_Art/Metahumans/Clothing/10_outfits_corporate_01.png). The rows are picks by eye against the sheet, revised after client checks on both Human bodies (2026-12-16, look approved by the user 2026-12-17): the shirt a light warm grey (cloth row 124), the tie and trousers charcoal on the neutral grey row 60 (row 23, the darkest cloth, read navy; row 60's ramp is steeper, so their grain and wear are drawn at 0.4 of their strength, `tailor.EVEN`), the belt and shoes a worn brown (leather row 131), the buckle and the shirt's buttons brass. On the chest the shirt is the first cloth, the tie the second, the collar, button strip and pocket's edge the first leather (a spare channel, cloth) and the buttons the first metal; on the upper arms the sleeve the first cloth and its rolled end the first leather; the trousers the second cloth with their pocket bags in the first and the waistband's button in the first metal; on the shoes the upper the first leather, the sole the second, the laces the first cloth, the lining the second and the eyelets the first metal; on the belt part the strap the first leather and the buckle the first metal. On the neck part, the outfit's own badge lanyard (neck 5010, laid over the shirt and tie), the strap is the first cloth (a navy, row 135, a pick of Claude's), the card's holder the first leather and the clip the second metal. `srn_office_plain` is the outfit without the lanyard.",
+ "reference": "FRFZ corporate outfits concept sheet, panel 01 Wage Slave (SRN_Concept_Art/Metahumans/Clothing/10_outfits_corporate_01.png). The rows are picks by eye against the sheet, revised after client checks on both Human bodies (2026-12-16, look approved by the user 2026-12-17): the shirt a light warm grey (cloth row 124), the tie and trousers charcoal on the neutral grey row 60 (row 23, the darkest cloth, read navy; row 60's ramp is steeper, so their grain and wear are drawn at 0.4 of their strength, `tailor.EVEN`), the belt and shoes a worn brown (leather row 131), the buckle and the shirt's buttons brass. On the chest the shirt is the first cloth, the tie the second, the collar, button strip and pocket's edge the first leather (a spare channel, cloth) and the buttons the first metal; on the upper arms the sleeve the first cloth and its rolled end the first leather; the trousers the second cloth with their pocket bags in the first and the waistband's button in the first metal; on the shoes the upper the first leather, the sole the second, the laces the first cloth, the lining the second and the eyelets the first metal; on the belt part the strap the first leather and the buckle the first metal. On the neck part, the outfit's own badge lanyard (neck 5010, laid over the shirt and tie), the strap is the first cloth (a navy, row 135, a pick of Claude's), the card's holder the first leather and the clip the second metal. `srn_office_plain` is the outfit without the lanyard. The blazer (robe 5010, added 2026-12-17 at the user's word, on no sheet) is the trousers' charcoal, one suit (the first cloth, row 60), its lining a slate blue (the second cloth, row 132) and its buttons near black (the first leather, a spare channel, row 23): picks of Claude's; `srn_office_suit` is the outfit under it. The sheet's shoulder bag is the belt part 5011, the belt with the bag (2026-12-17): its canvas a brown (the first cloth, row 11), its webbing a darker brown (the second leather, a spare channel, row 123), its buckles and rings brass (the second metal, row 75), picks by eye against the sheet; `srn_office_bag` wears it.",
  "colours": {
   "cloth1": 124,
   "cloth2": 60,
@@ -48,6 +48,11 @@
    "cloth1": 135,
    "leather1": 131,
    "metal2": 21
+  },
+  "robe": {
+   "cloth1": 60,
+   "cloth2": 132,
+   "leather1": 23
   }
  },
  "blueprints": [
@@ -85,6 +90,49 @@
     "thigh": 5010,
     "shin": 5010,
     "foot": 5010
+   }
+  },
+  {
+   "resref": "srn_office_suit",
+   "name": "Office Worker's Outfit, Blazer",
+   "parts": {
+    "neck": 5010,
+    "chest": 5010,
+    "belt": 5010,
+    "pelvis": 5010,
+    "robe": 5010,
+    "shoulder": 0,
+    "bicep": 5010,
+    "forearm": 1,
+    "hand": 1,
+    "thigh": 5010,
+    "shin": 5010,
+    "foot": 5010
+   }
+  },
+  {
+   "resref": "srn_office_bag",
+   "name": "Office Worker's Outfit, Shoulder Bag",
+   "parts": {
+    "neck": 5010,
+    "chest": 5010,
+    "belt": 5011,
+    "pelvis": 5010,
+    "robe": 0,
+    "shoulder": 0,
+    "bicep": 5010,
+    "forearm": 1,
+    "hand": 1,
+    "thigh": 5010,
+    "shin": 5010,
+    "foot": 5010
+   },
+   "partColours": {
+    "belt": {
+     "cloth1": 11,
+     "leather2": 123,
+     "metal2": 75
+    }
    }
   }
  ]
