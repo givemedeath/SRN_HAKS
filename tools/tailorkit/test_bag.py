@@ -47,13 +47,30 @@ class BagTest(unittest.TestCase):
         np.testing.assert_allclose(path[-1], rear, atol=1e-9)
         self.assertGreater(path[:, 2].max(), 1.6)  # over the shoulder's top
         self.assertLess(path[:, 2].max(), 1.6 + 0.02)
+        self.assertGreaterEqual(path[:, 2].max(), 1.6 + bag.STRAP[2] - 1e-6)  # and clear of it
         self.assertTrue((path[1:-1, 1][:len(path) // 3] > 0).all() and (path[1:-1, 1][-len(path) // 3:] < 0).all())  # up the front, down the back
         beside = (path[:, 2] > 1.1) & (path[:, 2] < 1.58)
         self.assertGreater(np.hypot(path[beside, 0], path[beside, 1]).min(), 0.15 - 1e-6)  # never inside the trunk
         np.testing.assert_allclose(np.linalg.norm(outward, axis=1), 1.0, atol=1e-9)
-        np.testing.assert_allclose(outward @ across, 0.0, atol=1e-9)  # it lies flat: its width along the plane's normal
+        np.testing.assert_allclose(np.einsum('ij,ij->i', outward, across), 0.0, atol=1e-9)  # a flat band: its width square to its way out
+        np.testing.assert_allclose(np.linalg.norm(across, axis=1), 1.0, atol=1e-9)
         steps = np.linalg.norm(np.diff(path, axis=0), axis=1)
         self.assertLess(steps.max(), 2 * bag.STEP)
+
+    def test_the_strap_lies_flat_on_a_shoulder_that_slopes(self):
+        vertices, faces = trunk()
+        vertices = vertices.copy()
+        vertices[:, 2] -= np.where(vertices[:, 2] > 1.59, 0.5 * vertices[:, 0], 0.0)  # its top falls away to the wearer's right
+        slope = np.array([0.5, 0.0, 1.0]) / np.hypot(0.5, 1.0)
+        front, rear, top = np.array([0.2, 0.1, 1.05]), np.array([0.2, -0.1, 1.05]), np.array([0.08, 0.0, 1.56])
+        path, outward, across = bag.strap_path((vertices, faces), front, rear, top)
+        crest = int(np.argmax(path[:, 2]))
+        self.assertGreater(float(outward[crest] @ slope), 0.97)  # its way out is the shoulder's, not straight up its own plane
+        for edge in (-0.5, 0.5):  # and neither edge is in it or far off it
+            point = path[crest] + edge * bag.STRAP[0] * across[crest]
+            over = (point[2] - (1.6 - 0.5 * point[0])) * slope[2]
+            self.assertGreater(over, bag.STRAP[2] - 0.002)
+            self.assertLess(over, bag.STRAP[2] + 0.006)
 
     def test_no_strap_without_something_worn_under_it(self):
         worn = trunk(high=1.0)  # nothing over the bag's top

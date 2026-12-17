@@ -4,7 +4,7 @@ shoulder. It rides on the belt slot with the outfit's dress belt, a belt part of
 slot holds the lanyard, and a shoulder part is rigid on one bone). The whole part is a skin: the bag on the pelvis's
 bone, its strap on the chest above the waist and on the pelvis below it (`bib.BONES`). The strap lies as a taut one
 does: round the outline of what is worn where a plane through the shoulder's top and the bag's two ends cuts it
-(`strap_path`), straight where it spans a hollow or hangs free to the bag. An arm passes through the bag at times:
+(`strap_path`), straight where it spans a hollow or hangs free to the bag, and flat on what it lies on. An arm passes through the bag at times:
 belt-slot pieces may (user, 2026-11-27).
 
 Channels on the belt part (`write`): the canvas in the first cloth, the webbing in the second leather (a spare channel:
@@ -33,7 +33,10 @@ FLAP = (0.62, 0.006, 0.003)  # the flap: the share of the bag's front it covers,
 TAB = (0.27, 0.028, 0.030, 0.022, 0.006)  # the flap's two straps: each one's middle from the bag's side as a share of its width, its
 # width; its buckle, wide, tall and thick
 STRAP = (0.045, 0.003, 0.004)  # metres: the shoulder strap's width, its thickness, how far it lies off what it crosses
-SHOULDER = 0.5  # of the way from the neck to the shoulder joint: where the strap crosses the shoulder's top
+SHOULDER = 0.6  # of the way from the neck to the shoulder joint: where the strap crosses the shoulder's top (at half it lay
+# against the neck's side, pmh0 client, 2026-12-17)
+FLAT = (0.012, np.radians(55), 6)  # (`strap_path`) metres off its outline within which the strap lies on what is worn, the most
+# it is turned from the plane's own way out to lie flat on it, and rounds that turn is evened along it
 RING = (0.044, 0.016, 0.008)  # metres: the fitting each end of the strap is sewn to, on the bag's top
 STEP = 0.015  # metres from one point of the strap's path to the next
 TEXELS = 1024  # the belt part's texture, the belt and the bag laid out on it together
@@ -79,18 +82,21 @@ def section(worn, origin, normal):
 
 def strap_path(worn, front, rear, top, width=STRAP[0], off=STRAP[2], step=STEP):
     """(path, outward, across): a taut strap's middle line from `front` over the shoulder to `rear`, both on the bag, in
-    the plane through them and `top` (a point on the shoulder's top): the convex outline of what that plane, and the
-    planes half a strap's `width` either side of it, cut from `worn`, with the two ends; set `off` outside it, a point
-    every `step` metres. `outward` is each point's way out from that outline, `across` the plane's normal, the way the
-    strap's width lies."""
+    the plane through them and `top` (a point on the shoulder's top): the convex outline of what that plane cuts from
+    `worn`, with the two ends, a point every `step` metres. Where it lies on what is worn the band lies flat on it:
+    `outward`, each point's way out, is the surface's own there (`FLAT`), so over a sloping shoulder the strap slopes
+    with it (user, 2026-12-17: "the bag strap doesn't sit on the shoulder very well": level across a shoulder that
+    falls away, its inner edge stood in the neck's side and its outer edge in the air); where it spans a hollow or
+    hangs free, the plane's own. `across` is the way its width lies, per point. Last it is lifted so its middle and
+    both edges stand `off` clear."""
     from scipy.spatial import ConvexHull
     front, rear, top = (np.asarray(p, float) for p in (front, rear, top))
     along = _unit(rear - front)
-    across = _unit(np.cross(top - front, along))
-    up = np.cross(along, across)
+    side = _unit(np.cross(top - front, along))
+    up = np.cross(along, side)
     if up @ (top - front) < 0:
-        across, up = -across, -up
-    cut = np.concatenate([section(worn, front + shift * across, across) for shift in (-width / 2, 0.0, width / 2)])
+        side, up = -side, -up
+    cut = section(worn, front, side)
     flat = np.column_stack([(cut - front) @ along, (cut - front) @ up])
     span = float(np.linalg.norm(rear - front))
     flat = flat[flat[:, 1] > 0.02]  # what lies over the bag's top
@@ -112,11 +118,33 @@ def strap_path(worn, front, rear, top, width=STRAP[0], off=STRAP[2], step=STEP):
     middle = flat.mean(axis=0)
     if np.einsum('ij,ij->i', normal, line - middle).sum() < 0:
         normal = -normal
-    ease = np.minimum(1.0, np.minimum(at, lengths[-1] - at) / 0.03)[:, None]  # it leaves each end on the bag itself
-    line = line + off * ease * normal
     path = front + line[:, :1] * along + line[:, 1:] * up
     outward = normal[:, :1] * along + normal[:, 1:] * up
-    return path, outward, across
+    ease = np.minimum(1.0, np.minimum(at, lengths[-1] - at) / 0.03)  # it leaves each end on the bag itself
+    # flat on what it lies on: the surface's own way out where the outline touches it, turned no more than `FLAT[1]`
+    reach, near, most, rounds = 0.3, *FLAT
+    distance, facing = lanyard.hits(path + reach * outward, -outward, *worn)
+    lying = np.isfinite(distance) & (np.abs(reach - distance) < near) & (ease >= 1.0)
+    turned = np.where(lying[:, None], np.nan_to_num(facing), outward)
+    low = np.einsum('ij,ij->i', turned, outward) < np.cos(most)
+    turned[low] = outward[low]
+    for _ in range(rounds):
+        turned[1:-1] = (turned[:-2] + 2 * turned[1:-1] + turned[2:]) / 4
+    way = _unit(np.gradient(path, axis=0))
+    turned = _unit(turned - np.einsum('ij,ij->i', turned, way)[:, None] * way)
+    across = _unit(np.cross(way, turned))
+    if np.einsum('ij,j->i', across, side).sum() < 0:
+        across = -across
+    # and clear of it: its middle and both edges
+    for _ in range(3):
+        sunk = np.zeros(count)
+        for share in (-0.5, 0.0, 0.5):
+            distance, _ = lanyard.hits(path + share * width * across + reach * turned, -turned, *worn)
+            sunk = np.maximum(sunk, np.where(np.isfinite(distance), reach - distance + off, 0.0))
+        padded = np.pad(sunk, 1, mode='edge')
+        sunk = np.maximum(sunk, (padded[:-2] + 2 * sunk + padded[2:]) / 4) * ease
+        path = path + sunk[:, None] * turned
+    return path, turned, across
 
 
 def _strap(build, path, outward, across, width=STRAP[0], thick=STRAP[1]):
@@ -252,9 +280,12 @@ def paint(points, roles, normals, marks, wear=0.5, opened=None):
     height = np.where(webbing, 0.00025 * ribs + 0.0006 * on_tab, height)
     layer = np.where(webbing, export.LAYERS['leather2'], layer)
     shade -= STITCHED * on_tab * _stitches(tab - (tab_wide / 2 - 0.004), down)
-    way = marks['across']
-    middle = marks['path'][np.argmin(np.linalg.norm(points[:, None, :] - marks['path'][None, ::4, :], axis=2), axis=1) * 4] if role('webbing').any() else points
-    side = np.abs((points - middle) @ way)
+    if role('webbing').any():  # metres from the strap's middle line, across it
+        nearest = np.zeros(len(points), int)
+        nearest[role('webbing')] = np.argmin(np.linalg.norm(points[role('webbing'), None, :] - marks['path'][None, :, :], axis=2), axis=1)
+        side = np.abs(np.einsum('ij,ij->i', points - marks['path'][nearest], marks['across'][nearest]))
+    else:
+        side = np.zeros(len(points))
     shade -= STITCHED * role('webbing') * _stitches(side - (STRAP[0] / 2 - 0.005), along)
     # the fittings: brass, their frames lit, their middles dark
     fitting = role('fitting')
