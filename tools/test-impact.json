@@ -558,12 +558,14 @@
       "tools/envkit/built.py",
       "tools/envkit/checks.py",
       "tools/envkit/convert.py",
+      "tools/envkit/drawing.py",
       "tools/envkit/fittings.py",
       "tools/envkit/local.py",
       "tools/envkit/measure.py",
       "tools/envkit/meshy.py",
       "tools/envkit/onboard.py",
       "tools/envkit/reference.py",
+      "tools/envkit/relight.py",
       "tools/envkit/restore.py",
       "tools/envkit/shed.py",
       "tools/envkit/sheet.py",
@@ -630,6 +632,10 @@
       "tools/envkit/placeables.py",
       "tools/tilekit/__init__.py"
     ],
+    "tools/envkit/drawing.py": [
+      "tools/envkit/convert.py",
+      "tools/envkit/local.py"
+    ],
     "tools/envkit/fittings.py": [
       "tools/envkit/bar.py",
       "tools/envkit/local.py",
@@ -674,6 +680,13 @@
       "tools/envkit/sheet.py",
       "tools/headkit/__init__.py",
       "tools/headkit/design.py"
+    ],
+    "tools/envkit/relight.py": [
+      "tools/armorkit/__init__.py",
+      "tools/armorkit/toolchain.py",
+      "tools/envkit/catalog.py",
+      "tools/envkit/convert.py",
+      "tools/envkit/placeables.py"
     ],
     "tools/envkit/restore.py": [],
     "tools/envkit/shed.py": [
@@ -751,6 +764,11 @@
       "tools/envkit/glow.py",
       "tools/envkit/prop_fixture.py"
     ],
+    "tools/envkit/test_drawing.py": [
+      "tools/envkit/__init__.py",
+      "tools/envkit/__main__.py",
+      "tools/envkit/drawing.py"
+    ],
     "tools/envkit/test_fittings.py": [
       "tools/envkit/convert.py",
       "tools/envkit/fittings.py",
@@ -799,6 +817,13 @@
       "tools/envkit/sets/stuffer-shack.json",
       "tools/headkit/__init__.py",
       "tools/headkit/design.py"
+    ],
+    "tools/envkit/test_relight.py": [
+      "tools/envkit/__init__.py",
+      "tools/envkit/catalog.py",
+      "tools/envkit/convert.py",
+      "tools/envkit/placeables.py",
+      "tools/envkit/relight.py"
     ],
     "tools/envkit/test_restore.py": [
       "tools/envkit/__init__.py",
@@ -7083,6 +7108,9 @@
       "srn_envprop",
       "srn_placeable"
     ],
+    "tools/envkit/test_relight.py": [
+      "srn_2da"
+    ],
     "tools/envkit/test_study.py": [
       "srn_t_common"
     ],
@@ -7686,6 +7714,7 @@
     "tools/envkit/test_catalog.py",
     "tools/envkit/test_checks.py",
     "tools/envkit/test_convert.py",
+    "tools/envkit/test_drawing.py",
     "tools/envkit/test_fittings.py",
     "tools/envkit/test_glow.py",
     "tools/envkit/test_library.py",
@@ -7695,6 +7724,7 @@
     "tools/envkit/test_onboard.py",
     "tools/envkit/test_placeables.py",
     "tools/envkit/test_reference.py",
+    "tools/envkit/test_relight.py",
     "tools/envkit/test_restore.py",
     "tools/envkit/test_shed.py",
     "tools/envkit/test_sheet.py",

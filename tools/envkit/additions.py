@@ -71,6 +71,17 @@ def _lit(old, core, lights):
     return {**core, 'lights': lights} if lights else core
 
 
+def _cast(old, core, node):
+    """`core` with the node of the model that casts its light (`convert.light_lines`), which a script puts out by the
+    model's animations; an entry of a model that casts none any more forgets its own."""
+    for entry in old:
+        if node:
+            entry['cast'] = node
+        else:
+            entry.pop('cast', None)
+    return {**core, 'cast': node} if node else core
+
+
 def _skinned(pack, name):
     """Whether a pack holds the four pictures of a model that others show (`skin`)."""
     return all((Path(pack) / f'{name}{suffix}.dds').is_file() for suffix in ('', '_n', '_s', '_r'))
@@ -326,6 +337,17 @@ def command_placeables(args):
     told = lambda name: json.loads(report.read_text(encoding='utf-8')) if (report := built / name / 'report.json').is_file() else {}
     moved = [name for name, placed in chosen.items() if placed.get('light') and told(name).get('lightAt') != [float(value) for value in placed['light']['at']]]
     require(not moved, 'Convert these again (envkit game): their light is not the one their conversion measured from the model: ' + ', '.join(moved))
+    # A light is a node of the model since 2026-12-17 (`convert.light_lines`) and the row names none: a model converted
+    # before that has no node, and would go into the pack dark.
+    dark = [name for name, placed in chosen.items() if placed.get('light') and told(name).get('lightNode') != convert.light_node(name)]
+    require(not dark, 'Convert these again (envkit game): their conversion gave them no light node: ' + ', '.join(dark))
+    # The node is in the compiled model, which is copied as it is: a colour changed in the game set since, or a light
+    # taken out of it, would ship the old light, the second with no `cast` in the catalog to say so. The set's digest
+    # does not tell either, since it leaves out what a set says of the row (review of PR 275, 2026-12-17).
+    other = [name for name, placed in chosen.items() if placed.get('light') and told(name).get('lightColour') != placed['light']['colour']]
+    require(not other, 'Convert these again (envkit game): their light was converted in another colour than the game set states: ' + ', '.join(other))
+    left = [name for name, placed in chosen.items() if not placed.get('light') and told(name).get('lightNode')]
+    require(not left, 'Convert these again (envkit game): they were converted with a light the game set no longer states: ' + ', '.join(left))
     # A slab on the ground left a block is told in its report (`blocksLow`) and by a note that a long run scrolls past:
     # the Talismonger ritual circle was packed as a block 2.6 metres across (2026-12-04). It is decided before it has a row.
     # What ships is the collision file of the conversion, so the set and the conversion agree on whether it is walked across:
@@ -351,10 +373,10 @@ def command_placeables(args):
     require(all(name in there for name in chosen) or not any(name in there for name in chosen), 'Some of these models have rows and some have none: register them apart')
     if all(name in there for name in chosen):
         rows = {name: there[name] for name in chosen}
-        text = placeables.lights(text, {name: placed.get('light') for name, placed in chosen.items()})  # a light follows the game set
+        text = placeables.lights(text, {name: None for name in chosen})  # a light is a node of the model: its row names none
         text = placeables.sounded(text, {name: placed['sound'] for name, placed in chosen.items() if 'sound' in placed})  # and a sound: a row number is all a placed object holds
     else:
-        text, rows = placeables.register(text, [{'model': name, **placed} for name, placed in chosen.items()])
+        text, rows = placeables.register(text, [{'model': name, **{key: value for key, value in placed.items() if key != 'light'}} for name, placed in chosen.items()])
     written = game_bytes(text, table.name)  # refused here, not after the copying, if a label has a character the game lacks
     coming = {_home(args, path): path.stat().st_size for name in chosen for path in [built / name / 'compiled' / f'{name}.mdl', *(built / name / 'source').iterdir()]
               if path.suffix in ('.mdl', '.pwk', '.mtr', '.dds', '.txi') and (path.suffix != '.mdl' or path.parent.name == 'compiled')}
@@ -371,6 +393,7 @@ def command_placeables(args):
         require(not old or old[0].get('pack', args.pack) == args.pack, f'{name} (row {row}) is in {old[0].get("pack") if old else None} in the catalog, not {args.pack}: '
                 'name its pack with --pack; a model changes pack by hand, its files and its entry together')
         core = _lit(old, {'row': row, 'model': name, 'label': label, 'pack': args.pack}, convert.lights(name, built / name / 'source'))
+        core = _cast(old, core, convert.light_node(name) if chosen[name].get('light') else None)
         catalog.put_placeable(data, _entry(old, core, origin, name))
     copied, removed = 0, []
     for name in chosen:
@@ -532,7 +555,7 @@ def packed(models, source, text, data, pack, *, read=None, palette=None, built=N
     prefix (`own`, or what its models' names all begin with) that is no known model's. Written from the checks made by hand on Happenstance's 33 props (2026-12-04)."""
     import os
     from . import convert, placeables
-    pack = Path(pack); wrong = []; rows = placeables.listed(text); sounds = placeables.sounds(text); entries = {entry['model']: entry for entry in data['placeables']}
+    pack = Path(pack); wrong = []; rows = placeables.listed(text); sounds = placeables.sounds(text); lights = placeables.lit(text); entries = {entry['model']: entry for entry in data['placeables']}
     placed = {name: model['placeable'] for name, model in models.items() if model.get('placeable')}
     for name, said in placed.items():
         label = placeables.PREFIX + said['label']; row = rows.get(name); entry = entries.get(name)
@@ -542,6 +565,22 @@ def packed(models, source, text, data, pack, *, read=None, palette=None, built=N
             wrong.append(f'{name}: row {row[0]} is labelled {row[1]}, the game set says {label}')
         if 'sound' in said and sounds.get(name) != said['sound']:  # the table takes a set's sound only when the model is registered again (`command_placeables`) or by `envkit sounds`
             wrong.append(f'{name}: row {row[0]} sounds as row {sounds.get(name)} of placeableobjsnds.2da, the game set says {said["sound"]}')
+        # A cast light is a node of the model (`convert.light_lines`): a row that names one lights the prop twice, with a
+        # flare, and from where its offset lies however a static prop is turned (docs/envkit/lights.md).
+        if name in lights:
+            wrong.append(f'{name}: row {row[0]} names a light ({lights[name]}): a light is a node of the model, and its row names none (envkit relight)')
+        node = convert.light_node(name) if said.get('light') else None; model_file = pack / f'{name}.mdl'
+        held = model_file.read_bytes() if model_file.is_file() else None; has_node = held is not None and convert.light_node(name).encode('ascii') in held
+        if held is not None and has_node != bool(node):
+            wrong.append(f'{name}: its model in {pack.name} has ' + ('no light node and the game set states a light (envkit relight, or convert it again)' if node else 'a light node and the game set states no light (convert it again)'))
+        elif node and has_node:
+            # The node's name says a light is there, not which: one moved or recoloured in the set since would stay as
+            # it was in the pack with nothing said (review of PR 275, 2026-12-17).
+            other = [what for what, mark in zip(('place', 'colour'), convert.light_marks(said['light'])) if mark not in held]
+            if other:
+                wrong.append(f'{name}: its model in {pack.name} casts a light of another {" and ".join(other)} than the game set states (envkit relight, or convert it again)')
+        if entry is not None and entry.get('cast') != node:
+            wrong.append(f'{name}: the catalog says it casts {entry.get("cast")}, not {node}')
         if 'skin' in models[name] and not _skinned(pack, models[name]['skin']):
             wrong.append(f'{name}: shows the pictures of {models[name]["skin"]} (skin), which {pack.name} does not hold')
         # What its shipped materials name, whatever the set says now: a model registered alone after its set changed left
@@ -565,6 +604,11 @@ def packed(models, source, text, data, pack, *, read=None, palette=None, built=N
                     wrong.append(f'{name}: its blueprint could not be read ({failure})'); stated = None
                 if stated is not None and stated != (row[0], name, said['category']):
                     wrong.append(f'{name}: its blueprint states row, name and category {stated}, not {(row[0], name, said["category"])}')
+                # A prop given lit parts, a fire or a light after its blueprint was made kept a static one, which no
+                # script reaches: four desks of the furnishings, two of them casting a light (review of PR 275, 2026-12-18).
+                static = (document.get('Static') or {}).get('value') if stated is not None else None; wanted = said.get('static', not convert.scripted(models[name]))
+                if static is not None and bool(static) != bool(wanted):
+                    wrong.append(f'{name}: its blueprint is {"" if static else "not "}static, and the game set makes it {"" if wanted else "not "}static (envkit blueprints)')
             if palette is not None and palette.get(name) != said['category']:
                 wrong.append(f'{name}: the palette lists it under {palette.get(name)}, not {said["category"]}')
         if built:
@@ -573,6 +617,12 @@ def packed(models, source, text, data, pack, *, read=None, palette=None, built=N
                 wrong.append(f'{name}: converted in none of the folders given')
             else:  # the last folder named that holds it: the latest conversion
                 folder = holds[-1]; made = [folder / 'compiled' / f'{name}.mdl', *(path for path in sorted((folder / 'source').glob('*')) if path.suffix in ('.pwk', '.mtr', '.dds', '.txi'))]
+                # A model given its node by `envkit relight` was compiled again from the pack's own, and is no longer
+                # the bytes of a conversion made before lights were nodes: its triangles were held to the pack's then
+                # (`relight.differences`), and its other files are compared as ever (review of PR 275, 2026-12-17).
+                report = folder / 'report.json'; before_nodes = report.is_file() and not json.loads(report.read_text(encoding='utf-8')).get('lightNode')  # no report says nothing of when: the model is compared
+                if node and has_node and before_nodes:
+                    made = made[1:]
                 differ = [path.name for path in made if not (shipped := (home(path) if home else pack / path.name)).is_file() or shipped.read_bytes() != path.read_bytes()]
                 if differ:
                     wrong.append(f'{name}: the pack does not hold these as {folder.parent} converted them: ' + ', '.join(differ))
