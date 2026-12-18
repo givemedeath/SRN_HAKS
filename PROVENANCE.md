@@ -3343,9 +3343,10 @@ of the donor's texture is used. It hides the arms only, the shirt drawn under it
 `srn_office`; the toolset blueprints `srn_office.uti`, `srn_office_plain.uti` (the outfit without the lanyard),
 `srn_office_suit.uti` (with the blazer) and `srn_office_bag.uti` (with the bag), in the sheet's colours
 (`docs/armorkit/looks/office.json`), are in `srn_parts`. `srn_2da` gains live row 5010 in the chest, bicep, pelvis,
-legs, shin, foot, belt, neck and robe tables and 5011 in the belt table. The builds are of commit `256dea4c4`
-(republished 2026-12-18: on the four Troll bodies the shirt's sleeves are cut slimmer and the blazer's trunk closed in to
-3 cm off the shirt; the other sixteen bodies' files are byte for byte those of `2557dc73b`). Hashes
+legs, shin, foot, belt, neck and robe tables and 5011 in the belt table. The builds are of commit `1707bb8a5`
+(republished twice on 2026-12-18: on the four Troll bodies the shirt's sleeves are cut slimmer and the blazer's trunk closed in to
+3 cm off the shirt, and after the pull request's review the Trolls' blazers are closed in against a corrected map by the collar,
+their points there moved 2 mm at the most; the other sixteen bodies' files are byte for byte those of `2557dc73b`). Hashes
 and the history record (the TailorKit build ledger) are in `docs/armorkit/parts-handoff.json`.
 
 ## Firearm wave 1: Fichetti Security 600, Yamaha Pulsar, HK MP-5 TX, AK-97, Defiance T-250 (srn_weapon, srn_2da; 2026-11-17)
