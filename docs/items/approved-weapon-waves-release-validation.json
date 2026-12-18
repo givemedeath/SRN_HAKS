@@ -3,13 +3,13 @@
   "status": "passed",
   "kind": "normal-weapon-release-validation",
   "date": "2026-11-03",
-  "updated": "2026-12-16",
-  "weaponDesigns": 74,
-  "blueprints": 76,
-  "weaponResources": 838,
-  "publicationPins": 599,
-  "modelsDecoded": 204,
-  "imagesChecked": 279,
+  "updated": "2026-12-17",
+  "weaponDesigns": 80,
+  "blueprints": 82,
+  "weaponResources": 870,
+  "publicationPins": 631,
+  "modelsDecoded": 212,
+  "imagesChecked": 293,
   "textureDependenciesResolved": true,
   "normalReleasePacks": [
     "srn_weapon",
@@ -18,14 +18,14 @@
   "builtArchives": [
     {
       "archive": "srn_weapon.hak",
-      "resources": 838,
-      "sha256": "677c89f0295c6f19e9c44335affb5c758c724043df4ad52cc1548d90d6154e49",
+      "resources": 870,
+      "sha256": "369482151b26a4211455057c1c53e857b08b0331e970659b0260e430853bb466",
       "exactPayload": true
     },
     {
       "archive": "srn_2da.hak",
       "resources": 38,
-      "sha256": "d4d0c6354604e3356036403fc167d20664f36ed58af18b36b4a8c919f9aa71b7",
+      "sha256": "8cbb25505e6d2d8e7205e873bad5a12e1fbc94735574ccb07cbbeffa4eda3b9e",
       "exactPayload": true
     },
     {
@@ -42,8 +42,8 @@
     },
     {
       "archive": "sw_weapon_w2.mod",
-      "resources": 184,
-      "sha256": "87f4bcb162599ac57657a7dd09a87869704486b5d453907b5e29a8faad3e3ed8",
+      "resources": 196,
+      "sha256": "da3a4ac5d07ed10368863ba4c5448c68c4b60b432504b78d407f369a3f4a1633",
       "exactPayload": true
     }
   ],
@@ -565,7 +565,43 @@
         "sw20_f0"
       ],
       "note": "Published with tools.itemkit.publish. The new comparison reviewers were not run in that module's client."
+    },
+    {
+      "date": "2026-12-17",
+      "items": [
+        "sr4-sa-retiarius-net-gun-normal-c819d9bd25",
+        "sr4-ares-s-iii-super-squirt-47faa946f6",
+        "sr4-ruger-100-4ac57a4593",
+        "sr4-ares-mp-lmg-bf31390eeb",
+        "sr4-aztechnology-striker-8b2058e3f9",
+        "sr4-harpoon-javelin-8568b11a61"
+      ],
+      "payloadsByteIdenticalToNativePackages": false,
+      "firingEffectModels": [
+        "wbwsl_b_027.mdl",
+        "wbwsl_b_028.mdl",
+        "wbwxh_t_045.mdl",
+        "wbwxh_t_046.mdl",
+        "wbwxh_t_047.mdl"
+      ],
+      "rebuiltArchivesPayloadExact": true,
+      "baseitemTableChanged": false,
+      "comparisonReviewers": [
+        "sw21_m0",
+        "sw21_f0",
+        "sw21_m1",
+        "sw21_f1",
+        "sw21_m2",
+        "sw21_f2",
+        "sw21_m3",
+        "sw21_f3",
+        "sw21_m4",
+        "sw21_f4",
+        "sw22_m0",
+        "sw22_f0"
+      ],
+      "note": "Published with tools.itemkit.publish. The new comparison reviewers were not run in that module's client."
     }
   ],
-  "ddsTwinsChecked": 37
+  "ddsTwinsChecked": 41
 }
