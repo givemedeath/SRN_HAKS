@@ -10,8 +10,8 @@
     "projectileTarget": "sling (SR_NWN decisions D376-D378)"
   },
   "authorities": {
-    "docs/items/approved-weapons-v1.json": "faea0068191143ff9acf5724218115809a79a3bca469c98c48ba1f943d937354",
-    "docs/items/approved-weapon-waves-release-validation.json": "0fed99cb87854bc876523b63b68a9bb24737e8773e086bbbf5809992760f2c2a",
+    "docs/items/approved-weapons-v1.json": "201d372a8b8bd8402eb5dcec34cbf10f4c839629dbdbc04861e5ed1981c482e1",
+    "docs/items/approved-weapon-waves-release-validation.json": "061b9ac5fa5bf7908c16b37c6999005ac183cb0879bc48672f0745e1f2ea280f",
     "docs/items/firearm-grip-standard-v1.json": "e9fb2841225d3903fa01d4017875d2ddc87bac100a56be67ca54ced37ef79cd2",
     "docs/items/weapon-grip-standard-v1.json": "8d30d19ec7beb24ffc91946f1462148bce729becb391703815dcdc4b6a52f988",
     "PROVENANCE.md#approved-cougar-blades-and-colt-l36": "section record (srn_weapon, 2026-10-24)"
@@ -19359,7 +19359,8 @@
         "Weapon wave 10 in-game captures (Streetline Special, Light Fire 70, EX Shocker, Remington 990, White Knight, Boomerang), 2026-12-11, after \"make sure the barrels are all leveled, and no attacks were observable for the boomerang\", asked to approve all six looks or change something: \"Approve all six\"",
         "Weapon wave 11 in-game captures (Viper Slivergun, Black Scorpion, Panther XXL, Enfield AS-7, MGL-12), 2026-12-16, each gun turned level by its measured firing angle and captured with firing effects on Human male and female, asked to approve the five guns in-game look or say what to change: \"Approve all five\"",
         "Weapon wave 11 Light Crossbow in-game captures, 2026-12-16 (skinned, string moves; levelled 34 degrees about its grip), Human male and female front, side, idle and firing, asked to approve the in-game look or say what to change: \"Approve the look\"",
-        "Weapon wave 12 in-game captures (Retiarius, Super Squirt, Ruger 100, MP-LMG, Striker, Harpoon/Javelin), 2026-12-17, after the Super Squirt stream was reworked (\"improve the supersquirt stream\", \"don't follow the recoil if that's possible\", \"the liquid spray needs to reach further and spread more slowly\", \"further\", \"it doesn't look very much like a liquid jet spray\"), asked to approve the in-game look of all six wave 12 weapons or say what to change: \"Approve all six\""
+        "Weapon wave 12 in-game captures (Retiarius, Super Squirt, Ruger 100, MP-LMG, Striker, Harpoon/Javelin), 2026-12-17, after the Super Squirt stream was reworked (\"improve the supersquirt stream\", \"don't follow the recoil if that's possible\", \"the liquid spray needs to reach further and spread more slowly\", \"further\", \"it doesn't look very much like a liquid jet spray\"), asked to approve the in-game look of all six wave 12 weapons or say what to change: \"Approve all six\"",
+        "Weapon wave 12 Super Squirt after that approval, 2026-12-17: a code review of PR 274 found its jet poured only in single shots, so it was added to the burst, held and two-pistol clips; the burst and held captures sprayed upward (\"they are spraying at an upward angle now\"), the pours were moved onto level frames, and shown the level captures and asked whether to push the fixes: \"Push the fixes\""
       ]
     },
     "productionDeploymentPerformed": false,
