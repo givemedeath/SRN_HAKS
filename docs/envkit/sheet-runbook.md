@@ -815,7 +815,9 @@ builds and verifies the packs and runs none of them.
 `packed` checks what the repository holds of the set against itself: each prop's row, label and sound (a row's sound
 follows the game set when `envkit placeables` registers the model again; a published row's may be corrected, since a
 placed object holds only the row's number, and without the built model `envkit sounds --models <set>` sets it in the table), its catalog entry,
-its model and blueprint, the row, name and category the blueprint states, its place in the palette, catalog entries
+its model and blueprint, the row, name and category the blueprint states and whether it is static as the set makes it
+(a prop given lit parts, a fire or a light after it had a blueprint keeps a static one, which no script reaches, until
+`envkit blueprints` is run for its set again: four desks of the furnishings did, 2026-12-18), its place in the palette, catalog entries
 and pack files left over from a prop no longer in the set, and with `--built` every shipped file against its latest
 conversion (but not the model of a prop relit in the pack against a conversion made before lights were nodes, whose
 bytes it no longer is). It writes nothing and fails where anything is wrong, and also where the standard palette is not in

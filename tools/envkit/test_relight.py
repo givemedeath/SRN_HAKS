@@ -7,6 +7,8 @@ from argparse import Namespace
 from pathlib import Path
 from unittest import mock
 
+import numpy as np
+
 from tools.envkit import catalog, convert, placeables, relight
 
 LAMP = {'colour': 1, 'at': [0.0, 0.0, 1.0]}
@@ -92,6 +94,30 @@ class RelightTests(unittest.TestCase):
         self.assertEqual(relight.differences(lit, before), ['ek_x_l0 is gone'])
         with self.assertRaisesRegex(ValueError, 'named twice'):
             relight.meshes(MODEL.replace('node dummy ek_x', 'node dummy ek_x_m0'))
+        # A sliver with two corners alike is the same triangle from whichever corner it is listed (review of PR 275).
+        sliver = lambda face: relight.meshes('node trimesh s\n verts 3\n 0 0 0\n 0 0 0\n 1 0 0\n faces 1\n ' + face + '\nendnode\n')
+        self.assertEqual(relight.differences(sliver('0 1 2 1 0 0 0 1'), sliver('1 2 0 1 0 0 0 1')), []); self.assertEqual(relight.differences(sliver('0 1 2 1 0 0 0 1'), sliver('2 0 1 1 0 0 0 1')), [])
+
+    def test_what_a_model_says_of_itself_and_its_animations_are_read(self):
+        fire = convert.model_text('ek_x', np.zeros((3, 3)), np.tile([0, 0, 1.0], (3, 1)), np.zeros((3, 2)), np.array([[0, 1, 2]]), fire=[{'at': [0, 0, 1], 'width': 0.5}])
+        self.assertEqual(relight.header('# a comment\nnewmodel ek_x\n  classification   character\nbeginmodelgeom ek_x\nnode dummy ek_x\n'), ['newmodel ek_x', 'classification character'])
+        had = relight.animations(fire); self.assertEqual(list(had), ['on', 'off2on', 'on2off', 'off']); self.assertEqual(sorted(had['on2off']), ['', 'ek_x', 'ek_x_f0'])
+        self.assertIn('birthratekey 2', had['on2off']['ek_x_f0']); self.assertEqual(had['on'][''], ['length 0.0333333', 'transtime 0', 'animroot ek_x'])
+        lit = relight.animations(convert.relit(fire, 'ek_x', LAMP)); self.assertIn('ek_x_l0', lit['on']); self.assertEqual(relight.animations(convert.relit(fire, 'ek_x', LAMP), leave=['ek_x_l0']), had)
+        # A model that had a fire keeps the keys that put it out: one compiled without them is refused, though its geometry is whole.
+        with tempfile.TemporaryDirectory() as folder:
+            pack = Path(folder) / 'ek_x.mdl'; pack.write_bytes(b'old'); state = {}
+
+            def compiled(source, output):
+                state['source'] = Path(source).read_text(encoding='cp1252'); Path(output).mkdir(parents=True, exist_ok=True); (Path(output) / 'ek_x.mdl').write_bytes(b'new'); return [Path(output) / 'ek_x.mdl']
+            for back, why in ((lambda source: source, None), (lambda source: source.replace('      0.0333333 0\n', '      0.0333333 10\n', 1), 'came out with these animations changed by more than its light: on2off')):
+                read = lambda model, target, tool=None: fire if Path(model).read_bytes() == b'old' else back(state['source'])
+                with mock.patch.object(convert, 'compile_placeable', side_effect=compiled), mock.patch.object(relight, 'decompiled', side_effect=read):
+                    if why:
+                        with self.assertRaisesRegex(ValueError, why):
+                            relight.relight('ek_x', LAMP, pack, Path(folder) / 'work', tool='cleanmodels')
+                    else:
+                        self.assertEqual(relight.relight('ek_x', LAMP, pack, Path(folder) / 'work', tool='cleanmodels')[1]['had'], False)
 
     def scratch(self, folder, light=LAMP):
         repo = Path(folder); (repo / 'pack').mkdir(); (repo / 'tables').mkdir(); (repo / 'docs').mkdir(); (repo / 'sets').mkdir()
@@ -136,6 +162,8 @@ class RelightTests(unittest.TestCase):
     def test_nothing_is_written_when_a_model_comes_out_changed_by_more_than_its_light(self):
         for back, why in ((lambda source: source.replace('2 1 3 1 2 1 3 1', '2 3 1 1 2 3 1 1'), 'came out changed by more than its light'),
                           (lambda source: BACK, 'compiled without its light node'),
+                          # what the geometry's comparison does not read: the model's own lines before it (review of PR 275)
+                          (lambda source: source.replace('newmodel ek_x\n', 'newmodel ek_x\nclassification tile\n', 1), 'came out saying otherwise of itself before its geometry: classification tile'),
                           # the node is left out of that comparison, so what it says is held to what was written (review of PR 275)
                           (lambda source: source.replace('position 0.00000 0.00000 1.00000', 'position 0 0 0', 1), 'compiled with a light of another position than it was given'),
                           (lambda source: source.replace('  color 1.000 1.000 1.000\n', '', 1).replace('  radius 12\n', '  radius 5\n', 1), 'compiled with a light of another color, radius than it was given')):

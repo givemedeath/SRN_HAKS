@@ -1397,6 +1397,9 @@ class GhostRidersTests(unittest.TestCase):
             back['text'] = plain + end.replace('newanim', '  newanim')  # a compile that lost the fire (a decompiled model's lines are indented)
             with self.assertRaisesRegex(ValueError, 'a model of 0 fires, 0 lights and 2 faces, not its 1, 0 and 2'):
                 convert.compile_placeable(source, output)
+            back['text'] = plain + fire + re.sub(r'(?ms)^  node emitter .*?^  endnode\n', '', end, count=1)  # four animations still, one of which no longer keys the fire (review of PR 275)
+            with self.assertRaisesRegex(ValueError, 'animations do not all key its fires'):
+                convert.compile_placeable(source, output)
             back['text'] = plain.replace('faces 2', 'faces 1') + fire + end  # or a face
             with self.assertRaisesRegex(ValueError, 'a model of 1 fires, 0 lights and 1 faces, not its 1, 0 and 2'):
                 convert.compile_placeable(source, output)

@@ -49,8 +49,36 @@ def meshes(text):
         triangles = collections.Counter()
         for row in lists.get('faces', []):
             corners = [(verts[int(row[at])], normals[int(row[at])] if normals else None, tverts[int(row[4 + at])] if tverts else None) for at in range(3)]
-            first = min(range(3), key=lambda at: repr(corners[at])); triangles[tuple(corners[first:] + corners[:first])] += 1
+            # the least of its three turns: by its least corner alone, a sliver with two corners alike has two (review of PR 275)
+            triangles[min((tuple(corners[at:] + corners[:at]) for at in range(3)), key=repr)] += 1
         found[name] = {'kind': kind, 'said': said, 'triangles': triangles}
+    return found
+
+
+def header(text):
+    """What a model says before its geometry, comments aside: its classification, its supermodel, its animation scale."""
+    return [' '.join(line.split()) for line in text.partition('beginmodelgeom')[0].splitlines() if line.strip() and not line.strip().startswith('#')]
+
+
+def animations(text, leave=()):
+    """{animation: {node: its lines}} of a model's animations, each animation's own settings under '' and the nodes
+    `leave` left out: what puts a fire out, which `meshes` does not read."""
+    found, anim, node = {}, None, ''
+    for line in text.partition('endmodelgeom')[2].splitlines():
+        words = line.split()
+        if not words or words[0].startswith('#'):
+            continue
+        if words[0] == 'newanim' and len(words) > 1:
+            require(words[1] not in found, f'An animation is named twice: {words[1]}'); anim, node = found.setdefault(words[1], {'': []}), ''
+        elif words[0] == 'doneanim':
+            anim = None
+        elif anim is not None:
+            if words[0] == 'node' and len(words) > 2:
+                node = words[2]
+            if node not in leave:
+                anim.setdefault(node, []).append(' '.join(words))
+            if words[0] == 'endnode':
+                node = ''
     return found
 
 
@@ -94,7 +122,12 @@ def relight(name, light, model, work, tool=None):
     work = Path(work); tool = tool or _tool(); text = decompiled(model, work / 'before' / f'{name}.mdl', tool); before = meshes(text)
     node = convert.light_node(name); had = node in before; before.pop(node, None)
     source = work / 'source' / f'{name}.mdl'; source.parent.mkdir(parents=True, exist_ok=True); source.write_text(convert.relit(text, name, light), encoding='cp1252', newline='\n')
-    made = convert.compile_placeable(source, work / 'compiled')[0]; after = meshes(decompiled(made, work / 'after' / f'{name}.mdl', tool))
+    made = convert.compile_placeable(source, work / 'compiled')[0]; back = decompiled(made, work / 'after' / f'{name}.mdl', tool); after = meshes(back)
+    # `differences` reads the geometry: what the model says of itself and the animations it had (a fire's, which put
+    # it out) are held here, the light's own keys aside (review of PR 275, 2026-12-18).
+    require(header(back) == header(text), f'{name} came out saying otherwise of itself before its geometry: ' + '; '.join(sorted(set(header(back)) ^ set(header(text)))[:6]))
+    had_anims, kept = animations(text, leave=[node]), animations(back, leave=[node]); lost = sorted(anim for anim, said in had_anims.items() if kept.get(anim) != said)
+    require(not lost, f'{name} came out with these animations changed by more than its light: ' + ', '.join(lost))
     require(after.get(node, {}).get('kind') == 'light', f'{name} compiled without its light node')
     # The node is left out of the comparison below, so what it says is held to what was written here: a light that
     # came back at the model's origin or without its colour would otherwise pass (review of PR 275, 2026-12-17).

@@ -1515,6 +1515,7 @@ def compile_placeable(source, output):
         require(len(re.findall(r'(?m)^\s*newanim ', told)) == len(re.findall(r'(?m)^\s*newanim ', text)),
                 f'{source.name} compiled to a model without all of the animations that put its fires and its light out')
         require(count('light', kept_rest) == count('light', rest), f'{source.name} compiled to a model whose animations do not all key its light')
+        require(count('emitter', kept_rest) == count('emitter', rest), f'{source.name} compiled to a model whose animations do not all key its fires')  # the count of animations alone does not say so (review of PR 275)
         kept, wanted = (count('emitter', kept_geometry), count('light', kept_geometry), faces(kept_geometry)), (fires, lamps, faces(geometry))
         require(kept == wanted, f'{source.name} compiled to a model of {kept[0]} fires, {kept[1]} lights and {kept[2]} faces, not its {wanted[0]}, {wanted[1]} and {wanted[2]}')
     return [target]
