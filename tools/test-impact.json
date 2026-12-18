@@ -6070,6 +6070,7 @@
     "tools/tailorkit/__init__.py": [],
     "tools/tailorkit/__main__.py": [
       "tools/armorkit/__main__.py",
+      "tools/armorkit/registry.py",
       "tools/tailorkit/design.py",
       "tools/tailorkit/jacket.py",
       "tools/tailorkit/register.py",
