@@ -303,6 +303,101 @@
   },
   {
    "slot": "belt",
+   "number": 5010,
+   "set": "office",
+   "group": "office-staff",
+   "families": [
+    "corporate"
+   ],
+   "badge": null,
+   "bodies": [
+    "pmh0",
+    "pmh2",
+    "pmd0",
+    "pmd2",
+    "pme0",
+    "pme2",
+    "pmo0",
+    "pmo2",
+    "pmg0",
+    "pmg2",
+    "pfh0",
+    "pfh2",
+    "pfd0",
+    "pfd2",
+    "pfe0",
+    "pfe2",
+    "pfo0",
+    "pfo2",
+    "pfg0",
+    "pfg2"
+   ],
+   "genderedCut": false,
+   "mesh": "skinned",
+   "tiers": {
+    "waist": 1
+   },
+   "coverage": {
+    "skin": false,
+    "headgear": false
+   },
+   "channels": [
+    "cloth2",
+    "leather1",
+    "metal1"
+   ]
+  },
+  {
+   "slot": "belt",
+   "number": 5011,
+   "set": "office",
+   "group": "office-staff",
+   "families": [
+    "corporate"
+   ],
+   "badge": null,
+   "bodies": [
+    "pmh0",
+    "pmh2",
+    "pmd0",
+    "pmd2",
+    "pme0",
+    "pme2",
+    "pmo0",
+    "pmo2",
+    "pmg0",
+    "pmg2",
+    "pfh0",
+    "pfh2",
+    "pfd0",
+    "pfd2",
+    "pfe0",
+    "pfe2",
+    "pfo0",
+    "pfo2",
+    "pfg0",
+    "pfg2"
+   ],
+   "genderedCut": false,
+   "mesh": "skinned",
+   "tiers": {
+    "waist": 1
+   },
+   "coverage": {
+    "skin": false,
+    "headgear": false
+   },
+   "channels": [
+    "cloth1",
+    "cloth2",
+    "leather1",
+    "leather2",
+    "metal1",
+    "metal2"
+   ]
+  },
+  {
+   "slot": "belt",
    "number": 6020,
    "set": "facility-security",
    "group": "corpsec",
@@ -501,6 +596,53 @@
   },
   {
    "slot": "bicep",
+   "number": 5010,
+   "set": "office",
+   "group": "office-staff",
+   "families": [
+    "corporate"
+   ],
+   "badge": null,
+   "bodies": [
+    "pmh0",
+    "pmh2",
+    "pmd0",
+    "pmd2",
+    "pme0",
+    "pme2",
+    "pmo0",
+    "pmo2",
+    "pmg0",
+    "pmg2",
+    "pfh0",
+    "pfh2",
+    "pfd0",
+    "pfd2",
+    "pfe0",
+    "pfe2",
+    "pfo0",
+    "pfo2",
+    "pfg0",
+    "pfg2"
+   ],
+   "genderedCut": false,
+   "mesh": "rigid",
+   "tiers": {
+    "shoulder": 1,
+    "elbow": 1
+   },
+   "coverage": {
+    "skin": true,
+    "headgear": false
+   },
+   "channels": [
+    "cloth1",
+    "leather1",
+    "skin"
+   ]
+  },
+  {
+   "slot": "bicep",
    "number": 6020,
    "set": "facility-security",
    "group": "corpsec",
@@ -655,6 +797,55 @@
    "group": "street-trade",
    "families": [
     "workwear"
+   ],
+   "badge": null,
+   "bodies": [
+    "pmh0",
+    "pmh2",
+    "pmd0",
+    "pmd2",
+    "pme0",
+    "pme2",
+    "pmo0",
+    "pmo2",
+    "pmg0",
+    "pmg2",
+    "pfh0",
+    "pfh2",
+    "pfd0",
+    "pfd2",
+    "pfe0",
+    "pfe2",
+    "pfo0",
+    "pfo2",
+    "pfg0",
+    "pfg2"
+   ],
+   "genderedCut": true,
+   "mesh": "rigid",
+   "tiers": {
+    "neck": 1,
+    "shoulder": 1,
+    "waist": 1
+   },
+   "coverage": {
+    "skin": false,
+    "headgear": false
+   },
+   "channels": [
+    "cloth1",
+    "cloth2",
+    "leather1",
+    "metal1"
+   ]
+  },
+  {
+   "slot": "chest",
+   "number": 5010,
+   "set": "office",
+   "group": "office-staff",
+   "families": [
+    "corporate"
    ],
    "badge": null,
    "bodies": [
@@ -875,6 +1066,54 @@
    "group": "street-trade",
    "families": [
     "workwear"
+   ],
+   "badge": null,
+   "bodies": [
+    "pmh0",
+    "pmh2",
+    "pmd0",
+    "pmd2",
+    "pme0",
+    "pme2",
+    "pmo0",
+    "pmo2",
+    "pmg0",
+    "pmg2",
+    "pfh0",
+    "pfh2",
+    "pfd0",
+    "pfd2",
+    "pfe0",
+    "pfe2",
+    "pfo0",
+    "pfo2",
+    "pfg0",
+    "pfg2"
+   ],
+   "genderedCut": false,
+   "mesh": "rigid",
+   "tiers": {
+    "ankle": 2
+   },
+   "coverage": {
+    "skin": false,
+    "headgear": false
+   },
+   "channels": [
+    "cloth1",
+    "cloth2",
+    "leather1",
+    "leather2",
+    "metal1"
+   ]
+  },
+  {
+   "slot": "foot",
+   "number": 5010,
+   "set": "office",
+   "group": "office-staff",
+   "families": [
+    "corporate"
    ],
    "badge": null,
    "bodies": [
@@ -1214,6 +1453,56 @@
    ]
   },
   {
+   "slot": "neck",
+   "number": 5010,
+   "set": "office",
+   "group": "office-staff",
+   "families": [
+    "corporate"
+   ],
+   "badge": {
+    "positions": [
+     "lanyard"
+    ]
+   },
+   "bodies": [
+    "pmh0",
+    "pmh2",
+    "pmd0",
+    "pmd2",
+    "pme0",
+    "pme2",
+    "pmo0",
+    "pmo2",
+    "pmg0",
+    "pmg2",
+    "pfh0",
+    "pfh2",
+    "pfd0",
+    "pfd2",
+    "pfe0",
+    "pfe2",
+    "pfo0",
+    "pfo2",
+    "pfg0",
+    "pfg2"
+   ],
+   "genderedCut": false,
+   "neckCategory": "neckwear",
+   "mesh": "skinned",
+   "tiers": {},
+   "coverage": {
+    "skin": true,
+    "headgear": false
+   },
+   "channels": [
+    "cloth1",
+    "leather1",
+    "metal2",
+    "skin"
+   ]
+  },
+  {
    "slot": "pelvis",
    "number": 3010,
    "set": "street-casual",
@@ -1359,6 +1648,53 @@
     "cloth1",
     "cloth2",
     "leather1",
+    "metal1"
+   ]
+  },
+  {
+   "slot": "pelvis",
+   "number": 5010,
+   "set": "office",
+   "group": "office-staff",
+   "families": [
+    "corporate"
+   ],
+   "badge": null,
+   "bodies": [
+    "pmh0",
+    "pmh2",
+    "pmd0",
+    "pmd2",
+    "pme0",
+    "pme2",
+    "pmo0",
+    "pmo2",
+    "pmg0",
+    "pmg2",
+    "pfh0",
+    "pfh2",
+    "pfd0",
+    "pfd2",
+    "pfe0",
+    "pfe2",
+    "pfo0",
+    "pfo2",
+    "pfg0",
+    "pfg2"
+   ],
+   "genderedCut": false,
+   "mesh": "rigid",
+   "tiers": {
+    "waist": 1,
+    "hip": 1
+   },
+   "coverage": {
+    "skin": false,
+    "headgear": false
+   },
+   "channels": [
+    "cloth1",
+    "cloth2",
     "metal1"
    ]
   },
@@ -1594,6 +1930,56 @@
    ]
   },
   {
+   "slot": "robe",
+   "number": 5010,
+   "set": "office",
+   "group": "office-staff",
+   "families": [
+    "corporate"
+   ],
+   "badge": null,
+   "bodies": [
+    "pmh0",
+    "pmh2",
+    "pmd0",
+    "pmd2",
+    "pme0",
+    "pme2",
+    "pmo0",
+    "pmo2",
+    "pmg0",
+    "pmg2",
+    "pfh0",
+    "pfh2",
+    "pfd0",
+    "pfd2",
+    "pfe0",
+    "pfe2",
+    "pfo0",
+    "pfo2",
+    "pfg0",
+    "pfg2"
+   ],
+   "mesh": "skinned",
+   "genderedCut": false,
+   "tiers": {},
+   "coverage": {
+    "skin": false,
+    "headgear": false
+   },
+   "channels": [
+    "cloth1",
+    "cloth2",
+    "leather1"
+   ],
+   "hide": [
+    "BICEPR",
+    "BICEPL",
+    "FORER",
+    "FOREL"
+   ]
+  },
+  {
    "slot": "shin",
    "number": 3010,
    "set": "street-casual",
@@ -1704,6 +2090,51 @@
    "group": "street-trade",
    "families": [
     "workwear"
+   ],
+   "badge": null,
+   "bodies": [
+    "pmh0",
+    "pmh2",
+    "pmd0",
+    "pmd2",
+    "pme0",
+    "pme2",
+    "pmo0",
+    "pmo2",
+    "pmg0",
+    "pmg2",
+    "pfh0",
+    "pfh2",
+    "pfd0",
+    "pfd2",
+    "pfe0",
+    "pfe2",
+    "pfo0",
+    "pfo2",
+    "pfg0",
+    "pfg2"
+   ],
+   "genderedCut": false,
+   "mesh": "rigid",
+   "tiers": {
+    "knee": 1,
+    "ankle": 2
+   },
+   "coverage": {
+    "skin": false,
+    "headgear": false
+   },
+   "channels": [
+    "cloth2"
+   ]
+  },
+  {
+   "slot": "shin",
+   "number": 5010,
+   "set": "office",
+   "group": "office-staff",
+   "families": [
+    "corporate"
    ],
    "badge": null,
    "bodies": [
@@ -1996,6 +2427,51 @@
    "channels": [
     "cloth2",
     "metal1"
+   ]
+  },
+  {
+   "slot": "thigh",
+   "number": 5010,
+   "set": "office",
+   "group": "office-staff",
+   "families": [
+    "corporate"
+   ],
+   "badge": null,
+   "bodies": [
+    "pmh0",
+    "pmh2",
+    "pmd0",
+    "pmd2",
+    "pme0",
+    "pme2",
+    "pmo0",
+    "pmo2",
+    "pmg0",
+    "pmg2",
+    "pfh0",
+    "pfh2",
+    "pfd0",
+    "pfd2",
+    "pfe0",
+    "pfe2",
+    "pfo0",
+    "pfo2",
+    "pfg0",
+    "pfg2"
+   ],
+   "genderedCut": false,
+   "mesh": "rigid",
+   "tiers": {
+    "hip": 1,
+    "knee": 1
+   },
+   "coverage": {
+    "skin": false,
+    "headgear": false
+   },
+   "channels": [
+    "cloth2"
    ]
   },
   {

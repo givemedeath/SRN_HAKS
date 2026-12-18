@@ -793,6 +793,42 @@ def write_belt(xatlas, ascii_dir, resources, body, number, apron, belt, bones, w
     return name, int(len(f))
 
 
+STRAP_CHANNELS = {'metal2': 'metal1'}  # a dress belt alone on the belt part: its strap the first leather, its buckle the
+# first metal (the belt's own painter has it in the second), the trousers' loops over it the second cloth
+
+
+def write_strap(xatlas, ascii_dir, resources, body, number, belt, bones, wear=0.5, belt_ao=None):
+    """Lay out, paint and write a belt part (`number`) that is a dress belt alone, no apron under it (the office
+    worker, 2026-12-16): `belt` is (vertices, faces, roles, marks) as `utility.made(dress=True)` gives it. All of it is
+    a skin on the pelvis's bone, so it lies on the trousers' waistband as they move: the belt's own bone turns 10
+    degrees off the pelvis in the stance (`belt_meshes`). The part's rigid mesh is one of its faces, kept out of sight.
+    Returns (name, triangles)."""
+    from . import utility
+    from tools.armorkit import seams
+    v, f, roles, marks = belt
+    laid = utility.laid(xatlas, v, f, roles, marks, wear, belt_ao)
+    shade, layer = laid['tint']
+    before = layer.copy()
+    for source, target in STRAP_CHANNELS.items():
+        layer = np.where(before == export.LAYERS[source], export.LAYERS[target], layer)
+    name = registry.model_name(body, 'belt', number)
+    bone = np.asarray(bones[seams.BONES['belt']], float)
+    require(np.linalg.det(bone[:3, :3]) > 0, name + ': a mirrored bone would turn the part inside out')
+    points, normals = export.to_bone(laid['v'], bone), _unit(export.to_bone(laid['n'], bone, direction=True))
+    skin = (points, laid['f'], laid['uv'], normals)
+    used = np.unique(laid['f'][:1])
+    stand_in = (points[used] * 1e-3, np.array([[0, 1, 2]]), laid['uv'][used], normals[used])
+    weight = np.zeros((len(points), len(BONES)))
+    weight[:, BONES.index('pelvis_g')] = 1.0
+    text = model_text(name, stand_in, skin, weight)
+    (Path(ascii_dir) / (name + '.mdl')).write_text(text, encoding='cp1252', newline='\n')
+    (Path(ascii_dir) / (name + '.plt')).write_bytes(export.tint(np.round(shade).astype(int), layer))
+    shutil.copyfile(Path(ascii_dir) / (name + '.plt'), Path(resources) / (name + '.plt'))
+    shutil.copyfile(Path(ascii_dir) / (name + '.mdl'), Path(resources) / (name + '.mdl'))
+    write_relief(resources, name, laid['relief'], rough=laid['rough'])
+    return name, int(len(laid['f']))
+
+
 def towel_held(points, towel):
     """Each towel point's danglymesh constraint: 0 down its top quarter (`utility.TOWEL_SWING`: held where it loops
     over the strap), rising evenly to 255 at its end; `towel` is its mark (frame, origin, start, width, length)."""

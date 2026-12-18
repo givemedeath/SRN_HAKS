@@ -32,6 +32,14 @@ WELT = 0.0055  # metres the sole stands out round the last
 SLAB_AROUND = 96
 REFERENCE = (0.298, 0.140)  # metres: the Human male's foot, heel to toe, and his ankle's height over the ground under it
 BINS = 48
+# A kind of shoe is the work boot's last with some of its measures its own (`Last.style`). A derby shoe (the office
+# worker, 2026-12-16): lower over the instep and the toes, its toe longer and rounding off sooner, on a thin leather
+# sole with a stepped heel, closer on the foot.
+STYLES = {
+    'work boots': {},
+    'derby shoes': {'LOOSE': 0.006, 'TOE': 0.016, 'LEAST_TALL': ((0.0, 0.30, 0.60, 1.0), (0.098, 0.098, 0.060, 0.050)), 'TOE_DROP': 0.30,
+                    'TIP': 0.32, 'NOSE': 0.10, 'TOP': 0.090, 'SLAB': 0.017, 'ARCH': (0.30, 0.60, 0.009), 'WELT': 0.0035, 'SPRING': 0.010},
+}
 
 
 def _frame(foot):
@@ -44,11 +52,16 @@ def _frame(foot):
 
 class Last:
     """The last round one bare foot (`foot` its points) standing on `ground`, its ankle at the height `ankle` (none:
-    the Human male's)."""
+    the Human male's). `style` gives the measures of a kind of shoe that are not the work boot's (`STYLES`)."""
 
-    def __init__(self, foot, ground, ankle=None):
+    def __init__(self, foot, ground, ankle=None, style=None):
         foot = np.asarray(foot, float)
         self.ground = float(ground)
+        own = dict(style or {})
+        self.style = lambda name: own.get(name, globals()[name])
+        LOOSE, TOE, HEEL, LEAST_TALL, TOE_DROP, TIP, NOSE, BACK, BALL, TOP, EASE, SLAB, ARCH, WELT, SPRING = (self.style(name) for name in (
+            'LOOSE', 'TOE', 'HEEL', 'LEAST_TALL', 'TOE_DROP', 'TIP', 'NOSE', 'BACK', 'BALL', 'TOP', 'EASE', 'SLAB', 'ARCH', 'WELT', 'SPRING'))
+        self.arch_span = ARCH[:2]
         self.middle, self.main, self.side = _frame(foot)
         a, x, z = self._local(foot)
         self.size = float(np.ptp(a)) / REFERENCE[0]
@@ -175,7 +188,7 @@ def slab(last):
     """(v, f): the boot's sole under `last`: its outline at the ground and at its top (higher under the heel), a
     rounded edge between, a flat tread underneath (its toe sprung) and a top inside the boot, faces turned out."""
     edge, t = last.outline()
-    arch = _smooth(ARCH[0], ARCH[0] + 0.02, t) * (1 - _smooth(ARCH[1] - 0.08, ARCH[1], t))
+    arch = _smooth(last.arch_span[0], last.arch_span[0] + 0.02, t) * (1 - _smooth(last.arch_span[1] - 0.08, last.arch_span[1], t))
     top = np.full(len(t), last.ground + last.slab)
     floor = last.ground - 0.003 + last.spring * np.clip((t - 0.72) / 0.28, 0, 1) ** 2 + last.arch * arch
     inward = edge[:, :2].mean(axis=0) - edge[:, :2]

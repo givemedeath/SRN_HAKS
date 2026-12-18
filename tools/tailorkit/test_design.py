@@ -158,6 +158,41 @@ class DesignTest(unittest.TestCase):
         document['garments']['apron']['dirt'] = 0.5
         self.assertNotEqual(design.digest(design.validate(document)), before)
 
+    def test_the_office_workers_design_is_read_and_built_whole(self):
+        loaded = design.load('office')
+        garments = loaded['garments']
+        self.assertEqual((loaded['number'], loaded['wear'], garments['shirt']['kind'], garments['shirt']['tie'], garments['trousers'], garments['feet']['kind']),
+                         (5010, 0.3, 'dress shirt', 'loose', {'kind': 'dress trousers', 'crease': True}, 'derby shoes'))
+        self.assertIsNone(garments['apron'])
+        self.assertEqual(garments['belt'], {'kind': 'leather belt', 'pieces': []})
+        self.assertEqual(tailor.unbuilt_settings(loaded), [])
+
+    def test_only_a_plain_leather_belt_is_worn_without_an_apron_and_no_tie_under_one(self):
+        document = json.loads((design.DESIGNS / 'office.json').read_text(encoding='utf-8'))
+        document['garments']['belt'] = {'kind': 'leather belt', 'pieces': ['towel']}
+        self.assertTrue(any('no apron under it' in reason for reason in tailor.unbuilt_settings(design.validate(document))))
+        document['garments']['belt'] = None  # no belt part at all
+        document['variants'] = []  # nor its shoulder bag, which is worn with the belt
+        self.assertEqual(tailor.unbuilt_settings(design.validate(document)), [])
+        document['garments'].update(apron={'kind': 'bib apron'}, belt=None)
+        unbuilt = tailor.unbuilt_settings(design.validate(document))
+        for said in ('an apron without its belt', 'a tie under an apron'):
+            self.assertTrue(any(said in reason for reason in unbuilt), (said, unbuilt))
+
+    def test_a_dress_shirt_takes_a_tie_or_none_and_no_work_shirts_trim(self):
+        document = json.loads((design.DESIGNS / 'office.json').read_text(encoding='utf-8'))
+        document['garments']['shirt']['tie'] = None
+        self.assertIsNone(design.validate(document)['garments']['shirt']['tie'])
+        for change in ({'tie': 'bow'}, {'hood': True}, {'stripe': None}):
+            broken = copy.deepcopy(document)
+            broken['garments']['shirt'].update(change)
+            with self.assertRaises(ValueError, msg=change):
+                design.validate(broken)
+        with self.assertRaises(ValueError):  # a work shirt has no tie
+            worn = vendor()
+            worn['garments']['shirt']['tie'] = 'neat'
+            design.validate(worn)
+
     def test_an_outfit_may_go_without_an_apron_belt_cap_or_robe(self):
         document = vendor()
         document['garments'].update(apron=None, belt=None, neck=None, robe=[])
@@ -181,6 +216,26 @@ class DesignTest(unittest.TestCase):
             (Path(work) / 'barista.json').write_text(json.dumps(document), encoding='utf-8')
             with self.assertRaisesRegex(ValueError, 'street-vendor, not barista'):
                 design.load('barista')
+
+    def test_the_office_worker_has_a_blazer_and_its_belt_with_a_shoulder_bag(self):
+        loaded = design.load('office')
+        self.assertEqual(loaded['garments']['robe'], [{'number': 5010, 'kind': 'blazer', 'open': True}])
+        self.assertEqual([(v['name'], v['number'], v['bag'], v['belt']) for v in loaded['variants']], [('shoulder bag', 5011, True, True)])
+        self.assertFalse(any(v['bag'] for v in design.load('street-vendor')['variants']))
+        self.assertEqual(tailor.unbuilt_settings(loaded), [])
+
+    def test_a_shoulder_bag_is_worn_with_the_belt_and_never_over_an_apron(self):
+        document = json.loads((design.DESIGNS / 'office.json').read_text(encoding='utf-8'))
+        for change in (lambda d: d['variants'][0].update(dirt=0.5), lambda d: d['variants'][0].update(belt=False), lambda d: d['variants'][0].update(coated=True),
+                       lambda d: d['garments'].update(belt=None), lambda d: d['variants'][0].update(bag=False), lambda d: d['variants'][0].update(bag='yes')):
+            broken = copy.deepcopy(document)
+            change(broken)
+            with self.assertRaises(ValueError):
+                design.validate(broken)
+        aproned = vendor()
+        aproned['variants'][0]['bag'] = True
+        with self.assertRaises(ValueError):
+            design.validate(aproned)
 
 
 if __name__ == '__main__':

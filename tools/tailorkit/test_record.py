@@ -43,6 +43,14 @@ class VariantTest(unittest.TestCase):
             # the outfit's own folder publishes only its own number's parts
             self.assertNotIn('pmh0_belt4021.mdl', publish.survey(work)['files'])
 
+    def test_a_variant_of_an_outfit_with_a_badge_does_not_claim_its_logo(self):
+        from tools.armorkit import logo
+        with tempfile.TemporaryDirectory() as work:
+            record = {**outfit(work), 'logo': logo.record()}  # the outfit's lanyard shows the logo strip; its belt does not
+            folder = tailor.write_variant(work, record, 'dirty apron')
+            self.assertNotIn('logo', json.loads((folder / 'bake.json').read_text(encoding='utf-8')))
+            self.assertEqual(publish.survey(folder)['wrong'], [])  # so it is not held to bring the logo's files
+
 
 class LedgerTest(unittest.TestCase):
     def test_the_ledger_pins_each_bake_and_how_it_was_built(self):

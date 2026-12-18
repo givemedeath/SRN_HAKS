@@ -1,0 +1,50 @@
+{
+ "schemaVersion": 1,
+ "kind": "srn-tailorkit-design",
+ "model": "office",
+ "number": 5010,
+ "sheet": {
+  "name": "FRFZ corporate outfits concept sheet",
+  "panel": "01 Wage Slave (Cubicle / Entry Level)",
+  "file": "SRN_Concept_Art/Metahumans/Clothing/10_outfits_corporate_01.png",
+  "sha256": "f33af60589cc82da69e6273240d5efd72f541d6f43e013f478e0c3738e066f46",
+  "note": "Read by Claude on 2026-12-16; set office 5010 of docs/armorkit/starter-outfits.md. Approved by the user as drafted on 2026-12-16, with the belt a piece of its own on the belt slot and the outfit in a pack of its own, srn_office (srn_vendor stood at 1.59 GB). Its look on the two Human bodies approved by the user on 2026-12-17. A blazer and the sheet's shoulder bag added at the user's word the same day (notes)."
+ },
+ "look": "docs/armorkit/looks/office.json",
+ "wear": 0.3,
+ "notes": [
+  "Shirt: a light warm grey office shirt, tucked in, long sleeves rolled up to just above the elbows, a pointed collar, a buttoned front and a plain patch pocket on the wearer's left chest. The sheet's pens in the pocket, the corporate mark above it and the stains are left out (a mark is a chest print of armorkit's, applied to any published chest).",
+  "Tie: near black, plain, worn loose: the top button open and the knot drawn down a little. Its blade ends at the waistband; the sheet's hangs a few centimetres past the belt, which a rigid chest part cannot do without cutting into the trousers when the body bends.",
+  "Forearms and hands bare. The sheet's wristwatch is left out (the forearm is the body's own part).",
+  "Trousers: charcoal wool dress trousers, straight legs with a pressed crease, slant front pockets, welt pockets behind; no rivets or patch pockets.",
+  "Belt: a brown leather belt with a brass frame buckle, a piece of its own on the belt slot at the outfit's number (user, 2026-11-24: the belt is a separate part); the trousers carry its loops.",
+  "Shoes: worn brown leather derby shoes, laced, on a thin sole with a low heel.",
+  "The lanyard and badge are a neck part of the outfit's own, 5010 (2026-12-16, after the client check, when the user asked for the defects fixed: the published neck 2000 lay under the shirt and tie on the Human female); the blueprint `srn_office_plain` wears the outfit without it. No cap.",
+  "Blazer (user, 2026-12-17: \"it needs a blazer jacket and the carry bag accessory\"; on no sheet; approved as drafted the same day): a single-breasted suit jacket in the trousers' charcoal wool on the robe slot (robe 5010, in `srn_robe`), worn unbuttoned so the tie and lanyard show: notched lapels, two buttons, a flap pocket on each hip and a welt on the left chest, its hem at the hip and its sleeves to the wrists, buttons at the cuffs, a lining of its own colour. It hides the four arm parts; the shirt is drawn under it. The blueprint `srn_office_suit` wears it.",
+  "Shoulder bag (the sheet's, approved as drafted on 2026-12-17): a brown canvas messenger bag with a flap and two buckled straps on the right hip, on a webbing strap over the right shoulder. It shares the belt slot with the belt, a belt part of its own (belt 5011): the neck slot holds the lanyard, and a shoulder part is rigid on one bone. The strap follows the chest and the bag the hips; the right arm passes through it at times. Its logo patch is left out. It is fitted over the shirt: under the blazer its strap is hidden. The blueprint `srn_office_bag` wears it."
+ ],
+ "garments": {
+  "shirt": {
+   "kind": "dress shirt",
+   "sleeve": {"to": 0.92, "end": "rolled"},
+   "collar": true,
+   "placket": true,
+   "pocket": "left",
+   "neck": "buttoned",
+   "tie": "loose"
+  },
+  "forearms": {"kind": "bare"},
+  "hands": {"kind": "bare"},
+  "trousers": {"kind": "dress trousers", "crease": true},
+  "feet": {"kind": "derby shoes"},
+  "apron": null,
+  "belt": {"kind": "leather belt", "pieces": []},
+  "neck": {"kind": "badge lanyard"},
+  "robe": [
+   {"number": 5010, "kind": "blazer", "open": true}
+  ]
+ },
+ "variants": [
+  {"name": "shoulder bag", "number": 5011, "bag": true}
+ ]
+}
