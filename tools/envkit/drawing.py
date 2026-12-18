@@ -37,10 +37,13 @@ def cut(image, kind='open', regions=None, least=150):
     picture; default all of it), in pieces of `least` texels or more, so a highlight or a white label's speck stays.
     kind 'open' returns an RGBA picture with the gaps at alpha 0 over a dark colour; 'dark' an RGB one with them painted
     dark. The soft edge round each gap is darkened by how light it is, so no pale line is left round a bar. `told` is
-    {share, pieces, dropped}: the part of the picture cut, its pieces, and the smaller pieces left."""
+    {share, pieces, dropped}: the part of the picture cut, its pieces, and the smaller pieces left. What `image` has
+    see-through already stays so, whichever kind is asked: a drawing cut in one part and then in another keeps the
+    first cut, whose dark texels are no white to find again (review of PR 275, 2026-12-17)."""
     from scipy import ndimage
     require(kind in KINDS, 'A gap is cut ' + ' or '.join(KINDS)); require(isinstance(least, int) and not isinstance(least, bool) and least >= 1, 'least is a number of texels, 1 or more')
     regions = [_share(region, 'A region') for region in (regions or [[0, 0, 1, 1]])]
+    was = (np.asarray(image.convert('RGBA').getchannel('A')) < 128) if image.mode in ('RGBA', 'LA') or 'transparency' in image.info else None
     image = image.convert('RGB'); pixels = np.asarray(image).astype(float); high, wide = pixels.shape[:2]
     inside = np.asarray(local.subject(image)); looked = np.zeros((high, wide), bool)
     for left, top, right, bottom in regions:
@@ -52,8 +55,10 @@ def cut(image, kind='open', regions=None, least=150):
     share = np.clip((pixels.mean(2) - RIM_DARK) / (RIM_LIGHT - RIM_DARK), 0, 1) * rim; dark = np.array(DARK)
     made = pixels * (1 - share[..., None]) + dark * share[..., None]; made[gap] = dark + np.random.default_rng(0).normal(0, 1.5, (high, wide, 1))[gap]
     made = made.clip(0, 255).round().astype(np.uint8); told = {'share': round(float(gap.mean()), 4), 'pieces': int((sizes >= least).sum()), 'dropped': int((sizes < least).sum())}
-    if kind == 'open':
-        return Image.fromarray(np.dstack([made, np.where(gap, 0, 255).astype(np.uint8)]), 'RGBA'), told
+    kept = was if was is not None and was.any() else None
+    if kind == 'open' or kept is not None:
+        through = (gap if kind == 'open' else np.zeros_like(gap)) | (kept if kept is not None else False)
+        return Image.fromarray(np.dstack([made, np.where(through, 0, 255).astype(np.uint8)]), 'RGBA'), told
     return Image.fromarray(made, 'RGB'), told
 
 
@@ -84,14 +89,35 @@ def lengthened(spec, bands, height):
             'height': round((max(box[3] for box in boxes) - min(box[1] for box in boxes)) * (high + added), 4)}
 
 
-def lengthen(image, bands, grow):
-    """`image` with each band of its outline's height (`local.subject`'s rows) drawn out `grow` times and the rest at
-    its size. Colour is drawn out smoothly and see-through gaps by their nearest texel, so none comes out half
-    see-through; a picture with no alpha channel gets a solid one."""
+def outline(image, corners=None):
+    """(first row, rows) of what a picture shows of an elevation, as `blocks` takes it: between the corners the
+    elevation states (shares of the picture; top left, top right, bottom right, bottom left), or the rows of the
+    picture's subject. Stated corners are a level box here: a leaning one has no rows to draw out between."""
+    if corners is None:
+        rows = np.flatnonzero(np.asarray(local.subject(image.convert('RGB'))).any(axis=1)); require(len(rows), 'The picture shows nothing on its ground')
+        return int(rows[0]), int(rows[-1]) + 1 - int(rows[0])
+    quad = np.asarray(corners, float)
+    require(quad.shape == (4, 2) and abs(quad[0, 1] - quad[1, 1]) < 1e-6 and abs(quad[2, 1] - quad[3, 1]) < 1e-6 and quad[2, 1] > quad[0, 1],
+            'An elevation with stated corners is lengthened where they are a level box (top left, top right, bottom right, bottom left)')
+    first, last = round(float(quad[0, 1]) * image.height), round(float(quad[2, 1]) * image.height); require(last > first, 'The stated corners hold no row of the picture')
+    return first, last - first
+
+
+def lengthened_corners(corners, was, now):
+    """An elevation's stated corners in the lengthened picture, `was` and `now` the picture's height in texels before
+    and after: the top where it was, the bottom lower by what was added, each as a share of the new height. Stretching
+    changes the picture's height, so the old shares would name other rows (review of PR 275, 2026-12-17)."""
+    quad = np.asarray(corners, float); lower = [0.0, 0.0, float(now - was), float(now - was)]
+    return [[round(float(x), 4), round((float(y) * was + add) / now, 4)] for (x, y), add in zip(quad, lower)]
+
+
+def lengthen(image, bands, grow, corners=None):
+    """`image` with each band of its outline's height (`outline`: the rows of its subject, or of the elevation's stated
+    `corners`) drawn out `grow` times and the rest at its size. Colour is drawn out smoothly and see-through gaps by
+    their nearest texel, so none comes out half see-through; a picture with no alpha channel gets a solid one."""
     bands = _bands(bands); require(isinstance(grow, (int, float)) and grow > 1, 'grow is more than 1')
-    image = image.convert('RGBA'); rows = np.flatnonzero(np.asarray(local.subject(image.convert('RGB'))).any(axis=1))
-    require(len(rows), 'The picture shows nothing on its ground'); first, outline = int(rows[0]), int(rows[-1]) + 1 - int(rows[0])
-    cuts = [0] + [first + round(share * outline) for band in bands for share in band] + [image.height]; pieces = []
+    image = image.convert('RGBA'); first, rows = outline(image, corners)
+    cuts = [0] + [first + round(share * rows) for band in bands for share in band] + [image.height]; pieces = []
     for index, (top, bottom) in enumerate(zip(cuts, cuts[1:])):
         if bottom <= top:
             continue

@@ -485,7 +485,9 @@ a placeable (`…x`). What they taught:
   scaled, so rings, fittings and footprint kept their size: `envkit lengthen --set <built set> --prop <prop>
   --references <folder> --height 2.7 --band 0.12,0.9 --suffix tall27` writes each elevation's `-tall27` picture and
   prints the size and box fronts to state in the built set (a band is the part drawn out, as shares of the outline
-  from its top; several for a prop with a rail half way down). Neither command writes over a picture: a new version
+  from its top; several for a prop with a rail half way down). An elevation that states its `corners` is drawn out
+  between them and the command prints its new corners too, to state with the new picture. A drawing cut again (another
+  `--region`, or `--dark` beside gaps cut open) keeps what was see-through in it. Neither command writes over a picture: a new version
   takes a new name. Send a walker through with `envkit check props --mode
   walk` and a target behind the cloth: its record says whether it went round (`test_blocks` holds the set to both).
   A side or top that is no plain rectangle (a counter before a wall, legs, a post on a base) is drawn over an outline

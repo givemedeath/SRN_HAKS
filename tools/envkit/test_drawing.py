@@ -34,6 +34,15 @@ class DrawingTests(unittest.TestCase):
         self.assertEqual(tuple(np.asarray(solid)[300, 200]), (90, 95, 100))  # a bar is as it was
         again, _ = drawing.cut(bars()); self.assertEqual(again.tobytes(), made.tobytes())  # the same picture each time
 
+    def test_a_drawing_cut_in_one_part_and_then_in_another_keeps_the_first_cut(self):
+        # Review of PR 275: the second cut took the picture as RGB, and the first cut's dark texels are no white to find again.
+        left, _ = drawing.cut(bars(), regions=[[0.0, 0.0, 0.5, 1.0]]); both, told = drawing.cut(left, regions=[[0.5, 0.0, 1.0, 1.0]]); alpha = np.asarray(both)[..., 3]
+        self.assertEqual(told['pieces'], 1); self.assertTrue((alpha[160:440, 105:165] == 0).all()); self.assertTrue((alpha[160:440, 235:295] == 0).all())
+        whole, _ = drawing.cut(bars()); self.assertEqual(both.tobytes(), whole.tobytes())  # as cut in one go
+        dark, _ = drawing.cut(left, 'dark', regions=[[0.5, 0.0, 1.0, 1.0]]); pixels = np.asarray(dark)  # a shelf painted dark beside bars cut open
+        self.assertEqual(dark.mode, 'RGBA'); self.assertTrue((pixels[160:440, 105:165, 3] == 0).all()); self.assertTrue((pixels[160:440, 235:295, 3] == 255).all()); self.assertLess(pixels[300, 260, :3].max(), 40)
+        solid = bars().convert('RGBA'); plain, _ = drawing.cut(solid, 'dark'); self.assertEqual(plain.mode, 'RGB')  # an alpha channel that hides nothing asks for none
+
     def test_a_gap_is_looked_for_only_where_asked(self):
         made, told = drawing.cut(bars(), regions=[[0.0, 0.0, 0.5, 1.0]]); alpha = np.asarray(made)[..., 3]
         self.assertEqual(told['pieces'], 1); self.assertTrue((alpha[160:440, 105:165] == 0).all()); self.assertTrue((alpha[160:440, 235:295] == 255).all())
@@ -60,6 +69,13 @@ class DrawingTests(unittest.TestCase):
         self.assertEqual(tuple(pixels[70, 60]), (40, 40, 200, 255)); self.assertEqual(tuple(pixels[240, 60]), (200, 40, 40, 255)); self.assertEqual(tuple(pixels[420, 60]), (40, 200, 40, 255))
         self.assertEqual(int((pixels[..., 2] == 200).any(axis=1).sum()), 40); self.assertEqual(int((pixels[..., 1] == 200).any(axis=1).sum()), 60)  # the rail and the hem at their size
         self.assertEqual(int((pixels[..., 3] == 0).sum()), 20 * 20); self.assertEqual(set(np.unique(pixels[..., 3]).tolist()), {0, 255})  # the gap at its size, none half see-through
+        # An elevation that states its corners is drawn out between them, not between the rows of what the picture shows
+        # (review of PR 275): here the box takes in 20 rows of ground over the rail and 30 under the hem.
+        corners = [[0.2, 30 / 400], [0.8, 30 / 400], [0.8, 380 / 400], [0.2, 380 / 400]]; self.assertEqual(drawing.outline(image, corners), (30, 350)); self.assertEqual(drawing.outline(image), (50, 300))
+        boxed = drawing.lengthen(image, [[60 / 350, 260 / 350]], 1.5, corners); self.assertEqual(boxed.tobytes(), made.tobytes())  # the same cloth, told from the box's top
+        moved = drawing.lengthened_corners(corners, 400, 500); self.assertEqual(moved, [[0.2, 0.06], [0.8, 0.06], [0.8, 0.96], [0.2, 0.96]])  # rows 30 and 480 of 500
+        with self.assertRaisesRegex(ValueError, 'level box'):
+            drawing.lengthen(image, bands, 1.5, [[0.2, 0.1], [0.8, 0.12], [0.8, 0.9], [0.2, 0.9]])
         for bad in ([[0.5, 0.2]], [[0.1, 0.5], [0.4, 0.9]], [], [[0.1, 1.2]]):
             with self.assertRaisesRegex(ValueError, '[Bb]and'):
                 drawing.lengthen(image, bad, 1.5)
@@ -111,6 +127,20 @@ class DrawingTests(unittest.TestCase):
                 lengthen()
             with self.assertRaisesRegex(ValueError, 'no prop of boxes'):
                 lengthen(prop='slab', suffix='tall26b')
+            # Stated corners come back for the new picture; two elevations that box one picture differently have no one outline.
+            box = [[0.1, 0.05], [0.9, 0.05], [0.9, 0.95], [0.1, 0.95]]; cornered = {**spec, 'front': {'reference': 'door-open.png', 'corners': box}, 'rear': {'reference': 'door-open.png', 'corners': box}}
+            (scratch / 'set.json').write_text(json.dumps({'props': {'door': cornered}}), encoding='utf-8')
+            with contextlib.redirect_stdout(io.StringIO()) as said:
+                lengthen(suffix='tall26c')
+            told = json.loads(said.getvalue())
+            with Image.open(scratch / 'door-tall26c.png') as made:
+                high = made.height
+            self.assertEqual(told['corners'], {key: [[0.1, round(30 / high, 4)], [0.9, round(30 / high, 4)], [0.9, round((570 + high - 600) / high, 4)], [0.1, round((570 + high - 600) / high, 4)]] for key in ('front', 'rear')})
+            self.assertEqual(high, 600 + round(0.4 * 540 * told['grow']) - round(0.4 * 540))
+            (scratch / 'set.json').write_text(json.dumps({'props': {'door': {**cornered, 'rear': {'reference': 'door-open.png'}}}}), encoding='utf-8')
+            with self.assertRaisesRegex(ValueError, 'state different corners'):
+                lengthen(suffix='tall26d')
+            self.assertFalse((scratch / 'door-tall26d.png').exists())
 
 
 if __name__ == '__main__':

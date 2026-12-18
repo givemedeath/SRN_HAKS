@@ -312,20 +312,32 @@ def command_cut(args):
 
 def command_lengthen(args):
     """Draw a prop of boxes out downwards between bands of its outline, into new pictures beside its drawings, and tell
-    the built set's new size and box fronts (`drawing.lengthen`, `drawing.lengthened`). The set is not written."""
+    the built set's new size and box fronts, and the new corners of an elevation that states them (`drawing.lengthen`,
+    `drawing.lengthened`, `drawing.lengthened_corners`). The set is not written."""
     import hashlib
     from PIL import Image
     from . import drawing
     props = json.loads(Path(args.set).read_text(encoding='utf-8'))['props']; require(args.prop in props, f'Not in the set: {args.prop}'); spec = props[args.prop]
     require(isinstance(spec, dict) and spec.get('shape') == 'blocks', f'{args.prop} is no prop of boxes')
     bands = [[float(value) for value in band.split(',')] for band in args.band]; told = drawing.lengthened(spec, bands, args.height)
-    names = list(dict.fromkeys(spec[key]['reference'] for key in ('front', 'side', 'rear') if isinstance(spec.get(key), dict)))  # the top is seen from above
+    faces = {key: spec[key] for key in ('front', 'side', 'rear') if isinstance(spec.get(key), dict)}  # the top is seen from above
+    names = list(dict.fromkeys(face['reference'] for face in faces.values()))
+    # An elevation that states its corners is drawn out between them, and they are told anew: the picture's height
+    # changes, so the old shares would name other rows of it (review of PR 275, 2026-12-17).
+    stated = {name: [face.get('corners') for face in faces.values() if face['reference'] == name] for name in names}
+    split = sorted(name for name, each in stated.items() if any(one != each[0] for one in each))
+    require(not split, 'Shown by elevations that state different corners, so there is no one outline to draw out: ' + ', '.join(split))
     folder = Path(args.references); targets = {name: _version(folder / drawing.new_name(name, args.suffix)) for name in names}
     missing = [name for name in names if not (folder / name).is_file()]; require(not missing, 'No picture: ' + ', '.join(missing))
-    for name, target in targets.items():
+    made, heights = {}, {}
+    for name in names:  # every picture before any is written: one with corners that cannot be drawn out refuses them all
         with Image.open(folder / name) as image:
-            drawing.lengthen(image, bands, told['grow']).save(target)
-    print(json.dumps({'prop': args.prop, **told, 'pictures': {name: {'made': target.name, 'sha256': hashlib.sha256(target.read_bytes()).hexdigest()} for name, target in targets.items()}}, indent=1))
+            made[name] = drawing.lengthen(image, bands, told['grow'], stated[name][0]); heights[name] = (image.height, made[name].height)
+    for name, target in targets.items():
+        made[name].save(target)
+    corners = {key: drawing.lengthened_corners(face['corners'], *heights[face['reference']]) for key, face in faces.items() if 'corners' in face}
+    print(json.dumps({'prop': args.prop, **told, **({'corners': corners} if corners else {}),
+                      'pictures': {name: {'made': target.name, 'sha256': hashlib.sha256(target.read_bytes()).hexdigest()} for name, target in targets.items()}}, indent=1))
 
 
 def command_built(args):
