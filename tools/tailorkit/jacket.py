@@ -817,7 +817,10 @@ def closed_in(vertices, faces, frames, parts, on_arm, room):
     vertices = np.array(vertices, float)
     torso = np.asarray(frames['torso_g'], float)[:3, 3]
     reach, bottom = robe.round_outside(parts, [name for name in ('chest', 'pelvis') if name in parts], torso)
-    reach = maximum_filter(reach, size=(11, 5), mode='wrap')  # 5 degrees and 1 cm each way: sampled faces leave gaps
+    # 5 degrees and 1 cm each way: sampled faces leave gaps. Round the angle alone: wrapped along the height too, the
+    # pelvis' lowest rows stood in the top ones, and falling plumb from there held the trunk out by the neck to the
+    # seat's reach (26 cm where a female Troll's chest reaches 16: review of PR 276, 2026-12-18)
+    reach = maximum_filter(reach, size=(11, 5), mode=('wrap', 'nearest'))
     reach = np.maximum.accumulate(reach[:, ::-1], axis=1)[:, ::-1]  # plumb below what stands out above
     top = float(np.asarray(frames['neck_g'], float)[2, 3]) if 'neck_g' in frames else bottom + reach.shape[1] * robe.ROUND_STEP[1]
     rel = vertices[:, :2] - torso[:2]

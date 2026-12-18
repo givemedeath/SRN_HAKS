@@ -117,6 +117,19 @@ class JacketTest(unittest.TestCase):
         inside = jacket.closed_in(0.5 * vertices * [1, 1, 2], faces, frames, {'chest': (cv, cf)}, on_arm, (0.03, 0.10))
         np.testing.assert_allclose(inside, 0.5 * vertices * [1, 1, 2])  # nearer than that already, it is not set out
 
+    def test_what_stands_out_at_the_foot_of_what_is_worn_does_not_hold_the_trunk_out_from_the_top(self):
+        # the map of what is worn is round in its angle, not in its height: its lowest rows read into its top ones,
+        # the trunk fell plumb from the seat's reach at the neck (PR 276's review, 2026-12-18)
+        frame = lambda x, z: np.array([[1, 0, 0, x], [0, 1, 0, 0], [0, 0, 1, z], [0, 0, 0, 1]], float)
+        frames = {'torso_g': frame(0.0, 0.3), 'neck_g': frame(0.0, 0.8)}
+        vertices, faces = tube(rings=25, around=24, radius=0.4, height=0.6)
+        cv, cf = tube(rings=61, around=48, radius=0.15, height=0.6)
+        cv[cv[:, 2] <= 0.011, :2] *= 0.3 / 0.15  # its foot alone stands out to 0.3 m
+        out = jacket.closed_in(vertices, faces, frames, {'chest': (cv, cf)}, np.zeros(len(vertices)), (0.03, 0.10))
+        radius = np.hypot(out[:, 0], out[:, 1])
+        above = (vertices[:, 2] > 0.1) & (vertices[:, 2] < 0.55)
+        np.testing.assert_allclose(radius[above], 0.18, atol=0.015)  # the chest and the room, not the foot's 0.33
+
     def test_only_a_trolls_blazer_is_closed_in(self):
         self.assertEqual(sorted(jacket.KINDS['blazer']['fit']), ['g'])
         self.assertIsNone(jacket.KINDS['puffer jacket']['fit'])
