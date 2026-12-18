@@ -28,7 +28,11 @@ TailorKit turns a concept sheet into a finished, procedurally built outfit regis
    REGISTRY --bake OUTPUT --bake OUTPUT/4021 ... --stock FOLDER --record street-vendor=LEDGER --look
    docs/armorkit/looks/street-vendor.json`, `--trial ROOT --build` first for the client check, and a `PROVENANCE.md`
    entry before the real one; a republish brings that entry up to date too, the commit its builds record (`bake.json`,
-   `build.commit`) named in it. A variant (the dirty apron, the apron alone, the splash apron) is a bake of its own at its number, `OUTPUT/<number>/`
+   `build.commit`) named in it. `publish` refuses parts that are published already, so a republish of rebuilt bodies
+   first takes the publication's own files out of the working tree (`git revert -n <publication commit>`, then
+   `git checkout HEAD --` the files written by hand in that commit: `hakbuilder.json`, the docs, this file), runs
+   `registry` and `publish` again (`--trial` into a new folder first), and ends with `git revert --quit` and a commit;
+   what then differs from the last publication is what the rebuild changed (the office worker's Trolls, 2026-12-18). A variant (the dirty apron, the apron alone, the splash apron) is a bake of its own at its number, `OUTPUT/<number>/`
    (`[tailor.py:write_variant]`). Before a build is written, every end is held to the seam contract as armorkit's gate
    reads it (`[tailor.py:held_to_contract]`, `[tailor.py:reached]`), and faces the compiler would drop are left out
    (`[tailor.py:collapsed]`). *The street vendor (4020-4023) and its puffer jacket (robe 4020, 4021) are published on all twenty bodies
