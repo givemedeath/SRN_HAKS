@@ -2379,7 +2379,13 @@ models' bytes differ from before by more than the node. No picture, material, wa
 node's reach and strength (radius 12, the row's colour of the game's `lightcolor.2da`) were set by measuring it in
 the client against the row's light, side by side (fixtures ncal1 and ncwb); the props were then seen from the pack
 lit, put out by script and lit again, with static copies turned (fixtures npka and nfla), and a light put out while
-the player was in another area was found out on coming back (fixture ntwa). Six of the
+the player was in another area was found out on coming back (fixture ntwa).
+
+The eighteen blueprints of the furnishings (`ek_bk_*.utp` of `tools/envkit/sets/furnishings-game.json`) were made
+again with `envkit blueprints` on 2026-12-18: four desks given lit parts after their blueprints were made had kept
+static ones, which no script reaches (`ek_bk_chchecki` and `ek_bk_wehostes`, which cast a light, and `ek_bk_dfresear`
+and `ek_bk_wcrecept`), and `ek_bk_dfexecut`, which has nothing to switch, was not static. The other thirteen
+changed only in their comment, which named the set they had been moved out of. Six of the
 sixty-three are also built into interior rooms (`ek_csc_lamp`, `ek_gr_bench`, `ek_gr_fire`, `ek_hs_sconce`,
 `ek_isa_bench`, `ek_pt_workbnch`), so `tilekit rooms` built the rooms again and ten room tiles of `srn_t_srx02` and
 their sources were written anew with their vertices in the props' new order: all ten hold the 212,357 triangles,

@@ -170,14 +170,17 @@ class RelightTests(unittest.TestCase):
         repo = Path(convert.__file__).resolve().parents[2]; table = (repo / 'srn_2da' / 'placeables.2da').read_bytes().decode('cp1252')
         entries = {entry['model']: entry for entry in catalog.load(repo / 'docs' / 'additions' / 'catalog.json')['placeables']}
         self.assertEqual({model: colour for model, colour in placeables.lit(table).items() if model in entries}, {})  # no row of the kit names a light
-        cast = {}
+        cast, lit = {}, {}
         for path in sorted((repo / 'tools' / 'envkit' / 'sets').glob('*-game.json')):
             for name, model in convert.load_models(path).items():
                 if (model.get('placeable') or {}).get('light') and name in entries:
-                    cast[name] = entries[name]['pack']
+                    cast[name] = entries[name]['pack']; lit[name] = model['placeable']['light']
         self.assertGreaterEqual(len(cast), 63)
         for name, pack in cast.items():
-            self.assertEqual(entries[name].get('cast'), f'{name}_l0', name); self.assertIn(f'{name}_l0'.encode('ascii'), (repo / pack / f'{name}.mdl').read_bytes(), name)
+            held = (repo / pack / f'{name}.mdl').read_bytes()
+            self.assertEqual(entries[name].get('cast'), f'{name}_l0', name); self.assertIn(f'{name}_l0'.encode('ascii'), held, name)
+            # and the light its game set states: one moved or recoloured in a set reaches the pack by `envkit relight` (review of PR 275)
+            where, colour = convert.light_marks(lit[name]); self.assertIn(where, held, f'{name}: its light stands elsewhere than its game set states'); self.assertIn(colour, held, f'{name}: its light is of another colour than its game set states')
         self.assertEqual(sorted(name for name, entry in entries.items() if 'cast' in entry and name not in cast), [])
 
 

@@ -604,6 +604,11 @@ def packed(models, source, text, data, pack, *, read=None, palette=None, built=N
                     wrong.append(f'{name}: its blueprint could not be read ({failure})'); stated = None
                 if stated is not None and stated != (row[0], name, said['category']):
                     wrong.append(f'{name}: its blueprint states row, name and category {stated}, not {(row[0], name, said["category"])}')
+                # A prop given lit parts, a fire or a light after its blueprint was made kept a static one, which no
+                # script reaches: four desks of the furnishings, two of them casting a light (review of PR 275, 2026-12-18).
+                static = (document.get('Static') or {}).get('value') if stated is not None else None; wanted = said.get('static', not convert.scripted(models[name]))
+                if static is not None and bool(static) != bool(wanted):
+                    wrong.append(f'{name}: its blueprint is {"" if static else "not "}static, and the game set makes it {"" if wanted else "not "}static (envkit blueprints)')
             if palette is not None and palette.get(name) != said['category']:
                 wrong.append(f'{name}: the palette lists it under {palette.get(name)}, not {said["category"]}')
         if built:
@@ -615,7 +620,7 @@ def packed(models, source, text, data, pack, *, read=None, palette=None, built=N
                 # A model given its node by `envkit relight` was compiled again from the pack's own, and is no longer
                 # the bytes of a conversion made before lights were nodes: its triangles were held to the pack's then
                 # (`relight.differences`), and its other files are compared as ever (review of PR 275, 2026-12-17).
-                report = folder / 'report.json'; before_nodes = not (json.loads(report.read_text(encoding='utf-8')) if report.is_file() else {}).get('lightNode')
+                report = folder / 'report.json'; before_nodes = report.is_file() and not json.loads(report.read_text(encoding='utf-8')).get('lightNode')  # no report says nothing of when: the model is compared
                 if node and has_node and before_nodes:
                     made = made[1:]
                 differ = [path.name for path in made if not (shipped := (home(path) if home else pack / path.name)).is_file() or shipped.read_bytes() != path.read_bytes()]

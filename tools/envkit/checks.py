@@ -288,7 +288,7 @@ def prop_walk(game, repo, base, name, models_path, built, model, targets):
 
 def lit_props(models):
     """The lit props of a game set, in the order the lights check stands and tags them: those with lit parts, and those
-    with a fire, which a script puts out as it does a lamp."""
+    with a fire or a cast light, which a script puts out as it does a lamp (`convert.scripted`)."""
     return [model for model, stated in models.items() if convert.scripted(stated) and stated.get('placeable')]
 
 

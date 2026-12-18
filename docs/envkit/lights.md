@@ -51,8 +51,10 @@ void EkLights(object oThing, string sName, int bOn, int bHalo = TRUE)
 }
 ```
 
-- The object must not be static. A static placeable is scenery no script can reach. The blueprints of lit models
-  are made not static for this reason; a builder who ticks Static on one gives up this call for it.
+- The object must not be static. A static placeable is scenery no script can reach. The blueprints of lit models,
+  and of those with a fire or a cast light, are made not static for this reason; a builder who ticks Static on one
+  gives up this call for it. (Four desks of the furnishings had kept static blueprints from before they were lit,
+  and were made again on 2026-12-18; `envkit packed` holds a blueprint to its game set in this since.)
 - It does not work on tiles: a tile is not an object.
 - The replacement has to be a material, which is why `<name>_o` exists. Replacing the glow map by its own name
   with this call changes nothing.

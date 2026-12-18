@@ -375,11 +375,14 @@ class WithdrawTests(unittest.TestCase):
             self.assertEqual(told, ['ek_c: the pack does not hold these as ' + str(repo / 'older') + ' converted them: ek_c.pwk'])
             (older / 'report.json').write_text(json.dumps({'lightAt': [0.0, 0.0, 1.0], 'lightNode': 'ek_c_l0', 'lightColour': 3}), encoding='utf-8')
             self.assertEqual([line for line in check(built=[repo / 'older']) if line.startswith('ek_c:')], ['ek_c: the pack does not hold these as ' + str(repo / 'older') + ' converted them: ek_c.mdl, ek_c.pwk'])
+            (older / 'report.json').unlink()  # no report says nothing of when it was converted: the model is compared
+            self.assertEqual([line for line in check(built=[repo / 'older']) if line.startswith('ek_c:')], ['ek_c: the pack does not hold these as ' + str(repo / 'older') + ' converted them: ek_c.mdl, ek_c.pwk'])
             del models['ek_c']['placeable']['light']
             self.assertEqual(check(), ['ek_c: its model in props has a light node and the game set states no light (convert it again)', 'ek_c: the catalog says it casts ek_c_l0, not None'])
             (pack / 'ek_c.mdl').write_bytes(bare); del entry['cast']; self.assertEqual(check(), [])
-            with self.assertRaisesRegex(ValueError, 'cast light is a node of its model'):
-                catalog.checked({**data, 'placeables': [{**entry, 'cast': 'other_l0'}]})
+            for bad in ('other_l0', 'ek_c', 'ek_c_m0', 'ek_c_l'):
+                with self.assertRaisesRegex(ValueError, 'cast light is a light node of its model'):
+                    catalog.checked({**data, 'placeables': [{**entry, 'cast': bad}]})
             models['ek_b']['skin'] = 'ek_a'; self.assertEqual(check(), ['ek_b: shows the pictures of ek_a (skin), which props does not hold'])
             for suffix in ('', '_n', '_s', '_r'):
                 (pack / f'ek_a{suffix}.dds').write_bytes(b'')
@@ -401,6 +404,12 @@ class WithdrawTests(unittest.TestCase):
             self.assertEqual(wrong, ["ek_a: the palette lists it under None, not 215", "ek_b: the catalog says label [envkit]Shop, Other, not [envkit]Shop, B", 'ek_c: no model in props',
                                      "ek_c: its blueprint states row, name and category (11, 'ek_c', 215), not (10, 'ek_c', 215)", 'ek_z: listed in the palette and not catalogued',
                                      "ek_gone_n.dds: a file in props that is no known model's"])
+            # A blueprint is static or not as its game set makes it: one made before its prop was lit stayed static, and no script reached it (review of PR 275).
+            sheets['ek_b.utp']['Static'] = {'value': 1}; self.assertEqual(check(), wrong)
+            models['ek_b']['lit'] = [{'box': [[0, 0, 0], [1, 1, 1]]}]; self.assertIn('ek_b: its blueprint is static, and the game set makes it not static (envkit blueprints)', check())
+            sheets['ek_b.utp']['Static'] = {'value': 0}; self.assertEqual(check(), wrong)
+            del models['ek_b']['lit']; self.assertIn('ek_b: its blueprint is not static, and the game set makes it static (envkit blueprints)', check())
+            models['ek_b']['placeable']['static'] = False; self.assertEqual(check(), wrong); del models['ek_b']['placeable']['static']; del sheets['ek_b.utp']['Static']
             def torn(path):  # a blueprint that cannot be read is one thing wrong, and the rest are still checked
                 if Path(path).name == 'ek_a.utp':
                     raise ValueError('ek_a.utp could not be read')
