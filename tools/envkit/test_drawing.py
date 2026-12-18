@@ -111,6 +111,9 @@ class DrawingTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, 'no gap'), contextlib.redirect_stdout(io.StringIO()):
                 cut(region=['0,0,0.1,0.05'], name='door-none.png')
             self.assertFalse((scratch / 'door-none.png').exists())
+            with self.assertRaisesRegex(ValueError, 'The new picture is a PNG, as the drawing is: door-dark.jpg'):  # a JPEG has no see-through gap and blurs a dark one (review of PR 275)
+                cut(dark=True, name='door-dark.jpg')
+            self.assertFalse((scratch / 'door-dark.jpg').exists())
             with contextlib.redirect_stdout(io.StringIO()):
                 cut(dark=True)
             self.assertTrue((scratch / 'door-dark.png').is_file())

@@ -570,8 +570,15 @@ def packed(models, source, text, data, pack, *, read=None, palette=None, built=N
         if name in lights:
             wrong.append(f'{name}: row {row[0]} names a light ({lights[name]}): a light is a node of the model, and its row names none (envkit relight)')
         node = convert.light_node(name) if said.get('light') else None; model_file = pack / f'{name}.mdl'
-        if model_file.is_file() and (convert.light_node(name).encode('ascii') in model_file.read_bytes()) != bool(node):
+        held = model_file.read_bytes() if model_file.is_file() else None; has_node = held is not None and convert.light_node(name).encode('ascii') in held
+        if held is not None and has_node != bool(node):
             wrong.append(f'{name}: its model in {pack.name} has ' + ('no light node and the game set states a light (envkit relight, or convert it again)' if node else 'a light node and the game set states no light (convert it again)'))
+        elif node and has_node:
+            # The node's name says a light is there, not which: one moved or recoloured in the set since would stay as
+            # it was in the pack with nothing said (review of PR 275, 2026-12-17).
+            other = [what for what, mark in zip(('place', 'colour'), convert.light_marks(said['light'])) if mark not in held]
+            if other:
+                wrong.append(f'{name}: its model in {pack.name} casts a light of another {" and ".join(other)} than the game set states (envkit relight, or convert it again)')
         if entry is not None and entry.get('cast') != node:
             wrong.append(f'{name}: the catalog says it casts {entry.get("cast")}, not {node}')
         if 'skin' in models[name] and not _skinned(pack, models[name]['skin']):
@@ -605,6 +612,12 @@ def packed(models, source, text, data, pack, *, read=None, palette=None, built=N
                 wrong.append(f'{name}: converted in none of the folders given')
             else:  # the last folder named that holds it: the latest conversion
                 folder = holds[-1]; made = [folder / 'compiled' / f'{name}.mdl', *(path for path in sorted((folder / 'source').glob('*')) if path.suffix in ('.pwk', '.mtr', '.dds', '.txi'))]
+                # A model given its node by `envkit relight` was compiled again from the pack's own, and is no longer
+                # the bytes of a conversion made before lights were nodes: its triangles were held to the pack's then
+                # (`relight.differences`), and its other files are compared as ever (review of PR 275, 2026-12-17).
+                report = folder / 'report.json'; before_nodes = not (json.loads(report.read_text(encoding='utf-8')) if report.is_file() else {}).get('lightNode')
+                if node and has_node and before_nodes:
+                    made = made[1:]
                 differ = [path.name for path in made if not (shipped := (home(path) if home else pack / path.name)).is_file() or shipped.read_bytes() != path.read_bytes()]
                 if differ:
                     wrong.append(f'{name}: the pack does not hold these as {folder.parent} converted them: ' + ', '.join(differ))

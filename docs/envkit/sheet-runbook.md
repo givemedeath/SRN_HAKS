@@ -817,7 +817,8 @@ follows the game set when `envkit placeables` registers the model again; a publi
 placed object holds only the row's number, and without the built model `envkit sounds --models <set>` sets it in the table), its catalog entry,
 its model and blueprint, the row, name and category the blueprint states, its place in the palette, catalog entries
 and pack files left over from a prop no longer in the set, and with `--built` every shipped file against its latest
-conversion. It writes nothing and fails where anything is wrong, and also where the standard palette is not in
+conversion (but not the model of a prop relit in the pack against a conversion made before lights were nodes, whose
+bytes it no longer is). It writes nothing and fails where anything is wrong, and also where the standard palette is not in
 `--palette-pack`, since no place in it could be checked.
 
 A prop that has not been published can be taken back:
@@ -841,8 +842,12 @@ the model (the report's `lightAt` and `lightNode`), and `placeables` gives its r
 nodes (2026-12-17), is refused until the prop is converted again, so that none ships in the air, dark, in an old colour or still lit: the node is in the compiled model, which is copied as it is. A prop
 already in the pack with no source to convert again takes its node from `envkit relight --work <fresh folder>
 [--models <game set>] [--model <name>]`, which compiles the pack's model again with the node and refuses one whose
-meshes come out changed. `envkit packed` reports a row of the set that names a light, a model without its node and
-an entry without `cast`.
+meshes come out changed or whose node comes back with another place, colour, radius or strength than it was given.
+It refuses a model two game sets light differently. `envkit packed` reports a row of the set that names a light, a
+model without its node, one whose node stands elsewhere or is of another hue than the set states (run `envkit
+relight` after changing a light in a set; two whites of different strength it cannot tell apart) and an entry
+without `cast`. A prop that casts a light is reached by script, so its blueprint is not static, whether or not it
+has lit faces.
 
 ## 6. The group and the lights in the client
 

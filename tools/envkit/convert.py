@@ -44,7 +44,7 @@ STAIR_STEEPEST = 1.2  # a built stair flight's most rise over its run (about 50 
 COIL, COIL_SIDES = 0.03, 10  # a built coil of barbed wire: its wire's thickness, metres (thicker than wire, to be seen from the yard), and the straight lengths to a turn
 TREAD, STRINGER, RAIL, POST = (0.04,), (0.05, 0.22), (0.045, 0.045), (0.045, 0.045)  # built stair members' sections, metres: tread thickness, stringer, rails, posts
 GLASS_COLOUR, GLASS_STRENGTH, GLASS_FLAT, GLASS_MOST, GLASS_PICTURE = (150, 170, 185), 0.25, 0.02, 8, 64  # a pane's colour and how much of it is added to what stands behind; metres its corners may stand off its plane; its most corners; its picture's width
-LIGHT_NEAR = 0.3  # metres a placeable's cast light may stand from the model: the game draws a flare where it stands
+LIGHT_NEAR = 0.3  # metres a placeable's cast light may stand from the model: further off it lights the ground from the air beside the lamp
 CLOSE_NEAR = 0.02  # how near one of the model's own vertices a closing face's stated corner lies, metres
 PLACING = ('lift', 'turn', 'signTilt', 'length', 'depth', 'level', 'square')  # what, with its height, places a model's parts: the boxes of a game set are on the model as lifted, turned, tilted, stretched and levelled, and as squared to the axes or left as it was built
 RETOUCHING = ('turn', 'length', 'depth', 'level', 'tone', 'recolour', 'paint', 'decal', 'press', 'board', 'copy', 'smooth', 'mesh', 'fence', 'frame', 'close', 'clear', 'inside', 'wheels', 'fill', 'built', 'move', 'glass', 'embers', 'square')  # what of a game set `shape` takes to turn, clear, close and retouch a model
@@ -1412,6 +1412,16 @@ def light_cast(light):
     return (red / peak, green / peak, blue / peak), round(peak * LIGHT_GAIN, 4), LIGHT_RADIUS
 
 
+def light_marks(light):
+    """(where, colour) of a light {colour, at} as a compiled model holds them: three floats each, as the compiler reads
+    them from `light_lines`. Every one of the 63 relit models holds both (2026-12-17), so a pack's model can be held
+    to its game set without decompiling it (`additions.packed`). A white is 1 1 1 whatever its strength, which this
+    does not tell apart; a light moved or of another hue it does."""
+    import struct
+    colour, _, _ = light_cast(light)
+    return (struct.pack('<3f', *(float(f'{float(value):.5f}') for value in light['at'])), struct.pack('<3f', *(float(f'{value:.3f}') for value in colour)))
+
+
 def light_lines(name, light):
     """A prop's cast light as a node of its model, as a tile's lamps are written (`tile.model_text`). A light named in
     the prop's row of the placeables table stays where its offset says however the prop is turned once the prop is
@@ -2767,8 +2777,10 @@ def lights(name, folder):
 
 def scripted(model):
     """Whether a script reaches a model of a game set as it stands: one with lit parts, put out by a swap of its
-    pictures, or with a fire, put out by its animation. Such a prop is placed not static, and its blueprint is made so."""
-    return bool(model.get('lit') or model.get('fire'))
+    pictures, or with a fire or a cast light, put out by its animation. Such a prop is placed not static, and its
+    blueprint is made so: a static one no `PlayAnimation` reaches, and its light would burn through a blackout
+    (review of PR 275, 2026-12-17; every light-casting prop till then had lit parts too)."""
+    return bool(model.get('lit') or model.get('fire') or (model.get('placeable') or {}).get('light'))
 
 
 def lights_script(name, target, on, halo=True, light=False, fire=False, glow=True):
@@ -2999,8 +3011,8 @@ def placeable(name, model, maps, folder, crunch, *, height, colour=1024, sign_ti
     folder = Path(folder); folder.mkdir(parents=True, exist_ok=True)
     made = shape(model, maps, height=height, colour=colour, sign_tilt=sign_tilt, **keywords)
     vertices, card = made['vertices'], made['card']; gap = light_gap(vertices, made['faces'], light['at']) if light else None
-    require(gap is None or gap <= LIGHT_NEAR, f'The light of {name} stands {gap or 0:.2f} metres from the model, and the game draws a flare where it stands, in the '
-            f'air beside the lamps: set it at a lamp\'s lens or inside the model (a beam, a housing), within {LIGHT_NEAR} metres')
+    require(gap is None or gap <= LIGHT_NEAR, f'The light of {name} stands {gap or 0:.2f} metres from the model, in the '
+            f'air beside the lamps, and lights the ground from there: set it at a lamp\'s lens or inside the model (a beam, a housing), within {LIGHT_NEAR} metres')
     for part in fire or []:
         away = light_gap(vertices, made['faces'], fire_values(part)[0])
         require(away <= LIGHT_NEAR, f'A fire of {name} burns {away:.2f} metres from the model, in the air: state it on the finished model, within {LIGHT_NEAR} metres '

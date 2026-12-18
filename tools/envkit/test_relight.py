@@ -135,7 +135,10 @@ class RelightTests(unittest.TestCase):
 
     def test_nothing_is_written_when_a_model_comes_out_changed_by_more_than_its_light(self):
         for back, why in ((lambda source: source.replace('2 1 3 1 2 1 3 1', '2 3 1 1 2 3 1 1'), 'came out changed by more than its light'),
-                          (lambda source: BACK, 'compiled without its light node')):
+                          (lambda source: BACK, 'compiled without its light node'),
+                          # the node is left out of that comparison, so what it says is held to what was written (review of PR 275)
+                          (lambda source: source.replace('position 0.00000 0.00000 1.00000', 'position 0 0 0', 1), 'compiled with a light of another position than it was given'),
+                          (lambda source: source.replace('  color 1.000 1.000 1.000\n', '', 1).replace('  radius 12\n', '  radius 5\n', 1), 'compiled with a light of another color, radius than it was given')):
             with tempfile.TemporaryDirectory() as folder:
                 repo, args = self.scratch(folder); one, two, three = self.tools(back); table = (repo / 'tables' / 'placeables.2da').read_bytes(); listed = (repo / 'docs' / 'catalog.json').read_bytes()
                 with one, two, three, contextlib.redirect_stdout(io.StringIO()), self.assertRaisesRegex(ValueError, why):
@@ -152,6 +155,11 @@ class RelightTests(unittest.TestCase):
             repo, args = self.scratch(folder)
             with self.assertRaisesRegex(ValueError, 'cast no light in the game sets given: ek_y'):
                 relight.command(Namespace(**{**vars(args), 'model': ['ek_y']}))
+            # Two sets that light one model differently: neither is taken for the other (review of PR 275).
+            other = repo / 'sets' / 'yard-game.json'; other.write_text((repo / 'sets' / 'shop-game.json').read_text(encoding='utf-8').replace('"colour": 1', '"colour": 31'), encoding='utf-8')
+            self.assertNotEqual(other.read_text(encoding='utf-8'), (repo / 'sets' / 'shop-game.json').read_text(encoding='utf-8'))
+            with self.assertRaisesRegex(ValueError, 'Two game sets state different lights for these: ek_x'):
+                relight.command(Namespace(**{**vars(args), 'models': [*args.models, str(other)]}))
             (repo / 'pack' / 'ek_x.mdl').unlink()
             with self.assertRaisesRegex(ValueError, 'Not models of pack with a row and a catalog entry: ek_x'):
                 relight.command(args)

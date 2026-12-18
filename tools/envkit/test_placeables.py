@@ -354,11 +354,27 @@ class WithdrawTests(unittest.TestCase):
             self.assertEqual(check(), [])
             # A cast light is a node of the model: a row that still names one, a model without its node and a catalog that does not say so are each told.
             lamp = placeables.lights(self.text, {'ek_c': {'colour': 3, 'at': [0, 0, 1]}}); self.assertEqual(placeables.lit(lamp), {'ek_c': '3'})
+            twice = placeables.register(lamp, [{'model': 'ek_c', 'label': 'Again', 'sound': None, 'light': {'colour': 5, 'at': [0, 0, 1]}}], again=True)[0]
+            self.assertEqual(placeables.lit(twice), {'ek_c': '3'})  # a model's first row, as `rows` and `listed` take it
             self.assertEqual(additions.packed(models, 'sets/shop.json', lamp, data, pack, read=read, palette=listing, own='ek_'),
                              ['ek_c: row 10 names a light (3): a light is a node of the model, and its row names none (envkit relight)'])
             models['ek_c']['placeable']['light'] = {'colour': 3, 'at': [0, 0, 1]}; entry = next(one for one in data['placeables'] if one['model'] == 'ek_c'); bare = (pack / 'ek_c.mdl').read_bytes()
             self.assertEqual(check(), ['ek_c: its model in props has no light node and the game set states a light (envkit relight, or convert it again)', 'ek_c: the catalog says it casts None, not ek_c_l0'])
-            (pack / 'ek_c.mdl').write_bytes(bare + b'ek_c_l0'); entry['cast'] = 'ek_c_l0'; self.assertEqual(check(), [])
+            where, colour = convert.light_marks(models['ek_c']['placeable']['light'])
+            (pack / 'ek_c.mdl').write_bytes(bare + b'ek_c_l0' + where + b'--' + colour); entry['cast'] = 'ek_c_l0'; self.assertEqual(check(), [])
+            # The node's name does not say which light it is: one moved or recoloured in the set since is told too (review of PR 275).
+            models['ek_c']['placeable']['light'] = {'colour': 31, 'at': [0, 0.5, 1]}
+            self.assertEqual(check(), ['ek_c: its model in props casts a light of another place and colour than the game set states (envkit relight, or convert it again)'])
+            models['ek_c']['placeable']['light'] = {'colour': 2, 'at': [0, 0, 1.25]}  # another white is 1 1 1 too: only its place tells
+            self.assertEqual(check(), ['ek_c: its model in props casts a light of another place than the game set states (envkit relight, or convert it again)'])
+            models['ek_c']['placeable']['light'] = {'colour': 3, 'at': [0, 0, 1]}
+            # A model relit in the pack is no longer the bytes of a conversion made before lights were nodes; one converted since is held to its bytes.
+            older = repo / 'older' / 'ek_c'; (older / 'compiled').mkdir(parents=True); (older / 'source').mkdir(); (older / 'compiled' / 'ek_c.mdl').write_bytes(bare)
+            (older / 'source' / 'ek_c.pwk').write_bytes(b'another'); (older / 'report.json').write_text(json.dumps({'lightAt': [0.0, 0.0, 1.0]}), encoding='utf-8'); shipped = (pack / 'ek_c.pwk').read_bytes() if (pack / 'ek_c.pwk').is_file() else None
+            told = [line for line in check(built=[repo / 'older']) if line.startswith('ek_c:')]
+            self.assertEqual(told, ['ek_c: the pack does not hold these as ' + str(repo / 'older') + ' converted them: ek_c.pwk'])
+            (older / 'report.json').write_text(json.dumps({'lightAt': [0.0, 0.0, 1.0], 'lightNode': 'ek_c_l0', 'lightColour': 3}), encoding='utf-8')
+            self.assertEqual([line for line in check(built=[repo / 'older']) if line.startswith('ek_c:')], ['ek_c: the pack does not hold these as ' + str(repo / 'older') + ' converted them: ek_c.mdl, ek_c.pwk'])
             del models['ek_c']['placeable']['light']
             self.assertEqual(check(), ['ek_c: its model in props has a light node and the game set states no light (convert it again)', 'ek_c: the catalog says it casts ek_c_l0, not None'])
             (pack / 'ek_c.mdl').write_bytes(bare); del entry['cast']; self.assertEqual(check(), [])

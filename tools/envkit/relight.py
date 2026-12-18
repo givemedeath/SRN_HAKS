@@ -96,6 +96,13 @@ def relight(name, light, model, work, tool=None):
     source = work / 'source' / f'{name}.mdl'; source.parent.mkdir(parents=True, exist_ok=True); source.write_text(convert.relit(text, name, light), encoding='cp1252', newline='\n')
     made = convert.compile_placeable(source, work / 'compiled')[0]; after = meshes(decompiled(made, work / 'after' / f'{name}.mdl', tool))
     require(after.get(node, {}).get('kind') == 'light', f'{name} compiled without its light node')
+    # The node is left out of the comparison below, so what it says is held to what was written here: a light that
+    # came back at the model's origin or without its colour would otherwise pass (review of PR 275, 2026-12-17).
+    (red, green, blue), multiplier, radius = convert.light_cast(light)
+    wanted = {'position': [float(value) for value in light['at']], 'color': [red, green, blue], 'radius': [radius], 'multiplier': [multiplier]}
+    numbers = lambda said: [float(word) for word in said.split()] if re.fullmatch(r'[-+0-9.eE \t]+', said) else []
+    off = [key for key, values in wanted.items() if len(got := numbers(after[node]['said'].get(key, ''))) != len(values) or any(abs(a - b) > 2e-3 for a, b in zip(got, values))]
+    require(not off, f'{name} compiled with a light of another ' + ', '.join(off) + ' than it was given')
     wrong = differences(before, after, added=[node]); require(not wrong, f'{name} came out changed by more than its light: ' + '; '.join(wrong[:6]))
     return made, {'node': node, 'meshes': sum(1 for one in after.values() if one['triangles']), 'triangles': sum(sum(one['triangles'].values()) for one in after.values()), 'had': had}
 
@@ -110,7 +117,12 @@ def command(args):
     require(pack.is_dir() and table.is_file() and record.is_file(), 'The pack, the table or the additions catalog is missing')
     require(not work.exists() or not any(work.iterdir()), f'{work} holds files already: the work is done in a fresh folder')
     sets = [Path(path) for path in args.models] or sorted(Path(__file__).with_name('sets').glob('*-game.json'))
-    lights = {name: model['placeable']['light'] for path in sets for name, model in convert.load_models(path).items() if (model.get('placeable') or {}).get('light')}
+    lights, split = {}, set()
+    for path in sets:
+        for name, model in convert.load_models(path).items():
+            if (model.get('placeable') or {}).get('light'):
+                split |= {name} if lights.setdefault(name, model['placeable']['light']) != model['placeable']['light'] else set()
+    require(not split, 'Two game sets state different lights for these: ' + ', '.join(sorted(split)))
     unknown = sorted(set(args.model) - set(lights)); require(not unknown, 'These cast no light in the game sets given: ' + ', '.join(unknown))
     chosen = {name: light for name, light in lights.items() if not args.model or name in args.model}; require(chosen, 'No model that casts a light')
     data = catalog.load(record); entries = {entry['model']: entry for entry in data['placeables']}; text = table.read_bytes().decode('cp1252'); rows = placeables.rows(text)

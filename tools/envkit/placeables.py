@@ -68,7 +68,9 @@ def light_values(light):
     """The four light values of a row: a light {colour, at} gives its row of lightcolor.2da and where it stands from
     the object's origin, in metres (x, y, z); None gives none (`****`). A row that names a light colour makes the game
     light what stands round the object, as the stock lamp post's does; `SetPlaceableIllumination` and
-    `RecomputeStaticLighting` put it out and back on."""
+    `RecomputeStaticLighting` put it out and back on. The kit's own props cast theirs from a node of the model since
+    2026-12-17 (`convert.light_lines`) and their rows name none: a row's light is still written for a fixture's
+    throwaway table, and read to tell a row that names one (`lit`)."""
     if light is None:
         return ['****'] * 4
     require(isinstance(light, dict) and set(light) == {'colour', 'at'} and type(light['colour']) is int and light['colour'] in LIGHT_COLOURS
@@ -78,8 +80,8 @@ def light_values(light):
 
 
 def lights(text, wanted):
-    """(text) with the light values of each model's own row ({model: light or None}) set as given: a model converted
-    again keeps its row, and its light follows the game set. Nothing else of the table changes."""
+    """(text) with the light values of each model's own row ({model: light or None}) set as given. The kit clears
+    them with None: a prop's light is a node of its model (`convert.light_lines`). Nothing else of the table changes."""
     return _set(text, wanted, LIGHT, light_values, 'These have no row to light: ')
 
 
@@ -114,8 +116,13 @@ def _laid(spans, values, width):
 
 
 def lit(text):
-    """{model: its row's LightColor} of every row in the table that names a light."""
-    return {tokens[3].lower(): tokens[4] for tokens in _read(text) if len(tokens) > 4 and tokens[4] != '****'}
+    """{model: its row's LightColor} of every row in the table that names a light: the first such row of a model, as
+    `rows` and `listed` take a model's first."""
+    found = {}
+    for tokens in _read(text):
+        if len(tokens) > 4 and tokens[4] != '****':
+            found.setdefault(tokens[3].lower(), tokens[4])
+    return found
 
 
 def sounds(text):

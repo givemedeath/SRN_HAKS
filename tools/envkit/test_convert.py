@@ -1352,6 +1352,8 @@ class GhostRidersTests(unittest.TestCase):
         self.assertIn('embers', convert.RETOUCHING); self.assertIn('embers', convert.MEASURED)
         # A prop a script reaches is placed not static, and its blueprint made so: one with lit parts, and one with a fire.
         self.assertEqual([convert.scripted(one) for one in (good, {**good, 'fire': [{'at': [0, 0, 0.9], 'width': 0.4}]}, {**good, 'lit': [{'box': [[0, 0, 0], [1, 1, 1]]}]})], [False, True, True])
+        self.assertTrue(convert.scripted({**good, 'placeable': {'label': 'Lamp', 'light': {'colour': 3, 'at': [0, 0, 1]}}}))  # a cast light is put out by the model's animation, which reaches no static object (review of PR 275)
+        self.assertFalse(convert.scripted({**good, 'placeable': {'label': 'Bin'}}))
         self.assertIsNone(convert.place({'vertices': np.zeros((3, 3)), 'normals': np.zeros((3, 3)), 'placed': object()}, [1, 2, 0])['placed'])  # a map of where it stood is not carried along
         group = {'ground': 'pavement', 'group': 'G', 'label': 'G', 'sets': {'dgt04': 'Concrete'}}
         for change, said in (({'embers': [{'at': [0, 0, 0.8]}]}, 'A bed of embers is'), ({'embers': [{'at': [0, 0, 0.8], 'radius': 0.7}]}, 'its lumps grow with it'),

@@ -302,6 +302,7 @@ def command_cut(args):
     from . import drawing
     source = Path(args.picture); require(source.is_file(), f'No picture at {source}'); kind = 'dark' if args.dark else 'open'
     target = _version(source.with_name(args.name or drawing.new_name(source.name, kind)))
+    require(target.suffix.lower() == '.png', f'The new picture is a PNG, as the drawing is: {target.name}')  # another format loses the see-through gaps, or blurs a dark one
     regions = [[float(value) for value in region.split(',')] for region in args.region]
     with Image.open(source) as image:
         made, told = drawing.cut(image, kind, regions or None, args.least)
