@@ -125,6 +125,50 @@ class HemLineTest(unittest.TestCase):
         self.assertTrue((tailor.one_line(self.f, role)[:6] == CAP).all())
 
 
+class SlimTest(unittest.TestCase):
+    """A Troll's sleeves are cut slimmer than his arms (`tailor.sleeves_slimmed`)."""
+
+    def sleeve(self):
+        # an upper arm 0.5 m long hanging from the origin: a barrel 13 cm round at the shoulder, 14 in the middle,
+        # 8 at its hem at 0.9 of the way down, with 5 cm of bare arm below it; its head runs 5 cm up into the chest
+        rows, around = np.linspace(0.05, -0.5, 23), 16
+        angle = np.arange(around) * 2 * np.pi / around
+        way = np.clip(-rows / 0.5, 0.0, 1.0)
+        radius = np.interp(way, [0.0, 0.4, 0.9, 1.0], [0.13, 0.14, 0.08, 0.07])
+        vertices = np.array([[0.3 + r * np.cos(a), r * np.sin(a), z] for z, r in zip(rows, radius) for a in angle])
+        faces = np.array([[i * around + j, i * around + (j + 1) % around, (i + 1) * around + j] for i in range(len(rows) - 1) for j in range(around)]
+                         + [[i * around + (j + 1) % around, (i + 1) * around + (j + 1) % around, (i + 1) * around + j] for i in range(len(rows) - 1) for j in range(around)])
+        low = vertices[faces].mean(axis=1)[:, 2] < -0.45
+        role = np.where(low, tailor.ROLES.index('skin'), tailor.ROLES.index('shell'))
+        frame = lambda z: np.array([[1.0, 0, 0, 0.3], [0, 1, 0, 0], [0, 0, 1, z], [0, 0, 0, 1]])
+        return {'v': vertices, 'f': faces, 'role': role}, {'rbicep_g': frame(0.0), 'rforearm_g': frame(-0.5)}, rows, radius
+
+    def test_a_trolls_sleeve_is_a_tube_from_a_capped_top_down_to_where_the_arm_is_narrower(self):
+        part, bones, rows, radius = self.sleeve()
+        before = part['v'].copy()
+        kept = tailor.sleeves_slimmed({'bicepr': part}, bones, 'pmg2')
+        after = np.hypot(part['v'][:, 0] - 0.3, part['v'][:, 1]).reshape(len(rows), -1).mean(axis=1)
+        way = -rows / 0.5
+        top = tailor.SLIM['g'][0] * 0.5  # 10.75 cm, under the arm's own 13
+        self.assertAlmostEqual(after[np.argmin(np.abs(way))], top, delta=0.004)
+        middle = np.argmin(np.abs(way - 0.4))
+        self.assertAlmostEqual(after[middle], top, delta=0.004)  # no wider than its top: no barrel
+        self.assertLess(after[middle], 0.8 * radius[middle])
+        low = np.argmin(np.abs(way - 0.8))
+        self.assertAlmostEqual(after[low], radius[low], delta=0.002)  # where the arm is narrower the sleeve lies on it as before
+        self.assertTrue((np.diff(after[(way >= 0) & (way <= 0.9)]) < 2e-3).all())  # and it only narrows downward, to 2 mm: no shelf
+        np.testing.assert_allclose(part['v'][way.repeat(16) >= 0.9], before[way.repeat(16) >= 0.9], atol=1e-9)  # the hem and the bare arm stay
+        np.testing.assert_allclose(part['v'][:, 2], before[:, 2], atol=1e-9)  # drawn in level, not along the arm
+        self.assertLess(kept['r'], 0.8)
+
+    def test_the_other_bodies_sleeves_are_left(self):
+        for body in ('pmh0', 'pfh2', 'pmd2', 'pmo2', 'pfe0'):
+            part, bones, _, _ = self.sleeve()
+            before = part['v'].copy()
+            self.assertEqual(tailor.sleeves_slimmed({'bicepr': part}, bones, body), {})
+            np.testing.assert_array_equal(part['v'], before)
+
+
 class YokeTest(unittest.TestCase):
     def test_metres_to_a_hull_along_a_normal(self):
         planes = np.array([[1.0, 0, 0], [-1, 0, 0], [0, 1, 0], [0, -1, 0], [0, 0, 1], [0, 0, -1]])

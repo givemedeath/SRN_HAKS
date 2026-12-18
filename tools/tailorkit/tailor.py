@@ -2471,6 +2471,62 @@ def worn_parts(parts):
                     **({'skin': part['role'] == ROLES.index('skin')} if 'skin_uv' in part else {})} for token, part in parts.items()}
 
 
+SLIM = {'g': (0.215, 20, 0.03)}  # (`sleeves_slimmed`) by the body's race letter: of the upper arm's length, the mean radius a sleeve
+# is cut to at the most (a Human male's upper arm is 0.21 of its length round the shoulder, a Troll male's 0.26, bare);
+# rings the sleeve is read in from its shoulder joint to its hem; of the arm's length either side of a ring it is read
+# over. The Trolls alone (user, 2026-12-17: "some of the chests and upper arms look like balloons. is that the troll?",
+# then "Slim the Troll first"): the other bodies' sleeves stay as they were approved.
+
+
+def sleeves_slimmed(parts, bones, body, slim=None):
+    """Each upper-arm part of `parts` cut slimmer than the arm it stands for, in place, where the body's race has such
+    a cut (`SLIM`): a Troll's upper arm is a barrel 27 cm across from shoulder to mid arm, and cloth held 1.5 cm off it
+    all round read as a balloon. The sleeve is cut as a tube: no ring of it, from the shoulder joint to its hem, is
+    wider than `slim[0]` of the arm's length, each wider one drawn in about its own middle; where the arm itself is
+    narrower, toward the hem, the sleeve lies on it as before, and its hem keeps its place. The sleeve's head in the
+    chest goes with its top ring. (Drawn in to a straight taper from its top to its hem, a female Troll's sleeve was
+    pinched to 0.6 of her arm under a shoulder left standing as a ball: her arm is narrow at the joint and widens
+    below it.) A sleeve replaces the body's upper arm, so nothing shows through one cut inside it. Returns the least
+    share of its girth each sleeve kept, by side (nothing for a body with no such cut)."""
+    slim = SLIM.get(body[2:3]) if slim is None else slim
+    kept = {}
+    if slim is None:
+        return kept
+    cloth, bare = [ROLES.index(name) for name in ('shell', 'cuff', 'hem')], ROLES.index('skin')
+    for side in 'lr':
+        part = parts.get('bicep' + side)
+        if part is None or side + 'bicep_g' not in bones or side + 'forearm_g' not in bones:
+            continue
+        top, elbow = (np.asarray(bones[side + name], float)[:3, 3] for name in ('bicep_g', 'forearm_g'))
+        length = float(np.linalg.norm(elbow - top))
+        axis = (elbow - top) / length
+        vertices = np.asarray(part['v'], float)
+        along = (vertices - top) @ axis
+        flat = (vertices - top) - np.outer(along, axis)
+        along = along / length
+        seen = np.unique(np.asarray(part['f'])[np.isin(part['role'], cloth)])
+        if not len(seen):
+            continue
+        hem = float(along[seen].max())
+        # read with what closes it in the chest's shade: the cloth that is seen does not go all the way round the top
+        worn = np.unique(np.asarray(part['f'])[np.asarray(part['role']) != bare])
+        at = np.linspace(0.0, hem, slim[1] + 1)
+        middle, girth = np.zeros((len(at), 3)), np.zeros(len(at))
+        for index, place in enumerate(at):
+            ring = worn[(np.abs(along[worn] - place) < slim[2]) & (along[worn] >= 0.0)]  # not its head: closing in, it read the top thin
+            if len(ring) < 3:  # a gap in the sleeve's rows: read from its nearest points
+                ring = worn[np.argsort(np.abs(along[worn] - place))[:8]]
+            middle[index] = flat[ring].mean(axis=0)
+            girth[index] = np.linalg.norm(flat[ring] - middle[index], axis=1).mean()
+        share = np.minimum(1.0, slim[0] * length / np.maximum(girth, 1e-9))
+        share[-1] = 1.0  # the hem as it lies on the arm
+        mine = np.where(along <= hem, np.interp(np.clip(along, 0.0, hem), at, share), 1.0)
+        centre = np.stack([np.interp(np.clip(along, 0.0, hem), at, middle[:, k]) for k in range(3)], axis=1)
+        part['v'] = np.where((along <= hem)[:, None], top + np.outer(along * length, axis) + centre + mine[:, None] * (flat - centre), vertices)
+        kept[side] = round(float(share.min()), 3)
+    return kept
+
+
 def held_to_contract(parts, bones, body, contract, tier=None, joints=None):
     """`parts` with every end the seam gate measures (`bake.ends`) brought to it as the gate reads it: an over end's
     section `bake.INSIDE` short of its plane out to the envelope, an under end's at the plane in to it, by what it falls
@@ -2796,6 +2852,9 @@ def run(output, body_pack, body_textures, number, xatlas, *, body='pmh0', game=N
         notes['tidied'] = {token: tidied(parts[token]) for token in ('chest', 'pelvis')}
         seat = (parts['pelvis']['v'], parts['pelvis']['f'])  # and each thigh's top is under the seat (`drawn_under`)
         notes['drawn under'] = {token: drawn_under(parts[token], seat, *seams.plane(bones, 'hip', token[-1])) for token in ('legl', 'legr')}
+    slimmed = sleeves_slimmed(parts, bones, body)  # after the cloth fell: let fall over the body's own arm, a slimmer sleeve was pushed out again
+    if slimmed:
+        notes['slimmed'] = slimmed
     notes['held'] = held_to_contract(parts, bones, body, contract)  # every end as the seam gate reads it, last
     marks = {**landmarks(bones), 'shirt': shirt_cut, 'forearms': garments['forearms'] if garments['forearms']['kind'] != 'bare' else None,
              'trousers': garments['trousers'], 'feet': garments['feet']}

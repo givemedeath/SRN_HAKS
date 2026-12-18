@@ -95,6 +95,32 @@ class JacketTest(unittest.TestCase):
         front = np.abs(np.cos(angle)) < 0.5
         np.testing.assert_allclose(out[front], vertices[front])  # front and back hang as they were
 
+    def test_a_trolls_smooth_cut_is_closed_in_all_round_and_hangs_plumb_below_what_holds_it_out(self):
+        frame = lambda x, z: np.array([[1, 0, 0, x], [0, 1, 0, 0], [0, 0, 1, z], [0, 0, 0, 1]], float)
+        frames = {'torso_g': frame(0.0, 0.3), 'neck_g': frame(0.0, 0.8)}
+        vertices, faces = tube(rings=25, around=24, radius=0.4, height=0.6)
+        # under it a chest 0.15 m round that stands out to 0.25 m from 0.4 m up (the shoulder blades, all round), to
+        # 0.2 m from 0.1 to 0.2 m up (the seat), and ends thin
+        cv, cf = tube(rings=25, around=48, radius=0.15, height=0.6)
+        cv[cv[:, 2] >= 0.4, :2] *= 0.25 / 0.15
+        cv[(cv[:, 2] >= 0.1) & (cv[:, 2] <= 0.2), :2] *= 0.2 / 0.15
+        on_arm = np.zeros(len(vertices))
+        on_arm[np.arctan2(vertices[:, 1], vertices[:, 0]) > 3.0] = 1.0  # a strip of it is a sleeve's
+        out = jacket.closed_in(vertices, faces, frames, {'chest': (cv, cf)}, on_arm, (0.03, 0.10))
+        radius = np.hypot(out[:, 0], out[:, 1])
+        trunk = (on_arm < 0.3) & (np.abs(np.arctan2(vertices[:, 1], vertices[:, 0])) < 2.5)
+        upper = trunk & (vertices[:, 2] > 0.42) & (vertices[:, 2] < 0.55)
+        np.testing.assert_allclose(radius[upper], 0.28, atol=0.015)  # front, back and sides alike: the chest and the room
+        below = trunk & (vertices[:, 2] < 0.35)
+        np.testing.assert_allclose(radius[below], 0.28, atol=0.015)  # plumb past the waist, the seat and the hem: laid into none
+        np.testing.assert_allclose(out[on_arm > 0.5], vertices[on_arm > 0.5])  # the sleeve is left
+        inside = jacket.closed_in(0.5 * vertices * [1, 1, 2], faces, frames, {'chest': (cv, cf)}, on_arm, (0.03, 0.10))
+        np.testing.assert_allclose(inside, 0.5 * vertices * [1, 1, 2])  # nearer than that already, it is not set out
+
+    def test_only_a_trolls_blazer_is_closed_in(self):
+        self.assertEqual(sorted(jacket.KINDS['blazer']['fit']), ['g'])
+        self.assertIsNone(jacket.KINDS['puffer jacket']['fit'])
+
     def test_a_point_weighted_to_an_arm_far_off_it_takes_the_trunks_weights(self):
         frame = lambda x, z: np.array([[1, 0, 0, x], [0, 1, 0, 0], [0, 0, 1, z], [0, 0, 0, 1]], float)
         frames = {'lbicep_g': frame(-0.2, 1.0), 'lforearm_g': frame(-0.2, 0.7), 'lhand_g': frame(-0.2, 0.45),

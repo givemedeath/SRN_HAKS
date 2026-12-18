@@ -190,8 +190,13 @@ PRESSED = (16, 0.5, -0.53)  # (`pressed`) rounds a smooth cut's trunk is evened,
 # its size: without a puffer's rows the fit's facets showed as a crumpled lapel by the shoulder (pfh0 client, 2026-12-17)
 SKIRT = (0.03, 0.09)  # (`skirted`) metres above and below the waist over which a smooth cut's trunk passes from the chest to the
 # hips: the whole trunk on the chest, its hem stood a hand off the seat sitting (the chest leans back, the hips forward)
-KINDS = {'puffer jacket': {'puff': PUFF, 'open': OPEN, 'collar': None, 'press': None, 'skirt': None, 'channels': ('cloth1', 'cloth2', 'metal1')},
-         'blazer': {'puff': (0.004, 0.0), 'open': (0.075, 0.10), 'collar': COLLAR_FLAT, 'press': PRESSED, 'skirt': SKIRT,
+FITTED = {'g': (0.03, 0.10)}  # (`closed_in`) by the body's race letter, a smooth cut's trunk: metres it stands outside the
+# shirt and trousers at the most all round, where they hold it out, and metres below the neck it is eased in over.
+# The Trolls alone (user, 2026-12-17: "some of the chests and upper arms look like balloons. is that the troll?", then
+# "Slim the Troll first"): sized round the chest's depth, the donor's back stood 15 to 18 cm behind a Troll's shirt
+# from the hem to the collar, a smooth barrel; the other bodies' blazers stay as approved.
+KINDS = {'puffer jacket': {'puff': PUFF, 'open': OPEN, 'collar': None, 'press': None, 'skirt': None, 'fit': None, 'channels': ('cloth1', 'cloth2', 'metal1')},
+         'blazer': {'puff': (0.004, 0.0), 'open': (0.075, 0.10), 'collar': COLLAR_FLAT, 'press': PRESSED, 'skirt': SKIRT, 'fit': FITTED,
                     'channels': ('cloth1', 'cloth2', 'leather1')}}
 
 
@@ -793,6 +798,36 @@ def sides_in(vertices, faces, frames, parts, on_arm, room=SIDE_ROOM):
     side = np.clip((np.abs(np.cos(angle)) - room[2]) / (1.0 - room[2]), 0.0, 1.0)
     ease = np.clip((top - vertices[:, 2]) / room[1], 0.0, 1.0)
     share = side * ease * (on_arm < 0.3) * (there > 0)
+    target = np.where(radius > there + room[0], there + room[0], radius)
+    scale = (radius + share * (target - radius)) / np.maximum(radius, 1e-9)
+    moved = share * (radius - target) > 1e-6
+    vertices[:, :2] = torso[:2] + rel * scale[:, None]
+    return evened(vertices, faces, 4, 0.4, keep=~moved | (on_arm >= 0.3)) if moved.any() else vertices
+
+
+def closed_in(vertices, faces, frames, parts, on_arm, room):
+    """The trunk drawn in all round, front and back as well as its sides (`sides_in` leaves those to hang over an
+    apron's bib), to `room[0]` outside the outfit's chest and pelvis (`parts`, in the rest `frames`) round the upright
+    line through the torso, direction by direction and per height, as cloth hangs: plumb below whatever holds it out
+    above, so it falls from the shoulder blades and the bust past the waist and the seat and is laid into neither
+    (let in 0.3 m a metre below them, a female Troll's blazer was dented at the waist as she walked; spanned straight
+    from the blades to the pelvis' lowest reach, its hem clung to the seat and stood in spikes between the legs:
+    pfg2 client, 2026-12-17). Eased in over `room[1]` below the neck; the sleeves are left, and nothing is set out."""
+    from scipy.ndimage import maximum_filter
+    vertices = np.array(vertices, float)
+    torso = np.asarray(frames['torso_g'], float)[:3, 3]
+    reach, bottom = robe.round_outside(parts, [name for name in ('chest', 'pelvis') if name in parts], torso)
+    reach = maximum_filter(reach, size=(11, 5), mode='wrap')  # 5 degrees and 1 cm each way: sampled faces leave gaps
+    reach = np.maximum.accumulate(reach[:, ::-1], axis=1)[:, ::-1]  # plumb below what stands out above
+    top = float(np.asarray(frames['neck_g'], float)[2, 3]) if 'neck_g' in frames else bottom + reach.shape[1] * robe.ROUND_STEP[1]
+    rel = vertices[:, :2] - torso[:2]
+    radius = np.linalg.norm(rel, axis=1)
+    turn = ((np.arctan2(rel[:, 1], rel[:, 0]) + np.pi) / robe.ROUND_STEP[0]).astype(int).clip(0, reach.shape[0] - 1)
+    level = ((vertices[:, 2] - bottom) / robe.ROUND_STEP[1]).astype(int)
+    there = np.zeros(len(vertices))
+    within = (level >= 0) & (level < reach.shape[1])
+    there[within] = reach[turn[within], level[within]]
+    share = np.clip((top - vertices[:, 2]) / room[1], 0.0, 1.0) * (on_arm < 0.3) * (there > 0)
     target = np.where(radius > there + room[0], there + room[0], radius)
     scale = (radius + share * (target - radius)) / np.maximum(radius, 1e-9)
     moved = share * (radius - target) > 1e-6
@@ -1871,6 +1906,9 @@ def made(base_mesh, body_pack, body, outfit=None, open_front=False, *, folders, 
     drawn = cuffed(fitted, frames, arms)
     surface = boxed(drawn, faces, frames, np.maximum(arms['l'], arms['r']))
     surface = sides_in(surface, faces, frames, under, np.maximum(arms['l'], arms['r']))
+    fit = (cut_as['fit'] or {}).get(body[2:3])
+    if fit is not None:
+        surface = closed_in(surface, faces, frames, under, np.maximum(arms['l'], arms['r']), fit)
     surface = shoulders_in(surface, frames, bones, matrix, bind)
     surface = levelled(surface, faces, torso, np.maximum(arms['l'], arms['r']))
     if cut_as['collar'] is not None:
