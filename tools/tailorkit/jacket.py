@@ -1224,7 +1224,6 @@ def collar_flat(vertices, trunk, flat=COLLAR_FLAT):
     `flat[1]` of its height over where it leaves the shoulders, so a shirt's collar shows over it as over a suit
     jacket's. (vertices, metres its top came down)."""
     vertices = np.array(vertices, float)
-    stand = trunk & (collar_mark(vertices, trunk) < flat[0]) & (vertices[:, 2] > vertices[trunk, 2].max() - 0.12)
     z = vertices[:, 2]
     top = float(z[trunk].max())
     rim = vertices[trunk & (z > top - COLLAR_TOP)]

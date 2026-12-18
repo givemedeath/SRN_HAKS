@@ -110,14 +110,16 @@ def made(bones, worn, pieces=PIECES, towel=None, dress=False):
     for a, b in zip(numbered, numbered[1:] + numbered[:1]):
         faces += [(a[(i + 1) % AROUND], b[i], a[i]) for i in range(AROUND)] + [(a[(i + 1) % AROUND], b[(i + 1) % AROUND], b[i]) for i in range(AROUND)]
     _wound(build, faces, 'strap')
-    at_radius = lambda a: float(np.interp(a % (2 * np.pi), np.append(angle, 2 * np.pi), np.append(radius, radius[0]))) + thick
+    under = lambda a: float(np.interp(a % (2 * np.pi), np.append(angle, 2 * np.pi), np.append(radius, radius[0])))  # the strap's inside
+    at_radius = lambda a: under(a) + thick
     marks = {'centre': centre, 'bottom': bottom, 'boxes': {}}
     if dress:
-        wide, tall, thick, _ = BUCKLE
+        wide, tall, deep, _ = BUCKLE  # its depth by its own name: as `thick` it was the strap's too, for all that hangs on it after
         frame = _frame(0.0)
-        corner = centre + (at_radius(0.0) - 0.001) * frame['out'] - frame['right'] * wide / 2 + frame['up'] * tall / 2  # a box hangs down from its corner
-        _boxed(build, corner, frame, (wide, tall, thick), 0.002, 'buckle')
-        marks['buckle'] = (frame, corner, np.array([wide, tall, thick]))
+        # a box hangs down from its corner; its back 1 mm off the strap's face, as the office worker's is published
+        corner = centre + (under(0.0) + deep - 0.001) * frame['out'] - frame['right'] * wide / 2 + frame['up'] * tall / 2
+        _boxed(build, corner, frame, (wide, tall, deep), 0.002, 'buckle')
+        marks['buckle'] = (frame, corner, np.array([wide, tall, deep]))
     # the reader's pouch and its flap; the pack on the right hip and its flap
     for name, at, size, flap, bevel in (('reader', READER[0], READER[1], READER[2], 0.008), ('pack', PACK_AT, PACK, FLAP, PACK_BEVEL)) if 'reader' in pieces else ():
         frame = _frame(at)

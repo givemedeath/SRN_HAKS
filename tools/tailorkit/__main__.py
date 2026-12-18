@@ -26,9 +26,15 @@ def command_build(args):
 
 def command_jacket(args):
     from . import jacket
+    from tools.armorkit.registry import require
+    model, over_number = args.model, args.over_number
+    if args.kind == 'puffer jacket':  # the street vendor's, as it has always been built
+        model, over_number = model or 'street-vendor', over_number or 4020
+    require(model is not None, f'A {args.kind} is of an outfit: name it (--model), or its records are the street vendor\'s')
+    require(args.over is None or over_number is not None, f'A {args.kind} is fitted over its own outfit\'s parts: give their number (--over-number)')
     record = jacket.write(layout_library(args.xatlas), args.output, args.body_pack, args.body, args.number, args.donor,
-                          outfit=None if args.over is None else (args.over, args.over_number), wear=args.wear, open_front=args.open,
-                          folders=args.animations, kind=args.kind, model=args.model)
+                          outfit=None if args.over is None else (args.over, over_number), wear=args.wear, open_front=args.open,
+                          folders=args.animations, kind=args.kind, model=model)
     print(json.dumps({'body': args.body, 'models': record['models'], 'triangles': record['triangles'], 'gates': record['gates']}))
     if not record['gates']['passed']:
         raise SystemExit(1)
@@ -69,11 +75,11 @@ def main(argv=None):
     p.add_argument('--xatlas', required=True, help='folder holding the layout library (from the local runtime binding)')
     p.add_argument('--donor', required=True, help="SWLOR's pmh0_robe221.mdl (sw_pt_robe), the ASCII coat it is shaped from")
     p.add_argument('--over', help="folder of the outfit's compiled parts it is fitted over (the vendor build's resources)")
-    p.add_argument('--over-number', type=int, default=4020, help='their part number')
+    p.add_argument('--over-number', type=int, help="their part number (the puffer jacket's default: 4020)")
     p.add_argument('--wear', type=float, default=0.5)
     p.add_argument('--open', action='store_true', help='worn open: its front cut away and lined (robe 4021), the shirt showing')
     p.add_argument('--kind', default='puffer jacket', choices=('puffer jacket', 'blazer'), help="its cut (default the puffer jacket; a blazer is the office worker's, robe 5010)")
-    p.add_argument('--model', default='street-vendor', help="the outfit it is of, in its records (default street-vendor)")
+    p.add_argument('--model', help="the outfit it is of, in its records (the puffer jacket's default: street-vendor)")
     p.add_argument('--animations', action='append', required=True, help="folder of the base game's animation models (the jacket is rested standing); repeat for each")
     p.set_defaults(handler=command_jacket)
     p = commands.add_parser('ledger', help="write the record of an outfit's builds for armorkit's publish --record")

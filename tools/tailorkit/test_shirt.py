@@ -146,10 +146,10 @@ class SlimTest(unittest.TestCase):
     def test_a_trolls_sleeve_is_a_tube_from_a_capped_top_down_to_where_the_arm_is_narrower(self):
         part, bones, rows, radius = self.sleeve()
         before = part['v'].copy()
-        kept = tailor.sleeves_slimmed({'bicepr': part}, bones, 'pmg2')
+        kept = tailor.sleeves_slimmed({'bicepr': part}, bones, 'pmg2', 'dress shirt')
         after = np.hypot(part['v'][:, 0] - 0.3, part['v'][:, 1]).reshape(len(rows), -1).mean(axis=1)
         way = -rows / 0.5
-        top = tailor.SLIM['g'][0] * 0.5  # 10.75 cm, under the arm's own 13
+        top = tailor.SLIM['dress shirt']['g'][0] * 0.5  # 10.75 cm, under the arm's own 13
         self.assertAlmostEqual(after[np.argmin(np.abs(way))], top, delta=0.004)
         middle = np.argmin(np.abs(way - 0.4))
         self.assertAlmostEqual(after[middle], top, delta=0.004)  # no wider than its top: no barrel
@@ -165,8 +165,17 @@ class SlimTest(unittest.TestCase):
         for body in ('pmh0', 'pfh2', 'pmd2', 'pmo2', 'pfe0'):
             part, bones, _, _ = self.sleeve()
             before = part['v'].copy()
-            self.assertEqual(tailor.sleeves_slimmed({'bicepr': part}, bones, body), {})
+            self.assertEqual(tailor.sleeves_slimmed({'bicepr': part}, bones, body, 'dress shirt'), {})
             np.testing.assert_array_equal(part['v'], before)
+
+    def test_another_kind_of_shirt_is_left_on_a_troll(self):
+        # the street vendor's and the bartender's work shirts are published as built: a rebuild leaves their sleeves
+        for body in ('pmg0', 'pmg2', 'pfg0', 'pfg2'):
+            part, bones, _, _ = self.sleeve()
+            before = part['v'].copy()
+            self.assertEqual(tailor.sleeves_slimmed({'bicepr': part}, bones, body, 'work shirt'), {})
+            np.testing.assert_array_equal(part['v'], before)
+        self.assertEqual(sorted(tailor.SLIM), ['dress shirt'])
 
 
 class YokeTest(unittest.TestCase):

@@ -2471,16 +2471,18 @@ def worn_parts(parts):
                     **({'skin': part['role'] == ROLES.index('skin')} if 'skin_uv' in part else {})} for token, part in parts.items()}
 
 
-SLIM = {'g': (0.215, 20, 0.03)}  # (`sleeves_slimmed`) by the body's race letter: of the upper arm's length, the mean radius a sleeve
+SLIM = {'dress shirt': {'g': (0.215, 20, 0.03)}}  # (`sleeves_slimmed`) by the shirt's kind and the body's race letter: of the upper arm's length, the mean radius a sleeve
 # is cut to at the most (a Human male's upper arm is 0.21 of its length round the shoulder, a Troll male's 0.26, bare);
 # rings the sleeve is read in from its shoulder joint to its hem; of the arm's length either side of a ring it is read
 # over. The Trolls alone (user, 2026-12-17: "some of the chests and upper arms look like balloons. is that the troll?",
-# then "Slim the Troll first"): the other bodies' sleeves stay as they were approved.
+# then "Slim the Troll first"): the other bodies' sleeves stay as they were approved, and so do the other kinds of shirt
+# on a Troll (the street vendor's and the bartender's work shirts are published as built, and their puffer jackets
+# are sized over them): a kind is given the cut when its look on the Trolls is reviewed.
 
 
-def sleeves_slimmed(parts, bones, body, slim=None):
-    """Each upper-arm part of `parts` cut slimmer than the arm it stands for, in place, where the body's race has such
-    a cut (`SLIM`): a Troll's upper arm is a barrel 27 cm across from shoulder to mid arm, and cloth held 1.5 cm off it
+def sleeves_slimmed(parts, bones, body, kind, slim=None):
+    """Each upper-arm part of `parts` cut slimmer than the arm it stands for, in place, where a shirt of `kind` has such
+    a cut on the body's race (`SLIM`): a Troll's upper arm is a barrel 27 cm across from shoulder to mid arm, and cloth held 1.5 cm off it
     all round read as a balloon. The sleeve is cut as a tube: no ring of it, from the shoulder joint to its hem, is
     wider than `slim[0]` of the arm's length, each wider one drawn in about its own middle; where the arm itself is
     narrower, toward the hem, the sleeve lies on it as before, and its hem keeps its place. The sleeve's head in the
@@ -2488,7 +2490,7 @@ def sleeves_slimmed(parts, bones, body, slim=None):
     pinched to 0.6 of her arm under a shoulder left standing as a ball: her arm is narrow at the joint and widens
     below it.) A sleeve replaces the body's upper arm, so nothing shows through one cut inside it. Returns the least
     share of its girth each sleeve kept, by side (nothing for a body with no such cut)."""
-    slim = SLIM.get(body[2:3]) if slim is None else slim
+    slim = SLIM.get(kind, {}).get(body[2:3]) if slim is None else slim
     kept = {}
     if slim is None:
         return kept
@@ -2852,7 +2854,7 @@ def run(output, body_pack, body_textures, number, xatlas, *, body='pmh0', game=N
         notes['tidied'] = {token: tidied(parts[token]) for token in ('chest', 'pelvis')}
         seat = (parts['pelvis']['v'], parts['pelvis']['f'])  # and each thigh's top is under the seat (`drawn_under`)
         notes['drawn under'] = {token: drawn_under(parts[token], seat, *seams.plane(bones, 'hip', token[-1])) for token in ('legl', 'legr')}
-    slimmed = sleeves_slimmed(parts, bones, body)  # after the cloth fell: let fall over the body's own arm, a slimmer sleeve was pushed out again
+    slimmed = sleeves_slimmed(parts, bones, body, shirt_cut['kind'])  # after the cloth fell: let fall over the body's own arm, a slimmer sleeve was pushed out again
     if slimmed:
         notes['slimmed'] = slimmed
     notes['held'] = held_to_contract(parts, bones, body, contract)  # every end as the seam gate reads it, last

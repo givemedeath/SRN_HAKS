@@ -15,6 +15,7 @@ import shutil
 from pathlib import Path
 
 import numpy as np
+import scipy.spatial
 
 from tools.armorkit import export, lanyard, registry, texture
 from tools.armorkit.registry import require
@@ -315,7 +316,8 @@ def paint(points, roles, normals, marks, wear=0.5, opened=None):
     shade -= STITCHED * on_tab * _stitches(tab - (tab_wide / 2 - 0.004), down)
     if role('webbing').any():  # metres from the strap's middle line, across it
         nearest = np.zeros(len(points), int)
-        nearest[role('webbing')] = np.argmin(np.linalg.norm(points[role('webbing'), None, :] - marks['path'][None, :, :], axis=2), axis=1)
+        # by a tree: every texel against every point of the path was 1.6 GB on a Troll's strap
+        nearest[role('webbing')] = scipy.spatial.cKDTree(marks['path']).query(points[role('webbing')])[1]
         side = np.abs(np.einsum('ij,ij->i', points - marks['path'][nearest], marks['across'][nearest]))
     else:
         side = np.zeros(len(points))
