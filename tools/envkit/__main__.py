@@ -327,6 +327,13 @@ def command_lengthen(args):
     stated = {name: [face.get('corners') for face in faces.values() if face['reference'] == name] for name in names}
     split = sorted(name for name, each in stated.items() if any(one != each[0] for one in each))
     require(not split, 'Shown by elevations that state different corners, so there is no one outline to draw out: ' + ', '.join(split))
+    # Two versions of one drawing (`door-open.png` for the front, `door-filled.png` for the rear) would be named alike,
+    # and the second written over the first with both checks passed (review of PR 275, 2026-12-17).
+    named = {}
+    for name in names:
+        named.setdefault(drawing.new_name(name, args.suffix), []).append(name)
+    alike = sorted(' and '.join(each) for each in named.values() if len(each) > 1)
+    require(not alike, f'These would both be written as one picture, <drawing>-{args.suffix}.png: ' + '; '.join(alike) + '. Lengthen a prop whose elevations show versions of one drawing from pictures named apart')
     folder = Path(args.references); targets = {name: _version(folder / drawing.new_name(name, args.suffix)) for name in names}
     missing = [name for name in names if not (folder / name).is_file()]; require(not missing, 'No picture: ' + ', '.join(missing))
     made, heights = {}, {}

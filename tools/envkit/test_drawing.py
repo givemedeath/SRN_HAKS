@@ -141,6 +141,11 @@ class DrawingTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, 'state different corners'):
                 lengthen(suffix='tall26d')
             self.assertFalse((scratch / 'door-tall26d.png').exists())
+            # Nor are two versions of one drawing, which would be named alike and the second written over the first (review of PR 275).
+            (scratch / 'set.json').write_text(json.dumps({'props': {'door': {**spec, 'rear': {'reference': 'door-dark.png'}}}}), encoding='utf-8')
+            with self.assertRaisesRegex(ValueError, 'would both be written as one picture, <drawing>-tall26e.png: door-open.png and door-dark.png'):
+                lengthen(suffix='tall26e')
+            self.assertFalse((scratch / 'door-tall26e.png').exists())
 
 
 if __name__ == '__main__':
