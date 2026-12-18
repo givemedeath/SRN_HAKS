@@ -44,7 +44,7 @@ STAIR_STEEPEST = 1.2  # a built stair flight's most rise over its run (about 50 
 COIL, COIL_SIDES = 0.03, 10  # a built coil of barbed wire: its wire's thickness, metres (thicker than wire, to be seen from the yard), and the straight lengths to a turn
 TREAD, STRINGER, RAIL, POST = (0.04,), (0.05, 0.22), (0.045, 0.045), (0.045, 0.045)  # built stair members' sections, metres: tread thickness, stringer, rails, posts
 GLASS_COLOUR, GLASS_STRENGTH, GLASS_FLAT, GLASS_MOST, GLASS_PICTURE = (150, 170, 185), 0.25, 0.02, 8, 64  # a pane's colour and how much of it is added to what stands behind; metres its corners may stand off its plane; its most corners; its picture's width
-LIGHT_NEAR = 0.3  # metres a placeable's cast light may stand from the model: the game draws a flare where it stands
+LIGHT_NEAR = 0.3  # metres a placeable's cast light may stand from the model: further off it lights the ground from the air beside the lamp
 CLOSE_NEAR = 0.02  # how near one of the model's own vertices a closing face's stated corner lies, metres
 PLACING = ('lift', 'turn', 'signTilt', 'length', 'depth', 'level', 'square')  # what, with its height, places a model's parts: the boxes of a game set are on the model as lifted, turned, tilted, stretched and levelled, and as squared to the axes or left as it was built
 RETOUCHING = ('turn', 'length', 'depth', 'level', 'tone', 'recolour', 'paint', 'decal', 'press', 'board', 'copy', 'smooth', 'mesh', 'fence', 'frame', 'close', 'clear', 'inside', 'wheels', 'fill', 'built', 'move', 'glass', 'embers', 'square')  # what of a game set `shape` takes to turn, clear, close and retouch a model
@@ -1393,33 +1393,106 @@ def fire_lines(name, number, part):
             *(f'  {key} {value}' for key, value in values.items()), 'endnode']
 
 
-def fire_anim_lines(name, fires):
+# The radius of a prop's light node, and its multiplier for a colour whose brightest part is 1. Measured in the client by
+# night against the light the table casts (the check-in desk, DimWhite; fixture ncal1, 2026-12-17): the ground lit
+# above three levels came to 0.17, 0.059 and 0.022 of the view with the node at 12 and 1, to the table light's 0.18,
+# 0.067 and 0.024 with its flare in view; 5 and 8 lit half as much, and 8 at twice the strength half as much again.
+# BrightWhite came to 0.29, 0.12 and 0.019 against 0.27, 0.12 and 0.030 (fixture ncwb): the strength follows the colour.
+LIGHT_RADIUS, LIGHT_GAIN = 12.0, 1.0
+
+
+def light_node(name):
+    return f'{name}_l0'
+
+
+def light_cast(light):
+    """(colour, multiplier, radius) of the light node of a light {colour, at}: its row of lightcolor.2da at full
+    strength in its brightest part, and that part times LIGHT_GAIN as the node's multiplier."""
+    placeables.light_values(light); red, green, blue = placeables.LIGHT_RGB[light['colour']]; peak = max(red, green, blue)
+    return (red / peak, green / peak, blue / peak), round(peak * LIGHT_GAIN, 4), LIGHT_RADIUS
+
+
+def light_marks(light):
+    """(where, colour) of a light {colour, at} as a compiled model holds them: three floats each, as the compiler reads
+    them from `light_lines`. Every one of the 63 relit models holds both (2026-12-17), so a pack's model can be held
+    to its game set without decompiling it (`additions.packed`). A white is 1 1 1 whatever its strength, which this
+    does not tell apart; a light moved or of another hue it does."""
+    import struct
+    colour, _, _ = light_cast(light)
+    return (struct.pack('<3f', *(float(f'{float(value):.5f}') for value in light['at'])), struct.pack('<3f', *(float(f'{value:.3f}') for value in colour)))
+
+
+def light_lines(name, light):
+    """A prop's cast light as a node of its model, as a tile's lamps are written (`tile.model_text`). A light named in
+    the prop's row of the placeables table stays where its offset says however the prop is turned once the prop is
+    static, and the game draws a star-shaped flare at it; a node turns with the prop, static or not, and has no flare
+    (client, 2026-12-16; user, 2026-12-17: the light-casting props move to light nodes). A script puts it out with
+    the model's animations (`fire_anim_lines`), not with `SetPlaceableIllumination`, which does not reach it."""
+    (red, green, blue), multiplier, radius = light_cast(light); x, y, z = (float(value) for value in light['at'])
+    return [f'node light {light_node(name)}', f'  parent {name}', f'  position {x:.5f} {y:.5f} {z:.5f}', '  orientation 1 0 0 0', f'  color {red:.3f} {green:.3f} {blue:.3f}',
+            f'  radius {radius:g}', f'  multiplier {multiplier:g}', '  ambientonly 0', '  nDynamicType 1', '  affectdynamic 1', '  shadow 0', '  lightpriority 4', '  fadinglight 1', 'endnode']
+
+
+def light_key_lines(name, light, first, last):
+    """The lines of one animation that key the light node: its multiplier and its radius, from `first` to `last` (1 lit, 0 out)."""
+    _, multiplier, radius = light_cast(light)
+    return [f'  node light {light_node(name)}', f'    parent {name}', '    multiplierkey 2', f'      0 {multiplier * first:g}', f'      {FIRE_ANIM:.7f} {multiplier * last:g}', '    endlist',
+            '    radiuskey 2', f'      0 {radius * first:g}', f'      {FIRE_ANIM:.7f} {radius * last:g}', '    endlist', '  endnode']
+
+
+SWITCH_ANIMS = (('on', (1, 1)), ('off2on', (0, 1)), ('on2off', (1, 0)), ('off', (0, 0)))
+
+
+def relit(text, name, light):
+    """(text) of an ASCII model, the converter's or one decompiled, with its cast light as a node (`light_lines`) and
+    the four animations keying it, for a model made before lights were nodes. A light node it has already is replaced;
+    animations it has (a fire's) get the light's keys, and those it lacks are added whole."""
+    node = re.escape(light_node(name)); block = lambda indent: rf'(?ms)^{indent}node light {node}[ \t]*\n.*?^[ \t]*endnode[ \t]*\n'
+    text = re.sub(block(r'[ \t]*'), '', text); join = lambda lines: ''.join(line + '\n' for line in lines)
+    end = re.search(rf'(?m)^[ \t]*endmodelgeom {re.escape(name)}[ \t]*$', text); require(end, f'{name}: no endmodelgeom to set a light before')
+    text = text[:end.start()] + join(light_lines(name, light)) + text[end.start():]
+    for anim, (first, last) in SWITCH_ANIMS:
+        keys = join(light_key_lines(name, light, first, last)); done = re.search(rf'(?m)^[ \t]*doneanim {anim} {re.escape(name)}[ \t]*$', text)
+        if done:
+            text = text[:done.start()] + keys + text[done.start():]
+        else:
+            last_line = re.search(rf'(?m)^[ \t]*donemodel {re.escape(name)}[ \t]*$', text); require(last_line, f'{name}: no donemodel to add an animation before')
+            whole = join([f'newanim {anim} {name}', f'  length {FIRE_ANIM:.7f}', '  transtime 0', f'  animroot {name}', f'  node dummy {name}', '    parent NULL', '  endnode']) + keys + f'doneanim {anim} {name}\n'
+            text = text[:last_line.start()] + whole + text[last_line.start():]
+    return text
+
+
+def fire_anim_lines(name, fires, light=None):
     """The animations that put a model's fires out and light them again, as the stock flame's do (`plc_t05`): `on`,
     `off2on`, `on2off` and `off`, each keying every fire's birthrate. A placeable plays `on2off` then `off` when a
     script deactivates it (ANIMATION_PLACEABLE_DEACTIVATE) and `off2on` then `on` when it activates it; placed and left
     alone it burns by the birthrate of its emitter. Without them the Ghost Riders burn barrel's light went out with the
     lights and its flame burned on (2026-11-15). Their nodes are indented, so a line that starts `node emitter` is a
-    fire of the model itself."""
+    fire of the model itself. `light` is the model's cast light ({colour, at}; `light_lines`), keyed in the same four:
+    a model with a light and no fire has them for its light alone."""
     lines = []
-    for anim, (first, last) in (('on', (FIRE_BIRTHRATE, FIRE_BIRTHRATE)), ('off2on', (0, FIRE_BIRTHRATE)), ('on2off', (FIRE_BIRTHRATE, 0)), ('off', (0, 0))):
+    for anim, (first, last) in SWITCH_ANIMS:
         lines += [f'newanim {anim} {name}', f'  length {FIRE_ANIM:.7f}', '  transtime 0', f'  animroot {name}', f'  node dummy {name}', '    parent NULL', '  endnode']
         for number in range(fires):
-            lines += [f'  node emitter {name}_f{number}', f'    parent {name}', '    birthratekey 2', f'      0 {first}', f'      {FIRE_ANIM:.7f} {last}', '    endlist', '  endnode']
-        lines += [f'doneanim {anim} {name}']
+            lines += [f'  node emitter {name}_f{number}', f'    parent {name}', '    birthratekey 2', f'      0 {FIRE_BIRTHRATE * first}', f'      {FIRE_ANIM:.7f} {FIRE_BIRTHRATE * last}', '    endlist', '  endnode']
+        lines += (light_key_lines(name, light, first, last) if light else []) + [f'doneanim {anim} {name}']
     return lines
 
 
 def compile_placeable(source, output):
     """Compile a placeable's ASCII model into `output`; returns the compiled paths. armorkit's compile reads each
-    model back with a reader that knows only rigid dummy and mesh nodes, and refuses one with a fire's emitter. Such a
-    model is checked in two halves: a twin without its fires goes through that compile and its read-back, so the
-    meshes are checked as any prop's are; the model itself is compiled with the same pinned tool and decompiled
-    again, and must still hold every fire and every face."""
+    model back with a reader that knows only rigid dummy and mesh nodes, and refuses one with a fire's emitter or a
+    light. Such a model is checked in two halves: a twin without its fires and its light goes through that compile and
+    its read-back, so the meshes are checked as any prop's are; the model itself is compiled with the same pinned tool
+    and decompiled again, and must still hold every fire, its light, every animation and every face. The source may be
+    one the tool decompiled (`relit`), whose nodes are all indented: what is of the model itself is told by its place
+    before `endmodelgeom`."""
     import tempfile
     from tools.armorkit import export, toolchain
     source, output = Path(source), Path(output); text = source.read_text(encoding='cp1252')
-    fires = len(re.findall(r'(?m)^node emitter ', text))
-    if not fires:
+    geometry, mark, rest = text.partition('endmodelgeom'); count = lambda kind, told: len(re.findall(rf'(?m)^[ \t]*node {kind} ', told))
+    fires, lamps = count('emitter', geometry), count('light', geometry)
+    if not fires and not lamps:
         return export.compile_models([source], output)
     require(source.parent.resolve() != output.resolve(), 'Compile into a folder other than the sources\'')
     output.mkdir(parents=True, exist_ok=True); target = output / source.name; target.unlink(missing_ok=True)
@@ -1427,8 +1500,9 @@ def compile_placeable(source, output):
                                                                       creationflags=getattr(subprocess, 'CREATE_NO_WINDOW', 0))
     with tempfile.TemporaryDirectory() as scratch:
         twin = Path(scratch) / 'source' / source.name; twin.parent.mkdir()
-        # the twin has neither the fires nor the animations that key them
-        twin.write_text(re.sub(r'(?ms)^newanim .*?^doneanim [^\n]*\n', '', re.sub(r'(?ms)^node emitter .*?^endnode\n', '', text)), encoding='cp1252', newline='\n')
+        # the twin has neither the fires, nor the light, nor the animations that key them
+        twin.write_text(re.sub(r'(?ms)^[ \t]*node (?:emitter|light) .*?^[ \t]*endnode[ \t]*\n', '', geometry) + mark
+                        + re.sub(r'(?ms)^(?:#MAXANIM ASCII[ \t]*\n)?[ \t]*newanim .*?^[ \t]*doneanim [^\n]*\n', '', rest), encoding='cp1252', newline='\n')
         export.compile_models([twin], Path(scratch) / 'compiled')
         result = run('compile', '--overwrite', '--json', str(source), str(target))
         require(result.returncode == 0 and target.is_file() and target.read_bytes()[:4] == b'\0\0\0\0',
@@ -1436,12 +1510,14 @@ def compile_placeable(source, output):
         back = Path(scratch) / 'back' / source.name; back.parent.mkdir()
         result = run('decompile', '--overwrite', str(target), str(back))
         require(result.returncode == 0 and back.is_file(), f'{source.name} compiled to a model that cannot be read back: {(result.stdout + result.stderr)[-600:]}')
-        told = back.read_text(encoding='cp1252', errors='replace'); geometry = told.split('endmodelgeom')[0]
-        faces = lambda told: sum(int(count) for count in re.findall(r'(?m)^\s*faces (\d+)', told))
-        require(len(re.findall(r'(?m)^\s*newanim ', told)) == len(re.findall(r'(?m)^newanim ', text)),
-                f'{source.name} compiled to a model without all of the animations that put its fires out')
-        kept, wanted = (len(re.findall(r'(?m)^\s*node emitter ', geometry)), faces(geometry)), (fires, faces(text.split('endmodelgeom')[0]))
-        require(kept == wanted, f'{source.name} compiled to a model of {kept[0]} fires and {kept[1]} faces, not its {wanted[0]} fires and {wanted[1]} faces')
+        told = back.read_text(encoding='cp1252', errors='replace'); kept_geometry, _, kept_rest = told.partition('endmodelgeom')
+        faces = lambda told: sum(int(number) for number in re.findall(r'(?m)^\s*faces (\d+)', told))
+        require(len(re.findall(r'(?m)^\s*newanim ', told)) == len(re.findall(r'(?m)^\s*newanim ', text)),
+                f'{source.name} compiled to a model without all of the animations that put its fires and its light out')
+        require(count('light', kept_rest) == count('light', rest), f'{source.name} compiled to a model whose animations do not all key its light')
+        require(count('emitter', kept_rest) == count('emitter', rest), f'{source.name} compiled to a model whose animations do not all key its fires')  # the count of animations alone does not say so (review of PR 275)
+        kept, wanted = (count('emitter', kept_geometry), count('light', kept_geometry), faces(kept_geometry)), (fires, lamps, faces(geometry))
+        require(kept == wanted, f'{source.name} compiled to a model of {kept[0]} fires, {kept[1]} lights and {kept[2]} faces, not its {wanted[0]}, {wanted[1]} and {wanted[2]}')
     return [target]
 
 
@@ -1528,11 +1604,12 @@ def card_normal_line(card):
     return f'    {x:g} {y:g} {z:g}'
 
 
-def model_text(name, vertices, normals, uvs, faces, cards=None, wire=None, glass=None, fire=None, embers=None):
+def model_text(name, vertices, normals, uvs, faces, cards=None, wire=None, glass=None, fire=None, embers=None, light=None):
     """The ASCII model. `wire` is a fence's sheets (`sheets`), which show `name`_w, a plain picture with gaps.
     `embers` is its beds of embers (`ember_beds`), one node that shows `name`_e as a halo's cards show theirs: it
     takes no light and its picture is in the glow slot of its own material file, so it is as bright by night as by day.
     `fire` is the fires the game draws on it ([{at, width}], `fire_lines`), each an emitter node.
+    `light` is the light it casts ({colour, at}), a light node (`light_lines`).
     `glass` is its panes (`glazed`), each a node that shows its patch of `name`_g, added to what is behind it as the
     halo's cards are, and lit as the model is.
     `cards` are a halo's sheets (`glow.halo`), four corners each, all showing `name`_h. That
@@ -1580,7 +1657,7 @@ def model_text(name, vertices, normals, uvs, faces, cards=None, wire=None, glass
         lines += [f'  faces {len(embers["faces"])}'] + [f'    {a} {b} {c} 1 {a} {b} {c} 1' for a, b, c in embers['faces'].tolist()] + ['endnode']
     for number, part in enumerate(fire or []):
         lines += fire_lines(name, number, part)
-    return '\n'.join(lines + [f'endmodelgeom {name}', *(fire_anim_lines(name, len(fire)) if fire else []), f'donemodel {name}']) + '\n'
+    return '\n'.join(lines + [*(light_lines(name, light) if light else []), f'endmodelgeom {name}', *(fire_anim_lines(name, len(fire or []), light) if fire or light else []), f'donemodel {name}']) + '\n'
 
 
 def material_text(name, illumination=False, maps=None):
@@ -2701,19 +2778,21 @@ def lights(name, folder):
 
 def scripted(model):
     """Whether a script reaches a model of a game set as it stands: one with lit parts, put out by a swap of its
-    pictures, or with a fire, put out by its animation. Such a prop is placed not static, and its blueprint is made so."""
-    return bool(model.get('lit') or model.get('fire'))
+    pictures, or with a fire or a cast light, put out by its animation. Such a prop is placed not static, and its
+    blueprint is made so: a static one no `PlayAnimation` reaches, and its light would burn through a blackout
+    (review of PR 275, 2026-12-17; every light-casting prop till then had lit parts too)."""
+    return bool(model.get('lit') or model.get('fire') or (model.get('placeable') or {}).get('light'))
 
 
 def lights_script(name, target, on, halo=True, light=False, fire=False, glow=True):
     """One line of NWScript that puts the lights of the object `target` (an expression) out, or back on. `glow` False:
-    the model has no lit parts of its own (a fire barrel: only its fire and its light go out). `light`: its
-    row names a light colour (`placeables.light_values`), which lights what stands round it and is put out with it.
+    the model has no lit parts of its own (a fire barrel: only its fire and its light go out). `light`: it casts a
+    light (`light_lines`), a node of its model that lights what stands round it and is put out by its animations.
     `fire`: the model has fires the game draws (`fire_lines`), put out and lit again by its animations (`fire_anim_lines`)."""
     swaps = ([(name, f'{name}_o')] if glow else []) + ([(f'{name}_h', HALO_OUT)] if halo and glow else [])
-    switch = f'SetPlaceableIllumination({target},{"TRUE" if on else "FALSE"});RecomputeStaticLighting(GetArea({target}));' if light else ''
-    burn = f'AssignCommand({target},PlayAnimation(ANIMATION_PLACEABLE_{"" if on else "DE"}ACTIVATE));' if fire else ''
-    return ''.join(f'ReplaceObjectTexture({target},"{old}"' + ('' if on else f',"{new}"') + ');' for old, new in swaps) + switch + burn
+    # One animation switches a cast light and a fire together: both are nodes of the model, keyed in the same four.
+    switch = f'AssignCommand({target},PlayAnimation(ANIMATION_PLACEABLE_{"" if on else "DE"}ACTIVATE));' if light or fire else ''
+    return ''.join(f'ReplaceObjectTexture({target},"{old}"' + ('' if on else f',"{new}"') + ');' for old, new in swaps) + switch
 
 
 def blackout_script(name, player, on, halo=True):
@@ -2933,8 +3012,8 @@ def placeable(name, model, maps, folder, crunch, *, height, colour=1024, sign_ti
     folder = Path(folder); folder.mkdir(parents=True, exist_ok=True)
     made = shape(model, maps, height=height, colour=colour, sign_tilt=sign_tilt, **keywords)
     vertices, card = made['vertices'], made['card']; gap = light_gap(vertices, made['faces'], light['at']) if light else None
-    require(gap is None or gap <= LIGHT_NEAR, f'The light of {name} stands {gap or 0:.2f} metres from the model, and the game draws a flare where it stands, in the '
-            f'air beside the lamps: set it at a lamp\'s lens or inside the model (a beam, a housing), within {LIGHT_NEAR} metres')
+    require(gap is None or gap <= LIGHT_NEAR, f'The light of {name} stands {gap or 0:.2f} metres from the model, in the '
+            f'air beside the lamps, and lights the ground from there: set it at a lamp\'s lens or inside the model (a beam, a housing), within {LIGHT_NEAR} metres')
     for part in fire or []:
         away = light_gap(vertices, made['faces'], fire_values(part)[0])
         require(away <= LIGHT_NEAR, f'A fire of {name} burns {away:.2f} metres from the model, in the air: state it on the finished model, within {LIGHT_NEAR} metres '
@@ -2943,7 +3022,7 @@ def placeable(name, model, maps, folder, crunch, *, height, colour=1024, sign_ti
         away = light_gap(vertices, made['faces'], part['at'])
         require(away <= LIGHT_NEAR + float(part['radius']), f'A bed of embers of {name} lies {away:.2f} metres from the model, in the air: state it on the finished model '
                 f'({part.get("part", part["at"])})')
-    (folder / f'{name}.mdl').write_text(model_text(name, vertices, made['normals'], made['uvs'], made['faces'], card.cards if card else None, made['wire'], made.get('glass'), fire, made.get('embers')),
+    (folder / f'{name}.mdl').write_text(model_text(name, vertices, made['normals'], made['uvs'], made['faces'], card.cards if card else None, made['wire'], made.get('glass'), fire, made.get('embers'), light),
                                         encoding='cp1252', newline='\n')
     stated = [hull(one) for one in blocks] if blocks else None; blocks = standing(vertices, made['faces']) if walk_under else None
     if stated:  # they are the model's: blocks measured on another build of it would leave part of it to walk through
@@ -2960,6 +3039,6 @@ def placeable(name, model, maps, folder, crunch, *, height, colour=1024, sign_ti
     # Only a slab is asked: a crate or a low table as low as that is an obstacle nobody means to walk across.
     top = float(vertices[:, 2].max()); across = float(min(np.ptp(vertices[:, 0]), np.ptp(vertices[:, 1])))
     low = not underfoot and not walk_under and float(vertices[:, 2].min()) < LOW_FOOT and top <= UNDERFOOT_MOST + 1e-6 and across >= SLAB * top
-    # `lightAt` is the light this conversion measured: `envkit placeables` writes a row no other light (`additions.command_placeables`).
+    # `lightAt`, `lightColour` and `lightNode` are the light this conversion wrote into the model: `envkit placeables` ships the model for no other (`additions.command_placeables`).
     return {'blankPanels': panels, 'fires': len(fire or []), **({} if blocks is None and not stated else {'walkBlocks': len(stated or blocks)}), **({'blocksLow': round(top, 3)} if low else {}), **({'underfoot': True} if underfoot else {}), **measured(name, made, skin(name, maps, folder, crunch, made, colour=colour, shared=shared), sign_tilt),
-            **({} if gap is None else {'lightFromModel': round(gap, 3), 'lightAt': [float(value) for value in light['at']]})}
+            **({} if gap is None else {'lightFromModel': round(gap, 3), 'lightAt': [float(value) for value in light['at']], 'lightColour': light['colour'], 'lightNode': light_node(name)})}

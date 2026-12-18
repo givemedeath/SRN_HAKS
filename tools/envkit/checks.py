@@ -121,7 +121,7 @@ def row_of_props(models, sizes, wanted, *, x=12.0, y=40.0):
     for model in wanted:
         require(model in models, 'No such model in the game set: ' + model)
         size = sizes[model]; x += size[0] / 2
-        props.append({'model': model, 'position': [x, y], 'static': not convert.scripted(models[model]), 'light': models[model].get('placeable', {}).get('light')})  # a lit prop is reached by script
+        props.append({'model': model, 'position': [x, y], 'static': not convert.scripted(models[model])})  # its light is a node of its model, not of the fixture's table; a lit prop is reached by script
         distance = max(3.5, max(size[0], size[2] + models[model].get('lift', 0.0)) * 1.5); view = {'distance': distance, 'height': 1.0}
         shots += [{'label': model + '-front', 'stand': [x, y - size[1] / 2 - 1.2], 'pitch': 76, **view},
                   {'label': model + '-back', 'stand': [x, y + size[1] / 2 + 1.2], 'facing': 270, 'pitch': 76, **view},
@@ -288,7 +288,7 @@ def prop_walk(game, repo, base, name, models_path, built, model, targets):
 
 def lit_props(models):
     """The lit props of a game set, in the order the lights check stands and tags them: those with lit parts, and those
-    with a fire, which a script puts out as it does a lamp."""
+    with a fire or a cast light, which a script puts out as it does a lamp (`convert.scripted`)."""
     return [model for model, stated in models.items() if convert.scripted(stated) and stated.get('placeable')]
 
 
@@ -309,7 +309,7 @@ def rows_of_lights(models, sizes, tags, halos):
         y = 62.0 - 16.0 * index; x = 10.0
         for model in row:
             size = sizes[model]; x += size[0] / 2
-            props.append({'model': model, 'position': [x, y], 'static': False, 'light': models[model].get('placeable', {}).get('light')})
+            props.append({'model': model, 'position': [x, y], 'static': False})  # its cast light is a node of its model
             people.append({'position': [x + size[0] / 2 + 0.8, y - size[1] / 2 - 0.3], 'facing': 270.0})
             x += size[0] / 2 + 3.5
     swap = lambda on: ''.join(convert.lights_script(model, tags[model], on, halo=model in halos, light=bool(models[model].get('placeable', {}).get('light')),

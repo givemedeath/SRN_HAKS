@@ -2363,6 +2363,34 @@ The models, by the sha256 of their references:
 - `ek_bk_pcinspec` (row 23303; PCC Customs, Inspection Table; `pcc-customs/inspection-table`; 1.3 m high; key `pcc-inspection-table-a1`, 6000 triangles; glows): reference `inspection-table-s101-b0.png` `b7f5c0ad7a009643cc8c389f845d6e89edc0719751ef62c41fd29a54bea1f2b6`, sent enlarged as `059d16b94dda2b86c48c98c99d48cf23dfb93661040a1f196eee759f3076382d`
 - `ek_bk_sdworkbe` (row 23304; Street Doc, Workbench; `street-doc/workbench`; 1 m high; key `streetdoc-workbench-a1`, 6000 triangles; dark): reference `workbench-s101-b0.png` `b779fba494466477ed194f5aca44d55f78671eb93f1855f9b6e258a76caf5972`, sent enlarged as `3c0455320da9f8aa4abc3a3190cd136b2419ff529eafb4fd8dd8bb14177342a6`
 
+## Cast lights as nodes of the models (`srn_envprop`, `srn_2da`; 2026-12-17)
+
+Contributor: SRN project operator with Claude Code (`tools/envkit`). No new source: the sixty-three envkit placeables
+that cast a light (every catalog entry with `cast`; their models, sources and makers are told in their own sections
+above and below, which describe the light as it was first made, in the model's row of `placeables.2da`) had that
+light moved into the model as a light node, `<name>_l0`, with four animations that switch it, and their rows'
+`LightColor` and offsets cleared (user, 2026-12-17, of the two things left open after the props of boxes: "Do these
+leftovers"; the choice of nodes followed the client trial of 2026-12-16 recorded in `docs/envkit/lights.md`: a row's
+light draws a flare, and on a static prop lights from where its offset lies unturned). `envkit relight` decompiled
+each compiled model with the pinned cleanmodels, added the node and the animations, compiled it again with the same
+tool and read it back, and refused any whose meshes came out with other triangles, pictures or settings: 212,956
+triangles in the sixty-three came out as they went in. The tool lists a mesh's vertices in its own order, so the
+models' bytes differ from before by more than the node. No picture, material, walkmesh or blueprint changed. The
+node's reach and strength (radius 12, the row's colour of the game's `lightcolor.2da`) were set by measuring it in
+the client against the row's light, side by side (fixtures ncal1 and ncwb); the props were then seen from the pack
+lit, put out by script and lit again, with static copies turned (fixtures npka and nfla), and a light put out while
+the player was in another area was found out on coming back (fixture ntwa).
+
+The eighteen blueprints of the furnishings (`ek_bk_*.utp` of `tools/envkit/sets/furnishings-game.json`) were made
+again with `envkit blueprints` on 2026-12-18: four desks given lit parts after their blueprints were made had kept
+static ones, which no script reaches (`ek_bk_chchecki` and `ek_bk_wehostes`, which cast a light, and `ek_bk_dfresear`
+and `ek_bk_wcrecept`), and `ek_bk_dfexecut`, which has nothing to switch, was not static. The other thirteen
+changed only in their comment, which named the set they had been moved out of. Six of the
+sixty-three are also built into interior rooms (`ek_csc_lamp`, `ek_gr_bench`, `ek_gr_fire`, `ek_hs_sconce`,
+`ek_isa_bench`, `ek_pt_workbnch`), so `tilekit rooms` built the rooms again and ten room tiles of `srn_t_srx02` and
+their sources were written anew with their vertices in the props' new order: all ten hold the 212,357 triangles,
+the nodes and the lights they held, and a room takes no light from a prop built into it, as before.
+
 ## Envkit signs built in code (`srn_envprop`, `srn_2da`; 2026-12-11)
 
 Sixty-three signs from thirty-eight of the operator's concept sheets join `srn_envprop`, each with a row appended to

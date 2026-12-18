@@ -454,12 +454,16 @@ a placeable (`…x`). What they taught:
   each box as its rectangle on that elevation and its depth, and take the prop's length from the drawing's
   proportions. Enclosed white (lattice gaps, the space between rungs) counts as the prop and is painted white: give
   each rung its own box, and where bars, mesh or braces share one box cut the gaps out of the drawing before
-  building (an alpha channel, dark colour under the gaps): the prop is then seen through there on every face painted
+  building (an alpha channel, dark colour under the gaps), with `envkit cut --picture <drawing>`: it writes
+  `<drawing>-open.png` beside the drawing, which is left as it is, and tells the pieces it cut and the smaller ones
+  it left. `--region left,top,right,bottom` (shares of the picture) keeps it to the part that has the gaps, where a
+  white label or a lamp elsewhere would be cut too, and `--least` is the smallest piece taken. The prop is then seen through there on every face painted
   from that drawing, and the converter keeps it (`seeThrough` in its report). A cell door, a mesh shutter and a
   billboard's truss stood on white panels, then on dark paint, before they were cut (user, 2026-12-17: "shouldn't in
   between the bars be transparent?"), and a look through all 144 found ten more: the strip over a rack of shields,
   the rings of three curtains, the rails over a gate, the gaps round a banner and two green screens, the strip under
-  a barrier's rail. Keep dark paint for a deep prop whose gaps are shadow (a rack of drums, shelving). A prop with a
+  a barrier's rail. Keep dark paint for a deep prop whose gaps are shadow (a rack of drums, shelving): `envkit cut --dark` writes
+  `<drawing>-dark.png`. A prop with a
   `rear` elevation is cut in that drawing too, and one with a `side` in its side. Glass is not cut: a pane cut out
   is a pane gone. `envkit built` names a box whose front is more than 5% plain white, the off-white of a `-filled`
   drawing too; a lamp, a white sign or white paint is named too, and is left. It also names a prop cut in its front
@@ -478,7 +482,13 @@ a placeable (`…x`). What they taught:
   Troll male's 2.7627 m and under the 2.8 m of the lowest interior ceilings (`docs/tilesets/srx02-plan.md`), which
   3.04 m stood through (review, 2026-12-17). Hold an indoor prop's height to that ceiling before making it taller. The Street Doc curtains and the Coffin Hotel divider were
   drawn 1.8 to 1.9 m and blocked their whole length; their drawings were lengthened between rail and hem, not
-  scaled, so rings, fittings and footprint kept their size. Send a walker through with `envkit check props --mode
+  scaled, so rings, fittings and footprint kept their size: `envkit lengthen --set <built set> --prop <prop>
+  --references <folder> --height 2.7 --band 0.12,0.9 --suffix tall27` writes each elevation's `-tall27` picture and
+  prints the size and box fronts to state in the built set (a band is the part drawn out, as shares of the outline
+  from its top; several for a prop with a rail half way down). An elevation that states its `corners` is drawn out
+  between them and the command prints its new corners too, to state with the new picture. A drawing cut again (another
+  `--region`, or `--dark` beside gaps cut open) keeps what was see-through in it. Neither command writes over a picture: a new version
+  takes a new name. Send a walker through with `envkit check props --mode
   walk` and a target behind the cloth: its record says whether it went round (`test_blocks` holds the set to both).
   A side or top that is no plain rectangle (a counter before a wall, legs, a post on a base) is drawn over an outline
   made from the boxes, attached as a third image, so each box finds its own paint; a drawing is of the boxes and its
@@ -805,9 +815,12 @@ builds and verifies the packs and runs none of them.
 `packed` checks what the repository holds of the set against itself: each prop's row, label and sound (a row's sound
 follows the game set when `envkit placeables` registers the model again; a published row's may be corrected, since a
 placed object holds only the row's number, and without the built model `envkit sounds --models <set>` sets it in the table), its catalog entry,
-its model and blueprint, the row, name and category the blueprint states, its place in the palette, catalog entries
+its model and blueprint, the row, name and category the blueprint states and whether it is static as the set makes it
+(a prop given lit parts, a fire or a light after it had a blueprint keeps a static one, which no script reaches, until
+`envkit blueprints` is run for its set again: four desks of the furnishings did, 2026-12-18), its place in the palette, catalog entries
 and pack files left over from a prop no longer in the set, and with `--built` every shipped file against its latest
-conversion. It writes nothing and fails where anything is wrong, and also where the standard palette is not in
+conversion (but not the model of a prop relit in the pack against a conversion made before lights were nodes, whose
+bytes it no longer is). It writes nothing and fails where anything is wrong, and also where the standard palette is not in
 `--palette-pack`, since no place in it could be checked.
 
 A prop that has not been published can be taken back:
@@ -825,9 +838,18 @@ cannot be written at the end, the command says so; `envkit blueprints` finishes 
 another game set has its blueprint's row rewritten in place (`rowsRewritten`); a missing blueprint there refuses the
 withdrawal before anything is written.
 
-`placeables` writes a prop's light into its row only as `envkit game` measured it from the model (the report's
-`lightAt`): a light moved in the game set since, or given to a prop converted before it had one, is refused until
-the prop is converted again, so that none goes into the table where the game would draw its flare in the air.
+A prop's cast light is a node of its model (`<name>_l0`), written by `envkit game` where it measured the light from
+the model (the report's `lightAt` and `lightNode`), and `placeables` gives its row no light and its catalog entry
+`cast`. A light moved, recoloured or taken out in the game set since, or given to a prop converted before it had one or before lights were
+nodes (2026-12-17), is refused until the prop is converted again, so that none ships in the air, dark, in an old colour or still lit: the node is in the compiled model, which is copied as it is. A prop
+already in the pack with no source to convert again takes its node from `envkit relight --work <fresh folder>
+[--models <game set>] [--model <name>]`, which compiles the pack's model again with the node and refuses one whose
+meshes come out changed or whose node comes back with another place, colour, radius or strength than it was given.
+It refuses a model two game sets light differently. `envkit packed` reports a row of the set that names a light, a
+model without its node, one whose node stands elsewhere or is of another hue than the set states (run `envkit
+relight` after changing a light in a set; two whites of different strength it cannot tell apart) and an entry
+without `cast`. A prop that casts a light is reached by script, so its blueprint is not static, whether or not it
+has lit faces.
 
 ## 6. The group and the lights in the client
 
@@ -1423,8 +1445,10 @@ spacing alone: `envkit onboard layout --set <set file>` writes it again as the k
   verification fails on a set file's `Model=` of 16 characters. The garage's group was renamed `ek_gr_garag`.
 - **A lamp glows but lights nothing round it** (a light tower, a street lamp). A glow map lights only the model's
   own faces. Give its `placeable` a `light` (`{"colour": <lightcolor.2da row>, "at": [x, y, z]}`, at the lamp) so
-  its row casts light as the stock lamp post's does (user, of the rail yard's light tower: "Yes, try it",
-  2026-11-13). `check lights` puts it out and on with the faces; the ground should go dark and come back.
+  it casts light as the stock lamp post does (user, of the rail yard's light tower: "Yes, try it",
+  2026-11-13). The light is a node of the model, switched by the model's animations (user, 2026-12-17: the
+  light-casting props move to light nodes; `docs/envkit/lights.md`): a light named in the prop's row drew a flare
+  and, on a static prop, lit from where its offset lay unturned. `check lights` puts it out and on with the faces; the ground should go dark and come back.
   Decide it for every lit prop when its game set is written: the set is refused until a lit prop's `placeable`
   states `light`, a light for what should be bright (a lamp, a floodlight, a work light) and `null` for what only
   glows (a screen, a sign, an indicator, strip lights in a case). The Chop Shop clinic's surgical lamp was
@@ -1433,16 +1457,14 @@ spacing alone: `envkit onboard layout --set <set file>` writes it again as the k
   is for what lights the area round it as well as glowing (user, 2026-11-15, of a hand scanner terminal and a
   console whose top lamps had been given lights: "just the glow is fine"): a terminal's or console's lamp bar,
   a status lamp and a screen take `null`. A small lamp on a prop takes row 1 (DimWhite); rows 2 and 3 are for
-  floodlights and tower lamps, and hang a flare as wide as the prop on a small one. A row
-  holds one light: of several lamps on one prop it stands at one of them, at or just inside its housing (where, and
-  why not under the lens or between two lamps, is told next). See it in `check props --mode night`, the ground and
+  floodlights and tower lamps, and light a small prop's whole surroundings. A model
+  holds one light: of several lamps on one prop it stands at one of them, at or just inside its housing. See it in `check props --mode night`, the ground and
   the figures lit round it.
-  The game draws a star-shaped flare where the light stands. It shows through a thin part of the model round it
-  (a beam 0.2 metres thick, a lamp's housing) and is hidden only by what stands well in front of it. One light
-  for two lamps apart (a gate's posts) or a row of them (three booths), set between or above them, hangs a star in
-  the air or on a bare beam: the Ares and Saeder-Krupp gates' and the Iron Sight Arms booths' lights did
-  (2026-11-14). So a light stands at a lamp, where the flare is the lamp's: of two lamps apart at one of them, of a
-  row at the middle one, at or just inside its housing. Warning beacons only glow. `game` refuses a light more
+  While the light was named in the row the game drew a star-shaped flare where it stood, which showed through a
+  thin part of the model and hung in the air or on a bare beam where one light was set between two lamps (the Ares
+  and Saeder-Krupp gates' and the Iron Sight Arms booths' lights, 2026-11-14). A node has no flare, but the light
+  still comes from where it stands, and the ground under a light hung in the air is lit from nowhere: it stays at a
+  lamp, of two lamps apart at one of them, of a row at the middle one. Warning beacons only glow. `game` refuses a light more
   than 0.3 metres from the model (`convert.light_gap`) and reports the distance as `lightFromModel`.
 - **A glass front, window or cover came back as its frame alone**, or drawn solid (the Chop Shop clinic's
   cyberware case: the two bars of its slanted front and nothing between them; user, 2026-11-14: "Fix the case
