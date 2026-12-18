@@ -3026,6 +3026,6 @@ def placeable(name, model, maps, folder, crunch, *, height, colour=1024, sign_ti
     # Only a slab is asked: a crate or a low table as low as that is an obstacle nobody means to walk across.
     top = float(vertices[:, 2].max()); across = float(min(np.ptp(vertices[:, 0]), np.ptp(vertices[:, 1])))
     low = not underfoot and not walk_under and float(vertices[:, 2].min()) < LOW_FOOT and top <= UNDERFOOT_MOST + 1e-6 and across >= SLAB * top
-    # `lightAt` is the light this conversion measured: `envkit placeables` writes a row no other light (`additions.command_placeables`).
+    # `lightAt`, `lightColour` and `lightNode` are the light this conversion wrote into the model: `envkit placeables` ships the model for no other (`additions.command_placeables`).
     return {'blankPanels': panels, 'fires': len(fire or []), **({} if blocks is None and not stated else {'walkBlocks': len(stated or blocks)}), **({'blocksLow': round(top, 3)} if low else {}), **({'underfoot': True} if underfoot else {}), **measured(name, made, skin(name, maps, folder, crunch, made, colour=colour, shared=shared), sign_tilt),
-            **({} if gap is None else {'lightFromModel': round(gap, 3), 'lightAt': [float(value) for value in light['at']], 'lightNode': light_node(name)})}
+            **({} if gap is None else {'lightFromModel': round(gap, 3), 'lightAt': [float(value) for value in light['at']], 'lightColour': light['colour'], 'lightNode': light_node(name)})}

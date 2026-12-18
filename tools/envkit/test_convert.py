@@ -1050,7 +1050,7 @@ class ConvertTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, r'The light of ek_x stands 0\.5\d metres from the model'):
                 convert_it({'colour': 3, 'at': [0.5, 0, 1.5]})
             told = convert_it({'colour': 3, 'at': [0.5, 0, 1]})  # at the wall's top edge
-            self.assertEqual(told['lightAt'], [0.5, 0.0, 1.0]); self.assertLess(told['lightFromModel'], 0.06); self.assertEqual(told['lightNode'], 'ek_x_l0')
+            self.assertEqual(told['lightAt'], [0.5, 0.0, 1.0]); self.assertLess(told['lightFromModel'], 0.06); self.assertEqual((told['lightNode'], told['lightColour']), ('ek_x_l0', 3))
             # The light is a node of the model at that place, in its row's colour of lightcolor.2da (BrightWhite: white at twice the strength),
             # and four animations switch it (user, 2026-12-17: the light-casting props move to light nodes).
             text = (Path(scratch) / 'ek_x.mdl').read_text(encoding='cp1252'); geometry, _, rest = text.partition('endmodelgeom')
@@ -1059,7 +1059,7 @@ class ConvertTests(unittest.TestCase):
             self.assertEqual(re.findall(r'multiplierkey 2\n      0 (\S+)\n      \S+ (\S+)\n', rest), [('2', '2'), ('0', '2'), ('2', '0'), ('0', '0')])
             self.assertEqual(re.findall(r'radiuskey 2\n      0 (\S+)\n      \S+ (\S+)\n', rest), [('12', '12'), ('0', '12'), ('12', '0'), ('0', '0')])
             self.assertEqual(convert.light_cast({'colour': 31, 'at': [0, 0, 1]})[:2], ((1.0, 0.7 / 1.9, 0.0), 1.9))  # Orange
-            self.assertFalse({'lightAt', 'lightFromModel', 'lightNode'} & set(convert_it(None)))  # a prop that casts none says nothing of one
+            self.assertFalse({'lightAt', 'lightFromModel', 'lightNode', 'lightColour'} & set(convert_it(None)))  # a prop that casts none says nothing of one
             bare = (Path(scratch) / 'ek_x.mdl').read_text(encoding='cp1252'); self.assertNotIn('node light', bare); self.assertNotIn('newanim', bare)
             # A model made before lights were nodes is given the same (`relit`), a decompiled one with its lines indented too, and twice is once.
             self.assertEqual(convert.relit(bare, 'ek_x', {'colour': 3, 'at': [0.5, 0, 1]}), text); self.assertEqual(convert.relit(text, 'ek_x', {'colour': 3, 'at': [0.5, 0, 1]}), text)

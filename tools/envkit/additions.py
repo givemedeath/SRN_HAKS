@@ -341,6 +341,13 @@ def command_placeables(args):
     # before that has no node, and would go into the pack dark.
     dark = [name for name, placed in chosen.items() if placed.get('light') and told(name).get('lightNode') != convert.light_node(name)]
     require(not dark, 'Convert these again (envkit game): their conversion gave them no light node: ' + ', '.join(dark))
+    # The node is in the compiled model, which is copied as it is: a colour changed in the game set since, or a light
+    # taken out of it, would ship the old light, the second with no `cast` in the catalog to say so. The set's digest
+    # does not tell either, since it leaves out what a set says of the row (review of PR 275, 2026-12-17).
+    other = [name for name, placed in chosen.items() if placed.get('light') and told(name).get('lightColour') != placed['light']['colour']]
+    require(not other, 'Convert these again (envkit game): their light was converted in another colour than the game set states: ' + ', '.join(other))
+    left = [name for name, placed in chosen.items() if not placed.get('light') and told(name).get('lightNode')]
+    require(not left, 'Convert these again (envkit game): they were converted with a light the game set no longer states: ' + ', '.join(left))
     # A slab on the ground left a block is told in its report (`blocksLow`) and by a note that a long run scrolls past:
     # the Talismonger ritual circle was packed as a block 2.6 metres across (2026-12-04). It is decided before it has a row.
     # What ships is the collision file of the conversion, so the set and the conversion agree on whether it is walked across:

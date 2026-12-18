@@ -131,14 +131,20 @@ class CommandTests(unittest.TestCase):
             # A light is a node of the model, where the conversion measured it (`convert.placeable`), and the row names none.
             lamp = {'label': 'Shop, Bin', 'sound': 28, 'light': {'colour': 3, 'at': [0, 0.5, 2]}}
             (repo / 'sets' / 'shop.json').write_text(json.dumps({'models': {'ek_a': {'source': 'models/a', 'height': 1.0, 'placeable': lamp}}}), encoding='utf-8')
-            for told in ({}, {'lightAt': [0.0, 0.5, 1.0]}, {'lightAt': [0.0, 0.5, 2.0]}):  # converted before it had a light, with its light elsewhere, and before lights were nodes
+            for told in ({}, {'lightAt': [0.0, 0.5, 1.0]}, {'lightAt': [0.0, 0.5, 2.0]},  # converted before it had a light, with its light elsewhere, before lights were nodes,
+                         {'lightAt': [0.0, 0.5, 2.0], 'lightNode': 'ek_a_l0'}, {'lightAt': [0.0, 0.5, 2.0], 'lightNode': 'ek_a_l0', 'lightColour': 1}):  # and in no colour or another (review of PR 275)
                 (built / 'report.json').write_text(json.dumps(told), encoding='utf-8')
                 with self.assertRaisesRegex(ValueError, r'Convert these again \(envkit game\).*ek_a'):
                     run()
             self.assertNotIn(b'0.5000', (repo / 'tables' / 'placeables.2da').read_bytes())
-            (built / 'report.json').write_text(json.dumps({'lightAt': [0.0, 0.5, 2.0], 'lightNode': 'ek_a_l0'}), encoding='utf-8'); run()
+            (built / 'report.json').write_text(json.dumps({'lightAt': [0.0, 0.5, 2.0], 'lightNode': 'ek_a_l0', 'lightColour': 3}), encoding='utf-8'); run()
             self.assertNotIn(b'0.5000', (repo / 'tables' / 'placeables.2da').read_bytes()); self.assertEqual(placeables.lit((repo / 'tables' / 'placeables.2da').read_bytes().decode('cp1252')), {})
             self.assertEqual(catalog.load(listed)['placeables'][0]['cast'], 'ek_a_l0')  # what a script switches by the model's animations
+            # A light taken out of the game set since is still in the compiled model, which would ship casting it with no `cast` to say so (review of PR 275).
+            (repo / 'sets' / 'shop.json').write_text(json.dumps({'models': {'ek_a': {'source': 'models/a', 'height': 1.0, 'placeable': {'label': 'Shop, Bin', 'sound': 28}}}}), encoding='utf-8')
+            with self.assertRaisesRegex(ValueError, r'Convert these again \(envkit game\): they were converted with a light the game set no longer states: ek_a'):
+                run()
+            self.assertEqual(catalog.load(listed)['placeables'][0]['cast'], 'ek_a_l0')  # nothing was written
             # A sound follows the game set as a light does: a row once kept the sound it was registered with (the magic props, 2026-12-04).
             table = lambda: (repo / 'tables' / 'placeables.2da').read_bytes().decode('cp1252')
             self.assertEqual(placeables.sounds(table())['ek_a'], 28)
@@ -146,22 +152,22 @@ class CommandTests(unittest.TestCase):
             set_as(); before = table(); run()
             self.assertEqual(placeables.sounds(table())['ek_a'], 18); self.assertEqual(len(table()), len(before))  # in its column, nothing else moved
             # A slab left a block is decided before it is registered: its note alone let the ritual circle through (2026-12-04).
-            (built / 'report.json').write_text(json.dumps({'lightAt': [0.0, 0.5, 2.0], 'lightNode': 'ek_a_l0', 'blocksLow': 0.11}), encoding='utf-8')
+            (built / 'report.json').write_text(json.dumps({'lightAt': [0.0, 0.5, 2.0], 'lightNode': 'ek_a_l0', 'lightColour': 3, 'blocksLow': 0.11}), encoding='utf-8')
             with self.assertRaisesRegex(ValueError, 'slabs on the ground.*ek_a'):
                 run()
             set_as(underfoot=False); run()  # stated a block
             set_as(underfoot=True)  # stated walked across after converting: the collision file built is still the block
             with self.assertRaisesRegex(ValueError, r'Convert these again \(envkit game\).*differ on whether they are laid underfoot: ek_a'):
                 run()
-            (built / 'report.json').write_text(json.dumps({'lightAt': [0.0, 0.5, 2.0], 'lightNode': 'ek_a_l0', 'underfoot': True}), encoding='utf-8'); run()
+            (built / 'report.json').write_text(json.dumps({'lightAt': [0.0, 0.5, 2.0], 'lightNode': 'ek_a_l0', 'lightColour': 3, 'underfoot': True}), encoding='utf-8'); run()
             # All a set says of converting a model is held so, where the conversion recorded it (`convert.stated`).
             laid = {'source': 'models/a', 'height': 1.0, 'underfoot': True}
-            (built / 'report.json').write_text(json.dumps({'lightAt': [0.0, 0.5, 2.0], 'lightNode': 'ek_a_l0', 'underfoot': True, 'set': convert.stated({**laid, 'placeable': lamp})}), encoding='utf-8'); run()
+            (built / 'report.json').write_text(json.dumps({'lightAt': [0.0, 0.5, 2.0], 'lightNode': 'ek_a_l0', 'lightColour': 3, 'underfoot': True, 'set': convert.stated({**laid, 'placeable': lamp})}), encoding='utf-8'); run()
             self.assertEqual(convert.stated(laid), convert.stated({**laid, 'placeable': {'label': 'Other', 'sound': 17}}))  # its row's label and sound are no part of it
-            (built / 'report.json').write_text(json.dumps({'lightAt': [0.0, 0.5, 2.0], 'lightNode': 'ek_a_l0', 'underfoot': True, 'set': convert.stated({**laid, 'height': 1.2})}), encoding='utf-8')
+            (built / 'report.json').write_text(json.dumps({'lightAt': [0.0, 0.5, 2.0], 'lightNode': 'ek_a_l0', 'lightColour': 3, 'underfoot': True, 'set': convert.stated({**laid, 'height': 1.2})}), encoding='utf-8')
             with self.assertRaisesRegex(ValueError, 'their game set entry has changed since they were converted: ek_a'):
                 run()
-            (built / 'report.json').write_text(json.dumps({'lightAt': [0.0, 0.5, 2.0], 'lightNode': 'ek_a_l0', 'underfoot': True}), encoding='utf-8')
+            (built / 'report.json').write_text(json.dumps({'lightAt': [0.0, 0.5, 2.0], 'lightNode': 'ek_a_l0', 'lightColour': 3, 'underfoot': True}), encoding='utf-8')
             set_as()  # and the other way: built to be walked across, its set no longer saying so
             with self.assertRaisesRegex(ValueError, 'differ on whether they are laid underfoot: ek_a'):
                 run()

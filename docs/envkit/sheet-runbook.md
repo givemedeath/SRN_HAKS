@@ -835,8 +835,8 @@ withdrawal before anything is written.
 
 A prop's cast light is a node of its model (`<name>_l0`), written by `envkit game` where it measured the light from
 the model (the report's `lightAt` and `lightNode`), and `placeables` gives its row no light and its catalog entry
-`cast`. A light moved in the game set since, or given to a prop converted before it had one or before lights were
-nodes (2026-12-17), is refused until the prop is converted again, so that none ships in the air or dark. A prop
+`cast`. A light moved, recoloured or taken out in the game set since, or given to a prop converted before it had one or before lights were
+nodes (2026-12-17), is refused until the prop is converted again, so that none ships in the air, dark, in an old colour or still lit: the node is in the compiled model, which is copied as it is. A prop
 already in the pack with no source to convert again takes its node from `envkit relight --work <fresh folder>
 [--models <game set>] [--model <name>]`, which compiles the pack's model again with the node and refuses one whose
 meshes come out changed. `envkit packed` reports a row of the set that names a light, a model without its node and
