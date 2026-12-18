@@ -80,7 +80,8 @@ AssignCommand(oThing, PlayAnimation(bOn ? ANIMATION_PLACEABLE_ACTIVATE : ANIMATI
 - The object must not be static for a script to switch it. A static copy still casts its light, and the light turns
   with it however it is placed, so a prop no script will switch may be made static.
 - The game draws no flare at the light.
-- A model holds one light, at one lamp of the prop; its other lamps only glow.
+- A model holds one light, at one lamp of the prop; its other lamps only glow. (A model with two nodes works, as
+  told below; the game sets state one.)
 
 Sixty-three models cast a light (2026-12-17): the rail yard's light tower, the Chop Shop clinic's surgical light, the
 Iron Sight Arms gunsmith bench and shooting booths, the Ares Depot watch booth, vehicle gate and drone dock, the
@@ -118,8 +119,17 @@ flames with its light) and came back; a static copy of the light tower turned ha
 light turned a quarter round kept their light at their lamps, and no flare was drawn at any. `envkit check lights`
 on the furnishings set showed the same of its five: lit, out and on again.
 
-Not tried: more than one light node on a prop, and what a player who enters the area after a script put a light
-out sees.
+Two more things were tried the same night (user: "test these"; fixture ntwa), in a module of two areas:
+
+- **A light put out while nobody is there stays out for whoever comes in.** With the player sent to a second area,
+  the call above put out the check-in desk's light in the first (the module's log has the player in the second area
+  at that moment); sent back, the player found the desk dark and its ground unlit, and the call lit it again. So a
+  script need not put a light out again when a player enters. This was one player leaving and coming back, for whom
+  the client loads the area afresh, not a second player joining.
+- **A model may hold more than one light node.** A copy of the desk with two nodes, 2.5 m to either side, each keyed
+  in the four animations, lit the ground on both sides; one call put both out and one brought both back. A game set
+  still states one `light` for a prop, so no shipped model has two: this is what a later change to the sets could
+  rely on.
 
 ## A fire
 

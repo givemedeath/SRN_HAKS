@@ -2378,7 +2378,8 @@ triangles in the sixty-three came out as they went in. The tool lists a mesh's v
 models' bytes differ from before by more than the node. No picture, material, walkmesh or blueprint changed. The
 node's reach and strength (radius 12, the row's colour of the game's `lightcolor.2da`) were set by measuring it in
 the client against the row's light, side by side (fixtures ncal1 and ncwb); the props were then seen from the pack
-lit, put out by script and lit again, with static copies turned (fixtures npka and nfla). Six of the
+lit, put out by script and lit again, with static copies turned (fixtures npka and nfla), and a light put out while
+the player was in another area was found out on coming back (fixture ntwa). Six of the
 sixty-three are also built into interior rooms (`ek_csc_lamp`, `ek_gr_bench`, `ek_gr_fire`, `ek_hs_sconce`,
 `ek_isa_bench`, `ek_pt_workbnch`), so `tilekit rooms` built the rooms again and ten room tiles of `srn_t_srx02` and
 their sources were written anew with their vertices in the props' new order: all ten hold the 212,357 triangles,
