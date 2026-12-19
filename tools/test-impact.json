@@ -5858,6 +5858,7 @@
     ],
     "tools/release_haks.py": [
       "hakbuilder.json",
+      "tools/release-exclusions.json",
       "tools/shared_tools.py"
     ],
     "tools/robes/apose_skeleton.py": [
@@ -6290,6 +6291,7 @@
     "tools/test_release_haks.py": [
       "hakbuilder.json",
       "srn_tlk/srn.tlk.json",
+      "tools/release-exclusions.json",
       "tools/release_haks.py",
       "tools/shared-tools.lock.json",
       "tools/shared_tools.py",
@@ -7329,6 +7331,9 @@
     ],
     "tools/phenotypes/verify_published_body.py": [
       "srn_body"
+    ],
+    "tools/release_haks.py": [
+      "srn_parts"
     ],
     "tools/robes/build_robe_fixture.py": [
       "srn_2da"

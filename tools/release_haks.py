@@ -9,11 +9,16 @@ about 3,000 resource names with different bytes, and the first one listed wins.
 Each pack is built with the argv of `tools/Build-Haks.ps1` (copies lists included) and reopened to check its
 inventory. nwn_erf writes the day it ran into ERF V1 header bytes 32-39, so each archive's build date is set to the
 release commit's committer date, the same rule SR_NWN's `ops/pack/build-srn-haks.ps1` uses: a rebuild of the same
-commit on any day, here or in SR_NWN, gives the same bytes. Every pack and the talk table are built twice, and the
+commit on any day gives the same bytes, and so does SR_NWN's build of a pack that has no copies list (SR_NWN does not
+apply copies lists, so its `srn_parts` would differ). Every pack and the talk table are built twice, and the
 release is refused if any byte differs.
 
-It refuses a dirty checkout, a HEAD other than --commit, an output folder inside the repository or not empty, and
-any archive of 2 GiB or more (GitHub's limit for one release asset).
+It refuses a dirty checkout, a pack folder holding a file git does not track (ignored files included), a HEAD other
+than --commit, an output folder inside the repository or not empty, and any archive of 2 GiB or more (GitHub's limit
+for one release asset).
+
+`tools/release-exclusions.json` names packs a release leaves out, each with its reason; `release.json` lists them
+under `excluded`. It starts with the four IP-referencing tilesets SR_NWN refuses (D402 item 2).
 
 Usage:
   python tools/release_haks.py --tag v0.1.0 --output DIR [--commit SHA] [--pack NAME ...] [--single-build]
@@ -68,6 +73,21 @@ def inside(path, root):
     return path == root or root in path.parents
 
 
+def exclusions(repo=ROOT):
+    """tools/release-exclusions.json: {pack name: reason} for packs a release leaves out."""
+    path = repo / 'tools' / 'release-exclusions.json'
+    if not path.is_file():
+        return {}
+    document = json.loads(path.read_text(encoding='utf-8-sig'))
+    packs = document.get('packs') if isinstance(document, dict) else None
+    if (document.get('kind') != 'srn-release-exclusions' or type(document.get('schemaVersion')) is not int
+            or document['schemaVersion'] != 1 or not isinstance(packs, dict)
+            or not all(isinstance(r, str) and r.strip() for r in packs.values())):
+        raise Refused('tools/release-exclusions.json is no exclusions list (kind srn-release-exclusions, schema 1, '
+                      'a map of pack name to reason)')
+    return packs
+
+
 def configuration(repo=ROOT):
     data = json.loads((repo / 'hakbuilder.json').read_text(encoding='utf-8-sig'))
     packs = data.get('HakList') or []
@@ -78,9 +98,12 @@ def configuration(repo=ROOT):
 
 def copies_of(pack, repo=ROOT):
     """The copies a pack packs under other names: Get-SrnHakCopies in tools/SrnHaks.Common.psm1, same refusals."""
-    name, listed = pack['Name'], pack.get('Copies')
-    if not listed:
+    name = pack['Name']
+    if 'Copies' not in pack:
         return {}
+    listed = pack['Copies']
+    if not isinstance(listed, str) or not listed:
+        raise Refused(f"HAK '{name}' names a copies list that does not exist: {listed!r}")
     path = (repo / listed).resolve()
     if not inside(path, repo) or not path.is_file():
         raise Refused(f"HAK '{name}' names a copies list that does not exist: {listed}")
@@ -90,7 +113,7 @@ def copies_of(pack, repo=ROOT):
     except ValueError as error:
         raise Refused(refused) from error
     version = document.get('schemaVersion') if isinstance(document, dict) else None
-    if (not isinstance(document, dict) or document.get('kind') != 'srn-hak-copies' or isinstance(version, bool)
+    if (not isinstance(document, dict) or document.get('kind') != 'srn-hak-copies' or type(version) is not int
             or version != 1 or document.get('pack') != name or not isinstance(document.get('copies'), dict)):
         raise Refused(refused)
     source = repo / pack['Path']
@@ -108,6 +131,14 @@ def copies_of(pack, repo=ROOT):
             raise Refused(f'{name} holds no {held}, which {listed} lists {copy} as a copy of.')
         copies[copy] = held
     return copies
+
+
+def tracked_files(source, repo=ROOT):
+    """The files git tracks directly in a pack folder (nwn_erf packs one level, as Build-Haks.ps1 does)."""
+    relative = source.resolve().relative_to(repo.resolve()).as_posix().rstrip('/') + '/'
+    listed = subprocess.run(['git', '-C', str(repo), 'ls-files', '-z', '--', relative], check=True,
+                            capture_output=True).stdout.decode('utf-8').split('\0')
+    return sorted(p[len(relative):] for p in listed if p.startswith(relative) and '/' not in p[len(relative):])
 
 
 def stamp_erf_date(path, when):
@@ -130,6 +161,11 @@ def build_pack(pack, destination, erf, when, repo=ROOT):
     if pack.get('CompileModels'):
         raise Refused(f"{pack['Name']} asks for compiled models, which a release does not build")
     copies = copies_of(pack, repo)
+    tracked = tracked_files(source, repo)
+    on_disk = sorted(p.name for p in source.iterdir() if p.is_file())
+    extra = sorted(set(on_disk) - set(tracked))
+    if extra:
+        raise Refused(f"{pack['Name']} holds files git does not track (ignored ones included): {', '.join(extra[:5])}")
     entries = [str(source)]
     with tempfile.TemporaryDirectory(prefix=f".copies-{pack['Name']}-", dir=destination.parent) as stage:
         for copy, held in copies.items():
@@ -146,7 +182,7 @@ def build_pack(pack, destination, erf, when, repo=ROOT):
     if listing.returncode:
         raise Refused(f"Failed to reopen {pack['Name']}.hak")
     actual = sorted(line.strip() for line in listing.stdout.splitlines() if line.strip())
-    expected = sorted([p.name for p in source.iterdir() if p.is_file()] + list(copies))
+    expected = sorted(tracked + list(copies))
     if actual != expected:
         raise Refused(f"{pack['Name']}.hak inventory does not match its source directory and copies list.")
     stamp_erf_date(destination, when)
@@ -203,11 +239,16 @@ def release(tag, output, commit=None, packs=None, single=False, repo=ROOT, tools
     if not TAG.match(tag or ''):
         raise Refused(f"'{tag}' is no release tag (vMAJOR.MINOR.PATCH, optionally with a -suffix)")
     data, registered = configuration(repo)
+    left_out = exclusions(repo)
+    unknown = sorted(set(left_out) - {p['Name'] for p in registered})
+    if unknown:
+        raise Refused('tools/release-exclusions.json names packs hakbuilder.json does not register: ' + ', '.join(unknown))
+    registered = [p for p in registered if p['Name'] not in left_out]
     names = [p['Name'] for p in registered]
     if packs:
         unknown = [p for p in packs if p not in names]
         if unknown:
-            raise Refused('Unknown HAK pack(s): ' + ', '.join(unknown))
+            raise Refused('Unknown or excluded HAK pack(s): ' + ', '.join(unknown))
     subset = bool(packs) and sorted(set(packs)) != sorted(names)
     if single and not subset and not tag.endswith('-dryrun'):
         raise Refused('--single-build is for dry runs: give --pack or a tag ending in -dryrun')
@@ -245,6 +286,7 @@ def release(tag, output, commit=None, packs=None, single=False, repo=ROOT, tools
         'tools': {'neverwinterNim': erf['version'], 'nwn_erf': erf['sha256'], 'nwn_tlk': tlk['sha256']},
         'packs': rows,
         'talkTable': talk,
+        'excluded': [{'pack': name, 'reason': left_out[name]} for name in sorted(left_out)],
     }
     (output / 'release.json').write_text(json.dumps(document, indent=2) + '\n', encoding='utf-8')
     sums = [f"{r['sha256']}  {r['file']}" for r in rows] + [f"{talk['sha256']}  {talk['file']}"]

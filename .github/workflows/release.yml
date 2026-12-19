@@ -19,7 +19,7 @@ on:
   workflow_dispatch:
     inputs:
       packs:
-        description: Packs to build, space-separated (empty builds every pack). Always a dry run.
+        description: Packs to build, space-separated (empty builds every pack not excluded). Always a dry run.
         type: string
         default: srn_2da srn_door srn_parts
 
@@ -50,10 +50,13 @@ jobs:
         shell: bash
         env:
           PYTHON: ${{ steps.interpreter.outputs.python-path }}
+          EVENT: ${{ github.event_name }}
           # Free text from the dispatch form: read from the environment and checked word by word, never spliced in.
-          PACKS: ${{ github.event_name == 'workflow_dispatch' && inputs.packs || 'srn_2da srn_door srn_parts' }}
+          # An empty value builds every pack, so it is passed through as is.
+          PACKS_INPUT: ${{ inputs.packs }}
         run: |
           set -euo pipefail
+          if [ "$EVENT" = pull_request ]; then PACKS='srn_2da srn_door srn_parts'; else PACKS="$PACKS_INPUT"; fi
           args=()
           for pack in $PACKS; do
             [[ "$pack" =~ ^[a-z0-9_]{1,16}$ ]] || { echo "::error::'$pack' is no pack name"; exit 2; }
@@ -89,12 +92,19 @@ jobs:
           fetch-depth: 0
           filter: blob:none
           lfs: false
-      - name: Refuse a tag that is not on main
+      - name: Refuse a tag that is not on main, or that already has a release
         shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
           git fetch --no-tags --filter=blob:none origin main
           git merge-base --is-ancestor "$GITHUB_SHA" origin/main || { echo "::error::$GITHUB_REF_NAME is not a commit in main"; exit 2; }
+          # A re-run after a partial upload would otherwise make a second draft for the same tag.
+          if gh release view "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo "::error::$GITHUB_REF_NAME already has a release or draft; delete the draft first to build it again"
+            exit 2
+          fi
       - uses: actions/setup-python@v6
         id: interpreter
         with:

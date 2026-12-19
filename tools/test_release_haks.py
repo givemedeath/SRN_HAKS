@@ -122,7 +122,7 @@ class ReleaseTests(unittest.TestCase):
         cases = [
             (dict(tag='latest', output=self.out), 'no release tag'),
             (dict(tag='v1.0.0', output=self.repo / 'inside'), 'outside the repository'),
-            (dict(tag='v1.0.0', output=self.out, packs=['srn_z']), 'Unknown HAK pack'),
+            (dict(tag='v1.0.0', output=self.out, packs=['srn_z']), 'Unknown or excluded HAK pack'),
             (dict(tag='v1.0.0', output=self.out, single=True), 'dry runs'),
             (dict(tag='v1.0.0', output=self.out, commit='0' * 40), 'not the release commit'),
         ]
@@ -136,6 +136,49 @@ class ReleaseTests(unittest.TestCase):
         (self.repo / 'srn_a' / 'new.tga').write_bytes(b'x')
         with self.assertRaisesRegex(release_haks.Refused, 'uncommitted or untracked'):
             self.run_release('v1.0.0', self.out.with_name('out3'))
+
+    def test_excluded_packs_are_left_out_and_listed(self):
+        (self.repo / 'tools' / 'release-exclusions.json').write_text(json.dumps(
+            {'schemaVersion': 1, 'kind': 'srn-release-exclusions', 'packs': {'srn_b': 'not cleared'}}))
+        git(self.repo, 'add', '-A')
+        git(self.repo, 'commit', '-q', '-m', 'exclude')
+        document = self.run_release('v1.0.0', self.out)
+        self.assertTrue(document['complete'])
+        self.assertEqual([p['file'] for p in document['packs']], ['srn_a.hak'])
+        self.assertEqual(document['excluded'], [{'pack': 'srn_b', 'reason': 'not cleared'}])
+        self.assertFalse((self.out / 'srn_b.hak').exists())
+        with self.assertRaisesRegex(release_haks.Refused, 'excluded'):
+            self.run_release('v1.0.0', self.out.with_name('out2'), packs=['srn_b'])
+
+    def test_an_exclusion_of_an_unknown_pack_is_refused(self):
+        (self.repo / 'tools' / 'release-exclusions.json').write_text(json.dumps(
+            {'schemaVersion': 1, 'kind': 'srn-release-exclusions', 'packs': {'srn_z': 'gone'}}))
+        git(self.repo, 'add', '-A')
+        git(self.repo, 'commit', '-q', '-m', 'exclude')
+        with self.assertRaisesRegex(release_haks.Refused, 'does not register: srn_z'):
+            self.run_release('v1.0.0', self.out)
+
+    def test_an_ignored_file_in_a_pack_is_refused(self):
+        (self.repo / '.gitignore').write_text('*.bak\n')
+        git(self.repo, 'add', '-A')
+        git(self.repo, 'commit', '-q', '-m', 'ignore')
+        (self.repo / 'srn_a' / 'old.bak').write_bytes(b'x')
+        with self.assertRaisesRegex(release_haks.Refused, 'does not track.*old.bak'):
+            self.run_release('v1.0.0', self.out)
+
+    def test_copies_lists_are_read_as_strictly_as_the_build(self):
+        builder = json.loads((self.repo / 'hakbuilder.json').read_text())
+        for copies, document, words in (
+                ('', None, 'does not exist'),
+                ('./docs/copies.json', {'kind': 'srn-hak-copies', 'schemaVersion': 1.0, 'pack': 'srn_a',
+                                        'copies': {'copy_of_held.tga': 'held.tga'}}, 'no copies list')):
+            with self.subTest(words=words):
+                builder['HakList'][1]['Copies'] = copies
+                (self.repo / 'hakbuilder.json').write_text(json.dumps(builder))
+                if document:
+                    (self.repo / 'docs' / 'copies.json').write_text(json.dumps(document))
+                with self.assertRaisesRegex(release_haks.Refused, words):
+                    release_haks.copies_of(builder['HakList'][1], self.repo)
 
     def test_a_broken_copies_list_is_refused(self):
         (self.repo / 'docs' / 'copies.json').write_text(json.dumps(
