@@ -80,7 +80,8 @@ def exclusions(repo=ROOT):
         return {}
     document = json.loads(path.read_text(encoding='utf-8-sig'))
     packs = document.get('packs') if isinstance(document, dict) else None
-    if (document.get('kind') != 'srn-release-exclusions' or type(document.get('schemaVersion')) is not int
+    if (not isinstance(document, dict) or document.get('kind') != 'srn-release-exclusions'
+            or type(document.get('schemaVersion')) is not int
             or document['schemaVersion'] != 1 or not isinstance(packs, dict)
             or not all(isinstance(r, str) and r.strip() for r in packs.values())):
         raise Refused('tools/release-exclusions.json is no exclusions list (kind srn-release-exclusions, schema 1, '

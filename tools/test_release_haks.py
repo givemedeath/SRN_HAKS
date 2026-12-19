@@ -48,6 +48,17 @@ class ErfDateTests(unittest.TestCase):
                 release_haks.stamp_erf_date(path, release_haks.dt.datetime(2026, 1, 1))
 
 
+class ExclusionsTests(unittest.TestCase):
+    def test_a_document_that_is_no_object_is_refused(self):
+        with tempfile.TemporaryDirectory() as holder:
+            repo = Path(holder)
+            (repo / 'tools').mkdir()
+            for document in ([], 'a pack name', None):
+                (repo / 'tools' / 'release-exclusions.json').write_text(json.dumps(document))
+                with self.assertRaisesRegex(release_haks.Refused, 'no exclusions list'):
+                    release_haks.exclusions(repo)
+
+
 @unittest.skipUnless(tools_available(), 'pinned nwn_erf and nwn_tlk unavailable (run tools/Bootstrap-Tools.ps1)')
 class ReleaseTests(unittest.TestCase):
     """A stand-in repository: packs srn_b and srn_a (in that order), srn_a with one copy, and a two-entry talk table."""

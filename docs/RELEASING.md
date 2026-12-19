@@ -59,7 +59,8 @@ only you can see.
 
 A pull request that changes the workflow or `tools/release_haks.py` builds three packs twice and uploads
 `release.json` and `SHA256SUMS` as an artifact. The Actions tab's **Run workflow** button does the same for the packs
-you name, or for every pack not excluded when the list is empty. A dry run never makes a release.
+you name, or for every pack not excluded when the list is empty; it gets the release job's disk space and time limit
+for that. A dry run never makes a release.
 
 Locally, with the pinned tools bootstrapped (`tools/Bootstrap-Tools.ps1`):
 
