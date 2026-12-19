@@ -1,0 +1,138 @@
+name: Release
+
+# A pushed tag vMAJOR.MINOR.PATCH on a commit in main builds every pack and the talk table twice from clean
+# (tools/release_haks.py), and attaches them with release.json and SHA256SUMS to a DRAFT GitHub Release. Nothing
+# is published here: the operator reads the draft, records the asset-rights clearance and publishes it by hand
+# (docs/RELEASING.md).
+#
+# A pull request that changes this workflow or the release script, and a manual dispatch, run a dry run on a
+# few packs with a -dryrun tag and upload only release.json and SHA256SUMS. A dry run never makes a release.
+
+on:
+  push:
+    tags: ['v*']
+  pull_request:
+    branches: [main]
+    paths:
+      - .github/workflows/release.yml
+      - tools/release_haks.py
+  workflow_dispatch:
+    inputs:
+      packs:
+        description: Packs to build, space-separated (empty builds every pack). Always a dry run.
+        type: string
+        default: srn_2da srn_door srn_parts
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  dry-run:
+    name: Dry run
+    if: github.event_name != 'push'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          filter: blob:none
+          lfs: false
+      - uses: actions/setup-python@v6
+        id: interpreter
+        with:
+          python-version: '3.12'
+      - uses: ./.github/actions/srn-tools
+      - name: Build the dry run
+        shell: bash
+        env:
+          PYTHON: ${{ steps.interpreter.outputs.python-path }}
+          # Free text from the dispatch form: read from the environment and checked word by word, never spliced in.
+          PACKS: ${{ github.event_name == 'workflow_dispatch' && inputs.packs || 'srn_2da srn_door srn_parts' }}
+        run: |
+          set -euo pipefail
+          args=()
+          for pack in $PACKS; do
+            [[ "$pack" =~ ^[a-z0-9_]{1,16}$ ]] || { echo "::error::'$pack' is no pack name"; exit 2; }
+            args+=(--pack "$pack")
+          done
+          "$PYTHON" -B tools/release_haks.py --tag v0.0.0-dryrun --commit "$(git rev-parse HEAD)" \
+            --output "$RUNNER_TEMP/release" "${args[@]}"
+          cat "$RUNNER_TEMP/release/release.json" >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: release-dry-run
+          path: |
+            ${{ runner.temp }}/release/release.json
+            ${{ runner.temp }}/release/SHA256SUMS
+          retention-days: 14
+
+  release:
+    name: Draft release
+    if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    permissions:
+      contents: write
+    steps:
+      - name: Make room for a full checkout and every pack
+        shell: bash
+        run: |
+          df -h /
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL
+          df -h /
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          filter: blob:none
+          lfs: false
+      - name: Refuse a tag that is not on main
+        shell: bash
+        run: |
+          set -euo pipefail
+          git fetch --no-tags --filter=blob:none origin main
+          git merge-base --is-ancestor "$GITHUB_SHA" origin/main || { echo "::error::$GITHUB_REF_NAME is not a commit in main"; exit 2; }
+      - uses: actions/setup-python@v6
+        id: interpreter
+        with:
+          python-version: '3.12'
+      - uses: ./.github/actions/srn-tools
+      - name: Build every pack and the talk table twice
+        shell: bash
+        env:
+          PYTHON: ${{ steps.interpreter.outputs.python-path }}
+        run: |
+          set -euo pipefail
+          "$PYTHON" -B tools/release_haks.py --tag "$GITHUB_REF_NAME" --commit "$GITHUB_SHA" --output "$RUNNER_TEMP/release"
+          df -h /
+      - uses: actions/upload-artifact@v7
+        with:
+          name: release-file
+          path: |
+            ${{ runner.temp }}/release/release.json
+            ${{ runner.temp }}/release/SHA256SUMS
+          retention-days: 90
+      - name: Attach the files to a draft release
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PYTHON: ${{ steps.interpreter.outputs.python-path }}
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/release"
+          "$PYTHON" - "$out/release.json" > "$RUNNER_TEMP/notes.md" <<'EOF'
+          import json, sys
+          r = json.load(open(sys.argv[1]))
+          print(f"SRN_HAKS {r['tag']} at `{r['commit']}`. Draft: record the asset-rights clearance before publishing "
+                "(docs/RELEASING.md).\n")
+          print(f"Built twice from clean with neverwinter.nim {r['tools']['neverwinterNim']}; ERF build date "
+                f"{r['buildDateUtc']} (the commit's committer date). Mount order: {r['mountOrder']}.\n")
+          print('| # | File | Bytes | SHA-256 |\n|---|---|---|---|')
+          for i, p in enumerate(r['packs'] + [r['talkTable']], 1):
+              print(f"| {i} | {p['file']} | {p['bytes']} | `{p['sha256']}` |")
+          EOF
+          gh release create "$GITHUB_REF_NAME" --draft --verify-tag --title "SRN_HAKS $GITHUB_REF_NAME" \
+            --notes-file "$RUNNER_TEMP/notes.md" "$out"/*.hak "$out"/*.tlk "$out/release.json" "$out/SHA256SUMS"

@@ -5856,6 +5856,10 @@
       "docs/phenotypes/human-male-v2-assets.json",
       "tools/phenotypes/audit_pelvis_package.py"
     ],
+    "tools/release_haks.py": [
+      "hakbuilder.json",
+      "tools/shared_tools.py"
+    ],
     "tools/robes/apose_skeleton.py": [
       "tools/robes/build_robe_model.py",
       "tools/robes/fit_math.py",
@@ -6279,6 +6283,14 @@
       "tools/ci-test-durations.json",
       "tools/phenotypes/shared_toolchain.py",
       "tools/phenotypes/tool_runtime.py",
+      "tools/shared-tools.lock.json",
+      "tools/shared_tools.py",
+      "tools/toolchain.lock.json"
+    ],
+    "tools/test_release_haks.py": [
+      "hakbuilder.json",
+      "srn_tlk/srn.tlk.json",
+      "tools/release_haks.py",
       "tools/shared-tools.lock.json",
       "tools/shared_tools.py",
       "tools/toolchain.lock.json"
@@ -7356,6 +7368,9 @@
       "srn_body_tex",
       "srn_weapon"
     ],
+    "tools/test_release_haks.py": [
+      "srn_tlk"
+    ],
     "tools/tilekit/__main__.py": [
       "srn_2da",
       "srn_door"
@@ -8026,6 +8041,7 @@
     "tools/test_clean_checkout.py",
     "tools/test_combat_release_manifest.py",
     "tools/test_hak_copies.py",
+    "tools/test_release_haks.py",
     "tools/test_shared_tools.py",
     "tools/test_test_impact.py",
     "tools/test_thin_walls.py",
