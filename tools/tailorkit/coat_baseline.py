@@ -1,0 +1,142 @@
+"""Verify the coat reference bytes, or rebuild them in a fresh folder, one job at a time."""
+import argparse
+import hashlib
+import json
+from pathlib import Path
+import subprocess
+import sys
+import time
+
+
+ROOT = Path(__file__).resolve().parents[2]
+LOCK = ROOT / 'docs/tailorkit/coat-baseline-v1.json'
+BODIES = ('pmh0', 'pfh0', 'pmg0')
+OUTFITS = {'vendor': 'street-vendor', 'office': 'office'}
+OVER = {'coat4020': 'vendor', 'coat4021': 'vendor', 'coat5010': 'office'}
+JOBS = (*OUTFITS, *OVER)
+DONOR = 'donor/ascii/pmh0_robe221.mdl'
+
+
+def read(path):
+    return json.loads(path.read_text(encoding='utf-8'))
+
+
+def check_files(folder, expected, *, exact=False):
+    """Compare by relative name as well as content. Duplicate maps are separate resources."""
+    issues = []
+    if exact:
+        for name in sorted({p.name for p in folder.iterdir()} - expected.keys()):
+            issues.append(f'unexpected {folder / name}')
+    for name, digest in expected.items():
+        path = folder / name
+        if not path.is_file():
+            issues.append(f'missing {path}')
+        elif hashlib.sha256(path.read_bytes()).hexdigest() != digest:
+            issues.append(f'SHA-256 differs for {path}')
+    if issues:
+        raise ValueError('\n'.join(issues))
+
+
+def verify(folder, body, job, lock):
+    expected = lock['resources'][body][job]
+    bake = read(folder / 'bake.json')
+    if bake['body'] != body or bake['gates']['passed'] is not True or bake['gates']['failures']:
+        raise ValueError(f'{folder}: wrong body or failed gates')
+    if job in OVER:
+        robe = read(folder / 'robe.json')
+        if robe['donor']['sha256'] != lock['inputs'][DONOR] or robe['number'] != int(job[4:]):
+            raise ValueError(f'{folder}: wrong donor or robe number')
+    else:
+        options = bake['build']['options']
+        if not options['draped'] or not options['compiled'] or options['design'] != lock['designs'][OUTFITS[job]]:
+            raise ValueError(f'{folder}: expected a draped and compiled {job} outfit')
+    check_files(folder / 'resources', expected, exact=True)
+    return len(expected)
+
+
+def check_inputs(args, bodies, lock):
+    """Check the actual runtime files before calling the kit. Keep local paths out of the lock."""
+    check_files(args.blender.parent, {args.blender.name: lock['blender']['sha256']})
+    check_files(args.xatlas, lock['xatlas'])
+    check_files(args.inputs, lock['inputs'])
+    check_files(ROOT / 'srn_body', lock['bodyPack'])
+    from tools.tailorkit import design
+    for name, expected in lock['designs'].items():
+        if design.digest(design.load(name)) != expected:
+            raise ValueError(f'Design changed: {name}')
+    if args.reuse_outfits:
+        for body in bodies:
+            for job in dict.fromkeys(OVER[j] for j in (args.job or OVER)):
+                verify(args.reuse_outfits / body / job, body, job, lock)
+
+
+def command(args, folder, body, job):
+    common = ['--body', body, '--body-pack', 'srn_body', '--xatlas', str(args.xatlas)]
+    if job in OUTFITS:
+        return ['build', str(folder), '--design', OUTFITS[job], '--body-textures', 'srn_body_tex',
+                '--nwn-root', str(args.nwn_root), '--pack', 'srn_parts', '--pack', 'srn_robe',
+                '--blender', str(args.blender.resolve()), *common]
+    outfit = (args.reuse_outfits or args.root) / body / OVER[job]
+    flags = ['--open'] if job != 'coat4020' else []
+    if job == 'coat5010':
+        flags.extend(['--kind', 'blazer', '--model', 'office', '--over-number', '5010'])
+    return ['jacket', str(folder), '--number', job[4:], '--over', str(outfit / 'resources'),
+            '--donor', str(args.inputs / DONOR), '--animations', str(args.inputs / 'animations'), *flags, *common]
+
+
+def run_job(args, folder, body, job):
+    profile = ['-m', 'cProfile', '-o', str(args.root / f'{body}-{job}.prof')] if args.profile else []
+    cmd = [sys.executable, '-B', *profile, '-m', 'tools.tailorkit', *command(args, folder, body, job)]
+    start = time.perf_counter()
+    subprocess.run(cmd, check=True)
+    print(f'{body}/{job} {time.perf_counter() - start:.1f} s', flush=True)
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('root', type=Path, help='body/build folders to verify, or a new output under .tmp')
+    parser.add_argument('--body', choices=BODIES, help='default all three')
+    parser.add_argument('--job', choices=JOBS, action='append', help='select jobs to verify or coats to rebuild over reused outfits')
+    parser.add_argument('--build', action='store_true', help='run the serial baseline before comparing')
+    parser.add_argument('--profile', action='store_true', help='save cProfile data for each build')
+    parser.add_argument('--reuse-outfits', type=Path, help='build only coats over verified outfits from this root')
+    for flag in ('inputs', 'blender', 'xatlas', 'nwn-root'):
+        parser.add_argument('--' + flag, type=Path)
+    args = parser.parse_args(argv)
+    lock = read(LOCK)
+    bodies = (args.body,) if args.body else BODIES
+    jobs = tuple(dict.fromkeys(args.job)) if args.job else JOBS
+    if args.build:
+        if not (args.inputs and args.blender and args.xatlas and (args.nwn_root or args.reuse_outfits)):
+            parser.error('--build needs --inputs, --blender, --xatlas and --nwn-root or --reuse-outfits')
+        if args.job and (not args.reuse_outfits or not set(jobs).issubset(OVER)):
+            parser.error('select individual builds with --reuse-outfits and --job coatNUMBER')
+        if Path.cwd() != ROOT or ROOT / '.tmp' not in args.root.resolve().parents or args.root.exists():
+            parser.error('build from the repository root into a new folder under .tmp')
+        from tools.tailorkit.tailor import source_digest
+        source = source_digest()
+        check_inputs(args, bodies, lock)
+        if args.reuse_outfits and not args.job:
+            jobs = tuple(OVER)
+        args.root.mkdir(parents=True)
+    elif args.profile or args.reuse_outfits or args.blender or args.xatlas or args.inputs or args.nwn_root:
+        parser.error('runtime and input options require --build')
+    count = 0
+    for body in bodies:
+        for job in jobs:
+            folder = args.root / body / job
+            if args.build:
+                run_job(args, folder, body, job)
+            count += verify(folder, body, job, lock)
+    if args.build:
+        check_inputs(args, bodies, lock)
+        if source_digest() != source:
+            raise ValueError('Kit source changed during the run')
+    print(f'{count} resources match the Blender {lock["blender"]["version"]} reference')
+
+
+if __name__ == '__main__':
+    try:
+        main()
+    except (OSError, ValueError, KeyError, subprocess.CalledProcessError) as error:
+        sys.exit(str(error))
