@@ -6134,10 +6134,9 @@
       "tools/tailorkit/utility.py"
     ],
     "tools/tailorkit/blazer.py": [
-      "tools/armorkit/__init__.py",
       "tools/armorkit/registry.py",
-      "tools/armorkit/robe.py",
-      "tools/tailorkit/tailor.py"
+      "tools/tailorkit/tailor.py",
+      "tools/tailorkit/trim.py"
     ],
     "tools/tailorkit/boot.py": [
       "tools/tailorkit/tailor.py"
@@ -6180,7 +6179,11 @@
       "tools/phenomorpher/phenomorpher/engine/__init__.py",
       "tools/phenomorpher/phenomorpher/engine/native_motion.py",
       "tools/tailorkit/blazer.py",
+      "tools/tailorkit/puffer.py",
       "tools/tailorkit/tailor.py"
+    ],
+    "tools/tailorkit/puffer.py": [
+      "tools/tailorkit/trim.py"
     ],
     "tools/tailorkit/register.py": [
       "tools/armorkit/__init__.py",
@@ -6255,7 +6258,9 @@
       "tools/tailorkit/__main__.py",
       "tools/tailorkit/blazer.py",
       "tools/tailorkit/design.py",
-      "tools/tailorkit/jacket.py"
+      "tools/tailorkit/jacket.py",
+      "tools/tailorkit/puffer.py",
+      "tools/tailorkit/trim.py"
     ],
     "tools/tailorkit/test_record.py": [
       "tools/armorkit/__init__.py",
@@ -6274,6 +6279,12 @@
       "tools/tailorkit/boot.py",
       "tools/tailorkit/tailor.py",
       "tools/tailorkit/utility.py"
+    ],
+    "tools/tailorkit/trim.py": [
+      "tools/armorkit/__init__.py",
+      "tools/armorkit/registry.py",
+      "tools/armorkit/robe.py",
+      "tools/tailorkit/tailor.py"
     ],
     "tools/tailorkit/utility.py": [
       "tools/armorkit/__init__.py",
