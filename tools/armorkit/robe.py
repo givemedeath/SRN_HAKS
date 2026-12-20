@@ -2428,18 +2428,20 @@ REVIEW = (('pause1', 0.5), ('walk', 0.25), ('run', 0.25), ('conjure2', 0.5), ('c
 SAMPLES = 12  # times each clip is sampled at in a review's stretch table
 
 
-def review(output, body_pack, folders, body='pmh0', sheet=None, worst=25, outfit=None):
+def review(output, body_pack, folders, body='pmh0', sheet=None, worst=25, outfit=None, *, sheet_only=False):
     """The jacket in `output` (`run`) skinned over every clip of `body`'s animation chain, as the client skins a
     robe: {clip: (owner, the edges' 99.9th percentile stretch, the largest, at time)} for the `worst` clips, and
     with `sheet`, a sheet of the `REVIEW` poses with the share of the jacket's vertices inside the body, or with
-    `outfit` = (pack folder, number) inside that outfit's parts of `UNDER` worn on it (`worn_under`)."""
+    `outfit` = (pack folder, number) inside that outfit's parts of `UNDER` worn on it (`worn_under`).
+    With sheet_only skip the stretch scan and require every pose for the requested sheet."""
     from pathlib import Path
     from tools.phenomorpher.phenomorpher.engine import anim_library, native_motion
     from . import view
     with np.load(Path(output) / 'robe.npz') as held:
         vertices, faces, matrix, bones = held['v'], held['f'], held['matrix'], held['bones'].tolist()
         frames = {key[len('frame__'):]: held[key] for key in held.files if key.startswith('frame__')}
-    coat = any(coat_name(bone) for bone in bones)
+    # A hip-length jacket has shoulder helpers but no skirt flaps. It still plays the robe overlays.
+    coat = any(coat_name(bone) or helper_name(bone) for bone in bones)
     if coat:
         # a coat is played by its own supermodel chain, the body by the body's (`animated`)
         plays = animated(body, body_pack, folders)
@@ -2450,8 +2452,12 @@ def review(output, body_pack, folders, body='pmh0', sheet=None, worst=25, outfit
         owners = anim_library.effective(chain, models)
     nodes = models[body]['nodes']
     bind = native_motion.sample(nodes)
-    skeleton_nodes = robe_nodes({**nodes, **(rig_nodes() if coat else {})}, frames, body)
+    extra = {name: node for name, node in rig_nodes().items() if name in frames} if coat else {}
+    skeleton_nodes = robe_nodes({**nodes, **extra}, frames, body)
     parts = worn_under(body, bind, measure.body(body_pack, body)[1], outfit)
+    if sheet_only:
+        # The sleeve replaces these body parts. Drawing them would report false intersections.
+        parts = {name: part for name, part in parts.items() if name.upper() not in HIDE}
 
     def keys(clip):
         owner = owners[clip]['owner']
@@ -2460,7 +2466,7 @@ def review(output, body_pack, folders, body='pmh0', sheet=None, worst=25, outfit
         return robe_keys(clip, owner, clip_data, body), clip_data, worn
 
     rows = {}
-    for clip, row in owners.items():
+    for clip, row in (() if sheet_only else owners.items()):
         if coat and clip not in plays['clips']:
             continue
         animated_keys, data, worn = keys(clip)
@@ -2474,6 +2480,13 @@ def review(output, body_pack, folders, body='pmh0', sheet=None, worst=25, outfit
     table = dict(sorted(rows.items(), key=lambda item: -item[1][1])[:worst])
     shares = {}
     if sheet is not None:
+        extent = 0.75
+        if sheet_only:
+            missing = [clip for clip, _ in REVIEW if clip not in owners or (coat and clip not in plays['clips'])]
+            require(not missing, f'{body} is missing review clips: {", ".join(missing)}')
+            # Frame by the rig, independently of the cut. A Human-sized view crops the Troll's raised cuffs.
+            arm = [np.asarray(bind[key])[:3, 3] for key in ('lbicep_g', 'lforearm_g', 'lhand_g')]
+            extent = max(extent, 1.4 * np.linalg.norm(np.diff(arm, axis=0), axis=1).sum())
         images, labels = [], []
         for clip, share in REVIEW:
             if clip not in owners:
@@ -2489,7 +2502,9 @@ def review(output, body_pack, folders, body='pmh0', sheet=None, worst=25, outfit
             drawn = {**{name: {'v': v, 'f': f} for name, (v, f) in body_parts.items()}, 'jacket': {'v': posed, 'f': faces}}
             centre = np.asarray(moved['torso_g'], float)[:3, 3] + [0.0, 0.0, 0.1]
             for direction in ('front', 'left'):
-                images.append(view.render(drawn, view.DIRECTIONS[direction], centre, 0.75, 400))
+                image = view.render(drawn, view.DIRECTIONS[direction], centre, extent, 400)
+                images.append(np.pad(image, ((22, 0), (0, 0), (0, 0)), constant_values=255) if sheet_only else image)
                 labels.append(f'{clip} {time:.2f} s {direction}: {shares[clip]:.1%} inside')
-        view.sheet(images, 4, sheet, labels, legend="the jacket grey, the body coloured; inside: the share of the jacket's vertices inside the body")
+        legend = f'{body}   |   Grey jacket over coloured parts. Inside = share of jacket vertices inside the sampled parts.'
+        view.sheet(images, 6 if sheet_only else 4, sheet, labels, legend=legend)
     return {'stretch': table, 'inside': shares}

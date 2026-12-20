@@ -2182,13 +2182,16 @@ def write(xatlas, output, body_pack, body, number, donor_path, outfit=None, wear
     span = texture.texel_span(vertices[mapping], laid, uvs, side)
     normals = export.vertex_normals(vertices, faces)
     ao = occlusion(vertices, normals, (vertices, faces), wanted=~marks['hidden'])  # what `apart` closed in is seen only as an arm moves
-    covered, points, owner, opened = texels(vertices[mapping], laid, uvs, side, ao[mapping])
+    # Interpolate the scalar marks and occlusion together. Keep non-vertex metadata as supplied.
+    fields = {key: finite(value)[mapping] for key, value in marks.items()
+              if np.ndim(value) == 1 and len(value) == len(vertices)}
+    covered, points, owner, samples = texels(vertices[mapping], laid, uvs, side, {**fields, 'occlusion': ao[mapping]})
+    opened = samples.pop('occlusion')
     owner = np.maximum(owner, 0).reshape(-1)
     face_normals = _unit(np.cross(*(vertices[mapping][laid[:, k]] - vertices[mapping][laid[:, 0]] for k in (1, 2))))
     # each mark read where the texel lies between its face's corners: read at one corner, the baffles' shading stepped
     # face by face into triangles in the client (2026-12-08); a mark that is far everywhere off its part held at `FAR`
-    texel_marks = {key: (texels(vertices[mapping], laid, uvs, side, finite(value)[mapping])[3].reshape(-1)
-                         if np.ndim(value) == 1 and len(value) == len(vertices) else value) for key, value in marks.items()}
+    texel_marks = {**marks, **{key: value.reshape(-1) for key, value in samples.items()}}
     if open_front:
         texel_marks['edge'] = scipy.spatial.cKDTree(zip_line(vertices, faces, marks)).query(points.reshape(-1, 3))[0]
     if kind == 'blazer':

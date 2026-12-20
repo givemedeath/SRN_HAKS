@@ -1055,12 +1055,19 @@ def landmarks(bones):
 
 def texels(vertices, faces, uvs, size, values=None):
     """(covered, points, face, value): per texel of a laid-out part whether a face covers it, where on the part it
-    lies, the face that covers it and `values` (one per vertex, or None) read there."""
+    lies, the face that covers it and `values` read there. Pass a single scalar field (one value per vertex),
+    a dictionary of fields sharing this layout, or None."""
     owner, weight = texture.raster(uvs, faces, size)
     covered = owner >= 0
     corners = np.asarray(faces, int)[np.maximum(owner, 0)]
     points = (weight[..., None] * np.asarray(vertices, float)[corners]).sum(axis=2)
-    value = None if values is None else (weight * np.asarray(values, float)[corners]).sum(axis=2)
+    def read(field):
+        return (weight * np.asarray(field, float)[corners]).sum(axis=2)
+
+    if isinstance(values, dict):
+        value = {key: read(field) for key, field in values.items()}
+    else:
+        value = None if values is None else read(values)
     return covered, points, owner, value
 
 

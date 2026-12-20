@@ -471,6 +471,7 @@
       "tools/armorkit/robe.py",
       "tools/armorkit/test_split.py",
       "tools/armorkit/texture.py",
+      "tools/armorkit/view.py",
       "tools/phenomorpher/phenomorpher/engine/__init__.py",
       "tools/phenomorpher/phenomorpher/engine/anim_library.py",
       "tools/phenomorpher/phenomorpher/engine/native_motion.py"
@@ -6099,8 +6100,10 @@
     ],
     "tools/tailorkit/__init__.py": [],
     "tools/tailorkit/__main__.py": [
+      "tools/armorkit/__init__.py",
       "tools/armorkit/__main__.py",
       "tools/armorkit/registry.py",
+      "tools/armorkit/robe.py",
       "tools/tailorkit/design.py",
       "tools/tailorkit/jacket.py",
       "tools/tailorkit/register.py",
@@ -6242,6 +6245,7 @@
       "tools/armorkit/export.py",
       "tools/armorkit/robe.py",
       "tools/tailorkit/__init__.py",
+      "tools/tailorkit/__main__.py",
       "tools/tailorkit/design.py",
       "tools/tailorkit/jacket.py"
     ],
