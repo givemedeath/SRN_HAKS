@@ -45,7 +45,9 @@ class JacketTest(unittest.TestCase):
               mock.patch.object(robe, 'review', return_value={'inside': {}}) as review, mock.patch('builtins.print')):
             cli.main(command)
             review.assert_not_called()
-            cli.main(command + ['--sheet'])
+            self.assertFalse(jacket.write.call_args.kwargs['detail'])
+            cli.main(command + ['--sheet', '--detail'])
+            self.assertTrue(jacket.write.call_args.kwargs['detail'])
             review.assert_called_once_with('out', 'bodies', ['stock'], body='pmg0', sheet=Path('out/review.png'),
                                            sheet_only=True, outfit=('office-parts', 5010))
             record['gates']['passed'] = False
@@ -730,6 +732,54 @@ class JacketTest(unittest.TestCase):
         self.assertLess(shade[4], shade[2] + 1)  # its hole on the other front: no lighter than the wool
         self.assertGreater(shade[5], shade[2])  # the lining lighter
         self.assertLess(rough[3], rough[2])
+
+        # With real trim, even a point at the old painted button is plain cloth.
+        marks.update(trim=np.array([1., 1., 2., 0., 0., 0., 0.]), border=np.zeros(len(points)), scale=1., top=top)
+        _, layer, height, rough = jacket.paint_blazer(points, normals, marks, wear=0.0)
+        self.assertEqual(layer.tolist(), [cloth1, cloth1, leather1, cloth1, cloth1, cloth2, cloth1])
+        self.assertLess(abs(height[1]), 0.0001)
+        self.assertLess(abs(height[3]), 0.0001)
+        self.assertLess(rough[2], rough[3])
+
+    def test_detail_requires_an_open_blazer(self):
+        for kind, opened in [('blazer', False), ('puffer jacket', True)]:
+            with self.assertRaisesRegex(ValueError, '--detail requires'):
+                jacket.write(None, 'nowhere', 'srn_body', 'pmh0', 5010, 'none.mdl', kind=kind, open_front=opened, detail=True)
+
+    def test_detail_preserves_the_fitted_robe_and_adds_closed_weighted_pieces(self):
+        from . import blazer
+        v, f = tube(height=0.69)
+        v[:, 2] -= 0.2
+        f = f[~(f % 12 == 3).any(axis=1)]  # open the front between columns two and four
+        edge = np.where(np.isin(np.arange(len(v)) % 12, [2, 4]), 0., np.inf)
+        marks = dict(torso=np.zeros(3), arm=np.zeros(len(v)), edge=edge, open=True,
+                     lining=np.zeros(len(v), bool), hidden=np.zeros(len(v), bool))
+        weights = np.column_stack((0.5 - v[:, 2], 0.5 + v[:, 2]))
+        points, faces, skin, extended, detail = blazer.attach(
+            v, f, weights, marks, {'neck_g': np.eye(4)}, jacket.LAPEL, jacket.BUTTONS, jacket.FLAP)
+        for before, after in [(v, points), (f, faces), (weights, skin), (edge, extended['edge'])]:
+            np.testing.assert_array_equal(after[:len(before)], before)
+        np.testing.assert_array_equal(jacket.zip_line(v, f, marks), jacket.zip_line(points, faces, extended))
+        np.testing.assert_allclose(skin.sum(axis=1), 1.)
+        self.assertTrue((skin >= 0).all())
+        self.assertEqual(set(detail['pieces']), {'leftLapel', 'rightLapel', 'leftFlap', 'rightFlap', 'collar', 'button1', 'button2'})
+        self.assertLess(len(faces) - len(f), 3680)  # room left by pmh0's fitted robe
+        for name, part in detail['pieces'].items():
+            start = part['firstVertex']
+            end = start + part['vertices']
+            tris = faces[(faces[:, 0] >= start) & (faces[:, 0] < end)]
+            self.assertEqual(len(tris), part['triangles'])
+            self.assertTrue(((tris >= start) & (tris < end)).all())
+            edges = np.stack((tris, np.roll(tris, -1, axis=1)), axis=-1).reshape(-1, 2)
+            directed = set(map(tuple, edges))
+            self.assertEqual(len(directed), len(edges))
+            self.assertEqual(directed, {(b, a) for a, b in directed})
+            a, b, c = points[tris].transpose(1, 0, 2)
+            normals = np.cross(b - a, c - a)
+            self.assertTrue((np.linalg.norm(normals, axis=1) > 1e-10).all())
+            self.assertGreater(np.sum(normals * a), 0.)
+            if name.startswith('button'):
+                self.assertEqual(len(np.unique(skin[start:end], axis=0)), 1)
 
     def test_a_jacket_is_of_a_kind_the_kit_builds(self):
         self.assertEqual(set(jacket.KINDS), set(design.DEFAULTS['robe']))

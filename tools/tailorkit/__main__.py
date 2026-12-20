@@ -35,7 +35,7 @@ def command_jacket(args):
     outfit = None if args.over is None else (args.over, over_number)
     record = jacket.write(layout_library(args.xatlas), args.output, args.body_pack, args.body, args.number, args.donor,
                           outfit=outfit, wear=args.wear, open_front=args.open,
-                          folders=args.animations, kind=args.kind, model=model)
+                          folders=args.animations, kind=args.kind, model=model, detail=args.detail)
     result = {'body': args.body, 'models': record['models'], 'triangles': record['triangles'], 'gates': record['gates']}
     if args.sheet and record['gates']['passed']:
         from tools.armorkit import robe
@@ -89,6 +89,7 @@ def main(argv=None):
     p.add_argument('--model', help="the outfit it is of, in its records (the puffer jacket's default: street-vendor)")
     p.add_argument('--animations', action='append', required=True, help="folder of the base game's animation models (the jacket is rested standing); repeat for each")
     p.add_argument('--sheet', action='store_true', help='draw nine offline poses from front and left in OUTPUT/review.png after the gates pass')
+    p.add_argument('--detail', action='store_true', help='model lapels, collar, pocket flaps and buttons on an open blazer')
     p.set_defaults(handler=command_jacket)
     p = commands.add_parser('ledger', help="write the record of an outfit's builds for armorkit's publish --record")
     p.add_argument('ledger', help='the file to write')
