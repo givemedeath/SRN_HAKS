@@ -2051,51 +2051,70 @@ def paint_blazer(points, normals, marks, wear=0.3, opened=None):
     torso = marks['torso']
     trunk = arm < 0.5
     x, z = points[:, 0] - torso[0], points[:, 2]
+    detailed = 'trim' in marks
+    if detailed:
+        trunk &= marks['trim'] < 0.5
     front = (points[:, 1] > torso[1]) & trunk
     edge = marks['edge'] if marks['open'] else np.abs(x)
     collar = marks['collar']
     gorge, wide, over_waist, band = LAPEL
-    top = float(np.max(z[trunk & (collar < 0.01)])) if (trunk & (collar < 0.01)).any() else float(z.max())
-    high, low = top - gorge, torso[2] + over_waist  # the gorge and the top button
-    lapel_wide = wide * np.clip((z - low) / max(high - low, 1e-6), 0.0, 1.0) ** 0.85
-    lapel = front & (z <= high) & (z > low) & (edge < lapel_wide)
-    neckband = trunk & (((collar < band) & ~(front & (z <= high))) | (front & (z > high) & (edge < band + 0.01)))
-    raised = lapel | neckband
-    under = np.where(front & (z <= high), edge - lapel_wide, np.where(front, edge - (band + 0.01), collar - band))  # metres outside a lapel's or the collar's edge
-    shade += 7 * raised
-    height += 0.0014 * raised
-    shade -= 30 * trunk * ~raised * (1 - _smooth(0.0, 0.006, under)) * ((z > low) | ~front)
-    shade -= STITCHED * raised * _stitches(-under - 0.005, z + points[:, 0])
-    shade -= SEAM_LINE * front * _line(z - high, 0.0006) * (edge < wide)  # the gorge's seam, collar to lapel
-    notch = front & (np.abs(z - high) < 0.012) & (edge > wide - 0.018 * (1 - np.abs(z - high) / 0.012)) & (edge < wide + 0.004)
-    shade -= 34 * notch
-    height -= 0.0014 * notch
+    if detailed:
+        scale = marks['scale']
+        top = marks['top']
+        high, low = top - gorge * scale, torso[2] + over_waist * scale
+        raised = (marks['trim'] > 0.5) & (marks['trim'] < 1.5)
+        shade += 7 * raised
+        shade -= STITCHED * raised * _stitches(marks['border'] - 0.004 * scale, z + points[:, 0])
+    else:
+        top = float(np.max(z[trunk & (collar < 0.01)])) if (trunk & (collar < 0.01)).any() else float(z.max())
+        high, low = top - gorge, torso[2] + over_waist  # the gorge and the top button
+        lapel_wide = wide * np.clip((z - low) / max(high - low, 1e-6), 0.0, 1.0) ** 0.85
+        lapel = front & (z <= high) & (z > low) & (edge < lapel_wide)
+        neckband = trunk & (((collar < band) & ~(front & (z <= high))) | (front & (z > high) & (edge < band + 0.01)))
+        raised = lapel | neckband
+        under = np.where(front & (z <= high), edge - lapel_wide, np.where(front, edge - (band + 0.01), collar - band))  # metres outside a lapel's or the collar's edge
+        shade += 7 * raised
+        height += 0.0014 * raised
+        shade -= 30 * trunk * ~raised * (1 - _smooth(0.0, 0.006, under)) * ((z > low) | ~front)
+        shade -= STITCHED * raised * _stitches(-under - 0.005, z + points[:, 0])
+        shade -= SEAM_LINE * front * _line(z - high, 0.0006) * (edge < wide)  # the gorge's seam, collar to lapel
+        notch = front & (np.abs(z - high) < 0.012) & (edge > wide - 0.018 * (1 - np.abs(z - high) / 0.012)) & (edge < wide + 0.004)
+        shade -= 34 * notch
+        height -= 0.0014 * notch
     # the fronts' edges below the lapels and the hem: a row of stitches inside them
     shade -= STITCHED * front * (z <= low) * _stitches(edge - 0.005, z)
     shade -= STITCHED * trunk * _stitches(marks['hem'] - 0.006, points[:, 0] + points[:, 1])
     # two buttons on the wearer's right front, their holes on the left
-    _, drop, radius = BUTTONS
+    inset, drop, radius = BUTTONS
     button = np.zeros(count, bool)
+    if detailed:
+        inset, drop, radius = inset * scale, drop * scale, radius * scale
+        button = marks['trim'] > 1.5
+        rim = 1 - _smooth(0.0, 0.4 * radius, marks['border'][button])
+        shade[button] = BLAZER_SHADE[2] - DRESS_SHADE + 26 * rim
+        height[button] = 0.
     for at in (low, low - drop):
-        r = np.hypot(edge - BUTTONS[0], z - at)
-        mine = front & (x > 0) & (r < radius)
-        button |= mine
-        holes = mine & (np.minimum.reduce([np.hypot(edge - BUTTONS[0] + a, z - at + b) for a in (-0.0028, 0.0028) for b in (-0.0028, 0.0028)]) < 0.0012)
-        shade = np.where(mine, BLAZER_SHADE[2] - DRESS_SHADE + 26 * _smooth(0.5 * radius, radius, r) - 30 * holes, shade)
-        height = np.where(mine, 0.0012 - 0.0006 * holes, height)
-        hole = front & (x < 0) & (np.abs(z - at) < 0.0012) & (edge > BUTTONS[0] - 0.012) & (edge < BUTTONS[0] + 0.012)
+        if not detailed:
+            r = np.hypot(edge - BUTTONS[0], z - at)
+            mine = front & (x > 0) & (r < radius)
+            button |= mine
+            holes = mine & (np.minimum.reduce([np.hypot(edge - BUTTONS[0] + a, z - at + b) for a in (-0.0028, 0.0028) for b in (-0.0028, 0.0028)]) < 0.0012)
+            shade = np.where(mine, BLAZER_SHADE[2] - DRESS_SHADE + 26 * _smooth(0.5 * radius, radius, r) - 30 * holes, shade)
+            height = np.where(mine, 0.0012 - 0.0006 * holes, height)
+        hole = front & (x < 0) & (np.abs(z - at) < 0.0012) & (edge > inset - 0.012) & (edge < inset + 0.012)
         shade -= 30 * hole
-        shade -= STITCHED * front * (x < 0) * _stitches(np.abs(z - at) - 0.0026, edge) * (np.abs(edge - BUTTONS[0]) < 0.014)
+        shade -= STITCHED * front * (x < 0) * _stitches(np.abs(z - at) - 0.0026, edge) * (np.abs(edge - inset) < 0.014)
     # a flap pocket on each hip, a welt on the left chest
-    below, tall, inside, width = FLAP
-    across, down = edge - inside, (torso[2] - below) - z
-    corner = np.maximum(np.maximum(-across, across - width), down - tall)  # metres outside the flap's sides and foot
-    flap = front & (down > 0) & (corner < 0) & (np.minimum(across, width - across) + (tall - down) > 0.012)
-    shade += 5 * flap
-    height += 0.0009 * flap
-    shade -= SEAM_LINE * front * _line(down, 0.0007) * (across > -0.004) * (across < width + 0.004)
-    shade -= 24 * front * ~flap * (down > 0) * (1 - _smooth(0.0, 0.005, corner)) * (corner < 0.005)
-    shade -= STITCHED * flap * _stitches(np.minimum(np.minimum(across, width - across), tall - down) - 0.004, z + points[:, 0])
+    if not detailed:
+        below, tall, inside, width = FLAP
+        across, down = edge - inside, (torso[2] - below) - z
+        corner = np.maximum(np.maximum(-across, across - width), down - tall)  # metres outside the flap's sides and foot
+        flap = front & (down > 0) & (corner < 0) & (np.minimum(across, width - across) + (tall - down) > 0.012)
+        shade += 5 * flap
+        height += 0.0009 * flap
+        shade -= SEAM_LINE * front * _line(down, 0.0007) * (across > -0.004) * (across < width + 0.004)
+        shade -= 24 * front * ~flap * (down > 0) * (1 - _smooth(0.0, 0.005, corner)) * (corner < 0.005)
+        shade -= STITCHED * flap * _stitches(np.minimum(np.minimum(across, width - across), tall - down) - 0.004, z + points[:, 0])
     below, tall, inside, width = WELT
     across, down = edge - inside, (top - below) - z - 0.12 * (edge - inside)  # it slants up toward the arm
     welt = front & (x < 0) & (down > 0) & (down < tall) & (across > 0) & (across < width) & ~raised
@@ -2165,18 +2184,22 @@ def zip_line(vertices, faces, marks, step=0.002):
 
 
 def write(xatlas, output, body_pack, body, number, donor_path, outfit=None, wear=0.5, open_front=False, folders=(), kind='puffer jacket',
-          model='street-vendor'):
+          model='street-vendor', detail=False):
     """Build the jacket on `body` as robe `number` into `output` (`ascii`, `resources`, `robe.npz`, `robe.json` and
     `bake.json` as `robe.fixture_record` writes them, hiding the parts of `HIDE`), worn
     open with `open_front`; animated by the robe overlays of the base game's animations in `folders` (`robe.animated`),
     which key its shoulder helpers; the jacket carries those unweighted (`apart`). `kind` is its cut (`KINDS`: the
     puffer jacket, or a blazer, painted by `paint_blazer`), `model` the outfit it is of. The record."""
     require(kind in KINDS, f'TailorKit builds no jacket of kind {kind!r}; it builds {", ".join(KINDS)}')
+    require(not detail or (kind == 'blazer' and open_front), '--detail requires --kind blazer --open')
     require(len(folders) > 0, "The jacket is rested standing and animated by the base game's animations (--animations)")
     output = Path(output)
     for folder in (output / 'ascii', output / 'resources'):
         folder.mkdir(parents=True, exist_ok=True)
     vertices, faces, frames, bones, matrix, marks, fit = made(base(donor_path), body_pack, body, outfit, open_front, folders=folders, kind=kind)
+    if detail:
+        from . import blazer
+        vertices, faces, matrix, marks, fit['detail'] = blazer.attach(vertices, faces, matrix, marks, frames, LAPEL, BUTTONS, FLAP)
     mapping, laid, uvs, _ = texture.laid_out(xatlas, vertices, faces, SIDE)
     side = SIDE
     span = texture.texel_span(vertices[mapping], laid, uvs, side)
@@ -2225,5 +2248,7 @@ def write(xatlas, output, body_pack, body, number, donor_path, outfit=None, wear
     bake = {'model': model, 'body': body, 'number': number, 'tier': robe.TIER, 'models': {'robe': name}, 'compiled': 0,
             'ascii': ['robe'], 'hide': list(HIDE), 'built': 'tailor', 'drawn': True, 'gates': record['gates'],
             'build': built(body_pack, body, {'wear': wear, 'open': bool(open_front), 'over': record['over'], **({} if kind == 'puffer jacket' else {'kind': kind})})}  # how it was built, for the ledger
+    if detail:
+        bake['build']['options']['detail'] = True
     (output / 'bake.json').write_text(json.dumps(bake, indent=1) + '\n', encoding='utf-8', newline='\n')
     return record
