@@ -46,8 +46,10 @@ class JacketTest(unittest.TestCase):
             cli.main(command)
             review.assert_not_called()
             self.assertFalse(jacket.write.call_args.kwargs['detail'])
-            cli.main(command + ['--sheet', '--detail'])
+            self.assertFalse(jacket.write.call_args.kwargs['shoulders'])
+            cli.main(command + ['--sheet', '--detail', '--shoulders'])
             self.assertTrue(jacket.write.call_args.kwargs['detail'])
+            self.assertTrue(jacket.write.call_args.kwargs['shoulders'])
             review.assert_called_once_with('out', 'bodies', ['stock'], body='pmg0', sheet=Path('out/review.png'),
                                            sheet_only=True, outfit=('office-parts', 5010))
             record['gates']['passed'] = False
@@ -538,6 +540,55 @@ class JacketTest(unittest.TestCase):
         self.assertEqual(len(lined) - len(parted), 2 * 2 * 12)
         inside = lined[len(parted):]
         self.assertTrue((np.hypot(inside[:, 1], inside[:, 2]) < 0.05 - 0.002).all())
+
+    def test_shoulders_unfold_a_reversed_sector_even_across_the_first_ring_vertex(self):
+        axis = np.array([0., 0., 1.])
+        phase = np.arange(16) * np.pi / 8
+        ring = np.column_stack((np.cos(phase), np.sin(phase), np.zeros(16)))
+        np.testing.assert_array_equal(jacket.cap_directions(ring, axis), ring)
+        folded = ring.copy()
+        folded[[0, -1]] = folded[[-1, 0]]
+        fixed = jacket.cap_directions(folded, axis)
+        np.testing.assert_allclose(np.linalg.norm(fixed, axis=1), 1.)
+        np.testing.assert_allclose(fixed @ axis, 0.)
+        np.testing.assert_allclose(fixed[1:-1], ring[1:-1], atol=1e-12)
+        self.assertTrue((np.cross(fixed, np.roll(fixed, -1, axis=0)) @ axis > 0).all())
+        np.testing.assert_allclose(jacket.cap_directions(folded[::-1], axis), fixed[::-1], atol=1e-12)
+        np.testing.assert_allclose(jacket.cap_directions(np.roll(folded, 4, axis=0), axis),
+                                   np.roll(fixed, 4, axis=0), atol=1e-12)
+
+    def test_fitted_shoulders_back_each_face_once_and_leave_the_sleeve_and_opening_alone(self):
+        # The last row closes the armhole. The first triangle has an original
+        # lining, a rim strip and even a strip on the back of that lining.
+        shell = np.array([[x, y, z] for z in (0., 0.02, 0.04)
+                          for x, y in ((-0.02, 0.), (0., 0.012), (0.02, 0.))])
+        faces = np.array([[i, i + 3, i + 4] for i in (0, 1, 3, 4)] +
+                         [[i, i + 4, i + 1] for i in (0, 1, 3, 4)])
+        copies = shell[faces[0]] + [0., 0.008, 0.]
+        points = np.vstack([shell, copies, copies, copies, copies, shell[:3]])
+        triangles = np.vstack([faces, [11, 10, 9], [14, 13, 12], [15, 16, 17], [18, 19, 20], [21, 22, 23]])
+        ids = np.arange(len(points))
+        parent = np.r_[ids[:9], faces[0], faces[0], [9, 10, 11], [0, 1, -1], ids[21:]]
+        marks = dict(backing=parent, edge=np.where(ids == 1, 0., np.inf), torso=np.zeros(3),
+                     hidden=np.isin(ids, [6, 7, 8, 12, 13, 14, 15, 16, 17]),
+                     lining=np.isin(ids, [9, 10, 11, 15, 16, 17, 18, 19, 20]))
+        marks['edge'][0] = 0.03  # the shell is held here but its lining must still move inside
+        frames = {s + bone: np.eye(4) for s in 'lr' for bone in ('bicep_g', 'forearm_g')}
+        for side in 'lr':
+            frames[side + 'forearm_g'][2, 3] = -0.32
+        weights = np.eye(2)[(ids >= 21).astype(int)]
+        out, tris, skin, tags, report = jacket.fitted_shoulders(points, triangles, weights, ['torso_g', 'lbicep_g'], frames, marks)
+        self.assertEqual(report['removedFaces'], 3)
+        self.assertLessEqual(report['maxShift'], 0.01200001)
+        self.assertNotIn('backing', tags)
+        self.assertEqual(len(out), 15)
+        np.testing.assert_array_equal(np.unique(tris), np.arange(len(out)))
+        np.testing.assert_array_equal(out[-3:], points[-3:])
+        np.testing.assert_array_equal(out[:2], points[:2])
+        np.testing.assert_array_equal(skin, weights[np.r_[ids[:12], ids[21:]]])
+        self.assertLess(out[4, 1], points[4, 1])
+        normals = export.vertex_normals(out, tris[:len(faces)])
+        np.testing.assert_allclose(out[tags['lining']], (out - jacket.shell.GAP * normals)[faces[0]])
 
     def test_pieces_held_by_one_point_are_apart_when_joined_by_edges_alone(self):
         faces = [[0, 1, 2], [1, 3, 2], [2, 4, 5]]  # two sharing an edge, a third on one point of theirs
