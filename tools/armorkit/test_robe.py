@@ -613,6 +613,37 @@ class CoatTest(unittest.TestCase):
         rows = robe.thigh_rows(clip)
         np.testing.assert_allclose(turn('coat_br1').as_rotvec(), [np.radians(-40 * robe.FLAP_BACK), 0, 0], atol=1e-9)
 
+    def test_sheet_only_uses_shoulder_helpers_without_flaps_and_never_skips_a_pose(self):
+        import tempfile
+        from pathlib import Path
+        from unittest import mock
+        from tools.armorkit import view
+
+        nodes = {name: {'parent': None if name == 'pmh0' else 'pmh0', 'controls': {}}
+                 for name in ('pmh0', 'torso_g', 'lbicep_g', 'lforearm_g', 'lhand_g')}
+        clips = {name: {'length': 1., 'nodes': {}} for name, _ in robe.REVIEW}
+        models = {'pmh0': {'nodes': nodes, 'clips': clips}}
+        plays = {'body': (models, {name: {'owner': 'pmh0'} for name in clips}),
+                 'clips': {name: ('overlay', data) for name, data in clips.items()}}
+        frames = {'frame__' + name: np.eye(4) for name in (*nodes, *robe.HELPERS)}
+        with (tempfile.TemporaryDirectory() as tmp, mock.patch.object(robe, 'animated', return_value=plays),
+              mock.patch.object(robe.measure, 'body', return_value=({}, {'bicepl': None, 'forer': None})),
+              mock.patch.object(robe, 'stretch') as stretch,
+              mock.patch.object(view, 'render', return_value=np.zeros((2, 2, 3), np.uint8)) as render,
+              mock.patch.object(view, 'sheet') as sheet):
+            np.savez(Path(tmp) / 'robe.npz', v=np.eye(3), f=[[0, 1, 2]], matrix=np.ones((3, 1)),
+                     bones=['srn_lshoulder'], **frames)
+            review = robe.review(tmp, 'body', [], sheet='poses.png', sheet_only=True)
+            stretch.assert_not_called()
+            self.assertEqual(len(review['inside']), 9)
+            self.assertEqual(render.call_count, 18)
+            self.assertEqual(set(render.call_args.args[0]), {'jacket'})
+            sheet.assert_called_once()
+            del plays['clips']['walk']
+            with self.assertRaisesRegex(ValueError, 'walk'):
+                robe.review(tmp, 'body', [], sheet='poses.png', sheet_only=True)
+            sheet.assert_called_once()
+
     def test_an_overlay_plays_its_model_s_clip_with_the_flaps_and_helpers_and_reads_back(self):
         from tools.phenomorpher.phenomorpher.engine import anim_library
         quarter = [0.0, 0.0, np.sin(np.pi / 8), np.cos(np.pi / 8)]

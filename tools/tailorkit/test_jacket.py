@@ -1,10 +1,12 @@
 import unittest
+from unittest import mock
+from pathlib import Path
 
 import numpy as np
 import scipy.spatial
 
 from tools.armorkit import export, robe
-from tools.tailorkit import design, jacket
+from tools.tailorkit import __main__ as cli, design, jacket
 
 
 def tube(rings=8, around=12, radius=0.15, height=0.6):
@@ -20,6 +22,37 @@ def tube(rings=8, around=12, radius=0.15, height=0.6):
 
 
 class JacketTest(unittest.TestCase):
+    def test_marks_share_one_raster_without_changing_their_interpolation(self):
+        vertices = np.eye(3)
+        faces = np.array([[0, 1, 2]])
+        uvs = np.array([[0., 0.], [1., 0.], [0., 1.]])
+        fields = {'edge': jacket.finite([0., np.inf, 0.25]), 'hidden': [False, True, True]}
+        with mock.patch.object(jacket.texture, 'raster', wraps=jacket.texture.raster) as raster:
+            covered, points, owner, samples = jacket.texels(vertices, faces, uvs, 8, fields)
+            raster.assert_called_once()
+        self.assertTrue(covered.any() and not covered.all())
+        for name, field in fields.items():
+            expected = jacket.texels(vertices, faces, uvs, 8, field)
+            for got, want in zip((covered, points, owner, samples[name]), expected):
+                self.assertEqual(got.tobytes(), want.tobytes())
+
+    def test_optional_sheet_reviews_the_built_outfit_only_after_passing(self):
+        command = ['jacket', 'out', '--body-pack', 'bodies', '--body', 'pmg0', '--number', '5010',
+                   '--kind', 'blazer', '--model', 'office', '--open', '--over', 'office-parts',
+                   '--over-number', '5010', '--donor', 'robe.mdl', '--xatlas', 'atlas', '--animations', 'stock']
+        record = {'models': {}, 'triangles': 1000, 'gates': {'passed': True}}
+        with (mock.patch.object(cli, 'layout_library'), mock.patch.object(jacket, 'write', return_value=record),
+              mock.patch.object(robe, 'review', return_value={'inside': {}}) as review, mock.patch('builtins.print')):
+            cli.main(command)
+            review.assert_not_called()
+            cli.main(command + ['--sheet'])
+            review.assert_called_once_with('out', 'bodies', ['stock'], body='pmg0', sheet=Path('out/review.png'),
+                                           sheet_only=True, outfit=('office-parts', 5010))
+            record['gates']['passed'] = False
+            with self.assertRaises(SystemExit):
+                cli.main(command + ['--sheet'])
+            review.assert_called_once()
+
     def test_a_subdivided_triangle_is_four_sharing_their_middles(self):
         points, faces = jacket.subdivided(np.eye(3), np.array([[0, 1, 2]]))
         self.assertEqual((len(points), len(faces)), (6, 4))

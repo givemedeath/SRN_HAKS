@@ -46,6 +46,35 @@ class RasterTests(unittest.TestCase):
         self.assertTrue((spreaded[wider] == 7).all() and (spreaded[~wider] == 0).all())
         self.assertFalse(filled[1, 0])  # the given arrays are left alone
 
+    def test_spread_copies_the_first_neighbour_from_the_previous_pass_only(self):
+        def reference(filled, value, passes):
+            filled, value = filled.copy(), value.copy()
+            h, w = filled.shape
+            for _ in range(h + w if passes is None else passes):
+                before = filled.copy()
+                for y, x in np.argwhere(~before):
+                    for row, col in ((y-1, x), (y+1, x), (y, x-1), (y, x+1)):
+                        if 0 <= row < h and 0 <= col < w and before[row, col]:
+                            filled[y, x], value[y, x] = True, value[row, col]
+                            break
+                if np.array_equal(filled, before):
+                    break
+            return filled, value
+
+        rng = np.random.default_rng(314)
+        for shape in ((1, 1), (1, 17), (13, 1), (9, 13)):
+            labels = np.arange(np.prod(shape), dtype=np.int32).reshape(shape)
+            rgb = np.stack([labels, -labels, labels + 1], axis=2).astype(np.float32)
+            for seeds in (labels == 0, labels < 0, labels >= 0, labels % 2 == 0, rng.random(shape) < 0.15):
+                for passes in (0, 1, 3, 6, None):
+                    mask, source = reference(seeds, labels, passes)
+                    got, ids, colour = texture.spread(seeds, labels, rgb, passes=passes)
+                    np.testing.assert_array_equal(got, mask, strict=True)
+                    np.testing.assert_array_equal(ids, source, strict=True)
+                    np.testing.assert_array_equal(colour, rgb.reshape(-1, 3)[source], strict=True)
+                    for a, b in zip((seeds, labels, rgb), (got, ids, colour)):
+                        self.assertFalse(np.shares_memory(a, b))
+
 
 class SizeTests(unittest.TestCase):
     def test_a_larger_part_gets_a_larger_texture_within_the_limits(self):

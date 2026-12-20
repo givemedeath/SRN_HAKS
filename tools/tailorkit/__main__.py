@@ -32,10 +32,17 @@ def command_jacket(args):
         model, over_number = model or 'street-vendor', over_number or 4020
     require(model is not None, f'A {args.kind} is of an outfit: name it (--model), or its records are the street vendor\'s')
     require(args.over is None or over_number is not None, f'A {args.kind} is fitted over its own outfit\'s parts: give their number (--over-number)')
+    outfit = None if args.over is None else (args.over, over_number)
     record = jacket.write(layout_library(args.xatlas), args.output, args.body_pack, args.body, args.number, args.donor,
-                          outfit=None if args.over is None else (args.over, over_number), wear=args.wear, open_front=args.open,
+                          outfit=outfit, wear=args.wear, open_front=args.open,
                           folders=args.animations, kind=args.kind, model=model)
-    print(json.dumps({'body': args.body, 'models': record['models'], 'triangles': record['triangles'], 'gates': record['gates']}))
+    result = {'body': args.body, 'models': record['models'], 'triangles': record['triangles'], 'gates': record['gates']}
+    if args.sheet and record['gates']['passed']:
+        from tools.armorkit import robe
+        sheet = Path(args.output) / 'review.png'
+        review = robe.review(args.output, args.body_pack, args.animations, body=args.body, sheet=sheet, sheet_only=True, outfit=outfit)
+        result.update(sheet=str(sheet), inside=review['inside'])
+    print(json.dumps(result))
     if not record['gates']['passed']:
         raise SystemExit(1)
 
@@ -81,6 +88,7 @@ def main(argv=None):
     p.add_argument('--kind', default='puffer jacket', choices=('puffer jacket', 'blazer'), help="its cut (default the puffer jacket; a blazer is the office worker's, robe 5010)")
     p.add_argument('--model', help="the outfit it is of, in its records (the puffer jacket's default: street-vendor)")
     p.add_argument('--animations', action='append', required=True, help="folder of the base game's animation models (the jacket is rested standing); repeat for each")
+    p.add_argument('--sheet', action='store_true', help='draw nine offline poses from front and left in OUTPUT/review.png after the gates pass')
     p.set_defaults(handler=command_jacket)
     p = commands.add_parser('ledger', help="write the record of an outfit's builds for armorkit's publish --record")
     p.add_argument('ledger', help='the file to write')

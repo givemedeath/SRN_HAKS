@@ -12,6 +12,49 @@ bake gates, texture and export, head envelopes, client checks) and adds nothing 
 For coat comparisons use the [Blender 5.2.1 baseline](../../docs/tailorkit/coat-baseline.md).
 `python -m tools.tailorkit.coat_baseline` verifies or rebuilds both outfits and their coats against the pinned resources.
 
+### Offline coat review
+
+Add `--sheet` to `jacket` to draw `OUTPUT/review.png` after the build gates pass. Keep the review outside
+`resources/` so the five publishable files are identical with or without a sheet. For example, with the
+[baseline inputs and runtime](../../docs/tailorkit/coat-baseline.md#reproduce-or-verify) in a preview shell,
+run the following with four threads.
+
+```powershell
+$env:OPENBLAS_NUM_THREADS = $env:OMP_NUM_THREADS = $env:MKL_NUM_THREADS = '4'
+& $python -B -m tools.tailorkit jacket .tmp/review/pmh0/coat5010 --sheet `
+    --body pmh0 --body-pack srn_body --xatlas (Join-Path $tools 'xatlas-0.0.11') `
+    --donor "$inputs/donor/ascii/pmh0_robe221.mdl" --animations "$inputs/animations" `
+    --kind blazer --model office --number 5010 --open --over-number 5010 `
+    --over "$inputs/base/pmh0/office/resources"
+```
+
+The sheet pairs front and left views of all nine ArmorKit review poses. Each label gives the clip, time
+and percentage of jacket vertices inside the sampled body parts. The command also returns the per-clip
+fractions in `inside`. The review substitutes the compiled under-outfit parts used by `robe.worn_under`
+when supplied. It omits the upper arms and forearms hidden by the robe, and excludes hands and feet
+from the count. Missing poses fail the requested review.
+Use the sheet to inspect shape and intersections. Material appearance and motion still need client review.
+The normal `armorkit robe review` path retains its whole-chain stretch scan.
+
+### Coat iteration timings
+
+Two serial `coat_baseline --profile` runs on Human male over the same verified 5.2.1 outfits gave the
+following seconds before (main `41a49c7af`) and after the spreading and texel changes. Both runs
+matched all ten pinned resource hashes. The wall times include process startup. Function times are
+cumulative cProfile seconds across all calls. The sheet was off.
+
+| Coat | Wall time | Spreading | Texel interpolation | Grain |
+|---|---:|---:|---:|---:|
+| Closed puffer 4020 | 96.5 → 57.3 | 30.54 → 0.39 | 9.81 → 2.99 | 19.18 → 18.29 |
+| Blazer 5010 | 96.2 → 81.1 | 15.53 → 0.38 | 9.31 → 3.05 | 25.83 → 30.49 |
+
+Spreading computes each texel's first fill pass by Manhattan distance, follows the original neighbour
+priority through ties and copies each layer once. A jacket now interpolates its ten marks and occlusion
+from one set of face corners and weights. Grain and fit are unchanged. Their timings illustrate why
+a single pair of profiles can locate a bottleneck but cannot predict the saving on every run.
+
+### Outfit workflow
+
 TailorKit turns a concept sheet into a finished, procedurally built outfit registered with armorkit (user, 2026-12-05):
 
 1. **Concept sheet to design.** Read the sheet's garments, materials and colours into the outfit's look
