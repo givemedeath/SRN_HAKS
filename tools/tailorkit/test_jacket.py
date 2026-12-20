@@ -746,6 +746,17 @@ class JacketTest(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, '--detail requires'):
                 jacket.write(None, 'nowhere', 'srn_body', 'pmh0', 5010, 'none.mdl', kind=kind, open_front=opened, detail=True)
 
+    def test_collar_bridges_overlapping_front_and_nape_without_reversing(self):
+        from . import blazer
+        # Each front climbs to row eight. The first radial section dips behind it.
+        path = np.r_[np.arange(9), 6, 8, 10, 12, 13, 14, 15].astype(float)
+        rows = np.repeat(np.r_[path, path[::-1]][:, None, None], 6, axis=1)
+        blazer.join_collar(rows, 9)
+        for side in (rows, rows[::-1]):
+            np.testing.assert_array_equal(side[:7, 0, 0], path[:7])
+            self.assertTrue((np.diff(side[:16], axis=0) > 0).all())
+            np.testing.assert_array_equal(side[13:16, 0, 0], path[13:])
+
     def test_detail_preserves_the_fitted_robe_and_adds_closed_weighted_pieces(self):
         from . import blazer
         v, f = tube(height=0.69)

@@ -104,6 +104,23 @@ def button(surface, z, inset, radius):
     return v, np.array(f), np.tile(weights[1], (len(v), 1)), border
 
 
+def join_collar(base, end_rows):
+    """Bridge each shoulder with a cubic matching the tangents of the front and nape.
+
+    The opening and radial sections can overlap on a short neck or leave a long span on
+    a broad one. Blend the two joins before computing the rolled panel's normals.
+    """
+    start, stop = end_rows - 3, end_rows + 4
+    span = stop - start
+    t = np.linspace(0, 1, span + 1)[:, None, None]
+    for strip in (base, base[::-1]):
+        a, b = strip[start], strip[stop]
+        da = (a - strip[start - 1]) * span
+        db = (strip[stop + 1] - b) * span
+        strip[start:stop + 1] = (a + t ** 2 * (3 - 2 * t) * (b - a)
+                                 + t * (1 - t) ** 2 * da - t ** 2 * (1 - t) * db)
+
+
 def collar(surface, frames, gorge, width, band):
     """Fold a continuous collar from one notch over the shoulders and round the nape to the other."""
     s = surface.scale
@@ -158,7 +175,9 @@ def collar(surface, frames, gorge, width, band):
         crown[1:-1] = 0.25 * (crown[:-2] + 2 * crown[1:-1] + crown[2:])
     # The yoke and nape share the upper trunk's rigid binding.
     rows = left + [(row, left[-1][1]) for row in crown] + right[::-1]
-    return panel(rows, (0.006 + 0.005 * np.sin(np.pi * u)) * s)
+    base, weights = (np.stack(items) for items in zip(*rows))
+    join_collar(base, len(left))
+    return panel(list(zip(base, weights)), (0.006 + 0.005 * np.sin(np.pi * u)) * s)
 
 
 def pieces(surface, frames, lapel, buttons, flap):
