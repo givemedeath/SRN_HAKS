@@ -8,6 +8,10 @@ Blender when one is given, painted procedurally and gated as armorkit gates a ba
 bake gates, texture and export, head envelopes, client checks) and adds nothing to it; armorkit does not import it.
 
 ## Workflow
+
+For coat comparisons use the [Blender 5.2.1 baseline](../../docs/tailorkit/coat-baseline.md).
+`python -m tools.tailorkit.coat_baseline` verifies or rebuilds both outfits and their coats against the pinned resources.
+
 TailorKit turns a concept sheet into a finished, procedurally built outfit registered with armorkit (user, 2026-12-05):
 
 1. **Concept sheet to design.** Read the sheet's garments, materials and colours into the outfit's look
@@ -57,4 +61,4 @@ TailorKit turns a concept sheet into a finished, procedurally built outfit regis
 - `[cap.py:made]` / `[cap.py:write]` - The work cap, a ballcap skinned to the head bone in the neck part beside the body's neck, sized from armorkit's head envelope (`SNUG`, `GROWN`).
 
 ## Tests
-`python -m unittest tools.tailorkit.test_apron tools.tailorkit.test_bag tools.tailorkit.test_boot_drape tools.tailorkit.test_cap tools.tailorkit.test_design tools.tailorkit.test_jacket tools.tailorkit.test_record tools.tailorkit.test_shirt`
+`python -m unittest tools.tailorkit.test_apron tools.tailorkit.test_bag tools.tailorkit.test_boot_drape tools.tailorkit.test_cap tools.tailorkit.test_coat_baseline tools.tailorkit.test_design tools.tailorkit.test_jacket tools.tailorkit.test_record tools.tailorkit.test_shirt`
