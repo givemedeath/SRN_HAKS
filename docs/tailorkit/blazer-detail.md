@@ -1,7 +1,8 @@
 # Open blazer detail study
 
 The optional `jacket --detail` build adds seven closed pieces to the open office blazer after fitting
-robe 221. The existing painted build remains the default. The puffer and closed cuts reject the option.
+robe 221. The painted build remains the default. A detailed blazer requires an open cut.
+Both [puffer cuts](puffer-detail.md) also support the option.
 No pack or published recipe changes here.
 
 Use the Python, shared tools, donor and animation setup in [Coat baseline](coat-baseline.md). Use a

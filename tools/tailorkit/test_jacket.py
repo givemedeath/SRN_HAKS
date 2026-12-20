@@ -741,10 +741,86 @@ class JacketTest(unittest.TestCase):
         self.assertLess(abs(height[3]), 0.0001)
         self.assertLess(rough[2], rough[3])
 
-    def test_detail_requires_an_open_blazer(self):
-        for kind, opened in [('blazer', False), ('puffer jacket', True)]:
-            with self.assertRaisesRegex(ValueError, '--detail requires'):
-                jacket.write(None, 'nowhere', 'srn_body', 'pmh0', 5010, 'none.mdl', kind=kind, open_front=opened, detail=True)
+    def test_blazer_detail_requires_an_open_front(self):
+        with self.assertRaisesRegex(ValueError, '--detail requires'):
+            jacket.write(None, 'nowhere', 'srn_body', 'pmh0', 5010, 'none.mdl', kind='blazer', detail=True)
+
+    def _check_closed_pieces(self, points, faces, pieces):
+        for part in pieces.values():
+            start = part['firstVertex']
+            end = start + part['vertices']
+            tris = faces[(faces[:, 0] >= start) & (faces[:, 0] < end)]
+            self.assertEqual(len(tris), part['triangles'])
+            self.assertTrue(((tris >= start) & (tris < end)).all())
+            edges = np.stack((tris, np.roll(tris, -1, axis=1)), axis=-1).reshape(-1, 2)
+            directed = set(map(tuple, edges))
+            self.assertEqual(len(directed), len(edges))
+            self.assertEqual(directed, {(b, a) for a, b in directed})
+            a, b, c = points[tris].transpose(1, 0, 2)
+            normals = np.cross(b - a, c - a)
+            self.assertTrue((np.linalg.norm(normals, axis=1) > 1e-10).all())
+            self.assertGreater(np.sum(normals * a), 0.)
+
+    def test_puffer_detail_follows_the_front_and_binds_both_halves_of_the_pull(self):
+        from . import puffer
+        v, f = tube(rings=14, around=48, radius=0.26, height=0.71)
+        v[:, 2] -= 0.22
+        weights = np.column_stack((0.5 - v[:, 2], 0.5 + v[:, 2]))
+        for opened in (False, True):
+            shell = f[~(f % 48 == 12).any(axis=1)] if opened else f
+            edge = np.full(len(v), np.inf)
+            if opened:
+                edge[np.isin(np.arange(len(v)) % 48, [11, 13])] = 0.
+            marks = dict(torso=np.zeros(3), arm=np.zeros(len(v)), edge=edge, open=opened,
+                         lining=np.zeros(len(v), bool), hidden=np.zeros(len(v), bool))
+            points, faces, skin, extended, detail = puffer.attach(v, shell, weights, marks)
+            pieces = detail['pieces']
+            tapes = {'leftTape', 'rightTape'} if opened else {'zip'}
+            self.assertEqual(set(pieces), tapes | {'leftPocket', 'rightPocket', 'slider', 'pull'})
+            for before, after in [(v, points), (shell, faces), (weights, skin), (edge, extended['edge'])]:
+                np.testing.assert_array_equal(after[:len(before)], before)
+            self.assertLessEqual(len(faces) - len(shell), 15000 - 11558)
+            np.testing.assert_allclose(skin.sum(axis=1), 1.)
+            self.assertTrue((skin >= 0).all())
+            self._check_closed_pieces(points, faces, pieces)
+            for name, part in pieces.items():
+                lo = part['firstVertex']
+                hi = lo + part['vertices']
+                if name in ('slider', 'pull'):
+                    self.assertTrue((skin[lo:hi] == skin[pieces['slider']['firstVertex']]).all())
+                    self.assertEqual(points[lo:hi, 2].mean() < 0, opened)
+                if name in tapes:
+                    self.assertAlmostEqual(points[lo:hi, 2].max(), 0.484)
+                    self.assertAlmostEqual(points[lo:hi, 2].min(), -0.215)
+                    x = points[lo:hi, 0]
+                    if opened:
+                        self.assertTrue((x < 0).all() if name == 'leftTape' else (x > 0).all())
+                    else:
+                        self.assertAlmostEqual(x.max(), -x.min())
+
+    def test_closed_puffer_uses_the_outermost_crossing_of_a_folded_hem(self):
+        from . import trim
+        v = np.array([[x, y, z] for y in [0.13, 0.19] for z in [-0.22, 0.49] for x in [-0.1, 0.1]])
+        f = np.array([[0, 2, 1], [1, 2, 3], [4, 6, 5], [5, 6, 7]])
+        marks = dict(torso=np.zeros(3), arm=np.zeros(8), edge=np.full(8, np.inf), open=False,
+                     lining=np.zeros(8, bool), hidden=np.zeros(8, bool))
+        front = trim.Front(v, f, np.repeat(np.eye(2), 4, axis=0), marks)
+        section, weights = front.row(-1, 0., [0., 0.004, 0.015])
+        np.testing.assert_allclose(section[:, 0], [0., -0.004, -0.015], atol=1e-12)
+        np.testing.assert_allclose(section[:, 1], 0.19)
+        np.testing.assert_allclose(weights[:, 1], 1.)
+
+    def test_puffer_metal_moves_from_the_shell_to_the_zip_and_pull(self):
+        from . import puffer
+        points = np.tile([0., 0.2, 0.23], (5, 1))
+        marks = {key: np.ones(5) for key in ('hem', 'collar', 'cuff', 'body', 'sleeve')}
+        marks.update(torso=np.zeros(3), open=False, arm=np.zeros(5), lining=np.zeros(5), scale=1.,
+                     trim=np.array([0., puffer.TAPE, puffer.TAPE, puffer.WELT, puffer.HARDWARE]),
+                     border=np.array([0., -0.002, 0.012, 0., 0.]))
+        _, layer, _, rough = jacket.paint(points, np.zeros_like(points), marks, wear=0.)
+        cloth, metal = export.LAYERS['cloth1'], export.LAYERS['metal1']
+        self.assertEqual(layer.tolist(), [cloth, metal, cloth, cloth, metal])
+        self.assertLess(rough[-1], rough[0])
 
     def test_collar_bridges_overlapping_front_and_nape_without_reversing(self):
         from . import blazer
@@ -775,20 +851,10 @@ class JacketTest(unittest.TestCase):
         self.assertTrue((skin >= 0).all())
         self.assertEqual(set(detail['pieces']), {'leftLapel', 'rightLapel', 'leftFlap', 'rightFlap', 'collar', 'button1', 'button2'})
         self.assertLess(len(faces) - len(f), 3680)  # room left by pmh0's fitted robe
+        self._check_closed_pieces(points, faces, detail['pieces'])
         for name, part in detail['pieces'].items():
             start = part['firstVertex']
             end = start + part['vertices']
-            tris = faces[(faces[:, 0] >= start) & (faces[:, 0] < end)]
-            self.assertEqual(len(tris), part['triangles'])
-            self.assertTrue(((tris >= start) & (tris < end)).all())
-            edges = np.stack((tris, np.roll(tris, -1, axis=1)), axis=-1).reshape(-1, 2)
-            directed = set(map(tuple, edges))
-            self.assertEqual(len(directed), len(edges))
-            self.assertEqual(directed, {(b, a) for a, b in directed})
-            a, b, c = points[tris].transpose(1, 0, 2)
-            normals = np.cross(b - a, c - a)
-            self.assertTrue((np.linalg.norm(normals, axis=1) > 1e-10).all())
-            self.assertGreater(np.sum(normals * a), 0.)
             if name.startswith('button'):
                 self.assertEqual(len(np.unique(skin[start:end], axis=0)), 1)
 

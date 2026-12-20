@@ -89,7 +89,7 @@ def main(argv=None):
     p.add_argument('--model', help="the outfit it is of, in its records (the puffer jacket's default: street-vendor)")
     p.add_argument('--animations', action='append', required=True, help="folder of the base game's animation models (the jacket is rested standing); repeat for each")
     p.add_argument('--sheet', action='store_true', help='draw nine offline poses from front and left in OUTPUT/review.png after the gates pass')
-    p.add_argument('--detail', action='store_true', help='model lapels, collar, pocket flaps and buttons on an open blazer')
+    p.add_argument('--detail', action='store_true', help='model zip and pockets on either puffer, or lapels, collar, flaps and buttons on an open blazer')
     p.set_defaults(handler=command_jacket)
     p = commands.add_parser('ledger', help="write the record of an outfit's builds for armorkit's publish --record")
     p.add_argument('ledger', help='the file to write')

@@ -1999,19 +1999,38 @@ def paint(points, normals, marks, wear=0.5, opened=None):
     shade += 4 * grid - 26 * (1 - _smooth(0.0, 0.010, seam)) + 10 * _smooth(0.01, 0.03, seam)  # deep at the seam, lit on the rise
     shade -= STITCHED * _stitches(seam, points[:, 0] + points[:, 1] + points[:, 2])
     height -= 0.0006 * (1 - _smooth(0.0, 0.004, seam))
-    torso = marks['torso']
-    front = (points[:, 1] > torso[1]) & (arm < 0.5)
-    if marks['open']:  # worn open: half a zip down each front's edge
-        across = marks['edge']
+    if 'trim' in marks:
+        from . import puffer
+        piece = np.rint(marks['trim']).astype(int)
+        across = marks['border'] / marks['scale']
+        tape, welt, hardware = piece == puffer.TAPE, piece == puffer.WELT, piece == puffer.HARDWARE
+        teeth = tape & (np.abs(across) < ZIP[1])
+        # The raised strips carry their own stitching and do not inherit baffle seams.
+        shade[tape] = 65 - STITCHED * _stitches(np.abs(across[tape]) - 0.012, points[tape, 2])
+        height[tape] = 0.0
+        shade[teeth] = 150 + 40 * (np.mod(points[teeth, 2], 0.004) < 0.002)
+        height[teeth] = 0.0004
+        shade[hardware] = 170
+        height[hardware] = 0.0
+        layer[hardware | teeth] = export.LAYERS['metal1']
+        rough[hardware | teeth] = 0.34
+        shade[welt] = np.where(across[welt] < 0.001, 40, SHELL_SHADE + 8 + 4 * grid[welt])
+        shade[welt] -= STITCHED * _stitches(across[welt] - 0.019, points[welt, 2])
+        height[welt] = 0.00003 * grid[welt]
     else:
-        across = np.abs(points[:, 0] - torso[0])
-    zip_ = front & (across < ZIP[0])
-    teeth = zip_ & (across < ZIP[1])
-    shade = np.where(zip_, 70, shade)
-    layer = np.where(teeth, export.LAYERS['metal1'], layer)
-    shade = np.where(teeth, 150 + 40 * (np.mod(points[:, 2], 0.004) < 0.002), shade)
-    height += 0.0004 * teeth
-    shade -= STITCHED * front * _stitches(across - ZIP[0] - 0.003, points[:, 2])
+        torso = marks['torso']
+        front = (points[:, 1] > torso[1]) & (arm < 0.5)
+        if marks['open']:  # worn open: half a zip down each front's edge
+            across = marks['edge']
+        else:
+            across = np.abs(points[:, 0] - torso[0])
+        zip_ = front & (across < ZIP[0])
+        teeth = zip_ & (across < ZIP[1])
+        shade = np.where(zip_, 70, shade)
+        layer = np.where(teeth, export.LAYERS['metal1'], layer)
+        shade = np.where(teeth, 150 + 40 * (np.mod(points[:, 2], 0.004) < 0.002), shade)
+        height += 0.0004 * teeth
+        shade -= STITCHED * front * _stitches(across - ZIP[0] - 0.003, points[:, 2])
     knit = (marks['collar'] < SNUG[0][0]) | (marks['hem'] < SNUG[1][0]) | (marks['cuff'] < SNUG[2][0])
     knit &= ~teeth
     ribs = 0.5 + 0.5 * np.sin(2 * np.pi * (points[:, 0] + points[:, 1]) / 0.004)
@@ -2191,15 +2210,19 @@ def write(xatlas, output, body_pack, body, number, donor_path, outfit=None, wear
     which key its shoulder helpers; the jacket carries those unweighted (`apart`). `kind` is its cut (`KINDS`: the
     puffer jacket, or a blazer, painted by `paint_blazer`), `model` the outfit it is of. The record."""
     require(kind in KINDS, f'TailorKit builds no jacket of kind {kind!r}; it builds {", ".join(KINDS)}')
-    require(not detail or (kind == 'blazer' and open_front), '--detail requires --kind blazer --open')
+    require(not detail or kind != 'blazer' or open_front, '--detail requires --open for a blazer')
     require(len(folders) > 0, "The jacket is rested standing and animated by the base game's animations (--animations)")
     output = Path(output)
     for folder in (output / 'ascii', output / 'resources'):
         folder.mkdir(parents=True, exist_ok=True)
     vertices, faces, frames, bones, matrix, marks, fit = made(base(donor_path), body_pack, body, outfit, open_front, folders=folders, kind=kind)
     if detail:
-        from . import blazer
-        vertices, faces, matrix, marks, fit['detail'] = blazer.attach(vertices, faces, matrix, marks, frames, LAPEL, BUTTONS, FLAP)
+        if kind == 'blazer':
+            from . import blazer
+            vertices, faces, matrix, marks, fit['detail'] = blazer.attach(vertices, faces, matrix, marks, frames, LAPEL, BUTTONS, FLAP)
+        else:
+            from . import puffer
+            vertices, faces, matrix, marks, fit['detail'] = puffer.attach(vertices, faces, matrix, marks)
     mapping, laid, uvs, _ = texture.laid_out(xatlas, vertices, faces, SIDE)
     side = SIDE
     span = texture.texel_span(vertices[mapping], laid, uvs, side)
@@ -2215,7 +2238,7 @@ def write(xatlas, output, body_pack, body, number, donor_path, outfit=None, wear
     # each mark read where the texel lies between its face's corners: read at one corner, the baffles' shading stepped
     # face by face into triangles in the client (2026-12-08); a mark that is far everywhere off its part held at `FAR`
     texel_marks = {**marks, **{key: value.reshape(-1) for key, value in samples.items()}}
-    if open_front:
+    if open_front and (not detail or kind == 'blazer'):
         texel_marks['edge'] = scipy.spatial.cKDTree(zip_line(vertices, faces, marks)).query(points.reshape(-1, 3))[0]
     if kind == 'blazer':
         texel_marks['arms'] = {side: tuple(np.asarray(frames[side + name], float)[:3, 3] for name in ('forearm_g', 'hand_g')) for side in 'lr'}
