@@ -1377,7 +1377,7 @@ def lined_front(vertices, faces, torso, on_arm, marked, gap=shell.GAP):
     return np.concatenate([vertices, inside]), np.concatenate([faces, lining, band]), flags, source
 
 
-def front_finished(vertices, faces, torso, on_arm, matrix, edge, marks):
+def front_finished(vertices, faces, torso, on_arm, matrix, edge, marks, *, track_lining=False):
     """(vertices, faces, matrix, marks): an open jacket's fronts finished: the hem turned in (`hem_turned`), the fronts'
     edges evened (`rim_evened`), `marks['edge']` read again from those edges, and the fronts lined (`lined_front`,
     `marks['lining']`); `edge` flags the fronts' edges, `marks` per point."""
@@ -1395,6 +1395,8 @@ def front_finished(vertices, faces, torso, on_arm, matrix, edge, marks):
     matrix = matrix[source]
     marks = {key: (value[source] if np.ndim(value) == 1 and len(value) == len(source) - lining.sum() else value) for key, value in marks.items()}
     marks['lining'] = lining
+    if track_lining:
+        marks['backing'] = source
     return vertices, faces, matrix, marks
 
 
@@ -1609,6 +1611,27 @@ def sleeve_centred(points, shoulder, elbow, wrist, parts=(), centred=CENTRED, ro
     return line + flat[:, :1] * across + flat[:, 1:] * beside + kept_along
 
 
+def cap_directions(way, axis):
+    """Unfold backward steps around a sleeve without rotating the rest of the ring."""
+    # Irregular donor rims can double back in polar angle. Extruding that order
+    # all the way to the pole folds a strip of triangles inside the shoulder.
+    turns = np.arctan2(np.cross(way, np.roll(way, -1, axis=0)) @ axis,
+                       np.sum(way * np.roll(way, -1, axis=0), axis=1))
+    winding = np.sign(turns.sum())
+    turns *= winding
+    if turns.min() > 1e-7:
+        return way
+    step = 0.25 * (2 * np.pi / len(way))
+    # Unroll three copies so the choice of first vertex cannot bias a fold at
+    # the seam. With a minimum angular step removed, the sequence must increase.
+    phase = np.r_[0., np.cumsum(np.tile(turns - step, 3))[:-1]]
+    lo = np.minimum.accumulate(phase[::-1])[::-1]
+    hi = np.maximum.accumulate(phase)
+    correction = (0.5 * (lo + hi) - phase).reshape(3, -1)[1]
+    angle = correction * winding
+    return np.cos(angle)[:, None] * way + np.sin(angle)[:, None] * np.cross(axis, way)
+
+
 def apart(vertices, faces, frames, bones, matrix, marks, under, rest, panel=PANEL, tube=TUBE, lined=RIM_LINED,
           seam_evened=SEAM_EVENED, armhole_in=ARMHOLE_IN, ball=BALL):
     """(vertices, faces, bones, matrix, marks): the jacket parted at its armholes (user, 2026-12-11: "Separate sleeves").
@@ -1821,21 +1844,25 @@ def apart(vertices, faces, frames, bones, matrix, marks, under, rest, panel=PANE
             above = over - float(np.linalg.norm(joints[1] - joints[0])) + float(rim_along.mean())  # from the rim up to the bend's end
             bends = max(1.0, count * above / max(float(rim_along.mean()), 1e-9))
         previous = list(sleeve_loop)
+        crown = cap_directions(way, axis) if 'backing' in marks else way
         for k in range(1, count + 1):
             share = _smooth(0.0, 1.0, k / count)
+            # Keep the existing lower sleeve. Turn gradually over the first
+            # half of the rebuilt tube, then carry the unfolded order to the pole.
+            across = way if crown is way else _unit(way + _smooth(0.0, 0.5, k / count) * (crown - way))
             origins = joint + aside * (1.0 - share) + (rim_along * (1.0 - k / count))[:, None] * axis
             ring_wide = rim_wide * (1.0 - share) + radius * share
             if arm_part is not None:
-                skin = _reach(origins, way, *arm_part)
+                skin = _reach(origins, across, *arm_part)
                 ring_wide = np.maximum(ring_wide, np.nan_to_num(skin, nan=0.0) + tube[2])
-            ring_ids = put(origins + ring_wide[:, None] * way, arm_row + (1.0 - _smooth(0.0, 1.0, k / bends)) * bent, source_of[sleeve_loop])
+            ring_ids = put(origins + ring_wide[:, None] * across, arm_row + (1.0 - _smooth(0.0, 1.0, k / bends)) * bent, source_of[sleeve_loop])
             shifts.append((ring_ids, rim_along * k / count))
             pieces.append(np.array(_band(previous, ring_ids)))
             previous = ring_ids
         domed = max(2, int(np.ceil(0.5 * np.pi * radius / tube[1])))
         for k in range(1, domed):
             angle = 0.5 * np.pi * k / domed
-            ring_ids = put(joint - radius * np.sin(angle) * axis + radius * np.cos(angle) * way, arm_row, source_of[sleeve_loop])
+            ring_ids = put(joint - radius * np.sin(angle) * axis + radius * np.cos(angle) * crown, arm_row, source_of[sleeve_loop])
             shifts.append((ring_ids, rim_along + radius * angle))
             pieces.append(np.array(_band(previous, ring_ids)))
             previous = ring_ids
@@ -1870,6 +1897,14 @@ def apart(vertices, faces, frames, bones, matrix, marks, under, rest, panel=PANE
     hidden = np.concatenate([hidden, np.ones(len(inner), bool)])
     marks = {key: (np.asarray(value)[source] if np.ndim(value) == 1 and len(value) == count else value) for key, value in marks.items()}
     marks['hidden'] = hidden
+    if 'backing' in marks:
+        # Keep the exact shell parent through the sleeve cut. The final inner strip
+        # copies the compacted trunk, whereas the front lining predates the cut.
+        parent = np.arange(len(vertices))
+        lining = marks['lining']
+        parent[lining] = index[marks['backing'][lining]]
+        parent[len(used):] = inner
+        marks['backing'] = parent
     if 'sleeve' in marks:  # the baffles' stitch lines carried on up each sleeve's top: left the rim's, it read as a plate
         along_sleeve = np.array(marks['sleeve'], float)
         for ids, metres in shifts:
@@ -1880,7 +1915,57 @@ def apart(vertices, faces, frames, bones, matrix, marks, under, rest, panel=PANE
     return vertices, faces, bones, robe.limited(matrix), marks
 
 
-def made(base_mesh, body_pack, body, outfit=None, open_front=False, *, folders, kind='puffer jacket'):
+def fitted_shoulders(vertices, faces, matrix, bones, frames, marks):
+    """Ease the torso into its two armhole panels and re-seat the backing after the last shirt clearance pass."""
+    marks = marks.copy()
+    parent = marks.pop('backing')
+    lining, hidden = marks['lining'], marks['hidden']
+    torso = matrix[:, bones.index('torso_g')] > 0.999
+    strip = hidden & (parent != np.arange(len(vertices)))
+    # The rim strip can copy the back of the lining, putting a second face *outside*
+    # the shoulder. A cut through the outer shell can also leave orphaned lining.
+    keep = ~((parent < 0) | (strip & lining))[faces].any(axis=1)
+    # Where the front already lines an entire face, keep just that lining. At the
+    # edge, retain the adjoining strip to cover the opening when the arm swings.
+    covered = {tuple(sorted(row)) for row in parent[faces[keep & lining[faces].all(axis=1)]]}
+    for k in np.flatnonzero(keep & strip[faces].all(axis=1)):
+        if tuple(sorted(parent[faces[k]])) in covered:
+            keep[k] = False
+    surface = faces[(torso & ~strip & ~lining)[faces].all(axis=1)]
+    boundary = surface[hidden[surface].any(axis=1) & ~hidden[surface].all(axis=1)]
+    rim = np.unique(boundary[~hidden[boundary]])
+    require(len(rim), 'No shoulder panel meets the jacket trunk')
+    distance = scipy.spatial.cKDTree(vertices[rim]).query(vertices)[0]
+    length = min(np.linalg.norm(np.asarray(frames[s + 'bicep_g'])[:3, 3] -
+                                np.asarray(frames[s + 'forearm_g'])[:3, 3]) for s in 'lr')
+    # Restrict the transition to a fifth of the upper arm. Hold the opening and
+    # limit local shrinkage on long, irregular triangles beside the armpit.
+    front = _smooth(0.04, 0.08, marks['edge'])
+    weight = (1.0 - _smooth(0.0, 0.20 * length, distance)) * front
+    free = torso & ~lining & ~strip & (weight > 0)
+    smooth = evened(vertices, surface, 6, 0.4, keep=~free, loose=free)
+    delta = weight[:, None] * (smooth - vertices)
+    delta *= np.minimum(1.0, 0.012 / np.maximum(np.linalg.norm(delta, axis=1), 1e-9))[:, None]
+    result = vertices + delta
+    # Read normals on the finished outside alone. The nearby sleeve follows a
+    # different bone and cannot supply a reliable anchor for the lining.
+    normals = export.vertex_normals(result, surface)
+    inside = (strip | lining) & (parent >= 0)
+    outer = parent[inside]
+    gap = np.where(strip[inside], RIM_LINED[1], shell.GAP)[:, None]
+    target = result[outer] - gap * normals[outer]
+    # The liner must follow even the held shell beside the lapel. Reusing the
+    # wider exterior fade here left it crossing the female blazer shoulder.
+    blend = (1.0 - _smooth(0.20 * length, 0.36 * length, distance[outer])) * _smooth(0.0, 0.025, marks['edge'][outer])
+    result[inside] += blend[:, None] * (target - result[inside])
+    used, inverse = np.unique(faces[keep], return_inverse=True)
+    compact = {key: (value[used] if np.shape(value) == (len(vertices),) else value) for key, value in marks.items()}
+    report = {'rimVertices': len(rim), 'removedFaces': int((~keep).sum()),
+              'maxShift': float(np.linalg.norm(delta, axis=1).max())}
+    return result[used], inverse.reshape(-1, 3), matrix[used], compact, report
+
+
+def made(base_mesh, body_pack, body, outfit=None, open_front=False, *, folders, kind='puffer jacket', shoulders=False):
     """(vertices, faces, frames, bones, matrix, marks, record) of the jacket on `body`: the base rigged (`robe.rig`,
     over `outfit` = (pack folder, number), the vendor's own parts), boxed and puffed, with `open_front` cut open and
     lined behind its fronts, and finally rested standing and parted at its armholes (`stood`, `apart`: the clips
@@ -1960,7 +2045,9 @@ def made(base_mesh, body_pack, body, outfit=None, open_front=False, *, folders, 
     for turn, sleeves in ((RAISED, (0.1, 0.5)), (np.eye(3), (0.6, 1.0)), (TWISTED, (0.6, 1.0)), (SWUNG, (0.6, 1.0))) * 2:
         vertices = shirt_clear(vertices, faces, frames, bones, matrix, arms_turned(frames, nodes, bind, turn), worn, sleeves)
     if open_front:
-        vertices, faces, matrix, marks = front_finished(vertices, faces, torso, on_arm, matrix, edge, marks)
+        vertices, faces, matrix, marks = front_finished(vertices, faces, torso, on_arm, matrix, edge, marks, track_lining=shoulders)
+    elif shoulders:
+        marks['backing'] = np.arange(len(vertices))
     hands = {side: under['hand' + side][0] for side in 'lr'}
     vertices = wristed(vertices, frames, arm_share(bones, matrix), hands)
     gap = hand_gap(vertices, frames, arm_share(bones, matrix), hands)
@@ -1976,6 +2063,8 @@ def made(base_mesh, body_pack, body, outfit=None, open_front=False, *, folders, 
         # once more where pressing laid it in
         vertices = trunk_pressed(vertices, faces, np.asarray(matrix)[:, list(bones).index('torso_g')] > 0.999, marks, cut_as['press'])
         vertices = shirt_clear(vertices, faces, rest, bones, matrix, arms_turned(rest, nodes, bind, np.eye(3)), worn, (0.6, 1.0))
+    if shoulders:
+        vertices, faces, matrix, marks, record['shoulders'] = fitted_shoulders(vertices, faces, matrix, bones, rest, marks)
     if cut_as['skirt'] is not None:
         bones, matrix = skirted(vertices, bones, matrix, rest, cut_as['skirt'])
     # carried back from the helpers as the overlays turn them standing to their unturned rest: since `apart` weights
@@ -2203,7 +2292,7 @@ def zip_line(vertices, faces, marks, step=0.002):
 
 
 def write(xatlas, output, body_pack, body, number, donor_path, outfit=None, wear=0.5, open_front=False, folders=(), kind='puffer jacket',
-          model='street-vendor', detail=False):
+          model='street-vendor', detail=False, shoulders=False):
     """Build the jacket on `body` as robe `number` into `output` (`ascii`, `resources`, `robe.npz`, `robe.json` and
     `bake.json` as `robe.fixture_record` writes them, hiding the parts of `HIDE`), worn
     open with `open_front`; animated by the robe overlays of the base game's animations in `folders` (`robe.animated`),
@@ -2215,7 +2304,8 @@ def write(xatlas, output, body_pack, body, number, donor_path, outfit=None, wear
     output = Path(output)
     for folder in (output / 'ascii', output / 'resources'):
         folder.mkdir(parents=True, exist_ok=True)
-    vertices, faces, frames, bones, matrix, marks, fit = made(base(donor_path), body_pack, body, outfit, open_front, folders=folders, kind=kind)
+    vertices, faces, frames, bones, matrix, marks, fit = made(base(donor_path), body_pack, body, outfit, open_front,
+                                                            folders=folders, kind=kind, shoulders=shoulders)
     if detail:
         if kind == 'blazer':
             from . import blazer
@@ -2273,5 +2363,7 @@ def write(xatlas, output, body_pack, body, number, donor_path, outfit=None, wear
             'build': built(body_pack, body, {'wear': wear, 'open': bool(open_front), 'over': record['over'], **({} if kind == 'puffer jacket' else {'kind': kind})})}  # how it was built, for the ledger
     if detail:
         bake['build']['options']['detail'] = True
+    if shoulders:
+        bake['build']['options']['shoulders'] = True
     (output / 'bake.json').write_text(json.dumps(bake, indent=1) + '\n', encoding='utf-8', newline='\n')
     return record
