@@ -2348,12 +2348,12 @@ def write(xatlas, output, body_pack, body, number, donor_path, outfit=None, wear
     plays = robe.animated(body, body_pack, list(folders))
     supermodel = plays['supermodel']
     if seated:
-        layer = motion.stage_overlay(output, body, plays, frames)
-        supermodel = layer['name']
+        overlay = motion.stage_overlay(output, body, plays, frames)
+        supermodel = overlay['name']
         bones, matrix, frames = motion.binding(vertices, bones, matrix, frames, fit['detail'], body=body, number=number)
         nodes.update(motion.helpers(body))
         fit['bones'] = bones
-        fit['overlay'] = layer
+        fit['overlay'] = overlay
     text = robe.model_text(name, supermodel, nodes, body, frames, vertices, welded, uvs[laid], bones, matrix)
     (output / 'ascii' / (name + '.mdl')).write_text(text, encoding='cp1252', newline='\n')
     for folder in ('ascii', 'resources'):
@@ -2380,7 +2380,7 @@ def write(xatlas, output, body_pack, body, number, donor_path, outfit=None, wear
         bake['build']['options']['shoulders'] = True
     if seated:
         bake['build']['options']['seated'] = True
-        bake['build']['overlay'] = layer
+        bake['build']['overlay'] = overlay
         bake['build']['donor'] = record['donor']
     (output / 'bake.json').write_text(json.dumps(bake, indent=1) + '\n', encoding='utf-8', newline='\n')
     return record
