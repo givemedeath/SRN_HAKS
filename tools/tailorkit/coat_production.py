@@ -26,11 +26,12 @@ def snapshot(args, reference, lock):
     base.check_inputs(args, base.BODIES, reference)
     base.check_files(BODY_PACK, lock['parents'])
     files = [LOCK, base.LOCK, *(register.OUTFITS / f'{name}.parts.json' for name in base.OUTFITS.values())]
-    return {'source': tailor.source_digest(),
+    kit = tailor.built(BODY_PACK, base.BODIES[0], {})
+    return {'kit': {key: kit[key] for key in ('commit', 'changed', 'source')},
             'inputs': {path.relative_to(base.ROOT).as_posix(): publish.sha(path) for path in files}}
 
 
-def check_bake(folder, body, job, reference, lock, source):
+def check_bake(folder, body, job, reference, lock, kit):
     """Require an actual publishable robe bake with a separate, byte-pinned overlay."""
     base.verify(folder, body, job, {'resources': lock['resources'], 'inputs': reference['inputs']})
     surveyed = publish.survey(folder)
@@ -47,7 +48,7 @@ def check_bake(folder, body, job, reference, lock, source):
             and surveyed['supermodels'] == {name: layer}, f'{folder}: incomplete robe or wrong supermodel')
     require(bake['model'] == report['model'] == model and report['body'] == body and bake['number'] == number
             and report['gates'] == bake['gates'] and report['models'] == bake['models']
-            and report['triangles'] <= 30000 and build['source'] == source
+            and report['triangles'] <= 30000 and all(build[k] == value for k, value in kit.items())
             and build['bodyModel'] == reference['bodyPack'][body + '.mdl'] and build['donor'] == report['donor']
             and all(options.get(k) is True for k in ('detail', 'shoulders', 'seated'))
             and options['open'] == report['open'] == (number != 4020)
@@ -96,7 +97,7 @@ def run(args):
             subprocess.run([sys.executable, '-B', '-m', 'tools.tailorkit', *cmd], check=True)
             seconds = round(time.perf_counter() - start, 2)
             times[f'{body}/{job}'] = seconds
-            check_bake(folder, body, job, reference, lock, frozen['source'])
+            check_bake(folder, body, job, reference, lock, frozen['kit'])
             print(f'{body}/{job} verified in {seconds} s', flush=True)
         require(frozen == snapshot(args, reference, lock), 'Kit or inputs changed during the run')
     else:
@@ -105,7 +106,7 @@ def run(args):
         require(frozen == result['snapshot'] and frozen['inputs'][LOCK.relative_to(base.ROOT).as_posix()] == publish.sha(LOCK)
                 and receipts(root) == result['receipts'], 'Changed build records or reference')
 
-    bakes = [check_bake(root / body / job, body, job, reference, lock, frozen['source']) for body, job in JOBS]
+    bakes = [check_bake(root / body / job, body, job, reference, lock, frozen['kit']) for body, job in JOBS]
     if args.build:
         stage = root / 'body-overlays'
         stage.mkdir()
