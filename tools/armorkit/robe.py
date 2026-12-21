@@ -1966,7 +1966,7 @@ OVERLAY_ROWS = ('rootdummy', 'torso_g', 'lbicep_g', 'lforearm_g', 'lhand_g', 'rb
 # every flap and helper stayed at rest; with only the coat rows it crashed loading (client bisect b1 to b5, 2026-12-01)
 
 
-def overlay_text(name, overlay):
+def overlay_text(name, overlay, *, extra=None):
     """The ASCII animation model of the coat overlay `name` (`animated`'s 'overlays'): its model's skeleton and the
     coat bones, at the model's own rest keys, and its clips (`clip_text`)."""
     from scipy.spatial.transform import Rotation
@@ -1974,6 +1974,10 @@ def overlay_text(name, overlay):
     nodes = {bone: {'parent': row['parent']} for bone, row in overlay['nodes'].items()
              if bone != model and not coat_name(bone) and not helper_name(bone)}
     nodes.update(rig_nodes())
+    if extra:
+        require(not set(extra).intersection(nodes) and all(coat_name(bone) and row['parent'] in nodes
+                                                          for bone, row in extra.items()), 'Invalid extra coat joints')
+        nodes.update(extra)
     lines = ['#MAXMODEL ASCII', f'newmodel {name}', f'setsupermodel {name} {overlay["parent"]}', 'classification character',
              'setanimationscale 1', f'beginmodelgeom {name}', f'node dummy {name}', '  parent NULL', 'endnode']
     for bone, row in nodes.items():

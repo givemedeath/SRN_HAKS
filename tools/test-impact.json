@@ -6189,6 +6189,14 @@
       "tools/armorkit/__init__.py",
       "tools/armorkit/registry.py"
     ],
+    "tools/tailorkit/seated.py": [
+      "tools/armorkit/__init__.py",
+      "tools/armorkit/publish.py",
+      "tools/armorkit/registry.py",
+      "tools/armorkit/robe.py",
+      "tools/phenomorpher/phenomorpher/engine/__init__.py",
+      "tools/phenomorpher/phenomorpher/engine/anim_library.py"
+    ],
     "tools/tailorkit/tailor.py": [
       "tools/armorkit/__init__.py",
       "tools/armorkit/bake.py",
@@ -6271,6 +6279,14 @@
       "tools/tailorkit/jacket.py",
       "tools/tailorkit/register.py",
       "tools/tailorkit/tailor.py"
+    ],
+    "tools/tailorkit/test_seated.py": [
+      "tools/armorkit/__init__.py",
+      "tools/armorkit/robe.py",
+      "tools/phenomorpher/phenomorpher/engine/__init__.py",
+      "tools/phenomorpher/phenomorpher/engine/anim_library.py",
+      "tools/tailorkit/__init__.py",
+      "tools/tailorkit/seated.py"
     ],
     "tools/tailorkit/test_shirt.py": [
       "tools/armorkit/__init__.py",
@@ -8080,6 +8096,7 @@
     "tools/tailorkit/test_design.py",
     "tools/tailorkit/test_jacket.py",
     "tools/tailorkit/test_record.py",
+    "tools/tailorkit/test_seated.py",
     "tools/tailorkit/test_shirt.py",
     "tools/test_ci_result.py",
     "tools/test_ci_scope.py",
