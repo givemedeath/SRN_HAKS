@@ -19,6 +19,13 @@ two child joints, keeping each button rigid and the pull with the slider. The jo
 follow their parents at rest. The overlay gathers fabric during `sitdown` and maintains
 the final offsets throughout `sit`. Other clips inherit from the original supermodel.
 
+The Troll male blazer lifts less at the waist sides, with the broader lift retained
+at the hem for thigh clearance. The Human female cuts keep the lift towards the
+front. Two mirrored pairs of child joints on that body draw the lower sides in
+as the hips bend. They take weight only from the original single-parent cloth
+after the lap split. The blazer follows the pelvis there and the puffers follow
+the torso. Each cut has its own inset in coat space and shares the same animation.
+
 The output contains a test robe, copied maps and material, and a `tk_lap1_<body>`
 overlay in `resources`. All three cuts on the same body must have identical overlay
 bytes when tested together. Inspect `motion.json` for hashes and native failures and
@@ -33,6 +40,10 @@ bytes when tested together. Inspect `motion.json` for hashes and native failures
   separately against the worn trousers and hands. Vertex counts can miss face
   intersections and cannot establish visual clearance. Watch the open puffer's
   zipper tapes early in the descent, the lower blazer front and compressed pockets.
+- Check the Troll blazer in the seated pocket and side cameras for shirt showing
+  through above the flaps. Inspect both Human female hips from the front and side
+  for a loose loop of fabric, particularly on the open puffer. Compare the apron
+  against the original separately from the coat.
 - For matched client review use an off-camera first actor before the comparison
   actors. Check idle timing against the shirt, walking, sitting down and the held
   pose for all three bodies. Keep this prototype separate from shipped resources

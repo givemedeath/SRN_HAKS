@@ -30,23 +30,47 @@ DESCENT = (
     (0.875, (0., 0.302),    (0.030, 0.219)),
     (1.,    (0.020, 0.220), (0.040, 0.194)),
 )
-HELPERS = {key: {'parent': parent, 'controls': {}} for key, parent in PARENTS.items()}
 CLIPS = ('sitdown', 'sit')
+HEM = {'coat_hemlt': ('torso_g', -1), 'coat_hemrt': ('torso_g', 1),
+       'coat_hemlp': ('pelvis_g', -1), 'coat_hemrp': ('pelvis_g', 1)}
+HEM_TRAVEL = .050
+INSET = {5010: .049, 4020: .034, 4021: .052}
 
 
-def binding(vertices, bones, matrix, frames, detail):
+def helpers(body):
+    parents = dict(PARENTS)
+    if body == 'pfh0':
+        parents.update({key: parent for key, (parent, _) in HEM.items()})
+    return {key: {'parent': parent, 'controls': {}} for key, parent in parents.items()}
+
+
+def ramp(value, start, end):
+    t = np.clip((value - start) / (end - start), 0., 1.)
+    return t**2 * (3. - 2. * t)
+
+
+def binding(vertices, bones, matrix, frames, detail, *, body=None, number=None):
     """Split the lower fronts' existing trunk weights without changing other influences."""
     scale = float(detail['scale'])
     root = np.asarray(frames['rootdummy'])[:3, 3]
     size = root[2] / robe.WAIST_HEIGHT
     require(scale > 0 and size > 0, 'A coat and a body of positive scale are required')
-    require(not set(bones).intersection(HELPERS), 'The jacket already has lap helpers')
-    _, forward, height = ((vertices - root) / scale).T
+    joints = helpers(body)
+    require(not set(bones).intersection(joints), 'The jacket already has lap helpers')
+    across, forward, height = ((vertices - root) / scale).T
     # Distribute the shortening across the front from lower ribs to hem.
     # Fade smoothly at the sides so the back still hangs behind the seat.
-    front = np.clip((forward + 0.15) / 0.265, 0., 1.)
+    front = ramp(forward, -.15, .115)
+    if body == 'pmg0' and number == 5010:
+        # Lifting the side waist exposes the Troll's shirt above the flaps.
+        # Keep the wider lift only at the bottom where the thighs need it.
+        waist = ramp(height, -.22, -.085)
+        front += waist * (ramp(forward, -.015, .16) - front)
+    if body == 'pfh0':
+        require(number in INSET, 'No seated hem fit for this jacket')
+        front = ramp(forward, -.055, .10)
     low = np.clip((0.21 - height) / 0.49, 0., 1.)
-    share = low * front**2 * (3. - 2. * front) * (scale / size)
+    share = low * front * (scale / size)
     require(share.max() <= 1.05, 'Jacket is out of scale with the seated overlay')
     share = np.minimum(share, 1.)
 
@@ -63,30 +87,50 @@ def binding(vertices, bones, matrix, frames, detail):
             share[take] = share[take].mean()
             if name == 'slider':
                 share[indices('pull')] = share[take.start]
-    out = np.column_stack([matrix, np.zeros((len(vertices), len(HELPERS)))])
+    out = np.column_stack([matrix, np.zeros((len(vertices), len(joints)))])
     rest = dict(frames)
-    for j, (helper, parent) in enumerate(PARENTS.items(), len(bones)):
+    for j, (helper, node) in enumerate(joints.items(), len(bones)):
+        parent = node['parent']
         i = bones.index(parent)
+        fraction = share
+        if helper in HEM:
+            # Tuck the lower sides towards the seated hips. Use only the
+            # remaining weight on single-parent cloth, preserving the lap lift.
+            side = HEM[helper][1]
+            if number == 5010:
+                # Draw the open side panel in higher up, releasing the back
+                # corner where the longer blazer passes over the thigh.
+                fraction = ramp(side * across, .165, .26) * ramp(-height, .07, .18)
+                fraction *= 1. - .68 * ramp(-height, .205, .28) * ramp(-forward, -.08, .035)
+            else:
+                fraction = ramp(side * across, .185, .27) * ramp(-height, .115, .245)
+            fraction *= (matrix[:, i] == 1.) * INSET[number] * scale / (size * HEM_TRAVEL)
         # The fitted skirt can carry more precision than the native model.
         # Split in native units and keep the original parent total on export.
-        out[:, j] = np.minimum(matrix[:, i], np.round(matrix[:, i] * share, robe.DECIMALS))
+        out[:, j] = np.minimum(out[:, i], np.round(out[:, i] * fraction, robe.DECIMALS))
         out[:, i] -= out[:, j]
         rest[helper] = frames[parent]
     require((out >= -1e-10).all() and ((out > 1e-10).sum(axis=1) <= robe.INFLUENCES).all(),
             'Lap motion would exceed the skinning limits')
     out[np.abs(out) < 1e-10] = 0.
-    return [*bones, *HELPERS], out, rest
+    return [*bones, *joints], out, rest
 
 
-def seated_clip(name, data, size):
+def seated_clip(name, data, size, body):
     """At the end of the descent the held pose must take over without a step."""
     require(name in CLIPS and float(data['length']) > 0, f'Unexpected seat clip {name}')
     times, chest, hips = zip(*DESCENT)
     nodes = dict(data['nodes'])
-    for helper, track in (('coat_lapt', chest), ('coat_lapp', hips)):
+    tracks = {key: np.column_stack((np.zeros(len(times)), offsets))
+              for key, offsets in (('coat_lapt', chest), ('coat_lapp', hips))}
+    if body == 'pfh0':
+        inward = np.asarray(hips)[:, 1] / .22 * HEM_TRAVEL
+        for helper, (_, side) in HEM.items():
+            tracks[helper] = np.outer(inward, [-side, 0., 0.])
+    for helper, track in tracks.items():
         offsets = track if name == 'sitdown' else (track[-1], track[-1])
         at = times if name == 'sitdown' else (0., 1.)
-        values = np.column_stack((np.zeros(len(offsets)), offsets)) * size
+        values = np.asarray(offsets) * size
         nodes[helper] = {'controls': {8: {'times': np.asarray(at) * data['length'], 'values': values}}}
     return {**data, 'nodes': nodes}
 
@@ -99,12 +143,12 @@ def overlay(body, plays, frames):
     clips = {}
     for clip in CLIPS:
         owner, data = plays['clips'][clip]
-        clips[clip] = seated_clip(clip, data, size)
+        clips[clip] = seated_clip(clip, data, size, body)
         # Female clips can be rooted on the previous animation model itself.
         if data.get('animroot') == owner:
             clips[clip]['animroot'] = name
     layer = {'parent': plays['supermodel'], 'model': body, 'nodes': models[body]['nodes'], 'clips': clips}
-    return name, robe.overlay_text(name, layer, extra=HELPERS)
+    return name, robe.overlay_text(name, layer, extra=helpers(body))
 
 
 def build(source, output, body_pack, animations):
@@ -127,8 +171,9 @@ def build(source, output, body_pack, animations):
     base = robe.model_text(name, plays['supermodel'], nodes, body, frames, v, f, uv, bones, weights)
     require(base.encode('cp1252') == original, 'Source skin, geometry, UVs or skeleton do not match the coat')
     layer, motion = overlay(body, plays, frames)
-    bones, weights, frames = binding(v, bones, weights, frames, report['fit']['detail'])
-    nodes.update(HELPERS)
+    bones, weights, frames = binding(v, bones, weights, frames, report['fit']['detail'],
+                                    body=body, number=report['number'])
+    nodes.update(helpers(body))
     text = robe.model_text(name, layer, nodes, body, frames, v, f, uv, bones, weights)
     resources = output / 'resources'
     output.mkdir(parents=True, exist_ok=False)

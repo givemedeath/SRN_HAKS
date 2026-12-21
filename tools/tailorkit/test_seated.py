@@ -22,7 +22,7 @@ class SeatedTest(unittest.TestCase):
 
     def test_parent_motion_preserved_without_a_seat_key(self):
         names, skin, rest = seated.binding(self.points, self.bones, self.weights, self.frames, self.detail)
-        self.assertEqual(names, self.bones + list(seated.HELPERS))
+        self.assertEqual(names, self.bones + list(seated.PARENTS))
         np.testing.assert_array_equal(skin[0], skin[1])
         np.testing.assert_array_equal(skin[3:, :3], self.weights[3:])
         self.assertFalse(skin[3:, 3:].any())
@@ -35,9 +35,40 @@ class SeatedTest(unittest.TestCase):
         np.testing.assert_allclose(robe.deform(self.points, names, skin, rest, moved),
                                    robe.deform(self.points, self.bones, self.weights, self.frames, moved), atol=1e-12)
 
+    def test_female_tuck_is_mirrored_and_stays_on_the_hem(self):
+        points = self.frames['rootdummy'][:3, 3] + np.array([
+            [-.26, .01, -.24], [.26, .01, -.24], [0., .16, -.24], [.26, .01, -.08], [.26, .01, -.06]])
+        skin = np.array([[1., 0., 0.], [1., 0., 0.], [0., 1., 0.], [0., 1., 0.], [0., 1., 0.]])
+        for cut in (5010, 4020, 4021):
+            names, weights, rest = seated.binding(points, self.bones, skin, self.frames, {'scale': .99, 'pieces': {}},
+                                                  body='pfh0', number=cut)
+            helper = weights[:, [names.index(k) for k in seated.HEM]]
+            self.assertGreater(helper[0, 0], 0.)
+            self.assertEqual(helper[0, 0], helper[1, 1])
+            self.assertFalse(helper[[2, 4]].any())
+            if cut == 5010:
+                self.assertGreater(helper[3, 3], 0.)
+                self.assertLess(helper[3, 3], helper[1, 1])
+            else:
+                self.assertFalse(helper[3].any())
+            np.testing.assert_allclose(weights.sum(1), 1.)
+            np.testing.assert_allclose(robe.deform(points, names, weights, rest, rest), points)
+
+    def test_troll_changes_the_blazer_waist_only(self):
+        points = self.frames['rootdummy'][:3, 3] + np.array([[.22, .03, 0.], [.22, .03, -.23], [.10, .17, 0.]])
+        def fractions(body, cut):
+            _, weights, _ = seated.binding(points, self.bones, self.weights[:3], self.frames,
+                                            {'scale': 1., 'pieces': {}}, body=body, number=cut)
+            return weights[:, 3:]
+        base = fractions('pmh0', 5010)
+        blazer = fractions('pmg0', 5010)
+        self.assertLess(blazer[0, 0], base[0, 0])
+        np.testing.assert_array_equal(blazer[1:], base[1:])
+        np.testing.assert_array_equal(fractions('pmg0', 4021), base)
+
     def test_no_silent_truncation_or_second_binding(self):
         with self.assertRaisesRegex(ValueError, 'already'):
-            seated.binding(self.points, self.bones + list(seated.HELPERS), self.weights, self.frames, self.detail)
+            seated.binding(self.points, self.bones + list(seated.PARENTS), self.weights, self.frames, self.detail)
         weights = self.weights.copy()
         weights[2] = [.45, .45, .1]
         with self.assertRaisesRegex(ValueError, 'limits'):
@@ -59,6 +90,12 @@ class SeatedTest(unittest.TestCase):
         self.assertEqual(down['events'], [[.1, 'snd_footstep']])
         self.assertEqual(clip['nodes'], {})
         self.assertEqual(clip['animroot'], owner)
+        for helper, (parent, side) in seated.HEM.items():
+            self.assertEqual(parsed['nodes'][helper]['parent'], parent)
+            track = down['nodes'][helper]['controls'][8]['values']
+            self.assertTrue((track[1:, 0] * side < 0.).all())
+            self.assertFalse(track[0].any() or track[:, 1:].any())
+            np.testing.assert_array_equal(held['nodes'][helper]['controls'][8]['values'][0], track[-1])
         for helper, parent in seated.PARENTS.items():
             self.assertEqual(parsed['nodes'][helper]['parent'], parent)
             track = down['nodes'][helper]['controls'][8]
