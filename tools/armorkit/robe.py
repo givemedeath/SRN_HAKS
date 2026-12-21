@@ -2457,6 +2457,19 @@ def review(output, body_pack, folders, body='pmh0', sheet=None, worst=25, outfit
     nodes = models[body]['nodes']
     bind = native_motion.sample(nodes)
     extra = {name: node for name, node in rig_nodes().items() if name in frames} if coat else {}
+    missing = set(bones) - nodes.keys() - extra.keys()
+    if coat and missing:
+        # An additional per-body overlay is staged beside the bake until the body contract ships.
+        import json
+        from . import publish
+        layer = json.loads((Path(output) / 'bake.json').read_text(encoding='utf-8'))['build']['overlay']
+        path = Path(output) / 'overlays' / (layer['name'] + '.mdl')
+        require(publish.sha(path) == layer['sha256'], 'Review overlay differs from the baked layer')
+        parsed = anim_library.load_model(path)
+        require(parsed['name'] == layer['name'] and parsed['parent'] == plays['supermodel'],
+                'Review overlay does not match the body')
+        extra.update({name: parsed['nodes'][name] for name in missing})
+        plays['clips'].update({key: (parsed['name'], clip) for key, clip in parsed['clips'].items()})
     skeleton_nodes = robe_nodes({**nodes, **extra}, frames, body)
     parts = worn_under(body, bind, measure.body(body_pack, body)[1], outfit)
     if sheet_only:

@@ -1065,6 +1065,30 @@ class RobeTests(Workspace):
         self.assertEqual(names[names.index('srn_parts') + 1], 'srn_robe')
         self.assertEqual(sorted(path.name for path in (self.repo / 'srn_body').iterdir()), ['srn_an_dm_coat.mdl', 'srn_ba_coat.mdl'])  # untouched
 
+    def test_seated_robe_needs_the_pinned_body_layer_and_its_parent_chain(self):
+        folder = self.bakes[0]
+        model, name = f'pmh0_robe{NUMBER}', 'tk_lap1_pmh0'
+        path = folder / 'resources' / (model + '.mdl')
+        path.write_bytes(path.read_bytes().replace(b'srn_ba_coat', name.encode()))
+        pack = self.repo / 'srn_body'
+        layer = overlay(pack, name, 'srn_ba_coat', clips='sit')
+        self.assertIn('overlays', self.publish(self.bakes, dry_run=True)['failuresByGate'])
+        record = json.loads((folder / 'bake.json').read_text(encoding='utf-8'))
+        record['build'] = {'options': {'seated': True},
+                           'overlay': {'name': name, 'parent': 'srn_ba_coat', 'sha256': publish.sha(layer)}}
+        (folder / 'bake.json').write_text(json.dumps(record), encoding='utf-8')
+        self.assertTrue(self.publish(self.bakes, dry_run=True)['passed'])
+        found = publish.survey(folder)
+        layer.write_bytes(layer.read_bytes() + b'\n')
+        self.assertTrue(publish.overlay_failures(found, pack))
+        layer.unlink()
+        self.assertTrue(publish.overlay_failures(found, pack))
+        overlay(pack, name, 'srn_ba_coat', clips='sit')
+        overlay(pack, 'srn_ba_coat', 'srn_ba_coat')
+        self.assertTrue(publish.overlay_failures(found, pack))
+        (pack / 'srn_ba_coat.mdl').unlink()
+        self.assertIn('srn_ba_coat', publish.overlay_failures(found, pack)[0]['reason'])
+
     def test_a_robe_whose_overlay_is_missing_or_compiled_fails(self):
         (self.repo / 'srn_body' / 'srn_an_dm_coat.mdl').unlink()
         missing = self.publish(self.bakes, dry_run=True)

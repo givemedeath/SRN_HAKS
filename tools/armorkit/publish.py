@@ -421,6 +421,41 @@ def ascii_supermodel(blob, name):
     return found.group(1).lower() if found and found.group(1).lower() != 'null' else None
 
 
+def overlay_failures(bake, body_pack):
+    """Follow the robe through any pinned per-body layer and the shared coat overlays."""
+    record = bake['record']
+    build = record.get('build') or {}
+    layer = build.get('overlay') or {}
+    failures = []
+    for model, chained in bake['supermodels'].items():
+        if chained.startswith('tk_lap') or layer or build.get('options', {}).get('seated'):
+            if chained != 'tk_lap1_' + record['body'] or chained != layer.get('name'):
+                failures.append(failure('overlays', model, 'the seated supermodel does not match the bake and body'))
+                continue
+            path = body_pack / (chained + '.mdl')
+            if not path.is_file() or sha(path) != layer.get('sha256'):
+                failures.append(failure('overlays', model, f'{body_pack.name} lacks the pinned {chained}.mdl'))
+                continue
+            chained = ascii_supermodel(path.read_bytes(), chained)
+            if not chained or not chained.startswith('srn_') or chained != layer.get('parent'):
+                failures.append(failure('overlays', model, 'the seated layer has the wrong parent'))
+                continue
+        seen = set()
+        while chained.startswith('srn_'):
+            held = body_pack / (chained + '.mdl')
+            if not held.is_file():
+                failures.append(failure('overlays', model, f'it plays its clips from {chained}, and {body_pack.name} holds no {chained}.mdl: '
+                                                           'publish the coat overlays (coat-overlays) with the body contract'))
+                break
+            parent = ascii_supermodel(held.read_bytes(), chained)
+            if not parent or chained in seen:
+                failures.append(failure('overlays', model, f'invalid coat overlay chain at {chained}.mdl'))
+                break
+            seen.add(chained)
+            chained = parent
+    return failures
+
+
 def ascii_meshes(text):
     """The meshes an ASCII model draws (`node trimesh` or `node skin` with render on), each as `native_reader.decode`
     gives a mesh: 'position' (the node's own offset added; a skin's vertices are in the model's space, and a turned
@@ -1112,16 +1147,7 @@ def publish(registry_path, bakes, stock, *, records=(), briefs=(), root=None, tr
     # A robe plays its clips from its supermodel chain: every coat overlay of it, down to the base game's coat model,
     # in the bodies' pack, where the body contract publishes them (user, 2026-12-04)
     for bake in surveyed:
-        for model, chained in sorted(bake['supermodels'].items()):
-            seen = set()
-            while chained.startswith('srn_') and chained not in seen:
-                seen.add(chained)
-                held = body_pack / (chained + '.mdl')
-                if not held.is_file():
-                    failures.append(failure('overlays', model, f'it plays its clips from {chained}, and {body_pack.name} holds no {chained}.mdl: '
-                                                               'publish the coat overlays (coat-overlays) with the body contract'))
-                    break
-                chained = ascii_supermodel(held.read_bytes(), chained) or ''
+        failures.extend(overlay_failures(bake, body_pack))
     # A robe's maps are at most `robe.RELIEF_SIDE` texels a side (user, 2026-12-04): a robe baked before that rule
     # would bring its 2048-texel normal maps into srn_robe.
     if any(pack_of(name) == ROBE_PACK for name in incoming):

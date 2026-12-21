@@ -47,7 +47,9 @@ class JacketTest(unittest.TestCase):
             review.assert_not_called()
             self.assertFalse(jacket.write.call_args.kwargs['detail'])
             self.assertFalse(jacket.write.call_args.kwargs['shoulders'])
-            cli.main(command + ['--sheet', '--detail', '--shoulders'])
+            self.assertFalse(jacket.write.call_args.kwargs['seated'])
+            cli.main(command + ['--sheet', '--detail', '--shoulders', '--seated'])
+            self.assertTrue(jacket.write.call_args.kwargs['seated'])
             self.assertTrue(jacket.write.call_args.kwargs['detail'])
             self.assertTrue(jacket.write.call_args.kwargs['shoulders'])
             review.assert_called_once_with('out', 'bodies', ['stock'], body='pmg0', sheet=Path('out/review.png'),

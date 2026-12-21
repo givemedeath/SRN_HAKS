@@ -2292,7 +2292,7 @@ def zip_line(vertices, faces, marks, step=0.002):
 
 
 def write(xatlas, output, body_pack, body, number, donor_path, outfit=None, wear=0.5, open_front=False, folders=(), kind='puffer jacket',
-          model='street-vendor', detail=False, shoulders=False):
+          model='street-vendor', detail=False, shoulders=False, seated=False):
     """Build the jacket on `body` as robe `number` into `output` (`ascii`, `resources`, `robe.npz`, `robe.json` and
     `bake.json` as `robe.fixture_record` writes them, hiding the parts of `HIDE`), worn
     open with `open_front`; animated by the robe overlays of the base game's animations in `folders` (`robe.animated`),
@@ -2302,6 +2302,11 @@ def write(xatlas, output, body_pack, body, number, donor_path, outfit=None, wear
     require(not detail or kind != 'blazer' or open_front, '--detail requires --open for a blazer')
     require(len(folders) > 0, "The jacket is rested standing and animated by the base game's animations (--animations)")
     output = Path(output)
+    if seated:
+        from . import seated as motion
+        require(detail and shoulders, '--seated requires --detail and --shoulders')
+        motion.check_cut(body, number, kind, model, open_front, outfit)
+        require(not output.exists(), 'Use a fresh output folder for --seated')
     for folder in (output / 'ascii', output / 'resources'):
         folder.mkdir(parents=True, exist_ok=True)
     vertices, faces, frames, bones, matrix, marks, fit = made(base(donor_path), body_pack, body, outfit, open_front,
@@ -2340,7 +2345,15 @@ def write(xatlas, output, body_pack, body, number, donor_path, outfit=None, wear
     # the shoulder helpers are keyed by the robe overlays of the body's chain, published in the body pack
     nodes = {**robe.body_rig(body_pack, body)[0], **robe.helper_nodes()}
     welded = mapping[laid]
-    supermodel = robe.animated(body, body_pack, list(folders))['supermodel']
+    plays = robe.animated(body, body_pack, list(folders))
+    supermodel = plays['supermodel']
+    if seated:
+        layer = motion.stage_overlay(output, body, plays, frames)
+        supermodel = layer['name']
+        bones, matrix, frames = motion.binding(vertices, bones, matrix, frames, fit['detail'], body=body, number=number)
+        nodes.update(motion.helpers(body))
+        fit['bones'] = bones
+        fit['overlay'] = layer
     text = robe.model_text(name, supermodel, nodes, body, frames, vertices, welded, uvs[laid], bones, matrix)
     (output / 'ascii' / (name + '.mdl')).write_text(text, encoding='cp1252', newline='\n')
     for folder in ('ascii', 'resources'):
@@ -2365,5 +2378,9 @@ def write(xatlas, output, body_pack, body, number, donor_path, outfit=None, wear
         bake['build']['options']['detail'] = True
     if shoulders:
         bake['build']['options']['shoulders'] = True
+    if seated:
+        bake['build']['options']['seated'] = True
+        bake['build']['overlay'] = layer
+        bake['build']['donor'] = record['donor']
     (output / 'bake.json').write_text(json.dumps(bake, indent=1) + '\n', encoding='utf-8', newline='\n')
     return record
