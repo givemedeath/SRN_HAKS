@@ -2933,6 +2933,15 @@ Models are compiled with Blender 5.2.1 and Neverblender 4.5.1, as for 1.6.0. The
 2026-11-27 ("Approve, elf drop 2 cm"). Per-resource hashes and each head's scale:
 `docs/phenomorpher/race-necks/release-1.7.0.json`; record: `docs/phenomorpher/race-necks-c8.md`.
 
+## PhenoMorpher Large body candidate R23
+
+The [R23 edits](docs/phenomorpher/large-bodies-r23.md) start from the project's
+1.11.0 models and thigh palettes. The four new `l23` thigh normals derive from
+the corresponding `s20` maps. Only the twenty Large thigh materials switch to
+those maps. The [candidate manifest](docs/phenomorpher/game-ready-assets.json)
+records each input hash in `largeR23.fromSHA256` and the resulting hash in
+`sha256`. The comparison image shows in-game captures of the project's bodies.
+
 ## Approved Waves 1 and 2 private weapon review (2026-11-03)
 
 The source-accurate SR4 catalog references and generated itemkit weapon assets in
