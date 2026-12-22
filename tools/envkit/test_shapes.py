@@ -139,6 +139,26 @@ class ShapesTests(unittest.TestCase):
             across = np.cross(corners[2] - corners[0], corners[3] - corners[1]); middle = normals.mean(0)
             self.assertGreater(abs(across @ middle) / np.linalg.norm(across) / np.linalg.norm(middle), np.cos(np.radians(2)))
 
+    def test_a_mitred_pipe_keeps_its_runs_straight(self):
+        for corners, normals, _ in shapes.piped([1, 1, 1], {'pipe': [[0.1, 0.1, 0.5], [0.9, 0.1, 0.5], [0.9, 0.9, 0.5], [0.1, 0.9, 0.5]], 'thick': 0.05, 'bend': 0, 'closed': True}):
+            way = (corners[1] + corners[2] - corners[0] - corners[3]); self.assertLess(np.abs(normals @ way / np.linalg.norm(way)).max(), 1e-9)  # its light does not turn towards the corner
+        back = {'pipe': [[0.2, 0.5, 0.1], [0.5, 0.5, 0.1], [0.5, 0.5, 0.9]], 'thick': 0.1, 'bend': 0}
+        made = Painted(prop(back, top={'reference': 'top.png'}), front=stripes(RED), top=stripes(BLUE)); self.assertEqual([made.look((0, y, 3), (0, y, 0.5)) for y in (0.3, 0.2, 0, -0.3)], ['blue'] * 4)  # all of the run that goes back is painted from above
+
+    def test_a_solid_of_few_flats_is_as_high_as_it_is_built(self):
+        for way in ('across', 'deep', 'upright'):
+            for sides in (3, 5, 6, 10, 24):
+                spec = prop({**WHOLE, 'round': way, 'sides': sides}); self.assertAlmostEqual(np.ptp(blocks.mesh(spec)[0][:, 2]), blocks.stands(spec)[0], places=3)
+        self.assertEqual(blocks.stands(prop({**WHOLE, 'round': 'across', 'sides': 6})), (0.866, 0.067))
+
+    def test_a_tall_label_on_a_round_solid_keeps_its_colour(self):
+        shade = np.where((np.arange(700) < 50) | (np.arange(700) > 649), 1, np.interp(np.arange(700), [50, 200, 649], [0.9, 1.0, 0.45]))[None, :, None]; spec = prop({**WHOLE, 'round': 'upright'})
+        for top, shaded in ((130, False), (130, True), (300, True)):
+            image = stripes((70, 95, 80)); ImageDraw.Draw(image).rectangle([250, top, 449, 570], fill=(225, 225, 225))
+            image = Image.fromarray((np.asarray(image, float) * (shade if shaded else 1)).astype(np.uint8)); drawing = shapes.Drawing(image, [(50, 50), (650, 50), (650, 650), (50, 650)], np.asarray(image.convert('L')) > 250)
+            light = shapes.wrap(spec, spec['blocks'][0], {'front': drawing}, 1000, 320)[0].mean(axis=2)
+            self.assertLess(light[12].max() / light[12].min(), 1.15); self.assertAlmostEqual(light[200, 0] / light[12, 0], 225 / (245 / 3), delta=0.2)  # no dark band over it, and as pale as it is drawn
+
     def test_what_lies_on_the_ground_has_no_face_there(self):
         for block in ({**WHOLE, 'outline': {'seen': 'top', 'points': OCTAGON}}, {**WHOLE, 'outline': {'seen': 'side', 'points': STEPS}}, {**WHOLE, 'round': 'upright'}):
             down = lambda spec: sum(1 for face in blocks.mesh(spec)[3] if blocks.mesh(spec)[1][face[0]][2] < -0.99); self.assertEqual(down(prop(block)), 0); self.assertGreater(down(prop(block, hung=True)), 0)

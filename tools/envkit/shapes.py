@@ -52,6 +52,7 @@ SIDES = {'round': 24, 'pipe': 10}
 FLAT = 0.8  # a turned face that looks this much along its axis is painted from the axis's end
 LEVEL = 0.98  # the same where nobody drew that end: a dome is then painted from round it, and only what is truly level is left without a drawing
 BLEND = 10.0  # degrees either side of the join over which one side's paint goes over into the next
+EDGE = 24.0  # a change of light (its logarithm, by the turn) round a solid quicker than this is something painted there and not its shading
 SHAPED = ('outline', 'taper', 'round', 'pipe')
 
 
@@ -272,12 +273,24 @@ def _frames(tangents, closed):
     return found
 
 
+def _radials(where, tangents, frames, angles, mitred):
+    """(each run's way at its start, at its end, the ways out of the pipe round it at its start, at its end). A mitred
+    corner belongs to two straight runs, and each keeps its own way up to it: shared, a run's light and the drawing it
+    is painted from turned with the corner along all its length (review, 2026-12-22)."""
+    out = np.array([np.cos(angles)[:, None] * one + np.sin(angles)[:, None] * two for one, two in frames])
+    if not mitred:
+        return tangents[:-1], tangents[1:], out[:-1], out[1:]
+    ways = np.diff(where, axis=0); ways = ways / np.linalg.norm(ways, axis=1, keepdims=True)
+    flat = lambda one: one - np.einsum('rak,rk->ra', one, ways)[..., None] * ways[:, None]; even = lambda one: one / np.linalg.norm(one, axis=2, keepdims=True)
+    return ways, ways, even(flat(out[:-1])), even(flat(out[1:]))
+
+
 def piped(size, block):
     """[(corners, normals, (across, down))] of a pipe's faces: across its patch runs along it, down it round it. Its
     ends are closed with the paint they end in."""
     where, tangents, gone = middle_line(size, block); frames = _frames(tangents, block.get('closed', False)); sides = block.get('sides', SIDES['pipe']); radius = float(block['thick']) / 2; angles = 2 * np.pi * np.arange(sides + 1) / sides; found = []
-    out = np.array([[np.cos(angle) * one + np.sin(angle) * two for angle in angles] for one, two in frames]); mitre = np.ones((len(where), len(angles), 3)) * radius
-    rim = where[:, None] + out * mitre
+    out = np.array([[np.cos(angle) * one + np.sin(angle) * two for angle in angles] for one, two in frames]); _, _, starts, ends = _radials(where, tangents, frames, angles, block.get('bend') == 0)
+    rim = where[:, None] + out * radius
     if block.get('bend') == 0:  # a mitred corner's rim lies on the plane between its two runs
         for index in range(1, len(where) - (0 if block.get('closed') else 1)):
             before = where[index] - where[index - 1]; before = before / np.linalg.norm(before); plane = tangents[index]
@@ -288,7 +301,7 @@ def piped(size, block):
     for i in range(len(where) - 1):
         for j in range(sides):
             u0, u1 = gone[i] / gone[-1], gone[i + 1] / gone[-1]
-            found.append((np.array([rim[i, j], rim[i + 1, j], rim[i + 1, j + 1], rim[i, j + 1]]), np.array([out[i, j], out[i + 1, j], out[i + 1, j + 1], out[i, j + 1]]), np.array([[u0, j / sides], [u1, j / sides], [u1, (j + 1) / sides], [u0, (j + 1) / sides]])))
+            found.append((np.array([rim[i, j], rim[i + 1, j], rim[i + 1, j + 1], rim[i, j + 1]]), np.array([starts[i, j], ends[i, j], ends[i, j + 1], starts[i, j + 1]]), np.array([[u0, j / sides], [u1, j / sides], [u1, (j + 1) / sides], [u0, (j + 1) / sides]])))
     if not block.get('closed', False):
         for index, u, sign in ((0, 0.0, -1), (-1, 1.0, 1)):
             reach = min(0.03 * block['thick'] / gone[-1], 0.1); high = 0.03 / np.pi  # a small disc of the paint it ends in, a little in from the rim, on the side that faces front
@@ -297,10 +310,17 @@ def piped(size, block):
 
 
 def bounds(size, block):
-    """A block's (left, top, right, bottom, near, far): what a box or a turned solid states, and what a pipe takes up."""
-    if 'pipe' not in block:
+    """A block's (left, top, right, bottom, near, far): what a box or an outline states, and what a turned solid or a
+    pipe takes up. A solid of six flats that lies down does not fill its box, and the converter scales a model to the
+    height its game set states (`blocks.stands`): the box's made it a sixth too large (review, 2026-12-22)."""
+    if 'pipe' not in block and 'round' not in block:
         return (*block['front'], *block['depth'])
-    length, depth, height = size; points = np.concatenate([face[0] for face in piped(size, block)]); low, high = points.min(0), points.max(0)
+    if 'round' in block:
+        start, axis, one, two = _axes(size, block); sides = block.get('sides', SIDES['round']); angles = 2 * np.pi * np.arange(sides) / sides
+        rim = np.cos(angles)[:, None] * one + np.sin(angles)[:, None] * two; points = np.concatenate([start + along * axis + radius * rim for along, radius in rings(block)])
+    else:
+        points = np.concatenate([face[0] for face in piped(size, block)])
+    length, depth, height = size; low, high = points.min(0), points.max(0)
     return tuple(map(float, ((length / 2 - high[0]) / length, 1 - high[2] / height, (length / 2 - low[0]) / length, 1 - low[2] / height, depth / 2 - high[1], depth / 2 - low[1])))
 
 
@@ -384,11 +404,21 @@ class Drawing:
 
 
 def _levelled(picture):
-    """A picture that goes round a solid without the light and dark its drawing gave it across its width: every column
-    is brought to the middle one's light. What is painted on it, and the light and dark up and down it, stay."""
+    """A picture that goes round a solid without the light and dark its drawing gave it across its width. That light
+    changes little by little, and what is painted on it changes at an edge: so it is added up round the solid from the
+    small changes alone, each column's middle one over the rows that have no edge there. A label keeps its colour
+    however tall it is; levelled by each column's own light, one of three quarters the height came out dim, in a dark
+    band (review, 2026-12-22). The light and dark up and down it stays."""
     from scipy import ndimage
-    light = np.median(picture.mean(axis=2), axis=0); smooth = ndimage.gaussian_filter1d(light, max(1.0, len(light) / 60), mode='wrap')
-    return (picture * (np.median(smooth) / smooth.clip(0.02)).clip(0.7, 1.4)[None, :, None]).clip(0, 1)
+    high, wide = picture.shape[:2]; soft = max(1.0, wide / 400); light = np.log(ndimage.gaussian_filter(picture.mean(axis=2), soft, mode=('nearest', 'wrap')).clip(0.02))
+    change = np.roll(light, -1, 1) - light; edge = np.abs(change) * wide > EDGE; reach = int(np.ceil(3 * soft))
+    edge = ndimage.maximum_filter1d(edge.astype(np.uint8), 2 * reach + 1, axis=1, mode='wrap') > 0
+    kept = np.flatnonzero((~edge).mean(axis=0) >= 0.1)
+    if not len(kept):
+        return picture
+    steps = np.array([np.median(change[~edge[:, column], column]) for column in kept]); steps = np.interp(np.arange(wide), kept, steps, period=wide)
+    shade = np.cumsum(steps - steps.mean()); shade = np.exp(np.median(shade) - np.roll(shade, 1))
+    return (picture * shade.clip(0.7, 1.4)[None, :, None]).clip(0, 1)
 
 
 def wrap(spec, block, drawings, wide, high):
@@ -431,9 +461,10 @@ def along(spec, block, drawings, wide, high):
     """What `wrap` gives, of a pipe: along it is across the picture. It is nowhere see-through, and it is its middle line
     that is held to the drawing, or the stretch it takes its paint from."""
     size = spec['size']; length, depth, height = size; where, tangents, gone = middle_line(size, block); frames = _frames(tangents, block.get('closed', False)); radius = float(block['thick']) / 2
-    u = (np.arange(wide) + 0.5) / wide * gone[-1]; blend = lambda values: np.stack([np.interp(u, gone, values[:, axis]) for axis in range(3)], -1)
-    middle, tangent = blend(where), blend(tangents); one, two = blend(np.array([frame[0] for frame in frames])), blend(np.array([frame[1] for frame in frames])); angle = (np.arange(high) + 0.5) / high * 2 * np.pi
-    points = middle[None] + 0.85 * radius * (np.cos(angle)[:, None, None] * one[None] + np.sin(angle)[:, None, None] * two[None])
+    u = (np.arange(wide) + 0.5) / wide * gone[-1]; angle = (np.arange(high) + 0.5) / high * 2 * np.pi; run = np.searchsorted(gone, u, side='right').clip(1, len(gone) - 1) - 1; share = ((u - gone[run]) / (gone[run + 1] - gone[run]))[:, None]
+    blend = lambda first, last: first[run] * (1 - share if first.ndim == 2 else (1 - share)[..., None]) + last[run] * (share if first.ndim == 2 else share[..., None])
+    way0, way1, starts, ends = _radials(where, tangents, frames, angle, block.get('bend') == 0); middle, tangent = blend(where[:-1], where[1:]), blend(way0, way1)
+    points = middle[None] + 0.85 * radius * np.moveaxis(blend(starts, ends), 0, 1)
     if 'paint' in block:
         left, top, right, bottom = block['paint']; round_ = 0.5 + 0.425 * np.sin(angle)
         run = (np.arange(wide) + 0.5) / wide  # a stretch drawn upright is read down, along the pipe and not across it (the cable conduit, 2026-12-22)
