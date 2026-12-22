@@ -1,29 +1,31 @@
 {
  "kind": "srn-armorkit-look",
  "model": "gang-ghost-riders",
- "reference": "FRFZ Denver ganger outfits concept sheet (lore accurate), panel 05 Ghost Riders Courier (SRN_Concept_Art/Metahumans/Clothing/10_outfits_ganger_lore_accurate_01.png). The rows are picks by eye against the sheet (Claude, 2026-12-22), revised in the client on the Human bodies: the T-shirt a dark grey (cloth row 22); the cut-off a brown leather (the chest's second cloth, row 131), its back patch lit turquoise (the second metal); the trousers and gloves a near black (row 23), the knee pads, belt and boots brown (row 131); the cloth on the right thigh an orange-red (the thigh's first cloth, row 89).",
+ "reference": "FRFZ Denver ganger outfits concept sheet (lore accurate), panel 05 Ghost Riders Courier (SRN_Concept_Art/Metahumans/Clothing/10_outfits_ganger_lore_accurate_01.png). The rows are picks by eye against the sheet (Claude, 2026-12-22), revised in the client on the Human bodies: the T-shirt black, drawn low on the neutral grey row (cloth 60), the thunderbird on it a bone white (the chest's second leather, row 128); the cut-off a dark brown leather (the second cloth, row 131, drawn low: at the shirt's shade it read a light tan in the client), its back patch turquoise (metal row 40, lit); the trousers a near black (row 23); the knee shells, gloves, belt, straps and boots brown (row 131); the hip cloth a dark brown (row 131 drawn low), its woven bands turquoise (row 28) and amber (row 58) on it; buckles and studs steel, the pistol a dark steel.",
  "colours": {
-  "cloth1": 22,
+  "cloth1": 60,
   "cloth2": 131,
-  "leather1": 22,
-  "leather2": 23,
+  "leather1": 131,
+  "leather2": 128,
   "metal1": 4,
   "metal2": 40
  },
  "partColours": {
   "chest": {
-   "cloth1": 22,
+   "cloth1": 60,
    "cloth2": 131,
-   "leather1": 22,
+   "leather1": 60,
+   "leather2": 128,
    "metal1": 4,
    "metal2": 40
   },
   "bicep": {
-   "cloth1": 22,
-   "leather1": 22
+   "cloth1": 60,
+   "leather1": 60
   },
   "hand": {
-   "leather1": 23
+   "leather1": 131,
+   "metal1": 4
   },
   "pelvis": {
    "cloth2": 23,
@@ -33,13 +35,13 @@
   },
   "thigh": {
    "cloth2": 23,
-   "cloth1": 89,
    "leather2": 131,
    "metal1": 4
   },
   "shin": {
    "cloth2": 23,
-   "leather2": 131
+   "leather2": 131,
+   "metal1": 4
   },
   "foot": {
    "leather1": 131,
@@ -50,8 +52,11 @@
   },
   "belt": {
    "leather1": 131,
-   "cloth2": 23,
-   "metal1": 4
+   "cloth1": 131,
+   "cloth2": 28,
+   "leather2": 58,
+   "metal1": 4,
+   "metal2": 2
   }
  },
  "blueprints": [

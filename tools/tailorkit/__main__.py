@@ -36,7 +36,7 @@ def command_jacket(args):
     record = jacket.write(layout_library(args.xatlas), args.output, args.body_pack, args.body, args.number, args.donor,
                           outfit=outfit, wear=args.wear, open_front=args.open,
                           folders=args.animations, kind=args.kind, model=model, detail=args.detail, shoulders=args.shoulders,
-                          seated=args.seated)
+                          seated=args.seated, **({'style': {key: value for key, value in (('trim', args.trim), ('sign', args.sign)) if value}} if args.trim or args.sign else {}))
     result = {'body': args.body, 'models': record['models'], 'triangles': record['triangles'], 'gates': record['gates']}
     if args.sheet and record['gates']['passed']:
         from tools.armorkit import robe
@@ -89,6 +89,8 @@ def main(argv=None):
     p.add_argument('--kind', default='puffer jacket', choices=('puffer jacket', 'blazer', 'street jacket'), help="its cut (default the puffer jacket; a blazer is the office worker's, robe 5010; a street jacket a ganger's, cut off at the waist)")
     p.add_argument('--model', help="the outfit it is of, in its records (the puffer jacket's default: street-vendor)")
     p.add_argument('--animations', action='append', required=True, help="folder of the base game's animation models (the jacket is rested standing); repeat for each")
+    p.add_argument('--trim', choices=('woven', 'piping'), help="a street jacket's trim: woven bands (the default) or plain piping")
+    p.add_argument('--sign', help="the gang's sign on a street jacket's back and right sleeve (a print of motif.PRINTS; default the sun sign)")
     p.add_argument('--sheet', action='store_true', help='draw nine offline poses from front and left in OUTPUT/review.png after the gates pass')
     p.add_argument('--detail', action='store_true', help='model zip and pockets on either puffer, or lapels, collar, flaps and buttons on an open blazer')
     p.add_argument('--shoulders', action='store_true', help='smooth the fitted armholes and seat the lining behind the finished shoulders')

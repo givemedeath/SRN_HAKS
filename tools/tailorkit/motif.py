@@ -15,7 +15,9 @@ from tools.armorkit import texture
 
 THREADS = 24  # threads across the zigzag band
 REPEAT = 12  # threads along it from one tooth of its zigzag to the next
-PRINTS = ('sun sign',)
+PRINTS = ('sun sign', 'crown', 'winged a', 'eagle', 'skull', 'grin', 'maw')
+SPAN = {'sun sign': 1.0, 'crown': 0.85, 'winged a': 1.35, 'eagle': 1.55, 'skull': 1.2, 'grin': 1.15, 'maw': 1.6}  # each print's reach as a share of the sun
+# sign's: a maw and an eagle's wings go across the chest, a crown is a mark on it
 CODES = 6
 
 
@@ -30,9 +32,107 @@ def sun_sign(u, v, size):
     return drawn
 
 
+def _stroke(u, v, path, half, taper=1.0):
+    """Where a line of `half` width is drawn through the points of `path`; `taper` is its width at the last as a share of
+    its width at the first."""
+    drawn = np.zeros(np.shape(u), bool)
+    count = len(path) - 1
+    for k, ((ax, ay), (bx, by)) in enumerate(zip(path, path[1:])):
+        dx, dy = bx - ax, by - ay
+        t = np.clip(((u - ax) * dx + (v - ay) * dy) / max(dx * dx + dy * dy, 1e-12), 0.0, 1.0)
+        wide = half * (1.0 + (taper - 1.0) * (k + t) / count)
+        drawn |= np.hypot(u - ax - t * dx, v - ay - t * dy) < wide
+    return drawn
+
+
+def _oval(u, v, middle, radii, turn=0.0):
+    """Where an oval lies: its `middle`, its two `radii`, turned `turn` degrees."""
+    c, s = np.cos(np.radians(turn)), np.sin(np.radians(turn))
+    du, dv = u - middle[0], v - middle[1]
+    return ((du * c + dv * s) / radii[0]) ** 2 + ((dv * c - du * s) / radii[1]) ** 2 < 1.0
+
+
+def crown(u, v):
+    """A crown drawn in line (the Fronts'): three points over a band."""
+    outline = [(-0.78, -0.45), (-0.92, 0.55), (-0.46, 0.02), (0.0, 0.78), (0.46, 0.02), (0.92, 0.55), (0.78, -0.45), (-0.78, -0.45)]
+    return _stroke(u, v, outline, 0.06) | _stroke(u, v, [(-0.80, -0.20), (0.80, -0.20)], 0.04)
+
+
+def winged_a(u, v):
+    """A letter A between two spread wings (the Aurora Angels')."""
+    drawn = _stroke(u, v, [(-0.19, -0.42), (0.0, 0.30), (0.19, -0.42)], 0.045) | _stroke(u, v, [(-0.10, -0.16), (0.10, -0.16)], 0.036)
+    side = np.abs(u)
+    for k in range(5):  # each wing: five feathers fanned from the shoulder, the upper the longer
+        turn = np.radians(40.0 - 17.0 * k)
+        start = (0.25, 0.14 - 0.05 * k)
+        long = 0.74 - 0.09 * k
+        drawn |= _stroke(side, v, [start, (start[0] + long * np.cos(turn), start[1] + long * np.sin(turn))], 0.05, taper=0.35)
+    return drawn
+
+
+def eagle(u, v):
+    """A thunderbird (the Ghost Riders'): its wings spread, their feathers hanging, its head turned, its tail fanned."""
+    side = np.abs(u)
+    drawn = _oval(u, v, (0.0, -0.04), (0.13, 0.30)) | _oval(u, v, (0.0, 0.34), (0.10, 0.10)) | _stroke(u, v, [(0.06, 0.35), (0.21, 0.28)], 0.04, taper=0.3)
+    drawn |= _stroke(side, v, [(0.08, 0.20), (0.96, 0.52)], 0.055, taper=0.6)
+    for k in range(7):  # the feathers hung from the wing's arm, the outer the shorter
+        x = 0.20 + 0.12 * k
+        top = 0.20 + (x - 0.08) * 0.364
+        drawn |= _stroke(side, v, [(x, top), (x + 0.05, top - (0.56 - 0.055 * k))], 0.046, taper=0.4)
+    for x in (-0.19, 0.0, 0.19):
+        drawn |= _stroke(u, v, [(0.0, -0.28), (x, -0.80 + 0.06 * abs(x) / 0.19)], 0.055, taper=0.5)
+    return drawn
+
+
+def skull(u, v):
+    """A horned skull (the Godz'): slanted sockets, a nose, a jaw of teeth, drips under it."""
+    side = np.abs(u)
+    bone = _oval(u, v, (0.0, 0.22), (0.60, 0.50)) | ((v < 0.0) & (v > -0.62) & (side < 0.42 + 0.25 * v))
+    sockets = _oval(side, v, (0.27, 0.19), (0.20, 0.10), 24.0)
+    nose = (v > -0.20) & (v < -0.04) & (side < 0.09 * (-0.04 - v) / 0.16 + 0.008)
+    gaps = ((v < -0.31) & (np.abs(np.mod(u + 0.07, 0.14) - 0.07) < 0.018)) | ((np.abs(v + 0.31) < 0.022) & (side < 0.34))
+    drawn = bone & ~sockets & ~nose & ~gaps
+    drawn |= _stroke(side, v, [(0.42, 0.58), (0.63, 0.80), (0.57, 1.0)], 0.07, taper=0.25)
+    for x, long in ((-0.20, 0.20), (0.02, 0.33), (0.19, 0.15)):
+        drawn |= _stroke(u, v, [(x, -0.60), (x, -0.62 - long)], 0.032, taper=0.6)
+    return drawn
+
+
+def grin(u, v):
+    """A grinning face (the Zombies'): a disc, its slanted eyes and stitched grin left bare, dripping."""
+    side = np.abs(u)
+    face = np.hypot(u, v - 0.10) < 0.78
+    eyes = _oval(side, v, (0.30, 0.32), (0.20, 0.12), 22.0)
+    curve = -0.22 + 0.42 * (u / 0.62) ** 2
+    mouth = (side < 0.62) & (np.abs(v - curve) < 0.15 * (1.0 - (u / 0.62) ** 2) + 0.02)
+    stitches = np.abs(np.mod(u, 0.155) - 0.0775) < 0.02
+    drawn = face & ~eyes & ~(mouth & ~stitches)
+    for x, top, long in ((-0.35, -0.55, 0.28), (0.0, -0.66, 0.40), (0.30, -0.58, 0.22)):
+        drawn |= _stroke(u, v, [(x, top), (x, top - long)], 0.05, taper=0.6)
+    return drawn
+
+
+def maw(u, v):
+    """A maw of long teeth (the Brain Eaters'): a row hung from above and a row stood from below, its corners drawn up."""
+    step = 0.22
+    reach = np.clip(1.0 - np.abs(u) ** 3, 0.0, 1.0)
+    drawn = np.zeros(np.shape(u), bool)
+    for shift, curve, up in ((0.0, 0.12 + 0.38 * u * u, -1.0), (0.5, -0.50 + 0.38 * u * u, 1.0)):
+        tooth = np.floor(u / step + 0.5 - shift)
+        t = u / step - shift - tooth
+        long = (0.30 + 0.10 * np.sin(2.4 * tooth + 1.0 + shift)) * reach * (1.0 - 2.0 * np.abs(t))
+        into = (v - curve) * up
+        drawn |= (into > 0.0) & (into < long)
+    return drawn & (np.abs(u) < 1.0)
+
+
 def printed(name, u, v, size):
-    """Where the print `name` (`PRINTS`) is drawn."""
-    return {'sun sign': sun_sign}[name](u, v, size)
+    """Where the print `name` (`PRINTS`) is drawn about its middle, `u` across and `v` up from it; `size` is a sun
+    sign's reach, and each print's its own share of that (`SPAN`)."""
+    if name == 'sun sign':
+        return sun_sign(u, v, size)
+    size = size * SPAN[name]
+    return {'crown': crown, 'winged a': winged_a, 'eagle': eagle, 'skull': skull, 'grin': grin, 'maw': maw}[name](np.asarray(u, float) / size, np.asarray(v, float) / size)
 
 
 def _zigzag(a, c, n, arg):

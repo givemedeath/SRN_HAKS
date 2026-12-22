@@ -23,9 +23,11 @@
   }
  },
  "notes": [
-  "Top: a dark grey T-shirt under a cut-off, a sleeveless brown leather jacket hanging open, frayed at the armholes, steel studs over the shoulders and down its fronts; on its back the gang's patch, a diamond between two rockers, in turquoise, lit. The sheet's eagle on the shirt's front (a chest print of armorkit's), its fringed shoulder pieces, bead strings and bedroll are left out.",
-  "Trousers: black work trousers with cargo pockets, a strapped pad over each knee and an orange-red cloth tied round the right thigh. The sheet's woven sash, fringe and pouches are left out. Boots: brown work boots.",
-  "Gloves: black work gloves (the sheet's are fingerless: a glove is the whole hand). Belt: a brown leather belt, a piece of its own on the belt slot.",
+  "Redone to its panel's detail after the Koshari pilot (user, 2026-12-22: \"Redo the gangs\").",
+  "Top: a black T-shirt, a thunderbird printed across its chest in a bone white; over it a cut-off, a sleeveless brown leather jacket hanging open over the bird, frayed at the armholes, steel studs over the shoulders and down its fronts; on its back the gang's patch, a diamond between two rockers, in turquoise, lit. The sheet's fringed shoulder pieces, cross strap, bead strings and bedroll are left out.",
+  "Belt slot: a brown leather belt and buckle and the gang's gear (`gear`): a dark brown cloth hung over the left thigh with a woven band along its foot and a woven sash down its front edge to the knee, fringed, in turquoise and orange, and a holster strapped to the right thigh with its pistol. The sheet's belt pouches are left out.",
+  "Trousers: black work trousers with cargo pockets, a hard brown shell strapped over each knee. The sheet's fringe down the legs is left out. Boots: brown work boots.",
+  "Hands: brown fingerless gloves, a strap and snap across each. The sheet's woven forearm wraps are left out.",
   "Glow: the patch on the cut-off's back glows turquoise (user, 2026-12-22: glow on outfits where it suits them)."
  ],
  "garments": {
@@ -42,29 +44,39 @@
    "neck": "buttoned",
    "stripe": null,
    "patch": null,
-   "vest": "cut-off"
+   "vest": "cut-off",
+   "dark": true,
+   "print": "eagle",
+   "dark_vest": true
   },
   "forearms": {
    "kind": "bare"
   },
   "hands": {
-   "kind": "gloves"
+   "kind": "fingerless gloves"
   },
   "trousers": {
    "kind": "street trousers",
    "cargo": true,
    "knee_pads": true,
+   "knee_shells": true,
    "stripe": false,
-   "bandana": true,
-   "chain": false
+   "bandana": false,
+   "chain": false,
+   "flames": false,
+   "patches": false,
+   "torn": false
   },
   "feet": {
    "kind": "work boots"
   },
   "apron": null,
   "belt": {
-   "kind": "leather belt",
-   "pieces": []
+   "kind": "gear belt",
+   "pieces": [
+    "hip cloth",
+    "holster"
+   ]
   },
   "neck": null,
   "robe": []

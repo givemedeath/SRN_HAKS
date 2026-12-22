@@ -19,14 +19,18 @@
    0.08
   ],
   "channels": {
-   "chest": "metal2"
+   "chest": "leather2",
+   "leg": "leather1",
+   "shin": "leather1"
   }
  },
  "notes": [
-  "Top: a black T-shirt under a cut-off, a sleeveless black denim jacket hanging open, frayed where its sleeves were torn off, steel studs over the shoulders and down its fronts; on its back the gang's patch, a diamond between two rockers, in red, lit. The sheet's spiked shoulder plates, the skull print on the shirt's front (a chest print of armorkit's) and the bandolier are left out.",
-  "Trousers: black work trousers with cargo pockets, a strapped pad over each knee, a red bandana tied round the right thigh and a wallet chain on the left hip. The sheet's red prints on the legs and the spiked shin guards are left out. Boots: black work boots.",
-  "Gloves: black work gloves (the sheet's are fingerless: a glove is the whole hand). Belt: a black leather belt, a piece of its own on the belt slot.",
-  "Glow: the patch on the cut-off's back glows red (user, 2026-12-22: glow on outfits where it suits them)."
+  "Redone to its panel's detail after the Koshari pilot (user, 2026-12-22: \"Redo the gangs\").",
+  "Top: a black T-shirt, a horned skull printed on its chest in red, lit, two steel chains round the neck; over it a cut-off, a sleeveless black leather jacket hanging open over the print, frayed where its sleeves were torn off, steel studs over the shoulders and down its fronts; on its back the gang's patch, a diamond between two rockers, in red. The sheet's lettering over the skull and its spiked shoulder plates are left out.",
+  "Belt slot: a black leather belt and buckle and the gang's gear (`gear`): a belt of brass cartridges slung round the hips under it, and a holster strapped to the right thigh with its pistol.",
+  "Trousers: black work trousers with cargo pockets, red flames printed up each leg from the hem and from over the knee, lit, a hard black shell strapped over each knee, a wallet chain on the left hip. The sheet's spiked shin guards are left out. Boots: black work boots, red laces.",
+  "Hands: black fingerless gloves, a strap and snap across each. The sheet's studded forearm guards are left out.",
+  "Glow: the skull and the flames glow red (user, 2026-12-22: glow on outfits where it suits them)."
  ],
  "garments": {
   "shirt": {
@@ -42,29 +46,40 @@
    "neck": "buttoned",
    "stripe": null,
    "patch": null,
-   "vest": "cut-off"
+   "vest": "cut-off",
+   "dark": true,
+   "print": "skull",
+   "necklace": true,
+   "dark_vest": true
   },
   "forearms": {
    "kind": "bare"
   },
   "hands": {
-   "kind": "gloves"
+   "kind": "fingerless gloves"
   },
   "trousers": {
    "kind": "street trousers",
    "cargo": true,
    "knee_pads": true,
+   "knee_shells": true,
    "stripe": false,
-   "bandana": true,
-   "chain": true
+   "bandana": false,
+   "chain": true,
+   "flames": true,
+   "patches": false,
+   "torn": false
   },
   "feet": {
    "kind": "work boots"
   },
   "apron": null,
   "belt": {
-   "kind": "leather belt",
-   "pieces": []
+   "kind": "gear belt",
+   "pieces": [
+    "bullets",
+    "holster"
+   ]
   },
   "neck": null,
   "robe": []

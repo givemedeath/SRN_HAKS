@@ -20,54 +20,67 @@
   ],
   "channels": {
    "chest": "metal2",
-   "fore": "cloth2"
+   "bicep": "cloth2"
   }
  },
  "notes": [
-  "Top: a navy long-sleeved jersey, its neck a ribbed band, its cuffs ribbed, a gold band round each forearm, lit; over it a cut-off, a sleeveless black denim jacket hanging open, frayed at the armholes, studded; on its back the gang's patch in gold, lit. The sheet's plate carrier with its pouches, the crown mark and the hood are left out.",
-  "Trousers: navy work trousers with cargo pockets, a strapped pad over each knee and a wallet chain on the left hip. The sheet's thigh holster and painted marks are left out. Boots: black work boots.",
-  "Gloves: black work gloves (the sheet's are fingerless: a glove is the whole hand). Belt: a black leather belt, a piece of its own on the belt slot.",
-  "Glow: the patch on the cut-off's back and the bands round the forearms glow gold (user, 2026-12-22: glow on outfits where it suits them)."
+  "Redone to its panel's detail after the Koshari pilot (user, 2026-12-22: \"Redo the gangs\").",
+  "Top: a navy zipped hoodie, its hood bunched round the neck and down the back, long sleeves in ribbed cuffs, a gold patch on the left sleeve, the gang's crown printed on its chest in gold, lit; over it a cut-off, a sleeveless black jacket hanging open over the crown, studded; on its back the gang's patch in gold, lit. The sheet's lettering under the crown and its forearm guards are left out.",
+  "Belt slot: a black leather belt and buckle and the gang's gear (`gear`): three buckled pouches on a strap round the belly, as the sheet's plate carrier has them, and a holster strapped to the right thigh with its pistol. The sheet's pouches on the left thigh are left out.",
+  "Trousers: navy work trousers with cargo pockets, a hard black shell strapped over each knee, a wallet chain on the left hip. Boots: black work boots.",
+  "Hands: black fingerless gloves, a strap and snap across each.",
+  "Glow: the crown, the cut-off's back patch and the sleeve's patch glow gold (user, 2026-12-22: glow on outfits where it suits them)."
  ],
  "garments": {
   "shirt": {
-   "kind": "tee",
+   "kind": "hoodie",
    "sleeve": {
     "to": 1.0,
     "end": "long"
    },
    "collar": true,
-   "placket": false,
+   "placket": true,
+   "zip": true,
    "pocket": null,
-   "hood": false,
+   "hood": true,
    "neck": "buttoned",
    "stripe": null,
-   "patch": null,
-   "vest": "cut-off"
+   "patch": "left",
+   "pouch": true,
+   "vest": "cut-off",
+   "print": "crown",
+   "dark_vest": true
   },
   "forearms": {
    "kind": "shirt sleeves",
    "cuff": "elastic",
-   "band": true
+   "band": false
   },
   "hands": {
-   "kind": "gloves"
+   "kind": "fingerless gloves"
   },
   "trousers": {
    "kind": "street trousers",
    "cargo": true,
    "knee_pads": true,
+   "knee_shells": true,
    "stripe": false,
    "bandana": false,
-   "chain": true
+   "chain": true,
+   "flames": false,
+   "patches": false,
+   "torn": false
   },
   "feet": {
    "kind": "work boots"
   },
   "apron": null,
   "belt": {
-   "kind": "leather belt",
-   "pieces": []
+   "kind": "gear belt",
+   "pieces": [
+    "pouches",
+    "holster"
+   ]
   },
   "neck": null,
   "robe": []

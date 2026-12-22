@@ -105,11 +105,54 @@ class TeeTest(unittest.TestCase):
         self.assertLess(abs(dark[2][cloth].mean() - tailor.DARK_SHADE), 12)
         np.testing.assert_array_equal(usual[1], dark[1])
 
-    def test_a_print_is_not_drawn_under_a_vest(self):
+    def test_a_dark_cut_off_has_its_hide_drawn_low_and_nothing_else(self):
+        plain = _shirt('tee', stripe=None, patch=None, vest='cut-off')
+        usual, dark = _chest(plain), _chest({**plain, 'dark_vest': True})
+        hide = usual[1] == L['cloth2']
+        self.assertGreater(usual[2][hide].mean(), 140)
+        self.assertLess(abs(dark[2][hide].mean() - tailor.DARK_VEST), 14)
+        np.testing.assert_array_equal(usual[1], dark[1])
+        np.testing.assert_array_equal(usual[2][~hide], dark[2][~hide])  # its studs, its patch and the shirt under it as they were
+
+    def test_a_dark_shirts_forearm_sleeves_are_drawn_as_low_as_its_chest(self):
+        turn, z = np.meshgrid(np.linspace(-np.pi, np.pi, 120, endpoint=False), np.arange(0.952, 1.199, 0.004), indexing='ij')
+        ring = np.stack([np.cos(turn.ravel()), np.sin(turn.ravel()), 0 * turn.ravel()], axis=1)
+        points = np.array([0.3, 0.0, 0.0]) + 0.04 * ring + np.outer(z.ravel(), [0.0, 0.0, 1.0])
+        line = (np.array([0.3, 0.0, 1.20]), np.array([0.3, 0.0, 0.95]))
+        sleeves = {'kind': 'shirt sleeves', **design.DEFAULTS['forearms']['shirt sleeves'], 'cuff': 'elastic'}
+        drawn = {}
+        for dark in (False, True):
+            marks = {'shirt': _shirt('hoodie', dark=dark), 'forearms': sleeves}
+            drawn[dark] = tailor.paint_sleeve('forer', points, np.full(len(points), tailor.ROLES.index('shell')), ring, line, marks, wear=0.0)
+        cloth = drawn[False][1] == L['cloth1']
+        self.assertGreater(drawn[False][0][cloth].mean(), 140)
+        self.assertLess(abs(drawn[True][0][cloth].mean() - tailor.DARK_SHADE), 12)
+        np.testing.assert_array_equal(drawn[False][1], drawn[True][1])
+
+    def test_a_print_shows_between_a_cut_offs_fronts_in_its_own_channel(self):
         designed = copy.deepcopy(design.load('gang-koshari'))
         self.assertEqual(tailor.unbuilt_settings(designed), [])
         designed['garments']['shirt']['vest'] = 'cut-off'
-        self.assertTrue(any('print under a vest' in reason for reason in tailor.unbuilt_settings(designed)))
+        self.assertEqual(tailor.unbuilt_settings(designed), [])
+        designed['garments']['shirt']['vest'] = 'hi-vis'
+        self.assertTrue(any('print under a high-visibility vest' in reason for reason in tailor.unbuilt_settings(designed)))
+        plain = _shirt('tee', stripe=None, patch=None)
+        points, layer, shade = _chest({**plain, 'print': 'skull', 'vest': 'cut-off'})
+        inked = layer == L['leather2']
+        self.assertTrue(inked.any())
+        self.assertLess(np.abs(points[inked, 0]).max(), tailor.PRINT_INK[2] + 1e-6)  # between the fronts, which hang open over it
+        self.assertTrue((layer == L['cloth2']).any())  # the vest itself
+        self.assertFalse((_chest({**plain, 'vest': 'cut-off'})[1] == L['leather2']).any())
+        self.assertGreater(shade[inked].mean(), 170)
+        self.assertLess(_chest({**plain, 'print': 'skull', 'vest': 'cut-off', 'ink': 'dark'})[2][inked].mean(), 60)
+
+    def test_each_print_is_drawn_within_its_reach(self):
+        u, v = np.meshgrid(np.linspace(-0.3, 0.3, 301), np.linspace(-0.3, 0.3, 301))
+        for name in motif.PRINTS:
+            drawn = motif.printed(name, u, v, 0.1)
+            self.assertTrue(0.004 < drawn.mean() < 0.25, name)
+            self.assertLess(np.hypot(u, v)[drawn].max(), 0.1 * motif.SPAN[name] * 1.2, name)
+            np.testing.assert_array_equal(drawn, motif.printed(name, 2 * u, 2 * v, 0.2), name)  # by size alone
 
 
 class GloveTest(unittest.TestCase):
@@ -279,6 +322,7 @@ class GearTest(unittest.TestCase):
         torso, pelvis, left, right = (gear.BONES.index(name) for name in ('torso_g', 'pelvis_g', 'lthigh_g', 'rthigh_g'))
         self.assertTrue((weights[self._of(made, 'strap', 'pouch', 'flap'), torso] == 1.0).all())
         self.assertTrue((weights[self._of(made, 'holster', 'pistol', 'band'), right] == 1.0).all())
+        self.assertTrue((weights[self._of(made, 'bullets', 'vial', 'tusk'), pelvis] == 1.0).all())  # hung from the belt
         cloth = self._of(made, 'cloth')
         high, low = cloth[v[cloth, 2] > 1.15], cloth[v[cloth, 2] < 0.75]
         self.assertTrue((weights[cloth[v[cloth, 2] > 1.0 + gear.HANG[0] * 0.46], pelvis] == 1.0).all())  # at the belt, the hips alone
@@ -343,7 +387,7 @@ class GearTest(unittest.TestCase):
         for kind, piece in (('leather belt', 'pouches'), ('utility belt', 'holster'), ('gear belt', 'towel')):
             with self.assertRaises(ValueError):
                 design._garment('belt', {'kind': kind, 'pieces': [piece]}, 'test.belt')
-        self.assertEqual(design._garment('belt', {'kind': 'gear belt'}, 'test.belt')['pieces'], list(gear.PIECES))
+        self.assertEqual(design._garment('belt', {'kind': 'gear belt'}, 'test.belt')['pieces'], ['pouches', 'hip cloth', 'holster'])
 
     def test_each_piece_is_painted_in_its_own_channels(self):
         v, f, roles, marks = self._made()
@@ -362,6 +406,24 @@ class GearTest(unittest.TestCase):
         self.assertTrue(set(of('cloth')) <= {L['cloth1'], L['cloth2'], L['leather1'], L['leather2']})
         self.assertLess(shade[(roles == gear.ROLES.index('cloth')) & (layer == L['cloth1'])].mean(), 90)  # black, on the neutral row
         self.assertNotIn(L['metal2'], set(gear.BELT_CHANNELS.values()))  # the belt's buckle is no pistol
+        self.assertTrue({L['leather1'], L['metal1']} <= set(of('bullets')) and set(of('bullets')) <= {L['leather1'], L['metal1']})  # brass in leather loops
+        self.assertTrue({L['cloth2'], L['leather2'], L['metal1']} <= set(of('vial')))  # two liquids, capped
+        self.assertTrue({L['leather2']} <= set(of('tusk')) and set(of('tusk')) <= {L['leather2'], L['leather1']})  # bone on a thong
+        self.assertGreater(shade[(roles == gear.ROLES.index('tusk')) & (layer == L['leather2'])].mean(), 150)
+
+    def test_the_hung_pieces_hang_from_the_belt(self):
+        made = self._made(('bullets', 'vials', 'tusks'))
+        v = made[0]
+        self.assertEqual({gear.ROLES[k] for k in np.unique(made[2])}, {'bullets', 'vial', 'tusk'})
+        for name in ('bullets', 'vial', 'tusk'):
+            mine = v[self._of(made, name)]
+            self.assertGreater(np.hypot(mine[:, 0], mine[:, 1]).min(), 0.15 - 0.002, name)
+            self.assertLess(mine[:, 2].max(), 1.2, name)  # under the belt's middle
+        bullets, vials, tusks = (v[self._of(made, name)] for name in ('bullets', 'vial', 'tusk'))
+        self.assertAlmostEqual(bullets[:, 2].mean(), 1.2 - gear.utility.DRESS_DROP - gear.BULLETS[2], delta=0.004)
+        self.assertLess(vials[:, 0].max(), 0.0)  # before the left hip
+        self.assertGreater(vials[:, 1].min(), 0.0)
+        self.assertAlmostEqual(tusks[:, 2].max() - tusks[:, 2].min(), max(long for _, long, _ in gear.TUSKS), delta=0.02)
 
 
 class StreetJacketTest(unittest.TestCase):
@@ -406,13 +468,14 @@ class StreetJacketTest(unittest.TestCase):
         self.assertTrue((np.diff(rows) > -1e-6).all())  # never out again on the way down
         self.assertLess(np.abs(np.diff(rows)).max(), 0.012)  # and no step: a centimetre a row at the most
 
-    def _front(self, wear=0.0):
+    def _front(self, wear=0.0, style=None):
         x, z = np.meshgrid(np.arange(-0.2, 0.2001, 0.001), np.arange(1.02, 1.50, 0.001), indexing='ij')
         points = np.stack([x.ravel(), np.full(x.size, 0.12), z.ravel()], axis=1)
         marks = {'arm': np.zeros(len(points)), 'torso': np.array([0.0, 0.0, 1.0]), 'open': True, 'edge': np.abs(points[:, 0]) - 0.07,
                  'collar': 1.50 - points[:, 2], 'hem': points[:, 2] - 1.02, 'cuff': np.full(len(points), np.inf), 'lining': np.zeros(len(points))}
         keep = marks['edge'] > 0  # the open front's gap is no cloth
         marks = {key: value[keep] if isinstance(value, np.ndarray) and value.shape == keep.shape else value for key, value in marks.items()}
+        marks.update({'style': style} if style else {})
         shade, layer, height, rough = jacket.paint_street(points[keep], np.tile([0.0, 1.0, 0.0], (int(keep.sum()), 1)), marks, wear)
         return points[keep], marks, shade, layer
 
@@ -426,6 +489,20 @@ class StreetJacketTest(unittest.TestCase):
         self.assertTrue((woven[body] & (points[body, 0] > 0)).any() and (woven[body] & (points[body, 0] < 0)).any())
         self.assertTrue((layer == L['metal1']).any())  # its snaps
         self.assertLess(shade[layer == L['cloth1']].mean(), 90)  # black, on the neutral row
+
+    def test_a_piped_jacket_has_plain_lines_where_the_bands_edges_were(self):
+        points, marks, shade, layer = self._front(style={'trim': 'piping'})
+        inset, wide = jacket.STREET['band']
+        body = (marks['collar'] > jacket.STREET['collar'] + 0.002) & (marks['hem'] > jacket.STREET['hem'] + 0.002)
+        along = marks['edge'] - inset
+        lines = body & ((along > 0.001) & (along < jacket.PIPING - 0.001) | (along > wide - jacket.PIPING + 0.001) & (along < wide - 0.001))
+        between = body & (along > jacket.PIPING + 0.001) & (along < wide - jacket.PIPING - 0.001)
+        self.assertTrue((layer[lines] == L['cloth2']).mean() > 0.9)  # the first colour alone
+        self.assertFalse(np.isin(layer[between], [L['cloth2'], L['leather1'], L['leather2']]).any())
+        with self.assertRaises(ValueError):
+            jacket.write(None, None, None, 'pmh0', 1, None, kind='blazer', style={'trim': 'piping'})
+        with self.assertRaises(ValueError):
+            jacket.write(None, None, None, 'pmh0', 1, None, kind='street jacket', style={'trim': 'tartan'})
 
     def test_a_shoulder_strap_is_buttoned_by_the_collar(self):
         x, y = np.meshgrid(np.arange(-0.24, 0.2401, 0.001), np.arange(-0.05, 0.0501, 0.001), indexing='ij')

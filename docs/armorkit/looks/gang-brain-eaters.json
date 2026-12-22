@@ -1,34 +1,34 @@
 {
  "kind": "srn-armorkit-look",
  "model": "gang-brain-eaters",
- "reference": "FRFZ Denver ganger outfits concept sheet (lore accurate), panel 09 Brain Eaters Street Predator (SRN_Concept_Art/Metahumans/Clothing/10_outfits_ganger_lore_accurate_01.png). The rows are picks by eye against the sheet (Claude, 2026-12-22), revised in the client on the Human bodies: the hoodie, trousers, gloves and boots a near black (row 23), the hood's lining a dark brown (the second leather, row 131); the cut-off a brown hide (the chest's second cloth, row 131; on a tan, row 130, the bone patch was lost in the client), its back patch lit a dim bone white (the second metal); studs, chain and buckle a dark steel (metal row 2).",
+ "reference": "FRFZ Denver ganger outfits concept sheet (lore accurate), panel 09 Brain Eaters Street Predator (SRN_Concept_Art/Metahumans/Clothing/10_outfits_ganger_lore_accurate_01.png). The rows are picks by eye against the sheet (Claude, 2026-12-22), revised in the client on the Human bodies: the hoodie and its hood black, drawn low on the neutral grey row (cloth 60), the maw on it a bone white (the chest's second cloth, row 128, lit dimly); the trousers, gloves and boots a near black (row 23); the belt and the tusks' thongs brown (row 131), the tusks bone (row 128); zip, chain and buckles a dark steel.",
  "colours": {
-  "cloth1": 23,
-  "cloth2": 131,
-  "leather1": 23,
-  "leather2": 131,
+  "cloth1": 60,
+  "cloth2": 128,
+  "leather1": 60,
+  "leather2": 60,
   "metal1": 2,
-  "metal2": 4
+  "metal2": 2
  },
  "partColours": {
   "chest": {
-   "cloth1": 23,
-   "cloth2": 131,
-   "leather1": 23,
-   "leather2": 131,
-   "metal1": 2,
-   "metal2": 4
+   "cloth1": 60,
+   "cloth2": 128,
+   "leather1": 60,
+   "leather2": 60,
+   "metal1": 2
   },
   "bicep": {
-   "cloth1": 23,
-   "leather1": 23
+   "cloth1": 60,
+   "leather1": 60
   },
   "forearm": {
-   "cloth1": 23,
-   "leather1": 23
+   "cloth1": 60,
+   "leather1": 60
   },
   "hand": {
-   "leather1": 23
+   "leather1": 23,
+   "metal1": 4
   },
   "pelvis": {
    "cloth2": 23,
@@ -51,9 +51,11 @@
    "metal1": 2
   },
   "belt": {
-   "leather1": 23,
-   "cloth2": 23,
-   "metal1": 2
+   "leather1": 131,
+   "leather2": 128,
+   "cloth1": 60,
+   "metal1": 2,
+   "metal2": 2
   }
  },
  "blueprints": [

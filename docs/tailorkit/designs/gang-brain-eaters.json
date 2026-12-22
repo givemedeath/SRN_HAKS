@@ -19,14 +19,16 @@
    0.55
   ],
   "channels": {
-   "chest": "metal2"
+   "chest": "cloth2"
   }
  },
  "notes": [
-  "Top: a black zipped hoodie, worn ragged, its hood bunched round the neck and down the back, long sleeves in ribbed cuffs, a pouch pocket, drawstrings; over it a cut-off, a sleeveless brown hide jacket hanging open, frayed, studded; on its back the gang's patch in a bone white, lit dimly. The sheet's teeth print on the front (a chest print of armorkit's), its tatters, tusks and bone trophies are left out.",
-  "Trousers: black work trousers with cargo pockets, heavily worn, a wallet chain on the left hip. The sheet's torn strips and hanging blades are left out. Boots: black work boots.",
-  "Gloves: black work gloves (the sheet's are fingerless: a glove is the whole hand). Belt: a black leather belt, a piece of its own on the belt slot.",
-  "Glow: the patch on the cut-off's back glows a dim bone white (user, 2026-12-22: glow on outfits where it suits them)."
+  "Redone to its panel's detail after the Koshari pilot (user, 2026-12-22: \"Redo the gangs\").",
+  "Top: a black zipped hoodie, worn ragged, its hood bunched round the neck and down the back, long sleeves in ribbed cuffs, a pouch pocket, drawstrings; a maw of long teeth printed across its chest in a bone white, lit dimly. The sheet's tatters, cross straps and trophies on the chest are left out.",
+  "Belt slot: a brown leather belt and buckle and the gang's gear (`gear`): three bone tusks hung from the belt on thongs, two before the right hip and one before the left, and a holster strapped to the right thigh with its pistol.",
+  "Trousers: black work trousers, torn: ragged holes and a tattered hem; cargo pockets, a wallet chain on the left hip. Boots: black work boots.",
+  "Hands: black fingerless gloves, a strap and snap across each.",
+  "Glow: the maw glows a dim bone white (user, 2026-12-22: glow on outfits where it suits them)."
  ],
  "garments": {
   "shirt": {
@@ -44,7 +46,9 @@
    "stripe": null,
    "patch": null,
    "pouch": true,
-   "vest": "cut-off"
+   "vest": "none",
+   "print": "maw",
+   "dark": true
   },
   "forearms": {
    "kind": "shirt sleeves",
@@ -52,23 +56,30 @@
    "band": false
   },
   "hands": {
-   "kind": "gloves"
+   "kind": "fingerless gloves"
   },
   "trousers": {
    "kind": "street trousers",
    "cargo": true,
    "knee_pads": false,
+   "knee_shells": false,
    "stripe": false,
    "bandana": false,
-   "chain": true
+   "chain": true,
+   "flames": false,
+   "patches": false,
+   "torn": true
   },
   "feet": {
    "kind": "work boots"
   },
   "apron": null,
   "belt": {
-   "kind": "leather belt",
-   "pieces": []
+   "kind": "gear belt",
+   "pieces": [
+    "tusks",
+    "holster"
+   ]
   },
   "neck": null,
   "robe": []

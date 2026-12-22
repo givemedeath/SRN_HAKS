@@ -194,6 +194,26 @@ class TrousersTest(unittest.TestCase):
         self.assertTrue((layer[tied] == L['cloth1']).all())
         self.assertFalse((self._leg('legl', dict(street))[2] == L['cloth1']).any())  # the left thigh has none
 
+    def test_flames_lick_up_a_leg_and_patches_are_sewn_on_its_front(self):
+        street = {'kind': 'street trousers', 'cargo': False, 'knee_pads': False, 'stripe': False, 'bandana': False, 'chain': False}
+        plain = self._leg('legr', dict(street))[2]
+        points, normals, layer = self._leg('legr', {**street, 'flames': True})
+        aflame = layer == L['leather1']
+        up = points[:, 2] - 0.52
+        self.assertTrue(aflame.any() and not (plain == L['leather1']).any())
+        self.assertGreater(up[aflame].min(), tailor.FLAMES[0] - 1e-6)
+        self.assertLess(up[aflame].max(), tailor.FLAMES[0] + tailor.FLAMES[1] + 1.45 * tailor.FLAMES[2])
+        self.assertTrue(len(np.unique(np.round(np.arctan2(normals[aflame][:, 1], normals[aflame][:, 0]), 1))) > 20)  # all round the leg
+        shin = self._leg('shinr', {**street, 'flames': True})
+        self.assertLess((shin[0][shin[2] == L['leather1']][:, 2] - 0.10).min(), 0.03)  # from the hem
+        for token in ('legl', 'legr', 'shinl', 'shinr'):
+            points, normals, layer = self._leg(token, {**street, 'patches': True})
+            patch = layer != self._leg(token, dict(street))[2]
+            self.assertTrue(patch.any() and (normals[patch][:, 1] > 0.0).all(), token)
+            self.assertEqual(len(set(layer[patch])), 1, token)
+            self.assertIn(set(layer[patch]).pop(), (L['cloth1'], L['leather1']), token)
+        np.testing.assert_array_equal(self._leg('legl', {**street, 'torn': True})[2], self._leg('legl', dict(street))[2])  # a rip is the cloth's own, in shadow
+
     def test_work_trousers_are_painted_as_before(self):
         plain = self._leg('legr', {'kind': 'work trousers'})[2]
         uniform = self._leg('legr', {'kind': 'uniform trousers', 'cargo': True, 'bands': False, 'knee_pads': False, 'check': False})[2]
