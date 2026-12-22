@@ -1050,8 +1050,22 @@ class ConvertTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, r'The light of ek_x stands 0\.5\d metres from the model'):
                 convert_it({'colour': 3, 'at': [0.5, 0, 1.5]})
             told = convert_it({'colour': 3, 'at': [0.5, 0, 1]})  # at the wall's top edge
-            self.assertEqual(told['lightAt'], [0.5, 0.0, 1.0]); self.assertLess(told['lightFromModel'], 0.06)
-            self.assertFalse({'lightAt', 'lightFromModel'} & set(convert_it(None)))  # a prop that casts none says nothing of one
+            self.assertEqual(told['lightAt'], [0.5, 0.0, 1.0]); self.assertLess(told['lightFromModel'], 0.06); self.assertEqual((told['lightNode'], told['lightColour']), ('ek_x_l0', 3))
+            # The light is a node of the model at that place, in its row's colour of lightcolor.2da (BrightWhite: white at twice the strength),
+            # and four animations switch it (user, 2026-12-17: the light-casting props move to light nodes).
+            text = (Path(scratch) / 'ek_x.mdl').read_text(encoding='cp1252'); geometry, _, rest = text.partition('endmodelgeom')
+            self.assertIn('node light ek_x_l0\n  parent ek_x\n  position 0.50000 0.00000 1.00000\n', geometry); self.assertIn('  color 1.000 1.000 1.000\n  radius 12\n  multiplier 2\n', geometry)
+            self.assertEqual(re.findall(r'(?m)^newanim (\w+) ek_x$', rest), ['on', 'off2on', 'on2off', 'off'])
+            self.assertEqual(re.findall(r'multiplierkey 2\n      0 (\S+)\n      \S+ (\S+)\n', rest), [('2', '2'), ('0', '2'), ('2', '0'), ('0', '0')])
+            self.assertEqual(re.findall(r'radiuskey 2\n      0 (\S+)\n      \S+ (\S+)\n', rest), [('12', '12'), ('0', '12'), ('12', '0'), ('0', '0')])
+            self.assertEqual(convert.light_cast({'colour': 31, 'at': [0, 0, 1]})[:2], ((1.0, 0.7 / 1.9, 0.0), 1.9))  # Orange
+            self.assertFalse({'lightAt', 'lightFromModel', 'lightNode', 'lightColour'} & set(convert_it(None)))  # a prop that casts none says nothing of one
+            bare = (Path(scratch) / 'ek_x.mdl').read_text(encoding='cp1252'); self.assertNotIn('node light', bare); self.assertNotIn('newanim', bare)
+            # A model made before lights were nodes is given the same (`relit`), a decompiled one with its lines indented too, and twice is once.
+            self.assertEqual(convert.relit(bare, 'ek_x', {'colour': 3, 'at': [0.5, 0, 1]}), text); self.assertEqual(convert.relit(text, 'ek_x', {'colour': 3, 'at': [0.5, 0, 1]}), text)
+            indented = '\n'.join('    ' + line if line.startswith(('node', '  ', 'endnode')) else line for line in bare.splitlines()) + '\n'
+            again = convert.relit(indented, 'ek_x', {'colour': 1, 'at': [0, 0, 1]}); self.assertEqual(again.count('node light ek_x_l0'), 5); self.assertEqual(again.count('newanim'), 4)
+            self.assertLess(again.index('node light ek_x_l0'), again.index('endmodelgeom ek_x'))
 
     def test_a_pane_of_glass_is_a_node_of_its_own_seen_from_both_sides(self):
         """The Chop Shop clinic's cyberware case (2026-11-14) came back with the bars of its glass front and no glass."""
@@ -1338,6 +1352,8 @@ class GhostRidersTests(unittest.TestCase):
         self.assertIn('embers', convert.RETOUCHING); self.assertIn('embers', convert.MEASURED)
         # A prop a script reaches is placed not static, and its blueprint made so: one with lit parts, and one with a fire.
         self.assertEqual([convert.scripted(one) for one in (good, {**good, 'fire': [{'at': [0, 0, 0.9], 'width': 0.4}]}, {**good, 'lit': [{'box': [[0, 0, 0], [1, 1, 1]]}]})], [False, True, True])
+        self.assertTrue(convert.scripted({**good, 'placeable': {'label': 'Lamp', 'light': {'colour': 3, 'at': [0, 0, 1]}}}))  # a cast light is put out by the model's animation, which reaches no static object (review of PR 275)
+        self.assertFalse(convert.scripted({**good, 'placeable': {'label': 'Bin'}}))
         self.assertIsNone(convert.place({'vertices': np.zeros((3, 3)), 'normals': np.zeros((3, 3)), 'placed': object()}, [1, 2, 0])['placed'])  # a map of where it stood is not carried along
         group = {'ground': 'pavement', 'group': 'G', 'label': 'G', 'sets': {'dgt04': 'Concrete'}}
         for change, said in (({'embers': [{'at': [0, 0, 0.8]}]}, 'A bed of embers is'), ({'embers': [{'at': [0, 0, 0.8], 'radius': 0.7}]}, 'its lumps grow with it'),
@@ -1350,8 +1366,10 @@ class GhostRidersTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'A part of ek_y has a bed of embers'):
             convert.load_models(path)
         # A fire barrel with no lit parts: the script swaps no picture of it.
-        self.assertEqual(convert.lights_script('ek_x', 'oFire', on=False, light=True, fire=True, glow=False),
-                         'SetPlaceableIllumination(oFire,FALSE);RecomputeStaticLighting(GetArea(oFire));AssignCommand(oFire,PlayAnimation(ANIMATION_PLACEABLE_DEACTIVATE));')
+        self.assertEqual(convert.lights_script('ek_x', 'oFire', on=False, light=True, fire=True, glow=False), 'AssignCommand(oFire,PlayAnimation(ANIMATION_PLACEABLE_DEACTIVATE));')
+        # A cast light alone is switched the same way: it is a node of the model, which `SetPlaceableIllumination` does not reach (client, 2026-12-16).
+        self.assertEqual(convert.lights_script('ek_x', 'oLamp', on=True, light=True, glow=False), 'AssignCommand(oLamp,PlayAnimation(ANIMATION_PLACEABLE_ACTIVATE));')
+        self.assertNotIn('PlayAnimation', convert.lights_script('ek_x', 'oSign', on=False))
 
     def test_a_model_with_a_fire_is_compiled_whole_and_its_meshes_checked_without_it(self):
         from unittest import mock
@@ -1377,11 +1395,29 @@ class GhostRidersTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, 'without all of the animations'):
                 convert.compile_placeable(source, output)
             back['text'] = plain + end.replace('newanim', '  newanim')  # a compile that lost the fire (a decompiled model's lines are indented)
-            with self.assertRaisesRegex(ValueError, 'a model of 0 fires and 2 faces, not its 1 fires and 2 faces'):
+            with self.assertRaisesRegex(ValueError, 'a model of 0 fires, 0 lights and 2 faces, not its 1, 0 and 2'):
+                convert.compile_placeable(source, output)
+            back['text'] = plain + fire + re.sub(r'(?ms)^  node emitter .*?^  endnode\n', '', end, count=1)  # four animations still, one of which no longer keys the fire (review of PR 275)
+            with self.assertRaisesRegex(ValueError, 'animations do not all key its fires'):
                 convert.compile_placeable(source, output)
             back['text'] = plain.replace('faces 2', 'faces 1') + fire + end  # or a face
-            with self.assertRaisesRegex(ValueError, 'a model of 1 fires and 1 faces, not its 1 fires and 2 faces'):
+            with self.assertRaisesRegex(ValueError, 'a model of 1 fires, 0 lights and 1 faces, not its 1, 0 and 2'):
                 convert.compile_placeable(source, output)
+            # A cast light is a node the read-back does not know either: the twin goes without it, and the model must keep it and its keys.
+            lamp = {'colour': 1, 'at': [0, 0, 1]}; lit = convert.relit(plain + bare, 'ek_x', lamp); source.write_text(lit, encoding='cp1252', newline='\n'); back['text'] = lit
+            self.assertEqual(convert.compile_placeable(source, output), [output / 'ek_x.mdl']); self.assertEqual(twins[-1], plain + bare)
+            back['text'] = plain + bare  # a compile that lost the light and its animations
+            with self.assertRaisesRegex(ValueError, 'without all of the animations'):
+                convert.compile_placeable(source, output)
+            back['text'] = re.sub(r'(?ms)^node light .*?^endnode\n', '', lit, count=1)  # or the node alone
+            with self.assertRaisesRegex(ValueError, 'a model of 0 fires, 0 lights and 2 faces, not its 0, 1 and 2'):
+                convert.compile_placeable(source, output)
+            back['text'] = re.sub(r'(?ms)^  node light .*?^  endnode\n', '', lit, count=1)  # or its keys in one animation
+            with self.assertRaisesRegex(ValueError, 'do not all key its light'):
+                convert.compile_placeable(source, output)
+            both = convert.relit(plain + fire + end, 'ek_x', lamp); source.write_text(both, encoding='cp1252', newline='\n'); back['text'] = both  # a fire barrel: one set of animations keys both
+            self.assertEqual(convert.compile_placeable(source, output), [output / 'ek_x.mdl']); self.assertEqual(both.count('newanim'), 4); self.assertEqual(twins[-1], plain + bare)
+            self.assertEqual(both, plain + fire + '\n'.join(convert.light_lines('ek_x', lamp)) + '\nendmodelgeom ek_x\n' + '\n'.join(convert.fire_anim_lines('ek_x', 1, lamp)) + '\ndonemodel ek_x\n')
 
     def test_a_floor_marking_that_came_back_a_wedge_is_laid_flat(self):
         """The Ghost Riders parking pad: thick at its back, thin at its front, with wheel stops standing on it."""

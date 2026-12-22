@@ -73,9 +73,9 @@ PACK = 'srn_parts'
 ROBE_PACK = 'srn_robe'  # a robe's files: its model, tint texture, maps and icons (`pack_of`)
 ROBE_FILE = re.compile(r'(?:^|_)robe\d')  # pmh0_robe3010.mdl, robe3010r_7bb8.tga, ipm_robe3010.plt
 # Outfits with a pack of their own (`pack_of`), by number: the street vendor's 20 bodies of rigid parts came to
-# 1.54 GB and took srn_parts past the archive format's 2 GB (user, 2026-12-08: "New hak for it"). The bartender's (4010) lie with them. Mirrored in
-# tools/Test-Repository.ps1 (Get-ArmorPackName).
-OUTFIT_PACKS = {4010: 'srn_vendor', 4020: 'srn_vendor', 4021: 'srn_vendor', 4022: 'srn_vendor', 4023: 'srn_vendor'}
+# 1.54 GB and took srn_parts past the archive format's 2 GB (user, 2026-12-08: "New hak for it"). The bartender's (4010) lie with them; the
+# office worker's (5010, and 5011, its belt with the shoulder bag) have srn_office (user, 2026-12-16: srn_vendor stood at 1.59 GB). Mirrored in tools/Test-Repository.ps1 (Get-ArmorPackName).
+OUTFIT_PACKS = {4010: 'srn_vendor', 4020: 'srn_vendor', 4021: 'srn_vendor', 4022: 'srn_vendor', 4023: 'srn_vendor', 5010: 'srn_office', 5011: 'srn_office'}
 OUTFIT_NUMBER = re.compile(r'[a-z](\d{3,4})(?=[a-z_.])')  # the first: pmh0_chest4020.mdl, belt4020n_a123.tga, ipm_belt007.plt
 PACK_LIMIT = 2_000_000_000  # bytes a pack may hold built (gate `size`): the archive format stops short of 2 GiB
 TABLE_PACK = 'srn_2da'
@@ -419,6 +419,41 @@ def ascii_supermodel(blob, name):
         return None
     found = re.search(rf'^setsupermodel {re.escape(name)} (\S+)\s*$', text, re.M)
     return found.group(1).lower() if found and found.group(1).lower() != 'null' else None
+
+
+def overlay_failures(bake, body_pack):
+    """Follow the robe through any pinned per-body layer and the shared coat overlays."""
+    record = bake['record']
+    build = record.get('build') or {}
+    layer = build.get('overlay') or {}
+    failures = []
+    for model, chained in bake['supermodels'].items():
+        if chained.startswith('tk_lap') or layer or build.get('options', {}).get('seated'):
+            if chained != 'tk_lap1_' + record['body'] or chained != layer.get('name'):
+                failures.append(failure('overlays', model, 'the seated supermodel does not match the bake and body'))
+                continue
+            path = body_pack / (chained + '.mdl')
+            if not path.is_file() or sha(path) != layer.get('sha256'):
+                failures.append(failure('overlays', model, f'{body_pack.name} lacks the pinned {chained}.mdl'))
+                continue
+            chained = ascii_supermodel(path.read_bytes(), chained)
+            if not chained or not chained.startswith('srn_') or chained != layer.get('parent'):
+                failures.append(failure('overlays', model, 'the seated layer has the wrong parent'))
+                continue
+        seen = set()
+        while chained.startswith('srn_'):
+            held = body_pack / (chained + '.mdl')
+            if not held.is_file():
+                failures.append(failure('overlays', model, f'it plays its clips from {chained}, and {body_pack.name} holds no {chained}.mdl: '
+                                                           'publish the coat overlays (coat-overlays) with the body contract'))
+                break
+            parent = ascii_supermodel(held.read_bytes(), chained)
+            if not parent or chained in seen:
+                failures.append(failure('overlays', model, f'invalid coat overlay chain at {chained}.mdl'))
+                break
+            seen.add(chained)
+            chained = parent
+    return failures
 
 
 def ascii_meshes(text):
@@ -1112,16 +1147,7 @@ def publish(registry_path, bakes, stock, *, records=(), briefs=(), root=None, tr
     # A robe plays its clips from its supermodel chain: every coat overlay of it, down to the base game's coat model,
     # in the bodies' pack, where the body contract publishes them (user, 2026-12-04)
     for bake in surveyed:
-        for model, chained in sorted(bake['supermodels'].items()):
-            seen = set()
-            while chained.startswith('srn_') and chained not in seen:
-                seen.add(chained)
-                held = body_pack / (chained + '.mdl')
-                if not held.is_file():
-                    failures.append(failure('overlays', model, f'it plays its clips from {chained}, and {body_pack.name} holds no {chained}.mdl: '
-                                                               'publish the coat overlays (coat-overlays) with the body contract'))
-                    break
-                chained = ascii_supermodel(held.read_bytes(), chained) or ''
+        failures.extend(overlay_failures(bake, body_pack))
     # A robe's maps are at most `robe.RELIEF_SIDE` texels a side (user, 2026-12-04): a robe baked before that rule
     # would bring its 2048-texel normal maps into srn_robe.
     if any(pack_of(name) == ROBE_PACK for name in incoming):

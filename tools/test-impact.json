@@ -249,6 +249,7 @@
       "tools/armorkit/bake.py",
       "tools/armorkit/export.py",
       "tools/armorkit/measure.py",
+      "tools/armorkit/publish.py",
       "tools/armorkit/reduce.py",
       "tools/armorkit/registry.py",
       "tools/armorkit/repose.py",
@@ -471,6 +472,7 @@
       "tools/armorkit/robe.py",
       "tools/armorkit/test_split.py",
       "tools/armorkit/texture.py",
+      "tools/armorkit/view.py",
       "tools/phenomorpher/phenomorpher/engine/__init__.py",
       "tools/phenomorpher/phenomorpher/engine/anim_library.py",
       "tools/phenomorpher/phenomorpher/engine/native_motion.py"
@@ -558,12 +560,14 @@
       "tools/envkit/built.py",
       "tools/envkit/checks.py",
       "tools/envkit/convert.py",
+      "tools/envkit/drawing.py",
       "tools/envkit/fittings.py",
       "tools/envkit/local.py",
       "tools/envkit/measure.py",
       "tools/envkit/meshy.py",
       "tools/envkit/onboard.py",
       "tools/envkit/reference.py",
+      "tools/envkit/relight.py",
       "tools/envkit/restore.py",
       "tools/envkit/shed.py",
       "tools/envkit/sheet.py",
@@ -630,6 +634,10 @@
       "tools/envkit/placeables.py",
       "tools/tilekit/__init__.py"
     ],
+    "tools/envkit/drawing.py": [
+      "tools/envkit/convert.py",
+      "tools/envkit/local.py"
+    ],
     "tools/envkit/fittings.py": [
       "tools/envkit/bar.py",
       "tools/envkit/local.py",
@@ -674,6 +682,13 @@
       "tools/envkit/sheet.py",
       "tools/headkit/__init__.py",
       "tools/headkit/design.py"
+    ],
+    "tools/envkit/relight.py": [
+      "tools/armorkit/__init__.py",
+      "tools/armorkit/toolchain.py",
+      "tools/envkit/catalog.py",
+      "tools/envkit/convert.py",
+      "tools/envkit/placeables.py"
     ],
     "tools/envkit/restore.py": [],
     "tools/envkit/shed.py": [
@@ -751,6 +766,11 @@
       "tools/envkit/glow.py",
       "tools/envkit/prop_fixture.py"
     ],
+    "tools/envkit/test_drawing.py": [
+      "tools/envkit/__init__.py",
+      "tools/envkit/__main__.py",
+      "tools/envkit/drawing.py"
+    ],
     "tools/envkit/test_fittings.py": [
       "tools/envkit/convert.py",
       "tools/envkit/fittings.py",
@@ -799,6 +819,13 @@
       "tools/envkit/sets/stuffer-shack.json",
       "tools/headkit/__init__.py",
       "tools/headkit/design.py"
+    ],
+    "tools/envkit/test_relight.py": [
+      "tools/envkit/__init__.py",
+      "tools/envkit/catalog.py",
+      "tools/envkit/convert.py",
+      "tools/envkit/placeables.py",
+      "tools/envkit/relight.py"
     ],
     "tools/envkit/test_restore.py": [
       "tools/envkit/__init__.py",
@@ -5831,6 +5858,11 @@
       "docs/phenotypes/human-male-v2-assets.json",
       "tools/phenotypes/audit_pelvis_package.py"
     ],
+    "tools/release_haks.py": [
+      "hakbuilder.json",
+      "tools/release-exclusions.json",
+      "tools/shared_tools.py"
+    ],
     "tools/robes/apose_skeleton.py": [
       "tools/robes/build_robe_model.py",
       "tools/robes/fit_math.py",
@@ -6069,11 +6101,25 @@
     ],
     "tools/tailorkit/__init__.py": [],
     "tools/tailorkit/__main__.py": [
+      "tools/armorkit/__init__.py",
       "tools/armorkit/__main__.py",
+      "tools/armorkit/registry.py",
+      "tools/armorkit/robe.py",
       "tools/tailorkit/design.py",
       "tools/tailorkit/jacket.py",
       "tools/tailorkit/register.py",
       "tools/tailorkit/tailor.py"
+    ],
+    "tools/tailorkit/bag.py": [
+      "tools/armorkit/__init__.py",
+      "tools/armorkit/export.py",
+      "tools/armorkit/lanyard.py",
+      "tools/armorkit/registry.py",
+      "tools/armorkit/seams.py",
+      "tools/armorkit/texture.py",
+      "tools/tailorkit/bib.py",
+      "tools/tailorkit/tailor.py",
+      "tools/tailorkit/utility.py"
     ],
     "tools/tailorkit/bib.py": [
       "tools/armorkit/__init__.py",
@@ -6088,6 +6134,11 @@
       "tools/tailorkit/tailor.py",
       "tools/tailorkit/utility.py"
     ],
+    "tools/tailorkit/blazer.py": [
+      "tools/armorkit/registry.py",
+      "tools/tailorkit/tailor.py",
+      "tools/tailorkit/trim.py"
+    ],
     "tools/tailorkit/boot.py": [
       "tools/tailorkit/tailor.py"
     ],
@@ -6097,6 +6148,21 @@
       "tools/armorkit/headgear.py",
       "tools/armorkit/registry.py",
       "tools/armorkit/texture.py",
+      "tools/tailorkit/tailor.py"
+    ],
+    "tools/tailorkit/coat_baseline.py": [
+      "docs/tailorkit/coat-baseline-v1.json",
+      "tools/tailorkit/__init__.py",
+      "tools/tailorkit/design.py",
+      "tools/tailorkit/tailor.py"
+    ],
+    "tools/tailorkit/coat_production.py": [
+      "docs/tailorkit/coat-production-v1.json",
+      "tools/armorkit/__init__.py",
+      "tools/armorkit/publish.py",
+      "tools/armorkit/registry.py",
+      "tools/tailorkit/coat_baseline.py",
+      "tools/tailorkit/register.py",
       "tools/tailorkit/tailor.py"
     ],
     "tools/tailorkit/design.py": [
@@ -6122,11 +6188,26 @@
       "tools/armorkit/texture.py",
       "tools/phenomorpher/phenomorpher/engine/__init__.py",
       "tools/phenomorpher/phenomorpher/engine/native_motion.py",
+      "tools/tailorkit/blazer.py",
+      "tools/tailorkit/puffer.py",
+      "tools/tailorkit/seated.py",
       "tools/tailorkit/tailor.py"
+    ],
+    "tools/tailorkit/puffer.py": [
+      "tools/tailorkit/trim.py"
     ],
     "tools/tailorkit/register.py": [
       "tools/armorkit/__init__.py",
       "tools/armorkit/registry.py"
+    ],
+    "tools/tailorkit/seated.py": [
+      "tools/armorkit/__init__.py",
+      "tools/armorkit/publish.py",
+      "tools/armorkit/registry.py",
+      "tools/armorkit/robe.py",
+      "tools/phenomorpher/phenomorpher/engine/__init__.py",
+      "tools/phenomorpher/phenomorpher/engine/anim_library.py",
+      "tools/tailorkit/coat_baseline.py"
     ],
     "tools/tailorkit/tailor.py": [
       "tools/armorkit/__init__.py",
@@ -6136,6 +6217,7 @@
       "tools/armorkit/export.py",
       "tools/armorkit/headgear.py",
       "tools/armorkit/lanyard.py",
+      "tools/armorkit/logo.py",
       "tools/armorkit/measure.py",
       "tools/armorkit/publish.py",
       "tools/armorkit/reduce.py",
@@ -6145,6 +6227,7 @@
       "tools/armorkit/split.py",
       "tools/armorkit/texture.py",
       "tools/robes/mesh_ops.py",
+      "tools/tailorkit/bag.py",
       "tools/tailorkit/bib.py",
       "tools/tailorkit/boot.py",
       "tools/tailorkit/cap.py",
@@ -6159,6 +6242,12 @@
       "tools/tailorkit/tailor.py",
       "tools/tailorkit/utility.py"
     ],
+    "tools/tailorkit/test_bag.py": [
+      "tools/armorkit/__init__.py",
+      "tools/armorkit/export.py",
+      "tools/tailorkit/__init__.py",
+      "tools/tailorkit/bag.py"
+    ],
     "tools/tailorkit/test_boot_drape.py": [
       "tools/tailorkit/__init__.py",
       "tools/tailorkit/boot.py",
@@ -6170,6 +6259,10 @@
       "tools/tailorkit/__init__.py",
       "tools/tailorkit/cap.py"
     ],
+    "tools/tailorkit/test_coat_baseline.py": [
+      "tools/tailorkit/__init__.py",
+      "tools/tailorkit/coat_baseline.py"
+    ],
     "tools/tailorkit/test_design.py": [
       "tools/armorkit/__init__.py",
       "tools/armorkit/export.py",
@@ -6179,17 +6272,48 @@
     ],
     "tools/tailorkit/test_jacket.py": [
       "tools/armorkit/__init__.py",
+      "tools/armorkit/export.py",
       "tools/armorkit/robe.py",
       "tools/tailorkit/__init__.py",
-      "tools/tailorkit/jacket.py"
+      "tools/tailorkit/__main__.py",
+      "tools/tailorkit/blazer.py",
+      "tools/tailorkit/design.py",
+      "tools/tailorkit/jacket.py",
+      "tools/tailorkit/puffer.py",
+      "tools/tailorkit/trim.py"
     ],
     "tools/tailorkit/test_record.py": [
       "tools/armorkit/__init__.py",
       "tools/armorkit/examples/registry.json",
+      "tools/armorkit/logo.py",
       "tools/armorkit/publish.py",
       "tools/tailorkit/__init__.py",
       "tools/tailorkit/jacket.py",
       "tools/tailorkit/register.py",
+      "tools/tailorkit/tailor.py"
+    ],
+    "tools/tailorkit/test_seated.py": [
+      "tools/armorkit/__init__.py",
+      "tools/armorkit/robe.py",
+      "tools/phenomorpher/phenomorpher/engine/__init__.py",
+      "tools/phenomorpher/phenomorpher/engine/anim_library.py",
+      "tools/tailorkit/__init__.py",
+      "tools/tailorkit/coat_production.py",
+      "tools/tailorkit/jacket.py",
+      "tools/tailorkit/seated.py"
+    ],
+    "tools/tailorkit/test_shirt.py": [
+      "tools/armorkit/__init__.py",
+      "tools/armorkit/measure.py",
+      "tools/tailorkit/__init__.py",
+      "tools/tailorkit/boot.py",
+      "tools/tailorkit/tailor.py",
+      "tools/tailorkit/utility.py"
+    ],
+    "tools/tailorkit/trim.py": [
+      "tools/armorkit/__init__.py",
+      "tools/armorkit/registry.py",
+      "tools/armorkit/robe.py",
       "tools/tailorkit/tailor.py"
     ],
     "tools/tailorkit/utility.py": [
@@ -6223,6 +6347,15 @@
       "tools/ci-test-durations.json",
       "tools/phenotypes/shared_toolchain.py",
       "tools/phenotypes/tool_runtime.py",
+      "tools/shared-tools.lock.json",
+      "tools/shared_tools.py",
+      "tools/toolchain.lock.json"
+    ],
+    "tools/test_release_haks.py": [
+      "hakbuilder.json",
+      "srn_tlk/srn.tlk.json",
+      "tools/release-exclusions.json",
+      "tools/release_haks.py",
       "tools/shared-tools.lock.json",
       "tools/shared_tools.py",
       "tools/toolchain.lock.json"
@@ -6983,6 +7116,7 @@
       "srn_2da",
       "srn_armor",
       "srn_body",
+      "srn_office",
       "srn_parts",
       "srn_robe",
       "srn_vendor"
@@ -7007,6 +7141,7 @@
       "srn_armor",
       "srn_body",
       "srn_head",
+      "srn_office",
       "srn_parts",
       "srn_robe",
       "srn_vendor"
@@ -7049,6 +7184,9 @@
       "srn_2da",
       "srn_envprop",
       "srn_placeable"
+    ],
+    "tools/envkit/test_relight.py": [
+      "srn_2da"
     ],
     "tools/envkit/test_study.py": [
       "srn_t_common"
@@ -7257,6 +7395,9 @@
     "tools/phenotypes/verify_published_body.py": [
       "srn_body"
     ],
+    "tools/release_haks.py": [
+      "srn_parts"
+    ],
     "tools/robes/build_robe_fixture.py": [
       "srn_2da"
     ],
@@ -7286,11 +7427,26 @@
       "srn_robe",
       "srn_vendor"
     ],
+    "tools/tailorkit/coat_baseline.py": [
+      "srn_body",
+      "srn_body_tex",
+      "srn_parts",
+      "srn_robe"
+    ],
+    "tools/tailorkit/coat_production.py": [
+      "srn_body"
+    ],
+    "tools/tailorkit/test_jacket.py": [
+      "srn_body"
+    ],
     "tools/test_combat_release_manifest.py": [
       "srn_2da",
       "srn_body",
       "srn_body_tex",
       "srn_weapon"
+    ],
+    "tools/test_release_haks.py": [
+      "srn_tlk"
     ],
     "tools/tilekit/__main__.py": [
       "srn_2da",
@@ -7650,6 +7806,7 @@
     "tools/envkit/test_catalog.py",
     "tools/envkit/test_checks.py",
     "tools/envkit/test_convert.py",
+    "tools/envkit/test_drawing.py",
     "tools/envkit/test_fittings.py",
     "tools/envkit/test_glow.py",
     "tools/envkit/test_library.py",
@@ -7659,6 +7816,7 @@
     "tools/envkit/test_onboard.py",
     "tools/envkit/test_placeables.py",
     "tools/envkit/test_reference.py",
+    "tools/envkit/test_relight.py",
     "tools/envkit/test_restore.py",
     "tools/envkit/test_shed.py",
     "tools/envkit/test_sheet.py",
@@ -7948,16 +8106,21 @@
     "tools/robes/test_robe_pipeline.py",
     "tools/skykit/test_skykit.py",
     "tools/tailorkit/test_apron.py",
+    "tools/tailorkit/test_bag.py",
     "tools/tailorkit/test_boot_drape.py",
     "tools/tailorkit/test_cap.py",
+    "tools/tailorkit/test_coat_baseline.py",
     "tools/tailorkit/test_design.py",
     "tools/tailorkit/test_jacket.py",
     "tools/tailorkit/test_record.py",
+    "tools/tailorkit/test_seated.py",
+    "tools/tailorkit/test_shirt.py",
     "tools/test_ci_result.py",
     "tools/test_ci_scope.py",
     "tools/test_clean_checkout.py",
     "tools/test_combat_release_manifest.py",
     "tools/test_hak_copies.py",
+    "tools/test_release_haks.py",
     "tools/test_shared_tools.py",
     "tools/test_test_impact.py",
     "tools/test_thin_walls.py",

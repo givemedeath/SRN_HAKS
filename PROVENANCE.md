@@ -155,6 +155,9 @@ The archive contains no per-track authorship or license metadata, so this record
 warrant ownership or clearance of any underlying third-party recording. The imported audio retains
 the upstream D20 Modern/Vault terms and is not relicensed under the repository's default license.
 
+On 2026-12-22 the operator decided to leave `srn_music` out of tagged releases (`tools/release-exclusions.json`,
+`docs/RELEASING.md`). The pack stays in this repository.
+
 Source: <https://www.neverwintervault.org/project/nwn1/hakpak/combined/d20-modern-haks-version-21>
 
 ## Arcology groups in Modern Exterior (2026-11-10)
@@ -2363,6 +2366,34 @@ The models, by the sha256 of their references:
 - `ek_bk_pcinspec` (row 23303; PCC Customs, Inspection Table; `pcc-customs/inspection-table`; 1.3 m high; key `pcc-inspection-table-a1`, 6000 triangles; glows): reference `inspection-table-s101-b0.png` `b7f5c0ad7a009643cc8c389f845d6e89edc0719751ef62c41fd29a54bea1f2b6`, sent enlarged as `059d16b94dda2b86c48c98c99d48cf23dfb93661040a1f196eee759f3076382d`
 - `ek_bk_sdworkbe` (row 23304; Street Doc, Workbench; `street-doc/workbench`; 1 m high; key `streetdoc-workbench-a1`, 6000 triangles; dark): reference `workbench-s101-b0.png` `b779fba494466477ed194f5aca44d55f78671eb93f1855f9b6e258a76caf5972`, sent enlarged as `3c0455320da9f8aa4abc3a3190cd136b2419ff529eafb4fd8dd8bb14177342a6`
 
+## Cast lights as nodes of the models (`srn_envprop`, `srn_2da`; 2026-12-17)
+
+Contributor: SRN project operator with Claude Code (`tools/envkit`). No new source: the sixty-three envkit placeables
+that cast a light (every catalog entry with `cast`; their models, sources and makers are told in their own sections
+above and below, which describe the light as it was first made, in the model's row of `placeables.2da`) had that
+light moved into the model as a light node, `<name>_l0`, with four animations that switch it, and their rows'
+`LightColor` and offsets cleared (user, 2026-12-17, of the two things left open after the props of boxes: "Do these
+leftovers"; the choice of nodes followed the client trial of 2026-12-16 recorded in `docs/envkit/lights.md`: a row's
+light draws a flare, and on a static prop lights from where its offset lies unturned). `envkit relight` decompiled
+each compiled model with the pinned cleanmodels, added the node and the animations, compiled it again with the same
+tool and read it back, and refused any whose meshes came out with other triangles, pictures or settings: 212,956
+triangles in the sixty-three came out as they went in. The tool lists a mesh's vertices in its own order, so the
+models' bytes differ from before by more than the node. No picture, material, walkmesh or blueprint changed. The
+node's reach and strength (radius 12, the row's colour of the game's `lightcolor.2da`) were set by measuring it in
+the client against the row's light, side by side (fixtures ncal1 and ncwb); the props were then seen from the pack
+lit, put out by script and lit again, with static copies turned (fixtures npka and nfla), and a light put out while
+the player was in another area was found out on coming back (fixture ntwa).
+
+The eighteen blueprints of the furnishings (`ek_bk_*.utp` of `tools/envkit/sets/furnishings-game.json`) were made
+again with `envkit blueprints` on 2026-12-18: four desks given lit parts after their blueprints were made had kept
+static ones, which no script reaches (`ek_bk_chchecki` and `ek_bk_wehostes`, which cast a light, and `ek_bk_dfresear`
+and `ek_bk_wcrecept`), and `ek_bk_dfexecut`, which has nothing to switch, was not static. The other thirteen
+changed only in their comment, which named the set they had been moved out of. Six of the
+sixty-three are also built into interior rooms (`ek_csc_lamp`, `ek_gr_bench`, `ek_gr_fire`, `ek_hs_sconce`,
+`ek_isa_bench`, `ek_pt_workbnch`), so `tilekit rooms` built the rooms again and ten room tiles of `srn_t_srx02` and
+their sources were written anew with their vertices in the props' new order: all ten hold the 212,357 triangles,
+the nodes and the lights they held, and a room takes no light from a prop built into it, as before.
+
 ## Envkit signs built in code (`srn_envprop`, `srn_2da`; 2026-12-11)
 
 Sixty-three signs from thirty-eight of the operator's concept sheets join `srn_envprop`, each with a row appended to
@@ -3318,6 +3349,36 @@ material files, maps, tint textures and inventory icons are in `srn_vendor`; the
 `srn_bartender.uti`, in the sheet's colours (`docs/armorkit/looks/bartender.json`), is in `srn_parts`. `srn_2da` gains
 live row 4010 in the chest, bicep, pelvis, legs, shin, foot and belt tables. Hashes and the history record (the
 TailorKit build ledger) are in `docs/armorkit/parts-handoff.json`.
+
+## Office worker (`srn_office`, `srn_robe`, `srn_parts`, `srn_2da`; 2026-12-17)
+
+The office worker's outfit (set `office`, model `office`, number 5010) on all 20 SRN bodies: a light dress shirt
+with its sleeves rolled up above the elbows, a collar, a button strip, a patch pocket and a loose dark necktie (chest
+and bicep), charcoal dress trousers with a pressed crease (pelvis, thigh and shin), brown derby shoes (foot), a brown
+leather belt with a brass frame buckle on the belt slot and, on the neck slot, a badge lanyard of its own laid over the
+shirt and tie (neck 5010; its badge shows the logo cells of `srn_logo`, as the published lanyard 2000 does). With it
+come a charcoal blazer on the robe slot, worn open (robe 5010), and the same belt with a brown canvas messenger bag on
+a webbing strap from the right shoulder to the right hip (belt 5011). It follows look 01, "Wage Slave", of the project
+operator's "FRFZ corporate outfits" concept sheet, which is not in the repository, by way of the design document
+`docs/tailorkit/designs/office.json`; the bag's logo patch on the sheet is left out. Nothing was generated for it:
+every piece is built in code by TailorKit (`tools/tailorkit`, the lanyard by `tools/armorkit/lanyard.py`) from the
+body's own parts in `srn_body`, stood off the skin, held to the seam contract, let fall as cloth in a local Blender
+where it drapes, and painted procedurally. The skin below the sleeves carries the body's own tint. The belt and neck
+parts are skins and ship as ASCII models, which the client compiles. The blazer's shape starts from the same published
+coat as the street vendor's puffer jacket above, the male Human cut of SWLOR's robe 221 (`pmh0_robe221.mdl` in
+SWLOR_Haks `sw_pt_robe`, read as ASCII with its own skin weights; its file hash is in each blazer build's
+`robe.json`), fitted, rested and parted at its armholes as that jacket is, then left unpuffed, its collar laid down,
+its trunk pressed smooth, its hem weighted to the hips and painted procedurally with lapels, buttons and pockets; none
+of the donor's texture is used. It hides the arms only, the shirt drawn under it, and ships as an ASCII skin in
+`srn_robe`. The other part models, material files, maps, tint textures and inventory icons are in a hak of their own,
+`srn_office`; the toolset blueprints `srn_office.uti`, `srn_office_plain.uti` (the outfit without the lanyard),
+`srn_office_suit.uti` (with the blazer) and `srn_office_bag.uti` (with the bag), in the sheet's colours
+(`docs/armorkit/looks/office.json`), are in `srn_parts`. `srn_2da` gains live row 5010 in the chest, bicep, pelvis,
+legs, shin, foot, belt, neck and robe tables and 5011 in the belt table. The builds are of commit `1707bb8a5`
+(republished twice on 2026-12-18: on the four Troll bodies the shirt's sleeves are cut slimmer and the blazer's trunk closed in to
+3 cm off the shirt, and after the pull request's review the Trolls' blazers are closed in against a corrected map by the collar,
+their points there moved 2 mm at the most; the other sixteen bodies' files are byte for byte those of `2557dc73b`). Hashes
+and the history record (the TailorKit build ledger) are in `docs/armorkit/parts-handoff.json`.
 
 ## Firearm wave 1: Fichetti Security 600, Yamaha Pulsar, HK MP-5 TX, AK-97, Defiance T-250 (srn_weapon, srn_2da; 2026-11-17)
 

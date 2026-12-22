@@ -1065,6 +1065,30 @@ class RobeTests(Workspace):
         self.assertEqual(names[names.index('srn_parts') + 1], 'srn_robe')
         self.assertEqual(sorted(path.name for path in (self.repo / 'srn_body').iterdir()), ['srn_an_dm_coat.mdl', 'srn_ba_coat.mdl'])  # untouched
 
+    def test_seated_robe_needs_the_pinned_body_layer_and_its_parent_chain(self):
+        folder = self.bakes[0]
+        model, name = f'pmh0_robe{NUMBER}', 'tk_lap1_pmh0'
+        path = folder / 'resources' / (model + '.mdl')
+        path.write_bytes(path.read_bytes().replace(b'srn_ba_coat', name.encode()))
+        pack = self.repo / 'srn_body'
+        layer = overlay(pack, name, 'srn_ba_coat', clips='sit')
+        self.assertIn('overlays', self.publish(self.bakes, dry_run=True)['failuresByGate'])
+        record = json.loads((folder / 'bake.json').read_text(encoding='utf-8'))
+        record['build'] = {'options': {'seated': True},
+                           'overlay': {'name': name, 'parent': 'srn_ba_coat', 'sha256': publish.sha(layer)}}
+        (folder / 'bake.json').write_text(json.dumps(record), encoding='utf-8')
+        self.assertTrue(self.publish(self.bakes, dry_run=True)['passed'])
+        found = publish.survey(folder)
+        layer.write_bytes(layer.read_bytes() + b'\n')
+        self.assertTrue(publish.overlay_failures(found, pack))
+        layer.unlink()
+        self.assertTrue(publish.overlay_failures(found, pack))
+        overlay(pack, name, 'srn_ba_coat', clips='sit')
+        overlay(pack, 'srn_ba_coat', 'srn_ba_coat')
+        self.assertTrue(publish.overlay_failures(found, pack))
+        (pack / 'srn_ba_coat.mdl').unlink()
+        self.assertIn('srn_ba_coat', publish.overlay_failures(found, pack)[0]['reason'])
+
     def test_a_robe_whose_overlay_is_missing_or_compiled_fails(self):
         (self.repo / 'srn_body' / 'srn_an_dm_coat.mdl').unlink()
         missing = self.publish(self.bakes, dry_run=True)
@@ -1098,6 +1122,10 @@ class RobeTests(Workspace):
     def test_an_outfit_with_a_pack_of_its_own_is_packed_there_and_registered_after_the_others(self):
         names = ('pmh0_chest4020.mdl', 'belt4020n_a123.tga', 'ipm_belt4021.plt', 'ipm_belt007.plt', 'pmh0_robe4020.mdl', 'pmh0_chest6020.mdl', 'chest6020n_a402.tga')
         self.assertEqual([publish.pack_of(name) for name in names], ['srn_vendor'] * 3 + ['srn_parts', 'srn_robe', 'srn_parts', 'srn_parts'])
+        self.assertEqual([publish.pack_of(name) for name in ('pfh0_chest5010.mdl', 'pmh0_neck5010.plt', 'ipm_belt5010.plt', 'srn_office.uti')],
+                         ['srn_office'] * 3 + ['srn_parts'])  # the office worker's, in a pack of its own; a blueprint is named without its number
+        # its belt with the shoulder bag lies with it, its blazer with the robes
+        self.assertEqual([publish.pack_of(name) for name in ('pfg2_belt5011.mdl', 'pfg2_belt5011.plt', 'pmh0_robe5010.mdl')], ['srn_office'] * 2 + ['srn_robe'])
         text = publish.registered(publish.registered((self.repo / 'hakbuilder.json').read_text(encoding='utf-8'), True, True), True, True, ['srn_vendor'])
         names = [pack['Name'] for pack in json.loads(text)['HakList']]
         self.assertEqual(names[names.index('srn_parts'):names.index('srn_parts') + 3], ['srn_parts', 'srn_robe', 'srn_vendor'])

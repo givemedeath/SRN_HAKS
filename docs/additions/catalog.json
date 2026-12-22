@@ -247,7 +247,8 @@
    "provenance": "Ares Depot props",
    "added": "2026-11-11",
    "blueprint": "ek_ad_booth",
-   "category": 210
+   "category": 210,
+   "cast": "ek_ad_booth_l0"
   },
   {
    "row": 22755,
@@ -266,7 +267,8 @@
    "provenance": "Ares Depot props",
    "added": "2026-11-11",
    "blueprint": "ek_ad_gate",
-   "category": 211
+   "category": 211,
+   "cast": "ek_ad_gate_l0"
   },
   {
    "row": 22756,
@@ -316,7 +318,8 @@
    "provenance": "Ares Depot props",
    "added": "2026-11-11",
    "blueprint": "ek_ad_dronedk",
-   "category": 214
+   "category": 214,
+   "cast": "ek_ad_dronedk_l0"
   },
   {
    "row": 22759,
@@ -574,7 +577,8 @@
    "provenance": "Saeder-Krupp Yard props",
    "added": "2026-11-12",
    "blueprint": "ek_sk_booth",
-   "category": 210
+   "category": 210,
+   "cast": "ek_sk_booth_l0"
   },
   {
    "row": 22776,
@@ -871,7 +875,8 @@
     "glow": "ek_rf_light_i",
     "halo": "ek_rf_light_h",
     "dark": "ek_off"
-   }
+   },
+   "cast": "ek_rf_light_l0"
   },
   {
    "row": 22799,
@@ -941,7 +946,8 @@
    "provenance": "Iron Sight Arms props",
    "added": "2026-11-14",
    "blueprint": "ek_isa_bench",
-   "category": 218
+   "category": 218,
+   "cast": "ek_isa_bench_l0"
   },
   {
    "row": 22804,
@@ -1045,7 +1051,8 @@
     "lit": "ek_isa_booths",
     "out": "ek_isa_booths_o",
     "glow": "ek_isa_booths_i"
-   }
+   },
+   "cast": "ek_isa_booths_l0"
   },
   {
    "row": 22811,
@@ -1126,7 +1133,8 @@
    "provenance": "Chop Shop Clinic props",
    "added": "2026-11-14",
    "blueprint": "ek_csc_lamp",
-   "category": 209
+   "category": 209,
+   "cast": "ek_csc_lamp_l0"
   },
   {
    "row": 22816,
@@ -1248,7 +1256,8 @@
    "provenance": "Pulse Tech props (`srn_placeable`, `srn_2da`; 2026-11-15)",
    "added": "2026-11-15",
    "blueprint": "ek_pt_workbnch",
-   "category": 218
+   "category": 218,
+   "cast": "ek_pt_workbnch_l0"
   },
   {
    "row": 22824,
@@ -1403,7 +1412,8 @@
    "provenance": "Ghost Riders props",
    "added": "2026-11-15",
    "blueprint": "ek_gr_bench",
-   "category": 218
+   "category": 218,
+   "cast": "ek_gr_bench_l0"
   },
   {
    "row": 22834,
@@ -1451,7 +1461,8 @@
    "provenance": "Ghost Riders props",
    "added": "2026-11-15",
    "blueprint": "ek_gr_fire",
-   "category": 213
+   "category": 213,
+   "cast": "ek_gr_fire_l0"
   },
   {
    "row": 22838,
@@ -1528,7 +1539,8 @@
    "provenance": "Ghost Riders props",
    "added": "2026-11-15",
    "blueprint": "ek_gr_mural",
-   "category": 208
+   "category": 208,
+   "cast": "ek_gr_mural_l0"
   },
   {
    "row": 22844,
@@ -1595,7 +1607,8 @@
    "provenance": "Aurora Warrens props",
    "added": "2026-11-17",
    "blueprint": "ek_aw_kiosk",
-   "category": 217
+   "category": 217,
+   "cast": "ek_aw_kiosk_l0"
   },
   {
    "row": 22849,
@@ -1765,7 +1778,8 @@
    "provenance": "Night Bazaar props",
    "added": "2026-11-17",
    "blueprint": "ek_nb_stall",
-   "category": 218
+   "category": 218,
+   "cast": "ek_nb_stall_l0"
   },
   {
    "row": 22862,
@@ -1906,7 +1920,8 @@
    "provenance": "Night Bazaar props",
    "added": "2026-11-17",
    "blueprint": "ek_nb_booth",
-   "category": 217
+   "category": 217,
+   "cast": "ek_nb_booth_l0"
   },
   {
    "row": 22871,
@@ -1937,7 +1952,8 @@
    "provenance": "Night Bazaar props",
    "added": "2026-11-17",
    "blueprint": "ek_nb_lights",
-   "category": 209
+   "category": 209,
+   "cast": "ek_nb_lights_l0"
   },
   {
    "row": 22873,
@@ -2121,7 +2137,8 @@
    "provenance": "Shiawase Barrens props",
    "added": "2026-11-18",
    "blueprint": "ek_sb_bulkhead",
-   "category": 211
+   "category": 211,
+   "cast": "ek_sb_bulkhead_l0"
   },
   {
    "row": 22886,
@@ -2226,7 +2243,8 @@
    "provenance": "Happenstance props (`srn_envprop`, `srn_2da`; 2026-11-24)",
    "added": "2026-11-24",
    "blueprint": "ek_hs_canopy",
-   "category": 217
+   "category": 217,
+   "cast": "ek_hs_canopy_l0"
   },
   {
    "row": 22893,
@@ -2352,7 +2370,8 @@
    "provenance": "Happenstance props (`srn_envprop`, `srn_2da`; 2026-11-24)",
    "added": "2026-11-24",
    "blueprint": "ek_hs_walllamp",
-   "category": 209
+   "category": 209,
+   "cast": "ek_hs_walllamp_l0"
   },
   {
    "row": 22901,
@@ -2371,7 +2390,8 @@
    "provenance": "Happenstance props (`srn_envprop`, `srn_2da`; 2026-11-24)",
    "added": "2026-11-24",
    "blueprint": "ek_hs_alleylmp",
-   "category": 209
+   "category": 209,
+   "cast": "ek_hs_alleylmp_l0"
   },
   {
    "row": 22902,
@@ -3488,7 +3508,8 @@
    "provenance": "Happenstance props made locally (`srn_envprop`, `srn_2da`; 2026-12-04)",
    "added": "2026-12-04",
    "blueprint": "ek_hs_sconce",
-   "category": 209
+   "category": 209,
+   "cast": "ek_hs_sconce_l0"
   },
   {
    "row": 23003,
@@ -4506,7 +4527,8 @@
    "provenance": "Envkit signs built in code (`srn_envprop`, `srn_2da`; 2026-12-11)",
    "added": "2026-12-11",
    "blueprint": "ek_sg_eag_wal",
-   "category": 208
+   "category": 208,
+   "cast": "ek_sg_eag_wal_l0"
   },
   {
    "row": 23071,
@@ -4569,7 +4591,8 @@
    "provenance": "Envkit signs built in code (`srn_envprop`, `srn_2da`; 2026-12-11)",
    "added": "2026-12-11",
    "blueprint": "ek_sg_gg_mon",
-   "category": 208
+   "category": 208,
+   "cast": "ek_sg_gg_mon_l0"
   },
   {
    "row": 23075,
@@ -4714,7 +4737,8 @@
    "provenance": "Envkit signs built in code (`srn_envprop`, `srn_2da`; 2026-12-11)",
    "added": "2026-12-11",
    "blueprint": "ek_sg_ls_wal",
-   "category": 208
+   "category": 208,
+   "cast": "ek_sg_ls_wal_l0"
   },
   {
    "row": 23085,
@@ -4828,7 +4852,8 @@
    "provenance": "Envkit signs built in code (`srn_envprop`, `srn_2da`; 2026-12-11)",
    "added": "2026-12-11",
    "blueprint": "ek_sg_pk_wal",
-   "category": 208
+   "category": 208,
+   "cast": "ek_sg_pk_wal_l0"
   },
   {
    "row": 23092,
@@ -4869,7 +4894,8 @@
    "provenance": "Envkit signs built in code (`srn_envprop`, `srn_2da`; 2026-12-11)",
    "added": "2026-12-11",
    "blueprint": "ek_sg_pcc_wal",
-   "category": 208
+   "category": 208,
+   "cast": "ek_sg_pcc_wal_l0"
   },
   {
    "row": 23095,
@@ -5050,7 +5076,8 @@
    "provenance": "Envkit signs built in code (`srn_envprop`, `srn_2da`; 2026-12-11)",
    "added": "2026-12-11",
    "blueprint": "ek_sg_spm_wal",
-   "category": 208
+   "category": 208,
+   "cast": "ek_sg_spm_wal_l0"
   },
   {
    "row": 23108,
@@ -5130,7 +5157,8 @@
    "provenance": "Envkit signs built in code (`srn_envprop`, `srn_2da`; 2026-12-11)",
    "added": "2026-12-11",
    "blueprint": "ek_sg_tb_wal",
-   "category": 208
+   "category": 208,
+   "cast": "ek_sg_tb_wal_l0"
   },
   {
    "row": 23113,
@@ -5224,7 +5252,8 @@
    "provenance": "Envkit signs built in code (`srn_envprop`, `srn_2da`; 2026-12-11)",
    "added": "2026-12-11",
    "blueprint": "ek_sg_we_wal",
-   "category": 208
+   "category": 208,
+   "cast": "ek_sg_we_wal_l0"
   },
   {
    "row": 23120,
@@ -5999,7 +6028,8 @@
     "lit": "ek_bk_hsbillbo",
     "out": "ek_bk_hsbillbo_o",
     "glow": "ek_bk_hsbillbo_i"
-   }
+   },
+   "cast": "ek_bk_hsbillbo_l0"
   },
   {
    "row": 23175,
@@ -6016,7 +6046,8 @@
     "lit": "ek_bk_ktbollar",
     "out": "ek_bk_ktbollar_o",
     "glow": "ek_bk_ktbollar_i"
-   }
+   },
+   "cast": "ek_bk_ktbollar_l0"
   },
   {
    "row": 23176,
@@ -6050,7 +6081,8 @@
     "lit": "ek_bk_lscelldo",
     "out": "ek_bk_lscelldo_o",
     "glow": "ek_bk_lscelldo_i"
-   }
+   },
+   "cast": "ek_bk_lscelldo_l0"
   },
   {
    "row": 23178,
@@ -6275,7 +6307,8 @@
     "lit": "ek_bk_cssecuri",
     "out": "ek_bk_cssecuri_o",
     "glow": "ek_bk_cssecuri_i"
-   }
+   },
+   "cast": "ek_bk_cssecuri_l0"
   },
   {
    "row": 23193,
@@ -6309,7 +6342,8 @@
     "lit": "ek_bk_gcservic",
     "out": "ek_bk_gcservic_o",
     "glow": "ek_bk_gcservic_i"
-   }
+   },
+   "cast": "ek_bk_gcservic_l0"
   },
   {
    "row": 23195,
@@ -6326,7 +6360,8 @@
     "lit": "ek_bk_hablastg",
     "out": "ek_bk_hablastg_o",
     "glow": "ek_bk_hablastg_i"
-   }
+   },
+   "cast": "ek_bk_hablastg_l0"
   },
   {
    "row": 23196,
@@ -6343,7 +6378,8 @@
     "lit": "ek_bk_mfshutte",
     "out": "ek_bk_mfshutte_o",
     "glow": "ek_bk_mfshutte_i"
-   }
+   },
+   "cast": "ek_bk_mfshutte_l0"
   },
   {
    "row": 23197,
@@ -6377,7 +6413,8 @@
     "lit": "ek_bk_thhangar",
     "out": "ek_bk_thhangar_o",
     "glow": "ek_bk_thhangar_i"
-   }
+   },
+   "cast": "ek_bk_thhangar_l0"
   },
   {
    "row": 23199,
@@ -6394,7 +6431,8 @@
     "lit": "ek_bk_uhbulkhe",
     "out": "ek_bk_uhbulkhe_o",
     "glow": "ek_bk_uhbulkhe_i"
-   }
+   },
+   "cast": "ek_bk_uhbulkhe_l0"
   },
   {
    "row": 23200,
@@ -6411,7 +6449,8 @@
     "lit": "ek_bk_wtdockdo",
     "out": "ek_bk_wtdockdo_o",
     "glow": "ek_bk_wtdockdo_i"
-   }
+   },
+   "cast": "ek_bk_wtdockdo_l0"
   },
   {
    "row": 23201,
@@ -6469,7 +6508,8 @@
     "lit": "ek_bk_chhallwa",
     "out": "ek_bk_chhallwa_o",
     "glow": "ek_bk_chhallwa_i"
-   }
+   },
+   "cast": "ek_bk_chhallwa_l0"
   },
   {
    "row": 23205,
@@ -6486,7 +6526,8 @@
     "lit": "ek_bk_chsafero",
     "out": "ek_bk_chsafero_o",
     "glow": "ek_bk_chsafero_i"
-   }
+   },
+   "cast": "ek_bk_chsafero_l0"
   },
   {
    "row": 23206,
@@ -6537,7 +6578,8 @@
     "lit": "ek_bk_ecsecuri",
     "out": "ek_bk_ecsecuri_o",
     "glow": "ek_bk_ecsecuri_i"
-   }
+   },
+   "cast": "ek_bk_ecsecuri_l0"
   },
   {
    "row": 23209,
@@ -6629,7 +6671,8 @@
     "lit": "ek_bk_pgelevat",
     "out": "ek_bk_pgelevat_o",
     "glow": "ek_bk_pgelevat_i"
-   }
+   },
+   "cast": "ek_bk_pgelevat_l0"
   },
   {
    "row": 23215,
@@ -6704,7 +6747,8 @@
     "lit": "ek_bk_ccgarage",
     "out": "ek_bk_ccgarage_o",
     "glow": "ek_bk_ccgarage_i"
-   }
+   },
+   "cast": "ek_bk_ccgarage_l0"
   },
   {
    "row": 23220,
@@ -6721,7 +6765,8 @@
     "lit": "ek_bk_esgearbe",
     "out": "ek_bk_esgearbe_o",
     "glow": "ek_bk_esgearbe_i"
-   }
+   },
+   "cast": "ek_bk_esgearbe_l0"
   },
   {
    "row": 23221,
@@ -6750,7 +6795,8 @@
     "lit": "ek_bk_plentran",
     "out": "ek_bk_plentran_o",
     "glow": "ek_bk_plentran_i"
-   }
+   },
+   "cast": "ek_bk_plentran_l0"
   },
   {
    "row": 23223,
@@ -6767,7 +6813,8 @@
     "lit": "ek_bk_hsgreens",
     "out": "ek_bk_hsgreens_o",
     "glow": "ek_bk_hsgreens_i"
-   }
+   },
+   "cast": "ek_bk_hsgreens_l0"
   },
   {
    "row": 23224,
@@ -6796,7 +6843,8 @@
     "lit": "ek_bk_ccinspec",
     "out": "ek_bk_ccinspec_o",
     "glow": "ek_bk_ccinspec_i"
-   }
+   },
+   "cast": "ek_bk_ccinspec_l0"
   },
   {
    "row": 23226,
@@ -6813,7 +6861,8 @@
     "lit": "ek_bk_ccsecuri",
     "out": "ek_bk_ccsecuri_o",
     "glow": "ek_bk_ccsecuri_i"
-   }
+   },
+   "cast": "ek_bk_ccsecuri_l0"
   },
   {
    "row": 23227,
@@ -6830,7 +6879,8 @@
     "lit": "ek_bk_haguardb",
     "out": "ek_bk_haguardb_o",
     "glow": "ek_bk_haguardb_i"
-   }
+   },
+   "cast": "ek_bk_haguardb_l0"
   },
   {
    "row": 23228,
@@ -6847,7 +6897,8 @@
     "lit": "ek_bk_haproces",
     "out": "ek_bk_haproces_o",
     "glow": "ek_bk_haproces_i"
-   }
+   },
+   "cast": "ek_bk_haproces_l0"
   },
   {
    "row": 23229,
@@ -6864,7 +6915,8 @@
     "lit": "ek_bk_pgcashie",
     "out": "ek_bk_pgcashie_o",
     "glow": "ek_bk_pgcashie_i"
-   }
+   },
+   "cast": "ek_bk_pgcashie_l0"
   },
   {
    "row": 23230,
@@ -6881,7 +6933,8 @@
     "lit": "ek_bk_ssmainte",
     "out": "ek_bk_ssmainte_o",
     "glow": "ek_bk_ssmainte_i"
-   }
+   },
+   "cast": "ek_bk_ssmainte_l0"
   },
   {
    "row": 23231,
@@ -6898,7 +6951,8 @@
     "lit": "ek_bk_ucguardb",
     "out": "ek_bk_ucguardb_o",
     "glow": "ek_bk_ucguardb_i"
-   }
+   },
+   "cast": "ek_bk_ucguardb_l0"
   },
   {
    "row": 23232,
@@ -7130,7 +7184,8 @@
     "lit": "ek_bk_chchecki",
     "out": "ek_bk_chchecki_o",
     "glow": "ek_bk_chchecki_i"
-   }
+   },
+   "cast": "ek_bk_chchecki_l0"
   },
   {
    "row": 23248,
@@ -7244,7 +7299,8 @@
    "provenance": "More props built of boxes in code (`srn_envprop`, `srn_2da`; 2026-12-15)",
    "added": "2026-12-16",
    "blueprint": "ek_bk_rnrecept",
-   "category": 218
+   "category": 218,
+   "cast": "ek_bk_rnrecept_l0"
   },
   {
    "row": 23255,
@@ -7290,7 +7346,8 @@
    "provenance": "More props built of boxes in code (`srn_envprop`, `srn_2da`; 2026-12-15)",
    "added": "2026-12-16",
    "blueprint": "ek_bk_uccustom",
-   "category": 218
+   "category": 218,
+   "cast": "ek_bk_uccustom_l0"
   },
   {
    "row": 23258,
@@ -7324,7 +7381,8 @@
     "lit": "ek_bk_wehostes",
     "out": "ek_bk_wehostes_o",
     "glow": "ek_bk_wehostes_i"
-   }
+   },
+   "cast": "ek_bk_wehostes_l0"
   },
   {
    "row": 23260,
@@ -7358,7 +7416,8 @@
    "provenance": "More props built of boxes in code (`srn_envprop`, `srn_2da`; 2026-12-15)",
    "added": "2026-12-16",
    "blueprint": "ek_bk_werestro",
-   "category": 217
+   "category": 217,
+   "cast": "ek_bk_werestro_l0"
   },
   {
    "row": 23262,
@@ -7758,7 +7817,8 @@
    "provenance": "More props built of boxes in code (`srn_envprop`, `srn_2da`; 2026-12-15)",
    "added": "2026-12-16",
    "blueprint": "ek_bk_hatunnel",
-   "category": 217
+   "category": 217,
+   "cast": "ek_bk_hatunnel_l0"
   },
   {
    "row": 23292,
@@ -7775,7 +7835,8 @@
     "lit": "ek_bk_chsinkst",
     "out": "ek_bk_chsinkst_o",
     "glow": "ek_bk_chsinkst_i"
-   }
+   },
+   "cast": "ek_bk_chsinkst_l0"
   },
   {
    "row": 23293,
@@ -7838,7 +7899,8 @@
    "provenance": "More props built of boxes in code (`srn_envprop`, `srn_2da`; 2026-12-15)",
    "added": "2026-12-16",
    "blueprint": "ek_bk_lsvehicl",
-   "category": 211
+   "category": 211,
+   "cast": "ek_bk_lsvehicl_l0"
   },
   {
    "row": 23297,
@@ -7947,7 +8009,8 @@
    "provenance": "Furnishings through Meshy (`srn_envprop`, `srn_2da`; 2026-12-16)",
    "added": "2026-12-16",
    "blueprint": "ek_bk_pcinspec",
-   "category": 218
+   "category": 218,
+   "cast": "ek_bk_pcinspec_l0"
   },
   {
    "row": 23304,

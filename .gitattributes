@@ -63,3 +63,10 @@ test-modules/weapon-waves/haks/** -text whitespace=cr-at-eol,-blank-at-eof,-blan
 # Keep the frozen grouping authority and original approval reports byte-bound.
 docs/items/weapon-baseitem-plan-v1/mapping.json -text whitespace=cr-at-eol
 test-modules/weapon-waves/review/*.json -text whitespace=cr-at-eol
+
+# Packs a release leaves out (tools/release-exclusions.json) stay out of the source archives GitHub adds to a release.
+/srn_music export-ignore
+/srn_t_sjm01 export-ignore
+/srn_t_vac01 export-ignore
+/srn_t_vmp01 export-ignore
+/srn_t_vmr01 export-ignore

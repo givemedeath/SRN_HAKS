@@ -177,21 +177,32 @@ def spread(filled, *layers, passes=PAD + 2):
 
     The game blends neighbouring texels; without this a chart's edge would blend with whatever lies beside it.
     Seen from afar it blends texels many at a time, so a tint texture is filled to the last texel."""
-    filled, layers = np.array(filled, bool), [np.array(layer) for layer in layers]
-    for _ in range(sum(filled.shape) if passes is None else passes):
-        if filled.all() or not filled.any():
-            break
-        before, values = filled.copy(), [layer.copy() for layer in layers]  # a pass reaches the next texel only
-        for axis, step in ((0, 1), (0, -1), (1, 1), (1, -1)):
-            source = np.roll(before, step, axis=axis)
-            border = [slice(None), slice(None)]
-            border[axis] = 0 if step == 1 else -1
-            source[tuple(border)] = False  # a roll wraps round; the border has no neighbour on that side
-            take = source & ~filled
-            for layer, value in zip(layers, values):
-                layer[take] = np.roll(value, step, axis=axis)[take]
-            filled |= take
-    return (filled, *layers)
+    from scipy.ndimage import distance_transform_cdt
+
+    filled = np.asarray(filled, bool)
+    if not filled.any() or filled.all() or (passes is not None and passes <= 0):
+        return (filled.copy(), *(np.array(layer) for layer in layers))
+
+    # City-block distance is exactly the pass on which a texel fills. Pick a neighbour
+    # from the previous pass ourselves, since the transform's tie order is unspecified.
+    distance = distance_transform_cdt(~filled, metric='taxicab')
+    limit = int(distance.max())
+    if passes is not None:
+        limit = min(limit, passes)
+    reached = distance <= limit
+    index = np.arange(filled.size, dtype=np.int32).reshape(filled.shape)
+    source = index.copy()
+    # Last match wins, giving the original priority up, down, left, right. Slices never wrap.
+    for here, neighbour in ((np.s_[:, :-1], np.s_[:, 1:]), (np.s_[:, 1:], np.s_[:, :-1]),
+                            (np.s_[:-1, :], np.s_[1:, :]), (np.s_[1:, :], np.s_[:-1, :])):
+        np.copyto(source[here], index[neighbour], where=distance[neighbour] < distance[here])
+    source[~reached] = index[~reached]
+    # Each lookup doubles the distance we can follow. Seeds point to themselves.
+    while limit > 1:
+        source = source.ravel()[source]
+        limit = (limit + 1) // 2
+    rows, columns = np.divmod(source, filled.shape[1])
+    return (reached, *(np.asarray(layer)[rows, columns] for layer in layers))
 
 
 def colour_map(uvs, faces, positions, read, size):

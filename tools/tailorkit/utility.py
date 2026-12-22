@@ -18,7 +18,14 @@ from .tailor import (WEATHER, weathered, AO_DARK, FLAP, FLAP_BEVEL, PACK, PACK_A
                      _band, _box_edge, _box_local, _round, _smooth, _stitches, _unit, relief, rounded_box, texels)
 from tools.armorkit.registry import require
 
-ROLES = ('strap', 'reader', 'holder', 'pack', 'red', 'yellow', 'towel', 'opener')  # appended only
+ROLES = ('strap', 'reader', 'holder', 'pack', 'red', 'yellow', 'towel', 'opener', 'buckle')  # appended only
+BUCKLE = (0.046, 0.038, 0.006, 0.0045)  # metres: a dress belt's frame buckle, wide, tall and thick, and its frame's width
+LOOPS = (np.radians(28), np.radians(82), np.radians(150), np.radians(180))  # round the waist from the front, either side: where
+# the trousers' belt loops cross a dress belt (the last, behind, once); `LOOP` their half width
+LOOP = 0.006
+DRESS_DARK = 35  # shades a dress belt's leather is drawn below the utility belt's: a brown row then reads chocolate, not khaki (`bib.LEATHER_DARK`)
+LOOP_SHADE = 72  # the trousers' loops over a dress belt, as the dress trousers are drawn (`tailor.DRESS_SHADE`, `tailor.EVEN`)
+DRESS_DROP = 0.024  # metres a dress belt's middle lies below the waist's joint: on the trousers' waistband, the tucked shirt bloused over its top
 PIECES = ('reader', 'holder', 'bottles', 'towel')  # the street vendor's: the reader's pouch with the pack, the holder, its bottles, the towel
 OPENER = (np.radians(38), (0.028, 0.110, 0.003), 0.004, (0.020, 0.020, 0.004))  # a bottle opener on a ring: round the waist from the
 # front, its plate wide, long and thick, how far it hangs off what is under it, and its ring
@@ -78,12 +85,15 @@ def _bottle(build, base, role, turns=20):
     _wound(build, faces, role)
 
 
-def made(bones, worn, pieces=PIECES, towel=None):
+def made(bones, worn, pieces=PIECES, towel=None, dress=False):
     """(vertices, faces, roles, marks) of the utility belt in body space over `worn` ((vertices, faces) of what is worn
     at the waist, the apron with it); `marks` where each pouch lies, for painting. `pieces` is what hangs on the strap
     (the design's belt, `design`): the reader's pouch with the pack, the holder, its bottles, the towel, a bottle opener;
-    none of them, a plain belt and its buckle. `towel` is (where round the waist, width, length) when not `TOWEL`'s."""
-    centre = np.asarray(bones['belt_g'], float)[:3, 3]
+    none of them, a plain belt and its buckle. `towel` is (where round the waist, width, length) when not `TOWEL`'s.
+    `dress`: a dress belt worn in the trousers' loops with no apron under it (the office worker, 2026-12-16): its strap
+    `DRESS_DROP` below the waist's joint, on the waistband, a frame buckle of its own standing on its front
+    (`BUCKLE`) and the trousers' loops drawn over it (`LOOPS`)."""
+    centre = np.asarray(bones['belt_g'], float)[:3, 3] - (np.array([0.0, 0.0, DRESS_DROP]) if dress else 0.0)
     angle = np.arange(AROUND) * 2 * np.pi / AROUND
     ways = np.stack([np.sin(angle), np.cos(angle), np.zeros(AROUND)], axis=1)
     height, thick = STRAP
@@ -100,8 +110,16 @@ def made(bones, worn, pieces=PIECES, towel=None):
     for a, b in zip(numbered, numbered[1:] + numbered[:1]):
         faces += [(a[(i + 1) % AROUND], b[i], a[i]) for i in range(AROUND)] + [(a[(i + 1) % AROUND], b[(i + 1) % AROUND], b[i]) for i in range(AROUND)]
     _wound(build, faces, 'strap')
-    at_radius = lambda a: float(np.interp(a % (2 * np.pi), np.append(angle, 2 * np.pi), np.append(radius, radius[0]))) + thick
+    under = lambda a: float(np.interp(a % (2 * np.pi), np.append(angle, 2 * np.pi), np.append(radius, radius[0])))  # the strap's inside
+    at_radius = lambda a: under(a) + thick
     marks = {'centre': centre, 'bottom': bottom, 'boxes': {}}
+    if dress:
+        wide, tall, deep, _ = BUCKLE  # its depth by its own name: as `thick` it was the strap's too, for all that hangs on it after
+        frame = _frame(0.0)
+        # a box hangs down from its corner; its back 1 mm off the strap's face, as the office worker's is published
+        corner = centre + (under(0.0) + deep - 0.001) * frame['out'] - frame['right'] * wide / 2 + frame['up'] * tall / 2
+        _boxed(build, corner, frame, (wide, tall, deep), 0.002, 'buckle')
+        marks['buckle'] = (frame, corner, np.array([wide, tall, deep]))
     # the reader's pouch and its flap; the pack on the right hip and its flap
     for name, at, size, flap, bevel in (('reader', READER[0], READER[1], READER[2], 0.008), ('pack', PACK_AT, PACK, FLAP, PACK_BEVEL)) if 'reader' in pieces else ():
         frame = _frame(at)
@@ -219,7 +237,7 @@ def tucked(origin, frame, top, width, length, centre):
 def paint(points, roles, normals, marks, wear=0.5, opened=None):
     """(shade, layer, height) per texel of the utility belt."""
     role = lambda name: roles == ROLES.index(name)
-    shade = np.full(len(points), 138.0)
+    shade = np.full(len(points), 138.0 - (DRESS_DARK if 'buckle' in marks else 0.0))
     height = 0.00009 * texture.grain(points, 0.0011, seed=161)
     layer = np.full(len(points), export.LAYERS['leather1'])
     shade += 8 * (texture.grain(points, 0.006, seed=163) - 0.5)
@@ -231,11 +249,42 @@ def paint(points, roles, normals, marks, wear=0.5, opened=None):
     shade -= SEAM_LINE * strap * _band(across - STRAP[0] / 2 + 0.002, 0.0005)
     shade -= STITCHED * strap * _stitches(across - (STRAP[0] / 2 - 0.004), side)
     shade += 12 * strap * (np.abs(normals[:, 2]) > 0.7)
-    buckle = strap & (np.abs(side) < 0.030) & (across < STRAP[0] / 2 + 0.002)
+    buckle = strap & (np.abs(side) < 0.030) & (across < STRAP[0] / 2 + 0.002) & ('buckle' not in marks)
     layer = np.where(buckle, export.LAYERS['metal2'], layer)
     frame_part = buckle & ((np.abs(np.abs(side) - 0.026) < 0.004) | (np.abs(across - 0.011) < 0.003))
     shade = np.where(buckle, np.where(frame_part, 200, 112), shade)
     height += 0.0015 * frame_part
+    if 'buckle' in marks:  # a dress belt: a frame buckle of its own, the strap's end through it and under a keeper, and
+        # the trousers' loops over the strap (the second cloth, as the trousers are)
+        frame, corner, size = marks['buckle']
+        mine = role('buckle')
+        local, _ = _box_local(points, (corner, size), frame)
+        rim = np.minimum(np.minimum(local[:, 0], size[0] - local[:, 0]), np.minimum(local[:, 1], size[1] - local[:, 1]))
+        facing = mine & (local[:, 2] > size[2] - 0.002)
+        bar = facing & (rim >= BUCKLE[3])  # inside the frame: the strap through it, and the prong across it
+        prong = bar & (np.abs(local[:, 1] - size[1] / 2) < 0.0022) & (local[:, 0] > size[0] * 0.30)
+        layer = np.where(mine, export.LAYERS['metal2'], layer)
+        shade = np.where(mine, 190 + 14 * (texture.grain(points, 0.004, seed=175) - 0.5), shade)
+        layer = np.where(bar & ~prong, export.LAYERS['leather1'], layer)
+        shade = np.where(bar & ~prong, 138.0 - DRESS_DARK + 8 * (texture.grain(points, 0.006, seed=163) - 0.5), shade)
+        height += 0.0012 * (mine & ~bar) + 0.0008 * prong
+        shade -= 30 * bar * ~prong * (1 - _smooth(0.0, 0.004, rim - BUCKLE[3]))
+        # the strap's free end, to the wearer's left of the buckle (+x is the wearer's right): its edge, holes, a keeper
+        end = strap & (side < -BUCKLE[0] / 2) & (side > -0.16) & (np.abs(normals[:, 2]) < 0.7)
+        height += 0.0006 * end
+        shade -= SEAM_LINE * strap * _band(side + 0.16, 0.0006) * (np.abs(normals[:, 2]) < 0.7)
+        for k in range(4):
+            hole = end & (np.hypot(side + 0.060 + 0.022 * k, points[:, 2] - centre[2]) < 0.0022)
+            shade = np.where(hole, 60, shade)
+        keeper = strap & (np.abs(side + 0.045) < 0.005) & (np.abs(normals[:, 2]) < 0.7)
+        height += 0.0012 * keeper
+        shade -= 12 * keeper
+        turn = np.abs(around)
+        for at in LOOPS:
+            loop = strap & (np.abs((turn - at) * np.hypot(points[:, 0] - centre[0], points[:, 1] - centre[1])) < LOOP)
+            layer = np.where(loop, export.LAYERS['cloth2'], layer)
+            shade = np.where(loop, LOOP_SHADE + 3 * (texture.grain(points, 0.0012, seed=177) - 0.5), shade)
+            height += 0.0011 * loop
     # each pouch: stitched round its front, its edges rubbed lighter, its flap's shade on its front, a snap
     for name in [name for name in ('reader', 'pack', 'holder') if name in marks['boxes']]:
         frame, body, flap = marks['boxes'][name]
@@ -294,6 +343,8 @@ def paint(points, roles, normals, marks, wear=0.5, opened=None):
         shade *= 1.0 - AO_DARK * (1.0 - np.clip(opened, 0.0, 1.0))
     shade += wear * (18 * (texture.grain(points, 0.03, seed=171) - 0.5) + 6 * (texture.grain(points, 0.004, seed=173) - 0.5))
     leather = role('strap') | role('reader') | role('holder') | role('pack')
+    if 'buckle' in marks:  # a dress belt's loops are cloth
+        leather &= layer == export.LAYERS['leather1']
     shade += wear * WEATHER * weathered(points, normals, 251, fade=6.0) * (leather | towel)
     # the towel: wiped hands and spills, darker toward its end
     shade -= wear * WEATHER * towel * (18 * _smooth(0.58, 0.68, texture.grain(points, 0.02, seed=253)) + 10 * _smooth(0.0, length, down))

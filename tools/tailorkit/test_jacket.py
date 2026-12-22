@@ -1,10 +1,12 @@
 import unittest
+from unittest import mock
+from pathlib import Path
 
 import numpy as np
 import scipy.spatial
 
-from tools.armorkit import robe
-from tools.tailorkit import jacket
+from tools.armorkit import export, robe
+from tools.tailorkit import __main__ as cli, design, jacket
 
 
 def tube(rings=8, around=12, radius=0.15, height=0.6):
@@ -20,6 +22,43 @@ def tube(rings=8, around=12, radius=0.15, height=0.6):
 
 
 class JacketTest(unittest.TestCase):
+    def test_marks_share_one_raster_without_changing_their_interpolation(self):
+        vertices = np.eye(3)
+        faces = np.array([[0, 1, 2]])
+        uvs = np.array([[0., 0.], [1., 0.], [0., 1.]])
+        fields = {'edge': jacket.finite([0., np.inf, 0.25]), 'hidden': [False, True, True]}
+        with mock.patch.object(jacket.texture, 'raster', wraps=jacket.texture.raster) as raster:
+            covered, points, owner, samples = jacket.texels(vertices, faces, uvs, 8, fields)
+            raster.assert_called_once()
+        self.assertTrue(covered.any() and not covered.all())
+        for name, field in fields.items():
+            expected = jacket.texels(vertices, faces, uvs, 8, field)
+            for got, want in zip((covered, points, owner, samples[name]), expected):
+                self.assertEqual(got.tobytes(), want.tobytes())
+
+    def test_optional_sheet_reviews_the_built_outfit_only_after_passing(self):
+        command = ['jacket', 'out', '--body-pack', 'bodies', '--body', 'pmg0', '--number', '5010',
+                   '--kind', 'blazer', '--model', 'office', '--open', '--over', 'office-parts',
+                   '--over-number', '5010', '--donor', 'robe.mdl', '--xatlas', 'atlas', '--animations', 'stock']
+        record = {'models': {}, 'triangles': 1000, 'gates': {'passed': True}}
+        with (mock.patch.object(cli, 'layout_library'), mock.patch.object(jacket, 'write', return_value=record),
+              mock.patch.object(robe, 'review', return_value={'inside': {}}) as review, mock.patch('builtins.print')):
+            cli.main(command)
+            review.assert_not_called()
+            self.assertFalse(jacket.write.call_args.kwargs['detail'])
+            self.assertFalse(jacket.write.call_args.kwargs['shoulders'])
+            self.assertFalse(jacket.write.call_args.kwargs['seated'])
+            cli.main(command + ['--sheet', '--detail', '--shoulders', '--seated'])
+            self.assertTrue(jacket.write.call_args.kwargs['seated'])
+            self.assertTrue(jacket.write.call_args.kwargs['detail'])
+            self.assertTrue(jacket.write.call_args.kwargs['shoulders'])
+            review.assert_called_once_with('out', 'bodies', ['stock'], body='pmg0', sheet=Path('out/review.png'),
+                                           sheet_only=True, outfit=('office-parts', 5010))
+            record['gates']['passed'] = False
+            with self.assertRaises(SystemExit):
+                cli.main(command + ['--sheet'])
+            review.assert_called_once()
+
     def test_a_subdivided_triangle_is_four_sharing_their_middles(self):
         points, faces = jacket.subdivided(np.eye(3), np.array([[0, 1, 2]]))
         self.assertEqual((len(points), len(faces)), (6, 4))
@@ -94,6 +133,45 @@ class JacketTest(unittest.TestCase):
         np.testing.assert_allclose(radius[side], 0.18, atol=0.02)  # out to the shirt and the room, no farther
         front = np.abs(np.cos(angle)) < 0.5
         np.testing.assert_allclose(out[front], vertices[front])  # front and back hang as they were
+
+    def test_a_trolls_smooth_cut_is_closed_in_all_round_and_hangs_plumb_below_what_holds_it_out(self):
+        frame = lambda x, z: np.array([[1, 0, 0, x], [0, 1, 0, 0], [0, 0, 1, z], [0, 0, 0, 1]], float)
+        frames = {'torso_g': frame(0.0, 0.3), 'neck_g': frame(0.0, 0.8)}
+        vertices, faces = tube(rings=25, around=24, radius=0.4, height=0.6)
+        # under it a chest 0.15 m round that stands out to 0.25 m from 0.4 m up (the shoulder blades, all round), to
+        # 0.2 m from 0.1 to 0.2 m up (the seat), and ends thin
+        cv, cf = tube(rings=25, around=48, radius=0.15, height=0.6)
+        cv[cv[:, 2] >= 0.4, :2] *= 0.25 / 0.15
+        cv[(cv[:, 2] >= 0.1) & (cv[:, 2] <= 0.2), :2] *= 0.2 / 0.15
+        on_arm = np.zeros(len(vertices))
+        on_arm[np.arctan2(vertices[:, 1], vertices[:, 0]) > 3.0] = 1.0  # a strip of it is a sleeve's
+        out = jacket.closed_in(vertices, faces, frames, {'chest': (cv, cf)}, on_arm, (0.03, 0.10))
+        radius = np.hypot(out[:, 0], out[:, 1])
+        trunk = (on_arm < 0.3) & (np.abs(np.arctan2(vertices[:, 1], vertices[:, 0])) < 2.5)
+        upper = trunk & (vertices[:, 2] > 0.42) & (vertices[:, 2] < 0.55)
+        np.testing.assert_allclose(radius[upper], 0.28, atol=0.015)  # front, back and sides alike: the chest and the room
+        below = trunk & (vertices[:, 2] < 0.35)
+        np.testing.assert_allclose(radius[below], 0.28, atol=0.015)  # plumb past the waist, the seat and the hem: laid into none
+        np.testing.assert_allclose(out[on_arm > 0.5], vertices[on_arm > 0.5])  # the sleeve is left
+        inside = jacket.closed_in(0.5 * vertices * [1, 1, 2], faces, frames, {'chest': (cv, cf)}, on_arm, (0.03, 0.10))
+        np.testing.assert_allclose(inside, 0.5 * vertices * [1, 1, 2])  # nearer than that already, it is not set out
+
+    def test_what_stands_out_at_the_foot_of_what_is_worn_does_not_hold_the_trunk_out_from_the_top(self):
+        # the map of what is worn is round in its angle, not in its height: its lowest rows read into its top ones,
+        # the trunk fell plumb from the seat's reach at the neck (PR 276's review, 2026-12-18)
+        frame = lambda x, z: np.array([[1, 0, 0, x], [0, 1, 0, 0], [0, 0, 1, z], [0, 0, 0, 1]], float)
+        frames = {'torso_g': frame(0.0, 0.3), 'neck_g': frame(0.0, 0.8)}
+        vertices, faces = tube(rings=25, around=24, radius=0.4, height=0.6)
+        cv, cf = tube(rings=61, around=48, radius=0.15, height=0.6)
+        cv[cv[:, 2] <= 0.011, :2] *= 0.3 / 0.15  # its foot alone stands out to 0.3 m
+        out = jacket.closed_in(vertices, faces, frames, {'chest': (cv, cf)}, np.zeros(len(vertices)), (0.03, 0.10))
+        radius = np.hypot(out[:, 0], out[:, 1])
+        above = (vertices[:, 2] > 0.1) & (vertices[:, 2] < 0.55)
+        np.testing.assert_allclose(radius[above], 0.18, atol=0.015)  # the chest and the room, not the foot's 0.33
+
+    def test_only_a_trolls_blazer_is_closed_in(self):
+        self.assertEqual(sorted(jacket.KINDS['blazer']['fit']), ['g'])
+        self.assertIsNone(jacket.KINDS['puffer jacket']['fit'])
 
     def test_a_point_weighted_to_an_arm_far_off_it_takes_the_trunks_weights(self):
         frame = lambda x, z: np.array([[1, 0, 0, x], [0, 1, 0, 0], [0, 0, 1, z], [0, 0, 0, 1]], float)
@@ -295,6 +373,32 @@ class JacketTest(unittest.TestCase):
         low = vertices[:, 2] < 0.5  # below its collar
         self.assertTrue((np.hypot(out[low, 0], out[low, 1]) > 0.15).all())
 
+    def test_a_jacket_is_never_set_in_off_a_shirts_end_turned_in_at_the_waist(self):
+        # a tucked shirt: its side, and under it an end rising in toward the middle, which faces down and in
+        side, side_faces = tube(rings=6, around=24, radius=0.15, height=0.5)
+        side = side + np.array([0.0, 0.0, 0.3])
+        around = 48
+        angle = np.linspace(0, 2 * np.pi, around, endpoint=False)
+        rings = [np.column_stack([r * np.cos(angle), r * np.sin(angle), np.full(around, 0.3 + (0.15 - r) * 0.7)]) for r in (0.15, 0.13, 0.11, 0.09)]
+        end = np.concatenate(rings)
+        end_faces = []
+        for k in range(len(rings) - 1):
+            for i in range(around):
+                a, b, c, d = k * around + i, k * around + (i + 1) % around, (k + 1) * around + i, (k + 1) * around + (i + 1) % around
+                end_faces += [(a, d, b), (a, c, d)]  # wound to face down and in
+        shirt = (np.concatenate([side, end]), np.concatenate([side_faces, np.array(end_faces) + len(side)]))
+        vertices, faces = tube(rings=13, around=24, radius=0.18, height=0.6)
+        vertices = vertices + np.array([0.0, 0.0, 0.2])
+        frames = {name: np.eye(4) for name in ('torso_g', 'lbicep_g', 'rbicep_g')}
+        frames['torso_g'][:3, 3] = (0.0, 0.0, 0.3)
+        frames['lbicep_g'][:3, 3], frames['rbicep_g'][:3, 3] = (-0.15, 0.0, 0.75), (0.15, 0.0, 0.75)
+        matrix = np.zeros((len(vertices), 3))
+        matrix[:, 0] = 1.0
+        out = vertices
+        for _ in range(4):
+            out = jacket.shirt_clear(out, faces, frames, list(frames), matrix, frames, {'chest': shirt})
+        self.assertGreater((np.hypot(out[:, 0], out[:, 1]) - 0.18).min(), -1e-6)  # the jacket stood 3 cm off it: nowhere drawn in
+
     def test_points_are_laid_on_the_nearest_surface(self):
         square = np.array([[0, 0, 0], [1, 0, 0], [1, 1, 0], [0, 1, 0]], float)
         faces = np.array([[0, 1, 2], [0, 2, 3]])
@@ -439,6 +543,55 @@ class JacketTest(unittest.TestCase):
         inside = lined[len(parted):]
         self.assertTrue((np.hypot(inside[:, 1], inside[:, 2]) < 0.05 - 0.002).all())
 
+    def test_shoulders_unfold_a_reversed_sector_even_across_the_first_ring_vertex(self):
+        axis = np.array([0., 0., 1.])
+        phase = np.arange(16) * np.pi / 8
+        ring = np.column_stack((np.cos(phase), np.sin(phase), np.zeros(16)))
+        np.testing.assert_array_equal(jacket.cap_directions(ring, axis), ring)
+        folded = ring.copy()
+        folded[[0, -1]] = folded[[-1, 0]]
+        fixed = jacket.cap_directions(folded, axis)
+        np.testing.assert_allclose(np.linalg.norm(fixed, axis=1), 1.)
+        np.testing.assert_allclose(fixed @ axis, 0.)
+        np.testing.assert_allclose(fixed[1:-1], ring[1:-1], atol=1e-12)
+        self.assertTrue((np.cross(fixed, np.roll(fixed, -1, axis=0)) @ axis > 0).all())
+        np.testing.assert_allclose(jacket.cap_directions(folded[::-1], axis), fixed[::-1], atol=1e-12)
+        np.testing.assert_allclose(jacket.cap_directions(np.roll(folded, 4, axis=0), axis),
+                                   np.roll(fixed, 4, axis=0), atol=1e-12)
+
+    def test_fitted_shoulders_back_each_face_once_and_leave_the_sleeve_and_opening_alone(self):
+        # The last row closes the armhole. The first triangle has an original
+        # lining, a rim strip and even a strip on the back of that lining.
+        shell = np.array([[x, y, z] for z in (0., 0.02, 0.04)
+                          for x, y in ((-0.02, 0.), (0., 0.012), (0.02, 0.))])
+        faces = np.array([[i, i + 3, i + 4] for i in (0, 1, 3, 4)] +
+                         [[i, i + 4, i + 1] for i in (0, 1, 3, 4)])
+        copies = shell[faces[0]] + [0., 0.008, 0.]
+        points = np.vstack([shell, copies, copies, copies, copies, shell[:3]])
+        triangles = np.vstack([faces, [11, 10, 9], [14, 13, 12], [15, 16, 17], [18, 19, 20], [21, 22, 23]])
+        ids = np.arange(len(points))
+        parent = np.r_[ids[:9], faces[0], faces[0], [9, 10, 11], [0, 1, -1], ids[21:]]
+        marks = dict(backing=parent, edge=np.where(ids == 1, 0., np.inf), torso=np.zeros(3),
+                     hidden=np.isin(ids, [6, 7, 8, 12, 13, 14, 15, 16, 17]),
+                     lining=np.isin(ids, [9, 10, 11, 15, 16, 17, 18, 19, 20]))
+        marks['edge'][0] = 0.03  # the shell is held here but its lining must still move inside
+        frames = {s + bone: np.eye(4) for s in 'lr' for bone in ('bicep_g', 'forearm_g')}
+        for side in 'lr':
+            frames[side + 'forearm_g'][2, 3] = -0.32
+        weights = np.eye(2)[(ids >= 21).astype(int)]
+        out, tris, skin, tags, report = jacket.fitted_shoulders(points, triangles, weights, ['torso_g', 'lbicep_g'], frames, marks)
+        self.assertEqual(report['removedFaces'], 3)
+        self.assertLessEqual(report['maxShift'], 0.01200001)
+        self.assertNotIn('backing', tags)
+        self.assertEqual(len(out), 15)
+        np.testing.assert_array_equal(np.unique(tris), np.arange(len(out)))
+        np.testing.assert_array_equal(out[-3:], points[-3:])
+        np.testing.assert_array_equal(out[:2], points[:2])
+        np.testing.assert_array_equal(skin, weights[np.r_[ids[:12], ids[21:]]])
+        self.assertLess(out[4, 1], points[4, 1])
+        normals = export.vertex_normals(out, tris[:len(faces)])
+        np.testing.assert_allclose(out[tags['lining']], (out - jacket.shell.GAP * normals)[faces[0]])
+
     def test_pieces_held_by_one_point_are_apart_when_joined_by_edges_alone(self):
         faces = [[0, 1, 2], [1, 3, 2], [2, 4, 5]]  # two sharing an edge, a third on one point of theirs
         self.assertEqual(len(set(jacket._pieces(faces, 6))), 1)
@@ -517,6 +670,251 @@ class JacketTest(unittest.TestCase):
         wide = np.hypot(centred[:, 0], centred[:, 1])
         self.assertLess(wide[ruff].max(), 0.07 + jacket.CENTRED[6] + 0.006)  # its own share of its place's mean with it
         self.assertGreater(wide[sleeve[:, 2] > 0.3].min(), 0.07 - 0.002)
+
+    def test_a_blazers_stand_collar_is_laid_down_and_its_shoulders_left(self):
+        shoulders, faces = tube(rings=3, around=24, radius=0.2, height=0.1)  # the trunk's top, wide
+        stand, _ = tube(rings=5, around=24, radius=0.07, height=0.06)  # the collar standing on it, round the neck
+        stand = stand + np.array([0.0, 0.0, 0.1])
+        vertices = np.concatenate([shoulders, stand])
+        trunk = np.ones(len(vertices), bool)
+        laid, down = jacket.collar_flat(vertices, trunk)
+        np.testing.assert_allclose(laid[:len(shoulders)], shoulders)  # out past the collar's reach nothing moves
+        np.testing.assert_allclose(laid[:, :2], vertices[:, :2])  # and nothing sideways
+        self.assertAlmostEqual(down, 0.06 * (1 - jacket.COLLAR_FLAT[1]), places=6)
+        np.testing.assert_allclose(laid[len(shoulders):, 2] - 0.1, (stand[:, 2] - 0.1) * jacket.COLLAR_FLAT[1], atol=1e-9)
+        sleeve = np.r_[np.zeros(len(shoulders), bool), np.ones(len(stand), bool)]  # what is not the trunk's is left
+        np.testing.assert_allclose(jacket.collar_flat(vertices, ~sleeve)[0][len(shoulders):], stand)
+
+    def test_a_blazer_stands_off_evenly_without_baffles(self):
+        vertices, faces = jacket.subdivided(*tube())
+        z = vertices[:, 2]
+        marks = {'arm': np.zeros(len(z)), 'body': (z - z.min()) / jacket.BAFFLE[0], 'sleeve': np.zeros(len(z)),
+                 'collar': z.max() - z, 'hem': z - z.min(), 'cuff': np.full(len(z), np.inf)}
+        by = jacket.KINDS['blazer']['puff']
+        out = jacket.puffed(vertices, faces, marks, by)
+        rise = np.hypot(out[:, 0], out[:, 1]) - np.hypot(vertices[:, 0], vertices[:, 1])
+        middle = (z > 0.2) & (z < 0.4)
+        self.assertLessEqual(rise.max(), by[0] + 1e-9)
+        puffer = np.hypot(*jacket.puffed(vertices, faces, marks)[:, :2].T) - np.hypot(vertices[:, 0], vertices[:, 1])
+        self.assertLess(np.ptp(rise[middle]), 0.3 * np.ptp(puffer[middle]))  # no rows of baffles: the puffer's rise 16 mm between their stitch lines
+
+    def test_a_smooth_cut_is_pressed_flat_without_shrinking(self):
+        vertices, faces = tube(rings=13, around=24, radius=0.2, height=0.6)
+        rough = vertices.copy()
+        bump = 0.006 * np.where((np.arange(len(vertices)) * 7) % 3 == 0, 1.0, -1.0)
+        rough[:, :2] *= (1.0 + bump / 0.2)[:, None]
+        out = jacket.pressed(rough, faces, np.zeros(len(vertices), bool))
+        inner = (vertices[:, 2] > 0.1) & (vertices[:, 2] < 0.5)
+        radius = np.hypot(out[inner, 0], out[inner, 1])
+        self.assertLess(radius.std(), 0.25 * np.hypot(rough[inner, 0], rough[inner, 1]).std())  # the facets gone
+        self.assertAlmostEqual(radius.mean(), np.hypot(rough[inner, 0], rough[inner, 1]).mean(), delta=0.002)  # its size kept
+        held = jacket.pressed(rough, faces, vertices[:, 0] > 0)
+        np.testing.assert_allclose(held[vertices[:, 0] > 0], rough[vertices[:, 0] > 0])
+
+    def test_the_trunk_is_pressed_with_what_is_closed_in_and_its_lining_goes_with_it(self):
+        vertices, faces = tube(rings=13, around=24, radius=0.2, height=0.6)
+        rough = vertices.copy()
+        bump = 0.006 * np.where((np.arange(len(vertices)) * 7) % 3 == 0, 1.0, -1.0)
+        rough[:, :2] *= (1.0 + bump / 0.2)[:, None]
+        count = len(rough)
+        inner = rough * [0.97, 0.97, 1.0]  # a lining just inside it, and a sleeve's point off to one side
+        points = np.concatenate([rough, inner, [[0.5, 0.0, 0.3]]])
+        both = np.concatenate([faces, faces + count])
+        trunk = np.arange(len(points)) < 2 * count
+        marks = {'lining': np.concatenate([np.zeros(count), np.ones(count), [0.0]]), 'hidden': np.zeros(len(points), bool)}
+        closed = (vertices[:, 2] > 0.2) & (vertices[:, 2] < 0.4) & (vertices[:, 0] > 0)  # what is closed in at an armhole
+        marks['hidden'][:count] = closed
+        marks['seam'] = np.zeros(len(points), bool)
+        marks['seam'][:count] = np.isclose(vertices[:, 2], 0.0)  # an armhole's own rim; the tube's other rim is a hem
+        out = jacket.trunk_pressed(points, both, trunk, marks)
+        np.testing.assert_allclose(out[-1], points[-1])  # the sleeve as it was
+        middle = (vertices[:, 2] > 0.1) & (vertices[:, 2] < 0.5)
+        radius = np.hypot(*out[:count][:, :2].T)
+        self.assertLess(radius[middle].std(), 0.25 * np.hypot(*rough[middle, :2].T).std())
+        self.assertLess(radius[closed].std(), 0.25 * np.hypot(*rough[closed, :2].T).std())  # pressed along, not held: no comb beside it
+        rim, hem = np.isclose(vertices[:, 2], 0.0), np.isclose(vertices[:, 2], 0.6)
+        self.assertLess(radius[rim].std(), 0.5 * np.hypot(*rough[rim, :2].T).std())  # nor the armhole's rim: no saw-teeth as the arm moves
+        np.testing.assert_allclose(out[:count][hem], rough[hem])  # the hem as fitted
+        gap = radius[middle] - np.hypot(*out[count:2 * count][middle, :2].T)
+        self.assertGreater(gap.min(), 0.003)  # the lining still inside the wool everywhere
+
+    def test_a_smooth_cuts_hem_follows_the_hips_and_its_sleeves_their_arms(self):
+        vertices = np.array([[0.0, 0.1, z] for z in (1.5, 1.24, 1.2, 1.1, 1.0)] + [[0.4, 0.0, 1.0]])
+        frames = {'torso_g': np.eye(4)}
+        frames['torso_g'][:3, 3] = (0.0, 0.0, 1.2)
+        matrix = np.array([[1.0, 0.0]] * 5 + [[0.0, 1.0]])  # the trunk on the chest, a cuff on its forearm
+        bones, out = jacket.skirted(vertices, ['torso_g', 'rforearm_g'], matrix, frames)
+        chest, hips, arm = (out[:, bones.index(name)] for name in ('torso_g', 'pelvis_g', 'rforearm_g'))
+        np.testing.assert_allclose(out.sum(axis=1), 1.0)
+        np.testing.assert_allclose(chest[[0, 1]], 1.0)  # above the waist: the chest alone
+        self.assertTrue(0.0 < hips[2] < 1.0)  # at it: shared
+        np.testing.assert_allclose(hips[[3, 4]], 1.0)  # below: the hips alone
+        self.assertEqual((arm[5], hips[5]), (1.0, 0.0))  # hanging by the hip, the cuff is still its arm's
+        self.assertIsNone(jacket.KINDS['puffer jacket']['skirt'])  # the puffer as it was published: on the chest alone
+        self.assertIsNone(jacket.KINDS['puffer jacket']['press'])
+
+    def test_a_blazers_fronts_hang_apart_by_its_own_measure(self):
+        vertices, faces = jacket.subdivided(*jacket.subdivided(*tube(rings=10, around=24, radius=0.15, height=0.7)))
+        opening = jacket.KINDS['blazer']['open']
+        opened, cut, kept, flag = jacket.opened_front(vertices, faces, np.array([0.0, 0.0, 0.35]), np.zeros(len(vertices)), opening)
+        edge = jacket._front_rim(cut, flag)
+        share = (opened[:, 2].max() - opened[edge, 2]) / np.ptp(opened[:, 2])
+        np.testing.assert_allclose(np.abs(opened[edge, 0]), opening[0] + (opening[1] - opening[0]) * share, atol=1e-9)
+        self.assertNotEqual(opening, jacket.OPEN)
+
+    def test_a_blazer_is_painted_with_lapels_buttons_and_a_lining_behind_its_fronts_alone(self):
+        torso = np.array([0.0, 0.0, 1.2])
+        top = 1.7
+        low = torso[2] + jacket.LAPEL[2]
+        # (x, y, z, edge, lining): the collar's top behind; on a lapel; the plain front; the top button, right and left;
+        # the lining behind a front; the lining of the yoke behind
+        rows = [(0.0, -0.1, top, 0.3, 0), (0.1, 0.1, 1.5, 0.02, 0), (0.2, 0.1, 1.5, 0.15, 0), (0.1, 0.1, low, jacket.BUTTONS[0], 0),
+                (-0.1, 0.1, low, jacket.BUTTONS[0], 0), (0.1, 0.1, 1.4, 0.05, 1), (0.0, -0.1, 1.6, 0.3, 1)]
+        points = np.array([row[:3] for row in rows], float)
+        normals = np.tile([0.0, 1.0, 0.0], (len(rows), 1))
+        normals[5] = [0.0, -1.0, 0.0]  # a front's lining faces the body
+        marks = {'arm': np.zeros(len(rows)), 'torso': torso, 'open': True, 'edge': np.array([row[3] for row in rows]),
+                 'collar': top - points[:, 2], 'hem': points[:, 2] - 0.98, 'cuff': np.full(len(rows), 9.0),
+                 'lining': np.array([float(row[4]) for row in rows])}
+        shade, layer, height, rough = jacket.paint_blazer(points, normals, marks, wear=0.0)
+        cloth1, cloth2, leather1 = (export.LAYERS[name] for name in ('cloth1', 'cloth2', 'leather1'))
+        self.assertEqual(layer.tolist(), [cloth1, cloth1, cloth1, leather1, cloth1, cloth2, cloth1])
+        self.assertGreater(height[1], height[2] + 0.001)  # a lapel is raised off the front
+        self.assertLess(abs(int(shade[2]) - jacket.BLAZER_SHADE[0]), 8)  # the wool as the dress trousers are drawn
+        self.assertLess(shade[3], shade[2])  # a dark button
+        self.assertLess(shade[4], shade[2] + 1)  # its hole on the other front: no lighter than the wool
+        self.assertGreater(shade[5], shade[2])  # the lining lighter
+        self.assertLess(rough[3], rough[2])
+
+        # With real trim, even a point at the old painted button is plain cloth.
+        marks.update(trim=np.array([1., 1., 2., 0., 0., 0., 0.]), border=np.zeros(len(points)), scale=1., top=top)
+        _, layer, height, rough = jacket.paint_blazer(points, normals, marks, wear=0.0)
+        self.assertEqual(layer.tolist(), [cloth1, cloth1, leather1, cloth1, cloth1, cloth2, cloth1])
+        self.assertLess(abs(height[1]), 0.0001)
+        self.assertLess(abs(height[3]), 0.0001)
+        self.assertLess(rough[2], rough[3])
+
+    def test_blazer_detail_requires_an_open_front(self):
+        with self.assertRaisesRegex(ValueError, '--detail requires'):
+            jacket.write(None, 'nowhere', 'srn_body', 'pmh0', 5010, 'none.mdl', kind='blazer', detail=True)
+
+    def _check_closed_pieces(self, points, faces, pieces):
+        for part in pieces.values():
+            start = part['firstVertex']
+            end = start + part['vertices']
+            tris = faces[(faces[:, 0] >= start) & (faces[:, 0] < end)]
+            self.assertEqual(len(tris), part['triangles'])
+            self.assertTrue(((tris >= start) & (tris < end)).all())
+            edges = np.stack((tris, np.roll(tris, -1, axis=1)), axis=-1).reshape(-1, 2)
+            directed = set(map(tuple, edges))
+            self.assertEqual(len(directed), len(edges))
+            self.assertEqual(directed, {(b, a) for a, b in directed})
+            a, b, c = points[tris].transpose(1, 0, 2)
+            normals = np.cross(b - a, c - a)
+            self.assertTrue((np.linalg.norm(normals, axis=1) > 1e-10).all())
+            self.assertGreater(np.sum(normals * a), 0.)
+
+    def test_puffer_detail_follows_the_front_and_binds_both_halves_of_the_pull(self):
+        from . import puffer
+        v, f = tube(rings=14, around=48, radius=0.26, height=0.71)
+        v[:, 2] -= 0.22
+        weights = np.column_stack((0.5 - v[:, 2], 0.5 + v[:, 2]))
+        for opened in (False, True):
+            shell = f[~(f % 48 == 12).any(axis=1)] if opened else f
+            edge = np.full(len(v), np.inf)
+            if opened:
+                edge[np.isin(np.arange(len(v)) % 48, [11, 13])] = 0.
+            marks = dict(torso=np.zeros(3), arm=np.zeros(len(v)), edge=edge, open=opened,
+                         lining=np.zeros(len(v), bool), hidden=np.zeros(len(v), bool))
+            points, faces, skin, extended, detail = puffer.attach(v, shell, weights, marks)
+            pieces = detail['pieces']
+            tapes = {'leftTape', 'rightTape'} if opened else {'zip'}
+            self.assertEqual(set(pieces), tapes | {'leftPocket', 'rightPocket', 'slider', 'pull'})
+            for before, after in [(v, points), (shell, faces), (weights, skin), (edge, extended['edge'])]:
+                np.testing.assert_array_equal(after[:len(before)], before)
+            self.assertLessEqual(len(faces) - len(shell), 15000 - 11558)
+            np.testing.assert_allclose(skin.sum(axis=1), 1.)
+            self.assertTrue((skin >= 0).all())
+            self._check_closed_pieces(points, faces, pieces)
+            for name, part in pieces.items():
+                lo = part['firstVertex']
+                hi = lo + part['vertices']
+                if name in ('slider', 'pull'):
+                    self.assertTrue((skin[lo:hi] == skin[pieces['slider']['firstVertex']]).all())
+                    self.assertEqual(points[lo:hi, 2].mean() < 0, opened)
+                if name in tapes:
+                    self.assertAlmostEqual(points[lo:hi, 2].max(), 0.484)
+                    self.assertAlmostEqual(points[lo:hi, 2].min(), -0.215)
+                    x = points[lo:hi, 0]
+                    if opened:
+                        self.assertTrue((x < 0).all() if name == 'leftTape' else (x > 0).all())
+                    else:
+                        self.assertAlmostEqual(x.max(), -x.min())
+
+    def test_closed_puffer_uses_the_outermost_crossing_of_a_folded_hem(self):
+        from . import trim
+        v = np.array([[x, y, z] for y in [0.13, 0.19] for z in [-0.22, 0.49] for x in [-0.1, 0.1]])
+        f = np.array([[0, 2, 1], [1, 2, 3], [4, 6, 5], [5, 6, 7]])
+        marks = dict(torso=np.zeros(3), arm=np.zeros(8), edge=np.full(8, np.inf), open=False,
+                     lining=np.zeros(8, bool), hidden=np.zeros(8, bool))
+        front = trim.Front(v, f, np.repeat(np.eye(2), 4, axis=0), marks)
+        section, weights = front.row(-1, 0., [0., 0.004, 0.015])
+        np.testing.assert_allclose(section[:, 0], [0., -0.004, -0.015], atol=1e-12)
+        np.testing.assert_allclose(section[:, 1], 0.19)
+        np.testing.assert_allclose(weights[:, 1], 1.)
+
+    def test_puffer_metal_moves_from_the_shell_to_the_zip_and_pull(self):
+        from . import puffer
+        points = np.tile([0., 0.2, 0.23], (5, 1))
+        marks = {key: np.ones(5) for key in ('hem', 'collar', 'cuff', 'body', 'sleeve')}
+        marks.update(torso=np.zeros(3), open=False, arm=np.zeros(5), lining=np.zeros(5), scale=1.,
+                     trim=np.array([0., puffer.TAPE, puffer.TAPE, puffer.WELT, puffer.HARDWARE]),
+                     border=np.array([0., -0.002, 0.012, 0., 0.]))
+        _, layer, _, rough = jacket.paint(points, np.zeros_like(points), marks, wear=0.)
+        cloth, metal = export.LAYERS['cloth1'], export.LAYERS['metal1']
+        self.assertEqual(layer.tolist(), [cloth, metal, cloth, cloth, metal])
+        self.assertLess(rough[-1], rough[0])
+
+    def test_collar_bridges_overlapping_front_and_nape_without_reversing(self):
+        from . import blazer
+        # Each front climbs to row eight. The first radial section dips behind it.
+        path = np.r_[np.arange(9), 6, 8, 10, 12, 13, 14, 15].astype(float)
+        rows = np.repeat(np.r_[path, path[::-1]][:, None, None], 6, axis=1)
+        blazer.join_collar(rows, 9)
+        for side in (rows, rows[::-1]):
+            np.testing.assert_array_equal(side[:7, 0, 0], path[:7])
+            self.assertTrue((np.diff(side[:16], axis=0) > 0).all())
+            np.testing.assert_array_equal(side[13:16, 0, 0], path[13:])
+
+    def test_detail_preserves_the_fitted_robe_and_adds_closed_weighted_pieces(self):
+        from . import blazer
+        v, f = tube(height=0.69)
+        v[:, 2] -= 0.2
+        f = f[~(f % 12 == 3).any(axis=1)]  # open the front between columns two and four
+        edge = np.where(np.isin(np.arange(len(v)) % 12, [2, 4]), 0., np.inf)
+        marks = dict(torso=np.zeros(3), arm=np.zeros(len(v)), edge=edge, open=True,
+                     lining=np.zeros(len(v), bool), hidden=np.zeros(len(v), bool))
+        weights = np.column_stack((0.5 - v[:, 2], 0.5 + v[:, 2]))
+        points, faces, skin, extended, detail = blazer.attach(
+            v, f, weights, marks, {'neck_g': np.eye(4)}, jacket.LAPEL, jacket.BUTTONS, jacket.FLAP)
+        for before, after in [(v, points), (f, faces), (weights, skin), (edge, extended['edge'])]:
+            np.testing.assert_array_equal(after[:len(before)], before)
+        np.testing.assert_array_equal(jacket.zip_line(v, f, marks), jacket.zip_line(points, faces, extended))
+        np.testing.assert_allclose(skin.sum(axis=1), 1.)
+        self.assertTrue((skin >= 0).all())
+        self.assertEqual(set(detail['pieces']), {'leftLapel', 'rightLapel', 'leftFlap', 'rightFlap', 'collar', 'button1', 'button2'})
+        self.assertLess(len(faces) - len(f), 3680)  # room left by pmh0's fitted robe
+        self._check_closed_pieces(points, faces, detail['pieces'])
+        for name, part in detail['pieces'].items():
+            start = part['firstVertex']
+            end = start + part['vertices']
+            if name.startswith('button'):
+                self.assertEqual(len(np.unique(skin[start:end], axis=0)), 1)
+
+    def test_a_jacket_is_of_a_kind_the_kit_builds(self):
+        self.assertEqual(set(jacket.KINDS), set(design.DEFAULTS['robe']))
+        with self.assertRaises(ValueError):
+            jacket.write(None, 'nowhere', 'srn_body', 'pmh0', 5010, 'none.mdl', folders=('stock',), kind='duster')
 
 
 if __name__ == '__main__':

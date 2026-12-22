@@ -37,6 +37,14 @@ DEFAULTS = {
             'stripe': {'below_neck': 0.215, 'width': 0.026, 'sleeve_from': 0.035},  # metres, or None
             'patch': 'right',  # a patch on that sleeve's outside, in the stripe's channel, or None
         },
+        # an office shirt (the office worker 5010): a smooth poplin, a pointed collar, a plain patch pocket without a flap,
+        # tucked in; no hood, stripe or patch. `tie`: a necktie worn on it, its knot `neat` at the collar or `loose`,
+        # drawn down under an open top button; its blade ends at the waistband (the chest is rigid on the torso: a blade
+        # past the waist would cut through the trousers when the body bends). None: no tie.
+        'dress shirt': {
+            'sleeve': {'to': 0.92, 'end': 'rolled'},
+            'collar': True, 'placket': True, 'pocket': 'left', 'neck': 'buttoned', 'tie': 'loose',
+        },
     },
     'forearms': {
         'knit sleeves': {'from': 0.16, 'marks': True},  # of the forearm from the elbow: its top; its heat-band marks
@@ -48,9 +56,11 @@ DEFAULTS = {
     },
     'trousers': {
         'work trousers': {},
+        'dress trousers': {'crease': True},  # a fine wool, welt pockets behind, no rivets; `crease`: pressed down each leg's front and back
     },
     'feet': {
         'work boots': {},
+        'derby shoes': {},  # a low lace-up leather shoe on a slimmer last: a thin sole with a stepped heel, a plain rounded toe
     },
     'apron': {
         'bib apron': {'material': 'canvas', 'straps': 'neck', 'pockets': [], 'stripe': True, 'badge': True, 'bow': True, 'dirt': 0.45},
@@ -63,14 +73,18 @@ DEFAULTS = {
     },
     'neck': {
         'work cap': {},
+        'badge lanyard': {},  # the outfit's own badge lanyard (`armorkit.lanyard`), laid on its own shirt: the neck part of the outfit's number
     },
     'robe': {
         'puffer jacket': {'open': False},
+        # a suit jacket (the office worker 5010): single-breasted, notched lapels, two buttons, flap pockets, its collar
+        # laid flat under the shirt's; `open`: worn unbuttoned, the shirt and tie showing between its fronts
+        'blazer': {'open': True},
     },
 }
 # The settings that take one of a few values (a list setting: any of them, each once); the rest are numbers or flags.
 CHOICES = {
-    ('shirt', 'sleeve.end'): ('cuff', 'rolled'), ('shirt', 'neck'): ('buttoned', 'open'), ('shirt', 'pocket'): ('left', 'right', None), ('shirt', 'patch'): ('left', 'right', None),
+    ('shirt', 'sleeve.end'): ('cuff', 'rolled'), ('shirt', 'neck'): ('buttoned', 'open'), ('shirt', 'pocket'): ('left', 'right', None), ('shirt', 'patch'): ('left', 'right', None), ('shirt', 'tie'): ('neat', 'loose', None),
     ('apron', 'material'): ('canvas', 'leather'), ('apron', 'straps'): ('neck', 'crossback'), ('apron', 'pockets'): ('chest', 'hip'),
     ('belt', 'pieces'): ('reader', 'holder', 'bottles', 'towel', 'opener'),
 }
@@ -83,8 +97,9 @@ RANGES = {
 GARMENTS = tuple(DEFAULTS)
 OPTIONAL = ('apron', 'belt', 'neck')  # may be null: the outfit has none
 KINDS = {garment: tuple(kinds) for garment, kinds in DEFAULTS.items()}
-NULLABLE = ('stripe', 'patch', 'pocket')  # settings that may be null: there is none
-VARIANT_KEYS = {'name', 'number', 'dirt', 'coated', 'belt'}  # a belt-slot variant: the apron soiled, coated, or worn without the belt
+NULLABLE = ('stripe', 'patch', 'pocket', 'tie')  # settings that may be null: there is none
+VARIANT_KEYS = {'name', 'number', 'dirt', 'coated', 'belt', 'bag'}  # a belt-slot variant: the apron soiled, coated, or worn without the
+# belt; or, of an outfit without an apron, its belt with a shoulder bag (`bag`: the strap over the right shoulder, the bag on the right hip)
 
 
 def _typed(value, default, where):
@@ -186,8 +201,12 @@ def validate(document):
                 f'{model}.variants[{k}]: a variant has its name and number')
         unknown = sorted(set(variant) - VARIANT_KEYS)
         require(not unknown, f'{model}.variants[{k}]: no such setting {", ".join(unknown)}')
-        require(garments['apron'] is not None, f'{model}.variants[{k}]: a variant is of the apron, and the outfit has none')
-        settings = {'dirt': garments['apron']['dirt'], 'coated': False, 'belt': True}
+        bagged = variant.get('bag') is True
+        require(garments['apron'] is not None or bagged, f'{model}.variants[{k}]: a variant is of the apron or a shoulder bag\'s, and the outfit has no apron')
+        require(garments['apron'] is None or 'bag' not in variant, f'{model}.variants[{k}]: a shoulder bag is not worn over an apron')
+        require(not bagged or (garments['belt'] is not None and not set(variant) & {'dirt', 'coated', 'belt'}),
+                f'{model}.variants[{k}]: a shoulder bag is worn with the outfit\'s belt, and has no dirt, coating or belt setting')
+        settings = {'dirt': 0.0 if garments['apron'] is None else garments['apron']['dirt'], 'coated': False, 'belt': True, 'bag': False}
         for key in set(variant) & set(settings):
             _typed(variant[key], settings[key], f'{model}.variants[{k}].{key}')
         require(0.0 <= variant.get('dirt', 0.0) <= 1.0, f'{model}.variants[{k}].dirt: {variant.get("dirt")!r} is not 0-1')

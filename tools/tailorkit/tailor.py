@@ -30,10 +30,11 @@ import shutil
 from pathlib import Path
 
 import numpy as np
+import scipy.spatial
 
 from tools.robes import mesh_ops
 
-from tools.armorkit import bake, bodyskin, export, lanyard, measure, reduce, registry, seams, split, texture
+from tools.armorkit import bake, bodyskin, export, lanyard, logo, measure, reduce, registry, seams, split, texture
 from tools.armorkit import ends as shaping  # armorkit's end shaping; `bake.ends` is the seam gate
 from tools.armorkit.registry import require
 
@@ -63,6 +64,7 @@ FOOT_STRETCH = 30.0  # and a boot's: its shaft, under the trouser leg; the Human
 ROOM = 300  # triangles a part cut from the body keeps free under its budget (`bake.BUDGET`): a body part denser than that
 # is reduced first (`reduce.reduce`, its ends kept), as the Human female's pelvis is (8,132 against 5,800)
 DEEPER = 0.004  # metres an under end runs past the plane beyond the contract's overlap
+SET_IN = 3  # rounds a set-in sleeve's deepening eases in from where the chest hides it (`shirt`)
 BLEND = 0.06  # metres from a joint plane over which an end is brought to its envelope
 MARGIN = 0.004  # metres an over end stands outside the envelope and an under end inside it: a coarse end's section, read between its rings, lies up to a millimetre nearer
 SLEEVE = 0.45  # of the upper arm from the shoulder joint to the elbow: where a short sleeve's hem lies
@@ -85,7 +87,7 @@ TUCK = 0.004  # metres an under end is drawn back inside the part over it
 TUCK_ROUNDS = 12
 GRAIN = 0.0021  # metres of surface a cloth texel spans at most (`texture.TEXEL` is the generated outfits')
 SLOT_LIMIT = {'chest': 1024, 'bicep': 512, 'pelvis': 1024, 'leg': 1024, 'shin': 1024, 'foot': 512, 'fore': 512, 'hand': 512}  # texels a side of a part's cloth: a sleeve shares its texture with the arm's skin
-ROLES = ('shell', 'cuff', 'hem', 'dome', 'cap', 'collar', 'skin', 'sole', 'hood')  # appended only: the indices are kept
+ROLES = ('shell', 'cuff', 'hem', 'dome', 'cap', 'collar', 'skin', 'sole', 'hood', 'tie')  # appended only: the indices are kept
 HEM_SHADE = 0.9  # the shade the shirt's hem turns under at, past the waist, against its cloth's
 INSIDE_SHADE = 0.6  # what is seen only up a gap (domes, caps, a hem's underside) is drawn this much of its cloth's shade
 
@@ -237,9 +239,11 @@ def folded(points, centre, waist, folds=FOLDS, seed=3):
     return points
 
 
-def loops(vertices, faces):
+def loops(vertices, faces, touching=False):
     """The open edges of a surface as closed loops of vertex numbers, the points at one place being one, each running
-    the way its faces run it (the surface on its left seen from outside)."""
+    the way its faces run it (the surface on its left seen from outside). With `touching`, two loops may meet in a
+    point (two holes of a body's part that touch: the Elf female's pelvis without its lining, 2026-12-17), and each is
+    given alone, passing no point twice; without it such a point is refused."""
     faces = np.asarray(faces, int)
     place = mesh_ops.weld_ids(vertices, split.WELD)
     edges = np.concatenate([faces[:, [0, 1]], faces[:, [1, 2]], faces[:, [2, 0]]])
@@ -248,19 +252,24 @@ def loops(vertices, faces):
     single = counts[inverse.reshape(-1)] == 1
     onward = {}
     for (a, b), (raw, _) in zip(welded[single].tolist(), edges[single].tolist()):
-        require(a not in onward, 'A point of the surface has two open edges leaving it: it is no single sheet there')
-        onward[a] = (b, raw)
-    found, seen = [], set()
+        require(touching or a not in onward, 'A point of the surface has two open edges leaving it: it is no single sheet there')
+        onward.setdefault(a, []).append((b, raw))
+    found = []
     for start in list(onward):
-        if start in seen:
-            continue
-        loop, at = [], start
-        while at not in seen and at in onward:
-            seen.add(at)
-            at, raw = onward[at]
-            loop.append(raw)
-        require(at == start, 'An open edge of the surface does not come round to where it began')
-        found.append(np.array(loop))
+        while onward[start]:
+            path, loop, at = [start], [], start  # the places passed, and the vertex each edge taken leaves
+            while True:
+                require(onward.get(at), 'An open edge of the surface does not come round to where it began')
+                at, raw = onward[at].pop(0)
+                loop.append(raw)
+                if at not in path:
+                    path.append(at)
+                    continue
+                back = path.index(at)  # round to a place already passed: that much is a loop of its own
+                found.append(np.array(loop[back:]))
+                del path[back + 1:], loop[back:]
+                if not loop:
+                    break
     return found
 
 
@@ -433,13 +442,13 @@ def tucked(points, ways, mask, over, depth=TUCK, rounds=TUCK_ROUNDS):
     step = 0.003
     for _ in range(rounds):
         probe = points[mask] + depth * _unit(ways[mask])  # a point inside by `depth` stays inside with this much room
-        out = measure.winding(probe, *over) < 0.5
+        out = wound(probe, *over) < 0.5
         if not out.any():
             break
         index = np.flatnonzero(mask)[out]
         points[index] -= step * _unit(ways[index])
     probe = points[mask] + depth * _unit(ways[mask])
-    return points, int((measure.winding(probe, *over) < 0.5).sum())
+    return points, int((wound(probe, *over) < 0.5).sum())
 
 
 class Builder:
@@ -619,17 +628,44 @@ def collar(build, rim, reach, pivot, opened=False):
     return {'top': [round(float(tall.min()), 4), round(float(tall.max()), 4)], 'least off the neck': round(float((top_r - COLLAR_THICK - reach(angle, top)).min()), 4)}
 
 
+def wound(points, vertices, faces):
+    """The winding number of a body's part about each point (`measure.winding`: 1 inside, 0 outside), read of the whole
+    surface and of each of its pieces alone, the greatest of them. A part is a closed solid, and of one piece the two
+    are the same; the Human female's pelvis is two, its skin and a lining inside it turned inside out (2,538 of its
+    8,132 faces, body c8), and inside it the two cancel: nothing was read as inside her pelvis, so her shirt's waist
+    was never an end and her thighs' tops lay bare (the office worker, 2026-12-16; under an apron it was not seen)."""
+    vertices, faces = np.asarray(vertices, float), np.asarray(faces, int)
+    whole = measure.winding(points, vertices, faces)
+    labels, _ = mesh_ops.islands(vertices, faces, split.WELD)
+    if labels.max() == 0:
+        return whole
+    for label in range(labels.max() + 1):
+        whole = np.maximum(whole, measure.winding(points, vertices, faces[labels == label]))
+    return whole
+
+
+def unlined(vertices, faces):
+    """Per face of a body's part, whether it is of the part's skin: not of a piece turned inside out (one whose volume,
+    read by its faces' winding, is negative), the lining `wound` tells of. A garment cut from the lining too stood it
+    off inward as cloth: a third of the Human female's trousers' seat was lining, its edge a second, ragged hem."""
+    vertices, faces = np.asarray(vertices, float), np.asarray(faces, int)
+    labels, _ = mesh_ops.islands(vertices, faces, split.WELD)
+    a, b, c = (vertices[faces[:, k]] for k in range(3))
+    volume = np.bincount(labels, weights=np.einsum('ij,ij->i', a, np.cross(b, c)))
+    return volume[labels] > 0 if (volume > 0).any() else np.ones(len(faces), bool)
+
+
 def inside(part, neighbours):
     """Per face of a body part (a closed solid), whether its middle lies inside one of `neighbours`, the body's parts
     beside it: the part's cap at a joint, or its skin under a neighbour's overlap. The rest is what is seen."""
     middles = np.asarray(part['v'], float)[np.asarray(part['f'], int)].mean(axis=1)
     hidden = np.zeros(len(middles), bool)
     for vertices, faces in neighbours:
-        hidden |= measure.winding(middles, np.asarray(vertices, float), np.asarray(faces, int)) > 0.5
+        hidden |= wound(middles, np.asarray(vertices, float), np.asarray(faces, int)) > 0.5
     return hidden
 
 
-def shirt(bones, skin, own, contract, body, sleeve=SLEEVE, tier=TIER, hooded=True, sleeve_end='cuff', neck='buttoned'):
+def shirt(bones, skin, own, contract, body, sleeve=SLEEVE, tier=TIER, hooded=True, sleeve_end='cuff', neck='buttoned', set_in=False):
     """{'chest', 'bicepl', 'bicepr'}: the work shirt on one body, each part {'v', 'f', 'role'} in body space (an upper
     arm also the body's texture coordinates and normals on its skin, `skin_uv` and `skin_n`), and the measures of its
     making. `skin` is the body's parts (`measure.body`), `own` reads a part with its normals and textures
@@ -640,7 +676,10 @@ def shirt(bones, skin, own, contract, body, sleeve=SLEEVE, tier=TIER, hooded=Tru
     shoulder into the sleeve, and the upper arm's cap is its under end, rounded in inside the chest. Only the neck is
     opened, where the chest's skin comes out from under the body's neck, for the collar. `hooded`: the hoodie worn
     under it shows as its hood bunched round the neck and down the back (`hood`). `sleeve_end`: the sleeve's end, a cuff turned
-    up (`CUFF`) or a long sleeve rolled up (`ROLL`, thicker and taller)."""
+    up (`CUFF`) or a long sleeve rolled up (`ROLL`, thicker and taller). `set_in`: a sleeve's head is drawn on deeper
+    under the chest only where the body's chest hides it, and what is seen of it keeps the arm's own round top; without
+    it the whole head is stretched, which on the Human female (her arm's top 2.8 cm past the joint, 5.5 asked) stood
+    6 cm up in a point over the shirt's shoulder (user, 2026-12-16: "the female biceps have a sharp point at the top")."""
     made, notes = {}, {}
     part = lambda token: (np.asarray(skin[token][0], float), np.asarray(skin[token][1], int))
     chest = own('chest')
@@ -648,7 +687,7 @@ def shirt(bones, skin, own, contract, body, sleeve=SLEEVE, tier=TIER, hooded=Tru
     ways = smooth_ways(chest['v'], chest['f'], chest['n'])
     arms = np.zeros(len(chest['v']))  # how far into an upper arm each point lies: the chest is drawn in there
     for token in ('bicepl', 'bicepr'):
-        arms = np.maximum(arms, measure.winding(chest['v'], *part(token)))
+        arms = np.maximum(arms, wound(chest['v'], *part(token)))
     loose = LOOSE['chest'] + (SHOULDER_LOOSE - LOOSE['chest']) * np.clip(arms, 0.0, 1.0)
     shell = draped(chest['v'] + loose[:, None] * ways, chest['v'], ways, chest['f'], GAP['chest'])
     shell = untangled(shell, chest['v'], ways, chest['f'], GAP['chest'])
@@ -716,11 +755,19 @@ def shirt(bones, skin, own, contract, body, sleeve=SLEEVE, tier=TIER, hooded=Tru
         height_at = (sleeve_v - point) @ normal
         deepest = -float(height_at[np.unique(near)].min())
         wanted = float(seams.overlap(contract, 'shoulder', body, tier)) + DEEPER
+        hidden = wound(v, *part('chest')) > 0.5  # under the body's chest: under the shirt's chest too
         if deepest < wanted:
             stretch = np.where(height_at < 0, height_at * (wanted / deepest - 1.0), 0.0)
+            if set_in:  # only what is hidden, easing in over its neighbours
+                share = hidden.astype(float)
+                pairs = np.concatenate([near[:, [0, 1]], near[:, [1, 2]], near[:, [2, 0]]])
+                pairs = np.concatenate([pairs, pairs[:, ::-1]])
+                beside = np.maximum(np.bincount(pairs[:, 0], minlength=len(v)), 1)
+                for _ in range(SET_IN):
+                    share = np.minimum(share, np.bincount(pairs[:, 0], weights=share[pairs[:, 1]], minlength=len(v)) / beside)
+                stretch = stretch * share
             sleeve_v = sleeve_v + stretch[:, None] * normal
         sleeve_v = shaped(sleeve_v, point, normal, np.asarray(seams.envelope(contract, 'shoulder', body, tier, side)), under=True)
-        hidden = measure.winding(v, *part('chest')) > 0.5  # under the body's chest: under the shirt's chest too
         sleeve_v, out = tucked(sleeve_v, ways, np.isin(np.arange(len(v)), np.unique(near)) & hidden, over)
         cap = inside({'v': v, 'f': near}, [part('chest')])
         build = Builder()
@@ -740,6 +787,231 @@ def shirt(bones, skin, own, contract, body, sleeve=SLEEVE, tier=TIER, hooded=Tru
     return made, notes
 
 
+YOKE = (0.10, 0.06, 0.12, 0.03, 4)  # metres below a shoulder's joint its shape is read from; round the joint the chest is carried
+# out in full, and to where that eases off; the most a point is carried; the rounds what is carried is evened over
+
+
+YOKE_DOME = 12  # rounds a dome's points follow the yoke over them, and a turned face's points are eased at the most
+YOKE_ARM = (0.02, 0.02)  # metres under and over a shoulder joint's height between which a sleeve's head comes to be carried in full
+
+
+def _carried(part, lift, rounds):
+    """`part`'s shell carried out along its own normals, and what is carried laid even: (its points before, its faces,
+    their roles, each point's welded place, a point of each place, the places' points after, which places were
+    carried, each place's neighbours over the shell as pairs, how many each has). `lift(points, shell, normals)`
+    gives the shell's points to carry and the metres for each; the metres are evened over `rounds` first."""
+    v, f, role = np.array(part['v'], float), np.asarray(part['f'], int), np.asarray(part['role'])
+    shell_f = f[role == ROLES.index('shell')]
+    shell = np.unique(shell_f)
+    place = mesh_ops.weld_ids(v, split.WELD)
+    count = int(place.max()) + 1
+    normals = np.zeros((count, 3))
+    across = np.cross(v[shell_f[:, 1]] - v[shell_f[:, 0]], v[shell_f[:, 2]] - v[shell_f[:, 0]])
+    for corner in range(3):
+        np.add.at(normals, place[shell_f[:, corner]], across)
+    normals = _unit(normals)[place]
+    need = np.zeros(count)
+    for ids, metres in lift(v, shell, normals):
+        np.maximum.at(need, place[ids], metres)
+    ends = np.unique(np.concatenate([place[shell_f[:, [0, 1]]], place[shell_f[:, [1, 2]]], place[shell_f[:, [2, 0]]]]), axis=0)
+    ends = np.concatenate([ends, ends[:, ::-1]])
+    shares = np.maximum(np.bincount(ends[:, 0], minlength=count), 1)
+    field, on = need.copy(), need > 0
+    for _ in range(rounds):
+        field[on] = ((field + np.bincount(ends[:, 0], weights=field[ends[:, 1]], minlength=count) / shares) / 2)[on]
+    first = np.zeros(count, int)
+    first[place[::-1]] = np.arange(len(place))[::-1]
+    at = (v + field[place][:, None] * normals * np.isin(np.arange(len(v)), shell)[:, None])[first]
+    for _ in range(rounds):  # each point half way to the middle of its neighbours on the shell
+        middle = np.stack([np.bincount(ends[:, 0], weights=at[ends[:, 1], k], minlength=count) for k in range(3)], axis=1) / shares[:, None]
+        at[on] = ((at + middle) / 2)[on]
+    return v, f, role, place, first, at, on
+
+
+def _unturned(v, faces, place, at, free):
+    """How many welded points are still of a face turned over, after the points of each such face (those `free` to go)
+    went half way to their neighbours' middle, `YOKE_DOME` times at the most; `at` is changed in place."""
+    count = len(at)
+    links = np.unique(np.concatenate([place[faces[:, [0, 1]]], place[faces[:, [1, 2]]], place[faces[:, [2, 0]]]]), axis=0)
+    links = np.concatenate([links, links[:, ::-1]])
+    beside = np.maximum(np.bincount(links[:, 0], minlength=count), 1)[:, None]
+    was = _unit(np.cross(v[faces[:, 1]] - v[faces[:, 0]], v[faces[:, 2]] - v[faces[:, 0]]))
+    turned = np.zeros(count, bool)
+    for _ in range(YOKE_DOME):
+        now = np.cross(at[place[faces[:, 1]]] - at[place[faces[:, 0]]], at[place[faces[:, 2]]] - at[place[faces[:, 0]]])
+        turned = np.zeros(count, bool)
+        turned[place[faces[(_unit(now) * was).sum(axis=1) < 0.2]]] = True
+        turned &= free
+        if not turned.any():
+            break
+        middle = np.stack([np.bincount(links[:, 0], weights=at[links[:, 1], k], minlength=count) for k in range(3)], axis=1) / beside
+        at[turned] = ((at + middle) / 2)[turned]
+    return int(turned.sum())
+
+
+def _short_of(points, normals, planes, offsets):
+    """Metres from each of `points` along its normal to the hull `planes @ x <= offsets`; 0 where it never meets it."""
+    along = normals @ planes.T
+    room = np.where(along > 1e-6, (offsets[None, :] - points @ planes.T) / np.where(along > 1e-6, along, 1.0), np.inf).min(axis=1)
+    return np.clip(np.where(np.isfinite(room), room, 0.0), 0.0, None)
+
+
+def yoked(chest, sleeves, bones, yoke=YOKE):
+    """`chest` and `sleeves` ({side: the sleeve's part}; all changed in place) with a dress shirt's shoulders carried
+    out over its sleeves' heads: {side: (the chest's points carried, the most in metres, the sleeve's points carried,
+    the most), 'turned': the points left of a face turned over}. The body's chest and upper arm meet in a notch, the
+    arm's top a ball beside it, and a shirt cut from them part by part keeps the notch: the sleeve's head then reads
+    as a puffed sleeve (user, 2026-12-16: "fix the puffed shoulders too"). Round each shoulder the chest's cloth is
+    carried out along its own normals to the surface stretched over the chest and the sleeve's head together (their
+    convex hull, above `yoke[0]` under the joint), in full within `yoke[1]` of the joint and easing off to `yoke[2]`;
+    then the sleeve's head, where the chest does not hide it and above `YOKE_ARM` round the joint's height (its
+    underarm stays the arm's), is carried out to the same surface: the shoulder's line then runs from the collar onto
+    the sleeve, as a yoke's does. Carrying the chest alone filled the Human female's notch and left most of the
+    male's, his arm's ball standing 7 cm over the joint (client, 2026-12-16)."""
+    below, full, ease, most, rounds = yoke
+    notes, hulls = {}, {}
+
+    def chest_lift(v, shell, normals):
+        for side, sleeve in sleeves.items():
+            pivot = np.asarray(seams.plane(bones, 'shoulder', side)[0], float)
+            head = np.asarray(sleeve['v'], float)[np.unique(np.asarray(sleeve['f'], int)[np.asarray(sleeve['role']) == ROLES.index('shell')])]
+            head = head[head[:, 2] > pivot[2] - below]
+            mine = shell[(np.linalg.norm(v[shell] - pivot, axis=1) < ease) & (v[shell][:, 2] > pivot[2] - below)]
+            if len(mine) < 4 or len(head) < 4:
+                continue
+            hull = scipy.spatial.ConvexHull(np.concatenate([v[mine], head]))
+            hulls[side] = (pivot, hull.equations[:, :3], -hull.equations[:, 3])  # planes @ x <= offsets inside it
+            t = np.clip((np.linalg.norm(v[mine] - pivot, axis=1) - full) / (ease - full), 0.0, 1.0)
+            carried = np.clip(_short_of(v[mine], normals[mine], *hulls[side][1:]), 0.0, most) * (1.0 - t * t * (3 - 2 * t))
+            notes[side] = (int((carried > 0.001).sum()), round(float(carried.max()), 4))
+            yield mine, carried
+
+    v, f, role, place, first, at, on = _carried(chest, chest_lift, rounds)
+    # the domes under what was carried go with it, each point as its neighbours went: left behind, a dome's faces under
+    # the yoke's edge turned to face down, and from above the client drew through them (pmh0 walking, 2026-12-16)
+    closing = f[np.isin(role, (ROLES.index('shell'), ROLES.index('dome')))]
+    links = np.unique(np.concatenate([place[closing[:, [0, 1]]], place[closing[:, [1, 2]]], place[closing[:, [2, 0]]]]), axis=0)
+    links = np.concatenate([links, links[:, ::-1]])
+    beside = np.maximum(np.bincount(links[:, 0], minlength=len(at)), 1)[:, None]
+    went = at - v[first]
+    under = np.zeros(len(at), bool)
+    under[place[f[role == ROLES.index('dome')]]] = True
+    under[place[f[role == ROLES.index('shell')]]] = False
+    for _ in range(YOKE_DOME):
+        went[under] = (np.stack([np.bincount(links[:, 0], weights=went[links[:, 1], k], minlength=len(at)) for k in range(3)], axis=1) / beside)[under]
+    at[under] += went[under]
+    notes['turned'] = _unturned(v, closing, place, at, on | under)  # and no face of it is left turned over
+    moved = np.unique(closing)
+    v[moved] = at[place][moved]
+    chest['v'] = v
+    chest_f = np.asarray(chest['f'], int)
+    for side, sleeve in sleeves.items():
+        if side not in hulls:
+            continue
+        pivot, planes, offsets = hulls[side]
+
+        def sleeve_lift(points, shell, normals):
+            head = shell[points[shell][:, 2] > pivot[2] - YOKE_ARM[0]]
+            head = head[wound(points[head], v, chest_f) < 0.5]
+            t = np.clip((points[head][:, 2] - pivot[2] + YOKE_ARM[0]) / (YOKE_ARM[0] + YOKE_ARM[1]), 0.0, 1.0)
+            carried = np.clip(_short_of(points[head], normals[head], planes, offsets), 0.0, most) * t * t * (3 - 2 * t)
+            notes[side] = notes[side] + (int((carried > 0.001).sum()), round(float(carried.max()), 4) if len(carried) else 0.0)
+            yield head, carried
+
+        sv, sf, srole, splace, _, sat, son = _carried(sleeve, sleeve_lift, rounds)
+        shell_f = sf[srole == ROLES.index('shell')]
+        notes['turned'] += _unturned(sv, shell_f, splace, sat, son)
+        moved = np.unique(shell_f)
+        moved = moved[son[splace[moved]]]
+        sv[moved] = sat[splace][moved]
+        sleeve['v'] = sv
+    return notes
+
+
+def throat_of(chest, marks):
+    """The height of the neckline's front on a built chest: the lowest point of its collar before the neck, within
+    1.5 cm of the front's middle."""
+    v, f = np.asarray(chest['v'], float), np.asarray(chest['f'], int)
+    mine = v[np.unique(f[np.asarray(chest['role']) == ROLES.index('collar')])]
+    near = mine[(np.abs(mine[:, 0] - marks['x']) < 0.015) & (mine[:, 1] > marks['neck'][1])]
+    require(len(near), 'The collar has no front to hang a tie from')
+    return float(near[:, 2].min())
+
+
+def _tube(build, rings, top, bottom, role):
+    """A closed solid of `role` on `build`: `rings` (each the same count of points, run the same way round) joined in
+    turn, closed by a fan to the point `top` over the first and to `bottom` under the last, wound to face out."""
+    v = np.concatenate(build.v) if build.v else np.zeros((0, 3))
+    start = len(v)
+    numbered = [build.add_points(ring) for ring in rings]
+    poles = build.add_points([top, bottom])
+    n = len(numbered[0])
+    k = np.arange(n)
+    j = (k + 1) % n
+    faces = []
+    for a, b in zip(numbered[:-1], numbered[1:]):
+        faces += [np.column_stack([a[k], a[j], b[j]]), np.column_stack([a[k], b[j], b[k]])]
+    faces += [np.column_stack([np.full(n, poles[0]), numbered[0][j], numbered[0][k]]),
+              np.column_stack([np.full(n, poles[1]), numbered[-1][k], numbered[-1][j]])]
+    faces = np.concatenate(faces)
+    points = np.concatenate(build.v)
+    a, b, c = (points[faces[:, i]] for i in range(3))
+    if np.einsum('ij,ij->i', a, np.cross(b, c)).sum() < 0:  # turned in: turned out
+        faces = faces[:, ::-1]
+    build.add_faces(faces, role)
+    return start
+
+
+def necktie(chest, marks, throat, knot='loose'):
+    """`chest` (a built shirt's chest, changed in place) with a necktie hung on its front, and the tie's mark
+    ({'knot': (top, bottom) heights, 'tip'}): a knot under the collar (`knot`: `neat` at it, or `loose`, drawn down
+    under an open top button) and a blade from it to `TIE['above']` over the waist's joint, widening to its point. The
+    blade lies `TIE['off']` off the shirt, read across its width from the front, and below a fullness it hangs clear of
+    the hollow under it as cloth does (`TIE['hang']`), never inside the shirt. Its faces are of the role `tie`: the seam
+    gate reads them as added to the part (`ADDED_ROLES`)."""
+    v, f, role = np.asarray(chest['v'], float), np.asarray(chest['f'], int), np.asarray(chest['role'])
+    shirt_faces = f[np.isin(role, [ROLES.index(name) for name in ('shell', 'collar')])]
+    x0, far = marks['x'], float(v[:, 1].max()) + 0.2
+    wide_k, narrow_k, tall_k, out_k = TIE['knot']
+    top = throat - TIE[knot]
+    under = top - tall_k
+    tip = float(marks['waist'][2]) + TIE['above']
+    widest = tip + TIE['point']
+    require(widest < under - 0.05, 'The chest is too short for a tie')
+    heights = np.concatenate([[top, under], np.linspace(under, widest, TIE['rows'])[1:], [tip]])
+    half = np.concatenate([[wide_k / 2, narrow_k / 2], np.linspace(TIE['narrow'] / 2, TIE['wide'] / 2, TIE['rows'])[1:], [0.004]])
+    across = np.array([-1.0, -0.5, 0.0, 0.5, 1.0])
+    origins = np.stack([x0 + across[None, :] * half[:, None], np.full((len(heights), len(across)), far),
+                        np.broadcast_to(heights[:, None], (len(heights), len(across)))], axis=2).reshape(-1, 3)
+    distance, _ = lanyard.hits(origins, np.tile([0.0, -1.0, 0.0], (len(origins), 1)), v, shirt_faces)
+    found = (far - distance).reshape(len(heights), len(across))
+    require(np.isfinite(found).any(axis=1).all(), 'No shirt under the tie at some height')
+    surface = np.nanmax(np.where(np.isfinite(found), found, -np.inf), axis=1)  # the blade bridges across its width
+    held = np.maximum.accumulate(surface)  # from the knot down: below a fullness it hangs
+    lie = surface + TIE['off'] + np.minimum(TIE['hang'][0] * (held - surface), TIE['hang'][1])
+    for _ in range(2):  # evened down its length, never back into the shirt
+        lie[1:-1] = np.maximum((lie[:-2] + 2 * lie[1:-1] + lie[2:]) / 4, surface[1:-1] + TIE['off'])
+    build = Builder()
+    build.add_points(v)
+    build.add_faces(f[role == 0], ROLES[0])  # placeholders: only the new faces are read back
+    before = len(f[role == 0])
+
+    def ring(k, out=0.0):  # round one height: the back's two corners, then the front from one edge over the ridge to the other
+        z, w, y = heights[k], half[k], lie[k] + out
+        front = [(x0 + u * w, y + TIE['thick'] + TIE['ridge'] * (1 - abs(u)), z) for u in across]
+        return np.array([(x0 + w, lie[k] - TIE['off'] * 0.5, z), (x0 - w, lie[k] - TIE['off'] * 0.5, z)] + front)
+    # the knot: its top and bottom, standing out; then the blade from under it to its widest, and its point
+    knot_rings = [ring(0, out_k), ring(1, out_k * 0.8)]
+    _tube(build, knot_rings, knot_rings[0].mean(axis=0), knot_rings[1].mean(axis=0), 'tie')
+    blade = [ring(k) for k in range(1, len(heights) - 1)]
+    _tube(build, blade, blade[0].mean(axis=0), np.array([x0, lie[-1] + TIE['thick'] / 2, tip]), 'tie')
+    new_v, new_f, new_role = build.mesh()
+    chest['v'] = new_v
+    chest['f'] = np.concatenate([f, new_f[before:]])
+    chest['role'] = np.concatenate([role, new_role[before:]])
+    return {'knot': (float(top), float(under)), 'tip': tip, 'faces': int(len(new_f) - before)}
+
+
 # --- The textures: the shirt's details drawn from where each texel lies on the body ---
 
 SHADE = 168  # the cloth's even shade (`texture.MIDDLE` is the generated outfits' middle lightness)
@@ -751,6 +1023,20 @@ RELIEF_SIDE = 512
 ROUGH = 0.85  # the cloth's roughness
 STITCH = 0.004  # metres from one stitch to the next
 SHIRT = design.DEFAULTS['shirt']['work shirt']  # a shirt's settings where no design gives them (`paint`'s `marks['shirt']`)
+POPLIN = 0.45  # a dress shirt's weave against a work shirt's twill: smoother in the relief, evener in the shade
+POCKET_HEM = 0.014  # metres a dress shirt's pocket is turned down at its top
+LEAF = (0.005, 0.046, 0.060, 0.092, 0.035)  # a pointed collar's leaf on the chest: metres out from the front's middle its
+# inner edge starts at the neckline, its point lies (out, and down from the neckline's front), and its outer edge ends
+# (out, and up from the neckline's front, where the neckline has risen round the neck)
+EVEN = 0.4  # how much of its shading a cloth drawn low on the neutral row keeps: that row runs a grey a shade, 2.5 times the dark rows'
+TIE_SHADE = 46  # a necktie's even shade, in the second cloth: low, so a grey row (cloth 60, the one neutral ramp) reads near black on it
+TIE = {'narrow': 0.034, 'wide': 0.074, 'point': 0.042, 'above': 0.024, 'off': 0.0035, 'thick': 0.003, 'ridge': 0.0015,
+       'knot': (0.044, 0.030, 0.036, 0.010), 'neat': 0.004, 'loose': 0.030, 'hang': (0.5, 0.012), 'rows': 13}
+# metres: the blade's width under the knot and at its widest, its point's length, how far above the waist's joint its
+# tip ends (the chest is rigid on the torso: past the waist it would cut into the trousers as the body bends), how
+# far it lies off the shirt, its thickness and its middle's ridge; the knot's width at its top and bottom, its height
+# and how far it stands off the shirt; how far below the neckline's front a neat knot's top and a loose one's lie;
+# below a fullness (the chest) the blade hangs clear of the shirt by this share of the hollow, this far at the most
 PATCH = (0.07, 0.05, 0.035)  # metres: the right sleeve's patch, its top down from the shoulder, its height and half width
 PLACKET = 0.017  # metres either side of the front's middle the button strip spans
 BUTTON = 0.0062  # metres: a button's radius
@@ -769,12 +1055,19 @@ def landmarks(bones):
 
 def texels(vertices, faces, uvs, size, values=None):
     """(covered, points, face, value): per texel of a laid-out part whether a face covers it, where on the part it
-    lies, the face that covers it and `values` (one per vertex, or None) read there."""
+    lies, the face that covers it and `values` read there. Pass a single scalar field (one value per vertex),
+    a dictionary of fields sharing this layout, or None."""
     owner, weight = texture.raster(uvs, faces, size)
     covered = owner >= 0
     corners = np.asarray(faces, int)[np.maximum(owner, 0)]
     points = (weight[..., None] * np.asarray(vertices, float)[corners]).sum(axis=2)
-    value = None if values is None else (weight * np.asarray(values, float)[corners]).sum(axis=2)
+    def read(field):
+        return (weight * np.asarray(field, float)[corners]).sum(axis=2)
+
+    if isinstance(values, dict):
+        value = {key: read(field) for key, field in values.items()}
+    else:
+        value = None if values is None else read(values)
     return covered, points, owner, value
 
 
@@ -907,10 +1200,13 @@ def paint(token, points, roles, normals, marks, wear=0.5, hem=None, opened=None)
     height = np.zeros(len(points))
     x, y, z = points[:, 0] - marks['x'], points[:, 1] - marks['y'], points[:, 2]
     front = normals[:, 1] > 0.25
+    cut = marks.get('shirt', SHIRT)  # the design's shirt (`design`): its placket, pocket, stripe and patch
+    dress = cut.get('kind') == 'dress shirt'  # an office shirt: a smooth poplin, a pointed collar, a pocket without a flap
+    weave = POPLIN if dress else 1.0
     # the cloth: a fine twill in the relief, heathered threads in the shade
-    height += 0.00011 * np.sin(2 * np.pi * (points @ np.array([0.7, 0.0, 0.7])) / 0.0021)
-    height += 0.00005 * np.sin(2 * np.pi * (points @ np.array([0.7, 0.0, -0.7])) / 0.0009)
-    shade += 9 * (texture.grain(points, 0.0013, seed=17) - 0.5) + 7 * (texture.grain(points * np.array([1.0, 1.0, 0.12]), 0.0016, seed=19) - 0.5)
+    height += weave * 0.00011 * np.sin(2 * np.pi * (points @ np.array([0.7, 0.0, 0.7])) / 0.0021)
+    height += weave * 0.00005 * np.sin(2 * np.pi * (points @ np.array([0.7, 0.0, -0.7])) / 0.0009)
+    shade += weave * (9 * (texture.grain(points, 0.0013, seed=17) - 0.5) + 7 * (texture.grain(points * np.array([1.0, 1.0, 0.12]), 0.0016, seed=19) - 0.5))
     fold = folds(token, points, normals, marks, None if hem is None else hem[:2])
     height += fold
     shade += FOLD_SHADE * (fold / 0.0034 - 0.35)
@@ -920,8 +1216,8 @@ def paint(token, points, roles, normals, marks, wear=0.5, hem=None, opened=None)
     stripe = np.zeros(len(points), bool)  # the second cloth
     snap = np.zeros(len(points), bool)  # the first metal
     hooded = role('hood')
-    cut = marks.get('shirt', SHIRT)  # the design's shirt (`design`): its placket, pocket, stripe and patch
-    band_at = None if cut['stripe'] is None else (cut['stripe']['below_neck'], cut['stripe']['width'], cut['stripe']['sleeve_from'])
+    tie = role('tie')
+    band_at = None if cut.get('stripe') is None else (cut['stripe']['below_neck'], cut['stripe']['width'], cut['stripe']['sleeve_from'])
     if token == 'chest':
         below = marks['neck'][2] - z  # metres down from the neck's plane
         tall = marks['tall']
@@ -963,13 +1259,20 @@ def paint(token, points, roles, normals, marks, wear=0.5, hem=None, opened=None)
         shade -= SEAM_LINE * (front & (_band(np.abs(x - px) - pw / 2, 0.0004) > 0) & inside_z | front & (_band(below - bottom, 0.0004) > 0) & inside_x)
         shade -= STITCHED * front * (inside_z & (_stitches(np.abs(x - px) - (pw / 2 - 0.004), z) > 0) | inside_x & (_stitches(below - (bottom - 0.004), x) > 0))
         flap_end = top + flap
-        under_flap = pocket & (below < flap_end)
-        trim |= front & inside_x & (below > top) & (below < flap_end)
-        height += 0.0008 * under_flap * _smooth(flap_end, flap_end - 0.003, below)
-        shade -= 40 * (front & inside_x & (below > flap_end)) * (1 - _smooth(0.0, 0.007, below - flap_end))
-        shade -= SEAM_LINE * (front & inside_x & (_band(below - flap_end, 0.0005) > 0))
-        shade -= STITCHED * (front & inside_x & (_stitches(below - (top + 0.004), x) > 0) & (below < flap_end))
-        shade -= STITCHED * (front & inside_x & (_stitches(below - (flap_end - 0.004), x) > 0))
+        if dress:  # no flap: the pocket's top turned down in a hem, stitched below it, the opening's shade above
+            hemmed = front & inside_x & (cut['pocket'] is not None)
+            trim |= pocket & (below < top + POCKET_HEM)
+            shade -= SEAM_LINE * hemmed * _band(below - top, 0.0005)
+            shade -= STITCHED * hemmed * (_stitches(below - (top + POCKET_HEM), x) > 0)
+            shade -= 16 * hemmed * (below < top) * (1 - _smooth(0.0, 0.004, top - below))
+        else:
+            under_flap = pocket & (below < flap_end)
+            trim |= front & inside_x & (below > top) & (below < flap_end)
+            height += 0.0008 * under_flap * _smooth(flap_end, flap_end - 0.003, below)
+            shade -= 40 * (front & inside_x & (below > flap_end)) * (1 - _smooth(0.0, 0.007, below - flap_end))
+            shade -= SEAM_LINE * (front & inside_x & (_band(below - flap_end, 0.0005) > 0))
+            shade -= STITCHED * (front & inside_x & (_stitches(below - (top + 0.004), x) > 0) & (below < flap_end))
+            shade -= STITCHED * (front & inside_x & (_stitches(below - (flap_end - 0.004), x) > 0))
         # side and shoulder seams: where the front meets the back, a soft ridge with its fold's shade and a stitch beside it
         sides = np.abs(x) > 0.08
         seam = _ridge(y, 0.0025) * sides
@@ -985,6 +1288,20 @@ def paint(token, points, roles, normals, marks, wear=0.5, hem=None, opened=None)
         trim |= collar
         shade = np.where(collar, shade - 4, shade)
         shade -= STITCHED * collar * _stitches(z - marks['neck'][2], x)
+        if dress and 'throat' in marks:  # a pointed collar's leaves, laid down on the chest either side of the front's middle
+            down = marks['throat'] - z  # metres below the neckline's front
+            away = np.abs(x)
+            low = np.where(away < LEAF[1], LEAF[2] * (away - LEAF[0]) / (LEAF[1] - LEAF[0]),
+                           LEAF[2] - (LEAF[2] + LEAF[4]) * (away - LEAF[1]) / (LEAF[3] - LEAF[1]))  # the leaf's lower edge, by how far out
+            into = low - down  # above zero: on the leaf
+            leaf = throat & role('shell') & (away > LEAF[0]) & (away < LEAF[3]) & (into > 0)
+            trim |= leaf
+            height += 0.0014 * leaf * _smooth(0.0, 0.002, into)
+            shade -= STITCHED * leaf * _stitches(into - 0.005, x + z)
+            shade += 9 * leaf
+            shade -= SEAM_LINE * 1.5 * leaf * _band(into, 0.0006)
+            beside = throat & role('shell') & ~leaf & (away > LEAF[0] - 0.01) & (away < LEAF[3]) & (into > -0.014)
+            shade -= 46 * beside * (1 - _smooth(0.0, 0.014, -into))  # the leaf's shade on the shirt under its edge
         grime += 0.35 * (1 - _smooth(-0.02, 0.05, -waist))  # the waistband (more read as a dark band over the belt, 2026-12-05)
         for arm in marks['arms']:
             grime += 0.7 * (1 - _smooth(0.02, 0.09, np.linalg.norm((points - (arm - np.array([0, 0, 0.05]))) * np.array([1.6, 1.0, 1.0]), axis=1)))
@@ -1020,7 +1337,7 @@ def paint(token, points, roles, normals, marks, wear=0.5, hem=None, opened=None)
             from_shoulder = (points - start) @ along
             if band_at is not None:
                 stripe |= (from_shoulder > band_at[2]) & (from_shoulder < band_at[2] + band_at[1])
-            if cut['patch'] is not None and token.endswith(cut['patch'][0]):
+            if cut.get('patch') is not None and token.endswith(cut['patch'][0]):
                 outside = (points[:, 0] - start[0]) * (1.0 if token.endswith('r') else -1.0)  # +x is the wearer's right
                 spot = (from_shoulder > PATCH[0]) & (from_shoulder < PATCH[0] + PATCH[1]) & (outside > 0.0) & (np.abs(points[:, 1] - start[1]) < PATCH[2])
                 stripe |= spot
@@ -1028,6 +1345,17 @@ def paint(token, points, roles, normals, marks, wear=0.5, hem=None, opened=None)
         trim |= (cuff if cut['sleeve']['end'] == 'cuff' else False) | role('hem')  # a rolled sleeve is the shirt's own cloth
         shade = np.where(cuff, shade - 5, shade)
         grime += 0.4 * np.clip(-normals[:, 2], 0.0, 1.0)
+    if tie.any():  # a necktie: a woven silk, its ribs running across it on the slant, its knot's wraps
+        knot = marks['tie']['knot']  # (top, bottom) heights
+        ribs = np.sin(2 * np.pi * (x + z) / 0.0017)
+        shade = np.where(tie, TIE_SHADE + 5 * ribs + 6 * (texture.grain(points, 0.004, seed=41) - 0.5), shade)
+        height = np.where(tie, 0.00007 * ribs, height)
+        on_knot = tie & (z > knot[1]) & (normals[:, 1] > 0.2)
+        wrap = (z - knot[1]) - 0.45 * (knot[0] - knot[1]) + 0.55 * x  # the last wrap across the knot's front, on the slant
+        shade -= SEAM_LINE * 1.5 * on_knot * _band(wrap, 0.0007)
+        height += 0.0008 * on_knot * (wrap > 0)
+        shade -= 22 * tie * (z < knot[1]) * (1 - _smooth(0.0, 0.012, knot[1] - z))  # the knot's shade on the blade under it
+        grime = np.where(tie, 0.0, grime)
     shade = np.where(role('hem'), shade * INSIDE_SHADE, shade)  # a sleeve's top (`cap`) shows with the arm raised: it is cloth
     if opened is not None:
         shade *= 1.0 - AO_DARK * (1.0 - np.clip(opened, 0.0, 1.0))
@@ -1038,6 +1366,7 @@ def paint(token, points, roles, normals, marks, wear=0.5, hem=None, opened=None)
     shade -= wear * 26 * np.clip(grime, 0, 1) * (0.5 + texture.grain(points, 0.012, seed=37))
     layer = np.where(snap, export.LAYERS['metal1'], np.where(trim, export.LAYERS['leather1'], np.where(stripe, export.LAYERS['cloth2'], export.LAYERS['cloth1'])))
     layer = np.where(hooded, export.LAYERS['leather2'], layer)
+    layer = np.where(tie, export.LAYERS['cloth2'], layer)
     if token == 'chest' and cut['neck'] == 'open':  # the bare chest in the open neck: the body's own skin (`laid_part` copies its
         # shades in), its edges the shirt's fronts laid open, shaded where they turn, a thin chain hung across it
         edge = OPEN[0] * np.clip(1 - below / OPEN[1], 0, 1) ** 0.8 - np.abs(x)
@@ -1049,6 +1378,7 @@ def paint(token, points, roles, normals, marks, wear=0.5, hem=None, opened=None)
         layer = np.where(chain, export.LAYERS['metal1'], layer)
         shade = np.where(chain, 175 + 40 * (np.sin(2 * np.pi * x / 0.003) > 0), shade)
         height = np.where(bare, 0.0, height) + 0.0006 * chain
+    shade = np.where(tie, TIE_SHADE + EVEN * (shade - TIE_SHADE), shade)
     return np.clip(np.round(shade), texture.SHADES[0], texture.SHADES[1]).astype(int), layer, height
 
 
@@ -1102,7 +1432,7 @@ def normals_by_role(vertices, faces, roles, groups):
     return normals
 
 
-GROUPS = (('shell', 'cuff', 'dome', 'cap'), ('collar',), ('hem',), ('sole',), ('hood',))
+GROUPS = (('shell', 'cuff', 'dome', 'cap'), ('collar',), ('hem',), ('sole',), ('hood',), ('tie',))
 
 
 def kind_of(token):
@@ -1281,6 +1611,14 @@ def fitted(token, slot, side, bones, skin, own, contract, body, built, loose, ga
     tier = TIER if tier is None else tier
     part = own(token)
     v, f, n = np.asarray(part['v'], float), np.asarray(part['f'], int), np.asarray(part['n'], float)
+    skin_only = unlined(v, f)
+    if not skin_only.all():  # a garment is cut from the part's skin, not from a lining inside it as well
+        used, f = np.unique(f[skin_only], return_inverse=True)
+        v, n, f = v[used], n[used], f.reshape(-1, 3)
+        for loop in loops(v, f, touching=True):  # and where the lining met the skin, the skin is closed: each hole fanned from its middle
+            loop = np.asarray(loop, int)
+            f = np.concatenate([f, np.stack([np.roll(loop, -1), loop, np.full(len(loop), len(v))], axis=1)])
+            v, n = np.concatenate([v, v[loop].mean(axis=0)[None]]), np.concatenate([n, _unit(n[loop].mean(axis=0))[None]])
     budget = bake.BUDGET['chest' if slot == 'chest' else 'slot'] - ROOM
     if len(f) > budget:  # a dense body part thinned first, its ends as they are
         kept, f, _ = reduce.reduce(v, f, budget)
@@ -1327,7 +1665,7 @@ def fitted(token, slot, side, bones, skin, own, contract, body, built, loose, ga
             shell = shaped(shell, point, normal, ring, under=True, fade=BOOT_FADE if slot == 'foot' else None)
             if joint == 'knee':  # its top drawn out to the envelope, so no lip is seen under the thigh's hem (2026-12-05)
                 shell = flared(shell, point, normal, ring - KNEE_FLARE[0], KNEE_FLARE[1])
-            hidden = measure.winding(v, *body_part(other)) > 0.5
+            hidden = wound(v, *body_part(other)) > 0.5
             role[cap] = ROLES.index('cap')
             if other in built:
                 shell, out = tucked(shell, ways, hidden, (built[other]['v'], built[other]['f']))
@@ -1469,7 +1807,7 @@ def _toe(spread, main):
     return _unit(across * (1 - end)[:, None] + np.outer(np.sign(along) * end * 0.04, main))
 
 
-def trousers_and_shoes(bones, skin, own, contract, body, chest):
+def trousers_and_shoes(bones, skin, own, contract, body, chest, feet='work boots'):
     """{'pelvis', 'legl', 'legr', 'shinl', 'shinr', 'footl', 'footr'}: the work trousers and shoes on one body, cut from
     its parts, each brought to the contract at its joins and drawn back under what goes over it (the shirt's chest
     over the trousers at the waist, the trousers over the shoes at the ankles), and the notes of their making."""
@@ -1494,7 +1832,7 @@ def trousers_and_shoes(bones, skin, own, contract, body, chest):
         built[token] = made[token]
         token = 'foot' + side
         foot_v = np.asarray(own(token)['v'], float)
-        last = boot.Last(foot_v, float(foot_v[:, 2].min()) - GROUND, ankle=float(ankle[2]))  # a work boot on a last, not the foot's own shape (user, 2026-12-05), sized to the body's foot
+        last = boot.Last(foot_v, float(foot_v[:, 2].min()) - GROUND, ankle=float(ankle[2]), style=boot.STYLES[feet])  # a work boot on a last, not the foot's own shape (user, 2026-12-05), sized to the body's foot
         made[token], notes[token] = fitted(token, 'foot', side, bones, skin, own, contract, body, built, SHOE_LOOSE, SHOE_GAP,
                                            shape=boot.shape(last), bridge=SHOE_BRIDGE)
         built[token] = made[token]
@@ -1506,6 +1844,7 @@ def trousers_and_shoes(bones, skin, own, contract, body, chest):
         notes[token]['faces'] = int(len(shoe['f']))
         notes[token]['ground'] = round(last.ground, 4)
         notes[token]['size'], notes[token]['rise'] = round(last.size, 4), round(last.rise, 4)
+        notes[token]['slab'] = last.style('SLAB')
     return made, notes
 
 
@@ -1735,6 +2074,45 @@ def bridged(points, faces, chosen, low, high):
     return shell[place]
 
 
+THROWN = ((-0.04, 0.015), (-0.10, 0.03), 2, 12)  # (metres from the shoulders' height, the most a shirt's point falls there),
+# at the yoke and at the chest, between them in between; the rings round a thrown point evened with it, and the rounds
+
+
+def unthrown(cut, fallen, faces, shoulder, limits=THROWN):
+    """(points, how many were thrown): a shirt as it fell, with every point that moved further than cloth falls there
+    (`THROWN`: on the shoulders it lies on the body and hardly moves; the Human male's moves 1.2 cm at the most, 2.5 cm
+    below them) back where it was cut, and the points round it eased between it and the rest. The Human female's shirt
+    starts in and on her shoulders' tops (the c8 trapezius slope) and the fall threw it up to 6 cm, into spikes beside
+    the collar (the office worker, client, 2026-12-16); lifting it clear first, or holding it there, moved the spikes."""
+    cut, fallen, faces = np.asarray(cut, float), np.array(fallen, float), np.asarray(faces, int)
+    (high, least), (low, most), rings, rounds = limits
+    limit = np.interp(cut[:, 2] - shoulder, [low, high], [most, least])
+    place = mesh_ops.weld_ids(cut, split.WELD)
+    count = int(place.max()) + 1
+    thrown = np.zeros(count, bool)
+    thrown[place[(np.linalg.norm(fallen - cut, axis=1) > limit) & (cut[:, 2] - shoulder > low)]] = True
+    if not thrown.any():
+        return fallen, 0
+    first = np.zeros(count, int)
+    first[place[::-1]] = np.arange(len(place))[::-1]
+    ends = np.unique(np.concatenate([place[faces[:, [0, 1]]], place[faces[:, [1, 2]]], place[faces[:, [2, 0]]]]), axis=0)
+    ends = np.concatenate([ends, ends[:, ::-1]])
+    eased = thrown.copy()
+    for _ in range(rings):
+        eased[ends[eased[ends[:, 0]], 1]] = True
+    way = (fallen - cut)[first]
+    way[thrown] = 0.0
+    free = eased & ~thrown
+    shares = np.maximum(np.bincount(ends[:, 0], minlength=count), 1)[:, None]
+    for _ in range(rounds):  # the ring between: each point's move the mean of its neighbours'
+        total = np.zeros((count, 3))
+        np.add.at(total, ends[:, 0], way[ends[:, 1]])
+        way[free] = (total / shares)[free]
+    out = fallen.copy()
+    out[eased[place]] = (cut + way[place])[eased[place]]
+    return out, int(thrown.sum())
+
+
 def draped_parts(blender, made, bones, skin, rolled=False):
     """The garment parts of `made` named in `DRAPED` let fall as cloth in Blender (`drape`), each over the body's own
     part under it, in place: what moved, in metres at the most, by part. `rolled`: a sleeve's roll and hem are held as
@@ -1749,6 +2127,7 @@ def draped_parts(blender, made, bones, skin, rolled=False):
         slot, grow, kept, rest = DRAPED[stem]
         part = made[token]
         v = part['v']
+        collider = (np.asarray(skin[token][0], float), np.asarray(skin[token][1], int))
         if stem == 'chest':  # the shirt wrapped round the trunk's hollows first: no muscle shows through cloth
             waist = float(np.asarray(bones['belt_g'])[2, 3])
             shoulder = min(float(np.asarray(bones[k])[2, 3]) for k in ('lbicep_g', 'rbicep_g'))
@@ -1763,10 +2142,12 @@ def draped_parts(blender, made, bones, skin, rolled=False):
             if len(ends):
                 t = np.clip((down[ends].min() - down) / ROLL_HOLD, 0.0, 1.0)
                 pins = np.maximum(pins, 1.0 - t * t * (3 - 2 * t))
-        parts[token] = {'v': v, 'f': part['f'], 'grow': grow, 'pins': pins, 'rest': rest,
-                        'colliders': [(np.asarray(skin[token][0], float), np.asarray(skin[token][1], int))]}
+        parts[token] = {'v': v, 'f': part['f'], 'grow': grow, 'pins': pins, 'rest': rest, 'colliders': [collider]}
     fallen = drape.drape(blender, parts)
-    moved = {}
+    if 'chest' in fallen:  # cloth lying on the shoulders has nowhere to fall: what moved far there was thrown (`unthrown`)
+        shoulder = min(float(np.asarray(bones[k])[2, 3]) for k in ('lbicep_g', 'rbicep_g'))
+        fallen['chest'], thrown = unthrown(made['chest']['v'], fallen['chest'], made['chest']['f'], shoulder)
+    moved = {'chest thrown': thrown} if 'chest' in fallen and thrown else {}
     for token, points in fallen.items():
         moved[token] = round(float(np.abs(points - made[token]['v']).max()), 4)
         made[token]['v'] = points
@@ -1774,6 +2155,8 @@ def draped_parts(blender, made, bones, skin, rolled=False):
 
 
 TROUSER_SHADE = 160  # the trousers' even shade, in the second cloth
+DRESS_SHADE = 72  # dress trousers': low, so a neutral grey row reads charcoal (cloth 23, the darkest row, is blue: it read navy in the client, 2026-12-16)
+DERBY_SHADE = 78  # a derby shoe's leather, as the work boots': at 104 the brown rows read tan in the client (2026-12-16)
 SHOE_SHADE, SOLE_SHADE = 78, 60  # the boots' leather (dark: the reference's work boots, 2026-12-05) and their rubber soles
 
 
@@ -1786,7 +2169,7 @@ def leg_marks(bones, feet):
         hip, knee = split.bone_line(bones, 'leg' + side)
         _, ankle = split.bone_line(bones, 'shin' + side)
         marks[side] = {'hip': hip, 'knee': knee, 'ankle': ankle, 'out': out, 'ground': feet[side]['ground'],
-                       'size': feet[side].get('size', 1.0), 'rise': feet[side].get('rise', 1.0),
+                       'size': feet[side].get('size', 1.0), 'rise': feet[side].get('rise', 1.0), 'slab': feet[side].get('slab'),
                        'foot': np.asarray(bones[side + 'foot_g'], float)[:3, 3]}
     return marks
 
@@ -1798,6 +2181,10 @@ def _axis_at(points, top, bottom):
 
 
 RIVET = 0.0028  # metres: a copper rivet's radius
+WOOL = 0.5  # dress trousers' weave against work trousers' twill
+WAISTBAND = 0.038  # metres below the waist's joint dress trousers' waistband ends: its seam shows under the belt
+POCKET_IN = (0.008, (0.0, 1 / 3, 2 / 3), 0.5, 0.6)  # dress trousers' front pockets: metres their opening keeps inside what faces forward, at which parts of its length; the least it is drawn in by; the normal's forward part that counts as facing forward
+WELT_POCKET = (0.085, 0.085, 0.058)  # metres: a welt pocket behind, its middle out from the seat's seam, below the waist, and its half width
 CARGO = (0.13, 0.31, 0.065, 0.055)  # metres: a cargo pocket's bottom and top above the knee, its half width and its flap's depth
 def creases(points, along, seed, spacing=0.024):
     """0-1 per texel: soft creases across a trouser leg `along` (metres, up the leg), unevenly spaced and tilted, each
@@ -1814,12 +2201,15 @@ def paint_trousers(token, points, roles, normals, marks, legs, wear=0.5, opened=
     the back pockets in the first leather (a spare channel), no patches over the knees (user, 2026-12-06), copper
     rivets in the first metal, the folds at the crotch, behind the knee and stacked over the shoe, the hem, wear at the
     knees, the grime of a working day."""
-    shade = np.full(len(points), float(TROUSER_SHADE))
+    cut = marks.get('trousers') or {}
+    dress = cut.get('kind') == 'dress trousers'  # a fine wool: welt pockets behind, no rivets or cargo pockets, a pressed crease
+    shade = np.full(len(points), float(DRESS_SHADE if dress else TROUSER_SHADE))
     height = np.zeros(len(points))
     x, y, z = points[:, 0] - marks['x'], points[:, 1] - marks['y'], points[:, 2]
     front, back = normals[:, 1] > 0.3, normals[:, 1] < -0.3
-    height += 0.00014 * np.sin(2 * np.pi * (points @ np.array([0.6, 0.0, 0.8])) / 0.0017)
-    shade += 8 * (texture.grain(points, 0.0012, seed=63) - 0.5) + 6 * (texture.grain(points * np.array([1.0, 1.0, 0.15]), 0.0014, seed=65) - 0.5)
+    weave = WOOL if dress else 1.0
+    height += weave * 0.00014 * np.sin(2 * np.pi * (points @ np.array([0.6, 0.0, 0.8])) / 0.0017)
+    shade += weave * (8 * (texture.grain(points, 0.0012, seed=63) - 0.5) + 6 * (texture.grain(points * np.array([1.0, 1.0, 0.15]), 0.0014, seed=65) - 0.5))
     grime = np.zeros(len(points))
     fold = np.zeros(len(points))
     role = lambda name: roles == ROLES.index(name)
@@ -1838,19 +2228,42 @@ def paint_trousers(token, points, roles, normals, marks, legs, wear=0.5, opened=
         # slant front pockets: their openings run from the waist down to the side seam, the shade inside them
         for out in (-1.0, 1.0):
             a, b = np.array([0.10 * out, waist - 0.005]), np.array([0.165 * out, waist - 0.11])
+            mine = front & (x * out > 0.05)
+            if dress:  # drawn on what of this body's hips faces forward: the Human female's waist is 2 cm narrower than
+                # where the opening began, and only ragged scraps of it were drawn on her side (client, 2026-12-16)
+                fits = 1.0
+                for part in POCKET_IN[1]:
+                    here = a + part * (b - a)
+                    faced = mine & (normals[:, 1] > POCKET_IN[3]) & (np.abs(z - here[1]) < 0.008)
+                    if faced.any():  # squarely forward, and most of it: one facet out on the side is not the hip's front
+                        fits = min(fits, (float(np.percentile(x[faced] * out, 90)) - POCKET_IN[0]) / abs(here[0]))
+                a[0], b[0] = a[0] * max(fits, POCKET_IN[2]), b[0] * max(fits, POCKET_IN[2])
             rel = np.stack([x, z], axis=1) - a
             t = np.clip(rel @ (b - a) / ((b - a) @ (b - a)), 0.0, 1.0)
             gap = np.linalg.norm(rel - t[:, None] * (b - a), axis=1)
-            mine = front & (x * out > 0.05)
             shade -= SEAM_LINE * mine * _band(gap, 0.0005)
             shade -= STITCHED * mine * _stitches(gap - 0.005, z)
             inner = mine & (((b - a)[0] * rel[:, 1] - (b - a)[1] * rel[:, 0]) * out > 0) & (gap < 0.012)
             shade -= 18 * inner * (1 - _smooth(0.0, 0.012, gap))
             lining |= inner & (gap < 0.006) & (gap > 0.0008)
-            for end in (a, b):  # a rivet at each end of the opening
+            for end in (a, b) if not dress else ():  # a rivet at each end of the opening
                 rivet |= mine & (np.hypot(x - end[0], z - end[1]) < RIVET)
+        if dress:  # the waistband's lower seam, under the belt; behind, a welt pocket each side, a button under it
+            shade -= SEAM_LINE * _band(below - WAISTBAND, 0.0004)
+            height += 0.0005 * (below < WAISTBAND)
+            for out in (-1.0, 1.0):
+                px, at = WELT_POCKET[0] * out, waist - WELT_POCKET[1]
+                across = back & (np.abs(x - px) < WELT_POCKET[2])
+                shade -= SEAM_LINE * 2.2 * across * _band(z - at, 0.0009)
+                height -= 0.0005 * across * (_band(z - at, 0.0009) > 0)
+                shade -= STITCHED * back * (np.abs(x - px) < WELT_POCKET[2] + 0.004) * (_stitches(np.abs(z - at) - 0.005, x) > 0)
+                shade -= STITCHED * back * (np.abs(z - at) < 0.005) * (_stitches(np.abs(x - px) - WELT_POCKET[2] - 0.004, z) > 0)
+                r = np.hypot(x - px, z - (at - 0.013))
+                button = back & (r < BUTTON)
+                rivet |= button
+                height += 0.0014 * button * np.sqrt(np.clip(1 - (r / BUTTON) ** 2, 0, 1))
         # patch pockets behind, the yoke over them and the seat's middle seam
-        for out in (-1.0, 1.0):
+        for out in (-1.0, 1.0) if not dress else ():
             px, top, low = 0.085 * out, waist - 0.075, waist - 0.215
             inside_x, inside_z = np.abs(x - px) < 0.065, (z < top) & (z > low)
             patch = back & inside_x & inside_z
@@ -1896,7 +2309,7 @@ def paint_trousers(token, points, roles, normals, marks, legs, wear=0.5, opened=
             grime += 0.4 * front * near
             # a cargo pocket on the outside of the thigh: a bellows patch, its flap over its top closed by a snap
             up_k = z - knee[2]
-            pocket = (out > 0.0) & (np.abs(rel[:, 1]) < CARGO[2]) & (up_k > CARGO[0]) & (up_k < CARGO[1])
+            pocket = (out > 0.0) & (np.abs(rel[:, 1]) < CARGO[2]) & (up_k > CARGO[0]) & (up_k < CARGO[1]) & (not dress)
             rim = np.minimum(np.minimum(up_k - CARGO[0], CARGO[1] - up_k), CARGO[2] - np.abs(rel[:, 1]))
             height += 0.0014 * pocket * _smooth(0.0, 0.004, rim)
             shade -= SEAM_LINE * pocket * _band(rim, 0.0005)
@@ -1915,11 +2328,18 @@ def paint_trousers(token, points, roles, normals, marks, legs, wear=0.5, opened=
             fold += 0.0018 * back * creases(points, z - knee[2], 71) * (1 - _smooth(0.02, 0.08, np.abs(z - knee[2] + 0.02)))
             # stacked over the shoe: ripples round the leg, more toward the hem
             up = z - ankle[2]
-            fold += 0.0024 * creases(points, up + 0.012 * np.sin(np.arctan2(rel[:, 1], rel[:, 0]) * 2), 73, 0.032) * (1 - _smooth(0.02, 0.14, up))
+            fold += (0.0012 if dress else 0.0024) * creases(points, up + 0.012 * np.sin(np.arctan2(rel[:, 1], rel[:, 0]) * 2), 73, 0.032) * (1 - _smooth(0.02, 0.14, up))
             # the hem, turned up 2 cm and stitched
             shade -= STITCHED * _stitches(up - 0.022, rel[:, 0] + rel[:, 1])
             height += 0.0005 * _ridge(up - 0.024, 0.003)
             grime += 0.8 * (1 - _smooth(0.0, 0.10, up))
+    if dress and cut.get('crease') and token != 'pelvis':  # pressed down the middle of each leg's front and back, from
+        # below the pockets to the hem: a sharp ridge, lit along its crest and shaded beside it
+        leg = legs[token[-1]]
+        off = (points - _axis_at(points, *((leg['hip'], leg['knee']) if token.startswith('leg') else (leg['knee'], leg['ankle']))))[:, 0]
+        pressed = (front | back) * _smooth(leg['hip'][2] - 0.05, leg['hip'][2] - 0.14, z)
+        height += 0.0011 * pressed * _ridge(off, 0.0026)
+        shade += pressed * (10 * _ridge(off, 0.0016) - 7 * _ridge(off, 0.007))
     height += fold
     shade += FOLD_SHADE * (fold / 0.0026 - 0.3)
     shade = np.where(role('dome') | role('cap'), shade * SEEN_INSIDE, shade)
@@ -1931,8 +2351,10 @@ def paint_trousers(token, points, roles, normals, marks, legs, wear=0.5, opened=
         leg = legs[token[-1]]
         shade += wear * WEATHER * dusted(points, leg['ground'], 213)
         kneel = 1 - _smooth(0.03, 0.08, np.linalg.norm((points - leg['knee'] - np.array([0.0, 0.06, 0.0])) * np.array([1.0, 1.0, 0.7]), axis=1))
-        shade += wear * WEATHER * 14 * front * kneel * texture.grain(points, 0.01, seed=215)  # dust ground into the knees
+        shade += wear * WEATHER * 14 * front * kneel * texture.grain(points, 0.01, seed=215) * (not dress)  # dust ground into the knees
     shade -= wear * 26 * np.clip(grime, 0, 1) * (0.5 + texture.grain(points, 0.012, seed=79))
+    if dress:
+        shade = DRESS_SHADE + EVEN * (shade - DRESS_SHADE)
     shade = np.where(rivet, np.where(texture.grain(points, 0.002, seed=80) > 0.5, 200, 176), shade)
     layer = np.where(rivet, export.LAYERS['metal1'], np.where(canvas, export.LAYERS['leather1'], np.where(lining, export.LAYERS['cloth1'], export.LAYERS['cloth2'])))
     return np.clip(np.round(shade), texture.SHADES[0], texture.SHADES[1]).astype(int), layer, height
@@ -1944,9 +2366,11 @@ def paint_shoe(token, points, roles, normals, marks, legs, wear=0.5, opened=None
     from . import boot
     leg = legs[token[-1]]
     ground, ankle = leg['ground'], leg['ankle']
-    shade = np.full(len(points), float(SHOE_SHADE))
-    height = 0.00009 * texture.grain(points, 0.0011, seed=81)
-    shade += 10 * (texture.grain(points, 0.006, seed=83) - 0.5)
+    derby = (marks.get('feet') or {}).get('kind') == 'derby shoes'  # a smooth leather shoe on a thin leather sole, five eyelets
+    slab = leg.get('slab') or boot.SLAB
+    shade = np.full(len(points), float(DERBY_SHADE if derby else SHOE_SHADE))
+    height = (0.00003 if derby else 0.00009) * texture.grain(points, 0.0011, seed=81)
+    shade += (6 if derby else 10) * (texture.grain(points, 0.006, seed=83) - 0.5)
     layer = np.full(len(points), export.LAYERS['leather1'])
     # drawn in the Human male's measures: the boot's lengths over its last's `size`, its heights over its `rise`
     up = (points[:, 2] - ground) / leg['rise']
@@ -1957,16 +2381,16 @@ def paint_shoe(token, points, roles, normals, marks, legs, wear=0.5, opened=None
     shade = np.where(rubber, SOLE_SHADE + 8 * (texture.grain(points, 0.004, seed=85) - 0.5), shade)
     # the sole: a lug tread underneath, a groove round its edge, the welt's top stitched round the boot
     under = rubber & (normals[:, 2] < -0.5)
-    lugs = under & ((np.sin(along * 2 * np.pi / 0.014) > 0.2) | (np.abs(np.sin(across * 2 * np.pi / 0.020)) > 0.85))
+    lugs = under & ((np.sin(along * 2 * np.pi / 0.014) > 0.2) | (np.abs(np.sin(across * 2 * np.pi / 0.020)) > 0.85)) & (not derby)
     shade -= 22 * lugs
     height -= 0.0010 * lugs
     edge = rubber & (np.abs(normals[:, 2]) < 0.5)
-    shade -= SEAM_LINE * edge * _band(up - 0.45 * boot.SLAB, 0.0007)
+    shade -= SEAM_LINE * edge * _band(up - 0.45 * slab, 0.0007)
     welt = rubber & (normals[:, 2] > 0.5)
     shade += 14 * welt
     shade -= STITCHED * welt * _stitches(np.full(len(points), 0.0), along + across)
-    shade -= SEAM_LINE * ~rubber * _band(up - boot.SLAB, 0.0006)
-    shade -= STITCHED * ~rubber * _stitches(up - boot.SLAB - 0.004, along + across)
+    shade -= SEAM_LINE * ~rubber * _band(up - slab, 0.0006)
+    shade -= STITCHED * ~rubber * _stitches(up - slab - 0.004, along + across)
     toe = along.max() if len(along) else 0.0
     upper = ~rubber
     # the toe cap's seam, round the front of the foot
@@ -1978,17 +2402,19 @@ def paint_shoe(token, points, roles, normals, marks, legs, wear=0.5, opened=None
     shade -= SEAM_LINE * upper * _band(up - (0.07 - 0.25 * np.clip(-along - 0.01, 0, 0.1)), 0.0005) * (along < -0.01)
     shade -= 6 * upper * heel
     # the tongue and the laces over the instep, through metal eyelets either side
-    instep = upper & (normals[:, 2] > 0.25) & (along > 0.0) & (along < 0.135) & (up > 0.035)  # run forward of the trouser hem (2026-12-05)
+    laced = (5, 0.040, 0.013, 0.110, 0.030) if derby else (7, 0.034, 0.014, 0.135, 0.035)  # eyelets a side, the first's place
+    # along the foot and their spacing, where the instep's lacing ends and the least height it is drawn at
+    instep = upper & (normals[:, 2] > 0.25) & (along > 0.0) & (along < laced[3]) & (up > laced[4])  # run forward of the trouser hem (2026-12-05)
     shade = np.where(instep & (np.abs(across) < 0.016), shade - 18, shade)
-    for k in range(7):
-        at = 0.034 + k * 0.014
+    for k in range(laced[0]):
+        at = laced[1] + k * laced[2]
         for sign in (-1.0, 1.0):
             r = np.hypot(across - sign * 0.017, along - at)
             eyelet = instep & (r < 0.0026)
             layer = np.where(eyelet, export.LAYERS['metal1'], layer)
             shade = np.where(eyelet, np.where(r < 0.0012, 60, 190), shade)
             height += 0.0006 * eyelet
-    lace_band = instep & (np.abs(across) < 0.017) & (along > 0.030) & (along < 0.122)
+    lace_band = instep & (np.abs(across) < 0.017) & (along > laced[1] - 0.004) & (along < laced[1] + (laced[0] - 1) * laced[2] + 0.004)
     cross = np.minimum(np.abs(np.mod(along - across * 0.82, 0.014) - 0.007), np.abs(np.mod(along + across * 0.82, 0.014) - 0.007))
     lace = lace_band & (cross < 0.0017)
     tongue = instep & (np.abs(across) < 0.016) & ~lace
@@ -2039,7 +2465,7 @@ def write_part(ascii_dir, resources, body, token, number, laid, bones):
     return name
 
 
-ADDED_ROLES = ('dome', 'cap', 'collar', 'hem', 'hood')  # what the seam gate reads as added to a part, not its own surface
+ADDED_ROLES = ('dome', 'cap', 'collar', 'hem', 'hood', 'tie')  # what the seam gate reads as added to a part, not its own surface
 HELD = (0.003, 0.03, 24)  # metres past the gate's line an end is held, the band about the plane it is moved over, rounds:
 # a glove's cuff short of the wrist's overlap in some directions is read at its closed end's depth there (`bake._past`'s
 # pole), so each round lengthens it little; in 8 the left glove still fell 3 mm short on pmg0, pmg2 and pmo2 (2026-12-08)
@@ -2052,13 +2478,71 @@ def worn_parts(parts):
                     **({'skin': part['role'] == ROLES.index('skin')} if 'skin_uv' in part else {})} for token, part in parts.items()}
 
 
-def held_to_contract(parts, bones, body, contract, tier=None):
+SLIM = {'dress shirt': {'g': (0.215, 20, 0.03)}}  # (`sleeves_slimmed`) by the shirt's kind and the body's race letter: of the upper arm's length, the mean radius a sleeve
+# is cut to at the most (a Human male's upper arm is 0.21 of its length round the shoulder, a Troll male's 0.26, bare);
+# rings the sleeve is read in from its shoulder joint to its hem; of the arm's length either side of a ring it is read
+# over. The Trolls alone (user, 2026-12-17: "some of the chests and upper arms look like balloons. is that the troll?",
+# then "Slim the Troll first"): the other bodies' sleeves stay as they were approved, and so do the other kinds of shirt
+# on a Troll (the street vendor's and the bartender's work shirts are published as built, and their puffer jackets
+# are sized over them): a kind is given the cut when its look on the Trolls is reviewed.
+
+
+def sleeves_slimmed(parts, bones, body, kind, slim=None):
+    """Each upper-arm part of `parts` cut slimmer than the arm it stands for, in place, where a shirt of `kind` has such
+    a cut on the body's race (`SLIM`): a Troll's upper arm is a barrel 27 cm across from shoulder to mid arm, and cloth held 1.5 cm off it
+    all round read as a balloon. The sleeve is cut as a tube: no ring of it, from the shoulder joint to its hem, is
+    wider than `slim[0]` of the arm's length, each wider one drawn in about its own middle; where the arm itself is
+    narrower, toward the hem, the sleeve lies on it as before, and its hem keeps its place. The sleeve's head in the
+    chest goes with its top ring. (Drawn in to a straight taper from its top to its hem, a female Troll's sleeve was
+    pinched to 0.6 of her arm under a shoulder left standing as a ball: her arm is narrow at the joint and widens
+    below it.) A sleeve replaces the body's upper arm, so nothing shows through one cut inside it. Returns the least
+    share of its girth each sleeve kept, by side (nothing for a body with no such cut)."""
+    slim = SLIM.get(kind, {}).get(body[2:3]) if slim is None else slim
+    kept = {}
+    if slim is None:
+        return kept
+    cloth, bare = [ROLES.index(name) for name in ('shell', 'cuff', 'hem')], ROLES.index('skin')
+    for side in 'lr':
+        part = parts.get('bicep' + side)
+        if part is None or side + 'bicep_g' not in bones or side + 'forearm_g' not in bones:
+            continue
+        top, elbow = (np.asarray(bones[side + name], float)[:3, 3] for name in ('bicep_g', 'forearm_g'))
+        length = float(np.linalg.norm(elbow - top))
+        axis = (elbow - top) / length
+        vertices = np.asarray(part['v'], float)
+        along = (vertices - top) @ axis
+        flat = (vertices - top) - np.outer(along, axis)
+        along = along / length
+        seen = np.unique(np.asarray(part['f'])[np.isin(part['role'], cloth)])
+        if not len(seen):
+            continue
+        hem = float(along[seen].max())
+        # read with what closes it in the chest's shade: the cloth that is seen does not go all the way round the top
+        worn = np.unique(np.asarray(part['f'])[np.asarray(part['role']) != bare])
+        at = np.linspace(0.0, hem, slim[1] + 1)
+        middle, girth = np.zeros((len(at), 3)), np.zeros(len(at))
+        for index, place in enumerate(at):
+            ring = worn[(np.abs(along[worn] - place) < slim[2]) & (along[worn] >= 0.0)]  # not its head: closing in, it read the top thin
+            if len(ring) < 3:  # a gap in the sleeve's rows: read from its nearest points
+                ring = worn[np.argsort(np.abs(along[worn] - place))[:8]]
+            middle[index] = flat[ring].mean(axis=0)
+            girth[index] = np.linalg.norm(flat[ring] - middle[index], axis=1).mean()
+        share = np.minimum(1.0, slim[0] * length / np.maximum(girth, 1e-9))
+        share[-1] = 1.0  # the hem as it lies on the arm
+        mine = np.where(along <= hem, np.interp(np.clip(along, 0.0, hem), at, share), 1.0)
+        centre = np.stack([np.interp(np.clip(along, 0.0, hem), at, middle[:, k]) for k in range(3)], axis=1)
+        part['v'] = np.where((along <= hem)[:, None], top + np.outer(along * length, axis) + centre + mine[:, None] * (flat - centre), vertices)
+        kept[side] = round(float(share.min()), 3)
+    return kept
+
+
+def held_to_contract(parts, bones, body, contract, tier=None, joints=None):
     """`parts` with every end the seam gate measures (`bake.ends`) brought to it as the gate reads it: an over end's
     section `bake.INSIDE` short of its plane out to the envelope, an under end's at the plane in to it, by what it falls
     short in each direction and `HELD[0]` more, its points moved about the joint's axis over `HELD[1]` either side of the
     plane, and read again (`HELD[2]` rounds). The shaping before holds every point to the envelope; on a coarse body (a
     Troll's waist) the section between two points still dipped 0.5 cm inside it (2026-12-05). How far each end moved, in
-    metres at the most, by part and joint."""
+    metres at the most, by part and joint. `joints`: only the ends at these."""
     tier = TIER if tier is None else tier
     moved = {}
     offsets = {t: contract['tierOffsets'][str(t)] for t in registry.TIERS}
@@ -2066,6 +2550,8 @@ def held_to_contract(parts, bones, body, contract, tier=None):
         changed = False
         worn = worn_parts(parts)
         for joint, spec in seams.JOINTS.items():
+            if joints is not None and joint not in joints:
+                continue
             for side in seams.sides(joint):
                 letter, paired = ('l', None) if side == 'c' else (side, side)
                 point, normal = seams.plane(bones, joint, letter)
@@ -2100,7 +2586,8 @@ def held_to_contract(parts, bones, body, contract, tier=None):
                     if not need.any():
                         continue
                     part = parts[token]
-                    own = np.unique(np.asarray(part['f'])[~worn[token]['added']])
+                    mine = np.asarray(part['f'])[~worn[token]['added']]
+                    own = np.unique(mine)
                     v = np.array(part['v'], float)
                     u, w = seams.frame(normal)
                     rel = v[own] - point
@@ -2110,6 +2597,13 @@ def held_to_contract(parts, bones, body, contract, tier=None):
                     delta = seams.around(need, np.arctan2(flat[:, 1], flat[:, 0]) % (2 * np.pi))
                     t = np.clip(1.0 - (np.abs(height) - PLATEAU) / HELD[1], 0.0, 1.0)
                     weight = t * t * (3 - 2 * t)
+                    if role == 'over':  # and a point past that band of a face the section is read through: left where
+                        # it was, a tall face's section hardly moved, and its points in the band were moved on round
+                        # after round (a Troll's flank, its hem evened across 5 cm faces: 22 cm out and still 0.6 cm
+                        # inside the envelope, pmg2, 2026-12-17)
+                        side_of = ((v - at) @ normal)[mine] > 0
+                        through = np.isin(own, mine[side_of.any(axis=1) & ~side_of.all(axis=1)])
+                        weight[through & (np.abs(height) > PLATEAU + HELD[1])] = 1.0
                     scale = np.where(radius > 1e-6, np.maximum(radius + weight * delta, 0.0) / np.maximum(radius, 1e-6), 1.0)
                     v[own] = point + height[:, None] * normal + (flat * scale[:, None]) @ np.stack([u, w])
                     part['v'] = v
@@ -2119,6 +2613,149 @@ def held_to_contract(parts, bones, body, contract, tier=None):
         if not changed:
             break
     return moved
+
+
+ISLAND = 12  # faces: fewer than this of one kind, cut off from the rest of their kind, are a hem line's stray patch
+TIDY = (12, 0.5, 0.014)  # rounds a hem line is evened along itself, how much of its move the faces beside it follow, and
+# metres the dome under it is drawn in from the line toward its own middle: the part under it then comes out at the line
+
+
+UNDER = (0.03, 10, 0.15)  # metres past a joint's plane, inside the part over it, a cap's stray points are drawn toward; the
+# halvings their way is found in; and how much further than found they go
+
+
+def drawn_under(part, over, point, normal):
+    """`part` (changed in place) with every point of its cap that lies outside the garment part `over` ((vertices,
+    faces), a closed solid) drawn in under it: how many were. A cap is the under end's closing, hidden inside the part
+    over it; the Human female's thighs' caps lay half outside her trousers' seat, facets of them showing along its hem
+    (the office worker, 2026-12-16; under an apron they were never seen). Each stray point goes toward a point
+    `UNDER[0]` past the joint's plane inside `over`, only as far as it takes to be inside."""
+    v = np.array(part['v'], float)
+    cap = np.unique(np.asarray(part['f'], int)[np.asarray(part['role']) == ROLES.index('cap')])
+    if not len(cap):
+        return 0
+    # `wound`, not the plain winding number: a garment cut from a part with a lining has the lining too
+    over_v, over_f = np.asarray(over[0], float), np.asarray(over[1], int)
+    stray = cap[wound(v[cap], over_v, over_f) < 0.5]
+    if not len(stray):
+        return 0
+    way = (np.asarray(point, float) - UNDER[0] * seams.unit(normal)) - v[stray]
+    low, high = np.zeros(len(stray)), np.ones(len(stray))
+    for _ in range(UNDER[1]):
+        middle = (low + high) / 2
+        inside = wound(v[stray] + middle[:, None] * way, over_v, over_f) > 0.5
+        low, high = np.where(inside, low, middle), np.where(inside, middle, high)
+    v[stray] += np.minimum(high + UNDER[2], 1.0)[:, None] * way
+    part['v'] = v
+    return int(len(stray))
+
+
+def one_line(welded, role):
+    """`role` (per face) with a part's shell and domes told apart along one line each: a patch of fewer than `ISLAND`
+    faces of the one kind that no edge joins to the rest of its kind is given to the other (the Human female's seat had
+    patches of dome above her hips' line: drawn in, they were windows onto the thigh under them), and a face with two
+    of its three neighbours of the other kind, a tooth of the line, likewise. `welded` is each face's corners' places."""
+    role = np.array(role)
+    shell, dome = ROLES.index('shell'), ROLES.index('dome')
+    both = np.flatnonzero(np.isin(role, (shell, dome)))
+    by_edge = {}
+    for k in both:
+        a, b, c = welded[k]
+        for edge in ((a, b), (b, c), (c, a)):
+            by_edge.setdefault((min(edge), max(edge)), []).append(k)
+    pairs = np.array([faces for faces in by_edge.values() if len(faces) == 2], int).reshape(-1, 2)
+
+    def patches(kind):  # (label per face, size per label) of the faces of `kind`, joined across shared edges
+        label = np.arange(len(role))
+        joined = pairs[(role[pairs] == kind).all(axis=1)]
+        for _ in range(4096):
+            was = label.copy()
+            low = np.minimum(label[joined[:, 0]], label[joined[:, 1]])
+            np.minimum.at(label, joined[:, 0], low)
+            np.minimum.at(label, joined[:, 1], low)
+            label = label[label]
+            if (label == was).all():
+                break
+        return label, np.bincount(label, minlength=len(role))
+    for _ in range(3):
+        for kind, other in ((dome, shell), (shell, dome)):
+            label, size = patches(kind)
+            role[(role == kind) & (size[label] < ISLAND)] = other
+        across = np.zeros(len(role), int)  # per face, its neighbours of the other kind
+        differ = role[pairs[:, 0]] != role[pairs[:, 1]]
+        np.add.at(across, pairs[differ, 0], 1)
+        np.add.at(across, pairs[differ, 1], 1)
+        teeth = np.isin(role, (shell, dome)) & (across >= 2)
+        if not teeth.any():
+            break
+        role[teeth] = np.where(role[teeth] == shell, dome, shell)
+    return role
+
+
+def tidied(part, rounds=TIDY[0], follow=TIDY[1]):
+    """`part` (changed in place) with each line where its shell turns under into a dome evened along itself: how far
+    it moved, in metres at the most. An over end's cap is the body part's own, told from its shell face by face, so
+    the line between them runs in teeth along the body's triangles (1.5 cm at the Human male's waist, more round his
+    hips); under an apron and a belt that was never seen, and without them the shirt's hem and the trousers' seat
+    ended in a torn edge (the office worker, 2026-12-16). The line's points are evened between their two neighbours
+    along it, a point where lines meet kept, and the points one edge away follow by `follow`, so no face folds. Each
+    dome's other points are then drawn in toward its middle by `TIDY[2]` (half their way at the most): the part under
+    it passed through the dome's shallow rise in a second ragged line beside the first."""
+    v = np.array(part['v'], float)
+    f = np.asarray(part['f'], int)
+    place = mesh_ops.weld_ids(v, split.WELD)
+    part['role'] = role = one_line(place[f], np.array(part['role']))
+    edges = lambda faces: {tuple(pair) for pair in np.sort(place[faces][:, [0, 1, 1, 2, 2, 0]].reshape(-1, 2), axis=1).tolist() if pair[0] != pair[1]}
+    line = edges(f[role == ROLES.index('shell')]) & edges(f[role == ROLES.index('dome')])
+    if not line:
+        return 0.0
+    beside = {}
+    for a, b in line:
+        beside.setdefault(a, []).append(b)
+        beside.setdefault(b, []).append(a)
+    count = int(place.max()) + 1
+    first = np.zeros(count, int)
+    first[place[::-1]] = np.arange(len(place))[::-1]
+    at = v[first].copy()
+    before = at.copy()
+    ends = np.array([(p, other) for p, others in beside.items() for other in others], int)
+    shares = np.bincount(ends[:, 0], minlength=count).astype(float)
+    on = shares > 0
+    for _ in range(rounds):  # each point of the line between its neighbours along it, however many meet there
+        total = np.zeros((count, 3))
+        np.add.at(total, ends[:, 0], at[ends[:, 1]])
+        at[on] = (at[on] + total[on] / shares[on, None]) / 2
+    moved = at - before
+    on_line = np.zeros(count, bool)
+    on_line[list(beside)] = True
+    welded = place[f]
+    total, shares = np.zeros((count, 3)), np.zeros(count)
+    for a, b in ((0, 1), (1, 2), (2, 0), (1, 0), (2, 1), (0, 2)):  # each point beside the line follows the line's points it shares an edge with
+        mine = on_line[welded[:, b]] & ~on_line[welded[:, a]]
+        np.add.at(total, welded[mine, a], moved[welded[mine, b]])
+        np.add.at(shares, welded[mine, a], 1.0)
+    moved = np.where(on_line[:, None], moved, follow * total / np.maximum(shares, 1.0)[:, None])
+    at = before + moved
+    dome = welded[role == ROLES.index('dome')]
+    group = np.arange(count)  # each dome's places, joined across its faces
+    for _ in range(64):
+        low = group[dome].min(axis=1)
+        was = group.copy()
+        np.minimum.at(group, dome.ravel(), np.repeat(low, 3))
+        group = group[group]
+        if (group == was).all():
+            break
+    inner = np.zeros(count, bool)
+    inner[np.unique(dome)] = True
+    inner &= ~on_line
+    for label in np.unique(group[inner]):
+        mine = inner & (group == label)
+        way = at[np.unique(dome[group[dome[:, 0]] == label])].mean(axis=0) - at[mine]
+        far = np.linalg.norm(way, axis=1, keepdims=True)
+        at[mine] += way / np.maximum(far, 1e-9) * np.minimum(TIDY[2], 0.5 * far)
+    moved = at - before
+    part['v'] = v + moved[place]
+    return round(float(np.linalg.norm(moved[on_line], axis=1).max()), 4)
 
 
 def skin_end(part, point, normal, near=0.02):
@@ -2208,9 +2845,9 @@ def run(output, body_pack, body_textures, number, xatlas, *, body='pmh0', game=N
     own = functools.lru_cache(maxsize=None)(lambda token: bodyskin.body_part(body_pack, body_textures, body, token, bones))
     contract = seams.load_contract()
     shirt_cut = garments['shirt']
-    parts, notes = shirt(bones, skin, own, contract, body, sleeve=shirt_cut['sleeve']['to'], hooded=shirt_cut['hood'], sleeve_end=shirt_cut['sleeve']['end'],
-                         neck=shirt_cut['neck'])  # the vendor's without its hood (user, 2026-12-07)
-    legs, leg_notes = trousers_and_shoes(bones, skin, own, contract, body, parts['chest'])
+    parts, notes = shirt(bones, skin, own, contract, body, sleeve=shirt_cut['sleeve']['to'], hooded=shirt_cut.get('hood', False), sleeve_end=shirt_cut['sleeve']['end'],
+                         neck=shirt_cut['neck'], set_in=shirt_cut['kind'] == 'dress shirt')  # the vendor's without its hood (user, 2026-12-07)
+    legs, leg_notes = trousers_and_shoes(bones, skin, own, contract, body, parts['chest'], feet=garments['feet']['kind'])
     parts.update(legs)
     if garments['forearms']['kind'] != 'bare':  # knit sleeves and gloves (`unbuilt_settings`: the two together)
         sleeves, arm_notes = arms(bones, skin, own, contract, body, dict(parts), sleeve_from=garments['forearms']['from'])
@@ -2219,8 +2856,28 @@ def run(output, body_pack, body_textures, number, xatlas, *, body='pmh0', game=N
     if blender is not None:  # the shirt, its sleeves and the trouser legs fall as cloth, before what is worn over them is made
         leg_notes['draped'] = draped_parts(blender, parts, bones, skin, rolled=shirt_cut['sleeve']['end'] == 'rolled')
     notes.update(leg_notes)
+    aproned = garments['apron'] is not None  # without one (the office worker), the belt slot holds a dress belt alone, or nothing
+    if not aproned:  # the shirt's hem and the trousers' seat are seen: their lines evened (`tidied`)
+        notes['tidied'] = {token: tidied(parts[token]) for token in ('chest', 'pelvis')}
+        seat = (parts['pelvis']['v'], parts['pelvis']['f'])  # and each thigh's top is under the seat (`drawn_under`)
+        notes['drawn under'] = {token: drawn_under(parts[token], seat, *seams.plane(bones, 'hip', token[-1])) for token in ('legl', 'legr')}
+    slimmed = sleeves_slimmed(parts, bones, body, shirt_cut['kind'])  # after the cloth fell: let fall over the body's own arm, a slimmer sleeve was pushed out again
+    if slimmed:
+        notes['slimmed'] = slimmed
     notes['held'] = held_to_contract(parts, bones, body, contract)  # every end as the seam gate reads it, last
-    marks = {**landmarks(bones), 'shirt': shirt_cut, 'forearms': garments['forearms'] if garments['forearms']['kind'] != 'bare' else None}
+    marks = {**landmarks(bones), 'shirt': shirt_cut, 'forearms': garments['forearms'] if garments['forearms']['kind'] != 'bare' else None,
+             'trousers': garments['trousers'], 'feet': garments['feet']}
+    if shirt_cut['kind'] == 'dress shirt':  # its shoulders run out onto its sleeves (`yoked`)
+        notes['yoke'] = yoked(parts['chest'], {side: parts['bicep' + side] for side in 'lr'}, bones)
+        # and the shoulders' ends are held again: a yoke gives a sleeve's head more room in the chest, and the
+        # contract's overlap is capped by that room, so a sleeve held before it was then short of it (pfg2 by 0.5 cm,
+        # 2026-12-17)
+        notes['held after the yoke'] = held_to_contract(parts, bones, body, contract, joints=('shoulder',))
+    if shirt_cut['kind'] == 'dress shirt':  # its collar's leaves are drawn from the neckline's front; its tie hangs from it,
+        # hung last, on the shirt as it fell and was held: it is no cloth of the shirt's and no end of the part
+        marks['throat'] = throat_of(parts['chest'], marks)
+        if shirt_cut['tie'] is not None:
+            marks['tie'] = notes['tie'] = necktie(parts['chest'], marks, marks['throat'], shirt_cut['tie'])
     leg_at = leg_marks(bones, {side: leg_notes['foot' + side] for side in 'lr'})
     ascii_dir, written = Path(output) / 'ascii', Path(output) / 'resources'
     for folder in (ascii_dir, written):
@@ -2229,23 +2886,27 @@ def run(output, body_pack, body_textures, number, xatlas, *, body='pmh0', game=N
     from tools.armorkit import headgear
     # the bib apron, on the belt slot: a skin over the shirt and trousers; the utility belt over it, in the same part
     worn = joined([(parts[t]['v'], parts[t]['f']) for t in ('chest', 'pelvis', 'legl', 'legr')])
-    apron_v, apron_f, apron_roles, apron_marks = bib.made(bones, worn, parts['chest'], garments['apron'])
-    if blender is not None:
-        apron_v, notes['apron draped'] = bib.fallen(blender, apron_v, apron_f, apron_marks, worn)
-    belt_v, belt_f, belt_roles, belt_marks = utility.made(bones, joined([worn, (apron_v, apron_f)]), tuple(garments['belt']['pieces']),
-                                                        utility.towel_on_apron(bones) if garments['apron']['material'] == 'leather' else None)
-    channels = bib.LEATHER_CHANNELS if garments['apron']['material'] == 'leather' else bib.BELT_CHANNELS
+    apron_v, apron_f, belt_v, belt_f = (np.zeros((0, 3)), np.zeros((0, 3), int)) * 2
+    if aproned:
+        apron_v, apron_f, apron_roles, apron_marks = bib.made(bones, worn, parts['chest'], garments['apron'])
+        if blender is not None:
+            apron_v, notes['apron draped'] = bib.fallen(blender, apron_v, apron_f, apron_marks, worn)
+        belt_v, belt_f, belt_roles, belt_marks = utility.made(bones, joined([worn, (apron_v, apron_f)]), tuple(garments['belt']['pieces']),
+                                                            utility.towel_on_apron(bones) if garments['apron']['material'] == 'leather' else None)
+        channels = bib.LEATHER_CHANNELS if garments['apron']['material'] == 'leather' else bib.BELT_CHANNELS
+    elif garments['belt'] is not None:
+        belt_v, belt_f, belt_roles, belt_marks = utility.made(bones, joined([(parts[t]['v'], parts[t]['f']) for t in ('pelvis', 'legl', 'legr')]), (), dress=True)
     # the shade each piece lies in: the whole outfit and the body's neck, forearms and hands
     scene = joined([(part['v'], part['f']) for part in parts.values()] + [(apron_v, apron_f), (belt_v, belt_f)]
                    + [tuple(np.asarray(a) for a in skin[t][:2]) for t in ('neck', 'forel', 'forer', 'handl', 'handr') if t not in parts])
     for token, part in parts.items():
-        seen = np.isin(part['role'], [ROLES.index(name) for name in ('shell', 'cuff', 'collar', 'hem', 'hood')])
+        seen = np.isin(part['role'], [ROLES.index(name) for name in ('shell', 'cuff', 'collar', 'hem', 'hood', 'tie')])
         part['ao'] = occlusion(part['v'], normals_by_role(part['v'], part['f'], part['role'], GROUPS), scene, wanted=np.isin(np.arange(len(part['v'])), part['f'][seen]))
         if token == 'chest':  # with an arm raised the hidden dome shows: unread and so fully open, it met the shaded cloth
             # at a hard edge, a pale star at the armpit (bartender, 2026-12-09)
             part['ao'] = eased_in(part['ao'], part['f'], np.setdiff1d(part['f'][part['role'] == ROLES.index('dome')], part['f'][seen]), part['v'])
-    belt_ao = occlusion(belt_v, utility.normals_of(belt_v, belt_f, belt_roles), scene)
-    apron_ao = occlusion(apron_v, bib.normals_of(apron_v, apron_f, apron_roles), scene)
+    belt_ao = occlusion(belt_v, utility.normals_of(belt_v, belt_f, belt_roles), scene) if len(belt_v) else None
+    apron_ao = occlusion(apron_v, bib.normals_of(apron_v, apron_f, apron_roles), scene) if aproned else None
     # worn alone the apron lies in no shade of the utility belt: it left a dark band under the waistband (2026-12-08)
     apron_alone_ao = None
     if not all(one['belt'] for one in designed['variants']):
@@ -2255,14 +2916,27 @@ def run(output, body_pack, body_textures, number, xatlas, *, body='pmh0', game=N
     laid = {token: laid_part(xatlas, token, part, marks, own, bones, wear, leg_at) for token, part in parts.items()}
     names = {token: write_part(ascii_dir, written, body, token, number, laid[token], bones) for token in laid}
     # the apron and the utility belt together on the belt slot (the apron a skin), the neck slot left to the cap
-    apron, belt = (apron_v, apron_f, apron_roles, apron_marks), (belt_v, belt_f, belt_roles, belt_marks)
-    names['belt'], belt_triangles = bib.write_belt(xatlas, ascii_dir, written, body, number, apron, belt, bones, wear, apron_ao, belt_ao,
-                                                   dirt=garments['apron']['dirt'], channels=channels,
-                                                   skinned=garments['apron']['material'] == 'leather')
+    belt_triangles = 0
+    if aproned:
+        apron, belt = (apron_v, apron_f, apron_roles, apron_marks), (belt_v, belt_f, belt_roles, belt_marks)
+        names['belt'], belt_triangles = bib.write_belt(xatlas, ascii_dir, written, body, number, apron, belt, bones, wear, apron_ao, belt_ao,
+                                                       dirt=garments['apron']['dirt'], channels=channels,
+                                                       skinned=garments['apron']['material'] == 'leather')
+    elif len(belt_v):  # a dress belt alone
+        names['belt'], belt_triangles = bib.write_strap(xatlas, ascii_dir, written, body, number, (belt_v, belt_f, belt_roles, belt_marks), bones, wear, belt_ao)
     # the variants, each the belt part in its own number: the dirty apron, its texture soiled; the apron alone, without
     # the utility belt; the splash-resistant apron, coated, alone (user, 2026-12-07)
     variants = {}
     for one in designed['variants']:
+        if one['bag']:  # the dress belt with a shoulder bag: a belt part of its own (the office worker's, `bag`)
+            from . import bag
+            carried = bag.made(bones, worn, sleeve=(parts['bicepr']['v'], parts['bicepr']['f']) if 'bicepr' in parts else None)
+            notes['bag'] = {'strap': len(carried[3]['path']), 'top': round(carried[3]['top'], 4)}
+            bag_ao = occlusion(carried[0], bag.normals_of(*carried[:3]), scene)
+            variant_name, variant_triangles = bag.write(xatlas, ascii_dir, written, body, one['number'], (belt_v, belt_f, belt_roles, belt_marks), carried,
+                                                        bones, wear, belt_ao, bag_ao)
+            variants[one['name']] = {'slot': 'belt', 'number': one['number'], 'model': variant_name, 'triangles': variant_triangles}
+            continue
         worn_belt = belt if one['belt'] else None
         variant_name, variant_triangles = bib.write_belt(xatlas, ascii_dir, written, body, one['number'], apron, worn_belt, bones, wear,
                                                          apron_ao if worn_belt is not None else apron_alone_ao,
@@ -2270,21 +2944,27 @@ def run(output, body_pack, body_textures, number, xatlas, *, body='pmh0', game=N
                                                          skinned=garments['apron']['material'] == 'leather')
         variants[one['name']] = {'slot': 'belt', 'number': one['number'], 'model': variant_name, 'triangles': variant_triangles}
     cap_triangles, cap_failures = 0, []
-    if garments['neck'] is not None:
+    badged = garments['neck'] is not None and garments['neck']['kind'] == 'badge lanyard'
+    if badged:  # the outfit's own lanyard, laid on its own shirt and tie: the published one (neck 2000) lies on another
+        # chest, and lay hidden under the Human female's shirt (the office worker, client, 2026-12-16)
+        worn_chest = (np.asarray(parts['chest']['v'], float), np.asarray(parts['chest']['f'], int))
+        names['neck'], cap_triangles, cap_failures, notes['lanyard'], _ = lanyard.write(ascii_dir, written, body_pack, body_textures, body, number, bones, worn_chest, skin['neck'])
+    elif garments['neck'] is not None:
         names['neck'], cap_triangles, cap_failures = cap.write(xatlas, ascii_dir, written, body, number, headgear.envelope(body), bones, own('neck'), wear)
     failures, measures = gates(parts, laid, bones, body, contract, {token: name for token, name in names.items() if token in laid}, packs)
-    measures['triangles'].update({'belt': belt_triangles, **({'neck': cap_triangles} if 'neck' in names else {})})
-    for name, count in [(names['belt'], belt_triangles)] + ([(names['neck'], cap_triangles)] if 'neck' in names else []) + [(v['model'], v.pop('triangles')) for v in variants.values()]:
+    measures['triangles'].update({**({'belt': belt_triangles} if 'belt' in names else {}), **({'neck': cap_triangles} if 'neck' in names else {})})
+    for name, count in ([(names['belt'], belt_triangles)] if 'belt' in names else []) + ([(names['neck'], cap_triangles)] if 'neck' in names else []) + [(v['model'], v.pop('triangles')) for v in variants.values()]:
         if count > ACCESSORY_BUDGET:
             failures.append(f'{name}: {count} triangles, over the budget of {ACCESSORY_BUDGET}')
     failures += [f'{names["neck"]}: {reason}' for reason in cap_failures]
-    skins = (names['belt'],) + ((names['neck'],) if 'neck' in names else ()) + tuple(v['model'] for v in variants.values())
+    skins = ((names['belt'],) if 'belt' in names else ()) + ((names['neck'],) if 'neck' in names else ()) + tuple(v['model'] for v in variants.values())
     failures += [f'{name}: {pack} holds a model of that name' for name in skins for pack in packs if (Path(pack) / (name + '.mdl')).exists()]
     from tools.armorkit import robe
     for name in skins:  # the model tool's own check: a skin's bones and weights the game cannot bind
-        failures += [f'{name}: {reason}' for reason in robe.model_failures(ascii_dir / (name + '.mdl'), supermodels=Path(body_pack))]
+        found = lanyard.model_failures(ascii_dir / (name + '.mdl'), body_pack) if badged and name == names['neck'] else robe.model_failures(ascii_dir / (name + '.mdl'), supermodels=Path(body_pack))
+        failures += [f'{name}: {reason}' for reason in found]
     record = {'model': model, 'body': body, 'tier': TIER, 'number': number, 'models': names, 'built': 'tailor', 'drawn': True,
-              'variants': variants,
+              'variants': variants, **({'logo': logo.record()} if badged else {}),
               'gates': {'passed': not failures, 'failures': failures, **measures, 'made': notes,
                         'texels': {token: int(len(part['tint'][0])) for token, part in laid.items()}}}
     if game is not None:
@@ -2321,15 +3001,19 @@ def unbuilt_settings(designed):
     arms = (garments['forearms']['kind'], garments['hands']['kind'])
     if arms not in (('knit sleeves', 'gloves'), ('bare', 'bare')):
         out.append(f'{arms[0]} forearms with {arms[1]} hands')
-    for name in ('apron', 'belt'):
-        if garments[name] is None:
-            out.append(f'an outfit without its {name}')
     belt = garments['belt']
+    if garments['apron'] is None:  # the belt slot then holds a dress belt alone (`bib.write_strap`), or nothing
+        if belt is not None and (belt['kind'] != 'leather belt' or belt['pieces']):
+            out.append(f'a {belt["kind"]} with its pieces and no apron under it: only a plain leather belt is worn alone')
+    elif belt is None:
+        out.append('an apron without its belt')
     if belt is not None and 'bottles' in belt['pieces'] and 'holder' not in belt['pieces']:
         out.append('bottles without their holder')
     if belt is not None and {'reader', 'opener'} <= set(belt['pieces']):
         out.append('a bottle opener beside the reader: it would hang inside the reader\'s pouch')
     apron = garments['apron']
+    if apron is not None and garments['shirt'].get('tie') is not None:
+        out.append('a tie under an apron: the bib would lie through it')
     if apron is not None and apron['material'] == 'leather':  # `bib.LEATHER_CHANNELS` leaves no channel for these
         if belt is not None and 'bottles' in belt['pieces']:
             out.append('sauce bottles over a leather apron: both would take one colour')
@@ -2366,7 +3050,10 @@ def write_variant(output, record, name):
     """A variant (`record['variants'][name]`) as a bake of its own, `<output>/<number>/`: its record names its one
     part model, as armorkit's `publish` reads a bake at its registry number, and its resources are copies of the
     variant's files: its model, tint texture, material file and the maps that names. The outfit's own folder keeps them
-    too, for armorkit's `poses`. Returns the folder."""
+    too, for armorkit's `poses`. The outfit's logo (`record['logo']`, its lanyard's badge) is not the variant's: a
+    record that says `logo` is held to bring the logo's files (`publish.survey`), and the office worker's belt with a
+    bag, the first variant of an outfit with a lanyard, was refused on all twenty bodies for bringing none
+    (2026-12-17). Returns the folder."""
     variant = record['variants'][name]
     folder = Path(output) / str(variant['number'])
     resources = folder / 'resources'
@@ -2382,7 +3069,7 @@ def write_variant(output, record, name):
         if (held / file).is_file():
             shutil.copyfile(held / file, resources / file)
     token = registry.SLOTS[variant['slot']]['tokens'][0]
-    own = {key: value for key, value in record.items() if key not in ('models', 'variants', 'number', 'compiled', 'ascii')}
+    own = {key: value for key, value in record.items() if key not in ('models', 'variants', 'number', 'compiled', 'ascii', 'logo')}
     own.update({'number': variant['number'], 'models': {token: variant['model']}, 'variantOf': {'number': record['number'], 'variant': name}})
     if variant.get('ascii'):
         own.update({'compiled': 0, 'ascii': [token]})

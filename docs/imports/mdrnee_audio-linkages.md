@@ -72,4 +72,8 @@ repository, so they are not a release blocker for `srn_music.hak`. Per-track aut
 included in the archive; this acceptance does not separately warrant ownership or clearance of any
 underlying third-party recording.
 
+*(Current state: on 2026-12-22 the operator decided to leave `srn_music` out of releases.
+`tools/release-exclusions.json` names it, and `docs/RELEASING.md` says what that means for `ambientmusic.2da`. The
+pack stays in this repository and in local builds.)*
+
 Source: <https://www.neverwintervault.org/project/nwn1/hakpak/combined/d20-modern-haks-version-21>

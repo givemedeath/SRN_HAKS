@@ -51,8 +51,10 @@ void EkLights(object oThing, string sName, int bOn, int bHalo = TRUE)
 }
 ```
 
-- The object must not be static. A static placeable is scenery no script can reach. The blueprints of lit models
-  are made not static for this reason; a builder who ticks Static on one gives up this call for it.
+- The object must not be static. A static placeable is scenery no script can reach. The blueprints of lit models,
+  and of those with a fire or a cast light, are made not static for this reason; a builder who ticks Static on one
+  gives up this call for it. (Four desks of the furnishings had kept static blueprints from before they were lit,
+  and were made again on 2026-12-18; `envkit packed` holds a blueprint to its game set in this since.)
 - It does not work on tiles: a tile is not an object.
 - The replacement has to be a material, which is why `<name>_o` exists. Replacing the glow map by its own name
   with this call changes nothing.
@@ -61,44 +63,75 @@ void EkLights(object oThing, string sName, int bOn, int bHalo = TRUE)
 
 A glow map lights only the model's own faces. A placeable whose game set gives it a `light` (`{"colour": <row of
 lightcolor.2da>, "at": [x, y, z]}`, metres from the object's origin) also lights the ground and characters round it,
-as the stock lamp post does: its `placeables.2da` row names the colour in `LightColor` and the place in
-`LightOffsetX`, `Y` and `Z`. The rail yard's light tower has one (colour 3, bright white, at its lamp heads), and so
-have the Chop Shop clinic's surgical light, the Iron Sight Arms gunsmith bench and shooting booths, the Ares Depot
-watch booth, vehicle gate, checkpoint terminal and drone dock, and the Saeder-Krupp security booth and loading
-console (2026-11-14). A row holds one light, and the game draws a star-shaped flare where it stands, so it is at one
-lamp of the prop; the prop's other lamps only glow. Each
-one's catalog entry's `lights` are as above; put the cast light out with the faces:
+as a lamp post does. The light is a node of the model, `<name>_l0`, at that place and in that colour, and the model
+has four animations that switch it: `on`, `off2on`, `on2off` and `off`. Its row of `placeables.2da` names no light
+(`LightColor` is `****`). The catalog entry of such a model says so:
 
-```c
-SetPlaceableIllumination(oThing, bOn);
-RecomputeStaticLighting(GetArea(oThing));
+```json
+"cast": "ek_rf_light_l0"
 ```
 
-The same object rules hold: not static. Checked in the client on 2026-11-13 by night: the ground round the light
-tower lit, dark when put out with the call above and `EkLights`, and lit again.
+Put the cast light out, and back on, with the model's animation, and the lit faces with `EkLights` above:
 
-A static placeable casts its light too, and glows, but its light does not turn with it: the check-in desk placed
-static and turned half round had its flare and its pool of light over the far end of the desk from its lamp, where
-the offset lies unturned, while the copy beside it placed not static had them at the lamp. The gear bench, whose
-light is near its middle, showed no difference. So a prop whose light is off its middle is placed not static even
-where no script will ever switch it. Checked in the client on 2026-12-16 by night, a static and a not static copy
-of each side by side, both turned half round (bearing π); a static copy turned a quarter round, in the trial
-below, had its light at the unturned offset as well.
+```c
+AssignCommand(oThing, PlayAnimation(bOn ? ANIMATION_PLACEABLE_ACTIVATE : ANIMATION_PLACEABLE_DEACTIVATE));
+```
 
-### A light as a node of the model (tried, not in use)
+- `SetPlaceableIllumination` does not reach it, and does nothing for these models: it switches a light a row names,
+  and their rows name none. A script written for the earlier standard (below) must change to the call above.
+- The object must not be static for a script to switch it. A static copy still casts its light, and the light turns
+  with it however it is placed, so a prop no script will switch may be made static.
+- The game draws no flare at the light.
+- A model holds one light, at one lamp of the prop; its other lamps only glow. (A model with two nodes works, as
+  told below; the game sets state one.)
 
-The same desk was tried with its lamp as a light node in the model (`node light`, as a tile's lamps are written) and
-no light in its table row, in the client on 2026-12-16 by night, from an uncompiled model:
+Sixty-three models cast a light (2026-12-17): the rail yard's light tower, the Chop Shop clinic's surgical light, the
+Iron Sight Arms gunsmith bench and shooting booths, the Ares Depot watch booth, vehicle gate and drone dock, the
+Saeder-Krupp security booth, eight lamp-bar signs, and the desks, benches and booths of the later sheets. Every
+catalog entry with `cast` is one.
 
-- It lights the ground and characters, on a static copy and on one that is not, and it turns with the prop on both
-  (tried turned half and a quarter round, with the node 2.5 m off the middle to tell).
-- The game draws no flare at it.
-- `SetPlaceableIllumination` does not put it out. With `on`, `off`, `on2off` and `off2on` animations that key the
-  node's `multiplier` and `radius`, `PlayAnimation(ANIMATION_PLACEABLE_DEACTIVATE)` put it out and `..._ACTIVATE`
-  brought it back, on the copy that was not static.
-- Not tried: a model compiled by NeverBlender, more than one node on a prop, and what a player who enters later sees.
+The light's colour is its row of the game's `lightcolor.2da` with its brightest part at 1, its multiplier that
+brightest part (0.6 for DimWhite, 2 for BrightWhite), and its radius 12. Those were measured in the client by night
+against the light a row casts, a copy of the check-in desk lit each way side by side (2026-12-17): for DimWhite the
+ground lit above three levels of brightness came to 0.17, 0.059 and 0.022 of the view from the node and 0.18, 0.067
+and 0.024 from the row's light with its flare in view; for BrightWhite 0.29, 0.12 and 0.019 against 0.27, 0.12 and
+0.030. A radius of 5 or 8 lit about half as much ground. The copy with the node was put out and lit again by the
+call above in both runs, from a model compiled by the pinned compiler.
 
-No prop ships this way: the calls above are the standard until one does.
+### Why a node, and what the rows did before
+
+Until 2026-12-17 the light was named in the model's row of `placeables.2da` (`LightColor`, `LightOffsetX`, `Y`, `Z`)
+and switched with `SetPlaceableIllumination(oThing, bOn); RecomputeStaticLighting(GetArea(oThing));`. Two things
+were wrong with that. The game draws a star-shaped flare where such a light stands. And a static placeable casts
+it from where the offset lies unturned: the check-in desk placed static and turned half round had its flare and its
+pool of light over the far end of the desk from its lamp, while the copy beside it placed not static had them at
+the lamp (client, 2026-12-16, a static and a not static copy side by side at bearing π, and a quarter round). A
+light node lights on a static copy and on one that is not, turns with both, and has no flare (same day, with the
+node 2.5 m off the model's middle to tell). The user chose the node for every light-casting prop on 2026-12-17.
+
+`envkit game` writes the node for a model converted now. `envkit relight` gave it to the sixty-three models already
+in the pack without their sources: each compiled model decompiled, given the node and the animations, compiled
+again and read back, and refused unless every mesh came out with the triangles, the picture and the settings it
+had. It also cleared the rows' lights and wrote `cast` into the catalog. `envkit packed` holds the three together:
+a row of the kit that names a light, a model without its node, or an entry without `cast` is reported.
+
+Checked in the client on 2026-12-17 by night, from the pack's files after `envkit relight`: the light tower, the
+Ares watch booth, a lamp-bar sign and the burn barrel lit the ground, went dark with the call above (the barrel's
+flames with its light) and came back; a static copy of the light tower turned half round and a static surgical
+light turned a quarter round kept their light at their lamps, and no flare was drawn at any. `envkit check lights`
+on the furnishings set showed the same of its five: lit, out and on again.
+
+Two more things were tried the same night (user: "test these"; fixture ntwa), in a module of two areas:
+
+- **A light put out while nobody is there stays out for whoever comes in.** With the player sent to a second area,
+  the call above put out the check-in desk's light in the first (the module's log has the player in the second area
+  at that moment); sent back, the player found the desk dark and its ground unlit, and the call lit it again. So a
+  script need not put a light out again when a player enters. This was one player leaving and coming back, for whom
+  the client loads the area afresh, not a second player joining.
+- **A model may hold more than one light node.** A copy of the desk with two nodes, 2.5 m to either side, each keyed
+  in the four animations, lit the ground on both sides; one call put both out and one brought both back. A game set
+  still states one `light` for a prop, so no shipped model has two: this is what a later change to the sets could
+  rely on.
 
 ## A fire
 
@@ -108,9 +141,10 @@ a brazier:
 
 ```c
 AssignCommand(oThing, PlayAnimation(bOn ? ANIMATION_PLACEABLE_ACTIVATE : ANIMATION_PLACEABLE_DEACTIVATE));
-SetPlaceableIllumination(oThing, bOn);
-RecomputeStaticLighting(GetArea(oThing));
 ```
+
+The same animations key the barrel's cast light, a node of its model as above, so the one call puts out the flames
+and the light together.
 
 - Such a model has no lit parts, no `<name>_o` and no `lights` in the catalog: there is nothing to swap. With a
   glow map as well, a script that swapped the lights-out material in and played the animation in one go left the
@@ -120,8 +154,9 @@ RecomputeStaticLighting(GetArea(oThing));
 - The object must not be static, as above.
 
 Checked in the client on 2026-11-16 by night, from the converted files: the barrel burning and the ground lit
-orange, both gone with the calls above and the embers still glowing, and back again; then from the pack's files
-with `envkit check lights`, which stands a model with a fire among the lit props.
+orange, both gone with the calls then in use and the embers still glowing, and back again; then from the pack's files
+with `envkit check lights`, which stands a model with a fire among the lit props. Checked again on 2026-12-17 with
+its light a node and the one call above.
 
 ## Everything a player sees: `SetTextureOverride`
 
@@ -172,4 +207,6 @@ In the game client on 2026-11-11, from the files in the packs, at night:
 Nothing is done by hand. `tools/envkit` writes the whole set for any model whose game set names `lit` parts
 (`convert.skin`), `envkit placeables` and `envkit install` copy it into the packs and write `lights` into the
 catalog, and `ek_off` goes into `srn_envprop` whichever command meets it first. `convert.lights_script` and
-`convert.blackout_script` write the same calls as the functions above, for test fixtures.
+`convert.blackout_script` write the same calls as the functions above, for test fixtures. A `light` in a game set is
+written as the model's light node by `envkit game` (`convert.light_lines`), and `envkit placeables` gives its row no
+light and its catalog entry `cast`.
