@@ -1,0 +1,73 @@
+{
+ "schemaVersion": 1,
+ "kind": "srn-tailorkit-design",
+ "model": "gang-ghost-riders",
+ "number": 7050,
+ "sheet": {
+  "name": "FRFZ Denver ganger outfits concept sheet (lore accurate)",
+  "panel": "05 Ghost Riders Courier",
+  "file": "SRN_Concept_Art/Metahumans/Clothing/10_outfits_ganger_lore_accurate_01.png",
+  "sha256": "4e633f1cbc715b2763b970fce854e86e983745a6cdae4832837c6e4ce5ba531e",
+  "note": "Read by Claude on 2026-12-22 and built ahead of the user's review of the draft, at the user's word the same day (\"generate as many outfits for human male and female as you can\"). The number 7050 is Claude's proposal. Built on the two Human bodies only; its look awaits the user."
+ },
+ "look": "docs/armorkit/looks/gang-ghost-riders.json",
+ "wear": 0.75,
+ "glow": {
+  "colour": [
+   0.1,
+   0.95,
+   0.85
+  ],
+  "channels": {
+   "chest": "metal2"
+  }
+ },
+ "notes": [
+  "Top: a dark grey T-shirt under a cut-off, a sleeveless brown leather jacket hanging open, frayed at the armholes, steel studs over the shoulders and down its fronts; on its back the gang's patch, a diamond between two rockers, in turquoise, lit. The sheet's eagle on the shirt's front (a chest print of armorkit's), its fringed shoulder pieces, bead strings and bedroll are left out.",
+  "Trousers: black work trousers with cargo pockets, a strapped pad over each knee and an orange-red cloth tied round the right thigh. The sheet's woven sash, fringe and pouches are left out. Boots: brown work boots.",
+  "Gloves: black work gloves (the sheet's are fingerless: a glove is the whole hand). Belt: a brown leather belt, a piece of its own on the belt slot.",
+  "Glow: the patch on the cut-off's back glows turquoise (user, 2026-12-22: glow on outfits where it suits them)."
+ ],
+ "garments": {
+  "shirt": {
+   "kind": "tee",
+   "sleeve": {
+    "to": 0.45,
+    "end": "cuff"
+   },
+   "collar": true,
+   "placket": false,
+   "pocket": null,
+   "hood": false,
+   "neck": "buttoned",
+   "stripe": null,
+   "patch": null,
+   "vest": "cut-off"
+  },
+  "forearms": {
+   "kind": "bare"
+  },
+  "hands": {
+   "kind": "gloves"
+  },
+  "trousers": {
+   "kind": "street trousers",
+   "cargo": true,
+   "knee_pads": true,
+   "stripe": false,
+   "bandana": true,
+   "chain": false
+  },
+  "feet": {
+   "kind": "work boots"
+  },
+  "apron": null,
+  "belt": {
+   "kind": "leather belt",
+   "pieces": []
+  },
+  "neck": null,
+  "robe": []
+ },
+ "variants": []
+}

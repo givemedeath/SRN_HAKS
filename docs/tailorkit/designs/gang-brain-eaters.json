@@ -1,0 +1,77 @@
+{
+ "schemaVersion": 1,
+ "kind": "srn-tailorkit-design",
+ "model": "gang-brain-eaters",
+ "number": 7060,
+ "sheet": {
+  "name": "FRFZ Denver ganger outfits concept sheet (lore accurate)",
+  "panel": "09 Brain Eaters Street Predator",
+  "file": "SRN_Concept_Art/Metahumans/Clothing/10_outfits_ganger_lore_accurate_01.png",
+  "sha256": "4e633f1cbc715b2763b970fce854e86e983745a6cdae4832837c6e4ce5ba531e",
+  "note": "Read by Claude on 2026-12-22 and built ahead of the user's review of the draft, at the user's word the same day (\"generate as many outfits for human male and female as you can\"). The number 7060 is Claude's proposal. Built on the two Human bodies only; its look awaits the user."
+ },
+ "look": "docs/armorkit/looks/gang-brain-eaters.json",
+ "wear": 0.95,
+ "glow": {
+  "colour": [
+   0.8,
+   0.74,
+   0.55
+  ],
+  "channels": {
+   "chest": "metal2"
+  }
+ },
+ "notes": [
+  "Top: a black zipped hoodie, worn ragged, its hood bunched round the neck and down the back, long sleeves in ribbed cuffs, a pouch pocket, drawstrings; over it a cut-off, a sleeveless brown hide jacket hanging open, frayed, studded; on its back the gang's patch in a bone white, lit dimly. The sheet's teeth print on the front (a chest print of armorkit's), its tatters, tusks and bone trophies are left out.",
+  "Trousers: black work trousers with cargo pockets, heavily worn, a wallet chain on the left hip. The sheet's torn strips and hanging blades are left out. Boots: black work boots.",
+  "Gloves: black work gloves (the sheet's are fingerless: a glove is the whole hand). Belt: a black leather belt, a piece of its own on the belt slot.",
+  "Glow: the patch on the cut-off's back glows a dim bone white (user, 2026-12-22: glow on outfits where it suits them)."
+ ],
+ "garments": {
+  "shirt": {
+   "kind": "hoodie",
+   "sleeve": {
+    "to": 1.0,
+    "end": "long"
+   },
+   "collar": true,
+   "placket": true,
+   "zip": true,
+   "pocket": null,
+   "hood": true,
+   "neck": "buttoned",
+   "stripe": null,
+   "patch": null,
+   "pouch": true,
+   "vest": "cut-off"
+  },
+  "forearms": {
+   "kind": "shirt sleeves",
+   "cuff": "elastic",
+   "band": false
+  },
+  "hands": {
+   "kind": "gloves"
+  },
+  "trousers": {
+   "kind": "street trousers",
+   "cargo": true,
+   "knee_pads": false,
+   "stripe": false,
+   "bandana": false,
+   "chain": true
+  },
+  "feet": {
+   "kind": "work boots"
+  },
+  "apron": null,
+  "belt": {
+   "kind": "leather belt",
+   "pieces": []
+  },
+  "neck": null,
+  "robe": []
+ },
+ "variants": []
+}

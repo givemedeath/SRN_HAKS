@@ -1,0 +1,96 @@
+{
+ "kind": "srn-armorkit-look",
+ "model": "courier",
+ "reference": "FRFZ service outfits concept sheet, panel no panel: a role of Claude's own, in the sheet's style (a parcel courier) (SRN_Concept_Art/Metahumans/Clothing/10_outfits_service_01.png). The rows are picks by eye against the sheet (Claude, 2026-12-22), revised in the client on the Human bodies: the shirt, trousers and cap brown (row 131), the shirt's trim the same; the name tape and the shoulder patch cream (the second cloth, row 120); the sneakers black canvas on a white sole; the belt black.",
+ "colours": {
+  "cloth1": 131,
+  "cloth2": 120,
+  "leather1": 131,
+  "leather2": 23,
+  "metal1": 4,
+  "metal2": 4
+ },
+ "partColours": {
+  "chest": {
+   "cloth1": 131,
+   "cloth2": 120,
+   "leather1": 131,
+   "metal1": 4
+  },
+  "bicep": {
+   "cloth1": 131,
+   "cloth2": 120,
+   "leather1": 131
+  },
+  "pelvis": {
+   "cloth2": 131,
+   "cloth1": 23,
+   "leather1": 131,
+   "metal1": 4
+  },
+  "thigh": {
+   "cloth2": 131,
+   "metal1": 4
+  },
+  "shin": {
+   "cloth2": 131
+  },
+  "foot": {
+   "leather1": 23,
+   "leather2": 20,
+   "cloth1": 20,
+   "cloth2": 23,
+   "metal1": 4
+  },
+  "belt": {
+   "leather1": 23,
+   "cloth2": 131,
+   "metal1": 4
+  },
+  "neck": {
+   "cloth1": 131,
+   "cloth2": 120,
+   "leather1": 131,
+   "leather2": 23,
+   "metal1": 4
+  }
+ },
+ "blueprints": [
+  {
+   "resref": "srn_courier",
+   "name": "Courier's Uniform",
+   "parts": {
+    "neck": 4140,
+    "chest": 4140,
+    "belt": 4140,
+    "pelvis": 4140,
+    "robe": 0,
+    "shoulder": 0,
+    "bicep": 4140,
+    "forearm": 1,
+    "hand": 1,
+    "thigh": 4140,
+    "shin": 4140,
+    "foot": 4140
+   }
+  },
+  {
+   "resref": "srn_courier_nc",
+   "name": "Courier's Uniform, No Cap",
+   "parts": {
+    "neck": 1,
+    "chest": 4140,
+    "belt": 4140,
+    "pelvis": 4140,
+    "robe": 0,
+    "shoulder": 0,
+    "bicep": 4140,
+    "forearm": 1,
+    "hand": 1,
+    "thigh": 4140,
+    "shin": 4140,
+    "foot": 4140
+   }
+  }
+ ]
+}

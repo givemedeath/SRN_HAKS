@@ -1,0 +1,66 @@
+{
+ "schemaVersion": 1,
+ "kind": "srn-tailorkit-design",
+ "model": "street-hoodie",
+ "number": 3040,
+ "sheet": {
+  "name": "FRFZ streetwear outfits concept sheet",
+  "panel": "no panel: a role of Claude's own, in the sheet's style (a citizen in a hoodie)",
+  "file": "SRN_Concept_Art/Metahumans/Clothing/10_outfits_streetwear_01.png",
+  "sha256": "ad44a77d093a0e9a3ffbbdfeaf4db84b918cc9c08d07fb5c0fc93889476c48c0",
+  "note": "Read by Claude on 2026-12-22 and built ahead of the user's review of the draft, at the user's word the same day (\"generate as many outfits for human male and female as you can\"). The number 3040 is Claude's proposal. Built on the two Human bodies only; its look awaits the user."
+ },
+ "look": "docs/armorkit/looks/street-hoodie.json",
+ "wear": 0.5,
+ "notes": [
+  "Top: a grey zipped hoodie, its hood bunched round the neck and down the back, long sleeves in ribbed cuffs, a pouch pocket, drawstrings; plain, for a chest print of armorkit's.",
+  "Trousers: blue denim work trousers with cargo pockets, worn. Shoes: black sneakers on a white sole.",
+  "Hands bare. Belt: a brown leather belt, a piece of its own on the belt slot."
+ ],
+ "garments": {
+  "shirt": {
+   "kind": "hoodie",
+   "sleeve": {
+    "to": 1.0,
+    "end": "long"
+   },
+   "collar": true,
+   "placket": true,
+   "zip": true,
+   "pocket": null,
+   "hood": true,
+   "neck": "buttoned",
+   "stripe": null,
+   "patch": null,
+   "pouch": true,
+   "vest": "none"
+  },
+  "forearms": {
+   "kind": "shirt sleeves",
+   "cuff": "elastic",
+   "band": false
+  },
+  "hands": {
+   "kind": "bare"
+  },
+  "trousers": {
+   "kind": "street trousers",
+   "cargo": true,
+   "knee_pads": false,
+   "stripe": false,
+   "bandana": false,
+   "chain": false
+  },
+  "feet": {
+   "kind": "sneakers"
+  },
+  "apron": null,
+  "belt": {
+   "kind": "leather belt",
+   "pieces": []
+  },
+  "neck": null,
+  "robe": []
+ },
+ "variants": []
+}

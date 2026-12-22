@@ -1,0 +1,66 @@
+{
+ "schemaVersion": 1,
+ "kind": "srn-tailorkit-design",
+ "model": "courier",
+ "number": 4140,
+ "sheet": {
+  "name": "FRFZ service outfits concept sheet",
+  "panel": "no panel: a role of Claude's own, in the sheet's style (a parcel courier)",
+  "file": "SRN_Concept_Art/Metahumans/Clothing/10_outfits_service_01.png",
+  "sha256": "e2e63d216ed1f9d6d8becc679b10b05d68e6bc8420baaf7801f81038b25e3e88",
+  "note": "Read by Claude on 2026-12-22 and built ahead of the user's review of the draft, at the user's word the same day (\"generate as many outfits for human male and female as you can\"). The number 4140 is Claude's proposal. Built on the two Human bodies only; its look awaits the user."
+ },
+ "look": "docs/armorkit/looks/courier.json",
+ "wear": 0.35,
+ "notes": [
+  "Shirt: a brown uniform shirt, tucked in, short sleeves ending in a hemmed cuff just above the elbows, a collar, a buttoned front, a flapped pocket on each side of the chest, a name tape over the wearer's right one and a patch on the left shoulder.",
+  "Trousers: brown uniform trousers with cargo pockets. Shoes: black sneakers on a white sole.",
+  "Cap: the work cap, brown. Forearms and hands bare. Belt: a black leather belt, a piece of its own on the belt slot."
+ ],
+ "garments": {
+  "shirt": {
+   "kind": "uniform shirt",
+   "sleeve": {
+    "to": 0.45,
+    "end": "cuff"
+   },
+   "collar": true,
+   "placket": true,
+   "zip": false,
+   "pocket": "both",
+   "hood": false,
+   "neck": "buttoned",
+   "stripe": null,
+   "patch": "left",
+   "name": true,
+   "badge": false,
+   "vest": "none"
+  },
+  "forearms": {
+   "kind": "bare"
+  },
+  "hands": {
+   "kind": "bare"
+  },
+  "trousers": {
+   "kind": "uniform trousers",
+   "cargo": true,
+   "bands": false,
+   "knee_pads": false,
+   "check": false
+  },
+  "feet": {
+   "kind": "sneakers"
+  },
+  "apron": null,
+  "belt": {
+   "kind": "leather belt",
+   "pieces": []
+  },
+  "neck": {
+   "kind": "work cap"
+  },
+  "robe": []
+ },
+ "variants": []
+}
