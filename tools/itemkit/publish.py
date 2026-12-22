@@ -47,6 +47,7 @@ if __package__ in (None, ''):
 
 from tools import combat_release_manifest as crm  # the repository's GFF and 2DA readers
 from tools import shared_tools
+from tools.replace_archive import replacing
 
 REPO = Path(__file__).resolve().parents[2]
 
@@ -517,8 +518,10 @@ def rebuild(repo, tools):
     done = subprocess.run([shell, '-NoProfile', '-Command', "& ./tools/Build-Haks.ps1 -Pack @('srn_weapon','srn_2da') -SkipTlk"],
                           cwd=repo, capture_output=True, text=True)
     require(done.returncode == 0, 'Build-Haks failed: ' + done.stdout[-2000:] + done.stderr[-2000:])
-    (repo/MODULE_BUILT).parent.mkdir(parents=True, exist_ok=True)
-    tools.run('erf', '-c', '-e', 'MOD', '-f', repo/MODULE_BUILT, repo/MODULE)
+    with replacing(repo/MODULE_BUILT) as built:
+        tools.run('erf', '-c', '-e', 'MOD', '-f', built, repo/MODULE)
+        listed = sorted(line.strip() for line in tools.run('erf', '-t', '-f', built).splitlines() if line.strip())
+        require(listed == sorted(p.name for p in (repo/MODULE).iterdir() if p.is_file()), f'{MODULE_ARCHIVE} does not hold exactly the files of its folder')
 
 
 def payload_exact(archive, folder, suffixes):

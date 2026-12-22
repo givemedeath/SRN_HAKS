@@ -35,8 +35,14 @@ foreach ($hak in $registered) {
     $copies = Get-SrnHakCopies -Hak $hak
     $entries = @($source)
     $stage = Join-Path $outputDirectory ".copies-$($hak.Name)"
-    if (Test-Path -LiteralPath $stage) { Remove-Item -LiteralPath $stage -Recurse -Force }
+    # nwn_erf writes into the file it is given, and an existing pack may be a hard link to an archive (seven archived
+    # packs changed on 2026-12-22). The pack is built and read back in a folder of its own, under its own name (nwn_erf
+    # takes the archive type from it), then renamed over the old one. tools/replace_archive.py does this in Python.
+    $building = Join-Path $outputDirectory ".building-$($hak.Name).hak"
+    $built = Join-Path $building "$($hak.Name).hak"
+    foreach ($left in $stage, $building) { if (Test-Path -LiteralPath $left) { Remove-Item -LiteralPath $left -Recurse -Force } }
     try {
+        New-Item -ItemType Directory -Path $building | Out-Null
         if ($copies.Count -gt 0) {
             New-Item -ItemType Directory -Path $stage | Out-Null
             foreach ($copy in $copies.Keys) {
@@ -46,20 +52,21 @@ foreach ($hak in $registered) {
             }
             $entries += $stage
         }
-        & $tool -f $destination --no-symlinks -c @entries
-        if ($LASTEXITCODE -ne 0 -or -not (Test-Path -LiteralPath $destination -PathType Leaf)) {
+        & $tool -f $built --no-symlinks -c @entries
+        if ($LASTEXITCODE -ne 0 -or -not (Test-Path -LiteralPath $built -PathType Leaf)) {
             throw "Failed to build $($hak.Name).hak"
         }
+        $listing = @(& $tool -f $built -t | ForEach-Object { $_.Trim() } | Where-Object { $_ })
+        if ($LASTEXITCODE -ne 0) { throw "Failed to reopen $($hak.Name).hak" }
+        $expected = @(@(Get-ChildItem -LiteralPath $source -File | ForEach-Object { $_.Name }) + @($copies.Keys) | Sort-Object)
+        $actual = @($listing | Sort-Object)
+        if (($actual -join "`n") -cne ($expected -join "`n")) {
+            throw "$($hak.Name).hak inventory does not match its source directory and copies list."
+        }
+        [IO.File]::Move($built, $destination, $true)
     }
     finally {
-        if (Test-Path -LiteralPath $stage) { Remove-Item -LiteralPath $stage -Recurse -Force }
-    }
-    $listing = @(& $tool -f $destination -t | ForEach-Object { $_.Trim() } | Where-Object { $_ })
-    if ($LASTEXITCODE -ne 0) { throw "Failed to reopen $($hak.Name).hak" }
-    $expected = @(@(Get-ChildItem -LiteralPath $source -File | ForEach-Object { $_.Name }) + @($copies.Keys) | Sort-Object)
-    $actual = @($listing | Sort-Object)
-    if (($actual -join "`n") -cne ($expected -join "`n")) {
-        throw "$($hak.Name).hak inventory does not match its source directory and copies list."
+        foreach ($left in $stage, $building) { if (Test-Path -LiteralPath $left) { Remove-Item -LiteralPath $left -Recurse -Force } }
     }
     Write-Host "Built and reopened $destination ($($expected.Count) resources$(if ($copies.Count) { ", $($copies.Count) of them copies" }))"
 }
