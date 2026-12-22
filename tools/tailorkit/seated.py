@@ -1,4 +1,4 @@
-"""Build an experimental seated variant of a detailed TailorKit jacket without repainting it."""
+"""Seated jacket bindings and overlays. The standalone study reuses a coat without repainting it."""
 import argparse
 import hashlib
 import json
@@ -149,6 +149,30 @@ def overlay(body, plays, frames):
             clips[clip]['animroot'] = name
     layer = {'parent': plays['supermodel'], 'model': body, 'nodes': models[body]['nodes'], 'clips': clips}
     return name, robe.overlay_text(name, layer, extra=helpers(body))
+
+
+def check_cut(body, number, kind, model, open_front, outfit):
+    """Keep the fitted lap and hem settings on the cuts and rigs they were reviewed on."""
+    from .coat_baseline import BODIES, OVER, OUTFITS
+    job = f'coat{number}'
+    require(body in BODIES and job in OVER, 'Unreviewed seated body or robe number')
+    require(model == OUTFITS[OVER[job]] and kind == ('blazer' if number == 5010 else 'puffer jacket')
+            and open_front == (number != 4020) and outfit and outfit[1] == (5010 if number == 5010 else 4020),
+            'Seated cut, opening or underlying outfit does not match the robe number')
+
+
+def stage_overlay(output, body, plays, frames):
+    """Keep the body contract candidate out of the robe resources and pin it in the bake."""
+    name, text = overlay(body, plays, frames)
+    path = output / 'overlays' / (name + '.mdl')
+    path.parent.mkdir()
+    path.write_bytes(text.encode('cp1252'))
+    parsed = anim_library.load_model(path)
+    require(parsed['name'] == name and parsed['parent'] == plays['supermodel'] and set(parsed['clips']) == set(CLIPS),
+            'Seated overlay did not round-trip')
+    failures = robe.model_failures(path)
+    require(not failures, '; '.join(failures))
+    return {'name': name, 'parent': plays['supermodel'], 'sha256': publish.sha(path)}
 
 
 def build(source, output, body_pack, animations):

@@ -1,13 +1,49 @@
 import unittest
+import tempfile
+from pathlib import Path
 
 import numpy as np
 
 from tools.armorkit import robe
 from tools.phenomorpher.phenomorpher.engine import anim_library
-from tools.tailorkit import seated
+from tools.tailorkit import coat_production as production, jacket, seated
 
 
 class SeatedTest(unittest.TestCase):
+    def test_production_scope_and_pins(self):
+        base = production.base
+        lock = base.read(production.LOCK)
+        self.assertEqual(lock['baselineSha256'], production.publish.sha(base.LOCK))
+        self.assertEqual(set(lock['resources']), set(base.BODIES))
+        self.assertEqual(set(lock['overlays']), {f'tk_lap1_{body}.mdl' for body in base.BODIES})
+        for body, job in production.JOBS:
+            number = int(job[4:])
+            self.assertEqual(set(lock['resources'][body]), set(base.OVER))
+            self.assertEqual(set(lock['resources'][body][job]), {body + '_robe' + job[4:] + ext
+                             for ext in ('.mdl', '.mtr', '.plt', 'n.tga', 'r.tga')})
+            seated.check_cut(body, number, 'blazer' if number == 5010 else 'puffer jacket',
+                             base.OUTFITS[base.OVER[job]], number != 4020, ('parts', 5010 if number == 5010 else 4020))
+        for body, number, opened in [('pmh2', 4020, False), ('pmh0', 4021, False), ('pfh0', 5010, True)]:
+            with self.assertRaises(ValueError):
+                seated.check_cut(body, number, 'puffer jacket', 'street-vendor', opened, ('parts', 4020))
+        with self.assertRaisesRegex(ValueError, '--detail'):
+            jacket.write(None, 'unused', 'pack', 'pmh0', 4020, 'donor', folders=['stock'], seated=True)
+
+    def test_stage_requires_all_overlay_and_parent_bytes_and_nothing_else(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            stage = Path(tmp) / 'body-overlays'
+            stage.mkdir()
+            path = stage / 'layer.mdl'
+            path.write_bytes(b'approved')
+            lock = {'overlays': {path.name: production.publish.sha(path)}, 'parents': {}}
+            production.check_stage(Path(tmp), lock, [])
+            path.write_bytes(b'drift')
+            with self.assertRaisesRegex(ValueError, 'SHA-256'):
+                production.check_stage(Path(tmp), lock, [])
+            path.rename(stage / 'other.mdl')
+            with self.assertRaisesRegex(ValueError, 'unexpected.*\nmissing'):
+                production.check_stage(Path(tmp), lock, [])
+
     def setUp(self):
         root = np.eye(4)
         root[2, 3] = robe.WAIST_HEIGHT

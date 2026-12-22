@@ -1,5 +1,7 @@
 # Tailor Toolkit (tools/tailorkit)
 
+For the nine reviewed puffer and blazer builds, see [production staging](../../docs/tailorkit/coat-production.md).
+
 ## Overview
 The `tools/tailorkit` package builds clothes procedurally from the body itself rather than from a generated reference
 image: each garment part is the body's own part stood off its skin, shaped to armorkit's seam contract, draped as cloth in

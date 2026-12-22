@@ -35,7 +35,8 @@ def command_jacket(args):
     outfit = None if args.over is None else (args.over, over_number)
     record = jacket.write(layout_library(args.xatlas), args.output, args.body_pack, args.body, args.number, args.donor,
                           outfit=outfit, wear=args.wear, open_front=args.open,
-                          folders=args.animations, kind=args.kind, model=model, detail=args.detail, shoulders=args.shoulders)
+                          folders=args.animations, kind=args.kind, model=model, detail=args.detail, shoulders=args.shoulders,
+                          seated=args.seated)
     result = {'body': args.body, 'models': record['models'], 'triangles': record['triangles'], 'gates': record['gates']}
     if args.sheet and record['gates']['passed']:
         from tools.armorkit import robe
@@ -91,6 +92,7 @@ def main(argv=None):
     p.add_argument('--sheet', action='store_true', help='draw nine offline poses from front and left in OUTPUT/review.png after the gates pass')
     p.add_argument('--detail', action='store_true', help='model zip and pockets on either puffer, or lapels, collar, flaps and buttons on an open blazer')
     p.add_argument('--shoulders', action='store_true', help='smooth the fitted armholes and seat the lining behind the finished shoulders')
+    p.add_argument('--seated', action='store_true', help='bind seated joints and stage a body overlay (requires --detail --shoulders)')
     p.set_defaults(handler=command_jacket)
     p = commands.add_parser('ledger', help="write the record of an outfit's builds for armorkit's publish --record")
     p.add_argument('ledger', help='the file to write')

@@ -1,5 +1,8 @@
 # Seated coat motion study
 
+For the nine reviewed combinations use [production staging](coat-production.md).
+The standalone study below remains available for comparing a saved detailed build.
+
 This opt-in experiment takes a passing detailed jacket build from the
 [shoulder fit](shoulder-fit.md) pass. The first review covers blazer 5010, open puffer
 4021 and closed puffer 4020 on Human male, Human female and Troll male. Use the same
