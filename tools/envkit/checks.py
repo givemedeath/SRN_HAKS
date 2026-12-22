@@ -25,6 +25,7 @@ from pathlib import Path
 
 from tools.armorkit import client
 from tools.armorkit.client_fixture import field, gff_float
+from tools.replace_archive import replacing
 
 from . import convert, prop_fixture as fixture, require, tile
 
@@ -755,7 +756,8 @@ def doors(game, user, captures, *, module='ektool', name='ekdoors', ticks=150):
     run([tool('nwn_script_comp'), '--root', game, '--userdirectory', user, '--no-ovr', script])
     require(script.with_suffix('.ncs').is_file(), 'The entry script did not compile'); script.unlink()
     ifo['Mod_OnClientEntr'] = field('resref', name + '_en'); write('module.ifo', ifo)
-    run([tool('nwn_erf'), '-c', '-f', user / 'modules' / f'{name}.mod', '-e', 'MOD', work / 'module'])
+    with replacing(user / 'modules' / f'{name}.mod') as built:  # an earlier check's module may be a hard link to an archive
+        run([tool('nwn_erf'), '-c', '-f', built, '-e', 'MOD', work / 'module']); run([tool('nwn_erf'), '-t', '-f', built])
     wait_for_clients(3000)
     (user / 'settings.tml').write_text(client.SETTINGS.format(width=1600, height=900), encoding='utf-8')
     process = client.start(game, user, name, width=1600, height=900)
