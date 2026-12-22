@@ -66,15 +66,17 @@ class UniformShirtTest(unittest.TestCase):
         self.assertEqual(_at(points, layer, tailor.POCKET['x'], tailor.POCKET['top'] * MARKS['tall'] - tailor.SHIELD[2]), L['metal1'])
 
     def test_a_high_visibility_vest_leaves_the_shirt_at_the_neck_the_shoulders_and_the_waist(self):
-        points, layer, _ = _chest(_shirt('uniform shirt', vest='hi-vis', stripe=None, pocket=None))
+        points, layer, shade = _chest(_shirt('uniform shirt', vest='hi-vis', stripe=None, pocket=None))
         made = tailor.VESTS['hi-vis']
-        self.assertEqual(_at(points, layer, 0.03, 0.22), L['metal2'])  # the vest
-        self.assertEqual(_at(points, layer, made['bands'][0], 0.22), L['metal1'])  # a band over the shoulder
-        self.assertEqual(_at(points, layer, 0.03, made['bands'][1] * MARKS['tall']), L['metal1'])  # the band round the chest
+        self.assertEqual(_at(points, layer, 0.03, 0.22), L['leather2'])  # the vest
+        self.assertEqual(_at(points, layer, made['bands'][0], 0.22), L['cloth2'])  # a band over the shoulder
+        self.assertEqual(_at(points, layer, 0.03, made['bands'][1] * MARKS['tall']), L['cloth2'])  # the band round the chest
         self.assertEqual(_at(points, layer, 0.03, 0.06), L['cloth1'])  # in the V
         self.assertEqual(_at(points, layer, 0.12, MARKS['tall'] - 0.01), L['cloth1'])  # over the waist
         near = np.linalg.norm(points - MARKS['arms'][1], axis=1) < made['armhole'] - 0.01
-        self.assertFalse(np.isin(layer[near], [L['metal1'], L['metal2']]).any())
+        self.assertFalse(np.isin(layer[near], [L['leather2'], L['cloth2']]).any())
+        self.assertFalse((layer == L['metal2']).any())  # its bands are no metal: the client drew a metal channel near black
+        self.assertGreater(shade[layer == L['leather2']].mean(), 190)  # bright whatever the shirt under it
 
     def test_a_cut_off_hangs_open_and_carries_its_patch_behind(self):
         cut = _shirt('tee', vest='cut-off', stripe=None, patch=None)
@@ -165,9 +167,10 @@ class TrousersTest(unittest.TestCase):
         points, _, layer = self._leg('shinr', {'kind': 'uniform trousers', 'cargo': True, 'bands': True, 'knee_pads': False, 'check': False})
         up = points[:, 2] - 0.10
         for low in tailor.BANDS[:2]:
-            self.assertTrue((layer[(up > low + 0.004) & (up < low + tailor.BANDS[2] - 0.004)] == L['metal2']).all())
-        self.assertFalse((layer[up > tailor.BANDS[1] + tailor.BANDS[2] + 0.004] == L['metal2']).any())
-        self.assertFalse((self._leg('shinr', {'kind': 'uniform trousers', 'cargo': True, 'bands': False, 'knee_pads': False, 'check': False})[2] == L['metal2']).any())
+            self.assertTrue((layer[(up > low + 0.004) & (up < low + tailor.BANDS[2] - 0.004)] == L['leather1']).all())
+        self.assertFalse((layer[up > tailor.BANDS[1] + tailor.BANDS[2] + 0.004] == L['leather1']).any())
+        self.assertFalse((layer == L['metal2']).any())
+        self.assertFalse((self._leg('shinr', {'kind': 'uniform trousers', 'cargo': True, 'bands': False, 'knee_pads': False, 'check': False})[2] == L['leather1']).any())
 
     def test_a_knee_pad_is_on_the_knees_front_with_straps_behind(self):
         points, normals, layer = self._leg('legl', {'kind': 'uniform trousers', 'cargo': False, 'bands': False, 'knee_pads': True, 'check': False})
@@ -184,7 +187,7 @@ class TrousersTest(unittest.TestCase):
     def test_a_gangers_stripe_runs_down_the_outside_and_its_bandana_round_the_right_thigh(self):
         street = {'kind': 'street trousers', 'cargo': False, 'knee_pads': False, 'stripe': True, 'bandana': True, 'chain': False}
         points, normals, layer = self._leg('legr', dict(street))
-        striped = layer == L['metal2']
+        striped = layer == L['leather1']
         self.assertTrue(striped.any() and (normals[striped][:, 0] > 0.9).all())
         up = points[:, 2] - 0.52
         tied = (up > tailor.BANDANA[0] + 0.004) & (up < tailor.BANDANA[0] + tailor.BANDANA[1] - 0.004) & ~striped
@@ -202,6 +205,11 @@ class SneakerTest(unittest.TestCase):
         style = lambda name, key: boot.STYLES[name].get(key, getattr(boot, key))
         self.assertLess(style('sneakers', 'TOP'), style('work boots', 'TOP'))
         self.assertGreater(style('sneakers', 'SLAB'), style('derby shoes', 'SLAB'))
+
+
+class ShouldersTest(unittest.TestCase):
+    def test_every_kind_but_the_work_shirt_has_its_shoulders_carried_over_its_sleeves(self):
+        self.assertEqual(set(design.DEFAULTS['shirt']) - set(tailor.YOKED), {'work shirt'})
 
 
 class GlowTest(unittest.TestCase):

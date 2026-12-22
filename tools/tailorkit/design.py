@@ -49,9 +49,8 @@ DEFAULTS = {
         # a uniform's or a coverall's shirt (the transit worker, the mechanic, the custodian, the warehouse hand): the
         # work shirt's cut and twill. `zip`: its front closed by a zip, not buttons; `pocket` may be `both`, flapped;
         # `patch` may be `both` shoulders; `name`: a name tape over the wearer's right pocket, in the stripe's channel;
-        # `badge`: a metal shield over the left; `vest`: a `hi-vis` vest drawn over it (the second metal: the metal
-        # rows hold the safety colours; its reflective bands the first, with the snaps), the shirt showing at the neck, the
-        # shoulders and the waist
+        # `badge`: a metal shield over the left; `vest`: a `hi-vis` vest drawn over it (the second leather, its
+        # reflective bands the second cloth, with the shirt's own), the shirt showing at the neck, the shoulders and the waist
         'uniform shirt': {
             'sleeve': {'to': 0.45, 'end': 'cuff'},
             'collar': True, 'placket': True, 'zip': False, 'pocket': 'both', 'hood': False, 'neck': 'buttoned',
@@ -89,10 +88,10 @@ DEFAULTS = {
         'work trousers': {},
         'dress trousers': {'crease': True},  # a fine wool, welt pockets behind, no rivets; `crease`: pressed down each leg's front and back
         # work trousers as a uniform's or a coverall's: `cargo` pockets on the thighs or none; `bands`: two reflective
-        # bands round each shin (the second metal); `knee_pads`: strapped pads over the knees (the second leather);
+        # bands round each shin (the first leather: `tailor.TRIM_LEG`); `knee_pads`: strapped pads over the knees (the second leather);
         # `check`: woven in a small check, a cook's
         'uniform trousers': {'cargo': True, 'bands': False, 'knee_pads': False, 'check': False},
-        # a ganger's: work trousers with `knee_pads` or none, a `stripe` down the outside of each leg (the second metal, the
+        # a ganger's: work trousers with `knee_pads` or none, a `stripe` down the outside of each leg (a leg's first leather and the pelvis's second: `tailor.TRIM_LEG`, the
         # gang's colour) and a `bandana` tied round the right thigh (the first cloth, with the pocket bags), a wallet `chain` from the belt to the back
         # pocket on the left (the first metal)
         'street trousers': {'cargo': True, 'knee_pads': False, 'stripe': False, 'bandana': False, 'chain': False},

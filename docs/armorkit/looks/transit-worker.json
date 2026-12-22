@@ -1,7 +1,7 @@
 {
  "kind": "srn-armorkit-look",
  "model": "transit-worker",
- "reference": "FRFZ workwear outfits concept sheet, panel 06 Transit Worker (Transit / Operations) (SRN_Concept_Art/Metahumans/Clothing/10_outfits_workwear_01.png). The rows are picks by eye against the sheet (Claude, 2026-12-22), revised in the client on the Human bodies: the shirt and trousers a dark navy (cloth row 135; row 139 read a royal blue in the client), the shirt's trim the same; its reflective bands and name tape a silver grey (the second cloth, row 20), the trousers' bands silver (the second metal, row 4); the buttons steel; the belt and boots black (row 23); the cap navy with a silver patch.",
+ "reference": "FRFZ workwear outfits concept sheet, panel 06 Transit Worker (Transit / Operations) (SRN_Concept_Art/Metahumans/Clothing/10_outfits_workwear_01.png). The rows are picks by eye against the sheet (Claude, 2026-12-22), revised in the client on the Human bodies: the shirt and trousers a dark navy (cloth row 135; row 139 read a royal blue in the client), the shirt's trim the same; its reflective bands and name tape a silver grey (the second cloth, row 20), the trousers' bands the same (the shins' first leather, row 20: a metal channel read dark in the client); the buttons steel; the belt and boots black (row 23); the cap navy with a silver patch.",
  "colours": {
   "cloth1": 135,
   "cloth2": 20,
@@ -40,7 +40,7 @@
   },
   "shin": {
    "cloth2": 135,
-   "metal2": 4
+   "leather1": 20
   },
   "foot": {
    "leather1": 23,

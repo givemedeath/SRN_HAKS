@@ -22,9 +22,9 @@
    "chest": "cloth2",
    "bicep": "cloth2",
    "fore": "cloth2",
-   "pelvis": "metal2",
-   "leg": "metal2",
-   "shin": "metal2",
+   "pelvis": "leather2",
+   "leg": "leather1",
+   "shin": "leather1",
    "foot": "cloth1"
   }
  },

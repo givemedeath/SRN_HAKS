@@ -1255,7 +1255,7 @@ def paint(token, points, roles, normals, marks, wear=0.5, hem=None, opened=None)
     shade += FOLD_SHADE * (fold / 0.0034 - 0.35)
     plain = (shade.copy(), height.copy())  # the cloth alone: what a vest drawn over the shirt is drawn on (`VEST`)
     vest = np.zeros(len(points), bool)  # the second leather
-    reflective = np.zeros(len(points), bool)  # the second metal
+    reflective = np.zeros(len(points), bool)  # a hi-vis vest's bands (the second cloth) or a cut-off's back patch (the second metal, lit by a design's glow)
     role = lambda name: roles == ROLES.index(name)
     grime = np.zeros(len(points))  # 0-1: where hands, sweat and dust darken a worn shirt
     trim = np.zeros(len(points), bool)  # the first leather
@@ -1537,8 +1537,9 @@ def paint(token, points, roles, normals, marks, wear=0.5, hem=None, opened=None)
     layer = np.where(hooded, export.LAYERS['leather2'], layer)
     if worn_over == 'cut-off':
         layer = np.where(vest & ~studs, np.where(reflective, export.LAYERS['metal2'], export.LAYERS['cloth2']), layer)
-    elif worn_over is not None:  # the metal rows hold the safety colours: the vest the second metal, its bands silver with the snaps
-        layer = np.where(vest, np.where(reflective, export.LAYERS['metal1'], export.LAYERS['metal2']), layer)
+    elif worn_over is not None:  # the vest the second leather, its reflective bands the second cloth, with the shirt's own bands. In a metal channel the
+        # vest read as bronze at any shade and its bands near black (client, 2026-12-22): the client draws a metal channel as metal, dark under a dark sky
+        layer = np.where(vest & ~studs, np.where(reflective, export.LAYERS['cloth2'], export.LAYERS['leather2']), layer)
     layer = np.where(tie, export.LAYERS['cloth2'], layer)
     if token == 'chest' and cut['neck'] == 'open':  # the bare chest in the open neck: the body's own skin (`laid_part` copies its
         # shades in), its edges the shirt's fronts laid open, shaded where they turn, a thin chain hung across it
@@ -2473,6 +2474,8 @@ WAISTBAND = 0.038  # metres below the waist's joint dress trousers' waistband en
 POCKET_IN = (0.008, (0.0, 1 / 3, 2 / 3), 0.5, 0.6)  # dress trousers' front pockets: metres their opening keeps inside what faces forward, at which parts of its length; the least it is drawn in by; the normal's forward part that counts as facing forward
 WELT_POCKET = (0.085, 0.085, 0.058)  # metres: a welt pocket behind, its middle out from the seat's seam, below the waist, and its half width
 CARGO = (0.13, 0.31, 0.065, 0.055)  # metres: a cargo pocket's bottom and top above the knee, its half width and its flap's depth
+TRIM_LEG = {'pelvis': 'leather2', 'leg': 'leather1'}  # the channel of a trouser leg's reflective bands and side stripe: a leather the part has no other use for (the pelvis's
+# first is its back pockets', a leg's second its knee pads' with the stripe's over it). In the second metal they read near black: the client draws a metal channel as metal (2026-12-22)
 BANDS = (0.15, 0.24, 0.05)  # metres: a uniform's reflective bands round the shin, each one's foot above the ankle, and their width
 KNEE_PAD = (0.068, 0.085, 0.024, 0.04, -0.012)  # metres: a knee pad's half width and half height, its straps' width, and its middle before and above the knee's joint
 CHECK = 0.009  # metres: a cook's check, the width of one of its stripes
@@ -2497,7 +2500,7 @@ def paint_trousers(token, points, roles, normals, marks, legs, wear=0.5, opened=
     cut = marks.get('trousers') or {}
     dress = cut.get('kind') == 'dress trousers'  # a fine wool: welt pockets behind, no rivets or cargo pockets, a pressed crease
     cargo = not dress and cut.get('cargo', True)  # a uniform's trousers may have none
-    reflect = np.zeros(len(points), bool)  # the second metal: a uniform's reflective bands
+    reflect = np.zeros(len(points), bool)  # a uniform's reflective bands and a side stripe: `TRIM_LEG`'s channel
     pad = np.zeros(len(points), bool)  # the second leather: its knee pads
     shade = np.full(len(points), float(DRESS_SHADE if dress else TROUSER_SHADE))
     height = np.zeros(len(points))
@@ -2705,7 +2708,7 @@ def paint_trousers(token, points, roles, normals, marks, legs, wear=0.5, opened=
     if token == 'pelvis' and cut.get('chain'):
         shade = np.where(linked, chain_shade, shade)
     layer = np.where(rivet, export.LAYERS['metal1'], np.where(canvas, export.LAYERS['leather1'], np.where(lining, export.LAYERS['cloth1'], export.LAYERS['cloth2'])))
-    layer = np.where(reflect, export.LAYERS['metal2'], np.where(pad, export.LAYERS['leather2'], layer))
+    layer = np.where(reflect, export.LAYERS[TRIM_LEG['pelvis' if token == 'pelvis' else 'leg']], np.where(pad, export.LAYERS['leather2'], layer))
     return np.clip(np.round(shade), texture.SHADES[0], texture.SHADES[1]).astype(int), layer, height
 
 
@@ -2849,6 +2852,9 @@ def worn_parts(parts):
                     **({'skin': part['role'] == ROLES.index('skin')} if 'skin_uv' in part else {})} for token, part in parts.items()}
 
 
+YOKED = ('dress shirt', 'uniform shirt', 'tee', 'hoodie')  # the kinds whose sleeves are set in and whose shoulders run out over them (`yoked`): every kind but the work
+# shirt, whose published builds keep their shoulders (`docs/tailorkit/coat-baseline-v1.json`). Left to the dress shirt alone, the kinds added after it had the
+# puffed sleeve heads it was made to end (client, Human female, 2026-12-22)
 SLIM = {'dress shirt': {'g': (0.215, 20, 0.03)}}  # (`sleeves_slimmed`) by the shirt's kind and the body's race letter: of the upper arm's length, the mean radius a sleeve
 # is cut to at the most (a Human male's upper arm is 0.21 of its length round the shoulder, a Troll male's 0.26, bare);
 # rings the sleeve is read in from its shoulder joint to its hem; of the arm's length either side of a ring it is read
@@ -3217,7 +3223,7 @@ def run(output, body_pack, body_textures, number, xatlas, *, body='pmh0', game=N
     contract = seams.load_contract()
     shirt_cut = garments['shirt']
     parts, notes = shirt(bones, skin, own, contract, body, sleeve=shirt_cut['sleeve']['to'], hooded=shirt_cut.get('hood', False), sleeve_end=shirt_cut['sleeve']['end'],
-                         neck=shirt_cut['neck'], set_in=shirt_cut['kind'] == 'dress shirt')  # the vendor's without its hood (user, 2026-12-07)
+                         neck=shirt_cut['neck'], set_in=shirt_cut['kind'] in YOKED)  # the vendor's without its hood (user, 2026-12-07)
     legs, leg_notes = trousers_and_shoes(bones, skin, own, contract, body, parts['chest'], feet=garments['feet']['kind'])
     parts.update(legs)
     if garments['forearms']['kind'] == 'shirt sleeves':  # the shirt's own sleeves run on to the wrists, the hands bare or gloved
@@ -3248,7 +3254,7 @@ def run(output, body_pack, body_textures, number, xatlas, *, body='pmh0', game=N
     notes['held'] = held_to_contract(parts, bones, body, contract)  # every end as the seam gate reads it, last
     marks = {**landmarks(bones), **({'glow': designed['glow']} if designed.get('glow') else {}), 'shirt': shirt_cut, 'forearms': garments['forearms'] if garments['forearms']['kind'] != 'bare' else None,
              'trousers': garments['trousers'], 'feet': garments['feet']}
-    if shirt_cut['kind'] == 'dress shirt':  # its shoulders run out onto its sleeves (`yoked`)
+    if shirt_cut['kind'] in YOKED:  # its shoulders run out onto its sleeves (`yoked`)
         notes['yoke'] = yoked(parts['chest'], {side: parts['bicep' + side] for side in 'lr'}, bones)
         # and the shoulders' ends are held again: a yoke gives a sleeve's head more room in the chest, and the
         # contract's overlap is capped by that room, so a sleeve held before it was then short of it (pfg2 by 0.5 cm,
