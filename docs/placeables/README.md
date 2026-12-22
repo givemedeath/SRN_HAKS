@@ -30,15 +30,17 @@ row's.
 
 ## Walkmeshes changed since the import
 
-A placeable's `.pwk` keeps people out of it, and the engine's own sight test stops at one that stands up from the ground. The
-imported cars have flat ones, so a runner can shoot over a car. Three junked cars, rows 1225 (`car_sm_r`), 1227 (`car_blk_dmg`)
-and 6019 (`jr_car_blk_dmg`), had their whole model instead, so nobody could shoot over a wreck 1.3 metres high. Theirs is now the
-outline of the old walkmesh seen from above, flat on the ground (user, 2026-12-22: "Yes, fix the wrecks"). It fills the same
-box to a tenth of a millimetre. Models, names and rows are as they were. `docs/imports/mdrnee_placeable-manifest.json` keeps the
-hashes of the files as imported.
+A placeable's `.pwk` keeps people out of it, and the engine's own sight test stopped at each one tried that stands up from the
+ground. Most imported cars have flat ones, so a runner can shoot over a car. Three junked cars, rows 1225 (`car_sm_r`), 1227
+(`car_blk_dmg`) and 6019 (`jr_car_blk_dmg`), had their whole model instead, so nobody could shoot over a wreck 1.3 metres high.
+Theirs is now an outline drawn tight round the old walkmesh seen from above, flat on the ground (user, 2026-12-22: "Yes, fix
+the wrecks"). It fills the same box to a tenth of a millimetre, and closes the notches the old one left open, so nobody steps
+over `car_sm_r`'s loose wheels any more. Models, names and rows are as they were.
+`docs/imports/mdrnee_placeable-manifest.json` keeps the hashes of the files as imported.
 
 On the pinned server (8193.37.17) `LineOfSightObject` was blocked past all three before and is clear now, and people sent across
-them walk around them. Row 6022 (`jr_car_sm_r`) still has the old kind.
+them walk around them. Other vehicles still have walkmeshes that stand up, and have not been tried: the junked 1224, 1226, 1230,
+6020, 6021 and 6022, the jeeps 1051 to 1054 and 6041 to 6044, and the flatbeds 20877 to 20880.
 
 ## The categories
 
