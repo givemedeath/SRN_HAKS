@@ -2565,6 +2565,18 @@ BELTED = (0.002, 0.10, 0.004, 0.012, 72)  # a tucked shirt over a dress belt (`b
 UNDERCUT = (0.004, 0.012)  # metres over the waist's joint from where such a shirt rounds in to its belt, as far in as down, and what it keeps off the trousers
 
 
+def taut(radius):
+    """How far out a band drawn tight lies round something that stands `radius` out in evenly spaced directions: along its
+    convex outline, bridging every hollow. Averaging the radii of neighbouring directions instead stood a band off the
+    back, where they change fastest: the bartender's by 3.4 to 3.6 cm on the Large Orc male, against 1.4 at his sides."""
+    radius = np.asarray(radius, float)
+    turns = np.arange(len(radius)) * 2 * np.pi / len(radius)
+    ways = np.column_stack([np.sin(turns), np.cos(turns)])
+    planes = scipy.spatial.ConvexHull(radius[:, None] * ways).equations  # planes[:, :2] @ x + planes[:, 2] <= 0 inside
+    along = ways @ planes[:, :2].T
+    return np.where(along > 1e-9, -planes[:, 2] / np.where(along > 1e-9, along, 1.0), np.inf).min(axis=1)
+
+
 def _around_axis(point, normal, ring, centre, ways):
     """How far from the vertical line through `centre`, along each level way of `ways`, a joint's envelope `ring` (radii about
     its axis, `seams.frame`) lies."""
