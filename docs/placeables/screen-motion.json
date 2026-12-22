@@ -69,11 +69,14 @@
   "ek_bk_cishopco",
   "ek_bk_lsrecept",
   "ek_bk_nssitesi",
-  "ek_st_console"
+  "ek_st_console",
+  "ek_bk_dntermin",
+  "ek_bk_zdmaptab"
  ],
  "pulsing": [
   "ek_hs_djbooth",
-  "ek_bk_hsbillbo"
+  "ek_bk_hsbillbo",
+  "ek_bk_dnlegacy"
  ],
  "textures": {
   "compbank": [{"box": [0, 0, 1, 1], "kind": "lit"}],

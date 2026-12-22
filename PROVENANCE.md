@@ -2357,6 +2357,7 @@ pixels.
 Seen in the client from the front, behind and one side by day (fixtures shpday1 to shpday5), the lit ones by night
 (shpnight1 to shpnight3; the brazier's flame and light in shpday2). The map table, the console, the kiosk and the
 holding barrier were built again with their corners' shading corrected (review, 2026-12-22) and seen by day (shpday6).
+The screens of the map table, the console and the kiosk move (`docs/placeables/screen-motion.json`; review, 2026-12-22).
 Not checked: use in an area.
 
 ## Furnishings through Meshy (`srn_envprop`, `srn_2da`; 2026-12-16)
