@@ -72,7 +72,16 @@ class FirearmEffectTests(unittest.TestCase):
             rows = {r['sourceResource']: r for r in record['resources']}; shown = rows['wbwsl_b_076.mdl']
             self.assertEqual((shown['sha256'], shown['bytes']), (hashlib.sha256(EFFECT).hexdigest(), len(EFFECT)))
             self.assertEqual(shown['preEffectsSha256'], shown['approvedSourceSha256']); self.assertNotEqual(shown['sha256'], shown['preEffectsSha256'])
+            self.assertEqual(shown['firearmEffects'], P.effects_text(EFFECT))
             self.assertNotIn('preEffectsSha256', rows['wbwsl_m_016.mdl']); self.assertEqual(record['items'][0]['family'], 'F7')
+
+    def test_the_recorded_effects_are_the_ones_the_model_holds(self):
+        flash, gas, casing = b'srn_flash01\0fxpa_flare\0', b'srn_flash01\0FXPA_smoke01\0', b'srn_casing01\0srnfx_casing\0'
+        for data, wanted in ((flash + casing, '(muzzle flash; casing emitters; '), (flash, '(muzzle flash; no casings; '),
+                             (gas, '(gas puff, no muzzle flash; no casings; '),
+                             (flash + gas + casing, '(muzzle flash and smoke; casing emitters; '),
+                             (b'srn_flash01\0', '(srn_flash emitters; no casings; ')):
+            self.assertIn(wanted, P.effects_text(data))
 
     def test_an_effect_must_be_a_compiled_effect_model_of_a_firearm(self):
         with tempfile.TemporaryDirectory() as folder:

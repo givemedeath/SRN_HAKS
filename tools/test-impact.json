@@ -2569,6 +2569,7 @@
     "tools/itemkit/publish.py": [
       "docs/items/approved-weapon-waves-release-validation.json",
       "docs/items/approved-weapons-v1.json",
+      "docs/items/firearm-fx-pilot.md",
       "tools/combat_release_manifest.py",
       "tools/itemkit/dds.py",
       "tools/itemkit/native_stack.py",
