@@ -1077,6 +1077,8 @@ VESTS = {'hi-vis': {'armhole': 0.098, 'above_waist': 0.028, 'v': (0.062, 0.19), 
 # plane its hem; its V's half width at the neck's plane and its depth below it; below the neck's plane its back begins; its
 # binding's width; its reflective bands: either side of the middle they run over the shoulders, the chest's band as a share of
 # the neck to the waist, their width; a cut-off's fronts hang `open` this far either side of the middle
+SIZED = ('uniform shirt', 'tee', 'hoodie')  # the kinds whose chest details are sized to the wearer's build (`paint`)
+BUILD = (0.201, 0.469)  # metres: the Human male's half span between the shoulders' joints, and his neck's plane over his waist's
 HI_VIS = 208.0  # the shade a high-visibility vest's mesh is drawn about
 PLACKET = 0.017  # metres either side of the front's middle the button strip spans
 BUTTON = 0.0062  # metres: a button's radius
@@ -1245,6 +1247,17 @@ def paint(token, points, roles, normals, marks, wear=0.5, hem=None, opened=None)
     zipped = bool(cut.get('zip'))  # a uniform shirt's or a coverall's front: a zip under a narrow strip
     knit = cut.get('kind') in ('tee', 'hoodie')  # a jersey or a fleece: no weave to speak of, its collar and cuffs ribbed
     worn_over = cut.get('vest') if cut.get('vest') in VESTS else None
+    # the wearer's build against the Human male's (`BUILD`), whose shoulders and torso the kinds added after him had their details measured on: a vest's
+    # armholes and bands, a back patch, a pocket, a name tape, a badge and a pouch are as wide as the shoulders and as tall as the torso allow. Drawn at his
+    # measures on the Human female, a third narrower, a vest was a bib between armholes wider than her chest (client, 2026-12-22). The work shirt and the
+    # dress shirt keep theirs: their builds are published
+    sized = cut.get('kind') in SIZED and len(marks.get('arms', ())) == 2
+    build_w = round(float(np.linalg.norm(np.asarray(marks['arms'][0]) - np.asarray(marks['arms'][1]))) / 2 / BUILD[0], 3) if sized else 1.0
+    build_h = round(float(marks['tall']) / BUILD[1], 3) if sized else 1.0
+    at_pocket = {**POCKET, 'x': POCKET['x'] * build_w, 'width': POCKET['width'] * build_w}
+    tape_size, shield_size = (NAME[0] * build_w, NAME[1], NAME[2]), (SHIELD[0] * build_w, SHIELD[1] * build_w, SHIELD[2])
+    pouch_size, cord_size = (POUCH[0], POUCH[1], POUCH[2] * build_w, POUCH[3] * build_w), (CORD[0] * build_w, CORD[1] * build_h, CORD[2])
+    back_patch = (PATCH_BACK[0], *(value * build_w for value in PATCH_BACK[1:]))
     weave = POPLIN if dress else JERSEY if knit else 1.0
     # the cloth: a fine twill in the relief, heathered threads in the shade
     height += weave * 0.00011 * np.sin(2 * np.pi * (points @ np.array([0.7, 0.0, 0.7])) / 0.0021)
@@ -1306,7 +1319,7 @@ def paint(token, points, roles, normals, marks, wear=0.5, hem=None, opened=None)
             shade -= 22 * shadow * (1 - (r - BUTTON) / 0.003)
         # the breast pocket: a patch, raised, its flap over its top casting a shade on it
         for way in {'left': (1.0,), 'right': (-1.0,), 'both': (1.0, -1.0), None: (1.0,)}[cut['pocket']]:  # body left is -x
-            px, pw = POCKET['x'] * way, POCKET['width']
+            px, pw = at_pocket['x'] * way, at_pocket['width']
             top, bottom, flap = POCKET['top'] * tall, POCKET['bottom'] * tall, POCKET['flap'] * tall
             inside_x, inside_z = ((np.abs(x - px) < pw / 2) & (cut['pocket'] is not None),
                                   (below > top) & (below < bottom) & (cut['pocket'] is not None))  # no pocket, no stitching of one
@@ -1331,20 +1344,20 @@ def paint(token, points, roles, normals, marks, wear=0.5, hem=None, opened=None)
                 shade -= STITCHED * (front & inside_x & (_stitches(below - (top + 0.004), x) > 0) & (below < flap_end))
                 shade -= STITCHED * (front & inside_x & (_stitches(below - (flap_end - 0.004), x) > 0))
         if cut.get('name'):  # a name tape sewn over the wearer's right pocket: a strip in the stripe's channel, its letters stitched dark
-            nx, low = -POCKET['x'], POCKET['top'] * tall - NAME[2]
-            rim = np.minimum(NAME[0] - np.abs(x - nx), np.minimum(below - (low - NAME[1]), low - below))
+            nx, low = -at_pocket['x'], POCKET['top'] * tall - tape_size[2]
+            rim = np.minimum(tape_size[0] - np.abs(x - nx), np.minimum(below - (low - tape_size[1]), low - below))
             tape = front & (rim > 0)
             stripe |= tape
             height += 0.0005 * tape
             shade -= STITCHED * tape * (_stitches(rim - 0.002, x + z) > 0)
-            letters = tape & (np.abs(below - (low - NAME[1] / 2)) < 0.0042) & (np.abs(x - nx) < 0.7 * NAME[0]) & (np.mod(x - nx, 0.0072) < 0.0048)
+            letters = tape & (np.abs(below - (low - tape_size[1] / 2)) < 0.0042) & (np.abs(x - nx) < 0.7 * tape_size[0]) & (np.mod(x - nx, 0.0072) < 0.0048)
             shade = np.where(letters, shade - 70, shade)
         if cut.get('badge'):  # a metal shield pinned over the wearer's left pocket
-            bx, at = POCKET['x'], POCKET['top'] * tall - SHIELD[2]
-            wide = SHIELD[0] * np.clip(1.0 - np.clip(below - at, 0.0, None) / SHIELD[1], 0.0, 1.0) ** 0.5
-            shield = front & (np.abs(x - bx) < wide) & (below > at - 0.45 * SHIELD[1]) & (below < at + SHIELD[1])
+            bx, at = at_pocket['x'], POCKET['top'] * tall - shield_size[2]
+            wide = shield_size[0] * np.clip(1.0 - np.clip(below - at, 0.0, None) / shield_size[1], 0.0, 1.0) ** 0.5
+            shield = front & (np.abs(x - bx) < wide) & (below > at - 0.45 * shield_size[1]) & (below < at + shield_size[1])
             snap |= shield
-            rise = np.clip(1.0 - np.abs(x - bx) / SHIELD[0], 0.0, 1.0)
+            rise = np.clip(1.0 - np.abs(x - bx) / shield_size[0], 0.0, 1.0)
             shade = np.where(shield, 150 + 60 * rise - 30 * (np.hypot(x - bx, below - at) < 0.006), shade)
             height += 0.0016 * shield * (0.4 + 0.6 * rise)
         # side and shoulder seams: where the front meets the back, a soft ridge with its fold's shade and a stitch beside it
@@ -1368,20 +1381,20 @@ def paint(token, points, roles, normals, marks, wear=0.5, hem=None, opened=None)
         else:
             shade -= STITCHED * collar * _stitches(z - marks['neck'][2], x)
         if cut.get('pouch'):  # a hoodie's pouch pocket over the belly, its openings slanting in at either side; its drawstrings
-            top, low = POUCH[0] * tall, POUCH[1] * tall
-            half = POUCH[2] - POUCH[3] * np.clip((low - below) / (low - top), 0.0, 1.0)  # narrower at its top
+            top, low = pouch_size[0] * tall, pouch_size[1] * tall
+            half = pouch_size[2] - pouch_size[3] * np.clip((low - below) / (low - top), 0.0, 1.0)  # narrower at its top
             rim = np.minimum(half - np.abs(x), np.minimum(below - top, low - below))
             pouch = front & (rim > 0)
             height += 0.0011 * pouch * _smooth(0.0, 0.003, rim)
             shade -= SEAM_LINE * front * _band(rim, 0.0005) * (below > top - 0.002) * (below < low + 0.002)
             shade -= STITCHED * pouch * _stitches(rim - 0.004, x + z)
-            shade -= 26 * pouch * (rim < 0.012) * (np.abs(x) > 0.5 * POUCH[2]) * (1 - _smooth(0.0, 0.012, rim)) * (below < low - 0.02)
+            shade -= 26 * pouch * (rim < 0.012) * (np.abs(x) > 0.5 * pouch_size[2]) * (1 - _smooth(0.0, 0.012, rim)) * (below < low - 0.02)
             for way in (-1.0, 1.0):
-                cord = front & (np.abs(x - way * CORD[0]) < CORD[2]) & (below > 0.02) & (below < CORD[1])
+                cord = front & (np.abs(x - way * cord_size[0]) < cord_size[2]) & (below > 0.02) & (below < cord_size[1])
                 trim |= cord
                 shade = np.where(cord, shade - 10 + 8 * np.sin(2 * np.pi * z / 0.002), shade)
                 height += 0.0009 * cord
-                tip = front & (np.abs(x - way * CORD[0]) < CORD[2] + 0.0008) & (below > CORD[1]) & (below < CORD[1] + 0.012)
+                tip = front & (np.abs(x - way * cord_size[0]) < cord_size[2] + 0.0008) & (below > cord_size[1]) & (below < cord_size[1] + 0.012)
                 snap |= tip
                 shade = np.where(tip, 185.0, shade)
                 height += 0.0011 * tip
@@ -1454,6 +1467,9 @@ def paint(token, points, roles, normals, marks, wear=0.5, hem=None, opened=None)
         # sleeveless jacket open down the front, frayed where its sleeves were torn off, studs on its shoulders and along
         # its fronts, a diamond patch between two rockers on its back
         made = VESTS[worn_over]
+        made = {**made, 'armhole': made['armhole'] * build_w, 'above_waist': made['above_waist'] * build_h, 'v': (made['v'][0] * build_w, made['v'][1] * build_h),
+                'back': made['back'] * build_h, **({'bands': (made['bands'][0] * build_w, made['bands'][1], made['bands'][2] * build_w)} if 'bands' in made else {}),
+                **({'open': made['open'] * build_w} if 'open' in made else {})}
         cutoff = worn_over == 'cut-off'
         before = points[:, 1] > marks['neck'][1]
         edge = np.full(len(points), 1.0)  # metres inside the vest's outline
@@ -1491,11 +1507,11 @@ def paint(token, points, roles, normals, marks, wear=0.5, hem=None, opened=None)
             shade = np.where(studs, 150 + 70 * (normals[:, 2] > 0.1), shade)
             height += 0.0016 * studs
             behind = vest & ~before & (normals[:, 1] < -0.2)
-            mid = PATCH_BACK[0] * tall
-            diamond = np.abs(x) / PATCH_BACK[1] + np.abs(below - mid) / PATCH_BACK[2]
+            mid = back_patch[0] * tall
+            diamond = np.abs(x) / back_patch[1] + np.abs(below - mid) / back_patch[2]
             around_patch = np.hypot(x, (below - mid) * 0.9)
             emblem = (diamond < 1.0) & ((diamond > 0.72) | (diamond < 0.36))
-            rockers = (around_patch > PATCH_BACK[3]) & (around_patch < PATCH_BACK[3] + PATCH_BACK[4]) & (np.abs(below - mid) > 0.55 * PATCH_BACK[2]) & (np.abs(x) < 1.7 * PATCH_BACK[1])
+            rockers = (around_patch > back_patch[3]) & (around_patch < back_patch[3] + back_patch[4]) & (np.abs(below - mid) > 0.55 * back_patch[2]) & (np.abs(x) < 1.7 * back_patch[1])
             reflective = behind & (emblem | rockers)
             shade = np.where(reflective, 186 + 10 * (texture.grain(points, 0.002, seed=125) - 0.5), shade)
             height += 0.0006 * reflective

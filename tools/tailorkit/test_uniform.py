@@ -11,22 +11,22 @@ from tools.tailorkit import boot, design, tailor
 
 L = export.LAYERS
 SHELL = tailor.ROLES.index('shell')
-NECK, WAIST = 1.45, 1.00
+NECK, WAIST = 1.00 + tailor.BUILD[1], 1.00  # the Human male's build: the details at their measures
 MARKS = {'neck': np.array([0.0, 0.0, NECK]), 'waist': np.array([0.0, 0.0, WAIST]), 'x': 0.0, 'y': 0.0, 'tall': NECK - WAIST,
-         'centre': np.array([0.0, 0.0, 1.2]), 'arms': [np.array([-0.2, 0.0, 1.40]), np.array([0.2, 0.0, 1.40])]}
+         'centre': np.array([0.0, 0.0, 1.2]), 'arms': [np.array([-tailor.BUILD[0], 0.0, 1.40]), np.array([tailor.BUILD[0], 0.0, 1.40])]}
 
 
 def _shirt(kind, **settings):
     return {'kind': kind, **copy.deepcopy(design.DEFAULTS['shirt'][kind]), **settings}
 
 
-def _chest(cut, front=True, step=0.004):
+def _chest(cut, front=True, step=0.004, marks=None):
     """(points, layer, shade) of a chest's front or back painted flat: a sheet 12 cm before or behind the body's middle."""
     x, z = np.meshgrid(np.arange(-0.17, 0.1701, step), np.arange(WAIST + 0.002, NECK - 0.002, step), indexing='ij')
     side = 1.0 if front else -1.0
     points = np.stack([x.ravel(), np.full(x.size, 0.12 * side), z.ravel()], axis=1)
     normals = np.tile([0.0, side, 0.0], (len(points), 1))
-    shade, layer, _ = tailor.paint('chest', points, np.full(len(points), SHELL), normals, {**MARKS, 'shirt': cut}, wear=0.0)
+    shade, layer, _ = tailor.paint('chest', points, np.full(len(points), SHELL), normals, {**(marks or MARKS), 'shirt': cut}, wear=0.0)
     return points, layer, shade
 
 
@@ -89,7 +89,7 @@ class UniformShirtTest(unittest.TestCase):
         behind, back, _ = _chest(cut, front=False)
         mid = tailor.PATCH_BACK[0] * MARKS['tall']
         self.assertEqual(_at(behind, back, 0.0, mid), L['metal2'])  # the diamond's middle
-        self.assertEqual(_at(behind, back, 0.0, mid - tailor.PATCH_BACK[3] - tailor.PATCH_BACK[4] / 2), L['metal2'])  # a rocker
+        self.assertEqual(_at(behind, back, 0.0, mid - (tailor.PATCH_BACK[3] + tailor.PATCH_BACK[4] / 2) / 0.9), L['metal2'])  # a rocker
         self.assertEqual(_at(behind, back, 0.0, mid + 0.5 * tailor.PATCH_BACK[2]), L['cloth2'])  # between its rings
 
     def test_a_tee_has_no_strip_and_a_hoodie_a_pouch(self):
@@ -205,6 +205,22 @@ class SneakerTest(unittest.TestCase):
         style = lambda name, key: boot.STYLES[name].get(key, getattr(boot, key))
         self.assertLess(style('sneakers', 'TOP'), style('work boots', 'TOP'))
         self.assertGreater(style('sneakers', 'SLAB'), style('derby shoes', 'SLAB'))
+
+
+class BuildTest(unittest.TestCase):
+    NARROW = {**MARKS, 'arms': [np.array([-0.6 * tailor.BUILD[0], 0.0, 1.40]), np.array([0.6 * tailor.BUILD[0], 0.0, 1.40])]}
+
+    def test_a_vests_bands_are_as_far_apart_as_the_shoulders_allow(self):
+        cut = _shirt('uniform shirt', vest='hi-vis', stripe=None, pocket=None)
+        at = tailor.VESTS['hi-vis']['bands'][0]
+        wide, narrow = _chest(cut), _chest(cut, marks=self.NARROW)
+        self.assertEqual(_at(wide[0], wide[1], at, 0.22), L['cloth2'])
+        self.assertEqual(_at(narrow[0], narrow[1], at, 0.22), L['leather2'])  # the vest's own cloth: her band lies nearer the middle
+        self.assertEqual(_at(narrow[0], narrow[1], 0.6 * at, 0.22), L['cloth2'])
+
+    def test_a_published_kinds_pocket_stays_where_it_was(self):
+        cut = _shirt('work shirt', stripe=None, patch=None)
+        np.testing.assert_array_equal(_chest(cut)[1], _chest(cut, marks=self.NARROW)[1])
 
 
 class ShouldersTest(unittest.TestCase):
