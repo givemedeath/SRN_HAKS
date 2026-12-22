@@ -8,6 +8,7 @@ import sys
 
 REPO = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(REPO / "tools"))
+from replace_archive import replacing
 from shared_tools import resolve_tool
 
 RESOURCES_DIR = REPO / "output/phenotypes/derived-orc-male-v1/candidate/converted/resources"
@@ -80,14 +81,16 @@ def main():
     print(f"Packing {len(validated_files)} resources into {HAK_PATH}")
 
     erf_tool = resolve_tool("erf", repo=REPO)["path"]
-    cmd = [
-        str(erf_tool),
-        "-c",
-        "-f", str(HAK_PATH),
-        "-e", "HAK",
-        str(RESOURCES_DIR)
-    ]
-    subprocess.run(cmd, check=True)
+    with replacing(HAK_PATH) as built:
+        cmd = [
+            str(erf_tool),
+            "-c",
+            "-f", str(built),
+            "-e", "HAK",
+            str(RESOURCES_DIR)
+        ]
+        subprocess.run(cmd, check=True)
+        subprocess.run([str(erf_tool), "-t", "-f", str(built)], check=True, stdout=subprocess.DEVNULL)
 
     sha = sha256_file(HAK_PATH)
     size = HAK_PATH.stat().st_size

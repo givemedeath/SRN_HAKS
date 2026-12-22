@@ -624,6 +624,7 @@
       "tools/envkit/prop_fixture.py",
       "tools/envkit/tile.py",
       "tools/phenotypes/tool_runtime.py",
+      "tools/replace_archive.py",
       "tools/tilekit/compiled.py"
     ],
     "tools/envkit/convert.py": [
@@ -2574,6 +2575,7 @@
       "tools/itemkit/dds.py",
       "tools/itemkit/native_stack.py",
       "tools/phenomorpher/validation.json",
+      "tools/replace_archive.py",
       "tools/shared_tools.py"
     ],
     "tools/itemkit/recovery.py": [
@@ -4282,12 +4284,15 @@
       "tools/phenotypes/tool_runtime.py"
     ],
     "tools/phenotypes/pack_derived_elf.py": [
+      "tools/replace_archive.py",
       "tools/shared_tools.py"
     ],
     "tools/phenotypes/pack_derived_orc.py": [
+      "tools/replace_archive.py",
       "tools/shared_tools.py"
     ],
     "tools/phenotypes/pack_derived_troll.py": [
+      "tools/replace_archive.py",
       "tools/shared_tools.py"
     ],
     "tools/phenotypes/pack_purpose_built_cap_atlas.py": [
@@ -5874,6 +5879,7 @@
       "tools/release-exclusions.json",
       "tools/shared_tools.py"
     ],
+    "tools/replace_archive.py": [],
     "tools/robes/apose_skeleton.py": [
       "tools/robes/build_robe_model.py",
       "tools/robes/fit_math.py",
@@ -6367,6 +6373,24 @@
       "srn_tlk/srn.tlk.json",
       "tools/release-exclusions.json",
       "tools/release_haks.py",
+      "tools/shared-tools.lock.json",
+      "tools/shared_tools.py",
+      "tools/toolchain.lock.json"
+    ],
+    "tools/test_replace_archive.py": [
+      "hakbuilder.json",
+      "srn_tlk/srn.tlk.json",
+      "tools/Bootstrap-Tools.ps1",
+      "tools/Build-Haks.ps1",
+      "tools/Build-Tlk.ps1",
+      "tools/SrnHaks.Common.psm1",
+      "tools/SrnTools.psm1",
+      "tools/itemkit/__init__.py",
+      "tools/itemkit/publish.py",
+      "tools/phenotypes/pack_derived_elf.py",
+      "tools/phenotypes/pack_derived_orc.py",
+      "tools/phenotypes/pack_derived_troll.py",
+      "tools/replace_archive.py",
       "tools/shared-tools.lock.json",
       "tools/shared_tools.py",
       "tools/toolchain.lock.json"
@@ -7459,6 +7483,11 @@
     "tools/test_release_haks.py": [
       "srn_tlk"
     ],
+    "tools/test_replace_archive.py": [
+      "srn_2da",
+      "srn_tlk",
+      "srn_weapon"
+    ],
     "tools/tilekit/__main__.py": [
       "srn_2da",
       "srn_door"
@@ -8133,6 +8162,7 @@
     "tools/test_combat_release_manifest.py",
     "tools/test_hak_copies.py",
     "tools/test_release_haks.py",
+    "tools/test_replace_archive.py",
     "tools/test_shared_tools.py",
     "tools/test_test_impact.py",
     "tools/test_thin_walls.py",
