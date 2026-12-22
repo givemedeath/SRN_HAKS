@@ -403,21 +403,24 @@ class Drawing:
         return np.zeros(np.shape(across), bool) if self.hole is None else self._mask(self.hole, across, down)
 
 
-def _levelled(picture):
-    """A picture that goes round a solid without the light and dark its drawing gave it across its width. That light
-    changes little by little, and what is painted on it changes at an edge: so it is added up round the solid from the
-    small changes alone, each column's middle one over the rows that have no edge there. A label keeps its colour
-    however tall it is; levelled by each column's own light, one of three quarters the height came out dim, in a dark
-    band (review, 2026-12-22). The light and dark up and down it stays."""
+def _levelled(picture, turn=1.0):
+    """What one drawing shows of a round solid, `turn` of the way round it, without the light and dark the drawing gave
+    it across its width. Each drawing's part is brought to its own middle light before they are blended, so that a side
+    drawn darker than the front stays darker; the front carried on over a tank's top and down behind is one part, or it
+    came out in steps (review, 2026-12-22). That light changes little by little, and what is painted on the
+    solid changes at an edge: so it is added up across the drawing from the small changes alone, each column's middle
+    one over the rows that have no edge there. A label keeps its colour however tall it is; levelled by each column's
+    own light, one of three quarters the height came out dim, in a dark band (review, 2026-12-22). The light and dark
+    up and down it stays."""
     from scipy import ndimage
-    high, wide = picture.shape[:2]; soft = max(1.0, wide / 400); light = np.log(ndimage.gaussian_filter(picture.mean(axis=2), soft, mode=('nearest', 'wrap')).clip(0.02))
-    change = np.roll(light, -1, 1) - light; edge = np.abs(change) * wide > EDGE; reach = int(np.ceil(3 * soft))
-    edge = ndimage.maximum_filter1d(edge.astype(np.uint8), 2 * reach + 1, axis=1, mode='wrap') > 0
+    high, wide = picture.shape[:2]; closed = turn >= 1; mode = 'wrap' if closed else 'nearest'; soft = max(1.0, wide / turn / 400); light = np.log(ndimage.gaussian_filter(picture.mean(axis=2), soft, mode=('nearest', mode)).clip(0.02))
+    change = np.diff(light, axis=1, append=light[:, :1]) if closed else np.diff(light, axis=1); edge = np.abs(change) * wide / turn > EDGE; reach = int(np.ceil(3 * soft))
+    edge = ndimage.maximum_filter1d(edge.astype(np.uint8), 2 * reach + 1, axis=1, mode=mode) > 0
     kept = np.flatnonzero((~edge).mean(axis=0) >= 0.1)
     if not len(kept):
         return picture
-    steps = np.array([np.median(change[~edge[:, column], column]) for column in kept]); steps = np.interp(np.arange(wide), kept, steps, period=wide)
-    shade = np.cumsum(steps - steps.mean()); shade = np.exp(np.median(shade) - np.roll(shade, 1))
+    steps = np.array([np.median(change[~edge[:, column], column]) for column in kept]); steps = np.interp(np.arange(change.shape[1]), kept, steps, period=wide if closed else None)
+    shade = np.concatenate([[0.0], np.cumsum(steps - steps.mean() if closed else steps)])[:wide]; shade = np.exp(np.median(shade) - shade)
     return (picture * shade.clip(0.7, 1.4)[None, :, None]).clip(0, 1)
 
 
@@ -430,10 +433,11 @@ def wrap(spec, block, drawings, wide, high):
     degrees = (np.arange(wide) + 0.5) / wide * 360; angle = np.radians(degrees)
     points = start + along[:, None, None] * axis + radius[:, None, None] * (np.cos(angle)[None, :, None] * one + np.sin(angle)[None, :, None] * two)
     left, top, right, bottom = block['front']; near, far = block['depth']; depth = size[1]
-    colour, opened, weights, ground = np.zeros((high, wide, 3)), np.zeros((high, wide)), np.zeros((1, wide)), []
+    parts, opened, weights, ground = {}, np.zeros((high, wide)), np.zeros((1, wide)), []
     for quarter, way in enumerate(_quarters(block)):
         away = np.abs((degrees - 90 * quarter + 180) % 360 - 180); weight = ((45 + BLEND - away) / (2 * BLEND)).clip(0, 1)[None, :]
-        used = np.flatnonzero(weight[0] > 0); across, down = np.moveaxis(seen(way, points[:, used], limits), -1, 0); name = 'side' if way in ('left', 'right') else way
+        used = np.flatnonzero(weight[0] > 0)
+        across, down = np.moveaxis(seen(way, points[:, used], limits), -1, 0); name = 'side' if way in ('left', 'right') else way
         if name in drawings:
             drawing = drawings[name]
             if name == 'side':  # the side elevation is seen from the right: the left end is it mirrored
@@ -452,9 +456,14 @@ def wrap(spec, block, drawings, wide, high):
             across, down = left + across * (right - left), top + down * (bottom - top)
         if drawing is drawings['front']:
             ground.append(drawing.off(across, down).ravel())
-        colour[:, used] += drawing.read(across, down) * weight[:, used, None]; opened[:, used] += drawing.open(across, down) * weight[:, used]; weights += weight
-    opened = opened / weights > 0.5
-    return _levelled(colour / weights[..., None]), opened if opened.any() else None, float(np.concatenate(ground).mean()) if ground else 0.0
+        colour, share = parts.setdefault(name if name in drawings else 'front', (np.zeros((high, wide, 3)), np.zeros(wide))); colour[:, used] += drawing.read(across, down) * weight[:, used, None]; share += weight[0]
+        opened[:, used] += drawing.open(across, down) * weight[:, used]; weights += weight
+    opened = opened / weights > 0.5; made = np.zeros((high, wide, 3))
+    for colour, share in parts.values():
+        gaps = np.flatnonzero(share <= 0); columns = np.arange(wide) if not len(gaps) else (np.arange(wide) + gaps[0]) % wide; columns = columns[share[columns] > 0]  # from a gap on, so that no stretch crosses the picture's edge
+        for stretch in np.split(columns, np.flatnonzero(np.diff(columns) % wide != 1) + 1):
+            made[:, stretch] += _levelled(colour[:, stretch] / share[stretch][None, :, None], len(stretch) / wide) * share[stretch][None, :, None]
+    return made / weights[..., None], opened if opened.any() else None, float(np.concatenate(ground).mean()) if ground else 0.0
 
 
 def along(spec, block, drawings, wide, high):

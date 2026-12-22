@@ -159,6 +159,16 @@ class ShapesTests(unittest.TestCase):
             light = shapes.wrap(spec, spec['blocks'][0], {'front': drawing}, 1000, 320)[0].mean(axis=2)
             self.assertLess(light[12].max() / light[12].min(), 1.15); self.assertAlmostEqual(light[200, 0] / light[12, 0], 225 / (245 / 3), delta=0.2)  # no dark band over it, and as pale as it is drawn
 
+    def test_a_side_drawn_darker_than_the_front_stays_darker(self):
+        spec = prop({**WHOLE, 'round': 'upright'}); ground = np.pad(np.zeros((600, 600), bool), 50, constant_values=True)
+        flat = lambda light: shapes.Drawing(stripes((light,) * 3), [(50, 50), (650, 50), (650, 650), (50, 650)], ground * 255)
+        for front, side in ((200, 100), (180, 130), (60, 120)):
+            light = shapes.wrap(spec, spec['blocks'][0], {'front': flat(front), 'side': flat(side)}, 1000, 100)[0].mean(axis=2)[50]
+            self.assertTrue(np.allclose(light[[0, 250, 500, 750]] * 255, [front, side, front, side], atol=1))
+        shade = np.where((np.arange(700) < 50) | (np.arange(700) > 649), 1, np.interp(np.arange(700), [50, 200, 649], [0.9, 1.0, 0.7])); lying = prop({**WHOLE, 'round': 'across'})  # a tank's front carries on over its top and down behind
+        image = Image.fromarray((np.asarray(stripes((200,) * 3), float) * shade[:, None, None]).astype(np.uint8)); drawing = shapes.Drawing(image, [(50, 50), (650, 50), (650, 650), (50, 650)], ground * 255)
+        light = shapes.wrap(lying, lying['blocks'][0], {'front': drawing}, 1000, 100)[0].mean(axis=2)[50]; self.assertLess(light.max() / light.min(), 1.1)
+
     def test_what_lies_on_the_ground_has_no_face_there(self):
         for block in ({**WHOLE, 'outline': {'seen': 'top', 'points': OCTAGON}}, {**WHOLE, 'outline': {'seen': 'side', 'points': STEPS}}, {**WHOLE, 'round': 'upright'}):
             down = lambda spec: sum(1 for face in blocks.mesh(spec)[3] if blocks.mesh(spec)[1][face[0]][2] < -0.99); self.assertEqual(down(prop(block)), 0); self.assertGreater(down(prop(block, hung=True)), 0)
