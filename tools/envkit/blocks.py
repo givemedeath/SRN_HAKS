@@ -289,6 +289,8 @@ def maps(spec, pictures, name='prop', holes=None, white=None):
                     require(past <= BACKGROUND, f"{name}: block {index} lies {past:.0%} on the front elevation's ground; move it onto the prop")
                     if block.get('plain') is not True:
                         white_front(index, picture, shapes.covered(spec, block, way, wide, high))
+                elif not own and block.get('rear') == 'same':
+                    require(past <= BACKGROUND, f'{name}: block {index} shows its front again behind (rear: "same"), where its outline lies the other way round and {past:.0%} of it on the front elevation\'s ground; leave rear out, or draw a rear elevation')
                 if block.get('plain') is True and not own:
                     picture, opened = _plain(front, wide, high), None
             elif way in ('left', 'right') and 'side' in pictures:

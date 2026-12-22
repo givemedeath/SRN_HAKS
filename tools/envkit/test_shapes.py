@@ -169,6 +169,24 @@ class ShapesTests(unittest.TestCase):
         image = Image.fromarray((np.asarray(stripes((200,) * 3), float) * shade[:, None, None]).astype(np.uint8)); drawing = shapes.Drawing(image, [(50, 50), (650, 50), (650, 650), (50, 650)], ground * 255)
         light = shapes.wrap(lying, lying['blocks'][0], {'front': drawing}, 1000, 100)[0].mean(axis=2)[50]; self.assertLess(light.max() / light.min(), 1.1)
 
+    def test_a_rod_of_a_few_pixels_is_painted(self):
+        ground = np.pad(np.zeros((600, 600), bool), 50, constant_values=True); drawing = shapes.Drawing(stripes((90, 90, 90)), [(50, 50), (650, 50), (650, 650), (50, 650)], ground * 255)
+        for way in ('upright', 'across', 'deep'):
+            for drawn in ((), ('side',), ('top',), ('rear',), ('side', 'top', 'rear')):  # two pixels round show no front at all where the sides are drawn
+                spec = prop({**WHOLE, 'round': way}, **{key: {'reference': key + '.png'} for key in drawn})
+                for wide in range(2, 7):
+                    with self.subTest(way=way, drawn=drawn, wide=wide):
+                        self.assertTrue(np.allclose(shapes.wrap(spec, spec['blocks'][0], dict.fromkeys(('front', *drawn), drawing), wide, 2)[0] * 255, 90, atol=1)); self.assertEqual(shapes.wrap(spec, spec['blocks'][0], dict.fromkeys(('front', *drawn), drawing), wide, 2)[2], 0.0)
+
+    def test_a_lopsided_shape_does_not_show_its_front_again_behind(self):
+        for block, points in (({'outline': {'seen': 'front', 'points': [[0, 0], [0.3, 0], [0.3, 0.6], [1, 0.6], [1, 1], [0, 1]]}}, [[0, 0], [0.3, 0], [0.3, 0.6], [1, 0.6], [1, 1], [0, 1]]),
+                              ({'round': 'across', 'rings': [[0, 1], [1, 0.05]]}, [[0, 0], [1, 0.475], [1, 0.525], [0, 1]])):
+            picture = Image.new('RGB', (1100, 1100), 'white'); ImageDraw.Draw(picture).polygon([(50 + a * 999, 50 + b * 999) for a, b in points], fill=(60, 60, 160))
+            with self.subTest(block=block):
+                blocks.maps(prop({**WHOLE, **block}, hung=True), {'front': picture}, 'it')
+                with self.assertRaisesRegex(ValueError, "front elevation's ground"):
+                    blocks.maps(prop({**WHOLE, **block, 'rear': 'same'}, hung=True), {'front': picture}, 'it')
+
     def test_what_lies_on_the_ground_has_no_face_there(self):
         for block in ({**WHOLE, 'outline': {'seen': 'top', 'points': OCTAGON}}, {**WHOLE, 'outline': {'seen': 'side', 'points': STEPS}}, {**WHOLE, 'round': 'upright'}):
             down = lambda spec: sum(1 for face in blocks.mesh(spec)[3] if blocks.mesh(spec)[1][face[0]][2] < -0.99); self.assertEqual(down(prop(block)), 0); self.assertGreater(down(prop(block, hung=True)), 0)
@@ -181,6 +199,7 @@ class ShapesTests(unittest.TestCase):
         outline = lambda *points: {**WHOLE, 'outline': {'seen': 'front', 'points': [list(one) for one in points]}}; pipe = lambda *path, **keys: {'pipe': [list(one) for one in path], 'thick': 0.1, **keys}; level = ((0.1, 0.5, 0.5), (0.9, 0.5, 0.5))
         for block, told in (({**WHOLE, 'round': 'upright', 'taper': [1, 1]}, 'one of them'), ({**WHOLE, 'sides': 8}, 'sides, 3 to 64'), ({**WHOLE, 'round': 'sideways'}, 'the way its axis runs'), ({**WHOLE, 'round': 'upright', 'rear': 'same'}, 'neither plain nor rear'),
                             ({**WHOLE, 'round': 'upright', 'rings': [[0, 1], [0.8, 1]]}, 'from one end'), ({**WHOLE, 'round': 'upright', 'rings': [[0, 0.5], [1, 0.5]]}, 'from one end'), ({**WHOLE, 'round': 'upright', 'rings': [[0, 1], [0.6, 1], [0.4, 1], [1, 1]]}, 'from one end'),
+                            ({**WHOLE, 'round': 'upright', 'rings': [[0, 0], [0.2, 0], [0.2, 1], [1, 1]]}, 'begins and ends'), ({**WHOLE, 'round': 'across', 'rings': [[0, 1], [0.8, 1], [0.8, 0], [1, 0]]}, 'begins and ends'),
                             ({**WHOLE, 'rings': [[0, 1], [1, 1]]}, 'rings are of a turned solid'), (outline((0, 0), (1, 1), (1, 0), (0, 1)), 'cross or touch'), (outline((0, 0), (0.8, 0), (0.8, 1), (0, 1)), 'every edge'), (outline((0, 0), (1, 1.2), (0, 1)), 'shares of the block'),
                             ({**WHOLE, 'taper': [0.5, 0.8]}, 'fills the box'), ({**WHOLE, 'taper': [2, 1]}, '0 to 1'), ({**outline((0, 0), (1, 0), (0, 1)), 'taper': [0.5, 1]}, 'seen from the top tapers'),
                             (pipe(*level, front=[0, 0, 1, 1]), 'a pipe states'), (pipe(level[0]), 'two or more'), (pipe((0.0, 0.5, 0.5), (1, 0.02, 0.5)), 'reaches out'), (pipe(level[0], level[1], level[0]), 'double back'), (pipe(level[0], level[0]), 'lie apart'),

@@ -433,7 +433,7 @@ def wrap(spec, block, drawings, wide, high):
     degrees = (np.arange(wide) + 0.5) / wide * 360; angle = np.radians(degrees)
     points = start + along[:, None, None] * axis + radius[:, None, None] * (np.cos(angle)[None, :, None] * one + np.sin(angle)[None, :, None] * two)
     left, top, right, bottom = block['front']; near, far = block['depth']; depth = size[1]
-    parts, opened, weights, ground = {}, np.zeros((high, wide)), np.zeros((1, wide)), []
+    parts, opened, weights, ground = {}, np.zeros((high, wide)), np.zeros((1, wide)), []; behind = 0.0
     for quarter, way in enumerate(_quarters(block)):
         away = np.abs((degrees - 90 * quarter + 180) % 360 - 180); weight = ((45 + BLEND - away) / (2 * BLEND)).clip(0, 1)[None, :]
         used = np.flatnonzero(weight[0] > 0)
@@ -454,16 +454,16 @@ def wrap(spec, block, drawings, wide, high):
                 across, down = np.moveaxis(seen('front', points[:, used], limits), -1, 0); down = 0.5 + (down - 0.5) * 0.94
                 across = 1 - across if way == 'rear' and block.get('rear') == 'same' else across
             across, down = left + across * (right - left), top + down * (bottom - top)
-        if drawing is drawings['front']:
-            ground.append(drawing.off(across, down).ravel())
+        if drawing is drawings['front'] and len(used):  # a rod two pixels round may show nothing of a quarter
+            ground.append(drawing.off(across, down).ravel()); behind = float(ground[-1].mean()) if way == 'rear' and block.get('rear') == 'same' else behind  # the front again behind a lopsided solid lies off it there alone
         colour, share = parts.setdefault(name if name in drawings else 'front', (np.zeros((high, wide, 3)), np.zeros(wide))); colour[:, used] += drawing.read(across, down) * weight[:, used, None]; share += weight[0]
         opened[:, used] += drawing.open(across, down) * weight[:, used]; weights += weight
     opened = opened / weights > 0.5; made = np.zeros((high, wide, 3))
     for colour, share in parts.values():
         gaps = np.flatnonzero(share <= 0); columns = np.arange(wide) if not len(gaps) else (np.arange(wide) + gaps[0]) % wide; columns = columns[share[columns] > 0]  # from a gap on, so that no stretch crosses the picture's edge
-        for stretch in np.split(columns, np.flatnonzero(np.diff(columns) % wide != 1) + 1):
+        for stretch in np.split(columns, np.flatnonzero(np.diff(columns) % wide != 1) + 1) if len(columns) else ():  # a rod two pixels round may show nothing of a drawing
             made[:, stretch] += _levelled(colour[:, stretch] / share[stretch][None, :, None], len(stretch) / wide) * share[stretch][None, :, None]
-    return made / weights[..., None], opened if opened.any() else None, float(np.concatenate(ground).mean()) if ground else 0.0
+    return made / weights[..., None], opened if opened.any() else None, max(behind, float(np.concatenate(ground).mean())) if ground else 0.0
 
 
 def along(spec, block, drawings, wide, high):
@@ -524,6 +524,7 @@ def check(name, index, spec, block):
         array = np.array(profile, float)
         require(array[0][0] == 0 and array[-1][0] == 1 and (np.diff(array[:, 0]) >= 0).all() and (np.abs(np.diff(array, axis=0)).sum(1) > 0).all() and array[:, 1].max() == 1,
                 f'{told}: rings run from one end of the box (0) to the other (1), never back, and the widest fills it (1)')
+        require(array[0][1] + array[1][1] > 0 and array[-1][1] + array[-2][1] > 0, f'{told}: a turned solid begins and ends with something of it: rings of no radius at an end are bare axis; draw the box in to the solid')  # its height would count them (`bounds`)
         require(any(run[3] is None for run in _runs(spec, block)), f'{told}: a turned solid has a side that goes round')
         return
     require('rings' not in block, f'{told}: rings are of a turned solid')
