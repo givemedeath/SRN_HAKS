@@ -1,12 +1,12 @@
 name: Release
 
-# A pushed tag vMAJOR.MINOR.PATCH on a commit in main builds every pack and the talk table twice from clean
-# (tools/release_haks.py), and attaches them with release.json and SHA256SUMS to a DRAFT GitHub Release. Nothing
-# is published here: the operator reads the draft, records the asset-rights clearance and publishes it by hand
-# (docs/RELEASING.md).
+# A pushed tag vMAJOR.MINOR.PATCH on a commit in main builds every pack tools/release-exclusions.json does not leave
+# out, and the talk table, twice from clean (tools/release_haks.py), checks that no excluded pack is among the files,
+# and attaches them with release.json and SHA256SUMS to a DRAFT GitHub Release. Nothing is published here: the
+# operator reads the draft, records the asset-rights clearance and publishes it by hand (docs/RELEASING.md).
 #
-# A pull request that changes this workflow or the release script, and a manual dispatch, run a dry run on a
-# few packs with a -dryrun tag and upload only release.json and SHA256SUMS. A dry run never makes a release.
+# A pull request that changes this workflow, the release script or the exclusions, and a manual dispatch, run a dry
+# run on a few packs with a -dryrun tag and upload only release.json and SHA256SUMS. A dry run never makes a release.
 
 on:
   push:
@@ -16,6 +16,7 @@ on:
     paths:
       - .github/workflows/release.yml
       - tools/release_haks.py
+      - tools/release-exclusions.json
   workflow_dispatch:
     inputs:
       packs:
@@ -72,6 +73,7 @@ jobs:
           done
           "$PYTHON" -B tools/release_haks.py --tag v0.0.0-dryrun --commit "$(git rev-parse HEAD)" \
             --output "$RUNNER_TEMP/release" "${args[@]}"
+          "$PYTHON" -B tools/release_haks.py --check "$RUNNER_TEMP/release"
           cat "$RUNNER_TEMP/release/release.json" >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v7
         with:
@@ -118,7 +120,7 @@ jobs:
         with:
           python-version: '3.12'
       - uses: ./.github/actions/srn-tools
-      - name: Build every pack and the talk table twice
+      - name: Build every pack not excluded and the talk table twice
         shell: bash
         env:
           PYTHON: ${{ steps.interpreter.outputs.python-path }}
@@ -141,6 +143,8 @@ jobs:
         run: |
           set -euo pipefail
           out="$RUNNER_TEMP/release"
+          # The folder the next command uploads: refused if an excluded pack, or a resource of one, is in it.
+          "$PYTHON" -B tools/release_haks.py --check "$out"
           "$PYTHON" - "$out/release.json" > "$RUNNER_TEMP/notes.md" <<'EOF'
           import json, sys
           r = json.load(open(sys.argv[1]))
@@ -148,6 +152,10 @@ jobs:
                 "(docs/RELEASING.md).\n")
           print(f"Built twice from clean with neverwinter.nim {r['tools']['neverwinterNim']}; ERF build date "
                 f"{r['buildDateUtc']} (the commit's committer date). Mount order: {r['mountOrder']}.\n")
+          print(f"{len(r['packs'])} packs. Left out (tools/release-exclusions.json):\n")
+          for e in r['excluded']:
+              print(f"- `{e['pack']}`: {e['reason']}")
+          print()
           print('| # | File | Bytes | SHA-256 |\n|---|---|---|---|')
           for i, p in enumerate(r['packs'] + [r['talkTable']], 1):
               print(f"| {i} | {p['file']} | {p['bytes']} | `{p['sha256']}` |")

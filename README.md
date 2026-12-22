@@ -72,7 +72,7 @@ pwsh ./tools/Import-Tlk.ps1 -Mode Apply `
 
 ### Consumption and NWSync
 
-SR_NWN and SRN_NWN consume this repository as a pinned Git submodule. Each consumer builds the HAKs and TLK, selects the required HAK order in its module, runs its own engine tests, and publishes its own NWSync repository from the final module/HAK/TLK stack. Tagged releases (see [Releasing](docs/RELEASING.md)) attach every pack, the TLK and `release.json` to a GitHub Release, so SRN_WORLD, the Toolset and the server can pin one named release (SRN_SPRAWLER `docs/designs/world-module-repo.md`, Decisions item 5). This repository does not publish a central NWSync repository.
+SR_NWN and SRN_NWN consume this repository as a pinned Git submodule. Each consumer builds the HAKs and TLK, selects the required HAK order in its module, runs its own engine tests, and publishes its own NWSync repository from the final module/HAK/TLK stack. Tagged releases (see [Releasing](docs/RELEASING.md)) attach every pack that `tools/release-exclusions.json` does not leave out, the TLK and `release.json` to a GitHub Release, so SRN_WORLD, the Toolset and the server can pin one named release (SRN_SPRAWLER `docs/designs/world-module-repo.md`, Decisions item 5). This repository does not publish a central NWSync repository.
 
 ### Validation Boundary
 
