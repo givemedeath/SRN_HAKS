@@ -1,11 +1,15 @@
 {
   "schemaVersion": 1,
   "kind": "srn-release-exclusions",
-  "description": "Packs that tools/release_haks.py leaves out of a release, each with its reason. Remove an entry only when its reason no longer holds.",
+  "description": "Packs that tools/release_haks.py leaves out of a release, each with its reason. Remove an entry only when its reason no longer holds. resourceTypes names file types that only an excluded pack may hold: a released pack holding one is refused, whichever file it is.",
   "packs": {
+    "srn_music": "The operator, 2026-12-22: left out of releases. The archive its 142 tracks came from has no per-track authorship or licence metadata (docs/imports/mdrnee_audio-linkages.md), so permission for each track is not on record.",
     "srn_t_sjm01": "IP-referencing tileset. SR_NWN refuses it (D402 item 2, excluded-tileset-pack in ops/pack/build-srn-haks.ps1); not cleared for export.",
     "srn_t_vac01": "IP-referencing tileset. SR_NWN refuses it (D402 item 2, excluded-tileset-pack in ops/pack/build-srn-haks.ps1); not cleared for export.",
     "srn_t_vmp01": "IP-referencing tileset. SR_NWN refuses it (D402 item 2, excluded-tileset-pack in ops/pack/build-srn-haks.ps1); not cleared for export.",
     "srn_t_vmr01": "IP-referencing tileset. SR_NWN refuses it (D402 item 2, excluded-tileset-pack in ops/pack/build-srn-haks.ps1); not cleared for export."
+  },
+  "resourceTypes": {
+    "bmu": "srn_music"
   }
 }

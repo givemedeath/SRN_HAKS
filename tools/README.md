@@ -9,7 +9,7 @@ Shared toolchains, pipeline runners, test selection engines, and batch orchestra
 - `ci_scope.py` / `ci_result.py`: CI scope classification (`ci-scope.json`) and test result aggregation helpers.
 - `combat_release_manifest.py` / `test_combat_release_manifest.py`: Weapon, shield, and equipment release manifest builder and closure verification suite.
 - `thin_walls.py`: Thin-wall geometry check helper.
-- `release_haks.py` / `test_release_haks.py`: Tagged release builder: every pack and the TLK built twice with fixed ERF dates, plus `release.json` for SRN_WORLD's import (`docs/RELEASING.md`).
+- `release_haks.py` / `test_release_haks.py`: Tagged release builder and checker: every pack `release-exclusions.json` does not leave out and the TLK built twice with fixed ERF dates, plus `release.json` for SRN_WORLD's import (`docs/RELEASING.md`).
 - `SrnTools.psm1`: PowerShell module defining `Resolve-SrnRealPath`, `Test-SrnWithin`, `Get-SrnWorktrees`, `Assert-SrnDurablePath`, `Get-SrnToolsRoot`, `Resolve-SrnTool`, `Register-SrnToolUse`, and `Resolve-SrnRuntime` (all except `Get-SrnWorktrees` exported).
 - `SrnHaks.Common.psm1`: Shared PowerShell helpers for HAK building, copies manifests (`Get-SrnHakCopies`), tool resolution, and repository validation.
 - Build, verification, and import PowerShell scripts: `Bootstrap-Tools.ps1`, `Build-Haks.ps1`, `Build-Tlk.ps1`, `Test-Repository.ps1`, `Allocate-StrRef.ps1`, `Import-Hak.ps1`, `Import-Tlk.ps1`, `Analyze-ItemHak.ps1`, `Analyze-ItemBlueprintErf.ps1`, `Stage-ItemMatches.ps1`, `Build-MdrneeTilesetTestModule.ps1`, `Invoke-NwnCrunch.ps1`, `Invoke-NwnMdlComp.ps1`, `Invoke-SrnRetirementAudit.ps1`, `Resolve-MdrneeTextureResolution.ps1`, and `Resolve-MdrneeEquivalentTextures.ps1`.
