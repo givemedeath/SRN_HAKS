@@ -52,6 +52,31 @@ class MotifTest(unittest.TestCase):
         self.assertFalse((picked == motif.woven(along + 3 * thread, across, wide)).all())
 
 
+    def test_every_band_is_stepped_to_its_threads_and_comes_round_again(self):
+        for band in motif.BANDS:
+            total, period = motif.threads(band), motif.repeat(band)
+            along, across = np.meshgrid(np.arange(2 * period) + 0.5, np.arange(total) + 0.5, indexing='ij')
+            picked = motif.woven(along, across, float(total), band)
+            self.assertTrue(((picked >= 0) & (picked < motif.CODES)).all(), band)
+            np.testing.assert_array_equal(picked[:period], picked[period:], band)
+            self.assertGreaterEqual(len(np.unique(picked)), 3, band)
+        self.assertEqual(set(np.unique(motif.woven(*np.meshgrid(np.arange(60) + 0.5, np.arange(41) + 0.5, indexing='ij'), 41.0, 'border'))), set(range(motif.CODES)) - {3})
+
+    def test_worn_thread_is_uneven_faded_and_worn_through_in_places(self):
+        rng = np.random.default_rng(3)
+        points = rng.uniform(0.0, 0.3, (20000, 3))
+        picked = np.tile([0, 1, 2, 1], 5000)
+        shades = [40.0, 128.0, 192.0]
+        new, tint = motif.worn(points, picked, shades, 0.0, 5)
+        np.testing.assert_array_equal(new, picked)  # unworn: nothing through, only the yarns' own unevenness
+        self.assertTrue((tint[picked == 0] == 40.0).all())
+        self.assertLess(np.abs(tint[picked == 1] - 128.0).max(), motif.WORN[0] / 2 + 1e-9)
+        worn, faded = motif.worn(points, picked, shades, 0.8, 5)
+        through = (worn == 0) & (picked > 0)
+        self.assertTrue(0.01 < through.mean() < 0.25)
+        self.assertLess(faded[(picked == 2) & ~through].mean(), tint[picked == 2].mean() - 5)  # drawn towards the ground
+
+
 class TeeTest(unittest.TestCase):
     def test_a_print_is_on_the_chests_front_in_the_second_cloth(self):
         plain = _shirt('tee', stripe=None, patch=None)
@@ -171,6 +196,31 @@ class KneeShellTest(unittest.TestCase):
         self.assertTrue(any('knee shells without' in reason for reason in tailor.unbuilt_settings(designed)))
 
 
+class TautTest(unittest.TestCase):
+    def test_a_leg_is_drawn_taut_over_a_ridge_and_nowhere_in(self):
+        vertices, _ = trunk(radius=0.09, low=0.5, high=1.0, around=72, rings=41)
+        vertices = vertices[:-2] + np.array([0.1, 0.0, 0.0])
+        vertices[:, :2] = np.array([0.1, 0.0]) + (vertices[:, :2] - np.array([0.1, 0.0])) * (0.7 + 0.6 * (vertices[:, 2:3] - 0.5))  # tapered to the knee
+        rel = vertices[:, :2] - np.array([0.1, 0.0])
+        before = np.linalg.norm(rel, axis=1)
+        turn = np.arctan2(rel[:, 0], rel[:, 1])
+        ridged = vertices.copy()
+        ridged[np.abs(turn) < np.radians(6), :2] += rel[np.abs(turn) < np.radians(6)] / before[np.abs(turn) < np.radians(6), None] * 0.010
+        drawn = tailor.taut(ridged, np.array([0.1, 0.0, 1.0]), np.array([0.1, 0.0, 0.5]))
+        np.testing.assert_allclose(drawn[:, 2], ridged[:, 2], atol=1e-9)
+        after = np.linalg.norm(drawn[:, :2] - np.array([0.1, 0.0]), axis=1)
+        given = np.linalg.norm(ridged[:, :2] - np.array([0.1, 0.0]), axis=1)
+        self.assertGreater((after - given).min(), -1e-9)  # nothing drawn in
+        self.assertLess((after - given).max(), tailor.TAUT[1] + 1e-9)
+        beside = (np.abs(turn) > np.radians(8)) & (np.abs(turn) < np.radians(14))
+        self.assertGreater((after - before)[beside].min(), 0.004)  # the hollow beside the ridge is bridged
+        self.assertLess(np.abs(after - before)[np.abs(turn) > np.radians(60)].max(), 0.0015)  # the leg's round is left, taper and all
+
+    def test_only_the_new_kinds_of_trousers_are_drawn_taut(self):
+        self.assertEqual(set(tailor.TAUT[2]) & {'work trousers', 'dress trousers'}, set())
+        self.assertIsNone(tailor.outline(np.array([[1.0, 0.0], [2.0, 0.0], [2.0, 1.0], [1.0, 1.0]]), np.array([[1.0, 0.0]])))  # round nothing: no outline
+
+
 class GearTest(unittest.TestCase):
     BONES = {'belt_g': _frame(0, 0, 1.2), 'lthigh_g': _frame(-0.1, 0, 1.0), 'lshin_g': _frame(-0.1, 0, 0.54), 'rthigh_g': _frame(0.1, 0, 1.0)}
     LEGS = {'r': {'hip': np.array([0.1, 0.0, 1.0]), 'knee': np.array([0.1, 0.0, 0.54])}}
@@ -212,11 +262,46 @@ class GearTest(unittest.TestCase):
         self.assertTrue((weights[self._of(made, 'holster', 'pistol', 'band'), right] == 1.0).all())
         cloth = self._of(made, 'cloth')
         high, low = cloth[v[cloth, 2] > 1.15], cloth[v[cloth, 2] < 0.75]
-        self.assertGreater(weights[high, pelvis].min(), 0.5)
-        self.assertGreater(weights[low, left].min(), 0.5)
+        self.assertTrue((weights[cloth[v[cloth, 2] > 1.0 + gear.HANG[0]], pelvis] == 1.0).all())  # over the hips, the hips alone: no thigh draws it into them
+        self.assertTrue((weights[low, left] == 1.0).all())
+        self.assertTrue((weights[cloth][:, [torso, right]] == 0.0).all())
         drop = self._of(made, 'webbing')
         self.assertGreater(weights[drop[np.argmax(v[drop, 2])], pelvis], 0.9)
         self.assertGreater(weights[drop[np.argmin(v[drop, 2])], right], 0.9)
+
+    def test_a_thigh_strap_lies_taut_over_a_ridge_down_the_leg(self):
+        vertices, faces = trunk(radius=0.08, low=0.5, high=1.05, around=96, rings=45)
+        vertices = vertices + np.array([0.1, 0.0, 0.0])
+        rel = vertices[:, :2] - np.array([0.1, 0.0])
+        front = np.abs(np.arctan2(rel[:, 0], rel[:, 1])) < np.radians(8)  # a ridge a centimetre proud down the leg's front
+        ridged = vertices.copy()
+        ridged[front, :2] += rel[front] / np.maximum(np.linalg.norm(rel[front], axis=1, keepdims=True), 1e-9) * 0.010
+        with mock.patch.object(gear, 'landmarks', return_value={'tall': gear.TALL}):
+            v, f, roles, marks = gear.made(self.BONES, trunk(radius=0.15, low=0.4, high=1.6, rings=49), (ridged, faces), self.LEGS, ('holster',))
+        band = v[np.unique(f[roles == gear.ROLES.index('band')])]
+        around = band[:, :2] - np.array([0.1, 0.0])
+        reach, turn = np.linalg.norm(around, axis=1), np.arctan2(around[:, 0], around[:, 1])
+        self.assertGreater(reach[np.abs(turn) < np.radians(8)].min(), 0.090)  # outside the ridge
+        beside = (np.abs(turn) > np.radians(12)) & (np.abs(turn) < np.radians(25))
+        self.assertGreater(reach[beside].min(), 0.084)  # and not back in the hollow beside it: taut from the ridge to the leg's round
+        self.assertLess(reach[np.abs(turn) > np.radians(90)].max(), 0.08 + gear.BANDS[2] + gear.BANDS[3] + 0.001)  # behind, on the leg
+
+    def test_no_point_of_a_hung_cloth_is_left_in_a_notch(self):
+        worn = trunk(radius=0.15, low=0.4, high=1.6, rings=49)
+        angle = np.linspace(-0.2, -1.6, 15)
+        ways = np.stack([np.sin(angle), np.cos(angle), np.zeros(15)], axis=1)
+        grid = 0.05 * ways[None] + np.linspace(1.1, 0.7, 9)[:, None, None] * np.array([0.0, 0.0, 1.0])
+        with mock.patch.object(gear.utility, 'hang', side_effect=lambda g, *a, **k: np.concatenate([g[:1], g[1:] * np.array([4.0, 4.0, 1.0])])):
+            def dented(g, *a, **k):  # hung 20 cm out all round, but for one point left where it was laid
+                out = g * np.array([4.0, 4.0, 1.0])
+                out[3, 7] = g[3, 7]
+                return out
+            gear.utility.hang.side_effect = dented
+            hung = gear._hung(grid, np.zeros(3), worn, 0.003, 0.02)
+        radius = np.hypot(hung[..., 0], hung[..., 1])
+        self.assertGreater(radius[2, 7], 0.2 - gear.NOTCH - 1e-9)  # the grid's third row is the fourth hung: brought out to its neighbours
+        self.assertGreater(radius.min(), 0.2 - 2 * gear.NOTCH)
+        np.testing.assert_allclose(hung[..., 2], grid[..., 2], atol=1e-12)
 
     def test_a_design_chooses_its_pieces(self):
         made = self._made(('holster',))
@@ -238,7 +323,8 @@ class GearTest(unittest.TestCase):
         shade, layer, height, rough = gear.paint(points, roles, normals, marks, wear=0.0)
         of = lambda name: layer[roles == gear.ROLES.index(name)]
         self.assertTrue((of('pistol') == L['metal2']).all())
-        self.assertTrue(np.isin(of('strap'), [L['leather1']]).all() and np.isin(of('band'), [L['leather1']]).all())
+        self.assertTrue(np.isin(of('strap'), [L['leather1']]).all())
+        self.assertTrue(np.isin(of('band'), [L['cloth1'], L['metal1']]).all() and (of('webbing') == L['cloth1']).all())  # black webbing, buckled
         self.assertTrue(np.isin(of('pouch'), [L['leather1'], L['metal1']]).all())
         self.assertTrue(np.isin(of('holster'), [L['cloth1'], L['metal1']]).all())
         self.assertTrue({L['cloth1'], L['cloth2']} <= set(of('sash')))  # woven all down
@@ -264,6 +350,25 @@ class StreetJacketTest(unittest.TestCase):
         left = jacket.cropped(vertices, faces, torso, sleeves, crop)
         np.testing.assert_allclose(left[sleeves > 0.5], vertices[sleeves > 0.5], atol=1e-9)
 
+    def test_its_trunk_is_drawn_in_to_the_hem_in_one_slope(self):
+        vertices, faces = trunk(radius=0.2, low=0.97, high=1.5, rings=54)
+        vertices, faces = vertices[:-2], faces[(faces < len(vertices) - 2).all(axis=1)]
+        crop = jacket.KINDS['street jacket']['crop']
+        frames = {'torso_g': np.eye(4)}
+        frames['torso_g'][2, 3] = 1.0
+        worn = np.full((361, 200), 0.12)  # what is worn: 12 cm out all round, from 0.6 m up
+        with mock.patch.object(jacket.robe, 'round_outside', return_value=(worn, 0.6)):
+            drawn = jacket.tapered(vertices, faces, frames, {'chest': None}, np.zeros(len(vertices)), crop)
+            left = jacket.tapered(vertices, faces, frames, {'chest': None}, np.ones(len(vertices)), crop)
+        np.testing.assert_allclose(left, vertices, atol=1e-12)  # a sleeve is no trunk
+        radius, z = np.hypot(drawn[:, 0], drawn[:, 1]), vertices[:, 2]
+        np.testing.assert_allclose(drawn[:, 2], z, atol=1e-12)
+        self.assertAlmostEqual(radius[z < 0.971].mean(), 0.12 + jacket.CROP_ROOM, delta=0.002)  # at the hem, on what is worn
+        np.testing.assert_allclose(radius[z > 1.0 + crop[1] + 0.02], 0.2, atol=1e-6)  # the chest as it was
+        rows = np.array([radius[np.abs(z - level) < 1e-6].mean() for level in np.unique(np.round(z, 6))])
+        self.assertTrue((np.diff(rows) > -1e-6).all())  # never out again on the way down
+        self.assertLess(np.abs(np.diff(rows)).max(), 0.012)  # and no step: a centimetre a row at the most
+
     def _front(self, wear=0.0):
         x, z = np.meshgrid(np.arange(-0.2, 0.2001, 0.001), np.arange(1.02, 1.50, 0.001), indexing='ij')
         points = np.stack([x.ravel(), np.full(x.size, 0.12), z.ravel()], axis=1)
@@ -284,6 +389,31 @@ class StreetJacketTest(unittest.TestCase):
         self.assertTrue((woven[body] & (points[body, 0] > 0)).any() and (woven[body] & (points[body, 0] < 0)).any())
         self.assertTrue((layer == L['metal1']).any())  # its snaps
         self.assertLess(shade[layer == L['cloth1']].mean(), 90)  # black, on the neutral row
+
+    def test_a_shoulder_strap_is_buttoned_by_the_collar(self):
+        x, y = np.meshgrid(np.arange(-0.24, 0.2401, 0.001), np.arange(-0.05, 0.0501, 0.001), indexing='ij')
+        points = np.stack([x.ravel(), y.ravel(), np.full(x.size, 1.46)], axis=1)
+        count = len(points)
+        marks = {'arm': np.zeros(count), 'torso': np.array([0.0, 0.0, 1.0]), 'open': True, 'edge': np.full(count, 0.2), 'collar': np.abs(points[:, 0]) - 0.03,
+                 'hem': np.full(count, 0.4), 'cuff': np.full(count, np.inf), 'lining': np.zeros(count),
+                 'upper': {'l': (np.array([-0.2, 0.0, 1.45]), np.array([-0.3, 0.0, 1.2])), 'r': (np.array([0.2, 0.0, 1.45]), np.array([0.3, 0.0, 1.2]))}}
+        shade, layer, height, rough = jacket.paint_street(points, np.tile([0.0, 0.0, 1.0], (count, 1)), marks, 0.0)
+        reach, inside, half = jacket.STREET['epaulette']
+        raised = height > 0.001
+        for side in (-1.0, 1.0):
+            on = raised & (points[:, 0] * side > 0)
+            self.assertTrue(on.any())
+            self.assertGreater((points[on, 0] * side).min(), reach - 1e-9)
+            self.assertLess((points[on, 0] * side).max(), 0.2 - inside + 1e-9)
+            self.assertLess(np.abs(points[on, 1]).max(), half + 1e-9)
+            stud = (layer == L['metal1']) & (points[:, 0] * side > 0)
+            self.assertTrue(stud.any() and np.abs(points[stud, 0] * side - reach - 0.013).max() < 0.006)
+
+    def test_a_worn_jacket_is_faded_and_creased(self):
+        new, worn = self._front(0.0), self._front(0.8)
+        cloth = (new[3] == L['cloth1']) & (worn[3] == L['cloth1'])
+        self.assertGreater(worn[2][cloth].std(), new[2][cloth].std() + 3)
+        self.assertGreater(worn[2][cloth].mean(), new[2][cloth].mean())  # black cloth wears paler
 
     def test_its_knit_hem_and_collar_carry_two_lines(self):
         points, marks, shade, layer = self._front()

@@ -2,13 +2,14 @@
 on the belt slot with the outfit's leather belt (`bag.write` lays them out together, one skin): of a design's pieces
 (`design`, a `gear belt`), `pouches`, three flapped pouches on a strap round the belly, on the chest's bone; a
 `hip cloth`, a cloth hung from the belt over the left thigh to above the knee, a woven band along its foot, and a
-woven sash down its front edge to the knee, fringed, both weighted as an apron's skirt is (`bib.weights`); and a
+woven sash down its front edge to the knee, fringed, both on the hips and below them on the left thigh; and a
 `holster` on the right thigh, a pistol in it, held by two straps round the thigh and one down from the belt, on the
 thigh's bone. Belt-slot pieces may clip what moves past them (user, 2026-11-27).
 
-Channels on the belt part: leather (the belt, the pouches, every strap) in the first leather; the hip cloth, the woven
-bands' ground and the holster in the first cloth; the bands' two colours in the second cloth and the second leather (a
-spare channel: it is thread); buckles and snaps in the first metal; the pistol in the second."""
+Channels on the belt part: leather (the belt, the pouches and their strap) in the first leather; the hip cloth, the woven
+bands' ground, the holster and its webbing straps in the first cloth; the bands' colours in the second cloth and the
+second leather (a spare channel: it is thread), each at two shades, and the belt's leather (`THREAD`); buckles and
+snaps in the first metal; the pistol in the second."""
 
 import numpy as np
 
@@ -16,7 +17,7 @@ from tools.armorkit import export, lanyard, texture
 from tools.armorkit.registry import require
 from . import bag, bib, motif, utility
 from .tailor import (AO_DARK, ROUGH, SEAM_LINE, STITCHED, STRAP, STRAP_OFF, WEATHER, Builder, _band, _box_edge, _box_local, _round, _smooth, _stitches, _unit,
-                     landmarks, rounded_box, weathered)
+                     landmarks, outline, rounded_box, weathered)
 
 ROLES = ('strap', 'pouch', 'flap', 'cloth', 'sash', 'holster', 'pistol', 'band', 'webbing')  # appended only
 PIECES = ('pouches', 'hip cloth', 'holster')
@@ -28,14 +29,17 @@ RIG = (0.17, 0.026, 0.003)  # the pouches' strap: its middle above the waist as 
 POUCH = ((0.064, 0.080, 0.032), 0.072, (0.068, 0.034, 0.036), 0.007)  # a pouch, wide, tall and deep; metres from one's middle to the next round the strap; its flap; its bevel
 CLOTH = (np.radians(-8), np.radians(-108), 0.80, 0.003, 0.020, 20, 19)  # the hip cloth: round the waist from the front (the wearer's left is negative) its front
 # and rear edges, its foot as a share of the hip to the knee, its thickness, metres it keeps off what is worn, its rows and columns
-BORDER = 0.062  # metres: the woven band along the cloth's foot
+BORDER = 0.088  # metres: the woven band along the cloth's foot (`motif.BANDS['border']`)
 SASH = (np.radians(-14), 0.072, 0.065, 0.0025, 0.019, 22, 5, 0.05)  # the sash: where it hangs, its width, its foot above the knee's joint, its thickness, metres it
 # keeps off what is worn (over the cloth), its rows and columns, and the length of its fringe
-HOLSTER = (np.radians(84), (0.068, 0.165, 0.034), 0.075, 0.004)  # where it hangs, on the right thigh's outside; wide, tall and deep; its top below the hip's joint; off the thigh
-PISTOL = ((0.078, 0.030, 0.028), (0.030, 0.064, 0.024))  # its slide over the holster's mouth and its grip standing behind it: wide, tall and deep each
+HOLSTER = (np.radians(84), (0.080, 0.190, 0.040), 0.075, 0.004)  # where it hangs, on the right thigh's outside; wide, tall and deep; its top below the hip's joint; off the thigh
+PISTOL = ((0.092, 0.034, 0.030), (0.036, 0.080, 0.028))  # its slide over the holster's mouth and its grip standing behind it: wide, tall and deep each
 BANDS = ((0.045, 0.125), 0.026, 0.003, 0.002, 24)  # the thigh straps: below the holster's top; their width, thickness, how far off the trousers, points round
 DROP = 0.030  # metres: the width of the strap from the belt down to the holster
-LEATHER, CLOTH_SHADE, THREAD = 112, 48, (38, 128, 192, 118)  # the leather's even shade; the cloth's, low, for the neutral grey row, which reads black; a woven band's ground and its three colours'
+LEATHER, CLOTH_SHADE, WEBBING = 100, 48, 60  # the leather's even shade; the cloth's, low, for the neutral grey row, which reads black; the webbing straps'
+THREAD = (('cloth1', 38), ('cloth2', 128), ('leather2', 192), ('leather1', 118), ('cloth2', 74), ('leather2', 116))  # a woven band's yarns by `motif`'s codes: the
+# ground, its two colours, a third, and the two again drawn darker
+BUCKLE = (0.011, 0.008, 0.0035)  # a buckle's half width and half height and its frame's width
 
 
 def _wound(build, faces, role):
@@ -88,18 +92,34 @@ def _sheet(build, outer, ways, thick, role):
     build.add_faces(np.asarray(faces, int), role)
 
 
+HANG = (0.01, 0.35)  # the hip cloth's and the sash's weights: metres over the left hip's joint down to which they ride the pelvis alone, and the share of the
+# thigh below it by which they ride the thigh alone. Weighted as an apron's skirt (`bib.weights`), a third of the cloth over the hips rode the two thighs, and
+# the Human female's hips stood through it standing and walking, though clear of it by a centimetre at rest (client and measured, 2026-12-22)
+NOTCH = 0.004  # metres a hung cloth's point may lie inside the middle of its two neighbours across, or inside the point over it
+
+
 def _hung(grid, centre, worn, thick, clear):
     """`grid` ((rows, columns, 3)) as it hangs over `worn` (`utility.hang`), its first row on what is worn too: `hang`
     keeps a towel's first row where its loop over the strap put it."""
     first = grid[:1] + np.array([0.0, 0.0, 0.001])
-    return utility.hang(np.concatenate([first, grid]), centre, worn, thick, clear=clear)[1:]
+    hung = utility.hang(np.concatenate([first, grid]), centre, worn, thick, clear=clear)[1:]
+    # no point left in a notch: where nothing worn was found on a point's way out it stayed where it was laid, inside its
+    # neighbours, and the trousers showed through the cloth there (Human female, client, 2026-12-22)
+    flat = (hung - centre) * np.array([1.0, 1.0, 0.0])
+    radius = np.linalg.norm(flat, axis=-1)
+    filled = radius.copy()
+    for _ in range(3):
+        padded = np.pad(filled, ((0, 0), (1, 1)), mode='edge')
+        filled = np.maximum(filled, (padded[:, :-2] + padded[:, 2:]) / 2 - NOTCH)
+    filled[1:] = np.maximum(filled[1:], filled[:-1] - NOTCH)
+    return hung + flat / np.maximum(radius, 1e-9)[..., None] * (filled - radius)[..., None]
 
 
 def made(bones, worn, thigh, legs, pieces=PIECES):
     """(vertices, faces, roles, marks) of the gear in body space over `worn` ((vertices, faces) of the shirt and
     trousers); `thigh` is the right trouser leg's (vertices, faces), which the holster's straps go round, and `legs`
-    the legs' marks (`tailor.leg_marks`). `marks`: where each piece lies, for painting, and each point's weights on
-    `BONES`."""
+    the legs' marks (`tailor.leg_marks`). `marks`: where each
+    piece lies, for painting, and each point's weights on `BONES`."""
     centre = np.asarray(bones['belt_g'], float)[:3, 3]
     belt = centre - np.array([0.0, 0.0, utility.DRESS_DROP])  # the belt it is worn with lies on the waistband
     tall = float(landmarks(bones)['tall'])
@@ -164,19 +184,26 @@ def made(bones, worn, thigh, legs, pieces=PIECES):
         depths, band_wide, band_thick, band_off, around = BANDS
         angle = np.arange(around) * 2 * np.pi / around
         ways = np.stack([np.sin(angle), np.cos(angle), np.zeros(around)], axis=1)
+        fine = np.arange(4 * around) * 2 * np.pi / (4 * around)
+        fine_ways = np.stack([np.sin(fine), np.cos(fine), np.zeros(len(fine))], axis=1)
         marks['bands'] = []
         for depth in depths:
             z = mouth - depth * size
             share = (float(leg['hip'][2]) - z) / max(float(leg['hip'][2] - leg['knee'][2]), 1e-6)
             axis = np.asarray(leg['hip'], float) + share * (np.asarray(leg['knee'], float) - np.asarray(leg['hip'], float))
+            # a strap is taut: it lies on the convex outline of the leg under it, read finely, over a ridge and across the hollow beside it. Read at
+            # 24 places and evened, it lay in the hollows, and the Human male's thigh stood through it down its front (user, 2026-12-22: "the straps
+            # get interrupted by something?")
             rings = []
-            for dz in (-band_wide / 2, band_wide / 2):
-                origins = axis + np.array([0.0, 0.0, dz]) + 0.4 * ways
-                distance, _ = lanyard.hits(origins, -ways, *thigh)
+            for dz in (-band_wide / 2, 0.0, band_wide / 2):
+                origins = axis + np.array([0.0, 0.0, dz]) + 0.4 * fine_ways
+                distance, _ = lanyard.hits(origins, -fine_ways, *thigh)
                 require(np.isfinite(distance).all(), 'No trouser leg all round the right thigh for the holster\'s straps')
                 rings.append(0.4 - distance)
-            reach = np.maximum(rings[0], rings[1])
-            reach = np.convolve(np.concatenate([reach[-1:], reach, reach[:1]]), np.ones(3) / 3, 'valid') + band_off
+            section = np.max(rings, axis=0)
+            reach = outline(fine_ways[:, :2] * section[:, None], ways[:, :2])
+            require(reach is not None, 'The right thigh\'s section is no outline for the holster\'s straps')
+            reach = reach + band_off
             level = lambda r, dz: axis + np.array([0.0, 0.0, dz]) + r[:, None] * ways
             numbered = [build.add_points(ring) for ring in (level(reach, -band_wide / 2), level(reach, band_wide / 2),
                                                              level(reach + band_thick, band_wide / 2), level(reach + band_thick, -band_wide / 2))]
@@ -201,16 +228,19 @@ def made(bones, worn, thigh, legs, pieces=PIECES):
 
 
 def weights(v, f, roles, marks, bones):
-    """(vertices, `BONES`) each point's weights: the pouches and their strap on the chest; the hip cloth and the sash as
-    an apron's skirt (`bib.weights`: the pelvis at the belt, the left thigh below); the holster, its pistol and its
-    straps on the right thigh, the strap down from the belt passing from the pelvis to it."""
+    """(vertices, `BONES`) each point's weights: the pouches and their strap on the chest; the hip cloth and the sash
+    on the pelvis over the hips and on the left thigh below its joint (`HANG`); the holster, its pistol and its straps
+    on the right thigh, the strap down from the belt passing from the pelvis to it."""
     v, f, roles = np.asarray(v, float), np.asarray(f, int), np.asarray(roles)
     out = np.zeros((len(v), len(BONES)))
     of = lambda *names: np.isin(np.arange(len(v)), np.unique(f[np.isin(roles, [ROLES.index(name) for name in names])]))
     out[of('strap', 'pouch', 'flap'), BONES.index('torso_g')] = 1.0
     hung = of('cloth', 'sash')
-    if hung.any():
-        out[hung] = bib.weights(v[hung], bones)
+    if hung.any():  # on the hips down to the left hip's joint, then passed to the left thigh (`HANG`)
+        hip, knee = float(np.asarray(bones['lthigh_g'])[2, 3]), float(np.asarray(bones['lshin_g'])[2, 3])
+        share = _smooth(hip + HANG[0], hip - HANG[1] * (hip - knee), v[hung, 2])
+        out[hung, BONES.index('pelvis_g')] = 1.0 - share
+        out[hung, BONES.index('lthigh_g')] = share
     out[of('holster', 'pistol', 'band'), BONES.index('rthigh_g')] = 1.0
     drop = of('webbing')
     if drop.any():
@@ -232,14 +262,20 @@ def normals_of(v, f, roles):
     return normals
 
 
-def _threads(picked, shade, layer, mine):
-    """`shade` and `layer` with a woven band's threads drawn on the texels `mine`, each by `picked` (`motif.woven`)."""
-    channels = ('cloth1', 'cloth2', 'leather2', 'leather1')
-    for k, channel in enumerate(channels):
-        here = mine & (picked == k)
-        layer = np.where(here, export.LAYERS[channel], layer)
-        shade = np.where(here, THREAD[k], shade)
-    return shade, layer
+def _threads(points, picked, shade, layer, mine, wear, seed):
+    """`shade` and `layer` with a woven band's threads drawn on the texels `mine`, each by `picked` (`motif.woven`),
+    worn as the brief's `wear` has it (`motif.worn`)."""
+    picked, tint = motif.worn(points, picked, [value for _, value in THREAD], wear, seed)
+    for k, (channel, _) in enumerate(THREAD):
+        layer = np.where(mine & (picked == k), export.LAYERS[channel], layer)
+    return np.where(mine, tint, shade), layer
+
+
+def _buckle(across, up):
+    """Where a buckle is drawn about its middle: its frame and its prong."""
+    half_w, half_h, frame = BUCKLE
+    inside = (np.abs(across) < half_w) & (np.abs(up) < half_h)
+    return inside & ((np.abs(across) > half_w - frame) | (np.abs(up) > half_h - frame) | (np.abs(across) < 0.0013))
 
 
 def paint(points, roles, normals, marks, wear=0.5, opened=None):
@@ -275,8 +311,8 @@ def paint(points, roles, normals, marks, wear=0.5, opened=None):
         on_tab = (lid_face & (tab < 0.009)) | (facing & (np.abs(local[:, 0] - body[1][0] / 2) < 0.009) & (local[:, 1] < body[1][1] * 0.72))
         shade -= 14 * on_tab
         height += 0.0006 * on_tab
-        dot = facing & (np.hypot(local[:, 0] - body[1][0] / 2, local[:, 1] - body[1][1] * 0.62) < 0.0055)
-        snap |= dot
+        snap |= facing & _buckle(local[:, 0] - body[1][0] / 2, local[:, 1] - body[1][1] * 0.62)  # the strap's buckle
+        shade -= 14 * (mine | lid)  # a darker hide than the belt's
         for part, loc, box in ((mine, local, body[1]), (lid, flap_local, flap[1])):
             shade += 12 * part * (np.max(np.abs(normals @ np.stack([frame['right'], frame['up'], frame['out']]).T), axis=1) < 0.93)  # its edges rubbed pale
     cloth = role('cloth')
@@ -288,8 +324,8 @@ def paint(points, roles, normals, marks, wear=0.5, opened=None):
         layer = np.where(cloth, export.LAYERS['cloth1'], layer)
         up = points[:, 2] - low
         band = cloth & (up < BORDER)
-        picked = motif.woven((around - rear) * far, up, BORDER)
-        shade, layer = _threads(picked, shade, layer, band)
+        picked = motif.woven((around - rear) * far, up, BORDER, 'border')
+        shade, layer = _threads(points, picked, shade, layer, band, wear, 721)
         shade -= SEAM_LINE * cloth * _band(up - BORDER - 0.001, 0.0006)
         shade -= STITCHED * cloth * _stitches(np.minimum(np.abs(around - front), np.abs(around - rear)) * far - 0.006, points[:, 2])
     sash = role('sash')
@@ -299,12 +335,12 @@ def paint(points, roles, normals, marks, wear=0.5, opened=None):
         down = top - points[:, 2]
         picked = motif.woven(down, across, wide)
         layer = np.where(sash, export.LAYERS['cloth1'], layer)
-        shade, layer = _threads(picked, np.where(sash, THREAD[0], shade), layer, sash)
+        shade, layer = _threads(points, picked, shade, layer, sash, wear, 723)
         height = np.where(sash, 0.00012 * np.sin(2 * np.pi * down / 0.003), height)
         tassel = sash & (points[:, 2] - low < fringe)  # its fringe: strands of the band's first colour, the cloth's dark between them
         strand = np.mod(across, 0.0072) < 0.0044
         layer = np.where(tassel, np.where(strand, export.LAYERS['cloth2'], export.LAYERS['cloth1']), layer)
-        shade = np.where(tassel, np.where(strand, THREAD[1] - 26 * (np.mod(across, 0.0072) < 0.0012), 30.0), shade)
+        shade = np.where(tassel, np.where(strand, THREAD[1][1] - 26 * (np.mod(across, 0.0072) < 0.0012), 30.0), shade)
         shade -= SEAM_LINE * 1.5 * sash * _band(points[:, 2] - low - fringe, 0.0012)
     holster = role('holster')
     if 'holster' in marks:
@@ -329,17 +365,32 @@ def paint(points, roles, normals, marks, wear=0.5, opened=None):
         rough = np.where(pistol, 0.38, rough)
     webbing = role('band', 'webbing')
     ribs = 0.5 + 0.5 * np.sin(2 * np.pi * points[:, 2] / 0.0028)
-    shade = np.where(webbing, LEATHER - 14 + 10 * (ribs - 0.5) + 6 * (texture.grain(points, 0.004, seed=709) - 0.5), shade)
+    shade = np.where(webbing, WEBBING + 8 * (ribs - 0.5) + 4 * (texture.grain(points, 0.004, seed=709) - 0.5), shade)  # black webbing
     height = np.where(webbing, 0.0002 * ribs, height)
+    layer = np.where(webbing, export.LAYERS['cloth1'], layer)
+    for axis, level in marks.get('bands', ()):  # each thigh strap's buckle, on the thigh's front
+        snap |= role('band') & (normals[:, 1] > 0.6) & _buckle(points[:, 0] - axis[0], points[:, 2] - level)
     layer = np.where(snap, export.LAYERS['metal1'], layer)
     shade = np.where(snap, 198.0, shade)
     height += 0.0012 * snap
     rough = np.where(snap, 0.4, rough)
     if opened is not None:
         shade *= 1.0 - AO_DARK * (1.0 - np.clip(opened, 0.0, 1.0))
-    soft = (~snap & ~role('pistol')) * np.where(layer == export.LAYERS['cloth1'], 0.4, 1.0)  # dark cloth on the neutral row: its wear evened (`tailor.EVEN`)
+    # worn (user, 2026-12-22: "looks too clean and crisp too. Outfits need to look at least a little worn and more natural"): the black cloth fades and
+    # gathers dust as any other does, its wear no longer evened away; the leather is scratched and rubbed pale on what stands proud
+    soft = ~snap & ~role('pistol')
+    dark = layer == export.LAYERS['cloth1']
     shade += soft * wear * (16 * (texture.grain(points, 0.03, seed=711) - 0.5) + 6 * (texture.grain(points, 0.004, seed=713) - 0.5))
-    shade += soft * wear * WEATHER * 0.6 * weathered(points, normals, 715, fade=6.0)
-    hem = (cloth | sash) * (1 - _smooth(0.0, 0.12, points[:, 2] - (marks['cloth'][1] if 'cloth' in marks else 0.0)))  # dust at the hem
-    shade -= wear * 6 * hem * (0.5 + texture.grain(points, 0.012, seed=717))
+    shade += soft * wear * WEATHER * np.where(dark, 0.5, 0.7) * weathered(points, normals, 715, fade=6.0, spots=4.0)  # few small stains: evenly scattered they read as dots
+    crumple = texture.grain(points, 0.021, seed=725) - 0.5  # cloth that has been sat on and slept in
+    shade += (cloth | sash) * wear * 12 * crumple
+    height += (cloth | sash) * wear * 0.0016 * crumple
+    hem = (cloth | sash) * (1 - _smooth(0.0, 0.14, points[:, 2] - (marks['cloth'][1] if 'cloth' in marks else 0.0)))  # the street's dust at the hem, pale on black
+    shade += wear * 22 * hem * texture.grain(points, 0.012, seed=717)
+    hide = role('strap', 'pouch', 'flap') & ~snap
+    scratch = _smooth(0.80, 0.86, texture.grain(points * np.array([1.0, 1.0, 7.0]), 0.006, seed=727)) + _smooth(0.82, 0.88, texture.grain(points * np.array([6.0, 6.0, 1.0]), 0.006, seed=729))
+    shade += hide * wear * 26 * np.clip(scratch, 0.0, 1.0)
+    shade -= hide * wear * 20 * _smooth(0.55, 0.85, texture.grain(points, 0.018, seed=731))  # handled dark in patches
+    scuff = (holster | webbing) * _smooth(0.70, 0.90, texture.grain(points, 0.011, seed=733))
+    shade += wear * 24 * scuff
     return np.clip(np.round(shade), texture.SHADES[0], texture.SHADES[1]).astype(int), layer, height, rough

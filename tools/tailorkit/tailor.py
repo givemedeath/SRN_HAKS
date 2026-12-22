@@ -1068,6 +1068,8 @@ ZIP = (0.0026, 0.0032, 0.0042, 0.028, 0.016)  # metres: a zip's teeth, half thei
 NAME = (0.046, 0.022, 0.012)  # metres: a name tape, half its width, its height, and its foot above the pocket's top
 SHIELD = (0.021, 0.034, 0.062)  # metres: a badge, half its width, how far its point hangs below its middle, and its middle above the pocket's top
 JERSEY = 0.3  # a T-shirt's jersey and a hoodie's fleece against a work shirt's twill
+DARK_EVEN = 0.75  # how much of its shading a `dark` shirt keeps: at `EVEN` its fading and grime were evened away with its weave and it read as new
+# (user, 2026-12-22: "looks too clean and crisp too")
 DARK_SHADE = 48  # a `dark` shirt's even shade: on the neutral grey row (cloth 60) it reads black, where the darkest rows read navy or slate
 POUCH = (0.60, 0.93, 0.115, 0.035)  # a hoodie's pouch pocket: its top and foot as shares of the neck to the waist, its half width at its foot and how much narrower at its top
 CORD = (0.030, 0.17, 0.0022)  # metres: a hoodie's drawstrings, either side of the middle, how far below the neck's plane they hang, half their width
@@ -1082,7 +1084,7 @@ SIZED = ('uniform shirt', 'tee', 'hoodie')  # the kinds whose chest details are 
 BUILD = (0.201, 0.469)  # metres: the Human male's half span between the shoulders' joints, and his neck's plane over his waist's
 HI_VIS = 208.0  # the shade a high-visibility vest's mesh is drawn about
 PRINT = (0.40, 0.098)  # a T-shirt's chest print: its middle as a share of the neck to the waist, and metres from it to its longest rays' ends
-NECKLACE = ((0.052, 0.060, 0.0019), (0.060, 0.100, 0.0024))  # a T-shirt's chains, each: metres either side of the middle it leaves the neck, how far below the neck's plane it hangs at the middle, half its width
+NECKLACE = ((0.050, 0.046, 0.0030), (0.058, 0.078, 0.0037))  # a T-shirt's chains, each: metres either side of the middle it leaves the neck, how far below the neck's plane it hangs at the middle, half its width
 PLACKET = 0.017  # metres either side of the front's middle the button strip spans
 BUTTON = 0.0062  # metres: a button's radius
 BUTTONS = 0.085  # metres between buttons
@@ -1428,7 +1430,7 @@ def paint(token, points, roles, normals, marks, wear=0.5, hem=None, opened=None)
                 curve = sag * np.sqrt(np.clip(1.0 - (x / half) ** 2, 0.0, 1.0))
                 links = front & throat & role('shell') & (np.abs(x) < half) & (np.abs(below - curve) < thick) & (below > 0.012)
                 snap |= links
-                shade = np.where(links, 150 + 60 * (np.mod(np.arctan2(x, sag - below + half) * half, 0.0052) < 0.003), shade)
+                shade = np.where(links, 150 + 60 * (np.mod(np.arctan2(x, sag - below + half) * half, 0.0074) < 0.0044), shade)
                 height += 0.0009 * links
                 shade -= 16 * front * ~links * (np.abs(x) < half) * (np.abs(below - curve - thick - 0.002) < 0.002)  # its shade on the cloth under it
         grime += 0.35 * (1 - _smooth(-0.02, 0.05, -waist))  # the waistband (more read as a dark band over the belt, 2026-12-05)
@@ -1590,7 +1592,7 @@ def paint(token, points, roles, normals, marks, wear=0.5, hem=None, opened=None)
     shade = np.where(tie, TIE_SHADE + EVEN * (shade - TIE_SHADE), shade)
     if cut.get('dark'):  # a black shirt: its cloth and trim drawn low on the neutral grey row, as dress trousers are (`DRESS_SHADE`, `EVEN`)
         dark = np.isin(layer, [export.LAYERS['cloth1'], export.LAYERS['leather1']])
-        shade = np.where(dark, DARK_SHADE + EVEN * (shade - SHADE), shade)
+        shade = np.where(dark, DARK_SHADE + DARK_EVEN * (shade - SHADE), shade)
     return np.clip(np.round(shade), texture.SHADES[0], texture.SHADES[1]).astype(int), layer, height
 
 
@@ -1828,6 +1830,59 @@ def hung_along(points, start, end, slope):
     return local @ turn + start
 
 
+TAUT = (0.02, 0.014, ('uniform trousers', 'street trousers'))  # (`taut`) metres of a leg read together, the most a point is set out, and the kinds of
+# trousers whose thighs are drawn taut: the kinds added on 2026-12-22 (the published kinds' builds are pinned as they are)
+
+
+def outline(across, ways):
+    """How far out the convex outline of the points `across` ((n, 2), round the origin) reaches along each of the unit
+    `ways` ((m, 2)); None where the origin lies outside it or the points span no area."""
+    import scipy.spatial
+    across = np.asarray(across, float)
+    if len(across) < 4:
+        return None
+    try:
+        hull = scipy.spatial.ConvexHull(across)
+    except scipy.spatial.QhullError:
+        return None
+    normal, offset = hull.equations[:, :2], hull.equations[:, 2]
+    if (offset >= 0).any():
+        return None
+    reach = np.asarray(ways, float) @ normal.T
+    return np.where(reach > 1e-9, -offset / np.where(reach > 1e-9, reach, 1.0), np.inf).min(axis=1)
+
+
+def taut(points, start, end, slice_=TAUT[0], most=TAUT[1]):
+    """`points`, a trouser leg's, drawn taut round the limb from `start` to `end`: each set out from the limb's line to
+    the convex outline of the leg at its height, as cloth lies over what stands out under it and does not follow a
+    hollow beside it, by `most` at the most. The Human male's thigh has a ridge down its front a centimetre proud of
+    the hollows either side; a leg cut `LEG`'s gap off it kept the ridge, which stood through a strap round the thigh
+    as a fin (user, 2026-12-22: "shouldn't the strap stay where it is and whatever is protruding down the thigh be
+    fixed?"). Read `slice_` of the leg at a time with the slices either side, each point's distance first divided
+    by the leg's own taper so a slice's outline is not its widest ring's."""
+    points = np.array(points, float)
+    start, end = np.asarray(start, float), np.asarray(end, float)
+    axis = seams.unit(end - start)
+    rel = points - start
+    along = rel @ axis
+    flat = rel - along[:, None] * axis
+    u = seams.unit(np.cross(axis, np.array([0.0, 1.0, 0.0])))
+    w = np.cross(axis, u)
+    radius = np.maximum(np.hypot(flat @ u, flat @ w), 1e-9)
+    ways = np.column_stack([flat @ u, flat @ w]) / radius[:, None]
+    taper = np.maximum(np.polyval(np.polyfit(along, radius, 2), along), 1e-6) if len(points) > 8 else np.ones(len(points))
+    level = radius / taper
+    rows = np.floor(along / slice_).astype(int)
+    out = level.copy()
+    for row in np.unique(rows):
+        window = (rows >= row - 1) & (rows <= row + 1)
+        mine = rows == row
+        reach = outline(ways[window] * level[window, None], ways[mine])
+        if reach is not None:
+            out[mine] = np.maximum(level[mine], np.minimum(reach, level[mine] + most / taper[mine]))
+    return start + along[:, None] * axis + flat * (out / level)[:, None]
+
+
 def fitted(token, slot, side, bones, skin, own, contract, body, built, loose, gap, tier=None, shape=None, bridge=BRIDGE):
     """A garment part cut from the body's part `token` (of `slot`, on `side`): its points stood `loose` off the body
     (metres, or one per point), evened as cloth and its folds smoothed out, shaped by `shape` (points -> points), then
@@ -2035,10 +2090,11 @@ def _toe(spread, main):
     return _unit(across * (1 - end)[:, None] + np.outer(np.sign(along) * end * 0.04, main))
 
 
-def trousers_and_shoes(bones, skin, own, contract, body, chest, feet='work boots'):
+def trousers_and_shoes(bones, skin, own, contract, body, chest, feet='work boots', drawn_taut=False):
     """{'pelvis', 'legl', 'legr', 'shinl', 'shinr', 'footl', 'footr'}: the work trousers and shoes on one body, cut from
     its parts, each brought to the contract at its joins and drawn back under what goes over it (the shirt's chest
-    over the trousers at the waist, the trousers over the shoes at the ankles), and the notes of their making."""
+    over the trousers at the waist, the trousers over the shoes at the ankles), and the notes of their making. With
+    `drawn_taut` each thigh is drawn taut round the leg (`taut`)."""
     from . import boot
     made, notes = {}, {}
     built = {'chest': chest}
@@ -2051,7 +2107,8 @@ def trousers_and_shoes(bones, skin, own, contract, body, chest, feet='work boots
         loose, gap = LEG['thigh']
         token = 'leg' + side
         made[token], notes[token] = fitted(token, 'thigh', side, bones, skin, own, contract, body, built, loose, gap,
-                                           shape=lambda shell, base, ways, faces, a=hip, b=knee: hung_along(shell, a, b, LEG_HANG['thigh']))
+                                           shape=lambda shell, base, ways, faces, a=hip, b=knee: (taut(hung_along(shell, a, b, LEG_HANG['thigh']), a, b) if drawn_taut
+                                                                                                    else hung_along(shell, a, b, LEG_HANG['thigh'])))
         built[token] = made[token]
         token = 'shin' + side
         loose, gap = LEG['shin']
@@ -2541,6 +2598,8 @@ TRIM_LEG = {'pelvis': 'leather2', 'leg': 'leather1'}  # the channel of a trouser
 # first is its back pockets', a leg's second its knee pads' with the stripe's over it). In the second metal they read near black: the client draws a metal channel as metal (2026-12-22)
 BANDS = (0.15, 0.24, 0.05)  # metres: a uniform's reflective bands round the shin, each one's foot above the ankle, and their width
 KNEE_PAD = (0.068, 0.085, 0.024, 0.04, -0.012)  # metres: a knee pad's half width and half height, its straps' width, and its middle before and above the knee's joint
+STAINS = {'street trousers': 4.0}  # by kind, how dark `weathered` draws a pair of trousers' small stains: at a ganger's wear the usual scatter read as
+# spots all over (client, 2026-12-22); the published kinds keep theirs
 KNEE_SHELL = (0.058, 0.070, 0.028, 0.010, 0.024, 5, 16, 0.05)  # a knee pad's hard shell (`knee_shells`): metres, its half width and half height, its middle below the knee's
 # joint, how far its rim and its crown stand off the cloth; its rings and spokes; metres behind its middle's cloth it wraps round the leg at the most
 CHECK = 0.009  # metres: a cook's check, the width of one of its stripes
@@ -2817,7 +2876,7 @@ def paint_trousers(token, points, roles, normals, marks, legs, wear=0.5, opened=
     if opened is not None:
         shade *= 1.0 - AO_DARK * (1.0 - np.clip(opened, 0.0, 1.0))
     shade += wear * (20 * (texture.grain(points, 0.03, seed=75) - 0.5) + 8 * (texture.grain(points, 0.004, seed=77) - 0.5))
-    shade += wear * WEATHER * weathered(points, normals, 211)
+    shade += wear * WEATHER * weathered(points, normals, 211, spots=STAINS.get(cut.get('kind'), 12.0))
     if token != 'pelvis':
         leg = legs[token[-1]]
         shade += wear * WEATHER * dusted(points, leg['ground'], 213)
@@ -3349,7 +3408,7 @@ def run(output, body_pack, body_textures, number, xatlas, *, body='pmh0', game=N
     shirt_cut = garments['shirt']
     parts, notes = shirt(bones, skin, own, contract, body, sleeve=shirt_cut['sleeve']['to'], hooded=shirt_cut.get('hood', False), sleeve_end=shirt_cut['sleeve']['end'],
                          neck=shirt_cut['neck'], set_in=shirt_cut['kind'] in YOKED)  # the vendor's without its hood (user, 2026-12-07)
-    legs, leg_notes = trousers_and_shoes(bones, skin, own, contract, body, parts['chest'], feet=garments['feet']['kind'])
+    legs, leg_notes = trousers_and_shoes(bones, skin, own, contract, body, parts['chest'], feet=garments['feet']['kind'], drawn_taut=garments['trousers']['kind'] in TAUT[2])
     parts.update(legs)
     if garments['forearms']['kind'] == 'shirt sleeves':  # the shirt's own sleeves run on to the wrists, the hands bare or gloved
         sleeves, arm_notes = long_sleeves(bones, skin, own, contract, body, dict(parts), gloves=garments['hands']['kind'] in GLOVED)

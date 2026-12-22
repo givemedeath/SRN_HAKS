@@ -11,7 +11,7 @@
   "note": "Read by Claude on 2026-12-22 and built ahead of the user's review of the draft, at the user's word the same day (\"generate as many outfits for human male and female as you can\"). The number 7070 is Claude's proposal. Built on the two Human bodies only; its look awaits the user."
  },
  "look": "docs/armorkit/looks/gang-koshari.json",
- "wear": 0.5,
+ "wear": 0.7,
  "glow": {
   "colour": [
    1.0,
@@ -24,7 +24,7 @@
  },
  "notes": [
   "Pilot of the gangers' sheet at its panel's detail (user, 2026-12-22: \"pilot one gang outfit to sheet fidelity\").",
-  "Top: a dark T-shirt, the gang's sun sign printed on its chest in gold, lit; two gold chains round the neck. Over it, on the robe slot (robe 7070, `jacket --kind 'street jacket' --open`), a black jacket worn open: a stand collar, snaps, a woven band down each front, round each upper sleeve and at each cuff. The sheet's sleeves are pushed up the forearms; these end at the wrists.",
+  "Top: a dark T-shirt, the gang's sun sign printed on its chest in gold, lit; two gold chains round the neck. Over it, on the robe slot (robe 7070, `jacket --kind 'street jacket' --open`), a black jacket worn open: a stand collar, snaps, a woven band down each front, two round each upper sleeve, the gang's sign in a ring on the right sleeve, a buttoned strap on each shoulder. Worn (user, 2026-12-22: \"looks too clean and crisp too\"): wear 0.7, the jacket built with --wear 0.7. The sheet's sleeves are pushed up the forearms; these end at the wrists.",
   "Belt slot: a brown leather belt and buckle and the gang's gear (`gear`): three flapped pouches on a strap round the belly, a black cloth hung over the left thigh with a woven band along its foot and a woven sash down its front edge to the knee, fringed, and a holster strapped to the right thigh with its pistol.",
   "Trousers: khaki work trousers with cargo pockets, a hard black shell strapped over each knee. Boots: brown lace-up work boots (the sheet's trousers are bloused into taller boots).",
   "Hands: black fingerless gloves, a strap and snap across each. The sheet's forearm tattoos and wrist bands are under the jacket's sleeves.",
