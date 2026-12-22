@@ -222,7 +222,7 @@ class BlocksTests(unittest.TestCase):
                 return 0.0
             length, _, height = spec['size']; foot = blocks.stands(spec)[1]
             spans = [(length / 2 - block['front'][2] * length, length / 2 - block['front'][0] * length, (1 - block['front'][3]) * height - foot, (1 - block['front'][1]) * height - foot)
-                     for block in spec['blocks']]
+                     for block in spec['blocks'] if 'front' in block]  # a pipe glows nowhere
             shift = (min(one[0] for one in spans) + max(one[1] for one in spans)) / 2; (x0, _, z0), (x1, _, z1) = box  # the model is centred on its boxes
             over = lambda one: max(0.0, min(max(x0, x1), one[1] - shift) - max(min(x0, x1), one[0] - shift)) * max(0.0, min(max(z0, z1), one[3]) - max(min(z0, z1), one[2]))
             most = max(spans, key=over)  # the box the lit part lies on

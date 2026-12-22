@@ -8047,6 +8047,65 @@
    "added": "2026-12-16",
    "blueprint": "ek_bk_sdutilit",
    "category": 218
+  },
+  {
+   "row": 23307,
+   "model": "ek_bk_escheckp",
+   "label": "[envkit]Eagle Security, Checkpoint Booth",
+   "pack": "srn_envprop",
+   "lights": {
+    "lit": "ek_bk_escheckp",
+    "out": "ek_bk_escheckp_o",
+    "glow": "ek_bk_escheckp_i"
+   },
+   "cast": "ek_bk_escheckp_l0",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/blocks-game.json",
+   "provenance": "Round, angled and piped props built in code (`srn_envprop`, `srn_2da`; 2026-12-21)",
+   "added": "2026-12-21",
+   "blueprint": "ek_bk_escheckp",
+   "category": 210
+  },
+  {
+   "row": 23308,
+   "model": "ek_bk_wrfiltra",
+   "label": "[envkit]Water Reclamation, Filtration Tanks",
+   "pack": "srn_envprop",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/blocks-game.json",
+   "provenance": "Round, angled and piped props built in code (`srn_envprop`, `srn_2da`; 2026-12-21)",
+   "added": "2026-12-21",
+   "blueprint": "ek_bk_wrfiltra",
+   "category": 215
+  },
+  {
+   "row": 23309,
+   "model": "ek_bk_rtgturns",
+   "label": "[envkit]RTG Station, Turnstile Bank",
+   "pack": "srn_envprop",
+   "lights": {
+    "lit": "ek_bk_rtgturns",
+    "out": "ek_bk_rtgturns_o",
+    "glow": "ek_bk_rtgturns_i"
+   },
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/blocks-game.json",
+   "provenance": "Round, angled and piped props built in code (`srn_envprop`, `srn_2da`; 2026-12-21)",
+   "added": "2026-12-21",
+   "blueprint": "ek_bk_rtgturns",
+   "category": 211
+  },
+  {
+   "row": 23310,
+   "model": "ek_bk_stpipebu",
+   "label": "[envkit]Smuggling Tunnel, Pipe Bundle",
+   "pack": "srn_envprop",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/blocks-game.json",
+   "provenance": "Round, angled and piped props built in code (`srn_envprop`, `srn_2da`; 2026-12-21)",
+   "added": "2026-12-21",
+   "blueprint": "ek_bk_stpipebu",
+   "category": 215
   }
  ],
  "tileGroups": [

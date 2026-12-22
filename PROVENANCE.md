@@ -2310,6 +2310,32 @@ The pictures, by sha256:
 - `ek_bk_gcwardpa` (Ghostwalker Compound, Ward Panel; `ghostwalker-compound/ward-panel`; 2.61 by 0.5 by 2.4 m, 6 boxes): `ghostwalker-compound--ward-panel.png` `70c4c719bf10289a15cfdbd55b41bd9828b329acdb9696d0b5e1fe92030d3dd9`
 - `ek_bk_ucinspec` (UCAS Checkpoint, Inspection Table; `ucas-checkpoint/inspection-table`; 1.72 by 0.8 by 0.9 m, 9 boxes): `ucas-checkpoint--inspection-table.png` `32e6d5e5fcd574756847ae2407016b2b3ca18861ceac7302831b672b794cca27`; side `ucas-checkpoint--inspection-table-side-fitted.png` `b64db3a18b3707dec300fafe0af5fac5271b8874cdeb67b3d57dc0feebda710e`, laid out from `ucas-checkpoint--inspection-table-side.png` `4e2fa00ee1fa93e7c483aac9badb0e4426f85cd61889e128f1bb72286c1cfce2`; top `ucas-checkpoint--inspection-table-top.png` `977979495a3fc007758f8c21d422d5e706fd47776d122337b5f4c5f459066a1a`
 
+## Round, angled and piped props built in code (`srn_envprop`, `srn_2da`; 2026-12-21)
+
+More props of the operator's concept sheets join `srn_envprop` as placeables, each with a row appended to
+`srn_2da/placeables.2da` and a blueprint offered through `srn_placeable`'s `placeablepalstd.itp` (models `ek_bk_*`):
+the first batch of those whose shape a few boxes could not give (operator, 2026-12-21: "Extend the builder", "Build
+the first batch"). No existing row changes.
+
+Origin: the shapes are original work, built in code by `tools/envkit/blocks.py` and `tools/envkit/shapes.py` (`envkit
+built`, `tools/envkit/sets/blocks-built.json`): blocks cut to an outline, turned round an axis, or run as a pipe along
+a stated path. No generated model goes into them. Their paint is pulled out of pictures drawn on 2026-12-21 with
+OpenAI's image model through the Codex CLI, each a flat square-on elevation (front, and side or top where the prop is
+seen from there) drawn from the prop's crop of its concept sheet. Roughness is one value and the relief map is worked
+out from the colour. Nothing was sent to Meshy. Maps are 1024 pixels, 2048 for the checkpoint booth and the
+filtration tanks.
+
+- **Eagle Security, Checkpoint Booth**: eight-sided, with a hipped roof. Both ends show the front's windows and both
+  sides the door; the glass is painted, not see-through. Its windows glow and it casts a light.
+- **Water Reclamation, Filtration Tanks**: the lettering runs round each tank four times, so it reads from every side.
+- **RTG Station, Turnstile Bank**: four cabinets set apart by hand to 1.05 m of clear lane (the drawing has them
+  0.62 m apart), 4.34 m across in all. The arms reach part of the way over, so each lane is walked through: a walker
+  stopped in the middle of two of them in the client (fixture shpwalk2). Both ends show the arrow and the reader.
+- **Smuggling Tunnel, Pipe Bundle**: three pipes, with their couplings, on two posts.
+
+Seen in the client from the front, behind and one side by day (fixture shpday1), the lit ones by night (shpnight1,
+shpnight2). Not checked: use in an area.
+
 ## Furnishings through Meshy (`srn_envprop`, `srn_2da`; 2026-12-16)
 
 Eighteen props that were first built of boxes in code (the two sections above) are generated models instead: desks,

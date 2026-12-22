@@ -23308,3 +23308,7 @@
  23304     "[envkit]Street Doc, Workbench"                                      ****     ek_bk_sdworkbe      ****       ****         ****         ****         28           1          0       ****    ****           1      
  23305     "[envkit]UCAS Checkpoint, Inspection Table"                          ****     ek_bk_ucinspec      ****       ****         ****         ****         28           1          0       ****    ****           1      
  23306     "[envkit]Street Doc, Utility Sink"                                   ****     ek_bk_sdutilit      ****       ****         ****         ****         28           1          0       ****    ****           1      
+ 23307     "[envkit]Eagle Security, Checkpoint Booth"                           ****     ek_bk_escheckp      ****       ****         ****         ****         28           1          0       ****    ****           1      
+ 23308     "[envkit]Water Reclamation, Filtration Tanks"                        ****     ek_bk_wrfiltra      ****       ****         ****         ****         28           1          0       ****    ****           1      
+ 23309     "[envkit]RTG Station, Turnstile Bank"                                ****     ek_bk_rtgturns      ****       ****         ****         ****         28           1          0       ****    ****           1      
+ 23310     "[envkit]Smuggling Tunnel, Pipe Bundle"                              ****     ek_bk_stpipebu      ****       ****         ****         ****         28           1          0       ****    ****           1      

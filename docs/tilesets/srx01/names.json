@@ -2262,11 +2262,11 @@
    },
    {
     "name": "Security",
-    "blueprints": 27
+    "blueprints": 28
    },
    {
     "name": "Barriers, Fences and Gates",
-    "blueprints": 30
+    "blueprints": 31
    },
    {
     "name": "Vehicles and Rail",
@@ -2282,7 +2282,7 @@
    },
    {
     "name": "Utilities and Power",
-    "blueprints": 30
+    "blueprints": 32
    },
    {
     "name": "Storage and Cargo",
@@ -5044,6 +5044,26 @@
     "resref": "ek_bk_sdutilit",
     "name": "Street Doc, Utility Sink",
     "to": "Shadowrun City > Shop and Workshop Fittings"
+   },
+   {
+    "resref": "ek_bk_escheckp",
+    "name": "Eagle Security, Checkpoint Booth",
+    "to": "Shadowrun City > Security"
+   },
+   {
+    "resref": "ek_bk_wrfiltra",
+    "name": "Water Reclamation, Filtration Tanks",
+    "to": "Shadowrun City > Utilities and Power"
+   },
+   {
+    "resref": "ek_bk_rtgturns",
+    "name": "RTG Station, Turnstile Bank",
+    "to": "Shadowrun City > Barriers, Fences and Gates"
+   },
+   {
+    "resref": "ek_bk_stpipebu",
+    "name": "Smuggling Tunnel, Pipe Bundle",
+    "to": "Shadowrun City > Utilities and Power"
    }
   ]
  },

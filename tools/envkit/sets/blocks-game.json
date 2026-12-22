@@ -8116,6 +8116,349 @@
     "category": 218,
     "light": null
    }
+  },
+  "ek_bk_escheckp": {
+   "source": "built/eagle-security--checkpoint-booth",
+   "height": 2.757,
+   "colour": 2048,
+   "square": false,
+   "lit": [
+    {
+     "part": "windows",
+     "box": [
+      [
+       -1.36,
+       -1.42,
+       1.2
+      ],
+      [
+       1.36,
+       1.42,
+       2.14
+      ]
+     ],
+     "gain": 0.35
+    }
+   ],
+   "measuredAt": {
+    "height": 2.757,
+    "square": false
+   },
+   "placeable": {
+    "label": "Eagle Security, Checkpoint Booth",
+    "sound": 28,
+    "category": 210,
+    "light": {
+     "colour": 1,
+     "at": [
+      0.0,
+      1.5,
+      2.0
+     ]
+    }
+   }
+  },
+  "ek_bk_wrfiltra": {
+   "source": "built/water-reclamation--filtration-tanks",
+   "height": 3.4297,
+   "colour": 2048,
+   "measuredAt": 3.4297,
+   "placeable": {
+    "label": "Water Reclamation, Filtration Tanks",
+    "sound": 28,
+    "category": 215,
+    "light": null
+   }
+  },
+  "ek_bk_rtgturns": {
+   "source": "built/rtg-station--turnstile-bank",
+   "height": 1.05,
+   "colour": 1024,
+   "lit": [
+    {
+     "part": "arrow and reader 1, front",
+     "box": [
+      [
+       1.893,
+       0.0,
+       0.6
+      ],
+      [
+       2.147,
+       0.6,
+       1.04
+      ]
+     ],
+     "value": 0.5,
+     "saturation": 0.4
+    },
+    {
+     "part": "arrow and reader 1, rear",
+     "box": [
+      [
+       1.893,
+       -0.6,
+       0.6
+      ],
+      [
+       2.147,
+       0.0,
+       1.04
+      ]
+     ],
+     "value": 0.5,
+     "saturation": 0.4
+    },
+    {
+     "part": "arrow and reader 2, front",
+     "box": [
+      [
+       0.546,
+       0.0,
+       0.6
+      ],
+      [
+       0.803,
+       0.6,
+       1.04
+      ]
+     ],
+     "value": 0.5,
+     "saturation": 0.4
+    },
+    {
+     "part": "arrow and reader 2, rear",
+     "box": [
+      [
+       0.546,
+       -0.6,
+       0.6
+      ],
+      [
+       0.803,
+       0.0,
+       1.04
+      ]
+     ],
+     "value": 0.5,
+     "saturation": 0.4
+    },
+    {
+     "part": "arrow and reader 3, front",
+     "box": [
+      [
+       -0.801,
+       0.0,
+       0.6
+      ],
+      [
+       -0.544,
+       0.6,
+       1.04
+      ]
+     ],
+     "value": 0.5,
+     "saturation": 0.4
+    },
+    {
+     "part": "arrow and reader 3, rear",
+     "box": [
+      [
+       -0.801,
+       -0.6,
+       0.6
+      ],
+      [
+       -0.544,
+       0.0,
+       1.04
+      ]
+     ],
+     "value": 0.5,
+     "saturation": 0.4
+    },
+    {
+     "part": "arrow and reader 4, front",
+     "box": [
+      [
+       -2.147,
+       0.0,
+       0.6
+      ],
+      [
+       -1.892,
+       0.6,
+       1.04
+      ]
+     ],
+     "value": 0.5,
+     "saturation": 0.4
+    },
+    {
+     "part": "arrow and reader 4, rear",
+     "box": [
+      [
+       -2.147,
+       -0.6,
+       0.6
+      ],
+      [
+       -1.892,
+       0.0,
+       1.04
+      ]
+     ],
+     "value": 0.5,
+     "saturation": 0.4
+    }
+   ],
+   "measuredAt": 1.05,
+   "blocks": [
+    [
+     [
+      1.873,
+      -0.59
+     ],
+     [
+      2.167,
+      -0.59
+     ],
+     [
+      2.167,
+      0.59
+     ],
+     [
+      1.873,
+      0.59
+     ]
+    ],
+    [
+     [
+      1.453,
+      -0.22
+     ],
+     [
+      1.873,
+      -0.22
+     ],
+     [
+      1.873,
+      0.24
+     ],
+     [
+      1.453,
+      0.24
+     ]
+    ],
+    [
+     [
+      0.526,
+      -0.59
+     ],
+     [
+      0.823,
+      -0.59
+     ],
+     [
+      0.823,
+      0.59
+     ],
+     [
+      0.526,
+      0.59
+     ]
+    ],
+    [
+     [
+      0.106,
+      -0.22
+     ],
+     [
+      0.526,
+      -0.22
+     ],
+     [
+      0.526,
+      0.24
+     ],
+     [
+      0.106,
+      0.24
+     ]
+    ],
+    [
+     [
+      -0.821,
+      -0.59
+     ],
+     [
+      -0.524,
+      -0.59
+     ],
+     [
+      -0.524,
+      0.59
+     ],
+     [
+      -0.821,
+      0.59
+     ]
+    ],
+    [
+     [
+      -1.241,
+      -0.22
+     ],
+     [
+      -0.821,
+      -0.22
+     ],
+     [
+      -0.821,
+      0.24
+     ],
+     [
+      -1.241,
+      0.24
+     ]
+    ],
+    [
+     [
+      -2.167,
+      -0.59
+     ],
+     [
+      -1.872,
+      -0.59
+     ],
+     [
+      -1.872,
+      0.59
+     ],
+     [
+      -2.167,
+      0.59
+     ]
+    ]
+   ],
+   "placeable": {
+    "label": "RTG Station, Turnstile Bank",
+    "sound": 28,
+    "category": 211,
+    "light": null
+   }
+  },
+  "ek_bk_stpipebu": {
+   "source": "built/smuggling-tunnel--pipe-bundle",
+   "height": 1.1928,
+   "colour": 1024,
+   "measuredAt": 1.1928,
+   "placeable": {
+    "label": "Smuggling Tunnel, Pipe Bundle",
+    "sound": 28,
+    "category": 215,
+    "light": null
+   }
   }
  }
 }
