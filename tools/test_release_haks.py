@@ -72,11 +72,20 @@ class RepositoryTests(unittest.TestCase):
 
     def test_no_released_pack_holds_a_resource_of_an_excluded_one(self):
         barred = release_haks.excluded_resources()
-        self.assertEqual(set(barred.values()), set(release_haks.exclusions()))
-        for pack in release_haks.configuration()[1]:
-            if pack['Name'] not in release_haks.exclusions():
-                names = release_haks.tracked_files(release_haks.ROOT / pack['Path'])
-                release_haks.refuse_excluded(pack['Name'], names, barred)
+        packs, left_out = release_haks.release_packs()[1:]
+        self.assertEqual(set(barred.values()), set(left_out))
+        self.assertEqual(barred['.bmu'], 'srn_' + 'music')
+        for pack in packs:
+            names = release_haks.tracked_files(release_haks.ROOT / pack['Path'])
+            self.assertTrue(names, pack['Name'])
+            release_haks.refuse_excluded(pack['Name'], names, barred)
+
+    def test_source_archives_leave_the_same_packs_out(self):
+        """GitHub adds a source archive to every published release; export-ignore keeps a folder out of it."""
+        folders = {p['Name']: Path(p['Path']).as_posix() for p in release_haks.configuration()[1]}
+        lines = release_haks.git('check-attr', 'export-ignore', '--', *folders.values()).splitlines()
+        ignored = {line.split(': ')[0] for line in lines if line.endswith(': set')}
+        self.assertEqual(ignored, {folders[name] for name in release_haks.exclusions()})
 
 
 @unittest.skipUnless(tools_available(), 'pinned nwn_erf and nwn_tlk unavailable (run tools/Bootstrap-Tools.ps1)')
@@ -109,6 +118,8 @@ class ReleaseTests(unittest.TestCase):
             'TlkPath': './output/srn.tlk', 'TlkSource': './srn_tlk/srn.tlk.json', 'OutputPath': './output/',
             'HakList': [{'Name': 'srn_b', 'Path': './srn_b/', 'CompileModels': False},
                         {'Name': 'srn_a', 'Path': './srn_a/', 'CompileModels': False, 'Copies': './docs/copies.json'}]}))
+        (self.repo / 'tools' / 'release-exclusions.json').write_text(json.dumps(
+            {'schemaVersion': 1, 'kind': 'srn-release-exclusions', 'packs': {}}))
         git(self.repo, 'init', '-q')
         git(self.repo, 'add', '-A')
         git(self.repo, 'commit', '-q', '-m', 'fixture')
@@ -181,11 +192,12 @@ class ReleaseTests(unittest.TestCase):
         with self.assertRaisesRegex(release_haks.Refused, 'excluded'):
             self.run_release('v1.0.0', self.out.with_name('out2'), packs=['srn_b'])
 
-    def exclude(self, *names, message='exclude'):
+    def exclude(self, *names, types=None):
         (self.repo / 'tools' / 'release-exclusions.json').write_text(json.dumps(
-            {'schemaVersion': 1, 'kind': 'srn-release-exclusions', 'packs': {n: 'not cleared' for n in names}}))
+            {'schemaVersion': 1, 'kind': 'srn-release-exclusions', 'packs': {n: 'not cleared' for n in names},
+             'resourceTypes': types or {}}))
         git(self.repo, 'add', '-A')
-        git(self.repo, 'commit', '-q', '-m', message)
+        git(self.repo, 'commit', '-q', '-m', 'exclude')
 
     def check(self, folder=None):
         return release_haks.check_release(folder or self.out, self.repo, str(shared_tools.tools_root()[0]))
@@ -194,7 +206,7 @@ class ReleaseTests(unittest.TestCase):
         self.exclude('srn_b')
         (self.repo / 'srn_a' / 'thing.2da').write_bytes(b'2DA V2.0\n\n    Label\n0   other\n')
         git(self.repo, 'add', '-A')
-        git(self.repo, 'commit', '-q', '-m', 'moved')
+        git(self.repo, 'commit', '-q', '-m', 'held twice')
         with self.assertRaisesRegex(release_haks.Refused, r'srn_a\.hak holds 1 .*srn_b: thing\.2da'):
             self.run_release('v1.0.0', self.out)
 
@@ -204,11 +216,43 @@ class ReleaseTests(unittest.TestCase):
         with self.assertRaisesRegex(release_haks.Refused, r'srn_a\.hak holds 1 .*copy_of_held\.tga'):
             self.run_release('v1.0.0', self.out)
 
+    def test_a_file_of_a_barred_type_is_refused_once_moved(self):
+        (self.repo / 'srn_b' / 'tune.bmu').write_bytes(b'BMU V1.0')
+        git(self.repo, 'add', '-A')
+        git(self.repo, 'commit', '-q', '-m', 'music')
+        git(self.repo, 'mv', 'srn_b/tune.bmu', 'srn_a/other.bmu')
+        self.exclude('srn_b')
+        self.run_release('v1.0.0', self.out)
+        self.check()
+        self.exclude('srn_b', types={'bmu': 'srn_b'})
+        with self.assertRaisesRegex(release_haks.Refused, r'srn_a\.hak holds 1 .*srn_b: other\.bmu'):
+            self.run_release('v1.0.0', self.out.with_name('out2'))
+        with self.assertRaisesRegex(release_haks.Refused, r'srn_a\.hak holds 1 .*srn_b: other\.bmu'):
+            self.check()
+
+    def test_a_broken_or_missing_exclusions_list_is_refused(self):
+        self.run_release('v1.0.0', self.out)
+        for types in ({'bmu': 'srn_a'}, {'.bmu': 'srn_b'}, {'bmu': ['srn_b']}, ['bmu']):
+            with self.subTest(types=types), self.assertRaisesRegex(release_haks.Refused, 'no exclusions list'):
+                self.exclude('srn_b', types=types)
+                self.check()
+        self.exclude('srn_z')
+        with self.assertRaisesRegex(release_haks.Refused, 'does not register: srn_z'):
+            self.check()
+        (self.repo / 'tools' / 'release-exclusions.json').unlink()
+        git(self.repo, 'commit', '-qam', 'gone')
+        for run in (self.check, lambda: self.run_release('v1.0.0', self.out.with_name('out2'))):
+            with self.assertRaisesRegex(release_haks.Refused, 'is missing'):
+                run()
+
     def test_check_accepts_what_the_build_wrote(self):
         self.assertEqual(self.run_release('v1.0.0', self.out), self.check())
         subset = self.out.with_name('out2')
-        self.run_release('v1.0.0', subset, packs=['srn_a'], single=True)
+        self.run_release('v1.0.0-dryrun', subset, packs=['srn_a'], single=True)
         self.assertFalse(self.check(subset)['complete'])
+        self.run_release('v1.0.0', self.out.with_name('out4'), packs=['srn_a'], single=True)
+        with self.assertRaisesRegex(release_haks.Refused, 'no whole release'):
+            self.check(self.out.with_name('out4'))
         self.exclude('srn_b')
         out = self.out.with_name('out3')
         self.assertEqual(self.run_release('v1.0.0', out), self.check(out))

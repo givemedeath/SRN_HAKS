@@ -2,12 +2,11 @@ name: Release
 
 # A pushed tag vMAJOR.MINOR.PATCH on a commit in main builds every pack tools/release-exclusions.json does not leave
 # out, and the talk table, twice from clean (tools/release_haks.py), checks that no excluded pack is among the files,
-# and attaches them with release.json and SHA256SUMS to a DRAFT GitHub Release. Nothing
-# is published here: the operator reads the draft, records the asset-rights clearance and publishes it by hand
-# (docs/RELEASING.md).
+# and attaches them with release.json and SHA256SUMS to a DRAFT GitHub Release. Nothing is published here: the
+# operator reads the draft, records the asset-rights clearance and publishes it by hand (docs/RELEASING.md).
 #
-# A pull request that changes this workflow, the release script or the exclusions, and a manual dispatch, run a dry run on a
-# few packs with a -dryrun tag and upload only release.json and SHA256SUMS. A dry run never makes a release.
+# A pull request that changes this workflow, the release script or the exclusions, and a manual dispatch, run a dry
+# run on a few packs with a -dryrun tag and upload only release.json and SHA256SUMS. A dry run never makes a release.
 
 on:
   push:

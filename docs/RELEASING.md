@@ -13,8 +13,8 @@ leave out (34 of 39 today), the talk table, `release.json` and `SHA256SUMS`.
 2. It builds every pack in `hakbuilder.json` except those `tools/release-exclusions.json` names, with the same
    `nwn_erf` arguments as `tools/Build-Haks.ps1`, copies lists included, reopens each archive and checks its inventory
    against the files git tracks. A pack folder holding any other file, ignored ones included, is refused. It builds
-   the talk table as `tools/Build-Tlk.ps1` does. A pack holding a resource of the same name as one in an excluded
-   pack is refused, so moving a file to another pack does not ship it.
+   the talk table as `tools/Build-Tlk.ps1` does. It refuses a pack that holds a resource of the same name as one in an
+   excluded pack, or any file of a type `resourceTypes` in the exclusions bars (`.bmu`, the music).
 3. It sets each archive's ERF build date (header bytes 32 to 39) to the commit's committer date, so a rebuild of the
    same commit on any day gives the same bytes. SR_NWN's `ops/pack/build-srn-haks.ps1` uses the same rule, so its
    catalog hashes for a commit equal the release's for every pack without a copies list. SR_NWN does not apply
@@ -48,7 +48,12 @@ The file SRN_SPRAWLER's world import reads (`docs/designs/world-module-repo.md` 
 - `srn_music`, by the operator's decision of 2026-12-22. `v0.1.0` was built before it and holds the pack, so that
   draft is not to be published; `--check` refuses it.
 
-Remove an entry only when its reason no longer holds, for example once the operator clears that pack for export.
+Remove an entry only when its reason no longer holds, for example once the operator clears that pack for export. Each
+entry also has an `export-ignore` line in `.gitattributes`, which keeps the pack out of the source archives GitHub adds
+to every published release.
+
+What the check cannot see: a tileset file moved out of its excluded pack, or a copy under another name, looks like any
+other file. Only the music is barred by type.
 
 An excluded pack stays in this repository, and `tools/Build-Haks.ps1` still builds it. Without `srn_music`, rows
 190-194 and 201-337 of `srn_2da`'s `ambientmusic.2da` name tracks that no released pack holds. The rows stay, so that
@@ -62,17 +67,20 @@ gh release download v0.1.1 --repo givemedeath/SRN_HAKS --dir ../release-check
 python tools/release_haks.py --check ../release-check
 ```
 
-It refuses the folder when an excluded pack is in `release.json`, `SHA256SUMS` or the folder itself, when a pack
-holds a resource of an excluded pack, when the pack list is not `hakbuilder.json`'s without the exclusions, or when a
-file is not the one `release.json` describes. It goes by the lists of the checkout it runs in, so a draft built before
-a pack was excluded is refused.
+The download is about 14 GB. The check refuses the folder when an excluded pack is in `release.json`, `SHA256SUMS` or
+the folder itself, when a pack holds a resource of an excluded pack, when the pack list is not `hakbuilder.json`'s
+without the exclusions, when a file is not the one `release.json` describes, or when `release.json` says it is no whole
+release. It goes by the lists of the checkout it runs in, so a draft built before a pack was excluded is refused.
 
 ## Making a release
 
-1. Choose the commit in `main`, and tag it: `git tag v0.1.1 <commit>` then `git push origin v0.1.1`.
+1. Choose the commit in `main`. The workflow, the script and the exclusions run as they are at that commit, so a tag on
+   one older than an exclusion ships the pack: for `srn_music`, take the merge that added its exclusion or a later one.
+   Tag it: `git tag v0.1.1 <commit>` then `git push origin v0.1.1`.
 2. Wait for the Release workflow. A full build takes the pack sources (about 13 GB of archives) twice.
 3. Open the draft release. Check the table of files, and the packs its notes say were left out, against what you
-   expect to ship. If any file was added or replaced by hand, run `--check` on a download of the draft.
+   expect to ship. The workflow has already checked what it uploaded; run `--check` on a download (above) if a file was
+   added or replaced by hand since, or a pack was excluded after the tag.
 4. Record the asset-rights clearance for this release where you keep it, then publish the draft. SRN_WORLD's import
    asks for the clearance date the first time it sees a release (`--clear-release YYYY-MM-DD`).
 5. Hand `release.json` to the consumers: SRN_WORLD's import, SRN_SPRAWLER's tileset, door and marker pins (the import
@@ -85,11 +93,10 @@ only you can see.
 
 ## Dry runs
 
-A pull request that changes the workflow, `tools/release_haks.py` or `tools/release-exclusions.json` builds three
-packs twice, checks the folder and uploads
-`release.json` and `SHA256SUMS` as an artifact. The Actions tab's **Run workflow** button does the same for the packs
-you name, or for every pack not excluded when the list is empty; it gets the release job's disk space and time limit
-for that. A dry run never makes a release.
+A pull request that changes the workflow, `tools/release_haks.py` or `tools/release-exclusions.json` builds three packs
+twice, checks the folder and uploads `release.json` and `SHA256SUMS` as an artifact. The Actions tab's **Run workflow**
+button does the same for the packs you name, or for every pack not excluded when the list is empty; it gets the release
+job's disk space and time limit for that. A dry run never makes a release.
 
 Locally, with the pinned tools bootstrapped (`tools/Bootstrap-Tools.ps1`):
 

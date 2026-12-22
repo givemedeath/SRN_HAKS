@@ -1,4 +1,4 @@
-"""Build an SRN_HAKS release: every pack in `hakbuilder.json`, the talk table, and `release.json`.
+"""Build an SRN_HAKS release: the packs in `hakbuilder.json` that are not excluded, the talk table, and `release.json`.
 
 `release.json` is the file SRN_SPRAWLER's world import reads (`docs/designs/world-module-repo.md` there, "The
 release file"): `{tag, commit, packs: [{file, sha256}] in mount order, talkTable: {file, sha256}}`, with a few
@@ -19,14 +19,16 @@ for one release asset).
 
 `tools/release-exclusions.json` names packs a release leaves out, each with its reason; `release.json` lists them
 under `excluded`. They are the four IP-referencing tilesets SR_NWN refuses (D402 item 2) and the music pack. A pack
-that holds a resource of the same name as one in an excluded pack is refused, so moving a file does not ship it.
+that holds a resource of the same name as one now in an excluded pack is refused, and so is one that holds any file of
+a type the list bars (`resourceTypes`: `.bmu`, the music).
 
 Usage:
   python tools/release_haks.py --tag v0.1.1 --output DIR [--commit SHA] [--pack NAME ...] [--single-build]
   python tools/release_haks.py --check DIR
 
 --check reads a finished release folder, built here or downloaded from a draft, and refuses it when it holds an
-excluded pack or an excluded pack's resources, or when its archives, `release.json` and `SHA256SUMS` disagree.
+excluded pack or an excluded pack's resources, or when its archives, `release.json` and `SHA256SUMS` disagree. A
+folder that is no whole release passes only under a tag ending in -dryrun.
 
 --pack builds a subset for a dry run; its release.json says so and is no release. --single-build skips the second
 build (dry runs only; refused with a tag that is not a dry run). Tools come from `tools/shared_tools.py`
@@ -78,20 +80,27 @@ def inside(path, root):
     return path == root or root in path.parents
 
 
-def exclusions(repo=ROOT):
-    """tools/release-exclusions.json: {pack name: reason} for packs a release leaves out."""
+def exclusions_document(repo=ROOT):
     path = repo / 'tools' / 'release-exclusions.json'
     if not path.is_file():
-        return {}
+        raise Refused('tools/release-exclusions.json is missing, so nothing says what a release leaves out')
     document = json.loads(path.read_text(encoding='utf-8-sig'))
     packs = document.get('packs') if isinstance(document, dict) else None
+    types = document.get('resourceTypes', {}) if isinstance(document, dict) else None
     if (not isinstance(document, dict) or document.get('kind') != 'srn-release-exclusions'
             or type(document.get('schemaVersion')) is not int
             or document['schemaVersion'] != 1 or not isinstance(packs, dict)
-            or not all(isinstance(r, str) and r.strip() for r in packs.values())):
+            or not all(isinstance(r, str) and r.strip() for r in packs.values())
+            or not isinstance(types, dict)
+            or not all(re.match(r'\A[a-z0-9]{2,4}\Z', t) and isinstance(p, str) and p in packs for t, p in types.items())):
         raise Refused('tools/release-exclusions.json is no exclusions list (kind srn-release-exclusions, schema 1, '
-                      'a map of pack name to reason)')
-    return packs
+                      'packs a map of pack name to reason, resourceTypes a map of file type to one of those packs)')
+    return document
+
+
+def exclusions(repo=ROOT):
+    """tools/release-exclusions.json: {pack name: reason} for packs a release leaves out."""
+    return exclusions_document(repo)['packs']
 
 
 def configuration(repo=ROOT):
@@ -100,6 +109,16 @@ def configuration(repo=ROOT):
     if not packs:
         raise Refused('hakbuilder.json registers no packs')
     return data, packs
+
+
+def release_packs(repo=ROOT):
+    """hakbuilder.json, its packs that a release holds, and {pack name: reason} for those it leaves out."""
+    data, registered = configuration(repo)
+    left_out = exclusions(repo)
+    unknown = sorted(set(left_out) - {p['Name'] for p in registered})
+    if unknown:
+        raise Refused('tools/release-exclusions.json names packs hakbuilder.json does not register: ' + ', '.join(unknown))
+    return data, [p for p in registered if p['Name'] not in left_out], left_out
 
 
 def copies_of(pack, repo=ROOT):
@@ -140,25 +159,31 @@ def copies_of(pack, repo=ROOT):
 
 
 def tracked_files(source, repo=ROOT):
-    """The files git tracks directly in a pack folder (nwn_erf packs one level, as Build-Haks.ps1 does)."""
-    relative = source.resolve().relative_to(repo.resolve()).as_posix().rstrip('/') + '/'
+    """The files git tracks directly in a pack folder (nwn_erf packs one level, as Build-Haks.ps1 does).
+
+    Reads git's index and never the folder, which CI's test checkout may not hold."""
+    relative = Path(os.path.relpath(source, repo)).as_posix().rstrip('/') + '/'
     listed = subprocess.run(['git', '-C', str(repo), 'ls-files', '-z', '--', relative], check=True,
                             capture_output=True).stdout.decode('utf-8').split('\0')
     return sorted(p[len(relative):] for p in listed if p.startswith(relative) and '/' not in p[len(relative):])
 
 
 def excluded_resources(repo=ROOT):
-    """{resource file name: excluded pack} for every file git tracks in the packs a release leaves out."""
+    """{resource file name, or '.type': excluded pack}: the files git tracks in the packs a release leaves out, and the
+    file types tools/release-exclusions.json bars with them, which hold for a file moved out of its pack too."""
     left_out = exclusions(repo)
-    return {name.lower(): pack['Name'] for pack in configuration(repo)[1] if pack['Name'] in left_out
-            for name in tracked_files(repo / pack['Path'], repo)}
+    barred = {name.lower(): pack['Name'] for pack in configuration(repo)[1] if pack['Name'] in left_out
+              for name in tracked_files(repo / pack['Path'], repo)}
+    barred.update({f'.{kind}': pack for kind, pack in exclusions_document(repo).get('resourceTypes', {}).items()})
+    return barred
 
 
 def refuse_excluded(file, names, barred):
-    held = sorted(n for n in names if n.lower() in barred)
+    held = {n: barred.get(n.lower()) or barred.get(Path(n).suffix.lower()) for n in names}
+    held = {n: pack for n, pack in held.items() if pack}
     if held:
         raise Refused(f"{file} holds {len(held)} resource(s) of excluded pack(s) "
-                      f"{', '.join(sorted({barred[n.lower()] for n in held}))}: {', '.join(held[:5])}")
+                      f"{', '.join(sorted(set(held.values())))}: {', '.join(sorted(held)[:5])}")
 
 
 def inventory(erf, archive):
@@ -261,12 +286,7 @@ def check_output(output, repo=ROOT):
 def release(tag, output, commit=None, packs=None, single=False, repo=ROOT, tools_root=None, log=print):
     if not TAG.match(tag or ''):
         raise Refused(f"'{tag}' is no release tag (vMAJOR.MINOR.PATCH, optionally with a -suffix)")
-    data, registered = configuration(repo)
-    left_out = exclusions(repo)
-    unknown = sorted(set(left_out) - {p['Name'] for p in registered})
-    if unknown:
-        raise Refused('tools/release-exclusions.json names packs hakbuilder.json does not register: ' + ', '.join(unknown))
-    registered = [p for p in registered if p['Name'] not in left_out]
+    data, registered, left_out = release_packs(repo)
     names = [p['Name'] for p in registered]
     if packs:
         unknown = [p for p in packs if p not in names]
@@ -330,12 +350,13 @@ def check_release(folder, repo=ROOT, tools_root=None):
         listed = [row['file'] for row in rows]
         digests = {row['file']: (row['sha256'], row['bytes']) for row in rows}
         reported = {row['pack'] for row in document['excluded']}
-        complete = document['complete']
+        complete = document['complete'] is True
+        whole = complete and document['doubleBuild'] is True
+        dry = document['tag'].endswith('-dryrun')
         sums = (folder / 'SHA256SUMS').read_text(encoding='utf-8').splitlines()
-    except (OSError, ValueError, KeyError, TypeError) as error:
+    except (OSError, ValueError, KeyError, TypeError, AttributeError) as error:
         raise Refused(f'{folder} holds no readable release.json and SHA256SUMS: {error!r}') from error
-    data, registered = configuration(repo)
-    left_out = exclusions(repo)
+    data, registered, left_out = release_packs(repo)
     on_disk = sorted(p.name for p in folder.iterdir())
     problems = []
     for name in sorted(left_out):
@@ -344,10 +365,12 @@ def check_release(folder, repo=ROOT, tools_root=None):
                                            ('SHA256SUMS', any(line.split()[-1:] == [file] for line in sums))) if held]
         if where:
             problems.append(f"{file} is excluded, but is in {', '.join(where)}")
+    if not whole and not dry:
+        problems.append(f"release.json says {document['tag']} is no whole release built twice")
     if reported != set(left_out):
         problems.append('release.json reports other exclusions than tools/release-exclusions.json: '
                         + ', '.join(sorted(reported ^ set(left_out))))
-    allowed = [f"{p['Name']}.hak" for p in registered if p['Name'] not in left_out]
+    allowed = [f"{p['Name']}.hak" for p in registered]
     chosen = allowed if complete else [f for f in allowed if f in listed]
     if listed != [*chosen, Path(data['TlkPath']).name]:
         problems.append('release.json does not list the packs of hakbuilder.json that are not excluded, in its order, '
