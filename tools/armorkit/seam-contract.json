@@ -1,7 +1,7 @@
 {
  "schemaVersion": 1,
  "kind": "srn-armorkit-seam-contract",
- "version": 9,
+ "version": 10,
  "units": "metres",
  "directions": 16,
  "tierOffsets": {
@@ -101,7 +101,7 @@
         1.0
        ],
        "bodyRing": [
-        0.0676,
+        0.0675,
         0.0662,
         0.0634,
         0.0603,
@@ -109,7 +109,7 @@
         0.0602,
         0.0631,
         0.0662,
-        0.0676,
+        0.0675,
         0.0685,
         0.0697,
         0.0705,
@@ -237,14 +237,14 @@
         0.0551,
         0.057,
         0.0567,
-        0.0579,
-        0.0595,
+        0.0578,
+        0.0594,
         0.0612,
         0.0619,
         0.0609,
         0.062,
         0.0609,
-        0.0595
+        0.0594
        ],
        "underPastPlane": 0.0477
       }
@@ -270,7 +270,7 @@
       "2": {
        "envelopeRadius": 0.087,
        "meanRadius": 0.0831,
-       "minimumOverlap": 0.0629
+       "minimumOverlap": 0.0628
       },
       "3": {
        "envelopeRadius": 0.112,
@@ -497,10 +497,10 @@
         0.0843,
         0.0864,
         0.0873,
-        0.0838,
+        0.0837,
         0.0873,
         0.0864,
-        0.0843
+        0.0842
        ],
        "underPastPlane": 0.0811
       }
@@ -628,7 +628,7 @@
         0.1099,
         0.1149,
         0.1136,
-        0.1107
+        0.1106
        ],
        "underPastPlane": 0.1063
       }
@@ -648,7 +648,7 @@
       },
       "1": {
        "envelopeRadius": 0.1269,
-       "meanRadius": 0.1183,
+       "meanRadius": 0.1182,
        "minimumOverlap": 0.038
       },
       "2": {
@@ -658,7 +658,7 @@
       },
       "3": {
        "envelopeRadius": 0.1649,
-       "meanRadius": 0.1563,
+       "meanRadius": 0.1562,
        "minimumOverlap": 0.0502
       }
      }
@@ -741,7 +741,7 @@
         1.0
        ],
        "bodyRing": [
-        0.0578,
+        0.0576,
         0.0554,
         0.0523,
         0.0483,
@@ -749,14 +749,14 @@
         0.0486,
         0.0521,
         0.0552,
-        0.0577,
-        0.0599,
+        0.0576,
+        0.0595,
         0.062,
         0.0632,
-        0.0621,
+        0.0614,
         0.0632,
         0.0619,
-        0.0598
+        0.0595
        ],
        "underPastPlane": 0.063
       }
@@ -771,22 +771,22 @@
      "tiers": {
       "0": {
        "envelopeRadius": 0.0672,
-       "meanRadius": 0.0604,
+       "meanRadius": 0.0603,
        "minimumOverlap": 0.0188
       },
       "1": {
        "envelopeRadius": 0.0752,
-       "meanRadius": 0.0684,
+       "meanRadius": 0.0683,
        "minimumOverlap": 0.0213
       },
       "2": {
        "envelopeRadius": 0.0882,
-       "meanRadius": 0.0814,
-       "minimumOverlap": 0.0254
+       "meanRadius": 0.0813,
+       "minimumOverlap": 0.0253
       },
       "3": {
        "envelopeRadius": 0.1132,
-       "meanRadius": 0.1064,
+       "meanRadius": 0.1063,
        "minimumOverlap": 0.0331
       }
      }
@@ -869,7 +869,7 @@
         1.0
        ],
        "bodyRing": [
-        0.0495,
+        0.0489,
         0.0475,
         0.0463,
         0.0439,
@@ -877,14 +877,14 @@
         0.0444,
         0.0462,
         0.0475,
-        0.0495,
-        0.0516,
-        0.0539,
-        0.0549,
-        0.0543,
-        0.0549,
-        0.0536,
-        0.0515
+        0.0489,
+        0.051,
+        0.0534,
+        0.0544,
+        0.0538,
+        0.0544,
+        0.053,
+        0.0509
        ],
        "underPastPlane": 0.0418
       }
@@ -898,24 +898,24 @@
      },
      "tiers": {
       "0": {
-       "envelopeRadius": 0.0589,
-       "meanRadius": 0.0533,
-       "minimumOverlap": 0.0179
+       "envelopeRadius": 0.0584,
+       "meanRadius": 0.053,
+       "minimumOverlap": 0.0178
       },
       "1": {
-       "envelopeRadius": 0.0669,
-       "meanRadius": 0.0613,
-       "minimumOverlap": 0.0206
+       "envelopeRadius": 0.0664,
+       "meanRadius": 0.061,
+       "minimumOverlap": 0.0205
       },
       "2": {
-       "envelopeRadius": 0.0799,
-       "meanRadius": 0.0743,
-       "minimumOverlap": 0.025
+       "envelopeRadius": 0.0794,
+       "meanRadius": 0.074,
+       "minimumOverlap": 0.0249
       },
       "3": {
-       "envelopeRadius": 0.1049,
-       "meanRadius": 0.0993,
-       "minimumOverlap": 0.0334
+       "envelopeRadius": 0.1044,
+       "meanRadius": 0.099,
+       "minimumOverlap": 0.0333
       }
      }
     },
@@ -997,7 +997,7 @@
         1.0
        ],
        "bodyRing": [
-        0.0564,
+        0.0563,
         0.0541,
         0.0508,
         0.0466,
@@ -1006,13 +1006,13 @@
         0.0506,
         0.054,
         0.0563,
-        0.0583,
+        0.0581,
         0.0606,
         0.0615,
-        0.0603,
+        0.0597,
         0.0615,
         0.0605,
-        0.0583
+        0.0581
        ],
        "underPastPlane": 0.0668
       }
@@ -1027,7 +1027,7 @@
      "tiers": {
       "0": {
        "envelopeRadius": 0.0655,
-       "meanRadius": 0.0589,
+       "meanRadius": 0.0588,
        "minimumOverlap": 0.0186
       },
       "1": {
@@ -1042,7 +1042,7 @@
       },
       "3": {
        "envelopeRadius": 0.1115,
-       "meanRadius": 0.1049,
+       "meanRadius": 0.1048,
        "minimumOverlap": 0.0331
       }
      }
@@ -1125,7 +1125,7 @@
         1.0
        ],
        "bodyRing": [
-        0.0712,
+        0.0711,
         0.0685,
         0.064,
         0.0586,
@@ -1133,14 +1133,14 @@
         0.0596,
         0.0638,
         0.0683,
-        0.0712,
-        0.0737,
+        0.0711,
+        0.0734,
         0.0766,
         0.0778,
-        0.0761,
+        0.0754,
         0.0778,
         0.0763,
-        0.0737
+        0.0734
        ],
        "underPastPlane": 0.0692
       }
@@ -1155,22 +1155,22 @@
      "tiers": {
       "0": {
        "envelopeRadius": 0.0818,
-       "meanRadius": 0.0734,
-       "minimumOverlap": 0.0236
+       "meanRadius": 0.0733,
+       "minimumOverlap": 0.0235
       },
       "1": {
        "envelopeRadius": 0.0898,
-       "meanRadius": 0.0814,
+       "meanRadius": 0.0813,
        "minimumOverlap": 0.0261
       },
       "2": {
        "envelopeRadius": 0.1028,
-       "meanRadius": 0.0944,
+       "meanRadius": 0.0943,
        "minimumOverlap": 0.0303
       },
       "3": {
        "envelopeRadius": 0.1278,
-       "meanRadius": 0.1194,
+       "meanRadius": 0.1193,
        "minimumOverlap": 0.0383
       }
      }
@@ -1257,20 +1257,20 @@
         0.0886,
         0.0821,
         0.0751,
-        0.0682,
+        0.0678,
         0.0757,
         0.0818,
         0.0882,
-        0.0925,
+        0.0923,
         0.0958,
         0.0998,
         0.1015,
-        0.0988,
+        0.0982,
         0.1015,
         0.0997,
         0.0959
        ],
-       "underPastPlane": 0.0883
+       "underPastPlane": 0.0884
       }
      },
      "bend": {
@@ -1283,8 +1283,8 @@
      "tiers": {
       "0": {
        "envelopeRadius": 0.1055,
-       "meanRadius": 0.0939,
-       "minimumOverlap": 0.0298
+       "meanRadius": 0.0938,
+       "minimumOverlap": 0.0297
       },
       "1": {
        "envelopeRadius": 0.1135,
@@ -1293,13 +1293,13 @@
       },
       "2": {
        "envelopeRadius": 0.1265,
-       "meanRadius": 0.1149,
+       "meanRadius": 0.1148,
        "minimumOverlap": 0.0364
       },
       "3": {
        "envelopeRadius": 0.1515,
-       "meanRadius": 0.1399,
-       "minimumOverlap": 0.0444
+       "meanRadius": 0.1398,
+       "minimumOverlap": 0.0443
       }
      }
     }
@@ -7186,25 +7186,25 @@
         -1.0
        ],
        "bodyRing": [
-        0.1884,
-        0.1834,
-        0.1662,
-        0.1366,
-        0.1192,
-        0.1358,
-        0.1547,
-        0.1828,
-        0.1911,
-        0.1913,
-        0.1687,
-        0.1661,
-        0.1674,
-        0.165,
-        0.1688,
-        0.189
+        0.1725,
+        0.1704,
+        0.1486,
+        0.1185,
+        0.1026,
+        0.1102,
+        0.1422,
+        0.1711,
+        0.1738,
+        0.1744,
+        0.1673,
+        0.166,
+        0.1669,
+        0.1652,
+        0.1657,
+        0.1735
        ],
-       "underPastPlane": 0.0,
-       "overPastPlane": 0.127
+       "underPastPlane": 0.0159,
+       "overPastPlane": 0.1256
       }
      },
      "bend": {
@@ -7216,24 +7216,24 @@
      },
      "tiers": {
       "0": {
-       "envelopeRadius": 0.1953,
-       "meanRadius": 0.1712,
-       "minimumOverlap": 0.1159
+       "envelopeRadius": 0.1784,
+       "meanRadius": 0.1596,
+       "minimumOverlap": 0.108
       },
       "1": {
-       "envelopeRadius": 0.2033,
-       "meanRadius": 0.1792,
-       "minimumOverlap": 0.1213
+       "envelopeRadius": 0.1864,
+       "meanRadius": 0.1676,
+       "minimumOverlap": 0.1134
       },
       "2": {
-       "envelopeRadius": 0.2163,
-       "meanRadius": 0.1922,
-       "minimumOverlap": 0.1301
+       "envelopeRadius": 0.1994,
+       "meanRadius": 0.1806,
+       "minimumOverlap": 0.1222
       },
       "3": {
-       "envelopeRadius": 0.2413,
-       "meanRadius": 0.2172,
-       "minimumOverlap": 0.147
+       "envelopeRadius": 0.2244,
+       "meanRadius": 0.2056,
+       "minimumOverlap": 0.1392
       }
      }
     },
@@ -7316,25 +7316,25 @@
         -1.0
        ],
        "bodyRing": [
-        0.2005,
-        0.1979,
-        0.184,
-        0.142,
-        0.1234,
-        0.1407,
-        0.167,
-        0.1975,
-        0.2035,
-        0.2036,
-        0.1795,
-        0.174,
-        0.1748,
-        0.1726,
-        0.1794,
-        0.2011
+        0.1825,
+        0.1699,
+        0.1469,
+        0.1168,
+        0.1047,
+        0.1139,
+        0.1381,
+        0.1683,
+        0.1807,
+        0.1831,
+        0.1775,
+        0.1785,
+        0.1798,
+        0.1778,
+        0.1771,
+        0.1835
        ],
-       "underPastPlane": 0.0005,
-       "overPastPlane": 0.0899
+       "underPastPlane": 0.0115,
+       "overPastPlane": 0.0871
       }
      },
      "bend": {
@@ -7346,24 +7346,24 @@
      },
      "tiers": {
       "0": {
-       "envelopeRadius": 0.2076,
-       "meanRadius": 0.1816,
-       "minimumOverlap": 0.131
+       "envelopeRadius": 0.1875,
+       "meanRadius": 0.1652,
+       "minimumOverlap": 0.1191
       },
       "1": {
-       "envelopeRadius": 0.2156,
-       "meanRadius": 0.1896,
-       "minimumOverlap": 0.1367
+       "envelopeRadius": 0.1955,
+       "meanRadius": 0.1732,
+       "minimumOverlap": 0.1249
       },
       "2": {
-       "envelopeRadius": 0.2286,
-       "meanRadius": 0.2026,
-       "minimumOverlap": 0.1461
+       "envelopeRadius": 0.2085,
+       "meanRadius": 0.1862,
+       "minimumOverlap": 0.1343
       },
       "3": {
-       "envelopeRadius": 0.2536,
-       "meanRadius": 0.2276,
-       "minimumOverlap": 0.1641
+       "envelopeRadius": 0.2335,
+       "meanRadius": 0.2112,
+       "minimumOverlap": 0.1523
       }
      }
     },
@@ -7446,25 +7446,25 @@
         -1.0
        ],
        "bodyRing": [
-        0.1824,
-        0.1825,
-        0.1654,
-        0.1354,
-        0.1197,
-        0.1351,
-        0.1513,
-        0.1818,
-        0.1863,
-        0.1789,
-        0.1671,
-        0.1649,
         0.167,
-        0.1639,
-        0.161,
-        0.1758
+        0.1641,
+        0.1454,
+        0.1172,
+        0.1011,
+        0.1082,
+        0.1377,
+        0.1634,
+        0.168,
+        0.1691,
+        0.1634,
+        0.1648,
+        0.1661,
+        0.1642,
+        0.1624,
+        0.1683
        ],
-       "underPastPlane": 0.0,
-       "overPastPlane": 0.1377
+       "underPastPlane": 0.0174,
+       "overPastPlane": 0.1346
       }
      },
      "bend": {
@@ -7476,24 +7476,24 @@
      },
      "tiers": {
       "0": {
-       "envelopeRadius": 0.1903,
-       "meanRadius": 0.1677,
-       "minimumOverlap": 0.1161
+       "envelopeRadius": 0.1731,
+       "meanRadius": 0.1559,
+       "minimumOverlap": 0.108
       },
       "1": {
-       "envelopeRadius": 0.1983,
-       "meanRadius": 0.1757,
-       "minimumOverlap": 0.1216
+       "envelopeRadius": 0.1811,
+       "meanRadius": 0.1639,
+       "minimumOverlap": 0.1135
       },
       "2": {
-       "envelopeRadius": 0.2113,
-       "meanRadius": 0.1887,
-       "minimumOverlap": 0.1306
+       "envelopeRadius": 0.1941,
+       "meanRadius": 0.1769,
+       "minimumOverlap": 0.1225
       },
       "3": {
-       "envelopeRadius": 0.2363,
-       "meanRadius": 0.2137,
-       "minimumOverlap": 0.1479
+       "envelopeRadius": 0.2191,
+       "meanRadius": 0.2019,
+       "minimumOverlap": 0.1398
       }
      }
     },
@@ -7576,25 +7576,25 @@
         -1.0
        ],
        "bodyRing": [
-        0.2331,
-        0.2262,
-        0.2049,
-        0.1686,
-        0.1478,
-        0.1685,
-        0.1917,
-        0.2257,
-        0.2365,
-        0.2368,
-        0.2087,
-        0.2047,
-        0.2063,
-        0.2034,
-        0.2087,
-        0.2339
+        0.2133,
+        0.2077,
+        0.1835,
+        0.1452,
+        0.1255,
+        0.134,
+        0.1733,
+        0.2086,
+        0.2146,
+        0.2152,
+        0.2061,
+        0.2045,
+        0.2056,
+        0.2035,
+        0.2044,
+        0.2145
        ],
-       "underPastPlane": 0.0,
-       "overPastPlane": 0.1416
+       "underPastPlane": 0.0172,
+       "overPastPlane": 0.1386
       }
      },
      "bend": {
@@ -7606,24 +7606,24 @@
      },
      "tiers": {
       "0": {
-       "envelopeRadius": 0.2408,
-       "meanRadius": 0.2106,
-       "minimumOverlap": 0.1524
+       "envelopeRadius": 0.2192,
+       "meanRadius": 0.1952,
+       "minimumOverlap": 0.1413
       },
       "1": {
-       "envelopeRadius": 0.2488,
-       "meanRadius": 0.2186,
-       "minimumOverlap": 0.1582
+       "envelopeRadius": 0.2272,
+       "meanRadius": 0.2032,
+       "minimumOverlap": 0.1471
       },
       "2": {
-       "envelopeRadius": 0.2618,
-       "meanRadius": 0.2316,
-       "minimumOverlap": 0.1676
+       "envelopeRadius": 0.2402,
+       "meanRadius": 0.2162,
+       "minimumOverlap": 0.1565
       },
       "3": {
-       "envelopeRadius": 0.2868,
-       "meanRadius": 0.2566,
-       "minimumOverlap": 0.1857
+       "envelopeRadius": 0.2652,
+       "meanRadius": 0.2412,
+       "minimumOverlap": 0.1746
       }
      }
     },
@@ -7706,25 +7706,25 @@
         -1.0
        ],
        "bodyRing": [
-        0.3415,
-        0.3133,
-        0.2761,
-        0.2413,
-        0.2109,
-        0.2406,
-        0.2776,
-        0.3131,
-        0.3455,
-        0.3457,
-        0.2991,
-        0.2868,
-        0.2881,
-        0.2849,
-        0.2994,
-        0.3422
+        0.2933,
+        0.2817,
+        0.2492,
+        0.1922,
+        0.1663,
+        0.1809,
+        0.2297,
+        0.2804,
+        0.294,
+        0.2953,
+        0.2814,
+        0.2779,
+        0.2791,
+        0.2768,
+        0.2793,
+        0.2947
        ],
-       "underPastPlane": 0.0,
-       "overPastPlane": 0.1864
+       "underPastPlane": 0.0224,
+       "overPastPlane": 0.1814
       }
      },
      "bend": {
@@ -7736,24 +7736,24 @@
      },
      "tiers": {
       "0": {
-       "envelopeRadius": 0.3497,
-       "meanRadius": 0.2981,
-       "minimumOverlap": 0.2222
+       "envelopeRadius": 0.2993,
+       "meanRadius": 0.2635,
+       "minimumOverlap": 0.1964
       },
       "1": {
-       "envelopeRadius": 0.3577,
-       "meanRadius": 0.3061,
-       "minimumOverlap": 0.2282
+       "envelopeRadius": 0.3073,
+       "meanRadius": 0.2715,
+       "minimumOverlap": 0.2024
       },
       "2": {
-       "envelopeRadius": 0.3707,
-       "meanRadius": 0.3191,
-       "minimumOverlap": 0.2379
+       "envelopeRadius": 0.3203,
+       "meanRadius": 0.2845,
+       "minimumOverlap": 0.2121
       },
       "3": {
-       "envelopeRadius": 0.3957,
-       "meanRadius": 0.3441,
-       "minimumOverlap": 0.2565
+       "envelopeRadius": 0.3453,
+       "meanRadius": 0.3095,
+       "minimumOverlap": 0.2307
       }
      }
     },
@@ -7836,25 +7836,25 @@
         -1.0
        ],
        "bodyRing": [
-        0.178,
-        0.1853,
-        0.1851,
-        0.1716,
-        0.1487,
-        0.1717,
-        0.1868,
-        0.1877,
-        0.1819,
-        0.1583,
-        0.1274,
-        0.1246,
-        0.1233,
-        0.1231,
-        0.1251,
-        0.1535
+        0.1545,
+        0.1683,
+        0.1619,
+        0.1346,
+        0.1226,
+        0.1366,
+        0.1646,
+        0.1706,
+        0.1573,
+        0.1503,
+        0.1341,
+        0.1243,
+        0.1257,
+        0.1235,
+        0.1269,
+        0.1435
        ],
        "underPastPlane": 0.049,
-       "overPastPlane": 0.1313
+       "overPastPlane": 0.0964
       }
      },
      "bend": {
@@ -7866,24 +7866,24 @@
      },
      "tiers": {
       "0": {
-       "envelopeRadius": 0.1917,
-       "meanRadius": 0.1623,
-       "minimumOverlap": 0.1099
+       "envelopeRadius": 0.1746,
+       "meanRadius": 0.1477,
+       "minimumOverlap": 0.1
       },
       "1": {
-       "envelopeRadius": 0.1997,
-       "meanRadius": 0.1703,
-       "minimumOverlap": 0.1153
+       "envelopeRadius": 0.1826,
+       "meanRadius": 0.1557,
+       "minimumOverlap": 0.1054
       },
       "2": {
-       "envelopeRadius": 0.2127,
-       "meanRadius": 0.1833,
-       "minimumOverlap": 0.1241
+       "envelopeRadius": 0.1956,
+       "meanRadius": 0.1687,
+       "minimumOverlap": 0.1142
       },
       "3": {
-       "envelopeRadius": 0.2377,
-       "meanRadius": 0.2083,
-       "minimumOverlap": 0.141
+       "envelopeRadius": 0.2206,
+       "meanRadius": 0.1937,
+       "minimumOverlap": 0.1311
       }
      }
     },
@@ -7966,25 +7966,25 @@
         -1.0
        ],
        "bodyRing": [
-        0.183,
-        0.1862,
-        0.1853,
-        0.1708,
-        0.1518,
-        0.1783,
-        0.1992,
-        0.2005,
-        0.1903,
-        0.1606,
-        0.129,
-        0.1273,
-        0.1292,
-        0.131,
-        0.1355,
-        0.1637
+        0.1627,
+        0.1716,
+        0.1634,
+        0.1386,
+        0.1312,
+        0.1464,
+        0.1805,
+        0.1877,
+        0.1707,
+        0.1565,
+        0.1379,
+        0.1271,
+        0.1312,
+        0.1305,
+        0.1371,
+        0.1538
        ],
        "underPastPlane": 0.0375,
-       "overPastPlane": 0.0938
+       "overPastPlane": 0.0677
       }
      },
      "bend": {
@@ -7996,24 +7996,24 @@
      },
      "tiers": {
       "0": {
-       "envelopeRadius": 0.2045,
-       "meanRadius": 0.1679,
-       "minimumOverlap": 0.1229
+       "envelopeRadius": 0.1917,
+       "meanRadius": 0.1557,
+       "minimumOverlap": 0.1139
       },
       "1": {
-       "envelopeRadius": 0.2125,
-       "meanRadius": 0.1759,
-       "minimumOverlap": 0.1287
+       "envelopeRadius": 0.1997,
+       "meanRadius": 0.1637,
+       "minimumOverlap": 0.1198
       },
       "2": {
-       "envelopeRadius": 0.2255,
-       "meanRadius": 0.1889,
-       "minimumOverlap": 0.1382
+       "envelopeRadius": 0.2127,
+       "meanRadius": 0.1767,
+       "minimumOverlap": 0.1293
       },
       "3": {
-       "envelopeRadius": 0.2505,
-       "meanRadius": 0.2139,
-       "minimumOverlap": 0.1565
+       "envelopeRadius": 0.2377,
+       "meanRadius": 0.2017,
+       "minimumOverlap": 0.1476
       }
      }
     },
@@ -8096,25 +8096,25 @@
         -1.0
        ],
        "bodyRing": [
-        0.1667,
-        0.177,
-        0.1771,
-        0.1658,
-        0.1431,
-        0.1619,
-        0.1733,
-        0.1739,
-        0.1688,
-        0.1502,
-        0.1223,
-        0.1204,
-        0.119,
+        0.1486,
+        0.1616,
+        0.1554,
+        0.1288,
         0.1172,
-        0.1168,
-        0.1422
+        0.1303,
+        0.1582,
+        0.1639,
+        0.1507,
+        0.1437,
+        0.1284,
+        0.1193,
+        0.1204,
+        0.1178,
+        0.12,
+        0.1358
        ],
        "underPastPlane": 0.0514,
-       "overPastPlane": 0.1381
+       "overPastPlane": 0.1016
       }
      },
      "bend": {
@@ -8126,24 +8126,24 @@
      },
      "tiers": {
       "0": {
-       "envelopeRadius": 0.1811,
-       "meanRadius": 0.1537,
-       "minimumOverlap": 0.1061
+       "envelopeRadius": 0.1679,
+       "meanRadius": 0.1415,
+       "minimumOverlap": 0.0976
       },
       "1": {
-       "envelopeRadius": 0.1891,
-       "meanRadius": 0.1617,
-       "minimumOverlap": 0.1116
+       "envelopeRadius": 0.1759,
+       "meanRadius": 0.1495,
+       "minimumOverlap": 0.1031
       },
       "2": {
-       "envelopeRadius": 0.2021,
-       "meanRadius": 0.1747,
-       "minimumOverlap": 0.1205
+       "envelopeRadius": 0.1889,
+       "meanRadius": 0.1625,
+       "minimumOverlap": 0.1121
       },
       "3": {
-       "envelopeRadius": 0.2271,
-       "meanRadius": 0.1997,
-       "minimumOverlap": 0.1378
+       "envelopeRadius": 0.2139,
+       "meanRadius": 0.1875,
+       "minimumOverlap": 0.1294
       }
      }
     },
@@ -8226,25 +8226,25 @@
         -1.0
        ],
        "bodyRing": [
-        0.2194,
-        0.2294,
-        0.2293,
-        0.2127,
-        0.1849,
-        0.2117,
-        0.23,
-        0.231,
-        0.224,
-        0.1953,
-        0.1581,
-        0.1549,
-        0.1533,
-        0.1524,
-        0.1542,
-        0.1892
+        0.1894,
+        0.2062,
+        0.1992,
+        0.1672,
+        0.1516,
+        0.1687,
+        0.2017,
+        0.2087,
+        0.1941,
+        0.186,
+        0.1658,
+        0.1537,
+        0.1554,
+        0.1526,
+        0.1561,
+        0.1766
        ],
        "underPastPlane": 0.0537,
-       "overPastPlane": 0.1437
+       "overPastPlane": 0.1055
       }
      },
      "bend": {
@@ -8256,24 +8256,24 @@
      },
      "tiers": {
       "0": {
-       "envelopeRadius": 0.235,
-       "meanRadius": 0.1996,
-       "minimumOverlap": 0.151
+       "envelopeRadius": 0.2127,
+       "meanRadius": 0.1811,
+       "minimumOverlap": 0.1369
       },
       "1": {
-       "envelopeRadius": 0.243,
-       "meanRadius": 0.2076,
-       "minimumOverlap": 0.157
+       "envelopeRadius": 0.2207,
+       "meanRadius": 0.1891,
+       "minimumOverlap": 0.143
       },
       "2": {
-       "envelopeRadius": 0.256,
-       "meanRadius": 0.2206,
-       "minimumOverlap": 0.1668
+       "envelopeRadius": 0.2337,
+       "meanRadius": 0.2021,
+       "minimumOverlap": 0.1528
       },
       "3": {
-       "envelopeRadius": 0.281,
-       "meanRadius": 0.2456,
-       "minimumOverlap": 0.1858
+       "envelopeRadius": 0.2587,
+       "meanRadius": 0.2271,
+       "minimumOverlap": 0.1717
       }
      }
     },
@@ -8356,25 +8356,25 @@
         -1.0
        ],
        "bodyRing": [
-        0.2931,
-        0.3111,
-        0.3126,
-        0.2994,
-        0.2616,
-        0.2968,
-        0.3132,
-        0.3135,
-        0.2995,
-        0.2658,
-        0.2196,
-        0.2195,
-        0.2187,
-        0.2165,
-        0.2114,
-        0.2535
+        0.2513,
+        0.2693,
+        0.2609,
+        0.2211,
+        0.2045,
+        0.2222,
+        0.2636,
+        0.272,
+        0.2568,
+        0.2475,
+        0.2221,
+        0.2082,
+        0.2117,
+        0.2064,
+        0.209,
+        0.2347
        ],
        "underPastPlane": 0.0694,
-       "overPastPlane": 0.1835
+       "overPastPlane": 0.1345
       }
      },
      "bend": {
@@ -8386,24 +8386,24 @@
      },
      "tiers": {
       "0": {
-       "envelopeRadius": 0.3175,
-       "meanRadius": 0.2731,
-       "minimumOverlap": 0.2073
+       "envelopeRadius": 0.276,
+       "meanRadius": 0.2391,
+       "minimumOverlap": 0.1815
       },
       "1": {
-       "envelopeRadius": 0.3255,
-       "meanRadius": 0.2811,
-       "minimumOverlap": 0.2134
+       "envelopeRadius": 0.284,
+       "meanRadius": 0.2471,
+       "minimumOverlap": 0.1875
       },
       "2": {
-       "envelopeRadius": 0.3385,
-       "meanRadius": 0.2941,
-       "minimumOverlap": 0.2232
+       "envelopeRadius": 0.297,
+       "meanRadius": 0.2601,
+       "minimumOverlap": 0.1974
       },
       "3": {
-       "envelopeRadius": 0.3635,
-       "meanRadius": 0.3191,
-       "minimumOverlap": 0.2422
+       "envelopeRadius": 0.322,
+       "meanRadius": 0.2851,
+       "minimumOverlap": 0.2164
       }
      }
     }
@@ -8522,24 +8522,24 @@
         -0.99717
        ],
        "bodyRing": [
-        0.094,
-        0.0935,
-        0.0938,
-        0.0959,
-        0.0949,
-        0.0977,
-        0.0971,
-        0.0965,
-        0.0968,
-        0.092,
-        0.0841,
-        0.0961,
-        0.0983,
-        0.0954,
-        0.0873,
-        0.0894
+        0.0883,
+        0.0864,
+        0.088,
+        0.091,
+        0.0932,
+        0.0982,
+        0.0969,
+        0.0973,
+        0.098,
+        0.0933,
+        0.0869,
+        0.0975,
+        0.099,
+        0.0957,
+        0.0871,
+        0.0853
        ],
-       "underPastPlane": 0.0692
+       "underPastPlane": 0.0625
       },
       "r": {
        "point": [
@@ -8553,24 +8553,24 @@
         -0.99717
        ],
        "bodyRing": [
-        0.0968,
-        0.0965,
-        0.0971,
-        0.0977,
-        0.0949,
-        0.0959,
-        0.0938,
-        0.0935,
-        0.094,
-        0.0894,
-        0.0873,
-        0.0954,
-        0.0983,
-        0.0961,
-        0.0841,
-        0.092
+        0.098,
+        0.0973,
+        0.0969,
+        0.0982,
+        0.0932,
+        0.091,
+        0.088,
+        0.0864,
+        0.0883,
+        0.0853,
+        0.0871,
+        0.0957,
+        0.099,
+        0.0975,
+        0.0869,
+        0.0933
        ],
-       "underPastPlane": 0.0692
+       "underPastPlane": 0.0625
       }
      },
      "bend": {
@@ -8582,24 +8582,24 @@
      },
      "tiers": {
       "0": {
-       "envelopeRadius": 0.1023,
-       "meanRadius": 0.0979,
-       "minimumOverlap": 0.0979
+       "envelopeRadius": 0.103,
+       "meanRadius": 0.0966,
+       "minimumOverlap": 0.0966
       },
       "1": {
-       "envelopeRadius": 0.1103,
-       "meanRadius": 0.1059,
-       "minimumOverlap": 0.1059
+       "envelopeRadius": 0.111,
+       "meanRadius": 0.1046,
+       "minimumOverlap": 0.1046
       },
       "2": {
-       "envelopeRadius": 0.1233,
-       "meanRadius": 0.1189,
-       "minimumOverlap": 0.1189
+       "envelopeRadius": 0.124,
+       "meanRadius": 0.1176,
+       "minimumOverlap": 0.1176
       },
       "3": {
-       "envelopeRadius": 0.1483,
-       "meanRadius": 0.1439,
-       "minimumOverlap": 0.1439
+       "envelopeRadius": 0.149,
+       "meanRadius": 0.1426,
+       "minimumOverlap": 0.1426
       }
      }
     },
@@ -8712,24 +8712,24 @@
         -0.99519
        ],
        "bodyRing": [
-        0.0813,
-        0.0806,
-        0.0809,
-        0.0831,
-        0.0823,
-        0.0853,
-        0.0852,
-        0.0856,
-        0.086,
-        0.0818,
-        0.0743,
-        0.0832,
-        0.0857,
-        0.0824,
-        0.0755,
-        0.0777
+        0.0589,
+        0.0556,
+        0.053,
+        0.0493,
+        0.0466,
+        0.0613,
+        0.0697,
+        0.0783,
+        0.0794,
+        0.0774,
+        0.0718,
+        0.072,
+        0.0712,
+        0.068,
+        0.0631,
+        0.0604
        ],
-       "underPastPlane": 0.0467
+       "underPastPlane": 0.0282
       },
       "r": {
        "point": [
@@ -8743,24 +8743,24 @@
         -0.98906
        ],
        "bodyRing": [
-        0.086,
-        0.0856,
-        0.0846,
-        0.0846,
-        0.0812,
-        0.0819,
-        0.08,
-        0.0803,
-        0.081,
-        0.0774,
-        0.0756,
-        0.0828,
-        0.086,
-        0.0832,
-        0.0754,
-        0.082
+        0.0804,
+        0.0783,
+        0.0681,
+        0.0586,
+        0.0445,
+        0.0466,
+        0.0514,
+        0.0547,
+        0.0587,
+        0.0613,
+        0.0646,
+        0.0701,
+        0.0746,
+        0.0752,
+        0.0742,
+        0.0789
        ],
-       "underPastPlane": 0.0471
+       "underPastPlane": 0.0286
       }
      },
      "bend": {
@@ -8772,24 +8772,24 @@
      },
      "tiers": {
       "0": {
-       "envelopeRadius": 0.09,
-       "meanRadius": 0.0859,
-       "minimumOverlap": 0.0859
+       "envelopeRadius": 0.0844,
+       "meanRadius": 0.069,
+       "minimumOverlap": 0.069
       },
       "1": {
-       "envelopeRadius": 0.098,
-       "meanRadius": 0.0939,
-       "minimumOverlap": 0.0939
+       "envelopeRadius": 0.0924,
+       "meanRadius": 0.077,
+       "minimumOverlap": 0.077
       },
       "2": {
-       "envelopeRadius": 0.111,
-       "meanRadius": 0.1069,
-       "minimumOverlap": 0.1069
+       "envelopeRadius": 0.1054,
+       "meanRadius": 0.09,
+       "minimumOverlap": 0.09
       },
       "3": {
-       "envelopeRadius": 0.136,
-       "meanRadius": 0.1319,
-       "minimumOverlap": 0.1319
+       "envelopeRadius": 0.1304,
+       "meanRadius": 0.115,
+       "minimumOverlap": 0.115
       }
      }
     },
@@ -8902,24 +8902,24 @@
         -0.99761
        ],
        "bodyRing": [
-        0.0943,
-        0.0938,
-        0.0941,
-        0.0961,
-        0.0951,
-        0.0977,
-        0.097,
+        0.0907,
+        0.0894,
+        0.0922,
+        0.0967,
         0.0962,
-        0.0965,
-        0.0915,
-        0.0844,
-        0.0959,
-        0.0983,
-        0.0956,
-        0.0874,
-        0.0896
+        0.1002,
+        0.0985,
+        0.0976,
+        0.0981,
+        0.0932,
+        0.0871,
+        0.098,
+        0.0998,
+        0.0964,
+        0.0879,
+        0.087
        ],
-       "underPastPlane": 0.0747
+       "underPastPlane": 0.0696
       },
       "r": {
        "point": [
@@ -8933,24 +8933,24 @@
         -0.99722
        ],
        "bodyRing": [
-        0.0965,
-        0.0962,
-        0.097,
-        0.0978,
-        0.0952,
-        0.0962,
-        0.0942,
-        0.0938,
-        0.0944,
-        0.0896,
-        0.0874,
-        0.0956,
-        0.0983,
-        0.0959,
-        0.0845,
-        0.0915
+        0.0982,
+        0.0976,
+        0.0985,
+        0.1002,
+        0.0961,
+        0.0966,
+        0.0922,
+        0.0894,
+        0.0907,
+        0.0869,
+        0.0879,
+        0.0964,
+        0.0997,
+        0.098,
+        0.0869,
+        0.0933
        ],
-       "underPastPlane": 0.0747
+       "underPastPlane": 0.0696
       }
      },
      "bend": {
@@ -8962,24 +8962,24 @@
      },
      "tiers": {
       "0": {
-       "envelopeRadius": 0.1023,
-       "meanRadius": 0.098,
-       "minimumOverlap": 0.098
+       "envelopeRadius": 0.1042,
+       "meanRadius": 0.0983,
+       "minimumOverlap": 0.0983
       },
       "1": {
-       "envelopeRadius": 0.1103,
-       "meanRadius": 0.106,
-       "minimumOverlap": 0.106
+       "envelopeRadius": 0.1122,
+       "meanRadius": 0.1063,
+       "minimumOverlap": 0.1063
       },
       "2": {
-       "envelopeRadius": 0.1233,
-       "meanRadius": 0.119,
-       "minimumOverlap": 0.119
+       "envelopeRadius": 0.1252,
+       "meanRadius": 0.1193,
+       "minimumOverlap": 0.1193
       },
       "3": {
-       "envelopeRadius": 0.1483,
-       "meanRadius": 0.144,
-       "minimumOverlap": 0.144
+       "envelopeRadius": 0.1502,
+       "meanRadius": 0.1443,
+       "minimumOverlap": 0.1443
       }
      }
     },
@@ -9092,24 +9092,24 @@
         -0.99549
        ],
        "bodyRing": [
-        0.1152,
+        0.1012,
+        0.098,
+        0.0969,
+        0.0973,
+        0.0963,
+        0.1085,
+        0.1111,
+        0.1183,
+        0.1195,
         0.1143,
-        0.115,
-        0.1171,
-        0.1157,
-        0.1203,
-        0.1195,
-        0.1195,
-        0.1199,
-        0.1138,
-        0.1042,
-        0.119,
-        0.1217,
-        0.118,
         0.1078,
-        0.1098
+        0.1187,
+        0.1193,
+        0.1137,
+        0.1025,
+        0.0999
        ],
-       "underPastPlane": 0.0777
+       "underPastPlane": 0.0647
       },
       "r": {
        "point": [
@@ -9123,24 +9123,24 @@
         -0.99123
        ],
        "bodyRing": [
-        0.12,
-        0.1194,
-        0.1193,
         0.1197,
+        0.1182,
+        0.1106,
+        0.1069,
+        0.0937,
+        0.0955,
+        0.0952,
+        0.0975,
+        0.1009,
+        0.0999,
+        0.1036,
         0.1152,
-        0.1165,
-        0.1142,
-        0.114,
-        0.1151,
-        0.1095,
-        0.1079,
-        0.1183,
-        0.1218,
-        0.1187,
-        0.1041,
-        0.1142
+        0.1205,
+        0.1198,
+        0.1085,
+        0.115
        ],
-       "underPastPlane": 0.078
+       "underPastPlane": 0.065
       }
      },
      "bend": {
@@ -9152,24 +9152,24 @@
      },
      "tiers": {
       "0": {
-       "envelopeRadius": 0.1258,
+       "envelopeRadius": 0.1245,
+       "meanRadius": 0.1117,
+       "minimumOverlap": 0.1117
+      },
+      "1": {
+       "envelopeRadius": 0.1325,
        "meanRadius": 0.1197,
        "minimumOverlap": 0.1197
       },
-      "1": {
-       "envelopeRadius": 0.1338,
-       "meanRadius": 0.1277,
-       "minimumOverlap": 0.1277
-      },
       "2": {
-       "envelopeRadius": 0.1468,
-       "meanRadius": 0.1407,
-       "minimumOverlap": 0.1407
+       "envelopeRadius": 0.1455,
+       "meanRadius": 0.1327,
+       "minimumOverlap": 0.1327
       },
       "3": {
-       "envelopeRadius": 0.1718,
-       "meanRadius": 0.1657,
-       "minimumOverlap": 0.1657
+       "envelopeRadius": 0.1705,
+       "meanRadius": 0.1577,
+       "minimumOverlap": 0.1577
       }
      }
     },
@@ -9282,24 +9282,24 @@
         -0.99568
        ],
        "bodyRing": [
-        0.1498,
-        0.1484,
-        0.1493,
-        0.1519,
-        0.1498,
-        0.1553,
-        0.1545,
-        0.1553,
-        0.1559,
-        0.1479,
-        0.1365,
-        0.1557,
-        0.1589,
-        0.1542,
-        0.1409,
-        0.1434
+        0.1297,
+        0.1257,
+        0.1218,
+        0.1216,
+        0.1202,
+        0.1339,
+        0.1403,
+        0.152,
+        0.1534,
+        0.1482,
+        0.1402,
+        0.1506,
+        0.1506,
+        0.1415,
+        0.1296,
+        0.1287
        ],
-       "underPastPlane": 0.1018
+       "underPastPlane": 0.0827
       },
       "r": {
        "point": [
@@ -9313,24 +9313,24 @@
         -0.99223
        ],
        "bodyRing": [
-        0.156,
-        0.1553,
-        0.154,
-        0.1547,
-        0.1491,
-        0.1513,
-        0.1484,
-        0.1481,
-        0.1497,
-        0.1429,
-        0.1412,
-        0.1544,
-        0.159,
-        0.1554,
-        0.1365,
-        0.1484
+        0.1538,
+        0.152,
+        0.1395,
+        0.1321,
+        0.1172,
+        0.1194,
+        0.1198,
+        0.1249,
+        0.1293,
+        0.1287,
+        0.1306,
+        0.1438,
+        0.1531,
+        0.1529,
+        0.1408,
+        0.1491
        ],
-       "underPastPlane": 0.1021
+       "underPastPlane": 0.0829
       }
      },
      "bend": {
@@ -9342,24 +9342,24 @@
      },
      "tiers": {
       "0": {
-       "envelopeRadius": 0.163,
-       "meanRadius": 0.1545,
-       "minimumOverlap": 0.1545
+       "envelopeRadius": 0.1578,
+       "meanRadius": 0.1408,
+       "minimumOverlap": 0.1408
       },
       "1": {
-       "envelopeRadius": 0.171,
-       "meanRadius": 0.1625,
-       "minimumOverlap": 0.1625
+       "envelopeRadius": 0.1658,
+       "meanRadius": 0.1488,
+       "minimumOverlap": 0.1488
       },
       "2": {
-       "envelopeRadius": 0.184,
-       "meanRadius": 0.1755,
-       "minimumOverlap": 0.1755
+       "envelopeRadius": 0.1788,
+       "meanRadius": 0.1618,
+       "minimumOverlap": 0.1618
       },
       "3": {
-       "envelopeRadius": 0.209,
-       "meanRadius": 0.2005,
-       "minimumOverlap": 0.2005
+       "envelopeRadius": 0.2038,
+       "meanRadius": 0.1868,
+       "minimumOverlap": 0.1868
       }
      }
     },
@@ -9472,24 +9472,24 @@
         -0.99943
        ],
        "bodyRing": [
-        0.0987,
-        0.0994,
-        0.1059,
+        0.0968,
+        0.0991,
         0.1105,
-        0.1107,
-        0.1106,
-        0.1063,
-        0.0993,
-        0.098,
-        0.1056,
-        0.1138,
-        0.1185,
-        0.1194,
-        0.1191,
-        0.1143,
-        0.1058
+        0.1224,
+        0.1233,
+        0.1221,
+        0.1139,
+        0.1032,
+        0.101,
+        0.1087,
+        0.1164,
+        0.1202,
+        0.1205,
+        0.1197,
+        0.114,
+        0.1048
        ],
-       "underPastPlane": 0.1118
+       "underPastPlane": 0.1035
       },
       "r": {
        "point": [
@@ -9503,24 +9503,24 @@
         -0.99943
        ],
        "bodyRing": [
-        0.098,
-        0.0993,
-        0.1063,
-        0.1106,
-        0.1107,
-        0.1105,
-        0.106,
-        0.0994,
-        0.0987,
-        0.1058,
-        0.1143,
-        0.1191,
-        0.1194,
-        0.1185,
-        0.1138,
-        0.1056
+        0.101,
+        0.1033,
+        0.1139,
+        0.1221,
+        0.1233,
+        0.1225,
+        0.1112,
+        0.0991,
+        0.0968,
+        0.1048,
+        0.114,
+        0.1197,
+        0.1205,
+        0.1202,
+        0.1164,
+        0.1087
        ],
-       "underPastPlane": 0.1118
+       "underPastPlane": 0.1035
       }
      },
      "bend": {
@@ -9532,24 +9532,24 @@
      },
      "tiers": {
       "0": {
-       "envelopeRadius": 0.1234,
-       "meanRadius": 0.1125,
-       "minimumOverlap": 0.1125
+       "envelopeRadius": 0.1273,
+       "meanRadius": 0.1163,
+       "minimumOverlap": 0.1163
       },
       "1": {
-       "envelopeRadius": 0.1314,
-       "meanRadius": 0.1205,
-       "minimumOverlap": 0.1205
+       "envelopeRadius": 0.1353,
+       "meanRadius": 0.1243,
+       "minimumOverlap": 0.1243
       },
       "2": {
-       "envelopeRadius": 0.1444,
-       "meanRadius": 0.1335,
-       "minimumOverlap": 0.1335
+       "envelopeRadius": 0.1483,
+       "meanRadius": 0.1373,
+       "minimumOverlap": 0.1373
       },
       "3": {
-       "envelopeRadius": 0.1694,
-       "meanRadius": 0.1585,
-       "minimumOverlap": 0.1585
+       "envelopeRadius": 0.1733,
+       "meanRadius": 0.1623,
+       "minimumOverlap": 0.1623
       }
      }
     },
@@ -9662,24 +9662,24 @@
         -0.99888
        ],
        "bodyRing": [
+        0.088,
+        0.0851,
+        0.0859,
+        0.0886,
+        0.0927,
+        0.0948,
         0.0945,
-        0.0962,
-        0.101,
-        0.1063,
-        0.1063,
-        0.1067,
+        0.0927,
+        0.0938,
+        0.0996,
         0.1022,
-        0.0966,
-        0.0944,
-        0.1017,
-        0.1094,
-        0.1137,
-        0.1148,
-        0.1153,
-        0.1107,
-        0.102
+        0.1031,
+        0.1018,
+        0.1,
+        0.097,
+        0.0931
        ],
-       "underPastPlane": 0.0773
+       "underPastPlane": 0.0632
       },
       "r": {
        "point": [
@@ -9693,24 +9693,24 @@
         -0.99899
        ],
        "bodyRing": [
+        0.0937,
+        0.0926,
         0.0944,
-        0.0967,
-        0.1021,
-        0.1066,
-        0.1065,
-        0.1063,
-        0.1011,
-        0.0963,
-        0.0945,
-        0.102,
-        0.1106,
-        0.1153,
-        0.1148,
-        0.1137,
-        0.1095,
-        0.1018
+        0.0947,
+        0.0927,
+        0.0888,
+        0.0861,
+        0.0852,
+        0.088,
+        0.0931,
+        0.097,
+        0.1001,
+        0.1018,
+        0.1031,
+        0.1022,
+        0.0996
        ],
-       "underPastPlane": 0.0773
+       "underPastPlane": 0.0632
       }
      },
      "bend": {
@@ -9722,24 +9722,24 @@
      },
      "tiers": {
       "0": {
-       "envelopeRadius": 0.1193,
-       "meanRadius": 0.1085,
-       "minimumOverlap": 0.1085
+       "envelopeRadius": 0.1071,
+       "meanRadius": 0.0986,
+       "minimumOverlap": 0.0986
       },
       "1": {
-       "envelopeRadius": 0.1273,
-       "meanRadius": 0.1165,
-       "minimumOverlap": 0.1165
+       "envelopeRadius": 0.1151,
+       "meanRadius": 0.1066,
+       "minimumOverlap": 0.1066
       },
       "2": {
-       "envelopeRadius": 0.1403,
-       "meanRadius": 0.1295,
-       "minimumOverlap": 0.1295
+       "envelopeRadius": 0.1281,
+       "meanRadius": 0.1196,
+       "minimumOverlap": 0.1196
       },
       "3": {
-       "envelopeRadius": 0.1653,
-       "meanRadius": 0.1545,
-       "minimumOverlap": 0.1545
+       "envelopeRadius": 0.1531,
+       "meanRadius": 0.1446,
+       "minimumOverlap": 0.1446
       }
      }
     },
@@ -9852,24 +9852,24 @@
         -0.99964
        ],
        "bodyRing": [
-        0.0959,
-        0.0965,
-        0.1029,
-        0.1072,
-        0.1074,
-        0.1073,
-        0.1031,
-        0.0962,
         0.095,
-        0.1025,
-        0.1103,
-        0.1149,
-        0.1159,
-        0.1156,
-        0.111,
-        0.103
+        0.0971,
+        0.1088,
+        0.1218,
+        0.1235,
+        0.1211,
+        0.1108,
+        0.0996,
+        0.0978,
+        0.1053,
+        0.1132,
+        0.1174,
+        0.1179,
+        0.1172,
+        0.1117,
+        0.1023
        ],
-       "underPastPlane": 0.119
+       "underPastPlane": 0.1127
       },
       "r": {
        "point": [
@@ -9883,24 +9883,24 @@
         -0.99957
        ],
        "bodyRing": [
+        0.0978,
+        0.0997,
+        0.1107,
+        0.121,
+        0.1234,
+        0.1219,
+        0.1087,
+        0.0971,
         0.095,
-        0.0964,
-        0.103,
-        0.1073,
-        0.1074,
-        0.1073,
-        0.1029,
-        0.0966,
-        0.0959,
-        0.103,
-        0.111,
-        0.1156,
-        0.1158,
-        0.1149,
-        0.1105,
-        0.1025
+        0.1023,
+        0.1117,
+        0.1173,
+        0.118,
+        0.1175,
+        0.1133,
+        0.1052
        ],
-       "underPastPlane": 0.119
+       "underPastPlane": 0.1127
       }
      },
      "bend": {
@@ -9912,24 +9912,24 @@
      },
      "tiers": {
       "0": {
-       "envelopeRadius": 0.1199,
-       "meanRadius": 0.1093,
-       "minimumOverlap": 0.1093
+       "envelopeRadius": 0.1275,
+       "meanRadius": 0.114,
+       "minimumOverlap": 0.114
       },
       "1": {
-       "envelopeRadius": 0.1279,
-       "meanRadius": 0.1173,
-       "minimumOverlap": 0.1173
+       "envelopeRadius": 0.1355,
+       "meanRadius": 0.122,
+       "minimumOverlap": 0.122
       },
       "2": {
-       "envelopeRadius": 0.1409,
-       "meanRadius": 0.1303,
-       "minimumOverlap": 0.1303
+       "envelopeRadius": 0.1485,
+       "meanRadius": 0.135,
+       "minimumOverlap": 0.135
       },
       "3": {
-       "envelopeRadius": 0.1659,
-       "meanRadius": 0.1553,
-       "minimumOverlap": 0.1553
+       "envelopeRadius": 0.1735,
+       "meanRadius": 0.16,
+       "minimumOverlap": 0.16
       }
      }
     },
@@ -10042,24 +10042,24 @@
         -0.99868
        ],
        "bodyRing": [
-        0.1225,
-        0.1235,
-        0.1311,
-        0.1364,
+        0.1176,
+        0.1193,
+        0.1302,
+        0.1399,
+        0.1427,
+        0.1428,
+        0.1366,
+        0.1268,
+        0.1257,
+        0.1345,
+        0.1424,
+        0.1454,
+        0.1454,
+        0.1437,
         0.1368,
-        0.1368,
-        0.1318,
-        0.1235,
-        0.1223,
-        0.1317,
-        0.1417,
-        0.1471,
-        0.1482,
-        0.1478,
-        0.1419,
-        0.1317
+        0.1266
        ],
-       "underPastPlane": 0.121
+       "underPastPlane": 0.1076
       },
       "r": {
        "point": [
@@ -10073,24 +10073,24 @@
         -0.9989
        ],
        "bodyRing": [
-        0.1223,
-        0.1234,
-        0.1315,
-        0.1368,
-        0.1368,
+        0.1257,
+        0.1269,
+        0.1365,
+        0.143,
+        0.143,
+        0.1405,
+        0.1308,
+        0.1195,
+        0.1175,
+        0.1264,
         0.1367,
-        0.1314,
-        0.1236,
-        0.1225,
-        0.1315,
-        0.1416,
-        0.1477,
-        0.1482,
-        0.1472,
-        0.1417,
-        0.1317
+        0.1435,
+        0.1453,
+        0.1454,
+        0.1425,
+        0.1346
        ],
-       "underPastPlane": 0.121
+       "underPastPlane": 0.1076
       }
      },
      "bend": {
@@ -10102,24 +10102,24 @@
      },
      "tiers": {
       "0": {
-       "envelopeRadius": 0.1522,
-       "meanRadius": 0.1387,
-       "minimumOverlap": 0.1387
+       "envelopeRadius": 0.1494,
+       "meanRadius": 0.1389,
+       "minimumOverlap": 0.1389
       },
       "1": {
-       "envelopeRadius": 0.1602,
-       "meanRadius": 0.1467,
-       "minimumOverlap": 0.1467
+       "envelopeRadius": 0.1574,
+       "meanRadius": 0.1469,
+       "minimumOverlap": 0.1469
       },
       "2": {
-       "envelopeRadius": 0.1732,
-       "meanRadius": 0.1597,
-       "minimumOverlap": 0.1597
+       "envelopeRadius": 0.1704,
+       "meanRadius": 0.1599,
+       "minimumOverlap": 0.1599
       },
       "3": {
-       "envelopeRadius": 0.1982,
-       "meanRadius": 0.1847,
-       "minimumOverlap": 0.1847
+       "envelopeRadius": 0.1954,
+       "meanRadius": 0.1849,
+       "minimumOverlap": 0.1849
       }
      }
     },
@@ -10232,24 +10232,24 @@
         -0.99874
        ],
        "bodyRing": [
-        0.1593,
-        0.1609,
-        0.171,
-        0.178,
-        0.1785,
-        0.1785,
-        0.1716,
-        0.161,
-        0.1593,
-        0.1717,
-        0.185,
-        0.1924,
-        0.1936,
-        0.1929,
-        0.185,
-        0.1715
+        0.1505,
+        0.151,
+        0.1655,
+        0.1772,
+        0.1813,
+        0.1819,
+        0.176,
+        0.1637,
+        0.1623,
+        0.1738,
+        0.1838,
+        0.1868,
+        0.1867,
+        0.1837,
+        0.1748,
+        0.1618
        ],
-       "underPastPlane": 0.1546
+       "underPastPlane": 0.1351
       },
       "r": {
        "point": [
@@ -10263,24 +10263,24 @@
         -0.99891
        ],
        "bodyRing": [
-        0.1594,
-        0.1612,
-        0.1717,
-        0.1788,
-        0.1788,
-        0.1786,
-        0.1713,
-        0.1612,
-        0.1595,
-        0.1716,
-        0.1852,
-        0.1933,
-        0.194,
-        0.1927,
-        0.1851,
-        0.1718
+        0.1623,
+        0.1639,
+        0.1761,
+        0.1823,
+        0.1819,
+        0.1776,
+        0.166,
+        0.1515,
+        0.1507,
+        0.1617,
+        0.1749,
+        0.1839,
+        0.1869,
+        0.1871,
+        0.1838,
+        0.1739
        ],
-       "underPastPlane": 0.1546
+       "underPastPlane": 0.1351
       }
      },
      "bend": {
@@ -10292,24 +10292,24 @@
      },
      "tiers": {
       "0": {
-       "envelopeRadius": 0.198,
-       "meanRadius": 0.1799,
-       "minimumOverlap": 0.1799
+       "envelopeRadius": 0.1911,
+       "meanRadius": 0.1768,
+       "minimumOverlap": 0.1768
       },
       "1": {
-       "envelopeRadius": 0.206,
-       "meanRadius": 0.1879,
-       "minimumOverlap": 0.1879
+       "envelopeRadius": 0.1991,
+       "meanRadius": 0.1848,
+       "minimumOverlap": 0.1848
       },
       "2": {
-       "envelopeRadius": 0.219,
-       "meanRadius": 0.2009,
-       "minimumOverlap": 0.2009
+       "envelopeRadius": 0.2121,
+       "meanRadius": 0.1978,
+       "minimumOverlap": 0.1978
       },
       "3": {
-       "envelopeRadius": 0.244,
-       "meanRadius": 0.2259,
-       "minimumOverlap": 0.2259
+       "envelopeRadius": 0.2371,
+       "meanRadius": 0.2228,
+       "minimumOverlap": 0.2228
       }
      }
     }
@@ -12376,24 +12376,24 @@
         -0.98697
        ],
        "bodyRing": [
-        0.0285,
-        0.033,
-        0.0365,
-        0.0452,
-        0.0544,
-        0.0566,
-        0.056,
+        0.0278,
+        0.0325,
+        0.0344,
+        0.0411,
+        0.0531,
+        0.055,
+        0.0534,
         0.0582,
-        0.0592,
-        0.0577,
+        0.0584,
+        0.0568,
         0.0602,
         0.0608,
         0.0459,
         0.0375,
         0.031,
-        0.0269
+        0.0268
        ],
-       "underPastPlane": 0.0639,
+       "underPastPlane": 0.0308,
        "overPastPlane": 0.0381
       },
       "r": {
@@ -12408,24 +12408,24 @@
         -0.98697
        ],
        "bodyRing": [
-        0.0592,
+        0.0584,
         0.0582,
-        0.056,
-        0.0566,
-        0.0544,
-        0.0452,
-        0.0365,
-        0.033,
-        0.0285,
-        0.0269,
+        0.0534,
+        0.055,
+        0.0531,
+        0.0411,
+        0.0344,
+        0.0325,
+        0.0278,
+        0.0268,
         0.031,
         0.0375,
         0.0459,
         0.0608,
         0.0602,
-        0.0577
+        0.0568
        ],
-       "underPastPlane": 0.0639,
+       "underPastPlane": 0.0308,
        "overPastPlane": 0.0381
       }
      },
@@ -12439,23 +12439,23 @@
      "tiers": {
       "0": {
        "envelopeRadius": 0.0648,
-       "meanRadius": 0.0507,
-       "minimumOverlap": 0.0507
+       "meanRadius": 0.0498,
+       "minimumOverlap": 0.0498
       },
       "1": {
        "envelopeRadius": 0.0728,
-       "meanRadius": 0.0587,
-       "minimumOverlap": 0.0587
+       "meanRadius": 0.0578,
+       "minimumOverlap": 0.0578
       },
       "2": {
        "envelopeRadius": 0.0858,
-       "meanRadius": 0.0717,
-       "minimumOverlap": 0.0717
+       "meanRadius": 0.0708,
+       "minimumOverlap": 0.0708
       },
       "3": {
        "envelopeRadius": 0.1108,
-       "meanRadius": 0.0967,
-       "minimumOverlap": 0.0967
+       "meanRadius": 0.0958,
+       "minimumOverlap": 0.0958
       }
      }
     },
@@ -12572,11 +12572,11 @@
        "bodyRing": [
         0.0249,
         0.0291,
-        0.0301,
-        0.036,
+        0.0296,
+        0.0354,
         0.0453,
         0.0472,
-        0.0458,
+        0.0453,
         0.0501,
         0.0498,
         0.0483,
@@ -12587,7 +12587,7 @@
         0.0296,
         0.0244
        ],
-       "underPastPlane": 0.0443,
+       "underPastPlane": 0.0224,
        "overPastPlane": 0.0227
       },
       "r": {
@@ -12607,8 +12607,8 @@
         0.0457,
         0.0471,
         0.0453,
-        0.0358,
-        0.0301,
+        0.035,
+        0.0299,
         0.0286,
         0.0243,
         0.0239,
@@ -12619,7 +12619,7 @@
         0.0572,
         0.0484
        ],
-       "underPastPlane": 0.0455,
+       "underPastPlane": 0.0232,
        "overPastPlane": 0.0224
       }
      },
@@ -12633,23 +12633,23 @@
      "tiers": {
       "0": {
        "envelopeRadius": 0.0642,
-       "meanRadius": 0.0455,
-       "minimumOverlap": 0.0455
+       "meanRadius": 0.0454,
+       "minimumOverlap": 0.0454
       },
       "1": {
        "envelopeRadius": 0.0722,
-       "meanRadius": 0.0535,
-       "minimumOverlap": 0.0535
+       "meanRadius": 0.0534,
+       "minimumOverlap": 0.0534
       },
       "2": {
        "envelopeRadius": 0.0852,
-       "meanRadius": 0.0665,
-       "minimumOverlap": 0.0665
+       "meanRadius": 0.0664,
+       "minimumOverlap": 0.0664
       },
       "3": {
        "envelopeRadius": 0.1102,
-       "meanRadius": 0.0915,
-       "minimumOverlap": 0.0915
+       "meanRadius": 0.0914,
+       "minimumOverlap": 0.0914
       }
      }
     },
@@ -12764,24 +12764,24 @@
         -0.98868
        ],
        "bodyRing": [
-        0.0292,
-        0.0333,
-        0.0372,
-        0.0461,
-        0.055,
-        0.0572,
-        0.0565,
+        0.0279,
+        0.0327,
+        0.0342,
+        0.0408,
+        0.0532,
+        0.0552,
+        0.0534,
+        0.0581,
         0.0583,
-        0.0597,
-        0.0582,
+        0.0567,
         0.0585,
         0.0589,
         0.0425,
         0.0357,
         0.03,
-        0.0272
+        0.0265
        ],
-       "underPastPlane": 0.0689,
+       "underPastPlane": 0.0331,
        "overPastPlane": 0.0418
       },
       "r": {
@@ -12796,24 +12796,24 @@
         -0.9901
        ],
        "bodyRing": [
-        0.0597,
         0.0583,
-        0.0565,
-        0.0572,
-        0.055,
-        0.046,
-        0.0372,
-        0.0333,
-        0.0292,
-        0.0271,
+        0.0581,
+        0.0535,
+        0.0553,
+        0.0533,
+        0.0405,
+        0.0341,
+        0.0326,
+        0.0279,
+        0.0264,
         0.0299,
         0.0351,
         0.0421,
         0.0583,
         0.058,
-        0.0582
+        0.0566
        ],
-       "underPastPlane": 0.0689,
+       "underPastPlane": 0.0331,
        "overPastPlane": 0.0418
       }
      },
@@ -12826,24 +12826,24 @@
      },
      "tiers": {
       "0": {
-       "envelopeRadius": 0.0637,
-       "meanRadius": 0.0505,
-       "minimumOverlap": 0.0505
+       "envelopeRadius": 0.0629,
+       "meanRadius": 0.0492,
+       "minimumOverlap": 0.0492
       },
       "1": {
-       "envelopeRadius": 0.0717,
-       "meanRadius": 0.0585,
-       "minimumOverlap": 0.0585
+       "envelopeRadius": 0.0709,
+       "meanRadius": 0.0572,
+       "minimumOverlap": 0.0572
       },
       "2": {
-       "envelopeRadius": 0.0847,
-       "meanRadius": 0.0715,
-       "minimumOverlap": 0.0715
+       "envelopeRadius": 0.0839,
+       "meanRadius": 0.0702,
+       "minimumOverlap": 0.0702
       },
       "3": {
-       "envelopeRadius": 0.1097,
-       "meanRadius": 0.0965,
-       "minimumOverlap": 0.0965
+       "envelopeRadius": 0.1089,
+       "meanRadius": 0.0952,
+       "minimumOverlap": 0.0952
       }
      }
     },
@@ -12959,12 +12959,12 @@
        ],
        "bodyRing": [
         0.0337,
-        0.041,
-        0.0434,
-        0.0514,
+        0.0408,
+        0.0424,
+        0.0511,
         0.066,
         0.068,
-        0.0663,
+        0.066,
         0.0712,
         0.0715,
         0.0694,
@@ -12975,7 +12975,7 @@
         0.038,
         0.0331
        ],
-       "underPastPlane": 0.071,
+       "underPastPlane": 0.0357,
        "overPastPlane": 0.0372
       },
       "r": {
@@ -12991,13 +12991,13 @@
        ],
        "bodyRing": [
         0.0721,
-        0.072,
-        0.0661,
+        0.0718,
+        0.0659,
         0.0682,
         0.066,
-        0.0513,
-        0.0434,
-        0.0408,
+        0.0511,
+        0.0425,
+        0.0405,
         0.0337,
         0.0326,
         0.0376,
@@ -13007,7 +13007,7 @@
         0.0735,
         0.0699
        ],
-       "underPastPlane": 0.0719,
+       "underPastPlane": 0.0363,
        "overPastPlane": 0.037
       }
      },
@@ -13021,23 +13021,23 @@
      "tiers": {
       "0": {
        "envelopeRadius": 0.0782,
-       "meanRadius": 0.0603,
-       "minimumOverlap": 0.0603
+       "meanRadius": 0.0602,
+       "minimumOverlap": 0.0602
       },
       "1": {
        "envelopeRadius": 0.0862,
-       "meanRadius": 0.0683,
-       "minimumOverlap": 0.0683
+       "meanRadius": 0.0682,
+       "minimumOverlap": 0.0682
       },
       "2": {
        "envelopeRadius": 0.0992,
-       "meanRadius": 0.0813,
-       "minimumOverlap": 0.0813
+       "meanRadius": 0.0812,
+       "minimumOverlap": 0.0812
       },
       "3": {
        "envelopeRadius": 0.1242,
-       "meanRadius": 0.1063,
-       "minimumOverlap": 0.1063
+       "meanRadius": 0.1062,
+       "minimumOverlap": 0.1062
       }
      }
     },
@@ -13152,24 +13152,24 @@
         -0.98738
        ],
        "bodyRing": [
-        0.0442,
-        0.0534,
-        0.0569,
-        0.0678,
-        0.086,
+        0.0438,
+        0.0527,
+        0.0556,
+        0.0676,
+        0.0858,
         0.0889,
-        0.0869,
-        0.0926,
+        0.0862,
+        0.0924,
         0.0931,
         0.0905,
         0.0929,
         0.0934,
-        0.069,
+        0.0688,
         0.0566,
         0.048,
-        0.0427
+        0.0425
        ],
-       "underPastPlane": 0.0932,
+       "underPastPlane": 0.0465,
        "overPastPlane": 0.0497
       },
       "r": {
@@ -13185,23 +13185,23 @@
        ],
        "bodyRing": [
         0.0937,
-        0.0933,
-        0.0873,
+        0.0929,
+        0.0863,
         0.0891,
-        0.0862,
-        0.0677,
-        0.0569,
-        0.0534,
-        0.0439,
-        0.0425,
+        0.0856,
+        0.0675,
+        0.0558,
+        0.0525,
+        0.0433,
+        0.0423,
         0.0476,
         0.0561,
-        0.0677,
+        0.0675,
         0.0939,
         0.0934,
         0.0908
        ],
-       "underPastPlane": 0.0942,
+       "underPastPlane": 0.0472,
        "overPastPlane": 0.0496
       }
      },
@@ -13215,23 +13215,23 @@
      "tiers": {
       "0": {
        "envelopeRadius": 0.0979,
-       "meanRadius": 0.0767,
-       "minimumOverlap": 0.0767
+       "meanRadius": 0.0764,
+       "minimumOverlap": 0.0764
       },
       "1": {
        "envelopeRadius": 0.1059,
-       "meanRadius": 0.0847,
-       "minimumOverlap": 0.0847
+       "meanRadius": 0.0844,
+       "minimumOverlap": 0.0844
       },
       "2": {
        "envelopeRadius": 0.1189,
-       "meanRadius": 0.0977,
-       "minimumOverlap": 0.0977
+       "meanRadius": 0.0974,
+       "minimumOverlap": 0.0974
       },
       "3": {
        "envelopeRadius": 0.1439,
-       "meanRadius": 0.1227,
-       "minimumOverlap": 0.1227
+       "meanRadius": 0.1224,
+       "minimumOverlap": 0.1224
       }
      }
     },
@@ -13349,9 +13349,9 @@
         0.0334,
         0.0349,
         0.0367,
-        0.0429,
-        0.0437,
-        0.0429,
+        0.0416,
+        0.0421,
+        0.0414,
         0.0371,
         0.0357,
         0.0329,
@@ -13364,7 +13364,7 @@
         0.0324
        ],
        "underPastPlane": 0.0322,
-       "overPastPlane": 0.0127
+       "overPastPlane": 0.0163
       },
       "r": {
        "point": [
@@ -13381,9 +13381,9 @@
         0.0329,
         0.0357,
         0.0371,
-        0.0429,
-        0.0437,
-        0.0429,
+        0.0414,
+        0.0421,
+        0.0416,
         0.0367,
         0.0349,
         0.0334,
@@ -13396,7 +13396,7 @@
         0.035
        ],
        "underPastPlane": 0.0322,
-       "overPastPlane": 0.0127
+       "overPastPlane": 0.0163
       }
      },
      "bend": {
@@ -13409,23 +13409,23 @@
      "tiers": {
       "0": {
        "envelopeRadius": 0.0503,
-       "meanRadius": 0.0424,
-       "minimumOverlap": 0.0424
+       "meanRadius": 0.0421,
+       "minimumOverlap": 0.0421
       },
       "1": {
        "envelopeRadius": 0.0583,
-       "meanRadius": 0.0504,
-       "minimumOverlap": 0.0504
+       "meanRadius": 0.0501,
+       "minimumOverlap": 0.0501
       },
       "2": {
        "envelopeRadius": 0.0713,
-       "meanRadius": 0.0634,
-       "minimumOverlap": 0.0634
+       "meanRadius": 0.0631,
+       "minimumOverlap": 0.0631
       },
       "3": {
        "envelopeRadius": 0.0963,
-       "meanRadius": 0.0884,
-       "minimumOverlap": 0.0884
+       "meanRadius": 0.0881,
+       "minimumOverlap": 0.0881
       }
      }
     },
@@ -13542,10 +13542,10 @@
        "bodyRing": [
         0.0298,
         0.0307,
-        0.0315,
-        0.0372,
-        0.0377,
-        0.0372,
+        0.0312,
+        0.0355,
+        0.0359,
+        0.0354,
         0.0318,
         0.031,
         0.0295,
@@ -13558,7 +13558,7 @@
         0.0291
        ],
        "underPastPlane": 0.0228,
-       "overPastPlane": 0.0098
+       "overPastPlane": 0.0121
       },
       "r": {
        "point": [
@@ -13575,9 +13575,9 @@
         0.0303,
         0.0312,
         0.0316,
-        0.0371,
-        0.0376,
-        0.0371,
+        0.0357,
+        0.0363,
+        0.036,
         0.0317,
         0.0296,
         0.0288,
@@ -13590,7 +13590,7 @@
         0.031
        ],
        "underPastPlane": 0.0238,
-       "overPastPlane": 0.0108
+       "overPastPlane": 0.0132
       }
      },
      "bend": {
@@ -13603,23 +13603,23 @@
      "tiers": {
       "0": {
        "envelopeRadius": 0.0524,
-       "meanRadius": 0.039,
-       "minimumOverlap": 0.039
+       "meanRadius": 0.0388,
+       "minimumOverlap": 0.0388
       },
       "1": {
        "envelopeRadius": 0.0604,
-       "meanRadius": 0.047,
-       "minimumOverlap": 0.047
+       "meanRadius": 0.0468,
+       "minimumOverlap": 0.0468
       },
       "2": {
        "envelopeRadius": 0.0734,
-       "meanRadius": 0.06,
-       "minimumOverlap": 0.06
+       "meanRadius": 0.0598,
+       "minimumOverlap": 0.0598
       },
       "3": {
        "envelopeRadius": 0.0984,
-       "meanRadius": 0.085,
-       "minimumOverlap": 0.085
+       "meanRadius": 0.0848,
+       "minimumOverlap": 0.0848
       }
      }
     },
@@ -13736,11 +13736,11 @@
        "bodyRing": [
         0.0326,
         0.0341,
-        0.037,
-        0.0434,
-        0.0441,
-        0.0428,
-        0.0365,
+        0.0357,
+        0.0406,
+        0.041,
+        0.0403,
+        0.0361,
         0.0347,
         0.0322,
         0.0343,
@@ -13752,7 +13752,7 @@
         0.0315
        ],
        "underPastPlane": 0.0338,
-       "overPastPlane": 0.0127
+       "overPastPlane": 0.0166
       },
       "r": {
        "point": [
@@ -13768,11 +13768,11 @@
        "bodyRing": [
         0.0321,
         0.0347,
-        0.0364,
-        0.0428,
-        0.0441,
-        0.0434,
-        0.037,
+        0.0361,
+        0.0402,
+        0.0409,
+        0.0405,
+        0.0355,
         0.0341,
         0.0326,
         0.0314,
@@ -13784,7 +13784,7 @@
         0.034
        ],
        "underPastPlane": 0.0335,
-       "overPastPlane": 0.0128
+       "overPastPlane": 0.0167
       }
      },
      "bend": {
@@ -13797,23 +13797,23 @@
      "tiers": {
       "0": {
        "envelopeRadius": 0.0486,
-       "meanRadius": 0.0417,
-       "minimumOverlap": 0.0417
+       "meanRadius": 0.0411,
+       "minimumOverlap": 0.0411
       },
       "1": {
        "envelopeRadius": 0.0566,
-       "meanRadius": 0.0497,
-       "minimumOverlap": 0.0497
+       "meanRadius": 0.0491,
+       "minimumOverlap": 0.0491
       },
       "2": {
        "envelopeRadius": 0.0696,
-       "meanRadius": 0.0627,
-       "minimumOverlap": 0.0627
+       "meanRadius": 0.0621,
+       "minimumOverlap": 0.0621
       },
       "3": {
        "envelopeRadius": 0.0946,
-       "meanRadius": 0.0877,
-       "minimumOverlap": 0.0877
+       "meanRadius": 0.0871,
+       "minimumOverlap": 0.0871
       }
      }
     },
@@ -13946,7 +13946,7 @@
         0.0395
        ],
        "underPastPlane": 0.0355,
-       "overPastPlane": 0.0147
+       "overPastPlane": 0.0186
       },
       "r": {
        "point": [
@@ -13978,7 +13978,7 @@
         0.0435
        ],
        "underPastPlane": 0.0362,
-       "overPastPlane": 0.0151
+       "overPastPlane": 0.019
       }
      },
      "bend": {
@@ -14140,7 +14140,7 @@
         0.0504
        ],
        "underPastPlane": 0.0456,
-       "overPastPlane": 0.0193
+       "overPastPlane": 0.0243
       },
       "r": {
        "point": [
@@ -14172,7 +14172,7 @@
         0.0557
        ],
        "underPastPlane": 0.0463,
-       "overPastPlane": 0.0199
+       "overPastPlane": 0.0248
       }
      },
      "bend": {
@@ -14232,19 +14232,19 @@
     "pmh2.mdl": "d7f668e251190e6326b976e2b53a9f68359fca92545592b12609b65aca0bba52",
     "pmh2_bicepl001.mdl": "15fe855590fd5e374f214aa6c407b03b0a33fcdfd9ac71499dcf5f6a5fe970d8",
     "pmh2_bicepr001.mdl": "3753fa6812e80913395dc662b27a1196155cce86387447a12ff40c6feedde459",
-    "pmh2_chest001.mdl": "67a391ac2ef7f9bb083ec55514efbd059b1767b3e019a1692596f5f7f0db641d",
-    "pmh2_footl001.mdl": "d9d5c531782ea235902ccbada5f51bd4fc71ed18b7d7fcf2bdc911c08160d39e",
-    "pmh2_footr001.mdl": "a368f466b5c53467e92c1427d91aad41079876bbc3d587a376cd7fb1f8e1f8ab",
+    "pmh2_chest001.mdl": "99d392b4ae4de08e7bec8843d6a4985e8859f008b78dc328d555459480620619",
+    "pmh2_footl001.mdl": "29c5c93b1e6588348811bc57c090961ee6d065cb65a52d73fd1c8f4716f807e5",
+    "pmh2_footr001.mdl": "07c17edf9e9e787001ce91a9e71c8d1e0a079d3bb7eb9c981817a175c2d0f831",
     "pmh2_forel001.mdl": "6225ace2b2e571ccfab911122177cce1096eb231b62472e1fac6ad7883d58940",
     "pmh2_forer001.mdl": "2173a4ad55a9964b719b5569b53aea350cadd3a227ea7d501a6df3eb6c5671df",
     "pmh2_handl001.mdl": "bc288958c4f27089ae093ad24fef8744db5af0ed7c04fa36701cc6f3e5accf01",
     "pmh2_handr001.mdl": "d2dafb16b54ff41fe3d8c0073273ffae65c55cecd1dde52e8f7ef1d591330a2a",
-    "pmh2_legl001.mdl": "83fd51a973be194b9a75a40357b09f27e4fea918f3802200f1db13f96e1ae264",
-    "pmh2_legr001.mdl": "28bd48865e0c71f2414db229aa4971b989506dd4cc5465af7ec979e0b38659be",
-    "pmh2_neck001.mdl": "f0b73156ff600de7a74094987e92bfe25e667c039966993c6f172c63779cdafe",
-    "pmh2_pelvis001.mdl": "988d56355e4bb3a98884b668d261cd96dab4d1908425dfd4221bf157498e2075",
-    "pmh2_shinl001.mdl": "a57b84b44deb6aaa9cd1e489cb1986d0caf275d7e8a2b60a4edbe45485844e1a",
-    "pmh2_shinr001.mdl": "5d93b9cc514344faa2d0adf5a883c3cc9e8c2db770ca22eac3290c8633c5157e"
+    "pmh2_legl001.mdl": "9584ff7eace4fe626d4eaf75a38fd8e902bdde6ddc70072d73a27b2993d8eb07",
+    "pmh2_legr001.mdl": "b6306d021d9294c7fc94ba995adecb26e2fe7fde915f0db7ab5d4f3e7fe45527",
+    "pmh2_neck001.mdl": "35cc9aaf7fcedaec7d75a87776d40534ca4cae9159b3dba899ee69b3cbb9a105",
+    "pmh2_pelvis001.mdl": "9df26fa509cb845360f8ad223cd32d44e2c8fc13890f2fff59ce322a1b6de483",
+    "pmh2_shinl001.mdl": "5b594a86e954ac7ff33c081bc874d3f33736cf6bfd76a383f8594bf308cbcccc",
+    "pmh2_shinr001.mdl": "604d13c5b4aedf36e879fd59360b6e415621998a8c476e975453fb4e3a67b274"
    },
    "pmd0": {
     "pmd0.mdl": "e520175afa19868e9d6fa808ce0911e60e742e03afa7f59b38a3528529d537fd",
@@ -14268,19 +14268,19 @@
     "pmd2.mdl": "f9669d886ad639cfdf352d619818d4807e33b5ffafdf8d59ca068b7b58833d7c",
     "pmd2_bicepl001.mdl": "9aa47138360f116407e4648eb57f146ce7b0a0b9efd06111756504c2159bea21",
     "pmd2_bicepr001.mdl": "f226b71630df1e3a681078070a439cf80fce5e09aae3cde3189749353ad72017",
-    "pmd2_chest001.mdl": "8ffbd7c7b643a5aeecb15a37d7037e41a78ef659edda2b40917040fc358906ca",
-    "pmd2_footl001.mdl": "8666cfa81d53542c05fb820343e984b1db8684f5ce5eaff72ad50b8ccf252d04",
-    "pmd2_footr001.mdl": "47cb8e39e407c51c22225321dc480c9dd7e377d1dd0c6877aec2c9a1853f3e3a",
+    "pmd2_chest001.mdl": "374e48d1d438f37281aba003bf4324a806a4d39a4b259522c5bc26002d8291f5",
+    "pmd2_footl001.mdl": "5b32f7adc4b0b584f32bb36500851ff1aca6903440176bff1e36a6ccc0f5f166",
+    "pmd2_footr001.mdl": "75fd9b7fc3abf646b611251ecda96c0e615fb41dc7ff8ac9c485a4955619cc14",
     "pmd2_forel001.mdl": "52e7963978af4938831ab3693aa6e594b0dc2106cba574be5245cbede3c83799",
     "pmd2_forer001.mdl": "6336b44489b2401bccf9b99c9045082a22366d5f58c094b246c9c87ac145f3fe",
     "pmd2_handl001.mdl": "5360fe797facb76e28d3f96c119b08e65598ba7e19520f1647774452ef49d683",
     "pmd2_handr001.mdl": "38d2bfbe75187b55292aab9e29ed7f85d66a5f5f5822e2694879a22dc54383ea",
-    "pmd2_legl001.mdl": "8558db2e5281e1cc6f6496a21644fa634e4422146ba46ad81e31e0998b558d98",
-    "pmd2_legr001.mdl": "baff46b70e863e0ae229a6a83320aed260282e421ad5b74c79543e61c9d43149",
-    "pmd2_neck001.mdl": "b31a9c75583500efb55018a68f4b39305078c838ca911938730ef9101dfdd3cc",
-    "pmd2_pelvis001.mdl": "4a1a8d0c3ba1df25e0c6806539a937ed36393c60b8d0882ba0653d4733fa0597",
-    "pmd2_shinl001.mdl": "285971d418f95546fb92b98c595a24cd519440eb07d31bc97c93415ec4908b71",
-    "pmd2_shinr001.mdl": "8cd276c85f081fee03ea8a6fb4f4fe290dc776c9c0afaa27f5ec2f06250aac15"
+    "pmd2_legl001.mdl": "e6e39e5b3a9b8bae8085698c4ea06664a50b868a1784eac2dacb681b87edfcce",
+    "pmd2_legr001.mdl": "853da68464a5489ca8302bb282683be594f0543ddd832d9907b4c244cdd9bc5f",
+    "pmd2_neck001.mdl": "7f5613f3352e09c6f87225fe25691d18c4beabe04a1dfaa52bb39cf14b23c90d",
+    "pmd2_pelvis001.mdl": "34cbdb75ee97014427de8fcedb2309601a8399c29f792a107f4c3332fb2a067a",
+    "pmd2_shinl001.mdl": "11e1d9f20b8cd66b289b60b88604c4b3d9631e91edf0ee342e39edf5ad43f05b",
+    "pmd2_shinr001.mdl": "f5072dbb68b633b17d1b5802424dd6b34c0e4258feb3d36e232add7293bcf50e"
    },
    "pme0": {
     "pme0.mdl": "378494b66fccae0c6195e46d6ee20b3ccbc11dca0c35350f73b403067c0d70cb",
@@ -14304,19 +14304,19 @@
     "pme2.mdl": "da218d932e3fc436b6c024655a0e7d37834927e6d25ca514e44e5772ade1f210",
     "pme2_bicepl001.mdl": "7f44168decf3b15d20cb7c2336ded21857eff85d764dd2e77678b93b4f138851",
     "pme2_bicepr001.mdl": "1716cc316c45531cf1f8059dcb9980152484af12e9a09fe9d774aaf7250700a7",
-    "pme2_chest001.mdl": "49c8993956d3b9f19525bfc0c347e00a594c41de158412a4c62c0124e1d12621",
-    "pme2_footl001.mdl": "a8375eeeec8d718bf5402320643e25723fff45b10cd4cf40918d8d2e3c3f961f",
-    "pme2_footr001.mdl": "97658c8427b672b089c448ae3cd4332516da1a806cbe58b3d1d15b56a8e65b67",
+    "pme2_chest001.mdl": "878746d54eb7b567be7794594cc60a6d5d2d6c51e55e3497ebadd79166383d57",
+    "pme2_footl001.mdl": "9f59e1df472638a3e5a888fa0e12eac96416769b642fa3f17945e1f9b76c0c6b",
+    "pme2_footr001.mdl": "d734f252548307365d6ed4a9c17d4dd4402957b04c67b15ea95304417eb3ea32",
     "pme2_forel001.mdl": "87d9b85419495084d0a5d162d810ca26844778334903c6a278e74d67674e7c16",
     "pme2_forer001.mdl": "e5617ea9888f5074b941711e24d3f904548958d96ae6db3c3f33350c62c8614a",
     "pme2_handl001.mdl": "9bf371663172bc5b29224f2dcd9ec4fe047ee2aa1f237ff4fb577a0afc5a3156",
     "pme2_handr001.mdl": "e58c4f85c0f234263dafd668c090148adaf5483e95ff55f1bfb02dd25d36181e",
-    "pme2_legl001.mdl": "44edf0899be6605711aa344ece69f60fbd7e35a737ce6bd3ef50545dca1ec355",
-    "pme2_legr001.mdl": "c1389629b3f1c011b3b22e78d3dffe460743e615b5e0473f030dd49c27d82723",
-    "pme2_neck001.mdl": "7309514cbc6d0b111f7a72a02b391701fe4a2eb7427a18304b38018d70b84402",
-    "pme2_pelvis001.mdl": "2558e299d96bad2b02b810976c8d7f49746af74f44a008e3403d0457a52a75f7",
-    "pme2_shinl001.mdl": "1fa7f77f8a54d73b958b4fd9adb713d219312686f4b23ebbd20748716404e055",
-    "pme2_shinr001.mdl": "7aab1307a3f2220d623607fd4eb6035472f90454285dad292c86140468b5fd37"
+    "pme2_legl001.mdl": "309c8c7ddf1ae03c0ac0267231359ca2c87905235272047f53c907cd9b6e803a",
+    "pme2_legr001.mdl": "3e2a8df36bdcff69ac54e40d83a82934486931fdd9c45b60ebc61d90302fd55b",
+    "pme2_neck001.mdl": "7c09b50b588446818e26b7ad33e9359483b54e26a3afa10b73d3a1a1a8b91960",
+    "pme2_pelvis001.mdl": "86e829a946a17b163b3db880d7a740d48ca630aaca2de300c0641ca10eed7c71",
+    "pme2_shinl001.mdl": "3f627818a5f8b3d0b0381b52771258fd4ecff78f9832b48cd98c6e1fff64b6d1",
+    "pme2_shinr001.mdl": "0cd86f031961e95fa1980d2afaf776e8a436081ea2ccd64e67ef73ba5e3d2e93"
    },
    "pmo0": {
     "pmo0.mdl": "d6df5053b4a296318b500d0827baf1558e978563e15bc92984eb20923e0cf1fe",
@@ -14340,19 +14340,19 @@
     "pmo2.mdl": "30a2b9335c42ca1041699dcf364371bfc6de5fc542557b37f236824ab21b93d0",
     "pmo2_bicepl001.mdl": "4c3763d2d36fc7b2a61e6aa7924478654d15bac29363d14f788381843e6b060b",
     "pmo2_bicepr001.mdl": "94f99ca7c5e58a1bb60071f69286b9d2b467e42610801bcb6513059d7e3183a1",
-    "pmo2_chest001.mdl": "22454fbf04c05fb32e65fe86bdfa48f24f1b433c5d2ec30cbc02f69a045130bb",
-    "pmo2_footl001.mdl": "afa7b210273e414b278342e638acd2677ba1db98ad53327c6f432ba976425294",
-    "pmo2_footr001.mdl": "304ac1c3484f878e87747bac669bb052c1c5173890e60beae504267bffe3d7a6",
+    "pmo2_chest001.mdl": "e2efe2f61b229926fbd80015aa7bdc0a2daef85b560d94c59c9f192ed79f1938",
+    "pmo2_footl001.mdl": "db88c13ef045fddc93b4437dcb305e98d8daa753532a05daa8a84861200e5cd9",
+    "pmo2_footr001.mdl": "d71d91799377cfb206ec26e9fe3f90edbd6f1fdc3db68513f7cb3bfc7a96f7fb",
     "pmo2_forel001.mdl": "ce9a3803f40ce3394582229985ce26560a9729bfdca66f56ce89e8f2fceb420d",
     "pmo2_forer001.mdl": "f0dc3d7bbd3ce403eafe4ea980544cd6a63c7039a45aedcd5466052c8e179576",
     "pmo2_handl001.mdl": "e64e89a97f740d185ed00807872a39450e07eb39b3ba6b1a327f685906c4a77c",
     "pmo2_handr001.mdl": "186c2e7b804329d64fdf50b1426ed589906ca14a3ac27b617fdeb887c4336e34",
-    "pmo2_legl001.mdl": "34f37b9feee3fc693137c42821cfa7175fa93c5777e2b2465542c69216910a4d",
-    "pmo2_legr001.mdl": "beb4cb6478a3ca6563dca9d8110b282bb77523415e6d4c4382ed0ecd1cdb771a",
-    "pmo2_neck001.mdl": "ded008b737a35ba9af32ff1c6f5d5d6b8d7ae46cf98d948a32a18240ce45cd22",
-    "pmo2_pelvis001.mdl": "22543af7ed823bc3de4cbe0f5f103d64f9b6c97ba867a20ace373d851400b84d",
-    "pmo2_shinl001.mdl": "07d31028e6d8ee90b80a4bbabd14877598d9358cf382d1b5793319b42a642087",
-    "pmo2_shinr001.mdl": "fecfb9019f314b27e33bfea03b5edc62d3ebd8d891d8be0bcf5f5637b67057ef"
+    "pmo2_legl001.mdl": "d8680fcdc6aace60498ac0a3a84395e66f76288f4e67fc0b774c8b583bc00e8a",
+    "pmo2_legr001.mdl": "0061eb301cea319c77694c53c14201b2d8c012b23852d97d796ecb5b61f12c5d",
+    "pmo2_neck001.mdl": "110bc66e3f6d8028828c8840a1f282d536efb827c78720a53144c76d60058bb3",
+    "pmo2_pelvis001.mdl": "8fd8451da287a84f1f6c513fe4b40b5d1bb99546b669367d06d1a1486570c0be",
+    "pmo2_shinl001.mdl": "cf3f19ba9935cb65461d0b797e099ccad7ed7c75278524f252c3a8de27be119c",
+    "pmo2_shinr001.mdl": "a83f95c6b7928320de691104a02b4e13d44eb26af868a3a22550621de9926d9b"
    },
    "pmg0": {
     "pmg0.mdl": "ccd312cb021e32feada22e9ba8fc34afc7f91b3a68760e4b22382f17f7f88591",
@@ -14376,19 +14376,19 @@
     "pmg2.mdl": "72cc515e3ea7613a70f9ce3f0f7ed004c5cabffc838f6d7d834cd445e3abdf97",
     "pmg2_bicepl001.mdl": "369bca4ddbf05ce1c11e6ee4617fd2ee89aadc474114b21f41ad0a262d20d303",
     "pmg2_bicepr001.mdl": "7d11141b8f56035a9685b795e5c0b40324fd54e100f3a0a13ddfbda86c9d98c5",
-    "pmg2_chest001.mdl": "c5c7e1d48ad316798e9d925a57fce879197e5fe9b7113f76991a765d2e1a946e",
-    "pmg2_footl001.mdl": "3adc97c4b4ea78952486262ed8dcfeb2aa521c9af8c64dab4bad36ce93911bc0",
-    "pmg2_footr001.mdl": "7460067c5d439d5f06c6e0baeb69b8866c824b50eabb8e3694adffc12df2234c",
+    "pmg2_chest001.mdl": "3131275b497857d689db92a04c057f6676c4dde7fe4b889e7f753e6a5d264d6b",
+    "pmg2_footl001.mdl": "f742d939a7f576099bf28c98ea23ba0450554003ff2cf78f442ddd87933f7d15",
+    "pmg2_footr001.mdl": "78136ff64362731fdf2e0fcc2adbb030c1960fc78addf42b497c280e392865c0",
     "pmg2_forel001.mdl": "69129c66ab68085378ec3f1c105a3592f9efd88da5215082fdb8bcb06132a024",
     "pmg2_forer001.mdl": "63f2746ed5cb0271376b839a4556d4fbbdfeb11db731460a26b70e2f82ecfe8e",
     "pmg2_handl001.mdl": "4104bbb9d8ddc7499859bbf30e20ad34d377d7b15a32dbb74c8cca36bc2de804",
     "pmg2_handr001.mdl": "f200bfe48c30726c6fbe7a0624e3a2390b92533192af5bfee97491b910732964",
-    "pmg2_legl001.mdl": "2043ce21a751ca071fb12990113639a3e26b2e31ede25de52e1a2f895897e142",
-    "pmg2_legr001.mdl": "580044236ecfdead5f19cd9a2da19f8158710557280e6f2c76ef142fadc9d667",
-    "pmg2_neck001.mdl": "4cedfaff53e06a5583614791535c899cd21aa218fef78981aee6f5db0a8949d5",
-    "pmg2_pelvis001.mdl": "466749891d62466cf5b6762af09fa57445abd0f4efd9d283ea14a72007b0deab",
-    "pmg2_shinl001.mdl": "6ca6f6b9f1a07a709e93a2352b07b01b82d98dc8f2345f18eb737238fdd632cd",
-    "pmg2_shinr001.mdl": "9b3e6f0957cb7dd5d0071d706ed362723c5b382471e4fef875c1c78c6997bafa"
+    "pmg2_legl001.mdl": "2d46847f97f3fbcd86686022ab389031e428c1c7ebb9e6d85d2f3bf9742e1faa",
+    "pmg2_legr001.mdl": "1674f8face5bdd0deae6c476d65695f1cd7391557fc79d301b4e1a4d9908d079",
+    "pmg2_neck001.mdl": "251f55f206ad3011967168dd3b0789a2a25a0b64bcc5537ed12507266f634ae9",
+    "pmg2_pelvis001.mdl": "ef5814fc0e729a8b43c9bbc550b46c610ce03b58e0cb34099f5aaad8b2eda550",
+    "pmg2_shinl001.mdl": "13fcdc3b7c86258006e05a6097ac0b651f9f91b58d62c8ad61c016944c36b5f3",
+    "pmg2_shinr001.mdl": "1bf1ada766a748a811c9167a83879e028b9385ed65cac81fe13796e5bb13d760"
    },
    "pfh0": {
     "pfh0.mdl": "d22207455c149efabd9e27dd697a224c51777b76cde5a8a6ae2ff562686c9c30",
@@ -14412,19 +14412,19 @@
     "pfh2.mdl": "b2a9b5cdbb6c5d82a75f6480cf8a54f0a0555c64dd18089dc54492f6c76e9080",
     "pfh2_bicepl001.mdl": "597a1df106e2789a24aa68e1309c322844b17d916d677af90f3c773c9d3d0fd9",
     "pfh2_bicepr001.mdl": "b3794b40eb41926cf7a27c4afde7af09fff05352b2e230e143f0784d0e87e2c3",
-    "pfh2_chest001.mdl": "6d0d6ac5091a61468b2857016ea947e3757b3f1bcd7af087b3089bcd613798b6",
+    "pfh2_chest001.mdl": "136b61eaf5ed442966a0a06a37dd05d554baf532d262f5256cd7ca88f1932f83",
     "pfh2_footl001.mdl": "88275dec6893b412c1bd6a9d49931afa7fdf5b3d98f56581f18a7567805af4ec",
     "pfh2_footr001.mdl": "8ab7019843a8b93c7a6c012acb64a65a6f6036c6794afc83883c0d8b58966591",
     "pfh2_forel001.mdl": "7f0b1ba2e8cb87f99e2fdbc95ccdbf8aa25ce82cc430a97976f917335435e69b",
     "pfh2_forer001.mdl": "b8fb70cf783bb03c759913fe33913330ded9193ad07d24687dd7f12fdab14f99",
     "pfh2_handl001.mdl": "a55b3dda88d99d6df02a61638419629e2aef894d1e99cadd413eeb7ef2253b0a",
     "pfh2_handr001.mdl": "5cf231a64f903f346d88cfb916914339838a61884d18260e5b156530c57066d3",
-    "pfh2_legl001.mdl": "45e72304bb9f29987c73472077c485dcab8e283bee30bc2d420f3ef4fa94cda9",
-    "pfh2_legr001.mdl": "700eaba05f6142e7c8072f0d54c66c163188623e950bae50a64a5d3f3e77c6cd",
-    "pfh2_neck001.mdl": "8992284650d6f28b1188d59f9d843b7a03c25fa38baaa473940ce473516a8643",
-    "pfh2_pelvis001.mdl": "eb315ea583f4bc305f4d9489e0137e9272fd6cfabcc342e0f8970a3806f245a1",
-    "pfh2_shinl001.mdl": "aa9eec3dd69681af82e4955a40c94d3fce073a2083709031facad7527eb10e89",
-    "pfh2_shinr001.mdl": "68bbf2aaeab4168b9b7b9a682bf509b9e997f9233cc17f4945a4accc47b1fc05"
+    "pfh2_legl001.mdl": "8fd433c921961a886533461a27d78d6fd7fe64080f5a4684bd862dc20699c2d8",
+    "pfh2_legr001.mdl": "bf805697559dea4941c9ecbb36783fb508b91188a089f1d331d4c31725560898",
+    "pfh2_neck001.mdl": "dc324f88f314f79204bd34049271771dd7241654d389d4bf3cfab480aa058126",
+    "pfh2_pelvis001.mdl": "3f71c26c40c5021d55313ac990a619be774336837cb5d62ae002bd682b07b07e",
+    "pfh2_shinl001.mdl": "b689547c3f0d7c755b3a73244fe672ad29efccd132ea6bbd167922e35c1ebb60",
+    "pfh2_shinr001.mdl": "ac01df6e8e9d98b5b2b934452987a8c9c1f33f62027bc6541b2adf3ae52b4c21"
    },
    "pfd0": {
     "pfd0.mdl": "b802d1daa80a4b7d6ff2cd03d6dde0722f6817368f0f005a2377652e335f401d",
@@ -14448,19 +14448,19 @@
     "pfd2.mdl": "16a41f1d55be9eeb7c50dfc3250c9155920fd62e8faa3d64f1f7cb383ef7d3a8",
     "pfd2_bicepl001.mdl": "1a345bae5249f86fcb88b8adcfc9faf869105d62086d97130159fc8a6a154d9b",
     "pfd2_bicepr001.mdl": "bed80d7f04d88fcb902862ab7311777abc98e59f52fc94cd8d8555f2decd9437",
-    "pfd2_chest001.mdl": "c679acbffa9b90990ca722401243eb7cbe75eab65506e1fa429795eb8a18986c",
+    "pfd2_chest001.mdl": "dfbdba7ae793f1f3164767ddb81f13f8c44af58adf826c7ef2ac9ef9c600fafb",
     "pfd2_footl001.mdl": "5c1417875dd21cfba0a2716ac3ff7999de44567c42fb53a2acc36a6d037253ec",
     "pfd2_footr001.mdl": "4340514b43315ab32232d20c7cc27824ea0d8439ad4f5990cd445307af1c01d9",
     "pfd2_forel001.mdl": "b27e5dd3d25a00a491b52f34d81f000c90694e0d0fc9cfc546723e7aa9528fd6",
     "pfd2_forer001.mdl": "eb8ee2c639ed25eb7300310ad9aa68a85f6caf00bb775ac5b51d0794e25f2f2e",
     "pfd2_handl001.mdl": "0c598c9e9102f048afc2875f726ca455abe00fe4d2ba856f5a28a2d42996382f",
     "pfd2_handr001.mdl": "f8b3de0dd21e893074ac14aa46f3fbe86a24619be0b5ca43a0c396e6c958ecb3",
-    "pfd2_legl001.mdl": "5b36bad9e1f243f60a7737c54fd735cb0c85582a36cb7be2a553a63ffc70a9fe",
-    "pfd2_legr001.mdl": "fa012ee85997360c17f51047a4300d696a1e5e18740d04e3743b9a3715880e40",
-    "pfd2_neck001.mdl": "605569c97ead21af4dfe1611bd89751925535801746a8a8e41dbe4b3d5ca8998",
-    "pfd2_pelvis001.mdl": "9c413d9c13292cae0098b5325ff163d29469a7a8da33305cd150d9537e0aabd7",
-    "pfd2_shinl001.mdl": "f2f848a73d1ad52921e35f0a584cee8bfa9a0399ab6fbb553fc375aaca0afe35",
-    "pfd2_shinr001.mdl": "b8275303bacedd6f74d0e34f5da872e1a57e41c9fb1f72da54d78fa39560158f"
+    "pfd2_legl001.mdl": "c448f73529aa3dffe9caa6672c765d77d90794dbe1839e7b68ec54e4bb6b74f5",
+    "pfd2_legr001.mdl": "58745b3854b5f9d6eac0fd3c1443d1d2e7062190750081ed25faa4be783826bf",
+    "pfd2_neck001.mdl": "ad2a95c5679220292776aee43c9e986a66580916d1231da17dd97e06c8698cdd",
+    "pfd2_pelvis001.mdl": "9010fd357ab82208b3099403c2c870210fad5db0a3cb799573e996e254ba9f47",
+    "pfd2_shinl001.mdl": "77c6d9e148495312009369c79e41334b3a8bd43c8d0baff93fd82bcac50ea7e7",
+    "pfd2_shinr001.mdl": "8c78fd87422d32839a83a6e6295dd51daf732524a61ecff9c457947a48c72e6e"
    },
    "pfe0": {
     "pfe0.mdl": "addfa5519ba49c8108d9d3545f2d10da07396e2af50c4f4c269ec898c1dce9e4",
@@ -14484,19 +14484,19 @@
     "pfe2.mdl": "9e539e7b35a2e89144872fbf78118ac9fd8def1c4272a0086ec9c54e69916f21",
     "pfe2_bicepl001.mdl": "aa5e30f1af6ee19e29e3bc1fcbcc3eec8709f27717b87d8350d22c0e9dc95f21",
     "pfe2_bicepr001.mdl": "8e73b11aa9ca3a1abd02a2ea23247b26e10110541cbc88904842cb3fb6afb993",
-    "pfe2_chest001.mdl": "398c1be8e63ac6c6a15585a3cbfd94a4724cf89ddbf22e556db03a7073a36fee",
+    "pfe2_chest001.mdl": "8a04badb281b5299b8d1f593506042acb665879fdc2b3b4053af52418a02b340",
     "pfe2_footl001.mdl": "059d87094a02e7bd159ac4a470baa0f40b31212d0c11a10587430aeb1e468a9c",
     "pfe2_footr001.mdl": "c2e73b4f05ebfdb9a46893c060a3a9aa7c9f8fb5fe218a653663841fea73c5b6",
     "pfe2_forel001.mdl": "2cfb9006b7fd29e8b72e2bbd32a55978b469ad55dce1781c8444836f3a53bfda",
     "pfe2_forer001.mdl": "31e8feecc0fdff27fecd39bd6b1ea3e15ac1f3d299b84e662f53097a43179eee",
     "pfe2_handl001.mdl": "7857a1fbc8103fab502e56a7d228ab4f9df6d2d6373d2d69a5c8111aa68d7a17",
     "pfe2_handr001.mdl": "56047e87622d80e9cd281c780a25ccadaa16b2b10b63dde1a130beffabfb2008",
-    "pfe2_legl001.mdl": "72459a8af1b1aaa64bb8bc29e9436da535eb007716b12ad197b2497f6bcbd0a5",
-    "pfe2_legr001.mdl": "f964a42b2a4a36648a40ab019a62de5b240c797e8fe7496f04b5a5db7945a079",
-    "pfe2_neck001.mdl": "f8ca59dfa15a4ab0a75ea0472dc258d4d3873cd46779148eab0563e38e407b33",
-    "pfe2_pelvis001.mdl": "930b8bf9bc7d92900b58775ed83a9dc7be6dc7557564fb27535be3a998bd982d",
-    "pfe2_shinl001.mdl": "6751afc1b8c6a92e901aab8d1bcc5045991f07f66d9522e5394210293d89e2ee",
-    "pfe2_shinr001.mdl": "af00ea18b98108718ae3843eeccff6a64b8ec43fc91ead69424e9171659bdfbc"
+    "pfe2_legl001.mdl": "0cc95d99c68f8f37e0f4413fe76338799818539d5e1eb3e79b1a0a8132246339",
+    "pfe2_legr001.mdl": "e54b37681cef9ff2b00390275c3a6aeda291a8574b27b490edd7b2f5f2095b02",
+    "pfe2_neck001.mdl": "ca00d2081bcfb5c8bee4153caa53e6c08bd577b0d992fdc68a816600e246697a",
+    "pfe2_pelvis001.mdl": "d439a2cd6c95bc50b4385e1d31d38473f66b3fe4be567b522bb0e3b404fe93b4",
+    "pfe2_shinl001.mdl": "bae452e237674d840c6c86584aba74f6c93bcabb6efc9f36a4f8c085ceba1b58",
+    "pfe2_shinr001.mdl": "4455bda989900b48fcd15d682b941018cd043f8fd72b4dcbc472f0d83bdc8681"
    },
    "pfo0": {
     "pfo0.mdl": "601a75f573eed6320df38bf0b5ac989ab0e662a685506a248e6dfe36fb8f5c19",
@@ -14520,19 +14520,19 @@
     "pfo2.mdl": "a7926bb8a455026efdc287e85d87f73712834cd56a614d5cd2682ff3b403ab9d",
     "pfo2_bicepl001.mdl": "d4007bd482786f996a83a075478c6aec40cc8dd409d80a336925409c4a6607c5",
     "pfo2_bicepr001.mdl": "92a86ef8ba29125abcd984a54e86217b76c5a81ed7817cc2232651f5c7915044",
-    "pfo2_chest001.mdl": "db94959d3d55755f8347949995585ad8a0b205b98a5eb15700dfa882c3941a23",
+    "pfo2_chest001.mdl": "d8a1c20f23401f424485821f9f6b6a0aa6fb343e6c8342d5c50c645923c1a2ee",
     "pfo2_footl001.mdl": "4d9e8928709a892a569bec4e3d82907930146def0634c7591b465f045e7b8688",
     "pfo2_footr001.mdl": "1786067dd2f7eaf7cef60632e02c0c895c4f715fcfc1ae6a1410b0656a4dfa46",
     "pfo2_forel001.mdl": "6a6a039001e5dd566777834da160a62eec269435a5e022e47edda67ca1a4cc1f",
     "pfo2_forer001.mdl": "91218f02d1307a89331a148d20ce1806d0b949e446429b369d3a794e95d4378b",
     "pfo2_handl001.mdl": "ba68b533550f1d17aa49ae8ca0154d8bd22ad4db98f775f99d2f3d501ed5ab8a",
     "pfo2_handr001.mdl": "54042ee65d3708f13e881471d807fdbc860913f92ab833e7a3180e1a0efd2569",
-    "pfo2_legl001.mdl": "3ec583a76a9bdbbe20fa3890f00a074eb9662d671ce59bd771f270fc25511e58",
-    "pfo2_legr001.mdl": "7c7ad535f6fcff00594adefc71c2fd3b4a8fe75a3811e0514793b4ee2a4e948e",
-    "pfo2_neck001.mdl": "cb0b63667f7bde86dd11c79b7b79c7ea1aedb23f581704ea9a1bf2bef0b9a338",
-    "pfo2_pelvis001.mdl": "a2e61437a3bcf0673a3fa19e9ec873a04ea1d661adba0a8d91530a8602ae109b",
-    "pfo2_shinl001.mdl": "5a36fdc51c760e2804b667977df20712d0e0bc506993bfa49216538444f1dcce",
-    "pfo2_shinr001.mdl": "3155a4771f1d9f347eaafc3da23c85a5510a16621378a98a884b562dd26252a8"
+    "pfo2_legl001.mdl": "cde20181484ce3527cbc54b835c0502c7d74254ce255f7e21607832ede8fa5c0",
+    "pfo2_legr001.mdl": "9b232927db0b3ef3ac60bb69f1d092a5ee385267b31680756647b07d4a0823d9",
+    "pfo2_neck001.mdl": "3a8cba1b2b02d7e2235c13bd85e4f3a3ff66a4a37a87b1f3e0907937c21dc392",
+    "pfo2_pelvis001.mdl": "808a64dc4c69be5ac3db01cb68939a1e4475bdb1f73aa053ccb288415c9dbe2f",
+    "pfo2_shinl001.mdl": "bd12fe997d85536feb0982109a8ecce79623789d3c9c2615f185f558262d014e",
+    "pfo2_shinr001.mdl": "0b768afd79938bf645ad2171ea0c4754c053c56ce71dad4858f8815d04864807"
    },
    "pfg0": {
     "pfg0.mdl": "7bc83bc925daf35c4a68702cbcaa2ecb166a4eb1b30484b271c717d874b025e2",
@@ -14556,19 +14556,19 @@
     "pfg2.mdl": "602be1699df88a19161bb7980c9747a3b658dca9828181c24a080ea0345bda51",
     "pfg2_bicepl001.mdl": "ab9b363ef1ac47685a9ec47eaed73417c2747675b5fcdedfcb240832d3484111",
     "pfg2_bicepr001.mdl": "caa7262cf8ae88b3447a7c97a71f5a5bbd775f54c2994c911491db037caf31de",
-    "pfg2_chest001.mdl": "efb6ae0c9e704313d434f0469a568938616294340ed050db59acf3906945afd2",
+    "pfg2_chest001.mdl": "3c3b62162a827b08db98cc995d7de2da5cb9a2472e3084e6268156e4dd304094",
     "pfg2_footl001.mdl": "8fe933043028234835c0dc87b0ba891bc4ca488e24013c491616da37401ded83",
     "pfg2_footr001.mdl": "95553247fc01ceb5c4fa6f14dac00ba77b248fa3064aaac2948964f43b59925d",
     "pfg2_forel001.mdl": "a338a829366ce004f896a529d5f2cf9e9031bf9c52c827d91f4cc544f2d2623a",
     "pfg2_forer001.mdl": "889acd615e74685153edfcb3dd2fb1856ea1871efddd8023eafcd4a4ee26fe8d",
     "pfg2_handl001.mdl": "d0cb0e73e9130c1bf5136e1a592774a4702a4e1006b9a4d70a22e8189848ab89",
     "pfg2_handr001.mdl": "2efa2b089515230558d228847291002e038dad27fe2c757285c24345adf49f87",
-    "pfg2_legl001.mdl": "137a7ee50a787337523d8f4399ae96819e01e4c851a3fdf9f7cad7c070c936a3",
-    "pfg2_legr001.mdl": "c83a96a151894237e445b57f3ff5ce62e42a474047010c8cb6f3d237ef340854",
-    "pfg2_neck001.mdl": "d83aee7f02695cc112dcef3c5d054959ed6f7a4f54fdac7cec7aaafc7b3cb0bd",
-    "pfg2_pelvis001.mdl": "3773cffabbee1d05aa7e512c6f957702da7da1ba8124d71cd118b728108dab26",
-    "pfg2_shinl001.mdl": "04b3228f83d340b382d913d3b0ea2a3ede2c96bfae59a24be27531f66eb2572a",
-    "pfg2_shinr001.mdl": "7dd818cc9a8ad2f07bd6586ef2789f8318fde2bd065c766ef04354dcc1efe6a1"
+    "pfg2_legl001.mdl": "60028afc775be530747970aeb2e27799079b0a2826db94d06578663082a717bd",
+    "pfg2_legr001.mdl": "92d91b33fdfee595f5f440d64d7e13baaa4daef1eb90b24e745ef70e31392db2",
+    "pfg2_neck001.mdl": "c9ddef9c7058a8473e01bb5a0b66d31bc53346a88e0a19edc684b2ddbdb790d3",
+    "pfg2_pelvis001.mdl": "cbc6fad7bc3cafcc34be6723e362ffc8dcefb8976d3a0cafcac7ba5c688ff938",
+    "pfg2_shinl001.mdl": "ca2595bb236234bcb17cc1f809827a8ba89f68cb69937b731b7a579f2a5d38f7",
+    "pfg2_shinr001.mdl": "5a4089c1c9eb2ddaeeccee6301fb8105463cbcf764b4a5f1e8c1be6b24b7c488"
    }
   },
   "animation": {
