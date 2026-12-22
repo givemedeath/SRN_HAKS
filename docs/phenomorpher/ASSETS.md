@@ -1,6 +1,8 @@
 # PhenoMorpher runtime file inventory
 
-This index lists all 948 selected runtime resources. The [full hash manifest](game-ready-assets.json) and [appearance table](../../srn_2da/appearance.2da) remain available as files; their large generated line diffs are suppressed so GitHub can display this PR. Contract 1.3.0 publishes the race bodies sized to canon lore and the c7 Human lock; the [release receipt](race-sizing/release-1.3.0.json) lists every changed resource with its 1.2.0 hash. Contract 1.6.0 publishes the c8 Human necks; its [release receipt](neck-c8/release-1.6.0.json) lists every changed resource with its 1.5.0 hash. Contract 1.7.0 puts the c8 neck on the other races; its [release receipt](race-necks/release-1.7.0.json) lists every changed resource with its 1.6.0 hash. Contract 1.10.0 moves the 11 robe coat overlays into srn_body. Contract 1.11.0 updates `srn_body/a_ba_custom.mdl` with the 15 pistol full-auto clips (`fire_pstt`).
+This index lists all 952 selected runtime resources for the [R23 Large body candidate](large-bodies-r23.md), including four new thigh normal maps. The [full hash manifest](game-ready-assets.json) and [appearance table](../../srn_2da/appearance.2da) remain available as files.
+
+Contract 1.3.0 publishes the race bodies sized to canon lore and the c7 Human lock; the [release receipt](race-sizing/release-1.3.0.json) lists every changed resource with its 1.2.0 hash. Contract 1.6.0 publishes the c8 Human necks; its [release receipt](neck-c8/release-1.6.0.json) lists every changed resource with its 1.5.0 hash. Contract 1.7.0 puts the c8 neck on the other races; its [release receipt](race-necks/release-1.7.0.json) lists every changed resource with its 1.6.0 hash. Contract 1.10.0 moves the 11 robe coat overlays into srn_body. Contract 1.11.0 updates `srn_body/a_ba_custom.mdl` with the 15 pistol full-auto clips (`fire_pstt`).
 
 Review the [race routing](../../srn_2da/racialtypes.2da), [phenotype routing](../../srn_2da/phenotype.2da), [table validation](table-validation.json) and [publication validation](publication-validation.json) separately.
 
@@ -695,10 +697,14 @@ Review the [race routing](../../srn_2da/racialtypes.2da), [phenotype routing](..
 | [srn_fa_h0.mdl](../../srn_body/srn_fa_h0.mdl) |
 | [srn_fa_h0_coat.mdl](../../srn_body/srn_fa_h0_coat.mdl) |
 
-## srn_body_tex (267 files)
+## srn_body_tex (271 files)
 
 | Resource |
 |---|
+| [l23f_legln.tga](../../srn_body_tex/l23f_legln.tga) |
+| [l23f_legrn.tga](../../srn_body_tex/l23f_legrn.tga) |
+| [l23m_legln.tga](../../srn_body_tex/l23m_legln.tga) |
+| [l23m_legrn.tga](../../srn_body_tex/l23m_legrn.tga) |
 | [p25lgflat_a.tga](../../srn_body_tex/p25lgflat_a.tga) |
 | [pfd2_bicepl001.mtr](../../srn_body_tex/pfd2_bicepl001.mtr) |
 | [pfd2_bicepr001.mtr](../../srn_body_tex/pfd2_bicepr001.mtr) |
