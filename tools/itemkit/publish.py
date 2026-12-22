@@ -74,7 +74,9 @@ GROUP_SIZE = 5                 # reviewer tags end in one digit 0-4 (sw<N>_m<i>)
 # "Fill sw1_/sw2_ rows" once the southern row was full). With all three full at 21 pairs (wave 10, 2026-12-11) new rows
 # go north of the inspection spot c.nss's Arrange() jumps a selected pair to (INSPECTION, the player behind them): 16 m
 # past the third row, two steps clear of the spot (parked reviewers stand still; only the selected pair walks, south
-# from the spot), then 12 m apart as before, inside the 80 m area. The inspection camera looks north over them (CAMERA), so a northern row starts outside its view.
+# from the spot), then 12 m apart as before. The inspection camera looks north over them (CAMERA), so a northern row
+# starts outside its view. With all six full at 91 pairs (wave 13, 2026-12-22) the area was widened eastward from 80 to
+# 160 m: every row runs on past x 75, no reviewer moved, and the new places are south of the camera or far outside its view.
 ROWS = ((5.0, 9.0), (15.0, 19.0), (27.0, 31.0), (47.0, 51.0), (59.0, 63.0), (71.0, 75.0))
 INSPECTION = ((10.8, 39.0), (13.2, 39.0), (12.0, 37.0))   # c.nss: the male, the female and the player
 # c.nss SetCameraFacing(90.0,5.5,65.0) from the player: 5.5 m back at 65 degrees, facing north; a spot is in view when it
@@ -103,7 +105,8 @@ def sha(data): return hashlib.sha256(data).hexdigest()
 
 
 def number_word(n):
-    require(0 <= n < 100, f'No word for {n}')
+    require(0 <= n < 1000, f'No word for {n}')
+    if n >= 100: return WORDS[n // 100] + ' hundred' + (' ' + number_word(n % 100) if n % 100 else '')
     if n < 20: return WORDS[n]
     tens, ones = divmod(n, 10)
     return TENS[tens - 2] + ('-' + WORDS[ones] if ones else '')
@@ -367,7 +370,8 @@ def pairs_include(groups):
 
 def plan_pairs(creatures, packages, area_width, area_height=None, obstacles=()):
     """New reviewer tags and positions: groups of up to five after the last group. Each group stands together in the
-    first row (ROWS order) with room for all of it, after that row's last reviewer. A row is skipped when it lies
+    first row (ROWS order) with room for all of it, after that row's last reviewer. A group no row takes whole is split:
+    its first pairs go where the most of them stand together, the rest likewise. A row is skipped when it lies
     past the area's far edge, or when any of the group's spots is within half a step of another object
     (`obstacles`: (x, y) of the area's placeables, doors, triggers, waypoints, stores and other creatures), or when it
     is in the inspection camera's view (CAMERA): an empty northern row starts past it."""
@@ -394,12 +398,15 @@ def plan_pairs(creatures, packages, area_width, area_height=None, obstacles=()):
         # sw1_ to sw9_, until wave 6 placed the tenth group, 2026-11-15). A tag stays within NWN's 32 characters.
         require(number <= 99, f'Reviewer group sw{number}_ is past what the module selector reads (sw1_ to sw99_)')
         group = packages[start:start + GROUP_SIZE]
-        row = next((r for r in ROWS if fits(r, len(group))), None)
-        require(row is not None, f'No room left in the comparison rows for {len(group)} reviewer pairs from {group[0].item}')
-        for index, package in enumerate(group):
-            pairs.append({'package': package, 'prefix': f'sw{number}_', 'index': index, 'x': free[row],
-                          'y': {'m': row[0], 'f': row[1]}})
-            free[row] += ROW_STEP
+        index = 0
+        while index < len(group):
+            size, row = next(((n, r) for n in range(len(group) - index, 0, -1) for r in ROWS if fits(r, n)), (0, None))
+            require(size, f'No room left in the comparison rows for {len(group) - index} reviewer pairs from {group[index].item}')
+            for index in range(index, index + size):
+                pairs.append({'package': group[index], 'prefix': f'sw{number}_', 'index': index, 'x': free[row],
+                              'y': {'m': row[0], 'f': row[1]}})
+                free[row] += ROW_STEP
+            index += 1
         number += 1
     return groups, pairs
 
@@ -449,7 +456,7 @@ def enter_script(text, pairs, total):
         kind = FIREARM_AMMO[p['package'].base_item]
         text, count = re.subn(r'(name=="[^"]+")(\) \{object ' + kind + '=)', lambda m: f'{m[1]}||name=="{p["package"].blueprint}"{m[2]}', text)
         require(count == 1, f'sw2_enter.nss: the line that hands out {kind} was not found once')
-    text, count = re.subn(r'SendMessageToPC\(pc,"[A-Za-z-]+ weapon/finish NPC pairs',
+    text, count = re.subn(r'SendMessageToPC\(pc,"[A-Za-z -]+ weapon/finish NPC pairs',
                           f'SendMessageToPC(pc,"{number_word(total).capitalize()} weapon/finish NPC pairs', text)
     require(count == 1, 'sw2_enter.nss: the pair-count message was not found once')
     return text
