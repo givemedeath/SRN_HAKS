@@ -507,7 +507,7 @@ Each item closure (blueprint, part models, icons, diffuse maps) matches the publ
 | `srn_weapon/sr4ec98e3a_7.uti` | sr4-yamaha-pulsar-4ec98e3ab9 | 743 | `241c44674e6d84161cbc6e48554992c02d9ebaebcda07056521428c604fe8408` |  | yes |
 | `srn_weapon/sr65882fcd_018.dds` | sr4-defiance-t-250-65882fcd83 | 5592560 | `e1a181e9b0bc6197cb4045d1802d6edb5a86b33318ee7629524b4a21f73176c0` |  | **NO** |
 | `srn_weapon/sr65882fcd_018.mtr` | sr4-defiance-t-250-65882fcd83 | 162 | `9194f876168a5da7cafc7333477f0eec117f21041fc25290fe63bc6ef9ef2b75` |  | **NO** |
-| `srn_weapon/sr65882fcd_018.tga` | sr4-defiance-t-250-65882fcd83 | 16777260 | `836dba64025e78b3b72ac520f539b9d739ad2f16d2f028fb48e092697ffd6ebb` |  | yes |
+| `srn_weapon/sr65882fcd_018.tga` | sr4-defiance-t-250-65882fcd83 | 4194348 | `9ca6c968ea7460524385477658150c99446802a7ef3d0f3c4d52d221cbc3157b` |  | yes |
 | `srn_weapon/sr65882fcd_018.txi` | sr4-defiance-t-250-65882fcd83 | 23 | `1d60fcf42113603d1f75b68dc967d997d6ee2b07d2010721ca6748ab7269c14b` |  | yes |
 | `srn_weapon/sr65882fcd_018_n.dds` | sr4-defiance-t-250-65882fcd83 | 1398256 | `00b3eb482b3fe760cc3ec99c98907ca82325affdd5b3abd9fbde93cefcc321f2` |  | **NO** |
 | `srn_weapon/sr65882fcd_018_r.dds` | sr4-defiance-t-250-65882fcd83 | 699192 | `aac44db90adb07c710c85859ac14d3403186ddf0d469ca16e1e01a029342e39f` |  | **NO** |

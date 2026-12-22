@@ -1586,7 +1586,10 @@ appearance 58 at the hook. The bulkhead door, tunnel vent stack and switchgear c
 in the first folder and saved with their rows. In the client, each folder's two doors were given transitions to each
 other and clicked through: the player came out in front of the other area's door both ways, in both folders.
 
-<!-- srn-size-exception {"path":"srn_t_common/ek_sb_power_n.dds","reason":"The power station's relief map at 4096, as its colour is (user, 2026-11-17: \"Yes, full 4K normals\"); 22,369,776 bytes, below GitHub's hard limit."} -->
+The power station's relief map shipped at 4096 under a size exception (user, 2026-11-17: "Yes, full 4K normals") until
+2026-12-22, when it went down to 2048 so the NWSync download build takes it under its 15 MiB file limit (user,
+2026-12-22: "Shrink them"). Its top mipmap level was dropped and every smaller level kept byte for byte: 5,592,560
+bytes, the same ATI2 format; the colour map stays at 4096.
 
 ## Shiawase Barrens props (`srn_placeable`, `srn_2da`; 2026-11-18)
 
@@ -3452,10 +3455,13 @@ generation, fitting, texturing and validation. The exact payload bytes are publi
 in `srn_weapon`; hashes and the user's approval statements are in
 `docs/items/approved-weapons-v1.json`. `srn_2da/baseitems.2da` only extends the F7
 appearance-picker `MaxRange` (65 to 77). The Defiance's 2048 px diffuse carries its
-reflection mask in an alpha channel, which puts the uncompressed TGA just over the
-size limit:
+reflection mask in an alpha channel, which put the uncompressed TGA just over the
+size limit.
 
-<!-- srn-size-exception {"path":"srn_weapon/sr65882fcd_018.tga","reason":"Defiance T-250 diffuse with its reflection mask in alpha: the approved itemkit package's 2048 px RGBA TGA, 16,777,260 bytes, below GitHub's hard limit."} -->
+Until 2026-12-22 that TGA shipped at 2048 px under a size exception. It is now 1024 px, resampled (Lanczos) with its
+alpha reflection mask, 4,194,348 bytes, so the NWSync download build takes it under its 15 MiB file limit (user,
+2026-12-22: "Shrink them"). The approved package's 2048 px hash stays in `docs/items/approved-weapons-v1.json` as
+`approvedSourceSha256`.
 
 The same change turns the published Ares
 Predator IV, Colt L36 and Ingram Smartgun X models rigidly upright; nothing else of
