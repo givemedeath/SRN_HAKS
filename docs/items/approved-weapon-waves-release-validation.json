@@ -3,13 +3,13 @@
   "status": "passed",
   "kind": "normal-weapon-release-validation",
   "date": "2026-11-03",
-  "updated": "2026-12-17",
-  "weaponDesigns": 80,
-  "blueprints": 82,
-  "weaponResources": 870,
-  "publicationPins": 631,
-  "modelsDecoded": 212,
-  "imagesChecked": 293,
+  "updated": "2026-12-22",
+  "weaponDesigns": 90,
+  "blueprints": 92,
+  "weaponResources": 910,
+  "publicationPins": 671,
+  "modelsDecoded": 222,
+  "imagesChecked": 313,
   "textureDependenciesResolved": true,
   "normalReleasePacks": [
     "srn_weapon",
@@ -18,14 +18,14 @@
   "builtArchives": [
     {
       "archive": "srn_weapon.hak",
-      "resources": 870,
-      "sha256": "369482151b26a4211455057c1c53e857b08b0331e970659b0260e430853bb466",
+      "resources": 910,
+      "sha256": "8cb1bf71de03bfe7b6c804c2e21ffe37ad2bf256b5fc34a2511a53e4a9e000a3",
       "exactPayload": true
     },
     {
       "archive": "srn_2da.hak",
       "resources": 38,
-      "sha256": "8cbb25505e6d2d8e7205e873bad5a12e1fbc94735574ccb07cbbeffa4eda3b9e",
+      "sha256": "304bf933d8cc4c830cd3a64fe807dc7eca2efea53cf7ce58867da49941cb771b",
       "exactPayload": true
     },
     {
@@ -42,8 +42,8 @@
     },
     {
       "archive": "sw_weapon_w2.mod",
-      "resources": 196,
-      "sha256": "da3a4ac5d07ed10368863ba4c5448c68c4b60b432504b78d407f369a3f4a1633",
+      "resources": 216,
+      "sha256": "607a662cac7723e34e521a361cb2a8b5ae996a520650fb5727c308b6815e5039",
       "exactPayload": true
     }
   ],
@@ -599,6 +599,72 @@
         "sw21_f4",
         "sw22_m0",
         "sw22_f0"
+      ],
+      "note": "Published with tools.itemkit.publish. The new comparison reviewers were not run in that module's client."
+    },
+    {
+      "date": "2026-12-22",
+      "items": [
+        "sr4-ares-crusader-1b337dec14",
+        "sr4-colt-government-2066-6ced0ebb54",
+        "sr4-remington-roomsweeper-36dd607045",
+        "sr4-raecor-sting-b11b14524b"
+      ],
+      "payloadsByteIdenticalToNativePackages": false,
+      "firingEffectModels": [
+        "wbwsl_b_031.mdl",
+        "wbwsl_b_032.mdl",
+        "wbwsl_b_033.mdl",
+        "wbwsl_b_064.mdl"
+      ],
+      "rebuiltArchivesPayloadExact": true,
+      "baseitemTableChanged": false,
+      "comparisonReviewers": [
+        "sw23_m0",
+        "sw23_f0",
+        "sw23_m1",
+        "sw23_f1",
+        "sw23_m2",
+        "sw23_f2",
+        "sw23_m3",
+        "sw23_f3"
+      ],
+      "note": "Published with tools.itemkit.publish. The new comparison reviewers were not run in that module's client."
+    },
+    {
+      "date": "2026-12-22",
+      "items": [
+        "sr4-fichetti-tiffani-needler-9558738af0",
+        "sr4-walther-palm-pistol-f4b100c8c1",
+        "sr4-cavalier-deputy-738a980837",
+        "sr4-browning-ultra-power-95d4d723da",
+        "sr4-hk-urban-fighter-e224caf1ac",
+        "sr4-yamaha-sakura-fubuki-712dfc7818"
+      ],
+      "payloadsByteIdenticalToNativePackages": false,
+      "firingEffectModels": [
+        "wbwsl_b_029.mdl",
+        "wbwsl_b_035.mdl",
+        "wbwsl_b_036.mdl",
+        "wbwsl_b_037.mdl",
+        "wbwsl_b_038.mdl",
+        "wbwsl_b_039.mdl"
+      ],
+      "rebuiltArchivesPayloadExact": true,
+      "baseitemTableChanged": false,
+      "comparisonReviewers": [
+        "sw24_m0",
+        "sw24_f0",
+        "sw24_m1",
+        "sw24_f1",
+        "sw24_m2",
+        "sw24_f2",
+        "sw24_m3",
+        "sw24_f3",
+        "sw24_m4",
+        "sw24_f4",
+        "sw25_m0",
+        "sw25_f0"
       ],
       "note": "Published with tools.itemkit.publish. The new comparison reviewers were not run in that module's client."
     }
