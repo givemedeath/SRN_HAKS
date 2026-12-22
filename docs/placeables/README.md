@@ -28,6 +28,18 @@ with no blueprint in that module were named from their labels and from a picture
 A blueprint is named as its model, with `_` for `-`; `mdrn_<row>` where that name is the game's, envkit's or another
 row's.
 
+## Walkmeshes changed since the import
+
+A placeable's `.pwk` keeps people out of it, and the engine's own sight test stops at one that stands up from the ground. The
+imported cars have flat ones, so a runner can shoot over a car. Three junked cars, rows 1225 (`car_sm_r`), 1227 (`car_blk_dmg`)
+and 6019 (`jr_car_blk_dmg`), had their whole model instead, so nobody could shoot over a wreck 1.3 metres high. Theirs is now the
+outline of the old walkmesh seen from above, flat on the ground (user, 2026-12-22: "Yes, fix the wrecks"). It fills the same
+box to a tenth of a millimetre. Models, names and rows are as they were. `docs/imports/mdrnee_placeable-manifest.json` keeps the
+hashes of the files as imported.
+
+On the pinned server (8193.37.17) `LineOfSightObject` was blocked past all three before and is clear now, and people sent across
+them walk around them. Row 6022 (`jr_car_sm_r`) still has the old kind.
+
 ## The categories
 
 Nine branches, Shadowrun City (envkit's, with city pieces added), Furniture, Interior, Technology, Containers,
