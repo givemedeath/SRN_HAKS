@@ -221,6 +221,25 @@ class TautTest(unittest.TestCase):
         self.assertIsNone(tailor.outline(np.array([[1.0, 0.0], [2.0, 0.0], [2.0, 1.0], [1.0, 1.0]]), np.array([[1.0, 0.0]])))  # round nothing: no outline
 
 
+class GearMotionTest(unittest.TestCase):
+    def test_a_belt_parts_skin_is_read_with_its_weights(self):
+        import tempfile
+        from pathlib import Path
+        from tools.tailorkit import gear_motion
+        text = ('newmodel m\nbeginmodelgeom m\nnode dummy m\n  parent NULL\nendnode\nnode skin s\n  parent m\n  verts 3\n    0 0 0\n    1 0 0\n    0 1 0\n'
+                '  faces 1\n    0 1 2 1 0 1 2 0\n  weights 3\n    pelvis_g 1.0\n    pelvis_g 0.5 lthigh_g 0.5\n    lthigh_g 1.0\nendnode\nendmodelgeom m\ndonemodel m\n')
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / 'm.mdl'
+            path.write_text(text, encoding='cp1252')
+            v, f, weights = gear_motion.skin(path)
+            self.assertEqual((v.shape, f.tolist()), ((3, 3), [[0, 1, 2]]))
+            np.testing.assert_allclose(weights['pelvis_g'], [1.0, 0.5, 0.0])
+            np.testing.assert_allclose(weights['lthigh_g'], [0.0, 0.5, 1.0])
+            path.write_text(text.replace('node skin s', 'node trimesh s'), encoding='cp1252')
+            with self.assertRaises(ValueError):
+                gear_motion.skin(path)
+
+
 class GearTest(unittest.TestCase):
     BONES = {'belt_g': _frame(0, 0, 1.2), 'lthigh_g': _frame(-0.1, 0, 1.0), 'lshin_g': _frame(-0.1, 0, 0.54), 'rthigh_g': _frame(0.1, 0, 1.0)}
     LEGS = {'r': {'hip': np.array([0.1, 0.0, 1.0]), 'knee': np.array([0.1, 0.0, 0.54])}}
@@ -262,7 +281,8 @@ class GearTest(unittest.TestCase):
         self.assertTrue((weights[self._of(made, 'holster', 'pistol', 'band'), right] == 1.0).all())
         cloth = self._of(made, 'cloth')
         high, low = cloth[v[cloth, 2] > 1.15], cloth[v[cloth, 2] < 0.75]
-        self.assertTrue((weights[cloth[v[cloth, 2] > 1.0 + gear.HANG[0]], pelvis] == 1.0).all())  # over the hips, the hips alone: no thigh draws it into them
+        self.assertTrue((weights[cloth[v[cloth, 2] > 1.0 + gear.HANG[0] * 0.46], pelvis] == 1.0).all())  # at the belt, the hips alone
+        self.assertTrue((weights[cloth[v[cloth, 2] < 1.0 - gear.HANG[1] * 0.46], left] == 1.0).all())  # under the joint, the thigh alone
         self.assertTrue((weights[low, left] == 1.0).all())
         self.assertTrue((weights[cloth][:, [torso, right]] == 0.0).all())
         drop = self._of(made, 'webbing')

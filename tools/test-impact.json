@@ -6190,6 +6190,19 @@
       "tools/tailorkit/tailor.py",
       "tools/tailorkit/utility.py"
     ],
+    "tools/tailorkit/gear_motion.py": [
+      "tools/armorkit/__init__.py",
+      "tools/armorkit/lanyard.py",
+      "tools/armorkit/measure.py",
+      "tools/armorkit/registry.py",
+      "tools/armorkit/robe.py",
+      "tools/armorkit/seams.py",
+      "tools/phenomorpher/phenomorpher/engine/__init__.py",
+      "tools/phenomorpher/phenomorpher/engine/native_motion.py",
+      "tools/tailorkit/gear.py",
+      "tools/tailorkit/tailor.py",
+      "tools/tailorkit/utility.py"
+    ],
     "tools/tailorkit/jacket.py": [
       "tools/armorkit/__init__.py",
       "tools/armorkit/export.py",
@@ -6207,7 +6220,10 @@
       "tools/tailorkit/seated.py",
       "tools/tailorkit/tailor.py"
     ],
-    "tools/tailorkit/motif.py": [],
+    "tools/tailorkit/motif.py": [
+      "tools/armorkit/__init__.py",
+      "tools/armorkit/texture.py"
+    ],
     "tools/tailorkit/puffer.py": [
       "tools/tailorkit/trim.py"
     ],
@@ -6293,6 +6309,7 @@
       "tools/tailorkit/__init__.py",
       "tools/tailorkit/design.py",
       "tools/tailorkit/gear.py",
+      "tools/tailorkit/gear_motion.py",
       "tools/tailorkit/jacket.py",
       "tools/tailorkit/motif.py",
       "tools/tailorkit/tailor.py",
@@ -7471,6 +7488,9 @@
       "srn_robe"
     ],
     "tools/tailorkit/coat_production.py": [
+      "srn_body"
+    ],
+    "tools/tailorkit/gear_motion.py": [
       "srn_body"
     ],
     "tools/tailorkit/test_jacket.py": [

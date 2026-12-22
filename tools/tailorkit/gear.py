@@ -92,9 +92,11 @@ def _sheet(build, outer, ways, thick, role):
     build.add_faces(np.asarray(faces, int), role)
 
 
-HANG = (0.01, 0.35)  # the hip cloth's and the sash's weights: metres over the left hip's joint down to which they ride the pelvis alone, and the share of the
-# thigh below it by which they ride the thigh alone. Weighted as an apron's skirt (`bib.weights`), a third of the cloth over the hips rode the two thighs, and
-# the Human female's hips stood through it standing and walking, though clear of it by a centimetre at rest (client and measured, 2026-12-22)
+HANG = (0.17, 0.13)  # the hip cloth's and the sash's weights, shares of the thigh's length: over the left hip's joint down to which they ride the hips alone,
+# and under it from which they ride the thigh alone (8 and 6 cm on the Humans). Weighted as an apron's skirt (`bib.weights`), the Human female's hips stood
+# through the cloth standing, though clear of it by a centimetre at rest; riding the hips down to the joint, her thigh stood 6 cm through it running. Of
+# nine ways of sharing it read through her and the Human male's standing, walking and running (`gear_motion`), this alone kept all of the trousers
+# under the cloth (client and measured, 2026-12-22)
 NOTCH = 0.004  # metres a hung cloth's point may lie inside the middle of its two neighbours across, or inside the point over it
 
 
@@ -229,7 +231,7 @@ def made(bones, worn, thigh, legs, pieces=PIECES):
 
 def weights(v, f, roles, marks, bones):
     """(vertices, `BONES`) each point's weights: the pouches and their strap on the chest; the hip cloth and the sash
-    on the pelvis over the hips and on the left thigh below its joint (`HANG`); the holster, its pistol and its straps
+    on the hips at the belt, passed to the left thigh about its joint (`HANG`); the holster, its pistol and its straps
     on the right thigh, the strap down from the belt passing from the pelvis to it."""
     v, f, roles = np.asarray(v, float), np.asarray(f, int), np.asarray(roles)
     out = np.zeros((len(v), len(BONES)))
@@ -238,7 +240,7 @@ def weights(v, f, roles, marks, bones):
     hung = of('cloth', 'sash')
     if hung.any():  # on the hips down to the left hip's joint, then passed to the left thigh (`HANG`)
         hip, knee = float(np.asarray(bones['lthigh_g'])[2, 3]), float(np.asarray(bones['lshin_g'])[2, 3])
-        share = _smooth(hip + HANG[0], hip - HANG[1] * (hip - knee), v[hung, 2])
+        share = _smooth(hip + HANG[0] * (hip - knee), hip - HANG[1] * (hip - knee), v[hung, 2])
         out[hung, BONES.index('pelvis_g')] = 1.0 - share
         out[hung, BONES.index('lthigh_g')] = share
     out[of('holster', 'pistol', 'band'), BONES.index('rthigh_g')] = 1.0
