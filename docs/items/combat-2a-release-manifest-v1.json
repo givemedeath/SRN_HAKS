@@ -10,7 +10,7 @@
     "projectileTarget": "sling (SR_NWN decisions D376-D378)"
   },
   "authorities": {
-    "docs/items/approved-weapons-v1.json": "1715efad24d8a52862018c75521356fa9211ad0e608331236301864fc5a691c9",
+    "docs/items/approved-weapons-v1.json": "8f4c7846c1a4309ff16eb021aa32ecb30e1555827683530de134de4ed2be1ba9",
     "docs/items/approved-weapon-waves-release-validation.json": "2c4f1a9e8a48c4cd52f0fa72b6a5d4ffd7c27be5c276746e6d7f63ae2dfd0a77",
     "docs/items/firearm-grip-standard-v1.json": "e9fb2841225d3903fa01d4017875d2ddc87bac100a56be67ca54ced37ef79cd2",
     "docs/items/weapon-grip-standard-v1.json": "8d30d19ec7beb24ffc91946f1462148bce729becb391703815dcdc4b6a52f988",
