@@ -406,6 +406,10 @@ The CPU PNG writer performs the sole linear-to-sRGB conversion. Ordinary diffuse
 materials consume those PNG/TGA maps as sRGB textures.
 Review matched clay, lit diffuse and unlit diffuse views using the actual runtime
 texture. Keep all renders at four threads and retain elapsed times.
+For firearms, also look at every clay straight down the barrel, before it goes to
+the reviewer, and count the bores against the detail reference. Side views hide a
+muzzle generated twice across its width: wave 13's Sakura Fubuki had 2x4 bores for
+four and the Walther Palm Pistol 2x3 for two, found only after texturing.
 Render inventory parts with one assembly camera, matching stock multipart icons.
 Use the native length axis as camera up for icons, and check each alpha footprint
 and the assembled icon; a numerical render success cannot detect a cropped part.
