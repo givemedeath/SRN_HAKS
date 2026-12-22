@@ -34,7 +34,7 @@ its corners are rounded to (one and a half times its thickness where left out; 0
 its start (a ring). Cable, conduit, handrails and hoops are pipes. The front elevation paints it all round, the paint
 running from its middle to its edges and back again behind. One the drawing does not show, or shows behind something
 else, states `"paint": [left, top, right, bottom]`, a stretch of pipe drawn elsewhere on the front elevation, which is
-laid along it instead.
+laid along it by its longer side instead.
 
 `sides` is how many flats a round thing or a pipe is made of. `plain` and `rear` mean what they mean on a box. A turned
 solid takes neither but that one `rear`, and `"plain": true` on a pipe that runs behind something paints it in its own
@@ -434,7 +434,9 @@ def along(spec, block, drawings, wide, high):
     points = middle[None] + 0.85 * radius * (np.cos(angle)[:, None, None] * one[None] + np.sin(angle)[:, None, None] * two[None])
     if 'paint' in block:
         left, top, right, bottom = block['paint']; round_ = 0.5 + 0.425 * np.sin(angle)
-        colour = drawings['front'].read(*np.meshgrid(left + (np.arange(wide) + 0.5) / wide * (right - left), top + round_ * (bottom - top)))
+        run = (np.arange(wide) + 0.5) / wide  # a stretch drawn upright is read down, along the pipe and not across it (the cable conduit, 2026-12-22)
+        colour = drawings['front'].read(*(np.meshgrid(left + run * (right - left), top + round_ * (bottom - top)) if (right - left) * length >= (bottom - top) * height
+                                          else np.meshgrid(top + run * (bottom - top), left + round_ * (right - left))[::-1]))
         across, down = np.meshgrid(np.linspace(left, right, 50), np.linspace(top, bottom, 20)); return colour, None, float(drawings['front'].off(across, down).mean())
     whole = (length / 2, -length / 2, depth / 2, -depth / 2, 0.0, height); fit = lambda way, points_: np.moveaxis(seen(way, points_, whole), -1, 0)
     colour = drawings['front'].read(*fit('front', points))

@@ -8106,6 +8106,183 @@
    "added": "2026-12-21",
    "blueprint": "ek_bk_stpipebu",
    "category": 215
+  },
+  {
+   "row": 23311,
+   "model": "ek_bk_cicerami",
+   "label": "[envkit]Casquilho Imports, Ceramic Pots",
+   "pack": "srn_envprop",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/blocks-game.json",
+   "provenance": "Round, angled and piped props built in code (`srn_envprop`, `srn_2da`; 2026-12-21)",
+   "added": "2026-12-22",
+   "blueprint": "ek_bk_cicerami",
+   "category": 218
+  },
+  {
+   "row": 23312,
+   "model": "ek_bk_ktcerami",
+   "label": "[envkit]Koshari Trading House, Ceramic Vessels",
+   "pack": "srn_envprop",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/blocks-game.json",
+   "provenance": "Round, angled and piped props built in code (`srn_envprop`, `srn_2da`; 2026-12-21)",
+   "added": "2026-12-22",
+   "blueprint": "ek_bk_ktcerami",
+   "category": 218
+  },
+  {
+   "row": 23313,
+   "model": "ek_bk_gwbrazie",
+   "label": "[envkit]Ghostwalker Compound, Brazier",
+   "pack": "srn_envprop",
+   "cast": "ek_bk_gwbrazie_l0",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/blocks-game.json",
+   "provenance": "Round, angled and piped props built in code (`srn_envprop`, `srn_2da`; 2026-12-21)",
+   "added": "2026-12-22",
+   "blueprint": "ek_bk_gwbrazie",
+   "category": 209
+  },
+  {
+   "row": 23314,
+   "model": "ek_bk_cafuelta",
+   "label": "[envkit]Centennial Airport, Fuel Tank",
+   "pack": "srn_envprop",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/blocks-game.json",
+   "provenance": "Round, angled and piped props built in code (`srn_envprop`, `srn_2da`; 2026-12-21)",
+   "added": "2026-12-22",
+   "blueprint": "ek_bk_cafuelta",
+   "category": 215
+  },
+  {
+   "row": 23315,
+   "model": "ek_bk_sdgasrac",
+   "label": "[envkit]Street Doc, Gas Cylinder Rack",
+   "pack": "srn_envprop",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/blocks-game.json",
+   "provenance": "Round, angled and piped props built in code (`srn_envprop`, `srn_2da`; 2026-12-21)",
+   "added": "2026-12-22",
+   "blueprint": "ek_bk_sdgasrac",
+   "category": 218
+  },
+  {
+   "row": 23316,
+   "model": "ek_bk_zdmaptab",
+   "label": "[envkit]ZDF Command, Map Table",
+   "pack": "srn_envprop",
+   "lights": {
+    "lit": "ek_bk_zdmaptab",
+    "out": "ek_bk_zdmaptab_o",
+    "glow": "ek_bk_zdmaptab_i"
+   },
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/blocks-game.json",
+   "provenance": "Round, angled and piped props built in code (`srn_envprop`, `srn_2da`; 2026-12-21)",
+   "added": "2026-12-22",
+   "blueprint": "ek_bk_zdmaptab",
+   "category": 218
+  },
+  {
+   "row": 23317,
+   "model": "ek_bk_wtdronep",
+   "label": "[envkit]Wuxing Terminal, Drone Pad",
+   "pack": "srn_envprop",
+   "lights": {
+    "lit": "ek_bk_wtdronep",
+    "out": "ek_bk_wtdronep_o",
+    "glow": "ek_bk_wtdronep_i"
+   },
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/blocks-game.json",
+   "provenance": "Round, angled and piped props built in code (`srn_envprop`, `srn_2da`; 2026-12-21)",
+   "added": "2026-12-22",
+   "blueprint": "ek_bk_wtdronep",
+   "category": 214
+  },
+  {
+   "row": 23318,
+   "model": "ek_bk_oceventt",
+   "label": "[envkit]Olympics Complex, Event Tent",
+   "pack": "srn_envprop",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/blocks-game.json",
+   "provenance": "Round, angled and piped props built in code (`srn_envprop`, `srn_2da`; 2026-12-21)",
+   "added": "2026-12-22",
+   "blueprint": "ek_bk_oceventt",
+   "category": 217
+  },
+  {
+   "row": 23319,
+   "model": "ek_bk_dnlegacy",
+   "label": "[envkit]Denver Nexus, Legacy Console",
+   "pack": "srn_envprop",
+   "lights": {
+    "lit": "ek_bk_dnlegacy",
+    "out": "ek_bk_dnlegacy_o",
+    "glow": "ek_bk_dnlegacy_i"
+   },
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/blocks-game.json",
+   "provenance": "Round, angled and piped props built in code (`srn_envprop`, `srn_2da`; 2026-12-21)",
+   "added": "2026-12-22",
+   "blueprint": "ek_bk_dnlegacy",
+   "category": 214
+  },
+  {
+   "row": 23320,
+   "model": "ek_bk_rncablec",
+   "label": "[envkit]Renraku Node, Cable Conduit",
+   "pack": "srn_envprop",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/blocks-game.json",
+   "provenance": "Round, angled and piped props built in code (`srn_envprop`, `srn_2da`; 2026-12-21)",
+   "added": "2026-12-22",
+   "blueprint": "ek_bk_rncablec",
+   "category": 215
+  },
+  {
+   "row": 23321,
+   "model": "ek_bk_pcholdin",
+   "label": "[envkit]PCC Customs, Holding Barrier",
+   "pack": "srn_envprop",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/blocks-game.json",
+   "provenance": "Round, angled and piped props built in code (`srn_envprop`, `srn_2da`; 2026-12-21)",
+   "added": "2026-12-22",
+   "blueprint": "ek_bk_pcholdin",
+   "category": 211
+  },
+  {
+   "row": 23322,
+   "model": "ek_bk_uscrowdb",
+   "label": "[envkit]Union Station, Crowd Barrier",
+   "pack": "srn_envprop",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/blocks-game.json",
+   "provenance": "Round, angled and piped props built in code (`srn_envprop`, `srn_2da`; 2026-12-21)",
+   "added": "2026-12-22",
+   "blueprint": "ek_bk_uscrowdb",
+   "category": 211
+  },
+  {
+   "row": 23323,
+   "model": "ek_bk_dntermin",
+   "label": "[envkit]Denver Nexus, Terminal Kiosk",
+   "pack": "srn_envprop",
+   "lights": {
+    "lit": "ek_bk_dntermin",
+    "out": "ek_bk_dntermin_o",
+    "glow": "ek_bk_dntermin_i"
+   },
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/blocks-game.json",
+   "provenance": "Round, angled and piped props built in code (`srn_envprop`, `srn_2da`; 2026-12-21)",
+   "added": "2026-12-22",
+   "blueprint": "ek_bk_dntermin",
+   "category": 214
   }
  ],
  "tileGroups": [

@@ -1,0 +1,8 @@
+renderhint NormalAndSpecMapped
+
+texture0 ek_bk_sdgasrac
+texture1 ek_bk_sdgasrac_n
+texture2 ek_bk_sdgasrac_s
+texture3 ek_bk_sdgasrac_r
+texture4 null
+texture5 null

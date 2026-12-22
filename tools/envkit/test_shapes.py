@@ -112,6 +112,9 @@ class ShapesTests(unittest.TestCase):
         for eye in ((0, 3), (0, -3)):  # behind, the pipe is where it stands: red is at +x from either side
             self.assertEqual([made.look((x, eye[1], z), (x, 0.0, z)) for x, z in ((5 / 12, 0.4), (0, 11 / 12), (-5 / 12, 0.4))], ['red', 'green', 'blue'])
         made = Painted(prop({**hoop, 'paint': [0.2, 0.02, 0.8, 0.14]}), front=front); self.assertEqual(made.look((5 / 12, 3, 0.4), (5 / 12, 0, 0.4)), 'green')  # its paint from elsewhere on the drawing
+        upright = Image.new('RGB', (700, 700), 'white'); draw = ImageDraw.Draw(upright); draw.rectangle([50, 50, 649, 649], fill=RED); draw.rectangle([550, 50, 649, 349], fill=YELLOW); draw.rectangle([550, 350, 649, 649], fill=GREEN)
+        made = Painted(prop({'pipe': [[0.1, 0.5, 0.5], [0.9, 0.5, 0.5]], 'thick': 0.1, 'paint': [0.84, 0, 1, 1]}), front=upright)  # a stretch drawn upright is laid along the pipe too, its top at the start
+        self.assertEqual([made.look((x, 3, 0.5), (x, 0, 0.5)) for x in (0.3, -0.3)], ['yellow', 'green'])
         with self.assertRaisesRegex(ValueError, 'block 0 lies'):
             Painted(prop({'pipe': [[0.3, 0.5, 0.5], [0.7, 0.5, 0.5]], 'thick': 0.1}), front=front)  # drawn nowhere
         self.assertAlmostEqual(blocks.stands(prop(hoop))[0], 1.0, delta=0.01)
