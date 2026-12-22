@@ -1,0 +1,80 @@
+{
+ "kind": "srn-armorkit-look",
+ "model": "gang-angels",
+ "reference": "FRFZ Denver ganger outfits concept sheet (lore accurate), panel 03 Aurora Angels Rider / 04 Aurora Angels Decker (SRN_Concept_Art/Metahumans/Clothing/10_outfits_ganger_lore_accurate_01.png). The rows are picks by eye against the sheet (Claude, 2026-12-22), revised in the client on the Human bodies: everything a near black (cloth row 23) but the gang's pink: the hoodie's bands (the second cloth, row 144), the trousers' stripes (the second metal, metal row 144) and the sneakers' stripes and laces (row 144), all lit pink; the zip and the chain steel.",
+ "colours": {
+  "cloth1": 23,
+  "cloth2": 23,
+  "leather1": 23,
+  "leather2": 23,
+  "metal1": 4,
+  "metal2": 144
+ },
+ "partColours": {
+  "chest": {
+   "cloth1": 23,
+   "cloth2": 144,
+   "leather1": 23,
+   "leather2": 23,
+   "metal1": 4
+  },
+  "bicep": {
+   "cloth1": 23,
+   "cloth2": 144,
+   "leather1": 23
+  },
+  "forearm": {
+   "cloth1": 23,
+   "cloth2": 144,
+   "leather1": 23
+  },
+  "pelvis": {
+   "cloth2": 23,
+   "cloth1": 23,
+   "leather1": 23,
+   "metal1": 4,
+   "metal2": 144
+  },
+  "thigh": {
+   "cloth2": 23,
+   "metal1": 4,
+   "metal2": 144
+  },
+  "shin": {
+   "cloth2": 23,
+   "metal2": 144
+  },
+  "foot": {
+   "leather1": 23,
+   "leather2": 23,
+   "cloth1": 144,
+   "cloth2": 23,
+   "metal1": 4
+  },
+  "belt": {
+   "leather1": 23,
+   "cloth2": 23,
+   "metal1": 4
+  }
+ },
+ "blueprints": [
+  {
+   "resref": "srn_gang_angels",
+   "name": "Aurora Angels Ganger's Outfit",
+   "parts": {
+    "neck": 1,
+    "chest": 7020,
+    "belt": 7020,
+    "pelvis": 7020,
+    "robe": 0,
+    "shoulder": 0,
+    "bicep": 7020,
+    "forearm": 7020,
+    "hand": 1,
+    "thigh": 7020,
+    "shin": 7020,
+    "foot": 7020
+   }
+  }
+ ]
+}

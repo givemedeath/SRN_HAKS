@@ -1,0 +1,69 @@
+{
+ "schemaVersion": 1,
+ "kind": "srn-tailorkit-design",
+ "model": "security",
+ "number": 4070,
+ "sheet": {
+  "name": "FRFZ workwear outfits concept sheet",
+  "panel": "09 Neighborhood Security (Private Security / Community)",
+  "file": "SRN_Concept_Art/Metahumans/Clothing/10_outfits_workwear_01.png",
+  "sha256": "8a5a292a8ae9b5528ff3acd51a79612682cea7780f5020e0dcf310c8cb9b51cd",
+  "note": "Read by Claude on 2026-12-22 and built ahead of the user's review of the draft, at the user's word the same day (\"generate as many outfits for human male and female as you can\"). The number 4070 is Claude's proposal. Built on the two Human bodies only; its look awaits the user."
+ },
+ "look": "docs/armorkit/looks/security.json",
+ "wear": 0.3,
+ "notes": [
+  "Shirt: a black uniform shirt, tucked in, long sleeves closed in buttoned cuffs, a collar, a buttoned front, a flapped pocket on each side of the chest, a name tape over the wearer's right one and a metal shield pinned over the left; a patch on each shoulder. The sheet's zipped jacket, its hood, radio and COMMUNITY SECURITY mark are left out.",
+  "Trousers: black uniform trousers with cargo pockets. Boots: black work boots.",
+  "Belt: a black leather belt, a piece of its own on the belt slot; the sheet's duty belt, baton and pouches are left out (only a plain belt is built without an apron).",
+  "Cap: the work cap, black. Hands bare; the sheet's gloves are left out."
+ ],
+ "garments": {
+  "shirt": {
+   "kind": "uniform shirt",
+   "sleeve": {
+    "to": 1.0,
+    "end": "long"
+   },
+   "collar": true,
+   "placket": true,
+   "zip": false,
+   "pocket": "both",
+   "hood": false,
+   "neck": "buttoned",
+   "stripe": null,
+   "patch": "both",
+   "name": true,
+   "badge": true,
+   "vest": "none"
+  },
+  "forearms": {
+   "kind": "shirt sleeves",
+   "cuff": "buttoned",
+   "band": false
+  },
+  "hands": {
+   "kind": "bare"
+  },
+  "trousers": {
+   "kind": "uniform trousers",
+   "cargo": true,
+   "bands": false,
+   "knee_pads": false,
+   "check": false
+  },
+  "feet": {
+   "kind": "work boots"
+  },
+  "apron": null,
+  "belt": {
+   "kind": "leather belt",
+   "pieces": []
+  },
+  "neck": {
+   "kind": "work cap"
+  },
+  "robe": []
+ },
+ "variants": []
+}

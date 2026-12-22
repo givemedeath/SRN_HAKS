@@ -1,0 +1,72 @@
+{
+ "kind": "srn-armorkit-look",
+ "model": "line-cook",
+ "reference": "FRFZ service outfits concept sheet, panel 03 Line Cook (Kitchen) (SRN_Concept_Art/Metahumans/Clothing/10_outfits_service_01.png). The rows are picks by eye against the sheet (Claude, 2026-12-22), revised in the client on the Human bodies: the jacket white (cloth row 20); the trousers' check on the same neutral row, its dark threads near black; the apron a black canvas (the belt part's first cloth, row 23), the belt black, the towel white; the boots black.",
+ "colours": {
+  "cloth1": 20,
+  "cloth2": 20,
+  "leather1": 23,
+  "leather2": 23,
+  "metal1": 4,
+  "metal2": 4
+ },
+ "partColours": {
+  "chest": {
+   "cloth1": 20,
+   "leather1": 20,
+   "metal1": 4
+  },
+  "bicep": {
+   "cloth1": 20,
+   "leather1": 20
+  },
+  "pelvis": {
+   "cloth2": 20,
+   "cloth1": 23,
+   "leather1": 20,
+   "metal1": 2
+  },
+  "thigh": {
+   "cloth2": 20,
+   "metal1": 2
+  },
+  "shin": {
+   "cloth2": 20
+  },
+  "foot": {
+   "leather1": 23,
+   "leather2": 23,
+   "cloth1": 23,
+   "cloth2": 23,
+   "metal1": 2
+  },
+  "belt": {
+   "cloth1": 23,
+   "cloth2": 20,
+   "leather1": 23,
+   "leather2": 20,
+   "metal1": 4,
+   "metal2": 4
+  }
+ },
+ "blueprints": [
+  {
+   "resref": "srn_line_cook",
+   "name": "Line Cook's Outfit",
+   "parts": {
+    "neck": 1,
+    "chest": 4120,
+    "belt": 4120,
+    "pelvis": 4120,
+    "robe": 0,
+    "shoulder": 0,
+    "bicep": 4120,
+    "forearm": 1,
+    "hand": 1,
+    "thigh": 4120,
+    "shin": 4120,
+    "foot": 4120
+   }
+  }
+ ]
+}

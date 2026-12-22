@@ -1,0 +1,70 @@
+{
+ "schemaVersion": 1,
+ "kind": "srn-tailorkit-design",
+ "model": "utility-tech",
+ "number": 4100,
+ "sheet": {
+  "name": "FRFZ workwear outfits concept sheet",
+  "panel": "04 Utility Tech (Infrastructure / Repair)",
+  "file": "SRN_Concept_Art/Metahumans/Clothing/10_outfits_workwear_01.png",
+  "sha256": "8a5a292a8ae9b5528ff3acd51a79612682cea7780f5020e0dcf310c8cb9b51cd",
+  "note": "Read by Claude on 2026-12-22 and built ahead of the user's review of the draft, at the user's word the same day (\"generate as many outfits for human male and female as you can\"). The number 4100 is Claude's proposal. Built on the two Human bodies only; its look awaits the user."
+ },
+ "look": "docs/armorkit/looks/utility-tech.json",
+ "wear": 0.7,
+ "notes": [
+  "Shirt: a navy work shirt, tucked in, long sleeves closed in buttoned cuffs, a collar, a zip down the front, a flapped pocket on each side of the chest and a name tape over the wearer's right one; a yellow-green reflective band round the chest and the top of each sleeve and another round each forearm. The sheet's harness, its utility mark and the coil of cable are left out.",
+  "Trousers: navy uniform trousers with cargo pockets, a strapped pad over each knee and two reflective bands round each shin. Boots: brown work boots.",
+  "Gloves: brown leather work gloves. Belt: a brown leather belt, a piece of its own on the belt slot; the sheet's tool pouches are left out."
+ ],
+ "garments": {
+  "shirt": {
+   "kind": "uniform shirt",
+   "sleeve": {
+    "to": 1.0,
+    "end": "long"
+   },
+   "collar": true,
+   "placket": true,
+   "zip": true,
+   "pocket": "both",
+   "hood": false,
+   "neck": "buttoned",
+   "stripe": {
+    "below_neck": 0.215,
+    "width": 0.05,
+    "sleeve_from": 0.035
+   },
+   "patch": null,
+   "name": true,
+   "badge": false,
+   "vest": "none"
+  },
+  "forearms": {
+   "kind": "shirt sleeves",
+   "cuff": "buttoned",
+   "band": true
+  },
+  "hands": {
+   "kind": "gloves"
+  },
+  "trousers": {
+   "kind": "uniform trousers",
+   "cargo": true,
+   "bands": true,
+   "knee_pads": true,
+   "check": false
+  },
+  "feet": {
+   "kind": "work boots"
+  },
+  "apron": null,
+  "belt": {
+   "kind": "leather belt",
+   "pieces": []
+  },
+  "neck": null,
+  "robe": []
+ },
+ "variants": []
+}

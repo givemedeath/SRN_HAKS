@@ -1,0 +1,81 @@
+{
+ "kind": "srn-armorkit-look",
+ "model": "custodian",
+ "reference": "FRFZ service outfits concept sheet, panel 08 Custodian (Maintenance / Cleaning) (SRN_Concept_Art/Metahumans/Clothing/10_outfits_service_01.png). The rows are picks by eye against the sheet (Claude, 2026-12-22), revised in the client on the Human bodies: the coverall a slate grey (cloth row 21) top and legs alike; its reflective bands and name tape a silver grey (the second cloth, row 20; on the shins the second metal, row 4); the gloves a rubber yellow (leather row 32); the belt and boots black.",
+ "colours": {
+  "cloth1": 21,
+  "cloth2": 20,
+  "leather1": 21,
+  "leather2": 23,
+  "metal1": 4,
+  "metal2": 4
+ },
+ "partColours": {
+  "chest": {
+   "cloth1": 21,
+   "cloth2": 20,
+   "leather1": 21,
+   "metal1": 4
+  },
+  "bicep": {
+   "cloth1": 21,
+   "cloth2": 20,
+   "leather1": 21
+  },
+  "forearm": {
+   "cloth1": 21,
+   "cloth2": 20,
+   "leather1": 21,
+   "metal1": 4
+  },
+  "hand": {
+   "leather1": 32
+  },
+  "pelvis": {
+   "cloth2": 21,
+   "cloth1": 23,
+   "leather1": 21,
+   "metal1": 4
+  },
+  "thigh": {
+   "cloth2": 21,
+   "metal1": 4
+  },
+  "shin": {
+   "cloth2": 21,
+   "metal2": 4
+  },
+  "foot": {
+   "leather1": 23,
+   "leather2": 23,
+   "cloth1": 23,
+   "cloth2": 23,
+   "metal1": 2
+  },
+  "belt": {
+   "leather1": 23,
+   "cloth2": 21,
+   "metal1": 4
+  }
+ },
+ "blueprints": [
+  {
+   "resref": "srn_custodian",
+   "name": "Custodian's Coverall",
+   "parts": {
+    "neck": 1,
+    "chest": 4050,
+    "belt": 4050,
+    "pelvis": 4050,
+    "robe": 0,
+    "shoulder": 0,
+    "bicep": 4050,
+    "forearm": 4050,
+    "hand": 4050,
+    "thigh": 4050,
+    "shin": 4050,
+    "foot": 4050
+   }
+  }
+ ]
+}

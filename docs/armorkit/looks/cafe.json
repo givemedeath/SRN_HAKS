@@ -1,0 +1,72 @@
+{
+ "kind": "srn-armorkit-look",
+ "model": "cafe",
+ "reference": "FRFZ service outfits concept sheet, panel 02 Bartender (Dive Bar), recoloured and re-cut as cafe staff (SRN_Concept_Art/Metahumans/Clothing/10_outfits_service_01.png). The rows are picks by eye against the sheet (Claude, 2026-12-22), revised in the client on the Human bodies: the shirt white (cloth row 20); the apron a dark green canvas (the belt part's first cloth, row 107); the belt a brown leather (row 131), the towel a cream (row 9); the trousers and boots black (row 23). The belt part's channels are read off its build.",
+ "colours": {
+  "cloth1": 20,
+  "cloth2": 23,
+  "leather1": 131,
+  "leather2": 23,
+  "metal1": 4,
+  "metal2": 4
+ },
+ "partColours": {
+  "chest": {
+   "cloth1": 20,
+   "leather1": 20,
+   "metal1": 4
+  },
+  "bicep": {
+   "cloth1": 20,
+   "leather1": 20
+  },
+  "pelvis": {
+   "cloth2": 23,
+   "cloth1": 23,
+   "leather1": 23,
+   "metal1": 2
+  },
+  "thigh": {
+   "cloth2": 23,
+   "metal1": 2
+  },
+  "shin": {
+   "cloth2": 23
+  },
+  "foot": {
+   "leather1": 23,
+   "leather2": 23,
+   "cloth1": 23,
+   "cloth2": 23,
+   "metal1": 2
+  },
+  "belt": {
+   "cloth1": 107,
+   "cloth2": 9,
+   "leather1": 131,
+   "leather2": 9,
+   "metal1": 4,
+   "metal2": 4
+  }
+ },
+ "blueprints": [
+  {
+   "resref": "srn_cafe",
+   "name": "Cafe Staff's Outfit",
+   "parts": {
+    "neck": 1,
+    "chest": 4110,
+    "belt": 4110,
+    "pelvis": 4110,
+    "robe": 0,
+    "shoulder": 0,
+    "bicep": 4110,
+    "forearm": 1,
+    "hand": 1,
+    "thigh": 4110,
+    "shin": 4110,
+    "foot": 4110
+   }
+  }
+ ]
+}

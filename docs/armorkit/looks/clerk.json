@@ -1,0 +1,71 @@
+{
+ "kind": "srn-armorkit-look",
+ "model": "clerk",
+ "reference": "FRFZ service outfits concept sheet, panel 01 Convenience Clerk (Night Shift / Retail) (SRN_Concept_Art/Metahumans/Clothing/10_outfits_service_01.png). The rows are picks by eye against the sheet (Claude, 2026-12-22), revised in the client on the Human bodies: the shirt a yellow (cloth row 32), its collar, button strip and cuffs a purple (the first leather, a spare channel, row 40), its name tape white (row 20); the trousers a dark grey (row 22; row 21 read light in the client); the sneakers a warm grey canvas (leather row 12) on a white sole and toe cap (the second leather, row 20), their stripes and laces purple (row 40); the belt black.",
+ "colours": {
+  "cloth1": 32,
+  "cloth2": 21,
+  "leather1": 40,
+  "leather2": 20,
+  "metal1": 4,
+  "metal2": 4
+ },
+ "partColours": {
+  "chest": {
+   "cloth1": 32,
+   "cloth2": 20,
+   "leather1": 40,
+   "metal1": 4
+  },
+  "bicep": {
+   "cloth1": 32,
+   "cloth2": 20,
+   "leather1": 40
+  },
+  "pelvis": {
+   "cloth2": 22,
+   "cloth1": 23,
+   "leather1": 22,
+   "metal1": 4
+  },
+  "thigh": {
+   "cloth2": 22,
+   "metal1": 4
+  },
+  "shin": {
+   "cloth2": 22
+  },
+  "foot": {
+   "leather1": 12,
+   "leather2": 20,
+   "cloth1": 40,
+   "cloth2": 21,
+   "metal1": 4
+  },
+  "belt": {
+   "leather1": 23,
+   "cloth2": 21,
+   "metal1": 4
+  }
+ },
+ "blueprints": [
+  {
+   "resref": "srn_clerk",
+   "name": "Convenience Clerk's Outfit",
+   "parts": {
+    "neck": 1,
+    "chest": 4080,
+    "belt": 4080,
+    "pelvis": 4080,
+    "robe": 0,
+    "shoulder": 0,
+    "bicep": 4080,
+    "forearm": 1,
+    "hand": 1,
+    "thigh": 4080,
+    "shin": 4080,
+    "foot": 4080
+   }
+  }
+ ]
+}

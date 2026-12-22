@@ -1,0 +1,87 @@
+{
+ "schemaVersion": 1,
+ "kind": "srn-tailorkit-design",
+ "model": "gang-angels",
+ "number": 7020,
+ "sheet": {
+  "name": "FRFZ Denver ganger outfits concept sheet (lore accurate)",
+  "panel": "03 Aurora Angels Rider / 04 Aurora Angels Decker",
+  "file": "SRN_Concept_Art/Metahumans/Clothing/10_outfits_ganger_lore_accurate_01.png",
+  "sha256": "4e633f1cbc715b2763b970fce854e86e983745a6cdae4832837c6e4ce5ba531e",
+  "note": "Read by Claude on 2026-12-22 and built ahead of the user's review of the draft, at the user's word the same day (\"generate as many outfits for human male and female as you can\"). The number 7020 is Claude's proposal. Built on the two Human bodies only; its look awaits the user."
+ },
+ "look": "docs/armorkit/looks/gang-angels.json",
+ "wear": 0.5,
+ "glow": {
+  "colour": [
+   1.0,
+   0.18,
+   0.72
+  ],
+  "channels": {
+   "chest": "cloth2",
+   "bicep": "cloth2",
+   "fore": "cloth2",
+   "pelvis": "metal2",
+   "leg": "metal2",
+   "shin": "metal2",
+   "foot": "cloth1"
+  }
+ },
+ "notes": [
+  "Top: a black zipped hoodie, its hood bunched round the neck and down the back, long sleeves in ribbed cuffs, a pouch pocket; a pink band round the chest and the top of each sleeve, and another round each forearm, all lit. The sheet's cropped riding jacket, its shoulder plates and the winged mark on the chest are left out.",
+  "Trousers: black work trousers with cargo pockets, a pink stripe down the outside of each leg, lit, and a wallet chain on the left hip. The sheet's knee pads, thigh holster and the deck are left out. Shoes: black sneakers, pink stripes and laces on a black sole.",
+  "Hands bare (the sheet's gloves are fingerless). Belt: a black leather belt, a piece of its own on the belt slot.",
+  "Glow: the hoodie's bands, the trousers' stripes and the sneakers' stripes and laces glow pink (user, 2026-12-22: glow on outfits where it suits them)."
+ ],
+ "garments": {
+  "shirt": {
+   "kind": "hoodie",
+   "sleeve": {
+    "to": 1.0,
+    "end": "long"
+   },
+   "collar": true,
+   "placket": true,
+   "zip": true,
+   "pocket": null,
+   "hood": true,
+   "neck": "buttoned",
+   "stripe": {
+    "below_neck": 0.215,
+    "width": 0.05,
+    "sleeve_from": 0.035
+   },
+   "patch": null,
+   "pouch": true,
+   "vest": "none"
+  },
+  "forearms": {
+   "kind": "shirt sleeves",
+   "cuff": "elastic",
+   "band": true
+  },
+  "hands": {
+   "kind": "bare"
+  },
+  "trousers": {
+   "kind": "street trousers",
+   "cargo": true,
+   "knee_pads": false,
+   "stripe": true,
+   "bandana": false,
+   "chain": true
+  },
+  "feet": {
+   "kind": "sneakers"
+  },
+  "apron": null,
+  "belt": {
+   "kind": "leather belt",
+   "pieces": []
+  },
+  "neck": null,
+  "robe": []
+ },
+ "variants": []
+}

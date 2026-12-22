@@ -6310,6 +6310,14 @@
       "tools/tailorkit/tailor.py",
       "tools/tailorkit/utility.py"
     ],
+    "tools/tailorkit/test_uniform.py": [
+      "tools/armorkit/__init__.py",
+      "tools/armorkit/export.py",
+      "tools/tailorkit/__init__.py",
+      "tools/tailorkit/boot.py",
+      "tools/tailorkit/design.py",
+      "tools/tailorkit/tailor.py"
+    ],
     "tools/tailorkit/trim.py": [
       "tools/armorkit/__init__.py",
       "tools/armorkit/registry.py",
@@ -8115,6 +8123,7 @@
     "tools/tailorkit/test_record.py",
     "tools/tailorkit/test_seated.py",
     "tools/tailorkit/test_shirt.py",
+    "tools/tailorkit/test_uniform.py",
     "tools/test_ci_result.py",
     "tools/test_ci_scope.py",
     "tools/test_clean_checkout.py",

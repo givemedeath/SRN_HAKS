@@ -1,0 +1,70 @@
+{
+ "schemaVersion": 1,
+ "kind": "srn-tailorkit-design",
+ "model": "athleisure",
+ "number": 3020,
+ "sheet": {
+  "name": "FRFZ streetwear outfits concept sheet",
+  "panel": "05 Urban Athleisure (Fit for the Sprawl)",
+  "file": "SRN_Concept_Art/Metahumans/Clothing/10_outfits_streetwear_01.png",
+  "sha256": "ad44a77d093a0e9a3ffbbdfeaf4db84b918cc9c08d07fb5c0fc93889476c48c0",
+  "note": "Read by Claude on 2026-12-22 and built ahead of the user's review of the draft, at the user's word the same day (\"generate as many outfits for human male and female as you can\"). The number 3020 is Claude's proposal. Built on the two Human bodies only; its look awaits the user."
+ },
+ "look": "docs/armorkit/looks/athleisure.json",
+ "wear": 0.3,
+ "notes": [
+  "Top: a black zipped hoodie, its hood bunched round the neck and down the back, long sleeves in ribbed cuffs, a pouch pocket, drawstrings; a white band round the chest, the top of each sleeve and each forearm. The sheet's cropped printed shirt under it, the headphones and the bare midriff are left out.",
+  "Trousers: black track trousers cut as work trousers without cargo pockets, a white stripe down the outside of each leg. The sheet's thigh straps and corporate mark are left out. Shoes: grey sneakers on a white sole, black stripes and laces.",
+  "Hands bare (the sheet's gloves are fingerless). Belt: a black leather belt, a piece of its own on the belt slot; the blueprint `srn_athleisure` wears it."
+ ],
+ "garments": {
+  "shirt": {
+   "kind": "hoodie",
+   "sleeve": {
+    "to": 1.0,
+    "end": "long"
+   },
+   "collar": true,
+   "placket": true,
+   "zip": true,
+   "pocket": null,
+   "hood": true,
+   "neck": "buttoned",
+   "stripe": {
+    "below_neck": 0.215,
+    "width": 0.05,
+    "sleeve_from": 0.035
+   },
+   "patch": null,
+   "pouch": true,
+   "vest": "none"
+  },
+  "forearms": {
+   "kind": "shirt sleeves",
+   "cuff": "elastic",
+   "band": true
+  },
+  "hands": {
+   "kind": "bare"
+  },
+  "trousers": {
+   "kind": "street trousers",
+   "cargo": false,
+   "knee_pads": false,
+   "stripe": true,
+   "bandana": false,
+   "chain": false
+  },
+  "feet": {
+   "kind": "sneakers"
+  },
+  "apron": null,
+  "belt": {
+   "kind": "leather belt",
+   "pieces": []
+  },
+  "neck": null,
+  "robe": []
+ },
+ "variants": []
+}

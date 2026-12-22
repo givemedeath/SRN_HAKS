@@ -1,0 +1,83 @@
+{
+ "kind": "srn-armorkit-look",
+ "model": "utility-tech",
+ "reference": "FRFZ workwear outfits concept sheet, panel 04 Utility Tech (Infrastructure / Repair) (SRN_Concept_Art/Metahumans/Clothing/10_outfits_workwear_01.png). The rows are picks by eye against the sheet (Claude, 2026-12-22), revised in the client on the Human bodies: the shirt and trousers a dark navy grey (cloth row 133); the reflective bands, patch, name tape and gloves a yellow-green (the second cloth and the gloves' leather, row 30; on the shins the second metal, row 44); the knee pads a grey tan (leather row 13); the belt and boots a worn brown (row 131).",
+ "colours": {
+  "cloth1": 133,
+  "cloth2": 30,
+  "leather1": 133,
+  "leather2": 131,
+  "metal1": 4,
+  "metal2": 44
+ },
+ "partColours": {
+  "chest": {
+   "cloth1": 133,
+   "cloth2": 30,
+   "leather1": 133,
+   "metal1": 4
+  },
+  "bicep": {
+   "cloth1": 133,
+   "cloth2": 30,
+   "leather1": 133
+  },
+  "forearm": {
+   "cloth1": 133,
+   "cloth2": 30,
+   "leather1": 133,
+   "metal1": 4
+  },
+  "hand": {
+   "leather1": 131
+  },
+  "pelvis": {
+   "cloth2": 133,
+   "cloth1": 23,
+   "leather1": 133,
+   "metal1": 4
+  },
+  "thigh": {
+   "cloth2": 133,
+   "leather2": 13,
+   "metal1": 4
+  },
+  "shin": {
+   "cloth2": 133,
+   "leather2": 13,
+   "metal2": 44
+  },
+  "foot": {
+   "leather1": 131,
+   "leather2": 57,
+   "cloth1": 23,
+   "cloth2": 95,
+   "metal1": 6
+  },
+  "belt": {
+   "leather1": 131,
+   "cloth2": 133,
+   "metal1": 4
+  }
+ },
+ "blueprints": [
+  {
+   "resref": "srn_utility",
+   "name": "Utility Tech's Outfit",
+   "parts": {
+    "neck": 1,
+    "chest": 4100,
+    "belt": 4100,
+    "pelvis": 4100,
+    "robe": 0,
+    "shoulder": 0,
+    "bicep": 4100,
+    "forearm": 4100,
+    "hand": 4100,
+    "thigh": 4100,
+    "shin": 4100,
+    "foot": 4100
+   }
+  }
+ ]
+}

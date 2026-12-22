@@ -31,7 +31,8 @@ DESIGNS = REPO / 'docs' / 'tailorkit' / 'designs'
 DEFAULTS = {
     'shirt': {
         'work shirt': {
-            'sleeve': {'to': 0.45, 'end': 'cuff'},  # of the upper arm from the shoulder joint to the elbow; its end a cuff turned up or `rolled`
+            'sleeve': {'to': 0.45, 'end': 'cuff'},  # of the upper arm from the shoulder joint to the elbow; its end a cuff turned up or `rolled`;
+            # `to` 1.0 and `end` `long`: it runs on over the forearm to the wrist (the forearms then `shirt sleeves`)
             'collar': True, 'placket': True, 'pocket': 'left', 'hood': False,
             'neck': 'buttoned',  # or `open`: unbuttoned at the top, the collar laid open and the chest bare in a V with a chain on it
             'stripe': {'below_neck': 0.215, 'width': 0.026, 'sleeve_from': 0.035},  # metres, or None
@@ -45,9 +46,39 @@ DEFAULTS = {
             'sleeve': {'to': 0.92, 'end': 'rolled'},
             'collar': True, 'placket': True, 'pocket': 'left', 'neck': 'buttoned', 'tie': 'loose',
         },
+        # a uniform's or a coverall's shirt (the transit worker, the mechanic, the custodian, the warehouse hand): the
+        # work shirt's cut and twill. `zip`: its front closed by a zip, not buttons; `pocket` may be `both`, flapped;
+        # `patch` may be `both` shoulders; `name`: a name tape over the wearer's right pocket, in the stripe's channel;
+        # `badge`: a metal shield over the left; `vest`: a `hi-vis` vest drawn over it (the second metal: the metal
+        # rows hold the safety colours; its reflective bands the first, with the snaps), the shirt showing at the neck, the
+        # shoulders and the waist
+        'uniform shirt': {
+            'sleeve': {'to': 0.45, 'end': 'cuff'},
+            'collar': True, 'placket': True, 'zip': False, 'pocket': 'both', 'hood': False, 'neck': 'buttoned',
+            'stripe': {'below_neck': 0.215, 'width': 0.05, 'sleeve_from': 0.035}, 'patch': 'both',
+            'name': False, 'badge': False, 'vest': 'none',
+        },
+        # a T-shirt (the gangers'): a jersey, its neck a ribbed band, short sleeves hemmed. `vest`: a `cut-off` worn over
+        # it, a sleeveless denim or leather jacket open down the front (the second cloth), studs on its shoulders and
+        # fronts (the first metal), a gang's patch and rockers on its back (the second metal)
+        'tee': {
+            'sleeve': {'to': 0.45, 'end': 'cuff'}, 'collar': True, 'placket': False, 'pocket': None, 'hood': False, 'neck': 'buttoned',
+            'stripe': {'below_neck': 0.215, 'width': 0.05, 'sleeve_from': 0.035}, 'patch': 'right', 'vest': 'none',
+        },
+        # a hooded sweatshirt: a fleece zipped down the front, its hood bunched round the neck and down the back (the
+        # second leather), long sleeves (the forearms `shirt sleeves`, their cuffs `elastic`), a pouch pocket (`pouch`),
+        # drawstrings; `vest` as a tee's
+        'hoodie': {
+            'sleeve': {'to': 1.0, 'end': 'long'}, 'collar': True, 'placket': True, 'zip': True, 'pocket': None, 'hood': True, 'neck': 'buttoned',
+            'stripe': {'below_neck': 0.215, 'width': 0.05, 'sleeve_from': 0.035}, 'patch': 'right', 'pouch': True, 'vest': 'none',
+        },
     },
     'forearms': {
         'knit sleeves': {'from': 0.16, 'marks': True},  # of the forearm from the elbow: its top; its heat-band marks
+        # the shirt's own sleeves run on to the wrists (its `sleeve` is then `to` 1.0 and `end` `long`): `cuff` a shirt
+        # cuff closed by a button, or a ribbed `elastic` one (a coverall's, a jacket's); `band`: a reflective band round
+        # the middle of the forearm, in the second cloth
+        'shirt sleeves': {'cuff': 'buttoned', 'band': False},
         'bare': {},
     },
     'hands': {
@@ -57,10 +88,19 @@ DEFAULTS = {
     'trousers': {
         'work trousers': {},
         'dress trousers': {'crease': True},  # a fine wool, welt pockets behind, no rivets; `crease`: pressed down each leg's front and back
+        # work trousers as a uniform's or a coverall's: `cargo` pockets on the thighs or none; `bands`: two reflective
+        # bands round each shin (the second metal); `knee_pads`: strapped pads over the knees (the second leather);
+        # `check`: woven in a small check, a cook's
+        'uniform trousers': {'cargo': True, 'bands': False, 'knee_pads': False, 'check': False},
+        # a ganger's: work trousers with `knee_pads` or none, a `stripe` down the outside of each leg (the second metal, the
+        # gang's colour) and a `bandana` tied round the right thigh (the first cloth, with the pocket bags), a wallet `chain` from the belt to the back
+        # pocket on the left (the first metal)
+        'street trousers': {'cargo': True, 'knee_pads': False, 'stripe': False, 'bandana': False, 'chain': False},
     },
     'feet': {
         'work boots': {},
         'derby shoes': {},  # a low lace-up leather shoe on a slimmer last: a thin sole with a stepped heel, a plain rounded toe
+        'sneakers': {},  # a low canvas trainer on a thick flat rubber sole (the second leather, with its toe cap), side stripes in the laces' channel
     },
     'apron': {
         'bib apron': {'material': 'canvas', 'straps': 'neck', 'pockets': [], 'stripe': True, 'badge': True, 'bow': True, 'dirt': 0.45},
@@ -84,7 +124,7 @@ DEFAULTS = {
 }
 # The settings that take one of a few values (a list setting: any of them, each once); the rest are numbers or flags.
 CHOICES = {
-    ('shirt', 'sleeve.end'): ('cuff', 'rolled'), ('shirt', 'neck'): ('buttoned', 'open'), ('shirt', 'pocket'): ('left', 'right', None), ('shirt', 'patch'): ('left', 'right', None), ('shirt', 'tie'): ('neat', 'loose', None),
+    ('shirt', 'sleeve.end'): ('cuff', 'rolled', 'long'), ('forearms', 'cuff'): ('buttoned', 'elastic', None), ('shirt', 'neck'): ('buttoned', 'open'), ('shirt', 'pocket'): ('left', 'right', 'both', None), ('shirt', 'patch'): ('left', 'right', 'both', None), ('shirt', 'tie'): ('neat', 'loose', None), ('shirt', 'vest'): ('none', 'hi-vis', 'cut-off', None),
     ('apron', 'material'): ('canvas', 'leather'), ('apron', 'straps'): ('neck', 'crossback'), ('apron', 'pockets'): ('chest', 'hip'),
     ('belt', 'pieces'): ('reader', 'holder', 'bottles', 'towel', 'opener'),
 }
@@ -95,6 +135,8 @@ RANGES = {
     ('shirt', 'stripe.sleeve_from'): (0.0, 0.5), ('forearms', 'from'): (0.05, 0.9), ('apron', 'dirt'): (0.0, 1.0),
 }
 GARMENTS = tuple(DEFAULTS)
+GLOW_CHANNELS = ('cloth1', 'cloth2', 'leather1', 'leather2', 'metal1', 'metal2')  # a design's `glow` lights one of them on a part
+GLOW_PARTS = ('chest', 'bicep', 'fore', 'hand', 'pelvis', 'leg', 'shin', 'foot')  # the fitted parts, as `tailor.kind_of` names them
 OPTIONAL = ('apron', 'belt', 'neck')  # may be null: the outfit has none
 KINDS = {garment: tuple(kinds) for garment, kinds in DEFAULTS.items()}
 NULLABLE = ('stripe', 'patch', 'pocket', 'tie')  # settings that may be null: there is none
@@ -161,7 +203,7 @@ def validate(document):
     """The design, checked and whole: every garment with every setting, defaults filled in."""
     require(isinstance(document, dict) and document.get('kind') == KIND and document.get('schemaVersion') == 1,
             f'A design is of kind {KIND}, schema 1')
-    unknown = sorted(set(document) - {'schemaVersion', 'kind', 'model', 'number', 'sheet', 'look', 'wear', 'garments', 'variants', 'notes'})
+    unknown = sorted(set(document) - {'schemaVersion', 'kind', 'model', 'number', 'sheet', 'look', 'wear', 'garments', 'variants', 'notes', 'glow'})
     require(not unknown, f'A design has no setting {", ".join(unknown)}')
     model = document.get('model')
     require(isinstance(model, str) and model and model == model.lower() and model.replace('-', '').isalnum(), 'A design names its model in lowercase')
@@ -171,6 +213,12 @@ def validate(document):
     require(isinstance(sheet, dict) and isinstance(sheet.get('name'), str) and sheet['name'], f'{model}: it names the sheet it was read from')
     look = document.get('look')
     require('look' not in document or isinstance(look, str) and (REPO / look).is_file() and not Path(look).is_absolute() and (REPO / look).resolve().is_relative_to(REPO), f'{model}: its look {look!r} is no file of the repository')
+    glow = document.get('glow')  # {'colour', 'channels'}: what a fitted part draws in its channel here is lit, in that colour (0-1 each)
+    require('glow' not in document or (isinstance(glow, dict) and set(glow) == {'colour', 'channels'} and isinstance(glow['channels'], dict) and glow['channels']
+                                       and all(part in GLOW_PARTS and channel in GLOW_CHANNELS for part, channel in glow['channels'].items())
+                                       and isinstance(glow['colour'], list) and len(glow['colour']) == 3
+                                       and all(isinstance(c, (int, float)) and not isinstance(c, bool) and 0.0 <= c <= 1.0 for c in glow['colour'])),
+            f'{model}: its glow is a colour of three numbers 0-1 and, by part ({", ".join(GLOW_PARTS)}), the channel of {", ".join(GLOW_CHANNELS)} that is lit')
     wear = document.get('wear', 0.5)
     require(isinstance(wear, (int, float)) and not isinstance(wear, bool) and 0.0 <= wear <= 1.0, f'{model}: wear is 0-1')
     given = document.get('garments')
