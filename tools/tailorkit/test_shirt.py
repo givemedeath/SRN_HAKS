@@ -178,6 +178,23 @@ class SlimTest(unittest.TestCase):
         self.assertEqual(sorted(tailor.SLIM), ['dress shirt'])
 
 
+class SetInTest(unittest.TestCase):
+    def test_the_points_at_a_texture_seam_are_eased_together(self):
+        v, f = _sheet(8)
+        seam = np.flatnonzero(v[:, 0] == 4)  # the sheet cut in two along its middle, each half with its own points there
+        right = v[f].mean(axis=1)[:, 0] > 4
+        split_f = f.copy()
+        for k, point in enumerate(seam):
+            split_f[right] = np.where(split_f[right] == point, len(v) + k, split_f[right])
+        split_v = np.concatenate([v, v[seam]])
+        mask = lambda p: p[:, 1] + 0.7 * p[:, 0] > 5  # not the same on the two sides of the seam
+        whole, cut = tailor.mask_eased(v, f, mask(v)), tailor.mask_eased(split_v, split_f, mask(split_v))
+        np.testing.assert_allclose(cut[len(v):], cut[seam])  # apart, they were drawn on by different amounts: a tear
+        np.testing.assert_allclose(cut[:len(v)], whole)  # and the cut sheet is eased as the whole one is
+        self.assertTrue((whole[~mask(v)] == 0).all())
+        self.assertTrue(((whole > 0) & (whole < 1)).any())
+
+
 class YokeTest(unittest.TestCase):
     def test_metres_to_a_hull_along_a_normal(self):
         planes = np.array([[1.0, 0, 0], [-1, 0, 0], [0, 1, 0], [0, -1, 0], [0, 0, 1], [0, 0, -1]])
@@ -217,6 +234,37 @@ class YokeTest(unittest.TestCase):
         np.testing.assert_allclose(at[~on], before[first][~on])
         np.testing.assert_array_equal(on[place], v[:, 2] > 0.8)
 
+    def test_what_a_shell_shares_with_a_collar_stays_on_it(self):
+        v, f = _ball(1.0)
+        high = v[f][:, :, 2].min(axis=1) > 0.9  # its top a collar, on points of its own as a crease has them
+        role = np.where(high, tailor.ROLES.index('collar'), SHELL)
+        used = np.unique(f[high])
+        apart = f.copy()
+        apart[high] = len(v) + np.searchsorted(used, f[high])
+        part = {'v': np.concatenate([v, v[used]]), 'f': apart, 'role': role}
+        lift = lambda points, shell, normals: [(shell[points[shell][:, 2] > 0.5], np.full(int((points[shell][:, 2] > 0.5).sum()), 0.1))]
+        before, _, _, place, first, at, on = tailor._carried(part, lift, 2)
+        shared = np.intersect1d(place[f[~high]], place[len(v):])
+        self.assertTrue(len(shared))
+        np.testing.assert_array_equal(at[shared], before[first][shared])
+        self.assertTrue(on.any())
+
+    def test_a_sleeves_cap_goes_with_its_head(self):
+        pivot = np.array([0.20, 0.0, 0.05])
+        chest_v, chest_f = _ball(0.2, rows=24, turns=48)
+        arm_v, arm_f = _ball(0.07, centre=(0.25, 0.0, 0.03))
+        chest = {'v': chest_v.copy(), 'f': chest_f, 'role': np.full(len(chest_f), SHELL)}
+        hidden = arm_v[arm_f].mean(axis=1)[:, 0] < 0.21
+        used = np.unique(arm_f[hidden])  # the cap on points of its own, as a texture's seam leaves them
+        apart = arm_f.copy()
+        apart[hidden] = len(arm_v) + np.searchsorted(used, arm_f[hidden])
+        v = np.concatenate([arm_v, arm_v[used]])
+        sleeve = {'v': v.copy(), 'f': apart, 'role': np.where(hidden, tailor.ROLES.index('cap'), SHELL)}
+        with mock.patch.object(tailor.seams, 'plane', return_value=(pivot, np.array([1.0, 0.0, 0.0]))):
+            tailor.yoked(chest, {'l': sleeve}, {})
+        self.assertGreater(np.abs(sleeve['v'] - v).max(), 0.001)
+        self.assertEqual(tailor.loops(sleeve['v'], sleeve['f']), [])  # closed as it was: no edge of it has opened
+
     def test_the_chest_is_carried_out_over_the_sleeves_head(self):
         pivot = np.array([0.20, 0.0, 0.05])
         chest_v, chest_f = _ball(0.2, rows=24, turns=48)
@@ -248,6 +296,72 @@ class YokeTest(unittest.TestCase):
         self.assertEqual(notes, {'turned': 0})
         np.testing.assert_allclose(chest['v'], chest_v)
         np.testing.assert_array_equal(sleeve['v'], arm_v)
+
+
+class BeltedTest(unittest.TestCase):
+    """A shirt 15 cm round with a belly, that turns under 3 cm lower in front than behind, over trousers 14 cm round."""
+    WAIST, TOP = np.array([0.0, 0.0, 1.0]), 0.99
+    BONES = {'belt_g': np.array([[1, 0, 0, 0.0], [0, 1, 0, 0.0], [0, 0, 1, 1.0], [0, 0, 0, 1.0]])}
+
+    def shirt(self, dip=0.03, around=48, rows=14):
+        turn = np.arange(around) * 2 * np.pi / around
+        hem = 0.995 - dip * (1 + np.cos(turn)) / 2  # lowest in front
+        v, f, role = [], [], []
+        for share in np.linspace(1.0, 0.0, rows):  # the cloth, from 20 cm over the waist down to its line
+            z = hem + share * (1.2 - hem)
+            r = 0.15 + 0.03 * np.exp(-((z - 1.08) / 0.05) ** 2)
+            v.append(np.column_stack([r * np.sin(turn), r * np.cos(turn), z]))
+        for k, r in enumerate((0.12, 0.06), 1):  # and what is hidden under it, down to a point
+            v.append(np.column_stack([r * np.sin(turn), r * np.cos(turn), hem - 0.008 * k]))
+        for ring in range(len(v) - 1):
+            for i in range(around):
+                j = (i + 1) % around
+                a, b, c, d = ring * around + i, ring * around + j, (ring + 1) * around + i, (ring + 1) * around + j
+                f += [(a, b, c), (b, d, c)]
+                role += [SHELL if ring < rows - 1 else tailor.ROLES.index('dome')] * 2
+        last = (len(v) - 1) * around
+        v = np.concatenate(v + [np.array([[0.0, 0.0, 0.93]])])
+        f += [(last + i, last + (i + 1) % around, len(v) - 1) for i in range(around)]
+        role += [tailor.ROLES.index('dome')] * around
+        f = np.array(f)
+        first = v[f[0]]
+        outward = np.cross(first[1] - first[0], first[2] - first[0])[:2] @ first[0, :2] > 0
+        return {'v': v, 'f': f if outward else f[:, ::-1], 'role': np.array(role)}
+
+    def belted(self, shirt):
+        from tools.armorkit.test_lanyard import cylinder
+        with mock.patch.object(tailor.seams, 'plane', return_value=(self.WAIST, np.array([0.0, 0.0, 1.0]))):
+            return tailor.belted(shirt, cylinder((0.0, 0.0), 0.14, 0.7, 1.05, around=96), self.BONES, self.TOP, np.full(16, 0.145))
+
+    def line(self, shirt):
+        return np.intersect1d(shirt['f'][shirt['role'] == SHELL], shirt['f'][shirt['role'] != SHELL])
+
+    def test_the_shirt_ends_at_the_belts_top_and_its_belly_stands_as_it_stood(self):
+        was, now = self.shirt(), self.shirt()
+        self.assertLess(was['v'][self.line(was)][:, 2].min(), self.TOP - 0.02)
+        self.assertGreater(self.belted(now), 0.02)
+        line = now['v'][self.line(now)]
+        self.assertGreater(line[:, 2].min(), self.TOP)
+        self.assertLess(line[:, 2].max(), self.TOP + 0.01)
+        cloth = np.unique(now['f'][now['role'] == SHELL])
+        r, z = np.hypot(*now['v'][cloth, :2].T), now['v'][cloth, 2]
+        high = z > 1.01
+        np.testing.assert_allclose(r[high], (0.15 + 0.03 * np.exp(-((z - 1.08) / 0.05) ** 2))[high], atol=0.004)  # the same belly, no shelf
+        self.assertGreater(r.min(), 0.145)  # and nowhere inside the waist's envelope
+
+    def test_what_is_hidden_turns_in_behind_the_belt_and_reaches_as_deep(self):
+        now = self.shirt()
+        self.belted(now)
+        hidden = np.setdiff1d(now['f'][now['role'] != SHELL], self.line(now))
+        front = hidden[now['v'][hidden, 1] > 0.02]
+        self.assertLess(np.hypot(*now['v'][front, :2].T).max(), 0.14)
+        self.assertAlmostEqual(now['v'][hidden, 2].min(), 0.93, places=3)
+        self.assertEqual([len(loop) for loop in tailor.loops(now['v'], now['f'])], [48])  # open at its top alone, as it was
+
+    def test_a_shirt_that_ends_over_the_belt_is_left(self):
+        was, now = self.shirt(dip=0.0), self.shirt(dip=0.0)
+        self.assertEqual(self.belted(now), 0.0)
+        np.testing.assert_array_equal(now['v'], was['v'])
 
 
 class DressTest(unittest.TestCase):
