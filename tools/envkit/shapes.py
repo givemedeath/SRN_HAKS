@@ -1,0 +1,497 @@
+"""The shapes a prop built in code (`blocks`) may have besides its plain boxes (user, 2026-12-21: "Extend the builder"): 88
+of the props left on the sheets are a guard booth of eight sides, a turnstile with a sloping top, a tank, a run of pipes.
+Each is stated as a box is and painted from the same flat elevations.
+
+**An outline** carried through a box. The block keeps its `front` and `depth`, the box round it, and states the outline
+it has seen from one side:
+
+    "outline": {"seen": "front" | "side" | "top", "points": [[across, down], ...]}, "taper": [at the top, at the foot]
+
+`points` are fractions of the block's own box as that elevation draws it, (0, 0) its top left: seen from the side the
+front is at the left, seen from the top it is at the bottom. An arch or a sign cut to a shape is seen from the front, a
+console, a road barrier, a flight of steps or a ramp from the side, an eight-sided booth or a table from the top. An
+outline may bend inward and not cross itself. `taper` narrows one seen from the top, or a plain box, towards its middle:
+each a share of the box, or [across, deep] for the two ways apart. [0.7, 1] is a booth's roof, [0, 1] a tent's, [[1, 0],
+1] a pitched roof with its ridge along the prop.
+
+Every face is painted by the elevation it looks at most squarely, laid on it as light through a slide: so a sloping face
+takes the part of the drawing that shows it, faces that meet in one elevation meet in their paint, and nothing is
+skewed. An elevation that is not drawn counts for little (`UNDRAWN`): a console's sloping top is painted from the front
+where there is no top view. The faces of a block that share an elevation share its patch of the maps, which is why a
+block of any outline needs no more of them than a box.
+
+**A turned solid**: `"round": "upright" | "across" | "deep"`, the way its axis runs, in the block's box, round or oval as
+the box is. `rings` is its outline, [[along, radius], ...] from the axis's top, left or front end (0) to the other (1),
+each radius a share of the box's half: [[0, 1], [1, 1]], a drum, where left out. It is painted from four sides, each blended
+into the next. A side with no drawing of its own takes the front's, read the right way round, since what stands upright
+is drawn alike from every side: a tank's number is then on all four. On one that lies across the front, the front goes on over the
+top and down behind, so its back is its front mirrored, as a box's is, and `"rear": "same"` letters it the right way round. The light and dark a drawing gives a round thing across its
+width is taken out (`_levelled`), or it would come round four times.
+
+**A pipe**: a block of its own keys, `"pipe": [[across, down, back], ...]`, its middle line's corners (across and down as
+fractions of the front elevation, back in metres from the prop's front), and `thick`, its diameter in metres. `bend` is the radius
+its corners are rounded to (one and a half times its thickness where left out; 0 mitres them) and `closed` true joins its end to
+its start (a ring). Cable, conduit, handrails and hoops are pipes. The front elevation paints it all round, the paint
+running from its middle to its edges and back again behind. One the drawing does not show, or shows behind something
+else, states `"paint": [left, top, right, bottom]`, a stretch of pipe drawn elsewhere on the front elevation, which is
+laid along it instead.
+
+`sides` is how many flats a round thing or a pipe is made of. `plain` and `rear` mean what they mean on a box. A turned
+solid takes neither but that one `rear`, and `"plain": true` on a pipe that runs behind something paints it in its own
+middle colour. A pipe's back is its front mirrored: letter a box on it, not the pipe."""
+import numpy as np
+
+from . import built, require
+
+WAYS = {'top': (0, 0, 1), 'front': (0, 1, 0), 'rear': (0, -1, 0), 'left': (1, 0, 0), 'right': (-1, 0, 0), 'under': (0, 0, -1)}  # in the game's frame: the viewer's left is +x. A face that looks at two alike takes the first: a roof at 45 degrees its top view, a corner its front
+UNDRAWN = 0.35  # how much an elevation nobody drew counts for when a face picks the one it looks at
+SOFT = np.cos(np.radians(40))  # faces that meet more gently than this are one curve
+STRETCH = 1.6  # the most extra pixels a sloping face's elevation gets for its slope
+POINTS = 80
+SIDES = {'round': 24, 'pipe': 10}
+FLAT = 0.8  # a turned face that looks this much along its axis is painted from the axis's end
+LEVEL = 0.98  # the same where nobody drew that end: a dome is then painted from round it, and only what is truly level is left without a drawing
+BLEND = 10.0  # degrees either side of the join over which one side's paint goes over into the next
+SHAPED = ('outline', 'taper', 'round', 'pipe')
+
+
+def shaped(block):
+    return any(key in block for key in SHAPED)
+
+
+def box(size, block):
+    """(x0, x1, y0, y1, z0, z1) of a block's box in the game's frame: x0 the viewer's left (+), y0 its near face (+)."""
+    length, depth, height = size; left, top, right, bottom = block['front']; near, far = block['depth']
+    return length / 2 - left * length, length / 2 - right * length, depth / 2 - near, depth / 2 - far, (1 - bottom) * height, (1 - top) * height
+
+
+def seen(way, points, bounds):
+    """Where points lie in an elevation of a box, as (across, down) fractions of the box."""
+    x0, x1, y0, y1, z0, z1 = bounds; points = np.asarray(points, float); x, y, z = points[..., 0], points[..., 1], points[..., 2]
+    across = {'front': lambda: (x0 - x) / (x0 - x1), 'rear': lambda: (x - x1) / (x0 - x1), 'right': lambda: (y0 - y) / (y0 - y1), 'left': lambda: (y - y1) / (y0 - y1)}.get(way, lambda: (x0 - x) / (x0 - x1))()
+    down = {'top': lambda: (y - y1) / (y0 - y1), 'under': lambda: (y0 - y) / (y0 - y1)}.get(way, lambda: (z1 - z) / (z1 - z0))()
+    return np.stack([across, down], -1)
+
+
+def facing(normal, drawn):
+    """The elevation a face looks at most squarely, one that is not drawn counting for little."""
+    return max(WAYS, key=lambda way: round(float(np.dot(normal, WAYS[way])) * (1.0 if way in drawn else UNDRAWN), 9))
+
+
+def drawn(spec):
+    """The ways a prop's faces can look and find a drawing: its front, its back (the front again) and those it states."""
+    return {'front', 'rear', *(('left', 'right') if 'side' in spec else ()), *(('top',) if 'top' in spec else ())}
+
+
+def _area(points):
+    x, y = np.asarray(points, float).T
+    return float((x * np.roll(y, -1) - np.roll(x, -1) * y).sum() / 2)
+
+
+def _crosses(points):
+    """Whether an outline's sides cross or touch one another."""
+    turn = lambda a, b, c: (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0]); count = len(points)
+    for i in range(count):
+        for j in range(i + 1, count):
+            if j - i in (1, count - 1):
+                continue
+            a, b, c, d = points[i], points[(i + 1) % count], points[j], points[(j + 1) % count]
+            if max(abs(turn(a, b, c)), abs(turn(a, b, d))) < 1e-12:  # in one line, as an arch's two feet are: they touch only where they overlap
+                if all(max(min(a[k], b[k]), min(c[k], d[k])) <= min(max(a[k], b[k]), max(c[k], d[k])) for k in (0, 1)):
+                    return True
+            elif turn(a, b, c) * turn(a, b, d) <= 0 and turn(c, d, a) * turn(c, d, b) <= 0:
+                return True
+    return False
+
+
+def triangles(points):
+    """An outline that may bend inward cut into triangles of its corners, by its ears."""
+    points = np.asarray(points, float); left = list(range(len(points))); sign = 1.0 if _area(points) > 0 else -1.0; found = []
+    turn = lambda a, b, c: sign * ((points[b][0] - points[a][0]) * (points[c][1] - points[a][1]) - (points[b][1] - points[a][1]) * (points[c][0] - points[a][0]))
+    while len(left) > 3:
+        for place in range(len(left)):
+            a, b, c = left[place - 1], left[place], left[(place + 1) % len(left)]
+            if turn(a, b, c) <= 1e-12:
+                if abs(turn(a, b, c)) <= 1e-12 and (points[b] - points[a]) @ (points[c] - points[b]) >= 0:  # a corner on a straight side
+                    left.pop(place); break
+                continue
+            if not any(min(turn(a, b, d), turn(b, c, d), turn(c, a, d)) >= -1e-12 for d in left if d not in (a, b, c) and not any(np.allclose(points[d], points[e]) for e in (a, b, c))):
+                found.append((a, b, c)); left.pop(place); break
+        else:
+            require(False, 'An outline that crosses itself has no inside')
+    return found + ([tuple(left)] if turn(*left) > 1e-12 else [])
+
+
+def _taper(block):
+    share = lambda one: tuple(map(float, one)) if isinstance(one, list) else (float(one), float(one))
+    return [share(one) for one in block.get('taper', [1, 1])]
+
+
+def outlined(size, block, spec):
+    """[(way, corners, normals)] of a block that is an outline carried through its box: flat faces, each of three
+    corners or more bulging nowhere inward. One that lies on the ground is left out: nothing sees it."""
+    x0, x1, y0, y1, z0, z1 = box(size, block); kind = block.get('outline', {}).get('seen', 'top'); shares = _taper(block); known = drawn(spec)
+    points = np.asarray(block.get('outline', {}).get('points', [[0, 0], [1, 0], [1, 1], [0, 1]]), float)
+    lift = {'front': lambda a, d, t: (x0 + a * (x1 - x0), y0 + t * (y1 - y0), z1 + d * (z0 - z1)),
+            'side': lambda a, d, t: (x0 + t * (x1 - x0), y0 + a * (y1 - y0), z1 + d * (z0 - z1)),
+            'top': lambda a, d, t: (x0 + a * (x1 - x0), y1 + d * (y0 - y1), z1 + t * (z0 - z1))}[kind]
+    ends = [np.array([lift(0.5 + (a - 0.5) * sa, 0.5 + (d - 0.5) * sd, t) for a, d in points]) for t, (sa, sd) in zip((0, 1), shares)]
+    caps = {'front': ('front', 'rear'), 'side': ('left', 'right'), 'top': ('top', 'under')}[kind]; found = []
+    for way, end, share in zip(caps, ends, shares):
+        if min(share) > 1e-9:
+            found += [(way, end[list(three)], np.repeat([WAYS[way]], 3, 0)) for three in triangles(points)]
+    out = 1.0 if _area(points) > 0 else -1.0; count = len(points); normals, corners, turns = [], [], []
+    for index in range(count):
+        after = (index + 1) % count; four = np.array([ends[0][index], ends[0][after], ends[1][after], ends[1][index]])
+        normal = np.cross(four[2] - four[0], four[3] - four[1]); run = points[after] - points[index]
+        away = np.asarray(lift(0.5 + out * run[1], 0.5 - out * run[0], 0.5), float) - np.asarray(lift(0.5, 0.5, 0.5), float)  # out of the outline, square to this side
+        size_ = np.linalg.norm(normal); normal = normal / size_ if size_ > 1e-12 else np.zeros(3)
+        normals.append(normal * (1 if normal @ away > 0 else -1)); corners.append(four); turns.append(away / np.linalg.norm(away))
+    for index in range(count):
+        if np.linalg.norm(normals[index]) < 0.5:  # a side drawn in to nothing
+            continue
+        at = lambda other: normals[index] + normals[other] if turns[index] @ turns[other] > SOFT else normals[index]  # by the outline's own corner: a roof of eight sides keeps its hips, however flat it is
+        first, last = at(index - 1), at((index + 1) % count)
+        found.append((facing(normals[index], known), corners[index], np.array([first, last, last, first])))
+    return [one for one in found if spec.get('hung') or not (one[2].mean(0)[2] < -0.99 * np.linalg.norm(one[2].mean(0)) and one[1][:, 2].max() < 1e-6)]
+
+
+def rings(block):
+    return [(float(along), float(radius)) for along, radius in block.get('rings', [[0, 1], [1, 1]])]
+
+
+def _axes(size, block):
+    """(where a turned solid's axis starts, the axis, the two half-widths across it) in the game's frame: the first of
+    the two points at the elevation its paint starts from, the second a quarter turn on (`_quarters`)."""
+    x0, x1, y0, y1, z0, z1 = box(size, block); middle = np.array([(x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2]); wide, deep, high = (x0 - x1) / 2, (y0 - y1) / 2, (z1 - z0) / 2
+    if block['round'] == 'upright':
+        return middle + [0, 0, high], np.array([0, 0, -2 * high]), np.array([0, deep, 0]), np.array([-wide, 0, 0])
+    if block['round'] == 'across':
+        return middle + [wide, 0, 0], np.array([-2 * wide, 0, 0]), np.array([0, deep, 0]), np.array([0, 0, high])
+    return middle + [0, deep, 0], np.array([0, -2 * deep, 0]), np.array([0, 0, high]), np.array([wide, 0, 0])
+
+
+def _quarters(block):
+    """The elevations round a turned solid's axis, a quarter turn apart, from the one its paint starts from."""
+    return {'upright': ('front', 'right', 'rear', 'left'), 'across': ('front', 'top', 'rear', 'under'), 'deep': ('top', 'left', 'under', 'right')}[block['round']]
+
+
+def _ends(block):
+    return {'upright': ('top', 'under'), 'across': ('left', 'right'), 'deep': ('front', 'rear')}[block['round']]
+
+
+def _runs(spec, block):
+    """[(ring, next ring, its length, the way it is painted from or None for the paint that goes round)] of a turned solid."""
+    start, axis, one, two = _axes(spec['size'], block); known = drawn(spec); long = float(np.linalg.norm(axis)); half = float(np.linalg.norm(one) + np.linalg.norm(two)) / 2; found = []
+    for (a0, r0), (a1, r1) in zip(rings(block), rings(block)[1:]):
+        along, out = (a1 - a0) * long, (r1 - r0) * half; length = float(np.hypot(along, out))
+        end = _ends(block)[0 if out > 0 else 1]
+        found.append(((a0, r0), (a1, r1), length, end if abs(out) > (FLAT if end in known else LEVEL) * length else None))
+    return found
+
+
+def turned(size, block, spec):
+    """(faces as `outlined` gives them, [(corners, normals, (across, down))] of the faces the paint goes round) of a
+    turned solid. Its open ends are closed."""
+    start, axis, one, two = _axes(size, block); sides = block.get('sides', SIDES['round']); profile = rings(block); runs = _runs(spec, block)
+    point = lambda angle, along, radius: start + along * axis + radius * (np.cos(angle) * one + np.sin(angle) * two)
+    flat, wrapped = [], []; angles = 2 * np.pi * np.arange(sides + 1) / sides; total = sum(run[2] for run in runs if run[3] is None); gone = 0.0
+    unit = axis / np.linalg.norm(axis); a, b = np.linalg.norm(one), np.linalg.norm(two)
+
+    def normal(index, angle):
+        (a0, r0), (a1, r1), _, _ = runs[index]; along = (a1 - a0) * np.linalg.norm(axis)
+        out = np.cos(angle) / a * one / a + np.sin(angle) / b * two / b; reach = np.linalg.norm(np.cos(angle) * one + np.sin(angle) * two)
+        found = out / np.linalg.norm(out) * along - unit * (r1 - r0) * reach
+        return found / np.linalg.norm(found)
+
+    def soft(index, angle, end):
+        other = index + (1 if end else -1); here = normal(index, angle)
+        if 0 <= other < len(runs):
+            there = normal(other, angle)
+            return here + there if here @ there > SOFT else here
+        return here
+    for index, ((a0, r0), (a1, r1), length, way) in enumerate(runs):
+        for one_, two_ in zip(range(sides), range(1, sides + 1)):
+            f, g = angles[one_], angles[two_]
+            corners = np.array([point(f, a0, r0), point(g, a0, r0), point(g, a1, r1), point(f, a1, r1)]); normals = np.array([soft(index, f, 0), soft(index, g, 0), soft(index, g, 1), soft(index, f, 1)])
+            if way is None:
+                v0, v1 = gone / total, (gone + length) / total; wrapped.append((corners, normals, np.array([[one_ / sides, v0], [two_ / sides, v0], [two_ / sides, v1], [one_ / sides, v1]])))
+            else:
+                flat.append((way, corners, normals))
+        gone += length if way is None else 0.0
+    for way, (along, radius) in zip(_ends(block), (profile[0], profile[-1])):
+        if radius > 1e-9:
+            flat.append((way, np.array([point(angle, along, radius) for angle in angles[:-1]]), np.repeat([WAYS[way]], sides, 0)))
+    ground = lambda corners, normals: not spec.get('hung') and corners[:, 2].max() < 1e-6 and normals.mean(0)[2] < 0
+    return [face for face in flat if not ground(face[1], face[2])], wrapped
+
+
+def middle_line(size, block):
+    """(points, tangents, distance along) of a pipe's middle line in the game's frame, its corners rounded."""
+    length, depth, height = size; thick = float(block['thick']); bend = float(block.get('bend', 1.5 * thick))
+    points = np.array([(length / 2 - a * length, depth / 2 - back, (1 - d) * height) for a, d, back in block['pipe']]); closed = block.get('closed', False); count = len(points); line = []
+    for index in range(count):
+        here = points[index]
+        if not closed and index in (0, count - 1):
+            line.append((here, None)); continue
+        back, on = points[index - 1] - here, points[(index + 1) % count] - here; lb, lo = np.linalg.norm(back), np.linalg.norm(on); back, on = back / lb, on / lo
+        angle = np.arccos(np.clip(back @ on, -1, 1)); turn = np.pi - angle
+        if turn < 1e-3:
+            continue
+        reach = bend * np.tan(turn / 2)
+        room = lambda span, other: span * (0.5 if closed or 0 < other < count - 1 else 1.0)
+        require(reach <= min(room(lb, index - 1), room(lo, (index + 1) % count)) + 1e-9, f'corner {index} of the pipe has no room for a bend of {bend:g} m: shorten the bend or move the corner')
+        if bend <= 1e-9:
+            line.append((here, on - back)); continue
+        inward = (back + on) / np.linalg.norm(back + on); centre = here + inward * bend / np.cos(turn / 2); e1 = (here + back * reach - centre) / bend; e2 = -back; steps = max(2, int(np.ceil(np.degrees(turn) / 18)))
+        line += [(centre + bend * (np.cos(turn * step / steps) * e1 + np.sin(turn * step / steps) * e2), -np.sin(turn * step / steps) * e1 + np.cos(turn * step / steps) * e2) for step in range(steps + 1)]
+    where = np.array([one for one, _ in line]); keep = [0] + [index for index in range(1, len(where)) if np.linalg.norm(where[index] - where[index - 1]) > 1e-6]
+    line = [line[index] for index in keep]; where = where[keep]
+    tangents = [tangent if tangent is not None else (where[1] - where[0] if index == 0 else where[-1] - where[-2]) for index, (_, tangent) in enumerate(line)]
+    if closed:
+        where, tangents = np.vstack([where, where[:1]]), [*tangents, tangents[0]]
+    tangents = np.array([one / np.linalg.norm(one) for one in tangents]); gone = np.concatenate([[0.0], np.cumsum(np.linalg.norm(np.diff(where, axis=0), axis=1))])
+    return where, tangents, gone
+
+
+def _frames(tangents, closed):
+    """[(front, side)] across a pipe at each of its points, carried along it without a twist: the first looks to the
+    prop's front as nearly as it can. A ring's last is its first."""
+    first = next(way for way in (np.array([0.0, 1.0, 0.0]), np.array([0.0, 0.0, 1.0])) if abs(way @ tangents[0]) < 0.9); found = []
+    for index, tangent in enumerate(tangents):
+        if index:
+            before = tangents[index - 1]; axis = np.cross(before, tangent); sine, cosine = np.linalg.norm(axis), before @ tangent
+            if sine > 1e-9:
+                axis = axis / sine; first = first * cosine + np.cross(axis, first) * sine + axis * (axis @ first) * (1 - cosine)
+        first = first - tangent * (first @ tangent); first = first / np.linalg.norm(first); found.append((first, np.cross(tangent, first)))
+    if closed:  # what the ring turned the frame by is given back along it
+        turn = np.arctan2(found[-1][0] @ found[0][1], found[-1][0] @ found[0][0]); count = len(found) - 1
+        found = [(np.cos(back) * one + np.sin(back) * two, np.cos(back) * two - np.sin(back) * one) for (one, two), back in zip(found, -turn * np.arange(count + 1) / count)]
+    return found
+
+
+def piped(size, block):
+    """[(corners, normals, (across, down))] of a pipe's faces: across its patch runs along it, down it round it. Its
+    ends are closed with the paint they end in."""
+    where, tangents, gone = middle_line(size, block); frames = _frames(tangents, block.get('closed', False)); sides = block.get('sides', SIDES['pipe']); radius = float(block['thick']) / 2; angles = 2 * np.pi * np.arange(sides + 1) / sides; found = []
+    out = np.array([[np.cos(angle) * one + np.sin(angle) * two for angle in angles] for one, two in frames]); mitre = np.ones((len(where), len(angles), 3)) * radius
+    rim = where[:, None] + out * mitre
+    if block.get('bend') == 0:  # a mitred corner's rim lies on the plane between its two runs
+        for index in range(1, len(where) - (0 if block.get('closed') else 1)):
+            before = where[index] - where[index - 1]; before = before / np.linalg.norm(before); plane = tangents[index]
+            flat = out[index] - np.outer(out[index] @ before, before); flat = flat / np.linalg.norm(flat, axis=1, keepdims=True)
+            rim[index] = where[index] + radius * (flat - np.outer(flat @ plane / (before @ plane), before))
+        if block.get('closed'):
+            rim[0] = rim[-1]
+    for i in range(len(where) - 1):
+        for j in range(sides):
+            u0, u1 = gone[i] / gone[-1], gone[i + 1] / gone[-1]
+            found.append((np.array([rim[i, j], rim[i + 1, j], rim[i + 1, j + 1], rim[i, j + 1]]), np.array([out[i, j], out[i + 1, j], out[i + 1, j + 1], out[i, j + 1]]), np.array([[u0, j / sides], [u1, j / sides], [u1, (j + 1) / sides], [u0, (j + 1) / sides]])))
+    if not block.get('closed', False):
+        for index, u, sign in ((0, 0.0, -1), (-1, 1.0, 1)):
+            reach = min(0.03 * block['thick'] / gone[-1], 0.1); high = 0.03 / np.pi  # a small disc of the paint it ends in, a little in from the rim, on the side that faces front
+            found.append((rim[index, :-1], np.repeat([sign * tangents[index]], sides, 0), np.array([[u - sign * reach * (4 + np.cos(angle)), 0.5 + high * np.sin(angle)] for angle in angles[:-1]])))
+    return found
+
+
+def bounds(size, block):
+    """A block's (left, top, right, bottom, near, far): what a box or a turned solid states, and what a pipe takes up."""
+    if 'pipe' not in block:
+        return (*block['front'], *block['depth'])
+    length, depth, height = size; points = np.concatenate([face[0] for face in piped(size, block)]); low, high = points.min(0), points.max(0)
+    return tuple(map(float, ((length / 2 - high[0]) / length, 1 - high[2] / height, (length / 2 - low[0]) / length, 1 - low[2] / height, depth / 2 - high[1], depth / 2 - low[1])))
+
+
+def solid(spec, block):
+    """(flat faces [(way, corners, normals)], faces of a patch of their own [(corners, normals, (across, down))]) of a block of any shape here."""
+    size = spec['size']
+    return ([], piped(size, block)) if 'pipe' in block else turned(size, block, spec) if 'round' in block else (outlined(size, block, spec), [])
+
+
+def patches(spec, block):
+    """{way or 'round': (across, up) in metres} of the patches a block is painted on: the box as each elevation sees
+    it, made finer where a face slopes away, and what goes round a turned solid or a pipe."""
+    size = spec['size']; flat, wrapped = solid(spec, block); found = {}
+    for way in dict.fromkeys(face[0] for face in flat):
+        x0, x1, y0, y1, z0, z1 = box(size, block); wide, high = {'left': (y0 - y1, z1 - z0), 'right': (y0 - y1, z1 - z0), 'top': (x0 - x1, y0 - y1), 'under': (x0 - x1, y0 - y1)}.get(way, (x0 - x1, z1 - z0))
+        axis = int(np.flatnonzero(WAYS[way])[0]); u, v = {0: (1, 2), 1: (0, 2), 2: (0, 1)}[axis]; steep = [1.0, 1.0]
+        for _, _, normals in (face for face in flat if face[0] == way):
+            normal = normals.mean(0); normal = normal / np.linalg.norm(normal); deep = max(abs(normal[axis]), 1e-6)
+            steep = [max(steep[0], float(np.hypot(1, normal[u] / deep))), max(steep[1], float(np.hypot(1, normal[v] / deep)))]
+        found[way] = (wide * min(steep[0], STRETCH), high * min(steep[1], STRETCH))
+    if wrapped and 'pipe' in block:
+        found['round'] = (float(middle_line(size, block)[2][-1]), float(np.pi * block['thick']))
+    elif wrapped:
+        _, _, one, two = _axes(size, block); most = max(radius for _, radius in rings(block)); a, b = np.linalg.norm(one) * most, np.linalg.norm(two) * most
+        found['round'] = (float(np.pi * (3 * (a + b) - np.sqrt((3 * a + b) * (a + 3 * b)))), sum(run[2] for run in _runs(spec, block) if run[3] is None))
+    return found
+
+
+def lay(made, corners, uvs, normals):
+    """Put a flat face of any number of corners on a mesh, wound to look the way its normals do; corners that fall
+    together (a roof's peak) are one."""
+    corners, uvs, normals = np.asarray(corners, float), np.asarray(uvs, float), np.asarray(normals, float); normals = normals / np.linalg.norm(normals, axis=1, keepdims=True)
+    for index in range(1, len(corners) - 1):
+        three = [0, index, index + 1]; across = np.cross(corners[index] - corners[0], corners[index + 1] - corners[0])
+        if np.linalg.norm(across) < 1e-10:
+            continue
+        start = len(made.vertices); made.vertices += list(corners[three]); made.uvs += list(uvs[three]); made.normals += list(normals[three])
+        made.faces.append([start, start + 1, start + 2] if across @ normals.mean(0) > 0 else [start, start + 2, start + 1])
+
+
+def covered(spec, block, way, wide, high):
+    """Which texels of a `wide` by `high` patch the faces painted from it lie on: what of the box the shape fills."""
+    from PIL import Image, ImageDraw
+    image = Image.new('L', (wide, high)); draw = ImageDraw.Draw(image); limits = box(spec['size'], block)
+    for name, corners, _ in solid(spec, block)[0]:
+        if name == way:
+            draw.polygon([(across * wide, down * high) for across, down in seen(way, corners, limits)], fill=255)
+    return np.asarray(image) > 0
+
+
+class Drawing:
+    """An elevation read at points of it (fractions of the prop's box there) and not as a rectangle. Its ground is filled
+    outward from the prop's edge, so that a face that reaches a hair past the drawing takes the edge's colour and not
+    the ground's; `off` still says where the ground was."""
+
+    def __init__(self, picture, quad, ground, hole=None):
+        from scipy import ndimage
+        shown = np.asarray(picture.convert('RGB'), float) / 255; self.ground = np.asarray(ground) > 127; self.quad = quad; self.hole = None if hole is None else np.asarray(hole) < 128
+        rim = ndimage.binary_dilation(self.ground, iterations=2) if not self.ground.all() else self.ground  # the drawing's edge is half ground already
+        rows, columns = ndimage.distance_transform_edt(rim if not rim.all() else self.ground, return_distances=False, return_indices=True) if self.ground.any() and not self.ground.all() else np.indices(self.ground.shape)
+        self.colour = shown[rows, columns]
+
+    def _at(self, across, down):
+        (x0, y0), (x1, _), (_, y2), _ = self.quad
+        return x0 + np.asarray(across, float) * (x1 - x0) - 0.5, y0 + np.asarray(down, float) * (y2 - y0) - 0.5
+
+    def read(self, across, down):
+        x, y = self._at(across, down); high, wide = self.ground.shape; x, y = x.clip(0, wide - 1.001), y.clip(0, high - 1.001); i, j = np.floor(y).astype(int), np.floor(x).astype(int); s, t = (x - j)[..., None], (y - i)[..., None]
+        k, m = np.minimum(i + 1, high - 1), np.minimum(j + 1, wide - 1)
+        return (self.colour[i, j] * (1 - s) + self.colour[i, m] * s) * (1 - t) + (self.colour[k, j] * (1 - s) + self.colour[k, m] * s) * t
+
+    def _mask(self, mask, across, down):
+        x, y = self._at(across, down); high, wide = mask.shape
+        return mask[y.round().astype(int).clip(0, high - 1), x.round().astype(int).clip(0, wide - 1)]
+
+    def off(self, across, down):
+        return self._mask(self.ground, across, down)
+
+    def open(self, across, down):
+        return np.zeros(np.shape(across), bool) if self.hole is None else self._mask(self.hole, across, down)
+
+
+def _levelled(picture):
+    """A picture that goes round a solid without the light and dark its drawing gave it across its width: every column
+    is brought to the middle one's light. What is painted on it, and the light and dark up and down it, stay."""
+    from scipy import ndimage
+    light = np.median(picture.mean(axis=2), axis=0); smooth = ndimage.gaussian_filter1d(light, max(1.0, len(light) / 60), mode='wrap')
+    return (picture * (np.median(smooth) / smooth.clip(0.02)).clip(0.7, 1.4)[None, :, None]).clip(0, 1)
+
+
+def wrap(spec, block, drawings, wide, high):
+    """(what goes round a turned solid as a `high` by `wide` picture, where it is see-through, the share of it read off its front elevation's ground)."""
+    size = spec['size']; start, axis, one, two = _axes(size, block); limits = box(size, block); runs = [run for run in _runs(spec, block) if run[3] is None]; total = sum(run[2] for run in runs)
+    gone = np.concatenate([[0.0], np.cumsum([run[2] for run in runs])]) / total; v = (np.arange(high) + 0.5) / high; which = np.searchsorted(gone, v, side='right').clip(1, len(runs)) - 1
+    share = (v - gone[which]) / np.maximum(gone[which + 1] - gone[which], 1e-12); ends = np.array([[*run[0], *run[1]] for run in runs])[which]
+    along, radius = ends[:, 0] + share * (ends[:, 2] - ends[:, 0]), ends[:, 1] + share * (ends[:, 3] - ends[:, 1])
+    degrees = (np.arange(wide) + 0.5) / wide * 360; angle = np.radians(degrees)
+    points = start + along[:, None, None] * axis + radius[:, None, None] * (np.cos(angle)[None, :, None] * one + np.sin(angle)[None, :, None] * two)
+    left, top, right, bottom = block['front']; near, far = block['depth']; depth = size[1]
+    colour, opened, weights, ground = np.zeros((high, wide, 3)), np.zeros((high, wide)), np.zeros((1, wide)), []
+    for quarter, way in enumerate(_quarters(block)):
+        away = np.abs((degrees - 90 * quarter + 180) % 360 - 180); weight = ((45 + BLEND - away) / (2 * BLEND)).clip(0, 1)[None, :]
+        used = np.flatnonzero(weight[0] > 0); across, down = np.moveaxis(seen(way, points[:, used], limits), -1, 0); name = 'side' if way in ('left', 'right') else way
+        if name in drawings:
+            drawing = drawings[name]
+            if name == 'side':  # the side elevation is seen from the right: the left end is it mirrored
+                across = across if way == 'right' else 1 - across; across, down = (near + across * (far - near)) / depth, top + down * (bottom - top)
+            elif name == 'top':
+                across, down = left + across * (right - left), 1 - far / depth + down * (far - near) / depth
+            else:
+                across, down = (left + across * (right - left)) if name == 'front' else (1 - right + across * (right - left)), top + down * (bottom - top)
+        else:
+            drawing = drawings['front']
+            if block['round'] == 'deep':  # a disc's rim is the colour its face has at the edge
+                across, down = 0.5 - np.sin(angle[used])[None, :] * 0.46 * radius[:, None], 0.5 - np.cos(angle[used])[None, :] * 0.46 * radius[:, None]
+            elif block['round'] == 'across':  # the front goes on over the top and down behind, as on a pipe, so that a collar or a band meets itself
+                across, down = np.moveaxis(seen('front', points[:, used], limits), -1, 0); down = 0.5 + (down - 0.5) * 0.94
+                across = 1 - across if way == 'rear' and block.get('rear') == 'same' else across
+            across, down = left + across * (right - left), top + down * (bottom - top)
+        if drawing is drawings['front']:
+            ground.append(drawing.off(across, down).ravel())
+        colour[:, used] += drawing.read(across, down) * weight[:, used, None]; opened[:, used] += drawing.open(across, down) * weight[:, used]; weights += weight
+    opened = opened / weights > 0.5
+    return _levelled(colour / weights[..., None]), opened if opened.any() else None, float(np.concatenate(ground).mean()) if ground else 0.0
+
+
+def along(spec, block, drawings, wide, high):
+    """What `wrap` gives, of a pipe: along it is across the picture. It is nowhere see-through, and it is its middle line
+    that is held to the drawing, or the stretch it takes its paint from."""
+    size = spec['size']; length, depth, height = size; where, tangents, gone = middle_line(size, block); frames = _frames(tangents, block.get('closed', False)); radius = float(block['thick']) / 2
+    u = (np.arange(wide) + 0.5) / wide * gone[-1]; blend = lambda values: np.stack([np.interp(u, gone, values[:, axis]) for axis in range(3)], -1)
+    middle, tangent = blend(where), blend(tangents); one, two = blend(np.array([frame[0] for frame in frames])), blend(np.array([frame[1] for frame in frames])); angle = (np.arange(high) + 0.5) / high * 2 * np.pi
+    points = middle[None] + 0.85 * radius * (np.cos(angle)[:, None, None] * one[None] + np.sin(angle)[:, None, None] * two[None])
+    if 'paint' in block:
+        left, top, right, bottom = block['paint']; round_ = 0.5 + 0.425 * np.sin(angle)
+        colour = drawings['front'].read(*np.meshgrid(left + (np.arange(wide) + 0.5) / wide * (right - left), top + round_ * (bottom - top)))
+        across, down = np.meshgrid(np.linspace(left, right, 50), np.linspace(top, bottom, 20)); return colour, None, float(drawings['front'].off(across, down).mean())
+    whole = (length / 2, -length / 2, depth / 2, -depth / 2, 0.0, height); fit = lambda way, points_: np.moveaxis(seen(way, points_, whole), -1, 0)
+    colour = drawings['front'].read(*fit('front', points))
+    for name, way in (('top', 'top'), ('side', 'right')):  # a run that goes straight back shows the front only its end
+        if name in drawings:
+            deep = np.abs(tangent[:, 1]) > FLAT; colour[:, deep] = drawings[name].read(*fit(way, points[:, deep]))
+    if block.get('plain'):
+        rough = colour.mean(axis=2) - built._blurred(colour, 3).mean(axis=2); colour = np.clip(np.median(colour.reshape(-1, 3), axis=0) + rough[..., None] * 0.6, 0, 1)
+    straight = np.abs(tangent[:, 1]) <= FLAT
+    return colour, None, float(drawings['front'].off(*fit('front', middle[straight])).mean()) if straight.any() else 0.0
+
+
+def check(name, index, spec, block):
+    """Hold a block of one of these shapes to what it may state."""
+    number = lambda one: type(one) in (int, float); told = f'{name}: block {index}'
+    kinds = [key for key in ('outline', 'round', 'pipe') if key in block]
+    require(len(kinds) <= 1 and not ('taper' in block and kinds not in ([], ['outline'])), f'{told} is an outline, a turned solid or a pipe, one of them, and only an outline or a box tapers')
+    if 'sides' in block:
+        require(kinds in (['round'], ['pipe']) and type(block['sides']) is int and 3 <= block['sides'] <= 64, f'{told}: sides, 3 to 64, is of a turned solid or a pipe')
+    if 'pipe' in block:
+        require(set(block) <= {'pipe', 'thick', 'bend', 'closed', 'sides', 'plain', 'paint'} and type(block.get('plain', False)) is bool and type(block.get('closed', False)) is bool, f'{told}: a pipe states pipe and thick, and may state bend, closed, sides, plain and paint')
+        paint = block.get('paint', [0, 0, 1, 1])
+        require(isinstance(paint, list) and len(paint) == 4 and all(map(number, paint)) and 0 <= paint[0] < paint[2] <= 1 and 0 <= paint[1] < paint[3] <= 1 and not {'plain', 'paint'} <= set(block),
+                f'{told}: paint is [left, top, right, bottom] of the front elevation, a stretch of pipe drawn there, and is not stated with plain')
+        path = block['pipe']; closed = block.get('closed', False)
+        require(isinstance(path, list) and (3 if closed else 2) <= len(path) <= POINTS and all(isinstance(one, list) and len(one) == 3 and all(map(number, one)) for one in path), f'{told}: a pipe is its middle line\'s corners, [across, down, back], two or more')
+        require(number(block.get('thick')) and 0.004 <= block['thick'] <= 5 and number(block.get('bend', 0)) and 0 <= block.get('bend', 0) <= 40, f'{told}: thick is a pipe\'s diameter in metres and bend the radius of its corners')
+        points = np.array(path, float) * [spec['size'][0], spec['size'][2], 1]; steps = np.diff(np.vstack([points, points[:1]]) if closed else points, axis=0)
+        require((np.linalg.norm(steps, axis=1) > 1e-4).all(), f'{told}: a pipe\'s corners lie apart')
+        units = steps / np.linalg.norm(steps, axis=1, keepdims=True); turns = (units * np.roll(units, -1, 0)).sum(1)[: None if closed else -1]
+        require((turns > -0.98).all(), f'{told}: a pipe does not double back on itself')
+        try:
+            left, top, right, bottom, near, far = bounds(spec['size'], block)
+        except ValueError as failure:
+            raise ValueError(f'{told}: {failure}') from None
+        length, depth, height = spec['size']; slack = 0.01
+        require(min(left * length, top * height, near, (1 - right) * length, (1 - bottom) * height, depth - far) >= -slack, f'{told}: the pipe reaches out of the prop\'s size with its thickness')
+        return
+    if 'round' in block:
+        require(block['round'] in ('upright', 'across', 'deep') and 'plain' not in block and ('rear' not in block or block['round'] == 'across'), f'{told}: round is the way its axis runs, upright, across or deep, and a turned solid states neither plain nor rear, but for the rear of one that lies across')
+        profile = block.get('rings', [[0, 1], [1, 1]])
+        require(isinstance(profile, list) and 2 <= len(profile) <= POINTS and all(isinstance(one, list) and len(one) == 2 and all(map(number, one)) and 0 <= one[0] <= 1 and 0 <= one[1] <= 1 for one in profile), f'{told}: rings are [along, radius], shares of the box, two or more')
+        array = np.array(profile, float)
+        require(array[0][0] == 0 and array[-1][0] == 1 and (np.diff(array[:, 0]) >= 0).all() and (np.abs(np.diff(array, axis=0)).sum(1) > 0).all() and array[:, 1].max() == 1,
+                f'{told}: rings run from one end of the box (0) to the other (1), never back, and the widest fills it (1)')
+        require(any(run[3] is None for run in _runs(spec, block)), f'{told}: a turned solid has a side that goes round')
+        return
+    require('rings' not in block, f'{told}: rings are of a turned solid')
+    if 'outline' in block:
+        outline = block['outline']
+        require(isinstance(outline, dict) and set(outline) == {'seen', 'points'} and outline['seen'] in ('front', 'side', 'top') and isinstance(outline['points'], list) and 3 <= len(outline['points']) <= POINTS
+                and all(isinstance(one, list) and len(one) == 2 and all(map(number, one)) and 0 <= one[0] <= 1 and 0 <= one[1] <= 1 for one in outline['points']), f'{told}: an outline states the side it is seen from, front, side or top, and its points, shares of the block\'s box')
+        points = np.array(outline['points'], float)
+        require((points.min(0) == 0).all() and (points.max(0) == 1).all(), f'{told}: an outline reaches every edge of its box; draw the box in to it')
+        require((np.linalg.norm(points - np.roll(points, -1, 0), axis=1) > 1e-6).all() and abs(_area(points)) > 1e-6 and not _crosses(points), f'{told}: an outline does not cross or touch itself')
+    if 'taper' in block:
+        taper = block['taper']; fine = lambda one: number(one) and 0 <= one <= 1
+        require(isinstance(taper, list) and len(taper) == 2 and all(fine(one) or isinstance(one, list) and len(one) == 2 and all(map(fine, one)) for one in taper), f'{told}: taper is the share of the outline at its top and at its foot, each a number or [across, deep], 0 to 1')
+        shares = np.array(_taper(block)); require((shares.max(0) == 1).all(), f'{told}: one end of a taper fills the box each way (1); draw the box in to it')
+        require(block.get('outline', {}).get('seen', 'top') == 'top', f'{told}: an outline seen from the top tapers, or a plain box')

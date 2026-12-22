@@ -91,6 +91,9 @@ class DrawingTests(unittest.TestCase):
             drawing.lengthened(spec, [[0.1, 0.9]], 1.9)
         with self.assertRaisesRegex(ValueError, 'within the prop'):
             drawing.lengthened({**spec, 'blocks': spec['blocks'][1:]}, [[0.05, 0.9]], 2.8)
+        for odd in ({'pipe': [[0.1, 0.5, 0.1], [0.9, 0.5, 0.1]], 'thick': 0.05}, {**spec['blocks'][0], 'round': 'upright'}):  # a shape would be drawn out of its own
+            with self.assertRaisesRegex(ValueError, 'Only plain boxes'):
+                drawing.lengthened({**spec, 'blocks': [*spec['blocks'], odd]}, [[0.1, 0.9]], 2.8)
 
     def test_a_new_picture_is_named_by_what_was_done_and_not_by_the_version_it_came_from(self):
         self.assertEqual(drawing.new_name('door.png', 'open'), 'door-open.png'); self.assertEqual(drawing.new_name('shelf-filled.png', 'dark'), 'shelf-dark.png')

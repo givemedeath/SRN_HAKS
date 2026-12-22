@@ -1,0 +1,152 @@
+import tempfile
+import unittest
+from collections import Counter
+from pathlib import Path
+
+import numpy as np
+from PIL import Image, ImageDraw
+
+from tools.envkit import blocks, shapes
+
+RED, GREEN, BLUE, YELLOW = (200, 40, 40), (40, 200, 40), (40, 40, 200), (200, 200, 40)
+WHOLE = {'front': [0, 0, 1, 1], 'depth': [0, 1]}
+OCTAGON = [[0.293, 0], [0.707, 0], [1, 0.293], [1, 0.707], [0.707, 1], [0.293, 1], [0, 0.707], [0, 0.293]]
+ARCH = [[0, 0], [1, 0], [1, 1], [0.8, 1], [0.8, 0.4], [0.65, 0.25], [0.35, 0.25], [0.2, 0.4], [0.2, 1], [0, 1]]
+STEPS = [[0, 1], [0, 0.75], [0.25, 0.75], [0.25, 0.5], [0.5, 0.5], [0.5, 0.25], [0.75, 0.25], [0.75, 0], [1, 0], [1, 1]]
+
+
+def prop(*stated, size=(1, 1, 1), **keys):
+    return {'shape': 'blocks', 'size': list(size), 'front': {'reference': 'front.png'}, 'blocks': list(stated), **keys}
+
+
+def stripes(*colours, upright=True, size=(600, 600)):
+    """An elevation of as many equal bands as colours, side by side or one over the other, on white ground."""
+    image = Image.new('RGB', (size[0] + 100, size[1] + 100), 'white'); draw = ImageDraw.Draw(image); count = len(colours)
+    for index, colour in enumerate(colours):
+        a, b = index / count, (index + 1) / count
+        draw.rectangle([50 + a * size[0], 50, 49 + b * size[0], 49 + size[1]] if upright else [50, 50 + a * size[1], 49 + size[0], 49 + b * size[1]], fill=colour)
+    return image
+
+
+class Painted:
+    """A built prop one can look at: the colour met by a line of sight."""
+
+    def __init__(self, spec, **pictures):
+        blocks.check('it', spec); self.colour = blocks.maps(spec, pictures, 'it')['base_color']; self.vertices, _, self.uvs, self.faces = blocks.mesh(spec)
+
+    def look(self, eye, towards):
+        """The name of the colour a line from `eye` towards a point meets first: red, green, blue or yellow."""
+        eye = np.asarray(eye, float); way = np.asarray(towards, float) - eye; near, found = np.inf, None
+        for face in self.faces:
+            a, b, c = self.vertices[face]; matrix = np.array([b - a, c - a, -way]).T
+            if abs(np.linalg.det(matrix)) < 1e-12:
+                continue
+            s, t, far = np.linalg.solve(matrix, eye - a)
+            if s >= -1e-9 and t >= -1e-9 and s + t <= 1 + 1e-9 and 0 < far < near:
+                near, found = far, self.uvs[face[0]] * (1 - s - t) + self.uvs[face[1]] * s + self.uvs[face[2]] * t
+        x, y = (found * blocks.SIZE).astype(int); r, g, b = self.colour[min(y, blocks.SIZE - 1), min(x, blocks.SIZE - 1)] > 0.45
+        return {(True, False, False): 'red', (False, True, False): 'green', (False, False, True): 'blue', (True, True, False): 'yellow'}.get((r, g, b))
+
+
+class ShapesTests(unittest.TestCase):
+    def test_every_shape_is_closed_and_looks_outward(self):
+        pipe = lambda *path, **keys: {'pipe': [list(one) for one in path], 'thick': 0.1, **keys}; ring = [(0.1, 0.1, 0.5), (0.9, 0.1, 0.5), (0.9, 0.9, 0.5), (0.1, 0.9, 0.5)]; twenty_four = 12 / np.pi * np.sin(np.pi / 12)
+        eight = 1 - 2 * 0.293 ** 2
+        for block, volume in (({**WHOLE, 'taper': [1, 1]}, 1.0), ({**WHOLE, 'outline': {'seen': 'top', 'points': OCTAGON}}, eight), ({**WHOLE, 'outline': {'seen': 'side', 'points': STEPS}}, 0.625),
+                              ({**WHOLE, 'outline': {'seen': 'front', 'points': ARCH}}, 1 - 0.6 * 0.6 - 0.15 * 0.45), ({**WHOLE, 'outline': {'seen': 'front', 'points': ARCH[::-1]}}, 1 - 0.6 * 0.6 - 0.15 * 0.45),
+                              ({**WHOLE, 'taper': [0, 1]}, 1 / 3), ({**WHOLE, 'taper': [[1, 0], 1]}, 1 / 2), ({**WHOLE, 'round': 'upright'}, np.pi / 4 * twenty_four), ({**WHOLE, 'round': 'across'}, np.pi / 4 * twenty_four),
+                              ({**WHOLE, 'round': 'deep'}, np.pi / 4 * twenty_four), ({**WHOLE, 'round': 'upright', 'rings': [[0, 0], [0.5, 1], [0.5, 0.5], [1, 0.5]]}, np.pi / 4 * twenty_four * (0.5 / 3 + 0.125)),
+                              (pipe((0.1, 0.5, 0.5), (0.9, 0.5, 0.5)), None), (pipe((0.1, 0.9, 0.5), (0.1, 0.2, 0.5), (0.9, 0.2, 0.5), (0.9, 0.2, 0.9)), None), (pipe((0.1, 0.9, 0.5), (0.1, 0.2, 0.5), (0.9, 0.2, 0.5), bend=0), None),
+                              (pipe(*ring, closed=True), None), (pipe(*ring, closed=True, bend=0), None), (pipe((0.1, 0.1, 0.2), (0.9, 0.1, 0.2), (0.9, 0.9, 0.5), (0.1, 0.9, 0.8), closed=True), None)):
+            with self.subTest(block=str(block)[:120]):
+                spec = prop(block, hung=True); blocks.check('it', spec); vertices, normals, uvs, faces = blocks.mesh(spec); edges = Counter(); name = lambda index: tuple(np.round(vertices[index], 5) + 0.0)
+                a, b, c = (vertices[faces[:, corner]] for corner in range(3))
+                self.assertTrue((np.einsum('ij,ij->i', np.cross(b - a, c - a), normals[faces].mean(1)) > 0).all())  # wound the way it looks
+                for face in faces:
+                    edges.update((name(face[corner]), name(face[(corner + 1) % 3])) for corner in range(3))
+                self.assertFalse([edge for edge, count in edges.items() if edges.get(edge[::-1]) != count])  # and every edge is met by its neighbour's
+                found = np.einsum('ij,ij->i', a, np.cross(b, c)).sum() / 6; self.assertGreater(found, 0)
+                if volume is not None:
+                    self.assertAlmostEqual(found, volume, places=3)
+                self.assertTrue((uvs >= 0).all() and (uvs <= 1).all()); self.assertTrue(np.allclose(np.linalg.norm(normals, axis=1), 1))
+
+    def test_a_face_that_slopes_is_painted_by_the_elevation_it_looks_at(self):
+        spec = prop({**WHOLE, 'outline': {'seen': 'top', 'points': OCTAGON}, 'rear': 'same'}, side={'reference': 'side.png'})
+        made = Painted(spec, front=stripes(RED, GREEN, BLUE), side=stripes(YELLOW))
+        self.assertEqual(made.look((0, 3, 0.5), (0, 0, 0.5)), 'green')
+        self.assertEqual(made.look((3, 3, 0.5), (0, 0, 0.5)), 'red')  # the viewer's left is +x: the corner face takes the front's own left
+        self.assertEqual(made.look((-3, 3, 0.5), (0, 0, 0.5)), 'blue'); self.assertEqual(made.look((3, 0, 0.5), (0, 0, 0.5)), 'yellow')
+        self.assertEqual(made.look((-3, -3, 0.5), (0, 0, 0.5)), 'red')  # the same again behind, read the right way round
+
+    def test_a_tapered_block_takes_its_slopes_from_the_top_where_it_is_drawn(self):
+        roof = {**WHOLE, 'taper': [[1, 0], 1]}
+        spec = prop(roof, size=(1, 1, 0.5), top={'reference': 'top.png'}); made = Painted(spec, front=stripes(BLUE, size=(600, 300)), top=stripes(YELLOW, GREEN, upright=False))
+        self.assertEqual((made.look((0, 1, 3), (0, 0.3, 0.2)), made.look((0, -1, 3), (0, -0.3, 0.2))), ('green', 'yellow'))  # the front is at the top view's foot
+        made = Painted(prop(roof, size=(1, 1, 0.5)), front=stripes(BLUE, size=(600, 300))); self.assertEqual(made.look((0, 1, 3), (0, 0.3, 0.2)), 'blue')  # with no top view the front shows them
+
+    def test_an_undrawn_top_takes_the_colour_of_the_sides(self):
+        ramp = {**WHOLE, 'outline': {'seen': 'side', 'points': [[0, 0.3], [0.3, 0], [1, 0], [1, 1], [0, 1]]}}
+        made = Painted(prop(ramp, side={'reference': 'side.png'}), front=stripes(BLUE), side=stripes(RED)); self.assertEqual(made.look((0, -0.2, 3), (0, -0.2, 0)), 'red')
+        made = Painted(prop({**WHOLE, 'round': 'upright'}), front=stripes(GREEN)); self.assertEqual(made.look((0, 0, 3), (0, 0, 0)), 'green')
+
+    def test_a_turned_solid_shows_its_front_the_right_way_round_from_every_side(self):
+        made = Painted(prop({**WHOLE, 'round': 'upright'}), front=stripes(RED, BLUE))
+        for eye, left in (((0, 3, 0), (1, 0, 0)), ((-3, 0, 0), (0, 1, 0)), ((0, -3, 0), (-1, 0, 0)), ((3, 0, 0), (0, -1, 0))):
+            eye, left = np.array(eye, float) + [0, 0, 0.5], np.array(left, float) * 0.2
+            self.assertEqual((made.look(eye + left, left + [0, 0, 0.5]), made.look(eye - left, -left + [0, 0, 0.5])), ('red', 'blue'))
+        for rear, behind in (({}, ('red', 'blue')), ({'rear': 'same'}, ('blue', 'red'))):  # one that lies across carries on over its top, or is lettered again behind
+            made = Painted(prop({**WHOLE, 'round': 'across', **rear}), front=stripes(RED, BLUE)); self.assertEqual((made.look((0.3, 0, 3), (0.3, 0, 0)), made.look((-0.3, 0, 3), (-0.3, 0, 0))), ('red', 'blue'))
+            self.assertEqual((made.look((0.3, -3, 0.5), (0.3, 0, 0.5)), made.look((-0.3, -3, 0.5), (-0.3, 0, 0.5))), behind)
+        made = Painted(prop({**WHOLE, 'round': 'deep'}), front=stripes(RED, BLUE)); self.assertEqual((made.look((0.3, 3, 0.5), (0.3, 0, 0.5)), made.look((3, 0, 0.5), (0, 0, 0.5)), made.look((-3, 0, 0.5), (0, 0, 0.5))), ('red', 'red', 'blue'))  # a disc's rim goes on from its face
+
+    def test_the_light_a_drawing_gives_a_round_thing_is_taken_out(self):
+        shade = np.interp(np.arange(700), [50, 200, 649], [0.9, 1.0, 0.35]); image = Image.fromarray((np.asarray(stripes(YELLOW), float) * np.where(np.arange(700) < 50, 1, np.where(np.arange(700) > 649, 1, shade))[None, :, None]).astype(np.uint8))
+        spec = prop({**WHOLE, 'round': 'upright'}); drawing = shapes.Drawing(image, [(50, 50), (650, 50), (650, 650), (50, 650)], np.asarray(image.convert('L')) > 250)
+        picture, opened, past = shapes.wrap(spec, spec['blocks'][0], {'front': drawing}, 400, 100); light = picture.mean(axis=(0, 2))
+        self.assertLess(light.max() / light.min(), 1.35); self.assertIsNone(opened); self.assertLess(past, 0.05)
+
+    def test_a_pipe_is_painted_along_its_run_all_round_it(self):
+        front = Image.new('RGB', (700, 700), 'white'); draw = ImageDraw.Draw(front); draw.rectangle([50, 50, 649, 149], fill=GREEN); draw.rectangle([50, 150, 149, 649], fill=RED); draw.rectangle([549, 150, 649, 649], fill=BLUE)
+        hoop = {'pipe': [[1 / 12, 1, 0.5], [1 / 12, 1 / 12, 0.5], [11 / 12, 1 / 12, 0.5], [11 / 12, 1, 0.5]], 'thick': 1 / 6 - 0.002, 'bend': 0.1}
+        made = Painted(prop(hoop), front=front)
+        for eye in ((0, 3), (0, -3)):  # behind, the pipe is where it stands: red is at +x from either side
+            self.assertEqual([made.look((x, eye[1], z), (x, 0.0, z)) for x, z in ((5 / 12, 0.4), (0, 11 / 12), (-5 / 12, 0.4))], ['red', 'green', 'blue'])
+        made = Painted(prop({**hoop, 'paint': [0.2, 0.02, 0.8, 0.14]}), front=front); self.assertEqual(made.look((5 / 12, 3, 0.4), (5 / 12, 0, 0.4)), 'green')  # its paint from elsewhere on the drawing
+        with self.assertRaisesRegex(ValueError, 'block 0 lies'):
+            Painted(prop({'pipe': [[0.3, 0.5, 0.5], [0.7, 0.5, 0.5]], 'thick': 0.1}), front=front)  # drawn nowhere
+        self.assertAlmostEqual(blocks.stands(prop(hoop))[0], 1.0, delta=0.01)
+
+    def test_faces_that_curve_are_shaded_as_one_and_corners_are_not(self):
+        around = lambda count: [[0.5 + 0.5 * np.cos(a) / np.cos(np.pi / count), 0.5 + 0.5 * np.sin(a) / np.cos(np.pi / count)] for a in 2 * np.pi * (np.arange(count) + 0.5) / count]
+        for count, taper, soft in ((8, [1, 1], False), (8, [0.6, 1], False), (16, [1, 1], True)):  # a roof of eight sides keeps its hips though its faces meet gently
+            points = np.array(around(count)); points = ((points - points.min(0)) / (points.max(0) - points.min(0))).clip(0, 1).tolist()
+            faces = [face for face in shapes.outlined([1, 1, 1], {**WHOLE, 'outline': {'seen': 'top', 'points': points}, 'taper': taper}, prop(hung=True)) if len(face[1]) == 4]
+            self.assertEqual(all(not np.allclose(normals[0], normals[1]) for _, _, normals in faces), soft); self.assertEqual(len(faces), count)
+
+    def test_what_lies_on_the_ground_has_no_face_there(self):
+        for block in ({**WHOLE, 'outline': {'seen': 'top', 'points': OCTAGON}}, {**WHOLE, 'outline': {'seen': 'side', 'points': STEPS}}, {**WHOLE, 'round': 'upright'}):
+            down = lambda spec: sum(1 for face in blocks.mesh(spec)[3] if blocks.mesh(spec)[1][face[0]][2] < -0.99); self.assertEqual(down(prop(block)), 0); self.assertGreater(down(prop(block, hung=True)), 0)
+
+    def test_a_turned_prop_has_no_mirrored_back(self):
+        self.assertFalse(blocks.mirrored(prop({**WHOLE, 'round': 'upright'}))); self.assertTrue(blocks.mirrored(prop({**WHOLE, 'taper': [0.5, 1]})))
+        self.assertTrue(blocks.mirrored(prop({**WHOLE, 'round': 'upright'}, WHOLE))); self.assertTrue(blocks.mirrored(prop({**WHOLE, 'round': 'across'}))); self.assertFalse(blocks.mirrored(prop({**WHOLE, 'round': 'across', 'rear': 'same'})))
+
+    def test_a_shape_that_cannot_be_built_is_refused(self):
+        outline = lambda *points: {**WHOLE, 'outline': {'seen': 'front', 'points': [list(one) for one in points]}}; pipe = lambda *path, **keys: {'pipe': [list(one) for one in path], 'thick': 0.1, **keys}; level = ((0.1, 0.5, 0.5), (0.9, 0.5, 0.5))
+        for block, told in (({**WHOLE, 'round': 'upright', 'taper': [1, 1]}, 'one of them'), ({**WHOLE, 'sides': 8}, 'sides, 3 to 64'), ({**WHOLE, 'round': 'sideways'}, 'the way its axis runs'), ({**WHOLE, 'round': 'upright', 'rear': 'same'}, 'neither plain nor rear'),
+                            ({**WHOLE, 'round': 'upright', 'rings': [[0, 1], [0.8, 1]]}, 'from one end'), ({**WHOLE, 'round': 'upright', 'rings': [[0, 0.5], [1, 0.5]]}, 'from one end'), ({**WHOLE, 'round': 'upright', 'rings': [[0, 1], [0.6, 1], [0.4, 1], [1, 1]]}, 'from one end'),
+                            ({**WHOLE, 'rings': [[0, 1], [1, 1]]}, 'rings are of a turned solid'), (outline((0, 0), (1, 1), (1, 0), (0, 1)), 'cross or touch'), (outline((0, 0), (0.8, 0), (0.8, 1), (0, 1)), 'every edge'), (outline((0, 0), (1, 1.2), (0, 1)), 'shares of the block'),
+                            ({**WHOLE, 'taper': [0.5, 0.8]}, 'fills the box'), ({**WHOLE, 'taper': [2, 1]}, '0 to 1'), ({**outline((0, 0), (1, 0), (0, 1)), 'taper': [0.5, 1]}, 'seen from the top tapers'),
+                            (pipe(*level, front=[0, 0, 1, 1]), 'a pipe states'), (pipe(level[0]), 'two or more'), (pipe((0.0, 0.5, 0.5), (1, 0.02, 0.5)), 'reaches out'), (pipe(level[0], level[1], level[0]), 'double back'), (pipe(level[0], level[0]), 'lie apart'),
+                            (pipe((0.1, 0.9, 0.5), (0.1, 0.8, 0.5), (0.9, 0.8, 0.5), bend=0.3), 'no room for a bend'), (pipe(*level, plain=True, paint=[0, 0, 1, 1]), 'paint is'), (pipe(*level, paint=[0.5, 0, 0.2, 1]), 'paint is')):
+            with self.subTest(told=told, block=str(block)[:100]), self.assertRaisesRegex(ValueError, told):
+                blocks.check('it', prop(block))
+
+    def test_a_built_shape_keeps_what_it_was_stated_as(self):
+        with tempfile.TemporaryDirectory() as scratch:
+            scratch = Path(scratch); stripes(RED, BLUE).save(scratch / 'front.png'); spec = prop({**WHOLE, 'round': 'upright', 'rings': [[0, 0.8], [0.1, 1], [1, 1]]}, of='sheet/drum')
+            record = blocks.build('drum', spec, scratch, scratch / 'out'); self.assertEqual(record['blocks'], spec['blocks']); self.assertEqual(record['height'], 1); self.assertTrue((scratch / 'out' / 'model.glb').exists())
+
+
+if __name__ == '__main__':
+    unittest.main()
