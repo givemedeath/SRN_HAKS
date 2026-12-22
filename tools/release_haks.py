@@ -172,8 +172,13 @@ def excluded_resources(repo=ROOT):
     """{resource file name, or '.type': excluded pack}: the files git tracks in the packs a release leaves out, and the
     file types tools/release-exclusions.json bars with them, which hold for a file moved out of its pack too."""
     left_out = exclusions(repo)
-    barred = {name.lower(): pack['Name'] for pack in configuration(repo)[1] if pack['Name'] in left_out
-              for name in tracked_files(repo / pack['Path'], repo)}
+    barred = {}
+    for pack in configuration(repo)[1]:
+        if pack['Name'] in left_out:
+            held = tracked_files(repo / pack['Path'], repo)
+            if not held:
+                raise Refused(f"git tracks no file in {pack['Path']}, so nothing says what {pack['Name']} holds")
+            barred.update({name.lower(): pack['Name'] for name in held})
     barred.update({f'.{kind}': pack for kind, pack in exclusions_document(repo).get('resourceTypes', {}).items()})
     return barred
 
@@ -347,6 +352,11 @@ def check_release(folder, repo=ROOT, tools_root=None):
     try:
         document = json.loads((folder / 'release.json').read_text(encoding='utf-8-sig'))
         rows = [*document['packs'], document['talkTable']]
+        if not all(isinstance(row['file'], str) for row in rows) or not all(
+                isinstance(row['pack'], str) for row in document['excluded']):
+            raise TypeError('a file or pack name is no text')
+        if not TAG.match(document['tag']) or not re.match(r'\A[0-9a-f]{40}\Z', document['commit']):
+            raise ValueError('its tag or commit is not one')
         listed = [row['file'] for row in rows]
         digests = {row['file']: (row['sha256'], row['bytes']) for row in rows}
         reported = {row['pack'] for row in document['excluded']}
@@ -416,7 +426,7 @@ def main(argv=None):
                   f"none of the {len(document['excluded'])} excluded")
             return 0
         document = release(args.tag, args.output, args.commit, args.pack, args.single_build, tools_root=args.tools_root)
-    except (Refused, ValueError) as error:
+    except (Refused, ValueError, OSError, subprocess.CalledProcessError) as error:
         print(f'Refused: {error}', file=sys.stderr)
         return 2
     print(f"{'Release' if document['complete'] else 'Dry run (subset)'} {document['tag']} at {document['commit']}: "

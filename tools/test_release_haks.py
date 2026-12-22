@@ -230,6 +230,20 @@ class ReleaseTests(unittest.TestCase):
         with self.assertRaisesRegex(release_haks.Refused, r'srn_a\.hak holds 1 .*srn_b: other\.bmu'):
             self.check()
 
+    def test_letter_case_hides_nothing(self):
+        barred = {'thing.2da': 'srn_b', '.bmu': 'srn_b'}
+        for name in ('THING.2da', 'Other.BMU'):
+            with self.subTest(name), self.assertRaisesRegex(release_haks.Refused, 'srn_b'):
+                release_haks.refuse_excluded('srn_a.hak', [name], barred)
+
+    def test_an_excluded_pack_git_tracks_nothing_of_is_refused(self):
+        builder = json.loads((self.repo / 'hakbuilder.json').read_text())
+        builder['HakList'][0]['Path'] = './gone/'
+        (self.repo / 'hakbuilder.json').write_text(json.dumps(builder))
+        self.exclude('srn_b')
+        with self.assertRaisesRegex(release_haks.Refused, 'tracks no file in ./gone/'):
+            self.run_release('v1.0.0', self.out)
+
     def test_a_broken_or_missing_exclusions_list_is_refused(self):
         self.run_release('v1.0.0', self.out)
         for types in ({'bmu': 'srn_a'}, {'.bmu': 'srn_b'}, {'bmu': ['srn_b']}, ['bmu']):
@@ -264,21 +278,24 @@ class ReleaseTests(unittest.TestCase):
             self.check()
 
     def test_check_refuses_a_folder_that_was_changed(self):
+        # A third pack, so that two are left to be out of order.
+        builder = json.loads((self.repo / 'hakbuilder.json').read_text())
+        builder['HakList'].append({'Name': 'srn_d', 'Path': './srn_d/', 'CompileModels': False})
+        (self.repo / 'hakbuilder.json').write_text(json.dumps(builder))
+        (self.repo / 'srn_d').mkdir()
+        (self.repo / 'srn_d' / 'more.tga').write_bytes(bytes(32))
         self.exclude('srn_b')
         self.run_release('v1.0.0', self.out)
         release, sums, pack = (self.out / n for n in ('release.json', 'SHA256SUMS', 'srn_a.hak'))
         document, original, archive = json.loads(release.read_text()), sums.read_text(), pack.read_bytes()
+        kept = {p.name: p.read_bytes() for p in self.out.iterdir()}
 
         def restore():
             for path in self.out.iterdir():
                 path.unlink()
-            tlk = self.repo / 'srn.tlk'
-            shutil.copyfile(tlk, self.out / 'srn.tlk')
-            release.write_text(json.dumps(document))
-            sums.write_text(original)
-            pack.write_bytes(archive)
+            for name, data in kept.items():
+                (self.out / name).write_bytes(data)
 
-        shutil.copyfile(self.out / 'srn.tlk', self.repo / 'srn.tlk')
         cases = {
             'an excluded archive dropped in': (lambda: (self.out / 'srn_b.hak').write_bytes(archive), r'srn_b\.hak is excluded, but is in the folder'),
             'an excluded pack in the sums': (lambda: sums.write_text(original + f"{'0' * 64}  srn_b.hak\n"), 'is in SHA256SUMS'),
@@ -287,6 +304,19 @@ class ReleaseTests(unittest.TestCase):
             'a pack changed': (lambda: pack.write_bytes(archive + b'x'), 'not the file release.json describes'),
             'an exclusion unreported': (lambda: release.write_text(json.dumps({**document, 'excluded': []})), 'other exclusions.*srn_b'),
             'a pack unlisted': (lambda: release.write_text(json.dumps({**document, 'packs': []})), 'not excluded, in its order'),
+            'the packs in another order': (lambda: release.write_text(json.dumps(
+                {**document, 'packs': document['packs'][::-1]})), 'order or a repeated file'),
+            'other sums': (lambda: sums.write_text(original.replace(original[:64], '0' * 64)), 'SHA256SUMS and release.json disagree'),
+            'an exclusion the list does not have': (lambda: release.write_text(json.dumps(
+                {**document, 'excluded': [*document['excluded'], {'pack': 'srn_c', 'reason': 'x'}]})), 'other exclusions.*srn_c'),
+            'another size': (lambda: release.write_text(json.dumps({**document, 'packs': [
+                {**document['packs'][0], 'bytes': 1}, *document['packs'][1:]]})), 'not the file release.json describes'),
+            'built once': (lambda: release.write_text(json.dumps({**document, 'doubleBuild': False})), 'no whole release'),
+            'a part of a release': (lambda: release.write_text(json.dumps({**document, 'complete': False})), 'no whole release'),
+            'no tag': (lambda: release.write_text(json.dumps({**document, 'tag': 'latest'})), 'no readable release.json'),
+            'no commit': (lambda: release.write_text(json.dumps({**document, 'commit': None})), 'no readable release.json'),
+            'a name that is no text': (lambda: release.write_text(json.dumps(
+                {**document, 'excluded': [{'pack': 1, 'reason': 'x'}]})), 'no readable release.json'),
             'no release file': (release.unlink, 'no readable release.json'),
             'a release file of another shape': (lambda: release.write_text('[]'), 'no readable release.json'),
         }

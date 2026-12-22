@@ -50,10 +50,11 @@ The file SRN_SPRAWLER's world import reads (`docs/designs/world-module-repo.md` 
 
 Remove an entry only when its reason no longer holds, for example once the operator clears that pack for export. Each
 entry also has an `export-ignore` line in `.gitattributes`, which keeps the pack out of the source archives GitHub adds
-to every published release.
+to every published release, and out of GitHub's "Download ZIP", so build local packs from a clone.
 
 What the check cannot see: a tileset file moved out of its excluded pack, or a copy under another name, looks like any
-other file. Only the music is barred by type.
+other file. Only the music is barred by type. A pull request that only adds a barred file to a pack is not stopped; the
+full run on `main` and the release build are.
 
 An excluded pack stays in this repository, and `tools/Build-Haks.ps1` still builds it. Without `srn_music`, rows
 190-194 and 201-337 of `srn_2da`'s `ambientmusic.2da` name tracks that no released pack holds. The rows stay, so that
@@ -67,10 +68,11 @@ gh release download v0.1.1 --repo givemedeath/SRN_HAKS --dir ../release-check
 python tools/release_haks.py --check ../release-check
 ```
 
-The download is about 14 GB. The check refuses the folder when an excluded pack is in `release.json`, `SHA256SUMS` or
-the folder itself, when a pack holds a resource of an excluded pack, when the pack list is not `hakbuilder.json`'s
-without the exclusions, when a file is not the one `release.json` describes, or when `release.json` says it is no whole
-release. It goes by the lists of the checkout it runs in, so a draft built before a pack was excluded is refused.
+Run it in a git checkout with the pinned tools bootstrapped (`tools/Bootstrap-Tools.ps1`). The download is about 14 GB.
+The check refuses the folder when an excluded pack is in `release.json`, `SHA256SUMS` or the folder itself, when a pack
+holds a resource of an excluded pack, when the pack list is not `hakbuilder.json`'s without the exclusions, when a file
+is not the one `release.json` describes, or when `release.json` says it is no whole release (a `-dryrun` tag may be a
+part of one). It goes by the lists of the checkout it runs in, so a draft built before a pack was excluded is refused.
 
 ## Making a release
 
