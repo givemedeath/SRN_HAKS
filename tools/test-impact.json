@@ -6177,6 +6177,18 @@
       "tools/tailorkit/drape_blender.py"
     ],
     "tools/tailorkit/drape_blender.py": [],
+    "tools/tailorkit/gear.py": [
+      "tools/armorkit/__init__.py",
+      "tools/armorkit/export.py",
+      "tools/armorkit/lanyard.py",
+      "tools/armorkit/registry.py",
+      "tools/armorkit/texture.py",
+      "tools/tailorkit/bag.py",
+      "tools/tailorkit/bib.py",
+      "tools/tailorkit/motif.py",
+      "tools/tailorkit/tailor.py",
+      "tools/tailorkit/utility.py"
+    ],
     "tools/tailorkit/jacket.py": [
       "tools/armorkit/__init__.py",
       "tools/armorkit/export.py",
@@ -6189,10 +6201,12 @@
       "tools/phenomorpher/phenomorpher/engine/__init__.py",
       "tools/phenomorpher/phenomorpher/engine/native_motion.py",
       "tools/tailorkit/blazer.py",
+      "tools/tailorkit/motif.py",
       "tools/tailorkit/puffer.py",
       "tools/tailorkit/seated.py",
       "tools/tailorkit/tailor.py"
     ],
+    "tools/tailorkit/motif.py": [],
     "tools/tailorkit/puffer.py": [
       "tools/tailorkit/trim.py"
     ],
@@ -6233,6 +6247,8 @@
       "tools/tailorkit/cap.py",
       "tools/tailorkit/design.py",
       "tools/tailorkit/drape.py",
+      "tools/tailorkit/gear.py",
+      "tools/tailorkit/motif.py",
       "tools/tailorkit/register.py",
       "tools/tailorkit/utility.py"
     ],
@@ -6269,6 +6285,18 @@
       "tools/tailorkit/__init__.py",
       "tools/tailorkit/design.py",
       "tools/tailorkit/tailor.py"
+    ],
+    "tools/tailorkit/test_gear.py": [
+      "tools/armorkit/__init__.py",
+      "tools/armorkit/export.py",
+      "tools/tailorkit/__init__.py",
+      "tools/tailorkit/design.py",
+      "tools/tailorkit/gear.py",
+      "tools/tailorkit/jacket.py",
+      "tools/tailorkit/motif.py",
+      "tools/tailorkit/tailor.py",
+      "tools/tailorkit/test_bag.py",
+      "tools/tailorkit/test_uniform.py"
     ],
     "tools/tailorkit/test_jacket.py": [
       "tools/armorkit/__init__.py",
@@ -8119,6 +8147,7 @@
     "tools/tailorkit/test_cap.py",
     "tools/tailorkit/test_coat_baseline.py",
     "tools/tailorkit/test_design.py",
+    "tools/tailorkit/test_gear.py",
     "tools/tailorkit/test_jacket.py",
     "tools/tailorkit/test_record.py",
     "tools/tailorkit/test_seated.py",

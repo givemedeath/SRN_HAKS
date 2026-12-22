@@ -15,18 +15,20 @@
  "glow": {
   "colour": [
    1.0,
-   0.5,
-   0.1
+   0.62,
+   0.12
   ],
   "channels": {
-   "chest": "metal2"
+   "chest": "cloth2"
   }
  },
  "notes": [
-  "Top: a dark grey T-shirt under a cut-off, a sleeveless black jacket hanging open, brass studs over the shoulders and down its fronts; on its back the gang's patch, a diamond between two rockers, in a sun orange, lit. The sheet's sun sign on the shirt's front (a chest print of armorkit's), the woven trim on the jacket, the chains and the chest pouches are left out.",
-  "Trousers: khaki work trousers with cargo pockets, a strapped black pad over each knee and a gold cloth tied round the right thigh (the sheet's woven panel hanging from the hip is left out). Boots: black work boots.",
-  "Gloves: black work gloves (the sheet's are fingerless: a glove is the whole hand). Belt: a black leather belt, a piece of its own on the belt slot.",
-  "Glow: the patch on the cut-off's back glows a sun orange (user, 2026-12-22: glow on outfits where it suits them)."
+  "Pilot of the gangers' sheet at its panel's detail (user, 2026-12-22: \"pilot one gang outfit to sheet fidelity\").",
+  "Top: a dark T-shirt, the gang's sun sign printed on its chest in gold, lit; two gold chains round the neck. Over it, on the robe slot (robe 7070, `jacket --kind 'street jacket' --open`), a black jacket worn open: a stand collar, snaps, a woven band down each front, round each upper sleeve and at each cuff. The sheet's sleeves are pushed up the forearms; these end at the wrists.",
+  "Belt slot: a brown leather belt and buckle and the gang's gear (`gear`): three flapped pouches on a strap round the belly, a black cloth hung over the left thigh with a woven band along its foot and a woven sash down its front edge to the knee, fringed, and a holster strapped to the right thigh with its pistol.",
+  "Trousers: khaki work trousers with cargo pockets, a hard black shell strapped over each knee. Boots: brown lace-up work boots (the sheet's trousers are bloused into taller boots).",
+  "Hands: black fingerless gloves, a strap and snap across each. The sheet's forearm tattoos and wrist bands are under the jacket's sleeves.",
+  "Glow: the sun sign on the T-shirt glows gold (user, 2026-12-22: glow on outfits where it suits them)."
  ],
  "garments": {
   "shirt": {
@@ -42,20 +44,24 @@
    "neck": "buttoned",
    "stripe": null,
    "patch": null,
-   "vest": "cut-off"
+   "vest": "none",
+   "print": "sun sign",
+   "necklace": true,
+   "dark": true
   },
   "forearms": {
    "kind": "bare"
   },
   "hands": {
-   "kind": "gloves"
+   "kind": "fingerless gloves"
   },
   "trousers": {
    "kind": "street trousers",
    "cargo": true,
    "knee_pads": true,
+   "knee_shells": true,
    "stripe": false,
-   "bandana": true,
+   "bandana": false,
    "chain": false
   },
   "feet": {
@@ -63,11 +69,21 @@
   },
   "apron": null,
   "belt": {
-   "kind": "leather belt",
-   "pieces": []
+   "kind": "gear belt",
+   "pieces": [
+    "pouches",
+    "hip cloth",
+    "holster"
+   ]
   },
   "neck": null,
-  "robe": []
+  "robe": [
+   {
+    "number": 7070,
+    "kind": "street jacket",
+    "open": true
+   }
+  ]
  },
  "variants": []
 }

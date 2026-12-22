@@ -86,7 +86,7 @@ def main(argv=None):
     p.add_argument('--over-number', type=int, help="their part number (the puffer jacket's default: 4020)")
     p.add_argument('--wear', type=float, default=0.5)
     p.add_argument('--open', action='store_true', help='worn open: its front cut away and lined (robe 4021), the shirt showing')
-    p.add_argument('--kind', default='puffer jacket', choices=('puffer jacket', 'blazer'), help="its cut (default the puffer jacket; a blazer is the office worker's, robe 5010)")
+    p.add_argument('--kind', default='puffer jacket', choices=('puffer jacket', 'blazer', 'street jacket'), help="its cut (default the puffer jacket; a blazer is the office worker's, robe 5010; a street jacket a ganger's, cut off at the waist)")
     p.add_argument('--model', help="the outfit it is of, in its records (the puffer jacket's default: street-vendor)")
     p.add_argument('--animations', action='append', required=True, help="folder of the base game's animation models (the jacket is rested standing); repeat for each")
     p.add_argument('--sheet', action='store_true', help='draw nine offline poses from front and left in OUTPUT/review.png after the gates pass')

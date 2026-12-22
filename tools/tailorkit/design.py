@@ -59,10 +59,14 @@ DEFAULTS = {
         },
         # a T-shirt (the gangers'): a jersey, its neck a ribbed band, short sleeves hemmed. `vest`: a `cut-off` worn over
         # it, a sleeveless denim or leather jacket open down the front (the second cloth), studs on its shoulders and
-        # fronts (the first metal), a gang's patch and rockers on its back (the second metal)
+        # fronts (the first metal), a gang's patch and rockers on its back (the second metal). `print`: a motif printed on its
+        # chest (`motif.PRINTS`), in the second cloth, so not under a cut-off, which is drawn in it; `necklace`: two chains
+        # hung round the neck over it (the first metal); `dark` as below
         'tee': {
             'sleeve': {'to': 0.45, 'end': 'cuff'}, 'collar': True, 'placket': False, 'pocket': None, 'hood': False, 'neck': 'buttoned',
             'stripe': {'below_neck': 0.215, 'width': 0.05, 'sleeve_from': 0.035}, 'patch': 'right', 'vest': 'none',
+            'print': None, 'necklace': False,
+            'dark': False,  # a black shirt: drawn low, for the neutral grey row (cloth 60), which alone reads black in the game
         },
         # a hooded sweatshirt: a fleece zipped down the front, its hood bunched round the neck and down the back (the
         # second leather), long sleeves (the forearms `shirt sleeves`, their cuffs `elastic`), a pouch pocket (`pouch`),
@@ -82,6 +86,7 @@ DEFAULTS = {
     },
     'hands': {
         'gloves': {},
+        'fingerless gloves': {},  # work gloves cut off at the fingers' first joints: the fingers the body's own skin
         'bare': {},
     },
     'trousers': {
@@ -93,8 +98,9 @@ DEFAULTS = {
         'uniform trousers': {'cargo': True, 'bands': False, 'knee_pads': False, 'check': False},
         # a ganger's: work trousers with `knee_pads` or none, a `stripe` down the outside of each leg (a leg's first leather and the pelvis's second: `tailor.TRIM_LEG`, the
         # gang's colour) and a `bandana` tied round the right thigh (the first cloth, with the pocket bags), a wallet `chain` from the belt to the back
-        # pocket on the left (the first metal)
-        'street trousers': {'cargo': True, 'knee_pads': False, 'stripe': False, 'bandana': False, 'chain': False},
+        # pocket on the left (the first metal). `knee_shells`: each knee pad a hard shell of its own standing on the shin's
+        # top, riveted (with `knee_pads`, whose straps hold it)
+        'street trousers': {'cargo': True, 'knee_pads': False, 'knee_shells': False, 'stripe': False, 'bandana': False, 'chain': False},
     },
     'feet': {
         'work boots': {},
@@ -109,6 +115,10 @@ DEFAULTS = {
     'belt': {
         'utility belt': {'pieces': ['reader', 'holder', 'bottles', 'towel']},
         'leather belt': {'pieces': ['towel']},  # a plain belt and buckle over the apron; pieces of 'towel', 'opener'
+        # a ganger's (`gear`, worn without an apron): a leather belt and buckle in the trousers' loops and, of its pieces,
+        # `pouches` on a strap round the belly, a `hip cloth` hung from the belt over the left thigh with a woven sash
+        # down its front edge, and a `holster` strapped to the right thigh
+        'gear belt': {'pieces': ['pouches', 'hip cloth', 'holster']},
     },
     'neck': {
         'work cap': {},
@@ -119,15 +129,19 @@ DEFAULTS = {
         # a suit jacket (the office worker 5010): single-breasted, notched lapels, two buttons, flap pockets, its collar
         # laid flat under the shirt's; `open`: worn unbuttoned, the shirt and tie showing between its fronts
         'blazer': {'open': True},
+        # a ganger's jacket (`jacket.KINDS`): a blazer's smooth cut with a stand collar, snaps, and a woven band down
+        # each front, round each upper sleeve and the cuffs
+        'street jacket': {'open': True},
     },
 }
 # The settings that take one of a few values (a list setting: any of them, each once); the rest are numbers or flags.
 CHOICES = {
-    ('shirt', 'sleeve.end'): ('cuff', 'rolled', 'long'), ('forearms', 'cuff'): ('buttoned', 'elastic', None), ('shirt', 'neck'): ('buttoned', 'open'), ('shirt', 'pocket'): ('left', 'right', 'both', None), ('shirt', 'patch'): ('left', 'right', 'both', None), ('shirt', 'tie'): ('neat', 'loose', None), ('shirt', 'vest'): ('none', 'hi-vis', 'cut-off', None),
+    ('shirt', 'sleeve.end'): ('cuff', 'rolled', 'long'), ('forearms', 'cuff'): ('buttoned', 'elastic', None), ('shirt', 'neck'): ('buttoned', 'open'), ('shirt', 'pocket'): ('left', 'right', 'both', None), ('shirt', 'patch'): ('left', 'right', 'both', None), ('shirt', 'tie'): ('neat', 'loose', None), ('shirt', 'vest'): ('none', 'hi-vis', 'cut-off', None), ('shirt', 'print'): ('sun sign', None),
     ('apron', 'material'): ('canvas', 'leather'), ('apron', 'straps'): ('neck', 'crossback'), ('apron', 'pockets'): ('chest', 'hip'),
-    ('belt', 'pieces'): ('reader', 'holder', 'bottles', 'towel', 'opener'),
+    ('belt', 'pieces'): ('reader', 'holder', 'bottles', 'towel', 'opener', 'pouches', 'hip cloth', 'holster'),
 }
-PIECES = {'leather belt': ('towel', 'opener')}  # the pieces of a belt that takes only some of them
+PIECES = {'utility belt': ('reader', 'holder', 'bottles', 'towel', 'opener'), 'leather belt': ('towel', 'opener'),
+          'gear belt': ('pouches', 'hip cloth', 'holster')}  # the pieces each kind of belt takes
 # The least and the most a number may be: a share of a limb, metres, or how soiled.
 RANGES = {
     ('shirt', 'sleeve.to'): (0.3, 1.0), ('shirt', 'stripe.below_neck'): (0.0, 1.0), ('shirt', 'stripe.width'): (0.001, 0.3),
@@ -138,7 +152,7 @@ GLOW_CHANNELS = ('cloth1', 'cloth2', 'leather1', 'leather2', 'metal1', 'metal2')
 GLOW_PARTS = ('chest', 'bicep', 'fore', 'hand', 'pelvis', 'leg', 'shin', 'foot')  # the fitted parts, as `tailor.kind_of` names them
 OPTIONAL = ('apron', 'belt', 'neck')  # may be null: the outfit has none
 KINDS = {garment: tuple(kinds) for garment, kinds in DEFAULTS.items()}
-NULLABLE = ('stripe', 'patch', 'pocket', 'tie')  # settings that may be null: there is none
+NULLABLE = ('stripe', 'patch', 'pocket', 'tie', 'print')  # settings that may be null: there is none
 VARIANT_KEYS = {'name', 'number', 'dirt', 'coated', 'belt', 'bag'}  # a belt-slot variant: the apron soiled, coated, or worn without the
 # belt; or, of an outfit without an apron, its belt with a shoulder bag (`bag`: the strap over the right shoulder, the bag on the right hip)
 
@@ -146,7 +160,7 @@ VARIANT_KEYS = {'name', 'number', 'dirt', 'coated', 'belt', 'bag'}  # a belt-slo
 def _typed(value, default, where):
     """`value`, refused unless it is of `default`'s kind: a flag, a number, a word, a list or an object."""
     kinds = {bool: (bool, 'true or false'), int: ((int, float), 'a number'), float: ((int, float), 'a number'), str: (str, 'a word'),
-             list: (list, 'a list'), dict: (dict, 'an object')}
+             list: (list, 'a list'), dict: (dict, 'an object'), type(None): (str, 'a word')}  # a setting that is none by default names its choice
     kind, said = kinds[type(default)]
     require(isinstance(value, kind) and (isinstance(default, bool) or not isinstance(value, bool)), f'{where}: {value!r} is not {said}')
     return value

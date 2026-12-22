@@ -197,7 +197,18 @@ FITTED = {'g': (0.03, 0.10)}  # (`closed_in`) by the body's race letter, a smoot
 # from the hem to the collar, a smooth barrel; the other bodies' blazers stay as approved.
 KINDS = {'puffer jacket': {'puff': PUFF, 'open': OPEN, 'collar': None, 'press': None, 'skirt': None, 'fit': None, 'channels': ('cloth1', 'cloth2', 'metal1')},
          'blazer': {'puff': (0.004, 0.0), 'open': (0.075, 0.10), 'collar': COLLAR_FLAT, 'press': PRESSED, 'skirt': SKIRT, 'fit': FITTED,
-                    'channels': ('cloth1', 'cloth2', 'leather1')}}
+                    'channels': ('cloth1', 'cloth2', 'leather1')},
+         # a ganger's jacket (the gangers' sheet, panel 10; 2026-12-22): the blazer's smooth cut with its collar left standing, cut off
+         # at the waist (`crop`, `cropped`: metres its hem lies over the waist's joint, and from how far over the waist the trunk is
+         # drawn up to it), painted by `paint_street`
+         'street jacket': {'puff': (0.004, 0.0), 'open': (0.07, 0.105), 'collar': None, 'press': PRESSED, 'skirt': None, 'fit': FITTED, 'crop': (0.012, 0.20),
+                           'channels': ('cloth1', 'cloth2', 'leather1', 'leather2', 'metal1')}}
+STREET_SHADE = 44  # a street jacket's cloth: low, on the neutral grey row (cloth 60), which reads black
+STREET = {'band': (0.007, 0.044), 'hem': 0.036, 'cuff': 0.044, 'collar': 0.028, 'sleeve': (0.34, 0.044), 'snaps': (0.064, 0.072, 0.0052),
+          'pocket': (0.15, 0.085, 0.075, 0.028), 'back': (0.19, 0.085)}  # metres: its woven band, in from a front's edge and wide; its knit hem's, cuffs' and
+# collar's heights; the band round each upper sleeve, its top as a share of the upper arm and its width; its snaps, in from the edge, apart and their radius; a
+# chest pocket's flap, below the collar's top, in from the edge, wide and tall; the sun sign on its back, its middle below the collar's top and its size
+THREADS = (('cloth1', STREET_SHADE - 10), ('cloth2', 128), ('leather1', 192), ('leather2', 118))  # a woven band's ground and its three colours (`motif.woven`)
 
 
 def donor(path):
@@ -346,6 +357,21 @@ def skirted(vertices, bones, matrix, frames, skirt=SKIRT):
     matrix[:, chest] -= moved
     matrix[:, hips] += moved
     return bones, matrix
+
+
+def cropped(vertices, faces, torso, on_arm, crop):
+    """A jacket cut off at the waist (`KINDS`' `crop`): the trunk below `crop[1]` over the waist's joint drawn up evenly
+    so its hem, run straight (`levelled`), lies `crop[0]` over it. What hung over the hips now lies round the waist, at
+    the waist's own girth (`boxed` held it within `HEM_ROOM` of that), so the hem stands a little off the belt."""
+    vertices = np.array(vertices, float)
+    trunk = on_arm < 0.3
+    level = float(vertices[trunk, 2].min())
+    top, target = float(torso[2]) + crop[1], float(torso[2]) + crop[0]
+    if level >= target:
+        return vertices
+    low = trunk & (vertices[:, 2] < top)
+    vertices[low, 2] = top - (top - vertices[low, 2]) * (top - target) / (top - level)
+    return evened(vertices, faces, 2, 0.3, keep=~low)
 
 
 def refined(points, faces, chosen):
@@ -1998,6 +2024,8 @@ def made(base_mesh, body_pack, body, outfit=None, open_front=False, *, folders, 
         surface = closed_in(surface, faces, frames, under, np.maximum(arms['l'], arms['r']), fit)
     surface = shoulders_in(surface, frames, bones, matrix, bind)
     surface = levelled(surface, faces, torso, np.maximum(arms['l'], arms['r']))
+    if cut_as.get('crop') is not None:
+        surface = cropped(surface, faces, torso, np.maximum(arms['l'], arms['r']), cut_as['crop'])
     if cut_as['collar'] is not None:
         surface, record['collarDown'] = collar_flat(surface, np.maximum(arms['l'], arms['r']) < 0.3, cut_as['collar'])
         record['collarDown'] = round(record['collarDown'], 4)
@@ -2273,6 +2301,96 @@ def paint_blazer(points, normals, marks, wear=0.3, opened=None):
     return np.clip(np.round(shade), texture.SHADES[0], texture.SHADES[1]).astype(int), layer, height, rough
 
 
+def paint_street(points, normals, marks, wear=0.5, opened=None):
+    """(shade, layer, height, rough) per texel of a street jacket (`KINDS`): a black canvas in the first cloth, drawn low for
+    the neutral grey row; a ribbed knit collar, hem and cuffs, two lines of the band's first colour round each; a woven
+    band (`motif.woven`: its colours the second cloth, the first and the second leather, spare channels, thread) down
+    each front inside its edge and round each upper sleeve (`marks['upper']`: each side's shoulder and elbow); snaps
+    beside the bands (the first metal); a flapped pocket on each breast; the gang's sun sign on the back in the band's
+    first colour; side seams and a yoke's."""
+    from . import motif
+    count = len(points)
+    canvas = np.sin(2 * np.pi * (points[:, 0] + points[:, 2]) / 0.0022) * np.sin(2 * np.pi * (points[:, 1] - points[:, 2]) / 0.0022)
+    shade = 10 * canvas + 10 * (texture.grain(points, 0.006, seed=801) - 0.5)  # off the cloth's own shade, evened at the end
+    layer = np.full(count, export.LAYERS['cloth1'])
+    height = 0.00009 * canvas
+    rough = np.full(count, 0.8)
+    arm, torso = marks['arm'], marks['torso']
+    trunk, sleeve = arm < 0.5, arm > 0.5
+    x, z = points[:, 0] - torso[0], points[:, 2]
+    front, back = (points[:, 1] > torso[1]) & trunk, (points[:, 1] < torso[1]) & trunk
+    edge = marks['edge'] if marks['open'] else np.abs(x)
+    collar, hem, cuff = marks['collar'], marks['hem'], marks['cuff']
+    top = float(np.max(z[trunk & (collar < 0.01)])) if (trunk & (collar < 0.01)).any() else float(z.max())
+    thread = np.full(count, -1)
+    inset, wide = STREET['band']
+    banded = front & (edge > inset) & (edge < inset + wide) & (collar > STREET['collar']) & (hem > STREET['hem'])
+    thread = np.where(banded, motif.woven(z, edge - inset, wide), thread)
+    shade -= SEAM_LINE * front * (_line(edge - inset, 0.0006) + _line(edge - inset - wide, 0.0006))
+    for side, (shoulder, elbow) in marks.get('upper', {}).items():  # round each upper sleeve
+        shoulder, elbow = np.asarray(shoulder, float), np.asarray(elbow, float)
+        long = float(np.linalg.norm(elbow - shoulder))
+        axis = (elbow - shoulder) / long
+        rel = points - shoulder
+        down = rel @ axis
+        flat = rel - down[:, None] * axis
+        ahead = _unit(np.array([0.0, 1.0, 0.0]) - axis[1] * axis)
+        around = np.arctan2(flat @ np.cross(axis, ahead), flat @ ahead)
+        start = STREET['sleeve'][0] * long
+        ring = sleeve & ((x > 0) == (side == 'r')) & (down > start) & (down < start + STREET['sleeve'][1])
+        thread = np.where(ring, motif.woven((around + np.pi) * 0.058, down - start, STREET['sleeve'][1]), thread)
+        shade -= SEAM_LINE * sleeve * ((x > 0) == (side == 'r')) * (_line(down - start, 0.0006) + _line(down - start - STREET['sleeve'][1], 0.0006))
+    knit = (trunk & ((collar < STREET['collar']) | (hem < STREET['hem']))) | (sleeve & (cuff < STREET['cuff']))
+    deep = np.where(sleeve, cuff / STREET['cuff'], np.where(collar < STREET['collar'], collar / STREET['collar'], hem / STREET['hem']))
+    ribs = 0.5 + 0.5 * np.sin(2 * np.pi * (points[:, 0] + points[:, 1]) / 0.004)
+    shade = np.where(knit, -8 + 18 * ribs, shade)
+    height = np.where(knit, 0.0003 * ribs, height)
+    thread = np.where(knit & ((np.abs(deep - 0.34) < 0.075) | (np.abs(deep - 0.66) < 0.075)), 1, thread)
+    shade -= SEAM_LINE * 1.5 * ~knit * _line(np.where(sleeve, cuff - STREET['cuff'], np.minimum(collar - STREET['collar'], hem - STREET['hem'])), 0.0008)
+    # snaps down each front beside its band
+    inside, apart, radius = STREET['snaps']
+    snap = front & ~knit & (np.hypot(edge - inside, np.mod(z, apart) - apart / 2) < radius)
+    # a flapped pocket on each breast
+    below, inside, wide, tall = STREET['pocket']
+    across, down = edge - inside, (top - below) - z
+    rim = np.minimum(np.minimum(across, wide - across), np.minimum(down, tall - down))
+    flap = front & (rim > 0) & (down > 0)
+    shade += 12 * flap
+    height += 0.0010 * flap * _smooth(0.0, 0.003, rim)
+    shade -= STITCHED * flap * _stitches(rim - 0.004, z + points[:, 0])
+    shade -= 30 * front * ~flap * (down > tall) * (down < tall + 0.008) * (across > 0) * (across < wide)
+    snap |= flap & (np.hypot(across - wide / 2, down - (tall - 0.009)) < radius)
+    # the back: a yoke's seam, a seam down each side, the gang's sun sign
+    shade -= SEAM_LINE * 1.5 * back * _line(top - z - 0.115, 0.0007)
+    shade -= SEAM_LINE * trunk * _line(points[:, 1] - torso[1], 0.0007) * (np.abs(x) > 0.08)
+    at, size = STREET['back']
+    sign = back & (normals[:, 1] < -0.2) & motif.sun_sign(x, (top - at) - z, size)
+    thread = np.where(sign & (texture.grain(points, 0.0035, seed=803) > 0.36 * wear), 1, thread)
+    for k, (channel, value) in enumerate(THREADS):
+        here = thread == k
+        layer = np.where(here, export.LAYERS[channel], layer)
+        shade = np.where(here, value - STREET_SHADE, shade)
+    height += 0.0004 * (thread >= 0)
+    lining = (marks['lining'] > 0.5) & (points[:, 1] > torso[1]) & (normals[:, 1] < 0.2) & trunk
+    layer = np.where(lining, export.LAYERS['cloth1'], layer)
+    shade = np.where(lining, -30 + 6 * (texture.grain(points, 0.02, seed=805) - 0.5), shade)
+    height = np.where(lining, 0.0, height)
+    cloth = (layer == export.LAYERS['cloth1']) & ~lining
+    shade += cloth * wear * (14 * (texture.grain(points, 0.03, seed=807) - 0.5) + 0.5 * WEATHER * weathered(points, normals, 809))
+    shade += cloth * wear * 16 * np.clip(1 - _smooth(0.0, 0.012, np.minimum(edge, hem)), 0, 1) * front  # rubbed pale along its edges
+    shade = STREET_SHADE + np.where(layer == export.LAYERS['cloth1'], DRESS_EVEN, 1.0) * shade
+    layer = np.where(snap, export.LAYERS['metal1'], layer)
+    shade = np.where(snap, 196.0, shade)
+    height += 0.0012 * snap
+    rough = np.where(snap, 0.36, rough)
+    if opened is not None:
+        shade *= 1.0 - AO_DARK * (1.0 - np.clip(opened, 0.0, 1.0))
+    return np.clip(np.round(shade), texture.SHADES[0], texture.SHADES[1]).astype(int), layer, height, rough
+
+
+PAINTERS = {'blazer': paint_blazer, 'street jacket': paint_street}  # by kind; the puffer's is `paint`
+
+
 def finite(mark):
     """A mark as the texture reads it between corners: `FAR` where it is far everywhere off its part, else as it is. Held
     at `FAR` itself, every baffle past the ninth of a Troll's was one dark stitch line (2026-12-11)."""
@@ -2300,6 +2418,7 @@ def write(xatlas, output, body_pack, body, number, donor_path, outfit=None, wear
     puffer jacket, or a blazer, painted by `paint_blazer`), `model` the outfit it is of. The record."""
     require(kind in KINDS, f'TailorKit builds no jacket of kind {kind!r}; it builds {", ".join(KINDS)}')
     require(not detail or kind != 'blazer' or open_front, '--detail requires --open for a blazer')
+    require(not detail or kind in ('puffer jacket', 'blazer'), f'--detail models a puffer\'s or a blazer\'s pieces, none of a {kind}\'s')
     require(len(folders) > 0, "The jacket is rested standing and animated by the base game's animations (--animations)")
     output = Path(output)
     if seated:
@@ -2333,11 +2452,13 @@ def write(xatlas, output, body_pack, body, number, donor_path, outfit=None, wear
     # each mark read where the texel lies between its face's corners: read at one corner, the baffles' shading stepped
     # face by face into triangles in the client (2026-12-08); a mark that is far everywhere off its part held at `FAR`
     texel_marks = {**marks, **{key: value.reshape(-1) for key, value in samples.items()}}
-    if open_front and (not detail or kind == 'blazer'):
+    if open_front and (not detail or kind != 'puffer jacket'):
         texel_marks['edge'] = scipy.spatial.cKDTree(zip_line(vertices, faces, marks)).query(points.reshape(-1, 3))[0]
     if kind == 'blazer':
         texel_marks['arms'] = {side: tuple(np.asarray(frames[side + name], float)[:3, 3] for name in ('forearm_g', 'hand_g')) for side in 'lr'}
-    painter = paint_blazer if kind == 'blazer' else paint
+    if kind == 'street jacket':
+        texel_marks['upper'] = {side: tuple(np.asarray(frames[side + name], float)[:3, 3] for name in ('bicep_g', 'forearm_g')) for side in 'lr'}
+    painter = PAINTERS.get(kind, paint)
     shade, layer, height, rough = painter(points.reshape(-1, 3), face_normals[owner], texel_marks, wear, opened.reshape(-1))
     shade, layer, height, rough = (a.reshape(side, side) for a in (shade, layer, height, rough))
     _, shade, layer = texture.spread(covered, shade, layer, passes=None)
