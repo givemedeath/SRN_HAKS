@@ -103,6 +103,48 @@ class LanyardTests(unittest.TestCase):
         self.assertAlmostEqual(measures['cardTop'], lanyard.CARD_TOP * (1.6 - 1.2), places=6)
         self.assertLess(sum(len(made[key][1]) for key in made), lanyard.BUDGET)
 
+    def test_a_ray_lost_down_the_collar_takes_its_place_from_its_neighbours(self):
+        aim = np.stack([np.linspace(-0.05, 0.05, 9), np.zeros(9), np.full(9, 1.5)], axis=1)
+        ring = aim + [0.0, 0.01, 0.02]
+        for gone in ((0,), (8,), (4,), (0, 1, 5)):  # at either end, in the middle, several
+            with self.subTest(gone=gone):
+                torn = ring.copy()
+                torn[list(gone)] -= [0.0, 0.1, 0.3]
+                mended, lost = lanyard.mended(torn, aim, 0.05)
+                self.assertEqual(lost, len(gone))
+                np.testing.assert_allclose(mended, ring, atol=1e-12)
+
+    def test_a_ring_with_no_ray_lost_is_left_as_it_is(self):
+        aim = np.zeros((9, 3))
+        ring = aim + [0.0, 0.02, 0.04]
+        mended, lost = lanyard.mended(ring, aim, 0.05)
+        self.assertIs(mended, ring)
+        self.assertEqual(lost, 0)
+
+    def test_a_ring_mostly_lost_is_refused(self):
+        aim = np.zeros((9, 3))
+        ring = aim.copy()
+        ring[:5, 2] = -0.3
+        with self.assertRaisesRegex(ValueError, 'nothing to lie on'):
+            lanyard.mended(ring, aim, 0.05)
+
+    def test_no_strand_runs_down_inside_an_open_collar(self):
+        # a shirt open in front of a neck that ends level with it: the rays from the front pass under the neck and come
+        # down on the shirt's inside
+        v, f = CHEST
+        top = (v[f][:, :, 2] > 1.59).all(axis=1)
+        around = 24
+        angle = np.arange(around) * 2 * np.pi / around
+        hole = np.c_[0.08 * np.cos(angle), 0.05 * np.sin(angle) + 0.03, np.full(around, 1.6)]
+        edge = np.c_[0.18 * np.cos(angle), 0.11 * np.sin(angle), np.full(around, 1.6)]
+        n = len(v)
+        ring = [tri for k in range(around) for tri in ((n + k, n + around + k, n + around + (k + 1) % around), (n + k, n + around + (k + 1) % around, n + (k + 1) % around))]
+        shirt = np.concatenate([v, hole, edge]), np.concatenate([f[~top], ring])
+        neck = cylinder((0.0, -0.01), 0.06, 1.585, 1.8)
+        made, _, measures = lanyard.build(BONES, shirt, neck)
+        self.assertLess(measures['strapBelowCard'], 0)
+        self.assertGreater(made['strap'][0][:, 2].min(), made['card'][0][:, 2].max() - 0.01)
+
     def test_the_model_carries_the_neck_and_the_badge_on_the_logo_material(self):
         made, _, _ = lanyard.build(BONES, CHEST, NECK)
         neck = (NECK[0], NECK[1], np.zeros((len(NECK[0]), 2)), np.tile([0, 0, 1.0], (len(NECK[0]), 1)))

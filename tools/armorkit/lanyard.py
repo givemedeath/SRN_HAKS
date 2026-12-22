@@ -44,6 +44,8 @@ REST = 0.002  # metres the card's back stands off the chest's most forward point
 BADGE = 0.044  # metres a side of the logo on the card
 BADGE_DOWN = 0.006  # metres from the card's top to the logo's
 PROUD = 0.0008  # metres the logo stands off the card
+LOST = 2.0  # times the neck's radius: a ring's ray that lands farther than this from where it was aimed met nothing of the
+# neck's root (`mended`); one that does lands within 1.2 of it on all twenty bodies, a lost one 5 and more
 INSIDE = 0.002  # metres what is worn may come through the strap round the neck (`gates`)
 PUSH = 0.001  # metres a section the surface comes through is moved out at a time
 PUSHES = 20
@@ -184,6 +186,20 @@ def box(corner, right, up, out, size, front_uv, side_uv):
     return np.array(v), np.array(f), np.array(uv, float), np.array(n)
 
 
+def mended(ring, aim, radius):
+    """(the ring with its lost points put back, how many were lost). A ray aimed at the root of the neck may pass between a
+    collar and the neck and come down inside the shirt, 30 cm on: the point is then no place on the neck's root. Where it
+    was the ring's last, a whole strand ran from there up to the clip and hung below the card (the office worker's Dwarf
+    females, 2026-12-22). A lost point stands off its aim as its neighbours round the ring do."""
+    off = np.asarray(ring, float) - aim
+    lost = np.linalg.norm(off, axis=1) > LOST * radius
+    if not lost.any():
+        return ring, 0
+    require(lost.sum() <= len(lost) // 2, f'{int(lost.sum())} of the {len(lost)} rays round the neck miss its root: the strap has nothing to lie on')
+    at = np.arange(len(off))
+    return aim + np.stack([np.interp(at, at[~lost], off[~lost, k]) for k in range(3)], axis=1), int(lost.sum())
+
+
 def strap_line(bones, worn, neck, clip_top):
     """(middle line, its normals, index of each strand's end at the neck): the strap's middle line from the
     clip up the viewer's left strand, round the back of the neck and down the other strand to the clip, laid on
@@ -197,7 +213,7 @@ def strap_line(bones, worn, neck, clip_top):
     radial = np.cos(angles)[:, None] * forward + np.sin(angles)[:, None] * left
     toward = _unit(-np.cos(DOWN) * radial - np.sin(DOWN) * up)
     aim = point - ROOT * radius * up + radius * radial  # where a ray would meet a neck as wide at its root as at its plane
-    ring, _ = laid(aim, toward, *worn)
+    ring, _ = mended(laid(aim, toward, *worn)[0], aim, radius)
     # each strand: straight in a front view from where the ring leaves the neck to the clip, laid from the front
     strands = []
     for end in (ring[0], ring[-1]):
@@ -323,7 +339,8 @@ def build(bones, chest, neck):
     if (np.cross(bv[bf[:, 1]] - bv[bf[:, 0]], bv[bf[:, 2]] - bv[bf[:, 0]]) @ out).sum() < 0:
         bf = bf[:, [0, 2, 1]]
     badge = (bv, bf, buv, np.tile(out, (len(bv), 1)))
-    measures = {'cardStandoff': round(standoff, 4), 'cardTop': round(float(point[2] - top), 4), 'strapThrough': round(still, 4),
+    below = float((-(strap[0] - corner) @ card_up).max()) - CARD[1]  # metres the strap hangs below the card's lower edge
+    measures = {'strapBelowCard': round(below, 4), 'cardStandoff': round(standoff, 4), 'cardTop': round(float(point[2] - top), 4), 'strapThrough': round(still, 4),
                 'neckRadius': round(radius, 4)}
     return {'strap': strap, 'clip': clip, 'card': card, 'badge': badge}, (out, card_up), measures
 
@@ -411,6 +428,8 @@ def write(ascii_dir, written, body_pack, body_textures, body, number, bones, che
     triangles = int(len(piece[1]) + len(made['badge'][1]))
     if measures['strapThrough'] > INSIDE:
         failures.append(f'what is worn comes {measures["strapThrough"] * 100:.1f} cm through the strap round the neck')
+    if measures['strapBelowCard'] > 0:
+        failures.append(f'the strap hangs {measures["strapBelowCard"] * 100:.1f} cm below the card')
     failures += [f'the badge: {reason}' for reason in logo.reads_right(*made['badge'][:3], out, up)]
     failures += logo.node_failures(text, name + 'b', logo.MATERIAL, logo.STRIP)
     if triangles > BUDGET:
