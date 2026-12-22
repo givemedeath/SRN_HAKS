@@ -67,7 +67,7 @@ TYPE = {v: k for k, v in EXT.items()}
 # The script owns the ammunition blueprint and slot; publishing only adds the new blueprint to that line's condition.
 FIREARM_AMMO = {61: 'bullets', 6: 'bolts'}
 THROWN_STACK = 20                                 # copies of a thrown weapon the player and each reviewer get: a throw uses one up
-FIREARM_EFFECTS = 'docs/items/firearm-fx-pilot.md (muzzle flash and casing emitters with their detonate clips)'
+FIREARM_EFFECTS_DOC = 'docs/items/firearm-fx-pilot.md'
 GROUP_SIZE = 5                 # reviewer tags end in one digit 0-4 (sw<N>_m<i>)
 # Reviewer rows of the comparison area, (male y, female y): the southern row (sw3_ to sw7_), then the sw1_ and sw2_
 # rows, which hold five pairs each and have room for more. New groups fill them in this order (user, 2026-11-13:
@@ -528,6 +528,16 @@ def payload_exact(archive, folder, suffixes):
     return entries == sources, len(entries)
 
 
+def effects_text(model):
+    """What a compiled effect model shows when it fires, read from its emitter and texture names: not every gun ejects
+    casings, and some only puff gas (`fxpa_smoke01` with no `fxpa_flare` flash)."""
+    data = model.lower()
+    flash, smoke, casing = b'fxpa_flare' in data, b'fxpa_smoke01' in data, b'srn_casing' in data
+    muzzle = 'muzzle flash' if flash else 'gas puff, no muzzle flash' if smoke else 'srn_flash emitters'
+    return f'{FIREARM_EFFECTS_DOC} ({muzzle}{" and smoke" if flash and smoke else ""}; ' \
+           f'{"casing emitters" if casing else "no casings"}; with their detonate clips)'
+
+
 def update_publication(repo, packages, needs, statements, review, policy, overrides=None):
     path = repo/PUBLICATION; pub, ascii_only = load_exact(path)
     families = {f['baseItemId']: f['id'] for f in pub['groupingPlan']['families']}
@@ -540,7 +550,7 @@ def update_publication(repo, packages, needs, statements, review, policy, overri
             pub['resources'].append({'item': p.item, 'sourceArchive': archive, 'sourceResource': name, 'approvedSourceSha256': sha(body),
                                      'path': f'{WEAPONS.as_posix()}/{name}', 'sha256': sha(shipped), 'bytes': len(shipped),
                                      'resourceType': TYPE[name.rsplit('.', 1)[1]], **({'replacesStock': True} if name in replaced else {}),
-                                     **({'preEffectsSha256': sha(body), 'firearmEffects': FIREARM_EFFECTS} if name in p.effects else {})})
+                                     **({'preEffectsSha256': sha(body), 'firearmEffects': effects_text(shipped)} if name in p.effects else {})})
         pub['items'].append({'id': p.item, 'name': p.name, 'blueprints': [p.blueprint], 'sourceArchive': p.hak.name,
                              'status': 'user-approved', 'family': families[p.base_item],
                              **({'replacesStock': p.replaces_stock} if p.replaces_stock else {}),

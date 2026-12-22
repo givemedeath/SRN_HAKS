@@ -7651,7 +7651,7 @@
       "bytes": 1351356,
       "resourceType": 2002,
       "preEffectsSha256": "c6a84925cde913dba9b1a5a6900f1eaf7cf174ba88ad0d090d99875f5bd9ee4f",
-      "firearmEffects": "docs/items/firearm-fx-pilot.md (muzzle flash and casing emitters with their detonate clips)"
+      "firearmEffects": "docs/items/firearm-fx-pilot.md (muzzle flash; no casings; with their detonate clips)"
     },
     {
       "item": "sr4-raecor-sting-b11b14524b",
@@ -7693,7 +7693,7 @@
       "bytes": 1167568,
       "resourceType": 2002,
       "preEffectsSha256": "cef5ef43cd2322a61c9b0b0f811c96810df4eda241bace13122c07b0ebf84c7a",
-      "firearmEffects": "docs/items/firearm-fx-pilot.md (muzzle flash and casing emitters with their detonate clips)"
+      "firearmEffects": "docs/items/firearm-fx-pilot.md (gas puff, no muzzle flash; no casings; with their detonate clips)"
     },
     {
       "item": "sr4-fichetti-tiffani-needler-9558738af0",
@@ -7735,7 +7735,7 @@
       "bytes": 1504796,
       "resourceType": 2002,
       "preEffectsSha256": "84fbe68dbfcdb32660a8891e802b1e5322b075af71c3e83352a618db2bc9cd1a",
-      "firearmEffects": "docs/items/firearm-fx-pilot.md (muzzle flash and casing emitters with their detonate clips)"
+      "firearmEffects": "docs/items/firearm-fx-pilot.md (muzzle flash; no casings; with their detonate clips)"
     },
     {
       "item": "sr4-walther-palm-pistol-f4b100c8c1",
@@ -7777,7 +7777,7 @@
       "bytes": 1402844,
       "resourceType": 2002,
       "preEffectsSha256": "e420019afe215486e9a72898d2bc84a30a3f6376c47c270a9493ef93176ca851",
-      "firearmEffects": "docs/items/firearm-fx-pilot.md (muzzle flash and casing emitters with their detonate clips)"
+      "firearmEffects": "docs/items/firearm-fx-pilot.md (muzzle flash; no casings; with their detonate clips)"
     },
     {
       "item": "sr4-cavalier-deputy-738a980837",
@@ -7903,7 +7903,7 @@
       "bytes": 1420412,
       "resourceType": 2002,
       "preEffectsSha256": "4a52976b8407d0b093e9bcea87224c7bdaed5928a2175b4e9698eaf482b9455b",
-      "firearmEffects": "docs/items/firearm-fx-pilot.md (muzzle flash and casing emitters with their detonate clips)"
+      "firearmEffects": "docs/items/firearm-fx-pilot.md (muzzle flash; no casings; with their detonate clips)"
     },
     {
       "item": "sr4-yamaha-sakura-fubuki-712dfc7818",
