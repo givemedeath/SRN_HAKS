@@ -306,22 +306,33 @@ class GearTest(unittest.TestCase):
         self.assertGreater(reach[beside].min(), 0.084)  # and not back in the hollow beside it: taut from the ridge to the leg's round
         self.assertLess(reach[np.abs(turn) > np.radians(90)].max(), 0.08 + gear.BANDS[2] + gear.BANDS[3] + 0.001)  # behind, on the leg
 
+    @staticmethod
+    def _hang(found):
+        rows, columns = found.shape
+        angle = np.linspace(-0.2, -1.8, columns)
+        ways = np.stack([np.sin(angle), np.cos(angle), np.zeros(columns)], axis=1)
+        grid = 0.05 * ways[None] + np.linspace(1.2, 0.8, rows)[:, None, None] * np.array([0.0, 0.0, 1.0])
+        with mock.patch.object(gear.utility, '_round', return_value=found.reshape(-1)):
+            hung = gear._hung(grid, np.zeros(3), None, 0.003, 0.012)
+        return np.linalg.norm(hung[..., :2], axis=-1), abs(float(grid[1, 0, 2] - grid[0, 0, 2]))
+
     def test_no_point_of_a_hung_cloth_is_left_in_a_notch(self):
-        worn = trunk(radius=0.15, low=0.4, high=1.6, rings=49)
-        angle = np.linspace(-0.2, -1.6, 15)
-        ways = np.stack([np.sin(angle), np.cos(angle), np.zeros(15)], axis=1)
-        grid = 0.05 * ways[None] + np.linspace(1.1, 0.7, 9)[:, None, None] * np.array([0.0, 0.0, 1.0])
-        with mock.patch.object(gear.utility, 'hang', side_effect=lambda g, *a, **k: np.concatenate([g[:1], g[1:] * np.array([4.0, 4.0, 1.0])])):
-            def dented(g, *a, **k):  # hung 20 cm out all round, but for one point left where it was laid
-                out = g * np.array([4.0, 4.0, 1.0])
-                out[3, 7] = g[3, 7]
-                return out
-            gear.utility.hang.side_effect = dented
-            hung = gear._hung(grid, np.zeros(3), worn, 0.003, 0.02)
-        radius = np.hypot(hung[..., 0], hung[..., 1])
-        self.assertGreater(radius[2, 7], 0.2 - gear.NOTCH - 1e-9)  # the grid's third row is the fourth hung: brought out to its neighbours
-        self.assertGreater(radius.min(), 0.2 - 2 * gear.NOTCH)
-        np.testing.assert_allclose(hung[..., 2], grid[..., 2], atol=1e-12)
+        found = np.full((9, 15), 0.2)
+        found[3, 7] = np.nan  # nothing worn found on one point's way out
+        found[5, 4] = 0.15  # and a dent under another
+        radius, _ = self._hang(found)
+        self.assertGreater(radius[3, 7], 0.215 - 1e-9)  # hung as the point over it
+        self.assertGreater(radius[5, 4], 0.215 - gear.NOTCH - 1e-9)  # brought out to its neighbours
+        self.assertGreater(radius.min(), 0.215 - gear.NOTCH - 1e-9)
+
+    def test_a_hung_cloth_comes_in_to_the_leg_under_a_bulge_in_one_slope(self):
+        found = np.full((17, 15), 0.20)
+        found[5:] = 0.14  # the hips stand 6 cm before the thigh under them
+        radius, step = self._hang(found)
+        self.assertTrue((radius >= found + 0.015 - 1e-9).all())  # never inside what is worn and its clearance
+        np.testing.assert_allclose(radius[-1], 0.155, atol=1e-6)  # on the leg at its foot, not hung plumb from the hips
+        self.assertLess((radius[:-1] - radius[1:]).max(), gear.DRAW * step + 1e-9)  # no step in: a slope
+        self.assertGreater(radius[6].min(), 0.155 + 0.02)  # still coming in just under the bulge
 
     def test_a_design_chooses_its_pieces(self):
         made = self._made(('holster',))
@@ -384,7 +395,13 @@ class StreetJacketTest(unittest.TestCase):
         radius, z = np.hypot(drawn[:, 0], drawn[:, 1]), vertices[:, 2]
         np.testing.assert_allclose(drawn[:, 2], z, atol=1e-12)
         self.assertAlmostEqual(radius[z < 0.971].mean(), 0.12 + jacket.CROP_ROOM, delta=0.002)  # at the hem, on what is worn
-        np.testing.assert_allclose(radius[z > 1.0 + crop[1] + 0.02], 0.2, atol=1e-6)  # the chest as it was
+        np.testing.assert_allclose(radius[(z > 1.0 + crop[1] + 0.02) & (vertices[:, 1] > 0.0)], 0.2, atol=1e-6)  # the chest as it was
+        room, full, low, high = jacket.BACK_ROOM
+        behind = vertices[:, 1] < -full - 0.03
+        held = behind & (z > 1.0 + crop[1]) & (z < 1.47 - low - 0.03)
+        self.assertLess(radius[held].max(), 0.12 + room + 0.003)  # its back is kept by the shirt's, not bowed off it
+        self.assertGreater(radius[held].min(), 0.12 + jacket.CROP_ROOM)
+        np.testing.assert_allclose(radius[behind & (z > 1.47 - high + 0.02)], 0.2, atol=0.002)  # the shoulders and collar are left
         rows = np.array([radius[np.abs(z - level) < 1e-6].mean() for level in np.unique(np.round(z, 6))])
         self.assertTrue((np.diff(rows) > -1e-6).all())  # never out again on the way down
         self.assertLess(np.abs(np.diff(rows)).max(), 0.012)  # and no step: a centimetre a row at the most

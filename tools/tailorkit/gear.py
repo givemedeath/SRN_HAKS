@@ -27,10 +27,10 @@ TALL = 0.469  # metres from the Human male's waist to his neck's plane (`tailor.
 AROUND = 48
 RIG = (0.17, 0.026, 0.003)  # the pouches' strap: its middle above the waist as a share of the waist to the neck, its width and thickness
 POUCH = ((0.064, 0.080, 0.032), 0.072, (0.068, 0.034, 0.036), 0.007)  # a pouch, wide, tall and deep; metres from one's middle to the next round the strap; its flap; its bevel
-CLOTH = (np.radians(-8), np.radians(-108), 0.80, 0.003, 0.020, 20, 19)  # the hip cloth: round the waist from the front (the wearer's left is negative) its front
+CLOTH = (np.radians(-24), np.radians(-112), 0.80, 0.003, 0.012, 20, 19)  # the hip cloth: round the waist from the front (the wearer's left is negative) its front
 # and rear edges, its foot as a share of the hip to the knee, its thickness, metres it keeps off what is worn, its rows and columns
 BORDER = 0.088  # metres: the woven band along the cloth's foot (`motif.BANDS['border']`)
-SASH = (np.radians(-14), 0.072, 0.065, 0.0025, 0.019, 22, 5, 0.05)  # the sash: where it hangs, its width, its foot above the knee's joint, its thickness, metres it
+SASH = (np.radians(-32), 0.072, 0.065, 0.0025, 0.005, 22, 5, 0.05)  # the sash: where it hangs, its width, its foot above the knee's joint, its thickness, metres it
 # keeps off what is worn (over the cloth), its rows and columns, and the length of its fringe
 HOLSTER = (np.radians(84), (0.080, 0.190, 0.040), 0.075, 0.004)  # where it hangs, on the right thigh's outside; wide, tall and deep; its top below the hip's joint; off the thigh
 PISTOL = ((0.092, 0.034, 0.030), (0.036, 0.080, 0.028))  # its slide over the holster's mouth and its grip standing behind it: wide, tall and deep each
@@ -97,24 +97,37 @@ HANG = (0.17, 0.13)  # the hip cloth's and the sash's weights, shares of the thi
 # through the cloth standing, though clear of it by a centimetre at rest; riding the hips down to the joint, her thigh stood 6 cm through it running. Of
 # nine ways of sharing it read through her and the Human male's standing, walking and running (`gear_motion`), this alone kept all of the trousers
 # under the cloth (client and measured, 2026-12-22)
-NOTCH = 0.004  # metres a hung cloth's point may lie inside the middle of its two neighbours across, or inside the point over it
+NOTCH = 0.004  # metres a hung cloth's point may lie inside the middle of its two neighbours across
+DRAW = 0.6  # metres a hung cloth comes in toward the leg per metre it falls, at the most: it hangs off the belly and lies on the thigh under it, in one slope.
+# Hung plumb from the widest it passed over (`utility.hang`, a towel's), the cloth and its sash fell from the front of the Human male's hips, which stand
+# 5 cm before his thigh, and with their clearances stood 14 cm off the leg (user, 2026-12-22: "the sash/belt is popping out significantly in front of the
+# left thigh")
 
 
-def _hung(grid, centre, worn, thick, clear):
-    """`grid` ((rows, columns, 3)) as it hangs over `worn` (`utility.hang`), its first row on what is worn too: `hang`
-    keeps a towel's first row where its loop over the strap put it."""
-    first = grid[:1] + np.array([0.0, 0.0, 0.001])
-    hung = utility.hang(np.concatenate([first, grid]), centre, worn, thick, clear=clear)[1:]
-    # no point left in a notch: where nothing worn was found on a point's way out it stayed where it was laid, inside its
-    # neighbours, and the trousers showed through the cloth there (Human female, client, 2026-12-22)
-    flat = (hung - centre) * np.array([1.0, 1.0, 0.0])
-    radius = np.linalg.norm(flat, axis=-1)
-    filled = radius.copy()
-    for _ in range(3):
-        padded = np.pad(filled, ((0, 0), (1, 1)), mode='edge')
-        filled = np.maximum(filled, (padded[:, :-2] + padded[:, 2:]) / 2 - NOTCH)
-    filled[1:] = np.maximum(filled[1:], filled[:-1] - NOTCH)
-    return hung + flat / np.maximum(radius, 1e-9)[..., None] * (filled - radius)[..., None]
+def _hung(grid, centre, worn, thick, clear, draw=DRAW):
+    """`grid` ((rows, columns, 3)) as it hangs over `worn`: each point `clear` off what is worn on its way out from
+    `centre`, drawn in under a bulge by `draw` at the most (`DRAW`), evened across as one sheet and no point left in a
+    notch between its neighbours. Where nothing worn lies on a point's way out it hangs as the point over it."""
+    grid = np.array(grid, float)
+    rows, columns = grid.shape[:2]
+    flat = (grid - centre).reshape(-1, 3) * np.array([1.0, 1.0, 0.0])
+    radius = np.linalg.norm(flat, axis=1)
+    ways = flat / np.maximum(radius, 1e-9)[:, None]
+    found = np.asarray(utility._round(grid.reshape(-1, 3), centre, ways, worn), float).reshape(rows, columns)
+    need = np.where(np.isfinite(found), found + clear + thick, -np.inf)
+    fall = draw * np.abs(np.diff(grid[..., 2], axis=0))
+
+    def fallen(wanted):
+        wanted = wanted.copy()
+        wanted[0] = np.where(np.isfinite(wanted[0]), wanted[0], radius.reshape(rows, columns)[0])
+        for row in range(1, rows):
+            wanted[row] = np.maximum(np.where(np.isfinite(wanted[row]), wanted[row], wanted[row - 1]), wanted[row - 1] - fall[row - 1])
+        return wanted
+    wanted = fallen(need)
+    for _ in range(4):  # evened across, never under what is needed, and no point in a notch
+        padded = np.pad(wanted, ((0, 0), (1, 1)), mode='edge')
+        wanted = fallen(np.maximum(np.maximum((padded[:, :-2] + 2 * wanted + padded[:, 2:]) / 4, need), (padded[:, :-2] + padded[:, 2:]) / 2 - NOTCH))
+    return grid + (ways * (wanted.reshape(-1) - radius)[:, None]).reshape(grid.shape)
 
 
 def made(bones, worn, thigh, legs, pieces=PIECES):
@@ -155,7 +168,7 @@ def made(bones, worn, thigh, legs, pieces=PIECES):
         grid = _hung(grid, centre, worn, thick, clear)
         share = ((top - heights) / (top - low))[:, None]
         radial = _unit((grid - centre) * np.array([1.0, 1.0, 0.0]))
-        grid = grid + (0.010 * share * np.sin(np.linspace(0.4, 0.4 + 2.6 * np.pi, columns))[None])[..., None] * radial  # it hangs in a few shallow folds
+        grid = grid + (0.004 * share * (1 + np.sin(np.linspace(0.4, 0.4 + 2.6 * np.pi, columns)))[None])[..., None] * radial  # it hangs in a few shallow folds, outward
         _sheet(build, grid, radial, thick, 'cloth')
         reach = float(np.linalg.norm((grid[rows // 2, columns // 2] - centre)[:2]))
         marks['cloth'] = (top, low, front, rear, reach)

@@ -379,15 +379,20 @@ def cropped(vertices, faces, torso, on_arm, crop):
 
 
 CROP_ROOM = 0.016  # metres a cropped jacket's hem stands outside the shirt and trousers under it
+BACK_ROOM = (0.028, 0.05, 0.10, 0.04)  # a cropped jacket's back: metres it stands off the shirt's at the most; metres behind the torso's line from which that holds
+# in full; and metres under the neck's joint between which it passes to none, the shoulders and collar left. The smooth cut's back bows 7 cm off the shirt
+# between the shoulder blades (on the Human female up to 10 cm under the neck's joint); a long jacket falls straight from there, but drawn in to a hem on the belt it stood as a hump (user, 2026-12-22: "looks like
+# something is puffed up in the upper back of the jacket too")
 
 
-def tapered(vertices, faces, frames, parts, on_arm, crop, room=CROP_ROOM):
+def tapered(vertices, faces, frames, parts, on_arm, crop, room=CROP_ROOM, back=BACK_ROOM):
     """A cropped jacket's trunk drawn in to its hem (user, 2026-12-22: "what's up with the flare at the bottom of the
     jacket?": drawn up from the hips, the hem kept their girth and stood off the waist as a bell). From `crop[1]`
     over the waist's joint down to the hem at `crop[0]` each point is brought towards `room` outside what is worn
     there (`parts`, round the upright line through the torso), by a share that rises evenly from none to all: one
-    slope from the chest to the hem, no shelf where it starts and none at the hem. Nothing is set out, and the
-    sleeves are left."""
+    slope from the chest to the hem, no shelf where it starts and none at the hem. Its back is kept within
+    `back` of the shirt's from the hem up to the shoulders (`BACK_ROOM`), passing to the taper below. Nothing is set
+    out, and the sleeves are left."""
     from scipy.ndimage import maximum_filter
     vertices = np.array(vertices, float)
     torso = np.asarray(frames['torso_g'], float)[:3, 3]
@@ -403,12 +408,15 @@ def tapered(vertices, faces, frames, parts, on_arm, crop, room=CROP_ROOM):
     top, hem = float(torso[2]) + crop[1], float(torso[2]) + crop[0]
     share = _smooth(top, hem, vertices[:, 2]) * (on_arm < 0.3) * (there > 0)
     target = np.minimum(radius, there + room)
-    moved = share * (radius - target) > 1e-6
+    neck = float(np.asarray(frames['neck_g'], float)[2, 3]) if 'neck_g' in frames else float(torso[2]) + 0.47
+    behind = _smooth(0.0, back[1], -rel[:, 1]) * (1 - _smooth(neck - back[2], neck - back[3], vertices[:, 2])) * (on_arm < 0.3) * (there > 0)
+    drawn = np.maximum(share * (radius - target), behind * (radius - np.minimum(radius, there + back[0])))
+    moved = drawn > 1e-6
     if not moved.any():
         return vertices
     # what is worn is read in samples: the new distances are evened over the mesh, not the points, which evened draw every
     # ring in by its chords' sag and left a lip at the hem and a step where the slope starts
-    out = radius + share * (target - radius)
+    out = radius - drawn
     out = evened(np.column_stack([out, np.zeros((len(out), 2))]), faces, 4, 0.4, keep=~moved | (on_arm >= 0.3))[:, 0]
     vertices[:, :2] = torso[:2] + rel * (out / np.maximum(radius, 1e-9))[:, None]
     return vertices
@@ -2406,7 +2414,7 @@ def paint_street(points, normals, marks, wear=0.5, opened=None):
         strap = ((x > 0) == (side == 'r')) & (normals[:, 2] > 0.3) & (rim > 0) & (z > shoulder[2] - 0.03) & (collar > STREET['collar'])
         straps |= strap
         shade += 10 * strap
-        height += 0.0012 * strap * _smooth(0.0, 0.003, rim)
+        height += 0.0005 * strap * _smooth(0.0, 0.005, rim)  # thin: at 1.2 mm with a sharp rim it read from behind as a pad puffed up on the shoulder (client, 2026-12-22)
         shade -= STITCHED * strap * _stitches(rim - 0.004, points[:, 0] + points[:, 1])
         studs |= strap & (np.hypot(along - 0.013, across) < STREET['snaps'][2])
     knit = (trunk & ((collar < STREET['collar']) | (hem < STREET['hem']))) | (sleeve & (cuff < STREET['cuff']))
