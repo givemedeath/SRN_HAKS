@@ -419,6 +419,33 @@ class ReviewerTests(unittest.TestCase):
         self.assertEqual(P.plan_pairs(moved, packages[:5], 80.0)[1][0]['x'], 43.5)
         with self.assertRaisesRegex(P.PublishError, 'No room'): P.plan_pairs(placed, packages[:5], 80.0, 25.0, obstacles=[(30.0, af)])
 
+    def test_the_module_area_has_room_for_forty_pairs_after_wave_13(self):
+        are = P.crm.parse_gff((Path(__file__).resolve().parents[2]/P.MODULE/'sr_it_floor.are').read_bytes())
+        self.assertEqual(len(are['Tile_List']), are['Width'] * are['Height'])
+        # Wave 13 (2026-12-22) left every row full to x 75, the last place in the 80 m the area was wide.
+        placed = [creature(f'sw{n + 1}_{s}0', 75.0, row[0 if s == 'm' else 1]) for n, row in enumerate(P.ROWS) for s in 'mf']
+        packages = [P.Package(f'i{n}', Path('.'), f'Item {n}', f'bp{n}', 1, 111, Path('h'), Path('m')) for n in range(40)]
+        with self.assertRaisesRegex(P.PublishError, 'No room'): P.plan_pairs(placed, packages[:1], 80.0, 80.0)
+        _, pairs = P.plan_pairs(placed, packages, are['Width'] * P.TILE, are['Height'] * P.TILE)
+        spots = [(p['x'], y) for p in pairs for y in p['y'].values()]
+        self.assertEqual(len(set(spots)), 80); self.assertGreater(min(x for x, _ in spots), 75.0)
+        for x, y in spots:             # south of the inspection camera, or outside its view
+            self.assertTrue(y < P.CAMERA[1] or abs(x - P.CAMERA[0]) > (y - P.CAMERA[1]) * P.CAMERA_SPREAD, (x, y))
+
+    def test_a_group_no_row_takes_whole_is_split_over_the_rows_with_most_room(self):
+        # Wave 13's case: two places in the first row, four in the second, one in the third, none further north.
+        placed = [creature(f'sw{n + 1}_{s}0', x, row[0 if s == 'm' else 1])
+                  for n, (row, x) in enumerate(zip(P.ROWS, (68.0, 61.0, 71.5, 75.0, 75.0, 75.0))) for s in 'mf']
+        packages = [P.Package(f'i{n}', Path('.'), f'Item {n}', f'bp{n}', 1, 111, Path('h'), Path('m')) for n in range(8)]
+        _, pairs = P.plan_pairs(placed, packages[:7], 80.0, 80.0)
+        south, second, third = (row[0] for row in P.ROWS[:3])
+        self.assertEqual([(p['prefix'], p['index'], p['x'], p['y']['m']) for p in pairs],
+                         [('sw7_', i, 64.5 + 3.5 * i, second) for i in range(4)] + [('sw7_', 4, 71.5, south)]
+                         + [('sw8_', 0, 75.0, south), ('sw8_', 1, 75.0, third)])
+        self.assertEqual([p['package'].item for p in pairs], [f'i{n}' for n in range(7)])
+        with self.assertRaisesRegex(P.PublishError, 'No room left in the comparison rows for 1 reviewer pairs from i7'):
+            P.plan_pairs(placed, packages, 80.0, 80.0)
+
     def test_reviewer_copy_changes_only_identity_and_position(self):
         copy = P.reviewer(self.creatures[0], 'sw2_f0', 'Test Knife', 'f', 12.0, P.ROW_Y['f'])
         self.assertEqual((copy['Tag']['value'], copy['TemplateResRef']['value'], copy['FirstName']['value'], copy['YPosition']['value']),
@@ -435,6 +462,10 @@ class ReviewerTests(unittest.TestCase):
         self.assertEqual(out[7], 'SendMessageToPC(pc,"Twenty-one weapon/finish NPC pairs and more");')
         crlf = P.enter_script(text.replace('\n', '\r\n'), [{'package': package, 'prefix': 'sw2_', 'index': 0, 'x': 1.0}], 21)
         self.assertEqual(crlf, '\n'.join(out).replace('\n', '\r\n'))   # the stored scripts are CRLF; no bare LF is added
+        # past ninety-nine pairs (wave 14) the count has spaces, and the next publication still finds it
+        for total, words in ((100, 'One hundred'), (131, 'One hundred thirty-one'), (229, 'Two hundred twenty-nine')):
+            text = P.enter_script(text, [{'package': package, 'prefix': 'sw2_', 'index': 0, 'x': 1.0}], total)
+            self.assertIn(f'"{words} weapon/finish NPC pairs and more"', text)
 
 
 if __name__ == '__main__':

@@ -404,11 +404,14 @@ For each item, the command:
    (y 27/31) (user, 2026-11-13: "Fill sw1_/sw2_ rows"). Those three were full at 21 pairs in wave 10, so new rows
    go north of the inspection spot (y 39, where `c.nss` brings the selected pair): y 47/51, then 59/63 and 71/75.
    The inspection camera looks north over them, so an empty northern row starts east of its view (`sw17_` begins at
-   x 33). Reviewers are copied from the last group's first pair with only tag, name and position changed. The command
+   x 33). Wave 13 filled all six rows to x 75, so the area was widened eastward from 80 to 160 m (2026-12-22): every
+   row runs on past x 75, with room for 138 more pairs, and no reviewer moved. A group no row takes whole is split
+   over the rows with the most room; its tags stay consecutive. Reviewers are copied from the last group's first
+   pair with only tag, name and position changed. The command
    also adds the equip lines to `sw2_enter.nss` and regenerates
    `sw_pairs.nss`, the pair table `c.nss` and `sw_review.nss` include. Then it recompiles the module scripts. Before
    anything is written (and in `--dry-run`, as `plannedReviewers` and `plannedReviewerPositions`) it refuses if no
-   row has room for a group (a row past the area's edge, or with any other object within half a step of a spot, is
+   row has room for part of a group (a row past the area's edge, or with any other object within half a step of a spot, is
    skipped, and so is any spot in the inspection camera's view), or past group `sw99_`. The selector reads a group up to the tag's first underscore (it read only the
    first four characters, `sw1_` to `sw9_`, until wave 6 needed `sw10_`). A firearm package (`firearm-package-*`) is published with its carrier's ammunition for the reviewers and, with `--effects ITEM=DIR`, its firing-effect models. A thrown weapon (its base item names its own row as `RangedWeapon`) is published like a blade, with a stack of 20 for the player and each reviewer. Other ranged weapons are refused: a bow's equip lines are written by hand.
    So are items that are not three-part (b/m/t) models or cannot go in the right hand, such as shields.
