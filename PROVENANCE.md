@@ -2352,7 +2352,9 @@ pixels.
 - **Union Station, Crowd Barrier**: every bar is a tube, so the gaps are open.
 
 Seen in the client from the front, behind and one side by day (fixtures shpday1 to shpday5), the lit ones by night
-(shpnight1 to shpnight3; the brazier's flame and light in shpday2). Not checked: use in an area.
+(shpnight1 to shpnight3; the brazier's flame and light in shpday2). The map table, the console, the kiosk and the
+holding barrier were built again with their corners' shading corrected (review, 2026-12-22) and seen by day (shpday6).
+Not checked: use in an area.
 
 ## Furnishings through Meshy (`srn_envprop`, `srn_2da`; 2026-12-16)
 

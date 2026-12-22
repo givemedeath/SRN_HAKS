@@ -144,9 +144,11 @@ def outlined(size, block, spec):
     for index in range(count):
         after = (index + 1) % count; four = np.array([ends[0][index], ends[0][after], ends[1][after], ends[1][index]])
         normal = np.cross(four[2] - four[0], four[3] - four[1]); run = points[after] - points[index]
-        away = np.asarray(lift(0.5 + out * run[1], 0.5 - out * run[0], 0.5), float) - np.asarray(lift(0.5, 0.5, 0.5), float)  # out of the outline, square to this side
+        away = np.asarray(lift(0.5 + out * run[1], 0.5 - out * run[0], 0.5), float) - np.asarray(lift(0.5, 0.5, 0.5), float)  # out of the outline
         size_ = np.linalg.norm(normal); normal = normal / size_ if size_ > 1e-12 else np.zeros(3)
-        normals.append(normal * (1 if normal @ away > 0 else -1)); corners.append(four); turns.append(away / np.linalg.norm(away))
+        normals.append(normal * (1 if normal @ away > 0 else -1)); corners.append(four)
+        square = np.cross(np.subtract(lift(*points[after], 0), lift(*points[index], 0)), np.subtract(lift(0.5, 0.5, 1), lift(0.5, 0.5, 0)))  # in metres: in shares of a box that is not square a corner has another angle
+        turns.append(square / np.linalg.norm(square) * (1 if square @ away > 0 else -1))
     for index in range(count):
         if np.linalg.norm(normals[index]) < 0.5:  # a side drawn in to nothing
             continue
@@ -200,8 +202,8 @@ def turned(size, block, spec):
 
     def normal(index, angle):
         (a0, r0), (a1, r1), _, _ = runs[index]; along = (a1 - a0) * np.linalg.norm(axis)
-        out = np.cos(angle) / a * one / a + np.sin(angle) / b * two / b; reach = np.linalg.norm(np.cos(angle) * one + np.sin(angle) * two)
-        found = out / np.linalg.norm(out) * along - unit * (r1 - r0) * reach
+        out = np.cos(angle) / a * one / a + np.sin(angle) / b * two / b; out = out / np.linalg.norm(out); reach = (np.cos(angle) * one + np.sin(angle) * two) @ out  # how far the rim lies out the way it looks: on an oval less than from the axis
+        found = out * along - unit * (r1 - r0) * reach
         return found / np.linalg.norm(found)
 
     def soft(index, angle, end):

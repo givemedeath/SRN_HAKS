@@ -126,6 +126,19 @@ class ShapesTests(unittest.TestCase):
             faces = [face for face in shapes.outlined([1, 1, 1], {**WHOLE, 'outline': {'seen': 'top', 'points': points}, 'taper': taper}, prop(hung=True)) if len(face[1]) == 4]
             self.assertEqual(all(not np.allclose(normals[0], normals[1]) for _, _, normals in faces), soft); self.assertEqual(len(faces), count)
 
+    def test_a_box_that_is_not_square_is_shaded_by_its_corners_in_metres(self):
+        table = {'front': [0, 0, 1, 1], 'depth': [0, 1.2], 'outline': {'seen': 'top', 'points': [[0.135, 0], [0.865, 0], [1, 0.2], [1, 0.8], [0.865, 1], [0.135, 1], [0, 0.8], [0, 0.2]]}}  # its long sides turn by 32 degrees at a cut corner, its ends by 58
+        for _, corners, normals in (face for face in shapes.outlined([2.8, 1.2, 0.8], table, prop(hung=True)) if len(face[1]) == 4):
+            across = np.cross(corners[2] - corners[0], corners[3] - corners[1]); across /= np.linalg.norm(across)
+            for corner, normal in zip(corners[:2], normals[:2]):  # an end's corners lie at x = 1.4
+                even = abs(normal / np.linalg.norm(normal) @ across) > 0.9999; self.assertEqual(even, abs(abs(corner[0]) - 1.4) < 1e-6)
+
+    def test_an_oval_that_narrows_is_shaded_square_to_its_faces(self):
+        cone = {'front': [0, 0, 1, 1], 'depth': [0, 0.5], 'round': 'upright', 'rings': [[0, 0.2], [1, 1]], 'sides': 64}
+        for corners, normals, _ in shapes.turned([2, 0.5, 1], cone, prop())[1]:
+            across = np.cross(corners[2] - corners[0], corners[3] - corners[1]); middle = normals.mean(0)
+            self.assertGreater(abs(across @ middle) / np.linalg.norm(across) / np.linalg.norm(middle), np.cos(np.radians(2)))
+
     def test_what_lies_on_the_ground_has_no_face_there(self):
         for block in ({**WHOLE, 'outline': {'seen': 'top', 'points': OCTAGON}}, {**WHOLE, 'outline': {'seen': 'side', 'points': STEPS}}, {**WHOLE, 'round': 'upright'}):
             down = lambda spec: sum(1 for face in blocks.mesh(spec)[3] if blocks.mesh(spec)[1][face[0]][2] < -0.99); self.assertEqual(down(prop(block)), 0); self.assertGreater(down(prop(block, hung=True)), 0)
