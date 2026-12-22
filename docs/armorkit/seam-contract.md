@@ -1,4 +1,9 @@
-# Seam contract and head envelopes (version 9, 2026-12-04)
+# Seam contract and head envelopes (version 10)
+
+Version 10 measures the [R23 Large body candidate](../phenomorpher/large-bodies-r23.md).
+The waist, hip and ankle measurements changed on all ten Large bodies and the neck
+measurements changed on nine. Fit measurements, head envelopes and animation
+bends are unchanged. The Human Fit tables below still apply.
 
 Measured in Phase 0 of [the plan](plan.md) on the locked Human Fit bodies in `srn_body` (`pmh0`, `pfh0`; c7 through
 version 4, the c8 necks since version 5, the c8 race necks since version 6, and animation clip updates through
