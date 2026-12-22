@@ -8689,6 +8689,65 @@
    "added": "2026-12-22",
    "blueprint": "ek_bk_fcdocume",
    "category": 218
+  },
+  {
+   "row": 23352,
+   "model": "ek_bk_dntapedr",
+   "label": "[envkit]Denver Nexus, Tape Drive",
+   "pack": "srn_envprop",
+   "lights": {
+    "lit": "ek_bk_dntapedr",
+    "out": "ek_bk_dntapedr_o",
+    "glow": "ek_bk_dntapedr_i"
+   },
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/blocks-game.json",
+   "provenance": "Arches, neon and cyberware tubes built in code (`srn_envprop`, `srn_2da`; 2026-12-22)",
+   "added": "2026-12-22",
+   "blueprint": "ek_bk_dntapedr",
+   "category": 214
+  },
+  {
+   "row": 23353,
+   "model": "ek_bk_wrpipema",
+   "label": "[envkit]Water Reclamation, Pipe Manifold",
+   "pack": "srn_envprop",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/blocks-game.json",
+   "provenance": "Arches, neon and cyberware tubes built in code (`srn_envprop`, `srn_2da`; 2026-12-22)",
+   "added": "2026-12-22",
+   "blueprint": "ek_bk_wrpipema",
+   "category": 215
+  },
+  {
+   "row": 23354,
+   "model": "ek_bk_sttunnel",
+   "label": "[envkit]Smuggling Tunnel, Tunnel Wall",
+   "pack": "srn_envprop",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/blocks-game.json",
+   "provenance": "Arches, neon and cyberware tubes built in code (`srn_envprop`, `srn_2da`; 2026-12-22)",
+   "added": "2026-12-22",
+   "blueprint": "ek_bk_sttunnel",
+   "category": 217
+  },
+  {
+   "row": 23355,
+   "model": "ek_bk_wedjcons",
+   "label": "[envkit]Weekday Eclipse, DJ Console",
+   "pack": "srn_envprop",
+   "lights": {
+    "lit": "ek_bk_wedjcons",
+    "out": "ek_bk_wedjcons_o",
+    "glow": "ek_bk_wedjcons_i"
+   },
+   "cast": "ek_bk_wedjcons_l0",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/blocks-game.json",
+   "provenance": "Arches, neon and cyberware tubes built in code (`srn_envprop`, `srn_2da`; 2026-12-22)",
+   "added": "2026-12-22",
+   "blueprint": "ek_bk_wedjcons",
+   "category": 214
   }
  ],
  "tileGroups": [

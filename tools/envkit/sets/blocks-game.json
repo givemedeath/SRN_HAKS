@@ -9354,6 +9354,167 @@
     "category": 218,
     "light": null
    }
+  },
+  "ek_bk_dntapedr": {
+   "source": "built/denver-nexus--tape-drive",
+   "height": 1.75,
+   "colour": 1024,
+   "lit": [
+    {
+     "part": "indicator lamps",
+     "box": [
+      [
+       -0.24,
+       0.0,
+       0.8
+      ],
+      [
+       0.24,
+       0.42,
+       1.0
+      ]
+     ],
+     "value": 0.62
+    }
+   ],
+   "measuredAt": 1.75,
+   "placeable": {
+    "label": "Denver Nexus, Tape Drive",
+    "sound": 28,
+    "category": 214,
+    "light": null
+   }
+  },
+  "ek_bk_wrpipema": {
+   "source": "built/water-reclamation--pipe-manifold",
+   "height": 1.813,
+   "colour": 1024,
+   "measuredAt": 1.813,
+   "placeable": {
+    "label": "Water Reclamation, Pipe Manifold",
+    "sound": 28,
+    "category": 215,
+    "light": null
+   }
+  },
+  "ek_bk_sttunnel": {
+   "source": "built/smuggling-tunnel--tunnel-arch",
+   "height": 2.7401,
+   "colour": 1024,
+   "walkUnder": true,
+   "measuredAt": 2.7401,
+   "placeable": {
+    "label": "Smuggling Tunnel, Tunnel Wall",
+    "sound": 28,
+    "category": 217,
+    "light": null
+   }
+  },
+  "ek_bk_wedjcons": {
+   "source": "built/weekday-eclipse--dj-console",
+   "height": 1.385,
+   "colour": 1024,
+   "lit": [
+    {
+     "part": "screen",
+     "box": [
+      [
+       0.23,
+       0.0,
+       0.99
+      ],
+      [
+       0.87,
+       0.41,
+       1.385
+      ]
+     ],
+     "value": 0.12,
+     "saturation": 0.3
+    },
+    {
+     "part": "decks, front",
+     "box": [
+      [
+       -0.7,
+       0.0,
+       0.96
+      ],
+      [
+       0.55,
+       0.41,
+       0.99
+      ]
+     ],
+     "value": 0.3,
+     "saturation": 0.4
+    },
+    {
+     "part": "decks, rear",
+     "box": [
+      [
+       -0.7,
+       -0.41,
+       0.96
+      ],
+      [
+       0.55,
+       0.0,
+       0.99
+      ]
+     ],
+     "value": 0.3,
+     "saturation": 0.4
+    },
+    {
+     "part": "laptop screen",
+     "box": [
+      [
+       -0.81,
+       -0.41,
+       0.97
+      ],
+      [
+       -0.37,
+       -0.235,
+       1.225
+      ]
+     ],
+     "value": 0.12,
+     "saturation": 0.3
+    },
+    {
+     "part": "moon and strips",
+     "box": [
+      [
+       -1.05,
+       0.0,
+       0.05
+      ],
+      [
+       1.05,
+       0.41,
+       0.87
+      ]
+     ],
+     "value": 0.5,
+     "saturation": 0.45
+    }
+   ],
+   "measuredAt": 1.385,
+   "placeable": {
+    "label": "Weekday Eclipse, DJ Console",
+    "sound": 28,
+    "category": 214,
+    "light": {
+     "colour": 22,
+     "at": [
+      0.0,
+      0.45,
+      0.5
+     ]
+    }
+   }
   }
  }
 }

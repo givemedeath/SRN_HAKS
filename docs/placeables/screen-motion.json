@@ -83,7 +83,7 @@
   "ek_bk_hsbillbo",
   "ek_bk_dnlegacy",
   "ek_bk_dwtrauma",
-   "ek_bk_hsholopo"
+   "ek_bk_hsholopo", "ek_bk_wedjcons"
  ],
  "textures": {
   "compbank": [{"box": [0, 0, 1, 1], "kind": "lit"}],

@@ -2362,7 +2362,7 @@ Not checked: use in an area.
 
 ## Arches, neon and cyberware tubes built in code (`srn_envprop`, `srn_2da`; 2026-12-22)
 
-Twelve more props of the operator's concept sheets join `srn_envprop` as placeables, each with a row appended to
+Sixteen more props of the operator's concept sheets join `srn_envprop` as placeables, each with a row appended to
 `srn_2da/placeables.2da` and a blueprint offered through `srn_placeable`'s `placeablepalstd.itp` (models `ek_bk_*`;
 operator, 2026-12-22: "build the next batch once it's merged"). No existing row changes.
 
@@ -2388,12 +2388,19 @@ sent to Meshy. Maps are 1024 pixels.
 - **Penrose Library, Drum Table**: the brushed brass top is made in code in the drawing's own colour.
 - **Denver Nexus, Pressure Tank**, **Draco Foundation, Vase** (its mouth is a dark closed top) and **Focused
   Consulting, Document Cart**.
+- **Weekday Eclipse, DJ Console**: the desk's front is drawn; its screens, decks, mixer, top and open shelves behind
+  are painted in code. Both screens and the decks glow, the screens move, and it casts a light.
+- **Denver Nexus, Tape Drive**: its reels stand out of the bay; the lamps glow. The back is plain.
+- **Water Reclamation, Pipe Manifold**: one bent pipe over three pumps, the gaps open; the sheet's hand wheels and
+  gauge are left out.
+- **Smuggling Tunnel, Tunnel Wall**: a curved lining with three ribs, open towards the front; only its foot blocks.
 
 Seen in the client on 2026-12-22 from the front, behind and one side by day (fixtures b2daya, b2dayb and b2dayc) and
-the tubes, the street light, the podium and the beacon by night (b2niga). The tubes, the street light and the podium
+the tubes, the street light, the podium and the beacon by night (b2niga). The last four were seen by day (b2dayd) and
+the console, the tape drive and the amusement arch and pylon by night (b2nigb; the console once more in b2nigc). The tubes, the street light and the podium
 had their lights and glass set anew after the day run and were seen so in the night run. Not checked: the street
-light's lamp itself (over the camera's view; the ground under it is lit), the podium's picture seen moving, and use in
-an area.
+light's lamp itself (over the camera's view; the ground under it is lit), the podium's and the console's pictures seen
+moving, and use in an area.
 
 ## Machines, vehicles and medical equipment through Meshy (`srn_envprop`, `srn_2da`; 2026-12-22)
 

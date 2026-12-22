@@ -2278,11 +2278,11 @@
    },
    {
     "name": "Machines and Vending",
-    "blueprints": 25
+    "blueprints": 27
    },
    {
     "name": "Utilities and Power",
-    "blueprints": 36
+    "blueprints": 37
    },
    {
     "name": "Storage and Cargo",
@@ -2290,7 +2290,7 @@
    },
    {
     "name": "Building Parts",
-    "blueprints": 73
+    "blueprints": 74
    },
    {
     "name": "Shop and Workshop Fittings",
@@ -5269,6 +5269,26 @@
     "resref": "ek_bk_fcdocume",
     "name": "Focused Consulting, Document Cart",
     "to": "Shadowrun City > Shop and Workshop Fittings"
+   },
+   {
+    "resref": "ek_bk_dntapedr",
+    "name": "Denver Nexus, Tape Drive",
+    "to": "Shadowrun City > Machines and Vending"
+   },
+   {
+    "resref": "ek_bk_wrpipema",
+    "name": "Water Reclamation, Pipe Manifold",
+    "to": "Shadowrun City > Utilities and Power"
+   },
+   {
+    "resref": "ek_bk_sttunnel",
+    "name": "Smuggling Tunnel, Tunnel Wall",
+    "to": "Shadowrun City > Building Parts"
+   },
+   {
+    "resref": "ek_bk_wedjcons",
+    "name": "Weekday Eclipse, DJ Console",
+    "to": "Shadowrun City > Machines and Vending"
    }
   ]
  },
