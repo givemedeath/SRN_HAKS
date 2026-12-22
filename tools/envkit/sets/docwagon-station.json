@@ -12,7 +12,7 @@
     "check-in-kiosk": {"kind": "prop", "type": "access-terminal", "same": "ares-depot/checkpoint-terminal", "subject": "biometric check-in kiosk with a palm scanner", "box": [298, 642, 401, 822]},
     "med-locker": {"kind": "prop", "type": "storage-cabinet", "same": "street-doc/medical-cabinet", "subject": "glass-door medical supply locker", "box": [420, 641, 593, 821]},
     "gurney": {"kind": "prop", "type": "gurney", "same": "chop-shop-clinic/gurney", "subject": "folding ambulance stretcher on a wheeled frame", "box": [602, 664, 818, 818]},
-    "trauma-cart": {"kind": "prop", "type": "medical-cart", "variant": "Red drawer crash cart with a monitor and oxygen bottles.", "subject": "red emergency crash cart with a monitor", "box": [820, 652, 991, 822]},
+    "trauma-cart": {"kind": "prop", "type": "medical-cart", "variant": "Red drawer crash cart with a monitor and oxygen bottles.", "subject": "red emergency crash cart with a monitor", "box": [820, 626, 991, 822]},
     "supply-crate": {"kind": "prop", "type": "hard-case", "same": "happenstance/gear-case", "subject": "white and red emergency supply case", "box": [996, 678, 1201, 812]},
     "bay-door": {"kind": "prop", "type": "dock-door", "variant": "Roller door lettered Ambulance Bay 01 with red beacons.", "subject": "ambulance bay roller door in a wall section", "box": [1206, 637, 1442, 825]},
     "bollards": {"kind": "prop", "type": "bollard", "same": "shiawase-substation/bollards", "subject": "pair of yellow and black safety bollards", "box": [15, 892, 159, 1030]},

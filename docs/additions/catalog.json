@@ -8283,6 +8283,233 @@
    "added": "2026-12-22",
    "blueprint": "ek_bk_dntermin",
    "category": 214
+  },
+  {
+   "row": 23324,
+   "model": "ek_bk_csengine",
+   "label": "[envkit]Chop Shop, Engine Hoist",
+   "pack": "srn_envprop",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/machines-game.json",
+   "provenance": "Machines, vehicles and medical equipment through Meshy (`srn_envprop`, `srn_2da`; 2026-12-22)",
+   "added": "2026-12-22",
+   "blueprint": "ek_bk_csengine",
+   "category": 218
+  },
+  {
+   "row": 23325,
+   "model": "ek_bk_csstripp",
+   "label": "[envkit]Chop Shop, Stripped Car",
+   "pack": "srn_envprop",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/machines-game.json",
+   "provenance": "Machines, vehicles and medical equipment through Meshy (`srn_envprop`, `srn_2da`; 2026-12-22)",
+   "added": "2026-12-22",
+   "blueprint": "ek_bk_csstripp",
+   "category": 212
+  },
+  {
+   "row": 23326,
+   "model": "ek_bk_dwtrauma",
+   "label": "[envkit]DocWagon Station, Trauma Cart",
+   "pack": "srn_envprop",
+   "lights": {
+    "lit": "ek_bk_dwtrauma",
+    "out": "ek_bk_dwtrauma_o",
+    "glow": "ek_bk_dwtrauma_i"
+   },
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/machines-game.json",
+   "provenance": "Machines, vehicles and medical equipment through Meshy (`srn_envprop`, `srn_2da`; 2026-12-22)",
+   "added": "2026-12-22",
+   "blueprint": "ek_bk_dwtrauma",
+   "category": 218
+  },
+  {
+   "row": 23327,
+   "model": "ek_bk_hctreatm",
+   "label": "[envkit]Hargreaves Clinic, Treatment Chair",
+   "pack": "srn_envprop",
+   "lights": {
+    "lit": "ek_bk_hctreatm",
+    "out": "ek_bk_hctreatm_o",
+    "glow": "ek_bk_hctreatm_i"
+   },
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/machines-game.json",
+   "provenance": "Machines, vehicles and medical equipment through Meshy (`srn_envprop`, `srn_2da`; 2026-12-22)",
+   "added": "2026-12-22",
+   "blueprint": "ek_bk_hctreatm",
+   "category": 218
+  },
+  {
+   "row": 23328,
+   "model": "ek_bk_hcwheelc",
+   "label": "[envkit]Hargreaves Clinic, Wheelchair",
+   "pack": "srn_envprop",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/machines-game.json",
+   "provenance": "Machines, vehicles and medical equipment through Meshy (`srn_envprop`, `srn_2da`; 2026-12-22)",
+   "added": "2026-12-22",
+   "blueprint": "ek_bk_hcwheelc",
+   "category": 218
+  },
+  {
+   "row": 23329,
+   "model": "ek_bk_mfworkdr",
+   "label": "[envkit]Mesametric Facility, Work Drone",
+   "pack": "srn_envprop",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/machines-game.json",
+   "provenance": "Machines, vehicles and medical equipment through Meshy (`srn_envprop`, `srn_2da`; 2026-12-22)",
+   "added": "2026-12-22",
+   "blueprint": "ek_bk_mfworkdr",
+   "category": 212
+  },
+  {
+   "row": 23330,
+   "model": "ek_bk_mfutilit",
+   "label": "[envkit]Mesametric Facility, Utility Truck",
+   "pack": "srn_envprop",
+   "lights": {
+    "lit": "ek_bk_mfutilit",
+    "out": "ek_bk_mfutilit_o",
+    "glow": "ek_bk_mfutilit_i"
+   },
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/machines-game.json",
+   "provenance": "Machines, vehicles and medical equipment through Meshy (`srn_envprop`, `srn_2da`; 2026-12-22)",
+   "added": "2026-12-22",
+   "blueprint": "ek_bk_mfutilit",
+   "category": 212
+  },
+  {
+   "row": 23331,
+   "model": "ek_bk_thservic",
+   "label": "[envkit]T-Bird Hangar, Service Tug",
+   "pack": "srn_envprop",
+   "lights": {
+    "lit": "ek_bk_thservic",
+    "out": "ek_bk_thservic_o",
+    "glow": "ek_bk_thservic_i"
+   },
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/machines-game.json",
+   "provenance": "Machines, vehicles and medical equipment through Meshy (`srn_envprop`, `srn_2da`; 2026-12-22)",
+   "added": "2026-12-22",
+   "blueprint": "ek_bk_thservic",
+   "category": 212
+  },
+  {
+   "row": 23332,
+   "model": "ek_bk_mlrobota",
+   "label": "[envkit]Mitsuhama Lab, Robot Arm",
+   "pack": "srn_envprop",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/machines-game.json",
+   "provenance": "Machines, vehicles and medical equipment through Meshy (`srn_envprop`, `srn_2da`; 2026-12-22)",
+   "added": "2026-12-22",
+   "blueprint": "ek_bk_mlrobota",
+   "category": 214
+  },
+  {
+   "row": 23333,
+   "model": "ek_bk_ocsecuri",
+   "label": "[envkit]Olympics Complex, Security Drone",
+   "pack": "srn_envprop",
+   "lights": {
+    "lit": "ek_bk_ocsecuri",
+    "out": "ek_bk_ocsecuri_o",
+    "glow": "ek_bk_ocsecuri_i"
+   },
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/machines-game.json",
+   "provenance": "Machines, vehicles and medical equipment through Meshy (`srn_envprop`, `srn_2da`; 2026-12-22)",
+   "added": "2026-12-22",
+   "blueprint": "ek_bk_ocsecuri",
+   "category": 214
+  },
+  {
+   "row": 23334,
+   "model": "ek_bk_ecexambe",
+   "label": "[envkit]Evo Clinic, Exam Bed",
+   "pack": "srn_envprop",
+   "lights": {
+    "lit": "ek_bk_ecexambe",
+    "out": "ek_bk_ecexambe_o",
+    "glow": "ek_bk_ecexambe_i"
+   },
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/machines-game.json",
+   "provenance": "Machines, vehicles and medical equipment through Meshy (`srn_envprop`, `srn_2da`; 2026-12-22)",
+   "added": "2026-12-22",
+   "blueprint": "ek_bk_ecexambe",
+   "category": 218
+  },
+  {
+   "row": 23335,
+   "model": "ek_bk_cistatue",
+   "label": "[envkit]Casquilho Imports, Stone Idol",
+   "pack": "srn_envprop",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/machines-game.json",
+   "provenance": "Machines, vehicles and medical equipment through Meshy (`srn_envprop`, `srn_2da`; 2026-12-22)",
+   "added": "2026-12-22",
+   "blueprint": "ek_bk_cistatue",
+   "category": 218
+  },
+  {
+   "row": 23336,
+   "model": "ek_bk_gwarcane",
+   "label": "[envkit]Ghostwalker Compound, Arcane Lectern",
+   "pack": "srn_envprop",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/machines-game.json",
+   "provenance": "Machines, vehicles and medical equipment through Meshy (`srn_envprop`, `srn_2da`; 2026-12-22)",
+   "added": "2026-12-22",
+   "blueprint": "ek_bk_gwarcane",
+   "category": 218
+  },
+  {
+   "row": 23337,
+   "model": "ek_bk_acruined",
+   "label": "[envkit]Aztechnology Compound, Ruined Sign",
+   "pack": "srn_envprop",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/machines-game.json",
+   "provenance": "Machines, vehicles and medical equipment through Meshy (`srn_envprop`, `srn_2da`; 2026-12-22)",
+   "added": "2026-12-22",
+   "blueprint": "ek_bk_acruined",
+   "category": 217
+  },
+  {
+   "row": 23338,
+   "model": "ek_bk_rncommsa",
+   "label": "[envkit]Renraku Node, Comms Array",
+   "pack": "srn_envprop",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/machines-game.json",
+   "provenance": "Machines, vehicles and medical equipment through Meshy (`srn_envprop`, `srn_2da`; 2026-12-22)",
+   "added": "2026-12-22",
+   "blueprint": "ek_bk_rncommsa",
+   "category": 215
+  },
+  {
+   "row": 23339,
+   "model": "ek_bk_apmedsca",
+   "label": "[envkit]Apex Plasmids, Medical Scanner",
+   "pack": "srn_envprop",
+   "lights": {
+    "lit": "ek_bk_apmedsca",
+    "out": "ek_bk_apmedsca_o",
+    "glow": "ek_bk_apmedsca_i"
+   },
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/machines-game.json",
+   "provenance": "Machines, vehicles and medical equipment through Meshy (`srn_envprop`, `srn_2da`; 2026-12-22)",
+   "added": "2026-12-22",
+   "blueprint": "ek_bk_apmedsca",
+   "category": 218
   }
  ],
  "tileGroups": [

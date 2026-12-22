@@ -133,19 +133,20 @@ is doubled.
 
 ## 2. Meshy
 
-The ledger holds the cap, which is the spending the user has approved. A prop costs 15 credits, a building 30 and
-its remesh 5. There is one ledger for every sheet, session and worktree: `envkit/meshy-ledger.json` in the shared
-tool root (`SRN_TOOLS_ROOT`, else the primary checkout's `.tools`), which every command finds by itself and which
-stays where it is when a worktree retires. Every change is made under a lock, so sessions may spend against it at
-once, and every change writes the day's copy to `envkit/meshy-ledger-copies/<date>.json` beside it: the tool root
-is in no repository and no archive, so read a lost ledger back from the latest copy: copy that file to
-`envkit/meshy-ledger.json`. Where copies lie beside a missing ledger, every command says so and `meshy init`
-refuses to start an empty one in its place, which would forget every credit counted. `--ledger <file>` names
-another ledger (a trial's own; an empty name is refused); do not keep the shared one in a worktree's output
-again. The paths an entry records (`task`, `downloaded`, the triangle counts) are where the files lay in the
-worktree that made the call, in full since 2026-11-17; older entries hold them as they were given, mostly from
-their worktree's root. A call is waited for and downloaded in one worktree, and a download elsewhere says where
-the task record lies. `status` and every `sheet` command print the `ledger` they worked under.
+The ledger holds the cap, which is the spending the user has approved. A prop costs 20 credits (15 until 2026-12-22),
+a building 30 and its remesh 5. Meshy now lands a prop at about twice the triangles asked for (11,600 for 6,000,
+18,500 to 23,800 for 10,000 to 12,000), so ask for half of what it may have. There is one ledger for every sheet,
+session and worktree: `envkit/meshy-ledger.json` in the shared tool root (`SRN_TOOLS_ROOT`, else the primary
+checkout's `.tools`), which every command finds by itself and which stays where it is when a worktree retires. Every
+change is made under a lock, so sessions may spend against it at once, and every change writes the day's copy to
+`envkit/meshy-ledger-copies/<date>.json` beside it: the tool root is in no repository and no archive, so read a lost
+ledger back from the latest copy: copy that file to `envkit/meshy-ledger.json`. Where copies lie beside a missing
+ledger, every command says so and `meshy init` refuses to start an empty one in its place, which would forget every
+credit counted. `--ledger <file>` names another ledger (a trial's own; an empty name is refused); do not keep the
+shared one in a worktree's output again. The paths an entry records (`task`, `downloaded`, the triangle counts) are
+where the files lay in the worktree that made the call, in full since 2026-11-17; older entries hold them as they were
+given, mostly from their worktree's root. A call is waited for and downloaded in one worktree, and a download
+elsewhere says where the task record lies. `status` and every `sheet` command print the `ledger` they worked under.
 
 ```
 envkit sheet status  --plan tools/envkit/sets/<sheet>-meshy.json --root <root>
@@ -1417,6 +1418,12 @@ spacing alone: `envkit onboard layout --set <set file>` writes it again as the k
   A fill is drawn between its rim's own corners, and where the picture draws those far apart it shows a streak of
   whatever lies between them (the wedge at the foot of the Chop Shop clinic's back wall, 2026-11-14): give the
   fill a `picture`, a point on the wall beside it, and it is drawn wholly in the wall's colour there.
+- **A torn aerial dish.** A generator leaves a hole round a dish's feed and draws its bowl in patches (the Renraku
+  comms array, 2026-12-22). Lay a clean bowl over it: `built` with `{"dish": [x, y, z], "facing": [x, y, z],
+  "radius", "depth", "picture"}` (`convert.bowl`), the lowest point of the bowl, the way it is open, and a pale point
+  of the dish for its colour. Fit a parabola to the dish's own faces, then set the bowl far enough forward to cover
+  all of them; the feed's arm stands through it. Look closely at every generated dish in the client: from five sides
+  at page size the hole passed as a dark hub.
 - **A sign spelt wrong.** Paint the stray strokes over in the sign's ground colour (`paint`), measured on a texel
   elevation of the letters (the rail yard's tower read "PREIGHT"; its P's bowl and bar were painted to make an F).
 - **Wavy handrails, missing stairs or a leg out of place.** A generator cannot hold a long thin rail straight, leaves
@@ -1487,7 +1494,7 @@ spacing alone: `envkit onboard layout --set <set file>` writes it again as the k
   glass too"). State the panes as `glass`: `[{"corners": [3 to 8 points round a flat pane]}]`, with a
   `colour` (`[r, g, b]`) and a `strength` (0 to 1) where the pale blue-grey sheen it has without them will not
   do. Read the corners from the frame's own vertices in the converted model's source file; a bowed bar takes two
-  panes. Each pane is a node of its own, seen from both sides, showing `<name>_g`, a picture added to what is
+  panes, and a round case one `tube`: `[x, y, foot, top, radius]` in the place of `corners`. Each pane is a node of its own, seen from both sides, showing `<name>_g`, a picture added to what is
   behind it: a pane laid over what is behind it (a node's `alpha`) hid the halo of the lights inside the case.
   A placeable only: a tile group does not draw it. See it in `check props` by day and by night, the halos of
   the lights behind it too.

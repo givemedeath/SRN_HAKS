@@ -1,0 +1,9 @@
+{
+  "set": "ghostwalker-compound",
+  "prefix": "ghostwalker",
+  "props": {
+    "arcane-lectern": {
+      "triangles": 6000
+    }
+  }
+}

@@ -71,12 +71,18 @@
   "ek_bk_nssitesi",
   "ek_st_console",
   "ek_bk_dntermin",
-  "ek_bk_zdmaptab"
+  "ek_bk_zdmaptab",
+  "ek_bk_apmedsca",
+  "ek_bk_ecexambe",
+  "ek_bk_hctreatm",
+  "ek_bk_ocsecuri",
+  "ek_bk_thservic"
  ],
  "pulsing": [
   "ek_hs_djbooth",
   "ek_bk_hsbillbo",
-  "ek_bk_dnlegacy"
+  "ek_bk_dnlegacy",
+  "ek_bk_dwtrauma"
  ],
  "textures": {
   "compbank": [{"box": [0, 0, 1, 1], "kind": "lit"}],

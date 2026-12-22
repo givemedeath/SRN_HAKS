@@ -1,0 +1,9 @@
+{
+  "set": "olympics-complex",
+  "prefix": "olympics",
+  "props": {
+    "security-drone": {
+      "triangles": 6000
+    }
+  }
+}

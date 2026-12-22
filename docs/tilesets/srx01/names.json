@@ -2270,7 +2270,7 @@
    },
    {
     "name": "Vehicles and Rail",
-    "blueprints": 9
+    "blueprints": 13
    },
    {
     "name": "Rubble and Trash",
@@ -2278,11 +2278,11 @@
    },
    {
     "name": "Machines and Vending",
-    "blueprints": 23
+    "blueprints": 25
    },
    {
     "name": "Utilities and Power",
-    "blueprints": 34
+    "blueprints": 35
    },
    {
     "name": "Storage and Cargo",
@@ -2290,11 +2290,11 @@
    },
    {
     "name": "Building Parts",
-    "blueprints": 70
+    "blueprints": 71
    },
    {
     "name": "Shop and Workshop Fittings",
-    "blueprints": 172
+    "blueprints": 180
    }
   ],
   "blueprints": [
@@ -5129,6 +5129,86 @@
     "resref": "ek_bk_dntermin",
     "name": "Denver Nexus, Terminal Kiosk",
     "to": "Shadowrun City > Machines and Vending"
+   },
+   {
+    "resref": "ek_bk_csengine",
+    "name": "Chop Shop, Engine Hoist",
+    "to": "Shadowrun City > Shop and Workshop Fittings"
+   },
+   {
+    "resref": "ek_bk_csstripp",
+    "name": "Chop Shop, Stripped Car",
+    "to": "Shadowrun City > Vehicles and Rail"
+   },
+   {
+    "resref": "ek_bk_dwtrauma",
+    "name": "DocWagon Station, Trauma Cart",
+    "to": "Shadowrun City > Shop and Workshop Fittings"
+   },
+   {
+    "resref": "ek_bk_hctreatm",
+    "name": "Hargreaves Clinic, Treatment Chair",
+    "to": "Shadowrun City > Shop and Workshop Fittings"
+   },
+   {
+    "resref": "ek_bk_hcwheelc",
+    "name": "Hargreaves Clinic, Wheelchair",
+    "to": "Shadowrun City > Shop and Workshop Fittings"
+   },
+   {
+    "resref": "ek_bk_mfworkdr",
+    "name": "Mesametric Facility, Work Drone",
+    "to": "Shadowrun City > Vehicles and Rail"
+   },
+   {
+    "resref": "ek_bk_mfutilit",
+    "name": "Mesametric Facility, Utility Truck",
+    "to": "Shadowrun City > Vehicles and Rail"
+   },
+   {
+    "resref": "ek_bk_thservic",
+    "name": "T-Bird Hangar, Service Tug",
+    "to": "Shadowrun City > Vehicles and Rail"
+   },
+   {
+    "resref": "ek_bk_mlrobota",
+    "name": "Mitsuhama Lab, Robot Arm",
+    "to": "Shadowrun City > Machines and Vending"
+   },
+   {
+    "resref": "ek_bk_ocsecuri",
+    "name": "Olympics Complex, Security Drone",
+    "to": "Shadowrun City > Machines and Vending"
+   },
+   {
+    "resref": "ek_bk_ecexambe",
+    "name": "Evo Clinic, Exam Bed",
+    "to": "Shadowrun City > Shop and Workshop Fittings"
+   },
+   {
+    "resref": "ek_bk_cistatue",
+    "name": "Casquilho Imports, Stone Idol",
+    "to": "Shadowrun City > Shop and Workshop Fittings"
+   },
+   {
+    "resref": "ek_bk_gwarcane",
+    "name": "Ghostwalker Compound, Arcane Lectern",
+    "to": "Shadowrun City > Shop and Workshop Fittings"
+   },
+   {
+    "resref": "ek_bk_acruined",
+    "name": "Aztechnology Compound, Ruined Sign",
+    "to": "Shadowrun City > Building Parts"
+   },
+   {
+    "resref": "ek_bk_rncommsa",
+    "name": "Renraku Node, Comms Array",
+    "to": "Shadowrun City > Utilities and Power"
+   },
+   {
+    "resref": "ek_bk_apmedsca",
+    "name": "Apex Plasmids, Medical Scanner",
+    "to": "Shadowrun City > Shop and Workshop Fittings"
    }
   ]
  },
