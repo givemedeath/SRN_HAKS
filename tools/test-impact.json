@@ -601,6 +601,7 @@
     "tools/envkit/blocks.py": [
       "tools/envkit/built.py",
       "tools/envkit/local.py",
+      "tools/envkit/shapes.py",
       "tools/envkit/shed.py",
       "tools/envkit/track.py"
     ],
@@ -637,7 +638,8 @@
     ],
     "tools/envkit/drawing.py": [
       "tools/envkit/convert.py",
-      "tools/envkit/local.py"
+      "tools/envkit/local.py",
+      "tools/envkit/shapes.py"
     ],
     "tools/envkit/fittings.py": [
       "tools/envkit/bar.py",
@@ -692,6 +694,9 @@
       "tools/envkit/placeables.py"
     ],
     "tools/envkit/restore.py": [],
+    "tools/envkit/shapes.py": [
+      "tools/envkit/built.py"
+    ],
     "tools/envkit/shed.py": [
       "tools/envkit/built.py",
       "tools/envkit/local.py",
@@ -831,6 +836,11 @@
     "tools/envkit/test_restore.py": [
       "tools/envkit/__init__.py",
       "tools/envkit/restore.py"
+    ],
+    "tools/envkit/test_shapes.py": [
+      "tools/envkit/__init__.py",
+      "tools/envkit/blocks.py",
+      "tools/envkit/shapes.py"
     ],
     "tools/envkit/test_shed.py": [
       "tools/envkit/__init__.py",
@@ -7848,6 +7858,7 @@
     "tools/envkit/test_reference.py",
     "tools/envkit/test_relight.py",
     "tools/envkit/test_restore.py",
+    "tools/envkit/test_shapes.py",
     "tools/envkit/test_shed.py",
     "tools/envkit/test_sheet.py",
     "tools/envkit/test_signs.py",

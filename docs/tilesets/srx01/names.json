@@ -2258,15 +2258,15 @@
    },
    {
     "name": "Lights",
-    "blueprints": 8
+    "blueprints": 9
    },
    {
     "name": "Security",
-    "blueprints": 27
+    "blueprints": 28
    },
    {
     "name": "Barriers, Fences and Gates",
-    "blueprints": 30
+    "blueprints": 33
    },
    {
     "name": "Vehicles and Rail",
@@ -2278,11 +2278,11 @@
    },
    {
     "name": "Machines and Vending",
-    "blueprints": 20
+    "blueprints": 23
    },
    {
     "name": "Utilities and Power",
-    "blueprints": 30
+    "blueprints": 34
    },
    {
     "name": "Storage and Cargo",
@@ -2290,11 +2290,11 @@
    },
    {
     "name": "Building Parts",
-    "blueprints": 69
+    "blueprints": 70
    },
    {
     "name": "Shop and Workshop Fittings",
-    "blueprints": 168
+    "blueprints": 172
    }
   ],
   "blueprints": [
@@ -5044,6 +5044,91 @@
     "resref": "ek_bk_sdutilit",
     "name": "Street Doc, Utility Sink",
     "to": "Shadowrun City > Shop and Workshop Fittings"
+   },
+   {
+    "resref": "ek_bk_escheckp",
+    "name": "Eagle Security, Checkpoint Booth",
+    "to": "Shadowrun City > Security"
+   },
+   {
+    "resref": "ek_bk_wrfiltra",
+    "name": "Water Reclamation, Filtration Tanks",
+    "to": "Shadowrun City > Utilities and Power"
+   },
+   {
+    "resref": "ek_bk_rtgturns",
+    "name": "RTG Station, Turnstile Bank",
+    "to": "Shadowrun City > Barriers, Fences and Gates"
+   },
+   {
+    "resref": "ek_bk_stpipebu",
+    "name": "Smuggling Tunnel, Pipe Bundle",
+    "to": "Shadowrun City > Utilities and Power"
+   },
+   {
+    "resref": "ek_bk_cicerami",
+    "name": "Casquilho Imports, Ceramic Pots",
+    "to": "Shadowrun City > Shop and Workshop Fittings"
+   },
+   {
+    "resref": "ek_bk_ktcerami",
+    "name": "Koshari Trading House, Ceramic Vessels",
+    "to": "Shadowrun City > Shop and Workshop Fittings"
+   },
+   {
+    "resref": "ek_bk_gwbrazie",
+    "name": "Ghostwalker Compound, Brazier",
+    "to": "Shadowrun City > Lights"
+   },
+   {
+    "resref": "ek_bk_cafuelta",
+    "name": "Centennial Airport, Fuel Tank",
+    "to": "Shadowrun City > Utilities and Power"
+   },
+   {
+    "resref": "ek_bk_sdgasrac",
+    "name": "Street Doc, Gas Cylinder Rack",
+    "to": "Shadowrun City > Shop and Workshop Fittings"
+   },
+   {
+    "resref": "ek_bk_zdmaptab",
+    "name": "ZDF Command, Map Table",
+    "to": "Shadowrun City > Shop and Workshop Fittings"
+   },
+   {
+    "resref": "ek_bk_wtdronep",
+    "name": "Wuxing Terminal, Drone Pad",
+    "to": "Shadowrun City > Machines and Vending"
+   },
+   {
+    "resref": "ek_bk_oceventt",
+    "name": "Olympics Complex, Event Tent",
+    "to": "Shadowrun City > Building Parts"
+   },
+   {
+    "resref": "ek_bk_dnlegacy",
+    "name": "Denver Nexus, Legacy Console",
+    "to": "Shadowrun City > Machines and Vending"
+   },
+   {
+    "resref": "ek_bk_rncablec",
+    "name": "Renraku Node, Cable Conduit",
+    "to": "Shadowrun City > Utilities and Power"
+   },
+   {
+    "resref": "ek_bk_pcholdin",
+    "name": "PCC Customs, Holding Barrier",
+    "to": "Shadowrun City > Barriers, Fences and Gates"
+   },
+   {
+    "resref": "ek_bk_uscrowdb",
+    "name": "Union Station, Crowd Barrier",
+    "to": "Shadowrun City > Barriers, Fences and Gates"
+   },
+   {
+    "resref": "ek_bk_dntermin",
+    "name": "Denver Nexus, Terminal Kiosk",
+    "to": "Shadowrun City > Machines and Vending"
    }
   ]
  },
