@@ -2313,6 +2313,53 @@ The pictures, by sha256:
 - `ek_bk_gcwardpa` (Ghostwalker Compound, Ward Panel; `ghostwalker-compound/ward-panel`; 2.61 by 0.5 by 2.4 m, 6 boxes): `ghostwalker-compound--ward-panel.png` `70c4c719bf10289a15cfdbd55b41bd9828b329acdb9696d0b5e1fe92030d3dd9`
 - `ek_bk_ucinspec` (UCAS Checkpoint, Inspection Table; `ucas-checkpoint/inspection-table`; 1.72 by 0.8 by 0.9 m, 9 boxes): `ucas-checkpoint--inspection-table.png` `32e6d5e5fcd574756847ae2407016b2b3ca18861ceac7302831b672b794cca27`; side `ucas-checkpoint--inspection-table-side-fitted.png` `b64db3a18b3707dec300fafe0af5fac5271b8874cdeb67b3d57dc0feebda710e`, laid out from `ucas-checkpoint--inspection-table-side.png` `4e2fa00ee1fa93e7c483aac9badb0e4426f85cd61889e128f1bb72286c1cfce2`; top `ucas-checkpoint--inspection-table-top.png` `977979495a3fc007758f8c21d422d5e706fd47776d122337b5f4c5f459066a1a`
 
+## Round, angled and piped props built in code (`srn_envprop`, `srn_2da`; 2026-12-21)
+
+More props of the operator's concept sheets join `srn_envprop` as placeables, each with a row appended to
+`srn_2da/placeables.2da` and a blueprint offered through `srn_placeable`'s `placeablepalstd.itp` (models `ek_bk_*`):
+the first batch of those whose shape a few boxes could not give (operator, 2026-12-21: "Extend the builder", "Build
+the first batch"). No existing row changes.
+
+Origin: the shapes are original work, built in code by `tools/envkit/blocks.py` and `tools/envkit/shapes.py` (`envkit
+built`, `tools/envkit/sets/blocks-built.json`): blocks cut to an outline, turned round an axis, or run as a pipe along
+a stated path. No generated model goes into them. Their paint is pulled out of pictures drawn on 2026-12-21 with
+OpenAI's image model through the Codex CLI, each a flat square-on elevation (front, and side or top where the prop is
+seen from there) drawn from the prop's crop of its concept sheet. Roughness is one value and the relief map is worked
+out from the colour. Nothing was sent to Meshy. Maps are 1024 pixels, 2048 for the checkpoint booth and the
+filtration tanks.
+
+Thirteen more (the list's second half) take their paint from pictures drawn on 2026-12-21 and 2026-12-22 on this
+computer instead, by the local Qwen-Image 2.1 model on the shared ComfyUI, from the same crops, and doubled there
+with RealESRGAN_x2plus (operator, 2026-12-21: "Can't you generate the needed images locally?"). Their maps are 1024
+pixels.
+
+- **Eagle Security, Checkpoint Booth**: eight-sided, with a hipped roof. Both ends show the front's windows and both
+  sides the door; the glass is painted, not see-through. Its windows glow and it casts a light.
+- **Water Reclamation, Filtration Tanks**: the lettering runs round each tank four times, so it reads from every side.
+- **RTG Station, Turnstile Bank**: four cabinets set apart by hand to 1.05 m of clear lane (the drawing has them
+  0.62 m apart), 4.34 m across in all. The arms reach part of the way over, so each lane is walked through: a walker
+  stopped in the middle of two of them in the client (fixture shpwalk2). Both ends show the arrow and the reader.
+- **Smuggling Tunnel, Pipe Bundle**: three pipes, with their couplings, on two posts.
+- **Casquilho Imports, Ceramic Pots** and **Koshari Trading House, Ceramic Vessels**: three pots each, turned from
+  their own outlines and set apart by hand. An open pot's dark mouth is painted on a closed top.
+- **Ghostwalker Compound, Brazier**: a low heap of charcoal stands in the bowl, with a flame on it; it casts a light.
+- **Centennial Airport, Fuel Tank**: a tank with domed ends, strapped to an open cradle.
+- **Street Doc, Gas Cylinder Rack**: two cylinders in a rail of bent tube.
+- **ZDF Command, Map Table**: the map and the corner strips glow.
+- **Wuxing Terminal, Drone Pad**: 0.15 m high and laid underfoot, so characters walk over it. Its lamps glow.
+- **Olympics Complex, Event Tent**: closed on all four sides, 4 m square; nobody walks in. The dark lines the drawing
+  had along the roof's ridges are painted out to grey.
+- **Denver Nexus, Legacy Console** and **Terminal Kiosk**: screens glow; both backs are plain.
+- **Renraku Node, Cable Conduit**: five cables round a bend, 1.97 m high, to stand against a wall.
+- **PCC Customs, Holding Barrier**: the same face front and rear.
+- **Union Station, Crowd Barrier**: every bar is a tube, so the gaps are open.
+
+Seen in the client from the front, behind and one side by day (fixtures shpday1 to shpday5), the lit ones by night
+(shpnight1 to shpnight3; the brazier's flame and light in shpday2). The map table, the console, the kiosk and the
+holding barrier were built again with their corners' shading corrected (review, 2026-12-22) and seen by day (shpday6).
+The screens of the map table, the console and the kiosk move (`docs/placeables/screen-motion.json`; review, 2026-12-22).
+Not checked: use in an area.
+
 ## Furnishings through Meshy (`srn_envprop`, `srn_2da`; 2026-12-16)
 
 Eighteen props that were first built of boxes in code (the two sections above) are generated models instead: desks,

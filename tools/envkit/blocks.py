@@ -53,14 +53,17 @@ The boxes need not fill the elevation: what stands on a desk may be left as pain
 high as its boxes (`stands`), not as its elevation, and that is the height its game set states: the converter scales
 a model to its stated height, so one given the elevation's came out larger than drawn (a sink 1.75 times, found in
 review, 2026-12-16). `hung` (true) is a prop that hangs on a wall, lifted in its game set: its boxes get an underside,
-which one that stands on the ground has no use for."""
+which one that stands on the ground has no use for.
+
+A block need not be a box: `shapes` tells of the outlines carried through one, the turned solids and the pipes it may
+be instead, which are painted from the same elevations."""
 import hashlib
 import json
 from pathlib import Path
 
 import numpy as np
 
-from . import built, fresh, local, require, track
+from . import built, fresh, local, require, shapes, track
 from .shed import STRETCH
 
 SIZE = 2048
@@ -98,15 +101,19 @@ def stretch(name, spec, image):
 def stands(spec):
     """(height, foot): how high the boxes stand from their lowest face to their highest, in metres, and how far that
     lowest face lies above the foot of the front elevation. The height is what a game set states for the prop."""
-    height = spec['size'][2]; top = min(block['front'][1] for block in spec['blocks']); bottom = max(block['front'][3] for block in spec['blocks'])
+    height = spec['size'][2]; spans = [shapes.bounds(spec['size'], block) for block in spec['blocks']]; top = min(one[1] for one in spans); bottom = max(one[3] for one in spans)
     return round((bottom - top) * height, 4), round((1 - bottom) * height, 4)
 
 
 def faces(spec):
     """[(block index, way, (across, up) in metres)] of every face drawn: 'front', 'rear', 'left', 'right', 'top' and,
-    off the ground or on a prop that is hung, 'under'. Left and right are the prop's as one faces it."""
+    off the ground or on a prop that is hung, 'under'. Left and right are the prop's as one faces it. A block that is no
+    box has the patches its shape is painted on (`shapes.patches`), the same ways and 'round'."""
     length, depth, height = spec['size']; found = []
     for index, block in enumerate(spec['blocks']):
+        if shapes.shaped(block):
+            found += [(index, way, extent) for way, extent in shapes.patches(spec, block).items()]
+            continue
         left, top, right, bottom = block['front']; near, far = block['depth']
         wide, high, deep = (right - left) * length, (bottom - top) * height, far - near
         found += [(index, 'front', (wide, high)), (index, 'rear', (wide, high)), (index, 'left', (deep, high)), (index, 'right', (deep, high)), (index, 'top', (wide, deep))]
@@ -149,6 +156,13 @@ def mesh(spec):
         return ((x + across * wide) / SIZE, (y + down * high) / SIZE)
     corners = lambda key: [uv(key, 0, 1), uv(key, 1, 1), uv(key, 1, 0), uv(key, 0, 0)]  # bottom left, bottom right, top right, top left of the face as it is seen
     for index, block in enumerate(spec['blocks']):
+        if shapes.shaped(block):
+            flat, wrapped = shapes.solid(spec, block); lay = lambda way, points, normals, at: shapes.lay(made, points, [uv((index, way), *one) for one in at], normals)
+            for way, points, normals in flat:
+                lay(way, points, normals, shapes.seen(way, points, shapes.box(spec['size'], block)))
+            for points, normals, at in wrapped:
+                lay('round', points, normals, at)
+            continue
         left, top, right, bottom = block['front']; near, far = block['depth']
         x0, x1 = length / 2 - left * length, length / 2 - right * length  # the viewer's left is +x
         y0, y1 = depth / 2 - near, depth / 2 - far; z0, z1 = (1 - bottom) * height, (1 - top) * height
@@ -173,6 +187,13 @@ def _plain(picture, wide, high):
     return ((0.35 * soft + 0.65 * grey) * 0.9 + rough * rng.standard_normal((small.shape[0], small.shape[1], 1)) * 0.6).clip(0, 1)
 
 
+def _cased(casing, front, wide, high):
+    """A face no elevation shows of a block that is no box: in the colour of what it is joined to (`casing`, pixels of
+    it), with the front's grain. Greyed as `_plain` does it, a tank's lid and a turnstile's top were a grey unlike the rest."""
+    rough = float((front.mean(axis=2) - built._blurred(front, 3).mean(axis=2)).std()); rng = np.random.default_rng(0)
+    return (np.median(casing.reshape(-1, 3), axis=0) * 0.95 + rough * rng.standard_normal((max(2, high), max(2, wide), 1)) * 0.6).clip(0, 1)
+
+
 def _back(front, sides, wide, high):
     """The back of a box whose front must not show behind it (a kiosk, a cabinet): a panel in the colour of its casing,
     which is its drawn sides' middle colour, or its front's rim's where no side is drawn, with the front's grain and a
@@ -192,13 +213,15 @@ def maps(spec, pictures, name='prop', holes=None, white=None):
     the colour map then has a fourth channel. white: a list that takes (box, share) of each box whose front is more
     than WHITE plain white."""
     from PIL import Image
-    spots, _ = layout(spec); length, depth, height = spec['size']; colour = np.zeros((SIZE, SIZE, 3)); colour[:] = 0.3
+    spots, scale = layout(spec); length, depth, height = spec['size']; colour = np.zeros((SIZE, SIZE, 3)); colour[:] = 0.3
     holes = holes or {}; solid = np.ones((SIZE, SIZE))
     quads = {key: _quad(pictures[key], spec[key]) for key in pictures}
     grounds = {key: Image.fromarray((~local.subject(pictures[key])).astype(np.uint8) * 255, 'L') for key in pictures}
     for key in pictures:
         off = stretch(key, spec, pictures[key])
         require(abs(off) <= STRETCH, f"{name}: the {key} elevation is {abs(off):.0%} too {'wide' if off > 0 else 'tall'} for its measures; draw it at them, or fit the measures to it")
+
+    drawings = {key: shapes.Drawing(pictures[key], quads[key], grounds[key], holes.get(key)) for key in pictures} if any(map(shapes.shaped, spec['blocks'])) else {}
 
     def part(key, a, t, b, u, wide, high, mirror=False):
         """The part of an elevation between fractions (a, t) and (b, u) of it, `wide` by `high`, and how much of it is ground."""
@@ -219,14 +242,79 @@ def maps(spec, pictures, name='prop', holes=None, white=None):
         w, h = pictures[key].size; box = [min(max(one, 0.0), 1.0) for one in ((x0 + a * (x1 - x0)) / w, (y0 + t * (y2 - y0)) / h, (x0 + b * (x1 - x0)) / w, (y0 + u * (y2 - y0)) / h)]
         found = built.rectify(holes[key], [[box[0], box[1]], [box[2], box[1]], [box[2], box[3]], [box[0], box[3]]], wide, high)[..., 0] < 0.5
         return (found[:, ::-1] if mirror else found) if found.any() else None
+
+    def white_front(index, front, shown=None):
+        """Note a box whose front (or what of it is `shown`) is much plain white."""
+        pale = (front.min(axis=2) >= PALE) & (front.max(axis=2) - front.min(axis=2) <= 0.063); share = float((pale if shown is None else pale[shown]).mean())
+        if white is not None and share > WHITE:
+            white.append((index, round(share, 2)))
+
+    def lay(index, way, picture, opened):
+        x, y, wide, high = spots[(index, way)]
+        colour[y - PAD:y + high + PAD, x - PAD:x + wide + PAD] = np.pad(picture, ((PAD, PAD), (PAD, PAD), (0, 0)), mode='edge')
+        if opened is not None:
+            solid[y - PAD:y + high + PAD, x - PAD:x + wide + PAD] = np.pad(~opened, PAD, mode='edge')
+
+    def shaped(index, block):
+        """Paint a block that is no box: its flat faces from their elevations as a box's are, but only what of a patch the
+        shape fills need lie on the drawing, and what goes round it from all of them."""
+        around = None
+        if (index, 'round') in spots:
+            _, _, wide, high = spots[(index, 'round')]
+            picture, opened, past = (shapes.along if 'pipe' in block else shapes.wrap)(spec, block, drawings, wide, high)
+            require(past <= BACKGROUND, f"{name}: block {index} lies {past:.0%} on the front elevation's ground; move it onto the prop")
+            lay(index, 'round', picture, opened); around = picture
+        if 'pipe' in block:
+            return
+        left, top, right, bottom = block['front']; near, far = block['depth']; front_size = [max(2, int((right - left) * length * scale)), max(2, int((bottom - top) * height * scale))]
+
+        def look(key, a, t, b, u, way, wide, high, mirror=False):
+            """(the part of an elevation, where it is open, how much of what the shape fills of it is ground)"""
+            across, down = np.meshgrid((np.arange(wide) + 0.5) / wide, (np.arange(high) + 0.5) / high); across = a + (1 - across if mirror else across) * (b - a); down = t + down * (u - t)
+            fills = shapes.covered(spec, block, way, wide, high) if way else np.ones((high, wide), bool); hole = drawings[key].open(across, down)
+            return drawings[key].read(across, down), hole if hole.any() else None, float(drawings[key].off(across, down)[fills].mean()) if fills.any() else 0.0
+        front, _, _ = look('front', left, top, right, bottom, None, *front_size); drawn = []
+
+        def undrawn(way, wide, high):
+            """A face with no drawing of its own, in the colour of the end of what goes round it, or of the sides that are drawn, or of its front."""
+            end = max(2, len(around) // 12) if around is not None else 0; first = way in ('top', 'left', 'front')
+            return _cased((around[:end] if first else around[-end:]) if end else np.concatenate([side.reshape(-1, 3) for side in drawn]) if drawn else front, front, wide, high)
+        for way in sorted((way for number, way in spots if number == index and way != 'round'), key=lambda way: way not in ('left', 'right')):  # its sides first: what is not drawn takes their colour
+            _, _, wide, high = spots[(index, way)]; opened = None
+            if way in ('front', 'rear'):
+                own = way == 'rear' and 'rear' in pictures; same = way == 'front' or own or block.get('rear') == 'same' or 'round' in block
+                a, b = (1 - right, 1 - left) if own else (left, right)
+                picture, opened, past = look(way if own else 'front', a, top, b, bottom, way, wide, high, mirror=not same)
+                if way == 'front':
+                    require(past <= BACKGROUND, f"{name}: block {index} lies {past:.0%} on the front elevation's ground; move it onto the prop")
+                    if block.get('plain') is not True:
+                        white_front(index, picture, shapes.covered(spec, block, way, wide, high))
+                elif not own and block.get('rear') == 'same':
+                    require(past <= BACKGROUND, f'{name}: block {index} shows its front again behind (rear: "same"), where its outline lies the other way round and {past:.0%} of it on the front elevation\'s ground; leave rear out, or draw a rear elevation')
+                if block.get('plain') is True and not own:
+                    picture, opened = _plain(front, wide, high), None
+            elif way in ('left', 'right') and 'side' in pictures:
+                picture, opened, past = look('side', near / depth, top, far / depth, bottom, way, wide, high, mirror=way == 'left')
+                picture, opened = (picture, opened) if past <= 0.5 else (undrawn(way, wide, high), None)
+                drawn += [picture] if past <= 0.5 else []
+            elif way == 'top' and 'top' in pictures:
+                picture, opened, past = look('top', left, 1 - far / depth, right, 1 - near / depth, way, wide, high)
+                picture, opened = (picture, opened) if past <= 0.5 else (undrawn(way, wide, high), None)
+            else:
+                picture = undrawn(way, wide, high)
+            lay(index, way, picture, opened)
+        if block.get('plain') == 'rear' and 'rear' not in pictures and (index, 'rear') in spots:
+            _, _, wide, high = spots[(index, 'rear')]; lay(index, 'rear', _back(front, drawn, wide, high), np.zeros((high, wide), bool))
     for index, block in enumerate(spec['blocks']):
+        if shapes.shaped(block):
+            shaped(index, block)
+            continue
         left, top, right, bottom = block['front']; near, far = block['depth']
         _, _, wide, high = spots[(index, 'front')]
         front, past = part('front', left, top, right, bottom, wide, high)
         require(past <= BACKGROUND, f"{name}: block {index} lies {past:.0%} on the front elevation's ground; move it onto the prop")
-        plain = float(((front.min(axis=2) >= PALE) & (front.max(axis=2) - front.min(axis=2) <= 0.063)).mean())
-        if white is not None and plain > WHITE and block.get('plain') is not True:  # a box painted plain shows none of its part of the elevation
-            white.append((index, round(plain, 2)))
+        if block.get('plain') is not True:  # a box painted plain shows none of its part of the elevation
+            white_front(index, front)
         painted = {'front': front}; ahead = gap('front', left, top, right, bottom, wide, high); opened = {'front': ahead}
         painted['rear'] = part('rear', 1 - right, top, 1 - left, bottom, wide, high)[0] if 'rear' in pictures else front[:, ::-1]
         opened['rear'] = gap('rear', 1 - right, top, 1 - left, bottom, wide, high) if 'rear' in pictures else None if ahead is None else ahead[:, ::-1]
@@ -256,10 +344,7 @@ def maps(spec, pictures, name='prop', holes=None, white=None):
                     painted[way] = seen if past <= 0.5 else painted[way]  # a box the top view does not show (one under another's overhang) stays plain
                     opened[way] = gap('top', left, 1 - far / depth, right, 1 - near / depth, wide, high) if past <= 0.5 else None
         for way, picture in painted.items():
-            x, y, wide, high = spots[(index, way)]
-            colour[y - PAD:y + high + PAD, x - PAD:x + wide + PAD] = np.pad(picture, ((PAD, PAD), (PAD, PAD), (0, 0)), mode='edge')
-            if opened.get(way) is not None:
-                solid[y - PAD:y + high + PAD, x - PAD:x + wide + PAD] = np.pad(~opened[way], PAD, mode='edge')
+            lay(index, way, picture, opened.get(way))
     light = colour.mean(axis=2); relief = light - built._blurred(np.repeat(light[..., None], 3, 2), 6).mean(axis=2)
     strength = float(spec.get('relief', 2.0))
     normal = np.stack([-(np.roll(relief, -1, 1) - np.roll(relief, 1, 1)) * strength, (np.roll(relief, -1, 0) - np.roll(relief, 1, 0)) * strength, np.ones_like(relief)], -1)
@@ -272,7 +357,8 @@ def mirrored(spec):
     """Whether a prop's back is its front mirrored: it stands free and states neither a rear elevation nor a block's
     own rear. Lettering then reads backwards from behind and a screen shows on the back (HORIZON behind its billboard,
     BAY 2 behind its dock door; review, 2026-12-16), so `built` names such a prop when it builds one."""
-    return 'rear' not in spec and not spec.get('hung') and not any(block.get('plain') or block.get('rear') for block in spec['blocks'])
+    flat = [block for block in spec['blocks'] if 'pipe' not in block and block.get('round', 'across') == 'across']  # what stands round reads alike from every side
+    return bool(flat) and 'rear' not in spec and not spec.get('hung') and not any(block.get('plain') or block.get('rear') for block in flat)
 
 
 def check(name, spec):
@@ -300,13 +386,17 @@ def check(name, spec):
     require(isinstance(blocks, list) and 1 <= len(blocks) <= MOST, f'{name}: blocks is a list of one to {MOST} boxes')
     number = lambda one: type(one) in (int, float)
     for index, block in enumerate(blocks):
-        require(isinstance(block, dict) and {'front', 'depth'} <= set(block) <= {'front', 'depth', 'plain', 'rear'} and block.get('rear', 'same') == 'same' and not ('rear' in block and 'plain' in block) and (type(block.get('plain', False)) is bool or block['plain'] == 'rear') and isinstance(block['front'], list) and len(block['front']) == 4 and all(map(number, block['front']))
+        if isinstance(block, dict) and 'pipe' in block:
+            shapes.check(name, index, spec, block)
+            continue
+        require(isinstance(block, dict) and {'front', 'depth'} <= set(block) <= {'front', 'depth', 'plain', 'rear', 'outline', 'taper', 'round', 'rings', 'sides'} and block.get('rear', 'same') == 'same' and not ('rear' in block and 'plain' in block) and (type(block.get('plain', False)) is bool or block['plain'] == 'rear') and isinstance(block['front'], list) and len(block['front']) == 4 and all(map(number, block['front']))
                 and isinstance(block['depth'], list) and len(block['depth']) == 2 and all(map(number, block['depth'])), f'{name}: block {index} states its front [left, top, right, bottom] and its depth [near, far] (plain: true for one that stands behind another, "rear" for one whose front must not show mirrored on its back; rear: "same" for one that shows its front again behind)')
         # A rear elevation paints every back: a box's own word on its back would be passed over without one (`maps`).
         require('rear' not in spec or not ('rear' in block or block.get('plain') == 'rear'), f'{name}: block {index} states its own rear, and the prop a rear elevation, which paints it: state one')
         left, top, right, bottom = block['front']; near, far = block['depth']
         require(0 <= left < right <= 1 and 0 <= top < bottom <= 1, f'{name}: block {index} lies inside the front elevation, left of its right and above its bottom')
         require(0 <= near < far <= size[1] + 1e-9, f'{name}: block {index} reaches from near to far inside the depth of {size[1]} m')
+        shapes.check(name, index, spec, block)
     roughness, relief = spec.get('roughness', 0.9), spec.get('relief', 2.0)
     require(number(roughness) and number(relief) and 0 <= roughness <= 1 and 0 <= relief <= 20, f'{name}: roughness is 0-1 and relief 0-20')
 

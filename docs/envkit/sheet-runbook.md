@@ -493,6 +493,22 @@ a placeable (`…x`). What they taught:
   A side or top that is no plain rectangle (a counter before a wall, legs, a post on a base) is drawn over an outline
   made from the boxes, attached as a third image, so each box finds its own paint; a drawing is of the boxes and its
   `corners` are the whole elevation's, worked out from where the boxes lie in it.
+- **A prop with slopes, round parts or pipes is built too** (user, 2026-12-21: "Extend the builder"): a block of the
+  same `"shape": "blocks"` prop may be an `outline` carried through its box (seen from the front, side or top: a
+  console, a barrier, an arch, an eight-sided booth), `taper` to a roof or a tent, be `round` (`upright`, `across`,
+  `deep`, with `rings` for a dome or a rim) or be a `pipe` along a path. `tools/envkit/shapes.py` states every key.
+  Draw the same flat square-on elevations. Read an outline's points off the drawing that shows it and state them as
+  shares of the block's own box, and draw the box in until the outline reaches all its edges.
+  - Draw the side and the top of what is seen from all round: a slope is painted by the drawing it looks at most, and
+    a face with no drawing gets one flat colour, that of the drawn sides (a booth's roof needs its top view).
+  - A drum that stands upright shows its front four times round, so a tank's number is on all four sides; draw a
+    `side` where that is wrong. One that lies across is its front mirrored behind, as a pipe is: a lettered one states
+    `"rear": "same"`, and lettering on a pipe goes on a box in front of it.
+  - A pipe the drawing hides or leaves out takes its paint from another stretch with `paint`, or its own middle
+    colour with `"plain": true`.
+  - `envkit lengthen` draws out plain boxes only.
+  - The converter turns a model to its smallest footprint. An outline whose smallest box is not square to the prop (a
+    triangle, five sides) states `"square": false` in the game set, and in `measuredAt` where it has one.
 - **Before a batch goes to Meshy, audit it** (user, 2026-12-16: "I don't want to waste meshy credits on things we
   don't actually need or that have already been completed"). Map every catalogued prop back to its sheet asset, put
   the batch's drawings side by side, and sort them: what is flat stays as built, what is a box or a few (a cabinet, an

@@ -14,8 +14,20 @@ $outputDirectory = Split-Path -Parent $output
 New-Item -ItemType Directory -Force -Path $outputDirectory | Out-Null
 $tool = Get-SrnTool -Name tlk
 
-& $tool -i $source -l json -o $output -k tlk
-if ($LASTEXITCODE -ne 0 -or -not (Test-Path -LiteralPath $output -PathType Leaf)) {
-    throw 'nwn_tlk failed to produce the shared TLK.'
+# Built and read back in a folder of its own, then renamed over the old table, as Build-Haks.ps1 does with a pack: the
+# old file may be a hard link to an archive, and nwn_tlk writes into the file it is given.
+$building = Join-Path $outputDirectory ".building-$(Split-Path -Leaf $output)"
+$built = Join-Path $building (Split-Path -Leaf $output)
+if (Test-Path -LiteralPath $building) { Remove-Item -LiteralPath $building -Recurse -Force }
+New-Item -ItemType Directory -Path $building | Out-Null
+try {
+    & $tool -i $source -l json -o $built -k tlk
+    if ($LASTEXITCODE -ne 0 -or -not (Test-Path -LiteralPath $built -PathType Leaf)) {
+        throw 'nwn_tlk failed to produce the shared TLK.'
+    }
+    & $tool -i $built -l tlk -o "$built.json" -k json
+    if ($LASTEXITCODE -ne 0) { throw 'Failed to reopen the shared TLK.' }
+    [IO.File]::Move($built, $output, $true)
 }
+finally { Remove-Item -LiteralPath $building -Recurse -Force }
 Write-Host "Built $output"
