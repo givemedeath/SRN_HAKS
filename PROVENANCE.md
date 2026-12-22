@@ -2360,6 +2360,41 @@ holding barrier were built again with their corners' shading corrected (review, 
 The screens of the map table, the console and the kiosk move (`docs/placeables/screen-motion.json`; review, 2026-12-22).
 Not checked: use in an area.
 
+## Arches, neon and cyberware tubes built in code (`srn_envprop`, `srn_2da`; 2026-12-22)
+
+Twelve more props of the operator's concept sheets join `srn_envprop` as placeables, each with a row appended to
+`srn_2da/placeables.2da` and a blueprint offered through `srn_placeable`'s `placeablepalstd.itp` (models `ek_bk_*`;
+operator, 2026-12-22: "build the next batch once it's merged"). No existing row changes.
+
+Origin: the shapes are original work, built in code as the batch of 2026-12-21 is (`envkit built`,
+`tools/envkit/sets/blocks-built.json`). Their paint is pulled out of flat square-on pictures drawn on 2026-12-22 on
+this computer by the local Qwen-Image 2.1 model on the shared ComfyUI, from each prop's crop of its concept sheet.
+These drawings were not redrawn at twice the size: they are used at the 1024 pixels they were drawn at. Nothing was
+sent to Meshy. Maps are 1024 pixels.
+
+- **Street Doc, Cyberware Tubes**: three round glass cases, lit from floor and ceiling, with an arm, an eye over a
+  spine and a leg in them, all solid (operator, 2026-12-22: "these are supposed to be 3d objects inside glass tube
+  cases. also the arm doesn't look right": the drawing's arm had a hand at each end). The limbs are turned and bent
+  shapes that take the drawing's metal; the eye and the spine's shape are made in code. The glass is a node of its
+  own (`glass`, `tube`). It casts a white light.
+- **Chavez Casino, Amusement Arch** and **Draco Foundation, Stone Arch**: open, walked through; only the posts block.
+  The amusement arch's bulbs and star glow and it casts a light.
+- **Chavez Casino, Neon Pylon** and **Velvet Stanchions**: the pylon has the same face front and rear, glows and casts
+  a light; the stanchions' rope is a tube on its own curve.
+- **Weekday Eclipse, Street Light**: 4.2 m high; its lamp glows and casts a light.
+- **Horizon Studio, Holo Podium**: the picture stands over the pedestal on nothing, glows, moves
+  (`docs/placeables/screen-motion.json`) and casts a light.
+- **Hub Access, Warning Beacon**: the red glass glows and casts no light; the sheet's wire cage is left out.
+- **Penrose Library, Drum Table**: the brushed brass top is made in code in the drawing's own colour.
+- **Denver Nexus, Pressure Tank**, **Draco Foundation, Vase** (its mouth is a dark closed top) and **Focused
+  Consulting, Document Cart**.
+
+Seen in the client on 2026-12-22 from the front, behind and one side by day (fixtures b2daya, b2dayb and b2dayc) and
+the tubes, the street light, the podium and the beacon by night (b2niga). The tubes, the street light and the podium
+had their lights and glass set anew after the day run and were seen so in the night run. Not checked: the street
+light's lamp itself (over the camera's view; the ground under it is lit), the podium's picture seen moving, and use in
+an area.
+
 ## Machines, vehicles and medical equipment through Meshy (`srn_envprop`, `srn_2da`; 2026-12-22)
 
 Sixteen props whose shapes the code builders cannot hold: vehicles, a digger, a robot arm, a drone, medical chairs, beds

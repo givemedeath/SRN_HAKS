@@ -8510,6 +8510,185 @@
    "added": "2026-12-22",
    "blueprint": "ek_bk_apmedsca",
    "category": 218
+  },
+  {
+   "row": 23340,
+   "model": "ek_bk_habeacon",
+   "label": "[envkit]Hub Access, Warning Beacon",
+   "pack": "srn_envprop",
+   "lights": {
+    "lit": "ek_bk_habeacon",
+    "out": "ek_bk_habeacon_o",
+    "glow": "ek_bk_habeacon_i"
+   },
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/blocks-game.json",
+   "provenance": "Arches, neon and cyberware tubes built in code (`srn_envprop`, `srn_2da`; 2026-12-22)",
+   "added": "2026-12-22",
+   "blueprint": "ek_bk_habeacon",
+   "category": 209
+  },
+  {
+   "row": 23341,
+   "model": "ek_bk_pldrumta",
+   "label": "[envkit]Penrose Library, Drum Table",
+   "pack": "srn_envprop",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/blocks-game.json",
+   "provenance": "Arches, neon and cyberware tubes built in code (`srn_envprop`, `srn_2da`; 2026-12-22)",
+   "added": "2026-12-22",
+   "blueprint": "ek_bk_pldrumta",
+   "category": 218
+  },
+  {
+   "row": 23342,
+   "model": "ek_bk_dnpressu",
+   "label": "[envkit]Denver Nexus, Pressure Tank",
+   "pack": "srn_envprop",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/blocks-game.json",
+   "provenance": "Arches, neon and cyberware tubes built in code (`srn_envprop`, `srn_2da`; 2026-12-22)",
+   "added": "2026-12-22",
+   "blueprint": "ek_bk_dnpressu",
+   "category": 215
+  },
+  {
+   "row": 23343,
+   "model": "ek_bk_dfvase",
+   "label": "[envkit]Draco Foundation, Vase",
+   "pack": "srn_envprop",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/blocks-game.json",
+   "provenance": "Arches, neon and cyberware tubes built in code (`srn_envprop`, `srn_2da`; 2026-12-22)",
+   "added": "2026-12-22",
+   "blueprint": "ek_bk_dfvase",
+   "category": 218
+  },
+  {
+   "row": 23344,
+   "model": "ek_bk_cvstanch",
+   "label": "[envkit]Chavez Casino, Velvet Stanchions",
+   "pack": "srn_envprop",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/blocks-game.json",
+   "provenance": "Arches, neon and cyberware tubes built in code (`srn_envprop`, `srn_2da`; 2026-12-22)",
+   "added": "2026-12-22",
+   "blueprint": "ek_bk_cvstanch",
+   "category": 211
+  },
+  {
+   "row": 23345,
+   "model": "ek_bk_sdcytube",
+   "label": "[envkit]Street Doc, Cyberware Tubes",
+   "pack": "srn_envprop",
+   "lights": {
+    "lit": "ek_bk_sdcytube",
+    "out": "ek_bk_sdcytube_o",
+    "glow": "ek_bk_sdcytube_i"
+   },
+   "cast": "ek_bk_sdcytube_l0",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/blocks-game.json",
+   "provenance": "Arches, neon and cyberware tubes built in code (`srn_envprop`, `srn_2da`; 2026-12-22)",
+   "added": "2026-12-22",
+   "blueprint": "ek_bk_sdcytube",
+   "category": 218
+  },
+  {
+   "row": 23346,
+   "model": "ek_bk_westreet",
+   "label": "[envkit]Weekday Eclipse, Street Light",
+   "pack": "srn_envprop",
+   "lights": {
+    "lit": "ek_bk_westreet",
+    "out": "ek_bk_westreet_o",
+    "glow": "ek_bk_westreet_i"
+   },
+   "cast": "ek_bk_westreet_l0",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/blocks-game.json",
+   "provenance": "Arches, neon and cyberware tubes built in code (`srn_envprop`, `srn_2da`; 2026-12-22)",
+   "added": "2026-12-22",
+   "blueprint": "ek_bk_westreet",
+   "category": 209
+  },
+  {
+   "row": 23347,
+   "model": "ek_bk_cvamuse",
+   "label": "[envkit]Chavez Casino, Amusement Arch",
+   "pack": "srn_envprop",
+   "lights": {
+    "lit": "ek_bk_cvamuse",
+    "out": "ek_bk_cvamuse_o",
+    "glow": "ek_bk_cvamuse_i"
+   },
+   "cast": "ek_bk_cvamuse_l0",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/blocks-game.json",
+   "provenance": "Arches, neon and cyberware tubes built in code (`srn_envprop`, `srn_2da`; 2026-12-22)",
+   "added": "2026-12-22",
+   "blueprint": "ek_bk_cvamuse",
+   "category": 217
+  },
+  {
+   "row": 23348,
+   "model": "ek_bk_dfstonea",
+   "label": "[envkit]Draco Foundation, Stone Arch",
+   "pack": "srn_envprop",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/blocks-game.json",
+   "provenance": "Arches, neon and cyberware tubes built in code (`srn_envprop`, `srn_2da`; 2026-12-22)",
+   "added": "2026-12-22",
+   "blueprint": "ek_bk_dfstonea",
+   "category": 217
+  },
+  {
+   "row": 23349,
+   "model": "ek_bk_hsholopo",
+   "label": "[envkit]Horizon Studio, Holo Podium",
+   "pack": "srn_envprop",
+   "lights": {
+    "lit": "ek_bk_hsholopo",
+    "out": "ek_bk_hsholopo_o",
+    "glow": "ek_bk_hsholopo_i"
+   },
+   "cast": "ek_bk_hsholopo_l0",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/blocks-game.json",
+   "provenance": "Arches, neon and cyberware tubes built in code (`srn_envprop`, `srn_2da`; 2026-12-22)",
+   "added": "2026-12-22",
+   "blueprint": "ek_bk_hsholopo",
+   "category": 208
+  },
+  {
+   "row": 23350,
+   "model": "ek_bk_cvneonpy",
+   "label": "[envkit]Chavez Casino, Neon Pylon",
+   "pack": "srn_envprop",
+   "lights": {
+    "lit": "ek_bk_cvneonpy",
+    "out": "ek_bk_cvneonpy_o",
+    "glow": "ek_bk_cvneonpy_i"
+   },
+   "cast": "ek_bk_cvneonpy_l0",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/blocks-game.json",
+   "provenance": "Arches, neon and cyberware tubes built in code (`srn_envprop`, `srn_2da`; 2026-12-22)",
+   "added": "2026-12-22",
+   "blueprint": "ek_bk_cvneonpy",
+   "category": 208
+  },
+  {
+   "row": 23351,
+   "model": "ek_bk_fcdocume",
+   "label": "[envkit]Focused Consulting, Document Cart",
+   "pack": "srn_envprop",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/blocks-game.json",
+   "provenance": "Arches, neon and cyberware tubes built in code (`srn_envprop`, `srn_2da`; 2026-12-22)",
+   "added": "2026-12-22",
+   "blueprint": "ek_bk_fcdocume",
+   "category": 218
   }
  ],
  "tileGroups": [
