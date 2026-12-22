@@ -155,6 +155,9 @@ The archive contains no per-track authorship or license metadata, so this record
 warrant ownership or clearance of any underlying third-party recording. The imported audio retains
 the upstream D20 Modern/Vault terms and is not relicensed under the repository's default license.
 
+On 2026-12-22 the operator decided to leave `srn_music` out of tagged releases (`tools/release-exclusions.json`,
+`docs/RELEASING.md`). The pack stays in this repository.
+
 Source: <https://www.neverwintervault.org/project/nwn1/hakpak/combined/d20-modern-haks-version-21>
 
 ## Arcology groups in Modern Exterior (2026-11-10)

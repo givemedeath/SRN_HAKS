@@ -1,8 +1,8 @@
 # Releasing SRN_HAKS
 
 A release is the set of packs the server, the Toolset, SRN_WORLD and players all use. It is a tag on a commit in
-`main`, and a GitHub Release holding every pack in `hakbuilder.json`, the talk table, `release.json` and
-`SHA256SUMS`.
+`main`, and a GitHub Release holding every pack in `hakbuilder.json` that `tools/release-exclusions.json` does not
+leave out (34 of 39 today), the talk table, `release.json` and `SHA256SUMS`.
 
 ## What makes one
 
@@ -13,14 +13,17 @@ A release is the set of packs the server, the Toolset, SRN_WORLD and players all
 2. It builds every pack in `hakbuilder.json` except those `tools/release-exclusions.json` names, with the same
    `nwn_erf` arguments as `tools/Build-Haks.ps1`, copies lists included, reopens each archive and checks its inventory
    against the files git tracks. A pack folder holding any other file, ignored ones included, is refused. It builds
-   the talk table as `tools/Build-Tlk.ps1` does.
+   the talk table as `tools/Build-Tlk.ps1` does. A pack holding a resource of the same name as one in an excluded
+   pack is refused, so moving a file to another pack does not ship it.
 3. It sets each archive's ERF build date (header bytes 32 to 39) to the commit's committer date, so a rebuild of the
    same commit on any day gives the same bytes. SR_NWN's `ops/pack/build-srn-haks.ps1` uses the same rule, so its
    catalog hashes for a commit equal the release's for every pack without a copies list. SR_NWN does not apply
    copies lists, so its `srn_parts` would differ.
 4. It builds everything twice from clean and refuses the release if any byte differs, and refuses any archive of
    2 GiB or more (GitHub's limit for one release asset).
-5. It attaches the files to a **draft** release. Nothing is published by the workflow.
+5. It reads the finished folder back (`--check`, below) and refuses it if an excluded pack is in it.
+6. It attaches the files to a **draft** release, whose notes give the pack count and name each pack left out with its
+   reason. Nothing is published by the workflow.
 
 ## release.json
 
@@ -38,26 +41,52 @@ The file SRN_SPRAWLER's world import reads (`docs/designs/world-module-repo.md` 
 
 ## Packs a release leaves out
 
-`tools/release-exclusions.json` names packs that never go into a release, each with its reason. It starts with the
-four IP-referencing tilesets SR_NWN refuses (`srn_t_sjm01`, `srn_t_vac01`, `srn_t_vmp01`, `srn_t_vmr01`; SR_NWN
-D402 item 2). Remove an entry only when its reason no longer holds, for example once the operator clears that pack for
-export.
+`tools/release-exclusions.json` names packs that never go into a release, each with its reason:
+
+- `srn_t_sjm01`, `srn_t_vac01`, `srn_t_vmp01` and `srn_t_vmr01`, the four IP-referencing tilesets SR_NWN refuses
+  (SR_NWN D402 item 2).
+- `srn_music`, by the operator's decision of 2026-12-22. `v0.1.0` was built before it and holds the pack, so that
+  draft is not to be published; `--check` refuses it.
+
+Remove an entry only when its reason no longer holds, for example once the operator clears that pack for export.
+
+An excluded pack stays in this repository, and `tools/Build-Haks.ps1` still builds it. Without `srn_music`, rows
+190-194 and 201-337 of `srn_2da`'s `ambientmusic.2da` name tracks that no released pack holds. The rows stay, so that
+no later row changes its number; an area made for a release must not use them. The test modules that mount
+`srn_music` (`test-modules/mdrnee_tilesets`, `test-modules/srn_gallery`) need a local build.
+
+## Checking a finished release
+
+```
+gh release download v0.1.1 --repo givemedeath/SRN_HAKS --dir ../release-check
+python tools/release_haks.py --check ../release-check
+```
+
+It refuses the folder when an excluded pack is in `release.json`, `SHA256SUMS` or the folder itself, when a pack
+holds a resource of an excluded pack, when the pack list is not `hakbuilder.json`'s without the exclusions, or when a
+file is not the one `release.json` describes. It goes by the lists of the checkout it runs in, so a draft built before
+a pack was excluded is refused.
 
 ## Making a release
 
-1. Choose the commit in `main`, and tag it: `git tag v0.1.0 <commit>` then `git push origin v0.1.0`.
+1. Choose the commit in `main`, and tag it: `git tag v0.1.1 <commit>` then `git push origin v0.1.1`.
 2. Wait for the Release workflow. A full build takes the pack sources (about 13 GB of archives) twice.
-3. Open the draft release. Check the table of files against what you expect to ship.
+3. Open the draft release. Check the table of files, and the packs its notes say were left out, against what you
+   expect to ship. If any file was added or replaced by hand, run `--check` on a download of the draft.
 4. Record the asset-rights clearance for this release where you keep it, then publish the draft. SRN_WORLD's import
    asks for the clearance date the first time it sees a release (`--clear-release YYYY-MM-DD`).
-5. Hand `release.json` to the consumers: SRN_WORLD's import, and SR_NWN's `content/haks/catalog.json` pins.
+5. Hand `release.json` to the consumers: SRN_WORLD's import, SRN_SPRAWLER's tileset, door and marker pins (the import
+   takes only exports pinned to the release's commit), and SR_NWN's `content/haks/catalog.json` and
+   `content/world/world-pin.json` pins. Every archive's hash changes with the tag's commit date, even where its
+   resources do not.
 
 The repository is public, so a published release is public. A pushed tag that has not been published is a draft
 only you can see.
 
 ## Dry runs
 
-A pull request that changes the workflow or `tools/release_haks.py` builds three packs twice and uploads
+A pull request that changes the workflow, `tools/release_haks.py` or `tools/release-exclusions.json` builds three
+packs twice, checks the folder and uploads
 `release.json` and `SHA256SUMS` as an artifact. The Actions tab's **Run workflow** button does the same for the packs
 you name, or for every pack not excluded when the list is empty; it gets the release job's disk space and time limit
 for that. A dry run never makes a release.

@@ -1,4 +1,6 @@
 """tools/release_haks.py: the release file's shape, its byte-for-byte rebuilds and what it refuses."""
+import contextlib
+import io
 import json
 import shutil
 import subprocess
@@ -57,6 +59,24 @@ class ExclusionsTests(unittest.TestCase):
                 (repo / 'tools' / 'release-exclusions.json').write_text(json.dumps(document))
                 with self.assertRaisesRegex(release_haks.Refused, 'no exclusions list'):
                     release_haks.exclusions(repo)
+
+
+class RepositoryTests(unittest.TestCase):
+    """This repository's own lists, read from git's index (CI checks the pack folders out only for pack tests)."""
+
+    def test_the_music_and_the_four_tilesets_are_left_out(self):
+        left_out = release_haks.exclusions()
+        self.assertLessEqual({'srn_' + name for name in ('music', 't_sjm01', 't_vac01', 't_vmp01', 't_vmr01')}, set(left_out))
+        registered = [p['Name'] for p in release_haks.configuration()[1]]
+        self.assertLessEqual(set(left_out), set(registered))
+
+    def test_no_released_pack_holds_a_resource_of_an_excluded_one(self):
+        barred = release_haks.excluded_resources()
+        self.assertEqual(set(barred.values()), set(release_haks.exclusions()))
+        for pack in release_haks.configuration()[1]:
+            if pack['Name'] not in release_haks.exclusions():
+                names = release_haks.tracked_files(release_haks.ROOT / pack['Path'])
+                release_haks.refuse_excluded(pack['Name'], names, barred)
 
 
 @unittest.skipUnless(tools_available(), 'pinned nwn_erf and nwn_tlk unavailable (run tools/Bootstrap-Tools.ps1)')
@@ -160,6 +180,100 @@ class ReleaseTests(unittest.TestCase):
         self.assertFalse((self.out / 'srn_b.hak').exists())
         with self.assertRaisesRegex(release_haks.Refused, 'excluded'):
             self.run_release('v1.0.0', self.out.with_name('out2'), packs=['srn_b'])
+
+    def exclude(self, *names, message='exclude'):
+        (self.repo / 'tools' / 'release-exclusions.json').write_text(json.dumps(
+            {'schemaVersion': 1, 'kind': 'srn-release-exclusions', 'packs': {n: 'not cleared' for n in names}}))
+        git(self.repo, 'add', '-A')
+        git(self.repo, 'commit', '-q', '-m', message)
+
+    def check(self, folder=None):
+        return release_haks.check_release(folder or self.out, self.repo, str(shared_tools.tools_root()[0]))
+
+    def test_a_resource_of_an_excluded_pack_is_refused_in_another(self):
+        self.exclude('srn_b')
+        (self.repo / 'srn_a' / 'thing.2da').write_bytes(b'2DA V2.0\n\n    Label\n0   other\n')
+        git(self.repo, 'add', '-A')
+        git(self.repo, 'commit', '-q', '-m', 'moved')
+        with self.assertRaisesRegex(release_haks.Refused, r'srn_a\.hak holds 1 .*srn_b: thing\.2da'):
+            self.run_release('v1.0.0', self.out)
+
+    def test_a_copy_named_as_an_excluded_resource_is_refused(self):
+        (self.repo / 'srn_b' / 'copy_of_held.tga').write_bytes(bytes(8))
+        self.exclude('srn_b')
+        with self.assertRaisesRegex(release_haks.Refused, r'srn_a\.hak holds 1 .*copy_of_held\.tga'):
+            self.run_release('v1.0.0', self.out)
+
+    def test_check_accepts_what_the_build_wrote(self):
+        self.assertEqual(self.run_release('v1.0.0', self.out), self.check())
+        subset = self.out.with_name('out2')
+        self.run_release('v1.0.0', subset, packs=['srn_a'], single=True)
+        self.assertFalse(self.check(subset)['complete'])
+        self.exclude('srn_b')
+        out = self.out.with_name('out3')
+        self.assertEqual(self.run_release('v1.0.0', out), self.check(out))
+
+    def test_check_refuses_a_release_built_before_the_exclusion(self):
+        self.run_release('v1.0.0', self.out)
+        self.exclude('srn_b')
+        with self.assertRaisesRegex(release_haks.Refused, r'srn_b\.hak is excluded, but is in release\.json, the folder, SHA256SUMS'):
+            self.check()
+
+    def test_check_refuses_a_folder_that_was_changed(self):
+        self.exclude('srn_b')
+        self.run_release('v1.0.0', self.out)
+        release, sums, pack = (self.out / n for n in ('release.json', 'SHA256SUMS', 'srn_a.hak'))
+        document, original, archive = json.loads(release.read_text()), sums.read_text(), pack.read_bytes()
+
+        def restore():
+            for path in self.out.iterdir():
+                path.unlink()
+            tlk = self.repo / 'srn.tlk'
+            shutil.copyfile(tlk, self.out / 'srn.tlk')
+            release.write_text(json.dumps(document))
+            sums.write_text(original)
+            pack.write_bytes(archive)
+
+        shutil.copyfile(self.out / 'srn.tlk', self.repo / 'srn.tlk')
+        cases = {
+            'an excluded archive dropped in': (lambda: (self.out / 'srn_b.hak').write_bytes(archive), r'srn_b\.hak is excluded, but is in the folder'),
+            'an excluded pack in the sums': (lambda: sums.write_text(original + f"{'0' * 64}  srn_b.hak\n"), 'is in SHA256SUMS'),
+            'another file dropped in': (lambda: (self.out / 'notes.txt').write_bytes(b'x'), 'different files: notes.txt'),
+            'a pack missing': (pack.unlink, 'different files: srn_a.hak'),
+            'a pack changed': (lambda: pack.write_bytes(archive + b'x'), 'not the file release.json describes'),
+            'an exclusion unreported': (lambda: release.write_text(json.dumps({**document, 'excluded': []})), 'other exclusions.*srn_b'),
+            'a pack unlisted': (lambda: release.write_text(json.dumps({**document, 'packs': []})), 'not excluded, in its order'),
+            'no release file': (release.unlink, 'no readable release.json'),
+            'a release file of another shape': (lambda: release.write_text('[]'), 'no readable release.json'),
+        }
+        for name, (change, words) in cases.items():
+            with self.subTest(name):
+                restore()
+                self.check()
+                change()
+                with self.assertRaisesRegex(release_haks.Refused, words):
+                    self.check()
+
+    def test_check_reads_the_archives_and_not_only_their_names(self):
+        """An excluded pack renamed to an allowed one, with release.json and SHA256SUMS made to match."""
+        self.run_release('v1.0.0', self.out)
+        self.exclude('srn_b')
+        (self.out / 'srn_b.hak').replace(self.out / 'srn_a.hak')
+        document = json.loads((self.out / 'release.json').read_text())
+        document['packs'] = [{**document['packs'][0], 'file': 'srn_a.hak'}]
+        document['excluded'] = [{'pack': 'srn_b', 'reason': 'not cleared'}]
+        (self.out / 'release.json').write_text(json.dumps(document))
+        (self.out / 'SHA256SUMS').write_text(''.join(
+            f"{row['sha256']}  {row['file']}\n" for row in [*document['packs'], document['talkTable']]))
+        with self.assertRaisesRegex(release_haks.Refused, r'srn_a\.hak holds 1 .*srn_b: thing\.2da'):
+            self.check()
+
+    def test_the_command_line_takes_a_build_or_a_check(self):
+        for args in ([], ['--tag', 'v1.0.0'], ['--check', 'x', '--tag', 'v1.0.0'], ['--check', 'x', '--single-build']):
+            with self.subTest(args=args), contextlib.redirect_stderr(io.StringIO()), self.assertRaises(SystemExit):
+                release_haks.main(args)
+        with contextlib.redirect_stderr(io.StringIO()):
+            self.assertEqual(release_haks.main(['--check', str(self.out)]), 2)
 
     def test_an_exclusion_of_an_unknown_pack_is_refused(self):
         (self.repo / 'tools' / 'release-exclusions.json').write_text(json.dumps(

@@ -18,10 +18,15 @@ than --commit, an output folder inside the repository or not empty, and any arch
 for one release asset).
 
 `tools/release-exclusions.json` names packs a release leaves out, each with its reason; `release.json` lists them
-under `excluded`. It starts with the four IP-referencing tilesets SR_NWN refuses (D402 item 2).
+under `excluded`. They are the four IP-referencing tilesets SR_NWN refuses (D402 item 2) and the music pack. A pack
+that holds a resource of the same name as one in an excluded pack is refused, so moving a file does not ship it.
 
 Usage:
-  python tools/release_haks.py --tag v0.1.0 --output DIR [--commit SHA] [--pack NAME ...] [--single-build]
+  python tools/release_haks.py --tag v0.1.1 --output DIR [--commit SHA] [--pack NAME ...] [--single-build]
+  python tools/release_haks.py --check DIR
+
+--check reads a finished release folder, built here or downloaded from a draft, and refuses it when it holds an
+excluded pack or an excluded pack's resources, or when its archives, `release.json` and `SHA256SUMS` disagree.
 
 --pack builds a subset for a dry run; its release.json says so and is no release. --single-build skips the second
 build (dry runs only; refused with a tag that is not a dry run). Tools come from `tools/shared_tools.py`
@@ -142,6 +147,27 @@ def tracked_files(source, repo=ROOT):
     return sorted(p[len(relative):] for p in listed if p.startswith(relative) and '/' not in p[len(relative):])
 
 
+def excluded_resources(repo=ROOT):
+    """{resource file name: excluded pack} for every file git tracks in the packs a release leaves out."""
+    left_out = exclusions(repo)
+    return {name.lower(): pack['Name'] for pack in configuration(repo)[1] if pack['Name'] in left_out
+            for name in tracked_files(repo / pack['Path'], repo)}
+
+
+def refuse_excluded(file, names, barred):
+    held = sorted(n for n in names if n.lower() in barred)
+    if held:
+        raise Refused(f"{file} holds {len(held)} resource(s) of excluded pack(s) "
+                      f"{', '.join(sorted({barred[n.lower()] for n in held}))}: {', '.join(held[:5])}")
+
+
+def inventory(erf, archive):
+    listing = subprocess.run([erf, '-f', str(archive), '-t'], capture_output=True, text=True)
+    if listing.returncode:
+        raise Refused(f'Failed to reopen {archive.name}')
+    return sorted(line.strip() for line in listing.stdout.splitlines() if line.strip())
+
+
 def stamp_erf_date(path, when):
     """Set an ERF V1 archive's build year (since 1900) and zero-based day of year, header bytes 32-39."""
     with open(path, 'r+b') as stream:
@@ -154,7 +180,7 @@ def stamp_erf_date(path, when):
         stream.write(header)
 
 
-def build_pack(pack, destination, erf, when, repo=ROOT):
+def build_pack(pack, destination, erf, when, repo=ROOT, barred=None):
     """Build one pack as tools/Build-Haks.ps1 does, check its inventory, stamp its date and return its sha256."""
     source = repo / pack['Path']
     if not inside(source, repo) or not source.is_dir():
@@ -167,6 +193,7 @@ def build_pack(pack, destination, erf, when, repo=ROOT):
     extra = sorted(set(on_disk) - set(tracked))
     if extra:
         raise Refused(f"{pack['Name']} holds files git does not track (ignored ones included): {', '.join(extra[:5])}")
+    refuse_excluded(destination.name, [*tracked, *copies], barred or {})
     entries = [str(source)]
     with tempfile.TemporaryDirectory(prefix=f".copies-{pack['Name']}-", dir=destination.parent) as stage:
         for copy, held in copies.items():
@@ -179,12 +206,7 @@ def build_pack(pack, destination, erf, when, repo=ROOT):
         run = subprocess.run([erf, '-f', str(destination), '--no-symlinks', '-c', *entries], capture_output=True, text=True)
         if run.returncode or not destination.is_file():
             raise Refused(f"Failed to build {pack['Name']}.hak: {run.stderr.strip()[-400:]}")
-    listing = subprocess.run([erf, '-f', str(destination), '-t'], capture_output=True, text=True)
-    if listing.returncode:
-        raise Refused(f"Failed to reopen {pack['Name']}.hak")
-    actual = sorted(line.strip() for line in listing.stdout.splitlines() if line.strip())
-    expected = sorted(tracked + list(copies))
-    if actual != expected:
+    if inventory(erf, destination) != sorted(tracked + list(copies)):
         raise Refused(f"{pack['Name']}.hak inventory does not match its source directory and copies list.")
     stamp_erf_date(destination, when)
     return sha256(destination)
@@ -259,6 +281,7 @@ def release(tag, output, commit=None, packs=None, single=False, repo=ROOT, tools
     erf = shared_tools.resolve_tool('erf', repo=repo, root=tools_root)
     tlk = shared_tools.resolve_tool('tlk', repo=repo, root=tools_root)
 
+    barred = excluded_resources(repo)
     chosen = [p for p in registered if not packs or p['Name'] in packs]
     rows = []
     for pack in chosen:
@@ -266,7 +289,7 @@ def release(tag, output, commit=None, packs=None, single=False, repo=ROOT, tools
         if not PACK_FILE.match(file):
             raise Refused(f'{file} is no 16-character resource name')
         target = output / file
-        digest = twice(file, lambda d, p=pack: build_pack(p, d, erf['path'], when, repo), target, single)
+        digest = twice(file, lambda d, p=pack: build_pack(p, d, erf['path'], when, repo, barred), target, single)
         rows.append({'file': file, 'sha256': digest, 'bytes': target.stat().st_size})
         log(f'{file}  {digest}  {target.stat().st_size} bytes')
     tlk_file = Path(data['TlkPath']).name
@@ -295,16 +318,80 @@ def release(tag, output, commit=None, packs=None, single=False, repo=ROOT, tools
     return document
 
 
+def check_release(folder, repo=ROOT, tools_root=None):
+    """Read a finished release folder back and refuse it unless it is what this checkout's lists allow.
+
+    The exclusions and the pack list are this checkout's, not the ones release.json reports, so a draft built before a
+    pack was excluded is refused."""
+    folder = Path(folder)
+    try:
+        document = json.loads((folder / 'release.json').read_text(encoding='utf-8-sig'))
+        rows = [*document['packs'], document['talkTable']]
+        listed = [row['file'] for row in rows]
+        digests = {row['file']: (row['sha256'], row['bytes']) for row in rows}
+        reported = {row['pack'] for row in document['excluded']}
+        complete = document['complete']
+        sums = (folder / 'SHA256SUMS').read_text(encoding='utf-8').splitlines()
+    except (OSError, ValueError, KeyError, TypeError) as error:
+        raise Refused(f'{folder} holds no readable release.json and SHA256SUMS: {error!r}') from error
+    data, registered = configuration(repo)
+    left_out = exclusions(repo)
+    on_disk = sorted(p.name for p in folder.iterdir())
+    problems = []
+    for name in sorted(left_out):
+        file = f'{name}.hak'
+        where = [place for place, held in (('release.json', file in listed), ('the folder', file in on_disk),
+                                           ('SHA256SUMS', any(line.split()[-1:] == [file] for line in sums))) if held]
+        if where:
+            problems.append(f"{file} is excluded, but is in {', '.join(where)}")
+    if reported != set(left_out):
+        problems.append('release.json reports other exclusions than tools/release-exclusions.json: '
+                        + ', '.join(sorted(reported ^ set(left_out))))
+    allowed = [f"{p['Name']}.hak" for p in registered if p['Name'] not in left_out]
+    chosen = allowed if complete else [f for f in allowed if f in listed]
+    if listed != [*chosen, Path(data['TlkPath']).name]:
+        problems.append('release.json does not list the packs of hakbuilder.json that are not excluded, in its order, '
+                        'and the talk table: ' + ', '.join(sorted(set(listed) ^ {*chosen, Path(data['TlkPath']).name})
+                                                           or ['order or a repeated file']))
+    if sums != [f"{row['sha256']}  {row['file']}" for row in rows]:
+        problems.append('SHA256SUMS and release.json disagree')
+    if on_disk != sorted({*listed, 'release.json', 'SHA256SUMS'}):
+        problems.append('The folder and release.json name different files: '
+                        + ', '.join(sorted(set(on_disk) ^ {*listed, 'release.json', 'SHA256SUMS'})))
+    if problems:
+        raise Refused('; '.join(problems))
+    erf = shared_tools.resolve_tool('erf', repo=repo, root=tools_root)['path']
+    barred = excluded_resources(repo)
+    for file in listed:
+        path = folder / file
+        if (sha256(path), path.stat().st_size) != digests[file]:
+            raise Refused(f'{file} is not the file release.json describes')
+        if path.suffix == '.hak':
+            refuse_excluded(file, inventory(erf, path), barred)
+    return document
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__.split('\n\n')[0])
-    parser.add_argument('--tag', required=True)
-    parser.add_argument('--output', required=True)
+    parser.add_argument('--tag')
+    parser.add_argument('--output')
+    parser.add_argument('--check', metavar='DIR', help='Check a finished release folder instead of building one')
     parser.add_argument('--commit', help='Refuse unless HEAD is this commit')
     parser.add_argument('--pack', action='append', help='Build only these packs (a dry run, not a release)')
     parser.add_argument('--single-build', action='store_true', help='Build once (dry runs only)')
     parser.add_argument('--tools-root')
     args = parser.parse_args(argv)
+    if args.check is not None:
+        if args.tag or args.output or args.commit or args.pack or args.single_build:
+            parser.error('--check takes only --tools-root beside it')
+    elif not args.tag or not args.output:
+        parser.error('give --tag and --output, or --check')
     try:
+        if args.check is not None:
+            document = check_release(args.check, tools_root=args.tools_root)
+            print(f"{'Release' if document['complete'] else 'Dry run (subset)'} {document['tag']} at {document['commit']}: {len(document['packs'])} packs checked, "
+                  f"none of the {len(document['excluded'])} excluded")
+            return 0
         document = release(args.tag, args.output, args.commit, args.pack, args.single_build, tools_root=args.tools_root)
     except (Refused, ValueError) as error:
         print(f'Refused: {error}', file=sys.stderr)
