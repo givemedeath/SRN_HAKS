@@ -48796,6 +48796,11 @@
      "name": "armorkit/logo.py",
      "sha256": "ee74651fbc966003f0c0c05afe982af279f5f1cbb86cd7f428370eaf72438d70",
      "bytes": 10204
+    },
+    {
+     "name": "armorkit/neck_skin.py",
+     "sha256": "50e31e50dc0706986ce7a7c22a6cbb174be23d12f3acd5a8cfaa894ff9eb4b6c",
+     "bytes": 6978
     }
    ],
    "resources": [
@@ -48811,8 +48816,38 @@
     },
     {
      "name": "pfd0_neck2000.plt",
-     "sha256": "e4207701079b71bfe377bd66178888539a5f722f4345848b9350d06fb3b402d6",
+     "sha256": "2586d11f27441d71340717f44ab94e24690baa3b0a661ee580fe937b4d2ddd05",
      "bytes": 131096
+    }
+   ],
+   "rebuilt": [
+    {
+     "date": "2026-12-23",
+     "reason": "the body's neck skin moved to the chest's shade (docs/phenomorpher/neck-tone.md); the piece itself is unchanged",
+     "bake": {
+      "sha256": "b66ecfdb51546a2f97dacfe7a43f80ae041f87393200d37a7fe6307840e2744d",
+      "materials": [],
+      "triangles": 776
+     },
+     "records": [
+      {
+       "name": "armorkit/lanyard.py",
+       "sha256": "bed254992ed9774955ceb4ca1ffc0325f984530158c923627a57f7323516bb27",
+       "bytes": 28328
+      },
+      {
+       "name": "armorkit/logo.py",
+       "sha256": "ee74651fbc966003f0c0c05afe982af279f5f1cbb86cd7f428370eaf72438d70",
+       "bytes": 10204
+      }
+     ],
+     "files": [
+      {
+       "name": "pfd0_neck2000.plt",
+       "sha256": "e4207701079b71bfe377bd66178888539a5f722f4345848b9350d06fb3b402d6",
+       "bytes": 131096
+      }
+     ]
     }
    ]
   },
@@ -48837,6 +48872,11 @@
      "name": "armorkit/logo.py",
      "sha256": "ee74651fbc966003f0c0c05afe982af279f5f1cbb86cd7f428370eaf72438d70",
      "bytes": 10204
+    },
+    {
+     "name": "armorkit/neck_skin.py",
+     "sha256": "50e31e50dc0706986ce7a7c22a6cbb174be23d12f3acd5a8cfaa894ff9eb4b6c",
+     "bytes": 6978
     }
    ],
    "resources": [
@@ -48857,8 +48897,38 @@
     },
     {
      "name": "pfd2_neck2000.plt",
-     "sha256": "e4207701079b71bfe377bd66178888539a5f722f4345848b9350d06fb3b402d6",
+     "sha256": "2586d11f27441d71340717f44ab94e24690baa3b0a661ee580fe937b4d2ddd05",
      "bytes": 131096
+    }
+   ],
+   "rebuilt": [
+    {
+     "date": "2026-12-23",
+     "reason": "the body's neck skin moved to the chest's shade (docs/phenomorpher/neck-tone.md); the piece itself is unchanged",
+     "bake": {
+      "sha256": "282393a3dc7d54f2e31626cc69fa1af5f9443d39c806d91ac00966a0bf620ac0",
+      "materials": [],
+      "triangles": 776
+     },
+     "records": [
+      {
+       "name": "armorkit/lanyard.py",
+       "sha256": "bed254992ed9774955ceb4ca1ffc0325f984530158c923627a57f7323516bb27",
+       "bytes": 28328
+      },
+      {
+       "name": "armorkit/logo.py",
+       "sha256": "ee74651fbc966003f0c0c05afe982af279f5f1cbb86cd7f428370eaf72438d70",
+       "bytes": 10204
+      }
+     ],
+     "files": [
+      {
+       "name": "pfd2_neck2000.plt",
+       "sha256": "e4207701079b71bfe377bd66178888539a5f722f4345848b9350d06fb3b402d6",
+       "bytes": 131096
+      }
+     ]
     }
    ]
   },
@@ -48883,6 +48953,11 @@
      "name": "armorkit/logo.py",
      "sha256": "ee74651fbc966003f0c0c05afe982af279f5f1cbb86cd7f428370eaf72438d70",
      "bytes": 10204
+    },
+    {
+     "name": "armorkit/neck_skin.py",
+     "sha256": "50e31e50dc0706986ce7a7c22a6cbb174be23d12f3acd5a8cfaa894ff9eb4b6c",
+     "bytes": 6978
     }
    ],
    "resources": [
@@ -48898,8 +48973,38 @@
     },
     {
      "name": "pfe0_neck2000.plt",
-     "sha256": "e4207701079b71bfe377bd66178888539a5f722f4345848b9350d06fb3b402d6",
+     "sha256": "2586d11f27441d71340717f44ab94e24690baa3b0a661ee580fe937b4d2ddd05",
      "bytes": 131096
+    }
+   ],
+   "rebuilt": [
+    {
+     "date": "2026-12-23",
+     "reason": "the body's neck skin moved to the chest's shade (docs/phenomorpher/neck-tone.md); the piece itself is unchanged",
+     "bake": {
+      "sha256": "52ce2237ca54184b78911d33703f4c4cf5a59267c20d85093387c2c0fbac5a24",
+      "materials": [],
+      "triangles": 776
+     },
+     "records": [
+      {
+       "name": "armorkit/lanyard.py",
+       "sha256": "bed254992ed9774955ceb4ca1ffc0325f984530158c923627a57f7323516bb27",
+       "bytes": 28328
+      },
+      {
+       "name": "armorkit/logo.py",
+       "sha256": "ee74651fbc966003f0c0c05afe982af279f5f1cbb86cd7f428370eaf72438d70",
+       "bytes": 10204
+      }
+     ],
+     "files": [
+      {
+       "name": "pfe0_neck2000.plt",
+       "sha256": "e4207701079b71bfe377bd66178888539a5f722f4345848b9350d06fb3b402d6",
+       "bytes": 131096
+      }
+     ]
     }
    ]
   },
@@ -48924,6 +49029,11 @@
      "name": "armorkit/logo.py",
      "sha256": "ee74651fbc966003f0c0c05afe982af279f5f1cbb86cd7f428370eaf72438d70",
      "bytes": 10204
+    },
+    {
+     "name": "armorkit/neck_skin.py",
+     "sha256": "50e31e50dc0706986ce7a7c22a6cbb174be23d12f3acd5a8cfaa894ff9eb4b6c",
+     "bytes": 6978
     }
    ],
    "resources": [
@@ -48939,8 +49049,38 @@
     },
     {
      "name": "pfe2_neck2000.plt",
-     "sha256": "e4207701079b71bfe377bd66178888539a5f722f4345848b9350d06fb3b402d6",
+     "sha256": "2586d11f27441d71340717f44ab94e24690baa3b0a661ee580fe937b4d2ddd05",
      "bytes": 131096
+    }
+   ],
+   "rebuilt": [
+    {
+     "date": "2026-12-23",
+     "reason": "the body's neck skin moved to the chest's shade (docs/phenomorpher/neck-tone.md); the piece itself is unchanged",
+     "bake": {
+      "sha256": "7ad4b6a6fd6390d88b1c45b7afc3f03d82d5d8ef68635f05cf8e301192f4fa76",
+      "materials": [],
+      "triangles": 776
+     },
+     "records": [
+      {
+       "name": "armorkit/lanyard.py",
+       "sha256": "bed254992ed9774955ceb4ca1ffc0325f984530158c923627a57f7323516bb27",
+       "bytes": 28328
+      },
+      {
+       "name": "armorkit/logo.py",
+       "sha256": "ee74651fbc966003f0c0c05afe982af279f5f1cbb86cd7f428370eaf72438d70",
+       "bytes": 10204
+      }
+     ],
+     "files": [
+      {
+       "name": "pfe2_neck2000.plt",
+       "sha256": "e4207701079b71bfe377bd66178888539a5f722f4345848b9350d06fb3b402d6",
+       "bytes": 131096
+      }
+     ]
     }
    ]
   },
@@ -48965,6 +49105,11 @@
      "name": "armorkit/logo.py",
      "sha256": "ee74651fbc966003f0c0c05afe982af279f5f1cbb86cd7f428370eaf72438d70",
      "bytes": 10204
+    },
+    {
+     "name": "armorkit/neck_skin.py",
+     "sha256": "50e31e50dc0706986ce7a7c22a6cbb174be23d12f3acd5a8cfaa894ff9eb4b6c",
+     "bytes": 6978
     }
    ],
    "resources": [
@@ -48980,8 +49125,38 @@
     },
     {
      "name": "pfg0_neck2000.plt",
-     "sha256": "e4207701079b71bfe377bd66178888539a5f722f4345848b9350d06fb3b402d6",
+     "sha256": "2586d11f27441d71340717f44ab94e24690baa3b0a661ee580fe937b4d2ddd05",
      "bytes": 131096
+    }
+   ],
+   "rebuilt": [
+    {
+     "date": "2026-12-23",
+     "reason": "the body's neck skin moved to the chest's shade (docs/phenomorpher/neck-tone.md); the piece itself is unchanged",
+     "bake": {
+      "sha256": "6a9d23a4ca5a14bfb0bc4d9636799080d90213a9592c27a4be517f7504cd7f59",
+      "materials": [],
+      "triangles": 776
+     },
+     "records": [
+      {
+       "name": "armorkit/lanyard.py",
+       "sha256": "bed254992ed9774955ceb4ca1ffc0325f984530158c923627a57f7323516bb27",
+       "bytes": 28328
+      },
+      {
+       "name": "armorkit/logo.py",
+       "sha256": "ee74651fbc966003f0c0c05afe982af279f5f1cbb86cd7f428370eaf72438d70",
+       "bytes": 10204
+      }
+     ],
+     "files": [
+      {
+       "name": "pfg0_neck2000.plt",
+       "sha256": "e4207701079b71bfe377bd66178888539a5f722f4345848b9350d06fb3b402d6",
+       "bytes": 131096
+      }
+     ]
     }
    ]
   },
@@ -49006,6 +49181,11 @@
      "name": "armorkit/logo.py",
      "sha256": "ee74651fbc966003f0c0c05afe982af279f5f1cbb86cd7f428370eaf72438d70",
      "bytes": 10204
+    },
+    {
+     "name": "armorkit/neck_skin.py",
+     "sha256": "50e31e50dc0706986ce7a7c22a6cbb174be23d12f3acd5a8cfaa894ff9eb4b6c",
+     "bytes": 6978
     }
    ],
    "resources": [
@@ -49021,8 +49201,38 @@
     },
     {
      "name": "pfg2_neck2000.plt",
-     "sha256": "e4207701079b71bfe377bd66178888539a5f722f4345848b9350d06fb3b402d6",
+     "sha256": "2586d11f27441d71340717f44ab94e24690baa3b0a661ee580fe937b4d2ddd05",
      "bytes": 131096
+    }
+   ],
+   "rebuilt": [
+    {
+     "date": "2026-12-23",
+     "reason": "the body's neck skin moved to the chest's shade (docs/phenomorpher/neck-tone.md); the piece itself is unchanged",
+     "bake": {
+      "sha256": "c6cb818128c8105704882c3a2de68a6eac3cd5a780bf154ccf5b71337bda9430",
+      "materials": [],
+      "triangles": 776
+     },
+     "records": [
+      {
+       "name": "armorkit/lanyard.py",
+       "sha256": "bed254992ed9774955ceb4ca1ffc0325f984530158c923627a57f7323516bb27",
+       "bytes": 28328
+      },
+      {
+       "name": "armorkit/logo.py",
+       "sha256": "ee74651fbc966003f0c0c05afe982af279f5f1cbb86cd7f428370eaf72438d70",
+       "bytes": 10204
+      }
+     ],
+     "files": [
+      {
+       "name": "pfg2_neck2000.plt",
+       "sha256": "e4207701079b71bfe377bd66178888539a5f722f4345848b9350d06fb3b402d6",
+       "bytes": 131096
+      }
+     ]
     }
    ]
   },
@@ -49047,6 +49257,11 @@
      "name": "armorkit/logo.py",
      "sha256": "ee74651fbc966003f0c0c05afe982af279f5f1cbb86cd7f428370eaf72438d70",
      "bytes": 10204
+    },
+    {
+     "name": "armorkit/neck_skin.py",
+     "sha256": "50e31e50dc0706986ce7a7c22a6cbb174be23d12f3acd5a8cfaa894ff9eb4b6c",
+     "bytes": 6978
     }
    ],
    "resources": [
@@ -49072,8 +49287,38 @@
     },
     {
      "name": "pfh0_neck2000.plt",
-     "sha256": "e4207701079b71bfe377bd66178888539a5f722f4345848b9350d06fb3b402d6",
+     "sha256": "2586d11f27441d71340717f44ab94e24690baa3b0a661ee580fe937b4d2ddd05",
      "bytes": 131096
+    }
+   ],
+   "rebuilt": [
+    {
+     "date": "2026-12-23",
+     "reason": "the body's neck skin moved to the chest's shade (docs/phenomorpher/neck-tone.md); the piece itself is unchanged",
+     "bake": {
+      "sha256": "5db8a8771105be3048d56d15391169490ebb9460abc510d76c1c7a1a907624d3",
+      "materials": [],
+      "triangles": 776
+     },
+     "records": [
+      {
+       "name": "armorkit/lanyard.py",
+       "sha256": "bed254992ed9774955ceb4ca1ffc0325f984530158c923627a57f7323516bb27",
+       "bytes": 28328
+      },
+      {
+       "name": "armorkit/logo.py",
+       "sha256": "ee74651fbc966003f0c0c05afe982af279f5f1cbb86cd7f428370eaf72438d70",
+       "bytes": 10204
+      }
+     ],
+     "files": [
+      {
+       "name": "pfh0_neck2000.plt",
+       "sha256": "e4207701079b71bfe377bd66178888539a5f722f4345848b9350d06fb3b402d6",
+       "bytes": 131096
+      }
+     ]
     }
    ]
   },
@@ -49098,6 +49343,11 @@
      "name": "armorkit/logo.py",
      "sha256": "ee74651fbc966003f0c0c05afe982af279f5f1cbb86cd7f428370eaf72438d70",
      "bytes": 10204
+    },
+    {
+     "name": "armorkit/neck_skin.py",
+     "sha256": "50e31e50dc0706986ce7a7c22a6cbb174be23d12f3acd5a8cfaa894ff9eb4b6c",
+     "bytes": 6978
     }
    ],
    "resources": [
@@ -49113,8 +49363,38 @@
     },
     {
      "name": "pfh2_neck2000.plt",
-     "sha256": "e4207701079b71bfe377bd66178888539a5f722f4345848b9350d06fb3b402d6",
+     "sha256": "2586d11f27441d71340717f44ab94e24690baa3b0a661ee580fe937b4d2ddd05",
      "bytes": 131096
+    }
+   ],
+   "rebuilt": [
+    {
+     "date": "2026-12-23",
+     "reason": "the body's neck skin moved to the chest's shade (docs/phenomorpher/neck-tone.md); the piece itself is unchanged",
+     "bake": {
+      "sha256": "37cb7a589374f2e32b255da74bb2071928652484b542ea8b203a3ba1c1758d67",
+      "materials": [],
+      "triangles": 776
+     },
+     "records": [
+      {
+       "name": "armorkit/lanyard.py",
+       "sha256": "bed254992ed9774955ceb4ca1ffc0325f984530158c923627a57f7323516bb27",
+       "bytes": 28328
+      },
+      {
+       "name": "armorkit/logo.py",
+       "sha256": "ee74651fbc966003f0c0c05afe982af279f5f1cbb86cd7f428370eaf72438d70",
+       "bytes": 10204
+      }
+     ],
+     "files": [
+      {
+       "name": "pfh2_neck2000.plt",
+       "sha256": "e4207701079b71bfe377bd66178888539a5f722f4345848b9350d06fb3b402d6",
+       "bytes": 131096
+      }
+     ]
     }
    ]
   },
@@ -49139,6 +49419,11 @@
      "name": "armorkit/logo.py",
      "sha256": "ee74651fbc966003f0c0c05afe982af279f5f1cbb86cd7f428370eaf72438d70",
      "bytes": 10204
+    },
+    {
+     "name": "armorkit/neck_skin.py",
+     "sha256": "50e31e50dc0706986ce7a7c22a6cbb174be23d12f3acd5a8cfaa894ff9eb4b6c",
+     "bytes": 6978
     }
    ],
    "resources": [
@@ -49154,8 +49439,38 @@
     },
     {
      "name": "pfo0_neck2000.plt",
-     "sha256": "e4207701079b71bfe377bd66178888539a5f722f4345848b9350d06fb3b402d6",
+     "sha256": "2586d11f27441d71340717f44ab94e24690baa3b0a661ee580fe937b4d2ddd05",
      "bytes": 131096
+    }
+   ],
+   "rebuilt": [
+    {
+     "date": "2026-12-23",
+     "reason": "the body's neck skin moved to the chest's shade (docs/phenomorpher/neck-tone.md); the piece itself is unchanged",
+     "bake": {
+      "sha256": "0e22b4efd4aa0f1315ac5478e08219c9ec1ba7ce8cf9dd6760163a41d3655ba3",
+      "materials": [],
+      "triangles": 776
+     },
+     "records": [
+      {
+       "name": "armorkit/lanyard.py",
+       "sha256": "bed254992ed9774955ceb4ca1ffc0325f984530158c923627a57f7323516bb27",
+       "bytes": 28328
+      },
+      {
+       "name": "armorkit/logo.py",
+       "sha256": "ee74651fbc966003f0c0c05afe982af279f5f1cbb86cd7f428370eaf72438d70",
+       "bytes": 10204
+      }
+     ],
+     "files": [
+      {
+       "name": "pfo0_neck2000.plt",
+       "sha256": "e4207701079b71bfe377bd66178888539a5f722f4345848b9350d06fb3b402d6",
+       "bytes": 131096
+      }
+     ]
     }
    ]
   },
@@ -49180,6 +49495,11 @@
      "name": "armorkit/logo.py",
      "sha256": "ee74651fbc966003f0c0c05afe982af279f5f1cbb86cd7f428370eaf72438d70",
      "bytes": 10204
+    },
+    {
+     "name": "armorkit/neck_skin.py",
+     "sha256": "50e31e50dc0706986ce7a7c22a6cbb174be23d12f3acd5a8cfaa894ff9eb4b6c",
+     "bytes": 6978
     }
    ],
    "resources": [
@@ -49195,8 +49515,38 @@
     },
     {
      "name": "pfo2_neck2000.plt",
-     "sha256": "e4207701079b71bfe377bd66178888539a5f722f4345848b9350d06fb3b402d6",
+     "sha256": "2586d11f27441d71340717f44ab94e24690baa3b0a661ee580fe937b4d2ddd05",
      "bytes": 131096
+    }
+   ],
+   "rebuilt": [
+    {
+     "date": "2026-12-23",
+     "reason": "the body's neck skin moved to the chest's shade (docs/phenomorpher/neck-tone.md); the piece itself is unchanged",
+     "bake": {
+      "sha256": "967b9c0f9df2516b6c1ec1525e4fd15f6ac585386ab7ae35daaea2668bd364c6",
+      "materials": [],
+      "triangles": 776
+     },
+     "records": [
+      {
+       "name": "armorkit/lanyard.py",
+       "sha256": "bed254992ed9774955ceb4ca1ffc0325f984530158c923627a57f7323516bb27",
+       "bytes": 28328
+      },
+      {
+       "name": "armorkit/logo.py",
+       "sha256": "ee74651fbc966003f0c0c05afe982af279f5f1cbb86cd7f428370eaf72438d70",
+       "bytes": 10204
+      }
+     ],
+     "files": [
+      {
+       "name": "pfo2_neck2000.plt",
+       "sha256": "e4207701079b71bfe377bd66178888539a5f722f4345848b9350d06fb3b402d6",
+       "bytes": 131096
+      }
+     ]
     }
    ]
   },
@@ -49221,6 +49571,11 @@
      "name": "armorkit/logo.py",
      "sha256": "ee74651fbc966003f0c0c05afe982af279f5f1cbb86cd7f428370eaf72438d70",
      "bytes": 10204
+    },
+    {
+     "name": "armorkit/neck_skin.py",
+     "sha256": "50e31e50dc0706986ce7a7c22a6cbb174be23d12f3acd5a8cfaa894ff9eb4b6c",
+     "bytes": 6978
     }
    ],
    "resources": [
@@ -49236,8 +49591,38 @@
     },
     {
      "name": "pmd0_neck2000.plt",
-     "sha256": "52637c7be54fec4f53285e7cf07a4246a9a95e561b1064ea903d988855275c4b",
+     "sha256": "ebbbb8923b48c9bb3f2776b14164319b0d5c1885a357079faec0c5e64ba1d901",
      "bytes": 131096
+    }
+   ],
+   "rebuilt": [
+    {
+     "date": "2026-12-23",
+     "reason": "the body's neck skin moved to the chest's shade (docs/phenomorpher/neck-tone.md); the piece itself is unchanged",
+     "bake": {
+      "sha256": "67e6242b1a33f877284862241f53d6bdb237799e07b1c3faae8f3eb4fd67d0da",
+      "materials": [],
+      "triangles": 776
+     },
+     "records": [
+      {
+       "name": "armorkit/lanyard.py",
+       "sha256": "bed254992ed9774955ceb4ca1ffc0325f984530158c923627a57f7323516bb27",
+       "bytes": 28328
+      },
+      {
+       "name": "armorkit/logo.py",
+       "sha256": "ee74651fbc966003f0c0c05afe982af279f5f1cbb86cd7f428370eaf72438d70",
+       "bytes": 10204
+      }
+     ],
+     "files": [
+      {
+       "name": "pmd0_neck2000.plt",
+       "sha256": "52637c7be54fec4f53285e7cf07a4246a9a95e561b1064ea903d988855275c4b",
+       "bytes": 131096
+      }
+     ]
     }
    ]
   },
@@ -49262,6 +49647,11 @@
      "name": "armorkit/logo.py",
      "sha256": "ee74651fbc966003f0c0c05afe982af279f5f1cbb86cd7f428370eaf72438d70",
      "bytes": 10204
+    },
+    {
+     "name": "armorkit/neck_skin.py",
+     "sha256": "50e31e50dc0706986ce7a7c22a6cbb174be23d12f3acd5a8cfaa894ff9eb4b6c",
+     "bytes": 6978
     }
    ],
    "resources": [
@@ -49277,8 +49667,38 @@
     },
     {
      "name": "pmd2_neck2000.plt",
-     "sha256": "52637c7be54fec4f53285e7cf07a4246a9a95e561b1064ea903d988855275c4b",
+     "sha256": "ebbbb8923b48c9bb3f2776b14164319b0d5c1885a357079faec0c5e64ba1d901",
      "bytes": 131096
+    }
+   ],
+   "rebuilt": [
+    {
+     "date": "2026-12-23",
+     "reason": "the body's neck skin moved to the chest's shade (docs/phenomorpher/neck-tone.md); the piece itself is unchanged",
+     "bake": {
+      "sha256": "b6c10ffffab826ba026dcb9dedfd8870bdf44e20b3f21bb06d3fc30e91c29f3d",
+      "materials": [],
+      "triangles": 776
+     },
+     "records": [
+      {
+       "name": "armorkit/lanyard.py",
+       "sha256": "bed254992ed9774955ceb4ca1ffc0325f984530158c923627a57f7323516bb27",
+       "bytes": 28328
+      },
+      {
+       "name": "armorkit/logo.py",
+       "sha256": "ee74651fbc966003f0c0c05afe982af279f5f1cbb86cd7f428370eaf72438d70",
+       "bytes": 10204
+      }
+     ],
+     "files": [
+      {
+       "name": "pmd2_neck2000.plt",
+       "sha256": "52637c7be54fec4f53285e7cf07a4246a9a95e561b1064ea903d988855275c4b",
+       "bytes": 131096
+      }
+     ]
     }
    ]
   },
@@ -49303,6 +49723,11 @@
      "name": "armorkit/logo.py",
      "sha256": "ee74651fbc966003f0c0c05afe982af279f5f1cbb86cd7f428370eaf72438d70",
      "bytes": 10204
+    },
+    {
+     "name": "armorkit/neck_skin.py",
+     "sha256": "50e31e50dc0706986ce7a7c22a6cbb174be23d12f3acd5a8cfaa894ff9eb4b6c",
+     "bytes": 6978
     }
    ],
    "resources": [
@@ -49318,8 +49743,38 @@
     },
     {
      "name": "pme0_neck2000.plt",
-     "sha256": "52637c7be54fec4f53285e7cf07a4246a9a95e561b1064ea903d988855275c4b",
+     "sha256": "ebbbb8923b48c9bb3f2776b14164319b0d5c1885a357079faec0c5e64ba1d901",
      "bytes": 131096
+    }
+   ],
+   "rebuilt": [
+    {
+     "date": "2026-12-23",
+     "reason": "the body's neck skin moved to the chest's shade (docs/phenomorpher/neck-tone.md); the piece itself is unchanged",
+     "bake": {
+      "sha256": "3a2fb7f20b96a5ffcfa61380e8956618e6c0fbec985e01479c7ddf18ad57f84f",
+      "materials": [],
+      "triangles": 776
+     },
+     "records": [
+      {
+       "name": "armorkit/lanyard.py",
+       "sha256": "bed254992ed9774955ceb4ca1ffc0325f984530158c923627a57f7323516bb27",
+       "bytes": 28328
+      },
+      {
+       "name": "armorkit/logo.py",
+       "sha256": "ee74651fbc966003f0c0c05afe982af279f5f1cbb86cd7f428370eaf72438d70",
+       "bytes": 10204
+      }
+     ],
+     "files": [
+      {
+       "name": "pme0_neck2000.plt",
+       "sha256": "52637c7be54fec4f53285e7cf07a4246a9a95e561b1064ea903d988855275c4b",
+       "bytes": 131096
+      }
+     ]
     }
    ]
   },
@@ -49344,6 +49799,11 @@
      "name": "armorkit/logo.py",
      "sha256": "ee74651fbc966003f0c0c05afe982af279f5f1cbb86cd7f428370eaf72438d70",
      "bytes": 10204
+    },
+    {
+     "name": "armorkit/neck_skin.py",
+     "sha256": "50e31e50dc0706986ce7a7c22a6cbb174be23d12f3acd5a8cfaa894ff9eb4b6c",
+     "bytes": 6978
     }
    ],
    "resources": [
@@ -49359,8 +49819,38 @@
     },
     {
      "name": "pme2_neck2000.plt",
-     "sha256": "52637c7be54fec4f53285e7cf07a4246a9a95e561b1064ea903d988855275c4b",
+     "sha256": "ebbbb8923b48c9bb3f2776b14164319b0d5c1885a357079faec0c5e64ba1d901",
      "bytes": 131096
+    }
+   ],
+   "rebuilt": [
+    {
+     "date": "2026-12-23",
+     "reason": "the body's neck skin moved to the chest's shade (docs/phenomorpher/neck-tone.md); the piece itself is unchanged",
+     "bake": {
+      "sha256": "9b9ff9a176acbf03ffbdd8cbea30cc9f860856a46517664bc2f4644b1b1e7d36",
+      "materials": [],
+      "triangles": 776
+     },
+     "records": [
+      {
+       "name": "armorkit/lanyard.py",
+       "sha256": "bed254992ed9774955ceb4ca1ffc0325f984530158c923627a57f7323516bb27",
+       "bytes": 28328
+      },
+      {
+       "name": "armorkit/logo.py",
+       "sha256": "ee74651fbc966003f0c0c05afe982af279f5f1cbb86cd7f428370eaf72438d70",
+       "bytes": 10204
+      }
+     ],
+     "files": [
+      {
+       "name": "pme2_neck2000.plt",
+       "sha256": "52637c7be54fec4f53285e7cf07a4246a9a95e561b1064ea903d988855275c4b",
+       "bytes": 131096
+      }
+     ]
     }
    ]
   },
@@ -49385,6 +49875,11 @@
      "name": "armorkit/logo.py",
      "sha256": "ee74651fbc966003f0c0c05afe982af279f5f1cbb86cd7f428370eaf72438d70",
      "bytes": 10204
+    },
+    {
+     "name": "armorkit/neck_skin.py",
+     "sha256": "50e31e50dc0706986ce7a7c22a6cbb174be23d12f3acd5a8cfaa894ff9eb4b6c",
+     "bytes": 6978
     }
    ],
    "resources": [
@@ -49400,8 +49895,38 @@
     },
     {
      "name": "pmg0_neck2000.plt",
-     "sha256": "52637c7be54fec4f53285e7cf07a4246a9a95e561b1064ea903d988855275c4b",
+     "sha256": "ebbbb8923b48c9bb3f2776b14164319b0d5c1885a357079faec0c5e64ba1d901",
      "bytes": 131096
+    }
+   ],
+   "rebuilt": [
+    {
+     "date": "2026-12-23",
+     "reason": "the body's neck skin moved to the chest's shade (docs/phenomorpher/neck-tone.md); the piece itself is unchanged",
+     "bake": {
+      "sha256": "5b2e991046e6ad4836fb0cb40e1a496671d2c3177583d5517aa83cb62ba72421",
+      "materials": [],
+      "triangles": 776
+     },
+     "records": [
+      {
+       "name": "armorkit/lanyard.py",
+       "sha256": "bed254992ed9774955ceb4ca1ffc0325f984530158c923627a57f7323516bb27",
+       "bytes": 28328
+      },
+      {
+       "name": "armorkit/logo.py",
+       "sha256": "ee74651fbc966003f0c0c05afe982af279f5f1cbb86cd7f428370eaf72438d70",
+       "bytes": 10204
+      }
+     ],
+     "files": [
+      {
+       "name": "pmg0_neck2000.plt",
+       "sha256": "52637c7be54fec4f53285e7cf07a4246a9a95e561b1064ea903d988855275c4b",
+       "bytes": 131096
+      }
+     ]
     }
    ]
   },
@@ -49426,6 +49951,11 @@
      "name": "armorkit/logo.py",
      "sha256": "ee74651fbc966003f0c0c05afe982af279f5f1cbb86cd7f428370eaf72438d70",
      "bytes": 10204
+    },
+    {
+     "name": "armorkit/neck_skin.py",
+     "sha256": "50e31e50dc0706986ce7a7c22a6cbb174be23d12f3acd5a8cfaa894ff9eb4b6c",
+     "bytes": 6978
     }
    ],
    "resources": [
@@ -49441,8 +49971,38 @@
     },
     {
      "name": "pmg2_neck2000.plt",
-     "sha256": "52637c7be54fec4f53285e7cf07a4246a9a95e561b1064ea903d988855275c4b",
+     "sha256": "ebbbb8923b48c9bb3f2776b14164319b0d5c1885a357079faec0c5e64ba1d901",
      "bytes": 131096
+    }
+   ],
+   "rebuilt": [
+    {
+     "date": "2026-12-23",
+     "reason": "the body's neck skin moved to the chest's shade (docs/phenomorpher/neck-tone.md); the piece itself is unchanged",
+     "bake": {
+      "sha256": "6ce4ef2627f11623da7545af7ba85db078767acd4870a6f8c80ab21121e98abb",
+      "materials": [],
+      "triangles": 776
+     },
+     "records": [
+      {
+       "name": "armorkit/lanyard.py",
+       "sha256": "bed254992ed9774955ceb4ca1ffc0325f984530158c923627a57f7323516bb27",
+       "bytes": 28328
+      },
+      {
+       "name": "armorkit/logo.py",
+       "sha256": "ee74651fbc966003f0c0c05afe982af279f5f1cbb86cd7f428370eaf72438d70",
+       "bytes": 10204
+      }
+     ],
+     "files": [
+      {
+       "name": "pmg2_neck2000.plt",
+       "sha256": "52637c7be54fec4f53285e7cf07a4246a9a95e561b1064ea903d988855275c4b",
+       "bytes": 131096
+      }
+     ]
     }
    ]
   },
@@ -49467,6 +50027,11 @@
      "name": "armorkit/logo.py",
      "sha256": "ee74651fbc966003f0c0c05afe982af279f5f1cbb86cd7f428370eaf72438d70",
      "bytes": 10204
+    },
+    {
+     "name": "armorkit/neck_skin.py",
+     "sha256": "50e31e50dc0706986ce7a7c22a6cbb174be23d12f3acd5a8cfaa894ff9eb4b6c",
+     "bytes": 6978
     }
    ],
    "resources": [
@@ -49482,8 +50047,38 @@
     },
     {
      "name": "pmh0_neck2000.plt",
-     "sha256": "52637c7be54fec4f53285e7cf07a4246a9a95e561b1064ea903d988855275c4b",
+     "sha256": "ebbbb8923b48c9bb3f2776b14164319b0d5c1885a357079faec0c5e64ba1d901",
      "bytes": 131096
+    }
+   ],
+   "rebuilt": [
+    {
+     "date": "2026-12-23",
+     "reason": "the body's neck skin moved to the chest's shade (docs/phenomorpher/neck-tone.md); the piece itself is unchanged",
+     "bake": {
+      "sha256": "6c08b6e1590ff2c2ecb988d6a74df19d95a0c09ef466f0c0a5bc729d489adbc7",
+      "materials": [],
+      "triangles": 776
+     },
+     "records": [
+      {
+       "name": "armorkit/lanyard.py",
+       "sha256": "bed254992ed9774955ceb4ca1ffc0325f984530158c923627a57f7323516bb27",
+       "bytes": 28328
+      },
+      {
+       "name": "armorkit/logo.py",
+       "sha256": "ee74651fbc966003f0c0c05afe982af279f5f1cbb86cd7f428370eaf72438d70",
+       "bytes": 10204
+      }
+     ],
+     "files": [
+      {
+       "name": "pmh0_neck2000.plt",
+       "sha256": "52637c7be54fec4f53285e7cf07a4246a9a95e561b1064ea903d988855275c4b",
+       "bytes": 131096
+      }
+     ]
     }
    ]
   },
@@ -49508,6 +50103,11 @@
      "name": "armorkit/logo.py",
      "sha256": "ee74651fbc966003f0c0c05afe982af279f5f1cbb86cd7f428370eaf72438d70",
      "bytes": 10204
+    },
+    {
+     "name": "armorkit/neck_skin.py",
+     "sha256": "50e31e50dc0706986ce7a7c22a6cbb174be23d12f3acd5a8cfaa894ff9eb4b6c",
+     "bytes": 6978
     }
    ],
    "resources": [
@@ -49523,8 +50123,38 @@
     },
     {
      "name": "pmh2_neck2000.plt",
-     "sha256": "52637c7be54fec4f53285e7cf07a4246a9a95e561b1064ea903d988855275c4b",
+     "sha256": "ebbbb8923b48c9bb3f2776b14164319b0d5c1885a357079faec0c5e64ba1d901",
      "bytes": 131096
+    }
+   ],
+   "rebuilt": [
+    {
+     "date": "2026-12-23",
+     "reason": "the body's neck skin moved to the chest's shade (docs/phenomorpher/neck-tone.md); the piece itself is unchanged",
+     "bake": {
+      "sha256": "fb8216ae414fdf535a9e63b7f1db502cb411c423baf66ccad4fbc466cb35da95",
+      "materials": [],
+      "triangles": 776
+     },
+     "records": [
+      {
+       "name": "armorkit/lanyard.py",
+       "sha256": "bed254992ed9774955ceb4ca1ffc0325f984530158c923627a57f7323516bb27",
+       "bytes": 28328
+      },
+      {
+       "name": "armorkit/logo.py",
+       "sha256": "ee74651fbc966003f0c0c05afe982af279f5f1cbb86cd7f428370eaf72438d70",
+       "bytes": 10204
+      }
+     ],
+     "files": [
+      {
+       "name": "pmh2_neck2000.plt",
+       "sha256": "52637c7be54fec4f53285e7cf07a4246a9a95e561b1064ea903d988855275c4b",
+       "bytes": 131096
+      }
+     ]
     }
    ]
   },
@@ -49549,6 +50179,11 @@
      "name": "armorkit/logo.py",
      "sha256": "ee74651fbc966003f0c0c05afe982af279f5f1cbb86cd7f428370eaf72438d70",
      "bytes": 10204
+    },
+    {
+     "name": "armorkit/neck_skin.py",
+     "sha256": "50e31e50dc0706986ce7a7c22a6cbb174be23d12f3acd5a8cfaa894ff9eb4b6c",
+     "bytes": 6978
     }
    ],
    "resources": [
@@ -49564,8 +50199,38 @@
     },
     {
      "name": "pmo0_neck2000.plt",
-     "sha256": "52637c7be54fec4f53285e7cf07a4246a9a95e561b1064ea903d988855275c4b",
+     "sha256": "ebbbb8923b48c9bb3f2776b14164319b0d5c1885a357079faec0c5e64ba1d901",
      "bytes": 131096
+    }
+   ],
+   "rebuilt": [
+    {
+     "date": "2026-12-23",
+     "reason": "the body's neck skin moved to the chest's shade (docs/phenomorpher/neck-tone.md); the piece itself is unchanged",
+     "bake": {
+      "sha256": "2dd5d4a7fe8de24b7403efda482d7fdd5669f91e9207847e6795a289ad9ec8d7",
+      "materials": [],
+      "triangles": 776
+     },
+     "records": [
+      {
+       "name": "armorkit/lanyard.py",
+       "sha256": "bed254992ed9774955ceb4ca1ffc0325f984530158c923627a57f7323516bb27",
+       "bytes": 28328
+      },
+      {
+       "name": "armorkit/logo.py",
+       "sha256": "ee74651fbc966003f0c0c05afe982af279f5f1cbb86cd7f428370eaf72438d70",
+       "bytes": 10204
+      }
+     ],
+     "files": [
+      {
+       "name": "pmo0_neck2000.plt",
+       "sha256": "52637c7be54fec4f53285e7cf07a4246a9a95e561b1064ea903d988855275c4b",
+       "bytes": 131096
+      }
+     ]
     }
    ]
   },
@@ -49590,6 +50255,11 @@
      "name": "armorkit/logo.py",
      "sha256": "ee74651fbc966003f0c0c05afe982af279f5f1cbb86cd7f428370eaf72438d70",
      "bytes": 10204
+    },
+    {
+     "name": "armorkit/neck_skin.py",
+     "sha256": "50e31e50dc0706986ce7a7c22a6cbb174be23d12f3acd5a8cfaa894ff9eb4b6c",
+     "bytes": 6978
     }
    ],
    "resources": [
@@ -49605,8 +50275,38 @@
     },
     {
      "name": "pmo2_neck2000.plt",
-     "sha256": "52637c7be54fec4f53285e7cf07a4246a9a95e561b1064ea903d988855275c4b",
+     "sha256": "ebbbb8923b48c9bb3f2776b14164319b0d5c1885a357079faec0c5e64ba1d901",
      "bytes": 131096
+    }
+   ],
+   "rebuilt": [
+    {
+     "date": "2026-12-23",
+     "reason": "the body's neck skin moved to the chest's shade (docs/phenomorpher/neck-tone.md); the piece itself is unchanged",
+     "bake": {
+      "sha256": "b484cd0f9d57c6cfe3a3499085162b7eeedc29d6b4088e4397cd6ef25f2880e7",
+      "materials": [],
+      "triangles": 776
+     },
+     "records": [
+      {
+       "name": "armorkit/lanyard.py",
+       "sha256": "bed254992ed9774955ceb4ca1ffc0325f984530158c923627a57f7323516bb27",
+       "bytes": 28328
+      },
+      {
+       "name": "armorkit/logo.py",
+       "sha256": "ee74651fbc966003f0c0c05afe982af279f5f1cbb86cd7f428370eaf72438d70",
+       "bytes": 10204
+      }
+     ],
+     "files": [
+      {
+       "name": "pmo2_neck2000.plt",
+       "sha256": "52637c7be54fec4f53285e7cf07a4246a9a95e561b1064ea903d988855275c4b",
+       "bytes": 131096
+      }
+     ]
     }
    ]
   },
@@ -49647,6 +50347,11 @@
      "name": "vendor-ship/ledger.json",
      "sha256": "61aa290f3b032823d998d952ee586e67f860e1453851906ce509762895b7178c",
      "bytes": 83520
+    },
+    {
+     "name": "armorkit/neck_skin.py",
+     "sha256": "50e31e50dc0706986ce7a7c22a6cbb174be23d12f3acd5a8cfaa894ff9eb4b6c",
+     "bytes": 6978
     }
    ],
    "resources": [
@@ -49927,7 +50632,7 @@
     },
     {
      "name": "pmh0_neck4020.plt",
-     "sha256": "da6c07f5784840366ff7d790198426c42dfcef4cd52efaafd315dc21e69a4c99",
+     "sha256": "07fa9a46fb808533cf6ed65fbfc318cd8645f2bff6b660fdf64428ab32018817",
      "bytes": 2097176
     },
     {
@@ -49989,6 +50694,48 @@
      "name": "pmh0_shinr4020n.tga",
      "sha256": "35c95825371dea5cfcf494a80c98a4be0243e9b1cfcd182250afd13635e6e32b",
      "bytes": 786450
+    }
+   ],
+   "rebuilt": [
+    {
+     "date": "2026-12-23",
+     "reason": "the body's neck skin moved to the chest's shade (docs/phenomorpher/neck-tone.md); the piece itself is unchanged",
+     "bake": {
+      "sha256": "dc3e8d08a1e17345fd4bbfca258a8ee17084408939ed89eb8cd42212ec3ef9e3",
+      "materials": [],
+      "triangles": {
+       "chest": 6227,
+       "bicepl": 2082,
+       "bicepr": 2082,
+       "pelvis": 5250,
+       "legl": 2750,
+       "shinl": 2250,
+       "footl": 3460,
+       "legr": 2750,
+       "shinr": 2250,
+       "footr": 3460,
+       "forel": 1756,
+       "handl": 3000,
+       "forer": 1756,
+       "handr": 3000,
+       "belt": 7880,
+       "neck": 2878
+      }
+     },
+     "records": [
+      {
+       "name": "vendor-ship/ledger.json",
+       "sha256": "61aa290f3b032823d998d952ee586e67f860e1453851906ce509762895b7178c",
+       "bytes": 83520
+      }
+     ],
+     "files": [
+      {
+       "name": "pmh0_neck4020.plt",
+       "sha256": "da6c07f5784840366ff7d790198426c42dfcef4cd52efaafd315dc21e69a4c99",
+       "bytes": 2097176
+      }
+     ]
     }
    ]
   },
@@ -50307,6 +51054,11 @@
      "name": "vendor-ship/ledger.json",
      "sha256": "61aa290f3b032823d998d952ee586e67f860e1453851906ce509762895b7178c",
      "bytes": 83520
+    },
+    {
+     "name": "armorkit/neck_skin.py",
+     "sha256": "50e31e50dc0706986ce7a7c22a6cbb174be23d12f3acd5a8cfaa894ff9eb4b6c",
+     "bytes": 6978
     }
    ],
    "resources": [
@@ -50562,7 +51314,7 @@
     },
     {
      "name": "pmh2_neck4020.plt",
-     "sha256": "da6c07f5784840366ff7d790198426c42dfcef4cd52efaafd315dc21e69a4c99",
+     "sha256": "07fa9a46fb808533cf6ed65fbfc318cd8645f2bff6b660fdf64428ab32018817",
      "bytes": 2097176
     },
     {
@@ -50624,6 +51376,48 @@
      "name": "pmh2_shinr4020n.tga",
      "sha256": "799d52c479525e5a5682970038cc9dc112e98d9ea3ed4d867036190f20dbcadd",
      "bytes": 786450
+    }
+   ],
+   "rebuilt": [
+    {
+     "date": "2026-12-23",
+     "reason": "the body's neck skin moved to the chest's shade (docs/phenomorpher/neck-tone.md); the piece itself is unchanged",
+     "bake": {
+      "sha256": "7e59139e092e17539a5e9d2f64834997e64ac1aa34b7a6420565dc435b734cd2",
+      "materials": [],
+      "triangles": {
+       "chest": 6194,
+       "bicepl": 2082,
+       "bicepr": 2082,
+       "pelvis": 5250,
+       "legl": 2750,
+       "shinl": 2250,
+       "footl": 3460,
+       "legr": 2750,
+       "shinr": 2250,
+       "footr": 3460,
+       "forel": 1756,
+       "handl": 3000,
+       "forer": 1756,
+       "handr": 3000,
+       "belt": 7880,
+       "neck": 2878
+      }
+     },
+     "records": [
+      {
+       "name": "vendor-ship/ledger.json",
+       "sha256": "61aa290f3b032823d998d952ee586e67f860e1453851906ce509762895b7178c",
+       "bytes": 83520
+      }
+     ],
+     "files": [
+      {
+       "name": "pmh2_neck4020.plt",
+       "sha256": "da6c07f5784840366ff7d790198426c42dfcef4cd52efaafd315dc21e69a4c99",
+       "bytes": 2097176
+      }
+     ]
     }
    ]
   },
@@ -50942,6 +51736,11 @@
      "name": "vendor-ship/ledger.json",
      "sha256": "61aa290f3b032823d998d952ee586e67f860e1453851906ce509762895b7178c",
      "bytes": 83520
+    },
+    {
+     "name": "armorkit/neck_skin.py",
+     "sha256": "50e31e50dc0706986ce7a7c22a6cbb174be23d12f3acd5a8cfaa894ff9eb4b6c",
+     "bytes": 6978
     }
    ],
    "resources": [
@@ -51237,7 +52036,7 @@
     },
     {
      "name": "pfh0_neck4020.plt",
-     "sha256": "4611eab8bccc9a45666557242414c2d6cb9a96c62b10225aab1cb55015815f41",
+     "sha256": "14a54561a0a033ad9de40e5631fb2bea8a18096fc7a2e6b9d8311e3f529b04bb",
      "bytes": 2097176
     },
     {
@@ -51299,6 +52098,48 @@
      "name": "pfh0_shinr4020n.tga",
      "sha256": "60b2e846327ca7bacb854cc3af60e5c2fc492e44d6c5b3f8e566c9070c55f667",
      "bytes": 786450
+    }
+   ],
+   "rebuilt": [
+    {
+     "date": "2026-12-23",
+     "reason": "the body's neck skin moved to the chest's shade (docs/phenomorpher/neck-tone.md); the piece itself is unchanged",
+     "bake": {
+      "sha256": "165ac1f3895a1422374a63d71d5d36cc84c7223437950c73c308b9c7cd4afd86",
+      "materials": [],
+      "triangles": {
+       "chest": 6579,
+       "bicepl": 1812,
+       "bicepr": 1820,
+       "pelvis": 5500,
+       "legl": 3236,
+       "shinl": 1500,
+       "footl": 3460,
+       "legr": 3234,
+       "shinr": 1500,
+       "footr": 3460,
+       "forel": 1796,
+       "handl": 2500,
+       "forer": 1796,
+       "handr": 2500,
+       "belt": 7880,
+       "neck": 2878
+      }
+     },
+     "records": [
+      {
+       "name": "vendor-ship/ledger.json",
+       "sha256": "61aa290f3b032823d998d952ee586e67f860e1453851906ce509762895b7178c",
+       "bytes": 83520
+      }
+     ],
+     "files": [
+      {
+       "name": "pfh0_neck4020.plt",
+       "sha256": "4611eab8bccc9a45666557242414c2d6cb9a96c62b10225aab1cb55015815f41",
+       "bytes": 2097176
+      }
+     ]
     }
    ]
   },
@@ -51617,6 +52458,11 @@
      "name": "vendor-ship/ledger.json",
      "sha256": "61aa290f3b032823d998d952ee586e67f860e1453851906ce509762895b7178c",
      "bytes": 83520
+    },
+    {
+     "name": "armorkit/neck_skin.py",
+     "sha256": "50e31e50dc0706986ce7a7c22a6cbb174be23d12f3acd5a8cfaa894ff9eb4b6c",
+     "bytes": 6978
     }
    ],
    "resources": [
@@ -51872,7 +52718,7 @@
     },
     {
      "name": "pfh2_neck4020.plt",
-     "sha256": "4611eab8bccc9a45666557242414c2d6cb9a96c62b10225aab1cb55015815f41",
+     "sha256": "14a54561a0a033ad9de40e5631fb2bea8a18096fc7a2e6b9d8311e3f529b04bb",
      "bytes": 2097176
     },
     {
@@ -51934,6 +52780,48 @@
      "name": "pfh2_shinr4020n.tga",
      "sha256": "69579fd3b3dfaaba16ab5b8647e1c2cb53df28228f44a19c84d112de09cba723",
      "bytes": 786450
+    }
+   ],
+   "rebuilt": [
+    {
+     "date": "2026-12-23",
+     "reason": "the body's neck skin moved to the chest's shade (docs/phenomorpher/neck-tone.md); the piece itself is unchanged",
+     "bake": {
+      "sha256": "3086333d40cd955063763b5858673f69455f465500d06c4a3a9d86879a4f4c21",
+      "materials": [],
+      "triangles": {
+       "chest": 6196,
+       "bicepl": 1812,
+       "bicepr": 1820,
+       "pelvis": 5500,
+       "legl": 3050,
+       "shinl": 1500,
+       "footl": 3460,
+       "legr": 3044,
+       "shinr": 1500,
+       "footr": 3460,
+       "forel": 1796,
+       "handl": 2500,
+       "forer": 1796,
+       "handr": 2500,
+       "belt": 7880,
+       "neck": 2878
+      }
+     },
+     "records": [
+      {
+       "name": "vendor-ship/ledger.json",
+       "sha256": "61aa290f3b032823d998d952ee586e67f860e1453851906ce509762895b7178c",
+       "bytes": 83520
+      }
+     ],
+     "files": [
+      {
+       "name": "pfh2_neck4020.plt",
+       "sha256": "4611eab8bccc9a45666557242414c2d6cb9a96c62b10225aab1cb55015815f41",
+       "bytes": 2097176
+      }
+     ]
     }
    ]
   },
@@ -52252,6 +53140,11 @@
      "name": "vendor-ship/ledger.json",
      "sha256": "61aa290f3b032823d998d952ee586e67f860e1453851906ce509762895b7178c",
      "bytes": 83520
+    },
+    {
+     "name": "armorkit/neck_skin.py",
+     "sha256": "50e31e50dc0706986ce7a7c22a6cbb174be23d12f3acd5a8cfaa894ff9eb4b6c",
+     "bytes": 6978
     }
    ],
    "resources": [
@@ -52507,7 +53400,7 @@
     },
     {
      "name": "pmd0_neck4020.plt",
-     "sha256": "a3eedd94c8e21cf00eb30a4212e5992791da3dfb7c7d9a95df1bcc4575cb935a",
+     "sha256": "cbe471630986beb42f2e687ec38fe568c5e9419bec1616ad1da2b9948a9f6bb5",
      "bytes": 2097176
     },
     {
@@ -52574,6 +53467,48 @@
      "name": "pmd0_shinr4020n.tga",
      "sha256": "700a8fb120f2945a3ea03db88508babba8934345791145c336ab4f447068d284",
      "bytes": 786450
+    }
+   ],
+   "rebuilt": [
+    {
+     "date": "2026-12-23",
+     "reason": "the body's neck skin moved to the chest's shade (docs/phenomorpher/neck-tone.md); the piece itself is unchanged",
+     "bake": {
+      "sha256": "c04cfd12a25dca952aa5db7ee54a95d60db50857b23f3ea087010951d5df1a91",
+      "materials": [],
+      "triangles": {
+       "chest": 6202,
+       "bicepl": 2086,
+       "bicepr": 2086,
+       "pelvis": 5250,
+       "legl": 2750,
+       "shinl": 2250,
+       "footl": 3460,
+       "legr": 2750,
+       "shinr": 2250,
+       "footr": 3460,
+       "forel": 1748,
+       "handl": 3000,
+       "forer": 1748,
+       "handr": 3000,
+       "belt": 7880,
+       "neck": 2878
+      }
+     },
+     "records": [
+      {
+       "name": "vendor-ship/ledger.json",
+       "sha256": "61aa290f3b032823d998d952ee586e67f860e1453851906ce509762895b7178c",
+       "bytes": 83520
+      }
+     ],
+     "files": [
+      {
+       "name": "pmd0_neck4020.plt",
+       "sha256": "a3eedd94c8e21cf00eb30a4212e5992791da3dfb7c7d9a95df1bcc4575cb935a",
+       "bytes": 2097176
+      }
+     ]
     }
    ]
   },
@@ -52892,6 +53827,11 @@
      "name": "vendor-ship/ledger.json",
      "sha256": "61aa290f3b032823d998d952ee586e67f860e1453851906ce509762895b7178c",
      "bytes": 83520
+    },
+    {
+     "name": "armorkit/neck_skin.py",
+     "sha256": "50e31e50dc0706986ce7a7c22a6cbb174be23d12f3acd5a8cfaa894ff9eb4b6c",
+     "bytes": 6978
     }
    ],
    "resources": [
@@ -53147,7 +54087,7 @@
     },
     {
      "name": "pmd2_neck4020.plt",
-     "sha256": "3d5aba75000aea872b98c472a5a4d68acd6db422df018ac874d7e6d8dc8423a9",
+     "sha256": "1d864a837b3afcdb8f1b58830cf8ef85f152b4edf707c6ef205cd079315c438b",
      "bytes": 2097176
     },
     {
@@ -53214,6 +54154,48 @@
      "name": "pmd2_shinr4020n.tga",
      "sha256": "5cb48ca38e601d09c1468e93a62371be7967c348ce941867aba774f553a3dee2",
      "bytes": 786450
+    }
+   ],
+   "rebuilt": [
+    {
+     "date": "2026-12-23",
+     "reason": "the body's neck skin moved to the chest's shade (docs/phenomorpher/neck-tone.md); the piece itself is unchanged",
+     "bake": {
+      "sha256": "d01268349d83382c7e64624f43d4e95723785481e69c570cd631313f3e5a6b00",
+      "materials": [],
+      "triangles": {
+       "chest": 6172,
+       "bicepl": 2086,
+       "bicepr": 2086,
+       "pelvis": 5250,
+       "legl": 2750,
+       "shinl": 2250,
+       "footl": 3460,
+       "legr": 2750,
+       "shinr": 2250,
+       "footr": 3460,
+       "forel": 1748,
+       "handl": 3000,
+       "forer": 1748,
+       "handr": 3000,
+       "belt": 7880,
+       "neck": 2878
+      }
+     },
+     "records": [
+      {
+       "name": "vendor-ship/ledger.json",
+       "sha256": "61aa290f3b032823d998d952ee586e67f860e1453851906ce509762895b7178c",
+       "bytes": 83520
+      }
+     ],
+     "files": [
+      {
+       "name": "pmd2_neck4020.plt",
+       "sha256": "3d5aba75000aea872b98c472a5a4d68acd6db422df018ac874d7e6d8dc8423a9",
+       "bytes": 2097176
+      }
+     ]
     }
    ]
   },
@@ -53532,6 +54514,11 @@
      "name": "vendor-ship/ledger.json",
      "sha256": "61aa290f3b032823d998d952ee586e67f860e1453851906ce509762895b7178c",
      "bytes": 83520
+    },
+    {
+     "name": "armorkit/neck_skin.py",
+     "sha256": "50e31e50dc0706986ce7a7c22a6cbb174be23d12f3acd5a8cfaa894ff9eb4b6c",
+     "bytes": 6978
     }
    ],
    "resources": [
@@ -53792,7 +54779,7 @@
     },
     {
      "name": "pme0_neck4020.plt",
-     "sha256": "0fc6cec3174be7b8df731e172142fff332a49b1c55df296945d60e6b460e6606",
+     "sha256": "9ceb66b8c2de2d13dbebddc75aeeafd4c2e60a6b764ca90ddd161aeac029c521",
      "bytes": 2097176
     },
     {
@@ -53854,6 +54841,48 @@
      "name": "pme0_shinr4020n.tga",
      "sha256": "b0c545827aaccc7273e94c663149df604edb6e3a1c33e27fa5f49a9bace74655",
      "bytes": 786450
+    }
+   ],
+   "rebuilt": [
+    {
+     "date": "2026-12-23",
+     "reason": "the body's neck skin moved to the chest's shade (docs/phenomorpher/neck-tone.md); the piece itself is unchanged",
+     "bake": {
+      "sha256": "e56fe93b818ee335abae037c88d2f69d48ad93ebc59c291df7b768b2ecfb6fc9",
+      "materials": [],
+      "triangles": {
+       "chest": 6263,
+       "bicepl": 2082,
+       "bicepr": 2082,
+       "pelvis": 5250,
+       "legl": 2750,
+       "shinl": 2250,
+       "footl": 3460,
+       "legr": 2750,
+       "shinr": 2250,
+       "footr": 3460,
+       "forel": 1760,
+       "handl": 3000,
+       "forer": 1760,
+       "handr": 3000,
+       "belt": 7880,
+       "neck": 2878
+      }
+     },
+     "records": [
+      {
+       "name": "vendor-ship/ledger.json",
+       "sha256": "61aa290f3b032823d998d952ee586e67f860e1453851906ce509762895b7178c",
+       "bytes": 83520
+      }
+     ],
+     "files": [
+      {
+       "name": "pme0_neck4020.plt",
+       "sha256": "0fc6cec3174be7b8df731e172142fff332a49b1c55df296945d60e6b460e6606",
+       "bytes": 2097176
+      }
+     ]
     }
    ]
   },
@@ -54172,6 +55201,11 @@
      "name": "vendor-ship/ledger.json",
      "sha256": "61aa290f3b032823d998d952ee586e67f860e1453851906ce509762895b7178c",
      "bytes": 83520
+    },
+    {
+     "name": "armorkit/neck_skin.py",
+     "sha256": "50e31e50dc0706986ce7a7c22a6cbb174be23d12f3acd5a8cfaa894ff9eb4b6c",
+     "bytes": 6978
     }
    ],
    "resources": [
@@ -54427,7 +55461,7 @@
     },
     {
      "name": "pme2_neck4020.plt",
-     "sha256": "0fc6cec3174be7b8df731e172142fff332a49b1c55df296945d60e6b460e6606",
+     "sha256": "9ceb66b8c2de2d13dbebddc75aeeafd4c2e60a6b764ca90ddd161aeac029c521",
      "bytes": 2097176
     },
     {
@@ -54489,6 +55523,48 @@
      "name": "pme2_shinr4020n.tga",
      "sha256": "4d0b5978e3aa5cd744c9250c22316a42400434981328effd53c2b7b2331496de",
      "bytes": 786450
+    }
+   ],
+   "rebuilt": [
+    {
+     "date": "2026-12-23",
+     "reason": "the body's neck skin moved to the chest's shade (docs/phenomorpher/neck-tone.md); the piece itself is unchanged",
+     "bake": {
+      "sha256": "b431ce6e7591cd8d0ac80a04806ba646330d01a4c888e91361a87833f1eda11d",
+      "materials": [],
+      "triangles": {
+       "chest": 6192,
+       "bicepl": 2082,
+       "bicepr": 2082,
+       "pelvis": 5250,
+       "legl": 2750,
+       "shinl": 2250,
+       "footl": 3460,
+       "legr": 2750,
+       "shinr": 2250,
+       "footr": 3460,
+       "forel": 1760,
+       "handl": 3000,
+       "forer": 1760,
+       "handr": 3000,
+       "belt": 7880,
+       "neck": 2878
+      }
+     },
+     "records": [
+      {
+       "name": "vendor-ship/ledger.json",
+       "sha256": "61aa290f3b032823d998d952ee586e67f860e1453851906ce509762895b7178c",
+       "bytes": 83520
+      }
+     ],
+     "files": [
+      {
+       "name": "pme2_neck4020.plt",
+       "sha256": "0fc6cec3174be7b8df731e172142fff332a49b1c55df296945d60e6b460e6606",
+       "bytes": 2097176
+      }
+     ]
     }
    ]
   },
@@ -54807,6 +55883,11 @@
      "name": "vendor-ship/ledger.json",
      "sha256": "61aa290f3b032823d998d952ee586e67f860e1453851906ce509762895b7178c",
      "bytes": 83520
+    },
+    {
+     "name": "armorkit/neck_skin.py",
+     "sha256": "50e31e50dc0706986ce7a7c22a6cbb174be23d12f3acd5a8cfaa894ff9eb4b6c",
+     "bytes": 6978
     }
    ],
    "resources": [
@@ -55067,7 +56148,7 @@
     },
     {
      "name": "pmo0_neck4020.plt",
-     "sha256": "a0de09d5a8a848050d1a3db8db111814bcae65c7556870a28041bb3ae0a34028",
+     "sha256": "3abd1b3d538d623edf20c75a7f0c94914453b44a5f395ba195e0b6cf4c7502d1",
      "bytes": 2097176
     },
     {
@@ -55129,6 +56210,48 @@
      "name": "pmo0_shinr4020n.tga",
      "sha256": "9eb0b28f995664a53a594162974f311842ed331d0147e99d22b63b7af6514142",
      "bytes": 786450
+    }
+   ],
+   "rebuilt": [
+    {
+     "date": "2026-12-23",
+     "reason": "the body's neck skin moved to the chest's shade (docs/phenomorpher/neck-tone.md); the piece itself is unchanged",
+     "bake": {
+      "sha256": "d4abbd9ea38d58b34c99dc2daa23f1d9a00236cfdac0b3ae80529958c65da31a",
+      "materials": [],
+      "triangles": {
+       "chest": 6096,
+       "bicepl": 2086,
+       "bicepr": 2086,
+       "pelvis": 5250,
+       "legl": 2750,
+       "shinl": 2250,
+       "footl": 3460,
+       "legr": 2750,
+       "shinr": 2250,
+       "footr": 3460,
+       "forel": 1756,
+       "handl": 3000,
+       "forer": 1756,
+       "handr": 3000,
+       "belt": 7880,
+       "neck": 2878
+      }
+     },
+     "records": [
+      {
+       "name": "vendor-ship/ledger.json",
+       "sha256": "61aa290f3b032823d998d952ee586e67f860e1453851906ce509762895b7178c",
+       "bytes": 83520
+      }
+     ],
+     "files": [
+      {
+       "name": "pmo0_neck4020.plt",
+       "sha256": "a0de09d5a8a848050d1a3db8db111814bcae65c7556870a28041bb3ae0a34028",
+       "bytes": 2097176
+      }
+     ]
     }
    ]
   },
@@ -55447,6 +56570,11 @@
      "name": "vendor-ship/ledger.json",
      "sha256": "61aa290f3b032823d998d952ee586e67f860e1453851906ce509762895b7178c",
      "bytes": 83520
+    },
+    {
+     "name": "armorkit/neck_skin.py",
+     "sha256": "50e31e50dc0706986ce7a7c22a6cbb174be23d12f3acd5a8cfaa894ff9eb4b6c",
+     "bytes": 6978
     }
    ],
    "resources": [
@@ -55702,7 +56830,7 @@
     },
     {
      "name": "pmo2_neck4020.plt",
-     "sha256": "a0de09d5a8a848050d1a3db8db111814bcae65c7556870a28041bb3ae0a34028",
+     "sha256": "3abd1b3d538d623edf20c75a7f0c94914453b44a5f395ba195e0b6cf4c7502d1",
      "bytes": 2097176
     },
     {
@@ -55764,6 +56892,48 @@
      "name": "pmo2_shinr4020n.tga",
      "sha256": "dd5beb8f2e538fe094363dd0c99cff5df594e69fdc00ccae31c6734d783bf7cb",
      "bytes": 786450
+    }
+   ],
+   "rebuilt": [
+    {
+     "date": "2026-12-23",
+     "reason": "the body's neck skin moved to the chest's shade (docs/phenomorpher/neck-tone.md); the piece itself is unchanged",
+     "bake": {
+      "sha256": "a796accee9df98481fa9d36a63f1cfa251783d60300dc436260c1b316cbd1e67",
+      "materials": [],
+      "triangles": {
+       "chest": 6227,
+       "bicepl": 2078,
+       "bicepr": 2078,
+       "pelvis": 5250,
+       "legl": 2750,
+       "shinl": 2250,
+       "footl": 3460,
+       "legr": 2750,
+       "shinr": 2250,
+       "footr": 3460,
+       "forel": 1756,
+       "handl": 3000,
+       "forer": 1756,
+       "handr": 3000,
+       "belt": 7880,
+       "neck": 2878
+      }
+     },
+     "records": [
+      {
+       "name": "vendor-ship/ledger.json",
+       "sha256": "61aa290f3b032823d998d952ee586e67f860e1453851906ce509762895b7178c",
+       "bytes": 83520
+      }
+     ],
+     "files": [
+      {
+       "name": "pmo2_neck4020.plt",
+       "sha256": "a0de09d5a8a848050d1a3db8db111814bcae65c7556870a28041bb3ae0a34028",
+       "bytes": 2097176
+      }
+     ]
     }
    ]
   },
@@ -56082,6 +57252,11 @@
      "name": "vendor-ship/ledger.json",
      "sha256": "61aa290f3b032823d998d952ee586e67f860e1453851906ce509762895b7178c",
      "bytes": 83520
+    },
+    {
+     "name": "armorkit/neck_skin.py",
+     "sha256": "50e31e50dc0706986ce7a7c22a6cbb174be23d12f3acd5a8cfaa894ff9eb4b6c",
+     "bytes": 6978
     }
    ],
    "resources": [
@@ -56337,7 +57512,7 @@
     },
     {
      "name": "pmg0_neck4020.plt",
-     "sha256": "fb0b7dcc481f40c9f23311ebd2419d94cd7ff106200bdbbe3a22b923a0abb051",
+     "sha256": "cce8e66dd6dc8d8fe7acb75d8b91b44070ffa6adec71772d908cc52633ef7ead",
      "bytes": 2097176
     },
     {
@@ -56404,6 +57579,48 @@
      "name": "pmg0_shinr4020n.tga",
      "sha256": "eae2c5ef036d2323596ff9f42586dfcf3e0a51b05f271b414b146a30dd85468e",
      "bytes": 786450
+    }
+   ],
+   "rebuilt": [
+    {
+     "date": "2026-12-23",
+     "reason": "the body's neck skin moved to the chest's shade (docs/phenomorpher/neck-tone.md); the piece itself is unchanged",
+     "bake": {
+      "sha256": "1a054f755b9b7db838e6fa8f190dcdb1575f9ffa359d577522be02bde1819075",
+      "materials": [],
+      "triangles": {
+       "chest": 6157,
+       "bicepl": 2078,
+       "bicepr": 2078,
+       "pelvis": 5250,
+       "legl": 2750,
+       "shinl": 2250,
+       "footl": 3460,
+       "legr": 2750,
+       "shinr": 2250,
+       "footr": 3460,
+       "forel": 1756,
+       "handl": 3000,
+       "forer": 1756,
+       "handr": 3000,
+       "belt": 7880,
+       "neck": 2878
+      }
+     },
+     "records": [
+      {
+       "name": "vendor-ship/ledger.json",
+       "sha256": "61aa290f3b032823d998d952ee586e67f860e1453851906ce509762895b7178c",
+       "bytes": 83520
+      }
+     ],
+     "files": [
+      {
+       "name": "pmg0_neck4020.plt",
+       "sha256": "fb0b7dcc481f40c9f23311ebd2419d94cd7ff106200bdbbe3a22b923a0abb051",
+       "bytes": 2097176
+      }
+     ]
     }
    ]
   },
@@ -56722,6 +57939,11 @@
      "name": "vendor-ship/ledger.json",
      "sha256": "61aa290f3b032823d998d952ee586e67f860e1453851906ce509762895b7178c",
      "bytes": 83520
+    },
+    {
+     "name": "armorkit/neck_skin.py",
+     "sha256": "50e31e50dc0706986ce7a7c22a6cbb174be23d12f3acd5a8cfaa894ff9eb4b6c",
+     "bytes": 6978
     }
    ],
    "resources": [
@@ -56977,7 +58199,7 @@
     },
     {
      "name": "pmg2_neck4020.plt",
-     "sha256": "4fc42edccda5b34b03c2d9655e10348f3ca1324d4e96913a6baf56bd3757214d",
+     "sha256": "1021eee599822331702d7bbfbd6d516877f6db11c1a2896215248ca8882154bf",
      "bytes": 2097176
     },
     {
@@ -57044,6 +58266,48 @@
      "name": "pmg2_shinr4020n.tga",
      "sha256": "05e49b0f7168da93ab0b8d938d445491b80b462b47ba820f6eddc105f0b9160e",
      "bytes": 786450
+    }
+   ],
+   "rebuilt": [
+    {
+     "date": "2026-12-23",
+     "reason": "the body's neck skin moved to the chest's shade (docs/phenomorpher/neck-tone.md); the piece itself is unchanged",
+     "bake": {
+      "sha256": "be4266be86f8ad2105613143e1f96d4383a0cc6bd65db3d26256a49f9e53564d",
+      "materials": [],
+      "triangles": {
+       "chest": 6215,
+       "bicepl": 2078,
+       "bicepr": 2078,
+       "pelvis": 5250,
+       "legl": 2750,
+       "shinl": 2250,
+       "footl": 3460,
+       "legr": 2750,
+       "shinr": 2250,
+       "footr": 3460,
+       "forel": 1756,
+       "handl": 3000,
+       "forer": 1756,
+       "handr": 3000,
+       "belt": 7880,
+       "neck": 2878
+      }
+     },
+     "records": [
+      {
+       "name": "vendor-ship/ledger.json",
+       "sha256": "61aa290f3b032823d998d952ee586e67f860e1453851906ce509762895b7178c",
+       "bytes": 83520
+      }
+     ],
+     "files": [
+      {
+       "name": "pmg2_neck4020.plt",
+       "sha256": "4fc42edccda5b34b03c2d9655e10348f3ca1324d4e96913a6baf56bd3757214d",
+       "bytes": 2097176
+      }
+     ]
     }
    ]
   },
@@ -57362,6 +58626,11 @@
      "name": "vendor-ship/ledger.json",
      "sha256": "61aa290f3b032823d998d952ee586e67f860e1453851906ce509762895b7178c",
      "bytes": 83520
+    },
+    {
+     "name": "armorkit/neck_skin.py",
+     "sha256": "50e31e50dc0706986ce7a7c22a6cbb174be23d12f3acd5a8cfaa894ff9eb4b6c",
+     "bytes": 6978
     }
    ],
    "resources": [
@@ -57622,7 +58891,7 @@
     },
     {
      "name": "pfd0_neck4020.plt",
-     "sha256": "508851636146013896628079894da348b52786dc55093b0e8d6bf4fc28606345",
+     "sha256": "69cbd7e94c6f75a4c75af9a552790f7c0f25ae2256e3ed6d9bd88317cdfd9298",
      "bytes": 2097176
     },
     {
@@ -57689,6 +58958,48 @@
      "name": "pfd0_shinr4020n.tga",
      "sha256": "cd5fd62a7738c8f8aa0780c5c5e3628f03429ab68f460f392e74ba625227eb67",
      "bytes": 786450
+    }
+   ],
+   "rebuilt": [
+    {
+     "date": "2026-12-23",
+     "reason": "the body's neck skin moved to the chest's shade (docs/phenomorpher/neck-tone.md); the piece itself is unchanged",
+     "bake": {
+      "sha256": "cf556bba1febdba0e4247fcd70ca6b5a0f99cb923991cffc7b66bd6d606410f3",
+      "materials": [],
+      "triangles": {
+       "chest": 6566,
+       "bicepl": 1816,
+       "bicepr": 1824,
+       "pelvis": 5500,
+       "legl": 2832,
+       "shinl": 1500,
+       "footl": 3460,
+       "legr": 2828,
+       "shinr": 1500,
+       "footr": 3460,
+       "forel": 1800,
+       "handl": 2500,
+       "forer": 1800,
+       "handr": 2500,
+       "belt": 7880,
+       "neck": 2878
+      }
+     },
+     "records": [
+      {
+       "name": "vendor-ship/ledger.json",
+       "sha256": "61aa290f3b032823d998d952ee586e67f860e1453851906ce509762895b7178c",
+       "bytes": 83520
+      }
+     ],
+     "files": [
+      {
+       "name": "pfd0_neck4020.plt",
+       "sha256": "508851636146013896628079894da348b52786dc55093b0e8d6bf4fc28606345",
+       "bytes": 2097176
+      }
+     ]
     }
    ]
   },
@@ -58007,6 +59318,11 @@
      "name": "vendor-ship/ledger.json",
      "sha256": "61aa290f3b032823d998d952ee586e67f860e1453851906ce509762895b7178c",
      "bytes": 83520
+    },
+    {
+     "name": "armorkit/neck_skin.py",
+     "sha256": "50e31e50dc0706986ce7a7c22a6cbb174be23d12f3acd5a8cfaa894ff9eb4b6c",
+     "bytes": 6978
     }
    ],
    "resources": [
@@ -58267,7 +59583,7 @@
     },
     {
      "name": "pfd2_neck4020.plt",
-     "sha256": "1e911bf6f787ecb3c72783311adbf977b09ca2d0e52c510234dde557c25d51f8",
+     "sha256": "f56079a20904b9c6b9aa8653cbaa549cfd804c81ae3d845bf6102ce9c778e6f7",
      "bytes": 2097176
     },
     {
@@ -58334,6 +59650,48 @@
      "name": "pfd2_shinr4020n.tga",
      "sha256": "c3dcb9992a71fb29c0bccd72f4236b758791e46b9f20338abcb051379687d8c2",
      "bytes": 786450
+    }
+   ],
+   "rebuilt": [
+    {
+     "date": "2026-12-23",
+     "reason": "the body's neck skin moved to the chest's shade (docs/phenomorpher/neck-tone.md); the piece itself is unchanged",
+     "bake": {
+      "sha256": "21c87a3d1fed9a64d04ee1ef3a6f79a34bf571d489d04fc26f21f184ffe36111",
+      "materials": [],
+      "triangles": {
+       "chest": 6218,
+       "bicepl": 1816,
+       "bicepr": 1820,
+       "pelvis": 5500,
+       "legl": 2542,
+       "shinl": 1500,
+       "footl": 3460,
+       "legr": 2532,
+       "shinr": 1500,
+       "footr": 3460,
+       "forel": 1804,
+       "handl": 2500,
+       "forer": 1804,
+       "handr": 2500,
+       "belt": 7880,
+       "neck": 2878
+      }
+     },
+     "records": [
+      {
+       "name": "vendor-ship/ledger.json",
+       "sha256": "61aa290f3b032823d998d952ee586e67f860e1453851906ce509762895b7178c",
+       "bytes": 83520
+      }
+     ],
+     "files": [
+      {
+       "name": "pfd2_neck4020.plt",
+       "sha256": "1e911bf6f787ecb3c72783311adbf977b09ca2d0e52c510234dde557c25d51f8",
+       "bytes": 2097176
+      }
+     ]
     }
    ]
   },
@@ -58652,6 +60010,11 @@
      "name": "vendor-ship/ledger.json",
      "sha256": "61aa290f3b032823d998d952ee586e67f860e1453851906ce509762895b7178c",
      "bytes": 83520
+    },
+    {
+     "name": "armorkit/neck_skin.py",
+     "sha256": "50e31e50dc0706986ce7a7c22a6cbb174be23d12f3acd5a8cfaa894ff9eb4b6c",
+     "bytes": 6978
     }
    ],
    "resources": [
@@ -58907,7 +60270,7 @@
     },
     {
      "name": "pfe0_neck4020.plt",
-     "sha256": "cae359c6ef1268b3d7eecba3f102a932d468cfa57b5e9708e46b204387a3896c",
+     "sha256": "897c689fe8354e0dc665b4d5a8537a9d8d95dcf22a4986feca886a2995f38d09",
      "bytes": 2097176
     },
     {
@@ -58974,6 +60337,48 @@
      "name": "pfe0_shinr4020n.tga",
      "sha256": "9047cf4a58e951ab6c2bb6b39cd08ee1e0632bef370b8346d7fd0dc47e25a50b",
      "bytes": 786450
+    }
+   ],
+   "rebuilt": [
+    {
+     "date": "2026-12-23",
+     "reason": "the body's neck skin moved to the chest's shade (docs/phenomorpher/neck-tone.md); the piece itself is unchanged",
+     "bake": {
+      "sha256": "501c268d844f1381f1c8bea3a9ff09e7aed9ed05781869b9dd9fb23e23585d41",
+      "materials": [],
+      "triangles": {
+       "chest": 6626,
+       "bicepl": 1816,
+       "bicepr": 1824,
+       "pelvis": 5500,
+       "legl": 3326,
+       "shinl": 1500,
+       "footl": 3460,
+       "legr": 3320,
+       "shinr": 1500,
+       "footr": 3460,
+       "forel": 1800,
+       "handl": 2500,
+       "forer": 1800,
+       "handr": 2500,
+       "belt": 7880,
+       "neck": 2878
+      }
+     },
+     "records": [
+      {
+       "name": "vendor-ship/ledger.json",
+       "sha256": "61aa290f3b032823d998d952ee586e67f860e1453851906ce509762895b7178c",
+       "bytes": 83520
+      }
+     ],
+     "files": [
+      {
+       "name": "pfe0_neck4020.plt",
+       "sha256": "cae359c6ef1268b3d7eecba3f102a932d468cfa57b5e9708e46b204387a3896c",
+       "bytes": 2097176
+      }
+     ]
     }
    ]
   },
@@ -59292,6 +60697,11 @@
      "name": "vendor-ship/ledger.json",
      "sha256": "61aa290f3b032823d998d952ee586e67f860e1453851906ce509762895b7178c",
      "bytes": 83520
+    },
+    {
+     "name": "armorkit/neck_skin.py",
+     "sha256": "50e31e50dc0706986ce7a7c22a6cbb174be23d12f3acd5a8cfaa894ff9eb4b6c",
+     "bytes": 6978
     }
    ],
    "resources": [
@@ -59547,7 +60957,7 @@
     },
     {
      "name": "pfe2_neck4020.plt",
-     "sha256": "c467b97b1925bec0c997f042910da3504d7cdf50d479494378b79d4d3517e420",
+     "sha256": "24fefe2d3e0454ec8e440a118d8305afd401acd3a28eb5f1e2a11943c960ff70",
      "bytes": 2097176
     },
     {
@@ -59614,6 +61024,48 @@
      "name": "pfe2_shinr4020n.tga",
      "sha256": "1f4f8038ef80cf4d049208fa317a7e4b6cb71e5708f30086d78687103de60002",
      "bytes": 786450
+    }
+   ],
+   "rebuilt": [
+    {
+     "date": "2026-12-23",
+     "reason": "the body's neck skin moved to the chest's shade (docs/phenomorpher/neck-tone.md); the piece itself is unchanged",
+     "bake": {
+      "sha256": "68b71aec0e6c002761e766dc6b71cef326016b41c903d0f5021fcb27310f0eaf",
+      "materials": [],
+      "triangles": {
+       "chest": 6149,
+       "bicepl": 1816,
+       "bicepr": 1824,
+       "pelvis": 5500,
+       "legl": 3156,
+       "shinl": 1500,
+       "footl": 3460,
+       "legr": 3152,
+       "shinr": 1500,
+       "footr": 3460,
+       "forel": 1800,
+       "handl": 2500,
+       "forer": 1800,
+       "handr": 2500,
+       "belt": 7880,
+       "neck": 2878
+      }
+     },
+     "records": [
+      {
+       "name": "vendor-ship/ledger.json",
+       "sha256": "61aa290f3b032823d998d952ee586e67f860e1453851906ce509762895b7178c",
+       "bytes": 83520
+      }
+     ],
+     "files": [
+      {
+       "name": "pfe2_neck4020.plt",
+       "sha256": "c467b97b1925bec0c997f042910da3504d7cdf50d479494378b79d4d3517e420",
+       "bytes": 2097176
+      }
+     ]
     }
    ]
   },
@@ -59932,6 +61384,11 @@
      "name": "vendor-ship/ledger.json",
      "sha256": "61aa290f3b032823d998d952ee586e67f860e1453851906ce509762895b7178c",
      "bytes": 83520
+    },
+    {
+     "name": "armorkit/neck_skin.py",
+     "sha256": "50e31e50dc0706986ce7a7c22a6cbb174be23d12f3acd5a8cfaa894ff9eb4b6c",
+     "bytes": 6978
     }
    ],
    "resources": [
@@ -60187,7 +61644,7 @@
     },
     {
      "name": "pfo0_neck4020.plt",
-     "sha256": "bd9058a5f91dc73e99d9f4298cfd0a10b37071897ec839d9c8bb507e588efaca",
+     "sha256": "a71937d5c754ab57b3f602d85dbf26bb82707bbe8fabd5155177da27397c7083",
      "bytes": 2097176
     },
     {
@@ -60254,6 +61711,48 @@
      "name": "pfo0_shinr4020n.tga",
      "sha256": "e613ec92aaccb9d4f40b8b2cfceda3215b5946579435d84f2eb507163dc841de",
      "bytes": 786450
+    }
+   ],
+   "rebuilt": [
+    {
+     "date": "2026-12-23",
+     "reason": "the body's neck skin moved to the chest's shade (docs/phenomorpher/neck-tone.md); the piece itself is unchanged",
+     "bake": {
+      "sha256": "c1e92acdd3d1e2713eeedb4be0be247d05ef7cd31b447f34f23c535d8f6e2bd2",
+      "materials": [],
+      "triangles": {
+       "chest": 6594,
+       "bicepl": 1808,
+       "bicepr": 1816,
+       "pelvis": 5500,
+       "legl": 3060,
+       "shinl": 1500,
+       "footl": 3460,
+       "legr": 3058,
+       "shinr": 1500,
+       "footr": 3460,
+       "forel": 1800,
+       "handl": 2500,
+       "forer": 1800,
+       "handr": 2500,
+       "belt": 7880,
+       "neck": 2878
+      }
+     },
+     "records": [
+      {
+       "name": "vendor-ship/ledger.json",
+       "sha256": "61aa290f3b032823d998d952ee586e67f860e1453851906ce509762895b7178c",
+       "bytes": 83520
+      }
+     ],
+     "files": [
+      {
+       "name": "pfo0_neck4020.plt",
+       "sha256": "bd9058a5f91dc73e99d9f4298cfd0a10b37071897ec839d9c8bb507e588efaca",
+       "bytes": 2097176
+      }
+     ]
     }
    ]
   },
@@ -60572,6 +62071,11 @@
      "name": "vendor-ship/ledger.json",
      "sha256": "61aa290f3b032823d998d952ee586e67f860e1453851906ce509762895b7178c",
      "bytes": 83520
+    },
+    {
+     "name": "armorkit/neck_skin.py",
+     "sha256": "50e31e50dc0706986ce7a7c22a6cbb174be23d12f3acd5a8cfaa894ff9eb4b6c",
+     "bytes": 6978
     }
    ],
    "resources": [
@@ -60827,7 +62331,7 @@
     },
     {
      "name": "pfo2_neck4020.plt",
-     "sha256": "d9b457873d6d590429bdb1d07a6ade4c22b96cb57ef68eedfbfab3b3c6a6031e",
+     "sha256": "1556b819f1485719208bc4f23c06527ef5cfca05a32e64d8c98f3a58f34366f5",
      "bytes": 2097176
     },
     {
@@ -60894,6 +62398,48 @@
      "name": "pfo2_shinr4020n.tga",
      "sha256": "3e2d3e43cb992b794a08be6776c002c8e982f2b72f045ac93d304856cb65936a",
      "bytes": 786450
+    }
+   ],
+   "rebuilt": [
+    {
+     "date": "2026-12-23",
+     "reason": "the body's neck skin moved to the chest's shade (docs/phenomorpher/neck-tone.md); the piece itself is unchanged",
+     "bake": {
+      "sha256": "f62dfe8cd35215d7409816424fe55377927834182595d35de23de6da21a06257",
+      "materials": [],
+      "triangles": {
+       "chest": 6187,
+       "bicepl": 1808,
+       "bicepr": 1816,
+       "pelvis": 5500,
+       "legl": 2854,
+       "shinl": 1500,
+       "footl": 3460,
+       "legr": 2850,
+       "shinr": 1500,
+       "footr": 3460,
+       "forel": 1800,
+       "handl": 2500,
+       "forer": 1800,
+       "handr": 2500,
+       "belt": 7880,
+       "neck": 2878
+      }
+     },
+     "records": [
+      {
+       "name": "vendor-ship/ledger.json",
+       "sha256": "61aa290f3b032823d998d952ee586e67f860e1453851906ce509762895b7178c",
+       "bytes": 83520
+      }
+     ],
+     "files": [
+      {
+       "name": "pfo2_neck4020.plt",
+       "sha256": "d9b457873d6d590429bdb1d07a6ade4c22b96cb57ef68eedfbfab3b3c6a6031e",
+       "bytes": 2097176
+      }
+     ]
     }
    ]
   },
@@ -61212,6 +62758,11 @@
      "name": "vendor-ship/ledger.json",
      "sha256": "61aa290f3b032823d998d952ee586e67f860e1453851906ce509762895b7178c",
      "bytes": 83520
+    },
+    {
+     "name": "armorkit/neck_skin.py",
+     "sha256": "50e31e50dc0706986ce7a7c22a6cbb174be23d12f3acd5a8cfaa894ff9eb4b6c",
+     "bytes": 6978
     }
    ],
    "resources": [
@@ -61467,7 +63018,7 @@
     },
     {
      "name": "pfg0_neck4020.plt",
-     "sha256": "fe8c32bf9cde32e8252f9ff2abc2a308d05db34088172b05f6fa12032de6f262",
+     "sha256": "85fa2a372c4c63450532af369e675b7147115e31aaca915be390c3c2527f0e5e",
      "bytes": 2097176
     },
     {
@@ -61534,6 +63085,48 @@
      "name": "pfg0_shinr4020n.tga",
      "sha256": "9d0ac20aa0c03fa161a5bb5d80619f85f660d0105f6fec02980e56620da74ccb",
      "bytes": 786450
+    }
+   ],
+   "rebuilt": [
+    {
+     "date": "2026-12-23",
+     "reason": "the body's neck skin moved to the chest's shade (docs/phenomorpher/neck-tone.md); the piece itself is unchanged",
+     "bake": {
+      "sha256": "338d309f9fba484a59c6d88609d89fc380045e9316991f329ed1492b0808d263",
+      "materials": [],
+      "triangles": {
+       "chest": 6558,
+       "bicepl": 1808,
+       "bicepr": 1816,
+       "pelvis": 5500,
+       "legl": 3036,
+       "shinl": 1500,
+       "footl": 3460,
+       "legr": 3028,
+       "shinr": 1500,
+       "footr": 3460,
+       "forel": 1800,
+       "handl": 2500,
+       "forer": 1800,
+       "handr": 2500,
+       "belt": 7880,
+       "neck": 2878
+      }
+     },
+     "records": [
+      {
+       "name": "vendor-ship/ledger.json",
+       "sha256": "61aa290f3b032823d998d952ee586e67f860e1453851906ce509762895b7178c",
+       "bytes": 83520
+      }
+     ],
+     "files": [
+      {
+       "name": "pfg0_neck4020.plt",
+       "sha256": "fe8c32bf9cde32e8252f9ff2abc2a308d05db34088172b05f6fa12032de6f262",
+       "bytes": 2097176
+      }
+     ]
     }
    ]
   },
@@ -61852,6 +63445,11 @@
      "name": "vendor-ship/ledger.json",
      "sha256": "61aa290f3b032823d998d952ee586e67f860e1453851906ce509762895b7178c",
      "bytes": 83520
+    },
+    {
+     "name": "armorkit/neck_skin.py",
+     "sha256": "50e31e50dc0706986ce7a7c22a6cbb174be23d12f3acd5a8cfaa894ff9eb4b6c",
+     "bytes": 6978
     }
    ],
    "resources": [
@@ -62107,7 +63705,7 @@
     },
     {
      "name": "pfg2_neck4020.plt",
-     "sha256": "46035b66c22788f7c21bd52eb87730f0ea38f0eb2f9f81cf97a700c8ae314330",
+     "sha256": "55ea10f4a5dcdb5382e7560c4e010045d2c7a1e40ce207c0255111047ebd25a2",
      "bytes": 2097176
     },
     {
@@ -62174,6 +63772,48 @@
      "name": "pfg2_shinr4020n.tga",
      "sha256": "646a6076cf5c65ffd73aac3c775d7ed7e61a98dd1db4a0f0bc56c2e7f4789f51",
      "bytes": 786450
+    }
+   ],
+   "rebuilt": [
+    {
+     "date": "2026-12-23",
+     "reason": "the body's neck skin moved to the chest's shade (docs/phenomorpher/neck-tone.md); the piece itself is unchanged",
+     "bake": {
+      "sha256": "b6da121cfc103ed9d5813ed38312fe429b9b3c5d554a210d85499542889ea1ae",
+      "materials": [],
+      "triangles": {
+       "chest": 6301,
+       "bicepl": 1808,
+       "bicepr": 1816,
+       "pelvis": 5500,
+       "legl": 2828,
+       "shinl": 1500,
+       "footl": 3460,
+       "legr": 2824,
+       "shinr": 1500,
+       "footr": 3460,
+       "forel": 1800,
+       "handl": 2500,
+       "forer": 1800,
+       "handr": 2500,
+       "belt": 7880,
+       "neck": 2878
+      }
+     },
+     "records": [
+      {
+       "name": "vendor-ship/ledger.json",
+       "sha256": "61aa290f3b032823d998d952ee586e67f860e1453851906ce509762895b7178c",
+       "bytes": 83520
+      }
+     ],
+     "files": [
+      {
+       "name": "pfg2_neck4020.plt",
+       "sha256": "46035b66c22788f7c21bd52eb87730f0ea38f0eb2f9f81cf97a700c8ae314330",
+       "bytes": 2097176
+      }
+     ]
     }
    ]
   },
@@ -67658,6 +69298,11 @@
      "name": "office-d4/ledger.json",
      "sha256": "74aab130fba91463c15ac7b155b8106110bd61356b67331b85c41e247eb911a3",
      "bytes": 44373
+    },
+    {
+     "name": "armorkit/neck_skin.py",
+     "sha256": "50e31e50dc0706986ce7a7c22a6cbb174be23d12f3acd5a8cfaa894ff9eb4b6c",
+     "bytes": 6978
     }
    ],
    "resources": [
@@ -67838,7 +69483,7 @@
     },
     {
      "name": "pfd0_neck5010.plt",
-     "sha256": "e4207701079b71bfe377bd66178888539a5f722f4345848b9350d06fb3b402d6",
+     "sha256": "2586d11f27441d71340717f44ab94e24690baa3b0a661ee580fe937b4d2ddd05",
      "bytes": 131096
     },
     {
@@ -67900,6 +69545,44 @@
      "name": "pfd0_shinr5010n.tga",
      "sha256": "c6651f28f59fe9b35da3556b0f7f6db97b89ca5ab1de8d986b5bce1309bb201a",
      "bytes": 786450
+    }
+   ],
+   "rebuilt": [
+    {
+     "date": "2026-12-23",
+     "reason": "the body's neck skin moved to the chest's shade (docs/phenomorpher/neck-tone.md); the piece itself is unchanged",
+     "bake": {
+      "sha256": "d1371352a9c3b503367d139e9642367f70041909d0f9078ab311ed62661e606b",
+      "materials": [],
+      "triangles": {
+       "chest": 6776,
+       "bicepl": 1724,
+       "bicepr": 1720,
+       "pelvis": 5500,
+       "legl": 2832,
+       "shinl": 1500,
+       "footl": 3460,
+       "legr": 2828,
+       "shinr": 1500,
+       "footr": 3460,
+       "belt": 812,
+       "neck": 776
+      }
+     },
+     "records": [
+      {
+       "name": "office-d4/ledger.json",
+       "sha256": "74aab130fba91463c15ac7b155b8106110bd61356b67331b85c41e247eb911a3",
+       "bytes": 44373
+      }
+     ],
+     "files": [
+      {
+       "name": "pfd0_neck5010.plt",
+       "sha256": "e4207701079b71bfe377bd66178888539a5f722f4345848b9350d06fb3b402d6",
+       "bytes": 131096
+      }
+     ]
     }
    ]
   },
@@ -68045,6 +69728,11 @@
      "name": "office-d4/ledger.json",
      "sha256": "74aab130fba91463c15ac7b155b8106110bd61356b67331b85c41e247eb911a3",
      "bytes": 44373
+    },
+    {
+     "name": "armorkit/neck_skin.py",
+     "sha256": "50e31e50dc0706986ce7a7c22a6cbb174be23d12f3acd5a8cfaa894ff9eb4b6c",
+     "bytes": 6978
     }
    ],
    "resources": [
@@ -68225,7 +69913,7 @@
     },
     {
      "name": "pfd2_neck5010.plt",
-     "sha256": "e4207701079b71bfe377bd66178888539a5f722f4345848b9350d06fb3b402d6",
+     "sha256": "2586d11f27441d71340717f44ab94e24690baa3b0a661ee580fe937b4d2ddd05",
      "bytes": 131096
     },
     {
@@ -68287,6 +69975,44 @@
      "name": "pfd2_shinr5010n.tga",
      "sha256": "64cc228e0ae02803ab70f548dac2649a4f4b84936d1d903eafb675d790b248fd",
      "bytes": 786450
+    }
+   ],
+   "rebuilt": [
+    {
+     "date": "2026-12-23",
+     "reason": "the body's neck skin moved to the chest's shade (docs/phenomorpher/neck-tone.md); the piece itself is unchanged",
+     "bake": {
+      "sha256": "97292af0eaa72a1dcdd66ca25c10be493ef9f8a64444fd7036aabf0a2314def2",
+      "materials": [],
+      "triangles": {
+       "chest": 6428,
+       "bicepl": 1724,
+       "bicepr": 1720,
+       "pelvis": 5500,
+       "legl": 2542,
+       "shinl": 1500,
+       "footl": 3460,
+       "legr": 2532,
+       "shinr": 1500,
+       "footr": 3460,
+       "belt": 812,
+       "neck": 776
+      }
+     },
+     "records": [
+      {
+       "name": "office-d4/ledger.json",
+       "sha256": "74aab130fba91463c15ac7b155b8106110bd61356b67331b85c41e247eb911a3",
+       "bytes": 44373
+      }
+     ],
+     "files": [
+      {
+       "name": "pfd2_neck5010.plt",
+       "sha256": "e4207701079b71bfe377bd66178888539a5f722f4345848b9350d06fb3b402d6",
+       "bytes": 131096
+      }
+     ]
     }
    ]
   },
@@ -68432,6 +70158,11 @@
      "name": "office-d4/ledger.json",
      "sha256": "74aab130fba91463c15ac7b155b8106110bd61356b67331b85c41e247eb911a3",
      "bytes": 44373
+    },
+    {
+     "name": "armorkit/neck_skin.py",
+     "sha256": "50e31e50dc0706986ce7a7c22a6cbb174be23d12f3acd5a8cfaa894ff9eb4b6c",
+     "bytes": 6978
     }
    ],
    "resources": [
@@ -68607,7 +70338,7 @@
     },
     {
      "name": "pfe0_neck5010.plt",
-     "sha256": "e4207701079b71bfe377bd66178888539a5f722f4345848b9350d06fb3b402d6",
+     "sha256": "2586d11f27441d71340717f44ab94e24690baa3b0a661ee580fe937b4d2ddd05",
      "bytes": 131096
     },
     {
@@ -68669,6 +70400,44 @@
      "name": "pfe0_shinr5010n.tga",
      "sha256": "1720b1691d809210d61ba789da49740229c2c184dffb1782c814be68009cf377",
      "bytes": 786450
+    }
+   ],
+   "rebuilt": [
+    {
+     "date": "2026-12-23",
+     "reason": "the body's neck skin moved to the chest's shade (docs/phenomorpher/neck-tone.md); the piece itself is unchanged",
+     "bake": {
+      "sha256": "f64319686a28a2d73b6e15bbc9dcb96d56ecb1f5a73ff3d3c67c5017d1397b81",
+      "materials": [],
+      "triangles": {
+       "chest": 6836,
+       "bicepl": 1716,
+       "bicepr": 1716,
+       "pelvis": 5500,
+       "legl": 3326,
+       "shinl": 1500,
+       "footl": 3460,
+       "legr": 3320,
+       "shinr": 1500,
+       "footr": 3460,
+       "belt": 812,
+       "neck": 776
+      }
+     },
+     "records": [
+      {
+       "name": "office-d4/ledger.json",
+       "sha256": "74aab130fba91463c15ac7b155b8106110bd61356b67331b85c41e247eb911a3",
+       "bytes": 44373
+      }
+     ],
+     "files": [
+      {
+       "name": "pfe0_neck5010.plt",
+       "sha256": "e4207701079b71bfe377bd66178888539a5f722f4345848b9350d06fb3b402d6",
+       "bytes": 131096
+      }
+     ]
     }
    ]
   },
@@ -68814,6 +70583,11 @@
      "name": "office-d4/ledger.json",
      "sha256": "74aab130fba91463c15ac7b155b8106110bd61356b67331b85c41e247eb911a3",
      "bytes": 44373
+    },
+    {
+     "name": "armorkit/neck_skin.py",
+     "sha256": "50e31e50dc0706986ce7a7c22a6cbb174be23d12f3acd5a8cfaa894ff9eb4b6c",
+     "bytes": 6978
     }
    ],
    "resources": [
@@ -68989,7 +70763,7 @@
     },
     {
      "name": "pfe2_neck5010.plt",
-     "sha256": "e4207701079b71bfe377bd66178888539a5f722f4345848b9350d06fb3b402d6",
+     "sha256": "2586d11f27441d71340717f44ab94e24690baa3b0a661ee580fe937b4d2ddd05",
      "bytes": 131096
     },
     {
@@ -69051,6 +70825,44 @@
      "name": "pfe2_shinr5010n.tga",
      "sha256": "24a0489c9fec5b139f99cdd7addabad6ebcce3a121c77a5a54a05faf78c1b5cb",
      "bytes": 786450
+    }
+   ],
+   "rebuilt": [
+    {
+     "date": "2026-12-23",
+     "reason": "the body's neck skin moved to the chest's shade (docs/phenomorpher/neck-tone.md); the piece itself is unchanged",
+     "bake": {
+      "sha256": "ca7b57abb799bcecf397a382aa3fc944fed2a83bd0f6c0197c276f771b9ecbff",
+      "materials": [],
+      "triangles": {
+       "chest": 6359,
+       "bicepl": 1716,
+       "bicepr": 1716,
+       "pelvis": 5500,
+       "legl": 3156,
+       "shinl": 1500,
+       "footl": 3460,
+       "legr": 3152,
+       "shinr": 1500,
+       "footr": 3460,
+       "belt": 812,
+       "neck": 776
+      }
+     },
+     "records": [
+      {
+       "name": "office-d4/ledger.json",
+       "sha256": "74aab130fba91463c15ac7b155b8106110bd61356b67331b85c41e247eb911a3",
+       "bytes": 44373
+      }
+     ],
+     "files": [
+      {
+       "name": "pfe2_neck5010.plt",
+       "sha256": "e4207701079b71bfe377bd66178888539a5f722f4345848b9350d06fb3b402d6",
+       "bytes": 131096
+      }
+     ]
     }
    ]
   },
@@ -69196,6 +71008,11 @@
      "name": "office-d4/ledger.json",
      "sha256": "74aab130fba91463c15ac7b155b8106110bd61356b67331b85c41e247eb911a3",
      "bytes": 44373
+    },
+    {
+     "name": "armorkit/neck_skin.py",
+     "sha256": "50e31e50dc0706986ce7a7c22a6cbb174be23d12f3acd5a8cfaa894ff9eb4b6c",
+     "bytes": 6978
     }
    ],
    "resources": [
@@ -69371,7 +71188,7 @@
     },
     {
      "name": "pfg0_neck5010.plt",
-     "sha256": "e4207701079b71bfe377bd66178888539a5f722f4345848b9350d06fb3b402d6",
+     "sha256": "2586d11f27441d71340717f44ab94e24690baa3b0a661ee580fe937b4d2ddd05",
      "bytes": 131096
     },
     {
@@ -69433,6 +71250,44 @@
      "name": "pfg0_shinr5010n.tga",
      "sha256": "9bce16dafd013d3b31f2c0852f3276f358f7320013a39bffe86867574e717097",
      "bytes": 786450
+    }
+   ],
+   "rebuilt": [
+    {
+     "date": "2026-12-23",
+     "reason": "the body's neck skin moved to the chest's shade (docs/phenomorpher/neck-tone.md); the piece itself is unchanged",
+     "bake": {
+      "sha256": "9aab058d3e45567a0e73fabc1c79901c74b13559530e16644f8770e2f2694345",
+      "materials": [],
+      "triangles": {
+       "chest": 6768,
+       "bicepl": 1716,
+       "bicepr": 1716,
+       "pelvis": 5500,
+       "legl": 3036,
+       "shinl": 1500,
+       "footl": 3460,
+       "legr": 3028,
+       "shinr": 1500,
+       "footr": 3460,
+       "belt": 812,
+       "neck": 776
+      }
+     },
+     "records": [
+      {
+       "name": "office-d4/ledger.json",
+       "sha256": "74aab130fba91463c15ac7b155b8106110bd61356b67331b85c41e247eb911a3",
+       "bytes": 44373
+      }
+     ],
+     "files": [
+      {
+       "name": "pfg0_neck5010.plt",
+       "sha256": "e4207701079b71bfe377bd66178888539a5f722f4345848b9350d06fb3b402d6",
+       "bytes": 131096
+      }
+     ]
     }
    ]
   },
@@ -69578,6 +71433,11 @@
      "name": "office-d4/ledger.json",
      "sha256": "74aab130fba91463c15ac7b155b8106110bd61356b67331b85c41e247eb911a3",
      "bytes": 44373
+    },
+    {
+     "name": "armorkit/neck_skin.py",
+     "sha256": "50e31e50dc0706986ce7a7c22a6cbb174be23d12f3acd5a8cfaa894ff9eb4b6c",
+     "bytes": 6978
     }
    ],
    "resources": [
@@ -69753,7 +71613,7 @@
     },
     {
      "name": "pfg2_neck5010.plt",
-     "sha256": "e4207701079b71bfe377bd66178888539a5f722f4345848b9350d06fb3b402d6",
+     "sha256": "2586d11f27441d71340717f44ab94e24690baa3b0a661ee580fe937b4d2ddd05",
      "bytes": 131096
     },
     {
@@ -69815,6 +71675,44 @@
      "name": "pfg2_shinr5010n.tga",
      "sha256": "6e73efd343b3464a3760246f75ad8a43766aab78f1a66845064a73826abac03b",
      "bytes": 786450
+    }
+   ],
+   "rebuilt": [
+    {
+     "date": "2026-12-23",
+     "reason": "the body's neck skin moved to the chest's shade (docs/phenomorpher/neck-tone.md); the piece itself is unchanged",
+     "bake": {
+      "sha256": "c6afc1160a3dd10e5bab253db0354c5151733fa367e9a6c9558d701d96c5b4be",
+      "materials": [],
+      "triangles": {
+       "chest": 6511,
+       "bicepl": 1716,
+       "bicepr": 1716,
+       "pelvis": 5500,
+       "legl": 2828,
+       "shinl": 1500,
+       "footl": 3460,
+       "legr": 2824,
+       "shinr": 1500,
+       "footr": 3460,
+       "belt": 812,
+       "neck": 776
+      }
+     },
+     "records": [
+      {
+       "name": "office-d4/ledger.json",
+       "sha256": "74aab130fba91463c15ac7b155b8106110bd61356b67331b85c41e247eb911a3",
+       "bytes": 44373
+      }
+     ],
+     "files": [
+      {
+       "name": "pfg2_neck5010.plt",
+       "sha256": "e4207701079b71bfe377bd66178888539a5f722f4345848b9350d06fb3b402d6",
+       "bytes": 131096
+      }
+     ]
     }
    ]
   },
@@ -69960,6 +71858,11 @@
      "name": "office-d4/ledger.json",
      "sha256": "74aab130fba91463c15ac7b155b8106110bd61356b67331b85c41e247eb911a3",
      "bytes": 44373
+    },
+    {
+     "name": "armorkit/neck_skin.py",
+     "sha256": "50e31e50dc0706986ce7a7c22a6cbb174be23d12f3acd5a8cfaa894ff9eb4b6c",
+     "bytes": 6978
     }
    ],
    "resources": [
@@ -70165,7 +72068,7 @@
     },
     {
      "name": "pfh0_neck5010.plt",
-     "sha256": "e4207701079b71bfe377bd66178888539a5f722f4345848b9350d06fb3b402d6",
+     "sha256": "2586d11f27441d71340717f44ab94e24690baa3b0a661ee580fe937b4d2ddd05",
      "bytes": 131096
     },
     {
@@ -70227,6 +72130,44 @@
      "name": "pfh0_shinr5010n.tga",
      "sha256": "b63d69fbfa4f2b4a440ebf95a79b98864b641c5e9d54adb6ca208f617e942dd3",
      "bytes": 786450
+    }
+   ],
+   "rebuilt": [
+    {
+     "date": "2026-12-23",
+     "reason": "the body's neck skin moved to the chest's shade (docs/phenomorpher/neck-tone.md); the piece itself is unchanged",
+     "bake": {
+      "sha256": "44ae34a9065591275f4ffdf39604adbd5be2510c7ff0b580d6da0c19288f95a0",
+      "materials": [],
+      "triangles": {
+       "chest": 6789,
+       "bicepl": 1716,
+       "bicepr": 1716,
+       "pelvis": 5500,
+       "legl": 3236,
+       "shinl": 1500,
+       "footl": 3460,
+       "legr": 3234,
+       "shinr": 1500,
+       "footr": 3460,
+       "belt": 812,
+       "neck": 776
+      }
+     },
+     "records": [
+      {
+       "name": "office-d4/ledger.json",
+       "sha256": "74aab130fba91463c15ac7b155b8106110bd61356b67331b85c41e247eb911a3",
+       "bytes": 44373
+      }
+     ],
+     "files": [
+      {
+       "name": "pfh0_neck5010.plt",
+       "sha256": "e4207701079b71bfe377bd66178888539a5f722f4345848b9350d06fb3b402d6",
+       "bytes": 131096
+      }
+     ]
     }
    ]
   },
@@ -70372,6 +72313,11 @@
      "name": "office-d4/ledger.json",
      "sha256": "74aab130fba91463c15ac7b155b8106110bd61356b67331b85c41e247eb911a3",
      "bytes": 44373
+    },
+    {
+     "name": "armorkit/neck_skin.py",
+     "sha256": "50e31e50dc0706986ce7a7c22a6cbb174be23d12f3acd5a8cfaa894ff9eb4b6c",
+     "bytes": 6978
     }
    ],
    "resources": [
@@ -70547,7 +72493,7 @@
     },
     {
      "name": "pfh2_neck5010.plt",
-     "sha256": "e4207701079b71bfe377bd66178888539a5f722f4345848b9350d06fb3b402d6",
+     "sha256": "2586d11f27441d71340717f44ab94e24690baa3b0a661ee580fe937b4d2ddd05",
      "bytes": 131096
     },
     {
@@ -70609,6 +72555,44 @@
      "name": "pfh2_shinr5010n.tga",
      "sha256": "24ddb3a4642231f0e63596cc67847758a45105d95fd9e773053d9519569c7212",
      "bytes": 786450
+    }
+   ],
+   "rebuilt": [
+    {
+     "date": "2026-12-23",
+     "reason": "the body's neck skin moved to the chest's shade (docs/phenomorpher/neck-tone.md); the piece itself is unchanged",
+     "bake": {
+      "sha256": "cc2f82ccd9764ab34190bcfa45c375f5eb9d8a483ab218a655bc53b4914eebe0",
+      "materials": [],
+      "triangles": {
+       "chest": 6406,
+       "bicepl": 1716,
+       "bicepr": 1716,
+       "pelvis": 5500,
+       "legl": 3050,
+       "shinl": 1500,
+       "footl": 3460,
+       "legr": 3044,
+       "shinr": 1500,
+       "footr": 3460,
+       "belt": 812,
+       "neck": 776
+      }
+     },
+     "records": [
+      {
+       "name": "office-d4/ledger.json",
+       "sha256": "74aab130fba91463c15ac7b155b8106110bd61356b67331b85c41e247eb911a3",
+       "bytes": 44373
+      }
+     ],
+     "files": [
+      {
+       "name": "pfh2_neck5010.plt",
+       "sha256": "e4207701079b71bfe377bd66178888539a5f722f4345848b9350d06fb3b402d6",
+       "bytes": 131096
+      }
+     ]
     }
    ]
   },
@@ -70754,6 +72738,11 @@
      "name": "office-d4/ledger.json",
      "sha256": "74aab130fba91463c15ac7b155b8106110bd61356b67331b85c41e247eb911a3",
      "bytes": 44373
+    },
+    {
+     "name": "armorkit/neck_skin.py",
+     "sha256": "50e31e50dc0706986ce7a7c22a6cbb174be23d12f3acd5a8cfaa894ff9eb4b6c",
+     "bytes": 6978
     }
    ],
    "resources": [
@@ -70929,7 +72918,7 @@
     },
     {
      "name": "pfo0_neck5010.plt",
-     "sha256": "e4207701079b71bfe377bd66178888539a5f722f4345848b9350d06fb3b402d6",
+     "sha256": "2586d11f27441d71340717f44ab94e24690baa3b0a661ee580fe937b4d2ddd05",
      "bytes": 131096
     },
     {
@@ -70991,6 +72980,44 @@
      "name": "pfo0_shinr5010n.tga",
      "sha256": "ee104fadff5524a14cd8aa5e0039146e04a67fe76a4ee8dcd6612571fdab149a",
      "bytes": 786450
+    }
+   ],
+   "rebuilt": [
+    {
+     "date": "2026-12-23",
+     "reason": "the body's neck skin moved to the chest's shade (docs/phenomorpher/neck-tone.md); the piece itself is unchanged",
+     "bake": {
+      "sha256": "b80d08c87e5bef9fdc222f0e9fb7b53ab9f1e461e61b958f209787b4f27ec43b",
+      "materials": [],
+      "triangles": {
+       "chest": 6804,
+       "bicepl": 1716,
+       "bicepr": 1716,
+       "pelvis": 5500,
+       "legl": 3060,
+       "shinl": 1500,
+       "footl": 3460,
+       "legr": 3058,
+       "shinr": 1500,
+       "footr": 3460,
+       "belt": 812,
+       "neck": 776
+      }
+     },
+     "records": [
+      {
+       "name": "office-d4/ledger.json",
+       "sha256": "74aab130fba91463c15ac7b155b8106110bd61356b67331b85c41e247eb911a3",
+       "bytes": 44373
+      }
+     ],
+     "files": [
+      {
+       "name": "pfo0_neck5010.plt",
+       "sha256": "e4207701079b71bfe377bd66178888539a5f722f4345848b9350d06fb3b402d6",
+       "bytes": 131096
+      }
+     ]
     }
    ]
   },
@@ -71136,6 +73163,11 @@
      "name": "office-d4/ledger.json",
      "sha256": "74aab130fba91463c15ac7b155b8106110bd61356b67331b85c41e247eb911a3",
      "bytes": 44373
+    },
+    {
+     "name": "armorkit/neck_skin.py",
+     "sha256": "50e31e50dc0706986ce7a7c22a6cbb174be23d12f3acd5a8cfaa894ff9eb4b6c",
+     "bytes": 6978
     }
    ],
    "resources": [
@@ -71311,7 +73343,7 @@
     },
     {
      "name": "pfo2_neck5010.plt",
-     "sha256": "e4207701079b71bfe377bd66178888539a5f722f4345848b9350d06fb3b402d6",
+     "sha256": "2586d11f27441d71340717f44ab94e24690baa3b0a661ee580fe937b4d2ddd05",
      "bytes": 131096
     },
     {
@@ -71373,6 +73405,44 @@
      "name": "pfo2_shinr5010n.tga",
      "sha256": "c5beec4c6b26a5237879cf61bbe26625592fc2bf5ff7af811a58430e92d42f6a",
      "bytes": 786450
+    }
+   ],
+   "rebuilt": [
+    {
+     "date": "2026-12-23",
+     "reason": "the body's neck skin moved to the chest's shade (docs/phenomorpher/neck-tone.md); the piece itself is unchanged",
+     "bake": {
+      "sha256": "39de9e1f98db6fc3b6f36cd012f29314cf6336001afee3abd853ba26dc0801e5",
+      "materials": [],
+      "triangles": {
+       "chest": 6397,
+       "bicepl": 1716,
+       "bicepr": 1716,
+       "pelvis": 5500,
+       "legl": 2854,
+       "shinl": 1500,
+       "footl": 3460,
+       "legr": 2850,
+       "shinr": 1500,
+       "footr": 3460,
+       "belt": 812,
+       "neck": 776
+      }
+     },
+     "records": [
+      {
+       "name": "office-d4/ledger.json",
+       "sha256": "74aab130fba91463c15ac7b155b8106110bd61356b67331b85c41e247eb911a3",
+       "bytes": 44373
+      }
+     ],
+     "files": [
+      {
+       "name": "pfo2_neck5010.plt",
+       "sha256": "e4207701079b71bfe377bd66178888539a5f722f4345848b9350d06fb3b402d6",
+       "bytes": 131096
+      }
+     ]
     }
    ]
   },
@@ -71518,6 +73588,11 @@
      "name": "office-d4/ledger.json",
      "sha256": "74aab130fba91463c15ac7b155b8106110bd61356b67331b85c41e247eb911a3",
      "bytes": 44373
+    },
+    {
+     "name": "armorkit/neck_skin.py",
+     "sha256": "50e31e50dc0706986ce7a7c22a6cbb174be23d12f3acd5a8cfaa894ff9eb4b6c",
+     "bytes": 6978
     }
    ],
    "resources": [
@@ -71693,7 +73768,7 @@
     },
     {
      "name": "pmd0_neck5010.plt",
-     "sha256": "52637c7be54fec4f53285e7cf07a4246a9a95e561b1064ea903d988855275c4b",
+     "sha256": "ebbbb8923b48c9bb3f2776b14164319b0d5c1885a357079faec0c5e64ba1d901",
      "bytes": 131096
     },
     {
@@ -71755,6 +73830,44 @@
      "name": "pmd0_shinr5010n.tga",
      "sha256": "48c65359ad4773ddc0df7467311224bdf069ae0be63983adaba92df81511dfc1",
      "bytes": 786450
+    }
+   ],
+   "rebuilt": [
+    {
+     "date": "2026-12-23",
+     "reason": "the body's neck skin moved to the chest's shade (docs/phenomorpher/neck-tone.md); the piece itself is unchanged",
+     "bake": {
+      "sha256": "2ddda9d564bc618290fb9890f82fff26d54874fdb6d66524bac0f3213b8a0c24",
+      "materials": [],
+      "triangles": {
+       "chest": 6412,
+       "bicepl": 2014,
+       "bicepr": 2018,
+       "pelvis": 5250,
+       "legl": 2750,
+       "shinl": 2250,
+       "footl": 3460,
+       "legr": 2750,
+       "shinr": 2250,
+       "footr": 3460,
+       "belt": 812,
+       "neck": 776
+      }
+     },
+     "records": [
+      {
+       "name": "office-d4/ledger.json",
+       "sha256": "74aab130fba91463c15ac7b155b8106110bd61356b67331b85c41e247eb911a3",
+       "bytes": 44373
+      }
+     ],
+     "files": [
+      {
+       "name": "pmd0_neck5010.plt",
+       "sha256": "52637c7be54fec4f53285e7cf07a4246a9a95e561b1064ea903d988855275c4b",
+       "bytes": 131096
+      }
+     ]
     }
    ]
   },
@@ -71900,6 +74013,11 @@
      "name": "office-d4/ledger.json",
      "sha256": "74aab130fba91463c15ac7b155b8106110bd61356b67331b85c41e247eb911a3",
      "bytes": 44373
+    },
+    {
+     "name": "armorkit/neck_skin.py",
+     "sha256": "50e31e50dc0706986ce7a7c22a6cbb174be23d12f3acd5a8cfaa894ff9eb4b6c",
+     "bytes": 6978
     }
    ],
    "resources": [
@@ -72075,7 +74193,7 @@
     },
     {
      "name": "pmd2_neck5010.plt",
-     "sha256": "52637c7be54fec4f53285e7cf07a4246a9a95e561b1064ea903d988855275c4b",
+     "sha256": "ebbbb8923b48c9bb3f2776b14164319b0d5c1885a357079faec0c5e64ba1d901",
      "bytes": 131096
     },
     {
@@ -72137,6 +74255,44 @@
      "name": "pmd2_shinr5010n.tga",
      "sha256": "cb99e2aafcf6e8d6ce8434a1475e2591c82969a21b88b92566ea4370a98a2eda",
      "bytes": 786450
+    }
+   ],
+   "rebuilt": [
+    {
+     "date": "2026-12-23",
+     "reason": "the body's neck skin moved to the chest's shade (docs/phenomorpher/neck-tone.md); the piece itself is unchanged",
+     "bake": {
+      "sha256": "9286b1a12af8b82402531198458b940d0e48610023885b68697cdeb6f56fadef",
+      "materials": [],
+      "triangles": {
+       "chest": 6382,
+       "bicepl": 2014,
+       "bicepr": 2018,
+       "pelvis": 5250,
+       "legl": 2750,
+       "shinl": 2250,
+       "footl": 3460,
+       "legr": 2750,
+       "shinr": 2250,
+       "footr": 3460,
+       "belt": 812,
+       "neck": 776
+      }
+     },
+     "records": [
+      {
+       "name": "office-d4/ledger.json",
+       "sha256": "74aab130fba91463c15ac7b155b8106110bd61356b67331b85c41e247eb911a3",
+       "bytes": 44373
+      }
+     ],
+     "files": [
+      {
+       "name": "pmd2_neck5010.plt",
+       "sha256": "52637c7be54fec4f53285e7cf07a4246a9a95e561b1064ea903d988855275c4b",
+       "bytes": 131096
+      }
+     ]
     }
    ]
   },
@@ -72282,6 +74438,11 @@
      "name": "office-d4/ledger.json",
      "sha256": "74aab130fba91463c15ac7b155b8106110bd61356b67331b85c41e247eb911a3",
      "bytes": 44373
+    },
+    {
+     "name": "armorkit/neck_skin.py",
+     "sha256": "50e31e50dc0706986ce7a7c22a6cbb174be23d12f3acd5a8cfaa894ff9eb4b6c",
+     "bytes": 6978
     }
    ],
    "resources": [
@@ -72457,7 +74618,7 @@
     },
     {
      "name": "pme0_neck5010.plt",
-     "sha256": "52637c7be54fec4f53285e7cf07a4246a9a95e561b1064ea903d988855275c4b",
+     "sha256": "ebbbb8923b48c9bb3f2776b14164319b0d5c1885a357079faec0c5e64ba1d901",
      "bytes": 131096
     },
     {
@@ -72519,6 +74680,44 @@
      "name": "pme0_shinr5010n.tga",
      "sha256": "79489fe99bf3045f827640679d29c270c9d47fedb023bf626e559d12262f38ac",
      "bytes": 786450
+    }
+   ],
+   "rebuilt": [
+    {
+     "date": "2026-12-23",
+     "reason": "the body's neck skin moved to the chest's shade (docs/phenomorpher/neck-tone.md); the piece itself is unchanged",
+     "bake": {
+      "sha256": "50966810802b9825a33594156622ebf17a914e638e7bd9f375a67b541721b1a8",
+      "materials": [],
+      "triangles": {
+       "chest": 6473,
+       "bicepl": 2018,
+       "bicepr": 2022,
+       "pelvis": 5250,
+       "legl": 2750,
+       "shinl": 2250,
+       "footl": 3460,
+       "legr": 2750,
+       "shinr": 2250,
+       "footr": 3460,
+       "belt": 812,
+       "neck": 776
+      }
+     },
+     "records": [
+      {
+       "name": "office-d4/ledger.json",
+       "sha256": "74aab130fba91463c15ac7b155b8106110bd61356b67331b85c41e247eb911a3",
+       "bytes": 44373
+      }
+     ],
+     "files": [
+      {
+       "name": "pme0_neck5010.plt",
+       "sha256": "52637c7be54fec4f53285e7cf07a4246a9a95e561b1064ea903d988855275c4b",
+       "bytes": 131096
+      }
+     ]
     }
    ]
   },
@@ -72664,6 +74863,11 @@
      "name": "office-d4/ledger.json",
      "sha256": "74aab130fba91463c15ac7b155b8106110bd61356b67331b85c41e247eb911a3",
      "bytes": 44373
+    },
+    {
+     "name": "armorkit/neck_skin.py",
+     "sha256": "50e31e50dc0706986ce7a7c22a6cbb174be23d12f3acd5a8cfaa894ff9eb4b6c",
+     "bytes": 6978
     }
    ],
    "resources": [
@@ -72839,7 +75043,7 @@
     },
     {
      "name": "pme2_neck5010.plt",
-     "sha256": "52637c7be54fec4f53285e7cf07a4246a9a95e561b1064ea903d988855275c4b",
+     "sha256": "ebbbb8923b48c9bb3f2776b14164319b0d5c1885a357079faec0c5e64ba1d901",
      "bytes": 131096
     },
     {
@@ -72901,6 +75105,44 @@
      "name": "pme2_shinr5010n.tga",
      "sha256": "88c5c5c595a2ce406bcc63dfa5c10afddf21d4d598ac6a693214c0dc98a87180",
      "bytes": 786450
+    }
+   ],
+   "rebuilt": [
+    {
+     "date": "2026-12-23",
+     "reason": "the body's neck skin moved to the chest's shade (docs/phenomorpher/neck-tone.md); the piece itself is unchanged",
+     "bake": {
+      "sha256": "edff6d3986ddd367103980a2af1585a6231bed87c99faa07b64f019da4bf84b6",
+      "materials": [],
+      "triangles": {
+       "chest": 6402,
+       "bicepl": 2018,
+       "bicepr": 2022,
+       "pelvis": 5250,
+       "legl": 2750,
+       "shinl": 2250,
+       "footl": 3460,
+       "legr": 2750,
+       "shinr": 2250,
+       "footr": 3460,
+       "belt": 812,
+       "neck": 776
+      }
+     },
+     "records": [
+      {
+       "name": "office-d4/ledger.json",
+       "sha256": "74aab130fba91463c15ac7b155b8106110bd61356b67331b85c41e247eb911a3",
+       "bytes": 44373
+      }
+     ],
+     "files": [
+      {
+       "name": "pme2_neck5010.plt",
+       "sha256": "52637c7be54fec4f53285e7cf07a4246a9a95e561b1064ea903d988855275c4b",
+       "bytes": 131096
+      }
+     ]
     }
    ]
   },
@@ -73046,6 +75288,11 @@
      "name": "office-d4/ledger.json",
      "sha256": "74aab130fba91463c15ac7b155b8106110bd61356b67331b85c41e247eb911a3",
      "bytes": 44373
+    },
+    {
+     "name": "armorkit/neck_skin.py",
+     "sha256": "50e31e50dc0706986ce7a7c22a6cbb174be23d12f3acd5a8cfaa894ff9eb4b6c",
+     "bytes": 6978
     }
    ],
    "resources": [
@@ -73221,7 +75468,7 @@
     },
     {
      "name": "pmg0_neck5010.plt",
-     "sha256": "52637c7be54fec4f53285e7cf07a4246a9a95e561b1064ea903d988855275c4b",
+     "sha256": "ebbbb8923b48c9bb3f2776b14164319b0d5c1885a357079faec0c5e64ba1d901",
      "bytes": 131096
     },
     {
@@ -73283,6 +75530,44 @@
      "name": "pmg0_shinr5010n.tga",
      "sha256": "9f3b9aab28cfbc3fe80db0146320486e1ca618b9b9d44d8fb5b8bb0f4c98f6d5",
      "bytes": 786450
+    }
+   ],
+   "rebuilt": [
+    {
+     "date": "2026-12-23",
+     "reason": "the body's neck skin moved to the chest's shade (docs/phenomorpher/neck-tone.md); the piece itself is unchanged",
+     "bake": {
+      "sha256": "f694e5b5bdfafce34dfca23b9ad92cf64d7b1bb0e168dc1ed5599f428f83dfae",
+      "materials": [],
+      "triangles": {
+       "chest": 6367,
+       "bicepl": 2018,
+       "bicepr": 2022,
+       "pelvis": 5250,
+       "legl": 2750,
+       "shinl": 2250,
+       "footl": 3460,
+       "legr": 2750,
+       "shinr": 2250,
+       "footr": 3460,
+       "belt": 812,
+       "neck": 776
+      }
+     },
+     "records": [
+      {
+       "name": "office-d4/ledger.json",
+       "sha256": "74aab130fba91463c15ac7b155b8106110bd61356b67331b85c41e247eb911a3",
+       "bytes": 44373
+      }
+     ],
+     "files": [
+      {
+       "name": "pmg0_neck5010.plt",
+       "sha256": "52637c7be54fec4f53285e7cf07a4246a9a95e561b1064ea903d988855275c4b",
+       "bytes": 131096
+      }
+     ]
     }
    ]
   },
@@ -73428,6 +75713,11 @@
      "name": "office-d4/ledger.json",
      "sha256": "74aab130fba91463c15ac7b155b8106110bd61356b67331b85c41e247eb911a3",
      "bytes": 44373
+    },
+    {
+     "name": "armorkit/neck_skin.py",
+     "sha256": "50e31e50dc0706986ce7a7c22a6cbb174be23d12f3acd5a8cfaa894ff9eb4b6c",
+     "bytes": 6978
     }
    ],
    "resources": [
@@ -73603,7 +75893,7 @@
     },
     {
      "name": "pmg2_neck5010.plt",
-     "sha256": "52637c7be54fec4f53285e7cf07a4246a9a95e561b1064ea903d988855275c4b",
+     "sha256": "ebbbb8923b48c9bb3f2776b14164319b0d5c1885a357079faec0c5e64ba1d901",
      "bytes": 131096
     },
     {
@@ -73665,6 +75955,44 @@
      "name": "pmg2_shinr5010n.tga",
      "sha256": "6b6f0b1f741ba332e7f6c08980104173ed9ff4598320b805a3ac37eb92049750",
      "bytes": 786450
+    }
+   ],
+   "rebuilt": [
+    {
+     "date": "2026-12-23",
+     "reason": "the body's neck skin moved to the chest's shade (docs/phenomorpher/neck-tone.md); the piece itself is unchanged",
+     "bake": {
+      "sha256": "92bfc2fbb57f956f36b5f97ad55ee66fe66699b5cc5ea91ab52eb9f45d2e746c",
+      "materials": [],
+      "triangles": {
+       "chest": 6425,
+       "bicepl": 2014,
+       "bicepr": 2018,
+       "pelvis": 5250,
+       "legl": 2750,
+       "shinl": 2250,
+       "footl": 3460,
+       "legr": 2750,
+       "shinr": 2250,
+       "footr": 3460,
+       "belt": 812,
+       "neck": 776
+      }
+     },
+     "records": [
+      {
+       "name": "office-d4/ledger.json",
+       "sha256": "74aab130fba91463c15ac7b155b8106110bd61356b67331b85c41e247eb911a3",
+       "bytes": 44373
+      }
+     ],
+     "files": [
+      {
+       "name": "pmg2_neck5010.plt",
+       "sha256": "52637c7be54fec4f53285e7cf07a4246a9a95e561b1064ea903d988855275c4b",
+       "bytes": 131096
+      }
+     ]
     }
    ]
   },
@@ -73810,6 +76138,11 @@
      "name": "office-d4/ledger.json",
      "sha256": "74aab130fba91463c15ac7b155b8106110bd61356b67331b85c41e247eb911a3",
      "bytes": 44373
+    },
+    {
+     "name": "armorkit/neck_skin.py",
+     "sha256": "50e31e50dc0706986ce7a7c22a6cbb174be23d12f3acd5a8cfaa894ff9eb4b6c",
+     "bytes": 6978
     }
    ],
    "resources": [
@@ -73995,7 +76328,7 @@
     },
     {
      "name": "pmh0_neck5010.plt",
-     "sha256": "52637c7be54fec4f53285e7cf07a4246a9a95e561b1064ea903d988855275c4b",
+     "sha256": "ebbbb8923b48c9bb3f2776b14164319b0d5c1885a357079faec0c5e64ba1d901",
      "bytes": 131096
     },
     {
@@ -74057,6 +76390,44 @@
      "name": "pmh0_shinr5010n.tga",
      "sha256": "d2321954bd422b848a4662ad1f8beb1326255dbc54aad3d78d40654f133d4074",
      "bytes": 786450
+    }
+   ],
+   "rebuilt": [
+    {
+     "date": "2026-12-23",
+     "reason": "the body's neck skin moved to the chest's shade (docs/phenomorpher/neck-tone.md); the piece itself is unchanged",
+     "bake": {
+      "sha256": "32c1ca366dfd23a766634f288507c97601373a50f2708d7c35dfbbe0bfff2414",
+      "materials": [],
+      "triangles": {
+       "chest": 6437,
+       "bicepl": 2018,
+       "bicepr": 2022,
+       "pelvis": 5250,
+       "legl": 2750,
+       "shinl": 2250,
+       "footl": 3460,
+       "legr": 2750,
+       "shinr": 2250,
+       "footr": 3460,
+       "belt": 812,
+       "neck": 776
+      }
+     },
+     "records": [
+      {
+       "name": "office-d4/ledger.json",
+       "sha256": "74aab130fba91463c15ac7b155b8106110bd61356b67331b85c41e247eb911a3",
+       "bytes": 44373
+      }
+     ],
+     "files": [
+      {
+       "name": "pmh0_neck5010.plt",
+       "sha256": "52637c7be54fec4f53285e7cf07a4246a9a95e561b1064ea903d988855275c4b",
+       "bytes": 131096
+      }
+     ]
     }
    ]
   },
@@ -74202,6 +76573,11 @@
      "name": "office-d4/ledger.json",
      "sha256": "74aab130fba91463c15ac7b155b8106110bd61356b67331b85c41e247eb911a3",
      "bytes": 44373
+    },
+    {
+     "name": "armorkit/neck_skin.py",
+     "sha256": "50e31e50dc0706986ce7a7c22a6cbb174be23d12f3acd5a8cfaa894ff9eb4b6c",
+     "bytes": 6978
     }
    ],
    "resources": [
@@ -74377,7 +76753,7 @@
     },
     {
      "name": "pmh2_neck5010.plt",
-     "sha256": "52637c7be54fec4f53285e7cf07a4246a9a95e561b1064ea903d988855275c4b",
+     "sha256": "ebbbb8923b48c9bb3f2776b14164319b0d5c1885a357079faec0c5e64ba1d901",
      "bytes": 131096
     },
     {
@@ -74439,6 +76815,44 @@
      "name": "pmh2_shinr5010n.tga",
      "sha256": "f5f1d47d746fc2343290c3113c5042f9cac810e3085ec87ac604d31e954c2143",
      "bytes": 786450
+    }
+   ],
+   "rebuilt": [
+    {
+     "date": "2026-12-23",
+     "reason": "the body's neck skin moved to the chest's shade (docs/phenomorpher/neck-tone.md); the piece itself is unchanged",
+     "bake": {
+      "sha256": "37ed2d0bd2985d6b6242ecbcc972525c023c046a414952d1c29676f9daed015f",
+      "materials": [],
+      "triangles": {
+       "chest": 6404,
+       "bicepl": 2018,
+       "bicepr": 2022,
+       "pelvis": 5250,
+       "legl": 2750,
+       "shinl": 2250,
+       "footl": 3460,
+       "legr": 2750,
+       "shinr": 2250,
+       "footr": 3460,
+       "belt": 812,
+       "neck": 776
+      }
+     },
+     "records": [
+      {
+       "name": "office-d4/ledger.json",
+       "sha256": "74aab130fba91463c15ac7b155b8106110bd61356b67331b85c41e247eb911a3",
+       "bytes": 44373
+      }
+     ],
+     "files": [
+      {
+       "name": "pmh2_neck5010.plt",
+       "sha256": "52637c7be54fec4f53285e7cf07a4246a9a95e561b1064ea903d988855275c4b",
+       "bytes": 131096
+      }
+     ]
     }
    ]
   },
@@ -74584,6 +76998,11 @@
      "name": "office-d4/ledger.json",
      "sha256": "74aab130fba91463c15ac7b155b8106110bd61356b67331b85c41e247eb911a3",
      "bytes": 44373
+    },
+    {
+     "name": "armorkit/neck_skin.py",
+     "sha256": "50e31e50dc0706986ce7a7c22a6cbb174be23d12f3acd5a8cfaa894ff9eb4b6c",
+     "bytes": 6978
     }
    ],
    "resources": [
@@ -74759,7 +77178,7 @@
     },
     {
      "name": "pmo0_neck5010.plt",
-     "sha256": "52637c7be54fec4f53285e7cf07a4246a9a95e561b1064ea903d988855275c4b",
+     "sha256": "ebbbb8923b48c9bb3f2776b14164319b0d5c1885a357079faec0c5e64ba1d901",
      "bytes": 131096
     },
     {
@@ -74821,6 +77240,44 @@
      "name": "pmo0_shinr5010n.tga",
      "sha256": "e4174a2b117003404dcf827c4d324c072586d229c5e7dc5fb086db17c32b4fd0",
      "bytes": 786450
+    }
+   ],
+   "rebuilt": [
+    {
+     "date": "2026-12-23",
+     "reason": "the body's neck skin moved to the chest's shade (docs/phenomorpher/neck-tone.md); the piece itself is unchanged",
+     "bake": {
+      "sha256": "585e3f4b966aa5fe6f86f69171f06924e986fbf1e962d2333f8850ff580d19a9",
+      "materials": [],
+      "triangles": {
+       "chest": 6306,
+       "bicepl": 2014,
+       "bicepr": 2018,
+       "pelvis": 5250,
+       "legl": 2750,
+       "shinl": 2250,
+       "footl": 3460,
+       "legr": 2750,
+       "shinr": 2250,
+       "footr": 3460,
+       "belt": 812,
+       "neck": 776
+      }
+     },
+     "records": [
+      {
+       "name": "office-d4/ledger.json",
+       "sha256": "74aab130fba91463c15ac7b155b8106110bd61356b67331b85c41e247eb911a3",
+       "bytes": 44373
+      }
+     ],
+     "files": [
+      {
+       "name": "pmo0_neck5010.plt",
+       "sha256": "52637c7be54fec4f53285e7cf07a4246a9a95e561b1064ea903d988855275c4b",
+       "bytes": 131096
+      }
+     ]
     }
    ]
   },
@@ -74966,6 +77423,11 @@
      "name": "office-d4/ledger.json",
      "sha256": "74aab130fba91463c15ac7b155b8106110bd61356b67331b85c41e247eb911a3",
      "bytes": 44373
+    },
+    {
+     "name": "armorkit/neck_skin.py",
+     "sha256": "50e31e50dc0706986ce7a7c22a6cbb174be23d12f3acd5a8cfaa894ff9eb4b6c",
+     "bytes": 6978
     }
    ],
    "resources": [
@@ -75141,7 +77603,7 @@
     },
     {
      "name": "pmo2_neck5010.plt",
-     "sha256": "52637c7be54fec4f53285e7cf07a4246a9a95e561b1064ea903d988855275c4b",
+     "sha256": "ebbbb8923b48c9bb3f2776b14164319b0d5c1885a357079faec0c5e64ba1d901",
      "bytes": 131096
     },
     {
@@ -75203,6 +77665,44 @@
      "name": "pmo2_shinr5010n.tga",
      "sha256": "0a4bb8c9376352db906d43ce080118f982b2ff9f614f649c42fb5c52e5629f1c",
      "bytes": 786450
+    }
+   ],
+   "rebuilt": [
+    {
+     "date": "2026-12-23",
+     "reason": "the body's neck skin moved to the chest's shade (docs/phenomorpher/neck-tone.md); the piece itself is unchanged",
+     "bake": {
+      "sha256": "4c67f8a49badbdefd6d098bec3e4ffd36f30e17bcc5eb3a980b8c1da5b3b7108",
+      "materials": [],
+      "triangles": {
+       "chest": 6437,
+       "bicepl": 2014,
+       "bicepr": 2018,
+       "pelvis": 5250,
+       "legl": 2750,
+       "shinl": 2250,
+       "footl": 3460,
+       "legr": 2750,
+       "shinr": 2250,
+       "footr": 3460,
+       "belt": 812,
+       "neck": 776
+      }
+     },
+     "records": [
+      {
+       "name": "office-d4/ledger.json",
+       "sha256": "74aab130fba91463c15ac7b155b8106110bd61356b67331b85c41e247eb911a3",
+       "bytes": 44373
+      }
+     ],
+     "files": [
+      {
+       "name": "pmo2_neck5010.plt",
+       "sha256": "52637c7be54fec4f53285e7cf07a4246a9a95e561b1064ea903d988855275c4b",
+       "bytes": 131096
+      }
+     ]
     }
    ]
   },

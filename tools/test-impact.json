@@ -15,6 +15,7 @@
       "tools/armorkit/headgear.py",
       "tools/armorkit/lanyard.py",
       "tools/armorkit/measure.py",
+      "tools/armorkit/neck_skin.py",
       "tools/armorkit/poses.py",
       "tools/armorkit/prints.py",
       "tools/armorkit/publish.py",
@@ -161,6 +162,13 @@
       "tools/phenomorpher/phenomorpher/engine/__init__.py",
       "tools/phenomorpher/phenomorpher/engine/anim_library.py",
       "tools/phenomorpher/phenomorpher/engine/native_motion.py"
+    ],
+    "tools/armorkit/neck_skin.py": [
+      "tools/armorkit/bodyskin.py",
+      "tools/armorkit/export.py",
+      "tools/armorkit/headgear.py",
+      "tools/armorkit/publish.py",
+      "tools/armorkit/registry.py"
     ],
     "tools/armorkit/poses.py": [
       "tools/armorkit/blueprint.py",
@@ -400,6 +408,16 @@
       "tools/armorkit/seams.py",
       "tools/armorkit/test_bake.py",
       "tools/armorkit/test_split.py"
+    ],
+    "tools/armorkit/test_neck_skin.py": [
+      "tools/armorkit/bodyskin.py",
+      "tools/armorkit/export.py",
+      "tools/armorkit/headgear.py",
+      "tools/armorkit/lanyard.py",
+      "tools/armorkit/neck_skin.py",
+      "tools/armorkit/publish.py",
+      "tools/armorkit/registry.py",
+      "tools/armorkit/test_registry.py"
     ],
     "tools/armorkit/test_poses.py": [
       "tools/armorkit/blueprint.py",
@@ -7159,6 +7177,9 @@
       "srn_parts",
       "srn_robe"
     ],
+    "tools/armorkit/neck_skin.py": [
+      "srn_body"
+    ],
     "tools/armorkit/prints.py": [
       "srn_parts"
     ],
@@ -7182,6 +7203,12 @@
     "tools/armorkit/test_measure.py": [
       "srn_body",
       "srn_head"
+    ],
+    "tools/armorkit/test_neck_skin.py": [
+      "srn_body",
+      "srn_office",
+      "srn_parts",
+      "srn_vendor"
     ],
     "tools/armorkit/test_poses.py": [
       "srn_body"
@@ -7853,6 +7880,7 @@
     "tools/armorkit/test_joins.py",
     "tools/armorkit/test_lanyard.py",
     "tools/armorkit/test_measure.py",
+    "tools/armorkit/test_neck_skin.py",
     "tools/armorkit/test_poses.py",
     "tools/armorkit/test_publish.py",
     "tools/armorkit/test_recentre.py",

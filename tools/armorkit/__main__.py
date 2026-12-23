@@ -387,6 +387,13 @@ def command_logos(args):
         sys.exit(code)
 
 
+def command_neck_skin(args):
+    from . import neck_skin
+    code = neck_skin.command(args)
+    if code:
+        sys.exit(code)
+
+
 def command_prints(args):
     from . import publish
     code = publish.command_prints(args)
@@ -666,6 +673,13 @@ def main(argv=None):
     p.add_argument('--build', action='store_true', help='pack srn_parts, srn_robe (where it exists) and srn_2da once written (a trial: into its own output folder)')
     p.add_argument('--report', help='file to write the report to')
     p.set_defaults(handler=command_logos)
+    p = commands.add_parser('neck-skin', help="lay the bodies' present neck skin into the published neck pieces (neck_skin.refresh)")
+    p.add_argument('--reason', help='why the skin changed, kept in the handoff')
+    p.add_argument('--trial', help='scratch folder to write into, instead of the repository')
+    p.add_argument('--dry-run', action='store_true', help='print which pieces differ and write nothing; exits 1 when one does')
+    p.add_argument('--build', action='store_true', help='pack srn_parts, srn_robe, the outfit packs and srn_2da once written (a trial: into its own output folder)')
+    p.add_argument('--report', help='file to write the report to')
+    p.set_defaults(handler=command_neck_skin)
     p = commands.add_parser('chest-print', help="give a published chest the T-shirt print's badge, body by body (prints.run)")
     p.add_argument('output', help='folder: one folder per body is written in it')
     p.add_argument('--number', type=int, required=True, help='the published chest number')

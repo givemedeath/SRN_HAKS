@@ -37,8 +37,20 @@ the nape is gone. The Large bodies share the same neck textures and were not tou
 - `head_setup` refuses a workspace `bodySkinReferences` neck whose shade is not the published body's. Copy the new
   `srn_body` necks into existing head workspaces before the next batch.
 
-## Not changed here
+## Neck-slot pieces
 
-These published pieces for the neck slot carry their own copy of the old neck skin: `neck5010` (`srn_office`), `neck4020`
-(`srn_vendor`) and `neck2000` (`srn_parts`). While one is worn, the neck still shows the old, darker shade. Outfits are
-armorkit's to rebuild.
+Three published pieces carry their own copy of the neck skin in their tint texture: the badge lanyard (`neck2000`,
+`srn_parts`), the vendor's cap (`neck4020`, `srn_vendor`) and the office lanyard (`neck5010`, `srn_office`). The new skin was
+laid into them on 2026-12-23 with `python -m tools.armorkit neck-skin`: 42 files for 60 pieces, 119 to 145 on men and 99 to 128
+on women. The pieces' own texels, models and maps are unchanged. No other pack holds a copy of the old skin.
+
+After any later change to a `neck001.plt`, run that command again. `test_neck_skin.py` fails until it is run.
+
+A client run on 2026-12-23 showed a Human man and woman wearing each piece on a bare body: face, neck and chest have one tone.
+Rows: lanyard 2000, office lanyard 5010, cap 4020.
+
+![Man and woman wearing the three neck pieces](neck-tone/neck-pieces.jpg)
+
+**Still different:** in `srn_armor`, the female necks 002 to 007 name the body's `neck001` texture and follow by themselves. The
+male necks do not. 002, 003, 005 and 006 name the base game's own textures, whose skin is at 69 to 88 against the body's 145.
+004 names a base-game chest or forearm texture without skin.
