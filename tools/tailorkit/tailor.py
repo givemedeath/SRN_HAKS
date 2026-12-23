@@ -2758,8 +2758,8 @@ def belted(chest, trousers, bones, belt_top, ring, belted=BELTED):
 
 def laid_open(v, f, cloth, centre, waist, rounds=30):
     """`v` with the creases over the belt that fold so far a face of the `cloth` (flags of faces) looks inward laid open:
-    the game does not draw such a face, and the trousers showed through a dark spot there (the Large Troll male's back,
-    2026-12-22). Only those faces' points move, each toward the middle of its neighbours, and none at the line itself."""
+    the game does not draw such a face, and the trousers would show through it (0.0007 m2 of them on the Large Troll male,
+    2026-12-22; the dark spot on his back was a hole beside them, `torn`). Only those faces' points move, each toward the middle of its neighbours, and none at the line itself."""
     from . import waist as gate
     place = mesh_ops.weld_ids(v, split.WELD)
     first = np.zeros(int(place.max()) + 1, int)
@@ -2862,8 +2862,10 @@ def held_to_contract(parts, bones, body, contract, tier=None, joints=None):
                         continue
                     part = parts[token]
                     mine = np.asarray(part['f'])[~worn[token]['added']]
-                    own = np.unique(mine)
                     v = np.array(part['v'], float)
+                    place = mesh_ops.weld_ids(v, split.WELD)
+                    own = np.flatnonzero(np.isin(place, place[mine]))  # every copy of a point: one that only the hidden
+                    # closing had stayed behind, and the part tore open there, up to 3.3 cm (the legs, 2026-12-23)
                     u, w = seams.frame(normal)
                     rel = v[own] - point
                     height = rel @ normal
@@ -2875,9 +2877,11 @@ def held_to_contract(parts, bones, body, contract, tier=None, joints=None):
                     if role == 'over':  # and a point past that band of a face the section is read through: left where
                         # it was, a tall face's section hardly moved, and its points in the band were moved on round
                         # after round (a Troll's flank, its hem evened across 5 cm faces: 22 cm out and still 0.6 cm
-                        # inside the envelope, pmg2, 2026-12-17)
+                        # inside the envelope, pmg2, 2026-12-17). Read by place: of a point on a texture seam one copy
+                        # was in such a face and the other not, and the shirt tore open between them, up to 2.6 cm (the
+                        # dark spot on the Large Troll male's back, client, 2026-12-23)
                         side_of = ((v - at) @ normal)[mine] > 0
-                        through = np.isin(own, mine[side_of.any(axis=1) & ~side_of.all(axis=1)])
+                        through = np.isin(place[own], place[mine[side_of.any(axis=1) & ~side_of.all(axis=1)]])
                         weight[through & (np.abs(height) > PLATEAU + HELD[1])] = 1.0
                     scale = np.where(radius > 1e-6, np.maximum(radius + weight * delta, 0.0) / np.maximum(radius, 1e-6), 1.0)
                     v[own] = point + height[:, None] * normal + (flat * scale[:, None]) @ np.stack([u, w])
@@ -2893,6 +2897,25 @@ def held_to_contract(parts, bones, body, contract, tier=None, joints=None):
 ISLAND = 12  # faces: fewer than this of one kind, cut off from the rest of their kind, are a hem line's stray patch
 TIDY = (12, 0.5, 0.014)  # rounds a hem line is evened along itself, how much of its move the faces beside it follow, and
 # metres the dome under it is drawn in from the line toward its own middle: the part under it then comes out at the line
+
+
+TORN = 0.0005  # metres the copies of one point, on either side of a texture seam, may come apart
+
+
+def torn(parts, places):
+    """Per part whose surface came apart, how far in metres at the most: `places`, the parts' points by place when they were
+    made (`mesh_ops.weld_ids`), against where the copies of each point are now. A step that moves one copy and not the
+    other tears the part open along its texture seam, and what is under it shows (client, 2026-12-22 and 12-23)."""
+    out = {}
+    for token, place in places.items():
+        v = np.asarray(parts[token]['v'], float)[:len(place)]
+        low, high = np.full((int(place.max()) + 1, 3), np.inf), np.full((int(place.max()) + 1, 3), -np.inf)
+        np.minimum.at(low, place, v)
+        np.maximum.at(high, place, v)
+        apart = float(np.linalg.norm(high - low, axis=1).max())
+        if apart > TORN:
+            out[token] = round(apart, 4)
+    return out
 
 
 UNDER = (0.03, 10, 0.15)  # metres past a joint's plane, inside the part over it, a cap's stray points are drawn toward; the
@@ -2920,7 +2943,13 @@ def drawn_under(part, over, point, normal):
         middle = (low + high) / 2
         inside = wound(v[stray] + middle[:, None] * way, over_v, over_f) > 0.5
         low, high = np.where(inside, low, middle), np.where(inside, middle, high)
-    v[stray] += np.minimum(high + UNDER[2], 1.0)[:, None] * way
+    move = np.zeros_like(v)
+    move[stray] = np.minimum(high + UNDER[2], 1.0)[:, None] * way
+    place = mesh_ops.weld_ids(v, split.WELD)
+    one = np.full(int(place.max()) + 1, -1)
+    one[place[stray]] = stray
+    copies = np.flatnonzero(one[place] >= 0)  # every copy of a point goes, or the leg stands open there (2026-12-23)
+    v[copies] += move[one[place[copies]]]
     part['v'] = v
     return int(len(stray))
 
@@ -3129,6 +3158,7 @@ def run(output, body_pack, body_textures, number, xatlas, *, body='pmh0', game=N
         sleeves, arm_notes = arms(bones, skin, own, contract, body, dict(parts), sleeve_from=garments['forearms']['from'])
         parts.update(sleeves)
         notes.update(arm_notes)
+    places = {token: mesh_ops.weld_ids(part['v'], split.WELD) for token, part in parts.items()}
     if blender is not None:  # the shirt, its sleeves and the trouser legs fall as cloth, before what is worn over them is made
         leg_notes['draped'] = draped_parts(blender, parts, bones, skin, rolled=shirt_cut['sleeve']['end'] == 'rolled')
     notes.update(leg_notes)
@@ -3241,6 +3271,7 @@ def run(output, body_pack, body_textures, number, xatlas, *, body='pmh0', game=N
         if count > ACCESSORY_BUDGET:
             failures.append(f'{name}: {count} triangles, over the budget of {ACCESSORY_BUDGET}')
     failures += [f'{names["neck"]}: {reason}' for reason in cap_failures]
+    failures += [f'{names[token]}: torn open {apart * 1000:.1f} mm along a texture seam' for token, apart in torn(parts, places).items()]
     if notes.get('belted'):  # a shirt ended at its belt: what shows between the two once the wearer moves
         from . import waist
         cloth = (parts['chest']['v'], parts['chest']['f'])

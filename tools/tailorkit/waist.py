@@ -23,7 +23,10 @@ POKED = 0.002  # and of the shirt's hidden end through the belt: the tail that h
 
 UNDER = 0.002  # metres the shirt's cloth may end under the belt's top edge: a fold of it hung 15 mm in front of the belt (client, 2026-12-22)
 OPEN = (0.012, 0.12)  # metres over the waist's joint the cloth is read for faces that look inward
-OVERTURNED = 0.00015  # square metres of them: the spot seen in the client was 0.0007, creases that did not show under 0.0001
+ROUND, DOWNS = 36, (0.0, 10.0, 25.0)  # directions round the wearer, and degrees down, the shirt is read from for faces seen from behind
+UNDRAWN = 0.00005  # square metres of them in one view: the hole seen in the client read 0.0004, a whole shirt's armhole slivers up to 0.00002
+INSIDE = np.array([[4, 1, 1], [1, 4, 1], [1, 1, 4], [1, 3, 3], [3, 1, 3], [3, 3, 1], [2, 2, 2]]) / np.array([[6], [6], [6], [7], [7], [7], [6]])  # points of a face that are read
+OVERTURNED = 0.00015  # square metres of them: the Large Troll male's shirt read 0.0007 before its creases were laid open, creases that did not show under 0.0001
 
 
 def moves():
@@ -135,14 +138,65 @@ def overturned(vertices, faces, cloth, centre, joint):
     return np.asarray(cloth, bool) & (over > OPEN[0]) & (over < OPEN[1]) & (area > 1e-9) & ((normal[:, :2] * out).sum(axis=1) < 0), area
 
 
+def undrawn(vertices, faces, cloth, centre, joint):
+    """Per face, the square metres of it that some view of `ROUND` by `DOWNS` sees from behind with nothing drawn in front,
+    and the most all of the `cloth` shows so in one view, in `OPEN` over the waist's `joint`. A surface that does not pass
+    through itself and has no hole never does; else a slit shows, though no face need look inward (`overturned`): the dark
+    spot on the Large Troll male's back was a hole torn along a texture seam, and `overturned` missed it (2026-12-23)."""
+    corners = np.asarray(vertices, float)[np.asarray(faces, int)]
+    normal = np.cross(corners[:, 1] - corners[:, 0], corners[:, 2] - corners[:, 0])
+    middle = corners.mean(axis=1)
+    out = (middle - np.asarray(centre, float))[:, :2]
+    out /= np.maximum(np.linalg.norm(out, axis=1), 1e-9)[:, None]
+    over = middle[:, 2] - float(np.asarray(joint, float)[2])
+    mine = np.asarray(cloth, bool) & (over > OPEN[0]) & (over < OPEN[1])
+    near = (over > OPEN[0] - 0.05) & (over < OPEN[1] + 0.1)
+    per, most = np.zeros(len(corners)), 0.0
+    for turn in 2 * np.pi * np.arange(ROUND) / ROUND:
+        across, ahead = np.array([np.cos(turn), -np.sin(turn), 0.0]), np.array([np.sin(turn), np.cos(turn), 0.0])
+        side = out @ ahead[:2] > 0.2
+        for down in np.radians(DOWNS):
+            view = np.cos(down) * ahead + [0.0, 0.0, np.sin(down)]
+            axes = np.stack([across, np.cross(view, across), view], axis=1)
+            behind = np.flatnonzero(mine & side & (normal @ view < 0))
+            if not len(behind):
+                continue
+            drawn = corners[near & side & (normal @ view > 0)] @ axes
+            shows = (1 - _covered(np.einsum('ij,njk->nik', INSIDE, corners[behind]) @ axes, drawn).mean(axis=1)) * -(normal[behind] @ view) / 2
+            per[behind] = np.maximum(per[behind], shows)
+            most = max(most, float(shows.sum()))
+    return per, most
+
+
+def _covered(points, drawn, clear=0.0002):
+    """Which `points` (faces x points of each) have one of the `drawn` triangles before them, both as (across, up, toward
+    the camera)."""
+    out = np.zeros(points.shape[:2], bool)
+    low, high = drawn.min(axis=1), drawn.max(axis=1)
+    least, most = points.min(axis=1)[:, None], points.max(axis=1)[:, None]
+    face, by = np.nonzero(((low[None, :, :2] <= most[..., :2]) & (high[None, :, :2] >= least[..., :2])).all(axis=2) & (high[None, :, 2] > least[..., 2]))
+    a, b, c = drawn[by].transpose(1, 0, 2)
+    double = (b[:, 0] - a[:, 0]) * (c[:, 1] - a[:, 1]) - (b[:, 1] - a[:, 1]) * (c[:, 0] - a[:, 0])
+    good = np.abs(double) > 1e-12
+    face, a, b, c, double = face[good], a[good], b[good], c[good], double[good]
+    for k in range(points.shape[1]):
+        x, y, z = points[face, k].T
+        q = ((b[:, 0] - x) * (c[:, 1] - y) - (b[:, 1] - y) * (c[:, 0] - x)) / double
+        r = ((c[:, 0] - x) * (a[:, 1] - y) - (c[:, 1] - y) * (a[:, 0] - x)) / double
+        s = 1 - q - r
+        out[face[(q >= 0) & (r >= 0) & (s >= 0) & (q * a[:, 2] + r * b[:, 2] + s * c[:, 2] > z + clear)], k] = True
+    return out
+
+
 def edge(chest, cloth, bones, belt_top, joint):
     """{'under': metres the `cloth` (flags of the `chest`'s faces) hangs under the belt's top edge at the most, 'overturned':
-    square metres of it over the belt that look inward}."""
+    square metres of it over the belt that look inward, 'undrawn': square metres seen from behind in one view at the most}."""
     vertices, faces, cloth = np.asarray(chest[0], float), np.asarray(chest[1], int), np.asarray(cloth, bool)
     centre = np.asarray(bones['belt_g'], float)[:3, 3]
     height = vertices[np.unique(faces[cloth])][:, 2]
     turned, area = overturned(vertices, faces, cloth, centre, joint)
-    return {'under': round(max(float(belt_top - height.min()), 0.0), 5), 'overturned': round(float(area[turned].sum()), 7)}
+    return {'under': round(max(float(belt_top - height.min()), 0.0), 5), 'overturned': round(float(area[turned].sum()), 7),
+            'undrawn': round(undrawn(vertices, faces, cloth, centre, joint)[1], 7)}
 
 
 def failures(bare, poke=None, line=None):
@@ -156,4 +210,6 @@ def failures(bare, poke=None, line=None):
         out.append(f"the shirt hangs {line['under'] * 1000:.1f} mm under the belt's top edge, over {UNDER * 1000:.0f}")
     if line and line['overturned'] > OVERTURNED:
         out.append(f"{line['overturned'] * 1e6:.0f} mm2 of the shirt over the belt look inward and are not drawn, over {OVERTURNED * 1e6:.0f}")
+    if line and line['undrawn'] > UNDRAWN:
+        out.append(f"{line['undrawn'] * 1e6:.0f} mm2 of the shirt over the belt are seen from behind, where it is not drawn, over {UNDRAWN * 1e6:.0f}")
     return out

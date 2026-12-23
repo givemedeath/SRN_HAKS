@@ -122,18 +122,29 @@ The sections above stay as planned. Where they differ from this one, this one ho
   (`TAIL`) inside the trousers, and the trousers' run into the shirt is let in behind the belt (`let_in`).
 * **D3 gate.** `waist.bared` leans the chest 12 degrees in eight directions and turns it 15 either way, and reads how much
   trouser shows over the belt. Limit 4 mm on the average all round. The trial that opened the gap read 5.7 to 15.6 mm;
-  the ten bodies now read 0 to 1.0 mm, and `pmg2` 3.6. A measure of a rigid outfit standing straight says nothing about
+  the ten bodies now read 0.5 to 2.7 mm, and `pmg2` 3.7. A measure of a rigid outfit standing straight says nothing about
   what shows in motion.
 * **The tail then came out through the belt** at the hip of every Large female standing (worst on `pfg2`), and by up to
   76 mm in a walk: the gate read the trousers only. A waist is not round, and with the chest turned its wide side swings
   into a narrow one. The tail is now shorter, leans in more, and lies inside the trousers' narrowest line within 9 degrees
   either way. `waist.poked` reads it in the same moves as `bared`; limit 2 mm. The first tail read 0.6 to 12 mm (over the limit
-  on all but one of the bodies read), this one 0.2 to 1.4.
+  on all but one of the bodies read), this one 0.1 to 0.3, and 1.4 on
+  `pmg2`.
 * **Two spots at the waist seen in the retaken pictures.** On `pmd2` a fold of the shirt's hem hung 15 mm in front of the
   belt at the right hip: where the line doubles back, `belted` read its height between the fold's two ends. It now takes the
   lowest, and no cloth at the waist ends under the belt's top edge. On `pmg2` a crease over the belt behind folded so far
-  that one of its faces looked inward, which the game does not draw, and the trousers showed through (there before this work
-  too). `laid_open` opens such creases. `waist.edge` reads both on the finished outfit; limits 2 mm and 150 mm2.
+  that one of its faces looked inward, which the game does not draw; `laid_open` opens such creases. `waist.edge` reads
+  both on the finished outfit; limits 2 mm and 150 mm2. The ten bodies read 0 for the fold, and 0 for the crease but for
+  35 mm2 on `pmd2`.
+* **The dark spot on `pmg2`'s back was a hole** (client, 2026-12-23): opening the crease beside it left it as it was. Two
+  steps moved one copy of a point on a texture seam and not the other, `held_to_contract` and `drawn_under`, and the part
+  tore open between them: over the belt in plain sight on `pmg2`, behind the belt on every other tucked shirt, and up to
+  33 mm at the ends of the trouser legs, under the hems. The published kit does the same. Both steps now move every copy.
+  `torn` refuses an outfit whose copies came apart, and `waist.undrawn` one whose inside is seen from any side (limit
+  50 mm2; that hole read 400, the ten bodies now 0 to 21).
+* **The Fit bodies change, the street vendor too.** The kit as it was before this work (`79e015e69`) still builds the coat
+  baseline byte for byte, so every difference is these corrections': on the vendor the evened neckline (4 to 5 mm on the
+  males, up to 17 at the nape of `pfh0`), his apron after it, and the torn points of his legs (2.5 mm).
 * **The belly may hang over the belt on Large bodies** (user, 2026-12-22). No front belt cover gate, then: on `pmo2` and
   `pmg2` the belly hides the belt from a camera at eye level, though no cloth lies over it.
 * **D4 was mostly the cross-back straps.** Their ends stood up to 12 mm off the shirt under the waistband and propped it
