@@ -1,0 +1,9 @@
+{
+  "set": "aztechnology-compound",
+  "prefix": "aztech",
+  "props": {
+    "ruined-sign": {
+      "triangles": 8000
+    }
+  }
+}

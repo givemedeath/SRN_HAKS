@@ -10,6 +10,7 @@
     "building-rear": {"kind": "building", "subject": "rear service elevation of an adobe-toned broadcast studio", "box": [920, 315, 1261, 502]},
     "reception-desk": {"kind": "prop", "type": "reception-desk", "variant": "Branding: adobe desk with stepped patterns and the NABS emblem.", "subject": "adobe reception desk with a backlit emblem wall", "box": [9, 629, 275, 799]},
     "anchor-desk": {"kind": "prop", "type": "anchor-desk", "subject": "news anchor desk in front of a world-map video wall", "box": [275, 636, 524, 796]},
+    "video-wall": {"kind": "prop", "type": "video-wall", "subject": "wide video wall showing a world map", "box": [275, 636, 524, 750], "notes": "The wall behind the anchor desk, without the desk."},
     "broadcast-camera": {"kind": "prop", "type": "studio-camera", "same": "horizon-studio/studio-camera", "subject": "broadcast camera on a tripod", "box": [539, 635, 645, 791]},
     "light-rig": {"kind": "prop", "type": "light-rig", "variant": "Single barn-door panel light on a stand with a ballast.", "subject": "single studio panel light on a stand", "box": [664, 608, 777, 789]},
     "editing-console": {"kind": "prop", "type": "console-desk", "same": "ares-depot/surveillance-console", "subject": "video editing console of four screens with a chair", "box": [795, 638, 1012, 790]},

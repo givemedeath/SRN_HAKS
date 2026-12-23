@@ -1,0 +1,8 @@
+renderhint NormalAndSpecMapped
+
+texture0 ek_bk_mfutilit
+texture1 ek_bk_mfutilit_n
+texture2 ek_bk_mfutilit_s
+texture3 ek_bk_mfutilit_r
+texture4 null
+texture5 ek_bk_mfutilit_i

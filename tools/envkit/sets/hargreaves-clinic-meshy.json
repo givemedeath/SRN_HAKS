@@ -1,0 +1,12 @@
+{
+  "set": "hargreaves-clinic",
+  "prefix": "hargreaves",
+  "props": {
+    "treatment-chair": {
+      "triangles": 10000
+    },
+    "wheelchair": {
+      "triangles": 10000
+    }
+  }
+}
