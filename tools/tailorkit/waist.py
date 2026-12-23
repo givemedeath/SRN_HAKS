@@ -1,4 +1,4 @@
-"""How much of the trousers comes out over a dress belt when the wearer moves.
+"""How much of the trousers comes out over a dress belt, and of the shirt through it, when the wearer moves.
 
 A tucked shirt is one rigid part and the trousers another, and the game turns and bends the one against the other in
 every animation, standing at ease included. Read with the wearer standing straight, a shirt that ended at its belt
@@ -17,7 +17,9 @@ COLUMNS = 90  # directions round the waist, each read in `ROW` metres of height
 ROW = 0.004
 REACH = (0.15, 0.30)  # metres under and over the belt's top edge that are read
 SPACING = 0.002  # metres between the points a surface is read at
+THROUGH = 0.0005  # metres a surface stands out past another before it is taken to have come through it
 LIMIT = 0.004  # metres of trousers over the belt, on the average all round, at the most
+POKED = 0.002  # and of the shirt's hidden end through the belt: the tail that hung out at the women's hips read 2.7 to 12 mm (client, 2026-12-22)
 
 
 def moves():
@@ -67,24 +69,34 @@ def _seen(points, normals, centre, belt_top, edge=None):
     return out
 
 
-def bared(chest, trousers, belt, bones, belt_top, joint):
-    """How many metres of `trousers` show over the top edge of `belt` (each (vertices, faces)), at the height `belt_top`,
-    on the average all round, by `moves` of the `chest` about the waist's `joint`."""
-    centre, joint = np.asarray(bones['belt_g'], float)[:3, 3], np.asarray(joint, float)
+def _near(mesh, belt_top):
+    v, f = np.asarray(mesh[0], float), np.asarray(mesh[1], int)
+    z = v[f][:, :, 2] - belt_top
+    return _points(v, f[(z.max(axis=1) > -REACH[0]) & (z.min(axis=1) < REACH[1])])
 
-    def near(mesh):
-        v, f = np.asarray(mesh[0], float), np.asarray(mesh[1], int)
-        z = v[f][:, :, 2] - belt_top
-        return _points(v, f[(z.max(axis=1) > -REACH[0]) & (z.min(axis=1) < REACH[1])])
-    legs, strap, (cloth, facing) = near(trousers), near(belt), near(chest)
-    require(len(strap[0]) and len(legs[0]) and len(cloth), 'No belt, trousers or shirt at the belt')
+
+def _at_rest(trousers, belt, bones, belt_top):
+    """What of the hips' own is seen round the belt: (the belt's middle, how far out it stands per direction, the
+    trousers' and the belt's `_seen`, which rows lie over the belt's top edge)."""
+    centre = np.asarray(bones['belt_g'], float)[:3, 3]
+    legs, strap = _near(trousers, belt_top), _near(belt, belt_top)
+    require(len(strap[0]) and len(legs[0]), 'No belt or trousers at the belt')
     rel = strap[0] - centre
     column = (np.arctan2(rel[:, 0], rel[:, 1]) % (2 * np.pi) / (2 * np.pi) * COLUMNS).astype(int) % COLUMNS
     edge = np.full(COLUMNS, -np.inf)
     np.maximum.at(edge, column, np.hypot(rel[:, 0], rel[:, 1]))
     edge = np.where(np.isfinite(edge), edge, np.median(edge[np.isfinite(edge)]))
     under, over = (_seen(*one, centre, belt_top, edge) for one in (legs, strap))
-    above = np.arange(under.shape[1]) >= int(round(REACH[0] / ROW))
+    return centre, edge, under, over, np.arange(under.shape[1]) >= int(round(REACH[0] / ROW))
+
+
+def bared(chest, trousers, belt, bones, belt_top, joint):
+    """How many metres of `trousers` show over the top edge of `belt` (each (vertices, faces)), at the height `belt_top`,
+    on the average all round, by `moves` of the `chest` about the waist's `joint`."""
+    joint = np.asarray(joint, float)
+    centre, edge, under, over, above = _at_rest(trousers, belt, bones, belt_top)
+    cloth, facing = _near(chest, belt_top)
+    require(len(cloth), 'No shirt at the belt')
     out = {}
     for name, turn in moves().items():
         shirt = _seen((cloth - joint) @ turn.T + joint, facing @ turn.T, centre, belt_top, edge)
@@ -92,7 +104,26 @@ def bared(chest, trousers, belt, bones, belt_top, joint):
     return out
 
 
-def failures(measured, limit=LIMIT):
-    """Why an outfit's `bared` does not pass."""
-    worst = max(measured, key=measured.get)
-    return [f'{measured[worst] * 1000:.1f} mm of the trousers show over the belt with the chest at "{worst}", over {limit * 1000:.0f}'] if measured[worst] > limit else []
+def poked(chest, hidden, trousers, belt, bones, belt_top, joint):
+    """How many metres of what the shirt hides behind its belt (`hidden`, flags of the `chest`'s faces) come out through
+    the belt or the trousers under the belt's top edge, on the average all round, by `moves` of the chest, as `bared`."""
+    joint, hidden = np.asarray(joint, float), np.asarray(hidden, bool)
+    centre, edge, under, over, above = _at_rest(trousers, belt, bones, belt_top)
+    faces = np.asarray(chest[1], int)
+    tail, cloth = _near((chest[0], faces[hidden]), belt_top), _near((chest[0], faces[~hidden]), belt_top)
+    before = np.maximum(under, over)
+    out = {}
+    for name, turn in moves().items():
+        came, shirt = (_seen((points - joint) @ turn.T + joint, facing @ turn.T, centre, belt_top, edge) for points, facing in (tail, cloth))
+        out[name] = round(float(((came > before + THROUGH) & (came > shirt) & np.isfinite(before) & ~above).sum(axis=1).mean() * ROW), 5)
+    return out
+
+
+def failures(bare, poke=None):
+    """Why an outfit's `bared`, and `poked` if read, do not pass."""
+    out = []
+    for measured, limit, what in ((bare, LIMIT, 'of the trousers show over the belt'), (poke or {}, POKED, "of the shirt's hidden end come out through the belt")):
+        if measured and max(measured.values()) > limit:
+            worst = max(measured, key=measured.get)
+            out.append(f'{measured[worst] * 1000:.1f} mm {what} with the chest at "{worst}", over {limit * 1000:.0f}')
+    return out

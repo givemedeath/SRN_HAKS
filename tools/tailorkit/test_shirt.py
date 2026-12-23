@@ -358,6 +358,22 @@ class BeltedTest(unittest.TestCase):
         self.assertAlmostEqual(now['v'][hidden, 2].min(), 0.93, places=3)
         self.assertEqual([len(loop) for loop in tailor.loops(now['v'], now['f'])], [48])  # open at its top alone, as it was
 
+    def test_a_tail_lies_inside_the_trousers_narrowest_side_within_the_turn(self):
+        from tools.armorkit.test_lanyard import cylinder
+        v, f = cylinder((0.0, 0.0), 0.14, 0.7, 1.05, around=96)
+        turn = np.arctan2(v[:, 0], v[:, 1])
+        v[:, :2] *= (1 + 0.08 * np.cos(4 * turn))[:, None]  # a waist of four corners
+        now = self.shirt()
+        with mock.patch.object(tailor.seams, 'plane', return_value=(self.WAIST, np.array([0.0, 0.0, 1.0]))):
+            tailor.belted(now, (v, f), self.BONES, self.TOP, np.full(16, 0.13))
+        hidden = np.setdiff1d(now['f'][now['role'] != SHELL], self.line(now))
+        p = now['v'][hidden]
+        p = p[(p[:, 2] < self.TOP - 0.002) & (p[:, 2] > self.TOP - 0.028)]
+        self.assertGreater(len(p), 20)
+        for turned in np.radians((-8, 0, 8)):
+            at = np.arctan2(p[:, 0], p[:, 1]) + turned
+            self.assertLess((np.hypot(p[:, 0], p[:, 1]) - 0.14 * (1 + 0.08 * np.cos(4 * at))).max(), 0.0)
+
     def test_a_shirt_that_ends_over_the_belt_is_left(self):
         was, now = self.shirt(dip=0.0), self.shirt(dip=0.0)
         self.assertEqual(self.belted(now), 0.0)
@@ -395,6 +411,17 @@ class BeltedTest(unittest.TestCase):
         now = waist.bared((shirt['v'], shirt['f']), (trousers['v'], f), belt, self.BONES, self.TOP, self.WAIST)
         self.assertTrue(waist.failures(full), full)  # told of standing full under the shirt
         self.assertEqual(waist.failures(now), [], now)
+        flags = shirt['role'] == tailor.ROLES.index('dome')
+        poked = waist.poked((shirt['v'], shirt['f']), flags, (trousers['v'], f), belt, self.BONES, self.TOP, self.WAIST)
+        self.assertEqual(waist.failures(now, poked), [], poked)
+        out = shirt['v'].copy()  # a tail that hangs out at one hip
+        hip = np.setdiff1d(shirt['f'][flags], self.line(shirt))
+        hip = hip[(out[hip, 0] > 0.05) & (out[hip, 2] > self.TOP - 0.04)]
+        self.assertGreater(len(hip), 5)
+        out[hip, :2] *= 0.155 / np.hypot(*out[hip, :2].T)[:, None]
+        out[hip, 2] -= 0.02
+        poked = waist.poked((out, shirt['f']), flags, (trousers['v'], f), belt, self.BONES, self.TOP, self.WAIST)
+        self.assertIn("hidden end", waist.failures(now, poked)[0])
         below = v[:, 2] < self.TOP - tailor.LET_IN[0] - 1e-9
         np.testing.assert_array_equal(trousers['v'][below], v[below])
         np.testing.assert_array_equal(trousers['v'][:, 2], v[:, 2])  # as far up into the shirt as they ran

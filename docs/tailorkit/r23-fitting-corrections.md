@@ -124,6 +124,11 @@ The sections above stay as planned. Where they differ from this one, this one ho
   trouser shows over the belt. Limit 4 mm on the average all round. The trial that opened the gap read 5.7 to 15.6 mm;
   the ten bodies now read 0 to 1.0 mm, and `pmg2` 3.6. A measure of a rigid outfit standing straight says nothing about
   what shows in motion.
+* **The tail then came out through the belt** at the hip of every Large female standing (worst on `pfg2`), and by up to
+  76 mm in a walk: the gate read the trousers only. A waist is not round, and with the chest turned its wide side swings
+  into a narrow one. The tail is now shorter, leans in more, and lies inside the trousers' narrowest line within 9 degrees
+  either way. `waist.poked` reads it in the same moves as `bared`; limit 2 mm. The first tail read 0.6 to 12 mm (over the limit
+  on all but one of the bodies read), this one 0.2 to 1.4.
 * **The belly may hang over the belt on Large bodies** (user, 2026-12-22). No front belt cover gate, then: on `pmo2` and
   `pmg2` the belly hides the belt from a camera at eye level, though no cloth lies over it.
 * **D4 was mostly the cross-back straps.** Their ends stood up to 12 mm off the shirt under the waistband and propped it

@@ -2604,8 +2604,9 @@ BELTED = (0.002, 0.10, 0.004, 0.012, 72)  # a tucked shirt over a dress belt (`b
 UNDERCUT = (0.004, 0.012)  # metres over the waist's joint from where such a shirt rounds in to its belt, as far in as down, and what it keeps off the trousers
 
 
-TAIL = (0.05, 0.03, 0.3)  # metres such a shirt's hidden end hangs down inside its trousers, as a shirt's tail, before it closes; over
-# which it then does; and how much farther in it lies per metre down, or it came out through them under the belt in a walk
+TAIL = (0.03, 0.03, 0.4, np.radians(9))  # metres such a shirt's hidden end hangs down inside its trousers, as a shirt's tail, before it
+# closes; over which it then does; how much farther in it lies per metre down; and how far it may turn in them. Longer and
+# straighter (0.05, 0.03, 0.3, not turned) it came out through the belt at the hip of every Large female standing and walking (client, 2026-12-22)
 TUCKED_ROUND = 0.19  # metres out the trousers stand at the belt that `TAIL` and `LET_IN` are given for, the Large Human male's:
 # an edge farther out rises by as much more in the same bend, so both grow with a wider waist (the Troll's, by 1.6)
 
@@ -2734,7 +2735,11 @@ def belted(chest, trousers, bones, belt_top, ring, belted=BELTED):
     # and it hangs straight a while before it closes: closing at once, as the body does, it left the trousers to be seen
     # over the belt wherever the chest turned or bent against the hips (the client, 2026-12-22)
     hung = (here + up)[ids] - moved[ids, 2]
-    inside = wall(a[ids], np.minimum(moved[ids, 2], belt_top)) - behind - TAIL[2] * np.maximum(hung, 0.0)
+    # inside the trousers where they are narrowest within the turn: no waist is round, and turned, its wide side came out
+    # through the belt at the hip
+    ways_round = np.linspace(-TAIL[3], TAIL[3], 7)
+    room = np.min([wall((a[ids] + turned) % (2 * np.pi), np.minimum(moved[ids, 2], belt_top)) for turned in ways_round], axis=0)
+    inside = room - behind - TAIL[2] * np.maximum(hung, 0.0)
     radius = np.hypot(moved[ids, 0] - centre[0], moved[ids, 1] - centre[1])
     size = max(1.0, float(wall(turns, np.full(columns, belt_top)).max()) / TUCKED_ROUND)
     t = np.clip((TAIL[0] + TAIL[1] - hung / size) / TAIL[1], 0.0, 1.0) * (hung > 0)
@@ -3206,9 +3211,12 @@ def run(output, body_pack, body_textures, number, xatlas, *, body='pmh0', game=N
     failures += [f'{names["neck"]}: {reason}' for reason in cap_failures]
     if notes.get('belted'):  # a shirt ended at its belt: what shows between the two once the wearer moves
         from . import waist
-        notes['bared'] = waist.bared((parts['chest']['v'], parts['chest']['f']), joined([(parts[t]['v'], parts[t]['f']) for t in ('pelvis', 'legl', 'legr')]), (belt_v, belt_f),
-                                     bones, float(np.asarray(bones['belt_g'], float)[2, 3]) - utility.DRESS_DROP + STRAP[0] / 2, seams.plane(bones, 'waist')[0])
-        failures += [f'{names["chest"]}: {reason}' for reason in waist.failures(notes['bared'])]
+        cloth = (parts['chest']['v'], parts['chest']['f'])
+        hips = (joined([(parts[t]['v'], parts[t]['f']) for t in ('pelvis', 'legl', 'legr')]), (belt_v, belt_f), bones,
+                float(np.asarray(bones['belt_g'], float)[2, 3]) - utility.DRESS_DROP + STRAP[0] / 2, seams.plane(bones, 'waist')[0])
+        notes['bared'] = waist.bared(cloth, *hips)
+        notes['poked'] = waist.poked(cloth, np.asarray(parts['chest']['role']) == ROLES.index('dome'), *hips)
+        failures += [f'{names["chest"]}: {reason}' for reason in waist.failures(notes['bared'], notes['poked'])]
     skins = ((names['belt'],) if 'belt' in names else ()) + ((names['neck'],) if 'neck' in names else ()) + tuple(v['model'] for v in variants.values())
     failures += [f'{name}: {pack} holds a model of that name' for name in skins for pack in packs if (Path(pack) / (name + '.mdl')).exists()]
     from tools.armorkit import robe
