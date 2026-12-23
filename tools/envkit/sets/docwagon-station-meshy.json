@@ -1,0 +1,9 @@
+{
+  "set": "docwagon-station",
+  "prefix": "docwagon",
+  "props": {
+    "trauma-cart": {
+      "triangles": 10000
+    }
+  }
+}

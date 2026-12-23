@@ -24,7 +24,7 @@ from pathlib import Path
 from . import require
 
 CLI = ('npm', 'exec', '--yes', '--package=meshy-cli@0.4.0', '--', 'meshy')
-PRICES = {'prop': 15, 'building': 30, 'remesh': 5}  # docs.meshy.ai/en/api/pricing, read 2026-11-10
+PRICES = {'prop': 20, 'building': 30, 'remesh': 5}  # a prop's as charged 2026-12-22 (15 until then); the others docs.meshy.ai/en/api/pricing, read 2026-11-10
 RESOURCE = {'prop': 'image-to-3d', 'building': 'multi-image-to-3d', 'remesh': 'remesh'}
 BOUNDED = {'prop', 'remesh'}  # the operations whose result has a triangle target
 MAX_TRIANGLES = 100000

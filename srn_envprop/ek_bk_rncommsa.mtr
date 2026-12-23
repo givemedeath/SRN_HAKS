@@ -1,0 +1,8 @@
+renderhint NormalAndSpecMapped
+
+texture0 ek_bk_rncommsa
+texture1 ek_bk_rncommsa_n
+texture2 ek_bk_rncommsa_s
+texture3 ek_bk_rncommsa_r
+texture4 null
+texture5 null

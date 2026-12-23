@@ -7,6 +7,9 @@
     },
     "shop-counter": {
       "triangles": 6000
+    },
+    "statue-pedestal": {
+      "triangles": 8000
     }
   }
 }

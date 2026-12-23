@@ -41,9 +41,10 @@ MEASURED = ('lit', 'paint', 'recolour', 'decal', 'press', 'board', 'copy', 'smoo
 FILL_NEAR, FILL_WELD, FILL_MOST = 0.1, 0.002, 64  # metres from a stated point to a hole's rim; how near two corners are one place; a hole's most corners
 STEP_RISE, RAIL_HEIGHT, POST_EVERY = 0.19, 0.95, 1.2  # metres: a built stair's most rise a step, its handrail's height over the nosings, posts at most this far apart
 STAIR_STEEPEST = 1.2  # a built stair flight's most rise over its run (about 50 degrees): steeper, it is a ladder
+DISH, DISH_ROUND, DISH_RINGS = 0.01, 40, 8  # metres a built dish is thick, its corners round and its rings from middle to rim
 COIL, COIL_SIDES = 0.03, 10  # a built coil of barbed wire: its wire's thickness, metres (thicker than wire, to be seen from the yard), and the straight lengths to a turn
 TREAD, STRINGER, RAIL, POST = (0.04,), (0.05, 0.22), (0.045, 0.045), (0.045, 0.045)  # built stair members' sections, metres: tread thickness, stringer, rails, posts
-GLASS_COLOUR, GLASS_STRENGTH, GLASS_FLAT, GLASS_MOST, GLASS_PICTURE = (150, 170, 185), 0.25, 0.02, 8, 64  # a pane's colour and how much of it is added to what stands behind; metres its corners may stand off its plane; its most corners; its picture's width
+GLASS_COLOUR, GLASS_STRENGTH, GLASS_FLAT, GLASS_MOST, GLASS_PICTURE, GLASS_ROUND = (150, 170, 185), 0.25, 0.02, 8, 64, 24  # a pane's colour and how much of it is added to what stands behind; metres its corners may stand off its plane; its most corners; its picture's width; the flats round a glass tube
 LIGHT_NEAR = 0.3  # metres a placeable's cast light may stand from the model: further off it lights the ground from the air beside the lamp
 CLOSE_NEAR = 0.02  # how near one of the model's own vertices a closing face's stated corner lies, metres
 PLACING = ('lift', 'turn', 'signTilt', 'length', 'depth', 'level', 'square')  # what, with its height, places a model's parts: the boxes of a game set are on the model as lifted, turned, tilted, stretched and levelled, and as squared to the axes or left as it was built
@@ -541,10 +542,38 @@ def perimeter(spec):
     return built + gateposts, fence
 
 
+def bowl(middle, facing, radius, depth):
+    """A clean aerial dish: the bowl of a parabola, open the way `facing` looks, its lowest point at `middle`, `radius`
+    metres wide to its rim and `depth` deep, DISH thick and seen from both sides. Returns (points, normals, faces)."""
+    axis = np.asarray(facing, float) / np.linalg.norm(facing); aside = np.cross(axis, [0.0, 0.0, 1.0] if abs(axis[2]) < 0.9 else [1.0, 0.0, 0.0]); aside /= np.linalg.norm(aside)
+    across = np.cross(axis, aside); turns = np.arange(DISH_ROUND) * 2 * np.pi / DISH_ROUND; out = np.cos(turns)[:, None] * aside + np.sin(turns)[:, None] * across
+    points, normals, faces = [], [], []
+    for side, back in ((1.0, 0.0), (-1.0, DISH)):
+        first = len(points); low = np.asarray(middle, float) - back * axis
+        points.append(low); normals.append(side * axis)
+        for ring in range(1, DISH_RINGS + 1):
+            away = radius * ring / DISH_RINGS; slope = 2 * depth * away / radius ** 2
+            points.extend(low + away * out + depth * (away / radius) ** 2 * axis); normals.extend(side * (axis - slope * out) / np.hypot(1, slope))
+        spot = lambda ring, turn: first + (0 if ring == 0 else 1 + (ring - 1) * DISH_ROUND + turn % DISH_ROUND)
+        for ring in range(DISH_RINGS):
+            for turn in range(DISH_ROUND):
+                a, b, c, d = spot(ring, turn), spot(ring + 1, turn), spot(ring + 1, turn + 1), spot(ring, turn + 1)
+                for face in ([a, b, c], [a, c, d]) if ring else ([a, b, c],):
+                    faces.append(face if side > 0 else face[::-1])
+    first = len(points); front, rear = 1 + (DISH_RINGS - 1) * DISH_ROUND, 2 + (2 * DISH_RINGS - 1) * DISH_ROUND
+    for start in (front, rear):  # the rim's own corners, looking outward
+        points.extend(points[start:start + DISH_ROUND]); normals.extend(out)
+    for turn in range(DISH_ROUND):
+        a, b = first + turn, first + (turn + 1) % DISH_ROUND
+        faces.extend([[a, a + DISH_ROUND, b + DISH_ROUND], [a, b + DISH_ROUND, b]])
+    return np.array(points), np.array(normals), np.array(faces)
+
+
 def with_built(vertices, normals, uvs, faces, parts):
     """The model with straight members of its own made on to it: [{bar: [from, to], size}], [{railing: [points],
     height}] (`railing`) or [{stairs: {foot, top, width, sides}, rails}] (`flight`), each member a square-cut box drawn wholly in the colour of the model's picture at
-    `picture` (and a flight's rails and posts at `rails`), a point on the model; or [{coil: [from, to], radius, pitch}], a coil of barbed wire (`coil`). A generator draws rails and stairs it
+    `picture` (and a flight's rails and posts at `rails`), a point on the model; or [{coil: [from, to], radius, pitch}], a coil of barbed wire (`coil`), or [{dish: middle, facing, radius,
+    depth}], a clean bowl laid over a dish that came back torn (`bowl`). A generator draws rails and stairs it
     cannot hold straight as wavy strands, or leaves them off: the rail yard's stair tower's handrails and the stairs up
     to its walkway (user, 2026-11-13). Returns (vertices, normals, uvs, faces)."""
     vertices, normals, uvs, faces = (np.asarray(one) for one in (vertices, normals, uvs, faces))
@@ -557,6 +586,9 @@ def with_built(vertices, normals, uvs, faces, parts):
             members = railing(part['railing'], part.get('height', RAIL_HEIGHT))
         elif 'coil' in part:
             points, outward, local = coil(part['coil'][0], part['coil'][1], part['radius'], part['pitch']); count = len(vertices); members = []
+            vertices = np.vstack([vertices, points]); normals = np.vstack([normals, outward]); uvs = np.vstack([uvs, np.tile(place, (len(points), 1))]); faces = np.vstack([faces, local + count])
+        elif 'dish' in part:
+            points, outward, local = bowl(part['dish'], part['facing'], part['radius'], part['depth']); count = len(vertices); members = []
             vertices = np.vstack([vertices, points]); normals = np.vstack([normals, outward]); uvs = np.vstack([uvs, np.tile(place, (len(points), 1))]); faces = np.vstack([faces, local + count])
         else:
             stairs = part['stairs']; members = flight(stairs['foot'], stairs['top'], stairs['width'], stairs.get('sides', ('left', 'right')))
@@ -578,9 +610,20 @@ def glazed(parts):
     nothing by night. Laid over what is behind it instead (a node's `alpha`), a pane hid the halo of every light
     behind it, whichever was written first (that case by night, 2026-11-14). It is seen from both sides, and is a
     node of the model's own, so no face of the model changes. The panes share one picture, `glass_picture`, each
-    showing its own patch of it."""
+    showing its own patch of it.
+    `tube` in the place of `corners` is a round case's glass: [x, y, foot, top, radius] of an upright cylinder of
+    GLASS_ROUND flats, open at both ends where the case holds it, and one node too (the Street Doc's cyberware tubes,
+    first built with their limbs painted on the front: "these are supposed to be 3d objects inside glass tube cases",
+    user, 2026-12-22)."""
     panes = []
     for index, part in enumerate(parts):
+        colour = [round(value * float(part.get('strength', GLASS_STRENGTH))) for value in part.get('colour', GLASS_COLOUR)]; patch = [(index + 0.5) / len(parts), 0.5]
+        if 'tube' in part:
+            x, y, foot, top, radius = map(float, part['tube']); angles = 2 * np.pi * np.arange(GLASS_ROUND + 1) / GLASS_ROUND; out = np.column_stack([np.cos(angles), np.sin(angles), 0 * angles]); count = 2 * len(out)
+            rim = np.vstack([out * radius + [x, y, foot], out * radius + [x, y, top]]); low = np.arange(GLASS_ROUND); high = low + len(out)
+            fan = np.vstack([np.column_stack([low, low + 1, high + 1]), np.column_stack([low, high + 1, high])])
+            panes.append({'vertices': np.vstack([rim, rim]), 'normals': np.vstack([out, out, -out, -out]), 'uvs': np.tile(patch, (2 * count, 1)), 'faces': np.vstack([fan, fan[:, ::-1] + count]), 'colour': colour})
+            continue
         label = str(part.get('part', 'pane of glass')); corners = np.asarray(part['corners'], float); count = len(corners)
         across = sum(np.cross(corners[k] - corners[0], corners[k + 1] - corners[0]) for k in range(1, count - 1)); size = float(np.linalg.norm(across))
         require(size > 1e-6, f'A pane of glass has an area ({label})')
@@ -590,8 +633,7 @@ def glazed(parts):
         require(min(turns) > 0, f'A pane of glass is convex, its corners stated in order round it ({label})')
         fan = np.array([[0, k, k + 1] for k in range(1, count - 1)])
         panes.append({'vertices': np.vstack([corners, corners]), 'normals': np.vstack([np.tile(facing, (count, 1)), np.tile(-facing, (count, 1))]),
-                      'uvs': np.tile([(index + 0.5) / len(parts), 0.5], (2 * count, 1)), 'faces': np.vstack([fan, fan[:, ::-1] + count]),
-                      'colour': [round(value * float(part.get('strength', GLASS_STRENGTH))) for value in part.get('colour', GLASS_COLOUR)]})
+                      'uvs': np.tile(patch, (2 * count, 1)), 'faces': np.vstack([fan, fan[:, ::-1] + count]), 'colour': colour})
     return panes
 
 
@@ -2477,8 +2519,8 @@ def load_models(path):
             require(isinstance(part, dict) and {'box', 'by'} <= set(part) <= {'part', 'box', 'by'} and box(part) and point(part['by']),
                     'A moved part is a box and how far it is moved, [x, y, z] metres: ' + name)
         for part in model.get('built', []):
-            kinds = {'bar', 'stairs', 'railing', 'coil'} & set(part) if isinstance(part, dict) else set()
-            require(len(kinds) == 1 and point(part.get('picture')), 'A built part is one bar, railing, stair flight or coil, coloured from a point of the model\'s picture: ' + name)
+            kinds = {'bar', 'stairs', 'railing', 'coil', 'dish'} & set(part) if isinstance(part, dict) else set()
+            require(len(kinds) == 1 and point(part.get('picture')), 'A built part is one bar, railing, stair flight, coil or dish, coloured from a point of the model\'s picture: ' + name)
             if 'railing' in part:
                 require(set(part) <= {'part', 'railing', 'height', 'picture'} and isinstance(part['railing'], list) and len(part['railing']) >= 2
                         and all(point(one) for one in part['railing']) and (number(part.get('height', 1.0)) and 0.3 <= part.get('height', 1.0) <= 1.5),
@@ -2487,6 +2529,10 @@ def load_models(path):
                 require(set(part) <= {'part', 'coil', 'radius', 'pitch', 'picture'} and isinstance(part['coil'], list) and len(part['coil']) == 2 and all(point(end) for end in part['coil'])
                         and part['coil'][0] != part['coil'][1] and number(part.get('radius')) and 0.1 <= part['radius'] <= 0.6 and number(part.get('pitch')) and 0.1 <= part['pitch'] <= 1.0,
                         'A built coil of barbed wire is the two ends of its axis, a radius of 0.1 to 0.6 metres and a pitch of 0.1 to 1 metre a turn: ' + name)
+            elif 'dish' in part:
+                require(set(part) <= {'part', 'dish', 'facing', 'radius', 'depth', 'picture'} and point(part['dish']) and point(part.get('facing')) and any(part['facing'])
+                        and number(part.get('radius')) and 0.1 <= part['radius'] <= 10 and number(part.get('depth')) and 0 < part['depth'] <= part['radius'],
+                        'A built dish is the lowest point of its bowl, the way it is open ([x, y, z]), a radius of 0.1 to 10 metres and a depth of at most its radius: ' + name)
             elif 'bar' in part:
                 require(set(part) <= {'part', 'bar', 'size', 'picture'} and isinstance(part['bar'], list) and len(part['bar']) == 2 and all(point(end) for end in part['bar'])
                         and part['bar'][0] != part['bar'][1] and isinstance(part.get('size'), list) and len(part['size']) == 2 and all(number(one) and one > 0 for one in part['size']),
@@ -2504,10 +2550,11 @@ def load_models(path):
                     and all(number(value) for value in part[key]) for key in ('at', 'picture') if key in part),
                     'A filled hole is a point on its rim, and it may be a point whose colour it takes, in metres on the finished model: ' + name)
         for part in model.get('glass', []):
-            require(isinstance(part, dict) and {'corners'} <= set(part) <= {'part', 'corners', 'colour', 'strength'} and isinstance(part['corners'], list)
-                    and 3 <= len(part['corners']) <= GLASS_MOST and all(isinstance(corner, list) and len(corner) == 3 and all(number(value) for value in corner) for corner in part['corners'])
+            require(isinstance(part, dict) and len({'corners', 'tube'} & set(part)) == 1 and set(part) <= {'part', 'corners', 'tube', 'colour', 'strength'}
+                    and ('tube' in part or isinstance(part['corners'], list) and 3 <= len(part['corners']) <= GLASS_MOST and all(isinstance(corner, list) and len(corner) == 3 and all(number(value) for value in corner) for corner in part['corners']))
+                    and ('corners' in part or isinstance(part['tube'], list) and len(part['tube']) == 5 and all(number(value) for value in part['tube']) and part['tube'][3] > part['tube'][2] and part['tube'][4] > 0)
                     and shade(part.get('colour', list(GLASS_COLOUR))) and number(part.get('strength', GLASS_STRENGTH)) and 0 < part.get('strength', GLASS_STRENGTH) <= 1,
-                    f'A pane of glass is {{corners: 3 to {GLASS_MOST} points round it in metres on the finished model, colour: [r, g, b] of 0 to 255, strength: over 0, at most 1}}: ' + name)
+                    f'A pane of glass is {{corners: 3 to {GLASS_MOST} points round it in metres on the finished model, or tube: [x, y, foot, top, radius] of a round one, colour: [r, g, b] of 0 to 255, strength: over 0, at most 1}}: ' + name)
         require(not model.get('glass') or (model.get('placeable') and not model.get('tiles')), 'Glass is made for a placeable only, not for a tile group: ' + name)
         for part in model.get('embers', []):
             require(isinstance(part, dict) and {'at', 'radius'} <= set(part) <= {'part', 'at', 'radius'} and point(part['at']) and number(part['radius']) and EMBER_RADIUS[0] <= part['radius'] <= EMBER_RADIUS[1],
@@ -2609,8 +2656,8 @@ def load_models(path):
                                           and placed and not tiles and not model.get('underfoot') and not model.get('walkUnder')),
                 'blocks are convex polygons, each three or more [x, y] corners in metres on the finished model, that a placeable blocks the ground with in place of '
                 'its whole footprint; it is neither a group, laid underfoot nor walked under: ' + name)
-        require(model.get('walkUnder', True) is True and not ('walkUnder' in model and (tiles or not placed or model.get('underfoot'))),
-                'walkUnder is true, for a placeable on legs that is walked under between them, and that is neither a group nor laid underfoot: ' + name)
+        require(model.get('walkUnder', True) is True and not ('walkUnder' in model and (tiles or not placed or model.get('underfoot') or model.get('lift'))),
+                f'walkUnder is true, for a placeable on legs that is walked under between them, and that is neither a group, laid underfoot nor lifted (what hangs is walked under from {OVERHEAD} metres up by itself): ' + name)
         require(tiles is None or ({'ground', 'group', 'label', 'sets'} <= set(tiles) <= {'ground', 'group', 'label', 'sets', 'fade', 'door', 'parts', 'nodes', 'lamps', 'least'} and isinstance(tiles['sets'], dict) and tiles['sets']
                                   and all(isinstance(value, str) and value for value in (tiles['ground'], tiles['group'], tiles['label'], *tiles['sets'], *tiles['sets'].values()))),
                 'Tiles need a ground texture, a group name, a palette label and the terrain in each tileset: ' + name)

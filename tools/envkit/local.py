@@ -27,15 +27,14 @@ def subject(image, tolerance=18):
     image border through pixels within `tolerance` of the corner colour. White inside the object (a label, a recycling
     mark) is kept."""
     import numpy as np
-    from PIL import ImageDraw
-    image = image.convert('RGB'); width, height = image.size
-    key = (255, 0, 255) if image.getpixel((0, 0)) != (255, 0, 255) else (0, 255, 0)
-    filled = image.copy()
+    from scipy import ndimage
+    shown = np.asarray(image.convert('RGB'), int); height, width = shown.shape[:2]; ground = np.zeros((height, width), bool)
+    # Pillow's own flood fill gave the same answer a pixel at a time, half a minute for a sheet of 1900 by 2000 (2026-12-22).
     for x, y in [(0, 0), (width - 1, 0), (0, height - 1), (width - 1, height - 1), (width // 2, 0), (width // 2, height - 1),
                  (0, height // 2), (width - 1, height // 2)]:
-        if filled.getpixel((x, y)) != key:
-            ImageDraw.floodfill(filled, (x, y), key, thresh=tolerance)
-    return (np.asarray(filled) != np.array(key, np.uint8)).any(axis=2)
+        if not ground[y, x]:
+            near = (np.abs(shown - shown[y, x]).sum(axis=2) <= tolerance) & ~ground; labels, _ = ndimage.label(near); ground |= labels == labels[y, x]
+    return ~ground
 
 
 SPECK = 0.01  # a kept island under this share of the largest is background the fill did not reach, not the prop

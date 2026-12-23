@@ -1,0 +1,9 @@
+{
+  "set": "renraku-node",
+  "prefix": "renraku",
+  "props": {
+    "comms-array": {
+      "triangles": 12000
+    }
+  }
+}

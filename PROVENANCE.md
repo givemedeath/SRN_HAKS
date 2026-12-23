@@ -610,7 +610,7 @@ colour, glow and relief picture each. `ek_es_post` is Eagle Security (group `Eag
 Precinct 3x3`), `ek_ke_post` Knight Errant (`Knight_Errant`, `Knight Errant Post 3x3`) and `ek_zd_post` the Zone
 Defense Force (`ZDF_Command`, `ZDF Command Post 3x3`); each is a 3 by 3 group with the depot's footprint, walkmesh
 and door hook (type 58), offered in D20 Modern Exterior (`dgt04` tiles 579-605, groups 70-72), D20 Suburbs (`udp1`
-tiles 802-828, groups 118-120) and the merged `srx01` (under Corporate). No existing tile or group number changes.
+tiles 802-828, groups 118-120) and the merged `srx01` (under Security since 2026-12-22). No existing tile or group number changes.
 Each model's nine compiled tiles, walkmeshes, area-map pictures, material, maps (colour and relief at 4096, shine,
 roughness, glow, halo, fence wire) and lights-out material live in `srn_t_common` (39 files each).
 
@@ -630,9 +630,12 @@ the Ares letters, whose outlines came back faintly at a distance under any pictu
 only differences between these meshes and the depot's. The depot's master model was restored, hash-checked, from
 the project's archive (`envkit-asset-sheets-worktree-ignored-2026-11-17-v1`).
 
-<!-- srn-size-exception {"path":"srn_t_common/ek_es_post_n.dds","reason":"The Eagle Security reskin's relief map at 4096, as its colour is (user, 2026-11-17: \"Yes, full 4K normals\"); 22,369,776 bytes, below GitHub's hard limit."} -->
-<!-- srn-size-exception {"path":"srn_t_common/ek_ke_post_n.dds","reason":"The Knight Errant reskin's relief map at 4096, as its colour is (user, 2026-11-17: \"Yes, full 4K normals\"); 22,369,776 bytes, below GitHub's hard limit."} -->
-<!-- srn-size-exception {"path":"srn_t_common/ek_zd_post_n.dds","reason":"The ZDF reskin's relief map at 4096, as its colour is (user, 2026-11-17: \"Yes, full 4K normals\"); 22,369,776 bytes, below GitHub's hard limit."} -->
+The three reskins' relief maps (`ek_es_post_n.dds`, `ek_ke_post_n.dds`, `ek_zd_post_n.dds`) shipped at 4096 under size
+exceptions (user, 2026-11-17: "Yes, full 4K normals") until 2026-12-22, when they went down to 2048 with the power
+station's, so the NWSync download build takes them under its 15 MiB file limit (user, 2026-12-22: "Shrink them",
+said of the power station's map and the Defiance diffuse, then "Keep all five" for these three too, which replaces
+the 2026-11-17 approval of these three at full 4K). Each dropped its top mipmap level and kept every smaller level
+byte for byte: 5,592,560 bytes, the same ATI2 format; the colour maps stay at 4096.
 
 Checked: every marked surface measures flat after pressing (`convert.relief_under`: 0.2% or less of each stands
 out of its plane; a decal is refused over 3%), and the signs were looked at square on and from raking angles in
@@ -1586,7 +1589,10 @@ appearance 58 at the hook. The bulkhead door, tunnel vent stack and switchgear c
 in the first folder and saved with their rows. In the client, each folder's two doors were given transitions to each
 other and clicked through: the player came out in front of the other area's door both ways, in both folders.
 
-<!-- srn-size-exception {"path":"srn_t_common/ek_sb_power_n.dds","reason":"The power station's relief map at 4096, as its colour is (user, 2026-11-17: \"Yes, full 4K normals\"); 22,369,776 bytes, below GitHub's hard limit."} -->
+The power station's relief map shipped at 4096 under a size exception (user, 2026-11-17: "Yes, full 4K normals") until
+2026-12-22, when it went down to 2048 so the NWSync download build takes it under its 15 MiB file limit (user,
+2026-12-22: "Shrink them"). Its top mipmap level was dropped and every smaller level kept byte for byte: 5,592,560
+bytes, the same ATI2 format; the colour map stays at 4096.
 
 ## Shiawase Barrens props (`srn_placeable`, `srn_2da`; 2026-11-18)
 
@@ -2359,6 +2365,144 @@ Seen in the client from the front, behind and one side by day (fixtures shpday1 
 holding barrier were built again with their corners' shading corrected (review, 2026-12-22) and seen by day (shpday6).
 The screens of the map table, the console and the kiosk move (`docs/placeables/screen-motion.json`; review, 2026-12-22).
 Not checked: use in an area.
+
+## Arches, neon and cyberware tubes built in code (`srn_envprop`, `srn_2da`; 2026-12-22)
+
+Sixteen more props of the operator's concept sheets join `srn_envprop` as placeables, each with a row appended to
+`srn_2da/placeables.2da` and a blueprint offered through `srn_placeable`'s `placeablepalstd.itp` (models `ek_bk_*`;
+operator, 2026-12-22: "build the next batch once it's merged"). No existing row changes.
+
+Origin: the shapes are original work, built in code as the batch of 2026-12-21 is (`envkit built`,
+`tools/envkit/sets/blocks-built.json`). Their paint is pulled out of flat square-on pictures drawn on 2026-12-22 on
+this computer by the local Qwen-Image 2.1 model on the shared ComfyUI, from each prop's crop of its concept sheet.
+These drawings were not redrawn at twice the size: they are used at the 1024 pixels they were drawn at. Nothing was
+sent to Meshy. Maps are 1024 pixels.
+
+- **Street Doc, Cyberware Tubes**: three round glass cases, lit from floor and ceiling, with an arm, an eye over a
+  spine and a leg in them, all solid (operator, 2026-12-22: "these are supposed to be 3d objects inside glass tube
+  cases. also the arm doesn't look right": the drawing's arm had a hand at each end). The limbs are turned and bent
+  shapes that take the drawing's metal, at life size beside a figure of 1.8 m (operator, 2026-12-22: "The cyberware
+  parts are too big"); the eye, 6 cm across to be seen, and the spine's shape are made in code. The glass is a node of
+  its own (`glass`, `tube`). It casts a white light.
+- **Chavez Casino, Amusement Arch** and **Draco Foundation, Stone Arch**: open, walked through; only the posts block.
+  The amusement arch's bulbs and star glow and it casts a light; its top view is made in code.
+- **Chavez Casino, Neon Pylon** and **Velvet Stanchions**: the pylon has the same face front and rear, glows and casts
+  a light; the stanchions' rope is a tube on its own curve.
+- **Weekday Eclipse, Street Light**: 4.2 m high; its lamp glows and casts a light. Walked under past its banner.
+- **Horizon Studio, Holo Podium**: the picture stands over the pedestal on nothing, glows, moves
+  (`docs/placeables/screen-motion.json`) and casts a light.
+- **Hub Access, Warning Beacon**: the red glass glows and casts no light; the sheet's wire cage is left out and its
+  top view is made in code in the drawing's own colours.
+- **Penrose Library, Drum Table**: the brushed brass top is made in code in the drawing's own colour.
+- **Denver Nexus, Pressure Tank**, **Draco Foundation, Vase** (its mouth is a dark closed top) and **Focused
+  Consulting, Document Cart**.
+- **Weekday Eclipse, DJ Console**: the desk's front is drawn; its screens, decks, mixer, top and open shelves behind
+  are painted in code. Both screens and the decks glow, the screens move, and it casts a light.
+- **Denver Nexus, Tape Drive**: its reels stand out of the bay; the lamps glow. The back is plain.
+- **Water Reclamation, Pipe Manifold**: one bent pipe over three pumps, the gaps open; the sheet's hand wheels and
+  gauge are left out.
+- **Smuggling Tunnel, Tunnel Wall**: a curved lining with three ribs, open towards the front; only its foot blocks.
+
+Seen in the client on 2026-12-22 from the front, behind and one side by day (fixtures b2daya, b2dayb and b2dayc) and
+the tubes, the street light, the podium and the beacon by night (b2niga). The last four were seen by day (b2dayd) and
+the console, the tape drive and the amusement arch and pylon by night (b2nigb; the console once more in b2nigc). Eight of them (the
+tubes, both arches, the street light, the stanchions, the beacon, the cart and the console) were then mended, their
+paint without the drawing's white ground at its edges, and seen again by day
+(b3daya, b3dayb), the tubes, the beacon and the amusement arch by night as well (b3nig). The tubes, the street light and the podium
+had their lights and glass set anew after the day run and were seen so in the night run. Not checked: the street
+light's lamp itself (over the camera's view; the ground under it is lit), the podium's and the console's pictures seen
+moving, and use in an area.
+
+## Gates, canopies, control walls and signs built in code (`srn_envprop`, `srn_2da`; 2026-12-23)
+
+Seventeen more props of the operator's concept sheets join `srn_envprop` as placeables, each with a row appended to
+`srn_2da/placeables.2da` and a blueprint offered through `srn_placeable`'s `placeablepalstd.itp` (models `ek_bk_*`;
+operator, 2026-12-22: "build the next batch once it's merged"). No existing row changes.
+
+Origin: the shapes are original work, built in code as the batch of 2026-12-21 is (`envkit built`,
+`tools/envkit/sets/blocks-built.json`). Their paint is pulled out of flat square-on pictures drawn on 2026-12-22 on
+this computer by the local Qwen-Image 2.1 model on the shared ComfyUI, from each prop's crop of its concept sheet, at
+the 1024 pixels they were drawn at. Plain backs, sides, treads and both canopies' roofs are painted in code. Nothing was
+sent to Meshy. Maps are 1024 pixels.
+
+- **GridGuide Center, Highway Sign**: a gantry over two lanes, 4.25 m clear under its lane signals; its posts are drawn
+  shorter and lengthened from their own paint. The signals and lamps glow and it casts a light. Driven and walked under.
+- **RTG Station, Platform Canopy** and **PCC Customs, Solar Canopy**: walked under; only the posts block. Their lamps
+  glow and cast a light.
+- **CAS Checkpoint, Cargo X-Ray Gate**: 4.2 m clear, its console beside it with a moving screen. The drawing's label was
+  no word: it reads CARGO X-RAY, set in code.
+- **CAS Checkpoint, Turnstiles**: three full-height rotors under one roof; the bars are tubes and the gaps open. It blocks.
+- **Chop Shop, Vehicle Lift**: two posts with two arms each; the stickers read as nothing, as drawn.
+- **Penrose Library, Study Carrels** (the sheet's chairs are left out: the packs have chairs) and **Book Cart**, its books
+  as high as each is drawn.
+- **NABS Studio, Anchor Desk** and **Video Wall**: the sheet's one drawing as two props, to be set apart by the builder.
+  The wall's map moves.
+- **GridGuide Center, Traffic Control Wall**: screens over a desk with eight monitors, all moving; the sheet's chairs are
+  left out.
+- **T-Bird Hangar, Boarding Stairs**: twelve steps to a deck at 2.9 m. Not climbed: it blocks.
+- **Chavez Casino, Cashier Cage** and **Casino Sign**, **Weekday Eclipse, Neon Wall Sign**: the signs hang at 2.6 m.
+- **Centennial Airport, Apron Lamp**: two lit lanterns on a post, casting a light.
+- **Water Reclamation, Catwalk Segment**: its deck stands at 3.3 m, 2.9 m clear below, its legs drawn shorter and
+  lengthened. Walked under, not on.
+
+Seen in the client on 2026-12-22 and 2026-12-23 from the front, behind and one side by day, all seventeen (fixtures
+c4daya to c4daye), and by night the lit ones but the solar canopy (c4niga to c4nigd). After
+its day run the video wall got grey sides and a grey back, and it, the highway sign and the traffic wall a white light;
+the first two were seen so by night only. After its first night run the Weekday Eclipse sign was mended so that its
+whole lettering glows, and seen again by night. Both hanging signs then got an underside, and the turnstiles' lamps a back
+of their own, and were seen so by night. Not checked: the screens seen moving, the tops of the highway sign, the
+signs and the stairs (over the camera's view), and use in an area.
+
+Mended after the review of 2026-12-23: the cashier cage's neon, the anchor desk's strips, the casino sign's lettering and
+the apron lamp's lanterns light whole and light nothing beside them; the platform canopy's bracket holes are dark, not
+white; the apron lamp's post has its own paint between the lanterns; the traffic wall's back is closed.
+Seen so in the client by night (the first four, c5nig) and by day (the canopy, the lamp and the wall, c5day). The tops of
+the lamp and of the casino sign are over the camera's view and were seen in renders alone.
+
+## Machines, vehicles and medical equipment through Meshy (`srn_envprop`, `srn_2da`; 2026-12-22)
+
+Sixteen props whose shapes the code builders cannot hold: vehicles, a digger, a robot arm, a drone, medical chairs, beds
+and scanners, a stripped car, a stone idol, a lectern with its open book and a ruined sign. The operator chose them
+from the catalog's props not made by any other route (operator, 2026-12-22: "send them", "send the eleven").
+
+Each was generated by Meshy image-to-3D from its one reference of 2048 pixels or more through the pinned `meshy-cli`
+on 2026-12-22, at the triangles its sheet's plan states (`tools/envkit/sets/<sheet>-meshy.json`; attribution:
+[Meshy](https://www.meshy.ai/); paid plan, as the Stuffer Shack tile group's entry). The references were drawn alone
+from the concept sheets by `envkit reference` (the local image model on the shared ComfyUI). 320 credits, 20 a prop;
+the shared ledger stands at 4,325 of its cap of 4,335. The models came back with about twice the triangles asked for.
+The game set is `tools/envkit/sets/machines-game.json`. Sizes are stated from what such things measure and looked at
+beside a figure in the client.
+
+The comms array's dishes came back torn, the big one with a hole round its feed: a clean bowl made in code is laid over
+each (`built`, `dish`; `convert.bowl`), in the pale colour of the model's own picture.
+
+By night seven glow: the screens of the scanner, the trauma cart, the exam bed, the treatment chair, the tug and the
+drone's camera, the lamps over the bed and the chair, the chair's base strips, the tug's beacon and headlights, the
+truck's roof beacons and the drone's red lamps. None casts a light. The screens of six move
+(`docs/placeables/screen-motion.json`).
+
+Checked in the client on 2026-12-22 by day from the front, the rear and the side beside a figure (`envkit check
+props`; the treatment chair's rear by night only), and the seven lit ones by night. Not checked: a screen seen moving,
+and use in an area.
+
+The models, by the sha256 of their references:
+
+- `ek_bk_csengine` (row 23324; Chop Shop, Engine Hoist; `chop-shop/engine-hoist`; 2.1 m high; key `chopshop-engine-hoist-a1`, 10000 triangles asked for; dark): reference `engine-hoist-s101-b0.png` `749cd4cec5a33f6ad9e11086a5b4285bf8c342754395d7d5d4f57ca197f8766e`, sent enlarged as `8992bfa22b3bd92c96f52f9d3853a41b2af0fd97f067268f6aa576c742a657a6`
+- `ek_bk_csstripp` (row 23325; Chop Shop, Stripped Car; `chop-shop/stripped-chassis`; 1.6 m high; key `chopshop-stripped-chassis-a1`, 12000 triangles asked for; dark): reference `stripped-chassis-s101-b0.png` `127c5b4ebc55b31abd3daca5dd3351d0b67d0432e89b2e705ab1d69ce1fb65a5`, sent enlarged as `022e7b21e60bbdaf7554304e88d24514dfa85ad1e646e49b61ba3d4b96514a92`
+- `ek_bk_dwtrauma` (row 23326; DocWagon Station, Trauma Cart; `docwagon-station/trauma-cart`; 1.75 m high; key `docwagon-trauma-cart-a1`, 10000 triangles asked for; glows): reference `trauma-cart-s102-b0.png` `757239cc61a332cc096561799d6104aa7d40c801a86df13287c9d9d6417a1c6d`, sent enlarged as `db9214ad175ab7d48b8d38012e41c18dafbfd97f05551d3c1c2856f879a496d6`
+- `ek_bk_hctreatm` (row 23327; Hargreaves Clinic, Treatment Chair; `hargreaves-clinic/treatment-chair`; 2.2 m high; key `hargreaves-treatment-chair-a1`, 10000 triangles asked for; glows): reference `treatment-chair-s101-b0.png` `66aeef7588b8c137a8260c558fd0fda081ab36644f40eee16d77b44672a1b429`, sent enlarged as `4eef2f7a885855963f242aa36ba532562d6a88f01cde5902e4b4f21947993b77`
+- `ek_bk_hcwheelc` (row 23328; Hargreaves Clinic, Wheelchair; `hargreaves-clinic/wheelchair`; 1.25 m high; key `hargreaves-wheelchair-a1`, 10000 triangles asked for; dark): reference `wheelchair-s101-b0.png` `ed87cb82d5bafa298f25e54dd4cc62fbaa15892fdc2785d3a27c8d471a7becef`, sent enlarged as `dd44f8976f331641cdacf1ae943becd39a3a0846e8a58397a7194317b3960ce6`
+- `ek_bk_mfworkdr` (row 23329; Mesametric Facility, Work Drone; `mesametric-facility/work-drone`; 3.2 m high; key `mesametric-work-drone-a1`, 12000 triangles asked for; dark): reference `work-drone-s101-b0.png` `7d226ceb1e4f762e7899d29eca560ae7645accb17ebe5688b80ea71397829b88`, sent enlarged as `6346952ae5c4a47312239b37de9951ae8ef8adf9a23b0b32de075eeb667394e4`
+- `ek_bk_mfutilit` (row 23330; Mesametric Facility, Utility Truck; `mesametric-facility/utility-truck`; 2.9 m high; key `mesametric-utility-truck-a1`, 12000 triangles asked for; glows): reference `utility-truck-s101-b0.png` `c9ea29a1ec9d68262b220eee7142e011809d35e7a1c33ff5a2a3ab5dbf99f6b7`, sent enlarged as `f7bced033931461cc42514d9b68a7a0c41fd32a75e032d356ca5fa364c347b2d`
+- `ek_bk_thservic` (row 23331; T-Bird Hangar, Service Tug; `tbird-hangar/service-tug`; 1.9 m high; key `tbird-service-tug-a1`, 10000 triangles asked for; glows): reference `service-tug-s101-b0.png` `1a62c1bda2f425a77ebc31d175a777cba78d71820eacfac8c96fdf537e875ec8`, sent enlarged as `6de9e7fa9a556d403c310c8ca2f44fd84e177bcada14a4a15462484fa97290a0`
+- `ek_bk_mlrobota` (row 23332; Mitsuhama Lab, Robot Arm; `mitsuhama-lab/robot-arm`; 2.5 m high; key `mitsuhama-robot-arm-a1`, 10000 triangles asked for; dark): reference `robot-arm-s101-b0.png` `0536fa5d910dc239a2b8d49ef2aef13f764dd9e560bd550ec26b030ee78da005`, sent enlarged as `758be16187554f14e7baffcb6c28afc2fa8da76a3d37ee418d79579c04413601`
+- `ek_bk_ocsecuri` (row 23333; Olympics Complex, Security Drone; `olympics-complex/security-drone`; 0.6 m high, hung 2.2 m up and walked under; key `olympics-security-drone-a1`, 6000 triangles asked for; glows): reference `security-drone-s104-b0.png` `c393b170164f07214b85f4a341de9c0002592f47244be17a236cf2034a0cef38`, sent enlarged as `7631f0d33ab3138ad95827cba8e2595b1b782fbf3a03cd8dedca6c2c72c35ca8`
+- `ek_bk_ecexambe` (row 23334; Evo Clinic, Exam Bed; `evo-clinic/exam-bed`; 2.2 m high; key `evo-exam-bed-a1`, 10000 triangles asked for; glows): reference `exam-bed-s104-b0.png` `992372178ab434be5596f8505a706d3fb7a1a27063edee65e1414c198ad619a4`, sent enlarged as `c7fd13623fe0a8a9f52af0f8720a0332da4fe70401ddc8f8927e8c50970f4c6f`
+- `ek_bk_cistatue` (row 23335; Casquilho Imports, Stone Idol; `casquilho-imports/statue-pedestal`; 2.0 m high; key `casquilho-statue-pedestal-a1`, 8000 triangles asked for; dark): reference `statue-pedestal-s101-b0.png` `266fd2d7599f0394a2d8a60dc188d1f21e959cc5b57aeef868c9b4f1310f1b4d`, sent enlarged as `9fed0b050d0907fe6ae6980c859122baaa2d314bc1cba56b154c1b2717880e84`
+- `ek_bk_gwarcane` (row 23336; Ghostwalker Compound, Arcane Lectern; `ghostwalker-compound/arcane-lectern`; 1.3 m high; key `ghostwalker-arcane-lectern-a1`, 6000 triangles asked for; dark): reference `arcane-lectern-s101-b0.png` `1ee7f4f2cf869478e695393a10fa48d84c4d1a90a1ee0a84f6fae674f2e7b1f4`, sent enlarged as `2d0f952907590697960f670c0d835fc88fa3db521fa249037f23cf0518654351`
+- `ek_bk_acruined` (row 23337; Aztechnology Compound, Ruined Sign; `aztechnology-compound/ruined-sign`; 2.2 m high; key `aztech-ruined-sign-a1`, 8000 triangles asked for; dark): reference `ruined-sign-s101-b0.png` `ce70eacd1c4da666652524f10f543fa554620ec03c7b32bf3445a19aa9f567f5`, sent enlarged as `84fde2661541f2d93cbb64f7ec9aec3c53c5efe77fd81b58dd923048d4f8aed4`
+- `ek_bk_rncommsa` (row 23338; Renraku Node, Comms Array; `renraku-node/comms-array`; 5.0 m high; key `renraku-comms-array-a1`, 12000 triangles asked for; dark): reference `comms-array-s101-b0.png` `0cefd33e90fe89b39b3f2d830204aa9dec86a1194d857ceb4e567f1199b08d8d`, sent enlarged as `a89fc407ae9d95382f924b769f054834949c02217077c68a423660181ff88670`
+- `ek_bk_apmedsca` (row 23339; Apex Plasmids, Medical Scanner; `apex-plasmids/med-scanner`; 2.2 m high; key `apex-med-scanner-a1`, 8000 triangles asked for; glows): reference `med-scanner-s101-b0.png` `dac04da555e4afc2491c64407dca87b55940eeb072f3ba0db0dc1a162bd9aba8`, sent enlarged as `fc9975f0f0622e4a3243c7fbc8fada2930c733d164d5645219bc45691096e663`
 
 ## Furnishings through Meshy (`srn_envprop`, `srn_2da`; 2026-12-16)
 
@@ -3452,10 +3596,13 @@ generation, fitting, texturing and validation. The exact payload bytes are publi
 in `srn_weapon`; hashes and the user's approval statements are in
 `docs/items/approved-weapons-v1.json`. `srn_2da/baseitems.2da` only extends the F7
 appearance-picker `MaxRange` (65 to 77). The Defiance's 2048 px diffuse carries its
-reflection mask in an alpha channel, which puts the uncompressed TGA just over the
-size limit:
+reflection mask in an alpha channel, which put the uncompressed TGA just over the
+size limit.
 
-<!-- srn-size-exception {"path":"srn_weapon/sr65882fcd_018.tga","reason":"Defiance T-250 diffuse with its reflection mask in alpha: the approved itemkit package's 2048 px RGBA TGA, 16,777,260 bytes, below GitHub's hard limit."} -->
+Until 2026-12-22 that TGA shipped at 2048 px under a size exception. It is now 1024 px, resampled (Lanczos) with its
+alpha reflection mask, 4,194,348 bytes, so the NWSync download build takes it under its 15 MiB file limit (user,
+2026-12-22: "Shrink them"). The approved package's 2048 px hash stays in `docs/items/approved-weapons-v1.json` as
+`approvedSourceSha256`.
 
 The same change turns the published Ares
 Predator IV, Colt L36 and Ingram Smartgun X models rigidly upright; nothing else of
