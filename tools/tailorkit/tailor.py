@@ -720,6 +720,22 @@ def inside(part, neighbours):
     return hidden
 
 
+def cuff_share(points, height, rim, tall):
+    """Per point of a sleeve, 0-1 how far it stands out with its cuff: in full from the hem up to `tall` over it (`height`:
+    metres past the hem's plane, below zero toward the shoulder), easing off over `CUFF_EASE` above that, and not at all
+    below the hem. The hem's own points (`rim`; none for a sleeve that is not cut) and their copies on a texture seam
+    stand out in full whatever their height says: they lie on the plane to a rounding either way, and read by
+    `height <= 0` alone near half of them (36 of the Human male's 83) stood no cuff out, the hem's line stepping 2.5 mm
+    from point to point; where a seam's two copies fell either side, the sleeve stood open (the Large Human male's at
+    0.6, 2.5 mm by 15: `gaping`, 2026-12-23)."""
+    t = np.clip((np.asarray(height, float) + tall) / CUFF_EASE, 0.0, 1.0)
+    on_hem = np.zeros(len(points), bool)
+    if rim is not None and len(rim):
+        place = mesh_ops.weld_ids(points, split.WELD)
+        on_hem = np.isin(place, place[np.asarray(rim, int)])
+    return t * t * (3 - 2 * t) * ((np.asarray(height, float) <= 0) | on_hem)
+
+
 def shirt(bones, skin, own, contract, body, sleeve=SLEEVE, tier=TIER, hooded=True, sleeve_end='cuff', neck='buttoned', set_in=False):
     """{'chest', 'bicepl', 'bicepr'}: the work shirt on one body, each part {'v', 'f', 'role'} in body space (an upper
     arm also the body's texture coordinates and normals on its skin, `skin_uv` and `skin_n`), and the measures of its
@@ -809,8 +825,7 @@ def shirt(bones, skin, own, contract, body, sleeve=SLEEVE, tier=TIER, hooded=Tru
             ways, normals, uv = _unit(columns[:, :3]), _unit(columns[:, 3:6]), columns[:, 6:8]
         height = (v - hem) @ along  # below zero: above the hem, toward the shoulder
         cuff_tall, cuff_out = (0.0, 0.0) if long else (CUFF, CUFF_OUT) if sleeve_end == 'cuff' else ROLL
-        t = np.clip((height + cuff_tall) / CUFF_EASE, 0.0, 1.0)
-        cuff = t * t * (3 - 2 * t) * (height <= 0)
+        cuff = cuff_share(v, height, rim, cuff_tall)
         down = np.clip(((v - start) @ along) / (sleeve * float(np.linalg.norm(end - start))), 0.0, 1.0)
         loose = SLEEVE_LOOSE[0] + (SLEEVE_LOOSE[1] - SLEEVE_LOOSE[0]) * down ** 2
         if long:  # no open hem to stand off the arm: evenly full, and closing on the elbow's join

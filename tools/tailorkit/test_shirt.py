@@ -107,6 +107,13 @@ class LinedPartTest(unittest.TestCase):
         self.assertGreater(tailor.gaping({'bicepl': whole})['bicepl'], 0.009)
         self.assertIn('chest', tailor.gaping({'chest': open_top}))
 
+    def test_a_hems_points_all_stand_out_with_the_cuff(self):
+        points = np.array([[0.0, 0.0, 0.0], [0.0, 0.0, 0.0], [0.01, 0.0, 0.0], [0.0, 0.0, 0.02], [0.0, 0.0, 0.2], [0.0, 0.0, -0.05]])
+        height = np.array([1e-17, -1e-17, 1.1e-16, -0.02, -0.2, 0.05])  # two copies on a seam and a third point on the hem; in the cuff; above it; the arm below
+        share = tailor.cuff_share(points, height, np.array([0, 2]), tailor.CUFF)
+        np.testing.assert_array_equal(share, [1.0, 1.0, 1.0, 1.0, 0.0, 0.0])
+        np.testing.assert_array_equal(tailor.cuff_share(points, height, None, tailor.CUFF), [0.0, 1.0, 0.0, 1.0, 0.0, 0.0])  # no hem named: by its height alone
+
     def test_a_part_with_no_cap_is_left(self):
         v, f = _ball(0.3, centre=(0.9, 0.0, 0.0))
         part = {'v': v.copy(), 'f': f, 'role': np.full(len(f), SHELL)}
