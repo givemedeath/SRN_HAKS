@@ -10,6 +10,7 @@ darker than the chest passes its tone on to every head made for it.
                               brings the skin above the collar of the male garment necks in srn_armor to the body
                               neck's shade and records the files in the pack's contract; the collar keeps its bytes.
                               FOLDER holds the base game's own textures and is needed only for one not yet in the pack
+                              or not the file its contract row names
 """
 import argparse
 import hashlib
@@ -67,29 +68,44 @@ def lift(shades, layers, target):
     return out
 
 
-def compare_garments(root):
-    """{garment neck: (its skin's median, the body neck's)} for the textures in srn_armor; None for one not there."""
-    root = Path(root); found = {}
+def compare_garments(root, bodies=None):
+    """{garment neck: (its skin's median, the body neck's)} for the textures in srn_armor; None for one not there.
+    `bodies` is the body pack to compare with, the published one unless given."""
+    root = Path(root); bodies = Path(bodies or root/'srn_body'); found = {}
     for name in GARMENTS:
         path = root/f'srn_armor/{name}.plt'
-        found[name] = (median(path) if path.is_file() else None, median(root/f'srn_body/{name[:4]}_neck001.plt'))
+        found[name] = (median(path) if path.is_file() else None, median(bodies/f'{name[:4]}_neck001.plt'))
     return found
 
 
-def lift_garments(root, stock=None):
-    """Write the garment necks that do not match the body and their rows in the armour contract."""
+def unrecorded(root):
+    """The garment necks in srn_armor whose bytes are not the ones their row in the armour contract names."""
+    root = Path(root); data = json.loads((root/ARMOUR).read_text(encoding='utf-8'))
+    rows = {row['path']: row['sha256'] for row in data.get('textures', [])}
+    paths = {name: root/f'srn_armor/{name}.plt' for name in GARMENTS}
+    return [name for name, path in paths.items()
+            if path.is_file() and rows.get(f'srn_armor/{path.name}') != hashlib.sha256(path.read_bytes()).hexdigest()]
+
+
+def lift_garments(root, stock=None, bodies=None):
+    """Write the garment necks that do not match the body and their rows in the armour contract.
+
+    One that is missing or not the file its row names is made anew from the base game's, whose hash the row keeps. All are
+    made before any is written, and a run stopped between the files and the contract leaves `unrecorded` ones behind."""
     root = Path(root); contract = root/ARMOUR; data = json.loads(contract.read_text(encoding='utf-8'))
-    rows = {row['path']: row for row in data.get('textures', [])}
-    for name, (own, body) in compare_garments(root).items():
-        if own is not None and abs(own-body) <= LIMIT: continue
-        path = root/f'srn_armor/{name}.plt'
-        require(own is not None or stock, f'{name}: not in srn_armor yet; give --stock with the base game\'s file')
-        before = (path if own is not None else Path(stock)/path.name).read_bytes()
-        header, shades, layers = read_plt(before); after = write_plt(header, lift(shades, layers, body), layers)
-        path.write_bytes(after); key = f'srn_armor/{path.name}'
+    rows = {row['path']: row for row in data.get('textures', [])}; loose = unrecorded(root); made = {}
+    for name, (own, body) in compare_garments(root, bodies).items():
+        fresh = own is None or name in loose
+        if not fresh and abs(own-body) <= LIMIT: continue
+        path = root/f'srn_armor/{name}.plt'; key = f'srn_armor/{path.name}'
+        require(not fresh or stock, f'{name}: not in srn_armor as the contract records it; give --stock with the base game\'s file')
+        before = (Path(stock)/path.name if fresh else path).read_bytes()
+        header, shades, layers = read_plt(before); made[path] = after = write_plt(header, lift(shades, layers, body), layers)
         rows[key] = {'path': key, 'sha256': hashlib.sha256(after).hexdigest(), 'bytes': len(after), 'source': path.name,
-                     'sourceSHA256': rows[key]['sourceSHA256'] if key in rows else hashlib.sha256(before).hexdigest(),
+                     'sourceSHA256': hashlib.sha256(before).hexdigest() if fresh else rows[key]['sourceSHA256'],
                      'builder': 'tools/heads/neck_tone.py'}
+    if not made: return
+    for path, content in made.items(): path.write_bytes(content)
     data['textures'] = [rows[key] for key in sorted(rows)]
     contract.write_text(json.dumps(data, indent=1)+'\n', encoding='utf-8', newline='\n')
 
@@ -99,7 +115,7 @@ def main():
     parser.add_argument('command', choices=('check', 'write', 'garments')); parser.add_argument('--pack', type=Path, default=ROOT/'srn_body')
     parser.add_argument('--stock', type=Path)
     args = parser.parse_args()
-    if args.command == 'garments': lift_garments(ROOT, args.stock)
+    if args.command == 'garments': lift_garments(ROOT, args.stock, args.pack)
     for body, (neck, chest) in compare(args.pack).items():
         if args.command == 'write' and abs(neck-chest) > LIMIT:
             path = args.pack/f'{body}_neck001.plt'; header, shades, layers = skin(path)
@@ -108,9 +124,10 @@ def main():
     rows = compare(args.pack); wrong = [body for body, (neck, chest) in rows.items() if abs(neck-chest) > LIMIT]
     for body, (neck, chest) in rows.items():
         print(f"{body} neck {neck} chest {chest}{'  MISMATCH' if body in wrong else ''}")
-    for name, (own, body) in compare_garments(ROOT).items():
-        bad = own is None or abs(own-body) > LIMIT; wrong += [name]*bad
-        print(f"{name} skin {own} body {body}{'  MISMATCH' if bad else ''}")
+    loose = unrecorded(ROOT)
+    for name, (own, body) in compare_garments(ROOT, args.pack).items():
+        bad = own is None or abs(own-body) > LIMIT; wrong += [name]*(bad or name in loose)
+        print(f"{name} skin {own} body {body}{'  MISMATCH' if bad else ''}{'  NOT IN THE CONTRACT' if name in loose else ''}")
     return 1 if wrong else 0
 
 

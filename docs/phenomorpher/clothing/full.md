@@ -8,7 +8,7 @@ source, conversion and compile pins).
 This records evidence only and creates no asset approval beyond the user's request to publish.
 
 Since 2026-12-23 the pack also carries three base-game neck textures with their skin at the body's shade, listed under `textures`
-in the contract (now `998c724f6678…`; the models are unchanged). See [neck-tone.md](../neck-tone.md#garment-necks).
+in the contract (now `139858050a8d…`; the models are unchanged). See [neck-tone.md](../neck-tone.md#garment-necks).
 
 ## Coverage
 | Source | Bodies | Styles | Models |
