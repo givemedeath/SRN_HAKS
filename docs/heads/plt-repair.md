@@ -51,7 +51,7 @@ Operations run in order. Each acts only on mapped texels that its `when` selects
 | `relabel` | Majority vote over `neighbours` (1..256) nearest texels: a texel whose neighbours mostly (`minShare`) belong to another channel moves to that channel. `to` limits the target channels. Use it for skin flecks in hair and hair bits on skin. |
 | `level` | Evens out broad tone and keeps detail. The tone is the mean shade of the channel within about `radius` metres; it moves `strength` of the way to `target` (default: the selection's median). `detail` scales what is left above and below the tone, and `limit` (`[darker, lighter]`) eases off the extremes. Use it for blotches, baked light and front-to-rear tone jumps. |
 | `relief` | Shades flat paint from the model's own shape: raised texels get lighter, recessed ones darker, by `gain` shades. Use it on hair or horns that were published as one flat tone. |
-| `islands` | Moves connected patches smaller than `maxArea` square centimetres to the channel that borders them most. Use it for holes and stray patches too large for `relabel`. |
+| `islands` | Moves connected patches smaller than `maxArea` square centimetres to the other channel that borders them most. Use it for holes and stray patches too large for `relabel`. Unselected texels of the patch's own channel do not count, so select whole patches: a selection that cuts through a large area moves the piece it cuts off. |
 | `channel`, `shade` | Set the channel, or set an absolute shade. |
 
 `match`, `curve`, `level` and `relief` take an optional `ramp` that feathers the weight from 0 at `from` to 1 at `to`. `center` measures the distance from that value, and a list of ramps multiplies. Use a ramp wherever a selection edge would otherwise show a hard step.
@@ -72,7 +72,7 @@ Operations run in order. Each acts only on mapped texels that its `when` selects
 - **Lighting is not texture.** Dark streaks that follow deep strand grooves are geometry lit by the scene. elf-male-a's olive streaks stayed the same in the client after every hair shade was lifted to at least 64. Check whether the colour is reachable from the palette row before you edit.
 - **Dim client lighting** (about half brightness in the inspect views) makes the beige end of a brown row read as olive.
 - **Bright ovals on smooth scalps** are partly specular lighting. A `curve` removes the baked part, but a lit glow remains.
-- **Dark patches in light hair** never show on the sheets, only in the client. Two causes: shades 254 and 255 (cap them at 252 with a `curve`), and a head without the game's `oldm_head` or `oldf_head` material, where partly transparent palette rows draw as metal (`head_normalize.py` `material`). `test_head_normalize.py` checks both on the published library.
+- **Dark patches in light hair** never show on the sheets, only in the client. Two causes: shades 254 and 255 (cap them at 252 with a `curve`; `level`, `relief` and later copies of their texels end at 253 at most), and a head without the game's `oldm_head` or `oldf_head` material, where partly transparent palette rows draw as metal (`head_normalize.py` `material`). `test_head_normalize.py` checks both on the published library, and `publish_library.py stage` refuses a head without the material.
 - **Approval:** sheets never approve appearance. Repaired heads need a client check and the user's acceptance before publication.
 
 ## Repair records
