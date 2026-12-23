@@ -164,7 +164,10 @@ class PaintTest(unittest.TestCase):
         self.assertGreater((layer[shown] == L["metal2"]).mean(), 0.35)  # a spiked pad's plates are steel, bound in hide
         self.assertFalse((layer[shown & (read['rim'] < 0.004)] == L['metal2']).any())
         _, piped_read, (_, piped, _, _) = self._painted('piped')
-        self.assertFalse((piped == L['metal2']).any())  # the other styles' are hide
+        self.assertGreater((piped == L['metal2']).mean(), 0.2)  # a piped pad's are steel inside the cord
+        self.assertFalse((piped[piped_read['rim'] < 0.004] == L['metal2']).any())
+        _, _, (_, fringed, _, _) = self._painted('fringed')
+        self.assertFalse((fringed == L['metal2']).any())  # a fringed pad's are hide
         self.assertTrue(((shade >= 30) & (shade <= 240)).all())
         self.assertLess(rough[role('spike')].max(), rough[role('strap')].min())  # steel is the smoother
         inside = role('cap', 'lame') & (read['face'] < 0.5)
@@ -185,7 +188,7 @@ class PaintTest(unittest.TestCase):
         shade, layer, height, _ = pads.paint(points, np.zeros(count, int), normals, fields, marks, wear=0.0)
         self.assertTrue((layer[rim < 0.005] == L['cloth2']).all())
         self.assertFalse((layer[rim > 0.006] == L['cloth2']).any())
-        self.assertTrue((layer[rim > 0.02] == L['leather1']).all())
+        self.assertTrue((layer[rim > 0.02] == L['metal2']).all())  # steel inside the cord and its rivets
         self.assertTrue((layer == L['metal1']).any())  # its rivets
         self.assertGreater(height[rim < 0.005].mean(), height[rim > 0.02].mean())  # the cord stands proud
         other, daubed, _, _ = pads.paint(points, np.zeros(count, int), normals, fields, {**marks, 'style': 'spiked'}, wear=0.0)

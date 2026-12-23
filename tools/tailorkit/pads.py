@@ -10,12 +10,12 @@ outside (`_reach`), evened to a plate's own smooth shape and never under what it
 read about a point a set depth under the shoulder's corner and the plates round the arm's own middle line, not about
 the shoulder's joint: the Human male's joint lies 11 cm inside his shoulder and against the arm's inner side, the
 Human female's 4 cm, and read about it his cap came out twice hers and up his collar (2026-12-23). By its
-`style`: `piped` (the Aurora Angels'), smooth plates edged in a cord and riveted; `spiked` (the Godz'), riveted
+`style`: `piped` (the Aurora Angels'), smooth steel plates edged in a cord and riveted; `spiked` (the Godz'), riveted
 steel plates bound in hide, with steel spikes and daubs of the gang's colour; `fringed` (the Ghost Riders'), one plate under the cap,
 stitched and set with conchos, a leather fringe hung from its lower edge.
 
-Channels on a shoulder part: the plates in the first leather, a spiked pad's in the second metal (steel, bound in the
-first leather along its edges); the strap and the fringe in the second leather; the piping, the daubs and the conchos'
+Channels on a shoulder part: a fringed pad's plates in the first leather, a piped or spiked pad's in the second metal (steel; a spiked pad's
+bound in the first leather along its edges); the strap and the fringe in the second leather; the piping, the daubs and the conchos'
 stones in the second cloth; rivets, conchos and spikes in the first metal. A pad lifts with the
 arm and passes through the collar and the neck as the stock ones do: accessories may clip what moves past them
 (user, 2026-11-27)."""
@@ -306,15 +306,15 @@ def paint(points, roles, normals, fields, marks, wear=0.5):
     rough = np.full(count, {'piped': 0.5, 'spiked': 0.7, 'fringed': 0.8}[style])  # a moulded plate carries a sheen; hide does not
     metal = np.zeros(count, bool)
     cord = np.zeros(count, bool)
+    steel = np.zeros(count, bool)
     shade -= 34 * (role('lame') & outside) * (1 - _smooth(0.0, 0.016, top))  # each plate lies in the shade of the one over it
     if style == 'piped':  # a cord sewn round every plate's edge, a row of rivets inside it
         cord = shown & (rim < 0.0055)
         twist = 0.5 + 0.5 * np.sin(2 * np.pi * (run + 0.6 * rim) / 0.004)
         shade = np.where(cord, 150 + 26 * (twist - 0.5), shade)
         height += cord * 0.0013 * np.sin(np.pi * np.clip(rim / 0.0055, 0.0, 1.0))
-        shade -= STITCHED * shown * _stitches(rim - 0.0085, run)
         metal = shown & (np.hypot(np.mod(run, 0.030) - 0.015, rim - 0.014) < 0.0030)
-        shade += 16 * shown * ~cord * np.clip(normals @ _unit(np.array([0.3, 0.4, 0.85])), 0.0, 1.0) ** 4  # a moulded plate's sheen
+        steel = shown & ~cord & ~metal  # the plates steel inside their cord, as the Angels' sheet draws them (2026-12-23: hide, they read as part of the jacket)
     elif style == 'spiked':  # steel plate bound in hide along its edge and riveted through it, the gang's colour daubed on it
         steel = shown & (rim > 0.0065)
         metal = shown & (np.hypot(np.mod(run, 0.026) - 0.013, rim - 0.011) < 0.0032)
@@ -323,14 +323,7 @@ def paint(points, roles, normals, fields, marks, wear=0.5):
         cord = shown & ~metal & (rim > 0.008) & (_smooth(0.60, 0.68, texture.grain(points, 0.034, seed=811)) * (0.5 + texture.grain(points, 0.004, seed=813))
                                                  * _smooth(0.008, 0.030, rim + 0.012 * (texture.grain(points, 0.009, seed=817) - 0.5)) > 0.6)
         steel &= ~cord & ~metal
-        brushed = texture.grain(points * np.array([9.0, 9.0, 1.0]), 0.004, seed=841)  # worked steel: brushed down its length, dull, pitted and rust-stained
-        plain = 128 + 22 * (brushed - 0.5) + 30 * np.clip(normals @ _unit(np.array([0.3, 0.4, 0.85])), 0.0, 1.0) ** 3
-        plain -= wear * 46 * _smooth(0.58, 0.78, texture.grain(points, 0.022, seed=843)) + wear * 20 * _smooth(0.7, 0.8, texture.grain(points, 0.003, seed=845))
-        plain += wear * 30 * _smooth(0.0, 0.004, 0.0105 - rim)  # worn bright beside its binding
-        shade = np.where(steel, plain, shade)
-        layer = np.where(steel, export.LAYERS['metal2'], layer)
-        rough = np.where(steel, 0.46 + 0.2 * wear * _smooth(0.58, 0.78, texture.grain(points, 0.022, seed=843)), rough)
-        height = np.where(steel, 0.00006 * brushed, height) + 0.0006 * (shown & ~steel & ~cord)  # the binding stands proud of the plate
+        height += 0.0006 * (shown & ~steel & ~cord)  # the binding stands proud of the plate
         shade = np.where(cord, 138 + 30 * (texture.grain(points, 0.005, seed=815) - 0.5), shade)
         shade -= STITCHED * shown * _stitches(rim - 0.0045, run)  # the binding's stitches
     else:  # tooled hide: a stitched edge, a line scored inside it, conchos with a stone in each
@@ -341,6 +334,17 @@ def paint(points, roles, normals, fields, marks, wear=0.5):
         cord = shown & (disc < 0.0022)
         shade = np.where(cord, 170.0, shade)
         shade += wear * 22 * shown * (1 - _smooth(0.0, 0.004, rim))
+    if steel.any():  # worked steel: brushed down its length, dull, pitted and rust-stained; a piped pad's is kept, and brighter
+        kept = 0.5 if style == 'piped' else 1.0
+        brushed = texture.grain(points * np.array([9.0, 9.0, 1.0]), 0.004, seed=841)
+        stained = _smooth(0.58, 0.78, texture.grain(points, 0.022, seed=843))
+        plain = (128 if style == 'spiked' else 144) + 22 * (brushed - 0.5) + 30 * np.clip(normals @ _unit(np.array([0.3, 0.4, 0.85])), 0.0, 1.0) ** 3
+        plain -= kept * wear * (46 * stained + 20 * _smooth(0.7, 0.8, texture.grain(points, 0.003, seed=845)))
+        plain += wear * 30 * _smooth(0.0, 0.004, 0.0105 - rim)  # worn bright beside its binding or its cord
+        shade = np.where(steel, plain, shade)
+        layer = np.where(steel, export.LAYERS['metal2'], layer)
+        rough = np.where(steel, (0.46 if style == 'spiked' else 0.38) + 0.2 * kept * wear * stained, rough)
+        height = np.where(steel, 0.00006 * brushed, height)
     layer = np.where(cord, export.LAYERS['cloth2'], layer)
     metal &= ~cord
     shade = np.where(plate & ~outside, INNER, shade)
