@@ -27,7 +27,7 @@
  },
  "notes": [
   "Redone to its panel's detail after the Koshari pilot (user, 2026-12-22: \"Redo the gangs\", then \"Still so much detail missing\").",
-  "Top: a black T-shirt, the gang's winged A printed on its chest in pink, lit. Over it, on the robe slot (robe 7020, `jacket --kind 'street jacket' --open --trim piping --sign 'winged a'`), a black riding jacket cut off at the belt and worn open: a stand collar, snaps, pink piping down each front, a pink band and a narrower one round each upper sleeve, the winged A in a ring on the right sleeve and on its back, a buttoned strap on each shoulder. The sheet's hard shoulder plates and forearm guards are left out (the jacket hides the arms).",
+  "Top: a black T-shirt, the gang's winged A printed on its chest in pink, lit. Over it, on the robe slot (robe 7020, `jacket --kind 'street jacket' --open --trim piping --sign 'winged a'`), a black riding jacket cut off at the belt and worn open: a stand collar, snaps, pink piping down each front, a pink band and a narrower one round each upper sleeve, the winged A in a ring on the right sleeve and on its back, a buttoned strap on each shoulder. On the shoulder slot, shoulder pads of their own (`pads`, style `piped`; user, 2026-12-23: \"we are missing the shoulder pads\"), fitted over the jacket: a moulded black cap over each shoulder and two plates lapped down the sleeve under it, each edged in a pink cord and riveted; the blueprint without the jacket wears none. The sheet's forearm guards are left out (the jacket hides the arms).",
   "Belt slot: a black leather belt and buckle and the gang's gear (`gear`): a holster strapped to the right thigh with its pistol and a flapped pouch strapped to the left.",
   "Trousers: black work trousers with cargo pockets, a pink stripe down the outside of each leg, lit, the gang's marks daubed on the legs in pink, a hard black shell strapped over each knee and a moulded guard strapped to each shin under it, a pink diamond on it; a wallet chain on the left hip; the legs bloused over tall boots laced up the shins, a buckled strap round each (drawn on the shins). Boots: black work boots, pink laces.",
   "Hands: black fingerless gloves, a strap and snap across each.",
@@ -39,7 +39,7 @@
   "shirt": {
    "kind": "tee",
    "sleeve": {
-    "to": 0.45,
+    "to": 0.6,
     "end": "cuff"
    },
    "collar": true,
@@ -95,7 +95,11 @@
     "trim": "piping",
     "sign": "winged a"
    }
-  ]
+  ],
+  "shoulders": {
+   "kind": "pads",
+   "style": "piped"
+  }
  },
  "variants": []
 }

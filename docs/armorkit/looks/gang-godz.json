@@ -64,6 +64,13 @@
    "cloth1": 60,
    "metal1": 8,
    "metal2": 2
+  },
+  "shoulder": {
+   "leather1": 23,
+   "leather2": 23,
+   "cloth2": 89,
+   "metal1": 4,
+   "metal2": 4
   }
  },
  "blueprints": [
@@ -76,7 +83,7 @@
     "belt": 7010,
     "pelvis": 7010,
     "robe": 0,
-    "shoulder": 0,
+    "shoulder": 7010,
     "bicep": 7010,
     "forearm": 7010,
     "hand": 7010,

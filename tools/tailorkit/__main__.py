@@ -1,4 +1,5 @@
-"""Command line for the tailor kit: build a procedural outfit on one body (`tailor.run`), and write the ledger of an
+"""Command line for the tailor kit: build a procedural outfit on one body (`tailor.run`), its jacket (`jacket.write`) and its
+shoulder pads (`pads.run`), and write the ledger of an
 outfit's builds that armorkit's `publish --record` pins (`tailor.ledger`) and the registry its `publish REGISTRY` takes
 (`register.registered`)."""
 import argparse
@@ -44,6 +45,15 @@ def command_jacket(args):
         review = robe.review(args.output, args.body_pack, args.animations, body=args.body, sheet=sheet, sheet_only=True, outfit=outfit)
         result.update(sheet=str(sheet), inside=review['inside'])
     print(json.dumps(result))
+    if not record['gates']['passed']:
+        raise SystemExit(1)
+
+
+def command_pads(args):
+    from . import design, pads
+    record = pads.run(args.output, args.body_pack, args.over, layout_library(args.xatlas), design.load(args.design), body=args.body, robe=args.robe,
+                      game=args.nwn_root, packs=args.pack, resources=args.resources, wear=args.wear, number=args.number)
+    print(json.dumps({'body': args.body, 'models': record['models'], 'gates': record['gates'], 'compiled': record.get('compiled')}))
     if not record['gates']['passed']:
         raise SystemExit(1)
 
@@ -96,6 +106,19 @@ def main(argv=None):
     p.add_argument('--shoulders', action='store_true', help='smooth the fitted armholes and seat the lining behind the finished shoulders')
     p.add_argument('--seated', action='store_true', help='bind seated joints and stage a body overlay (requires --detail --shoulders)')
     p.set_defaults(handler=command_jacket)
+    p = commands.add_parser('pads', help="build a design's shoulder pads on the shoulder slot on one body, over its built outfit")
+    p.add_argument('output', help='a folder for the pads: their ASCII and compiled models, textures and bake.json')
+    p.add_argument('--design', required=True, help="the outfit's design, which names its shoulders: a file, or a model's name in docs/tailorkit/designs")
+    p.add_argument('--over', required=True, help="folder of the outfit's compiled parts they are fitted over (its build's resources)")
+    p.add_argument('--robe', help="folder of the outfit's jacket (its build's resources): the pads are fitted over it, and have no strap")
+    p.add_argument('--number', type=int, help="the pads' part number, and the outfit's parts' (default the design's)")
+    p.add_argument('--body', default='pmh0'); p.add_argument('--body-pack', required=True, help="folder holding the bodies' models")
+    p.add_argument('--xatlas', required=True, help='folder holding the layout library (from the local runtime binding)')
+    p.add_argument('--wear', type=float, help="default the design's")
+    p.add_argument('--nwn-root', help='game install folder: the pads are compiled with its compiler')
+    p.add_argument('--pack', action='append', default=[], help="built pack folder the compiler reads and the pads' names are checked against")
+    p.add_argument('--resources', action='append', default=[], help='folder the compiler looks animations up in')
+    p.set_defaults(handler=command_pads)
     p = commands.add_parser('ledger', help="write the record of an outfit's builds for armorkit's publish --record")
     p.add_argument('ledger', help='the file to write')
     p.add_argument('--bake', action='append', required=True, help="a build's folder or its variant's (OUTPUT/<number>); repeat for each")

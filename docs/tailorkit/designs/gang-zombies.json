@@ -37,7 +37,7 @@
   "shirt": {
    "kind": "tee",
    "sleeve": {
-    "to": 0.45,
+    "to": 0.6,
     "end": "cuff"
    },
    "collar": true,

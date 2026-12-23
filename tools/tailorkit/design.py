@@ -12,7 +12,8 @@ sheet by Claude and approved by the user before it is built. `docs/tailorkit/des
 Each garment names its `kind` from the kinds TailorKit can build (`KINDS`) and its cut and trim; its colours are the
 look file's (armorkit's `blueprint`), each piece on the channel its kind paints it in. What a garment leaves out
 takes the kind's defaults (`DEFAULTS`), which are the street vendor's as it was built before designs (2026-12-09).
-A `robe` is a jacket, which the kit's `jacket` command builds on its own (`jacket.write`), not `tailor.run`.
+A `robe` is a jacket, which the kit's `jacket` command builds on its own (`jacket.write`), not `tailor.run`;
+`shoulders` are shoulder pads, which its `pads` command builds over the finished outfit (`pads.run`).
 Its `look` is a file of the repository. `load` reads and checks one and gives it back whole, every default filled in, so the builders read one shape."""
 
 import copy
@@ -31,7 +32,7 @@ DESIGNS = REPO / 'docs' / 'tailorkit' / 'designs'
 DEFAULTS = {
     'shirt': {
         'work shirt': {
-            'sleeve': {'to': 0.45, 'end': 'cuff'},  # of the upper arm from the shoulder joint to the elbow; its end a cuff turned up or `rolled`;
+            'sleeve': {'to': 0.6, 'end': 'cuff'},  # of the upper arm from the shoulder joint to the elbow; its end a cuff turned up or `rolled`;
             # `to` 1.0 and `end` `long`: it runs on over the forearm to the wrist (the forearms then `shirt sleeves`)
             'collar': True, 'placket': True, 'pocket': 'left', 'hood': False,
             'neck': 'buttoned',  # or `open`: unbuttoned at the top, the collar laid open and the chest bare in a V with a chain on it
@@ -52,7 +53,7 @@ DEFAULTS = {
         # `badge`: a metal shield over the left; `vest`: a `hi-vis` vest drawn over it (the second leather, its
         # reflective bands the second cloth, with the shirt's own), the shirt showing at the neck, the shoulders and the waist
         'uniform shirt': {
-            'sleeve': {'to': 0.45, 'end': 'cuff'},
+            'sleeve': {'to': 0.6, 'end': 'cuff'},
             'collar': True, 'placket': True, 'zip': False, 'pocket': 'both', 'hood': False, 'neck': 'buttoned',
             'stripe': {'below_neck': 0.215, 'width': 0.05, 'sleeve_from': 0.035}, 'patch': 'both',
             'name': False, 'badge': False, 'vest': 'none',
@@ -63,7 +64,7 @@ DEFAULTS = {
         # chest (`motif.PRINTS`), in the second cloth, or under a cut-off, which is drawn in that, the second leather; `necklace`: two chains
         # hung round the neck over it (the first metal); `dark` as below
         'tee': {
-            'sleeve': {'to': 0.45, 'end': 'cuff'}, 'collar': True, 'placket': False, 'pocket': None, 'hood': False, 'neck': 'buttoned',
+            'sleeve': {'to': 0.6, 'end': 'cuff'}, 'collar': True, 'placket': False, 'pocket': None, 'hood': False, 'neck': 'buttoned',
             'stripe': {'below_neck': 0.215, 'width': 0.05, 'sleeve_from': 0.035}, 'patch': 'right', 'vest': 'none',
             'print': None, 'necklace': False,
             'ink': 'light',  # the print's: `dark` is drawn low, a black print on a pale shirt
@@ -153,10 +154,17 @@ DEFAULTS = {
         # each front, round each upper sleeve and the cuffs
         'street jacket': {'open': True, 'trim': 'woven', 'sign': 'sun sign'},  # its `trim` woven bands or plain `piping`; the gang's `sign` on its back and right sleeve (`jacket.STYLE`)
     },
+    # shoulder pads (`pads`), a piece of their own on the shoulder slot, which the kit's `pads` command builds over the finished outfit (and its
+    # jacket), not `tailor.run`. `style`: `piped` plates edged in a cord, `spiked` riveted hide with steel spikes, or `fringed`, a tooled plate with
+    # a leather fringe. A design that has none leaves `shoulders` out (`ABSENT`)
+    'shoulders': {
+        'pads': {'style': 'piped'},
+    },
 }
 # The settings that take one of a few values (a list setting: any of them, each once); the rest are numbers or flags.
 CHOICES = {
     ('shirt', 'sleeve.end'): ('cuff', 'rolled', 'long'), ('forearms', 'cuff'): ('buttoned', 'elastic', None), ('shirt', 'neck'): ('buttoned', 'open'), ('shirt', 'pocket'): ('left', 'right', 'both', None), ('shirt', 'patch'): ('left', 'right', 'both', None), ('shirt', 'tie'): ('neat', 'loose', None), ('shirt', 'vest'): ('none', 'hi-vis', 'cut-off', None), ('shirt', 'print'): ('sun sign', 'crown', 'winged a', 'eagle', 'skull', 'grin', 'maw', None), ('shirt', 'ink'): ('light', 'dark', None), ('shirt', 'vest_rags'): ('tatters', 'fringe', None), ('shirt', 'forearm_gear'): ('guards', 'wraps', None),
+    ('shoulders', 'style'): ('piped', 'spiked', 'fringed'),
     ('robe', 'trim'): ('woven', 'piping', None), ('robe', 'sign'): ('sun sign', 'crown', 'winged a', 'eagle', 'skull', 'grin', 'maw', None),
     ('apron', 'material'): ('canvas', 'leather'), ('apron', 'straps'): ('neck', 'crossback'), ('apron', 'pockets'): ('chest', 'hip'),
     ('belt', 'pieces'): ('reader', 'holder', 'bottles', 'towel', 'opener', 'pouches', 'hip cloth', 'holster', 'bullets', 'vials', 'tusks', 'leg pouch', 'sling'),
@@ -172,6 +180,7 @@ GARMENTS = tuple(DEFAULTS)
 GLOW_CHANNELS = ('cloth1', 'cloth2', 'leather1', 'leather2', 'metal1', 'metal2')  # a design's `glow` lights one of them on a part
 GLOW_PARTS = ('chest', 'bicep', 'fore', 'hand', 'pelvis', 'leg', 'shin', 'foot')  # the fitted parts, as `tailor.kind_of` names them
 OPTIONAL = ('apron', 'belt', 'neck')  # may be null: the outfit has none
+ABSENT = ('shoulders',)  # may be left out, and is then no garment of the design: the designs written before it existed read, and hash (`digest`), as they did
 KINDS = {garment: tuple(kinds) for garment, kinds in DEFAULTS.items()}
 NULLABLE = ('stripe', 'patch', 'pocket', 'tie', 'print')  # settings that may be null: there is none
 VARIANT_KEYS = {'name', 'number', 'dirt', 'coated', 'belt', 'bag'}  # a belt-slot variant: the apron soiled, coated, or worn without the
@@ -269,6 +278,8 @@ def validate(document):
                 require(isinstance(robe, dict) and type(robe.get('number')) is int, f'{model}.robe[{k}]: a robe has its number')
                 require(1000 <= robe['number'] <= 9999, f'{model}.robe[{k}]: its number is a part number 1000-9999')
                 garments['robe'].append({'number': robe['number'], **_garment('robe', {key: value for key, value in robe.items() if key != 'number'}, f'{model}.robe[{k}]')})
+            continue
+        if name in ABSENT and given.get(name) is None:
             continue
         require(name in given, f'{model}: it says what is worn as its {name}' + (' (null for none)' if name in OPTIONAL else ''))
         if given[name] is None:

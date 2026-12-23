@@ -67,7 +67,9 @@ DEEPER = 0.004  # metres an under end runs past the plane beyond the contract's 
 SET_IN = 3  # rounds a set-in sleeve's deepening eases in from where the chest hides it (`shirt`)
 BLEND = 0.06  # metres from a joint plane over which an end is brought to its envelope
 MARGIN = 0.004  # metres an over end stands outside the envelope and an under end inside it: a coarse end's section, read between its rings, lies up to a millimetre nearer
-SLEEVE = 0.45  # of the upper arm from the shoulder joint to the elbow: where a short sleeve's hem lies
+SLEEVE = 0.6  # of the upper arm from the shoulder joint to the elbow: where a short sleeve's hem lies. 0.45 until 2026-12-23, read off the street vendor's
+# sheet and kept by every kind after it: measured from the joint, which lies inside the shoulder, it left a sleeve that ended on the shoulder's own curve
+# (user: "many of our procedural short-sleeved outfits have the sleeves a bit too short", then "fix the vendor and any others")
 CUFF = 0.032  # metres of the sleeve above its hem turned up as a cuff
 CUFF_OUT = 0.0025  # metres the cuff stands over the sleeve
 ROLL = (0.050, 0.007)  # metres: a long sleeve rolled up to the elbow, how tall its roll and how far it stands over the sleeve
