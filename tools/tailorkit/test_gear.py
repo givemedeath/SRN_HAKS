@@ -200,7 +200,10 @@ class KneeShellTest(unittest.TestCase):
     def test_a_shell_stands_on_each_shins_front_over_the_knee(self):
         parts = self._parts()
         before = {token: len(part['f']) for token, part in parts.items()}
+        open_before = tailor.gaping(parts)
         added = tailor.knee_shells(parts, TrousersTest.LEGS)
+        self.assertEqual(tailor.gaping(parts), open_before)  # a shell has no back: that is no opening of the shin
+        self.assertNotEqual(tailor.gaping({token: {'v': part['v'], 'f': part['f']} for token, part in parts.items()}), open_before)
         half_w, half_h, drop, rim, crown = tailor.KNEE_SHELL[:5]
         for side, out in (('l', -1.0), ('r', 1.0)):
             shin = parts['shin' + side]

@@ -4093,15 +4093,20 @@ def torn(parts, places):
 OPENINGS = {'chest': 1}  # how many times a finished part stands open: a shirt round the neck, every other part nowhere
 SHUT = 0.0002  # metres: points this close are one, read so
 SLIT = 0.002  # metres an opening is across at the least
+STOOD_ON = ('pad',)  # roles stood on a part, their rims sunk into its cloth: a knee pad's shell has no back, and that is no opening of the shin
 
 
 def gaping(parts):
     """Per part that stands open more often than `OPENINGS` says, how far across in metres the widest opening too many is
     (the widest of all is taken for the neck's). `torn` reads what comes apart after the parts are made; a part torn while
-    it is cut starts out open, its two sides already two places: the sleeves the old setting-in tore by up to 2.6 cm."""
+    it is cut starts out open, its two sides already two places: the sleeves the old setting-in tore by up to 2.6 cm.
+    Faces of the roles `STOOD_ON` are left out: the part under them is read as it stands without them (the Koshari's
+    shins were refused for their knee pads' shells, 195 mm across, 2026-12-23)."""
     out = {}
     for token, part in parts.items():
         v, f = np.asarray(part['v'], float), np.asarray(part['f'], int)
+        if 'role' in part:
+            f = f[~np.isin(np.asarray(part['role']), [ROLES.index(role) for role in STOOD_ON])]
         near = scipy.spatial.cKDTree(v).query_pairs(SHUT, output_type='ndarray')
         joins = lambda pairs, n: scipy.sparse.csgraph.connected_components(scipy.sparse.coo_matrix((np.ones(len(pairs)), pairs.T), (n, n)), directed=False)[1]
         place = joins(near, len(v))
