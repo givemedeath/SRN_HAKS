@@ -165,6 +165,23 @@ class LanyardTests(unittest.TestCase):
         self.assertLess(after, lanyard.STEPS)
         self.assertTrue((((result - sunk) * out[:, None]).sum(axis=2) > -1e-9).all())  # none is let back in
 
+    def test_what_is_eased_round_the_neck_comes_down_onto_the_strands_without_a_step(self):
+        flat = np.zeros((90, 4, 3))
+        flat[:, :, 0], flat[:, 2:, 1] = np.arange(90)[:, None] * 0.01, 0.001  # sections in a row, facing +y
+        ends = (27, 66)
+        for lifted in ((24, 25), (69,), (20,)):  # beside the ring on either strand, and just past what is eased
+            with self.subTest(lifted=lifted):
+                sunk = flat.copy()
+                sunk[list(lifted), :, 1] += 0.010
+                result, before, after = lanyard.eased(sunk, flat, ends)
+                stands = (result - flat)[:, 0, 1]
+                self.assertAlmostEqual(before, 0.010)
+                read = np.abs(np.diff(stands))[ends[0] - lanyard.BESIDE - 1:ends[1] + lanyard.BESIDE + 1]
+                self.assertAlmostEqual(after, read.max())  # the step onto each strand is read too
+                self.assertLess(after, lanyard.STEPS)
+                self.assertTrue((stands >= (sunk - flat)[:, 0, 1] - 1e-12).all())
+                self.assertEqual(stands[[0, -1]].tolist(), [0.0, 0.0])
+
     def test_a_strap_lifted_into_the_collars_wall_is_cleared_again(self):
         # a standing collar of posts with gaps between, 1 cm off the neck: some sections lie down in it, some come out over it
         posts = [CHEST]

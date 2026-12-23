@@ -87,6 +87,26 @@ class LinedPartTest(unittest.TestCase):
         self.assertGreater(tailor.drawn_under(part, over, (0.0, 0.0, 0.0), (0.0, 0.0, 1.0)), 0)
         self.assertEqual(tailor.torn({'leg': part}, places), {})
 
+    def test_a_part_torn_while_it_was_cut_is_told_by_where_it_stands_open(self):
+        v, f = _ball(0.3)
+        f, cut = f.copy(), v[f].mean(axis=1)[:, 0] > 0.1
+        f[cut] += len(v)  # in two maps, each with its own copies at the seam
+        v = np.concatenate([v, v])
+        seam = np.intersect1d(f[cut] - len(v) // 2, f[~cut])
+        whole = {'v': v.copy(), 'f': f}
+        self.assertEqual(tailor.gaping({'bicepl': whole}), {})
+        open_top = {'v': v, 'f': f[v[f][:, :, 2].min(axis=1) < 0.25]}
+        self.assertEqual(tailor.gaping({'chest': open_top}), {})  # the neck
+        self.assertEqual(list(tailor.gaping({'bicepl': open_top})), ['bicepl'])
+        one = seam[np.argmin(v[seam][:, 2])]
+        for part in (whole, open_top):
+            part['v'] = part['v'].copy()
+            part['v'][one] += [0.0, 0.0, -0.01]  # one copy went before anyone read where the points were
+        places = {'bicepl': tailor.mesh_ops.weld_ids(whole['v'], tailor.split.WELD)}
+        self.assertEqual(tailor.torn({'bicepl': whole}, places), {})
+        self.assertGreater(tailor.gaping({'bicepl': whole})['bicepl'], 0.009)
+        self.assertIn('chest', tailor.gaping({'chest': open_top}))
+
     def test_a_part_with_no_cap_is_left(self):
         v, f = _ball(0.3, centre=(0.9, 0.0, 0.0))
         part = {'v': v.copy(), 'f': f, 'role': np.full(len(f), SHELL)}

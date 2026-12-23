@@ -53,6 +53,7 @@ UNEVEN = 0.003  # metres: two sections side by side round the neck pushed out by
 SPAN = 5  # sections either way a dip in what the strap was pushed out is filled over
 BESIDE = 6  # sections down each strand, past where it leaves the neck, eased with those round it
 EASINGS = 5  # times at most the strap is pushed clear and eased
+FALL = 0.0015  # metres a section less from one to the next, where what is eased round the neck comes down onto the strands
 STEPS = 0.005  # metres two neighbours round the neck may stand apart in what they were pushed out (`gates`)
 TEXELS = 128
 BUDGET = 8000  # as every accessory (user decision 2026-11-25)
@@ -328,15 +329,23 @@ def shared(amounts, span=SPAN, rounds=40):
 
 def eased(corners, laid_at, ends):
     """(the strap's sections `pushed` out from where they were `laid_at`, those round the neck pushed as `shared`; the
-    greatest step between two neighbours of them before, and after). A strap that lies even already is left alone."""
+    greatest step between two neighbours of them, or to the next section down a strand, before, and after). A strap that
+    lies even already is left alone. The strands come down from it by `FALL` a section: ended where the easing ends, it
+    left a step of up to 6 mm under the collar in front (the Large Troll male, 2026-12-23)."""
     out = _unit(laid_at[:, 2] + laid_at[:, 3] - laid_at[:, 0] - laid_at[:, 1])
     amounts = ((corners - laid_at).mean(axis=1) * out).sum(axis=1)
     part = slice(max(0, ends[0] - BESIDE), ends[1] + BESIDE + 1)
-    before = float(np.abs(np.diff(amounts[part])).max())
+    read = slice(max(0, part.start - 1), part.stop + 1)
+    before = float(np.abs(np.diff(amounts[read])).max())
     if before <= UNEVEN:
         return corners, before, before
     amounts[part] = shared(amounts[part])
-    return laid_at + amounts[:, None, None] * out[:, None], before, float(np.abs(np.diff(amounts[part])).max())
+    at = np.arange(len(amounts))
+    beyond = [k for k in (part.start - 1, part.stop) if 0 <= k < len(amounts)]
+    # down from the eased part both ways, and up into it to a section beside it that itself stands higher
+    slope = lambda ids: (amounts[ids][:, None] - FALL * np.abs(at[ids][:, None] - at)).max(axis=0, initial=0.0)
+    amounts = np.maximum(amounts, np.maximum(slope(at[part]), slope(np.array(beyond, int))))
+    return laid_at + amounts[:, None, None] * out[:, None], before, float(np.abs(np.diff(amounts[read])).max())
 
 
 def build(bones, chest, neck):

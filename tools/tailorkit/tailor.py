@@ -30,6 +30,7 @@ import shutil
 from pathlib import Path
 
 import numpy as np
+import scipy.sparse.csgraph
 import scipy.spatial
 
 from tools.robes import mesh_ops
@@ -2919,6 +2920,36 @@ def torn(parts, places):
     return out
 
 
+OPENINGS = {'chest': 1}  # how many times a finished part stands open: a shirt round the neck, every other part nowhere
+SHUT = 0.0002  # metres: points this close are one, read so
+SLIT = 0.002  # metres an opening is across at the least
+
+
+def gaping(parts):
+    """Per part that stands open more often than `OPENINGS` says, how far across in metres the widest opening too many is
+    (the widest of all is taken for the neck's). `torn` reads what comes apart after the parts are made; a part torn while
+    it is cut starts out open, its two sides already two places: the sleeves the old setting-in tore by up to 2.6 cm."""
+    out = {}
+    for token, part in parts.items():
+        v, f = np.asarray(part['v'], float), np.asarray(part['f'], int)
+        near = scipy.spatial.cKDTree(v).query_pairs(SHUT, output_type='ndarray')
+        joins = lambda pairs, n: scipy.sparse.csgraph.connected_components(scipy.sparse.coo_matrix((np.ones(len(pairs)), pairs.T), (n, n)), directed=False)[1]
+        place = joins(near, len(v))
+        edges, count = np.unique(np.sort(place[f][:, [[0, 1], [1, 2], [2, 0]]].reshape(-1, 2), axis=1), axis=0, return_counts=True)
+        rim = edges[(count % 2 == 1) & (edges[:, 0] != edges[:, 1])]  # a face drawn into a line by `SHUT` still counts true
+        if not len(rim):
+            continue
+        at = np.zeros((int(place.max()) + 1, 3))
+        at[place] = v
+        ids, rim = np.unique(rim, return_inverse=True)
+        whole = joins(rim.reshape(-1, 2), len(ids))
+        across = sorted((float(np.linalg.norm(np.ptp(at[ids[whole == k]], axis=0))) for k in range(whole.max() + 1)), reverse=True)
+        more = [one for one in across[OPENINGS.get(token, 0):] if one > SLIT]
+        if more:
+            out[token] = round(more[0], 4)
+    return out
+
+
 UNDER = (0.03, 10, 0.15)  # metres past a joint's plane, inside the part over it, a cap's stray points are drawn toward; the
 # halvings their way is found in; and how much further than found they go
 
@@ -3273,7 +3304,9 @@ def run(output, body_pack, body_textures, number, xatlas, *, body='pmh0', game=N
             failures.append(f'{name}: {count} triangles, over the budget of {ACCESSORY_BUDGET}')
     failures += [f'{names["neck"]}: {reason}' for reason in cap_failures]
     failures += [f'{names[token]}: torn open {apart * 1000:.1f} mm along a texture seam' for token, apart in torn(parts, places).items()]
-    if notes.get('belted'):  # a shirt ended at its belt: what shows between the two once the wearer moves
+    failures += [f'{names[token]}: stands open, {across * 1000:.0f} mm across' for token, across in gaping(parts).items()]
+    if not aproned and garments['belt'] is not None:  # a shirt tucked in at its belt, drawn up to it (`belted`) or not: what
+        # shows between the two once the wearer moves
         from . import waist
         cloth = (parts['chest']['v'], parts['chest']['f'])
         hips = (joined([(parts[t]['v'], parts[t]['f']) for t in ('pelvis', 'legl', 'legr')]), (belt_v, belt_f), bones,

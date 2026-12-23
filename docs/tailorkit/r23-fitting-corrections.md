@@ -141,9 +141,16 @@ The sections above stay as planned. Where they differ from this one, this one ho
   steps moved one copy of a point on a texture seam and not the other, `held_to_contract` and `drawn_under`, and the part
   tore open between them: over the belt in plain sight on `pmg2`, behind the belt or at its edge on the other tucked shirts, and up to
   33 mm at the ends of the trouser legs, under the hems. The published kit does the same. Both steps now move every copy,
-  and so does `yoked`, which left what closes a sleeve behind: `torn` found 5 mm of it on `pmh0`'s office worker.
+  and so does `yoked`, which left what closes a sleeve behind: `torn` found two points of one place 5 mm apart in `pmh0`'s
+  sleeves (no edge stood open there).
   `torn` refuses an outfit whose copies came apart, and `waist.undrawn` one whose inside is seen from any side (limit
   50 mm2; that hole read 400, the ten bodies now 0 to 21).
+* **Found reviewing the change** (2026-12-23). `torn` compares with the parts as they were made, so it missed a part torn
+  while it was cut, as the sleeves of D2 were; `gaping` refuses any finished part that stands open, but for the neck. The
+  waist's gates ran only where `belted` had drawn a shirt up; they now run for every shirt tucked in at a dress belt. And
+  the strap's easing ended in a step where the strands leave the collar in front, up to 6 mm on `pmg2`, which `strapStep`
+  did not read; the strands now come down by 1.5 mm a section and the gate reads across. The trial's client pictures show
+  the strap before this.
 * **The Fit bodies change, the street vendor too.** The kit as it was before this work (`79e015e69`) still builds the coat
   baseline byte for byte, so every difference is these corrections': on the vendor the evened neckline (4 to 5 mm on the
   males, up to 17 at the nape of `pfh0`), his apron after it, and the torn points of his
