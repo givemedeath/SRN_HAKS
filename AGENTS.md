@@ -62,6 +62,8 @@ The user approved c8 as the current Human bodies on 2026-11-26: c7 with new anat
 Human bodies, the female `head_g` 3.5 cm lower with a trapezius slope on the female chests, and the Human male library
 heads scaled by 1.06. See `docs/phenomorpher/human-bodies-lock-c8.md` and its hash manifest. c8 is published in
 contract 1.6.0. Start further body work from c8; the c7 record below stays as written.
+Since 2026-12-23 (user request, contract 1.12.0-rc.2) the neck skin of all twenty bodies has the chest's shade; keep it
+there with `tools/heads/neck_tone.py check`. See `docs/phenomorpher/neck-tone.md`.
 
 The c8 necks reached the Dwarf, Elf, Orc and Troll bodies on 2026-11-27 (contract 1.7.0; user-approved, Elf female
 head 2 cm lower, Orc female 3.3 cm), with 56 race library heads rescaled. See

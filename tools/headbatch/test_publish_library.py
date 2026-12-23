@@ -19,6 +19,9 @@ DRIVE = 'C' + ':' + chr(92)  # built at run time so the package's portability sc
 CROPS = {'default': {v: [0, 0, 64, 48] for v in VIEWS}}
 
 
+MDL = b'MDL-bytes oldm_head\0'  # stage looks for the game's head material
+
+
 def erf(resources):
     """A minimal HAK V1.0 holding {(resref, type): bytes}."""
     items = list(resources.items()); keys, data = 160, 160+24*len(items)+8*len(items)
@@ -32,7 +35,7 @@ def erf(resources):
 
 class Workspace:
     """A headbatch workspace with one client-reviewed head."""
-    def __init__(self, root, mdl=b'MDL-bytes', plt=b'PLT-bytes', trial_plt=None, extra_hak=False):
+    def __init__(self, root, mdl=MDL, plt=b'PLT-bytes', trial_plt=None, extra_hak=False):
         W = self.root = Path(root)/'ws'
         native = W/'heads'/HEAD/'run/native/attempt-02/native'
         (native/'resources').mkdir(parents=True)
@@ -91,9 +94,9 @@ class Stage(unittest.TestCase):
         self.assertNotIn('designSubmissions', head)
         self.assertTrue((self.repo/'docs/heads/evidence/head-library-test-v1'/f'{SLOT}-client.jpg').is_file())
         self.assertIn('All 1 existing', (out/'head-library-test-v1-draft.md').read_text(encoding='utf-8'))
-        hak = Path(self.tmp.name)/'srn_head.hak'; hak.write_bytes(erf({(SLOT, 2002): b'MDL-bytes', (SLOT, 6): b'PLT-bytes'}))
+        hak = Path(self.tmp.name)/'srn_head.hak'; hak.write_bytes(erf({(SLOT, 2002): MDL, (SLOT, 6): b'PLT-bytes'}))
         self.assertEqual(pl.main(['verify', '--hak', str(hak), '--manifest', str(self.repo/'docs/heads/head-library-test-v1.json')]), 0)
-        hak.write_bytes(erf({(SLOT, 2002): b'MDL-bytes', (SLOT, 6): b'PLT-other'}))
+        hak.write_bytes(erf({(SLOT, 2002): MDL, (SLOT, 6): b'PLT-other'}))
         self.assertEqual(pl.main(['verify', '--hak', str(hak), '--manifest', str(self.repo/'docs/heads/head-library-test-v1.json')]), 1)
         # a revision record names the new bytes of a pinned resource; other bytes still refuse
         import hashlib
@@ -103,10 +106,10 @@ class Stage(unittest.TestCase):
                                                    'sha256': hashlib.sha256(b'PLT-other').hexdigest(), 'bytes': 9}]}), encoding='utf-8')
         args = ['verify', '--hak', str(hak), '--manifest', str(self.repo/'docs/heads/head-library-test-v1.json'), '--revision', str(revision)]
         self.assertEqual(pl.main(args), 0)
-        hak.write_bytes(erf({(SLOT, 2002): b'MDL-bytes', (SLOT, 6): b'PLT-third'}))
+        hak.write_bytes(erf({(SLOT, 2002): MDL, (SLOT, 6): b'PLT-third'}))
         self.assertEqual(pl.main(args), 1)
         # the HAK must hold the latest revision: the original pin no longer passes once a revision names new bytes
-        hak.write_bytes(erf({(SLOT, 2002): b'MDL-bytes', (SLOT, 6): b'PLT-bytes'}))
+        hak.write_bytes(erf({(SLOT, 2002): MDL, (SLOT, 6): b'PLT-bytes'}))
         self.assertEqual(pl.main(args), 1)
         # a chained revision is followed to its end; a cycle and an empty or contradicting record refuse
         h = lambda b: hashlib.sha256(b).hexdigest()
@@ -115,16 +118,16 @@ class Stage(unittest.TestCase):
             path.write_text(json.dumps({'heads': [{'path': f'srn_head/{SLOT}.plt', 'fromSHA256': a, 'sha256': b, 'bytes': 9} for a, b in rows]}), encoding='utf-8')
             return ['--revision', str(path)]
         base = ['verify', '--hak', str(hak), '--manifest', str(self.repo/'docs/heads/head-library-test-v1.json')]
-        hak.write_bytes(erf({(SLOT, 2002): b'MDL-bytes', (SLOT, 6): b'PLT-third'}))
+        hak.write_bytes(erf({(SLOT, 2002): MDL, (SLOT, 6): b'PLT-third'}))
         self.assertEqual(pl.main(base+['--revision', str(revision)]+record('second.json', [(h(b'PLT-other'), h(b'PLT-third'))])), 0)
         self.assertEqual(pl.main(base+record('cycle.json', [(old, h(b'PLT-other')), (h(b'PLT-other'), old)])), 1)
         self.assertEqual(pl.main(base+['--revision', str(revision)]+record('conflict.json', [(old, h(b'PLT-third'))])), 1)
         empty = Path(self.tmp.name)/'empty.json'; empty.write_text('{"heads": []}', encoding='utf-8')
         self.assertEqual(pl.main(base+['--revision', str(empty)]), 1)
         # an unchanged row (from == to) is no revision, and a two-step chain counts its resource once
-        hak.write_bytes(erf({(SLOT, 2002): b'MDL-bytes', (SLOT, 6): b'PLT-bytes'}))
+        hak.write_bytes(erf({(SLOT, 2002): MDL, (SLOT, 6): b'PLT-bytes'}))
         self.assertEqual(pl.main(base+record('same.json', [(old, old), (h(b'PLT-x'), h(b'PLT-y'))])), 0)
-        hak.write_bytes(erf({(SLOT, 2002): b'MDL-bytes', (SLOT, 6): b'PLT-third'}))
+        hak.write_bytes(erf({(SLOT, 2002): MDL, (SLOT, 6): b'PLT-third'}))
         with patch('builtins.print') as shown:
             self.assertEqual(pl.main(base+['--revision', str(revision)]+record('second.json', [(h(b'PLT-other'), h(b'PLT-third'))])), 0)
         self.assertEqual(json.loads(shown.call_args[0][0])['revised'], 1)
@@ -150,6 +153,42 @@ class Stage(unittest.TestCase):
         gallery.parent.mkdir(parents=True); gallery.write_bytes(b'old crop')
         self.assertEqual(self.stage(ws)[0], 1)
         self.assertFalse((self.repo/'srn_head'/f'{SLOT}.mdl').exists())
+
+    def test_looks_repaired_on_the_library_do_not_come_back(self):
+        neck = Path(pl.__file__).resolve().parents[2]/'srn_body'/f'{SLOT[:4]}_neck001.plt'
+        cases = {'game material oldm_head': (b'MDL-bytes named after itself', None)}
+        if neck.is_file():
+            old = bytearray(neck.read_bytes()); old[24::2] = bytes([119])*len(old[24::2])
+            cases['skin shade 119'] = (MDL, bytes(old))
+        for number, (message, (mdl, skin)) in enumerate(cases.items()):
+            with self.subTest(message):
+                ws = Workspace(Path(self.tmp.name)/f'look-{number}', mdl=mdl)
+                if skin:
+                    (ws.root/'heads'/HEAD/'inputs').mkdir(); (ws.root/'heads'/HEAD/'inputs/body-skin.plt').write_bytes(skin)
+                err = io.StringIO()
+                with contextlib.redirect_stderr(err): code = self.stage(ws)[0]
+                self.assertEqual(code, 1); self.assertIn(message, err.getvalue())
+                self.assertFalse((self.repo/'srn_head'/f'{SLOT}.mdl').exists())
+
+    def test_the_tone_the_texture_was_made_with_counts(self):
+        neck = Path(pl.__file__).resolve().parents[2]/'srn_body'/f'{SLOT[:4]}_neck001.plt'
+        if not neck.is_file(): self.skipTest('body pack not present')
+        import hashlib
+        for shade, code in ((119, 1), (145, 0)):
+            with self.subTest(shade):
+                ws = Workspace(Path(self.tmp.name)/f'tone-{shade}'); run = ws.root/'heads'/HEAD/'run'
+                digest = lambda path: hashlib.sha256(path.read_bytes()).hexdigest()
+                palette = run/'palette/attempt-01/receipt.json'
+                ws.json(palette, {'result': {'layers': {'0': {'shadeRange': {'skinMedian': {'target': shade}}}}}})
+                ws.json(run/'palette/attempt-02/receipt.json', {'result': {'layers': {'0': {'shadeRange': {'skinMedian': {'target': 10}}}}}})
+                export = run/'export/attempt-01/receipt.json'
+                ws.json(export, {**json.loads(export.read_text()), 'dependencies': {'palette': {'path': 'p', 'sha256': digest(palette)}}})
+                ws.json(run/'native/attempt-02/receipt.json', {'inputs': [{'path': 'export', 'sha256': digest(export)}]})
+                (ws.root/'heads'/HEAD/'inputs').mkdir(); (ws.root/'heads'/HEAD/'inputs/body-skin.plt').write_bytes(neck.read_bytes())
+                err = io.StringIO()
+                with contextlib.redirect_stderr(err): result = self.stage(ws, '--dry-run')[0]
+                self.assertEqual(result, code, err.getvalue())
+                if code: self.assertIn('its palette stage used has skin shade 119', err.getvalue())
 
     def test_input_refusals(self):
         ws = Workspace(self.tmp.name)
@@ -184,7 +223,7 @@ class Stage(unittest.TestCase):
         overrides.write_text(json.dumps({HEAD: {'reviewedNativeAttempt': 'attempt-01'}}), encoding='utf-8')
         self.assertEqual(self.stage(ws, '--overrides', str(overrides))[0], 1)  # the trial packed attempt-02 itself
         variant = ws.root/'trials/fit-variants/troll-v4'/HEAD/'native'; (variant/'resources').mkdir(parents=True)
-        (variant/'resources'/f'{SLOT}.mdl').write_bytes(b'MDL-bytes'); (variant/'resources'/f'{SLOT}.plt').write_bytes(b'PLT-bytes')
+        (variant/'resources'/f'{SLOT}.mdl').write_bytes(MDL); (variant/'resources'/f'{SLOT}.plt').write_bytes(b'PLT-bytes')
         ws.json(trial/'runtime-manifest.json', {'heads': [{'native': str(variant/'native.json')}]})
         ws.json(ws.root/'trials/client-sessions/troll-1/session.json', {'trial': 'trials/troll-v3'})  # relative to the workspace
         self.assertEqual(self.stage(ws)[0], 1)  # two export attempts and nothing pins one

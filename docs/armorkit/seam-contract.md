@@ -140,6 +140,11 @@ Re-measured 2026-11-20 with the 10 head-library troll heads (docs/heads/head-lib
 Only the two Troll rows change. Troll male now reaches 18.4 cm below the head bone and
 27.0 cm in front, and Troll female is 55.2 cm wide.
 
+Re-measured 2026-12-22 after all 118 heads were scaled and placed again (docs/heads/library-review-v1/README.md; user
+decision). All ten rows change. The largest changes are on the Trolls: male is 64.2 cm wide (69.4 before) and reaches
+17.0 cm below the head bone, female is 49.8 cm wide. Orc male reaches 25.8 cm to the rear (22.2 before). Published
+headgear was not refitted.
+
 Re-measured 2026-11-26 with the c8 Human necks (contract 1.6.0, [human-bodies-lock-c8](../phenomorpher/human-bodies-lock-c8.md)):
 the Human male heads are 6% larger, and the Human female head bone is 3.5 cm lower. Only the two Human rows change.
 
