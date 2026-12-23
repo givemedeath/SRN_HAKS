@@ -1235,6 +1235,16 @@ spacing alone: `envkit onboard layout --set <set file>` writes it again as the k
   being noise; a light that is nearly white takes a wide `reach` (the focus case's foci, 85: blue through pink,
   and still no gilt). A lit part on a counter or shelf is boxed to the lamp itself,
   not to its height across the piece (the Talismonger counter's book edges glowed with its crystal ball).
+- **A lit tube or letter glows only at its edges, or a lamp only on some of its panes** (review, 2026-12-23: the
+  anchor desk's blue strips, the casino sign's letters, the apron lamp's side panes). A `saturation` leaves out the
+  pale middle of a drawn light: give the part a `hue` instead, or `value` alone where the box holds nothing else that
+  is bright. A box must hold the whole lamp, its left and right panes too, and none of a frame in the light's own
+  colour: a word under an arch takes several boxes along it. Before the client check look at each lit prop's `_i`
+  picture beside its colour picture, and run `view --lit` (`behind`) on every lit prop, not only on those that look wrong.
+- **A thing is painted with what stands before it in a drawing.** The apron lamp's side elevation shows a lantern in
+  front of the post, so the post came out with lantern glass on its sides: a `pipe` with a `paint` of its own there. A
+  hole in a drawn part keeps the drawing's white too, and one under 5% of its box is not named: look for white spots
+  in the colour picture (the platform canopy's brackets).
 - **A square-on view does not show it** (inside a hole, under an overhang, through a fence).
   `envkit view --models ... --root <root> --model <name> --eye <label>=ex,ey,ez,tx,ty,tz[,fov[,reach]] --output <scratch>`
   draws the model as it will ship, fence sheets and all, from an eye at `ex,ey,ez` looking at `tx,ty,tz`, in

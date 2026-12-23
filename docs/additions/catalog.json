@@ -8748,6 +8748,283 @@
    "added": "2026-12-22",
    "blueprint": "ek_bk_wedjcons",
    "category": 214
+  },
+  {
+   "row": 23356,
+   "model": "ek_bk_ggsign",
+   "label": "[envkit]GridGuide Center, Highway Sign",
+   "pack": "srn_envprop",
+   "lights": {
+    "lit": "ek_bk_ggsign",
+    "out": "ek_bk_ggsign_o",
+    "glow": "ek_bk_ggsign_i"
+   },
+   "cast": "ek_bk_ggsign_l0",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/blocks-game.json",
+   "provenance": "Gates, canopies, control walls and signs built in code (`srn_envprop`, `srn_2da`; 2026-12-23)",
+   "added": "2026-12-22",
+   "blueprint": "ek_bk_ggsign",
+   "category": 208
+  },
+  {
+   "row": 23357,
+   "model": "ek_bk_csvlift",
+   "label": "[envkit]Chop Shop, Vehicle Lift",
+   "pack": "srn_envprop",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/blocks-game.json",
+   "provenance": "Gates, canopies, control walls and signs built in code (`srn_envprop`, `srn_2da`; 2026-12-23)",
+   "added": "2026-12-22",
+   "blueprint": "ek_bk_csvlift",
+   "category": 218
+  },
+  {
+   "row": 23358,
+   "model": "ek_bk_rtgcanop",
+   "label": "[envkit]RTG Station, Platform Canopy",
+   "pack": "srn_envprop",
+   "lights": {
+    "lit": "ek_bk_rtgcanop",
+    "out": "ek_bk_rtgcanop_o",
+    "glow": "ek_bk_rtgcanop_i"
+   },
+   "cast": "ek_bk_rtgcanop_l0",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/blocks-game.json",
+   "provenance": "Gates, canopies, control walls and signs built in code (`srn_envprop`, `srn_2da`; 2026-12-23)",
+   "added": "2026-12-22",
+   "blueprint": "ek_bk_rtgcanop",
+   "category": 217
+  },
+  {
+   "row": 23359,
+   "model": "ek_bk_pccsolar",
+   "label": "[envkit]PCC Customs, Solar Canopy",
+   "pack": "srn_envprop",
+   "lights": {
+    "lit": "ek_bk_pccsolar",
+    "out": "ek_bk_pccsolar_o",
+    "glow": "ek_bk_pccsolar_i"
+   },
+   "cast": "ek_bk_pccsolar_l0",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/blocks-game.json",
+   "provenance": "Gates, canopies, control walls and signs built in code (`srn_envprop`, `srn_2da`; 2026-12-23)",
+   "added": "2026-12-22",
+   "blueprint": "ek_bk_pccsolar",
+   "category": 217
+  },
+  {
+   "row": 23360,
+   "model": "ek_bk_casturns",
+   "label": "[envkit]CAS Checkpoint, Turnstiles",
+   "pack": "srn_envprop",
+   "lights": {
+    "lit": "ek_bk_casturns",
+    "out": "ek_bk_casturns_o",
+    "glow": "ek_bk_casturns_i"
+   },
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/blocks-game.json",
+   "provenance": "Gates, canopies, control walls and signs built in code (`srn_envprop`, `srn_2da`; 2026-12-23)",
+   "added": "2026-12-22",
+   "blueprint": "ek_bk_casturns",
+   "category": 210
+  },
+  {
+   "row": 23361,
+   "model": "ek_bk_plcarrel",
+   "label": "[envkit]Penrose Library, Study Carrels",
+   "pack": "srn_envprop",
+   "lights": {
+    "lit": "ek_bk_plcarrel",
+    "out": "ek_bk_plcarrel_o",
+    "glow": "ek_bk_plcarrel_i"
+   },
+   "cast": "ek_bk_plcarrel_l0",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/blocks-game.json",
+   "provenance": "Gates, canopies, control walls and signs built in code (`srn_envprop`, `srn_2da`; 2026-12-23)",
+   "added": "2026-12-22",
+   "blueprint": "ek_bk_plcarrel",
+   "category": 218
+  },
+  {
+   "row": 23362,
+   "model": "ek_bk_plbookca",
+   "label": "[envkit]Penrose Library, Book Cart",
+   "pack": "srn_envprop",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/blocks-game.json",
+   "provenance": "Gates, canopies, control walls and signs built in code (`srn_envprop`, `srn_2da`; 2026-12-23)",
+   "added": "2026-12-22",
+   "blueprint": "ek_bk_plbookca",
+   "category": 218
+  },
+  {
+   "row": 23363,
+   "model": "ek_bk_casxray",
+   "label": "[envkit]CAS Checkpoint, Cargo X-Ray Gate",
+   "pack": "srn_envprop",
+   "lights": {
+    "lit": "ek_bk_casxray",
+    "out": "ek_bk_casxray_o",
+    "glow": "ek_bk_casxray_i"
+   },
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/blocks-game.json",
+   "provenance": "Gates, canopies, control walls and signs built in code (`srn_envprop`, `srn_2da`; 2026-12-23)",
+   "added": "2026-12-22",
+   "blueprint": "ek_bk_casxray",
+   "category": 210
+  },
+  {
+   "row": 23364,
+   "model": "ek_bk_nadesk",
+   "label": "[envkit]NABS Studio, Anchor Desk",
+   "pack": "srn_envprop",
+   "lights": {
+    "lit": "ek_bk_nadesk",
+    "out": "ek_bk_nadesk_o",
+    "glow": "ek_bk_nadesk_i"
+   },
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/blocks-game.json",
+   "provenance": "Gates, canopies, control walls and signs built in code (`srn_envprop`, `srn_2da`; 2026-12-23)",
+   "added": "2026-12-22",
+   "blueprint": "ek_bk_nadesk",
+   "category": 218
+  },
+  {
+   "row": 23365,
+   "model": "ek_bk_navideo",
+   "label": "[envkit]NABS Studio, Video Wall",
+   "pack": "srn_envprop",
+   "lights": {
+    "lit": "ek_bk_navideo",
+    "out": "ek_bk_navideo_o",
+    "glow": "ek_bk_navideo_i"
+   },
+   "cast": "ek_bk_navideo_l0",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/blocks-game.json",
+   "provenance": "Gates, canopies, control walls and signs built in code (`srn_envprop`, `srn_2da`; 2026-12-23)",
+   "added": "2026-12-22",
+   "blueprint": "ek_bk_navideo",
+   "category": 208
+  },
+  {
+   "row": 23366,
+   "model": "ek_bk_ggwall",
+   "label": "[envkit]GridGuide Center, Traffic Control Wall",
+   "pack": "srn_envprop",
+   "lights": {
+    "lit": "ek_bk_ggwall",
+    "out": "ek_bk_ggwall_o",
+    "glow": "ek_bk_ggwall_i"
+   },
+   "cast": "ek_bk_ggwall_l0",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/blocks-game.json",
+   "provenance": "Gates, canopies, control walls and signs built in code (`srn_envprop`, `srn_2da`; 2026-12-23)",
+   "added": "2026-12-22",
+   "blueprint": "ek_bk_ggwall",
+   "category": 208
+  },
+  {
+   "row": 23367,
+   "model": "ek_bk_tbstairs",
+   "label": "[envkit]T-Bird Hangar, Boarding Stairs",
+   "pack": "srn_envprop",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/blocks-game.json",
+   "provenance": "Gates, canopies, control walls and signs built in code (`srn_envprop`, `srn_2da`; 2026-12-23)",
+   "added": "2026-12-22",
+   "blueprint": "ek_bk_tbstairs",
+   "category": 212
+  },
+  {
+   "row": 23368,
+   "model": "ek_bk_cvcage",
+   "label": "[envkit]Chavez Casino, Cashier Cage",
+   "pack": "srn_envprop",
+   "lights": {
+    "lit": "ek_bk_cvcage",
+    "out": "ek_bk_cvcage_o",
+    "glow": "ek_bk_cvcage_i"
+   },
+   "cast": "ek_bk_cvcage_l0",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/blocks-game.json",
+   "provenance": "Gates, canopies, control walls and signs built in code (`srn_envprop`, `srn_2da`; 2026-12-23)",
+   "added": "2026-12-22",
+   "blueprint": "ek_bk_cvcage",
+   "category": 218
+  },
+  {
+   "row": 23369,
+   "model": "ek_bk_cvsign",
+   "label": "[envkit]Chavez Casino, Casino Sign",
+   "pack": "srn_envprop",
+   "lights": {
+    "lit": "ek_bk_cvsign",
+    "out": "ek_bk_cvsign_o",
+    "glow": "ek_bk_cvsign_i"
+   },
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/blocks-game.json",
+   "provenance": "Gates, canopies, control walls and signs built in code (`srn_envprop`, `srn_2da`; 2026-12-23)",
+   "added": "2026-12-22",
+   "blueprint": "ek_bk_cvsign",
+   "category": 208
+  },
+  {
+   "row": 23370,
+   "model": "ek_bk_wesign",
+   "label": "[envkit]Weekday Eclipse, Neon Wall Sign",
+   "pack": "srn_envprop",
+   "lights": {
+    "lit": "ek_bk_wesign",
+    "out": "ek_bk_wesign_o",
+    "glow": "ek_bk_wesign_i"
+   },
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/blocks-game.json",
+   "provenance": "Gates, canopies, control walls and signs built in code (`srn_envprop`, `srn_2da`; 2026-12-23)",
+   "added": "2026-12-22",
+   "blueprint": "ek_bk_wesign",
+   "category": 208
+  },
+  {
+   "row": 23371,
+   "model": "ek_bk_calamp",
+   "label": "[envkit]Centennial Airport, Apron Lamp",
+   "pack": "srn_envprop",
+   "lights": {
+    "lit": "ek_bk_calamp",
+    "out": "ek_bk_calamp_o",
+    "glow": "ek_bk_calamp_i"
+   },
+   "cast": "ek_bk_calamp_l0",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/blocks-game.json",
+   "provenance": "Gates, canopies, control walls and signs built in code (`srn_envprop`, `srn_2da`; 2026-12-23)",
+   "added": "2026-12-22",
+   "blueprint": "ek_bk_calamp",
+   "category": 209
+  },
+  {
+   "row": 23372,
+   "model": "ek_bk_wrcatwal",
+   "label": "[envkit]Water Reclamation, Catwalk Segment",
+   "pack": "srn_envprop",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/blocks-game.json",
+   "provenance": "Gates, canopies, control walls and signs built in code (`srn_envprop`, `srn_2da`; 2026-12-23)",
+   "added": "2026-12-22",
+   "blueprint": "ek_bk_wrcatwal",
+   "category": 217
   }
  ],
  "tileGroups": [
