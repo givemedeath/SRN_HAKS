@@ -633,8 +633,9 @@ the project's archive (`envkit-asset-sheets-worktree-ignored-2026-11-17-v1`).
 The three reskins' relief maps (`ek_es_post_n.dds`, `ek_ke_post_n.dds`, `ek_zd_post_n.dds`) shipped at 4096 under size
 exceptions (user, 2026-11-17: "Yes, full 4K normals") until 2026-12-22, when they went down to 2048 with the power
 station's, so the NWSync download build takes them under its 15 MiB file limit (user, 2026-12-22: "Shrink them",
-said of the power station's map and the Defiance diffuse). Each dropped its top mipmap level and kept every smaller
-level byte for byte: 5,592,560 bytes, the same ATI2 format; the colour maps stay at 4096.
+said of the power station's map and the Defiance diffuse, then "Keep all five" for these three too, which replaces
+the 2026-11-17 approval of these three at full 4K). Each dropped its top mipmap level and kept every smaller level
+byte for byte: 5,592,560 bytes, the same ATI2 format; the colour maps stay at 4096.
 
 Checked: every marked surface measures flat after pressing (`convert.relief_under`: 0.2% or less of each stands
 out of its plane; a decal is refused over 3%), and the signs were looked at square on and from raking angles in
