@@ -68,6 +68,8 @@ DEFAULTS = {
             'print': None, 'necklace': False,
             'ink': 'light',  # the print's: `dark` is drawn low, a black print on a pale shirt
             'dark_vest': False,  # its cut-off a black or dark leather: the hide drawn low (`tailor.DARK_VEST`)
+            'vest_detail': False,  # its cut-off made as a jacket: lapels, a zip's teeth, pockets, a patch, a badge, pins (`tailor.VEST_DETAIL`)
+            'lettering': None,  # a word painted by hand under the print (`motif.lettered`), in the print's channel
             'dark': False,  # a black shirt: drawn low, for the neutral grey row (cloth 60), which alone reads black in the game
         },
         # a hooded sweatshirt: a fleece zipped down the front, its hood bunched round the neck and down the back (the
@@ -76,7 +78,8 @@ DEFAULTS = {
         'hoodie': {
             'sleeve': {'to': 1.0, 'end': 'long'}, 'collar': True, 'placket': True, 'zip': True, 'pocket': None, 'hood': True, 'neck': 'buttoned',
             'stripe': {'below_neck': 0.215, 'width': 0.05, 'sleeve_from': 0.035}, 'patch': 'right', 'pouch': True, 'vest': 'none',
-            'print': None, 'ink': 'light', 'dark_vest': False, 'dark': False,  # as a tee's
+            'print': None, 'ink': 'light', 'dark_vest': False, 'dark': False, 'vest_detail': False, 'lettering': None,  # as a tee's
+            'forearm_gear': None,  # `guards` strapped over its long sleeves' forearms or `wraps` wound round them (`tailor.forearm_gear`)
         },
     },
     'forearms': {
@@ -86,6 +89,9 @@ DEFAULTS = {
         # the middle of the forearm, in the second cloth
         'shirt sleeves': {'cuff': 'buttoned', 'band': False},
         'bare': {},
+        # a knit sleeve with gear over it (`tailor.forearm_gear`), on a bare arm with gloves: a moulded guard strapped to the outside of the
+        # forearm, or strips of cloth wound round it, every other one coloured
+        'arm guards': {'from': 0.12}, 'arm wraps': {'from': 0.10},
     },
     'hands': {
         'gloves': {},
@@ -104,7 +110,11 @@ DEFAULTS = {
         # pocket on the left (the first metal). `knee_shells`: each knee pad a hard shell of its own standing on the shin's
         # top, riveted (with `knee_pads`, whose straps hold it)
         'street trousers': {'cargo': True, 'knee_pads': False, 'knee_shells': False, 'stripe': False, 'bandana': False, 'chain': False,
-                            'flames': False, 'patches': False, 'torn': False},  # printed flames up each leg (the stripe's channel), sewn patches, rips and a tattered hem
+                            'flames': False, 'patches': False, 'torn': False,
+                            # `shin_guards`: a moulded plate strapped to each shin; `boot_tops`: a tall laced boot's shaft drawn up each shin, the leg bloused
+                            # over it (in the knee pads' channel); `marks`: the gang's marks daubed on the legs (the stripe's channel); `lettering`: a word
+                            # painted across the right thigh
+                            'shin_guards': False, 'boot_tops': False, 'marks': False, 'lettering': None},  # printed flames up each leg (the stripe's channel), sewn patches, rips and a tattered hem
     },
     'feet': {
         'work boots': {},
@@ -140,13 +150,13 @@ DEFAULTS = {
 }
 # The settings that take one of a few values (a list setting: any of them, each once); the rest are numbers or flags.
 CHOICES = {
-    ('shirt', 'sleeve.end'): ('cuff', 'rolled', 'long'), ('forearms', 'cuff'): ('buttoned', 'elastic', None), ('shirt', 'neck'): ('buttoned', 'open'), ('shirt', 'pocket'): ('left', 'right', 'both', None), ('shirt', 'patch'): ('left', 'right', 'both', None), ('shirt', 'tie'): ('neat', 'loose', None), ('shirt', 'vest'): ('none', 'hi-vis', 'cut-off', None), ('shirt', 'print'): ('sun sign', 'crown', 'winged a', 'eagle', 'skull', 'grin', 'maw', None), ('shirt', 'ink'): ('light', 'dark', None),
+    ('shirt', 'sleeve.end'): ('cuff', 'rolled', 'long'), ('forearms', 'cuff'): ('buttoned', 'elastic', None), ('shirt', 'neck'): ('buttoned', 'open'), ('shirt', 'pocket'): ('left', 'right', 'both', None), ('shirt', 'patch'): ('left', 'right', 'both', None), ('shirt', 'tie'): ('neat', 'loose', None), ('shirt', 'vest'): ('none', 'hi-vis', 'cut-off', None), ('shirt', 'print'): ('sun sign', 'crown', 'winged a', 'eagle', 'skull', 'grin', 'maw', None), ('shirt', 'ink'): ('light', 'dark', None), ('shirt', 'forearm_gear'): ('guards', 'wraps', None),
     ('robe', 'trim'): ('woven', 'piping', None), ('robe', 'sign'): ('sun sign', 'crown', 'winged a', 'eagle', 'skull', 'grin', 'maw', None),
     ('apron', 'material'): ('canvas', 'leather'), ('apron', 'straps'): ('neck', 'crossback'), ('apron', 'pockets'): ('chest', 'hip'),
-    ('belt', 'pieces'): ('reader', 'holder', 'bottles', 'towel', 'opener', 'pouches', 'hip cloth', 'holster', 'bullets', 'vials', 'tusks'),
+    ('belt', 'pieces'): ('reader', 'holder', 'bottles', 'towel', 'opener', 'pouches', 'hip cloth', 'holster', 'bullets', 'vials', 'tusks', 'leg pouch'),
 }
 PIECES = {'utility belt': ('reader', 'holder', 'bottles', 'towel', 'opener'), 'leather belt': ('towel', 'opener'),
-          'gear belt': ('pouches', 'hip cloth', 'holster', 'bullets', 'vials', 'tusks')}  # the pieces each kind of belt takes
+          'gear belt': ('pouches', 'hip cloth', 'holster', 'bullets', 'vials', 'tusks', 'leg pouch')}  # the pieces each kind of belt takes
 # The least and the most a number may be: a share of a limb, metres, or how soiled.
 RANGES = {
     ('shirt', 'sleeve.to'): (0.3, 1.0), ('shirt', 'stripe.below_neck'): (0.0, 1.0), ('shirt', 'stripe.width'): (0.001, 0.3),

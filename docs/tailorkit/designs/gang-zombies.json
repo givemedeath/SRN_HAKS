@@ -23,12 +23,12 @@
   }
  },
  "notes": [
-  "Redone to its panel's detail after the Koshari pilot (user, 2026-12-22: \"Redo the gangs\").",
-  "Top: a faded purple T-shirt, a grinning face printed on its chest in black; over it a cut-off, a sleeveless olive jacket hanging open over the print, frayed at the armholes, studded; on its back the gang's patch in a toxic green, lit. The sheet's hood, pins and striped arm warmers are left out.",
-  "Belt slot: a black leather belt and buckle and three vials hung from it before the left hip (`gear`), their liquids a yellow-green and a pink.",
-  "Trousers: dark work trousers, torn: ragged holes and a tattered hem, an olive patch and a purple one sewn on each leg with big stitches; cargo pockets, a wallet chain on the left hip. The sheet's lettering on the thigh is left out. Boots: black work boots, yellow-green laces.",
-  "Hands: black fingerless gloves, a strap and snap across each.",
-  "Glow: the patch on the cut-off's back glows green (user, 2026-12-22: glow on outfits where it suits them)."
+  "Redone to its panel's detail after the Koshari pilot (user, 2026-12-22: \"Redo the gangs\", then \"Still so much detail missing\").",
+  "Top: a faded purple T-shirt, a grinning face printed on its chest in black; over it a cut-off, a sleeveless dark olive jacket hanging open over the print, frayed at the armholes, studded, made as a jacket: a lapel turned back down each front, a zip's teeth along its edge, a flapped pocket on each chest and a hand pocket's welt under it, a sewn patch and pins on the left, a round badge on the right; on its back the gang's patch in a toxic green, lit. The sheet's hood is left out.",
+  "Forearms: strips of cloth wound round each from under the elbow to the wrist, every other one a yellow-green or a purple (the sheet's striped arm warmers). Hands: black fingerless gloves, a strap and snap across each.",
+  "Belt slot: a black leather belt and buckle and the gang's gear (`gear`): three vials hung from the belt before the left hip, their liquids a yellow-green and a pink, and a flapped pouch strapped to the left thigh.",
+  "Trousers: dark work trousers, torn: ragged holes, a yellow-green patch and a purple one sewn on each leg with big stitches, THRILL painted across the right thigh by hand in white, the gang's marks daubed on the legs in purple; cargo pockets, a wallet chain on the left hip; the legs bloused over tall boots laced up the shins, a buckled strap round each (drawn on the shins). Boots: black work boots, yellow-green laces.",
+  "Glow: the patch on the cut-off's back and the badge on its front glow green (user, 2026-12-22: glow on outfits where it suits them)."
  ],
  "garments": {
   "shirt": {
@@ -46,10 +46,12 @@
    "patch": null,
    "vest": "cut-off",
    "print": "grin",
-   "ink": "dark"
+   "ink": "dark",
+   "dark_vest": true,
+   "vest_detail": true
   },
   "forearms": {
-   "kind": "bare"
+   "kind": "arm wraps"
   },
   "hands": {
    "kind": "fingerless gloves"
@@ -64,7 +66,10 @@
    "chain": true,
    "flames": false,
    "patches": true,
-   "torn": true
+   "torn": true,
+   "boot_tops": true,
+   "marks": true,
+   "lettering": "THRILL"
   },
   "feet": {
    "kind": "work boots"
@@ -73,7 +78,8 @@
   "belt": {
    "kind": "gear belt",
    "pieces": [
-    "vials"
+    "vials",
+    "leg pouch"
    ]
   },
   "neck": null,

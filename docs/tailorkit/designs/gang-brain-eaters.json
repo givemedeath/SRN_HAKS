@@ -23,11 +23,11 @@
   }
  },
  "notes": [
-  "Redone to its panel's detail after the Koshari pilot (user, 2026-12-22: \"Redo the gangs\").",
+  "Redone to its panel's detail after the Koshari pilot (user, 2026-12-22: \"Redo the gangs\", then \"Still so much detail missing\").",
   "Top: a black zipped hoodie, worn ragged, its hood bunched round the neck and down the back, long sleeves in ribbed cuffs, a pouch pocket, drawstrings; a maw of long teeth printed across its chest in a bone white, lit dimly. The sheet's tatters, cross straps and trophies on the chest are left out.",
+  "Forearms: strips of rag wound round each sleeve to the cuff, every other one a dark red-brown or a dark olive. Hands: black fingerless gloves, a strap and snap across each.",
   "Belt slot: a brown leather belt and buckle and the gang's gear (`gear`): three bone tusks hung from the belt on thongs, two before the right hip and one before the left, and a holster strapped to the right thigh with its pistol.",
-  "Trousers: black work trousers, torn: ragged holes and a tattered hem; cargo pockets, a wallet chain on the left hip. Boots: black work boots.",
-  "Hands: black fingerless gloves, a strap and snap across each.",
+  "Trousers: black work trousers, torn: ragged holes; cargo pockets, a wallet chain on the left hip; the legs bloused over tall boots laced up the shins, a buckled strap round each (drawn on the shins). Boots: black work boots.",
   "Glow: the maw glows a dim bone white (user, 2026-12-22: glow on outfits where it suits them)."
  ],
  "garments": {
@@ -48,7 +48,8 @@
    "pouch": true,
    "vest": "none",
    "print": "maw",
-   "dark": true
+   "dark": true,
+   "forearm_gear": "wraps"
   },
   "forearms": {
    "kind": "shirt sleeves",
@@ -68,7 +69,8 @@
    "chain": true,
    "flames": false,
    "patches": false,
-   "torn": true
+   "torn": true,
+   "boot_tops": true
   },
   "feet": {
    "kind": "work boots"

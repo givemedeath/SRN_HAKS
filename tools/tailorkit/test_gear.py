@@ -285,11 +285,11 @@ class GearMotionTest(unittest.TestCase):
 
 class GearTest(unittest.TestCase):
     BONES = {'belt_g': _frame(0, 0, 1.2), 'lthigh_g': _frame(-0.1, 0, 1.0), 'lshin_g': _frame(-0.1, 0, 0.54), 'rthigh_g': _frame(0.1, 0, 1.0)}
-    LEGS = {'r': {'hip': np.array([0.1, 0.0, 1.0]), 'knee': np.array([0.1, 0.0, 0.54])}}
+    LEGS = {'r': {'hip': np.array([0.1, 0.0, 1.0]), 'knee': np.array([0.1, 0.0, 0.54])}, 'l': {'hip': np.array([-0.1, 0.0, 1.0]), 'knee': np.array([-0.1, 0.0, 0.54])}}
 
     def _made(self, pieces=gear.PIECES):
         with mock.patch.object(gear, 'landmarks', return_value={'tall': gear.TALL}):
-            return gear.made(self.BONES, trunk(radius=0.15, low=0.4, high=1.6, rings=49), _tube(0.1, 0.08, 0.5, 1.05), self.LEGS, pieces)
+            return gear.made(self.BONES, trunk(radius=0.15, low=0.4, high=1.6, rings=49), _tube(0.1, 0.08, 0.5, 1.05), self.LEGS, pieces, left=_tube(-0.1, 0.08, 0.5, 1.05))
 
     def _of(self, made, *names):
         v, f, roles, _ = made
@@ -411,6 +411,30 @@ class GearTest(unittest.TestCase):
         self.assertTrue({L['leather2']} <= set(of('tusk')) and set(of('tusk')) <= {L['leather2'], L['leather1']})  # bone on a thong
         self.assertGreater(shade[(roles == gear.ROLES.index('tusk')) & (layer == L['leather2'])].mean(), 150)
 
+    def test_a_leg_pouch_is_strapped_to_the_left_thigh(self):
+        made = self._made(('leg pouch',))
+        v, weights = made[0], made[3]['weights']
+        self.assertEqual({gear.ROLES[k] for k in np.unique(made[2])}, {'legpouch', 'legflap', 'legband'})
+        mine = self._of(made, 'legpouch', 'legflap', 'legband')
+        self.assertTrue((weights[mine, gear.BONES.index('lthigh_g')] == 1.0).all())
+        pouch = v[self._of(made, 'legpouch')]
+        self.assertLess(pouch[:, 0].max(), -0.1)  # outside the left leg's middle
+        self.assertGreater(np.hypot(pouch[:, 0] + 0.1, pouch[:, 1]).min(), 0.08 - 0.002)  # off the trouser leg
+        self.assertLess(pouch[:, 2].max(), 1.0)  # under the hip's joint
+        bands = v[self._of(made, 'legband')]
+        self.assertGreater(np.hypot(bands[:, 0] + 0.1, bands[:, 1]).min(), 0.08 - 1e-6)
+        self.assertEqual(len(made[3]['bands']), 2)
+        points = v[made[1]].mean(axis=1)
+        normal = gear.normals_of(v, made[1], made[2])
+        shade, layer, _, _ = gear.paint(points, made[2], normal[made[1]].mean(axis=1), made[3], wear=0.0)
+        self.assertTrue((layer[made[2] == gear.ROLES.index('legpouch')] == L['leather1']).any())
+        self.assertTrue((layer[made[2] == gear.ROLES.index('legband')] == L['cloth1']).any())
+        with mock.patch.object(gear, 'landmarks', return_value={'tall': gear.TALL}), self.assertRaises(ValueError):
+            gear.made(self.BONES, trunk(radius=0.15, low=0.4, high=1.6, rings=49), _tube(0.1, 0.08, 0.5, 1.05), self.LEGS, ('leg pouch',))
+        both = copy.deepcopy(design.load('gang-koshari'))
+        both['garments']['belt']['pieces'].append('leg pouch')
+        self.assertTrue(any('leg pouch' in reason for reason in tailor.unbuilt_settings(both)))
+
     def test_the_hung_pieces_hang_from_the_belt(self):
         made = self._made(('bullets', 'vials', 'tusks'))
         v = made[0]
@@ -424,6 +448,121 @@ class GearTest(unittest.TestCase):
         self.assertLess(vials[:, 0].max(), 0.0)  # before the left hip
         self.assertGreater(vials[:, 1].min(), 0.0)
         self.assertAlmostEqual(tusks[:, 2].max() - tusks[:, 2].min(), max(long for _, long, _ in gear.TUSKS), delta=0.02)
+
+
+class DetailTest(unittest.TestCase):
+    """The pieces added for the gangs' panels (user, 2026-12-22: "Still so much detail missing")."""
+    STREET = {'kind': 'street trousers', **design.DEFAULTS['trousers']['street trousers']}
+    LINE = (np.array([0.3, 0.0, 1.20]), np.array([0.3, 0.0, 0.95]))
+
+    def _tube(self, x, low, high, radius, turns=240, step=0.003):
+        turn, z = np.meshgrid(np.linspace(-np.pi, np.pi, turns, endpoint=False), np.arange(low, high, step), indexing='ij')
+        ring = np.stack([np.cos(turn.ravel()), np.sin(turn.ravel()), 0 * turn.ravel()], axis=1)
+        return np.array([x, 0.0, 0.0]) + radius * ring + np.outer(z.ravel(), [0.0, 0.0, 1.0]), ring
+
+    def _leg(self, token, **cut):
+        leg = TrousersTest.LEGS[token[-1]]
+        low, high = (0.524, 0.946) if token.startswith('leg') else (0.104, 0.516)
+        points, ring = self._tube(leg['hip'][0], low, high, 0.07)
+        shell = np.full(len(points), tailor.ROLES.index('shell'))
+        shade, layer, _ = tailor.paint_trousers(token, points, shell, ring, {**MARKS, 'trousers': {**self.STREET, **cut}}, TrousersTest.LEGS, wear=0.0)
+        return points, ring, layer, shade
+
+    def test_a_word_is_painted_under_a_print_and_read_from_before_the_wearer(self):
+        plain = _shirt('tee', stripe=None, patch=None)
+        points, layer, _ = _chest({**plain, 'print': 'skull', 'lettering': 'GODZ'}, step=0.002)
+        alone = _chest({**plain, 'print': 'skull'}, step=0.002)[1]
+        word = (layer == L['cloth2']) & (alone != L['cloth2'])
+        self.assertTrue(word.any())
+        self.assertGreater((NECK - points[word, 2]).min(), tailor.PRINT[0] * MARKS['tall'])  # under the print's middle
+        self.assertLess(np.abs(points[word, 0]).max(), tailor.LETTERING[1] / 2 + 0.01)  # between a cut-off's fronts
+        self.assertFalse((_chest({**plain, 'lettering': 'GODZ'}, front=False)[1] == L['cloth2']).any())
+        # an L's foot runs to the reader's right, which is the wearer's left: -x
+        one = _chest({**plain, 'lettering': 'L'}, step=0.001)
+        mine = one[1] == L['cloth2']
+        low = mine & (one[0][:, 2] < one[0][mine, 2].min() + 0.004)
+        self.assertLess(one[0][low, 0].mean(), one[0][mine, 0].mean() - 0.002)
+        refused = copy.deepcopy(design.load('gang-godz'))
+        refused['garments']['shirt']['lettering'] = 'GODZ 4 EVER'
+        self.assertTrue(any('lettering' in reason for reason in tailor.unbuilt_settings(refused)))
+        with self.assertRaises(ValueError):
+            motif.lettered('A1', np.zeros(3), np.zeros(3), 0.03)
+
+    def test_a_cut_off_made_as_a_jacket_has_its_patch_badge_and_pins(self):
+        plain = _shirt('tee', stripe=None, patch=None, vest='cut-off')
+        bare, detailed = _chest(plain, step=0.002), _chest({**plain, 'vest_detail': True}, step=0.002)
+        points = detailed[0]
+        patch = detailed[1] == L['leather1']
+        self.assertFalse((bare[1][points[:, 0] < -0.09] == L['leather1']).any())
+        self.assertTrue(patch.any() and (points[patch, 0] < -0.09).all())  # the sewn patch on the wearer's left
+        badge = (detailed[1] == L['metal2']) & (bare[1] != L['metal2'])
+        self.assertTrue(badge.any() and (points[badge, 0] > 0.09).all())  # the round badge on the right, in the back patch's channel
+        self.assertGreater((detailed[1] == L['metal1']).sum(), (bare[1] == L['metal1']).sum() * 1.3)  # a zip's teeth, pocket snaps, pins
+        unworn = copy.deepcopy(design.load('gang-godz'))
+        unworn['garments']['shirt']['vest'] = 'none'
+        self.assertTrue(any('cut-off' in reason for reason in tailor.unbuilt_settings(unworn)))
+
+    def test_forearm_guards_shield_the_outside_and_wraps_wind_all_round(self):
+        points, ring = self._tube(0.3, 0.952, 1.199, 0.04)
+        shell = np.full(len(points), tailor.ROLES.index('shell'))
+        paint = lambda gear: tailor.paint_arm('forer', points, shell, ring, self.LINE, wear=0.0, sleeve_from=0.12, marked=False, gear=gear)[1]
+        middle = np.abs(points[:, 2] - 1.07) < 0.03
+        outside, inside = middle & (ring[:, 0] > 0.8), middle & (ring[:, 0] < -0.8)
+        guards = paint('guards')
+        self.assertTrue((guards[outside] == L['leather2']).all())
+        self.assertFalse((guards[inside & (np.abs(points[:, 2] - 1.07) < 0.008)] == L['leather2']).all())  # only its straps cross the inside
+        self.assertTrue((guards == L['metal1']).any())  # rivets and buckles
+        wraps = paint('wraps')
+        for side in (outside, inside):
+            self.assertTrue({L['cloth1'], L['cloth2'], L['leather2']} <= set(wraps[side].tolist()))
+        self.assertFalse(np.isin(paint(None), [L['leather2'], L['metal1']]).any())
+        with self.assertRaises(ValueError):
+            paint('spikes')
+        sleeves = {'kind': 'shirt sleeves', **design.DEFAULTS['forearms']['shirt sleeves'], 'cuff': 'elastic'}
+        over = tailor.paint_sleeve('forer', points, shell, ring, self.LINE, {'shirt': _shirt('hoodie', forearm_gear='guards'), 'forearms': sleeves}, wear=0.0)[1]
+        self.assertTrue((over[outside] == L['leather2']).all())  # strapped over a hoodie's own sleeve
+        for kind in ('arm guards', 'arm wraps'):
+            worn = copy.deepcopy(design.load('gang-godz'))
+            worn['garments']['forearms'] = {'kind': kind, **design.DEFAULTS['forearms'][kind]}
+            self.assertEqual(tailor.unbuilt_settings(worn), [])
+
+    def test_a_boots_shaft_is_laced_up_the_shin_from_the_ankle(self):
+        points, ring, layer, _ = self._leg('shinr', boot_tops=True)
+        up = points[:, 2] - (TrousersTest.LEGS['r']['ankle'][2] - tailor.HEM_UNDER)
+        shaft = up < tailor.BOOT_TOP[0] - 0.004
+        self.assertTrue(np.isin(layer[shaft], [L['leather2'], L['metal1']]).all())
+        self.assertTrue((layer[shaft] == L['metal1']).any())  # eyelets
+        self.assertFalse(np.isin(layer[up > tailor.BOOT_TOP[0] + 0.004], [L['leather2'], L['metal1']]).any())
+        self.assertFalse(np.isin(self._leg('shinr')[2], [L['leather2']]).any())
+
+    def test_a_shin_guard_is_strapped_to_the_shins_front_with_the_gangs_mark(self):
+        points, ring, layer, _ = self._leg('shinr', knee_pads=True, shin_guards=True)
+        leg = TrousersTest.LEGS['r']
+        high = leg['knee'][2] - tailor.SHIN_GUARD[0]
+        low = leg['ankle'][2] - tailor.HEM_UNDER + tailor.SHIN_GUARD[1]
+        middle = (points[:, 2] > low + 0.02) & (points[:, 2] < high - 0.02)
+        front = middle & (ring[:, 1] > 0.92)
+        self.assertTrue(np.isin(layer[front], [L['leather2'], L['leather1'], L['metal1']]).all())
+        self.assertTrue((layer[front] == L['leather1']).any())  # its diamond, in the gang's colour
+        self.assertFalse((layer[middle & (ring[:, 1] < -0.5)] == L['leather1']).any())
+        behind = middle & (ring[:, 1] < -0.9)
+        self.assertTrue((layer[behind] == L['leather2']).any() and (layer[behind] == L['cloth2']).any())  # two straps round the calf, cloth between
+        booted = self._leg('shinr', knee_pads=True, shin_guards=True, boot_tops=True)[2]
+        self.assertFalse((booted[points[:, 2] < leg['ankle'][2] - tailor.HEM_UNDER + tailor.BOOT_TOP[0] - 0.004] == L['leather1']).any())  # the guard ends over the boot
+
+    def test_marks_are_daubed_on_the_legs_and_a_word_across_the_right_thigh(self):
+        points, ring, layer, _ = self._leg('legl', marks=True)
+        self.assertTrue((layer == L['leather1']).any())
+        self.assertLess((layer == L['leather1']).mean(), 0.12)  # marks, not a coat of paint
+        self.assertFalse((self._leg('legl')[2] == L['leather1']).any())
+        points, ring, layer, _ = self._leg('legr', lettering='THRILL')
+        word = layer == L['leather2']
+        self.assertTrue(word.any() and (ring[word, 1] > 0.0).all())  # on its front; in the pads' channel, which a leg without pads has free
+        at = points[word, 2] - TrousersTest.LEGS['r']['knee'][2]
+        self.assertLess(np.abs(at - tailor.LEG_WORD[0]).max(), 0.05)
+        self.assertFalse((self._leg('legl', lettering='THRILL')[2] == L['leather2']).any())
+        padded = self._leg('legr', lettering='THRILL', knee_pads=True)
+        self.assertTrue((padded[2][np.abs(padded[0][:, 2] - 0.52 - tailor.LEG_WORD[0]) < 0.01] == L['leather1']).any())  # with pads, in the gang's colour
 
 
 class StreetJacketTest(unittest.TestCase):

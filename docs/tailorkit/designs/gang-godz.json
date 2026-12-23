@@ -25,12 +25,12 @@
   }
  },
  "notes": [
-  "Redone to its panel's detail after the Koshari pilot (user, 2026-12-22: \"Redo the gangs\").",
-  "Top: a black T-shirt, a horned skull printed on its chest in red, lit, two steel chains round the neck; over it a cut-off, a sleeveless black leather jacket hanging open over the print, frayed where its sleeves were torn off, steel studs over the shoulders and down its fronts; on its back the gang's patch, a diamond between two rockers, in red. The sheet's lettering over the skull and its spiked shoulder plates are left out.",
+  "Redone to its panel's detail after the Koshari pilot (user, 2026-12-22: \"Redo the gangs\", then \"Still so much detail missing\").",
+  "Top: a black T-shirt, a horned skull printed on its chest in red and GODZ painted under it by hand, lit, two steel chains round the neck; over it a cut-off, a sleeveless black leather jacket hanging open over the print, frayed where its sleeves were torn off, studded, made as a jacket: a lapel turned back down each front, a zip's teeth along its edge, a flapped pocket on each chest and a hand pocket's welt under it, a sewn patch and pins on the left, a round badge on the right; on its back the gang's patch, a diamond between two rockers, in red. The sheet's spiked shoulder plates are left out (a shoulder piece is an item of its own).",
+  "Forearms: a moulded guard of dark red-brown leather strapped to the outside of each, riveted, over a black sleeve from under the elbow. Hands: black fingerless gloves, a strap and snap across each.",
   "Belt slot: a black leather belt and buckle and the gang's gear (`gear`): a belt of brass cartridges slung round the hips under it, and a holster strapped to the right thigh with its pistol.",
-  "Trousers: black work trousers with cargo pockets, red flames printed up each leg from the hem and from over the knee, lit, a hard black shell strapped over each knee, a wallet chain on the left hip. The sheet's spiked shin guards are left out. Boots: black work boots, red laces.",
-  "Hands: black fingerless gloves, a strap and snap across each. The sheet's studded forearm guards are left out.",
-  "Glow: the skull and the flames glow red (user, 2026-12-22: glow on outfits where it suits them)."
+  "Trousers: black work trousers with cargo pockets, red flames printed up each leg, lit, a hard black shell strapped over each knee and a moulded guard strapped to each shin under it, the gang's diamond on it in red; a wallet chain on the left hip; the legs bloused over tall boots laced up the shins, a buckled strap round each (drawn on the shins). Boots: black work boots, red laces.",
+  "Glow: the skull, the word and the flames glow red (user, 2026-12-22: glow on outfits where it suits them)."
  ],
  "garments": {
   "shirt": {
@@ -49,11 +49,13 @@
    "vest": "cut-off",
    "dark": true,
    "print": "skull",
+   "lettering": "GODZ",
    "necklace": true,
-   "dark_vest": true
+   "dark_vest": true,
+   "vest_detail": true
   },
   "forearms": {
-   "kind": "bare"
+   "kind": "arm guards"
   },
   "hands": {
    "kind": "fingerless gloves"
@@ -68,7 +70,9 @@
    "chain": true,
    "flames": true,
    "patches": false,
-   "torn": false
+   "torn": false,
+   "shin_guards": true,
+   "boot_tops": true
   },
   "feet": {
    "kind": "work boots"

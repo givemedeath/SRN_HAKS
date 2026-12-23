@@ -23,12 +23,12 @@
   }
  },
  "notes": [
-  "Redone to its panel's detail after the Koshari pilot (user, 2026-12-22: \"Redo the gangs\").",
-  "Top: a black T-shirt, a thunderbird printed across its chest in a bone white; over it a cut-off, a sleeveless brown leather jacket hanging open over the bird, frayed at the armholes, steel studs over the shoulders and down its fronts; on its back the gang's patch, a diamond between two rockers, in turquoise, lit. The sheet's fringed shoulder pieces, cross strap, bead strings and bedroll are left out.",
+  "Redone to its panel's detail after the Koshari pilot (user, 2026-12-22: \"Redo the gangs\", then \"Still so much detail missing\").",
+  "Top: a black T-shirt, a thunderbird printed across its chest in a bone white; over it a cut-off, a sleeveless dark brown leather jacket hanging open over the bird, frayed at the armholes, studded, made as a jacket: a lapel turned back down each front, a zip's teeth along its edge, a flapped pocket on each chest and a hand pocket's welt under it, a sewn patch and pins on the left, a round badge on the right; on its back the gang's patch, a diamond between two rockers, in turquoise, lit. The sheet's fringed shoulder pieces, cross strap, bead strings and bedroll are left out.",
+  "Forearms: strips of woven cloth wound round each from under the elbow to the wrist, every other one turquoise or orange on brown (the sheet's woven wraps). Hands: brown fingerless gloves, a strap and snap across each.",
   "Belt slot: a brown leather belt and buckle and the gang's gear (`gear`): a dark brown cloth hung over the left thigh with a woven band along its foot and a woven sash down its front edge to the knee, fringed, in turquoise and orange, and a holster strapped to the right thigh with its pistol. The sheet's belt pouches are left out.",
-  "Trousers: black work trousers with cargo pockets, a hard brown shell strapped over each knee. The sheet's fringe down the legs is left out. Boots: brown work boots.",
-  "Hands: brown fingerless gloves, a strap and snap across each. The sheet's woven forearm wraps are left out.",
-  "Glow: the patch on the cut-off's back glows turquoise (user, 2026-12-22: glow on outfits where it suits them)."
+  "Trousers: black work trousers with cargo pockets, a hard brown shell strapped over each knee; the legs bloused over tall boots laced up the shins, a buckled strap round each (drawn on the shins), brown. The sheet's fringe down the legs is left out. Boots: brown work boots.",
+  "Glow: the patch on the cut-off's back and the badge on its front glow turquoise (user, 2026-12-22: glow on outfits where it suits them)."
  ],
  "garments": {
   "shirt": {
@@ -47,10 +47,11 @@
    "vest": "cut-off",
    "dark": true,
    "print": "eagle",
-   "dark_vest": true
+   "dark_vest": true,
+   "vest_detail": true
   },
   "forearms": {
-   "kind": "bare"
+   "kind": "arm wraps"
   },
   "hands": {
    "kind": "fingerless gloves"
@@ -65,7 +66,8 @@
    "chain": false,
    "flames": false,
    "patches": false,
-   "torn": false
+   "torn": false,
+   "boot_tops": true
   },
   "feet": {
    "kind": "work boots"

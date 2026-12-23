@@ -135,6 +135,62 @@ def printed(name, u, v, size):
     return {'crown': crown, 'winged a': winged_a, 'eagle': eagle, 'skull': skull, 'grin': grin, 'maw': maw}[name](np.asarray(u, float) / size, np.asarray(v, float) / size)
 
 
+# Capital letters as strokes on a grid four wide and six tall, for a word painted by hand (`lettered`)
+_P = [(0, 0), (0, 6), (3, 6), (4, 5), (4, 4), (3, 3), (0, 3)]
+LETTERS = {
+    'A': ([(0, 0), (0, 4), (2, 6), (4, 4), (4, 0)], [(0, 2.6), (4, 2.6)]),
+    'B': (_P, [(3, 3), (4, 2), (4, 1), (3, 0), (0, 0)]),
+    'C': ([(4, 5), (3, 6), (1, 6), (0, 5), (0, 1), (1, 0), (3, 0), (4, 1)],),
+    'D': ([(0, 0), (0, 6), (2.5, 6), (4, 4.5), (4, 1.5), (2.5, 0), (0, 0)],),
+    'E': ([(4, 6), (0, 6), (0, 0), (4, 0)], [(0, 3), (3, 3)]),
+    'F': ([(4, 6), (0, 6), (0, 0)], [(0, 3), (3, 3)]),
+    'G': ([(4, 5), (3, 6), (1, 6), (0, 5), (0, 1), (1, 0), (3, 0), (4, 1), (4, 3), (2.2, 3)],),
+    'H': ([(0, 0), (0, 6)], [(4, 0), (4, 6)], [(0, 3), (4, 3)]),
+    'I': ([(2, 0), (2, 6)],),
+    'K': ([(0, 0), (0, 6)], [(4, 6), (0, 3), (4, 0)]),
+    'L': ([(0, 6), (0, 0), (4, 0)],),
+    'M': ([(0, 0), (0, 6), (2, 3), (4, 6), (4, 0)],),
+    'N': ([(0, 0), (0, 6), (4, 0), (4, 6)],),
+    'O': ([(1, 0), (0, 1), (0, 5), (1, 6), (3, 6), (4, 5), (4, 1), (3, 0), (1, 0)],),
+    'P': (_P,),
+    'R': (_P, [(2, 3), (4, 0)]),
+    'S': ([(4, 5), (3, 6), (1, 6), (0, 5), (0, 4), (1, 3), (3, 3), (4, 2), (4, 1), (3, 0), (1, 0), (0, 1)],),
+    'T': ([(0, 6), (4, 6)], [(2, 6), (2, 0)]),
+    'U': ([(0, 6), (0, 1), (1, 0), (3, 0), (4, 1), (4, 6)],),
+    'V': ([(0, 6), (2, 0), (4, 6)],),
+    'W': ([(0, 6), (1, 0), (2, 4), (3, 0), (4, 6)],),
+    'X': ([(0, 0), (4, 6)], [(0, 6), (4, 0)]),
+    'Y': ([(0, 6), (2, 3), (4, 6)], [(2, 3), (2, 0)]),
+    'Z': ([(0, 6), (4, 6), (0, 0), (4, 0)],),
+}
+LETTERED = (5.6, 0.085, 0.12)  # a letter's advance in grid squares; a stroke's half width and how far a letter is thrown off its line, as shares of its height
+
+
+def lettered(text, u, v, tall):
+    """Where the word `text` (capitals, `LETTERS`) is painted by hand about its middle, `u` across and `v` up from it,
+    its letters `tall`: each thrown a little off the line and leant its own way, its strokes thinning to their ends."""
+    text = str(text).upper()
+    unknown = sorted(set(text) - set(LETTERS) - {' '})
+    if unknown:
+        raise ValueError('lettering has no stroke for: ' + ' '.join(unknown))
+    square = tall / 6.0
+    advance, half, thrown = LETTERED[0] * square, LETTERED[1] * tall, LETTERED[2] * tall
+    u, v = np.asarray(u, float), np.asarray(v, float)
+    drawn = np.zeros(np.shape(u), bool)
+    start = -advance * len(text) / 2 + (advance - 4 * square) / 2
+    for k, letter in enumerate(text):
+        if letter == ' ':
+            continue
+        wobble = np.sin(12.9898 * (k + 1) * (ord(letter) % 7 + 1)), np.sin(78.233 * (k + 1) + ord(letter))  # the same for a word every time it is drawn
+        lean = 0.10 * wobble[1]
+        lu = u - start - k * advance
+        lv = v + tall / 2 - thrown * wobble[0]
+        lu = lu - lean * lv  # leant about its foot
+        for path in LETTERS[letter]:
+            drawn |= _stroke(lu / square, lv / square, path, half / square, taper=0.7)
+    return drawn
+
+
 def _zigzag(a, c, n, arg):
     """A border of two lines either side; between them a zigzag of stepped teeth, outlined, a diamond in each gap."""
     out = np.zeros(np.shape(a), int)

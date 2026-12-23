@@ -24,12 +24,12 @@
   }
  },
  "notes": [
-  "Redone to its panel's detail after the Koshari pilot (user, 2026-12-22: \"Redo the gangs\").",
-  "Top: a navy zipped hoodie, its hood bunched round the neck and down the back, long sleeves in ribbed cuffs, a gold patch on the left sleeve, the gang's crown printed on its chest in gold, lit; over it a cut-off, a sleeveless black jacket hanging open over the crown, studded; on its back the gang's patch in gold, lit. The sheet's lettering under the crown and its forearm guards are left out.",
-  "Belt slot: a black leather belt and buckle and the gang's gear (`gear`): three buckled pouches on a strap round the belly, as the sheet's plate carrier has them, and a holster strapped to the right thigh with its pistol. The sheet's pouches on the left thigh are left out.",
-  "Trousers: navy work trousers with cargo pockets, a hard black shell strapped over each knee, a wallet chain on the left hip. Boots: black work boots.",
-  "Hands: black fingerless gloves, a strap and snap across each.",
-  "Glow: the crown, the cut-off's back patch and the sleeve's patch glow gold (user, 2026-12-22: glow on outfits where it suits them)."
+  "Redone to its panel's detail after the Koshari pilot (user, 2026-12-22: \"Redo the gangs\", then \"Still so much detail missing\").",
+  "Top: a navy zipped hoodie, its hood bunched round the neck and down the back, long sleeves in ribbed cuffs, a gold patch on the left sleeve, the gang's crown printed on its chest in gold and FRONTS painted under it, lit; over it a cut-off, a sleeveless black jacket hanging open over the crown, studded, made as a jacket: a lapel turned back down each front, a zip's teeth along its edge, a flapped pocket on each chest and a hand pocket's welt under it, a sewn patch and pins on the left, a round badge on the right; on its back the gang's patch in gold, lit.",
+  "Forearms: a moulded black guard strapped over each sleeve, riveted. Hands: black fingerless gloves, a strap and snap across each.",
+  "Belt slot: a black leather belt and buckle and the gang's gear (`gear`): three buckled pouches on a strap round the belly, as the sheet's plate carrier has them, a holster strapped to the right thigh with its pistol and a flapped pouch strapped to the left.",
+  "Trousers: navy work trousers with cargo pockets, the gang's marks daubed on the legs in gold, a hard black shell strapped over each knee, a wallet chain on the left hip; the legs bloused over tall boots laced up the shins, a buckled strap round each (drawn on the shins). Boots: black work boots.",
+  "Glow: the crown and its word, the cut-off's back patch and badge and the sleeve's patch glow gold (user, 2026-12-22: glow on outfits where it suits them)."
  ],
  "garments": {
   "shirt": {
@@ -49,7 +49,10 @@
    "pouch": true,
    "vest": "cut-off",
    "print": "crown",
-   "dark_vest": true
+   "lettering": "FRONTS",
+   "dark_vest": true,
+   "vest_detail": true,
+   "forearm_gear": "guards"
   },
   "forearms": {
    "kind": "shirt sleeves",
@@ -69,7 +72,9 @@
    "chain": true,
    "flames": false,
    "patches": false,
-   "torn": false
+   "torn": false,
+   "boot_tops": true,
+   "marks": true
   },
   "feet": {
    "kind": "work boots"
@@ -79,7 +84,8 @@
    "kind": "gear belt",
    "pieces": [
     "pouches",
-    "holster"
+    "holster",
+    "leg pouch"
    ]
   },
   "neck": null,
