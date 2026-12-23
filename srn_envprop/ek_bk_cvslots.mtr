@@ -1,0 +1,12 @@
+renderhint NormalAndSpecMapped
+
+texture0 ek_bk_cvslots
+texture1 ek_bk_cvslots_n
+texture2 ek_bk_cvslots_s
+texture3 ek_bk_cvslots_r
+texture4 null
+texture5 ek_bk_cvslots_i
+// screens move: tools/tilekit/motion.py
+customshaderVS vslit_sm_nm
+customshaderFS srn_screenp_fs
+parameter float ScreenHow0 2.0 0.83 39.0 1.0

@@ -12572,6 +12572,704 @@
     "category": 218,
     "light": null
    }
+  },
+  "ek_bk_welights": {
+   "source": "built/weekday-eclipse--stage-light-rig",
+   "height": 3.3849,
+   "colour": 1024,
+   "lit": [
+    {
+     "part": "lamps",
+     "box": [
+      [
+       -2.15,
+       -0.52,
+       2.3
+      ],
+      [
+       2.15,
+       0.52,
+       2.8
+      ]
+     ],
+     "value": 0.35
+    },
+    {
+     "part": "strip",
+     "box": [
+      [
+       -1.75,
+       -0.52,
+       0.05
+      ],
+      [
+       1.75,
+       0.52,
+       0.15
+      ]
+     ],
+     "value": 0.35
+    },
+    {
+     "part": "cloth",
+     "box": [
+      [
+       -1.8,
+       -0.52,
+       0.12
+      ],
+      [
+       1.8,
+       0.52,
+       2.6
+      ]
+     ],
+     "value": 0.45,
+     "gain": 0.35
+    }
+   ],
+   "measuredAt": 3.3849,
+   "placeable": {
+    "label": "Weekday Eclipse, Stage Light Rig",
+    "sound": 28,
+    "category": 209,
+    "light": {
+     "colour": 22,
+     "at": [
+      0.43,
+      0.15,
+      2.53
+     ]
+    }
+   }
+  },
+  "ek_bk_smtread": {
+   "source": "built/sports-medical--treadmill",
+   "height": 1.5601,
+   "colour": 1024,
+   "lit": [
+    {
+     "part": "screen",
+     "box": [
+      [
+       -0.355,
+       -0.995,
+       1.19
+      ],
+      [
+       0.355,
+       0.995,
+       1.53
+      ]
+     ],
+     "value": 0.3
+    }
+   ],
+   "measuredAt": 1.5601,
+   "placeable": {
+    "label": "Sports Medical, Treadmill",
+    "sound": 28,
+    "category": 218,
+    "light": null
+   }
+  },
+  "ek_bk_dfarmill": {
+   "source": "built/draco-foundation--armillary",
+   "height": 1.845,
+   "colour": 1024,
+   "measuredAt": 1.845,
+   "placeable": {
+    "label": "Draco Foundation, Armillary Sphere",
+    "sound": 28,
+    "category": 218,
+    "light": null
+   }
+  },
+  "ek_bk_plsculpt": {
+   "source": "built/penrose-library--sculpture",
+   "height": 1.7336,
+   "colour": 1024,
+   "measuredAt": 1.7336,
+   "placeable": {
+    "label": "Penrose Library, Orbit Sculpture",
+    "sound": 26,
+    "category": 218,
+    "light": null
+   }
+  },
+  "ek_bk_dwstretc": {
+   "source": "built/docwagon-station--stretcher-rack",
+   "height": 1.7351,
+   "colour": 1024,
+   "measuredAt": 1.7351,
+   "placeable": {
+    "label": "DocWagon Station, Stretcher Rack",
+    "sound": 28,
+    "category": 218,
+    "light": null
+   }
+  },
+  "ek_bk_uscart": {
+   "source": "built/union-station--luggage-cart",
+   "height": 1.725,
+   "colour": 1024,
+   "measuredAt": 1.725,
+   "placeable": {
+    "label": "Union Station, Luggage Cart",
+    "sound": 28,
+    "category": 216,
+    "light": null
+   }
+  },
+  "ek_bk_cvslots": {
+   "source": "built/chavez-casino--slot-machines",
+   "height": 2.15,
+   "colour": 1024,
+   "lit": [
+    {
+     "part": "sign 1",
+     "box": [
+      [
+       0.525,
+       -0.35,
+       1.575
+      ],
+      [
+       1.175,
+       0.08,
+       1.81
+      ]
+     ],
+     "value": 0.4
+    },
+    {
+     "part": "crown 1",
+     "box": [
+      [
+       0.505,
+       -0.35,
+       1.84
+      ],
+      [
+       1.195,
+       0.08,
+       2.15
+      ]
+     ],
+     "value": 0.45,
+     "gain": 0.6
+    },
+    {
+     "part": "screen 1",
+     "box": [
+      [
+       0.535,
+       -0.35,
+       1.02
+      ],
+      [
+       1.165,
+       0.08,
+       1.53
+      ]
+     ],
+     "value": 0.4
+    },
+    {
+     "part": "buttons 1",
+     "box": [
+      [
+       0.525,
+       -0.35,
+       0.79
+      ],
+      [
+       1.175,
+       0.08,
+       0.99
+      ]
+     ],
+     "value": 0.4
+    },
+    {
+     "part": "sign 2",
+     "box": [
+      [
+       -0.325,
+       -0.35,
+       1.575
+      ],
+      [
+       0.325,
+       0.08,
+       1.81
+      ]
+     ],
+     "value": 0.4
+    },
+    {
+     "part": "crown 2",
+     "box": [
+      [
+       -0.345,
+       -0.35,
+       1.84
+      ],
+      [
+       0.345,
+       0.08,
+       2.15
+      ]
+     ],
+     "value": 0.45,
+     "gain": 0.6
+    },
+    {
+     "part": "screen 2",
+     "box": [
+      [
+       -0.315,
+       -0.35,
+       1.02
+      ],
+      [
+       0.315,
+       0.08,
+       1.53
+      ]
+     ],
+     "value": 0.4
+    },
+    {
+     "part": "buttons 2",
+     "box": [
+      [
+       -0.325,
+       -0.35,
+       0.79
+      ],
+      [
+       0.325,
+       0.08,
+       0.99
+      ]
+     ],
+     "value": 0.4
+    },
+    {
+     "part": "sign 3",
+     "box": [
+      [
+       -1.175,
+       -0.35,
+       1.575
+      ],
+      [
+       -0.525,
+       0.08,
+       1.81
+      ]
+     ],
+     "value": 0.4
+    },
+    {
+     "part": "crown 3",
+     "box": [
+      [
+       -1.195,
+       -0.35,
+       1.84
+      ],
+      [
+       -0.505,
+       0.08,
+       2.15
+      ]
+     ],
+     "value": 0.45,
+     "gain": 0.6
+    },
+    {
+     "part": "screen 3",
+     "box": [
+      [
+       -1.165,
+       -0.35,
+       1.02
+      ],
+      [
+       -0.535,
+       0.08,
+       1.53
+      ]
+     ],
+     "value": 0.4
+    },
+    {
+     "part": "buttons 3",
+     "box": [
+      [
+       -1.175,
+       -0.35,
+       0.79
+      ],
+      [
+       -0.525,
+       0.08,
+       0.99
+      ]
+     ],
+     "value": 0.4
+    }
+   ],
+   "measuredAt": 2.15,
+   "placeable": {
+    "label": "Chavez Casino, Slot Machines",
+    "sound": 28,
+    "category": 214,
+    "light": null
+   }
+  },
+  "ek_bk_cvroul": {
+   "source": "built/chavez-casino--roulette-table",
+   "height": 1.15,
+   "colour": 1024,
+   "measuredAt": 1.15,
+   "placeable": {
+    "label": "Chavez Casino, Roulette Table",
+    "sound": 25,
+    "category": 218,
+    "light": null
+   }
+  },
+  "ek_bk_cvcards": {
+   "source": "built/chavez-casino--card-table",
+   "height": 1.2524,
+   "colour": 1024,
+   "measuredAt": 1.2524,
+   "placeable": {
+    "label": "Chavez Casino, Card Table",
+    "sound": 25,
+    "category": 218,
+    "light": null
+   }
+  },
+  "ek_bk_cptower": {
+   "source": "built/cas-checkpoint--guard-tower",
+   "height": 8.4998,
+   "colour": 1024,
+   "lit": [
+    {
+     "part": "lamp",
+     "box": [
+      [
+       -1.0,
+       -2.32,
+       8.12
+      ],
+      [
+       -0.8,
+       2.32,
+       8.36
+      ]
+     ],
+     "value": 0.42,
+     "saturation": 0.25
+    },
+    {
+     "part": "windows",
+     "box": [
+      [
+       -2.0,
+       -2.32,
+       4.7
+      ],
+      [
+       2.0,
+       2.32,
+       6.1
+      ]
+     ],
+     "value": 0.42,
+     "saturation": 0.25
+    }
+   ],
+   "measuredAt": 8.4998,
+   "placeable": {
+    "label": "CAS Checkpoint, Guard Tower",
+    "sound": 26,
+    "category": 210,
+    "light": null
+   }
+  },
+  "ek_bk_octower": {
+   "source": "built/olympics-complex--security-tower",
+   "height": 6.1203,
+   "colour": 1024,
+   "measuredAt": 6.1203,
+   "placeable": {
+    "label": "Olympics Complex, Watch Tower",
+    "sound": 28,
+    "category": 210,
+    "light": null
+   }
+  },
+  "ek_bk_ggsensor": {
+   "source": "built/gridguide-center--sensor-cluster",
+   "height": 4.6798,
+   "colour": 1024,
+   "lit": [
+    {
+     "part": "camera",
+     "box": [
+      [
+       -2.05,
+       -1.62,
+       2.1
+      ],
+      [
+       -1.7,
+       1.62,
+       2.4
+      ]
+     ],
+     "value": 0.5,
+     "saturation": 0.5
+    }
+   ],
+   "measuredAt": 4.6798,
+   "placeable": {
+    "label": "GridGuide Center, Sensor Cluster",
+    "sound": 28,
+    "category": 215,
+    "light": null
+   }
+  },
+  "ek_bk_caloader": {
+   "source": "built/centennial-airport--cargo-loader",
+   "height": 3.9403,
+   "colour": 1024,
+   "lit": [
+    {
+     "part": "beacon",
+     "box": [
+      [
+       -2.1,
+       -1.12,
+       3.83
+      ],
+      [
+       -1.9,
+       1.12,
+       3.95
+      ]
+     ],
+     "value": 0.8
+    }
+   ],
+   "measuredAt": 3.9403,
+   "placeable": {
+    "label": "Centennial Airport, Cargo Loader",
+    "sound": 28,
+    "category": 212,
+    "light": null
+   }
+  },
+  "ek_bk_uhpump": {
+   "source": "built/utility-hub--pump-unit",
+   "height": 2.1999,
+   "colour": 1024,
+   "lit": [
+    {
+     "part": "gauge",
+     "box": [
+      [
+       -0.877,
+       0.2,
+       0.978
+      ],
+      [
+       -0.572,
+       0.82,
+       1.162
+      ]
+     ],
+     "value": 0.6,
+     "saturation": 0.45
+    }
+   ],
+   "measuredAt": 2.1999,
+   "placeable": {
+    "label": "Utility Hub, Pump Unit",
+    "sound": 28,
+    "category": 215,
+    "light": null
+   }
+  },
+  "ek_bk_evcryo": {
+   "source": "built/evo-clinic--cryocase",
+   "height": 1.4665,
+   "colour": 1024,
+   "lit": [
+    {
+     "part": "chamber",
+     "box": [
+      [
+       -0.86,
+       -0.495,
+       0.7
+      ],
+      [
+       0.86,
+       0.495,
+       1.24
+      ]
+     ],
+     "value": 0.6
+    },
+    {
+     "part": "tube",
+     "box": [
+      [
+       -0.6,
+       -0.495,
+       1.34
+      ],
+      [
+       0.6,
+       0.495,
+       1.47
+      ]
+     ],
+     "value": 0.6
+    },
+    {
+     "part": "panel",
+     "box": [
+      [
+       -0.8,
+       0.38,
+       0.54
+      ],
+      [
+       -0.56,
+       0.495,
+       0.66
+      ]
+     ],
+     "value": 0.3,
+     "saturation": 0.35
+    }
+   ],
+   "measuredAt": 1.4665,
+   "placeable": {
+    "label": "Evo Clinic, Cryo Case",
+    "sound": 28,
+    "category": 218,
+    "light": {
+     "colour": 1,
+     "at": [
+      0.0,
+      0.15,
+      1.2
+     ]
+    }
+   },
+   "glass": [
+    {
+     "part": "glass",
+     "corners": [
+      [
+       -0.87,
+       0.425,
+       0.77
+      ],
+      [
+       0.87,
+       0.425,
+       0.77
+      ],
+      [
+       0.87,
+       0.135,
+       1.26
+      ],
+      [
+       -0.87,
+       0.135,
+       1.26
+      ]
+     ],
+     "colour": [
+      170,
+      215,
+      235
+     ],
+     "strength": 0.14
+    }
+   ]
+  },
+  "ek_bk_sdvitals": {
+   "source": "built/street-doc--vitals-machine",
+   "height": 1.72,
+   "colour": 1024,
+   "lit": [
+    {
+     "part": "screen",
+     "box": [
+      [
+       -0.259,
+       0.25,
+       1.382
+      ],
+      [
+       0.133,
+       0.34,
+       1.669
+      ]
+     ],
+     "value": 0.04
+    },
+    {
+     "part": "readout 1",
+     "box": [
+      [
+       -0.115,
+       0.25,
+       1.061
+      ],
+      [
+       0.163,
+       0.34,
+       1.213
+      ]
+     ],
+     "value": 0.04
+    },
+    {
+     "part": "readout 2",
+     "box": [
+      [
+       -0.299,
+       0.25,
+       1.139
+      ],
+      [
+       -0.166,
+       0.34,
+       1.21
+      ]
+     ],
+     "value": 0.04
+    }
+   ],
+   "measuredAt": 1.72,
+   "placeable": {
+    "label": "Street Doc, Vitals Machine",
+    "sound": 28,
+    "category": 218,
+    "light": null
+   }
   }
  }
 }

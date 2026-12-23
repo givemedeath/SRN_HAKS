@@ -1257,6 +1257,11 @@ spacing alone: `envkit onboard layout --set <set file>` writes it again as the k
 - **White letters alone light on a coloured sign, grey in a dark ring** (client by night, 2026-12-23: INFORMATION, white on
   blue, `value` 0.8). The field fell under the threshold. Give the part a `value` under the field's own (0.35 there), so
   the whole sign is lit.
+- **A lit part lights the wrong thing** (client by night, 2026-12-23: a patch on a case's back, a highlight beside a
+  gauge). A `lit` box that runs the whole depth of the prop takes the back too, and `value` alone takes pale casing:
+  keep the box to the lit face's own depth and state a `saturation` for a coloured display.
+- **What stands on a deck is painted on the deck** (render, 2026-12-23: a dome's seams on the floor under it). Every
+  level of a prop shares one top view. Cover the place with a flat pipe (a disc) that states its own `paint`.
 - **A square-on view does not show it** (inside a hole, under an overhang, through a fence).
   `envkit view --models ... --root <root> --model <name> --eye <label>=ex,ey,ez,tx,ty,tz[,fov[,reach]] --output <scratch>`
   draws the model as it will ship, fence sheets and all, from an eye at `ex,ey,ez` looking at `tx,ty,tz`, in

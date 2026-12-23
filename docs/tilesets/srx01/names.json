@@ -2259,11 +2259,11 @@
    },
    {
     "name": "Lights",
-    "blueprints": 12
+    "blueprints": 13
    },
    {
     "name": "Security",
-    "blueprints": 36
+    "blueprints": 38
    },
    {
     "name": "Barriers, Fences and Gates",
@@ -2271,7 +2271,7 @@
    },
    {
     "name": "Vehicles and Rail",
-    "blueprints": 14
+    "blueprints": 15
    },
    {
     "name": "Rubble and Trash",
@@ -2279,15 +2279,15 @@
    },
    {
     "name": "Machines and Vending",
-    "blueprints": 27
+    "blueprints": 28
    },
    {
     "name": "Utilities and Power",
-    "blueprints": 48
+    "blueprints": 50
    },
    {
     "name": "Storage and Cargo",
-    "blueprints": 37
+    "blueprints": 38
    },
    {
     "name": "Building Parts",
@@ -2295,7 +2295,7 @@
    },
    {
     "name": "Shop and Workshop Fittings",
-    "blueprints": 194
+    "blueprints": 202
    }
   ],
   "blueprints": [
@@ -5524,6 +5524,86 @@
    {
     "resref": "ek_bk_sdstool",
     "name": "Street Doc, Doctor's Stool",
+    "to": "Shadowrun City > Shop and Workshop Fittings"
+   },
+   {
+    "resref": "ek_bk_welights",
+    "name": "Weekday Eclipse, Stage Light Rig",
+    "to": "Shadowrun City > Lights"
+   },
+   {
+    "resref": "ek_bk_smtread",
+    "name": "Sports Medical, Treadmill",
+    "to": "Shadowrun City > Shop and Workshop Fittings"
+   },
+   {
+    "resref": "ek_bk_dfarmill",
+    "name": "Draco Foundation, Armillary Sphere",
+    "to": "Shadowrun City > Shop and Workshop Fittings"
+   },
+   {
+    "resref": "ek_bk_plsculpt",
+    "name": "Penrose Library, Orbit Sculpture",
+    "to": "Shadowrun City > Shop and Workshop Fittings"
+   },
+   {
+    "resref": "ek_bk_dwstretc",
+    "name": "DocWagon Station, Stretcher Rack",
+    "to": "Shadowrun City > Shop and Workshop Fittings"
+   },
+   {
+    "resref": "ek_bk_uscart",
+    "name": "Union Station, Luggage Cart",
+    "to": "Shadowrun City > Storage and Cargo"
+   },
+   {
+    "resref": "ek_bk_cvslots",
+    "name": "Chavez Casino, Slot Machines",
+    "to": "Shadowrun City > Machines and Vending"
+   },
+   {
+    "resref": "ek_bk_cvroul",
+    "name": "Chavez Casino, Roulette Table",
+    "to": "Shadowrun City > Shop and Workshop Fittings"
+   },
+   {
+    "resref": "ek_bk_cvcards",
+    "name": "Chavez Casino, Card Table",
+    "to": "Shadowrun City > Shop and Workshop Fittings"
+   },
+   {
+    "resref": "ek_bk_cptower",
+    "name": "CAS Checkpoint, Guard Tower",
+    "to": "Shadowrun City > Security"
+   },
+   {
+    "resref": "ek_bk_octower",
+    "name": "Olympics Complex, Watch Tower",
+    "to": "Shadowrun City > Security"
+   },
+   {
+    "resref": "ek_bk_ggsensor",
+    "name": "GridGuide Center, Sensor Cluster",
+    "to": "Shadowrun City > Utilities and Power"
+   },
+   {
+    "resref": "ek_bk_caloader",
+    "name": "Centennial Airport, Cargo Loader",
+    "to": "Shadowrun City > Vehicles and Rail"
+   },
+   {
+    "resref": "ek_bk_uhpump",
+    "name": "Utility Hub, Pump Unit",
+    "to": "Shadowrun City > Utilities and Power"
+   },
+   {
+    "resref": "ek_bk_evcryo",
+    "name": "Evo Clinic, Cryo Case",
+    "to": "Shadowrun City > Shop and Workshop Fittings"
+   },
+   {
+    "resref": "ek_bk_sdvitals",
+    "name": "Street Doc, Vitals Machine",
     "to": "Shadowrun City > Shop and Workshop Fittings"
    }
   ]
