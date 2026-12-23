@@ -2459,6 +2459,50 @@ white; the apron lamp's post has its own paint between the lanterns; the traffic
 Seen so in the client by night (the first four, c5nig) and by day (the canopy, the lamp and the wall, c5day). The tops of
 the lamp and of the casino sign are over the camera's view and were seen in renders alone.
 
+## Arches, canopies, rooftop machines and stands built in code (`srn_envprop`, `srn_2da`; 2026-12-23)
+
+Seventeen more props of the operator's concept sheets join `srn_envprop` as placeables, each with a row appended to
+`srn_2da/placeables.2da` and a blueprint offered through `srn_placeable`'s `placeablepalstd.itp` (models `ek_bk_*`;
+operator, 2026-12-23: "merge when green and start the next batch"). No existing row changes.
+
+Origin: the shapes are original work, built in code as the batch of 2026-12-21 is (`envkit built`,
+`tools/envkit/sets/blocks-built.json`). Their paint is pulled out of flat square-on pictures drawn on 2026-12-23 on
+this computer by the local Qwen-Image 2.1 model on the shared ComfyUI, from each prop's crop of its concept sheet, at
+the 1024 pixels they were drawn at. Plain backs, sides, tops and hazard stripes are painted in code. Nothing was sent to
+Meshy. Maps are 1024 pixels.
+
+- **Aztechnology Compound** and **Mitsuhama Lab, Rooftop Exhaust**, **Hargreaves Clinic, Air Scrubber**, **NeoNET Hub** and
+  **Renraku Node, Cooling Unit**, **Aztechnology Compound, Generator** and **Shiawase Substation, Transformer Bank**: plant
+  for roofs and yards. The scrubber's lamp band and the NeoNET sign glow.
+- **UCAS Checkpoint, Pedestrian Screening**: a row of turnstiles, a bar across each lane, under a sign. It blocks, as the
+  other turnstiles do; it glows and casts a light.
+- **PCC Customs, Scanner Arch** (2.2 m clear): walked under between its two feet; it glows and casts a light.
+- **Wuxing Terminal, Cargo Scanner**: a roller bed through an arch, its console beside it. It blocks.
+- **UCAS Checkpoint, Lane Gantry** (3.8 m clear) and **Hub Access, Lane Canopy** (2.7 m clear under its signals): driven
+  and walked under. The gantry casts a light.
+- **NeoNET Hub, Glass Turnstile**: two cabinets with two violet glass wings shut between them. It blocks.
+- **DocWagon Station, Triage Desk**: a counter before a logo wall under one roof, casting a light. The staff's space
+  between counter and wall is entered from either end.
+- **Olympics Complex, Concession Stand**: bears no Olympic mark. It casts a light.
+- **T-Bird Hangar, Hidden Crate Cache**: the hatch stands on the ground as a low kerb with its lid open, and one crate is
+  set out beside it.
+- **Aztechnology Compound, Dead Surveillance Console**: its screens are dead on the sheet and do not glow; the sheet's
+  chair is left out.
+
+Seen in the client on 2026-12-23 from the front, behind and one side by day, all seventeen but the pedestrian screening's
+front and back (fixtures c6daa to c6dae), and by night the lit ones, that prop's front and back among them (c6nia to
+c6nic). After those runs the lane canopy's signals were hung clear of its beam, which hid their upper half, and the
+concession stand's lettering was painted dark red on its lit board, on which it had washed out, and its window's light
+dimmed; both were seen so by night (c6nid). Not checked: the cargo scanner's screen seen moving, and use in an area.
+
+A review of the pull request (2026-12-23) mended four props after those looks. The scanner arch was one solid block, its
+opening being under the 2.2 m the converter takes for head height: it is built 6% larger. The pedestrian screening no
+longer claims to be walked under. The triage desk blocks at its counter and its wall alone, its lamp panel raised over head
+height. The cargo scanner's green strips stand still and its blue screen alone moves (`blue` in
+`docs/placeables/screen-motion.json`, a third mode of `srn_screenp_fs.shd`). The arch and
+the desk were seen again by night (c7rva); walking through them was not tried. A second look lit the arch's two corner
+tubes and its control panel's screen and lamp, which had stayed dark, and it was seen so by night (c7rvc).
+
 ## Machines, vehicles and medical equipment through Meshy (`srn_envprop`, `srn_2da`; 2026-12-22)
 
 Sixteen props whose shapes the code builders cannot hold: vehicles, a digger, a robot arm, a drone, medical chairs, beds
