@@ -1,6 +1,7 @@
 # R23 fitting corrections: execution plan
 
-Status: planned and carried out 2026-12-22 up to the look approval, which is open ([what was found](#what-was-found-carrying-it-out)
+Status: carried out 2026-12-22 and 2026-12-23. **The user approved the look of the twelve trial outfits on 2026-12-23**, from
+client pictures; republishing, the order with PR 288 and the Fit coat baseline are open ([what was found](#what-was-found-carrying-it-out)
 corrects the causes given below). This replaces the pasted handoff prompt. Work happens on
 `claude/r23-tailorkit-defects-56f6d7`, already at `origin/main` (`79e015e69`); no new worktree is needed.
 
@@ -215,7 +216,8 @@ commit, result, limits); tests and gates in the kit; README updated. Raw measure
 
 ## Decisions for the user
 
-1. **Look approval** after step 5.
+1. **Look approval** after step 5: given 2026-12-23 for the twelve trial outfits (office worker on the ten Large bodies,
+   bartender on `pmh2` and `pmo2`). It covers neither publishing nor the changed Fit outfits.
 2. **Republishing.** The published Large outfits were built on the pre-R23 bodies, and `pfd0`'s strap is wrong in
    `srn_office` today. Which outfits and bodies to republish is asked after step 5; other outfits built by the same code
    have not been measured.
