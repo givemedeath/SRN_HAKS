@@ -340,6 +340,22 @@ class SurfaceOperations(Base):
             out = self.run_spec(spec({'name': 'b', 'when': {'channel': 1}, 'maxFraction': 1, **op}), source, layers)[0]
             self.assertEqual(int(out[self.texels.mapped].max()), 253)
 
+    def test_later_operations_do_not_bring_dark_shades_back(self):
+        shades, layers = self.planes(250); layers[30:33, 30:33] = 0; shades[30:33, 30:33] = 120
+        relief = {'name': 'r', 'op': 'relief', 'when': {'channel': 1}, 'radius': .15, 'gain': 60, 'maxFraction': 1}
+        for op in ({'op': 'fill', 'when': {'channel': 0}, 'channel': 1}, {'op': 'relabel', 'when': {'channel': 0}},
+                   {'op': 'despeckle', 'when': {'channel': 1}, 'threshold': 1, 'maxFraction': 1}):
+            with self.subTest(op['op']):
+                out = self.run_spec(spec(relief, {'name': 'x', **op}), shades, layers)[0]
+                self.assertEqual(int(out[self.texels.mapped].max()), 253)
+        # An explicit shade wins, and a spec without level or relief keeps the shades it copies.
+        white = {'name': 's', 'op': 'shade', 'when': {'channel': 1}, 'shade': 255, 'maxFraction': 1}
+        out, lay, _ = self.run_spec(spec(relief, white), shades, layers)
+        self.assertTrue((out[self.texels.mapped & (lay == 1)] == 255).all())
+        shades[layers == 1] = 254
+        out = self.run_spec(spec({'name': 'x', 'op': 'fill', 'when': {'channel': 0}, 'channel': 1}), shades, layers)[0]
+        self.assertTrue((out[self.texels.mapped] == 254).all())
+
     def test_outward_tells_inner_walls_from_outer_ones(self):
         shades, layers = self.planes(100)
         flipped = dict(self.value, faces=self.value['faces'][:, ::-1], uv=self.value['uv'][:, ::-1])

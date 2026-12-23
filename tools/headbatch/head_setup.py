@@ -20,14 +20,30 @@ SETUP_MARKER = '.setup-incomplete'
 PALETTE_ROLES = (('paletteSkin', 'pal-skin01.tga'), ('paletteHair', 'pal-hair01.tga'), ('paletteArmor', 'pal-armor01.tga'), ('paletteArmor2', 'pal-armor02.tga'), ('paletteTattoo', 'pal-tattoo01.tga'))
 
 
+def skin_median(path):
+    """headkit.palette.body_skin_median without its scipy import: this process has only the interpreter's own packages."""
+    import numpy as np
+    data = Path(path).read_bytes()
+    if data[:8] != b'PLT V1  ' or len(data) < 26 or len(data) % 2:
+        raise guards.Refused(f'{path} is not a PLT V1 texture')
+    shades, layers = np.frombuffer(data, np.uint8, offset=24).reshape(-1, 2).T
+    if not (layers == 0).any():
+        raise guards.Refused(f'{path} has no skin texels')
+    return int(np.median(shades[layers == 0]))
+
+
+def check_skin_shade(given, body, owner):
+    """Refuse a skin shade other than that of the published neck of body, a four-letter body prefix (RUNBOOK 504)."""
+    published = Path(__file__).resolve().parents[2]/'srn_body'/f'{body}_neck001.plt'
+    wanted = skin_median(published)
+    if abs(given-wanted) > 3:
+        raise guards.Refused(f'{owner} has skin shade {given:g}, the published body {wanted}: copy {published.name} from srn_body again')
+
+
 def check_body_skin(path, body, owner):
     """The face takes this neck texture's median shade, so an old copy would bring an old tone back (RUNBOOK 504).
-    body is the four-letter body prefix; owner says in the refusal where the copy is named."""
-    from headkit.palette import body_skin_median
-    published = Path(__file__).resolve().parents[2]/'srn_body'/f'{body}_neck001.plt'
-    given, wanted = body_skin_median(path), body_skin_median(published)
-    if abs(given-wanted) > 3:
-        raise guards.Refused(f'{owner} has skin shade {given}, the published body {wanted}: copy {published.name} from srn_body again')
+    owner says in the refusal where the copy is named."""
+    check_skin_shade(skin_median(path), body, owner)
 
 
 def tone_reference(race, sex):

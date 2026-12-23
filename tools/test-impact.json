@@ -987,7 +987,6 @@
       "tools/headbatch/reference_record.py",
       "tools/headbatch/workspace.py",
       "tools/headkit/common.py",
-      "tools/headkit/palette.py",
       "tools/headkit/render_device.py",
       "tools/shared_tools.py"
     ],
@@ -1327,6 +1326,7 @@
       "tools/headkit/gltf.py",
       "tools/headkit/gpu_lock.py",
       "tools/headkit/native.py",
+      "tools/headkit/palette.py",
       "tools/headkit/review_images.py",
       "tools/headkit/runner.py",
       "tools/heads/build_head_trial.py"

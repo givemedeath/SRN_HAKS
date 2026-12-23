@@ -170,6 +170,26 @@ class Stage(unittest.TestCase):
                 self.assertEqual(code, 1); self.assertIn(message, err.getvalue())
                 self.assertFalse((self.repo/'srn_head'/f'{SLOT}.mdl').exists())
 
+    def test_the_tone_the_texture_was_made_with_counts(self):
+        neck = Path(pl.__file__).resolve().parents[2]/'srn_body'/f'{SLOT[:4]}_neck001.plt'
+        if not neck.is_file(): self.skipTest('body pack not present')
+        import hashlib
+        for shade, code in ((119, 1), (145, 0)):
+            with self.subTest(shade):
+                ws = Workspace(Path(self.tmp.name)/f'tone-{shade}'); run = ws.root/'heads'/HEAD/'run'
+                digest = lambda path: hashlib.sha256(path.read_bytes()).hexdigest()
+                palette = run/'palette/attempt-01/receipt.json'
+                ws.json(palette, {'result': {'layers': {'0': {'shadeRange': {'skinMedian': {'target': shade}}}}}})
+                ws.json(run/'palette/attempt-02/receipt.json', {'result': {'layers': {'0': {'shadeRange': {'skinMedian': {'target': 10}}}}}})
+                export = run/'export/attempt-01/receipt.json'
+                ws.json(export, {**json.loads(export.read_text()), 'dependencies': {'palette': {'path': 'p', 'sha256': digest(palette)}}})
+                ws.json(run/'native/attempt-02/receipt.json', {'inputs': [{'path': 'export', 'sha256': digest(export)}]})
+                (ws.root/'heads'/HEAD/'inputs').mkdir(); (ws.root/'heads'/HEAD/'inputs/body-skin.plt').write_bytes(neck.read_bytes())
+                err = io.StringIO()
+                with contextlib.redirect_stderr(err): result = self.stage(ws, '--dry-run')[0]
+                self.assertEqual(result, code, err.getvalue())
+                if code: self.assertIn('its palette stage used has skin shade 119', err.getvalue())
+
     def test_input_refusals(self):
         ws = Workspace(self.tmp.name)
         self.assertEqual(self.stage(ws, '--created', 'yesterday')[0], 1)

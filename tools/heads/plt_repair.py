@@ -49,7 +49,8 @@ The spec's optional "texture" names the texture the trimeshes sample and the out
 Every operation needs a unique "name" and takes only its documented keys; an operation that selects nothing refuses unless "allowEmpty" is true, and one
 that changes more than "maxFraction" (default 0.25) of the mapped texels refuses. Unmapped padding texels follow their
 nearest mapped texel wherever that texel changed, so filtering never bleeds the old value. The client draws shades 254
-and 255 as dark reflections, so texels that level or relief brightened end at 253 at most.
+and 255 as dark reflections, so texels that level or relief brightened, and later copies of them, end at 253 at most
+unless a later shade operation sets them.
 """
 import argparse
 import hashlib
@@ -499,7 +500,7 @@ def repair(spec, value, header, shades, layers, palettes, texels=None):
     require(shades.shape[0] == shades.shape[1] == texels.size, 'Square texture of the measured size required')
     shades, layers = shades.copy(), layers.copy(); before_s, before_l = shades.copy(), layers.copy()
     regions = spec.get('regions', {}); outlines = spec.get('surfaceOutlines', {}); mapped_count = int(texels.mapped.sum())
-    reports = []; raised = np.zeros_like(texels.mapped)
+    reports = []; raised = np.zeros_like(texels.mapped); lifted = False
     for op in spec['operations']:
         values = texels.values(shades, layers, decode_colours(shades, layers, palettes, rows), outlines)
         selected = when(op['when'], values, regions) & texels.mapped
@@ -510,7 +511,11 @@ def repair(spec, value, header, shades, layers, palettes, texels=None):
         detail = operate(op, texels, shades, layers, selected, values, regions) if count else {}
         changed = (shades != pre_s) | (layers != pre_l)
         moved = int(changed.sum())
-        if op['op'] in ('level', 'relief'): raised |= changed & (shades > BRIGHTEST)
+        # From the first level or relief on, a shade drawn dark is a side effect wherever an operation computes or copies it.
+        # Specs without them replay as before, and shade, curve and clamp name their own bounds.
+        lifted |= op['op'] in ('level', 'relief')
+        if op['op'] == 'shade': raised &= ~selected
+        elif lifted and op['op'] not in ('curve', 'clamp'): raised |= changed & (shades > BRIGHTEST)
         require(moved <= limit*mapped_count,
                 f"{op['name']}: changes {moved} texels ({moved/mapped_count:.3f} of {mapped_count} mapped), over maxFraction {limit}")
         reports.append({'name': op['name'], 'op': op['op'], 'selected': count, 'changed': int(changed.sum()),

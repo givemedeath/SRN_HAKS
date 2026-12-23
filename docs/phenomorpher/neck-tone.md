@@ -39,7 +39,8 @@ the nape is gone. The Large bodies share the same neck textures and were not tou
   `srn_body` necks into existing head workspaces before the next batch.
 - A head set up earlier holds its own copy in `inputs/body-skin.plt`. Rewriting its manifest and `publish_library.py stage`
   refuse an old one: copy the new neck there, update its SHA-256 under `inputs.bodySkin` in the head's `overrides.json`,
-  write the manifest again and rerun the palette stage.
+  write the manifest again and rerun the palette stage. `stage` reads the shade from the palette receipt behind the
+  reviewed texture, so replacing the copy alone is not enough.
 
 ## Not changed here
 
