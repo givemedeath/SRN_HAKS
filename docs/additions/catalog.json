@@ -9025,6 +9025,271 @@
    "added": "2026-12-22",
    "blueprint": "ek_bk_wrcatwal",
    "category": 217
+  },
+  {
+   "row": 23373,
+   "model": "ek_bk_azexhau",
+   "label": "[envkit]Aztechnology Compound, Rooftop Exhaust",
+   "pack": "srn_envprop",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/blocks-game.json",
+   "provenance": "Arches, canopies, rooftop machines and stands built in code (`srn_envprop`, `srn_2da`; 2026-12-23)",
+   "added": "2026-12-23",
+   "blueprint": "ek_bk_azexhau",
+   "category": 215
+  },
+  {
+   "row": 23374,
+   "model": "ek_bk_hcscrub",
+   "label": "[envkit]Hargreaves Clinic, Air Scrubber",
+   "pack": "srn_envprop",
+   "lights": {
+    "lit": "ek_bk_hcscrub",
+    "out": "ek_bk_hcscrub_o",
+    "glow": "ek_bk_hcscrub_i"
+   },
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/blocks-game.json",
+   "provenance": "Arches, canopies, rooftop machines and stands built in code (`srn_envprop`, `srn_2da`; 2026-12-23)",
+   "added": "2026-12-23",
+   "blueprint": "ek_bk_hcscrub",
+   "category": 215
+  },
+  {
+   "row": 23375,
+   "model": "ek_bk_mlexhau",
+   "label": "[envkit]Mitsuhama Lab, Rooftop Exhaust",
+   "pack": "srn_envprop",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/blocks-game.json",
+   "provenance": "Arches, canopies, rooftop machines and stands built in code (`srn_envprop`, `srn_2da`; 2026-12-23)",
+   "added": "2026-12-23",
+   "blueprint": "ek_bk_mlexhau",
+   "category": 215
+  },
+  {
+   "row": 23376,
+   "model": "ek_bk_nncool",
+   "label": "[envkit]NeoNET Hub, Cooling Unit",
+   "pack": "srn_envprop",
+   "lights": {
+    "lit": "ek_bk_nncool",
+    "out": "ek_bk_nncool_o",
+    "glow": "ek_bk_nncool_i"
+   },
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/blocks-game.json",
+   "provenance": "Arches, canopies, rooftop machines and stands built in code (`srn_envprop`, `srn_2da`; 2026-12-23)",
+   "added": "2026-12-23",
+   "blueprint": "ek_bk_nncool",
+   "category": 215
+  },
+  {
+   "row": 23377,
+   "model": "ek_bk_rncool",
+   "label": "[envkit]Renraku Node, Cooling Unit",
+   "pack": "srn_envprop",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/blocks-game.json",
+   "provenance": "Arches, canopies, rooftop machines and stands built in code (`srn_envprop`, `srn_2da`; 2026-12-23)",
+   "added": "2026-12-23",
+   "blueprint": "ek_bk_rncool",
+   "category": 215
+  },
+  {
+   "row": 23378,
+   "model": "ek_bk_azgener",
+   "label": "[envkit]Aztechnology Compound, Generator",
+   "pack": "srn_envprop",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/blocks-game.json",
+   "provenance": "Arches, canopies, rooftop machines and stands built in code (`srn_envprop`, `srn_2da`; 2026-12-23)",
+   "added": "2026-12-23",
+   "blueprint": "ek_bk_azgener",
+   "category": 215
+  },
+  {
+   "row": 23379,
+   "model": "ek_bk_sstrafo",
+   "label": "[envkit]Shiawase Substation, Transformer Bank",
+   "pack": "srn_envprop",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/blocks-game.json",
+   "provenance": "Arches, canopies, rooftop machines and stands built in code (`srn_envprop`, `srn_2da`; 2026-12-23)",
+   "added": "2026-12-23",
+   "blueprint": "ek_bk_sstrafo",
+   "category": 215
+  },
+  {
+   "row": 23380,
+   "model": "ek_bk_ucscreen",
+   "label": "[envkit]UCAS Checkpoint, Pedestrian Screening",
+   "pack": "srn_envprop",
+   "lights": {
+    "lit": "ek_bk_ucscreen",
+    "out": "ek_bk_ucscreen_o",
+    "glow": "ek_bk_ucscreen_i"
+   },
+   "cast": "ek_bk_ucscreen_l0",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/blocks-game.json",
+   "provenance": "Arches, canopies, rooftop machines and stands built in code (`srn_envprop`, `srn_2da`; 2026-12-23)",
+   "added": "2026-12-23",
+   "blueprint": "ek_bk_ucscreen",
+   "category": 210
+  },
+  {
+   "row": 23381,
+   "model": "ek_bk_pccarch",
+   "label": "[envkit]PCC Customs, Scanner Arch",
+   "pack": "srn_envprop",
+   "lights": {
+    "lit": "ek_bk_pccarch",
+    "out": "ek_bk_pccarch_o",
+    "glow": "ek_bk_pccarch_i"
+   },
+   "cast": "ek_bk_pccarch_l0",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/blocks-game.json",
+   "provenance": "Arches, canopies, rooftop machines and stands built in code (`srn_envprop`, `srn_2da`; 2026-12-23)",
+   "added": "2026-12-23",
+   "blueprint": "ek_bk_pccarch",
+   "category": 210
+  },
+  {
+   "row": 23382,
+   "model": "ek_bk_wxarch",
+   "label": "[envkit]Wuxing Terminal, Cargo Scanner",
+   "pack": "srn_envprop",
+   "lights": {
+    "lit": "ek_bk_wxarch",
+    "out": "ek_bk_wxarch_o",
+    "glow": "ek_bk_wxarch_i"
+   },
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/blocks-game.json",
+   "provenance": "Arches, canopies, rooftop machines and stands built in code (`srn_envprop`, `srn_2da`; 2026-12-23)",
+   "added": "2026-12-23",
+   "blueprint": "ek_bk_wxarch",
+   "category": 210
+  },
+  {
+   "row": 23383,
+   "model": "ek_bk_uclanes",
+   "label": "[envkit]UCAS Checkpoint, Lane Gantry",
+   "pack": "srn_envprop",
+   "lights": {
+    "lit": "ek_bk_uclanes",
+    "out": "ek_bk_uclanes_o",
+    "glow": "ek_bk_uclanes_i"
+   },
+   "cast": "ek_bk_uclanes_l0",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/blocks-game.json",
+   "provenance": "Arches, canopies, rooftop machines and stands built in code (`srn_envprop`, `srn_2da`; 2026-12-23)",
+   "added": "2026-12-23",
+   "blueprint": "ek_bk_uclanes",
+   "category": 208
+  },
+  {
+   "row": 23384,
+   "model": "ek_bk_hacanopy",
+   "label": "[envkit]Hub Access, Lane Canopy",
+   "pack": "srn_envprop",
+   "lights": {
+    "lit": "ek_bk_hacanopy",
+    "out": "ek_bk_hacanopy_o",
+    "glow": "ek_bk_hacanopy_i"
+   },
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/blocks-game.json",
+   "provenance": "Arches, canopies, rooftop machines and stands built in code (`srn_envprop`, `srn_2da`; 2026-12-23)",
+   "added": "2026-12-23",
+   "blueprint": "ek_bk_hacanopy",
+   "category": 217
+  },
+  {
+   "row": 23385,
+   "model": "ek_bk_nnturns",
+   "label": "[envkit]NeoNET Hub, Glass Turnstile",
+   "pack": "srn_envprop",
+   "lights": {
+    "lit": "ek_bk_nnturns",
+    "out": "ek_bk_nnturns_o",
+    "glow": "ek_bk_nnturns_i"
+   },
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/blocks-game.json",
+   "provenance": "Arches, canopies, rooftop machines and stands built in code (`srn_envprop`, `srn_2da`; 2026-12-23)",
+   "added": "2026-12-23",
+   "blueprint": "ek_bk_nnturns",
+   "category": 210
+  },
+  {
+   "row": 23386,
+   "model": "ek_bk_dwtriage",
+   "label": "[envkit]DocWagon Station, Triage Desk",
+   "pack": "srn_envprop",
+   "lights": {
+    "lit": "ek_bk_dwtriage",
+    "out": "ek_bk_dwtriage_o",
+    "glow": "ek_bk_dwtriage_i"
+   },
+   "cast": "ek_bk_dwtriage_l0",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/blocks-game.json",
+   "provenance": "Arches, canopies, rooftop machines and stands built in code (`srn_envprop`, `srn_2da`; 2026-12-23)",
+   "added": "2026-12-23",
+   "blueprint": "ek_bk_dwtriage",
+   "category": 218
+  },
+  {
+   "row": 23387,
+   "model": "ek_bk_ocstand",
+   "label": "[envkit]Olympics Complex, Concession Stand",
+   "pack": "srn_envprop",
+   "lights": {
+    "lit": "ek_bk_ocstand",
+    "out": "ek_bk_ocstand_o",
+    "glow": "ek_bk_ocstand_i"
+   },
+   "cast": "ek_bk_ocstand_l0",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/blocks-game.json",
+   "provenance": "Arches, canopies, rooftop machines and stands built in code (`srn_envprop`, `srn_2da`; 2026-12-23)",
+   "added": "2026-12-23",
+   "blueprint": "ek_bk_ocstand",
+   "category": 218
+  },
+  {
+   "row": 23388,
+   "model": "ek_bk_azwatch",
+   "label": "[envkit]Aztechnology Compound, Dead Surveillance Console",
+   "pack": "srn_envprop",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/blocks-game.json",
+   "provenance": "Arches, canopies, rooftop machines and stands built in code (`srn_envprop`, `srn_2da`; 2026-12-23)",
+   "added": "2026-12-23",
+   "blueprint": "ek_bk_azwatch",
+   "category": 210
+  },
+  {
+   "row": 23389,
+   "model": "ek_bk_tbcache",
+   "label": "[envkit]T-Bird Hangar, Hidden Crate Cache",
+   "pack": "srn_envprop",
+   "lights": {
+    "lit": "ek_bk_tbcache",
+    "out": "ek_bk_tbcache_o",
+    "glow": "ek_bk_tbcache_i"
+   },
+   "cast": "ek_bk_tbcache_l0",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/blocks-game.json",
+   "provenance": "Arches, canopies, rooftop machines and stands built in code (`srn_envprop`, `srn_2da`; 2026-12-23)",
+   "added": "2026-12-23",
+   "blueprint": "ek_bk_tbcache",
+   "category": 216
   }
  ],
  "tileGroups": [

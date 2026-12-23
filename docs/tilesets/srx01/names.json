@@ -2255,7 +2255,7 @@
   "categories": [
    {
     "name": "Signs and Screens",
-    "blueprints": 107
+    "blueprints": 108
    },
    {
     "name": "Lights",
@@ -2263,7 +2263,7 @@
    },
    {
     "name": "Security",
-    "blueprints": 30
+    "blueprints": 35
    },
    {
     "name": "Barriers, Fences and Gates",
@@ -2283,19 +2283,19 @@
    },
    {
     "name": "Utilities and Power",
-    "blueprints": 37
+    "blueprints": 44
    },
    {
     "name": "Storage and Cargo",
-    "blueprints": 35
+    "blueprints": 36
    },
    {
     "name": "Building Parts",
-    "blueprints": 77
+    "blueprints": 78
    },
    {
     "name": "Shop and Workshop Fittings",
-    "blueprints": 189
+    "blueprints": 191
    }
   ],
   "blueprints": [
@@ -5375,6 +5375,91 @@
     "resref": "ek_bk_wrcatwal",
     "name": "Water Reclamation, Catwalk Segment",
     "to": "Shadowrun City > Building Parts"
+   },
+   {
+    "resref": "ek_bk_azexhau",
+    "name": "Aztechnology Compound, Rooftop Exhaust",
+    "to": "Shadowrun City > Utilities and Power"
+   },
+   {
+    "resref": "ek_bk_hcscrub",
+    "name": "Hargreaves Clinic, Air Scrubber",
+    "to": "Shadowrun City > Utilities and Power"
+   },
+   {
+    "resref": "ek_bk_mlexhau",
+    "name": "Mitsuhama Lab, Rooftop Exhaust",
+    "to": "Shadowrun City > Utilities and Power"
+   },
+   {
+    "resref": "ek_bk_nncool",
+    "name": "NeoNET Hub, Cooling Unit",
+    "to": "Shadowrun City > Utilities and Power"
+   },
+   {
+    "resref": "ek_bk_rncool",
+    "name": "Renraku Node, Cooling Unit",
+    "to": "Shadowrun City > Utilities and Power"
+   },
+   {
+    "resref": "ek_bk_azgener",
+    "name": "Aztechnology Compound, Generator",
+    "to": "Shadowrun City > Utilities and Power"
+   },
+   {
+    "resref": "ek_bk_sstrafo",
+    "name": "Shiawase Substation, Transformer Bank",
+    "to": "Shadowrun City > Utilities and Power"
+   },
+   {
+    "resref": "ek_bk_ucscreen",
+    "name": "UCAS Checkpoint, Pedestrian Screening",
+    "to": "Shadowrun City > Security"
+   },
+   {
+    "resref": "ek_bk_pccarch",
+    "name": "PCC Customs, Scanner Arch",
+    "to": "Shadowrun City > Security"
+   },
+   {
+    "resref": "ek_bk_wxarch",
+    "name": "Wuxing Terminal, Cargo Scanner",
+    "to": "Shadowrun City > Security"
+   },
+   {
+    "resref": "ek_bk_uclanes",
+    "name": "UCAS Checkpoint, Lane Gantry",
+    "to": "Shadowrun City > Signs and Screens"
+   },
+   {
+    "resref": "ek_bk_hacanopy",
+    "name": "Hub Access, Lane Canopy",
+    "to": "Shadowrun City > Building Parts"
+   },
+   {
+    "resref": "ek_bk_nnturns",
+    "name": "NeoNET Hub, Glass Turnstile",
+    "to": "Shadowrun City > Security"
+   },
+   {
+    "resref": "ek_bk_dwtriage",
+    "name": "DocWagon Station, Triage Desk",
+    "to": "Shadowrun City > Shop and Workshop Fittings"
+   },
+   {
+    "resref": "ek_bk_ocstand",
+    "name": "Olympics Complex, Concession Stand",
+    "to": "Shadowrun City > Shop and Workshop Fittings"
+   },
+   {
+    "resref": "ek_bk_azwatch",
+    "name": "Aztechnology Compound, Dead Surveillance Console",
+    "to": "Shadowrun City > Security"
+   },
+   {
+    "resref": "ek_bk_tbcache",
+    "name": "T-Bird Hangar, Hidden Crate Cache",
+    "to": "Shadowrun City > Storage and Cargo"
    }
   ]
  },

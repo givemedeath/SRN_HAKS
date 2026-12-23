@@ -1245,6 +1245,12 @@ spacing alone: `envkit onboard layout --set <set file>` writes it again as the k
   front of the post, so the post came out with lantern glass on its sides: a `pipe` with a `paint` of its own there. A
   hole in a drawn part keeps the drawing's white too, and one under 5% of its box is not named: look for white spots
   in the colour picture (the platform canopy's brackets).
+- **A sign under a beam shows its lower half by night, whole by day** (client, 2026-12-23: the lane canopy's signals).
+  Its block stands behind the beam's front, whose own box holds the sign's top in the drawing, so the beam is painted
+  with it, front and back. Hang the sign below the beam in the drawing and paint the beam over where it was.
+- **Lettering washes out on a lit board of its own colour** (client, 2026-12-23: HOT FOOD, yellow on pale yellow).
+  Render `view --lit` does not show it. Paint the letters dark, let the board alone glow (`value` above the letters'
+  own) and lower its `gain`; a lit room behind a window takes a `gain` near 0.45.
 - **A square-on view does not show it** (inside a hole, under an overhang, through a fence).
   `envkit view --models ... --root <root> --model <name> --eye <label>=ex,ey,ez,tx,ty,tz[,fov[,reach]] --output <scratch>`
   draws the model as it will ship, fence sheets and all, from an eye at `ex,ey,ez` looking at `tx,ty,tz`, in
