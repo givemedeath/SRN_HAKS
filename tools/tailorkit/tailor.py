@@ -1253,6 +1253,29 @@ def occlusion(points, normals, scene, reach=AO_REACH, rays=AO_RAYS, cell=0.025, 
     return np.maximum(result, AO_LEAST)
 
 
+def near_scene(scene, points, reach=AO_REACH):
+    """(vertices, faces): the faces of `scene` that `occlusion` may read from `points` within `reach`, in their order,
+    on their own vertices. `occlusion` of them is `occlusion` of the whole scene; a kept result (`cache`) is asked for
+    by them, so a part is not shaded again for a change out of its sight."""
+    scene_v, scene_f = np.asarray(scene[0], float), np.asarray(scene[1], int)
+    points = np.asarray(points, float)
+    if not len(points) or not len(scene_f):
+        return scene_v[:0], scene_f[:0]
+    corners = scene_v[scene_f]
+    low, high = points.min(axis=0) - reach - 1e-6, points.max(axis=0) + reach + 1e-6
+    near = np.all((corners.max(axis=1) >= low) & (corners.min(axis=1) <= high), axis=1)
+    used, faces = np.unique(scene_f[near], return_inverse=True)
+    return scene_v[used], faces.reshape(-1, 3)
+
+
+def staged(store, stage, function, given, keyed=None, tools=None, files=()):
+    """`function(**given, **keyed, **tools)`, read from `store` (a `cache.Store`) where there is one and it was made
+    before from the same (`cache.Store.memo`)."""
+    if store is None:
+        return function(**given, **(keyed or {}), **(tools or {}))
+    return store.memo(stage, function, given, keyed=keyed, tools=tools, files=files)
+
+
 def _band(distance, width):
     """1 within `width` of zero, falling off over a texel's worth either side."""
     return np.clip(1.0 - (np.abs(distance) - width) / 0.0008, 0.0, 1.0)
@@ -2355,7 +2378,7 @@ def arms(bones, skin, own, contract, body, built, tier=TIER, sleeve_from=FOREARM
     as the body does, its elastic top a band turned in to the arm; at the wrist it is drawn in to the join over
     `JOIN_GATHER` and held out of the envelope over the glove, as a trouser leg is over the boot. A glove is the hand cut
     close (`fitted`), its cuff run up inside the sleeve."""
-    made, notes = {}, {}
+    made, notes, built = {}, {}, dict(built)  # what is made here is worn here, in a list of this function's own
     body_part = lambda name: (np.asarray(skin[name][0], float), np.asarray(skin[name][1], int))
     for side in 'lr':
         token = 'fore' + side
@@ -2416,7 +2439,7 @@ def long_sleeves(bones, skin, own, contract, body, built, tier=TIER, gloves=Fals
     the upper arm's sleeve (`built`), its wrist an over end held out of the envelope over the hand, the body's own or a
     glove. The cuff is drawn on it (`paint_sleeve`): the wrist's envelope is skin-tight (`TIER`), so the cloth closes on
     the wrist as a buttoned cuff does."""
-    made, notes = {}, {}
+    made, notes, built = {}, {}, dict(built)  # as `arms`
     for side in 'lr':
         token = 'fore' + side
         start, end = split.bone_line(bones, token)
@@ -4330,7 +4353,7 @@ def joined(meshes):
 
 
 def run(output, body_pack, body_textures, number, xatlas, *, body='pmh0', game=None, packs=(), resources=(), wear=None,
-        model=None, blender=None, designed=None):
+        model=None, blender=None, designed=None, store=None):
     """Build a design's outfit for `body`, write and gate it: the shirt, trousers and boots, and where the design has them
     the protective sleeves and gloves (`arms`); on the belt slot the bib apron (`bib`, a skin) with the belt
     (`utility`), and the design's variants of it (the street vendor's: dirty, the apron alone and the splash-resistant
@@ -4341,7 +4364,10 @@ def run(output, body_pack, body_textures, number, xatlas, *, body='pmh0', game=N
 
     `designed` is the outfit's design (`design.load`; the street vendor's by default): its garments and their settings,
     its number, model and wear where `number`, `model` and `wear` are None. Its `robe`s are not built here but by the
-    `jacket` command (`jacket.write`)."""
+    `jacket` command (`jacket.write`).
+
+    With `store` (a `cache.Store`) the slow stages are read from it where they were made before from the same: the
+    parts' cutting, their shade and their painting (`staged`); the record's notes say how many (`cache`)."""
     import functools
     designed = design.load('street-vendor') if designed is None else designed
     garments = designed['garments']
@@ -4357,14 +4383,16 @@ def run(output, body_pack, body_textures, number, xatlas, *, body='pmh0', game=N
     contract = seams.load_contract()
     measure.require_measured(body_pack, body, contract)
     shirt_cut = garments['shirt']
-    parts, notes = shirt(bones, skin, own, contract, body, sleeve=shirt_cut['sleeve']['to'], hooded=shirt_cut.get('hood', False), sleeve_end=shirt_cut['sleeve']['end'],
-                         neck=shirt_cut['neck'], set_in=shirt_cut['kind'] in YOKED)  # the vendor's without its hood (user, 2026-12-07)
+    body_given = {'bones': bones, 'skin': skin, 'contract': contract, 'body': body}
+    parts, notes = staged(store, 'shirt', shirt, {**body_given, 'sleeve': shirt_cut['sleeve']['to'], 'hooded': shirt_cut.get('hood', False), 'sleeve_end': shirt_cut['sleeve']['end'],
+                                                  'neck': shirt_cut['neck'], 'set_in': shirt_cut['kind'] in YOKED}, keyed={'own': own})  # the vendor's without its hood (user, 2026-12-07)
     hip_cloth = garments['belt'] is not None and 'hip cloth' in garments['belt']['pieces']
     baggy = {'boot_tops': bool(garments['trousers'].get('boot_tops')), 'hip_cloth': hip_cloth} if garments['trousers'].get('baggy') else None
-    legs, leg_notes = trousers_and_shoes(bones, skin, own, contract, body, parts['chest'], feet=garments['feet']['kind'], drawn_taut=garments['trousers']['kind'] in TAUT[2], baggy=baggy)
+    legs, leg_notes = staged(store, 'trousers', trousers_and_shoes, {**body_given, 'chest': parts['chest'], 'feet': garments['feet']['kind'],
+                                                                     'drawn_taut': garments['trousers']['kind'] in TAUT[2], 'baggy': baggy}, keyed={'own': own})
     parts.update(legs)
     if garments['forearms']['kind'] == 'shirt sleeves':  # the shirt's own sleeves run on to the wrists, the hands bare or gloved
-        sleeves, arm_notes = long_sleeves(bones, skin, own, contract, body, dict(parts), gloves=garments['hands']['kind'] in GLOVED)
+        sleeves, arm_notes = staged(store, 'long sleeves', long_sleeves, {**body_given, 'built': dict(parts), 'gloves': garments['hands']['kind'] in GLOVED}, keyed={'own': own})
         parts.update(sleeves)
         notes.update(arm_notes)
     elif garments['forearms']['kind'] == 'bare' and garments['hands']['kind'] in GLOVED:  # work gloves on bare arms: each cuff
@@ -4372,9 +4400,10 @@ def run(output, body_pack, body_textures, number, xatlas, *, body='pmh0', game=N
         worn_so_far = {**parts, **{token: {'v': np.asarray(skin[token][0], float), 'f': np.asarray(skin[token][1], int)} for token in ('forel', 'forer')}}
         for side in 'lr':  # its cuff drawn in under the forearm's own skin: left as cut, its closed end stood out of the wrist in teeth (client, 2026-12-22)
             token = 'hand' + side
-            parts[token], notes[token] = fitted(token, 'hand', side, bones, skin, own, contract, body, worn_so_far, GLOVE_LOOSE[0], GLOVE_LOOSE[1], bridge=GLOVE_LOOSE[2])
+            parts[token], notes[token] = staged(store, 'gloves', fitted, {**body_given, 'token': token, 'slot': 'hand', 'side': side, 'built': worn_so_far, 'loose': GLOVE_LOOSE[0],
+                                                                          'gap': GLOVE_LOOSE[1], 'bridge': GLOVE_LOOSE[2]}, keyed={'own': own})
     elif garments['forearms']['kind'] != 'bare':  # knit sleeves and gloves (`unbuilt_settings`: the two together)
-        sleeves, arm_notes = arms(bones, skin, own, contract, body, dict(parts), sleeve_from=garments['forearms']['from'])
+        sleeves, arm_notes = staged(store, 'arms', arms, {**body_given, 'built': dict(parts), 'sleeve_from': garments['forearms']['from']}, keyed={'own': own})
         parts.update(sleeves)
         notes.update(arm_notes)
     places = {token: mesh_ops.weld_ids(part['v'], split.WELD) for token, part in parts.items()}
@@ -4446,21 +4475,29 @@ def run(output, body_pack, body_textures, number, xatlas, *, body='pmh0', game=N
     # the shade each piece lies in: the whole outfit and the body's neck, forearms and hands
     scene = joined([(part['v'], part['f']) for part in parts.values()] + [(apron_v, apron_f), (belt_v, belt_f)] + ([geared[:2]] if geared is not None else [])
                    + [tuple(np.asarray(a) for a in skin[t][:2]) for t in ('neck', 'forel', 'forer', 'handl', 'handr') if t not in parts])
+    def shade(points, normals, scene, wanted=None):  # `occlusion`, kept by what of the scene the points may see (`near_scene`)
+        if store is None:
+            return occlusion(points, normals, scene, wanted=wanted)
+        points = np.asarray(points, float)
+        wanted = np.ones(len(points), bool) if wanted is None else np.asarray(wanted, bool)
+        return store.memo('shade', occlusion, {'points': points, 'normals': np.asarray(normals, float), 'scene': near_scene(scene, points[wanted]), 'wanted': wanted})
+
     for token, part in parts.items():
         seen = np.isin(part['role'], [ROLES.index(name) for name in ('shell', 'cuff', 'collar', 'hem', 'hood', 'tie', 'pad', 'rag')])
-        part['ao'] = occlusion(part['v'], normals_by_role(part['v'], part['f'], part['role'], GROUPS), scene, wanted=np.isin(np.arange(len(part['v'])), part['f'][seen]))
+        part['ao'] = shade(part['v'], normals_by_role(part['v'], part['f'], part['role'], GROUPS), scene, wanted=np.isin(np.arange(len(part['v'])), part['f'][seen]))
         if token == 'chest':  # with an arm raised the hidden dome shows: unread and so fully open, it met the shaded cloth
             # at a hard edge, a pale star at the armpit (bartender, 2026-12-09)
             part['ao'] = eased_in(part['ao'], part['f'], np.setdiff1d(part['f'][part['role'] == ROLES.index('dome')], part['f'][seen]), part['v'])
-    belt_ao = occlusion(belt_v, utility.normals_of(belt_v, belt_f, belt_roles), scene) if len(belt_v) else None
-    apron_ao = occlusion(apron_v, bib.normals_of(apron_v, apron_f, apron_roles), scene) if aproned else None
+    belt_ao = shade(belt_v, utility.normals_of(belt_v, belt_f, belt_roles), scene) if len(belt_v) else None
+    apron_ao = shade(apron_v, bib.normals_of(apron_v, apron_f, apron_roles), scene) if aproned else None
     # worn alone the apron lies in no shade of the utility belt: it left a dark band under the waistband (2026-12-08)
     apron_alone_ao = None
     if not all(one['belt'] for one in designed['variants']):
         bare = joined([(part['v'], part['f']) for part in parts.values()] + [(apron_v, apron_f)]
                       + [tuple(np.asarray(a) for a in skin[t][:2]) for t in ('neck', 'forel', 'forer', 'handl', 'handr') if t not in parts])
-        apron_alone_ao = occlusion(apron_v, bib.normals_of(apron_v, apron_f, apron_roles), bare)
-    laid = {token: laid_part(xatlas, token, part, marks, own, bones, wear, leg_at) for token, part in parts.items()}
+        apron_alone_ao = shade(apron_v, bib.normals_of(apron_v, apron_f, apron_roles), bare)
+    laid = {token: staged(store, 'laid', laid_part, {'token': token, 'part': part, 'bones': bones, 'wear': wear, 'legs': leg_at}, keyed={'marks': marks, 'own': own},
+                          tools={'xatlas': xatlas}, files=(xatlas.__file__,) if store is not None else ()) for token, part in parts.items()}
     names = {token: write_part(ascii_dir, written, body, token, number, laid[token], bones) for token in laid}
     # the apron and the utility belt together on the belt slot (the apron a skin), the neck slot left to the cap
     belt_triangles = 0
@@ -4471,7 +4508,7 @@ def run(output, body_pack, body_textures, number, xatlas, *, body='pmh0', game=N
                                                        skinned=garments['apron']['material'] == 'leather')
     elif geared is not None:  # the belt with a ganger's gear, one skin (`bag.write`)
         from . import bag
-        gear_ao = occlusion(geared[0], gear.normals_of(*geared[:3]), scene)
+        gear_ao = shade(geared[0], gear.normals_of(*geared[:3]), scene)
         names['belt'], belt_triangles = bag.write(xatlas, ascii_dir, written, body, number, (belt_v, belt_f, belt_roles, belt_marks), geared, bones, wear, belt_ao, gear_ao,
                                                   painter=gear.paint, lit=gear.normals_of, channels=gear.BELT_CHANNELS)
     elif len(belt_v):  # a dress belt alone
@@ -4484,7 +4521,7 @@ def run(output, body_pack, body_textures, number, xatlas, *, body='pmh0', game=N
             from . import bag
             carried = bag.made(bones, worn, sleeve=(parts['bicepr']['v'], parts['bicepr']['f']) if 'bicepr' in parts else None)
             notes['bag'] = {'strap': len(carried[3]['path']), 'top': round(carried[3]['top'], 4)}
-            bag_ao = occlusion(carried[0], bag.normals_of(*carried[:3]), scene)
+            bag_ao = shade(carried[0], bag.normals_of(*carried[:3]), scene)
             variant_name, variant_triangles = bag.write(xatlas, ascii_dir, written, body, one['number'], (belt_v, belt_f, belt_roles, belt_marks), carried,
                                                         bones, wear, belt_ao, bag_ao)
             variants[one['name']] = {'slot': 'belt', 'number': one['number'], 'model': variant_name, 'triangles': variant_triangles}
@@ -4527,6 +4564,8 @@ def run(output, body_pack, body_textures, number, xatlas, *, body='pmh0', game=N
     for name in skins:  # the model tool's own check: a skin's bones and weights the game cannot bind
         found = lanyard.model_failures(ascii_dir / (name + '.mdl'), body_pack) if badged and name == names['neck'] else robe.model_failures(ascii_dir / (name + '.mdl'), supermodels=Path(body_pack))
         failures += [f'{name}: {reason}' for reason in found]
+    if store is not None:
+        notes['cache'] = store.used
     record = {'model': model, 'body': body, 'tier': TIER, 'number': number, 'models': names, 'built': 'tailor', 'drawn': True,
               'variants': variants, **({'logo': logo.record()} if badged else {}),
               'gates': {'passed': not failures, 'failures': failures, **measures, 'made': notes,

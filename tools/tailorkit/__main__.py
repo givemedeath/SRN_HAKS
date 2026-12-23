@@ -15,10 +15,13 @@ from tools.armorkit.__main__ import layout_library
 
 
 def command_build(args):
-    from . import design, tailor
+    from . import cache, design, tailor
+    store = cache.Store(args.cache, check=args.cache_check) if args.cache else None
     record = tailor.run(args.output, args.body_pack, args.body_textures, args.number, layout_library(args.xatlas), body=args.body,
                         game=args.nwn_root, packs=args.pack, resources=args.resources, wear=args.wear, model=args.model, blender=args.blender,
-                        designed=design.load(args.design))
+                        designed=design.load(args.design), store=store)
+    if store is not None:
+        cache.prune(args.cache)
     print(json.dumps({'body': record.get('body', args.body), 'models': record.get('models'), 'gates': {key: record['gates'][key] for key in ('passed', 'failures', 'triangles')},
                       'compiled': record.get('compiled')}))
     if not record['gates']['passed']:
@@ -85,6 +88,8 @@ def main(argv=None):
     p.add_argument('--pack', action='append', default=[], help="built pack folder the compiler reads and the skins' names are checked against (srn_parts, srn_robe, srn_vendor)")
     p.add_argument('--resources', action='append', default=[], help='folder the compiler looks animations up in')
     p.add_argument('--blender', help="an installed Blender's path (from the local runtime binding): drape the shirt, sleeves, trousers and apron as cloth")
+    p.add_argument('--cache', help="a folder the build's slow stages are kept in and read from (`cache`): for work in progress, not for an outfit that is published or pinned")
+    p.add_argument('--cache-check', action='store_true', help='make every kept stage again and refuse one that differs')
     p.set_defaults(handler=command_build)
     p = commands.add_parser('jacket', help="build a jacket on the robe slot on one body, from SWLOR's robe 221: the street vendor's puffer jacket, the office worker's blazer")
     p.add_argument('output', help='a folder for the jacket: its ASCII model, textures, robe.json and bake.json')
