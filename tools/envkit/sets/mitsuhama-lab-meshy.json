@@ -1,0 +1,9 @@
+{
+  "set": "mitsuhama-lab",
+  "prefix": "mitsuhama",
+  "props": {
+    "robot-arm": {
+      "triangles": 10000
+    }
+  }
+}

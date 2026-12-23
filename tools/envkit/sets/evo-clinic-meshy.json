@@ -4,6 +4,9 @@
   "props": {
     "sanitation-station": {
       "triangles": 5000
+    },
+    "exam-bed": {
+      "triangles": 10000
     }
   }
 }

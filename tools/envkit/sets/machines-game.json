@@ -1,0 +1,571 @@
+{
+ "models": {
+  "ek_bk_csengine": {
+   "source": "chop-shop/meshy/models/chopshop-engine-hoist-a1",
+   "height": 2.1,
+   "colour": 1024,
+   "placeable": {
+    "label": "Chop Shop, Engine Hoist",
+    "sound": 28,
+    "category": 218,
+    "light": null
+   },
+   "measuredAt": 2.1
+  },
+  "ek_bk_csstripp": {
+   "source": "chop-shop/meshy/models/chopshop-stripped-chassis-a1",
+   "height": 1.6,
+   "colour": 1024,
+   "placeable": {
+    "label": "Chop Shop, Stripped Car",
+    "sound": 28,
+    "category": 212,
+    "light": null
+   },
+   "measuredAt": 1.6
+  },
+  "ek_bk_dwtrauma": {
+   "source": "docwagon-station/meshy/models/docwagon-trauma-cart-a1",
+   "height": 1.75,
+   "colour": 1024,
+   "placeable": {
+    "label": "DocWagon Station, Trauma Cart",
+    "sound": 28,
+    "category": 218,
+    "light": null
+   },
+   "measuredAt": 1.75,
+   "lit": [
+    {
+     "part": "monitor",
+     "box": [
+      [
+       0,
+       -0.1,
+       1.15
+      ],
+      [
+       0.6,
+       0.4,
+       1.52
+      ]
+     ],
+     "saturation": 0.3,
+     "value": 0.35
+    }
+   ]
+  },
+  "ek_bk_hctreatm": {
+   "source": "hargreaves-clinic/meshy/models/hargreaves-treatment-chair-a1",
+   "height": 2.2,
+   "colour": 1024,
+   "placeable": {
+    "label": "Hargreaves Clinic, Treatment Chair",
+    "sound": 28,
+    "category": 218,
+    "light": null
+   },
+   "measuredAt": 2.2,
+   "lit": [
+    {
+     "part": "screen",
+     "box": [
+      [
+       -0.75,
+       -0.1,
+       1.2
+      ],
+      [
+       -0.45,
+       0.6,
+       1.7
+      ]
+     ],
+     "hue": [
+      40,
+      200,
+      230
+     ],
+     "reach": 35,
+     "saturation": 0.3,
+     "value": 0.35
+    },
+    {
+     "part": "lamp",
+     "box": [
+      [
+       0,
+       -0.35,
+       1.8
+      ],
+      [
+       0.75,
+       0.42,
+       2.02
+      ]
+     ],
+     "value": 0.88,
+     "gain": 0.8
+    },
+    {
+     "part": "base strips",
+     "box": [
+      [
+       -0.25,
+       -0.7,
+       0.05
+      ],
+      [
+       0.95,
+       0.75,
+       0.2
+      ]
+     ],
+     "hue": [
+      40,
+      200,
+      230
+     ],
+     "reach": 35,
+     "saturation": 0.3,
+     "value": 0.35
+    }
+   ]
+  },
+  "ek_bk_hcwheelc": {
+   "source": "hargreaves-clinic/meshy/models/hargreaves-wheelchair-a1",
+   "height": 1.25,
+   "colour": 1024,
+   "placeable": {
+    "label": "Hargreaves Clinic, Wheelchair",
+    "sound": 28,
+    "category": 218,
+    "light": null
+   },
+   "measuredAt": 1.25
+  },
+  "ek_bk_mfworkdr": {
+   "source": "mesametric-facility/meshy/models/mesametric-work-drone-a1",
+   "height": 3.2,
+   "colour": 1024,
+   "placeable": {
+    "label": "Mesametric Facility, Work Drone",
+    "sound": 28,
+    "category": 212,
+    "light": null
+   },
+   "measuredAt": 3.2
+  },
+  "ek_bk_mfutilit": {
+   "source": "mesametric-facility/meshy/models/mesametric-utility-truck-a1",
+   "height": 2.9,
+   "colour": 1024,
+   "placeable": {
+    "label": "Mesametric Facility, Utility Truck",
+    "sound": 28,
+    "category": 212,
+    "light": null
+   },
+   "measuredAt": 2.9,
+   "lit": [
+    {
+     "part": "roof beacons",
+     "box": [
+      [
+       -0.5,
+       -1.29,
+       2.68
+      ],
+      [
+       3,
+       1.29,
+       2.9
+      ]
+     ],
+     "hue": [
+      240,
+      130,
+      30
+     ],
+     "reach": 14,
+     "saturation": 0.5,
+     "value": 0.5
+    }
+   ]
+  },
+  "ek_bk_thservic": {
+   "source": "tbird-hangar/meshy/models/tbird-service-tug-a1",
+   "height": 1.9,
+   "colour": 1024,
+   "placeable": {
+    "label": "T-Bird Hangar, Service Tug",
+    "sound": 28,
+    "category": 212,
+    "light": null
+   },
+   "measuredAt": 1.9,
+   "lit": [
+    {
+     "part": "beacon",
+     "box": [
+      [
+       -0.65,
+       0.28,
+       1.68
+      ],
+      [
+       -0.35,
+       0.58,
+       1.9
+      ]
+     ],
+     "hue": [
+      223,
+      94,
+      16
+     ],
+     "reach": 25,
+     "saturation": 0.5,
+     "value": 0.5
+    },
+    {
+     "part": "left headlight",
+     "box": [
+      [
+       1.36,
+       0.42,
+       0.78
+      ],
+      [
+       1.5,
+       0.64,
+       0.97
+      ]
+     ],
+     "value": 0.75,
+     "gain": 0.8
+    },
+    {
+     "part": "right headlight",
+     "box": [
+      [
+       1.36,
+       -0.64,
+       0.78
+      ],
+      [
+       1.5,
+       -0.42,
+       0.97
+      ]
+     ],
+     "value": 0.75,
+     "gain": 0.8
+    },
+    {
+     "part": "screens",
+     "box": [
+      [
+       -1.2,
+       -0.4,
+       1.1
+      ],
+      [
+       -0.6,
+       0.58,
+       1.5
+      ]
+     ],
+     "hue": [
+      40,
+      200,
+      230
+     ],
+     "reach": 35,
+     "saturation": 0.3,
+     "value": 0.35
+    }
+   ]
+  },
+  "ek_bk_mlrobota": {
+   "source": "mitsuhama-lab/meshy/models/mitsuhama-robot-arm-a1",
+   "height": 2.5,
+   "colour": 1024,
+   "placeable": {
+    "label": "Mitsuhama Lab, Robot Arm",
+    "sound": 28,
+    "category": 214,
+    "light": null
+   },
+   "measuredAt": 2.5
+  },
+  "ek_bk_ocsecuri": {
+   "source": "olympics-complex/meshy/models/olympics-security-drone-a1",
+   "height": 0.6,
+   "colour": 1024,
+   "placeable": {
+    "label": "Olympics Complex, Security Drone",
+    "sound": 28,
+    "category": 214,
+    "light": null
+   },
+   "measuredAt": {
+    "height": 0.6,
+    "lift": 2.2
+   },
+   "lit": [
+    {
+     "part": "red lamps",
+     "box": [
+      [
+       -0.8,
+       -0.6,
+       2.2
+      ],
+      [
+       0.8,
+       0.6,
+       2.8
+      ]
+     ],
+     "hue": [
+      215,
+      80,
+      60
+     ],
+     "reach": 25,
+     "saturation": 0.45,
+     "value": 0.55
+    },
+    {
+     "part": "camera screen",
+     "box": [
+      [
+       -0.05,
+       0.08,
+       2.23
+      ],
+      [
+       0.2,
+       0.32,
+       2.36
+      ]
+     ],
+     "hue": [
+      40,
+      200,
+      230
+     ],
+     "reach": 35,
+     "saturation": 0.3,
+     "value": 0.35
+    }
+   ],
+   "lift": 2.2
+  },
+  "ek_bk_ecexambe": {
+   "source": "evo-clinic/meshy/models/evo-exam-bed-a1",
+   "height": 2.2,
+   "colour": 1024,
+   "placeable": {
+    "label": "Evo Clinic, Exam Bed",
+    "sound": 28,
+    "category": 218,
+    "light": null
+   },
+   "measuredAt": 2.2,
+   "lit": [
+    {
+     "part": "screen",
+     "box": [
+      [
+       -0.62,
+       0.1,
+       1.02
+      ],
+      [
+       -0.44,
+       1.2,
+       1.65
+      ]
+     ],
+     "hue": [
+      40,
+      200,
+      230
+     ],
+     "reach": 35,
+     "saturation": 0.3,
+     "value": 0.35
+    },
+    {
+     "part": "lamp",
+     "box": [
+      [
+       -0.55,
+       -0.6,
+       1.74
+      ],
+      [
+       0.72,
+       0.4,
+       1.9
+      ]
+     ],
+     "value": 0.88,
+     "gain": 0.8
+    }
+   ]
+  },
+  "ek_bk_cistatue": {
+   "source": "casquilho-imports/meshy/models/casquilho-statue-pedestal-a1",
+   "height": 2.0,
+   "colour": 1024,
+   "placeable": {
+    "label": "Casquilho Imports, Stone Idol",
+    "sound": 25,
+    "category": 218,
+    "light": null
+   },
+   "measuredAt": 2.0
+  },
+  "ek_bk_gwarcane": {
+   "source": "ghostwalker-compound/meshy/models/ghostwalker-arcane-lectern-a1",
+   "height": 1.3,
+   "colour": 1024,
+   "placeable": {
+    "label": "Ghostwalker Compound, Arcane Lectern",
+    "sound": 28,
+    "category": 218,
+    "light": null
+   },
+   "measuredAt": 1.3
+  },
+  "ek_bk_acruined": {
+   "source": "aztechnology-compound/meshy/models/aztech-ruined-sign-a1",
+   "height": 2.2,
+   "colour": 1024,
+   "placeable": {
+    "label": "Aztechnology Compound, Ruined Sign",
+    "sound": 25,
+    "category": 217,
+    "light": null
+   },
+   "measuredAt": 2.2
+  },
+  "ek_bk_rncommsa": {
+   "source": "renraku-node/meshy/models/renraku-comms-array-a1",
+   "height": 5.0,
+   "colour": 1024,
+   "placeable": {
+    "label": "Renraku Node, Comms Array",
+    "sound": 28,
+    "category": 215,
+    "light": null
+   },
+   "measuredAt": 5.0,
+   "built": [
+    {
+     "part": "big dish",
+     "dish": [
+      0.074,
+      0.518,
+      3.324
+     ],
+     "facing": [
+      -0.245,
+      0.806,
+      0.539
+     ],
+     "radius": 1.53,
+     "depth": 0.631,
+     "picture": [
+      1.292,
+      1.119,
+      3.801
+     ]
+    },
+    {
+     "part": "small dish",
+     "dish": [
+      -1.32,
+      0.95,
+      1.775
+     ],
+     "facing": [
+      -0.039,
+      0.914,
+      0.403
+     ],
+     "radius": 0.585,
+     "depth": 0.273,
+     "picture": [
+      1.292,
+      1.119,
+      3.801
+     ]
+    }
+   ]
+  },
+  "ek_bk_apmedsca": {
+   "source": "apex-plasmids/meshy/models/apex-med-scanner-a1",
+   "height": 2.2,
+   "colour": 1024,
+   "placeable": {
+    "label": "Apex Plasmids, Medical Scanner",
+    "sound": 28,
+    "category": 218,
+    "light": null
+   },
+   "measuredAt": 2.2,
+   "lit": [
+    {
+     "part": "screen",
+     "box": [
+      [
+       -0.9,
+       0.35,
+       1.1
+      ],
+      [
+       -0.35,
+       1.02,
+       1.65
+      ]
+     ],
+     "hue": [
+      40,
+      200,
+      230
+     ],
+     "reach": 35,
+     "saturation": 0.3,
+     "value": 0.35
+    },
+    {
+     "part": "scanner display",
+     "box": [
+      [
+       -0.25,
+       -0.85,
+       1.88
+      ],
+      [
+       0.25,
+       -0.4,
+       2.15
+      ]
+     ],
+     "hue": [
+      40,
+      200,
+      230
+     ],
+     "reach": 35,
+     "saturation": 0.3,
+     "value": 0.35
+    }
+   ]
+  }
+ }
+}

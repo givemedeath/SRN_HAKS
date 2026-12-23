@@ -4,6 +4,12 @@
   "props": {
     "control-console": {
       "triangles": 6000
+    },
+    "work-drone": {
+      "triangles": 12000
+    },
+    "utility-truck": {
+      "triangles": 12000
     }
   }
 }
