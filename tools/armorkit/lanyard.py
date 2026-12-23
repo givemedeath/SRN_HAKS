@@ -52,6 +52,7 @@ PUSHES = 20
 UNEVEN = 0.003  # metres: two sections side by side round the neck pushed out by more than this apart are eased together (`shared`)
 SPAN = 5  # sections either way a dip in what the strap was pushed out is filled over
 BESIDE = 6  # sections down each strand, past where it leaves the neck, eased with those round it
+EASINGS = 5  # times at most the strap is pushed clear and eased
 STEPS = 0.005  # metres two neighbours round the neck may stand apart in what they were pushed out (`gates`)
 TEXELS = 128
 BUDGET = 8000  # as every accessory (user decision 2026-11-25)
@@ -351,11 +352,15 @@ def build(bones, chest, neck):
     middle, normals, ends = strap_line(bones, worn, neck, clip_top)
     flat = ribbon(middle, normals)
     held = slice(ends[0], ends[1] + 1)  # what holds the piece on: round the neck
-    corners, _ = pushed(flat, [chest, neck])  # an evened line cuts into the surface where it bulges
-    corners, _, step = eased(corners, flat, ends)
-    round_neck = corners[held]
-    out_of = np.repeat(_unit(round_neck[:, 2] + round_neck[:, 3] - round_neck[:, 0] - round_neck[:, 1]), 4, axis=0)
-    still = float(through(round_neck.reshape(-1, 3), [chest, neck], out_of).max())
+    corners = flat
+    for _ in range(EASINGS):
+        corners, _ = pushed(corners, [chest, neck])  # an evened line cuts into the surface where it bulges
+        corners, _, step = eased(corners, flat, ends)
+        round_neck = corners[held]
+        out_of = np.repeat(_unit(round_neck[:, 2] + round_neck[:, 3] - round_neck[:, 0] - round_neck[:, 1]), 4, axis=0)
+        still = float(through(round_neck.reshape(-1, 3), [chest, neck], out_of).max())
+        if still == 0:
+            break  # else a section lifted with its neighbours came up into the collar's own wall (pme2): out again
     strap = band(corners)
     card = box(corner, right, card_up, out, CARD, (0.5, 0.5, 1.0, 1.0), (0.5, 0.5, 0.52, 0.52))
     clip = box(clip_corner, right, card_up, out, CLIP, (0.75, 0.0, 1.0, 0.25), (0.75, 0.0, 1.0, 0.25))

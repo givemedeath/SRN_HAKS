@@ -1,4 +1,5 @@
 import unittest
+from unittest import mock
 
 import numpy as np
 
@@ -163,6 +164,22 @@ class LanyardTests(unittest.TestCase):
         self.assertAlmostEqual(before, 0.012)
         self.assertLess(after, lanyard.STEPS)
         self.assertTrue((((result - sunk) * out[:, None]).sum(axis=2) > -1e-9).all())  # none is let back in
+
+    def test_a_strap_lifted_into_the_collars_wall_is_cleared_again(self):
+        # a standing collar of posts with gaps between, 1 cm off the neck: some sections lie down in it, some come out over it
+        posts = [CHEST]
+        for angle in np.radians(np.arange(60, 301, 30)):
+            v, f = box((-0.014, -0.0015, 1.55), (0.014, 0.0015, 1.64))
+            turn = np.array([[np.cos(angle), np.sin(angle)], [-np.sin(angle), np.cos(angle)]])
+            v[:, :2] = (v[:, :2] + [0.0, 0.072]) @ turn.T + [0.0, -0.01]
+            posts.append((v, f))
+        chest = (np.concatenate([m[0] for m in posts]), np.concatenate([m[1] + o for m, o in zip(posts, np.cumsum([0] + [len(m[0]) for m in posts]))]))
+        with mock.patch.object(lanyard, 'EASINGS', 1):
+            _, _, once = lanyard.build(BONES, chest, NECK)
+        _, _, measures = lanyard.build(BONES, chest, NECK)
+        self.assertGreater(once['strapThrough'], 0.0)
+        self.assertEqual(measures['strapThrough'], 0.0)
+        self.assertLess(measures['strapStep'], lanyard.STEPS)
 
     def test_a_strap_that_lies_even_is_left_alone(self):
         middle, normals, ends = lanyard.strap_line(BONES, (np.concatenate([CHEST[0], NECK[0]]), np.concatenate([CHEST[1], NECK[1] + len(CHEST[0])])), NECK, np.array([0.0, 0.13, 1.43]))
