@@ -29,7 +29,9 @@
   "Belt slot: a brown leather belt and buckle and the gang's gear (`gear`): three bone tusks hung from the belt on thongs, two before the right hip and one before the left, and a holster strapped to the right thigh with its pistol.",
   "Trousers: black work trousers, torn: ragged holes; cargo pockets, a wallet chain on the left hip; the legs bloused over tall boots laced up the shins, a buckled strap round each (drawn on the shins). Boots: black work boots.",
   "Glow: the maw glows a dim bone white (user, 2026-12-22: glow on outfits where it suits them).",
-  "Worn: the trouser legs are cut baggy and bloused over the boots, their hems in rags hung over the boot tops; the legs in rags, threads hung from every hole; the hoodie holed, a ragged shirt's tails hung out under it (user, 2026-12-22: \"they aren't baggy or tattered enough\")."
+  "Worn: the trouser legs are cut baggy and bloused over the boots, their hems in rags hung over the boot tops; the legs in rags, threads hung from every hole; the hoodie holed, a ragged shirt's tails hung out under it (user, 2026-12-22: \"they aren't baggy or tattered enough\").",
+  "Lore (Shadowrun, Denver in 2070; the Shadowrun wiki's pages citing Denver: The City of Shadows p. 60, Spy Games pp. 84-85 and Storm Front pp. 89-104): the Brain Eaters are a national thrill gang out of Austin; their Denver chapter is recorded in the 2050s and by 2072 has 'recently splintered into several gangs', the Zombies among them, so in 2070 it is in its last years. The Seattle chapter's colours are 'black over white', with a red fez and gold tassel: here a black hoodie over a white ragged shirt; the fez is headgear, not made. The tusks are the sheet's.",
+  "A studded strap slung from the left shoulder to the right hip."
  ],
  "garments": {
   "shirt": {
@@ -85,7 +87,8 @@
    "kind": "gear belt",
    "pieces": [
     "tusks",
-    "holster"
+    "holster",
+    "sling"
    ]
   },
   "neck": null,

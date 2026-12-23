@@ -85,7 +85,7 @@ def section(worn, origin, normal):
     return np.concatenate(out) if out else np.zeros((0, 3))
 
 
-def strap_path(worn, front, rear, top, width=STRAP[0], off=STRAP[2], step=STEP):
+def strap_path(worn, front, rear, top, width=STRAP[0], off=STRAP[2], step=STEP, eased=True):
     """(path, outward, across): a taut strap's middle line from `front` over the shoulder to `rear`, both on the bag, in
     the plane through them and `top` (a point on the shoulder's top): the convex outline of what that plane cuts from
     `worn`, with the two ends, a point every `step` metres. Where it lies on what is worn the band lies flat on it:
@@ -93,7 +93,7 @@ def strap_path(worn, front, rear, top, width=STRAP[0], off=STRAP[2], step=STEP):
     with it (user, 2026-12-17: "the bag strap doesn't sit on the shoulder very well": level across a shoulder that
     falls away, its inner edge stood in the neck's side and its outer edge in the air); where it spans a hollow or
     hangs free, the plane's own. `across` is the way its width lies, per point. Last it is lifted so its middle and
-    both edges stand `off` clear."""
+    both edges stand `off` clear. Not `eased`: its ends lie on what is worn too (`gear`'s sling), stood off like the rest."""
     from scipy.spatial import ConvexHull
     front, rear, top = (np.asarray(p, float) for p in (front, rear, top))
     along = _unit(rear - front)
@@ -148,7 +148,7 @@ def strap_path(worn, front, rear, top, width=STRAP[0], off=STRAP[2], step=STEP):
         normal = -normal
     path = front + line[:, :1] * along + line[:, 1:] * up
     outward = normal[:, :1] * along + normal[:, 1:] * up
-    ease = np.minimum(1.0, np.minimum(at, lengths[-1] - at) / 0.03)  # it leaves each end on the bag itself
+    ease = np.minimum(1.0, np.minimum(at, lengths[-1] - at) / 0.03) if eased else np.ones(count)  # it leaves each end on the bag itself
     # flat on what it lies on: the surface's own way out where the outline touches it, turned no more than `FLAT[1]`
     reach, near, most, rounds = 0.3, *FLAT
     distance, facing = lanyard.hits(path + reach * outward, -outward, *worn)

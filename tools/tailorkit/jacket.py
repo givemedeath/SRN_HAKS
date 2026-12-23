@@ -2351,6 +2351,7 @@ def paint_blazer(points, normals, marks, wear=0.3, opened=None):
     return np.clip(np.round(shade), texture.SHADES[0], texture.SHADES[1]).astype(int), layer, height, rough
 
 
+SIGN_SCALE = {'winged a': 1.7}  # a sign's size on the back against the sun sign's: a narrow figure is drawn larger (the Angels' read small in the client, 2026-12-22)
 STYLE = {'trim': ('woven', 'piping'), 'sign': ('sun sign', 'crown', 'winged a', 'eagle', 'skull', 'grin', 'maw')}  # a street jacket's style: its trim woven
 # bands (the Koshari's) or `piping`, plain lines of the first colour along its fronts and a plain band round each sleeve (the Aurora Angels' riding
 # jacket); and the gang's `sign` on its back and its right sleeve (`motif.PRINTS`)
@@ -2451,6 +2452,7 @@ def paint_street(points, normals, marks, wear=0.5, opened=None):
     shade -= SEAM_LINE * 1.5 * back * _line(top - z - 0.115, 0.0007)
     shade -= SEAM_LINE * trunk * _line(points[:, 1] - torso[1], 0.0007) * (np.abs(x) > 0.08)
     at, size = STREET['back']
+    size *= SIGN_SCALE.get(sign, 1.0)
     on_back = back & (normals[:, 1] < -0.2) & signed(x, z - (top - at), size)
     thread = np.where(on_back & (texture.grain(points, 0.0035, seed=803) > 0.36 * wear), 1, thread)
     yarn = thread >= 0

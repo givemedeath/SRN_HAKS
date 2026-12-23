@@ -28,7 +28,9 @@
   "Belt slot: a brown leather belt and buckle and the gang's gear (`gear`): three flapped pouches on a strap round the belly, a black cloth hung over the left thigh with a woven band along its foot and a woven sash down its front edge to the knee, fringed, and a holster strapped to the right thigh with its pistol.",
   "Trousers: khaki work trousers with cargo pockets, a hard black shell strapped over each knee. Boots: brown lace-up work boots (the sheet's trousers are bloused into taller boots).",
   "Hands: black fingerless gloves, a strap and snap across each. The sheet's forearm tattoos and wrist bands are under the jacket's sleeves.",
-  "Glow: the sun sign on the T-shirt glows gold (user, 2026-12-22: glow on outfits where it suits them)."
+  "Glow: the sun sign on the T-shirt glows gold (user, 2026-12-22: glow on outfits where it suits them).",
+  "Lore (Shadowrun, Denver in 2070; the Shadowrun wiki's pages citing Denver: The City of Shadows p. 60, Spy Games pp. 84-85 and Storm Front pp. 89-104): the Koshari are the Pueblo's Amerindian crime syndicate, named after the clowns of the Kachina dances, run in circles that range from street crews to whole cities; Denver sits on their Outer Circle. Not a street gang: this is a street crew's muscle, as the sheet has it.",
+  "Worn: the trouser legs cut baggy and ripped, the left thigh as it was cut under the hip cloth, which lies on it."
  ],
  "garments": {
   "shirt": {
@@ -62,7 +64,9 @@
    "knee_shells": true,
    "stripe": false,
    "bandana": false,
-   "chain": false
+   "chain": false,
+   "baggy": true,
+   "torn": true
   },
   "feet": {
    "kind": "work boots"

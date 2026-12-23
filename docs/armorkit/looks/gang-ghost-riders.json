@@ -25,9 +25,8 @@
   },
   "forearm": {
    "cloth1": 131,
-   "cloth2": 28,
    "leather1": 131,
-   "leather2": 89,
+   "leather2": 131,
    "metal1": 4
   },
   "hand": {

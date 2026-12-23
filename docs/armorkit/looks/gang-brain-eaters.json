@@ -24,9 +24,9 @@
   },
   "forearm": {
    "cloth1": 60,
-   "cloth2": 173,
+   "cloth2": 23,
    "leather1": 60,
-   "leather2": 115,
+   "leather2": 23,
    "metal1": 2
   },
   "hand": {
@@ -35,7 +35,7 @@
   },
   "pelvis": {
    "cloth2": 23,
-   "cloth1": 115,
+   "cloth1": 20,
    "leather1": 23,
    "metal1": 2
   },

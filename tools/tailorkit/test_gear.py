@@ -284,7 +284,8 @@ class GearMotionTest(unittest.TestCase):
 
 
 class GearTest(unittest.TestCase):
-    BONES = {'belt_g': _frame(0, 0, 1.2), 'lthigh_g': _frame(-0.1, 0, 1.0), 'lshin_g': _frame(-0.1, 0, 0.54), 'rthigh_g': _frame(0.1, 0, 1.0)}
+    BONES = {'belt_g': _frame(0, 0, 1.2), 'lthigh_g': _frame(-0.1, 0, 1.0), 'lshin_g': _frame(-0.1, 0, 0.54), 'rthigh_g': _frame(0.1, 0, 1.0),
+             'neck_g': _frame(0, 0, 1.55), 'lbicep_g': _frame(-0.19, 0, 1.5)}
     LEGS = {'r': {'hip': np.array([0.1, 0.0, 1.0]), 'knee': np.array([0.1, 0.0, 0.54])}, 'l': {'hip': np.array([-0.1, 0.0, 1.0]), 'knee': np.array([-0.1, 0.0, 0.54])}}
 
     def _made(self, pieces=gear.PIECES):
@@ -314,13 +315,21 @@ class GearTest(unittest.TestCase):
         holster = v[self._of(made, 'holster')]
         self.assertGreater(holster[:, 0].min(), 0.1)  # on the right thigh's outside
         self.assertLess(holster[:, 2].max(), 1.0)
+        sling = v[self._of(made, 'sling')]  # slung from the left shoulder to the right hip, clear of what is worn all the way
+        self.assertGreater(np.hypot(sling[:, 0], sling[:, 1])[sling[:, 2] < 1.55].min(), 0.15 - 0.002)
+        self.assertGreaterEqual(sling[:, 2].max(), 1.6)  # over the shoulder's top
+        self.assertLess(sling[sling[:, 2] > 1.58, 0].max(), -0.05)  # the left one
+        low = sling[sling[:, 2] < 1.26]
+        self.assertGreater(low[:, 0].min(), 0.0)  # both ends on the right hip, one before and one behind
+        self.assertTrue(low[:, 1].max() > 0.05 and low[:, 1].min() < -0.05)
+        self.assertGreater(sling[:, 2].min(), 1.2)  # over the belt
 
     def test_each_piece_rides_its_own_bones(self):
         made = self._made()
         v, weights = made[0], made[3]['weights']
         np.testing.assert_allclose(weights.sum(axis=1), 1.0, atol=1e-9)
         torso, pelvis, left, right = (gear.BONES.index(name) for name in ('torso_g', 'pelvis_g', 'lthigh_g', 'rthigh_g'))
-        self.assertTrue((weights[self._of(made, 'strap', 'pouch', 'flap'), torso] == 1.0).all())
+        self.assertTrue((weights[self._of(made, 'strap', 'pouch', 'flap', 'sling'), torso] == 1.0).all())
         self.assertTrue((weights[self._of(made, 'holster', 'pistol', 'band'), right] == 1.0).all())
         self.assertTrue((weights[self._of(made, 'bullets', 'vial', 'tusk'), pelvis] == 1.0).all())  # hung from the belt
         cloth = self._of(made, 'cloth')
@@ -410,6 +419,8 @@ class GearTest(unittest.TestCase):
         self.assertTrue({L['cloth2'], L['leather2'], L['metal1']} <= set(of('vial')))  # two liquids, capped
         self.assertTrue({L['leather2']} <= set(of('tusk')) and set(of('tusk')) <= {L['leather2'], L['leather1']})  # bone on a thong
         self.assertGreater(shade[(roles == gear.ROLES.index('tusk')) & (layer == L['leather2'])].mean(), 150)
+        self.assertTrue({L['leather1'], L['metal1']} <= set(of('sling')) and set(of('sling')) <= {L['leather1'], L['metal1']})  # hide, studded and buckled
+        self.assertLess((of('sling') == L['metal1']).mean(), 0.2)
 
     def test_a_leg_pouch_is_strapped_to_the_left_thigh(self):
         made = self._made(('leg pouch',))
@@ -502,7 +513,7 @@ class DetailTest(unittest.TestCase):
         unworn['garments']['shirt']['vest'] = 'none'
         self.assertTrue(any('cut-off' in reason for reason in tailor.unbuilt_settings(unworn)))
 
-    def test_forearm_guards_shield_the_outside_and_wraps_wind_all_round(self):
+    def test_forearm_guards_shield_the_outside_wraps_wind_and_straps_leave_inked_skin(self):
         points, ring = self._tube(0.3, 0.952, 1.199, 0.04)
         shell = np.full(len(points), tailor.ROLES.index('shell'))
         paint = lambda gear: tailor.paint_arm('forer', points, shell, ring, self.LINE, wear=0.0, sleeve_from=0.12, marked=False, gear=gear)[1]
@@ -518,10 +529,29 @@ class DetailTest(unittest.TestCase):
         self.assertFalse(np.isin(paint(None), [L['leather2'], L['metal1']]).any())
         with self.assertRaises(ValueError):
             paint('spikes')
+        # straps: leather buckled round the bare arm, ink on the skin between them in the wearer's own tattoo colours (user,
+        # 2026-12-23: "leather straps with tattoo colors showing on the skin in between. Instead they look like candycanes")
+        shade, straps = tailor.paint_arm('forer', points, shell, ring, self.LINE, wear=0.0, sleeve_from=0.10, marked=False, gear='straps')[:2]
+        ink = np.isin(straps, list(export.BODY_LAYERS.values()))
+        self.assertEqual(set(straps.tolist()), {L['skin'], L['leather2'], L['metal1'], export.BODY_LAYERS['tattoo1'], export.BODY_LAYERS['tattoo2']})
+        self.assertGreater((straps == L['skin']).mean(), 0.35)  # mostly the bare arm
+        self.assertTrue(0.15 < (straps == L['leather2']).mean() < 0.5)
+        self.assertTrue(0.03 < ink.mean() < 0.3)
+        for level in np.unique(points[:, 2]):  # a strap goes all the way round: no level of the arm mixes hide and ink
+            at = points[:, 2] == level
+            if (straps[at] == L['leather2']).mean() > 0.9:
+                self.assertFalse(ink[at].any())
+        self.assertGreaterEqual(sum((straps[points[:, 2] == level] == L['leather2']).mean() > 0.9 for level in np.unique(points[:, 2])), 4 * 3)  # four of them
+        bare = straps == L['skin']
+        self.assertEqual(float(np.median(shade[bare])), tailor.ARM_STRAPS[3])
+        self.assertLess(shade[bare].min(), tailor.ARM_STRAPS[3] - 20)  # a strap's shade on the skin beside it
+        export.tint(np.full((2, 2), 150.0), np.array([[0, 8], [9, 7]]))  # a part's texture holds the wearer's tattoo layers
+        with self.assertRaises(ValueError):
+            export.tint(np.full((2, 2), 150.0), np.array([[0, 8], [9, 10]]))
         sleeves = {'kind': 'shirt sleeves', **design.DEFAULTS['forearms']['shirt sleeves'], 'cuff': 'elastic'}
         over = tailor.paint_sleeve('forer', points, shell, ring, self.LINE, {'shirt': _shirt('hoodie', forearm_gear='guards'), 'forearms': sleeves}, wear=0.0)[1]
         self.assertTrue((over[outside] == L['leather2']).all())  # strapped over a hoodie's own sleeve
-        for kind in ('arm guards', 'arm wraps'):
+        for kind in ('arm guards', 'arm straps'):
             worn = copy.deepcopy(design.load('gang-godz'))
             worn['garments']['forearms'] = {'kind': kind, **design.DEFAULTS['forearms'][kind]}
             self.assertEqual(tailor.unbuilt_settings(worn), [])
@@ -680,6 +710,66 @@ class WornTest(unittest.TestCase):
         points = part['v'][part['f'][part['role'] == rag]].mean(axis=1)
         _, layer, _ = tailor.paint_trousers('pelvis', points, np.full(len(points), rag), np.tile([0.0, 1.0, 0.0], (len(points), 1)), {**MARKS, 'shirt': _shirt('tee'), 'trousers': {**self.STREET, 'shirt_tails': True, 'chain': True}}, legs, wear=0.0)
         self.assertTrue((layer == L['cloth1']).all())
+
+    def test_a_thigh_under_a_hip_cloth_stays_as_cut(self):
+        """User, 2026-12-23: "The female's sash is also popping out over the thigh again": the cloth lies on the leg, the
+        leg under it is not baggy (fix what stands out, do not move the piece)."""
+        hip, knee = np.array([-0.1, 0.0, 0.95]), np.array([-0.1, 0.0, 0.52])
+        v = np.array([[-0.1, 0.0, 0.54]])
+        base, full = tailor.LEG['thigh'][0], tailor.BAGGY['thigh'][0]
+        free = tailor.baggy_ease(hip, knee, -1.0, full, base, from_share=tailor.BAGGY['thigh'][1])
+        under = tailor.baggy_ease(hip, knee, -1.0, full, base, from_share=tailor.BAGGY['thigh'][1], under=tailor.BAGGY['under a cloth'])
+        way = lambda degrees: np.array([[-np.sin(np.radians(degrees)), np.cos(np.radians(degrees)), 0.0]])  # round from the front toward the left leg's outside
+        for degrees in (0, 45, 90, 130):  # where the cloth hangs: as the leg was cut
+            self.assertAlmostEqual(float(free(v, way(degrees))[0]), full, msg=degrees)
+            self.assertAlmostEqual(float(under(v, way(degrees))[0]), base, msg=degrees)
+        self.assertAlmostEqual(float(under(v, way(178))[0]), full)  # behind, baggy still
+        around = np.concatenate([way(d) for d in range(-180, 180, 2)])
+        eased = under(np.repeat(v, len(around), axis=0), around)
+        self.assertLess(np.abs(np.diff(eased)).max(), 0.004)  # no step where the cloth's edge lies
+        self.assertTrue((eased <= free(np.repeat(v, len(around), axis=0), around) + 1e-12).all())
+        self.assertEqual(tailor.unbuilt_settings(design.load('gang-koshari')), [])  # baggy under its hip cloth
+
+    def test_a_cut_offs_hem_hangs_in_tatters_or_a_fringe_over_the_hips(self):
+        rag = tailor.ROLES.index('rag')
+        made = {}
+        for style in ('tatters', 'fringe'):
+            parts = {}
+            for token, radius, low, high in (('chest', 0.14, 1.00, 1.45), ('pelvis', 0.17, 0.86, 1.00)):  # hips wider than the waist
+                v, f = trunk(radius=radius, low=low, high=high, rings=13)
+                parts[token] = {'v': v, 'f': f, 'role': np.full(len(f), tailor.ROLES.index('shell'))}
+            before = len(parts['chest']['v'])
+            hung = tailor.ragged(parts, copy.deepcopy(TrousersTest.LEGS), MARKS, {}, {'vest_rags': style})
+            self.assertEqual(set(hung), {'chest'})
+            added = parts['chest']['v'][before:]
+            self.assertLess(added[:, 2].min(), 1.00 - 0.06)  # hung past the hem
+            under = added[added[:, 2] < 0.99]
+            self.assertGreater(np.hypot(under[:, 0], under[:, 1]).min(), 0.17 * np.cos(np.pi / 32) + 0.004)  # clear of the hips under it
+            self.assertFalse((np.abs(np.degrees(np.arctan2(added[:, 0], added[:, 1]))) < 12).any())  # none before, where it hangs open
+            mine = parts['chest']['role'] == rag
+            corners = parts['chest']['v'][parts['chest']['f'][mine]]
+            self.assertGreater(np.einsum('ij,ij->i', corners[:, 0], np.cross(corners[:, 1], corners[:, 2])).sum(), 0.0)
+            self.assertLessEqual(len(parts['chest']['f']), tailor.bake.BUDGET['chest'])
+            made[style] = (hung['chest'], parts['chest'])
+        self.assertEqual(made['tatters'][0], 8)
+        self.assertGreater(made['fringe'][0], 18)  # many narrow strips
+        part = made['tatters'][1]
+        points = part['v'][part['f'][part['role'] == rag]].mean(axis=1)
+        cut = _shirt('tee', vest='cut-off', dark_vest=True, vest_rags='tatters')
+        _, layer, _ = tailor.paint('chest', points, np.full(len(points), rag), np.tile([0.0, 1.0, 0.0], (len(points), 1)), {**MARKS, 'shirt': cut}, wear=0.0)
+        self.assertTrue((layer == L['cloth2']).all())  # the cut-off's own hide
+        refused = self._designed(shirt={'vest': 'none', 'vest_rags': 'fringe', 'vest_detail': False, 'dark_vest': False})
+        self.assertTrue(any('hem' in reason for reason in tailor.unbuilt_settings(refused)))
+
+    def test_a_lit_print_shares_the_back_patchs_channel(self):
+        plain = _shirt('tee', stripe=None, patch=None, print='skull', vest='cut-off')
+        usual, lit = _chest(plain, step=0.002), _chest({**plain, 'lit_print': True}, step=0.002)
+        inked = usual[1] == L['leather2']
+        self.assertTrue(inked.any())
+        self.assertTrue((lit[1][inked] == L['metal2']).all())
+        self.assertTrue(np.array_equal(usual[1][~inked], lit[1][~inked]))
+        self.assertEqual(design.load('gang-godz')['glow']['channels']['chest'], 'metal2')
+        self.assertGreater(jacket.SIGN_SCALE['winged a'], 1.3)  # a narrow back sign drawn larger
 
     def test_a_torn_shirt_is_holed_but_its_print_is_whole(self):
         plain = _shirt('tee', stripe=None, patch=None, print='skull')

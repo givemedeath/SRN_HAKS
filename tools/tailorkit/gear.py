@@ -19,8 +19,8 @@ from . import bag, bib, motif, utility
 from .tailor import (AO_DARK, ROUGH, SEAM_LINE, STITCHED, STRAP, STRAP_OFF, WEATHER, Builder, _band, _box_edge, _box_local, _round, _smooth, _stitches, _unit,
                      landmarks, outline, rounded_box, weathered)
 
-ROLES = ('strap', 'pouch', 'flap', 'cloth', 'sash', 'holster', 'pistol', 'band', 'webbing', 'bullets', 'vial', 'tusk', 'legpouch', 'legflap', 'legband')  # appended only
-PIECES = ('pouches', 'hip cloth', 'holster', 'bullets', 'vials', 'tusks', 'leg pouch')
+ROLES = ('strap', 'pouch', 'flap', 'cloth', 'sash', 'holster', 'pistol', 'band', 'webbing', 'bullets', 'vial', 'tusk', 'legpouch', 'legflap', 'legband', 'sling')  # appended only
+PIECES = ('pouches', 'hip cloth', 'holster', 'bullets', 'vials', 'tusks', 'leg pouch', 'sling')
 BONES = bib.BONES
 BELT_CHANNELS = {'metal2': 'metal1', 'cloth2': 'leather1'}  # the belt's own layers on this part: its buckle with the snaps, the trousers' loops over it drawn as leather keepers
 TALL = 0.469  # metres from the Human male's waist to his neck's plane (`tailor.BUILD`): on a shorter torso the pouches are smaller by as much
@@ -50,6 +50,11 @@ TUSKS = ((np.radians(34), 0.150, 0.0125), (np.radians(50), 0.118, 0.0105), (np.r
 
 LEG_POUCH = (np.radians(-66), (0.088, 0.105, 0.036), 0.105, 0.003, (0.072, 0.040, 0.040), (0.022, 0.082))  # a pouch strapped to the left thigh: where it hangs, before its
 # outside; wide, tall and deep; its top below the hip's joint; off the thigh; its flap; its two straps below its top
+
+
+SLING = (0.036, 0.003, 0.004, (np.radians(38), np.radians(142)), 0.72, 0.042)  # a strap slung across the body from the left shoulder to the right hip: its width,
+# thickness and how far it lies off what it crosses; where its two ends meet the belt, before and behind the right hip; the share of the way from the neck to the
+# left shoulder's joint it crosses the shoulder's top at; metres over the belt its ends lie
 
 
 def _wound(build, faces, role):
@@ -192,11 +197,11 @@ def _thigh_straps(build, marks, leg, thigh, top, depths, size, role):
         marks['bands'].append((axis, float(z), role))
 
 
-def made(bones, worn, thigh, legs, pieces=PIECES, left=None, slack=0.0):
+def made(bones, worn, thigh, legs, pieces=PIECES, left=None, slack=0.0, sleeve=None):
     """(vertices, faces, roles, marks) of the gear in body space over `worn` ((vertices, faces) of the shirt and
     trousers); `thigh` is the right trouser leg's (vertices, faces), which the holster's straps go round, and `legs`
     the legs' marks (`tailor.leg_marks`); `left` the left trouser leg's, which a leg pouch is strapped to; `slack` metres more the
-    hip cloth and its sash hang clear of what is worn (over baggy legs, which swing wider). `marks`: where each
+    hip cloth and its sash hang clear of what is worn; `sleeve` the left upper arm's part, whose head a sling lies over. `marks`: where each
     piece lies, for painting, and each point's weights on `BONES`."""
     centre = np.asarray(bones['belt_g'], float)[:3, 3]
     belt = centre - np.array([0.0, 0.0, utility.DRESS_DROP])  # the belt it is worn with lies on the waistband
@@ -219,6 +224,32 @@ def made(bones, worn, thigh, legs, pieces=PIECES, left=None, slack=0.0):
             lid_size = (flap[0] * size, flap[1] * size, flap[2] * size)
             _box(build, lid, frame, lid_size, 0.006 * size, 'flap')
             marks['pouches'].append((frame, (corner, np.array([wide, high, deep])), (lid, np.asarray(lid_size, float))))
+    if 'sling' in pieces:  # a strap slung across the body, taut over the left shoulder (`bag.strap_path`, the shoulder bag's)
+        wide, thick, off, places, share, above_belt = SLING
+        neck, shoulder = (np.asarray(bones[name], float)[:3, 3] for name in ('neck_g', 'lbicep_g'))
+        lain = worn if sleeve is None else (np.concatenate([np.asarray(worn[0], float), np.asarray(sleeve[0], float)]),
+                                            np.concatenate([np.asarray(worn[1], int), np.asarray(sleeve[1], int) + len(worn[0])]))
+        ends = []
+        for at in places:
+            frame = bag.frame_at(at)
+            origin = np.array([centre[0], centre[1], float(belt[2]) + above_belt])
+            distance, _ = lanyard.hits((origin + 0.8 * frame['out'])[None], -frame['out'][None], *worn)
+            require(np.isfinite(distance[0]), 'Nothing is worn at the hip for the sling to end on')
+            ends.append(origin + (0.8 - float(distance[0]) + off) * frame['out'])
+        over = np.array([neck[0] + share * (shoulder[0] - neck[0]), neck[1], shoulder[2] + 0.4])
+        distance, _ = lanyard.hits(over[None], np.array([[0.0, 0.0, -1.0]]), *lain)
+        require(np.isfinite(distance[0]), 'Nothing is worn on the shoulder for the sling to lie on')
+        path, outward, across = bag.strap_path(lain, ends[0], ends[1], over - np.array([0.0, 0.0, float(distance[0])]), width=wide, off=off, eased=False)
+        half = wide / 2
+        corners = [build.add_points(c) for c in (path - half * across, path + half * across, path + half * across + thick * outward, path - half * across + thick * outward)]
+        count = len(path)
+        faces = []
+        for a, b in zip(corners, corners[1:] + corners[:1]):
+            faces += [(a[i], a[i + 1], b[i + 1]) for i in range(count - 1)] + [(a[i], b[i + 1], b[i]) for i in range(count - 1)]
+        for end in (0, count - 1):
+            faces += [(corners[0][end], corners[1][end], corners[2][end]), (corners[0][end], corners[2][end], corners[3][end])]
+        _wound(build, faces, 'sling')
+        marks['sling'] = (path, across, wide)
     hip, knee = float(np.asarray(bones['lthigh_g'])[2, 3]), float(np.asarray(bones['lshin_g'])[2, 3])
     top = float(belt[2]) - STRAP[0] / 2 - 0.001  # under the belt's lower edge
     if 'hip cloth' in pieces:
@@ -326,7 +357,7 @@ def weights(v, f, roles, marks, bones):
     v, f, roles = np.asarray(v, float), np.asarray(f, int), np.asarray(roles)
     out = np.zeros((len(v), len(BONES)))
     of = lambda *names: np.isin(np.arange(len(v)), np.unique(f[np.isin(roles, [ROLES.index(name) for name in names])]))
-    out[of('strap', 'pouch', 'flap'), BONES.index('torso_g')] = 1.0
+    out[of('strap', 'pouch', 'flap', 'sling'), BONES.index('torso_g')] = 1.0
     hung = of('cloth', 'sash')
     if hung.any():  # on the hips down to the left hip's joint, then passed to the left thigh (`HANG`)
         hip, knee = float(np.asarray(bones['lthigh_g'])[2, 3]), float(np.asarray(bones['lshin_g'])[2, 3])
@@ -409,6 +440,19 @@ def paint(points, roles, normals, marks, wear=0.5, opened=None):
         shade -= 14 * (mine | lid)  # a darker hide than the belt's
         for part, loc, box in ((mine, local, body[1]), (lid, flap_local, flap[1])):
             shade += 12 * part * (np.max(np.abs(normals @ np.stack([frame['right'], frame['up'], frame['out']]).T), axis=1) < 0.93)  # its edges rubbed pale
+    if 'sling' in marks:  # the sling: a darker hide stitched along both edges, studded down its middle, a buckle on the chest
+        from scipy.spatial import cKDTree
+        path, way_across, wide = marks['sling']
+        sling = role('sling')
+        _, near = cKDTree(path).query(points)
+        along = _unit(np.gradient(path, axis=0))
+        run = np.concatenate([[0.0], np.cumsum(np.linalg.norm(np.diff(path, axis=0), axis=1))])
+        ran = run[near] + np.einsum('ij,ij->i', points - path[near], along[near])
+        off = np.einsum('ij,ij->i', points - path[near], way_across[near])
+        shade -= 12 * sling
+        shade -= STITCHED * sling * _stitches(np.abs(off) - (wide / 2 - 0.004), ran)
+        snap |= sling & (np.hypot(np.mod(ran, 0.036) - 0.018, off) < 0.003) & (np.abs(ran - 0.30 * run[-1]) > 0.03)
+        snap |= sling & _buckle(off, ran - 0.30 * run[-1])
     cloth = role('cloth')
     if 'cloth' in marks:
         top, low, front, rear, far = marks['cloth']
@@ -522,7 +566,7 @@ def paint(points, roles, normals, marks, wear=0.5, opened=None):
     height += (cloth | sash) * wear * 0.0016 * crumple
     hem = (cloth | sash) * (1 - _smooth(0.0, 0.14, points[:, 2] - (marks['cloth'][1] if 'cloth' in marks else 0.0)))  # the street's dust at the hem, pale on black
     shade += wear * 22 * hem * texture.grain(points, 0.012, seed=717)
-    hide = role('strap', 'pouch', 'flap', 'legpouch', 'legflap') & ~snap
+    hide = role('strap', 'pouch', 'flap', 'legpouch', 'legflap', 'sling') & ~snap
     scratch = _smooth(0.80, 0.86, texture.grain(points * np.array([1.0, 1.0, 7.0]), 0.006, seed=727)) + _smooth(0.82, 0.88, texture.grain(points * np.array([6.0, 6.0, 1.0]), 0.006, seed=729))
     shade += hide * wear * 26 * np.clip(scratch, 0.0, 1.0)
     shade -= hide * wear * 20 * _smooth(0.55, 0.85, texture.grain(points, 0.018, seed=731))  # handled dark in patches
