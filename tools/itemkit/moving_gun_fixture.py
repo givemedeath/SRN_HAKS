@@ -9,12 +9,13 @@ order: this driver grabs the window as fast as it can for a view's hold and keep
 A clip can be looped at a fraction of its speed (`ActionPlayAnimation` on `custom12lp`, mapped to the clip): the held gun
 plays its own clip of that name at the same fraction, so a slide's 60 ms stroke is some ten frames at a quarter speed.
 
-VIEWS.json: [{"label", "actor": "male"|"female", "mode": "loop"|"cut"|"attack"|"stock"|"idle"|"walk", "clip": "fire_pst",
-"speed": .25, "face": camera direction in degrees (the actor looks to 270, so 0 shows its right side), "dist", "pitch", "height", "fwd": metres the
+VIEWS.json: [{"label", "actor": "male"|"female", "mode": "loop"|"cut"|"break"|"attack"|"stock"|"idle"|"walk", "clip": "fire_pst",
+"speed": .25, "face": camera direction in degrees (the actor looks to 90, so 180 shows its right side), "dist", "pitch", "height", "fwd": metres the
 view centre stands in front of the actor, "side": metres to its right, "hold": seconds, "gun": which of the parts, from 1}].
 
-`cut` loops the clip and stops the actor 0.545 clip seconds in, while a slide is back: what the idle shows then is what
-an interrupted shot leaves behind.
+`cut` starts the clip and stops the actor 0.53 clip seconds in, while a slide is back: what the idle shows then is what
+an interrupted shot leaves behind. `break` does the same and starts a taunt, a clip the gun has no copy of. Put a view of
+another clip before either, or the loop already running is the one that is stopped.
 
 Everything goes to the ignored output folder. Nothing here approves or publishes an asset.
 """
@@ -25,6 +26,7 @@ import shutil
 import sys
 import tempfile
 import time
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 if __package__ in (None, ''):
@@ -36,7 +38,9 @@ from tools.itemkit.publish import Tools
 REPO = Path(__file__).resolve().parents[2]
 MODULE, HAK, TABLE, PREFIX = 'mgun_test', 'mgun_test', 'mgun_views', 'MGUN_'
 COLUMNS = ('Label', 'Actor', 'Mode', 'Clip', 'Speed', 'Face', 'Dist', 'Pitch', 'Height', 'Fwd', 'Side', 'Hold', 'Gun')
-DEFAULTS = {'actor': 'male', 'speed': 1.0, 'clip': 'fire_pst', 'face': 0, 'dist': 1.2, 'pitch': 85, 'height': 1.4, 'fwd': .45, 'side': 0, 'hold': 5.0, 'gun': 1}
+DEFAULTS = {'actor': 'male', 'mode': 'loop', 'speed': 1.0, 'clip': 'fire_pst', 'face': 180, 'dist': 1.2, 'pitch': 85, 'height': 1.4, 'fwd': .45, 'side': 0, 'hold': 5.0, 'gun': 1}
+# A plain bright day without cast shadows: from beside the hand the gun's own shadow lies across the picture.
+DAYLIGHT = (('SunAmbientColor', 'dword', 0xB8B8B8), ('SunDiffuseColor', 'dword', 0xE8F0F0), ('SunShadows', 'byte', 0), ('SkyBox', 'byte', 1))
 LEAD = 2.5          # seconds an actor has to equip, settle and start before a view is filmed
 # User rules for every client test: frame limiter on at 200, keyholing off (client.SETTINGS), FogClipDist 9999.
 LIMITS = '[graphics.framelimiter]\nenabled = true\n' + ''.join(
@@ -49,6 +53,11 @@ void Arm(object a,string r){
   object g=GetItemPossessedBy(a,r); if(!GetIsObjectValid(g)) g=CreateItemOnObject(r,a);
   AssignCommand(a,ActionEquipItem(g,INVENTORY_SLOT_RIGHTHAND));
   if(!GetIsObjectValid(GetItemInSlot(INVENTORY_SLOT_BULLETS,a))) AssignCommand(a,ActionEquipItem(CreateItemOnObject("nw_wambu001",a,99),INVENTORY_SLOT_BULLETS));
+}
+void Stand(object a){      // a shooter backs away from a target that is near, and stops when one dies: ten metres off, unkillable, rooted
+  object t=GetLocalObject(a,"TARGET"); vector v=GetPositionFromLocation(GetLocalLocation(a,"HOME")); v.y+=10.0;
+  SetPlotFlag(t,FALSE); SetImmortal(t,FALSE); DestroyObject(t); t=CreateObject(OBJECT_TYPE_CREATURE,"sr_it_target",Location(GetArea(a),v,270.0)); SetLocalObject(a,"TARGET",t);
+  SetPlotFlag(t,TRUE); ApplyEffectToObject(DURATION_TYPE_PERMANENT,EffectCutsceneImmobilize(),t);
 }
 void Map(object a,string stock,string clip){ ReplaceObjectAnimation(a,stock,clip); }
 void Film(object pc,object a,int n){
@@ -63,16 +72,18 @@ void View(object pc,int n){
   string mode=Cell("Mode",n); string clip=Cell("Clip",n)+(a==female ? "_hf" : "_hm"); float hold=Num("Hold",n); float speed=Num("Speed",n);
   AssignCommand(other,ClearAllActions(TRUE)); AssignCommand(a,ClearAllActions(TRUE));
   Map(a,"throwr",""); Map(a,"custom12lp",""); Map(other,"throwr",""); Map(other,"custom12lp","");
-  AssignCommand(a,JumpToLocation(GetLocalLocation(a,"HOME"))); AssignCommand(a,SetFacing(270.0));
+  AssignCommand(a,JumpToLocation(Location(GetArea(a),GetPositionFromLocation(GetLocalLocation(a,"HOME")),90.0)));   // towards the target and away from the sun
+  vector off=GetPositionFromLocation(GetLocalLocation(other,"HOME")); off.y-=12.0; AssignCommand(other,JumpToLocation(Location(GetArea(a),off,90.0)));
   Arm(a,"mgun_"+Cell("Gun",n));
   object target=GetLocalObject(a,"TARGET");
-  if(mode=="loop" || mode=="cut"){ Map(a,"custom12lp",clip); DelayCommand(1.0,AssignCommand(a,ActionPlayAnimation(ANIMATION_LOOPING_CUSTOM12,speed,hold+3.0))); }
-  if(mode=="cut") DelayCommand(1.0+0.545/speed,AssignCommand(a,ClearAllActions(TRUE)));
+  if(mode=="loop" || mode=="cut" || mode=="break"){ Map(a,"custom12lp",clip); DelayCommand(1.0,AssignCommand(a,ActionPlayAnimation(ANIMATION_LOOPING_CUSTOM12,speed,hold+3.0))); }
+  if(mode=="cut" || mode=="break") DelayCommand(1.0+0.53/speed,AssignCommand(a,ClearAllActions(TRUE)));
+  if(mode=="break") DelayCommand(1.05+0.53/speed,AssignCommand(a,ActionPlayAnimation(ANIMATION_FIREFORGET_TAUNT)));
   if(mode=="attack"){ Map(a,"throwr",clip); DelayCommand(1.0,AssignCommand(a,ActionAttack(target))); }
   if(mode=="stock") DelayCommand(1.0,AssignCommand(a,ActionAttack(target)));
   vector v=GetPositionFromLocation(GetLocalLocation(a,"HOME"));
   if(mode=="walk"){ vector w=v; w.y+=3.0; DelayCommand(1.5,AssignCommand(a,ActionMoveToLocation(Location(GetArea(a),w,90.0),FALSE))); }
-  v.y-=Num("Fwd",n); v.x-=Num("Side",n);
+  v.y+=Num("Fwd",n); v.x+=Num("Side",n);
   AssignCommand(pc,ClearAllActions(TRUE)); AssignCommand(pc,JumpToLocation(Location(GetArea(a),v,90.0)));
   DelayCommand(1.0,SetCameraHeight(pc,Num("Height",n)));
   DelayCommand(1.0,AssignCommand(pc,SetCameraFacing(Num("Face",n),Num("Dist",n),Num("Pitch",n),CAMERA_TRANSITION_TYPE_SNAP)));
@@ -88,6 +99,8 @@ void Begin(object pc,int tries){
   ApplyEffectToObject(DURATION_TYPE_PERMANENT,EffectCutsceneGhost(),pc);
   SetCutsceneMode(pc,TRUE,FALSE); SetCommandable(TRUE,pc);
   Arm(male,"mgun_1"); Arm(female,"mgun_1");
+  AssignCommand(male,ActionEquipItem(CreateItemOnObject("nw_cloth001",male),INVENTORY_SLOT_CHEST)); AssignCommand(female,ActionEquipItem(CreateItemOnObject("nw_cloth001",female),INVENTORY_SLOT_CHEST));
+  Stand(male); Stand(female);
   WriteTimestampedLogEntry("MGUN_READY"); DelayCommand(3.0,View(pc,0));
 }
 void main(){ object pc=GetEnteringObject(); if(GetIsPC(pc)) DelayCommand(1.0,Begin(pc,20)); }
@@ -129,6 +142,7 @@ def build(out, gun, parts, template, packs, nwn_root, repo=REPO):
         for hook in ('Mod_OnPlrEqItm', 'Mod_OnPlrUnEqItm'): ifo[hook] = field('resref', '')
         tools.to_gff(ifo, staged / 'module.ifo', work)
         area = tools.to_json(staged / 'sr_it_floor.are', work); area['FogClipDist'] = field('float', 9999.0)
+        area.update({name: field(kind, value) for name, kind, value in DAYLIGHT})
         tools.to_gff(area, staged / 'sr_it_floor.are', work)
     (staged / 'sr_it_enter.nss').write_bytes(ENTER.replace('@LEAD@', str(LEAD)).encode('ascii'))
     (staged / 'sr_it_hb.nss').write_bytes(b'void main(){}\n')
@@ -141,6 +155,20 @@ def build(out, gun, parts, template, packs, nwn_root, repo=REPO):
     return user
 
 
+def started(client, nwn_root, user, size, wait):
+    """The client, once no other session's runs. One may start between the check and ours: then wait again. Two may also
+    start in the same second, each having seen none (2026-12-23): ours closes and waits."""
+    deadline = time.monotonic() + wait
+    while True:
+        if wait: client.wait_free(max(1., deadline - time.monotonic()), poll=2.0)
+        try:
+            process = client.start(nwn_root, user, MODULE, width=size[0], height=size[1])
+            if set(client.running()) <= {process.pid}: return process
+            client.stop(process); raise ValueError('Another client is already running since the same second; ours was closed')
+        except ValueError as error:
+            if 'already running' not in str(error) or time.monotonic() >= deadline: raise
+
+
 def film(user, views, captures, nwn_root, *, wait=0, crop=None, size=(1280, 720)):
     """Start the client, keep every frame of every view (`<label>/NNN-<ms>.jpg`), stop the client. Frame times count
     from the moment the view's log line was read. `crop`: (x0, y0, x1, y1) as fractions of the window."""
@@ -148,8 +176,8 @@ def film(user, views, captures, nwn_root, *, wait=0, crop=None, size=(1280, 720)
     user, captures = Path(user), Path(captures); captures.mkdir(parents=True)
     (user / 'override' / f'{TABLE}.2da').write_bytes(views_table(views))
     (user / 'settings.tml').write_text(client.settings_text(*size, LIMITS), encoding='utf-8')
-    if wait: client.wait_free(wait)
-    process = client.start(nwn_root, user, MODULE, width=size[0], height=size[1]); tail = client.LogTail(user, PREFIX); record, seen = [], 0
+    process = started(client, nwn_root, user, size, wait); tail = client.LogTail(user, PREFIX); record, seen = [], 0
+    saving = ThreadPoolExecutor(3); keep = lambda image, path: image.convert('RGB').save(path, quality=92)     # saved between views, a long one ran into the next
     try:
         deadline = time.monotonic() + 150 + sum(LEAD + .5 + {**DEFAULTS, **view}['hold'] for view in views)
         while time.monotonic() < deadline:
@@ -157,19 +185,17 @@ def film(user, views, captures, nwn_root, *, wait=0, crop=None, size=(1280, 720)
             if process.poll() is not None: raise RuntimeError('The client exited early')
             for line in new:
                 if not line.startswith('MGUN_VIEW'): continue
-                view = {**DEFAULTS, **views[int(client.parse_line(line)['n'])]}; began = time.monotonic(); frames = []
+                view = {**DEFAULTS, **views[int(client.parse_line(line)['n'])]}; began = time.monotonic(); frames = 0; folder = captures / view['label']; folder.mkdir()
                 while time.monotonic() - began < view['hold'] - .1:
                     try: image = client.grab(process.pid)
                     except OSError: continue
                     if crop: image = image.crop((int(crop[0] * image.width), int(crop[1] * image.height), int(crop[2] * image.width), int(crop[3] * image.height)))
-                    frames.append((round((time.monotonic() - began) * 1000), image))
-                folder = captures / view['label']; folder.mkdir()
-                for index, (ms, image) in enumerate(frames): image.convert('RGB').save(folder / f'{index:03d}-{ms:05d}.jpg', quality=92)
-                record.append({'view': view, 'line': line, 'frames': len(frames)}); print(line, len(frames), flush=True)
+                    saving.submit(keep, image, folder / f'{frames:03d}-{round((time.monotonic() - began) * 1000):05d}.jpg'); frames += 1
+                record.append({'view': view, 'line': line, 'frames': frames}); print(line, frames, flush=True)
             if any(line == 'MGUN_DONE' for line in lines): break
         else: raise RuntimeError('The views did not finish in time')
     finally:
-        tail.close(); client.stop(process)
+        tail.close(); client.stop(process); saving.shutdown()
         log = user / 'logs' / 'nwclientLog1.txt'
         if log.is_file(): shutil.copyfile(log, captures / 'nwclientLog1.txt')
         (captures / 'film.json').write_text(json.dumps(record, indent=1), encoding='utf-8')

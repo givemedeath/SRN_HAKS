@@ -1,0 +1,135 @@
+from pathlib import Path
+import re
+import tempfile
+import unittest
+
+import numpy as np
+
+from tools.itemkit import firearm_fx_pilot as fx
+from tools.itemkit import moving_gun_fixture as fixture
+from tools.itemkit import procgun
+
+FIRES = {'fire_pst': (.5,), 'fire_pstb': (.44, .5, .56), 'fire_pstt': tuple(.0625 * i for i in range(1, 11)), 'fire_dpst': (.5,)}
+EMITTER = '''node emitter {name}
+  parent old
+  update Explosion
+  position 0 {y} -.2
+  orientation 0 0 0 0
+''' + ''.join(f'  {field} 0\n' for field in dict.fromkeys((*fx.FLASH_FIELDS, 'sizeStart', 'sizeEnd', 'texture', 'fps', 'framestart', 'frameend', 'velocity', 'randvel',
+                                                           'spread', 'mass', 'bounce_co', 'particleRot', 'bounce', 'xgrid', 'ygrid'))) + 'endnode\n'
+
+
+class Motion(unittest.TestCase):
+    def test_every_key_track_runs_forward_from_rest_to_rest(self):
+        for clip, shots in FIRES.items():
+            for name, keys in zip(('slide', 'barrel', 'hammer', 'trigger'), procgun.strokes(shots)):
+                times = [t for t, _ in keys]
+                self.assertEqual((times[0], times[-1]), (0., 1.), (clip, name))
+                self.assertTrue(all(b > a for a, b in zip(times, times[1:])), (clip, name, times))
+                self.assertEqual(keys[0][1], keys[-1][1], (clip, name))
+
+    def test_the_slide_opens_and_closes_once_for_every_shot(self):
+        for shots in FIRES.values():
+            slide = procgun.strokes(shots)[0]
+            for t in shots:
+                near = [v for at, v in slide if t - .009 <= at <= t + .126]
+                self.assertEqual(near[:4], [0., 1., 1., 0.])
+            self.assertEqual(sum(v for _, v in slide), 2 * len(shots))
+
+    def test_a_quiet_clip_holds_every_part_at_rest(self):
+        nodes = procgun.key_nodes(procgun.DESIGN, [], 'wbwsl_b_053')
+        for part in procgun.MOVING:
+            block = re.search(rf'(?ms)^  node dummy {part}\n.*?^  endnode\n', nodes)[0]
+            for rows in re.findall(r'key (\d+)\n((?:      .*\n)+)    endlist\n', block):
+                values = {line.split(None, 1)[1] for line in rows[1].splitlines()}
+                self.assertEqual((int(rows[0]), len(values)), (2, 1), part)
+
+    def test_the_slide_travels_back_along_the_bore(self):
+        nodes = procgun.key_nodes(procgun.DESIGN, [.5], 'r'); rows = re.search(r'node dummy slide\n.*\n    positionkey \d+\n((?:      .*\n)+)', nodes)[1]
+        at = np.array([[float(v) for v in line.split()[1:]] for line in rows.splitlines()]); step = at[2] - at[0]
+        self.assertAlmostEqual(np.linalg.norm(step), procgun.DESIGN['stroke'], 5)
+        self.assertGreater(step[2], 0)      # the muzzle looks down -z
+        np.testing.assert_allclose(step / np.linalg.norm(step), -procgun.direction((0, 1, 0)), atol=1e-4)
+
+
+class Shapes(unittest.TestCase):
+    def test_the_native_turn_is_a_rotation_that_puts_the_grip_upright(self):
+        np.testing.assert_allclose(procgun.TURN @ procgun.TURN.T, np.eye(3), atol=1e-12); self.assertAlmostEqual(np.linalg.det(procgun.TURN), 1)
+        leaning = np.array([0, np.sin(procgun.RAKE), np.cos(procgun.RAKE)]); np.testing.assert_allclose(procgun.direction(leaning), (0, 1, 0), atol=1e-12)
+
+    def closed(self, p):
+        points, index = np.unique(p.reshape(-1, 3).round(6), axis=0, return_inverse=True); faces = index.reshape(-1, 3)
+        edges = [tuple(e) for f in faces for e in ((f[0], f[1]), (f[1], f[2]), (f[2], f[0]))]
+        self.assertEqual(len(edges), len(set(edges))); self.assertEqual(set(edges), {(b, a) for a, b in edges})
+        return float((p[:, 0] * np.cross(p[:, 1], p[:, 2])).sum() / 6)
+
+    def test_the_case_is_a_closed_shell_of_its_size(self):
+        p, n, u = procgun.case_mesh(.0062, .029); volume = self.closed(p)
+        self.assertGreater(volume, 0); self.assertLess(volume, np.pi * .0062 ** 2 * .029)
+        np.testing.assert_allclose(np.ptp(p.reshape(-1, 3), axis=0)[2], .029, atol=1e-9); self.assertLess(len(p), 200)
+        self.assertTrue((u >= 0).all() and (u <= 1).all()); np.testing.assert_allclose(np.linalg.norm(n, axis=2), 1, atol=1e-6)
+        self.assertGreater((procgun.flat(p) * n).sum(2).min(), 0)
+
+    def test_the_shadow_boxes_are_closed(self): self.assertGreater(self.closed(procgun.boxes(procgun.DESIGN)), 0)
+
+    def test_an_emitter_is_aimed_by_its_axis_and_angle(self):
+        x, y, z, angle = map(float, procgun.aimed((1, .2, .3)).split()); k = np.array([x, y, z]); v = np.array([0, 0, 1.])
+        turned = v * np.cos(angle) + np.cross(k, v) * np.sin(angle) + k * (k @ v) * (1 - np.cos(angle)); wanted = np.array([1, .2, .3])
+        np.testing.assert_allclose(turned, wanted / np.linalg.norm(wanted), atol=1e-5)
+
+
+class Model(unittest.TestCase):
+    def setUp(self):
+        self.folder = tempfile.TemporaryDirectory(); self.addCleanup(self.folder.cleanup); root = Path(self.folder.name); rng = np.random.default_rng(1); rows = {}
+        for part in ('frame', *procgun.MOVING): rows |= {f'{part}_p': rng.random((4, 3, 3)), f'{part}_n': np.tile((0, 0, 1.), (4, 3, 1)), f'{part}_u': rng.random((4, 3, 2))}
+        np.savez(root / 'parts.npz', **rows); old = root / 'old'
+        for source, names in ((fx.OLD_FLASH, ('muzzle_flash01', 'muzzle_flash02')), (fx.OLD_CASING, ('Casings',))):
+            path = old / source[0]; path.parent.mkdir(parents=True); path.write_text(''.join(EMITTER.format(name=name, y=index) for index, name in enumerate(names)))
+        self.text = procgun.model(root, procgun.DESIGN, 53, 'srn_shrike', old)
+
+    def test_one_node_per_moving_part_and_a_key_track_in_every_clip(self):
+        geometry, clips = self.text.split('endmodelgeom')[0], re.findall(r'(?ms)^newanim (\S+) .*?^doneanim', self.text)
+        for part in ('gun', *procgun.MOVING, 'cast'): self.assertEqual(geometry.count(f'node trimesh {part}\n'), 1)
+        wanted = sum(len(slots) for _, _, slots in fx.effect_clips('fire_pst')) + len(fx.quiet_names())
+        self.assertEqual(len(clips), wanted)
+        for part in procgun.MOVING: self.assertEqual(self.text.count(f'  node dummy {part}\n'), wanted)
+        self.assertEqual(self.text.count('donemodel'), 1); self.assertTrue(self.text.isascii())
+
+    def test_the_keys_follow_the_clips_own_shots(self):
+        clip = re.search(r'(?ms)^newanim fire_pstb_hm .*?^doneanim', self.text)[0]
+        self.assertEqual(re.findall(r'event (\S+) detonate', clip), ['0.44', '0.5', '0.56']); slide = re.search(r'(?ms)node dummy slide.*?positionkey (\d+)', clip)
+        self.assertEqual(int(slide[1]), 14)
+
+    def test_the_casing_emitter_throws_the_case_model(self):
+        block = re.search(r'(?ms)^node emitter srn_casing\n.*?^endnode\n', self.text)[0]
+        self.assertEqual(re.findall(r'(?m)^\s*chunkName (\S+)', block), [procgun.CASE]); self.assertIn('update Explosion', block)
+        self.assertIn(f'newmodel {procgun.CASE}\n', procgun.case_model(.0062, .029)); self.assertLessEqual(len(procgun.CASE), 16)
+
+    def test_the_pilots_muzzle_is_put_back(self): self.assertEqual(fx.muzzle.__name__, 'muzzle')
+
+
+class Fixture(unittest.TestCase):
+    def test_views_fill_missing_cells_and_refuse_a_label_with_a_space(self):
+        lines = fixture.views_table([{'label': 'slow', 'speed': .1}]).decode().splitlines(); self.assertEqual(lines[2].split(), list(fixture.COLUMNS))
+        self.assertEqual(len(lines[3].split()), len(fixture.COLUMNS) + 1); self.assertIn('0.1', lines[3].split())
+        with self.assertRaises(AssertionError): fixture.views_table([{'label': 'two words'}])
+
+    def test_a_client_that_slips_in_is_waited_for_and_never_joined(self):
+        class Process: pid = 7
+        class Client:
+            tries, waits, closed = 0, 0, 0
+            def wait_free(self, timeout, poll): self.waits += 1
+            def start(self, *_a, **_k):
+                self.tries += 1
+                if self.tries == 1: raise ValueError('A game client is already running; it is not ours to reuse or close')
+                return Process
+            def running(self): return [7, 9] if self.tries == 2 else [7]      # the second try starts beside another's
+            def stop(self, process): self.closed += 1
+        client = Client(); self.assertEqual(fixture.started(client, '', '', (1, 1), 60), Process); self.assertEqual((client.tries, client.waits, client.closed), (3, 3, 1))
+        with self.assertRaises(ValueError): fixture.started(Client(), '', '', (1, 1), 0)
+
+    def test_client_rules_are_in_the_settings(self):
+        self.assertEqual(fixture.LIMITS.count('target-fps = 200'), 3); self.assertIn('enabled = true', fixture.LIMITS)
+
+
+if __name__ == '__main__': unittest.main()

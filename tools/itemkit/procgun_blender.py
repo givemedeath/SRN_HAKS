@@ -1,6 +1,8 @@
 """Blender worker: a pistol built from numbers, each moving part a solid of its own.
 
-    blender -b --python tools/itemkit/procgun_blender.py -- render DESIGN.json OUTPUT_DIR
+    blender -b --python tools/itemkit/procgun_blender.py -- render DESIGN.json OUTPUT_DIR [POSE:VIEW ...]
+    blender -b --python tools/itemkit/procgun_blender.py -- bake DESIGN.json OUTPUT_DIR [draft]     (needs sheet-right/left.png there)
+    blender -b --python tools/itemkit/procgun_blender.py -- show DESIGN.json OUTPUT_DIR [POSE:VIEW ...]   (the baked parts)
 
 The gun frame is x = right, y = forward along the bore, z = up, in game metres, with its origin in the middle of the
 grip. `tools.itemkit.procgun` turns it into the native hand frame. DESIGN.json overrides DESIGN below.
@@ -16,7 +18,7 @@ from mathutils import Matrix, Vector
 
 DESIGN = {
     'rake': 17.0,                    # degrees the grip leans from square to the bore
-    'gripThickness': .0342, 'gripWidth': .066, 'gripTop': .056, 'gripBottom': -.074,
+    'gripThickness': .0340193, 'gripWidth': .071, 'gripTop': .056, 'gripBottom': -.064,
     'boreZ': .100, 'slideHalf': .0190, 'slideBottom': .0772, 'slideTop': .1215, 'slideRear': -.060, 'slideFront': .192,
     'slideChamfer': .0072, 'port': (.020, .076), 'muzzle': .1985, 'barrelRadius': .0104, 'boreRadius': .0062,
     'frameHalf': .0165, 'triggerPivot': (.056, .070), 'hammerPivot': (-.053, .0800),
@@ -56,7 +58,14 @@ def apply(made, kind, **settings):
 
 
 def cut(made, *cutters):
+    """The cut faces keep the cutter's material: the solver carries a face's slot number over, so both get one slot list."""
+    slots = made.data.materials
     for cutter in cutters:
+        material = cutter.data.materials[0]
+        if material.name not in slots: slots.append(material)
+        cutter.data.materials.clear()
+        for slot in slots: cutter.data.materials.append(slot)
+        for polygon in cutter.data.polygons: polygon.material_index = slots.find(material.name)
         apply(made, 'BOOLEAN', operation='DIFFERENCE', solver='EXACT', object=cutter); bpy.data.objects.remove(cutter, do_unlink=True)
     return made
 
@@ -149,8 +158,8 @@ def frame(d):
     pad = extruded('floor plate', [(y - w - .004, z + .004), (y - w - .0065, z - .0085), (y + w + .0065, z - .0085), (y + w + .003, z + .004)], -.0168, .0168, 'x', 'frame', 'dark')
     made.append(bevel(pad, .0026))
     made.append(rod('guide rod', (0, .0835), .0046, -.004, .1865, 'frame', 'steel', sides=14))
-    shell = rod('round', (.0015, .0840), .0062, -.030, .008, 'frame', 'brass', sides=14); made.append(shell)
-    made.append(bevel(rod('bullet', (.0015, .0840), .0050, .007, .018, 'frame', 'copper', sides=14), .0022))
+    shell = rod('round', (.0015, .0925), .0062, -.021, .008, 'frame', 'brass', sides=14); made.append(shell)
+    made.append(bevel(rod('bullet', (.0015, .0925), .0050, .007, .018, 'frame', 'copper', sides=14), .0022))
     pod = extruded('pod', [(.119, .056), (.119, .0405), (.124, .0360), (.168, .0360), (.1735, .0420), (.1735, .056)], -.0118, .0118, 'x', 'frame', 'polymer')
     made += [bevel(pod, .0016), rod('lens ring', (0, .0455), .0062, .170, .1752, 'frame', 'dark', sides=18), rod('lens', (0, .0455), .0044, .172, .1756, 'frame', 'glow', sides=16)]
     for side in (-1, 1):
@@ -214,18 +223,130 @@ def coloured():
         if material.name == 'glow': shader.inputs['Emission Color'].default_value = (*rgb, 1); shader.inputs['Emission Strength'].default_value = 1.5
 
 
+FRAME = (-.08, .21, -.09, .14)       # the marking sheets' span: y from, y to, z from, z to (procgun.sheets draws them)
+PAINT = {'steel': ((156, 159, 164), .75, (205, 207, 210)), 'dark': ((47, 50, 56), .95, (128, 131, 136)), 'polymer': ((41, 42, 45), .25, (78, 79, 82)),
+         'gold': ((196, 143, 58), .5, (232, 196, 120)), 'accent': ((146, 27, 20), .4, (190, 80, 66)), 'brass': ((186, 138, 62), .4, (226, 190, 120)),
+         'copper': ((158, 86, 52), .3, (200, 130, 96)), 'inside': ((17, 17, 19), 0, (17, 17, 19)), 'glow': ((90, 255, 200), 0, (90, 255, 200))}
+
+
+def linear(rgb): return tuple((c / 255 / 12.92 if c / 255 <= .04045 else ((c / 255 + .055) / 1.055) ** 2.4) for c in rgb)
+
+
+def painted(material, sheets, target):
+    """The colour a part's surface bakes: its paint, darker in corners, worn bright on edges, with the marking sheet of
+    its side. The game lights a gun from a plain picture, so tops are painted a little lighter than undersides."""
+    base, wear, worn = PAINT[material.name]; material.use_nodes = True; tree = material.node_tree; tree.nodes.clear(); links = tree.links
+    def node(kind, inputs=(), **settings):
+        made = tree.nodes.new('ShaderNode' + kind)
+        for key, value in settings.items(): setattr(made, key, value)
+        for index, value in inputs:
+            if isinstance(value, bpy.types.NodeSocket): links.new(value, made.inputs[index])
+            else: made.inputs[index].default_value = value
+        return made
+    math_ = lambda kind, a, b=0., clamp=False: node('Math', [(0, a), (1, b)], operation=kind, use_clamp=clamp).outputs[0]
+    place = node('NewGeometry'); x, y, z = node('SeparateXYZ', [(0, place.outputs['Position'])]).outputs; nx, ny, nz = node('SeparateXYZ', [(0, place.outputs['Normal'])]).outputs
+    soft = node('Bevel', [('Radius', .0014)], samples=8).outputs[0]
+    edge = math_('MULTIPLY', math_('SUBTRACT', 1., node('VectorMath', [(0, soft), (1, place.outputs['True Normal'])], operation='DOT_PRODUCT').outputs['Value']), 7., True)
+    closed = node('AmbientOcclusion', [('Distance', .012)], samples=16, only_local=True).outputs['AO']
+    grain = node('TexNoise', [('Vector', place.outputs['Position']), ('Scale', 420.), ('Detail', 3.)]).outputs[0]
+    broad = node('TexNoise', [('Vector', place.outputs['Position']), ('Scale', 45.), ('Detail', 4.)]).outputs[0]
+    shade = math_('ADD', .72, math_('MULTIPLY', .28, closed)); shade = math_('MULTIPLY', shade, math_('ADD', .88, math_('MULTIPLY', .15, nz)))
+    shade = math_('MULTIPLY', shade, math_('ADD', .86, math_('ADD', math_('MULTIPLY', .14, grain), math_('MULTIPLY', .16, broad))))
+    where = node('CombineXYZ', [(0, math_('DIVIDE', math_('SUBTRACT', y, FRAME[0]), FRAME[1] - FRAME[0])), (1, math_('DIVIDE', math_('SUBTRACT', z, FRAME[2]), FRAME[3] - FRAME[2]))]).outputs[0]
+    dark = light = 0.
+    for side, sheet in zip((1., -1.), sheets):
+        facing = math_('GREATER_THAN', math_('MULTIPLY', nx, side), .6)
+        read = node('SeparateColor', [(0, node('TexImage', [(0, where)], image=sheet, extension='CLIP').outputs[0])]).outputs
+        dark = math_('ADD', dark, math_('MULTIPLY', facing, read[0])); light = math_('ADD', light, math_('MULTIPLY', facing, read[1]))
+    rub = math_('MULTIPLY', math_('MULTIPLY', edge, wear), math_('MULTIPLY', math_('SUBTRACT', math_('ADD', broad, math_('MULTIPLY', grain, .5)), .42), 2.2, True), True)
+    mix = lambda f, a, b: node('MixRGB', [(0, f), (1, a), (2, b)]).outputs[0]
+    colour = mix(rub, (*linear(base), 1), (*linear(worn), 1))
+    if material.name in ('steel', 'dark', 'polymer'):                       # the sheets' marks belong to the outside, not the barrel under it
+        colour = mix(math_('MULTIPLY', dark, .82), colour, (.004, .004, .005, 1)); colour = mix(math_('MULTIPLY', light, .85), colour, (.62, .62, .60, 1))
+    if material.name not in ('inside', 'glow'):
+        colour = node('VectorMath', [(0, colour), ('Scale', shade)], operation='SCALE').outputs[0]
+    out = node('OutputMaterial'); links.new(node('Emission', [(0, colour)]).outputs[0], out.inputs[0])
+    tree.nodes.active = node('TexImage', image=target)
+
+
+def joined(made):
+    """One object per moving part."""
+    parts = {}
+    for one in made: parts.setdefault(one['part'], []).append(one)
+    for name, group in parts.items():
+        bpy.ops.object.select_all(action='DESELECT')
+        for one in group: one.select_set(True)
+        bpy.context.view_layer.objects.active = group[0]; bpy.ops.object.join(); group[0].name = name; parts[name] = group[0]
+        apply(group[0], 'WEIGHTED_NORMAL', keep_sharp=True, weight=80); apply(group[0], 'TRIANGULATE', keep_custom_normals=True)
+    return parts
+
+
+def mapped(parts):
+    """One atlas for the whole gun; faces nobody looks at get a third of the room."""
+    bpy.ops.object.select_all(action='DESELECT')
+    for one in parts.values(): one.select_set(True)
+    bpy.context.view_layer.objects.active = parts['frame']; bpy.ops.object.mode_set(mode='EDIT'); bpy.ops.mesh.select_all(action='SELECT')
+    bpy.ops.uv.smart_project(angle_limit=math.radians(60), island_margin=.004, area_weight=.2); bpy.ops.object.mode_set(mode='OBJECT')
+    for one in parts.values():
+        uv = one.data.uv_layers.active.data; hidden = {k for k, slot in enumerate(one.data.materials) if slot.name == 'inside'}
+        for polygon in one.data.polygons:
+            if polygon.material_index in hidden:
+                for loop in polygon.loop_indices: uv[loop].uv *= .33
+    bpy.ops.object.mode_set(mode='EDIT'); bpy.ops.mesh.select_all(action='SELECT'); bpy.ops.uv.select_all(action='SELECT')
+    bpy.ops.uv.pack_islands(rotate=True, margin=.006); bpy.ops.object.mode_set(mode='OBJECT')
+
+
+def bake(d, out, size=2048, samples=12):
+    import numpy as np
+    parts = joined(build(d)); mapped(parts); target = bpy.data.images.new('diffuse', size, size); scene = bpy.context.scene
+    sheets = [bpy.data.images.load(str((out / f'sheet-{side}.png').resolve())) for side in ('right', 'left')]
+    for sheet in sheets: sheet.colorspace_settings.name = 'Non-Color'
+    for material in bpy.data.materials: painted(material, sheets, target)
+    scene.render.engine = 'CYCLES'; scene.cycles.samples = samples; scene.render.threads_mode = 'FIXED'; scene.render.threads = 4
+    bpy.ops.object.select_all(action='DESELECT')
+    for one in parts.values(): one.select_set(True)
+    bpy.context.view_layer.objects.active = parts['frame']; bpy.ops.object.bake(type='EMIT', margin=6, use_clear=True)
+    target.filepath_raw = str((out / 'diffuse.png').resolve()); target.file_format = 'PNG'; target.save()
+    rows = {}
+    for name, one in parts.items():
+        mesh = one.data; mesh.calc_normals_split(); mesh.calc_loop_triangles(); loops = np.array([t.loops[:] for t in mesh.loop_triangles])
+        at = np.array([v.co[:] for v in mesh.vertices]); of = np.array([loop.vertex_index for loop in mesh.loops])
+        rows[f'{name}_p'] = at[of[loops]]; rows[f'{name}_u'] = np.array([v.uv[:] for v in mesh.uv_layers.active.data])[loops]
+        rows[f'{name}_n'] = np.array([t.split_normals for t in mesh.loop_triangles]).reshape(-1, 3, 3)
+    np.savez(out / 'parts.npz', **rows)
+    print('BAKED', json.dumps({name: len(rows[f'{name}_p']) for name in parts}))
+    bpy.ops.wm.save_as_mainfile(filepath=str((out / 'gun.blend').resolve()))
+
+
+def baked(out):
+    """The baked gun opened again, wearing its texture as the game draws it."""
+    bpy.ops.wm.open_mainfile(filepath=str((out / 'gun.blend').resolve())); image = bpy.data.images.load(str((out / 'diffuse.png').resolve()), check_existing=False)
+    skin = bpy.data.materials.new('skin'); skin.use_nodes = True; tree = skin.node_tree; read = tree.nodes.new('ShaderNodeTexImage'); read.image = image
+    tree.links.new(read.outputs[0], tree.nodes['Principled BSDF'].inputs['Base Color']); tree.nodes['Principled BSDF'].inputs['Roughness'].default_value = .6
+    made = [bpy.data.objects[name] for name in ('frame', 'slide', 'barrel', 'hammer', 'trigger')]
+    for one in made:
+        one.data.materials.clear(); one.data.materials.append(skin)
+        for polygon in one.data.polygons: polygon.material_index = 0
+    return made
+
+
 POSES = {'rest': {}, 'fired': {'back': .0, 'hammer_turn': 0., 'pull': 1.}, 'open': {'back': 1., 'hammer_turn': None, 'pull': 1.}}
 VIEWS = {'right': (0, 4), 'three-quarter': (38, 24), 'left': (180, 4), 'front': (72, 12), 'rear': (-48, 26)}
 
 
 def main():
     action, design, out = sys.argv[sys.argv.index('--') + 1:][:3]; out = Path(out); out.mkdir(parents=True, exist_ok=True)
-    d = {**DESIGN, **json.loads(Path(design).read_text(encoding='utf-8'))}; made = build(d); coloured(); print('TRIANGLES', json.dumps(triangles(made)))
+    d = {**DESIGN, **json.loads(Path(design).read_text(encoding='utf-8'))}
+    if action == 'bake': return bake(d, out, *((1024, 4) if 'draft' in sys.argv else ()))
+    made = baked(out) if action == 'show' else build(d)
+    if action == 'render': coloured()
+    bpy.context.scene.render.film_transparent = action == 'show'
+    print('TRIANGLES', json.dumps(triangles(made)))
     for shot in (sys.argv[sys.argv.index('--') + 4:] or ['rest:right', 'open:right', 'rest:three-quarter', 'open:three-quarter', 'rest:left', 'open:rear']):
         name, view = shot.split(':'); state = dict(POSES[name])
         if name == 'open': state['hammer_turn'] = d['hammerDown']
         matrices = pose(d, **state)
-        for one in made: one.matrix_world = matrices[one['part']]
+        for one in made: one.matrix_world = matrices[one.name if action == 'show' else one['part']]
         studio((1200, 800), (0, .055, .025), 1.2, *VIEWS[view], .36)
         bpy.context.scene.render.filepath = str((out / f'{name}-{view}.png').resolve()); bpy.ops.render.render(write_still=True)
 
