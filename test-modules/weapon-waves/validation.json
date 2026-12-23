@@ -23,8 +23,8 @@
     },
     {
       "archive": "sw_weapon_w2.mod",
-      "resources": 236,
-      "sha256": "b56d6dcb35f212a5350e2e12c58cbecbcefcc3cc2588e8c185a4df238bb11cf9",
+      "resources": 238,
+      "sha256": "47ba2c83b3c3c57c883fc862ff5e8d3ce905b736f60b7561ec3c217fd72f2606",
       "exactPayload": true
     }
   ],
@@ -32,8 +32,8 @@
   "motionOverlaysTestingOnly": true,
   "newClientAcceptanceClaimed": true,
   "reviewers": {
-    "pairs": 101,
-    "NPCs": 202,
+    "pairs": 102,
+    "NPCs": 204,
     "allWeaponFinishesOnBothHumanBodies": true,
     "initialPair": "Cougar Fineblade Knife",
     "clientReviewPending": false
@@ -237,6 +237,16 @@
       ],
       "moduleSha256": "b56d6dcb35f212a5350e2e12c58cbecbcefcc3cc2588e8c185a4df238bb11cf9",
       "note": "Beretta 101T, Ruger Thunderbolt, Colt Asp, Taurus Multi-6, Fichetti Executive Action, Savalette Guardian, FN 5-7C, Seco LD-120, Nitama NeMax, Morrissey Elan reviewer pairs were added (sw26_, sw27_). They were not run in this module's client; each item was reviewed in its own itemkit fixture."
+    },
+    "extension19": {
+      "date": "2026-12-23",
+      "addedPairs": 1,
+      "status": "items-approved-from-private-itemkit-fixtures",
+      "statements": [
+        "Hammerli 620S, 2026-12-23, after the film of the pistol firing in the game, asked \"Do you approve the Hammerli's look, or does it need changes?\": \"approve the look, publish it to srn_weapon\""
+      ],
+      "moduleSha256": "47ba2c83b3c3c57c883fc862ff5e8d3ce905b736f60b7561ec3c217fd72f2606",
+      "note": "Hammerli 620S reviewer pairs were added (sw28_). They were not run in this module's client; each item was reviewed in its own itemkit fixture."
     }
   }
 }
