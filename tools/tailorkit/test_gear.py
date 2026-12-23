@@ -285,6 +285,16 @@ class GearMotionTest(unittest.TestCase):
             with self.assertRaises(ValueError):
                 gear_motion.skin(path)
 
+    def test_only_a_belt_with_a_hip_cloth_is_read(self):
+        import json, tempfile
+        from pathlib import Path
+        from tools.tailorkit import gear_motion
+        with tempfile.TemporaryDirectory() as folder:
+            for model, cloth in (('gang-koshari', True), ('gang-angels', False), ('office', False)):
+                (Path(folder) / 'bake.json').write_text(json.dumps({'model': model}), encoding='utf-8')
+                self.assertEqual(gear_motion.hung(folder), cloth)
+            self.assertEqual(gear_motion.main([folder, '--body', 'pmh0', '--number', '5010', '--animations', folder]), 0)  # left unread
+
 
 class GearTest(unittest.TestCase):
     BONES = {'belt_g': _frame(0, 0, 1.2), 'lthigh_g': _frame(-0.1, 0, 1.0), 'lshin_g': _frame(-0.1, 0, 0.54), 'rthigh_g': _frame(0.1, 0, 1.0),

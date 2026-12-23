@@ -6216,6 +6216,7 @@
       "tools/armorkit/seams.py",
       "tools/phenomorpher/phenomorpher/engine/__init__.py",
       "tools/phenomorpher/phenomorpher/engine/native_motion.py",
+      "tools/tailorkit/design.py",
       "tools/tailorkit/gear.py",
       "tools/tailorkit/tailor.py",
       "tools/tailorkit/utility.py"

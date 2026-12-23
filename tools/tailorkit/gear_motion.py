@@ -45,6 +45,16 @@ def skin(path):
     return vertices, faces, weights
 
 
+def hung(build):
+    """Whether the build in `build` is of a design whose belt carries a hip cloth: only that is read here. Without
+    one a holster or a leg pouch lay where the cloth would and was read as it: the Aurora Angels, who wear none, failed
+    at 79 mm (2026-12-23)."""
+    from . import design
+    model = json.loads((Path(build) / 'bake.json').read_text(encoding='utf-8'))['model']
+    belt = design.load(design.DESIGNS / f'{model}.json')['garments'].get('belt') or {}
+    return 'hip cloth' in (belt.get('pieces') or ())
+
+
 def through(build, body, number, body_pack, animations, clips=CLIPS):
     """{'worst': metres, 'points': count, 'where': (clip, share, part)}: the most the trousers' hips and left thigh
     stand outside the hip cloth of the build in `build` over the poses of `clips`."""
@@ -105,6 +115,9 @@ def main(argv=None):
     parser.add_argument('--body-pack', default='srn_body')
     parser.add_argument('--animations', type=Path, required=True, help="the base game's animation models")
     args = parser.parse_args(argv)
+    if not hung(args.build):
+        print(json.dumps({'applies': False, 'passed': True, 'why': 'its belt carries no hip cloth'}))
+        return 0
     found = through(args.build, args.body, args.number, args.body_pack, args.animations)
     found['passed'] = found['worst'] <= LIMIT
     print(json.dumps(found))
