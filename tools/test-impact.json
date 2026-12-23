@@ -6241,9 +6241,11 @@
       "tools/tailorkit/design.py",
       "tools/tailorkit/drape.py",
       "tools/tailorkit/register.py",
-      "tools/tailorkit/utility.py"
+      "tools/tailorkit/utility.py",
+      "tools/tailorkit/waist.py"
     ],
     "tools/tailorkit/test_apron.py": [
+      "tools/armorkit/test_lanyard.py",
       "tools/tailorkit/__init__.py",
       "tools/tailorkit/bib.py",
       "tools/tailorkit/tailor.py",
@@ -6312,10 +6314,12 @@
     "tools/tailorkit/test_shirt.py": [
       "tools/armorkit/__init__.py",
       "tools/armorkit/measure.py",
+      "tools/armorkit/test_lanyard.py",
       "tools/tailorkit/__init__.py",
       "tools/tailorkit/boot.py",
       "tools/tailorkit/tailor.py",
-      "tools/tailorkit/utility.py"
+      "tools/tailorkit/utility.py",
+      "tools/tailorkit/waist.py"
     ],
     "tools/tailorkit/trim.py": [
       "tools/armorkit/__init__.py",
@@ -6329,6 +6333,9 @@
       "tools/armorkit/registry.py",
       "tools/armorkit/texture.py",
       "tools/tailorkit/tailor.py"
+    ],
+    "tools/tailorkit/waist.py": [
+      "tools/armorkit/registry.py"
     ],
     "tools/test_ci_result.py": [
       "tools/ci_result.py"

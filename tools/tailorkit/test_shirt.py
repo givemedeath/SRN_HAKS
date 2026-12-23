@@ -363,6 +363,42 @@ class BeltedTest(unittest.TestCase):
         self.assertEqual(self.belted(now), 0.0)
         np.testing.assert_array_equal(now['v'], was['v'])
 
+    def test_what_is_hidden_hangs_as_a_tail_and_leans_in(self):
+        now = self.shirt()
+        self.belted(now)
+        hidden = np.setdiff1d(now['f'][now['role'] != SHELL], self.line(now))
+        hung, r = self.TOP - now['v'][hidden, 2], np.hypot(*now['v'][hidden, :2].T)
+        tail = (hung > 0) & (hung < 0.03)
+        self.assertGreater(tail.sum(), 20)
+        self.assertGreater(r[tail].min(), 0.12)  # not closing at once, as the body does
+        self.assertLess(r[tail].max(), 0.14)
+
+    def test_trousers_let_in_behind_the_belt_leave_the_shirt_to_be_seen_when_the_chest_leans(self):
+        from tools.armorkit.test_lanyard import cylinder
+        from tools.tailorkit import waist
+        shirt, (v, f), belt = self.shirt(), cylinder((0.0, 0.0), 0.14, 0.7, 1.05, around=96), cylinder((0.0, 0.0), 0.146, 0.962, self.TOP, around=96)
+        self.belted(shirt)
+        steps = np.linspace(0.7, 1.05, 71)  # rings close enough to shape
+        ring = np.unique(v[:, :2].round(9), axis=0)
+        ring = ring[np.hypot(*ring.T) > 0.1]
+        ring = ring[np.argsort(np.arctan2(*ring.T))]
+        n = len(ring)
+        v = np.concatenate([np.column_stack([ring, np.full(n, z)]) for z in steps])
+        f = np.array([face for k in range(len(steps) - 1) for i in range(n) for j in [(i + 1) % n]
+                      for face in ((k * n + i, (k + 1) * n + i, k * n + j), (k * n + j, (k + 1) * n + i, (k + 1) * n + j))])
+        first = v[f[0]]
+        if np.cross(first[1] - first[0], first[2] - first[0])[:2] @ first[0, :2] < 0:
+            f = f[:, ::-1]
+        trousers = {'v': v.copy(), 'f': f}
+        full = waist.bared((shirt['v'], shirt['f']), (v, f), belt, self.BONES, self.TOP, self.WAIST)
+        self.assertGreater(tailor.let_in(trousers, self.BONES, self.TOP), 0.03)
+        now = waist.bared((shirt['v'], shirt['f']), (trousers['v'], f), belt, self.BONES, self.TOP, self.WAIST)
+        self.assertTrue(waist.failures(full), full)  # told of standing full under the shirt
+        self.assertEqual(waist.failures(now), [], now)
+        below = v[:, 2] < self.TOP - tailor.LET_IN[0] - 1e-9
+        np.testing.assert_array_equal(trousers['v'][below], v[below])
+        np.testing.assert_array_equal(trousers['v'][:, 2], v[:, 2])  # as far up into the shirt as they ran
+
 
 class DressTest(unittest.TestCase):
     def test_a_derby_shoe_stands_on_a_thinner_sole_than_the_work_boot(self):
