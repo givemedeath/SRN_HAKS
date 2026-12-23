@@ -23,6 +23,14 @@ over the darker neck and the step moved to the collar.
   ([library review](../heads/library-review-v1/README.md)).
 - **Unchanged:** every model, rig, UV map, chest and other texture. The armorkit seam contract is not affected.
 
+## Client check
+
+Six private tours on 2026-12-23 showed 17 heads on the Human, Orc and Dwarf male and the Human, Elf and Troll female Fit
+bodies (the Human male tour stopped at its time limit after two heads). Face, neck and chest have one tone and the slit at
+the nape is gone. The Large bodies share the same neck textures and were not toured.
+
+![Six heads before and after, three-quarter and rear](neck-tone/client.jpg)
+
 ## Guards
 
 - `python tools/heads/neck_tone.py check` compares all twenty bodies; `test_neck_tone.py` runs it on the published pack.

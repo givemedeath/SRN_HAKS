@@ -8,8 +8,9 @@ head was generated again. Faces and UVs are unchanged, except for hidden triangl
 **Status:** candidate. The user has not accepted the appearance yet. On 2026-12-23 twelve private game client tours showed 36
 of the heads, in every race and sex, from the front, three quarters and rear
 ([captures](../evidence/library-review-v1/client.jpg), brightened). They sat on their necks, the hair covers held and no
-dark patches were left. The other 82 heads were reviewed in offline renders only. After the tours only unused
-texture padding changed: leftover shades 254 and 255 were replaced on 58 heads. An earlier tour of the same day's first
+dark patches were left. The other 82 heads were reviewed in offline renders only. After those tours unused
+texture padding was cleaned on 58 heads, and the skin of all heads was lifted with the body necks; six more tours showed 17
+heads in the final tone ([client check](../../phenomorpher/neck-tone.md#client-check)). An earlier tour of the same day's first
 version found the dark hair patches that the material and the shade limit below now fix.
 
 **Before and after:** [dwarf female](../evidence/library-review-v1/dwarf-female.jpg),
