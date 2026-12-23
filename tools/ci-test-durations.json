@@ -414,6 +414,7 @@
   "tools/tailorkit/test_bag.py": 0.3,
   "tools/tailorkit/test_jacket.py": 0.09,
   "tools/itemkit/test_donor_plug.py": 0.5,
-  "tools/tailorkit/test_design.py": 0.05
+  "tools/tailorkit/test_design.py": 0.05,
+  "tools/tailorkit/test_pads.py": 36.0
  }
 }

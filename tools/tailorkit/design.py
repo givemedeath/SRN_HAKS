@@ -32,7 +32,7 @@ DESIGNS = REPO / 'docs' / 'tailorkit' / 'designs'
 DEFAULTS = {
     'shirt': {
         'work shirt': {
-            'sleeve': {'to': 0.6, 'end': 'cuff'},  # of the upper arm from the shoulder joint to the elbow; its end a cuff turned up or `rolled`;
+            'sleeve': {'to': 0.45, 'end': 'cuff'},  # (0.6 once the street vendor's coat baseline is pinned again) of the upper arm from the shoulder joint to the elbow; its end a cuff turned up or `rolled`;
             # `to` 1.0 and `end` `long`: it runs on over the forearm to the wrist (the forearms then `shirt sleeves`)
             'collar': True, 'placket': True, 'pocket': 'left', 'hood': False,
             'neck': 'buttoned',  # or `open`: unbuttoned at the top, the collar laid open and the chest bare in a V with a chain on it

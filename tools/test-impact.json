@@ -6124,6 +6124,7 @@
       "tools/armorkit/robe.py",
       "tools/tailorkit/design.py",
       "tools/tailorkit/jacket.py",
+      "tools/tailorkit/pads.py",
       "tools/tailorkit/register.py",
       "tools/tailorkit/tailor.py"
     ],
@@ -6240,6 +6241,17 @@
       "tools/armorkit/__init__.py",
       "tools/armorkit/texture.py"
     ],
+    "tools/tailorkit/pads.py": [
+      "tools/armorkit/__init__.py",
+      "tools/armorkit/brassard.py",
+      "tools/armorkit/export.py",
+      "tools/armorkit/lanyard.py",
+      "tools/armorkit/measure.py",
+      "tools/armorkit/registry.py",
+      "tools/armorkit/seams.py",
+      "tools/armorkit/texture.py",
+      "tools/tailorkit/tailor.py"
+    ],
     "tools/tailorkit/puffer.py": [
       "tools/tailorkit/trim.py"
     ],
@@ -6345,6 +6357,16 @@
       "tools/tailorkit/jacket.py",
       "tools/tailorkit/puffer.py",
       "tools/tailorkit/trim.py"
+    ],
+    "tools/tailorkit/test_pads.py": [
+      "tools/armorkit/__init__.py",
+      "tools/armorkit/export.py",
+      "tools/armorkit/lanyard.py",
+      "tools/tailorkit/__init__.py",
+      "tools/tailorkit/design.py",
+      "tools/tailorkit/pads.py",
+      "tools/tailorkit/tailor.py",
+      "tools/tailorkit/test_bag.py"
     ],
     "tools/tailorkit/test_record.py": [
       "tools/armorkit/__init__.py",
@@ -8217,6 +8239,7 @@
     "tools/tailorkit/test_design.py",
     "tools/tailorkit/test_gear.py",
     "tools/tailorkit/test_jacket.py",
+    "tools/tailorkit/test_pads.py",
     "tools/tailorkit/test_record.py",
     "tools/tailorkit/test_seated.py",
     "tools/tailorkit/test_shirt.py",
