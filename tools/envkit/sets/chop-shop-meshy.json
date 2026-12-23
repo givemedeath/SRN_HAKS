@@ -1,0 +1,12 @@
+{
+  "set": "chop-shop",
+  "prefix": "chopshop",
+  "props": {
+    "stripped-chassis": {
+      "triangles": 12000
+    },
+    "engine-hoist": {
+      "triangles": 10000
+    }
+  }
+}

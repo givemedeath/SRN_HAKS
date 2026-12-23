@@ -7,6 +7,9 @@
     },
     "lab-bench": {
       "triangles": 6000
+    },
+    "med-scanner": {
+      "triangles": 8000
     }
   }
 }

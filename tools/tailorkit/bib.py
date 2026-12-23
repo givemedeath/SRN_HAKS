@@ -18,7 +18,7 @@ import numpy as np
 
 from tools.armorkit import export, headgear, lanyard, registry, texture
 from tools.armorkit.registry import require
-from .tailor import (AO_DARK, ROUGH, SEAM_LINE, SHADE, STITCHED, WEATHER, Builder, weathered, _band, _ridge, _round, _smooth, _stitches,
+from .tailor import (AO_DARK, ROUGH, SEAM_LINE, SHADE, STITCHED, WEATHER, Builder, taut, weathered, _band, _ridge, _round, _smooth, _stitches,
                      _unit, apron_wave, relief, rounded_box, soiled, texels, write_relief)
 
 ROLES = ('skirt', 'bib', 'edge', 'strap', 'badge', 'clip', 'ring', 'band', 'tie', 'knot')  # appended only
@@ -217,7 +217,9 @@ def made(bones, worn, chest, cut=None):
         v, f = rounded_box(clip_at, np.array([-1.0, 0.0, 0.0]), np.array([0.0, 0.0, 1.0]), np.array([0.0, 1.0, 0.0]), CLIP, 0.002, middle=False, steps=1)
         _wound(build, build.add_points(v)[f], ['clip'] * len(f))
     sheets = build.mesh()
-    tie_knot = waistband(build, centre, waist, tailor.joined([worn, sheets[:2]]), bow=cut['bow'])
+    # over the bib and the skirt, not over a crossback strap's end: that goes behind it (`_under_band`)
+    covered = sheets[1][np.asarray(sheets[2]) != build.roles.index('strap')] if cut['straps'] == 'crossback' else sheets[1]
+    tie_knot = waistband(build, centre, waist, tailor.joined([worn, (sheets[0], covered)]), bow=cut['bow'], tight=cut['straps'] == 'crossback')
     v, f, role = build.mesh()
     inside, outside = (np.concatenate(side) for side in zip(*build.twins))
     marks = {'twins': (inside, outside), 'waist': waist, 'centre': centre, 'hem': hem_line, 'top': top, 'bib_top': bib_top, 'bib': (zs, half),
@@ -259,7 +261,23 @@ def crossed(corner, side, bones, worn):
     outward[0] = [0.0, 1.0, 0.0]  # at the corner it lies on the bib's face
     for _ in range(6):
         outward[1:-1] = (outward[:-2] + 2 * outward[1:-1] + outward[2:]) / 4
-    return _cleared(_evened(laid, rounds=6), outward, worn), outward
+    return _under_band(_cleared(_evened(laid, rounds=6), outward, worn), outward, worn, centre[2]), outward
+
+
+UNDER_BAND = (0.001, 0.055)  # metres a crossback strap lies off what is worn behind the waistband, and over the waist from where it eases in to it
+
+
+def _under_band(path, outward, worn, waist):
+    """A crossback strap's `path` drawn in to what is worn where it goes behind the waistband, at the height `waist`. Laid
+    clear of it with both its edges, as it is up the back, it stood 1.2 cm off the small of the back there, and the
+    waistband and the belt laid over it stood off with it (the Large Orc male, 2026-12-22)."""
+    path, reach = np.array(path, float), 0.3
+    ways = _unit(outward)
+    distance, _ = lanyard.hits(path + reach * ways, -ways, *worn)
+    off = np.where(np.isfinite(distance), distance - reach, 0.0)  # how far each point stands off the cloth under it
+    t = np.clip((waist + UNDER_BAND[1] - path[:, 2]) / (UNDER_BAND[1] - WAISTBAND[0] / 2 - 0.004), 0.0, 1.0)
+    t[:int(np.argmax(path[:, 2])) + 1] = 0.0  # down the back alone, not where it starts at the bib
+    return path - (t * t * (3 - 2 * t) * np.maximum(off - UNDER_BAND[0], 0.0))[:, None] * ways
 
 
 def _cleared(path, outward, worn, rounds=3, reach=0.3):
@@ -381,9 +399,22 @@ TAILS = (0.26, 0.020, 0.035)  # metres: the ties' ends, how far they hang below 
 TIE_OFF = 0.004  # metres a tie's end lies off the seat at the least
 
 
-def waistband(build, centre, waist, over, bow=True):
+def banded(radius, tight):
+    """How far out the waistband lies round what stands `radius` out in evenly spaced directions: over the farthest of
+    each direction and its neighbours, evened; or `tight`, along its taut line (`taut`). In the small of the back the
+    radius changes fast from one direction to the next, and the first way stood a crossback apron's band, and the
+    utility belt on it, off the Large Orc male's back like a lip (2026-12-22). A neck-strapped apron's lies as published."""
+    radius = np.asarray(radius, float)
+    if tight:
+        return taut(radius)
+    wide = np.maximum.reduce([np.roll(radius, k) for k in (-1, 0, 1)])
+    return np.convolve(np.concatenate([wide[-2:], wide, wide[:2]]), np.ones(5) / 5, 'valid')
+
+
+def waistband(build, centre, waist, over, bow=True, tight=False):
     """Add the apron's waistband round the waist over `over` ((vertices, faces): what is worn and the apron's sheets),
-    its ties knotted behind in a bow with their ends hanging (the reference's back view). Returns the knot's middle."""
+    its ties knotted behind in a bow with their ends hanging (the reference's back view), drawn `tight` or not (`banded`).
+    Returns the knot's middle."""
     count = WAISTBAND[3]
     angle = np.arange(count) * 2 * np.pi / count
     ways = np.stack([np.sin(angle), np.cos(angle), np.zeros(count)], axis=1)  # 0 the front (+y), +x the wearer's right
@@ -391,8 +422,7 @@ def waistband(build, centre, waist, over, bow=True):
              for z in waist + np.linspace(-WAISTBAND[0] / 2 - 0.004, WAISTBAND[0] / 2 + 0.004, 7)]
     radius = np.nanmax(np.stack(reads), axis=0)
     radius = np.where(np.isfinite(radius), radius, np.nanmax(radius))
-    radius = np.maximum.reduce([np.roll(radius, k) for k in (-1, 0, 1)])
-    radius = np.convolve(np.concatenate([radius[-2:], radius, radius[:2]]), np.ones(5) / 5, 'valid') + WAISTBAND[2]
+    radius = banded(radius, tight) + WAISTBAND[2]
     path = centre + radius[:, None] * ways + np.array([0.0, 0.0, waist - centre[2]])
     pivot = np.array([centre[0], centre[1], waist])
     _swept(build, path, pivot, 'band', WAISTBAND[0], WAISTBAND[1], closed=True)

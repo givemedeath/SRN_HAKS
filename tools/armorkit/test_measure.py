@@ -1,4 +1,5 @@
 """The frozen seam contract and head envelopes still describe the published bodies, heads and animation."""
+import copy
 import json
 import unittest
 from pathlib import Path
@@ -28,6 +29,29 @@ class BeyondTests(unittest.TestCase):
         turned = np.concatenate([sleeve[1][:, ::-1], fold[1] + len(sleeve[0])])  # the sleeve turned in, the fold out
         self.assertAlmostEqual(float(measure.beyond(point, start, axis, v, turned, facing=True)[0][0]), 0.02, places=3)  # the client draws the fold alone
         self.assertTrue(np.isnan(measure.beyond(point, start, axis, v, turned[:len(sleeve[1])], facing=True)[0][0]))  # nothing drawn over it
+
+
+class MeasuredBodyTests(unittest.TestCase):
+    def test_the_published_bodies_are_the_ones_the_contract_was_measured_on(self):
+        contract = seams.load_contract()
+        for body in registry.BODIES:
+            with self.subTest(body=body):
+                measure.require_measured(BODY_PACK, body, contract)
+
+    def test_a_body_changed_since_or_never_measured_is_refused(self):
+        contract = copy.deepcopy(seams.load_contract())
+        recorded = contract['source']['bodies']
+        name = next(key for key in recorded['pmh2'] if 'chest' in key)
+        recorded['pmh2'][name] = '0' * 64  # a chest rebuilt after the measurement
+        with self.assertRaisesRegex(ValueError, name):
+            measure.require_measured(BODY_PACK, 'pmh2', contract)
+        missing = recorded['pmo2'].pop(next(key for key in recorded['pmo2'] if 'chest' in key))  # a part it never saw
+        self.assertTrue(missing)
+        with self.assertRaisesRegex(ValueError, 'pmo2_chest'):
+            measure.require_measured(BODY_PACK, 'pmo2', contract)
+        del recorded['pfg2']
+        with self.assertRaisesRegex(ValueError, 'not measured on pfg2'):
+            measure.require_measured(BODY_PACK, 'pfg2', contract)
 
 
 class SeatTests(unittest.TestCase):

@@ -8283,6 +8283,748 @@
    "added": "2026-12-22",
    "blueprint": "ek_bk_dntermin",
    "category": 214
+  },
+  {
+   "row": 23324,
+   "model": "ek_bk_csengine",
+   "label": "[envkit]Chop Shop, Engine Hoist",
+   "pack": "srn_envprop",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/machines-game.json",
+   "provenance": "Machines, vehicles and medical equipment through Meshy (`srn_envprop`, `srn_2da`; 2026-12-22)",
+   "added": "2026-12-22",
+   "blueprint": "ek_bk_csengine",
+   "category": 218
+  },
+  {
+   "row": 23325,
+   "model": "ek_bk_csstripp",
+   "label": "[envkit]Chop Shop, Stripped Car",
+   "pack": "srn_envprop",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/machines-game.json",
+   "provenance": "Machines, vehicles and medical equipment through Meshy (`srn_envprop`, `srn_2da`; 2026-12-22)",
+   "added": "2026-12-22",
+   "blueprint": "ek_bk_csstripp",
+   "category": 212
+  },
+  {
+   "row": 23326,
+   "model": "ek_bk_dwtrauma",
+   "label": "[envkit]DocWagon Station, Trauma Cart",
+   "pack": "srn_envprop",
+   "lights": {
+    "lit": "ek_bk_dwtrauma",
+    "out": "ek_bk_dwtrauma_o",
+    "glow": "ek_bk_dwtrauma_i"
+   },
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/machines-game.json",
+   "provenance": "Machines, vehicles and medical equipment through Meshy (`srn_envprop`, `srn_2da`; 2026-12-22)",
+   "added": "2026-12-22",
+   "blueprint": "ek_bk_dwtrauma",
+   "category": 218
+  },
+  {
+   "row": 23327,
+   "model": "ek_bk_hctreatm",
+   "label": "[envkit]Hargreaves Clinic, Treatment Chair",
+   "pack": "srn_envprop",
+   "lights": {
+    "lit": "ek_bk_hctreatm",
+    "out": "ek_bk_hctreatm_o",
+    "glow": "ek_bk_hctreatm_i"
+   },
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/machines-game.json",
+   "provenance": "Machines, vehicles and medical equipment through Meshy (`srn_envprop`, `srn_2da`; 2026-12-22)",
+   "added": "2026-12-22",
+   "blueprint": "ek_bk_hctreatm",
+   "category": 218
+  },
+  {
+   "row": 23328,
+   "model": "ek_bk_hcwheelc",
+   "label": "[envkit]Hargreaves Clinic, Wheelchair",
+   "pack": "srn_envprop",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/machines-game.json",
+   "provenance": "Machines, vehicles and medical equipment through Meshy (`srn_envprop`, `srn_2da`; 2026-12-22)",
+   "added": "2026-12-22",
+   "blueprint": "ek_bk_hcwheelc",
+   "category": 218
+  },
+  {
+   "row": 23329,
+   "model": "ek_bk_mfworkdr",
+   "label": "[envkit]Mesametric Facility, Work Drone",
+   "pack": "srn_envprop",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/machines-game.json",
+   "provenance": "Machines, vehicles and medical equipment through Meshy (`srn_envprop`, `srn_2da`; 2026-12-22)",
+   "added": "2026-12-22",
+   "blueprint": "ek_bk_mfworkdr",
+   "category": 212
+  },
+  {
+   "row": 23330,
+   "model": "ek_bk_mfutilit",
+   "label": "[envkit]Mesametric Facility, Utility Truck",
+   "pack": "srn_envprop",
+   "lights": {
+    "lit": "ek_bk_mfutilit",
+    "out": "ek_bk_mfutilit_o",
+    "glow": "ek_bk_mfutilit_i"
+   },
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/machines-game.json",
+   "provenance": "Machines, vehicles and medical equipment through Meshy (`srn_envprop`, `srn_2da`; 2026-12-22)",
+   "added": "2026-12-22",
+   "blueprint": "ek_bk_mfutilit",
+   "category": 212
+  },
+  {
+   "row": 23331,
+   "model": "ek_bk_thservic",
+   "label": "[envkit]T-Bird Hangar, Service Tug",
+   "pack": "srn_envprop",
+   "lights": {
+    "lit": "ek_bk_thservic",
+    "out": "ek_bk_thservic_o",
+    "glow": "ek_bk_thservic_i"
+   },
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/machines-game.json",
+   "provenance": "Machines, vehicles and medical equipment through Meshy (`srn_envprop`, `srn_2da`; 2026-12-22)",
+   "added": "2026-12-22",
+   "blueprint": "ek_bk_thservic",
+   "category": 212
+  },
+  {
+   "row": 23332,
+   "model": "ek_bk_mlrobota",
+   "label": "[envkit]Mitsuhama Lab, Robot Arm",
+   "pack": "srn_envprop",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/machines-game.json",
+   "provenance": "Machines, vehicles and medical equipment through Meshy (`srn_envprop`, `srn_2da`; 2026-12-22)",
+   "added": "2026-12-22",
+   "blueprint": "ek_bk_mlrobota",
+   "category": 214
+  },
+  {
+   "row": 23333,
+   "model": "ek_bk_ocsecuri",
+   "label": "[envkit]Olympics Complex, Security Drone",
+   "pack": "srn_envprop",
+   "lights": {
+    "lit": "ek_bk_ocsecuri",
+    "out": "ek_bk_ocsecuri_o",
+    "glow": "ek_bk_ocsecuri_i"
+   },
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/machines-game.json",
+   "provenance": "Machines, vehicles and medical equipment through Meshy (`srn_envprop`, `srn_2da`; 2026-12-22)",
+   "added": "2026-12-22",
+   "blueprint": "ek_bk_ocsecuri",
+   "category": 214
+  },
+  {
+   "row": 23334,
+   "model": "ek_bk_ecexambe",
+   "label": "[envkit]Evo Clinic, Exam Bed",
+   "pack": "srn_envprop",
+   "lights": {
+    "lit": "ek_bk_ecexambe",
+    "out": "ek_bk_ecexambe_o",
+    "glow": "ek_bk_ecexambe_i"
+   },
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/machines-game.json",
+   "provenance": "Machines, vehicles and medical equipment through Meshy (`srn_envprop`, `srn_2da`; 2026-12-22)",
+   "added": "2026-12-22",
+   "blueprint": "ek_bk_ecexambe",
+   "category": 218
+  },
+  {
+   "row": 23335,
+   "model": "ek_bk_cistatue",
+   "label": "[envkit]Casquilho Imports, Stone Idol",
+   "pack": "srn_envprop",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/machines-game.json",
+   "provenance": "Machines, vehicles and medical equipment through Meshy (`srn_envprop`, `srn_2da`; 2026-12-22)",
+   "added": "2026-12-22",
+   "blueprint": "ek_bk_cistatue",
+   "category": 218
+  },
+  {
+   "row": 23336,
+   "model": "ek_bk_gwarcane",
+   "label": "[envkit]Ghostwalker Compound, Arcane Lectern",
+   "pack": "srn_envprop",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/machines-game.json",
+   "provenance": "Machines, vehicles and medical equipment through Meshy (`srn_envprop`, `srn_2da`; 2026-12-22)",
+   "added": "2026-12-22",
+   "blueprint": "ek_bk_gwarcane",
+   "category": 218
+  },
+  {
+   "row": 23337,
+   "model": "ek_bk_acruined",
+   "label": "[envkit]Aztechnology Compound, Ruined Sign",
+   "pack": "srn_envprop",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/machines-game.json",
+   "provenance": "Machines, vehicles and medical equipment through Meshy (`srn_envprop`, `srn_2da`; 2026-12-22)",
+   "added": "2026-12-22",
+   "blueprint": "ek_bk_acruined",
+   "category": 217
+  },
+  {
+   "row": 23338,
+   "model": "ek_bk_rncommsa",
+   "label": "[envkit]Renraku Node, Comms Array",
+   "pack": "srn_envprop",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/machines-game.json",
+   "provenance": "Machines, vehicles and medical equipment through Meshy (`srn_envprop`, `srn_2da`; 2026-12-22)",
+   "added": "2026-12-22",
+   "blueprint": "ek_bk_rncommsa",
+   "category": 215
+  },
+  {
+   "row": 23339,
+   "model": "ek_bk_apmedsca",
+   "label": "[envkit]Apex Plasmids, Medical Scanner",
+   "pack": "srn_envprop",
+   "lights": {
+    "lit": "ek_bk_apmedsca",
+    "out": "ek_bk_apmedsca_o",
+    "glow": "ek_bk_apmedsca_i"
+   },
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/machines-game.json",
+   "provenance": "Machines, vehicles and medical equipment through Meshy (`srn_envprop`, `srn_2da`; 2026-12-22)",
+   "added": "2026-12-22",
+   "blueprint": "ek_bk_apmedsca",
+   "category": 218
+  },
+  {
+   "row": 23340,
+   "model": "ek_bk_habeacon",
+   "label": "[envkit]Hub Access, Warning Beacon",
+   "pack": "srn_envprop",
+   "lights": {
+    "lit": "ek_bk_habeacon",
+    "out": "ek_bk_habeacon_o",
+    "glow": "ek_bk_habeacon_i"
+   },
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/blocks-game.json",
+   "provenance": "Arches, neon and cyberware tubes built in code (`srn_envprop`, `srn_2da`; 2026-12-22)",
+   "added": "2026-12-22",
+   "blueprint": "ek_bk_habeacon",
+   "category": 209
+  },
+  {
+   "row": 23341,
+   "model": "ek_bk_pldrumta",
+   "label": "[envkit]Penrose Library, Drum Table",
+   "pack": "srn_envprop",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/blocks-game.json",
+   "provenance": "Arches, neon and cyberware tubes built in code (`srn_envprop`, `srn_2da`; 2026-12-22)",
+   "added": "2026-12-22",
+   "blueprint": "ek_bk_pldrumta",
+   "category": 218
+  },
+  {
+   "row": 23342,
+   "model": "ek_bk_dnpressu",
+   "label": "[envkit]Denver Nexus, Pressure Tank",
+   "pack": "srn_envprop",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/blocks-game.json",
+   "provenance": "Arches, neon and cyberware tubes built in code (`srn_envprop`, `srn_2da`; 2026-12-22)",
+   "added": "2026-12-22",
+   "blueprint": "ek_bk_dnpressu",
+   "category": 215
+  },
+  {
+   "row": 23343,
+   "model": "ek_bk_dfvase",
+   "label": "[envkit]Draco Foundation, Vase",
+   "pack": "srn_envprop",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/blocks-game.json",
+   "provenance": "Arches, neon and cyberware tubes built in code (`srn_envprop`, `srn_2da`; 2026-12-22)",
+   "added": "2026-12-22",
+   "blueprint": "ek_bk_dfvase",
+   "category": 218
+  },
+  {
+   "row": 23344,
+   "model": "ek_bk_cvstanch",
+   "label": "[envkit]Chavez Casino, Velvet Stanchions",
+   "pack": "srn_envprop",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/blocks-game.json",
+   "provenance": "Arches, neon and cyberware tubes built in code (`srn_envprop`, `srn_2da`; 2026-12-22)",
+   "added": "2026-12-22",
+   "blueprint": "ek_bk_cvstanch",
+   "category": 211
+  },
+  {
+   "row": 23345,
+   "model": "ek_bk_sdcytube",
+   "label": "[envkit]Street Doc, Cyberware Tubes",
+   "pack": "srn_envprop",
+   "lights": {
+    "lit": "ek_bk_sdcytube",
+    "out": "ek_bk_sdcytube_o",
+    "glow": "ek_bk_sdcytube_i"
+   },
+   "cast": "ek_bk_sdcytube_l0",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/blocks-game.json",
+   "provenance": "Arches, neon and cyberware tubes built in code (`srn_envprop`, `srn_2da`; 2026-12-22)",
+   "added": "2026-12-22",
+   "blueprint": "ek_bk_sdcytube",
+   "category": 218
+  },
+  {
+   "row": 23346,
+   "model": "ek_bk_westreet",
+   "label": "[envkit]Weekday Eclipse, Street Light",
+   "pack": "srn_envprop",
+   "lights": {
+    "lit": "ek_bk_westreet",
+    "out": "ek_bk_westreet_o",
+    "glow": "ek_bk_westreet_i"
+   },
+   "cast": "ek_bk_westreet_l0",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/blocks-game.json",
+   "provenance": "Arches, neon and cyberware tubes built in code (`srn_envprop`, `srn_2da`; 2026-12-22)",
+   "added": "2026-12-22",
+   "blueprint": "ek_bk_westreet",
+   "category": 209
+  },
+  {
+   "row": 23347,
+   "model": "ek_bk_cvamuse",
+   "label": "[envkit]Chavez Casino, Amusement Arch",
+   "pack": "srn_envprop",
+   "lights": {
+    "lit": "ek_bk_cvamuse",
+    "out": "ek_bk_cvamuse_o",
+    "glow": "ek_bk_cvamuse_i"
+   },
+   "cast": "ek_bk_cvamuse_l0",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/blocks-game.json",
+   "provenance": "Arches, neon and cyberware tubes built in code (`srn_envprop`, `srn_2da`; 2026-12-22)",
+   "added": "2026-12-22",
+   "blueprint": "ek_bk_cvamuse",
+   "category": 217
+  },
+  {
+   "row": 23348,
+   "model": "ek_bk_dfstonea",
+   "label": "[envkit]Draco Foundation, Stone Arch",
+   "pack": "srn_envprop",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/blocks-game.json",
+   "provenance": "Arches, neon and cyberware tubes built in code (`srn_envprop`, `srn_2da`; 2026-12-22)",
+   "added": "2026-12-22",
+   "blueprint": "ek_bk_dfstonea",
+   "category": 217
+  },
+  {
+   "row": 23349,
+   "model": "ek_bk_hsholopo",
+   "label": "[envkit]Horizon Studio, Holo Podium",
+   "pack": "srn_envprop",
+   "lights": {
+    "lit": "ek_bk_hsholopo",
+    "out": "ek_bk_hsholopo_o",
+    "glow": "ek_bk_hsholopo_i"
+   },
+   "cast": "ek_bk_hsholopo_l0",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/blocks-game.json",
+   "provenance": "Arches, neon and cyberware tubes built in code (`srn_envprop`, `srn_2da`; 2026-12-22)",
+   "added": "2026-12-22",
+   "blueprint": "ek_bk_hsholopo",
+   "category": 208
+  },
+  {
+   "row": 23350,
+   "model": "ek_bk_cvneonpy",
+   "label": "[envkit]Chavez Casino, Neon Pylon",
+   "pack": "srn_envprop",
+   "lights": {
+    "lit": "ek_bk_cvneonpy",
+    "out": "ek_bk_cvneonpy_o",
+    "glow": "ek_bk_cvneonpy_i"
+   },
+   "cast": "ek_bk_cvneonpy_l0",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/blocks-game.json",
+   "provenance": "Arches, neon and cyberware tubes built in code (`srn_envprop`, `srn_2da`; 2026-12-22)",
+   "added": "2026-12-22",
+   "blueprint": "ek_bk_cvneonpy",
+   "category": 208
+  },
+  {
+   "row": 23351,
+   "model": "ek_bk_fcdocume",
+   "label": "[envkit]Focused Consulting, Document Cart",
+   "pack": "srn_envprop",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/blocks-game.json",
+   "provenance": "Arches, neon and cyberware tubes built in code (`srn_envprop`, `srn_2da`; 2026-12-22)",
+   "added": "2026-12-22",
+   "blueprint": "ek_bk_fcdocume",
+   "category": 218
+  },
+  {
+   "row": 23352,
+   "model": "ek_bk_dntapedr",
+   "label": "[envkit]Denver Nexus, Tape Drive",
+   "pack": "srn_envprop",
+   "lights": {
+    "lit": "ek_bk_dntapedr",
+    "out": "ek_bk_dntapedr_o",
+    "glow": "ek_bk_dntapedr_i"
+   },
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/blocks-game.json",
+   "provenance": "Arches, neon and cyberware tubes built in code (`srn_envprop`, `srn_2da`; 2026-12-22)",
+   "added": "2026-12-22",
+   "blueprint": "ek_bk_dntapedr",
+   "category": 214
+  },
+  {
+   "row": 23353,
+   "model": "ek_bk_wrpipema",
+   "label": "[envkit]Water Reclamation, Pipe Manifold",
+   "pack": "srn_envprop",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/blocks-game.json",
+   "provenance": "Arches, neon and cyberware tubes built in code (`srn_envprop`, `srn_2da`; 2026-12-22)",
+   "added": "2026-12-22",
+   "blueprint": "ek_bk_wrpipema",
+   "category": 215
+  },
+  {
+   "row": 23354,
+   "model": "ek_bk_sttunnel",
+   "label": "[envkit]Smuggling Tunnel, Tunnel Wall",
+   "pack": "srn_envprop",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/blocks-game.json",
+   "provenance": "Arches, neon and cyberware tubes built in code (`srn_envprop`, `srn_2da`; 2026-12-22)",
+   "added": "2026-12-22",
+   "blueprint": "ek_bk_sttunnel",
+   "category": 217
+  },
+  {
+   "row": 23355,
+   "model": "ek_bk_wedjcons",
+   "label": "[envkit]Weekday Eclipse, DJ Console",
+   "pack": "srn_envprop",
+   "lights": {
+    "lit": "ek_bk_wedjcons",
+    "out": "ek_bk_wedjcons_o",
+    "glow": "ek_bk_wedjcons_i"
+   },
+   "cast": "ek_bk_wedjcons_l0",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/blocks-game.json",
+   "provenance": "Arches, neon and cyberware tubes built in code (`srn_envprop`, `srn_2da`; 2026-12-22)",
+   "added": "2026-12-22",
+   "blueprint": "ek_bk_wedjcons",
+   "category": 214
+  },
+  {
+   "row": 23356,
+   "model": "ek_bk_ggsign",
+   "label": "[envkit]GridGuide Center, Highway Sign",
+   "pack": "srn_envprop",
+   "lights": {
+    "lit": "ek_bk_ggsign",
+    "out": "ek_bk_ggsign_o",
+    "glow": "ek_bk_ggsign_i"
+   },
+   "cast": "ek_bk_ggsign_l0",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/blocks-game.json",
+   "provenance": "Gates, canopies, control walls and signs built in code (`srn_envprop`, `srn_2da`; 2026-12-23)",
+   "added": "2026-12-22",
+   "blueprint": "ek_bk_ggsign",
+   "category": 208
+  },
+  {
+   "row": 23357,
+   "model": "ek_bk_csvlift",
+   "label": "[envkit]Chop Shop, Vehicle Lift",
+   "pack": "srn_envprop",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/blocks-game.json",
+   "provenance": "Gates, canopies, control walls and signs built in code (`srn_envprop`, `srn_2da`; 2026-12-23)",
+   "added": "2026-12-22",
+   "blueprint": "ek_bk_csvlift",
+   "category": 218
+  },
+  {
+   "row": 23358,
+   "model": "ek_bk_rtgcanop",
+   "label": "[envkit]RTG Station, Platform Canopy",
+   "pack": "srn_envprop",
+   "lights": {
+    "lit": "ek_bk_rtgcanop",
+    "out": "ek_bk_rtgcanop_o",
+    "glow": "ek_bk_rtgcanop_i"
+   },
+   "cast": "ek_bk_rtgcanop_l0",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/blocks-game.json",
+   "provenance": "Gates, canopies, control walls and signs built in code (`srn_envprop`, `srn_2da`; 2026-12-23)",
+   "added": "2026-12-22",
+   "blueprint": "ek_bk_rtgcanop",
+   "category": 217
+  },
+  {
+   "row": 23359,
+   "model": "ek_bk_pccsolar",
+   "label": "[envkit]PCC Customs, Solar Canopy",
+   "pack": "srn_envprop",
+   "lights": {
+    "lit": "ek_bk_pccsolar",
+    "out": "ek_bk_pccsolar_o",
+    "glow": "ek_bk_pccsolar_i"
+   },
+   "cast": "ek_bk_pccsolar_l0",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/blocks-game.json",
+   "provenance": "Gates, canopies, control walls and signs built in code (`srn_envprop`, `srn_2da`; 2026-12-23)",
+   "added": "2026-12-22",
+   "blueprint": "ek_bk_pccsolar",
+   "category": 217
+  },
+  {
+   "row": 23360,
+   "model": "ek_bk_casturns",
+   "label": "[envkit]CAS Checkpoint, Turnstiles",
+   "pack": "srn_envprop",
+   "lights": {
+    "lit": "ek_bk_casturns",
+    "out": "ek_bk_casturns_o",
+    "glow": "ek_bk_casturns_i"
+   },
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/blocks-game.json",
+   "provenance": "Gates, canopies, control walls and signs built in code (`srn_envprop`, `srn_2da`; 2026-12-23)",
+   "added": "2026-12-22",
+   "blueprint": "ek_bk_casturns",
+   "category": 210
+  },
+  {
+   "row": 23361,
+   "model": "ek_bk_plcarrel",
+   "label": "[envkit]Penrose Library, Study Carrels",
+   "pack": "srn_envprop",
+   "lights": {
+    "lit": "ek_bk_plcarrel",
+    "out": "ek_bk_plcarrel_o",
+    "glow": "ek_bk_plcarrel_i"
+   },
+   "cast": "ek_bk_plcarrel_l0",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/blocks-game.json",
+   "provenance": "Gates, canopies, control walls and signs built in code (`srn_envprop`, `srn_2da`; 2026-12-23)",
+   "added": "2026-12-22",
+   "blueprint": "ek_bk_plcarrel",
+   "category": 218
+  },
+  {
+   "row": 23362,
+   "model": "ek_bk_plbookca",
+   "label": "[envkit]Penrose Library, Book Cart",
+   "pack": "srn_envprop",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/blocks-game.json",
+   "provenance": "Gates, canopies, control walls and signs built in code (`srn_envprop`, `srn_2da`; 2026-12-23)",
+   "added": "2026-12-22",
+   "blueprint": "ek_bk_plbookca",
+   "category": 218
+  },
+  {
+   "row": 23363,
+   "model": "ek_bk_casxray",
+   "label": "[envkit]CAS Checkpoint, Cargo X-Ray Gate",
+   "pack": "srn_envprop",
+   "lights": {
+    "lit": "ek_bk_casxray",
+    "out": "ek_bk_casxray_o",
+    "glow": "ek_bk_casxray_i"
+   },
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/blocks-game.json",
+   "provenance": "Gates, canopies, control walls and signs built in code (`srn_envprop`, `srn_2da`; 2026-12-23)",
+   "added": "2026-12-22",
+   "blueprint": "ek_bk_casxray",
+   "category": 210
+  },
+  {
+   "row": 23364,
+   "model": "ek_bk_nadesk",
+   "label": "[envkit]NABS Studio, Anchor Desk",
+   "pack": "srn_envprop",
+   "lights": {
+    "lit": "ek_bk_nadesk",
+    "out": "ek_bk_nadesk_o",
+    "glow": "ek_bk_nadesk_i"
+   },
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/blocks-game.json",
+   "provenance": "Gates, canopies, control walls and signs built in code (`srn_envprop`, `srn_2da`; 2026-12-23)",
+   "added": "2026-12-22",
+   "blueprint": "ek_bk_nadesk",
+   "category": 218
+  },
+  {
+   "row": 23365,
+   "model": "ek_bk_navideo",
+   "label": "[envkit]NABS Studio, Video Wall",
+   "pack": "srn_envprop",
+   "lights": {
+    "lit": "ek_bk_navideo",
+    "out": "ek_bk_navideo_o",
+    "glow": "ek_bk_navideo_i"
+   },
+   "cast": "ek_bk_navideo_l0",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/blocks-game.json",
+   "provenance": "Gates, canopies, control walls and signs built in code (`srn_envprop`, `srn_2da`; 2026-12-23)",
+   "added": "2026-12-22",
+   "blueprint": "ek_bk_navideo",
+   "category": 208
+  },
+  {
+   "row": 23366,
+   "model": "ek_bk_ggwall",
+   "label": "[envkit]GridGuide Center, Traffic Control Wall",
+   "pack": "srn_envprop",
+   "lights": {
+    "lit": "ek_bk_ggwall",
+    "out": "ek_bk_ggwall_o",
+    "glow": "ek_bk_ggwall_i"
+   },
+   "cast": "ek_bk_ggwall_l0",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/blocks-game.json",
+   "provenance": "Gates, canopies, control walls and signs built in code (`srn_envprop`, `srn_2da`; 2026-12-23)",
+   "added": "2026-12-22",
+   "blueprint": "ek_bk_ggwall",
+   "category": 208
+  },
+  {
+   "row": 23367,
+   "model": "ek_bk_tbstairs",
+   "label": "[envkit]T-Bird Hangar, Boarding Stairs",
+   "pack": "srn_envprop",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/blocks-game.json",
+   "provenance": "Gates, canopies, control walls and signs built in code (`srn_envprop`, `srn_2da`; 2026-12-23)",
+   "added": "2026-12-22",
+   "blueprint": "ek_bk_tbstairs",
+   "category": 212
+  },
+  {
+   "row": 23368,
+   "model": "ek_bk_cvcage",
+   "label": "[envkit]Chavez Casino, Cashier Cage",
+   "pack": "srn_envprop",
+   "lights": {
+    "lit": "ek_bk_cvcage",
+    "out": "ek_bk_cvcage_o",
+    "glow": "ek_bk_cvcage_i"
+   },
+   "cast": "ek_bk_cvcage_l0",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/blocks-game.json",
+   "provenance": "Gates, canopies, control walls and signs built in code (`srn_envprop`, `srn_2da`; 2026-12-23)",
+   "added": "2026-12-22",
+   "blueprint": "ek_bk_cvcage",
+   "category": 218
+  },
+  {
+   "row": 23369,
+   "model": "ek_bk_cvsign",
+   "label": "[envkit]Chavez Casino, Casino Sign",
+   "pack": "srn_envprop",
+   "lights": {
+    "lit": "ek_bk_cvsign",
+    "out": "ek_bk_cvsign_o",
+    "glow": "ek_bk_cvsign_i"
+   },
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/blocks-game.json",
+   "provenance": "Gates, canopies, control walls and signs built in code (`srn_envprop`, `srn_2da`; 2026-12-23)",
+   "added": "2026-12-22",
+   "blueprint": "ek_bk_cvsign",
+   "category": 208
+  },
+  {
+   "row": 23370,
+   "model": "ek_bk_wesign",
+   "label": "[envkit]Weekday Eclipse, Neon Wall Sign",
+   "pack": "srn_envprop",
+   "lights": {
+    "lit": "ek_bk_wesign",
+    "out": "ek_bk_wesign_o",
+    "glow": "ek_bk_wesign_i"
+   },
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/blocks-game.json",
+   "provenance": "Gates, canopies, control walls and signs built in code (`srn_envprop`, `srn_2da`; 2026-12-23)",
+   "added": "2026-12-22",
+   "blueprint": "ek_bk_wesign",
+   "category": 208
+  },
+  {
+   "row": 23371,
+   "model": "ek_bk_calamp",
+   "label": "[envkit]Centennial Airport, Apron Lamp",
+   "pack": "srn_envprop",
+   "lights": {
+    "lit": "ek_bk_calamp",
+    "out": "ek_bk_calamp_o",
+    "glow": "ek_bk_calamp_i"
+   },
+   "cast": "ek_bk_calamp_l0",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/blocks-game.json",
+   "provenance": "Gates, canopies, control walls and signs built in code (`srn_envprop`, `srn_2da`; 2026-12-23)",
+   "added": "2026-12-22",
+   "blueprint": "ek_bk_calamp",
+   "category": 209
+  },
+  {
+   "row": 23372,
+   "model": "ek_bk_wrcatwal",
+   "label": "[envkit]Water Reclamation, Catwalk Segment",
+   "pack": "srn_envprop",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/blocks-game.json",
+   "provenance": "Gates, canopies, control walls and signs built in code (`srn_envprop`, `srn_2da`; 2026-12-23)",
+   "added": "2026-12-22",
+   "blueprint": "ek_bk_wrcatwal",
+   "category": 217
   }
  ],
  "tileGroups": [

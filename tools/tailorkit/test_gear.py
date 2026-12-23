@@ -249,7 +249,7 @@ class TautTest(unittest.TestCase):
         turn = np.arctan2(rel[:, 0], rel[:, 1])
         ridged = vertices.copy()
         ridged[np.abs(turn) < np.radians(6), :2] += rel[np.abs(turn) < np.radians(6)] / before[np.abs(turn) < np.radians(6), None] * 0.010
-        drawn = tailor.taut(ridged, np.array([0.1, 0.0, 1.0]), np.array([0.1, 0.0, 0.5]))
+        drawn = tailor.taut_leg(ridged, np.array([0.1, 0.0, 1.0]), np.array([0.1, 0.0, 0.5]))
         np.testing.assert_allclose(drawn[:, 2], ridged[:, 2], atol=1e-9)
         after = np.linalg.norm(drawn[:, :2] - np.array([0.1, 0.0]), axis=1)
         given = np.linalg.norm(ridged[:, :2] - np.array([0.1, 0.0]), axis=1)

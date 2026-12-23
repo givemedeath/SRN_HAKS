@@ -10,7 +10,7 @@
     "projectileTarget": "sling (SR_NWN decisions D376-D378)"
   },
   "authorities": {
-    "docs/items/approved-weapons-v1.json": "8f4c7846c1a4309ff16eb021aa32ecb30e1555827683530de134de4ed2be1ba9",
+    "docs/items/approved-weapons-v1.json": "be45f0a1a33f13dddaa2749f334508773d99c0cbc1da5ef7be0f51ed10c00614",
     "docs/items/approved-weapon-waves-release-validation.json": "2c4f1a9e8a48c4cd52f0fa72b6a5d4ffd7c27be5c276746e6d7f63ae2dfd0a77",
     "docs/items/firearm-grip-standard-v1.json": "e9fb2841225d3903fa01d4017875d2ddc87bac100a56be67ca54ced37ef79cd2",
     "docs/items/weapon-grip-standard-v1.json": "8d30d19ec7beb24ffc91946f1462148bce729becb391703815dcdc4b6a52f988",
@@ -13006,8 +13006,8 @@
       "resRef": "sr65882fcd_018",
       "type": "tga",
       "resourceType": 3,
-      "bytes": 16777260,
-      "sha256": "836dba64025e78b3b72ac520f539b9d739ad2f16d2f028fb48e092697ffd6ebb",
+      "bytes": 4194348,
+      "sha256": "9ca6c968ea7460524385477658150c99446802a7ef3d0f3c4d52d221cbc3157b",
       "pack": "srn_weapon",
       "item": "sr4-defiance-t-250-65882fcd83",
       "publicationSha256Match": true,

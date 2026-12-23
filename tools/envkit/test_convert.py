@@ -1004,6 +1004,24 @@ class ConvertTests(unittest.TestCase):
         left = convert.relaid(np.vstack([grid, wall]), np.vstack([normals, np.tile([1.0, 0, 0], (3, 1))]), spots, np.vstack([faces, [[49, 50, 51]]]))
         self.assertEqual((left[4], [(one['m2'], one['share']) for one in left[5]]), ([], [(0.5, 0.0)]))
 
+    def test_a_built_dish_is_a_closed_bowl_open_the_way_it_faces(self):
+        facing = np.array([0.0, 3.0, 4.0]) / 5; points, normals, faces = convert.bowl([1, 2, 3], (facing * 2).tolist(), 1.5, 0.6)
+        away = points - [1, 2, 3]; up = away @ facing; out = np.linalg.norm(away - up[:, None] * facing, axis=1)
+        self.assertAlmostEqual(out.max(), 1.5); self.assertAlmostEqual(up.max(), 0.6); self.assertAlmostEqual(up.min(), -convert.DISH)
+        self.assertLess(np.minimum(np.abs(up - 0.6 * (out / 1.5) ** 2), np.abs(up + convert.DISH - 0.6 * (out / 1.5) ** 2)).max(), 1e-9)  # a parabola, front and back
+        flat = np.cross(points[faces[:, 1]] - points[faces[:, 0]], points[faces[:, 2]] - points[faces[:, 0]])
+        self.assertTrue(((flat * normals[faces].sum(axis=1)).sum(axis=1) > 0).all())  # every face is wound the way its corners look
+        spots = np.unique(np.round(points, 6), axis=0, return_inverse=True)[1].ravel()[faces]
+        self.assertTrue((np.unique(np.sort(spots[:, [0, 1, 1, 2, 2, 0]].reshape(-1, 2), axis=1), axis=0, return_counts=True)[1] == 2).all())  # no open edge
+        path = Path(tempfile.mkdtemp()) / 'dish.json'; dish = {'dish': [0, 0, 1], 'facing': [0, 1, 0], 'radius': 1.0, 'depth': 0.3, 'picture': [0, 0, 1]}
+        for changes, held in (({}, True), ({'facing': [0, 0, 0]}, False), ({'depth': 1.2}, False), ({'radius': 0}, False), ({'pitch': 1}, False)):
+            path.write_text(json.dumps({'models': {'ek_dish': {'source': 'x', 'height': 2, 'measuredAt': 2, 'built': [{**dish, **changes}]}}}), encoding='utf-8')
+            if held:
+                convert.load_models(path)
+            else:
+                with self.assertRaisesRegex(ValueError, 'built dish'):
+                    convert.load_models(path)
+
     def test_a_built_coil_of_barbed_wire_winds_round_its_axis(self):
         """A fence built after generation is topped with spiral barbed wire (user, 2026-11-17)."""
         points, normals, faces = convert.coil([0, 0, 3], [6, 0, 3], 0.25, 0.5)
@@ -1066,6 +1084,21 @@ class ConvertTests(unittest.TestCase):
             indented = '\n'.join('    ' + line if line.startswith(('node', '  ', 'endnode')) else line for line in bare.splitlines()) + '\n'
             again = convert.relit(indented, 'ek_x', {'colour': 1, 'at': [0, 0, 1]}); self.assertEqual(again.count('node light ek_x_l0'), 5); self.assertEqual(again.count('newanim'), 4)
             self.assertLess(again.index('node light ek_x_l0'), again.index('endmodelgeom ek_x'))
+
+    def test_a_round_case_has_one_tube_of_glass_seen_from_both_sides(self):
+        """The Street Doc's cyberware tubes (user, 2026-12-22: "3d objects inside glass tube cases")."""
+        tube, = convert.glazed([{'tube': [1.0, 2.0, 0.5, 1.5, 0.3]}]); points, drawn = tube['vertices'], tube['faces']; flats = convert.GLASS_ROUND
+        self.assertEqual((len(points), len(drawn)), (4 * (flats + 1), 4 * flats))
+        np.testing.assert_allclose(np.hypot(points[:, 0] - 1, points[:, 1] - 2), 0.3); np.testing.assert_allclose((points[:, 2].min(), points[:, 2].max()), (0.5, 1.5))
+        across = np.cross(points[drawn[:, 1]] - points[drawn[:, 0]], points[drawn[:, 2]] - points[drawn[:, 0]]); middle = points[drawn].mean(1) - [1, 2, 0]; out = (across[:, :2] * middle[:, :2]).sum(1)
+        self.assertTrue((out[:2 * flats] > 0).all() and (out[2 * flats:] < 0).all())  # the same flats once from outside and once from within
+        self.assertTrue(((across * tube['normals'][drawn[:, 0]]).sum(1) > 0).all())
+        path = Path(tempfile.mkdtemp()) / 'set.json'; model = {'source': 'a', 'height': 2.0, 'measuredAt': 2.0, 'placeable': {'label': 'Clinic, Tube', 'sound': 28}}
+        for wrong in ({'tube': [0, 0, 1.5, 0.5, 0.3]}, {'tube': [0, 0, 0.5, 1.5]}, {'tube': [0, 0, 0.5, 1.5, 0.3], 'corners': [[0, 1, 0], [1, 1, 0], [1, 1, 1]]}, {'part': 'nothing'}):
+            path.write_text(json.dumps({'models': {'ek_x': {**model, 'glass': [wrong]}}}), encoding='utf-8')
+            with self.subTest(wrong), self.assertRaisesRegex(ValueError, 'A pane of glass is'):
+                convert.load_models(path)
+        path.write_text(json.dumps({'models': {'ek_x': {**model, 'glass': [{'tube': [0, 0, 0.5, 1.5, 0.3]}]}}}), encoding='utf-8'); convert.load_models(path)
 
     def test_a_pane_of_glass_is_a_node_of_its_own_seen_from_both_sides(self):
         """The Chop Shop clinic's cyberware case (2026-11-14) came back with the bars of its glass front and no glass."""
@@ -1566,7 +1599,7 @@ class WalkUnderTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as scratch:
             path = Path(scratch) / 'set.json'; crane = {'source': 'meshy/x', 'height': 12.0, 'walkUnder': True, 'placeable': {'label': 'X', 'sound': 28}}
             path.write_text(json.dumps({'models': {'ek_x': crane}}), encoding='utf-8'); self.assertIs(convert.load_models(path)['ek_x']['walkUnder'], True)
-            for change in ({'walkUnder': False}, {'placeable': None}, {'underfoot': True}):
+            for change in ({'walkUnder': False}, {'placeable': None}, {'underfoot': True}, {'lift': 1.9}):  # a drone hung at 1.9 m shut the floor below it (review, 2026-12-22)
                 path.write_text(json.dumps({'models': {'ek_x': {key: value for key, value in {**crane, **change}.items() if value is not None}}}), encoding='utf-8')
                 with self.assertRaisesRegex(ValueError, 'walkUnder is true'):
                     convert.load_models(path)

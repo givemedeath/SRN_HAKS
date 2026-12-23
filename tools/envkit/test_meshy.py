@@ -27,7 +27,7 @@ def glb(path, triangle_counts):
 class FakeMeshy:
     """Stands in for the CLI: records every call, never spends."""
 
-    def __init__(self, status='SUCCEEDED', credits=15, triangle_counts=(9000,), answer=True):
+    def __init__(self, status='SUCCEEDED', credits=20, triangle_counts=(9000,), answer=True):
         self.calls = []; self.status = status; self.credits = credits; self.triangle_counts = triangle_counts; self.answer = answer
 
     def __call__(self, arguments, folder):
@@ -113,10 +113,10 @@ class MeshyTests(unittest.TestCase):
             meshy.building_arguments([self.image] * 5)
 
     def test_the_cap_counts_estimates_until_meshy_reports_and_refuses_the_call_that_would_pass_it(self):
-        run = FakeMeshy(credits=15)
+        run = FakeMeshy(credits=20)
         meshy.submit(self.ledger, 'a', 'vending', 'prop', meshy.prop_arguments(self.image, 6000), self.root / 'work', run=run)
         meshy.submit(self.ledger, 'b', 'shack', 'building', meshy.building_arguments([self.image]), self.root / 'work', run=run)
-        self.assertEqual(meshy.Ledger(self.ledger.path).committed(), 45)
+        self.assertEqual(meshy.Ledger(self.ledger.path).committed(), 50)
         before = len(run.calls)
         with self.assertRaisesRegex(ValueError, 'cap would be exceeded'):
             meshy.submit(self.ledger, 'c', 'atm', 'prop', meshy.prop_arguments(self.image, 5000), self.root / 'work', run=run)
@@ -157,8 +157,8 @@ class MeshyTests(unittest.TestCase):
             thread.start()
         for thread in threads:
             thread.join()
-        after = meshy.Ledger(self.ledger.path)  # a cap of 50 holds three props of 15, however the six calls fall
-        self.assertEqual((len(after.data['entries']), after.committed(), len(refused)), (3, 45, 3))
+        after = meshy.Ledger(self.ledger.path)  # a cap of 50 holds two props of 20, however the six calls fall
+        self.assertEqual((len(after.data['entries']), after.committed(), len(refused)), (2, 40, 4))
         self.assertTrue(all('cap would be exceeded' in message for message in refused))
         impatient = meshy.Ledger(self.ledger.path); impatient.PATIENCE = 0.1
         with locked(self.ledger.path):  # another call is in the middle of its change
@@ -169,7 +169,7 @@ class MeshyTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'uncertain'):
             meshy.submit(self.ledger, 'a', 'vending', 'prop', meshy.prop_arguments(self.image, 6000), self.root / 'work',
                          run=FakeMeshy(answer=False))
-        self.assertEqual((self.ledger.entry('a')['state'], self.ledger.committed()), ('uncertain', 15))
+        self.assertEqual((self.ledger.entry('a')['state'], self.ledger.committed()), ('uncertain', 20))
 
     def test_a_submission_meshy_refuses_gives_its_reservation_back(self):
         def full(arguments, folder):  # the plan's queue is full: Meshy answers, and creates nothing
