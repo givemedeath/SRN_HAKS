@@ -5,12 +5,6 @@ Use [the v1 reference](coat-baseline-v1.json) for speed comparisons. Both outfit
 over its compiled parts, so a puffer must use the rebuilt vendor and a blazer the rebuilt office worker.
 All 15 builds passed their gates on clean main `8d38c227eb2a2f876e26af3b78f38dce7e7dac8a`. No pack changed.
 
-**Superseded in part (2026-12-23).** The kit no longer makes v1's bytes: the R23 fitting corrections changed the vendor and
-the office worker (PR 298), and the street vendor's short sleeve now ends at 0.6 of the upper arm, not 0.45 (user,
-2026-12-23). The lock's `designs.street-vendor` is the design with the longer sleeve; its `resources` are still v1's until
-a baseline v2 is written with the republish of both outfits (user decision 2026-12-23: rebuild on all twenty bodies, show
-the changed outfits, publish and write v2 on the user's word).
-
 ## Reproduce or verify
 
 Work from the repository root. Use the bundled Python 3.12.14, shared `itemkit-python-v1` on `PYTHONPATH`,
