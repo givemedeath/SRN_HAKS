@@ -2,8 +2,8 @@
 
 Asked for on 2026-12-23 ("Let's try procedurally generating a new pistol with moving parts during firing animation").
 One pistol, the "Shrike" (working name, an original design), built from numbers in code, with a slide, barrel, hammer
-and trigger that move while it fires, and a spent case that is a real model. It is a private build. Nothing is
-published, and the look is not approved.
+and trigger that move while it fires, and a spent case that is a real model. The Shrike stays a private build. The
+second gun, the Hammerli 620S, is published in `srn_weapon` (see below).
 
 ## Result
 
@@ -29,8 +29,11 @@ After the Shrike's film the user wrote "that looks really good. Can you bring th
 reference image and capture another video?", then "pick an unfinished pistol from the catalog and match that visual".
 The brief had kept waiting catalogue designs out of the experiment; this lifts that for one design. The pick is the
 **Hammerli 620S** (`sr4-hammerli-620s-bc108e405c`): unmade, with a slide, and drawn exactly side-on. No geometry was
-submitted for it and the shared ledger is unchanged. It is a private build; its look is not approved and nothing is
-published.
+submitted for it and the shared ledger is unchanged.
+
+After its film the user wrote "approve the look, publish it to srn_weapon" (2026-12-23). It is published as
+`wbwsl_b_053` with the texture `srbc108e40_053`, the blueprint `srbc108e40_3` and the case model `srn_shell_pst`. The
+published model decodes line for line like the filmed one, apart from the texture's name.
 
 `tools/itemkit/procgun_traced.py` holds its outlines in the picture's own pixels, and **the picture itself is the
 texture**: each surface reads it at its own place, moved 2.4 mm inward where it turns away from the side. There is no
@@ -46,7 +49,7 @@ metal and wear.
   much above the picture. Other areas light it differently.
 - **Limits.** Both sides show the right side's details, mirrored. Top, front and back are not in the picture: the flat
   top is plain brushed steel and the ends carry the colour of the edge beside them. A picture drawn at an angle cannot
-  be used this way, and most of the unmade pistols look drawn at an angle (judged by eye from the wave 15 sheet).
+  be used this way.
 
 ## How it works
 
@@ -105,6 +108,35 @@ Grip against `colt-l36-approved-firearm-grip-v1`: midpoint thickness 33.98 mm (s
 - Two pistols: the right-hand gun is keyed. The left hand uses separate stand-in parts, which this experiment did not make.
 - Slowing a clip slows the parts and not the case: particles run on real time.
 
+## Recreating the published guns
+
+User, 2026-12-23: "We will replace all firearms creation using the new procgen process and will need to recreate all our
+existing published guns using it". Counted that day from `approved-weapons-v1.json`: 53 firearms, of which the Hammerli
+is done, so **52 to recreate**: 36 on the pistol base item (61) and 16 long guns on the crossbow base item (6). The two
+crossbows are not firearms and are left out.
+
+Their pictures, judged by eye on one sheet and not measured:
+
+- 48 are side-on or nearly so and can be traced. Some show a little of the muzzle face and need a check.
+- 3 are clearly drawn at an angle and need a side-on picture first: SA Retiarius, Ares S-III Super Squirt, Aztechnology
+  Striker.
+- The Colt L36 is not in the catalogue handoff; its picture has to be found or made. It also has two finishes.
+
+What does not exist yet:
+
+- **Replacing a published gun.** `publish.py` refuses a name that is already published. It needs a replace mode that
+  keeps the item, model, texture and blueprint names, so nothing in SR_NWN has to change, and records the old hashes.
+- **Long guns.** `procgun.model` writes only the pistol part and the pistol's clips. The base-6 guns use other part
+  names, a two-handed hold, other clips and another grip place.
+- **Parts other than a slide.** Revolvers need a turning cylinder and a hammer; submachine guns and rifles a bolt; pump
+  shotguns a fore-end. Tasers, needlers, the net gun and the launchers have to be looked at one by one.
+- **Cases for the other calibres.** `srn_shell_pst` is recorded as a shared effect, so other pistols can throw it, if
+  they package the shipped files. Rifle and shotgun cases have to be made.
+- **Several guns of one kind.** Each design is still its own outline table and shape code. Straight slide pistols are
+  alike enough to share the slide, barrel and trigger code.
+
+The casings that start up to 45 cm from the port go away with each recreated gun.
+
 ## Moving slides on existing pistols
 
 The motion half carries over as it is: `procgun.key_nodes` needs only the parts' nodes and pivots. The geometry half is
@@ -118,8 +150,13 @@ slide and not worth it for revolvers or guns with a closed top.
 `procgun sheets`, then `procgun_blender bake`, `procgun_blender show`, `procgun model`, `procgun icon`, and
 `tools/phenotypes/native_compile.py` for the two models. The design's numbers are the `DESIGN` tables in the two files.
 The Hammerli: `procgun skin PICTURE MASK OUT` (its `detail` picture and foreground mask from the catalogue handoff
-folder), `procgun_traced`, then `procgun model --design OUT/design.json`, `icon` and the compiler. `--old` needs the old mod's asset folder for the flash and casing emitters. The private build used part 053 and is in the ignored
-`output/procgun/gun-final` of the experiment's worktree, with the film frames in `shot-6`; the Hammerli is `ham-2`, filmed in `ham-shot-2`.
+folder), `procgun_traced`, then `procgun model --design OUT/design.json`, `icon` and the compiler. `--old` needs the old
+mod's asset folder for the flash and casing emitters. To publish, give the model its published texture name (`--name`),
+then `procgun package` and `publish.py`, which reads the package like any firearm's. `--effects` is not needed: the
+emitters and clips are in the model already.
+
+The Shrike used private part 053 and is in the ignored `output/procgun/gun-final` of the experiment's worktree, filmed
+in `shot-6`. The approved Hammerli is `ham-2`, filmed in `ham-shot-2`; its published package is `ham-package-1`.
 
 ## Lessons for client films
 

@@ -2568,7 +2568,9 @@
     ],
     "tools/itemkit/preview_views.py": [],
     "tools/itemkit/procgun.py": [
-      "tools/itemkit/firearm_fx_pilot.py"
+      "tools/itemkit/firearm_fx_pilot.py",
+      "tools/itemkit/moving_gun_fixture.py",
+      "tools/itemkit/publish.py"
     ],
     "tools/itemkit/procgun_blender.py": [],
     "tools/itemkit/procgun_traced.py": [
@@ -2881,7 +2883,8 @@
       "tools/itemkit/__init__.py",
       "tools/itemkit/firearm_fx_pilot.py",
       "tools/itemkit/moving_gun_fixture.py",
-      "tools/itemkit/procgun.py"
+      "tools/itemkit/procgun.py",
+      "tools/itemkit/publish.py"
     ],
     "tools/itemkit/test_profile_mesh.py": [
       "tools/itemkit/__init__.py",
@@ -7377,6 +7380,9 @@
     ],
     "tools/itemkit/test_publish.py": [
       "srn_2da",
+      "srn_weapon"
+    ],
+    "tools/itemkit/test_publish_firearms.py": [
       "srn_weapon"
     ],
     "tools/itemkit/test_stock_slots.py": [

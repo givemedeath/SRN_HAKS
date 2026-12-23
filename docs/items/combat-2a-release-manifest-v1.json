@@ -10,8 +10,8 @@
     "projectileTarget": "sling (SR_NWN decisions D376-D378)"
   },
   "authorities": {
-    "docs/items/approved-weapons-v1.json": "e3d4eb209519f98e4d4a2b7028816f18490066c308e8d512eb70f6c590509e38",
-    "docs/items/approved-weapon-waves-release-validation.json": "15c63d40f9adbf9b624ab9ad2dc5ba21d93dc818e9a941f547fbb06bf92a6526",
+    "docs/items/approved-weapons-v1.json": "a829b914e0240c6347d4d1f70b28f4b23a9f26faf26f5b49c301427e7885b108",
+    "docs/items/approved-weapon-waves-release-validation.json": "4be398ea205f5fc6e1e849046b94907b697f24500f403f59e11e2cefc32c234f",
     "docs/items/firearm-grip-standard-v1.json": "e9fb2841225d3903fa01d4017875d2ddc87bac100a56be67ca54ced37ef79cd2",
     "docs/items/weapon-grip-standard-v1.json": "8d30d19ec7beb24ffc91946f1462148bce729becb391703815dcdc4b6a52f988",
     "PROVENANCE.md#approved-cougar-blades-and-colt-l36": "section record (srn_weapon, 2026-10-24)"
@@ -9100,6 +9100,95 @@
         "srn_weapon"
       ],
       "stockTableDependency": null
+    },
+    {
+      "id": "sr4-hammerli-620s-bc108e405c",
+      "name": "Hammerli 620S",
+      "status": "user-approved",
+      "family": "F7",
+      "sourceArchive": "srbc108e40h.hak",
+      "slingRelevant": true,
+      "baseItemRows": [
+        61
+      ],
+      "blueprints": [
+        {
+          "path": "srn_weapon/srbc108e40_3.uti",
+          "resRef": "srbc108e40_3",
+          "sha256": "fc6f27cb5210c251d1f5ed044b9329c6117b55fe68238586b8c1719e32ea383a",
+          "bytes": 731,
+          "pack": "srn_weapon",
+          "tag": "srbc108e40_3",
+          "templateResRef": "srbc108e40_3",
+          "baseItem": 61,
+          "baseItemLabel": "sling",
+          "modelType": "2",
+          "modelParts": {
+            "ModelPart1": 53,
+            "ModelPart2": 11,
+            "ModelPart3": 11
+          },
+          "modelNumbersInRange": true,
+          "baseItemRange": [
+            0,
+            99
+          ],
+          "localizedName": {
+            "strRef": null,
+            "embedded": {
+              "0": "Hammerli 620S"
+            }
+          },
+          "description": {
+            "strRef": null,
+            "embedded": {
+              "0": "Hammerli 620S pistol."
+            }
+          },
+          "tlkDependency": "none (embedded locstrings)",
+          "cost": 0,
+          "stackSize": 1,
+          "propertyCount": 0,
+          "plot": 0,
+          "cursed": null,
+          "itemClass": "WBwSl"
+        }
+      ],
+      "resourceClosure": [
+        "iwbwsl_b_053.tga",
+        "iwbwsl_m_011.tga",
+        "iwbwsl_t_011.tga",
+        "srbc108e40_053.tga",
+        "srbc108e40_3.uti",
+        "srn_shell_pst.tga",
+        "wbwsl_b_053.mdl",
+        "wbwsl_m_011.mdl",
+        "wbwsl_t_011.mdl"
+      ],
+      "closureMissing": [],
+      "contractPlaceholders": [],
+      "borrowedPlaceholders": [
+        "iwbwsl_m_011.tga",
+        "iwbwsl_t_011.tga",
+        "wbwsl_m_011.mdl",
+        "wbwsl_t_011.mdl"
+      ],
+      "closureMatchesPublicationOwnership": true,
+      "tlkStrings": "none required; names are embedded CExoLocStrings",
+      "tables": [
+        {
+          "resource": "srn_2da/baseitems.2da",
+          "pack": "srn_2da",
+          "rows": [
+            61
+          ]
+        }
+      ],
+      "packs": [
+        "srn_2da",
+        "srn_weapon"
+      ],
+      "stockTableDependency": null
     }
   ],
   "resources": [
@@ -9574,6 +9663,18 @@
       "item": "colt-l36-pistol",
       "publicationSha256Match": true,
       "sourceArchive": "srn_cl36_test.hak"
+    },
+    {
+      "path": "srn_weapon/iwbwsl_b_053.tga",
+      "resRef": "iwbwsl_b_053",
+      "type": "tga",
+      "resourceType": 3,
+      "bytes": 8236,
+      "sha256": "9f4f925e746f2102549d29fc8a57768a36a2b052742e250020d1cf1364ca991b",
+      "pack": "srn_weapon",
+      "item": "sr4-hammerli-620s-bc108e405c",
+      "publicationSha256Match": true,
+      "sourceArchive": "srbc108e40h.hak"
     },
     {
       "path": "srn_weapon/iwbwsl_b_054.tga",
@@ -16447,6 +16548,30 @@
       "sourceArchive": "srbba70b98h.hak"
     },
     {
+      "path": "srn_weapon/srbc108e40_053.tga",
+      "resRef": "srbc108e40_053",
+      "type": "tga",
+      "resourceType": 3,
+      "bytes": 12582956,
+      "sha256": "1d39f3efb7624a4f15a9cb686647f7c260be8b83a14ab91c3d01d1c6e0c339be",
+      "pack": "srn_weapon",
+      "item": "sr4-hammerli-620s-bc108e405c",
+      "publicationSha256Match": true,
+      "sourceArchive": "srbc108e40h.hak"
+    },
+    {
+      "path": "srn_weapon/srbc108e40_3.uti",
+      "resRef": "srbc108e40_3",
+      "type": "uti",
+      "resourceType": 2025,
+      "bytes": 731,
+      "sha256": "fc6f27cb5210c251d1f5ed044b9329c6117b55fe68238586b8c1719e32ea383a",
+      "pack": "srn_weapon",
+      "item": "sr4-hammerli-620s-bc108e405c",
+      "publicationSha256Match": true,
+      "sourceArchive": "srbc108e40h.hak"
+    },
+    {
       "path": "srn_weapon/srbd40833e_074.tga",
       "resRef": "srbd40833e_074",
       "type": "tga",
@@ -17913,6 +18038,34 @@
       "invisiblePart": true
     },
     {
+      "path": "srn_weapon/srn_shell_pst.mdl",
+      "resRef": "srn_shell_pst",
+      "type": "mdl",
+      "resourceType": 2002,
+      "bytes": 13916,
+      "sha256": "51800b756f5543c40a025eed8926caade38b27cae8c9bc8ea1fb6f251c5bb78f",
+      "pack": "srn_weapon",
+      "item": "firearm-effects",
+      "publicationSha256Match": true,
+      "sourceArchive": "srbc108e40h.hak",
+      "textureRefs": [
+        "srn_shell_pst"
+      ],
+      "invisiblePart": false
+    },
+    {
+      "path": "srn_weapon/srn_shell_pst.tga",
+      "resRef": "srn_shell_pst",
+      "type": "tga",
+      "resourceType": 3,
+      "bytes": 49196,
+      "sha256": "456810640d862bbdc987cd2ae6fe0febedaec165d25aec66066453e27349690b",
+      "pack": "srn_weapon",
+      "item": "firearm-effects",
+      "publicationSha256Match": true,
+      "sourceArchive": "srbc108e40h.hak"
+    },
+    {
       "path": "srn_weapon/srnfx_casing.dds",
       "resRef": "srnfx_casing",
       "type": "dds",
@@ -18573,6 +18726,23 @@
       "textureRefs": [
         "sr_cl36_052",
         "srnfx_casing"
+      ],
+      "invisiblePart": false
+    },
+    {
+      "path": "srn_weapon/wbwsl_b_053.mdl",
+      "resRef": "wbwsl_b_053",
+      "type": "mdl",
+      "resourceType": 2002,
+      "bytes": 1029542,
+      "sha256": "102b6b25fb1974d2560a726867580a27210fc190418f3134ca71e86c9a5848ad",
+      "pack": "srn_weapon",
+      "item": "sr4-hammerli-620s-bc108e405c",
+      "publicationSha256Match": true,
+      "sourceArchive": "srbc108e40h.hak",
+      "textureRefs": [
+        "srbc108e40_053",
+        "srn_shell_pst"
       ],
       "invisiblePart": false
     },
@@ -22239,7 +22409,8 @@
         "Weapon wave 12 in-game captures (Retiarius, Super Squirt, Ruger 100, MP-LMG, Striker, Harpoon/Javelin), 2026-12-17, after the Super Squirt stream was reworked (\"improve the supersquirt stream\", \"don't follow the recoil if that's possible\", \"the liquid spray needs to reach further and spread more slowly\", \"further\", \"it doesn't look very much like a liquid jet spray\"), asked to approve the in-game look of all six wave 12 weapons or say what to change: \"Approve all six\"",
         "Weapon wave 12 Super Squirt after that approval, 2026-12-17: a code review of PR 274 found its jet poured only in single shots, so it was added to the burst, held and two-pistol clips; the burst and held captures sprayed upward (\"they are spraying at an upward angle now\"), the pours were moved onto level frames, and shown the level captures and asked whether to push the fixes: \"Push the fixes\"",
         "Weapon wave 13 in-game captures (Ares Crusader, Colt Government 2066, Remington Roomsweeper, Raecor Sting, Fichetti Tiffani Needler, Walther Palm Pistol, Cavalier Deputy, Browning Ultra-Power, HK Urban Fighter, Yamaha Sakura Fubuki), 2026-12-22, asked \"Approve all ten pistols in game so I can publish them locally?\": \"Approve all ten\"",
-        "Weapon wave 14 (Beretta 101T, Ruger Thunderbolt, Colt Asp, Taurus Multi-6, Fichetti Executive Action, Savalette Guardian, FN 5-7C, Seco LD-120, Nitama NeMax, Morrissey Elan), 2026-12-23, after the in-game proof sheets, asked \"Publish all ten wave 14 pistols into the local weapon pack?\": \"Publish all ten\". Earlier the same day: \"everything forward is approved, keep going until they are ready to publish and in game screenshot proofs are assembled\""
+        "Weapon wave 14 (Beretta 101T, Ruger Thunderbolt, Colt Asp, Taurus Multi-6, Fichetti Executive Action, Savalette Guardian, FN 5-7C, Seco LD-120, Nitama NeMax, Morrissey Elan), 2026-12-23, after the in-game proof sheets, asked \"Publish all ten wave 14 pistols into the local weapon pack?\": \"Publish all ten\". Earlier the same day: \"everything forward is approved, keep going until they are ready to publish and in game screenshot proofs are assembled\"",
+        "Hammerli 620S, 2026-12-23, after the film of the pistol firing in the game, asked \"Do you approve the Hammerli's look, or does it need changes?\": \"approve the look, publish it to srn_weapon\""
       ]
     },
     "productionDeploymentPerformed": false,
@@ -22705,6 +22876,7 @@
       "srn_weapon/iwbwsl_b_049.tga",
       "srn_weapon/iwbwsl_b_051.tga",
       "srn_weapon/iwbwsl_b_052.tga",
+      "srn_weapon/iwbwsl_b_053.tga",
       "srn_weapon/iwbwsl_b_054.tga",
       "srn_weapon/iwbwsl_b_059.tga",
       "srn_weapon/iwbwsl_b_064.tga",
@@ -23263,6 +23435,8 @@
       "srn_weapon/srb8bdf709_22_s.dds",
       "srn_weapon/srbba70b98_019.tga",
       "srn_weapon/srbba70b98_9.uti",
+      "srn_weapon/srbc108e40_053.tga",
+      "srn_weapon/srbc108e40_3.uti",
       "srn_weapon/srbd40833e_074.tga",
       "srn_weapon/srbd40833e_4.uti",
       "srn_weapon/srbe1ef226_028.tga",
@@ -23380,6 +23554,8 @@
       "srn_weapon/srf91fc563_08_r.dds",
       "srn_weapon/srf91fc563_08_s.dds",
       "srn_weapon/srn_noprj.mdl",
+      "srn_weapon/srn_shell_pst.mdl",
+      "srn_weapon/srn_shell_pst.tga",
       "srn_weapon/srnfx_casing.dds",
       "srn_weapon/srnfx_casing.mtr",
       "srn_weapon/srnfx_casing.tga",
@@ -23423,6 +23599,7 @@
       "srn_weapon/wbwsl_b_049.mdl",
       "srn_weapon/wbwsl_b_051.mdl",
       "srn_weapon/wbwsl_b_052.mdl",
+      "srn_weapon/wbwsl_b_053.mdl",
       "srn_weapon/wbwsl_b_054.mdl",
       "srn_weapon/wbwsl_b_059.mdl",
       "srn_weapon/wbwsl_b_064.mdl",

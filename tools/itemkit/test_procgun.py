@@ -108,6 +108,36 @@ class Model(unittest.TestCase):
     def test_the_pilots_muzzle_is_put_back(self): self.assertEqual(fx.muzzle.__name__, 'muzzle')
 
 
+class Package(unittest.TestCase):
+    ITEM = 'sr4-hammerli-620s-bc108e405c'
+
+    def files(self, folder, texture='srbc108e40_053', head=bytes(4)):
+        folder.mkdir()
+        for name, body in (('wbwsl_b_053.mdl', head + texture.encode()), ('iwbwsl_b_053.tga', b'i'), ('srbc108e40_053.tga', b't'), ('srn_shell_pst.mdl', head), ('srn_shell_pst.tga', b's')): (folder / name).write_bytes(body)
+        return folder
+
+    def test_names_follow_the_catalogue_item(self):
+        self.assertEqual(procgun.names(self.ITEM, 53), {'blueprint': 'srbc108e40_3', 'texture': 'srbc108e40_053', 'hak': 'srbc108e40h'})
+        with self.assertRaises(ValueError): procgun.names('shrike', 53)
+
+    def test_the_publisher_reads_the_package(self):
+        from tools.itemkit import publish
+        with tempfile.TemporaryDirectory() as folder:
+            run = Path(folder) / 'run'; procgun.package(self.files(Path(folder) / 'r'), run, 53, self.ITEM, 'Hammerli 620S')
+            (run / 'fixture/userdir/modules').mkdir(parents=True); (run / 'fixture/userdir/modules/one.mod').write_bytes(b'')
+            found = publish.survey(self.ITEM, run)
+            self.assertEqual((found.name, found.blueprint, found.appearance, found.firearm), ('Hammerli 620S', 'srbc108e40_3', 53, True))
+            self.assertEqual(found.shared, ['wbwsl_m_011', 'wbwsl_t_011'])
+            self.assertEqual(sorted(found.files), ['iwbwsl_b_053.tga', 'srbc108e40_053.tga', 'srbc108e40_3.uti', 'srn_shell_pst.mdl', 'srn_shell_pst.tga', 'wbwsl_b_053.mdl'])
+
+    def test_a_private_texture_an_uncompiled_model_or_a_stray_file_is_refused(self):
+        with tempfile.TemporaryDirectory() as folder:
+            stray = self.files(Path(folder) / 'c'); (stray / 'more.tga').write_bytes(b'')
+            for bad in (self.files(Path(folder) / 'a', texture='srn_hammerli'), self.files(Path(folder) / 'b', head=b'newm'), stray):
+                with self.assertRaises(ValueError): procgun.package(bad, Path(folder) / 'out', 53, self.ITEM, 'Hammerli 620S')
+            self.assertFalse((Path(folder) / 'out').exists())
+
+
 class Traced(unittest.TestCase):
     """What a gun traced from a catalogue picture changes: no hammer, its own shadow, port and texture."""
     def test_a_design_without_a_hammer_gets_no_hammer_track(self):

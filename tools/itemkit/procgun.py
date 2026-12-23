@@ -3,13 +3,16 @@
     python -m tools.itemkit.procgun sheets OUT                          the marking sheets the bake reads
     python -m tools.itemkit.procgun model BAKED OUT --part 53 --name RESREF --old OLD_ASSETS [--design DESIGN.json]
     python -m tools.itemkit.procgun icon RENDER.png OUT --part 53
+    python -m tools.itemkit.procgun package RESOURCES OUT --part 53 --item sr4-NAME-HASH --title "NAME"
 
 BAKED is the folder `procgun_blender bake` wrote (parts.npz, diffuse.png). OUT gets the gun as an ASCII model with one
 node per moving part, its texture, and the spent case as a small model of its own that the casing emitter throws.
 
 A held gun plays its own clip of the name the body's mapped clip has. The slide, hammer, trigger and barrel are keyed in
 every pistol fire clip `firearm_fx_pilot.effect_clips` names, on that clip's own shot times, and held at rest in the
-quiet clips, so a shot that is broken off returns home. Nothing on the body changes. Nothing here publishes an asset.
+quiet clips, so a shot that is broken off returns home. Nothing on the body changes. Nothing here publishes an asset:
+`package` wraps compiled RESOURCES as the firearm package `publish.py` reads, with OUT/fixture left for the module
+`moving_gun_fixture` films.
 """
 import argparse
 import json
@@ -261,6 +264,34 @@ def icon(render, out, part, size=(32, 64), turn=24):
     canvas = Image.new('RGBA', size); canvas.paste(image, ((size[0] - image.width) // 2, (size[1] - image.height) // 2)); canvas.save(Path(out) / f'iwbwsl_b_{part:03d}.tga'); return canvas
 
 
+def names(item, part):
+    """The published names of a catalogue item at this part number, as itemkit's other firearms have them."""
+    found = re.fullmatch(r'sr4-[a-z0-9-]+-([0-9a-f]{10})', item)
+    if not found: raise ValueError(f'Not a catalogue item id: {item}')
+    prefix = 'sr' + found[1][:8]; return {'blueprint': f'{prefix}_{part % 10}', 'texture': f'{prefix}_{part:03d}', 'hak': f'{prefix}h'}
+
+
+def package(resources, out, part, item, title):
+    """OUT/native: the compiled files and the item's blueprint in one HAK, and the record `publish.survey_firearm` reads."""
+    import hashlib, shutil, tempfile
+    from .moving_gun_fixture import blueprint
+    from .publish import REPO, Tools
+    name = names(item, part); model = f'wbwsl_b_{part:03d}'; native_dir = Path(out).resolve() / 'native'
+    expected = {f'{model}.mdl', f'i{model}.tga', f'{name["texture"]}.tga', f'{CASE}.mdl', f'{CASE}.tga'}; found = {p.name for p in Path(resources).iterdir()}
+    if found != expected: raise ValueError(f'The package holds exactly {sorted(expected)}, not {sorted(found)}')
+    if name['texture'].encode() not in (Path(resources) / f'{model}.mdl').read_bytes(): raise ValueError(f'The model does not name its texture {name["texture"]}')
+    if any((Path(resources) / f'{one}.mdl').read_bytes()[:4] != bytes(4) for one in (model, CASE)): raise ValueError('The models are not compiled')
+    held = native_dir / 'resources'; shutil.copytree(resources, held); tools = Tools(REPO, None)
+    item_blueprint = blueprint(name['blueprint'], part); item_blueprint['LocalizedName']['value'] = {'0': title}; item_blueprint['Description']['value'] = {'0': f'{title} pistol.'}
+    with tempfile.TemporaryDirectory() as work:
+        tools.to_gff(item_blueprint, held / f'{name["blueprint"]}.uti', work)
+        if tools.to_json(held / f'{name["blueprint"]}.uti', work) != item_blueprint: raise ValueError('The blueprint did not read back as written')
+    hak = native_dir / f'{name["hak"]}.hak'; tools.run('erf', '-c', '-e', 'HAK', '-f', hak, held)
+    record = {'schemaVersion': 1, 'route': 'procedural (tools/itemkit/procgun.py)', 'item': item, 'baseItem': 61, 'hak': {'path': str(hak), 'sha256': hashlib.sha256(hak.read_bytes()).hexdigest()},
+              'identity': {'blueprint': name['blueprint'], 'displayName': title}, 'allocation': {'itemClass': 'wbwsl', 'slot': 'b', 'placeholders': [], 'resources': sorted(p.name for p in held.iterdir())}}
+    (native_dir / 'native.json').write_text(json.dumps(record, indent=1) + '\n', encoding='utf-8'); return record
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__.split('\n')[0]); acts = parser.add_subparsers(dest='action', required=True)
     acts.add_parser('sheets').add_argument('out', type=Path)
@@ -268,8 +299,11 @@ def main(argv=None):
     one.add_argument('--name', required=True); one.add_argument('--old', type=Path, required=True); one.add_argument('--design', type=Path); one.add_argument('--case', type=json.loads, default={})
     one = acts.add_parser('skin'); one.add_argument('picture', type=Path); one.add_argument('mask', type=Path); one.add_argument('out', type=Path)
     one = acts.add_parser('icon'); one.add_argument('render', type=Path); one.add_argument('out', type=Path); one.add_argument('--part', type=int, required=True)
+    one = acts.add_parser('package'); one.add_argument('resources', type=Path); one.add_argument('out', type=Path); one.add_argument('--part', type=int, required=True)
+    one.add_argument('--item', required=True); one.add_argument('--title', required=True)
     a = parser.parse_args(argv)
     if a.action == 'sheets': sheets(a.out)
+    elif a.action == 'package': print(json.dumps(package(a.resources, a.out, a.part, a.item, a.title), indent=1))
     elif a.action == 'skin': skin(a.picture, a.mask, a.out)
     elif a.action == 'icon': icon(a.render, a.out, a.part)
     else:
