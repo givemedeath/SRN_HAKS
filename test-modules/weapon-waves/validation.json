@@ -23,8 +23,8 @@
     },
     {
       "archive": "sw_weapon_w2.mod",
-      "resources": 216,
-      "sha256": "4aecd7babdbacaac56d6aac604247e0bb1869a1110c6b200862684b56a12b562",
+      "resources": 236,
+      "sha256": "b56d6dcb35f212a5350e2e12c58cbecbcefcc3cc2588e8c185a4df238bb11cf9",
       "exactPayload": true
     }
   ],
@@ -32,8 +32,8 @@
   "motionOverlaysTestingOnly": true,
   "newClientAcceptanceClaimed": true,
   "reviewers": {
-    "pairs": 91,
-    "NPCs": 182,
+    "pairs": 101,
+    "NPCs": 202,
     "allWeaponFinishesOnBothHumanBodies": true,
     "initialPair": "Cougar Fineblade Knife",
     "clientReviewPending": false
@@ -227,6 +227,16 @@
       ],
       "moduleSha256": "607a662cac7723e34e521a361cb2a8b5ae996a520650fb5727c308b6815e5039",
       "note": "Fichetti Tiffani Needler, Walther Palm Pistol, Cavalier Deputy, Browning Ultra-Power, HK Urban Fighter, Yamaha Sakura Fubuki reviewer pairs were added (sw24_, sw25_). They were not run in this module's client; each item was reviewed in its own itemkit fixture."
+    },
+    "extension18": {
+      "date": "2026-12-23",
+      "addedPairs": 10,
+      "status": "items-approved-from-private-itemkit-fixtures",
+      "statements": [
+        "Weapon wave 14 (Beretta 101T, Ruger Thunderbolt, Colt Asp, Taurus Multi-6, Fichetti Executive Action, Savalette Guardian, FN 5-7C, Seco LD-120, Nitama NeMax, Morrissey Elan), 2026-12-23, after the in-game proof sheets, asked \"Publish all ten wave 14 pistols into the local weapon pack?\": \"Publish all ten\". Earlier the same day: \"everything forward is approved, keep going until they are ready to publish and in game screenshot proofs are assembled\""
+      ],
+      "moduleSha256": "b56d6dcb35f212a5350e2e12c58cbecbcefcc3cc2588e8c185a4df238bb11cf9",
+      "note": "Beretta 101T, Ruger Thunderbolt, Colt Asp, Taurus Multi-6, Fichetti Executive Action, Savalette Guardian, FN 5-7C, Seco LD-120, Nitama NeMax, Morrissey Elan reviewer pairs were added (sw26_, sw27_). They were not run in this module's client; each item was reviewed in its own itemkit fixture."
     }
   }
 }

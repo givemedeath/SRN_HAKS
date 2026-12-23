@@ -4024,3 +4024,16 @@ sources plain material lines inside animations, which the compiler leaves out, w
 
 Contributor: SRN project operator with Antigravity (`tools/tilekit` + local MoGe-2 normal bakes on the shared ComfyUI).
 `srn_plc_pbr` holds the Phase 1 pilot PBR materials (`.mtr`), de-lit colour maps (`.dds`), and normal/shine/roughness/glow maps for 10 `srn_placeable` props (`docs/pbr/phase1-placeables-materials.json`), derived from the existing `srn_placeable` textures whose provenance is recorded above and tracked by hash in `sources/srn_plc_pbr/bases.json`.
+
+## Published head library review (`srn_head`, 2026-12-22)
+
+Contributor: SRN project operator with Claude (`tools/heads/plt_repair.py`, `tools/heads/head_normalize.py`).
+All 118 heads in `srn_head` were repaired and normalized from their own published MDL and PLT files. No new source,
+generated image or outside asset was used, so each head keeps the provenance recorded above. The specs, the plan and the
+old and new hashes are in [docs/heads/library-review-v1](docs/heads/library-review-v1/README.md).
+
+## Neck skins of the published bodies (`srn_body`, 2026-12-23)
+
+Contributor: SRN project operator with Claude (`tools/heads/neck_tone.py`).
+The twenty `neck001.plt` files were rewritten from their own previous bytes at the chest's shade. No outside source was used, so
+they keep the provenance recorded for the bodies. See [docs/phenomorpher/neck-tone.md](docs/phenomorpher/neck-tone.md).

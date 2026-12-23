@@ -43,6 +43,12 @@ Approved library heads span up to 20% around their median, so the review band, n
 cases (the 1.7.0 Orc female `013` to `016` and Dwarf male `019` and `026`). Troll designs paint `tattoo1`, so Troll rows
 have no band: judge their face size by eye against the library. A head with no irises found is recorded the same way.
 
+## Published library after library-review-v1
+
+[library-review-v1](library-review-v1/README.md) turned, scaled and placed all 118 published heads onto shared race and
+sex targets (eye height, chin height, nose and rear depth, head width and iris spacing). It edits the published MDLs, not
+this standard: `raceSizing` stays as written for new exports. Compare a new head side by side with the normalized library.
+
 ## Position
 
 A head is placed by `head_g` alone; the rig carries each body's head height. The 1.7.0 rigs lower `head_g` 3.5 cm on the

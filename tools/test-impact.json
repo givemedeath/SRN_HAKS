@@ -1013,6 +1013,8 @@
       "tools/headbatch/workspace.py"
     ],
     "tools/headbatch/publish_library.py": [
+      "tools/headbatch/guards.py",
+      "tools/headbatch/head_setup.py",
       "tools/headbatch/library-crops.json"
     ],
     "tools/headbatch/reference_record.py": [
@@ -1324,6 +1326,7 @@
       "tools/headkit/gltf.py",
       "tools/headkit/gpu_lock.py",
       "tools/headkit/native.py",
+      "tools/headkit/palette.py",
       "tools/headkit/review_images.py",
       "tools/headkit/runner.py",
       "tools/heads/build_head_trial.py"
@@ -2056,6 +2059,9 @@
       "tools/headkit/templates/export.json",
       "tools/heads/head_workflow.py"
     ],
+    "tools/heads/head_normalize.py": [
+      "tools/headkit/native_reader.py"
+    ],
     "tools/heads/head_workflow.py": [
       "tools/heads/audit_slots.py",
       "tools/heads/verify_head_hak.py"
@@ -2075,6 +2081,9 @@
     ],
     "tools/heads/native_reader.py": [
       "tools/headkit/native_reader.py"
+    ],
+    "tools/heads/neck_tone.py": [
+      "tools/heads/plt_repair.py"
     ],
     "tools/heads/plt_repair.py": [
       "tools/headkit/common.py",
@@ -2208,6 +2217,11 @@
     "tools/heads/test_head_holes.py": [
       "tools/heads/cap_head_holes.py"
     ],
+    "tools/heads/test_head_normalize.py": [
+      "docs/heads/library-review-v1/normalization.json",
+      "tools/heads/head_normalize.py",
+      "tools/heads/plt_repair.py"
+    ],
     "tools/heads/test_head_pipeline.py": [
       "tools/heads/head_export.py",
       "tools/heads/head_workflow.py",
@@ -2228,6 +2242,9 @@
     ],
     "tools/heads/test_microface_materials.py": [
       "tools/heads/propose_material_masks.py"
+    ],
+    "tools/heads/test_neck_tone.py": [
+      "tools/heads/neck_tone.py"
     ],
     "tools/heads/test_palette_sampling.py": [
       "tools/heads/head_export.py",
@@ -6251,9 +6268,11 @@
       "tools/tailorkit/design.py",
       "tools/tailorkit/drape.py",
       "tools/tailorkit/register.py",
-      "tools/tailorkit/utility.py"
+      "tools/tailorkit/utility.py",
+      "tools/tailorkit/waist.py"
     ],
     "tools/tailorkit/test_apron.py": [
+      "tools/armorkit/test_lanyard.py",
       "tools/tailorkit/__init__.py",
       "tools/tailorkit/bib.py",
       "tools/tailorkit/tailor.py",
@@ -6322,10 +6341,12 @@
     "tools/tailorkit/test_shirt.py": [
       "tools/armorkit/__init__.py",
       "tools/armorkit/measure.py",
+      "tools/armorkit/test_lanyard.py",
       "tools/tailorkit/__init__.py",
       "tools/tailorkit/boot.py",
       "tools/tailorkit/tailor.py",
-      "tools/tailorkit/utility.py"
+      "tools/tailorkit/utility.py",
+      "tools/tailorkit/waist.py"
     ],
     "tools/tailorkit/trim.py": [
       "tools/armorkit/__init__.py",
@@ -6339,6 +6360,9 @@
       "tools/armorkit/registry.py",
       "tools/armorkit/texture.py",
       "tools/tailorkit/tailor.py"
+    ],
+    "tools/tailorkit/waist.py": [
+      "tools/armorkit/registry.py"
     ],
     "tools/test_ci_result.py": [
       "tools/ci_result.py"
@@ -7253,6 +7277,9 @@
     "tools/headbatch/body_necks.py": [
       "srn_body"
     ],
+    "tools/headbatch/head_setup.py": [
+      "srn_body"
+    ],
     "tools/headbatch/publish_library.py": [
       "srn_body",
       "srn_head"
@@ -7261,16 +7288,26 @@
       "srn_body"
     ],
     "tools/headbatch/test_publish_library.py": [
+      "srn_body",
       "srn_head"
     ],
     "tools/heads/build_head_fixture.py": [
       "srn_body",
       "srn_head"
     ],
+    "tools/heads/head_normalize.py": [
+      "srn_head"
+    ],
     "tools/heads/head_workflow.py": [
       "srn_head"
     ],
+    "tools/heads/neck_tone.py": [
+      "srn_body"
+    ],
     "tools/heads/publish_head_pack.py": [
+      "srn_head"
+    ],
+    "tools/heads/test_head_normalize.py": [
       "srn_head"
     ],
     "tools/heads/test_head_pipeline.py": [
@@ -7278,6 +7315,9 @@
     ],
     "tools/heads/test_head_trial.py": [
       "srn_head"
+    ],
+    "tools/heads/test_neck_tone.py": [
+      "srn_body"
     ],
     "tools/heads/test_plt_repair.py": [
       "srn_head"
@@ -7906,10 +7946,12 @@
     "tools/heads/test_fixture_rig.py",
     "tools/heads/test_geometry_guards.py",
     "tools/heads/test_head_holes.py",
+    "tools/heads/test_head_normalize.py",
     "tools/heads/test_head_pipeline.py",
     "tools/heads/test_head_trial.py",
     "tools/heads/test_meshy_dispatch.py",
     "tools/heads/test_microface_materials.py",
+    "tools/heads/test_neck_tone.py",
     "tools/heads/test_palette_sampling.py",
     "tools/heads/test_plt_repair.py",
     "tools/heads/test_reindex_head.py",
