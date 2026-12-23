@@ -129,6 +129,11 @@ The sections above stay as planned. Where they differ from this one, this one ho
   into a narrow one. The tail is now shorter, leans in more, and lies inside the trousers' narrowest line within 9 degrees
   either way. `waist.poked` reads it in the same moves as `bared`; limit 2 mm. The first tail read 0.6 to 12 mm (over the limit
   on all but one of the bodies read), this one 0.2 to 1.4.
+* **Two spots at the waist seen in the retaken pictures.** On `pmd2` a fold of the shirt's hem hung 15 mm in front of the
+  belt at the right hip: where the line doubles back, `belted` read its height between the fold's two ends. It now takes the
+  lowest, and no cloth at the waist ends under the belt's top edge. On `pmg2` a crease over the belt behind folded so far
+  that one of its faces looked inward, which the game does not draw, and the trousers showed through (there before this work
+  too). `laid_open` opens such creases. `waist.edge` reads both on the finished outfit; limits 2 mm and 150 mm2.
 * **The belly may hang over the belt on Large bodies** (user, 2026-12-22). No front belt cover gate, then: on `pmo2` and
   `pmg2` the belly hides the belt from a camera at eye level, though no cloth lies over it.
 * **D4 was mostly the cross-back straps.** Their ends stood up to 12 mm off the shirt under the waistband and propped it

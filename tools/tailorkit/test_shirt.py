@@ -374,6 +374,33 @@ class BeltedTest(unittest.TestCase):
             at = np.arctan2(p[:, 0], p[:, 1]) + turned
             self.assertLess((np.hypot(p[:, 0], p[:, 1]) - 0.14 * (1 + 0.08 * np.cos(4 * at))).max(), 0.0)
 
+    def test_a_fold_the_line_doubles_back_in_is_drawn_up_too(self):
+        from tools.tailorkit import waist
+        now = self.shirt()
+        line = self.line(now)
+        fold = line[np.argsort(np.abs(np.arctan2(now['v'][line, 0], now['v'][line, 1]) - 1.2))[:3]]
+        now['v'][fold[1], :2] = now['v'][fold[0], :2] * 1.02  # two of its points in one direction, one 15 mm lower
+        now['v'][fold[1], 2] -= 0.015
+        read = lambda: waist.edge((now['v'], now['f']), now['role'] == SHELL, self.BONES, self.TOP, self.WAIST)
+        self.assertIn('hangs', ' '.join(waist.failures({}, None, read())))
+        self.belted(now)
+        self.assertEqual(read()['under'], 0.0)
+        self.assertEqual(waist.failures({}, None, read()), [])
+
+    def test_a_crease_folded_inward_over_the_belt_is_laid_open(self):
+        from tools.tailorkit import waist
+        now = self.shirt()
+        cloth, v = now['role'] == SHELL, now['v']
+        turn = np.arctan2(v[:, 0], v[:, 1])
+        k = np.flatnonzero((np.abs(v[:, 2] - 1.05) < 0.012) & (np.abs(turn - 2.0) < 0.07))[0]
+        spun = turn[k] + 0.35  # one point pulled sideways past its neighbour
+        v[k, :2] = np.hypot(*v[k, :2]) * np.array([np.sin(spun), np.cos(spun)])
+        read = lambda at: waist.edge((at, now['f']), cloth, self.BONES, 0.9, self.WAIST)
+        self.assertIn('look inward', ' '.join(waist.failures({}, None, read(v))))
+        out = tailor.laid_open(v, now['f'], cloth, np.array([0.0, 0.0, 1.0]), self.WAIST)
+        self.assertEqual(read(out)['overturned'], 0.0)
+        self.assertLess((np.linalg.norm(out - v, axis=1) > 1e-9).sum(), 12)
+
     def test_a_shirt_that_ends_over_the_belt_is_left(self):
         was, now = self.shirt(dip=0.0), self.shirt(dip=0.0)
         self.assertEqual(self.belted(now), 0.0)

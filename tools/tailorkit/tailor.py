@@ -2684,6 +2684,10 @@ def belted(chest, trousers, bones, belt_top, ring, belted=BELTED):
     order = line[np.argsort(angle(at[line]))]
     turns = np.arange(columns) * 2 * np.pi / columns
     hem = np.interp(turns, angle(at[order]), at[order][:, 2], period=2 * np.pi)
+    # where the line doubles back in a fold its lowest point counts: read between the fold's two ends, that point stayed
+    # hanging in front of the belt (the Large Dwarf male's right hip, 2026-12-22)
+    apart = np.abs((turns[:, None] - angle(at[order]) + np.pi) % (2 * np.pi) - np.pi)
+    hem = np.minimum(hem, np.where(apart < 2 * np.pi / columns, at[order][:, 2], np.inf).min(axis=1))
     lift = np.maximum(belt_top + over - hem, 0.0)
     if lift.max() <= 0:
         return 0.0
@@ -2695,6 +2699,8 @@ def belted(chest, trousers, bones, belt_top, ring, belted=BELTED):
     share = np.clip((here + ease - z) / ease, 0.0, 1.0)
     moved = at.copy()
     raised = up * share * share * (3 - 2 * share)
+    # and no cloth at the waist ends under the belt's top edge
+    raised = np.where(cloth & (up > 1e-6) & (np.abs(z - waist[2]) < 0.10), np.maximum(raised, belt_top + over - z), raised)
     ways = _unit(np.stack([at[:, 0] - centre[0], at[:, 1] - centre[1], np.zeros(count)], axis=1))
     ids = np.flatnonzero(cloth & (raised > 1e-6))
     # the trousers behind and under the belt, off a grid: a single ray that slipped between two of their faces met the far
@@ -2746,8 +2752,34 @@ def belted(chest, trousers, bones, belt_top, ring, belted=BELTED):
     moved[ids, :2] += (t * t * (3 - 2 * t) * (inside - radius))[:, None] * ways[ids, :2]
     mine = np.isin(np.arange(len(v)), f[np.isin(role, [ROLES.index('shell'), ROLES.index('dome')])])
     v[mine] = (v + (moved - at)[place])[mine]
-    chest['v'] = v
+    chest['v'] = laid_open(v, f, role == ROLES.index('shell'), centre, waist)
     return round(float(lift.max()), 4)
+
+
+def laid_open(v, f, cloth, centre, waist, rounds=30):
+    """`v` with the creases over the belt that fold so far a face of the `cloth` (flags of faces) looks inward laid open:
+    the game does not draw such a face, and the trousers showed through a dark spot there (the Large Troll male's back,
+    2026-12-22). Only those faces' points move, each toward the middle of its neighbours, and none at the line itself."""
+    from . import waist as gate
+    place = mesh_ops.weld_ids(v, split.WELD)
+    first = np.zeros(int(place.max()) + 1, int)
+    first[place[::-1]] = np.arange(len(place))[::-1]
+    at, own = v[first].copy(), place[f]
+    was = at.copy()
+    edges = np.unique(np.sort(own[cloth][:, [[0, 1], [1, 2], [2, 0]]].reshape(-1, 2), axis=1), axis=0)
+    held = np.isin(np.arange(len(at)), own[~cloth]) | (at[:, 2] < waist[2] + gate.OPEN[0])
+    for _ in range(rounds):
+        bad = gate.overturned(at[place], f, cloth, centre, waist)[0]
+        ids = np.unique(own[bad])
+        ids = ids[~held[ids]]
+        if not len(ids):
+            break
+        total, count = np.zeros_like(at), np.zeros(len(at))
+        for a, b in (edges.T, edges.T[::-1]):
+            np.add.at(total, a, at[b])
+            np.add.at(count, a, 1)
+        at[ids] += 0.5 * (total[ids] / count[ids][:, None] - at[ids])
+    return v + (at - was)[place]
 
 
 LET_IN = (0.010, 0.030, 0.8, 72)  # trousers over their dress belt (`let_in`): metres under the belt's top edge they start
@@ -3216,7 +3248,8 @@ def run(output, body_pack, body_textures, number, xatlas, *, body='pmh0', game=N
                 float(np.asarray(bones['belt_g'], float)[2, 3]) - utility.DRESS_DROP + STRAP[0] / 2, seams.plane(bones, 'waist')[0])
         notes['bared'] = waist.bared(cloth, *hips)
         notes['poked'] = waist.poked(cloth, np.asarray(parts['chest']['role']) == ROLES.index('dome'), *hips)
-        failures += [f'{names["chest"]}: {reason}' for reason in waist.failures(notes['bared'], notes['poked'])]
+        notes['waist edge'] = waist.edge(cloth, np.asarray(parts['chest']['role']) == ROLES.index('shell'), bones, *hips[3:])
+        failures += [f'{names["chest"]}: {reason}' for reason in waist.failures(notes['bared'], notes['poked'], notes['waist edge'])]
     skins = ((names['belt'],) if 'belt' in names else ()) + ((names['neck'],) if 'neck' in names else ()) + tuple(v['model'] for v in variants.values())
     failures += [f'{name}: {pack} holds a model of that name' for name in skins for pack in packs if (Path(pack) / (name + '.mdl')).exists()]
     from tools.armorkit import robe

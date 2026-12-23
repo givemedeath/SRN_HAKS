@@ -21,6 +21,10 @@ THROUGH = 0.0005  # metres a surface stands out past another before it is taken 
 LIMIT = 0.004  # metres of trousers over the belt, on the average all round, at the most
 POKED = 0.002  # and of the shirt's hidden end through the belt: the tail that hung out at the women's hips read 2.7 to 12 mm (client, 2026-12-22)
 
+UNDER = 0.002  # metres the shirt's cloth may end under the belt's top edge: a fold of it hung 15 mm in front of the belt (client, 2026-12-22)
+OPEN = (0.012, 0.12)  # metres over the waist's joint the cloth is read for faces that look inward
+OVERTURNED = 0.00015  # square metres of them: the spot seen in the client was 0.0007, creases that did not show under 0.0001
+
 
 def moves():
     """The rotations the chest is read in, by name."""
@@ -119,11 +123,37 @@ def poked(chest, hidden, trousers, belt, bones, belt_top, joint):
     return out
 
 
-def failures(bare, poke=None):
-    """Why an outfit's `bared`, and `poked` if read, do not pass."""
+def overturned(vertices, faces, cloth, centre, joint):
+    """(which of the `cloth`'s faces, flags, look inward in `OPEN` over the waist's `joint`, every face's area). The game
+    draws no face from behind: what is under the shirt shows through one."""
+    corners = np.asarray(vertices, float)[np.asarray(faces, int)]
+    normal = np.cross(corners[:, 1] - corners[:, 0], corners[:, 2] - corners[:, 0])
+    area = np.linalg.norm(normal, axis=1) / 2
+    middle = corners.mean(axis=1)
+    out = (middle - np.asarray(centre, float))[:, :2]
+    over = middle[:, 2] - float(np.asarray(joint, float)[2])
+    return np.asarray(cloth, bool) & (over > OPEN[0]) & (over < OPEN[1]) & (area > 1e-9) & ((normal[:, :2] * out).sum(axis=1) < 0), area
+
+
+def edge(chest, cloth, bones, belt_top, joint):
+    """{'under': metres the `cloth` (flags of the `chest`'s faces) hangs under the belt's top edge at the most, 'overturned':
+    square metres of it over the belt that look inward}."""
+    vertices, faces, cloth = np.asarray(chest[0], float), np.asarray(chest[1], int), np.asarray(cloth, bool)
+    centre = np.asarray(bones['belt_g'], float)[:3, 3]
+    height = vertices[np.unique(faces[cloth])][:, 2]
+    turned, area = overturned(vertices, faces, cloth, centre, joint)
+    return {'under': round(max(float(belt_top - height.min()), 0.0), 5), 'overturned': round(float(area[turned].sum()), 7)}
+
+
+def failures(bare, poke=None, line=None):
+    """Why an outfit's `bared`, and `poked` and `edge` if read, do not pass."""
     out = []
     for measured, limit, what in ((bare, LIMIT, 'of the trousers show over the belt'), (poke or {}, POKED, "of the shirt's hidden end come out through the belt")):
         if measured and max(measured.values()) > limit:
             worst = max(measured, key=measured.get)
             out.append(f'{measured[worst] * 1000:.1f} mm {what} with the chest at "{worst}", over {limit * 1000:.0f}')
+    if line and line['under'] > UNDER:
+        out.append(f"the shirt hangs {line['under'] * 1000:.1f} mm under the belt's top edge, over {UNDER * 1000:.0f}")
+    if line and line['overturned'] > OVERTURNED:
+        out.append(f"{line['overturned'] * 1e6:.0f} mm2 of the shirt over the belt look inward and are not drawn, over {OVERTURNED * 1e6:.0f}")
     return out
