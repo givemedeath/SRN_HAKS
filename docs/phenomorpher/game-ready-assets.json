@@ -21093,7 +21093,7 @@
   "1.10.0 (user decision 2026-12-04, docs/phenomorpher/README.md): the 11 coat overlays robes play their clips from (srn_*_coat.mdl, written by `python -m tools.armorkit coat-overlays`) move byte for byte from srn_parts into srn_body: they are the body animation models' clips with the base game coat flaps keyed, and are rewritten whenever those animations change. No other resource changes.",
   "1.11.0 (SR_NWN EA23 sitting r2 request 2026-12-04, docs/phenomorpher/README.md): srn_body/a_ba_custom.mdl adds 15 fire_pstt clips (pistol ten-round full auto, 16 rounds a second, then a hold) for every slot and Female Large, built like fire_pstb from the shipped fire_pst and placed after each slot's fire_pstb; no events. Every other clip is byte-identical to 1.10.0. The Colt L36 part srn_weapon/wbwsl_b_051.mdl gets the matching detonate clips (docs/items/approved-weapons-v1.json).",
   "1.12.0-rc.1 proposes Large R23 across all five races. See docs/phenomorpher/large-bodies-r23.md for changes and review limits. Production approval is pending.",
-  "1.12.0-rc.2 (user request 2026-12-23, docs/phenomorpher/neck-tone.md): the twenty neck001.plt skins move from shade 119 (male) and 99 (female) to their chest's 145 and 128, and the dark slit at the male nape is filled. No model, rig, UV or other texture changes. Appearance approval is pending."
+  "1.12.0-rc.2 (user request 2026-12-23, docs/phenomorpher/neck-tone.md): the twenty neck001.plt skins move from shade 119 (male) and 99 (female) to their chest's 145 and 128, and the dark slit at the male nape is filled. No model, rig, UV or other texture changes. The user accepted the appearance on 2026-12-23."
  ],
  "raceSelection": {
   "rows": {

@@ -1,6 +1,7 @@
 # Neck skin at the chest's shade
 
-**Status:** candidate 1.12.0-rc.2. The user asked for the fix on 2026-12-23; appearance approval is pending.
+**Status:** candidate 1.12.0-rc.2. The user asked for the fix on 2026-12-23 and accepted the appearance the same day.
+The contract stays a release candidate because the [R23 Large bodies](large-bodies-r23.md) in it await production approval.
 
 All twenty bodies share two neck textures, one per sex. Both were darker than the chest they join, and in the game the
 neck stood out from the shoulders:

@@ -5,7 +5,7 @@ as you can. Try to work with just the published .mdl and .plt sources", with "sc
 normalization". This record covers all 118 heads in `srn_head`. Every change starts from the published MDL and PLT; no
 head was generated again. Faces and UVs are unchanged, except for hidden triangles that now close holes in the hair.
 
-**Status:** candidate. The user has not accepted the appearance yet. On 2026-12-23 twelve private game client tours showed 36
+**Status:** the user accepted the appearance on 2026-12-23; not yet merged. On 2026-12-23 twelve private game client tours showed 36
 of the heads, in every race and sex, from the front, three quarters and rear
 ([captures](../evidence/library-review-v1/client.jpg), brightened). They sat on their necks, the hair covers held and no
 dark patches were left. The other 82 heads were reviewed in offline renders only. After those tours unused
