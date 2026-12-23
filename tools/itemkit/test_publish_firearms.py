@@ -92,6 +92,32 @@ class FirearmEffectTests(unittest.TestCase):
                 with self.assertRaisesRegex(P.PublishError, 'not a compiled firing-effect model'): P.with_effects(found, effects)
 
 
+class SharedCaseTests(unittest.TestCase):
+    def gun(self, item, case=b'case'):
+        files = {n: (b, 'h.hak') for n, b in ((f'{item}.mdl', b'gun'), ('srn_shell_pst.mdl', case), ('srn_shell_pst.tga', b'brass'))}
+        return P.Package(item, Path('run'), item, f'{item}_1', 61, 53, Path('h.hak'), Path('m.mod'), files=files, firearm=True)
+
+    def test_the_first_gun_adds_the_case_and_a_later_one_carries_the_same_bytes(self):
+        with tempfile.TemporaryDirectory() as folder:
+            pack = Path(folder)/'srn_weapon'; pack.mkdir(); first, second = self.gun('a'), self.gun('b')
+            P.share_cases(folder, [first, second])
+            self.assertEqual(sorted(first.files), ['a.mdl', 'srn_shell_pst.mdl', 'srn_shell_pst.tga'])
+            self.assertEqual(sorted(second.files), ['b.mdl'])
+            for name in ('srn_shell_pst.mdl', 'srn_shell_pst.tga'): (pack/name).write_bytes(first.files[name][0])
+            third = self.gun('c'); P.share_cases(folder, [third]); self.assertEqual(sorted(third.files), ['c.mdl'])
+            with self.assertRaises(P.PublishError): P.share_cases(folder, [self.gun('d', case=b'other')])
+
+    def test_the_case_is_recorded_as_a_shared_effect(self):
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder)/P.PUBLICATION; path.parent.mkdir(parents=True)
+            P.dump(path, {'items': [], 'resources': [], 'sharedResourceItems': ['firearm-effects'], 'sources': {},
+                          'approvalEvidence': {'userStatements': []}, 'clientReview': '', 'blueprintPublicationPolicy': '',
+                          'groupingPlan': {'families': [{'baseItemId': 61, 'id': 'F7'}]}}, False)
+            record = P.update_publication(Path(folder), [self.gun('a')], {}, ['yes'], 'seen', 'as is')
+            self.assertEqual({r['sourceResource']: r['item'] for r in record['resources']},
+                             {'a.mdl': 'a', 'srn_shell_pst.mdl': 'firearm-effects', 'srn_shell_pst.tga': 'firearm-effects'})
+
+
 class FirearmReviewerTests(unittest.TestCase):
     TEXT = ('void Equip(string name){\n if(name=="sr_cl36_1"||name=="sr3ab64906_5") {object bullets=CreateItemOnObject("nw_wambu001",actor,99);}\n'
             ' if(name=="sra84e4660_5"||name=="sr6abe18c_6") {object bolts=CreateItemOnObject("nw_wambo001",actor,99);}\n}\n'

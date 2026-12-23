@@ -361,7 +361,7 @@ Happenstance sheet's `booth`, `booth-corner`, `ceiling-vent`, `ceiling-fan`, `me
 `boothTable` is a 1.4 by 0.75 m top on two columns, for between two 2 m benches: a cafe table there was too small
 (user, 2026-12-08). A prop with a screen is listed under `glowing` in `docs/placeables/screen-motion.json` (user,
 2026-12-08: "Our displays should all be animated"), or under `pulsing` where its display is not blue or green, which
-`tilekit motion` tells by refusing it; `envkit placeables` writes its material anew, so run `tilekit
+`tilekit motion` tells by refusing it, or under `blue` where green lamps beside the screen are to stand still; `envkit placeables` writes its material anew, so run `tilekit
 motion` after registering one again (`test_motion` fails until then). A changed material also asks for `tilekit
 compile` again, which `test_compiled` says (CI of PR 246 failed on it, 2026-12-08). `arcade` is
 the AR gaming cabinet: its screen's letters are strokes (`AR_STROKES`) drawn as tubes of light, and its one `lit` box
@@ -1245,6 +1245,12 @@ spacing alone: `envkit onboard layout --set <set file>` writes it again as the k
   front of the post, so the post came out with lantern glass on its sides: a `pipe` with a `paint` of its own there. A
   hole in a drawn part keeps the drawing's white too, and one under 5% of its box is not named: look for white spots
   in the colour picture (the platform canopy's brackets).
+- **A sign under a beam shows its lower half by night, whole by day** (client, 2026-12-23: the lane canopy's signals).
+  Its block stands behind the beam's front, whose own box holds the sign's top in the drawing, so the beam is painted
+  with it, front and back. Hang the sign below the beam in the drawing and paint the beam over where it was.
+- **Lettering washes out on a lit board of its own colour** (client, 2026-12-23: HOT FOOD, yellow on pale yellow).
+  Render `view --lit` does not show it. Paint the letters dark, let the board alone glow (`value` above the letters'
+  own) and lower its `gain`; a lit room behind a window takes a `gain` near 0.45.
 - **A square-on view does not show it** (inside a hole, under an overhang, through a fence).
   `envkit view --models ... --root <root> --model <name> --eye <label>=ex,ey,ez,tx,ty,tz[,fov[,reach]] --output <scratch>`
   draws the model as it will ship, fence sheets and all, from an eye at `ex,ey,ez` looking at `tx,ty,tz`, in
@@ -1300,7 +1306,9 @@ spacing alone: `envkit onboard layout --set <set file>` writes it again as the k
   `"walkUnder": true`: the placeable gets a block for each part of it that stands under head height, told apart
   where 0.6 m of clear ground lies between (`convert.standing`), and the report's `walkBlocks` says how many. Only
   the `.pwk` changes. Every prop that spans something is asked this when its set is written, and so is one that
-  leans out over the ground (a street light's arm). A thing that hangs states no `walkUnder`: it is walked under by
+  leans out over the ground (a street light's arm). One whose opening is under 2.2 m high, or whose lanes are 0.6 m or
+  less, comes out as one block all the same (`walkBlocks` 1: a scanner arch 2.1 m high, 2026-12-23): build it higher, or
+  say that it blocks. A counter with a wall behind it states both as `blocks`, or its staff's space is shut. A thing that hangs states no `walkUnder`: it is walked under by
   itself from 2.2 m up (`convert.OVERHEAD`), and hung lower it blocks the floor below it (a drone at 1.9 m, 2026-12-22).
 - **A floor marking, a slab or a cover cannot be walked across** (the Talismonger ritual circle, 2026-12-04, packed
   as a block 2.6 metres across until a reviewer read its `.pwk`). A placeable is a block the size of its footprint

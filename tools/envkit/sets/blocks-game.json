@@ -10703,6 +10703,1208 @@
     "category": 217,
     "light": null
    }
+  },
+  "ek_bk_azexhau": {
+   "source": "built/aztechnology-compound--rooftop-exhaust",
+   "height": 2.2289,
+   "colour": 1024,
+   "measuredAt": 2.2289,
+   "placeable": {
+    "label": "Aztechnology Compound, Rooftop Exhaust",
+    "sound": 28,
+    "category": 215,
+    "light": null
+   }
+  },
+  "ek_bk_hcscrub": {
+   "source": "built/hargreaves-clinic--air-scrubber",
+   "height": 2.4489,
+   "colour": 1024,
+   "lit": [
+    {
+     "part": "lamp band",
+     "box": [
+      [
+       -1.298,
+       -0.97,
+       2.09
+      ],
+      [
+       0.0,
+       0.97,
+       2.204
+      ]
+     ],
+     "value": 0.55
+    }
+   ],
+   "measuredAt": 2.4489,
+   "placeable": {
+    "label": "Hargreaves Clinic, Air Scrubber",
+    "sound": 28,
+    "category": 215,
+    "light": null
+   }
+  },
+  "ek_bk_mlexhau": {
+   "source": "built/mitsuhama-lab--rooftop-exhaust",
+   "height": 2.5129,
+   "colour": 1024,
+   "measuredAt": 2.5129,
+   "placeable": {
+    "label": "Mitsuhama Lab, Rooftop Exhaust",
+    "sound": 28,
+    "category": 215,
+    "light": null
+   }
+  },
+  "ek_bk_nncool": {
+   "source": "built/neonet-hub--cooling-unit",
+   "height": 2.226,
+   "colour": 1024,
+   "lit": [
+    {
+     "part": "N sign",
+     "box": [
+      [
+       -1.224,
+       -0.97,
+       0.281
+      ],
+      [
+       -0.719,
+       0.97,
+       0.598
+      ]
+     ],
+     "hue": [
+      170,
+      70,
+      240
+     ],
+     "reach": 40,
+     "value": 0.4
+    }
+   ],
+   "measuredAt": 2.226,
+   "placeable": {
+    "label": "NeoNET Hub, Cooling Unit",
+    "sound": 28,
+    "category": 215,
+    "light": null
+   }
+  },
+  "ek_bk_rncool": {
+   "source": "built/renraku-node--cooling-unit",
+   "height": 2.7333,
+   "colour": 1024,
+   "measuredAt": 2.7333,
+   "placeable": {
+    "label": "Renraku Node, Cooling Unit",
+    "sound": 28,
+    "category": 215,
+    "light": null
+   }
+  },
+  "ek_bk_azgener": {
+   "source": "built/aztechnology-compound--generator-unit",
+   "height": 2.5307,
+   "colour": 1024,
+   "measuredAt": 2.5307,
+   "placeable": {
+    "label": "Aztechnology Compound, Generator",
+    "sound": 28,
+    "category": 215,
+    "light": null
+   }
+  },
+  "ek_bk_sstrafo": {
+   "source": "built/shiawase-substation--transformer-bank",
+   "height": 3.0153,
+   "colour": 1024,
+   "measuredAt": 3.0153,
+   "placeable": {
+    "label": "Shiawase Substation, Transformer Bank",
+    "sound": 28,
+    "category": 215,
+    "light": null
+   }
+  },
+  "ek_bk_ucscreen": {
+   "source": "built/ucas-checkpoint--screening-gate",
+   "height": 3.5343,
+   "colour": 1024,
+   "lit": [
+    {
+     "part": "lamps",
+     "box": [
+      [
+       -1.334,
+       -0.67,
+       2.531
+      ],
+      [
+       1.26,
+       0.67,
+       2.67
+      ]
+     ],
+     "value": 0.6
+    },
+    {
+     "part": "arrow 1",
+     "box": [
+      [
+       0.827,
+       -0.67,
+       1.124
+      ],
+      [
+       1.139,
+       0.67,
+       1.395
+      ]
+     ],
+     "value": 0.45,
+     "saturation": 0.4
+    },
+    {
+     "part": "arrow 2",
+     "box": [
+      [
+       -0.142,
+       -0.67,
+       1.124
+      ],
+      [
+       0.147,
+       0.67,
+       1.395
+      ]
+     ],
+     "value": 0.45,
+     "saturation": 0.4
+    },
+    {
+     "part": "arrow 3",
+     "box": [
+      [
+       -1.134,
+       -0.67,
+       1.124
+      ],
+      [
+       -0.808,
+       0.67,
+       1.395
+      ]
+     ],
+     "value": 0.45,
+     "saturation": 0.4
+    }
+   ],
+   "measuredAt": 3.5343,
+   "placeable": {
+    "label": "UCAS Checkpoint, Pedestrian Screening",
+    "sound": 28,
+    "category": 210,
+    "light": {
+     "colour": 6,
+     "at": [
+      0.0,
+      0.0,
+      2.52
+     ]
+    }
+   }
+  },
+  "ek_bk_pccarch": {
+   "source": "built/pcc-customs--scanner-arch",
+   "height": 2.8662,
+   "colour": 1024,
+   "blocks": [
+    [
+     [
+      1.05,
+      -0.66
+     ],
+     [
+      2.25,
+      -0.66
+     ],
+     [
+      2.25,
+      0.66
+     ],
+     [
+      1.05,
+      0.66
+     ]
+    ],
+    [
+     [
+      -2.25,
+      -0.66
+     ],
+     [
+      -1.05,
+      -0.66
+     ],
+     [
+      -1.05,
+      0.66
+     ],
+     [
+      -2.25,
+      0.66
+     ]
+    ]
+   ],
+   "lit": [
+    {
+     "part": "red bar",
+     "box": [
+      [
+       -0.387,
+       -0.67,
+       2.518
+      ],
+      [
+       0.374,
+       0.67,
+       2.652
+      ]
+     ],
+     "hue": [
+      255,
+      40,
+      50
+     ],
+     "reach": 24,
+     "value": 0.5
+    },
+    {
+     "part": "cyan bar",
+     "box": [
+      [
+       -0.732,
+       -0.67,
+       2.236
+      ],
+      [
+       0.72,
+       0.67,
+       2.315
+      ]
+     ],
+     "hue": [
+      90,
+      230,
+      235
+     ],
+     "reach": 36,
+     "value": 0.55
+    },
+    {
+     "part": "cyan strip 1",
+     "box": [
+      [
+       1.205,
+       -0.67,
+       0.912
+      ],
+      [
+       1.269,
+       0.67,
+       1.935
+      ]
+     ],
+     "hue": [
+      90,
+      230,
+      235
+     ],
+     "reach": 36,
+     "value": 0.55
+    },
+    {
+     "part": "cyan strip 2",
+     "box": [
+      [
+       -1.276,
+       -0.67,
+       0.912
+      ],
+      [
+       -1.212,
+       0.67,
+       1.935
+      ]
+     ],
+     "hue": [
+      90,
+      230,
+      235
+     ],
+     "reach": 36,
+     "value": 0.55
+    },
+    {
+     "part": "cyan corner 1",
+     "box": [
+      [
+       0.824,
+       -0.67,
+       2.187
+      ],
+      [
+       0.952,
+       0.67,
+       2.32
+      ]
+     ],
+     "hue": [
+      90,
+      230,
+      235
+     ],
+     "reach": 36,
+     "value": 0.55
+    },
+    {
+     "part": "cyan corner 2",
+     "box": [
+      [
+       -0.96,
+       -0.67,
+       2.187
+      ],
+      [
+       -0.826,
+       0.67,
+       2.32
+      ]
+     ],
+     "hue": [
+      90,
+      230,
+      235
+     ],
+     "reach": 36,
+     "value": 0.55
+    },
+    {
+     "part": "red lamp",
+     "box": [
+      [
+       -1.765,
+       -0.67,
+       1.361
+      ],
+      [
+       -1.558,
+       0.67,
+       1.441
+      ]
+     ],
+     "hue": [
+      255,
+      40,
+      50
+     ],
+     "reach": 24,
+     "value": 0.5
+    },
+    {
+     "part": "control screen",
+     "box": [
+      [
+       -1.77,
+       -0.67,
+       1.198
+      ],
+      [
+       -1.558,
+       0.67,
+       1.357
+      ]
+     ],
+     "value": 0.6,
+     "gain": 0.8
+    }
+   ],
+   "measuredAt": 2.8662,
+   "placeable": {
+    "label": "PCC Customs, Scanner Arch",
+    "sound": 28,
+    "category": 210,
+    "light": {
+     "colour": 1,
+     "at": [
+      0.0,
+      0.4,
+      2.2
+     ]
+    }
+   }
+  },
+  "ek_bk_wxarch": {
+   "source": "built/wuxing-terminal--scanner-arch",
+   "height": 3.1321,
+   "colour": 1024,
+   "lit": [
+    {
+     "part": "green 1",
+     "box": [
+      [
+       0.691,
+       -1.52,
+       2.468
+      ],
+      [
+       1.229,
+       1.52,
+       2.573
+      ]
+     ],
+     "hue": [
+      90,
+      240,
+      70
+     ],
+     "reach": 45,
+     "value": 0.5
+    },
+    {
+     "part": "green 2",
+     "box": [
+      [
+       -0.42,
+       -1.52,
+       2.468
+      ],
+      [
+       0.103,
+       1.52,
+       2.573
+      ]
+     ],
+     "hue": [
+      90,
+      240,
+      70
+     ],
+     "reach": 45,
+     "value": 0.5
+    },
+    {
+     "part": "green 3",
+     "box": [
+      [
+       1.374,
+       -1.52,
+       2.001
+      ],
+      [
+       1.567,
+       1.52,
+       2.549
+      ]
+     ],
+     "hue": [
+      90,
+      240,
+      70
+     ],
+     "reach": 45,
+     "value": 0.5
+    },
+    {
+     "part": "green 4",
+     "box": [
+      [
+       -0.758,
+       -1.52,
+       2.001
+      ],
+      [
+       -0.557,
+       1.52,
+       2.549
+      ]
+     ],
+     "hue": [
+      90,
+      240,
+      70
+     ],
+     "reach": 45,
+     "value": 0.5
+    },
+    {
+     "part": "screen",
+     "box": [
+      [
+       -1.892,
+       -1.52,
+       1.218
+      ],
+      [
+       -1.388,
+       1.52,
+       1.52
+      ]
+     ],
+     "value": 0.3,
+     "saturation": 0.12
+    }
+   ],
+   "measuredAt": 3.1321,
+   "placeable": {
+    "label": "Wuxing Terminal, Cargo Scanner",
+    "sound": 28,
+    "category": 210,
+    "light": null
+   }
+  },
+  "ek_bk_uclanes": {
+   "source": "built/ucas-checkpoint--lane-gantry",
+   "height": 5.936,
+   "colour": 1024,
+   "square": false,
+   "walkUnder": true,
+   "lit": [
+    {
+     "part": "lamp 1",
+     "box": [
+      [
+       2.163,
+       0.0,
+       5.734
+      ],
+      [
+       2.75,
+       0.62,
+       5.997
+      ]
+     ],
+     "value": 0.6
+    },
+    {
+     "part": "lamp 2",
+     "box": [
+      [
+       -2.758,
+       0.0,
+       5.734
+      ],
+      [
+       -2.171,
+       0.62,
+       5.997
+      ]
+     ],
+     "value": 0.6
+    },
+    {
+     "part": "sign 1",
+     "box": [
+      [
+       0.818,
+       0.0,
+       3.876
+      ],
+      [
+       2.964,
+       0.62,
+       4.842
+      ]
+     ],
+     "value": 0.42,
+     "saturation": 0.12
+    },
+    {
+     "part": "sign 2",
+     "box": [
+      [
+       -1.33,
+       0.0,
+       3.876
+      ],
+      [
+       0.644,
+       0.62,
+       4.842
+      ]
+     ],
+     "value": 0.42,
+     "saturation": 0.12
+    },
+    {
+     "part": "sign 3",
+     "box": [
+      [
+       -2.964,
+       0.0,
+       3.876
+      ],
+      [
+       -1.502,
+       0.62,
+       4.842
+      ]
+     ],
+     "value": 0.42,
+     "saturation": 0.12
+    }
+   ],
+   "measuredAt": {
+    "height": 5.936,
+    "square": false
+   },
+   "placeable": {
+    "label": "UCAS Checkpoint, Lane Gantry",
+    "sound": 28,
+    "category": 208,
+    "light": {
+     "colour": 6,
+     "at": [
+      2.96,
+      0.42,
+      5.7
+     ]
+    }
+   }
+  },
+  "ek_bk_hacanopy": {
+   "source": "built/hub-access--lane-canopy",
+   "height": 3.9676,
+   "colour": 1024,
+   "walkUnder": true,
+   "lit": [
+    {
+     "part": "go",
+     "box": [
+      [
+       1.52,
+       1.6,
+       2.741
+      ],
+      [
+       1.999,
+       1.7,
+       3.063
+      ]
+     ],
+     "value": 0.42,
+     "saturation": 0.12
+    },
+    {
+     "part": "stop",
+     "box": [
+      [
+       -1.994,
+       1.6,
+       2.741
+      ],
+      [
+       -1.516,
+       1.7,
+       3.063
+      ]
+     ],
+     "value": 0.42,
+     "saturation": 0.12
+    }
+   ],
+   "measuredAt": 3.9676,
+   "placeable": {
+    "label": "Hub Access, Lane Canopy",
+    "sound": 18,
+    "category": 217,
+    "light": null
+   }
+  },
+  "ek_bk_nnturns": {
+   "source": "built/neonet-hub--turnstile",
+   "height": 1.05,
+   "colour": 1024,
+   "lit": [
+    {
+     "part": "arrow 1",
+     "box": [
+      [
+       0.475,
+       -0.51,
+       0.983
+      ],
+      [
+       0.655,
+       0.51,
+       1.032
+      ]
+     ],
+     "hue": [
+      150,
+      250,
+      70
+     ],
+     "reach": 36,
+     "value": 0.4
+    },
+    {
+     "part": "arrow 2",
+     "box": [
+      [
+       -0.655,
+       -0.51,
+       0.983
+      ],
+      [
+       -0.475,
+       0.51,
+       1.032
+      ]
+     ],
+     "hue": [
+      150,
+      250,
+      70
+     ],
+     "reach": 36,
+     "value": 0.4
+    },
+    {
+     "part": "wing frames",
+     "box": [
+      [
+       -0.43,
+       -0.05,
+       0.25
+      ],
+      [
+       0.43,
+       0.05,
+       0.97
+      ]
+     ],
+     "hue": [
+      196,
+      130,
+      255
+     ],
+     "reach": 25,
+     "value": 0.55
+    },
+    {
+     "part": "edge lines",
+     "box": [
+      [
+       -0.71,
+       -0.5,
+       0.93
+      ],
+      [
+       0.71,
+       0.5,
+       1.06
+      ]
+     ],
+     "hue": [
+      196,
+      130,
+      255
+     ],
+     "reach": 25,
+     "value": 0.55,
+     "saturation": 0.2
+    }
+   ],
+   "measuredAt": 1.05,
+   "placeable": {
+    "label": "NeoNET Hub, Glass Turnstile",
+    "sound": 28,
+    "category": 210,
+    "light": null
+   },
+   "glass": [
+    {
+     "part": "wing 1",
+     "corners": [
+      [
+       0.395,
+       0.0,
+       0.31
+      ],
+      [
+       0.03,
+       0.0,
+       0.31
+      ],
+      [
+       0.03,
+       0.0,
+       0.91
+      ],
+      [
+       0.395,
+       0.0,
+       0.91
+      ]
+     ],
+     "colour": [
+      170,
+      90,
+      255
+     ],
+     "strength": 0.35
+    },
+    {
+     "part": "wing 2",
+     "corners": [
+      [
+       -0.03,
+       0.0,
+       0.31
+      ],
+      [
+       -0.395,
+       0.0,
+       0.31
+      ],
+      [
+       -0.395,
+       0.0,
+       0.91
+      ],
+      [
+       -0.03,
+       0.0,
+       0.91
+      ]
+     ],
+     "colour": [
+      170,
+      90,
+      255
+     ],
+     "strength": 0.35
+    }
+   ]
+  },
+  "ek_bk_dwtriage": {
+   "source": "built/docwagon-station--triage-desk",
+   "height": 2.7462,
+   "colour": 1024,
+   "blocks": [
+    [
+     [
+      -2.56,
+      0.52
+     ],
+     [
+      2.47,
+      0.52
+     ],
+     [
+      2.47,
+      1.26
+     ],
+     [
+      -2.56,
+      1.26
+     ]
+    ],
+    [
+     [
+      -2.46,
+      -1.24
+     ],
+     [
+      2.47,
+      -1.24
+     ],
+     [
+      2.47,
+      -1.04
+     ],
+     [
+      -2.46,
+      -1.04
+     ]
+    ]
+   ],
+   "lit": [
+    {
+     "part": "ceiling lamp 1",
+     "box": [
+      [
+       1.08,
+       0.0,
+       2.254
+      ],
+      [
+       1.846,
+       1.27,
+       2.334
+      ]
+     ],
+     "value": 0.82
+    },
+    {
+     "part": "ceiling lamp 2",
+     "box": [
+      [
+       0.159,
+       0.0,
+       2.254
+      ],
+      [
+       0.96,
+       1.27,
+       2.334
+      ]
+     ],
+     "value": 0.82
+    },
+    {
+     "part": "ceiling lamp 3",
+     "box": [
+      [
+       -0.802,
+       0.0,
+       2.254
+      ],
+      [
+       0.021,
+       1.27,
+       2.334
+      ]
+     ],
+     "value": 0.82
+    },
+    {
+     "part": "ceiling lamp 4",
+     "box": [
+      [
+       -1.746,
+       0.0,
+       2.254
+      ],
+      [
+       -0.939,
+       1.27,
+       2.334
+      ]
+     ],
+     "value": 0.82
+    },
+    {
+     "part": "red lamp 1",
+     "box": [
+      [
+       1.612,
+       -1.1,
+       1.682
+      ],
+      [
+       2.001,
+       -0.9,
+       1.785
+      ]
+     ],
+     "hue": [
+      255,
+      40,
+      40
+     ],
+     "reach": 24,
+     "value": 0.7
+    },
+    {
+     "part": "red lamp 2",
+     "box": [
+      [
+       -2.015,
+       -1.1,
+       1.682
+      ],
+      [
+       -1.661,
+       -0.9,
+       1.785
+      ]
+     ],
+     "hue": [
+      255,
+      40,
+      40
+     ],
+     "reach": 24,
+     "value": 0.7
+    },
+    {
+     "part": "counter strip",
+     "box": [
+      [
+       -1.643,
+       0.0,
+       0.229
+      ],
+      [
+       1.458,
+       1.27,
+       0.343
+      ]
+     ],
+     "value": 0.6,
+     "saturation": 0.3
+    }
+   ],
+   "measuredAt": 2.7462,
+   "placeable": {
+    "label": "DocWagon Station, Triage Desk",
+    "sound": 28,
+    "category": 218,
+    "light": {
+     "colour": 1,
+     "at": [
+      0.0,
+      0.1,
+      2.3
+     ]
+    }
+   }
+  },
+  "ek_bk_ocstand": {
+   "source": "built/olympics-complex--concession-stand",
+   "height": 2.6039,
+   "colour": 1024,
+   "lit": [
+    {
+     "part": "sign",
+     "box": [
+      [
+       -1.088,
+       0.0,
+       2.164
+      ],
+      [
+       0.975,
+       1.22,
+       2.507
+      ]
+     ],
+     "value": 0.75,
+     "gain": 0.7
+    },
+    {
+     "part": "strip",
+     "box": [
+      [
+       -1.86,
+       1.05,
+       1.989
+      ],
+      [
+       1.869,
+       1.13,
+       2.05
+      ]
+     ],
+     "hue": [
+      250,
+      200,
+      20
+     ],
+     "reach": 30,
+     "value": 0.5
+    },
+    {
+     "part": "window",
+     "box": [
+      [
+       -1.841,
+       0.0,
+       1.175
+      ],
+      [
+       1.841,
+       1.22,
+       1.895
+      ]
+     ],
+     "value": 0.55,
+     "gain": 0.45
+    }
+   ],
+   "measuredAt": 2.6039,
+   "placeable": {
+    "label": "Olympics Complex, Concession Stand",
+    "sound": 28,
+    "category": 218,
+    "light": {
+     "colour": 6,
+     "at": [
+      0.0,
+      0.7,
+      2.1
+     ]
+    }
+   }
+  },
+  "ek_bk_azwatch": {
+   "source": "built/aztechnology-compound--surveillance-console",
+   "height": 1.9842,
+   "colour": 1024,
+   "measuredAt": 1.9842,
+   "placeable": {
+    "label": "Aztechnology Compound, Dead Surveillance Console",
+    "sound": 28,
+    "category": 210,
+    "light": null
+   }
+  },
+  "ek_bk_tbcache": {
+   "source": "built/tbird-hangar--crate-cache",
+   "height": 1.75,
+   "colour": 1024,
+   "square": false,
+   "lit": [
+    {
+     "part": "lamp",
+     "box": [
+      [
+       0.06,
+       -0.78,
+       0.405
+      ],
+      [
+       0.88,
+       -0.6,
+       0.455
+      ]
+     ],
+     "value": 0.5
+    }
+   ],
+   "measuredAt": {
+    "height": 1.75,
+    "square": false
+   },
+   "placeable": {
+    "label": "T-Bird Hangar, Hidden Crate Cache",
+    "sound": 28,
+    "category": 216,
+    "light": {
+     "colour": 6,
+     "at": [
+      0.35,
+      -0.5,
+      0.5
+     ]
+    }
+   }
   }
  }
 }

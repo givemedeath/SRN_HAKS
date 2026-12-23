@@ -1,0 +1,262 @@
+from pathlib import Path
+import re
+import tempfile
+import unittest
+
+import numpy as np
+
+from tools.itemkit import firearm_fx_pilot as fx
+from tools.itemkit import moving_gun_fixture as fixture
+from tools.itemkit import procgun
+
+FIRES = {'fire_pst': (.5,), 'fire_pstb': (.44, .5, .56), 'fire_pstt': tuple(.0625 * i for i in range(1, 11)), 'fire_dpst': (.5,)}
+EMITTER = '''node emitter {name}
+  parent old
+  update Explosion
+  position 0 {y} -.2
+  orientation 0 0 0 0
+''' + ''.join(f'  {field} 0\n' for field in dict.fromkeys((*fx.FLASH_FIELDS, 'sizeStart', 'sizeEnd', 'texture', 'fps', 'framestart', 'frameend', 'velocity', 'randvel',
+                                                           'spread', 'mass', 'bounce_co', 'particleRot', 'bounce', 'xgrid', 'ygrid'))) + 'endnode\n'
+
+
+class Motion(unittest.TestCase):
+    def test_every_key_track_runs_forward_from_rest_to_rest(self):
+        for clip, shots in FIRES.items():
+            for name, keys in zip(('slide', 'barrel', 'hammer', 'trigger'), procgun.strokes(shots)):
+                times = [t for t, _ in keys]
+                self.assertEqual((times[0], times[-1]), (0., 1.), (clip, name))
+                self.assertTrue(all(b > a for a, b in zip(times, times[1:])), (clip, name, times))
+                self.assertEqual(keys[0][1], keys[-1][1], (clip, name))
+
+    def test_the_slide_opens_and_closes_once_for_every_shot(self):
+        for shots in FIRES.values():
+            slide = procgun.strokes(shots)[0]
+            for t in shots:
+                near = [v for at, v in slide if t - .009 <= at <= t + .126]
+                self.assertEqual(near[:4], [0., 1., 1., 0.])
+            self.assertEqual(sum(v for _, v in slide), 2 * len(shots))
+
+    def test_a_quiet_clip_holds_every_part_at_rest(self):
+        nodes = procgun.key_nodes(procgun.DESIGN, [], 'wbwsl_b_053')
+        for part in procgun.MOVING:
+            block = re.search(rf'(?ms)^  node dummy {part}\n.*?^  endnode\n', nodes)[0]
+            for rows in re.findall(r'key (\d+)\n((?:      .*\n)+)    endlist\n', block):
+                values = {line.split(None, 1)[1] for line in rows[1].splitlines()}
+                self.assertEqual((int(rows[0]), len(values)), (2, 1), part)
+
+    def test_a_gun_without_moving_parts_gets_no_tracks(self): self.assertEqual(procgun.key_nodes(procgun.DESIGN, [.5], 'r', []), '')
+
+    def test_the_slide_travels_back_along_the_bore(self):
+        nodes = procgun.key_nodes(procgun.DESIGN, [.5], 'r'); rows = re.search(r'node dummy slide\n.*\n    positionkey \d+\n((?:      .*\n)+)', nodes)[1]
+        at = np.array([[float(v) for v in line.split()[1:]] for line in rows.splitlines()]); step = at[2] - at[0]
+        self.assertAlmostEqual(np.linalg.norm(step), procgun.DESIGN['stroke'], 5)
+        self.assertGreater(step[2], 0)      # the muzzle looks down -z
+        np.testing.assert_allclose(step / np.linalg.norm(step), -procgun.direction((0, 1, 0)), atol=1e-4)
+
+
+class Shapes(unittest.TestCase):
+    def test_the_native_turn_is_a_rotation_that_puts_the_grip_upright(self):
+        np.testing.assert_allclose(procgun.TURN @ procgun.TURN.T, np.eye(3), atol=1e-12); self.assertAlmostEqual(np.linalg.det(procgun.TURN), 1)
+        leaning = np.array([0, np.sin(procgun.RAKE), np.cos(procgun.RAKE)]); np.testing.assert_allclose(procgun.direction(leaning), (0, 1, 0), atol=1e-12)
+
+    def closed(self, p):
+        points, index = np.unique(p.reshape(-1, 3).round(6), axis=0, return_inverse=True); faces = index.reshape(-1, 3)
+        edges = [tuple(e) for f in faces for e in ((f[0], f[1]), (f[1], f[2]), (f[2], f[0]))]
+        self.assertEqual(len(edges), len(set(edges))); self.assertEqual(set(edges), {(b, a) for a, b in edges})
+        return float((p[:, 0] * np.cross(p[:, 1], p[:, 2])).sum() / 6)
+
+    def test_the_case_is_a_closed_shell_of_its_size(self):
+        p, n, u = procgun.case_mesh(.0062, .029); volume = self.closed(p)
+        self.assertGreater(volume, 0); self.assertLess(volume, np.pi * .0062 ** 2 * .029)
+        np.testing.assert_allclose(np.ptp(p.reshape(-1, 3), axis=0)[2], .029, atol=1e-9); self.assertLess(len(p), 200)
+        self.assertTrue((u >= 0).all() and (u <= 1).all()); np.testing.assert_allclose(np.linalg.norm(n, axis=2), 1, atol=1e-6)
+        self.assertGreater((procgun.flat(p) * n).sum(2).min(), 0)
+
+    def test_a_level_the_grip_does_not_reach_is_not_measured(self):
+        with tempfile.TemporaryDirectory() as folder:
+            box = procgun.boxes({'shadow': [[.017, [-.03, .03], [-.012, .012], 0]]}); np.savez(Path(folder) / 'parts.npz', frame_p=box)
+            rows = procgun.grip_sections(folder); self.assertEqual([row['depth'] is None for row in rows], [True, False, False, False, True])
+
+    def test_the_shadow_boxes_are_closed(self): self.assertGreater(self.closed(procgun.boxes(procgun.DESIGN)), 0)
+
+    def test_an_emitter_is_aimed_by_its_axis_and_angle(self):
+        x, y, z, angle = map(float, procgun.aimed((1, .2, .3)).split()); k = np.array([x, y, z]); v = np.array([0, 0, 1.])
+        turned = v * np.cos(angle) + np.cross(k, v) * np.sin(angle) + k * (k @ v) * (1 - np.cos(angle)); wanted = np.array([1, .2, .3])
+        np.testing.assert_allclose(turned, wanted / np.linalg.norm(wanted), atol=1e-5)
+
+
+class Model(unittest.TestCase):
+    def setUp(self):
+        self.folder = tempfile.TemporaryDirectory(); self.addCleanup(self.folder.cleanup); root = Path(self.folder.name); rng = np.random.default_rng(1); rows = {}
+        for part in ('frame', *procgun.MOVING): rows |= {f'{part}_p': rng.random((4, 3, 3)), f'{part}_n': np.tile((0, 0, 1.), (4, 3, 1)), f'{part}_u': rng.random((4, 3, 2))}
+        np.savez(root / 'parts.npz', **rows); old = root / 'old'
+        for source, names in ((fx.OLD_FLASH, ('muzzle_flash01', 'muzzle_flash02')), (fx.OLD_CASING, ('Casings',))):
+            path = old / source[0]; path.parent.mkdir(parents=True); path.write_text(''.join(EMITTER.format(name=name, y=index) for index, name in enumerate(names)))
+        self.text = procgun.model(root, procgun.DESIGN, 53, 'srn_shrike', old)
+
+    def test_one_node_per_moving_part_and_a_key_track_in_every_clip(self):
+        geometry, clips = self.text.split('endmodelgeom')[0], re.findall(r'(?ms)^newanim (\S+) .*?^doneanim', self.text)
+        for part in ('gun', *procgun.MOVING, 'cast'): self.assertEqual(geometry.count(f'node trimesh {part}\n'), 1)
+        wanted = sum(len(slots) for _, _, slots in fx.effect_clips('fire_pst')) + len(fx.quiet_names())
+        self.assertEqual(len(clips), wanted)
+        for part in procgun.MOVING: self.assertEqual(self.text.count(f'  node dummy {part}\n'), wanted)
+        self.assertEqual(self.text.count('donemodel'), 1); self.assertTrue(self.text.isascii())
+
+    def test_the_keys_follow_the_clips_own_shots(self):
+        clip = re.search(r'(?ms)^newanim fire_pstb_hm .*?^doneanim', self.text)[0]
+        self.assertEqual(re.findall(r'event (\S+) detonate', clip), ['0.44', '0.5', '0.56']); slide = re.search(r'(?ms)node dummy slide.*?positionkey (\d+)', clip)
+        self.assertEqual(int(slide[1]), 14)
+
+    def test_the_casing_emitter_throws_the_case_model(self):
+        block = re.search(r'(?ms)^node emitter srn_casing\n.*?^endnode\n', self.text)[0]
+        self.assertEqual(re.findall(r'(?m)^\s*chunkName (\S+)', block), [procgun.CASE]); self.assertIn('update Explosion', block)
+        self.assertIn(f'newmodel {procgun.CASE}\n', procgun.case_model(.0062, .029)); self.assertLessEqual(len(procgun.CASE), 16)
+
+    def test_the_pilots_muzzle_is_put_back(self): self.assertEqual(fx.muzzle.__name__, 'muzzle')
+
+
+class Package(unittest.TestCase):
+    ITEM = 'sr4-hammerli-620s-bc108e405c'
+
+    def files(self, folder, texture='srbc108e40_053', head=bytes(4)):
+        folder.mkdir()
+        for name, body in (('wbwsl_b_053.mdl', head + texture.encode()), ('iwbwsl_b_053.tga', b'i'), ('srbc108e40_053.tga', b't'), ('srn_shell_pst.mdl', head), ('srn_shell_pst.tga', b's')): (folder / name).write_bytes(body)
+        return folder
+
+    def test_names_follow_the_catalogue_item(self):
+        self.assertEqual(procgun.names(self.ITEM, 53), {'blueprint': 'srbc108e40_3', 'texture': 'srbc108e40_053', 'hak': 'srbc108e40h'})
+        with self.assertRaises(ValueError): procgun.names('shrike', 53)
+
+    def test_the_publisher_reads_the_package(self):
+        from tools.itemkit import publish
+        with tempfile.TemporaryDirectory() as folder:
+            run = Path(folder) / 'run'; procgun.package(self.files(Path(folder) / 'r'), run, 53, self.ITEM, 'Hammerli 620S')
+            (run / 'fixture/userdir/modules').mkdir(parents=True); (run / 'fixture/userdir/modules/one.mod').write_bytes(b'')
+            found = publish.survey(self.ITEM, run)
+            self.assertEqual((found.name, found.blueprint, found.appearance, found.firearm), ('Hammerli 620S', 'srbc108e40_3', 53, True))
+            self.assertEqual(found.shared, ['wbwsl_m_011', 'wbwsl_t_011'])
+            self.assertEqual(sorted(found.files), ['iwbwsl_b_053.tga', 'srbc108e40_053.tga', 'srbc108e40_3.uti', 'srn_shell_pst.mdl', 'srn_shell_pst.tga', 'wbwsl_b_053.mdl'])
+
+    def test_a_private_texture_an_uncompiled_model_or_a_stray_file_is_refused(self):
+        with tempfile.TemporaryDirectory() as folder:
+            stray = self.files(Path(folder) / 'c'); (stray / 'more.tga').write_bytes(b'')
+            for bad in (self.files(Path(folder) / 'a', texture='srn_hammerli'), self.files(Path(folder) / 'b', head=b'newm'), stray):
+                with self.assertRaises(ValueError): procgun.package(bad, Path(folder) / 'out', 53, self.ITEM, 'Hammerli 620S')
+            self.assertFalse((Path(folder) / 'out').exists())
+
+
+class Traced(unittest.TestCase):
+    """What a gun traced from a catalogue picture changes: no hammer, its own shadow, port and texture."""
+    def test_a_design_without_a_hammer_gets_no_hammer_track(self):
+        text = procgun.key_nodes(procgun.DESIGN, [.5], 'gun', ['slide', 'barrel', 'trigger'])
+        self.assertEqual(re.findall(r'node dummy (\S+)', text), ['slide', 'barrel', 'trigger'])
+
+    def test_a_designs_own_shadow_boxes_are_used(self):
+        d = {**procgun.DESIGN, 'shadow': [[.01, [0, .2], [0, .05], 0]]}
+        self.assertEqual(len(procgun.boxes(d)), 12); self.assertAlmostEqual(float(procgun.boxes(d)[..., 1].max()), .2)
+
+    def test_the_skin_fills_the_background_from_the_nearest_inside_colour(self):
+        from PIL import Image
+        with tempfile.TemporaryDirectory() as folder:
+            folder = Path(folder); picture = np.zeros((120, 220, 3), np.uint8); mask = np.zeros((120, 220), np.uint8)
+            mask[10:110, 10:210] = 255; mask[45:75, 90:130] = 0; picture[mask > 0] = (200, 40, 40)      # a frame with a hole, black outside
+            Image.fromarray(picture).save(folder / 'p.png'); Image.fromarray(mask).save(folder / 'm.png')
+            sheet = np.asarray(procgun.skin(folder / 'p.png', folder / 'm.png', folder, 500)); self.assertEqual(sheet.shape, (500, 500, 3))
+            self.assertLess(np.abs(sheet[:250].astype(int) - (160, 32, 32)).max(), 6); self.assertGreater(len(np.unique(sheet[300:].reshape(-1, 3), axis=0)), 5)
+
+    def test_the_skin_makes_its_folder_and_refuses_a_picture_over_the_plain_squares(self):
+        from PIL import Image
+        with tempfile.TemporaryDirectory() as folder:
+            folder = Path(folder)
+            for name, high in (('long', 100), ('tall', 180)): Image.new('RGB', (200, high), (200, 40, 40)).save(folder / f'{name}.png'); Image.new('L', (200, high), 255).save(folder / f'{name}-mask.png')
+            procgun.skin(folder / 'long.png', folder / 'long-mask.png', folder / 'new/skin', 500); self.assertTrue((folder / 'new/skin/diffuse.png').is_file())
+            procgun.icon(folder / 'long.png', folder / 'new/icon', 53); self.assertTrue((folder / 'new/icon/iwbwsl_b_053.tga').is_file())
+            with self.assertRaises(ValueError): procgun.skin(folder / 'tall.png', folder / 'tall-mask.png', folder, 500)
+
+
+class Fixture(unittest.TestCase):
+    def test_views_fill_missing_cells_and_refuse_a_label_with_a_space(self):
+        lines = fixture.views_table([{'label': 'slow', 'speed': .1}]).decode().splitlines(); self.assertEqual(lines[2].split(), list(fixture.COLUMNS))
+        self.assertEqual(len(lines[3].split()), len(fixture.COLUMNS) + 1); self.assertIn('0.1', lines[3].split())
+        for bad in ([{'label': 'two words'}], [{'label': ''}], [{'label': 'a'}, {'label': 'a'}], [{'label': 'a', 'mode': 'atack'}], [{'label': 'a', 'actor': 'orc'}], [{'label': 'a', 'gun': 2}],
+                    [{'label': 'Slow'}, {'label': 'slow'}], [{'label': 'a/b'}], [{'label': 'a.'}], [{}], [{'label': 'a', 'clip': ''}], [{'label': 'a', 'clip': 'fire pst'}], [{'label': 'a', 'distance': 3}],
+                    [{'label': 'a', 'speed': 0}], [{'label': 'a', 'mode': 'cut', 'speed': .08, 'hold': 3}]):
+            with self.subTest(bad), self.assertRaises(AssertionError): fixture.views_table(bad, 1)
+        fixture.views_table([{'label': 'a', 'mode': 'cut', 'speed': .08, 'hold': 6}, {'label': 'a.2'}], 1)
+
+    def test_a_folder_without_packs_is_refused_before_anything_is_made(self):
+        with tempfile.TemporaryDirectory() as folder:
+            with self.assertRaises(ValueError): fixture.build(Path(folder) / 'out', folder, [53], folder, Path(folder) / 'none', folder)
+            self.assertFalse((Path(folder) / 'out').exists())
+
+    def test_a_client_that_cannot_be_checked_is_closed(self):
+        class Client:
+            closed = 0
+            def start(self, *_a, **_k): return type('Process', (), {'pid': 7})
+            def running(self): raise ValueError('Could not list running game clients')
+            def stop(self, process): self.closed += 1
+        client = Client()
+        with self.assertRaises(ValueError): fixture.started(client, '', '', (1, 1), 0)
+        self.assertEqual(client.closed, 1)
+
+    class Clock:
+        """Time that passes only when the code sleeps or a picture is taken, so a busy machine changes nothing."""
+        now = 0.
+        def monotonic(self): return self.now
+        def sleep(self, seconds): self.now += seconds
+
+    def filmed(self, folder, clock, grab, script):
+        """`film` over a pretend game: `script` holds (seconds from the start, log line)."""
+        from unittest import mock
+        from tools.armorkit import client
+        tail = mock.Mock(); tail.lines.side_effect = lambda: [line for at, line in script if clock.now >= at]
+        views = [{'label': label, 'hold': .4} for label in ('one', 'two')]; user = Path(folder) / 'user'; (user / 'override').mkdir(parents=True)
+        with mock.patch.multiple(client, LogTail=mock.Mock(return_value=tail), start=mock.Mock(return_value=mock.Mock(pid=7, poll=lambda: None)), running=lambda: [7], stop=mock.Mock(), grab=grab), mock.patch.object(fixture, 'time', clock):
+            return fixture.film(user, views, Path(folder) / 'shots', 'game')
+
+    SCRIPT = ((0, 'MGUN_VIEW n=0 label=one'), (1.0, 'MGUN_VIEW n=1 label=two'), (1.8, 'MGUN_DONE'))
+
+    def test_a_picture_taken_after_its_views_hold_is_dropped(self):
+        from PIL import Image
+        calls, clock = [], self.Clock()
+        def grab(_pid):
+            calls.append(1); clock.sleep(.8 if len(calls) == 3 else .02); return Image.new('RGB', (4, 4))      # the third ends after the hold
+        with tempfile.TemporaryDirectory() as folder:
+            record = self.filmed(folder, clock, grab, self.SCRIPT); self.assertEqual(record[0]['frames'], 2); self.assertGreater(record[1]['frames'], 2)
+            self.assertEqual(len(list((Path(folder) / 'shots/one').iterdir())), 2)
+
+    def test_a_picture_that_cannot_be_written_stops_the_run(self):
+        class Broken:
+            def convert(self, _mode): raise OSError('disk full')
+        clock = self.Clock()
+        def grab(_pid): clock.sleep(.05); return Broken()
+        with tempfile.TemporaryDirectory() as folder, self.assertRaises(OSError): self.filmed(folder, clock, grab, self.SCRIPT)
+
+    def test_a_view_without_a_picture_stops_the_run(self):
+        from PIL import Image
+        clock = self.Clock()
+        def grab(_pid):
+            clock.sleep(.05)
+            if clock.now < 1: raise OSError('screen grab failed')
+            return Image.new('RGB', (4, 4))
+        with tempfile.TemporaryDirectory() as folder, self.assertRaisesRegex(RuntimeError, 'No picture was taken of one$'): self.filmed(folder, clock, grab, self.SCRIPT)
+
+    def test_a_client_that_slips_in_is_waited_for_and_never_joined(self):
+        class Process: pid = 7
+        class Client:
+            tries, waits, closed = 0, 0, 0
+            def wait_free(self, timeout, poll): self.waits += 1
+            def start(self, *_a, **_k):
+                self.tries += 1
+                if self.tries == 1: raise ValueError('A game client is already running; it is not ours to reuse or close')
+                return Process
+            def running(self): return [7, 9] if self.tries == 2 else [7]      # the second try starts beside another's
+            def stop(self, process): self.closed += 1
+        client = Client(); self.assertEqual(fixture.started(client, '', '', (1, 1), 60), Process); self.assertEqual((client.tries, client.waits, client.closed), (3, 3, 1))
+        with self.assertRaises(ValueError): fixture.started(Client(), '', '', (1, 1), 0)
+
+    def test_client_rules_are_in_the_settings(self):
+        self.assertEqual(fixture.LIMITS.count('target-fps = 200'), 3); self.assertIn('enabled = true', fixture.LIMITS)
+
+
+if __name__ == '__main__': unittest.main()

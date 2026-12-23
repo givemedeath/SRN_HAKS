@@ -77,6 +77,7 @@ name were redrawn for the 2070s.
   writes a material of the picture's own name beside it, and `srn_screen_fs.shd` moves what the still picture shows: an
   interface's cells and scan bar, a trace's sweep, a broadcast's drift and tears, a map's rings, a menu's chosen row.
   Envkit props move the blue and green light of their illumination map (`srn_screenp_fs.shd`); amber, white and red are lamps.
+  One with green lamps beside its screen is listed under `blue`, and its blue light alone moves (the Wuxing cargo scanner).
   Both fragment shaders include the shared helper `srn_placeable/srn_screen.shd`.
   A flipbook of each would not fit the pack. Dark screens (`monitor`, `monitor2`) are off and stay still;
   `udp2_p_tv`, the wall television, was off too until 2026-12-08 (user: "Our displays should all be animated") and
