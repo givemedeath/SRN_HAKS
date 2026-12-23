@@ -12,6 +12,7 @@
   "Corporate",
   "Industrial",
   "Civic",
+  "Security",
   "Arcology",
   "Joins",
   "Unsorted"
@@ -181,8 +182,8 @@
    "set": "dgt04",
    "name": "Police_Station",
    "key": "Police_Station",
-   "category": "Civic",
-   "display": "Civic: Police Station",
+   "category": "Security",
+   "display": "Security: Police Station",
    "reason": "kept"
   },
   {
@@ -1662,8 +1663,8 @@
    "set": "udp1",
    "name": "Police Station 2x3",
    "was": "Police Station 2x3",
-   "category": "Civic",
-   "display": "Civic: Police Station 2x3"
+   "category": "Security",
+   "display": "Security: Police Station 2x3"
   },
   {
    "set": "udp1",
@@ -2123,48 +2124,48 @@
    "set": "dgt04",
    "name": "Eagle_Security",
    "was": "Eagle Security Precinct 3x3",
-   "category": "Unsorted",
-   "display": "Unsorted: Eagle Security Precinct 3x3",
+   "category": "Security",
+   "display": "Security: Eagle Security Precinct 3x3",
    "envkit": true
   },
   {
    "set": "udp1",
    "name": "Eagle_Security",
    "was": "Eagle Security Precinct 3x3",
-   "category": "Unsorted",
-   "display": "Unsorted: Eagle Security Precinct 3x3 (suburb)",
+   "category": "Security",
+   "display": "Security: Eagle Security Precinct 3x3 (suburb)",
    "envkit": true
   },
   {
    "set": "dgt04",
    "name": "Knight_Errant",
    "was": "Knight Errant Post 3x3",
-   "category": "Unsorted",
-   "display": "Unsorted: Knight Errant Post 3x3",
+   "category": "Security",
+   "display": "Security: Knight Errant Post 3x3",
    "envkit": true
   },
   {
    "set": "udp1",
    "name": "Knight_Errant",
    "was": "Knight Errant Post 3x3",
-   "category": "Unsorted",
-   "display": "Unsorted: Knight Errant Post 3x3 (suburb)",
+   "category": "Security",
+   "display": "Security: Knight Errant Post 3x3 (suburb)",
    "envkit": true
   },
   {
    "set": "dgt04",
    "name": "ZDF_Command",
    "was": "ZDF Command Post 3x3",
-   "category": "Unsorted",
-   "display": "Unsorted: ZDF Command Post 3x3",
+   "category": "Security",
+   "display": "Security: ZDF Command Post 3x3",
    "envkit": true
   },
   {
    "set": "udp1",
    "name": "ZDF_Command",
    "was": "ZDF Command Post 3x3",
-   "category": "Unsorted",
-   "display": "Unsorted: ZDF Command Post 3x3 (suburb)",
+   "category": "Security",
+   "display": "Security: ZDF Command Post 3x3 (suburb)",
    "envkit": true
   },
   {
