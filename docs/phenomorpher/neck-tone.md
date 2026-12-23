@@ -37,6 +37,9 @@ the nape is gone. The Large bodies share the same neck textures and were not tou
 - `python tools/heads/neck_tone.py check` compares all twenty bodies; `test_neck_tone.py` runs it on the published pack.
 - `head_setup` refuses a workspace `bodySkinReferences` neck whose shade is not the published body's. Copy the new
   `srn_body` necks into existing head workspaces before the next batch.
+- A head set up earlier holds its own copy in `inputs/body-skin.plt`. Rewriting its manifest and `publish_library.py stage`
+  refuse an old one: copy the new neck there, update its SHA-256 under `inputs.bodySkin` in the head's `overrides.json`,
+  write the manifest again and rerun the palette stage.
 
 ## Not changed here
 

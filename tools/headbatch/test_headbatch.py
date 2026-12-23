@@ -1176,7 +1176,7 @@ class Setup(Base):
         stale = bytearray(body.read_bytes()); stale[24::2] = bytes([119])*len(stale[24::2])
         old = self.root/'old-skin.plt'; old.write_bytes(stale)
         with self.assertRaisesRegex(guards.Refused, 'skin shade 119, the published body 145'):
-            head_setup.check_body_skin(old, 'elf', 'male')
+            head_setup.check_body_skin(old, 'pme0', 'the copy')
         self.workspace.data['headQualityProfile'] = 'face-v1'
         self.workspace.data['bodySkinReferences'] = {'elf-male': body.name}
         path = head_setup.set_up(self.workspace, 'elf-male-a', design, approval='fixture selection', check=lambda *_: None)
@@ -1195,6 +1195,11 @@ class Setup(Base):
         self.assertTrue(overrides['mesh']['neck']['$replace'])
         head_setup.write_manifest(self.workspace, 'elf-male-a', check=lambda *_: None)
         self.assertEqual(guards.read(path), data)
+        kept = path.parent/data['inputs']['bodySkin']['path']; kept.write_bytes(stale)
+        with self.assertRaisesRegex(guards.Refused, 'elf-male-a: inputs/body-skin.plt .*skin shade 119'):
+            head_setup.write_manifest(self.workspace, 'elf-male-a', check=lambda *_: None)
+        self.assertEqual(guards.read(path), data, 'a refused rewrite leaves the manifest')
+        kept.write_bytes(body.read_bytes())
 
         config = dict(config, cameras=review_cameras([[0, 0, 0], [1, 1, 1]], config['frontAngleDegrees']))
         plan = render_plan(config)

@@ -1014,6 +1014,8 @@
       "tools/headbatch/workspace.py"
     ],
     "tools/headbatch/publish_library.py": [
+      "tools/headbatch/guards.py",
+      "tools/headbatch/head_setup.py",
       "tools/headbatch/library-crops.json"
     ],
     "tools/headbatch/reference_record.py": [
@@ -7279,6 +7281,7 @@
       "srn_body"
     ],
     "tools/headbatch/test_publish_library.py": [
+      "srn_body",
       "srn_head"
     ],
     "tools/heads/build_head_fixture.py": [

@@ -40,13 +40,16 @@ Operations, applied in order, each on the texels its "when" selects (mapped texe
   relief     shade flat paint by the model's own shape: texels standing out from the surface averaged over "radius" metres
              get lighter and recessed ones darker, "gain" shades at the selection's 95th percentile of relief.
   islands    connected patches of the selection (one channel at a time, joined across UV seams on a "cell" metre grid)
-             smaller than "maxArea" square centimetres move to the channel that borders them most ("to" limits it, at
-             least "minShare" of the border, default 0.6) and take its nearest shades. Repairs holes and stray patches
+             smaller than "maxArea" square centimetres move to the other channel that borders them most ("to" limits it, at
+             least "minShare" of the border with other channels, default 0.6) and take its nearest shades. Unselected
+             texels of the patch's own channel do not count, so select whole patches: a selection that cuts through a
+             large area moves the piece it cuts off. Repairs holes and stray patches
              that are too large for relabel. A patch that reaches into a "keep" sphere stays as it is.
 The spec's optional "texture" names the texture the trimeshes sample and the output PLT (default: the model name).
 Every operation needs a unique "name" and takes only its documented keys; an operation that selects nothing refuses unless "allowEmpty" is true, and one
 that changes more than "maxFraction" (default 0.25) of the mapped texels refuses. Unmapped padding texels follow their
-nearest mapped texel wherever that texel changed, so filtering never bleeds the old value.
+nearest mapped texel wherever that texel changed, so filtering never bleeds the old value. The client draws shades 254
+and 255 as dark reflections, so texels that level or relief brightened end at 253 at most.
 """
 import argparse
 import hashlib
@@ -63,6 +66,7 @@ from headkit.predicates import Values, when  # noqa: E402
 from headkit.paint import colour_values, surface_outline  # noqa: E402
 
 SCHEMA = 1
+BRIGHTEST = 253  # the client draws 254 and 255 as dark reflections
 PLT_MAGIC = b'PLT V1  '
 # Stock palette per PLT channel (headbatch names, pal-*.tga); cloth and leather are optional for heads.
 PALETTE_FILES = {0: 'pal-skin01.tga', 1: 'pal-hair01.tga', 2: 'pal-armor01.tga', 3: 'pal-armor02.tga',
@@ -342,7 +346,7 @@ def operate(op, texels, shades, layers, selected, values, regions):
                 if kept[patch].any(): continue
                 donor = border[own[border] == top]
                 _, index = cKDTree(texels.points[donor]).query(texels.points[patch], k=min(8, len(donor)))
-                shade[patch] = np.rint(np.median(shades[mapped][donor][index.reshape(len(patch), -1)], axis=1)); own[patch] = top; moved += 1
+                shade[patch] = np.rint(np.median(shade[donor][index.reshape(len(patch), -1)], axis=1)); own[patch] = top; moved += 1
         shades[mapped] = shade; layers[mapped] = own; report['patches'] = moved
     elif kind == 'clamp':
         if 'reference' in op:
@@ -459,7 +463,7 @@ def validate_spec(spec):
         if op['op'] == 'relief': require(number(op.get('gain')) and 0 < abs(op['gain']) <= 120, name+': relief gain up to 120 shades')
         if op['op'] == 'level':
             strength = op.get('strength'); require(number(strength) and 0 <= strength <= 1, name+': level strength in [0, 1]')
-            target = op.get('target', 0); require(number(target) and 0 <= target <= 254, name+': level target 0..254')
+            target = op.get('target', 0); require(number(target) and 0 <= target <= BRIGHTEST, name+': level target 0..253')
             detail = op.get('detail', 1); require(number(detail) and 0 <= detail <= 4, name+': level detail 0..4')
             limit = op.get('limit', [0, 0])
             require(isinstance(limit, list) and len(limit) == 2 and all(number(v) and 0 <= v <= 255 for v in limit),
@@ -495,7 +499,7 @@ def repair(spec, value, header, shades, layers, palettes, texels=None):
     require(shades.shape[0] == shades.shape[1] == texels.size, 'Square texture of the measured size required')
     shades, layers = shades.copy(), layers.copy(); before_s, before_l = shades.copy(), layers.copy()
     regions = spec.get('regions', {}); outlines = spec.get('surfaceOutlines', {}); mapped_count = int(texels.mapped.sum())
-    reports = []
+    reports = []; raised = np.zeros_like(texels.mapped)
     for op in spec['operations']:
         values = texels.values(shades, layers, decode_colours(shades, layers, palettes, rows), outlines)
         selected = when(op['when'], values, regions) & texels.mapped
@@ -506,11 +510,13 @@ def repair(spec, value, header, shades, layers, palettes, texels=None):
         detail = operate(op, texels, shades, layers, selected, values, regions) if count else {}
         changed = (shades != pre_s) | (layers != pre_l)
         moved = int(changed.sum())
+        if op['op'] in ('level', 'relief'): raised |= changed & (shades > BRIGHTEST)
         require(moved <= limit*mapped_count,
                 f"{op['name']}: changes {moved} texels ({moved/mapped_count:.3f} of {mapped_count} mapped), over maxFraction {limit}")
         reports.append({'name': op['name'], 'op': op['op'], 'selected': count, 'changed': int(changed.sum()),
                         'channelsSelected': {str(int(c)): int((pre_l[selected] == c).sum()) for c in np.unique(pre_l[selected])},
                         **({'detail': detail} if detail else {})})
+    shades[raised] = np.minimum(shades[raised], BRIGHTEST)
     changed = texels.mapped & ((shades != before_s) | (layers != before_l))
     # Padding texels whose nearest mapped texel changed take its new value; with cleanPadding also those at shade 254 or
     # 255, which the client draws as dark reflections and texture filtering can pull in at a seam.

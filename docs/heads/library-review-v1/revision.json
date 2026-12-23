@@ -2,7 +2,7 @@
  "schemaVersion": 1,
  "kind": "SRN-head-library-review-v1",
  "date": "2026-12-23",
- "status": "candidate: not yet accepted by the user",
+ "status": "appearance accepted by the user on 2026-12-23",
  "resources": [
   {"path": "srn_head/pfd0_head013.mdl", "fromSHA256": "2f926fab3040cbc4ba5b72383fba1e41ca7e8a5e9f47b12bb6d4fa8224ee2eb1", "sha256": "37ecfcb5ed2a5cae2e8c5a39d7b5da92942eb5a3e2d856c116cc63767290f706", "bytes": 1324636},
   {"path": "srn_head/pfd0_head013.plt", "fromSHA256": "1df7caf9f007d11e58c2dfac4a3bd2df0a7c20ddea5df2296fcaab04ca060d1f", "sha256": "78b3e0909b3e5cf8ec676471a7e69b86e04a516ff0d793c7431b81aab7f9e665", "bytes": 2097176},

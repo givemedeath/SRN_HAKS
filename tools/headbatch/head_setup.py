@@ -20,13 +20,14 @@ SETUP_MARKER = '.setup-incomplete'
 PALETTE_ROLES = (('paletteSkin', 'pal-skin01.tga'), ('paletteHair', 'pal-hair01.tga'), ('paletteArmor', 'pal-armor01.tga'), ('paletteArmor2', 'pal-armor02.tga'), ('paletteTattoo', 'pal-tattoo01.tga'))
 
 
-def check_body_skin(path, race, sex):
-    """The face takes this neck texture's median shade, so an old copy would bring an old tone back (RUNBOOK 504)."""
+def check_body_skin(path, body, owner):
+    """The face takes this neck texture's median shade, so an old copy would bring an old tone back (RUNBOOK 504).
+    body is the four-letter body prefix; owner says in the refusal where the copy is named."""
     from headkit.palette import body_skin_median
-    published = Path(__file__).resolve().parents[2]/'srn_body'/f'{prefix(race, sex)}_neck001.plt'
+    published = Path(__file__).resolve().parents[2]/'srn_body'/f'{body}_neck001.plt'
     given, wanted = body_skin_median(path), body_skin_median(published)
     if abs(given-wanted) > 3:
-        raise guards.Refused(f'bodySkinReferences for {race}-{sex} has skin shade {given}, the published body {wanted}: copy {published.name} from srn_body again')
+        raise guards.Refused(f'{owner} has skin shade {given}, the published body {wanted}: copy {published.name} from srn_body again')
 
 
 def tone_reference(race, sex):
@@ -208,6 +209,9 @@ def rewrite_manifest(workspace, name, check, overrides, replaced):
     stored = head/'overrides.json'
     chosen = overrides if overrides is not None else guards.read(stored) if stored.exists() else {}
     race, sex = receipt['race'], receipt['sex']
+    skin = chosen.get('inputs', {}).get('bodySkin')
+    if skin:  # a head set up before the body's neck changed still holds the old copy
+        check_body_skin(head/skin['path'], prefix(race, sex), f"{name}: {skin['path']} (pinned by inputs.bodySkin in overrides.json)")
     inputs = {'design': link(head, head/'design'/receipt['selectedDesign']['file'], 'design.png', replaced)}
     for role, file in PALETTE_ROLES:
         if not (head/'inputs'/file).is_file():
@@ -493,7 +497,7 @@ def set_up(workspace, name, design, reach=.04, slope=-.2, deviations=(), approva
         body = workspace.data.get('bodySkinReferences', {}).get(f'{race}-{sex}')
         if not body or not workspace.path(body).is_file():
             raise guards.Refused('face-v1 needs workspace bodySkinReferences for '+race+'-'+sex)
-        check_body_skin(workspace.path(body), race, sex)
+        check_body_skin(workspace.path(body), body_prefix, f'bodySkinReferences for {race}-{sex}')
         target = head/'inputs'/'body-skin.plt'
         shutil.copy2(workspace.path(body), target)
         overrides['inputs']['bodySkin'] = {'path': 'inputs/body-skin.plt', 'sha256': sha(target)}
