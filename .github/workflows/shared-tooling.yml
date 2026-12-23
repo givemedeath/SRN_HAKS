@@ -23,7 +23,8 @@ jobs:
     # The packs leg checks out the packs its tests read (3.5 minutes) and then runs 9 to 11 minutes on hosted
     # Windows runners: at 15 minutes it was cancelled on four of eleven runs (2026-11-15).
     # The core leg's clean-checkout export of tools ran 2 to over 8 minutes: at 15 minutes it was cancelled (2026-12-10).
-    timeout-minutes: ${{ matrix.group == 'packs' && 45 || ((matrix.group == 'headkit' || matrix.group == 'core') && 25 || 15) }}
+    # The packs leg ran 36 to 38 minutes on Windows; with a 15-minute checkout it was cancelled at 45 with its tests still passing (2026-12-23).
+    timeout-minutes: ${{ matrix.group == 'packs' && 60 || ((matrix.group == 'headkit' || matrix.group == 'core') && 25 || 15) }}
     env:
       PYTHONUTF8: '1'
       PYTHONIOENCODING: utf-8
