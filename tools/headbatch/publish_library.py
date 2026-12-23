@@ -327,6 +327,40 @@ def write_new(path, data):
     return True
 
 
+def palette_skin_target(workspace, head, export):
+    """The neck shade the reviewed texture was pinned to, from the palette receipt its export receipt pins; None when the
+    export has no such receipt or that palette was not matched to a body."""
+    record = read_json(export)
+    pinned = {item.get('sha256') for item in [*(record.get('inputs') or []), *(record.get('dependencies') or {}).values()]
+              if isinstance(item, dict)}
+    for path in sorted((Path(workspace)/'heads'/head/'run/palette').glob('attempt-*/receipt.json')):
+        if sha256(path.read_bytes()) in pinned:
+            skin = ((read_json(path).get('result') or {}).get('layers') or {}).get('0') or {}
+            return ((skin.get('shadeRange') or {}).get('skinMedian') or {}).get('target')
+    return None
+
+
+def check_look(workspace, head, resolved):
+    """Refuse a head that would bring back a defect repaired on the whole library: the old neck's darker skin tone, or its
+    own name as material, which draws dark patches in light hair (docs/heads/library-review-v1/README.md)."""
+    from guards import Refused
+    from head_setup import check_body_skin, check_skin_shade
+    slot = resolved['slot']; material = {'m': 'oldm_head', 'f': 'oldf_head'}.get(slot[1:2])
+    require(material and material.encode()+b'\0' in resolved['files']['mdl']['data'],
+            f'{head}: its model does not use the game material {material}, so light hair would show dark patches; bind it with '
+            'tools/heads/head_normalize.py ("material") and review the head in the client again')
+    # The neck copy may have been replaced since the texture was made, so what the texture was pinned to counts first.
+    target = palette_skin_target(workspace, head, export_receipt(workspace, head, resolved['nativeReceipt']))
+    skin = Path(workspace)/'heads'/head/'inputs/body-skin.plt'
+    try:
+        if target is not None:
+            check_skin_shade(target, slot[:4], f'{head}: the neck its palette stage used')
+        elif skin.is_file():
+            check_body_skin(skin, slot[:4], f'{head}: inputs/body-skin.plt')
+    except Refused as error:
+        raise PublishError(f'{error}, then rerun the head from its palette stage and review it in the client') from None
+
+
 def stage(args):
     W, repo, out = Path(args.workspace), Path(args.repo), Path(args.out)
     require(re.fullmatch(r'[a-z0-9][a-z0-9-]{0,63}', args.name), '--name is a lowercase file stem, e.g. head-library-trolls-v1')
@@ -350,6 +384,7 @@ def stage(args):
     for head in heads:
         row = latest[head]; override = overrides.get(head, {})
         resolved = resolve(W, head, row, override)
+        check_look(W, head, resolved)
         for ext, f in resolved['files'].items():
             current = head_folder/f"{resolved['slot']}.{ext}"
             require(not current.exists() or current.read_bytes() == f['data'], f'{current} exists with different bytes')

@@ -15,6 +15,7 @@ Version 1.9.0 adds burst and single-shot fire clips for the rifle, pistol, SMG a
 Version 1.10.0 takes in the coat overlays robes play their clips from (see [Release 1.10.0](#release-1100-the-robe-coat-overlays)).
 Version 1.11.0 adds pistol full-auto clips (`fire_pstt`) to `srn_body/a_ba_custom.mdl` (see [Release 1.11.0](#release-1110-pistol-full-auto)).
 The [R23 Large body candidate](large-bodies-r23.md) updates the ten Large bodies for review as 1.12.0-rc.1. Production approval is pending.
+Candidate 1.12.0-rc.2 brings the neck skin to the chest's shade on all twenty bodies (see [neck-tone.md](neck-tone.md)).
 Use [game-ready-assets.json](game-ready-assets.json) as the current resource and
 target contract. Previous Human delivery manifests remain historical records.
 

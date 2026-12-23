@@ -31,6 +31,7 @@ Selections use the headkit predicates (`all`, `any`, `not`, `region`, `mask`, `c
   - The ears sit at `{"of": "x", "center": 0.5, "gt": 0.4}`.
 - **Texture coordinates:** `u` and `v`, top-down.
 - **Current texel:** `channel` and `shade`.
+- **Side:** `outward` is 1 where the surface faces away from the box centre and 0 on hidden inner walls. Heads are double-walled, so a box around a hole in the hair also needs `{"of": "outward", "lt": 1}` to reach only the wall behind it.
 - **Decoded colour** under the spec's `previewRows`: `r`, `g`, `b`, `lum`, `sat`, `red`, `rb`, `gb`.
 - **Outlines:** `mask:NAME` for each `surfaceOutlines` entry.
 
@@ -48,9 +49,14 @@ Operations run in order. Each acts only on mapped texels that its `when` selects
 | `curve` | Remaps shades through piecewise-linear `points`, from 0 to 255. Use it to compress baked highlights or shadows without losing detail. |
 | `clamp` | Clips shades to absolute `lo` and `hi`, or to `percentiles` of a `reference` selection, not both. |
 | `relabel` | Majority vote over `neighbours` (1..256) nearest texels: a texel whose neighbours mostly (`minShare`) belong to another channel moves to that channel. `to` limits the target channels. Use it for skin flecks in hair and hair bits on skin. |
+| `level` | Evens out broad tone and keeps detail. The tone is the mean shade of the channel within about `radius` metres; it moves `strength` of the way to `target` (default: the selection's median). `detail` scales what is left above and below the tone, and `limit` (`[darker, lighter]`) eases off the extremes. Use it for blotches, baked light and front-to-rear tone jumps. |
+| `relief` | Shades flat paint from the model's own shape: raised texels get lighter, recessed ones darker, by `gain` shades. Use it on hair or horns that were published as one flat tone. |
+| `islands` | Moves connected patches smaller than `maxArea` square centimetres to the other channel that borders them most. Use it for holes and stray patches too large for `relabel`. Unselected texels of the patch's own channel do not count, so select whole patches: a selection that cuts through a large area moves the piece it cuts off. |
 | `channel`, `shade` | Set the channel, or set an absolute shade. |
 
-`match` and `curve` take an optional `ramp` that feathers the weight from 0 at `from` to 1 at `to`. `center` measures the distance from that value, and a list of ramps multiplies. Use a ramp wherever a selection edge would otherwise show a hard step.
+`match`, `curve`, `level` and `relief` take an optional `ramp` that feathers the weight from 0 at `from` to 1 at `to`. `center` measures the distance from that value, and a list of ramps multiplies. Use a ramp wherever a selection edge would otherwise show a hard step.
+
+`level`, `relief` and `islands` take `keep`, a list of `[x, y, z, radius]` spheres in metres (headkit frame). Put one on each eye and on the mouth so they aren't smoothed away.
 
 ## Guards
 
@@ -58,7 +64,7 @@ Operations run in order. Each acts only on mapped texels that its `when` selects
 - The spec and each operation take only their documented keys, so a misspelled key refuses instead of falling back to a default. Parameters and preview rows are checked before any work.
 - An operation that selects nothing refuses, unless it sets `allowEmpty: true`.
 - An operation that changes more than `maxFraction` of the mapped texels refuses. The default is 0.25.
-- Padding texels follow their nearest mapped texel wherever that texel changed, so filtering never bleeds the old value. Padding next to unchanged texels keeps its bytes.
+- Padding texels follow their nearest mapped texel wherever that texel changed, so filtering never bleeds the old value. Padding next to unchanged texels keeps its bytes, unless the spec sets `cleanPadding: true`: then padding at shade 254 or 255 also takes its neighbour's value.
 - The receipt pins the tool, the spec, the inputs and the output. The sheets are evidence only.
 
 ## Limits found on the PR 86 heads
@@ -66,8 +72,10 @@ Operations run in order. Each acts only on mapped texels that its `when` selects
 - **Lighting is not texture.** Dark streaks that follow deep strand grooves are geometry lit by the scene. elf-male-a's olive streaks stayed the same in the client after every hair shade was lifted to at least 64. Check whether the colour is reachable from the palette row before you edit.
 - **Dim client lighting** (about half brightness in the inspect views) makes the beige end of a brown row read as olive.
 - **Bright ovals on smooth scalps** are partly specular lighting. A `curve` removes the baked part, but a lit glow remains.
+- **Dark patches in light hair** never show on the sheets, only in the client. Two causes: shades 254 and 255 (cap them at 252 with a `curve`; `level`, `relief` and later copies of their texels end at 253 at most), and a head without the game's `oldm_head` or `oldf_head` material, where partly transparent palette rows draw as metal (`head_normalize.py` `material`). `test_head_normalize.py` checks both on the published library, and `publish_library.py stage` refuses a head without the material.
 - **Approval:** sheets never approve appearance. Repaired heads need a client check and the user's acceptance before publication.
 
 ## Repair records
 
 - [plt-repairs/pr86-v1](plt-repairs/pr86-v1/README.md): nine heads published in PR 86.
+- [library-review-v1](library-review-v1/README.md): all 118 published heads, repaired and then normalized.

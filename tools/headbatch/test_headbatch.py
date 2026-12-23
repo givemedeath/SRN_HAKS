@@ -1163,12 +1163,35 @@ class Setup(Base):
         self.assertEqual(guards.read(path)['inputs']['bodyTorso'],data['inputs']['bodyTorso'])
         self.assertEqual((path.parent/data['inputs']['bodyTorso']['path']).read_text(),'native torso fixture')
 
+    def test_neck_shade_is_read_without_scipy(self):
+        """The headbatch process has only the interpreter's own packages; the bound ones go to its children."""
+        neck = Path(head_setup.__file__).resolve().parents[2]/'srn_body/pme0_neck001.plt'
+        if not neck.is_file():
+            self.skipTest('body pack not present')
+        code = ("import sys; sys.modules['scipy'] = None; sys.path[:0] = sys.argv[1:3]; import head_setup; "
+                "head_setup.check_body_skin(sys.argv[3], 'pme0', 'the copy'); print(head_setup.skin_median(sys.argv[3]))")
+        tools = Path(head_setup.__file__).resolve().parents[1]
+        done = subprocess.run([sys.executable, '-B', '-c', code, str(tools/'headbatch'), str(tools), str(neck)], capture_output=True, text=True)
+        self.assertEqual(done.returncode, 0, done.stderr)
+        from headkit.palette import body_skin_median
+        self.assertEqual(int(done.stdout), body_skin_median(neck))
+        with self.assertRaisesRegex(guards.Refused, 'not a PLT'):
+            head_setup.skin_median(write(self.root/'text.plt', 'no texture'))
+
     def test_face_profile_setup_replaces_diagnostics_and_survives_rewrite(self):
         from headkit.cameras import review_cameras
         from headkit.review_images import render_plan, resolutions
 
         design = self.prepare()
-        body = write(self.root/'body-skin.plt', 'body fixture')
+        published = Path(head_setup.__file__).resolve().parents[2]/'srn_body/pme0_neck001.plt'
+        if not published.is_file():
+            self.skipTest('body pack not present')
+        body = self.root/'body-skin.plt'
+        body.write_bytes(published.read_bytes())
+        stale = bytearray(body.read_bytes()); stale[24::2] = bytes([119])*len(stale[24::2])
+        old = self.root/'old-skin.plt'; old.write_bytes(stale)
+        with self.assertRaisesRegex(guards.Refused, 'skin shade 119, the published body 145'):
+            head_setup.check_body_skin(old, 'pme0', 'the copy')
         self.workspace.data['headQualityProfile'] = 'face-v1'
         self.workspace.data['bodySkinReferences'] = {'elf-male': body.name}
         path = head_setup.set_up(self.workspace, 'elf-male-a', design, approval='fixture selection', check=lambda *_: None)
@@ -1187,6 +1210,11 @@ class Setup(Base):
         self.assertTrue(overrides['mesh']['neck']['$replace'])
         head_setup.write_manifest(self.workspace, 'elf-male-a', check=lambda *_: None)
         self.assertEqual(guards.read(path), data)
+        kept = path.parent/data['inputs']['bodySkin']['path']; kept.write_bytes(stale)
+        with self.assertRaisesRegex(guards.Refused, 'elf-male-a: inputs/body-skin.plt .*skin shade 119'):
+            head_setup.write_manifest(self.workspace, 'elf-male-a', check=lambda *_: None)
+        self.assertEqual(guards.read(path), data, 'a refused rewrite leaves the manifest')
+        kept.write_bytes(body.read_bytes())
 
         config = dict(config, cameras=review_cameras([[0, 0, 0], [1, 1, 1]], config['frontAngleDegrees']))
         plan = render_plan(config)

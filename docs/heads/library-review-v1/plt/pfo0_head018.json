@@ -1,0 +1,21 @@
+{
+ "schemaVersion": 1,
+ "cleanPadding": true,
+ "model": "pfo0_head018",
+ "head": "pfo0_head018",
+ "defect": "",
+ "source": {"plt": {"path": "srn_head/pfo0_head018.plt", "sha256": "1e459977ff34bd19d1f84582e3769e2b0ec9d9bdde0ce4269022631d5f267102"}, "mdl": {"path": "srn_head/pfo0_head018.mdl", "sha256": "158eb3ce9dee42fc7a82b0ed00db9b1b6cd284ce5ccdabc163ee703f032289ff"}},
+ "surfaceOutlines": {},
+ "previewRows": {"0": 118, "1": 62, "2": 5, "3": 5, "4": 0, "5": 0, "6": 0, "7": 0, "8": 94, "9": 120},
+ "operations": [
+  {"name": "hair-drawn-on-skin", "op": "islands", "when": {"all": [{"channel": 0}, {"of": "shade", "lt": 46}, {"of": "y", "gt": 0.225}]}, "to": [1], "maxArea": 8, "minShare": 0.5, "keep": [[-0.0254, 0.1108, 0.1009, 0.0274], [0.0507, 0.1112, 0.0907, 0.0274], [0.0123, 0.0259, 0.1422, 0.037]], "allowEmpty": true},
+  {"name": "skin-holes-in-hair", "op": "islands", "when": {"channel": 0}, "to": [1], "maxArea": 0.8, "minShare": 0.7, "allowEmpty": true},
+  {"name": "hair-flecks-on-skin", "op": "islands", "when": {"channel": 1}, "to": [0], "maxArea": 0.12, "minShare": 0.7, "allowEmpty": true},
+  {"name": "skin-tone", "op": "level", "when": {"channel": 0}, "radius": 0.03, "strength": 0.8, "target": 99, "limit": [95, 40], "keep": [[-0.0254, 0.1108, 0.1009, 0.0178], [0.0507, 0.1112, 0.0907, 0.0178], [0.0123, 0.0259, 0.1422, 0.024]], "maxFraction": 1},
+  {"name": "skin-blotches", "op": "level", "when": {"channel": 0}, "radius": 0.012, "strength": 0.45, "target": 99, "keep": [[-0.0254, 0.1108, 0.1009, 0.0274], [0.0507, 0.1112, 0.0907, 0.0274], [0.0123, 0.0259, 0.1422, 0.037]], "maxFraction": 1},
+  {"name": "chin-light", "op": "level", "when": {"all": [{"channel": 0}, {"of": "y", "lt": 0.194}]}, "radius": 0.012, "strength": 0.75, "target": 99, "limit": [95, 25], "ramp": {"of": "y", "from": 0.194, "to": 0.155}, "maxFraction": 1, "allowEmpty": true},
+  {"name": "hair-tone", "op": "level", "when": {"channel": 1}, "radius": 0.03, "strength": 0.45, "maxFraction": 1, "allowEmpty": true},
+  {"name": "body-tone", "op": "curve", "when": {"channel": 0}, "points": [[0, 0], [50, 70], [99, 128], [160, 180], [252, 252], [255, 252]], "maxFraction": 1},
+  {"name": "shade-cap", "op": "curve", "when": {"of": "shade", "gt": 252}, "points": [[0, 0], [252, 252], [255, 252]], "maxFraction": 1, "allowEmpty": true}
+ ]
+}
