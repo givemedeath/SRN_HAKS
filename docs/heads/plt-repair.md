@@ -64,7 +64,7 @@ Operations run in order. Each acts only on mapped texels that its `when` selects
 - The spec and each operation take only their documented keys, so a misspelled key refuses instead of falling back to a default. Parameters and preview rows are checked before any work.
 - An operation that selects nothing refuses, unless it sets `allowEmpty: true`.
 - An operation that changes more than `maxFraction` of the mapped texels refuses. The default is 0.25.
-- Padding texels follow their nearest mapped texel wherever that texel changed, so filtering never bleeds the old value. Padding next to unchanged texels keeps its bytes.
+- Padding texels follow their nearest mapped texel wherever that texel changed, so filtering never bleeds the old value. Padding next to unchanged texels keeps its bytes, unless the spec sets `cleanPadding: true`: then padding at shade 254 or 255 also takes its neighbour's value.
 - The receipt pins the tool, the spec, the inputs and the output. The sheets are evidence only.
 
 ## Limits found on the PR 86 heads
@@ -72,6 +72,7 @@ Operations run in order. Each acts only on mapped texels that its `when` selects
 - **Lighting is not texture.** Dark streaks that follow deep strand grooves are geometry lit by the scene. elf-male-a's olive streaks stayed the same in the client after every hair shade was lifted to at least 64. Check whether the colour is reachable from the palette row before you edit.
 - **Dim client lighting** (about half brightness in the inspect views) makes the beige end of a brown row read as olive.
 - **Bright ovals on smooth scalps** are partly specular lighting. A `curve` removes the baked part, but a lit glow remains.
+- **Dark patches in light hair** never show on the sheets, only in the client. Two causes: shades 254 and 255 (cap them at 252 with a `curve`), and a head without the game's `oldm_head` or `oldf_head` material, where partly transparent palette rows draw as metal (`head_normalize.py` `material`). `test_head_normalize.py` checks both on the published library.
 - **Approval:** sheets never approve appearance. Repaired heads need a client check and the user's acceptance before publication.
 
 ## Repair records

@@ -1,5 +1,6 @@
 {
  "schemaVersion": 1,
+ "cleanPadding": true,
  "model": "pmg0_head023",
  "head": "pmg0_head023",
  "defect": "",
@@ -13,7 +14,9 @@
   {"name": "skin-tone", "op": "level", "when": {"channel": 0}, "radius": 0.045, "strength": 0.8, "target": 120, "limit": [95, 40], "keep": [[-0.0407, 0.0816, 0.2094, 0.0265], [0.0606, 0.0761, 0.2064, 0.0265], [0.0112, -0.0473, 0.2923, 0.0357]], "maxFraction": 1},
   {"name": "skin-blotches", "op": "level", "when": {"channel": 0}, "radius": 0.018, "strength": 0.45, "target": 120, "keep": [[-0.0407, 0.0816, 0.2094, 0.0407], [0.0606, 0.0761, 0.2064, 0.0407], [0.0112, -0.0473, 0.2923, 0.0549]], "maxFraction": 1},
   {"name": "chin-light", "op": "level", "when": {"all": [{"channel": 0}, {"of": "y", "lt": 0.187}]}, "radius": 0.012, "strength": 0.75, "target": 120, "limit": [95, 25], "ramp": {"of": "y", "from": 0.187, "to": 0.144}, "maxFraction": 1, "allowEmpty": true},
-  {"name": "hair-tone", "op": "level", "when": {"channel": 1}, "radius": 0.03, "strength": 0.45, "maxFraction": 1, "allowEmpty": true},
-  {"name": "horn-roots-lighter", "op": "curve", "when": {"all": [{"channel": 9}, {"of": "y", "gt": 0.5}]}, "points": [[0, 62], [90, 112], [190, 196], [255, 255]], "maxFraction": 1}
+  {"name": "hair-tone", "op": "level", "when": {"channel": 1}, "radius": 0.02, "strength": 0.9, "maxFraction": 1, "allowEmpty": true, "detail": 0.72},
+  {"name": "skin-shine", "op": "curve", "when": {"all": [{"channel": 0}, {"of": "y", "lt": 0.221}]}, "points": [[0, 0], [120, 120], [175, 142], [255, 172]], "maxFraction": 1},
+  {"name": "horn-roots-lighter", "op": "curve", "when": {"all": [{"channel": 9}, {"of": "y", "gt": 0.5}]}, "points": [[0, 62], [90, 112], [190, 196], [255, 255]], "maxFraction": 1},
+  {"name": "shade-cap", "op": "curve", "when": {"of": "shade", "gt": 252}, "points": [[0, 0], [252, 252], [255, 252]], "maxFraction": 1, "allowEmpty": true}
  ]
 }

@@ -80,7 +80,7 @@ OP_KEYS = {'fill': {'channel', 'neighbours', 'donors'}, 'despeckle': {'neighbour
            'relief': {'radius', 'gain', 'ramp', 'keep'}, 'islands': {'maxArea', 'cell', 'to', 'minShare', 'keep'}}
 OPS = tuple(OP_KEYS)
 SPEC_KEYS = {'schemaVersion', 'model', 'texture', 'head', 'defect', 'source', 'previewRows', 'operations', 'regions',
-             'surfaceOutlines'}
+             'surfaceOutlines', 'cleanPadding'}
 QUANTITIES = {'x', 'y', 'z', 'u', 'v', 'channel', 'shade', 'mapped', 'outward', 'r', 'g', 'b', 'lum', 'sat', 'red', 'rb', 'gb'}
 RESREF = re.compile(r'[a-z0-9_]{1,16}')
 
@@ -411,6 +411,7 @@ def validate_spec(spec):
             'Spec source.plt and source.mdl objects required')
     for kind in ('plt', 'mdl'):
         require(isinstance(source[kind].get('sha256'), str), 'Spec must pin source.'+kind+'.sha256')
+    require(isinstance(spec.get('cleanPadding', False), bool), 'cleanPadding must be true or false')
     known = QUANTITIES | {'mask:'+n for n in spec.get('surfaceOutlines', {})}
     regions = spec.get('regions', {})
     for region, condition in regions.items():
@@ -511,8 +512,9 @@ def repair(spec, value, header, shades, layers, palettes, texels=None):
                         'channelsSelected': {str(int(c)): int((pre_l[selected] == c).sum()) for c in np.unique(pre_l[selected])},
                         **({'detail': detail} if detail else {})})
     changed = texels.mapped & ((shades != before_s) | (layers != before_l))
-    # Padding texels whose nearest mapped texel changed take its new value.
-    near = tuple(texels.nearest); follow = ~texels.mapped & changed[near]
+    # Padding texels whose nearest mapped texel changed take its new value; with cleanPadding also those at shade 254 or
+    # 255, which the client draws as dark reflections and texture filtering can pull in at a seam.
+    near = tuple(texels.nearest); follow = ~texels.mapped & (changed[near] | (bool(spec.get('cleanPadding')) & (shades >= 254)))
     shades[follow] = shades[near][follow]; layers[follow] = layers[near][follow]
     report = {'operations': reports, 'mappedTexels': mapped_count, 'changedMapped': int(changed.sum()),
               'changedPadding': int(follow.sum()), 'changedFraction': round(float(changed.sum())/mapped_count, 5)}

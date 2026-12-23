@@ -1,5 +1,6 @@
 {
  "schemaVersion": 1,
+ "cleanPadding": true,
  "model": "pfg0_head015",
  "head": "pfg0_head015",
  "defect": "",
@@ -16,6 +17,9 @@
   {"name": "skin-tone", "op": "level", "when": {"channel": 0}, "radius": 0.045, "strength": 0.8, "target": 99, "limit": [95, 40], "keep": [[-0.042, 0.073, 0.1243, 0.0189], [0.042, 0.073, 0.1239, 0.0189], [-0.0002, -0.0169, 0.1529, 0.0254]], "maxFraction": 1},
   {"name": "skin-blotches", "op": "level", "when": {"channel": 0}, "radius": 0.018, "strength": 0.45, "target": 99, "keep": [[-0.042, 0.073, 0.1243, 0.029], [0.042, 0.073, 0.1239, 0.029], [-0.0002, -0.0169, 0.1529, 0.0391]], "maxFraction": 1},
   {"name": "chin-light", "op": "level", "when": {"all": [{"channel": 0}, {"of": "y", "lt": 0.147}]}, "radius": 0.012, "strength": 0.75, "target": 99, "limit": [95, 25], "ramp": {"of": "y", "from": 0.147, "to": 0.108}, "maxFraction": 1, "allowEmpty": true},
-  {"name": "hair-tone", "op": "level", "when": {"channel": 1}, "radius": 0.02, "strength": 0.85, "maxFraction": 1, "allowEmpty": true, "detail": 0.6}
+  {"name": "hair-tone", "op": "level", "when": {"channel": 1}, "radius": 0.02, "strength": 0.85, "maxFraction": 1, "allowEmpty": true, "detail": 0.6},
+  {"name": "lower-hair-shades", "op": "match", "when": {"all": [{"channel": 1}, {"of": "y", "lt": 0.48}, {"of": "z", "lt": 0.5}]}, "reference": {"all": [{"channel": 1}, {"of": "y", "gt": 0.5}, {"of": "z", "lt": 0.6}]}, "maxFraction": 1},
+  {"name": "lower-hair-specks", "op": "despeckle", "when": {"all": [{"channel": 1}, {"of": "y", "lt": 0.48}, {"of": "z", "lt": 0.5}]}, "threshold": 14, "neighbours": 48, "passes": 3, "maxFraction": 0.6, "allowEmpty": true},
+  {"name": "shade-cap", "op": "curve", "when": {"of": "shade", "gt": 252}, "points": [[0, 0], [252, 252], [255, 252]], "maxFraction": 1, "allowEmpty": true}
  ]
 }

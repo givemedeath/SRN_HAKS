@@ -2213,7 +2213,8 @@
     ],
     "tools/heads/test_head_normalize.py": [
       "docs/heads/library-review-v1/normalization.json",
-      "tools/heads/head_normalize.py"
+      "tools/heads/head_normalize.py",
+      "tools/heads/plt_repair.py"
     ],
     "tools/heads/test_head_pipeline.py": [
       "tools/heads/head_export.py",

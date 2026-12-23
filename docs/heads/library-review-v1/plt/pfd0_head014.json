@@ -1,5 +1,6 @@
 {
  "schemaVersion": 1,
+ "cleanPadding": true,
  "model": "pfd0_head014",
  "head": "pfd0_head014",
  "defect": "",
@@ -15,6 +16,7 @@
   {"name": "skin-blotches", "op": "level", "when": {"channel": 0}, "radius": 0.012, "strength": 0.45, "target": 99, "keep": [[-0.0245, 0.0479, 0.0828, 0.018], [0.0278, 0.0482, 0.081, 0.018], [0.0014, -0.0078, 0.0984, 0.0243]], "maxFraction": 1},
   {"name": "chin-light", "op": "level", "when": {"all": [{"channel": 0}, {"of": "y", "lt": 0.139}]}, "radius": 0.012, "strength": 0.75, "target": 99, "limit": [95, 25], "ramp": {"of": "y", "from": 0.139, "to": 0.099}, "maxFraction": 1, "allowEmpty": true},
   {"name": "hair-tone", "op": "level", "when": {"channel": 1}, "radius": 0.03, "strength": 0.45, "maxFraction": 1, "allowEmpty": true},
-  {"name": "hair-on-ear", "op": "fill", "channel": 0, "when": {"all": [{"channel": 1}, {"of": "x", "gt": 0.885}, {"all": [{"of": "y", "gt": 0.15}, {"of": "y", "lt": 0.36}]}]}, "maxFraction": 0.4, "allowEmpty": true, "donors": {"of": "shade", "gt": 70}}
+  {"name": "hair-on-ear", "op": "fill", "channel": 0, "when": {"all": [{"channel": 1}, {"of": "x", "gt": 0.885}, {"all": [{"of": "y", "gt": 0.15}, {"of": "y", "lt": 0.36}]}]}, "maxFraction": 0.4, "allowEmpty": true, "donors": {"of": "shade", "gt": 70}},
+  {"name": "shade-cap", "op": "curve", "when": {"of": "shade", "gt": 252}, "points": [[0, 0], [252, 252], [255, 252]], "maxFraction": 1, "allowEmpty": true}
  ]
 }

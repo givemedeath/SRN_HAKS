@@ -3,12 +3,14 @@
 On 2026-12-22 the user asked for a review of all published heads: "improve their appearance and fix any defects as best
 as you can. Try to work with just the published .mdl and .plt sources", with "scale and positioning alignment or
 normalization". This record covers all 118 heads in `srn_head`. Every change starts from the published MDL and PLT; no
-head was generated again, and faces, UVs and materials are unchanged.
+head was generated again. Faces and UVs are unchanged, except for hidden triangles that now close holes in the hair.
 
-**Status:** candidate. The user has not accepted the appearance yet. The game client check is incomplete: a private tour
-loaded this pack and showed `pmg0_head003`, `005` and `011` seated on their necks, then ran out of its time limit on a
-busy machine ([captures](../evidence/library-review-v1/client-troll-male-partial.jpg)). The other 115 heads were only
-reviewed in offline renders.
+**Status:** candidate. The user has not accepted the appearance yet. On 2026-12-23 twelve private game client tours showed 36
+of the heads, in every race and sex, from the front, three quarters and rear
+([captures](../evidence/library-review-v1/client.jpg), brightened). They sat on their necks, the hair covers held and no
+dark patches were left. The other 82 heads were reviewed in offline renders only. After the tours only unused
+texture padding changed: leftover shades 254 and 255 were replaced on 58 heads. An earlier tour of the same day's first
+version found the dark hair patches that the material and the shade limit below now fix.
 
 **Before and after:** [dwarf female](../evidence/library-review-v1/dwarf-female.jpg),
 [dwarf male](../evidence/library-review-v1/dwarf-male.jpg), [elf female](../evidence/library-review-v1/elf-female.jpg),
@@ -21,7 +23,7 @@ reviewed in offline renders.
 
 | File | Holds |
 |---|---|
-| `normalization.json` | One row per head: turn, scale, offset and optional neck collar, with source and result SHA-256. Applied by `tools/heads/head_normalize.py`. |
+| `normalization.json` | One row per head: turn, scale, offset, and the optional neck collar, neck tuck, hair covers and game material, with source and result SHA-256. `necks` holds the body neck sizes the tucks use. Applied by `tools/heads/head_normalize.py`. |
 | `plt/<slot>.json` | The texture repair spec of each head, pinned to the published PLT and MDL. Applied by `tools/heads/plt_repair.py` ([operations](../plt-repair.md)). |
 | `revision.json` | Old and new hashes of all 236 files, for `publish_library.py verify --revision`. |
 
@@ -56,23 +58,39 @@ Spread between the highest and lowest head, in centimetres:
 The "after" figures apply each row to the measured landmarks; they are not a second measurement. 27 Troll heads and the
 Elf females `pfe0_head018` and `pfe0_head020` also have their neck rim tapered onto the body's neck.
 
+## Necks and hair holes
+
+- **Collar:** a flared neck rim tapers onto the body's neck.
+- **Tuck:** the last of a neck stub that stood outside the body's neck is drawn inside it, so no rim wings, steps or stumps
+  show. 42 heads have one.
+- **Covers:** 40 holes in the hair of 14 heads are closed. A cover uses triangles that no outside view of the
+  head shows, set just under the hair around the hole, with hair texture cloned from beside it.
+- **Normals:** all 118 published heads had surface normals that point into the head, up to about 1,350 of them on one head.
+  They showed as dark specks and torn-looking triangles. They now follow the surface; all other normals stay as authored.
+- **Material:** the 80 older heads named a material that does not exist. The game then read the partly transparent hair
+  palettes as metal, and light hair showed dark, shiny patches. They now use the game's own matte head material
+  (`oldm_head` or `oldf_head`), as the 38 newer heads already did. Metal parts on these heads are matte too.
+
 ## Textures
 
 - Skin tone meets the body's neck tone, and front-to-rear jumps, blotches and baked highlights are evened out.
 - Stray patches moved to the right channel: hair on skin, skin in hair, sideburns, horn roots.
-- Hair with specks was cleaned, and flat hair and horns got shading from the model's own shape.
-- 13 older Trolls had their eyes repainted (white, rim, iris, pupil, glint).
+- Hair with specks was cleaned, streaks that were far brighter than the rest were pulled in, and flat hair and horns got
+  shading from the model's own shape.
+- No texel is brighter than shade 252. The game draws shades 254 and 255 as dark reflections; 73 published heads had some.
+- Eyes: 13 older Trolls were repainted (white, rim, iris, pupil, glint). On all heads the whites are on skin and only the
+  iris is on tattoo channel 1.
+- Horns and tusks of all Trolls are on tattoo channel 2, at one brightness (user decision, 2026-12-22). Existing characters
+  with an older Troll head show their tattoo 2 colour there instead of tattoo 1.
 
 ## Known leftovers
 
-- Holes in the hair mesh stay. The wall behind them is painted as hair on three heads (`pfd0_head019`, `pmg0_head021`,
-  `pmo0_head022`), but some skin can still show there and on `pfg0_head021`, `pmg0_head025` and `pmo0_head019`.
-- Male Elves `pme0_head020`, `024`, `025` and `026` keep their published neck stubs. Tapering tore the jaw on the last three.
-- Small rim wings at the rear neck corners of some male Trolls, a neck stump on `pfg0_head020`, a step in the rear band of
-  `pfg0_head002`, a soft oval on the rear of `pfg0_head019`.
-- `pmo0_head018` stays rather large. Hair on the older Trolls stays fairly flat.
-- Older Trolls keep horns and tusks on tattoo channel 1 instead of 2. Moving them changes the colours of existing
-  characters, so it needs the user's decision.
-- The armorkit head envelopes (`tools/armorkit/head-envelopes.json`) were measured on the earlier heads and wait for the
-  user's decision to measure them again (`python -m tools.armorkit measure --only heads`). Until then
-  `test_recorded_head_envelopes_reproduce_from_the_published_heads` fails. Bounds move by up to 3.8 cm.
+- Neck and chest differ in tone on the bodies themselves (neck shade about 122, chest 145 on the male bodies), and the male neck
+  has a small dark nick at the nape. The heads match the neck. The bodies are locked, so this was not changed.
+- `pfh0_head030`, `pfd0_head015`: the hair at the rear is ragged, thin sheets in the published model. It is evenly lit now, but the
+  torn outline stays. A better one needs a new model.
+- `pfo0_head021`: a crease in the model runs down the chin.
+- `pfg0_head002` (undercut band at the rear), `pfh0_head031` (slit in the hair) and `pmg0_head007` (bare strip at the nape)
+  read as part of the design and were left.
+- `pfe0_head024`, `pme0_head026`: a small step remains at the front of the neck rim.
+- `pfg0_head020`: seams of the covers show faintly in the hair from close behind.

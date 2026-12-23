@@ -359,6 +359,13 @@ class Guards(Base):
         near_corner = out[:3, :3]; self.assertTrue((near_corner == 9).all())
         self.assertTrue((out[-3:, -3:] == 77).all(), 'padding far from the edit keeps its bytes')
 
+    def test_clean_padding_replaces_only_reflective_shades(self):
+        shades, layers = self.planes(100); pad = ~self.texels.mapped; shades[pad] = 77; shades[-1, -1] = 255
+        s = spec({'name': 'one', 'op': 'shade', 'shade': 9, 'when': {'all': [{'of': 'u', 'lt': 0.2}, {'of': 'v', 'lt': 0.2}]}})
+        self.assertEqual(self.run_spec(s, shades, layers)[0][-1, -1], 255, 'older specs replay as before')
+        out = self.run_spec({**s, 'cleanPadding': True}, shades, layers)[0]
+        self.assertEqual((out[-1, -1], out[-2, -2]), (100, 77))
+
 
 if __name__ == '__main__':
     unittest.main()
