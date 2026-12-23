@@ -2184,11 +2184,12 @@ def _toe(spread, main):
     return _unit(across * (1 - end)[:, None] + np.outer(np.sign(along) * end * 0.04, main))
 
 
-BAGGY = {'thigh': (0.044, 0.25, 0.10), 'shin': (0.042, 0.0), 'inside': 0.022, 'boot': (0.14, 0.21, 0.014), 'grow': 0.09, 'fold': 2.0, 'slack': 0.0026}
+BAGGY = {'thigh': (0.044, 0.25, 0.10), 'shin': (0.042, 0.0), 'inside': 0.022, 'boot': (0.14, 0.21, 0.014), 'grow': 0.09, 'fold': 2.0, 'slack': 0.0026, 'under a cloth': 0.005}
 # baggy trouser legs (`baggy`): a thigh's ease below a share of its length from the hip, and how it draws in as it falls; a shin's; the ease kept on the
 # inside of a leg, where the other leg is; metres over the ankle's joint under which a shin hugs a tall boot, over which it has its ease in full, and
 # its ease there (`boot_tops`: the leg bloused over the boot); how much the legs are grown before they fall as cloth; how much deeper their
-# painted folds are, and the slack folds added
+# painted folds are, and the slack folds added; metres more a hip cloth hangs clear of them (`gear.made`'s `slack`: the Human female's baggy thigh stood 4 mm
+# through it running, `gear_motion`, 2026-12-22)
 
 
 def baggy_ease(start, end, out, full, base, from_share=0.0, boot=None):
@@ -4000,7 +4001,7 @@ def run(output, body_pack, body_textures, number, xatlas, *, body='pmh0', game=N
     if not aproned and garments['belt'] is not None and garments['belt']['kind'] == 'gear belt':  # a ganger's gear, worn with the belt (`gear`)
         from . import gear
         geared = gear.made(bones, worn, (parts['legr']['v'], parts['legr']['f']), leg_at, tuple(garments['belt']['pieces']),
-                           left=(parts['legl']['v'], parts['legl']['f']))
+                           left=(parts['legl']['v'], parts['legl']['f']), slack=BAGGY['under a cloth'] if baggy is not None else 0.0)
         notes['gear'] = {'pieces': list(garments['belt']['pieces']), 'triangles': int(len(geared[1]))}
     # the shade each piece lies in: the whole outfit and the body's neck, forearms and hands
     scene = joined([(part['v'], part['f']) for part in parts.values()] + [(apron_v, apron_f), (belt_v, belt_f)] + ([geared[:2]] if geared is not None else [])

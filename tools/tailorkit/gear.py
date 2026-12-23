@@ -192,10 +192,11 @@ def _thigh_straps(build, marks, leg, thigh, top, depths, size, role):
         marks['bands'].append((axis, float(z), role))
 
 
-def made(bones, worn, thigh, legs, pieces=PIECES, left=None):
+def made(bones, worn, thigh, legs, pieces=PIECES, left=None, slack=0.0):
     """(vertices, faces, roles, marks) of the gear in body space over `worn` ((vertices, faces) of the shirt and
     trousers); `thigh` is the right trouser leg's (vertices, faces), which the holster's straps go round, and `legs`
-    the legs' marks (`tailor.leg_marks`); `left` the left trouser leg's, which a leg pouch is strapped to. `marks`: where each
+    the legs' marks (`tailor.leg_marks`); `left` the left trouser leg's, which a leg pouch is strapped to; `slack` metres more the
+    hip cloth and its sash hang clear of what is worn (over baggy legs, which swing wider). `marks`: where each
     piece lies, for painting, and each point's weights on `BONES`."""
     centre = np.asarray(bones['belt_g'], float)[:3, 3]
     belt = centre - np.array([0.0, 0.0, utility.DRESS_DROP])  # the belt it is worn with lies on the waistband
@@ -227,7 +228,7 @@ def made(bones, worn, thigh, legs, pieces=PIECES, left=None):
         ways = np.stack([np.sin(angle), np.cos(angle), np.zeros(columns)], axis=1)
         heights = np.linspace(top, low, rows)
         grid = centre[None, None] * np.array([1.0, 1.0, 0.0]) + 0.05 * ways[None] + heights[:, None, None] * np.array([0.0, 0.0, 1.0])
-        grid = _hung(grid, centre, worn, thick, clear)
+        grid = _hung(grid, centre, worn, thick, clear + slack)
         share = ((top - heights) / (top - low))[:, None]
         radial = _unit((grid - centre) * np.array([1.0, 1.0, 0.0]))
         grid = grid + (0.004 * share * (1 + np.sin(np.linspace(0.4, 0.4 + 2.6 * np.pi, columns)))[None])[..., None] * radial  # it hangs in a few shallow folds, outward
@@ -241,7 +242,7 @@ def made(bones, worn, thigh, legs, pieces=PIECES, left=None):
         heights = np.linspace(top, low, rows)
         origin = centre * np.array([1.0, 1.0, 0.0]) + 0.12 * frame['out']
         grid = origin[None, None] + across[None, :, None] * frame['right'] + heights[:, None, None] * np.array([0.0, 0.0, 1.0])
-        grid = _hung(grid, centre, (np.concatenate([worn[0], np.concatenate(build.v)]), np.concatenate([worn[1], np.concatenate(build.f) + len(worn[0])])), thick, clear)
+        grid = _hung(grid, centre, (np.concatenate([worn[0], np.concatenate(build.v)]), np.concatenate([worn[1], np.concatenate(build.f) + len(worn[0])])), thick, clear + slack)
         _sheet(build, grid, np.broadcast_to(frame['out'], grid.shape), thick, 'sash')
         marks['sash'] = (frame, origin, top, low, wide, fringe)
     if 'holster' in pieces:
