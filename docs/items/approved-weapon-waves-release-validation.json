@@ -4,12 +4,12 @@
   "kind": "normal-weapon-release-validation",
   "date": "2026-11-03",
   "updated": "2026-12-23",
-  "weaponDesigns": 100,
-  "blueprints": 102,
-  "weaponResources": 950,
-  "publicationPins": 711,
-  "modelsDecoded": 232,
-  "imagesChecked": 333,
+  "weaponDesigns": 101,
+  "blueprints": 103,
+  "weaponResources": 956,
+  "publicationPins": 717,
+  "modelsDecoded": 234,
+  "imagesChecked": 336,
   "textureDependenciesResolved": true,
   "normalReleasePacks": [
     "srn_weapon",
@@ -18,14 +18,14 @@
   "builtArchives": [
     {
       "archive": "srn_weapon.hak",
-      "resources": 950,
-      "sha256": "9356256e1ec380b113efdffaa8099911e1606a8829c51ce300a09ec9bc8cda44",
+      "resources": 956,
+      "sha256": "6fea4664de1cbe6e85b71c302bab9cab035aa3b310e9687edee481bbf48a7ad8",
       "exactPayload": true
     },
     {
       "archive": "srn_2da.hak",
       "resources": 38,
-      "sha256": "1c9c25ddfc8904fdf0b7dc0fc76ae7e6e59b78659fa235a871e589ab36382f95",
+      "sha256": "3aa10c0187c86d61e131f23e3a75fef3019e3216faaecefb2401c18a54363a7d",
       "exactPayload": true
     },
     {
@@ -42,8 +42,8 @@
     },
     {
       "archive": "sw_weapon_w2.mod",
-      "resources": 236,
-      "sha256": "b56d6dcb35f212a5350e2e12c58cbecbcefcc3cc2588e8c185a4df238bb11cf9",
+      "resources": 238,
+      "sha256": "47ba2c83b3c3c57c883fc862ff5e8d3ce905b736f60b7561ec3c217fd72f2606",
       "exactPayload": true
     }
   ],
@@ -718,6 +718,20 @@
         "sw27_f3",
         "sw27_m4",
         "sw27_f4"
+      ],
+      "note": "Published with tools.itemkit.publish. The new comparison reviewers were not run in that module's client."
+    },
+    {
+      "date": "2026-12-23",
+      "items": [
+        "sr4-hammerli-620s-bc108e405c"
+      ],
+      "payloadsByteIdenticalToNativePackages": true,
+      "rebuiltArchivesPayloadExact": true,
+      "baseitemTableChanged": false,
+      "comparisonReviewers": [
+        "sw28_m0",
+        "sw28_f0"
       ],
       "note": "Published with tools.itemkit.publish. The new comparison reviewers were not run in that module's client."
     }

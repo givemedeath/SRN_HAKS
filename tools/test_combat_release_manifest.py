@@ -190,6 +190,17 @@ class RepositoryManifestTests(unittest.TestCase):
         self.assertIn('sr_cfk_07.tga', knife['closureMissing'])
         self.assertIn('closure-missing-cougar-fineblade-knife', [g['id'] for g in manifest['gaps']])
 
+    def test_a_guns_thrown_case_model_joins_its_closure(self):
+        original, case = crm.list_weapon_files, 'srn_shell_pst.mdl'
+        gun = lambda manifest: next(i for i in manifest['items'] if i['id'] == 'sr4-hammerli-620s-bc108e405c')
+        self.assertIn(case, gun(self.manifest)['resourceClosure']); self.assertTrue(gun(self.manifest)['closureMatchesPublicationOwnership'])
+        crm.list_weapon_files = lambda: [p for p in original() if p.name.lower() != case]
+        try:
+            manifest = crm.build(check_git=False)
+        finally:
+            crm.list_weapon_files = original
+        self.assertEqual(gun(manifest)['closureMissing'], [case])
+
     def test_missing_material_map_fails_closure(self):
         original = crm.list_weapon_files
         crm.list_weapon_files = lambda: [p for p in original() if p.name.lower() != 'sr_cfk_07_n.dds']

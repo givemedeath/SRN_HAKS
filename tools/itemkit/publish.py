@@ -23,7 +23,8 @@ A firearm is published from its package folder (firearm-package-*: native/native
 fixture/userdir/modules/*.mod). Its reviewers are given the carrier's ammunition (FIREARM_AMMO). --effects ITEM=DIR
 replaces the package's models that DIR holds under the same names with their firing-effect builds (binary, the package
 model plus the srn_flash/srn_casing emitters and fire clips); the record keeps the package model's hash as
-preEffectsSha256.
+preEffectsSha256. A spent-case model (srn_shell_*) is a shared effect: the first gun that carries it adds it under
+`firearm-effects`; a later gun must carry the same bytes, which are then not added again.
 
 Publishing grants no production acceptance. The user's own words go in --statement; the client-review sentence in --review.
 """
@@ -68,6 +69,8 @@ TYPE = {v: k for k, v in EXT.items()}
 # The script owns the ammunition blueprint and slot; publishing only adds the new blueprint to that line's condition.
 FIREARM_AMMO = {61: 'bullets', 6: 'bolts'}
 THROWN_STACK = 20                                 # copies of a thrown weapon the player and each reviewer get: a throw uses one up
+SHARED_CASE = re.compile(r'^srn_shell_\w+\.(mdl|tga)$')   # the modelled spent case a gun's emitter throws
+SHARED_EFFECTS = 'firearm-effects'                # the record's owner of what several guns use (sharedResourceItems)
 FIREARM_EFFECTS_DOC = 'docs/items/firearm-fx-pilot.md'
 GROUP_SIZE = 5                 # reviewer tags end in one digit 0-4 (sw<N>_m<i>)
 # Reviewer rows of the comparison area, (male y, female y): the southern row (sw3_ to sw7_), then the sw1_ and sw2_
@@ -550,7 +553,9 @@ def update_publication(repo, packages, needs, statements, review, policy, overri
         replaced = set((overrides or {}).get(p.item, ()))
         for name, (body, archive) in sorted(p.files.items(), key=lambda f: (f[0].endswith('.uti'), f[0])):
             shipped = p.effects.get(name, body)
-            pub['resources'].append({'item': p.item, 'sourceArchive': archive, 'sourceResource': name, 'approvedSourceSha256': sha(body),
+            shared = p.firearm and SHARED_CASE.match(name)
+            require(not shared or SHARED_EFFECTS in pub.get('sharedResourceItems', []), f'The record has no shared owner {SHARED_EFFECTS} for {name}')
+            pub['resources'].append({'item': SHARED_EFFECTS if shared else p.item, 'sourceArchive': archive, 'sourceResource': name, 'approvedSourceSha256': sha(body),
                                      'path': f'{WEAPONS.as_posix()}/{name}', 'sha256': sha(shipped), 'bytes': len(shipped),
                                      'resourceType': TYPE[name.rsplit('.', 1)[1]], **({'replacesStock': True} if name in replaced else {}),
                                      **({'preEffectsSha256': sha(body), 'firearmEffects': effects_text(shipped)} if name in p.effects else {})})
@@ -634,10 +639,23 @@ def update_records(repo, packages, needs, statements, tags, total, today):
     return built
 
 
+def share_cases(repo, packages):
+    """Drop a firearm's spent-case files that already ship, or that an earlier package of this run adds, unchanged."""
+    held = {}
+    for p in packages:
+        for name in [n for n in p.files if p.firearm and SHARED_CASE.match(n)]:
+            path = Path(repo)/WEAPONS/name; body = p.files[name][0]
+            first = held.setdefault(name, path.read_bytes() if path.is_file() else None)
+            if first is None: held[name] = body; continue
+            require(first == body, f'{p.item}: {name} differs from the case that ships under that name; package the shipped files')
+            del p.files[name]
+
+
 def plan(repo, items, stock=None):
     """The surveyed packages, the MaxRange changes and the declared stock overrides ({} when `stock` is None: unchecked)."""
     packages = [survey(item, run) for item, run in items]
     require(len({p.item for p in packages}) == len(packages), 'An item is listed twice')
+    share_cases(repo, packages)
     published = {f.name.lower() for f in (repo/WEAPONS).iterdir()}
     # A DDS already in srn_weapon that fails its twin check would fail the post-rebuild check: refuse before any write.
     _, broken = folder_dds_problems(repo/WEAPONS)
