@@ -23,11 +23,37 @@ right-hand gun of the two-pistol clip do the same at their own shot times.
 The movement lasts an eighth of a second, so in normal play it is a detail for close cameras. The flash stays where it
 was fired while the gun kicks up (it is the published guns' flash emitter), and in a fast burst it can hang below the muzzle for a frame.
 
+## Second gun: a catalogue pistol from its picture
+
+After the Shrike's film the user wrote "that looks really good. Can you bring the pistol into visual parity with the
+reference image and capture another video?", then "pick an unfinished pistol from the catalog and match that visual".
+The brief had kept waiting catalogue designs out of the experiment; this lifts that for one design. The pick is the
+**Hammerli 620S** (`sr4-hammerli-620s-bc108e405c`): unmade, with a slide, and drawn exactly side-on. No geometry was
+submitted for it and the shared ledger is unchanged. It is a private build; its look is not approved and nothing is
+published.
+
+`tools/itemkit/procgun_traced.py` holds its outlines in the picture's own pixels, and **the picture itself is the
+texture**: each surface reads it at its own place, moved 2.4 mm inward where it turns away from the side. There is no
+bake, so shape and texture take under a minute. In the client the side view matches the picture closely in outline,
+metal and wear.
+
+- **Size.** 31.5 cm long. Grip midpoint thickness 34.0 mm (standard 34.02) and width 72.5 mm (standard 72.6).
+- **Moving parts.** The silver rear section is the slide (37 mm travel); the barrel with the dark breech block follows
+  4 mm; the trigger turns. The picture shows no hammer, so there is none. The slide opens a gap behind the front housing
+  and the case leaves there. The picture does not say which parts move: this split is my reading of it.
+- **Triangles.** 8,894 in four nodes (frame 7,126, slide 656, barrel 920, trigger 192). The grip and the round pins take most.
+- **Tone.** Bright metal in the texture is darkened by up to a fifth, because the test area's daylight lifted it that
+  much above the picture. Other areas light it differently.
+- **Limits.** Both sides show the right side's details, mirrored. Top, front and back are not in the picture: the flat
+  top is plain brushed steel and the ends carry the colour of the edge beside them. A picture drawn at an angle cannot
+  be used this way, and most of the unmade pistols look drawn at an angle (judged by eye from the wave 15 sheet).
+
 ## How it works
 
 | Piece | Where |
 |---|---|
 | Shapes, UVs, texture bake, studio pictures (Blender) | `tools/itemkit/procgun_blender.py` |
+| The Hammerli's outlines, parts and texture places (Blender) | `tools/itemkit/procgun_traced.py` |
 | Native frame, ASCII model, motion keys, case model, icon, grip measure | `tools/itemkit/procgun.py` |
 | Client fixture that films a held gun frame by frame | `tools/itemkit/moving_gun_fixture.py` |
 | Tests | `tools/itemkit/test_procgun.py` |
@@ -91,8 +117,9 @@ slide and not worth it for revolvers or guns with a closed top.
 
 `procgun sheets`, then `procgun_blender bake`, `procgun_blender show`, `procgun model`, `procgun icon`, and
 `tools/phenotypes/native_compile.py` for the two models. The design's numbers are the `DESIGN` tables in the two files.
-`--old` needs the old mod's asset folder for the flash and casing emitters. The private build used part 053 and is in the ignored
-`output/procgun/gun-final` of the experiment's worktree, with the film frames in `shot-6`.
+The Hammerli: `procgun skin PICTURE MASK OUT` (its `detail` picture and foreground mask from the catalogue handoff
+folder), `procgun_traced`, then `procgun model --design OUT/design.json`, `icon` and the compiler. `--old` needs the old mod's asset folder for the flash and casing emitters. The private build used part 053 and is in the ignored
+`output/procgun/gun-final` of the experiment's worktree, with the film frames in `shot-6`; the Hammerli is `ham-2`, filmed in `ham-shot-2`.
 
 ## Lessons for client films
 

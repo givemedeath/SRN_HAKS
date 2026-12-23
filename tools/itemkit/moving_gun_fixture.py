@@ -207,11 +207,11 @@ def main(argv=None):
     parser.add_argument('out', type=Path); parser.add_argument('--gun', type=Path, required=True); parser.add_argument('--parts', type=lambda text: [int(part) for part in text.split(',')], required=True)
     parser.add_argument('--template', type=Path, required=True); parser.add_argument('--packs', type=Path, required=True)
     parser.add_argument('--views', type=Path, required=True); parser.add_argument('--nwn-root', type=Path, required=True)
-    parser.add_argument('--captures', default='captures'); parser.add_argument('--wait', type=float, default=0)
+    parser.add_argument('--size', type=lambda text: tuple(int(v) for v in text.split('x')), default=(1280, 720)); parser.add_argument('--captures', default='captures'); parser.add_argument('--wait', type=float, default=0)
     parser.add_argument('--again', action='store_true', help='film with the module already in OUT')
     a = parser.parse_args(argv)
     user = a.out.resolve() / 'userdir' if a.again else build(a.out, a.gun, a.parts, a.template, a.packs, a.nwn_root)
-    film(user, json.loads(a.views.read_text(encoding='utf-8')), a.out / a.captures, a.nwn_root, wait=a.wait)
+    film(user, json.loads(a.views.read_text(encoding='utf-8')), a.out / a.captures, a.nwn_root, wait=a.wait, size=a.size)
     return 0
 
 

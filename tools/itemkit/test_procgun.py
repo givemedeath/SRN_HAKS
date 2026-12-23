@@ -108,6 +108,26 @@ class Model(unittest.TestCase):
     def test_the_pilots_muzzle_is_put_back(self): self.assertEqual(fx.muzzle.__name__, 'muzzle')
 
 
+class Traced(unittest.TestCase):
+    """What a gun traced from a catalogue picture changes: no hammer, its own shadow, port and texture."""
+    def test_a_design_without_a_hammer_gets_no_hammer_track(self):
+        text = procgun.key_nodes(procgun.DESIGN, [.5], 'gun', ['slide', 'barrel', 'trigger'])
+        self.assertEqual(re.findall(r'node dummy (\S+)', text), ['slide', 'barrel', 'trigger'])
+
+    def test_a_designs_own_shadow_boxes_are_used(self):
+        d = {**procgun.DESIGN, 'shadow': [[.01, [0, .2], [0, .05], 0]]}
+        self.assertEqual(len(procgun.boxes(d)), 12); self.assertAlmostEqual(float(procgun.boxes(d)[..., 1].max()), .2)
+
+    def test_the_skin_fills_the_background_from_the_nearest_inside_colour(self):
+        from PIL import Image
+        with tempfile.TemporaryDirectory() as folder:
+            folder = Path(folder); picture = np.zeros((120, 220, 3), np.uint8); mask = np.zeros((120, 220), np.uint8)
+            mask[10:110, 10:210] = 255; mask[45:75, 90:130] = 0; picture[mask > 0] = (200, 40, 40)      # a frame with a hole, black outside
+            Image.fromarray(picture).save(folder / 'p.png'); Image.fromarray(mask).save(folder / 'm.png')
+            sheet = np.asarray(procgun.skin(folder / 'p.png', folder / 'm.png', folder, 500)); self.assertEqual(sheet.shape, (500, 500, 3))
+            self.assertLess(np.abs(sheet[:250].astype(int) - (160, 32, 32)).max(), 6); self.assertGreater(len(np.unique(sheet[300:].reshape(-1, 3), axis=0)), 5)
+
+
 class Fixture(unittest.TestCase):
     def test_views_fill_missing_cells_and_refuse_a_label_with_a_space(self):
         lines = fixture.views_table([{'label': 'slow', 'speed': .1}]).decode().splitlines(); self.assertEqual(lines[2].split(), list(fixture.COLUMNS))

@@ -56,9 +56,9 @@ def strokes(shots, length=1.):
 def turned(degrees): return f'1 0 0 {math.radians(degrees):.6f}'
 
 
-def key_nodes(d, shots, root):
+def key_nodes(d, shots, root, parts=None):
     """The moving parts' nodes of one clip."""
-    slide, barrel, hammer, trigger = strokes(shots); rest = places(d)
+    slide, barrel, hammer, trigger = strokes(shots); rest = places(d); moving = parts or MOVING
     row = lambda kind, keys: f'    {kind}key {len(keys)}\n' + ''.join(f'      {t:.4f} {value}\n' for t, value in keys) + '    endlist\n'
     at = lambda part, back: ' '.join(f'{v:.6f}' for v in rest[part] + direction((0, -back, 0)))
     turn = {'cocked': d['hammerCocked'], 'fallen': 0., 'down': d['hammerDown']}
@@ -66,7 +66,7 @@ def key_nodes(d, shots, root):
               'barrel': row('position', [(t, at('barrel', d['barrelBack'] * v)) for t, v in barrel]) + row('orientation', [(t, turned(d['barrelDrop'] * v)) for t, v in barrel]),
               'hammer': row('orientation', [(t, turned(turn[v])) for t, v in hammer]),
               'trigger': row('orientation', [(t, turned(-d['triggerPull'] * v)) for t, v in trigger])}
-    return ''.join(f'  node dummy {part}\n    parent {root}\n{tracks[part]}  endnode\n' for part in MOVING)
+    return ''.join(f'  node dummy {part}\n    parent {root}\n{tracks[part]}  endnode\n' for part in moving)
 
 
 def pivots(d): return {'frame': (0, 0, 0), 'slide': (0, 0, d['boreZ']), **{part: (0, *d[f'{part}Pivot']) for part in ('barrel', 'hammer', 'trigger')}}
@@ -97,7 +97,7 @@ def flat(p):
 def boxes(d):
     """The cast shadow: the slide, the grip and the frame as closed boxes."""
     out = []
-    for (x, y, z, lean) in ((.019, (-.060, .1985), (.056, .1215), 0), (.0165, (-.034, .034), (-.068, .060), math.tan(RAKE)), (.0118, (.026, .112), (.0185, .058), 0)):
+    for (x, y, z, lean) in d.get('shadow') or ((.019, (-.060, .1985), (.056, .1215), 0), (.0165, (-.034, .034), (-.068, .060), math.tan(RAKE)), (.0118, (.026, .112), (.0185, .058), 0)):
         v = np.array([(sx * x, yy + lean * zz, zz) for zz in z for yy in y for sx in (-1, 1)])
         for a, b, c, e in ((0, 2, 3, 1), (4, 5, 7, 6), (0, 1, 5, 4), (2, 6, 7, 3), (0, 4, 6, 2), (1, 3, 7, 5)): out += [v[[a, b, c]], v[[a, c, e]]]
     return np.array(out)
@@ -153,7 +153,7 @@ CASE_FIELDS = {'chunkName': CASE, 'sizeStart': 1.0, 'sizeEnd': 1.0, 'velocity': 
 
 def case_emitter(block, d, **changes):
     """The old casing emitter throwing the case model instead of a sprite, out of the open port: right, up, a little back."""
-    fields = {**CASE_FIELDS, 'position': ' '.join(f'{v:.5f}' for v in native((.002, -.004, d['boreZ'] + .003))), 'orientation': aimed(direction((1., -.30, .75))), **changes}
+    fields = {**CASE_FIELDS, 'position': ' '.join(f'{v:.5f}' for v in native((.002, d.get('casePort', -.004), d['boreZ'] + .003))), 'orientation': aimed(direction((1., -.30, .75))), **changes}
     for name, value in fields.items():
         block, count = re.subn(r'(?mi)^(\s*' + name + r')\s.*$', lambda m: f'{m[1]} {value}', block)
         if not count: block = block.replace('endnode\n', f'  {name} {value}\nendnode\n')
@@ -177,7 +177,8 @@ def model(baked, d, part, bitmap, old, **case):
     """The whole gun as ASCII: static frame, four moving nodes, shadow, emitters, and a clip for every name it may be asked."""
     from . import firearm_fx_pilot as fx
     root = f'wbwsl_b_{part:03d}'; data = np.load(Path(baked) / 'parts.npz'); at = places(d); nodes = ''
-    for name in ('frame', *MOVING):
+    moving = [name for name in MOVING if f'{name}_p' in data]                         # a striker-fired design has no hammer
+    for name in ('frame', *moving):
         pivot = np.array(pivots(d)[name]); p = direction(data[f'{name}_p'] - pivot); n = direction(data[f'{name}_n'])
         nodes += mesh_node('gun' if name == 'frame' else name, root, p, n, data[f'{name}_u'], bitmap, at[name], turned(d['hammerCocked']) if name == 'hammer' else '0 0 0 0')
     cast = native(boxes(d)); nodes += mesh_node('cast', root, cast, flat(cast), np.zeros((*cast.shape[:2], 2)), 'NULL', shadow=1, render=0)
@@ -185,7 +186,7 @@ def model(baked, d, part, bitmap, old, **case):
     fx_nodes = effects(d, root, old, **case); muzzle, fx.muzzle = fx.muzzle, lambda _text: native((0, d['muzzle'], d['boreZ']))
     try: text = fx.tagged_gun(text, 'fire_pst', 'replaced', True, fx.BURST_TIME, fx_nodes)
     finally: fx.muzzle = muzzle
-    keyed = lambda m: m[0].replace('doneanim', key_nodes(d, [float(t) for t in re.findall(r'(?m)^  event (\S+) detonate', m[0])], root) + 'doneanim', 1)
+    keyed = lambda m: m[0].replace('doneanim', key_nodes(d, [float(t) for t in re.findall(r'(?m)^  event (\S+) detonate', m[0])], root, moving) + 'doneanim', 1)
     text = re.sub(r'(?ms)^newanim .*?^doneanim[^\n]*\n', keyed, text)
     return text if text.rstrip().endswith(f'donemodel {root}') else text.rstrip('\n') + f'\ndonemodel {root}\n'
 
@@ -235,6 +236,22 @@ def sheets(out, scale=10000):
         Image.merge('RGB', (*layers, Image.new('L', size))).save(out / f'sheet-{side}.png')
 
 
+def skin(picture, mask, out, size=2048):
+    """The catalogue picture as a traced gun's texture: its foreground from edge to edge, the outside filled with the
+    nearest inside colour, and five plain squares for what the picture does not show (procgun_traced.SWATCH)."""
+    from PIL import Image
+    from scipy import ndimage
+    picture = np.asarray(Image.open(picture).convert('RGB')); inside = np.asarray(Image.open(mask).convert('L')) > 127
+    rows, columns = np.flatnonzero(inside.any(1)), np.flatnonzero(inside.any(0)); box = np.s_[rows[0]:rows[-1] + 1, columns[0]:columns[-1] + 1]
+    solid = ndimage.binary_erosion(inside, iterations=5)                              # the outermost pixels are the picture's bright or black rim
+    nearest = ndimage.distance_transform_edt(~solid, return_distances=False, return_indices=True); filled = picture[tuple(nearest)][box]
+    value = filled.max(-1, keepdims=True) / 255; filled = (filled * (1 - .20 * np.clip((value - .2) / .35, 0, 1))).astype(np.uint8)      # the game's light lifts bright metal by about a fifth (client 2026-12-23)
+    filled = Image.fromarray(filled).resize((size, round(size * filled.shape[0] / filled.shape[1])), Image.LANCZOS)
+    rng = np.random.default_rng(3); sheet = np.zeros((size, size, 3)); fifth = size // 5; grain = ndimage.gaussian_filter1d(rng.normal(0, 1, (size, size)), 9, axis=1) * 3
+    for i, colour in enumerate(((20, 20, 22), (44, 45, 48), (128, 98, 52), (128, 74, 48), (142, 144, 148))): sheet[:, i * fifth:(i + 1) * fifth] = colour
+    sheet = Image.fromarray((sheet * (1 + .12 * grain[..., None])).clip(0, 255).astype(np.uint8)); sheet.paste(filled, (0, 0)); sheet.save(Path(out) / 'diffuse.png'); return sheet
+
+
 def icon(render, out, part, size=(32, 64), turn=24):
     """The inventory picture: the baked gun's right side, muzzle up and right as the other pistols lie."""
     from PIL import Image, ImageEnhance
@@ -249,9 +266,11 @@ def main(argv=None):
     acts.add_parser('sheets').add_argument('out', type=Path)
     one = acts.add_parser('model'); one.add_argument('baked', type=Path); one.add_argument('out', type=Path); one.add_argument('--part', type=int, required=True)
     one.add_argument('--name', required=True); one.add_argument('--old', type=Path, required=True); one.add_argument('--design', type=Path); one.add_argument('--case', type=json.loads, default={})
+    one = acts.add_parser('skin'); one.add_argument('picture', type=Path); one.add_argument('mask', type=Path); one.add_argument('out', type=Path)
     one = acts.add_parser('icon'); one.add_argument('render', type=Path); one.add_argument('out', type=Path); one.add_argument('--part', type=int, required=True)
     a = parser.parse_args(argv)
     if a.action == 'sheets': sheets(a.out)
+    elif a.action == 'skin': skin(a.picture, a.mask, a.out)
     elif a.action == 'icon': icon(a.render, a.out, a.part)
     else:
         from PIL import Image
