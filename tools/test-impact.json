@@ -7421,6 +7421,9 @@
     "tools/itemkit/native_stack.py": [
       "srn_body"
     ],
+    "tools/itemkit/procgun.py": [
+      "srn_weapon"
+    ],
     "tools/itemkit/publish.py": [
       "srn_2da",
       "srn_weapon"

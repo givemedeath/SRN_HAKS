@@ -840,6 +840,7 @@ Each item closure (blueprint, part models, icons, diffuse maps) matches the publ
 | `srn_weapon/srf91fc563_08_n.dds` | sr4-claymore-f91fc563dc | 349680 | `cf2189fb28abff50c559cd32115a94d675d1214e67d1e2acdbae42d3d2703da4` |  | **NO** |
 | `srn_weapon/srf91fc563_08_r.dds` | sr4-claymore-f91fc563dc | 174904 | `ddd1978942d43acf341c56318fe9c329d80cd3c486bc57a96b7dfe0e1b20230f` |  | **NO** |
 | `srn_weapon/srf91fc563_08_s.dds` | sr4-claymore-f91fc563dc | 174904 | `01b2d11569e356437edc4d748d9a0eeaf5256904d07c083b8ccf75b9cbd91fba` |  | **NO** |
+| `srn_weapon/srn_chrome.tga` | firearm-effects | 49196 | `74190c0f15925e7564cc65159cd713e26b3c4297e02ec87534cce9b1a6587e8a` |  | yes |
 | `srn_weapon/srn_noprj.mdl` | firearm-effects | 401 | `f6458783d9908c9a0b558f8f9bc4486dbd063e865a37724e251b756651cb57ac` | (invisible part) | yes |
 | `srn_weapon/srn_shell_pst.mdl` | firearm-effects | 13916 | `51800b756f5543c40a025eed8926caade38b27cae8c9bc8ea1fb6f251c5bb78f` | srn_shell_pst | yes |
 | `srn_weapon/srn_shell_pst.tga` | firearm-effects | 49196 | `456810640d862bbdc987cd2ae6fe0febedaec165d25aec66066453e27349690b` |  | yes |
@@ -886,7 +887,7 @@ Each item closure (blueprint, part models, icons, diffuse maps) matches the publ
 | `srn_weapon/wbwsl_b_049.mdl` | sr4-fn-5-7c-e6e100e574 | 1304780 | `46a72c4926d0eb449d0be11205fef8957db45f9481b7824b58f3ba247fd9618c` | sre6e100e5_049, srnfx_casing | yes |
 | `srn_weapon/wbwsl_b_051.mdl` | colt-l36-pistol | 1308028 | `359152ff28dbd122ee54a8519d6d9b933249c9695726be36c5cb6980234be49f` | sr_cl36_051, srnfx_casing | yes |
 | `srn_weapon/wbwsl_b_052.mdl` | colt-l36-pistol | 1308028 | `1b67e772f74658220a8af4ce81b6e59286eb7a7a4444165c40a40654166b4f3e` | sr_cl36_052, srnfx_casing | yes |
-| `srn_weapon/wbwsl_b_053.mdl` | sr4-hammerli-620s-bc108e405c | 1029542 | `102b6b25fb1974d2560a726867580a27210fc190418f3134ca71e86c9a5848ad` | srbc108e40_053, srn_shell_pst | yes |
+| `srn_weapon/wbwsl_b_053.mdl` | sr4-hammerli-620s-bc108e405c | 1036002 | `ee70b936a66556a8f2e31626e9c5806987cf69fa9647f96c3eab83e082287e5a` | srbc108e40_053, srn_chrome, srn_shell_pst | yes |
 | `srn_weapon/wbwsl_b_054.mdl` | sr4-ares-light-fire-70-3aa24bdc54 | 1433356 | `2dfc46eca8d6af28668aa1f9e6c4f3475cec71a776c8d4d2ac49e088ebdc76b8` | sr3aa24bdc_054, srnfx_casing | yes |
 | `srn_weapon/wbwsl_b_059.mdl` | sr4-nitama-nemax-8e6bcf1fc8 | 1319004 | `a0359092cc8782d2c31ec990d1c424cd5f35c7d5748e385fc5da68e877f9f067` | sr8e6bcf1f_059 | yes |
 | `srn_weapon/wbwsl_b_064.mdl` | sr4-raecor-sting-b11b14524b | 1351356 | `f7145f93b505bc68601433ba71cdbbce07880b3d4621c8fab5c7c7465447765c` | srb11b1452_064 | yes |
@@ -1105,7 +1106,7 @@ Each item closure (blueprint, part models, icons, diffuse maps) matches the publ
 
 ## Pinned commit vs HEAD
 
-At `5394878`: `srn_weapon` registered: False; `srn_2da` registered: True; TLK nextId 136. Present there: `srn_tlk/allocations.json`, `srn_tlk/srn.tlk.json`. Absent there: 958 of the slice's paths (every weapon resource, `baseitems.2da` and the publication manifest). The weapon slice exists only after the pinned commit (added in #57).
+At `5394878`: `srn_weapon` registered: False; `srn_2da` registered: True; TLK nextId 136. Present there: `srn_tlk/allocations.json`, `srn_tlk/srn.tlk.json`. Absent there: 959 of the slice's paths (every weapon resource, `baseitems.2da` and the publication manifest). The weapon slice exists only after the pinned commit (added in #57).
 
 ## Collisions
 

@@ -32,7 +32,7 @@ class Motion(unittest.TestCase):
         for shots in FIRES.values():
             slide = procgun.strokes(shots)[0]
             for t in shots:
-                near = [v for at, v in slide if t - .009 <= at <= t + .126]
+                near = [v for at, v in slide if t - .009 <= at <= t + (.191 if len(shots) == 1 else .05)]
                 self.assertEqual(near[:4], [0., 1., 1., 0.])
             self.assertEqual(sum(v for _, v in slide), 2 * len(shots))
 
@@ -76,6 +76,13 @@ class Shapes(unittest.TestCase):
         with tempfile.TemporaryDirectory() as folder:
             box = procgun.boxes({'shadow': [[.017, [-.03, .03], [-.012, .012], 0]]}); np.savez(Path(folder) / 'parts.npz', frame_p=box)
             rows = procgun.grip_sections(folder); self.assertEqual([row['depth'] is None for row in rows], [True, False, False, False, True])
+
+    BARS = [[[0., .02], [.08, .1], .01, .002], [[.02, .05], [.08, .09], .01, .001]]
+
+    def test_the_bright_chamber_is_closed_and_has_its_bars_size(self):
+        p, n, u = procgun.chrome_mesh(self.BARS); size = sum((y1 - y0) * ((top - low) * 2 * h - c * c) for (y0, y1), (low, top), h, c in self.BARS)
+        self.assertAlmostEqual((p[:, 0] * np.cross(p[:, 1], p[:, 2])).sum() / 6, size, 9); self.assertTrue((u >= 0).all() and (u <= 1).all())
+        light = np.asarray(procgun.chrome_picture()).mean((1, 2)); self.assertGreater(light.max(), 240); self.assertLess(light.min(), 60)
 
     def test_the_shadow_boxes_are_closed(self): self.assertGreater(self.closed(procgun.boxes(procgun.DESIGN)), 0)
 

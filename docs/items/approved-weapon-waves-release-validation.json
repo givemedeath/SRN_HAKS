@@ -6,10 +6,10 @@
   "updated": "2026-12-23",
   "weaponDesigns": 101,
   "blueprints": 103,
-  "weaponResources": 956,
-  "publicationPins": 717,
+  "weaponResources": 957,
+  "publicationPins": 718,
   "modelsDecoded": 234,
-  "imagesChecked": 336,
+  "imagesChecked": 337,
   "textureDependenciesResolved": true,
   "normalReleasePacks": [
     "srn_weapon",
@@ -18,14 +18,14 @@
   "builtArchives": [
     {
       "archive": "srn_weapon.hak",
-      "resources": 956,
-      "sha256": "6fea4664de1cbe6e85b71c302bab9cab035aa3b310e9687edee481bbf48a7ad8",
+      "resources": 957,
+      "sha256": "a24e7fa76db64b9dc06fe845098e7b056315f2affbb9d5c174dbe46d43d29cc5",
       "exactPayload": true
     },
     {
       "archive": "srn_2da.hak",
       "resources": 38,
-      "sha256": "3aa10c0187c86d61e131f23e3a75fef3019e3216faaecefb2401c18a54363a7d",
+      "sha256": "1c9ecfa58451fba0a66fb2629f7733ecf1c5be070f35b8c24238872898538728",
       "exactPayload": true
     },
     {
@@ -734,6 +734,18 @@
         "sw28_f0"
       ],
       "note": "Published with tools.itemkit.publish. The new comparison reviewers were not run in that module's client."
+    },
+    {
+      "date": "2026-12-23",
+      "items": [
+        "sr4-hammerli-620s-bc108e405c"
+      ],
+      "payloadsByteIdenticalToNativePackages": true,
+      "rebuiltArchivesPayloadExact": true,
+      "baseitemTableChanged": false,
+      "comparisonReviewers": [],
+      "replacement": true,
+      "note": "Replaced with tools.itemkit.publish --replace, under the published names."
     }
   ],
   "ddsTwinsChecked": 41

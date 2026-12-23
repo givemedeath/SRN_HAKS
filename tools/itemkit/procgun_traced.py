@@ -19,7 +19,8 @@ from mathutils import Matrix
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import procgun_blender as pb
 
-HAMMERLI = {'scale': .315 / 1900, 'origin': (360, 775), 'bore': 155, 'stroke': 223, 'triggerPivot': (835, 392), 'triggerPull': 7.0, 'barrelBack': .004}
+HAMMERLI = {'scale': .315 / 1900, 'origin': (360, 775), 'bore': 155, 'stroke': 223, 'triggerPivot': (835, 392), 'triggerPull': 7.0, 'barrelBack': .004,
+            'chrome': (((655, 742), (94, 262), .0104, .0022), ((742, 905), (164, 262), .0104, .0014), ((556, 655), (200, 262), .0104, .0014))}      # columns, rows, half width, cut: inside the closed slide's hollow
 INSET = .0024                                                   # how far inside the edge a surface facing up or forward reads the picture
 SWATCH = {'inside': 0, 'bore': 1, 'brass': 2, 'copper': 3, 'steel': 4}      # procgun.skin's squares under the picture
 GRIP = [  # row, back edge, front edge, half thickness (mm): the picture's outline, the guard and the floor plate left out
@@ -132,7 +133,7 @@ def main():
     np.savez(out / 'parts.npz', **rows); y, z = t.at(1898, t.d['bore']); pivot = t.at(*t.d['triggerPivot']); lift = lambda *p: [round(v, 6) for v in t.at(*p)]
     (out / 'design.json').write_text(json.dumps({
         'stroke': t.d['stroke'] * t.k, 'triggerPull': t.d['triggerPull'], 'barrelDrop': 0., 'barrelBack': t.d['barrelBack'], 'triggerPivot': pivot, 'barrelPivot': (0., z), 'boreZ': z, 'muzzle': y, 'boreRadius': .0056,
-        'casePort': t.at(610, 0)[0], 'shadow': [[.0165, [lift(50, 0)[0], lift(1898, 0)[0]], [lift(0, 376)[1], lift(0, 68)[1]], 0], [.0165, [-.036, .036], [lift(0, 1090)[1], lift(0, 380)[1]], .40],
+        'casePort': t.at(610, 0)[0], 'chrome': [[[lift(a, 0)[0], lift(b, 0)[0]], [lift(0, low)[1], lift(0, top)[1]], half, cut] for (a, b), (top, low), half, cut in t.d['chrome']], 'shadow': [[.0165, [lift(50, 0)[0], lift(1898, 0)[0]], [lift(0, 376)[1], lift(0, 68)[1]], 0], [.0165, [-.036, .036], [lift(0, 1090)[1], lift(0, 380)[1]], .40],
                                               [.0078, [lift(700, 0)[0], lift(1090, 0)[0]], [lift(0, 612)[1], lift(0, 380)[1]], 0]]}, indent=1), encoding='utf-8')
     print('TRIANGLES', json.dumps({name: len(rows[f'{name}_p']) for name in parts})); bpy.ops.wm.save_as_mainfile(filepath=str((out / 'gun.blend').resolve()))
     scene = bpy.context.scene; scene.render.film_transparent = True

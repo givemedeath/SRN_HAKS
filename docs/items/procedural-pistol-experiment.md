@@ -124,8 +124,6 @@ Their pictures, judged by eye on one sheet and not measured:
 
 What does not exist yet:
 
-- **Replacing a published gun.** `publish.py` refuses a name that is already published. It needs a replace mode that
-  keeps the item, model, texture and blueprint names, so nothing in SR_NWN has to change, and records the old hashes.
 - **Long guns.** `procgun.model` writes only the pistol part and the pistol's clips. The base-6 guns use other part
   names, a two-handed hold, other clips and another grip place.
 - **Parts other than a slide.** Revolvers need a turning cylinder and a hammer; submachine guns and rifles a bolt; pump
@@ -136,6 +134,22 @@ What does not exist yet:
   alike enough to share the slide, barrel and trigger code.
 
 The casings that start up to 45 cm from the port go away with each recreated gun.
+
+### Replacing a published gun
+
+`publish.py --replace` puts a package in the place of a published gun. The model, icon and texture change under their
+old names. The blueprint stays byte for byte (`procgun package` copies the published one) and so do the hidden parts, so
+SR_NWN needs no change. DDS and TXI files of a replaced picture leave with it. The record keeps the old hashes under the
+item's `replacements`. The Hammerli was the first, for its chamber.
+
+### The bright chamber
+
+User, 2026-12-23: "Add chrome accents inside the chamber that become exposed during firing or something along those lines
+to make it more apparent at game distance too". The open slide used to show a dark gap. A traced gun now names `chrome`
+bars that lie inside the closed slide's hollow; `procgun.model` makes them one node with the shared picture `srn_chrome`
+that lights itself (`SHINE`). After a lone shot the slide stays open until .11 s and is home at .19 s, before .045 and
+.125 s; bursts and full auto keep their timing. Compared in the client from 5 m: painted chrome alone showed, lighting
+itself made it clearer, the longer opening helped most. Check for every gun that nothing bright shows at rest.
 
 ## Moving slides on existing pistols
 

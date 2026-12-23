@@ -24,7 +24,12 @@ fixture/userdir/modules/*.mod). Its reviewers are given the carrier's ammunition
 replaces the package's models that DIR holds under the same names with their firing-effect builds (binary, the package
 model plus the srn_flash/srn_casing emitters and fire clips); the record keeps the package model's hash as
 preEffectsSha256. A spent-case model (srn_shell_*) is a shared effect: the first gun that carries it adds it under
-`firearm-effects`; a later gun must carry the same bytes, which are then not added again.
+`firearm-effects`; a later gun must carry the same bytes, which are then not added again. So is the picture of a bright
+chamber (srn_chrome).
+
+--replace puts firearm packages in the place of published guns (user, 2026-12-23: "recreate all our existing published
+guns"). The item keeps its names, its blueprint byte for byte and its hidden parts, so nothing outside srn_weapon has to
+change; the record keeps the hashes of what was replaced under the item's `replacements`. No reviewer is added.
 
 Publishing grants no production acceptance. The user's own words go in --statement; the client-review sentence in --review.
 """
@@ -69,7 +74,7 @@ TYPE = {v: k for k, v in EXT.items()}
 # The script owns the ammunition blueprint and slot; publishing only adds the new blueprint to that line's condition.
 FIREARM_AMMO = {61: 'bullets', 6: 'bolts'}
 THROWN_STACK = 20                                 # copies of a thrown weapon the player and each reviewer get: a throw uses one up
-SHARED_CASE = re.compile(r'^srn_shell_\w+\.(mdl|tga)$')   # the modelled spent case a gun's emitter throws
+SHARED_CASE = re.compile(r'^srn_(shell_\w+\.(mdl|tga)|chrome\.tga)$')   # the modelled spent case a gun's emitter throws; the bright chamber's picture
 SHARED_EFFECTS = 'firearm-effects'                # the record's owner of what several guns use (sharedResourceItems)
 FIREARM_EFFECTS_DOC = 'docs/items/firearm-fx-pilot.md'
 GROUP_SIZE = 5                 # reviewer tags end in one digit 0-4 (sw<N>_m<i>)
@@ -581,7 +586,7 @@ def update_publication(repo, packages, needs, statements, review, policy, overri
     return pub
 
 
-def update_records(repo, packages, needs, statements, tags, total, today):
+def update_records(repo, packages, needs, statements, tags, total, today, replace=False):
     weapons = repo/WEAPONS; built = {}
     for archive, folder, suffixes in ((repo/BUILT/'srn_weapon.hak', weapons, ('.tga', '.mdl', '.uti', '.dds', '.txi', '.mtr')),
                                       (repo/BUILT/'srn_2da.hak', repo/'srn_2da', ('.2da',)),
@@ -610,7 +615,9 @@ def update_records(repo, packages, needs, statements, tags, total, today):
                                            'payloadsByteIdenticalToNativePackages': not any(p.effects for p in packages),
                                            **({'firingEffectModels': sorted(n for p in packages for n in p.effects)} if any(p.effects for p in packages) else {}),
                                            'rebuiltArchivesPayloadExact': True, 'baseitemTableChanged': bool(needs), 'comparisonReviewers': tags,
-                                           'note': 'Published with tools.itemkit.publish. The new comparison reviewers were not run in that module\'s client.'})
+                                           **({'replacement': True} if replace else {}),
+                                           'note': 'Replaced with tools.itemkit.publish --replace, under the published names.' if replace else
+                                                   'Published with tools.itemkit.publish. The new comparison reviewers were not run in that module\'s client.'})
     dump(path, rv, ascii_only)
     module_hash = built[MODULE_ARCHIVE]['sha256']
     path = repo/MODULE_ROOT/'manifest.json'; manifest, ascii_only = load_exact(path)
@@ -629,7 +636,7 @@ def update_records(repo, packages, needs, statements, tags, total, today):
     approval = validation['clientApproval']
     numbers = [int(m[1] or 1) for m in (re.fullmatch(r'extension(\d*)', k) for k in approval) if m]   # 'extension' is the first
     key = 'extension' + str(max(numbers, default=0) + 1)
-    approval[key] = {'date': today, 'addedPairs': len(tags)//2, 'status': 'items-approved-from-private-itemkit-fixtures',
+    if not replace: approval[key] = {'date': today, 'addedPairs': len(tags)//2, 'status': 'items-approved-from-private-itemkit-fixtures',
                      'statements': statements, 'moduleSha256': module_hash,
                      'note': f'{", ".join(p.name for p in packages)} reviewer pairs were added ({", ".join(sorted({t.split("_")[0] + "_" for t in tags}))}). '
                              "They were not run in this module's client; each item was reviewed in its own itemkit fixture."}
@@ -640,18 +647,57 @@ def update_records(repo, packages, needs, statements, tags, total, today):
 
 
 def share_cases(repo, packages):
-    """Drop a firearm's spent-case files that already ship, or that an earlier package of this run adds, unchanged."""
+    """Drop a firearm's shared files (SHARED_CASE) that already ship, or that an earlier package of this run adds, unchanged."""
     held = {}
     for p in packages:
         for name in [n for n in p.files if p.firearm and SHARED_CASE.match(n)]:
             path = Path(repo)/WEAPONS/name; body = p.files[name][0]
             first = held.setdefault(name, path.read_bytes() if path.is_file() else None)
             if first is None: held[name] = body; continue
-            require(first == body, f'{p.item}: {name} differs from the case that ships under that name; package the shipped files')
+            require(first == body, f'{p.item}: {name} differs from the file that ships under that name; package the shipped files')
             del p.files[name]
 
 
-def plan(repo, items, stock=None):
+def replaced_files(repo, pub, p):
+    """Which published files of its item a replacement takes the place of, and which leave with them. The blueprint and the
+    hidden parts stay; anything else of the item's must be carried again, or be the DDS or TXI of a picture that is."""
+    item = next((i for i in pub['items'] if i['id'] == p.item), None)
+    require(item and p.firearm, f'{p.item}: only a published firearm is replaced, by a firearm package')
+    require(item['blueprints'] == [p.blueprint] and p.files[f'{p.blueprint}.uti'][0] == (Path(repo)/WEAPONS/f'{p.blueprint}.uti').read_bytes(),
+            f'{p.item}: a replacement carries the published blueprint unchanged, and only that one: {item["blueprints"]}')
+    fields = crm.parse_gff(p.files[f'{p.blueprint}.uti'][0]); parts = [fields[f'ModelPart{i}'] for i in (1, 2, 3)]
+    hidden = re.compile(r'i?\w+_[bmt]_(' + '|'.join(f'{n:03}' for n in set(parts) - {max(parts)}) + r')\.(mdl|tga|dds)')
+    owned = {Path(r['path']).name for r in pub['resources'] if r['item'] == p.item}; left = {n for n in owned - set(p.files) if not hidden.fullmatch(n)}
+    kept = sorted(n for n in left if not (n.endswith(('.dds', '.txi')) and n[:-4] + '.tga' in p.files))
+    require(not kept, f'{p.item}: the package leaves published files behind that nothing would use: {kept}')
+    return owned & set(p.files), left
+
+
+def replace_publication(repo, packages, statements, review, today):
+    """The record after a replacement: the same items under the same names, new hashes, the old ones kept with the item."""
+    path = repo/PUBLICATION; pub, ascii_only = load_exact(path)
+    for p in packages:
+        same, left = replaced_files(repo, pub, p); item = next(i for i in pub['items'] if i['id'] == p.item)
+        rows = {Path(r['path']).name: r for r in pub['resources'] if r['item'] == p.item}
+        item.setdefault('replacements', []).append({'date': today, 'sourceArchive': item['sourceArchive'], 'sourceArchiveSha256': pub['sources'].get(item['sourceArchive']),
+                                                    'replaced': {n: rows[n]['sha256'] for n in sorted(same | left) if n in left or rows[n]['sha256'] != sha(p.files[n][0])}})
+        item['sourceArchive'] = p.hak.name
+        pub['resources'] = [r for r in pub['resources'] if not (r['item'] == p.item and Path(r['path']).name in left)]
+        for name, (body, archive) in sorted(p.files.items(), key=lambda f: (f[0].endswith('.uti'), f[0])):
+            shared = SHARED_CASE.match(name); require(not shared or SHARED_EFFECTS in pub.get('sharedResourceItems', []), f'The record has no shared owner {SHARED_EFFECTS} for {name}')
+            row = {'item': SHARED_EFFECTS if shared else p.item, 'sourceArchive': archive, 'sourceResource': name, 'approvedSourceSha256': sha(body),
+                   'path': f'{WEAPONS.as_posix()}/{name}', 'sha256': sha(body), 'bytes': len(body), 'resourceType': TYPE[name.rsplit('.', 1)[1]]}
+            if name in same: old = rows[name]; old.clear(); old.update(row)       # no note about the old model's effects outlives it
+            else: pub['resources'].append(row)
+        pub['sources'].update(p.archives)
+    pub['approvalEvidence']['userStatements'] += [s for s in statements if s not in pub['approvalEvidence']['userStatements']]
+    pub['clientReview'] += ' ' + review
+    pub['blueprintPublicationPolicy'] += f' {", ".join(p.name for p in packages)}: replaced under the published names, blueprints unchanged.'
+    dump(path, pub, ascii_only)
+    return pub
+
+
+def plan(repo, items, stock=None, replace=False):
     """The surveyed packages, the MaxRange changes and the declared stock overrides ({} when `stock` is None: unchecked)."""
     packages = [survey(item, run) for item, run in items]
     require(len({p.item for p in packages}) == len(packages), 'An item is listed twice')
@@ -663,9 +709,10 @@ def plan(repo, items, stock=None):
     pub, _ = load_exact(repo/PUBLICATION)
     known = {i['id'] for i in pub['items']}
     names = [n for p in packages for n in p.files]
-    clashes = sorted({n for n in names if n in published} | {n for n in names if names.count(n) > 1})
+    replaced = {n for p in packages for n in replaced_files(repo, pub, p)[0]} if replace else set()
+    clashes = sorted({n for n in names if n in published - replaced} | {n for n in names if names.count(n) > 1})
     require(not clashes, f'Already in srn_weapon or listed twice: {clashes}')
-    require(not known & {p.item for p in packages}, f'Already published: {sorted(known & {p.item for p in packages})}')
+    require(replace or not known & {p.item for p in packages}, f'Already published: {sorted(known & {p.item for p in packages})}')
     unshipped = sorted({(p.item, f) for p in packages for n in p.shared for f in (n + '.mdl', 'i' + n + '.tga')
                         if f not in published and f not in names})   # the inventory icon is built from every part's icon
     require(not unshipped, f'Shared placeholder models or icons neither in srn_weapon nor in another package: {unshipped}')
@@ -681,17 +728,19 @@ def plan(repo, items, stock=None):
     left = [item for item, value in slots.items() if value != '****' and not int(value, 16) & 0x10]
     require(not left, f'Items that cannot go in the right hand are not published by this command: {left}')   # 0x10: right hand
     overrides = stock_overrides(packages, stock) if stock is not None else {}
-    return packages, maxrange_needs(repo, packages), overrides
+    needs = maxrange_needs(repo, packages); require(not (replace and needs), f'A replacement needs no wider table row: {needs}')
+    return packages, needs, overrides
 
 
-def publish(repo, items, statements, review, nwn_root, today=None, dry_run=False, effects=None):
+def publish(repo, items, statements, review, nwn_root, today=None, dry_run=False, effects=None, replace=False):
     repo = Path(repo).resolve(); today = today or Date.today().isoformat()
     require(statements and all(isinstance(s, str) and s.strip() for s in statements) and isinstance(review, str) and review.strip(),
             "Publishing needs the user's words (--statement) and the review sentence (--review)")
     try: require(Date.fromisoformat(today).isoformat() == today, '')
     except ValueError: raise PublishError(f'--date {today} is not a YYYY-MM-DD date') from None
     stock = stock_names(nwn_root) if nwn_root else None
-    packages, needs, overrides = plan(repo, items, stock)
+    require(not (replace and effects), '--effects is for new guns; a replacement carries its emitters and clips itself')
+    packages, needs, overrides = plan(repo, items, stock, replace)
     unknown = sorted(set(effects or {}) - {p.item for p in packages})
     require(not unknown, f'--effects names items that are not being published: {unknown}')
     for p in packages:
@@ -704,40 +753,46 @@ def publish(repo, items, statements, review, nwn_root, today=None, dry_run=False
                'stockCheck': 'checked against the installed KEY indexes' if stock is not None else 'skipped: no --nwn-root'}
     # Room for the reviewers is checked before anything is written (a dry run without the module skips it), and this
     # checked layout is the one add_reviewers writes.
-    planned = reviewer_plan(repo, packages) if not dry_run or (repo/MODULE).is_dir() else None
+    left = {}
+    if replace:
+        pub, _ = load_exact(repo/PUBLICATION); left = {p.item: sorted(replaced_files(repo, pub, p)[1]) for p in packages}; summary['replaces'] = {'removed': left}
+    planned = reviewer_plan(repo, [] if replace else packages) if not dry_run or (repo/MODULE).is_dir() else None
     if planned:
         summary['plannedReviewers'] = [f'{p["prefix"]}{s}{p["index"]}' for p in planned[1] for s in 'mf']
         summary['plannedReviewerPositions'] = {f'{p["prefix"]}{s}{p["index"]}': [p['x'], p['y'][s]] for p in planned[1] for s in 'mf'}
     if dry_run: return {'dryRun': True, **summary}
     tools = Tools(repo, nwn_root)
-    restore = snapshot(repo, packages)
+    restore = snapshot(repo, packages, [n for names in left.values() for n in names])
     try:
+        for name in (n for names in left.values() for n in names): (repo/WEAPONS/name).unlink()
         for p in packages:
-            for name, (body, _) in p.files.items(): (repo/WEAPONS/name).write_bytes(p.effects.get(name, body))
+            for name, (body, _) in p.files.items(): (repo/WEAPONS/name).unlink(missing_ok=True); (repo/WEAPONS/name).write_bytes(p.effects.get(name, body))      # never through a hard link
         if needs: (repo/BASEITEMS).write_bytes(extend_maxrange((repo/BASEITEMS).read_bytes(), needs))
         fired = [p.name for p in packages if p.effects]
         policy = (f'{", ".join(p.name for p in packages)}: blueprints and resources byte-identical to the approved itemkit packages'
                   + (f' ({", ".join(fired)}: the shown model ships as its firing-effect build, the package model kept as preEffectsSha256)' if fired else '')
                   + (''.join(f'; row {r} MaxRange {c}->{n}' for r, (c, n) in sorted(needs.items())) if needs else '; no table change')
                   + ''.join(f'; {p.name} replaces base-game {", ".join(overrides[p.item])}' for p in packages if p.item in overrides) + '.')
-        update_publication(repo, packages, needs, statements, review, policy, overrides)
-        with tempfile.TemporaryDirectory() as work:
-            tags, total = add_reviewers(repo, planned, tools, work)
+        if replace: replace_publication(repo, packages, statements, review, today); tags, total = [], sum(size for _, size in planned[0])      # the reviewers hold the same blueprints
+        else:
+            update_publication(repo, packages, needs, statements, review, policy, overrides)
+            with tempfile.TemporaryDirectory() as work: tags, total = add_reviewers(repo, planned, tools, work)
         rebuild(repo, tools)
-        built = update_records(repo, packages, needs, statements, tags, total, today)
+        built = update_records(repo, packages, needs, statements, tags, total, today, replace)
     except BaseException:
         restore(); raise                          # the tracked tree is back as it was; built archives in output/ may be stale
     return {**summary, 'reviewers': tags, 'pairs': total, 'built': built}
 
 
-def snapshot(repo, packages):
+def snapshot(repo, packages, left=()):
     """A function that puts every tracked file a publication touches back as it is now, and removes the files it adds."""
     records = [PUBLICATION, RELEASE_VALIDATION, BASEITEMS, MODULE_ROOT/'manifest.json', MODULE_ROOT/'validation.json',
                crm.JSON_OUT, crm.MD_OUT]
     saved = {repo/p: (repo/p).read_bytes() for p in records if (repo/p).is_file()}
     module = repo/MODULE
     if module.is_dir(): saved.update({f: f.read_bytes() for f in module.iterdir() if f.is_file()})
-    created = [repo/WEAPONS/name for p in packages for name in p.files]
+    names = {*left, *(name for p in packages for name in p.files)}; saved.update({repo/WEAPONS/n: (repo/WEAPONS/n).read_bytes() for n in names if (repo/WEAPONS/n).is_file()})
+    created = [repo/WEAPONS/name for name in names]
 
     def restore():
         for f in created: f.unlink(missing_ok=True)
@@ -762,9 +817,10 @@ def main(argv=None):
     p.add_argument('--nwn-root', help='NWN:EE install (for the script compiler); not needed with --dry-run')
     p.add_argument('--date'); p.add_argument('--dry-run', action='store_true')
     p.add_argument('--effects', action='append', default=[], type=parse_item, help="ITEM=DIR of a firearm's compiled firing-effect models")
+    p.add_argument('--replace', action='store_true', help='the items are published firearms: put these packages in their place, under the same names')
     a = p.parse_args(argv)
     if not a.dry_run and not a.nwn_root: p.error('--nwn-root is required unless --dry-run')
-    result = publish(REPO, a.items, a.statement, a.review, a.nwn_root, a.date, a.dry_run, dict(a.effects))
+    result = publish(REPO, a.items, a.statement, a.review, a.nwn_root, a.date, a.dry_run, dict(a.effects), a.replace)
     print(json.dumps(result, indent=1, default=str))
     return 0
 
