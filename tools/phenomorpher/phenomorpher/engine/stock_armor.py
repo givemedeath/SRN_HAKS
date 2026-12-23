@@ -653,6 +653,17 @@ def verify_pack(root, manifest, verified=None):
             raise ValueError('Armour resource differs from its contract or is not a native binary: ' + name)
         if leaked_text(content):
             raise ValueError('Armour resource may carry compiler process memory: ' + name + ': ' + ', '.join(leaked_text(content)))
+    # Textures the pack carries in place of the installed game's own, e.g. garment necks at the body's skin shade.
+    named = {name.lower() for row in data['resources'] for name in row['textureReferences']}
+    for row in data.get('textures', []):
+        path = (root/row['path']).resolve(); name = path.name
+        if path.parent != pack or name in seen or path.suffix != '.plt' or path.stem not in named:
+            raise ValueError('Not a texture the armour parts name, or duplicated: ' + row['path'])
+        seen.add(name); content = path.read_bytes(); actual = digest(content)
+        if verified is not None and verified.get(str(path)) != actual:
+            raise ValueError('Armour texture differs from its launch pin: ' + name)
+        if actual != row['sha256'] or len(content) != row['bytes']:
+            raise ValueError('Armour texture differs from its contract: ' + name)
     if sorted(data['targets']) != sorted(TARGETS) or {row['slot'] for row in data['resources']} != set(TARGETS):
         raise ValueError('The pack must cover every target body')
     if {p.name for p in pack.iterdir()} != seen:

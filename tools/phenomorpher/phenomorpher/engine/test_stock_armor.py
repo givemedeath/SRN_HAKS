@@ -246,6 +246,19 @@ class PackTests(unittest.TestCase):
             (root/'srn_armor/pfd0_chest006.mdl').write_bytes(b'\0\0\0\0x')
             self.assertRaisesRegex(ValueError, 'outside its contract', armor.verify_pack, root, manifest)
             (root/'srn_armor/pfd0_chest006.mdl').unlink()
+            # A texture the pack carries is held to the contract too, and only one a part names may be there.
+            contract = json.loads(manifest.read_text()); held = json.loads(manifest.read_text())
+            for name, reason in (('pmh0_chest005.plt', None), ('pmh0_chest006.plt', 'Not a texture')):
+                (root/'srn_armor'/name).write_bytes(b'tint')
+                held['textures'] = [{'path': 'srn_armor/' + name, 'sha256': armor.digest(b'tint'), 'bytes': 4}]; manifest.write_text(json.dumps(held))
+                if reason:
+                    self.assertRaisesRegex(ValueError, reason, armor.verify_pack, root, manifest)
+                else:
+                    self.assertTrue(armor.verify_pack(root, manifest)['verified'])
+                    (root/'srn_armor'/name).write_bytes(b'dark')
+                    self.assertRaisesRegex(ValueError, 'texture differs from its contract', armor.verify_pack, root, manifest)
+                (root/'srn_armor'/name).unlink()
+            manifest.write_text(json.dumps(contract))
             # A launch pin never substitutes for hashing the bytes actually read.
             pins = {str((root/r['path']).resolve()): r['sha256'] for r in json.loads(manifest.read_text())['resources']}
             self.assertTrue(armor.verify_pack(root, manifest, pins)['verified'])

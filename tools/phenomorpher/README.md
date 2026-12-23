@@ -172,8 +172,8 @@ Converts the stock Human armour parts onto the 16 non-Human bodies, which were b
 2. `armor-convert` once per Human source with its style set (`docs/phenomorpher/clothing/full-set-<source>.json`)
    and its four `--slot` bodies.
 3. `mdl-compile` each body's `converted` folder.
-4. `armor-publish` every conversion with its compile root, then `verify-armor`, `Build-Haks -Pack srn_armor` and
-   the client review.
+4. `armor-publish` every conversion with its compile root, then `tools/heads/neck_tone.py garments --stock FOLDER` for
+   the garment necks' textures, `verify-armor`, `Build-Haks -Pack srn_armor` and the client review.
 
 An assembly sidecar is schemaVersion 1, kind `PhenoMorpher-assembly`, with `rig`
 and `parts` hash pins. Paths resolve inside the explicit `--root`. Part keys use
