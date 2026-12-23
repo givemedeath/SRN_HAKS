@@ -145,6 +145,31 @@ class LanyardTests(unittest.TestCase):
         self.assertLess(measures['strapBelowCard'], 0)
         self.assertGreater(made['strap'][0][:, 2].min(), made['card'][0][:, 2].max() - 0.01)
 
+    def test_a_section_left_down_in_the_collar_is_lifted_with_its_neighbours(self):
+        amounts = np.array([0.0] * 6 + [0.010, 0.011, 0.0, 0.011, 0.010, 0.0, 0.0, 0.010, 0.010] + [0.0] * 8)
+        result = lanyard.shared(amounts)
+        self.assertTrue((result >= amounts - 1e-12).all())
+        self.assertGreater(result[6:15].min(), 0.0099)  # no dip between the lifted ones
+        self.assertLess(np.abs(np.diff(result)).max(), 0.003)  # and it comes down over several sections
+
+    def test_a_strap_round_a_standing_collar_does_not_zigzag(self):
+        middle, normals, ends = lanyard.strap_line(BONES, (np.concatenate([CHEST[0], NECK[0]]), np.concatenate([CHEST[1], NECK[1] + len(CHEST[0])])), NECK, np.array([0.0, 0.13, 1.43]))
+        flat = lanyard.ribbon(middle, normals)
+        sunk = flat.copy()
+        out = lanyard._unit(flat[:, 2] + flat[:, 3] - flat[:, 0] - flat[:, 1])
+        lifted = np.arange(ends[0], ends[1] + 1, 2)
+        sunk[lifted] += 0.012 * out[lifted, None]  # every other section over the collar, the rest down behind it
+        result, before, after = lanyard.eased(sunk, flat, ends)
+        self.assertAlmostEqual(before, 0.012)
+        self.assertLess(after, lanyard.STEPS)
+        self.assertTrue((((result - sunk) * out[:, None]).sum(axis=2) > -1e-9).all())  # none is let back in
+
+    def test_a_strap_that_lies_even_is_left_alone(self):
+        middle, normals, ends = lanyard.strap_line(BONES, (np.concatenate([CHEST[0], NECK[0]]), np.concatenate([CHEST[1], NECK[1] + len(CHEST[0])])), NECK, np.array([0.0, 0.13, 1.43]))
+        flat = lanyard.ribbon(middle, normals)
+        result, _, _ = lanyard.eased(flat + 0.0, flat, ends)
+        np.testing.assert_array_equal(result, flat)
+
     def test_the_model_carries_the_neck_and_the_badge_on_the_logo_material(self):
         made, _, _ = lanyard.build(BONES, CHEST, NECK)
         neck = (NECK[0], NECK[1], np.zeros((len(NECK[0]), 2)), np.tile([0, 0, 1.0], (len(NECK[0]), 1)))

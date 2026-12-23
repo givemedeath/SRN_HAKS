@@ -78,6 +78,8 @@ COLLAR_THICK = 0.003
 OPEN = (0.050, 0.115, 0.25)  # an open neck: metres either side of the middle the V is wide at the neck, how far down it
 # reaches (to the second button), and its collar's height at the throat as a share of a buttoned one's
 CHAIN = (0.032, 0.0011)  # a chain on the bare chest: metres it hangs below the neck at the middle, and its half width
+LEVEL = (np.radians(14), 0.02, np.radians(1))  # a shirt's neckline made even (`levelled`): over how much of the way round, how
+# far down the shirt goes with it (metres), and the least way round between two of its points
 NECK_ROOM = 0.011  # metres the neckline stands off the neck: room for the neck to turn in it
 CAP_DEPTH = 0.5  # an under end's cap runs in this share of its rim's mean radius past its rim, `CAP_MOST` at most
 CAP_MOST = 0.03
@@ -612,6 +614,38 @@ def neck_reach(neck, pivot, turns=72, step=0.004):
     return read
 
 
+def levelled(points, rim, reach, pivot):
+    """(`points`, a shirt's, with its neckline `rim` (points of it, in order round the neck) made an even line about the
+    neck, that line, how far in height the edge lay off it): height and room off the neck each evened over `LEVEL[0]` of the way
+    round, the points kept in one order round the neck, and the shirt within `LEVEL[1]` drawn along with its edge. Cut
+    where the shell comes near the neck, the edge steps down and up again wherever the chest's few faces behind the neck
+    turn (2 to 5 mm off an even line), and doubles back at a sharp step: the collar standing on it had dark notches along
+    its foot and a slit up it, and looked parted from the shirt (user, 2026-12-22)."""
+    rim = np.asarray(rim, float)
+    rel = rim - pivot
+    angle, radius = np.arctan2(rel[:, 0], rel[:, 1]), np.hypot(rel[:, 0], rel[:, 1])
+    wrapped = lambda a: (a + np.pi) % (2 * np.pi) - np.pi
+    length = np.linalg.norm(np.roll(rim, -1, axis=0) - rim, axis=1)
+    weight = np.exp(-0.5 * (wrapped(angle[:, None] - angle[None]) / LEVEL[0]) ** 2) * ((length + np.roll(length, 1)) / 2)[None]
+    weight /= weight.sum(axis=1, keepdims=True)
+    height, room = weight @ rim[:, 2], weight @ (radius - reach(angle, rim[:, 2]))
+    turn = 1.0 if wrapped(np.roll(angle, -1) - angle).sum() > 0 else -1.0
+    run = np.concatenate([[0.0], np.cumsum(wrapped(np.diff(angle) * turn))])
+    round_ = np.concatenate([run - 2 * np.pi, run, run + 2 * np.pi])  # three times round, so its start is no end
+    round_ = (np.maximum.accumulate(round_) + np.minimum.accumulate(round_[::-1])[::-1]) / 2
+    for _ in range(200):
+        short = np.maximum(LEVEL[2] - np.diff(round_), 0.0) / 2
+        if short.max() < 1e-6:
+            break
+        round_[:-1] -= short
+        round_[1:] += short
+    at = angle[0] + turn * round_[len(run):2 * len(run)]
+    out = reach(wrapped(at), height) + np.maximum(room, 0.6 * NECK_ROOM)
+    even = np.stack([pivot[0] + out * np.sin(at), pivot[1] + out * np.cos(at), height], axis=1)
+    away, nearest = scipy.spatial.cKDTree(rim).query(points)
+    return points + (1 - _smooth(0.0, LEVEL[1], away))[:, None] * (even - rim)[nearest], even, float(np.abs(height - rim[:, 2]).max())
+
+
 def collar(build, rim, reach, pivot, opened=False):
     """The collar's faces on `build`, standing up from the neckline `rim` (points, run as the shirt's faces run it)
     about the neck `reach` reads: its outside rising `COLLAR` (lower at the throat) to a rolled top `COLLAR_OFF` off
@@ -732,13 +766,18 @@ def shirt(bones, skin, own, contract, body, sleeve=SLEEVE, tier=TIER, hooded=Tru
     kept, source = kept[largest], source[largest]
     keep = unpinched(cut_v, kept)  # a neckline that touched itself (pmh2, 2026-12-05) is opened a face wider there
     kept, source = kept[keep], source[keep]
+    rims = loops(cut_v, kept)
+    require(len(rims) == 1, f'{body}: the chest opens {len(rims)} times round the neck, not once')
+    off_even = None
+    if not hooded:  # under a hood the collar's foot is not seen
+        cut_v, _, off_even = levelled(cut_v, cut_v[rims[0]], reach, pivot)
     build = Builder()
     build.add_points(cut_v)
     build.add_faces(kept[~capped[source]], 'shell')
     build.add_faces(kept[capped[source]], 'dome')
-    rims = loops(cut_v, kept)
-    require(len(rims) == 1, f'{body}: the chest opens {len(rims)} times round the neck, not once')
     notes_collar = collar(build, cut_v[rims[0]], reach, pivot, opened=neck == 'open')
+    if off_even is not None:
+        notes_collar['neckline off even'] = round(off_even, 4)
     if hooded:
         v, f, role = build.mesh()
         hood(build, (v, f[np.isin(role, [ROLES.index('shell'), ROLES.index('collar')])]), reach, pivot, cut_v[rims[0]])

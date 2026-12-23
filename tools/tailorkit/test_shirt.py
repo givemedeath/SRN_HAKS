@@ -400,6 +400,41 @@ class BeltedTest(unittest.TestCase):
         np.testing.assert_array_equal(trousers['v'][:, 2], v[:, 2])  # as far up into the shirt as they ran
 
 
+class NecklineTest(unittest.TestCase):
+    def setUp(self):
+        self.pivot = np.array([0.0, 0.0, 1.5])
+        self.reach = lambda angle, height: np.full(np.shape(angle), 0.06)
+        angle = np.arange(72) * 2 * np.pi / 72
+        height = 1.5 + 0.01 * np.cos(angle)  # lower behind: its own slope, which stays
+        self.even = height.copy()
+        height[30:33] -= 0.007
+        height[40] += 0.006
+        self.rim = np.stack([0.071 * np.sin(angle), 0.071 * np.cos(angle), height], axis=1)
+
+    def test_a_stepping_neckline_is_made_even_and_keeps_its_slope(self):
+        points, line, off = tailor.levelled(self.rim, self.rim, self.reach, self.pivot)
+        np.testing.assert_allclose(points, line, atol=1e-9)
+        self.assertGreater(off, 0.004)
+        self.assertLess(np.abs(line[:, 2] - self.even).max(), 0.0035)  # under half the dent, spread out
+        self.assertLess(np.abs(np.diff(line[:, 2])).max(), 0.0015)
+        np.testing.assert_allclose(np.hypot(line[:, 0], line[:, 1]), 0.071, atol=5e-4)
+
+    def test_an_edge_that_doubles_back_runs_one_way_round(self):
+        self.rim[[10, 11]] = self.rim[[11, 10]]
+        for rim in (self.rim, self.rim[::-1]):
+            _, line, _ = tailor.levelled(rim, rim, self.reach, self.pivot)
+            step = np.diff(np.unwrap(np.arctan2(line[:, 0], line[:, 1])))
+            self.assertTrue((np.sign(step) == np.sign(step.sum())).all())
+            self.assertGreater(np.abs(step).min(), np.radians(0.9))
+
+    def test_the_shirt_goes_with_its_edge_and_is_left_farther_down(self):
+        near, far = self.rim + [0.0, 0.0, -0.004], self.rim + [0.0, 0.0, -0.05]
+        points, line, _ = tailor.levelled(np.concatenate([near, far, self.rim[5:6]]), self.rim, self.reach, self.pivot)
+        self.assertGreater(np.linalg.norm(points[:72] - near, axis=1).max(), 0.003)
+        np.testing.assert_allclose(points[72:144], far)
+        np.testing.assert_allclose(points[-1], line[5])  # a texture seam's second copy of an edge's point goes where it goes
+
+
 class DressTest(unittest.TestCase):
     def test_a_derby_shoe_stands_on_a_thinner_sole_than_the_work_boot(self):
         turn, tilt = np.meshgrid(np.linspace(0, 2 * np.pi, 48, endpoint=False), np.linspace(0.05, np.pi / 2, 16))

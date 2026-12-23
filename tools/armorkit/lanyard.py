@@ -49,6 +49,10 @@ LOST = 2.0  # times the neck's radius: a ring's ray that lands farther than this
 INSIDE = 0.002  # metres what is worn may come through the strap round the neck (`gates`)
 PUSH = 0.001  # metres a section the surface comes through is moved out at a time
 PUSHES = 20
+UNEVEN = 0.003  # metres: two sections side by side round the neck pushed out by more than this apart are eased together (`shared`)
+SPAN = 5  # sections either way a dip in what the strap was pushed out is filled over
+BESIDE = 6  # sections down each strand, past where it leaves the neck, eased with those round it
+STEPS = 0.005  # metres two neighbours round the neck may stand apart in what they were pushed out (`gates`)
 TEXELS = 128
 BUDGET = 8000  # as every accessory (user decision 2026-11-25)
 BONE = 'torso_g'  # what the lanyard is bound to: rigid on the neck part it turned with the neck, and standing and idle the card
@@ -304,6 +308,36 @@ def pushed(corners, worn, step=PUSH, rounds=PUSHES):
     return corners, float(through(corners.reshape(-1, 3), worn, np.repeat(out, 4, axis=0)).max())
 
 
+def shared(amounts, span=SPAN, rounds=40):
+    """How far each section is pushed out when its neighbours are pushed with it: a dip narrower than twice `span`
+    sections is filled and the whole eased, none left below its own amount. Each pushed out alone, a section laid down
+    between a shirt's collar and the neck stayed there, the next one was lifted 1 cm over the collar, and the strap ran
+    round the back of the collar in zigzags, the shirt showing white between them (user, 2026-12-22: "the collar also
+    leaves a little gap where it connects to the shirt"; every male office worker, Fit and Large)."""
+    amounts = np.asarray(amounts, float)
+    over = lambda values, i: values[max(0, i - span):i + span + 1]
+    raised = np.array([over(amounts, i).max() for i in range(len(amounts))])
+    least = np.array([over(raised, i).min() for i in range(len(amounts))])
+    result = least
+    for _ in range(rounds):
+        padded = np.pad(result, 1, 'edge')
+        result = np.maximum((padded[:-2] + 2 * padded[1:-1] + padded[2:]) / 4, least)
+    return result
+
+
+def eased(corners, laid_at, ends):
+    """(the strap's sections `pushed` out from where they were `laid_at`, those round the neck pushed as `shared`; the
+    greatest step between two neighbours of them before, and after). A strap that lies even already is left alone."""
+    out = _unit(laid_at[:, 2] + laid_at[:, 3] - laid_at[:, 0] - laid_at[:, 1])
+    amounts = ((corners - laid_at).mean(axis=1) * out).sum(axis=1)
+    part = slice(max(0, ends[0] - BESIDE), ends[1] + BESIDE + 1)
+    before = float(np.abs(np.diff(amounts[part])).max())
+    if before <= UNEVEN:
+        return corners, before, before
+    amounts[part] = shared(amounts[part])
+    return laid_at + amounts[:, None, None] * out[:, None], before, float(np.abs(np.diff(amounts[part])).max())
+
+
 def build(bones, chest, neck):
     """({'strap', 'clip', 'card', 'badge'}: (vertices, faces, uvs, normals) in body space, facing ((out, up) of the badge,
     for `logo.reads_right`), measures): one body's lanyard over `chest` and its `neck`, each (vertices, faces)."""
@@ -315,9 +349,10 @@ def build(bones, chest, neck):
     clip_corner = card_top_middle - right * CLIP[0] / 2 + card_up * CLIP[1] * 0.85 - out * CLIP[2] / 2
     clip_top = card_top_middle + card_up * CLIP[1] * 0.85 + out * (CLIP[2] / 2)
     middle, normals, ends = strap_line(bones, worn, neck, clip_top)
-    corners = ribbon(middle, normals)
+    flat = ribbon(middle, normals)
     held = slice(ends[0], ends[1] + 1)  # what holds the piece on: round the neck
-    corners, _ = pushed(corners, [chest, neck])  # an evened line cuts into the surface where it bulges
+    corners, _ = pushed(flat, [chest, neck])  # an evened line cuts into the surface where it bulges
+    corners, _, step = eased(corners, flat, ends)
     round_neck = corners[held]
     out_of = np.repeat(_unit(round_neck[:, 2] + round_neck[:, 3] - round_neck[:, 0] - round_neck[:, 1]), 4, axis=0)
     still = float(through(round_neck.reshape(-1, 3), [chest, neck], out_of).max())
@@ -340,7 +375,7 @@ def build(bones, chest, neck):
         bf = bf[:, [0, 2, 1]]
     badge = (bv, bf, buv, np.tile(out, (len(bv), 1)))
     below = float((-(strap[0] - corner) @ card_up).max()) - CARD[1]  # metres the strap hangs below the card's lower edge
-    measures = {'strapBelowCard': round(below, 4), 'cardStandoff': round(standoff, 4), 'cardTop': round(float(point[2] - top), 4), 'strapThrough': round(still, 4),
+    measures = {'strapBelowCard': round(below, 4), 'cardStandoff': round(standoff, 4), 'cardTop': round(float(point[2] - top), 4), 'strapThrough': round(still, 4), 'strapStep': round(step, 4),
                 'neckRadius': round(radius, 4)}
     return {'strap': strap, 'clip': clip, 'card': card, 'badge': badge}, (out, card_up), measures
 
@@ -428,6 +463,8 @@ def write(ascii_dir, written, body_pack, body_textures, body, number, bones, che
     triangles = int(len(piece[1]) + len(made['badge'][1]))
     if measures['strapThrough'] > INSIDE:
         failures.append(f'what is worn comes {measures["strapThrough"] * 100:.1f} cm through the strap round the neck')
+    if measures['strapStep'] > STEPS:
+        failures.append(f'the strap steps {measures["strapStep"] * 1000:.0f} mm from one section to the next round the neck')
     if measures['strapBelowCard'] > 0:
         failures.append(f'the strap hangs {measures["strapBelowCard"] * 100:.1f} cm below the card')
     failures += [f'the badge: {reason}' for reason in logo.reads_right(*made['badge'][:3], out, up)]

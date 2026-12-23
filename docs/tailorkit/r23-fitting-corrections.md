@@ -1,6 +1,7 @@
 # R23 fitting corrections: execution plan
 
-Status: planned 2026-12-22, nothing implemented. This replaces the pasted handoff prompt. Work happens on
+Status: planned and carried out 2026-12-22 up to the look approval, which is open ([what was found](#what-was-found-carrying-it-out)
+corrects the causes given below). This replaces the pasted handoff prompt. Work happens on
 `claude/r23-tailorkit-defects-56f6d7`, already at `origin/main` (`79e015e69`); no new worktree is needed.
 
 **Goal.** TailorKit clothes fit the ten Large R23 bodies without the four known defects, and the build gates refuse
@@ -101,6 +102,41 @@ already does this for the shoulder bag. Check the cross-back straps still meet t
 
 Nothing compares the body being fitted with the contract's recorded hashes. Refuse a build when they differ. That is the
 only cache work needed: the drape cache is already keyed by its input geometry.
+
+## What was found carrying it out
+
+The sections above stay as planned. Where they differ from this one, this one holds.
+
+* **D1** as planned (`lanyard.mended`, gate on `strapBelowCard`). `pfd0`, `pfd2`, `pfe2` and `pfh2` lose rays; the straps of
+  the other 16 bodies are bit-identical.
+* **D2 was a tear, not the yoke.** Setting the sleeve in moved the two sides of a texture seam by different amounts, up to
+  26 mm apart, on every body tried. The yoke only carried the tear into sight. Points at one place now move as one
+  (`mask_eased`); the sleeve's cap follows the yoke, and the neckline stays on its collar. All 20 bodies measure 0 holes.
+* **The open question on the Fit females is closed.** Their 62 to 129 holes were read through the open collar: the
+  measure had left out the neck.
+* **`pmh0` does have the tear**, up to 13.7 mm, hidden inside its sleeve. The premise that its office outfit stays
+  byte-identical no longer holds. No baseline v2 has been written.
+* **D3 needed three steps.** Ending the shirt at the belt (`belted`) hid no belt with the wearer standing straight, and
+  passed. In the client it opened a dark gap over the belt on all five Large females as soon as they stood with a twist.
+  Trousers had also shown there before, at the back, in ordinary poses. So the shirt's hidden end now hangs as a tail
+  (`TAIL`) inside the trousers, and the trousers' run into the shirt is let in behind the belt (`let_in`).
+* **D3 gate.** `waist.bared` leans the chest 12 degrees in eight directions and turns it 15 either way, and reads how much
+  trouser shows over the belt. Limit 4 mm on the average all round. The trial that opened the gap read 5.7 to 15.6 mm;
+  the ten bodies now read 0 to 1.0 mm, and `pmg2` 3.6. A measure of a rigid outfit standing straight says nothing about
+  what shows in motion.
+* **The belly may hang over the belt on Large bodies** (user, 2026-12-22). No front belt cover gate, then: on `pmo2` and
+  `pmg2` the belly hides the belt from a camera at eye level, though no cloth lies over it.
+* **D4 was mostly the cross-back straps.** Their ends stood up to 12 mm off the shirt under the waistband and propped it
+  and the belt up. They now end behind the band, which is drawn tight for a cross-back apron only. Belt face over shirt
+  behind: `pmo2` 35 to 19 mm, `pmh2` 29 to 16.
+* **The gap at the collar's foot** (user, 2026-12-22: "the collar also leaves a little gap where it connects to the
+  shirt on most of the outfits"). No surface is open there: collar and shirt share one edge on all ten Large bodies.
+  Two faults looked like a gap. The lanyard's strap was pushed clear of the shirt one section at a time, so round the
+  back of a male's neck it ran in and out of the collar in zigzags, up to 16 mm between neighbours, with the shirt white
+  between them; neighbours are now pushed together (`lanyard.eased`, gate on `strapStep`). And the neckline stepped up to
+  5 mm off an even line behind the neck, which put dark notches along the collar's foot and a slit up it; it is now
+  evened round the neck (`tailor.levelled`), except under a hood. Both faults are in the published Fit office workers of
+  the males as well (`pmh0`, `pmo0`, `pmg0` measured), so a rebuild changes those.
 
 ## Rules that bind this work
 
