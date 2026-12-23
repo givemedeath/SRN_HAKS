@@ -6,7 +6,8 @@ from the game's limit. So the still pictures stay and a shader moves what is on 
 name (the game takes `<bitmap>.mtr` before the bitmap) names `srn_screen_fs` and says where the screens are and what
 moves. Every placeable and every tile that draws the picture then moves, with no model changed. A material that has an
 illumination map (envkit) keeps its lines and takes `srn_screenp_fs`, which moves the blue and green light of the map
-(`glowing`), or all of it where the prop's display is of another colour (`pulsing`). A prop with no such light is
+(`glowing`), its blue light alone where green lamps burn beside the screen (`blue`: the Wuxing cargo scanner's strips
+ran like a display, review of 2026-12-23), or all of it where the prop's display is of another colour (`pulsing`). A prop with no such light is
 refused: the shader would move nothing on it (the Happenstance DJ booth, pink, listed as `glowing` on 2026-12-08).
 
 The list is docs/placeables/screen-motion.json. A picture that is a flipbook already is refused."""
@@ -21,6 +22,7 @@ SPEC, SCREENS, PACK, GLOWING = 'docs/placeables/screen-motion.json', 'docs/place
 MOST = 4  # screens on one picture
 LEAST = 0.001  # of an illumination map, the share that moves, at the least: a till's small screen is 0.008
 MARK = '// screens move: tools/tilekit/motion.py'
+MODES = {'glowing': 1.0, 'pulsing': 2.0, 'blue': 3.0}  # each a list of the spec, and what `ScreenHow0` says of its materials
 SPEEDS = (1.0, 0.83, 1.19, 0.91)  # no two neighbours in step
 
 
@@ -55,27 +57,27 @@ def material(name, made, spec):
     return '\n'.join(lines) + '\n'
 
 
-def glowing(name, text, whole=False):
-    """An envkit material's text with the moving light's shader: of its blue and green light, or of the `whole` of it."""
+def glowing(name, text, mode='glowing'):
+    """An envkit material's text with the moving light's shader, which moves the light its `mode` says (MODES)."""
     lines = [line for line in text.replace('\r\n', '\n').rstrip('\n').split('\n') if not line.startswith((MARK, 'customshader', 'parameter float Screen'))]
     require(any(line.split()[:1] == ['texture5'] and line.split()[1].lower() != 'null' for line in lines), f'{name} has no illumination map')
-    return '\n'.join(lines + [MARK, 'customshaderVS vslit_sm_nm', 'customshaderFS srn_screenp_fs', f'parameter float ScreenHow0 {2.0 if whole else 1.0:.1f} {SPEEDS[len(name) % len(SPEEDS)]:.2f} {started(name, 0):.1f} 1.0']) + '\n'
+    return '\n'.join(lines + [MARK, 'customshaderVS vslit_sm_nm', 'customshaderFS srn_screenp_fs', f'parameter float ScreenHow0 {MODES[mode]:.1f} {SPEEDS[len(name) % len(SPEEDS)]:.2f} {started(name, 0):.1f} 1.0']) + '\n'
 
 
-def moving(picture, whole=False):
+def moving(picture, mode='glowing'):
     """The share of an illumination map (uint8 RGB array) that `srn_screenp_fs` moves, by the shader's own measure."""
     light = picture[..., :3].astype(float) / 255
-    hue = light.max(axis=2) if whole else light[..., 1:].max(axis=2) - light[..., 0]
+    hue = light.max(axis=2) if mode == 'pulsing' else (light[..., 2] if mode == 'blue' else light[..., 1:].max(axis=2)) - light[..., 0]
     return float((hue > 0.14).mean())
 
 
-def lit(repo, name, text, whole):
+def lit(repo, name, text, mode='glowing'):
     """Refuses a material whose illumination map has no light the shader moves."""
     from PIL import Image
     held = next(line.split()[1] for line in text.split('\n') if line.split()[:1] == ['texture5'])
     with Image.open(Path(repo) / GLOWING / f'{held}.dds') as picture:
-        share = moving(np.asarray(picture.convert('RGB')), whole)
-    require(share >= LEAST, f'{name}: none of its light would move' + ('' if whole else ': it is not blue or green; list it under `pulsing` if all of it is a display'))
+        share = moving(np.asarray(picture.convert('RGB')), mode)
+    require(share >= LEAST, f'{name}: none of its light would move' + {'pulsing': '', 'blue': ': it is not blue'}.get(mode, ': it is not blue or green; list it under `pulsing` if all of it is a display'))
 
 
 def files(repo):
@@ -88,10 +90,11 @@ def files(repo):
         path = repo / folder / f'{name}.mtr'
         require(not path.is_file() or path.read_text(encoding='ascii').startswith(MARK), f'{path.name} is a material of its own already')
         made[f'{folder}/{name}.mtr'] = material(name, screen, spec)
-    require(not set(spec['glowing']) & set(spec.get('pulsing', [])), 'a material is `glowing` or `pulsing`, not both')
-    for name, whole in [(name, False) for name in spec['glowing']] + [(name, True) for name in spec.get('pulsing', [])]:
+    listed = [(name, mode) for mode in MODES for name in spec.get(mode, [])]
+    require(len({name for name, _ in listed}) == len(listed), 'a material is in one of the lists ' + ', '.join(f'`{mode}`' for mode in MODES) + ', and once')
+    for name, mode in listed:
         path = repo / GLOWING / f'{name}.mtr'; require(path.is_file(), f'{GLOWING} has no material {name}')
-        text = glowing(name, path.read_text(encoding='ascii'), whole); lit(repo, name, text, whole); made[f'{GLOWING}/{name}.mtr'] = text
+        text = glowing(name, path.read_text(encoding='ascii'), mode); lit(repo, name, text, mode); made[f'{GLOWING}/{name}.mtr'] = text
     return made
 
 

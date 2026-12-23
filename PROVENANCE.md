@@ -2474,13 +2474,15 @@ Meshy. Maps are 1024 pixels.
 - **Aztechnology Compound** and **Mitsuhama Lab, Rooftop Exhaust**, **Hargreaves Clinic, Air Scrubber**, **NeoNET Hub** and
   **Renraku Node, Cooling Unit**, **Aztechnology Compound, Generator** and **Shiawase Substation, Transformer Bank**: plant
   for roofs and yards. The scrubber's lamp band and the NeoNET sign glow.
-- **UCAS Checkpoint, Pedestrian Screening** (2.5 m clear) and **PCC Customs, Scanner Arch** (2.1 m clear): walked under;
-  they glow and cast a light.
+- **UCAS Checkpoint, Pedestrian Screening**: a row of turnstiles, a bar across each lane, under a sign. It blocks, as the
+  other turnstiles do; it glows and casts a light.
+- **PCC Customs, Scanner Arch** (2.2 m clear): walked under between its two feet; it glows and casts a light.
 - **Wuxing Terminal, Cargo Scanner**: a roller bed through an arch, its console beside it. It blocks.
 - **UCAS Checkpoint, Lane Gantry** (3.8 m clear) and **Hub Access, Lane Canopy** (2.7 m clear under its signals): driven
   and walked under. The gantry casts a light.
 - **NeoNET Hub, Glass Turnstile**: two cabinets with two violet glass wings shut between them. It blocks.
-- **DocWagon Station, Triage Desk**: a counter before a logo wall under one roof, casting a light.
+- **DocWagon Station, Triage Desk**: a counter before a logo wall under one roof, casting a light. The staff's space
+  between counter and wall is entered from either end.
 - **Olympics Complex, Concession Stand**: bears no Olympic mark. It casts a light.
 - **T-Bird Hangar, Hidden Crate Cache**: the hatch stands on the ground as a low kerb with its lid open, and one crate is
   set out beside it.
@@ -2492,6 +2494,13 @@ front and back (fixtures c6daa to c6dae), and by night the lit ones, that prop's
 c6nic). After those runs the lane canopy's signals were hung clear of its beam, which hid their upper half, and the
 concession stand's lettering was painted dark red on its lit board, on which it had washed out, and its window's light
 dimmed; both were seen so by night (c6nid). Not checked: the cargo scanner's screen seen moving, and use in an area.
+
+A review of the pull request (2026-12-23) mended four props after those looks. The scanner arch was one solid block, its
+opening being under the 2.2 m the converter takes for head height: it is built 6% larger. The pedestrian screening no
+longer claims to be walked under. The triage desk blocks at its counter and its wall alone, its lamp panel raised over head
+height. The cargo scanner's green strips stand still and its blue screen alone moves (`blue` in
+`docs/placeables/screen-motion.json`, a third mode of `srn_screenp_fs.shd`). The arch and
+the desk were seen again by night (c7rva); walking through them was not tried.
 
 ## Machines, vehicles and medical equipment through Meshy (`srn_envprop`, `srn_2da`; 2026-12-22)
 

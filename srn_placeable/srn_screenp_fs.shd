@@ -4,7 +4,8 @@
 // illumination map is blue or green, not amber, white or red, which are lamps.
 //
 // ScreenHow0  x 1 the blue and green light moves, 2 all of the light does (a
-//             prop whose light is a display of another colour), y how fast,
+//             prop whose light is a display of another colour), 3 the blue
+//             light alone (a screen beside green lamps), y how fast,
 //             z where in its run it starts (seconds).
 //
 //=============================================================================
@@ -34,7 +35,11 @@ void main ()
     ApplyStandardShader();
     gl_FragColor = FragmentColor;
     vec3 glow = texture2D(texUnit5, vTexCoords).rgb;
-    float hue = ScreenHow0.x > 1.5 ? max(glow.r, max(glow.g, glow.b)) : max(glow.g, glow.b) - glow.r;
+    float hue = max(glow.g, glow.b) - glow.r;
+    if (ScreenHow0.x > 2.5)
+        hue = glow.b - glow.r;
+    else if (ScreenHow0.x > 1.5)
+        hue = max(glow.r, max(glow.g, glow.b));
     float lit = smoothstep(0.04, 0.14, hue);
     if (lit > 0.0)
     {
