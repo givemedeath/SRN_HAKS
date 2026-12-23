@@ -2375,16 +2375,18 @@ sent to Meshy. Maps are 1024 pixels.
 - **Street Doc, Cyberware Tubes**: three round glass cases, lit from floor and ceiling, with an arm, an eye over a
   spine and a leg in them, all solid (operator, 2026-12-22: "these are supposed to be 3d objects inside glass tube
   cases. also the arm doesn't look right": the drawing's arm had a hand at each end). The limbs are turned and bent
-  shapes that take the drawing's metal; the eye and the spine's shape are made in code. The glass is a node of its
-  own (`glass`, `tube`). It casts a white light.
+  shapes that take the drawing's metal, at life size beside a figure of 1.8 m (operator, 2026-12-22: "The cyberware
+  parts are too big"); the eye, 6 cm across to be seen, and the spine's shape are made in code. The glass is a node of
+  its own (`glass`, `tube`). It casts a white light.
 - **Chavez Casino, Amusement Arch** and **Draco Foundation, Stone Arch**: open, walked through; only the posts block.
-  The amusement arch's bulbs and star glow and it casts a light.
+  The amusement arch's bulbs and star glow and it casts a light; its top view is made in code.
 - **Chavez Casino, Neon Pylon** and **Velvet Stanchions**: the pylon has the same face front and rear, glows and casts
   a light; the stanchions' rope is a tube on its own curve.
 - **Weekday Eclipse, Street Light**: 4.2 m high; its lamp glows and casts a light.
 - **Horizon Studio, Holo Podium**: the picture stands over the pedestal on nothing, glows, moves
   (`docs/placeables/screen-motion.json`) and casts a light.
-- **Hub Access, Warning Beacon**: the red glass glows and casts no light; the sheet's wire cage is left out.
+- **Hub Access, Warning Beacon**: the red glass glows and casts no light; the sheet's wire cage is left out and its
+  top view is made in code in the drawing's own colours.
 - **Penrose Library, Drum Table**: the brushed brass top is made in code in the drawing's own colour.
 - **Denver Nexus, Pressure Tank**, **Draco Foundation, Vase** (its mouth is a dark closed top) and **Focused
   Consulting, Document Cart**.
@@ -2397,7 +2399,10 @@ sent to Meshy. Maps are 1024 pixels.
 
 Seen in the client on 2026-12-22 from the front, behind and one side by day (fixtures b2daya, b2dayb and b2dayc) and
 the tubes, the street light, the podium and the beacon by night (b2niga). The last four were seen by day (b2dayd) and
-the console, the tape drive and the amusement arch and pylon by night (b2nigb; the console once more in b2nigc). The tubes, the street light and the podium
+the console, the tape drive and the amusement arch and pylon by night (b2nigb; the console once more in b2nigc). Eight of them (the
+tubes, both arches, the street light, the stanchions, the beacon, the cart and the console) were then mended, their
+paint without the drawing's white ground at its edges, and seen again by day
+(b3daya, b3dayb), the tubes, the beacon and the amusement arch by night as well (b3nig). The tubes, the street light and the podium
 had their lights and glass set anew after the day run and were seen so in the night run. Not checked: the street
 light's lamp itself (over the camera's view; the ground under it is lit), the podium's and the console's pictures seen
 moving, and use in an area.
