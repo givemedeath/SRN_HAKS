@@ -1,0 +1,8 @@
+renderhint NormalAndSpecMapped
+
+texture0 ek_bk_mlexhau
+texture1 ek_bk_mlexhau_n
+texture2 ek_bk_mlexhau_s
+texture3 ek_bk_mlexhau_r
+texture4 null
+texture5 null

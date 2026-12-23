@@ -1,0 +1,8 @@
+renderhint NormalAndSpecMapped
+
+texture0 ek_bk_dwtriage
+texture1 ek_bk_dwtriage_n
+texture2 ek_bk_dwtriage_s
+texture3 ek_bk_dwtriage_r
+texture4 null
+texture5 ek_bk_dwtriage_i

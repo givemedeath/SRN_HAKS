@@ -1,0 +1,8 @@
+renderhint NormalAndSpecMapped
+
+texture0 ek_bk_nncool
+texture1 ek_bk_nncool_n
+texture2 ek_bk_nncool_s
+texture3 ek_bk_nncool_r
+texture4 null
+texture5 ek_bk_nncool_i
