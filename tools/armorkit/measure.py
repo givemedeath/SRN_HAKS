@@ -73,6 +73,17 @@ def body(folder, name, number=1):
                    for key, path in body_files(folder, name, number).items()}
 
 
+def require_measured(folder, name, contract):
+    """Refuse a body other than the one the seam contract was measured on: every tier and overlap an outfit is held to is
+    read from that body's rings, so on another version of it the ends pass the gate and still stand off or cut in."""
+    recorded = contract['source']['bodies'].get(name)
+    require(recorded, f'The seam contract was not measured on {name}')
+    folder = Path(folder)
+    files = {path.name: path for path in [folder / (name + '.mdl'), *body_files(folder, name).values()]}
+    differs = sorted({key for key in recorded if key not in files or sha(files[key]) != recorded[key]} | (set(files) - set(recorded)))
+    require(not differs, f'{name} is not the body the seam contract (version {contract["version"]}) was measured on: {", ".join(differs)}. Measure it again first')
+
+
 def skin(parts, slot, side):
     name = token(slot, side)
     require(name in parts, 'The body has no skin part ' + name)

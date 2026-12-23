@@ -23,6 +23,37 @@ class ApronPiecesTest(unittest.TestCase):
         self.assertTrue(edges_shared_twice(f))
         self.assertTrue((role == bib.ROLES.index('band')).all())
 
+    def test_a_band_drawn_tight_bridges_a_hollow_and_touches_what_stands_out(self):
+        turns = np.arange(72) * 2 * np.pi / 72
+        np.testing.assert_allclose(tailor.taut(np.full(72, 0.2)), 0.2, rtol=2e-3)
+        hollow = 0.2 - 0.05 * np.exp(-((turns - np.pi) / 0.25) ** 2)
+        tight = tailor.taut(hollow)
+        self.assertTrue((tight >= hollow - 1e-9).all())
+        self.assertGreater(tight[36], hollow[36] + 0.02)
+        np.testing.assert_allclose(tight[:20], hollow[:20], atol=5e-4)
+
+    def test_a_crossback_aprons_band_lies_on_a_flat_back_and_a_neck_strapped_ones_as_it_did(self):
+        turns = np.arange(40) * 2 * np.pi / 40
+        old = lambda r: np.convolve(np.pad(np.maximum.reduce([np.roll(r, k) for k in (-1, 0, 1)]), 2, mode='wrap'), np.ones(5) / 5, 'valid')
+        # a waist wide at its sides and flat behind, as the Large Orc male's: 23 cm out at the sides, 15 behind
+        flat = np.minimum(0.23, 0.15 / np.maximum(-np.cos(turns), 1e-6))
+        flat[np.cos(turns) >= 0] = 0.23
+        self.assertGreater((old(flat) - flat)[15:26].max(), 0.012)
+        np.testing.assert_allclose(bib.banded(flat, True)[18:23], flat[18:23], atol=0.001)
+        np.testing.assert_allclose(bib.banded(flat, False), old(flat), atol=1e-12)
+
+    def test_a_crossback_strap_goes_behind_the_waistband(self):
+        # a back at y = 0, and a strap down it 1 cm off, from a bib in front up over a shoulder
+        from tools.armorkit.test_lanyard import box
+        worn = box((-0.3, 0.0, 0.5), (0.3, 0.2, 1.6))
+        z = np.concatenate([np.linspace(1.3, 1.7, 8), np.linspace(1.6, 0.996, 30)])
+        path = np.column_stack([np.zeros(38), np.r_[np.full(8, 0.21), np.full(30, -0.010)], z])
+        outward = np.column_stack([np.zeros(38), np.r_[np.ones(8), -np.ones(30)], np.zeros(38)])
+        now = bib._under_band(path, outward, worn, 1.0)
+        np.testing.assert_allclose(now[path[:, 2] > 1.06], path[path[:, 2] > 1.06])  # up the back as it lay
+        np.testing.assert_allclose(now[(path[:, 2] < 1.0 + bib.WAISTBAND[0] / 2) & (path[:, 1] < 0), 1], -bib.UNDER_BAND[0], atol=1e-6)
+        self.assertTrue((np.diff(now[8:, 1]) >= -1e-9).all())  # eased in, no step
+
     def test_a_small_box_rounded_in_one_step_is_closed_and_a_third_the_triangles(self):
         frame = (np.zeros(3), np.array([1.0, 0, 0]), np.array([0, 0, 1.0]), np.array([0, 1.0, 0]))
         one = tailor.rounded_box(*frame, bib.RING, 0.004, middle=False, steps=1)
