@@ -2503,6 +2503,37 @@ height. The cargo scanner's green strips stand still and its blue screen alone m
 the desk were seen again by night (c7rva); walking through them was not tried. A second look lit the arch's two corner
 tubes and its control panel's screen and lamp, which had stayed dark, and it was seen so by night (c7rvc).
 
+## Tents, cages, stairs and cable runs built in code (`srn_envprop`, `srn_2da`; 2026-12-23)
+
+Thirteen more props of the operator's concept sheets join `srn_envprop` as placeables, each with a row appended to
+`srn_2da/placeables.2da` and a blueprint offered through `srn_placeable`'s `placeablepalstd.itp` (models `ek_bk_*`;
+operator, 2026-12-23: "start the next batch", "make sure we aren't repeating props"). No existing row changes. Each was
+compared with the props and stock placeables the packs hold; what repeated one was left out.
+
+Origin: the shapes are original work, built in code as the batch of 2026-12-21 is (`envkit built`,
+`tools/envkit/sets/blocks-built.json`). Their paint is pulled out of flat square-on pictures drawn on 2026-12-23 on
+this computer by the local Qwen-Image 2.1 model on the shared ComfyUI, from each prop's crop of its concept sheet, at
+the 1024 pixels they were drawn at. Plain backs, sides, tops, stairs, rails, hazard stripes and the elevator's sign are
+painted in code. Nothing was sent to Meshy. Maps are 1024 pixels.
+
+- **T-Bird Hangar, Bulk Fuel Tank** and **Loading Ramp**: the ramp blocks; it cannot be walked up.
+- **Mitsuhama Lab, Safety Cage**: its mesh is seen through.
+- **Union Station, Sentry Box**.
+- **Olympics Complex, Ares Vendor Tent** (2.2 m clear): it blocks at the counter and the two rear posts alone, so the
+  staff stand behind the counter. The till's screen glows and moves.
+- **Olympics Complex, Information Kiosk**: glazed; its signs and its map, a still panel, glow and it casts a light.
+- **Olympics Complex, Banner Barrier** and **Sponsor Banners**: bear no Olympic mark. The banners hang on a wall or a line.
+- **NeoNET Hub, Cable Run**: its blue and violet cables glow.
+- **Smuggling Tunnel, Cable Rack**: seen through between its shelves.
+- **RTG Station, Elevator and Stairs**: glazed; its sign and door lamps glow and it casts a light. The stairs block.
+- **Street Doc, Doctor's Stool**.
+- **Utility Hub, Open Ladder Hatch**: stands on the ground as a low kerb with its lid open; its lamp casts a light.
+
+Seen in the client on 2026-12-23 from the front, behind and one side by day, all thirteen (fixtures c8a to c8d), and by
+night the five lit ones (c8na, c8nb). The kiosk's signs were lit whole after the first night look, in which their
+letters alone glowed, grey in a dark ring; they were seen so by night (c8nb). Not checked: the till's screen seen
+moving, and use in an area.
+
 ## Machines, vehicles and medical equipment through Meshy (`srn_envprop`, `srn_2da`; 2026-12-22)
 
 Sixteen props whose shapes the code builders cannot hold: vehicles, a digger, a robot arm, a drone, medical chairs, beds

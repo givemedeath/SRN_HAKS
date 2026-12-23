@@ -11905,6 +11905,669 @@
      ]
     }
    }
+  },
+  "ek_bk_tbtank": {
+   "source": "built/tbird-hangar--fuel-tank",
+   "height": 3.5745,
+   "colour": 1024,
+   "measuredAt": 3.5745,
+   "placeable": {
+    "label": "T-Bird Hangar, Bulk Fuel Tank",
+    "sound": 28,
+    "category": 215,
+    "light": null
+   }
+  },
+  "ek_bk_mlcage": {
+   "source": "built/mitsuhama-lab--cage-barrier",
+   "height": 2.1672,
+   "colour": 1024,
+   "square": false,
+   "measuredAt": {
+    "height": 2.1672,
+    "square": false
+   },
+   "placeable": {
+    "label": "Mitsuhama Lab, Safety Cage",
+    "sound": 28,
+    "category": 211,
+    "light": null
+   }
+  },
+  "ek_bk_uspost": {
+   "source": "built/union-station--guard-post",
+   "height": 2.7961,
+   "colour": 1024,
+   "measuredAt": 2.7961,
+   "placeable": {
+    "label": "Union Station, Sentry Box",
+    "sound": 28,
+    "category": 210,
+    "light": null
+   }
+  },
+  "ek_bk_ocvendor": {
+   "source": "built/olympics-complex--vendor-booth",
+   "height": 3.6556,
+   "colour": 1024,
+   "blocks": [
+    [
+     [
+      -1.76,
+      0.83
+     ],
+     [
+      1.76,
+      0.83
+     ],
+     [
+      1.76,
+      1.72
+     ],
+     [
+      -1.76,
+      1.72
+     ]
+    ],
+    [
+     [
+      -1.76,
+      -1.72
+     ],
+     [
+      -1.6,
+      -1.72
+     ],
+     [
+      -1.6,
+      -1.58
+     ],
+     [
+      -1.76,
+      -1.58
+     ]
+    ],
+    [
+     [
+      1.6,
+      -1.72
+     ],
+     [
+      1.76,
+      -1.72
+     ],
+     [
+      1.76,
+      -1.58
+     ],
+     [
+      1.6,
+      -1.58
+     ]
+    ]
+   ],
+   "lit": [
+    {
+     "part": "screen",
+     "box": [
+      [
+       -0.403,
+       0.0,
+       1.024
+      ],
+      [
+       0.149,
+       1.73,
+       1.38
+      ]
+     ],
+     "value": 0.3,
+     "saturation": 0.15
+    }
+   ],
+   "measuredAt": 3.6556,
+   "placeable": {
+    "label": "Olympics Complex, Ares Vendor Tent",
+    "sound": 28,
+    "category": 218,
+    "light": null
+   }
+  },
+  "ek_bk_ocinfo": {
+   "source": "built/olympics-complex--info-kiosk",
+   "height": 3.3736,
+   "colour": 1024,
+   "lit": [
+    {
+     "part": "disc",
+     "box": [
+      [
+       -0.414,
+       -0.87,
+       2.539
+      ],
+      [
+       0.416,
+       0.87,
+       3.37
+      ]
+     ],
+     "value": 0.35
+    },
+    {
+     "part": "header",
+     "box": [
+      [
+       -1.066,
+       -0.87,
+       2.168
+      ],
+      [
+       1.068,
+       0.87,
+       2.354
+      ]
+     ],
+     "value": 0.35
+    },
+    {
+     "part": "map",
+     "box": [
+      [
+       0.104,
+       -0.7,
+       1.276
+      ],
+      [
+       0.824,
+       -0.6,
+       1.976
+      ]
+     ],
+     "value": 0.3,
+     "gain": 0.9
+    }
+   ],
+   "measuredAt": 3.3736,
+   "placeable": {
+    "label": "Olympics Complex, Information Kiosk",
+    "sound": 28,
+    "category": 218,
+    "light": {
+     "colour": 1,
+     "at": [
+      0.0,
+      0.2,
+      1.95
+     ]
+    }
+   },
+   "glass": [
+    {
+     "part": "window 1",
+     "corners": [
+      [
+       0.924,
+       0.69,
+       1.14
+      ],
+      [
+       0.029,
+       0.69,
+       1.14
+      ],
+      [
+       0.029,
+       0.69,
+       2.09
+      ],
+      [
+       0.924,
+       0.69,
+       2.09
+      ]
+     ],
+     "colour": [
+      170,
+      205,
+      225
+     ],
+     "strength": 0.22
+    },
+    {
+     "part": "window 2",
+     "corners": [
+      [
+       -0.031,
+       0.69,
+       1.14
+      ],
+      [
+       -0.922,
+       0.69,
+       1.14
+      ],
+      [
+       -0.922,
+       0.69,
+       2.09
+      ],
+      [
+       -0.031,
+       0.69,
+       2.09
+      ]
+     ],
+     "colour": [
+      170,
+      205,
+      225
+     ],
+     "strength": 0.22
+    },
+    {
+     "part": "side 1",
+     "corners": [
+      [
+       0.985,
+       0.69,
+       1.14
+      ],
+      [
+       0.985,
+       -0.6499999999999999,
+       1.14
+      ],
+      [
+       0.985,
+       -0.6499999999999999,
+       2.09
+      ],
+      [
+       0.985,
+       0.69,
+       2.09
+      ]
+     ],
+     "colour": [
+      170,
+      205,
+      225
+     ],
+     "strength": 0.22
+    },
+    {
+     "part": "side 2",
+     "corners": [
+      [
+       -0.985,
+       0.69,
+       1.14
+      ],
+      [
+       -0.985,
+       -0.6499999999999999,
+       1.14
+      ],
+      [
+       -0.985,
+       -0.6499999999999999,
+       2.09
+      ],
+      [
+       -0.985,
+       0.69,
+       2.09
+      ]
+     ],
+     "colour": [
+      170,
+      205,
+      225
+     ],
+     "strength": 0.22
+    }
+   ]
+  },
+  "ek_bk_ocbarr": {
+   "source": "built/olympics-complex--branded-barrier",
+   "height": 1.1999,
+   "colour": 1024,
+   "measuredAt": 1.1999,
+   "placeable": {
+    "label": "Olympics Complex, Banner Barrier",
+    "sound": 27,
+    "category": 211,
+    "light": null
+   }
+  },
+  "ek_bk_ocbanner": {
+   "source": "built/olympics-complex--sponsor-banners",
+   "height": 1.9996,
+   "colour": 1024,
+   "measuredAt": 1.9996,
+   "placeable": {
+    "label": "Olympics Complex, Sponsor Banners",
+    "sound": 28,
+    "category": 208,
+    "light": null
+   }
+  },
+  "ek_bk_nncables": {
+   "source": "built/neonet-hub--cable-bundle",
+   "height": 1.68,
+   "colour": 1024,
+   "lit": [
+    {
+     "part": "blue",
+     "box": [
+      [
+       -1.5,
+       -0.27,
+       0.0
+      ],
+      [
+       1.5,
+       0.27,
+       1.75
+      ]
+     ],
+     "hue": [
+      40,
+      110,
+      255
+     ],
+     "reach": 60,
+     "value": 0.35,
+     "saturation": 0.18
+    },
+    {
+     "part": "violet",
+     "box": [
+      [
+       -1.5,
+       -0.27,
+       0.0
+      ],
+      [
+       1.5,
+       0.27,
+       1.75
+      ]
+     ],
+     "hue": [
+      170,
+      60,
+      250
+     ],
+     "reach": 50,
+     "value": 0.35,
+     "saturation": 0.18
+    }
+   ],
+   "measuredAt": 1.68,
+   "placeable": {
+    "label": "NeoNET Hub, Cable Run",
+    "sound": 28,
+    "category": 215,
+    "light": null
+   }
+  },
+  "ek_bk_stcables": {
+   "source": "built/smuggling-tunnel--cable-trunk",
+   "height": 1.8204,
+   "colour": 1024,
+   "measuredAt": 1.8204,
+   "placeable": {
+    "label": "Smuggling Tunnel, Cable Rack",
+    "sound": 28,
+    "category": 215,
+    "light": null
+   }
+  },
+  "ek_bk_rtlift": {
+   "source": "built/rtg-station--elevator-access",
+   "height": 5.8411,
+   "colour": 1024,
+   "lit": [
+    {
+     "part": "sign",
+     "box": [
+      [
+       1.402,
+       0.0,
+       3.332
+      ],
+      [
+       2.068,
+       1.12,
+       4.183
+      ]
+     ],
+     "value": 0.62
+    },
+    {
+     "part": "door lamps",
+     "box": [
+      [
+       1.109,
+       0.0,
+       2.287
+      ],
+      [
+       2.294,
+       1.12,
+       2.353
+      ]
+     ],
+     "value": 0.62
+    }
+   ],
+   "measuredAt": 5.8411,
+   "placeable": {
+    "label": "RTG Station, Elevator and Stairs",
+    "sound": 28,
+    "category": 217,
+    "light": {
+     "colour": 6,
+     "at": [
+      1.7,
+      1.2,
+      2.5
+     ]
+    }
+   },
+   "glass": [
+    {
+     "part": "front",
+     "corners": [
+      [
+       2.494,
+       0.93,
+       2.44
+      ],
+      [
+       0.91,
+       0.93,
+       2.44
+      ],
+      [
+       0.91,
+       0.93,
+       5.42
+      ],
+      [
+       2.494,
+       0.93,
+       5.42
+      ]
+     ],
+     "colour": [
+      165,
+      200,
+      225
+     ],
+     "strength": 0.25
+    },
+    {
+     "part": "rear",
+     "corners": [
+      [
+       2.494,
+       -0.93,
+       2.44
+      ],
+      [
+       0.91,
+       -0.93,
+       2.44
+      ],
+      [
+       0.91,
+       -0.93,
+       5.42
+      ],
+      [
+       2.494,
+       -0.93,
+       5.42
+      ]
+     ],
+     "colour": [
+      165,
+      200,
+      225
+     ],
+     "strength": 0.25
+    },
+    {
+     "part": "left",
+     "corners": [
+      [
+       2.627,
+       0.77,
+       0.1
+      ],
+      [
+       2.627,
+       -0.77,
+       0.1
+      ],
+      [
+       2.627,
+       -0.77,
+       5.42
+      ],
+      [
+       2.627,
+       0.77,
+       5.42
+      ]
+     ],
+     "colour": [
+      165,
+      200,
+      225
+     ],
+     "strength": 0.25
+    },
+    {
+     "part": "right",
+     "corners": [
+      [
+       0.789,
+       0.77,
+       2.44
+      ],
+      [
+       0.789,
+       -0.77,
+       2.44
+      ],
+      [
+       0.789,
+       -0.77,
+       5.42
+      ],
+      [
+       0.789,
+       0.77,
+       5.42
+      ]
+     ],
+     "colour": [
+      165,
+      200,
+      225
+     ],
+     "strength": 0.25
+    }
+   ]
+  },
+  "ek_bk_tbramp": {
+   "source": "built/tbird-hangar--loading-ramp",
+   "height": 2.551,
+   "colour": 1024,
+   "measuredAt": 2.551,
+   "placeable": {
+    "label": "T-Bird Hangar, Loading Ramp",
+    "sound": 28,
+    "category": 216,
+    "light": null
+   }
+  },
+  "ek_bk_uhhatch": {
+   "source": "built/utility-hub--ladder-hatch",
+   "height": 1.56,
+   "colour": 1024,
+   "measuredAt": 1.56,
+   "placeable": {
+    "label": "Utility Hub, Open Ladder Hatch",
+    "sound": 28,
+    "category": 215,
+    "light": {
+     "colour": 6,
+     "at": [
+      0.0,
+      -0.25,
+      0.45
+     ]
+    }
+   },
+   "lit": [
+    {
+     "part": "lamp",
+     "box": [
+      [
+       -0.24,
+       -0.47,
+       0.1
+      ],
+      [
+       0.24,
+       -0.35,
+       0.2
+      ]
+     ],
+     "value": 0.5
+    }
+   ]
+  },
+  "ek_bk_sdstool": {
+   "source": "built/street-doc--doc-stool",
+   "height": 0.6536,
+   "colour": 1024,
+   "square": false,
+   "measuredAt": {
+    "height": 0.6536,
+    "square": false
+   },
+   "placeable": {
+    "label": "Street Doc, Doctor's Stool",
+    "sound": 28,
+    "category": 218,
+    "light": null
+   }
   }
  }
 }
