@@ -20,6 +20,7 @@
   {"name": "hair-tone", "op": "level", "when": {"channel": 1}, "radius": 0.02, "strength": 0.85, "maxFraction": 1, "allowEmpty": true, "detail": 0.6},
   {"name": "lower-hair-shades", "op": "match", "when": {"all": [{"channel": 1}, {"of": "y", "lt": 0.48}, {"of": "z", "lt": 0.5}]}, "reference": {"all": [{"channel": 1}, {"of": "y", "gt": 0.5}, {"of": "z", "lt": 0.6}]}, "maxFraction": 1},
   {"name": "lower-hair-specks", "op": "despeckle", "when": {"all": [{"channel": 1}, {"of": "y", "lt": 0.48}, {"of": "z", "lt": 0.5}]}, "threshold": 14, "neighbours": 48, "passes": 3, "maxFraction": 0.6, "allowEmpty": true},
+  {"name": "body-tone", "op": "curve", "when": {"channel": 0}, "points": [[0, 0], [50, 70], [99, 128], [160, 180], [252, 252], [255, 252]], "maxFraction": 1},
   {"name": "shade-cap", "op": "curve", "when": {"of": "shade", "gt": 252}, "points": [[0, 0], [252, 252], [255, 252]], "maxFraction": 1, "allowEmpty": true}
  ]
 }

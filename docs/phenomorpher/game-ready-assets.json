@@ -1,7 +1,7 @@
 {
  "schemaVersion": 1,
  "kind": "PhenoMorpher-game-ready-bodies",
- "version": "1.12.0-rc.1",
+ "version": "1.12.0-rc.2",
  "accepted": null,
  "packs": [
   "srn_body",
@@ -714,13 +714,17 @@
   },
   {
    "path": "srn_body/pfd0_neck001.plt",
-   "sha256": "69f8c461e8788b5a289b1d50ad98dddbd270f28701f3e9263d9da11e6060d557",
+   "sha256": "b20ea5fd695b48cd267c74451e267cd32b2cf332b752cd614b52dd043a320464",
    "bytes": 8216,
    "role": "selected-palette",
    "sourceResource": "pfd0_neck237.plt",
    "sourceArchive": "pm25fittonea.hak",
    "sourceSHA256": "69f8c461e8788b5a289b1d50ad98dddbd270f28701f3e9263d9da11e6060d557",
-   "nameOnlyChanges": []
+   "nameOnlyChanges": [],
+   "neckTone": {
+    "fromSHA256": "69f8c461e8788b5a289b1d50ad98dddbd270f28701f3e9263d9da11e6060d557",
+    "change": "neck-skin-shade-to-chest"
+   }
   },
   {
    "path": "srn_body/pfd0_chest001.mdl",
@@ -2171,13 +2175,17 @@
   },
   {
    "path": "srn_body/pfd2_neck001.plt",
-   "sha256": "69f8c461e8788b5a289b1d50ad98dddbd270f28701f3e9263d9da11e6060d557",
+   "sha256": "b20ea5fd695b48cd267c74451e267cd32b2cf332b752cd614b52dd043a320464",
    "bytes": 8216,
    "role": "selected-palette",
    "sourceResource": "pfd2_neck001.plt",
    "sourceArchive": "pm25bodiesa.hak",
    "sourceSHA256": "69f8c461e8788b5a289b1d50ad98dddbd270f28701f3e9263d9da11e6060d557",
-   "nameOnlyChanges": []
+   "nameOnlyChanges": [],
+   "neckTone": {
+    "fromSHA256": "69f8c461e8788b5a289b1d50ad98dddbd270f28701f3e9263d9da11e6060d557",
+    "change": "neck-skin-shade-to-chest"
+   }
   },
   {
    "path": "srn_body_tex/pfd2_neck001.mtr",
@@ -2863,13 +2871,17 @@
   },
   {
    "path": "srn_body/pmd0_neck001.plt",
-   "sha256": "c098af86f50e3cd261cde3be092fb5f3f67d65457500760df83dbce923dffb3f",
+   "sha256": "09083ea1ba529ac4d57bbabab0f580d40fc2752b8b982598359a17bb7725ec43",
    "bytes": 8216,
    "role": "selected-palette",
    "sourceResource": "pmd0_neck237.plt",
    "sourceArchive": "pm25fittonea.hak",
    "sourceSHA256": "c098af86f50e3cd261cde3be092fb5f3f67d65457500760df83dbce923dffb3f",
-   "nameOnlyChanges": []
+   "nameOnlyChanges": [],
+   "neckTone": {
+    "fromSHA256": "c098af86f50e3cd261cde3be092fb5f3f67d65457500760df83dbce923dffb3f",
+    "change": "neck-skin-shade-to-chest"
+   }
   },
   {
    "path": "srn_body/pmd0_chest001.mdl",
@@ -4304,13 +4316,17 @@
   },
   {
    "path": "srn_body/pmd2_neck001.plt",
-   "sha256": "c098af86f50e3cd261cde3be092fb5f3f67d65457500760df83dbce923dffb3f",
+   "sha256": "09083ea1ba529ac4d57bbabab0f580d40fc2752b8b982598359a17bb7725ec43",
    "bytes": 8216,
    "role": "selected-palette",
    "sourceResource": "pmd2_neck001.plt",
    "sourceArchive": "pm25bodiesa.hak",
    "sourceSHA256": "c098af86f50e3cd261cde3be092fb5f3f67d65457500760df83dbce923dffb3f",
-   "nameOnlyChanges": []
+   "nameOnlyChanges": [],
+   "neckTone": {
+    "fromSHA256": "c098af86f50e3cd261cde3be092fb5f3f67d65457500760df83dbce923dffb3f",
+    "change": "neck-skin-shade-to-chest"
+   }
   },
   {
    "path": "srn_body_tex/pmd2_neck001.mtr",
@@ -4994,13 +5010,17 @@
   },
   {
    "path": "srn_body/pfe0_neck001.plt",
-   "sha256": "69f8c461e8788b5a289b1d50ad98dddbd270f28701f3e9263d9da11e6060d557",
+   "sha256": "b20ea5fd695b48cd267c74451e267cd32b2cf332b752cd614b52dd043a320464",
    "bytes": 8216,
    "role": "selected-palette",
    "sourceResource": "pfe0_neck237.plt",
    "sourceArchive": "pm25fittonea.hak",
    "sourceSHA256": "69f8c461e8788b5a289b1d50ad98dddbd270f28701f3e9263d9da11e6060d557",
-   "nameOnlyChanges": []
+   "nameOnlyChanges": [],
+   "neckTone": {
+    "fromSHA256": "69f8c461e8788b5a289b1d50ad98dddbd270f28701f3e9263d9da11e6060d557",
+    "change": "neck-skin-shade-to-chest"
+   }
   },
   {
    "path": "srn_body/pfe0_chest001.mdl",
@@ -5651,13 +5671,17 @@
   },
   {
    "path": "srn_body/pfe2_neck001.plt",
-   "sha256": "69f8c461e8788b5a289b1d50ad98dddbd270f28701f3e9263d9da11e6060d557",
+   "sha256": "b20ea5fd695b48cd267c74451e267cd32b2cf332b752cd614b52dd043a320464",
    "bytes": 8216,
    "role": "selected-palette",
    "sourceResource": "pfe2_neck001.plt",
    "sourceArchive": "pm25bodiesa.hak",
    "sourceSHA256": "69f8c461e8788b5a289b1d50ad98dddbd270f28701f3e9263d9da11e6060d557",
-   "nameOnlyChanges": []
+   "nameOnlyChanges": [],
+   "neckTone": {
+    "fromSHA256": "69f8c461e8788b5a289b1d50ad98dddbd270f28701f3e9263d9da11e6060d557",
+    "change": "neck-skin-shade-to-chest"
+   }
   },
   {
    "path": "srn_body_tex/pfe2_neck001.mtr",
@@ -6333,13 +6357,17 @@
   },
   {
    "path": "srn_body/pme0_neck001.plt",
-   "sha256": "c098af86f50e3cd261cde3be092fb5f3f67d65457500760df83dbce923dffb3f",
+   "sha256": "09083ea1ba529ac4d57bbabab0f580d40fc2752b8b982598359a17bb7725ec43",
    "bytes": 8216,
    "role": "selected-palette",
    "sourceResource": "pme0_neck237.plt",
    "sourceArchive": "pm25fittonea.hak",
    "sourceSHA256": "c098af86f50e3cd261cde3be092fb5f3f67d65457500760df83dbce923dffb3f",
-   "nameOnlyChanges": []
+   "nameOnlyChanges": [],
+   "neckTone": {
+    "fromSHA256": "c098af86f50e3cd261cde3be092fb5f3f67d65457500760df83dbce923dffb3f",
+    "change": "neck-skin-shade-to-chest"
+   }
   },
   {
    "path": "srn_body/pme0_chest001.mdl",
@@ -6970,13 +6998,17 @@
   },
   {
    "path": "srn_body/pme2_neck001.plt",
-   "sha256": "c098af86f50e3cd261cde3be092fb5f3f67d65457500760df83dbce923dffb3f",
+   "sha256": "09083ea1ba529ac4d57bbabab0f580d40fc2752b8b982598359a17bb7725ec43",
    "bytes": 8216,
    "role": "selected-palette",
    "sourceResource": "pme2_neck001.plt",
    "sourceArchive": "pm25bodiesa.hak",
    "sourceSHA256": "c098af86f50e3cd261cde3be092fb5f3f67d65457500760df83dbce923dffb3f",
-   "nameOnlyChanges": []
+   "nameOnlyChanges": [],
+   "neckTone": {
+    "fromSHA256": "c098af86f50e3cd261cde3be092fb5f3f67d65457500760df83dbce923dffb3f",
+    "change": "neck-skin-shade-to-chest"
+   }
   },
   {
    "path": "srn_body_tex/pme2_neck001.mtr",
@@ -7839,13 +7871,17 @@
   },
   {
    "path": "srn_body/pfh0_neck001.plt",
-   "sha256": "69f8c461e8788b5a289b1d50ad98dddbd270f28701f3e9263d9da11e6060d557",
+   "sha256": "b20ea5fd695b48cd267c74451e267cd32b2cf332b752cd614b52dd043a320464",
    "bytes": 8216,
    "role": "selected-palette",
    "sourceResource": "pfh0_neck237.plt",
    "sourceArchive": "pm25fulltonea.hak",
    "sourceSHA256": "69f8c461e8788b5a289b1d50ad98dddbd270f28701f3e9263d9da11e6060d557",
-   "nameOnlyChanges": []
+   "nameOnlyChanges": [],
+   "neckTone": {
+    "fromSHA256": "69f8c461e8788b5a289b1d50ad98dddbd270f28701f3e9263d9da11e6060d557",
+    "change": "neck-skin-shade-to-chest"
+   }
   },
   {
    "path": "srn_body/pfh0_chest001.mdl",
@@ -8672,13 +8708,17 @@
   },
   {
    "path": "srn_body/pfh2_neck001.plt",
-   "sha256": "69f8c461e8788b5a289b1d50ad98dddbd270f28701f3e9263d9da11e6060d557",
+   "sha256": "b20ea5fd695b48cd267c74451e267cd32b2cf332b752cd614b52dd043a320464",
    "bytes": 8216,
    "role": "selected-palette",
    "sourceResource": "pfh2_neck001.plt",
    "sourceArchive": "pm25bodiesa.hak",
    "sourceSHA256": "69f8c461e8788b5a289b1d50ad98dddbd270f28701f3e9263d9da11e6060d557",
-   "nameOnlyChanges": []
+   "nameOnlyChanges": [],
+   "neckTone": {
+    "fromSHA256": "69f8c461e8788b5a289b1d50ad98dddbd270f28701f3e9263d9da11e6060d557",
+    "change": "neck-skin-shade-to-chest"
+   }
   },
   {
    "path": "srn_body_tex/pfh2_neck001.mtr",
@@ -9303,13 +9343,17 @@
   },
   {
    "path": "srn_body/pmh0_neck001.plt",
-   "sha256": "c098af86f50e3cd261cde3be092fb5f3f67d65457500760df83dbce923dffb3f",
+   "sha256": "09083ea1ba529ac4d57bbabab0f580d40fc2752b8b982598359a17bb7725ec43",
    "bytes": 8216,
    "role": "selected-palette",
    "sourceResource": "pmh0_neck237.plt",
    "sourceArchive": "pm25fulltonea.hak",
    "sourceSHA256": "c098af86f50e3cd261cde3be092fb5f3f67d65457500760df83dbce923dffb3f",
-   "nameOnlyChanges": []
+   "nameOnlyChanges": [],
+   "neckTone": {
+    "fromSHA256": "c098af86f50e3cd261cde3be092fb5f3f67d65457500760df83dbce923dffb3f",
+    "change": "neck-skin-shade-to-chest"
+   }
   },
   {
    "path": "srn_body/pmh0_chest001.mdl",
@@ -10082,13 +10126,17 @@
   },
   {
    "path": "srn_body/pmh2_neck001.plt",
-   "sha256": "c098af86f50e3cd261cde3be092fb5f3f67d65457500760df83dbce923dffb3f",
+   "sha256": "09083ea1ba529ac4d57bbabab0f580d40fc2752b8b982598359a17bb7725ec43",
    "bytes": 8216,
    "role": "selected-palette",
    "sourceResource": "pmh2_neck001.plt",
    "sourceArchive": "pm25bodiesa.hak",
    "sourceSHA256": "c098af86f50e3cd261cde3be092fb5f3f67d65457500760df83dbce923dffb3f",
-   "nameOnlyChanges": []
+   "nameOnlyChanges": [],
+   "neckTone": {
+    "fromSHA256": "c098af86f50e3cd261cde3be092fb5f3f67d65457500760df83dbce923dffb3f",
+    "change": "neck-skin-shade-to-chest"
+   }
   },
   {
    "path": "srn_body_tex/pmh2_neck001.mtr",
@@ -10772,13 +10820,17 @@
   },
   {
    "path": "srn_body/pfo0_neck001.plt",
-   "sha256": "69f8c461e8788b5a289b1d50ad98dddbd270f28701f3e9263d9da11e6060d557",
+   "sha256": "b20ea5fd695b48cd267c74451e267cd32b2cf332b752cd614b52dd043a320464",
    "bytes": 8216,
    "role": "selected-palette",
    "sourceResource": "pfo0_neck237.plt",
    "sourceArchive": "pm25fittonea.hak",
    "sourceSHA256": "69f8c461e8788b5a289b1d50ad98dddbd270f28701f3e9263d9da11e6060d557",
-   "nameOnlyChanges": []
+   "nameOnlyChanges": [],
+   "neckTone": {
+    "fromSHA256": "69f8c461e8788b5a289b1d50ad98dddbd270f28701f3e9263d9da11e6060d557",
+    "change": "neck-skin-shade-to-chest"
+   }
   },
   {
    "path": "srn_body/pfo0_chest001.mdl",
@@ -11429,13 +11481,17 @@
   },
   {
    "path": "srn_body/pfo2_neck001.plt",
-   "sha256": "69f8c461e8788b5a289b1d50ad98dddbd270f28701f3e9263d9da11e6060d557",
+   "sha256": "b20ea5fd695b48cd267c74451e267cd32b2cf332b752cd614b52dd043a320464",
    "bytes": 8216,
    "role": "selected-palette",
    "sourceResource": "pfo2_neck001.plt",
    "sourceArchive": "pm25bodiesa.hak",
    "sourceSHA256": "69f8c461e8788b5a289b1d50ad98dddbd270f28701f3e9263d9da11e6060d557",
-   "nameOnlyChanges": []
+   "nameOnlyChanges": [],
+   "neckTone": {
+    "fromSHA256": "69f8c461e8788b5a289b1d50ad98dddbd270f28701f3e9263d9da11e6060d557",
+    "change": "neck-skin-shade-to-chest"
+   }
   },
   {
    "path": "srn_body_tex/pfo2_neck001.mtr",
@@ -12111,13 +12167,17 @@
   },
   {
    "path": "srn_body/pmo0_neck001.plt",
-   "sha256": "c098af86f50e3cd261cde3be092fb5f3f67d65457500760df83dbce923dffb3f",
+   "sha256": "09083ea1ba529ac4d57bbabab0f580d40fc2752b8b982598359a17bb7725ec43",
    "bytes": 8216,
    "role": "selected-palette",
    "sourceResource": "pmo0_neck237.plt",
    "sourceArchive": "pm25fittonea.hak",
    "sourceSHA256": "c098af86f50e3cd261cde3be092fb5f3f67d65457500760df83dbce923dffb3f",
-   "nameOnlyChanges": []
+   "nameOnlyChanges": [],
+   "neckTone": {
+    "fromSHA256": "c098af86f50e3cd261cde3be092fb5f3f67d65457500760df83dbce923dffb3f",
+    "change": "neck-skin-shade-to-chest"
+   }
   },
   {
    "path": "srn_body/pmo0_chest001.mdl",
@@ -12748,13 +12808,17 @@
   },
   {
    "path": "srn_body/pmo2_neck001.plt",
-   "sha256": "c098af86f50e3cd261cde3be092fb5f3f67d65457500760df83dbce923dffb3f",
+   "sha256": "09083ea1ba529ac4d57bbabab0f580d40fc2752b8b982598359a17bb7725ec43",
    "bytes": 8216,
    "role": "selected-palette",
    "sourceResource": "pmo2_neck001.plt",
    "sourceArchive": "pm25bodiesa.hak",
    "sourceSHA256": "c098af86f50e3cd261cde3be092fb5f3f67d65457500760df83dbce923dffb3f",
-   "nameOnlyChanges": []
+   "nameOnlyChanges": [],
+   "neckTone": {
+    "fromSHA256": "c098af86f50e3cd261cde3be092fb5f3f67d65457500760df83dbce923dffb3f",
+    "change": "neck-skin-shade-to-chest"
+   }
   },
   {
    "path": "srn_body_tex/pmo2_neck001.mtr",
@@ -13434,13 +13498,17 @@
   },
   {
    "path": "srn_body/pfg0_neck001.plt",
-   "sha256": "69f8c461e8788b5a289b1d50ad98dddbd270f28701f3e9263d9da11e6060d557",
+   "sha256": "b20ea5fd695b48cd267c74451e267cd32b2cf332b752cd614b52dd043a320464",
    "bytes": 8216,
    "role": "selected-palette",
    "sourceResource": "pfg0_neck237.plt",
    "sourceArchive": "pm25fittonea.hak",
    "sourceSHA256": "69f8c461e8788b5a289b1d50ad98dddbd270f28701f3e9263d9da11e6060d557",
-   "nameOnlyChanges": []
+   "nameOnlyChanges": [],
+   "neckTone": {
+    "fromSHA256": "69f8c461e8788b5a289b1d50ad98dddbd270f28701f3e9263d9da11e6060d557",
+    "change": "neck-skin-shade-to-chest"
+   }
   },
   {
    "path": "srn_body/pfg0_chest001.mdl",
@@ -14087,13 +14155,17 @@
   },
   {
    "path": "srn_body/pfg2_neck001.plt",
-   "sha256": "69f8c461e8788b5a289b1d50ad98dddbd270f28701f3e9263d9da11e6060d557",
+   "sha256": "b20ea5fd695b48cd267c74451e267cd32b2cf332b752cd614b52dd043a320464",
    "bytes": 8216,
    "role": "selected-palette",
    "sourceResource": "pfg2_neck001.plt",
    "sourceArchive": "pm25bodiesa.hak",
    "sourceSHA256": "69f8c461e8788b5a289b1d50ad98dddbd270f28701f3e9263d9da11e6060d557",
-   "nameOnlyChanges": []
+   "nameOnlyChanges": [],
+   "neckTone": {
+    "fromSHA256": "69f8c461e8788b5a289b1d50ad98dddbd270f28701f3e9263d9da11e6060d557",
+    "change": "neck-skin-shade-to-chest"
+   }
   },
   {
    "path": "srn_body_tex/pfg2_neck001.mtr",
@@ -14769,13 +14841,17 @@
   },
   {
    "path": "srn_body/pmg0_neck001.plt",
-   "sha256": "c098af86f50e3cd261cde3be092fb5f3f67d65457500760df83dbce923dffb3f",
+   "sha256": "09083ea1ba529ac4d57bbabab0f580d40fc2752b8b982598359a17bb7725ec43",
    "bytes": 8216,
    "role": "selected-palette",
    "sourceResource": "pmg0_neck237.plt",
    "sourceArchive": "pm25fittonea.hak",
    "sourceSHA256": "c098af86f50e3cd261cde3be092fb5f3f67d65457500760df83dbce923dffb3f",
-   "nameOnlyChanges": []
+   "nameOnlyChanges": [],
+   "neckTone": {
+    "fromSHA256": "c098af86f50e3cd261cde3be092fb5f3f67d65457500760df83dbce923dffb3f",
+    "change": "neck-skin-shade-to-chest"
+   }
   },
   {
    "path": "srn_body/pmg0_chest001.mdl",
@@ -15406,13 +15482,17 @@
   },
   {
    "path": "srn_body/pmg2_neck001.plt",
-   "sha256": "c098af86f50e3cd261cde3be092fb5f3f67d65457500760df83dbce923dffb3f",
+   "sha256": "09083ea1ba529ac4d57bbabab0f580d40fc2752b8b982598359a17bb7725ec43",
    "bytes": 8216,
    "role": "selected-palette",
    "sourceResource": "pmg2_neck001.plt",
    "sourceArchive": "pm25bodiesa.hak",
    "sourceSHA256": "c098af86f50e3cd261cde3be092fb5f3f67d65457500760df83dbce923dffb3f",
-   "nameOnlyChanges": []
+   "nameOnlyChanges": [],
+   "neckTone": {
+    "fromSHA256": "c098af86f50e3cd261cde3be092fb5f3f67d65457500760df83dbce923dffb3f",
+    "change": "neck-skin-shade-to-chest"
+   }
   },
   {
    "path": "srn_body_tex/pmg2_neck001.mtr",
@@ -21012,7 +21092,8 @@
   "1.9.0 (user request 2026-12-01, docs/items/firearm-fx-pilot.md): srn_body/a_ba_custom.mdl adds 85 burst and single-shot clips (fire_rflt, fire_pstb, fire_smgs, fire_smgb, fire_smgt for every slot and Female Large, fire_dpstb for the ten shared slots) and rebuilds the 15 fire_rflb clips the same way: the fire clip's first pose pushed toward its recoil peak once per round, with muzzle climb, settling home before the loop ends, hips and legs held, no events. Every other clip is byte-identical to 1.8.0. The effect guns in srn_weapon get matching detonate clips (docs/items/approved-weapons-v1.json).",
   "1.10.0 (user decision 2026-12-04, docs/phenomorpher/README.md): the 11 coat overlays robes play their clips from (srn_*_coat.mdl, written by `python -m tools.armorkit coat-overlays`) move byte for byte from srn_parts into srn_body: they are the body animation models' clips with the base game coat flaps keyed, and are rewritten whenever those animations change. No other resource changes.",
   "1.11.0 (SR_NWN EA23 sitting r2 request 2026-12-04, docs/phenomorpher/README.md): srn_body/a_ba_custom.mdl adds 15 fire_pstt clips (pistol ten-round full auto, 16 rounds a second, then a hold) for every slot and Female Large, built like fire_pstb from the shipped fire_pst and placed after each slot's fire_pstb; no events. Every other clip is byte-identical to 1.10.0. The Colt L36 part srn_weapon/wbwsl_b_051.mdl gets the matching detonate clips (docs/items/approved-weapons-v1.json).",
-  "1.12.0-rc.1 proposes Large R23 across all five races. See docs/phenomorpher/large-bodies-r23.md for changes and review limits. Production approval is pending."
+  "1.12.0-rc.1 proposes Large R23 across all five races. See docs/phenomorpher/large-bodies-r23.md for changes and review limits. Production approval is pending.",
+  "1.12.0-rc.2 (user request 2026-12-23, docs/phenomorpher/neck-tone.md): the twenty neck001.plt skins move from shade 119 (male) and 99 (female) to their chest's 145 and 128, and the dark slit at the male nape is filled. No model, rig, UV or other texture changes. Appearance approval is pending."
  ],
  "raceSelection": {
   "rows": {

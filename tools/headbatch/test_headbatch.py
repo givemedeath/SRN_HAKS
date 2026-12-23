@@ -1168,7 +1168,15 @@ class Setup(Base):
         from headkit.review_images import render_plan, resolutions
 
         design = self.prepare()
-        body = write(self.root/'body-skin.plt', 'body fixture')
+        published = Path(head_setup.__file__).resolve().parents[2]/'srn_body/pme0_neck001.plt'
+        if not published.is_file():
+            self.skipTest('body pack not present')
+        body = self.root/'body-skin.plt'
+        body.write_bytes(published.read_bytes())
+        stale = bytearray(body.read_bytes()); stale[24::2] = bytes([119])*len(stale[24::2])
+        old = self.root/'old-skin.plt'; old.write_bytes(stale)
+        with self.assertRaisesRegex(guards.Refused, 'skin shade 119, the published body 145'):
+            head_setup.check_body_skin(old, 'elf', 'male')
         self.workspace.data['headQualityProfile'] = 'face-v1'
         self.workspace.data['bodySkinReferences'] = {'elf-male': body.name}
         path = head_setup.set_up(self.workspace, 'elf-male-a', design, approval='fixture selection', check=lambda *_: None)

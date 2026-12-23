@@ -31,6 +31,7 @@
   {"name": "hair-tone", "op": "level", "when": {"channel": 1}, "radius": 0.03, "strength": 0.45, "maxFraction": 1, "allowEmpty": true},
   {"name": "horn-shades", "op": "curve", "when": {"all": [{"channel": 9}, {"any": [{"of": "x", "lt": 0.36}, {"of": "x", "gt": 0.64}]}, {"of": "y", "gt": 0.5}]}, "points": [[0, 28], [64, 100], [186, 245], [255, 255]], "maxFraction": 0.5, "allowEmpty": true},
   {"name": "horns-to-tattoo-2", "op": "channel", "when": {"channel": 8}, "channel": 9, "maxFraction": 0.5, "allowEmpty": true},
+  {"name": "body-tone", "op": "curve", "when": {"channel": 0}, "points": [[0, 0], [60, 77], [120, 145], [180, 196], [252, 252], [255, 252]], "maxFraction": 1},
   {"name": "shade-cap", "op": "curve", "when": {"of": "shade", "gt": 252}, "points": [[0, 0], [252, 252], [255, 252]], "maxFraction": 1, "allowEmpty": true}
  ]
 }

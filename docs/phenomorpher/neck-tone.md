@@ -1,0 +1,36 @@
+# Neck skin at the chest's shade
+
+**Status:** candidate 1.12.0-rc.2. The user asked for the fix on 2026-12-23; appearance approval is pending.
+
+All twenty bodies share two neck textures, one per sex. Both were darker than the chest they join, and in the game the
+neck stood out from the shoulders:
+
+| Sex | Neck before | Chest | Neck now |
+|---|---|---|---|
+| Male | 119 | 145 | 145 |
+| Female | 99 | 128 | 128 |
+
+Skin shades (0 to 255, median of the texture). On most skin rows a lower shade is also redder.
+
+**Why it spread:** headkit pins a new head's face to the neck texture's median shade (runbook row 154), so every head took
+over the darker neck and the step moved to the collar.
+
+## What changed
+
+- **Necks:** `neck001.plt` of all twenty bodies. The median moves to the chest's, the soft shading stays within four shades,
+  and the padding and the dark slit at the male nape are filled from the skin beside them.
+- **Heads:** the skin of all 118 published heads is lifted by the same step
+  ([library review](../heads/library-review-v1/README.md)).
+- **Unchanged:** every model, rig, UV map, chest and other texture. The armorkit seam contract is not affected.
+
+## Guards
+
+- `python tools/heads/neck_tone.py check` compares all twenty bodies; `test_neck_tone.py` runs it on the published pack.
+- `head_setup` refuses a workspace `bodySkinReferences` neck whose shade is not the published body's. Copy the new
+  `srn_body` necks into existing head workspaces before the next batch.
+
+## Not changed here
+
+These published pieces for the neck slot carry their own copy of the old neck skin: `neck5010` (`srn_office`), `neck4020`
+(`srn_vendor`) and `neck2000` (`srn_parts`). While one is worn, the neck still shows the old, darker shade. Outfits are
+armorkit's to rebuild.

@@ -15,6 +15,7 @@
   {"name": "skin-blotches", "op": "level", "when": {"channel": 0}, "radius": 0.012, "strength": 0.45, "target": 99, "keep": [[-0.0262, 0.0467, 0.0981, 0.0216], [0.0324, 0.0463, 0.0971, 0.0216], [0.0033, -0.0205, 0.0996, 0.0292]], "maxFraction": 1},
   {"name": "chin-light", "op": "level", "when": {"all": [{"channel": 0}, {"of": "y", "lt": 0.229}]}, "radius": 0.012, "strength": 0.75, "target": 99, "limit": [95, 25], "ramp": {"of": "y", "from": 0.229, "to": 0.192}, "maxFraction": 1, "allowEmpty": true},
   {"name": "hair-tone", "op": "level", "when": {"channel": 1}, "radius": 0.03, "strength": 0.45, "maxFraction": 1, "allowEmpty": true},
+  {"name": "body-tone", "op": "curve", "when": {"channel": 0}, "points": [[0, 0], [50, 70], [99, 128], [160, 180], [252, 252], [255, 252]], "maxFraction": 1},
   {"name": "shade-cap", "op": "curve", "when": {"of": "shade", "gt": 252}, "points": [[0, 0], [252, 252], [255, 252]], "maxFraction": 1, "allowEmpty": true}
  ]
 }

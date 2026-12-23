@@ -74,6 +74,9 @@ Elf females `pfe0_head018` and `pfe0_head020` also have their neck rim tapered o
 ## Textures
 
 - Skin tone meets the body's neck tone, and front-to-rear jumps, blotches and baked highlights are evened out.
+- The body necks themselves were darker than the chests. They now have the chest's shade
+  ([neck-tone.md](../../phenomorpher/neck-tone.md)), and the last skin step of every spec (`body-tone`) lifts the head by the
+  same amount: about 25 shades on males and 29 on females, less in the deepest shadows and brightest lights.
 - Stray patches moved to the right channel: hair on skin, skin in hair, sideburns, horn roots.
 - Hair with specks was cleaned, streaks that were far brighter than the rest were pulled in, and flat hair and horns got
   shading from the model's own shape.
@@ -85,8 +88,6 @@ Elf females `pfe0_head018` and `pfe0_head020` also have their neck rim tapered o
 
 ## Known leftovers
 
-- Neck and chest differ in tone on the bodies themselves (neck shade about 122, chest 145 on the male bodies), and the male neck
-  has a small dark nick at the nape. The heads match the neck. The bodies are locked, so this was not changed.
 - `pfh0_head030`, `pfd0_head015`: the hair at the rear is ragged, thin sheets in the published model. It is evenly lit now, but the
   torn outline stays. A better one needs a new model.
 - `pfo0_head021`: a crease in the model runs down the chin.

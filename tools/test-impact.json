@@ -987,6 +987,7 @@
       "tools/headbatch/reference_record.py",
       "tools/headbatch/workspace.py",
       "tools/headkit/common.py",
+      "tools/headkit/palette.py",
       "tools/headkit/render_device.py",
       "tools/shared_tools.py"
     ],
@@ -2079,6 +2080,9 @@
     "tools/heads/native_reader.py": [
       "tools/headkit/native_reader.py"
     ],
+    "tools/heads/neck_tone.py": [
+      "tools/heads/plt_repair.py"
+    ],
     "tools/heads/plt_repair.py": [
       "tools/headkit/common.py",
       "tools/headkit/diagnostics.py",
@@ -2236,6 +2240,9 @@
     ],
     "tools/heads/test_microface_materials.py": [
       "tools/heads/propose_material_masks.py"
+    ],
+    "tools/heads/test_neck_tone.py": [
+      "tools/heads/neck_tone.py"
     ],
     "tools/heads/test_palette_sampling.py": [
       "tools/heads/head_export.py",
@@ -7261,6 +7268,9 @@
     "tools/headbatch/body_necks.py": [
       "srn_body"
     ],
+    "tools/headbatch/head_setup.py": [
+      "srn_body"
+    ],
     "tools/headbatch/publish_library.py": [
       "srn_body",
       "srn_head"
@@ -7281,6 +7291,9 @@
     "tools/heads/head_workflow.py": [
       "srn_head"
     ],
+    "tools/heads/neck_tone.py": [
+      "srn_body"
+    ],
     "tools/heads/publish_head_pack.py": [
       "srn_head"
     ],
@@ -7292,6 +7305,9 @@
     ],
     "tools/heads/test_head_trial.py": [
       "srn_head"
+    ],
+    "tools/heads/test_neck_tone.py": [
+      "srn_body"
     ],
     "tools/heads/test_plt_repair.py": [
       "srn_head"
@@ -7925,6 +7941,7 @@
     "tools/heads/test_head_trial.py",
     "tools/heads/test_meshy_dispatch.py",
     "tools/heads/test_microface_materials.py",
+    "tools/heads/test_neck_tone.py",
     "tools/heads/test_palette_sampling.py",
     "tools/heads/test_plt_repair.py",
     "tools/heads/test_reindex_head.py",

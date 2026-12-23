@@ -17,6 +17,7 @@
   {"name": "chin-light", "op": "level", "when": {"all": [{"channel": 0}, {"of": "y", "lt": 0.316}]}, "radius": 0.012, "strength": 0.75, "target": 99, "limit": [95, 25], "ramp": {"of": "y", "from": 0.316, "to": 0.284}, "maxFraction": 1, "allowEmpty": true},
   {"name": "hair-tone", "op": "level", "when": {"channel": 1}, "radius": 0.02, "strength": 0.9, "maxFraction": 1, "allowEmpty": true, "detail": 0.72},
   {"name": "hair-contrast", "op": "curve", "when": {"channel": 1}, "points": [[0, 20], [50, 56], [90, 86], [140, 106], [255, 140]], "maxFraction": 1},
+  {"name": "body-tone", "op": "curve", "when": {"channel": 0}, "points": [[0, 0], [50, 70], [99, 128], [160, 180], [252, 252], [255, 252]], "maxFraction": 1},
   {"name": "shade-cap", "op": "curve", "when": {"of": "shade", "gt": 252}, "points": [[0, 0], [252, 252], [255, 252]], "maxFraction": 1, "allowEmpty": true}
  ]
 }

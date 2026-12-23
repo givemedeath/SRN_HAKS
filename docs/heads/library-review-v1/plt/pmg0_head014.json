@@ -37,6 +37,7 @@
   {"name": "eye-1-pupil", "op": "shade", "when": {"all": [{"of": "mask:eye-1-pupil", "gt": 0.5}, {"of": "z", "gt": 0.771}]}, "shade": 8, "allowEmpty": true},
   {"name": "eye-1-glint-channel", "op": "channel", "when": {"all": [{"of": "mask:eye-1-glint", "gt": 0.5}, {"of": "z", "gt": 0.771}]}, "channel": 8, "allowEmpty": true},
   {"name": "eye-1-glint", "op": "shade", "when": {"all": [{"of": "mask:eye-1-glint", "gt": 0.5}, {"of": "z", "gt": 0.771}]}, "shade": 250, "allowEmpty": true},
+  {"name": "body-tone", "op": "curve", "when": {"channel": 0}, "points": [[0, 0], [60, 77], [120, 145], [180, 196], [252, 252], [255, 252]], "maxFraction": 1},
   {"name": "shade-cap", "op": "curve", "when": {"of": "shade", "gt": 252}, "points": [[0, 0], [252, 252], [255, 252]], "maxFraction": 1, "allowEmpty": true}
  ]
 }

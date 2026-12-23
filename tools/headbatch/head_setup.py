@@ -20,6 +20,15 @@ SETUP_MARKER = '.setup-incomplete'
 PALETTE_ROLES = (('paletteSkin', 'pal-skin01.tga'), ('paletteHair', 'pal-hair01.tga'), ('paletteArmor', 'pal-armor01.tga'), ('paletteArmor2', 'pal-armor02.tga'), ('paletteTattoo', 'pal-tattoo01.tga'))
 
 
+def check_body_skin(path, race, sex):
+    """The face takes this neck texture's median shade, so an old copy would bring an old tone back (RUNBOOK 504)."""
+    from headkit.palette import body_skin_median
+    published = Path(__file__).resolve().parents[2]/'srn_body'/f'{prefix(race, sex)}_neck001.plt'
+    given, wanted = body_skin_median(path), body_skin_median(published)
+    if abs(given-wanted) > 3:
+        raise guards.Refused(f'bodySkinReferences for {race}-{sex} has skin shade {given}, the published body {wanted}: copy {published.name} from srn_body again')
+
+
 def tone_reference(race, sex):
     return f'{race}-{sex}-skin-v1'
 
@@ -484,6 +493,7 @@ def set_up(workspace, name, design, reach=.04, slope=-.2, deviations=(), approva
         body = workspace.data.get('bodySkinReferences', {}).get(f'{race}-{sex}')
         if not body or not workspace.path(body).is_file():
             raise guards.Refused('face-v1 needs workspace bodySkinReferences for '+race+'-'+sex)
+        check_body_skin(workspace.path(body), race, sex)
         target = head/'inputs'/'body-skin.plt'
         shutil.copy2(workspace.path(body), target)
         overrides['inputs']['bodySkin'] = {'path': 'inputs/body-skin.plt', 'sha256': sha(target)}
