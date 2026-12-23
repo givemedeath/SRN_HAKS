@@ -2446,11 +2446,11 @@ sent to Meshy. Maps are 1024 pixels.
   lengthened. Walked under, not on.
 
 Seen in the client on 2026-12-22 and 2026-12-23 from the front, behind and one side by day, all seventeen (fixtures
-c4daya to c4daye), and by night the lit ones but the solar canopy and the carrels (c4niga to c4nigc). After
+c4daya to c4daye), and by night the lit ones but the solar canopy (c4niga to c4nigd). After
 its day run the video wall got grey sides and a grey back, and it, the highway sign and the traffic wall a white light;
 the first two were seen so by night only. After its first night run the Weekday Eclipse sign was mended so that its
 whole lettering glows, and seen again by night. Both hanging signs then got an underside, and the turnstiles' lamps a back
-of their own. Not checked: the screens seen moving, the tops of the highway sign, the
+of their own, and were seen so by night. Not checked: the screens seen moving, the tops of the highway sign, the
 signs and the stairs (over the camera's view), and use in an area.
 
 ## Machines, vehicles and medical equipment through Meshy (`srn_envprop`, `srn_2da`; 2026-12-22)
