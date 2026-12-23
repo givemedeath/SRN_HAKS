@@ -15,13 +15,15 @@ view centre stands in front of the actor, "side": metres to its right, "hold": s
 
 `cut` starts the clip and stops the actor 0.53 clip seconds in, while a slide is back: what the idle shows then is what
 an interrupted shot leaves behind. `break` does the same and starts a taunt, a clip the gun has no copy of. Put a view of
-another clip before either, or the loop already running is the one that is stopped.
+another clip before either, or the loop already running is the one that is stopped. The slower the clip, the later the
+stop: `hold` must reach past it, or the view is refused.
 
 Everything goes to the ignored output folder. Nothing here approves or publishes an asset.
 """
 import argparse
 import json
 import os
+import re
 import shutil
 import sys
 import tempfile
@@ -41,6 +43,7 @@ COLUMNS = ('Label', 'Actor', 'Mode', 'Clip', 'Speed', 'Face', 'Dist', 'Pitch', '
 DEFAULTS = {'actor': 'male', 'mode': 'loop', 'speed': 1.0, 'clip': 'fire_pst', 'face': 180, 'dist': 1.2, 'pitch': 85, 'height': 1.4, 'fwd': .45, 'side': 0, 'hold': 5.0, 'gun': 1}
 # A plain bright day without cast shadows: from beside the hand the gun's own shadow lies across the picture.
 DAYLIGHT = (('SunAmbientColor', 'dword', 0xB8B8B8), ('SunDiffuseColor', 'dword', 0xE8F0F0), ('SunShadows', 'byte', 0), ('SkyBox', 'byte', 1))
+MODES, ACTORS = ('loop', 'cut', 'break', 'attack', 'stock', 'idle', 'walk'), ('male', 'female')
 LEAD = 2.5          # seconds an actor has to equip, settle and start before a view is filmed
 # User rules for every client test: frame limiter on at 200, keyholing off (client.SETTINGS), FogClipDist 9999.
 LIMITS = '[graphics.framelimiter]\nenabled = true\n' + ''.join(
@@ -107,11 +110,20 @@ void main(){ object pc=GetEnteringObject(); if(GetIsPC(pc)) DelayCommand(1.0,Beg
 '''
 
 
-def views_table(views):
-    rows = []
+def views_table(views, guns=None):
+    """The table the module reads. What it would take without a word is refused here: a wrong mode, actor or gun number,
+    a cell that shifts the ones after it, a stop that would hit the next view."""
+    rows, labels = [], set()
     for index, view in enumerate(views):
-        view = {**DEFAULTS, **view}
-        assert ' ' not in view['label'], view['label']
+        view = {**DEFAULTS, **view}; label = str(view.get('label', ''))
+        assert re.fullmatch(r'[\w-]+(\.[\w-]+)*', label, re.ASCII) and label.lower() not in labels, f'A label names a folder of its own: {label!r}'; labels.add(label.lower())
+        unknown = sorted(set(view) - {name.lower() for name in COLUMNS}); assert not unknown, f'{label}: no column {unknown}'
+        shifted = [name for name, value in view.items() if not re.fullmatch(r'[^\s"]+', str(value))]; assert not shifted, f'{label}: one word each, please: {shifted}'
+        assert view['mode'] in MODES and view['actor'] in ACTORS, f'{label}: no mode {view["mode"]!r} or no actor {view["actor"]!r}'
+        assert view['gun'] in range(1, (guns or 99) + 1), f'{label}: there is no gun {view["gun"]!r}'      # the hand would keep the gun before it
+        assert view['speed'] > 0 and view['hold'] > 0, f'{label}: speed and hold are above zero'
+        stop = 1.05 + .53 / view['speed']                                             # ENTER's delays for `cut` and `break`
+        assert view['mode'] not in ('cut', 'break') or stop < LEAD + view['hold'], f'{label}: at this speed the clip is stopped {stop:.1f} s in; hold it for more than {stop - LEAD:.1f} s'
         rows.append(f'{index}  ' + '  '.join(str(view[name.lower()]) for name in COLUMNS))
     return ('2DA V2.0\n\n   ' + '  '.join(COLUMNS) + '\n' + '\n'.join(rows) + '\n').encode('ascii')
 
@@ -128,11 +140,13 @@ def blueprint(tag, part):
 
 def build(out, gun, parts, template, packs, nwn_root, repo=REPO):
     """The fixture's module and HAKs in the new folder `out`. `gun` holds the models, textures and icons under test."""
+    packs = sorted(Path(packs).glob('*.hak'))
+    if not packs: raise ValueError('The packs folder holds no HAK: the bodies would have no clips to fire with')
     out = Path(out).resolve(); out.mkdir(parents=True); tools = Tools(repo, nwn_root); user = out / 'userdir'
     for name in ('hak', 'modules', 'override'): (user / name).mkdir(parents=True)
     staged = out / 'module-resources'; shutil.copytree(template, staged)
     order = [HAK]
-    for pack in sorted(Path(packs).glob('*.hak')):
+    for pack in packs:
         order.append(pack.stem); os.link(pack, user / 'hak' / pack.name)       # the game only reads them
     with tempfile.TemporaryDirectory() as work:
         for tag, part in ((f'mgun_{index}', part) for index, part in enumerate(parts, 1)): tools.to_gff(blueprint(tag, part), staged / f'{tag}.uti', work)
@@ -163,34 +177,39 @@ def started(client, nwn_root, user, size, wait):
         if wait: client.wait_free(max(1., deadline - time.monotonic()), poll=2.0)
         try:
             process = client.start(nwn_root, user, MODULE, width=size[0], height=size[1])
-            if set(client.running()) <= {process.pid}: return process
+            try: alone = set(client.running()) <= {process.pid}
+            except BaseException: client.stop(process); raise        # nobody else would close it
+            if alone: return process
             client.stop(process); raise ValueError('Another client is already running since the same second; ours was closed')
         except ValueError as error:
             if 'already running' not in str(error) or time.monotonic() >= deadline: raise
 
 
-def film(user, views, captures, nwn_root, *, wait=0, crop=None, size=(1280, 720)):
+def film(user, views, captures, nwn_root, *, wait=0, crop=None, size=(1280, 720), guns=None):
     """Start the client, keep every frame of every view (`<label>/NNN-<ms>.jpg`), stop the client. Frame times count
-    from the moment the view's log line was read. `crop`: (x0, y0, x1, y1) as fractions of the window."""
+    from the moment the view's log line was read. `crop`: (x0, y0, x1, y1) as fractions of the window. A frame that may
+    have been taken after its view's hold is dropped: it can show the next view."""
     from tools.armorkit import client
-    user, captures = Path(user), Path(captures); captures.mkdir(parents=True)
-    (user / 'override' / f'{TABLE}.2da').write_bytes(views_table(views))
+    table = views_table(views, guns); user, captures = Path(user), Path(captures); captures.mkdir(parents=True)
+    (user / 'override' / f'{TABLE}.2da').write_bytes(table)
     (user / 'settings.tml').write_text(client.settings_text(*size, LIMITS), encoding='utf-8')
-    process = started(client, nwn_root, user, size, wait); tail = client.LogTail(user, PREFIX); record, seen = [], 0
+    process = started(client, nwn_root, user, size, wait); tail = client.LogTail(user, PREFIX); record, seen, saved, polled = [], 0, [], time.monotonic()
     saving = ThreadPoolExecutor(3); keep = lambda image, path: image.convert('RGB').save(path, quality=92)     # saved between views, a long one ran into the next
     try:
         deadline = time.monotonic() + 150 + sum(LEAD + .5 + {**DEFAULTS, **view}['hold'] for view in views)
         while time.monotonic() < deadline:
-            time.sleep(.02); lines = tail.lines(); new, seen = lines[seen:], len(lines)
+            time.sleep(.02); before, polled = polled, time.monotonic(); lines = tail.lines(); new, seen = lines[seen:], len(lines)
             if process.poll() is not None: raise RuntimeError('The client exited early')
             for line in new:
                 if not line.startswith('MGUN_VIEW'): continue
                 view = {**DEFAULTS, **views[int(client.parse_line(line)['n'])]}; began = time.monotonic(); frames = 0; folder = captures / view['label']; folder.mkdir()
-                while time.monotonic() - began < view['hold'] - .1:
+                end = before + view['hold']          # the line was written after the read before this one
+                while time.monotonic() < end - .1:
                     try: image = client.grab(process.pid)
                     except OSError: continue
+                    if (taken := time.monotonic()) > end: break
                     if crop: image = image.crop((int(crop[0] * image.width), int(crop[1] * image.height), int(crop[2] * image.width), int(crop[3] * image.height)))
-                    saving.submit(keep, image, folder / f'{frames:03d}-{round((time.monotonic() - began) * 1000):05d}.jpg'); frames += 1
+                    saved.append(saving.submit(keep, image, folder / f'{frames:03d}-{round((taken - began) * 1000):05d}.jpg')); frames += 1
                 record.append({'view': view, 'line': line, 'frames': frames}); print(line, frames, flush=True)
             if any(line == 'MGUN_DONE' for line in lines): break
         else: raise RuntimeError('The views did not finish in time')
@@ -199,6 +218,9 @@ def film(user, views, captures, nwn_root, *, wait=0, crop=None, size=(1280, 720)
         log = user / 'logs' / 'nwclientLog1.txt'
         if log.is_file(): shutil.copyfile(log, captures / 'nwclientLog1.txt')
         (captures / 'film.json').write_text(json.dumps(record, indent=1), encoding='utf-8')
+    for one in saved: one.result()       # a picture that could not be written is an error, not a frame
+    empty = [row['view']['label'] for row in record if not row['frames']]
+    if empty: raise RuntimeError(f'No picture was taken of {", ".join(empty)}')
     return record
 
 
@@ -209,9 +231,9 @@ def main(argv=None):
     parser.add_argument('--views', type=Path, required=True); parser.add_argument('--nwn-root', type=Path, required=True)
     parser.add_argument('--size', type=lambda text: tuple(int(v) for v in text.split('x')), default=(1280, 720)); parser.add_argument('--captures', default='captures'); parser.add_argument('--wait', type=float, default=0)
     parser.add_argument('--again', action='store_true', help='film with the module already in OUT')
-    a = parser.parse_args(argv)
+    a = parser.parse_args(argv); views = json.loads(a.views.read_text(encoding='utf-8')); views_table(views, len(a.parts))
     user = a.out.resolve() / 'userdir' if a.again else build(a.out, a.gun, a.parts, a.template, a.packs, a.nwn_root)
-    film(user, json.loads(a.views.read_text(encoding='utf-8')), a.out / a.captures, a.nwn_root, wait=a.wait, size=a.size)
+    film(user, views, a.out / a.captures, a.nwn_root, wait=a.wait, size=a.size, guns=len(a.parts))
     return 0
 
 

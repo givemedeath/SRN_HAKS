@@ -44,6 +44,8 @@ class Motion(unittest.TestCase):
                 values = {line.split(None, 1)[1] for line in rows[1].splitlines()}
                 self.assertEqual((int(rows[0]), len(values)), (2, 1), part)
 
+    def test_a_gun_without_moving_parts_gets_no_tracks(self): self.assertEqual(procgun.key_nodes(procgun.DESIGN, [.5], 'r', []), '')
+
     def test_the_slide_travels_back_along_the_bore(self):
         nodes = procgun.key_nodes(procgun.DESIGN, [.5], 'r'); rows = re.search(r'node dummy slide\n.*\n    positionkey \d+\n((?:      .*\n)+)', nodes)[1]
         at = np.array([[float(v) for v in line.split()[1:]] for line in rows.splitlines()]); step = at[2] - at[0]
@@ -69,6 +71,11 @@ class Shapes(unittest.TestCase):
         np.testing.assert_allclose(np.ptp(p.reshape(-1, 3), axis=0)[2], .029, atol=1e-9); self.assertLess(len(p), 200)
         self.assertTrue((u >= 0).all() and (u <= 1).all()); np.testing.assert_allclose(np.linalg.norm(n, axis=2), 1, atol=1e-6)
         self.assertGreater((procgun.flat(p) * n).sum(2).min(), 0)
+
+    def test_a_level_the_grip_does_not_reach_is_not_measured(self):
+        with tempfile.TemporaryDirectory() as folder:
+            box = procgun.boxes({'shadow': [[.017, [-.03, .03], [-.012, .012], 0]]}); np.savez(Path(folder) / 'parts.npz', frame_p=box)
+            rows = procgun.grip_sections(folder); self.assertEqual([row['depth'] is None for row in rows], [True, False, False, False, True])
 
     def test_the_shadow_boxes_are_closed(self): self.assertGreater(self.closed(procgun.boxes(procgun.DESIGN)), 0)
 
@@ -157,12 +164,82 @@ class Traced(unittest.TestCase):
             sheet = np.asarray(procgun.skin(folder / 'p.png', folder / 'm.png', folder, 500)); self.assertEqual(sheet.shape, (500, 500, 3))
             self.assertLess(np.abs(sheet[:250].astype(int) - (160, 32, 32)).max(), 6); self.assertGreater(len(np.unique(sheet[300:].reshape(-1, 3), axis=0)), 5)
 
+    def test_the_skin_makes_its_folder_and_refuses_a_picture_over_the_plain_squares(self):
+        from PIL import Image
+        with tempfile.TemporaryDirectory() as folder:
+            folder = Path(folder)
+            for name, high in (('long', 100), ('tall', 180)): Image.new('RGB', (200, high), (200, 40, 40)).save(folder / f'{name}.png'); Image.new('L', (200, high), 255).save(folder / f'{name}-mask.png')
+            procgun.skin(folder / 'long.png', folder / 'long-mask.png', folder / 'new/skin', 500); self.assertTrue((folder / 'new/skin/diffuse.png').is_file())
+            procgun.icon(folder / 'long.png', folder / 'new/icon', 53); self.assertTrue((folder / 'new/icon/iwbwsl_b_053.tga').is_file())
+            with self.assertRaises(ValueError): procgun.skin(folder / 'tall.png', folder / 'tall-mask.png', folder, 500)
+
 
 class Fixture(unittest.TestCase):
     def test_views_fill_missing_cells_and_refuse_a_label_with_a_space(self):
         lines = fixture.views_table([{'label': 'slow', 'speed': .1}]).decode().splitlines(); self.assertEqual(lines[2].split(), list(fixture.COLUMNS))
         self.assertEqual(len(lines[3].split()), len(fixture.COLUMNS) + 1); self.assertIn('0.1', lines[3].split())
-        with self.assertRaises(AssertionError): fixture.views_table([{'label': 'two words'}])
+        for bad in ([{'label': 'two words'}], [{'label': ''}], [{'label': 'a'}, {'label': 'a'}], [{'label': 'a', 'mode': 'atack'}], [{'label': 'a', 'actor': 'orc'}], [{'label': 'a', 'gun': 2}],
+                    [{'label': 'Slow'}, {'label': 'slow'}], [{'label': 'a/b'}], [{'label': 'a.'}], [{}], [{'label': 'a', 'clip': ''}], [{'label': 'a', 'clip': 'fire pst'}], [{'label': 'a', 'distance': 3}],
+                    [{'label': 'a', 'speed': 0}], [{'label': 'a', 'mode': 'cut', 'speed': .08, 'hold': 3}]):
+            with self.subTest(bad), self.assertRaises(AssertionError): fixture.views_table(bad, 1)
+        fixture.views_table([{'label': 'a', 'mode': 'cut', 'speed': .08, 'hold': 6}, {'label': 'a.2'}], 1)
+
+    def test_a_folder_without_packs_is_refused_before_anything_is_made(self):
+        with tempfile.TemporaryDirectory() as folder:
+            with self.assertRaises(ValueError): fixture.build(Path(folder) / 'out', folder, [53], folder, Path(folder) / 'none', folder)
+            self.assertFalse((Path(folder) / 'out').exists())
+
+    def test_a_client_that_cannot_be_checked_is_closed(self):
+        class Client:
+            closed = 0
+            def start(self, *_a, **_k): return type('Process', (), {'pid': 7})
+            def running(self): raise ValueError('Could not list running game clients')
+            def stop(self, process): self.closed += 1
+        client = Client()
+        with self.assertRaises(ValueError): fixture.started(client, '', '', (1, 1), 0)
+        self.assertEqual(client.closed, 1)
+
+    class Clock:
+        """Time that passes only when the code sleeps or a picture is taken, so a busy machine changes nothing."""
+        now = 0.
+        def monotonic(self): return self.now
+        def sleep(self, seconds): self.now += seconds
+
+    def filmed(self, folder, clock, grab, script):
+        """`film` over a pretend game: `script` holds (seconds from the start, log line)."""
+        from unittest import mock
+        from tools.armorkit import client
+        tail = mock.Mock(); tail.lines.side_effect = lambda: [line for at, line in script if clock.now >= at]
+        views = [{'label': label, 'hold': .4} for label in ('one', 'two')]; user = Path(folder) / 'user'; (user / 'override').mkdir(parents=True)
+        with mock.patch.multiple(client, LogTail=mock.Mock(return_value=tail), start=mock.Mock(return_value=mock.Mock(pid=7, poll=lambda: None)), running=lambda: [7], stop=mock.Mock(), grab=grab), mock.patch.object(fixture, 'time', clock):
+            return fixture.film(user, views, Path(folder) / 'shots', 'game')
+
+    SCRIPT = ((0, 'MGUN_VIEW n=0 label=one'), (1.0, 'MGUN_VIEW n=1 label=two'), (1.8, 'MGUN_DONE'))
+
+    def test_a_picture_taken_after_its_views_hold_is_dropped(self):
+        from PIL import Image
+        calls, clock = [], self.Clock()
+        def grab(_pid):
+            calls.append(1); clock.sleep(.8 if len(calls) == 3 else .02); return Image.new('RGB', (4, 4))      # the third ends after the hold
+        with tempfile.TemporaryDirectory() as folder:
+            record = self.filmed(folder, clock, grab, self.SCRIPT); self.assertEqual(record[0]['frames'], 2); self.assertGreater(record[1]['frames'], 2)
+            self.assertEqual(len(list((Path(folder) / 'shots/one').iterdir())), 2)
+
+    def test_a_picture_that_cannot_be_written_stops_the_run(self):
+        class Broken:
+            def convert(self, _mode): raise OSError('disk full')
+        clock = self.Clock()
+        def grab(_pid): clock.sleep(.05); return Broken()
+        with tempfile.TemporaryDirectory() as folder, self.assertRaises(OSError): self.filmed(folder, clock, grab, self.SCRIPT)
+
+    def test_a_view_without_a_picture_stops_the_run(self):
+        from PIL import Image
+        clock = self.Clock()
+        def grab(_pid):
+            clock.sleep(.05)
+            if clock.now < 1: raise OSError('screen grab failed')
+            return Image.new('RGB', (4, 4))
+        with tempfile.TemporaryDirectory() as folder, self.assertRaisesRegex(RuntimeError, 'No picture was taken of one$'): self.filmed(folder, clock, grab, self.SCRIPT)
 
     def test_a_client_that_slips_in_is_waited_for_and_never_joined(self):
         class Process: pid = 7

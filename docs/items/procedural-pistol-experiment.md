@@ -149,6 +149,7 @@ slide and not worth it for revolvers or guns with a closed top.
 
 `procgun sheets`, then `procgun_blender bake`, `procgun_blender show`, `procgun model`, `procgun icon`, and
 `tools/phenotypes/native_compile.py` for the two models. The design's numbers are the `DESIGN` tables in the two files.
+Start Blender with `--python-exit-code 1`: without it a worker that failed exits 0 and the next step uses the old parts.
 The Hammerli: `procgun skin PICTURE MASK OUT` (its `detail` picture and foreground mask from the catalogue handoff
 folder), `procgun_traced`, then `procgun model --design OUT/design.json`, `icon` and the compiler. `--old` needs the old
 mod's asset folder for the flash and casing emitters. To publish, give the model its published texture name (`--name`),

@@ -1,8 +1,8 @@
 """Blender worker: a pistol built from numbers, each moving part a solid of its own.
 
-    blender -b --python tools/itemkit/procgun_blender.py -- render DESIGN.json OUTPUT_DIR [POSE:VIEW ...]
-    blender -b --python tools/itemkit/procgun_blender.py -- bake DESIGN.json OUTPUT_DIR [draft]     (needs sheet-right/left.png there)
-    blender -b --python tools/itemkit/procgun_blender.py -- show DESIGN.json OUTPUT_DIR [POSE:VIEW ...]   (the baked parts)
+    blender -b --python-exit-code 1 --python tools/itemkit/procgun_blender.py -- render DESIGN.json OUTPUT_DIR [POSE:VIEW ...]
+    blender -b --python-exit-code 1 --python tools/itemkit/procgun_blender.py -- bake DESIGN.json OUTPUT_DIR [draft]     (needs sheet-right/left.png there)
+    blender -b --python-exit-code 1 --python tools/itemkit/procgun_blender.py -- show DESIGN.json OUTPUT_DIR [POSE:VIEW ...]   (the baked parts)
 
 The gun frame is x = right, y = forward along the bore, z = up, in game metres, with its origin in the middle of the
 grip. `tools.itemkit.procgun` turns it into the native hand frame. DESIGN.json overrides DESIGN below.

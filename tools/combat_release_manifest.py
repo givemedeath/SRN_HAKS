@@ -300,6 +300,10 @@ def build(check_git: bool = True) -> dict:
     texture_names = {Path(n).stem.lower() for n in [p.name for p in weapon_files] + list(published_weapon)
                      if Path(n).suffix.lower() in TEXTURE_SUFFIXES}
 
+    # A model that throws another one (a gun's spent case, named by its emitter's chunkName) needs that model too.
+    shared_models = {n for n, r in published_weapon.items() if r['item'] in shared_items and n.lower().endswith('.mdl')}
+    thrown: dict[str, set[str]] = {}
+
     # Resource inventory (with publication hash comparison).
     resources = []
     for p in weapon_files:
@@ -321,6 +325,7 @@ def build(check_git: bool = True) -> dict:
             strings = model_strings(data)
             entry['textureRefs'] = sorted(strings & texture_names)
             entry['invisiblePart'] = not entry['textureRefs']
+            thrown[p.name.lower()] = {n for n in shared_models if n.lower() != p.name.lower() and Path(n).stem.lower() in strings}
         resources.append(entry)
     by_name = {r['path'].split('/', 1)[1].lower(): r for r in resources}
 
@@ -341,8 +346,9 @@ def build(check_git: bool = True) -> dict:
             for name in expected_resources(bp):
                 if name in by_name:
                     closure.add(name)
-                    for tex in by_name[name].get('textureRefs', []):
-                        closure.add(f'{tex}.tga')
+                    closure |= thrown.get(name, set())
+                    for model in (name, *thrown.get(name, ())):
+                        closure |= {f'{tex}.tga' for tex in by_name.get(model.lower(), {}).get('textureRefs', [])}
                 else:
                     missing.append(name)
         # Itemkit packages carry a BioWare DDS twin beside each icon and diffuse TGA: it belongs to the same closure.

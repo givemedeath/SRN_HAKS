@@ -2880,6 +2880,8 @@
       "tools/itemkit/preflight.py"
     ],
     "tools/itemkit/test_procgun.py": [
+      "tools/armorkit/__init__.py",
+      "tools/armorkit/client.py",
       "tools/itemkit/__init__.py",
       "tools/itemkit/firearm_fx_pilot.py",
       "tools/itemkit/moving_gun_fixture.py",

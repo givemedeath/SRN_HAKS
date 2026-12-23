@@ -1,6 +1,6 @@
 """Blender worker: a pistol traced from a side-on catalogue picture, each moving part a solid of its own.
 
-    blender -b --python tools/itemkit/procgun_traced.py -- OUTPUT_DIR [POSE:VIEW ...]
+    blender -b --python-exit-code 1 --python tools/itemkit/procgun_traced.py -- OUTPUT_DIR [POSE:VIEW ...]
 
 OUTPUT_DIR holds diffuse.png, written by `procgun skin` from the picture; the worker adds parts.npz, gun.blend and studio
 pictures. The outlines below are in the picture's own pixels: its foreground cropped and scaled to 1900 across, the

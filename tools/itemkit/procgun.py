@@ -61,7 +61,7 @@ def turned(degrees): return f'1 0 0 {math.radians(degrees):.6f}'
 
 def key_nodes(d, shots, root, parts=None):
     """The moving parts' nodes of one clip."""
-    slide, barrel, hammer, trigger = strokes(shots); rest = places(d); moving = parts or MOVING
+    slide, barrel, hammer, trigger = strokes(shots); rest = places(d); moving = MOVING if parts is None else parts
     row = lambda kind, keys: f'    {kind}key {len(keys)}\n' + ''.join(f'      {t:.4f} {value}\n' for t, value in keys) + '    endlist\n'
     at = lambda part, back: ' '.join(f'{v:.6f}' for v in rest[part] + direction((0, -back, 0)))
     turn = {'cocked': d['hammerCocked'], 'fallen': 0., 'down': d['hammerDown']}
@@ -195,14 +195,16 @@ def model(baked, d, part, bitmap, old, **case):
 
 
 def grip_sections(baked, fractions=(.1, .25, .5, .75, .9), usable=.0525901):
-    """Thickness and width of the grip across its own axis (native y), measured on the finished mesh."""
+    """Thickness and width of the grip across its own axis (native y), measured on the finished mesh. A level
+    the grip does not reach has None."""
     p = native(np.load(Path(baked) / 'parts.npz')['frame_p']) - ORIGIN; rows = []
     for fraction in fractions:
         level = (fraction - .5) * usable; hits = []
         for a, b in ((0, 1), (1, 2), (2, 0)):
             s, e = p[:, a], p[:, b]; over = (s[:, 1] - level) * (e[:, 1] - level) < 0; s, e = s[over], e[over]
             hits.append(s + (e - s) * ((level - s[:, 1]) / (e[:, 1] - s[:, 1]))[:, None])
-        hits = np.concatenate(hits); hits = hits[np.abs(hits[:, 2]) < .06]; rows.append({'fractionFromPommel': fraction, 'depth': float(np.ptp(hits[:, 0])), 'visibleFaceWidth': float(np.ptp(hits[:, 2]))})
+        hits = np.concatenate(hits); hits = hits[np.abs(hits[:, 2]) < .06]; across = [float(np.ptp(hits[:, axis])) if len(hits) else None for axis in (0, 2)]
+        rows.append({'fractionFromPommel': fraction, 'depth': across[0], 'visibleFaceWidth': across[1]})
     return rows
 
 
@@ -246,13 +248,15 @@ def skin(picture, mask, out, size=2048):
     from scipy import ndimage
     picture = np.asarray(Image.open(picture).convert('RGB')); inside = np.asarray(Image.open(mask).convert('L')) > 127
     rows, columns = np.flatnonzero(inside.any(1)), np.flatnonzero(inside.any(0)); box = np.s_[rows[0]:rows[-1] + 1, columns[0]:columns[-1] + 1]
+    tall = (rows[-1] + 1 - rows[0]) / (columns[-1] + 1 - columns[0])
+    if tall > .74: raise ValueError(f'The gun is {tall:.2f} times as high as it is long; past .74 its picture would cover the plain squares')
     solid = ndimage.binary_erosion(inside, iterations=5)                              # the outermost pixels are the picture's bright or black rim
     nearest = ndimage.distance_transform_edt(~solid, return_distances=False, return_indices=True); filled = picture[tuple(nearest)][box]
     value = filled.max(-1, keepdims=True) / 255; filled = (filled * (1 - .20 * np.clip((value - .2) / .35, 0, 1))).astype(np.uint8)      # the game's light lifts bright metal by about a fifth (client 2026-12-23)
     filled = Image.fromarray(filled).resize((size, round(size * filled.shape[0] / filled.shape[1])), Image.LANCZOS)
     rng = np.random.default_rng(3); sheet = np.zeros((size, size, 3)); fifth = size // 5; grain = ndimage.gaussian_filter1d(rng.normal(0, 1, (size, size)), 9, axis=1) * 3
     for i, colour in enumerate(((20, 20, 22), (44, 45, 48), (128, 98, 52), (128, 74, 48), (142, 144, 148))): sheet[:, i * fifth:(i + 1) * fifth] = colour
-    sheet = Image.fromarray((sheet * (1 + .12 * grain[..., None])).clip(0, 255).astype(np.uint8)); sheet.paste(filled, (0, 0)); sheet.save(Path(out) / 'diffuse.png'); return sheet
+    sheet = Image.fromarray((sheet * (1 + .12 * grain[..., None])).clip(0, 255).astype(np.uint8)); sheet.paste(filled, (0, 0)); Path(out).mkdir(parents=True, exist_ok=True); sheet.save(Path(out) / 'diffuse.png'); return sheet
 
 
 def icon(render, out, part, size=(32, 64), turn=24):
@@ -261,7 +265,7 @@ def icon(render, out, part, size=(32, 64), turn=24):
     image = Image.open(render).convert('RGBA').convert('RGBa').rotate(turn, expand=True, resample=Image.BICUBIC).convert('RGBA'); image = image.crop(image.getchannel('A').point(lambda v: 255 * (v > 20)).getbbox())
     k = min((size[0] - 2) / image.width, (size[1] - 2) / image.height); image = image.convert('RGBa').resize((round(image.width * k), round(image.height * k)), Image.LANCZOS).convert('RGBA')
     alpha = image.getchannel('A'); image = ImageEnhance.Brightness(image.convert('RGB')).enhance(1.35); image.putalpha(alpha)
-    canvas = Image.new('RGBA', size); canvas.paste(image, ((size[0] - image.width) // 2, (size[1] - image.height) // 2)); canvas.save(Path(out) / f'iwbwsl_b_{part:03d}.tga'); return canvas
+    canvas = Image.new('RGBA', size); canvas.paste(image, ((size[0] - image.width) // 2, (size[1] - image.height) // 2)); Path(out).mkdir(parents=True, exist_ok=True); canvas.save(Path(out) / f'iwbwsl_b_{part:03d}.tga'); return canvas
 
 
 def names(item, part):
