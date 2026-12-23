@@ -3,13 +3,13 @@
   "status": "passed",
   "kind": "normal-weapon-release-validation",
   "date": "2026-11-03",
-  "updated": "2026-12-22",
-  "weaponDesigns": 90,
-  "blueprints": 92,
-  "weaponResources": 910,
-  "publicationPins": 671,
-  "modelsDecoded": 222,
-  "imagesChecked": 313,
+  "updated": "2026-12-23",
+  "weaponDesigns": 100,
+  "blueprints": 102,
+  "weaponResources": 950,
+  "publicationPins": 711,
+  "modelsDecoded": 232,
+  "imagesChecked": 333,
   "textureDependenciesResolved": true,
   "normalReleasePacks": [
     "srn_weapon",
@@ -18,14 +18,14 @@
   "builtArchives": [
     {
       "archive": "srn_weapon.hak",
-      "resources": 910,
-      "sha256": "8cb1bf71de03bfe7b6c804c2e21ffe37ad2bf256b5fc34a2511a53e4a9e000a3",
+      "resources": 950,
+      "sha256": "9356256e1ec380b113efdffaa8099911e1606a8829c51ce300a09ec9bc8cda44",
       "exactPayload": true
     },
     {
       "archive": "srn_2da.hak",
       "resources": 38,
-      "sha256": "304bf933d8cc4c830cd3a64fe807dc7eca2efea53cf7ce58867da49941cb771b",
+      "sha256": "1c9c25ddfc8904fdf0b7dc0fc76ae7e6e59b78659fa235a871e589ab36382f95",
       "exactPayload": true
     },
     {
@@ -42,8 +42,8 @@
     },
     {
       "archive": "sw_weapon_w2.mod",
-      "resources": 216,
-      "sha256": "4aecd7babdbacaac56d6aac604247e0bb1869a1110c6b200862684b56a12b562",
+      "resources": 236,
+      "sha256": "b56d6dcb35f212a5350e2e12c58cbecbcefcc3cc2588e8c185a4df238bb11cf9",
       "exactPayload": true
     }
   ],
@@ -665,6 +665,59 @@
         "sw24_f4",
         "sw25_m0",
         "sw25_f0"
+      ],
+      "note": "Published with tools.itemkit.publish. The new comparison reviewers were not run in that module's client."
+    },
+    {
+      "date": "2026-12-23",
+      "items": [
+        "sr4-beretta-101t-58731cc4fa",
+        "sr4-ruger-thunderbolt-4cea7d2590",
+        "sr4-colt-asp-7ec96e514a",
+        "sr4-taurus-multi-6-63d3060422",
+        "sr4-fichetti-executive-action-493692114e",
+        "sr4-savalette-guardian-96ea03454f",
+        "sr4-fn-5-7c-e6e100e574",
+        "sr4-seco-ld-120-bd40833e54",
+        "sr4-nitama-nemax-8e6bcf1fc8",
+        "sr4-morrissey-elan-924f0b7c19"
+      ],
+      "payloadsByteIdenticalToNativePackages": false,
+      "firingEffectModels": [
+        "wbwsl_b_041.mdl",
+        "wbwsl_b_042.mdl",
+        "wbwsl_b_043.mdl",
+        "wbwsl_b_045.mdl",
+        "wbwsl_b_046.mdl",
+        "wbwsl_b_047.mdl",
+        "wbwsl_b_048.mdl",
+        "wbwsl_b_049.mdl",
+        "wbwsl_b_059.mdl",
+        "wbwsl_b_074.mdl"
+      ],
+      "rebuiltArchivesPayloadExact": true,
+      "baseitemTableChanged": false,
+      "comparisonReviewers": [
+        "sw26_m0",
+        "sw26_f0",
+        "sw26_m1",
+        "sw26_f1",
+        "sw26_m2",
+        "sw26_f2",
+        "sw26_m3",
+        "sw26_f3",
+        "sw26_m4",
+        "sw26_f4",
+        "sw27_m0",
+        "sw27_f0",
+        "sw27_m1",
+        "sw27_f1",
+        "sw27_m2",
+        "sw27_f2",
+        "sw27_m3",
+        "sw27_f3",
+        "sw27_m4",
+        "sw27_f4"
       ],
       "note": "Published with tools.itemkit.publish. The new comparison reviewers were not run in that module's client."
     }
