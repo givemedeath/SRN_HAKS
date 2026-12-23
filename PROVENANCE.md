@@ -2413,6 +2413,46 @@ had their lights and glass set anew after the day run and were seen so in the ni
 light's lamp itself (over the camera's view; the ground under it is lit), the podium's and the console's pictures seen
 moving, and use in an area.
 
+## Gates, canopies, control walls and signs built in code (`srn_envprop`, `srn_2da`; 2026-12-23)
+
+Seventeen more props of the operator's concept sheets join `srn_envprop` as placeables, each with a row appended to
+`srn_2da/placeables.2da` and a blueprint offered through `srn_placeable`'s `placeablepalstd.itp` (models `ek_bk_*`;
+operator, 2026-12-22: "build the next batch once it's merged"). No existing row changes.
+
+Origin: the shapes are original work, built in code as the batch of 2026-12-21 is (`envkit built`,
+`tools/envkit/sets/blocks-built.json`). Their paint is pulled out of flat square-on pictures drawn on 2026-12-22 on
+this computer by the local Qwen-Image 2.1 model on the shared ComfyUI, from each prop's crop of its concept sheet, at
+the 1024 pixels they were drawn at. Plain backs, sides, treads and both canopies' roofs are painted in code. Nothing was
+sent to Meshy. Maps are 1024 pixels.
+
+- **GridGuide Center, Highway Sign**: a gantry over two lanes, 4.25 m clear under its lane signals; its posts are drawn
+  shorter and lengthened from their own paint. The signals and lamps glow and it casts a light. Driven and walked under.
+- **RTG Station, Platform Canopy** and **PCC Customs, Solar Canopy**: walked under; only the posts block. Their lamps
+  glow and cast a light.
+- **CAS Checkpoint, Cargo X-Ray Gate**: 4.2 m clear, its console beside it with a moving screen. The drawing's label was
+  no word: it reads CARGO X-RAY, set in code.
+- **CAS Checkpoint, Turnstiles**: three full-height rotors under one roof; the bars are tubes and the gaps open. It blocks.
+- **Chop Shop, Vehicle Lift**: two posts with two arms each; the stickers read as nothing, as drawn.
+- **Penrose Library, Study Carrels** (the sheet's chairs are left out: the packs have chairs) and **Book Cart**, its books
+  as high as each is drawn.
+- **NABS Studio, Anchor Desk** and **Video Wall**: the sheet's one drawing as two props, to be set apart by the builder.
+  The wall's map moves.
+- **GridGuide Center, Traffic Control Wall**: screens over a desk with eight monitors, all moving; the sheet's chairs are
+  left out.
+- **T-Bird Hangar, Boarding Stairs**: twelve steps to a deck at 2.9 m. Not climbed: it blocks.
+- **Chavez Casino, Cashier Cage** and **Casino Sign**, **Weekday Eclipse, Neon Wall Sign**: the signs hang at 2.6 m.
+- **Centennial Airport, Apron Lamp**: two lit lanterns on a post, casting a light.
+- **Water Reclamation, Catwalk Segment**: its deck stands at 3.3 m, 2.9 m clear below, its legs drawn shorter and
+  lengthened. Walked under, not on.
+
+Seen in the client on 2026-12-22 and 2026-12-23 from the front, behind and one side by day, all seventeen (fixtures
+c4daya to c4daye), and by night the lit ones but the solar canopy and the carrels (c4niga to c4nigc). After
+its day run the video wall got grey sides and a grey back, and it, the highway sign and the traffic wall a white light;
+the first two were seen so by night only. After its first night run the Weekday Eclipse sign was mended so that its
+whole lettering glows, and seen again by night. Both hanging signs then got an underside, and the turnstiles' lamps a back
+of their own. Not checked: the screens seen moving, the tops of the highway sign, the
+signs and the stairs (over the camera's view), and use in an area.
+
 ## Machines, vehicles and medical equipment through Meshy (`srn_envprop`, `srn_2da`; 2026-12-22)
 
 Sixteen props whose shapes the code builders cannot hold: vehicles, a digger, a robot arm, a drone, medical chairs, beds

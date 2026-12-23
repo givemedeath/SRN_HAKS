@@ -9516,6 +9516,1100 @@
      ]
     }
    }
+  },
+  "ek_bk_ggsign": {
+   "source": "built/gridguide-center--road-sign-gantry",
+   "height": 6.8238,
+   "colour": 1024,
+   "square": false,
+   "walkUnder": true,
+   "lit": [
+    {
+     "part": "lamp 1",
+     "box": [
+      [
+       1.894,
+       -0.67,
+       6.584
+      ],
+      [
+       2.489,
+       0.67,
+       6.74
+      ]
+     ],
+     "value": 0.6
+    },
+    {
+     "part": "lamp 2",
+     "box": [
+      [
+       -0.429,
+       -0.67,
+       6.584
+      ],
+      [
+       0.166,
+       0.67,
+       6.74
+      ]
+     ],
+     "value": 0.6
+    },
+    {
+     "part": "lamp 3",
+     "box": [
+      [
+       -2.753,
+       -0.67,
+       6.584
+      ],
+      [
+       -2.157,
+       0.67,
+       6.74
+      ]
+     ],
+     "value": 0.6
+    },
+    {
+     "part": "signal 1",
+     "box": [
+      [
+       1.904,
+       -0.67,
+       4.291
+      ],
+      [
+       2.499,
+       0.67,
+       4.837
+      ]
+     ],
+     "value": 0.45,
+     "saturation": 0.5
+    },
+    {
+     "part": "signal 2",
+     "box": [
+      [
+       -0.41,
+       -0.67,
+       4.291
+      ],
+      [
+       0.185,
+       0.67,
+       4.837
+      ]
+     ],
+     "value": 0.45,
+     "saturation": 0.5
+    },
+    {
+     "part": "signal 3",
+     "box": [
+      [
+       -2.665,
+       -0.67,
+       4.291
+      ],
+      [
+       -2.069,
+       0.67,
+       4.837
+      ]
+     ],
+     "value": 0.45,
+     "saturation": 0.5
+    }
+   ],
+   "measuredAt": {
+    "height": 6.8238,
+    "square": false
+   },
+   "placeable": {
+    "label": "GridGuide Center, Highway Sign",
+    "sound": 28,
+    "category": 208,
+    "light": {
+     "colour": 1,
+     "at": [
+      0.0,
+      0.45,
+      6.5
+     ]
+    }
+   }
+  },
+  "ek_bk_csvlift": {
+   "source": "built/chop-shop--vehicle-lift",
+   "height": 2.372,
+   "colour": 1024,
+   "measuredAt": 2.372,
+   "placeable": {
+    "label": "Chop Shop, Vehicle Lift",
+    "sound": 28,
+    "category": 218,
+    "light": null
+   }
+  },
+  "ek_bk_rtgcanop": {
+   "source": "built/rtg-station--platform-canopy",
+   "height": 3.6586,
+   "colour": 1024,
+   "walkUnder": true,
+   "lit": [
+    {
+     "part": "lamp",
+     "box": [
+      [
+       -0.624,
+       -1.52,
+       2.569
+      ],
+      [
+       0.629,
+       1.52,
+       2.722
+      ]
+     ],
+     "value": 0.6
+    }
+   ],
+   "measuredAt": 3.6586,
+   "placeable": {
+    "label": "RTG Station, Platform Canopy",
+    "sound": 28,
+    "category": 217,
+    "light": {
+     "colour": 6,
+     "at": [
+      0.0,
+      0.0,
+      2.5
+     ]
+    }
+   }
+  },
+  "ek_bk_pccsolar": {
+   "source": "built/pcc-customs--solar-canopy",
+   "height": 4.0653,
+   "colour": 1024,
+   "walkUnder": true,
+   "lit": [
+    {
+     "part": "lamps",
+     "box": [
+      [
+       -1.307,
+       -1.32,
+       3.206
+      ],
+      [
+       1.313,
+       1.32,
+       3.302
+      ]
+     ],
+     "value": 0.75
+    },
+    {
+     "part": "post lamp 1",
+     "box": [
+      [
+       2.006,
+       -1.32,
+       2.217
+      ],
+      [
+       2.12,
+       1.32,
+       2.319
+      ]
+     ],
+     "value": 0.75
+    },
+    {
+     "part": "post lamp 2",
+     "box": [
+      [
+       -2.137,
+       -1.32,
+       2.217
+      ],
+      [
+       -2.012,
+       1.32,
+       2.319
+      ]
+     ],
+     "value": 0.75
+    }
+   ],
+   "measuredAt": 4.0653,
+   "placeable": {
+    "label": "PCC Customs, Solar Canopy",
+    "sound": 28,
+    "category": 217,
+    "light": {
+     "colour": 6,
+     "at": [
+      0.0,
+      0.9,
+      3.1
+     ]
+    }
+   }
+  },
+  "ek_bk_casturns": {
+   "source": "built/cas-checkpoint--turnstiles",
+   "height": 2.5122,
+   "colour": 1024,
+   "lit": [
+    {
+     "part": "lamp 1",
+     "box": [
+      [
+       1.422,
+       0.0,
+       2.272
+      ],
+      [
+       1.646,
+       0.77,
+       2.314
+      ]
+     ],
+     "value": 0.6
+    },
+    {
+     "part": "lamp 1 behind",
+     "box": [
+      [
+       1.422,
+       -0.77,
+       2.272
+      ],
+      [
+       1.646,
+       0.0,
+       2.314
+      ]
+     ],
+     "value": 0.6
+    },
+    {
+     "part": "lamp 2",
+     "box": [
+      [
+       -0.119,
+       0.0,
+       2.272
+      ],
+      [
+       0.107,
+       0.77,
+       2.314
+      ]
+     ],
+     "value": 0.6
+    },
+    {
+     "part": "lamp 2 behind",
+     "box": [
+      [
+       -0.119,
+       -0.77,
+       2.272
+      ],
+      [
+       0.107,
+       0.0,
+       2.314
+      ]
+     ],
+     "value": 0.6
+    },
+    {
+     "part": "lamp 3",
+     "box": [
+      [
+       -1.658,
+       0.0,
+       2.272
+      ],
+      [
+       -1.434,
+       0.77,
+       2.314
+      ]
+     ],
+     "value": 0.6
+    },
+    {
+     "part": "lamp 3 behind",
+     "box": [
+      [
+       -1.658,
+       -0.77,
+       2.272
+      ],
+      [
+       -1.434,
+       0.0,
+       2.314
+      ]
+     ],
+     "value": 0.6
+    }
+   ],
+   "measuredAt": 2.5122,
+   "placeable": {
+    "label": "CAS Checkpoint, Turnstiles",
+    "sound": 28,
+    "category": 210,
+    "light": null
+   }
+  },
+  "ek_bk_plcarrel": {
+   "source": "built/penrose-library--study-carrels",
+   "height": 1.3916,
+   "colour": 1024,
+   "lit": [
+    {
+     "part": "lamp 1",
+     "box": [
+      [
+       0.615,
+       -0.38,
+       1.295
+      ],
+      [
+       1.292,
+       0.38,
+       1.352
+      ]
+     ],
+     "value": 0.6
+    },
+    {
+     "part": "lamp 2",
+     "box": [
+      [
+       -0.374,
+       -0.38,
+       1.295
+      ],
+      [
+       0.304,
+       0.38,
+       1.352
+      ]
+     ],
+     "value": 0.6
+    },
+    {
+     "part": "lamp 3",
+     "box": [
+      [
+       -1.314,
+       -0.38,
+       1.295
+      ],
+      [
+       -0.636,
+       0.38,
+       1.352
+      ]
+     ],
+     "value": 0.6
+    }
+   ],
+   "measuredAt": 1.3916,
+   "placeable": {
+    "label": "Penrose Library, Study Carrels",
+    "sound": 25,
+    "category": 218,
+    "light": {
+     "colour": 6,
+     "at": [
+      0.0,
+      0.1,
+      1.2
+     ]
+    }
+   }
+  },
+  "ek_bk_plbookca": {
+   "source": "built/penrose-library--book-cart",
+   "height": 1.0628,
+   "colour": 1024,
+   "measuredAt": 1.0628,
+   "placeable": {
+    "label": "Penrose Library, Book Cart",
+    "sound": 28,
+    "category": 218,
+    "light": null
+   }
+  },
+  "ek_bk_casxray": {
+   "source": "built/cas-checkpoint--xray-scanner",
+   "height": 5.0604,
+   "colour": 1024,
+   "walkUnder": true,
+   "lit": [
+    {
+     "part": "screen",
+     "box": [
+      [
+       -3.089,
+       0.0,
+       1.145
+      ],
+      [
+       -2.514,
+       0.72,
+       1.574
+      ]
+     ],
+     "value": 0.2,
+     "saturation": 0.3
+    }
+   ],
+   "measuredAt": 5.0604,
+   "placeable": {
+    "label": "CAS Checkpoint, Cargo X-Ray Gate",
+    "sound": 28,
+    "category": 210,
+    "light": null
+   }
+  },
+  "ek_bk_nadesk": {
+   "source": "built/nabs-studio--anchor-desk",
+   "height": 0.9895,
+   "colour": 1024,
+   "lit": [
+    {
+     "part": "strip foot",
+     "box": [
+      [
+       -1.428,
+       -0.57,
+       0.087
+      ],
+      [
+       1.388,
+       0.57,
+       0.152
+      ]
+     ],
+     "value": 0.6,
+     "saturation": 0.3
+    },
+    {
+     "part": "strip left",
+     "box": [
+      [
+       0.904,
+       -0.57,
+       0.228
+      ],
+      [
+       1.143,
+       0.57,
+       0.838
+      ]
+     ],
+     "value": 0.6,
+     "saturation": 0.3
+    },
+    {
+     "part": "strip right",
+     "box": [
+      [
+       -1.235,
+       -0.57,
+       0.228
+      ],
+      [
+       -1.001,
+       0.57,
+       0.838
+      ]
+     ],
+     "value": 0.6,
+     "saturation": 0.3
+    },
+    {
+     "part": "strip rim 1",
+     "box": [
+      [
+       1.128,
+       -0.57,
+       0.816
+      ],
+      [
+       1.688,
+       0.57,
+       0.892
+      ]
+     ],
+     "value": 0.6,
+     "saturation": 0.3
+    },
+    {
+     "part": "strip rim 2",
+     "box": [
+      [
+       -1.734,
+       -0.57,
+       0.816
+      ],
+      [
+       -1.215,
+       0.57,
+       0.892
+      ]
+     ],
+     "value": 0.6,
+     "saturation": 0.3
+    }
+   ],
+   "measuredAt": 0.9895,
+   "placeable": {
+    "label": "NABS Studio, Anchor Desk",
+    "sound": 28,
+    "category": 218,
+    "light": null
+   }
+  },
+  "ek_bk_navideo": {
+   "source": "built/nabs-studio--video-wall",
+   "height": 2.4574,
+   "colour": 1024,
+   "lit": [
+    {
+     "part": "screen",
+     "box": [
+      [
+       -2.302,
+       0.0,
+       0.644
+      ],
+      [
+       2.338,
+       0.32,
+       2.121
+      ]
+     ],
+     "value": 0.12,
+     "saturation": 0.3
+    },
+    {
+     "part": "lamp 1",
+     "box": [
+      [
+       1.567,
+       0.0,
+       2.206
+      ],
+      [
+       2.259,
+       0.32,
+       2.297
+      ]
+     ],
+     "value": 0.6
+    },
+    {
+     "part": "lamp 2",
+     "box": [
+      [
+       0.619,
+       0.0,
+       2.206
+      ],
+      [
+       1.312,
+       0.32,
+       2.297
+      ]
+     ],
+     "value": 0.6
+    },
+    {
+     "part": "lamp 3",
+     "box": [
+      [
+       -0.361,
+       0.0,
+       2.206
+      ],
+      [
+       0.332,
+       0.32,
+       2.297
+      ]
+     ],
+     "value": 0.6
+    },
+    {
+     "part": "lamp 4",
+     "box": [
+      [
+       -1.308,
+       0.0,
+       2.206
+      ],
+      [
+       -0.615,
+       0.32,
+       2.297
+      ]
+     ],
+     "value": 0.6
+    },
+    {
+     "part": "lamp 5",
+     "box": [
+      [
+       -2.269,
+       0.0,
+       2.206
+      ],
+      [
+       -1.576,
+       0.32,
+       2.297
+      ]
+     ],
+     "value": 0.6
+    }
+   ],
+   "measuredAt": 2.4574,
+   "placeable": {
+    "label": "NABS Studio, Video Wall",
+    "sound": 28,
+    "category": 208,
+    "light": {
+     "colour": 1,
+     "at": [
+      0.0,
+      0.25,
+      1.5
+     ]
+    }
+   }
+  },
+  "ek_bk_ggwall": {
+   "source": "built/gridguide-center--traffic-console-wall",
+   "height": 2.6985,
+   "colour": 1024,
+   "lit": [
+    {
+     "part": "screen map",
+     "box": [
+      [
+       -1.709,
+       -0.57,
+       1.188
+      ],
+      [
+       1.7,
+       0.57,
+       2.217
+      ]
+     ],
+     "value": 0.12,
+     "saturation": 0.3
+    },
+    {
+     "part": "screen left",
+     "box": [
+      [
+       1.877,
+       -0.57,
+       1.195
+      ],
+      [
+       2.809,
+       0.57,
+       2.233
+      ]
+     ],
+     "value": 0.12,
+     "saturation": 0.3
+    },
+    {
+     "part": "screen right",
+     "box": [
+      [
+       -2.795,
+       -0.57,
+       1.195
+      ],
+      [
+       -1.886,
+       0.57,
+       2.233
+      ]
+     ],
+     "value": 0.12,
+     "saturation": 0.3
+    },
+    {
+     "part": "screen desk",
+     "box": [
+      [
+       -2.561,
+       -0.57,
+       0.777
+      ],
+      [
+       2.656,
+       0.57,
+       1.043
+      ]
+     ],
+     "value": 0.12,
+     "saturation": 0.3
+    },
+    {
+     "part": "lamp 1",
+     "box": [
+      [
+       1.507,
+       -0.57,
+       2.45
+      ],
+      [
+       2.729,
+       0.57,
+       2.53
+      ]
+     ],
+     "value": 0.6
+    },
+    {
+     "part": "lamp 2",
+     "box": [
+      [
+       -0.632,
+       -0.57,
+       2.45
+      ],
+      [
+       0.783,
+       0.57,
+       2.53
+      ]
+     ],
+     "value": 0.6
+    },
+    {
+     "part": "lamp 3",
+     "box": [
+      [
+       -2.602,
+       -0.57,
+       2.45
+      ],
+      [
+       -1.452,
+       0.57,
+       2.53
+      ]
+     ],
+     "value": 0.6
+    }
+   ],
+   "measuredAt": 2.6985,
+   "placeable": {
+    "label": "GridGuide Center, Traffic Control Wall",
+    "sound": 28,
+    "category": 208,
+    "light": {
+     "colour": 1,
+     "at": [
+      0.0,
+      0.1,
+      2.42
+     ]
+    }
+   }
+  },
+  "ek_bk_tbstairs": {
+   "source": "built/tbird-hangar--stair-unit",
+   "height": 3.6999,
+   "colour": 1024,
+   "measuredAt": 3.6999,
+   "placeable": {
+    "label": "T-Bird Hangar, Boarding Stairs",
+    "sound": 28,
+    "category": 212,
+    "light": null
+   }
+  },
+  "ek_bk_cvcage": {
+   "source": "built/chavez-casino--cashier-counter",
+   "height": 2.6509,
+   "colour": 1024,
+   "lit": [
+    {
+     "part": "neon",
+     "box": [
+      [
+       -0.655,
+       0.0,
+       2.244
+      ],
+      [
+       0.598,
+       0.495,
+       2.502
+      ]
+     ],
+     "value": 0.45,
+     "saturation": 0.45
+    },
+    {
+     "part": "globe 1",
+     "box": [
+      [
+       1.341,
+       0.0,
+       1.79
+      ],
+      [
+       1.599,
+       0.495,
+       2.017
+      ]
+     ],
+     "value": 0.6
+    },
+    {
+     "part": "globe 2",
+     "box": [
+      [
+       -1.594,
+       0.0,
+       1.79
+      ],
+      [
+       -1.336,
+       0.495,
+       2.017
+      ]
+     ],
+     "value": 0.6
+    }
+   ],
+   "measuredAt": 2.6509,
+   "placeable": {
+    "label": "Chavez Casino, Cashier Cage",
+    "sound": 28,
+    "category": 218,
+    "light": {
+     "colour": 6,
+     "at": [
+      0.0,
+      0.2,
+      2.3
+     ]
+    }
+   }
+  },
+  "ek_bk_cvsign": {
+   "source": "built/chavez-casino--casino-sign",
+   "height": 1.808,
+   "colour": 1024,
+   "square": false,
+   "lift": 2.6,
+   "lit": [
+    {
+     "part": "script",
+     "box": [
+      [
+       -1.077,
+       0.0,
+       3.282
+      ],
+      [
+       1.046,
+       0.11,
+       3.961
+      ]
+     ],
+     "value": 0.6,
+     "saturation": 0.35
+    },
+    {
+     "part": "capitals",
+     "box": [
+      [
+       -1.085,
+       0.0,
+       3.047
+      ],
+      [
+       0.948,
+       0.11,
+       3.255
+      ]
+     ],
+     "value": 0.6,
+     "saturation": 0.35
+    },
+    {
+     "part": "suits",
+     "box": [
+      [
+       -0.74,
+       0.0,
+       2.71
+      ],
+      [
+       0.635,
+       0.11,
+       2.992
+      ]
+     ],
+     "value": 0.6,
+     "saturation": 0.35
+    }
+   ],
+   "measuredAt": {
+    "height": 1.808,
+    "lift": 2.6,
+    "square": false
+   },
+   "placeable": {
+    "label": "Chavez Casino, Casino Sign",
+    "sound": 28,
+    "category": 208,
+    "light": null
+   }
+  },
+  "ek_bk_wesign": {
+   "source": "built/weekday-eclipse--neon-wall-sign",
+   "height": 1.835,
+   "colour": 1024,
+   "square": false,
+   "lift": 2.6,
+   "lit": [
+    {
+     "part": "lettering",
+     "box": [
+      [
+       -0.882,
+       0.0,
+       3.022
+      ],
+      [
+       1.176,
+       0.1,
+       3.94
+      ]
+     ],
+     "value": 0.6
+    },
+    {
+     "part": "moon",
+     "box": [
+      [
+       -1.344,
+       0.0,
+       2.655
+      ],
+      [
+       0.084,
+       0.1,
+       4.38
+      ]
+     ],
+     "value": 0.55,
+     "saturation": 0.25
+    }
+   ],
+   "measuredAt": {
+    "height": 1.835,
+    "lift": 2.6,
+    "square": false
+   },
+   "placeable": {
+    "label": "Weekday Eclipse, Neon Wall Sign",
+    "sound": 28,
+    "category": 208,
+    "light": null
+   }
+  },
+  "ek_bk_calamp": {
+   "source": "built/centennial-airport--apron-light",
+   "height": 4.1665,
+   "colour": 1024,
+   "lit": [
+    {
+     "part": "lantern 1",
+     "box": [
+      [
+       0.2,
+       -0.38,
+       3.459
+      ],
+      [
+       0.493,
+       0.38,
+       3.774
+      ]
+     ],
+     "value": 0.6
+    },
+    {
+     "part": "lantern 2",
+     "box": [
+      [
+       -0.506,
+       -0.38,
+       3.459
+      ],
+      [
+       -0.213,
+       0.38,
+       3.774
+      ]
+     ],
+     "value": 0.6
+    }
+   ],
+   "measuredAt": 4.1665,
+   "placeable": {
+    "label": "Centennial Airport, Apron Lamp",
+    "sound": 28,
+    "category": 209,
+    "light": {
+     "colour": 6,
+     "at": [
+      0.36,
+      0.0,
+      3.7
+     ]
+    }
+   }
+  },
+  "ek_bk_wrcatwal": {
+   "source": "built/water-reclamation--catwalk-segment",
+   "height": 4.2424,
+   "colour": 1024,
+   "walkUnder": true,
+   "measuredAt": 4.2424,
+   "placeable": {
+    "label": "Water Reclamation, Catwalk Segment",
+    "sound": 28,
+    "category": 217,
+    "light": null
+   }
   }
  }
 }

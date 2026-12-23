@@ -2255,15 +2255,15 @@
   "categories": [
    {
     "name": "Signs and Screens",
-    "blueprints": 102
+    "blueprints": 107
    },
    {
     "name": "Lights",
-    "blueprints": 11
+    "blueprints": 12
    },
    {
     "name": "Security",
-    "blueprints": 28
+    "blueprints": 30
    },
    {
     "name": "Barriers, Fences and Gates",
@@ -2271,7 +2271,7 @@
    },
    {
     "name": "Vehicles and Rail",
-    "blueprints": 13
+    "blueprints": 14
    },
    {
     "name": "Rubble and Trash",
@@ -2291,11 +2291,11 @@
    },
    {
     "name": "Building Parts",
-    "blueprints": 74
+    "blueprints": 77
    },
    {
     "name": "Shop and Workshop Fittings",
-    "blueprints": 184
+    "blueprints": 189
    }
   ],
   "blueprints": [
@@ -5290,6 +5290,91 @@
     "resref": "ek_bk_wedjcons",
     "name": "Weekday Eclipse, DJ Console",
     "to": "Shadowrun City > Machines and Vending"
+   },
+   {
+    "resref": "ek_bk_ggsign",
+    "name": "GridGuide Center, Highway Sign",
+    "to": "Shadowrun City > Signs and Screens"
+   },
+   {
+    "resref": "ek_bk_csvlift",
+    "name": "Chop Shop, Vehicle Lift",
+    "to": "Shadowrun City > Shop and Workshop Fittings"
+   },
+   {
+    "resref": "ek_bk_rtgcanop",
+    "name": "RTG Station, Platform Canopy",
+    "to": "Shadowrun City > Building Parts"
+   },
+   {
+    "resref": "ek_bk_pccsolar",
+    "name": "PCC Customs, Solar Canopy",
+    "to": "Shadowrun City > Building Parts"
+   },
+   {
+    "resref": "ek_bk_casturns",
+    "name": "CAS Checkpoint, Turnstiles",
+    "to": "Shadowrun City > Security"
+   },
+   {
+    "resref": "ek_bk_plcarrel",
+    "name": "Penrose Library, Study Carrels",
+    "to": "Shadowrun City > Shop and Workshop Fittings"
+   },
+   {
+    "resref": "ek_bk_plbookca",
+    "name": "Penrose Library, Book Cart",
+    "to": "Shadowrun City > Shop and Workshop Fittings"
+   },
+   {
+    "resref": "ek_bk_casxray",
+    "name": "CAS Checkpoint, Cargo X-Ray Gate",
+    "to": "Shadowrun City > Security"
+   },
+   {
+    "resref": "ek_bk_nadesk",
+    "name": "NABS Studio, Anchor Desk",
+    "to": "Shadowrun City > Shop and Workshop Fittings"
+   },
+   {
+    "resref": "ek_bk_navideo",
+    "name": "NABS Studio, Video Wall",
+    "to": "Shadowrun City > Signs and Screens"
+   },
+   {
+    "resref": "ek_bk_ggwall",
+    "name": "GridGuide Center, Traffic Control Wall",
+    "to": "Shadowrun City > Signs and Screens"
+   },
+   {
+    "resref": "ek_bk_tbstairs",
+    "name": "T-Bird Hangar, Boarding Stairs",
+    "to": "Shadowrun City > Vehicles and Rail"
+   },
+   {
+    "resref": "ek_bk_cvcage",
+    "name": "Chavez Casino, Cashier Cage",
+    "to": "Shadowrun City > Shop and Workshop Fittings"
+   },
+   {
+    "resref": "ek_bk_cvsign",
+    "name": "Chavez Casino, Casino Sign",
+    "to": "Shadowrun City > Signs and Screens"
+   },
+   {
+    "resref": "ek_bk_wesign",
+    "name": "Weekday Eclipse, Neon Wall Sign",
+    "to": "Shadowrun City > Signs and Screens"
+   },
+   {
+    "resref": "ek_bk_calamp",
+    "name": "Centennial Airport, Apron Lamp",
+    "to": "Shadowrun City > Lights"
+   },
+   {
+    "resref": "ek_bk_wrcatwal",
+    "name": "Water Reclamation, Catwalk Segment",
+    "to": "Shadowrun City > Building Parts"
    }
   ]
  },

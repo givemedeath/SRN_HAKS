@@ -1,0 +1,8 @@
+renderhint NormalAndSpecMapped
+
+texture0 ek_bk_plcarrel
+texture1 ek_bk_plcarrel_n
+texture2 ek_bk_plcarrel_s
+texture3 ek_bk_plcarrel_r
+texture4 null
+texture5 ek_bk_plcarrel_i
