@@ -52,6 +52,25 @@ Rows: lanyard 2000, office lanyard 5010, cap 4020.
 
 ![Man and woman wearing the three neck pieces](neck-tone/neck-pieces.jpg)
 
-**Still different:** in `srn_armor`, the female necks 002 to 007 name the body's `neck001` texture and follow by themselves. The
-male necks do not. 002, 003, 005 and 006 name the base game's own textures, whose skin is at 69 to 88 against the body's 145.
-004 names a base-game chest or forearm texture without skin.
+## Garment necks
+
+The female necks 002 to 007 in `srn_armor` name the body's `neck001` texture and follow by themselves. The male necks 003, 005
+and 006 have a collar with bare skin above it (two fifths of the neck) and named the base game's textures, whose skin is at
+87 and 88 against the body's 145. In the client that showed as a darker, redder band on the Orc and a sliver under the Human jaw.
+
+Since 2026-12-23 `srn_armor` carries its own `pmh0_neck003`, `005` and `006.plt`. Only the skin texels differ from the base
+game's: their median is the body neck's and the painted muscles are flattened to within 4 shades. Collar texels and channels are
+the base game's. Only neck models draw these textures, the base game's Human and race necks among them, so Human men get the
+fix too.
+
+Run `python tools/heads/neck_tone.py garments` after a change to the male `neck001.plt`; `test_neck_tone.py` fails until then.
+After an `armor-publish`, which starts from an empty pack, run it with `--stock` and a folder of the base game's three files.
+
+![Before and after](neck-tone/garment-necks.jpg)
+
+Left as they are:
+
+- 002 names a base-game texture too (skin at 69), but the client drew the body's bare neck for it on the Human, Orc and Dwarf.
+- 004 has no skin in its texture.
+- 063 (skin at 101) and the female 099 (70) belong to stock outfits whose chest and arms are painted in the same dark, blotched
+  or shaded skin. Worn alone on a bare body they do look darker.

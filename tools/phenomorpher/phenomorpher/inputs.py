@@ -197,8 +197,8 @@ def consumed(arguments):
                 receipt = rooted(compiled, f'{slot}/converted/native-compile.json'); files.add(receipt)
                 files.update(rooted(compiled, f'{slot}/converted/resources/{row["name"]}') for row in read(receipt)['models'])
     elif command == 'verify-armor':
-        manifest = option('manifest'); root = option('root'); files.add(manifest)
-        files.update(rooted(root, row['path']) for row in read(manifest)['resources'])
+        manifest = option('manifest'); root = option('root'); files.add(manifest); data = read(manifest)
+        files.update(rooted(root, row['path']) for row in data['resources'] + data.get('textures', []))
     elif command == 'convert-clothing':
         root = option('release'); profile = option('profile'); files.update([profile,option('source-binding'),option('input')])
         data = read(profile)
