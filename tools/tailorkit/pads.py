@@ -14,8 +14,8 @@ Human female's 4 cm, and read about it his cap came out twice hers and up his co
 steel plates bound in hide, with steel spikes and daubs of the gang's colour; `fringed` (the Ghost Riders'), one plate under the cap,
 stitched and set with conchos, a leather fringe hung from its lower edge.
 
-Channels on a shoulder part: a fringed pad's plates in the first leather, a piped or spiked pad's in the second metal (steel; a spiked pad's
-bound in the first leather along its edges); the strap and the fringe in the second leather; the piping, the daubs and the conchos'
+Channels on a shoulder part: the plates in the second metal (steel; a spiked or fringed pad's bound in the first
+leather along its edges, a piped pad's edged in its cord); the strap and the fringe in the second leather; the piping, the daubs and the conchos'
 stones in the second cloth; rivets, conchos and spikes in the first metal. A pad lifts with the
 arm and passes through the collar and the neck as the stock ones do: accessories may clip what moves past them
 (user, 2026-11-27)."""
@@ -326,24 +326,26 @@ def paint(points, roles, normals, fields, marks, wear=0.5):
         height += 0.0006 * (shown & ~steel & ~cord)  # the binding stands proud of the plate
         shade = np.where(cord, 138 + 30 * (texture.grain(points, 0.005, seed=815) - 0.5), shade)
         shade -= STITCHED * shown * _stitches(rim - 0.0045, run)  # the binding's stitches
-    else:  # tooled hide: a stitched edge, a line scored inside it, conchos with a stone in each
-        shade += 34 * shown * _stitches(rim - 0.006, run)
-        shade -= 16 * shown * (1 - _smooth(0.0, 0.0011, np.abs(rim - 0.023)))
-        disc = np.hypot(np.mod(run, 0.045) - 0.0225, rim - 0.014)
+    else:  # steel bound in tooled hide along its edge, the binding stitched, conchos with a stone in each (user, 2026-12-23: "make the Ghost Riders
+        # pads steel too"; their sheet draws grey plates over the fringe)
+        shade += 34 * shown * _stitches(rim - 0.0035, run)
+        disc = np.hypot(np.mod(run, 0.045) - 0.0225, rim - 0.016)
         metal = shown & (disc < 0.0058)
         cord = shown & (disc < 0.0022)
         shade = np.where(cord, 170.0, shade)
-        shade += wear * 22 * shown * (1 - _smooth(0.0, 0.004, rim))
+        steel = shown & (rim > 0.0065) & ~metal & ~cord
+        height += 0.0006 * (shown & ~steel & ~cord & ~metal)  # the binding stands proud of the plate
+        shade += wear * 22 * shown * ~steel * (1 - _smooth(0.0, 0.004, rim))
     if steel.any():  # worked steel: brushed down its length, dull, pitted and rust-stained; a piped pad's is kept, and brighter
         kept = 0.5 if style == 'piped' else 1.0
         brushed = texture.grain(points * np.array([9.0, 9.0, 1.0]), 0.004, seed=841)
         stained = _smooth(0.58, 0.78, texture.grain(points, 0.022, seed=843))
-        plain = (128 if style == 'spiked' else 144) + 22 * (brushed - 0.5) + 30 * np.clip(normals @ _unit(np.array([0.3, 0.4, 0.85])), 0.0, 1.0) ** 3
+        plain = (144 if style == 'piped' else 128) + 22 * (brushed - 0.5) + 30 * np.clip(normals @ _unit(np.array([0.3, 0.4, 0.85])), 0.0, 1.0) ** 3
         plain -= kept * wear * (46 * stained + 20 * _smooth(0.7, 0.8, texture.grain(points, 0.003, seed=845)))
         plain += wear * 30 * _smooth(0.0, 0.004, 0.0105 - rim)  # worn bright beside its binding or its cord
         shade = np.where(steel, plain, shade)
         layer = np.where(steel, export.LAYERS['metal2'], layer)
-        rough = np.where(steel, (0.46 if style == 'spiked' else 0.38) + 0.2 * kept * wear * stained, rough)
+        rough = np.where(steel, (0.38 if style == 'piped' else 0.46) + 0.2 * kept * wear * stained, rough)
         height = np.where(steel, 0.00006 * brushed, height)
     layer = np.where(cord, export.LAYERS['cloth2'], layer)
     metal &= ~cord

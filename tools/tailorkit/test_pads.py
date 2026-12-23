@@ -166,8 +166,9 @@ class PaintTest(unittest.TestCase):
         _, piped_read, (_, piped, _, _) = self._painted('piped')
         self.assertGreater((piped == L['metal2']).mean(), 0.2)  # a piped pad's are steel inside the cord
         self.assertFalse((piped[piped_read['rim'] < 0.004] == L['metal2']).any())
-        _, _, (_, fringed, _, _) = self._painted('fringed')
-        self.assertFalse((fringed == L['metal2']).any())  # a fringed pad's are hide
+        fringed_roles, fringed_read, (_, fringed, _, _) = self._painted('fringed')
+        self.assertGreater((fringed == L['metal2']).mean(), 0.15)  # a fringed pad's too, bound in hide
+        self.assertFalse((fringed[np.isin(fringed_roles, [pads.ROLES.index('fringe'), pads.ROLES.index('strap')])] == L['metal2']).any())  # its fringe stays hide
         self.assertTrue(((shade >= 30) & (shade <= 240)).all())
         self.assertLess(rough[role('spike')].max(), rough[role('strap')].min())  # steel is the smoother
         inside = role('cap', 'lame') & (read['face'] < 0.5)
