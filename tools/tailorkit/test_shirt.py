@@ -262,6 +262,12 @@ class YokeTest(unittest.TestCase):
         self.assertTrue(on.any())
 
     def test_a_sleeves_cap_goes_with_its_head(self):
+        self.closed_after_the_yoke('cap')
+
+    def test_what_else_closes_a_sleeve_goes_with_its_head_too(self):
+        self.closed_after_the_yoke('dome')  # left behind, it tore the Fit Human male's sleeves open by 5 mm (2026-12-23)
+
+    def closed_after_the_yoke(self, closing):
         pivot = np.array([0.20, 0.0, 0.05])
         chest_v, chest_f = _ball(0.2, rows=24, turns=48)
         arm_v, arm_f = _ball(0.07, centre=(0.25, 0.0, 0.03))
@@ -271,7 +277,7 @@ class YokeTest(unittest.TestCase):
         apart = arm_f.copy()
         apart[hidden] = len(arm_v) + np.searchsorted(used, arm_f[hidden])
         v = np.concatenate([arm_v, arm_v[used]])
-        sleeve = {'v': v.copy(), 'f': apart, 'role': np.where(hidden, tailor.ROLES.index('cap'), SHELL)}
+        sleeve = {'v': v.copy(), 'f': apart, 'role': np.where(hidden, tailor.ROLES.index(closing), SHELL)}
         with mock.patch.object(tailor.seams, 'plane', return_value=(pivot, np.array([1.0, 0.0, 0.0]))):
             tailor.yoked(chest, {'l': sleeve}, {})
         self.assertGreater(np.abs(sleeve['v'] - v).max(), 0.001)

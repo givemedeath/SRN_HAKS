@@ -961,7 +961,7 @@ def yoked(chest, sleeves, bones, yoke=YOKE):
     # the yoke's edge turned to face down, and from above the client drew through them (pmh0 walking, 2026-12-16)
     closing, under = _followed(v, f, role, place, first, at, 'dome')
     notes['turned'] = _unturned(v, closing, place, at, on | under)  # and no face of it is left turned over
-    moved = np.unique(closing)
+    moved = np.flatnonzero(np.isin(place, place[np.unique(closing)]))
     v[moved] = at[place][moved]
     chest['v'] = v
     chest_f = np.asarray(chest['f'], int)
@@ -985,6 +985,7 @@ def yoked(chest, sleeves, bones, yoke=YOKE):
         notes['turned'] += _unturned(sv, closing, splace, sat, son | under)
         moved = np.unique(closing)
         moved = moved[(son | under)[splace[moved]]]
+        moved = np.flatnonzero(np.isin(splace, splace[moved]))  # every copy of each, or the sleeve tears along its seam (`torn`)
         sv[moved] = sat[splace][moved]
         sleeve['v'] = sv
     return notes
