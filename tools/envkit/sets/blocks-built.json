@@ -3226,6 +3226,7 @@
    "of": "olympics-complex/sponsor-banners",
    "size": [3.35, 0.09, 2.003],
    "front": {"reference": "olympics-complex--sponsor-banners.png"},
+   "hung": true,
    "blocks": [
     {"front": [0.0157, 0.0186, 0.2653, 0.9822], "depth": [0.037, 0.053], "rear": "same"},
     {"pipe": [[0.0035, 0.0203, 0.045], [0.2774, 0.0203, 0.045]], "thick": 0.03, "paint": [0.0359, 0.0118, 0.2451, 0.0254]},

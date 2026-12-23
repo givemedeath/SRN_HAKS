@@ -2522,7 +2522,8 @@ painted in code. Nothing was sent to Meshy. Maps are 1024 pixels.
 - **Olympics Complex, Ares Vendor Tent** (2.2 m clear): it blocks at the counter and the two rear posts alone, so the
   staff stand behind the counter. The till's screen glows and moves.
 - **Olympics Complex, Information Kiosk**: glazed; its signs and its map, a still panel, glow and it casts a light.
-- **Olympics Complex, Banner Barrier** and **Sponsor Banners**: bear no Olympic mark. The banners hang on a wall or a line.
+- **Olympics Complex, Banner Barrier** and **Sponsor Banners**: bear no Olympic mark. The banners
+  hang 2.2 m up, on a wall or a line, and are walked under.
 - **NeoNET Hub, Cable Run**: its blue and violet cables glow.
 - **Smuggling Tunnel, Cable Rack**: seen through between its shelves.
 - **RTG Station, Elevator and Stairs**: glazed; its sign and door lamps glow and it casts a light. The stairs block.

@@ -12245,7 +12245,11 @@
    "source": "built/olympics-complex--sponsor-banners",
    "height": 1.9996,
    "colour": 1024,
-   "measuredAt": 1.9996,
+   "lift": 2.2,
+   "measuredAt": {
+    "height": 1.9996,
+    "lift": 2.2
+   },
    "placeable": {
     "label": "Olympics Complex, Sponsor Banners",
     "sound": 28,
